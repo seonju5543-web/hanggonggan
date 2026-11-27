@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-26",
+ "updatedAt": "2026-11-27",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -27027,12 +27027,11 @@
    "id": "auto-archgbn0searchordersort0-0ty595g",
    "name": "2026학년도 강릉.원주캠퍼스 공로장학금 신청 안내",
    "boardTitle": "2026학년도 강릉.원주캠퍼스 공로장학금 신청 안내",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "교내 증거 없음 — 기본값"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-11-27",
+   "kindFrom": "관리자 2026-11-27",
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
