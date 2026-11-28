@@ -36,7 +36,7 @@ import { attachmentText, docOrder, readableDoc, loadNoticeDocIndex } from './att
 import { closedForStudents } from './rescue-plan.mjs';
 import { sameTitle } from './detail-url.mjs';
 import { AI_ROLES, fileHash16 } from './attach-role-ai.mjs';
-import { ACT_FILES, ACT_SYSTEM, actGateOn, actItems, makeActSources, actAwaits } from './act-card.mjs';
+import { ACT_FILES, ACT_SYSTEM, actGateOn, actItems, makeActSources, actAwaits, actOcrWaiting, actOcrPendingIn } from './act-card.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = new URL('.', import.meta.url);
@@ -239,6 +239,9 @@ export function pickTargets(items, partsOf, ledger, { today, giveUpAfter = 3, on
     if (!ids && !it.paidGate && !it.paidRead) continue;   // paidRead = 사람이 등록한 공고(숨기지 않고 읽기만 · admin-apply register)
     if (ids ? !ids.includes(it.id) : closedNow(it, paid[it.id], today)) continue;
     const parts = partsOf(it), text = sourceText(parts);
+    /* 🔴 그림 글자 대기(활동 글 · act-card makeActSources ocrPending · 2026-11-27 개발자 「재발하지 않도록 순서도에 확실하게 각인」) — 그림 글자 엔진 고장·시간 부족으로 못 읽은 포스터가 남았다.
+       원문이 덜 온 글은 읽지 않는다(돈 0) — 시험 실행의 지정 id 도. 그날 유료 시험에서 포스터 글자가 빠진 채 해커톤은 「원문 없음」·캠프는 「읽을 내용 없음」이 됐다 */
+    if (parts && parts.ocrPending) continue;
     if (!ids && awaits(it, parts, today, waitAttachDays)) continue;   // 첨부가 아직 안 왔다 — 내일 다시 본다
     if (text.replace(/[^가-힣]/g, '').length < 40) continue;      // 읽을 원문이 없다 — 사흘 뒤 사람에게(gateHeldOf no-source)
     const hash = sourceHash(text, system), led = ledger[it.id] || {};
@@ -275,24 +278,33 @@ export function gateStalled(items, data, today, waitDays = 3) {
       그래서 활동 글은 **사흘째**(표시한 날 = 0일)에 넘기고, 나흘째부터는 전에 넘긴 글(prevHeld — 지난 실행의 gateHeld)만 넘긴 채로 둔다.
       사흘째 실행이 없었던 글은 무료 값으로 남는다(보였다가 사라지지 않는다). 넘긴 글도 원문이 오면 풀려 다시 대상이 된다.
    예외 하나 — 대학원생 전용으로 드러난 글은 이미 보였어도 내린다(장학금 2026-11-25 결정과 같다). 장학금 쪽 동작은 바꾸지 않는다(위 함수 그대로) */
+/* 🔴 앱은 마감 다음 날까지 글을 보인다(app.js CLOSED_KEEP_DAYS 1 · app-activities activitiesForMe) — 로봇이 마감 당일이 지나자마자 넘김을 풀면 그 하루 무료 값으로 보인다(최종 리뷰 2026-11-26).
+   그래서 활동 글의 「닫힘」은 하루 늦게 잰다(넘기기·멈춤 세기 둘 다) */
+const ACT_KEEP_DAYS = 1;
+const actClosed = (it, today) => closedNow(it, null, new Date(Date.parse(`${today}T00:00:00Z`) - ACT_KEEP_DAYS * 86400000).toISOString().slice(0, 10));
 export function actGateHeldOf(items, partsOf, ledger, paid, today, prevHeld = {}, waitDays = 3) {
   const out = {};
   for (const it of items) {
-    if (!it.paidGate || it.paidOpen || it.hidden || paid[it.id] || closedNow(it, null, today)) continue;
+    if (!it.paidGate || it.paidOpen || it.hidden || paid[it.id] || actClosed(it, today)) continue;
     const led = ledger[it.id];
     if (led && led.gradOnly) { out[it.id] = 'grad-only'; continue; }
     const waited = daysSince(it.paidGate, today);
     if (waited > waitDays && !(prevHeld || {})[it.id]) continue;   // 이미 무료 값으로 올랐다 — 다시 숨기지 않는다
+    const parts = partsOf(it);
+    /* 🔴 그림 글자 대기(2026-11-27) — 사람에게 넘기지 않는다(「원문 없음」·「읽을 내용 없음」 둘 다). 그림 글자 엔진 고장은 우리 쪽 고장이라 사람 몫이 아니다 —
+       사흘이 지나면 앱이 무료 값으로 올리고 「유료 확인이 멈췄다」 경보가 운다(actGateStalled · 비상망). 그림 글자가 오면 표시가 지워져 다시 대상이 된다 */
+    if (parts && parts.ocrPending) continue;
     if (led && led.done) { out[it.id] = 'unreadable'; continue; }
-    if (waited >= waitDays && sourceText(partsOf(it)).replace(/[^가-힣]/g, '').length < 40) out[it.id] = 'no-source';
+    if (waited >= waitDays && sourceText(parts).replace(/[^가-힣]/g, '').length < 40) out[it.id] = 'no-source';
   }
   return out;
 }
-/* 읽고도 실을 것이 없어 무료 값으로 남은 글(장부 done)은 「멈춘 글」이 아니다 — 세면 그 글이 마감될 때까지 경보가 꺼지지 않는다 */
-export function actGateStalled(items, data, ledger, today, waitDays = 3) {
+/* 읽고도 실을 것이 없어 무료 값으로 남은 글(장부 done)은 「멈춘 글」이 아니다 — 세면 그 글이 마감될 때까지 경보가 꺼지지 않는다.
+   🔴 다만 그 뒤 그림 글자 대기가 된 글(isPending)은 센다(리뷰 2026-11-28) — 그 「읽을 내용 없음」은 포스터 글자가 빠진 채 읽은 것일 수 있고, 넘기지도 않으니(actGateHeldOf) 경보가 있어야 한다 */
+export function actGateStalled(items, data, ledger, today, isPending = () => false, waitDays = 3) {
   const paid = (data && data.items) || {}, held = (data && data.gateHeld) || {};
-  return items.filter((it) => it.paidGate && !it.paidOpen && !it.hidden && !paid[it.id] && !held[it.id] && !((ledger || {})[it.id] || {}).done
-    && !closedNow(it, null, today) && daysSince(it.paidGate, today) > waitDays);
+  return items.filter((it) => it.paidGate && !it.paidOpen && !it.hidden && !paid[it.id] && !held[it.id] && (!((ledger || {})[it.id] || {}).done || isPending(it))
+    && !actClosed(it, today) && daysSince(it.paidGate, today) > waitDays);
 }
 /* 유료 관문 기록 (2026-11-21 개발자 지시 「위의 두개도 켜서」 — 실제 비용·통과 재기를 켠다) — 이미 저장되는 장부·결과 파일에서 센다(돈 0).
    유료 로봇이 돌 때마다 실행 요약 칸에 적힌다(card-read.yml · final-review.yml 의 `--stats` 단계). 비용은 장부의 usd(실패한 시도까지 실제로 쓴 돈).
@@ -425,11 +437,14 @@ if (process.argv[1] && ranDirectly()) {
   if (process.argv.includes('--stats')) {   // 유료 관문 기록(돈 0) — 워크플로가 실행 요약 칸에 붙인다
     const led = readJson('card-read-ledger.json', {});
     console.log(gateStatsText(gateStats({ items: reg.items, data, ledger: led, frLedger: readJson('final-review-ledger.json', {}), frResult: readJson('final-review.json', { items: {} }), today: TODAY,
-      stalled: ACT ? actGateStalled(reg.items, data, led, TODAY).length : null }), TODAY, ACT));
+      stalled: ACT ? actGateStalled(reg.items, data, led, TODAY, actOcrPendingIn(P('act-text'))).length : null }), TODAY, ACT));
+    /* 그림 글자를 기다리는 글(2026-11-27) — 그림 글자 엔진 고장·시간 부족으로 원문이 덜 와 읽지도 넘기지도 않고 기다리는 글. 요약 칸에 보여야 사흘 경보 전에 안다 */
+    if (ACT) { const w = actOcrWaiting(reg.items, P('act-text'), { paid: data.items, today: TODAY }); if (w.length) console.log(`- 그림 글자를 기다리는 글 ${w.length}건(그림 글자 엔진 고장·시간 부족 — 글자가 오면 다음 실행에 읽는다 · 사흘이 지나면 앱이 무료 값으로 올리고 경보가 운다)`); }
     process.exit(0);
   }
   if (process.argv.includes('--gate-alarm')) {   // 경보 세기(GITHUB_OUTPUT 꼴 · 읽기만) — 값에 줄바꿈이 들어가지 않게 누른다
-    const st = ACT ? actGateStalled(reg.items, data, readJson('card-read-ledger.json', {}), TODAY) : gateStalled(reg.items, data, TODAY), one = (x) => String(x || '').replace(/[\r\n]+/g, ' ').trim();
+    /* 활동 스위치가 꺼져 있으면 0 — 꺼진 동안 표시 글이 사흘 뒤 무료 값으로 오르는 것은 정한 동작이다(멈춤이 아니다 · 경보 문구도 「켜져 있는데…」 · 최종 리뷰 2026-11-26) */
+    const st = ACT ? (cfg.enabled ? actGateStalled(reg.items, data, readJson('card-read-ledger.json', {}), TODAY, actOcrPendingIn(P('act-text'))) : []) : gateStalled(reg.items, data, TODAY), one = (x) => String(x || '').replace(/[\r\n]+/g, ' ').trim();
     console.log(`count=${st.length}`);
     console.log(`list=${one(st.slice(0, 12).map((it) => `${one(it.name).slice(0, 40)}(${it.id})`).join(' / ')).slice(0, 900)}`);
     process.exit(0);
@@ -457,10 +472,13 @@ if (process.argv[1] && ranDirectly()) {
     }
     return n;
   };
+  /* 활동 목록은 유료가 실제로 도는 실행에서만 새로 사람에게 넘긴다 — 스위치가 꺼진 동안 넘기면 끈 뒤에도 그 글이 숨는다(꺼진 동안은 사흘 뒤 무료 값으로 오르는 것이 정한 동작 · 최종 리뷰 2026-11-26).
+     켜 있을 때 넘긴 글은 그대로 둔다 · 아래(유료를 부를지 정한 뒤)에서 다시 정한다 */
+  let actHoldNew = cfg.enabled;
   const save = () => {
     sweepGrad();
     data.updatedAt = TODAY;
-    data.gateHeld = ACT ? actGateHeldOf(reg.items, partsOf, ledger, data.items, TODAY, data.gateHeld || {}) : gateHeldOf(reg.items, partsOf, ledger, data.items, TODAY);
+    data.gateHeld = ACT ? (actHoldNew ? actGateHeldOf(reg.items, partsOf, ledger, data.items, TODAY, data.gateHeld || {}) : (data.gateHeld || {})) : gateHeldOf(reg.items, partsOf, ledger, data.items, TODAY);
     writeAtomic('../data/card-read.json', data); writeAtomic('card-read-ledger.json', ledger);
     writeAtomic('card-read-review.json', { updatedAt: TODAY, ...reviewOf(ledger, data.gateHeld) });
     roles.updatedAt = TODAY; writeAtomic('attach-role-ai.json', roles);
@@ -511,8 +529,13 @@ if (process.argv[1] && ranDirectly()) {
   const targets = pickTargets(reg.items, partsOf, ledger, { today: TODAY, giveUpAfter: cfg.giveUpAfter, only: ONLY, paid: data.items, waitAttachDays: cfg.waitAttachDays, system: SYS, awaits });
   const waiting = reg.items.filter((it) => !it.program && (it.paidGate || it.paidRead) && !closedNow(it, data.items[it.id], TODAY) && awaits(it, partsOf(it), TODAY, cfg.waitAttachDays)).length;
   log(`대상 ${targets.length}건 (유료 확인을 기다리는 숨김 등록분 가운데 마감 전이고 · 원문이 있고 · 이 원문을 아직 안 읽은 것) · 첨부를 기다리는 것 ${waiting}건 · 이미 실린 것 ${Object.keys(data.items).length}건 · 내린 것 ${pruned}건`);
+  if (ACT) {   // 그림 글자 대기로 읽지 않은 글 — 시험 실행이면 지정한 id 가운데(2026-11-27 · 돈 0)
+    const w = actOcrWaiting(reg.items, P('act-text'), { only: ONLY, paid: data.items, today: TODAY });
+    if (w.length) log(`그림 글자를 기다려 읽지 않은 글 ${w.length}건(그림 글자 엔진 고장·시간 부족 — 글자가 오면 다음 실행에 읽는다 · 돈 0): ${w.slice(0, 8).map((it) => it.id).join(', ')}`);
+  }
   const fake = process.env.CARD_READ_FAKE ? JSON.parse(fs.readFileSync(process.env.CARD_READ_FAKE, 'utf8')) : null;
   const paidOn = cfg.enabled === true && process.env.CARD_READ_ENABLE === '1';
+  actHoldNew = !!fake || paidOn;
   if (!WRITE) { targets.slice(0, 30).forEach((t) => log(`  · ${t.it.id} · ${String(t.it.name).slice(0, 40)} · 원문 ${t.text.length}자`)); log('미리보기 — 부르지 않았습니다 (--write 로 반영)'); process.exit(0); }
   if (!fake && !paidOn) { if (pruned) save(); log(`유료 스위치가 꺼져 있어 부르지 않았습니다 (card-read-config.json ${ACT ? 'enabled 와 activities.enabled 둘 다' : 'enabled'}: ${cfg.enabled} · CARD_READ_ENABLE: ${process.env.CARD_READ_ENABLE || '없음'})`); process.exit(0); }
 

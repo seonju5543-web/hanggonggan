@@ -1404,8 +1404,11 @@ const SERVED_SCHOOLS = ['경희대학교', '한국외국어대학교', '서울�
    제목에 `교내` 가 든 31건 중 **12건만** 잡히고, `[교내근로-인문캠퍼스] … 국가근로장학생`,
    `대학원 교내 특별 장학금`, `[입학처] … 교내 근로장학생 모집` 19건이 '교외'로 떨어졌다.
    그래서 **넓히되 `외` 가 붙는 꼴만 뺀다.** ⚠️ `교내 및 교외 …` 처럼 사이에 낱말이 있으면
-   교내로 본다 — 둘 다인 공고이고, 게시판이 앞세운 말이 교내다. */
-const NOTICE_CAMPUS_MARK = /교내(?![·•‧・\s]*외)/;
+   교내로 본다 — 둘 다인 공고이고, 게시판이 앞세운 말이 교내다.
+   2026-11-26 — `교내/교외`·`교내·교외`·`교내 / 교외` 도 둘 다라는 뜻이라 뺀다(한국외대 글로벌캠퍼스 「… 국가근로 장학생 모집 안내(교내/교외)」 가 교내 칸에 떴다 — verify-explore-sort 가 잡았다).
+   리뷰 3차(M1) — 쉼표로 늘어놓은 `(교내, 교외)` 도 둘 다다(가천대 「일반(교내, 교외) 국가근로장학생」). 쉼표는 **`교외` 앞에서만** 둘 다로 읽는다.
+   리뷰 4차(M2) — `외` 뒤에 `국` 이 오면 `외국어·외국인` 이라는 딴 낱말이라 교내 그대로(조선대 「교내 외국어 JUMP 장학생」이 교외로 보였다) · `교내/외`·`교내 / 외부` 는 둘 다 · 한글 가운뎃점 `ㆍ`(U+318D)도 구분 기호 */
+const NOTICE_CAMPUS_MARK = /교내(?![·•‧・ㆍ\s\/]*외(?!국)|[·•‧・ㆍ\s\/,]*교외)/;
 
 /* 🔴 **학교가 스스로 운영하는 장학 제도 이름** (2026-09-20 개발자 지시 —
    *"그 셋이 대체 왜 교외에 있었는지 모르겠으며 교내로 바꾸고 재발하지 않도록 해줘"*).
@@ -1709,11 +1712,12 @@ const NON_ELIG_SECTION = /^(필수|공통|추가|기타|구비|첨부|제출)?\s
 const ELIG_SECTION = /(신청|지원|응모|선발|모집|추천)?\s*(자격|대상|요건)\s*[:：]?\s*$/;
 
 /* HTML 엔터티가 글자로 남은 줄 — `형제 &middot; 자매` (2026-10-15 카드 전수). 브라우저 없이도 돌아야 해서(서비스워커·Node) 표로 푼다 */
-const ENTITY_MAP = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', bull: '•', hellip: '…', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”' };
+const ENTITY_MAP = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', bull: '•', hellip: '…', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', emsp: ' ', ensp: ' ', sim: '∼', rarr: '→', rArr: '⇒', ge: '≥', le: '≤', times: '×', egrave: 'è' };   // 앱 ENTITIES 가 아는 이름은 다 안다(2026-11-26 리뷰 5차 — 대조 관문 test-collector 「앱이 아는 이름 기호를 …도 다 푼다」 · 엔진만 쓰는 감사·채점기가 앱과 다른 글자를 보지 않게)
 function decodeEntities(s) {
   return String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k) => {
     if (k[0] === '#') { const n = /^#x/i.test(k) ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10); return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m; }
-    return Object.prototype.hasOwnProperty.call(ENTITY_MAP, k.toLowerCase()) ? ENTITY_MAP[k.toLowerCase()] : m;
+    const key = Object.prototype.hasOwnProperty.call(ENTITY_MAP, k) ? k : k.toLowerCase();   // 🔴 대소문자를 먼저 가린다 — &rArr;(⇒) 와 &rarr;(→) 는 다른 글자다(접어 찾으면 이름을 더하는 순간 ⇒ 가 → 로 풀린다 · 접수 기간 한 줄 풀이 deadline-hint 가 실제로 그랬다 · 엔진엔 예전에 두 이름이 다 없어 아예 안 풀렸다)
+    return Object.prototype.hasOwnProperty.call(ENTITY_MAP, key) ? ENTITY_MAP[key] : m;
   });
 }
 /* 자간이 벌어진 낱말 — 한글 문서(HWP·PDF)에서 글자를 뽑으면 `타 생 활 비성`·`가 계 곤란자` 처럼 음절마다 띄어 온다.
@@ -2544,10 +2548,21 @@ function publishedList(list, doc, today, fixes) {
      마감 → deadline   · 접수 방법 → 카드 그대로(cardRead.apply — 시트 「접수」의 방법 줄)   · 서류 → documents   · 안내 줄 → noticeLines
    🔴 안내 줄은 **같은 이름표끼리 한 줄로 묶는다**(「일정: a · b · c」) — 「공고 안내」는 여덟 줄까지만 보여 준다(app-sheet noticeSummaryRows). AI 가 쓴 줄을 그대로 넣으면 뒤쪽 줄이 잘린다.
       글자는 그대로 두고 잇기만 한다 · 한 줄이 170자를 넘으면 같은 이름표로 줄을 나눈다(그 함수가 180자에서 자른다).
-   🔴 dropRe — 시트가 통째로 빼는 '모름'류 낱말(app.js SAYS_UNKNOWN 을 앱·what-shows 가 넘긴다). 묶기 **전에** 줄마다 거른다 — 묶은 뒤에 빼면 한 줄의 낱말이 같은 이름표의
-      다른 사실까지 데려가 지원을 막는 유의사항이 사라진다(최종 리뷰 2026-11-26). 넘기지 않으면(Node 의 다른 쓰임) 거르지 않는다
+   opts — 시트(app-sheet 「공고 안내」)의 규칙 셋을 앱·what-shows 가 넘긴다(베끼지 않는다 · 넘기지 않으면 Node 의 다른 쓰임이라 거르지 않고 글자 그대로의 이름표로 묶는다):
+     dropRe — 시트가 통째로 빼는 '모름'류 낱말(app.js SAYS_UNKNOWN) · flat — '같은 문장인가' 비교 열쇠(noticeFlat) · label — 시트가 보이는 이름표(nsLabel — 같은 뜻은 한 이름)
+   🔴 거르기는 전부 묶기 **전에** 줄마다 한다 — 묶은 뒤에 빼면 한 줄의 낱말·되풀이 조각이 같은 이름표의 다른 사실까지 데려가 지원을 막는 유의사항이 사라진다
+      (최종 리뷰 2026-11-26 dropRe · 리뷰 3차 I3 — 위 칸(자격 줄·혜택 첫 줄·남긴 모집기간)에 이미 나온 문장을 품은 줄. 시트가 묶인 줄을 통째로 빼던 것을 이리로 옮겼다 · noticeChecked 표식)
+   🔴 묶는 열쇠는 시트가 보이는 이름표다(리뷰 3차 I4) — 글자 그대로 묶으면 AI 「문의」와 무료 「문의처」가 시트에서 「문의」 두 줄이 됐다 · 줄에 적는 이름표는 처음 나온 것 그대로
    ⚠️ 원본 글 객체를 고치지 않는다(새 객체) · 제목·주최는 얹지 않는다 · 제목의 괄호 대상을 자격 줄에 더하는 규칙(app-activities activityAsSch)은 그대로다 */
-function withActRead(n, cr, dropRe) {
+/* 「위 칸과 겹친 안내 줄」에서 겹친 글자를 걷고 남아도 되는 말 — 맺음말(「만 응모할 수 있습니다」·「이라면 누구나 참가 가능」·「지급」)을 이루는 조각.
+   긴 조각을 앞에 둔다(「이라면」 → 「이」 차례). 이것만 남은 줄은 되풀이라 뺀다 · 다른 말(재학생·아니면·동의서·필수 …)이 하나라도 남으면 남긴다(withActRead repeatsOnly) */
+const ACT_CLOSING_BITS = /누구나|모두|이라면|라면|이면|에게|으로|에한해|에한함|해당|대상|응모|참가|참여|지원|신청|접수|지급|수여|시상|제공|할수있습니다|할수있음|할수있다|가능합니다|가능함|가능|합니다|입니다|됩니다|드립니다|예정|만|은|는|을|를|이|가|의|에|로|및|함|임|됨|[.,。!~]/g;
+function withActRead(n, cr, opts) {
+  const o = opts && typeof opts === 'object' ? opts : {};
+  /* 🔴 `instanceof RegExp` 로 묻지 않는다 — what-shows 는 앱 코드를 칸막이(vm) 안에서 돌려 그 안에서 만든 정규식을 넘기는데, 칸막이가 다르면 답이 '아니오'라 도구에서만 거르기가 꺼졌다(리뷰 4차 I1) */
+  const dropRe = o.dropRe && typeof o.dropRe.test === 'function' ? o.dropRe : null;
+  const flat = typeof o.flat === 'function' ? o.flat : null;
+  const labelOf = typeof o.label === 'function' ? o.label : (x) => x;
   const arr = (x) => (Array.isArray(x) ? x.filter((l) => typeof l === 'string' && l.trim()) : null);
   const out = Object.assign({}, n, { cardRead: cr });
   const E = arr(cr.eligibility), X = arr(cr.excludes), Pr = arr(cr.priority), D = arr(cr.documents), Am = arr(cr.amount), N = arr(cr.notes);
@@ -2563,31 +2578,45 @@ function withActRead(n, cr, dropRe) {
     const contact = (n.noticeLines || []).filter((l) => /^\s*(?:문의처?|담당)\s*[:：]/.test(String(l)));
     const rows = []; const at = new Map();
     const put = (label, body) => {
-      const i = at.get(label);
-      if (label && i != null && rows[i].body.includes(body)) return;
-      if (label && i != null && (rows[i].body + ' · ' + body).length <= 170) { rows[i].body += ' · ' + body; return; }
-      rows.push({ label, body }); if (label) at.set(label, rows.length - 1);
+      const key = labelOf(label);
+      const i = at.get(key);
+      if (key && i != null && rows[i].body.includes(body)) return;
+      if (key && i != null && (rows[i].body + ' · ' + body).length <= 170) { rows[i].body += ' · ' + body; return; }
+      rows.push({ label, body }); if (key) at.set(key, rows.length - 1);
     };
-    const keep = (l) => !(dropRe instanceof RegExp && dropRe.test(String(l)));
+    const seen = flat ? [...(out.eligibilityLines || []), ...out.excerpts.map((x) => x.text)].map((x) => flat(x)).filter((x) => x.length >= 6) : [];   // 시트의 옛 거름과 같은 대상 · 같은 길이 바닥
+    /* 되풀이뿐인 줄만 뺀다 — 겹친 글자와 이름표를 걷고 남은 말이 **맺음말뿐**(ACT_CLOSING_BITS 를 걷으면 아무것도 안 남는다)일 때만.
+       🔴 길이로 가르지 않는다 — 20자로 갈랐더니 짧은 막는 조건(「…이라도 재학생이 아니면 참가할 수 없습니다」·「…미성년자는 동의서 필수」)이 빠졌다(리뷰 4차 M5 → 5차 I1 · 틀린 안심).
+       맺음말이 아닌 말이 조금이라도 남으면 남긴다 — 겹쳐 보이는 편이 조건이 사라지는 편보다 낫다 */
+    const repeatsOnly = (l) => {
+      if (!seen.some((e) => flat(l).includes(e))) return false;
+      let rest = flat(String(l).replace(/^[가-힣A-Za-z0-9\s·()]{1,16}?\s*[:：](?!\d|\/\/)\s*/, ''));
+      for (const e of seen) rest = rest.split(e).join('');
+      return !rest.replace(ACT_CLOSING_BITS, '');
+    };
+    const keep = (l) => !(dropRe && dropRe.test(String(l))) && !repeatsOnly(l);
     for (const x of (Am || []).slice(1).filter(keep)) put('혜택', x);
     for (const l of [...(N || []), ...contact].filter(keep)) {
-      const m = String(l).match(/^([가-힣A-Za-z0-9\s·]{1,14}?)\s*[:：](?!\d|\/\/)\s*(.+)$/);   // 이름표: 내용(「1:1 매칭」·주소의 콜론은 이름표가 아니다)
-      if (m) put(m[1].trim(), m[2].trim()); else put('', String(l).trim());
+      /* 이름표: 내용 — 이름표가 글자뿐이면 콜론 뒤가 숫자여도 이름표다(「일정:12.5.」) · 숫자가 든 이름표 자리(「09:00」·「1:1 매칭」)와 주소의 콜론은 아니다(최종 리뷰 2026-11-26) */
+      const m = String(l).match(/^([가-힣A-Za-z\s·]{1,14}?)\s*[:：](?!\/\/)\s*(.+)$/) || String(l).match(/^([가-힣A-Za-z0-9\s·]{1,14}?)\s*[:：](?!\d|\/\/)\s*(.+)$/);
+      /* 이름표 없는 AI 줄은 「안내」 한 줄로 — 시트는 이름표 없는 줄이 문장 꼴이 아니면 뺀다(「팀 단위 참가 가능」 · 2026-11-26) · 무료 문의처 줄은 늘 이름표가 있다 */
+      if (m) put(m[1].trim(), m[2].trim()); else put('안내', String(l).trim());
     }
     out.noticeLines = rows.map((r) => (r.label ? r.label + ': ' + r.body : r.body));
+    if (flat) out.noticeChecked = true;   // 위 칸과 겹치는 줄을 이미 걸렀다 — 시트(activitySheetNotices)가 묶인 줄을 다시 통째로 빼지 않는다
   }
   return out;
 }
 /* 활동 목록을 거르고(보이는가 — 장학금과 같은 paidGateOpen 하나 · 관리자가 올린 글 paidOpen 은 늘 보인다) AI 카드를 얹는다.
    🔴 결과 파일을 못 받으면(doc null) 숨김 표시가 달린 글만 안 보이고 나머지는 그대로다 · 그 목록을 보는 곳은 전부 이 함수로(앱 loadActivities · verify/what-shows.mjs).
    🔴 한 글의 값이 깨져 얹다가 넘어져도 그 글만 무료 값으로 낸다 — 탭이 통째로 비지 않는다 */
-function publishedActivities(list, doc, today, dropRe) {
+function publishedActivities(list, doc, today, opts) {
   const t = today || kstToday();
   const items = doc && typeof doc === 'object' && doc.items && typeof doc.items === 'object' ? doc.items : null;
   return (list || []).filter((n) => !!(n && n.paidOpen) || paidGateOpen(n, doc, t)).map((n) => {
     const cr = n && n.id && items ? items[n.id] : null;
     if (!cr || typeof cr !== 'object') return n;
-    try { return withActRead(n, cr, dropRe); } catch (e) { return n; }
+    try { return withActRead(n, cr, opts); } catch (e) { return n; }
   });
 }
 

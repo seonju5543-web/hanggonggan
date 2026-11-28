@@ -291,7 +291,7 @@ function showFeedLinks(query) {
   /* WHAT_SHOWS_ACTIVITIES · WHAT_SHOWS_ACT_READ — 관문 표본용(2026-11-26 · WHAT_SHOWS_REGISTERED 와 같은 뜻): 실데이터 대신 표본 활동 목록·결과 파일로 돈다. 평소에는 쓰지 않는다 */
   const actRaw = read(process.env.WHAT_SHOWS_ACTIVITIES || '../data/activities.json');
   let actDoc = null; try { actDoc = linkFn('tidyData')(JSON.parse(fs.readFileSync(new URL(process.env.WHAT_SHOWS_ACT_READ || '../data/act-read.json', import.meta.url), 'utf8'))); } catch (e) { /* 못 읽음 — 앱도 숨김 표시가 달린 글을 감춘다 */ }
-  const actShown = new Map(ME.publishedActivities(actRaw, actDoc, undefined, linkFn('SAYS_UNKNOWN')).map((x) => [x.url, x]));
+  const actShown = new Map(ME.publishedActivities(actRaw, actDoc, undefined, { dropRe: linkFn('SAYS_UNKNOWN'), flat: linkFn('noticeFlat'), label: linkFn('nsLabel') }).map((x) => [x.url, x]));
   const HELD_KO = { 'no-source': '읽을 원문이 없다', unreadable: 'AI 가 읽었는데 실을 내용이 없었다', 'grad-only': '대학원생만 받는 글이다' };
   const actGateLines = (it) => {
     const on = actShown.get(it.url);
@@ -302,7 +302,7 @@ function showFeedLinks(query) {
       if (it.paidGate) return [`   🔒 학생 화면에 없음 — 유료 확인 전이다(AI 카드를 기다리는 중 · 숨김 표시 ${it.paidGate} · 사흘이 지나도 카드가 없으면 무료 값으로 오른다)`];
       return [];
     }
-    if (!on.cardRead) return it.paidGate ? [`   ⏱ 유료 확인 없이 무료 값으로 보인다 — ${it.paidOpen ? `관리자가 올렸다(${it.paidOpen})` : `숨김 표시(${it.paidGate}) 뒤 사흘이 지났다`}`] : [];
+    if (!on.cardRead) return it.paidGate ? [`   ⏱ 유료 확인 없이 무료 값으로 보인다 — ${it.paidOpen ? `${/^관리자/.test(String(it.paidOpen)) ? '관리자가 올렸다' : '수집 로봇이 열어 두었다'}(${it.paidOpen})` : `숨김 표시(${it.paidGate}) 뒤 사흘이 지났다`}`] : [];
     /* 얹힌 값(자격·발췌·안내·서류·마감)은 아래 시트 줄들이 그대로 말한다(얹은 뒤의 글을 넘긴다) — 여기서는 통과 사실과, 시트에 새로 보이는 「접수 · 방법」 줄만 */
     const how = Array.isArray(on.cardRead.apply) ? on.cardRead.apply.filter((l) => typeof l === 'string' && linkFn('knownValue')(l)) : [];   // 앱 시트와 같이 '모름'류 낱말이 든 줄은 통째로 뺀다(applySectionHtml)
     return ['   🧾 AI 카드가 얹혔다(유료 확인 통과) — 아래 칸들은 얹은 뒤의 값이다', ...how.map((l) => `       접수 · 방법 ${String(l).slice(0, 84)}`)];
@@ -349,9 +349,11 @@ vm.runInContext(`Object.assign(FORM_TEMPLATES, ${JSON.stringify(JSON.parse(fs.re
   if (!isForm) throw new Error('data.js 에서 isFormAttachment() 을 못 찾았습니다 — 가져올 수 없으면 멈춥니다.');
   const isApp = dataSrc.match(/^function isApplicationForm\([\s\S]*?^\}/m);
   if (!isApp) throw new Error('data.js 에서 isApplicationForm() 을 못 찾았습니다 — 가져올 수 없으면 멈춥니다.');
+  const shortName = dataSrc.match(/^function docShortName\([\s\S]*?^\}/m);   // 서류 이름 짧게 — 서류 도우미(essayDefsFor)·양식 엔진(prepWriteDocs)이 부른다(리뷰 11차)
+  if (!shortName) throw new Error('data.js 에서 docShortName() 을 못 찾았습니다 — 가져올 수 없으면 멈춥니다.');
   /* 6-1 (2026-11-21) — 신청 버튼은 「공고가 올린 신청서 원본이 있는가」(app-live hasOriginalForm)를 본다. 앱이 받는 두 색인을 그대로 싣고 그 이웃도 이름으로 떼어 온다 */
   vm.runInContext(`let formsPdfIndex = ${JSON.stringify(formsIdx)}; let formPagesIndex = ${JSON.stringify(pagesIdx)};`, pressCtx);
-  vm.runInContext([isForm[0], isApp[0], takeBlockConst('ESSAY_DEFS'),
+  vm.runInContext([isForm[0], isApp[0], shortName[0], takeBlockConst('ESSAY_DEFS'),
     ...['essayDefsFor', 'formPdfsFor', 'formPagesFor', 'attIsForm', 'hasOriginalForm', 'formTplIdFor', 'attachPrepTemplate', 'attachPrepTemplates', 'applyTo'].map(takeFn)].join('\n\n'),
     pressCtx, { filename: 'app.js(신청 버튼)' });
 }

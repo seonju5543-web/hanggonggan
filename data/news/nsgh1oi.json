@@ -1,7 +1,19 @@
 {
  "school": "서울대학교",
- "updatedAt": "2026-11-26",
+ "updatedAt": "2026-11-27",
  "items": [
+  {
+   "title": "2027학년도 자유전공학부 수시모집 지역균형전형, 기회균형특별전형(사회통합) 면접 안내(수험생 유의사항, 입실 안내 등)",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=971",
+   "postedAt": "2026-11-27",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-11-27",
+   "thumb": "data/news/img/b93719bc96b86abf.webp",
+   "desc": "첨부파일의 내용을 모두 확인하여 주시기 바랍니다. 1. 수시모집 면접 유의사항"
+  },
   {
    "title": "★ 2027학년도 학부 신입생 특별시험 시행 안내",
    "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=970",
@@ -180,29 +192,6 @@
    "src": "efac1856",
    "foundAt": "2026-10-28",
    "desc": "2026학년도 제2차 학부대학 강사를 다음과 같이 채용하고자 합니다. ㅇ 채용인원: 1명"
-  },
-  {
-   "title": "2027학년도 수시모집 입학 전형에 따른 건물 통제 안내(61동)",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=926",
-   "postedAt": "2026-10-27",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-27",
-   "desc": "2027학년도 학부대학 수시모집 입학 전형 고사 진행에 따라 아래와 같이 건물 출입을 통제합니다."
-  },
-  {
-   "title": "학부대학 직원(서무팀_기간제) 채용 공고",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=924",
-   "postedAt": "2026-10-27",
-   "kind": "채용",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-27",
-   "desc": "서울대학교 학부대학 직원(기간제)을 채용하고자 아래와 같이 공고하오니 많은 지원 바랍니다."
   }
  ]
 }

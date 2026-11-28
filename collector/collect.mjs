@@ -17,15 +17,15 @@ import { loadCandidates, mergeCandidates, saveCandidates } from './candidates.mj
 import { publishBySchool, dropUnserved, healFromLedger, readSchoolFiles, readHuntMoves, zeroFeedSchools, zeroFeedWhy } from './publish-notices.mjs';
 import { pageCandidates, samePage, shouldRetry } from './paginate.mjs';
 import { cleanTitle, isMenuEntry, retitleItems } from './clean-title.mjs';
-import { isAttachmentEntry, detailAttachments, stripSiteChrome, trimActivityTails } from './attachment-link.mjs';
+import { isAttachmentEntry, detailAttachments, stripSiteChrome, trimActivityTails, usedAttachNamesFrom } from './attachment-link.mjs';
 import { activityKind, activityField, notActivity, unreadableSource, ACTIVITY_FIELDS } from './activity-kind.mjs';
-import { activityExcerpts, activityDetails, putActivityDetails, activityDocuments, putActivityDocuments, actRereadNeed, actRereadLeft, mergeActAttachments, ACT_ATTACH_V, thinText, ACT_DETAILS_V, sanitizeBenefit, sanitizeElig, sanitizeSteps, sanitizeDocs, deadlineFromNotice, sanitizeForeign } from './activity-excerpts.mjs';
+import { activityExcerpts, activityDetails, putActivityDetails, activityDocuments, putActivityDocuments, actRereadNeed, actRereadLeft, mergeActAttachments, rereadIsThisPost, ACT_ATTACH_V, thinText, ACT_DETAILS_V, sanitizeBenefit, sanitizeElig, sanitizeSteps, sanitizeDocs, deadlineFromNotice, sanitizeForeign } from './activity-excerpts.mjs';
 import { htmlToLines } from './html-text.mjs';
 import { detailByRule } from './activity-detail-rules.mjs';   // 본문이 스크립트로 그려지는 게시판(온통청년)의 숨은 글 주소 — 첨부 로봇과 같은 함수(2026-10-28)
 import { robotsAllows } from './robots.mjs';
 import { extractLinks, stripSessionId, hrefText } from './board-links.mjs';
 import { tidyExternal, dropReason as externalDropReason, fillDeadlineFromHint } from './external-clean.mjs';
-import { actGateOn, stampNewActivity, dropStampWithoutId, dedupeActivities } from './act-card.mjs';   // 대외활동 유료 관문의 숨김 표시(2026-11-25) — 스위치 판정은 유료 로봇과 같은 함수
+import { actGateOn, stampNewActivity, dropStampWithoutId, dedupeActivities, applyAdminOpen } from './act-card.mjs';   // 대외활동 유료 관문의 숨김 표시(2026-11-25) — 스위치 판정은 유료 로봇과 같은 함수
 import { actKeepDate, capActivities } from './open-api-map.mjs';   // 활동 피드 60일·상한이 같은 날짜를 쓴다 (순수 모듈 — 불러도 아무것도 실행하지 않는다)
 import { canonUrl, activityId } from './canon-url.mjs';
 import { fetchBoard, netReason } from './fetch-board.mjs';
@@ -103,7 +103,14 @@ const kstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(
 const ACT_CAP = 200;         // 폰이 통째로 받는 파일 — 상한을 두어 작게 유지한다
 /* 관리자가 숨긴 글 (activity-config.json hideUrls · 2026-09-29) — 지우지 않고 hidden 표식을 붙인다(되살리기가 된다) */
 let actHide = new Set();
-try { actHide = new Set((JSON.parse(fs.readFileSync(new URL('activity-config.json', HERE), 'utf8')).hideUrls || []).map(canonUrl)); } catch { /* 설정 없음 */ }
+/* 관리자의 「올리기」·「올리기 취소」(activity-config.json paidOpenUrls · 2026-11-26 리뷰 3차 M3) — 실행마다 그대로 다시 건다(act-card applyAdminOpen). 칸이 없거나 못 읽으면 null(건드리지 않는다) */
+let actOpen = null;
+try {
+  const actCfg = JSON.parse(fs.readFileSync(new URL('activity-config.json', HERE), 'utf8'));
+  actHide = new Set((actCfg.hideUrls || []).map(canonUrl));
+  const po = actCfg.paidOpenUrls;
+  if (po && typeof po === 'object' && !Array.isArray(po)) actOpen = new Map(Object.entries(po).map(([u, by]) => [canonUrl(u), String(by || '')]));
+} catch { /* 설정 없음 */ }
 
 /* ── 재단·지자체 장학 게시판 → 교외 공고 확대 (2026-09-26 · 노션 F-13) ─────────────
    external-sources.json 의 boardUrl 이 있는 곳(find-boards.mjs 가 찾았거나 사람이 적은 곳)을 같은 루프에서
@@ -634,6 +641,7 @@ acts.items = acts.items.filter((n) => !notActivity(n.title) && !unreadableSource
   }
 }
 dropStampWithoutId(acts.items);   // id 를 받지 못한 글은 숨김 표시를 뗀다 — AI 카드와 id 로 만난다(그 글은 지금처럼 바로 보인다)
+applyAdminOpen(acts.items, actOpen, canonUrl);   // 관리자의 올리기·취소를 설정대로 — 병합 때 로봇 판이 이겨 사라진 결정을 되돌린다 · 아래 중복 정리·상한이 「보이는 글」을 세기 전에
 const todayIsoAct = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);   // 한국 날짜 — 결과 발표가 지났는지 잰다(deadlineFromNotice ④)
 acts.items.forEach(sanitizeBenefit);   // 「혜택」에 섞인 조건은 자격 줄로 — 출처(본문·API)와 상관없이 매번 모든 글에(2026-10-04 · activity-excerpts.mjs splitBenefit)
 acts.items.forEach(sanitizeSteps);   // 「1. 2. 3.」 단계 번호 떼기 — 연락처 단계가 빠지면 「3.」부터 남던 1365 글(2026-11-02 · activity-excerpts.mjs stripStepNumber) · 소급
@@ -642,7 +650,7 @@ acts.items.forEach(sanitizeDocs);   // 서류 칸의 사이트 맨 아래 줄·�
 acts.items.forEach(sanitizeForeign);   // 칸 안에 딸려 온 다른 글 제목 걷기(activity-excerpts.mjs otherPostTitle · 2026-11-17) · 소급
 acts.items.forEach((n) => deadlineFromNotice(n, todayIsoAct));   // 마감이 빈 글은 원문 기간 줄·제목 「(~11/23)」에서 마감을 읽는다 · 결과 발표가 지난 글은 닫힌다 — 끝난 모집이 '진행 중'으로 뜨지 않게(2026-11-17) · 소급
 acts.items.forEach((n) => bodyReader.heal(n));   // 껍데기에서 시작한 기간 힌트 소급(위 '껍데기를 걷은 본문' 단락)
-acts.items = dedupeActivities(acts.items, dedupeNotices, (n) => !!n && (!!n.paidOpen || paidGateOpen(n, ACT_READ, todayIsoAct)));   // 같은 글은 하나로 — 학생에게 보이던 글(앱과 같은 판정)과 합쳐진 새 글은 숨김 표시를 뗀다(한 번 보인 글을 숨기지 않는다 · act-card.mjs)
+acts.items = dedupeActivities(acts.items, dedupeNotices, (n) => !!n && (!!n.paidOpen || paidGateOpen(n, ACT_READ, todayIsoAct)), todayIsoAct);   // 같은 글은 하나로 — 학생에게 보이던 글(앱과 같은 판정)과 합쳐진 새 글은 숨김 표시를 뗀다(한 번 보인 글을 숨기지 않는다 · act-card.mjs)
 acts.items = acts.items.filter((n) => !n.school).concat(dropUnserved(acts.items.filter((n) => n.school)));
 acts.items.sort((a, b) => String(b.foundAt || '').localeCompare(String(a.foundAt || '')));
 acts.items = capActivities(acts.items, ACT_CAP, (n) => !!n.paidOpen || paidGateOpen(n, ACT_READ, todayIsoAct));   // 🔴 상한은 학생에게 보이는 글만 센다 — 숨김 글이 보이던 글을 밀어내지 않게 ·   // 상한은 살아 있는 날(actKeepDate)로 고르고 순서는 foundAt 그대로 — 오래 열린 API 글이 잘렸다 '새 글'로 돌아오지 않게(점검 api-11)
@@ -655,6 +663,7 @@ acts.items.forEach((n) => { if (actHide.has(canonUrl(n.url))) n.hidden = true; e
 const todayIso = new Date().toISOString().slice(0, 10);
 const ACT_BACKFILL = 40;   // 2026-10-01 20→40 — 자격 판(detailsV) 소급으로 다시 읽을 글이 130건이다. 예산(budget.hasRoom) 안에서만 돈다
 let actBackfilled = 0, actDocsBackfilled = 0, actAttachBackfilled = 0, actAttachAdded = 0;
+const actDocsShrunk = [];   // 서류 칸만 다시 읽어 서류 줄이 준 글(리뷰 10차 — 활동 본문은 저장소에 없어 미리 잴 수 없다 · 리포트로 본다)
 for (const it of acts.items) {
   /* 🔴 자격 판(detailsV)이 옛것인 글도 다시 읽는다 (2026-10-01 · 소급 — 원칙 7). API 글은 API 로봇이 채우므로 건너뛴다 */
   /* API 글은 API 본문으로 읽었으니 건너뛴다 — 단 거기서 자격이 안 나온 글은 원문 페이지를 읽어 본다(제주 청년정책 「체인지메이커」: API 칸은 한 줄, 페이지엔 자격 표 · 2026-10-16) */
@@ -665,9 +674,11 @@ for (const it of acts.items) {
   if (it.detailsTriedAt && (Date.parse(todayIso) - Date.parse(it.detailsTriedAt)) < 7 * 86400000) continue;
   if (!budget.hasRoom(20000)) break;
   const detail = await fetchDetail(it);
+  if (detail.text && !rereadIsThisPost(detail.text, it.title)) { it.detailsTriedAt = todayIso; it.rereadMiss = it.rereadMissV === ACT_DETAILS_V ? (it.rereadMiss || 0) + 1 : 1; it.rereadMissV = ACT_DETAILS_V; actBackfilled += 1; continue; }   // 다시 읽은 페이지가 그 글이 아니다(주소가 다른 글·목록으로 바뀜) — 남의 첨부·서류를 안 붙이고 이레 뒤에 다시 · 같은 자격 규칙 판에서 두 번이면 그만(actRereadNeed REREAD_MISS_MAX · 판이 바뀌면 처음부터 센다)
+  if (detail.text && it.rereadMiss) { delete it.rereadMiss; delete it.rereadMissV; }   // 그 글이 맞았다 — 센 것을 지운다
   if (need === 'docs') {
-    /* 서류 칸만 — 자격·발췌·마감은 그대로 둔다(같은 판으로 이미 읽었다). 못 받으면 이레 뒤에 다시 */
-    if (detail.text) { putActivityDocuments(it, activityDocuments(detail.text), null, { thin: thinText(detail.text) }); delete it.detailsTriedAt; } else it.detailsTriedAt = todayIso;
+    /* 서류 칸만 — 자격·발췌·마감은 그대로 둔다(같은 판으로 이미 읽었다). 못 받으면 이레 뒤에 다시 · 받은 김에 새 첨부도 합친다(안 합치면 다음 실행에 첨부 갈래로 한 번 더 받는다 · 2026-11-26) */
+    if (detail.text) { const docsBefore = (it.documents || []).length; putActivityDocuments(it, activityDocuments(detail.text), null, { thin: thinText(detail.text) }); actAttachAdded += mergeActAttachments(it, detail.attachments); delete it.detailsTriedAt; if ((it.documents || []).length < docsBefore) actDocsShrunk.push(`${String(it.title || '').slice(0, 40)} ${docsBefore}→${(it.documents || []).length}줄`); } else it.detailsTriedAt = todayIso;
     actBackfilled += 1; actDocsBackfilled += 1;
     continue;
   }
@@ -693,14 +704,10 @@ acts.updatedAt = notices.updatedAt;
    앱에 목록을 따로 적으면 두 벌이 되어 수집기가 갈래를 늘려도 화면은 모른다(분야 칩과 같은 이유) */
 acts.fields = ACTIVITY_FIELDS;
 /* 그 이름으로 이미 받은 원본·만든 사본이 있는 첨부 이름 — 글 id → 이름들(읽기만). 꼬리를 다듬어 이름이 바뀌면 그 사본이 주인을 잃으므로 그런 줄은 그대로 둔다 */
-function usedAttachNames() {
-  const used = new Map();
-  const put = (id, name) => { if (!id || !name) return; if (!used.has(id)) used.set(id, new Set()); used.get(id).add(name); };
-  try { for (const line of fs.readFileSync(new URL('extracted/forms-index.txt', HERE), 'utf8').split('\n')) { const c = line.split('\t'); put(c[4], c[2]); } } catch { /* 색인 없음 */ }
-  for (const dir of ['forms-pdf', 'docs-pdf']) {
-    try { for (const [id, rows] of Object.entries(JSON.parse(fs.readFileSync(new URL(`../data/${dir}/index.json`, HERE), 'utf8')).items || {})) for (const r of rows || []) put(id, r && r.name); } catch { /* 색인 없음 */ }
-  }
-  return used;
+function usedAttachNames() {   // 파일을 읽어 넘기기만 — 고르는 규칙은 attachment-link.mjs usedAttachNamesFrom 한 곳(관문이 표본으로 잰다 · 2026-11-26)
+  const read = (u) => { try { return fs.readFileSync(u, 'utf8'); } catch { return ''; } };
+  const json = (u) => { try { return JSON.parse(read(u)); } catch { return null; } };
+  return usedAttachNamesFrom({ formsIndex: read(new URL('extracted/forms-index.txt', HERE)), pdfIndexes: ['forms-pdf', 'docs-pdf'].map((dir) => json(new URL(`../data/${dir}/index.json`, HERE))) });
 }
 trimActivityTails(acts.items, usedAttachNames());   // 첨부 이름의 사이트 꼬리(용량·내려받은 횟수) 떼기 — 꼬리 때문에 문서로 안 읽히던 줄(2026-11-25 · attachment-link.mjs trimSiteTail) · 소급
 stripSiteChrome([acts.items]);   // 게시판 공통 링크 걷기(attachment-link.mjs) — 활동 글은 활동끼리 센다
@@ -842,13 +849,15 @@ if (chronic.length) {
 /* 대외활동·공모전 — 컨펌 대상이 아니다(제목+링크만 앱 '대외활동' 탭에 실린다). 상태와 새 글만 적는다. */
 lines.push(`### 🎯 대외활동·공모전 새 글 ${freshActs.length}건 → 앱 '대외활동' 탭 (data/activities.json · ${acts.items.length}건 게재 중)`);
 { /* 유료 관문 — 숨겨 둔 새 글은 아직 앱에 보이지 않는다(위 줄의 「앱 탭」이 사실과 다르지 않게 따로 적는다) */
-  const gatedNew = freshActs.filter((n) => n.paidGate).length, gatedAll = acts.items.filter((n) => n.paidGate && !n.paidOpen && !paidGateOpen(n, ACT_READ, todayIsoAct)).length;
+  const gatedNew = freshActs.filter((n) => n.paidGate).length, gatedAll = acts.items.filter((n) => n.paidGate && !n.paidOpen && !n.hidden && !paidGateOpen(n, ACT_READ, todayIsoAct)).length;   // 관리자가 숨긴 글은 유료 확인을 기다리는 글이 아니다
   if (gatedNew || gatedAll) lines.push(`- 🔒 유료 확인 전이라 숨겨 둔 글 ${gatedAll}건 (오늘 새 글 가운데 ${gatedNew}건 · AI 카드가 실리면 보입니다 · 사흘이 지나도 카드가 없으면 무료 값으로 보입니다)${actGateOn(CARD_CFG) ? '' : ' · 지금은 활동 스위치가 꺼져 있어 새 글에는 표시를 달지 않습니다'}`);
 }
 /* 첨부만 다시 살핀 글은 따로 적는다 — 「마감·발췌를 채웠다」에 섞으면 숫자가 사실과 다르다(리뷰 2026-11-25) */
 const left = actRereadLeft(acts.items);
 if (actBackfilled - actAttachBackfilled) lines.push(`- 🔁 전에 실린 글 ${actBackfilled - actAttachBackfilled}건의 원문을 다시 읽어 마감·발췌를 채웠습니다 (그중 서류 칸만 ${actDocsBackfilled}건 · 남은 ${left.fill}건은 다음 실행에)`);
+if (actDocsShrunk.length) lines.push(`- ⚠️ 서류 칸만 다시 읽어 서류 줄이 준 글 ${actDocsShrunk.length}건 — 원문을 열어 목록이 맞는지 보세요: ${actDocsShrunk.slice(0, 8).join(' · ')}${actDocsShrunk.length > 8 ? ' …' : ''}`);   // 리뷰 10차
 if (actAttachBackfilled) lines.push(`- 📎 열려 있는 글 ${actAttachBackfilled}건의 첨부를 다시 살폈습니다 (새로 찾은 파일 ${actAttachAdded}개 · 남은 ${left.attach}건은 다음 실행에)`);
+if (left.gaveUp) lines.push(`- ⏹ 다시 읽은 페이지가 두 번 그 글이 아니라 그만 연 글 ${left.gaveUp}건 — 자격 규칙 판(ACT_DETAILS_V)이 바뀌면 다시 연다(스크립트로 그리는 글·다른 글로 바뀐 주소)`);
 for (const r of actResults) {
   lines.push(`- **${r.name}** — ${r.status}`);
   for (const i of r.items) lines.push(`  - [${i.kind}] [${i.title}](${i.url})${i.deadlineHint ? ` — ⏰ ${i.deadlineHint}` : ''}`);

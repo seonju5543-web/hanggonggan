@@ -61,8 +61,15 @@ const NS_LABELS = [
   [/^(?:제출|구비|필수)\s?서류$/, '제출 서류'],
   [/^(?:기타\s?)?(?:관련\s?)?문의(?:처)?(?:\s?및\s?.*)?$|^전화$|^연락처$|^기타\s?사항\s?및\s?문의처$/, '문의'],
   [/^기타\s?사항$|^유의\s?사항$|^참고$/, '참고'],
+  [/^제목\s?대상$/, '대상'],   // 활동 글 제목에서 뗀 대상 괄호(activitySheetNotices) — 「대상」 이름표 그대로면 아래 NS_SKIP 이 빼서 화면 어디에도 안 남았다(2026-11-26)
 ];
 const NS_SKIP = /^(?:지원|신청|응모|모집|선발|추천)\s?(?:자격|대상|요건)$|^자격\s?요건$|^대상$/;
+/* 이름표 → 시트가 보이는 이름(같은 뜻은 한 이름 — 위 NS_LABELS) — 아래 noticeSummaryRows 와, 활동 카드 얹기의 묶음 열쇠(match-engine withActRead · 앱·what-shows 가 넘긴다)가 같이 쓴다 */
+function nsLabel(raw) {
+  const key = String(raw || '').replace(/\s+/g, '');
+  const hit = NS_LABELS.find(([re]) => re.test(key));
+  return hit ? hit[1] : String(raw || '').trim();
+}
 const NS_DANGLE = /(?:하고|하며|하여|이며|및|또는|으로|에서|,|\(|：|:|~|-|·)$/;
 /* 줄로 쪼개진 원문을 **읽을 수 있는 줄**로 (2026-10-16 개발자 "공고 안내에도 그냥 원문에서 절만 잘라서") — 글자는 그대로, 잇기만 한다
    · 납작한 표 `활동일시` ↵ `ㅇ 2026.10.18` → `활동일시 : 2026.10.18` (NS_BARE_LABEL — 이름표만 남은 줄은 다음 줄의 이름표다)
@@ -119,10 +126,8 @@ function noticeSummaryRows(lines) {
     const m = t.match(/^([가-힣A-Za-z0-9\s·]{1,16}?)\s*[:：](?!\d|\/\/)\s*(.+)$/) || t.match(/^[(（]([가-힣A-Za-z0-9\s·]{1,12})[)）]\s*(.+)$/) || t.match(/^([가-힣\s]{2,8})[)）]\s*(.+)$/);
     let label = '', body = t;
     if (m) {
-      const key = m[1].replace(/\s+/g, '');
-      if (NS_SKIP.test(key)) continue;
-      const hit = NS_LABELS.find(([re]) => re.test(key));
-      label = hit ? hit[1] : m[1].trim();
+      if (NS_SKIP.test(m[1].replace(/\s+/g, ''))) continue;
+      label = nsLabel(m[1]);
       body = m[2].trim();
     }
     if (!label && !NS_SENTENCE.test(body)) continue;   // 이름표 없는 줄은 문장이거나 알맹이가 있어야 한다(2026-10-16)

@@ -32,7 +32,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     if: github.ref_name == 'claude/nice-heisenberg-WESq5'
-    timeout-minutes: 50   # 단계 시한의 합(id 확인 1 + 스위치 1 + 글자 받기 15 + 카드 쓰기 12 + 최종 검토 12 + 기록 1 + 끝 1 = 43 + 받기·설치·묶음)보다 길게
+    timeout-minutes: 65   # 단계 시한의 합(id 확인 1 + 스위치 1 + 사전 관문 12 + 글자 받기 15 + 카드 쓰기 12 + 최종 검토 12 + 기록 1 + 끝 1 = 55 + 받기·설치·묶음)보다 길게
     env:
       PROBE_IDS: ${{ inputs.ids }}   # 🔴 입력은 env 로만 넘긴다(run 줄에 바로 끼우면 명령으로 읽힌다)
     steps:
@@ -40,6 +40,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # 🔴 파이썬 판 고정 (2026-11-27) — PaddleOCR 바퀴는 cp39~cp313 뿐인데 러너(ubuntu-26.04) 기본 파이썬이 그 밖이라 첫 시험 실행에서
+      #    `paddlepaddle==3.2.0 (from versions: none)` 으로 설치가 실패했고, 포스터·그림 4개를 못 읽어 글 셋이 글자 없이 시험됐다.
+      #    수집·원문 받기 로봇은 10-28 에 고정했는데 이 워크플로만 빠져 있었다(관문 test-collector 「PaddleOCR 앞에 파이썬 …」 — 이제 PaddleOCR 을 까는 워크플로 전부를 잰다).
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.12' }
       - run: npm i @anthropic-ai/sdk --no-audit --no-fund --silent
 
       - name: 시험할 글 id 확인
@@ -62,6 +67,18 @@ jobs:
             console.log(f, "· enabled:", c.enabled, "· activities.enabled:", c.activities.enabled, "(이 실행 안에서만 — 저장하지 않는다)");
           }'
 
+      # 부르기 전에 안전장치를 가짜 응답으로 시험한다(돈 0) — 예약 워크플로(card-read.yml)와 같은 사전 관문(최종 리뷰 2026-11-26).
+      # 스위치·상한·「같은 원문은 다시 안 읽는다」가 무력해졌거나 결과 파일이 깨져 있으면 여기서 멈춘다 · 🔴 pipefail — 안 걸면 이 단계의 성패가 tail 의 것이 된다
+      # 🔴 스위치를 켠 바로 뒤(켜진 상태로 잰다) · 원문 글자 받기 **앞** — 뒤에 두면 관문이 빨개도 지정한 글의 사이트를 이미 두드린 뒤다(리뷰 3차)
+      - name: 사전 관문 (가짜 응답 — 돈 0)
+        timeout-minutes: 12
+        run: |
+          set -o pipefail
+          node verify/test-collector.mjs | tail -40
+          node verify/audit-data.js | tail -15
+          node collector/card-read.mjs --check
+          node collector/card-read.mjs --activities --check
+
       # 지정한 글만 받는다(ACT_TEXT_IDS — 다른 글의 사이트는 두드리지 않는다 · collector/activity-docs.mjs). 못 받으면 그것이 시험 결과다(다음 단계가 「원문 없음」으로 건너뛴다)
       - name: 원문 글자 받기 (무료)
         timeout-minutes: 15
@@ -75,7 +92,7 @@ jobs:
           pip install olefile --quiet
           python3 collector/hwp-bodytext.py collector/act-files || true
           sudo apt-get install -y -qq poppler-utils
-          pip install --quiet paddlepaddle==3.2.0 paddleocr==3.3.3 || echo "::warning::PaddleOCR 설치 실패 — 그림 글자 없이 계속"
+          pip install --quiet paddlepaddle==3.2.0 paddleocr==3.3.3 || { touch /tmp/paddle-install-failed; echo "::warning::PaddleOCR 설치 실패 — 그림 글자 없이 계속"; }   # 표식은 아래 「기록」이 시험 요약에 적는다 — 경고 한 줄만으로는 「시험 성공」에 묻힌다(2026-11-27 첫 시험)
           python3 collector/paddle-ocr.py collector/act-files --budget-sec=180 || echo "::warning::PaddleOCR 실패 — 그림 글자 없이 계속"
           node collector/activity-docs.mjs --apply
 
@@ -108,6 +125,7 @@ jobs:
         run: |
           {
             echo "## 대외활동 유료 시험 — ${IDS:-id 없음}"
+            if [ -f /tmp/paddle-install-failed ]; then echo "⚠️ 그림 글자 엔진(PaddleOCR)을 못 깔아 포스터·그림 글자 없이 읽었습니다 — 포스터에 내용이 있는 글은 결과가 실제보다 나쁩니다(실행 로그를 보세요)"; echo; fi
             node collector/card-read.mjs --activities --stats
             echo
             echo '```'

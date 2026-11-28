@@ -25,8 +25,25 @@ export const DOC_HEAD = /(제출\s*(할\s*)?서류|구비\s*서류|신청\s*서�
 const NEXT_HEAD = /^\s*(?:[\[(【〔]?\s*)?(?:[\d①-⑳]+\s*[.)]?\s*|[가-힣]\s*[.)]\s*|[-–—•▪▶▷◆◇○●■□▣★♦⇒‡◦∙❍◎￭·ㆍ*ㅇ]\s*)?(신청\s*방법|신청\s*기간|접수\s*기간|접수\s*방법|제출\s*방법|제출\s*기한|제출\s*처|문의|유의\s*사항|기타|선발\s*(인원|방법|절차|일정)|지원\s*자격|신청\s*자격|지급|심사|발표|지원\s*내용|장학\s*금액|지원\s*금액|일정|향후|결과)/;
 /* ③ 기호를 뗀 줄의 다음 절 머리 — NEXT_HEAD 와 같은 낱말(앞 기호 목록이 닫혀 있어 ※ | ◤ < 「 뒤의 머리를 못 보던 것) */
 const NEXT_HEAD_BARE = /^(신청\s*절차|접수\s*(장소|처)|신청\s*방법|신청\s*기간|접수\s*기간|접수\s*방법|제출\s*방법|제출\s*기한|제출\s*처|문의|유의\s*사항|기타|선발\s*(인원|방법|절차|일정)|지원\s*자격|신청\s*자격|지급|심사|발표|지원\s*내용|장학\s*금액|지원\s*금액|일정|향후|결과)/;
-const BULLET = /^[\s\-–—•▪▶▷◆◇○●■□▣★♦⇒‡◦∙❍◎￭·ㆍ*ㅇ√]+|^\s*[\[(【〔]?\s*(?:\d{1,2}\s*[.)\]】〕]|[①-⑳]\s*[.)\]】〕]?|[가나다라마바사아자차카타파하]\s*[.)\]】〕])\s*/;
+/* 🔴 여는 괄호가 있으면 닫는 괄호까지 와야 글머리다 — 「(②초본이 부·모일 경우) …」 의 「(②」 를 떼어 괄호가 깨졌다(2026-11-26 리뷰 7차) ·
+   숫자 글머리 뒤에 빈칸과 또 「숫자.」 가 오면 날짜다(「10. 1. 이후 …」 — 떼면 10월이 사라진다 · 리뷰 8차) */
+/* 번호처럼 보여도 번호가 아닌 자리(두 겹이 같이 쓴다 · 리뷰 8·9차) — 뒤에 범위(~)·참조 말(또는·의·에·중)·때 말(이후·이전·기준·까지·부터·현재)이 오거나,
+   붙여 쓴 날짜 뒤에 그런 말이 온다(「10.1. 이후」·「12.31. 기준」) · NOT_DATE — 숫자 글머리 뒤 빈칸 + 「숫자.」 는 날짜다(「10. 1. 이후」 · 날짜는 「숫자.」 꼴뿐 — 「1. 1) 신청서」 는 날짜가 아니다) */
+const NOT_MARK = String.raw`(?!(?:과|와|및)\s|\s*(?:\d{1,2}\s*\.\s*)*(?:[~∼〜～\-–,，·ㆍ/]|(?:또는|의|에|중|부터|까지)\s|(?:과|와|및)\s*(?:\d|[①-⑳]|[(（]\s*\d|[가나다라마바사아자차카타파하]\s*[.)]))|\s*(?:\d{1,2}\s*\.\s*)+(?:이후|이전|기준|까지|부터|현재))`;   // 때 말은 날짜 숫자 뒤에서만(「③ 이전 학기 성적증명서」 의 ③ 은 번호다) · 「과·와·및」 은 번호에 바로 붙어 빈칸이 오거나(「1.과 같은 …」 · 리뷰 14차) 뒤에 번호가 또 올 때만 참조(「1. 과 사무실 확인서」 의 「과」 는 학과 · 리뷰 13차)
+/* 동그라미·가.·(1)·「1)」·「3]」 번호의 막음 — 범위·참조 말만(이 번호는 날짜의 앞 숫자일 수 없다 · 때 말 막음까지 걸면 「가. 10. 1. 이후 …」 의 「가.」 가 남았다 · 리뷰 10차 · 닫는 괄호 번호 「1) 10. 1. 이후 …」 도 같다 · 리뷰 11차) · 「1.」 은 날짜의 앞 숫자일 수 있어 때 말까지 막는다(NOT_MARK) */
+const NOT_REF = String.raw`(?!(?:과|와|및)\s|\s*(?:[~∼〜～\-–,，·ㆍ/]|(?:또는|의|에|중|부터|까지)\s|(?:과|와|및)\s*(?:\d|[①-⑳]|[(（]\s*\d|[가나다라마바사아자차카타파하]\s*[.)])))`;   // 참조 말 — 부터·까지 · 쉼표·가운뎃점·빗금(「1) 부터 3) 까지」·「1), 2)」 — 떼면 뜻이 바뀐다 · 리뷰 12차) · 「과·와·및」 은 번호에 바로 붙어 빈칸이 오거나(「①과 같은 양식의 추천서」 · 리뷰 14차) 뒤에 번호가 또 올 때만(「1)과 2) 중」 · 띄어 쓴 「1) 과 사무실 …」 은 번호를 뗀다 · 리뷰 13차) · 「1) 과제 계획서」 는 그대로 뗀다
+const NOT_DATE = String.raw`(?!\s+\d{1,2}\s*\.(?!\d))`;
+const BULLET = new RegExp(String.raw`^[\s\-–—•▪▶▷◆◇○●■□▣★♦⇒‡◦∙❍◎￭·ㆍ*ㅇ√◽◾▫‣▸▹►‒◈◤]+|^\s*(?:[\[(【〔]\s*(?:\d{1,2}|[①-⑳]|[가나다라마바사아자차카타파하])\s*[)\]】〕]${NOT_REF}|[\[(【〔]\s*(?:\d{1,2}|[①-⑳]|[가나다라마바사아자차카타파하])\s*\.${NOT_MARK}|\d{1,2}\s*\.${NOT_DATE}${NOT_MARK}|\d{1,2}\s*[)\]】〕]${NOT_REF}|[①-⑳]\s*[.)\]】〕]?${NOT_REF}|[가나다라마바사아자차카타파하]\s*[.)\]】〕]${NOT_REF})\s*`);
+/* 둘째 겹 번호(「라 . 4. …」·「• 1. …」·「5.1. …」) — 번호 뒤에 빈칸이 올 때만 · 여는 괄호로 시작하는 것은 건드리지 않는다(리뷰 7차) */
+/* 🔴 날짜·범위·참조는 떼지 않는다 — 뒤에 「숫자.」(날짜 「10. 1.」)·물결표·「또는 」·「의 」·「에 」가 오면 번호가 아니다(「○ 10. 1. 이후 발급분 …」 의 10월이 사라졌다 · 리뷰 8차) */
+const BULLET2 = new RegExp(String.raw`^(?:\d{1,2}\s*\.${NOT_DATE}${NOT_MARK}|(?:\d{1,2}\s*\)|[①-⑳]|[가나다라마바사아자차카타파하]\s*[.)])${NOT_REF})\s+(?=\S)`);
 const DOC_WORD = /\d\s*(?:부|매|통)(?![가-힣])|서|증명|사본|원본|통장|신분증|사진|등본|확인|계획|추천|동의|지원|신청|소개|이력|포트폴리오|성적|재학|졸업|가족|소득|수급/;
+/* 첫 거름에만 더하는 서류 낱말(전부터 빠져 있던 것 · 리뷰 9차) — 「외국인등록증 스캔본」(서강대 삼성꿈 · 열린 공고)·「등록금 납입영수증」·「원천징수영수증」 이 빠졌다.
+   🔴 DOC_WORD 에 넣지 않는다 — 한 줄 가르기도 그 목록을 써서 OCR 표 줄이 조각났다(리뷰어 실측) */
+const FIRST_TAIL = String.raw`(?:\s*(?:사본|원본|스캔본|출력본|출력물|양면|앞면\s*(?:및|과|[·ㆍ/,])?\s*뒷면|앞\s*[·ㆍ/,]?\s*(?:뒷?면|뒤(?:\s*면)?)))?\s*(?:\d\s*(?:부|매|통|장))?\s*(?:[(（][^()（）]*[)）])?`;   // 서류 이름 뒤에 붙어도 되는 꼬리 — 사본·원본·스캔본·출력본·출력물·양면·앞면·「앞면(및·과·,·/) 뒷면」·앞·뒤(앞/뒷면 · 앞, 뒷면)·「n부·n장」·괄호 하나(리뷰 13·14차)
+const DOC_WORD_FIRST = new RegExp(String.raw`(?:영수증|등록증)${FIRST_TAIL}(?:\s*(?:또는|혹은|및)\s*(?:[^\s(（]+\s+)?[^\s(（]*(?:증|카드|여권|권|서|본|전표|증빙)${FIRST_TAIL})?(?:\s*등)?\s*[.。]?\s*$`);   // 받는 판단 — 줄이 영수증·등록증 서류 이름으로 끝날 때만(뒤에 꼬리 하나 · 「또는·혹은·및 + 둘째 서류 이름(낱말 둘까지 · 서류 끝말 증·카드·여권·권·서·본·전표·증빙)」 · 끝의 「등」 · 끝 마침표(리뷰 14차)) · 「기부금 영수증 발행」·「… 영수증 및 감사장」·「… 및 월 5만원」 은 안내 조각이다(리뷰 10·12·13차 — 「원」 은 돈 금액만 들여보내 뺐다 · 「…증명원」 은 「증명」 낱말로 통과) · 「스캔본」 낱말만으로는 서류가 아니다(앞 줄에서 이어진 조각 「페이지(특약사항 포함) 스캔본」)
+const DOC_WORD_LOOSE = /영수증|등록증/;   // 끊는 판단만 — 30자 넘는 줄에 이 낱말이 있고 안내 문장이 아니면 목록을 끊지 않는다(받는 판단 DOC_WORD_FIRST 로 끊으면 꼴에 딱 맞지 않는 긴 영수증·등록증 줄에서 뒤 서류까지 사라졌다 · 리뷰 12·13차)
+const DOC_WORD_EXTRA = /초본|기록부|증빙/;   // 첫 거름에만 더하는 낱말 둘째 묶음(전부터 빠져 있던 것 · 리뷰 15차) — 「⑥ 주민등록초본」·「⑤ 생활기록부」·「경제적 여건 증빙 (해당자)」 줄이 버려졌다(통영시 장학금 · 저장 원문에서 바뀌는 목록 31개 · 더해지는 줄 40 — 대부분 진짜 서류지만 묶음 제목(「경제적 여건 증빙 (해당자)」)·두 줄로 쪼개진 서류(「… 주민등록초본 혹은」)·쪽 제목 몇 줄이 섞인다 · 리뷰 16차가 셈) · 🔴 DOC_WORD 에 넣지 않는다(한 줄 가르기가 조각난다) · 자격증·수료증·합격증은 넣지 않는다(「5. 대상 자격증 및 자격증별 장학금」 절 머리가 서류가 됐다 — 리뷰어 실측)
 export const WRITE_DOC = /자기소개서|자소서|학업계획서|수학계획서|연구계획서|활동계획서|사유서|지원\s*동기|에세이|포부|소개서|계획서/;
 const APPLY_DOC = new RegExp(WRITE_DOC.source.replace('사유서|', ''));   // 사유서를 뺀 작성형 서류(자기소개서·계획서…) — freeFormBasis
 export const FREE_FORM = /자유\s*(양식|서식|형식)|별도\s*(의\s*)?(양식|서식)(은|이)?\s*(없|무)|(양식|서식)\s*(은|이)?\s*(없음|없습니다|무)|서식\s*자유|자유롭게\s*작성|양식\s*자유|형식\s*자유/;
@@ -42,7 +59,7 @@ const NOT_DOC = /☎|https?:\/\/|www\.|\d{2,4}-\d{3,4}-\d{4}|(기일|기간|마�
    🔴 이미 실린 글에도 건다 — 활동은 collect.mjs(sanitizeDocs) · 정식 등록은 docs-fill.mjs(scrubDocuments · 로봇이 채운 칸만) */
 const DOC_NOUN_IN = '(?:증명|증빙|사본|원본|신청서|지원서|원서|확인서|동의서|추천서|계획서|소개서|사유서|서약서|통장|등본|초본|신분증|사진|성적표|통지서|이력서|포트폴리오)';
 /* 🔴 끝말(불가·제외·심사)·「서류심사」·「… 신청 안내」 규칙은 **서류 이름이 없는 줄**에만 — 「주민등록등본 1부 - 외국인 제외」·「재학증명서(휴학생 제외」·「서류심사용 자기소개서」는 서류다(리뷰 2026-11-17) */
-export const DOC_JUNK = new RegExp(String.raw`\bTEL\b|\bFAX\b|[(（]\s*0\d{1,2}\s*[)）]\s*\d{3,4}[.\-\s]\d{4}|^\d{5}\s|홈페이지\s*\|\s|관리되오니|문의는\s*해당|^(?!.*${DOC_NOUN_IN}).*(?:서류\s*반환|서류\s*심사|심사\s*(?:기준|없이)|(?:신청|모집|선발)\s*안내\s*$|(?:불가|제외함?|심사)\s*$|(?:공통\s*사항|선발\s*원칙|유의\s*사항)\s*$|(?:니다|주세요|으니|바랍니다)\.?\s*$)`, 'i');   // 「| 지원자 유의사항」(머리글) · 「… 확인해 주세요.」(문장) — 리뷰 11-17
+export const DOC_JUNK = new RegExp(String.raw`\bTEL\b|\bFAX\b|[(（]\s*0\d{1,2}\s*[)）]\s*\d{3,4}[.\-\s]\d{4}|^\d{5}\s|홈페이지\s*\|\s|관리되오니|문의는\s*해당|^(?!.*${DOC_NOUN_IN}).*(?:서류\s*반환|서류\s*심사|심사\s*(?:기준|없이)|(?:신청|모집|선발)\s*안내\s*$|(?:불가|제외함?|심사)\s*$|(?:공통\s*사항|선발\s*원칙|유의\s*사항)\s*$|(?:니다|주세요|으니|바랍니다)\s*\.?\s*$)`, 'i');   // 마침표 앞 빈칸도(「… 주세요 .」 — 한글·PDF 글자 · 리뷰 12차)   // 「| 지원자 유의사항」(머리글) · 「… 확인해 주세요.」(문장) — 리뷰 11-17
 const INSTRUCTION_END = /(합니다|하세요|하시기\s*바랍니다|바람|할\s*것|필요|금지|제출|참조|참고|확인)\s*\.?\s*$/;   // 끝 마침표가 있어도 지시문이다(2026-11-15)
 /* 안내 문장 끝 (2026-11-15 · 실데이터 1,183줄 분류) — 「서류 미비자는 … 제외됩니다.」「관련 서류는 반환하지 않음」「서류심사 진행 예정」「직인이 표기된 공식 증명서만 인정」.
    서류 이름은 명사구다. 단 「봉사활동 확인서 - 해당자에 한함」「총장 추천서 : 첨부 양식」 처럼 **서류 이름 뒤에 가름표로 조건이 붙은 줄**은 서류다(앞 조각에 서류 명사가 있으면 둔다). */
@@ -51,25 +68,39 @@ const SENTENCE_END = /(니다|바랍니다|않음|않는다|않으며|불가능?
 const CATEGORY_END = /(자|학생|방법|기준|대상|구분|내용|발급처|발급\s*방법|사항|시스템|학교|가정|계층)$/;
 /* 서류 절 머리 그 자체(「신 청 (구 비) 서 류」「제출서류 및 발급 방법」) — 괄호·빈칸을 떼면 이름표뿐인 줄 */
 const PURE_HEAD = /^(제출(할)?|구비|신청|필요|첨부|접수|주요|필수|선택|공통|추가|기본)*서류(목록|안내|및(발급)?방법|및제출방법)?[:：]?$/;
-const isNoteSentence = (core) => {
-  if (!SENTENCE_END.test(core)) return false;
-  const seg = core.split(/\s[-–—:：]\s|\s*[:：|※]\s*/);
-  return !(seg.length > 1 && seg[0].length <= 60 && DOC_NOUN.test(seg[0]));
-};
+/* 서류 이름(서류 명사 · 영수증·등록증 이름)인가 · 서류 이름 뒤에 가름표로 조건을 단 줄인가(「봉사활동 확인서 - 해당자에 한함」·「외국인등록증 앞·뒤 - … 해당자에 한함」 — 리뷰 14차가 영수증·등록증 이름도 받게 했다) */
+const docHead = (x) => DOC_NOUN.test(x) || DOC_WORD_FIRST.test(x);
+const NOTE_SPLIT = /\s[-–—:：]\s|\s*[:：|※]\s*/;   // 서류 이름 뒤 조건을 가르는 가름표 — 띄어 쓴 줄표·콜론 · 붙여 쓴 콜론·세로줄·※(첫 거름·docWithNote 가 같이 쓴다 · 리뷰 15차)
+const docWithNote = (x) => { const seg = String(x).split(NOTE_SPLIT); return seg.length > 1 && seg[0].length <= 60 && docHead(seg[0]); };
+const isNoteSentence = (core) => SENTENCE_END.test(core) && !docWithNote(core);
+/* 끊기 판단용 안내 문장 — 문장 끝말로 끝나고 「서류 이름 + 조건」 꼴이 아니다(「… 현금영수증 발급을 원하시는 분은 … 연락 바랍니다」 는 안내 · 리뷰 13·14차) */
+const isGuideSentence = (x) => (SENTENCE_END.test(x) || INSTRUCTION_END.test(x) || /(니다|주세요|으니|바랍니다)\s*\.?\s*$/.test(x)) && !docWithNote(x);
 /* 소제목(「필수 제출 서류」「추가 제출 가능 서류 (…)」「지원 분야별 필수 제출 자료」) — 서류 이름이 아니다: 서류·자료로 끝나고 구체적인 서류 낱말이 없다 */
 const DOC_NOUN = /증명|증빙|사본|원본|신청서|지원서|원서|확인서|동의서|추천서|계획서|소개서|사유서|서약서|통장|등본|초본|신분증|사진|성적표|통지서|통보서|이력서|진단서|신고서|명세서|영수증|기록부|자격증|수료증|합격증|기획서|설명서|제안서|포트폴리오|증$|[가-힣](?<!에|로|부터|으로)서(?=\s*(\d\s*[부매통]|[(\[<【〈]|$))/;   // …서로 끝나는 서류 이름(내역서·기술서·진술서) — 「…에서」「…로서」는 아니다
-const isSubHead = (c) => { const bare = (/^[\[(【〔]/.test(c) && /[\])】〕]$/.test(c)) ? c.slice(1, -1).trim() : c; const core = bare.replace(/\s*[\[(【〔][^\])】〕]*[\])】〕]\s*$/, '').trim(); return /(서류|자료)$/.test(core) && !DOC_NOUN.test(core); };
-const isDocLike = (c) => {
-  if (!DOC_WORD.test(c) && !MEDIA_DOC.test(c)) return false;            // 공모전 제출물(작품·영상·PPT)도 서류다
+/* 소제목의 끝 괄호가 **안내 말**이면(※ 로 시작한다 · 「아래」 서류를 가리킨다) 그 괄호의 서류 낱말로 소제목을 풀지 않는다(「자격 확인 서류 (※ 모든 증명서는 … 인정)」 · 리뷰 9차).
+   🔴 「중 택1·중 1부·중 하나·발급분·가능·인정」 은 안내 말이 아니다 — 「학적 서류(재학증명서 또는 휴학증명서 중 1부)」 는 필수 서류 한 줄이다(그 낱말까지 넣었더니 소제목으로 빠졌다 · 리뷰 10차) */
+const GUIDE_PAREN = /^\s*[※*]|아래/;
+const isSubHead = (c) => {
+  const bare = (/^[\[(【〔]/.test(c) && /[\])】〕]$/.test(c)) ? c.slice(1, -1).trim() : c;
+  const m = bare.match(/\s*[\[(【〔]([^\])】〕]*)[\])】〕]\s*$/);
+  const core = (m ? bare.slice(0, m.index) : bare).trim();
+  if (!/(서류|자료)$/.test(core) || DOC_NOUN.test(core)) return false;
+  /* 괄호 안에 구체적인 서류 이름이 있으면 서류다(「소득분위서류(… 지원구간 통지서)」 · 리뷰 8차) — 안내 괄호는 빼고 */
+  return !(m && DOC_NOUN.test(m[1]) && !GUIDE_PAREN.test(m[1]));
+};
+const isDocLike = (c, full = c, inlineHead = false) => {   // full — 80자 넘어 괄호 앞에서 자른 줄의 원래 글자(소제목 판정은 괄호까지 보고 한다 · 리뷰 9차) · inlineHead — 「제출서류: …」 머리줄에 붙은 글자(리뷰 16차)
+  const firstWord = DOC_WORD.test(c) || DOC_WORD_FIRST.test(c) || DOC_WORD_FIRST.test(c.split(NOTE_SPLIT)[0].trim()) || MEDIA_DOC.test(c);
+  /* 초본·기록부·증빙 낱말로만 들어오는 줄 — 머리줄에 붙은 요약(「제출서류: 증빙자료 일체(아래 표 참조)」 — 아래 진짜 목록을 가렸다)과 「… 시 …」 설명(「주민등록초본 발급 시 …」·「증빙 미제출 시 …」)은 아니다(리뷰 16차) */
+  if (!firstWord && !(DOC_WORD_EXTRA.test(c) && !inlineHead && (!/\s시\s/.test(dropBracketed(c)) || docWithNote(c)))) return false;   // 「주민등록초본 - 세대 분리 시 제출」 은 서류(조건 안의 「 시 」 · 리뷰 16차 확인)   // 공모전 제출물(작품·영상·PPT)도 서류다 · 가름표 앞이 영수증·등록증 이름이어도(「… 납입영수증 - 전액 납부자에 한함」·붙여 쓴 「…: …」·「… | …」 · 리뷰 14·15차) · 초본·기록부·증빙(리뷰 15차)
   if (c.replace(/\s/g, '').length < 4 && !DOC_NOUN.test(c)) return false;   // 「신청서」「등본」 같은 짧은 이름은 두고 OCR 조각(「서재다」)만 뺀다
   /* 괄호로 시작하는 줄은 앞 서류의 설명이다 — 단 괄호 뒤에 서류 이름이 오는 줄은 서류다(「(필수) 장학금 신청서 1부」「(해당자만) 수능성적표 사본」 · 2026-11-18 · docs-fill 을 합치며 잃었다) */
   if (/^[(（]/.test(c) && !DOC_NOUN.test(c.replace(/^[(（][^)）]*[)）]\s*/, ''))) return false;
-  if (HEAD_ONLY.test(c) || FILE_NOTE.test(c) || isSubHead(c)) return false;
+  if (HEAD_ONLY.test(c) || FILE_NOTE.test(c) || isSubHead(full)) return false;
   if (NOT_DOC.test(c) && !(/^\d{4}\s*[.년]/.test(c) && !/☎|https?:|www\.|\d{2,4}-\d{3,4}-\d{4}|[:：]/.test(c) && DOC_NOUN.test(c))) return false;   // 「2026 년 2 학기 학자금 지원구간 확인서 1부」 — 연도로 시작하는 서류 이름은 날짜 줄이 아니다
   if (DOC_JUNK.test(c)) return false;
   /* 서류 이름 뒤의 ※ 곁말(「국가근로장학생지원서 1부 ※지도교수 추천서는 공란으로 제출(…)」)은 판정에서 뗀다 — 앞 조각이 서류 이름이면 그 조각으로 본다 */
   const beforeNote = c.split(/\s*※|\s+[-–→]\s+/)[0].trim();   // 「통지서 1부(직인 필수) - 발급 방법은 12p 참고」「통장사본 1부 → 수령 통장…」
-  const base = (beforeNote !== c && DOC_NOUN.test(beforeNote)) ? beforeNote : c;
+  const base = (beforeNote !== c && docHead(beforeNote)) ? beforeNote : c;
   const core = base.replace(/\s*[\[(【〔][^\])】〕]*[\])】〕]\s*$/, '').trim();   // 꼬리 괄호(「(샘플 참고하여 작성)」)는 설명이다
   if (INSTRUCTION_END.test(core)) return false;
   const core2 = core.replace(/[\s|ㆍ·•]+$/, '').replace(/\s*[(（][^)）]*$/, '').trim();   // 끝의 표 칸 막대·닫히지 않은 괄호는 떼고 본다
@@ -89,7 +120,8 @@ const isDocLike = (c) => {
 function cleanDoc(line) {
   /* 띄어쓰기 다듬기 — 원문 글자는 그대로, 빈칸만: 「1 부」→「1부」 · 「( 첨부양식 )」→「(첨부양식)」 (HWP·PDF 에서 뽑은 글자는 낱자 사이가 벌어진다 ·
      2026-11-18 docs-fill 을 이 규칙으로 합치자 74건이 「성적증명서 1 부」로 나빠졌다 — 옛 사본 tidyDoc 이 하던 것을 이 한 곳으로) */
-  return decodeEntities(String(line || '')).replace(BULLET, '').replace(/\s+/g, ' ').replace(/[,;、]\s*$/, '')
+  /* 🔴 기호를 푼 **뒤에** 앞뒤 빈칸을 깎고 글머리를 뗀다 — 「&emsp;1) …」 은 풀면 앞이 빈칸이라 글머리 지우개가 그 빈칸만 먹고 「1)」 이 남았다(2026-11-26 리뷰 6차 · 고려대 세종 저장 원문) */
+  return decodeEntities(String(line || '')).trim().replace(BULLET, '').replace(BULLET2, '').replace(/\s+/g, ' ').replace(/[,;、]\s*$/, '')
     .replace(/(\d)\s+(부|매|통|장|부씩)(?=\s|$|[(\[,.·])/g, '$1$2').replace(/([(\[【〔<〈])\s+/g, '$1').replace(/\s+([)\]】〕>〉])/g, '$1').trim();
 }
 /* 절 머리 자체·표 머리(「구 비 서 류」)·너무 짧은 조각(OCR 「서재다」)·파일 이름 안내는 서류가 아니다 */
@@ -167,6 +199,17 @@ function leadMark(l) {
   return { kind: '', n: 0 };
 }
 const sameStep = (head, mk) => !!head.kind && mk.kind === head.kind && (!/num$/.test(mk.kind) || mk.n > head.n);
+/* 「이전·다음·처음」 으로 시작하는 줄이 서류 줄인가(게시판 아래 탐색 줄·이웃 글 줄이 아니다 · 리뷰 11~15차) — 서류 명사가 있어야 하고 「이전·다음 + 글·게시」 는 늘 탐색 줄.
+   · 목록 번호(가.·1.·①·(1)·로마 숫자)가 붙은 줄은 서류 줄이다(「라. 다음 [별표 1]의 증빙서류 중 …」·「나. 처음 신청자 : 자기소개서 1부」 — 번호 붙은 이웃 글 줄은 없다)
+   · 글머리(서류 이름에서 떼는 BULLET 과 같은 기호)만 있거나 번호 없이 「n부」 같은 수만 있는 줄은 — 이전·다음·처음 바로 뒤가 가름표가 아니고(「• 다음 : …」·「- 이전 | …」)
+     이웃 글 제목 끝말(안내·모집·결과·공고·선발·발표·공지)로 끝나지 않을 때만(「· 이전 2026 … 제출 안내」 · 리뷰 15차) */
+const NUM_MARK_KINDS = /^(?:num|rnum|pnum|kor|circ|rom)$/;
+function navDocLine(l, bare) {
+  if (!/^(?:이전|다음|처음)\s/.test(bare) || !DOC_NOUN.test(bare) || /^(?:이전|다음)\s*(?:글|게시)/.test(bare)) return false;
+  if (NUM_MARK_KINDS.test(leadMark(l).kind)) return true;
+  if (!(BULLET.test(l) || /^sym/.test(leadMark(l).kind) || /\d\s*(?:부|매|통)(?![가-힣])/.test(bare))) return false;   // 글머리 — BULLET 의 기호와 leadMark 의 기호(※·◈·◤ …) 둘 다(「※ 처음 신청하는 학생은 자기소개서를 함께 제출」 에서 목록이 끝났다 · 리뷰 16차)
+  return !/^(?:이전|다음|처음)\s*[:：|\[\]<>〈〉]/.test(bare) && !/(?:안내|모집|결과|공고|선발|발표|공지)\s*$/.test(bare);
+}
 /* …사항·비고 머리(짧은 줄) — 「지원자 유의사항」「서류 제출 시 유의사항」「참고사항」「비 고」 */
 const NOTE_HEAD = (bare) => {
   const n = bare.replace(/\s/g, '').length;
@@ -174,18 +217,33 @@ const NOTE_HEAD = (bare) => {
   return n <= 20 && /(확인\s*사\s*항|비\s*고)\s*[:：]?\s*$/.test(bare) && !DOC_NOUN.test(bare);
 };
 
+/* 「선택 제출 자료 (포트폴리오 등)」 — 괄호의 예시 서류(쉼표로 가른 이름 · 끝의 「등」 은 뗀다)가 모두 아래 줄에 그대로 또 나오면 소제목이다(리뷰 9차) */
+const listedBelow = (d, below) => {
+  const m = String(d).match(/^(.*?)\s*[\[(【〔]([^\])】〕]*)[\])】〕]\s*$/);
+  if (!m || !/(서류|자료)$/.test(m[1].trim()) || DOC_NOUN.test(m[1])) return false;
+  const flat = (x) => String(x).replace(/\s+/g, '');
+  const names = m[2].split(/[,，]/).map((x) => flat(x.replace(/\s*등\s*$/, ''))).filter((x) => x.length >= 2);
+  return names.length > 0 && names.every((n) => below.some((b) => flat(b).includes(n)));
+};
+/* 조건 괄호 줄 — 「(군 복무, 휴학 등으로 … 소득분위가 없을 경우 아래 대체 서류 제출)」: 아래 서류가 **언제** 필요한지 말한다. 빼면 대체 서류가 모두 필수로 보였다
+   (두산연강 · 고려대 세종 · 리뷰 9차 · 원문 글자 그대로 한 줄) */
+const COND_PAREN = /^[(（][^)）]*(?:경우|때)[^)）]*(?:아래|대체)[^)）]*제출[^)）]*[)）]/;
+
 function listFrom(lines, start, inline, headMark) {
   const out = [];
-  const push = (s) => { for (const p of splitInline(s)) {
+  const push = (s, inlineHead = false) => { for (const p of splitInline(s)) {
     let c = cleanDoc(p);
+    const cond = c.match(COND_PAREN);   // 조건 괄호 줄은 괄호 그대로 한 줄(아래 대체 서류가 언제 필요한지)
+    if (cond) { if (!out.includes(cond[0])) out.push(cond[0]); continue; }
+    const full = c;
     if (c.length > 80 && /[(（]/.test(c)) c = c.slice(0, c.search(/[(（]/)).trim();   // 「라. 일시적 가계곤란 입증서류(채무변제 상환내역 확인서, …, 진단서 등)」 — 괄호 앞 이름은 살린다(리뷰)
-    if (c.length >= 2 && c.length <= 80 && isDocLike(c) && !out.includes(c)) out.push(c);
+    if (c.length >= 2 && c.length <= 80 && isDocLike(c, full, inlineHead) && !out.includes(c)) out.push(c);
   } };
-  if (inline) push(inline);
+  if (inline) push(inline, true);   // 머리줄에 붙은 글자 — 새 낱말(초본·기록부·증빙)로는 받지 않는다(리뷰 16차)
   const inlineHit = out.length > 0;   // ④ 한 줄 목록이 실제로 서류를 냈을 때만 '아래는 서류 이름만' — 「6. 신청서류 : 각 학과 사무실로 원본 제출」 아래 표는 그대로 읽는다
   let blanks = 0;
   for (let i = start + 1; i < lines.length && out.length < MAX_DOCS; i += 1) {
-    const l = decodeEntities(lines[i]);   // 「&bull; 인정 불가: …」 — 기호를 풀고 본다(리뷰 2026-11-18)
+    const l = decodeEntities(lines[i]).trim();   // 「&bull; 인정 불가: …」 — 기호를 풀고 본다(리뷰 2026-11-18) · 🔴 푼 뒤 앞뒤 빈칸도 깎는다 — 줄 맨 앞을 보는 아래 판정(※·•·-)이 「&emsp;&emsp;※ …」 곁말을 놓쳤다(리뷰 7차)
     if (!l) { blanks += 1; if (blanks >= 2 && out.length) break; continue; }
     blanks = 0;
     const bare = stripLead(l);
@@ -195,23 +253,26 @@ function listFrom(lines, start, inline, headMark) {
     if (isDocHeadLabel(l)) continue;                                                         // 또 다른 서류 머리(우대 증빙 표 뒤의 본 목록 등) — 이어 읽는다
     if (sameStep(headMark, leadMark(l)) && !DOC_NOUN.test(bare)) { if (out.length) break; continue; }   // ② 같은 단계의 새 절(머리 바로 아래 같은 단계 안내·소제목이면 건너뛴다 · 리뷰)
     if (bare.replace(/\s/g, '').length <= 12 && NEXT_HEAD_BARE.test(bare.replace(/\s/g, ''))) break;   // 띄어 쓴 표 머리 「1. 신 청 자 격」
-    if (/^(이전\s*글|다음\s*글|윗\s*글|아랫\s*글|목록(\s*보기)?|최근\s*게시물|최신\s*글|관련\s*게시물|다음|이전|처음|맨\s*위로|TOP)(\s|[:：]|$)/i.test(bare)) break;   // 게시판 아래 탐색 줄(서울대 「목록보기 / 다음 / 이전」 · 리뷰 2026-11-18)
+    if (/^(이전\s*글|다음\s*글|윗\s*글|아랫\s*글|목록(\s*보기)?|최근\s*게시물|최신\s*글|관련\s*게시물|다음(?!\s*(?:학기|학년))|이전(?!\s*(?:학기|학년))|처음|맨\s*위로|TOP)(\s|[:：]|$)/i.test(bare)
+      && !navDocLine(l, bare)) break;   // 게시판 아래 탐색 줄(서울대 「목록보기 / 다음 / 이전」 · 2026-11-18) · 「이전·다음·처음 + 서류 이름」 줄인지는 navDocLine 한 곳(리뷰 11~15차) · 「이전 학기·다음 학년」 은 번호가 없어도 서류다(리뷰 11차)
     if (/^(학교\s*소개|대학\s*소개|[가-힣]{1,4}\s*캠퍼스|홍보\s*영상|오시는\s*길|사이트\s*맵|찾아오시는\s*길|개인정보\s*처리\s*방침)$/.test(bare)) { if (out.length) break; continue; }   // 사이트 메뉴 줄 — 목록 뒤 메뉴가 서류로 붙었다(2026-11-18)
     if (/^(유의|주의|참고|안내)\s*사\s*항\s*[:：]/.test(bare)) { if (out.length) break; continue; }   // 「주의사항: …」 줄은 곁말 절이다   // 게시판 아래 탐색 줄 — 그 아래는 다른 글 제목이다
     if (out.length && /^\[[^\]]{2,14}\]\s*\S/.test(bare) && !DOC_NOUN.test(bare) && /모집|채용|안내|접수|선발|행사|공지|살롱|~\s*\d|\d{1,2}\.\s*\d{1,2}/.test(bare)) break;       // 이웃 글 제목 「[조교 채용] … 모집」「[도서관] …」(리뷰 · 홍익 신용카드수수료장학금)
     if (l.length > 120) { if (/^[•·ㆍ\-–※*]/.test(l)) continue; break; }   // 문단이면 끝 — 단 앞 서류에 붙은 긴 곁말 줄(• 인정 불가: …)은 건너뛴다
     if (/^(※|\*|☞|▶|⇒)/.test(l)) continue;                                                   // 주석·지시 줄은 서류가 아니다
-    if (!DOC_WORD.test(l) && cleanDoc(l).length > 30) { if (/^[-–·ㆍ*]/.test(l)) continue; break; }   // 서류 낱말 없는 긴 줄 — 목록이 끝났다(앞 서류 아래 「- 선택 제출 … 가산점 부여」 같은 곁말 줄은 건너뛴다 · 2026-11-18)                                   // 서류 낱말이 없는 긴 줄 — 목록이 끝났다
+    const cl = cleanDoc(l);   // 끊기 판단은 다듬은 줄로 — 영수증·등록증 낱말이 있고 안내 문장이 아니면 긴 줄이라도 목록이 이어진다(「② 외국인등록증 앞·뒤 (외국인 유학생 … 해당자에 한함)」 · 리뷰 10·12·13차)
+    if (!DOC_WORD.test(l) && !(DOC_WORD_LOOSE.test(cl) && !isGuideSentence(cl) && !(DOC_JUNK.test(cl) && !(NUM_MARK_KINDS.test(leadMark(l).kind) && docWithNote(cl) && /(?:불가|제외함?)\s*$/.test(cl)))) && cl.length > 30) { if (/^[-–·ㆍ*]/.test(l)) continue; break; }   // 서류 낱말 없는 긴 줄 — 목록이 끝났다(앞 서류 아래 「- 선택 제출 … 가산점 부여」 같은 곁말 줄은 건너뛴다 · 2026-11-18) · 영수증 낱말이 든 안내 문장(「… 현금영수증 발급을 원하시는 분은 … 연락 바랍니다」)에서도 끝난다(리뷰 13차 — 넓힌 끊기가 뒤 「준비물: 신분증」 까지 서류로 들였다 · 가름표 꼴 「현금영수증 : … 연락 바랍니다」 도 — 받는 쪽(DOC_JUNK)이 안내로 버리는 줄은 끊기 예외가 아니다 · 리뷰 15차)
     if (inlineHit && !(DOC_NOUN.test(bare) || WRITE_DOC.test(bare) || MEDIA_DOC.test(bare))) continue;   // ④ 한 줄 목록 아래는 서류·제출물 이름만(아닌 줄은 건너뛴다 — 끊으면 「작품(이미지 파일)」 뒤가 사라졌다 · 리뷰)
     push(l);
   }
-  /* 「원문 공고에서 확인」 같은 안내 줄은 서류가 아니다 */
-  return out.filter((d) => !/(원문\s*공고|공고문|홈페이지)(에서|를)?\s*(확인|참고)/.test(d));
+  /* 「원문 공고에서 확인」 같은 안내 줄은 서류가 아니다 · 괄호에 든 예시 서류가 **모두** 아래 줄에 또 나오는 「…서류/자료 (예시)」 줄은 소제목이다(두 번 뜨지 않게 · 리뷰 9차) */
+  return out.filter((d, i) => !/(원문\s*공고|공고문|홈페이지)(에서|를)?\s*(확인|참고)/.test(d) && !listedBelow(d, out.slice(i + 1)));
 }
 
 /** 원문 글자 → 제출 서류 이름들 (원문 글자 그대로 · 없으면 []) */
 export function extractDocumentList(text) {
   const lines = String(text || '').split(/\n/).map((l) => l.replace(INVISIBLE, '').trim());
+  let weak = null;   // 옛 판단(listNoun)을 못 넘은 첫 목록(리뷰 16차 확인)
   for (let i = 0; i < lines.length; i += 1) {
     const l = lines[i];
     if (!l || (l.length > 80 && !/^[^:：]{0,30}[:：]/.test(l)) || !DOC_HEAD.test(l) || !isDocHeadLabel(l)) continue;   // ① 이름표 줄만(「제출서류 : …」 한 줄 목록은 길어도 읽는다 · 제자사랑 120자)
@@ -222,11 +283,13 @@ export function extractDocumentList(text) {
     /* 목록의 절반 이상은 서류 명사(증명서·신청서·사본·등본·계획서…)여야 목록이다 — 무너진 OCR 표의 칸 머리 「제출 서류」 아래 조각들을 서류로 내지 않는다 */
     /* 서류 명사가 하나도 없으면 목록이 아니다(무너진 OCR 표의 칸 머리 아래 조각) · 있으면 **버리지 않고 마지막 서류 명사 뒤 꼬리만 자른다**
        (리뷰 2026-11-15 — 절반 규칙이 「참가신청서 / 팀 소개 영상 / 발표 PPT / 에세이」 같은 활동 목록을 통째로 버리고, 인하대 공고에선 다음 장학금의 목록으로 넘어갔다) */
-    const isNoun = (d) => DOC_NOUN.test(d) || WRITE_DOC.test(d) || MEDIA_DOC.test(d) || /\d\s*(?:부|매|통)(?![가-힣])/.test(d);   // 「장학생 신상카드 1부」도 서류
+    const listNoun = (d) => DOC_NOUN.test(d) || WRITE_DOC.test(d) || MEDIA_DOC.test(d) || /\d\s*(?:부|매|통)(?![가-힣])/.test(d) || /서류$/.test(d);   // 머리 하나가 목록인가는 이 판단으로(리뷰 16차 — 등록증 이름 한 줄뿐인 요약 머리가 아래 진짜 목록을 가렸다)
+    const isNoun = (d) => listNoun(d) || docHead(d) || docWithNote(d);   // 등록증 이름·「서류 이름 + 조건」 도(맨 끝의 「외국인등록증 앞·뒤」 가 잘렸다 · 리뷰 15차)   // 「…서류」 로 끝나 여기까지 온 줄은 괄호 앞에서 자른 서류다(소제목은 isDocLike 가 이미 뺐다 · 「일시적 가계곤란 입증서류」 · 리뷰 9차)   // 「장학생 신상카드 1부」도 서류
     let last = -1; got.forEach((d, k) => { if (isNoun(d)) last = k; });
-    if (last >= 0) return got.slice(0, last + 1);   // 못 건지면 다음 머리 후보로
+    if (last >= 0 && got.some(listNoun)) return got.slice(0, last + 1);
+    if (last >= 0 && !weak) weak = got.slice(0, last + 1);   // 등록증 이름 한 줄뿐인 목록 — 뒤에 진짜 목록이 없으면 이것을 낸다(리뷰 16차 확인 · 「□ 제출서류: 외국인등록증 앞·뒤」 가 통째로 사라졌다)   // 못 건지면 다음 머리 후보로
   }
-  return [];
+  return weak || [];
 }
 
 /* 지정 양식을 말하는 낱말 — 이 말이 든 줄은 '자유 양식'이 아니다(「자기소개서(소정 양식) … 추천서는 자유 양식」 처럼 섞인 줄도 근거가 아니다) */
@@ -255,8 +318,10 @@ export function readDocuments(text) {
   return { docs, basis, free: !!basis };
 }
 
-/* 자리표시 안내 줄(자동 등록·층2) — 이것만 든 목록은 '비어 있는 것'이다 */
-export const DOC_PLACEHOLDER = /(원문\s*공고|공고문)(에서)?\s*확인/;
+/* 자리표시 안내 줄(자동 등록·층2) — 이것만 든 목록은 '비어 있는 것'이다 · 🔴 앱(app.js DOC_PLACEHOLDER)과 같은 글자 **한 곳**(로봇 둘이 여기서 가져간다 · 관문이 앱과 대조한다).
+   전에는 발췌 로봇 사본과 글자가 달라 「구비서류는 재공고 원문 확인」 한 줄을 채우기 로봇은 '비었다'로, 발췌 로봇은 '사람이 적은 목록'으로 봤다(리뷰 9차) */
+export const DOC_PLACEHOLDER = /(원문\s*공고|공고문|재?공고\s*원문)(에서)?\s*확인/;
+export const isDocPlaceholder = (doc) => DOC_PLACEHOLDER.test(String(doc || ''));
 /* 자동 등록이 두는 자리표시 한 줄 — 로봇이 옛 목록을 되돌릴 때 같은 글자를 쓴다(extract-excerpts fillDocuments) */
 export const DOC_PLACEHOLDER_LINE = '지원 자격·제출 서류는 원문 공고에서 확인';
 /* 로봇 목록을 자리표시로 되돌려도 되는가 — 원문에 서류 절 머리가 **있는데** 지금 규칙으로 목록이 안 나올 때만.

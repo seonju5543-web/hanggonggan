@@ -35,9 +35,10 @@ import { FETCH_HEADERS } from './http-headers.mjs';
 import { htmlToLines } from './html-text.mjs';
 import { decodeEntities } from './clean-title.mjs';
 import { attachmentText, isOcrSource, isNoticeDoc } from './attachment-text.mjs';
-import { activityDetails, eligLineOk, ACT_DETAILS_V, ACT_DOCS_V, activityDocuments, putActivityDocuments } from './activity-excerpts.mjs';
+import { activityDetails, eligLineOk, ACT_DETAILS_V, ACT_DOCS_V, activityDocuments, putActivityDocuments, titleWords, ownsImageText, actClosed } from './activity-excerpts.mjs';
 import { ACT_SIGNAL } from './activity-vocab.mjs';
-import { writeStore, wantsText, textDue, pruneStore } from './act-text.mjs';   // 유료 관문 — 원문 글자 기록(글자만 · 2026-11-25)
+import { writeStore, wantsText, textDue, pruneStore, markTried, hasStore } from './act-text.mjs';   // 유료 관문 — 원문 글자 기록(글자만 · 2026-11-25)
+import { MIN_BODY } from './notice-source.mjs';   // 본문 분량의 문턱 한 곳(장학금 원문 받기와 같은 100자)
 import { detailByRule } from './activity-detail-rules.mjs';   // 온통청년처럼 글·포스터가 JSON 에 있는 게시판 — 수집 로봇과 같은 함수(2026-10-28)
 const { cutAtNextSection } = await import('./extract-excerpts.mjs');   // activity-excerpts 와 같은 이유로 동적으로(환경변수보다 뒤에)
 
@@ -49,12 +50,16 @@ const BROWSER = process.argv.includes('--browser');
 const PLAIN_LEDGER = fileURLToPath(new URL('act-docs.json', HERE));       // 수집 로봇(무료 모드)의 장부 — { 주소: { at, tries } }
 const BROWSER_LEDGER = fileURLToPath(new URL('act-browser.json', HERE));  // 원문 받기 로봇(브라우저 모드)의 장부 + 결과
 const LEDGER = BROWSER ? BROWSER_LEDGER : PLAIN_LEDGER;
+const REPORT = fileURLToPath(new URL('report.md', HERE));   // 수집 리포트 — 첨부에서 다시 읽어 서류 줄이 준 글을 끝에 적는다(docs-fill 과 같은 자리 · 리뷰 11차)
 /* 유료 관문(2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-2) — 숨김 표시가 달린 글은 자격 줄이 있든 없든 본문·첨부의 **글자**를 받아 기록한다(AI 가 읽을 원문).
    기록은 모드마다 제 파일(act-text/<id>.json · <id>.browser.json) — 두 워크플로가 같은 파일을 쓰지 않는다. 받은 원본은 지금처럼 커밋하지 않는다 */
 const STORE_DIR = fileURLToPath(new URL('act-text/', HERE));
+const SRCS = path.join(DIR, 'srcs.json');                         // 이번 실행이 받은 파일 → 원래 주소 { 파일: 주소 } (그림 글자 대기가 같은 그림을 주소로 알아본다 · 2026-11-28)
+/* 그림 글자를 기다릴 파일 종류 — 그림 글자 읽기(paddle-ocr.py IMAGE_EXT + .pdf)와 같은 묶음(관문이 대조한다) */
+export const OCR_FILE = /\.(pdf|png|jpe?g|webp)$/i;
 const NAMES = path.join(DIR, 'names.json');                      // 이번 실행이 받은 파일 → 첨부 이름 { 파일: 이름 } (페이지에서 주운 그림은 이름이 없다)
 const TEXT_IDS = new Set(String(process.env.ACT_TEXT_IDS || '').split(',').map((s) => s.trim()).filter(Boolean));   // 「유료 시험」 워크플로가 지정한 글 — 표시가 없어도 받는다
-const kstToday = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);                   // 커밋 — 모드마다 제 장부만 쓴다(두 로봇이 같은 파일을 안 쓴다)
+const kstToday = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);   // 한국 날짜
 const log = (m) => console.log(`[activity-docs] ${m}`);
 
 const POSTS_PER_RUN = Number(process.env.ACT_DOCS_POSTS || 15);   // 한 실행에 받는 글
@@ -85,7 +90,17 @@ export const needsElig = (n) => !n.hidden && !(n.eligibilityLines && n.eligibili
    첨부에서 뽑은 줄은 영영 옛 규칙이었다(중국언어문화 경진대회 안내문 — 「참가제한」 항목 다섯이 자격 줄로 남았다).
    · 다시 못 읽으면(파일이 내려갔다 · 기회 두 번을 다 썼다 — dueFree) **읽어 둔 줄은 그대로 둔다** — 지우지 않는다
    · 브라우저 모드는 하지 않는다(자격 0줄인 글만 연다 — 같은 글을 두 로봇이 다시 두드리지 않게) · 읽은 판은 docsV 에 적는다 */
-export const staleDocs = (n) => !n.hidden && /^(?:공고문 첨부|요강 페이지)/.test(n.eligibilityFrom || '') && ((n.docsV || 0) < ACT_DETAILS_V || n.documentsV !== ACT_DOCS_V);   // 서류 판(documentsV)이 옛것이어도 한 번 다시 연다 — 서류는 자격을 준 그 글자에서(2026-11-18)
+export const staleDocs = (n, today = kstToday()) => !n.hidden && /^(?:공고문 첨부|요강 페이지)/.test(n.eligibilityFrom || '') && ((n.docsV || 0) < ACT_DETAILS_V || (n.documentsV !== ACT_DOCS_V && !actClosed(n, today)));   // 서류 판(documentsV)이 옛것이어도 한 번 다시 연다 — 서류는 자격을 준 그 글자에서(2026-11-18) · 서류 판으로는 마감 지난 글을 안 연다(무료 기회를 아낀다 · 리뷰 10차)
+/* 새로 읽은 서류 목록으로 바꿀 글 — 목록이 없거나, 있는 목록이 이 로봇이 첨부·요강에서 읽어 둔 것일 때(리뷰 10차 — 비었을 때만 채워서 서류 판을 올려 다시 연 글은 판 번호만 바뀌고 새 규칙이 닿지 않았다) ·
+   본문이 준 목록(출처 표식 없음 — 본문이 이긴다)·브라우저 장부 목록·관리자 목록은 그대로 */
+export const fileDocsWin = (n) => !(n.documents || []).length || /^(?:공고문 첨부|요강 페이지)/.test(n.documentsFrom || '');
+/** 첨부에서 새로 읽은 서류 목록을 글에 얹는다(바꿀 글만 — fileDocsWin) · 바꾸며 준 줄 수를 돌려준다(리뷰 11차 — 수집 로봇은 리포트에 적는데 이 로봇은 아무 데도 안 남겼다 · 첨부 원문은 저장소에 없어 미리 잴 수 없다) */
+export function takeFileDocs(n, docs, from) {
+  if (!(docs || []).length || !fileDocsWin(n)) return 0;
+  const before = (n.documents || []).length;
+  putActivityDocuments(n, docs, from);
+  return Math.max(0, before - (n.documents || []).length);
+}
 
 /** 받을 후보 — 첨부(공고문·포스터) 먼저, 그다음 본문 그림. 서식·꾸밈 그림은 뺀다. */
 /** 글 제목이 HTML 에 마지막으로 나온 자리부터 (없으면 전체) — activity-excerpts.mjs atTitle 과 같은 생각 */
@@ -226,7 +241,7 @@ async function browserHtml(url) {
 }
 
 /** 글 하나의 파일을 받는다 → act-files 안의 파일 이름들 */
-async function fetchPost(n, until, common = new Set(), owners = new Map(), names = {}) {
+async function fetchPost(n, until, common = new Set(), owners = new Map(), names = {}, srcs = {}) {
   const got = [];
   const key = keyOf(n.url);
   /* 규칙이 있는 게시판(온통청년)은 JSON 에서 본문 + 포스터 대체 글(`-R.txt`)과 포스터 그림을 받는다 — 평문 HTML 은 메뉴뿐이라 후보가 0개였다(2026-10-28) */
@@ -241,6 +256,7 @@ async function fetchPost(n, until, common = new Set(), owners = new Map(), names
         const name = `${key}-${got.length}i.${d.ext}`;
         fs.writeFileSync(path.join(DIR, name), d.buf);
         got.push(name);
+        if (f.url) srcs[name] = f.url;   // 그림의 원래 주소 — 그림 글자 대기가 다음 날 같은 그림을 알아본다(파일 이름은 받은 차례라 바뀐다)
       } catch { /* 이 그림만 건너뛴다 */ }
     }
     return got;
@@ -266,6 +282,7 @@ async function fetchPost(n, until, common = new Set(), owners = new Map(), names
         fs.writeFileSync(path.join(DIR, name), d.buf);
         got.push(name);
         if (f.name) names[name] = f.name;   // 글에 붙은 첨부의 이름 — 원문 글자 기록·AI 의 첨부 구분이 이 이름으로 첨부와 만난다
+        if (f.url) srcs[name] = f.url;      // 원래 주소 — 그림 글자 대기가 다음 날 같은 그림을 알아본다(2026-11-28)
       } catch { /* 이 파일만 건너뛴다 */ }
     }
   };
@@ -341,7 +358,7 @@ export function migrateOcrTries(ledger, v = LEDGER_V) {
 /** 이번 실행의 OCR 이 실패한 파일(paddle-ocr.py 의 paddle-status.json failed) 때문에 자격을 못 찾은 글은 그 시도를 세지 않는다 —
     tries 를 1 되돌린다(날짜는 그대로 — 엔진이 계속 고장이면 매 실행 같은 글을 다시 받지 않게). 되돌린 주소 목록을 돌려준다. */
 export function rollbackOcrTries(ledger, manifest, status, found = new Set()) {
-  const failed = new Set((status && status.failed) || []);
+  const failed = new Set([...((status && status.failed) || []), ...((status && status.skipped) || [])]);   // 시간이 모자라 못 본 그림도(리뷰 2026-11-28 — 그림 글자 대기로 다시 받는 글이 무료 기회를 다 쓰지 않게) · 그림 자체를 못 여는 것(bad)은 아니다
   const back = [];
   if (!failed.size) return back;
   for (const [url, files] of Object.entries(manifest || {})) {
@@ -354,6 +371,28 @@ export function rollbackOcrTries(ledger, manifest, status, found = new Set()) {
   return back;
 }
 const PADDLE_STATUS = path.join(DIR, 'paddle-status.json');
+/** 그림 글자 대기 한 곳 (2026-11-27 대외활동 유료 시험 · 개발자 「재발하지 않도록 순서도에 확실하게 각인」) — 이 글의 그림·PDF 가운데 글자를 아직 못 읽은 것.
+    🔴 **디스크로 정한다**(리뷰 2026-11-28 꼭 고칠 것) — 그림 글자 읽기의 결과 파일(paddle-status.json)은 끝까지 돌아야 생긴다(메모리 부족으로 죽거나 앞 단계가 넘어지면 없다).
+       결과 파일로 정하면 그날 표시가 안 붙어 11-27 사고가 그대로 난다. 그래서 그림·PDF(OCR_FILE)마다 글자 파일(.ocr.txt)이 있는지 보고,
+       결과 파일에서는 「그림 자체를 못 연다(bad — 그림이 아닌 파일·깨진 PDF)」만 받는다(기다려도 글자가 안 온다 → 끝난 것으로).
+    돌려주는 것: undefined = 이 글의 그림·PDF 가 디스크에 하나도 없다(이번에 안 받았다 — 전 표시 그대로) ·
+                 { pending: [{src, hash}] (못 읽은 그림 — 기다린다), done: [{src, hash}] (끝난 그림 — 표시에서 뺀다) }.
+    표시는 글자 기록(act-text writeStore)에서 더하고 빼며, 카드 쓰기는 표시가 남은 글을 읽지도 사람에게 넘기지도 않는다(card-read pickTargets·actGateHeldOf) */
+export function ocrPendingOf(files, status, { exists = (f) => fs.existsSync(path.join(DIR, f)), hashOf = (f) => fileHash(path.join(DIR, f)), srcOf = () => '' } = {}) {
+  const mine = (files || []).filter((f) => OCR_FILE.test(f) && exists(f));
+  if (!mine.length) return undefined;
+  const bad = new Set((status && status.bad) || []);
+  const out = { pending: [], done: [] };
+  for (const f of mine) (exists(`${f}.ocr.txt`) || bad.has(f) ? out.done : out.pending).push({ src: String(srcOf(f) || ''), hash: String(hashOf(f) || '') });
+  return out;
+}
+
+/** 받는 차례 — 글자를 받을 글 가운데 **기록이 아직 없는 글(첫 받기)** 이 먼저, 다시 받는 글(그림 글자 대기·빈 본문)은 그 뒤, 그 밖의 글(자격만 찾는 글)은 맨 뒤.
+    그림 글자 엔진이 며칠 고장 나면 다시 받을 글이 쌓여 한 실행의 상한(글 수·시간)을 먹는다 — 새 글의 첫 받기가 밀려 사흘을 넘기면 「원문 없음」으로 숨는다(리뷰 2026-11-28) */
+export function textFetchOrder(items, isTextTarget, hasRecord) {
+  const text = (items || []).filter(isTextTarget);
+  return [...text.filter((n) => !hasRecord(n)), ...text.filter((n) => hasRecord(n)), ...(items || []).filter((n) => !isTextTarget(n))];
+}
 
 /* ── ① 받기 ── */
 async function fetchPhase(acts) {
@@ -372,8 +411,9 @@ async function fetchPhase(acts) {
      받을 차례는 act-text textDue — 무료 모드는 기록이 없거나 본문이 빈 채 날이 바뀐 글 · 브라우저 모드는 무료 모드의 본문이 빈 글만 */
   const kst = kstToday(), mode = BROWSER ? 'browser' : 'plain';
   const isTextTarget = (n) => wantsText(n, kst, TEXT_IDS) && textDue(STORE_DIR, n.id, mode, kst);
-  const order = [...acts.items.filter(isTextTarget), ...acts.items.filter((n) => !isTextTarget(n))];
+  const order = textFetchOrder(acts.items, isTextTarget, (n) => hasStore(STORE_DIR, n.id, mode));
   const names = readJson(NAMES, {});
+  const srcs = readJson(SRCS, {});
   for (const n of order) {
     if (posts >= POSTS_PER_RUN || Date.now() > until) break;
     const forText = isTextTarget(n);
@@ -384,8 +424,11 @@ async function fetchPhase(acts) {
       if (BROWSER && ledger[n.url] && ledger[n.url].lines) continue;   // 이미 찾아 장부에 적었다 — 수집 로봇이 합치기 전까지 다시 열지 않는다
     }
     posts += 1;
-    const got = await fetchPost(n, until, common, owners, names);
-    if (got === null) continue;                              // 글을 못 받았다 — 장부에 안 적는다(잠깐 끊긴 것을 굳히지 않게)
+    const got = await fetchPost(n, until, common, owners, names, srcs);
+    if (got === null) {                                      // 글을 못 받았다 — 장부에 안 적는다(잠깐 끊긴 것을 굳히지 않게)
+      if (forText) markTried(STORE_DIR, n.id, mode, kst);   // 글자 기록이 있는 글은 「오늘 받아 봤다」만(그날 다시 두드리지 않게 · 리뷰 2026-11-28)
+      continue;
+    }
     manifest[n.url] = got;
     /* 자격 장부(무료 기회 두 번)는 자격을 읽으려던 글만 센다 — 글자만 받으러 간 글(자격은 이미 있다)의 기회를 깎지 않는다 */
     if (needsElig(n) || (!BROWSER && staleDocs(n))) ledger[n.url] = { ...(ledger[n.url] || {}), at: today, tries: ((ledger[n.url] || {}).tries || 0) + 1 };
@@ -400,32 +443,31 @@ async function fetchPhase(acts) {
   ledger._common = [...common].slice(-200);
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1));
   fs.writeFileSync(NAMES, JSON.stringify(names, null, 1));
+  fs.writeFileSync(SRCS, JSON.stringify(srcs, null, 1));
   fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 1) + '\n');
   log(`받기 — 글 ${posts}건 · 파일 ${files}개`);
 }
 
-/* 글 제목의 낱말 — 흔한 말(모집·안내·청년·공모전…)은 뺀다. 그림이 **그 글의 포스터인지** 가리는 데 쓴다 */
-const GENERIC_WORD = /^(?:모집|안내|공고|참가자|참여자|선발|신청|운영|프로그램|개최|지원|대상|기간|마감|일반|공통|공지|외부|학사|봉사|모집중|추가|하반기|상반기|공모전|참가|참여|교육|특강|청년|대학생|학생|사업|활동|행사|홍보|국제교류|10월|11월|12월)$/;
-/* 🔴 대괄호 안도 낱말이다 — `[구리시 청년성장프로젝트] 10월 …` 의 고유한 이름이 거기 있다(통째로 버렸더니 그 포스터를 놓쳤다).
-   `[일반]`·`[공통]` 같은 꼬리표는 GENERIC_WORD 가 거른다 */
-export const titleWords = (title) => [...new Set(String(title || '').replace(/기간\s*:.*$/g, ' ')
-  .split(/[^가-힣A-Za-z0-9]+/).filter((w) => w.length >= 2 && !/^\d+$/.test(w) && !GENERIC_WORD.test(w)))];
-/** OCR 로 읽은 그림이 이 글의 것인가 — 글 제목 낱말이 하나라도 그림 글자에 있어야 한다.
-    🔴 사이트 옆 홍보물(「제주도 내 공공임대주택에 입주한 가구」)이 「청년 체인지메이커 아카데미」의 자격으로 붙을 뻔했다(2026-10-03 실측) */
-export const ownsImageText = (text, title) => { const t = String(text || '').replace(/\s/g, ''); return titleWords(title).some((w) => t.includes(w)); };
+/* 글 제목의 낱말 · 그림 글자가 그 글의 것인가 — activity-excerpts.mjs 한 곳(수집 로봇의 다시 읽기도 쓴다 · 2026-11-26 옮김) · 여기서는 불러 쓰고 그대로 내보낸다(옛 쓰임 그대로) */
+export { titleWords, ownsImageText };
 
 /** 받은 파일(act-files) → 원문 글자 기록 한 건 { body, bodyFrom, docs } — 두 모드가 같은 함수(2026-11-25 · act-text.mjs writeStore 에 넘긴다).
     · 본문: 브라우저 모드는 브라우저가 그린 글자(-B.txt) · 무료 모드는 페이지 글자(-P.txt · 규칙 게시판은 -R.txt).
       글 제목의 낱말이 한 번도 없으면 그 글의 페이지가 아니다(포털 첫 화면·메뉴 껍데기) → 빈 본문(브라우저가 이어받는다). 제목이 흔한 말뿐이면 가릴 수 없어 받는다.
     · 첨부: 글자를 뽑은 파일만 · 이름은 받을 때 적어 둔 것(names) · 지문은 원본 바이트 · 페이지에서 주운 그림(OCR)과 따라간 요강 페이지는 그 글의 것만(자격 고르기와 같은 거름 ownsImageText) */
 const sha16 = (s) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 16);
-export function storeFromFiles(n, files, names = {}, { key = keyOf(n.url), dir = DIR, readText = (p) => (/\.txt$/.test(p) ? fs.readFileSync(p, 'utf8') : attachmentText(p)), isOcr = isOcrSource, hashOf = fileHash, mode = BROWSER ? 'browser' : 'plain' } = {}) {
+const BROWSER_MIN_BODY = 40;   // 브라우저 본문의 바닥 — 유료 카드 로봇이 읽는 원문의 바닥(한글 40자)과 같다
+export function storeFromFiles(n, files, names = {}, { key = keyOf(n.url), dir = DIR, readText = (p) => (/\.txt$/.test(p) ? fs.readFileSync(p, 'utf8') : attachmentText(p)), isOcr = isOcrSource, hashOf = fileHash, mode = BROWSER ? 'browser' : 'plain', srcs = {} } = {}) {
   const read = (f) => { try { return String(readText(path.join(dir, f)) || ''); } catch { return ''; } };
   const owns = (text) => !titleWords(n.title).length || ownsImageText(text, n.title);
   const list = files || [];
   const bodyFile = mode === 'browser' ? `${key}-B.txt` : (list.includes(`${key}-R.txt`) ? `${key}-R.txt` : `${key}-P.txt`);
   const rawBody = read(bodyFile);
-  const body = rawBody.trim() && owns(rawBody) ? rawBody : '';
+  /* 🔴 본문은 **제목 낱말을 뺀 한글 분량**으로 잰다(최종 리뷰 2026-11-26) — 머리 <title> 만 있는 페이지(스크립트로 그리는 글)도 제목 글자가 본문이 되어 진짜 브라우저가 받을 차례가 오지 않았다.
+     무료 받기는 MIN_BODY(모자라면 브라우저가 이어받는다) · 브라우저는 마지막 길이라 40자(유료가 읽는 원문의 바닥 — 짧은 진짜 본문을 버리지 않는다) */
+  /* 두 글자 미만의 조각(「2026년」→「년」 · 「5기」→「기」)은 빼지 않는다 — 그 글자를 본문 전체에서 지워 경계의 진짜 본문을 버렸다(리뷰 3차 M5) */
+  const beyondTitle = (text) => { let t = String(text || '').replace(/[^가-힣]/g, ''); for (const w of titleWords(n.title)) { const k = w.replace(/[^가-힣]/g, ''); if (k.length >= 2) t = t.split(k).join(''); } return t.length; };
+  const body = rawBody.trim() && owns(rawBody) && beyondTitle(rawBody) >= (mode === 'browser' ? BROWSER_MIN_BODY : MIN_BODY) ? rawBody : '';
   const bodyFrom = body ? (mode === 'browser' ? 'browser' : bodyFile.endsWith('-R.txt') ? 'rule' : 'plain') : '';
   const docs = [];
   for (const f of list) {
@@ -441,7 +483,7 @@ export function storeFromFiles(n, files, names = {}, { key = keyOf(n.url), dir =
        같은 자리는 처음 받은 글자 그대로(act-text writeStore) · 첨부는 원본 바이트 지문 그대로 */
     const hash = guide ? `T-${sha16(`${n.url}#${f.replace(/^.*-(L\d*)\.txt$/, '$1')}`)}` : hashOf(p);
     if (!hash) continue;
-    docs.push({ name: guide ? '' : String(names[f] || ''), hash, from: guide ? 'guide' : fromImg ? 'img' : 'attach', ocr, text });
+    docs.push({ name: guide ? '' : String(names[f] || ''), hash, ...(!guide && srcs[f] ? { src: String(srcs[f]) } : {}), from: guide ? 'guide' : fromImg ? 'img' : 'attach', ocr, text });   // src — 그림 글자 대기가 같은 그림을 알아본다(원문 지문에는 안 든다)
   }
   return { body, bodyFrom, docs };
 }
@@ -473,6 +515,7 @@ export function eligFromFiles(n, files, readText = (p) => (/\.txt$/.test(p) ? fs
 function applyPhase(acts) {
   const manifest = readJson(MANIFEST, {});
   let got = 0;
+  const shrunk = [];   // 첨부에서 다시 읽어 서류 줄이 준 글(리뷰 11차 — 끝에서 수집 리포트에 적는다)
   /* 브라우저 모드는 결과를 제 장부에만 — data/activities.json 은 수집 로봇 몫(위 ④) */
   const bled = BROWSER ? readJson(BROWSER_LEDGER, {}) : null;
   const found = new Set();
@@ -487,7 +530,8 @@ function applyPhase(acts) {
     if (!wantElig) continue;
     found.add(n.url);
     if (BROWSER) { bled[n.url] = { ...(bled[n.url] || {}), lines: d.eligibilityLines, excludes: d.eligibilityExcludes, from: d.from, ...((d.documents || []).length ? { documents: d.documents } : {}) }; got += 1; continue; }
-    if ((d.documents || []).length && !(n.documents || []).length) putActivityDocuments(n, d.documents, d.from);   // 본문이 준 목록이 있으면 본문이 이긴다
+    const lost = takeFileDocs(n, d.documents, d.from);   // 본문이 준 목록이 있으면 본문이 이긴다 · 이 로봇이 읽어 둔 목록은 새로 읽은 것으로(fileDocsWin)
+    if (lost) shrunk.push(`${String(n.title || '').slice(0, 40)} ${(n.documents || []).length + lost}→${(n.documents || []).length}줄`);
     n.documentsV = ACT_DOCS_V;   // 첨부 글자로 서류를 읽어 봤다 — 다시 열지 않는다(목록이 없어도)
     n.eligibilityLines = d.eligibilityLines;
     if (d.eligibilityExcludes.length) n.eligibilityExcludes = d.eligibilityExcludes; else delete n.eligibilityExcludes;   // 다시 읽은 글 — 옛 제외 줄이 남지 않게
@@ -509,11 +553,14 @@ function applyPhase(acts) {
   /* 유료 관문 — 이번 실행이 받은 글 가운데 글자를 받을 글의 기록을 쓴다(act-text.mjs · 글자만). 받은 파일이 없어도(본문뿐·빈 본문) 쓴다 — 「무료 받기를 해 봤다」는 표시라 브라우저가 이어받는다.
      🔴 활동 목록 파일(ACTS)과는 상관없다 — 이 기록은 모드마다 제 파일이고, 유료 로봇(card-read --activities)이 읽기만 한다 */
   {
-    const kst = kstToday(), mode = BROWSER ? 'browser' : 'plain', names = readJson(NAMES, {});
+    const kst = kstToday(), mode = BROWSER ? 'browser' : 'plain', names = readJson(NAMES, {}), srcs = readJson(SRCS, {});
+    const commonHashes = (readJson(LEDGER, {})._common || []).map(String);   // 학교 공통 그림 — 기다리던 그림이 공통으로 드러나면 표시에서 뺀다(리뷰 2026-11-28)
     let stored = 0;
     for (const n of acts.items) {
       if (!(n.url in manifest) || !wantsText(n, kst, TEXT_IDS)) continue;
-      if (writeStore(STORE_DIR, n.id, mode, { url: n.url, ...storeFromFiles(n, manifest[n.url] || [], names) }, kst)) stored += 1;
+      const ocr = ocrPendingOf(manifest[n.url] || [], status, { srcOf: (f) => srcs[f] });   // 그림 글자 대기 — 디스크로 정한다(결과 파일이 없어도) · 이 글의 그림이 디스크에 없으면 undefined(전 표시 그대로)
+      const rec = { url: n.url, ...storeFromFiles(n, manifest[n.url] || [], names, { srcs }), ...(ocr ? { ocrPending: ocr.pending, ocrDone: ocr.done } : {}), ocrCommon: commonHashes };
+      if (writeStore(STORE_DIR, n.id, mode, rec, kst)) stored += 1;
     }
     const liveIds = new Set(acts.items.map((n) => n.id).filter(Boolean));
     const pruned = pruneStore(STORE_DIR, liveIds, BROWSER ? 'browser' : 'plain');
@@ -522,6 +569,8 @@ function applyPhase(acts) {
   if (BROWSER) fs.writeFileSync(BROWSER_LEDGER, JSON.stringify(bled, null, 1) + '\n');
   else got += mergeBrowserResults(acts);
   log(`읽기 — ${BROWSER ? '브라우저로 ' : '첨부·포스터에서 '}자격 ${got}건`);
+  /* 첨부에서 다시 읽어 서류 줄이 준 글은 수집 리포트 끝에 — 첨부 원문은 저장소에 없어 미리 잴 수 없다(리뷰 11차 · 브라우저 모드는 목록을 안 바꾼다) */
+  if (shrunk.length && !BROWSER && fs.existsSync(REPORT)) fs.appendFileSync(REPORT, `\n### 📎 대외활동 — 첨부에서 다시 읽어 서류 줄이 준 글 ${shrunk.length}건\n원문(첨부)을 열어 목록이 맞는지 보세요.\n${shrunk.slice(0, 12).map((x) => `- ${x}`).join('\n')}${shrunk.length > 12 ? '\n- …' : ''}\n`);
   return got;
 }
 

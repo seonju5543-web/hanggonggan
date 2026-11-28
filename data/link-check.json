@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-11-26T19:36:38.191Z",
+ "updatedAt": "2026-11-27T19:31:12.838Z",
  "v": 1,
  "bad": {
   "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11401": {
    "v": "gone",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01": {
    "v": "other",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=943": {
    "v": "login",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=377067&article.offset=0&articleLimit=10": {
    "v": "gone",
@@ -20,11 +20,11 @@
   },
   "https://www.dongguk.edu/article/JANGHAKNOTICE/list?pageNo=2#none": {
    "v": "list",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767024": {
    "v": "gone",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766512": {
    "v": "gone",
@@ -32,27 +32,23 @@
   },
   "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766513": {
    "v": "gone",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766521": {
    "v": "gone",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159777&noCat=32": {
    "v": "gone",
-   "at": "2026-11-25"
-  },
-  "https://www.inha.ac.kr/bbs/kr/8/46024/artclView.do": {
-   "v": "other",
-   "at": "2026-11-12"
+   "at": "2026-11-28"
   },
   "https://www.jinjae.kr/main/?gc=877EUFQ": {
    "v": "login",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11669&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
    "v": "other",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.korea.ac.kr/ko/566/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjElMkYwMDAwNjAwMDAwMDAwNjE2ODklMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D": {
    "v": "other",
@@ -60,51 +56,51 @@
   },
   "https://www.korea.ac.kr/ko/568/subview.do?article.offset=10&nttId=000100000000003861": {
    "v": "list",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.kosaf.go.kr/ko/main.do": {
    "v": "home",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_04_01&naviParam=JH,03,01,08": {
    "v": "other",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53682&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
    "v": "other",
-   "at": "2026-11-24"
+   "at": "2026-11-28"
   },
   "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53731&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
    "v": "other",
-   "at": "2026-11-27"
+   "at": "2026-11-28"
   },
   "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU3OTMwMCUyRmFydGNsVmlldy5kbyUzRg%3D%3D": {
    "v": "other",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.pyeongtaek.go.kr/pyeongtaek/board/post/view.do?idx=344708&bcIdx=41&mid=0401010000": {
    "v": "other",
-   "at": "2026-11-27"
+   "at": "2026-11-28"
+  },
+  "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898171&qidx=4691&cate=10&allboard=false&nowpage=1": {
+   "v": "other",
+   "at": "2026-11-28"
   },
   "https://www.sogang.ac.kr/ko/detail/551490?bbsConfigFk=141&namepage=ScholarshipNotice": {
    "v": "other",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.sogang.ac.kr/ko/detail/551597?bbsConfigFk=141&namepage=ScholarshipNotice": {
    "v": "other",
-   "at": "2026-11-23"
+   "at": "2026-11-28"
   },
   "https://www.usspc.or.kr/": {
    "v": "home",
-   "at": "2026-11-27"
-  },
-  "https://www.yonsei.ac.kr/bbs/sc/58/944486/artclView.do": {
-   "v": "other",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   },
   "https://www.yonsei.ac.kr/bbs/sc/58/944542/artclView.do": {
    "v": "other",
-   "at": "2026-11-25"
+   "at": "2026-11-28"
   }
  },
  "fix": {
@@ -135,6 +131,41 @@
    "src": "robot",
    "title": "2026년 전입장학금 지원 공고",
    "round": "2026-11-30"
+  },
+  "id:kosaf-2703434001": {
+   "url": "https://www.kcffd.org/bbs/board.php?bo_table=notice&wr_id=34",
+   "at": "2026-11-28",
+   "src": "robot",
+   "title": "2027년도 제10기 장학생 선발 안내",
+   "round": "2027-01-05"
+  },
+  "id:kosaf-2703436001": {
+   "url": "https://www.bsjunggu.go.kr/tour/board/view.junggu?boardId=BBS_0000086&menuCd=DOM_000000704008000000&dataSid=261543",
+   "at": "2026-11-28",
+   "src": "robot",
+   "title": "2027년제14회(재)중구장학회장학생선발공고",
+   "round": "2027-01-08"
+  },
+  "id:kosaf-2703436002": {
+   "url": "https://www.bsjunggu.go.kr/tour/board/view.junggu?boardId=BBS_0000086&menuCd=DOM_000000704008000000&dataSid=261543",
+   "at": "2026-11-28",
+   "src": "robot",
+   "title": "2027년제14회(재)중구장학회장학생선발공고",
+   "round": "2027-01-08"
+  },
+  "id:kosaf-2703436003": {
+   "url": "https://www.bsjunggu.go.kr/tour/board/view.junggu?boardId=BBS_0000086&menuCd=DOM_000000704008000000&dataSid=261543",
+   "at": "2026-11-28",
+   "src": "robot",
+   "title": "2027년제14회(재)중구장학회장학생선발공고",
+   "round": "2027-01-08"
+  },
+  "id:kosaf-2704215001": {
+   "url": "http://www.pyeongnae.co.kr/bbs/board.php?bo_table=notice&wr_id=206",
+   "at": "2026-11-27",
+   "src": "robot",
+   "title": "★2026년 평내장학회 장학생 모집★",
+   "round": "2026-12-10"
   },
   "id:kosaf-2704378001": {
    "url": "https://www.cheongro.org/bbs/board.php?tbl=bbs41&mode=VIEW&num=30&",
