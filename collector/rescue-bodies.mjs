@@ -341,7 +341,7 @@ for (const t of targets) {
           for (const l of links) {
             if (!/\.(hwp|hwpx|pdf|docx?|xlsx?|zip)(\?|$)/i.test(l.name) && !/download|file|attach/i.test(l.url)) continue;
             if (VIEW_BUTTON.test(l.name)) continue;   // 뷰어 단추(「웹 브라우저에서 바로보기」 — 상명대 flexer 주소가 attach 꼴) · detailAttachments 와 같은 판정(2026-11-28 화면 점검)
-            const nm = l.name.replace(/\s*미리보기\s*$/, '').replace(/^\d+\.\s*/, '').trim();
+            const nm = l.name.replace(/\s*(?:미리|바로)\s?보기\s*$/, '').replace(/^\d+\.\s*/, '').trim();
             if (nm.length >= 5 && nm.length <= 120 && !found.some((x) => x.name === nm)) found.push({ name: nm, url: l.url });
           }
         }

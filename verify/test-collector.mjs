@@ -7059,10 +7059,12 @@ console.log('\n■ 공고문 첨부에서 자격 읽기 (2026-08-20)');
       AL.detailAttachments('<a href="/kor/life/notice.do?mode=download&articleNo=770739&attachNo=564563">2. (홈페이지 게시글) 2026학년도 동계 근로(행정부서) 장학생 신청 안내.hwp</a> <a href="/flexer/index.jsp?ftype=hwp&attachNo=564563" title="새창">웹 브라우저에서 바로보기</a> <a href="/flexer/index.jsp?ftype=pdf&attachNo=2">바로보기</a> <a href="/viewer.do?attachNo=3">미리 보기</a>',
         'https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=770739').map((a) => a.name),
       ['2. (홈페이지 게시글) 2026학년도 동계 근로(행정부서) 장학생 신청 안내.hwp']);
-    eq('  재수집 로봇의 브라우저 링크 읽기도 같은 판정으로 뷰어 단추를 건너뛴다(실제로 6건을 넣은 길) · 파일 이름은 뷰어 단추가 아니다',
+    eq('  재수집 로봇의 브라우저 링크 읽기·브라우저 수집기(linkAttachments)도 같은 판정으로 뷰어 단추를 건너뛴다(실제로 6건을 넣은 길) · 파일 이름은 뷰어 단추가 아니다 · 이름 꼬리 「바로보기」도 뗀다',
       [/if \(!\/\\\.\(hwp\|hwpx\|pdf[^\n]*continue;\n\s*if \(VIEW_BUTTON\.test\(l\.name\)\) continue;/.test(readText(new URL('../collector/rescue-bodies.mjs', import.meta.url))),
-        ['웹 브라우저에서 바로보기', '웹브라우저로 바로 보기', '미리보기', '바로보기 안내.hwp', '미리보기'.padEnd(6, '용')].map((t) => AL.VIEW_BUTTON.test(t))],
-      [true, [true, true, true, false, false]]);
+        ['웹 브라우저에서 바로보기', '웹브라우저로 바로 보기', '미리보기', '바로보기(새창)', '바로보기 안내.hwp', '미리보기용 서식.hwp'].map((t) => AL.VIEW_BUTTON.test(t)),
+        AL.linkAttachments([{ title: '바로보기', url: 'https://e.ac.kr/fileDownView.do?no=1' }, { title: '신청서.hwp', url: 'https://e.ac.kr/fileDown.do?no=1' }], 'https://e.ac.kr/a').map((a) => a.name),
+        /const nm = l\.name\.replace\(\/\\s\*\(\?:미리\|바로\)\\s\?보기\\s\*\$\//.test(readText(new URL('../collector/rescue-bodies.mjs', import.meta.url)))],
+      [true, [true, true, true, true, false, false], ['신청서.hwp'], true]);
     /* 사이트가 파일 이름 뒤에 붙인 꼬리 — 용량·내려받은 횟수·미리보기 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 6절 ②③).
        꼬리 때문에 이름이 확장자로 끝나지 않아 ① 동아대 국어문화원 글은 첨부 둘이 아예 안 잡혔고(주소는 `downloadRun.do?qcode=…` 보통 링크 · 2026-11-25 페이지를 받아 확인)
        ② 농림축산식품부 글은 잡히고도 문서로 읽히지 않았다(`….hwp &nbsp;&nbsp;&nbsp;(파일 용량 : 1449 KB`). 받을 때 떼고(detailAttachments), 실린 활동 글은 소급한다 */
