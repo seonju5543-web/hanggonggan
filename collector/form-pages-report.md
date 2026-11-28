@@ -1,10 +1,10 @@
-# 공고문 서식 쪽 떼기 — 2026-11-28
+# 공고문 서식 쪽 떼기 — 2026-11-29
 
-대상 63건 · 서식 쪽 찾아 뗀 것 2건 · 서식 쪽 없음 50건 · 못 함 1건 · 그대로(바뀜 없음) 63건 · 예산에 남은 것 0건 · 마감 지나 지운 것 7건 (예산 240초)
+대상 64건 · 서식 쪽 찾아 뗀 것 2건 · 서식 쪽 없음 51건 · 못 함 1건 · 그대로(바뀜 없음) 75건 · 예산에 남은 것 0건 · 마감 지나 지운 것 0건 (예산 240초)
 
 ## 뗀 것
-- auto-0713no2516453sitedvscdkr · 「2026년 동기 국가근로장학금 취업연계 중점대학」 학생 추가모집 안내 — elig-8y5ppz-1.hwpx 의 14, 16쪽 (2쪽)
-- kosaf-2704215001 · 평내장학회 장학생 — 장학생선발계획 공고문2026.hwp 의 3~5쪽 (3쪽)
+- auto-363detailviewdocategory6 · (끌어올림)[앵커사업단] 근로장학생 모집 안내 (~11/30(월) 모집 마감) — elig-1mq447-1.hwp 의 2~7쪽 (6쪽)
+- auto-363detailviewdocategory6 · (끌어올림)[앵커사업단] 근로장학생 모집 안내 (~11/30(월) 모집 마감) — elig-1mq447-2.hwp 의 2~9쪽 (8쪽)
 
 ## 못 함
 - kosaf-2000189006 · 2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx — 변환기가 못 읽음(hwpx) · 종료 134 · 변환기 말: warning for callers in this module WARNING: Restricted methods will be blocked in a future release unless native access is enabled Unspecified Application Error
@@ -28,6 +28,7 @@
 - auto-tegory1moddocumentuid431 · 2027학년도 1학기 교내장학금 신청 안내(~26.12.11.(금) 18:00까지)
 - auto-amepagescholarshipnotice-1tlg7ak · [교외] 농림축산식품부 농어촌희망재단 청년창업농장학생 선발 안내(1/5 마감, 등록금 전액 및 학업장려금 250만원)
 - auto-oardid323654menuno200318 · 서울 2026학년도 2학기 교외 주거비 지원장학 'Cheer-up 장학' 신청 안내(2026.11.25...
+- auto-0713no2516453sitedvscdkr · 「2026년 동기 국가근로장학금 취업연계 중점대학」 학생 추가모집 안내
 - auto-zc3cnavcodeknu1619416593-0226qa1 · 2026학년도 동계방학 중 교내 근로장학생 신청 및 선발 안내
 - auto-enoticedoarticleno770709 · 「TGL 장학금」 제1기 외국인 유학생 장학생 선발 안내
 - auto-15nttno171908searchctgry · 26학년도 동계 국가근로장학금 취업연계중점대학사업 장학생 모집
@@ -49,6 +50,5 @@
 - kosaf-2704173001 · 강남장학회 장학생
 - kosaf-0723001 · 재단법인 한독제석재단 대학장학생
 - kosaf-0723002 · 재단법인 한독제석재단 연구지원금
-- kosaf-0758001 · 박신양FUN장학회 장학생
-- … 외 10건
+- … 외 11건
 
