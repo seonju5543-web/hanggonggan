@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-27",
+ "updatedAt": "2026-11-28",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -26892,12 +26892,11 @@
    "id": "auto-leno278243srcategoryid22",
    "name": "[학부대학운영팀] 2026학년도 2학기 Trinity DESIGNer 오픈배지 장학금 신청 안내 (~2026.12.16.)",
    "boardTitle": "[학부대학운영팀] 2026학년도 2학기 Trinity DESIGNer 오픈배지 장학금 신청 안내 (~2026.12.16.)",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "본문 「교내장학」"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-11-27",
+   "kindFrom": "관리자 2026-11-28",
    "provider": "주관 기관 원문 확인",
    "amount": "50만원",
    "amountValue": 500000,

@@ -122,6 +122,8 @@ const DOWNLOAD_URL = /mode=download|download\.do|downloadBbsFile\.do|fileDown|at
 const LINK_FILE_NAME = /\.(?:hwpx?|docx?|pdf|xlsx?|pptx?|zip|7z|alz|egg|png|jpe?g|gif|bmp|webp|tiff?|txt|hwt|odt|rtf|csv)$/i;
 /* 단추 글자뿐인 링크 — 파일 이름은 바로 앞 요소에 있다(`<span>요강.hwp</span> <a href="downloadBbsFile.do…">다운로드</a>`) · 브라우저 길(rescue-bodies)도 이 낱말을 받는다 */
 export const BUTTON_WORD = /^(?:다운로드|내려받기|파일\s?다운로드|download|첨부\s?파일)$/i;
+/* 보기 단추 글자뿐인 링크 — 파일이 아니라 뷰어다. 앞 요소에서 이름을 빌리지도 않는다(같은 파일의 둘째 줄이 된다) */
+export const VIEW_BUTTON = /^(?:웹\s?브라우저(?:에서|로)?\s?)?(?:바로\s?보기|미리\s?보기)$/i;
 
 /** 공고 상세 HTML 에서 첨부 {name, url} — 일반 수집기(collect.mjs fetchDetail)가 쓴다.
     🔴 ① `href="…"` 와 `href='…'` 를 따옴표 짝으로 읽는다 — `[^"']*` 로 읽으면 `javascript:downloadfile(` 에서 끊겼다(22건)
@@ -165,6 +167,7 @@ export function detailAttachments(html, pageUrl, { decode = (s) => s, max = 8 } 
       if (file && ATTACH_EXT.test(file) && file.length <= 120) name = file;
     }
     if (BUTTON_WORD.test(name)) continue;   // 이름을 못 찾은 단추는 첨부가 아니다 — 「다운로드」 라는 이름의 첨부를 만들지 않는다
+    if (VIEW_BUTTON.test(name)) continue;   // 뷰어 단추 — 상명대 `/flexer/index.jsp?…attachNo=` 는 주소가 내려받기 꼴이라 「웹 브라우저에서 바로보기」 가 첨부로 떴다(2026-11-28 화면 점검)
     const isFile = ATTACH_EXT.test(url) || ATTACH_EXT.test(name) || DOWNLOAD_URL.test(url);
     if (isFile && name.length >= 4 && name.length <= 120 && !TEMPLATE_NAME.test(name) && !out.has(url)) out.set(url, { name: name.slice(0, 100), url });
   }

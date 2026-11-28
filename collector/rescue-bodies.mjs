@@ -26,7 +26,7 @@
    ============================================================ */
 import fs from 'node:fs';
 import { htmlToLines } from './html-text.mjs';
-import { htmlBodyImages, detailAttachments, BUTTON_WORD } from './attachment-link.mjs';
+import { htmlBodyImages, detailAttachments, BUTTON_WORD, VIEW_BUTTON } from './attachment-link.mjs';
 import { chromium } from 'playwright';
 import { createRequire } from 'node:module';
 import { indexTexts, hasText, canonUrl, MIN_BODY, sourceFor, fallbackIsThisNotice } from './notice-source.mjs';
@@ -340,6 +340,7 @@ for (const t of targets) {
           const links = await f.$$eval('a[href]', linksFromAnchors, BUTTON_WORD.source).catch(() => []);
           for (const l of links) {
             if (!/\.(hwp|hwpx|pdf|docx?|xlsx?|zip)(\?|$)/i.test(l.name) && !/download|file|attach/i.test(l.url)) continue;
+            if (VIEW_BUTTON.test(l.name)) continue;   // 뷰어 단추(「웹 브라우저에서 바로보기」 — 상명대 flexer 주소가 attach 꼴) · detailAttachments 와 같은 판정(2026-11-28 화면 점검)
             const nm = l.name.replace(/\s*미리보기\s*$/, '').replace(/^\d+\.\s*/, '').trim();
             if (nm.length >= 5 && nm.length <= 120 && !found.some((x) => x.name === nm)) found.push({ name: nm, url: l.url });
           }
