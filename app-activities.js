@@ -305,7 +305,9 @@ function activityCardHtml(n) {
        아무 말도 안 하는 배지가 됐다. 장학 카드의 '자격 미확인'은 그대로다. ⚠️ 2026-11-07 부터 시트도 자격 0줄이면 「지원 자격」 칸을 안 그리므로(sheetSectionsHtml) 활동 글은 모른다는 사실을 어디서도 말하지 않는다 — 개발자 지시. */
     badge: fitVerdict(m.fit, m.fd) === 'unread' ? '' : cardBadgeHtml(m.fit, m.fd, null),
     name: parts.title,
-    foot: '',
+    /* 아랫줄 왼쪽 — 그 공고에 올라온 팀원 모집 글 수(2026-11-28 개발자 지시 「각 공고별로 카드 안에 팀원 모집 글 표시」).
+       커뮤니티가 꺼져 있거나 로그인 전이면 빈 글자다(카드가 그대로다 · social-team.js tmCardFoot) */
+    foot: typeof tmCardFoot === 'function' ? tmCardFoot(n) : '',
     footKnown: false,
     due: d ? ddayWords(d) : '',
     urgent: !!d && d.days >= 0 && d.days <= 7,
@@ -395,6 +397,8 @@ function openActivityDetail(url) {
       ${activityLinkHtml(n)}
     </div>`;
   openSheetShell();
+  /* 커뮤니티가 켜져 있으면 시트 맨 아래에 이 공고의 팀원 모집 글·이야기가 붙는다(social.js · 꺼져 있으면 아무것도 안 한다) */
+  if (typeof socialSheetAttach === 'function') socialSheetAttach({ kind: 'activity', id: n.id || n.url, title: parts.title });
   /* 빈칸을 찾은 신청서 PDF 에만 「양식 채우기」(장학 시트와 같은 formfill.js · 2026-10-31 공동개발자 "공모전 신청 양식이 매우 미흡") */
   if (n.id && typeof attachFormFillButtons === 'function') attachFormFillButtons(activityFillTarget(n), $('#detail-sheet'));
   eligAskWire(sch, () => openActivityDetail(url));   // 묻기 상자 배선 — 다시 그릴 때 이 시트로 돌아온다

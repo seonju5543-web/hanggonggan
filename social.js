@@ -1,0 +1,956 @@
+/* ============================================================
+   한대장 — 커뮤니티 뼈대 (2026-11-28 개발자 지시 — 커뮤니티 · 팀 모집 · 과팅/학팅 · 토큰 지갑)
+   ------------------------------------------------------------
+   이 파일은 **문턱과 공용 부품**이다: 서버와 말하기 · 학교 확인 · 지갑 · 대화방 · 신고·차단 ·
+   공고 시트에 끼워 넣는 줄. 화면 셋은 따로 있다 —
+     social-community.js(게시판) · social-team.js(팀 모집) · social-gating.js(과팅·학팅).
+
+   다른 화면과 다른 원칙 넷
+     ① `social-config.js` 의 endpoint 가 비면 **요청 0건 · 화면에 아무것도 안 나온다**
+        (아래 탭도 이 파일이 그때 가서 만든다 — index.html 에는 단추가 없다).
+     ② 무엇을 볼 수 있고 쓸 수 있는지는 **여기가 아니라 서버(Supabase)** 가 정한다
+        (supabase/migrations/0009~0013 — 읽기는 창, 쓰기는 함수). 이 파일이 잘못돼도 남의 방·
+        익명 글쓴이·남의 지갑은 안 열린다. 그래서 여기서는 서버가 준 것을 그리기만 한다.
+     ③ 앱이 보내는 것은 **닉네임·학과·글·말·사진**뿐이다. 장학금 프로필(성적·소득구간·특별자격·
+        주민번호·계좌)은 이 파일들이 읽지도 보내지도 않는다 — 관문 verify/verify-social.js 가 요청 본문을 센다.
+     ④ 토큰·티켓 값은 서버 표가 정본이다(wallet_me 가 준 값표를 보여 줄 뿐 · 숫자를 여기 박지 않는다).
+
+   되돌리지 말 것
+   · 글·모집 글에 닉네임·학교·학과를 **보내지 않는다** — 서버가 회원 행에서 적는다(사칭 경로).
+   · 대화는 폴링이다(4초 → 8 → 16 → 30초 · 숨으면 정지). 웹소켓은 SDK·CSP wss 가 필요해 안 쓴다(2026-09-21 결정).
+   · 사진은 올리기 전에 기기에서 다시 그린다(scShrinkImage) — 위치 정보(EXIF)가 딸려 나가지 않게.
+   · 화면 부품은 app.js 것을 쓴다 — `$`·`esc`·`toast`·`openSheetShell`·`closeSheet`·`openAuthSheet`.
+
+   설계: docs/designs/social.md
+   ============================================================ */
+
+const SC_ROOM_POLL_MS = [4000, 8000, 16000, 30000];
+const SC_ROOM_IDLE_STEP_MS = 60000;      // 이만큼 새 말이 없으면 한 단계 느리게
+const SC_INBOX_POLL_MS = 30000;
+const SC_NICK_RE = /^[가-힣a-zA-Z0-9]{2,10}$/;
+/* 대화에서 연락처를 적으면 **한 번 멈춰 세운다**(막지는 않는다 — 공개 글은 서버가 막는다) */
+const SC_CONTACT_RE = /01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}|카톡|카카오|인스타|텔레그램|@[a-z0-9_.]{3,}/i;
+const SC_REPORT_REASONS = ['욕설·비방', '광고·도배', '연락처·외부유도', '사칭·허위', '음란·불쾌', '기타'];
+const SC_TABS = [['board', '게시판'], ['team', '팀 모집'], ['gating', '과팅'], ['chat', '대화'], ['wallet', '지갑']];
+const SC_CLAIM_KINDS = [
+  ['win_proof', '합격 인증', '합격·선정 화면이나 문서 사진을 올리면 운영자가 확인해요'],
+  ['receipt', '방문 영수증', '가게 이름과 날짜가 보이는 영수증 사진 · 카드 번호는 가리고 찍어 주세요'],
+  ['link_tip', '새 공고·게시판 제보', '앱에 없는 장학금·활동 게시판 주소를 알려 주세요'],
+  ['fix_report', '틀린 정보 알리기', '마감일이 다르거나 링크가 안 열리는 공고를 알려 주세요'],
+];
+const SC_LEDGER_LABEL = {
+  buy: '토큰 구매', refund: '환불', revoke: '적립 회수', bounty: '현상금', bounty_back: '현상금 돌려받음',
+  'spend:bounty': '현상금 걸기', 'spend:nick.change': '닉네임 바꾸기', 'spend:post.bump': '글 끌어올리기',
+  'spend:review.read': '합격 후기 열람', 'spend:profile.peek': '과팅 프로필 보기', 'spend:match.extra': '매칭 추가 신청',
+  'spend:apply.prep': '공고 신청 준비', 'spend:essay.draft': 'AI 지원서 초안',
+};
+
+const sc = {
+  armed: false,        // 커뮤니티 화면을 한 번이라도 열었는가 — 그전에는 서버에 아무것도 묻지 않는다
+  user: '',            // 지금 사본이 누구 것인가(계정이 바뀌면 전부 잊는다)
+  me: null,            // member_me 의 member
+  doc: null,           // 가장 최근에 낸 서류
+  meLoaded: false,
+  wallet: null,        // wallet_me
+  tab: 'board',
+  rooms: null,
+  room: null,          // { id, title, lastId, msgs, members, timer, idleSince, step, warned }
+  inboxTimer: null,
+  verify: { mode: 'mail', sent: '', err: '' },
+};
+
+/* ---------------- 서버와 말하기 ---------------- */
+function scMyId() { const u = typeof authUser === 'function' ? authUser() : null; return u ? u.userId : ''; }
+function scOn() { return typeof socialConfigured === 'function' && socialConfigured() && typeof signedIn === 'function' && signedIn(); }
+function scVerified() { return !!(sc.me && sc.me.nickname && !sc.me.expired && !sc.me.suspended); }
+
+/* 서버 함수 부르기(쓰기는 전부 이 길) · 창 읽기 */
+function scRpc(fn, args) {
+  return sbAuthed('/rest/v1/rpc/' + fn, { method: 'POST', body: args || {} });
+}
+function scList(view, query) {
+  return sbAuthed('/rest/v1/' + view + (query ? '?' + query : ''));
+}
+/* 커뮤니티 서버(워커) — 학교 메일 인증 · 결제·본인확인 확정. 학생 토큰을 붙여 부른다 */
+async function scWorker(path, body) {
+  const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
+  if (!token) return { ok: false, status: 401, json: { error: 'login' } };
+  try {
+    const res = await fetch(String(SOCIAL_CONFIG.endpoint).replace(/\/+$/, '') + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+      body: JSON.stringify(body || {}),
+    });
+    const json = await res.json().catch(() => null);
+    return { ok: res.ok, status: res.status, json };
+  } catch (e) {
+    return { ok: false, status: 0, json: { error: 'network' } };
+  }
+}
+
+/* 서버가 말한 까닭(영문 낱말)을 학생이 읽을 말로. 🔴 서버 응답의 details 는 화면에 옮기지 않는다(운영 원칙 10). */
+const SC_ERR = [
+  [/login/, '로그인이 풀렸어요. 다시 로그인해 주세요'],
+  [/not_verified/, '학교 확인을 먼저 마쳐 주세요'],
+  [/reverify/, '학교 확인 기간이 지났어요. 다시 확인해 주세요'],
+  [/need_nickname/, '닉네임을 먼저 정해 주세요'],
+  [/suspended/, '이용이 잠시 멈춘 계정이에요'],
+  [/need_adult/, '성인 확인을 먼저 마쳐 주세요'],
+  [/need_gating_profile|not_ready/, '과팅 프로필을 먼저 만들어 주세요'],
+  [/no_ticket:team_apply/, '팀 지원권이 없어요. 지갑에서 받을 수 있어요'],
+  [/no_ticket:team_scout/, '팀 영입권이 없어요. 지갑에서 받을 수 있어요'],
+  [/no_ticket:gating_open/, '과팅 개설권이 없어요. 지갑에서 받을 수 있어요'],
+  [/no_ticket:gating_join/, '과팅 참가권이 없어요. 지갑에서 받을 수 있어요'],
+  [/no_tokens/, '토큰이 모자라요'],
+  [/already_claimed/, '이번 주 무료 티켓은 이미 받았어요'],
+  [/bad_nickname/, '닉네임은 2~10자의 한글·영문·숫자로 정해 주세요'],
+  [/nickname_taken/, '이미 쓰는 닉네임이에요'],
+  [/not_school/, '학교 이메일(ac.kr)만 인증할 수 있어요'],
+  [/bad_email/, '이메일 주소를 다시 확인해 주세요'],
+  [/wrong_code/, '번호가 맞지 않아요'],
+  [/expired/, '기한이 지났어요. 다시 시도해 주세요'],
+  [/too_many/, '여러 번 틀렸어요. 번호를 다시 받아 주세요'],
+  [/no_code/, '먼저 인증 번호를 받아 주세요'],
+  [/email_taken/, '이미 다른 계정에서 인증한 이메일이에요'],
+  [/idv_taken/, '이미 다른 계정에서 확인한 사람이에요'],
+  [/idv_failed/, '본인확인을 마치지 못했어요. 다시 시도해 주세요'],
+  [/mail/, '메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요'],
+  [/doc_pending/, '확인을 기다리는 서류가 있어요'],
+  [/claim_exists/, '이미 낸 인증이에요'],
+  [/need_file/, '사진을 함께 올려 주세요'],
+  [/contact/, '연락처·링크는 여기에 적을 수 없어요. 대화방에서 나눠 주세요'],
+  [/board_pending/, '승인을 기다리는 게시판 신청이 있어요'],
+  [/board_exists/, '같은 이름의 게시판이 이미 있어요'],
+  [/bad_name/, '게시판 이름은 2~20자로, 운영자·공지 같은 낱말 없이 정해 주세요'],
+  [/board_closed/, '글을 쓸 수 없는 게시판이에요'],
+  [/anon_off/, '이 게시판은 익명으로 쓸 수 없어요'],
+  [/need_badge/, '이 공고의 합격 인증을 받은 뒤에 후기를 쓸 수 있어요'],
+  [/review_exists/, '이 공고에는 이미 후기를 썼어요'],
+  [/bounty_off/, '이 게시판에서는 채택·현상금을 쓸 수 없어요'],
+  [/has_comments/, '답이 달린 현상금 글은 지울 수 없어요'],
+  [/accepted/, '채택된 답은 지울 수 없어요'],
+  [/already_answered/, '이미 답한 것이에요'],
+  [/not_author/, '글쓴이만 할 수 있어요'],
+  [/own_target/, '내 글에는 할 수 없어요'],
+  [/offer_exists|seat_exists/, '이미 신청했어요'],
+  [/other_school/, '글쓴이와 같은 학교만 지원할 수 있어요'],
+  [/post_closed/, '마감된 글이에요'],
+  [/blocked/, '차단한 사이라 할 수 없어요'],
+  [/room_closed|not_member/, '닫힌 대화방이에요'],
+  [/side_full/, '자리가 다 찼어요'],
+  [/side_gender/, '이 자리에는 앉을 수 없어요(팀 성별이 달라요)'],
+  [/side_school/, '같은 팀은 같은 학교여야 해요'],
+  [/same_school/, '학팅은 다른 학교끼리 만나요'],
+  [/same_dept/, '과팅은 다른 학과끼리 만나요'],
+  [/mates_closed/, '이 글은 같은 팀 자리를 열어 두지 않았어요'],
+  [/host_cannot_leave/, '주선자는 글을 닫아 주세요'],
+  [/gender_fixed/, '성별은 바꿀 수 없어요'],
+  [/bad_pack|no_price/, '지금은 살 수 없어요'],
+  [/invite_late/, '초대 적립은 학교 확인 뒤 14일 안에만 할 수 있어요'],
+  [/invite_used/, '초대한 사람은 한 번만 적을 수 있어요'],
+  [/not_found/, '찾지 못했어요'],
+  [/rate:requests/, '이미 짝을 찾는 중인 요청이 있어요'],
+  [/rate:gating_posts/, '열어 둔 과팅 글이 이미 있어요'],
+  [/rate:bump/, '끌어올리기는 한 글에 하루 한 번이에요'],
+  [/rate/, '너무 자주 했어요. 잠시 후 다시 시도해 주세요'],
+  [/23514|violates check/, '입력한 값이 규칙에 맞지 않아요'],
+];
+function scErrCode(res) {
+  const j = (res && res.json) || {};
+  return String(j.error || j.message || j.code || '');
+}
+function scErrText(res) {
+  if (res && res.status === 0) return '인터넷 연결을 확인해 주세요';
+  const code = scErrCode(res) || (res && res.status === 401 ? 'login' : '');
+  for (const [re, text] of SC_ERR) if (re.test(code)) return text;
+  return '문제가 생겼어요. 잠시 후 다시 시도해 주세요';
+}
+/* 까닭에 맞는 다음 걸음 — 학교 확인이 필요하면 확인 시트로, 티켓·토큰이 모자라면 지갑으로 */
+function scFail(res) {
+  const code = scErrCode(res);
+  const text = scErrText(res);
+  if (/not_verified|reverify|need_nickname/.test(code)) { toast(text); scVerifyOpen(); return; }
+  if (/need_adult/.test(code)) { toast(text); scAdultOpen(); return; }
+  if (/no_ticket|no_tokens/.test(code)) { toast(text, { label: '지갑', run: () => scGoTab('wallet') }); return; }
+  toast(text);
+}
+
+async function scLoadMe() {
+  if (!scOn()) { sc.me = null; sc.doc = null; sc.meLoaded = true; return null; }
+  const res = await scRpc('member_me');
+  if (res.ok && res.json) { sc.me = res.json.member || null; sc.doc = res.json.doc || null; sc.meLoaded = true; }
+  else if (!sc.meLoaded) { sc.me = null; sc.doc = null; sc.meLoaded = true; }
+  return sc.me;
+}
+async function scLoadWallet() {
+  if (!scOn()) { sc.wallet = null; return null; }
+  const res = await scRpc('wallet_me');
+  if (res.ok && res.json) sc.wallet = res.json;
+  scDrawPurse();
+  return sc.wallet;
+}
+function scTokens() { return sc.wallet ? (sc.wallet.paid || 0) + (sc.wallet.free || 0) : 0; }
+function scPrice(key) { return sc.wallet && sc.wallet.prices && sc.wallet.prices[key] != null ? Number(sc.wallet.prices[key]) : null; }
+function scTicket(kind) { return sc.wallet && sc.wallet.tickets ? Number(sc.wallet.tickets[kind] || 0) : 0; }
+
+/* ---------------- 작은 부품 ---------------- */
+function scWhen(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const diff = Date.now() - d.getTime();
+  if (diff < 60000) return '방금';
+  if (diff < 3600000) return `${Math.floor(diff / 60000)}분 전`;
+  if (diff < 86400000) return `${Math.floor(diff / 3600000)}시간 전`;
+  return `${d.getMonth() + 1}.${d.getDate()}`;
+}
+function scSheet(html) {
+  scRoomStop();
+  openSheetShell();
+  $('#detail-sheet').innerHTML = `<div class="sheet-handle"></div><div class="sheet-body sc-sheet">${html}</div>`;
+}
+function scChips(group, options, picked) {
+  return `<div class="chip-group" id="${group}">${options.map(([v, l]) =>
+    `<button type="button" class="chip ${String(v) === String(picked) ? 'active' : ''}" data-sc="pick" data-group="${group}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+}
+function scPicked(group) {
+  const el = document.querySelector(`#${group} .chip.active`);
+  return el ? el.dataset.v : '';
+}
+function scVal(id) { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+function scErrShow(id, text) {
+  const el = document.getElementById(id);
+  if (el) { el.textContent = text || ''; el.hidden = !text; }
+}
+
+/* 사진 — 기기에서 다시 그려 올린다(긴 변 1600px · JPEG). 위치 정보(EXIF)가 여기서 떨어진다. */
+function scShrinkImage(file, maxSide) {
+  return new Promise((resolve) => {
+    if (!file || !/^image\//.test(file.type || '')) { resolve(null); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const side = maxSide || 1600;
+      const k = Math.min(1, side / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * k));
+      cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      cv.toBlob((blob) => resolve(blob), 'image/jpeg', 0.86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+/* 내 폴더에 올린다 — social-private/<갈래>/<내 번호>/<때>.jpg (갈래: verify · claims · gating). 올린 주소를 돌려준다. */
+async function scUpload(area, file) {
+  const blob = await scShrinkImage(file);
+  if (!blob) return { ok: false, error: '사진 파일을 읽을 수 없어요' };
+  const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
+  if (!token) return { ok: false, error: '로그인이 풀렸어요. 다시 로그인해 주세요' };
+  const path = `${area}/${scMyId()}/${Date.now()}.jpg`;
+  try {
+    const res = await fetch(sbUrl('/storage/v1/object/social-private/' + path), {
+      method: 'POST',
+      headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'image/jpeg', 'x-upsert': 'false' },
+      body: blob,
+    });
+    if (!res.ok) return { ok: false, error: '사진을 올리지 못했어요. 잠시 후 다시 시도해 주세요' };
+    return { ok: true, path };
+  } catch (e) {
+    return { ok: false, error: '인터넷 연결을 확인해 주세요' };
+  }
+}
+/* 비공개 사진 보기 — 내 토큰으로 받아 기기 안 주소(blob)로 바꾼다. 볼 수 없는 사진이면 null. */
+async function scPhotoUrl(path) {
+  const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
+  if (!token || !path) return null;
+  try {
+    const res = await fetch(sbUrl('/storage/v1/object/authenticated/social-private/' + path), {
+      headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token },
+    });
+    if (!res.ok) return null;
+    return URL.createObjectURL(await res.blob());
+  } catch (e) { return null; }
+}
+/* 그려진 화면의 사진 자리(data-sc-photo)에 사진을 채운다 */
+function scFillPhotos(root) {
+  (root || document).querySelectorAll('img[data-sc-photo]').forEach(async (img) => {
+    const path = img.dataset.scPhoto;
+    img.removeAttribute('data-sc-photo');
+    const url = await scPhotoUrl(path);
+    if (url) { img.src = url; img.hidden = false; }
+  });
+}
+
+/* ---------------- 아래 탭 · 화면 ---------------- */
+/* 🔴 탭 단추는 **켜져 있을 때만** 만든다 — index.html 에는 없다(꺼진 앱의 화면·검사가 그대로다) */
+function scEnsureNav() {
+  const nav = document.getElementById('bottom-nav');
+  if (!nav || typeof socialConfigured !== 'function' || !socialConfigured()) return;
+  if (nav.querySelector('.nav-item[data-nav="community"]')) return;
+  const btn = document.createElement('button');
+  btn.className = 'nav-item';
+  btn.dataset.nav = 'community';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9.5L5.5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>커뮤니티';
+  const my = nav.querySelector('.nav-item[data-nav="my"]');
+  nav.insertBefore(btn, my || null);
+  nav.classList.add('nav-six');
+  /* 앱의 탭 배선(app-events.js)은 시작할 때 있던 단추에만 걸린다 — 이 단추는 여기서 건다 */
+  btn.addEventListener('click', () => showScreen('community'));
+}
+function scSetDot(on) {
+  const btn = document.querySelector('.nav-item[data-nav="community"]');
+  if (!btn) return;
+  let dot = btn.querySelector('.nav-dot');
+  if (on && !dot) { dot = document.createElement('span'); dot.className = 'nav-dot'; dot.setAttribute('aria-label', '새 소식'); btn.appendChild(dot); }
+  if (!on && dot) dot.remove();
+}
+function scDrawPurse() {
+  const el = document.getElementById('sc-purse');
+  if (!el) return;
+  el.hidden = !sc.wallet;
+  if (sc.wallet) el.textContent = `토큰 ${scTokens()}`;
+}
+function scGoTab(tab) {
+  if (typeof currentScreen !== 'undefined' && currentScreen !== 'community') { sc.tab = tab; showScreen('community'); return; }
+  sc.tab = tab;
+  if (typeof closeSheet === 'function' && $('#detail-sheet') && $('#detail-sheet').classList.contains('show')) closeSheet();
+  renderCommunity();
+}
+
+function renderCommunity() {
+  const box = $('#community-body');
+  if (!box) return;
+  if (typeof socialConfigured !== 'function' || !socialConfigured()) {
+    box.innerHTML = '<div class="sc-gate empty"><p class="sc-gate-title">커뮤니티는 준비 중이에요</p></div>';
+    return;
+  }
+  sc.armed = true;
+  /* 로그아웃했거나 다른 계정으로 바뀌었으면 앞사람의 사본을 잊는다 */
+  if (sc.user !== scMyId()) {
+    sc.user = scMyId(); sc.me = null; sc.doc = null; sc.meLoaded = false; sc.wallet = null; sc.rooms = null;
+    sc.verify = { mode: 'mail', sent: '', err: '' };
+    if (typeof cmReset === 'function') cmReset();
+    if (typeof tmReset === 'function') tmReset();
+    if (typeof gtReset === 'function') gtReset();
+  }
+  if (!signedIn()) {
+    box.innerHTML = `
+      <div class="sc-gate empty">
+        <p class="sc-gate-title">로그인하면 커뮤니티를 볼 수 있어요</p>
+        <p class="sc-gate-text">학교를 확인한 학생끼리 글을 쓰고 팀을 구해요.</p>
+        <button class="btn btn-primary" data-sc="login">로그인</button>
+      </div>`;
+    scDrawPurse();
+    return;
+  }
+  if (!sc.meLoaded) {
+    box.innerHTML = '<div class="sc-gate empty"><p>불러오는 중</p></div>';
+    Promise.all([scLoadMe(), scLoadWallet()]).then(() => renderCommunity());
+    return;
+  }
+  const m = sc.me;
+  const note = !m ? ['학교를 확인하면 글을 쓰고 팀에 지원할 수 있어요', '학교 확인']
+    : m.expired ? ['학교 확인 기간이 지났어요', '다시 확인']
+    : !m.nickname ? ['닉네임을 정하면 시작할 수 있어요', '닉네임 정하기'] : null;
+  box.innerHTML = `
+    ${note ? `<div class="sc-note"><span>${esc(note[0])}</span><button type="button" class="btn btn-primary" data-sc="verify">${esc(note[1])}</button></div>` : ''}
+    ${m && m.nickname ? `<p class="sc-me">${esc(m.nickname)} · ${esc(m.school)}${m.dept ? ' · ' + esc(m.dept) : ''}
+      <button type="button" class="btn-link" data-sc="edit-me">수정</button></p>` : ''}
+    <div class="chip-group sc-tabs">
+      ${SC_TABS.map(([k, l]) => `<button type="button" class="chip ${sc.tab === k ? 'active' : ''}" data-sc="tab" data-v="${k}">${l}</button>`).join('')}
+    </div>
+    <div id="sc-pane"></div>`;
+  scDrawPurse();
+  scRenderTab();
+  scInboxStart();
+}
+
+function scRenderTab() {
+  const pane = $('#sc-pane');
+  if (!pane) return;
+  const fn = { board: typeof cmRender === 'function' && cmRender, team: typeof tmRender === 'function' && tmRender,
+    gating: typeof gtRender === 'function' && gtRender, chat: scRenderInbox, wallet: scRenderWallet }[sc.tab];
+  if (fn) fn(pane);
+  else pane.innerHTML = '<div class="empty">준비 중이에요</div>';
+}
+
+/* ---------------- 학교 확인 — ① 학교 메일 ② 학생증·재학증명서 · 닉네임 ---------------- */
+function scVerifyOpen() {
+  if (!scOn()) { if (typeof openAuthSheet === 'function') openAuthSheet('in'); return; }
+  const m = sc.me;
+  if (m && !m.expired && !m.nickname) { scProfileOpen(); return; }
+  const v = sc.verify;
+  const waiting = sc.doc && sc.doc.status === 'pending';
+  const rejected = sc.doc && sc.doc.status === 'rejected' && !m;
+  const schools = (typeof UNIVERSITIES !== 'undefined' && Array.isArray(UNIVERSITIES)) ? UNIVERSITIES : [];
+  const mySchool = (typeof state !== 'undefined' && state.profile && state.profile.school) || '';
+  scSheet(`
+    <h3 class="sheet-title">학교 확인</h3>
+    <p class="sc-lead">재학생끼리만 글을 쓰고 팀을 구하도록 한 번만 확인해요. 매년 3월에 다시 확인합니다.</p>
+    ${scChips('sc-vmode', [['mail', '학교 메일'], ['doc', '학생증·재학증명서']], v.mode)}
+    <div id="sc-vbody">
+    ${v.mode === 'mail' ? `
+      <label class="field">
+        <span class="field-label">학교 이메일</span>
+        <input type="email" id="sc-email" placeholder="name@school.ac.kr" value="${esc(v.sent || '')}"
+          autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" ${v.sent ? 'readonly' : ''} />
+        <span class="field-hint">6자리 번호를 보내요. 이메일 주소는 저장하지 않아요.</span>
+      </label>
+      ${v.sent ? `
+      <label class="field">
+        <span class="field-label">인증 번호 6자리</span>
+        <input type="text" id="sc-code" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+        <span class="field-hint">메일이 안 오면 스팸함을 확인해 주세요. 번호는 10분 동안 쓸 수 있어요.</span>
+      </label>` : ''}
+      <p class="auth-err" id="sc-verr" ${v.err ? '' : 'hidden'}>${esc(v.err)}</p>
+      ${v.sent
+        ? `<button class="btn btn-primary btn-lg" data-sc="mail-check">확인</button>
+           <button class="btn btn-outline" data-sc="mail-reset">다른 이메일로 다시 받기</button>`
+        : '<button class="btn btn-primary btn-lg" data-sc="mail-send">인증 번호 받기</button>'}
+    ` : waiting ? `
+      <div class="sc-card"><p class="sc-card-title">서류를 확인하고 있어요</p>
+        <p class="sc-lead">${esc(sc.doc.school)} · ${esc(scWhen(sc.doc.created_at))}에 냈어요. 확인이 끝나면 여기에서 바로 시작할 수 있어요.</p></div>
+    ` : `
+      ${rejected ? `<div class="sc-card"><p class="sc-card-title">지난 서류는 확인되지 않았어요</p>${sc.doc.reason ? `<p class="sc-lead">${esc(sc.doc.reason)}</p>` : ''}</div>` : ''}
+      <p class="sc-lead">학교 메일이 없으면 학생증이나 재학증명서 사진으로 확인해요. 운영자가 본 뒤 사진은 바로 지워요.
+        주민등록번호·학번은 가리고 찍어 주세요.</p>
+      <div class="field"><span class="field-label">서류</span>
+        ${scChips('sc-dkind', [['student_id', '학생증'], ['enrollment', '재학증명서']], 'student_id')}</div>
+      <label class="field"><span class="field-label">학교</span>
+        <input type="text" id="sc-dschool" list="sc-schools" maxlength="40" value="${esc(mySchool)}" placeholder="학교 이름" />
+        <datalist id="sc-schools">${schools.map((s) => `<option value="${esc(s)}"></option>`).join('')}</datalist></label>
+      <label class="field"><span class="field-label">학과</span>
+        <input type="text" id="sc-ddept" maxlength="40" placeholder="예: 국어국문학과" /></label>
+      <label class="field"><span class="field-label">사진</span>
+        <input type="file" id="sc-dfile" accept="image/*" /></label>
+      <p class="auth-err" id="sc-verr" hidden></p>
+      <button class="btn btn-primary btn-lg" data-sc="doc-send">확인 요청</button>
+    `}
+    </div>`);
+}
+async function scMailSend() {
+  const email = scVal('sc-email').toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { scErrShow('sc-verr', '이메일 주소를 다시 확인해 주세요'); return; }
+  const res = await scWorker('/verify/send', { email });
+  if (!res.ok) { sc.verify.err = scErrText(res); scErrShow('sc-verr', sc.verify.err); return; }
+  sc.verify = { mode: 'mail', sent: email, err: '' };
+  scVerifyOpen();
+}
+async function scMailCheck() {
+  const code = scVal('sc-code');
+  if (!/^\d{6}$/.test(code)) { scErrShow('sc-verr', '번호 6자리를 적어 주세요'); return; }
+  const res = await scWorker('/verify/check', { code });
+  if (!res.ok) {
+    const left = res.json && typeof res.json.left === 'number' && res.json.left >= 0 ? ` (남은 횟수 ${res.json.left})` : '';
+    scErrShow('sc-verr', scErrText(res) + left);
+    return;
+  }
+  sc.verify = { mode: 'mail', sent: '', err: '' };
+  await Promise.all([scLoadMe(), scLoadWallet()]);
+  toast('학교 확인이 끝났어요');
+  scProfileOpen();
+}
+async function scDocSend() {
+  const school = scVal('sc-dschool'), dept = scVal('sc-ddept'), kind = scPicked('sc-dkind') || 'student_id';
+  const file = (document.getElementById('sc-dfile') || {}).files;
+  if (school.length < 2) { scErrShow('sc-verr', '학교 이름을 적어 주세요'); return; }
+  if (!file || !file[0]) { scErrShow('sc-verr', '사진을 골라 주세요'); return; }
+  const up = await scUpload('verify', file[0]);
+  if (!up.ok) { scErrShow('sc-verr', up.error); return; }
+  const res = await scRpc('verify_doc_submit', { p_kind: kind, p_school: school, p_dept: dept, p_path: up.path });
+  if (!res.ok) { scErrShow('sc-verr', scErrText(res)); return; }
+  await scLoadMe();
+  toast('확인을 요청했어요');
+  scVerifyOpen();
+}
+/* 닉네임·학과 — 첫 닉네임은 그냥 정하고, 바꾸는 것은 토큰을 쓴다(값은 서버 표) */
+function scProfileOpen() {
+  const m = sc.me || {};
+  const major = (typeof state !== 'undefined' && state.profile && state.profile.major) || '';
+  const price = scPrice('nick.change');
+  scSheet(`
+    <h3 class="sheet-title">${m.nickname ? '내 이름 바꾸기' : '닉네임 정하기'}</h3>
+    <p class="sc-lead">확인한 학교: <strong>${esc(m.school || '')}</strong>. 닉네임과 학과는 글과 대화방에서 다른 학생에게 보여요. 실명·학번은 쓰지 않아요.</p>
+    <label class="field"><span class="field-label">닉네임 (2~10자 · 한글·영문·숫자)</span>
+      <input type="text" id="sc-nick" maxlength="10" value="${esc(m.nickname || '')}" autocomplete="off" />
+      ${m.nickname && price ? `<span class="field-hint">닉네임을 바꾸면 토큰 ${price}개를 써요.</span>` : ''}</label>
+    <label class="field"><span class="field-label">학과</span>
+      <input type="text" id="sc-dept" maxlength="40" value="${esc(m.dept || major)}" placeholder="예: 국어국문학과" /></label>
+    <p class="auth-err" id="sc-perr" hidden></p>
+    <button class="btn btn-primary btn-lg" data-sc="profile-save">저장</button>`);
+}
+async function scProfileSave() {
+  const nick = scVal('sc-nick'), dept = scVal('sc-dept');
+  if (!SC_NICK_RE.test(nick)) { scErrShow('sc-perr', '닉네임은 2~10자의 한글·영문·숫자로 정해 주세요'); return; }
+  const res = await scRpc('member_set_profile', { p_nickname: nick, p_dept: dept });
+  if (!res.ok) { scErrShow('sc-perr', scErrText(res)); return; }
+  await Promise.all([scLoadMe(), scLoadWallet()]);
+  closeSheet();
+  toast('저장했어요');
+  renderCommunity();
+}
+
+/* ---------------- 성인 확인 — 휴대폰 본인확인(과팅 · 결제) ---------------- */
+function scAdultOpen() {
+  if (!sc.me) { scVerifyOpen(); return; }
+  const can = typeof socialIdvConfigured === 'function' && socialIdvConfigured();
+  scSheet(`
+    <h3 class="sheet-title">성인 확인</h3>
+    <p class="sc-lead">과팅과 토큰 구매는 휴대폰 본인확인으로 성인임을 확인한 뒤에 쓸 수 있어요.
+      이름·생년월일·전화번호는 저장하지 않고, 성인인지와 한 사람이 계정 하나만 쓰는지만 확인해요.</p>
+    ${can ? '<button class="btn btn-primary btn-lg" data-sc="idv-go">본인확인 하러 가기</button>'
+          : '<div class="sc-card"><p class="sc-card-title">본인확인은 준비 중이에요</p></div>'}`);
+}
+
+/* ---------------- 지갑 ---------------- */
+function scRenderWallet(pane) {
+  if (!sc.wallet) {
+    pane.innerHTML = '<div class="empty">불러오는 중</div>';
+    scLoadWallet().then(() => { if (sc.tab === 'wallet' && sc.wallet) scRenderWallet(pane); else if (sc.tab === 'wallet') pane.innerHTML = '<div class="empty">지갑을 불러오지 못했어요</div>'; });
+    return;
+  }
+  const w = sc.wallet;
+  const canWeekly = scVerified() && !w.weekly_claimed && (w.kinds || []).some((k) => k.weekly_free > 0);
+  const canPay = typeof socialPayConfigured === 'function' && socialPayConfigured() && (w.packs || []).length;
+  pane.innerHTML = `
+    <div class="sc-card sc-balance">
+      <p class="sc-balance-num">${scTokens()}<small>토큰</small></p>
+      <p class="sc-lead">산 것 ${w.paid || 0} · 받은 것 ${w.free || 0}${w.held ? ` · 맡겨 둔 티켓 ${w.held}장` : ''}</p>
+      ${canPay ? `<div class="sc-packs">${w.packs.map((p) =>
+        `<button type="button" class="btn btn-outline" data-sc="buy-pack" data-key="${esc(p.key)}">${esc(p.label)} · ${Number(p.price_krw).toLocaleString('ko-KR')}원</button>`).join('')}</div>` : ''}
+    </div>
+    <h3 class="sc-h">티켓</h3>
+    ${canWeekly ? '<button class="btn btn-primary sc-wide" data-sc="weekly">이번 주 무료 티켓 받기</button>' : ''}
+    <div class="sc-rows">${(w.kinds || []).map((k) => `
+      <div class="sc-row">
+        <span class="sc-row-main"><b>${esc(k.label)}</b><small>${scTicket(k.kind)}장${k.weekly_free ? ` · 매주 ${k.weekly_free}장 무료` : ''}</small></span>
+        ${k.price != null ? `<button type="button" class="btn btn-outline" data-sc="buy-ticket" data-kind="${esc(k.kind)}">토큰 ${k.price}개로 사기</button>` : ''}
+      </div>`).join('')}</div>
+    <h3 class="sc-h">토큰 받는 방법</h3>
+    <div class="sc-rows">${(w.earn || []).filter((e) => e.key !== 'welcome').map((e) => `
+      <div class="sc-row"><span class="sc-row-main"><b>${esc(e.label)}</b>${e.per_day ? `<small>하루 ${e.per_day}번까지</small>` : ''}</span><span class="sc-row-num">+${e.tokens}</span></div>`).join('')}</div>
+    <button class="btn btn-outline sc-wide" data-sc="claim-open">인증·제보 올리기</button>
+    <button class="btn btn-outline sc-wide" data-sc="invite-open">초대한 친구 닉네임 적기</button>
+    <h3 class="sc-h">최근 내역</h3>
+    <div class="sc-rows" id="sc-ledger"><div class="empty">불러오는 중</div></div>
+    <button class="btn-link sc-blocks-link" data-sc="blocks-open">차단한 사람 보기</button>`;
+  scList('token_ledger', 'select=id,d_paid,d_free,reason,created_at&order=id.desc&limit=20').then((res) => {
+    const el = document.getElementById('sc-ledger');
+    if (!el) return;
+    const rows = res.ok && Array.isArray(res.json) ? res.json : [];
+    const earnLabel = Object.fromEntries((w.earn || []).map((e) => ['earn:' + e.key, e.label]));
+    el.innerHTML = rows.length ? rows.map((r) => {
+      const n = (r.d_paid || 0) + (r.d_free || 0);
+      const label = SC_LEDGER_LABEL[r.reason] || earnLabel[r.reason]
+        || (/^spend:ticket\./.test(r.reason) ? '티켓 사기' : /^earn:/.test(r.reason) ? '적립' : '내역');
+      return `<div class="sc-row"><span class="sc-row-main"><b>${esc(label)}</b><small>${esc(scWhen(r.created_at))}</small></span>
+        <span class="sc-row-num ${n < 0 ? 'minus' : ''}">${n > 0 ? '+' : ''}${n}</span></div>`;
+    }).join('') : '<div class="empty">아직 내역이 없어요</div>';
+  });
+}
+async function scWeekly() {
+  const res = await scRpc('wallet_claim_weekly');
+  if (!res.ok) { scFail(res); return; }
+  await scLoadWallet();
+  toast('이번 주 티켓을 받았어요');
+  if (sc.tab === 'wallet') scRenderTab();
+}
+async function scBuyTicket(kind) {
+  const res = await scRpc('ticket_buy', { p_kind: kind, p_qty: 1 });
+  if (!res.ok) { scFail(res); return; }
+  await scLoadWallet();
+  toast('티켓을 샀어요');
+  if (sc.tab === 'wallet') scRenderTab();
+}
+/* 토큰 사기 — 주문은 서버가 만들고(금액도 서버 표), 결제 창은 따로 둔 쪽(social-pay.html)에서 뜬다 */
+async function scBuyPack(key) {
+  const res = await scRpc('order_create', { p_pack: key });
+  if (!res.ok) { scFail(res); return; }
+  const o = res.json || {};
+  location.href = `social-pay.html?mode=pay&order=${encodeURIComponent(o.order_id)}`;
+}
+function scClaimOpen(preset) {
+  const p = preset || {};
+  scSheet(`
+    <h3 class="sheet-title">인증·제보 올리기</h3>
+    <p class="sc-lead">운영자가 확인한 뒤 토큰을 드려요. 올린 사진은 확인이 끝나면 바로 지워요.</p>
+    <div class="field"><span class="field-label">무엇을 올리나요</span>
+      ${scChips('sc-ckind', SC_CLAIM_KINDS.map((k) => [k[0], k[1]]), p.kind || 'win_proof')}</div>
+    <label class="field"><span class="field-label">공고 이름 · 가게 이름 · 주소</span>
+      <input type="text" id="sc-ctitle" maxlength="120" value="${esc(p.title || '')}" /></label>
+    <label class="field"><span class="field-label">한마디 (선택)</span>
+      <input type="text" id="sc-cnote" maxlength="300" /></label>
+    <label class="field"><span class="field-label">사진 (합격 인증·영수증은 꼭)</span>
+      <input type="file" id="sc-cfile" accept="image/*" />
+      <span class="field-hint">이름·학번 말고 다른 개인정보는 가리고 찍어 주세요.</span></label>
+    <input type="hidden" id="sc-cref" value="${esc(p.ref || '')}" />
+    <p class="auth-err" id="sc-cerr" hidden></p>
+    <button class="btn btn-primary btn-lg" data-sc="claim-send">올리기</button>`);
+}
+async function scClaimSend() {
+  const kind = scPicked('sc-ckind'), title = scVal('sc-ctitle'), note = scVal('sc-cnote');
+  const ref = scVal('sc-cref') || title;
+  const files = (document.getElementById('sc-cfile') || {}).files;
+  if (!title) { scErrShow('sc-cerr', '이름이나 주소를 적어 주세요'); return; }
+  let path = null;
+  if (files && files[0]) {
+    const up = await scUpload('claims', files[0]);
+    if (!up.ok) { scErrShow('sc-cerr', up.error); return; }
+    path = up.path;
+  } else if (kind === 'win_proof' || kind === 'receipt') { scErrShow('sc-cerr', '사진을 함께 올려 주세요'); return; }
+  const res = await scRpc('claim_submit', { p_kind: kind, p_ref: ref, p_title: title, p_note: note, p_path: path });
+  if (!res.ok) { scErrShow('sc-cerr', scErrText(res)); return; }
+  closeSheet();
+  toast('올렸어요 · 확인이 끝나면 지갑에 들어와요');
+}
+function scInviteOpen() {
+  scSheet(`
+    <h3 class="sheet-title">초대한 친구</h3>
+    <p class="sc-lead">나를 초대한 친구의 닉네임을 적으면 그 친구가 토큰을 받아요. 학교 확인 뒤 14일 안에 한 번만 적을 수 있어요.</p>
+    <label class="field"><span class="field-label">친구 닉네임</span><input type="text" id="sc-inick" maxlength="10" autocomplete="off" /></label>
+    <p class="auth-err" id="sc-ierr" hidden></p>
+    <button class="btn btn-primary btn-lg" data-sc="invite-send">적기</button>`);
+}
+async function scInviteSend() {
+  const res = await scRpc('invite_use', { p_nickname: scVal('sc-inick') });
+  if (!res.ok) { scErrShow('sc-ierr', scErrText(res)); return; }
+  closeSheet();
+  toast('적었어요');
+}
+
+/* ---------------- 신고 · 차단 ---------------- */
+function scReportOpen(type, id) {
+  scSheet(`
+    <h3 class="sheet-title">신고</h3>
+    <p class="sc-lead">운영자가 확인합니다. 서로 다른 세 사람이 신고하면 확인 전에도 먼저 내려가요.</p>
+    <div class="field"><span class="field-label">까닭</span>${scChips('sc-rreason', SC_REPORT_REASONS.map((r) => [r, r]), SC_REPORT_REASONS[0])}</div>
+    <label class="field"><span class="field-label">덧붙일 말 (선택)</span><input type="text" id="sc-rdetail" maxlength="200" /></label>
+    <button class="btn btn-primary btn-lg" data-sc="report-send" data-type="${esc(type)}" data-id="${esc(id)}">신고 보내기</button>
+    <button class="btn btn-outline" data-sc="block" data-type="${esc(type)}" data-id="${esc(id)}">이 사람 글 안 보기(차단)</button>`);
+}
+async function scReportSend(type, id) {
+  const res = await scRpc('report_create', { p_type: type, p_id: Number(id), p_reason: scPicked('sc-rreason'), p_detail: scVal('sc-rdetail') });
+  if (!res.ok) { toast(scErrText(res)); return; }
+  closeSheet();
+  toast('신고를 보냈어요');
+}
+async function scBlock(type, id) {
+  const res = await scRpc('block_by_target', { p_type: type, p_id: Number(id) });
+  if (!res.ok) { toast(scErrText(res)); return; }
+  closeSheet();
+  toast('차단했어요 · 이 사람의 글과 말이 보이지 않아요');
+  sc.rooms = null;
+  if (typeof cmReset === 'function') cmReset();
+  if (typeof tmReset === 'function') tmReset();
+  if (typeof gtReset === 'function') gtReset();
+  scRenderTab();
+}
+async function scBlocksOpen() {
+  const res = await scList('my_blocks_v', 'select=id,label,created_at&order=id.desc');
+  const rows = res.ok && Array.isArray(res.json) ? res.json : [];
+  scSheet(`
+    <h3 class="sheet-title">차단한 사람</h3>
+    <div class="sc-rows">${rows.length ? rows.map((b) => `
+      <div class="sc-row"><span class="sc-row-main"><b>${esc(b.label)}</b><small>${esc(scWhen(b.created_at))}</small></span>
+        <button type="button" class="btn btn-outline" data-sc="unblock" data-id="${b.id}">풀기</button></div>`).join('')
+      : '<div class="empty">차단한 사람이 없어요</div>'}</div>`);
+}
+
+/* ---------------- 대화 목록 · 대화방 ---------------- */
+async function scLoadRooms() {
+  const res = await scList('rooms_v', 'select=id,kind,ref_id,title,people,last_body,last_at,last_mine,unread,closed_at&order=last_at.desc.nullslast');
+  if (res.ok && Array.isArray(res.json)) sc.rooms = res.json;
+  else if (!sc.rooms) sc.rooms = [];
+  return sc.rooms;
+}
+function scRoomKind(k) { return k === 'team' ? '팀' : '과팅'; }
+function scRenderInbox(pane) {
+  const box = pane || $('#sc-pane');
+  if (!box) return;
+  if (sc.rooms === null) {
+    box.innerHTML = '<div class="empty">불러오는 중</div>';
+    scLoadRooms().then(() => { if (sc.tab === 'chat') scRenderInbox(); });
+    return;
+  }
+  box.innerHTML = sc.rooms.length ? `<div class="sc-rooms">${sc.rooms.map((r) => `
+    <button type="button" class="sc-room-row ${r.unread ? 'unread' : ''}" data-sc="room" data-room="${r.id}">
+      <span class="sc-room-name"><span class="sc-kind">${scRoomKind(r.kind)}</span>${esc(r.title || '대화방')} <small>${r.people}명</small></span>
+      <span class="sc-room-when">${esc(r.last_at ? scWhen(r.last_at) : '')}</span>
+      <span class="sc-room-last">${r.last_body ? esc(r.last_body) : '아직 나눈 말이 없어요'}</span>
+    </button>`).join('')}</div>` : '<div class="empty">팀이 맺어지거나 과팅이 성사되면 여기에 대화방이 열려요</div>';
+  scSetDot(sc.rooms.some((r) => r.unread > 0));
+}
+
+async function scOpenRoom(roomId) {
+  const id = Number(roomId);
+  if (!sc.rooms) await scLoadRooms();
+  const info = (sc.rooms || []).find((r) => r.id === id) || { id, title: '대화방', kind: 'team' };
+  scSheet(`
+    <div class="sc-room" id="sc-room" data-room="${id}">
+      <div class="sc-room-head">
+        <h3 class="sheet-title">${esc(info.title || '대화방')}</h3>
+        <span class="sc-room-actions"><button type="button" class="btn-link" data-sc="room-leave" data-room="${id}">나가기</button></span>
+      </div>
+      <p class="sc-room-who" id="sc-room-who"></p>
+      ${info.kind !== 'team' ? `<details class="sc-safety">
+        <summary>만나기 전에 확인할 것</summary>
+        <ul>
+          <li>첫 만남은 사람이 많은 공개된 장소에서, 낮이나 이른 저녁에 잡아요.</li>
+          <li>약속(누구와·언제·어디서)을 친구 한 명에게 미리 알려요.</li>
+          <li>이 앱은 학교와 성인 여부만 확인해요. 그 밖에 상대가 적은 것은 보증하지 않아요.</li>
+        </ul>
+      </details>` : ''}
+      <div class="sc-msgs" id="sc-msgs" aria-live="polite"><div class="empty">불러오는 중</div></div>
+      <form class="sc-room-input" id="sc-room-form" autocomplete="off">
+        <input type="text" id="sc-msg-in" maxlength="500" placeholder="메시지" aria-label="메시지 입력" />
+        <button type="submit" class="btn btn-primary">보내기</button>
+      </form>
+    </div>`);
+  sc.room = { id, title: info.title, lastId: 0, step: 0, idleSince: Date.now(), timer: null, msgs: [], members: {}, warned: false };
+  $('#sc-room-form').addEventListener('submit', (e) => { e.preventDefault(); scSend(); });
+  const mem = await scList('room_members_v', `room_id=eq.${id}&select=no,nickname,school,side,me,gone&order=no.asc`);
+  if (sc.room && sc.room.id === id && mem.ok && Array.isArray(mem.json)) {
+    mem.json.forEach((m) => { sc.room.members[m.no] = m; });
+    const who = document.getElementById('sc-room-who');
+    if (who) who.textContent = mem.json.filter((m) => !m.gone).map((m) => m.nickname + (m.me ? '(나)' : '')).join(' · ');
+  }
+  await scRoomPollOnce(true);
+  scRoomSchedule();
+}
+function scRoomAlive() {
+  const el = document.getElementById('sc-room');
+  const sheet = $('#detail-sheet');
+  return !!(sc.room && el && Number(el.dataset.room) === sc.room.id && sheet && sheet.classList.contains('show'));
+}
+function scRoomStop() {
+  if (sc.room && sc.room.timer) clearTimeout(sc.room.timer);
+  sc.room = null;
+}
+function scRoomSchedule() {
+  if (!sc.room || !scRoomAlive()) { scRoomStop(); return; }
+  if (document.visibilityState === 'hidden') return;   // 숨으면 멈춘다 — 보이면 visibilitychange 가 다시 돌린다
+  const r = sc.room;
+  if (Date.now() - r.idleSince > SC_ROOM_IDLE_STEP_MS * (r.step + 1)) r.step = Math.min(r.step + 1, SC_ROOM_POLL_MS.length - 1);
+  clearTimeout(r.timer);
+  r.timer = setTimeout(async () => {
+    if (!scRoomAlive()) { scRoomStop(); return; }
+    await scRoomPollOnce(false);
+    scRoomSchedule();
+  }, SC_ROOM_POLL_MS[r.step]);
+}
+let scPollBusy = false;
+async function scRoomPollOnce(first) {
+  if (!sc.room || scPollBusy) return;
+  scPollBusy = true;
+  const r = sc.room;
+  try {
+    const res = await scList('room_messages_v', `room_id=eq.${r.id}&id=gt.${r.lastId}&order=id.asc&limit=100&select=id,sender_no,body,created_at,mine`);
+    if (sc.room !== r) return;
+    if (res.ok && Array.isArray(res.json)) {
+      if (res.json.length) {
+        const have = new Set(r.msgs.map((m) => m.id));
+        r.msgs = r.msgs.filter((m) => !m.pending || !res.json.some((n) => n.mine && n.body === m.body));
+        r.msgs.push(...res.json.filter((m) => !have.has(m.id)));
+        r.lastId = res.json[res.json.length - 1].id;
+        r.idleSince = Date.now();
+        r.step = 0;
+        scRpc('room_read', { p_room: r.id, p_last: r.lastId });
+        const row = (sc.rooms || []).find((x) => x.id === r.id);
+        if (row) row.unread = 0;
+      }
+      if (first || res.json.length) scRenderMsgs();
+    } else if (first) {
+      const box = $('#sc-msgs');
+      if (box) box.innerHTML = `<div class="empty">${esc(scErrText(res))}</div>`;
+    }
+  } finally { scPollBusy = false; }
+}
+function scRenderMsgs() {
+  const box = $('#sc-msgs');
+  if (!box || !sc.room) return;
+  const r = sc.room;
+  box.innerHTML = r.msgs.length ? r.msgs.map((m) => {
+    const who = m.mine ? '' : ((r.members[m.sender_no] || {}).nickname || '');
+    return `<div class="sc-msg ${m.mine ? 'me' : ''}${m.pending ? ' pending' : ''}">
+      ${who ? `<span class="sc-msg-who">${esc(who)}</span>` : ''}
+      <span class="sc-msg-body">${esc(m.body)}</span>
+      <span class="sc-msg-foot"><span class="sc-msg-when">${esc(scWhen(m.created_at))}</span>${m.mine || m.pending || typeof m.id !== 'number' ? ''
+        : `<button type="button" class="btn-link" data-sc="report" data-type="message" data-id="${m.id}">신고</button>`}</span>
+    </div>`;
+  }).join('') : '<div class="empty">첫 인사를 건네 보세요</div>';
+  box.scrollTop = box.scrollHeight;
+}
+async function scSend() {
+  if (!sc.room) return;
+  const input = $('#sc-msg-in');
+  const body = String((input && input.value) || '').trim();
+  if (!body) return;
+  if (SC_CONTACT_RE.test(body) && !sc.room.warned) {
+    sc.room.warned = true;
+    toast('연락처를 나누기 전에 상대를 충분히 알아보세요 · 한 번 더 누르면 보내요');
+    return;
+  }
+  const r = sc.room;
+  const temp = { id: 'tmp-' + Date.now(), mine: true, body, created_at: new Date().toISOString(), pending: true };
+  r.msgs.push(temp);
+  scRenderMsgs();
+  input.value = '';
+  const res = await scRpc('room_send', { p_room: r.id, p_body: body });
+  if (sc.room !== r) return;
+  if (!res.ok) {
+    r.msgs = r.msgs.filter((m) => m !== temp);
+    input.value = body;
+    toast(scErrText(res));
+  } else {
+    temp.pending = false;
+    r.idleSince = Date.now();
+    r.step = 0;
+    scRoomSchedule();
+  }
+  scRenderMsgs();
+}
+async function scLeave(roomId) {
+  const res = await scRpc('room_leave', { p_room: Number(roomId) });
+  if (!res.ok) { toast(scErrText(res)); return; }
+  scRoomStop();
+  closeSheet();
+  toast('대화방을 나갔어요');
+  sc.rooms = null;
+  if (sc.tab === 'chat') scRenderInbox();
+}
+
+/* 새 소식 점 — 화면을 한 번 연 뒤, 앱이 보이는 동안 30초마다. 🔴 부팅 때는 요청 0건. */
+function scInboxStart() {
+  if (sc.inboxTimer || !sc.armed) return;
+  const tick = async () => {
+    sc.inboxTimer = null;
+    if (!scOn()) return;
+    if (document.visibilityState !== 'hidden') {
+      await scLoadRooms();
+      scSetDot((sc.rooms || []).some((r) => r.unread > 0));
+      if (sc.tab === 'chat' && !sc.room && typeof currentScreen !== 'undefined' && currentScreen === 'community') scRenderInbox();
+    }
+    sc.inboxTimer = setTimeout(tick, SC_INBOX_POLL_MS);
+  };
+  sc.inboxTimer = setTimeout(tick, SC_INBOX_POLL_MS);
+}
+
+/* ---------------- 공고와 잇는 곳 ---------------- */
+/* 공고 시트 맨 아래에 커뮤니티 줄을 끼운다 — 팀원 모집 글(활동 공고) · 이야기.
+   켜져 있고 로그인했을 때만 · 꺼져 있으면 아무것도 안 그리고 요청도 없다(app-activities.js · app-sheet.js 가 부른다). */
+function socialSheetAttach(ref) {
+  if (!scOn() || !ref || !ref.id) return;
+  const body = document.querySelector('#detail-sheet .sheet-body');
+  if (!body || body.querySelector('.sc-attach')) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'sc-attach';
+  wrap.dataset.refKind = ref.kind;
+  wrap.dataset.refId = ref.id;
+  wrap.dataset.refTitle = ref.title || '';
+  body.appendChild(wrap);
+  if (ref.kind === 'activity' && typeof tmAttach === 'function') tmAttach(wrap, ref);
+  if (typeof cmAttach === 'function') cmAttach(wrap, ref);
+}
+/* 「신청 준비」 앞의 문 — 토큰을 쓰게 켜 두었으면(social-config.js chargeApply) 값을 낸 뒤에 시작한다.
+   같은 공고는 한 번만 낸다. 값이 0 이거나 꺼져 있으면 그냥 지나간다. */
+async function socialApplyGate(sch, proceed) {
+  if (typeof socialConfigured !== 'function' || !socialConfigured() || !SOCIAL_CONFIG.chargeApply || !sch || !sch.id) { proceed(); return; }
+  if (!signedIn()) {
+    toast('로그인하면 신청 준비를 시작할 수 있어요', { label: '로그인', run: () => openAuthSheet('in') });
+    return;
+  }
+  if (!sc.wallet) await scLoadWallet();
+  const price = scPrice('apply.prep');
+  if (!price) { proceed(); return; }
+  const ref = String(sch.id).slice(0, 120);
+  const done = await scList('unlocks', `key=eq.apply.prep&ref=eq.${encodeURIComponent(ref)}&select=ref&limit=1`);
+  if (done.ok && Array.isArray(done.json) && done.json.length) { proceed(); return; }
+  scSheet(`
+    <h3 class="sheet-title">신청 준비 시작</h3>
+    <p class="sc-lead">이 공고의 신청 준비를 여는 데 토큰 ${price}개를 써요. 한 번 열면 이 공고는 다시 내지 않아요.</p>
+    <p class="sc-lead">지금 토큰 ${scTokens()}개 · 리뷰·후기·학교 확인으로 받을 수 있어요.</p>
+    <p class="auth-err" id="sc-aerr" hidden></p>
+    <button class="btn btn-primary btn-lg" id="sc-apply-go">토큰 ${price}개 쓰고 시작</button>`);
+  document.getElementById('sc-apply-go').addEventListener('click', async () => {
+    const res = await scRpc('token_unlock', { p_key: 'apply.prep', p_ref: ref });
+    if (!res.ok) { scErrShow('sc-aerr', scErrText(res)); return; }
+    scLoadWallet();
+    proceed();
+  });
+}
+/* 탈퇴 — 커뮤니티에 남긴 것을 먼저 지운다(supabase-client.js authDeleteData 가 부른다). 꺼져 있으면 요청 없음. */
+async function socialForget() {
+  if (!scOn()) return;
+  try { await scRpc('social_forget_me'); } catch (e) { /* 표가 아직 없을 수 있다 */ }
+}
+
+/* ---------------- 배선 — 앱 전체에 한 번 ---------------- */
+function scClick(b) {
+  const k = b.dataset.sc;
+  if (k === 'login') openAuthSheet('in');
+  else if (k === 'verify') scVerifyOpen();
+  else if (k === 'edit-me') scProfileOpen();
+  else if (k === 'tab') {
+    sc.tab = b.dataset.v;
+    if (sc.tab === 'chat') sc.rooms = null;      // 대화 목록은 열 때마다 새로 받는다
+    document.querySelectorAll('.sc-tabs .chip').forEach((c) => c.classList.toggle('active', c === b));
+    scRenderTab();
+  }
+  else if (k === 'purse') scGoTab('wallet');
+  else if (k === 'pick') {
+    const g = document.getElementById(b.dataset.group);
+    if (g) g.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === b));
+    if (b.dataset.group === 'sc-vmode') { sc.verify.mode = b.dataset.v; sc.verify.err = ''; scVerifyOpen(); }
+  }
+  else if (k === 'multi') b.classList.toggle('active');
+  else if (k === 'mail-send') scMailSend();
+  else if (k === 'mail-check') scMailCheck();
+  else if (k === 'mail-reset') { sc.verify = { mode: 'mail', sent: '', err: '' }; scVerifyOpen(); }
+  else if (k === 'doc-send') scDocSend();
+  else if (k === 'profile-save') scProfileSave();
+  else if (k === 'adult') scAdultOpen();
+  else if (k === 'idv-go') { location.href = 'social-pay.html?mode=idv'; }
+  else if (k === 'weekly') scWeekly();
+  else if (k === 'buy-ticket') scBuyTicket(b.dataset.kind);
+  else if (k === 'buy-pack') { if (sc.me && !sc.me.adult) scAdultOpen(); else scBuyPack(b.dataset.key); }
+  else if (k === 'claim-open') { if (!scVerified()) scVerifyOpen(); else scClaimOpen(); }
+  else if (k === 'claim-send') scClaimSend();
+  else if (k === 'invite-open') { if (!scVerified()) scVerifyOpen(); else scInviteOpen(); }
+  else if (k === 'invite-send') scInviteSend();
+  else if (k === 'report') scReportOpen(b.dataset.type, b.dataset.id);
+  else if (k === 'report-send') scReportSend(b.dataset.type, b.dataset.id);
+  else if (k === 'block') scBlock(b.dataset.type, b.dataset.id);
+  else if (k === 'blocks-open') scBlocksOpen();
+  else if (k === 'unblock') scRpc('block_remove', { p_id: Number(b.dataset.id) }).then(() => scBlocksOpen());
+  else if (k === 'room') scOpenRoom(b.dataset.room);
+  else if (k === 'room-leave') scLeave(b.dataset.room);
+  else if (k === 'go-tab') scGoTab(b.dataset.v);
+}
+if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.__socialBound) {
+  window.__socialBound = true;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sc]');
+    if (b) scClick(b);
+  });
+  /* 숨으면 폴링이 멈추고, 돌아오면 바로 한 번 본다 */
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (sc.room && scRoomAlive()) scRoomPollOnce(false).then(() => scRoomSchedule());
+  });
+  /* 결제·본인확인 창에서 돌아왔으면 지갑·내 상태를 새로 받는다(주소 끝의 #community) */
+  if (location.hash === '#community' && typeof socialConfigured === 'function' && socialConfigured()) {
+    history.replaceState(null, '', location.pathname + location.search);
+    sc.tab = 'wallet';
+    window.addEventListener('load', () => setTimeout(() => {
+      if (typeof showScreen === 'function' && typeof currentScreen !== 'undefined' && currentScreen !== 'onboarding') showScreen('community');
+    }, 0));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scEnsureNav);
+  else scEnsureNav();
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { SC_ROOM_POLL_MS, SC_INBOX_POLL_MS, SC_NICK_RE, SC_CONTACT_RE, SC_ERR, SC_TABS, scErrText };
+}

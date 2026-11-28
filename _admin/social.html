@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>한대장 커뮤니티 심사</title>
+  <!-- 커뮤니티 심사 (2026-11-28) — 학생이 커뮤니티에 올린 것(학생증·적립 증빙·게시판 신청·신고·과팅 사진)을 운영자 셋이 확인하는 화면.
+       관리자 사이트와 같이 Cloudflare Access 뒤에 있고, 그 안에서 한 번 더 커뮤니티 서버의 관리자 열쇠를 넣어야 열린다.
+       🔴 이 화면만의 보안 설정(다른 관리자 화면보다 좁다):
+          · script-src 는 self 뿐 — 인라인 스크립트·onclick 금지
+          · img-src 는 self 와 blob: 뿐 — 학생 사진은 열쇠를 실은 요청으로 받아 **이 탭의 메모리에서만** 보여 준다(data:·바깥 주소 그림 금지)
+          · connect-src 는 커뮤니티 서버(workers.dev)뿐 — GitHub·Supabase 로는 아무것도 안 나간다
+          서버 주소를 workers.dev 밖으로 옮기면 아래 connect-src 도 같이 고친다(안 고치면 조용히 막힌다). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob:; connect-src https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#fefdfc" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <style>
+    /* 커뮤니티 심사 — 관리자 화면과 같은 토큰·같은 부품(admin.css)을 쓰고, 여기엔 이 화면에만 있는 배치만 둔다 */
+    .so-wrap { display: flex; flex-direction: column; gap: var(--space-32); }
+    .so-sec { display: flex; flex-direction: column; gap: var(--space-12); }
+    .so-sec .sec-head h2 { display: flex; align-items: center; gap: var(--space-8); }
+    .so-list { display: grid; gap: var(--space-12); grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .so-list { grid-template-columns: 1fr 1fr; } }
+    .so-list > .empty { grid-column: 1 / -1; }
+    .so-card { gap: var(--space-12); min-width: 0; }
+    .so-card:active { transform: none; }                     /* 카드는 통째로 누르는 것이 아니다 — 안의 단추를 누른다 */
+    .so-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+    .so-top b { font-size: var(--t-lg); font-weight: 700; overflow-wrap: anywhere; }
+    .so-when { margin-left: auto; font-size: var(--t-sm); color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .so-facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: var(--space-4) var(--space-12); font-size: var(--t-md); }
+    .so-facts dt { color: var(--text-sub); font-weight: 600; }
+    .so-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .so-quote { margin: 0; padding: var(--space-8) var(--space-12); background: var(--surface); border-left: 3px solid var(--rule);
+                border-radius: var(--radius-hair); font-size: var(--t-md); overflow-wrap: anywhere; white-space: pre-wrap; }
+    .so-proof { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+    .so-proof img { display: block; max-width: 100%; max-height: 70vh; border-radius: var(--radius-xs); border: 1px solid var(--line); background: var(--surface); }
+    .so-err { font-size: var(--t-sm); color: var(--red); background: var(--red-weak); border-radius: var(--radius-xs); padding: var(--space-8) var(--space-12); }
+    .so-okmsg { font-size: var(--t-sm); color: var(--green); background: var(--green-weak); border-radius: var(--radius-xs); padding: var(--space-8) var(--space-12); }
+    .so-refund { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+    .so-refund input { flex: 1 1 220px; }
+    .so-stamp { font-size: var(--t-xs); color: var(--text-sub); white-space: nowrap; }
+    #so-fail { white-space: pre-line; overflow-wrap: anywhere; }
+    .so-ask { max-width: 560px; margin: 0 auto; inset: auto 0 0 0; padding-bottom: var(--space-16); }
+    @media (min-width: 900px) {                                /* 넓은 화면에서도 서랍이 아니라 가운데 아래 확인 창 */
+      .so-ask { inset: auto 0 var(--space-32) 0; width: auto; max-height: 80dvh; border: 1px solid var(--rule); border-radius: var(--radius-lg); padding-bottom: var(--space-8); }
+    }
+    .so-ask .so-facts { background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-12) var(--space-16); }
+  </style>
+</head>
+<body>
+
+<!-- ① 서버 주소가 비어 있을 때 — 이 한 줄만 보이고 아무 요청도 보내지 않는다 -->
+<div id="so-off" class="gate" hidden>
+  <div class="gate-box">
+    <h1>커뮤니티 심사</h1>
+    <p class="gate-lede" id="so-off-msg">커뮤니티 서버가 아직 연결되지 않았습니다</p>
+    <p class="muted"><a href="./">관리자 화면으로</a></p>
+  </div>
+</div>
+
+<!-- ② 열쇠를 넣는 문 — 서버가 맞다고 답해야 안으로 들어간다 -->
+<div id="so-gate" class="gate" hidden>
+  <div class="gate-box">
+    <h1>커뮤니티 심사</h1>
+    <p class="gate-lede">커뮤니티 서버의 관리자 열쇠를 넣어야 열립니다. 열쇠는 이 탭이 열려 있는 동안만 기억하고, 탭을 닫거나 「잠그기」를 누르면 지워집니다.</p>
+    <label class="gate-label" for="so-key">관리자 열쇠</label>
+    <input id="so-key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" />
+    <button id="so-enter" type="button" class="btn btn-primary btn-lg">들어가기</button>
+    <p id="so-gate-msg" class="gate-msg" role="alert" hidden></p>
+    <p class="gate-note muted">이 열쇠로 신분 서류 확인과 환불을 할 수 있습니다. 채팅·메모·저장소에 붙여넣지 마세요. · <a href="./">관리자 화면으로</a></p>
+  </div>
+</div>
+
+<!-- ③ 심사 화면 -->
+<div id="so-app" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <span class="brand-mark">한대장</span>
+        <span class="brand-sub">커뮤니티 심사</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="so-stamp" class="so-stamp" role="status" aria-live="polite"></span>
+        <a class="btn btn-ghost btn-sm" href="./">관리자 화면</a>
+        <button id="so-reload" type="button" class="btn btn-ghost btn-sm">새로고침</button>
+        <button id="so-lock" type="button" class="btn btn-ghost btn-sm danger">잠그기</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="so-fail" class="datafail" role="alert" hidden></div>
+
+  <main class="wrap so-wrap">
+    <section class="so-sec" data-queue="docs" aria-labelledby="so-h-docs">
+      <div class="sec-head">
+        <h2 id="so-h-docs">서류 확인 <span class="group-n" data-count="docs">0</span></h2>
+        <p>학생증·재학증명서 사진은 「사진 보기」를 누른 동안에만 보이고 이 기기에 저장하지 않습니다. 심사를 보내면 서버가 그 파일을 지웁니다.</p>
+      </div>
+      <div class="so-list" data-list="docs"></div>
+    </section>
+
+    <section class="so-sec" data-queue="claims" aria-labelledby="so-h-claims">
+      <div class="sec-head">
+        <h2 id="so-h-claims">적립 심사 <span class="group-n" data-count="claims">0</span></h2>
+        <p>합격 증빙·방문 영수증·링크 제보·틀린 정보 알리기·장소 제안. 돌려보낼 때 적은 이유는 학생에게 그대로 보입니다.</p>
+      </div>
+      <div class="so-list" data-list="claims"></div>
+    </section>
+
+    <section class="so-sec" data-queue="boards" aria-labelledby="so-h-boards">
+      <div class="sec-head">
+        <h2 id="so-h-boards">게시판 신청 <span class="group-n" data-count="boards">0</span></h2>
+        <p>학생이 새로 만들어 달라고 한 게시판입니다.</p>
+      </div>
+      <div class="so-list" data-list="boards"></div>
+    </section>
+
+    <section class="so-sec" data-queue="reports" aria-labelledby="so-h-reports">
+      <div class="sec-head">
+        <h2 id="so-h-reports">신고 <span class="group-n" data-count="reports">0</span></h2>
+        <p>신고된 글의 일부와 신고 이유입니다. 「문제없음」은 글을 되살리고 「내림」은 글을 내립니다.</p>
+      </div>
+      <div class="so-list" data-list="reports"></div>
+    </section>
+
+    <section class="so-sec" data-queue="photos" aria-labelledby="so-h-photos">
+      <div class="sec-head">
+        <h2 id="so-h-photos">과팅 사진 <span class="group-n" data-count="photos">0</span></h2>
+        <p>과팅 프로필에 쓸 사진입니다. 「사진 보기」를 누른 동안에만 보입니다.</p>
+      </div>
+      <div class="so-list" data-list="photos"></div>
+    </section>
+
+    <section class="so-sec" data-queue="refund" aria-labelledby="so-h-refund">
+      <div class="sec-head">
+        <h2 id="so-h-refund">환불</h2>
+        <p>주문 번호를 넣으면 그 결제를 환불합니다. 이미 사용한 주문은 환불되지 않습니다.</p>
+      </div>
+      <div class="card so-card" data-refund>
+        <div class="so-refund">
+          <input id="so-order" type="text" autocomplete="off" spellcheck="false" maxlength="120" aria-label="주문 번호" placeholder="주문 번호" />
+          <button id="so-refund-go" type="button" class="btn danger">환불</button>
+        </div>
+        <p class="so-err" data-refund-err role="alert" hidden></p>
+        <p class="so-okmsg" data-refund-ok role="status" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">구역마다 오래된 것부터 정해진 건수까지만 보입니다 — 다 처리했으면 「새로고침」으로 다음 것을 불러오세요. · 학생이 올린 내용은 이 화면에 그리기만 하고 기록(콘솔)에 남기지 않습니다.</footer>
+</div>
+
+<!-- 되돌릴 수 없는 일(영구 정지·환불)은 여기서 한 번 더 묻는다 — window.confirm 을 쓰지 않는다 -->
+<div id="so-ask-back" class="sheet-back" hidden></div>
+<aside id="so-ask" class="sheet so-ask" role="alertdialog" aria-modal="true" aria-labelledby="so-ask-title" tabindex="-1" hidden></aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="social-config.js"></script>
+<script src="social.js"></script>
+</body>
+</html>

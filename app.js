@@ -1384,7 +1384,7 @@ function showScreen(name, opts) {
   if (typeof resumeSaveScroll === 'function' && currentScreen && currentScreen !== name) {
     resumeSaveScroll(currentScreen, appScroller().scrollTop);
   }
-  ['onboarding', 'home', 'explore', 'activities', 'applications', 'my', 'myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'].forEach((n) => {
+  ['onboarding', 'home', 'explore', 'activities', 'applications', 'community', 'my', 'myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'].forEach((n) => {
     $(`#screen-${n}`).hidden = n !== name;
   });
   $('#bottom-nav').hidden = name === 'onboarding' || name === 'formfill';   // 양식 채우기는 쪽 그림이 화면을 다 써야 한다(formfill.js)
@@ -1419,6 +1419,8 @@ function showScreen(name, opts) {
   if (name === 'explore') renderExplore();
   if (name === 'activities') renderActivities();
   if (name === 'applications') renderApplications();
+  /* 커뮤니티(2026-11-28) — social.js 는 app.js 뒤에 실리므로 있을 때만 부른다. 꺼져 있으면 이 화면으로 오는 단추가 없다 */
+  if (name === 'community' && typeof renderCommunity === 'function') renderCommunity();
   if (name === 'my' || name === 'myinfo' || name === 'mydocs' || name === 'mysaved') renderMy();
   if (name === 'settings') renderSettings();
   if (name === 'trash') renderTrash();

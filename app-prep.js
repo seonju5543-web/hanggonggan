@@ -26,7 +26,10 @@ function finalizeApply(sch, docs) {
   if (current) showScreen(current.id.replace('screen-', ''));
 }
 
-function applyTo(sch) {
+function applyTo(sch, paid) {
+  /* 「신청 준비」에 토큰을 쓰게 켜 두었으면(social-config.js chargeApply · 2026-11-28 개발자 지시) 값을 낸 뒤에 이어 간다.
+     커뮤니티가 꺼져 있으면 이 줄은 곧바로 아래로 지나간다(social.js socialApplyGate — 같은 공고는 한 번만 낸다) */
+  if (!paid && typeof socialApplyGate === 'function') { socialApplyGate(sch, () => applyTo(sch, true)); return; }
   if (formTplIdFor(sch)) { // 공식 양식 또는 준비용 지원문서
     startFormFill(sch);
     return;

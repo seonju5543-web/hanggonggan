@@ -171,6 +171,7 @@ insert into public.token_prices (key, tokens, label) values
 on conflict (key) do nothing;
 
 insert into public.earn_rules (key, tokens, per_day, label) values
+  ('welcome',            5, 0, '첫 로그인'),
   ('verify.done',       30, 0, '학교 확인 완료'),
   ('post.best',         10, 1, '베스트 글'),
   ('answer.accepted',    3, 5, '채택된 답변'),
@@ -392,6 +393,9 @@ declare uid uuid := public.social_uid();
 begin
   if p_key not in ('apply.prep', 'essay.draft') then raise exception 'bad_key'; end if;
   if p_ref is null or char_length(p_ref) not between 1 and 120 then raise exception 'bad_ref'; end if;
+  -- 로그인만 한 학생도 신청 준비를 몇 번은 쓸 수 있게 — 첫 로그인 적립(계정에 한 번 · 값은 earn_rules 'welcome').
+  -- 🔴 이 값은 AI 초안 값보다 작아야 한다(학교 확인 없는 계정이 돈 드는 기능을 쓰게 된다 — 관문이 잰다).
+  perform public.earn_grant(uid, 'welcome', 'once');
   return public.unlock_pay(uid, p_key, p_ref);
 end;
 $$;

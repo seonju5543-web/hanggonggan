@@ -234,6 +234,13 @@ console.log('\n[3] 지갑 — 장부 · 티켓 · 결제 · 적립 심사');
   good(as(U.a, `select public.wallet_claim_weekly()`), '이번 주 무료 티켓');
   bad(as(U.a, `select public.wallet_claim_weekly()`), /already_claimed/, '… 한 주에 한 번');
   val(as(U.a, `select string_agg(kind || '=' || count, ',' order by kind) from public.tickets`), 'gating_join=1,gating_open=1,team_apply=4,team_scout=1', '… 종류마다 정해진 장수');
+  /* 로그인만 한 계정(E) — 첫 로그인 적립으로 신청 준비를 몇 번 쓴다 */
+  val(as(U.e, `select public.token_unlock('apply.prep', 'sch-9')`), 't', '🔴 학교 확인 전 계정도 첫 로그인 적립으로 공고 신청 준비 값을 낸다');
+  val(as(U.e, `select free from public.wallets`), 4, '… 5 를 받고 1 을 썼다');
+  bad(as(U.e, `select public.token_unlock('essay.draft', 'sch-9')`), /no_tokens/, '🔴 … 그 적립으로는 AI 초안(돈 드는 기능)을 못 쓴다');
+  val(su(`select (select tokens from public.earn_rules where key = 'welcome') < (select tokens from public.token_prices where key = 'essay.draft')`), 't', '🔴 첫 로그인 적립 < AI 초안 값');
+  bad(as(U.e, `select public.ticket_buy('team_apply', 1)`), /not_verified/, '… 티켓은 학교 확인 뒤에만 산다');
+  su(`insert into public.token_ledger (user_id, d_free, reason, idem) values ('${U.a}', 0, 'earn:welcome', 'earn:welcome:${U.a}:once')`);   // A 는 이미 받은 것으로 둔다(아래 숫자를 단순하게)
   good(as(U.a, `select public.token_unlock('apply.prep', 'sch-1')`), '공고 신청 준비 값을 낸다');
   val(as(U.a, `select public.token_unlock('apply.prep', 'sch-1')`), 'f', '… 같은 공고에 두 번 받지 않는다');
   val(as(U.a, `select free from public.wallets`), 15, '… 한 번만 나갔다');
@@ -271,7 +278,7 @@ console.log('\n[3] 지갑 — 장부 · 티켓 · 결제 · 적립 심사');
   /* 하루 상한 */
   for (let i = 0; i < 4; i++) svc(`select public.earn_grant_server('${U.c}', 'map.review_visit', 'place-${i}')`);
   val(as(U.c, `select free from public.wallets`), 45, '하루 상한 — 방문 리뷰는 하루 3번까지만 적립(30 + 5×3)');
-  val(svc(`select public.earn_grant_server('${U.e}', 'map.review', 'p')`), 0, '회원이 아닌 계정에는 적립하지 않는다');
+  val(svc(`select public.earn_grant_server('${U.e}', 'map.review', 'p')`), 0, '회원이 아닌 계정에는 서버 적립을 하지 않는다');
   /* 초대 */
   good(as(U.c, `select public.invite_use('나래')`), '초대한 사람 닉네임을 적는다');
   bad(as(U.c, `select public.invite_use('가람이')`), /invite_used/, '… 한 번뿐');

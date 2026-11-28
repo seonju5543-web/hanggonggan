@@ -21,6 +21,8 @@ cp _admin/index.html _admin/admin.css _admin/admin.js _admin/_headers "$OUT/"
 cp _admin/morning.html _admin/morning.js _admin/morning-off.js "$OUT/"
 cp supabase-config.js "$OUT/vendor/supabase-config.js"
 cp usage-report.js "$OUT/vendor/usage-report.js"
+# 커뮤니티 심사 (2026-11-28) — 학생증·적립 증빙·게시판 신청·신고·과팅 사진을 확인하는 화면. 서버 주소는 social-config.js 한 곳(비면 꺼짐)
+cp _admin/social.html _admin/social.js _admin/social-config.js "$OUT/"
 
 # 검색엔진 수집 차단 (주소가 검색으로 새지 않게 — 잠금은 Cloudflare Access가 한다)
 printf 'User-agent: *\nDisallow: /\n' > "$OUT/robots.txt"

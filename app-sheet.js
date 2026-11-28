@@ -624,6 +624,8 @@ function openDetail(id, opts) {
     </div>`;
 
   openSheetShell(opts && opts.keepScroll);
+  /* 커뮤니티가 켜져 있으면 시트 맨 아래에 이 공고의 「이야기」가 붙는다(social.js · 꺼져 있으면 아무것도 안 한다 · 2026-11-28) */
+  if (typeof socialSheetAttach === 'function') socialSheetAttach({ kind: 'scholarship', id: sch.id, title: sch.name });
   /* 이어보기 — 보던 공고를 적어 둔다. 🔴 **판정은 적지 않는다**: 다시 열 때 이 함수가
      처음부터 다시 돌아 `dday`·`evaluate` 로 새로 판정한다(자리를 비운 사이 마감될 수 있다). */
   if (typeof resumeSave === 'function') resumeSave({ sheet: { kind: 'detail', id: sch.id } });

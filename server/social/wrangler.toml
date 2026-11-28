@@ -1,0 +1,31 @@
+name = "handaejang-social"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 이 워커는 저장소(KV)를 쓰지 않는다. 남기는 것은 전부 Supabase 의 표(supabase/migrations/0009~0013)에 있고,
+# 인증 번호·학교 메일·본인확인 식별값은 해시만 남는다(worker.js 머리말).
+# 앱 주소는 여기 적지 않는다 — server/shared/app-address.mjs 한 곳을 불러 쓴다(관문 ops ⑪).
+# 학교 도메인 표(data/school-domains.json)는 올릴 때 함께 묶인다 — 표를 고치면 다시 올린다.
+
+[vars]
+# 인기 글 기준 — 좋아요가 이만큼 넘은 글(최근 7일 · 신고 0건)만 인기 글이 된다. 비밀이 아니다.
+BEST_MIN_LIKES = "10"
+
+# 🔴 열쇠는 여기 두지 않는다. 올린 뒤 명령 한 줄씩 (README 3단계):
+#     npx wrangler secret put SUPABASE_URL            (Supabase → Settings → API → Project URL)
+#     npx wrangler secret put SUPABASE_SERVICE_KEY    (같은 화면의 service_role)
+#     npx wrangler secret put HASH_PEPPER             (아무 긴 무작위 글자 — 한 번 정하면 바꾸지 않는다)
+#     npx wrangler secret put ADMIN_KEY               (관리자 화면이 쓰는 열쇠 — 아무 긴 무작위 글자)
+#     npx wrangler secret put RESEND_API_KEY          (resend.com → API Keys)
+#     npx wrangler secret put MAIL_FROM               (SPF·DKIM 을 세운 도메인의 주소 · 예: 한대장 <noreply@우리도메인>)
+#     npx wrangler secret put PORTONE_API_SECRET      (포트원 콘솔 → 결제 연동 → V2 API Secret)
+#     npx wrangler secret put PORTONE_WEBHOOK_SECRET  (포트원 콘솔 → 결제알림(Webhook) 관리 → 웹훅 시크릿)
+
+# 예약 실행 셋 — 🔴 worker.js 의 EXPIRY_CRON · DROP_CRON · BEST_CRON 과 **글자까지** 같아야 한다(워커가 이 글자로 가른다 · 관문이 대조).
+#   "3,13,23,33,43,53 * * * *" — 10분마다: 만료 정리만 (팀 영입 제안 · 과팅 글 · 매칭 요청 · 하루 지난 인증 번호)
+#   "0 12 * * TUE,FRI"         — 화·금 12:00 UTC = **밤 9시 KST**: 대기 중인 요청을 모아 짝을 맺는다 (2026-09-21 개발자 결정 "정해진 시각에 한 번")
+#   "17 19 * * *"              — 하루 한 번 19:17 UTC = 새벽 4:17 KST: 인기 글 고르기
+# 🔴 요일은 이름(TUE,FRI)으로 적는다 — Cloudflare 는 요일 숫자 1 이 **일요일**이라 `2,5` 는 월·목이 된다(문서 확인 2026-11-28).
+# 시각은 UTC 다. 정각·자정을 피한 홀수 분(저장소 관례) — 매칭만 "밤 9시 정각"이라는 약속 때문에 정각이다.
+[triggers]
+crons = ["3,13,23,33,43,53 * * * *", "0 12 * * TUE,FRI", "17 19 * * *"]

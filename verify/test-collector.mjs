@@ -15130,8 +15130,10 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
     /if \(it\.detailsTriedAt && \(Date\.parse\(todayIso\) - Date\.parse\(it\.detailsTriedAt\)\) < 7 \* 86400000\) continue;/.test(cmY) && /if \(detail\.text\) delete it\.detailsTriedAt; else it\.detailsTriedAt = todayIso;/.test(cmY), true);
   eq('⑥ 활동 글을 엔진 모양으로 — 칸 이름이 장학과 같다', /function activityAsSch[\s\S]*?eligibilityLines: \[\.\.\.\(n\.eligibilityLines[\s\S]*?titleTargetLines\(n\.title\)[\s\S]*?eligibilityExcludes: n\.eligibilityExcludes/.test(appX), true);
   eq('  제목·혜택 정리(2026-10-04 개발자 지적) — 카드·시트·보관함이 같은 activityTitle · 긴 혜택은 카드엔 benefitShort, 시트엔 「혜택」 목록',
-    /* 2026-11-15 개발자 결정("밑에 대상은 아예 빼버리고 시안 1로") — 카드 아랫줄 왼쪽은 빈칸(foot: '') · 긴 혜택은 시트 「공고 안내」 줄(`혜택: …`) · 짧은 혜택은 시트 금액 자리 그대로 */
-    [(appX.match(/activityTitle\(n\)/g) || []).length >= 3, /function activityCardHtml[\s\S]*?foot: '',/.test(appX) && !/activityWhoLine/.test(appX), /`혜택: \$\{benefit\}`/.test(appX), /benefit && benefit\.length <= 40 \? `<p class="sheet-amount">/.test(appX)], [true, true, true, true]);
+    /* 2026-11-15 개발자 결정("밑에 대상은 아예 빼버리고 시안 1로") — 카드 아랫줄 왼쪽은 빈칸 · 긴 혜택은 시트 「공고 안내」 줄(`혜택: …`) · 짧은 혜택은 시트 금액 자리 그대로.
+       2026-11-28 개발자 지시("각 공고별로 카드 안에 팀원 모집 글 표시") — 그 자리에 **그 공고에 올라온 팀원 모집 글 수**만 뜬다(tmCardFoot).
+       커뮤니티가 꺼져 있거나 로그인 전이면 여전히 빈칸이다 — 아래 「커뮤니티」 절이 그 함수를 실제로 돌려 잰다 */
+    [(appX.match(/activityTitle\(n\)/g) || []).length >= 3, /function activityCardHtml[\s\S]*?foot: typeof tmCardFoot === 'function' \? tmCardFoot\(n\) : '',/.test(appX) && !/activityWhoLine/.test(appX), /`혜택: \$\{benefit\}`/.test(appX), /benefit && benefit\.length <= 40 \? `<p class="sheet-amount">/.test(appX)], [true, true, true, true]);
   {
     const grab = (a, b) => appX.slice(appX.indexOf(a), appX.indexOf(b, appX.indexOf(a)));
     const fn = new Function('unent', `${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${grab('const ACT_TAG', '/* 제목 괄호 속 대상')}; return { activityTitle, benefitShort, benefitItems };`)((x) => String(x));
@@ -15293,7 +15295,7 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
   const sc = fnOf('schCard'), ac = fnOf('activityCardHtml'), shell = fnOf('cardShellHtml');
   /* 2026-11-15 개발자 지시 — 아랫줄 왼쪽의 회색 「금액 · …」 줄을 뺐다(활동 카드의 「대상 · …」 줄과 한 짝 · 금액은 시트 머리가 말한다). 되돌리면 빨갛다 */
   eq('장학 카드 — 칩 · 주최 · 알약 · 제목 나누기 · 아랫줄 왼쪽은 빈칸(금액 줄 없음 · 2026-11-15)', [/chip: kindChipHtml\(sch\)/.test(sc), /org: cardProviderLine\(sch\)/.test(sc), /badge,/.test(sc), /name: cardTitleParts\(sch\)\.title/.test(sc), /foot: '',/.test(sc), /amountLine\(sch\)/.test(sc), /const amt = amountLine\(sch\)/.test(fnOf('openDetail'))], [true, true, true, true, true, false, true]);
-  eq('활동 카드 — 칩 · 주최(호스트만 · 학교 게시판 글은 빈 글자 — 2026-11-02 개발자 결정) · 제목 나누기 · 대상 줄 없음(2026-11-15 개발자 결정) · 혜택·분야 줄 없음', [/chip: kindChipHtml\(n\)/.test(ac), /org: activityHostLine\(n\)/.test(ac) && /const activityHostLine = \(n\) => \(n\.school \? '' : /.test(appV), /name: parts\.title/.test(ac), /foot: '',/.test(ac), /benefitShort|n\.field|대상/.test(ac)], [true, true, true, true, false]);
+  eq('활동 카드 — 칩 · 주최(호스트만 · 학교 게시판 글은 빈 글자 — 2026-11-02 개발자 결정) · 제목 나누기 · 대상 줄 없음(2026-11-15 개발자 결정) · 혜택·분야 줄 없음', [/chip: kindChipHtml\(n\)/.test(ac), /org: activityHostLine\(n\)/.test(ac) && /const activityHostLine = \(n\) => \(n\.school \? '' : /.test(appV), /name: parts\.title/.test(ac), /foot: typeof tmCardFoot === 'function' \? tmCardFoot\(n\) : '',/.test(ac), /benefitShort|n\.field|대상/.test(ac)], [true, true, true, true, false]);
   /* 2026-11-26 — 시트가 「공고 안내」에 넘기는 줄은 activitySheetNotices 한 곳(what-shows 가 같은 함수를 부른다 · 최종 리뷰 화면 I2).
      ⚠️ 같은 날 확인 — 시트의 이름표 거름(app-sheet NS_SKIP · `^대상$`)이 「대상: …」 줄을 빼서, 짧은 대상 괄호(「(여성)」처럼 4글자 미만 — 자격 줄로 더하는 titleTargetLines 도 안 잡는다)는 화면 어디에도 안 남는다. 후속 일(개발자 판단) */
   eq('  제목에서 뗀 괄호 대상은 시트 「공고 안내」에 넘긴다 — 카드에 대상 줄이 없어 여기가 유일한 자리 · 시트는 그 줄을 activitySheetNotices 한 곳에서 받는다', /const titleWho = parts\.who\.filter/.test(fnOf('activitySheetNotices')) && /titleWho\.length \? \[`제목 대상: \$\{titleWho\.join\(' · '\)\}`\]/.test(fnOf('activitySheetNotices')) && /\[\/\^제목\\s\?대상\$\/, '대상'\]/.test(appV) && /noticeLines: activitySheetNotices\(n\)/.test(fnOf('openActivityDetail')), true);
@@ -21230,6 +21232,117 @@ console.log('■ 로그인 판 — 소셜 로그인도 로그인 상태로 보�
     eq('  로그아웃 — 서버가 답하지 않아도 부르는 순간 이 기기는 로그아웃(authUser null) · 서버에는 들고 있던 토큰으로 알린다',
       [c2.authUser(), !!sent && /\/auth\/v1\/logout$/.test(sent.url), sent && sent.auth], [null, true, 'Bearer ' + tok]);
     eq('  카드의 로그아웃 단추는 기다리지 않고 바로 다시 그린다(await 없음)', /btnOut\.addEventListener\('click', \(\) => \{\s*authSignOut\(\);[\s\S]{0,120}?renderMy\(\);/.test(cardFn), true);
+  }
+}
+
+console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서버 표의 문 (2026-11-28 개발자 지시 — 커뮤니티 · 팀 모집 · 과팅/학팅 · 토큰)');
+{
+  const vm = (await import('node:vm')).default;
+  const rd = (f) => readText(new URL('../' + f, import.meta.url));
+  const html = rd('index.html'), cfg = rd('social-config.js'), core = rd('social.js');
+  const parts = { 'social.js': core, 'social-community.js': rd('social-community.js'), 'social-team.js': rd('social-team.js'), 'social-gating.js': rd('social-gating.js') };
+  const all = Object.values(parts).join('\n');
+  /* ① 스위치 — 저장소에는 꺼진 채로 둔다(켜는 것은 서버를 올린 뒤 · server/social/README.md) */
+  {
+    const c = { supabaseConfigured: () => true, module: { exports: {} } };
+    vm.createContext(c);
+    vm.runInContext(cfg, c, { filename: 'social-config.js' });
+    eq('① social-config.js 의 endpoint 가 비어 있다 = 커뮤니티가 꺼져 있다(저장소 기본값) · 결제·본인확인 값도 비어 있다',
+      [c.module.exports.SOCIAL_CONFIG.endpoint, c.module.exports.socialConfigured(), c.module.exports.socialPayConfigured(), c.module.exports.socialIdvConfigured()], ['', false, false, false]);
+    vm.runInContext("SOCIAL_CONFIG.endpoint = 'https://x.workers.dev';", c);
+    eq('  (대조군) endpoint 를 채우면 켜진다 · 로그인 서버가 없으면 채워도 꺼져 있다',
+      [c.module.exports.socialConfigured(), (() => { const d = { supabaseConfigured: () => false, module: { exports: {} } }; vm.createContext(d); vm.runInContext(cfg + "\nSOCIAL_CONFIG.endpoint = 'https://x.workers.dev';", d); return d.module.exports.socialConfigured(); })()], [true, false]);
+  }
+  /* ② 뼈대 — 화면은 숨은 채 · 탭 단추는 index.html 에 없다(켜졌을 때 social.js 가 만든다) */
+  eq('② 화면(#screen-community)은 숨은 채 시작하고 · 아래 탭에 「커뮤니티」 단추가 없다(index.html) · 단추는 켜졌을 때만 social.js 가 만든다',
+    [/<section id="screen-community" class="screen" hidden>/.test(html), /data-nav="community"/.test(html),
+      /function scEnsureNav\(\) \{[\s\S]*?if \(!nav \|\| typeof socialConfigured !== 'function' \|\| !socialConfigured\(\)\) return;/.test(core)], [true, false, true]);
+  const order = ['app.js', 'social-config.js', 'social.js', 'social-community.js', 'social-team.js', 'social-gating.js'].map((f) => html.indexOf(`<script src="${f}"`));
+  eq('  스크립트 차례 — app.js → social-config.js → social.js → 이웃 셋 · social.css 는 style.css 뒤',
+    [order.every((n) => n > 0) && order.every((n, i) => !i || n > order[i - 1]), html.indexOf('href="social.css"') > html.indexOf('href="style.css"')], [true, true]);
+  {
+    const sw = rd('sw.js');
+    const assets = sw.slice(sw.indexOf('const ASSETS = ['), sw.indexOf('];', sw.indexOf('const ASSETS = [')));
+    eq('  서비스워커 ASSETS 에 새 파일 여섯', ['social.css', 'social-config.js', 'social.js', 'social-community.js', 'social-team.js', 'social-gating.js'].filter((f) => !assets.includes(`'${f}'`)), []);
+  }
+  eq('  app.js showScreen 이 community 화면을 알고(목록) · social.js 가 있을 때만 그린다',
+    [/'applications', 'community', 'my'/.test(rd('app.js')), /if \(name === 'community' && typeof renderCommunity === 'function'\) renderCommunity\(\);/.test(rd('app.js'))], [true, true]);
+  /* ③ 꺼져 있으면 요청 0건 — 앱이 부르는 갈고리 넷을 실제로 돌려 본다 */
+  {
+    let fetched = 0, proceeded = 0;
+    const mk = (on) => {
+      const c = { console, setTimeout, clearTimeout, Date, JSON, Promise, URL, encodeURIComponent, Number, String, Array, Object, Math,
+        socialConfigured: () => on, signedIn: () => on, authUser: () => (on ? { userId: 'u-1' } : null), SOCIAL_CONFIG: { endpoint: on ? 'https://x.workers.dev' : '', chargeApply: true },
+        sbAuthed: async () => { fetched++; return { ok: true, json: [{ activity_id: 'act-1', posts: 2 }] }; }, fetch: async () => { fetched++; return { ok: true, json: async () => ({}) }; },
+        freshAccessToken: async () => 't', toast: () => {}, openAuthSheet: () => {}, currentScreen: 'home', module: { exports: {} } };
+      vm.createContext(c);
+      vm.runInContext(core, c, { filename: 'social.js' });
+      vm.runInContext(parts['social-team.js'], c, { filename: 'social-team.js' });
+      return c;
+    };
+    const off = mk(false);
+    const foot = vm.runInContext("tmCardFoot({ id: 'act-1' })", off);
+    vm.runInContext('socialSheetAttach({ kind: "activity", id: "act-1", title: "x" }); socialForget();', off);
+    off.__go = () => { proceeded++; };
+    vm.runInContext("socialApplyGate({ id: 'sch-1' }, __go)", off);
+    eq('③ 🔴 꺼져 있으면 — 활동 카드 아랫줄은 빈 글자 · 시트에 아무것도 안 붙는다 · 「신청 준비」는 그대로 지나간다 · 탈퇴 갈고리도 조용하다 · 요청 0건',
+      [foot, proceeded, fetched], ['', 1, 0]);
+    const on = mk(true);
+    vm.runInContext("tmCardFoot({ id: 'act-1' })", on);
+    await new Promise((r) => setTimeout(r, 5));
+    eq('  (대조군) 켜져 있고 로그인했으면 카드 아랫줄에 그 공고의 모집 글 수가 뜬다 · 글 수는 한 번에 받는다(카드마다 묻지 않는다)',
+      [vm.runInContext("tmCardFoot({ id: 'act-1' }) + '|' + tmCardFoot({ id: 'act-2' }) + '|' + tmCardFoot({ url: 'act-1' })", on), fetched], ['팀원 모집 2||팀원 모집 2', 1]);
+  }
+  /* ④ 앱이 보내는 것 — 장학금 프로필을 읽지 않는다 · 닉네임·학교를 글에 실어 보내지 않는다 */
+  eq('④ 🔴 커뮤니티 파일이 읽는 프로필 칸은 학교·학과 둘뿐(입력 칸을 미리 채우는 용도) — 성적·소득구간·특별자격·주민번호·계좌를 읽지 않는다',
+    [...new Set([...all.matchAll(/state\.profile\.([A-Za-z_]+)/g)].map((m) => m[1]))].sort(), ['major', 'school']);
+  eq('  🔴 닉네임을 서버에 보내는 곳은 셋뿐(내 닉네임 정하기 · 초대한 친구 · 과팅 친구 초대) — 글·모집 글·댓글에는 안 보낸다(서버가 회원 행에서 적는다)',
+    [...all.matchAll(/\('([a-z_]+)', \{[^}]*p_nickname:/g)].map((m) => m[1]).sort(), ['gating_invite', 'invite_use', 'member_set_profile']);
+  eq('  🔴 학교 이름을 보내는 곳은 서류 확인 하나뿐(운영자가 사진과 대조한다) · 성별은 과팅 프로필 첫 저장에만',
+    [[...all.matchAll(/\('([a-z_]+)', \{[^}]*p_school:/g)].map((m) => m[1]), [...all.matchAll(/\('([a-z_]+)', \{[^}]*p_gender:/g)].map((m) => m[1])], [['verify_doc_submit'], ['gating_profile_save']]);
+  eq('  서버가 준 오류의 details 를 화면에 옮기지 않는다(운영 원칙 10 — 실패한 행이 통째로 들어 있다)', /\.details\b/.test(all), false);
+  eq('  표에 직접 쓰지 않는다 — 쓰기는 전부 서버 함수(scRpc) · PATCH·DELETE·표로 가는 POST 가 없다',
+    [/method: '(PATCH|DELETE|PUT)'/.test(all), [...all.matchAll(/sbAuthed\('\/rest\/v1\/(?!rpc\/)[^']*',\s*\{\s*method: 'POST'/g)].length], [false, 0]);
+  eq('  사진은 올리기 전에 기기에서 다시 그린다(위치 정보가 떨어진다) — 올리는 길은 scUpload 하나',
+    [/async function scUpload\(area, file\) \{\s*const blob = await scShrinkImage\(file\);/.test(core), (all.match(/storage\/v1\/object\/social-private\//g) || []).length], [true, 1]);
+  /* ⑤ 앱 쪽 갈고리가 제자리에 있다 */
+  {
+    const prep = rd('app-prep.js'), cli = rd('supabase-client.js'), act = rd('app-activities.js'), sheet = rd('app-sheet.js');
+    eq('⑤ 「신청 준비」 앞의 문 — applyTo 첫 줄(양식·서류 도우미보다 앞) · 탈퇴는 커뮤니티 것을 먼저 지운다(프로필 삭제보다 앞)',
+      [/function applyTo\(sch, paid\) \{[^]*?if \(!paid && typeof socialApplyGate === 'function'\) \{ socialApplyGate\(sch, \(\) => applyTo\(sch, true\)\); return; \}\s*if \(formTplIdFor\(sch\)\)/.test(prep),
+        cli.indexOf("if (typeof socialForget === 'function')") > 0 && cli.indexOf("if (typeof socialForget === 'function')") < cli.indexOf('/rest/v1/profiles?user_id=eq.${encodeURIComponent(u.userId)}`, { method: \'DELETE\' }')], [true, true]);
+    eq('  공고 시트 — 활동 시트·장학 시트가 연 뒤에 커뮤니티 줄을 붙인다(있을 때만)',
+      [/openSheetShell\(\);\s*\/\*[^*]*\*\/\s*if \(typeof socialSheetAttach === 'function'\) socialSheetAttach\(\{ kind: 'activity', id: n\.id \|\| n\.url, title: parts\.title \}\);/.test(act),
+        /openSheetShell\(opts && opts\.keepScroll\);\s*\/\*[^*]*\*\/\s*if \(typeof socialSheetAttach === 'function'\) socialSheetAttach\(\{ kind: 'scholarship', id: sch\.id, title: sch\.name \}\);/.test(sheet)], [true, true]);
+  }
+  /* ⑥ 서버 표 — 글자로 보는 뼈대(진짜 Postgres 에서 돌리는 것은 verify/verify-social-sql.mjs · verify-ui.yml) */
+  {
+    const MIG = ['0009_social_members.sql', '0010_social_wallet.sql', '0011_social_community.sql', '0012_social_team.sql', '0013_social_gating.sql'];
+    const src = MIG.map((f) => rd('supabase/migrations/' + f));
+    const noCmt = src.map((x) => x.replace(/--[^\n]*/g, ''));
+    const tables = noCmt.flatMap((x) => [...x.matchAll(/create table if not exists public\.([a-z_]+)/g)].map((m) => m[1]));
+    const rls = new Set(noCmt.flatMap((x) => [...x.matchAll(/alter table public\.([a-z_]+) enable row level security/g)].map((m) => m[1])));
+    eq(`⑥ 표 ${tables.length}개 전부 RLS 를 켠다`, [tables.length >= 30, tables.filter((t) => !rls.has(t))], [true, []]);
+    eq('  🔴 학생·anon 에게 쓰기 권한을 주는 줄이 없다(grant insert/update/delete/all … to authenticated·anon) — 쓰기는 함수로만',
+      noCmt.flatMap((x) => [...x.matchAll(/grant\s+(?:insert|update|delete|all)[^;]*\bto\s+(?:authenticated|anon)[^;]*;/gi)].map((m) => m[0].slice(0, 60))), []);
+    eq('  🔴 security definer 함수는 전부 search_path 를 고정한다',
+      noCmt.flatMap((x, i) => [...x.matchAll(/create or replace function public\.([a-z_]+)\([^$]*?\$\$/g)].filter((m) => /security definer/.test(m[0]) && !/set search_path = public/.test(m[0])).map((m) => `${MIG[i]}: ${m[1]}`)), []);
+    const lists = (re) => noCmt.flatMap((x) => { const m = x.match(re); return m ? [...m[1].matchAll(/'([a-z_0-9]+)'/g)].map((y) => y[1]) : []; });
+    const fns = [...new Set(noCmt.flatMap((x) => [...x.matchAll(/create or replace function public\.([a-z_0-9]+)\(/g)].map((m) => m[1])))];
+    const listed = new Set([...lists(/client_fns text\[\] := array\[([^\]]+)\]/), ...lists(/view_fns text\[\] := array\[([^\]]*)\]/), ...lists(/server_fns text\[\] := array\[([^\]]+)\]/)]);
+    eq(`  🔴 함수 ${fns.length}개가 전부 권한 목록(학생용·창용·서버용) 중 하나에 있다 — 빠지면 Supabase 기본값(모두 실행)이 남는다`, fns.filter((f) => !listed.has(f)), []);
+    eq('  앱이 부르는 서버 함수는 전부 학생용 목록에 있다(없는 함수를 부르면 화면이 조용히 실패한다)',
+      [...new Set([...all.matchAll(/scRpc\('([a-z_]+)'/g)].map((m) => m[1]))].filter((f) => !lists(/client_fns text\[\] := array\[([^\]]+)\]/).includes(f)), []);
+    const views = new Set(noCmt.flatMap((x) => [...x.matchAll(/create or replace view public\.([a-z_]+)/g)].map((m) => m[1])));
+    const ownRow = ['token_ledger', 'unlocks', 'member_badges'];   // 자기 행만 있는 표(RLS 정책으로 직접 읽는다)
+    eq('  앱이 읽는 곳은 전부 창(…_v)이거나 자기 행만 있는 표다',
+      [...new Set([...all.matchAll(/scList\('([a-z_]+)'/g)].map((m) => m[1]))].filter((v) => !views.has(v) && !ownRow.includes(v)), []);
+    const price = (k) => Number((src[1].match(new RegExp(`\\('${k.replace('.', '\\.')}',\\s*(\\d+),`)) || [])[1]);
+    eq('  🔴 첫 로그인 적립 < AI 초안 값 — 학교 확인 없는 계정이 돈 드는 기능을 쓰지 못한다 · 묶음(결제)은 꺼 둔 채로 넣는다',
+      [price('welcome') > 0 && price('welcome') < price('essay.draft'), /'pack_[a-z]', \d+, \d+, '[^']*', true\)/.test(noCmt[1])], [true, false]);
+    const wf = rd('.github/workflows/verify-ui.yml');
+    eq('  진짜 Postgres 검사가 관문에 걸려 있다 — verify-ui.yml 이 REQUIRE_PG=1 로 verify-social-sql.mjs 를 돌리고 · 서버 표가 바뀌면 깨어난다',
+      [/REQUIRE_PG: ?['"]?1['"]?[\s\S]{0,200}node verify\/verify-social-sql\.mjs|node verify\/verify-social-sql\.mjs[\s\S]{0,200}REQUIRE_PG: ?['"]?1/.test(wf), /- 'supabase\/migrations\/\*\*'/.test(wf)], [true, true]);
   }
 }
 

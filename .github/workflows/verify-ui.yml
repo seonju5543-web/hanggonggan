@@ -58,6 +58,10 @@ on:
       #    여기 없으면 그 안전장치를 떼는 커밋에서 이 검사가 한 번도 안 돈다.
       - 'tools/admin-apply.mjs'
       - 'server/push/**'     # 푸시 발송 서버 (verify-push-server.mjs)
+      - 'server/social/**'   # 커뮤니티 서버 (verify-social-server.mjs · 2026-11-28)
+      - 'supabase/migrations/**'   # 커뮤니티 서버 표 — 진짜 Postgres 에 올려 돌린다(verify-social-sql.mjs)
+      - 'verify/sql/**'            # 그 검사가 까는 Supabase 흉내
+      - 'data/school-domains.json' # 학교 메일 도메인 → 학교 이름 (사람이 고친다 · 로봇 파일이 아니다)
       - 'insta/**'           # 인스타 카드 (verify-insta.js)
       - '.github/workflows/verify-ui.yml'
       # 🔴 경보 한 곳(2026-10-04 로봇·도구 점검) — 경보 도구·리포트 정리 규칙·앱이 받는 파일 목록과 공용 액션.
@@ -142,6 +146,19 @@ jobs:
       - name: 푸시 발송 서버 관문
         if: ${{ !cancelled() && strategy.job-index == 0 }}
         run: node verify/verify-push-server.mjs
+
+      # 커뮤니티 (2026-11-28) — 학생끼리 서로를 보는 표라 권한 구멍이 곧 사고다.
+      # 🔴 서버 표 검사는 글자가 아니라 **진짜 Postgres** 에 다섯 파일을 올려 학생·남의 학교·anon·서버 역할로 찔러 본다.
+      #    러너에 Postgres 가 깔려 있다(ubuntu-latest · initdb 를 스스로 띄운다). REQUIRE_PG=1 — 못 찾으면 조용히 지나가지 않고 실패한다.
+      - name: 커뮤니티 서버 표 관문 (진짜 Postgres)
+        if: ${{ !cancelled() && strategy.job-index == 0 }}
+        env:
+          REQUIRE_PG: '1'
+        run: node verify/verify-social-sql.mjs
+
+      - name: 커뮤니티 서버 관문
+        if: ${{ !cancelled() && strategy.job-index == 0 }}
+        run: node verify/verify-social-server.mjs
 
       - name: 양식 문서 동일성 관문 (원칙 4)
         if: ${{ !cancelled() && strategy.job-index == 0 }}

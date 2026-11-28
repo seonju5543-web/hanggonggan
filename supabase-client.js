@@ -430,6 +430,9 @@ async function authSignOut() {
 async function authDeleteData() {
   const u = authUser();
   if (!u) return { ok: false, error: '로그인 상태가 아니에요' };
+  /* 🔴 커뮤니티에 남긴 것(글·댓글·대화·과팅 프로필·회원 행)을 **먼저** 지운다 (2026-11-28) — 로그아웃하고 나면 지울 길이 없다.
+     커뮤니티가 꺼져 있으면 요청이 없고, 실패해도 탈퇴는 계속한다(social.js socialForget). */
+  if (typeof socialForget === 'function') { try { await socialForget(); } catch (e) { /* 표가 아직 없을 수 있다 */ } }
   const res = await sbAuthed(`/rest/v1/profiles?user_id=eq.${encodeURIComponent(u.userId)}`, { method: 'DELETE' });
   if (!res.ok) return { ok: false, error: authErrorText(res) };
   /* 🔴 로그인 기록도 같이 지운다 — 약관이 '탈퇴 시 지체 없이 파기'라고 적고 있다.

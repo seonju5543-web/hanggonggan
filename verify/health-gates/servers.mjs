@@ -129,7 +129,7 @@ export default async function gate(eq, ctx) {
     const readRepo = (f) => { try { return fs.readFileSync(path.join(rootDir, f), 'utf8'); } catch (e) { return null; } };
     const workers = fs.readdirSync(path.join(rootDir, 'server')).filter((d) => fs.existsSync(path.join(rootDir, 'server', d, 'wrangler.toml'))).sort();
     const mains = workers.map((d) => [d, (/^main\s*=\s*"([^"]+)"/m.exec(readRepo(`server/${d}/wrangler.toml`)) || [])[1]]);
-    eq('  서버 워커 넷(apply·chat·essay·push)의 진입점을 wrangler.toml 에서 읽는다(헛도는 검사가 아니다)', mains, [['apply', 'worker.js'], ['chat', 'worker.js'], ['essay', 'worker.js'], ['push', 'worker.js']]);
+    eq('  서버 워커 다섯(apply·chat·essay·push·social — social 은 2026-11-28 커뮤니티)의 진입점을 wrangler.toml 에서 읽는다(헛도는 검사가 아니다)', mains, [['apply', 'worker.js'], ['chat', 'worker.js'], ['essay', 'worker.js'], ['push', 'worker.js'], ['social', 'worker.js']]);
     eq('  실제 서버 코드 — 진입점부터 따라간 모든 파일에 node: 모듈·createRequire·없는 경로가 없다(접수 대행은 엔진을 기본 가져오기로)',
       mains.map(([d, m]) => [d, workerImportProblems(readRepo, `server/${d}/${m}`)]), mains.map(([d]) => [d, []]));
     eq('  접수 대행 판정 파일이 엔진(match-engine.js)을 실제로 따라간다(불러 쓰기 · 사본 아님)',
@@ -137,7 +137,7 @@ export default async function gate(eq, ctx) {
 
     /* ── ② 서버 폴더 안내가 지금 모습이다 ── */
     const sreadme = readOpt('server/README.md');
-    eqDoc('② server/README.md 에 워커 폴더 넷이 모두 나오고 · 폐기된 HANDAEJANG_CONFIG 안내가 없다 · mail-worker 는 쓰지 않음으로',
+    eqDoc('② server/README.md 에 워커 폴더가 모두 나오고 · 폐기된 HANDAEJANG_CONFIG 안내가 없다 · mail-worker 는 쓰지 않음으로',
       [workers.filter((d) => !sreadme.includes(`\`${d}/\``)), /HANDAEJANG_CONFIG/.test(sreadme), /mail-worker\.js[^\n]*쓰지 않음/.test(sreadme)],
       [[], false, true]);
     const cfgNamed = [...sreadme.matchAll(/`([a-z]+-config\.js)`/g)].map((m) => m[1]);
