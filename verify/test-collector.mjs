@@ -21242,16 +21242,22 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
   const html = rd('index.html'), cfg = rd('social-config.js'), core = rd('social.js');
   const parts = { 'social.js': core, 'social-community.js': rd('social-community.js'), 'social-team.js': rd('social-team.js'), 'social-gating.js': rd('social-gating.js') };
   const all = Object.values(parts).join('\n');
-  /* ① 스위치 — 저장소에는 꺼진 채로 둔다(켜는 것은 서버를 올린 뒤 · server/social/README.md) */
+  /* ① 스위치 — endpoint 를 비우면 꺼지고 채우면 켜진다. 🔴 저장소의 값 자체는 묶지 않는다(정식으로 켜는 날 이 줄이 막으면 안 된다 —
+        켜는 날 지켜야 할 짝은 아래 ⑦ 이 잰다). 지금 상태는 ℹ 로만 알린다 */
   {
-    const c = { supabaseConfigured: () => true, module: { exports: {} } };
-    vm.createContext(c);
-    vm.runInContext(cfg, c, { filename: 'social-config.js' });
-    eq('① social-config.js 의 endpoint 가 비어 있다 = 커뮤니티가 꺼져 있다(저장소 기본값) · 결제·본인확인 값도 비어 있다',
-      [c.module.exports.SOCIAL_CONFIG.endpoint, c.module.exports.socialConfigured(), c.module.exports.socialPayConfigured(), c.module.exports.socialIdvConfigured()], ['', false, false, false]);
-    vm.runInContext("SOCIAL_CONFIG.endpoint = 'https://x.workers.dev';", c);
-    eq('  (대조군) endpoint 를 채우면 켜진다 · 로그인 서버가 없으면 채워도 꺼져 있다',
-      [c.module.exports.socialConfigured(), (() => { const d = { supabaseConfigured: () => false, module: { exports: {} } }; vm.createContext(d); vm.runInContext(cfg + "\nSOCIAL_CONFIG.endpoint = 'https://x.workers.dev';", d); return d.module.exports.socialConfigured(); })()], [true, false]);
+    const run = (endpoint, supa, portone) => {
+      const c = { supabaseConfigured: () => supa, module: { exports: {} } };
+      vm.createContext(c);
+      vm.runInContext(cfg + `\nSOCIAL_CONFIG.endpoint = ${JSON.stringify(endpoint)}; SOCIAL_CONFIG.portone = ${JSON.stringify(portone)};`, c, { filename: 'social-config.js' });
+      const m = c.module.exports;
+      return [m.socialConfigured(), m.socialPayConfigured(), m.socialIdvConfigured()];
+    };
+    const none = { storeId: '', payChannelKey: '', idvChannelKey: '' };
+    eq('① 스위치 — endpoint 가 비면 전부 꺼진다 · 채우면 켜진다 · 로그인 서버가 없으면 채워도 꺼져 있다 · 결제·본인확인은 포트원 값이 있을 때만',
+      [run('', true, none), run('https://x.workers.dev', true, none), run('https://x.workers.dev', false, { storeId: 's', payChannelKey: 'p', idvChannelKey: 'i' }),
+        run('https://x.workers.dev', true, { storeId: 's', payChannelKey: 'p', idvChannelKey: '' }), run('', true, { storeId: 's', payChannelKey: 'p', idvChannelKey: 'i' })],
+      [[false, false, false], [true, false, false], [false, false, false], [true, true, false], [false, false, false]]);
+    console.log(`  ℹ 저장소의 커뮤니티 스위치는 지금 ${(cfg.match(/endpoint:\s*'([^']*)'/) || [, ''])[1] ? '켜져 있다' : '꺼져 있다(endpoint 빈칸)'} · 「신청 준비」에 토큰 쓰기(chargeApply) ${/chargeApply:\s*true/.test(cfg) ? '켬' : '끔'}`);
   }
   /* ② 뼈대 — 화면은 숨은 채 · 탭 단추는 index.html 에 없다(켜졌을 때 social.js 가 만든다) */
   eq('② 화면(#screen-community)은 숨은 채 시작하고 · 아래 탭에 「커뮤니티」 단추가 없다(index.html) · 단추는 켜졌을 때만 social.js 가 만든다',
@@ -21340,7 +21346,30 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
     const price = (k) => Number((src[1].match(new RegExp(`\\('${k.replace('.', '\\.')}',\\s*(\\d+),`)) || [])[1]);
     eq('  🔴 첫 로그인 적립 < AI 초안 값 — 학교 확인 없는 계정이 돈 드는 기능을 쓰지 못한다 · 묶음(결제)은 꺼 둔 채로 넣는다',
       [price('welcome') > 0 && price('welcome') < price('essay.draft'), /'pack_[a-z]', \d+, \d+, '[^']*', true\)/.test(noCmt[1])], [true, false]);
+    /* ⑦ 켜는 날의 짝 — 약관 · 매칭 시각 · 결제 창 */
+    {
+      const terms = rd('terms.html');
+      const on = !!(cfg.match(/endpoint:\s*'([^']*)'/) || [, ''])[1];
+      const need = ['커뮤니티', '토큰', '환불', '과팅', '포트원'];
+      eq('⑦ 🔴 커뮤니티를 켰으면(endpoint) 약관에 게시물·토큰·환불·과팅·결제 수탁자가 적혀 있다 — 꺼져 있는 동안은 약관에 없는 것이 맞다(없는 기능의 조항을 적지 않는다 · docs/designs/social.md 8절)',
+        on ? need.filter((w) => !terms.includes(w)) : [], []);
+      const drops = (parts['social-gating.js'].match(/const GT_DROPS = (\[\[[^;]+\]\]);/) || [])[1];
+      const wk = rd('server/social/worker.js'), toml = rd('server/social/wrangler.toml');
+      const cron = (wk.match(/export const DROP_CRON = '([^']+)'/) || [])[1];
+      eq('  매칭 공개 시각 — 앱 GT_DROPS(화·금 밤 9시 KST) ↔ 워커 DROP_CRON(화·금 12:00 UTC) ↔ wrangler.toml 이 한 짝 · 요일은 이름으로(Cloudflare 는 숫자 1 이 일요일)',
+        [drops, cron, toml.includes(`"${cron}"`)], ['[[2, 21], [5, 21]]', '0 12 * * TUE,FRI', true]);
+      const pay = rd('social-pay.html'), payJs = rd('social-pay.js');
+      const cspOf = (h) => (h.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [, ''])[1];
+      eq('  🔴 결제사 스크립트는 결제 창 한 장에만 연다 — 앱(index.html)의 script-src 는 여전히 self 뿐',
+        [/script-src 'self';/.test(cspOf(html)), /portone/.test(cspOf(html)), /script-src 'self' https:\/\/cdn\.portone\.io;/.test(cspOf(pay)), /<script src="(app[^"]*|data|match-engine)\.js"/.test(pay)],
+        [true, false, true, false]);
+      eq('  결제 창 — 금액은 내 주문(서버 표)에서 읽고 주소에 싣지 않는다 · 결제에 주문 번호를 붙인다(customData) · 확정은 서버에 묻는다',
+        [/token_orders\?id=eq\./.test(payJs), /totalAmount: o\.amount_krw/.test(payJs), /customData: \{ orderId: o\.id \}/.test(payJs), /worker\('\/pay\/confirm', \{ paymentId, orderId \}\)/.test(payJs),
+          /[?&]amount=/.test(payJs + core), /location\.href = `social-pay\.html\?mode=pay&order=\$\{encodeURIComponent\(o\.order_id\)\}`/.test(core)],
+        [true, true, true, true, false, true]);
+    }
     const wf = rd('.github/workflows/verify-ui.yml');
+    eq('  새 화면 검사 둘이 화면 검사 워크플로에 걸려 있다', [/verify-social\.js/.test(wf), /verify-admin-social\.js/.test(wf), /node verify\/verify-social-server\.mjs/.test(wf)], [true, true, true]);
     eq('  진짜 Postgres 검사가 관문에 걸려 있다 — verify-ui.yml 이 REQUIRE_PG=1 로 verify-social-sql.mjs 를 돌리고 · 서버 표가 바뀌면 깨어난다',
       [/REQUIRE_PG: ?['"]?1['"]?[\s\S]{0,200}node verify\/verify-social-sql\.mjs|node verify\/verify-social-sql\.mjs[\s\S]{0,200}REQUIRE_PG: ?['"]?1/.test(wf), /- 'supabase\/migrations\/\*\*'/.test(wf)], [true, true]);
   }

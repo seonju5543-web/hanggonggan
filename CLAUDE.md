@@ -61,6 +61,11 @@
 - 로봇 파일 정리는 `publish-majors.mjs` `cleanMajors`(`&amp;` 되돌림 · 모집단위 제거) · 이원화 캠퍼스는 `majors.mjs` `CAMPUS_BY_AREA` 가 지역으로 갈라 `campuses` 에(앱 칩 이름과 같을 때만) · 재발행 `node collector/publish-majors.mjs`.
 - 온보딩 5단계 「적합도 높이기」 = `elig-ask.js` `ONBOARD_TRAITS`(열린 공고 4곳 이상이 묻는 처지 · 안 누른 것은 저장 안 함) + 출신 고교 `originRegion`(맞으면 ✓ · 아니면 모름). 관문 「학적정보 테일러링」·「못 읽던 자격 줄」 · `verify-academic-info.js` · 전수 집계 `verify/eligibility-coverage.mjs` · 설계 `docs/designs/academic-info-tailoring.md`.
 
+## 🔴 커뮤니티 · 팀 모집 · 과팅 · 토큰 (2026-11-28 지시 · 설계 `docs/designs/social.md`)
+
+- **꺼진 채다** — `social-config.js` 의 `endpoint` 가 비면 화면·탭·요청이 없다(탭은 `scEnsureNav` 가 켜졌을 때만 만든다). 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 토큰·티켓 값은 서버 표가 정본 · 켜는 날 약관도 같이(관문이 잰다).
+- 관문 「커뮤니티」 · `verify-social-sql.mjs`(진짜 Postgres · `SOCIAL_PG_HOST`) · `verify-social-server.mjs` · `verify-social.js` · `verify-admin-social.js`.
+
 ## 관리자 업무 = 노션 백로그 (정본은 노션 하나)
 
 - 노션 「한대장」 › 「개발 업무」(11-21 옮겨진 새 사본 — 옛 사본은 윗 부모가 휴지통이라 로봇이 못 쓴다 · 11-23 옮김). 백로그 `data_source 5159505a-3ec3-83ce-aac7-070632b667b6` · 작업 현황 `8809505a-3ec3-83e6-b341-8715ee582457`.
@@ -172,7 +177,7 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
 | `essay.js` `essay-quality.js` `essay-submit-check.js` | AI 초안(유일하게 AI가 문장을 쓰는 곳 — 금지선은 '사실을 만드는 것') · 품질 검사 · 제출 전 점검 |
 | `chat.js` | 도우미 — 앱이 아는 것만 답하고 못 찾으면 "못 찾았다". 프로필은 절대 안 보낸다 |
 | `interactions.js` | 손짓·움직임(당겨서 새로고침·뼈대) — 판정을 새로 만들지 않는다 |
-| `app-mascot.js` `mascot/` | 3D 마스코트(11-19) — 홈은 그 학교 캐릭터 · 신청 내역은 대장님. 홈 히어로는 11-20 승인 시안 「가리키는 마스코트」(안내 줄 넷 · 상태는 `setActive` 하나 · 줄을 누르면 그 목록 `openHeroLine`) · 🔴 숫자는 renderHome 이 쓴다(이 파일은 안 센다 · 못 그리는 폰은 줄만) · 엔진은 늦게 싣는다 · 반응 연출(화남·회장님 의자·D-Day·졸기 — 11-22 시안 `docs/designs/mockups/mascot-3d/mood.html` 그대로)은 `mascot/mood.js` · 학교가 빼 달라면 `MASCOT_OFF` · 허락 경위 `docs/designs/mascot-permissions.md` · 관문 「3D 마스코트」 |
+| `app-mascot.js` `mascot/` | 3D 마스코트(11-19 · 홈 히어로 「가리키는 마스코트」 · 반응 연출 `mascot/mood.js`) — 🔴 숫자는 renderHome 이 쓴다 · 학교가 빼 달라면 `MASCOT_OFF` · 원문은 세부 문서 · 관문 「3D 마스코트」 |
 | `formfill.js` | 양식 채우기 — 쪽 그림 위 빈칸에 답 얹기(학적정보 먼저 · 서랍/사이드바 · 인쇄→PDF) · `verify-formfill.js` |
 | `apply-channel.js` | 접수 채널 · 포털 시스템(`findApplyPortal`) |
 | `supabase-client.js` `supabase-config.js` | 로그인 — 서버로 나가는 사본은 **`syncSafeProfile()` 한 곳**(주민번호·계좌 제거) |

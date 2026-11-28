@@ -65,6 +65,7 @@ CLAUDE.md 가 60KB 천장 가까이 붙어 있어, 긴 항목은 거기에 🔴 
 | `collector/collect.mjs` `browser-collect.mjs` | 게시판 수집(일반·진짜 Chromium) — 일반 수집기가 같은 행에서 대외활동·공모전도 갈라 담는다(`activity-kind.mjs` · 출처 `activity-sources.json`) |
 | `collector/kind-evidence.mjs` `kind-classify.mjs` `scope-promote.mjs` `registered-merge.mjs` `docs-fill.mjs` | 교내·교외 증거 판정 · 원문 도착 뒤 소급 판정(학습 표 `own-programs.json`) · 학교 한정 → 전국 승격 · 합치기 한 곳 · 서류 칸 채우기 |
 | `docs/designs/data-model.md` `docs/designs/data-flow.md` `docs/designs/security-rules.md` | **설계 문서 셋** (고문 보고서 Q12) — 저장소 다섯이 각각 무엇을 담는가 · 공고가 폰까지 가는 길과 어디서 끊기는가 · 권한·보안 약속과 그 관문. 사본이라 관문 「CLAUDE.md 가 가리키는 것이 실제로 있다」가 같이 잰다(11-18부터 `docs/designs/news-feed.md`·`docs/designs/activities-tab.md` 도) |
+| `app-mascot.js` `mascot/` | 3D 마스코트(11-19) — 홈은 그 학교 캐릭터 · 신청 내역은 대장님. 홈 히어로는 11-20 승인 시안 「가리키는 마스코트」(안내 줄 넷 · 상태는 `setActive` 하나 · 줄을 누르면 그 목록 `openHeroLine`) · 🔴 숫자는 renderHome 이 쓴다(이 파일은 안 센다 · 못 그리는 폰은 줄만) · 엔진은 늦게 싣는다 · 반응 연출(화남·회장님 의자·D-Day·졸기 — 11-22 시안 `docs/designs/mockups/mascot-3d/mood.html` 그대로)은 `mascot/mood.js` · 학교가 빼 달라면 `MASCOT_OFF` · 허락 경위 `docs/designs/mascot-permissions.md` · 관문 「3D 마스코트」 |
 
 ## 날짜에 묶였던 상태 줄 (원문 · 11-18 기준)
 

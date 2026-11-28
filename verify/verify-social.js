@@ -1,0 +1,458 @@
+/* 커뮤니티 · 팀 모집 · 과팅 · 지갑 — 앱(브라우저) 검증  (2026-11-28)
+   ─────────────────────────────────────────────────────────────────────
+   서버 표의 규칙은 verify-social-sql.mjs(진짜 Postgres)가, 서버 프로그램은 verify-social-server.mjs 가 본다.
+   이 검사는 **앱이 실제로 무엇을 그리고 무엇을 보내는가**다 — 앱 사본을 띄우고 가짜 Supabase·가짜 커뮤니티
+   서버를 세워 요청을 전부 받아 적는다.
+
+   보는 것
+     [1] 꺼져 있으면(저장소 그대로) 탭 다섯 칸 그대로 · 커뮤니티 요청 0건
+     [2] 켜져 있어도 화면을 열기 전에는 요청 0건 · 로그인 전에는 문턱만
+     [3] 학교 확인(메일) → 닉네임 — 보내는 칸이 정해진 것뿐
+     [4] 게시판 — 글쓰기가 닉네임·학교를 보내지 않는다 · 남이 쓴 글자의 태그가 요소가 되지 않는다
+     [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄
+     [6] 과팅 — 문턱(성인 확인) · 글 · 자리
+     [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다
+     [8] 지갑 — 티켓 · 사진은 다시 그려 내 폴더로만
+     [9] 「신청 준비」 앞의 문 — 토큰을 쓴 뒤에 이어진다
+     [10] 🔴 어떤 요청에도 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다
+
+   실행: CHROME_PATH=... node verify/verify-social.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
+   ───────────────────────────────────────────────────────────────────── */
+const { chromium } = require('playwright-core');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const http = require('http');
+const { bootGone, assertOwnServer } = require('./onboard-helper.js');
+
+const EXE = process.env.CHROME_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const ROOT = path.join(__dirname, '..');
+let fail = 0;
+const ok = (cond, label, extra) => {
+  console.log((cond ? '  ✓ ' : '  ✗ ') + label + (cond || extra === undefined ? '' : ' → ' + JSON.stringify(extra)));
+  if (!cond) fail++;
+};
+const eq = (got, want, label) => ok(JSON.stringify(got) === JSON.stringify(want), label, got);
+
+const UID = '11111111-2222-4333-8444-555555555555';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const TOKEN = `${b64({ alg: 'HS256' })}.${b64({ sub: UID, email: 'me@test.kr', role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`;
+const HOSTILE = '<img src=x onerror="window.__xss=1">';
+const RRN = '990101-1234567', ACCOUNT = '110-222-333444', STUDENT_ID = '202312345', PHONE = '010-1234-5678';
+const SEED = {
+  profile: {
+    name: '검사용이름', school: '한국외국어대학교', track: 'humanities', major: '영어통번역학과',
+    year: 3, status: 'enrolled', gpa: 3.61, bracket: 5, campus: '서울캠퍼스', region: 'seoul', nationality: 'korean', credits: 15, birthYear: 2003,
+    flags: ['basicLiving', 'disabled'], common: { studentId: STUDENT_ID, phone: PHONE, rrn: RRN, account: ACCOUNT },
+  },
+  applications: [], consent: { sensitive: false }, updatedAt: '2026-11-01T00:00:00.000Z',
+};
+
+/* ───────── 가짜 Supabase + 가짜 커뮤니티 서버 (한 주소) ───────── */
+const received = [];          // { method, path, query, body, type, size }
+const st = { member: null, gating: null, tickets: { team_apply: 2, team_scout: 1, gating_open: 1, gating_join: 1 }, free: 30, unlocked: false };
+const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
+const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
+const lastRpc = (fn) => rpcs(fn).pop();
+const now = new Date().toISOString();
+const VIEWS = {
+  cm_boards_v: () => [
+    { id: 1, slug: 'free', name: '자유게시판', description: '우리 학교 학생끼리', kind: 'official', partition: true, qna: false, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 2, slug: 'qna', name: '질문게시판', description: null, kind: 'official', partition: true, qna: true, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 5, slug: 'notice-talk', name: '공고 이야기', description: null, kind: 'official', partition: false, qna: true, review: false, ref_board: true, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 9, slug: null, name: '동아리 홍보', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'pending', reject_reason: null, school_only: true, mine: true },
+  ],
+  cm_posts_v: () => [
+    { id: 11, board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, nickname: HOSTILE, school: '한국대학교', anon: false, title: `열람실 ${HOSTILE}`, body: `본문 ${HOSTILE}`, locked: false,
+      ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 3, comment_count: 1, best: true, created_at: now, mine: false, liked: false, saved: false },
+  ],
+  cm_comments_v: () => [{ id: 21, post_id: 11, parent_id: null, body: `댓글 ${HOSTILE}`, name: '익명1', by_author: false, status: 'open', created_at: now, mine: false, accepted: false }],
+  cm_ref_counts_v: () => [],
+  team_posts_v: () => [
+    { id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: '기획 둘이 있어요', roles: ['디자인'], need: 2, joined: 0,
+      same_school: false, status: 'open', created_at: now, expires_at: now, mine: false, my_offer: null, room_id: null, waiting: 0 },
+  ],
+  team_post_counts_v: () => [{ activity_id: 'act-1', posts: 2 }],
+  team_cards_v: () => [],
+  team_offers_v: () => [],
+  rooms_v: () => [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: 1, closed_at: null }],
+  room_members_v: () => [{ no: 1, nickname: '나래', school: '한국대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
+  room_messages_v: (q) => (/id=gt\.0\b/.test(q) ? [{ id: 51, sender_no: 1, body: `안녕하세요 ${HOSTILE}`, created_at: now, mine: false }] : []),
+  gating_posts_v: () => [
+    { id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', status: 'open',
+      created_at: now, expires_at: now, mine: false, host_joined: 2, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 },
+  ],
+  gating_seats_v: () => [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 }],
+  gating_requests_v: () => [],
+  my_blocks_v: () => [],
+  token_ledger: () => [{ id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', created_at: now }],
+  unlocks: () => (st.unlocked ? [{ ref: 'x' }] : []),
+  member_badges: () => [],
+};
+const RPC = {
+  member_me: () => ({ member: st.member, doc: null }),
+  wallet_me: () => ({ paid: 0, free: st.free, tickets: st.tickets, held: 0, weekly_claimed: false, badges: 0, packs: [],
+    kinds: [{ kind: 'gating_join', label: '과팅 참가권', weekly_free: 1, price: 5 }, { kind: 'gating_open', label: '과팅 개설권', weekly_free: 1, price: 5 },
+      { kind: 'team_apply', label: '팀 지원권', weekly_free: 2, price: 2 }, { kind: 'team_scout', label: '팀 영입권', weekly_free: 1, price: 3 }],
+    prices: { 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
+    earn: [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' }] }),
+  member_set_profile: (b) => { st.member = Object.assign({}, st.member, { nickname: b.p_nickname, dept: b.p_dept }); return null; },
+  gating_me: () => st.gating,
+  gating_profile_save: (b) => { st.gating = { gender: b.p_gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none' }; return null; },
+  post_create: () => 12, team_apply: () => 81, claim_submit: () => 91, room_send: () => 52, token_unlock: () => { st.unlocked = true; return true; },
+  gating_peek: () => true, ticket_buy: () => null,
+};
+function startFake() {
+  return new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      const [p, query = ''] = req.url.split('?');
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', () => {
+        const raw = Buffer.concat(chunks);
+        const type = req.headers['content-type'] || '';
+        let body = null;
+        if (/json/.test(type)) { try { body = JSON.parse(raw.toString('utf8') || 'null'); } catch { body = raw.toString('utf8'); } }
+        if (req.method !== 'OPTIONS') received.push({ method: req.method, path: p, query: decodeURIComponent(query), body, type, size: raw.length, auth: req.headers.authorization || '' });
+        const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+        const send = (code, obj) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json' }, cors)); res.end(obj === undefined ? '' : JSON.stringify(obj)); };
+        if (req.method === 'OPTIONS') return send(204);
+        if (p === '/auth/v1/user') return send(200, { id: UID, email: 'me@test.kr' });
+        if (p === '/worker/verify/send') return send(200, { ok: true });
+        if (p === '/worker/verify/check') {
+          st.member = { nickname: null, school: '한국외국어대학교', dept: null, via: 'mail', verified_at: now, verify_until: '2027-03-31', expired: false, adult: false, suspended: false };
+          return send(200, { ok: true, school: '한국외국어대학교' });
+        }
+        if (p.startsWith('/storage/v1/object/social-private/')) return send(200, { Key: p });
+        const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
+        if (m) return send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null);
+        const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
+        if (v && VIEWS[v[1]] && req.method === 'GET') return send(200, VIEWS[v[1]](decodeURIComponent(query)));
+        if (v && req.method === 'GET') return send(200, []);
+        return send(200, []);
+      });
+    });
+    srv.listen(0, () => resolve(srv));
+  });
+}
+
+/* ───────── 앱 사본 (원본 저장소는 건드리지 않는다) ───────── */
+const setStr = (src, key, val) => src.replace(new RegExp(`(\\b${key}:\\s*)'[^']*'`), `$1'${val}'`);
+function makeAppCopy(on, fakePort) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handaejang-social-'));
+  for (const f of fs.readdirSync(ROOT)) {
+    if (['.git', 'node_modules', 'verify', 'proposals', 'collector', 'supabase', '_admin', 'server', 'docs'].includes(f)) continue;
+    fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
+  }
+  if (!on) return dir;   // 🔴 꺼진 판은 **저장소 그대로**다 — 설정을 건드리지 않는다(그 상태를 재려는 것이다)
+  const origin = `http://localhost:${fakePort}`;
+  let cfg = fs.readFileSync(path.join(dir, 'supabase-config.js'), 'utf8');
+  cfg = setStr(setStr(cfg, 'url', origin), 'anonKey', 'anon-test-key');
+  if (!cfg.includes(`url: '${origin}'`)) throw new Error('supabase-config.js 의 url 을 바꾸지 못했습니다 — 파일 모양이 바뀐 것 같습니다');
+  fs.writeFileSync(path.join(dir, 'supabase-config.js'), cfg);
+  let sc = fs.readFileSync(path.join(dir, 'social-config.js'), 'utf8');
+  sc = setStr(sc, 'endpoint', origin + '/worker');
+  if (!sc.includes(`endpoint: '${origin}/worker'`)) throw new Error('social-config.js 의 endpoint 를 바꾸지 못했습니다 — 파일 모양이 바뀐 것 같습니다');
+  fs.writeFileSync(path.join(dir, 'social-config.js'), sc);
+  /* 시험 서버는 *.supabase.co · *.workers.dev 가 아니므로 CSP 에 시험 주소만 더한다(실서비스 CSP 는 그대로) */
+  let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  html = html.replace('https://*.supabase.co', `https://*.supabase.co ${origin}`);
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  return dir;
+}
+function serve(dir) {
+  return new Promise((resolve) => {
+    const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+    const srv = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0]);
+      if (p === '/') p = '/index.html';
+      const file = path.join(dir, p);
+      if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('404'); return; }
+      res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      res.end(fs.readFileSync(file));
+    });
+    srv.listen(0, () => resolve(srv));
+  });
+}
+/* 작은 PNG 한 장(1×1) — 사진 올리기에 쓴다 */
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+
+(async () => {
+  const fake = await startFake();
+  const fakePort = fake.address().port;
+  const onSrv = await serve(makeAppCopy(true, fakePort));
+  const offSrv = await serve(makeAppCopy(false));
+  const onPort = onSrv.address().port, offPort = offSrv.address().port;
+  await assertOwnServer(offPort, 'social.js');
+  const browser = await chromium.launch({ executablePath: EXE });
+  const errors = [];
+  const newPage = async (signedInSeed) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
+    page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|favicon/.test(t)) errors.push('CONSOLE: ' + t); });
+    await page.addInitScript(([seed, auth]) => {
+      if (!localStorage.getItem('handaejang.v1')) localStorage.setItem('handaejang.v1', seed);
+      if (auth && !localStorage.getItem('handaejang.auth')) localStorage.setItem('handaejang.auth', auth);
+    }, [JSON.stringify(SEED), signedInSeed ? JSON.stringify({ accessToken: TOKEN, refreshToken: 'r-1', expiresAt: Date.now() + 3000000, userId: UID, email: 'me@test.kr' }) : null]);
+    return { ctx, page };
+  };
+  const settle = async (page) => {
+    await bootGone(page);
+    for (let i = 0; i < 5; i++) {
+      await page.evaluate(() => {
+        if (typeof notifyMaybeAskConsent === 'function') window.notifyMaybeAskConsent = () => {};
+        if (typeof closeNotifyPanel === 'function') closeNotifyPanel();
+      }).catch(() => {});
+      await page.waitForTimeout(600);
+    }
+  };
+  const shot = async (page, name) => { if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, name + '.png') }).catch(() => {}); };
+  const tab = async (page, label) => { await page.click(`.sc-tabs .chip:has-text("${label}")`); await page.waitForTimeout(500); await shot(page, 'tab-' + label.replace(/\s/g, '')); };
+  const sheetText = (page) => page.evaluate(() => document.querySelector('#detail-sheet').innerText);
+
+  try {
+    /* ───────────── [1] 꺼져 있으면 ───────────── */
+    console.log('\n[1] 꺼져 있으면(저장소 그대로) 앱은 지금 그대로다');
+    {
+      const { ctx, page } = await newPage(false);
+      const asked = [];
+      page.on('request', (r) => { if (!r.url().startsWith(`http://localhost:${offPort}/`)) asked.push(r.url()); });
+      await page.goto(`http://localhost:${offPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      eq(await page.$$eval('#bottom-nav .nav-item', (b) => b.map((x) => x.dataset.nav)), ['home', 'explore', 'activities', 'applications', 'my'], '아래 탭은 다섯 칸 그대로다(커뮤니티 단추가 없다)');
+      ok(await page.evaluate(() => socialConfigured() === false && document.getElementById('screen-community').hidden), 'socialConfigured() 가 false · 커뮤니티 화면은 숨어 있다');
+      const went = await page.evaluate(() => { let n = 0; socialApplyGate({ id: 's' }, () => { n++; }); socialSheetAttach({ kind: 'activity', id: 'a', title: 't' }); return [n, tmCardFoot({ id: 'a' })]; }).catch((e) => String(e));
+      eq(went, [1, ''], '「신청 준비」 문은 그대로 지나가고 · 활동 카드 아랫줄은 빈 글자다');
+      eq(asked.filter((u) => /supabase|workers\.dev|localhost/.test(u)), [], '🔴 로그인 서버·커뮤니티 서버로 나간 요청이 0건이다');
+      await ctx.close();
+    }
+
+    /* ───────────── [2] 켜져 있어도 ───────────── */
+    console.log('\n[2] 켜져 있어도 — 화면을 열기 전에는 묻지 않는다 · 로그인 전에는 문턱만');
+    {
+      const { ctx, page } = await newPage(false);
+      await page.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      eq(await page.$$eval('#bottom-nav .nav-item', (b) => b.map((x) => x.dataset.nav)), ['home', 'explore', 'activities', 'applications', 'community', 'my'], '아래 탭에 「커뮤니티」가 MY 앞에 생긴다');
+      eq(social().length, 0, '🔴 앱을 켠 것만으로는 커뮤니티 요청이 0건이다');
+      await page.click('.nav-item[data-nav="community"]');
+      await page.waitForTimeout(400);
+      ok(/로그인하면 커뮤니티를 볼 수 있어요/.test(await page.innerText('#community-body')), '로그인 전에는 로그인 문턱만 보인다');
+      eq(social().length, 0, '… 로그인 전에는 여전히 0건');
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      ok(over <= 0, '탭 여섯 칸이 390px 화면을 넘치지 않는다', over);
+      await ctx.close();
+    }
+
+    /* ───────────── [3]~[9] 로그인한 학생 ───────────── */
+    const { ctx, page } = await newPage(true);
+    await page.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    eq(social().length, 0, '(로그인한 채 켜도 커뮤니티 화면을 열기 전에는 0건)');
+
+    console.log('\n[3] 학교 확인(메일) → 닉네임');
+    await page.click('.nav-item[data-nav="community"]');
+    await page.waitForTimeout(700);
+    ok(rpcs('member_me').length === 1 && rpcs('wallet_me').length >= 1, '화면을 열면 내 확인 상태와 지갑을 한 번 묻는다', [rpcs('member_me').length, rpcs('wallet_me').length]);
+    ok(/학교를 확인하면 글을 쓰고 팀에 지원할 수 있어요/.test(await page.innerText('#community-body')), '확인 전에는 안내 줄과 「학교 확인」 단추가 보인다');
+    await page.click('[data-sc="verify"]');
+    await page.waitForTimeout(300);
+    await shot(page, 'verify');
+    await page.fill('#sc-email', 'Me@Hufs.ac.kr');
+    await page.click('[data-sc="mail-send"]');
+    await page.waitForTimeout(400);
+    const sendReq = received.filter((r) => r.path === '/worker/verify/send').pop();
+    eq(sendReq && [Object.keys(sendReq.body), sendReq.body.email, sendReq.auth], [['email'], 'me@hufs.ac.kr', 'Bearer ' + TOKEN], '인증 번호 받기 — 보내는 것은 이메일 하나(소문자로) · 내 로그인 토큰으로');
+    await page.fill('#sc-code', '123456');
+    await page.click('[data-sc="mail-check"]');
+    await page.waitForTimeout(600);
+    eq(Object.keys((received.filter((r) => r.path === '/worker/verify/check').pop() || {}).body || {}), ['code'], '번호 확인 — 보내는 것은 번호 하나');
+    ok(await page.isVisible('#sc-nick'), '확인이 끝나면 닉네임 정하기가 뜬다');
+    eq(await page.inputValue('#sc-dept'), '영어통번역학과', '학과 칸은 내 프로필의 학과로 미리 채워진다(보내기 전 · 고칠 수 있다)');
+    await page.fill('#sc-nick', '가람');
+    await page.click('[data-sc="profile-save"]');
+    await page.waitForTimeout(600);
+    eq(lastRpc('member_set_profile') && lastRpc('member_set_profile').body, { p_nickname: '가람', p_dept: '영어통번역학과' }, '닉네임 저장 — 보내는 칸은 닉네임·학과 둘뿐');
+    ok(/가람 · 한국외국어대학교/.test(await page.innerText('#community-body')), '화면에 내 닉네임·학교가 보인다');
+
+    console.log('\n[4] 게시판');
+    await page.waitForTimeout(500);
+    ok(await page.isVisible('#cm-boards'), '게시판 칩이 보인다');
+    ok(/동아리 홍보.*승인을 기다리고/.test((await page.innerText('#community-body')).replace(/\n/g, ' ')), '내가 신청한 게시판은 「승인을 기다리고 있어요」로 보인다(게시판 칩에는 없다)');
+    eq(await page.$$eval('#cm-boards .chip', (c) => c.map((x) => x.textContent.trim())), ['인기', '자유게시판', '질문게시판', '공고 이야기', '내 글', '저장한 글', '+ 게시판 만들기'], '게시판 칩 — 열린 게시판만');
+    await page.click('#cm-boards .chip:has-text("자유게시판")');
+    await page.waitForTimeout(500);
+    ok(await page.evaluate(() => !window.__xss && document.querySelectorAll('#community-body img').length === 0), '🔴 남이 쓴 제목·닉네임의 태그가 요소가 되지 않는다(목록)');
+    await shot(page, 'board');
+    await page.click('.sc-post[data-cm="open"]');
+    await page.waitForTimeout(500);
+    ok(await page.evaluate(() => !window.__xss && document.querySelectorAll('#detail-sheet img').length === 0) && (await sheetText(page)).includes(HOSTILE), '🔴 글·댓글 본문도 글자 그대로 보인다(시트)');
+    await shot(page, 'post-sheet');
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
+    await page.click('[data-cm="compose"]');
+    await page.waitForTimeout(300);
+    await page.fill('#cm-title', '시험 기간 열람실');
+    await page.fill('#cm-body', '중도 몇 시까지 여나요');
+    await page.click('[data-cm="post-send"]');
+    await page.waitForTimeout(600);
+    const pc = lastRpc('post_create');
+    eq(pc && Object.keys(pc.body).sort(), ['p_anon', 'p_board', 'p_body', 'p_bounty', 'p_ref_id', 'p_ref_kind', 'p_ref_title', 'p_title'], '🔴 글쓰기가 보내는 칸 — 게시판·제목·본문·익명·붙은 공고·현상금뿐(닉네임·학교·학과 없음)');
+    eq(pc && [pc.body.p_board, pc.body.p_anon, pc.body.p_bounty], [1, true, 0], '… 익명이 기본으로 켜져 있다');
+
+    console.log('\n[5] 팀 모집');
+    await tab(page, '팀 모집');
+    ok(/디자이너 구해요/.test(await page.innerText('#tm-body')) && await page.evaluate(() => document.querySelectorAll('#tm-body img').length === 0), '모집 글이 보인다 · 태그는 글자로');
+    ok(/표본 공모전/.test(await page.innerText('#tm-body')), '붙은 공고 이름이 함께 보인다');
+    await page.click('[data-tm="apply"]');
+    await page.waitForTimeout(300);
+    ok(/팀 지원권 1장을 맡겨요\(지금 2장\)/.test(await sheetText(page)), '지원 시트가 맡길 티켓과 지금 장수를 말한다');
+    await page.fill('#tm-msg', '디자인 가능해요');
+    await page.click('[data-tm="apply-send"]');
+    await page.waitForTimeout(500);
+    eq(lastRpc('team_apply') && lastRpc('team_apply').body, { p_post: 31, p_message: '디자인 가능해요' }, '지원 — 보내는 칸은 글 번호·한마디');
+    eq(await page.evaluate(async () => { tmCardFoot({ id: 'act-1' }); await new Promise((r) => setTimeout(r, 400)); return tmCardFoot({ id: 'act-1' }); }), '팀원 모집 2', '공고 카드 아랫줄 — 그 공고의 모집 글 수');
+    /* 공고 시트에 붙는 줄 — 실제 장학 시트를 열어 본다 */
+    const schId = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); if (s) openDetail(s.id); return s ? s.id : null; });
+    await page.waitForTimeout(800);
+    ok(!!schId && await page.isVisible('#detail-sheet .sc-attach'), '장학 시트 맨 아래에 커뮤니티 줄이 붙는다', schId);
+    ok(/이야기/.test(await page.innerText('#detail-sheet .sc-attach')) && !/팀원 모집/.test(await page.innerText('#detail-sheet .sc-attach')), '… 장학 시트에는 「이야기」만(팀원 모집은 활동 공고에)');
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
+    const actUrl = await page.evaluate(async () => {
+      if (typeof loadActivities === 'function') await loadActivities();
+      const list = (typeof activitiesForMe === 'function' ? activitiesForMe() : []) || [];
+      const n = list[0] || (liveActivities || [])[0];
+      if (n) openActivityDetail(n.url);
+      return n ? n.url : null;
+    });
+    await page.waitForTimeout(900);
+    ok(!!actUrl && /팀원 모집/.test(await page.innerText('#detail-sheet .sc-attach').catch(() => '')) && await page.isVisible('#detail-sheet [data-tm="ref-compose"]'), '🔴 활동 시트에는 「팀원 모집」 줄과 「팀원 모집 글 쓰기」가 붙는다', actUrl);
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
+
+    console.log('\n[6] 과팅 · 학팅');
+    await page.click('.nav-item[data-nav="community"]');
+    await page.waitForTimeout(400);
+    await tab(page, '과팅');
+    ok(/성인 확인이 필요해요/.test(await page.innerText('#sc-pane')), '🔴 성인 확인 전에는 과팅 글이 안 보이고 문턱만 보인다');
+    eq(received.filter((r) => /gating_/.test(r.path)).length, 0, '… 그 전에는 과팅 표를 묻지도 않는다');
+    st.member = Object.assign({}, st.member, { adult: true });
+    await page.evaluate(async () => { await scLoadMe(); scRenderTab(); });
+    await page.waitForTimeout(600);
+    ok(await page.isVisible('#gt-gender'), '성인 확인 뒤 과팅 프로필이 없으면 프로필부터 만든다');
+    await page.click('#gt-gender .chip[data-v="남"]');
+    await page.fill('#gt-year', '22');
+    await page.fill('#gt-intro', '영화 좋아해요');
+    await page.fill('#gt-tags', '영화, 러닝');
+    await page.click('[data-gt="profile-save"]');
+    await page.waitForTimeout(700);
+    eq(lastRpc('gating_profile_save') && lastRpc('gating_profile_save').body, { p_gender: '남', p_class_year: 22, p_intro: '영화 좋아해요', p_tags: ['영화', '러닝'], p_photo_path: null }, '과팅 프로필 — 보내는 칸은 성별·학번·소개·관심사·사진 주소');
+    ok(/학팅 3:3/.test(await page.innerText('#gt-body')) && /주선 팀 2\/3 · 상대 팀 0\/3/.test(await page.innerText('#gt-body')), '글 목록에 n:n 과 자리 현황이 보인다');
+    await page.click('.sc-post[data-gt="open"]');
+    await page.waitForTimeout(600);
+    const gsheet = await sheetText(page);
+    ok(/프로필 더 보기 · 사진 있음 · 토큰 2/.test(gsheet) && !/영화/.test(gsheet), '🔴 값을 내기 전 자리에는 소개·사진이 없고 「프로필 더 보기」만 있다');
+    ok(/상대 팀으로 신청/.test(gsheet) && !/같은 팀으로 합류/.test(gsheet), '같은 팀 자리를 안 연 글에는 「상대 팀으로 신청」만 있다');
+    await shot(page, 'gating-sheet');
+    await page.click('[data-gt="peek"]');
+    await page.waitForTimeout(500);
+    eq(lastRpc('gating_peek') && lastRpc('gating_peek').body, { p_seat: 71 }, '프로필 더 보기 — 자리 번호만 보낸다');
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
+
+    console.log('\n[7] 대화방');
+    await tab(page, '대화');
+    ok(/디자이너 구해요/.test(await page.innerText('#sc-pane')), '대화 목록에 방이 보인다');
+    ok(await page.isVisible('.nav-item[data-nav="community"] .nav-dot'), '안 읽은 말이 있으면 아래 탭에 점이 뜬다');
+    await page.click('.sc-room-row');
+    await page.waitForTimeout(800);
+    ok((await page.innerText('#sc-msgs')).includes(HOSTILE) && await page.evaluate(() => !window.__xss && document.querySelectorAll('#sc-msgs img').length === 0), '🔴 남이 보낸 말의 태그가 요소가 되지 않는다');
+    ok(/나래 · 가람\(나\)/.test(await page.innerText('#sc-room-who')), '방에 누가 있는지 닉네임으로 보인다');
+    await shot(page, 'room');
+    await page.fill('#sc-msg-in', '010-1111-2222 로 연락 주세요');
+    await page.click('#sc-room-form button[type="submit"]');
+    await page.waitForTimeout(300);
+    eq(rpcs('room_send').length, 0, '연락처를 적으면 한 번 멈춰 세운다(바로 안 나간다)');
+    await page.fill('#sc-msg-in', '반갑습니다');
+    await page.click('#sc-room-form button[type="submit"]');
+    await page.waitForTimeout(500);
+    eq(lastRpc('room_send') && lastRpc('room_send').body, { p_room: 41, p_body: '반갑습니다' }, '말하기 — 방 번호와 말만 보낸다');
+    const pollsBefore = received.filter((r) => r.path === '/rest/v1/room_messages_v').length;
+    await page.waitForTimeout(4600);
+    const pollsOpen = received.filter((r) => r.path === '/rest/v1/room_messages_v').length;
+    ok(pollsOpen > pollsBefore, '방이 열려 있는 동안 새 말을 주기적으로 묻는다', [pollsBefore, pollsOpen]);
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(700);
+    const pollsClosed = received.filter((r) => r.path === '/rest/v1/room_messages_v').length;
+    await page.waitForTimeout(5000);
+    eq(received.filter((r) => r.path === '/rest/v1/room_messages_v').length, pollsClosed, '🔴 방을 닫으면 더 묻지 않는다');
+
+    console.log('\n[8] 지갑');
+    await tab(page, '지갑');
+    await page.waitForTimeout(500);
+    const wtext = await page.innerText('#sc-pane');
+    ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /팀 지원권/.test(wtext) && /매주 2장 무료/.test(wtext), '잔액·티켓·매주 무료 장수가 보인다(값은 서버가 준 것)');
+    ok(/학교 확인 완료/.test(wtext) && /\+30/.test(wtext), '토큰 받는 방법과 최근 내역이 보인다');
+    ok(!/토큰 구매|원\b/.test(wtext) || !/pack/.test(wtext), '묶음이 꺼져 있으면 사는 단추가 없다');
+    eq(await page.innerText('#sc-purse'), '토큰 30', '머리줄에 토큰 수가 보인다');
+    await page.click('[data-sc="buy-ticket"][data-kind="team_apply"]');
+    await page.waitForTimeout(400);
+    eq(lastRpc('ticket_buy') && lastRpc('ticket_buy').body, { p_kind: 'team_apply', p_qty: 1 }, '티켓 사기 — 종류와 장수만 보낸다(값은 서버가 정한다)');
+    await page.click('[data-sc="claim-open"]');
+    await page.waitForTimeout(300);
+    await page.fill('#sc-ctitle', '표본 공모전 대상');
+    await page.setInputFiles('#sc-cfile', { name: 'IMG_주민등록.png', mimeType: 'image/png', buffer: PNG });
+    await page.click('[data-sc="claim-send"]');
+    await page.waitForTimeout(1200);
+    const up = received.filter((r) => r.path.startsWith('/storage/v1/object/social-private/')).pop();
+    ok(up && new RegExp(`^/storage/v1/object/social-private/claims/${UID}/\\d+\\.jpg$`).test(up.path) && up.type === 'image/jpeg' && up.auth === 'Bearer ' + TOKEN,
+      '🔴 사진은 내 폴더(claims/<내 번호>/)로만 · 다시 그린 JPEG 로 · 원래 파일 이름은 안 나간다', up && [up.path, up.type]);
+    const cs = lastRpc('claim_submit');
+    ok(cs && cs.body.p_kind === 'win_proof' && cs.body.p_title === '표본 공모전 대상' && cs.body.p_path === up.path.replace('/storage/v1/object/social-private/', ''), '합격 인증 — 올린 사진 주소와 함께 신청된다', cs && cs.body);
+
+    console.log('\n[9] 「신청 준비」 앞의 문');
+    const prep = await page.evaluate(() => {
+      const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:'));
+      window.__prepId = s.id;
+      applyTo(s);
+      return s.id;
+    });
+    await page.waitForTimeout(900);
+    ok(/신청 준비 시작/.test(await sheetText(page)) && /토큰 1개를 써요/.test(await sheetText(page)), '🔴 토큰을 쓰게 켜 두면 신청 준비 앞에 값이 먼저 보인다', prep);
+    eq(rpcs('token_unlock').length, 0, '… 누르기 전에는 나가지 않는다');
+    await shot(page, 'apply-gate');
+    await page.click('#sc-apply-go');
+    await page.waitForTimeout(900);
+    eq(lastRpc('token_unlock') && lastRpc('token_unlock').body, { p_key: 'apply.prep', p_ref: String(prep).slice(0, 120) }, '값 내기 — 값 이름과 공고 번호만 보낸다');
+    ok(!/토큰 1개를 써요/.test(await sheetText(page)), '값을 낸 뒤에는 신청 준비가 이어진다(토큰 안내가 사라진다)');
+    await page.evaluate(() => { closeSheet(); });
+    await page.waitForTimeout(400);
+    const before = rpcs('token_unlock').length;
+    await page.evaluate(() => applyTo(allScholarships().find((x) => x.id === window.__prepId)));
+    await page.waitForTimeout(900);
+    eq(rpcs('token_unlock').length, before, '🔴 같은 공고는 두 번 내지 않는다(이미 낸 것을 서버에서 읽는다)');
+
+    console.log('\n[10] 🔴 보낸 것 전부를 모아 센다');
+    const sent = social();
+    const blob = JSON.stringify(sent.map((r) => [r.path, r.query, r.body]));
+    ok(sent.length > 30, `커뮤니티로 나간 요청 ${sent.length}건을 모았다(헛도는 검사가 아니다)`, sent.length);
+    eq([RRN, ACCOUNT, STUDENT_ID, PHONE, '검사용이름', 'basicLiving', 'disabled', '3.61', 'IMG_주민등록'].filter((x) => blob.includes(x)), [],
+      '🔴 주민등록번호·계좌·학번·전화·이름·특별자격·성적·원래 파일 이름이 어느 요청에도 없다');
+    ok(!/"(bracket|gpa|flags|rrn|account|birthYear|track)"/.test(blob), '🔴 장학금 프로필의 칸 이름(소득구간·성적·특별자격 …)이 어느 요청에도 없다');
+    eq([...new Set(sent.filter((r) => /^\/rest\/v1\/(?!rpc\/)/.test(r.path) && r.method !== 'GET').map((r) => r.method + ' ' + r.path))], [], '🔴 표에 직접 쓴 요청이 없다(쓰기는 전부 서버 함수)');
+    eq([...new Set(sent.filter((r) => !/^\/storage\//.test(r.path)).map((r) => r.auth))], ['Bearer ' + TOKEN], '모든 요청이 내 로그인 토큰으로 나갔다');
+    await ctx.close();
+
+    console.log('\n화면 오류');
+    eq(errors, [], '화면 오류·보안 설정(CSP) 위반이 없다');
+  } catch (e) {
+    ok(false, '검사가 중간에 멈췄다: ' + (e && e.message || e));
+  } finally {
+    await browser.close();
+    fake.close(); onSrv.close(); offSrv.close();
+  }
+  console.log(fail ? `\n❌ 실패 ${fail}건\n` : '\n✅ 커뮤니티 화면 검증 전부 통과\n');
+  process.exit(fail ? 1 : 0);
+})();

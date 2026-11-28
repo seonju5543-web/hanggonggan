@@ -1,0 +1,137 @@
+/* ============================================================
+   한대장 — 결제 · 본인확인 창 (2026-11-28 · social-pay.html 한 장만 쓴다)
+   ------------------------------------------------------------
+   주소의 ?mode= 로 갈린다
+     · mode=pay&order=<주문 번호>  — 토큰 구매. 주문은 앱에서 서버 함수(order_create)가 이미 만들었다.
+     · mode=idv                    — 휴대폰 본인확인(성인 확인).
+
+   🔴 여기서 정하는 값은 하나도 없다
+     · 금액 — 서버 표(token_orders)에서 읽은 내 주문의 금액을 그대로 결제창에 넘긴다. 주소에 금액을 싣지 않는다.
+     · 토큰 — 결제창이 닫히면 서버(/pay/confirm)에 "이 결제 번호를 확인해 달라"고만 한다. 서버가 결제사에 직접 물어
+              결제됨·금액·주문이 맞을 때만 적립한다(supabase/migrations/0010 order_paid). 이 파일이 "됐다"고 말해도 소용없다.
+     · 성인 — 서버(/idv/confirm)가 결제사에 물어 생년월일로 판단한다. 이 파일은 이름·생년월일·전화번호를 받지 않는다.
+   🔴 결제창에 넘기는 customData.orderId 가 "이 결제는 이 주문의 것"의 근거다(server/social/README.md 「앱이 지킬 것」).
+   🔴 휴대폰에서는 결제창이 화면을 통째로 넘겼다가 이 주소로 되돌아온다(redirectUrl) — 그때는 주소에 붙어 온 번호로 이어서 확인한다.
+
+   ⚠️ 포트원 문서로 확인한 것: 스크립트 주소 · requestPayment 의 필수 칸 · 응답과 되돌아온 주소의 칸(paymentId·code·message).
+      실제 결제사와 맞춰 본 적은 없다(계약 전). 본인확인 쪽 응답 칸은 결제와 같은 꼴(identityVerificationId·code·message)로 보고 썼다.
+   ============================================================ */
+(function () {
+  'use strict';
+  const $id = (id) => document.getElementById(id);
+  const say = (title, text) => { $id('sp-title').textContent = title; $id('sp-text').textContent = text || ''; };
+  const q = new URLSearchParams(location.search);
+  const mode = q.get('mode');
+  const cfg = (typeof SOCIAL_CONFIG !== 'undefined' && SOCIAL_CONFIG) || {};
+  const po = cfg.portone || {};
+  const here = location.origin + location.pathname;
+  const newId = (prefix) => {
+    const a = new Uint8Array(16);
+    crypto.getRandomValues(a);
+    return prefix + Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');   // 영문·숫자만(그것만 받는 결제사가 있다)
+  };
+  const FAIL = {
+    login: '로그인이 풀렸어요. 앱에서 다시 로그인해 주세요.',
+    not_verified: '학교 확인을 먼저 마쳐 주세요.',
+    idv_taken: '이미 다른 계정에서 확인한 사람이에요.',
+    idv_failed: '본인확인을 마치지 못했어요. 다시 시도해 주세요.',
+    not_paid: '결제가 끝나지 않았어요.',
+    order_mismatch: '주문과 결제가 맞지 않아요. 결제는 취소돼요.',
+    not_found: '주문을 찾지 못했어요.',
+    network: '인터넷 연결을 확인해 주세요.',
+  };
+  const failText = (code) => FAIL[code] || '문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
+
+  async function worker(path, body) {
+    const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
+    if (!token) return { ok: false, json: { error: 'login' } };
+    try {
+      const res = await fetch(String(cfg.endpoint).replace(/\/+$/, '') + path, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body),
+      });
+      return { ok: res.ok, json: await res.json().catch(() => null) };
+    } catch (e) { return { ok: false, json: { error: 'network' } }; }
+  }
+
+  /* ---------------- 결제 ---------------- */
+  async function payConfirm(paymentId, orderId) {
+    say('결제를 확인하고 있어요', '창을 닫지 말고 잠시만 기다려 주세요.');
+    const res = await worker('/pay/confirm', { paymentId, orderId });
+    const st = res.json && res.json.status;
+    if (res.ok && (st === 'paid' || st === 'already')) { say('토큰이 들어왔어요', '앱으로 돌아가면 지갑에서 볼 수 있어요.'); return; }
+    if (res.ok && st) { say('결제를 끝내지 못했어요', res.json.cancelled === false ? '결제가 취소되지 않았을 수 있어요. 문의해 주시면 바로 확인할게요.' : '결제는 취소됐어요. 다시 시도해 주세요.'); return; }
+    say('결제를 확인하지 못했어요', failText(res.json && res.json.error));
+  }
+  async function payStart(orderId) {
+    const rows = await sbAuthed(`/rest/v1/token_orders?id=eq.${encodeURIComponent(orderId)}&select=id,tokens,amount_krw,status`);
+    const o = rows.ok && Array.isArray(rows.json) ? rows.json[0] : null;
+    if (!o) { say('주문을 찾지 못했어요', '앱의 지갑에서 다시 시작해 주세요.'); return; }
+    if (o.status !== 'ready') { say('이미 끝난 주문이에요', '앱의 지갑에서 확인해 주세요.'); return; }
+    say(`토큰 ${o.tokens}개`, `${Number(o.amount_krw).toLocaleString('ko-KR')}원을 결제해요. 쓰지 않고 남아 있는 토큰은 환불을 요청할 수 있어요.`);
+    const go = $id('sp-go');
+    go.textContent = '결제하기';
+    go.hidden = false;
+    go.addEventListener('click', async () => {
+      go.hidden = true;
+      const paymentId = newId('pay');
+      let r;
+      try {
+        r = await PortOne.requestPayment({
+          storeId: po.storeId, channelKey: po.payChannelKey, paymentId,
+          orderName: `한대장 토큰 ${o.tokens}개`, totalAmount: o.amount_krw, currency: 'CURRENCY_KRW', payMethod: 'CARD',
+          customData: { orderId: o.id },
+          redirectUrl: `${here}?mode=pay&order=${encodeURIComponent(o.id)}`,
+        });
+      } catch (e) { r = { code: 'sdk', message: '' }; }
+      if (!r || r.code) { say('결제를 마치지 못했어요', '결제창을 닫았거나 결제사에서 받아들이지 않았어요.'); go.hidden = false; return; }
+      payConfirm(r.paymentId || paymentId, o.id);
+    });
+  }
+
+  /* ---------------- 본인확인 ---------------- */
+  async function idvConfirm(identityVerificationId) {
+    say('확인하고 있어요', '창을 닫지 말고 잠시만 기다려 주세요.');
+    const res = await worker('/idv/confirm', { identityVerificationId });
+    if (res.ok && res.json && res.json.adult === true) { say('성인 확인이 끝났어요', '앱으로 돌아가면 과팅과 토큰 구매를 쓸 수 있어요.'); return; }
+    if (res.ok && res.json && res.json.adult === false) { say('아직 쓸 수 없어요', '과팅과 토큰 구매는 성인만 쓸 수 있어요.'); return; }
+    say('확인하지 못했어요', failText(res.json && res.json.error));
+  }
+  function idvStart() {
+    say('성인 확인', '휴대폰 본인확인으로 성인인지 확인해요. 이름·생년월일·전화번호는 저장하지 않아요.');
+    const go = $id('sp-go');
+    go.textContent = '본인확인 시작';
+    go.hidden = false;
+    go.addEventListener('click', async () => {
+      go.hidden = true;
+      const identityVerificationId = newId('idv');
+      let r;
+      try {
+        r = await PortOne.requestIdentityVerification({
+          storeId: po.storeId, channelKey: po.idvChannelKey, identityVerificationId, redirectUrl: `${here}?mode=idv`,
+        });
+      } catch (e) { r = { code: 'sdk', message: '' }; }
+      if (!r || r.code) { say('본인확인을 마치지 못했어요', '창을 닫았거나 확인이 받아들여지지 않았어요.'); go.hidden = false; return; }
+      idvConfirm(r.identityVerificationId || identityVerificationId);
+    });
+  }
+
+  /* ---------------- 시작 ---------------- */
+  const configured = typeof socialConfigured === 'function' && socialConfigured() && po.storeId
+    && (mode === 'pay' ? po.payChannelKey : mode === 'idv' ? po.idvChannelKey : false);
+  if (!configured) { say('준비 중이에요', '아직 쓸 수 없는 기능이에요.'); return; }
+  if (typeof signedIn !== 'function' || !signedIn()) { say('로그인이 필요해요', '앱에서 로그인한 뒤 다시 시작해 주세요.'); return; }
+  if (typeof PortOne === 'undefined') { say('결제 창을 불러오지 못했어요', '인터넷 연결을 확인하고 다시 시도해 주세요.'); return; }
+  /* 휴대폰에서 결제창·본인확인 창을 거쳐 되돌아온 경우 — 주소에 번호가 붙어 온다. 주소에서 지워 새로고침으로 두 번 묻지 않게 한다 */
+  const back = { paymentId: q.get('paymentId'), idv: q.get('identityVerificationId'), code: q.get('code') };
+  if (back.paymentId || back.idv || back.code) history.replaceState(null, '', mode === 'pay' ? `${here}?mode=pay&order=${encodeURIComponent(q.get('order') || '')}` : `${here}?mode=idv`);
+  if (mode === 'pay') {
+    const order = q.get('order') || '';
+    if (back.code) say('결제를 마치지 못했어요', '결제창을 닫았거나 결제사에서 받아들이지 않았어요.');
+    else if (back.paymentId) payConfirm(back.paymentId, order);
+    else payStart(order);
+  } else {
+    if (back.code) say('본인확인을 마치지 못했어요', '창을 닫았거나 확인이 받아들여지지 않았어요.');
+    else if (back.idv) idvConfirm(back.idv);
+    else idvStart();
+  }
+}());

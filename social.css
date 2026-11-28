@@ -21,8 +21,11 @@
 .sc-blocks-link { display: block; margin: var(--sp-3) auto 0; color: var(--text-weak); }
 .sc-lead { font-size: var(--t-sm); color: var(--text-sub); line-height: 1.7; margin-bottom: var(--sp-2); }
 .sc-h { font-size: var(--t-md); font-weight: 800; color: var(--text); margin: var(--sp-3) 0 var(--sp-1); }
-.sc-wide { width: 100%; margin-bottom: var(--sp-2); }
+.sc-wide { width: 100%; margin-bottom: var(--sp-2); padding-top: var(--space-12); padding-bottom: var(--space-12); }
 .sc-tabs, .sc-sub { margin-bottom: var(--sp-2); }
+/* 위쪽 탭 다섯 — 한 줄에 똑같은 너비로(390px 에서 끝 칩이 잘렸다 · 2026-11-28 사진으로 확인) */
+.sc-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); }
+.sc-tabs .chip { padding-left: 0; padding-right: 0; text-align: center; white-space: nowrap; }
 .sc-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-2); margin-bottom: var(--sp-2); scrollbar-width: none; }
 .sc-scroll::-webkit-scrollbar { display: none; }
 .sc-scroll .chip { white-space: nowrap; flex: none; }
@@ -43,12 +46,14 @@
 .sc-packs { display: grid; gap: var(--space-8); margin-top: var(--sp-2); }
 .sc-rows { display: grid; margin-bottom: var(--sp-2); }
 .sc-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--line); }
-.sc-row-main { display: grid; gap: var(--space-2); min-width: 0; }
+.sc-row-main { display: grid; gap: var(--space-2); min-width: 0; flex: 1; }
 .sc-row-main b { font-size: var(--t-md); font-weight: 700; color: var(--text); }
 .sc-row-main small { font-size: var(--t-xs); color: var(--text-weak); }
 .sc-row-num { font-size: var(--t-md); font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; flex: none; }
 .sc-row-num.minus { color: var(--text-sub); }
-.sc-row .btn { flex: none; padding: var(--space-8) var(--space-12); font-size: var(--t-sm); }
+/* 앱의 .btn 은 너비를 다 쓴다 — 줄 안에서는 글자만큼만(안 그러면 왼쪽 이름을 덮는다 · 사진으로 확인) */
+.sc-row .btn, .sc-note .btn, .sc-item-acts .btn, .sc-acts .btn, .sc-attach-acts .btn, .sc-room-input .btn { flex: none; width: auto; white-space: nowrap; }
+.sc-row .btn { padding: var(--space-8) var(--space-12); font-size: var(--t-sm); }
 
 /* 꼬리표 */
 .sc-tag { display: inline-block; font-size: var(--t-2xs); font-weight: 700; color: var(--text-sub); background: var(--primary-weak);

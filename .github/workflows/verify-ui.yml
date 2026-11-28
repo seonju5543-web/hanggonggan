@@ -240,7 +240,8 @@ jobs:
                    verify-elig-ask.js \
                    verify-card-read.js \
                    verify-apply-prep.js verify-formfill.js verify-activities.js verify-news.js \
-                   verify-region-city.js verify-academic-info.js verify-input-guard.js; do
+                   verify-region-city.js verify-academic-info.js verify-input-guard.js \
+                   verify-social.js verify-admin-social.js; do
             i=$((i + 1))
             if [ -n "${PARTS:-}" ] && [ $(( (i - 1) % PARTS )) -ne "${PART:-0}" ]; then continue; fi   # 제 묶음 몫만(번갈아) — 묶음 정보가 없으면(손으로 돌릴 때) 전부
             left=$((end - SECONDS))
