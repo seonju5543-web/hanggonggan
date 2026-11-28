@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28",
+ "updatedAt": "2026-11-29",
  "items": [
   {
    "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참가자 모집 공고",
@@ -3639,13 +3639,14 @@
     }
    ],
    "detailsV": 7,
-   "documentsV": 1,
+   "documentsV": 2,
    "field": "교육·캠프",
    "excerptsAt": "2026-11-19",
    "school": "성신여자대학교",
    "campus": "",
    "foundAt": "2026-11-19",
-   "id": "act-1ylbzvu"
+   "id": "act-1ylbzvu",
+   "attachV": 1
   },
   {
    "title": "[현장실습운영팀] 2026-동계 현장실습학기제(Co-op) 참여학생 모집 안내",
@@ -3670,13 +3671,14 @@
     "→ 26- 동계(2개월) + 27-1학기(4개월) 참여 시 , 2027학년도 1학기(3월)부터 해당 사업의 혜택 지원 가능"
    ],
    "detailsV": 7,
-   "documentsV": 1,
+   "documentsV": 2,
    "field": "인턴·일경험",
    "excerptsAt": "2026-11-19",
    "school": "성신여자대학교",
    "campus": "",
    "foundAt": "2026-11-19",
-   "id": "act-0j54zox"
+   "id": "act-0j54zox",
+   "attachV": 1
   },
   {
    "title": "[국제교류지원팀]2026학년도 2학기 성신글로벌프렌즈(전공멘토링) 멘토 모집 안내",
@@ -3709,13 +3711,14 @@
    "attachments": [],
    "deadlineHint": null,
    "detailsV": 7,
-   "documentsV": 1,
+   "documentsV": 2,
    "field": "교육·캠프",
    "excerptsAt": "2026-11-19",
    "school": "성신여자대학교",
    "campus": "",
    "foundAt": "2026-11-19",
-   "id": "act-0kude8d"
+   "id": "act-0kude8d",
+   "attachV": 1
   },
   {
    "title": "[현장실습운영팀] 2026학년도 현장실습 'ON-TACT' 프로그램 모집 안내(11/18)",
@@ -3744,7 +3747,8 @@
     "모집 대상 : – 학년·전공 무관 (1~2학년 우대)"
    ],
    "eligibilityFrom": "공고문 첨부(OCR)",
-   "docsV": 7
+   "docsV": 7,
+   "attachV": 1
   },
   {
    "title": "[교외봉사] 분황사 김장 대잔치 봉사자 모집",
@@ -3763,13 +3767,14 @@
     }
    ],
    "detailsV": 7,
-   "documentsV": 1,
+   "documentsV": 2,
    "field": "봉사",
    "excerptsAt": "2026-11-19",
    "school": "동국대학교 WISE캠퍼스",
    "campus": "",
    "foundAt": "2026-11-19",
-   "id": "act-037u0jd"
+   "id": "act-037u0jd",
+   "attachV": 1
   },
   {
    "title": "[국제학생] 외국인 유학생 대상 청량리시장 무료 체험 투어 프로그램 모집 안내",
