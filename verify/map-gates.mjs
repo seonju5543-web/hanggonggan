@@ -110,15 +110,21 @@ export async function runMapGates(eq) {
   /* ⑧ 앱·지도 페이지 연결 */
   const html = read('index.html'), sw = read('sw.js'), cm = read('campus-map.js'), mh = read('map.html'), app = require('./app-source.cjs').appSource();
   const at = (s) => html.indexOf(`src="${s}"`);
-  eq('앱: 홈 「우리 학교 주변」 자리 · 규칙→설정→화면 차례로 app.js 뒤에 싣는다',
-    [html.includes('id="home-map"'), at('app.js') < at('map-places.js') && at('map-places.js') < at('map-config.js') && at('map-config.js') < at('campus-map.js')], [true, true]);
+  /* 11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고 … 처음부터 보이게 하지 말고" — 홈엔 그림 칸 하나 · 갈래·목록을 홈에 펼치지 않는다 */
+  const live = read('app-live.js'), ev = read('app-events.js');
+  eq('앱: 홈엔 그림 칸 「학교 주변」 하나(옛 홈 구역 #home-map 없음) · 누르면 지도 화면 · 규칙→설정→화면 차례로 app.js 뒤에 싣는다',
+    [html.includes('id="home-map"'), /\{ go: 'map', name: '학교 주변'[^}]*map: true/.test(live), /if \(go === 'map'\) \{ if \(typeof openMapView === 'function'\) openMapView\(\); return; \}/.test(ev),
+      /\.filter\(\(t\) => !t\.map \|\| \(typeof mapHomeReady === 'function' && mapHomeReady\(\)\)\)/.test(app),
+      at('app.js') < at('map-places.js') && at('map-places.js') < at('map-config.js') && at('map-config.js') < at('campus-map.js')], [false, true, true, true, true]);
+  eq('  지도 화면: 처음엔 목록 판이 접혀 1위 카드 하나만(지도가 있을 때) · 머리를 누르면 펼친다',
+    [/open: !mapConfigured\(\)/.test(cm), /\(open \? shown : shown\.slice\(0, 1\)\)/.test(cm), /\[data-map-panel\]'\)\) \{ mapView\.open = !mapView\.open;/.test(cm)], [true, true, true]);
   const csp = (h) => (/Content-Security-Policy" content="([^"]+)"/.exec(h) || [])[1] || '';
   eq('  🔴 앱 본체는 네이버 스크립트를 허용하지 않는다(script-src \'self\') · 지도 페이지에만 허용', [/script-src 'self';/.test(csp(html)), /naver/.test(csp(html)), /script-src 'self' https:\/\/oapi\.map\.naver\.com/.test(csp(mh))], [true, false, true]);
   eq('  지도 페이지는 Referer 를 끄지 않는다(네이버가 서비스 URL 을 Referer 로 확인)', /name="referrer" content="no-referrer"/.test(mh), false);
   eq('  🔴 화면이 로봇 특징을 「학생 리뷰」·「후기」라 부르지 않는다 · 「리뷰 n건에서 모은 특징」', [/학생 ?리뷰|재학생 리뷰|후기/.test(cm), /에서 모은 특징/.test(cm)], [false, true]);
   eq('  홈을 그릴 때 부른다 · 지도는 같은 출처의 말만 듣는다', [/renderHomeMap\(\)/.test(app), /e\.origin !== MAP_FRAME_ORIGIN/.test(cm), /e\.origin !== ORIGIN/.test(read('map-frame.js'))], [true, true, true]);
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
-  eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /!mapEnabled\(\) \|\|/.test(cm)], [true, true, true]);
+  eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /return mapEnabled\(\) && /.test(cm)], [true, true, true]);
   eq('  지도 Client ID 자리가 있다(비면 지도 칸 없이 목록만 · Secret 은 두지 않는다)', [/naverClientId/.test(read('map-config.js')), /secret/i.test(read('map-config.js').replace(/Client Secret 은 여기 넣지 않는다/, ''))], [true, false]);
 
   /* ⑨ 워크플로 — push-to-run 은 branches · 배포 감시 목록 · 라이브 점검 */

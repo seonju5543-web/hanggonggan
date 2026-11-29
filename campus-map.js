@@ -1,29 +1,32 @@
 /* ============================================================
-   학생지도 — 홈 「우리 학교 주변」 · 갈래별 가게 카드 · 가게 시트 (2026-11-29 개발자 지시)
+   학생지도 — 홈 그림 칸 「학교 주변」 → 지도 화면 · 가게 시트 (2026-11-29 개발자 지시)
    ------------------------------------------------------------
    계획서 docs/designs/student-map-plan.md · 결정 1~7 은 전부 추천안 A(11-29 "전부 추천안으로 진행해").
-
-   흐름 — 홈 줄(갈래 셋) → 시트: 지도(map.html · iframe) + 갈래 칩 + 구역 칩 + 가게 카드(공고 카드와 한 벌 cardShellHtml)
-          → 카드를 누르면 가게 시트(재학생 의견 → 리뷰에서 모은 특징 → 기본 정보) · 지도 핀을 눌러도 같은 시트.
+   화면 모양(11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고 … 처음부터 보이게 하지 말고"):
+     홈에는 그림 칸 하나(HERO_TILES 의 go:'map')만 — 갈래·목록을 홈에 펼쳐 두지 않는다.
+     누르면 지도 화면이 가득 뜬다 — 위: 뒤로 + 갈래 칩(카페·술집·과팅 장소) · 가운데: 지도(상위 10곳 번호 핀) ·
+     아래: 접힌 목록 판(머리 + 1위 카드 하나) → 머리를 누르면 펼쳐져 구역 칩 + 가게 카드 전부.
+     카드·핀을 누르면 가게 시트(재학생 의견 → 리뷰에서 모은 특징 → 기본 정보) — 내리면 지도 화면으로 돌아온다.
    데이터 — data/map/<학교키>.json (로봇 collector/map-collect.mjs · 이름은 match-engine mapFileFor) · 규칙은 map-places.js 한 곳.
 
    🔴 네이버 지도 스크립트는 이 화면(앱 본체)에 싣지 않는다 — 앱은 script-src 'self' 로 수집한 글에 섞인 코드를 막는다(결정 2).
       지도는 map.html(그 페이지에만 네이버 주소 허용)을 iframe 으로 띄우고 postMessage 로만 주고받는다(같은 출처만).
-      열쇠(map-config.js naverClientId)가 비어 있으면 지도 칸 없이 목록만 — 데이터가 없으면 홈 줄째 숨긴다.
+      열쇠(map-config.js naverClientId)가 비면 지도 칸이 비고 목록 판이 펼쳐진 채로 뜬다.
+   🔴 학생 화면 스위치(map-config.js enabled) — 개발자 승인 전까지 false: 그림 칸도 없고 파일도 받지 않는다.
    🔴 술집·과팅 장소는 성인 프로필만(결정 3 · MapPlaces.isAdult — 출생 연도를 모르면 안 보인다).
    🔴 로봇이 모은 특징을 학생이 쓴 글처럼 부르지 않는다(결정 1) — 「리뷰 n건에서 모은 특징」. 재학생 의견 칸은 비어 있으면 비어 있다고만.
-   의존 — app.js($·esc·toast·state·cardShellHtml·safeUrl·openSheetShell·sheetBack) · map-places.js · map-config.js · match-engine.js(mapFileFor).
+   의존 — app.js($·esc·toast·state·cardShellHtml·safeUrl·openSheetShell·sheetBack·rerenderVisible) · map-places.js · map-config.js · match-engine.js(mapFileFor).
    ============================================================ */
 let mapDoc = null;            // 받은 학교 파일 (못 받았으면 null)
 let mapFileLoaded = null;     // 받은(또는 받으려 한) 파일 이름
-let mapView = { cat: 'cafe', zone: '' };
+let mapView = { cat: 'cafe', zone: '', open: false };
 const MAP_FRAME_ORIGIN = location.origin;
 
 /* 학생 화면 스위치 — 개발자 승인 전까지 꺼 둔다(map-config.js enabled) */
 function mapEnabled() { return typeof MAP_CONFIG !== 'undefined' && !!(MAP_CONFIG && MAP_CONFIG.enabled); }
 function mapConfigured() { return typeof MAP_CONFIG !== 'undefined' && !!(MAP_CONFIG && MAP_CONFIG.naverClientId); }
 
-/* 학교가 정해지거나 바뀌면 그 학교 파일을 받는다 — 404 면 조용히 홈 줄을 숨긴다(지도가 없는 학교) */
+/* 학교가 정해지거나 바뀌면 그 학교 파일을 받는다 — 404 면 조용히 그림 칸을 안 그린다(지도가 없는 학교) */
 function loadMapIfSchoolChanged() {
   if (!mapEnabled()) return;
   const p = state.profile;
@@ -31,11 +34,11 @@ function loadMapIfSchoolChanged() {
   if (file === mapFileLoaded) return;
   mapFileLoaded = file;
   mapDoc = null;
-  if (!file) { renderHomeMap(); return; }
+  if (!file) return;
   fetch(file, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((d) => {
     if (mapFileLoaded !== file) return;   // 늦게 온 옛 학교 것은 버린다
     mapDoc = d && d.cats ? d : null;
-    renderHomeMap();
+    if (mapDoc && typeof rerenderVisible === 'function') rerenderVisible();   // 홈 그림 칸에 「학교 주변」이 생긴다
   });
 }
 
@@ -46,28 +49,12 @@ function mapZoneName(id) {
 }
 function mapCats() { return MapPlaces.catsFor(state.profile); }
 
-/* 홈 줄 — 갈래 셋(가게가 있는 갈래만). 데이터가 없으면 '' (구역째 숨긴다 — 첫 화면에 빈 안내를 두지 않는다) */
-function homeMapHtml() {
-  if (!mapEnabled() || !state.profile || !mapDoc) return '';
-  const cats = mapCats().filter((c) => mapPlaces(c.key).length);
-  if (!cats.length) return '';
-  const tiles = cats.map((c) => {
-    const first = mapPlaces(c.key)[0];
-    return `<button type="button" class="map-tile${c.locked ? ' is-locked' : ''}" data-map-cat="${esc(c.key)}">
-      <span class="map-tile-label">${esc(c.label)}</span>
-      <span class="map-tile-sub">${c.locked ? '만 19세 이상' : esc(first ? first.name : '')}</span>
-    </button>`;
-  }).join('');
-  return `<div class="section-head"><h3>우리 학교 주변</h3></div><div class="map-tiles">${tiles}</div>`;
+/* 홈 그림 칸 「학교 주변」을 그릴까 — 스위치가 켜져 있고 그 학교 가게가 한 곳이라도 있을 때만(renderHome 의 HERO_TILES 걸러내기) */
+function mapHomeReady() {
+  return mapEnabled() && !!state.profile && !!mapDoc && MapPlaces.CATS.some((c) => mapPlaces(c.key).length);
 }
-function renderHomeMap() {
-  const box = typeof $ === 'function' ? $('#home-map') : null;
-  if (!box) return;
-  if (state.profile) loadMapIfSchoolChanged();
-  const html = homeMapHtml();
-  box.innerHTML = html;
-  box.hidden = !html;
-}
+/* renderHome 이 부른다 — 파일만 챙긴다(홈에 그리는 것은 그림 칸 하나뿐) */
+function renderHomeMap() { if (state.profile) loadMapIfSchoolChanged(); }
 
 /* 가게 카드 — 공고 카드와 한 벌(cardShellHtml). 윗줄: 갈래 칩 · 구역 · 순위(상위 10곳) / 이름 / 아랫줄: 특징 꼬리표 · 정문 거리 */
 function mapCardHtml(pl, cat) {
@@ -85,44 +72,79 @@ function mapCardHtml(pl, cat) {
   });
 }
 
-function mapListHtml() {
-  const { cat, zone } = mapView;
+/* 지도 화면 — 그릇은 처음 열 때 한 번 만든다(index.html 을 늘리지 않는다) */
+function mapViewEl() {
+  let el = document.getElementById('map-view');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'map-view';
+  el.className = 'map-view';
+  el.hidden = true;
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', '우리 학교 주변');
+  document.body.appendChild(el);
+  return el;
+}
+function mapCatChipsHtml() {
+  return mapCats().filter((c) => mapPlaces(c.key).length).map((c) =>
+    `<button type="button" class="map-chip${c.key === mapView.cat ? ' active' : ''}${c.locked ? ' is-locked' : ''}" data-map-cat="${esc(c.key)}" aria-pressed="${c.key === mapView.cat}">${esc(c.label)}</button>`).join('');
+}
+function mapPanelHtml() {
+  const { cat, zone, open } = mapView;
   const all = mapPlaces(cat);
   const shown = zone ? all.filter((p) => p.zone === zone) : all;
   const zones = [...new Set(all.map((p) => p.zone))].filter((z) => mapZoneName(z));
-  const catChips = mapCats().filter((c) => mapPlaces(c.key).length).map((c) =>
-    `<button type="button" class="chip chip-sm${c.key === cat ? ' active' : ''}${c.locked ? ' is-locked' : ''}" data-map-cat="${esc(c.key)}" aria-pressed="${c.key === cat}">${esc(c.label)}</button>`).join('');
+  const label = (MapPlaces.CAT_BY_KEY[cat] || {}).label || '';
+  const tops = all.filter((p) => p.top).length;
   const zoneChips = zones.length > 1 ? `<div class="chip-group map-zones">
       <button type="button" class="chip chip-sm${zone ? '' : ' active'}" data-map-zone="">전체</button>
       ${zones.map((z) => `<button type="button" class="chip chip-sm${z === zone ? ' active' : ''}" data-map-zone="${esc(z)}">${esc(mapZoneName(z))}</button>`).join('')}
     </div>` : '';
-  const frame = mapConfigured() ? `<iframe class="map-frame" id="map-frame" src="map.html" title="학교 주변 지도" loading="lazy"></iframe>` : '';
+  const cards = (open ? shown : shown.slice(0, 1)).map((p) => mapCardHtml(p, cat)).join('');
   return `
-    <div class="sheet-handle"></div>
-    <div class="sheet-body">
-      <h3 class="sheet-title">우리 학교 주변</h3>
-      <div class="chip-group map-cats">${catChips}</div>
-      ${frame}
-      ${zoneChips}
-      <p class="map-note">리뷰 글로 매긴 순서예요 · 재학생 의견이 쌓이면 의견이 먼저예요</p>
-      <div class="card-list">${shown.map((p) => mapCardHtml(p, cat)).join('') || '<p class="empty">이 구역엔 아직 모은 곳이 없어요</p>'}</div>
+    <button type="button" class="map-panel-head" data-map-panel aria-expanded="${open}">
+      <span class="map-grip"><span class="sheet-handle"></span></span>
+      <span class="map-panel-title">${esc(label)} 상위 ${esc(String(tops))}곳</span>
+      <span class="map-panel-more">${open ? '지도 크게' : '목록 보기'}</span>
+    </button>
+    <div class="map-panel-body">
+      ${open ? zoneChips : ''}
+      ${open ? '<p class="map-note">리뷰 글로 매긴 순서예요 · 재학생 의견이 쌓이면 의견이 먼저예요</p>' : ''}
+      <div class="card-list">${cards || '<p class="empty">이 구역엔 아직 모은 곳이 없어요</p>'}</div>
     </div>`;
 }
-
-function openMapSheet(cat, keepScroll) {
-  const c = mapCats().find((x) => x.key === cat);
-  if (!c) return;
-  if (c.locked) {
-    toast(state.profile && state.profile.birthYear ? '성인 프로필에서만 보여요' : 'MY › 프로필에 출생 연도를 넣으면 보여요');
-    return;
+function renderMapView() {
+  const el = mapViewEl();
+  const hadFrame = document.getElementById('map-frame');
+  if (!el.firstChild) {
+    el.innerHTML = `
+      <div class="map-view-top">
+        <button type="button" class="map-back" data-map-close aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="map-cats"></div>
+      </div>
+      <div class="map-stage">${mapConfigured() ? '<iframe class="map-frame" id="map-frame" src="map.html" title="학교 주변 지도"></iframe>' : ''}</div>
+      <div class="map-panel"></div>`;
   }
-  if (mapView.cat !== cat) mapView = { cat, zone: '' };
-  sheetBack = null;
-  const sheet = $('#detail-sheet');
-  sheet.innerHTML = mapListHtml();
-  openSheetShell(keepScroll);
-  if (typeof keepScroll === 'number') sheet.scrollTop = keepScroll;
+  el.querySelector('.map-cats').innerHTML = mapCatChipsHtml();
+  const panel = el.querySelector('.map-panel');
+  panel.classList.toggle('is-open', mapView.open);
+  panel.innerHTML = mapPanelHtml();
+  if (hadFrame) mapSendToFrame();
+}
+
+function openMapView(cat) {
+  if (!mapHomeReady()) return;
+  const key = cat || mapView.cat || 'cafe';
+  const c = mapCats().find((x) => x.key === key);
+  if (c && c.locked) { mapLockedToast(); return; }
+  mapView = { cat: key, zone: '', open: !mapConfigured() };   // 지도가 없으면 목록을 펼친 채로
+  renderMapView();
+  mapViewEl().hidden = false;
   mapSendToFrame();
+}
+function closeMapView() { mapViewEl().hidden = true; }
+function mapLockedToast() {
+  toast(state.profile && state.profile.birthYear ? '만 19세 이상 프로필에서 보여요' : 'MY › 프로필에 출생 연도를 넣으면 보여요');
 }
 
 /* 지도(iframe)에 지금 보이는 가게를 보낸다 — 상위 10곳은 번호 핀, 나머지는 작은 점(map-frame.js) */
@@ -177,43 +199,35 @@ function mapPlaceSheetHtml(pl) {
 function openMapPlace(id) {
   const pl = mapPlaces(mapView.cat).find((p) => p.id === id);
   if (!pl) return;
-  const sheet = $('#detail-sheet');
-  const y = sheet.scrollTop;
-  const cat = mapView.cat;
-  sheet.innerHTML = mapPlaceSheetHtml(pl);
-  sheet.scrollTop = 0;
-  sheetBack = () => openMapSheet(cat, y);   // 내리면 목록으로(보던 자리)
+  $('#detail-sheet').innerHTML = mapPlaceSheetHtml(pl);
+  sheetBack = null;            // 내리면 닫힌다 — 지도 화면이 그대로 밑에 있다
   openSheetShell(0);
+  mapSendToFrame(id);          // 지도에서 그 핀을 크게
 }
 
-/* 누름 — 홈 줄·시트 안 모두 한 곳에서(시트 내용은 통째로 다시 그려지므로 문서에 위임) */
+/* 누름 — 지도 화면 안은 한 곳에서(판·칩은 다시 그려지므로 문서에 위임) */
 document.addEventListener('click', (e) => {
   const t = e.target;
   if (!t || !t.closest) return;
   const place = t.closest('[data-map-place]');
   if (place) { openMapPlace(place.getAttribute('data-map-place')); return; }
+  if (!t.closest('#map-view')) return;
+  if (t.closest('[data-map-close]')) { closeMapView(); return; }
+  if (t.closest('[data-map-panel]')) { mapView.open = !mapView.open; renderMapView(); return; }
   const catBtn = t.closest('[data-map-cat]');
   if (catBtn) {
-    const inSheet = !!catBtn.closest('#detail-sheet');
     const key = catBtn.getAttribute('data-map-cat');
-    if (inSheet) {
-      const c = mapCats().find((x) => x.key === key);
-      if (c && c.locked) { openMapSheet(key); return; }
-      mapView = { cat: key, zone: '' };
-      $('#detail-sheet').innerHTML = mapListHtml();
-      mapSendToFrame();
-      return;
-    }
-    openMapSheet(key);
+    const c = mapCats().find((x) => x.key === key);
+    if (c && c.locked) { mapLockedToast(); return; }
+    mapView = { cat: key, zone: '', open: mapView.open };
+    renderMapView();
+    mapSendToFrame();
     return;
   }
   const zoneBtn = t.closest('[data-map-zone]');
   if (zoneBtn) {
     mapView.zone = zoneBtn.getAttribute('data-map-zone') || '';
-    const sheet = $('#detail-sheet');
-    const y = sheet.scrollTop;
-    sheet.innerHTML = mapListHtml();
-    sheet.scrollTop = y;
+    renderMapView();
     mapSendToFrame();
   }
 });
@@ -228,5 +242,5 @@ window.addEventListener('message', (e) => {
   else if (d.type === 'pick' && typeof d.id === 'string') openMapPlace(d.id);
 });
 
-/* 앱이 이미 떠 있으면(이 파일은 app.js 뒤에 실린다) 한 번 그린다 — 그 뒤로는 renderHome 이 부른다 */
+/* 앱이 이미 떠 있으면(이 파일은 app.js 뒤에 실린다) 파일을 한 번 챙긴다 — 그 뒤로는 renderHome 이 부른다 */
 if (typeof state !== 'undefined' && state && state.profile) renderHomeMap();

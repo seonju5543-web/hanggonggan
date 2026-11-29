@@ -5542,17 +5542,26 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 #adinq-body { padding: 0 var(--sp-4) var(--sp-4); }
 
 /* ── 학생지도 (2026-11-29 · campus-map.js · 계획서 docs/designs/student-map-plan.md) ──
-   홈 「우리 학교 주변」 갈래 칸 · 시트 안 지도 칸(map.html iframe) · 가게 시트의 특징 꼬리표. 카드는 공고 카드 한 벌(.sch-card) 그대로 */
-.home-map { margin-top: var(--sp-4); }
-.map-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
-.map-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
-.map-tile-label { font-size: var(--t-md); font-weight: 700; color: var(--text); white-space: nowrap; }
-.map-tile-sub { max-width: 100%; font-size: var(--t-xs); color: var(--text-weak); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.map-tile.is-locked .map-tile-label { color: var(--text-weak); }
-.map-cats { margin-top: var(--sp-3); }
+   홈은 그림 칸 「학교 주변」 하나(HERO_TILES) · 누르면 지도 화면(#map-view)이 가득 뜬다 — 위 갈래 칩 · 가운데 지도(map.html iframe) · 아래 접히는 목록 판.
+   카드는 공고 카드 한 벌(.sch-card) 그대로 · 가게 시트는 #detail-sheet(z 100)가 지도 화면(z 60) 위에 뜬다 */
+.map-view { position: fixed; inset: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 60; background: var(--bg); }
+.map-view-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2); padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) var(--sp-2); }
+.map-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); cursor: pointer; }
+.map-back svg { width: 22px; height: 22px; }
+.map-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.map-chip { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); cursor: pointer; }
+.map-chip.active { background: var(--text); border-color: var(--text); color: var(--surface); }
+.map-chip.is-locked { color: var(--text-weak); }
+.map-stage { position: absolute; inset: 0; }
+.map-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+.map-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; max-height: 34%; overflow: hidden; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: 0 var(--sp-4) max(var(--sp-3), env(safe-area-inset-bottom)); transition: max-height 0.25s ease; }
+.map-panel.is-open { max-height: 72%; overflow-y: auto; overscroll-behavior: contain; }
+.map-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; width: 100%; padding: 8px 0 4px; border: 0; background: none; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
+.map-grip { display: flex; justify-content: center; flex-basis: 100%; margin-bottom: 10px; }
+.map-grip .sheet-handle { margin: 0; }
+.map-panel-title { font-size: var(--t-md); font-weight: 700; }
+.map-panel-more { font-size: var(--t-sm); color: var(--accent); }
 .map-zones { margin-top: var(--sp-2); }
-.chip.is-locked { color: var(--text-weak); }
-.map-frame { display: block; width: 100%; height: 280px; margin-top: var(--sp-3); border: 0; border-radius: var(--radius-sm); background: var(--bg); }
 .map-note { margin-top: var(--sp-2); font-size: var(--t-xs); color: var(--text-weak); }
 .badge-map-rank { background: var(--primary-weak); color: var(--text); font-weight: 700; }
 .map-summary { margin-top: var(--sp-2); font-size: var(--t-md); color: var(--text-sub); }

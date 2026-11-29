@@ -1,11 +1,13 @@
-/* 학생지도 — 홈 「우리 학교 주변」 · 갈래 시트 · 가게 시트를 진짜 브라우저로 누른다 (2026-11-29 · 계획서 docs/designs/student-map-plan.md)
+/* 학생지도 — 홈 그림 칸 「학교 주변」 → 지도 화면 → 가게 시트를 진짜 브라우저로 누른다 (2026-11-29 · 계획서 docs/designs/student-map-plan.md)
+   화면 모양은 11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고 … 처음부터 보이게 하지 말고" 그대로.
    무엇을 재나
-     ① 홈 줄 — 가게 파일이 있으면 갈래 칸(가게가 있는 갈래만) · 파일이 없으면(404) 구역째 숨는다
-     ② 성인 잠금(결정 3) — 출생 연도가 없거나 미성년이면 술집 칸이 「성인 프로필에서 보여요」 · 눌러도 목록이 안 열린다
-     ③ 갈래 시트 — 공고 카드 한 벌(.sch-card) · 상위 10곳만 「n위」 · 구역 칩으로 좁히기
+     ① 홈 — 그림 칸 줄에 「학교 주변」 칸 하나(옛 홈 구역 없음) · 가게 파일이 없으면(404) 칸이 없다
+     ② 지도 화면 — 누르면 화면 가득 · 위에 뒤로 + 갈래 칩 · 지도(열쇠가 있으면 map.html) · 목록 판은 접힌 채 1위 카드 하나 → 머리를 누르면 전부(공고 카드 한 벌 · 상위 10곳만 「n위」 · 구역 칩)
+     ③ 성인 잠금(결정 3) — 출생 연도가 없거나 미성년이면 술집 칩이 잠겨 눌러도 목록이 안 바뀐다
      ④ 가게 시트 — 절 차례: 재학생 의견(비어 있으면 비었다고만) → 리뷰에서 모은 특징(근거 수 · 발췌 · 원글 링크) → 기본 정보(네이버 지도 링크)
-        🔴 「학생 리뷰」·「후기」라고 부르지 않는다(결정 1) · 내리면 목록으로 돌아간다
-     ⑤ 지도 열쇠(map-config.js)가 비면 지도 칸(iframe)이 없다 · 페이지 오류 없음
+        🔴 「학생 리뷰」·「후기」라고 부르지 않는다(결정 1) · 내리면 지도 화면이 그대로 · 뒤로를 누르면 홈
+     ⑤ 지도 열쇠가 비면 지도 칸이 비고 목록이 펼쳐진 채 · 페이지 오류 없음
+     ⑥ 스위치(map-config.js enabled:false · 승인 전)면 칸도 없고 파일도 안 받는다
    데이터는 가짜 응답(page.route) — 파일 이름은 앱 규칙(match-engine mapFileFor)으로 만든다.
    🔴 PORT= 를 반드시 준다(CLAUDE.md 매 세션 2). 실행: python3 -m http.server <포트> 뒤  PORT=<포트> node verify/verify-campus-map.js */
 const { chromium } = require('playwright-core');
@@ -51,7 +53,10 @@ async function fresh(browser, profile, mode) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   /* 스위치(map-config.js enabled)는 승인 전까지 false — 화면 규칙은 켠 상태로 잰다 · mode 'off' 는 진짜 파일 그대로(꺼짐) */
-  if (mode !== 'off') await page.route('**/map-config.js*', (route) => route.fulfill({ status: 200, contentType: 'application/javascript', body: "const MAP_CONFIG = { enabled: true, naverClientId: '' };" }));
+  if (mode !== 'off') await page.route('**/map-config.js*', (route) => route.fulfill({ status: 200, contentType: 'application/javascript', body: `const MAP_CONFIG = { enabled: true, naverClientId: '${mode === 'key' ? 'TEST' : ''}' };` }));
+  /* 열쇠가 있는 판 — 진짜 네이버 대신 받은 핀 수만 적는 지도 페이지(앱과 지도 사이 말 주고받기를 잰다) */
+  if (mode === 'key') await page.route('**/map.html*', (route) => route.fulfill({ status: 200, contentType: 'text/html',
+    body: '<!doctype html><body><script>addEventListener("message",function(e){if(e.origin!==location.origin)return;var d=e.data||{};if(d.type==="places")document.body.dataset.pins=String(d.places.filter(function(p){return p.top}).length);});parent.postMessage({type:"ready"},location.origin);<\/script></body>' }));
   await page.route(`**/${MY_FILE}*`, (route) => (mode === '404'
     ? route.fulfill({ status: 404, body: 'no' })
     : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) })));
@@ -66,54 +71,75 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
   await assertOwnServer(PORT);
   const browser = await chromium.launch({ executablePath: EXE });
 
-  console.log('■ 성인 프로필 — 홈 줄 · 갈래 시트 · 가게 시트');
+  const tileGos = (page) => page.$$eval('#hero-tiles [data-hero-go]', (els) => els.map((e) => e.getAttribute('data-hero-go')));
+  const openMap = async (page) => { await page.click('#hero-tiles [data-hero-go="map"]'); await page.waitForTimeout(500); };
+  const panelCards = (page) => page.$$eval('#map-view .map-panel [data-map-place]', (els) => els.map((e) => ({ rank: (e.querySelector('.badge-map-rank') || {}).textContent || '', name: e.querySelector('.sch-name').textContent })));
+
+  console.log('■ 성인 프로필 · 지도 열쇠 있음 — 홈 칸 → 지도 화면 → 가게 시트');
   {
-    const { page, errors, ctx } = await fresh(browser, { ...base, birthYear: 2003 });
-    const home = await page.$eval('#home-map', (b) => ({ hidden: b.hidden, head: (b.querySelector('h3') || {}).textContent, cats: [...b.querySelectorAll('[data-map-cat]')].map((x) => x.getAttribute('data-map-cat')) }));
-    eq('① 홈 「우리 학교 주변」 — 가게가 있는 갈래만(과팅 장소 0곳은 칸 없음)', home, { hidden: false, head: '우리 학교 주변', cats: ['cafe', 'bar'] });
-    await page.click('#home-map [data-map-cat="cafe"]');
-    await page.waitForTimeout(500);
-    const list = await page.$$eval('#detail-sheet .sch-card[data-map-place]', (els) => els.map((e) => ({ rank: (e.querySelector('.badge-map-rank') || {}).textContent || '', name: e.querySelector('.sch-name').textContent })));
-    eq('③ 갈래 시트 — 공고 카드 한 벌로 14곳 · 상위 10곳만 「n위」 · 점수 차례', [list.length, list.filter((x) => x.rank).length, list[0], list[10].rank], [14, 10, { rank: '1위', name: '시험카페0' }, '']);
-    eq('⑤ 지도 열쇠가 비면 지도 칸이 없다', await page.$('#map-frame') === null, true);
-    await page.click('#detail-sheet [data-map-zone="st:홍대입구역"]');
+    const { page, errors, ctx } = await fresh(browser, { ...base, birthYear: 2003 }, 'key');
+    const gos = await tileGos(page);
+    eq('① 홈 — 그림 칸에 「학교 주변」 하나 · 옛 홈 구역(#home-map)은 없다', [gos.includes('map'), await page.$('#home-map') === null], [true, true]);
+    await openMap(page);
+    const v = await page.evaluate(() => { const m = document.getElementById('map-view'); const r = m.getBoundingClientRect(); return { shown: !m.hidden, full: Math.round(r.height) >= innerHeight - 1, chips: [...m.querySelectorAll('.map-chip')].map((c) => c.textContent + (c.classList.contains('active') ? '*' : '')), frame: !!m.querySelector('#map-frame'), back: !!m.querySelector('[data-map-close]') }; });
+    eq('② 누르면 지도 화면이 가득 — 뒤로 · 갈래 칩(카페 켜짐 · 과팅 0곳은 칩 없음) · 지도', v, { shown: true, full: true, chips: ['카페*', '술집'], frame: true, back: true });
+    await page.waitForTimeout(600);
+    eq('  지도에 상위 10곳을 번호 핀으로 보낸다', await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins), '10');
+    let cards = await panelCards(page);
+    eq('  목록 판은 접힌 채 — 1위 카드 하나 · 머리 「카페 상위 10곳 · 목록 보기」', [cards, await page.$eval('#map-view .map-panel-head', (h) => h.innerText.replace(/\s+/g, ' ').trim())], [[{ rank: '1위', name: '시험카페0' }], '카페 상위 10곳 목록 보기']);
+    await page.click('#map-view [data-map-panel]');
+    await page.waitForTimeout(400);
+    cards = await panelCards(page);
+    eq('  머리를 누르면 펼친다 — 공고 카드 한 벌로 14곳 · 상위 10곳만 「n위」', [cards.length, cards.filter((x) => x.rank).length, cards[10].rank], [14, 10, '']);
+    await page.click('#map-view [data-map-zone="st:홍대입구역"]');
     await page.waitForTimeout(300);
-    eq('③ 구역 칩 — 그 구역 가게만', await page.$$eval('#detail-sheet [data-map-place]', (els) => els.length), 7);
-    await page.click('#detail-sheet [data-map-place]');
+    eq('  구역 칩 — 그 구역 가게만 · 지도도 그 구역만', [(await panelCards(page)).length, await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins)], [7, '5']);
+    await page.click('#map-view .map-panel [data-map-place]');
     await page.waitForTimeout(500);
     const t = await sheetText(page);
     const order = ['재학생 의견', '에서 모은 특징', '기본 정보'].map((h) => t.indexOf(h));
-    eq('④ 가게 시트 절 차례 — 재학생 의견 → 리뷰에서 모은 특징 → 기본 정보', order.every((v, i) => v >= 0 && (i === 0 || v > order[i - 1])), true);
+    eq('④ 가게 시트 절 차례 — 재학생 의견 → 리뷰에서 모은 특징 → 기본 정보', order.every((x, i) => x >= 0 && (i === 0 || x > order[i - 1])), true);
     eq('  재학생 의견이 없으면 비었다고만 · 특징마다 근거 글 수 · 알아 둘 것', [/아직 남긴 의견이 없어요/.test(t), /리뷰 글 104건에서 모은 특징/.test(t), /글 5건/.test(t), /알아 둘 것/.test(t)], [true, true, true, true]);
     eq('  🔴 「학생 리뷰」·「후기」라고 부르지 않는다', /학생 ?리뷰|후기/.test(t), false);
     const links = await page.$$eval('#detail-sheet a', (as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('target')]));
     eq('  원글 링크·네이버 지도 링크는 새 탭', [links.some(([h, tg]) => h === 'https://blog.example/late' && tg === '_blank'), links.some(([h, tg]) => /^https:\/\/map\.naver\.com\/p\/search\//.test(h) && tg === '_blank')], [true, true]);
     await page.evaluate(() => dismissSheet());
     await page.waitForTimeout(700);
-    eq('  내리면 목록으로 돌아간다(같은 구역)', await page.$$eval('#detail-sheet [data-map-place]', (els) => els.length), 7);
-    eq('⑤ 페이지 오류 없음', errors, []);
+    eq('  내리면 지도 화면이 그대로(같은 구역 · 펼친 판)', [await page.$eval('#map-view', (m) => m.hidden), (await panelCards(page)).length], [false, 7]);
+    await page.click('#map-view [data-map-close]');
+    await page.waitForTimeout(300);
+    eq('  뒤로를 누르면 홈 · 페이지 오류 없음', [await page.$eval('#map-view', (m) => m.hidden), !(await page.$eval('#screen-home', (s) => s.hidden)), errors], [true, true, []]);
+    await ctx.close();
+  }
+
+  console.log('■ 지도 열쇠 없음 — 지도 칸이 비고 목록이 펼쳐진 채');
+  {
+    const { page, errors, ctx } = await fresh(browser, { ...base, birthYear: 2003 });
+    await openMap(page);
+    eq('⑤ 지도 칸 없음 · 목록 14곳이 펼쳐진 채 · 오류 없음', [await page.$('#map-frame') === null, (await panelCards(page)).length, errors], [true, 14, []]);
     await ctx.close();
   }
 
   console.log('■ 미성년·출생 연도 없음 — 술집 잠금');
   for (const [label, prof] of [['미성년', { ...base, birthYear: 2010 }], ['출생 연도 없음', { ...base }]]) {
     const { page, errors, ctx } = await fresh(browser, prof);
-    const bar = await page.$eval('#home-map [data-map-cat="bar"]', (b) => b.innerText.replace(/\s+/g, ' ').trim());
-    await page.click('#home-map [data-map-cat="bar"]');
-    await page.waitForTimeout(500);
-    const opened = await page.$$eval('#detail-sheet [data-map-place]', (els) => els.length);
-    eq(`② ${label}: 술집 칸은 「만 19세 이상」 · 눌러도 목록이 안 열린다 · 오류 없음`, [bar, opened, errors], ['술집 만 19세 이상', 0, []]);
+    await openMap(page);
+    const lock = await page.$eval('#map-view [data-map-cat="bar"]', (b) => b.classList.contains('is-locked'));
+    await page.click('#map-view [data-map-cat="bar"]');
+    await page.waitForTimeout(400);
+    const head = await page.$eval('#map-view .map-panel-title', (h) => h.textContent);
+    eq(`③ ${label}: 술집 칩이 잠겨 눌러도 카페 목록 그대로 · 오류 없음`, [lock, head, errors], [true, '카페 상위 10곳', []]);
     await ctx.close();
   }
 
   console.log('■ 가게 파일이 없는 학교(404)');
   {
     const { page, errors, ctx } = await fresh(browser, { ...base, birthYear: 2003 }, '404');
-    eq('① 홈 줄째 숨는다 · 오류 없음', [await page.$eval('#home-map', (b) => b.hidden), errors], [true, []]);
+    eq('① 「학교 주변」 칸이 없다 · 오류 없음', [(await tileGos(page)).includes('map'), errors], [false, []]);
     await ctx.close();
   }
 
-  console.log('■ 스위치가 꺼져 있으면(승인 전 · map-config.js enabled:false) — 파일이 있어도 홈 줄이 없고 받지도 않는다');
+  console.log('■ 스위치가 꺼져 있으면(승인 전 · map-config.js enabled:false) — 파일이 있어도 칸이 없고 받지도 않는다');
   {
     let asked = 0;
     const ctx0 = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
@@ -123,7 +149,7 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.route(`**/${MY_FILE}*`, (route) => { asked += 1; route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) }); });
     await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(1200);
-    eq('⑥ 꺼짐: 홈 줄 숨김 · 가게 파일을 받지 않는다', [await page.$eval('#home-map', (b) => b.hidden), asked], [true, 0]);
+    eq('⑥ 꺼짐: 「학교 주변」 칸 없음 · 가게 파일을 받지 않는다', [(await tileGos(page)).includes('map'), asked], [false, 0]);
     await ctx0.close();
   }
 

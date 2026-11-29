@@ -1825,7 +1825,8 @@ function renderHome() {
   const acts = liveActivities ? activitiesForMe() : null;
   ['대외활동', '공모전'].forEach((k) => { tileN[k] = acts ? acts.filter((n) => (n.kind || '대외활동') === k).length : null; });
   /* 학교 바로가기 칸은 그 학교 주소를 확인한 것만 그린다(school-links.js · 지어낸 주소로 보내지 않는다) */
-  const heroTiles = HERO_TILES.filter((t) => !t.link || (typeof schoolLinkFor === 'function' && schoolLinkFor(state.profile, t.link)));
+  const heroTiles = HERO_TILES.filter((t) => !t.link || (typeof schoolLinkFor === 'function' && schoolLinkFor(state.profile, t.link)))
+    .filter((t) => !t.map || (typeof mapHomeReady === 'function' && mapHomeReady()));   // 학생지도 칸 — 스위치가 켜져 있고 그 학교 가게 파일이 있을 때만(campus-map.js)
   $('#hero-tiles').innerHTML = heroTiles.map((t) => `
     <button type="button" class="hero-tile" data-hero-go="${t.go}" aria-label="${t.name}${tileN[t.go] == null ? '' : ` ${tileN[t.go]}건`}">
       <span class="hero-ico ${t.tone}">${t.svg}${tileN[t.go] == null ? '' : `<span class="hero-badge${tileN[t.go] ? '' : ' zero'}">${tileN[t.go]}</span>`}</span>
@@ -1889,7 +1890,7 @@ function renderHome() {
   const newsHtml = homeNewsHtml();
   $('#home-news').innerHTML = newsHtml;
   $('#home-news').hidden = !newsHtml;
-  /* 학생지도 「우리 학교 주변」 (2026-11-29 · campus-map.js — app.js 뒤에 실려 처음 그릴 땐 아직 없을 수 있다) */
+  /* 학생지도 가게 파일 챙기기 (2026-11-29 · campus-map.js — app.js 뒤에 실려 처음 그릴 땐 아직 없을 수 있다 · 홈에는 그림 칸 「학교 주변」 하나만) */
   if (typeof renderHomeMap === 'function') renderHomeMap();
   /* 재단·지자체 새 공고 (2026-09-26 · 교외 확대) — 학교 게시판 구역 아래, 글이 있을 때만 */
   $('#external-notices').innerHTML = externalNoticesHtml();

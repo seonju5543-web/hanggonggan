@@ -11716,10 +11716,11 @@ console.log('\n■ 못 읽은 금액 어림잡기 (2026-09-17 개발자 지시)'
     /* 2026-10-10 팀 업무 분장 4번(은서) — 대외활동·공모전 칸을 더해 여섯 칸 · 칸은 작게 */
     /* 2026-11-21 개발자 지시 — 게시 요청 · 학교 홈 · 종정시 · e-class · 도서관 다섯 칸을 더했다(학교 바로가기 넷은 주소를 확인한 학교만 그린다 · school-links.js) */
     /* 같은 날 「광고 문의」 칸을 더했다가 2026-11-22 개발자 지시 "게시요청과 광고문의를 하나로 합치고"로 「게시·광고」 한 칸 — 화면 안 위 칸 둘(post-request.js renderInquiry) */
-    eq('히어로 그림 칸은 열하나 — 마감 임박 · 교내 · 교외 · 대외활동 · 공모전 · 신청 내역 · 게시·광고 · 학교 홈 · 종정시 · e-class · 도서관', gos,
-      ['deadline', '교내', '교외', '대외활동', '공모전', 'applications', 'postreq', 'link:home', 'link:portal', 'link:eclass', 'link:library']);
+    /* 2026-11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고" — 「학교 주변」 칸(학생지도 · 스위치가 켜지고 그 학교 가게 파일이 있을 때만 그린다) */
+    eq('히어로 그림 칸은 열둘 — 마감 임박 · 교내 · 교외 · 대외활동 · 공모전 · 학교 주변 · 신청 내역 · 게시·광고 · 학교 홈 · 종정시 · e-class · 도서관', gos,
+      ['deadline', '교내', '교외', '대외활동', '공모전', 'map', 'applications', 'postreq', 'link:home', 'link:portal', 'link:eclass', 'link:library']);
     eq('  그림은 SVG 다 (이모지 아님 — 폰마다 그림이 달라지지 않게)',
-      (tiles.match(/svg: '<svg /g) || []).length, 11);
+      (tiles.match(/svg: '<svg /g) || []).length, 12);
     {
       const ix = readText(new URL('../index.html', import.meta.url));
       const scr = ix.slice(ix.indexOf('<section id="screen-postreq"'), ix.indexOf('</section>', ix.indexOf('<section id="screen-postreq"')));
