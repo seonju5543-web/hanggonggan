@@ -1,6 +1,6 @@
-## 🖥 브라우저형 수집 리포트 (2026-11-29 12:41 KST)
+## 🖥 브라우저형 수집 리포트 (2026-11-29 20:46 KST)
 
-🚨 **여러 번 연속 공고를 못 읽은 학교**: 서울시립대학교(12회 연속 · 열렸지만 장학 공고 0건) · 계명대학교(4회 연속 · 열렸지만 장학 공고 0건) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
+🚨 **여러 번 연속 공고를 못 읽은 학교**: 서울시립대학교(13회 연속 · 열렸지만 장학 공고 0건) · 계명대학교(5회 연속 · 열렸지만 장학 공고 0건) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
 
 ### 한국외국어대학교
 - ✅ 링크 80 · 장학 공고 11 · https://dep.hufs.ac.kr/student/12767/subview.do
@@ -20,9 +20,11 @@
   - 📄 2페이지에서 장학 공고 4건 더 읽음
 - ✅ 링크 1310 · 장학 공고 4 · 이미 아는 공고 13건은 다시 열지 않음 · https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5
   - ⏭ 남은 후보 1곳은 열지 않음(앞 주소에서 읽었다)
+  - (원문 확인 판정 불가 — 열기 실패: page.goto: Timeout 25000ms exceeded. · 이 행만 게시판 목록 표식) https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=
   - [수집] 2027학년도 STX장학재단 장학생 선발 공고
   - [수집] 2026학년도 AX미래장학금 장학생 선발 결과 공고
   - [수집] [한국장학재단] 2027학년도 학자금 지원구간 산정체계 개편 안내
+  - (원문 확인 판정 불가 — 열기 실패: page.goto: net::ERR_CONNECTION_REFUSED at https://www.cau.ac · 이 행만 게시판 목록 표식) https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=
   - [수집] 2026학년도 2학기 일취월장 장학 사업 시행 공고
 
 ### 동국대학교
@@ -58,7 +60,7 @@
 
 ---
 이번 실행 신규 수집: **4건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
-⏱ 소요 3분 / 예산 22분 · 학교 14/14곳 처리
+⏱ 소요 7분 / 예산 22분 · 학교 14/14곳 처리
 ⚪ **열렸지만 장학 공고를 하나도 못 알아본 학교 2곳**: 서울시립대학교 · 계명대학교 — 게시판 화면은 열렸는데 장학 공고로 보이는 줄이 없었어요(무엇을 봤는지는 위 학교 줄의 '본 링크'·'본 글자').
 **⏳ 스키마화 대기 중 138건** (원본 확보됨 — collector/pending-forms.json)
 
