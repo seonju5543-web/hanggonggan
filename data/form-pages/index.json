@@ -685,15 +685,11 @@
     "ai": "mixed|근로장학생지원서(학부생)"
    },
    {
-    "file": "auto-363detailviewdocategory6/2-elig-1mq447-2_p2-9.pdf",
-    "name": "공고문 안 신청서 서식 (2~9쪽)",
-    "pages": 8,
-    "bytes": 1231248,
     "src": "elig-1mq447-2.hwp",
     "srcBytes": 97792,
-    "srcPages": "2~9",
-    "from": "공고문 서식 쪽 떼기",
+    "none": true,
     "at": "2026-11-29",
+    "verdict": "wrong",
     "ai": "mixed|근로장학생지원서(대학원생)"
    },
    {
