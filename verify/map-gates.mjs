@@ -120,6 +120,16 @@ export async function runMapGates(eq) {
 
   /* ⑨ 워크플로 — push-to-run 은 branches · 배포 감시 목록 · 라이브 점검 */
   const wf = read('.github/workflows/map-collect.yml');
+  /* 🔴 한 줄짜리 값(run: …·name: …) 안의 「콜론+빈칸」은 YAML 을 통째로 깨뜨린다 — GitHub 이 작업 0개로 실패시킨다(2026-11-29 첫 push).
+     따옴표로 감싼 값·블록(|)·${{ }} 식 안은 괜찮다 */
+  const yamlBad = wf.split('\n').map((l, i) => [i + 1, l]).filter(([, l]) => {
+    const m = /^\s*(?:-\s+)?[\w-]+:\s+(.+)$/.exec(l);
+    if (!m || /^\s*#/.test(l)) return false;
+    const v = m[1].replace(/\$\{\{[\s\S]*?\}\}/g, '').replace(/\s+#.*$/, '');
+    if (/^['"[{|>]/.test(v.trim())) return false;
+    return /:\s/.test(v);
+  }).map(([n]) => n);
+  eq('워크플로: 한 줄 값 안에 「콜론+빈칸」이 없다(YAML 이 깨진다)', yamlBad, []);
   eq('워크플로: push-to-run 에 branches · timeout · 저장 전 관문 · 배포 감시·라이브 점검에 들어 있다',
     [/push:\s*\n\s*#[^\n]*\n\s*branches: \['claude\/nice-heisenberg-WESq5'\]/.test(wf), /timeout-minutes: \d+/.test(wf), /node verify\/test-collector\.mjs/.test(wf),
       read('.github/workflows/deploy-sync.yml').includes("'학생지도 가게 수집'"), /M\.mapFileFor\(/.test(read('.github/workflows/check-live.yml'))], [true, true, true, true, true]);

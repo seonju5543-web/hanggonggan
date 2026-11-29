@@ -58,7 +58,9 @@ jobs:
         env:
           HAS_ID: ${{ secrets.NAVER_CLIENT_ID != '' }}
           HAS_SECRET: ${{ secrets.NAVER_CLIENT_SECRET != '' }}
-        run: echo "NAVER_CLIENT_ID 있음: $HAS_ID · NAVER_CLIENT_SECRET 있음: $HAS_SECRET"
+        # 🔴 한 줄 run 안에 「콜론+빈칸」을 쓰면 YAML 이 통째로 깨진다(2026-11-29 첫 push — 작업 0개로 실패) → 블록(|)으로
+        run: |
+          echo "NAVER_CLIENT_ID 있음: $HAS_ID · NAVER_CLIENT_SECRET 있음: $HAS_SECRET"
 
       - id: collect
         name: 가게 모으기
