@@ -1,6 +1,6 @@
 ## 🛰 공공 API 로봇 리포트 (2026-11-29)
 
-- ✅ **K-Startup 사업공고** — 받은 행 128 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 107 · 상한 15건 초과 6
+- ✅ **K-Startup 사업공고** — 받은 행 127 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 106 · 상한 15건 초과 6
   - 자격 줄 있는 글 15/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `aply_excl_trgt_ctnt, aply_mthd_eml_rcpt_istc, aply_mthd_etc_istc, aply_mthd_fax_rcpt_istc, aply_mthd_onli_rcpt_istc, aply_mthd_pssr_rcpt_istc, aply_mthd_vst_rcpt_istc, aply_trgt, aply_trgt_ctnt, biz_aply_url, biz_enyy, biz_gdnc_url, biz_pbanc_nm, biz_prch_dprt_nm, biz_trgt_age, detl_pg_url, eval_method, intg_pbanc_biz_nm, intg_pbanc_yn, pbanc_ctnt, pbanc_ntrp_nm, pbanc_rcpt_bgng_dt, pbanc_rcpt_end_dt, pbanc_sn, prch_cnpl_no, prfn_matr, rcrt_prgs_yn, sprv_inst, support_ctnt, supt_biz_clsfc, supt_regin`
   - 대외활동 · 모두의 창업 등 정부지원사업 완벽 대비! 「1:1 창업 멘토링」 참가자 모집 (~2026-11-29) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179797
@@ -22,10 +22,10 @@
     - 179860 · 2026년 3차 포텐셜씨드(Potential Seed) → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860(2)
     - 179684 · 2026년도 스타트업 및 중소기업 성장전략 세미나 참가 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179684 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179684(2)
     - 179853 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853(2)
-- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 411 · 상한 15건 초과 70 · 마감 지남 3 · 같은 글 1
+- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 406 · 상한 15건 초과 76 · 같은 글 3
   - 자격 줄 있는 글 14/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
-  - 코드 칸 값(첫 세 행): gugunCd=3190000|3190000|3190000 · sidoCd=6110000|6110000|6110000
+  - 코드 칸 값(첫 세 행): gugunCd=3310000|3310000|3310000 · sidoCd=6260000|6260000|6260000
   - 대외활동 · [9~11월/주말/9~12시] 세종시립도서관 어린이작업실 모야 업무지원(고등학생 및 대학생 지원 가능) (~2026-11-29) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3515309
   - 대외활동 · [양천중앙도서관] (9/16~11/30, 매주 수, 목 오전) 대학생 자원봉사활동(보존서고 도서 정리) (~2026-11-29) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517246
   - 대외활동 · [9~11월/주말/13~18시] 세종시립도서관 어린이작업실 모야 업무지원(고등학생 및 대학생 지원 가능) (~2026-11-29) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3519864
