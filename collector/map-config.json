@@ -1,0 +1,10 @@
+{
+ "_comment": "학생지도 가게 수집 로봇(collector/map-collect.mjs) 설정. schools 가 비어 있거나 allSchools:true 면 수집 학교 전부(match-engine SERVED_SCHOOLS). 지금은 시범 3개교(2026-11-29 결정 7 — 상권이 중간·큰·지방인 곳에서 점수 식을 먼저 본다). alias 는 지역 검색에 쓰는 학생들 부르는 이름 · gates 는 정문 좌표를 손으로 고칠 때만({lat,lng,name}). refreshDays 일마다 다시 · searchMax 는 한 실행 검색 상한(하루 무료 25,000회).",
+ "enabled": true,
+ "schools": ["서울과학기술대학교", "홍익대학교", "전북대학교"],
+ "allSchools": false,
+ "refreshDays": 7,
+ "searchMax": 6000,
+ "alias": { "서울과학기술대학교": "서울과기대", "홍익대학교": "홍대", "전북대학교": "전북대" },
+ "gates": {}
+}

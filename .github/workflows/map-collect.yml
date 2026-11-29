@@ -1,0 +1,157 @@
+name: 학생지도 가게 수집
+
+# 학생지도(2026-11-29 개발자 지시 · 계획서 docs/designs/student-map-plan.md) — 학교마다 대학가 카페·술집·과팅 장소를 모아
+# data/map/<학교키>.json 에 쓴다(로봇 collector/map-collect.mjs · 규칙 map-places.js 한 곳).
+#   🔴 정식 검색 API 만(NAVER API HUB 지역·블로그·카페글 — 무료 · 열쇠 NAVER_CLIENT_ID/SECRET 은 층2 사냥꾼과 같은 것). 지도 앱 화면은 긁지 않는다.
+#   🔴 전체 예산 25분 안에 스스로 끝낸다(학교는 refreshDays 가 지난 것부터 · 남은 학교는 다음 실행) — 상한을 키워 때우지 말 것.
+#   🔴 저장 직전에 규칙 관문(test-collector · 「학생지도」 절이 가게 파일의 꼬리표 근거를 잰다). 빨가면 저장하지 않고 경보.
+# 실행: 매일 00:43 KST · Actions 수동(only: 학교 하나 · all: 전부 다시 · dry) · push-to-run collector/run-map.txt(기본 브랜치)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '모의 실행(저장하지 않고 결과만 로그로)'
+        type: boolean
+        default: false
+      all:
+        description: 'refreshDays 를 무시하고 전부 다시'
+        type: boolean
+        default: false
+      only:
+        description: '학교 하나만 (예: 홍익대학교)'
+        type: string
+        default: ''
+  push:
+    # 🔴 branches 필수 — 없으면 이 파일을 고친 커밋이 main·작업 브랜치에 올라갈 때 그 브랜치에서 돌아 저장한다(CLAUDE.md push-to-run)
+    branches: ['claude/nice-heisenberg-WESq5']
+    paths: ['collector/run-map.txt']
+  schedule:
+    # 00:43 KST — 홀수 분 · UTC 정각/자정 피함 · 다른 커밋 로봇과 같은 분이 아니다(관문 「예약 겹침」)
+    - cron: '43 15 * * *'
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: map-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'claude/nice-heisenberg-WESq5'
+    # 상한 > 단계 합: 준비 ~1 + 수집 예산 25(+단계 여유 3) + 관문 4 + 저장·경보 ~2 = 35 → 40
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - name: 협업 병합기 등록 (충돌 자동 해소 — COLLAB.md)
+        run: bash tools/setup-collab.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: 검색 열쇠 있는가 (이름만)
+        env:
+          HAS_ID: ${{ secrets.NAVER_CLIENT_ID != '' }}
+          HAS_SECRET: ${{ secrets.NAVER_CLIENT_SECRET != '' }}
+        run: echo "NAVER_CLIENT_ID 있음: $HAS_ID · NAVER_CLIENT_SECRET 있음: $HAS_SECRET"
+
+      - id: collect
+        name: 가게 모으기
+        timeout-minutes: 28
+        env:
+          MAP_COLLECT_MS: '1500000'   # 25분
+          MAP_FROM_PUSH: ${{ github.event_name == 'push' && '1' || '' }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: node collector/map-collect.mjs ${{ inputs.dry && '--dry' || '' }} ${{ inputs.all && '--all' || '' }} ${{ inputs.only && format('--school={0}', inputs.only) || '' }}
+
+      - name: 데이터 관문
+        id: audit
+        if: always() && !inputs.dry
+        continue-on-error: true
+        timeout-minutes: 4
+        # data/ 를 쓰므로 데이터 감사(audit-data)도 함께 — 둘 다 초록일 때만 저장
+        run: node verify/test-collector.mjs && node verify/audit-data.js
+
+      - name: 결과 저장 (기본 브랜치)
+        id: save
+        if: always() && !inputs.dry && steps.audit.outcome == 'success'
+        run: |
+          git config user.name "handaejang-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/map ] && git add data/map
+          [ -f collector/map-state.json ] && git add collector/map-state.json
+          [ -f collector/map-report.md ] && git add collector/map-report.md
+          if ! git diff --cached --quiet; then
+            git commit -m "학생지도 가게 수집 — 갱신"
+            pushed=0
+            for i in 1 2 3; do
+              if git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git pull --rebase --autostash origin "${{ github.ref_name }}" || git rebase --abort || true
+            done
+            if [ "$pushed" != "1" ]; then
+              echo "::error::학생지도 결과 push 실패 — 3회 재시도 모두 실패."
+              exit 1
+            fi
+          fi
+
+      - name: 리포트 출력
+        if: always()
+        run: cat collector/map-report.md 2>/dev/null || true
+
+      - name: 🚨 데이터 관문 실패 — 경보 이슈
+        if: always() && !inputs.dry && steps.audit.outcome == 'failure'
+        timeout-minutes: 1
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: open
+          match: prefix
+          title: 🚨 학생지도 가게 수집 — 데이터 관문 실패
+          label: map-collect-gate
+          label-description: 학생지도 가게 수집 — 데이터 관문 실패
+          body: |
+            데이터 관문(test-collector)이 빨개서 이번 가게 파일은 저장하지 않았습니다.
+            실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · Claude 세션에 '학생지도 관문 실패 확인해줘'라고 지시하세요.
+      - name: ✅ 데이터 관문 회복 — 경보 닫기
+        if: always() && !inputs.dry && steps.audit.outcome == 'success'
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: resolve
+          match: prefix
+          title: 🚨 학생지도 가게 수집 — 데이터 관문 실패
+          body: |
+            ✅ 데이터 관문이 다시 통과했습니다 — 자동으로 닫습니다.
+            실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: 🚨 수집 단계 실패 알림
+        if: (failure() || cancelled()) && steps.collect.outcome != 'success'
+        timeout-minutes: 1
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: open
+          title: 🚨 학생지도 가게 수집 — 수집 단계가 끝까지 못 갔어요
+          label: map-collect-step
+          label-description: 학생지도 가게 수집 — 수집 단계 실패
+          body: |
+            가게 모으기 단계가 넘어졌거나 시간 상한에 잘렸습니다. 실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - name: ✅ 수집 단계 회복 — 경보 닫기
+        if: always() && steps.collect.outcome == 'success'
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: resolve
+          title: 🚨 학생지도 가게 수집 — 수집 단계가 끝까지 못 갔어요
+          body: |
+            ✅ 수집 단계가 다시 끝까지 갔습니다 — 자동으로 닫습니다.

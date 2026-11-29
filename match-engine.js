@@ -2374,6 +2374,11 @@ function majorsFileFor(schoolKey) {
 function newsFileFor(school) {
   return `data/news/${noticeFileKey(school)}.json`;
 }
+/* 학교별 **학생지도** 파일 (2026-11-29 · 계획서 docs/designs/student-map-plan.md 4절) — 같은 이름 규칙(`noticeFileKey`)을 **불러 쓴다**.
+   로봇(collector/map-collect.mjs)이 쓰고 앱(campus-map.js)이 받는다. 분교도 자기 캠퍼스 주변만 — 본교 파일로 물러나지 않는다(다른 동네다). */
+function mapFileFor(school) {
+  return `data/map/${noticeFileKey(school)}.json`;
+}
 function newsFilesForProfile(p) {
   if (!p || !p.school) return [];
   const list = [newsFileFor(p.school)];
@@ -2631,7 +2636,7 @@ if (typeof module !== 'undefined' && module.exports) {
                      noticeForProfile, activityForProfile, taggedSchool, SHARED_BOARD_BRANCH, SERVED_SCHOOLS,
                      noticeKind, NOTICE_CAMPUS_MARK, OWN_PROGRAMS,
                      noticeFileKey, noticeFileFor, noticeFilesForProfile,
-                     noticeFallbackNeeded, majorsFileFor, newsFileFor, newsFilesForProfile, BRANCH_LABEL,
+                     noticeFallbackNeeded, majorsFileFor, newsFileFor, newsFilesForProfile, mapFileFor, BRANCH_LABEL,
                      applyCardRead, withCardRead, PAID_GATE_WAIT_DAYS, paidGateOpen, publishedList, mergeCardFixes,
                      withActRead, publishedActivities };
 }

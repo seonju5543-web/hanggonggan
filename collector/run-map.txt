@@ -1,0 +1,4 @@
+# 학생지도 가게 수집 로봇을 지금 돌린다 — 이 파일을 고쳐 기본 브랜치(claude/nice-heisenberg-WESq5)에 push 하면 map-collect.yml 이 돈다.
+# school: 학교 하나만(비우면 설정의 학교 중 refreshDays 가 지난 것 전부)
+# 바꾼 날: 2026-11-29 첫 시범 실행
+school:

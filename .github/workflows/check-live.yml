@@ -71,6 +71,12 @@ jobs:
               out.push('data/news/index.json');
               for (const k of Object.keys(nx.files)) out.push(M.newsFilesForProfile({school:k})[0]);
             } catch {}
+            // 학생지도 (2026-11-29): 색인에 있는 학교 전부 — 앱이 받는 가게 파일(match-engine mapFileFor)
+            try {
+              const mx = JSON.parse(fs.readFileSync('data/map/index.json','utf8'));
+              out.push('data/map/index.json');
+              for (const r of mx.schools || []) out.push(M.mapFileFor(r.school));
+            } catch {}
             // 소식 사진 (2026-10-03): 실린 글의 썸네일 세 장 — 앱이 받는 그림이므로 여기서도 본다(아래에서 바이트로 비교)
             try {
               let k = 0;
@@ -156,6 +162,8 @@ jobs:
              ⚠️ `count` 는 못 읽으면 '읽기실패'를 주므로, 404 를 통과로 세는 일이 없다. */
           const extra = (process.env.EXTRA_FILES || '').split(/\s+/).filter(Boolean);
           for (const f of extra) {
+            /* 학생지도 파일은 칸 수가 늘 같아 개수로 세면 404 말고는 못 잡는다 — 지문으로 (2026-11-29) */
+            if (f.startsWith('data/map/')) { rows.push([`${f.endsWith('index.json') ? '학생지도 색인' : '학생지도(학교별)'} ${f.split('/').pop()}`, hash(f), hash('live/' + f)]); continue; }
             const label = f.startsWith('data/majors/') ? '학과(학교별)'
               : f === 'data/link-check.json' ? '원문 링크 확인'
               : f === 'data/link-fixes.json' ? '원문 바로잡기'
