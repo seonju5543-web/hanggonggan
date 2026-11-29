@@ -1,8 +1,44 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
- "updatedAt": "2026-11-28",
- "count": 2115,
+ "updatedAt": "2026-11-29",
+ "count": 2114,
  "items": [
+  {
+   "title": "2026학년도 2학기 일취월장 장학 사업 시행 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30209&pageNo=2",
+   "attachments": [],
+   "deadlineHint": "신청 기간 (2026.10.1.( 목 ) 10:00 ~ 10.21.( 수 ) 24:00) 외에는 신청이 불가하니 기한 내 신청바랍니다 . ※ 멘",
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "[한국장학재단] 2027학년도 학자금 지원구간 산정체계 개편 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30215&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "2026학년도 AX미래장학금 장학생 선발 결과 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30223&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "2027학년도 STX장학재단 장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30249&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
   {
    "title": "2026년도 2학기 국가근로장학금 동계방학 집중근로(교외) 일정 안내",
    "url": "https://onestop.pusan.ac.kr/page?menuCD=000000000000062&mode=DETAIL&seq=709",
@@ -35452,51 +35488,6 @@
    "school": "조선대학교",
    "campus": "",
    "foundAt": "2026-09-30"
-  },
-  {
-   "title": "2026-2학기 재직동문교수회(HUFS 명문가 장학금) 신청안내(~10/16)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/267935/artclView.do",
-   "attachments": [],
-   "deadlineHint": "신청기간 : 2026. 10. 6.( 화 ) 09:00 ~ 2026. 10. 16.( 금 ) 16:00 까지 &nbsp; 5. 제출서류 &nbs",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-09-29"
-  },
-  {
-   "title": "[공통][대청교] 2026학년도 2학기 9월 대학생 청소년교육지원장학 출근부 마감 안내",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/267749/artclView.do",
-   "attachments": [],
-   "deadlineHint": "마감 : 2026. 10. 1.(금 ) 오후 2 시 &nbsp;&nbsp;&nbsp; 한국장학재단 기관포털 ( http://workstudy.k",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-09-28"
-  },
-  {
-   "title": "[공통][교내]2026학년도 재직직원동문회 장학생 모집(~10/20)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/267751/artclView.do",
-   "attachments": [],
-   "deadlineHint": "지원 기간 : 2026. 10.&nbsp;13.( 화 ) ~ 2026. 10. 20.( 화 ) 15:00 &nbsp; 6. 제출 서류 가 . 장",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-09-28"
-  },
-  {
-   "title": "[공통][교내]2026학년도 2학기 면학장학금 신청 안내(미신청자)(~10/16)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/267817/artclView.do",
-   "attachments": [],
-   "deadlineHint": "신청 기간 : 2026.09.29.( 화 ) 10:00 ~ 2026.10.16.( 금 ) 13:00 까지 &nbsp; 4. 신청 방법 : 온라인",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-09-28"
-  },
-  {
-   "title": "공통 2026년도 하반기 (재)논산시장학회 학업장려 장학생 선발 안내",
-   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/list.do?menuNo=200318#n-%EA%B3%B5%ED%86%B5%202026%EB%85%84%EB%8F%84%20%ED%95%98%EB%B0%98%EA%B8%B0%20(%EC%9E%AC)%EB%85%BC%EC%82%B0%EC%8B%9C%EC%9E%A5%ED%95%99%ED%9A%8C%20%ED%95%99%EC%97%85%EC%9E%A5%EB%A0%A4%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EC%95%88%EB%82%B4",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "경희대학교",
-   "campus": "",
-   "foundAt": "2026-09-28"
   }
  ]
 }

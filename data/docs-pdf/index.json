@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28",
+ "updatedAt": "2026-11-29",
  "items": {
   "auto-sknou51815772artclviewdo": [
    {
@@ -465,24 +465,28 @@
    {
     "file": "auto-363detailviewdocategory6/1-붙임1._근로장학_관련_안내자료_학부생용_.pdf",
     "name": "붙임1. 근로장학 관련 안내자료(학부생용).hwp",
-    "pages": 7,
-    "bytes": 313304,
+    "pages": 1,
+    "bytes": 128979,
+    "cut": "1~1쪽",
     "fonts": "ko-nanum-1",
     "kept": 1,
     "mk": 4,
+    "ai": "mixed|근로장학생지원서(학부생)",
     "srcHash": "4a38b869fab3def0",
-    "at": "2026-11-28"
+    "at": "2026-11-29"
    },
    {
     "file": "auto-363detailviewdocategory6/2-붙임1._근로장학_관련_안내자료_대학원생용_.pdf",
     "name": "붙임1. 근로장학 관련 안내자료(대학원생용).hwp",
-    "pages": 9,
-    "bytes": 364306,
+    "pages": 1,
+    "bytes": 143050,
+    "cut": "1~1쪽",
     "fonts": "ko-nanum-1",
     "kept": 1,
     "mk": 4,
+    "ai": "mixed|근로장학생지원서(대학원생)",
     "srcHash": "3bbc9e4503e64f3e",
-    "at": "2026-11-28"
+    "at": "2026-11-29"
    },
    {
     "file": "auto-363detailviewdocategory6/3-붙임2._앵커사업_Track_-1_참여학부_과_목록.pdf",
@@ -592,7 +596,7 @@
    "mk": 4
   },
   "auto-oardid323654menuno200318|임대차계약 사실 확인서.hwp": {
-   "at": "2026-11-26",
+   "at": "2026-11-29",
    "why": "글자 빠짐(65%)",
    "mk": 4
   },
