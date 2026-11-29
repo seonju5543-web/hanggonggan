@@ -11060,7 +11060,12 @@ console.log('\n■ 이어보기 판정 (2026-09-09)');
   eq('…그래서 학부생에게 대학원 성적 기준으로 ✕ 를 내지 않는다',
     ME.fitDetail({ id: 't', name: 't', type: '교내', eligibility: { selective: true }, eligibilityLines: ['(학부생) 직전 학기 평점이 1.88(70점) 이상인 학생', '(대학원생) 직전 학기 성적이 3.5점 이상인 학생'] },
       { school: '전북대학교', track: 'humanities', major: '경영학과', year: 4, status: '재학', gpa: 3.2, credits: 14, bracket: 6, flags: [], common: {} }).fails.length, 0);
-  eq('「(대학원생 제외)」 는 이름표가 아니다', PR.gradTarget('본교 재학생 (대학원생 제외)'), null);
+  eq('「(대학원생 제외)」·맨 앞 「(대학원생 포함)」 은 이름표가 아니다', [PR.gradTarget('본교 재학생 (대학원생 제외)'), PR.gradTarget('(대학원생 포함) 본교 재학생')], [null, null]);
+  eq('🔴 괄호 이름표라도 대학원 과정을 말하는 줄은 대상 문장 — 괄호 꼴만 쓴 대학원 전용 공고는 학부생에게 여전히 미달 (리뷰 11-29)',
+    [PR.gradTarget('(대학원생) 석사과정 재학생'),
+      ME.fitDetail({ id: 't', name: 't', type: '교내', eligibility: { selective: true }, eligibilityLines: ['(대학원생) 석사과정 재학생', '(대학원생) 직전 학기 성적 3.5 이상'] },
+        { school: '전북대학교', track: 'humanities', major: '경영학과', year: 4, status: '재학', gpa: 3.2, credits: 14, bracket: 6, flags: [], common: {} }).fails.length > 0],
+    ['body', true]);
 
   const prof = (major, track) => ({ name: 't', school: '경희대학교', campus: '서울캠퍼스',
     track, major, year: 3, status: '재학', gpa: 4.0, credits: 15, bracket: 4, region: 'seoul',
@@ -13711,6 +13716,8 @@ console.log('\n■ 자격 판정 전수 대조 — 틀린 ✓·틀린 ✗ (2026-
     ['졸업이수학점이 120인 대상학부 재학생', '1, 2학년학부 재학생도 지원 가능', '소속학과 재학생'].map((l) => ((PRq.parseLine(l, false).conds.find((c) => c.kind === 'major') || {}).names || []).length), [0, 0, 0]);
   eq('학과 이름 자리의 `참여` 는 이름이 아니다 — 사업 참여학과 명단은 붙임에 있다 (11-29 화면 점검 · 전북대 앵커사업단: 모든 학생 ✕)',
     ['전북대학교 앵커 Track Ⅰ-1 참여학과(부)에 소속된 재학생', '지원대상: 전북대학교 앵커 Track Ⅰ-1 참여학과(부) 소속 재학생'].map((l) => ((PRq.parseLine(l, false).conds.find((c) => c.kind === 'major') || {}).names || []).length), [0, 0]);
+  eq('…그렇다고 「재학」 하나로 ✓ 도 아니다 — 명단을 모르는 참여학과 줄은 모름 (리뷰 11-29 · 틀린 안심)',
+    ['전북대학교 앵커 Track Ⅰ-1 참여학과(부)에 소속된 재학생', 'LINC 사업 참여학과 재학생'].map((l) => MEq.fitDetail({ id: 't', name: 't', type: '교내', eligibility: { selective: true }, eligibilityLines: [l] }, base).met), [0, 0]);
 
   /* ⑧ 🔴 정답표 — 사람이 읽은 판정과 엔진이 같은가 (예방 장치).
      규칙을 고쳐 판정이 바뀌면 여기서 빨간불이 난다. 의도한 변화면 표를 다시 읽고

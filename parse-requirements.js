@@ -985,7 +985,9 @@ function parseNationality(t, isExclude) {
    (2026-08-24 전수 스윕에서 발견 — 동아시아연구장학생).
    ⚠️ `본교 재학생 (학부 및 대학원생)`처럼 **학부를 함께 적은 줄은 대학원 전용이 아니다** —
       학부생도 해당하므로 여기서 빼면 진짜 요건이 사라진다. */
-const GRAD_LABEL = /^\s*(일반)?\s*대학원\s?생?\s*[:：]|^\s*대학원\s?과정\s*[:：]|^\s*[(（]\s*(일반)?\s*대학원\s?생?\s*[)）]/;   // 괄호 꼴 `(학부생) 평점 1.88 이상 · (대학원생) 성적 3.5점 이상` 도 같은 표의 칸(11-29 화면 점검 · 학부생 ✕)
+const GRAD_LABEL = /^\s*(일반)?\s*대학원\s?생?\s*[:：]|^\s*대학원\s?과정\s*[:：]/;
+/* 괄호 꼴 `(학부생) 평점 1.88 이상 · (대학원생) 성적 3.5점 이상` 도 같은 표의 칸(11-29 화면 점검 · 학부생 ✕) — 단 줄이 대학원 과정을 말하면(`(대학원생) 석사과정 재학생`) 대상 문장이라 GRAD_BODY 가 본다(리뷰 · 대학원 전용 공고의 미달을 지킨다) */
+const GRAD_PAREN_LABEL = /^\s*[(（]\s*(일반)?\s*대학원\s?생?\s*[)）]/;
 const GRAD_BODY = /대학원\s?(석사|박사)?\s?과정|석사\s?(과정|학위)|박사\s?(과정|학위)|대학원\s?재학/;
 /* 🔴 **`대학생` 도 학부다** (2026-09-09 전수 대조에서 잡았다).
    여기에 `대학생` 이 없어서 아래 세 줄이 '대학원 전용'으로 읽혔다 — 셋 다 학부생도 대상인데,
@@ -1025,7 +1027,7 @@ function gradOnly(t) {
       🔴 되돌리려거든 온보딩에 학위 과정 칸을 먼저 만들 것. */
 function gradTarget(t) {
   const x = untag(t);
-  if (GRAD_LABEL.test(x)) return 'label';
+  if (GRAD_LABEL.test(x) || (GRAD_PAREN_LABEL.test(x) && !GRAD_BODY.test(x))) return 'label';
   return (GRAD_BODY.test(x) && !UNDERGRAD_TOO.test(x)) ? 'body' : null;
 }
 /* 이 줄이 학부생을 대상으로 말하는가. 🔴 판정은 위 UNDERGRAD_TOO **한 곳**에서만 한다 —
@@ -1892,6 +1894,7 @@ function unaskedAttr(text, conds, p) {
   /* 대상 목록 줄(parseDegree audienceWithStudents — 낱말이 전부 사람 무리임을 확인했다)의 `예비 창업자` 는 또 다른 길이지 학생에게 붙는 처지가 아니다 */
   if (cs.some((c) => c.audience)) return false;
   if (TERM_ATTR.test(t) && !cs.some((c) => c.kind === 'semester' && (c.leftMin != null || c.last))) return true;   // 학년으로 한쪽을 아는 줄(parseSemester)은 판정에 맡긴다(2026-10-15)
+  if (/참여\s?(?:학과|학부|전공)/.test(t)) return true;   // `앵커 Track Ⅰ-1 참여학과(부) 소속 재학생` — 명단은 붙임이라 어느 학과든 ✓ 를 못 준다(11-29 리뷰 · 학과 이름으로 읽던 ✕ 를 걷자 「재학」 하나로 ✓ 가 됐다)
   if (COLLEGE_ATTR.test(t) && !has('major')) return true;
   /* `(신입생) 관내 고등학교 졸업자` — 어느 고교를 나왔는지를 지역 조건으로 못 읽었으면 그 줄은 ✓ 가 아니다(2026-11-15 리뷰 · 고교 졸업을 대학 졸업으로 읽던 것을 고치자 신입생 하나로 ✓ 가 됐다) */
   if (LOCAL_HIGH.test(t) && !has('residence')) return true;
