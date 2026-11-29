@@ -28489,6 +28489,45 @@
    "from": "attach",
    "v": 2,
    "side": 360
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368194&mode=view&no=327": {
+   "at": "2026-11-29",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368158&mode=view&no=336": {
+   "at": "2026-11-29",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368093&mode=view&no=336": {
+   "at": "2026-11-29",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368084&mode=view&no=336": {
+   "at": "2026-11-29",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368061&mode=view&no=336": {
+   "at": "2026-11-29",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "post:전북대학교:220416": {
+   "at": "2026-11-29",
+   "school": "전북대학교",
+   "file": "data/news/img/03c300f685205ea7.webp",
+   "src": "https://www.jbnu.ac.kr/common/file.do?file=yw6qM/a52GV6rC0stiP6HGDXJnpI0tM1pxAHC5d3n1pGYFp7OnoHvpinZM2owwDGpLP3Stilth2Zl2AE96/LnA==",
+   "from": "body",
+   "v": 2,
+   "side": 360
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367962&mode=view&no=336": {
+   "at": "2026-11-29",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
   }
  },
  "srcSeen": {
@@ -30298,6 +30337,9 @@
    ],
    "https://www.jbnu.ac.kr/common/file.do?file=ShZJhs06sbH9XaKSSBs1YukHPKqtleiUvOuPgQF0ofa8ddd6ln0Hbt7aJ7eBCyiK": [
     "post:전북대학교:220379"
+   ],
+   "https://www.jbnu.ac.kr/common/file.do?file=yw6qM/a52GV6rC0stiP6HGDXJnpI0tM1pxAHC5d3n1pGYFp7OnoHvpinZM2owwDGpLP3Stilth2Zl2AE96/LnA==": [
+    "post:전북대학교:220416"
    ]
   },
   "강원대학교": {

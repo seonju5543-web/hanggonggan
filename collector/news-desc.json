@@ -8544,8 +8544,8 @@
    "desc": "우리 대학은 공식 마스코트 ‘수뭉이’의 데뷔 5주년을 맞아 온·오프라인 연계 이벤트 ‘수뭉이의 다섯돌’을 진행한다."
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368101&mode=view&no=339": {
-   "at": "2026-11-23",
-   "v": 2,
+   "at": "2026-11-29",
+   "v": 3,
    "desc": "이화여자대학교 “인간중심 인공지능연구원”은 2025년 교육부 대학기초연구소(G-LAMP)사업에 선정되어, (A)수리/통계 기반 AI 이론 연구, (B)초고신뢰 AI 기술 연구, (C)인간중심 융합 시스템 연구 분야…"
   },
   "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=142181&mode=view": {
@@ -8574,8 +8574,8 @@
    "desc": "모집 관련 자세한 사항은 아래의 모집공고를 참고하여 주시기 바랍니다. 1. 모집 관련 사항"
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368091&mode=view&no=337": {
-   "at": "2026-11-23",
-   "v": 2,
+   "at": "2026-11-29",
+   "v": 3,
    "desc": "이화여자대학교 경영전문대학원에서 다음과 같이 2027학년도 전기 2차 신입생을 모집합니다. 원서 접수 방법 및 자세한 사항은 아래 모집요강 및 포스터를 참고해주시기 바랍니다."
   },
   "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512367&mCode=MN095&mgr_seq=3&mode=view": {
@@ -8594,8 +8594,8 @@
    "desc": "특허법인 YNP는 국내외 유명 IT기업, 스타트업, 유니콘, 상장사를 대상으로 폭넓은 IP서비스를 제공하며 빠르게 성장하고 있는 특허법인입니다."
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368090&mode=view&no=336": {
-   "at": "2026-11-23",
-   "v": 2,
+   "at": "2026-11-29",
+   "v": 3,
    "desc": "모집전공 및 인원 1. 모집전공 가. 공공정책학전공(세부분야: 정치리더십, 공공관리 및 정책) 나. 언론·홍보·엔터테인먼트학전공"
   },
   "url:https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?paged=1&slug=2026%EB%85%84-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EB%B2%A0%EC%96%B4%EB%93%9C%ED%95%99%EB%B6%80%EB%8C%80%ED%95%99-%EA%B5%90%EC%96%91%EA%B5%90%EC%9C%A1%EC%9A%B4%EC%98%81%ED%8C%80-%EA%B3%84-4": {
@@ -10713,10 +10713,10 @@
    "desc": "1. 근무기간 : 2026. 12. 21. ~ 2027. 02. 28. 2. 모집직종 및 인원 : 식당 외 00명 근무요일 선불카드 발행 평일(월~금) 선불카드 발행 평일(월~금) 한빛식당 세척 및 퇴식구 담당…"
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368137&mode=view&no=350": {
-   "at": "2026-11-28",
+   "at": "2026-11-29",
    "v": 3,
    "err": "글 HTTP 404",
-   "tries": 2
+   "tries": 3
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368138&mode=view&no=340": {
    "at": "2026-11-27",
@@ -10789,10 +10789,10 @@
    "desc": "해저드리터러시융합교육연구소에서 근무할 계약직원을 다음과 같이 모집하오니 관심 있는 분들의 많은 지원 바랍니다."
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368131&mode=view&no=338": {
-   "at": "2026-11-28",
+   "at": "2026-11-29",
    "v": 3,
    "err": "글 HTTP 404",
-   "tries": 1
+   "tries": 2
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368093&mode=view&no=342": {
    "at": "2026-11-28",
@@ -10863,6 +10863,26 @@
    "at": "2026-11-29",
    "v": 3,
    "desc": "1. 중복교과목 선택입력 마감 : ~ 2026년 12월 14일(월) 23:59 까지"
+  },
+  "post:전북대학교:220416": {
+   "at": "2026-11-29",
+   "v": 3,
+   "desc": "2027학년도 2학기(가을학기) 미국 복수학위 파견에 관심 있는 학생들을 대상으로 온라인 설명회 참여 수요조사를 실시합니다. 참여를 희망하는 학생 여러분께서는 아래 내용을 확인하시고 설문에 응답해 주시기 바랍니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368093&mode=view&no=336": {
+   "at": "2026-11-29",
+   "v": 3,
+   "desc": "반드시 인증제 학점을 통하여 졸업학점이 충족되는 학생 은 아래 내용을 참고하여 기간 내 신청하시기 바랍니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368084&mode=view&no=336": {
+   "at": "2026-11-29",
+   "v": 3,
+   "desc": "※ 최근 외국인 유학생이 광고로 접한 불법 사설 환전소나 타인(지인을 사칭한 브로커)를 통하여 등록금을 납부하여, 보이스피싱 범죄에 연루되는 사례가 증가 하고 있습니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368118&mode=view&no=334": {
+   "at": "2026-11-29",
+   "v": 3,
+   "desc": "2027학년도 후기 학·석사 연계과정 및 학·석·박사통합 연계과정 선발을 아래와 같이 시행하오니, 지원을 희망하는 학생은 첨부파일을 확인하여 신청하시기 바랍니다."
   }
  }
 }
