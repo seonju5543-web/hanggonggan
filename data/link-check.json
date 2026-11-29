@@ -1,11 +1,7 @@
 {
- "updatedAt": "2026-11-28T18:09:10.714Z",
+ "updatedAt": "2026-11-29T17:04:20.926Z",
  "v": 1,
  "bad": {
-  "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11401": {
-   "v": "gone",
-   "at": "2026-11-29"
-  },
   "https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01": {
    "v": "other",
    "at": "2026-11-29"
