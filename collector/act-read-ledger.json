@@ -171,5 +171,46 @@
     }
    ]
   }
+ },
+ "act-0smro3b": {
+  "name": "화학사고 초동대응 현장지원 서비스, 공공 인공지능 대전환 경진대회서 우수상",
+  "hash": "69863ec01a7c814e",
+  "tries": 0,
+  "done": true,
+  "usd": 0.0776,
+  "at": "2026-11-29",
+  "mode": "ai",
+  "raw": {
+   "title": "화학사고 초동대응 현장지원 서비스, 공공 인공지능 대전환 경진대회서 우수상",
+   "host": "",
+   "eligibility": [],
+   "excludes": [],
+   "priority": [],
+   "amount": [],
+   "deadline": {
+    "date": "",
+    "quote": ""
+   },
+   "apply": [],
+   "documents": [],
+   "notes": [],
+   "multi": false,
+   "unreadable": true,
+   "attachments": [
+    {
+     "tag": "A1",
+     "role": "other",
+     "formStart": "",
+     "why": "참가자 모집 공고가 아니라, 이미 끝난 2026년 공공 AI 대전환 챌린지에서 화학물질안전원이 우수상을 받았다는 결과 보도자료입니다."
+    },
+    {
+     "tag": "A2",
+     "role": "other",
+     "formStart": "",
+     "why": "A1과 같은 수상 결과 보도자료를 PDF에서 기계로 읽은 글자로, 모집 내용이 없습니다."
+    }
+   ]
+  },
+  "unreadable": true
  }
 }
