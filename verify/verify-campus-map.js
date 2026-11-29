@@ -32,7 +32,7 @@ const base = {
 const MY_FILE = ME.mapFileFor(S);
 const tag = (id, t, n, note) => ({ id, t, n, ...(note ? { note: true } : {}), q: [{ text: `${t} 근거 문장`, url: `https://blog.example/${id}`, src: '블로그' }] });
 const place = (i, cat) => ({
-  id: `p-${cat}-${i}`, name: `${cat === 'cafe' ? '시험카페' : '시험포차'}${i}`, category: '카페,디저트>카페', address: `서울 마포구 서교동 ${i}`, tel: `02-000-000${i}`,
+  id: `p-${cat}-${i}`, name: `${{ cafe: '시험카페', food: '시험식당' }[cat] || '시험포차'}${i}`, category: '카페,디저트>카페', address: `서울 마포구 서교동 ${i}`, tel: `02-000-000${i}`,
   lat: 37.551 + i * 0.0004, lng: 126.923, dist: 100 + i * 80, zone: i % 2 ? 'st:홍대입구역' : 'gate',
   reviews: { blog: 100 - i, cafe: 5, latest: '2026-10-01' },
   tags: [tag('late', '늦게까지 영업', 5), tag('outlet', '콘센트 있음', 3), tag('wait', '웨이팅 있을 때가 있음', 2, true)],
@@ -41,7 +41,7 @@ const place = (i, cat) => ({
 const FIXTURE = {
   v: 1, school: S, updatedAt: '2026-11-29', gate: { name: S, lat: 37.5509, lng: 126.9255 },
   zones: [{ id: 'gate', name: '정문 앞' }, { id: 'st:홍대입구역', name: '홍대입구역' }],
-  cats: { cafe: MP.rankCategory(Array.from({ length: 14 }, (_, i) => place(i, 'cafe'))), bar: MP.rankCategory(Array.from({ length: 3 }, (_, i) => place(i, 'bar'))), meet: [] },
+  cats: { cafe: MP.rankCategory(Array.from({ length: 14 }, (_, i) => place(i, 'cafe'))), bar: MP.rankCategory(Array.from({ length: 3 }, (_, i) => place(i, 'bar'))), food: MP.rankCategory(Array.from({ length: 4 }, (_, i) => place(i, 'food'))) },
 };
 
 async function fresh(browser, profile, mode) {
@@ -82,7 +82,7 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     eq('① 홈 — 그림 칸에 「학교 주변」 하나 · 옛 홈 구역(#home-map)은 없다', [gos.includes('map'), await page.$('#home-map') === null], [true, true]);
     await openMap(page);
     const v = await page.evaluate(() => { const m = document.getElementById('map-view'); const r = m.getBoundingClientRect(); return { shown: !m.hidden, full: Math.round(r.height) >= innerHeight - 1, chips: [...m.querySelectorAll('.map-chip')].map((c) => c.textContent + (c.classList.contains('active') ? '*' : '')), frame: !!m.querySelector('#map-frame'), back: !!m.querySelector('[data-map-close]') }; });
-    eq('② 누르면 지도 화면이 가득 — 뒤로 · 갈래 칩(카페 켜짐 · 과팅 0곳은 칩 없음) · 지도', v, { shown: true, full: true, chips: ['카페*', '술집'], frame: true, back: true });
+    eq('② 누르면 지도 화면이 가득 — 뒤로 · 갈래 칩 카페·맛집·술집(카페 켜짐 · 과팅 장소 없음) · 지도', v, { shown: true, full: true, chips: ['카페*', '맛집', '술집'], frame: true, back: true });
     await page.waitForTimeout(600);
     eq('  지도에 상위 10곳을 번호 핀으로 보낸다', await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins), '10');
     let cards = await panelCards(page);
@@ -128,7 +128,10 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.click('#map-view [data-map-cat="bar"]');
     await page.waitForTimeout(400);
     const head = await page.$eval('#map-view .map-panel-title', (h) => h.textContent);
-    eq(`③ ${label}: 술집 칩이 잠겨 눌러도 카페 목록 그대로 · 오류 없음`, [lock, head, errors], [true, '카페 상위 10곳', []]);
+    await page.click('#map-view [data-map-cat="food"]');
+    await page.waitForTimeout(400);
+    const food = await page.$eval('#map-view .map-panel-title', (h) => h.textContent);
+    eq(`③ ${label}: 술집 칩이 잠겨 눌러도 카페 목록 그대로 · 맛집은 열린다 · 오류 없음`, [lock, head, food, errors], [true, '카페 상위 10곳', '맛집 상위 4곳', []]);
     await ctx.close();
   }
 

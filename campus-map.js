@@ -4,7 +4,7 @@
    계획서 docs/designs/student-map-plan.md · 결정 1~7 은 전부 추천안 A(11-29 "전부 추천안으로 진행해").
    화면 모양(11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고 … 처음부터 보이게 하지 말고"):
      홈에는 그림 칸 하나(HERO_TILES 의 go:'map')만 — 갈래·목록을 홈에 펼쳐 두지 않는다.
-     누르면 지도 화면이 가득 뜬다 — 위: 뒤로 + 갈래 칩(카페·술집·과팅 장소) · 가운데: 지도(상위 10곳 번호 핀) ·
+     누르면 지도 화면이 가득 뜬다 — 위: 뒤로 + 갈래 칩(카페·맛집·술집 — 11-29 「과팅 장소」를 빼고 「맛집」) · 가운데: 지도(상위 10곳 번호 핀) ·
      아래: 접힌 목록 판(머리 + 1위 카드 하나) → 머리를 누르면 펼쳐져 구역 칩 + 가게 카드 전부.
      카드·핀을 누르면 가게 시트(재학생 의견 → 리뷰에서 모은 특징 → 기본 정보) — 내리면 지도 화면으로 돌아온다.
    데이터 — data/map/<학교키>.json (로봇 collector/map-collect.mjs · 이름은 match-engine mapFileFor) · 규칙은 map-places.js 한 곳.
@@ -13,7 +13,7 @@
       지도는 map.html(그 페이지에만 네이버 주소 허용)을 iframe 으로 띄우고 postMessage 로만 주고받는다(같은 출처만).
       열쇠(map-config.js naverClientId)가 비면 지도 칸이 비고 목록 판이 펼쳐진 채로 뜬다.
    🔴 학생 화면 스위치(map-config.js enabled) — 개발자 승인 전까지 false: 그림 칸도 없고 파일도 받지 않는다.
-   🔴 술집·과팅 장소는 성인 프로필만(결정 3 · MapPlaces.isAdult — 출생 연도를 모르면 안 보인다).
+   🔴 술집은 성인 프로필만(결정 3 · MapPlaces.isAdult — 출생 연도를 모르면 안 보인다).
    🔴 로봇이 모은 특징을 학생이 쓴 글처럼 부르지 않는다(결정 1) — 「리뷰 n건에서 모은 특징」. 재학생 의견 칸은 비어 있으면 비어 있다고만.
    의존 — app.js($·esc·toast·state·cardShellHtml·safeUrl·openSheetShell·sheetBack·rerenderVisible) · map-places.js · map-config.js · match-engine.js(mapFileFor).
    ============================================================ */

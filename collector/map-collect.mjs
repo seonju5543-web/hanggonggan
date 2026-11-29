@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* 학생지도 — 대학가 가게 모으기 로봇 (2026-11-29 개발자 지시 · 계획서 docs/designs/student-map-plan.md)
 
-   학교마다: 정문 좌표 → 가까운 역(대학가 구역의 기준점) → 갈래(카페·술집·과팅 장소)별 가게 후보 →
+   학교마다: 정문 좌표 → 가까운 역(대학가 구역의 기준점) → 갈래(카페·맛집·술집 — 11-29 「과팅 장소」를 빼고 「맛집」)별 가게 후보 →
    가게마다 블로그·카페 글 발췌 → 특징 꼬리표·요약·처음 점수(map-places.js 한 곳) → data/map/<학교키>.json
 
    🔴 쓰는 곳은 **정식 검색 API 뿐**이다(NAVER API HUB — 지역·블로그·카페글 검색 · 열쇠 NAVER_CLIENT_ID/SECRET).
@@ -55,23 +55,6 @@ export function dongOf(address) {
   const m = /\s(\S+?(?:동|가|읍|면))(?:\s|\d|$)/.exec(' ' + String(address || ''));
   return m ? m[1] : '';
 }
-/** 가게 이름의 몸통 — 「○○ 공릉역점」 → 「○○」 (과팅 글에서 이름을 찾을 때) */
-export function coreName(name) {
-  const n = MP.clean(name);
-  const cut = n.replace(/\s*\S+점$/, '').trim();
-  return cut.length >= 2 ? cut : n;
-}
-/** 글 묶음에서 이 가게 이름이 나온 글 수(띄어쓰기 무시) — 두 글자 이름은 우연히 겹치기 쉬워 세지 않는다 */
-export function mentionCount(posts, name) {
-  const key = coreName(name).replace(/\s+/g, '');
-  if (key.length < 3) return 0;
-  const seen = new Set();
-  for (const p of posts || []) {
-    const text = (MP.clean(p.title) + ' ' + MP.clean(p.text)).replace(/\s+/g, '');
-    if (p.url && text.includes(key)) seen.add(p.url);
-  }
-  return seen.size;
-}
 /** 검색 이름 — 「서울과학기술대학교」 → 「서울과학기술대」 · 「연세대학교 미래캠퍼스」 → 「연세대 미래캠퍼스」 (+ 설정의 별칭) */
 export function searchNames(school, alias = {}) {
   const short = String(school).replace(/대학교/, '대').trim();
@@ -120,17 +103,16 @@ export function toPosts(json, src) {
   })).filter((p) => p.url);
 }
 /** 가게 하나 마무리 — 꼬리표·요약·학생 언급 (점수는 갈래 안 순위가 필요해 buildCategory 에서) */
-export function finishPlace(cand, rev, { names = [], meetPosts = [] } = {}) {
+export function finishPlace(cand, rev, { names = [] } = {}) {
   const posts = [...(rev.blogPosts || []), ...(rev.cafePosts || [])];
   const nameRe = names.length ? new RegExp(names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')) : null;
   const studentPosts = new Set(posts.filter((p) => { const t = MP.clean(p.title) + ' ' + MP.clean(p.text); return MP.STUDENT_WORD.test(t) || (nameRe && nameRe.test(t)); }).map((p) => p.url)).size;
   const latest = posts.map((p) => p.date).filter(Boolean).sort().pop() || '';
-  return { ...cand, reviews: { blog: rev.blogTotal || 0, cafe: rev.cafeTotal || 0, latest }, studentPosts, meetMention: mentionCount(meetPosts, cand.name), posts };
+  return { ...cand, reviews: { blog: rev.blogTotal || 0, cafe: rev.cafeTotal || 0, latest }, studentPosts, posts };
 }
 /** 한 갈래 — 꼬리표 · 순위 점수 · 차례 · 앞 KEEP 곳 */
 export function buildCategory(cat, places, { asOf } = {}) {
   let rows = places.map((p) => ({ ...p, tags: MP.extractTags(p.posts, cat) }));
-  if (cat === 'meet') rows = rows.filter(MP.meetEligible);
   const ranks = MP.popRanks(rows.map((p) => MP.reviewCount(p)));
   rows = rows.map((p, i) => {
     const score = MP.scorePlace(p, { cat, asOf, popRank: ranks[i] });
@@ -224,15 +206,12 @@ async function collectSchool(school, { search, cfg, today, log }) {
     revCache.set(cand.key, rev);
     return rev;
   };
-  /* 과팅 글 — 학교마다 한 번 (가게 이름이 직접 나온 곳을 찾는다) */
-  const meetPosts = [];
-  for (const q of [`${head} 과팅`, `${head} 미팅 술집`]) meetPosts.push(...toPosts(await search('blog', q, { display: 50, sort: 'sim' }), '블로그'));
   const cats = {};
   for (const c of MP.CATS) {
     const rows = [];
     for (const cand of candByCat[c.key]) {
       const rev = await reviewsOf(cand);
-      const placed = finishPlace(cand, rev, { names, meetPosts });
+      const placed = finishPlace(cand, rev, { names });
       placed.zone = assignZone(placed, gate, zones);
       delete placed.hits;
       rows.push(placed);

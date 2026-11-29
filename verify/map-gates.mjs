@@ -44,15 +44,16 @@ export async function runMapGates(eq) {
   eq('  처음 점수 = 리뷰 인기 35 + 조건 + 학생 언급 + 가까움 + 최근(100 넘지 않음)', [s1.parts, s1.total <= 100], [{ pop: 35, fit: 14, student: 3, near: 15, fresh: 10 }, true]);
   eq('  리뷰 글 수 순위: 0건은 0 · 가장 많은 곳 1', MP.popRanks([0, 5, 10, 10]), [0, 1 / 3, 1, 1]);
 
-  /* ④ 과팅 장소 — 「과팅」 글에 이름이 나왔거나 룸·단체석·게임이 확인된 곳만 */
-  eq('과팅 장소: 근거 없는 곳은 싣지 않는다', [MP.meetEligible({ tags: [{ id: 'cheap', n: 3 }] }), MP.meetEligible({ meetMention: 1 }), MP.meetEligible({ tags: [{ id: 'private', n: 2 }] })], [false, true, true]);
-  eq('  과팅 글에서 가게 이름 찾기(띄어쓰기 무시 · 지점 이름 떼고)', R.mentionCount([post('u1', '홍대 과팅은 무슨무슨 포차에서'), post('u2', '무슨무슨포차 최고')], '무슨무슨 포차 홍대점'), 2);
+  /* ④ 맛집(11-29 개발자 지시 — 「과팅 장소」를 빼고 넣었다) — 혼밥·양·가성비가 맛집의 조건 꼬리표 · 과팅 갈래는 없다 */
+  eq('맛집: 혼밥·양 많음 꼬리표 · 카페엔 혼밥 꼬리표 없음 · 갈래는 카페·맛집·술집(과팅 없음)',
+    [tagIds([post('a', '혼밥하기 좋아요'), post('b', '혼자 먹기 편함')], 'food').includes('solo'), tagIds([post('a', '양이 많아요'), post('b', '푸짐하게 나옴')], 'food').includes('portion'),
+      tagIds([post('a', '혼밥하기 좋아요'), post('b', '혼자 먹기 편함')], 'cafe').includes('solo'), MP.CATS.map((c) => c.key), typeof MP.meetEligible], [true, true, false, ['cafe', 'food', 'bar'], 'undefined']);
 
   /* ⑤ 학생 의견 비중(결정 5) · 성인만(결정 3) */
   eq('학생 의견 비중: 5명 미만 0 · 5명 50% · 20명 이상 90%', [MP.studentWeight(4), MP.studentWeight(5), MP.studentWeight(20), MP.studentWeight(99)], [0, 0.5, 0.9, 0.9]);
   const now = new Date('2026-11-29');
   eq('성인 판정: 출생 연도를 모르면 성인이 아니다 · 연 나이 19', [MP.isAdult({}, now), MP.isAdult({ birthYear: 2007 }, now), MP.isAdult({ birthYear: 2008 }, now)], [false, true, false]);
-  eq('  술집·과팅 장소는 성인이 아니면 잠긴다 · 카페는 열린다', MP.catsFor({ birthYear: 2010 }, now).map((c) => [c.key, c.locked]), [['cafe', false], ['bar', true], ['meet', true]]);
+  eq('  술집은 성인이 아니면 잠긴다 · 카페·맛집은 열린다', MP.catsFor({ birthYear: 2010 }, now).map((c) => [c.key, c.locked]), [['cafe', false], ['food', false], ['bar', true]]);
 
   /* ⑥ 로봇 순수 함수 */
   eq('로봇: 지역 검색 좌표(WGS84×1e7) → 위도·경도 · 옛 카텍·국내 밖은 버린다',
@@ -93,8 +94,8 @@ export async function runMapGates(eq) {
   const rel = ME.mapFileFor('홍익대학교');
   const doc = JSON.parse(fs.readFileSync(path.join(tmp, rel), 'utf8'));
   const cafes = doc.cats.cafe;
-  eq('로봇 끝까지: 학교 파일을 쓰고 카페 상위 10곳만 top · 술집·과팅은 근거가 없으면 비어 있다',
-    [r1.wrote, cafes.filter((p) => p.top).length, doc.cats.bar.length, doc.cats.meet.length], [[rel], 10, 0, 0]);
+  eq('로봇 끝까지: 학교 파일을 쓰고 카페 상위 10곳만 top · 후보가 없는 맛집·술집은 비어 있다 · 과팅 갈래 없음',
+    [r1.wrote, cafes.filter((p) => p.top).length, doc.cats.food.length, doc.cats.bar.length, 'meet' in doc.cats], [[rel], 10, 0, 0, false]);
   eq('  모든 꼬리표에 근거 2건 이상 · 발췌 80자 이하 · 글 전문(posts)·내부 열쇠(key)는 파일에 없다',
     [cafes.every((p) => p.tags.every((t) => t.n >= MP.MIN_EVIDENCE && t.q.every((x) => x.text.length <= 80))), cafes.some((p) => 'posts' in p || 'key' in p)], [true, false]);
   eq('  구역·정문 좌표가 있다 · 색인 파일', [doc.gate.lat > 37, doc.zones.some((z) => z.id === 'st:홍대입구역'), fs.existsSync(path.join(tmp, 'data/map/index.json'))], [true, true, true]);
