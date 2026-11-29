@@ -590,7 +590,7 @@ function trimStars(t) {
   const x = String(t || '').replace(/^\u2605+\s*/, '').replace(/\s*\u2605+$/, '').trim();   // \u2605 = 검은 별 · \u2606 = 흰 별 — 그림 기호는 \u 로 적는다(화면 말투 관문 ui-tone 이 Node 판에 따라 이모지로 센다 · app-sheet 와 같은 관례)
   return /[\u2605\u2606]/.test(x) ? String(t || '') : x;
 }
-const BOARD_HEAD_ANY = /^(?:공통|일반공지)\s+(?=\S)/;
+const BOARD_HEAD_ANY = /^(?:(?:공통|일반공지)\s+(?=\S)|[(（]\s*끌어올림\s*[)）]\s*)/;   // 「(끌어올림)」 — 글을 목록 위로 다시 올린 표식(11-29 화면 점검 · 전북대)
 const BOARD_HEAD_BY_HOST = [[/(?:^|\.)ssu\.ac\.kr$/, /^장학\s+(?=\S)/]];
 function stripBoardHead(title, url) {
   const before = String(title || '').trim();
