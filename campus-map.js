@@ -19,10 +19,13 @@ let mapFileLoaded = null;     // 받은(또는 받으려 한) 파일 이름
 let mapView = { cat: 'cafe', zone: '' };
 const MAP_FRAME_ORIGIN = location.origin;
 
+/* 학생 화면 스위치 — 개발자 승인 전까지 꺼 둔다(map-config.js enabled) */
+function mapEnabled() { return typeof MAP_CONFIG !== 'undefined' && !!(MAP_CONFIG && MAP_CONFIG.enabled); }
 function mapConfigured() { return typeof MAP_CONFIG !== 'undefined' && !!(MAP_CONFIG && MAP_CONFIG.naverClientId); }
 
 /* 학교가 정해지거나 바뀌면 그 학교 파일을 받는다 — 404 면 조용히 홈 줄을 숨긴다(지도가 없는 학교) */
 function loadMapIfSchoolChanged() {
+  if (!mapEnabled()) return;
   const p = state.profile;
   const file = p && p.school && typeof mapFileFor === 'function' ? mapFileFor(p.school) : null;
   if (file === mapFileLoaded) return;
@@ -45,14 +48,14 @@ function mapCats() { return MapPlaces.catsFor(state.profile); }
 
 /* 홈 줄 — 갈래 셋(가게가 있는 갈래만). 데이터가 없으면 '' (구역째 숨긴다 — 첫 화면에 빈 안내를 두지 않는다) */
 function homeMapHtml() {
-  if (!state.profile || !mapDoc) return '';
+  if (!mapEnabled() || !state.profile || !mapDoc) return '';
   const cats = mapCats().filter((c) => mapPlaces(c.key).length);
   if (!cats.length) return '';
   const tiles = cats.map((c) => {
     const first = mapPlaces(c.key)[0];
     return `<button type="button" class="map-tile${c.locked ? ' is-locked' : ''}" data-map-cat="${esc(c.key)}">
       <span class="map-tile-label">${esc(c.label)}</span>
-      <span class="map-tile-sub">${c.locked ? '성인 프로필에서 보여요' : esc(first ? first.name : '')}</span>
+      <span class="map-tile-sub">${c.locked ? '만 19세 이상' : esc(first ? first.name : '')}</span>
     </button>`;
   }).join('');
   return `<div class="section-head"><h3>우리 학교 주변</h3></div><div class="map-tiles">${tiles}</div>`;

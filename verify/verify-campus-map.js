@@ -50,6 +50,8 @@ async function fresh(browser, profile, mode) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  /* 스위치(map-config.js enabled)는 승인 전까지 false — 화면 규칙은 켠 상태로 잰다 · mode 'off' 는 진짜 파일 그대로(꺼짐) */
+  if (mode !== 'off') await page.route('**/map-config.js*', (route) => route.fulfill({ status: 200, contentType: 'application/javascript', body: "const MAP_CONFIG = { enabled: true, naverClientId: '' };" }));
   await page.route(`**/${MY_FILE}*`, (route) => (mode === '404'
     ? route.fulfill({ status: 404, body: 'no' })
     : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) })));
@@ -100,7 +102,7 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.click('#home-map [data-map-cat="bar"]');
     await page.waitForTimeout(500);
     const opened = await page.$$eval('#detail-sheet [data-map-place]', (els) => els.length);
-    eq(`② ${label}: 술집 칸은 「성인 프로필에서 보여요」 · 눌러도 목록이 안 열린다 · 오류 없음`, [bar, opened, errors], ['술집 성인 프로필에서 보여요', 0, []]);
+    eq(`② ${label}: 술집 칸은 「만 19세 이상」 · 눌러도 목록이 안 열린다 · 오류 없음`, [bar, opened, errors], ['술집 만 19세 이상', 0, []]);
     await ctx.close();
   }
 
@@ -109,6 +111,20 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     const { page, errors, ctx } = await fresh(browser, { ...base, birthYear: 2003 }, '404');
     eq('① 홈 줄째 숨는다 · 오류 없음', [await page.$eval('#home-map', (b) => b.hidden), errors], [true, []]);
     await ctx.close();
+  }
+
+  console.log('■ 스위치가 꺼져 있으면(승인 전 · map-config.js enabled:false) — 파일이 있어도 홈 줄이 없고 받지도 않는다');
+  {
+    let asked = 0;
+    const ctx0 = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    await ctx0.addInitScript((p) => { localStorage.setItem('handaejang.v1', JSON.stringify({ profile: p, applications: [], docs: {}, notify: {} })); }, { ...base, birthYear: 2003 });
+    const page = await ctx0.newPage();
+    await page.route('**/map-config.js*', (route) => route.fulfill({ status: 200, contentType: 'application/javascript', body: "const MAP_CONFIG = { enabled: false, naverClientId: '' };" }));
+    await page.route(`**/${MY_FILE}*`, (route) => { asked += 1; route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) }); });
+    await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(1200);
+    eq('⑥ 꺼짐: 홈 줄 숨김 · 가게 파일을 받지 않는다', [await page.$eval('#home-map', (b) => b.hidden), asked], [true, 0]);
+    await ctx0.close();
   }
 
   await browser.close();

@@ -99,8 +99,10 @@ export async function runMapGates(eq) {
     [cafes.every((p) => p.tags.every((t) => t.n >= MP.MIN_EVIDENCE && t.q.every((x) => x.text.length <= 80))), cafes.some((p) => 'posts' in p || 'key' in p)], [true, false]);
   eq('  구역·정문 좌표가 있다 · 색인 파일', [doc.gate.lat > 37, doc.zones.some((z) => z.id === 'st:홍대입구역'), fs.existsSync(path.join(tmp, 'data/map/index.json'))], [true, true, true]);
   const before = fs.readFileSync(path.join(tmp, rel), 'utf8');
-  await R.runMap({ root: tmp, today: '2026-12-09', fetchImpl: async () => ({ ok: false, status: 500, json: async () => ({}) }), env, log: () => {} });
+  const r401 = await R.runMap({ root: tmp, today: '2026-12-09', all: true, fetchImpl: async () => ({ ok: false, status: 401, json: async () => ({}) }), env, log: () => {} });
   eq('  검색이 막힌 날(0곳)은 옛 파일을 덮지 않는다', fs.readFileSync(path.join(tmp, rel), 'utf8'), before);
+  eq('  열쇠 점검: 종류마다 한 번 물어 응답을 적고, 지역 검색이 막히면 학교를 돌지 않는다(헛검색 없음)',
+    [r401.stats.calls, r401.report.some((l) => /^열쇠 점검: local ❌ 응답 401/.test(l)), r401.report.some((l) => /🙋 지역 검색\(local\)이 막혀/.test(l))], [R.PROBE_KINDS.length, true, true]);
   const off = await R.runMap({ root: tmp, today: '2026-12-09', fetchImpl: fakeFetch, env: {}, dry: true, log: () => {} });
   eq('  열쇠가 없으면 꺼짐(검색하지 않는다)', off.report.some((l) => /열쇠 없음/.test(l)), true);
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -116,6 +118,7 @@ export async function runMapGates(eq) {
   eq('  🔴 화면이 로봇 특징을 「학생 리뷰」·「후기」라 부르지 않는다 · 「리뷰 n건에서 모은 특징」', [/학생 ?리뷰|재학생 리뷰|후기/.test(cm), /에서 모은 특징/.test(cm)], [false, true]);
   eq('  홈을 그릴 때 부른다 · 지도는 같은 출처의 말만 듣는다', [/renderHomeMap\(\)/.test(app), /e\.origin !== MAP_FRAME_ORIGIN/.test(cm), /e\.origin !== ORIGIN/.test(read('map-frame.js'))], [true, true, true]);
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
+  eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /!mapEnabled\(\) \|\|/.test(cm)], [true, true, true]);
   eq('  지도 Client ID 자리가 있다(비면 지도 칸 없이 목록만 · Secret 은 두지 않는다)', [/naverClientId/.test(read('map-config.js')), /secret/i.test(read('map-config.js').replace(/Client Secret 은 여기 넣지 않는다/, ''))], [true, false]);
 
   /* ⑨ 워크플로 — push-to-run 은 branches · 배포 감시 목록 · 라이브 점검 */

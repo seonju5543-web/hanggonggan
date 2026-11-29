@@ -25,6 +25,7 @@ const MP = require('../map-places.js');
 const { mapFileFor, noticeFileKey } = require('../match-engine.js');
 const SERVED_SCHOOLS = require('../match-engine.js').SERVED_SCHOOLS;   // 수집 학교 목록 한 곳(앱·알림·발행 공용)
 
+export const PROBE_KINDS = ['local', 'blog', 'cafearticle', 'webkr'];
 export const SEARCH_BASE = process.env.MAP_SEARCH_BASE || 'https://naverapihub.apigw.ntruss.com/search/v1/';
 const NOTE = '학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.';
 const GATE_NEAR_M = 400;      // 이 안이면 「정문 앞」
@@ -265,7 +266,17 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   const search = makeSearch({ keys, fetchImpl, stats, max: cfg.searchMax || 6000, log, gapMs: env.MAP_SEARCH_GAP_MS != null ? Number(env.MAP_SEARCH_GAP_MS) : 110 });
   const budget = makeBudget(Number(env.MAP_COLLECT_MS || 25 * 60000));
   const wrote = [], rows = [];
-  for (const school of targets) {
+  /* 열쇠 점검 — 검색 종류마다 한 번씩 물어 응답을 리포트에 적는다(2026-11-29 첫 실행: 지역 검색 401 · 원인은 이 줄로 가린다).
+     웹문서(webkr)는 층2 사냥꾼이 같은 열쇠로 쓰는 길이라 비교 기준이다. 지역 검색이 막히면 학교를 돌지 않는다(헛검색 방지) */
+  const probe = {};
+  for (const kind of PROBE_KINDS) {
+    const j = await search(kind, '카페', { display: 1 });
+    probe[kind] = j ? '✅' : `❌ ${(stats.byKind[kind] || {}).last || '실패'}`;
+  }
+  lines.push(`열쇠 점검: ${PROBE_KINDS.map((k) => `${k} ${probe[k]}`).join(' · ')}`, '');
+  const localOk = probe.local === '✅';
+  if (!localOk) lines.push('🙋 지역 검색(local)이 막혀 학교를 돌지 않았습니다 — NAVER API HUB 콘솔에서 이 열쇠(NAVER_CLIENT_ID)에 「지역 검색」 사용 신청이 되어 있는지 확인해 주세요(웹문서가 ✅ 면 열쇠 자체는 살아 있습니다).', '');
+  for (const school of localOk ? targets : []) {
     if (budget.expired() || !budget.hasRoom(90000) || stats.calls >= (cfg.searchMax || 6000) - 300) { rows.push(`| ${school} | ⏭ 예산·상한 — 다음 실행 |  |`); continue; }
     log(`■ ${school}`);
     let res;

@@ -5545,8 +5545,8 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
    홈 「우리 학교 주변」 갈래 칸 · 시트 안 지도 칸(map.html iframe) · 가게 시트의 특징 꼬리표. 카드는 공고 카드 한 벌(.sch-card) 그대로 */
 .home-map { margin-top: var(--sp-4); }
 .map-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
-.map-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
-.map-tile-label { font-size: var(--t-md); font-weight: 700; color: var(--text); }
+.map-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
+.map-tile-label { font-size: var(--t-md); font-weight: 700; color: var(--text); white-space: nowrap; }
 .map-tile-sub { max-width: 100%; font-size: var(--t-xs); color: var(--text-weak); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map-tile.is-locked .map-tile-label { color: var(--text-weak); }
 .map-cats { margin-top: var(--sp-3); }
