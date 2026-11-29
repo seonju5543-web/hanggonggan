@@ -1,6 +1,6 @@
 {
  "school": "세종대학교",
- "updatedAt": "2026-11-28",
+ "updatedAt": "2026-11-29",
  "items": [
   {
    "title": "2027년도 세종아트갤러리 상반기 (27년 3월 1일 ~ 27년 8월 31일) 대관 신청 안내",
@@ -143,28 +143,6 @@
    "foundAt": "2026-11-10",
    "thumb": "data/news/img/884c8d75a0b637fc.webp",
    "desc": "기초학력증진 프로그램 with 풀리캠퍼스 기초학력증진 프로그램 with 풀리캠퍼스는 기초 과목(수학, 물리, 화학, 생명과학, 파이썬)에 대해 풀리캠퍼스 진단평가 기반의 개인별 맞춤학습을 제공하여 세종대학교 학생의…"
-  },
-  {
-   "title": "[신청] 26-2 기초학력증진 프로그램 4차 (10/26~11/29)",
-   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=895312&article.offset=0&articleLimit=10",
-   "postedAt": "2026-10-28",
-   "school": "세종대학교",
-   "campus": "",
-   "src": "8a741b47",
-   "foundAt": "2026-10-29",
-   "thumb": "data/news/img/1795362a15e113ef.webp",
-   "desc": "기초학력증진 프로그램은 온라인 진단평가 결과를 토대로 학습자의 수준을 분석하고 이에 따른 수준별 맞춤 학습 콘텐츠와 체계적인 학습 지원을 통해 기초역량을 강화할 수 있는 프로그램입니다."
-  },
-  {
-   "title": "[신청] 26-2 (2~4학년)비대면 그룹컨설팅 (10/19~11/15) / (1~4학년)온라인 셀프 학습컨설팅 프로그램",
-   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=895311&article.offset=0&articleLimit=10",
-   "postedAt": "2026-10-28",
-   "school": "세종대학교",
-   "campus": "",
-   "src": "8a741b47",
-   "foundAt": "2026-10-29",
-   "thumb": "data/news/img/9a050f727cfe51da.webp",
-   "desc": "2~4학년 비대면 그룹 학습컨설팅 이 현재 접수 진행 중이며(~11/15) 1학년/2~4학년의 온라인 셀프 학습컨설팅 또한 현재 접수 연장하여 진행 중(~11/30) 입니다."
   }
  ]
 }
