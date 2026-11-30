@@ -16,6 +16,8 @@ import { readStore, daysSince, browserBodyDue, TEXT_WAIT_DAYS } from './act-text
 import { attachmentText } from './attachment-text.mjs';
 import { fileHash16 } from './attach-role-ai.mjs';
 import { fileNameIn } from './attachment-link.mjs';
+import { createRequire } from 'node:module';
+import { askRules } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서 — 장학금 지시문과 같은 글(2026-11-30)
 
 /* 파일 이름 바꾸기 — 왼쪽은 로봇 본편에 적힌 장학금 파일, 오른쪽은 `--activities` 일 때 그 자리에서 읽고 쓰는 활동 파일(로봇의 자리 collector/ 기준).
    🔴 로봇이 쓰는 파일은 전부 여기 있어야 한다 — 빠진 파일은 활동 실행이 장학금 것을 덮어쓴다(관문이 로봇 본편에서 쓰는 파일을 뽑아 견준다).
@@ -160,6 +162,7 @@ export const ACT_REVIEW_SYSTEM = `대학생 대외활동·공모전 모집 글�
    - why: 그렇게 본 까닭을 한 문장으로(어느 쪽의 무엇이 문제인지).
    원본이 어느 첨부인지 적혀 있지 않은 사본은, 원문에서 내용이 같은 첨부를 찾아 그것과 대조합니다(없으면 사본 자체만 보고 판정). 파일로 오지 않은 사본은 내지 않습니다.
 4. summary — 무엇을 고쳤는지 한두 문장으로(고친 것이 없으면 「고친 것 없음」).
+${askRules(createRequire(import.meta.url)('../elig-ask.js').TRAIT_LABEL, '참가 자격')}
 
 카드와 첨부 구분의 규칙은 앞 단계와 같습니다.
 
