@@ -1,10 +1,6 @@
-# 공고문 서식 쪽 떼기 — 2026-11-29
+# 공고문 서식 쪽 떼기 — 2026-11-30
 
-대상 64건 · 서식 쪽 찾아 뗀 것 2건 · 서식 쪽 없음 51건 · 못 함 1건 · 그대로(바뀜 없음) 75건 · 예산에 남은 것 0건 · 마감 지나 지운 것 0건 (예산 240초)
-
-## 뗀 것
-- auto-363detailviewdocategory6 · (끌어올림)[앵커사업단] 근로장학생 모집 안내 (~11/30(월) 모집 마감) — elig-1mq447-1.hwp 의 2~7쪽 (6쪽)
-- auto-363detailviewdocategory6 · (끌어올림)[앵커사업단] 근로장학생 모집 안내 (~11/30(월) 모집 마감) — elig-1mq447-2.hwp 의 2~9쪽 (8쪽)
+대상 64건 · 서식 쪽 찾아 뗀 것 0건 · 서식 쪽 없음 51건 · 못 함 1건 · 그대로(바뀜 없음) 78건 · 예산에 남은 것 0건 · 마감 지나 지운 것 0건 (예산 240초)
 
 ## 못 함
 - kosaf-2000189006 · 2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx — 변환기가 못 읽음(hwpx) · 종료 134 · 변환기 말: warning for callers in this module WARNING: Restricted methods will be blocked in a future release unless native access is enabled Unspecified Application Error

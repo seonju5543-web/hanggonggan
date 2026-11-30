@@ -1,7 +1,17 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-11-30",
  "items": [
+  {
+   "title": "[입학처] 재학생(학부) 설문조사 안내(스타벅스 기프티콘 제공) <재공지>",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278305&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-11-30",
+   "desc": "안녕하십니까. 가톨릭대학교 입학팀입니다. 우리 대학은 우수 학생의 선발과 인재 양성을 위하여 지속적인 노력을 기울이고 있습니다."
+  },
   {
    "title": "보안 업데이트에 따른 대표 홈페이지 접속 일시 중단 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278292&article.offset=0&articleLimit=10",
@@ -295,7 +305,6 @@
    "campus": "",
    "src": "5d85d287",
    "foundAt": "2026-11-09",
-   "thumb": "data/news/img/9ac77736f78906b2.webp",
    "desc": "안녕하십니까. 가톨릭대학교 입학팀입니다. 우리 대학은 우수 학생의 선발과 인재 양성을 위하여 지속적인 노력을 기울이고 있습니다."
   },
   {
@@ -419,17 +428,6 @@
    "src": "5d85d287",
    "foundAt": "2026-11-02",
    "desc": "ISIC(International Student Identity Card) 국제학생증은 해외에서 학생 신분을 증명할 수 있으며 , 이를 통해 전세계적으로 150,000 여 학생 할인 혜택을 이용할 수 있습니다 .…"
-  },
-  {
-   "title": "[교수학습개발원] 2026학년도 2학기 학습클리닉 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277327&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-02",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/04f06225e5e2fdff.webp",
-   "desc": "늦가을로 접어드는 11월, 학생 여러분이 26학년도 2학기의 남은 시간들을 의미있게 마무리하길 응원하는 마음으로 [학습클리닉] 프로그램을 안내합니다."
   }
  ]
 }

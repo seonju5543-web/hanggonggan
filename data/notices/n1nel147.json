@@ -1,6 +1,6 @@
 {
  "school": "계명대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-11-30",
  "items": [
   {
    "title": "[교외]2027학년도 1학기 한국농어촌희망재단 농림축산식품부 청년창업농장학생 모집",
@@ -928,24 +928,6 @@
    "school": "계명대학교",
    "campus": "",
    "foundAt": "2026-10-07"
-  },
-  {
-   "title": "[봉사활동(10시간) 의무부과 안내] 2026-2학기 학기성적우수장학/계명행복우수장학 수혜에 따른 봉사활동(10시간) 의무부과 안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&cmd=2&parm_bod_uid=270236&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "계명대학교",
-   "campus": "",
-   "foundAt": "2026-09-30"
-  },
-  {
-   "title": "[교외]2026년도 2학기 주거안정장학금 우리 대학 업무처리 및 지급 기준안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=2&pagePrvNxt=1&pageRef=271062&pageOrder=0&cmd=2&parm_bod_uid=269988&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "계명대학교",
-   "campus": "",
-   "foundAt": "2026-09-30"
   }
  ]
 }
