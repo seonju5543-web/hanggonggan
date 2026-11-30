@@ -132,7 +132,7 @@ function snapApplications(resolve) {
 /* 공고 찾기를 **한 번에** — findSch 는 부를 때마다 목록 전체(층2 파싱 포함)를 다시 만든다. 신청이 n건이면 n번이라 지도로 한 번만 만든다 */
 function schResolver() {
   const byId = new Map(allScholarships().map((s) => [s.id, s]));
-  return (id) => byId.get(id) || null;
+  return (id) => byId.get(id) || (isActivityId(id) ? findSch(id) : null);   // 활동 글의 신청(6-2 자체 제작 문서 · 2026-12-01)도 줄로 보인다
 }
 /* 두 목록을 다 받았는가 — 하나라도 '받는 중'이면 아직 '내려갔다'고 말하지 않는다 */
 const appsDataState = () => (Object.values(appsData).includes('wait') ? 'wait' : Object.values(appsData).includes('fail') ? 'fail' : 'ok');

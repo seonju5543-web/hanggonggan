@@ -445,6 +445,78 @@ const PLACEHOLDER_RE = /(원문\s*공고에서\s*확인|공고문에서\s*확인
     }
   }
 
+  /* ⑨ 대외활동 자체 제작 문서 (6-2 · 2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html · 개발자 「ㅇㅇ」).
+     AI 문서(cardRead.aiDoc)가 있고 신청 양식 원본이 없는 활동 글은 시트 맨 아래가 「신청 준비 시작」 → 지원문서 작성 → 문서 → 신청 내역.
+     표본 글은 화면 안에서만 붙인다(실데이터에 안 기댄다) */
+  console.log('\n■ 대외활동 자체 제작 문서 (승인 시안 그대로)');
+  {
+    await page.keyboard.press('Escape');
+    const U = 'https://example.org/sample-esg', U2 = 'https://example.org/sample-plain';
+    await page.evaluate(([u, u2]) => {
+      const L = ['대학생(휴학생 포함)', '교내외 봉사활동 경험이 있는 자', 'SNS(인스타그램·블로그) 계정을 운영 중인 자'];
+      const opts = [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }, { label: '잘 모르겠어요', verdict: 'unknown' }];
+      const n = { url: u, title: '[샘플] 2026 청년 ESG 서포터즈 3기 모집', kind: '대외활동', host: 'OO재단', deadline: '2099-12-20', eligibilityLines: L,
+        excerpts: [{ label: '혜택', text: '활동비 월 10만원 · 수료증' }, { label: '모집기간', text: '2099.12.01 ~ 2099.12.20' }], attachments: [],
+        cardRead: { eligibility: L, asks: [{ line: L[1], q: '봉사활동을 해 본 적이 있나요?', options: opts, fact: null, quote: L[1], src: 0 }],
+          aiDoc: { sections: [
+            { title: '지원 동기', guide: 'ESG 서포터즈에 지원하는 이유를 500자 이내로 씁니다.', quote: '지원동기(500자 이내)', blanks: [{ label: '지원 동기', fill: 'write' }] },
+            { title: '활동 경험', guide: '봉사활동 경험과 운영 중인 SNS 를 적습니다.', quote: '봉사활동 경험 및 SNS 운영 현황', blanks: [{ label: '봉사활동 경험', fill: 'ask:0' }, { label: '운영 중인 SNS 주소', fill: null }] }] } } };
+      liveActivities.items.unshift(n, { url: u2, title: '[샘플] AI 문서 없는 공모전', kind: '공모전', host: 'OO재단', deadline: '2099-12-20', eligibilityLines: L, excerpts: [], attachments: [] });
+      openActivityDetail(u2);
+    }, [U, U2]);
+    await page.waitForSelector('#detail-sheet:not([hidden])');
+    const plainSheet = await page.evaluate(() => ({ apply: !!document.querySelector('#detail-sheet #btn-act-apply'), link: [...document.querySelectorAll('#detail-sheet a.btn.btn-primary.btn-lg')].map((x) => x.textContent.trim()) }));
+    eq('AI 문서가 없는 활동 글은 지금 그대로 — 맨 아래는 원문으로 가는 단추(「신청 준비 시작」 없음)', [plainSheet.apply, plainSheet.link.length], [false, 1]);
+    await page.evaluate((u) => openActivityDetail(u), U);
+    const sheet1 = await page.evaluate(() => {
+      const sh = document.querySelector('#detail-sheet');
+      const b = sh.querySelector('#btn-act-apply');
+      return { label: b ? b.textContent.trim() : null, cls: b ? b.className : '', primaryLinks: sh.querySelectorAll('a.btn.btn-primary.btn-lg').length, source: /원문 공고/.test(sh.innerText) };
+    });
+    eq('시안 ① — 맨 아래 단추가 「신청 준비 시작」(장학 시트와 같은 단추) · 원문으로 가는 큰 단추는 없고 · 「원문」 절의 원문 줄은 그대로',
+      sheet1, { label: '신청 준비 시작', cls: 'btn btn-primary btn-lg', primaryLinks: 0, source: true });
+    await page.click('#detail-sheet #btn-act-apply');
+    await page.waitForSelector('#btn-ff-generate');
+    const form = await page.evaluate(() => {
+      const sh = document.querySelector('#detail-sheet');
+      return { title: sh.querySelector('.sheet-title').textContent.trim(), lead: sh.querySelector('.sheet-provider').textContent.trim(),
+        text: sh.innerText, areas: sh.querySelectorAll('textarea').length };
+    });
+    eq('시안 ③ — 「지원문서 작성」 · 둘째 줄은 활동 말투', [form.title, form.lead],
+      ['지원문서 작성', '2026 청년 ESG 서포터즈 3기 모집 — 지원문서 · 활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로']);
+    eq('  절 차례 — 신청 개요 → 지원 동기(안내가 묻는 말) → 활동 경험(질문 답 고르기 · 빈칸) → 지원 자격 확인',
+      ['신청 개요', '지원 동기', 'ESG 서포터즈에 지원하는 이유를 500자 이내로 씁니다.', '활동 경험', '봉사활동을 해 본 적이 있나요?', '운영 중인 SNS 주소', '지원 자격 확인'].map((t) => form.text.indexOf(t)).every((x, i, arr) => x >= 0 && (i === 0 || x > arr[i - 1])), true);
+    eq('  🔴 장학금용 기본 절·키워드 칩이 없다(이 장학금에 지원하는 동기 · 등록금 부담 · 학업 및 활동 요약 · 향후 계획) · 글 칸은 하나',
+      [/이 장학금에 지원하는 동기|등록금 부담|키워드만 골라|학업 및 활동 요약|향후 계획/.test(form.text), form.areas], [false, 1]);
+    await page.fill('#detail-sheet textarea', '환경 동아리에서 2년간 플로깅 활동을 이끌었습니다.');
+    await page.click('#btn-ff-generate');
+    await page.waitForSelector('#btn-ff-confirm');
+    const doc = await page.evaluate(() => document.querySelector('#ff-doc').innerText);
+    eq('시안 ④ — 만든 문서: 머리말 「※ 앱 자체 제작 문서입니다」 · 제목 · 학적정보(성명·학교) · 쓴 글',
+      [/※ 앱 자체 제작 문서입니다/.test(doc), /2026 청년 ESG 서포터즈 3기 모집 — 지원문서/.test(doc), /김한장/.test(doc) && /한국외국어대학교/.test(doc), /플로깅 활동을 이끌었습니다/.test(doc)], [true, true, true, true]);
+    await page.click('#btn-ff-confirm');
+    await page.waitForTimeout(500);
+    const saved = await page.evaluate((u) => { const a = JSON.parse(localStorage.getItem('handaejang.v1')).applications.find((x) => x.id === 'act:' + u); return a ? { has: true, ans: !!a.formAns, pending: !!a.pending } : { has: false }; }, U);
+    eq('  「이대로 신청 준비 완료」 — 신청 내역에 활동 글 id(act:주소)로 담긴다(쓴 답과 함께)', saved, { has: true, ans: true, pending: false });
+    await page.evaluate(() => showScreen('applications'));
+    await page.waitForTimeout(400);
+    const row = await page.evaluate((u) => { const r = document.querySelector(`#screen-applications [data-detail="act:${u}"]`); return r ? r.innerText : null; }, U);
+    eq('  신청 내역 화면에 그 활동 줄이 보인다(활동 칩과 제목)', [!!row, /ESG 서포터즈/.test(row || '')], [true, true]);
+    /* 활동 시트에는 장학 시트의 「제출 전 준비」 체크(서류 확인·증명서·제출 방법)가 없다 — 그 체크를 세면 「준비 중 1/4」에서 영영 못 벗어난다 */
+    const appsText = await page.evaluate((u) => { const r = document.querySelector(`#screen-applications [data-detail="act:${u}"]`); return r && r.parentElement ? r.parentElement.innerText : ''; }, U);
+    eq('  활동 줄은 채울 길 없는 체크를 세지 않는다(그 줄에 「준비 중 n/4」 없음 · 줄은 찾았다)', [/ESG 서포터즈/.test(appsText), /준비 중 \d\/4/.test(appsText)], [true, false]);
+    await page.evaluate((u) => openActivityDetail(u), U);
+    await page.waitForSelector('#detail-sheet:not([hidden])');
+    const after = await page.evaluate(() => {
+      const sh = document.querySelector('#detail-sheet');
+      return { doc: /작성한 양식 문서/.test(sh.innerText), print: !!sh.querySelector('#btn-form-print'), edit: !!sh.querySelector('#btn-form-edit'),
+        apply: !!sh.querySelector('#btn-act-apply'), link: sh.querySelectorAll('a.btn.btn-primary.btn-lg').length };
+    });
+    eq('  다 쓴 뒤의 시트 — 「작성한 양식 문서」 줄(PDF 저장 · 다시 작성)과 원문으로 가는 단추(제출은 원문에서) · 「신청 준비 시작」은 없다',
+      after, { doc: true, print: true, edit: true, apply: false, link: 1 });
+    await page.keyboard.press('Escape');
+  }
+
   console.log('\n■ 오류');
   eq('콘솔·페이지 오류 없음', errors, []);
   await browser.close();
