@@ -49,6 +49,23 @@ export async function runMapGates(eq) {
     [tagIds([post('a', '혼밥하기 좋아요'), post('b', '혼자 먹기 편함')], 'food').includes('solo'), tagIds([post('a', '양이 많아요'), post('b', '푸짐하게 나옴')], 'food').includes('portion'),
       tagIds([post('a', '혼밥하기 좋아요'), post('b', '혼자 먹기 편함')], 'cafe').includes('solo'), MP.CATS.map((c) => c.key), typeof MP.meetEligible], [true, true, false, ['cafe', 'food', 'bar'], 'undefined']);
 
+  /* ④-2 하위 칩(11-30 지시) — 이름·차례는 지시 그대로 · 근거는 업종·가게 설명(네이버 지역 검색) + 리뷰 꼬리표(2건 이상)뿐 */
+  eq('하위 칩: 카페 유명디저트·카공·데이트 · 맛집 한식·중식·일식·양식 · 술집 데이트·단체·프라이빗',
+    MP.CATS.map((c) => [c.key, MP.SUBS[c.key].map((x) => x.label)]),
+    [['cafe', ['유명디저트', '카공', '데이트']], ['food', ['한식', '중식', '일식', '양식']], ['bar', ['데이트', '단체', '프라이빗']]]);
+  eq('  업종으로: 초밥 → 일식 · 짬뽕 → 중식 · 파스타 → 양식 · 국밥 → 한식 · 베이커리 카페 → 유명디저트',
+    [MP.placeSubs({ category: '음식점>일식>초밥,롤' }, 'food'), MP.placeSubs({ category: '중식>짬뽕' }, 'food'), MP.placeSubs({ category: '양식>이탈리아음식' }, 'food'),
+      MP.placeSubs({ category: '한식>국밥' }, 'food'), MP.placeSubs({ category: '카페,디저트>베이커리' }, 'cafe')], [['jp'], ['cn'], ['west'], ['kr'], ['dessert']]);
+  eq('  🔴 네이버의 일반 업종 「카페,디저트」만으로는 유명디저트가 아니다(모든 카페가 그렇게 적힌다) · 「카페,디저트>베이커리」는 맞다',
+    [MP.placeSubs({ category: '카페,디저트>카페' }, 'cafe'), MP.placeSubs({ category: '카페, 디저트' }, 'cafe'), MP.placeSubs({ category: '카페,디저트>베이커리' }, 'cafe')], [[], [], ['dessert']]);
+  eq('  가게 설명으로: 「단체석·개별룸」 술집 → 단체·프라이빗',
+    MP.placeSubs({ category: '술집>요리주점', desc: '최대 40명 단체석, 개별룸 완비' }, 'bar'), ['group', 'private']);
+  eq('  리뷰 꼬리표로: 2건 이상만 — 데이트 1건은 안 든다 · 콘센트+조용 둘 다면 카공',
+    [MP.placeSubs({ category: '카페', tags: [{ id: 'date', n: 1 }] }, 'cafe'), MP.placeSubs({ category: '카페', tags: [{ id: 'date', n: 2 }] }, 'cafe'),
+      MP.placeSubs({ category: '카페', tags: [{ id: 'outlet', n: 2 }] }, 'cafe'), MP.placeSubs({ category: '카페', tags: [{ id: 'outlet', n: 2 }, { id: 'quiet', n: 3 }] }, 'cafe')],
+    [[], ['date'], [], ['study']]);
+  eq('  아무 근거 없는 가게는 어느 하위 칩에도 안 든다(지어내지 않는다)', [MP.placeSubs({ category: '음식점' }, 'food'), MP.placeSubs({}, 'bar')], [[], []]);
+
   /* ⑤ 학생 의견 비중(결정 5) · 성인만(결정 3) */
   eq('학생 의견 비중: 5명 미만 0 · 5명 50% · 20명 이상 90%', [MP.studentWeight(4), MP.studentWeight(5), MP.studentWeight(20), MP.studentWeight(99)], [0, 0.5, 0.9, 0.9]);
   const now = new Date('2026-11-29');
@@ -71,7 +88,7 @@ export async function runMapGates(eq) {
   fs.mkdirSync(path.join(tmp, 'collector'), { recursive: true });
   fs.writeFileSync(path.join(tmp, 'collector/map-config.json'), JSON.stringify({ enabled: true, schools: ['홍익대학교'], refreshDays: 7, searchMax: 2000, alias: { 홍익대학교: '홍대' } }));
   const ll = (lat, lng) => ({ mapx: String(Math.round(lng * 1e7)), mapy: String(Math.round(lat * 1e7)) });
-  const shops = Array.from({ length: 13 }, (_, i) => ({ title: `<b>가게${i}</b> 카페`, category: '카페,디저트>카페', roadAddress: `서울 마포구 서교동 ${i}`, link: '', telephone: '', ...ll(37.5510 + i * 0.0004, 126.9230) }));
+  const shops = Array.from({ length: 13 }, (_, i) => ({ title: `<b>가게${i}</b> 카페`, category: '카페,디저트>카페', description: i === 0 ? '<b>수제 케이크</b>와 &amp; 베이커리' : '', roadAddress: `서울 마포구 서교동 ${i}`, link: '', telephone: '', ...ll(37.5510 + i * 0.0004, 126.9230) }));
   let turn = 0;
   const fakeFetch = async (url) => {
     const u = new URL(url); const kind = u.pathname.split('/').pop(); const qy = u.searchParams.get('query');
@@ -98,6 +115,8 @@ export async function runMapGates(eq) {
     [r1.wrote, cafes.filter((p) => p.top).length, doc.cats.food.length, doc.cats.bar.length, 'meet' in doc.cats], [[rel], 10, 0, 0, false]);
   eq('  모든 꼬리표에 근거 2건 이상 · 발췌 80자 이하 · 글 전문(posts)·내부 열쇠(key)는 파일에 없다',
     [cafes.every((p) => p.tags.every((t) => t.n >= MP.MIN_EVIDENCE && t.q.every((x) => x.text.length <= 80))), cafes.some((p) => 'posts' in p || 'key' in p)], [true, false]);
+  const g0 = cafes.find((p) => p.name === '가게0 카페');
+  eq('  가게 설명란(네이버가 준 값)을 태그를 걷어 저장 · 그 말로 하위 칩(케이크·베이커리 → 유명디저트)', [g0 && g0.desc, g0 && MP.placeSubs(g0, 'cafe').includes('dessert')], ['수제 케이크와 & 베이커리', true]);
   eq('  구역·정문 좌표가 있다 · 색인 파일', [doc.gate.lat > 37, doc.zones.some((z) => z.id === 'st:홍대입구역'), fs.existsSync(path.join(tmp, 'data/map/index.json'))], [true, true, true]);
   const before = fs.readFileSync(path.join(tmp, rel), 'utf8');
   const r401 = await R.runMap({ root: tmp, today: '2026-12-09', all: true, fetchImpl: async () => ({ ok: false, status: 401, json: async () => ({}) }), env, log: () => {} });

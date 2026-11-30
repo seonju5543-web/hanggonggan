@@ -4,7 +4,7 @@
    계획서 docs/designs/student-map-plan.md · 결정 1~7 은 전부 추천안 A(11-29 "전부 추천안으로 진행해").
    화면 모양(11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고 … 처음부터 보이게 하지 말고"):
      홈에는 그림 칸 하나(HERO_TILES 의 go:'map')만 — 갈래·목록을 홈에 펼쳐 두지 않는다.
-     누르면 지도 화면이 가득 뜬다 — 위: 뒤로 + 갈래 칩(카페·맛집·술집 — 11-29 「과팅 장소」를 빼고 「맛집」) · 가운데: 지도(상위 10곳 번호 핀) ·
+     누르면 지도 화면이 가득 뜬다 — 위: 뒤로 + 갈래 칩(카페·맛집·술집 — 11-29 「과팅 장소」를 빼고 「맛집」) + 하위 칩(11-30) · 가운데: 지도(상위 10곳 번호 핀) ·
      아래: 접힌 목록 판(머리 + 1위 카드 하나) → 머리를 누르면 펼쳐져 구역 칩 + 가게 카드 전부.
      카드·핀을 누르면 가게 시트(재학생 의견 → 리뷰에서 모은 특징 → 기본 정보) — 내리면 지도 화면으로 돌아온다.
    데이터 — data/map/<학교키>.json (로봇 collector/map-collect.mjs · 이름은 match-engine mapFileFor) · 규칙은 map-places.js 한 곳.
@@ -19,7 +19,7 @@
    ============================================================ */
 let mapDoc = null;            // 받은 학교 파일 (못 받았으면 null)
 let mapFileLoaded = null;     // 받은(또는 받으려 한) 파일 이름
-let mapView = { cat: 'cafe', zone: '', open: false };
+let mapView = { cat: 'cafe', sub: '', zone: '', open: false };
 const MAP_FRAME_ORIGIN = location.origin;
 
 /* 학생 화면 스위치 — 개발자 승인 전까지 꺼 둔다(map-config.js enabled) */
@@ -57,14 +57,14 @@ function mapHomeReady() {
 function renderHomeMap() { if (state.profile) loadMapIfSchoolChanged(); }
 
 /* 가게 카드 — 공고 카드와 한 벌(cardShellHtml). 윗줄: 갈래 칩 · 구역 · 순위(상위 10곳) / 이름 / 아랫줄: 특징 꼬리표 · 정문 거리 */
-function mapCardHtml(pl, cat) {
+function mapCardHtml(pl, cat, rank) {
   const label = (MapPlaces.CAT_BY_KEY[cat] || {}).label || '';
   const tags = (pl.tags || []).filter((t) => !t.note).slice(0, 3).map((t) => t.t);
   return cardShellHtml({
     attrs: `type="button" data-map-place="${esc(pl.id)}"`,
     chip: `<span class="badge badge-kind">${esc(label)}</span>`,
     org: mapZoneName(pl.zone),
-    badge: pl.top ? `<span class="badge badge-map-rank">${esc(String(pl.rank))}위</span>` : '',
+    badge: rank && rank <= MapPlaces.TOPN ? `<span class="badge badge-map-rank">${esc(String(rank))}위</span>` : '',
     name: pl.name,
     foot: tags.length ? tags.join(' · ') : (MapPlaces.reviewCount(pl) ? `리뷰 글 ${MapPlaces.reviewCount(pl)}건` : ''),
     footKnown: true,
@@ -89,18 +89,35 @@ function mapCatChipsHtml() {
   return mapCats().filter((c) => mapPlaces(c.key).length).map((c) =>
     `<button type="button" class="map-chip${c.key === mapView.cat ? ' active' : ''}${c.locked ? ' is-locked' : ''}" data-map-cat="${esc(c.key)}" aria-pressed="${c.key === mapView.cat}">${esc(c.label)}</button>`).join('');
 }
+/* 하위 칩(11-30 지시 — 카페: 유명디저트·카공·데이트 · 맛집: 한식·중식·일식·양식 · 술집: 데이트·단체·프라이빗) — 가르는 규칙은 map-places.js placeSubs 한 곳.
+   가게가 한 곳이라도 있는 칩만 그린다 · 칩을 고르면 그 안에서 다시 1위부터(상위 10곳이 번호 핀) */
+function mapSubsFor(cat) {
+  return (MapPlaces.SUBS[cat] || []).filter((s) => mapPlaces(cat).some((p) => MapPlaces.placeSubs(p, cat).indexOf(s.key) >= 0));
+}
+/* 지금 고른 갈래·하위 칩의 차례(점수 차례 그대로) — 순위는 이 목록 안에서 매긴다. 구역 칩은 순위를 바꾸지 않고 거르기만 */
+function mapRanked() {
+  const { cat, sub } = mapView;
+  return mapPlaces(cat).filter((p) => !sub || MapPlaces.placeSubs(p, cat).indexOf(sub) >= 0).map((p, i) => ({ p, rank: i + 1 }));
+}
+function mapSubChipsHtml() {
+  const subs = mapSubsFor(mapView.cat);
+  if (!subs.length) return '';
+  return `<button type="button" class="map-sub${mapView.sub ? '' : ' active'}" data-map-sub="" aria-pressed="${!mapView.sub}">전체</button>` +
+    subs.map((s) => `<button type="button" class="map-sub${s.key === mapView.sub ? ' active' : ''}" data-map-sub="${esc(s.key)}" aria-pressed="${s.key === mapView.sub}">${esc(s.label)}</button>`).join('');
+}
 function mapPanelHtml() {
-  const { cat, zone, open } = mapView;
-  const all = mapPlaces(cat);
-  const shown = zone ? all.filter((p) => p.zone === zone) : all;
-  const zones = [...new Set(all.map((p) => p.zone))].filter((z) => mapZoneName(z));
-  const label = (MapPlaces.CAT_BY_KEY[cat] || {}).label || '';
-  const tops = all.filter((p) => p.top).length;
+  const { cat, sub, zone, open } = mapView;
+  const ranked = mapRanked();
+  const shown = zone ? ranked.filter((r) => r.p.zone === zone) : ranked;
+  const zones = [...new Set(ranked.map((r) => r.p.zone))].filter((z) => mapZoneName(z));
+  const subDef = (MapPlaces.SUBS[cat] || []).find((s) => s.key === sub);
+  const label = ((MapPlaces.CAT_BY_KEY[cat] || {}).label || '') + (subDef ? ' · ' + subDef.label : '');
+  const tops = Math.min(MapPlaces.TOPN, ranked.length);
   const zoneChips = zones.length > 1 ? `<div class="chip-group map-zones">
       <button type="button" class="chip chip-sm${zone ? '' : ' active'}" data-map-zone="">전체</button>
       ${zones.map((z) => `<button type="button" class="chip chip-sm${z === zone ? ' active' : ''}" data-map-zone="${esc(z)}">${esc(mapZoneName(z))}</button>`).join('')}
     </div>` : '';
-  const cards = (open ? shown : shown.slice(0, 1)).map((p) => mapCardHtml(p, cat)).join('');
+  const cards = (open ? shown : shown.slice(0, 1)).map((r) => mapCardHtml(r.p, cat, r.rank)).join('');
   return `
     <button type="button" class="map-panel-head" data-map-panel aria-expanded="${open}">
       <span class="map-grip"><span class="sheet-handle"></span></span>
@@ -120,12 +137,15 @@ function renderMapView() {
     el.innerHTML = `
       <div class="map-view-top">
         <button type="button" class="map-back" data-map-close aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="map-cats"></div>
+        <div class="map-chips"><div class="map-cats"></div><div class="map-subs"></div></div>
       </div>
       <div class="map-stage">${mapConfigured() ? '<iframe class="map-frame" id="map-frame" src="map.html" title="학교 주변 지도"></iframe>' : ''}</div>
       <div class="map-panel"></div>`;
   }
   el.querySelector('.map-cats').innerHTML = mapCatChipsHtml();
+  const subs = el.querySelector('.map-subs');
+  subs.innerHTML = mapSubChipsHtml();
+  subs.hidden = !subs.innerHTML;
   const panel = el.querySelector('.map-panel');
   panel.classList.toggle('is-open', mapView.open);
   panel.innerHTML = mapPanelHtml();
@@ -137,7 +157,7 @@ function openMapView(cat) {
   const key = cat || mapView.cat || 'cafe';
   const c = mapCats().find((x) => x.key === key);
   if (c && c.locked) { mapLockedToast(); return; }
-  mapView = { cat: key, zone: '', open: !mapConfigured() };   // 지도가 없으면 목록을 펼친 채로
+  mapView = { cat: key, sub: '', zone: '', open: !mapConfigured() };   // 지도가 없으면 목록을 펼친 채로
   renderMapView();
   mapViewEl().hidden = false;
   mapSendToFrame();
@@ -151,9 +171,9 @@ function mapLockedToast() {
 function mapSendToFrame(focus) {
   const fr = document.getElementById('map-frame');
   if (!fr || !fr.contentWindow || !mapDoc) return;
-  const { cat, zone } = mapView;
-  const places = mapPlaces(cat).filter((p) => !zone || p.zone === zone)
-    .map((p) => ({ id: p.id, name: p.name, lat: p.lat, lng: p.lng, rank: p.rank, top: !!p.top }));
+  const { zone } = mapView;
+  const places = mapRanked().filter((r) => !zone || r.p.zone === zone)
+    .map(({ p, rank }) => ({ id: p.id, name: p.name, lat: p.lat, lng: p.lng, rank, top: rank <= MapPlaces.TOPN }));
   fr.contentWindow.postMessage({ type: 'places', gate: mapDoc.gate, places, focus: focus || '' }, MAP_FRAME_ORIGIN);
 }
 
@@ -219,7 +239,15 @@ document.addEventListener('click', (e) => {
     const key = catBtn.getAttribute('data-map-cat');
     const c = mapCats().find((x) => x.key === key);
     if (c && c.locked) { mapLockedToast(); return; }
-    mapView = { cat: key, zone: '', open: mapView.open };
+    mapView = { cat: key, sub: '', zone: '', open: mapView.open };
+    renderMapView();
+    mapSendToFrame();
+    return;
+  }
+  const subBtn = t.closest('[data-map-sub]');
+  if (subBtn) {
+    mapView.sub = subBtn.getAttribute('data-map-sub') || '';
+    mapView.zone = '';
     renderMapView();
     mapSendToFrame();
     return;

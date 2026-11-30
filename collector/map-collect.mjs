@@ -30,7 +30,7 @@ export const SEARCH_BASE = process.env.MAP_SEARCH_BASE || 'https://naverapihub.a
 const NOTE = '학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.';
 const GATE_NEAR_M = 400;      // 이 안이면 「정문 앞」
 const ZONE_NEAR_M = 900;      // 역에서 이 안이면 그 역 구역
-const PER_CAT_CANDIDATES = 40;
+const PER_CAT_CANDIDATES = 50;   // KEEP(50)만큼 — 하위 칩으로 좁혀도 남게(11-30)
 const STATIONS_MAX = 6;
 const ANCHORS_MAX = 3;        // 지역 검색에 붙이는 역 이름 수(학교 이름 + 역 셋)
 
@@ -93,7 +93,8 @@ export function localToCandidate(item, gate, cat) {
   if (!name) return null;
   const link = /^https?:\/\//.test(String(item.link || '')) ? String(item.link) : '';
   return { key: placeKey(item), id: 'p' + fnv(placeKey(item)), name, category, address: MP.clean(item.roadAddress || item.address),
-    tel: MP.clean(item.telephone), link, lat: ll.lat, lng: ll.lng, dist };
+    tel: MP.clean(item.telephone), link, lat: ll.lat, lng: ll.lng, dist,
+    desc: MP.clean(item.description).slice(0, 120) };   // 가게 설명란(네이버가 준 값 그대로 · 하위 칩 근거 — map-places.js placeSubs)
 }
 /** 블로그·카페 검색 결과 → 글 목록 */
 export function toPosts(json, src) {

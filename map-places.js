@@ -13,7 +13,7 @@
   'use strict';
 
   var TOPN = 10;            // 갈래마다 지도에 번호 핀으로 강조하는 수 (11-29 지시 "카테고리별 10개씩")
-  var KEEP = 30;            // 파일에 남기는 수 — 11위부터는 작은 점 + 목록
+  var KEEP = 50;            // 파일에 남기는 수 — 11위부터는 작은 점 + 목록 · 하위 칩(일식·카공명소 …)으로 좁혀도 남는 곳이 있게 50(11-30)
   var MIN_EVIDENCE = 2;     // 꼬리표를 붙이는 최소 글 수
   var RADIUS_M = 2500;      // 대학가 바깥 끝(가정 — 재학생 「구역이 달라요」로 고친다)
   var MAX = { pop: 35, fit: 25, student: 15, near: 15, fresh: 10 };
@@ -21,13 +21,13 @@
   /* 갈래 — adult: 술집은 성인 프로필만(결정 3) · 11-29 개발자 지시로 「과팅 장소」를 빼고 「맛집」을 넣었다 · queries: 지역 검색에 붙이는 말 · naverCat: 지역 검색 분류가 이 갈래인가 */
   var CATS = [
     { key: 'cafe', label: '카페', adult: false,
-      queries: ['카페', '스터디카페', '카공', '디저트카페', '24시 카페'],
+      queries: ['카페', '디저트 맛집', '케이크 맛집', '카공', '스터디카페', '데이트 카페', '분위기 좋은 카페'],
       naverCat: /카페|디저트|베이커리|스터디|북카페|제과/ },
     { key: 'food', label: '맛집', adult: false,
-      queries: ['맛집', '밥집', '혼밥', '가성비 맛집', '점심'],
+      queries: ['맛집', '밥집', '한식', '중식', '일식', '양식', '가성비 맛집'],
       naverCat: /음식점|한식|중식|일식|양식|분식|고기|육류|국밥|찌개|국수|냉면|돈가스|돈까스|햄버거|피자|치킨|아시아|베트남|태국|인도|멕시코|덮밥|백반|식당|요리|라멘|초밥|칼국수|족발|보쌈|곱창/ },
     { key: 'bar', label: '술집', adult: true,
-      queries: ['술집', '호프', '이자카야', '포차', '요리주점'],
+      queries: ['술집', '이자카야', '포차', '요리주점', '와인바', '단체 술집', '룸술집'],
       naverCat: /술집|주점|호프|이자카야|포장마차|맥주|와인|칵테일|바\(BAR\)|이자카야|요리주점|전통,민속주점/ },
   ];
   var CAT_BY_KEY = {}; CATS.forEach(function (c) { CAT_BY_KEY[c.key] = c; });
@@ -47,9 +47,52 @@
     { id: 'solo', t: '혼밥하기 좋음', and: '혼자 먹기 좋고', end: '혼밥하기 좋다는', re: /혼밥|혼자 먹|혼자 가기|1인석|바 ?자리/, cats: ['food'], key: ['food'] },
     { id: 'portion', t: '양이 많음', and: '양이 많고', end: '양이 많다는', re: /양이 많|푸짐|곱빼기|리필|무한 ?리필|배부르/, cats: ['food'], key: ['food'] },
     { id: 'fast', t: '빨리 나옴', and: '음식이 빨리 나오고', end: '음식이 빨리 나온다는', re: /빨리 나|금방 나|회전이 빠/, cats: ['food'] },
+    { id: 'dessert', t: '디저트가 유명함', and: '디저트가 유명하고', end: '디저트가 유명하다는', re: /디저트 ?맛집|케이크 ?맛집|디저트가 맛있|케이크가 맛있|빵이 맛있|마카롱|시그니처 ?디저트|디저트 ?유명|빙수 ?맛집/, cats: ['cafe'], key: ['cafe'] },
+    { id: 'date', t: '데이트하기 좋음', and: '데이트하기 좋고', end: '데이트하기 좋다는', re: /데이트|분위기 ?좋|분위기 ?있|커플|연인|기념일|뷰가 좋|야경/, cats: ['cafe', 'bar'] },
     { id: 'students', t: '대학생이 많이 감', and: '대학생이 많이 가고', end: '대학생이 많이 간다는', re: /대학생|학생들이 많|과 ?모임|개강 ?총회|종강|동아리|MT/, cats: ['cafe', 'bar', 'food'] },
     { id: 'wait', t: '웨이팅 있을 때가 있음', and: '', end: '', re: /웨이팅|줄 ?서|대기 ?시간|대기가/, cats: ['cafe', 'bar', 'food'], note: true },
   ];
+  /* 하위 칩 (2026-11-30 개발자 지시 "카페 누르면 유명디저트, 카공, 데이트 · 맛집은 일중양한식 · 술집은 데이트, 단체, 프라이빗 …
+     카테고리 나누는거는 네이버리뷰나 가게 설명란에서 끌어와서")
+     🔴 근거는 셋뿐 — 지어내지 않는다:
+        ① 업종(category) · ② 가게 설명(desc) — 둘 다 네이버 지역 검색 API 가 가게마다 준 값(가게가 스스로 등록한 것)
+        ③ 리뷰 꼬리표(tags) — 네이버 블로그·카페 리뷰 글 발췌, 서로 다른 글 2건 이상에서 확인된 것만
+        🔴 네이버 지도 앱의 방문자 리뷰 화면은 읽지 않는다(robots.txt 가 AI 수집을 금지 · 11-25 확인) — 그래서 「네이버 리뷰」는 블로그·카페 글이다.
+     한 가게가 여러 칩에 들 수 있다(양식이면서 데이트). 칩 안의 차례는 갈래 차례 그대로(점수 높은 순).
+     words = 업종·설명에서 찾을 말 · tags = 리뷰 꼬리표(하나라도) · allTags = 꼬리표가 모두 */
+  var SUBS = {
+    cafe: [
+      { key: 'dessert', label: '유명디저트', tags: ['dessert'], words: /디저트|베이커리|제과|케이크|마카롱|도넛|빙수|베이글|크로플|타르트/ },
+      { key: 'study', label: '카공', tags: ['study'], allTags: ['outlet', 'quiet'], words: /스터디카페|스터디 ?카페|북카페|공부|작업 ?공간/ },
+      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|분위기|루프탑|뷰 ?맛집|야경/ },
+    ],
+    food: [
+      { key: 'kr', label: '한식', words: /한식|분식|국밥|찌개|백반|한정식|고기|삼겹|갈비|곱창|막창|족발|보쌈|냉면|칼국수|국수|감자탕|닭갈비|순대|비빔밥|해장국|설렁탕|육류/ },
+      { key: 'cn', label: '중식', words: /중식|중국|중화|마라|짜장|짬뽕|양꼬치|딤섬|훠궈/ },
+      { key: 'jp', label: '일식', words: /일식|일본|초밥|스시|라멘|우동|돈가스|돈까스|덮밥|오마카세|규동|소바|이자카야/ },
+      { key: 'west', label: '양식', words: /양식|이탈리아|파스타|피자|스테이크|브런치|햄버거|버거|프랑스|멕시코|레스토랑|비스트로/ },
+    ],
+    bar: [
+      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|분위기|와인바|칵테일|루프탑|야경/ },
+      { key: 'group', label: '단체', tags: ['group'], words: /단체|대관|모임|회식|연회/ },
+      { key: 'private', label: '프라이빗', tags: ['private'], words: /룸|프라이빗|개별 ?룸|독립 ?공간|칸막이/ },
+    ],
+  };
+  /* 이 가게가 이 갈래에서 드는 하위 칩들 — 업종·설명에 말이 있거나, 리뷰 꼬리표가 확인되거나(tags 하나 · allTags 모두) */
+  function placeSubs(place, cat) {
+    var have = {};
+    (place && place.tags || []).forEach(function (t) { if (!t.note && (t.n || 0) >= MIN_EVIDENCE) have[t.id] = 1; });
+    /* 🔴 네이버는 평범한 카페도 업종을 「카페,디저트」로 적는다 — 그 일반 분류 글자를 떼고 본다(안 떼면 모든 카페가 「유명디저트」 · 11-30 화면 검사가 잡았다).
+       「카페,디저트>베이커리」처럼 뒤에 붙은 세부 업종은 그대로 남는다 */
+    var category = String((place && place.category) || '').replace(/카페\s*,\s*디저트/g, '카페');
+    var text = category + ' ' + String((place && place.desc) || '');
+    return (SUBS[cat] || []).filter(function (s) {
+      if (s.words && s.words.test(text)) return true;
+      if ((s.tags || []).some(function (id) { return have[id]; })) return true;
+      return !!(s.allTags && s.allTags.every(function (id) { return have[id]; }));
+    }).map(function (s) { return s.key; });
+  }
+
   /* 부정 — 그 말이 든 마디에 이런 말이 붙어 있으면 근거가 아니다 */
   var NEGATE = /없[어었는고음다지]|없더|안 ?[되돼됨]|불가|부족|아쉬[웠운]|별로|못 ?[하했]/;
   var STUDENT_WORD = /개강|종강|MT|동아리|과 ?모임|대학생|학생/;
@@ -189,6 +232,7 @@
   }
 
   var api = {
+    SUBS: SUBS, placeSubs: placeSubs,
     TOPN: TOPN, KEEP: KEEP, MIN_EVIDENCE: MIN_EVIDENCE, RADIUS_M: RADIUS_M, MAX: MAX,
     CATS: CATS, CAT_BY_KEY: CAT_BY_KEY, TAGS: TAGS, STUDENT_WORD: STUDENT_WORD,
     clean: clean, hitClause: hitClause, extractTags: extractTags, summarize: summarize,

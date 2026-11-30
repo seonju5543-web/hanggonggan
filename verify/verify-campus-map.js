@@ -32,7 +32,7 @@ const base = {
 const MY_FILE = ME.mapFileFor(S);
 const tag = (id, t, n, note) => ({ id, t, n, ...(note ? { note: true } : {}), q: [{ text: `${t} 근거 문장`, url: `https://blog.example/${id}`, src: '블로그' }] });
 const place = (i, cat) => ({
-  id: `p-${cat}-${i}`, name: `${{ cafe: '시험카페', food: '시험식당' }[cat] || '시험포차'}${i}`, category: '카페,디저트>카페', address: `서울 마포구 서교동 ${i}`, tel: `02-000-000${i}`,
+  id: `p-${cat}-${i}`, name: `${{ cafe: '시험카페', food: '시험식당' }[cat] || '시험포차'}${i}`, category: cat === 'food' ? ['한식>국밥', '중식>짬뽕', '일식>초밥,롤', '양식>이탈리아음식'][i % 4] : cat === 'cafe' && i % 3 === 0 ? '카페,디저트>베이커리' : cat === 'bar' ? '술집>요리주점' : '카페,디저트>카페', desc: cat === 'bar' && i === 0 ? '단체석 · 개별룸 완비' : '', address: `서울 마포구 서교동 ${i}`, tel: `02-000-000${i}`,
   lat: 37.551 + i * 0.0004, lng: 126.923, dist: 100 + i * 80, zone: i % 2 ? 'st:홍대입구역' : 'gate',
   reviews: { blog: 100 - i, cafe: 5, latest: '2026-10-01' },
   tags: [tag('late', '늦게까지 영업', 5), tag('outlet', '콘센트 있음', 3), tag('wait', '웨이팅 있을 때가 있음', 2, true)],
@@ -91,6 +91,17 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.waitForTimeout(400);
     cards = await panelCards(page);
     eq('  머리를 누르면 펼친다 — 공고 카드 한 벌로 14곳 · 상위 10곳만 「n위」', [cards.length, cards.filter((x) => x.rank).length, cards[10].rank], [14, 10, '']);
+    const subs = () => page.$$eval('#map-view .map-sub', (els) => els.map((e) => e.textContent + (e.classList.contains('active') ? '*' : '')));
+    eq('  하위 칩 — 가게가 있는 칩만(이 표본의 카페는 베이커리 업종만 근거가 있다) · 처음엔 전체', await subs(), ['전체*', '유명디저트']);
+    await page.click('#map-view [data-map-sub="dessert"]');
+    await page.waitForTimeout(400);
+    const dc = await panelCards(page);
+    eq('  유명디저트를 누르면 그 가게만 · 그 안에서 다시 1위부터 · 머리 「카페 · 유명디저트 상위 5곳」 · 지도 핀도 5',
+      [dc.map((x) => x.name), dc.map((x) => x.rank), await page.$eval('#map-view .map-panel-title', (h) => h.textContent), await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins)],
+      [['시험카페0', '시험카페3', '시험카페6', '시험카페9', '시험카페12'], ['1위', '2위', '3위', '4위', '5위'], '카페 · 유명디저트 상위 5곳', '5']);
+    await page.click('#map-view [data-map-sub=""]');
+    await page.waitForTimeout(300);
+    eq('  전체를 누르면 다시 14곳', (await panelCards(page)).length, 14);
     await page.click('#map-view [data-map-zone="st:홍대입구역"]');
     await page.waitForTimeout(300);
     eq('  구역 칩 — 그 구역 가게만 · 지도도 그 구역만', [(await panelCards(page)).length, await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins)], [7, '5']);
@@ -131,7 +142,8 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.click('#map-view [data-map-cat="food"]');
     await page.waitForTimeout(400);
     const food = await page.$eval('#map-view .map-panel-title', (h) => h.textContent);
-    eq(`③ ${label}: 술집 칩이 잠겨 눌러도 카페 목록 그대로 · 맛집은 열린다 · 오류 없음`, [lock, head, food, errors], [true, '카페 상위 10곳', '맛집 상위 4곳', []]);
+    const foodSubs = await page.$$eval('#map-view .map-sub', (els) => els.map((e) => e.textContent));
+    eq(`③ ${label}: 술집 칩이 잠겨 눌러도 카페 목록 그대로 · 맛집은 열리고 하위 칩 한식·중식·일식·양식 · 오류 없음`, [lock, head, food, foodSubs, errors], [true, '카페 상위 10곳', '맛집 상위 4곳', ['전체', '한식', '중식', '일식', '양식'], []]);
     await ctx.close();
   }
 

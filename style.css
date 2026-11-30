@@ -5545,10 +5545,14 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
    홈은 그림 칸 「학교 주변」 하나(HERO_TILES) · 누르면 지도 화면(#map-view)이 가득 뜬다 — 위 갈래 칩 · 가운데 지도(map.html iframe) · 아래 접히는 목록 판.
    카드는 공고 카드 한 벌(.sch-card) 그대로 · 가게 시트는 #detail-sheet(z 100)가 지도 화면(z 60) 위에 뜬다 */
 .map-view { position: fixed; inset: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 60; background: var(--bg); }
-.map-view-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2); padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) var(--sp-2); }
+.map-view-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: flex-start; gap: var(--sp-2); padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) var(--sp-2); }
 .map-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); cursor: pointer; }
 .map-back svg { width: 22px; height: 22px; }
+.map-chips { display: grid; gap: 6px; min-width: 0; }
 .map-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.map-subs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.map-sub { flex: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
+.map-sub.active { border-color: var(--text); color: var(--text); }
 .map-chip { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); cursor: pointer; }
 .map-chip.active { background: var(--text); border-color: var(--text); color: var(--surface); }
 .map-chip.is-locked { color: var(--text-weak); }
