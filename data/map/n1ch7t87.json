@@ -1,0 +1,2038 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "고려대학교 세종캠퍼스",
+ "key": "n1ch7t87",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "고려대학교 세종캠퍼스",
+  "lat": 36.610182,
+  "lng": 127.285706
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 36.610182,
+   "lng": 127.285706,
+   "dist": 0
+  },
+  {
+   "id": "dong:조치원읍",
+   "name": "조치원읍 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 9,
+  "food": 20,
+  "bar": 12
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "pbmk8by",
+    "name": "온팥",
+    "category": "음식점>카페,디저트",
+    "address": "세종특별자치시 조치원읍 문화길 7 1동 1층 101호",
+    "tel": "",
+    "link": "https://www.instagram.com/onpat.sejong",
+    "lat": 36.600147,
+    "lng": 127.28982,
+    "dist": 1175,
+    "desc": "",
+    "reviews": {
+     "blog": 503,
+     "cafe": 32,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 23일 전국 음식점 371곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224487839679",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 4일 전국 음식점 714곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224430838648",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "옛 정수장에서 데이트한 커넥트윗 조",
+        "url": "https://blog.naver.com/1112kim/224430616689",
+        "date": "2026-10-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "세종 조치원 : 조각모듬 홀케이크+당일 픽업 속 편한 쌀디저트 맛집",
+        "url": "https://blog.naver.com/jo_to/224470471406",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "세종 조치원 디저트 카페 팥빙수 맛집 l 온팥",
+        "url": "https://blog.naver.com/woooozu/224317436086",
+        "date": "2026-06-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 35,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p10hk3xy",
+    "name": "설빙 세종조치원점",
+    "category": "카페,디저트>빙수",
+    "address": "세종특별자치시 조치원읍 행복12길 3 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.603669,
+    "lng": 127.293013,
+    "dist": 975,
+    "desc": "",
+    "reviews": {
+     "blog": 176,
+     "cafe": 53,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 28일 전국 음식점 330곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224495331306",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 23일 전국 음식점 371곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224487839679",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 15일 전국 음식점 120곳 신규 등록 가게 상세 정보 금일은 공공데이터포털이 불안정하여 휴게음식점 …",
+        "url": "https://blog.naver.com/newtable77/224477566978",
+        "date": "2026-11-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "plnu2hq",
+    "name": "비브 세종조치원점",
+    "category": "음식점>카페,디저트",
+    "address": "세종특별자치시 조치원읍 행복5길 4",
+    "tel": "",
+    "link": "https://www.instagram.com/vive_in_sejong/",
+    "lat": 36.604583,
+    "lng": 127.290117,
+    "dist": 737,
+    "desc": "",
+    "reviews": {
+     "blog": 102,
+     "cafe": 2,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "세종 조치원 분위기 좋은 느좋카페 '비브' 내돈내산 방문 후기",
+        "url": "https://blog.naver.com/hyeoksang98/224210634279",
+        "date": "2026-03-11",
+        "src": "블로그"
+       },
+       {
+        "text": "조치원 분위기 좋은 카페 비브 VIVE",
+        "url": "https://blog.naver.com/daedong0723/224209427429",
+        "date": "2026-03-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주여행 7] 세종 조치원 분위기좋은 카페 비브 바게트 소금빵",
+        "url": "https://blog.naver.com/ssuji_1009/224277450296",
+        "date": "2026-05-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 27,
+      "fit": 3,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p5gn67h",
+    "name": "엔제리너스커피 조치원점",
+    "category": "카페,디저트>카페",
+    "address": "세종특별자치시 조치원읍 행복11길 3",
+    "tel": "",
+    "link": "http://www.angelinus.com",
+    "lat": 36.603751,
+    "lng": 127.292442,
+    "dist": 934,
+    "desc": "",
+    "reviews": {
+     "blog": 87,
+     "cafe": 14,
+     "latest": "2026-07-01"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "전체 엔제리너스커피 세종시청점 엔젤리너스커피 세종시청점 19-24시 카페경력알바 모 9,000원 19:00~24:00",
+        "url": "https://cafe.naver.com/sejongused/12775",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "전체 엔제리너스커피 세종시청점 엔젤리너스커피 세종시청점 19-24시",
+        "url": "https://cafe.naver.com/sejongused/12835",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "전체 엔제리너스커피 세종시청점 엔젤리너스커피 세종시청점 19-24시 카페경력알바 모 9,000원 19:00~24",
+        "url": "https://cafe.naver.com/sejongused/12870",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p164fjk0",
+    "name": "피엠",
+    "category": "음식점>카페,디저트",
+    "address": "세종특별자치시 조치원읍 행복12길 9-15 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/pmba_r",
+    "lat": 36.604292,
+    "lng": 127.293263,
+    "dist": 940,
+    "desc": "",
+    "reviews": {
+     "blog": 44,
+     "cafe": 3,
+     "latest": "2026-03-17"
+    },
+    "studentPosts": 2,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[피엠] 콜키지 가능한 데이트하기 좋은 세종 조치원 와인바",
+        "url": "https://blog.naver.com/seansong_/223478280767",
+        "date": "2024-06-13",
+        "src": "블로그"
+       },
+       {
+        "text": "주간/야간/2교대/270-400만원/초보,동반,교포,커플/기숙사,통근버스",
+        "url": "https://cafe.naver.com/slamazit/128778",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "주간/야간/2교대/270-400만원/초보,동반,교포,커플/기숙사,통근버스",
+        "url": "https://cafe.naver.com/totaljob/10967",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "★★★신규 모집(진행중)★★★ ☞취업안내 ☎ 010-****-**** 오팀장 ☜전화 누르세요 ▣아산 신창역부근(우*반도체)▣ 반도체--제전복 …",
+        "url": "https://cafe.naver.com/slamazit/128778",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "★★★신규 모집(진행중)★★★ ☞취업안내 ☎ 010-****-**** 오팀장 ☜전화 누르세요 ▣아산 신창역부근(우*반도체)▣ 반도체--제전복 …",
+        "url": "https://cafe.naver.com/totaljob/10967",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 16,
+      "fit": 6,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p15s9yt9",
+    "name": "예가807 BAKE CAFE",
+    "category": "음식점>카페,디저트",
+    "address": "세종특별자치시 조치원읍 문화2길 64 엠플러스 빌딩 1층 예가807 BAKE CAFE",
+    "tel": "",
+    "link": "http://smartstore.naver.com/yega807",
+    "lat": 36.602123,
+    "lng": 127.289097,
+    "dist": 946,
+    "desc": "",
+    "reviews": {
+     "blog": 52,
+     "cafe": 0,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "디저트 맛집",
+        "url": "https://blog.naver.com/ki3jy/224440335967",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "구움과자 냄새 가득 디저트 맛집",
+        "url": "https://blog.naver.com/kimge1219/224388691613",
+        "date": "2026-08-24",
+        "src": "블로그"
+       },
+       {
+        "text": "조치원 카페 예가807 BAKE CAFE 세종 디저트 맛집",
+        "url": "https://blog.naver.com/eyl0822/223755332231",
+        "date": "2025-02-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pvn1o4j",
+    "name": "뚜레쥬르 조치원욱일점",
+    "category": "카페,디저트>베이커리",
+    "address": "세종특별자치시 조치원읍 행복10길 3",
+    "tel": "",
+    "link": "https://www.tlj.co.kr",
+    "lat": 36.603431,
+    "lng": 127.291267,
+    "dist": 900,
+    "desc": "",
+    "reviews": {
+     "blog": 12,
+     "cafe": 5,
+     "latest": "2025-11-11"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1v3mh3v",
+    "name": "파리바게뜨 세종조치원욱일점",
+    "category": "카페,디저트>베이커리",
+    "address": "세종특별자치시 조치원읍 행복3길 22 1층",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 36.604091,
+    "lng": 127.292357,
+    "dist": 901,
+    "desc": "",
+    "reviews": {
+     "blog": 10,
+     "cafe": 4,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pruf9km",
+    "name": "메가MGC커피 조치원침산점",
+    "category": "카페,디저트>카페",
+    "address": "세종특별자치시 조치원읍 행복길 25",
+    "tel": "",
+    "link": "",
+    "lat": 36.603544,
+    "lng": 127.29247,
+    "dist": 954,
+    "desc": "",
+    "reviews": {
+     "blog": 10,
+     "cafe": 1,
+     "latest": "2025-09-18"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 21,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 9,
+    "top": true
+   }
+  ],
+  "food": [
+   {
+    "id": "p19gghr2",
+    "name": "내인생최고의족발 조치원점",
+    "category": "음식점>한식",
+    "address": "세종특별자치시 조치원읍 행복10길 9 1층",
+    "tel": "",
+    "link": "https://lifejokbal-jochiwon.wywh.co.kr/",
+    "lat": 36.604114,
+    "lng": 127.29121,
+    "dist": 835,
+    "desc": "",
+    "reviews": {
+     "blog": 289,
+     "cafe": 15,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 14,
+      "q": [
+       {
+        "text": "가성비까지 최고였던 세종족발맛집 내인생최고의족발 조치원점 리뷰",
+        "url": "https://blog.naver.com/jui444/224433523748",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[세종맛집] 조치원맛집 조치원족발 “가성비 좋은 조치원 족보세트",
+        "url": "https://blog.naver.com/vmffkdnj8619/224412222186",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "감자바우영양족발 묵동 청평매운탕 중화동 솔밭숯불생고기(삼겹살) 중화동 이화김찌찌개 중화동 썬더치킨(가성비최고) 건대정문쪽 자양감자탕",
+        "url": "https://cafe.naver.com/amadeusman/1540",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐한 비빔막국수가 무료 서비스로 제공되는",
+        "url": "https://blog.naver.com/noeyijeel1/224480476758",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "세종족발맛집 조치원맛집 족발 보쌈 이렇게 푸짐하다고",
+        "url": "https://blog.naver.com/bjuhee98/224430629253",
+        "date": "2026-10-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 28,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pb9nmj",
+    "name": "신비면옥 조치원점",
+    "category": "음식점>한식",
+    "address": "세종특별자치시 조치원읍 문화길 29 1층 신비면옥 조치원점",
+    "tel": "",
+    "link": "",
+    "lat": 36.6022,
+    "lng": 127.289492,
+    "dist": 950,
+    "desc": "",
+    "reviews": {
+     "blog": 266,
+     "cafe": 1,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[세종/조치원] 푸짐한 조치원갈비탕 신비면옥 조치원점",
+        "url": "https://blog.naver.com/judyblog22/224494201286",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "조치원 맛집 신비면옥 조치원점｜푸짐한 소대 갈비탕과 물냉면 세",
+        "url": "https://blog.naver.com/ppigmin/224418526059",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "고기 반 국물 반 푸짐한 특대 갈비탕",
+        "url": "https://blog.naver.com/ssosso_2023/224496784116",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p4jrmqm",
+    "name": "휴",
+    "category": "음식점>일식,초밥뷔페",
+    "address": "세종특별자치시 조치원읍 문화1길 16 1층 101호 휴",
+    "tel": "",
+    "link": "https://www.daangn.com/kr/business-profiles/휴-참치-초밥-오뎅바-bc11ee5128944bbab12bccc98e38c453",
+    "lat": 36.600746,
+    "lng": 127.289479,
+    "dist": 1102,
+    "desc": "",
+    "reviews": {
+     "blog": 4086,
+     "cafe": 7920,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1mw93jz",
+    "name": "섭생정식 조치원직영점",
+    "category": "음식점>한식",
+    "address": "세종특별자치시 조치원읍 문화4길 1",
+    "tel": "",
+    "link": "",
+    "lat": 36.600126,
+    "lng": 127.289332,
+    "dist": 1164,
+    "desc": "",
+    "reviews": {
+     "blog": 754,
+     "cafe": 0,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p14ncqbe",
+    "name": "양평칼국수",
+    "category": "한식>칼국수,만두",
+    "address": "세종특별자치시 조치원읍 침산로 4 양평칼국수",
+    "tel": "",
+    "link": "",
+    "lat": 36.601027,
+    "lng": 127.290538,
+    "dist": 1106,
+    "desc": "",
+    "reviews": {
+     "blog": 605,
+     "cafe": 151,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p3hns7e",
+    "name": "1972 송은정 보리밥 본점",
+    "category": "음식점>한식",
+    "address": "세종특별자치시 조치원읍 세종로 2427 1층",
+    "tel": "",
+    "link": "https://m.smartstore.naver.com/sidedishstores",
+    "lat": 36.603974,
+    "lng": 127.289208,
+    "dist": 758,
+    "desc": "",
+    "reviews": {
+     "blog": 201,
+     "cafe": 6,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "18찬 무한리필에 보리밥까지",
+        "url": "https://blog.naver.com/wansoy1/224479777092",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "조치원에서 만난 푸짐한 보리밥 한상",
+        "url": "https://blog.naver.com/meokssuda_zip/224409289923",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "18반찬 무한리필",
+        "url": "https://blog.naver.com/gh_98_-/224468660756",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "세종 조치원 블루리본 맛집1972 송은정 보리밥 청국장 맛집 왜 줄 서",
+        "url": "https://blog.naver.com/han029012/224469874241",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "알토란 반찬 백화점 세종 보리밥 1972 송은정보리밥 웨이팅 메뉴 가",
+        "url": "https://blog.naver.com/9useful1info/224438007829",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "세종시 조치원읍 세종로 2427 1층 #세종송은정보리밥 #세종보리밥맛집 #조치원맛집 #조치원보리밥 웨이팅이 있는 편이라고 들어서",
+        "url": "https://blog.naver.com/borang_pic/224454604553",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 많아요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p14b48sa",
+    "name": "삼성반점",
+    "category": "중식>중식당",
+    "address": "세종특별자치시 조치원읍 세종로 2394 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.600974,
+    "lng": 127.290351,
+    "dist": 1105,
+    "desc": "",
+    "reviews": {
+     "blog": 312,
+     "cafe": 46,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p2jhvqu",
+    "name": "인생돈까스&한식",
+    "category": "음식점>일식>일식당",
+    "address": "세종특별자치시 조치원읍 충현로 159",
+    "tel": "",
+    "link": "",
+    "lat": 36.603002,
+    "lng": 127.294289,
+    "dist": 1107,
+    "desc": "",
+    "reviews": {
+     "blog": 209,
+     "cafe": 14,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "가성비 좋은 한우고기집입니다 송파역 고인돌돈까스 송파 풍년해장국 석촌 부뚜막매운갈비김치찜 천호",
+        "url": "https://cafe.naver.com/amadeusman/1540",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "가성비 좋은 한우고기집입니다 송파역 고인돌돈까스 송파 풍년해장국 석촌 부뚜막매운갈비김치찜 천호",
+        "url": "https://cafe.naver.com/kjcardiyso/479",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "가성비 좋은 한우고기집입니다 송파역 고인돌돈까스 송파 풍년해장국 석촌 부뚜막매운갈비김치찜 천호",
+        "url": "https://cafe.naver.com/parkjaeyong/73014",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pyibxk8",
+    "name": "세븐스트리트",
+    "category": "음식점>멕시코,남미음식",
+    "address": "세종특별자치시 조치원읍 행복7길 9-14 1층 seven street",
+    "tel": "",
+    "link": "https://www.instagram.com/sh_fnb/",
+    "lat": 36.602409,
+    "lng": 127.291491,
+    "dist": 1007,
+    "desc": "",
+    "reviews": {
+     "blog": 239,
+     "cafe": 9,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1pii8q0",
+    "name": "도미노피자 조치원점",
+    "category": "음식점>피자",
+    "address": "세종특별자치시 조치원읍 문화길 39",
+    "tel": "",
+    "link": "https://web.dominos.co.kr/main",
+    "lat": 36.602931,
+    "lng": 127.289312,
+    "dist": 868,
+    "desc": "",
+    "reviews": {
+     "blog": 142,
+     "cafe": 63,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "przhi7b",
+    "name": "카티지피자",
+    "category": "음식점>피자",
+    "address": "세종특별자치시 조치원읍 행복12길 9-13 카티지피자",
+    "tel": "",
+    "link": "",
+    "lat": 36.604143,
+    "lng": 127.293302,
+    "dist": 954,
+    "desc": "",
+    "reviews": {
+     "blog": 151,
+     "cafe": 4,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "방문 예약 가능 044-865-8482 안녕하세요 마디다입니다 세종",
+        "url": "https://blog.naver.com/madidaacc/224467006112",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "여기는 그냥 생각날 때 바로 주문해서 먹는 곳이라기보다는 미리 예약하고 방문하는 게 좋은 곳이었다",
+        "url": "https://blog.naver.com/umumlog/224399162000",
+        "date": "2026-09-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 16,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pusjhbt",
+    "name": "행복길19",
+    "category": "음식점>양식",
+    "address": "세종특별자치시 조치원읍 행복길 19 2층",
+    "tel": "",
+    "link": "",
+    "lat": 36.603539,
+    "lng": 127.291845,
+    "dist": 920,
+    "desc": "",
+    "reviews": {
+     "blog": 139,
+     "cafe": 30,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pkcml21",
+    "name": "춘리마라탕 조치원점",
+    "category": "중식>마라탕",
+    "address": "세종특별자치시 조치원읍 행복2길 13",
+    "tel": "",
+    "link": "",
+    "lat": 36.603771,
+    "lng": 127.291547,
+    "dist": 883,
+    "desc": "",
+    "reviews": {
+     "blog": 131,
+     "cafe": 10,
+     "latest": "2026-09-05"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1s330w1",
+    "name": "운옥양꼬치 마라탕",
+    "category": "중식>중식당",
+    "address": "세종특별자치시 조치원읍 행복7길 5 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.602862,
+    "lng": 127.290181,
+    "dist": 907,
+    "desc": "",
+    "reviews": {
+     "blog": 117,
+     "cafe": 1,
+     "latest": "2026-11-07"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pq20e37",
+    "name": "실비반점 조치원점",
+    "category": "중식>중식당",
+    "address": "세종특별자치시 조치원읍 행복길 8 102, 103호",
+    "tel": "",
+    "link": "",
+    "lat": 36.603119,
+    "lng": 127.290597,
+    "dist": 899,
+    "desc": "",
+    "reviews": {
+     "blog": 98,
+     "cafe": 26,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p395gog",
+    "name": "송선생의순두부고집 본점",
+    "category": "음식점>한식",
+    "address": "세종특별자치시 조치원읍 문화길 23",
+    "tel": "",
+    "link": "https://m.smartstore.naver.com/sidedishstores",
+    "lat": 36.601672,
+    "lng": 127.289543,
+    "dist": 1006,
+    "desc": "",
+    "reviews": {
+     "blog": 65,
+     "cafe": 0,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "조치원 맛집 송선생의 순두부고집 꼬막폭탄순두부와 푸짐한 반찬",
+        "url": "https://blog.naver.com/ddoimom_/224449576760",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 반찬과 골라먹는",
+        "url": "https://blog.naver.com/kimge1219/224386876626",
+        "date": "2026-08-22",
+        "src": "블로그"
+       },
+       {
+        "text": "손선생의순두부고집 #손선생순두부고집 #순두부고집 #순두부맛집 #순두부찌개맛집 #순두부찌개 #차돌순두부 #고집순두부 #반반전 #해물파전 #김치전…",
+        "url": "https://blog.naver.com/chacha_bowl/224450027850",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내부가 넓고 테이블 배치도 여유로워 편안하게 식사할 수 있었으며",
+        "url": "https://blog.naver.com/leesol929/224302391075",
+        "date": "2026-06-01",
+        "src": "블로그"
+       },
+       {
+        "text": "내실 등 4인 테이블 20개 정도 배치되어 있으며 인테리어는 모던하고 실내가 넓어서",
+        "url": "https://blog.naver.com/kgi675/224210854017",
+        "date": "2026-03-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 5,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1tv0nqe",
+    "name": "준꼬양꼬치&훠궈",
+    "category": "중식>중식당",
+    "address": "세종특별자치시 조치원읍 행복길 6 1층 준꼬양꼬치&훠궈",
+    "tel": "",
+    "link": "",
+    "lat": 36.603066,
+    "lng": 127.290378,
+    "dist": 894,
+    "desc": "",
+    "reviews": {
+     "blog": 68,
+     "cafe": 1,
+     "latest": "2026-10-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "044-866-8436 영업시간 매일 12시~24시 위치 찾기는 쉬워요~ 한국전력과 LG베스트샵 중간",
+        "url": "https://blog.naver.com/orange222282/222953028047",
+        "date": "2022-12-12",
+        "src": "블로그"
+       },
+       {
+        "text": "& & 조치원읍 행복길 6 1층 영업시간 12시 ~ 24시 044 866 8436 주차는 가게 앞에 1~2대 가능 #조치원맛집 #조치원양꼬치 …",
+        "url": "https://blog.naver.com/hwajwj77/224171225631",
+        "date": "2026-02-04",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 두둥 훠궈세트를 먹으러 조치원의 준꼬 양꼬치&훠궈를 다녀왔어요~ 주소: 세종특별자치시 조치원읍 침산리 270-3 준꼬양꼬치&훠궈 전화번…",
+        "url": "https://blog.naver.com/mimimi0285/223081804937",
+        "date": "2023-04-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 7,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p67ddv0",
+    "name": "버거킹 세종조치원DT점",
+    "category": "양식>햄버거",
+    "address": "세종특별자치시 조치원읍 세종로 2425",
+    "tel": "",
+    "link": "",
+    "lat": 36.603521,
+    "lng": 127.289342,
+    "dist": 809,
+    "desc": "",
+    "reviews": {
+     "blog": 48,
+     "cafe": 8,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p87aftw",
+    "name": "라벨메종",
+    "category": "음식점>일식>돈가스",
+    "address": "세종특별자치시 조치원읍 문화길 21",
+    "tel": "",
+    "link": "",
+    "lat": 36.601386,
+    "lng": 127.289636,
+    "dist": 1039,
+    "desc": "",
+    "reviews": {
+     "blog": 82,
+     "cafe": 5,
+     "latest": "2026-09-28"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p2e308m",
+    "name": "무모한초밥 세종조치원점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "세종특별자치시 조치원읍 행복11길 6",
+    "tel": "",
+    "link": "",
+    "lat": 36.603929,
+    "lng": 127.292714,
+    "dist": 935,
+    "desc": "",
+    "reviews": {
+     "blog": 48,
+     "cafe": 3,
+     "latest": "2026-10-12"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p1qscolp",
+    "name": "도도리",
+    "category": "술집>이자카야",
+    "address": "세종특별자치시 조치원읍 행복2길 14 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.603649,
+    "lng": 127.291681,
+    "dist": 901,
+    "desc": "",
+    "reviews": {
+     "blog": 1087,
+     "cafe": 193,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "조치원맛집 이게볶음밥｜아이들과 가기 좋은 가성비 맛집",
+        "url": "https://blog.naver.com/ddoimom_/224489085836",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비로 놀기 좋은 곳 5곳｜한글놀이터",
+        "url": "https://blog.naver.com/todaywithkids/224463464094",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 32,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "ptpp2j5",
+    "name": "대동집 세종조치원점",
+    "category": "술집>요리주점",
+    "address": "세종특별자치시 조치원읍 행복2길 20",
+    "tel": "",
+    "link": "",
+    "lat": 36.603734,
+    "lng": 127.292062,
+    "dist": 914,
+    "desc": "",
+    "reviews": {
+     "blog": 3768,
+     "cafe": 500,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 23일 전국 음식점 1,056곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이…",
+        "url": "https://blog.naver.com/newtable77/224450896789",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "문화체육관광부가 공공데이터포털을 통해 제공하는 2026년 10월 19일자 업데이트 데이터로",
+        "url": "https://blog.naver.com/yamyam_rabbit/224448210113",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 3일 전국 음식점 642곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224430063234",
+        "date": "2026-10-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "piaoz8f",
+    "name": "두꺼비상회",
+    "category": "술집>포장마차",
+    "address": "세종특별자치시 조치원읍 행복2길 22 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.603734,
+    "lng": 127.292223,
+    "dist": 923,
+    "desc": "",
+    "reviews": {
+     "blog": 792,
+     "cafe": 37,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "방역업체 새니텍입니다 업계 2위이며 해충관련 정기방제 기본계약 2년이지만 계약기간 조정 가능합니다 현재 타 업체 이용중이시면 같은 조건으로 더…",
+        "url": "https://cafe.naver.com/orangez6you/213",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "방역업체 새니텍입니다 업계 2위이며 해충관련 정기방제 기본계약 2년이지만 계약기간 조정 가능합니다 현재 타 업체 이용중이시면 같은 조건으로 더…",
+        "url": "https://cafe.naver.com/orangez6you/222",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "방역업체 새니텍입니다 업계 2위이며 해충관련 정기방제 기본계약 2년이지만 계약기간 조정 가능합니다 현재 타 업체 이용중이시면 같은 조건으로 더…",
+        "url": "https://cafe.naver.com/orangez6you/209",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 29,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p182o6sz",
+    "name": "평화로운집 조치원점",
+    "category": "술집>요리주점",
+    "address": "세종특별자치시 조치원읍 행복3길 20 101호",
+    "tel": "",
+    "link": "",
+    "lat": 36.604089,
+    "lng": 127.292193,
+    "dist": 891,
+    "desc": "",
+    "reviews": {
+     "blog": 330,
+     "cafe": 44,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "새벽회 세종본점",
+        "url": "https://blog.naver.com/ksh082000/224468690591",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "주소 세종 조치원읍 행복3길 20 101호 영업시간 오픈 5시 마감 새벽 2시 주차 가게앞 또는 나눔주차장 주차가능 #조치원술집 #조치원이자카야",
+        "url": "https://blog.naver.com/erius0625/224398081992",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽부터 온가족이 부산을 떤다 내가 전국일주를 떠난다고 모두 난리를 치고 있는 것이다",
+        "url": "https://cafe.naver.com/acebike/158",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "데이트 하",
+        "url": "https://blog.naver.com/leeview__/224492096863",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "대하구이 시작한 분위기 좋은 조치원술집 해산물 이자카야 평화로",
+        "url": "https://blog.naver.com/29dsmn/224399521456",
+        "date": "2026-09-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 26,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "poggjzn",
+    "name": "라운지목화 세종 조치원관",
+    "category": "술집>요리주점",
+    "address": "세종특별자치시 조치원읍 행복10길 14 1층 라운지목화",
+    "tel": "",
+    "link": "",
+    "lat": 36.60455,
+    "lng": 127.291286,
+    "dist": 800,
+    "desc": "",
+    "reviews": {
+     "blog": 38,
+     "cafe": 0,
+     "latest": "2026-10-17"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "새벽 2시 금~토 오후 5시",
+        "url": "https://blog.naver.com/crongpoby/223314319603",
+        "date": "2024-01-06",
+        "src": "블로그"
+       },
+       {
+        "text": "위치 및 운영시간 위치) 세종 조치원읍 행복10길 14 1층 라운지목화 운영시간) 오후 5시 ~ 새벽 2시 (월요일",
+        "url": "https://blog.naver.com/lunecandy/223313880513",
+        "date": "2024-01-06",
+        "src": "블로그"
+       },
+       {
+        "text": "#조치원맛집추천 #조치원맛집 #조치원술집 #조치원라운지목화 #라운지목화 #조치원술집맛집 #조치원늦게까지하는술집 #조치원유린기맛집 #조치원짬뽕탕…",
+        "url": "https://blog.naver.com/dear_-_j/223737076974",
+        "date": "2025-01-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "어제 저녁 조치원에 11월 2일에 그랜드 오픈한 분위기 좋은~ \"세종조치원맛집 라운지목화 조치원관",
+        "url": "https://blog.naver.com/kyy5368_/223264601525",
+        "date": "2023-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[라운지목화] 세종 조치원관 / 조치원 분위기 좋은 술집 / 내돈내산",
+        "url": "https://blog.naver.com/next_savetheworld/223989342838",
+        "date": "2025-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "#조치원맛집추천 #조치원맛집 #조치원술집 #조치원라운지목화 #라운지목화 #조치원술집맛집 #조치원늦게까지하는술집 #조치원유린기맛집 #조치원짬뽕탕…",
+        "url": "https://blog.naver.com/dear_-_j/223737076974",
+        "date": "2025-01-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "짱좋음❤️ 라운지목화 •영업시간 월화수목일 17:00~02:00 금토 17:00~ 05:00 •네이버 예약 가능 들어가자마자 북적북적한거 조치…",
+        "url": "https://blog.naver.com/ssssseo0/223316409522",
+        "date": "2024-01-08",
+        "src": "블로그"
+       },
+       {
+        "text": "단체 예약 가능) 와우 5시까지 영업 ㄷㄷ",
+        "url": "https://blog.naver.com/ihopeitdoesntrains/223321523806",
+        "date": "2024-01-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 15,
+      "fit": 13,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1wep2xg",
+    "name": "모도리 동네포차 세종조치원점",
+    "category": "술집>포장마차",
+    "address": "세종특별자치시 조치원읍 행복2길 8-1 모도리 실내포차",
+    "tel": "",
+    "link": "https://www.instagram.com/modori_cj2",
+    "lat": 36.603602,
+    "lng": 127.290833,
+    "dist": 863,
+    "desc": "",
+    "reviews": {
+     "blog": 43,
+     "cafe": 1,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "늦게까지 운영하는 조치원 술집 모도리 동네포차",
+        "url": "https://blog.naver.com/7thheaven_/224122924566",
+        "date": "2025-12-26",
+        "src": "블로그"
+       },
+       {
+        "text": "KFC Korea와 (대전세종시의 충남대CNU &)편의점CU‘emart24시’GS25시",
+        "url": "https://blog.naver.com/arangjoeul/224334732054",
+        "date": "2026-07-03",
+        "src": "블로그"
+       },
+       {
+        "text": "KFC Korea와 (대전세종시의 충남대CNU &)편의점CU‘emart24시’GS25시",
+        "url": "https://blog.naver.com/yjsjhs/224334724109",
+        "date": "2026-07-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "poyu6b",
+    "name": "역전할머니맥주 세종조치원점",
+    "category": "술집>맥주,호프",
+    "address": "세종특별자치시 조치원읍 행복12길 5 1층",
+    "tel": "",
+    "link": "https://yeokjeonfnc.com/",
+    "lat": 36.604548,
+    "lng": 127.293021,
+    "dist": 905,
+    "desc": "",
+    "reviews": {
+     "blog": 102,
+     "cafe": 8,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pgaujqz",
+    "name": "장미맨숀 조치원점",
+    "category": "술집>요리주점",
+    "address": "세종특별자치시 조치원읍 행복5길 30 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.604896,
+    "lng": 127.292993,
+    "dist": 877,
+    "desc": "",
+    "reviews": {
+     "blog": 40,
+     "cafe": 12,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p15vbihs",
+    "name": "깡우동 조치원점",
+    "category": "술집>포장마차",
+    "address": "세종특별자치시 조치원읍 행복2길 17",
+    "tel": "",
+    "link": "https://www.instagram.com/kkangudong__official",
+    "lat": 36.603841,
+    "lng": 127.291848,
+    "dist": 893,
+    "desc": "",
+    "reviews": {
+     "blog": 26,
+     "cafe": 1,
+     "latest": "2026-03-28"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pha4n9f",
+    "name": "신기루 포차",
+    "category": "술집>포장마차",
+    "address": "세종특별자치시 조치원읍 행복2길 13 102호",
+    "tel": "",
+    "link": "",
+    "lat": 36.603811,
+    "lng": 127.291496,
+    "dist": 877,
+    "desc": "",
+    "reviews": {
+     "blog": 24,
+     "cafe": 0,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 1,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pf8pew2",
+    "name": "치비",
+    "category": "술집>요리주점",
+    "address": "세종특별자치시 조치원읍 침산로 4",
+    "tel": "",
+    "link": "",
+    "lat": 36.60101,
+    "lng": 127.290588,
+    "dist": 1109,
+    "desc": "",
+    "reviews": {
+     "blog": 24,
+     "cafe": 0,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1o88y38",
+    "name": "센이자카야 세종본점",
+    "category": "술집>이자카야",
+    "address": "세종특별자치시 조치원읍 행복4길 29-1",
+    "tel": "",
+    "link": "",
+    "lat": 36.604736,
+    "lng": 127.293147,
+    "dist": 899,
+    "desc": "",
+    "reviews": {
+     "blog": 20,
+     "cafe": 1,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:조치원읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   }
+  ]
+ }
+}

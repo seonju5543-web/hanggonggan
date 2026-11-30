@@ -3,17 +3,37 @@
  "updatedAt": "2026-11-30",
  "schools": 44,
  "files": {
-  "동국대학교": {
-   "file": "n1or8oiw.json",
-   "count": 60
+  "충북대학교": {
+   "file": "n16l2078.json",
+   "count": 22
+  },
+  "강원대학교": {
+   "file": "nlzhvsh.json",
+   "count": 39
   },
   "연세대학교": {
    "file": "nz3ew5y.json",
-   "count": 38
+   "count": 39
+  },
+  "연세대학교 미래캠퍼스": {
+   "file": "n1if6uwu.json",
+   "count": 52
   },
   "성균관대학교": {
    "file": "n1x6ubj9.json",
-   "count": 41
+   "count": 42
+  },
+  "건국대학교": {
+   "file": "nmpm6i7.json",
+   "count": 40
+  },
+  "명지대학교": {
+   "file": "ntyl0r5.json",
+   "count": 20
+  },
+  "동국대학교": {
+   "file": "n1or8oiw.json",
+   "count": 60
   },
   "홍익대학교": {
    "file": "nv8pha4.json",
@@ -38,14 +58,6 @@
   "부산대학교": {
    "file": "n13zozby.json",
    "count": 8
-  },
-  "충북대학교": {
-   "file": "n16l2078.json",
-   "count": 20
-  },
-  "명지대학교": {
-   "file": "ntyl0r5.json",
-   "count": 19
   },
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
@@ -74,10 +86,6 @@
   "경북대학교": {
    "file": "nf097dk.json",
    "count": 27
-  },
-  "강원대학교": {
-   "file": "nlzhvsh.json",
-   "count": 38
   },
   "한국외국어대학교": {
    "file": "n19cz03g.json",
@@ -111,10 +119,6 @@
    "file": "nsgh1oi.json",
    "count": 29
   },
-  "연세대학교 미래캠퍼스": {
-   "file": "n1if6uwu.json",
-   "count": 50
-  },
   "인하대학교": {
    "file": "nkeh7pq.json",
    "count": 45
@@ -138,10 +142,6 @@
   "조선대학교": {
    "file": "n1qr99q6.json",
    "count": 23
-  },
-  "건국대학교": {
-   "file": "nmpm6i7.json",
-   "count": 39
   },
   "계명대학교": {
    "file": "n1nel147.json",

@@ -1,0 +1,137 @@
+{
+ "v": 1,
+ "note": "학생지도 학교별 파일 색인 — 앱은 match-engine.js mapFileFor 로 자기 학교 파일을 바로 받는다. check-live.yml 이 이 색인의 파일을 확인한다.",
+ "updatedAt": "2026-11-30",
+ "schools": [
+  {
+   "school": "경희대학교",
+   "file": "data/map/n1w4hprp.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 24,
+    "food": 26,
+    "bar": 17
+   }
+  },
+  {
+   "school": "한국외국어대학교",
+   "file": "data/map/n19cz03g.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 41,
+    "food": 48,
+    "bar": 29
+   }
+  },
+  {
+   "school": "서울대학교",
+   "file": "data/map/nsgh1oi.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 35,
+    "food": 50,
+    "bar": 33
+   }
+  },
+  {
+   "school": "연세대학교",
+   "file": "data/map/nz3ew5y.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 49,
+    "food": 50,
+    "bar": 50
+   }
+  },
+  {
+   "school": "고려대학교",
+   "file": "data/map/n1lw6ycq.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 39
+   }
+  },
+  {
+   "school": "고려대학교 세종캠퍼스",
+   "file": "data/map/n1ch7t87.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 9,
+    "food": 20,
+    "bar": 12
+   }
+  },
+  {
+   "school": "서강대학교",
+   "file": "data/map/n14n199r.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 48,
+    "food": 50,
+    "bar": 50
+   }
+  },
+  {
+   "school": "성균관대학교",
+   "file": "data/map/n1x6ubj9.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 50
+   }
+  },
+  {
+   "school": "한양대학교",
+   "file": "data/map/n1b3og5n.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 43,
+    "food": 50,
+    "bar": 32
+   }
+  },
+  {
+   "school": "중앙대학교",
+   "file": "data/map/n1iz3lr8.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 49,
+    "food": 50,
+    "bar": 41
+   }
+  },
+  {
+   "school": "홍익대학교",
+   "file": "data/map/nv8pha4.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 24,
+    "food": 50,
+    "bar": 28
+   }
+  },
+  {
+   "school": "서울과학기술대학교",
+   "file": "data/map/n14kv35j.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 45,
+    "food": 50,
+    "bar": 28
+   }
+  },
+  {
+   "school": "전북대학교",
+   "file": "data/map/ncuyr4z.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 15,
+    "food": 24,
+    "bar": 16
+   }
+  }
+ ]
+}

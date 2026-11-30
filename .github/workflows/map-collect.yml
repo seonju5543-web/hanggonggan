@@ -5,7 +5,7 @@ name: 학생지도 가게 수집
 #   🔴 정식 검색 API 만(NAVER API HUB 지역·블로그·카페글 — 무료 · 열쇠 NAVER_CLIENT_ID/SECRET 은 층2 사냥꾼과 같은 것). 지도 앱 화면은 긁지 않는다.
 #   🔴 전체 예산 25분 안에 스스로 끝낸다(학교는 refreshDays 가 지난 것부터 · 남은 학교는 다음 실행) — 상한을 키워 때우지 말 것.
 #   🔴 저장 직전에 규칙 관문(test-collector · 「학생지도」 절이 가게 파일의 꼬리표 근거를 잰다). 빨가면 저장하지 않고 경보.
-# 실행: 매일 00:43 KST · Actions 수동(only: 학교 하나 · all: 전부 다시 · dry) · push-to-run collector/run-map.txt(기본 브랜치)
+# 실행: 매일 00:43·12:43 KST · Actions 수동(only: 학교 하나 · all: 전부 다시 · dry) · push-to-run collector/run-map.txt(기본 브랜치)
 
 on:
   workflow_dispatch:
@@ -29,6 +29,8 @@ on:
   schedule:
     # 00:43 KST — 홀수 분 · UTC 정각/자정 피함 · 다른 커밋 로봇과 같은 분이 아니다(관문 「예약 겹침」)
     - cron: '43 15 * * *'
+    # 12:43 KST — 등록 학교 전체(11-30 지시)를 하루 무료 검색 한도 안에서 나눠 돌리려고 하루 두 번 · 홀수 분
+    - cron: '43 3 * * *'
 
 permissions:
   contents: write
