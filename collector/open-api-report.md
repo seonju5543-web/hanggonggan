@@ -1,13 +1,12 @@
 ## 🛰 공공 API 로봇 리포트 (2026-11-30)
 
-- ✅ **K-Startup 사업공고** — 받은 행 127 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 106 · 상한 15건 초과 4 · 마감 지남 2
+- ✅ **K-Startup 사업공고** — 받은 행 123 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 105 · 상한 15건 초과 3
   - 자격 줄 있는 글 15/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `aply_excl_trgt_ctnt, aply_mthd_eml_rcpt_istc, aply_mthd_etc_istc, aply_mthd_fax_rcpt_istc, aply_mthd_onli_rcpt_istc, aply_mthd_pssr_rcpt_istc, aply_mthd_vst_rcpt_istc, aply_trgt, aply_trgt_ctnt, biz_aply_url, biz_enyy, biz_gdnc_url, biz_pbanc_nm, biz_prch_dprt_nm, biz_trgt_age, detl_pg_url, eval_method, intg_pbanc_biz_nm, intg_pbanc_yn, pbanc_ctnt, pbanc_ntrp_nm, pbanc_rcpt_bgng_dt, pbanc_rcpt_end_dt, pbanc_sn, prch_cnpl_no, prfn_matr, rcrt_prgs_yn, sprv_inst, support_ctnt, supt_biz_clsfc, supt_regin`
-  - 대외활동 · [무료 세미나] 글로벌 진출 초기 챙겨야 할 GEO 전략 (~2026-11-30) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179711
   - 대외활동 · 출연연, 대학 연구소기업 Business Development 프로그램 참여 예비창업자 모집 (11월) (~2026-11-30) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179694
   - 대외활동 · [한양대학교] AI 창업 인사이트 특강 참가자 모집(12/2(수) 18:00) (~2026-12-01) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899
+  - 대외활동 · [ART-AI ACADEMY] AI 숏폼 워크숍 (~2026-12-01) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179849
   - 주소 고르기 (번호 칸 `pbanc_sn` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 179711 · [무료 세미나] 글로벌 진출 초기 챙겨야 할 GEO 전 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179711 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179711(2)
     - 179694 · 출연연, 대학 연구소기업 Business Develop → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179694 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179694(2)
     - 179899 · [한양대학교] AI 창업 인사이트 특강 참가자 모집(1 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899(2) · biz_gdnc_url=https://startup.hanyang.ac.kr/board/notice/view/4498?boardName=notice(2)
     - 179849 · [ART-AI ACADEMY] AI 숏폼 워크숍 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179849 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179849(2) · biz_gdnc_url=https://www.naroo.or.kr/bbs/content.php?co_id=program_view&np_seq=1317(1)
@@ -22,10 +21,11 @@
     - 179853 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853(2)
     - 178445 · 2026년 서울 기후테크 기업 및 예비창업자를 위한 멘 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445(2)
     - 177060 · 2026년 노동아카데미(무료교육) 모집 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060(2)
-- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 406 · 상한 15건 초과 66 · 마감 지남 11 · 같은 글 2
+    - 176978 · 2026년 『창창 창업 멘토단 운영사업』 참여 창업가  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978(2)
+- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 416 · 상한 15건 초과 67 · 같은 글 2
   - 자격 줄 있는 글 10/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
-  - 코드 칸 값(첫 세 행): gugunCd=3310000|3310000|3310000 · sidoCd=6260000|6260000|6260000
+  - 코드 칸 값(첫 세 행): gugunCd=3050000|3450000|5530000 · sidoCd=6110000|6270000|6410000
   - 대외활동 · 초등학생 학습지도 및 활동보조 자원봉사자(대학생 및 대학원생) 모집합니다. (~2026-11-30) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3494524
   - 대외활동 · 2026년 하나복지지역아동센터 대학생 자원봉사 (~2026-11-30) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3500440
   - 대외활동 · 서울 디지털 성범죄 안심 서포터즈 (~2026-11-30) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3503857

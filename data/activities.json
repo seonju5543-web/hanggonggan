@@ -2,48 +2,6 @@
  "updatedAt": "2026-11-30",
  "items": [
   {
-   "title": "[무료 세미나] 글로벌 진출 초기 챙겨야 할 GEO 전략",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179711",
-   "kind": "대외활동",
-   "field": "해외·교류",
-   "deadline": "2026-11-30",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-03 ~ 2026-11-30"
-    },
-    {
-     "label": "대상",
-     "text": "- 글로벌 진출을 준비하는 사업자 - 글로벌 마케팅을 실행하는 마케터 - GEO에 대한 기본 이해를 갖추고 있어 글로벌 시장에 맞는 GEO 전략까지 확장하고 싶은 사업자"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "토스페이먼츠",
-   "api": "kstartup",
-   "apiId": "179711",
-   "id": "api-kstartup-179711",
-   "eligibilityLines": [
-    "글로벌 진출을 준비하는 사업자",
-    "글로벌 마케팅을 실행하는 마케터",
-    "GEO에 대한 기본 이해를 갖추고 있어 글로벌 시장에 맞는 GEO 전략까지 확장하고 싶은 사업자"
-   ],
-   "noticeLines": [
-    "해외 시장 진출을 준비하거나 글로벌 고객을 대상으로 사업을 운영하는 기업이라면, 현지 고객이 우리 브랜드와 상품을 어떤 경로로 발견하는지가 중요합니다. 최근에는 Google 등 기존 검색엔진뿐 아니라 ChatGPT, Gemini와 같은 생성형 AI를 통해 상품과 서비스를 탐색하는 이용자가 늘어나면서, 해외 고객의 AI 검색 결과에 브랜드가 어떻게 노출되고 추천되는지를 관리하는 GEO(Generative Engine Optim…",
-    "온라인 접수 : https://tosspayments.recatch.cc/workflows/ykowxqffrm?utm_source=toss&utm_medium=viral&utm_campaign=K-startup"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-20",
-   "seenAt": "2026-11-30",
-   "excerptsAt": "2026-11-30"
-  },
-  {
    "title": "출연연, 대학 연구소기업 Business Development 프로그램 참여 예비창업자 모집 (11월)",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179694",
    "kind": "대외활동",
@@ -640,6 +598,46 @@
    ],
    "noticeLines": [
     "노동자 권익 증진 및 역량강화를 위한 노동아카데미(무료교육) 신청 기업을 모집하오니 많은 관심과 신청 바랍니다."
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-30",
+   "seenAt": "2026-11-30",
+   "excerptsAt": "2026-11-30"
+  },
+  {
+   "title": "2026년 『창창 창업 멘토단 운영사업』 참여 창업가 모집(상시멘토링 모집) 공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978",
+   "kind": "대외활동",
+   "field": "멘토링",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-03-18 ~ 2026-12-31"
+    },
+    {
+     "label": "대상",
+     "text": "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
+    },
+    {
+     "label": "활동지역",
+     "text": "경남"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "(재)창원산업진흥원",
+   "api": "kstartup",
+   "apiId": "176978",
+   "id": "api-kstartup-176978",
+   "eligibilityLines": [
+    "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
+   ],
+   "noticeLines": [
+    "혁신적인 기술창업 아이디어를 보유한 (예비)창업가를 대상으로 창업 전문 분야별 실시간 멘토-멘티 매칭을 통해 애로사항을 신속히 해결하고자 「2026년 창창 창업 멘토단 운영사업」 참여 창업가를 다음과 같이 모집 공고하오니, (예비)창업자 또는 창업기업의 많은 참여 바랍니다.",
+    "방문 접수 : 창원산업진흥원 창업인재양성팀 (경남 창원시 의창구 소계로 13 창원반계 LH아파트 101동 2층 창업지원센터)"
    ],
    "detailsV": 7,
    "foundAt": "2026-11-30",
