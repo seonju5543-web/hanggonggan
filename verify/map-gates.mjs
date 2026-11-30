@@ -156,8 +156,16 @@ export async function runMapGates(eq) {
     [html.includes('id="home-map"'), /\{ go: 'map', name: '학교 주변'[^}]*map: true/.test(live), /if \(go === 'map'\) \{ if \(typeof openMapView === 'function'\) openMapView\(\); return; \}/.test(ev),
       /\.filter\(\(t\) => !t\.map \|\| \(typeof mapHomeReady === 'function' && mapHomeReady\(\)\)\)/.test(app),
       at('app.js') < at('map-places.js') && at('map-places.js') < at('map-config.js') && at('map-config.js') < at('campus-map.js')], [false, true, true, true, true]);
-  eq('  지도 화면: 처음엔 목록 판이 접혀 1위 카드 하나만(지도가 있을 때) · 머리를 누르면 펼친다',
-    [/open: !mapConfigured\(\)/.test(cm), /\(open \? shown : shown\.slice\(0, 1\)\)/.test(cm), /\[data-map-panel\]'\)\) \{ mapView\.open = !mapView\.open;/.test(cm)], [true, true, true]);
+  /* 11-30 지시 — 「목록 보기·지도 크게」 단추 없이 판을 끌어 올리고 내린다(네이버 지도처럼) · 핀·묶음을 누르면 그 자리 가게 목록 */
+  eq('  지도 화면: 「목록 보기·지도 크게」 단추 없음 · 판은 낮게·중간·높게 세 단계로 끈다 · 핀을 누르면 그 자리 목록(시트를 바로 열지 않는다)',
+    [/목록 보기|지도 크게/.test(cm.replace(/\/\*[\s\S]*?\*\//g, '')), /const MAP_SNAPS = \['peek', 'half', 'full'\]/.test(cm), /addEventListener\('touchmove'/.test(cm), /mapView\.picked = ids;/.test(cm), /d\.type === 'pick' && typeof d\.id === 'string'\) openMapPlace/.test(cm)],
+    [false, true, true, true, false]);
+  /* 핀 묶기(11-30 지시 "지도 크기 키우면 모여있던 목록들이 위치에 맞게") — 규칙은 map-places.js clusterPoints 한 곳 · 지도 페이지가 불러 쓴다 */
+  const pts = [{ id: 'a', x: 0, y: 0, rank: 1 }, { id: 'b', x: 20, y: 10, rank: 2 }, { id: 'c', x: 200, y: 0, rank: 3 }];
+  const c1 = MP.clusterPoints(pts, 38), c2 = MP.clusterPoints(pts.map((q) => ({ ...q, x: q.x * 4, y: q.y * 4 })), 38);
+  eq('  핀 묶기: 가까운 핀은 앞 순위 핀 자리로 묶이고 · 확대(화면 거리 4배)하면 풀린다 · 지도 페이지가 이 규칙을 싣는다',
+    [c1.map((c) => c.members.map((m) => m.id)), c1[0].lead.id, c2.length, /<script src="map-places\.js"><\/script>[\s\S]*<script src="map-frame\.js">/.test(mh), /MapPlaces\.clusterPoints\(/.test(read('map-frame.js')), /addListener\(map, 'idle', render\)/.test(read('map-frame.js'))],
+    [[['a', 'b'], ['c']], 'a', 3, true, true, true]);
   const csp = (h) => (/Content-Security-Policy" content="([^"]+)"/.exec(h) || [])[1] || '';
   eq('  🔴 앱 본체는 네이버 스크립트를 허용하지 않는다(script-src \'self\') · 지도 페이지에만 허용', [/script-src 'self';/.test(csp(html)), /naver/.test(csp(html)), /script-src 'self' https:\/\/oapi\.map\.naver\.com/.test(csp(mh))], [true, false, true]);
   eq('  지도 페이지는 Referer 를 끄지 않는다(네이버가 서비스 URL 을 Referer 로 확인)', /name="referrer" content="no-referrer"/.test(mh), false);

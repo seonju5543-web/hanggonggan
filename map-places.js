@@ -232,7 +232,23 @@
     return CATS.map(function (c) { return { key: c.key, label: c.label, locked: c.adult && !adult }; });
   }
 
+  /* 핀 묶기(11-30 지시 "지도 크기 키우면 그만큼 모여있던 목록들이 위치에 맞게" — 네이버 지도의 묶음 표시처럼)
+     points: [{ id, x, y, rank, top }] — 지금 확대 단계의 화면 좌표(px) · 순위 차례로 넣는다.
+     radius 안에 겹치는 핀은 앞 순위 핀 자리로 묶는다 → 확대하면 화면 거리가 벌어져 저절로 풀린다. 묶음 대표 = 가장 앞 순위 */
+  function clusterPoints(points, radius) {
+    var r2 = radius * radius, out = [];
+    (points || []).slice().sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); }).forEach(function (p) {
+      for (var i = 0; i < out.length; i++) {
+        var c = out[i], dx = c.x - p.x, dy = c.y - p.y;
+        if (dx * dx + dy * dy <= r2) { c.members.push(p); return; }
+      }
+      out.push({ x: p.x, y: p.y, lead: p, members: [p] });
+    });
+    return out;
+  }
+
   var api = {
+    clusterPoints: clusterPoints,
     SUBS: SUBS, placeSubs: placeSubs,
     TOPN: TOPN, KEEP: KEEP, MIN_EVIDENCE: MIN_EVIDENCE, RADIUS_M: RADIUS_M, MAX: MAX,
     CATS: CATS, CAT_BY_KEY: CAT_BY_KEY, TAGS: TAGS, STUDENT_WORD: STUDENT_WORD,
