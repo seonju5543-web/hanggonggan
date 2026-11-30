@@ -1,0 +1,5976 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "경희대학교",
+ "key": "n1w4hprp",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "경희대학교 서울캠퍼스",
+  "lat": 37.596449,
+  "lng": 127.052501
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 37.596449,
+   "lng": 127.052501,
+   "dist": 0
+  },
+  {
+   "id": "st:회기역",
+   "name": "회기역",
+   "lat": 37.589686,
+   "lng": 127.0578,
+   "dist": 885
+  },
+  {
+   "id": "dong:A동",
+   "name": "A동 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 24,
+  "food": 26,
+  "bar": 17
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "p1ltxjzd",
+    "name": "한시십일분",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 망우로 40 지하1층",
+    "tel": "",
+    "link": "https://www.instagram.com/1_11_coffee_dessert",
+    "lat": 37.588692,
+    "lng": 127.057927,
+    "dist": 986,
+    "desc": "",
+    "reviews": {
+     "blog": 46339,
+     "cafe": 11671,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 4,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "카공도 가능하고 여러 가지 소품이 있는 카페였어요~ 처음에 갔을 때는 지도를",
+        "url": "https://blog.naver.com/ssssssolblogg/224490635382",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역 카페 조용한 카공 추천 한시십일분 내돈내산 솔직후기",
+        "url": "https://blog.naver.com/i_m_sunshine/224418555128",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기] 회기역2출 카공추천 | 시립대카공",
+        "url": "https://blog.naver.com/2juold/224470456078",
+        "date": "2026-11-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "오후 1시에 오픈해서 늦게까지 영업하는 카페다 1시 11분은",
+        "url": "https://blog.naver.com/ommi731/224415624916",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "운영시간 13시 ~ 24시",
+        "url": "https://blog.naver.com/zurea_sea/224430467264",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 카공] 늦게까지 영업하는 회기 카페 '한시십일분' 방문 후기",
+        "url": "https://blog.naver.com/vlcv_la/224402198629",
+        "date": "2026-09-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기역 카페 조용한 카공 추천 한시십일분 내돈내산 솔직후기",
+        "url": "https://blog.naver.com/i_m_sunshine/224418555128",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "한시십일분 | 회기 카페 | 회기역 근처 조용히 시간 보내기 좋은 카",
+        "url": "https://blog.naver.com/ommi731/224415624916",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "카공 하시는 분들도 많아서 편하게 계실 수 있을 거 같아용 저는 너무 조용한 독서실",
+        "url": "https://blog.naver.com/min1219-/224465934140",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기에서 분위기 좋은 카페를 찾다가 방문한 한시십일분이에요",
+        "url": "https://blog.naver.com/nyunyung-moment/224430053696",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "그러다가 또 발견해버린 회기역 근처 분위기 좋은 카페 '한시십일분' 소개해볼게요",
+        "url": "https://blog.naver.com/rhiesw823/224405245037",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "늦게까지 운영하는 분위기 좋은 카",
+        "url": "https://blog.naver.com/kkyulguri/224328475462",
+        "date": "2026-06-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "여기는 지하에 위치해 있는 카페인데요 입구부터 뭔가 독특한 분위기가 느껴지더라구요ㅎㅎ 처음 들어갔을 때 생각보다 공간이 넓어서",
+        "url": "https://blog.naver.com/dbsgh2318/224465730224",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "내려가 보니 생각보다 넓고 분위기도 좋아서 마음에 들었어요",
+        "url": "https://blog.naver.com/gonnnnii/224473951358",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 85,
+     "parts": {
+      "pop": 29,
+      "fit": 25,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pprn2gz",
+    "name": "8번가",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 경희대로3길 8 1층8번가카페",
+    "tel": "",
+    "link": "https://www.instagram.com/8streetcoffee_?igsh=MXJsZXZqaXV5cXdhcw==",
+    "lat": 37.5928,
+    "lng": 127.051992,
+    "dist": 408,
+    "desc": "",
+    "reviews": {
+     "blog": 361970,
+     "cafe": 178664,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 5,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "〔커비픽〕 회기역 카페 【8번가】｜회기동 분위기 좋은 카페",
+        "url": "https://blog.naver.com/usualnote/224489091620",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 무료 전망대 광진교 8번가 주차 운영시간 한강뷰 야경 후기",
+        "url": "https://blog.naver.com/boy8101/224476766852",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "광진교 8번가 카페 가는법 주차 화장실 정보｜서울 조용한 데이트코",
+        "url": "https://blog.naver.com/sujeein/224438378313",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "광진교 8번가 카페 가는법 주차 화장실 정보｜서울 조용한 데이트코",
+        "url": "https://blog.naver.com/sujeein/224438378313",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "광진교 8번가는 연인과 데이트를 하거나 조용히 감성을 충전하고 싶을 때 들러보기 딱 좋은 장소예요",
+        "url": "https://blog.naver.com/eorns3/224411482953",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "수성못맛집 8번가갈비살｜4명이 저렴하고 푸짐하게 즐긴 들안길고",
+        "url": "https://blog.naver.com/atelier_ilona/224490488607",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "초과 10분당 200원으로 저렴하게 이용 가능합니다",
+        "url": "https://blog.naver.com/jonsewose/224406405424",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 84,
+     "parts": {
+      "pop": 34,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1wa9mw7",
+    "name": "스타벅스 회기역사거리점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 이문로 37 (회기동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.590925,
+    "lng": 127.056299,
+    "dist": 699,
+    "desc": "",
+    "reviews": {
+     "blog": 1607,
+     "cafe": 190,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 13,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "제보해요회기역 사거리점 처음 와 봤는데 조용하니 좋네요 오늘은 별쿠로 슈크림라떼로 주문했어요 ㅎㅎ 그럼 스스회원님들 아침식사 맛있게 드시고 오…",
+        "url": "https://cafe.naver.com/starbucksstory1/101252",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "텀쿠쓰러갓다가 조용히 재충전3만하고 비아받고 비아두통사고~ 컵까지받아왓슴돠~~띠용~",
+        "url": "https://cafe.naver.com/starbucksgossip/445935",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "조용하고 아늑한 카페 고르는 기준 정리",
+        "url": "https://cafe.naver.com/onmirclub/7817",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "스타벅스 회기역사거리점 | 공간 넓고 밤까지 운영하는 회기역 근처",
+        "url": "https://blog.naver.com/30284denis/224315738044",
+        "date": "2026-06-14",
+        "src": "블로그"
+       },
+       {
+        "text": "만약 식사 후 가볍게 커피 한 잔 즐기고 싶다면 스타벅스 회기역사거리점처럼 넓고 쾌적한 카페도 함께 들러보는 동선도 괜찮아요",
+        "url": "https://cafe.naver.com/onmirclub/7823",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "주소: 서울시 동대문구 휘경동 전화: 966-5437 회기역사거리 스타벅스 커피전문점 도로 맞은 편 2층에 위치한 삼천짜장은 내부가 넓고 깔끔…",
+        "url": "https://cafe.naver.com/yummydiary/95",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#스타벅스후기 #스타벅스회기역 #스타벅스회기역사거리점 #경희대노트북카페 #회기동스타벅스 #스타벅스카페공부 #경희대스타벅스 #경희대카공 #회기역…",
+        "url": "https://blog.naver.com/hodurizzang/224319154922",
+        "date": "2026-06-17",
+        "src": "블로그"
+       },
+       {
+        "text": "식사 후 카공",
+        "url": "https://blog.naver.com/tapenet/224378384154",
+        "date": "2026-08-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "유산소룸을 겸비한 기구&소도구 필라테스 전문 샵 #외대앞역필라테스 류아필라테스 회기점 입니다",
+        "url": "https://blog.naver.com/ryuapilates/224463564870",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "스타벅스 신메뉴 슈폼라떼와 치킨머쉬룸 샌드위치 후기",
+        "url": "https://blog.naver.com/imerry_review/224279365803",
+        "date": "2026-05-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기역 데이트",
+        "url": "https://cafe.naver.com/onmirclub/7817",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "회기역 데이트",
+        "url": "https://cafe.naver.com/2matzip/744",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 80,
+     "parts": {
+      "pop": 23,
+      "fit": 23,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p13ad3z3",
+    "name": "스타벅스 경희대삼거리점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 회기로 141 (회기동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.591531,
+    "lng": 127.052017,
+    "dist": 549,
+    "desc": "",
+    "reviews": {
+     "blog": 741,
+     "cafe": 101,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 48,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 27일 전국 음식점 315곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224494040533",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "뷰가 좋아서 그런가",
+        "url": "https://blog.naver.com/nuuung/222440222441",
+        "date": "2021-07-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[코지인무르무르]분위기 좋은 양식집 경희대 맛집 추천(메뉴 가격",
+        "url": "https://blog.naver.com/gumi9728/224416161399",
+        "date": "2026-09-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기역 카공 카페 | 스타벅스 경희대삼거리점 공부하기 좋은 스벅",
+        "url": "https://blog.naver.com/queenbw0131/224218779472",
+        "date": "2026-03-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 카공] 회기역 근처 3층 스타벅스 경희대점",
+        "url": "https://blog.naver.com/haeli7922/224263170670",
+        "date": "2026-04-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기/경희대] 카공하기 좋은 '스타벅스 경희대삼거리점'",
+        "url": "https://blog.naver.com/ksb2775/222895552815",
+        "date": "2022-10-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "주말 오전 조용히 블로그 글쓰",
+        "url": "https://blog.naver.com/matsuhide/224084168600",
+        "date": "2025-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "#스타벅스경희대삼거리점 #회기역카페 #회기카페 #회기역스타벅스 #경희대카페 #경희대스타벅스 #회기카공 #카공카페 #공부하기좋은카페 #조용한카페…",
+        "url": "https://blog.naver.com/queenbw0131/224218779472",
+        "date": "2026-03-16",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하고 아늑한 카페 고르는 기준 정리",
+        "url": "https://cafe.naver.com/onmirclub/7817",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "어제는 치킨에 하이볼을 만들어 먹으면서 놀다가 새벽에 잠들었다 치킨이 맛있는 집이였는데 양념이 너무 짜서 못먹겠더라 자다가 추워서 일어났다 비…",
+        "url": "https://blog.naver.com/indovory/224033313773",
+        "date": "2025-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "내일 새벽같이 움직여야해서 전 다시 화성으로ㅠㅠ 낼 새벽에 수원으로 갈껀데 글라스가 꼭 있었으면 좋겠습니다~ ㅠㅠ",
+        "url": "https://cafe.naver.com/twinklestarbucks/14651",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 80,
+     "parts": {
+      "pop": 19,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p17lneku",
+    "name": "컴투레스트",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 회기로 161-11 1층",
+    "tel": "",
+    "link": "https://smartstore.naver.com/cometoroastery",
+    "lat": 37.59124,
+    "lng": 127.054206,
+    "dist": 598,
+    "desc": "",
+    "reviews": {
+     "blog": 1858,
+     "cafe": 65,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "[성신여대] 성신여대카페 분위기 좋은 디저트 맛집 내돈내산 후기",
+        "url": "https://blog.naver.com/uoo_uoo/224490577850",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "성신여대 카페를 찾다가 분위기 좋고 음료도 맛있다길래 다녀온 컴투레스트 예~전에 커피는 맛있고 조금 싸가지없던 카페가 사라지고 그 자리에 위치…",
+        "url": "https://blog.naver.com/wishbear_/224489628935",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "성신여대 카페 컴투레스트 | 유럽감성 분위기 좋은 돈암동 필터커피",
+        "url": "https://blog.naver.com/arr0301/224408359230",
+        "date": "2026-09-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "오늘도 여기저기 떠나는 역맛살이에요 :) 오늘 떠난 곳은 경희대 근처에 있는 컴투레스트 입니다 경희대학교 서울캠퍼스를 놀러갔다가 들려본 카페로…",
+        "url": "https://blog.naver.com/realkjw21/224441115265",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 성신여대 근처에서 유럽 감성의 차분하고 조용한 분위기를 느낄 수 있는 성신여대 감성 카페 컴투레스트(Come to rest)를 소개해 …",
+        "url": "https://blog.naver.com/arr0301/224408359230",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 컴투레스트 조용하니 좋구만요",
+        "url": "https://cafe.naver.com/ggongtong/37364",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "[성신여대] 성신여대카페 분위기 좋은 디저트 맛집 내돈내산 후기",
+        "url": "https://blog.naver.com/uoo_uoo/224490577850",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "성신여대 디저트 맛집 분좋카 컴투레스트",
+        "url": "https://blog.naver.com/thefinesthour/224412069157",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 25,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p16a4ngq",
+    "name": "투썸플레이스 경희대점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 경희대로 7-1",
+    "tel": "",
+    "link": "",
+    "lat": 37.592307,
+    "lng": 127.052293,
+    "dist": 461,
+    "desc": "",
+    "reviews": {
+     "blog": 1392,
+     "cafe": 243,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 42,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[외대 엄선 카페] 이문동 카공족의 천국",
+        "url": "https://blog.naver.com/dyj_0211/224290676645",
+        "date": "2026-05-19",
+        "src": "블로그"
+       },
+       {
+        "text": "안쪽에도 자리가 많고 주로 노트북 하는 사람들이 많이 앉아 있습니다",
+        "url": "https://blog.naver.com/red9house/224472155866",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 투썸플레이스] 회기역 삼육병원 앞 카공 카페 추천 + 7월 신메",
+        "url": "https://blog.naver.com/jiae0726/224344048336",
+        "date": "2026-07-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기역 늦게까지 영업하는 카페",
+        "url": "https://blog.naver.com/adsk048aa/223706712377",
+        "date": "2024-12-27",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 카페",
+        "url": "https://blog.naver.com/dyj_0211/224290676645",
+        "date": "2026-05-19",
+        "src": "블로그"
+       },
+       {
+        "text": "★★동대문구 회기동 간판청소전문 저렴한 청소비용 금액으로 서비스 大 만족★★ 이른 새벽아침 간판 외부청소,어닝천막청소,유리창내,외부청소 3",
+        "url": "https://cafe.naver.com/star6282/721",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아래쪽 투썸플레이스보다 자리가 많아서 쾌적하고 커피도 제 취향이라 자주 방문하게 되네요",
+        "url": "https://blog.naver.com/red9house/224472155866",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "투썸 경희대점 수박주스 투썸 생 수박주스 가격 : 6500원 주소 : 서울 동대문구 경희대로 7-1 경희대 앞에 있는 투썸 카페 엄청 크다 1…",
+        "url": "https://blog.naver.com/avrildefiant0304/224345010659",
+        "date": "2026-07-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "경희대와 외대 대학생들의 열기로 가득한 카공 & 담소의 명소",
+        "url": "https://blog.naver.com/dyj_0211/224290676645",
+        "date": "2026-05-19",
+        "src": "블로그"
+       },
+       {
+        "text": "우선 대학생들을 공략하기로 한 만큼 가격이 중요하다",
+        "url": "https://cafe.naver.com/bmgtc/49586",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 22,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pt77qzv",
+    "name": "스타벅스 경희대점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 경희대로 16-1 (회기동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.592881,
+    "lng": 127.052808,
+    "dist": 398,
+    "desc": "",
+    "reviews": {
+     "blog": 9365,
+     "cafe": 1192,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 48,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[회기 카공] 회기역 근처 3층 스타벅스 경희대점",
+        "url": "https://blog.naver.com/haeli7922/224263170670",
+        "date": "2026-04-24",
+        "src": "블로그"
+       },
+       {
+        "text": "#스타벅스후기 #스타벅스회기역 #스타벅스회기역사거리점 #경희대노트북카페 #회기동스타벅스 #스타벅스카페공부 #경희대스타벅스 #경희대카공 #회기역…",
+        "url": "https://blog.naver.com/hodurizzang/224319154922",
+        "date": "2026-06-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경희대사거리 스타벅스에서 신메뉴 마시고 KBO 콜라보 MD까지 구경한 날 오늘쥬니 오랜만에 남편이랑 카페 데이트 겸 스타벅스 경희대사거리점에 …",
+        "url": "https://blog.naver.com/shim1434/224244576114",
+        "date": "2026-04-08",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋㅋㅋㅋㅋ (근데 이날 다른거 땡겨서 생면 주문 안 함;;;) 경희대맛집 코지인무르무르 경희대 사거리 앞 스타벅스 옆 건물인데 일단 입구부터…",
+        "url": "https://blog.naver.com/shw6790/224488318688",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 26,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pvy2bsu",
+    "name": "디스위크커피",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 망우로 66 지하1층",
+    "tel": "",
+    "link": "https://www.instagram.com/thisweek_coffee",
+    "lat": 37.589503,
+    "lng": 127.060794,
+    "dist": 1063,
+    "desc": "",
+    "reviews": {
+     "blog": 1357,
+     "cafe": 201,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 4,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "[회기] 디스위크 커피 공부하기 좋은 서울 카페 케이크 분위기 메뉴",
+        "url": "https://blog.naver.com/sweetpotato248/224418318329",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[동대문구/회기] 디스위크커피: 회기역 카공하기 좋은 분위기 카페",
+        "url": "https://blog.naver.com/minglog_1222/224453112323",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "디스위크커피 : 회기역 외대앞 카공하기 좋은 디저트 맛집",
+        "url": "https://blog.naver.com/eat-and-play/224375443209",
+        "date": "2026-08-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "[회기 카페] 늦게까지 하는 카페를 찾는다면 2번 출구 디스위크커피,",
+        "url": "https://blog.naver.com/waysawayout/224402835458",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "24시까지 운영하는 노트북 작업하기 좋",
+        "url": "https://blog.naver.com/jane3004/224382740078",
+        "date": "2026-08-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기역 카공] 늦게까지 하는 휘경동 카페 '디스위크커피'",
+        "url": "https://blog.naver.com/haeli7922/224331204985",
+        "date": "2026-07-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "회기역 근처 카페 | 분위기 좋은 카페 | 디스위크커피",
+        "url": "https://blog.naver.com/woomimix_x/224436313908",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "☕️동대문구 회기역 분위기 있는 감성 카페 | 디스위크커피",
+        "url": "https://blog.naver.com/happy__pig/224391704822",
+        "date": "2026-08-27",
+        "src": "블로그"
+       },
+       {
+        "text": "몇달 전에 커피숍에 갔다가 이런 실랑이를 하는 커플을 봤거든요",
+        "url": "https://cafe.naver.com/korean05exchange/120",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "자리 널찍+ 거의 모든 자리에 콘센트 빵빵인 카공/업무에 최적인 카페를 발견했습니당 화기역 2번출구 휘경동에 위치한 방문했어요 ⭐️ 위치: 서…",
+        "url": "https://blog.naver.com/seoa__257/224367707614",
+        "date": "2026-08-04",
+        "src": "블로그"
+       },
+       {
+        "text": "ㆍ디스위크커피 ㆍ회기역 카페 _ Intro 회기역 근처 콘센트 완비",
+        "url": "https://blog.naver.com/monk234/224125595103",
+        "date": "2025-12-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용히 쉬기 좋은 감성 카페",
+        "url": "https://blog.naver.com/todaybin-/224362062650",
+        "date": "2026-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 회기역 카페 공부하기 좋은 24시까지 영업하는 디스위크커피 리뷰를 가져왔어요 저희는 사실 얘기하러 다녀왔는데 놀랍게도 거의 공부하러 오…",
+        "url": "https://blog.naver.com/upjin0401/224305070107",
+        "date": "2026-06-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "15 화요일 디스위크 커피~ 자리도 넓고 앉아서 작업하기 좋았어요 무화과 초코 케이크~~~맛있었네 이솨장 질투감 선물로 잠재우기 핸이 준 선물…",
+        "url": "https://blog.naver.com/lsj010712/224415143064",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "매장이 넓은 편인데 1인석도 있어서 혼자 가도 굿",
+        "url": "https://blog.naver.com/haeli7922/224331204985",
+        "date": "2026-07-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "디스위크커피 : 회기역 외대앞 카공하기 좋은 디저트 맛집",
+        "url": "https://blog.naver.com/eat-and-play/224375443209",
+        "date": "2026-08-11",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 케이크맛집 휘경동 카페 디스위크커피",
+        "url": "https://blog.naver.com/97135_/224384845241",
+        "date": "2026-08-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학생 사이에 카공하기 좋은 카페로 유명한 디스위크커피 후기를 적어보겠습니다",
+        "url": "https://blog.naver.com/sweetpotato248/224418318329",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역이나 경희대 근처라서 대화를 나누거나 여유롭게 작업을 하는 대학생들이 특히 많은",
+        "url": "https://blog.naver.com/joy_0007/224463758180",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 20,
+      "fit": 25,
+      "student": 12,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pzn82wp",
+    "name": "카페양귀비",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 이문로9길 8 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/flower_yanggwibi?igsh=Y3Qxb2JmMHB4ZnY5",
+    "lat": 37.592919,
+    "lng": 127.057523,
+    "dist": 591,
+    "desc": "",
+    "reviews": {
+     "blog": 68890,
+     "cafe": 60332,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 3,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "안녕하세요 오늘은 분위기도 좋고 수플레 케이크 맛집인 카페 양귀비를 소개해보려고 합니다",
+        "url": "https://blog.naver.com/ronsham/224494542020",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "토-일 10:30am~9:30pm 회기역 수플레 팬케이크 맛집 경희대 근처",
+        "url": "https://blog.naver.com/blackey26/224396243679",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "[외대 엄선 카페] 수플레 케이크 맛집",
+        "url": "https://blog.naver.com/dyj_0211/224396672280",
+        "date": "2026-08-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 32,
+      "fit": 7,
+      "student": 9,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1qt96rb",
+    "name": "레프트커피 경희대점",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 회기로 164 1층 레프트커피",
+    "tel": "",
+    "link": "",
+    "lat": 37.590479,
+    "lng": 127.05422,
+    "dist": 681,
+    "desc": "",
+    "reviews": {
+     "blog": 554,
+     "cafe": 20,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 40,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "회기 카공하기 좋은 카페 시험기간 경희대 카페 추천 8곳 +_+",
+        "url": "https://blog.naver.com/cherrymotion21/224249880702",
+        "date": "2026-04-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[내돈내산] 노트북하기 좋은 카페 레프트 커피 후기",
+        "url": "https://blog.naver.com/everythingalways/224319122293",
+        "date": "2026-06-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[카페] 회기 대학생 카공 카페 추천 | 레프트커피 경희대점",
+        "url": "https://blog.naver.com/nookle_/224189379419",
+        "date": "2026-02-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": ") 회기/경희대 근처 분위기 좋은 카페 레프트커피 경희대점 내돈내산 후기 -끝-",
+        "url": "https://blog.naver.com/roso8513/224411552968",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[경희대카페/경희대데이트] 추천 레프트커피 경희대점",
+        "url": "https://blog.naver.com/skygod2612/222069800855",
+        "date": "2020-08-24",
+        "src": "블로그"
+       },
+       {
+        "text": "#경희대까페 #경희대커피숍 #경희대데이트 #경희대맛집 #경희대배달 #경희대커피배달 #경희대정문맛집 #경희대커피 #경희대핫플 #경희대커피 #경희…",
+        "url": "https://blog.naver.com/tjsghd1991/222090634085",
+        "date": "2020-09-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기역과 경희대학교 사이에 있어 대학생들이 방문하기에도 좋고",
+        "url": "https://blog.naver.com/seoseonote/224470639380",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[카페] 회기 대학생 카공 카페 추천 | 레프트커피 경희대점",
+        "url": "https://blog.naver.com/nookle_/224189379419",
+        "date": "2026-02-20",
+        "src": "블로그"
+       },
+       {
+        "text": "종강 기념 경희대까페 레프트커피 경희대점에서 브런치 & 크로플 먹",
+        "url": "https://blog.naver.com/riniary/222013446660",
+        "date": "2020-06-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용히 할 일 하기에 좋았다",
+        "url": "https://blog.naver.com/dear_1108/224239599238",
+        "date": "2026-04-03",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기도 조용하면서 무드가 있어서 조용히 카공하기도 학생들 팀플 하기도 좋아요 경희대에 나름 모를",
+        "url": "https://blog.naver.com/wow-hehe/224135560941",
+        "date": "2026-01-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 16,
+      "fit": 20,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1ul3kvi",
+    "name": "아일랜드비",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 휘경로 4-7 1층 아일랜드비",
+    "tel": "",
+    "link": "https://www.instagram.com/islandb_cafe",
+    "lat": 37.595911,
+    "lng": 127.060524,
+    "dist": 709,
+    "desc": "",
+    "reviews": {
+     "blog": 818050,
+     "cafe": 324796,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 4,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "석촌호수공원 잠실 데이트 코스 추천",
+        "url": "https://blog.naver.com/wogus910109/224460897561",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "낮 정원과 야경 함께 보기",
+        "url": "https://blog.naver.com/hakm12/224472418127",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pmnjaet",
+    "name": "카공족 회기경희대점",
+    "category": "카페,디저트>스터디카페",
+    "address": "서울특별시 동대문구 경희대로4길 60 B1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cagongzok_official/",
+    "lat": 37.591393,
+    "lng": 127.055477,
+    "dist": 620,
+    "desc": "",
+    "reviews": {
+     "blog": 385,
+     "cafe": 6,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 35,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 35,
+      "q": [
+       {
+        "text": "경희대 24시간 무제한 5,900원 스터디카페 카공족 내돈내산 후기",
+        "url": "https://blog.naver.com/jngs10000/224441737646",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생분들이 카공하러 오거나",
+        "url": "https://blog.naver.com/iamharin36/224490060723",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기] 주인장 최애 경희대 카공맛집 | 노트북충전",
+        "url": "https://blog.naver.com/2juold/224490100068",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 16,
+      "q": [
+       {
+        "text": "경희대 24시간 무제한 5,900원 스터디카페 카공족 내돈내산 후기",
+        "url": "https://blog.naver.com/jngs10000/224441737646",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "백수의 작업실 찾기: 카공족 회기경희대점 (회기 스터디카페 24시간)",
+        "url": "https://blog.naver.com/820_nam/224378414400",
+        "date": "2026-08-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[스터디카페] 24시간 스터디카페",
+        "url": "https://blog.naver.com/sandy0102/224213185594",
+        "date": "2026-03-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[회기] 주인장 최애 경희대 카공맛집 | 노트북충전",
+        "url": "https://blog.naver.com/2juold/224490100068",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "일이었는데 회기 스터디 카페 카공 쪽에서는 모든 좌석에 콘센트가 있으니 너무 편리하더라고요 저는 이런 긴",
+        "url": "https://blog.naver.com/dlrkdudchlrh/224216305313",
+        "date": "2026-03-14",
+        "src": "블로그"
+       },
+       {
+        "text": "^ 자리도 꽤 많았는데 콘센트석이라 카공하기도 좋을 듯 합니다",
+        "url": "https://blog.naver.com/jinjoo_0304/224478629515",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "그래서 저렴한 가격으로 오래 이용할 수 있다는 스터디카페를 직접 다녀왔어요~ 부담 없이 이용하기 좋은 24시간 5,900원 카공족 회기경희대점…",
+        "url": "https://blog.naver.com/jngs10000/224441737646",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 너무 좋아서 또 이용할듯해요♀️♀️♀️ #경희대스터디카페 #회기역스터디카페 #회기역24시카페",
+        "url": "https://blog.naver.com/greeenworld/224204128871",
+        "date": "2026-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "카공족 회기경희대점 ｜경희대 근처 가성비 스터디카페",
+        "url": "https://blog.naver.com/marcella_6/224228288566",
+        "date": "2026-03-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "크고 넓은 공간으로 '8",
+        "url": "https://blog.naver.com/iamharin36/224490060723",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "지하 1층에 넓은 공간이",
+        "url": "https://blog.naver.com/harumoment-/224402118908",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "해서 카공족들을 위한 공간이 따로 있어요 매장이 넓어서 공간을 다양하게 사용할 수 있다는 점이",
+        "url": "https://blog.naver.com/gumi9728/224437743386",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "데이트 장소로도 너무 좋아",
+        "url": "https://blog.naver.com/iamharin36/224490060723",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 | 무드베이킹 회기분위기좋은카페 경희대카페 카공하기좋은곳",
+        "url": "https://blog.naver.com/jinjoo_0304/224478629515",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "카공하기 좋은 분위기 좋은 디저트",
+        "url": "https://blog.naver.com/kjy020804/224108315325",
+        "date": "2025-12-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "대학생분들이 카공하러 오거나",
+        "url": "https://blog.naver.com/iamharin36/224490060723",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "실제 대학생 커뮤니티에서 경희대",
+        "url": "https://blog.naver.com/harumoment-/224402118908",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "이곳은 만 20세 이상의 대학생",
+        "url": "https://blog.naver.com/happy_538/224402017814",
+        "date": "2026-09-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용한 스터디 카페 카공족 방문 후기",
+        "url": "https://blog.naver.com/smallquokka_/224310077598",
+        "date": "2026-06-09",
+        "src": "블로그"
+       },
+       {
+        "text": "덕분에 카공족보다는 책을 읽거나 조용히 대화를 나누고 싶은",
+        "url": "https://blog.naver.com/ryurl72/224241305197",
+        "date": "2026-04-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 10,
+      "fit": 25,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1dt91em",
+    "name": "크로네",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 동대문구 경희대로 17",
+    "tel": "",
+    "link": "http://www.krone.co.kr/",
+    "lat": 37.593125,
+    "lng": 127.052467,
+    "dist": 370,
+    "desc": "",
+    "reviews": {
+     "blog": 42009,
+     "cafe": 15544,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "사상역 근처 직장인들의 가성비 점심 뷔페 [르네상스호텔 크로네컨",
+        "url": "https://blog.naver.com/dddze/224471876610",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 빵집 크로네 베이커리 클래식샌드위치 가성비좋은 빵",
+        "url": "https://blog.naver.com/ka4235/224416545147",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "코슬스는 크로네(NOK)가 가격이 가장 저렴하게 책정이 되어서 보통 크로네로 구매를 합니다",
+        "url": "https://cafe.naver.com/dieselmania/44972921",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 28,
+      "fit": 3,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pkbsuwm",
+    "name": "설빙 서울 회기역점",
+    "category": "카페,디저트>빙수",
+    "address": "서울특별시 동대문구 회기로 193",
+    "tel": "",
+    "link": "http://www.sulbing.com/",
+    "lat": 37.590186,
+    "lng": 127.05744,
+    "dist": 821,
+    "desc": "",
+    "reviews": {
+     "blog": 678,
+     "cafe": 82,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 5,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 19일 전국 음식점 487곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224446122233",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "여기서 커플들이 데이트하거나 카공하기에 너무 좋을 듯",
+        "url": "https://blog.naver.com/joyyim/224323855187",
+        "date": "2026-06-22",
+        "src": "블로그"
+       },
+       {
+        "text": "드라마 촬영지 여행 & 산책 (서울 경기 데이트 코스)",
+        "url": "https://cafe.naver.com/uldo/4016",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "혁신빌딩 2층 (용답동) 55 카페이룸 서울특별시 성북구",
+        "url": "https://cafe.naver.com/cafeflex/71181",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "회기역 도보 2분 신축/풀옵션 1000/45 원룸 내놓습니다",
+        "url": "https://cafe.naver.com/kig/11621329",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 좋은 쟁반짜장과 짬뽕",
+        "url": "https://blog.naver.com/restart0201/224399407175",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "휘경동아이폰수리 액정수리 저렴해요",
+        "url": "https://cafe.naver.com/hyeto7/4426",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 18,
+      "fit": 9,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "phhy5b9",
+    "name": "뽀르뚜아 경희대점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 동대문구 이문로 32",
+    "tel": "",
+    "link": "https://www.instagram.com/pourtoi__bakery?dmpr=ODZ3eHVncnlqbWYz",
+    "lat": 37.590195,
+    "lng": 127.056207,
+    "dist": 768,
+    "desc": "",
+    "reviews": {
+     "blog": 286,
+     "cafe": 26,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 49,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 10,
+      "q": [
+       {
+        "text": "[서울] 회기역 늦게까지 영업하는 빵집 추천",
+        "url": "https://blog.naver.com/kimkkangso/224470298269",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 베이커리 '뽀르뚜아' 주소 : 서울 동대문구 이문로 32 영업시간 : 매일 06:30 ~ 새벽 02:00 전화번호",
+        "url": "https://blog.naver.com/heana_9/224348581812",
+        "date": "2026-07-16",
+        "src": "블로그"
+       },
+       {
+        "text": "#260109 뽀르뚜아 운영시간 매일 : 오전6시30분~새벽2시 (모든 디저트 나오는 시간 : 낮12시",
+        "url": "https://blog.naver.com/wlgp5982/224140575054",
+        "date": "2026-01-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "5 재방문 5 #광화문빵축제 #회기케이크 #회기케이크맛집 #회기빵집 #회기빵집맛집 #경희대빵집 #서울빵축제 #서울빵집 #빵맛집 #과자점 #뽀르…",
+        "url": "https://blog.naver.com/gahee112-/224486998315",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역 '뽀르뚜아 경희대점' : 케이크 맛집 다양한 빵과 디저트 즉석",
+        "url": "https://blog.naver.com/ediono/224313845144",
+        "date": "2026-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "케이크가 맛난집 뽀르뚜아 #뽀르뚜아 #케이크맛집 #딸기케이크 #과일케이크 #경희대케이크맛집 딸기케이크 천국",
+        "url": "https://blog.naver.com/eugene_1212/224279665022",
+        "date": "2026-05-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "즐기자♥ #일상 #일상블로그 #구스아일랜드 #구스아일랜드강남 #시카고피자 #짝꿍 #데이트 #커플 #왕십리카페 #봉다방 #봉순이네다락방봉다방 #…",
+        "url": "https://blog.naver.com/propeach/224349350506",
+        "date": "2026-07-17",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역 데이트",
+        "url": "https://cafe.naver.com/onmirclub/7817",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "회기역 데이트",
+        "url": "https://cafe.naver.com/2matzip/744",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기역 가성비 폭발하는 수제 타르트 & 베이커",
+        "url": "https://blog.naver.com/kimah761/224296909750",
+        "date": "2026-05-26",
+        "src": "블로그"
+       },
+       {
+        "text": "뽀르뚜아 경희대점 위치: 서울 동대문구 이문로 32 가성비 좋은 브런치와 커피를 한 번에",
+        "url": "https://blog.naver.com/hyuna4233/223916646249",
+        "date": "2025-06-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 7,
+      "fit": 20,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pedtiq6",
+    "name": "MODSPLACE",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 경희대로3길 11 2층",
+    "tel": "",
+    "link": "http://instagram.com/modsplace",
+    "lat": 37.59263,
+    "lng": 127.051877,
+    "dist": 428,
+    "desc": "",
+    "reviews": {
+     "blog": 551,
+     "cafe": 7,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 20,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "경희대 회기 디저트맛집 모즈플레이스 크로플이 맛있는 느좋 카페",
+        "url": "https://blog.naver.com/pooheng_/224416235060",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 디저트 맛집 모즈플레이",
+        "url": "https://blog.naver.com/0425-yj/224411158264",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "디저트가 맛있는 모즈플레이스",
+        "url": "https://blog.naver.com/gkstjdus00/224496022827",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[10월 2주 차] 대전 10월 가볼만한 곳 BEST 5: 데이트",
+        "url": "https://blog.naver.com/alche_/224442055507",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "혜화 데이트 연극 쉬어매드니스 모즈플레이스 크로플 내돈내산 후",
+        "url": "https://blog.naver.com/sheana100/224422378992",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 13,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1ya1we3",
+    "name": "망우로30",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 망우로 30-1 1층",
+    "tel": "",
+    "link": "https://smartstore.naver.com/manguro30",
+    "lat": 37.588024,
+    "lng": 127.056819,
+    "dist": 1011,
+    "desc": "",
+    "reviews": {
+     "blog": 70290,
+     "cafe": 13926,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "휘경동 맛집 망우로30 브런치 카페 서울 데이트하기 좋은곳",
+        "url": "https://blog.naver.com/yesun81/224480436895",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트와 무료 주차",
+        "url": "https://blog.naver.com/da_young1480/224489807629",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역 분위기 좋은 브런치 카페 망우",
+        "url": "https://blog.naver.com/mom_restart10/224408371289",
+        "date": "2026-09-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p6r84tu",
+    "name": "아임파이 외대본점",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 휘경로2길 39 1층",
+    "tel": "",
+    "link": "https://litt.ly/impie",
+    "lat": 37.594481,
+    "lng": 127.06021,
+    "dist": 714,
+    "desc": "",
+    "reviews": {
+     "blog": 350,
+     "cafe": 15,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 7,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "토 11시 30분 ~ 22시 일 11시 ~ 22시 외대 근처 디저트 맛집이 있다고 해서 방문해 본 아임파이 외대본점 다양한",
+        "url": "https://blog.naver.com/alsdl7713/224414832714",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "외대 카페 추천 외대 디저트 맛집 내돈내산 파이 맛집 이문 아임파",
+        "url": "https://blog.naver.com/socutesopreetysocool/224419943525",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "#아임파이 #아임파이외대본점 #아임파이외대 #외대카페 #외대카페추천 #외대맛집 #외대디저트 #외대디저트맛집 #한국외대카페 #한국외대맛집 #한국…",
+        "url": "https://blog.naver.com/go_record/224464652930",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "마석역 라온 프라이빗 더 힐",
+        "url": "https://cafe.naver.com/passion6133/224",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "라온프라이빗",
+        "url": "https://cafe.naver.com/jafar/77742",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "라온프라이빗",
+        "url": "https://cafe.naver.com/redfjvz2/44308",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 9,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1ypckqb",
+    "name": "투썸플레이스 휘경점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 망우로 86 1~2층 투썸플레이스",
+    "tel": "",
+    "link": "",
+    "lat": 37.590091,
+    "lng": 127.062858,
+    "dist": 1154,
+    "desc": "",
+    "reviews": {
+     "blog": 455,
+     "cafe": 111,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "회기역 공부하기 좋은",
+        "url": "https://blog.naver.com/2skye1/224422496768",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "카공하기 좋은 휘경동카페 투썸플레이스 휘경점 우베아박 & 아이스",
+        "url": "https://blog.naver.com/sosopics_/224305584698",
+        "date": "2026-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 투썸플레이스] 회기역 삼육병원 앞 카공 카페 추천 + 7월 신메",
+        "url": "https://blog.naver.com/jiae0726/224344048336",
+        "date": "2026-07-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1qfvoi8",
+    "name": "이문동 베이글 바이 크레이저",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 천장산로 32-2 1층 이문동베이글 바이 크레이저",
+    "tel": "",
+    "link": "https://www.instagram.com/imundong_bagel",
+    "lat": 37.598724,
+    "lng": 127.05792,
+    "dist": 540,
+    "desc": "",
+    "reviews": {
+     "blog": 133,
+     "cafe": 0,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "태그된 계정 \" \" \" @happicker #해피커 #카페추천 #데이트코스 #동대문구핫플 #동대문카페 #너디블루 #모즈플레이스 #오래 #망우로…",
+        "url": "https://blog.naver.com/hapicker/224456891961",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "외대브런치맛집 이문동 베이글 바이 크레이저 데이트 후기",
+        "url": "https://blog.naver.com/ljh2s/224226693412",
+        "date": "2026-03-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 4,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pgfj0iz",
+    "name": "메가MGC커피 경희대점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 동대문구 경희대로 18",
+    "tel": "",
+    "link": "",
+    "lat": 37.593116,
+    "lng": 127.052786,
+    "dist": 371,
+    "desc": "",
+    "reviews": {
+     "blog": 96,
+     "cafe": 13,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 26,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "prmkfbi",
+    "name": "파리바게뜨 휘경점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 동대문구 망우로 74",
+    "tel": "",
+    "link": "http://www.paris.co.kr/",
+    "lat": 37.589673,
+    "lng": 127.061458,
+    "dist": 1091,
+    "desc": "",
+    "reviews": {
+     "blog": 218,
+     "cafe": 200,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:회기역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1w9nhzi",
+    "name": "작업실 SEOUL 라흐씨의 작업실",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 회기로21길 34 지층",
+    "tel": "",
+    "link": "https://jakupsil-seoul.co.kr",
+    "lat": 37.592909,
+    "lng": 127.053137,
+    "dist": 398,
+    "desc": "",
+    "reviews": {
+     "blog": 37,
+     "cafe": 2,
+     "latest": "2026-11-11"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "ps6rb5s",
+    "name": "이지화이트 브레드",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 동대문구 이문로 120 상가동 1층 A120호",
+    "tel": "",
+    "link": "https://www.instagram.com/easywhitebread_official/",
+    "lat": 37.596939,
+    "lng": 127.061553,
+    "dist": 799,
+    "desc": "",
+    "reviews": {
+     "blog": 181,
+     "cafe": 5,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:회기역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "pxh2ehn",
+    "name": "여기가좋겠네",
+    "category": "한식>닭요리",
+    "address": "서울특별시 동대문구 회기로21길 25 1층 여기가좋겠네",
+    "tel": "",
+    "link": "https://youtu.be/1nFKr8h0sxs",
+    "lat": 37.592634,
+    "lng": 127.053087,
+    "dist": 427,
+    "desc": "",
+    "reviews": {
+     "blog": 138297978,
+     "cafe": 26785699,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경희대 가성비 닭볶음탕 고기떡볶이 내돈",
+        "url": "https://blog.naver.com/kimah761/224425673485",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 경희대 가성비맛집] 여기가좋겠네 닭도리탕 중자 양",
+        "url": "https://blog.naver.com/nadia9747/224445760507",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 맛집] 가성비 좋은 닭도리랑",
+        "url": "https://blog.naver.com/sdimc/224478777033",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아이와 가볼 만한 곳 유니버설 스튜디오 재팬(USJ) 가이유칸 수족관 키즈 플라자 오사카 덴포잔 대관람차 도톤보리 여기서 중요한 점이 하나 있…",
+        "url": "https://blog.naver.com/futurecontrols/224485800539",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "모임 하실 분들은 단체석도 따로 있으니 참고하세요",
+        "url": "https://blog.naver.com/333rp/224485640705",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "있으니 여기서 밥 먹고 배부르게 용문사 올라가면 딱 맞습니당",
+        "url": "https://blog.naver.com/happy_chaechae/224466571709",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "여기는 일단 가격이 정말 저렴한데 양까지 엄청 푸짐해요",
+        "url": "https://cafe.naver.com/istudy5/38098",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 89,
+     "parts": {
+      "pop": 35,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "prd1uqj",
+    "name": "와떠마라탕 회기점",
+    "category": "중식>마라탕",
+    "address": "서울특별시 동대문구 경희대로3길 22 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.592901,
+    "lng": 127.0513,
+    "dist": 408,
+    "desc": "",
+    "reviews": {
+     "blog": 5583,
+     "cafe": 180,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 30,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#경희대맛집 #경희대마라탕 #와떠마라탕 #회기마라탕 #회기가성비맛집",
+        "url": "https://blog.naver.com/sjm01043/224484899089",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 마라탕 맛집 와떠마라탕 경희대맛집 가성비 추천",
+        "url": "https://blog.naver.com/j_co14/224417336951",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "와떠마라탕 회기점 혼밥 가능 회기마라탕 맛집",
+        "url": "https://blog.naver.com/ourhaneulbori/224477867532",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 회기역 맛집 마라탕 춘리마라탕 회기역점 혼밥",
+        "url": "https://blog.naver.com/dong2space/224495329579",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[회기 맛집] 와떠마라탕 회기점 : 고기 무료 푸짐하게 넣어먹는 마라",
+        "url": "https://blog.naver.com/karrong/224410377982",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 경희대 맛집 와떠마라탕 회기점 밥 무한리필 아이스크림 서비",
+        "url": "https://blog.naver.com/staywithher/224403013106",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 88,
+     "parts": {
+      "pop": 30,
+      "fit": 21,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pydmqwi",
+    "name": "언니네함바그",
+    "category": "음식점>양식",
+    "address": "서울특별시 동대문구 회기로25길 59 1층 언니네함바그",
+    "tel": "",
+    "link": "https://blog.naver.com/imununnhbg",
+    "lat": 37.592392,
+    "lng": 127.056771,
+    "dist": 587,
+    "desc": "",
+    "reviews": {
+     "blog": 26092,
+     "cafe": 669,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 16,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 11,
+      "q": [
+       {
+        "text": "[회기 맛집] 줄서는 함박스테이크 맛집 언니네 함바그",
+        "url": "https://blog.naver.com/shimb_ook/224471155692",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅3팀이라 금방 차례가 오겠거니하고 기다리는데",
+        "url": "https://blog.naver.com/miky2121/224478650242",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋㅋ 사라진 가게들도 많은데 다들 오래오래 있으면 좋겠다ㅋㅋㅋ #회기맛집추천 #회기맛집내돈내산 #한국외대맛집 #경희대맛집내돈내산 #언니네함바…",
+        "url": "https://blog.naver.com/duddjdlfrlno/224481224340",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "치즈함바그 언니네 함바그 가성비도 좋고 맛도 좋아요",
+        "url": "https://cafe.naver.com/bebebloom00/238459",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "여기는 외대점이 본점이고 최근에 회기점이 생겨서 오늘은 예배후라 회기점으로 왔습니다~ 샐러드랑 장국이랑 밥도 나와서 든든하구요~ 가격도 6천원…",
+        "url": "https://cafe.naver.com/wolgyemom/296922",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "치즈함바그 (11000원) 요것도 치즈가 듬뿍 들어가서 아주 맛있었어요 ~ 이것말구도 런치 메뉴라고 해서 카레함바그 는 저렴하면서도 맛있어 보…",
+        "url": "https://cafe.naver.com/readbook/1327813",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기 맛집 혼밥 한식 경희대 점심 추천 10년 먹은 언니네 함바그 웨",
+        "url": "https://blog.naver.com/goo0922/224472863190",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "#요쇼쿠야코우 #홍대맛집 #연남동맛집 #비후카츠 #생활의달인맛집 #일본식경양식 #함바그정식 #버섯크림소스함바그 #홍대혼밥",
+        "url": "https://blog.naver.com/uvgotme/224488816818",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 83,
+     "parts": {
+      "pop": 32,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pq0iu1g",
+    "name": "텐동토리텐",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 동대문구 회기로25길 11 1층 텐동 토리텐",
+    "tel": "",
+    "link": "https://www.instagram.com/_tori_ten_?igsh=eXR2djM5MzRtYzEx",
+    "lat": 37.590939,
+    "lng": 127.054936,
+    "dist": 649,
+    "desc": "",
+    "reviews": {
+     "blog": 2047,
+     "cafe": 109,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 12,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "서울 회기 | 혼밥&데이트 맛집 텐동 토리텐 메뉴 추천",
+        "url": "https://blog.naver.com/snowminseo12/224439570279",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 혼밥 맛집 텐동토리텐 재방문 카레 무한리필",
+        "url": "https://blog.naver.com/dykong950728/224427214082",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥&데이트 맛집으로 좋은 푸짐한 텐",
+        "url": "https://blog.naver.com/jennygks96/224439470974",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "경희대 맛집] 카레가 무한리필인 가성비 텐동 맛집",
+        "url": "https://blog.naver.com/softspotblog/224484111697",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 혼밥 맛집 텐동토리텐 재방문 카레 무한리필",
+        "url": "https://blog.naver.com/dykong950728/224427214082",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥&데이트 맛집으로 좋은 푸짐한 텐",
+        "url": "https://blog.naver.com/jennygks96/224439470974",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경희대 맛집] 카레가 무한리필인 가성비 텐동 맛집",
+        "url": "https://blog.naver.com/softspotblog/224484111697",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기/경희대] 회기 가성비 점심 추천 일식 텐동 맛집 | 텐동토리텐",
+        "url": "https://blog.naver.com/ekgmlql369/224421721457",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 무려 9가지 소스에 카레가 무료인 가성비 좋은 회기역 맛집 텐동토리텐에 다녀왔습니다",
+        "url": "https://blog.naver.com/missrbfl/224420337635",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "벳푸 토요츠네 본점 웨이팅",
+        "url": "https://blog.naver.com/page9list/224492754100",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "성태 | 토요일 웨이팅",
+        "url": "https://blog.naver.com/jaeeun200312/224449964548",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "부산여행 #타이가덴푸라 #부산여행맛집 #부산타이가텐푸라 #해리단길핫플 #해운대점심 #해운대텐동맛집 #부산해리단길맛집 #에비텐동 #타이가텐푸라웨…",
+        "url": "https://blog.naver.com/andy-writes/224483729661",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "혼자 먹기 좋고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 22,
+      "fit": 21,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pjojl8o",
+    "name": "백소정 경희대점",
+    "category": "음식점>일식>돈가스",
+    "address": "서울특별시 동대문구 경희대로 20 a동 2층",
+    "tel": "",
+    "link": "https://baeksojeong.com/",
+    "lat": 37.593333,
+    "lng": 127.052823,
+    "dist": 348,
+    "desc": "",
+    "reviews": {
+     "blog": 832,
+     "cafe": 4,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 34,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "서울 경희대 맛집 백소정｜푸짐한 돈카츠와 탱글한 냉우동",
+        "url": "https://blog.naver.com/kk1203k/224489974828",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대점 입니다 마제소바와 돈카츠 추천받아 맛있게 먹기 좋아요 푸짐하게 먹기 좋다 다양하게 세트 구성으로 알차게 먹기 좋은 백소정 경희대점 또…",
+        "url": "https://blog.naver.com/coccococo-you/223261232970",
+        "date": "2023-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 맛집 백소정 경희대점 : 일품 맛과 푸짐한 메뉴로 미식가들",
+        "url": "https://blog.naver.com/cs4425-/223314242748",
+        "date": "2024-01-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "좋은가성비로 든든하게 먹을 수 있는 경희대맛집 백소정 경희대점",
+        "url": "https://blog.naver.com/duddud_421242/223340119778",
+        "date": "2024-01-31",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대맛집 가성비 갑",
+        "url": "https://blog.naver.com/kjspeo0227/223298344397",
+        "date": "2023-12-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대맛집 가성비 맛집 돈까스 먹으러 오세요 백소정경희대점",
+        "url": "https://blog.naver.com/327sunhee/223362042281",
+        "date": "2024-02-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "경희대 혼밥하기 좋은 돈까스 소바 맛집 ㅣ 백소정 경희대점",
+        "url": "https://blog.naver.com/jhbr0330/224203530355",
+        "date": "2026-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "백소정 경희대점 서울 동대문구 경희대로 20 a동 2층 경희대학교 경희의료원 정문 바로앞에 있다 방문하기좋은 장소 회전율 좋은 장소 식사하기좋…",
+        "url": "https://blog.naver.com/coccococo-you/223303465798",
+        "date": "2023-12-26",
+        "src": "블로그"
+       },
+       {
+        "text": "제가 학종 면접을 보러왔을때 여기서 혼밥 했던 기억이 새록새록",
+        "url": "https://cafe.naver.com/khuecon25/84",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "했다 백소정 경희대점 서울 동대문구 경희대로 20 a동 2층 위치는 딱 경희의료원 코앞 2분거리 백소정은 일단 정갈하다 내부도 넓고 깔끔 은행…",
+        "url": "https://blog.naver.com/meinmorgen/223668601440",
+        "date": "2024-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "백소정 *경희대학교와 경희의료원 정만 바로 앞 위치 *회기동 33-1에 있는 A동 2층 *회기역 1번 출구에서 도보로 약 740M *전화번호 …",
+        "url": "https://blog.naver.com/dp0716/223322253550",
+        "date": "2024-01-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 16,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p4na873",
+    "name": "핵밥 경희대점",
+    "category": "음식점>일식>덮밥",
+    "address": "서울특별시 동대문구 경희대로 9-1 2층",
+    "tel": "",
+    "link": "https://www.hecbob.com/",
+    "lat": 37.592561,
+    "lng": 127.05223,
+    "dist": 433,
+    "desc": "",
+    "reviews": {
+     "blog": 671,
+     "cafe": 69,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 42,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "[경희대 맛집] 핵밥 경희대점| 내돈내산 /혼밥 추천집,대학생 핫플,",
+        "url": "https://blog.naver.com/khe1030ss/224226923952",
+        "date": "2026-03-23",
+        "src": "블로그"
+       },
+       {
+        "text": "시립대 혼밥 맛집 5곳 알실장이 찾아봤어요",
+        "url": "https://blog.naver.com/tapenet/224378384154",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 혼밥 맛집 핵밥 경희대점 밥 추가와 야채 골라내기 서비스",
+        "url": "https://blog.naver.com/hangdongtang/223787202599",
+        "date": "2025-03-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "다음에도 가성비 좋고 맛있는 음식점을 들고 오겠습니다",
+        "url": "https://blog.naver.com/hangdongtang/223787202599",
+        "date": "2025-03-07",
+        "src": "블로그"
+       },
+       {
+        "text": "핵밥 경희대점 서울 회기역 경희대 가성비 일본식 덮밥 라멘 돈까스",
+        "url": "https://blog.naver.com/jawooni1/224243106633",
+        "date": "2026-04-06",
+        "src": "블로그"
+       },
+       {
+        "text": "대학가 앞이라 저렴할 것이라는 내 예상은 빗나갔다",
+        "url": "https://blog.naver.com/whmoon00/224207594782",
+        "date": "2026-03-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "넓고 쾌적한 매장과 세련된 인테리어 덕분에 편안한 분위기에서 식사할 수 있었어요",
+        "url": "https://blog.naver.com/with_seoya/223930360135",
+        "date": "2025-07-11",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 경희대학교에 새로생긴 밥집 핵밥 경희대점을 다녀왔어요 매장이 깔끔하고 넓어서 점심식사나 밥약하기 딱 좋을 것 같아요 또 키오스크라서 주…",
+        "url": "https://blog.naver.com/hyunjaenow/223590478057",
+        "date": "2024-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "내부가 넓고 쾌적해서 단체로 와도 좋을듯 합니다~ 저희가",
+        "url": "https://blog.naver.com/cordagua/223509403729",
+        "date": "2024-07-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내부가 넓고 쾌적해서 단체로 와도 좋을듯 합니다~ 저희가",
+        "url": "https://blog.naver.com/cordagua/223509403729",
+        "date": "2024-07-11",
+        "src": "블로그"
+       },
+       {
+        "text": "메뉴 구성이 다양해서 여럿이 가도 각자 취향에 맞는 메뉴를 고르기 편할 거예요",
+        "url": "https://cafe.naver.com/onmirclub/7821",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#핵밥경희대점 #경희대점심 #경희대맛집 #경희대혼밥추천 #회기맛집 #경희대저녁 #일본식가정식덮밥 #연어덮밥 #경희의료원점심추천 #경희의료원맛집…",
+        "url": "https://blog.naver.com/odi01/223571811192",
+        "date": "2024-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대생들의 최애 가성비 좋은 푸짐한 맛집 BEST 5",
+        "url": "https://cafe.naver.com/onmirclub/7347",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "[경희대 맛집] 핵밥 경희대점| 내돈내산 /혼밥 추천집,대학생 핫플,",
+        "url": "https://blog.naver.com/khe1030ss/224226923952",
+        "date": "2026-03-23",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 정문 코앞이라 앞으로 대학생들이 많이 찾으실것 같네요",
+        "url": "https://blog.naver.com/cordagua/223509403729",
+        "date": "2024-07-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 15,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1uvw4qu",
+    "name": "회기왕갈비탕",
+    "category": "한식>갈비탕",
+    "address": "서울특별시 동대문구 이문로 54 1층 회기왕갈비탕",
+    "tel": "",
+    "link": "https://www.instagram.com/galbitang_1028",
+    "lat": 37.592092,
+    "lng": 127.057517,
+    "dist": 656,
+    "desc": "",
+    "reviews": {
+     "blog": 1212,
+     "cafe": 76,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 17,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 10,
+      "q": [
+       {
+        "text": "특히 갈비탕 특은 18,000원이라는 가격에 갈비 3대가 들어가고 고기도 상당히 푸짐해서 배불리 식사하기 좋았습니다",
+        "url": "https://blog.naver.com/ssu514/224488220694",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[내돈내산] 회기역 맛집 회기왕갈비탕 | 큼직한 갈빗대가 푸짐한 점",
+        "url": "https://blog.naver.com/dddstock/224486731329",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역 맛집 밥집 회기왕갈비탕 든든하고 푸짐한 한 끼 후기",
+        "url": "https://blog.naver.com/qnrdu12/224488955330",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "#회기왕갈비탕 #회기역한식맛집 #회기혼밥맛집 #이문동갈비탕맛집 #경희대갈비찜맛집 #외대앞혼밥맛집 #동대문구갈비탕맛집 #이문동갈비찜 #이문동가족…",
+        "url": "https://blog.naver.com/comatdragon/224494895861",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "회기왕갈비탕 회기역 맛집 밥집ㅣ해장국 경희대 휘경동 한식 혼밥",
+        "url": "https://blog.naver.com/bestjunna/224491457124",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "기력회복특왕갈비탕 #소갈비찜 #서울갈비탕맛집 #회기역혼밥 #회기역점심 #밥무한리필 #겨울보양식 #회기역한식",
+        "url": "https://blog.naver.com/pigworld00/224490284275",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "회기역 가성비 좋은 갈비탕 맛집 밥집",
+        "url": "https://blog.naver.com/4myroman/224485325433",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "11명)은 다이닝코드 휘경동 가성비 맛집 7위로 든든한 국물 요리",
+        "url": "https://blog.naver.com/da_young1480/224489807629",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "반찬 등 전부 훌륭 가성비: 이유 및 후기: 갈비탕",
+        "url": "https://cafe.naver.com/postmore/16847",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "휘경동 맛집 점심 주차가능 식당 회기왕갈비탕 웨이팅 재방문 후기",
+        "url": "https://blog.naver.com/pthyeaseong/224497221452",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "그래서인지 점심시간에 가면 웨이팅있는",
+        "url": "https://cafe.naver.com/postmore/16847",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 75,
+     "parts": {
+      "pop": 20,
+      "fit": 21,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p13sjp5d",
+    "name": "봄의정원 회기점",
+    "category": "음식점>양식",
+    "address": "서울특별시 동대문구 경희대로1길 35 봄의정원 회기점",
+    "tel": "",
+    "link": "https://www.instagram.com/spring__garden_",
+    "lat": 37.591814,
+    "lng": 127.050282,
+    "dist": 551,
+    "desc": "",
+    "reviews": {
+     "blog": 4455,
+     "cafe": 376,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 22,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 3,
+      "q": [
+       {
+        "text": "예약가능 매장 내부 회기역에서 도보로 10분정도 걸으니 식당입구",
+        "url": "https://blog.naver.com/riley327_/223985437337",
+        "date": "2025-08-27",
+        "src": "블로그"
+       },
+       {
+        "text": "회기에서 분위기좋은 식당 찾다가 괜찮아 보이길래 네이버 예약해서",
+        "url": "https://blog.naver.com/l941010/223257291105",
+        "date": "2023-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "계절과 잘 어울리는 봄의 정원이라는 곳을 예약해서 같이 저녁을 먹었어요 :) 여러 명이 함께 가서 다양한 메뉴를 주문해 볼 수 있었는데 머쉬룸…",
+        "url": "https://cafe.naver.com/directwedding/6434817",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[회기동 맛집] 가성비와 분위기 다 잡은 '봄의 정원 회기점' 내돈내",
+        "url": "https://blog.naver.com/quantum_leap_change/224417735205",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[식당 후기] 동대문 분위기 있는 가성비 양식집✦봄의정원 회기점✦",
+        "url": "https://blog.naver.com/ggggg0824/224171966154",
+        "date": "2026-02-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기 경희대 와인바 추천 [봄의정원] | 주말 웨이팅",
+        "url": "https://blog.naver.com/inwooo_/223425356498",
+        "date": "2024-04-24",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역에 분위기 좋은 파스타집 찾았어요 이라는 곳인데 여기 진짜 대박이에요 웨이팅은 카톡으로 걸어두어야하고 저는 저녁에 15분정도 기다리다가 …",
+        "url": "https://cafe.naver.com/mindy7857/3294911",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "예약이 되고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 27,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "peoiyh0",
+    "name": "호랑이도삭면",
+    "category": "중식>중식당",
+    "address": "서울특별시 동대문구 경희대로4길 8 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.592454,
+    "lng": 127.053123,
+    "dist": 448,
+    "desc": "",
+    "reviews": {
+     "blog": 4419,
+     "cafe": 97,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 13,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[회기] 경희대 혼밥 맛집 호랑이도삭면 추천메뉴 솔직후기",
+        "url": "https://blog.naver.com/burtsbeee/223204143042",
+        "date": "2023-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 혼밥하기 좋은 중국집 호랑이도삭면",
+        "url": "https://blog.naver.com/mysaltstar/222950473878",
+        "date": "2022-12-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기_경희대] 호랑이 도삭면 (혼밥",
+        "url": "https://blog.naver.com/reviewsister/223067918371",
+        "date": "2023-04-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p2q8n7r",
+    "name": "안녕유부",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 동대문구 경희대로3길 11 1층 안녕유부",
+    "tel": "",
+    "link": "https://www.instagram.com/hi_yubu",
+    "lat": 37.592635,
+    "lng": 127.051907,
+    "dist": 427,
+    "desc": "",
+    "reviews": {
+     "blog": 805884,
+     "cafe": 152783,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "인천 검단 아라역 유부초밥맛집 정직유부 검단 아라점 직장인 점심 및 혼밥 추천",
+        "url": "https://blog.naver.com/whdqlsdnfid/224496083796",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 맛집] 안녕유부 혼밥 토핑 가득 유부초밥과 얼큰유부우동",
+        "url": "https://blog.naver.com/46hagi/224400954902",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울 시청] 유브유부 점심 맛집 | 시청역 근처 혼밥 추천 식당 | 남",
+        "url": "https://blog.naver.com/5rdinarylif2/224492567077",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 34,
+      "fit": 7,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pjd8yx5",
+    "name": "버거킹 경희대점",
+    "category": "양식>햄버거",
+    "address": "서울특별시 동대문구 경희대로 1-1",
+    "tel": "",
+    "link": "",
+    "lat": 37.591831,
+    "lng": 127.052188,
+    "dist": 514,
+    "desc": "",
+    "reviews": {
+     "blog": 2636,
+     "cafe": 447,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 44,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "시립대 학생분들 중 혼밥하기 좀 그렇다 하시는 분들은 방문하시기 정말 맘 편할 거",
+        "url": "https://blog.naver.com/patty0723/224449839563",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 맛집 수제버거 1986시부야버거 경희대 혼밥도 좋아",
+        "url": "https://blog.naver.com/flowerbora-_-/224417916751",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 24,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p4mfdt",
+    "name": "경양카츠 경희대점",
+    "category": "음식점>일식>돈가스",
+    "address": "서울특별시 동대문구 회기로 146-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.591407,
+    "lng": 127.052628,
+    "dist": 561,
+    "desc": "",
+    "reviews": {
+     "blog": 2743,
+     "cafe": 29,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 47,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기역 맛집 추천 점심 데이트 가성비 경양카츠 경희대점 재방문",
+        "url": "https://blog.naver.com/myhappydayy/224372288756",
+        "date": "2026-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대생들의 최애 가성비 좋은 푸짐한 맛집 BEST 5",
+        "url": "https://cafe.naver.com/onmirclub/7347",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "외대 근처 골목길은 저렴하면서도 특색 있는 메뉴가 많습니다",
+        "url": "https://cafe.naver.com/onmirclub/7821",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "특히 점심시간이나 저녁 피크타임에는 웨이팅이 있을 수 있음",
+        "url": "https://blog.naver.com/leyoun98/224460502392",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "점심시간에는 웨이팅이 길어질",
+        "url": "https://cafe.naver.com/onmirclub/7821",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p4bymns",
+    "name": "신화쭈꾸미 회기점",
+    "category": "한식>주꾸미요리",
+    "address": "서울특별시 동대문구 경희대로4길 74 2층 신화쭈꾸미",
+    "tel": "",
+    "link": "",
+    "lat": 37.591257,
+    "lng": 127.056356,
+    "dist": 670,
+    "desc": "",
+    "reviews": {
+     "blog": 1089,
+     "cafe": 28,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 23,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "회기역 맛집 신화쭈꾸미｜경희대생이 추천하는 푸짐한 쭈꾸미모듬",
+        "url": "https://blog.naver.com/min_mmxn/224486889379",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "특제소스만 3번 리필한 우리 딸 말로는 신화쭈꾸미 회기점은 대학가라 그런지 양이 많기로 유명하다는데",
+        "url": "https://blog.naver.com/jyisam/224309456766",
+        "date": "2026-06-08",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 가격에 푸짐한 양",
+        "url": "https://blog.naver.com/mangto_-/224370459856",
+        "date": "2026-08-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 좋은 가격에 푸짐한 양",
+        "url": "https://blog.naver.com/mangto_-/224370459856",
+        "date": "2026-08-07",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 가성비 경희대 맛집 신화쭈꾸미 회기점",
+        "url": "https://blog.naver.com/jjanghwa865/224172961849",
+        "date": "2026-02-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 19,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p9xmadh",
+    "name": "크치치킨 회기점",
+    "category": "음식점>치킨,닭강정",
+    "address": "서울특별시 동대문구 회기로 125 1층 크치치킨 회기점",
+    "tel": "",
+    "link": "https://www.facebook.com/cchichicken",
+    "lat": 37.591577,
+    "lng": 127.050532,
+    "dist": 569,
+    "desc": "",
+    "reviews": {
+     "blog": 698,
+     "cafe": 26,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 12,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "회기 치킨 맛집 미우새 서민갑부 출연 회기 맛집 생맥주 무한리필",
+        "url": "https://blog.naver.com/socutesopreetysocool/224453233811",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "#크치치킨 #크치치킨회기점 #회기맛집 #회기치킨 #경희대맛집 #경희대치킨 #회기역맛집 #회기동맛집 #미우새 #미운우리새끼 #신봉선치킨집 #서민…",
+        "url": "https://blog.naver.com/andy-writes/224368179047",
+        "date": "2026-08-04",
+        "src": "블로그"
+       },
+       {
+        "text": "생맥주 무한리필",
+        "url": "https://blog.naver.com/baegoppppa-/224389378722",
+        "date": "2026-08-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 폭발 치맥 찐맛집 '크치치킨 회기점' 솔직 후기 ✨ 생맥주를 정말 사랑하는 제가 무조건 가봐야 할 성지를 발견하고 바로 다녀왔습니다",
+        "url": "https://blog.naver.com/baegoppppa-/224389378722",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "미우새 허경환 양정아 박소현 예지원 신봉선 나이 초가성비 치킨집",
+        "url": "https://blog.naver.com/eueuy/224365686489",
+        "date": "2026-08-02",
+        "src": "블로그"
+       },
+       {
+        "text": "크치치킨 역시 가성비 좋네요~~",
+        "url": "https://cafe.naver.com/themukja/1671025",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "▪︎상호 : 크치치킨 회기점 ▪︎주소/위치 : 서울 동대문구 회기로 125 1층 회기역 1번 출구에서 695m ▪︎영업시간 : 월-토 15시~…",
+        "url": "https://blog.naver.com/kahee0408/224366085051",
+        "date": "2026-08-02",
+        "src": "블로그"
+       },
+       {
+        "text": "크치치킨 회기점 위치 서울 동대문구 회기로 125 1층 크치치킨 회기점 영업시간 월~토 15시~24시 일17시~24시 주문메뉴 양념반후라이드반…",
+        "url": "https://blog.naver.com/rlatheka111/224363922485",
+        "date": "2026-07-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 13,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1rt194k",
+    "name": "영화장",
+    "category": "중식>중식당",
+    "address": "서울특별시 동대문구 휘경로 3-8",
+    "tel": "",
+    "link": "",
+    "lat": 37.596569,
+    "lng": 127.06095,
+    "dist": 744,
+    "desc": "",
+    "reviews": {
+     "blog": 4772,
+     "cafe": 845,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 4,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 9,
+      "q": [
+       {
+        "text": "[오래가게 배달부_완더스] 탕수육 소스가 투명하고 웨이팅이 맛있는",
+        "url": "https://blog.naver.com/seoul_oraegage/224449085524",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "외대앞 맛집 영화장 이문동 노포 중국집 웨이팅부터 주차까지 내돈",
+        "url": "https://blog.naver.com/siwol_2/224411405240",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "이문동 중국집 백년가게 영화장｜평일 웨이팅 후 먹어본 탕수육",
+        "url": "https://blog.naver.com/sisblog/224409685093",
+        "date": "2026-09-12",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "해산물 푸짐한 백짬뽕과 바삭한 탕수육의 조화",
+        "url": "https://blog.naver.com/oyonakim/224461524615",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "양이 많아요~~",
+        "url": "https://cafe.naver.com/se2mom/4798",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 28,
+      "fit": 7,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p18flqpo",
+    "name": "거복이식당 회기 본점",
+    "category": "한식>돼지고기구이",
+    "address": "서울특별시 동대문구 경희대로3길 6",
+    "tel": "",
+    "link": "http://www.instagram.com/bigbok_2",
+    "lat": 37.592768,
+    "lng": 127.052178,
+    "dist": 410,
+    "desc": "",
+    "reviews": {
+     "blog": 609,
+     "cafe": 10,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 27,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "[서울/회기] 경희대학교 근처 가성비 좋고 맛있는 숙성 돼지고기 전",
+        "url": "https://blog.naver.com/youth6218/224405687839",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기맛집] 거복이식당 회기 본점｜경희대 앞 가성비 고깃집",
+        "url": "https://blog.naver.com/glowlog_zip/224440889883",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 쪽에 가성비 좋은 고깃집",
+        "url": "https://blog.naver.com/herolsj3/224399306955",
+        "date": "2026-09-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "거복이식당 회기본점 * 주소 : 서울 동대문구 경희대로3길 6 * 영업시간 : 11:40-23:00 22:30 라스트오더 * 주차 : 가게 앞…",
+        "url": "https://blog.naver.com/hy0-3/224480721636",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "거복이식당 회기 본점 서울 동대문구 경희대로3길 6 0507-1373-1559 ⏱매일 11:40-23:00 라스트 오더 22:30 무료 주차 …",
+        "url": "https://blog.naver.com/dlrkdudchlrh/224330919628",
+        "date": "2026-06-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐",
+        "url": "https://blog.naver.com/glowlog_zip/224440889883",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역 가성비 술집 찾는다면 저렴한 안주로 푸짐하게 즐기는 법",
+        "url": "https://cafe.naver.com/2matzip/751",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "거복이식당 회기 본점 서울 동대문구 경희대로3길 6 0507-1373-1559 ⏱매일 11:40-23:00 라스트 오더 22:30 무료 주차 …",
+        "url": "https://blog.naver.com/dlrkdudchlrh/224330919628",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "동대문구에서 줄 서는 맛집 5",
+        "url": "https://blog.naver.com/chldmstlf1426/224482870315",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 많아요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 12,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1raxuq9",
+    "name": "삼삼뼈국 회기점",
+    "category": "음식점>한식",
+    "address": "서울특별시 동대문구 망우로21길 52 C동 1층",
+    "tel": "",
+    "link": "https://33soup.co.kr",
+    "lat": 37.590395,
+    "lng": 127.060423,
+    "dist": 970,
+    "desc": "",
+    "reviews": {
+     "blog": 247,
+     "cafe": 3,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 12,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기역 가성비 맛집 삼삼뼈국 뼈구이부터 막국수까지 만족한 회기",
+        "url": "https://blog.naver.com/gracejji/224355866545",
+        "date": "2026-07-23",
+        "src": "블로그"
+       },
+       {
+        "text": "ᰔ 잇님들 푸짐하고 가성비 좋고 맛있는 안주가 나오는 회기역 맛집 찾고 계신다면 삼삼뼈국 회기점",
+        "url": "https://blog.naver.com/se_____788/224189910144",
+        "date": "2026-02-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대생들의 최애 가성비 좋은 푸짐한 맛집 BEST 5",
+        "url": "https://cafe.naver.com/onmirclub/7347",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서울3대 감자탕 & 뼈구이 [삼삼뼈국 회기점] 경희대혼밥맛집",
+        "url": "https://blog.naver.com/san_ga____/224346121398",
+        "date": "2026-07-14",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역맛집 혼밥 하기 좋은 삼삼뼈국 신메뉴 들기름막국수 얼큰뼈",
+        "url": "https://blog.naver.com/andtokkiss/223930142690",
+        "date": "2025-07-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기역 맛집 매콤한 뼈구이 맛집 그리고 푸짐한 한상 “삼삼뼈국 회",
+        "url": "https://blog.naver.com/se_____788/224189910144",
+        "date": "2026-02-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대생들의 최애 가성비 좋은 푸짐한 맛집 BEST 5",
+        "url": "https://cafe.naver.com/onmirclub/7347",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 8,
+      "fit": 21,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pvd6st4",
+    "name": "홍곱창 회기 본점",
+    "category": "육류,고기요리>곱창,막창,양",
+    "address": "서울특별시 동대문구 회기로25길 60 1층 홍곱창",
+    "tel": "",
+    "link": "https://www.facebook.com/홍곱창-2235567586667537/?fref=ts",
+    "lat": 37.59238,
+    "lng": 127.05691,
+    "dist": 596,
+    "desc": "",
+    "reviews": {
+     "blog": 842,
+     "cafe": 52,
+     "latest": "2026-11-13"
+    },
+    "studentPosts": 10,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "회기역 웨이팅 맛집｜홍곱창 본점 데리야끼막창",
+        "url": "https://blog.naver.com/leejeegoo_/224440856094",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "홍곱창 회기 본점 회기역 맛집 포장 주차 웨이팅",
+        "url": "https://blog.naver.com/fkawnldhkd/224416698952",
+        "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "지나갈 때마다 사람도 많고 웨이팅도 많아서 “여긴 뭐지",
+        "url": "https://blog.naver.com/dobyzosel02/224154392082",
+        "date": "2026-01-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "본점에 경희대가 근처에 있어서 대학생 분들이 많고 17시 50분 도착 이미 웨이팅 2팀 있었습니다",
+        "url": "https://cafe.naver.com/kkangstylist/61698",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "벌써 MT까지 다녀오고 남은 스터디 주제는 단 세 개네요",
+        "url": "https://cafe.naver.com/sportsmarketer/25828",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 18,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1tlo1lb",
+    "name": "홍콩반점0410 경희대점",
+    "category": "음식점>중식당",
+    "address": "서울특별시 동대문구 경희대로 12-1",
+    "tel": "",
+    "link": "https://start.theborn.co.kr/prebrand_detail.php?bc=26",
+    "lat": 37.59272,
+    "lng": 127.052686,
+    "dist": 415,
+    "desc": "",
+    "reviews": {
+     "blog": 194,
+     "cafe": 29,
+     "latest": "2026-07-06"
+    },
+    "studentPosts": 42,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기 가성비 맛집 홍콩반점0410 경희대점 중국집",
+        "url": "https://blog.naver.com/sanha_log/223589349835",
+        "date": "2024-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴하게",
+        "url": "https://blog.naver.com/heewon1417/220844457645",
+        "date": "2016-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "회기역중국집 가성비맛집 '홍콩반점0410 경희대점'-볶음짬뽕 존맛",
+        "url": "https://blog.naver.com/hi_angel/223274654129",
+        "date": "2023-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "혼밥하기 좋은 고기짜장",
+        "url": "https://blog.naver.com/rajh1120/223210267373",
+        "date": "2023-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "중국집 홍콩반점 경희대점 혼밥 테이블부터 단체 테이블까지 좌석이 널찍해서 모임으로도 좋을 것",
+        "url": "https://blog.naver.com/na_um7/223272555519",
+        "date": "2023-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "홍콩반점0410 경희대점 | 중국집 회기 혼밥 메뉴 짬뽕밥",
+        "url": "https://blog.naver.com/pharmkim-/223659997974",
+        "date": "2024-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 7,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p16gtpks",
+    "name": "가치로아",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 동대문구 망우로21길 63 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gachiroa?igsh=YW5kNmc0YXd5Y3Zy",
+    "lat": 37.590085,
+    "lng": 127.059653,
+    "dist": 948,
+    "desc": "",
+    "reviews": {
+     "blog": 21181,
+     "cafe": 4506,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "안녕하세요 나또둘리입니다 :3 오늘은 회기역 근처에 위치한 가치로아 소개합니다 2번출구 쪽에 있고 대로변 1층에 위치합니다 가치로아 외관입니다…",
+        "url": "https://blog.naver.com/soooooooooooy/224489483254",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "매장도 넓고 혼밥이나 모임",
+        "url": "https://blog.naver.com/exptngus517/224477379184",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 일식맛집 가치로아 :: 넓고 깨끗한 일식당 | 돈카츠맛집 | 또또",
+        "url": "https://blog.naver.com/nanacorn____/224455311074",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pesnvg9",
+    "name": "핵밥 한국외대점",
+    "category": "음식점>일식>덮밥",
+    "address": "서울특별시 동대문구 휘경로 3 2층",
+    "tel": "",
+    "link": "https://www.hecbob.com/",
+    "lat": 37.596438,
+    "lng": 127.06064,
+    "dist": 717,
+    "desc": "",
+    "reviews": {
+     "blog": 67,
+     "cafe": 28,
+     "latest": "2026-10-31"
+    },
+    "studentPosts": 24,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "가성비 한국외대 근처에서 든든하고 맛있게 한 끼 찾는다면 핵밥 추천합니다",
+        "url": "https://blog.naver.com/adalee_t/224084424271",
+        "date": "2025-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[동대문/이문] 외대앞역 핵밥 외대 맛집 추천 대학생 가성비 연어장",
+        "url": "https://blog.naver.com/tumemanques987/223810824442",
+        "date": "2025-03-26",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 동대문구 가성비 맛집 핵밥 한국외대점 가격 메뉴",
+        "url": "https://blog.naver.com/wnanna/223587974749",
+        "date": "2024-09-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "#외대앞역맛집 #핵밥한국외대점 #외대덮밥 #외대앞역밥집 #고기듬뿍덮밥 #항정살덮밥 #외대혼밥 #외대앞점심 #덮밥정식 #이문동맛집 #핵밥메뉴 #…",
+        "url": "https://blog.naver.com/chogirok/224311763955",
+        "date": "2026-06-10",
+        "src": "블로그"
+       },
+       {
+        "text": "핵밥 #핵밥한국외대점 #한국외대점심 #외대점심 #한국외대혼밥 #외대혼밥 #외대돈가스 #외대덮밥",
+        "url": "https://blog.naver.com/hn1yh/224361391586",
+        "date": "2026-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[외대앞 혼밥] 핵밥",
+        "url": "https://blog.naver.com/ak_zk/224167041927",
+        "date": "2026-02-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 4,
+      "q": [
+       {
+        "text": "[동대문/이문] 외대앞역 핵밥 외대 맛집 추천 대학생 가성비 연어장",
+        "url": "https://blog.naver.com/tumemanques987/223810824442",
+        "date": "2025-03-26",
+        "src": "블로그"
+       },
+       {
+        "text": "힘들어요 #종강하자 외대 스벅 화장실에 휴지박스가 4개나 붙어있어서 놀람 다정한 배려에 감동 받을게요",
+        "url": "https://blog.naver.com/kdam__/224417296053",
+        "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생들을",
+        "url": "https://cafe.naver.com/startupin/20497",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 4,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1l4dbrq",
+    "name": "천라쿵푸마라탕 경희대점",
+    "category": "중식>마라탕",
+    "address": "서울특별시 동대문구 회기로21길 34 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.592909,
+    "lng": 127.053137,
+    "dist": 398,
+    "desc": "",
+    "reviews": {
+     "blog": 46,
+     "cafe": 0,
+     "latest": "2026-09-23"
+    },
+    "studentPosts": 28,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "회기역 혼밥 맛집 천라쿵푸 마라탕 경희대학교 근처 가성비 좋은 마",
+        "url": "https://blog.naver.com/wlswnfhrm21/224420514741",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "이거 마라탕이나 마라샹궈 찍어먹으면 진짜 맛있거든요ㅎㅎㅎㅎ 경희대 마라탕 맛집 경희대 가성비 맛집 천라쿵푸마라탕 마라샹궈 100g 당 3,00…",
+        "url": "https://blog.naver.com/xmas-eve_/224154694096",
+        "date": "2026-01-21",
+        "src": "블로그"
+       },
+       {
+        "text": "우선 총평 먼저 남길게요 총평 9/10 가성비 맛집 고기 가격 = 야채 가격 넓고 청결한 매장 살짝",
+        "url": "https://blog.naver.com/malangmelon/223355563251",
+        "date": "2024-02-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "회기역 혼밥 맛집 천라쿵푸 마라탕 경희대학교 근처 가성비 좋은 마",
+        "url": "https://blog.naver.com/wlswnfhrm21/224420514741",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[경희대 맛집] 회기 천라쿵푸 : 마라탕 혼밥 포장",
+        "url": "https://blog.naver.com/malangmelon/223355563251",
+        "date": "2024-02-16",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 회기동 | 탕화쿵푸마라탕 경희대점 | 회기역혼밥 경희대마라탕",
+        "url": "https://blog.naver.com/ddeumi_1/223437078018",
+        "date": "2024-05-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 3,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "ph3vdrv",
+    "name": "굿갓레스토랑 회기직영점",
+    "category": "음식점>이탈리아음식",
+    "address": "서울특별시 동대문구 회기로19길 12 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.59207,
+    "lng": 127.052996,
+    "dist": 489,
+    "desc": "",
+    "reviews": {
+     "blog": 276,
+     "cafe": 5,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 21,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "[회기/경희대] 경희대 가성비 좋은 데이트 맛집 | 굿갓레스토랑 회기",
+        "url": "https://blog.naver.com/ekgmlql369/224423792151",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 가성비 좋은 파스타 맛집 굿갓레스토랑 회기역 맛집 추천",
+        "url": "https://blog.naver.com/hw1004mom/224407011521",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "굿갓레스토랑 회기직영점 경희의료원 근처 가성비 넘치는 이탈리안",
+        "url": "https://blog.naver.com/joyyim/224398550146",
+        "date": "2026-09-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p4d6ilh",
+    "name": "샹츠마라 경희대점",
+    "category": "중식>마라탕",
+    "address": "서울특별시 동대문구 경희대로1길 8-18 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.592488,
+    "lng": 127.052045,
+    "dist": 442,
+    "desc": "",
+    "reviews": {
+     "blog": 131,
+     "cafe": 5,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 34,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "바테이블도 있어서 혼밥도 무난히",
+        "url": "https://blog.naver.com/suyunuyus/224438387840",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "대학교 앞 식당답게 혼밥하기 좋은 바테이블부터 여럿이 같이 먹을 수 있는",
+        "url": "https://blog.naver.com/jjujjang92/224402100490",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "23시 00분 라스트 오더 22시 20분 문의전화 02) 2088-8755 오늘은 경희대 회기 추천 맛집 현지 주민은 물론 경희대 외대 대학생…",
+        "url": "https://blog.naver.com/choimildiron/224186950184",
+        "date": "2026-02-18",
+        "src": "블로그"
+       },
+       {
+        "text": "me/FTXx6MTs 마라탕 특유의 향이나 맛을",
+        "url": "https://blog.naver.com/jundl15/223759920383",
+        "date": "2025-02-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 5,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "pd6o850",
+    "name": "따께리아 라 비다",
+    "category": "음식점>멕시코,남미음식",
+    "address": "서울특별시 동대문구 경희대로1길 27 1층 따께리아 라 비다",
+    "tel": "",
+    "link": "https://www.instagram.com/taqueria_lavida",
+    "lat": 37.591762,
+    "lng": 127.050644,
+    "dist": 546,
+    "desc": "",
+    "reviews": {
+     "blog": 284,
+     "cafe": 10,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 17,
+    "zone": "st:회기역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1q4efj3",
+    "name": "윤차이 이문본점",
+    "category": "중식>중식당",
+    "address": "서울특별시 동대문구 이문로 120 A동 201, 202호",
+    "tel": "",
+    "link": "",
+    "lat": 37.597562,
+    "lng": 127.061382,
+    "dist": 792,
+    "desc": "",
+    "reviews": {
+     "blog": 24,
+     "cafe": 0,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "dong:A동",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "가성비 좋은 중식",
+        "url": "https://blog.naver.com/seeforjesus/224421600160",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[내돈내산] 윤차이 이문본점 찐후기 | 외대 가성비 맛집 15,000원 중식",
+        "url": "https://blog.naver.com/dad_checks/224466476060",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋",
+        "url": "https://blog.naver.com/hhs0775/224470924096",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "예약 가능",
+        "url": "https://blog.naver.com/zero_0701/224465985803",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "예약 가능",
+        "url": "https://blog.naver.com/zero_0701/224444961589",
+        "date": "2026-10-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 많아요",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 1,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p19alusn",
+    "name": "비스트로99",
+    "category": "술집>요리주점",
+    "address": "서울특별시 동대문구 회기로21길 6 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/bistro__99?igsh=MnZqbDQydWhiMDM=",
+    "lat": 37.591685,
+    "lng": 127.053173,
+    "dist": 533,
+    "desc": "",
+    "reviews": {
+     "blog": 4501,
+     "cafe": 675,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 7,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "은은한 조명 아래 맛있는 메뉴들과 레드와인 한 잔으로 기분 좋은 시간을 보내고 분위기 좋은 회기동 술집 비스트로였습니다",
+        "url": "https://blog.naver.com/yeonbo89/224453522452",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기 좋은 회기역 맛집 비스트로 99",
+        "url": "https://blog.naver.com/junah45/224430862279",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트 하기 좋은 감성 맛집",
+        "url": "https://blog.naver.com/a121287/224435627810",
+        "date": "2026-10-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 3,
+      "q": [
+       {
+        "text": "평일 저녁 친구와 예약하고 다녀온 둔산동 양식 맛집 비스트로디입",
+        "url": "https://blog.naver.com/zzinmapzip/224495225167",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "스프링비스트로를 방문하실 때는 매장 전화 예약이나 네이버 예약을 통해 미리 예약하고 방문하시면 훨씬",
+        "url": "https://blog.naver.com/ilovekky99/224457121985",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "저는 미리 네이버예약하고 갔는데요 내부 테이블좌석도 있고 테라스 자리도 있는데 예약할 때 보시면",
+        "url": "https://blog.naver.com/hyeeee99_/224433965906",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "분위기도 좋고 음식도 맛있어서 제 회기역 최애 술집 중 하나랍니다ㅎㅎ 비스트로99 서울 동대문구 회기로21길 6 2층 17:00 ~ 다음날 0…",
+        "url": "https://blog.naver.com/seoyouu/224463066785",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "익일 새벽 1시 30분 (화요일 휴무) 외관 지난 주 일요일 이른 저녁",
+        "url": "https://blog.naver.com/betterthanalone/224366642064",
+        "date": "2026-08-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기역맛집 비스트로99 후기 | 피자와 육회가 맛있는 경희대 가성비",
+        "url": "https://blog.naver.com/ararop/224324391639",
+        "date": "2026-06-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 비스트로피자 매물입니다",
+        "url": "https://cafe.naver.com/lee0822ks7/352510",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 예약이 된다는 글이 많아요",
+    "score": {
+     "total": 84,
+     "parts": {
+      "pop": 27,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1valmx3",
+    "name": "호텔글로리 회기본점",
+    "category": "술집>요리주점",
+    "address": "서울특별시 동대문구 경희대로1길 9 2층 호텔글로리 회기본점",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/hotelglory",
+    "lat": 37.591641,
+    "lng": 127.051594,
+    "dist": 541,
+    "desc": "",
+    "reviews": {
+     "blog": 643,
+     "cafe": 11,
+     "latest": "2026-10-23"
+    },
+    "studentPosts": 29,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "회기역 술집 추천 경희대 가성비 안주 맛집 회기 호텔글로리",
+        "url": "https://blog.naver.com/jennifer4545/224259014493",
+        "date": "2026-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 맛집 술집 호텔글로리 회기본점 가성비 호텔카세",
+        "url": "https://blog.naver.com/freemeadow/224275272908",
+        "date": "2026-05-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기역] 경희대 근처 가성비 좋은 술집",
+        "url": "https://blog.naver.com/minggyul0117/223771080323",
+        "date": "2025-02-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "'호텔글로리 회기본점' 술집에서 분위기있는 데이트즐기고 왔어요",
+        "url": "https://blog.naver.com/teresa5448/223359468255",
+        "date": "2024-02-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대술집 #회기맛집회식 #회기역맛집술집 #경희대맛집술집 #회기회식 #회기데이트 #회기모임 #회기단체모임 #회기룸술집 #회기룸식당 #호텔글로리…",
+        "url": "https://blog.naver.com/hungry_dongdong/224265993205",
+        "date": "2026-04-26",
+        "src": "블로그"
+       },
+       {
+        "text": "추운 요즘 남자친구랑 분위기 좋은 술집에서 한잔하고 싶어서 방문하게된 호텔글로리 회기본점",
+        "url": "https://blog.naver.com/soap-1/223727669566",
+        "date": "2025-01-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "(2분거리) 호텔글로리 오시면 다음날 새벽4시까지 주차가능합니다 호텔 같이 화려한 인테리어도 분위기도 좋고",
+        "url": "https://blog.naver.com/jennifer4545/224259014493",
+        "date": "2026-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대술집 24시간술집 가성비술집/단체술집 [호텔글로리 회기본점]",
+        "url": "https://blog.naver.com/bori_diary_/223443863118",
+        "date": "2024-05-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기 호텔글로리] 분위기 예쁜 경희대 24시간 술집에서 딱새우회 x",
+        "url": "https://blog.naver.com/doflsdl_/223518120959",
+        "date": "2024-07-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "회기술집 호텔글로리 단체모임에 딱인 회기안주맛집",
+        "url": "https://blog.naver.com/eun0zyx/224321048830",
+        "date": "2026-06-19",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대술집 #회기맛집회식 #회기역맛집술집 #경희대맛집술집 #회기회식 #회기데이트 #회기모임 #회기단체모임 #회기룸술집 #회기룸식당 #호텔글로리…",
+        "url": "https://blog.naver.com/hungry_dongdong/224265993205",
+        "date": "2026-04-26",
+        "src": "블로그"
+       },
+       {
+        "text": "정말 유럽의 고급 호텔을 온 것 같은 느낌 ㅎㅎ 좌석도 엄청 많아서 단체로 방문하기에도 적합해 보였습니다",
+        "url": "https://blog.naver.com/sanha_log/223648562923",
+        "date": "2024-11-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 84,
+     "parts": {
+      "pop": 23,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p16f3gjy",
+    "name": "치맥파이브 회기점",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 동대문구 회기로21길 8-6 1층/B1층 치맥파이브 회기점",
+    "tel": "",
+    "link": "https://www.instagram.com/chimac5_highfive",
+    "lat": 37.591619,
+    "lng": 127.053338,
+    "dist": 542,
+    "desc": "",
+    "reviews": {
+     "blog": 461,
+     "cafe": 4,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 16,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 14,
+      "q": [
+       {
+        "text": "회기 찐맛집 치맥파이브 기념일 꽁냥 데이트 재방문 후기",
+        "url": "https://blog.naver.com/rofla1616/224495017325",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 술집 치맥파이브 회기점 치킨 파스타 데이트 후기",
+        "url": "https://blog.naver.com/jshee530/224465123270",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트하기 좋은 경희대 술집",
+        "url": "https://blog.naver.com/elinjeje/224474424973",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "친구들과의 단체모임이나 연인과의 데이트 때 치킨과 파스타를 함께 즐길 수 있는 곳으로 치맥파이브 회기점을 추천하고 싶어요~ #치맥파이브회기점 …",
+        "url": "https://blog.naver.com/jshee530/224465123270",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "다음에는 다른 치킨과 맥주 조합으로도 즐겨보고 싶네요 #회기역맛집 #경희대맛집 #치맥파이브 #회기역술집 #경희대술집 #회기역데이트 #경희대데이…",
+        "url": "https://blog.naver.com/elinjeje/224474424973",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "프라이빗 단체석까지",
+        "url": "https://blog.naver.com/fullpotato-/224283910421",
+        "date": "2026-05-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기 맛집 경희대 술집 치맥파이브 가성비 좋은 파스타 치킨 코젤맥",
+        "url": "https://blog.naver.com/younharu1231/224493798088",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[동대문 맛집] 치맥파이브 회기점 : 현지인이 추천하는 가성비 좋은",
+        "url": "https://blog.naver.com/jjoonact/224184686551",
+        "date": "2026-02-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 75,
+     "parts": {
+      "pop": 21,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1y4v4wf",
+    "name": "슈퍼스타뮤직타운",
+    "category": "술집>단란주점",
+    "address": "서울특별시 동대문구 회기로 137",
+    "tel": "",
+    "link": "",
+    "lat": 37.591484,
+    "lng": 127.051802,
+    "dist": 556,
+    "desc": "",
+    "reviews": {
+     "blog": 5421,
+     "cafe": 1709,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 5,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "회기 경희대 맛집 경희대룸술집추천",
+        "url": "https://blog.naver.com/dkqeln/221145310158",
+        "date": "2017-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "슈퍼스타 뮤직타운 영철버거옆심양(양꼬치) 지하 위치 01 넓은 실내 공간 02 | 최신형 기기 룸식으로 되어 있어 독립적이고 아늑한 공간입니다",
+        "url": "https://blog.naver.com/o888888/100150960855",
+        "date": "2012-02-13",
+        "src": "블로그"
+       },
+       {
+        "text": "상봉 술먹는 노래방 술집 슈퍼스타뮤직타운 룸술집 준코 스타일 놀",
+        "url": "https://blog.naver.com/gnvw23/223656480064",
+        "date": "2024-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "이들은 그래미상 후보에 한 차례 올랐고 MTV 뮤직 비디오 어워드를 한 차례",
+        "url": "https://blog.naver.com/chicscene/224490035448",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "흑인 이라는 이유로 뮤직비디오를 만들어도 MTV에",
+        "url": "https://cafe.naver.com/onlyforpoplovers/369",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 29,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p6u0xqo",
+    "name": "오사카고양이 회기점",
+    "category": "술집>이자카야",
+    "address": "서울특별시 동대문구 회기로 185-1 1층",
+    "tel": "",
+    "link": "https://www.osakaneko.com",
+    "lat": 37.59005,
+    "lng": 127.056663,
+    "dist": 800,
+    "desc": "",
+    "reviews": {
+     "blog": 386,
+     "cafe": 18,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 12,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "외대앞역술집 가성비 안주에 생맥주 한잔하기 좋은 곳 | 오사카고양",
+        "url": "https://blog.naver.com/bbang_777/224466233169",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 다양한 안주를 즐길 수 있는 외대 이자카야 오사카고양",
+        "url": "https://blog.naver.com/yeobyeobyeoby/224314223528",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "튀김 등 다양한 메뉴들이 있는 곳이에요 가성비도 좋아서 간단히 먹고 가기 좋더라구요 무려 새벽",
+        "url": "https://blog.naver.com/jjanbi-/224363668226",
+        "date": "2026-07-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "이문동데이트 #회기맛집 #회기술집 #회기역맛집 #회기역술집 #경희대맛집 #경희대술집 #동대문구맛집",
+        "url": "https://blog.naver.com/jungdobby/224498032661",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비도 좋고 분위기도 좋아서 데이트 코스로도",
+        "url": "https://fuerte.tistory.com/166",
+        "date": "2024-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 이자카야 오사카 고양이 회기점에 다녀왔습니다~☺️ #회기술집 #회기맛집 #회기놀거리 #회기이자카야 #회기간술 #회기감성술집 #회기데이트 …",
+        "url": "https://blog.naver.com/eoguswjd2/223710442979",
+        "date": "2024-12-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "산카이 회기역점(17시~새벽 5시)",
+        "url": "https://blog.naver.com/da_young1480/224489807629",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "튀김 등 다양한 메뉴들이 있는 곳이에요 가성비도 좋아서 간단히 먹고 가기 좋더라구요 무려 새벽",
+        "url": "https://blog.naver.com/jjanbi-/224363668226",
+        "date": "2026-07-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 19,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "psqbso5",
+    "name": "발짝 경희대점",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 동대문구 경희대로1가길 11 1층",
+    "tel": "",
+    "link": "https://발짝.com",
+    "lat": 37.592394,
+    "lng": 127.051369,
+    "dist": 462,
+    "desc": "",
+    "reviews": {
+     "blog": 1214,
+     "cafe": 237,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 44,
+    "zone": "st:회기역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pyu07dz",
+    "name": "나은이네",
+    "category": "술집>요리주점",
+    "address": "서울특별시 동대문구 회기로21가길 22 지하 1층, 1층, 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/naeun_1677",
+    "lat": 37.591508,
+    "lng": 127.053862,
+    "dist": 562,
+    "desc": "",
+    "reviews": {
+     "blog": 18357841,
+     "cafe": 6138655,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "st:회기역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "podrph",
+    "name": "백수씨 심야식당 회기본점",
+    "category": "술집>요리주점",
+    "address": "서울특별시 동대문구 경희대로1길 8-15 1, 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/bagsoussi/",
+    "lat": 37.592397,
+    "lng": 127.051868,
+    "dist": 454,
+    "desc": "",
+    "reviews": {
+     "blog": 284,
+     "cafe": 5,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 19,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "치맥파이브 경희대점은 회기동 45-102 1층에서 14시부터 24시",
+        "url": "https://blog.naver.com/da_young1480/224470148901",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 01:30(라스트오더 24:30) 금토 17:00",
+        "url": "https://blog.naver.com/emptybowl_/224211503111",
+        "date": "2026-03-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 16,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pf66ajr",
+    "name": "육회바른연어 경희대점",
+    "category": "술집>요리주점",
+    "address": "서울특별시 동대문구 경희대로3길 5 1층 육회바른연어",
+    "tel": "",
+    "link": "https://www.instagram.com/yby_official_/",
+    "lat": 37.592621,
+    "lng": 127.052117,
+    "dist": 427,
+    "desc": "",
+    "reviews": {
+     "blog": 210,
+     "cafe": 16,
+     "latest": "2026-11-03"
+    },
+    "studentPosts": 37,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "회기동맛집 육초연: 경희대 육회 비빔밥이 1만원도 안 하는 가성비",
+        "url": "https://blog.naver.com/inspireat/223577451168",
+        "date": "2024-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울 고덕] 육회&연어 가성비맛집 ‘육회바른연어 고덕역점’ 방문",
+        "url": "https://blog.naver.com/ekfma0610/224004521681",
+        "date": "2025-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "외대 등이 가까워서 학생들이 많이 찾는 만큼 가성비 좋은 곳들도 많아요",
+        "url": "https://cafe.naver.com/2matzip/749",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "시험을 보고 나와서 점심으로 채윤이랑 둘이 육회바른연어 떵개하러 왔어요 마이떵 경희대에 있는 육바연인데 생긴지 얼마 안 된 것 같더라고요 쫄면…",
+        "url": "https://blog.naver.com/meovmeow/224129136177",
+        "date": "2025-12-31",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기 좋은 곳에서 인생샷 남기는 힙한 주점 BEST 5",
+        "url": "https://cafe.naver.com/2matzip/748",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "*소소한 팁 경희대맛집이라 점심에는 대학생들로 붐벼서 웨이팅이",
+        "url": "https://blog.naver.com/inspireat/223577451168",
+        "date": "2024-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "외대 등이 가까워서 학생들이 많이 찾는 만큼 가성비 좋은 곳들도 많아요",
+        "url": "https://cafe.naver.com/2matzip/749",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 10,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pztlli7",
+    "name": "오묘",
+    "category": "술집>와인",
+    "address": "서울특별시 동대문구 회기로19길 18 지층",
+    "tel": "",
+    "link": "https://www.instagram.com/omyo.official?igshid=YmMyMTA2M2Y=",
+    "lat": 37.592324,
+    "lng": 127.052993,
+    "dist": 461,
+    "desc": "",
+    "reviews": {
+     "blog": 79006,
+     "cafe": 25051,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "대전 갈마동 데이트 맛집 오묘 분위기 좋은 한식 다이닝펍 맑은닭전",
+        "url": "https://blog.naver.com/kailyar_d/224493102085",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "여의도 국회의사당 분위기좋은 술집 회식장소 추천 이자카야 오묘",
+        "url": "https://blog.naver.com/tpfk8382/224464531637",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "디너에는 이자카야로 모임 및 데이트",
+        "url": "https://blog.naver.com/maxone1/224481066026",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p18d66be",
+    "name": "밤길",
+    "category": "술집>요리주점",
+    "address": "서울특별시 동대문구 회기로19길 10 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/bamm_gill/",
+    "lat": 37.591931,
+    "lng": 127.052951,
+    "dist": 504,
+    "desc": "",
+    "reviews": {
+     "blog": 407805,
+     "cafe": 137232,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "추위도 잊게 한 서울의 야경",
+        "url": "https://blog.naver.com/120seoulcall/224489752040",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "남산밤길✨ 천우각에서 출발해 남산의 야경을 따라 걷고 남산 팔각정에 함께 도착하기까지",
+        "url": "https://blog.naver.com/hot2hot2seoul/224493441926",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "11월 21일 열리는 ‘반짝반짝 남산밤길’은 야경을 보며 걷는",
+        "url": "https://blog.naver.com/dkaldi12/224484215943",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 33,
+      "fit": 3,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1t2lvjh",
+    "name": "야키토리쿠루 회기점",
+    "category": "술집>이자카야",
+    "address": "서울특별시 동대문구 회기로13길 6 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/yakitori_kuru",
+    "lat": 37.591759,
+    "lng": 127.051033,
+    "dist": 537,
+    "desc": "",
+    "reviews": {
+     "blog": 205,
+     "cafe": 0,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 21,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "회기동 경희대 앞 데이트 하기 좋은 이자카야 야키",
+        "url": "https://blog.naver.com/hanssang_/224479440198",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기 좋은 이자카야 가구 싶어요",
+        "url": "https://blog.naver.com/seon9251/224335136579",
+        "date": "2026-07-03",
+        "src": "블로그"
+       },
+       {
+        "text": "[회기역]회기역 근처 가볼만한 데이트코스 회기맛집 야키토리쿠루",
+        "url": "https://blog.naver.com/worker_c/224377217479",
+        "date": "2026-08-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "실내 공간은 넓어서 단체모임이나 회식에도 좋아 보여요",
+        "url": "https://blog.naver.com/ohadam90/224312458050",
+        "date": "2026-06-11",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 풀떼기입니다 오늘은 야키토리가 정말 맛있는 경희대술집 회기역맛집 야키토리쿠루 회기점에 다녀왔습니다 야키토리가 부드럽고 촉촉하고 가게…",
+        "url": "https://blog.naver.com/kkksi211/224352354854",
+        "date": "2026-07-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대 술집 이자카야 추천 2차 단체석 데이트 맛집 야키토리쿠루",
+        "url": "https://blog.naver.com/myhappydayy/224377617322",
+        "date": "2026-08-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "실내 공간은 넓어서 단체모임이나 회식에도 좋아 보여요",
+        "url": "https://blog.naver.com/ohadam90/224312458050",
+        "date": "2026-06-11",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 | 야키토리쿠루 회기점 회기맛집 경희대맛집 회기역맛집 넓고",
+        "url": "https://blog.naver.com/jinjoo_0304/224374830820",
+        "date": "2026-08-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 8,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pwn882z",
+    "name": "탈안주",
+    "category": "음식점>술집",
+    "address": "서울특별시 동대문구 회기로21길 8-7 반지층",
+    "tel": "",
+    "link": "https://www.instagram.com/tal_anju",
+    "lat": 37.591689,
+    "lng": 127.053465,
+    "dist": 536,
+    "desc": "",
+    "reviews": {
+     "blog": 62,
+     "cafe": 1,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "회기역 술집 탈안주 외부음식 가능한 24시간 무인술집 예약방법",
+        "url": "https://blog.naver.com/kimx2772/224416130566",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 연중무휴로 운영되는 무인 술집이자 이색 공간인 '탈안주",
+        "url": "https://blog.naver.com/journey__life/224452429909",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "⏰24시간",
+        "url": "https://blog.naver.com/rloxzii/224458946174",
+        "date": "2026-10-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "24시간 무인술집 탈안주 간식 메뉴 예약방법 예약룸 추천 청량리에서",
+        "url": "https://blog.naver.com/kimx2772/224416130566",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[성신여대 파티룸]가성비 좋은 외부음식 반입 가능한 공간대여 술집",
+        "url": "https://blog.naver.com/yuna_825_/224432925712",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "성신여대 파티룸ㅣ외부음식 반입 가능한 술&안주 셀프바 탈안주 성",
+        "url": "https://blog.naver.com/heeandbinpick/224455236596",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[성신여대 파티룸]가성비 좋은 외부음식 반입 가능한 공간대여 술집",
+        "url": "https://blog.naver.com/yuna_825_/224432925712",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "시켜 먹고 놀 공간 찾으시는 분들 ✅가성비 파티룸 찾으시는 분들 탈안주로 오세요 완전 추천합니다",
+        "url": "https://blog.naver.com/chaechae2678/224361847395",
+        "date": "2026-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "#와인 #이태리와인 #보르도블렌딩 #ominaromana #포트와인 #삼겹김치찜 #탈안주 #회기탈안주 #가성비와인 #레드와인추천",
+        "url": "https://blog.naver.com/totodbdb7/224204214146",
+        "date": "2026-03-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회기 데이트 애견동반 술 마시기 좋은 탈안주 파티룸 공간대여 후기",
+        "url": "https://blog.naver.com/seulla0311/224397082437",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘의 회기 데이트 | 탈안주 & 시즌모먼트 후기",
+        "url": "https://blog.naver.com/ush4258/224368423269",
+        "date": "2026-08-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 4,
+      "fit": 20,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p17tcjhy",
+    "name": "이문바",
+    "category": "술집>바(BAR)",
+    "address": "서울특별시 동대문구 휘경로 6-9 지하1층",
+    "tel": "",
+    "link": "http://www.instagram.com/bar_imun",
+    "lat": 37.595723,
+    "lng": 127.060706,
+    "dist": 727,
+    "desc": "",
+    "reviews": {
+     "blog": 265,
+     "cafe": 4,
+     "latest": "2026-10-19"
+    },
+    "studentPosts": 3,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "외대 술집 이문바 혼술 명소 직접 가보니 데이트하기도 좋았어요",
+        "url": "https://blog.naver.com/kim_chori/224336131954",
+        "date": "2026-07-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[외대 술집,회기 칵테일]이문바ㅣ조용하고 분위기 좋은 곳✨",
+        "url": "https://blog.naver.com/ekdms5325/224334631661",
+        "date": "2026-07-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[동대문구_외대] 외대역 카페 방문 후기｜분위기 좋은 감성",
+        "url": "https://blog.naver.com/sbj0722/224343697483",
+        "date": "2026-07-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "한국외대 근처 회기 칵테일바 분위기 좋고 가성비 좋은 이문바를",
+        "url": "https://blog.naver.com/2820jjy/223991579959",
+        "date": "2025-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "외대앞역 맛집 이문해장 이문아이파크자이 가성비 식당 특소고기해",
+        "url": "https://blog.naver.com/ka4235/224421119247",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가격도 저렴하고 맛도 좋고 다음에도 또 가야겠습니다",
+        "url": "https://blog.naver.com/bnbsuran/223182479026",
+        "date": "2023-08-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 12,
+      "fit": 10,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pc65fj5",
+    "name": "이십세기분식포차",
+    "category": "술집>포장마차",
+    "address": "서울특별시 동대문구 회기로28길 15 1층 이십세기분식포차",
+    "tel": "",
+    "link": "https://www.instagram.com/20cbunsik",
+    "lat": 37.589356,
+    "lng": 127.056232,
+    "dist": 854,
+    "desc": "",
+    "reviews": {
+     "blog": 270,
+     "cafe": 10,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "매일 16:00-03:00 *라스트오더 02:00 이십세기분식포차 식사 겸 술 마시기 좋은 컨셉 포차 가성비 있는 가격 단체 이용 가능 ️ 포…",
+        "url": "https://blog.naver.com/yongeeee33/224407919751",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 맛집 / 가성비 좋은 이십세기 분식 포차",
+        "url": "https://blog.naver.com/wlgus_c/224395710294",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 회기에서 레트로 감성에 가성비 안주까지 즐길 수 있는 '이십세기분식포차'에 다녀왔어요",
+        "url": "https://blog.naver.com/bada_soop/224316900391",
+        "date": "2026-06-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "익일 새벽 3시 • 포장 가능 때는 2주전 친구랑 회기 술집에서 1차 끝난 후",
+        "url": "https://blog.naver.com/ynj729/224407249092",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "파전골목에 위치하고 있어요~ 매일 16:00 ~ 03:00 / 라스트오더 02:00 술집답게 늦게까지 영업하네요 회기 이십세기분식포차 회기",
+        "url": "https://blog.naver.com/taste_tried/224320122477",
+        "date": "2026-06-18",
+        "src": "블로그"
+       },
+       {
+        "text": "이십세기분식포차 영업시간은 오후4시부터 새벽3시 가게 내부 인테리어도 추억 소환하는 엄청 옛날 가정집 전등 ㅋㅋㅋ 그리고 가화만사성은 우리집 …",
+        "url": "https://blog.naver.com/hb0908/224377646623",
+        "date": "2026-08-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 14,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1c2dccy",
+    "name": "쿠시노아 회기점",
+    "category": "술집>이자카야",
+    "address": "서울특별시 동대문구 회기로25길 26 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/kusinoa_hg",
+    "lat": 37.591118,
+    "lng": 127.055831,
+    "dist": 661,
+    "desc": "",
+    "reviews": {
+     "blog": 76,
+     "cafe": 8,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 8,
+    "zone": "st:회기역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "야키토리와 오키나와 오리온 생맥주가 있는 분위기 좋고 맛은 더 좋",
+        "url": "https://blog.naver.com/mbloveja/224280811431",
+        "date": "2026-05-10",
+        "src": "블로그"
+       },
+       {
+        "text": "회기 이자카야 분위기 좋은 쿠시노아 회기점",
+        "url": "https://blog.naver.com/hye8465/223695475915",
+        "date": "2024-12-16",
+        "src": "블로그"
+       },
+       {
+        "text": "경희대에 가족 데이트 나갔다가 우연히 방문하게 된 쿠시노아 회기점",
+        "url": "https://blog.naver.com/joyful_today_/223549544582",
+        "date": "2024-08-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1o4ang5",
+    "name": "별밤 회기본점",
+    "category": "술집>요리주점",
+    "address": "서울특별시 동대문구 회기로 160-2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/starbam_hoegi",
+    "lat": 37.5906,
+    "lng": 127.053865,
+    "dist": 661,
+    "desc": "",
+    "reviews": {
+     "blog": 27,
+     "cafe": 1,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 5,
+    "zone": "st:회기역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   }
+  ]
+ }
+}

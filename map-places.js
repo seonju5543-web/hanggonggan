@@ -48,7 +48,8 @@
     { id: 'portion', t: '양이 많음', and: '양이 많고', end: '양이 많다는', re: /양이 많|푸짐|곱빼기|리필|무한 ?리필|배부르/, cats: ['food'], key: ['food'] },
     { id: 'fast', t: '빨리 나옴', and: '음식이 빨리 나오고', end: '음식이 빨리 나온다는', re: /빨리 나|금방 나|회전이 빠/, cats: ['food'] },
     { id: 'dessert', t: '디저트가 유명함', and: '디저트가 유명하고', end: '디저트가 유명하다는', re: /디저트 ?맛집|케이크 ?맛집|디저트가 맛있|케이크가 맛있|빵이 맛있|마카롱|시그니처 ?디저트|디저트 ?유명|빙수 ?맛집/, cats: ['cafe'], key: ['cafe'] },
-    { id: 'date', t: '데이트하기 좋음', and: '데이트하기 좋고', end: '데이트하기 좋다는', re: /데이트|분위기 ?좋|분위기 ?있|커플|연인|기념일|뷰가 좋|야경/, cats: ['cafe', 'bar'] },
+    /* date — 🔴 데이트를 직접 말한 글만(11-30 첫 수집: 「분위기 좋다」까지 치니 연세대 술집 50곳 중 38곳이 데이트였다) */
+    { id: 'date', t: '데이트하기 좋음', and: '데이트하기 좋고', end: '데이트하기 좋다는', re: /데이트|커플|연인|기념일|소개팅/, cats: ['cafe', 'bar'] },
     { id: 'students', t: '대학생이 많이 감', and: '대학생이 많이 가고', end: '대학생이 많이 간다는', re: /대학생|학생들이 많|과 ?모임|개강 ?총회|종강|동아리|MT/, cats: ['cafe', 'bar', 'food'] },
     { id: 'wait', t: '웨이팅 있을 때가 있음', and: '', end: '', re: /웨이팅|줄 ?서|대기 ?시간|대기가/, cats: ['cafe', 'bar', 'food'], note: true },
   ];
@@ -64,7 +65,7 @@
     cafe: [
       { key: 'dessert', label: '유명디저트', tags: ['dessert'], words: /디저트|베이커리|제과|케이크|마카롱|도넛|빙수|베이글|크로플|타르트/ },
       { key: 'study', label: '카공', tags: ['study'], allTags: ['outlet', 'quiet'], words: /스터디카페|스터디 ?카페|북카페|공부|작업 ?공간/ },
-      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|분위기|루프탑|뷰 ?맛집|야경/ },
+      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|루프탑|야경/ },
     ],
     food: [
       { key: 'kr', label: '한식', words: /한식|분식|국밥|찌개|백반|한정식|고기|삼겹|갈비|곱창|막창|족발|보쌈|냉면|칼국수|국수|감자탕|닭갈비|순대|비빔밥|해장국|설렁탕|육류/ },
@@ -73,7 +74,7 @@
       { key: 'west', label: '양식', words: /양식|이탈리아|파스타|피자|스테이크|브런치|햄버거|버거|프랑스|멕시코|레스토랑|비스트로/ },
     ],
     bar: [
-      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|분위기|와인바|칵테일|루프탑|야경/ },
+      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|와인바|칵테일|루프탑|야경/ },
       { key: 'group', label: '단체', tags: ['group'], words: /단체|대관|모임|회식|연회/ },
       { key: 'private', label: '프라이빗', tags: ['private'], words: /룸|프라이빗|개별 ?룸|독립 ?공간|칸막이/ },
     ],
@@ -231,7 +232,23 @@
     return CATS.map(function (c) { return { key: c.key, label: c.label, locked: c.adult && !adult }; });
   }
 
+  /* 핀 묶기(11-30 지시 "지도 크기 키우면 그만큼 모여있던 목록들이 위치에 맞게" — 네이버 지도의 묶음 표시처럼)
+     points: [{ id, x, y, rank, top }] — 지금 확대 단계의 화면 좌표(px) · 순위 차례로 넣는다.
+     radius 안에 겹치는 핀은 앞 순위 핀 자리로 묶는다 → 확대하면 화면 거리가 벌어져 저절로 풀린다. 묶음 대표 = 가장 앞 순위 */
+  function clusterPoints(points, radius) {
+    var r2 = radius * radius, out = [];
+    (points || []).slice().sort(function (a, b) { return (a.rank || 1e9) - (b.rank || 1e9); }).forEach(function (p) {
+      for (var i = 0; i < out.length; i++) {
+        var c = out[i], dx = c.x - p.x, dy = c.y - p.y;
+        if (dx * dx + dy * dy <= r2) { c.members.push(p); return; }
+      }
+      out.push({ x: p.x, y: p.y, lead: p, members: [p] });
+    });
+    return out;
+  }
+
   var api = {
+    clusterPoints: clusterPoints,
     SUBS: SUBS, placeSubs: placeSubs,
     TOPN: TOPN, KEEP: KEEP, MIN_EVIDENCE: MIN_EVIDENCE, RADIUS_M: RADIUS_M, MAX: MAX,
     CATS: CATS, CAT_BY_KEY: CAT_BY_KEY, TAGS: TAGS, STUDENT_WORD: STUDENT_WORD,

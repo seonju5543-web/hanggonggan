@@ -52,7 +52,8 @@ export function stationName(title) {
 }
 /** 주소에서 동·가·읍·면 이름 — 블로그 검색어를 그 동네로 좁힌다 */
 export function dongOf(address) {
-  const m = /\s(\S+?(?:동|가|읍|면))(?:\s|\d|$)/.exec(' ' + String(address || ''));
+  /* 「○○가」는 숫자가 붙은 것만(종로3가) — 아무 「…가」나 집으면 「기차가 쪽」 같은 구역이 생긴다(11-30 첫 수집 과기대) */
+  const m = /\s(\S+?(?:동|\d+가|읍|면))(?:\s|\d|$)/.exec(' ' + String(address || ''));
   return m ? m[1] : '';
 }
 /** 검색 이름 — 「서울과학기술대학교」 → 「서울과학기술대」 · 「연세대학교 미래캠퍼스」 → 「연세대 미래캠퍼스」 (+ 설정의 별칭) */
@@ -82,13 +83,13 @@ function fnv(s) {
 }
 export function placeKey(item) { return MP.clean(item.title).replace(/\s+/g, '') + '|' + MP.clean(item.roadAddress || item.address); }
 /** 지역 검색 한 줄 → 후보 (좌표·거리·갈래 분류가 맞을 때만) */
-export function localToCandidate(item, gate, cat) {
+export function localToCandidate(item, gate, cat, radius = MP.RADIUS_M, diag = null) {
   const ll = toLatLng(item.mapx, item.mapy);
-  if (!ll) return null;
+  if (!ll) { if (diag) diag.noPos += 1; return null; }
   const dist = MP.distM(ll, gate);
-  if (dist == null || dist > MP.RADIUS_M) return null;
+  if (dist == null || dist > radius) { if (diag) diag.far += 1; return null; }
   const category = MP.clean(item.category);
-  if (!MP.CAT_BY_KEY[cat].naverCat.test(category)) return null;
+  if (!MP.CAT_BY_KEY[cat].naverCat.test(category)) { if (diag) diag.cat += 1; return null; }
   const name = MP.clean(item.title);
   if (!name) return null;
   const link = /^https?:\/\//.test(String(item.link || '')) ? String(item.link) : '';
@@ -155,7 +156,7 @@ function makeSearch({ keys, fetchImpl, stats, max, log, gapMs = 110 }) {
   };
 }
 
-async function collectSchool(school, { search, cfg, today, log }) {
+async function collectSchool(school, { search, cfg, today, log, can = { blog: true, cafe: true, web: false } }) {
   const names = searchNames(school, cfg.alias || {});
   const head = names[0];
   /* 1) 정문 — 설정에 손으로 적은 값이 먼저 · 없으면 지역 검색에서 「대학교」 분류의 첫 줄 */
@@ -166,6 +167,9 @@ async function collectSchool(school, { search, cfg, today, log }) {
     if (hit) gate = { name: MP.clean(hit.title), ...toLatLng(hit.mapx, hit.mapy) };
   }
   if (!gate) return { why: '정문 좌표를 못 찾음' };
+  /* 범위 — 시내에서 먼 캠퍼스는 설정으로 넓힌다(map-config.json radius · 11-30 연세대 원주·동국대 경주 0곳) */
+  const radius = Number((cfg.radius || {})[school]) || MP.RADIUS_M;
+  const diag = { raw: 0, noPos: 0, far: 0, cat: 0 };
   /* 2) 역 — 대학가 구역의 기준점 */
   const stations = new Map();
   for (const q of [`${head} 근처 지하철역`, `${names[names.length - 1]} 지하철역`]) {
@@ -175,7 +179,7 @@ async function collectSchool(school, { search, cfg, today, log }) {
       const ll = toLatLng(it.mapx, it.mapy), name = stationName(it.title);
       if (!ll || !name || stations.has(name)) continue;
       const dist = MP.distM(ll, gate);
-      if (dist != null && dist <= MP.RADIUS_M) stations.set(name, { id: 'st:' + name, name, ...ll, dist });
+      if (dist != null && dist <= radius) stations.set(name, { id: 'st:' + name, name, ...ll, dist });
     }
   }
   const zones = [{ id: 'gate', name: '정문 앞', lat: gate.lat, lng: gate.lng, dist: 0 },
@@ -188,7 +192,8 @@ async function collectSchool(school, { search, cfg, today, log }) {
     for (const a of anchors) for (const q of c.queries) {
       const j = await search('local', `${a} ${q}`, { display: 5, sort: 'comment' });
       for (const it of (j && j.items) || []) {
-        const cand = localToCandidate(it, gate, c.key);
+        diag.raw += 1;
+        const cand = localToCandidate(it, gate, c.key, radius, diag);
         if (!cand) continue;
         const had = seen.get(cand.key);
         if (had) had.hits += 1; else seen.set(cand.key, { ...cand, hits: 1 });
@@ -196,14 +201,21 @@ async function collectSchool(school, { search, cfg, today, log }) {
     }
     candByCat[c.key] = [...seen.values()].sort((x, y) => y.hits - x.hits || x.dist - y.dist).slice(0, PER_CAT_CANDIDATES);
   }
+  if (MP.CATS.every((c) => !candByCat[c.key].length)) {
+    /* 0곳의 까닭을 리포트에 — 짐작하지 않게(정문이 엉뚱한 곳인지 · 가게가 범위 밖인지 · 업종이 안 맞는지) */
+    return { why: `후보 없음 — 정문 「${gate.name || '?'}」(${gate.lat},${gate.lng}) · 네이버가 준 가게 ${diag.raw}곳 중 범위(${radius}m) 밖 ${diag.far} · 업종 안 맞음 ${diag.cat} · 좌표 없음 ${diag.noPos}` };
+  }
   /* 4) 가게마다 글 — 같은 가게는 한 번만 묻는다(갈래가 겹쳐도) */
   const revCache = new Map();
   const reviewsOf = async (cand) => {
     if (revCache.has(cand.key)) return revCache.get(cand.key);
     const q = `${cand.name} ${dongOf(cand.address)}`.trim();
-    const b = await search('blog', q, { display: 30, sort: 'sim' });
-    const cf = await search('cafearticle', q, { display: 20, sort: 'sim' });
-    const rev = { blogTotal: (b && b.total) || 0, cafeTotal: (cf && cf.total) || 0, blogPosts: toPosts(b, '블로그'), cafePosts: toPosts(cf, '카페') };
+    /* 리뷰 글 — 블로그 검색이 막힌 열쇠면(NAVER API HUB 검색 목록에 블로그가 없다는 안내 · 11-30) 웹문서 검색으로 대신 받는다(블로그 글도 섞여 나온다) */
+    const b = can.blog ? await search('blog', q, { display: 30, sort: 'sim' }) : null;
+    const w = !can.blog && can.web ? await search('webkr', q, { display: 30 }) : null;
+    const cf = can.cafe ? await search('cafearticle', q, { display: 20, sort: 'sim' }) : null;
+    const rev = { blogTotal: (b && b.total) || (w && w.total) || 0, cafeTotal: (cf && cf.total) || 0,
+      blogPosts: b ? toPosts(b, '블로그') : toPosts(w, '웹문서'), cafePosts: toPosts(cf, '카페') };
     revCache.set(cand.key, rev);
     return rev;
   };
@@ -237,7 +249,9 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   const keys = { id: env.NAVER_CLIENT_ID || '', secret: env.NAVER_CLIENT_SECRET || '' };
   if (!keys.id || !keys.secret) { lines.push('꺼짐(열쇠 없음) — GitHub Secrets 의 NAVER_CLIENT_ID · NAVER_CLIENT_SECRET'); return { report: done(), wrote: [] }; }
 
-  const pool = (cfg.allSchools || !(cfg.schools || []).length) ? SERVED_SCHOOLS : cfg.schools.filter((s) => SERVED_SCHOOLS.includes(s));
+  const base = (cfg.allSchools || !(cfg.schools || []).length) ? SERVED_SCHOOLS : cfg.schools.filter((s) => SERVED_SCHOOLS.includes(s));
+  const first = (cfg.first || []).filter((s) => base.includes(s));
+  const pool = [...first, ...base.filter((s) => !first.includes(s))];   // 먼저 볼 학교(시범교)부터 — 같은 날짜면 이 차례(정렬은 안정적)
   const daysAgo = (d) => (d ? Math.floor((Date.parse(today) - Date.parse(d)) / 86400000) : Infinity);
   const targets = only ? pool.filter((s) => s === only || s.includes(only))
     : pool.filter((s) => all || daysAgo((state.schools[s] || {}).checkedAt) >= (cfg.refreshDays || 7))
@@ -245,7 +259,7 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   const stats = { calls: 0, byKind: {} };
   const search = makeSearch({ keys, fetchImpl, stats, max: cfg.searchMax || 6000, log, gapMs: env.MAP_SEARCH_GAP_MS != null ? Number(env.MAP_SEARCH_GAP_MS) : 110 });
   const budget = makeBudget(Number(env.MAP_COLLECT_MS || 25 * 60000));
-  const wrote = [], rows = [];
+  const wrote = [], rows = [], took = [];
   /* 열쇠 점검 — 검색 종류마다 한 번씩 물어 응답을 리포트에 적는다(2026-11-29 첫 실행: 지역 검색 401 · 원인은 이 줄로 가린다).
      웹문서(webkr)는 층2 사냥꾼이 같은 열쇠로 쓰는 길이라 비교 기준이다. 지역 검색이 막히면 학교를 돌지 않는다(헛검색 방지) */
   const probe = {};
@@ -255,12 +269,18 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   }
   lines.push(`열쇠 점검: ${PROBE_KINDS.map((k) => `${k} ${probe[k]}`).join(' · ')}`, '');
   const localOk = probe.local === '✅';
+  const can = { blog: probe.blog === '✅', cafe: probe.cafearticle === '✅', web: probe.webkr === '✅' };
+  if (localOk && !can.blog) lines.push(can.web ? '블로그 검색이 막혀 리뷰 글은 웹문서 검색으로 대신 받았습니다.' : '🙋 블로그·웹문서 검색이 모두 막혀 리뷰 글을 받지 못했습니다(꼬리표가 비어요).', '');
   if (!localOk) lines.push('🙋 지역 검색(local)이 막혀 학교를 돌지 않았습니다 — NAVER API HUB 콘솔에서 이 열쇠(NAVER_CLIENT_ID)에 「지역 검색」 사용 신청이 되어 있는지 확인해 주세요(웹문서가 ✅ 면 열쇠 자체는 살아 있습니다).', '');
   for (const school of localOk ? targets : []) {
-    if (budget.expired() || !budget.hasRoom(90000) || stats.calls >= (cfg.searchMax || 6000) - 300) { rows.push(`| ${school} | ⏭ 예산·상한 — 다음 실행 |  |`); continue; }
+    /* 다음 학교를 시작해도 되나 — 앞 학교들에 실제로 걸린 시간의 1.3배가 남아 있어야(11-30 첫 실행: 학교당 약 3분 반 · 1분 반 여유로는 예산을 넘겼다) */
+    const need = Math.max(90000, took.length ? 1.3 * took.reduce((a, b) => a + b, 0) / took.length : 0);
+    if (budget.expired() || !budget.hasRoom(need) || stats.calls >= (cfg.searchMax || 6000) - 300) { rows.push(`| ${school} | ⏭ 예산·상한 — 다음 실행 |  |`); continue; }
     log(`■ ${school}`);
+    const t0 = Date.now();
     let res;
-    try { res = await collectSchool(school, { search, cfg, today, log }); } catch (e) { res = { why: String((e && e.message) || e).slice(0, 80) }; }
+    try { res = await collectSchool(school, { search, cfg, today, log, can }); } catch (e) { res = { why: String((e && e.message) || e).slice(0, 80) }; }
+    took.push(Date.now() - t0);
     const f = res.file;
     const total = f ? MP.CATS.reduce((s, c) => s + f.counts[c.key], 0) : 0;
     if (!f || !total) {

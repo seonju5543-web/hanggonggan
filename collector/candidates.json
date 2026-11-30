@@ -1,8 +1,82 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-11-30",
- "count": 1626,
+ "count": 1640,
  "items": [
+  {
+   "title": "2027년 협성장학생 선발 안내",
+   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2558&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "attachments": [
+    {
+     "name": "2027년 협성장학생 선발계획 알림.pdf",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261130035510732.pdf&path=/bbs/34&fn=2027%EB%85%84%20%ED%98%91%EC%84%B1%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%EA%B3%84%ED%9A%8D%20%EC%95%8C%EB%A6%BC.pdf"
+    },
+    {
+     "name": "협성문화재단 첨부자료.pdf",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261130035514743.pdf&path=/bbs/34&fn=%ED%98%91%EC%84%B1%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8%20%EC%B2%A8%EB%B6%80%EC%9E%90%EB%A3%8C.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "일반공지 2027년도 제35기 세아해암 장학생 신청 안내(~12/11) 신촌/국제",
+   "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/944760/artclView.do",
+   "attachments": [
+    {
+     "name": "1-(서식) 자기소개서.docx",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015771/download.do"
+    },
+    {
+     "name": "2-(서식) 포토에세이.docx",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015772/download.do"
+    },
+    {
+     "name": "3-(서식) 과학탐구활동 실행 이력서.docx",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015773/download.do"
+    },
+    {
+     "name": "4-(서식) 공식 프로그램 참석 확약서.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015774/download.do"
+    },
+    {
+     "name": "5-(서식) 개인정보 제공 및 사용 동의서_학교 추천 지원자.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015775/download.do"
+    }
+   ],
+   "deadlineHint": "제출 기한 및 방법 가. 제출 기한 : 2026. 12. 11.(금) 12:00까지 나. 제출 방법 : 학생복지처 메일 (wstudent@yon",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "bodyDeadline": "2026-12-11",
+   "bodyDeadlineText": "2027년도 제35기 세아해암 장학생 신청 안내(~12/11)"
+  },
+  {
+   "title": "[교외] 2027년 1학기 청년창업농장학생 선발 안내",
+   "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/944762/artclView.do",
+   "attachments": [
+    {
+     "name": "[붙임]2. 2027년 1학기 농림축산식품부(청년창업농장학금) 장학생 선발공고.hwp",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015778/download.do"
+    },
+    {
+     "name": "[붙임]3. 2027년 1학기 청년창업농장학금 선발안내.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015779/download.do"
+    },
+    {
+     "name": "[붙임]4. 2027.1학기 청년창업농장학생 선발안내 포스터.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015780/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026.12.1.(화) 10시~ 2027.1.5.(화) 17시 4. 신청방법 : 한국농어촌희망재단 홈페이지(PC 또는 스마트폰,",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "bodyDeadline": "2027-01-05",
+   "bodyDeadlineText": "2026.12.01 ~ 2027.01.05"
+  },
   {
    "title": "장학 ★★★ 2027학년도 1학기 교내장학금 1차 신청 안내 ★★★",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=%E2%98%85%E2%98%85%E2%98%85-2027%ED%95%99%EB%85%84%EB%8F%84-1%ED%95%99%EA%B8%B0-%EA%B5%90%EB%82%B4%EC%9E%A5%ED%95%99%EA%B8%88-1%EC%B0%A8-%EC%8B%A0%EC%B2%AD-%EC%95%88%EB%82%B4-%E2%98%85%E2%98%85&keyword=%EC%9E%A5%ED%95%99",
@@ -24,6 +98,63 @@
    "bodyDeadlineText": "– 국가장학금은 반드시 매학기 신청 ( 서류제출 및 가구원동의 포함 ) 하여야 함 1. 국가장학금 신청기간 (1 차 ): 2026.11.24.(화) 9:00 ∼ 2027.1.7.(목) 18:00까지"
   },
   {
+   "title": "2027학년도 제14기 운해장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5#n-2027%ED%95%99%EB%85%84%EB%8F%84%20%EC%A0%9C14%EA%B8%B0%20%EC%9A%B4%ED%95%B4%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "(재)한국농어촌희망재단 2027학년도 1학기 청년창업농장학금 장학생 선발 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=171987&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "붙임1. 2027년 1학기 농림축산식품부(청년창업농장학금) 장학생 선발공고.hwp",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365464"
+    },
+    {
+     "name": "붙임2. 2027년 1학기 청년창업농장학금 선발안내.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365465"
+    },
+    {
+     "name": "붙임3. 2027년 1학기 농림축산식품부 청년창업농장학금 포스터.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365466"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026. 12. 1.(화) 10:00 ~ 2027. 1. 5.(화) 17:00 나. 지원대상 - 2027년도 1학기 기준 3학년 이",
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "bodyDeadline": "2027-01-05",
+   "bodyDeadlineText": "(재)한국농어촌희망재단에서 2027학년도 1학기 청년창업농장학금 장학생을 선발하니 관심있는 학생들은 신청하기시기 바랍니다. 가. 신청기간: 2026. 12. 1.(화) 10:00 ~ 2027. 1. 5.(화) 17:00"
+  },
+  {
+   "title": "2027학년도 1학기 대학원 교내 장학금(외국인, 공로, 개신가족) 신청 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=171988&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "2027학년도 1학기 대학원 교내 장학금 신청 안내.hwp",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365467"
+    },
+    {
+     "name": "대학원 교내 장학금 신청서(서식).hwp",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365468"
+    },
+    {
+     "name": "충북대학교 대학원장학금운영지침(2026. 10. 19.).hwp",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365469"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026. 12. 1.(화) ~ 12. 31.(목) 3. 신청대상: 복학 예정자, 신규신청자 ※ 기존 장학 수혜 내역은 연장되지 않으",
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "bodyDeadline": "2026-12-31",
+   "bodyDeadlineText": "1. 장학종류: 외국인, 공로, 개신가족 2. 신청기간: 2026. 12. 1.(화) ~ 12. 31.(목)"
+  },
+  {
    "title": "2026-2학기 동국리더장학 지급 안내",
    "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767158",
    "attachments": [],
@@ -42,11 +173,82 @@
    "foundAt": "2026-11-30"
   },
   {
+   "title": "[교내][등록금]2026학년도 2학기 복지장학금 지급 안내(2026. 12. 3.(목) 18:00 이후)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1213300/artclView.do",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
    "title": "2027년 1학기 농림축산신품부 한국농어촌희망재단 청년창업농장학금 신청 안내",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12672/view.do?currentPageNo=1",
    "attachments": [],
    "deadlineHint": null,
    "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "[교외-1/4]2027학년도 협성문화재단 신규장학생(부산,울산,경남 고교출신&건설근로자 자녀) 선발 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MDUlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "[교외-1/4]2027학년도 협성문화재단 신규장학생(부산,울산,경남 고교출신&건설근로자 자녀) 선발 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do#n-%5B%EA%B5%90%EC%99%B8-1%2F4%5D2027%ED%95%99%EB%85%84%EB%8F%84%20%ED%98%91%EC%84%B1%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8%20%EC%8B%A0%EA%B7%9C%EC%9E%A5%ED%95%99%EC%83%9D(%EB%B6%80%EC%82%B0%2C%EC%9A%B8%EC%82%B0%2C%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EA%B5%90",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "[인문캠퍼스-교내근로] 2026학년도 동계방학 인문캠퍼스 국가근로장학생 모집",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/237588/artclView.do",
+   "attachments": [
+    {
+     "name": "2026-동계방학 교내근로 지원서.hwp",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182041/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "2026-2학기 마일리지 장학금 일정 및 증빙서류 제출안내",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898279&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "attachments": [
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    },
+    {
+     "name": "(붙임1) 2026학년도 2학기 「마일리지 장학금」 신청안내.hwpx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=8684D448B3564AC2B8866F01EFBB4815_.hwpx&ogrfname=%28%EB%B6%99%EC%9E%841%29+2026%ED%95%99%EB%85%84%EB%8F%84+2%ED%95%99%EA%B8%B0+%E3%80%8C%EB%A7%88%EC%9D%BC%EB%A6%AC%EC%A7%80+%EC%9E%A5%ED%95%99%EA%B8%88%E3%80%8D+%EC%8B%A0%EC%B2%AD%EC%95%88%EB%82%B4.hwpx"
+    },
+    {
+     "name": "(붙임1) 2026학년도 2학기 「마일리지 장학금」 신청안내.hwpx",
+     "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898279&qidx=5233&cate=0&allboard=true&nowpage=1#n-(%EB%B6%99%EC%9E%841)%202026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%E3%80%8C%EB%A7%88%EC%9D%BC%EB%A6%AC%EC%A7%80%20%EC%9E%A5%ED%95%99%EA%B8%88%E3%80%8D%20%EC%8B%A0%EC%B2%AD%EC%95%88%EB%82%B4.hwpx"
+    }
+   ],
+   "deadlineHint": "제출기간 : '26. 12. 7.(월) ~ 12. 21.(월) ○ ′26년 2학기 증빙 인정기간 : ′26. 6. 23.(화) ～ ′26. 12",
+   "school": "서울과학기술대학교",
    "campus": "",
    "foundAt": "2026-11-30"
   },
@@ -71,6 +273,44 @@
    "bodyDeadlineText": "[재공지] [발전협력팀]2026학년도 수원지역동문회 장학생 선발 안내(~12/3)"
   },
   {
+   "title": "2027년 협성문화재단 신규 협성장학생 선발 안내(① 부산․울산․경남지역 고교출신 전형 / ② 건설근로자 자녀 전형)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142485&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "2027년 부산,울산,경남지역 고교출신 대학생 협성장학생 선발계획안.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142485&attachNo=119570"
+    },
+    {
+     "name": "2027년 협성문화재단 건설노동자 자녀 협성장학생 선발 계획안.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142485&attachNo=119571"
+    }
+   ],
+   "deadlineHint": "접수 기간: 2026년 12월 14일(월) ~ 2027년 1월 4일(월) (등기우편 마감일 도착분까지 인정) - 선발 인원: 부산·울산·경남지역",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "bodyDeadline": "2027-01-04",
+   "bodyDeadlineText": "1) 모집 정보 - 접수 기간: 2026년 12월 14일(월) ~ 2027년 1월 4일(월) (등기우편 마감일 도착분까지 인정)"
+  },
+  {
+   "title": "[에몬스] 2027년도 장학생 모집 안내",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=3004&bbsId=1083&nttSn=56029",
+   "attachments": [
+    {
+     "name": "에몬스 포스터.jpg (다운로드 : 21회)",
+     "url": "https://portal.snue.ac.kr/common/nttFileDownload.do?fileKey=39a05bf6f5dbceab34cedf72d35ebfb4&bbsId=1083"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2026년 12월 14일(월) 오전 0시 ~ 2027년 1월 8일(금) 오후 17시 2) 선발 발표 : 2027년 2월 10일(수)",
+   "school": "서울교육대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
    "title": "2027년 협성장학생 선발 안내",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944758/artclView.do",
    "attachments": [
@@ -85,6 +325,26 @@
    "foundAt": "2026-11-30",
    "bodyDeadline": "2027-01-04",
    "bodyDeadlineText": "2026.12.14 ~ 2027.01.04"
+  },
+  {
+   "title": "2027년도 제14기 운해장학생 선발 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944761/artclView.do",
+   "attachments": [
+    {
+     "name": "운해장학금 신청지원서 (수정).hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015776/download.do"
+    },
+    {
+     "name": "2027년도 제14기 운해장학생 선발요강 및 신청안내문 (1).hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015777/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026.11.30.(월)~2026.12.28.(월) (우편 접수, 12월 28일자 우체국 소인까지 유효) 총장직인은 본인 학생증 지",
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "bodyDeadline": "2026-12-28",
+   "bodyDeadlineText": "※ 5년제 또는 6년제 전공을 하는 경우는 4학년생 신청 가능 5. 신청기간: 2026.11.30.(월)~2026.12.28.(월)"
   },
   {
    "title": "2026학년도 2학기 일취월장 장학 사업 시행 공고",

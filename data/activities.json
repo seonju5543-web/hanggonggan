@@ -2,6 +2,88 @@
  "updatedAt": "2026-11-30",
  "items": [
   {
+   "title": "2026년 여성창업 멘토링 및 컨설팅 참여자 모집공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179913",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "접수기간 2026-11-27 ~ 2026-12-10 18:00 주관기관명 달구벌여성인력개발센터 대상 일반인, 일반기업, 1인 창조기업 창업업력",
+   "deadline": "2026-12-10",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-27 ~ 2026-12-10 18:00"
+    }
+   ],
+   "eligibilityLines": [
+    "대상 : 일반인, 일반기업, 1인 창조기업",
+    "공고 제2026-420호",
+    "※(유의)해당 공고는 중소벤처기업부와 창업진흥원이 아닌 민간에서 지원하는 사업으로, 신청부터 관리까지 모든 과정을 해당기관에서 전담",
+    "달구벌여성인력개발센터",
+    "신청대상 : 여성(예비)창업가"
+   ],
+   "eligibilityExcludes": [
+    "타인의 특허, 실용신안 등 지식재산권을 침해하거나 침해할 우려가 있는 사업",
+    "「중소기업창업 지원법」시행령 제4조에 따라 창업에서 제외되는 업종과 사행성 및 반사회적 성격의 사업"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "참가신청서",
+    "개인정보 수집(이용)·제공 동의서",
+    "여성새로일하기센터 창업신청서",
+    "사업계획서 또는 IR 자료",
+    "사업계획서 또는 IR 자료 중 1개"
+   ],
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0eakj3u"
+  },
+  {
+   "title": "2026년 대전청년챔프 6회차 봉사활동",
+   "url": "https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000274/articleView.do?commonMenuNo=180_191&searchSeq=17698",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "6회차 단체사진2(모자이크).jpg( 4.67 MB )",
+     "url": "https://www.daejeonyouthportal.kr/comt/fms/FileDown.do?atchFileId=FILE_000000000450263&fileSn=0"
+    },
+    {
+     "name": "6회차 활동사진1(모자이크).jpg( 4.05 MB )",
+     "url": "https://www.daejeonyouthportal.kr/comt/fms/FileDown.do?atchFileId=FILE_000000000450263&fileSn=1"
+    },
+    {
+     "name": "6회차 활동사진2.jpg( 3.86 MB )",
+     "url": "https://www.daejeonyouthportal.kr/comt/fms/FileDown.do?atchFileId=FILE_000000000450263&fileSn=2"
+    },
+    {
+     "name": "6회차 활동사진3(모자이크).jpg( 4.54 MB )",
+     "url": "https://www.daejeonyouthportal.kr/comt/fms/FileDown.do?atchFileId=FILE_000000000450263&fileSn=3"
+    },
+    {
+     "name": "6회차 활동사진5(모자이크).jpg( 4.29 MB )",
+     "url": "https://www.daejeonyouthportal.kr/comt/fms/FileDown.do?atchFileId=FILE_000000000450263&fileSn=4"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대전청년포털",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0esnbio"
+  },
+  {
    "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
    "kind": "대외활동",
@@ -559,6 +641,401 @@
    "excerptsAt": "2026-11-30"
   },
   {
+   "title": "[과학기술정보통신부] 2026 ACDC(AI Cyber Defense Contest)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275036/artclView.do",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0ljoov3"
+  },
+  {
+   "title": "[한국수자원공사] 2026 제 5회 대국민 K-water AI 경진대회",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275035/artclView.do",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-06",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.06"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0psho0k"
+  },
+  {
+   "title": "[한국서부발전] 서부공감 워피스쿨 멘토모집",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275034/artclView.do",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "3. (한글) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155333/download.do"
+    },
+    {
+     "name": "3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155334/download.do"
+    },
+    {
+     "name": "2. (한글) 서부공감 위피스쿨 18기 멘토 모집 지원서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155335/download.do"
+    },
+    {
+     "name": "2. (워드) 서부공감 위피스쿨 18기 멘토 모집 지원서.docx",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155336/download.do"
+    },
+    {
+     "name": "1. 「서부공감 위피스쿨 18기」 멘토 모집 요강.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155337/download.do"
+    },
+    {
+     "name": "(참고자료)_사회적_배려_대상_제출서류.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155338/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "deadline": "2026-12-13",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.13"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0qfezqt",
+   "noticeLines": [
+    "신청기간:2026.11.23.(월)~12.13.(일)23:59까지"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "documents": [
+    "지원서1부",
+    "개인정보제공 및 활용동의서 1부",
+    "3각종 증빙서류(재학증명서,성적증명서,기타 활동 및 우대사항 증명서 등)"
+   ],
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "0전국4년제 대학생",
+    "O 전체 일정에 참여 가능한 자(오리엔테이션,사전입소,멘토링,수료식 등)",
+    "O 활동 종료 시점으로부터 최소 대학 정규 1학기 이상 이수 예정자",
+    "타의 모범이 되며 교습능력을갖춘자",
+    "o본인 SNS 계정 소유 및 활동 가능한 자",
+    "o졸업예정 및 유예자, 대학원생",
+    "한국서부발전 임직원 자녀",
+    "ㅇ타 발전소 멘토링 프로그램의 장학금 수혜자",
+    "0기존 서부공감 위피스쿨 2회 참여자",
+    "o범죄기록이 있는 자",
+    "활동대상 : O 예비 4~6학년 초등학생"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[교육부] 힌-호주 대학 리더스 세미나",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275033/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0dw5tte"
+  },
+  {
+   "title": "[차세대통신사업단] 차세대통신x제조 창의 아이디어 캠프 참가모집 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12674/view.do?currentPageNo=1",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-06",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "~12/6일까지"
+    },
+    {
+     "label": "일시",
+     "text": "202026년 12월 27일(일)~ 12.29(화), 2박 3일"
+    },
+    {
+     "label": "대상",
+     "text": "전자공학부 재학생 우선"
+    }
+   ],
+   "eligibilityLines": [
+    "전자공학부 재학생 우선"
+   ],
+   "noticeLines": [
+    "신청방법: QR 코드 또는 구글폼 링크 접수 https://forms.gle/Xz6V5SD6MyAiC8WYA",
+    "신청기한: ~12/6일까지"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0dggx8g"
+  },
+  {
+   "title": "2026 제5회 대국민 K-water AI 경진대회 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278357&article.offset=0&articleLimit=10",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-19mr07f"
+  },
+  {
+   "title": "한국도로교통공단 대국민 친환경·탄소중립 아이디어 공모전 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278352&article.offset=0&articleLimit=10",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "기획·아이디어",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-1agptac"
+  },
+  {
+   "title": "[4단계 BK21] 2026학년도 대학원생 힐링캠프 참여자 모집 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171995&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-18",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 18.(금)까지"
+    },
+    {
+     "label": "일시",
+     "text": "2027. 1. 7.(목) ~ 1. 8.(금), 1박 2일"
+    },
+    {
+     "label": "대상",
+     "text": "대학원 재학생 및 수료후등록생, 박사후연구원"
+    },
+    {
+     "label": "모집인원",
+     "text": "30명 내외(연구실 단위 3~4인 1조, 8~10조 내외)"
+    }
+   ],
+   "eligibilityLines": [
+    "- 대상: 대학원 재학생 및 수료후등록생, 박사후연구원",
+    "- 참가비: 무료(숙박, 식사, 왕복 버스, 프로그램, 여행자보험 지원)"
+   ],
+   "noticeLines": [
+    "- 신청기간: 2026. 12. 18.(금)까지"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-1o2osub"
+  },
+  {
+   "title": "[일반] [로봇특성화대학사업단][초청강연 안내] 광운대학교 로봇학부–SDU 세미나 개최 (12/3, 오후 3시)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53764&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-1x6lkkh"
+  },
+  {
+   "title": "[일반] [1-2월] '인공지능, 에듀테크 활용 교육' 외부 연수 참여 교원 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53763&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "Attachment 1-2월 외부교육 지원 안내 및 신청서_보고서 양식.hwp",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35700&ano=53763"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0vvaio4"
+  },
+  {
+   "title": "[외부] [한국수자원공사] 2026 재 5회 대국민 K-water AI 경진대회 참가자 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53762&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "noticeLines": [
+    "참가 신청 마감 2026. 12. 6.( 일 ) 23:59"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0xbjnp3"
+  },
+  {
+   "title": "[외부] [한국도로교통공단] 대국민 친환경, 탄소중립 아이디어 공모전 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53761&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "Attachment 아이디어 공모전 공고문.hwp",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35698&ano=53761"
+    },
+    {
+     "name": "Attachment 아이디어 공모전 작성 양식(신청서 등).hwp",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35699&ano=53761"
+    }
+   ],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "'26. 11. 27.( 금 ) ~ 12. 9.( 수 )"
+    },
+    {
+     "label": "대상",
+     "text": "공단 친환경 · 탄소중립 사업 및 아이디어 제안에 관심있는 국민 누구나"
+    },
+    {
+     "label": "혜택",
+     "text": "총 1 건"
+    }
+   ],
+   "eligibilityLines": [
+    "대 상 : 공단 친환경 · 탄소중립 사업 및 아이디어 제안에 관심있는 국민 누구나"
+   ],
+   "noticeLines": [
+    "결과발표 : '26. 12. 23.( 수 ) 예정"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "기획·아이디어",
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-14ugwqq",
+   "deadline": "2026-12-09",
+   "deadlineFrom": "원문 기간 · 모집기간: '26. 11. 27.( 금 ) ~ 12. 9.( 수 )"
+  },
+  {
+   "title": "[외부] 2026 비 마이 에이전트(be my agent) 공모전",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53760&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": "마감 : 12 월 11 일 ( 금 ) 15:00 4) 심사 : 12 월 15 일 ( 화 ) ~ 12 월 18 일 ( 금 ) 5) 결과 발표 :",
+   "excerpts": [
+    {
+     "label": "대상",
+     "text": "ai 에이전트에 관심 있는 만 19 세 이상 누구나 ( 공고일 기준 )"
+    },
+    {
+     "label": "주최",
+     "text": "과학기술정보통신부 , nia( 한국지능정보사회진흥원 )"
+    }
+   ],
+   "eligibilityLines": [
+    "다 . 참가 대상 : ai 에이전트에 관심 있는 만 19 세 이상 누구나 ( 공고일 기준 )",
+    "개인 또는 팀 ( 대표 포함 최대 10 인 )",
+    "2) 1 인 1 팀만 참가 가능"
+   ],
+   "noticeLines": [
+    "결과 발표 : 12 월 21 일 ( 월 ) 14:00"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-11-30",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "paidGate": "2026-11-30",
+   "id": "act-0np4eel"
+  },
+  {
    "title": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142465&article.offset=0&articleLimit=10",
    "kind": "대외활동",
@@ -633,7 +1110,9 @@
    "noticeLines": [
     "접수기간 : 2026.11.27(금)-12.11(금) 12월11일(금) 15:00 마감"
    ],
-   "noticeFrom": "공고문 첨부(OCR)"
+   "noticeFrom": "공고문 첨부(OCR)",
+   "deadline": "2026-12-11",
+   "deadlineFrom": "공고 안내 · 접수기간 : 2026.11.27(금)-12.11(금) 12월11일(금) 15:00 마감"
   },
   {
    "title": "한국도로교통공단 대국민 친환경‧탄소중립 아이디어 공모전",
