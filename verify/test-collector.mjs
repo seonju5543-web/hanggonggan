@@ -21026,6 +21026,13 @@ console.log('■ app.js 나누기 — 떼어 낸 화면이 제자리에 실린�
   eq('  로봇·도구(collector·tools·server·insta)도 app.js 를 원본 그대로 읽지 않는다', robotRaw, []);
 }
 
+console.log('\n■ 학생지도 — 가게 꼬리표·차례·성인 잠금·지도 페이지 (2026-11-29 · 계획서 docs/designs/student-map-plan.md)');
+/* 규칙 map-places.js 한 곳 · 로봇 collector/map-collect.mjs · 앱 campus-map.js · 지도 map.html — 검사는 verify/map-gates.mjs */
+{
+  const { runMapGates } = await import('./map-gates.mjs');
+  await runMapGates(eq);
+}
+
 console.log('\n■ 지난 해 글 · 링크 안의 부서 줄 (2026-11-19 성신여대)');
 {
   /* 게시판을 처음 읽으면 몇 해 전 글도 '오늘 발견'으로 실린다(성신여대 「장학생 모집공고」 2023~2025학년도) · 링크 안에 부서·조회수 목록이

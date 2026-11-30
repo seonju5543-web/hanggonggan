@@ -1,6 +1,6 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-11-28",
+ "updatedAt": "2026-11-29",
  "items": [
   {
    "title": "증명발급사이트(학교홈페이지, 무인민원발급기) 고도화 작업 12월 2일 오전 9시~",
@@ -192,16 +192,6 @@
    "campus": "",
    "src": "4d730c6c",
    "foundAt": "2026-11-03"
-  },
-  {
-   "title": "제41대 서울교육대학교 총학생회장단 당선 공고",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55538",
-   "postedAt": "2026-10-29",
-   "postId": "55538",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-10-29"
   }
  ]
 }

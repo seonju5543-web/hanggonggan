@@ -226,45 +226,65 @@
   "n": 0,
   "confirmed": false
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3515309": {
-  "lastAt": "2026-11-28",
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3494524": {
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517246": {
-  "lastAt": "2026-11-28",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3519864": {
-  "lastAt": "2026-11-28",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3536534": {
-  "lastAt": "2026-11-28",
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3500440": {
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://1365.go."
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3538863": {
-  "lastAt": "2026-11-28",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3538867": {
-  "lastAt": "2026-11-28",
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3503857": {
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://1365.go."
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3539000": {
-  "lastAt": "2026-11-28",
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3504940": {
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3541963": {
-  "lastAt": "2026-11-28",
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3509017": {
+  "lastAt": "2026-11-30",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3509766": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3509774": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3510863": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3512431": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3513048": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://1365.go."
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3516871": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://1365.go."
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517213": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://1365.go."
  },
  "https://apac.spectory.net/tcs15kr": {
   "lastAt": "2026-11-28",
@@ -768,29 +788,29 @@
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2431/269279/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2431/269297/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2431/269303/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -1011,11 +1031,11 @@
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2431/272166/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -1056,11 +1076,11 @@
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2431/273181/artclView.do": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -1092,29 +1112,29 @@
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/271852/artclView.do": {
-  "lastAt": "2026-11-18",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-18",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/271857/artclView.do": {
-  "lastAt": "2026-11-18",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-18",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/271858/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -1128,11 +1148,11 @@
   "confirmed": false
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/272428/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -1174,11 +1194,11 @@
   "confirmed": false
  },
  "https://gwangyang.go.kr/fund/board.es?mid=a60401000000&bid=0156&list_no=310478&act=view": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -1363,20 +1383,20 @@
   "confirmed": false
  },
  "https://home.knu.ac.kr/HOME/knussw/sub.htm?nav_code=knu1619416593&mode=view&mv_data=aWR4PTIxNzAmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://home.knu.ac.kr/HOME/knussw/sub.htm?nav_code=knu1619416593&mode=view&mv_data=aWR4PTIxNzEmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -1423,7 +1443,7 @@
   "confirmed": false
  },
  "https://home.knu.ac.kr/HOME/knussw/sub.htm?nav_code=knu1619416593&mode=view&mv_data=aWR4PTIxNzgmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
@@ -1433,11 +1453,11 @@
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
  "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4274&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -1447,11 +1467,11 @@
   "why": "열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://kangwon.ac.kr/"
  },
  "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4285&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -1627,11 +1647,11 @@
   "confirmed": false
  },
  "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2519&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -1753,9 +1773,9 @@
   "confirmed": false
  },
  "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2538&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
@@ -1868,15 +1888,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://kau.ac.kr/kaulife/event.php?code=s1401&page=&mode=read&seq=11441": {
-  "lastAt": "2026-11-27",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
  "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10392": {
   "lastAt": "2026-11-17",
   "lastV": "post",
@@ -1886,32 +1897,12 @@
   "n": 0,
   "confirmed": false
  },
- "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11396": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11401": {
-  "lastAt": "2026-11-28",
-  "lastV": "gone",
-  "why": "알림창 「삭제된 게시물입니다.」",
-  "final": "about:blank",
-  "v": "gone",
-  "at": "2026-11-28",
-  "n": 26,
-  "firstAt": "2026-10-30",
-  "confirmed": true
- },
  "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11420": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -2159,11 +2150,11 @@
   "confirmed": false
  },
  "https://kau.ac.kr/kaulife/scholnoti.php?code=s1301&page=&mode=read&seq=11432": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -2538,11 +2529,11 @@
   "confirmed": false
  },
  "https://mirae.yonsei.ac.kr/bbs/wj/104/944141/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -3255,11 +3246,11 @@
   "confirmed": false
  },
  "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323545": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -3327,11 +3318,11 @@
   "confirmed": false
  },
  "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323654": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -3450,11 +3441,11 @@
   "confirmed": false
  },
  "https://paan.or.kr/sub/sub02_01.php?boardid=notice&mode=view&idx=42&sk=&sw=&offset=&category=": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -3720,66 +3711,12 @@
   "n": 0,
   "confirmed": false
  },
- "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2515988&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2515993&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2515995&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516000&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516010&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-22",
-  "n": 0,
-  "confirmed": false
- },
  "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516012&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
   "lastAt": "2026-11-16",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516025&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-22",
   "n": 0,
   "confirmed": false
  },
@@ -3802,20 +3739,20 @@
   "confirmed": false
  },
  "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516061&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516069&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -3919,11 +3856,11 @@
   "confirmed": false
  },
  "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516266&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -3982,11 +3919,11 @@
   "confirmed": false
  },
  "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516453&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -4009,12 +3946,12 @@
   "confirmed": false
  },
  "https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "공고 화면이 아님(작성일·조회·첨부 표지가 없음)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 5,
+  "at": "2026-11-30",
+  "n": 7,
   "firstAt": "2026-11-21",
   "confirmed": true
  },
@@ -4578,12 +4515,12 @@
   "confirmed": false
  },
  "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%EC%9C%A4%EC%A4%80%EC%84%B1%EA%B5%90%EC%88%98%EB%8B%98%EC%9E%A5%ED%95%99%EA%B8%88-%EC%9E%A5%ED%95%99%EC%83%9D-%EB%AA%A8%EC%A7%91-%EA%B3%B5&keyword=%EC%9E%A5%ED%95%99": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&slug=%E2%98%85-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%EC%9C%A4%EC%A4%80%EC%84%B1%EA%B5%90%EC%88%98%EB%8B%98%EC%9E%A5%ED%95%99%EA%B8%88-%EC%9E%A5%ED%95%99%EC%83%9D-%EB%AA%A8%EC%A7%91-%EA%B3%B5&keyword=%EC%9E%A5%ED%95%99",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -4788,12 +4725,12 @@
   "confirmed": false
  },
  "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2026%EB%85%84%EB%8F%84-%ED%86%B5%EC%98%81%EC%8B%9C-%EC%A0%80%EC%86%8C%EB%93%9D-%EB%8C%80%ED%95%99%EC%83%9D-%EC%9E%A5%ED%95%99%EA%B8%88-%EC%A7%80%EC%9B%90%EB%8C%80%EC%83%81%EC%9E%90-%EC%84%A0%EB%B0%9C&keyword=%EC%9E%A5%ED%95%99": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&slug=2026%EB%85%84%EB%8F%84-%ED%86%B5%EC%98%81%EC%8B%9C-%EC%A0%80%EC%86%8C%EB%93%9D-%EB%8C%80%ED%95%99%EC%83%9D-%EC%9E%A5%ED%95%99%EA%B8%88-%EC%A7%80%EC%9B%90%EB%8C%80%EC%83%81%EC%9E%90-%EC%84%A0%EB%B0%9C&keyword=%EC%9E%A5%ED%95%99",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -4838,12 +4775,12 @@
   "confirmed": false
  },
  "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2026%EB%85%84-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%81%EC%9B%90-%EC%B6%94%EC%B2%9C-%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EA%B3%B5%EA%B3%A0&keyword=%EC%9E%A5%ED%95%99": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&slug=2026%EB%85%84-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%81%EC%9B%90-%EC%B6%94%EC%B2%9C-%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EA%B3%B5%EA%B3%A0&keyword=%EC%9E%A5%ED%95%99",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -4908,12 +4845,12 @@
   "confirmed": false
  },
  "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2027%EB%85%84%EB%8F%84-%EB%91%90%EC%82%B0%EC%97%B0%EA%B0%95%EC%9E%AC%EB%8B%A8-%EB%91%90%EC%82%B0%EC%97%B0%EA%B0%95-%EB%8C%80%ED%95%99-%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EC%95%88%EB%82%B4&keyword=%EC%9E%A5%ED%95%99": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&slug=2027%EB%85%84%EB%8F%84-%EB%91%90%EC%82%B0%EC%97%B0%EA%B0%95%EC%9E%AC%EB%8B%A8-%EB%91%90%EC%82%B0%EC%97%B0%EA%B0%95-%EB%8C%80%ED%95%99-%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EC%95%88%EB%82%B4&keyword=%EC%9E%A5%ED%95%99",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -5043,9 +4980,9 @@
   "confirmed": false
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20260409&brdSeq=1&filSeq=&pageIndex=2&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&": {
-  "lastAt": "2026-11-04",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-04",
   "n": 0,
@@ -5070,9 +5007,9 @@
   "confirmed": false
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20260809&brdSeq=1&filSeq=&pageIndex=2&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&": {
-  "lastAt": "2026-11-04",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-04",
   "n": 0,
@@ -5151,18 +5088,18 @@
   "confirmed": false
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20260914&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&": {
-  "lastAt": "2026-11-04",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-04",
   "n": 0,
   "confirmed": false
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20260914&brdSeq=2&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&": {
-  "lastAt": "2026-11-04",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-04",
   "n": 0,
@@ -5286,7 +5223,7 @@
   "confirmed": false
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261105&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
@@ -5413,7 +5350,7 @@
   "confirmed": false
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/272842/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
   "why": "본문이 안 그려짐(13자 — 판정 불가)",
   "v": "post",
@@ -5449,20 +5386,20 @@
   "confirmed": false
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273234/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273290/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -5548,20 +5485,20 @@
   "confirmed": false
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273696/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273701/artclView.do": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -5670,11 +5607,11 @@
   "confirmed": false
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/274854/artclView.do": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -5688,11 +5625,11 @@
   "confirmed": false
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/664/274153/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -5742,38 +5679,11 @@
   "confirmed": false
  },
  "https://smartcity-ai.kr/": {
-  "lastAt": "2026-11-20",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-20",
-  "n": 0,
-  "confirmed": false
- },
- "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=927": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=928": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=929": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -5796,12 +5706,12 @@
   "confirmed": false
  },
  "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=943": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "login",
   "why": "로그인 요구(제목이 안 보이고 비밀번호 칸)",
   "v": "login",
-  "at": "2026-11-28",
-  "n": 14,
+  "at": "2026-11-30",
+  "n": 16,
   "firstAt": "2026-11-10",
   "confirmed": true
  },
@@ -6008,12 +5918,12 @@
   "why": "열기 실패: 시한 45초 초과"
  },
  "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=431": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: 시한 45초 초과"
  },
  "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=432": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
   "why": "열기 실패: 시한 45초 초과"
  },
@@ -6027,30 +5937,21 @@
   "lastV": "unread",
   "why": "열기 실패: 시한 45초 초과"
  },
- "https://wise.dongguk.ac.kr/article/generalnotice/detail/520999": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
  "https://wise.dongguk.ac.kr/article/generalnotice/detail/521048": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://wise.dongguk.ac.kr/article/generalnotice/detail/521051": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -6361,11 +6262,11 @@
   "confirmed": false
  },
  "https://wise.dongguk.ac.kr/article/servicenotice/detail/520869": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -6550,20 +6451,11 @@
   "confirmed": false
  },
  "https://wise.dongguk.ac.kr/article/servicenotice/detail/521282": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
- "https://wise.dongguk.ac.kr/article/servicenotice/detail/521305": {
-  "lastAt": "2026-11-27",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -6597,9 +6489,9 @@
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
  "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=375742&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
-  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
+  "why": "열기 실패: page.goto: net::ERR_CONNECTION_REFUSED at https://www.ajou.a",
   "v": "post",
   "at": "2026-10-15",
   "n": 0,
@@ -6723,7 +6615,7 @@
   "confirmed": false
  },
  "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=377067&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "gone",
@@ -6787,7 +6679,7 @@
   "confirmed": false
  },
  "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=377470&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
@@ -6846,6 +6738,15 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-28",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.bsjunggu.go.kr/tour/board/view.junggu?boardId=BBS_0000086&menuCd=DOM_000000704008000000&dataSid=261543": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "본문에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -7084,11 +6985,11 @@
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=276842&article.offset=0&articleLimit=10&srCategoryId=22": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -7120,56 +7021,56 @@
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277324&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277327&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277338&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277372&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277377&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277386&article.offset=0&articleLimit=10&srCategoryId=22": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -7570,11 +7471,11 @@
   "confirmed": false
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278289&article.offset=0&articleLimit=10&srCategoryId=22": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -7803,15 +7704,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30297&pageNo=1": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30301&pageNo=1": {
   "lastAt": "2026-11-23",
   "lastV": "post",
@@ -7831,20 +7723,20 @@
   "confirmed": false
  },
  "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30303&pageNo=1": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30304&pageNo=1": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -8249,39 +8141,39 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30209&pageNo=1": {
-  "lastAt": "2026-11-14",
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30209&pageNo=2": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-14",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30215&pageNo=1": {
-  "lastAt": "2026-11-14",
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30215&pageNo=2": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-14",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30223&pageNo=1": {
-  "lastAt": "2026-11-14",
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30223&pageNo=2": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-14",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30249&pageNo=1": {
-  "lastAt": "2026-11-23",
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30249&pageNo=2": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-23",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -8358,11 +8250,11 @@
   "confirmed": false
  },
  "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30305&pageNo=1": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -9007,11 +8899,11 @@
   "confirmed": false
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=171908&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -9061,11 +8953,11 @@
   "confirmed": false
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171933&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -9078,66 +8970,21 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.culture.go.kr/portal/cltBnf/cltSup/view.do?viewTp=2&rcrtSn=227935&menuNo=200104&sSort=2&pageIndex=1": {
-  "lastAt": "2026-11-28",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-28",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?searchSeq=17596&commonMenuNo=180_35": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.daejeonyouthportal.kr/content/CT_000000000070/cntPage.do?commonMenuNo=79_92&dpmSectionScd=10&dpmSectionFst=2": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766767": {
-  "lastAt": "2026-10-29",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-10-29",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766780": {
-  "lastAt": "2026-10-29",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-10-29",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766797": {
-  "lastAt": "2026-10-30",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-10-30",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766798": {
-  "lastAt": "2026-10-30",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-10-30",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -9592,20 +9439,20 @@
   "confirmed": false
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766650": {
-  "lastAt": "2026-10-24",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-10-24",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766656": {
-  "lastAt": "2026-10-24",
+  "lastAt": "2026-11-29",
   "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-10-24",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -9619,11 +9466,11 @@
   "confirmed": false
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766659": {
-  "lastAt": "2026-10-25",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-10-25",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -9691,20 +9538,20 @@
   "confirmed": false
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766700": {
-  "lastAt": "2026-10-25",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-10-25",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766703": {
-  "lastAt": "2026-10-25",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-10-25",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -9835,11 +9682,11 @@
   "confirmed": false
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767096": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -9943,64 +9790,74 @@
   "confirmed": false
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/list?pageNo=2#none": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "list",
   "why": "다른 공고 제목만 여럿 보임(목록)",
   "v": "list",
-  "at": "2026-11-28",
-  "n": 39,
+  "at": "2026-11-30",
+  "n": 41,
   "firstAt": "2026-10-14",
   "confirmed": true
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767024": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "gone",
   "why": "HTTP 404",
   "v": "gone",
-  "at": "2026-11-28",
-  "n": 3,
+  "at": "2026-11-30",
+  "n": 5,
   "firstAt": "2026-11-24",
   "confirmed": true
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766512": {
-  "lastAt": "2026-11-25",
+  "lastAt": "2026-11-30",
   "lastV": "gone",
   "why": "HTTP 404",
   "v": "gone",
-  "at": "2026-11-25",
-  "n": 34,
+  "at": "2026-11-30",
+  "n": 36,
   "firstAt": "2026-10-14",
   "confirmed": true
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766513": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "gone",
   "why": "HTTP 404",
   "v": "gone",
-  "at": "2026-11-28",
-  "n": 37,
+  "at": "2026-11-30",
+  "n": 39,
   "firstAt": "2026-10-14",
   "confirmed": true
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766521": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "gone",
   "why": "HTTP 404",
   "v": "gone",
-  "at": "2026-11-28",
-  "n": 38,
+  "at": "2026-11-30",
+  "n": 40,
   "firstAt": "2026-10-14",
   "confirmed": true
  },
  "https://www.dsa.or.kr/ad_link.php?uid=1813&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.etnews.com%2F20260714000153&count_db=3": {
-  "lastAt": "2026-11-04",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.dsa."
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "final": "https://www.etnews.com/20260714000153",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
  },
  "https://www.dsa.or.kr/ad_link.php?uid=1814&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.digitalorganic.net%2Fnews%2FarticleView.html%3Fidxno%3D47032&count_db=6": {
-  "lastAt": "2026-11-04",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.dsa."
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "final": "http://www.digitalorganic.net/news/articleView.html?idxno=47032",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
  },
  "https://www.dsa.or.kr/ad_link.php?uid=1829&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.cnbizm.com%2Fnews%2FarticleView.html%3Fidxno%3D318675&count_db=48": {
   "lastAt": "2026-11-28",
@@ -10012,40 +9869,45 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.dsa.or.kr/ad_link.php?uid=1830&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.popcornnews.net%2Fnews%2FarticleView.html%3Fidxno%3D136724&count_db=56": {
-  "lastAt": "2026-11-28",
+ "https://www.dsa.or.kr/ad_link.php?uid=1830&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.popcornnews.net%2Fnews%2FarticleView.html%3Fidxno%3D136724&count_db=59": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "http://www.popcornnews.net/news/articleView.html?idxno=136724",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.dsa.or.kr/ad_link.php?uid=1831&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.globalepic.co.kr%2Fview.php%3Fud%3D2026102109430172967cc35ccc5c_29&count_db=83": {
-  "lastAt": "2026-11-28",
+ "https://www.dsa.or.kr/ad_link.php?uid=1831&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.globalepic.co.kr%2Fview.php%3Fud%3D2026102109430172967cc35ccc5c_29&count_db=22": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "https://www.globalepic.co.kr/view.php?ud=2026102109430172967cc35ccc5c_29",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.dsa.or.kr/ad_link.php?uid=1833&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.thefairnews.co.kr%2Fnews%2FarticleView.html%3Fidxno%3D91400&count_db=16": {
-  "lastAt": "2026-11-28",
+ "https://www.dsa.or.kr/ad_link.php?uid=1833&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.thefairnews.co.kr%2Fnews%2FarticleView.html%3Fidxno%3D91400&count_db=19": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "https://www.thefairnews.co.kr/news/articleView.html?idxno=91400",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.dsa.or.kr/ad_link.php?uid=1834&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.newsprime.co.kr%2Fnews%2Farticle%2F%3Fno%3D751833&count_db=5": {
-  "lastAt": "2026-11-20",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ "https://www.dsa.or.kr/ad_link.php?uid=1834&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.newsprime.co.kr%2Fnews%2Farticle%2F%3Fno%3D751833&count_db=11": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "final": "https://www.newsprime.co.kr/news/article/?no=751833",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
  },
  "https://www.dsa.or.kr/ad_link.php?uid=1835&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.ziksir.com%2Fnews%2FarticleView.html%3Fidxno%3D150215&count_db=50": {
   "lastAt": "2026-11-28",
@@ -10067,18 +9929,18 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.dsa.or.kr/ad_link.php?uid=1837&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.agrinet.co.kr%2Fnews%2FarticleView.html%3Fidxno%3D408123&count_db=64": {
-  "lastAt": "2026-11-28",
+ "https://www.dsa.or.kr/ad_link.php?uid=1837&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.agrinet.co.kr%2Fnews%2FarticleView.html%3Fidxno%3D408123&count_db=14": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "final": "http://www.agrinet.co.kr/news/articleView.html?idxno=408123",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.dsa.or.kr/ad_link.php?uid=1838&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.nongmin.com%2Farticle%2F20261021500587&count_db=11": {
-  "lastAt": "2026-11-28",
+ "https://www.dsa.or.kr/ad_link.php?uid=1838&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.nongmin.com%2Farticle%2F20261021500587&count_db=33": {
+  "lastAt": "2026-11-30",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
@@ -10565,6 +10427,15 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367643&article.offset=0&articleLimit=10&no=336": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367779&article.offset=0&articleLimit=10&no=351": {
   "lastAt": "2026-11-28",
   "lastV": "post",
@@ -10574,57 +10445,66 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367962&article.offset=0&articleLimit=10&no=351": {
-  "lastAt": "2026-11-28",
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367962&article.offset=0&articleLimit=10&no=336": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368061&article.offset=0&articleLimit=10&no=351": {
-  "lastAt": "2026-11-28",
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368061&article.offset=0&articleLimit=10&no=336": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368084&article.offset=0&articleLimit=10&no=351": {
-  "lastAt": "2026-11-28",
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368084&article.offset=0&articleLimit=10&no=336": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368093&article.offset=0&articleLimit=10&no=351": {
-  "lastAt": "2026-11-28",
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368093&article.offset=0&articleLimit=10&no=336": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368158&article.offset=0&articleLimit=10&no=351": {
-  "lastAt": "2026-11-28",
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368158&article.offset=0&articleLimit=10&no=336": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
- "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368200&article.offset=0&articleLimit=10&no=351": {
-  "lastAt": "2026-11-28",
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368200&article.offset=0&articleLimit=10&no=336": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368232&article.offset=0&articleLimit=10&no=335": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -10632,16 +10512,6 @@
   "lastAt": "2026-11-21",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
- },
- "https://www.gachon.ac.kr/bbs/kor/475/126492/artclView.do": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.gachon.ac.kr/kor/3104/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc1JTJGMTI2NDkyJTJGYXJ0Y2xWaWV3LmRvJTNG",
-  "v": "post",
-  "at": "2026-11-22",
-  "n": 0,
-  "confirmed": false
  },
  "https://www.gachon.ac.kr/bbs/kor/475/126632/artclView.do": {
   "lastAt": "2026-11-23",
@@ -11000,30 +10870,27 @@
   "confirmed": false
  },
  "https://www.gachon.ac.kr/bbs/kor/478/126084/artclView.do": {
-  "lastAt": "2026-11-02",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.gachon.ac.kr/kor/1146/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc4JTJGMTI2MDg0JTJGYXJ0Y2xWaWV3LmRvJTNG",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-02",
   "n": 0,
   "confirmed": false
  },
  "https://www.gachon.ac.kr/bbs/kor/478/126162/artclView.do": {
-  "lastAt": "2026-11-02",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.gachon.ac.kr/kor/1146/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc4JTJGMTI2MTYyJTJGYXJ0Y2xWaWV3LmRvJTNG",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-02",
   "n": 0,
   "confirmed": false
  },
  "https://www.gachon.ac.kr/bbs/kor/478/126163/artclView.do": {
-  "lastAt": "2026-11-02",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.gachon.ac.kr/kor/1146/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc4JTJGMTI2MTYzJTJGYXJ0Y2xWaWV3LmRvJTNG",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-02",
   "n": 0,
@@ -11100,20 +10967,18 @@
   "confirmed": false
  },
  "https://www.gachon.ac.kr/bbs/kor/478/126688/artclView.do": {
-  "lastAt": "2026-11-27",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.gachon.ac.kr/kor/1146/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc4JTJGMTI2Njg4JTJGYXJ0Y2xWaWV3LmRvJTNG",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-27",
   "n": 0,
   "confirmed": false
  },
  "https://www.gachon.ac.kr/bbs/kor/478/126731/artclView.do": {
-  "lastAt": "2026-11-28",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.gachon.ac.kr/kor/1146/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc4JTJGMTI2NzMxJTJGYXJ0Y2xWaWV3LmRvJTNG",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-28",
   "n": 0,
@@ -11280,10 +11145,9 @@
   "confirmed": false
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127526/artclView.do": {
-  "lastAt": "2026-11-28",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.gachon.ac.kr/kor/1146/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc4JTJGMTI3NTI2JTJGYXJ0Y2xWaWV3LmRvJTNG",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-28",
   "n": 0,
@@ -11429,10 +11293,10 @@
   "final": "https://cdn-botmanager.stclab.com/TN250401-F7476465/block/9/index_1768369338045.html"
  },
  "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=view&articleNo=159936&article.offset=0&articleLimit=10&srCategoryId=24&srSearchKey=article_title&noCat=24": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
-  "why": "본문이 안 그려짐(165자 — 판정 불가)",
-  "final": "https://cdn-botmanager.stclab.com/sample/deny/index.html"
+  "why": "본문이 안 그려짐(0자 — 판정 불가)",
+  "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
  "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=view&articleNo=160513&article.offset=0&articleLimit=10&srCategoryId=24&srSearchKey=article_title&noCat=24": {
   "lastAt": "2026-11-19",
@@ -11475,9 +11339,9 @@
   "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=158446&noCat=501": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
-  "why": "본문이 안 그려짐(0자 — 판정 불가)",
+  "why": "본문이 안 그려짐(39자 — 판정 불가)",
   "v": "post",
   "at": "2026-10-15",
   "n": 0,
@@ -11566,33 +11430,11 @@
   "why": "본문이 안 그려짐(39자 — 판정 불가)",
   "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
- "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159777&noCat=32": {
-  "lastAt": "2026-11-28",
-  "lastV": "gone",
-  "why": "HTTP 404",
-  "v": "gone",
-  "at": "2026-11-28",
-  "n": 9,
-  "firstAt": "2026-11-16",
-  "confirmed": true
- },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159778&noCat=501": {
   "lastAt": "2026-11-16",
   "lastV": "unread",
   "why": "본문이 안 그려짐(179자 — 판정 불가)",
   "final": "https://cdn-botmanager.stclab.com/TN250401-F7476465/block/9/index_1768369338045.html"
- },
- "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159791&noCat=501": {
-  "lastAt": "2026-11-18",
-  "lastV": "unread",
-  "why": "본문이 안 그려짐(179자 — 판정 불가)",
-  "final": "https://cdn-botmanager.stclab.com/TN250401-F7476465/block/9/index_1768369338045.html"
- },
- "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159823&noCat=500": {
-  "lastAt": "2026-11-18",
-  "lastV": "unread",
-  "why": "본문이 안 그려짐(165자 — 판정 불가)",
-  "final": "https://cdn-botmanager.stclab.com/sample/deny/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159872&noCat=500": {
   "lastAt": "2026-11-22",
@@ -11607,34 +11449,34 @@
   "final": "https://cdn-botmanager.stclab.com/TN250401-F7476465/block/9/index_1768369338045.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159923&noCat=501": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
-  "why": "본문이 안 그려짐(179자 — 판정 불가)",
-  "final": "https://cdn-botmanager.stclab.com/TN250401-F7476465/block/9/index_1768369338045.html"
+  "why": "본문이 안 그려짐(39자 — 판정 불가)",
+  "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159926&noCat=514": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "본문이 안 그려짐(165자 — 판정 불가)",
   "final": "https://cdn-botmanager.stclab.com/sample/deny/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159966&noCat=32": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
-  "why": "본문이 안 그려짐(179자 — 판정 불가)",
-  "final": "https://cdn-botmanager.stclab.com/TN250401-F7476465/block/9/index_1768369338045.html"
+  "why": "본문이 안 그려짐(39자 — 판정 불가)",
+  "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159979&noCat=500": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
-  "why": "본문이 안 그려짐(165자 — 판정 불가)",
-  "final": "https://cdn-botmanager.stclab.com/sample/deny/index.html"
+  "why": "본문이 안 그려짐(39자 — 판정 불가)",
+  "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159992&noCat=32": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
-  "why": "본문이 안 그려짐(165자 — 판정 불가)",
-  "final": "https://cdn-botmanager.stclab.com/sample/deny/index.html"
+  "why": "본문이 안 그려짐(39자 — 판정 불가)",
+  "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160053&noCat=500": {
   "lastAt": "2026-11-09",
@@ -11721,7 +11563,7 @@
   "final": "https://cdn-botmanager.stclab.com/TN250401-F7476465/block/9/index_1768369338045.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160317&noCat=501": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "unread",
   "why": "본문이 안 그려짐(165자 — 판정 불가)",
   "final": "https://cdn-botmanager.stclab.com/sample/deny/index.html"
@@ -11853,7 +11695,7 @@
   "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160764&noCat=501": {
-  "lastAt": "2026-11-26",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
   "why": "본문이 안 그려짐(39자 — 판정 불가)",
   "final": "https://cdn-botmanager.stclab.com/sample/challenge/index.html"
@@ -11876,33 +11718,6 @@
   "why": "본문에 그 공고 제목",
   "v": "post",
   "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.hufs.ac.kr/bbs/hufs/2180/269634/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.hufs.ac.kr/bbs/hufs/2180/270102/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.hufs.ac.kr/bbs/hufs/2180/270254/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
   "n": 0,
   "confirmed": false
  },
@@ -11934,20 +11749,20 @@
   "confirmed": false
  },
  "https://www.hufs.ac.kr/bbs/hufs/2180/270518/artclView.do": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(18자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
   "confirmed": false
  },
  "https://www.hufs.ac.kr/bbs/hufs/2180/270590/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -12201,11 +12016,11 @@
   "confirmed": false
  },
  "https://www.inha.ac.kr/bbs/kr/8/45294/artclView.do": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -12417,11 +12232,11 @@
   "confirmed": false
  },
  "https://www.inha.ac.kr/bbs/kr/8/45812/artclView.do": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -12543,11 +12358,11 @@
   "confirmed": false
  },
  "https://www.inha.ac.kr/bbs/kr/8/46019/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -12894,20 +12709,20 @@
   "confirmed": false
  },
  "https://www.inha.ac.kr/bbs/kr/8/46184/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.inha.ac.kr/bbs/kr/8/46193/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -12937,11 +12752,6 @@
   "at": "2026-11-24",
   "n": 0,
   "confirmed": false
- },
- "https://www.inha.ac.kr/bbs/kr/8/46212/artclView.do": {
-  "lastAt": "2026-11-27",
-  "lastV": "unread",
-  "why": "본문이 안 그려짐(18자 — 판정 불가)"
  },
  "https://www.inha.ac.kr/bbs/kr/8/46213/artclView.do": {
   "lastAt": "2026-11-24",
@@ -13340,11 +13150,11 @@
   "confirmed": false
  },
  "https://www.jbnu.ac.kr/web/Board/219326/detailView.do?category=6": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -13390,24 +13200,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-18",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.jbnu.ac.kr/web/Board/219989/detailView.do": {
-  "lastAt": "2026-11-19",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-19",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.jbnu.ac.kr/web/Board/220046/detailView.do": {
-  "lastAt": "2026-11-20",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-20",
   "n": 0,
   "confirmed": false
  },
@@ -13462,6 +13254,24 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-24",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jbnu.ac.kr/web/Board/220148/detailView.do": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jbnu.ac.kr/web/Board/220151/detailView.do": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -13528,6 +13338,15 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.jbnu.ac.kr/web/Board/220199/detailView.do": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.jbnu.ac.kr/web/Board/220204/detailView.do": {
   "lastAt": "2026-11-25",
   "lastV": "post",
@@ -13591,10 +13410,37 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.jbnu.ac.kr/web/Board/220255/detailView.do": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jbnu.ac.kr/web/Board/220266/detailView.do": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.jbnu.ac.kr/web/Board/220275/detailView.do?category=6": {
   "lastAt": "2026-11-26",
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ },
+ "https://www.jbnu.ac.kr/web/Board/220279/detailView.do": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
  },
  "https://www.jbnu.ac.kr/web/Board/220281/detailView.do": {
   "lastAt": "2026-11-28",
@@ -13680,11 +13526,11 @@
   "confirmed": false
  },
  "https://www.jbnu.ac.kr/web/Board/220363/detailView.do?category=6": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -13733,6 +13579,24 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.jbnu.ac.kr/web/Board/220397/detailView.do": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jbnu.ac.kr/web/Board/220416/detailView.do": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.jecheon.go.kr/www/selectBbsNttView.do?key=5233&bbsNo=18&nttNo=405538": {
   "lastAt": "2026-11-20",
   "lastV": "unread",
@@ -13744,12 +13608,12 @@
   "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
  },
  "https://www.jinjae.kr/main/?gc=877EUFQ": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "login",
   "why": "로그인 요구(제목이 안 보이고 비밀번호 칸)",
   "v": "login",
-  "at": "2026-11-28",
-  "n": 39,
+  "at": "2026-11-30",
+  "n": 41,
   "firstAt": "2026-10-14",
   "confirmed": true
  },
@@ -13970,11 +13834,11 @@
   "confirmed": false
  },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=70632&cate=8": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -14143,12 +14007,39 @@
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71062": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71063&cate=8": {
   "lastAt": "2026-11-24",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-24",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71064": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71066": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -14216,6 +14107,83 @@
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71087": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71088": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71089": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71090": {
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71091": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71092": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71093": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71094": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71095": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71102": {
   "lastAt": "2026-11-25",
   "lastV": "post",
@@ -14278,6 +14246,29 @@
   "at": "2026-11-25",
   "n": 0,
   "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71113": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71114": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71115": {
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71116": {
   "lastAt": "2026-11-28",
@@ -14411,21 +14402,12 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179208": {
-  "lastAt": "2026-11-27",
+ "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179659": {
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179514": {
-  "lastAt": "2026-11-27",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -14439,110 +14421,110 @@
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179694": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179711": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179797": {
-  "lastAt": "2026-11-27",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179814": {
-  "lastAt": "2026-11-26",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-26",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179834": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179841": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179849": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179862": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179871": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -14632,12 +14614,12 @@
   "why": "열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.kangwon.ac"
  },
  "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11669&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "lastAt": "2026-11-28",
-  "lastV": "other",
-  "why": "다른 글이 열림(제목 불일치)",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 5,
+  "at": "2026-11-29",
+  "n": 6,
   "firstAt": "2026-11-21",
   "confirmed": true
  },
@@ -14848,21 +14830,21 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.kcffd.org/bbs/board.php?bo_table=notice&wr_id=34": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.kcffd.org/bbs/board.php?bo_table=notice&wr_id=36": {
   "lastAt": "2026-11-28",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-28",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323426": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
   "n": 0,
   "confirmed": false
  },
@@ -15146,10 +15128,9 @@
   "confirmed": false
  },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&cmd=2&parm_bod_uid=271722&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&hasToken=1&srchEnable=1&srchKeyword=&srchSDate=&srchColumn=&srchVoteType=-1&pageOrder=0&pageNo=1&parm_bod_uid=271722&srchBgpUid=-1&pagePrvNxt=1&pageRef=0&srchEDate=&mnu_uid=143&",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(17자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
@@ -15246,9 +15227,9 @@
   "confirmed": false
  },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271313&pageOrder=0&cmd=2&parm_bod_uid=271313&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(17자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
@@ -15317,42 +15298,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271623&pageOrder=0&cmd=2&parm_bod_uid=271623&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-22",
-  "lastV": "unread",
-  "why": "글 표지도 제목도 없음(판정 불가)",
-  "v": "post",
-  "at": "2026-10-30",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271631&pageOrder=0&cmd=2&parm_bod_uid=271626&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-22",
-  "lastV": "unread",
-  "why": "글 표지도 제목도 없음(판정 불가)",
-  "v": "post",
-  "at": "2026-10-30",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271631&pageOrder=0&cmd=2&parm_bod_uid=271630&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-22",
-  "lastV": "unread",
-  "why": "글 표지도 제목도 없음(판정 불가)",
-  "v": "post",
-  "at": "2026-10-30",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271649&pageOrder=0&cmd=2&parm_bod_uid=271649&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-22",
-  "lastV": "unread",
-  "why": "글 표지도 제목도 없음(판정 불가)",
-  "v": "post",
-  "at": "2026-10-30",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271676&pageOrder=0&cmd=2&parm_bod_uid=271676&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&": {
   "lastAt": "2026-11-22",
   "lastV": "unread",
@@ -15400,39 +15345,36 @@
   "confirmed": false
  },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271730&pageOrder=0&cmd=2&parm_bod_uid=271730&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&hasToken=1&srchEnable=1&srchKeyword=&srchSDate=&srchColumn=&srchVoteType=-1&pageOrder=0&pageNo=1&parm_bod_uid=271730&srchBgpUid=-1&pagePrvNxt=1&pageRef=271730&srchEDate=&mnu_uid=143&",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(17자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
   "confirmed": false
  },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271732&pageOrder=0&cmd=2&parm_bod_uid=271732&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(17자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
   "confirmed": false
  },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271739&pageOrder=0&cmd=2&parm_bod_uid=271737&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&hasToken=1&srchEnable=1&srchKeyword=&srchSDate=&srchColumn=&srchVoteType=-1&pageOrder=0&pageNo=1&parm_bod_uid=271737&srchBgpUid=-1&pagePrvNxt=1&pageRef=271739&srchEDate=&mnu_uid=143&",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(17자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
   "confirmed": false
  },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271739&pageOrder=0&cmd=2&parm_bod_uid=271739&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&hasToken=1&srchEnable=1&srchKeyword=&srchSDate=&srchColumn=&srchVoteType=-1&pageOrder=0&pageNo=1&parm_bod_uid=271739&srchBgpUid=-1&pagePrvNxt=1&pageRef=271739&srchEDate=&mnu_uid=143&",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(17자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
@@ -15945,9 +15887,9 @@
   "confirmed": false
  },
  "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=2&pagePrvNxt=1&pageRef=271732&pageOrder=0&cmd=2&parm_bod_uid=270672&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(17자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
@@ -16009,11 +15951,11 @@
   "confirmed": false
  },
  "https://www.knou.ac.kr/bbs/knou/51/815772/artclView.do": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -16036,38 +15978,38 @@
   "confirmed": false
  },
  "https://www.knou.ac.kr/bbs/knou/51/820684/artclView.do": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(18자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
   "confirmed": false
  },
  "https://www.knou.ac.kr/bbs/knou/51/820726/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.knou.ac.kr/bbs/knou/51/820731/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.knou.ac.kr/bbs/knou/51/820759/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -16440,15 +16382,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/stdViewBtin.action?search_type=&search_text=&popupDeco=&note_div=top&bltn_no=11793174403776&menu_idx=42&bbs_cde=stu_812": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/stdViewBtin.action?search_type=&search_text=&popupDeco=&note_div=top&bltn_no=11793326789313&menu_idx=42&bbs_cde=stu_812": {
   "lastAt": "2026-11-23",
   "lastV": "post",
@@ -16550,15 +16483,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-10",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.konkuk.ac.kr/bbs/konkuk/234/1210875/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
   "n": 0,
   "confirmed": false
  },
@@ -16986,11 +16910,11 @@
   "confirmed": false
  },
  "https://www.konkuk.ac.kr/bbs/konkuk/235/1209942/artclView.do": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -17175,11 +17099,11 @@
   "confirmed": false
  },
  "https://www.konkuk.ac.kr/bbs/konkuk/235/1212436/artclView.do": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -17229,11 +17153,11 @@
   "confirmed": false
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12491/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -17243,15 +17167,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-25",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12521/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-18",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-18",
   "n": 0,
   "confirmed": false
  },
@@ -17283,9 +17198,9 @@
   "confirmed": false
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12577/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "lastAt": "2026-11-30",
+  "lastV": "unread",
+  "why": "열기 실패: page.goto: Timeout 20000ms exceeded.",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
@@ -17742,20 +17657,20 @@
   "confirmed": false
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12570/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12582/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -17850,11 +17765,11 @@
   "confirmed": false
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12627/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -17868,20 +17783,20 @@
   "confirmed": false
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12648/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12652/view.do?currentPageNo=1": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -17913,9 +17828,9 @@
   "confirmed": false
  },
  "https://www.korea.ac.kr/ko/566/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjElMkYwMDAwNjAwMDAwMDAwNjE2MTMlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D": {
-  "lastAt": "2026-11-03",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
+  "lastAt": "2026-11-29",
+  "lastV": "unread",
+  "why": "본문이 안 그려짐(129자 — 판정 불가)",
   "v": "post",
   "at": "2026-11-03",
   "n": 0,
@@ -18048,7 +17963,7 @@
   "confirmed": false
  },
  "https://www.korea.ac.kr/ko/566/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjElMkYwMDAwNjAwMDAwMDAwNjE2ODklMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "unread",
   "why": "본문이 안 그려짐(129자 — 판정 불가)",
   "v": "other",
@@ -18094,12 +18009,12 @@
   "confirmed": false
  },
  "https://www.korea.ac.kr/ko/568/subview.do?article.offset=10&nttId=000100000000003861": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "list",
   "why": "다른 공고 제목만 여럿 보임(목록)",
   "v": "list",
-  "at": "2026-11-28",
-  "n": 10,
+  "at": "2026-11-30",
+  "n": 12,
   "confirmed": true,
   "firstAt": "2026-11-16"
  },
@@ -18409,6 +18324,15 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791278&pWise=sub&pWiseSub=C2": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.koreanursing.or.kr/bbs/kna_ko/9/10937/artclView.do": {
   "lastAt": "2026-11-20",
   "lastV": "post",
@@ -18419,12 +18343,12 @@
   "confirmed": false
  },
  "https://www.kosaf.go.kr/ko/main.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "home",
   "why": "사이트 첫 화면(제목이 안 보임)",
   "v": "home",
-  "at": "2026-11-28",
-  "n": 24,
+  "at": "2026-11-30",
+  "n": 26,
   "firstAt": "2026-11-01",
   "confirmed": true
  },
@@ -18501,11 +18425,11 @@
   "confirmed": false
  },
  "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21387": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -18555,11 +18479,11 @@
   "confirmed": false
  },
  "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21505": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -18627,21 +18551,21 @@
   "confirmed": false
  },
  "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_04_01&naviParam=JH,03,01,08": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "공고 화면이 아님(작성일·조회·첨부 표지가 없음)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 5,
+  "at": "2026-11-30",
+  "n": 7,
   "firstAt": "2026-11-21",
   "confirmed": true
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=40495&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -18871,11 +18795,11 @@
   "confirmed": false
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53596&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -18979,12 +18903,12 @@
   "confirmed": false
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53682&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 9,
+  "at": "2026-11-30",
+  "n": 11,
   "firstAt": "2026-11-14",
   "confirmed": true
  },
@@ -19151,11 +19075,11 @@
   "confirmed": false
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53717&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -19214,11 +19138,11 @@
   "confirmed": false
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53728&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -19241,12 +19165,12 @@
   "confirmed": false
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53731&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 3,
+  "at": "2026-11-30",
+  "n": 5,
   "firstAt": "2026-11-26",
   "confirmed": true
  },
@@ -19548,11 +19472,11 @@
   "confirmed": false
  },
  "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=626604&pageUnit=10&searchCnd=WRTER&searchKrwd=%ec%9e%a5%ed%95%99&sf.pnos=1073&sf.pnos=888": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -19602,11 +19526,11 @@
   "confirmed": false
  },
  "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627142&pageUnit=10&searchCnd=WRTER&searchKrwd=%ec%9e%a5%ed%95%99&sf.pnos=1073&sf.pnos=888": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -20025,23 +19949,14 @@
   "confirmed": false
  },
  "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU3OTMwMCUyRmFydGNsVmlldy5kbyUzRg%3D%3D": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 7,
+  "at": "2026-11-30",
+  "n": 8,
   "firstAt": "2026-11-20",
   "confirmed": true
- },
- "https://www.mju.ac.kr/bbs/mjukr/141/236625/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
  },
  "https://www.mju.ac.kr/bbs/mjukr/141/236727/artclView.do": {
   "lastAt": "2026-11-23",
@@ -20062,38 +19977,38 @@
   "confirmed": false
  },
  "https://www.mju.ac.kr/bbs/mjukr/141/236752/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.mju.ac.kr/bbs/mjukr/141/236753/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.mju.ac.kr/bbs/mjukr/141/236756/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.mju.ac.kr/bbs/mjukr/141/236814/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -20611,11 +20526,11 @@
   "confirmed": false
  },
  "https://www.mju.ac.kr/bbs/mjukr/145/237540/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -21024,25 +20939,7 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512311": {
-  "lastAt": "2026-11-19",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-19",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512318": {
-  "lastAt": "2026-11-19",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-19",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512322": {
   "lastAt": "2026-11-19",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
@@ -21384,13 +21281,31 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512503": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512505": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.pyeongtaek.go.kr/pyeongtaek/board/post/view.do?idx=344708&bcIdx=41&mid=0401010000": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 40,
+  "at": "2026-11-30",
+  "n": 42,
   "firstAt": "2026-10-04",
   "confirmed": true
  },
@@ -21403,24 +21318,6 @@
   "lastAt": "2026-11-21",
   "lastV": "unread",
   "why": "본문이 안 그려짐(59자 — 판정 불가)"
- },
- "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=895311&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=895312&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
  },
  "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=896003&article.offset=0&articleLimit=10": {
   "lastAt": "2026-11-11",
@@ -21968,11 +21865,11 @@
   "confirmed": false
  },
  "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=896321&qidx=5233&cate=0&allboard=true&nowpage=2": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
+  "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -22076,20 +21973,20 @@
   "confirmed": false
  },
  "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=5233&bidx=894775&qidx=5233&cate=0&allboard=true&nowpage=3": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=5233&bidx=894777&qidx=5233&cate=0&allboard=true&nowpage=3": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -22598,12 +22495,12 @@
   "confirmed": false
  },
  "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898171&qidx=4691&cate=10&allboard=false&nowpage=1": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 2,
+  "at": "2026-11-30",
+  "n": 4,
   "firstAt": "2026-11-27",
   "confirmed": true
  },
@@ -22814,6 +22711,15 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142234&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142310&article.offset=0&articleLimit=10": {
   "lastAt": "2026-11-25",
   "lastV": "post",
@@ -22829,6 +22735,87 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-25",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142361&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142363&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142375&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142377&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-30",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-30",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142381&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142385&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142386&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142397&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142401&article.offset=0&articleLimit=10": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "제목 자리에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -22887,11 +22874,11 @@
   "confirmed": false
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142012&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -22923,38 +22910,38 @@
   "confirmed": false
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142201&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142229&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142240&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142242&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -23256,11 +23243,11 @@
   "confirmed": false
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=140764&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -23580,20 +23567,20 @@
   "confirmed": false
  },
  "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=769901&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=769902&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -23769,11 +23756,11 @@
   "confirmed": false
  },
  "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=770709&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -23805,20 +23792,11 @@
   "confirmed": false
  },
  "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=770739&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=769821&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -23832,11 +23810,11 @@
   "confirmed": false
  },
  "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=769885&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -23966,15 +23944,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.snu.ac.kr/snunow/notice/genernal?md=v&bbsidx=178199": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.snu.ac.kr/snunow/notice/genernal?md=v&bbsidx=179510": {
   "lastAt": "2026-11-18",
   "lastV": "post",
@@ -23990,15 +23959,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-11-20",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55538": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
   "n": 0,
   "confirmed": false
  },
@@ -24255,11 +24215,11 @@
   "confirmed": false
  },
  "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=3004&bbsId=1083&nttSn=55406": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -24534,12 +24494,12 @@
   "confirmed": false
  },
  "https://www.sogang.ac.kr/ko/detail/551490?bbsConfigFk=141&namepage=ScholarshipNotice": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 13,
+  "at": "2026-11-30",
+  "n": 15,
   "confirmed": true,
   "firstAt": "2026-11-13"
  },
@@ -24634,12 +24594,12 @@
   "confirmed": false
  },
  "https://www.sogang.ac.kr/ko/detail/551597?bbsConfigFk=141&namepage=ScholarshipNotice": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 3,
+  "at": "2026-11-30",
+  "n": 5,
   "confirmed": true,
   "firstAt": "2026-11-22"
  },
@@ -24653,11 +24613,11 @@
   "confirmed": false
  },
  "https://www.sogang.ac.kr/ko/detail/551609?bbsConfigFk=141&namepage=ScholarshipNotice": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -24725,29 +24685,29 @@
   "confirmed": false
  },
  "https://www.sogang.ac.kr/ko/detail/551715?bbsConfigFk=141&namepage=ScholarshipNotice": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.sogang.ac.kr/ko/detail/551726?bbsConfigFk=142&namepage=StoryNotificationEvent&text=%EC%84%9C%EA%B0%95+Story&title=%ED%96%89%EC%82%AC%ED%8A%B9%EA%B0%95&redirect=/ko/story/notification-event": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.sogang.ac.kr/ko/detail/551731?bbsConfigFk=142&namepage=StoryNotificationEvent&text=%EC%84%9C%EA%B0%95+Story&title=%ED%96%89%EC%82%AC%ED%8A%B9%EA%B0%95&redirect=/ko/story/notification-event": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -24906,11 +24866,11 @@
   "why": "본문이 안 그려짐(261자 — 판정 불가)"
  },
  "https://www.sogang.ac.kr/ko/detail/551909?bbsConfigFk=141&namepage=ScholarshipNotice": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -25109,11 +25069,11 @@
   "confirmed": false
  },
  "https://www.sungshin.ac.kr/bbs/main_kor/3181/161697/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -25267,11 +25227,11 @@
   "confirmed": false
  },
  "https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.ulsan?bbsId=BBS_0000000000000309&mId=008001002000000000&dataId=61303": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -25303,24 +25263,15 @@
   "confirmed": false
  },
  "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31571&sort=7&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31874&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&": {
-  "lastAt": "2026-11-20",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-20",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31875&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&": {
   "lastAt": "2026-11-20",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
@@ -25653,13 +25604,22 @@
   "n": 0,
   "confirmed": false
  },
+ "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31929&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&": {
+  "lastAt": "2026-11-29",
+  "lastV": "post",
+  "why": "본문에 그 공고 제목",
+  "v": "post",
+  "at": "2026-11-29",
+  "n": 0,
+  "confirmed": false
+ },
  "https://www.usspc.or.kr/": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "home",
   "why": "사이트 첫 화면(제목이 안 보임)",
   "v": "home",
-  "at": "2026-11-28",
-  "n": 47,
+  "at": "2026-11-30",
+  "n": 49,
   "firstAt": "2026-10-04",
   "confirmed": true
  },
@@ -25908,11 +25868,11 @@
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944246/artclView.do": {
-  "lastAt": "2026-11-01",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-01",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -25971,83 +25931,83 @@
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944336/artclView.do": {
-  "lastAt": "2026-11-01",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-01",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944337/artclView.do": {
-  "lastAt": "2026-11-01",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-01",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944341/artclView.do": {
-  "lastAt": "2026-11-01",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-01",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944344/artclView.do": {
-  "lastAt": "2026-11-01",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-01",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944353/artclView.do": {
-  "lastAt": "2026-11-01",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-01",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944361/artclView.do": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944362/artclView.do": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944369/artclView.do": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944373/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -26115,11 +26075,11 @@
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944456/artclView.do": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -26142,12 +26102,12 @@
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944542/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "other",
   "why": "다른 글이 열림(제목 불일치)",
   "v": "other",
-  "at": "2026-11-28",
-  "n": 20,
+  "at": "2026-11-30",
+  "n": 22,
   "firstAt": "2026-11-04",
   "confirmed": true
  },
@@ -26211,11 +26171,11 @@
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944606/artclView.do": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -26319,11 +26279,11 @@
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/944731/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -26354,42 +26314,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.yonsei.ac.kr/bbs/wj/104/944496/artclView.do": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-22",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.yonsei.ac.kr/bbs/wj/104/944502/artclView.do": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-22",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.yonsei.ac.kr/bbs/wj/104/944505/artclView.do": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-22",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.yonsei.ac.kr/bbs/wj/104/944508/artclView.do": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-22",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.yonsei.ac.kr/bbs/wj/104/944519/artclView.do": {
   "lastAt": "2026-11-28",
   "lastV": "post",
@@ -26409,11 +26333,11 @@
   "confirmed": false
  },
  "https://www.yonsei.ac.kr/bbs/wj/104/944528/artclView.do": {
-  "lastAt": "2026-10-31",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "본문에 그 공고 제목",
   "v": "post",
-  "at": "2026-10-31",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -26589,38 +26513,38 @@
   "confirmed": false
  },
  "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232204486&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232204487&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232289183&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
  "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232289223&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar": {
-  "lastAt": "2026-11-02",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-02",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -26967,11 +26891,11 @@
   "confirmed": false
  },
  "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232105637&article.offset=0&articleLimit=10": {
-  "lastAt": "2026-11-04",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-04",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -27101,84 +27025,48 @@
   "n": 0,
   "confirmed": false
  },
- "https://www3.chosun.ac.kr/bbs/chosun/117/282380/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://www3.chosun.ac.kr/bbs/chosun/117/282399/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://www3.chosun.ac.kr/bbs/chosun/117/282406/artclView.do": {
-  "lastAt": "2026-11-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://www3.chosun.ac.kr/bbs/chosun/117/282428/artclView.do": {
-  "lastAt": "2026-11-22",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-22",
-  "n": 0,
-  "confirmed": false
- },
  "https://www3.chosun.ac.kr/bbs/chosun/117/282494/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www3.chosun.ac.kr/bbs/chosun/117/282495/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www3.chosun.ac.kr/bbs/chosun/117/282508/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www3.chosun.ac.kr/bbs/chosun/117/282511/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
  "https://www3.chosun.ac.kr/bbs/chosun/117/282512/artclView.do": {
-  "lastAt": "2026-11-03",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-03",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -27579,11 +27467,11 @@
   "confirmed": false
  },
  "https://www3.chosun.ac.kr/bbs/scho/332/282297/artclView.do": {
-  "lastAt": "2026-11-27",
+  "lastAt": "2026-11-29",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-27",
+  "at": "2026-11-29",
   "n": 0,
   "confirmed": false
  },
@@ -27597,11 +27485,11 @@
   "confirmed": false
  },
  "https://www3.chosun.ac.kr/bbs/scho/332/282326/artclView.do": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },
@@ -27741,11 +27629,11 @@
   "confirmed": false
  },
  "https://youth.incheon.go.kr/youthpolicy/youthPolicyInfoDetail.do?poly_seq=419": {
-  "lastAt": "2026-11-28",
+  "lastAt": "2026-11-30",
   "lastV": "post",
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
-  "at": "2026-11-28",
+  "at": "2026-11-30",
   "n": 0,
   "confirmed": false
  },

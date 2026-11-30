@@ -64,7 +64,7 @@
 ## 🔴 커뮤니티 · 팀 모집 · 과팅 · 토큰 (2026-11-28 지시 · 설계 `docs/designs/social.md`)
 
 - **꺼진 채다** — `social-config.js` 의 `endpoint` 가 비면 화면·탭·요청이 없다(탭은 `scEnsureNav` 가 켜졌을 때만 만든다). 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 토큰·티켓 값은 서버 표가 정본 · 켜는 날 약관도 같이(관문이 잰다).
-- 관문 「커뮤니티」 · `verify-social-sql.mjs`(진짜 Postgres · `SOCIAL_PG_HOST`) · `verify-social-server.mjs` · `verify-social.js` · `verify-admin-social.js`.
+- 관문 「커뮤니티」 · `verify-social-sql.mjs`(진짜 Postgres) · `verify-social-server.mjs` · `verify-social.js` · `verify-admin-social.js`.
 
 ## 관리자 업무 = 노션 백로그 (정본은 노션 하나)
 
@@ -178,6 +178,7 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
 | `chat.js` | 도우미 — 앱이 아는 것만 답하고 못 찾으면 "못 찾았다". 프로필은 절대 안 보낸다 |
 | `interactions.js` | 손짓·움직임(당겨서 새로고침·뼈대) — 판정을 새로 만들지 않는다 |
 | `app-mascot.js` `mascot/` | 3D 마스코트(11-19 · 홈 히어로 「가리키는 마스코트」 · 반응 연출 `mascot/mood.js`) — 🔴 숫자는 renderHome 이 쓴다 · 학교가 빼 달라면 `MASCOT_OFF` · 원문은 세부 문서 · 관문 「3D 마스코트」 |
+| `campus-map.js` `map-places.js` `map.html` | 학생지도(11-29) — 규칙 한 곳 · 지도는 map.html 만 · 「학생 리뷰」라 부르지 않는다 · 관문 「학생지도」 |
 | `formfill.js` | 양식 채우기 — 쪽 그림 위 빈칸에 답 얹기(학적정보 먼저 · 서랍/사이드바 · 인쇄→PDF) · `verify-formfill.js` |
 | `apply-channel.js` | 접수 채널 · 포털 시스템(`findApplyPortal`) |
 | `supabase-client.js` `supabase-config.js` | 로그인 — 서버로 나가는 사본은 **`syncSafeProfile()` 한 곳**(주민번호·계좌 제거) |

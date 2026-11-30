@@ -1,7 +1,20 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-11-28",
+ "updatedAt": "2026-11-29",
  "items": [
+  {
+   "title": "2027-2학기 미국 일리노이공과대학 복수학위 파견 설명회 수요 조사",
+   "url": "https://www.jbnu.ac.kr/web/Board/220416/detailView.do",
+   "postedAt": "2026-11-29",
+   "postId": "220416",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-11-29",
+   "thumb": "data/news/img/03c300f685205ea7.webp",
+   "desc": "2027학년도 2학기(가을학기) 미국 복수학위 파견에 관심 있는 학생들을 대상으로 온라인 설명회 참여 수요조사를 실시합니다. 참여를 희망하는 학생 여러분께서는 아래 내용을 확인하시고 설문에 응답해 주시기 바랍니다."
+  },
   {
    "title": "[언어교육부] 12월 19일(토) 모의토익 실시 안내",
    "url": "https://www.jbnu.ac.kr/web/Board/220397/detailView.do",
@@ -448,17 +461,6 @@
    "src": "e41d3fac",
    "foundAt": "2026-11-19",
    "desc": "언어교육부 언어교육부에서 아래와 같이 모의토익을 실시하오니, 많은 관심 부탁드립니다."
-  },
-  {
-   "title": "[해외파견] 2026-동계 JBNU English & AI 글로벌 챌린지 파견 프로그렘 선발 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220046/detailView.do",
-   "postedAt": "2026-11-19",
-   "postId": "220046",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-19",
-   "desc": "(어학연수 + AI 기업탐방 + AI 특강 + 문화체험) 관심있는 학우분들의 많은 지원 바랍니다."
   }
  ]
 }

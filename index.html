@@ -437,6 +437,7 @@
            내용은 app.js homeNewsHtml() 이 채운다 · 소식이 없으면 구역째 숨긴다(빈 안내를 첫 화면에 두지 않는다).
            🔴 아래쪽에 있던 「우리 학교 소식」 목록 구역(#school-news)은 이 띠로 옮기며 뺐다 — 같은 소식을 두 군데 두지 않는다. -->
       <section class="home-news" id="home-news" aria-label="우리 학교 소식" hidden></section>
+      <section class="home-map" id="home-map" aria-label="우리 학교 주변" hidden></section>
 
       <!-- 🔴 제목이 '마감 임박' 이던 자리 (2026-09-17 개발자 지시: "마감임박이라는 수치를
            지우고 … 적합도와 마감일을 모두 고려하여 내림차순"). 그 이름은 **차례와 달랐다** —
@@ -998,6 +999,9 @@
   <script src="app-account.js"></script>   <!-- 로그인·이어쓰기(기기 사이 동기화·MY 계정 카드·로그인 시트) — app.js 보다 먼저 -->
   <script src="app-mascot.js"></script>   <!-- 3D 마스코트 연결(엔진은 늦게 싣는다) — app.js 가 그릴 때 부른다 -->
   <script src="app.js"></script>
+  <script src="map-places.js"></script>   <!-- 학생지도 규칙(점수·꼬리표·차례) — 로봇 collector/map-collect.mjs 와 같은 파일 -->
+  <script src="map-config.js"></script>   <!-- 학생지도 네이버 지도 Client ID — 비면 지도 칸 없이 목록만 -->
+  <script src="campus-map.js"></script>   <!-- 학생지도 홈 줄·가게 카드·가게 시트 — app.js 의 전역을 쓴다(뒤에 싣는다) · 지도는 map.html(iframe) -->
   <script src="formfill.js"></script>   <!-- 양식 채우기 — app.js 의 전역을 쓴다(뒤에 싣는다) -->
   <script src="pdf-view.js"></script>   <!-- PDF 보기 — 설치한 앱에서 앱 안 PDF 를 열면 뒤로 단추가 있는 판으로(엔진 pdfjs/ 는 처음 열 때 싣는다) -->
   <script src="post-request.js"></script>   <!-- 게시 요청(기관 담당자 로그인·게시물 관리) — app.js·supabase-client.js 의 전역을 쓴다 -->

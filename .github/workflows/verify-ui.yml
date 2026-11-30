@@ -239,7 +239,7 @@ jobs:
                    verify-admin.js verify-settings.js verify-admin-shape.js \
                    verify-elig-ask.js \
                    verify-card-read.js \
-                   verify-apply-prep.js verify-formfill.js verify-activities.js verify-news.js \
+                   verify-apply-prep.js verify-formfill.js verify-activities.js verify-news.js verify-campus-map.js \
                    verify-region-city.js verify-academic-info.js verify-input-guard.js \
                    verify-social.js verify-admin-social.js; do
             i=$((i + 1))

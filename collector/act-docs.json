@@ -287,10 +287,6 @@
   "at": "2026-11-27",
   "tries": 1
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3539000": {
-  "at": "2026-11-28",
-  "tries": 1
- },
  "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3536534": {
   "at": "2026-11-28",
   "tries": 1

@@ -1,8 +1,122 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
- "updatedAt": "2026-11-28",
- "count": 2111,
+ "updatedAt": "2026-11-30",
+ "count": 2118,
  "items": [
+  {
+   "title": "2026학년도 2학기 일취월장 장학 사업 시행 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30209&pageNo=2",
+   "attachments": [],
+   "deadlineHint": "신청 기간 (2026.10.1.( 목 ) 10:00 ~ 10.21.( 수 ) 24:00) 외에는 신청이 불가하니 기한 내 신청바랍니다 . ※ 멘",
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "[한국장학재단] 2027학년도 학자금 지원구간 산정체계 개편 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30215&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "2026학년도 AX미래장학금 장학생 선발 결과 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30223&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "2027학년도 STX장학재단 장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30249&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "[한국장학재단] 2027학년도 학자금 지원구간 산정체계 개편 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-%5B%ED%95%9C%EA%B5%AD%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8%5D%202027%ED%95%99%EB%85%84%EB%8F%84%20%ED%95%99%EC%9E%90%EA%B8%88%20%EC%A7%80%EC%9B%90%EA%B5%AC%EA%B0%84%20%EC%82%B0%EC%A0%95%EC%B2%B4%EA%B3%84%20%EA%B0%9C%ED%8E%B8%20%EC%95%88%EB%82%B4",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "2026학년도 2학기 일취월장 장학 사업 시행 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%EC%9D%BC%EC%B7%A8%EC%9B%94%EC%9E%A5%20%EC%9E%A5%ED%95%99%20%EC%82%AC%EC%97%85%20%EC%8B%9C%ED%96%89%20%EA%B3%B5%EA%B3%A0",
+   "attachments": [
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28595')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28576')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28461')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28546')"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "2026학년도 AX미래장학금 장학생 선발 결과 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2026%ED%95%99%EB%85%84%EB%8F%84%20AX%EB%AF%B8%EB%9E%98%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B2%B0%EA%B3%BC%20%EA%B3%B5%EA%B3%A0",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
+  {
+   "title": "2027학년도 STX장학재단 장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%ED%95%99%EB%85%84%EB%8F%84%20STX%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0",
+   "attachments": [
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28521')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28515')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28490')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28512')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28510')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28509')"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-29"
+  },
   {
    "title": "2026년도 2학기 국가근로장학금 동계방학 집중근로(교외) 일정 안내",
    "url": "https://onestop.pusan.ac.kr/page?menuCD=000000000000062&mode=DETAIL&seq=709",
@@ -35452,15 +35566,6 @@
    "school": "조선대학교",
    "campus": "",
    "foundAt": "2026-09-30"
-  },
-  {
-   "title": "2026-2학기 재직동문교수회(HUFS 명문가 장학금) 신청안내(~10/16)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/267935/artclView.do",
-   "attachments": [],
-   "deadlineHint": "신청기간 : 2026. 10. 6.( 화 ) 09:00 ~ 2026. 10. 16.( 금 ) 16:00 까지 &nbsp; 5. 제출서류 &nbs",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-09-29"
   }
  ]
 }

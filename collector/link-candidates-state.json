@@ -965,31 +965,6 @@
   "decidedAt": "2026-11-02",
   "also": []
  },
- "kosaf|2518026001|https://www.gjmed.or.kr/bbs/board.php?bo_table=notice3&wr_id=516": {
-  "ds": "kosaf",
-  "key": "2518026001",
-  "url": "https://www.gjmed.or.kr/bbs/board.php?bo_table=notice3&wr_id=516",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "채용공고 [공고 제2026-28호] 전남 공공취약지 간호사 장학생 선발 공고 자세히 보기 →",
-  "firstAt": "2026-10-30",
-  "lastAt": "2026-10-30",
-  "tries": 1,
-  "status": "suggest",
-  "why": "제목이 제목 자리가 아니라 본문에만 보임",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-06",
-  "decidedAt": "2026-10-30",
-  "also": []
- },
  "kosaf|2700003009|board:https://apply.kfas.or.kr/": {
   "ds": "kosaf",
   "key": "2700003009",
@@ -1805,8 +1780,8 @@
   "by": "Claude 세션 (2026-11-25 · 부산진구 사이트가 세션의 curl·브라우저 모두에서 502·연결 끊김 — 로봇이 다른 망에서 확인)",
   "title": "2026년도 가야2동장학회 장학생 모집 안내",
   "firstAt": "2026-11-26",
-  "lastAt": "2026-11-27",
-  "tries": 2,
+  "lastAt": "2026-11-30",
+  "tries": 3,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
   "checks": {
@@ -1814,7 +1789,7 @@
    "L": "unread"
   },
   "round": "2026-11-27",
-  "nextAt": "2026-11-30"
+  "nextAt": "2026-12-07"
  },
  "notices|https://www.gachon.ac.kr/bbs/kor/475/artclList.do#n-%5B%EA%B3%B5%ED%86%B5%5D%20%E2%94%94%20RE%3A(%EC%83%9D%ED%99%9C%EB%B9%84)2026-2%ED%95%99%EA%B8%B0%20(%EC%A3%BC)%EC%95%84%EC%9D%B4%EC%98%A4%EC%95%8C%EC%BD%94%EB%A6%AC%EC%95%84%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0|https://www.gachon.ac.kr/bbs/kor/478/125811/artclView.do": {
   "ds": "notices",

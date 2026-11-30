@@ -1891,6 +1891,8 @@ function renderHome() {
   const newsHtml = homeNewsHtml();
   $('#home-news').innerHTML = newsHtml;
   $('#home-news').hidden = !newsHtml;
+  /* 학생지도 「우리 학교 주변」 (2026-11-29 · campus-map.js — app.js 뒤에 실려 처음 그릴 땐 아직 없을 수 있다) */
+  if (typeof renderHomeMap === 'function') renderHomeMap();
   /* 재단·지자체 새 공고 (2026-09-26 · 교외 확대) — 학교 게시판 구역 아래, 글이 있을 때만 */
   $('#external-notices').innerHTML = externalNoticesHtml();
 
