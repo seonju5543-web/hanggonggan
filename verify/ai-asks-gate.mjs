@@ -71,8 +71,12 @@ export async function aiVerdictGate(eq) {
   const ask2 = { ...ask1, line: L2, quote: L2 };
   const sch = (lines, asks, extra = {}) => ({ id: 's1', name: '시험 장학', eligibilityLines: lines, cardRead: { eligibility: lines, asks }, ...extra });
   const s1 = sch([L1, L2], [ask1, ask2]);
-  const p = (ans, more = {}) => ({ school: '시험대학교', year: 3, ...(ans == null ? {} : { lineAnswers: { s1: { [M.aiLineKey(L1)]: ans, [M.aiLineKey(L2)]: ans } } }), ...more });
+  const LBL = ['예', '아니요', '잘 모르겠어요'];   // 🔴 답은 보기 번호가 아니라 보기 글자로 남는다(리뷰 I1 — 6번이 다시 돌아 보기 차례가 바뀌어도 학생이 고른 뜻 그대로)
+  const p = (ans, more = {}) => ({ school: '시험대학교', year: 3, ...(ans == null ? {} : { lineAnswers: { s1: { [M.aiLineKey(L1)]: LBL[ans], [M.aiLineKey(L2)]: LBL[ans] } } }), ...more });
   eq('ask-basic — 엔진이 모름으로 둔 줄: 답 없음 모름 · 예 ✓ · 아니요 ✕ · 잘 모르겠어요 모름', [null, 0, 1, 2].map((a) => M.requirementMatch(L1, p(a), s1)), [null, 'ok', 'no', null]);
+  const reord = sch([L1, L2], [{ ...ask1, options: [ask1.options[1], ask1.options[0], ask1.options[2]] }, ask2]);
+  eq('  🔴 보기 차례가 바뀐 재검토 뒤에도 「예」는 ✓ · 보기 글자가 사라졌으면 그 답은 안 쓴다(모름)',
+    [M.requirementMatch(L1, p(0), reord), M.requirementMatch(L1, p(0), sch([L1], [{ ...ask1, options: [{ label: '수료함', verdict: 'yes' }, { label: '안 함', verdict: 'no' }, ask1.options[2]] }]))], ['ok', null]);
   eq('ask-engine-wins — 엔진이 판정한 줄은 AI 답이 못 덮는다(평점 2.5 → ✕ · 답이 예여도)', [M.requirementMatch(L2, p(0, { gpa: 2.5 }), s1), M.requirementMatch(L2, p(1, { gpa: 3.5 }), s1)], ['no', 'ok']);
   const sf = sch([L3], [askFact]);
   eq('ask-fact — 처지 사실(traits.dorm)로 그 공고의 보기 표를 따른다: 예 ✓ · 아니요 → 이 공고는 모름(✕ 아님) · 답 없음 모름',
@@ -90,9 +94,25 @@ export async function aiVerdictGate(eq) {
   eq('  로봇(normLine)과 앱(aiLineKey)의 줄 열쇠가 같다', samples.map((x) => M.aiLineKey(x) === A.normLine(x)), samples.map(() => true));
   const one = sch([L1], [ask1]);
   const fdNo = M.fitDetail(one, p(null)), fdYes = M.fitDetail(one, p(0)), fdBad = M.fitDetail(one, p(1));
+  /* 🔴 리뷰 C1 — 엔진이 **일부러** 판정하지 않는 줄(우대·남의 갈래·「단, 편입생은」 예외·참고 줄·낮은 확신 어긋남)은 AI 「아니요」로도 ✕ 가 되면 안 된다.
+        AI 답은 엔진의 본 판정이 조건을 다 보고도 「모름」에 그친 줄에만 쓴다 */
+  const PROBES = ['우대사항: 봉사활동 경험자', '신입생: 입학성적 우수자', '단, 편입생은 직전 학기 15학점 이상 이수한 자', '1학년 재학생은 성적 기준을 적용하지 않음'];
+  const MAIN = '본 재단 멘토링 프로그램 수료자';
+  const sp = sch([...PROBES, MAIN], [...PROBES, MAIN].map((l) => ({ ...ask1, line: l, quote: l })));
+  const noAll = { school: '시험대학교', year: 3, status: '재학', lineAnswers: { s1: Object.fromEntries([...PROBES, MAIN].map((l) => [M.aiLineKey(l), '아니요'])) } };
+  eq('ask-deliberate-null — 엔진이 일부러 판정 안 하는 줄 넷은 AI 「아니요」에도 모름 · 본 판정이 모름에 그친 줄만 ✕',
+    [...PROBES, MAIN].map((l) => M.requirementMatch(l, noAll, sp)), [null, null, null, null, 'no']);
+  const LOWL = '국제학부 재학생(외국인 포함)';
+  const sl = sch([LOWL], [{ ...ask1, line: LOWL, quote: LOWL }]);
+  const lowP = { school: '시험대학교', year: 3, status: '재학', major: '영어학과', lineAnswers: { s1: { [M.aiLineKey(LOWL)]: '아니요' } } };
+  eq('  엔진이 어긋남을 봤지만 확신이 낮아 모름으로 둔 줄(외국인 포함)은 AI 「아니요」로 ✕ 가 되지 않는다', [M.requirementMatch(LOWL, { ...lowP, lineAnswers: {} }, sl), M.requirementMatch(LOWL, lowP, sl)], [null, null]);
   eq('fit-moves — 적합도: 답 없음 모름 · 예 → 맞힌 수 +1 · 아니요 → 미달 사유에 그 줄', [fdNo.met, fdYes.met, fdBad.fails.length > 0], [0, 1, true]);
   const FC = req('./fit-consistency.cjs');
   eq('  화면 ✓✕ 와 적합도가 같은 말(fit-consistency)', [p(0), p(1), p(2)].map((pp) => FC.fitInconsistency(M, one, pp)), [null, null, null]);
+  const { createRequire: cr2 } = await import('node:module');
+  const appSrc = cr2(import.meta.url)('./app-source.cjs').appSource(new URL('../', import.meta.url));
+  eq('sync-keeps — 🔴 로그인·동기화로 서버 프로필을 받아도 이 기기의 공고별 답(lineAnswers)은 남긴다(서버엔 없으니 · 리뷰 I2)',
+    /if \(localP\.lineAnswers && !p\.lineAnswers\) p\.lineAnswers = localP\.lineAnswers;/.test(appSrc), true);
   eq('sync-strips — 서버 사본에는 공고별 답을 안 싣는다(처지 답은 그대로)', (() => { const o = SC.syncSafeProfile({ lineAnswers: { a: { x: 0 } }, traits: { dorm: true } }, true); return ['lineAnswers' in o, o.traits]; })(), [false, { dorm: true }]);
 }
 
@@ -132,6 +152,8 @@ export async function aiDocGate(eq) {
   eq('aidoc-written-keeps — 그 공고에 쓰던 답(formAns)이 있으면 AI 절 없이(쓰던 문서는 바꾸지 않는다) · 다른 공고의 답은 상관없다',
     [eng.aiDocFor(base, [{ id: 'x1', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x2', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x1' }])], [null, true, true]);
   eq('  카드에 aiDoc 이 없거나 절이 비면 null', [eng.aiDocFor({ ...base, cardRead: { eligibility: lines } }, []), eng.aiDocFor({ ...base, cardRead: { aiDoc: { sections: [] } } }, []), eng.aiDocFor({ id: 'z' }, [])], [null, null, null]);
+  eq('aidoc-ai-started-keeps — 🔴 AI 절로 쓰기 시작한 학생(답에 ai… 칸)은 다시 실어도 AI 절이 그대로(리뷰 I3) · AI 절 없이 시작한 학생만 빼고 그린다',
+    [!!eng.aiDocFor(base, [{ id: 'x1', formAns: { ai1_1: '', grade: '3' } }]), eng.aiDocFor(base, [{ id: 'x1', formAns: { grade: '3' } }])], [true, null]);
   const html = eng.renderFormDoc ? eng.renderFormDoc(withAi, SAMPLE_PROFILE, Object.fromEntries(withAi.sections.flatMap((x) => x.fields || []).filter((f) => /checks|choice/.test(f.type)).map((f) => [f.id, { checks: [], text: '' }]))) : '';   // 답 꼴 맞추기는 앱에선 form-plan formAnswerFor 가 한다(이 시험대는 form-plan 을 안 싣는다)
   eq('  문서 그림에 AI 절 제목·안내가 보인다', [/수학 계획/.test(html), /남은 학기 수강 계획을 씁니다/.test(html)], [true, true]);
 }

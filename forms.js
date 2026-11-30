@@ -647,15 +647,17 @@ function prepSubmitNote(sch) {
 
 /* 6-2 자체 제작 문서 (2026-11-30 개발자 지시 · 설계 docs/designs/ai-click-questions.md 5-4) — 6번 AI 가 그 공고를 읽고 짠 절(cardRead.aiDoc · collector/ai-asks.mjs aiDocOf 가 거른 것).
    「신청 개요」 다음에 끼우고 지금 절(작성형 서류·자격 확인·서류·제출 안내)은 그대로 둔다 · 머리말(PREP_TAG)도 그대로 — 「그대로 제출」은 prepDoc: true 만.
-   🔴 쓰던 문서는 바꾸지 않는다 — 그 공고에 다 쓴 답(applications 의 formAns)이나 쓰던 신청서(이어서 쓰기 장부)가 있으면 AI 절 없이(formTplIdFor 의 written 과 같은 뜻).
+   🔴 쓰던 문서는 바꾸지 않는다 — 그 공고에 다 쓴 답(applications 의 formAns)이나 쓰던 신청서(이어서 쓰기 장부)의 답을 본다:
+      AI 절 칸(ai…)이 든 답이면 AI 절로 쓰던 문서라 그대로 두고(리뷰 I3 — 목록을 다시 받을 때마다 문서를 다시 짓는다), 답은 있는데 AI 칸이 없으면 AI 절 전에 시작한 문서라 AI 절 없이.
    원본 신청서가 있는 공고는 이 문서를 새로 시작하지 않는다(app-live formTplIdFor · hasOriginalForm) — 여기서 따로 보지 않는다. */
 function aiDocFor(sch, apps) {
   const d = sch && sch.cardRead && sch.cardRead.aiDoc;
   if (!d || !Array.isArray(d.sections) || !d.sections.length) return null;
-  if ((apps || []).some((a) => a && a.id === sch.id && a.formAns)) return null;
   const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
-  if (draft && draft.form && draft.form.schId === sch.id) return null;
-  return d;
+  const answers = (apps || []).filter((a) => a && a.id === sch.id && a.formAns).map((a) => a.formAns)
+    .concat(draft && draft.form && draft.form.schId === sch.id && draft.form.ans ? [draft.form.ans] : []);
+  if (answers.some((a) => Object.keys(a).some((k) => /^ai\d+_/.test(k)))) return d;
+  return answers.length ? null : d;
 }
 /* AI 절 → 문서 절 — 빈칸: 학적정보(profile:<칸>)는 자동 채움(auto) · 질문 답(ask:<n>)은 그 질문의 보기 고르기(잘 모르겠어요 빼고) · 나머지는 학생이 쓰는 칸 */
 function aiDocSections(sch, d) {

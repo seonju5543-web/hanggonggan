@@ -999,7 +999,7 @@ function eligAiRowsHtml(sch, items) {
   return items.map(({ line, ask }) => {
     const k = aiLineKey(line);
     return `<div class="elig-ask-row elig-ask-yn elig-ask-ai"><span>${esc(ask.q)}</span><span class="elig-yn-pair">`
-      + ask.options.map((o, i) => `<button type="button" class="elig-yn${mine[k] === i ? ' on' : ''}" data-elig-ai="${esc(k)}" data-elig-sch="${esc(sch.id)}" data-elig-opt="${i}">${esc(o.label)}</button>`).join('')
+      + ask.options.map((o, i) => `<button type="button" class="elig-yn${mine[k] === o.label ? ' on' : ''}" data-elig-ai="${esc(k)}" data-elig-sch="${esc(sch.id)}" data-elig-opt="${i}">${esc(o.label)}</button>`).join('')   // 저장은 보기 글자(textContent)로 — 번호는 누를 자리일 뿐(match-engine aiAskVerdict)
       + `</span></div>`;
   }).join('');
 }
@@ -1123,11 +1123,11 @@ function eligAskCollect(root) {
     state.profile.traits = Object.assign({}, state.profile.traits || {});
     picked.forEach((b) => { state.profile.traits[b.dataset.eligTrait] = b.dataset.eligVal === '1'; });
   }
-  /* AI 질문의 답 — 공고별로(그 줄의 열쇠 aiLineKey → 보기 번호) · 서버 사본에는 안 실린다(syncSafeProfile) */
+  /* AI 질문의 답 — 공고별로(그 줄의 열쇠 aiLineKey → 고른 보기 글자) · 서버 사본에는 안 실린다(syncSafeProfile) */
   const aiPicked = $$('[data-elig-ai].on[data-elig-picked]', root);
   if (aiPicked.length) {
     const all = Object.assign({}, state.profile.lineAnswers || {});
-    aiPicked.forEach((b) => { all[b.dataset.eligSch] = Object.assign({}, all[b.dataset.eligSch] || {}, { [b.dataset.eligAi]: Number(b.dataset.eligOpt) }); });
+    aiPicked.forEach((b) => { all[b.dataset.eligSch] = Object.assign({}, all[b.dataset.eligSch] || {}, { [b.dataset.eligAi]: b.textContent.trim() }); });
     state.profile.lineAnswers = all;
   }
 }

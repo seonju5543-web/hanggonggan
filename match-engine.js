@@ -865,8 +865,11 @@ function failInDoubt(text, c, p, ctx) {
 /* ── 6-2 AI 클릭 질문 (2026-11-30 개발자 지시 · 설계 docs/designs/ai-click-questions.md) ──
    6번 최종 검토 AI 가 카드 자격 줄마다 낸 질문(cardRead.asks · collector/ai-asks.mjs 가 거른 것)에 학생이 답하면, **엔진이 「모름」으로 둔 줄만** 그 답으로 판정한다.
    🔴 엔진이 ✓·✕ 를 낸 줄은 AI 답이 못 덮는다 · 제외 칸은 안 덮는다 · 「잘 모르겠어요」는 모름 — 틀린 미달은 못 받는 것보다 나쁘다(운영 원칙).
+   🔴 AI 답이 들어가는 자리는 **본 판정의 맨 끝 한 곳**이다(리뷰 2026-12-01 C1) — 조건을 다 보고도 모름에 그쳤고 어긋남(확신 낮은 것 포함)을 하나도 못 본 줄만.
+      그 위의 일부러 판정하지 않는 갈래(우대·이름 나열·참고 줄·남의 갈래 「신입생:」·「단, ○○은」 예외·묶음 공고·학년 갈래 의심·택1 묶음)는 AI 「아니요」로도 ✕ 가 되면 안 된다.
    🔴 처지에 이은 질문(fact: 'trait:<k>')은 학생이 답한 처지 사실(p.traits[k])을 이 공고의 보기 표로 옮긴다 — 엔진이 그 줄에서 처지를 알아봤으면
       (확신이 낮아 일부러 모름으로 둔 줄) 덮지 않는다. 답은 프로필에: 공고별 p.lineAnswers[공고 id][aiLineKey(줄)] = 보기 번호 · 처지는 p.traits.
+      🔴 답은 보기 **글자**로 둔다(보기 번호가 아니라 — 6번이 다시 돌아 보기 차례가 바뀌면 번호는 다른 뜻이 된다 · 글자가 없어지면 그 답은 안 쓴다).
    관리자가 자격 줄을 고친 공고는 카드 자격이 화면에 안 쓰여(withCardRead · eligibility null) 질문도 안 쓴다. 관문 verify/ai-asks-gate.mjs */
 const aiLineKey = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();   // 로봇 collector/ai-asks.mjs normLine 과 같은 규칙(관문이 견준다)
 function aiAsksOf(cr) { return cr && Array.isArray(cr.eligibility) && Array.isArray(cr.asks) ? cr.asks : null; }
@@ -889,17 +892,12 @@ function aiAskVerdict(text, p, ctx, isExclude) {
     const v = (p.traits || {})[m[1]];
     opt = v === true ? a.options.find((o) => o && o.label === '예') : v === false ? a.options.find((o) => o && o.label === '아니요') : null;
   } else {
-    const i = ((p.lineAnswers || {})[ctx.id] || {})[k];
-    opt = Number.isInteger(i) ? a.options[i] : null;
+    const lbl = ((p.lineAnswers || {})[ctx.id] || {})[k];
+    opt = typeof lbl === 'string' ? a.options.find((o) => o && o.label === lbl) || null : null;
   }
   return (opt && AI_ASK_VERDICT[opt.verdict]) || null;
 }
 function lineVerdict(text, p, isExclude, ctx, detail) {
-  const v = lineVerdictBase(text, p, isExclude, ctx, detail);
-  if (v === 'ok' || v === 'no' || isExclude) return v;
-  return aiAskVerdict(text, p, ctx, isExclude) || v;
-}
-function lineVerdictBase(text, p, isExclude, ctx, detail) {
   if (!p) return null;
   /* 🔴 **표의 한 칸만** 건너뛴다 (2026-09-12 · 노션 핵심-4). 예전에는 `gradOnly` 로
      대학원을 말하는 줄을 **전부** 지나쳤다 — 그래서 `국내 … 대학원 석/박사 과정 재학생`
@@ -1038,7 +1036,9 @@ function lineVerdictBase(text, p, isExclude, ctx, detail) {
   }
   const use = dropUnchosenOrTraits(text, judged, isExclude);
   let passN = 0;
+  let anyFail = false;   // 어긋남을 하나라도 봤나(확신 낮은 것·의심으로 낮춘 것 포함) — 봤으면 AI 답으로 덮지 않는다(엔진이 일부러 모름으로 둔 줄)
   for (const [c, v0] of use) {
+    if (v0 === 'fail') anyFail = true;
     const v = v0 === 'fail' && failInDoubt(text, c, p, ctx) ? 'unknown' : v0;
     if (v === 'fail' && c.conf === PR.HIGH) return 'no';
     /* 🔴 확신이 낮은 미달은 **사라지는 게 아니라 '모른다'** 다 (2026-08-30 개발자 지적:
@@ -1050,9 +1050,10 @@ function lineVerdictBase(text, p, isExclude, ctx, detail) {
     else if (v === 'unknown') unknown = true;
   }
   /* 프로필에 칸이 없는 처지를 물은 줄이면 충족이라고 말하지 않는다 (parse-requirements 참조) — 맞은 조건도 점수에 넣지 않는다(틀린 안심) */
-  if (seen === 'ok' && PR.unaskedAttr(text, conds, p)) return null;
+  if (seen === 'ok' && PR.unaskedAttr(text, conds, p)) return anyFail ? null : aiAskVerdict(text, p, ctx, isExclude);
   if (detail) { detail.total = use.length; detail.pass = passN; }
-  return unknown ? null : seen;
+  if (!unknown && seen) return seen;
+  return anyFail ? null : aiAskVerdict(text, p, ctx, isExclude);   // 6-2 — 모름에 그친 줄만 학생의 AI 질문 답으로(없으면 null)
 }
 
 /* 공고 단위로만 알 수 있는 것 — 줄 하나만 봐서는 판단할 수 없다. 퍼센트와 ✓/✗가

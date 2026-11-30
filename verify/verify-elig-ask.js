@@ -364,7 +364,7 @@ async function seed(page) {
   await page.click('[data-elig-save]');
   await page.waitForTimeout(400);
   const aiAfter = { row: await aiRow('미래설계'), saved: await page.evaluate(() => JSON.parse(localStorage.getItem('handaejang.v1')).profile.lineAnswers) };
-  ok('  「예」를 누르고 저장하면 그 줄이 ✓ 가 되고 답은 공고별로 남는다', /r-ok/.test(aiAfter.row) && aiAfter.saved && aiAfter.saved['zz-ai-ask'] && aiAfter.saved['zz-ai-ask'][AI_L1] === 0, JSON.stringify(aiAfter));
+  ok('  「예」를 누르고 저장하면 그 줄이 ✓ 가 되고 답은 공고별로 남는다', /r-ok/.test(aiAfter.row) && aiAfter.saved && aiAfter.saved['zz-ai-ask'] && aiAfter.saved['zz-ai-ask'][AI_L1] === '예', JSON.stringify(aiAfter));
   await aiOpen({ dorm: true });
   const dormDone = { row: await aiRow('행복관'), n: await page.evaluate(() => (document.querySelector('[data-elig-open] b') || {}).textContent) };
   ok('  처지 답(기숙사 예)이 이미 있으면 묻지 않고 그 줄을 푼다(✓ · 남은 질문 2)', /r-ok/.test(dormDone.row) && dormDone.n === '2', JSON.stringify(dormDone));
