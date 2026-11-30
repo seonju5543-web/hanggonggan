@@ -3,7 +3,7 @@
  "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
  "school": "한양대학교",
  "key": "n1b3og5n",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "gate": {
   "name": "한양대학교 서울캠퍼스",
   "lat": 37.557575,
@@ -58,11 +58,11 @@
     "dist": 399,
     "desc": "",
     "reviews": {
-     "blog": 7622,
+     "blog": 7628,
      "cafe": 983,
      "latest": "2026-11-28"
     },
-    "studentPosts": 46,
+    "studentPosts": 47,
     "zone": "gate",
     "tags": [
      {
@@ -174,7 +174,7 @@
     "dist": 573,
     "desc": "",
     "reviews": {
-     "blog": 2193,
+     "blog": 2197,
      "cafe": 78,
      "latest": "2026-11-28"
     },
@@ -182,45 +182,20 @@
     "zone": "st:왕십리역",
     "tags": [
      {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 8,
-      "q": [
-       {
-        "text": "[왕십리/한양대 카페] 빈티지 엔틱 감성이 폭발하는 데이트 코스",
-        "url": "https://blog.naver.com/bbinni1/224438379156",
-        "date": "2026-10-11",
-        "src": "블로그"
-       },
-       {
-        "text": "☕️ 갈십리 / 왕십리 디저트가 맛있는 분위기좋은 카페",
-        "url": "https://blog.naver.com/eunjamig/224495938736",
-        "date": "2026-11-28",
-        "src": "블로그"
-       },
-       {
-        "text": "Cafe_ga10ri 왕십리 감성카페 추천 갈십리 커피 수제 디저트 맛집 안녕하세요 :) 오늘은 왕십리에서 분위기 좋은 카페로 유명한 ‘갈십리’",
-        "url": "https://blog.naver.com/daisy_je3un/224295693669",
-        "date": "2026-05-25",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
       "id": "study",
       "t": "카공하기 좋음",
       "n": 6,
       "q": [
        {
-        "text": "갈십리 이름부터 굉장히 독특한데 공부하기 좋은",
-        "url": "https://blog.naver.com/pokcamon/224398109601",
-        "date": "2026-09-02",
-        "src": "블로그"
-       },
-       {
         "text": "왕십리 갈십리 후기 작업하기 좋은 감성 카페 추천",
         "url": "https://blog.naver.com/daisy_je3un/224295693669",
         "date": "2026-05-25",
+        "src": "블로그"
+       },
+       {
+        "text": "갈십리 이름부터 굉장히 독특한데 공부하기 좋은",
+        "url": "https://blog.naver.com/pokcamon/224398109601",
+        "date": "2026-09-02",
         "src": "블로그"
        },
        {
@@ -257,6 +232,31 @@
       ]
      },
      {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[왕십리/한양대 카페] 빈티지 엔틱 감성이 폭발하는 데이트 코스",
+        "url": "https://blog.naver.com/bbinni1/224438379156",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리데이트 갈십리 커스터드 푸딩 아메리카노 솔직 후기",
+        "url": "https://blog.naver.com/mingnangstory/224328296018",
+        "date": "2026-06-26",
+        "src": "블로그"
+       },
+       {
+        "text": "갈십리 앤틱한 감성 실내 데이트",
+        "url": "https://cafe.naver.com/iambarbie/452890",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
       "id": "quiet",
       "t": "조용한 편",
       "n": 2,
@@ -276,7 +276,7 @@
       ]
      }
     ],
-    "summary": "데이트하기 좋고 공부하기 좋다는 글이 많아요",
+    "summary": "공부하기 좋고 디저트가 유명하다는 글이 많아요",
     "score": {
      "total": 84,
      "parts": {
@@ -302,8 +302,8 @@
     "dist": 729,
     "desc": "",
     "reviews": {
-     "blog": 1746,
-     "cafe": 2832,
+     "blog": 1750,
+     "cafe": 2829,
      "latest": "2026-11-26"
     },
     "studentPosts": 16,
@@ -421,7 +421,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 4,
+      "n": 3,
       "q": [
        {
         "text": "왕십리 카페 호말커피ㅣ레트로 감성 데이트 장소 추천",
@@ -627,33 +627,14 @@
         "src": "블로그"
        }
       ]
-     },
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "성동 왕십리역카페 라떼가 존맛탱 데이트 장소로 추천하는 나인헤",
-        "url": "https://blog.naver.com/namju0504/224455916488",
-        "date": "2026-10-27",
-        "src": "블로그"
-       },
-       {
-        "text": "저녁에는 야경좋은 통창 너머 풍경이 예쁜 왕십리카페 나인헤르츠(9HERTZ) 횽아가 왕십리 근방에 가게되면 한번씩 방문하는 카페 나인헤르츠 나…",
-        "url": "https://blog.naver.com/hoyekhy/224366454057",
-        "date": "2026-08-03",
-        "src": "블로그"
-       }
-      ]
      }
     ],
     "summary": "공부하기 좋고 콘센트 자리가 있다는 글이 많아요",
     "score": {
-     "total": 80,
+     "total": 79,
      "parts": {
       "pop": 24,
-      "fit": 25,
+      "fit": 24,
       "student": 12,
       "near": 9,
       "fresh": 10
@@ -678,13 +659,13 @@
      "cafe": 79,
      "latest": "2026-11-30"
     },
-    "studentPosts": 5,
+    "studentPosts": 6,
     "zone": "st:왕십리역",
     "tags": [
      {
       "id": "dessert",
       "t": "디저트가 유명함",
-      "n": 11,
+      "n": 12,
       "q": [
        {
         "text": "왕십리 디저트 맛집 작은어질인 왕십리역점 소금빵,크로와상 맛집",
@@ -702,31 +683,6 @@
         "text": "왕십리 카페 디저트 맛집 분위기 좋은 감성 카페 어질인 왕십리역점",
         "url": "https://blog.naver.com/taeotevil/224474084888",
         "date": "2026-11-12",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 6,
-      "q": [
-       {
-        "text": "역 근처 가장 힙하고 분위기 좋은 곳이라 평소 눈여겨보고 있었는데 늦은 시간까지 영업해서 평일 막차",
-        "url": "https://blog.naver.com/eeaeeol/224487171699",
-        "date": "2026-11-22",
-        "src": "블로그"
-       },
-       {
-        "text": "왕십리 카페 디저트 맛집 분위기 좋은 감성 카페 어질인 왕십리역점",
-        "url": "https://blog.naver.com/taeotevil/224474084888",
-        "date": "2026-11-12",
-        "src": "블로그"
-       },
-       {
-        "text": "왕십리역점 추천드려요 :)ㅎㅎㅎ #왕십리카페 #왕십리카페케이크 #왕십리케이크 #왕십리역카페 #왕십리디저트 #왕십리디저트카페 #왕십리케이크맛집 …",
-        "url": "https://blog.naver.com/thorworld607/224491986872",
-        "date": "2026-11-25",
         "src": "블로그"
        }
       ]
@@ -768,9 +724,28 @@
         "src": "카페"
        }
       ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "왕십리역점 추천드려요 :)ㅎㅎㅎ #왕십리카페 #왕십리카페케이크 #왕십리케이크 #왕십리역카페 #왕십리디저트 #왕십리디저트카페 #왕십리케이크맛집 …",
+        "url": "https://blog.naver.com/thorworld607/224491986872",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "친구랑 저녁을 먹고 카페 데이트를 하려고 왕십리역 근처 카페를 찾아보다가 어질 인 왕십리역점에 다녀왔어요",
+        "url": "https://blog.naver.com/hi1004--/224410967450",
+        "date": "2026-09-14",
+        "src": "블로그"
+       }
+      ]
      }
     ],
-    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "summary": "디저트가 유명하고 늦게까지 연다는 글이 많아요",
     "score": {
      "total": 78,
      "parts": {
@@ -796,8 +771,8 @@
     "dist": 1263,
     "desc": "",
     "reviews": {
-     "blog": 10794,
-     "cafe": 4809,
+     "blog": 10795,
+     "cafe": 4806,
      "latest": "2026-11-27"
     },
     "studentPosts": 5,
@@ -888,8 +863,8 @@
     "dist": 2082,
     "desc": "",
     "reviews": {
-     "blog": 14329,
-     "cafe": 181826,
+     "blog": 14335,
+     "cafe": 181775,
      "latest": "2026-11-25"
     },
     "studentPosts": 0,
@@ -898,7 +873,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 14,
+      "n": 13,
       "q": [
        {
         "text": "성수 대형카페 데이트｜분위기 좋은 하이라인 성수 프렌치토스트",
@@ -907,15 +882,15 @@
         "src": "블로그"
        },
        {
-        "text": "성수 카페 추천 분위기 좋고 카공 노트북 작업하기 딱인 디저트 맛",
-        "url": "https://blog.naver.com/life-_-designer/224423548728",
-        "date": "2026-09-27",
-        "src": "블로그"
-       },
-       {
         "text": "하이라인 성수카페 서울숲 데이트하기 좋은 디저트 맛집",
         "url": "https://blog.naver.com/eeunjane/224420397640",
         "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "ᐢ₎ 오늘도 77ㅣ무하세요 ~ ♡ #하이라인성수 #하이라인성수카페 #성수카페 #성수카페추천 #성수디저트 #성수프렌치토스트 #초당프렌치토스트 #…",
+        "url": "https://blog.naver.com/77imooya_/224459033902",
+        "date": "2026-10-30",
         "src": "블로그"
        }
       ]
@@ -1135,178 +1110,6 @@
     "top": true
    },
    {
-    "id": "ph87ory",
-    "name": "포레스트스터디카페 한양대점",
-    "category": "스터디카페",
-    "address": "서울특별시 성동구 사근동길 6 5층",
-    "tel": "",
-    "link": "https://foresthub.co.kr/",
-    "lat": 37.560151,
-    "lng": 127.042038,
-    "dist": 500,
-    "desc": "",
-    "reviews": {
-     "blog": 140,
-     "cafe": 64,
-     "latest": "2026-11-25"
-    },
-    "studentPosts": 43,
-    "zone": "st:왕십리역",
-    "tags": [
-     {
-      "id": "private",
-      "t": "프라이빗 공간 있음",
-      "n": 7,
-      "q": [
-       {
-        "text": "[서울/성동구] 한양대스터디룸｜포레스트스터디카페 한양대점",
-        "url": "https://blog.naver.com/somewhere_diary_/224402030132",
-        "date": "2026-09-07",
-        "src": "블로그"
-       },
-       {
-        "text": "포레스트스터디카페 한양대점 #한양대스터디룸 #왕십리스터디룸 #한양대스터디카페 #왕십리스터디카페 #과외장소",
-        "url": "https://blog.naver.com/is7717/224403292730",
-        "date": "2026-09-07",
-        "src": "블로그"
-       },
-       {
-        "text": "포레스트스터디카페 한양대점｜한양대 스터디룸",
-        "url": "https://blog.naver.com/eunvelyvely-/224407128547",
-        "date": "2026-09-10",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 5,
-      "q": [
-       {
-        "text": "포레스트 스터디카페 한양대점 한양대병원 후문 도보 1분 ⏰ 24시간 무인 운영 문의: [0507-1320-1166 ] #한양대스터디카페 #무인…",
-        "url": "https://blog.naver.com/gochang-farmer/224075876870",
-        "date": "2025-11-14",
-        "src": "블로그"
-       },
-       {
-        "text": "성동구 24시 스터디카페 추천 관리형 가격비교와 후기",
-        "url": "https://blog.naver.com/fqew5487/223650157520",
-        "date": "2024-11-07",
-        "src": "블로그"
-       },
-       {
-        "text": "24시간",
-        "url": "https://blog.naver.com/bigpicture9033/223180371037",
-        "date": "2023-08-10",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "study",
-      "t": "카공하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "왕십리역스터디카페 수험생이 혼자 공부하기 좋은 포레스트",
-        "url": "https://blog.naver.com/bl7775/224489826979",
-        "date": "2026-11-25",
-        "src": "블로그"
-       },
-       {
-        "text": "공부하기 좋은 한양대스터디카페 찾는다면",
-        "url": "https://blog.naver.com/greenhome76/223199579173",
-        "date": "2023-09-01",
-        "src": "블로그"
-       },
-       {
-        "text": "조용하게 공부하기 좋은 곳 /포레스트 스터티카페 한양대점",
-        "url": "https://blog.naver.com/radiant_x/223585767712",
-        "date": "2024-09-16",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "자전거길과 야경 ☑️ 카페거리",
-        "url": "https://cafe.naver.com/wecando7/11700450",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "자전거길과 야경 ✅ 카페거리",
-        "url": "https://cafe.naver.com/wecando7/11718448",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "야경 -카페거리 맛집,편집숍이 밀집한 '힙한 상권' 아이와 주말에 서울 숲을 산책하고 저녁엔 한강 야경을",
-        "url": "https://cafe.naver.com/wecando7/11700496",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "(가성비갑 키오스",
-        "url": "https://blog.naver.com/gosca88/223332591157",
-        "date": "2024-01-24",
-        "src": "블로그"
-       },
-       {
-        "text": "곳인 스터디 카페인데 진짜 가격도 가성비 좋고 한양대 근처라서 추천해 주고 싶어서 가져와봤습니당",
-        "url": "https://blog.naver.com/radiant_x/223585767712",
-        "date": "2024-09-16",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "students",
-      "t": "대학생이 많이 감",
-      "n": 2,
-      "q": [
-       {
-        "text": "~~~ #한양대스터디카페 #왕십리스터디카페 #포레스트스터디카페한양대점 #청소해봄 #에어컨 #대학생과외 #한양대과외 #한양대스터디룸 #왕십리스터…",
-        "url": "https://blog.naver.com/gochang-farmer/224074807195",
-        "date": "2025-11-13",
-        "src": "블로그"
-       },
-       {
-        "text": "간간이 보이는 신축원룸들과 리모델링 된 다가구 주택에는 한양대학생",
-        "url": "https://cafe.naver.com/towngtx1/27826",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "따로 앉는 공간이 있고 늦게까지 연다는 글이 많아요",
-    "score": {
-     "total": 67,
-     "parts": {
-      "pop": 5,
-      "fit": 25,
-      "student": 15,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 10,
-    "top": true
-   },
-   {
     "id": "p1vh3l7k",
     "name": "OCD 323",
     "category": "음식점>카페,디저트",
@@ -1406,8 +1209,8 @@
       "fresh": 10
      }
     },
-    "rank": 11,
-    "top": false
+    "rank": 10,
+    "top": true
    },
    {
     "id": "p1v8m3ax",
@@ -1431,7 +1234,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 7,
+      "n": 4,
       "q": [
        {
         "text": "성수동 감성카페 블루보틀 성수점｜딸과의 데이트",
@@ -1440,15 +1243,15 @@
         "src": "블로그"
        },
        {
-        "text": "성수 카페 추천 블루보틀 | 뚝섬역 근처 분위기 좋은 커피 맛집 | 블",
-        "url": "https://blog.naver.com/dj85166/224417953982",
-        "date": "2026-09-20",
-        "src": "블로그"
-       },
-       {
         "text": "️ [성수 카페] 서울숲 데이트 코스 붉은 벽돌 감성",
         "url": "https://blog.naver.com/line_memo/224439308709",
         "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "com/hyetoday52/224227950032 #성수블루보틀 #블루보틀성수 #성수카페 #성수카페추천 #성수동카페 #성수동카페추천 #성수커피…",
+        "url": "https://blog.naver.com/hyetoday52/224411434842",
+        "date": "2026-09-15",
         "src": "블로그"
        }
       ]
@@ -1496,9 +1299,29 @@
         "src": "블로그"
        }
       ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "비노체입니다 대기가 그리 길다던 블루보틀이 좀 한산해졌다는 얘기가 있어서 커피 맛 1도 모르지만",
+        "url": "https://cafe.naver.com/brompton/269565",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "특유의 파란색 병 모양 로고를 갖춘 이 카페는 현재 많은 고객분들이 줄 서서 기다리는 핫 플레이스 입니다",
+        "url": "https://cafe.naver.com/koreanteams/30",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
      }
     ],
-    "summary": "데이트하기 좋고 조용하다는 글이 많아요",
+    "summary": "데이트하기 좋고 조용하다는 글이 있어요",
     "score": {
      "total": 65,
      "parts": {
@@ -1509,7 +1332,7 @@
       "fresh": 10
      }
     },
-    "rank": 12,
+    "rank": 11,
     "top": false
    },
    {
@@ -1606,6 +1429,153 @@
       "fresh": 10
      }
     },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "ph87ory",
+    "name": "포레스트스터디카페 한양대점",
+    "category": "스터디카페",
+    "address": "서울특별시 성동구 사근동길 6 5층",
+    "tel": "",
+    "link": "https://foresthub.co.kr/",
+    "lat": 37.560151,
+    "lng": 127.042038,
+    "dist": 500,
+    "desc": "",
+    "reviews": {
+     "blog": 144,
+     "cafe": 64,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 43,
+    "zone": "st:왕십리역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "[서울/성동구] 한양대스터디룸｜포레스트스터디카페 한양대점",
+        "url": "https://blog.naver.com/somewhere_diary_/224402030132",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "포레스트스터디카페 한양대점 #한양대스터디룸 #왕십리스터디룸 #한양대스터디카페 #왕십리스터디카페 #과외장소",
+        "url": "https://blog.naver.com/is7717/224403292730",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "포레스트스터디카페 한양대점 #한양대스터디룸 #왕십리스터디룸 #한양대스터디카페 #왕십리스터디카페 #과외장소",
+        "url": "https://blog.naver.com/jm771781/224403293897",
+        "date": "2026-09-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "포레스트 스터디카페 한양대점 한양대병원 후문 도보 1분 ⏰ 24시간 무인 운영 문의: [0507-1320-1166 ] #한양대스터디카페 #무인…",
+        "url": "https://blog.naver.com/gochang-farmer/224075876870",
+        "date": "2025-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "성동구 24시 스터디카페 추천 관리형 가격비교와 후기",
+        "url": "https://blog.naver.com/fqew5487/223650157520",
+        "date": "2024-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간",
+        "url": "https://blog.naver.com/bigpicture9033/223180371037",
+        "date": "2023-08-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "왕십리역스터디카페 수험생이 혼자 공부하기 좋은 포레스트",
+        "url": "https://blog.naver.com/bl7775/224489826979",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "공부하기 좋은 한양대스터디카페 찾는다면",
+        "url": "https://blog.naver.com/greenhome76/223199579173",
+        "date": "2023-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하게 공부하기 좋은 곳 /포레스트 스터티카페 한양대점",
+        "url": "https://blog.naver.com/radiant_x/223585767712",
+        "date": "2024-09-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "(가성비갑 키오스",
+        "url": "https://blog.naver.com/gosca88/223332591157",
+        "date": "2024-01-24",
+        "src": "블로그"
+       },
+       {
+        "text": "곳인 스터디 카페인데 진짜 가격도 가성비 좋고 한양대 근처라서 추천해 주고 싶어서 가져와봤습니당",
+        "url": "https://blog.naver.com/radiant_x/223585767712",
+        "date": "2024-09-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "~~~ #한양대스터디카페 #왕십리스터디카페 #포레스트스터디카페한양대점 #청소해봄 #에어컨 #대학생과외 #한양대과외 #한양대스터디룸 #왕십리스터…",
+        "url": "https://blog.naver.com/gochang-farmer/224074807195",
+        "date": "2025-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "간간이 보이는 신축원룸들과 리모델링 된 다가구 주택에는 한양대학생",
+        "url": "https://cafe.naver.com/towngtx1/27826",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 5,
+      "fit": 23,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
     "rank": 13,
     "top": false
    },
@@ -1654,6 +1624,31 @@
       ]
      },
      {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "9만원 저렴해보이는 마법인가;; 서울드래곤시티 푸드 익스체인지 주소 : 서울",
+        "url": "https://blog.naver.com/last0523/224484788330",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "용산 서울드래곤시티 푸드익스체인지 뷔페 평일 런치 후기 가성비",
+        "url": "https://blog.naver.com/ehyeon/224435224784",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "다만 원두가 전보다 저렴해졌다",
+        "url": "https://cafe.naver.com/sjmoms/2214841",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
       "id": "study",
       "t": "카공하기 좋음",
       "n": 2,
@@ -1671,52 +1666,14 @@
         "src": "블로그"
        }
       ]
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "9만원 저렴해보이는 마법인가;; 서울드래곤시티 푸드 익스체인지 주소 : 서울",
-        "url": "https://blog.naver.com/last0523/224484788330",
-        "date": "2026-11-20",
-        "src": "블로그"
-       },
-       {
-        "text": "다만 원두가 전보다 저렴해졌다",
-        "url": "https://cafe.naver.com/sjmoms/2214841",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "오늘도 딸과의 데이트로 찾은 커피익스체인지 커피 애호가를 위해 올려본다",
-        "url": "https://blog.naver.com/the--sky/224478419902",
-        "date": "2026-11-16",
-        "src": "블로그"
-       },
-       {
-        "text": "간단하게 커피 한잔하고 싶을 때도 좋고 샌드위치와 함께 브런치를 즐기기에도 좋은곳이에요 바쁜 일상 속 잠깐의 여유 이런 소소한 시간이 참 좋네…",
-        "url": "https://blog.naver.com/qkrguswl94/224466541583",
-        "date": "2026-11-05",
-        "src": "블로그"
-       }
-      ]
      }
     ],
-    "summary": "자리가 넓고 공부하기 좋다는 글이 있어요",
+    "summary": "자리가 넓고 가성비가 좋다는 글이 있어요",
     "score": {
-     "total": 64,
+     "total": 61,
      "parts": {
       "pop": 29,
-      "fit": 16,
+      "fit": 13,
       "student": 3,
       "near": 6,
       "fresh": 10
@@ -1741,7 +1698,7 @@
      "cafe": 162,
      "latest": "2026-11-28"
     },
-    "studentPosts": 30,
+    "studentPosts": 31,
     "zone": "gate",
     "tags": [
      {
@@ -1790,13 +1747,38 @@
     "dist": 582,
     "desc": "",
     "reviews": {
-     "blog": 522,
+     "blog": 524,
      "cafe": 155,
-     "latest": "2026-11-29"
+     "latest": "2026-12-01"
     },
     "studentPosts": 22,
     "zone": "st:왕십리역",
     "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 7,
+      "q": [
+       {
+        "text": "[왕십리카페 / 루플레] 왕십리역 유일 수플레 팬케이크 맛집",
+        "url": "https://blog.naver.com/smartg1/224498829558",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리/한양대카페 루플레 수플레팬케이크 맛집",
+        "url": "https://blog.naver.com/bsimow21/224438233793",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "한양대 카페 루플레｜폭신한 수플레가 맛있는 왕십리 디저트 맛집",
+        "url": "https://blog.naver.com/seramimi/224429461974",
+        "date": "2026-10-02",
+        "src": "블로그"
+       }
+      ]
+     },
      {
       "id": "date",
       "t": "데이트하기 좋음",
@@ -1815,40 +1797,15 @@
         "src": "블로그"
        },
        {
-        "text": "#왕십리역카페 #왕십리디저트 #루플레 #왕십리데이트 #수플레맛집",
-        "url": "https://blog.naver.com/kkk6907qqq/224468047633",
-        "date": "2026-11-07",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "dessert",
-      "t": "디저트가 유명함",
-      "n": 6,
-      "q": [
-       {
-        "text": "왕십리/한양대카페 루플레 수플레팬케이크 맛집",
-        "url": "https://blog.naver.com/bsimow21/224438233793",
-        "date": "2026-10-11",
-        "src": "블로그"
-       },
-       {
-        "text": "한양대 카페 루플레｜폭신한 수플레가 맛있는 왕십리 디저트 맛집",
-        "url": "https://blog.naver.com/seramimi/224429461974",
-        "date": "2026-10-02",
-        "src": "블로그"
-       },
-       {
-        "text": "[ 왕십리 한양대 / 수플레 팬케이크 디저트맛집 ] '루플레' 디저트카",
-        "url": "https://blog.naver.com/zxsunje775/224404396451",
-        "date": "2026-09-08",
+        "text": "13 혜진 언니와 카페 데이트~ (라고 쓰고 발표 회의를 한다",
+        "url": "https://blog.naver.com/right_taegy0m/224499005693",
+        "date": "2026-12-01",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "데이트하기 좋고 디저트가 유명하다는 글이 많아요",
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
     "score": {
      "total": 60,
      "parts": {
@@ -1863,59 +1820,6 @@
     "top": false
    },
    {
-    "id": "psu600e",
-    "name": "타이파",
-    "category": "음식점>카페,디저트",
-    "address": "서울특별시 성동구 마조로 24 지하1층",
-    "tel": "",
-    "link": "http://pf.kakao.com/_XxkVmG",
-    "lat": 37.559831,
-    "lng": 127.041309,
-    "dist": 537,
-    "desc": "",
-    "reviews": {
-     "blog": 59015,
-     "cafe": 29399,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 0,
-    "zone": "st:왕십리역",
-    "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "타이파 그란데 전망대를 밤에 야경보러 다녀왔어요",
-        "url": "https://blog.naver.com/19840602/224472365936",
-        "date": "2026-11-11",
-        "src": "블로그"
-       },
-       {
-        "text": "그런데 폭풍 업데이트 되는 발레웨어를 보고",
-        "url": "https://cafe.naver.com/leotardlovers/342787",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "데이트하기 좋다는 글이 있어요",
-    "score": {
-     "total": 58,
-     "parts": {
-      "pop": 33,
-      "fit": 3,
-      "student": 0,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 17,
-    "top": false
-   },
-   {
     "id": "p2l04id",
     "name": "뜨아아아커피집",
     "category": "음식점>카페,디저트",
@@ -1927,7 +1831,7 @@
     "dist": 1069,
     "desc": "",
     "reviews": {
-     "blog": 44410,
+     "blog": 44427,
      "cafe": 5428,
      "latest": "2026-11-30"
     },
@@ -1937,7 +1841,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 16,
+      "n": 13,
       "q": [
        {
         "text": "행당동맛집 #행당동데이트 #한옥카페 #왕십리한옥카페 #왕십리커피 #왕십리역커피 #뜨아아아커피집 모든 사진과 글의 무단 복제",
@@ -1947,14 +1851,14 @@
        },
        {
         "text": "왕십리카페 #왕십리역디저트카페 #왕십리역디저트 #왕십리역데이트 #행당동카페 #왕십리역맛집 #왕십리맛집 #행당동맛집 #행당동데이트 #한옥카페 #…",
-        "url": "https://blog.naver.com/jellybeangu/224489644007",
-        "date": "2026-11-24",
+        "url": "https://blog.naver.com/garfille/224498958478",
+        "date": "2026-11-30",
         "src": "블로그"
        },
        {
         "text": "왕십리카페 #왕십리역디저트카페 #왕십리역디저트 #왕십리역데이트 #행당동카페 #왕십리역맛집 #왕십리맛집 #행당동맛집 #행당동데이트 #한옥카페 #…",
-        "url": "https://blog.naver.com/moments301/224440257541",
-        "date": "2026-10-13",
+        "url": "https://blog.naver.com/jellybeangu/224489644007",
+        "date": "2026-11-24",
         "src": "블로그"
        }
       ]
@@ -1971,7 +1875,7 @@
       "fresh": 10
      }
     },
-    "rank": 18,
+    "rank": 17,
     "top": false
    },
    {
@@ -1986,7 +1890,7 @@
     "dist": 1109,
     "desc": "",
     "reviews": {
-     "blog": 328,
+     "blog": 327,
      "cafe": 14,
      "latest": "2026-11-29"
     },
@@ -2096,14 +2000,8 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 3,
+      "n": 2,
       "q": [
-       {
-        "text": "분위기 좋은 공간에서 달콤한 디저트와 커피를 함께 즐기고 싶을 때 다시 찾고 싶은 왕십리역카페 프롬하츠커피 성동구청점이었습니다",
-        "url": "https://blog.naver.com/soso_diary_618/224497219264",
-        "date": "2026-11-29",
-        "src": "블로그"
-       },
        {
         "text": "(대형 왕십리역카페) 프롬하츠커피 성동구청점 데이트 디저트 커피",
         "url": "https://blog.naver.com/wjdtndyd122/224477244687",
@@ -2130,7 +2028,7 @@
       "fresh": 10
      }
     },
-    "rank": 19,
+    "rank": 18,
     "top": false
    },
    {
@@ -2221,6 +2119,39 @@
       "fresh": 10
      }
     },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "psu600e",
+    "name": "타이파",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 성동구 마조로 24 지하1층",
+    "tel": "",
+    "link": "http://pf.kakao.com/_XxkVmG",
+    "lat": 37.559831,
+    "lng": 127.041309,
+    "dist": 537,
+    "desc": "",
+    "reviews": {
+     "blog": 59022,
+     "cafe": 29404,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:왕십리역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
     "rank": 20,
     "top": false
    },
@@ -2236,17 +2167,17 @@
     "dist": 659,
     "desc": "",
     "reviews": {
-     "blog": 812,
+     "blog": 811,
      "cafe": 58,
      "latest": "2026-11-24"
     },
-    "studentPosts": 17,
+    "studentPosts": 16,
     "zone": "st:왕십리역",
     "tags": [
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 4,
+      "n": 3,
       "q": [
        {
         "text": "20261101: 왕십리 베이커리 추천 ｜ 가성비 좋은 동네 빵집 뺑드미(PAIN",
@@ -2261,9 +2192,9 @@
         "src": "블로그"
        },
        {
-        "text": "왕십리 빵집 뺑드미 한양대생 추억의 베이비슈 맛집 가성비까지 최",
-        "url": "https://blog.naver.com/hw981004/224393967117",
-        "date": "2026-08-29",
+        "text": "뺑드미 왕십리 한양대앞 맛있고 가성비있는 빵집",
+        "url": "https://blog.naver.com/brett13/224227436065",
+        "date": "2026-03-24",
         "src": "블로그"
        }
       ]
@@ -2295,7 +2226,7 @@
     "dist": 1604,
     "desc": "",
     "reviews": {
-     "blog": 1522,
+     "blog": 1525,
      "cafe": 243,
      "latest": "2026-11-28"
     },
@@ -2386,8 +2317,8 @@
     "dist": 1241,
     "desc": "",
     "reviews": {
-     "blog": 70023,
-     "cafe": 183591,
+     "blog": 70036,
+     "cafe": 183592,
      "latest": "2026-11-30"
     },
     "studentPosts": 0,
@@ -2420,7 +2351,7 @@
     "desc": "",
     "reviews": {
      "blog": 1741,
-     "cafe": 2207,
+     "cafe": 2208,
      "latest": "2026-11-30"
     },
     "studentPosts": 0,
@@ -2429,7 +2360,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 14,
+      "n": 12,
       "q": [
        {
         "text": "[성수 서울숲 카페] 성수 가을 데이트 추천 꽃 한 송이 주는 서울숲",
@@ -2556,7 +2487,7 @@
     "dist": 1793,
     "desc": "",
     "reviews": {
-     "blog": 15826,
+     "blog": 15830,
      "cafe": 967,
      "latest": "2026-11-30"
     },
@@ -2660,7 +2591,7 @@
     "dist": 539,
     "desc": "",
     "reviews": {
-     "blog": 263,
+     "blog": 267,
      "cafe": 105,
      "latest": "2026-11-29"
     },
@@ -2732,15 +2663,15 @@
       "n": 13,
       "q": [
        {
-        "text": "실내 데이트 추천 왕십리 보드게임카페 '레드버튼 한양대점'",
-        "url": "https://blog.naver.com/hyenilog_/224481010282",
-        "date": "2026-11-17",
-        "src": "블로그"
-       },
-       {
         "text": "#한양대보드게임카페 #한양대놀거리 #한양대데이트 #왕십리보드게임카페 #왕십리놀거리 #레드버튼한양대점 #한양대실내데이트 진짜 허니감자는 너무맛도…",
         "url": "https://blog.naver.com/gumomo_/224460555542",
         "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "실내 데이트 추천 왕십리 보드게임카페 '레드버튼 한양대점'",
+        "url": "https://blog.naver.com/hyenilog_/224481010282",
+        "date": "2026-11-17",
         "src": "블로그"
        },
        {
@@ -2769,9 +2700,9 @@
         "src": "블로그"
        },
        {
-        "text": "내부 게임룸 이 동영상 보시면 전체적으로 아주 잘 보입니다 다락방",
-        "url": "https://blog.naver.com/52525__/224128909483",
-        "date": "2025-12-31",
+        "text": "신발 벗고 커튼 열고 들어가는 방식이라 프라이빗하게 게임을 즐기기 딱 좋았습니다",
+        "url": "https://blog.naver.com/pr9821/224420324783",
+        "date": "2026-09-22",
         "src": "블로그"
        }
       ]
@@ -2803,7 +2734,7 @@
     "dist": 2044,
     "desc": "",
     "reviews": {
-     "blog": 3744,
+     "blog": 3745,
      "cafe": 236,
      "latest": "2026-11-30"
     },
@@ -2838,7 +2769,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 14,
+      "n": 13,
       "q": [
        {
         "text": "성수역카페 거리 아쿠아산타 성수 크리스마스 기념일 딸기케이크",
@@ -3109,7 +3040,7 @@
     "dist": 1022,
     "desc": "",
     "reviews": {
-     "blog": 199,
+     "blog": 197,
      "cafe": 157,
      "latest": "2026-10-30"
     },
@@ -3176,150 +3107,6 @@
     "top": false
    },
    {
-    "id": "pk3ynpe",
-    "name": "파리바게뜨 왕십리역사점",
-    "category": "카페,디저트>베이커리",
-    "address": "서울특별시 성동구 왕십리광장로 17 왕십리 민자역사 지상 2층",
-    "tel": "",
-    "link": "https://www.paris.co.kr/",
-    "lat": 37.561409,
-    "lng": 127.038481,
-    "dist": 840,
-    "desc": "",
-    "reviews": {
-     "blog": 285,
-     "cafe": 667,
-     "latest": "2026-11-28"
-    },
-    "studentPosts": 2,
-    "zone": "st:왕십리역",
-    "tags": [],
-    "summary": "",
-    "score": {
-     "total": 42,
-     "parts": {
-      "pop": 17,
-      "fit": 0,
-      "student": 6,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 34,
-    "top": false
-   },
-   {
-    "id": "pk0fnph",
-    "name": "어거스트 칠사일",
-    "category": "음식점>카페,디저트",
-    "address": "서울특별시 성동구 마조로9길 6-3 1층",
-    "tel": "",
-    "link": "https://www.instagram.com/aug.741?igsh=MWl5Y3lzNG5ycjNsMg%3D%3D&utm_source=qr",
-    "lat": 37.561396,
-    "lng": 127.040841,
-    "dist": 668,
-    "desc": "",
-    "reviews": {
-     "blog": 15,
-     "cafe": 0,
-     "latest": "2026-11-01"
-    },
-    "studentPosts": 4,
-    "zone": "st:왕십리역",
-    "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "이웃님들 안녕하세요 #왕십리카페 #왕십리베이커리 #왕십리빵집 새로생긴 왕십리 카페 어거스트칠사일에 다녀왔어요 빵이 다양하고 내부공간도 엄청 커…",
-        "url": "https://blog.naver.com/j_co14/223500051165",
-        "date": "2024-07-03",
-        "src": "블로그"
-       },
-       {
-        "text": "[왕십리역베이커리카페] 애견동반이 가능한 분위기 좋고 빵이 맛있",
-        "url": "https://blog.naver.com/kglee1004/223868515586",
-        "date": "2025-05-17",
-        "src": "블로그"
-       },
-       {
-        "text": "왕십리카페 ㅣ분위기 좋은 브런치 카페 어거스트 칠사일 내돈내산",
-        "url": "https://blog.naver.com/snflqkr6742/224226417972",
-        "date": "2026-03-24",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "dessert",
-      "t": "디저트가 유명함",
-      "n": 2,
-      "q": [
-       {
-        "text": "[왕십리역베이커리카페] 애견동반이 가능한 분위기 좋고 빵이 맛있",
-        "url": "https://blog.naver.com/kglee1004/223868515586",
-        "date": "2025-05-17",
-        "src": "블로그"
-       },
-       {
-        "text": "왕십리역 카페 추천 어거스트칠사일 디저트맛집 / 내돈내산",
-        "url": "https://blog.naver.com/youngfulday/223596385960",
-        "date": "2024-09-25",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "데이트하기 좋고 디저트가 유명하다는 글이 있어요",
-    "score": {
-     "total": 42,
-     "parts": {
-      "pop": 1,
-      "fit": 10,
-      "student": 12,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 35,
-    "top": false
-   },
-   {
-    "id": "p10ndt5",
-    "name": "배스킨라빈스 왕십리역사",
-    "category": "카페,디저트>아이스크림",
-    "address": "서울특별시 성동구 왕십리광장로 17",
-    "tel": "",
-    "link": "http://www.baskinrobbins.co.kr/",
-    "lat": 37.561408,
-    "lng": 127.038482,
-    "dist": 840,
-    "desc": "",
-    "reviews": {
-     "blog": 337,
-     "cafe": 703,
-     "latest": "2026-11-27"
-    },
-    "studentPosts": 1,
-    "zone": "st:왕십리역",
-    "tags": [],
-    "summary": "",
-    "score": {
-     "total": 40,
-     "parts": {
-      "pop": 18,
-      "fit": 0,
-      "student": 3,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 36,
-    "top": false
-   },
-   {
     "id": "p1qvv7fk",
     "name": "던킨 왕십리민자역사점",
     "category": "카페,디저트>도넛",
@@ -3362,14 +3149,152 @@
         "src": "블로그"
        }
       ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "왕십리 / 청첩장모임 하기 대 추천 [아웃백 왕십리역점 ] 저렴하게",
+        "url": "https://blog.naver.com/1004ymes/224443176100",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "현대카드 어플로 확인하면 늘 쿠폰이 들어와 있는데 다행히 운이 좋게도 대상 매장에 왕십리민자역사점이 포함되어있어서 이번에도 저렴하게 도너츠랑 …",
+        "url": "https://cafe.naver.com/directwedding/5982728",
+        "date": "",
+        "src": "카페"
+       }
+      ]
      }
     ],
-    "summary": "데이트하기 좋다는 글이 있어요",
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 6,
+      "fit": 6,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "pk3ynpe",
+    "name": "파리바게뜨 왕십리역사점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 성동구 왕십리광장로 17 왕십리 민자역사 지상 2층",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.561409,
+    "lng": 127.038481,
+    "dist": 840,
+    "desc": "",
+    "reviews": {
+     "blog": 285,
+     "cafe": 667,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "st:왕십리역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 17,
+      "fit": 0,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "p10ndt5",
+    "name": "배스킨라빈스 왕십리역사",
+    "category": "카페,디저트>아이스크림",
+    "address": "서울특별시 성동구 왕십리광장로 17",
+    "tel": "",
+    "link": "http://www.baskinrobbins.co.kr/",
+    "lat": 37.561408,
+    "lng": 127.038482,
+    "dist": 840,
+    "desc": "",
+    "reviews": {
+     "blog": 337,
+     "cafe": 703,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:왕십리역",
+    "tags": [],
+    "summary": "",
     "score": {
      "total": 40,
      "parts": {
-      "pop": 6,
-      "fit": 3,
+      "pop": 18,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "pk0fnph",
+    "name": "어거스트 칠사일",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 성동구 마조로9길 6-3 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/aug.741?igsh=MWl5Y3lzNG5ycjNsMg%3D%3D&utm_source=qr",
+    "lat": 37.561396,
+    "lng": 127.040841,
+    "dist": 668,
+    "desc": "",
+    "reviews": {
+     "blog": 15,
+     "cafe": 0,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 4,
+    "zone": "st:왕십리역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "[왕십리역베이커리카페] 애견동반이 가능한 분위기 좋고 빵이 맛있",
+        "url": "https://blog.naver.com/kglee1004/223868515586",
+        "date": "2025-05-17",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리역 카페 추천 어거스트칠사일 디저트맛집 / 내돈내산",
+        "url": "https://blog.naver.com/youngfulday/223596385960",
+        "date": "2024-09-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 1,
+      "fit": 7,
       "student": 12,
       "near": 9,
       "fresh": 10
@@ -3423,7 +3348,7 @@
     "dist": 1024,
     "desc": "",
     "reviews": {
-     "blog": 320,
+     "blog": 324,
      "cafe": 70,
      "latest": "2026-11-26"
     },
@@ -3498,6 +3423,92 @@
     "top": false
    },
    {
+    "id": "prqcz2g",
+    "name": "본노엘 성수본점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 성동구 상원길 64 1층",
+    "tel": "",
+    "link": "https://s.baemin.com/9tb.l4vko",
+    "lat": 37.549707,
+    "lng": 127.048023,
+    "dist": 883,
+    "desc": "",
+    "reviews": {
+     "blog": 316,
+     "cafe": 33,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:한양대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "25 라보미랑성수데이트 와중에아이폰1세대색감너무이쁘고요",
+        "url": "https://blog.naver.com/a_chtshd/224141906065",
+        "date": "2026-01-10",
+        "src": "블로그"
+       },
+       {
+        "text": "생활의 달인 맛집 리스트(2)- 업데이트(2024",
+        "url": "https://blog.naver.com/00han1004/223507437009",
+        "date": "2024-07-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 8,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 41,
+    "top": false
+   },
+   {
+    "id": "p1bwkao3",
+    "name": "파리바게뜨 답십리역점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 성동구 천호대로 312 태광빌딩1층",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.565068,
+    "lng": 127.054581,
+    "dist": 1085,
+    "desc": "",
+    "reviews": {
+     "blog": 340,
+     "cafe": 245,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 42,
+    "top": false
+   },
+   {
     "id": "pni5y3l",
     "name": "스터디카페더딩글 답십리",
     "category": "스터디카페",
@@ -3569,99 +3580,13 @@
     ],
     "summary": "공부하기 좋고 프라이빗한 공간이 있다는 글이 있어요",
     "score": {
-     "total": 31,
+     "total": 26,
      "parts": {
       "pop": 2,
       "fit": 10,
       "student": 3,
       "near": 6,
-      "fresh": 10
-     }
-    },
-    "rank": 41,
-    "top": false
-   },
-   {
-    "id": "prqcz2g",
-    "name": "본노엘 성수본점",
-    "category": "카페,디저트>베이커리",
-    "address": "서울특별시 성동구 상원길 64 1층",
-    "tel": "",
-    "link": "https://s.baemin.com/9tb.l4vko",
-    "lat": 37.549707,
-    "lng": 127.048023,
-    "dist": 883,
-    "desc": "",
-    "reviews": {
-     "blog": 315,
-     "cafe": 33,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 0,
-    "zone": "st:한양대역",
-    "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "25 라보미랑성수데이트 와중에아이폰1세대색감너무이쁘고요",
-        "url": "https://blog.naver.com/a_chtshd/224141906065",
-        "date": "2026-01-10",
-        "src": "블로그"
-       },
-       {
-        "text": "생활의 달인 맛집 리스트(2)- 업데이트(2024",
-        "url": "https://blog.naver.com/00han1004/223507437009",
-        "date": "2024-07-10",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "데이트하기 좋다는 글이 있어요",
-    "score": {
-     "total": 30,
-     "parts": {
-      "pop": 8,
-      "fit": 3,
-      "student": 0,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 42,
-    "top": false
-   },
-   {
-    "id": "p1bwkao3",
-    "name": "파리바게뜨 답십리역점",
-    "category": "카페,디저트>베이커리",
-    "address": "서울특별시 성동구 천호대로 312 태광빌딩1층",
-    "tel": "",
-    "link": "https://www.paris.co.kr/",
-    "lat": 37.565068,
-    "lng": 127.054581,
-    "dist": 1085,
-    "desc": "",
-    "reviews": {
-     "blog": 340,
-     "cafe": 245,
-     "latest": "2026-11-28"
-    },
-    "studentPosts": 0,
-    "zone": "etc",
-    "tags": [],
-    "summary": "",
-    "score": {
-     "total": 28,
-     "parts": {
-      "pop": 12,
-      "fit": 0,
-      "student": 0,
-      "near": 6,
-      "fresh": 10
+      "fresh": 5
      }
     },
     "rank": 43,
@@ -3689,31 +3614,6 @@
     "zone": "st:왕십리역",
     "tags": [
      {
-      "id": "solo",
-      "t": "혼밥하기 좋음",
-      "n": 7,
-      "q": [
-       {
-        "text": "한양대 혼밥하기 좋은 핵밥 일본 가정식 덮밥 라멘",
-        "url": "https://blog.naver.com/hgtrf/224385529563",
-        "date": "2026-08-21",
-        "src": "블로그"
-       },
-       {
-        "text": "☺️ #핵밥 #핵밥한양대점 #한양대맛집 #한양대혼밥 #왕십리맛집 #왕십리혼밥 #항정살덮밥 #항정살덮밥정식 #고기덮밥맛집 #한양대점심 #한양대데…",
-        "url": "https://blog.naver.com/gingerbread98/224211696917",
-        "date": "2026-03-11",
-        "src": "블로그"
-       },
-       {
-        "text": "[안산] 핵밥 안산한양대점: 한양대 에리카 혼밥 맛집",
-        "url": "https://blog.naver.com/sunstar5475/224212761024",
-        "date": "2026-03-11",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
       "id": "cheap",
       "t": "가성비 좋음",
       "n": 6,
@@ -3734,6 +3634,31 @@
         "text": "가성비 좋게 즐기는 한우대창덮밥 | 왕십리 한양대 맛집 핵밥",
         "url": "https://blog.naver.com/singbbanggle/223697353751",
         "date": "2024-12-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "한양대 혼밥하기 좋은 핵밥 일본 가정식 덮밥 라멘",
+        "url": "https://blog.naver.com/hgtrf/224385529563",
+        "date": "2026-08-21",
+        "src": "블로그"
+       },
+       {
+        "text": "☺️ #핵밥 #핵밥한양대점 #한양대맛집 #한양대혼밥 #왕십리맛집 #왕십리혼밥 #항정살덮밥 #항정살덮밥정식 #고기덮밥맛집 #한양대점심 #한양대데…",
+        "url": "https://blog.naver.com/gingerbread98/224211696917",
+        "date": "2026-03-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[안산] 핵밥 안산한양대점: 한양대 에리카 혼밥 맛집",
+        "url": "https://blog.naver.com/sunstar5475/224212761024",
+        "date": "2026-03-11",
         "src": "블로그"
        }
       ]
@@ -3808,7 +3733,7 @@
       ]
      }
     ],
-    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
     "score": {
      "total": 80,
      "parts": {
@@ -3834,7 +3759,7 @@
     "dist": 611,
     "desc": "",
     "reviews": {
-     "blog": 19248,
+     "blog": 19249,
      "cafe": 3172,
      "latest": "2026-11-30"
     },
@@ -4013,7 +3938,7 @@
      "cafe": 166,
      "latest": "2026-11-30"
     },
-    "studentPosts": 23,
+    "studentPosts": 22,
     "zone": "st:왕십리역",
     "tags": [
      {
@@ -4054,15 +3979,15 @@
         "src": "블로그"
        },
        {
-        "text": "왕십리 마라탕 맛집 마쿠마라탕 가성비 최고",
-        "url": "https://blog.naver.com/soddomeog/224160769239",
-        "date": "2026-01-26",
-        "src": "블로그"
-       },
-       {
         "text": "가성비 사이드를 찾으시는 분 위생을 중요하게 생각하시는 분 왕십리/한양대 근처 맛집을 찾는 분 마라 특유의 향 때문에 도전하기 망설여졌던 입문…",
         "url": "https://blog.naver.com/dltnals0811/224322484322",
         "date": "2026-06-21",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리역 한양대 가성비 좋은 마라탕맛집 마쿠마라탕 꿔바로우 미",
+        "url": "https://blog.naver.com/911dizzy/224317743256",
+        "date": "2026-06-17",
         "src": "블로그"
        }
       ]
@@ -4138,8 +4063,8 @@
     "dist": 423,
     "desc": "",
     "reviews": {
-     "blog": 2991,
-     "cafe": 630,
+     "blog": 2992,
+     "cafe": 631,
      "latest": "2026-11-29"
     },
     "studentPosts": 48,
@@ -4241,7 +4166,7 @@
     "dist": 957,
     "desc": "",
     "reviews": {
-     "blog": 1659,
+     "blog": 1660,
      "cafe": 46,
      "latest": "2026-11-30"
     },
@@ -4350,8 +4275,8 @@
     "dist": 548,
     "desc": "",
     "reviews": {
-     "blog": 134758,
-     "cafe": 37205,
+     "blog": 134770,
+     "cafe": 37206,
      "latest": "2026-11-30"
     },
     "studentPosts": 4,
@@ -4389,59 +4314,6 @@
      }
     },
     "rank": 7,
-    "top": true
-   },
-   {
-    "id": "pr2z33x",
-    "name": "우동가조쿠",
-    "category": "음식점>일식>우동,소바",
-    "address": "서울특별시 성동구 왕십리로 215-1",
-    "tel": "",
-    "link": "https://kazoku.co.kr",
-    "lat": 37.556772,
-    "lng": 127.042941,
-    "dist": 342,
-    "desc": "",
-    "reviews": {
-     "blog": 11463,
-     "cafe": 603,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 9,
-    "zone": "gate",
-    "tags": [
-     {
-      "id": "solo",
-      "t": "혼밥하기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "신촌 맛집 혼밥하기 좋은 신촌 우동맛집 우동가조쿠",
-        "url": "https://blog.naver.com/kq204/224483536250",
-        "date": "2026-11-19",
-        "src": "블로그"
-       },
-       {
-        "text": "신촌 혼밥 맛집 우동가조쿠 신촌점 | 일본식 우동 맛집",
-        "url": "https://blog.naver.com/dlwpdii/224440107972",
-        "date": "2026-10-13",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "혼밥하기 좋다는 글이 있어요",
-    "score": {
-     "total": 74,
-     "parts": {
-      "pop": 30,
-      "fit": 7,
-      "student": 15,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 8,
     "top": true
    },
    {
@@ -4494,7 +4366,7 @@
       "fresh": 10
      }
     },
-    "rank": 9,
+    "rank": 8,
     "top": true
    },
    {
@@ -4509,7 +4381,7 @@
     "dist": 697,
     "desc": "",
     "reviews": {
-     "blog": 6113,
+     "blog": 6104,
      "cafe": 436,
      "latest": "2026-11-27"
     },
@@ -4578,7 +4450,7 @@
       "fresh": 10
      }
     },
-    "rank": 10,
+    "rank": 9,
     "top": true
    },
    {
@@ -4656,8 +4528,8 @@
       "fresh": 10
      }
     },
-    "rank": 11,
-    "top": false
+    "rank": 10,
+    "top": true
    },
    {
     "id": "p1j5wwu5",
@@ -4791,6 +4663,59 @@
       "fresh": 10
      }
     },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pr2z33x",
+    "name": "우동가조쿠",
+    "category": "음식점>일식>우동,소바",
+    "address": "서울특별시 성동구 왕십리로 215-1",
+    "tel": "",
+    "link": "https://kazoku.co.kr",
+    "lat": 37.556772,
+    "lng": 127.042941,
+    "dist": 342,
+    "desc": "",
+    "reviews": {
+     "blog": 11466,
+     "cafe": 603,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 9,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주터미널 근처 가경동 우동가조쿠 24시간 숙성 면발과 돈카츠 가",
+        "url": "https://blog.naver.com/shimadzu0513/224486432933",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 숙성 자가제면 사누키 우동부터 장어덮밥까지",
+        "url": "https://blog.naver.com/mzmz99999/224491981199",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 30,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
     "rank": 12,
     "top": false
    },
@@ -4816,14 +4741,8 @@
      {
       "id": "wait",
       "t": "웨이팅 있을 때가 있음",
-      "n": 13,
+      "n": 14,
       "q": [
-       {
-        "text": "뚝섬역 맛집 훼미리손칼국수보쌈 | 웨이팅 맛집의 보쌈정식 솔직 후",
-        "url": "https://blog.naver.com/jeongmiinji/224493847474",
-        "date": "2026-11-27",
-        "src": "블로그"
-       },
        {
         "text": "[뚝섬/서울숲/성수] 웨이팅 노포 맛집 > 보쌈",
         "url": "https://blog.naver.com/salido112/224495673526",
@@ -4831,9 +4750,15 @@
         "src": "블로그"
        },
        {
-        "text": "성수 훼미리손칼국수보쌈 보쌈정식에 칼국수까지 줄서는 맛집 후기",
-        "url": "https://blog.naver.com/hanip_record/224497914873",
-        "date": "2026-11-30",
+        "text": "뚝섬역 맛집 훼미리손칼국수보쌈 | 웨이팅 맛집의 보쌈정식 솔직 후",
+        "url": "https://blog.naver.com/jeongmiinji/224493847474",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "성수 훼미리손칼국수보쌈｜토요일 마감 30분 전에 들어가서 웨이팅",
+        "url": "https://blog.naver.com/ruddus8464/224496406102",
+        "date": "2026-11-29",
         "src": "블로그"
        }
       ],
@@ -4867,14 +4792,8 @@
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 4,
+      "n": 3,
       "q": [
-       {
-        "text": "성수 맛집 훼미리손칼국수보쌈 보쌈정식 15000원 칼국수 후기 성수에서 보쌈정식 한 끼를 푸짐하게 먹고 싶을 때 떠오르는 곳",
-        "url": "https://blog.naver.com/bymin0418/224451529208",
-        "date": "2026-10-24",
-        "src": "블로그"
-       },
        {
         "text": "2대째 이어 운영중인 한식당으로 푸짐하게 즐기는 보쌈정식이 제일 인기 있습니다",
         "url": "https://blog.naver.com/trivialroundofdailyl/224424455181",
@@ -4884,6 +4803,12 @@
        {
         "text": "저희가 주문한 음식은 보쌈정식이었는데 보쌈에 칼국수에 밥까지 푸짐해서 친구랑 넘넘 맛나게 먹었어요",
         "url": "https://cafe.naver.com/ek812/7633",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "날씨가 쌀쌀해지면 꼭 생각나는 곳이에요~ 훼미리손칼국수보쌈은 이렇게 추운날 사람 많아지더라고요~ㅎ 보쌈정식을 주문하면 밥과 보쌈이 푸짐하게 나…",
+        "url": "https://cafe.naver.com/jm7049/109779",
         "date": "",
         "src": "카페"
        }
@@ -4935,8 +4860,8 @@
     "dist": 633,
     "desc": "",
     "reviews": {
-     "blog": 197066,
-     "cafe": 130386,
+     "blog": 197083,
+     "cafe": 130392,
      "latest": "2026-11-30"
     },
     "studentPosts": 5,
@@ -4957,6 +4882,154 @@
     "top": false
    },
    {
+    "id": "p122bg1j",
+    "name": "스시도쿠 카미동 왕십리본점",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 성동구 왕십리로 295 2층 스시도쿠 카미동",
+    "tel": "",
+    "link": "https://www.instagram.com/sushidoku2014/",
+    "lat": 37.560455,
+    "lng": 127.03577,
+    "dist": 1014,
+    "desc": "",
+    "reviews": {
+     "blog": 3120,
+     "cafe": 24,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:왕십리역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "푸짐한 카이센동 먹고 온",
+        "url": "https://blog.naver.com/jhsol9764/224423935761",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "신선 푸짐 양많은 카이센동",
+        "url": "https://blog.naver.com/godbewithu/224401931656",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "카미동 왕십리본점에서 푸짐한 한 끼를 즐기고 왔답니다",
+        "url": "https://blog.naver.com/twinkleeun912/224445752465",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#오늘뭐먹지 #스시도쿠카미동왕십리본점 #왕십리맛집 #왕십리점심 #왕십리역맛집 #왕십리카이센동 #왕십리덮밥 #왕십리일식 #왕십리혼밥 #왕십리데이…",
+        "url": "https://blog.naver.com/walo0909/224486217109",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘도 방문해 주셔서 감사합니다~ #왕십리맛집 #왕십리점심 #왕십리역맛집 #왕십리카이센동 #왕십리덮밥 #왕십리일식 #왕십리혼밥 #스시도쿠 #카…",
+        "url": "https://blog.naver.com/coffee_1001/224468399415",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리본점' 꼭 한번 들러보세요 ❤️ #왕십리맛집 #왕십리점심 #왕십리역맛집 #왕십리카이센동 #왕십리덮밥 #왕십리일식 #왕십리혼밥 #스시도쿠카…",
+        "url": "https://blog.naver.com/smartg1/224475760396",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/two_of_line/224474474659",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅은 지루하니 꼭 예약하고 가시구요 데이트맛집으로 왕추천입니당",
+        "url": "https://cafe.naver.com/directwedding/5827928",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "신선하고 고급진 카이센동 맛집이라 대기가 길다는 소문을 듣고 오픈런",
+        "url": "https://cafe.naver.com/directwedding/5927937",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학가 감성 가성비 초밥",
+        "url": "https://cafe.naver.com/onmirclub/7003",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "신선함과 가성비 모두 잡는 선택 기준 정리",
+        "url": "https://cafe.naver.com/2matzip/1102",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "스시도쿠 카미동 왕십리본점 위치: 서울 성동구 왕십리로 295 2층 ⏰ 영업시간: 매일 11:30 ~ 22:00 전화번호: 0507-1312-…",
+        "url": "https://blog.naver.com/newnany/224484261043",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅은 지루하니 꼭 예약하고 가시구요 데이트맛집으로 왕추천입니당",
+        "url": "https://cafe.naver.com/directwedding/5827928",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 24,
+      "fit": 24,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
     "id": "pu1gfg6",
     "name": "샐피",
     "category": "음식점>피자",
@@ -4968,8 +5041,8 @@
     "dist": 586,
     "desc": "",
     "reviews": {
-     "blog": 375062,
-     "cafe": 131928,
+     "blog": 375108,
+     "cafe": 131934,
      "latest": "2026-11-27"
     },
     "studentPosts": 2,
@@ -5012,7 +5085,7 @@
       "fresh": 10
      }
     },
-    "rank": 15,
+    "rank": 16,
     "top": false
    },
    {
@@ -5134,135 +5207,6 @@
       "fresh": 10
      }
     },
-    "rank": 16,
-    "top": false
-   },
-   {
-    "id": "p122bg1j",
-    "name": "스시도쿠 카미동 왕십리본점",
-    "category": "음식점>일식>일식당",
-    "address": "서울특별시 성동구 왕십리로 295 2층 스시도쿠 카미동",
-    "tel": "",
-    "link": "https://www.instagram.com/sushidoku2014/",
-    "lat": 37.560455,
-    "lng": 127.03577,
-    "dist": 1014,
-    "desc": "",
-    "reviews": {
-     "blog": 3118,
-     "cafe": 24,
-     "latest": "2026-11-26"
-    },
-    "studentPosts": 1,
-    "zone": "st:왕십리역",
-    "tags": [
-     {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 6,
-      "q": [
-       {
-        "text": "신선 푸짐 양많은 카이센동",
-        "url": "https://blog.naver.com/godbewithu/224401931656",
-        "date": "2026-09-05",
-        "src": "블로그"
-       },
-       {
-        "text": "푸짐한 카이센동 먹고 온",
-        "url": "https://blog.naver.com/jhsol9764/224423935761",
-        "date": "2026-09-27",
-        "src": "블로그"
-       },
-       {
-        "text": "카미동 왕십리본점에서 푸짐한 한 끼를 즐기고 왔답니다",
-        "url": "https://blog.naver.com/twinkleeun912/224445752465",
-        "date": "2026-10-18",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "solo",
-      "t": "혼밥하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "#오늘뭐먹지 #스시도쿠카미동왕십리본점 #왕십리맛집 #왕십리점심 #왕십리역맛집 #왕십리카이센동 #왕십리덮밥 #왕십리일식 #왕십리혼밥 #왕십리데이…",
-        "url": "https://blog.naver.com/walo0909/224486217109",
-        "date": "2026-11-21",
-        "src": "블로그"
-       },
-       {
-        "text": "오늘도 방문해 주셔서 감사합니다~ #왕십리맛집 #왕십리점심 #왕십리역맛집 #왕십리카이센동 #왕십리덮밥 #왕십리일식 #왕십리혼밥 #스시도쿠 #카…",
-        "url": "https://blog.naver.com/coffee_1001/224468399415",
-        "date": "2026-11-07",
-        "src": "블로그"
-       },
-       {
-        "text": "왕십리본점' 꼭 한번 들러보세요 ❤️ #왕십리맛집 #왕십리점심 #왕십리역맛집 #왕십리카이센동 #왕십리덮밥 #왕십리일식 #왕십리혼밥 #스시도쿠카…",
-        "url": "https://blog.naver.com/smartg1/224475760396",
-        "date": "2026-11-13",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 3,
-      "q": [
-       {
-        "text": "웨이팅",
-        "url": "https://blog.naver.com/two_of_line/224474474659",
-        "date": "2026-11-12",
-        "src": "블로그"
-       },
-       {
-        "text": "웨이팅은 지루하니 꼭 예약하고 가시구요 데이트맛집으로 왕추천입니당",
-        "url": "https://cafe.naver.com/directwedding/5827928",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "신선하고 고급진 카이센동 맛집이라 대기가 길다는 소문을 듣고 오픈런",
-        "url": "https://cafe.naver.com/directwedding/5927937",
-        "date": "",
-        "src": "카페"
-       }
-      ],
-      "note": true
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "대학가 감성 가성비 초밥",
-        "url": "https://cafe.naver.com/onmirclub/7003",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "신선함과 가성비 모두 잡는 선택 기준 정리",
-        "url": "https://cafe.naver.com/2matzip/1102",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "양이 많고 혼밥하기 좋다는 글이 많아요",
-    "score": {
-     "total": 64,
-     "parts": {
-      "pop": 24,
-      "fit": 21,
-      "student": 3,
-      "near": 6,
-      "fresh": 10
-     }
-    },
     "rank": 17,
     "top": false
    },
@@ -5282,7 +5226,7 @@
      "cafe": 29,
      "latest": "2026-11-26"
     },
-    "studentPosts": 31,
+    "studentPosts": 30,
     "zone": "st:왕십리역",
     "tags": [
      {
@@ -5543,7 +5487,7 @@
     "dist": 661,
     "desc": "",
     "reviews": {
-     "blog": 1849,
+     "blog": 1853,
      "cafe": 50,
      "latest": "2026-09-13"
     },
@@ -5808,7 +5752,7 @@
     "dist": 547,
     "desc": "",
     "reviews": {
-     "blog": 466,
+     "blog": 470,
      "cafe": 166,
      "latest": "2026-11-26"
     },
@@ -5869,6 +5813,91 @@
     "top": false
    },
    {
+    "id": "p1dy8hou",
+    "name": "스시도쿠 왕십리본점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "서울특별시 성동구 왕십리광장로 6 1층 스시도쿠 왕십리본점",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/sushidoku",
+    "lat": 37.561013,
+    "lng": 127.036164,
+    "dist": 1004,
+    "desc": "",
+    "reviews": {
+     "blog": 7641,
+     "cafe": 107,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 3,
+    "zone": "st:왕십리역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "좋답니다 #스시도쿠겐 #왕십리맛집 #왕십리오마카세 #왕십리데이트 #서울스시오마카세 #왕십리스시 #서울가성비오마카세 #스시도쿠겐왕십리본점 #왕십…",
+        "url": "https://blog.naver.com/andy-writes/224491071174",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 가성비 오마카세 스시도쿠 겐 왕십리본점 | 기념일 데이트",
+        "url": "https://blog.naver.com/dora28/224486450493",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 스시 오마카세 가성비 추천 스시도쿠 겐 왕십리본점 디너",
+        "url": "https://blog.naver.com/2nang/224467006139",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "웨이팅도 할 만큼 인기가 많은 곳이더라고요",
+        "url": "https://cafe.naver.com/directwedding/9423306",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "점심에 스시가 먹고 싶어서 왕십리역에 있는 스시도쿠를 갔어요 웨이팅 후 급하게 들어가 먹는 바람에 사진을 못찍었네요 카카오톡채널 친구 추가하면…",
+        "url": "https://cafe.naver.com/mindy7857/4229410",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "일찍 왔더니 웨이팅 없이 입장했어요",
+        "url": "https://cafe.naver.com/zoomaqueen/3933",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 28,
+      "fit": 7,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
     "id": "p11z8obm",
     "name": "유태",
     "category": "한식>국밥",
@@ -5880,8 +5909,8 @@
     "dist": 640,
     "desc": "",
     "reviews": {
-     "blog": 321888,
-     "cafe": 76685,
+     "blog": 321900,
+     "cafe": 76687,
      "latest": "2026-11-30"
     },
     "studentPosts": 2,
@@ -5898,7 +5927,7 @@
       "fresh": 10
      }
     },
-    "rank": 25,
+    "rank": 26,
     "top": false
    },
    {
@@ -5926,15 +5955,15 @@
       "n": 7,
       "q": [
        {
-        "text": "왕십리 곱창맛집 맛나곱창 줄서지 않아도 되는 맛있는 곱창집",
-        "url": "https://blog.naver.com/lssod/224446035764",
-        "date": "2026-10-19",
-        "src": "블로그"
-       },
-       {
         "text": "[내돈내산] 왕십리 맛나 곱창 후기｜웨이팅",
         "url": "https://blog.naver.com/sgf1198/224454288090",
         "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리 곱창맛집 맛나곱창 줄서지 않아도 되는 맛있는 곱창집",
+        "url": "https://blog.naver.com/lssod/224446035764",
+        "date": "2026-10-19",
         "src": "블로그"
        },
        {
@@ -6002,7 +6031,7 @@
       "fresh": 10
      }
     },
-    "rank": 26,
+    "rank": 27,
     "top": false
    },
    {
@@ -6105,91 +6134,6 @@
       "fresh": 10
      }
     },
-    "rank": 27,
-    "top": false
-   },
-   {
-    "id": "p1dy8hou",
-    "name": "스시도쿠 왕십리본점",
-    "category": "음식점>일식>초밥,롤",
-    "address": "서울특별시 성동구 왕십리광장로 6 1층 스시도쿠 왕십리본점",
-    "tel": "",
-    "link": "https://app.catchtable.co.kr/ct/shop/sushidoku",
-    "lat": 37.561013,
-    "lng": 127.036164,
-    "dist": 1004,
-    "desc": "",
-    "reviews": {
-     "blog": 7639,
-     "cafe": 107,
-     "latest": "2026-11-29"
-    },
-    "studentPosts": 2,
-    "zone": "st:왕십리역",
-    "tags": [
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 16,
-      "q": [
-       {
-        "text": "좋답니다 #스시도쿠겐 #왕십리맛집 #왕십리오마카세 #왕십리데이트 #서울스시오마카세 #왕십리스시 #서울가성비오마카세 #스시도쿠겐왕십리본점 #왕십…",
-        "url": "https://blog.naver.com/andy-writes/224491071174",
-        "date": "2026-11-25",
-        "src": "블로그"
-       },
-       {
-        "text": "서울 가성비 오마카세 스시도쿠 겐 왕십리본점 | 기념일 데이트",
-        "url": "https://blog.naver.com/dora28/224486450493",
-        "date": "2026-11-21",
-        "src": "블로그"
-       },
-       {
-        "text": "왕십리역맛집 스시도쿠 왕십리본점 가성비초밥 런치 메뉴추천",
-        "url": "https://blog.naver.com/uhrhappy/224490557477",
-        "date": "2026-11-24",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 3,
-      "q": [
-       {
-        "text": "웨이팅도 할 만큼 인기가 많은 곳이더라고요",
-        "url": "https://cafe.naver.com/directwedding/9423306",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "점심에 스시가 먹고 싶어서 왕십리역에 있는 스시도쿠를 갔어요 웨이팅 후 급하게 들어가 먹는 바람에 사진을 못찍었네요 카카오톡채널 친구 추가하면…",
-        "url": "https://cafe.naver.com/mindy7857/4229410",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "일찍 왔더니 웨이팅 없이 입장했어요",
-        "url": "https://cafe.naver.com/zoomaqueen/3933",
-        "date": "",
-        "src": "카페"
-       }
-      ],
-      "note": true
-     }
-    ],
-    "summary": "가성비가 좋다는 글이 많아요",
-    "score": {
-     "total": 57,
-     "parts": {
-      "pop": 28,
-      "fit": 7,
-      "student": 6,
-      "near": 6,
-      "fresh": 10
-     }
-    },
     "rank": 28,
     "top": false
    },
@@ -6205,7 +6149,7 @@
     "dist": 1256,
     "desc": "",
     "reviews": {
-     "blog": 25712,
+     "blog": 25714,
      "cafe": 628,
      "latest": "2026-11-30"
     },
@@ -6215,7 +6159,7 @@
      {
       "id": "wait",
       "t": "웨이팅 있을 때가 있음",
-      "n": 10,
+      "n": 11,
       "q": [
        {
         "text": "서울 홍대맛집 '미쁘동' 본점 연남동 웨이팅 맛집",
@@ -6290,17 +6234,42 @@
     "dist": 840,
     "desc": "",
     "reviews": {
-     "blog": 740,
+     "blog": 745,
      "cafe": 77,
-     "latest": "2026-11-27"
+     "latest": "2026-11-30"
     },
     "studentPosts": 3,
     "zone": "st:왕십리역",
     "tags": [
      {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "^^ 왕십리역 안 비트플렉스 4층 가성비와 건강식의 균형이 좋은 한식집 봄이 보리밥 왕십리역점 가는 길과 주변 풍경입니다",
+        "url": "https://blog.naver.com/hospitaldoor/224470431727",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울 성동구] 왕십리역 보리밥 맛집 봄이보리밥 | 엔터식스 가성비",
+        "url": "https://blog.naver.com/patty0723/224442625809",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리엔터식스맛집 쭈피랑ㅣ직화쭈꾸미 꿀피자 정식 가성비 왕십",
+        "url": "https://blog.naver.com/kupopo77/224490132864",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
       "id": "portion",
       "t": "양이 많음",
-      "n": 4,
+      "n": 3,
       "q": [
        {
         "text": "왕십리 맛집 엔터식스 근처 속 편하고 푸짐한 한식",
@@ -6321,34 +6290,9 @@
         "src": "블로그"
        }
       ]
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "^^ 왕십리역 안 비트플렉스 4층 가성비와 건강식의 균형이 좋은 한식집 봄이 보리밥 왕십리역점 가는 길과 주변 풍경입니다",
-        "url": "https://blog.naver.com/hospitaldoor/224470431727",
-        "date": "2026-11-09",
-        "src": "블로그"
-       },
-       {
-        "text": "[서울 성동구] 왕십리역 보리밥 맛집 봄이보리밥 | 엔터식스 가성비",
-        "url": "https://blog.naver.com/patty0723/224442625809",
-        "date": "2026-10-15",
-        "src": "블로그"
-       },
-       {
-        "text": "식사후 결제시 주차등록필수 외관 및 매장내부 엔터식스4층에 있는 봄이보리밥 왕십리 엔터식스에서 가성비좋기로 소문난 봄이보리밥 점심시간에는 웨이…",
-        "url": "https://blog.naver.com/susu2170/224401437042",
-        "date": "2026-09-05",
-        "src": "블로그"
-       }
-      ]
      }
     ],
-    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
     "score": {
      "total": 54,
      "parts": {
@@ -6374,13 +6318,39 @@
     "dist": 918,
     "desc": "",
     "reviews": {
-     "blog": 7245,
-     "cafe": 209,
+     "blog": 7247,
+     "cafe": 210,
      "latest": "2026-11-30"
     },
     "studentPosts": 0,
     "zone": "st:한양대역",
     "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "입구부터 감성적이네용 줄서는식당으로 되어있어요",
+        "url": "https://blog.naver.com/s2hyeonn/224411884900",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "21:00 라스트오더 20:30 한적한 골목 안 초록의 기운이 넘치는 진작다이닝에 다녀왔습니다 매장 바로 앞에는 웨이팅 하는 곳도 마련되어",
+        "url": "https://blog.naver.com/myfooday/224409303909",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[30-26] 뚝섬역 근처 맛집 웨이팅 일식당 진작다이닝 성수점",
+        "url": "https://cafe.naver.com/jumpjoy/15298",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
      {
       "id": "roomy",
       "t": "자리가 넓음",
@@ -6430,32 +6400,6 @@
         "src": "카페"
        }
       ]
-     },
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 3,
-      "q": [
-       {
-        "text": "입구부터 감성적이네용 줄서는식당으로 되어있어요",
-        "url": "https://blog.naver.com/s2hyeonn/224411884900",
-        "date": "2026-09-15",
-        "src": "블로그"
-       },
-       {
-        "text": "[30-26] 뚝섬역 근처 맛집 웨이팅 일식당 진작다이닝 성수점",
-        "url": "https://cafe.naver.com/jumpjoy/15298",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "불구하고 웨이팅은 있는 편이니까 꼭 캐치테이블이나 네이버로 예약하고 가시는 걸 추천드려요",
-        "url": "https://cafe.naver.com/directwedding/5837695",
-        "date": "",
-        "src": "카페"
-       }
-      ],
-      "note": true
      }
     ],
     "summary": "자리가 넓고 예약이 된다는 글이 있어요",
@@ -6543,7 +6487,7 @@
     "dist": 603,
     "desc": "",
     "reviews": {
-     "blog": 734,
+     "blog": 738,
      "cafe": 11,
      "latest": "2026-11-28"
     },
@@ -6686,7 +6630,7 @@
     "dist": 817,
     "desc": "",
     "reviews": {
-     "blog": 2550,
+     "blog": 2551,
      "cafe": 61,
      "latest": "2026-11-28"
     },
@@ -7074,7 +7018,7 @@
     "dist": 1232,
     "desc": "",
     "reviews": {
-     "blog": 74696,
+     "blog": 74708,
      "cafe": 2456,
      "latest": "2026-11-29"
     },
@@ -7332,6 +7276,59 @@
     "top": false
    },
    {
+    "id": "pafxs5p",
+    "name": "KFC 왕십리역사",
+    "category": "양식>햄버거",
+    "address": "서울특별시 성동구 왕십리광장로 17",
+    "tel": "",
+    "link": "https://www.kfckorea.com/",
+    "lat": 37.560906,
+    "lng": 127.038331,
+    "dist": 825,
+    "desc": "",
+    "reviews": {
+     "blog": 627,
+     "cafe": 661,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 2,
+    "zone": "st:왕십리역",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "청기와타운 왕십리역사점 왕십리역사 1층 왕십리광장 마주본 위치 던킨-롯데리아-KFC 라인 끝쪽 네이버 예약 가능 매일 11:30",
+        "url": "https://blog.naver.com/loveyababy/224449829456",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "겨우 취소 자리를 3시간 예약해서 아들을 보내고 저는 그 틈을 타서 KFC 대학로점에 갔어요",
+        "url": "https://blog.naver.com/chunhyangkim/223925207321",
+        "date": "2025-07-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 17,
+      "fit": 3,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 43,
+    "top": false
+   },
+   {
     "id": "pj0p33v",
     "name": "오소록 왕십리점",
     "category": "한식>국수",
@@ -7343,7 +7340,7 @@
     "dist": 972,
     "desc": "",
     "reviews": {
-     "blog": 585,
+     "blog": 584,
      "cafe": 29,
      "latest": "2026-11-29"
     },
@@ -7379,7 +7376,7 @@
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 3,
+      "n": 4,
       "q": [
        {
         "text": "제주 고기국수부터 비빔국수 순대까지 푸짐하",
@@ -7394,10 +7391,10 @@
         "src": "블로그"
        },
        {
-        "text": "담백해서 부담스럽지않게 먹기 좋았어요 그리고 반찬으로 부추김치와 배추김치 2가지 김치가 있는데 저는 개인적으로 배추김치가 맛있어서 두번이나 리…",
-        "url": "https://cafe.naver.com/directwedding/8086265",
-        "date": "",
-        "src": "카페"
+        "text": "오소록 왕십리 메뉴판 메인 메뉴인 고기국수가 만원이 되지 않는 저렴한 가격에 양은 푸짐하기로 소문나있어요",
+        "url": "https://blog.naver.com/yoohaep0731/224437030810",
+        "date": "2026-10-12",
+        "src": "블로그"
        }
       ]
      },
@@ -7432,7 +7429,7 @@
       "fresh": 10
      }
     },
-    "rank": 43,
+    "rank": 44,
     "top": false
    },
    {
@@ -7491,7 +7488,7 @@
       "fresh": 10
      }
     },
-    "rank": 44,
+    "rank": 45,
     "top": false
    },
    {
@@ -7506,7 +7503,7 @@
     "dist": 833,
     "desc": "",
     "reviews": {
-     "blog": 1003,
+     "blog": 1007,
      "cafe": 872,
      "latest": "2026-11-25"
     },
@@ -7550,39 +7547,6 @@
       "fresh": 10
      }
     },
-    "rank": 45,
-    "top": false
-   },
-   {
-    "id": "pafxs5p",
-    "name": "KFC 왕십리역사",
-    "category": "양식>햄버거",
-    "address": "서울특별시 성동구 왕십리광장로 17",
-    "tel": "",
-    "link": "https://www.kfckorea.com/",
-    "lat": 37.560906,
-    "lng": 127.038331,
-    "dist": 825,
-    "desc": "",
-    "reviews": {
-     "blog": 627,
-     "cafe": 661,
-     "latest": "2026-11-20"
-    },
-    "studentPosts": 2,
-    "zone": "st:왕십리역",
-    "tags": [],
-    "summary": "",
-    "score": {
-     "total": 42,
-     "parts": {
-      "pop": 17,
-      "fit": 0,
-      "student": 6,
-      "near": 9,
-      "fresh": 10
-     }
-    },
     "rank": 46,
     "top": false
    },
@@ -7608,7 +7572,7 @@
      {
       "id": "solo",
       "t": "혼밥하기 좋음",
-      "n": 4,
+      "n": 5,
       "q": [
        {
         "text": "마장역 순대 맛집 순대일번지 마장점 혼밥 리얼 후기｜좋았던 점과",
@@ -7650,7 +7614,7 @@
       ]
      }
     ],
-    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
     "score": {
      "total": 40,
      "parts": {
@@ -7680,7 +7644,7 @@
      "cafe": 0,
      "latest": "2026-11-30"
     },
-    "studentPosts": 9,
+    "studentPosts": 8,
     "zone": "st:왕십리역",
     "tags": [
      {
@@ -7689,15 +7653,15 @@
       "n": 3,
       "q": [
        {
-        "text": "리송 왕십리본점 왕십리광장로 17 비트플렉스몰 지상3층 RE-03호 네이버 예약 가능 / 단체석 O 매일 11:00 ~ 21:30 홀 식사 +…",
-        "url": "https://blog.naver.com/hienna_bf/224328985903",
-        "date": "2026-06-27",
-        "src": "블로그"
-       },
-       {
         "text": "리송 왕십리본점 중식의 품격 #리송 #리송왕십리본점 #왕십리맛집 #왕십리역맛집 #왕십리중식 #왕십리중국집 #행당동맛집 #한양대맛집 #비트플렉스…",
         "url": "https://blog.naver.com/lisong_official/224418944410",
         "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "리송 왕십리본점 왕십리광장로 17 비트플렉스몰 지상3층 RE-03호 네이버 예약 가능 / 단체석 O 매일 11:00 ~ 21:30 홀 식사 +…",
+        "url": "https://blog.naver.com/hienna_bf/224328985903",
+        "date": "2026-06-27",
         "src": "블로그"
        },
        {
@@ -7794,7 +7758,7 @@
     "dist": 840,
     "desc": "",
     "reviews": {
-     "blog": 251,
+     "blog": 252,
      "cafe": 7,
      "latest": "2026-11-29"
     },
@@ -7868,7 +7832,7 @@
     "dist": 629,
     "desc": "",
     "reviews": {
-     "blog": 48503,
+     "blog": 48507,
      "cafe": 5072,
      "latest": "2026-11-30"
     },
@@ -7878,7 +7842,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 9,
+      "n": 6,
       "q": [
        {
         "text": "#한양대맛집 #어린달한양대점 #이자카야감성 #캐주얼다이닝 #한양대근처맛집 #왕십리맛집 #왕십리술집 #한양대술집 #한양대데이트 #성동구맛집 #한…",
@@ -7893,7 +7857,7 @@
         "src": "블로그"
        },
        {
-        "text": "왕십리술집 어린달 한양대점 분위기 좋은 이자카야",
+        "text": "#어린달 #어린달한양대점 #왕십리술집 #왕십리이자카야 #왕십리역술집 #왕십리술집추천 #한양대술집 #한양대맛집 #왕십리분위기좋은술집 #왕십리데이…",
         "url": "https://blog.naver.com/dasu13/224412123013",
         "date": "2026-09-15",
         "src": "블로그"
@@ -7971,7 +7935,7 @@
     "dist": 591,
     "desc": "",
     "reviews": {
-     "blog": 7497,
+     "blog": 7498,
      "cafe": 2410,
      "latest": "2026-11-16"
     },
@@ -8049,8 +8013,8 @@
     "dist": 720,
     "desc": "",
     "reviews": {
-     "blog": 12380324,
-     "cafe": 4567441,
+     "blog": 12381671,
+     "cafe": 4567747,
      "latest": "2026-11-29"
     },
     "studentPosts": 0,
@@ -8078,31 +8042,6 @@
         "url": "https://cafe.naver.com/skybluezw4rh/14903704",
         "date": "",
         "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "홍콩 크리스마스 침사추이 야경",
-        "url": "https://blog.naver.com/y0_jjjj/224478365221",
-        "date": "2026-11-27",
-        "src": "블로그"
-       },
-       {
-        "text": "오늘은 주말 나들이나 데이트 코스로 다녀오기 좋은 김해 대형 카페",
-        "url": "https://blog.naver.com/limzood/224489996169",
-        "date": "2026-11-24",
-        "src": "블로그"
-       },
-       {
-        "text": "불은 5시쯤 켜지는데 4시 반 정도에 들어가면 해 지는 정원이랑 야경을",
-        "url": "https://blog.naver.com/shirimlog/224488290465",
-        "date": "2026-11-23",
-        "src": "블로그"
        }
       ]
      },
@@ -8146,12 +8085,12 @@
       "note": true
      }
     ],
-    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
     "score": {
-     "total": 71,
+     "total": 68,
      "parts": {
       "pop": 35,
-      "fit": 17,
+      "fit": 14,
       "student": 0,
       "near": 9,
       "fresh": 10
@@ -8172,7 +8111,7 @@
     "dist": 1254,
     "desc": "",
     "reviews": {
-     "blog": 5135,
+     "blog": 5134,
      "cafe": 1467,
      "latest": "2026-11-30"
     },
@@ -8197,9 +8136,9 @@
         "src": "블로그"
        },
        {
-        "text": "그중에서도 총신대입구역 맛집 술집으로 잘 알려진 레인보우포차 이수점은 대형 포차 스타일로 단체 모임부터 데이트까지 두루 어울리는 곳이에요",
-        "url": "https://blog.naver.com/raintaro/224422029525",
-        "date": "2026-09-24",
+        "text": "단체석과 프라이빗한 공간까지 갖추고 있어서 동대문 역사문화공원역 회식장소나 DDP 회식장소를 찾으시는",
+        "url": "https://blog.naver.com/dms4159/224403295833",
+        "date": "2026-09-07",
         "src": "블로그"
        }
       ]
@@ -8222,9 +8161,9 @@
         "src": "블로그"
        },
        {
-        "text": "야장 감성을 그대로 살린 실내 평상 좌석과 프라이빗",
-        "url": "https://blog.naver.com/raintaro/224422029525",
-        "date": "2026-09-24",
+        "text": "단체석과 프라이빗한 공간까지 갖추고 있어서 동대문 역사문화공원역 회식장소나 DDP 회식장소를 찾으시는",
+        "url": "https://blog.naver.com/dms4159/224403295833",
+        "date": "2026-09-07",
         "src": "블로그"
        }
       ]
@@ -8232,14 +8171,8 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 8,
+      "n": 5,
       "q": [
-       {
-        "text": "분위기 좋은 이수 술집 레인보우포차 방문 후기",
-        "url": "https://blog.naver.com/turdy2001/224401087148",
-        "date": "2026-09-04",
-        "src": "블로그"
-       },
        {
         "text": "그중에서도 총신대입구역 맛집 술집으로 잘 알려진 레인보우포차 이수점은 대형 포차 스타일로 단체 모임부터 데이트까지 두루 어울리는 곳이에요",
         "url": "https://blog.naver.com/raintaro/224422029525",
@@ -8250,6 +8183,12 @@
         "text": "[동역사 술집 추천] 교통편 좋고 분위기 굿으로 데이트하기 좋은 술",
         "url": "https://blog.naver.com/80eun_98/224496845481",
         "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "안주 종류가 진~짜 많은 포차인데 가성비도 괜찮고 매장이 넓어서 가볍게 데이트하기에도 괜찮았다",
+        "url": "https://blog.naver.com/cwrachel/224413028249",
+        "date": "2026-09-15",
         "src": "블로그"
        }
       ]
@@ -8344,8 +8283,8 @@
     "dist": 633,
     "desc": "",
     "reviews": {
-     "blog": 197066,
-     "cafe": 130386,
+     "blog": 197083,
+     "cafe": 130392,
      "latest": "2026-11-30"
     },
     "studentPosts": 5,
@@ -8366,6 +8305,59 @@
     "top": true
    },
    {
+    "id": "pskgrvb",
+    "name": "달포차",
+    "category": "술집>요리주점",
+    "address": "서울특별시 성동구 마조로 27 지하 달포차",
+    "tel": "",
+    "link": "",
+    "lat": 37.560254,
+    "lng": 127.040912,
+    "dist": 590,
+    "desc": "",
+    "reviews": {
+     "blog": 277164,
+     "cafe": 123008,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:왕십리역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽까지 하기 때문에 편하게 방문하기",
+        "url": "https://cafe.naver.com/happyibook/6294040",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "간단하게 대패먹고 싶으면 이집으로 ㅎ(사장님찬스) 늦게까지 하는 홍이집 샐러드가 굿",
+        "url": "https://cafe.naver.com/bigm/483636",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
     "id": "plthcj9",
     "name": "육회바른연어 왕십리점",
     "category": "술집>요리주점",
@@ -8377,7 +8369,7 @@
     "dist": 957,
     "desc": "",
     "reviews": {
-     "blog": 1659,
+     "blog": 1660,
      "cafe": 46,
      "latest": "2026-11-30"
     },
@@ -8412,7 +8404,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 6,
+      "n": 7,
       "q": [
        {
         "text": "같아요 #육회바른연어 #왕십리맛집 #육회맛집 #육회바른연어신메뉴 #육회바른연어왕십리점 #왕십리역맛집 #왕십리육회 #트러플감자튀김 #트러플육회 …",
@@ -8427,9 +8419,9 @@
         "src": "블로그"
        },
        {
-        "text": "[왕십리 맛집] \"육회바른연어 왕십리점\" 육회 연어 맛집 데이트 코스",
-        "url": "https://blog.naver.com/chohehe_030/224368256097",
-        "date": "2026-08-04",
+        "text": "왕십리 카이센동 맛집 스시도 카미동 | 분위기 좋고 데이트하기 좋",
+        "url": "https://blog.naver.com/dmswo106/224498879694",
+        "date": "2026-11-30",
         "src": "블로그"
        }
       ]
@@ -8446,7 +8438,7 @@
       "fresh": 10
      }
     },
-    "rank": 6,
+    "rank": 7,
     "top": true
    },
    {
@@ -8461,38 +8453,13 @@
     "dist": 603,
     "desc": "",
     "reviews": {
-     "blog": 734,
+     "blog": 738,
      "cafe": 11,
      "latest": "2026-11-28"
     },
     "studentPosts": 36,
     "zone": "st:왕십리역",
     "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 8,
-      "q": [
-       {
-        "text": "왕십리역 데이트 술집으",
-        "url": "https://blog.naver.com/jhjkhn/224439544744",
-        "date": "2026-10-12",
-        "src": "블로그"
-       },
-       {
-        "text": "왕십리 술집 아리계곡 왕십리 한양대점 분위기 좋은 한식 안주 맛집",
-        "url": "https://blog.naver.com/kasey0423/224444232812",
-        "date": "2026-10-17",
-        "src": "블로그"
-       },
-       {
-        "text": "[서울/왕십리] 아리계곡 왕십리 한양대점 | 분위기 좋은 왕십리 술집",
-        "url": "https://blog.naver.com/aeiou258/224400720077",
-        "date": "2026-09-04",
-        "src": "블로그"
-       }
-      ]
-     },
      {
       "id": "cheap",
       "t": "가성비 좋음",
@@ -8517,9 +8484,34 @@
         "src": "블로그"
        }
       ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "왕십리역 데이트 술집으",
+        "url": "https://blog.naver.com/jhjkhn/224439544744",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "왕십리모임 #왕십리데이트 #왕십리안주맛집 #왕십리한식주점 #아리계곡 #아리계곡왕십리 #아리계곡왕십리한양대점 #왕십리술자리 #한양대술자리 #왕십…",
+        "url": "https://blog.naver.com/ahcong2/224422494381",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "술집을 찾으시는 분 #왕십리맛집 #왕십술집 #아리계곡 #아리계곡왕십리한양대점 #한양대맛집 #한양대술집 #왕십리한식주점 #들깨닭전골 #왕십리데이…",
+        "url": "https://blog.naver.com/aze_yeon/224430315890",
+        "date": "2026-10-03",
+        "src": "블로그"
+       }
+      ]
      }
     ],
-    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
     "score": {
      "total": 60,
      "parts": {
@@ -8530,7 +8522,7 @@
       "fresh": 10
      }
     },
-    "rank": 7,
+    "rank": 8,
     "top": true
    },
    {
@@ -8552,6 +8544,31 @@
     "studentPosts": 10,
     "zone": "st:왕십리역",
     "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "새벽 4시까지 영업하니까 시간 신경 쓰지 않고 마음껏 수다 떨 수 있고",
+        "url": "https://blog.naver.com/new__bobo/224319119325",
+        "date": "2026-06-17",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 4시까지 영업하니까 1차로 든든하게 시작해도 좋고",
+        "url": "https://blog.naver.com/dms4cjs4/224319111464",
+        "date": "2026-06-19",
+        "src": "블로그"
+       },
+       {
+        "text": "서울/성동 행당동맛집 왕십리 새벽 영업 술집 추천 ʚ뽀다기포차 왕",
+        "url": "https://blog.naver.com/uun2028/224167471592",
+        "date": "2026-02-02",
+        "src": "블로그"
+       }
+      ]
+     },
      {
       "id": "cheap",
       "t": "가성비 좋음",
@@ -8576,34 +8593,9 @@
         "src": "블로그"
        }
       ]
-     },
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 4,
-      "q": [
-       {
-        "text": "새벽 4시까지 영업하니까 시간 신경 쓰지 않고 마음껏 수다 떨 수 있고",
-        "url": "https://blog.naver.com/new__bobo/224319119325",
-        "date": "2026-06-17",
-        "src": "블로그"
-       },
-       {
-        "text": "새벽 4시까지 영업하니까 1차로 든든하게 시작해도 좋고",
-        "url": "https://blog.naver.com/dms4cjs4/224319111464",
-        "date": "2026-06-19",
-        "src": "블로그"
-       },
-       {
-        "text": "서울/성동 행당동맛집 왕십리 새벽 영업 술집 추천 ʚ뽀다기포차 왕",
-        "url": "https://blog.naver.com/uun2028/224167471592",
-        "date": "2026-02-02",
-        "src": "블로그"
-       }
-      ]
      }
     ],
-    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 많아요",
     "score": {
      "total": 60,
      "parts": {
@@ -8614,7 +8606,7 @@
       "fresh": 10
      }
     },
-    "rank": 8,
+    "rank": 9,
     "top": true
    },
    {
@@ -8629,7 +8621,7 @@
     "dist": 624,
     "desc": "",
     "reviews": {
-     "blog": 120226,
+     "blog": 120249,
      "cafe": 19686,
      "latest": "2026-11-30"
     },
@@ -8639,14 +8631,8 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 3,
+      "n": 2,
       "q": [
-       {
-        "text": "부평역 근처에서 분위기 좋은 저녁 자리를 찾다가 홍콩 감성 가득한 용용선생 부평역점에 다녀왔어요",
-        "url": "https://blog.naver.com/jsteady1907/224489186431",
-        "date": "2026-11-24",
-        "src": "블로그"
-       },
        {
         "text": "데이트하기 좋은 성수 마라탕맛집 추천 내돈내산 '용용선생 마라도",
         "url": "https://blog.naver.com/verco_/224486596153",
@@ -8693,7 +8679,7 @@
       "fresh": 10
      }
     },
-    "rank": 9,
+    "rank": 10,
     "top": true
    },
    {
@@ -8718,7 +8704,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 14,
+      "n": 12,
       "q": [
        {
         "text": "왕십리2차술집 #왕십리이색데이트 #왕십리데이트 #왕십리데이트코스 #왕십리분위기좋은술집 #왕십리이색술집 #한양대술집 #캠핑포차불멍 #캠핑포차불멍…",
@@ -8796,8 +8782,8 @@
       "fresh": 10
      }
     },
-    "rank": 10,
-    "top": true
+    "rank": 11,
+    "top": false
    },
    {
     "id": "p1p0w5pu",
@@ -8846,14 +8832,8 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 5,
+      "n": 4,
       "q": [
-       {
-        "text": "그리고 미디어 아트 '분위기 좋은 술집'* 다채로운 하이볼",
-        "url": "https://blog.naver.com/goldbar529/223481716098",
-        "date": "2024-06-20",
-        "src": "블로그"
-       },
        {
         "text": "안녕하세요 한양대 술집 뉴스타하이볼을 소개해드릴게요 주소는 서울 성동구 마조로 25 지하1층입니다 매장도 넓고 깔끔해 단체손님도 가능하며 단체…",
         "url": "https://blog.naver.com/bunny_13_/223555952083",
@@ -8864,6 +8844,12 @@
         "text": "저는 방구와 데이트할 때 술집을 많이 가기때문에 가성비 좋은 술집을 자주 찾아다니는데요~ 이번에 저렴해서 몇번 방문했던 뉴스타하이볼의",
         "url": "https://blog.naver.com/jisul_2/223535125456",
         "date": "2024-08-03",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트로 방문한 왕십리역맛집",
+        "url": "https://blog.naver.com/cco_pr/224481690943",
+        "date": "2026-11-18",
         "src": "블로그"
        }
       ]
@@ -8899,7 +8885,7 @@
       "fresh": 10
      }
     },
-    "rank": 11,
+    "rank": 12,
     "top": false
    },
    {
@@ -8924,24 +8910,24 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 19,
+      "n": 12,
       "q": [
        {
-        "text": "뚝섬역 술집 현심야식당 성수점 분위기 좋은 성수동 이자카야 후기",
+        "text": "퇴근하고 남자친구랑 반주하고 싶어서 핫한 성수 골목 사이로 감성 가득한 뚝섬역 술집 현심야식당 성수점에 다녀왔어용 분위기가 워낙 좋아서 연인과…",
         "url": "https://blog.naver.com/ciodi__/224411201089",
         "date": "2026-09-16",
         "src": "블로그"
        },
        {
-        "text": "[서울] 뚝섬 성수 분위기 좋은 모츠나베 이자카야 맛집 추천",
-        "url": "https://blog.naver.com/haeun151347/224446400244",
-        "date": "2026-10-20",
+        "text": "성수 이자카야 ㅣ 현심야식당성수점 뚝섬 데이트 술집 분위기 좋은",
+        "url": "https://blog.naver.com/yun1004_/224400630816",
+        "date": "2026-09-04",
         "src": "블로그"
        },
        {
-        "text": "2차로 분위기있게 즐기기 좋은 이자카",
-        "url": "https://blog.naver.com/reklisdesire/224458257475",
-        "date": "2026-10-31",
+        "text": "ෆ #성수맛집 #성수이자카야 #성수술집 #성수맛집추천 #현심야식당 #현심야식당성수점 #서울숲맛집 #서울숲술집 #서울숲이자카야 #뚝섬역맛집 #뚝…",
+        "url": "https://blog.naver.com/holiday0214/224438432453",
+        "date": "2026-10-11",
         "src": "블로그"
        }
       ]
@@ -9047,7 +9033,7 @@
       "fresh": 10
      }
     },
-    "rank": 12,
+    "rank": 13,
     "top": false
    },
    {
@@ -9062,7 +9048,7 @@
     "dist": 646,
     "desc": "",
     "reviews": {
-     "blog": 197,
+     "blog": 196,
      "cafe": 5,
      "latest": "2026-11-19"
     },
@@ -9072,7 +9058,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 5,
+      "n": 3,
       "q": [
        {
         "text": "☺️ #왕십리 #곱도리탕맛집 #곱도리탕추천 #내돈내산맛집 #데이트맛집 #친구랑가기좋은곳 #왕십리2차 #왕십리종강 #한양대종",
@@ -9081,15 +9067,15 @@
         "src": "블로그"
        },
        {
-        "text": "구리 한양대 맛집 분위기 좋은 구리 술집 한사발포차",
-        "url": "https://blog.naver.com/kyrimee/224331138495",
-        "date": "2026-06-29",
-        "src": "블로그"
-       },
-       {
         "text": "'요리주점'] 관련 태그: ['데이트하기",
         "url": "https://hotel-iu.tistory.com/7700",
         "date": "2025-01-20",
+        "src": "블로그"
+       },
+       {
+        "text": "MZ들 입맛을 자극하는 힙한 분위기 실내포차 한사발포차 한양대점 곱도리탕/닭도리탕 맛집 요즘 sns에서 핫하다는 핫플레이스 한양대역 술집 한사…",
+        "url": "https://blog.naver.com/sodasujm/223663258944",
+        "date": "2024-11-16",
         "src": "블로그"
        }
       ]
@@ -9133,7 +9119,7 @@
       ]
      }
     ],
-    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 있어요",
     "score": {
      "total": 56,
      "parts": {
@@ -9144,7 +9130,7 @@
       "fresh": 10
      }
     },
-    "rank": 13,
+    "rank": 14,
     "top": false
    },
    {
@@ -9194,7 +9180,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 8,
+      "n": 5,
       "q": [
        {
         "text": "이찌방이야기 #한양대술집 #한양대맛집 #한양대이자캉 #왕십리술집 #왕십리맛집 #이찌방이야기 #이찌방이야기한양대점 #치즈오돌뼈볶음 #날치알주먹밥…",
@@ -9203,15 +9189,15 @@
         "src": "블로그"
        },
        {
-        "text": "한줄 요약: 분위기 좋고",
-        "url": "https://blog.naver.com/posh_mood/223843447180",
-        "date": "2025-04-23",
-        "src": "블로그"
-       },
-       {
         "text": "왕십리 데이트하기 좋은 가성비 술집 한양대 이찌방이야기",
         "url": "https://blog.naver.com/goo0922/223965875659",
         "date": "2025-08-10",
+        "src": "블로그"
+       },
+       {
+        "text": "한양대 이찌방이야기 한양대점 데이트 술집",
+        "url": "https://blog.naver.com/bbu_log/224077607911",
+        "date": "2025-11-16",
         "src": "블로그"
        }
       ]
@@ -9253,39 +9239,6 @@
       "fresh": 10
      }
     },
-    "rank": 14,
-    "top": false
-   },
-   {
-    "id": "pskgrvb",
-    "name": "달포차",
-    "category": "술집>요리주점",
-    "address": "서울특별시 성동구 마조로 27 지하 달포차",
-    "tel": "",
-    "link": "",
-    "lat": 37.560254,
-    "lng": 127.040912,
-    "dist": 590,
-    "desc": "",
-    "reviews": {
-     "blog": 277086,
-     "cafe": 123008,
-     "latest": "2026-11-28"
-    },
-    "studentPosts": 0,
-    "zone": "st:왕십리역",
-    "tags": [],
-    "summary": "",
-    "score": {
-     "total": 55,
-     "parts": {
-      "pop": 33,
-      "fit": 0,
-      "student": 0,
-      "near": 12,
-      "fresh": 10
-     }
-    },
     "rank": 15,
     "top": false
    },
@@ -9305,13 +9258,13 @@
      "cafe": 1,
      "latest": "2026-11-29"
     },
-    "studentPosts": 13,
+    "studentPosts": 14,
     "zone": "st:왕십리역",
     "tags": [
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 10,
+      "n": 11,
       "q": [
        {
         "text": "가성비 좋은 안주를 판매하는 왕십리 술집 당나발포차 왕십리역점",
@@ -9334,34 +9287,9 @@
       ]
      },
      {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "남편이 귀국하고 우리가 먹은 것 ④ 왕십리 데이트 코스: 우기식당",
-        "url": "https://blog.naver.com/pemdas/224430239784",
-        "date": "2026-10-03",
-        "src": "블로그"
-       },
-       {
-        "text": "#한양대가볼만한곳 #왕십리가볼만한곳 #한양대맛집 #왕십리맛집 #한양대데이트술집 #왕십리데이트술집",
-        "url": "https://blog.naver.com/bbu_log/224018465638",
-        "date": "2025-09-23",
-        "src": "블로그"
-       },
-       {
-        "text": "분위기 좋고",
-        "url": "https://blog.naver.com/s2mile7/224063585588",
-        "date": "2025-11-03",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
       "id": "late",
       "t": "늦게까지 영업",
-      "n": 2,
+      "n": 3,
       "q": [
        {
         "text": "성동구ㅣ왕십리 2차 술집 추천 \"당나발포차\" 늦게까지 즐기기 좋은",
@@ -9374,11 +9302,36 @@
         "url": "https://blog.naver.com/kjy_dream/224063676370",
         "date": "2025-11-03",
         "src": "블로그"
+       },
+       {
+        "text": "#당나발포차왕십리역점 #한양대술집 #왕십리술집 #왕십리핫플 #한양대핫플 #왕십리한양대야장 #왕십리야장술집 #왕십리늦게까지하는술집 #왕십리새벽술…",
+        "url": "https://blog.naver.com/y_unjiv_v/223954582548",
+        "date": "2025-08-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "남편이 귀국하고 우리가 먹은 것 ④ 왕십리 데이트 코스: 우기식당",
+        "url": "https://blog.naver.com/pemdas/224430239784",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "#한양대가볼만한곳 #왕십리가볼만한곳 #한양대맛집 #왕십리맛집 #한양대데이트술집 #왕십리데이트술집",
+        "url": "https://blog.naver.com/bbu_log/224018465638",
+        "date": "2025-09-23",
+        "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
     "score": {
      "total": 55,
      "parts": {
@@ -9414,7 +9367,7 @@
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 11,
+      "n": 12,
       "q": [
        {
         "text": "가성비에 푸짐함까지 '메이게츠 한양대점'",
@@ -9439,7 +9392,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 11,
+      "n": 9,
       "q": [
        {
         "text": "데이트의",
@@ -9448,15 +9401,15 @@
         "src": "블로그"
        },
        {
-        "text": "한양대/왕십리역 맛집 | 메이게츠 한양대 | 분위기 좋은 맥주집",
-        "url": "https://blog.naver.com/rlawldn0405_/224418806731",
-        "date": "2026-09-21",
-        "src": "블로그"
-       },
-       {
         "text": "퇴근 후 엄마랑 언니랑 맛있는 안주에 프리미엄 삿포로 생맥주까지 제대로 즐긴 왕십리데이트코스 안녕하세요 보키입니다",
         "url": "https://blog.naver.com/naemaumdaero23/224416893605",
         "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "#한양대술집 #왕십리술집 #메이게츠 #메이게츠한양대 #한양대이자카야 #왕십리이자카야 #한양대맛집 #왕십리맛집 #모츠나베 #유린카츠 #왕십리데이…",
+        "url": "https://blog.naver.com/yunplace/224399118897",
+        "date": "2026-09-03",
         "src": "블로그"
        }
       ]
@@ -9488,8 +9441,8 @@
     "dist": 612,
     "desc": "",
     "reviews": {
-     "blog": 2168938,
-     "cafe": 1070594,
+     "blog": 2169083,
+     "cafe": 1070709,
      "latest": "2026-11-30"
     },
     "studentPosts": 0,
@@ -9521,7 +9474,7 @@
     "dist": 1321,
     "desc": "",
     "reviews": {
-     "blog": 45942,
+     "blog": 45947,
      "cafe": 13534,
      "latest": "2026-11-29"
     },
@@ -9556,25 +9509,19 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 4,
+      "n": 2,
       "q": [
        {
-        "text": "성수동에서 분위기 좋은 이자카야가 있다고해서 방문해 봤어요",
+        "text": "일본 감성 제대로여서 데이트하기에도 좋을 것 같아요 ♥ ▪️ 위치 서울 성동구 왕십리로4길 10-9 1층 ▪️ 영업시간 매일 17:00 ~ 다…",
         "url": "https://blog.naver.com/131mmm/224495709125",
         "date": "2026-11-28",
         "src": "블로그"
        },
        {
-        "text": "[ 서울숲 술집 ]_밤토리 ㅣ 일본현지감성이 느껴지는 데이트술집",
-        "url": "https://blog.naver.com/jjan__hi/224479705782",
-        "date": "2026-11-18",
-        "src": "블로그"
-       },
-       {
-        "text": "안녕하세요~ 오늘은 분위기 좋은 성수동 술집 #밤토리 #성수밤토리 다녀온 후기입니다 매장정보 성수 밤토리 주소 : 서울 성동구 왕십리로4길 1…",
-        "url": "https://blog.naver.com/waterb46/224474712294",
-        "date": "2026-11-12",
-        "src": "블로그"
+        "text": "퇴근 후 친구나 연인과 함께 가볍게 한잔하기에도 좋고",
+        "url": "https://cafe.naver.com/directwedding/9600641",
+        "date": "",
+        "src": "카페"
        }
       ]
      }
@@ -9615,30 +9562,30 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 11,
+      "n": 3,
       "q": [
        {
-        "text": "왕십리 오뎅바 분위기 좋은 철길부산집 한양대점",
-        "url": "https://blog.naver.com/woojux/224490253987",
-        "date": "2026-11-24",
+        "text": "[왕십리] 추운 겨울 데이트코스 추천",
+        "url": "https://blog.naver.com/injoyma2life/224111009683",
+        "date": "2025-12-15",
         "src": "블로그"
        },
        {
-        "text": "겨울에 가기 좋은 분위기 좋",
-        "url": "https://blog.naver.com/wvibe_archive/224488788282",
-        "date": "2026-11-23",
+        "text": "철길부산점이 있길래 보거니랑 데이트하러 고고 왕십리역 6번 출구로 나와서 10분 정도 걸으면 되는데 요 근처가 다 맛집 거리였음 한양대 맛집",
+        "url": "https://blog.naver.com/song29494/223509616208",
+        "date": "2024-07-11",
         "src": "블로그"
        },
        {
-        "text": "왕십리 한양대 근처에서 분위기 좋고 따끈한 오뎅 국물에 술 한잔할 2차 술집 찾으신다면 철길부산집 한양대점 진짜 적극 추천드려요",
-        "url": "https://blog.naver.com/bbosiragi_/224398746550",
-        "date": "2026-09-02",
+        "text": "#철길부산집한양대점 #철길부산집 #한양대술집 #왕십리맛집 #한양대이자카야 #한양대오뎅바 #건대근처맛집 #왕십리오뎅바 #한양대데이트 #한양대이차…",
+        "url": "https://blog.naver.com/kjenga/223542053568",
+        "date": "2024-08-09",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "데이트하기 좋다는 글이 많아요",
+    "summary": "데이트하기 좋다는 글이 있어요",
     "score": {
      "total": 53,
      "parts": {
@@ -9668,13 +9615,13 @@
      "cafe": 0,
      "latest": "2026-11-27"
     },
-    "studentPosts": 15,
+    "studentPosts": 14,
     "zone": "st:왕십리역",
     "tags": [
      {
       "id": "group",
       "t": "단체석 있음",
-      "n": 6,
+      "n": 5,
       "q": [
        {
         "text": "한양대 단체모임 스포츠중계 친구들과 게임도 보고 게임도 즐길 수",
@@ -9702,15 +9649,15 @@
       "n": 2,
       "q": [
        {
-        "text": "[왕십리] 대형스크린이 있는 가성비 왕십리 술집 곰방구포차 (w",
-        "url": "https://blog.naver.com/mauri2604/224388425088",
-        "date": "2026-08-24",
-        "src": "블로그"
-       },
-       {
         "text": "#왕십리술집 #왕십리안주맛집 #왕십리맛집 #왕십리안주 #왕십리치킨 #한양대술집 #한양대가성비술집 #한양대안주맛집 #한양대맛집 #한양대치킨 #한…",
         "url": "https://blog.naver.com/098pp/224445294968",
         "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[왕십리] 대형스크린이 있는 가성비 왕십리 술집 곰방구포차 (w",
+        "url": "https://blog.naver.com/mauri2604/224388425088",
+        "date": "2026-08-24",
         "src": "블로그"
        }
       ]
@@ -9771,25 +9718,25 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 17,
+      "n": 7,
       "q": [
        {
-        "text": "뚝섬역 맛집 윕 성수 와인바 파스타 분위기 좋은 식당 추천 내돈내",
-        "url": "https://blog.naver.com/damu-s/224445930890",
-        "date": "2026-10-20",
+        "text": "데이트 오셨으면 주변 공영 주차장에 주차하고 걸어오심 될듯요 근처에",
+        "url": "https://blog.naver.com/luv_rang2/224130431580",
+        "date": "2026-01-01",
         "src": "블로그"
        },
        {
-        "text": "성수동 분위기 좋은 카페 어퍼룸 디저트 맛집 내돈내산",
-        "url": "https://blog.naver.com/damu-s/224481059197",
-        "date": "2026-11-17",
+        "text": "연말을 맞이해 데이트 느낌 좀 내 볼 꽈〰️ 해서 찾아간 성수의 [ 윕 성수 ] 네이버 리뷰도 물론 블로그도 모두 모두 음식이 맛있다 해서 믿…",
+        "url": "https://blog.naver.com/pyow3w_/223712907029",
+        "date": "2025-01-02",
         "src": "블로그"
        },
        {
-        "text": "‘윕성수’는 분위기 있는 와인바로 이미 소문이 자자한 곳이다",
-        "url": "https://blog.naver.com/signmunhwa95/224408429951",
-        "date": "2026-09-11",
-        "src": "블로그"
+        "text": "성수 데이트 맛집^^ 소개팅 핫플 '이태리국시 성수' VS '윕 성수'",
+        "url": "https://cafe.naver.com/victoryspace/4373",
+        "date": "",
+        "src": "카페"
        }
       ]
      },
@@ -9890,8 +9837,8 @@
     "dist": 1161,
     "desc": "",
     "reviews": {
-     "blog": 66129,
-     "cafe": 10676,
+     "blog": 66135,
+     "cafe": 10677,
      "latest": "2026-11-28"
     },
     "studentPosts": 1,
@@ -9923,8 +9870,8 @@
     "dist": 2208,
     "desc": "",
     "reviews": {
-     "blog": 95932,
-     "cafe": 11767,
+     "blog": 95939,
+     "cafe": 11768,
      "latest": "2026-11-29"
     },
     "studentPosts": 0,
@@ -9933,24 +9880,24 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 12,
+      "n": 6,
       "q": [
        {
-        "text": "맛있는 음식과 분위기 좋은 공간에서 여유로운 시간을 보내고 싶어 찾아간 곳은 바로 성수 옥상입니다",
-        "url": "https://blog.naver.com/hjstreet777/224489085223",
-        "date": "2026-11-23",
-        "src": "블로그"
-       },
-       {
-        "text": "서울 성수 술집 성수옥상 분위기 좋은 와인바 솔직후기",
+        "text": "#성수와인바 #성수데이트 #성수데이트코스 #성수루프탑 #성수술집",
         "url": "https://blog.naver.com/wngus2637/224450272376",
         "date": "2026-10-22",
         "src": "블로그"
        },
        {
-        "text": "[성수] 분위기 좋은 2차집ㅣ성수옥상 후기",
-        "url": "https://blog.naver.com/wavemgs/224473866412",
-        "date": "2026-11-12",
+        "text": "내부인테리어 너무 예쁘다 데이트",
+        "url": "https://blog.naver.com/1222whgmlwn/224481882876",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "성수옥상 루프탑 와인바 성수동 핫플 데이트코스",
+        "url": "https://blog.naver.com/001010gogo/224309932195",
+        "date": "2026-06-09",
         "src": "블로그"
        }
       ]
@@ -10041,7 +9988,7 @@
     "dist": 1252,
     "desc": "",
     "reviews": {
-     "blog": 438,
+     "blog": 437,
      "cafe": 13,
      "latest": "2026-11-30"
     },
@@ -10076,14 +10023,8 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 3,
+      "n": 2,
       "q": [
-       {
-        "text": "분위기 좋고♡",
-        "url": "https://blog.naver.com/sorauu89/224413599212",
-        "date": "2026-09-16",
-        "src": "블로그"
-       },
        {
         "text": "ෆ [왕십리 술집 / 야밤 데이트 추천 오사카 고양이 왕십리점 – 귀",
         "url": "https://blog.naver.com/ihlovedy/224040071212",
@@ -10135,24 +10076,24 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 12,
+      "n": 8,
       "q": [
        {
-        "text": "왕십리 맛집 곤스 | 분위기좋은 요리주점 곤스 방문후기",
-        "url": "https://blog.naver.com/moonwavemun/224498655621",
-        "date": "2026-11-30",
-        "src": "블로그"
-       },
-       {
-        "text": "[서울/왕십리] 분위기 좋은 술집 곤스 솔직후기",
-        "url": "https://blog.naver.com/waguwagu0908/224467549923",
+        "text": "[왕십리 맛집] 소개팅 필승 코스 추천 | 첫 만남부터 분위기 합격인",
+        "url": "https://blog.naver.com/keempj/224467676774",
         "date": "2026-11-06",
         "src": "블로그"
        },
        {
-        "text": "유땅이의 분위기 좋은 요리주점 왕십리 방문 후기✨",
-        "url": "https://blog.naver.com/uddangyii/224468680178",
+        "text": "왕십리 맛집 | 곤스 | 데이트 기념일 요리주점 | 왕십리 연말모임 술",
+        "url": "https://blog.naver.com/hyunsup98/224466954510",
         "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "[왕십리 술집] 곤스 분위기 좋은 요리주점 추천 | 소개팅",
+        "url": "https://blog.naver.com/ruddmsl3039/224462252306",
+        "date": "2026-11-02",
         "src": "블로그"
        }
       ]
@@ -10184,9 +10125,9 @@
     "dist": 1050,
     "desc": "",
     "reviews": {
-     "blog": 2533,
+     "blog": 2535,
      "cafe": 1373,
-     "latest": "2026-11-29"
+     "latest": "2026-11-30"
     },
     "studentPosts": 0,
     "zone": "st:마장역",
@@ -10227,7 +10168,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 7,
+      "n": 3,
       "q": [
        {
         "text": "#답십리맛집 #답십리역맛집 #답십리술집 #답십리이자카야 #하마루 #하마루답십리본점 #용답동맛집 #용답동술집 #답십리야키토리 #야키토리맛집 #서…",
@@ -10236,21 +10177,21 @@
         "src": "블로그"
        },
        {
-        "text": "동네 주민도 NN번 방문한 조용하고 분위기 좋은 답십리 이자카야 하마루에 다녀왔습니다",
-        "url": "https://blog.naver.com/suubi_p/224382129970",
-        "date": "2026-08-18",
+        "text": "답십리역 안주 맛집 '하마루 본점' 이자카야 데이트 : 오코노미야키",
+        "url": "https://blog.naver.com/rkdmfdl0930/224252303780",
+        "date": "2026-04-14",
         "src": "블로그"
        },
        {
-        "text": "안녕하세요 경희일생한의원입니다 하마루 답십리본점을 다녀왔습니다 가게 분위기 좋고 음식 맛있어요 시장 골목 초입에 있어서 접근성도 훌륭해요 추천…",
-        "url": "https://blog.naver.com/ilsaeng7582/224350598533",
-        "date": "2026-07-18",
+        "text": "#답십리맛집 #답십리역맛집 #답십리한우모츠나베 #청계천데이트 #8경버들습지맛집 #답십리술집 #밥먹으러가는술집 #밥생각나는안주맛집",
+        "url": "https://blog.naver.com/dbwls0498/223880669318",
+        "date": "2025-05-30",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "데이트하기 좋다는 글이 많아요",
+    "summary": "데이트하기 좋다는 글이 있어요",
     "score": {
      "total": 33,
      "parts": {
@@ -10286,10 +10227,10 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 17,
+      "n": 9,
       "q": [
        {
-        "text": "연말 데이트 추",
+        "text": "[성수] 조용한 칵테일바 진저그랜파 | 성수 소개팅",
         "url": "https://blog.naver.com/maysilver997/224488889807",
         "date": "2026-11-23",
         "src": "블로그"
@@ -10301,9 +10242,9 @@
         "src": "블로그"
        },
        {
-        "text": "뚝섬 칵테일바 조용한 위스키 데이트 '진저그랜파'",
-        "url": "https://blog.naver.com/ban__di/224482670270",
-        "date": "2026-11-18",
+        "text": "데이트",
+        "url": "https://blog.naver.com/jk_laughmore/224423080224",
+        "date": "2026-09-26",
         "src": "블로그"
        }
       ]
