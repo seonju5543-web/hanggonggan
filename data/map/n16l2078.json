@@ -1,0 +1,7257 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "충북대학교",
+ "key": "n16l2078",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "충북대학교",
+  "address": "충청북도 청주시 서원구 개신동 12 충북대학교",
+  "lat": 36.62955,
+  "lng": 127.456014
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 36.62955,
+   "lng": 127.456014,
+   "dist": 0
+  },
+  {
+   "id": "dong:B동",
+   "name": "B동 쪽"
+  },
+  {
+   "id": "dong:1동",
+   "name": "1동 쪽"
+  },
+  {
+   "id": "dong:상가동",
+   "name": "상가동 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 28,
+  "food": 47,
+  "bar": 30
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "p4gr1nq",
+    "name": "포지티브노트",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 1순환로 672-1 2층",
+    "tel": "",
+    "link": "https://blog.naver.com/positivenote_",
+    "lat": 36.633559,
+    "lng": 127.460385,
+    "dist": 592,
+    "desc": "",
+    "reviews": {
+     "blog": 3981,
+     "cafe": 676,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 12,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 11,
+      "q": [
+       {
+        "text": "충북대 근처에서 조용하게 커피를 마시거나 책 읽기 좋은 카페를 찾는다면 추천하는 곳",
+        "url": "https://blog.naver.com/archive981/224494694671",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 포지티브 노트｜조용히 집중하기 좋은 저녁 분위기 카페",
+        "url": "https://blog.naver.com/8002yes/224481091453",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[충북대 카페] 조용하고 감성적인 포지티브노트☕️ 공부하러 갔다",
+        "url": "https://blog.naver.com/zzindda__c/224463062461",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "[충북대 카페] 조용하고 감성적인 포지티브노트☕️ 공부하러 갔다",
+        "url": "https://blog.naver.com/zzindda__c/224463062461",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창동 포지티브노트 충북대 공부하기 좋은 카페",
+        "url": "https://blog.naver.com/sb7056/224407630400",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하고 카공하기 좋은 감성카페",
+        "url": "https://blog.naver.com/dr_adojiwon/224457470024",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "[청주] 사창동 충북대 카페 추천｜늦게까지 운영하는 감성카페 ‘포",
+        "url": "https://blog.naver.com/archive981/224494694671",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "충북 청주시 서원구 1순환로 672-1 2층 ⏰ 매주 월요일 휴무 12시 ~ 24시 까지 / 23시 마지막 주문 입니다",
+        "url": "https://blog.naver.com/ekwjddl424/224478752100",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "자정까지 운영하는 차분한",
+        "url": "https://blog.naver.com/etoileciel23/224357346162",
+        "date": "2026-07-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "충북대카페* 포지티브노트 디저트맛집",
+        "url": "https://blog.naver.com/goodandgood227/224493429151",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 포지티브노트 카페 분위기 좋은 디저트 맛집 내돈내산 솔직후",
+        "url": "https://blog.naver.com/pomphurine_739/224403699312",
+        "date": "2026-09-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "안녕하세요 잉게입니다☺️ 오늘은 데이트하기 좋은 예쁜 카페를 찾다가 분위기가 좋아보이는 사창동에 있는 포지티브노트에 다녀왔어요",
+        "url": "https://blog.naver.com/ingg0312/224470939605",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "(positive)_3월 1차 업데이트 요약 정리+패치 노트",
+        "url": "https://cafe.naver.com/talesrunners/2915821",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 88,
+     "parts": {
+      "pop": 26,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1ltrw9h",
+    "name": "스타벅스 충북대점",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 내수동로 113 (사창동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 36.633965,
+    "lng": 127.459715,
+    "dist": 592,
+    "desc": "",
+    "reviews": {
+     "blog": 1715,
+     "cafe": 281,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 48,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "스타벅스 충북대점 2층에는 대학생들이 주로 공부나 과제를 하는듯한 조용한 분위기네요",
+        "url": "https://blog.naver.com/coldung/224430579338",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 주변에는 학생들이 많이 찾는 식당과 술집들이 모여 있는데",
+        "url": "https://blog.naver.com/sarah10330/224420132195",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생이 주로 찾는 사창동 충북대 인근 '중문'도 지난해 12월 10개 달했던 커피전문점 수는",
+        "url": "https://cafe.naver.com/ikona/8828",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "충북대늦게까지하는술집 충북대",
+        "url": "https://blog.naver.com/apple980523/224451079151",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "저만 난리였나봐요 그리고 산책할겸 충북대 캠퍼스점에서 신메뉴 마롱 마시구요~새벽부터 아주 혼자 신났어요",
+        "url": "https://cafe.naver.com/twinklestarbucks/14959",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 노트북 하기 좋은 카페 스타벅스 충북대캠퍼스점",
+        "url": "https://blog.naver.com/sunginishere/224469554710",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 공부하기 좋은 카페 스타벅스 충북대점 이용후기",
+        "url": "https://blog.naver.com/hari_note/224160827408",
+        "date": "2026-01-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[스타벅스 모닝세트 후기] 가성비 좋은 스타벅스 아침메뉴",
+        "url": "https://blog.naver.com/sori-sol/223763539877",
+        "date": "2025-02-17",
+        "src": "블로그"
+       },
+       {
+        "text": "{행복한우동가게 충북대점} 청주 충북대 든든하고 맛있는 가성비 맛",
+        "url": "https://blog.naver.com/csy4416/224446230211",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 가고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 80,
+     "parts": {
+      "pop": 23,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1eml932",
+    "name": "루트186",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 성봉로 186 2층, 3층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_route186?igshid=MjEwN2IyYWYwYw==",
+    "lat": 36.622007,
+    "lng": 127.450842,
+    "dist": 957,
+    "desc": "",
+    "reviews": {
+     "blog": 5858,
+     "cafe": 2050,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "청주 티라미수 케이크 맛집 개신동 루프탑 카페 청주 루트186",
+        "url": "https://blog.naver.com/shsy1820/224410325035",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 유니콩입니다 오늘은 청주대형카페 디저트 맛집으로 유명한 루트186을 소개해드릴게요",
+        "url": "https://blog.naver.com/syh990812/224404646293",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 바스크 치즈케이크 맛집 개신동 개별룸이 있는 카페",
+        "url": "https://blog.naver.com/dltlsdud213/224402945193",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "넓고 분위기 좋은 대형카페 수제티",
+        "url": "https://blog.naver.com/shine_mj12/224469028470",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 대형 카페 디저트 맛있는 카페 [루트186] 안녕하세요 청주에서 여유롭게 쉬면서 힐링할 수 있는 대형카페를 찾다가 알게 된 곳이 바로 개…",
+        "url": "https://blog.naver.com/star0405/224409511227",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 바치케 맛집 루트186｜충북대 근처 넓고 편한 청주 대형카페",
+        "url": "https://blog.naver.com/easy313/224410539246",
+        "date": "2026-09-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 바스크 치즈케이크 맛집 개신동 개별룸이 있는 카페",
+        "url": "https://blog.naver.com/dltlsdud213/224402945193",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "비교적 한가한 시간대라고 알고 있었는데 도착해 보니 큰 룸을 제외한 테이블은 모두 꽉 찬 상태였습니다",
+        "url": "https://blog.naver.com/fire9934/224403323008",
+        "date": "2026-09-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 개신동 대형카페｜루트186｜저녁 데이트하기 좋은 분위기 좋은",
+        "url": "https://blog.naver.com/vivid-line/224411644757",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "특히나 청주 티라미수 아 아니 청주 바치케 맛집이란 사실도 아 분위기도 장난 아녔는데요 제가 여기 소개해드릴게요 청주소개팅맛집 카페 루트186…",
+        "url": "https://blog.naver.com/iiii4262/224407591209",
+        "date": "2026-09-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 28,
+      "fit": 16,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1eqpp0s",
+    "name": "루틴759",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 1순환로 759 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.626251,
+    "lng": 127.463574,
+    "dist": 768,
+    "desc": "",
+    "reviews": {
+     "blog": 2606,
+     "cafe": 346,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "크림치즈 마카롱 이 집을 알게 된 저",
+        "url": "https://blog.naver.com/fulltrip/224482981341",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "이미 마카롱 맛집으로 유명하쥬",
+        "url": "https://blog.naver.com/bonnyroong/224445893358",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "루틴759_충북대학교 후문 마카롱 맛집",
+        "url": "https://blog.naver.com/pho_tree/224163172905",
+        "date": "2026-01-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "[청주] 충북대학교 후문 근처 분위기 좋은 조용한 카페 추천: 루틴759",
+        "url": "https://blog.naver.com/bagbag8170/224339508055",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "조용한 커피숍",
+        "url": "https://cafe.naver.com/truecj/185810",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "충북대학교와 가깝고 원룸이 많이",
+        "url": "https://blog.naver.com/jemma1998/221078092777",
+        "date": "2017-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "한번은 못보고 지나치고 한번은 주차 못해서 돌고;;; 뒷골목이 원룸가더라고요",
+        "url": "https://cafe.naver.com/truecj/296908",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 조용하다는 글이 있어요",
+    "score": {
+     "total": 75,
+     "parts": {
+      "pop": 24,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1nlzwz1",
+    "name": "공간시필",
+    "category": "카페,디저트>베이커리",
+    "address": "충청북도 청주시 흥덕구 대신로38번길 37 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/space_timefill",
+    "lat": 36.635185,
+    "lng": 127.437264,
+    "dist": 1787,
+    "desc": "",
+    "reviews": {
+     "blog": 2309399,
+     "cafe": 289557,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "카공하기 좋은 청주 분위기 좋은 복대동 카페",
+        "url": "https://blog.naver.com/eatcha2cha/224495608867",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 복대동 공간시필 노트북 작업 맛집 베이커리 카페",
+        "url": "https://blog.naver.com/ziyoukmh/224497013244",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 복대동 카페 공간시필 | 카공하기 좋은 휘낭시에 맛집 내돈내",
+        "url": "https://blog.naver.com/chaeyun010/224468011878",
+        "date": "2026-11-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 6,
+      "q": [
+       {
+        "text": "충북 청주｜커피 맛집 조용한 분위기까지 좋았던 카페 '공간시필'",
+        "url": "https://blog.naver.com/apple_jiwoo/224489939802",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 공간시필 | 작업하기 좋은 조용한 카페",
+        "url": "https://blog.naver.com/kwwwin-/224483134383",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주/복대동] 조용하게 작업하기 책읽기 좋은 감성 카페 | 공간시필",
+        "url": "https://blog.naver.com/kbg04136/224452280946",
+        "date": "2026-10-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "바로 공간시필이라는 카페인데요 평일 저녁 8시가 넘어서 방문했는데 공간도 넓고 분위기도 좋아서 편하게 쉬다 온 곳이랍니다",
+        "url": "https://blog.naver.com/chaeyun010/224468011878",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "그치만 난 얼죽아 은근 넓은 공간 푸른 창 밖 뷰가 넘 좋았어요 넓찍- 점심시간 되니까 사람 진짜 완전",
+        "url": "https://blog.naver.com/mangoya987/224464775598",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "복대동카페 공간시필은 우선 넓은 공간으로 저를 맞이해주었어요~ 제가",
+        "url": "https://cafe.naver.com/mjong73/24432",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "룸 공간도 마련이 되어 있었습니다 평소에는 웨이팅도 있나봐요",
+        "url": "https://blog.naver.com/eatcha2cha/224495608867",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "핀룸은 집처럼 편안한 분위기",
+        "url": "https://blog.naver.com/teukbyul/224483329711",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "칸막이가 높아서 개인공간 분리가 확실하다랄까요",
+        "url": "https://cafe.naver.com/thebbangs/303904",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 복대동 카페 '공간시필' | 콘센트 완비 카공 & 감성",
+        "url": "https://blog.naver.com/hari_note/224460253496",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "콘센트",
+        "url": "https://blog.naver.com/dowhatyouluv0/224479366190",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "2층 다른 공간은 대관석 전용 느낌",
+        "url": "https://blog.naver.com/yeojindong/224498339556",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "올라가는 공간이 있는데 그 아래쪽에도 좌석이 있고 다양해요 안쪽으로는 단체석이 있어요 단체가 아닐 경우에도 이용 가능하지만 만석 시 합석해야 …",
+        "url": "https://blog.naver.com/ehgns5973/224438076573",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 34,
+      "fit": 25,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pckdtst",
+    "name": "투썸플레이스 충북대중문점",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 내수동로 112",
+    "tel": "",
+    "link": "http://www.twosome.co.kr/",
+    "lat": 36.633692,
+    "lng": 127.459756,
+    "dist": 569,
+    "desc": "",
+    "reviews": {
+     "blog": 146,
+     "cafe": 10,
+     "latest": "2026-07-29"
+    },
+    "studentPosts": 29,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "노트북",
+        "url": "https://blog.naver.com/natural_life9/223898553013",
+        "date": "2025-06-13",
+        "src": "블로그"
+       },
+       {
+        "text": "충북 청주 카페 추천｜늦게까지 카공 가능한 투썸 충북대중문점 (진",
+        "url": "https://blog.naver.com/saroei/223973142274",
+        "date": "2025-08-17",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 늦게까지 운영하는 공부하기 좋은 사창동 카페｜투썸플레이스",
+        "url": "https://blog.naver.com/rnflrnfl858/223411440897",
+        "date": "2024-04-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 4,
+      "q": [
+       {
+        "text": "참고하셔요 투썸플레이스 충북대중문점 내부모습 투썸 충북대중문점 1층의 모습이에요 매장이 넓고",
+        "url": "https://blog.naver.com/hhnn1234/223783811315",
+        "date": "2025-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[충북대 카페] ‘투썸플레이스’ 공부하기 좋은 넓고 쾌적한 카페",
+        "url": "https://blog.naver.com/yjrecord_/223320252071",
+        "date": "2024-01-12",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅜㅜ 투썸플레이스 중문에 있는 투썸플레이스는 카공하러 많이 가요 카페도 넓고 카공하시는 분들이 많아서",
+        "url": "https://blog.naver.com/rkdalsco7/224322884492",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "충북 청주 카페 추천｜늦게까지 카공 가능한 투썸 충북대중문점 (진",
+        "url": "https://blog.naver.com/saroei/223973142274",
+        "date": "2025-08-17",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 늦게까지 운영하는 공부하기 좋은 사창동 카페｜투썸플레이스",
+        "url": "https://blog.naver.com/rnflrnfl858/223411440897",
+        "date": "2024-04-12",
+        "src": "블로그"
+       },
+       {
+        "text": "#사창사거리카페 #충북대중문카페 #청주충대카페 #투썸플레이스 #투썸플레이스충북대중문점 #사창사거리투썸 #충대투썸 투썸플레이스충북대중문점 ※ 운…",
+        "url": "https://blog.naver.com/imfromatlanta/223061790993",
+        "date": "2023-04-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내돈내산 투썸플레이스 두초생 예약 없이 저렴하게 사는 방법+후기",
+        "url": "https://blog.naver.com/sisu_diary/224166850275",
+        "date": "2026-01-31",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창동 충북대 가성비맛집 블란서더키친",
+        "url": "https://blog.naver.com/sysh0521/224036864508",
+        "date": "2025-10-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 15,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p83vdxs",
+    "name": "로이작업실",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 내수동로108번길 47",
+    "tel": "",
+    "link": "",
+    "lat": 36.632193,
+    "lng": 127.45757,
+    "dist": 325,
+    "desc": "",
+    "reviews": {
+     "blog": 59010,
+     "cafe": 14327,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "청주 충북대 카페 로이작업실 공부하기 좋은 갤러리 같은 카페 내돈",
+        "url": "https://blog.naver.com/ar_youth/224441504569",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "청주대형카페/ 충북대 사창동 카공하기 좋은곳 밤12시까지 운영하는",
+        "url": "https://blog.naver.com/insh-js/224421830270",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "공부나 노트북 작업하기 좋은 분위기라 충북대 학생분들도 평소에 자주 오기 좋을 것 같았어요",
+        "url": "https://blog.naver.com/hanipzip/224240563258",
+        "date": "2026-04-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 30,
+      "fit": 7,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pj1go3s",
+    "name": "에임즈 커피 로스터스",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 사직대로82번길 19 101호",
+    "tel": "",
+    "link": "https://www.instagram.com/ames_coffee/",
+    "lat": 36.633686,
+    "lng": 127.456402,
+    "dist": 461,
+    "desc": "",
+    "reviews": {
+     "blog": 274,
+     "cafe": 3,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 23,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "시험기간 카공하기 좋고 디저트 맛집 느좋",
+        "url": "https://blog.naver.com/eatcha2cha/224436087864",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "커피와 디저트가 맛있는 충북대 카페 ‘에임즈 커피 로스터스’ 카",
+        "url": "https://blog.naver.com/hannaloneday/224206651129",
+        "date": "2026-03-06",
+        "src": "블로그"
+       },
+       {
+        "text": "디저트 맛집",
+        "url": "https://blog.naver.com/iyumin0629/224317488051",
+        "date": "2026-06-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청주 충북대 로스터리 카페 에임즈 커피 로스터스 디저트 데이트 후",
+        "url": "https://blog.naver.com/zoo0086/224432365638",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "싶어요 ~ #청주맛집 #충북대맛집 #청주카페 #충북대카페 #사창동카페 #청주데이트 #청주내돈내산 #청주카페내돈내산 #충북대데이트 #사창동데이트…",
+        "url": "https://blog.naver.com/rnfmadldirnfma/224417880918",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "드려요 #청주카페 #충북대카페 #에임즈커피로스터스 #청주로스터리카페 #청주커피맛집 #아메리카노맛집 #청주디저트카페 #휘낭시에맛집 #내돈내산카페…",
+        "url": "https://blog.naver.com/wory7073/224199103028",
+        "date": "2026-02-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "시험기간 카공하기 좋고 디저트 맛집 느좋",
+        "url": "https://blog.naver.com/eatcha2cha/224436087864",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "카공 맛집",
+        "url": "https://blog.naver.com/iyumin0629/224317488051",
+        "date": "2026-06-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 16,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p9x9mxp",
+    "name": "카페 MIY",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 내수동로114번길 18 2층",
+    "tel": "",
+    "link": "https://blog.naver.com/makeityoursmiy",
+    "lat": 36.632953,
+    "lng": 127.46004,
+    "dist": 522,
+    "desc": "",
+    "reviews": {
+     "blog": 678,
+     "cafe": 911,
+     "latest": "2026-09-30"
+    },
+    "studentPosts": 23,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 14,
+      "q": [
+       {
+        "text": "청주 이색 데이트 추천｜'충북대카페 MIY' 드로잉케이크 만들기 후기",
+        "url": "https://blog.naver.com/lja2995/224285854704",
+        "date": "2026-05-14",
+        "src": "블로그"
+       },
+       {
+        "text": "me/GEdh7MIY #태안카페 #태안터미널카페 #태안보드게임카페 #태안여행카페 #태안데이트 #태안디저트카페 #카페오피뉴 #CafeOpinio…",
+        "url": "https://blog.naver.com/summer-0526/224427324182",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[MIY] 청주 이색 데이트 추천",
+        "url": "https://blog.naver.com/coco_3980/224172560968",
+        "date": "2026-02-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "디저트 맛집 \"카페 MIY\" 입니댜 카페 MIY 위치 : 충북 청주시 서원구 내수동로114번길 18 2층 영업시간 : 12:00 ~ 24:00",
+        "url": "https://blog.naver.com/kkhkhh123/224231440184",
+        "date": "2026-03-27",
+        "src": "블로그"
+       },
+       {
+        "text": "디저트 맛집",
+        "url": "https://blog.naver.com/yeoyun_/224271697836",
+        "date": "2026-05-01",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 디저트 맛집",
+        "url": "https://blog.naver.com/iinae__/224209956541",
+        "date": "2026-03-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1jaejnb",
+    "name": "스케치",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 1순환로680번길 11 1층 102호",
+    "tel": "",
+    "link": "http://www.instagram.com/sketch._.coffee",
+    "lat": 36.632498,
+    "lng": 127.45973,
+    "dist": 466,
+    "desc": "",
+    "reviews": {
+     "blog": 7016970,
+     "cafe": 2478810,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "시놉시스 연인을 잃게 될 운명에 놓인 강력계 에이스",
+        "url": "https://blog.naver.com/yohan-style/224495487800",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "스케치업 2026 업데이트도 잘 모르시는 분들은 아래 영상도",
+        "url": "https://blog.naver.com/yui1355o/224457690063",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "2로 업데이트가 되었기 때문에 다시한번 제출하겠습니다 1",
+        "url": "https://cafe.naver.com/indesignclub/347499",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p7f3ytl",
+    "name": "요크",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 충대로14번길 57 1층 요크",
+    "tel": "",
+    "link": "",
+    "lat": 36.63418,
+    "lng": 127.45635,
+    "dist": 516,
+    "desc": "",
+    "reviews": {
+     "blog": 189906,
+     "cafe": 152841,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "[성수 맛집] 성수 커스터드 디저트 맛집 뉴요크 입안에서 사르르 녹",
+        "url": "https://blog.naver.com/happy_puppy_daily/224489407414",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "성수동 커스타드 디저트 맛집 카페 추천 뉴요크 생딸기 커스타드 머",
+        "url": "https://blog.naver.com/chouxs_restaurant/224489469830",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 31,
+      "fit": 7,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1gjxvom",
+    "name": "페이스커피",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 예체로67번길 68 1층 페이스커피",
+    "tel": "",
+    "link": "https://www.instagram.com/pacecoffee_",
+    "lat": 36.63242,
+    "lng": 127.464848,
+    "dist": 850,
+    "desc": "",
+    "reviews": {
+     "blog": 435073,
+     "cafe": 329057,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "평소 조용하고 감성적인 분위기의 카페를 좋아하는 편인데 이곳은 외관부터 아늑한 느낌이 들어서 눈길이 가더라구요 특히 너무 귀여운",
+        "url": "https://blog.naver.com/juunxxo/224482215029",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창사거리 조용한 카페 페이스커피 내돈내산: 충북대 근처 귀",
+        "url": "https://blog.naver.com/susuiblog/224428497925",
+        "date": "2026-10-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p92nlws",
+    "name": "컴힐",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 내수동로102번길 52",
+    "tel": "",
+    "link": "",
+    "lat": 36.631781,
+    "lng": 127.456357,
+    "dist": 250,
+    "desc": "",
+    "reviews": {
+     "blog": 90,
+     "cafe": 37,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 11,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "보인다 2층 계단 노트북 가능 테이블 2층 테이블 추워서 올라가보진 않았다^^ 사창동카페 컴힐 위치는",
+        "url": "https://blog.naver.com/odengc/221466932180",
+        "date": "2019-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "카공족 찬성",
+        "url": "https://cafe.naver.com/cbnuagora/162",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1k2yxm2",
+    "name": "더노피 스터디카페 복대점",
+    "category": "스터디카페",
+    "address": "충청북도 청주시 흥덕구 가로수로1312번길 5 3층",
+    "tel": "",
+    "link": "https://blog.naver.com/joha230704",
+    "lat": 36.632238,
+    "lng": 127.438865,
+    "dist": 1559,
+    "desc": "",
+    "reviews": {
+     "blog": 24,
+     "cafe": 0,
+     "latest": "2026-06-04"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "위치 및 공간 정보 주소: 충북 청주시 서원구 복대로 5 2층 운영시간: 24시간 연중무휴 (언제든 열공 가능",
+        "url": "https://blog.naver.com/qqpq0415/224258782801",
+        "date": "2026-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": ") 이용 문의: 24시간 언제든 환영합니다",
+        "url": "https://blog.naver.com/joha230704/224248276802",
+        "date": "2026-04-10",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 복대동 24시간 스터디카페 1인 독서실 더노피 스터디카페",
+        "url": "https://blog.naver.com/minseo2414/223791733227",
+        "date": "2025-03-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "가경동 스터디카페 찾고 계신 분들 중에서 조용하고 집중 잘",
+        "url": "https://blog.naver.com/29station_dailylog/224305437445",
+        "date": "2026-06-04",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 근처 조용하고 집중",
+        "url": "https://blog.naver.com/rim10-/224296278775",
+        "date": "2026-05-25",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하고 집중할 수 있는 공간을",
+        "url": "https://blog.naver.com/hidden-plate/224135008945",
+        "date": "2026-01-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "각 그룹방마다 와이파이까지 있어서 공부하기 좋은 공간 같습니다 복대동 더노피 스터디 카페",
+        "url": "https://blog.naver.com/horizonyhs/224262964928",
+        "date": "2026-04-23",
+        "src": "블로그"
+       },
+       {
+        "text": "#더노피스터디카페 #복대동스터디카페 #개신동스터디카페 #청주스터디카페 #시험기간이벤트 #카공족 #열공 #시험은기세다 #더노피복대점 #더노피개신점",
+        "url": "https://blog.naver.com/joha230704/224242232337",
+        "date": "2026-04-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학생",
+        "url": "https://blog.naver.com/joha230704/224227529270",
+        "date": "2026-03-24",
+        "src": "블로그"
+       },
+       {
+        "text": "처음에는 분위기가 좋았는데 어린 학생들이 많아서인지 다소 어수선한",
+        "url": "https://blog.naver.com/bbang2414/223768823951",
+        "date": "2025-02-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 조용하다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 3,
+      "fit": 24,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1rcdylc",
+    "name": "공차 충북대점",
+    "category": "카페,디저트>차",
+    "address": "충청북도 청주시 서원구 1순환로672번길 64 1층 공차매장",
+    "tel": "",
+    "link": "",
+    "lat": 36.632211,
+    "lng": 127.45705,
+    "dist": 310,
+    "desc": "",
+    "reviews": {
+     "blog": 642,
+     "cafe": 65,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 16,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pz8zwf",
+    "name": "읍천리382 충북대점",
+    "category": "음식점>카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 1순환로 713-1 1층",
+    "tel": "",
+    "link": "https://eupcheonri382.co.kr/",
+    "lat": 36.630164,
+    "lng": 127.462117,
+    "dist": 549,
+    "desc": "",
+    "reviews": {
+     "blog": 564,
+     "cafe": 7,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 34,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1y60aym",
+    "name": "메리그린",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 예체로 5 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_merrygrin?igsh=MWEycmdxcmh1djBpMA==",
+    "lat": 36.626642,
+    "lng": 127.469,
+    "dist": 1203,
+    "desc": "",
+    "reviews": {
+     "blog": 10094,
+     "cafe": 366,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 12,
+      "q": [
+       {
+        "text": "혜화 케이크 맛집 | 메리그린 라즈베리 레어치즈 홀케이크 후기",
+        "url": "https://blog.naver.com/12hee07/224478052388",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "[혜화 카페 추천] 귀여운 스마일 음료와 디저트 맛집",
+        "url": "https://blog.naver.com/plan_dps03/224477968286",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "혜화역 대학로 디저트 카페 ‘메리그린’ 무화과 케이크 맛집",
+        "url": "https://blog.naver.com/wls101012/224426662703",
+        "date": "2026-09-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[혜화] 혜화 가을 데이트코스 | [1] 맛집편 혜화칼국수 • 메리그린",
+        "url": "https://blog.naver.com/miao_yyong/224484931378",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "\"혜화데이트\"의 훅처럼 시작되는 대화가 서로에게 설렘을 남겨요",
+        "url": "https://cafe.naver.com/sellceo/5730",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 29,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1mz4kzx",
+    "name": "그릭오",
+    "category": "음식점>카페,디저트",
+    "address": "충청북도 청주시 서원구 1순환로674번길 3 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.633264,
+    "lng": 127.460211,
+    "dist": 558,
+    "desc": "",
+    "reviews": {
+     "blog": 4010,
+     "cafe": 524,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pqal2ou",
+    "name": "스타벅스 청주성화점",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 복대로 5 (개신동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 36.617611,
+    "lng": 127.446085,
+    "dist": 1596,
+    "desc": "",
+    "reviews": {
+     "blog": 336,
+     "cafe": 35,
+     "latest": "2026-11-13"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "250220 스타벅스 카페데이트",
+        "url": "https://blog.naver.com/leesw7582/223766664637",
+        "date": "2025-02-20",
+        "src": "블로그"
+       },
+       {
+        "text": "중년엄마와 딸의 카공데이트",
+        "url": "https://blog.naver.com/okseon232/224273321565",
+        "date": "2026-05-05",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트하기 좋은 뷰좋은 새벽감성 카페 추천",
+        "url": "https://cafe.naver.com/directwedding/8601079",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 성화동 카페 바나타이거 24시 무인카페 가성비 아메리카노 내",
+        "url": "https://blog.naver.com/jinkun22/224474971798",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트하기 좋은 뷰좋은 새벽감성 카페 추천",
+        "url": "https://cafe.naver.com/directwedding/8601079",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 성화동 카페 바나타이거 24시 무인카페 가성비 아메리카노 내",
+        "url": "https://blog.naver.com/jinkun22/224474971798",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "오히려 다양한 혜택과 퀄리티를 생각하면 이제는 스타벅스가 가성비 카페처럼 느껴지더라고요",
+        "url": "https://cafe.naver.com/directwedding/8601079",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 18,
+      "fit": 13,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1w9vqlz",
+    "name": "메가MGC커피 충북대점",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 1순환로672번길 6 1층 101호 102호",
+    "tel": "",
+    "link": "",
+    "lat": 36.633713,
+    "lng": 127.459511,
+    "dist": 558,
+    "desc": "",
+    "reviews": {
+     "blog": 58,
+     "cafe": 5,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 20,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "평소에도 가성비 좋은 커피를 찾을 때면 메가커피를 종종 이용하는데요 이번에는 평소 마시던 아메리카노와 함께 궁금했던",
+        "url": "https://blog.naver.com/jejeedit/224466653023",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "충북 청주시 충북대 가성비 좋은 카페 추천 메가커피",
+        "url": "https://blog.naver.com/always_trip_/223048636442",
+        "date": "2023-03-19",
+        "src": "블로그"
+       },
+       {
+        "text": "방문한지는 2주 정도 됐는데 그 맘때쯤 새로 나왔던 내 맘대로 젤라또 를 먹었는데요 가성비 카페에서",
+        "url": "https://blog.naver.com/haeun4245/224275197312",
+        "date": "2026-05-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 9,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pukmbn8",
+    "name": "뚜레쥬르 충대중문점",
+    "category": "카페,디저트>베이커리",
+    "address": "충청북도 청주시 서원구 내수동로 112 1층",
+    "tel": "",
+    "link": "http://www.tlj.co.kr/",
+    "lat": 36.633693,
+    "lng": 127.459829,
+    "dist": 573,
+    "desc": "",
+    "reviews": {
+     "blog": 73,
+     "cafe": 3,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 20,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p36ccfo",
+    "name": "셀독24스터디카페 충북대점",
+    "category": "스터디카페",
+    "address": "충청북도 청주시 서원구 1순환로674번길 21 4층",
+    "tel": "",
+    "link": "https://blog.naver.com/msy9909",
+    "lat": 36.632824,
+    "lng": 127.459502,
+    "dist": 479,
+    "desc": "",
+    "reviews": {
+     "blog": 21,
+     "cafe": 0,
+     "latest": "2026-07-21"
+    },
+    "studentPosts": 20,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "사창사거리 근처> 24시 카페",
+        "url": "https://blog.naver.com/zang_you/223788442934",
+        "date": "2025-03-08",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 스터디카페 셀독24스터디카페 충북대점 24시간 운영되는 공부",
+        "url": "https://blog.naver.com/hidden-plate/224135073510",
+        "date": "2026-01-11",
+        "src": "블로그"
+       },
+       {
+        "text": "충북 청주시 서원구 1순환로674번길 21 4층 24시간 영업 연중무휴 매일 00:00",
+        "url": "https://blog.naver.com/nature197/223425102794",
+        "date": "2024-04-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 1,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1bh08gi",
+    "name": "디딤스터디카페 청주센터",
+    "category": "카페,디저트>스터디카페",
+    "address": "충청북도 청주시 서원구 복대로 7 402호",
+    "tel": "",
+    "link": "https://blog.naver.com/didim_cj",
+    "lat": 36.617939,
+    "lng": 127.445974,
+    "dist": 1572,
+    "desc": "",
+    "reviews": {
+     "blog": 112,
+     "cafe": 44,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "완전한 조용함 싫음 (나 스스로가 책 넘기는 소리 볼펜소리 신경쓰임)",
+        "url": "https://blog.naver.com/wldn4948/224412387599",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "카페의 장점인 개방적인 공간에서 커피를 마시며 도서관의 장점인 조용한 공간과 독서실의 장점인 개인적인 책상에서 집중하며 공부를 할수",
+        "url": "https://blog.naver.com/kimjnqdyuqye/222455289364",
+        "date": "2021-08-03",
+        "src": "블로그"
+       },
+       {
+        "text": "조용",
+        "url": "https://blog.naver.com/tripcontent/223356890544",
+        "date": "2024-02-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "그룹룸 이렇게 분리된 세 가지 공간이 있더라고요",
+        "url": "https://blog.naver.com/oqjl0713/222547539007",
+        "date": "2021-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 [서울/양천구] 공유오피스 스터디카페 헬로우워크 양천목동점 라운지(자유석)4주이용권(15만원 상당) or 회의실(미팅룸) 2시간이용 및 …",
+        "url": "https://cafe.naver.com/cafeflex/46092",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "인천 [인천/남동구] 상위1프로 스터디카페 100시간 스터디카페 이용권 / 라운지 + 하프독립룸 / 15만원 상당 8/14 3",
+        "url": "https://cafe.naver.com/cafeflex/53642",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p1ouj0in",
+    "name": "올클스터디카페 청주개신점",
+    "category": "스터디카페",
+    "address": "충청북도 청주시 서원구 복대로 13 4층 401호",
+    "tel": "",
+    "link": "https://blog.naver.com/allclstudy_house",
+    "lat": 36.618422,
+    "lng": 127.44582,
+    "dist": 1536,
+    "desc": "",
+    "reviews": {
+     "blog": 49,
+     "cafe": 0,
+     "latest": "2026-11-08"
+    },
+    "studentPosts": 17,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "편안하고 조용한 분위기에서 공부에 집중해 보세요",
+        "url": "https://blog.naver.com/sjansjansjandi/224115772888",
+        "date": "2025-12-19",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하고",
+        "url": "https://blog.naver.com/kingk-/224115622470",
+        "date": "2025-12-19",
+        "src": "블로그"
+       },
+       {
+        "text": "이곳에서는 이용자들이 조용하고 효율적으로 학습할 수 있는 최적의 환경을 제공합니다",
+        "url": "https://blog.naver.com/skadus0078/224118291046",
+        "date": "2025-12-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 6,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p7rav25",
+    "name": "배스킨라빈스 청주개신",
+    "category": "카페,디저트>아이스크림",
+    "address": "충청북도 청주시 서원구 복대로 31",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 36.619766,
+    "lng": 127.44522,
+    "dist": 1453,
+    "desc": "",
+    "reviews": {
+     "blog": 100,
+     "cafe": 25,
+     "latest": "2026-11-02"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "pvtx6qa",
+    "name": "공본스터디카페 청주개신센터",
+    "category": "음식점>스터디카페",
+    "address": "충청북도 청주시 서원구 경신로 31-1 6층 601호",
+    "tel": "",
+    "link": "https://www.instagram.com/gongbon_gs",
+    "lat": 36.620633,
+    "lng": 127.445374,
+    "dist": 1373,
+    "desc": "",
+    "reviews": {
+     "blog": 24,
+     "cafe": 4,
+     "latest": "2026-11-13"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주개신동스터디카페 공본개신점 저는 오늘 집중을 하기 위해 공본스터디카페 청주개신센터 다녀왔어요 충북 청주시 서원구 경신로 31-1 6층 60…",
+        "url": "https://blog.naver.com/eeso__/223630153637",
+        "date": "2024-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "좋아요 공본스터디카페 청주개신센터 24시간 연중무휴 워낙 큰 건물이라 찾기도 쉽고",
+        "url": "https://blog.naver.com/dolee0926/223591157182",
+        "date": "2024-09-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 5,
+      "fit": 7,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p14xucfo",
+    "name": "배스킨라빈스 청주모충점",
+    "category": "카페,디저트>아이스크림",
+    "address": "충청북도 청주시 서원구 모충로 19 (개신동) 1층",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 36.625161,
+    "lng": 127.466149,
+    "dist": 1028,
+    "desc": "",
+    "reviews": {
+     "blog": 50,
+     "cafe": 7,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 2일 전국 음식점 475곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224461816149",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 23일 전국 음식점 1,056곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이…",
+        "url": "https://blog.naver.com/newtable77/224450896789",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 22일 전국 음식점 533곳 신규 등록 가게 상세 정보 금일은 공공데이터 포털 장애로 업데이트가 늦었…",
+        "url": "https://blog.naver.com/newtable77/224450120569",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 8,
+      "fit": 3,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p70pc26",
+    "name": "메가MGC커피 청주개신점",
+    "category": "카페,디저트>카페",
+    "address": "충청북도 청주시 서원구 경신로 31-1",
+    "tel": "",
+    "link": "",
+    "lat": 36.62063,
+    "lng": 127.445536,
+    "dist": 1363,
+    "desc": "",
+    "reviews": {
+     "blog": 22,
+     "cafe": 3,
+     "latest": "2026-10-05"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "pscq1fw",
+    "name": "면식당 충북대중문점",
+    "category": "음식점>일식>일식당",
+    "address": "충청북도 청주시 서원구 1순환로674번길 72 2층",
+    "tel": "",
+    "link": "https://면식당.com/",
+    "lat": 36.631805,
+    "lng": 127.457119,
+    "dist": 269,
+    "desc": "",
+    "reviews": {
+     "blog": 1655,
+     "cafe": 31,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 42,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "식사를 원하시는 이웃님들 #청주맛집 #사창동맛집 #충북대맛집 #면식당 #면식당충북대점 #충북대중문맛집 #청주카레 #청주돈까스 #가라아게카레덮밥…",
+        "url": "https://blog.naver.com/wooni_1117/224399685011",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창동 맛집 ㅣ충북대 가성비 혼밥 추천 식당 '면식당' 후기",
+        "url": "https://blog.naver.com/narsss_/224439270666",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대학교 정문 바로 근처에서 푸짐한 양과 가성비로 입소문 자자한 충북대정문맛집",
+        "url": "https://blog.naver.com/nerdking23/224478514560",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청주 맛집 라멘 면식당ㅣ충북대 점심 혼밥 또간집 추천",
+        "url": "https://blog.naver.com/dldbwls362/224488201719",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창동 맛집 ㅣ충북대 가성비 혼밥 추천 식당 '면식당' 후기",
+        "url": "https://blog.naver.com/narsss_/224439270666",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 중문 맘스터치 옆에 있는 호랑가라는 김치찌개 식당입니다~ 저는 혼밥이라서 돼지 김치찌개랑 좀더 사치를 부려 계란프라이랑 스팸 2조각을 …",
+        "url": "https://cafe.naver.com/truecj/334900",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "기본 면 양도 성인 남성분들이 드셔도 넉넉할 만큼 푸짐하게 담겨",
+        "url": "https://blog.naver.com/dldbwls362/224488201719",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대학교 정문 바로 근처에서 푸짐한 양과 가성비로 입소문 자자한 충북대정문맛집",
+        "url": "https://blog.naver.com/nerdking23/224478514560",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "고기푸짐하고 쌈채소 많이 주는",
+        "url": "https://cafe.naver.com/gosnc/77782",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "중식당보다 세련됨이 느껴졌다 초록한 식물들과 여러 소품들 힙하고 세련된 인테리어지만 대학생",
+        "url": "https://blog.naver.com/jumin0208/224448271483",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 중문에 볼일있어서 간김에~~ 대학생들 방학했죠",
+        "url": "https://cafe.naver.com/callcj/4143",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 88,
+     "parts": {
+      "pop": 24,
+      "fit": 24,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1hyz5m4",
+    "name": "부리부리브리또",
+    "category": "음식점>멕시코,남미음식",
+    "address": "충청북도 청주시 서원구 1순환로672번길 66 2층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632022,
+    "lng": 127.457062,
+    "dist": 290,
+    "desc": "",
+    "reviews": {
+     "blog": 2010,
+     "cafe": 149,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 5,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#충북대맛집 #사창동맛집 #청주맛집 #치미창가 #충북대중문맛집 #부리부리브리또 #부리부리부리또 #청주가성비맛집 충북대의 대표 맛집이라고 볼 수…",
+        "url": "https://blog.naver.com/yosep0705/224450478335",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 치미창가 부경대 경성대 맛집 부리부리브리또 가성비 밥집",
+        "url": "https://blog.naver.com/tr5zll/224377932038",
+        "date": "2026-08-13",
+        "src": "블로그"
+       },
+       {
+        "text": "배달팁도 800원으로 굉장히 저렴한 편이었고 저는 입으로만 다이어트를 외치는 사람인데 볶음밥 대신 곤약밥으로",
+        "url": "https://cafe.naver.com/b00k2012/982941",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 충북대 혼밥 메뉴 추천 부리부리 브리또",
+        "url": "https://blog.naver.com/iiialll/224433440708",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대•부경대 근처 초보 혼밥 추천[1]♡ ⋆⁺₊⋆ ☾⋆",
+        "url": "https://blog.naver.com/reveee_606/224416538477",
+        "date": "2026-09-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 25,
+      "fit": 14,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1jcwegb",
+    "name": "쿡메시야",
+    "category": "음식점>일식>일식당",
+    "address": "충청북도 청주시 서원구 1순환로674번길 48 쿡메시야",
+    "tel": "",
+    "link": "",
+    "lat": 36.632235,
+    "lng": 127.458293,
+    "dist": 361,
+    "desc": "",
+    "reviews": {
+     "blog": 673,
+     "cafe": 72,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 22,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "청주사창동맛집 쿡메시야 가성비 일식 맛집 충북대 내돈내산 혼밥",
+        "url": "https://blog.naver.com/ssum_zip/224170667821",
+        "date": "2026-02-04",
+        "src": "블로그"
+       },
+       {
+        "text": "#충북대 맛집 #충북대 가성비 맛집 #충대생 강추 메뉴 #충북대 중문 모밀 #충대 카츠 #쿡메시야 #쿡메시야 일본가정식 #청주 맛집",
+        "url": "https://blog.naver.com/sh8574/224257667061",
+        "date": "2026-04-19",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대맛집 쿡메시야에서 저렴하게 덮밥 먹고 온 솔직후기",
+        "url": "https://blog.naver.com/august000/222895163318",
+        "date": "2022-10-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청주사창동맛집 쿡메시야 가성비 일식 맛집 충북대 내돈내산 혼밥",
+        "url": "https://blog.naver.com/ssum_zip/224170667821",
+        "date": "2026-02-04",
+        "src": "블로그"
+       },
+       {
+        "text": "또 가야지 시내 혼밥 = 투가리 전 맨날 뼈해장국 머거요 가두모집 하느라 고생했어~~~~ 둘이 뭔가 선명도 다르게 나와서 나 합성한",
+        "url": "https://blog.naver.com/xnly_/224432481756",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "8년째 혼밥 맛집~~ 규동도 맛있는데 내 최애는~~~~ 가츠카레♡♡",
+        "url": "https://cafe.naver.com/truecj/317156",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "*카레는 리필이 가능합니다",
+        "url": "https://blog.naver.com/daily_thinking/224096953262",
+        "date": "2025-12-03",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 쿡메시야 리필 주말",
+        "url": "https://blog.naver.com/eb_jjj/222119480871",
+        "date": "2020-10-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "종강까지 4달",
+        "url": "https://blog.naver.com/kdju2i838/224410099184",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "종강",
+        "url": "https://blog.naver.com/mgyexn/224320815270",
+        "date": "2026-06-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 18,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1x9lfrd",
+    "name": "뚜껑집 충북대점",
+    "category": "한식>육류,고기요리",
+    "address": "충청북도 청주시 서원구 내수동로108번길 28 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632755,
+    "lng": 127.458383,
+    "dist": 414,
+    "desc": "",
+    "reviews": {
+     "blog": 1167,
+     "cafe": 51,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 40,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "청주 사창동 가성비 고깃집 뚜껑집 충북대점 초벌 막창 내돈내산",
+        "url": "https://blog.naver.com/j03312000/224395560888",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "맛집으로 충북대 근처 가성비 맛집을 찾고 계신 분들께 추천드리고 싶은 곳입니다",
+        "url": "https://blog.naver.com/buriburi5959/224489044709",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주] 충북대 가성비 좋은 고기맛집 뚜껑집",
+        "url": "https://blog.naver.com/sgc3027/224309714638",
+        "date": "2026-06-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "충북대 맛집 카페 늦게까지 하는 카페 사창동 맛집 카페 읍천리382",
+        "url": "https://blog.naver.com/nerdking23/224474902233",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽4시출근",
+        "url": "https://cafe.naver.com/dduck05/149926",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "열심히 이리오너라~~♡ 3병으로 무리 좀 했네요ㅋㅋ 찐영수증 배부르게 맛있게 잘 먹고 갑니당 ^^ #청주맛집#사창동맛집#뚜껑집#뚜껑집충북대점#…",
+        "url": "https://blog.naver.com/woo3504/223219748719",
+        "date": "2023-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "더덕솥뚜껑서문점 ---> 더덕 무한리필 가능",
+        "url": "https://cafe.naver.com/hanwhaeaglesfancafe/935264",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 76,
+     "parts": {
+      "pop": 22,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p4qk43k",
+    "name": "한가네짬뽕",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 1순환로672번길 53",
+    "tel": "",
+    "link": "",
+    "lat": 36.63245,
+    "lng": 127.457417,
+    "dist": 346,
+    "desc": "",
+    "reviews": {
+     "blog": 1435,
+     "cafe": 246,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 8,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "행정안전부 선정 착한 가격업소라고 하네요 아 다음부턴 메뉴판을 찍는게 좋겠네요 https://naver",
+        "url": "https://blog.naver.com/idnakoj/224320277408",
+        "date": "2026-06-18",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 해물파전",
+        "url": "https://blog.naver.com/juj999/224413640829",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "장유계곡 가성비 맛집 추천 김해 '한가네 해물칼국수'",
+        "url": "https://blog.naver.com/dlwjddus93/224446331112",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "장유대청계곡맛집 한가네해물칼국수 사장님 큰일남 김치맛있으면 칼국수 엄청나게 먹는데 자가제면한 칼국수사리가 무한리필임 첫번째 칼국수는 육수 그대…",
+        "url": "https://blog.naver.com/iwjddmsi1004/224484523269",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 푸짐한 건더기까지 들어간 짬뽕 한",
+        "url": "https://blog.naver.com/hangane3/224381572859",
+        "date": "2026-08-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "맛집 한가네 해물전골칼국수 셀프바에 짬뽕다대기가 있었어요 WHAT",
+        "url": "https://blog.naver.com/dlwjddus93/224446331112",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "* 저능 이 다대기가",
+        "url": "https://cafe.naver.com/yul2moms/280565",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 23,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p2bnb9a",
+    "name": "개신동해장국",
+    "category": "한식>해장국",
+    "address": "충청북도 청주시 서원구 모충로 16",
+    "tel": "",
+    "link": "http://gsdhjg.co.kr/",
+    "lat": 36.624674,
+    "lng": 127.465788,
+    "dist": 1027,
+    "desc": "",
+    "reviews": {
+     "blog": 1448,
+     "cafe": 329,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "#청주헬스장 #청주PT #서원구헬스장 #청주24시헬스장 #청주가성비헬스장 #뿌셔뿌셔짐 #청주PT이벤트 #청주다이어트 #청주퍼스널트레이닝 #서원…",
+        "url": "https://blog.naver.com/emfire2367/224498437085",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주/서원구 24시 헬스장] 병원 일에 지친 충북대병원 선생님들",
+        "url": "https://blog.naver.com/emfire2367/224470381851",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 서원구 24시 헬스장 | 뿌셔뿌셔짐 시설",
+        "url": "https://blog.naver.com/emfire2367/224480755977",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "#청주헬스장 #청주PT #서원구헬스장 #청주24시헬스장 #청주가성비헬스장 #뿌셔뿌셔짐 #청주PT이벤트 #청주다이어트 #청주퍼스널트레이닝 #서원…",
+        "url": "https://blog.naver.com/emfire2367/224498437085",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "좀 착한 가격이 안될까요",
+        "url": "https://blog.naver.com/sihwan0715/224454319419",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "#청주헬스장 #서원구헬스장 #청주24시헬스장 #청주PT #서원구PT #청주가성비헬스장 #1순환로헬스장 #청주헬스 #청주다이어트 #뿌셔뿌셔짐 #…",
+        "url": "https://blog.naver.com/emfire2367/224480755977",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "국물이 깔끔하고 내장이 푸짐하게 들어있어 아침 식사로 인기가 많습니다",
+        "url": "https://blog.naver.com/saweal2/224220024427",
+        "date": "2026-03-17",
+        "src": "블로그"
+       },
+       {
+        "text": "봉명조개구이무한리필",
+        "url": "https://blog.naver.com/cholekimm/224345431289",
+        "date": "2026-07-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 25,
+      "fit": 17,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1t4fsrt",
+    "name": "장군집",
+    "category": "한식>돼지고기구이",
+    "address": "충청북도 청주시 서원구 성봉로220번길 156",
+    "tel": "",
+    "link": "http://www.장군집.com",
+    "lat": 36.620008,
+    "lng": 127.453799,
+    "dist": 1079,
+    "desc": "",
+    "reviews": {
+     "blog": 1365338,
+     "cafe": 327272,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "서울 가성비 노",
+        "url": "https://blog.naver.com/min_mmxn/224480436941",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[노원 오목로장군집] 한근에 34000원 가성비 노원 고깃집",
+        "url": "https://blog.naver.com/loop888/224492914586",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "국내산 한우를 가성비 있게 먹고 왔던 경주 로컬 맛집 “장군암소숯불” 고기 뿐만아니라 된장찌개와",
+        "url": "https://cafe.naver.com/directwedding/9539090",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/bbang-cho/224480261659",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "영등포 고기집 양평동 장군집 본점 내돈내산 웨이팅 후기",
+        "url": "https://blog.naver.com/hwangs2ummer/224428170650",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "봉천 장군집 본점 웨이팅 예약 방법 주말 방문 후기 한상차림 35000원",
+        "url": "https://blog.naver.com/buildmons/224439459237",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "영업시간 매일 16:00~02:00 밤 늦게까지하니깐 좋았어요",
+        "url": "https://blog.naver.com/saffron123/224485211691",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 2시까지 영업하는 오목로장군집",
+        "url": "https://blog.naver.com/uuzaen/224494515187",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "찌개도 맛있고 양까지 푸짐하여 집 근처에 있으면 매일 방문하고싶네요",
+        "url": "https://cafe.naver.com/kjbear/17318",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "양이 많은 곳으로는 여기가 최고가 아닐까 싶어요",
+        "url": "https://cafe.naver.com/idiolle/947579",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 34,
+      "fit": 17,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1rpvnax",
+    "name": "김씨형제",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로114번길 42 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.63196,
+    "lng": 127.460403,
+    "dist": 475,
+    "desc": "",
+    "reviews": {
+     "blog": 146633,
+     "cafe": 33327,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pcwm6yt",
+    "name": "이런이궈",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 1순환로680번길 23",
+    "tel": "",
+    "link": "http://ireon.cityfood.co.kr/",
+    "lat": 36.632134,
+    "lng": 127.459243,
+    "dist": 407,
+    "desc": "",
+    "reviews": {
+     "blog": 3656,
+     "cafe": 133,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 8,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "00 이런이궈 마라탕은 꼬치랑 고기를 따로 추가하지 않아도 모든 재료를 한 번에 무게를 재서 함께 계산해요 저는 이렇게 같이 담는 게 더 저렴…",
+        "url": "https://blog.naver.com/han4206/224498249505",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "대전 궁동 마라탕 맛집 | 공기밥 아이스크림 무료인 충대 가성비 맛",
+        "url": "https://blog.naver.com/je_log_/224489337180",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "이런이궈마라탕 가성비 좋은 후기",
+        "url": "https://blog.naver.com/langlang12/224481923508",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p3dfudq",
+    "name": "버거킹 충북대점",
+    "category": "양식>햄버거",
+    "address": "충청북도 청주시 서원구 1순환로 665-1",
+    "tel": "",
+    "link": "http://www.burgerking.co.kr/",
+    "lat": 36.634154,
+    "lng": 127.460666,
+    "dist": 659,
+    "desc": "",
+    "reviews": {
+     "blog": 925,
+     "cafe": 664,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 47,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "충북대 중문 버거킹 뒷편 ⏰ 영업시간 : 24시간 영업 휴무일 : 연중무휴 ️ 주문 메뉴 순대국밥 : 9,000원 내장국밥 : 9,000원 모…",
+        "url": "https://blog.naver.com/jjeon_doong/224452311815",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "사창사거리 버거킹 뒤편 ⏰ 영업시간 : 24시간 영업",
+        "url": "https://blog.naver.com/tkfk716/224493173107",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가까운 KFC 청주사창사거리점을 방문했어요 KFC 청주사창사거리점 ▪️영업시간: 매일 24시간(연중무휴) ▪️연락처: 043-715-1977 …",
+        "url": "https://blog.naver.com/zzodiary/224474024106",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#사창동국밥 #충북대국밥 #충북대맛집 #장날순대 #장날순대충북대점 #청주국밥 #사창동맛집 #충북대혼밥",
+        "url": "https://blog.naver.com/tkfk716/224493173107",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창동 맛집 장날순대국밥 가맹본점｜순대국밥 혼밥세트 후기",
+        "url": "https://blog.naver.com/84jadu/224432384923",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 22,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1r7jzoi",
+    "name": "멘야마쯔리 충북대점",
+    "category": "음식점>일식>일본식라면",
+    "address": "충청북도 청주시 서원구 내수동로102번길 54 1층 멘야마쯔리 충북대점",
+    "tel": "",
+    "link": "http://멘야마쯔리.com",
+    "lat": 36.63168,
+    "lng": 127.456634,
+    "dist": 243,
+    "desc": "",
+    "reviews": {
+     "blog": 314,
+     "cafe": 21,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 49,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "월요일부터 목요일에 웨이팅이 많지만",
+        "url": "https://blog.naver.com/sundang928/224294892027",
+        "date": "2026-05-24",
+        "src": "블로그"
+       },
+       {
+        "text": "듀듀듀언온니 멘야마쯔리 맛집임요 줄 서는 건 개오반데 줄없으면 무조건 드세요 면추가도 꽁짜니께 오마갓",
+        "url": "https://blog.naver.com/choshua0126/224430394671",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "16:30 브레이크타임) 토요일 휴무 주차장 X (일요일은 충북대 N14에 주차하는 것 추천) 멘야마쯔리는 평일에 11시 30분 넘어서가면 웨…",
+        "url": "https://blog.naver.com/dmstj5305/224042701419",
+        "date": "2025-10-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "3 학생들 사이에서 가성비 좋은 라멘집으로 유명 돈코츠와 매운 라멘이 인기 추천 메뉴 ✅ 돈코츠라멘 ✅ 카라구치라멘 4",
+        "url": "https://blog.naver.com/bokdungi79/224329594588",
+        "date": "2026-06-28",
+        "src": "블로그"
+       },
+       {
+        "text": "● 후기글 작성시 하단에 반드시 아래 링크를 넣어서 언론에도 보도되었다는내용 어필 부탁드립니다^^* ▷▷제목 : 충북대에서 라멘 맛있다고 소문…",
+        "url": "https://cafe.naver.com/shezblog/493801",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "● 후기글 작성시 하단에 반드시 아래 링크를 넣어서 언론에도 보도되었다는내용 어필 부탁드립니다^^* ▷▷제목 : 충북대에서 라멘 맛있다고 소문…",
+        "url": "https://cafe.naver.com/shezblog/895401",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "그래도 충북대점심으로 가장 추천하는 맛집 준 하나입니다 #충북대맛집 #충북대점심 #청주라멘 #청주맛집 #청주사창동맛집 #청주멘야마쯔리 #충북대…",
+        "url": "https://blog.naver.com/sundang928/224294892027",
+        "date": "2026-05-24",
+        "src": "블로그"
+       },
+       {
+        "text": "맛집검색~~ 충북대근처에 맛집이 많더라구요(차로10분컷) 혼자 먹어야하니 혼밥하기 만만한 멘야마쯔리 충북대점 평일점심 무료사이즈업",
+        "url": "https://cafe.naver.com/swimmingholicclub/1678932",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 12,
+      "fit": 14,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1pk3eod",
+    "name": "롯데리아 청주사창점",
+    "category": "양식>햄버거",
+    "address": "충청북도 청주시 서원구 내수동로 116",
+    "tel": "",
+    "link": "https://www.lotteria.com/",
+    "lat": 36.633777,
+    "lng": 127.460269,
+    "dist": 604,
+    "desc": "",
+    "reviews": {
+     "blog": 967,
+     "cafe": 113,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 20,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "[청주] 사창동 충북대 카페 추천｜늦게까지 운영하는 감성카페 ‘포",
+        "url": "https://blog.naver.com/archive981/224494694671",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "인터넷 검색으로 24시간 한다는 사실을 알게된 후~ 저녁 늦은시간이나 새벽에는 어김없이 롯데리아로",
+        "url": "https://cafe.naver.com/hcivic/32455",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "저희 옆커폰 청주 사창점은 손님 여러분들을 위해 24시 항상 인스타그램",
+        "url": "https://cafe.naver.com/09tellecom/1226628",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "무제한 보드게임&OTT 가성비 데",
+        "url": "https://blog.naver.com/gyeongchaeyang/224437344393",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "점심 할인 덕에 가성비 짱짱이라 종종 찾게 되는데요~ 이번에도 역시 맛있게 먹고 왔어요",
+        "url": "https://blog.naver.com/dalcu6448/223708281875",
+        "date": "2024-12-29",
+        "src": "블로그"
+       },
+       {
+        "text": "{행복한우동가게 충북대점} 청주 충북대 든든하고 맛있는 가성비 맛",
+        "url": "https://blog.naver.com/csy4416/224446230211",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1r9s55y",
+    "name": "곱배기",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 복대로 56",
+    "tel": "",
+    "link": "",
+    "lat": 36.622036,
+    "lng": 127.444506,
+    "dist": 1324,
+    "desc": "",
+    "reviews": {
+     "blog": 509405,
+     "cafe": 92886,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 11,
+      "q": [
+       {
+        "text": "곱배기 곱빼기 맞춤법 올바른 표현은",
+        "url": "https://blog.naver.com/sskn5200/224429380313",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "곱빼기 vs 곱배기 맞춤법 구분하기",
+        "url": "https://blog.naver.com/nusu-master_plm/224433073718",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "곱빼기 곱배기",
+        "url": "https://blog.naver.com/rangbukk/224461618024",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비 평양냉면 일반",
+        "url": "https://blog.naver.com/d_wwon/224489882422",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "곱빼기일수록 저렴한 세숫대야 국수집 넉넉함이 먼저인 국숫집 이야기 경남 진주시에는 혼자 가도 배불리 먹고 나올 수 있는 국숫집이 있습니다",
+        "url": "https://blog.naver.com/eueuy/224493351694",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "동묘/황학동 노포 맛집 \"할아버지 칼국수\" 곱배기 6천원 가성비 칼국",
+        "url": "https://blog.naver.com/whgdmsgksqlc/224483676018",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 34,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1d7p3ru",
+    "name": "자연을담은돈까스 충북대점",
+    "category": "음식점>일식>돈가스",
+    "address": "충청북도 청주시 서원구 내수동로102번길 54 1층",
+    "tel": "",
+    "link": "http://instagram.com/jadamdon_official",
+    "lat": 36.631762,
+    "lng": 127.4567,
+    "dist": 253,
+    "desc": "",
+    "reviews": {
+     "blog": 293,
+     "cafe": 10,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 35,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "#충북대맛집 #충북대점심 #충북대돈까스 #충북대가성비맛집 #청주충북대맛집 #충북대밥집 #충북대혼밥 #충북대학생맛집 #돈까스맛집 #자연을담은돈까…",
+        "url": "https://blog.naver.com/ggam614/224143185410",
+        "date": "2026-01-12",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 현지인 가성비 경양식 돈가스 맛집 추천 비교 정리",
+        "url": "https://miso-good.tistory.com/200",
+        "date": "2026-01-14",
+        "src": "블로그"
+       },
+       {
+        "text": "다양한 돈까스와 셀프바까지 즐길 수 있는 가성비 맛집이에요 평일",
+        "url": "https://blog.naver.com/ljh015444/224253823905",
+        "date": "2026-04-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "셀프바까지 푸짐했던 돈까스",
+        "url": "https://blog.naver.com/babynm-/224422074326",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 충북대 중문에 위치한 밥도 맛있는 반찬도 여러가지 무한리필 가능한 돈까스 맛집 소개합니다",
+        "url": "https://blog.naver.com/sabujakharu/224423430067",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "셀프바 무한리필에 쫄면까지 완벽했던 자",
+        "url": "https://blog.naver.com/wlsdn12371/224285725766",
+        "date": "2026-05-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 9,
+      "fit": 14,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "puffb4m",
+    "name": "보글보글촌",
+    "category": "음식점>한식",
+    "address": "충청북도 청주시 서원구 신율로 70-1",
+    "tel": "",
+    "link": "",
+    "lat": 36.624265,
+    "lng": 127.447262,
+    "dist": 977,
+    "desc": "",
+    "reviews": {
+     "blog": 47771,
+     "cafe": 1562,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "버섯이 푸짐하게 들어 있습니다 무엇보다 채소와 고기의 황금 밸런스가 인상적이었습니다 먹다 보면 국물에서 달큰한 맛이 느껴지는데",
+        "url": "https://blog.naver.com/khu3454/224490012794",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ 보글보글 끓는 찌개에 라면사리까지 넣어주니 한층 더 푸짐해진 모습",
+        "url": "https://blog.naver.com/hulk_km/224489853648",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ 국밥 전문점이라 그런지 주문하면 음식이 빠르게 나와서 너무 좋아요 ^^ 뚝배기에 보글보글 끓는 국밥이 나오는데요 한눈에 봐도 푸짐한 양에…",
+        "url": "https://blog.naver.com/gongmin7018/224488774597",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "오랜세월 함께한 24시교동촌콩나물해장국밥",
+        "url": "https://blog.naver.com/pej1502/224483029375",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "울산 굴화 맛집 장수촌24시돼지국밥굴화점",
+        "url": "https://blog.naver.com/gongmin7018/224488774597",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서산 고기집 부속촌 예약 주차 웨이팅 현지인 맛집 추천",
+        "url": "https://blog.naver.com/lyhsyd/224476958449",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅠ 평일 7시즘 방문했고 웨이팅 없이 바로",
+        "url": "https://cafe.naver.com/directwedding/5641231",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 31,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1vklhlo",
+    "name": "북경 중화요리",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 모충로26번길 5 2층 북경중화요리",
+    "tel": "",
+    "link": "",
+    "lat": 36.624655,
+    "lng": 127.466994,
+    "dist": 1121,
+    "desc": "",
+    "reviews": {
+     "blog": 29036,
+     "cafe": 3641,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "천안 신부동에있는 북경중화요리는 제가 6년전에 유튜브컨텐츠 촬영으로 내돈내산을 통해 가성비",
+        "url": "https://blog.naver.com/eucalyptus72/224411694024",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "또한 식사류 외에도 탕수육과 깐쇼새우 같은 요리 메뉴들이 비교적 저렴한 가격대로 구성되어 있어 식사와",
+        "url": "https://blog.naver.com/pink703108/224479946700",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "성북동 가성비 짜장면 집 북경 중화요리",
+        "url": "https://blog.naver.com/food-day/224450121902",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "짬뽕 국물은 밥까지 말아줘야 국룰이쟈냐>ㅇ< 흔히 맛볼 수 있는 체인점 중화요리집이 아니라 정겨운 맛을 느낄 수 있는 \"북경중화요리\" 가격도 …",
+        "url": "https://blog.naver.com/youngae_world/224438068138",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "무난한 맛 양⭐️⭐️⭐️⭐️ 적은 돈으로 완전 배부르게 먹을 수 있음 #북경중화요리 #짜장면",
+        "url": "https://blog.naver.com/food-day/224450121902",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "짬짜면(9,000원인데 곱빼기라 10,000원) 짜장과 매운짬뽕소스를 반 반 넣고 비벼먹는 요리이다",
+        "url": "https://blog.naver.com/kimamoo/224437795440",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "고창 중국집 북경중화요리 웨이팅하고 먹은 내돈내산 후기",
+        "url": "https://blog.naver.com/accepted_2006/224479088093",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "평소에 웨이팅이 잦은지 가게 옆에 웨이팅하는",
+        "url": "https://blog.naver.com/kimamoo/224437795440",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[짬짜면] 고창 \"북경 중화요리\" 줄 서 먹긴 처음입니다-2",
+        "url": "https://cafe.naver.com/qkrrornfl/101634",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 30,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p9weklj",
+    "name": "스시서울 청주점",
+    "category": "음식점>일식>일식당",
+    "address": "충청북도 청주시 서원구 예체로1번길 20",
+    "tel": "",
+    "link": "https://blog.naver.com/sushiseoul-",
+    "lat": 36.626145,
+    "lng": 127.46783,
+    "dist": 1120,
+    "desc": "",
+    "reviews": {
+     "blog": 12023,
+     "cafe": 8010,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1fb7ybg",
+    "name": "써브웨이 청주충북대점",
+    "category": "음식점>샌드위치",
+    "address": "충청북도 청주시 서원구 1순환로 676",
+    "tel": "",
+    "link": "http://www.subway.co.kr/",
+    "lat": 36.633301,
+    "lng": 127.460463,
+    "dist": 576,
+    "desc": "",
+    "reviews": {
+     "blog": 339,
+     "cafe": 38,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 48,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "무제한 보드게임&OTT 가성비 데",
+        "url": "https://blog.naver.com/gyeongchaeyang/224437344393",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "추천 #청주아이랑실내 #충북대놀거리 #더홀릭보드게임카페충북대점 #청주보드게임카페 #충북대보드게임카페 #청주아이랑갈만한곳 #청주실내데이트 #충북…",
+        "url": "https://blog.naver.com/songdokidslife/224423776651",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 야장술집 꼬북이 충북대점 사창동술집 1시간 웨이팅 내돈내산",
+        "url": "https://blog.naver.com/9_15_k/224426824585",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대점 앞인데 벌써부터 사람이 많이 줄서있어요 ㅎㅎ 점심시간지나서 하고해서 별 상관없겠다 싶어서 천천히 왔는데 사람 많네요ㅎㅎ",
+        "url": "https://cafe.naver.com/hotellife/1286355",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 14,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "phc5g24",
+    "name": "마인네하우스 충북대점",
+    "category": "음식점>퓨전음식",
+    "address": "충청북도 청주시 서원구 1순환로672번길 50 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632738,
+    "lng": 127.457476,
+    "dist": 378,
+    "desc": "",
+    "reviews": {
+     "blog": 84,
+     "cafe": 0,
+     "latest": "2026-10-20"
+    },
+    "studentPosts": 28,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "충북대 맛집 마인네하우스 충북대점 | 가성비 끝판왕 치즈닭 데리야",
+        "url": "https://blog.naver.com/dheksdk0/224333915584",
+        "date": "2026-07-02",
+        "src": "블로그"
+       },
+       {
+        "text": "#충북대맛집 #청주맛집 #마인네하우스 #마인네하우스청주 #충북대중문맛집 #청주가성비맛집 #청주닭갈비맛집 충북대 중문에 위치한 마인네하우스 다녀…",
+        "url": "https://blog.naver.com/yosep0705/224447385730",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "대전 유성구 마인네하우스 | 충남대 궁동 가성비 닭갈비 오리데리야",
+        "url": "https://blog.naver.com/kii_ring/224401854311",
+        "date": "2026-09-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "한마디로 표현하면 가격도 착하고 양도 푸짐한 대학가 감성 식당이었어요",
+        "url": "https://blog.naver.com/dheksdk0/224333915584",
+        "date": "2026-07-02",
+        "src": "블로그"
+       },
+       {
+        "text": "고기는 그냥 그런데 라면국물이 말 안됩니다 다음에는 수육용 고기로 해볼게여 수많은 헤이러들 후식은 엄준샤 (엄마가 준 샤인머스켓) #먹어먹어 …",
+        "url": "https://blog.naver.com/zoowonii/224431260397",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "배가 무지 고팠던터라 치즈닭 3인분 + 당면사리 추가 큰 원판에 한대접 나오는데 치즈 양파 닭 당면 떡 푸짐해서 충대생들한테도 인기가",
+        "url": "https://blog.naver.com/sujin5705/224321862523",
+        "date": "2026-06-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "오랜만에 대학생 때 친구들이랑",
+        "url": "https://blog.naver.com/dheksdk0/224333915584",
+        "date": "2026-07-02",
+        "src": "블로그"
+       },
+       {
+        "text": "위치는 충대 중문쪽에 위치해있어서 충대생들에게 가깝고 좋을것 같아요 충북대학생분들이 많이가는 맛집이라고 하더라구용 마인네하우스의 전문성",
+        "url": "https://blog.naver.com/new_hrin/224358336496",
+        "date": "2026-07-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 4,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p17gdxje",
+    "name": "맛있는정원",
+    "category": "음식점>양식",
+    "address": "충청북도 청주시 서원구 복대로17번길 23 라임스토리1차 1층 맛있는정원",
+    "tel": "",
+    "link": "",
+    "lat": 36.618259,
+    "lng": 127.445181,
+    "dist": 1585,
+    "desc": "",
+    "reviews": {
+     "blog": 3587510,
+     "cafe": 321768,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "영암 케이크가 맛있고 정원이 넓고 아기자기한 엔틱카페",
+        "url": "https://blog.naver.com/hazel0o0-/224492645337",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "외부 좌석이 너무 땡볕도 아닌 데다 테이블 간격이 넓어서 정말",
+        "url": "https://blog.naver.com/gokimnew/224477889843",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "연인의정원 판교점 예약했어요 :) 전체적으로 우드톤의 깔끔하고 따뜻한 분위기이고",
+        "url": "https://cafe.naver.com/imsanbu/80024820",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "돌잔치는 연인의정원 한군데만 알아보고 예약했고",
+        "url": "https://cafe.naver.com/imsanbu/80124040",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 35,
+      "fit": 6,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1v72uy7",
+    "name": "초장마차 충북대점",
+    "category": "한식>생선회",
+    "address": "충청북도 청주시 서원구 내수동로114번길 18 1층, 초장마차",
+    "tel": "",
+    "link": "https://www.instagram.com/chojangmacha/",
+    "lat": 36.632953,
+    "lng": 127.46004,
+    "dist": 522,
+    "desc": "",
+    "reviews": {
+     "blog": 196,
+     "cafe": 2,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "충북대학교 근처에서 스끼다시 푸짐한 횟집 찾는다면 추천드립니다 ❤ 방문 정보 & 위치 초장마차 충북대점 은 충북대학교 근처 사창사거리 메가박스…",
+        "url": "https://blog.naver.com/ljh015444/224337305237",
+        "date": "2026-07-13",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 물회 맛집 사창동 초장마차 푸짐한 해산물 물회와 모듬회 후기",
+        "url": "https://blog.naver.com/you_dimi/224348691608",
+        "date": "2026-07-19",
+        "src": "블로그"
+       },
+       {
+        "text": "스끼다시 푸짐한 충북대 근처 횟집",
+        "url": "https://blog.naver.com/ljh015444/224205811604",
+        "date": "2026-03-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 충북대 맛집 쪼르르 | 가성비 모둠 숙성회(중)",
+        "url": "https://blog.naver.com/keeemhs_/224493658039",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창동 충북대 가성비 횟집 [ 초장마차 ] 스끼다시 잘나오는 맛",
+        "url": "https://blog.naver.com/dlaqhfl0131/224335341009",
+        "date": "2026-07-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 6,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1j7t5wa",
+    "name": "사창동 울창울창",
+    "category": "한식>닭볶음탕",
+    "address": "충청북도 청주시 서원구 내수동로102번길 34 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/wolchangwolchang/",
+    "lat": 36.632775,
+    "lng": 127.456966,
+    "dist": 369,
+    "desc": "",
+    "reviews": {
+     "blog": 722,
+     "cafe": 90,
+     "latest": "2026-10-28"
+    },
+    "studentPosts": 17,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "pjqnjuh",
+    "name": "교반 충북대점",
+    "category": "음식점>한식",
+    "address": "충청북도 청주시 서원구 내수동로108번길 51 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632229,
+    "lng": 127.457345,
+    "dist": 321,
+    "desc": "",
+    "reviews": {
+     "blog": 131,
+     "cafe": 5,
+     "latest": "2026-10-12"
+    },
+    "studentPosts": 30,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "[청주] 충북대 가성비 육회비빔밥 맛집 ‘교반 충북대점’ 내돈내산",
+        "url": "https://blog.naver.com/libre_oso/224434523543",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대 가성비 육회비빔밥 [교반]내돈내산 솔직 후기",
+        "url": "https://blog.naver.com/imojomo-/224413083986",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "청주: 충북대 가성비 육회비빔밥 내돈내산 맛집 '교반'",
+        "url": "https://blog.naver.com/yeanju3171/224397770199",
+        "date": "2026-09-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "충북대 중문 만원 이하 가성비 육회비빔밥 맛집 공기밥 무한리필[교",
+        "url": "https://blog.naver.com/eatcha2cha/224231669959",
+        "date": "2026-03-27",
+        "src": "블로그"
+       },
+       {
+        "text": "또 반찬으로 묵이 나오기는 흔치 않은데 리필도 돼서 상당히 만족스러웠던 곳 매운맛으로 주문했는데",
+        "url": "https://blog.naver.com/chowon9598/224187934915",
+        "date": "2026-02-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[충북대] 가성비 좋은 무한리필 비빔밥 맛집 | 충북대 밥집: 교반",
+        "url": "https://blog.naver.com/dmstj5305/223744181394",
+        "date": "2025-02-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 5,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p1wla37f",
+    "name": "식한남자들 청주본점",
+    "category": "한식>육류,고기요리",
+    "address": "충청북도 청주시 서원구 산남로 64",
+    "tel": "",
+    "link": "https://www.instagram.com/sikhanman",
+    "lat": 36.611498,
+    "lng": 127.467031,
+    "dist": 2235,
+    "desc": "",
+    "reviews": {
+     "blog": 3517,
+     "cafe": 317,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "한 입 먹자마자 제일 저렴한 메뉴라고 해서 퀄리티가 아쉬울 거라는 생각은 완전히 사라졌답니다",
+        "url": "https://blog.naver.com/jjisun-/224491931158",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[대솔정육생고기 조치원점] 맛도 좋고 가성비 좋은 고깃집 추천",
+        "url": "https://blog.naver.com/rabong2da/224488844938",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "저녁 시간대라 미리 예약을 하고 갔답니다~",
+        "url": "https://blog.naver.com/topblogmkt/224430351612",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 산남동 맛집 식한남자들 청주본점 또갈집 예약하고 온 후기",
+        "url": "https://blog.naver.com/wjsgusdn7395/224341934554",
+        "date": "2026-07-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 27,
+      "fit": 10,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p17jfgdj",
+    "name": "엉터리 무한대패 충북대점",
+    "category": "한식>육류,고기요리",
+    "address": "충청북도 청주시 서원구 1순환로704번길 63 1층",
+    "tel": "",
+    "link": "https://www.youtube.com/@ungteori",
+    "lat": 36.632353,
+    "lng": 127.458479,
+    "dist": 381,
+    "desc": "",
+    "reviews": {
+     "blog": 67,
+     "cafe": 2,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 30,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 19,
+      "q": [
+       {
+        "text": "다음에 또 갈게요 ^^ 서이추는 언제나 환영합니다 해시태그 #청주맛집 #청주무한리필 #청주대패삼겹살 #청주대패맛집 #사창동맛집 #충북대맛집 #…",
+        "url": "https://blog.naver.com/anee_table/224489957067",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "#무한소주 #무한리필 #대패삼겹살 #무한대패 생고기랑 비교했을 때 장단점이 확실하죠",
+        "url": "https://blog.naver.com/niozcpv/224445746041",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "소주 한 잔 가성비 있게 먹을 수 있는 충북대 중문 냉삼 무한리필 맛",
+        "url": "https://blog.naver.com/zps1513/223991813712",
+        "date": "2025-09-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "소주 한 잔 가성비 있게 먹을 수 있는 충북대 중문 냉삼 무한리필 맛",
+        "url": "https://blog.naver.com/zps1513/223991813712",
+        "date": "2025-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ 청주에서 고기 먹고 싶을 때 가성비 좋은 곳 찾는 분들 많으시죠 요즘 외식 물가가 많이 올라서 고기집 가는 것도 은근 부담될",
+        "url": "https://blog.naver.com/ssodaily-/224232768684",
+        "date": "2026-03-30",
+        "src": "블로그"
+       },
+       {
+        "text": "충대근처 가성비 무한리필고기집“엉터리 무한대패“",
+        "url": "https://blog.naver.com/dua990313/224099839599",
+        "date": "2025-12-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 2,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1pj3u2p",
+    "name": "웍스터 충북대본점",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 1순환로672번길 49 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/wokster_3.12/",
+    "lat": 36.63266,
+    "lng": 127.457604,
+    "dist": 374,
+    "desc": "",
+    "reviews": {
+     "blog": 56,
+     "cafe": 2,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 26,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "배달도 가능하니 집에서도 편하게 즐겨보시길♥️ #청주맛집 #청주중식맛집 #충북대맛집 #충북대중문맛집 #사창동맛집 #청주사창동맛집 #웍스터 #웍…",
+        "url": "https://blog.naver.com/bae_nana_/224489146993",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 맛집 청주 사창동 가성비 혼밥 웍스터 레몬크림 슈림프 차오",
+        "url": "https://blog.naver.com/dayjiha/224489687270",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주 충북대 맛집] 청주 혼밥하기 좋은 아메리칸 차이니스 레스토",
+        "url": "https://blog.naver.com/jjina9974/224237823426",
+        "date": "2026-04-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[충북대맛집] 감성 인테리어에 착한 가격과 맛까지 완벽",
+        "url": "https://blog.naver.com/my_daigy/224484462457",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 맛집 청주 사창동 가성비 혼밥 웍스터 레몬크림 슈림프 차오",
+        "url": "https://blog.naver.com/dayjiha/224489687270",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 1,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p17hti9f",
+    "name": "황금성",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 성봉로 211",
+    "tel": "",
+    "link": "",
+    "lat": 36.623945,
+    "lng": 127.44958,
+    "dist": 847,
+    "desc": "",
+    "reviews": {
+     "blog": 18474,
+     "cafe": 27424,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "pgahl18",
+    "name": "김우동",
+    "category": "음식점>일식>돈가스",
+    "address": "충청북도 청주시 서원구 1순환로751번길 29 태암베스트윙",
+    "tel": "",
+    "link": "",
+    "lat": 36.627319,
+    "lng": 127.464243,
+    "dist": 775,
+    "desc": "",
+    "reviews": {
+     "blog": 4148,
+     "cafe": 1007,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "phjj6j7",
+    "name": "커피하우지",
+    "category": "양식>샌드위치",
+    "address": "충청북도 청주시 서원구 성봉로220번길 62 1층 커피하우지",
+    "tel": "",
+    "link": "http://www.instagram.com/coffee_hawoojee",
+    "lat": 36.623728,
+    "lng": 127.452874,
+    "dist": 705,
+    "desc": "",
+    "reviews": {
+     "blog": 436,
+     "cafe": 83,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "pgy2fml",
+    "name": "블란서더키친",
+    "category": "음식점>양식",
+    "address": "충청북도 청주시 서원구 내수동로 116 2층",
+    "tel": "",
+    "link": "",
+    "lat": 36.633745,
+    "lng": 127.460163,
+    "dist": 596,
+    "desc": "",
+    "reviews": {
+     "blog": 356,
+     "cafe": 20,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 24,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "pxzpc94",
+    "name": "청주 개신풍천장어",
+    "category": "한식>장어,먹장어요리",
+    "address": "충청북도 청주시 서원구 성봉로192번길 34-20 1층",
+    "tel": "",
+    "link": "https://blog.naver.com/eels0714",
+    "lat": 36.624095,
+    "lng": 127.45222,
+    "dist": 695,
+    "desc": "",
+    "reviews": {
+     "blog": 259,
+     "cafe": 31,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "청주 장어 맛집 삼화수산｜1kg 5만원 가성비 풍천장어",
+        "url": "https://blog.naver.com/gogamdoong/224421299727",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 장어 가성비 맛집",
+        "url": "https://blog.naver.com/joybubu_0120/224176009586",
+        "date": "2026-02-08",
+        "src": "블로그"
+       },
+       {
+        "text": "[개신동] 청주장어맛집 개신풍천장어에서 통큰할인으로 저렴하게 장어 먹",
+        "url": "https://cafe.naver.com/truecj/234475",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "\"네이버페이 공식 이벤트 안내\" #청주개신풍천장어 #청주장어맛집 #청주민물장어 #네이버페이 #페이스사인 #네이버페이10프로적립 #네이버페이커넥…",
+        "url": "https://blog.naver.com/eels0714/224456579867",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "및 단체모임 가능",
+        "url": "https://blog.naver.com/eels0714/224475880748",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 8,
+      "fit": 10,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p1n3r2h3",
+    "name": "왕산식당",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 복대로17번길 11 1층 101호",
+    "tel": "",
+    "link": "",
+    "lat": 36.618412,
+    "lng": 127.445454,
+    "dist": 1556,
+    "desc": "",
+    "reviews": {
+     "blog": 48271,
+     "cafe": 3100,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "pp89eht",
+    "name": "청주갈비김치찜 본점",
+    "category": "음식점>한식",
+    "address": "충청북도 청주시 서원구 두꺼비로30번길 26 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.610191,
+    "lng": 127.467289,
+    "dist": 2376,
+    "desc": "",
+    "reviews": {
+     "blog": 3718,
+     "cafe": 301,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "손박사강남면옥 청주분평동본점은 푸짐한 소갈비찜에 샤브샤브까지 같이 즐길 수 있어서 좋았고",
+        "url": "https://blog.naver.com/alflal124/224417781240",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 한식 후",
+        "url": "https://blog.naver.com/tldms119/224496185592",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "양파절임 김치 요거요고 진짜 미역국 기본인데 너무~~맛잇어서 한번더 리필햇지요~~^^ 저는 해물 소갈비찜 시켯어요~~ 낙지 오징어 새우",
+        "url": "https://cafe.naver.com/aspooncafe/45474",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "익령시가 본점인 거송갈비찜은 12년째 줄 서서 먹는 맛집으로 유명한데 청주에는 작년에 오픈했음 줄",
+        "url": "https://blog.naver.com/yureueunk/224429522201",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "충청북도 줄서는식당 맛집리스트",
+        "url": "https://cafe.naver.com/01091688949/1425",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 28,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "pw9g90q",
+    "name": "롯데리아 청주개신점",
+    "category": "양식>햄버거",
+    "address": "충청북도 청주시 서원구 경신로 31-1",
+    "tel": "",
+    "link": "https://www.lotteria.com/",
+    "lat": 36.620547,
+    "lng": 127.445283,
+    "dist": 1385,
+    "desc": "",
+    "reviews": {
+     "blog": 591,
+     "cafe": 70,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 17,
+      "fit": 0,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "pptwso9",
+    "name": "소담촌 청주성화점",
+    "category": "음식점>일식>샤브샤브",
+    "address": "충청북도 청주시 서원구 복대로 5 7층",
+    "tel": "",
+    "link": "",
+    "lat": 36.617631,
+    "lng": 127.44607,
+    "dist": 1595,
+    "desc": "",
+    "reviews": {
+     "blog": 411,
+     "cafe": 4,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "등 다양한 샐러드바를 무한리필로 먹을 수 있으니 안 올 이유가 없죠 계란죽으로 심심하게 만들어서 먹었는데 부드럽고 좋았어요 청주에서 샤브샤브 …",
+        "url": "https://blog.naver.com/kimstar1104/224127014582",
+        "date": "2025-12-29",
+        "src": "블로그"
+       },
+       {
+        "text": "부모님과 가족모임 하기 좋은 무한리필",
+        "url": "https://blog.naver.com/johappy77/224285687691",
+        "date": "2026-05-14",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋㅋ #소담촌 #샤브샤브소담촌 #소담촌성화점 #소담촌청주 #청주무한리필 #청주샤브샤브 #소담촌청주성화점 #청주맛집 #성화동샤브샤브 #개신동샤…",
+        "url": "https://blog.naver.com/youn9821/223365693779",
+        "date": "2024-02-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "등 다양한 샐러드바를 무한리필로 먹을 수 있으니 안 올 이유가 없죠 계란죽으로 심심하게 만들어서 먹었는데 부드럽고 좋았어요 청주에서 샤브샤브 …",
+        "url": "https://blog.naver.com/kimstar1104/224127014582",
+        "date": "2025-12-29",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 성화동 월남쌈샤브샤브 소담촌 가성비 맛집",
+        "url": "https://blog.naver.com/kswissgkgkgk/223810663642",
+        "date": "2025-03-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 15,
+      "fit": 14,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "p1lz6yek",
+    "name": "최애마라탕 충북대점",
+    "category": "중식>마라탕",
+    "address": "충청북도 청주시 서원구 내수동로114번길 8 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/choiaemara24",
+    "lat": 36.633475,
+    "lng": 127.459877,
+    "dist": 556,
+    "desc": "",
+    "reviews": {
+     "blog": 327,
+     "cafe": 0,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 27,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "p1v87nnm",
+    "name": "보배반점 청주충북대점",
+    "category": "음식점>중식당",
+    "address": "충청북도 청주시 서원구 사직대로 112 2층",
+    "tel": "",
+    "link": "https://bobaebanjum.co.kr/",
+    "lat": 36.634651,
+    "lng": 127.459955,
+    "dist": 667,
+    "desc": "",
+    "reviews": {
+     "blog": 196,
+     "cafe": 3,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 32,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "보배반점 청주충북대점 청주 사창동 맛집 사창사거리 맛집 가성비",
+        "url": "https://blog.naver.com/happy12084/224228141047",
+        "date": "2026-03-24",
+        "src": "블로그"
+       },
+       {
+        "text": "학생들 많이 다니는 동네라 가성비도 괜찮을 것 같아서 큰 고민 없이 들어갔는데",
+        "url": "https://blog.naver.com/esgggg/224176337233",
+        "date": "2026-02-08",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주/사창동] 충북대 중문 중국집 가성비 맛집 추천 내돈내산 '보",
+        "url": "https://blog.naver.com/happyyy_2/224132592495",
+        "date": "2026-01-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 37,
+    "top": false
+   },
+   {
+    "id": "p1ydsgd5",
+    "name": "순남시래기 청주사창점",
+    "category": "한식>백반,가정식",
+    "address": "충청북도 청주시 서원구 사직대로 160",
+    "tel": "",
+    "link": "http://soonnam.com/",
+    "lat": 36.634768,
+    "lng": 127.465291,
+    "dist": 1011,
+    "desc": "",
+    "reviews": {
+     "blog": 821,
+     "cafe": 5,
+     "latest": "2026-09-20"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 38,
+    "top": false
+   },
+   {
+    "id": "plx4cm2",
+    "name": "청주포장마차 쪼르르",
+    "category": "한식>생선회",
+    "address": "충청북도 청주시 서원구 1순환로694번길 5 1층 쪼르르",
+    "tel": "",
+    "link": "https://www.instagram.com/jjo_le_le_",
+    "lat": 36.631657,
+    "lng": 127.460781,
+    "dist": 486,
+    "desc": "",
+    "reviews": {
+     "blog": 230,
+     "cafe": 4,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 17,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "충북대 횟집 청주포장마차 쪼르르 웨이팅맛집 사창동 모듬숙성회",
+        "url": "https://blog.naver.com/hanbidaily/224400100809",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "청주포장마차 쪼르르 주소 충청북도 청주시 서원구 1순환로694번길 5 1층 영업시간 17:30-02:00 (라스트오더 01:30) 월요일 휴무…",
+        "url": "https://blog.naver.com/jungsh1109/224400583862",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 필수인 충북대 해산",
+        "url": "https://blog.naver.com/kitty1won/224452486115",
+        "date": "2026-10-24",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 7,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 39,
+    "top": false
+   },
+   {
+    "id": "p1xhdyeu",
+    "name": "동읍리 본점",
+    "category": "한식>육류,고기요리",
+    "address": "충청북도 청주시 서원구 모충로25번길 23 1층 동읍리",
+    "tel": "",
+    "link": "https://www.instagram.com/dongeupri__",
+    "lat": 36.626031,
+    "lng": 127.466274,
+    "dist": 996,
+    "desc": "",
+    "reviews": {
+     "blog": 808,
+     "cafe": 84,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[대전] 양도 많고 맛도 좋은 웨이팅맛집 평일저녁 방문후기 : 동읍리",
+        "url": "https://blog.naver.com/lovezz31/224406342496",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "주말에는 저녁에는 웨이팅이 있을 때도 있었습니다",
+        "url": "https://blog.naver.com/oyster4005/224219734890",
+        "date": "2026-03-17",
+        "src": "블로그"
+       },
+       {
+        "text": "매번 웨이팅이 좀 있었는데 근로자의 날에 저녁시간보다 조금 일찍 갔더니 자리가 딱",
+        "url": "https://cafe.naver.com/directwedding/6445697",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 40,
+    "top": false
+   },
+   {
+    "id": "p1nfhl5k",
+    "name": "현고들깨칼국수 청주본점",
+    "category": "한식>칼국수,만두",
+    "address": "충청북도 청주시 서원구 성봉로220번길 16",
+    "tel": "",
+    "link": "",
+    "lat": 36.624049,
+    "lng": 127.450512,
+    "dist": 784,
+    "desc": "",
+    "reviews": {
+     "blog": 318,
+     "cafe": 5,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[청주/개신동] 한여름에도 줄 서서 먹는 고소함 폭발 현고들깨칼국",
+        "url": "https://blog.naver.com/0nebite-/224365880198",
+        "date": "2026-08-02",
+        "src": "블로그"
+       },
+       {
+        "text": "\"현고들깨칼국수\" : 충북대 소문난 웨이팅 들깨칼국수 맛집",
+        "url": "https://blog.naver.com/tmdgml11237/224342748046",
+        "date": "2026-07-10",
+        "src": "블로그"
+       },
+       {
+        "text": "점심시간에는 무조건 웨이팅필수인",
+        "url": "https://blog.naver.com/kjwon9329/224320693537",
+        "date": "2026-06-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 41,
+    "top": false
+   },
+   {
+    "id": "pyeth7i",
+    "name": "붐피자 개신점",
+    "category": "음식점>피자",
+    "address": "충청북도 청주시 서원구 성봉로169번길 33-2",
+    "tel": "",
+    "link": "",
+    "lat": 36.6195,
+    "lng": 127.449376,
+    "dist": 1265,
+    "desc": "",
+    "reviews": {
+     "blog": 465,
+     "cafe": 7,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "개신동배달 토핑이 푸짐한 붐피자 개신점",
+        "url": "https://blog.naver.com/hongvely_96/223832979812",
+        "date": "2025-04-14",
+        "src": "블로그"
+       },
+       {
+        "text": "맛있고 푸짐한 피자 한",
+        "url": "https://blog.naver.com/eun2525255/223854185697",
+        "date": "2025-05-03",
+        "src": "블로그"
+       },
+       {
+        "text": "토핑이 푸짐한 개신동배달 붐피자 개신점",
+        "url": "https://blog.naver.com/j3hwlove/223658697140",
+        "date": "2024-11-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 16,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 42,
+    "top": false
+   },
+   {
+    "id": "pqxz2r1",
+    "name": "취향마라 마라탕 개신점",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 복대로 32 취향마라 마라탕 개신점",
+    "tel": "",
+    "link": "",
+    "lat": 36.620036,
+    "lng": 127.445578,
+    "dist": 1409,
+    "desc": "",
+    "reviews": {
+     "blog": 348,
+     "cafe": 9,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "왠지자존심상해 원랜 새벽에 마라탕 땡기면 정아 꼬셔서 점심에 마라탕 먹고",
+        "url": "https://blog.naver.com/appie0612/224404086867",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "낙성대 24시 스터디카페 5900원",
+        "url": "https://blog.naver.com/dnjswjd0823/224452377842",
+        "date": "2026-10-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 13,
+      "fit": 3,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 43,
+    "top": false
+   },
+   {
+    "id": "p4e7tlo",
+    "name": "저스트텐동 청주가경점",
+    "category": "음식점>일식>일식당",
+    "address": "충청북도 청주시 흥덕구 가경로 9-6 1층 저스트텐동청주가경점",
+    "tel": "",
+    "link": "https://www.instagram.com/justtendong_gogo",
+    "lat": 36.616862,
+    "lng": 127.443435,
+    "dist": 1803,
+    "desc": "",
+    "reviews": {
+     "blog": 319,
+     "cafe": 8,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "청주에서 텐동 가장 잘하는 '저스트텐동 청주가경점' 점심 혼밥으로",
+        "url": "https://blog.naver.com/bibiishere/224467650994",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "8이라 기대하며 방문 했습니다 내부는 이렇게 귀엽게 꾸며져 있었고 4인테이블 뿐만 아니라 혼밥을 위한 자리도 준비되어 있어서",
+        "url": "https://blog.naver.com/qhfkazjajd5/224403246861",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 가경동 맛집 혼밥하기 좋은 저스트텐동 내돈내산 솔직후기",
+        "url": "https://blog.naver.com/ramjjy/223975697602",
+        "date": "2025-08-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 44,
+    "top": false
+   },
+   {
+    "id": "p1vx3krv",
+    "name": "실비반점 본점",
+    "category": "중식>중식당",
+    "address": "충청북도 청주시 서원구 내수동로 123-1 B동 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.634205,
+    "lng": 127.460837,
+    "dist": 673,
+    "desc": "",
+    "reviews": {
+     "blog": 116,
+     "cafe": 2,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 1,
+    "zone": "dong:B동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 45,
+    "top": false
+   },
+   {
+    "id": "p1wt5n9j",
+    "name": "쿄우노식당 개신 직영점",
+    "category": "음식점>일식>일본식라면",
+    "address": "충청북도 청주시 서원구 복대로 7 대상마스터빌딩",
+    "tel": "",
+    "link": "",
+    "lat": 36.617916,
+    "lng": 127.446163,
+    "dist": 1564,
+    "desc": "",
+    "reviews": {
+     "blog": 49,
+     "cafe": 2,
+     "latest": "2026-08-23"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청주 서원구 혼밥 맛집 쿄우노식당 개신 직영점 (수제돈카츠 일본라",
+        "url": "https://blog.naver.com/4hrchany/222095541107",
+        "date": "2020-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 라멘 맛집 개신동 쿄우노식당 혼밥 추천",
+        "url": "https://blog.naver.com/goodgirl48/223858245472",
+        "date": "2025-05-07",
+        "src": "블로그"
+       },
+       {
+        "text": "청주개신동맛집 혼밥하기좋은곳 [ 쿄우노식당 ] 라멘부터 덮밥까지",
+        "url": "https://blog.naver.com/jace_charm/223271211233",
+        "date": "2023-11-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 1,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 46,
+    "top": false
+   },
+   {
+    "id": "p1wk6c1x",
+    "name": "피자마루 청주개신사직점",
+    "category": "음식점>피자",
+    "address": "충청북도 청주시 서원구 모충로25번길 22",
+    "tel": "",
+    "link": "https://www.pizzamaru.co.kr/",
+    "lat": 36.626121,
+    "lng": 127.466448,
+    "dist": 1006,
+    "desc": "",
+    "reviews": {
+     "blog": 51,
+     "cafe": 20,
+     "latest": "2026-08-04"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 47,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "pe86a1b",
+    "name": "포차중문 충북대점",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 1순환로672번길 25",
+    "tel": "",
+    "link": "",
+    "lat": 36.633257,
+    "lng": 127.458612,
+    "dist": 473,
+    "desc": "",
+    "reviews": {
+     "blog": 954,
+     "cafe": 12,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 35,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[청주 사창동] 충북대 2차가기 좋은 가성비 찐맛집 \"부산오뎅\" 내돈",
+        "url": "https://blog.naver.com/meockbo/224491206560",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋ 알고 보니 예전에 충북대 중문에서 학생들 사이에 가성비 맛집으로 유명했던 추억의",
+        "url": "https://blog.naver.com/qjawls17/224490626652",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 술집이라고 불리는 “포차중문”을 소개해드리려고 합니다 청주 충대 술집",
+        "url": "https://blog.naver.com/gaeun5395/223543804481",
+        "date": "2024-08-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "♀️ 사창동 술집 충북대 '포차중문' 경우 매장 내부도 넓고 각종 이벤트도 많아서 더욱 재밌게 즐길 수 있는 대학가 술집이다",
+        "url": "https://blog.naver.com/j03312000/224343134848",
+        "date": "2026-07-11",
+        "src": "블로그"
+       },
+       {
+        "text": "약 150㎡ 규모의 넓은 공간을 갖춘 청주 상가 추천 매물로",
+        "url": "https://blog.naver.com/dagachi-realestate/224259038105",
+        "date": "2026-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충대 술집 포차중문 (안주맛있고 실내넓고 분위기좋아)",
+        "url": "https://blog.naver.com/mjjh0214/223293284095",
+        "date": "2023-12-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청주모임 #충북대단체모임 #애견동반술집 #청주포차 #꼬북이충북대점 #청주야장 #충북대야장",
+        "url": "https://blog.naver.com/gimsky1004/224430672365",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 술집 포차 중문 개강 단체 모임 장소 추천",
+        "url": "https://blog.naver.com/of_kj/224202905539",
+        "date": "2026-03-03",
+        "src": "블로그"
+       },
+       {
+        "text": "원형 포차테이블이 여러개 놓여져 있고 개강시즌이라 단체로 온",
+        "url": "https://blog.naver.com/najindoo/224410584221",
+        "date": "2026-09-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "충북대포차 #충북대중문맛집 #충북대중문술집 #청주숙성회 #청주모듬회 #모듬숙성회 #숙성회맛집 #청주광어회 #청주연어회 #청주데이트 #청주술집 …",
+        "url": "https://blog.naver.com/gimsky1004/224404167865",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 19일 전국 음식점 337곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224482915611",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "청주데이트 사창동 충북대술집추천 안주맛집 || 룰루랄라",
+        "url": "https://blog.naver.com/ye__r2/224464273014",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 16,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pnp4a79",
+    "name": "주목원",
+    "category": "음식점>술집",
+    "address": "충청북도 청주시 서원구 내수동로108번길 28 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/joomokwon",
+    "lat": 36.632781,
+    "lng": 127.458374,
+    "dist": 416,
+    "desc": "",
+    "reviews": {
+     "blog": 10511094,
+     "cafe": 2583221,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "\" 다시 주목받는 그랜저 HG의 가성비",
+        "url": "https://blog.naver.com/woni911/224489084055",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 사창동 주목원ㅣ프라이빗한 룸이 있는 충북대 가성비 술집 추",
+        "url": "https://blog.naver.com/mukzzang_707/224462528742",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 34,
+      "fit": 7,
+      "student": 9,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pewszds",
+    "name": "룰루랄라",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로108번길 16 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/lululala_cheongju?stkn=MXRjaHhidjY4NW5tOA%3D%3D&utm_source=qr",
+    "lat": 36.633185,
+    "lng": 127.458946,
+    "dist": 481,
+    "desc": "",
+    "reviews": {
+     "blog": 1863303,
+     "cafe": 577554,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽 별은 최고 시설은 아쉬움",
+        "url": "https://blog.naver.com/zezziz/224438330915",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽까지 달리게 만든",
+        "url": "https://cafe.naver.com/dinohighclass/150813",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구룰루랄라룸이용 대구연말단체모임장소",
+        "url": "https://blog.naver.com/tlsaudgmlgml/224494653136",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "룰루랄라 노리터 부천 무인대관키즈카페 아이와 단독 대관 후기",
+        "url": "https://blog.naver.com/mirom_/224497423798",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 32,
+      "fit": 14,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1n9qzy7",
+    "name": "개화 충북대점",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로108번길 11 1층 개화 충북대점",
+    "tel": "",
+    "link": "https://www.instagram.com/_gae.hwa_cbnu/",
+    "lat": 36.633176,
+    "lng": 127.459268,
+    "dist": 497,
+    "desc": "",
+    "reviews": {
+     "blog": 359,
+     "cafe": 63,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 38,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋은 단체 모임 회식하기 좋은 분위기 술집 | 개화 충북대점",
+        "url": "https://blog.naver.com/eatcha2cha/224496928624",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대 술집 개화｜단체 모임하기 좋은 요리주점 추천",
+        "url": "https://blog.naver.com/namoo_muu/224463288757",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "단체로 방문하기 좋은 곳을 찾는다면 개화 충북대점 추천드려요 ( ᐢᗜᐢ ) #충북대맛집 #충북대술집 #충북대단체 #개화충북대점 #충북대개화 #…",
+        "url": "https://blog.naver.com/gimsky1004/224379473364",
+        "date": "2026-08-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋은 단체 모임 회식하기 좋은 분위기 술집 | 개화 충북대점",
+        "url": "https://blog.naver.com/eatcha2cha/224496928624",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 안주맛집",
+        "url": "https://blog.naver.com/hyeppylog_/224431067851",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 대박에 음식도 너무 맛있어서 다음",
+        "url": "https://blog.naver.com/yosep0705/224216271789",
+        "date": "2026-03-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 15,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1aw7nfl",
+    "name": "달",
+    "category": "술집>포장마차",
+    "address": "충청북도 청주시 서원구 성봉로 234-1 1층 102호",
+    "tel": "",
+    "link": "",
+    "lat": 36.626059,
+    "lng": 127.4501,
+    "dist": 655,
+    "desc": "",
+    "reviews": {
+     "blog": 78753967,
+     "cafe": 60636784,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "9월 27일 새벽",
+        "url": "https://blog.naver.com/ujustory/224443353769",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘 새벽 1시 13분",
+        "url": "https://blog.naver.com/ujustory/224446312547",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 아침에 파도 소리에 일어나서 제주 왔구나 실감합니다",
+        "url": "https://cafe.naver.com/dieselmania/47666639",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "좋았습니다 ☺️ 맛있는 안주와 함께 술 데이트를 즐기고 싶을 때 을지로 '달맞이광장바베큐 본점' 추천 드려요",
+        "url": "https://cafe.naver.com/directwedding/9605728",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "같은 달에 묶여버리면 남편들이 기념일 퉁치거나 제대로 안 챙겨줄 것 같아서 아무리 비싸도 무조건 다른 달로 잡고 싶다눈 입장입니당 1",
+        "url": "https://cafe.naver.com/directwedding/9429281",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "을지로야장 달맞이광장바베큐 본점 주말 웨이팅 꿀팁 │ 10월 찐후",
+        "url": "https://blog.naver.com/susunara-/224491457725",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울/을지로] 웨이팅까지가 맛의 완성",
+        "url": "https://blog.naver.com/phoebe_n/224484763601",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 35,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pmubymz",
+    "name": "2From",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로108번길 27 2층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632642,
+    "lng": 127.458511,
+    "dist": 410,
+    "desc": "",
+    "reviews": {
+     "blog": 4470664,
+     "cafe": 1295203,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 9,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1rpvnax",
+    "name": "김씨형제",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로114번길 42 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.63196,
+    "lng": 127.460403,
+    "dist": 475,
+    "desc": "",
+    "reviews": {
+     "blog": 146633,
+     "cafe": 33327,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p11x3qc5",
+    "name": "장미맨숀 충북대점",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로114번길 41 1층 장미맨숀",
+    "tel": "",
+    "link": "https://www.instagram.com/roseofcbnu",
+    "lat": 36.632021,
+    "lng": 127.460631,
+    "dist": 495,
+    "desc": "",
+    "reviews": {
+     "blog": 238,
+     "cafe": 13,
+     "latest": "2026-11-10"
+    },
+    "studentPosts": 38,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "충북대 가성비맛집 안주맛집 술집 찾으신다면",
+        "url": "https://blog.naver.com/heijn328/223315858675",
+        "date": "2024-01-08",
+        "src": "블로그"
+       },
+       {
+        "text": "맛도 있는 가성비 술집",
+        "url": "https://blog.naver.com/minsebari/223022883751",
+        "date": "2023-02-21",
+        "src": "블로그"
+       },
+       {
+        "text": "기분좋았다 충북대 술집 장미맨숀 충북대점에 처음 방문했는데 아무래도 사람이 많아지면 많이 시끄러워지긴 하지만 안주 요리들이 너무 맛있고 술 가…",
+        "url": "https://blog.naver.com/ssoyeon16/223051452440",
+        "date": "2023-03-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽 3시까지인데",
+        "url": "https://blog.naver.com/83fanfare/224364012548",
+        "date": "2026-07-31",
+        "src": "블로그"
+       },
+       {
+        "text": "육회관 장미맨숀 충북대점 충북 청주시 서원구 내수동로114번길 41 1층 영업시간 오후 05:00 ~ 새벽 04",
+        "url": "https://blog.naver.com/rntmdgml123/222183724108",
+        "date": "2020-12-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 13,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pdfnhxg",
+    "name": "룸메이트 충북대점",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 1순환로674번길 24 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/roommatehome?igsh=cTlzNHppeWM1cGht",
+    "lat": 36.632954,
+    "lng": 127.459298,
+    "dist": 479,
+    "desc": "",
+    "reviews": {
+     "blog": 187,
+     "cafe": 92,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 46,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 42,
+      "q": [
+       {
+        "text": "충북대 기숙사 사창동 원룸 중 어디로 할지 고민이에요",
+        "url": "https://blog.naver.com/sizram/224496044062",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "옆으로 룸메이트 충북대점",
+        "url": "https://blog.naver.com/midiboys/224457026580",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "짐을 집 대신 신축 원룸으로 | 스",
+        "url": "https://blog.naver.com/stay2280/224486792498",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "정말 저렴할까요",
+        "url": "https://blog.naver.com/1stbidday/224148589079",
+        "date": "2026-01-16",
+        "src": "블로그"
+       },
+       {
+        "text": "충북대 기숙사 퇴실 농업생명환경대학 여학생이 찾은 서문 가성비",
+        "url": "https://blog.naver.com/1st8383/224325927081",
+        "date": "2026-06-24",
+        "src": "블로그"
+       },
+       {
+        "text": "6월 19일과 20일 기숙사 공식 퇴거일이 임박하면 충북대 서문과 복대동 일대의 가성비",
+        "url": "https://blog.naver.com/1stland24/224302424111",
+        "date": "2026-06-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 14,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1uckd57",
+    "name": "디디",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로108번길 33 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/dd_cbnu",
+    "lat": 36.632495,
+    "lng": 127.458342,
+    "dist": 388,
+    "desc": "",
+    "reviews": {
+     "blog": 313709,
+     "cafe": 162519,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "사용법이 간편하고 비용도 저렴해서 대련 여행 내내 애용했던 디디택시 이용 팁을 자세히 공유해 본다",
+        "url": "https://blog.naver.com/greatkelly/224485722931",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "중국 여행 디디택시 저렴하게 이용하는 방법",
+        "url": "https://blog.naver.com/gosumdochijj/224496222844",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "다행인 점은 한국보다 택시비가 아주 저렴하는 것",
+        "url": "https://blog.naver.com/soon5822/224495712596",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "그래서 첫 공항 이동은 미리 예약하고",
+        "url": "https://blog.naver.com/huyasj/224460538636",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "국내에서 택시를 예약하고 갈지",
+        "url": "https://cafe.naver.com/hotellife/1970415",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 28,
+      "fit": 10,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p57coqw",
+    "name": "단토리 충북대점",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로108번길 27 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632635,
+    "lng": 127.458541,
+    "dist": 411,
+    "desc": "",
+    "reviews": {
+     "blog": 143,
+     "cafe": 0,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 28,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "가성비 이자카야",
+        "url": "https://blog.naver.com/cherish0618_/224495718229",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대 대학가 이자카야 맛집 가성비 맥주 단토리 충북대점 방",
+        "url": "https://blog.naver.com/dreamy0uth/224180339185",
+        "date": "2026-02-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[충북대 술집] 단토리 충북대점 – 6종 모둠꼬치와 가성비 생맥주의",
+        "url": "https://blog.naver.com/h4182627/224009329500",
+        "date": "2025-09-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "단토리 충북대점 솔직 후기 | 모임•데이트",
+        "url": "https://blog.naver.com/stshrimp03/224180502821",
+        "date": "2026-02-11",
+        "src": "블로그"
+       },
+       {
+        "text": "05:00 #분위기맛집 #조용한술집 #데이트술집 #단토리충북대점 #충북대 술집 #청주충북대술집 #청주이자카야 #사창동술집 #충북이자카야 #청주…",
+        "url": "https://blog.naver.com/ryung_life/223907199096",
+        "date": "2025-06-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 12,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pfg38u5",
+    "name": "하우스코코",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로108번길 7 2층 하우스코코",
+    "tel": "",
+    "link": "https://www.instagram.com/housecoco_",
+    "lat": 36.633394,
+    "lng": 127.459355,
+    "dist": 521,
+    "desc": "",
+    "reviews": {
+     "blog": 113910,
+     "cafe": 49086,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "01 레이디 캣의 원룸 02 울피군의 신혼방 03 희동구 장군의 방 04 희동구 장군의 손자 놀이방 05 요정의 방 06 림",
+        "url": "https://blog.naver.com/gorangame/224406361458",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "01 레이디 캣의 원룸 02 울피군의 신혼방 03 희동구 장군의 방 04 희동구 장군의 손자",
+        "url": "https://blog.naver.com/gorangame/224405228767",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "강릉 코코하우스에서 2박 3일 강릉여행 가성비 좋은 영진해변 앞 오",
+        "url": "https://blog.naver.com/nayonida27/224438303503",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "' 몰디브 허니문의 숙소는 가성비 리조트로 추천받은 코코기리 리조트로 정했어요",
+        "url": "https://cafe.naver.com/directwedding/9383181",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 26,
+      "fit": 10,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p476u4q",
+    "name": "마루포차",
+    "category": "술집>포장마차",
+    "address": "충청북도 청주시 서원구 모충로25번길 23 대광빌딩",
+    "tel": "",
+    "link": "",
+    "lat": 36.626165,
+    "lng": 127.466204,
+    "dist": 984,
+    "desc": "",
+    "reviews": {
+     "blog": 22103,
+     "cafe": 86661,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[부천 신중동 술집] 가성비 레트로 감성 분식 포차 '깨복이' 내돈내",
+        "url": "https://blog.naver.com/syww97/224401534063",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[부천] 각종 재료를 직접 손질하시는 가성비 매우 좋은 신중동 해산",
+        "url": "https://blog.naver.com/dktmf22/224467384422",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "■초가성비 통영 삼겹살+ 해물구이 맛집",
+        "url": "https://blog.naver.com/bbangtteok_love/224435136195",
+        "date": "2026-10-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "신중동포차 춘타운 입니다 춘타운 주소 부천시 원미구 조마루로 291번길 영업시간 매일17:00-다음날 06:00 단체석/포장/배달/예약가능 신…",
+        "url": "https://blog.naver.com/goodsun0824/224432384621",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "한사발포차 부천신중동점 위치 및 이용정보 주소: 경기 부천시 원미구 조마루로 297번길 31 105~106호 영업시간: 일-목 17:00~04…",
+        "url": "https://blog.naver.com/hyunjung9566/224432402108",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#안양일번가술집 #안양역술집 #안양술집 #마루주막 #안양일번가맛집 #안양역맛집 #안양포차 #안양한식주점 #안양스팸두부찌개 #안양충무김밥 #안양…",
+        "url": "https://blog.naver.com/b_dsky/224490361434",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "다이렉트결혼준비를 소개하면서 다이렉트결혼준비로부터 웨딩소품(부케,폐백 등) 등을 구입할 수 있는 포인트를 받을 수 있었음 안녕하세요 안산 데이…",
+        "url": "https://cafe.naver.com/directwedding/7361604",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 25,
+      "fit": 13,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1qv7sfe",
+    "name": "야장포차골목집",
+    "category": "술집>포장마차",
+    "address": "충청북도 청주시 서원구 1순환로704번길 73 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.63264,
+    "lng": 127.458248,
+    "dist": 397,
+    "desc": "",
+    "reviews": {
+     "blog": 30858,
+     "cafe": 549,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "[도리도리야포차 상봉] 상봉먹자골목 가성비 포차",
+        "url": "https://blog.naver.com/chsarang710/224494599928",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "특히 가격이 저렴한데다가 양도 엄청 많아서 배불러",
+        "url": "https://blog.naver.com/gpwjd316/224491689464",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 김모찌예요 #안양중앙시장 에는 #노포 #야장 #포장마차 거리가 있어요 여기는 가격도 저렴한데 인심도 두둑해서 가성비가 아주 좋은 술…",
+        "url": "https://blog.naver.com/yavvho/224457751683",
+        "date": "2026-10-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "데이트 장소",
+        "url": "https://blog.naver.com/ldwcj/224441497299",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "방이동 술집 야장 포차느낌 한남대교 먹자골목 맛집 데이트",
+        "url": "https://blog.naver.com/uhb0810/224471845091",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "연인들이 많이 모이는 핫플 중 하나라서 퇴근 후 시원한 맥주와 함께하기 딱 좋은 야장 공간이 많답니다",
+        "url": "https://cafe.naver.com/grapesave/970",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "저희는 평일이라 그런지 웨이팅 없이",
+        "url": "https://blog.naver.com/gpals0115/224493902714",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "근데 웨이팅이 있습니다",
+        "url": "https://blog.naver.com/ohlee7763/224448076754",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "여수80 웨이팅과 소음에 지친 30대 직장인에게 오아시스 같은 친절함과 맛이 보장된 골목 숨은 야장 포차 종로3가 맛집 여수 80 외관 및 내…",
+        "url": "https://blog.naver.com/ta-_-ki/224419603722",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 23,
+      "fit": 10,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pyfbh3a",
+    "name": "먀아",
+    "category": "술집>이자카야",
+    "address": "충청북도 청주시 서원구 1순환로694번길 12 1층 103호",
+    "tel": "",
+    "link": "https://www.instagram.com/mya_a.cj",
+    "lat": 36.631798,
+    "lng": 127.460463,
+    "dist": 469,
+    "desc": "",
+    "reviews": {
+     "blog": 2211,
+     "cafe": 882,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1xe4yhc",
+    "name": "친구네호프",
+    "category": "술집>맥주,호프",
+    "address": "충청북도 청주시 서원구 경신로 33",
+    "tel": "",
+    "link": "",
+    "lat": 36.620696,
+    "lng": 127.445845,
+    "dist": 1339,
+    "desc": "",
+    "reviews": {
+     "blog": 426539,
+     "cafe": 79762,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "친구들과 모임을 갖거나 다산 회식 장소로 이용하기에도 괜찮겠더라고요",
+        "url": "https://blog.naver.com/foodgoblin-/224496046165",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 일일호프",
+        "url": "https://cafe.naver.com/thxyrho/29704",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 29,
+      "fit": 3,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "peg1e89",
+    "name": "술나발 충북대본점",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 내수동로114번길 36 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/snb_cbnu/",
+    "lat": 36.632164,
+    "lng": 127.460311,
+    "dist": 481,
+    "desc": "",
+    "reviews": {
+     "blog": 107,
+     "cafe": 0,
+     "latest": "2026-11-05"
+    },
+    "studentPosts": 28,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "안주 종류도 진짜 많고 가격도 가성비 좋고 무엇보다 너무 맛있게 먹고 온 것 같아요 술나발 추천드려요❤️",
+        "url": "https://blog.naver.com/hanbidaily/224369197189",
+        "date": "2026-08-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주 사창동 술집] 충대 중문 가성비 끝판왕",
+        "url": "https://blog.naver.com/m1th1ndust/224182477380",
+        "date": "2026-02-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pu4bmvx",
+    "name": "너구리",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 1순환로672번길 49 2층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632635,
+    "lng": 127.457677,
+    "dist": 374,
+    "desc": "",
+    "reviews": {
+     "blog": 1056698,
+     "cafe": 549917,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pokd7ys",
+    "name": "슈퍼포차 청주충대본점",
+    "category": "술집>포장마차",
+    "address": "충청북도 청주시 서원구 1순환로672번길 30 1층 슈퍼포차",
+    "tel": "",
+    "link": "https://www.instagram.com/superpocha_official/profilecard/?igsh=eWxvdTI4YThmMTk4",
+    "lat": 36.633386,
+    "lng": 127.458359,
+    "dist": 475,
+    "desc": "",
+    "reviews": {
+     "blog": 131,
+     "cafe": 10,
+     "latest": "2026-10-26"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "[대전 긴급 업데이트 NO",
+        "url": "https://cafe.naver.com/qazplm1980/1646",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "[대전 긴급 업데이트 NO",
+        "url": "https://cafe.naver.com/qazplm1980/1650",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "[대전 긴급 업데이트 NO",
+        "url": "https://cafe.naver.com/qazplm1980/1640",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 11,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p31r6j4",
+    "name": "포차1번지 먹새통 충대점",
+    "category": "술집>포장마차",
+    "address": "충청북도 청주시 서원구 내수동로108번길 21 1층 먹새통",
+    "tel": "",
+    "link": "https://www.instagram.com/meok.s.t_cbnu",
+    "lat": 36.632883,
+    "lng": 127.458776,
+    "dist": 445,
+    "desc": "",
+    "reviews": {
+     "blog": 33,
+     "cafe": 0,
+     "latest": "2026-06-01"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "청주 충북대 포차1번지 먹새통 충북대점 내돈내산(가성비술집)",
+        "url": "https://blog.naver.com/mjjh0214/223200951452",
+        "date": "2023-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "[충북대 맛집] 청주 사창동 가성비 술집 '포차 1번지 먹새통 '내돈내",
+        "url": "https://blog.naver.com/jpark2094/223870821424",
+        "date": "2025-05-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[대전/궁동/충남대/봉명동] 가성비 술집 안주 맛집 포차1번지 먹새통",
+        "url": "https://blog.naver.com/suy0804/223036866456",
+        "date": "2023-03-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "[맛집 탐방] 종강 기념 동기들과 술 먹고 뒤지기",
+        "url": "https://blog.naver.com/chaap_chapp/223911256651",
+        "date": "2025-06-25",
+        "src": "블로그"
+       },
+       {
+        "text": "아무래도 개강총회 뒷풀이는 빠져야",
+        "url": "https://blog.naver.com/hihichina12/223039964553",
+        "date": "2023-03-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 4,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1xr5l0p",
+    "name": "타노시",
+    "category": "음식점>술집",
+    "address": "충청북도 청주시 서원구 1순환로694번길 4 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ta_noshi_2/",
+    "lat": 36.63177,
+    "lng": 127.460666,
+    "dist": 483,
+    "desc": "",
+    "reviews": {
+     "blog": 4217,
+     "cafe": 14224,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p51hhvq",
+    "name": "술고",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 1순환로704번길 78 1층",
+    "tel": "",
+    "link": "",
+    "lat": 36.632892,
+    "lng": 127.45826,
+    "dist": 422,
+    "desc": "",
+    "reviews": {
+     "blog": 3503,
+     "cafe": 1055,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p126c1w3",
+    "name": "아랫마을",
+    "category": "음식점>술집",
+    "address": "충청북도 청주시 서원구 모충로 17 1동 1층 2호",
+    "tel": "",
+    "link": "",
+    "lat": 36.625175,
+    "lng": 127.465956,
+    "dist": 1012,
+    "desc": "",
+    "reviews": {
+     "blog": 9443,
+     "cafe": 5352,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "dong:1동",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "❤︎ 아랫마을 2차로 가기좋은 가성비 맛집 술집 아랫마을 주소 충북 청주시 서원구 모충로 17",
+        "url": "https://blog.naver.com/qt4238/224461944586",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대 개신동 맛집 가성비 좋은 술집 메뉴부터 후기까지",
+        "url": "https://blog.naver.com/lovelyyyy_/224413896277",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pj6lrf4",
+    "name": "투다리 개신점",
+    "category": "술집>오뎅,꼬치",
+    "address": "충청북도 청주시 서원구 모충로 39 1층 투다리",
+    "tel": "",
+    "link": "http://www.tudari.co.kr/",
+    "lat": 36.625512,
+    "lng": 127.46809,
+    "dist": 1167,
+    "desc": "",
+    "reviews": {
+     "blog": 96,
+     "cafe": 9,
+     "latest": "2026-11-07"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 좋은 동네 술집 '",
+        "url": "https://blog.naver.com/dbal10326/224326094335",
+        "date": "2026-06-24",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대학교병원 맛집 개신동 김우동 가성비 돈까스",
+        "url": "https://blog.naver.com/realrevolution/224094499265",
+        "date": "2025-12-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 12,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "puktm3q",
+    "name": "스위치",
+    "category": "술집>와인",
+    "address": "충청북도 청주시 서원구 모충로3번길 81 상가동 1층",
+    "tel": "",
+    "link": "http://www.instagram.com/worldmusic.cheongju",
+    "lat": 36.62814,
+    "lng": 127.462761,
+    "dist": 622,
+    "desc": "",
+    "reviews": {
+     "blog": 3669,
+     "cafe": 281,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "dong:상가동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1m84jet",
+    "name": "룸쓰룸호프",
+    "category": "술집>맥주,호프",
+    "address": "충청북도 청주시 서원구 1순환로672번길 31 3층",
+    "tel": "",
+    "link": "",
+    "lat": 36.633229,
+    "lng": 127.458507,
+    "dist": 466,
+    "desc": "",
+    "reviews": {
+     "blog": 22,
+     "cafe": 0,
+     "latest": "2026-07-26"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "충북대 노래방 : 룸쓰룸호프",
+        "url": "https://blog.naver.com/jisu1363/224358279030",
+        "date": "2026-07-26",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대 중문 안주 맛집 노래방 룸쓰룸호프",
+        "url": "https://blog.naver.com/alsdl8609/222659531374",
+        "date": "2022-02-27",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 충북대 중문 술집 : 룸쓰룸호프 솔직 후기",
+        "url": "https://blog.naver.com/gs_tnstngks/222389359173",
+        "date": "2021-06-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 1,
+      "fit": 3,
+      "student": 9,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p1mm8e7s",
+    "name": "노군꼬치 개신점",
+    "category": "술집>이자카야",
+    "address": "충청북도 청주시 서원구 신율로 49",
+    "tel": "",
+    "link": "",
+    "lat": 36.62252,
+    "lng": 127.44693,
+    "dist": 1126,
+    "desc": "",
+    "reviews": {
+     "blog": 74,
+     "cafe": 7,
+     "latest": "2026-10-31"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 31일 전국 음식점 536곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224459825950",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "[개신동 맛집] 개신동 이자카야 \"노군꼬치\"에서 주말 데이트~♡",
+        "url": "https://blog.naver.com/caroline77f/221474267633",
+        "date": "2019-02-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 7,
+      "fit": 3,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p2a5t43",
+    "name": "노군꼬치 청주개신점",
+    "category": "술집>이자카야",
+    "address": "충청북도 청주시 서원구 신율로 49",
+    "tel": "",
+    "link": "",
+    "lat": 36.622519,
+    "lng": 127.446962,
+    "dist": 1124,
+    "desc": "",
+    "reviews": {
+     "blog": 69,
+     "cafe": 6,
+     "latest": "2026-10-31"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 31일 전국 음식점 536곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224459825950",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "[개신동 맛집] 개신동 이자카야 \"노군꼬치\"에서 주말 데이트~♡",
+        "url": "https://blog.naver.com/caroline77f/221474267633",
+        "date": "2019-02-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "pmsy8xq",
+    "name": "주민상회 모충점",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 모충로 33-1",
+    "tel": "",
+    "link": "http://juminpocha.com",
+    "lat": 36.625319,
+    "lng": 127.467641,
+    "dist": 1139,
+    "desc": "",
+    "reviews": {
+     "blog": 47,
+     "cafe": 11,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "공공데이터포털을 통해 제공하는 2026년 7월 16일 업데이트 정보 중 경상남도",
+        "url": "https://blog.naver.com/yamyam_rabbit/224350416440",
+        "date": "2026-07-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 22일 전국 음식점 533곳 신규 등록 가게 상세 정보 금일은 공공데이터 포털 장애로 업데이트가 늦었…",
+        "url": "https://blog.naver.com/newtable77/224450120569",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 5,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1wbcu47",
+    "name": "통비어",
+    "category": "술집>요리주점",
+    "address": "충청북도 청주시 서원구 신율로 49",
+    "tel": "",
+    "link": "",
+    "lat": 36.622532,
+    "lng": 127.446694,
+    "dist": 1140,
+    "desc": "",
+    "reviews": {
+     "blog": 17,
+     "cafe": 10,
+     "latest": "2026-03-19"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   }
+  ]
+ }
+}

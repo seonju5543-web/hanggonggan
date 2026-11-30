@@ -1,0 +1,8288 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "조선대학교",
+ "key": "n1qr99q6",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "조선대학교",
+  "address": "전남광주통합특별시 동구 서석동 산57-1",
+  "lat": 35.142741,
+  "lng": 126.934724
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 35.142741,
+   "lng": 126.934724,
+   "dist": 0
+  },
+  {
+   "id": "st:남광주역",
+   "name": "남광주역",
+   "lat": 35.139479,
+   "lng": 126.922832,
+   "dist": 1141
+  },
+  {
+   "id": "st:학동.증심사입구역",
+   "name": "학동.증심사입구역",
+   "lat": 35.13288,
+   "lng": 126.928335,
+   "dist": 1241
+  },
+  {
+   "id": "st:문화전당역",
+   "name": "문화전당역",
+   "lat": 35.146435,
+   "lng": 126.920004,
+   "dist": 1400
+  },
+  {
+   "id": "st:금남로4가역",
+   "name": "금남로4가역",
+   "lat": 35.15079,
+   "lng": 126.914451,
+   "dist": 2049
+  }
+ ],
+ "counts": {
+  "cafe": 37,
+  "food": 50,
+  "bar": 34
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "pqizozc",
+    "name": "사월의파랑",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 필문대로253번길 6 사월의파랑",
+    "tel": "",
+    "link": "http://www.instagram.com/aprilblue.official",
+    "lat": 35.148302,
+    "lng": 126.929307,
+    "dist": 791,
+    "desc": "",
+    "reviews": {
+     "blog": 57113,
+     "cafe": 24944,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 11,
+      "q": [
+       {
+        "text": "부모님과 가도 친구와 가도 모두의 취향저격이 가능한 디저트맛집",
+        "url": "https://blog.naver.com/kryu0305/224482532245",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광주빙수 맛집으로 알던 사월의파랑",
+        "url": "https://blog.naver.com/ssunday5159/224489044481",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 카페 과일산도 과일모찌 디저트맛집 사월의 파랑",
+        "url": "https://blog.naver.com/moomingle/224491633875",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 10,
+      "q": [
+       {
+        "text": "새벽 2시 심야까지 해서 카공하기 좋은 조대후문 예카 등등 모든 타이틀이 어울리는 동명동카페 \"사월의파랑\"을",
+        "url": "https://blog.naver.com/kryu0305/224482532245",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 늦게까지 하는 카페 사월의파랑 과일모찌 과일산도맛",
+        "url": "https://blog.naver.com/seulgi94-/224487698267",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 과일산도 과일모찌 광주카페 사월의파랑 동명동늦게까지하",
+        "url": "https://blog.naver.com/dodam_hoho/224489620943",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽 2시 심야까지 해서 카공하기 좋은 조대후문 예카 등등 모든 타이틀이 어울리는 동명동카페 \"사월의파랑\"을",
+        "url": "https://blog.naver.com/kryu0305/224482532245",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "복빙 골라서 맛나게 드십쇼 (망고빙수 기준 달달했음) #동명동 #동명동카페 #카페 #카페추천 #데이트 #공부 #카공추천 #카공 #빙수 #빙수맛…",
+        "url": "https://blog.naver.com/beniceday29/224425109853",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "과일 디저트 카페 사월의 파랑은 조대후문 골목에 위치해서 동명동과도 접근성이 좋은 디저트 카페예요 최근 2층을 확장하면서 좌석이 많아졌는데",
+        "url": "https://blog.naver.com/nazzzii/224485955826",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "~ 생각보다 넓어서 넘 좋았어요 1,2층으로 되어 있고 공간도 많아서 혼공하시는",
+        "url": "https://blog.naver.com/yppeum/224492691313",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[사월의파랑] 동명동_ 공부와 데이트 둘 다 하기 좋은 2층 카페가 있",
+        "url": "https://blog.naver.com/beniceday29/224425109853",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "4월다작-파랑파랑 아빠와아들커플 각 1점씩 (총5점)",
+        "url": "https://cafe.naver.com/grayncgwx/69211",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 30,
+      "fit": 25,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1vl0l05",
+    "name": "스트릿브레드",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 필문대로287번길 23-7",
+    "tel": "",
+    "link": "https://www.instagram.com/streetbread_bakery?igsh=MXR4c2d0ZTY2dmM5ag==",
+    "lat": 35.145252,
+    "lng": 126.929541,
+    "dist": 548,
+    "desc": "",
+    "reviews": {
+     "blog": 9692,
+     "cafe": 68574,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 동구 지산동 조대후문 24시 심야카페로 빈티지 복합 문화공간 \"",
+        "url": "https://blog.naver.com/glass7776/224482749212",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "스트릿브레드 솔직후기 새벽까지 직접 가보고 느낀 장단점 조대후문 카공 카페",
+        "url": "https://blog.naver.com/gusws0423/224483128865",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "일요일새벽,브레드11",
+        "url": "https://cafe.naver.com/bonafide/1270288",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "바나나 브레드(VEG) 9,500 스티키 데이트 케이크(VEG) 12,000 애플 타르트 타탱 11,000 ADD ON 베이컨/훈제",
+        "url": "https://blog.naver.com/ambrosiabbo/224497367595",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "#쌤쌤쌤 #쌤쌤쌤롯데월드몰점 #잠실롯데월드몰맛집 #잠실양식 #잠실데이트 #함박라자냐 #치즈버거플랫브레드 #스트릿레스토랑파이터 #내돈내산솔직후기…",
+        "url": "https://blog.naver.com/j___3/224432322251",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "5 스티키 데이트 케이크12",
+        "url": "https://blog.naver.com/withnyeong/224421297331",
+        "date": "2026-09-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 광안리 분위기 좋은 조용한 카페 추천 레인스트릿 솔직후기",
+        "url": "https://blog.naver.com/bbungseos2/224456384817",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "조용히 쉬어가기 좋은 카페\"라는 말이 가장 잘 어울리는 곳이었어요",
+        "url": "https://blog.naver.com/oksusu9252/224323630216",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 29,
+      "fit": 17,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pxeg9nd",
+    "name": "공과사",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 동명로 5-1 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/gongwasa_/",
+    "lat": 35.150001,
+    "lng": 126.922541,
+    "dist": 1371,
+    "desc": "",
+    "reviews": {
+     "blog": 4519125,
+     "cafe": 3721998,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "조용히 오래 앉아 있기 좋아서",
+        "url": "https://blog.naver.com/wldbs3163/224461935789",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 [광주 동명동 카페 공과사] 조용하게 카공하기 좋은 감성",
+        "url": "https://blog.naver.com/matjipmangam/224431102910",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "조금 여유롭고 조용한 분위기의 카페를 가고 싶었는데 기대에 딱 부합하는 곳이었다 1",
+        "url": "https://blog.naver.com/doldori_/224433313823",
+        "date": "2026-10-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "공과사 | 혼자 공부하러 자주 가던 동명동 2층 카페",
+        "url": "https://blog.naver.com/wldbs3163/224461935789",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 [광주 동명동 카페 공과사] 조용하게 카공하기 좋은 감성",
+        "url": "https://blog.naver.com/matjipmangam/224431102910",
+        "date": "2026-10-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 34,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p13g3tkj",
+    "name": "피스풀하우스",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 동구 동명로14번길 11",
+    "tel": "",
+    "link": "https://www.instagram.com/peacefulhaus",
+    "lat": 35.150185,
+    "lng": 126.924398,
+    "dist": 1252,
+    "desc": "",
+    "reviews": {
+     "blog": 2257,
+     "cafe": 297,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "광주 동명동 감성 카페 '피스풀하우스' 소개팅 데이트장소 추천",
+        "url": "https://blog.naver.com/hellominggu/224473165671",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동구 동명동 크로플 디저트 맛집 피스풀 하우스 데이트 하기",
+        "url": "https://blog.naver.com/love_9840/224474815984",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 카페 피스풀하우스 늦게까지 하는 분위기 좋은 데이트",
+        "url": "https://blog.naver.com/oiv1794/224420078658",
+        "date": "2026-09-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "등 우수한 학군을 자랑합니다 노원구신축빌라 \" 피스풀하우스\" 2룸 / 3룸",
+        "url": "https://cafe.naver.com/mandelle/61303",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "수유동신축빌라 수유역 젤~큰 3룸/통베란다=피스풀하우스",
+        "url": "https://cafe.naver.com/kalszone/12182",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "칼스의 풀하우스에서는 오늘 시원한 구조와 거주공간이 넉넉한 수유동신축빌라로 대형사이즈의 3룸(쓰리룸) 수유역세권 현장으로 건축주 직영 분양팀에…",
+        "url": "https://cafe.naver.com/kalszone/12193",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "[동명동] 광주 디저트맛집 '피스풀하우스' 동명동 카페 다녀온 후기",
+        "url": "https://blog.naver.com/lgb9710/224423105462",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동구 동명동 크로플 디저트 맛집 피스풀 하우스 데이트 하기",
+        "url": "https://blog.naver.com/love_9840/224474815984",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 카페 | 공간이 너무 예쁜 디저트 맛집 '피스풀하우스' (",
+        "url": "https://blog.naver.com/zz_homewear_/224423265128",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 동명동 카페 피스풀하우스 늦게까지 하는 분위기 좋은 데이트",
+        "url": "https://blog.naver.com/oiv1794/224420078658",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 늦게까지 하는 카페 피스풀하우스 내돈내산",
+        "url": "https://blog.naver.com/nmklp098765/224413343962",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 늦게까지하는 감성카페 파세드꽁떼아",
+        "url": "https://blog.naver.com/rlawlgh737/224460844345",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "오늘은 조용하게 힐링하기 좋은 주택 개조 카페 '피스풀하우스' 후기를 들고 왔어요",
+        "url": "https://blog.naver.com/zz_homewear_/224423265128",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "Peaceful house는 UBC의 북쪽 바다 가까이에 위치한 조용한 동네입니다",
+        "url": "https://cafe.naver.com/yoehang/334767",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "넓고 밝고 조용하고 깨끗한 방",
+        "url": "https://cafe.naver.com/yoehang/322823",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "트루먼쇼에 나온 대사지 함ㅋㅋㅋ 손님이 꽤 있어서 피해서 요기저기 찍어봄 2층도 넓고 자리가 많았다",
+        "url": "https://blog.naver.com/sumofrecords/224420187425",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 밝고 조용하고 깨끗한 방",
+        "url": "https://cafe.naver.com/yoehang/322823",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 20,
+      "fit": 25,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pxj5mre",
+    "name": "카공족 광주동명점",
+    "category": "카페,디저트>스터디카페",
+    "address": "전남광주통합특별시 동구 동계천로 135-3 2층",
+    "tel": "",
+    "link": "http://pf.kakao.com/_rxjWrX",
+    "lat": 35.149565,
+    "lng": 126.924328,
+    "dist": 1212,
+    "desc": "",
+    "reviews": {
+     "blog": 184,
+     "cafe": 1,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 6,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 28,
+      "q": [
+       {
+        "text": "동명동 카페거리 한가운데에 위치하였습니다 가게 외부 오른쪽에 입구 있어요 카공족 광주 동명점은 건물 2층에 있어요 엘베가",
+        "url": "https://blog.naver.com/laurenjang55/224422066483",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[전남광주시 동구] 카공족 광주동명점을 소개합니다",
+        "url": "https://blog.naver.com/cagongzok_official/224428388968",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 [카공족 동명점] 24시간 5,900원에 커피 무제한☕️",
+        "url": "https://blog.naver.com/nyeji__/224447674569",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "광주 동명동 [카공족 동명점] 24시간 5,900원에 커피 무제한☕️",
+        "url": "https://blog.naver.com/nyeji__/224447674569",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 동명동 카페] 카공족 동명점 후기｜24시간 5,900원 커피 무제한",
+        "url": "https://blog.naver.com/g_n_0213/224439006223",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 카공족 24시간 공부하기 좋은 작업 공간 이용 후기",
+        "url": "https://blog.naver.com/ajlee0610/224466367369",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 5,
+      "q": [
+       {
+        "text": "내돈내산 [광주 동명동 카페 공과사] 조용하게 카공하기 좋은 감성",
+        "url": "https://blog.naver.com/matjipmangam/224431102910",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "특히 주말 아침이라 그런지 나처럼 혼자 와서 조용히 공부하거나 책을 읽는 혼공족",
+        "url": "https://blog.naver.com/gmlzx/224334048725",
+        "date": "2026-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동구 신상카페 디어네이버ㅣ지산동 법원 근처 조용한 분위기",
+        "url": "https://blog.naver.com/yumin6850/224192921731",
+        "date": "2026-02-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "[광주 동명동 카페 | 사월의파랑] 동명동 빙수 맛집 새벽까지 하는",
+        "url": "https://blog.naver.com/ssoyoona/224403059637",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "솔직후기였습니다~ #동명동카페 #광주카페 #과일모찌 #동명동심야카페 #동명동카공 #동명동디저트맛집 #동명동디저트카페 #광주과일모찌 #광주요거트…",
+        "url": "https://blog.naver.com/kryu0305/224482532245",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 동명동]블루드 디저트 맛집 커피맛집 분위기 좋은 카페",
+        "url": "https://blog.naver.com/gardening_jw/224342429462",
+        "date": "2026-07-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 무료 공간대여 충장로 동명동 스터디룸 회의실 대관 광주청년",
+        "url": "https://blog.naver.com/gusdud7636/224342230568",
+        "date": "2026-07-10",
+        "src": "블로그"
+       },
+       {
+        "text": "단체로 팀플하는",
+        "url": "https://blog.naver.com/jirong43096/224323683924",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주데이트 #동명동핫플 #광주가성비카페 #광주공부하기좋은곳 #카공 #광주카공추천 #광주대학생 #조대후문 #광주일상",
+        "url": "https://blog.naver.com/g_n_0213/224439006223",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 데이트 필수 코스 : 커피에 진심인 리리커피로스터리",
+        "url": "https://blog.naver.com/jirong43096/224323683924",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주데이트 #동명동핫플 #광주가성비카페 #광주공부하기좋은곳 #카공 #광주카공추천 #광주대학생 #조대후문 #광주일상",
+        "url": "https://blog.naver.com/g_n_0213/224439006223",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생들이 카공을 하거나 커피를 즐기고 있었고 전체적으로 조용하고 여유로운 분위기가 인상적이었습니다 무엇보다 동명동 골목 안에 이렇게 넓은 로…",
+        "url": "https://blog.naver.com/haru-note/224304869385",
+        "date": "2026-06-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 7,
+      "fit": 25,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1ox16af",
+    "name": "디저트카페 퐁당",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 백서로 206 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/dessert_cafe_pongdang/",
+    "lat": 35.146144,
+    "lng": 126.925769,
+    "dist": 898,
+    "desc": "",
+    "reviews": {
+     "blog": 98756,
+     "cafe": 5048,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 7,
+      "q": [
+       {
+        "text": "판교수수커피 #판교역디저트 #판교디저트카페 #판교디저트맛집 #판교역데이트 #판교카페추천",
+        "url": "https://blog.naver.com/duvii/224480955159",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "정자역 디저트 맛집 카페 픽베이크 분당정자점 오픈",
+        "url": "https://blog.naver.com/hoperecipe/224494226892",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "#홍대수플레맛집 #홍대입구역딸기수플레맛집 #홍대딸기수플레맛집 #홍대디저트카페 #홍대디저트카페맛집 #홍대디저트맛집 #홍대입구역카페 #홍대입구역수…",
+        "url": "https://blog.naver.com/rosecoffeepot/224484290759",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "판교수수커피 #판교역디저트 #판교디저트카페 #판교디저트맛집 #판교역데이트 #판교카페추천",
+        "url": "https://blog.naver.com/duvii/224480955159",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "청계천 카페 데이트 레망도레 광화문 디저트 추천",
+        "url": "https://blog.naver.com/haetsal4049/224490268805",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "초코퐁당에그타르트 #레몬커스타드타르트 #크림치즈타르트 #생초콜렛타르트 #생딸기크림타르트 #대전빵지순례 #대전카페추천 #대전디저트 #둔산동데이트…",
+        "url": "https://blog.naver.com/chaerinjubilee/224492918032",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 31,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p58yssk",
+    "name": "윤슬베이커리",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 동구 동계천로 166 1층 윤슬베이커리",
+    "tel": "",
+    "link": "https://www.instagram.com/yoonseul_bakery",
+    "lat": 35.149051,
+    "lng": 126.927157,
+    "dist": 983,
+    "desc": "",
+    "reviews": {
+     "blog": 33709,
+     "cafe": 780,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
+      "q": [
+       {
+        "text": "광주 동명동 딸기 케이크 맛집 윤슬베이커리 내돈내산",
+        "url": "https://blog.naver.com/jaejae_story/224492969107",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "전남 광주빵집 윤슬베이커리 담백한 식사빵과 달달한 디저트 맛집",
+        "url": "https://blog.naver.com/ria_store/224492864015",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 딸기케이크 맛집 윤슬베이커리 딸기 생크림 케이크 1호 내돈내",
+        "url": "https://blog.naver.com/aswhdgml/224438010537",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "반겨줍니다 윤슬도요 아데 초이 올라가볼까요 따스하고 강렬한 색감 어서 들어가고 싶죠 넓고 유럽풍 감성 편안합니다 창밖의 씨뷰 다양한 베이커리 …",
+        "url": "https://cafe.naver.com/jpnstory/4457388",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "해루질이나 갯벌체험하고 커피한잔 맛있는베이커리와 간단한 식사까지 가능하고 주차장이 넓어서",
+        "url": "https://cafe.naver.com/baekdumookoong/2319",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "한적하고 주차장 넓어서 점심먹고 주로 들르는 곳입니다",
+        "url": "https://cafe.naver.com/nyamnyam/287860",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대전 근교 드라이브 방동저수지 윤슬거리 데이트 방동빵집 베이커",
+        "url": "https://blog.naver.com/jamji1999/224443567175",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "카페윤슬이다 친구네 커플 우리커플해서 음료4개 디저트 베이커리 2개 시켰는데 음료도 맛나지만 직접만든 베이커리 디저트빵 먹었더니 우와~~~소리…",
+        "url": "https://cafe.naver.com/sacheonforest/236",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 27,
+      "fit": 13,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pne8ky3",
+    "name": "빌레트",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 백서로 194-1 1, 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.145371,
+    "lng": 126.925224,
+    "dist": 912,
+    "desc": "",
+    "reviews": {
+     "blog": 9077,
+     "cafe": 1986,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 4,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "룸컨디션 어땠는지 | 직접 묵은 프랑스 숙소 후기",
+        "url": "https://cafe.naver.com/icv14/267835",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "목시 파리 라 빌레트 룸컨디션 정리 / 프랑스 / 트립닷컴 할인쿠폰",
+        "url": "https://cafe.naver.com/aooniworldse/10618",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 24,
+      "fit": 3,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "paidex0",
+    "name": "카페진정성 광주편",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 문화전당로 38 국립아시아문화전당",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_jinjungsung",
+    "lat": 35.146926,
+    "lng": 126.920129,
+    "dist": 1406,
+    "desc": "",
+    "reviews": {
+     "blog": 11734,
+     "cafe": 5836,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가능 #광주카페 #문화전당카페 #카페진정성 #카페진정성광주편 #광주동구카페 #광주밀크티 #국립아시아문화전당 #ACC카페 #충장로카페 #광주데이…",
+        "url": "https://blog.naver.com/simmons83/224483002144",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "☕️ #광주카페 #광주카페추천 #카페진정성 #카페진정성광주 #카페진정성광주편 #광주대형카페 #광주동구카페 #충장로카페 #동명동카페 #국립아시아…",
+        "url": "https://blog.naver.com/0527nnr/224402946856",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "또 저는 방문 예정입니다 #광주카페 #광주대형카페 #광주동구카페 #카페진정성 #카페진정성광주편 #광주ACC카페 #국립아시아문화전당카페 #충장로…",
+        "url": "https://blog.naver.com/roymom1019/224478464210",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "위치한 ‘카페 진정성 광주편’은 책 읽거나 작업하기 좋은 공간감 있는 카페에요 매장 내부 카페는 1층부터 3층까지 나누어져 있어요 블루리본 맛…",
+        "url": "https://blog.naver.com/loin-/224450609752",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 ACC 카페 진정성 광주편 ㅣ작업하기 좋은 국립아시아문화전당",
+        "url": "https://blog.naver.com/skfkrh11_/224406876684",
+        "date": "2026-09-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 26,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1q3hpqd",
+    "name": "올랄라",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 제봉로82번길 19 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/oulala.haus",
+    "lat": 35.147245,
+    "lng": 126.923331,
+    "dist": 1151,
+    "desc": "",
+    "reviews": {
+     "blog": 5452,
+     "cafe": 1720,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "다낭 올랄라니 리조트 앤 콘도텔 3베드룸 후기｜2박 3일 머문 가성비",
+        "url": "https://blog.naver.com/hee_y2/224399376672",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "퀄리티가 높은 룸서비스는 아닌데 그래도 룸까지 가져가주시구",
+        "url": "https://blog.naver.com/melon2877/224395701264",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "마음은 다시 다낭에 가고 픕니다 ^^ 올랄라니 1박 스위트 킹베드룸에서 묶었어요",
+        "url": "https://cafe.naver.com/happyibook/3809369",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "특히 조용한 새벽시간 오더블과 함께 읽으니 더더욱 몰입되고 즐거웠습니다",
+        "url": "https://cafe.naver.com/readingtc/1020590",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "꼭 올랄라로 가보세요 조용한 분위기 속에서 커피 한 잔",
+        "url": "https://cafe.naver.com/gwangjufoodie/628",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "다낭 올랄라니 리조트 앤 콘도텔 3베드룸 후기｜2박 3일 머문 가성비",
+        "url": "https://blog.naver.com/hee_y2/224399376672",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴한 가격 : 리조트치고 상당히 저렴해요 2",
+        "url": "https://cafe.naver.com/happyibook/4629497",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅까지 해서 먹고 온 올랄라 내돈내산 후기",
+        "url": "https://blog.naver.com/frozentangerine/224491717188",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "위치 : 서울특별시 강서구 마곡서로 133 701동 1층 102호 영업시간 : 08:00 ~ 18:00 / 정기휴무 월요일 엠벨리 7단지 상가…",
+        "url": "https://blog.naver.com/isb1019/224492162817",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 조용하다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 23,
+      "fit": 13,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1c1v7lb",
+    "name": "물흐르듯",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 동구 동명로 62 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/____MHRD",
+    "lat": 35.151059,
+    "lng": 126.92721,
+    "dist": 1150,
+    "desc": "",
+    "reviews": {
+     "blog": 16861336,
+     "cafe": 2915214,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "py0evss",
+    "name": "피스커피랩",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 동구 동명로14번길 6 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/peacecoffeelab",
+    "lat": 35.150112,
+    "lng": 126.923774,
+    "dist": 1290,
+    "desc": "",
+    "reviews": {
+     "blog": 11614,
+     "cafe": 3460,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "크로플 디저트 맛집",
+        "url": "https://blog.naver.com/grin-narae/224404228122",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 데이트하기 좋은 느좋카페 디저트맛집",
+        "url": "https://blog.naver.com/ssanabi/224422507963",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[동명동카페 피스커피랩]｜감성 가득한 동명동맛집 동명동데이트",
+        "url": "https://blog.naver.com/gamjalog_/224423218660",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 데이트하기 좋은 느좋카페 디저트맛집",
+        "url": "https://blog.naver.com/ssanabi/224422507963",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 25,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1u74lvw",
+    "name": "카페눈치 서석직영점",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 필문대로287번길 24-30 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/im_nunchi?igsh=MWtodDl2Y3g0cDJsNg==",
+    "lat": 35.144342,
+    "lng": 126.929871,
+    "dist": 476,
+    "desc": "",
+    "reviews": {
+     "blog": 105,
+     "cafe": 1,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 4,
+    "zone": "st:남광주역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 12,
+      "q": [
+       {
+        "text": "케이크맛집",
+        "url": "https://blog.naver.com/inho1914/224492730596",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[ 내돈내산 ] 디저트가 맛있는 조대후문 카페 카페눈치 서석직영점 #광주카페 #카페눈치 #광주카페눈치 금호동에 디저트가 맛있는 카페눈치가 조대…",
+        "url": "https://blog.naver.com/464tpwls/224128004126",
+        "date": "2025-12-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 조대후문 분위기 좋은 신상카페 디저트 맛집 '눈치 서석직영점",
+        "url": "https://blog.naver.com/1031sbr/224092905487",
+        "date": "2025-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[광주동구/조대후문/서석동] 크레이프 케이크 최고카공하기 좋은 '",
+        "url": "https://blog.naver.com/challengemechangeme/224439254972",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "#오뉴띠네 #오늘의뉴플레이스 #조대카페 #조대후문카페 #조선대카페 #광주카페 #광주동구카페 #광주카페추천 #조대감성카페 #광주감성카페 #조대카공",
+        "url": "https://blog.naver.com/onuttine/224226766075",
+        "date": "2026-03-23",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 서석동 소금빵맛집 카페눈치 조대후문카페 카공카페추천",
+        "url": "https://blog.naver.com/tlswl3903/224116737697",
+        "date": "2025-12-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 3,
+      "fit": 14,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1mtpt33",
+    "name": "위트앤드",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 백서로 174",
+    "tel": "",
+    "link": "https://b.bookitnow.site/wheatand",
+    "lat": 35.143699,
+    "lng": 126.923877,
+    "dist": 992,
+    "desc": "",
+    "reviews": {
+     "blog": 5014,
+     "cafe": 1047,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 서석동 디저트 맛집 위트앤드 | 꾸덕 느끼 달달의 정석",
+        "url": "https://blog.naver.com/gusisi/224414207387",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 디저트 맛집 “위트앤드”",
+        "url": "https://blog.naver.com/kkr1576/224399627072",
+        "date": "2026-09-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1c3yszp",
+    "name": "리리커피로스터리",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 동계천로 169-3 리리커피로스터리",
+    "tel": "",
+    "link": "https://smartstore.naver.com/lilicoffee",
+    "lat": 35.149252,
+    "lng": 126.927755,
+    "dist": 962,
+    "desc": "",
+    "reviews": {
+     "blog": 1941,
+     "cafe": 46,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용히 대화하고 싶은 분위기좋은카페가 필요하다면 여기 '리리커피로스터리'추천할게요",
+        "url": "https://blog.naver.com/gjkiki/224498157768",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "com/brent104/224203983816 리리커피로스터리 광주본점 광주 동명동을 걷다 보면 골목 사이에서 조용히 향을 퍼뜨리는 카페가 있…",
+        "url": "https://cafe.naver.com/gwangjufoodie/735",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "(저희커플 여기서 진대 몇시간 했습니다) 다양한 드립백도 팔고있었습니다 동명동은 벌써부터 크리스마스 분위기가",
+        "url": "https://blog.naver.com/gjkiki/224498157768",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트하기 좋은 카페 리리커피 로스터리 순천점",
+        "url": "https://blog.naver.com/soooooong_7/224472076094",
+        "date": "2026-11-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1h6r6zc",
+    "name": "반가사유",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 백서로153번길 6",
+    "tel": "",
+    "link": "http://www.instagram.com/bangasayu_coffee_bar",
+    "lat": 35.143569,
+    "lng": 126.921982,
+    "dist": 1162,
+    "desc": "",
+    "reviews": {
+     "blog": 12512,
+     "cafe": 2710,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주미식주간 카페 반가사유 조용히 유명한 카페 같았다",
+        "url": "https://blog.naver.com/hoonaiib/224438436606",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "예전부터 가보고 싶었던 서석동 카페 반가사유입니다 늘 이런 저런 이유로 갑자기 영업을 안 해서 3번 실패하고 4번만에 방문 성공했어요 주택을 …",
+        "url": "https://cafe.naver.com/dbsxor2008/45288",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1rsy5z9",
+    "name": "나이테",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 동구 백서로175번길 7 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.144415,
+    "lng": 126.923558,
+    "dist": 1032,
+    "desc": "",
+    "reviews": {
+     "blog": 250790,
+     "cafe": 53834,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p16h3mwk",
+    "name": "공차 조선대점",
+    "category": "카페,디저트>차",
+    "address": "전남광주통합특별시 동구 조선대4길 5",
+    "tel": "",
+    "link": "http://www.gong-cha.co.kr",
+    "lat": 35.141588,
+    "lng": 126.929101,
+    "dist": 527,
+    "desc": "",
+    "reviews": {
+     "blog": 584,
+     "cafe": 78,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 35,
+    "zone": "st:남광주역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "plhfeqn",
+    "name": "이데아 스터디카페",
+    "category": "스터디카페",
+    "address": "전남광주통합특별시 동구 동명로67번길 37 3층",
+    "tel": "",
+    "link": "https://blog.naver.com/idea_studycafe",
+    "lat": 35.153372,
+    "lng": 126.925175,
+    "dist": 1467,
+    "desc": "",
+    "reviews": {
+     "blog": 474,
+     "cafe": 685,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "안녕하세요 여러분 양거루입니다 제가 이번에 시험을 준비하면서 스터디카페를 등록했어요 바로바로 이데아스터디카페입니다 이데아스터디카페는 24시간 …",
+        "url": "https://blog.naver.com/suri161115/222780106757",
+        "date": "2022-06-19",
+        "src": "블로그"
+       },
+       {
+        "text": "이데아 스터디카페 24시간 운영 공지 (2020",
+        "url": "https://blog.naver.com/idea_studycafe/222162015544",
+        "date": "2020-12-03",
+        "src": "블로그"
+       },
+       {
+        "text": ":) 이데아는 설 연휴에도 찾아주시는 분들을 위해 24시간 정상",
+        "url": "https://blog.naver.com/idea_studycafe/222635669503",
+        "date": "2022-01-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "시간제 스터디룸이 즐비합니다",
+        "url": "https://blog.naver.com/ohhyoc/224229643334",
+        "date": "2026-03-25",
+        "src": "블로그"
+       },
+       {
+        "text": "모두의 안전을 위한 코로나 임시 칸막이",
+        "url": "https://blog.naver.com/idea_studycafe/222191049274",
+        "date": "2020-12-31",
+        "src": "블로그"
+       },
+       {
+        "text": "전자칠판을 갖춘 스터디룸",
+        "url": "https://blog.naver.com/love_naeil/224103656033",
+        "date": "2025-12-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1dnf3e1",
+    "name": "양인제과",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 남구 제중로47번길 1",
+    "tel": "",
+    "link": "http://www.yanginbakeshop.com/",
+    "lat": 35.138635,
+    "lng": 126.913727,
+    "dist": 1963,
+    "desc": "",
+    "reviews": {
+     "blog": 369562,
+     "cafe": 106079,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:남광주역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "③ 이제 오웬 에그타르트는 광주 밖에서도 줄 서서 사는 광주의 빵이",
+        "url": "https://blog.naver.com/y10kyk/224492987307",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "@@@@@ 에타맛집으로 유우명한 광주 양인제과를 데려옴으로써 감다살인증을 또 한번 제대로 해버림;; 여기 간다니까 친구들이 웨이팅 미쳤다며 꼭…",
+        "url": "https://blog.naver.com/suinnamon/224426231902",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "풍성제과는 두번째 방문이랍니다~ 이번 여행에 익산을 껴넣은것도 여기서 빵을 사기 위함이죠 외관 내부 다른 지역 빵맛집들처럼 바글바글하거나 줄서…",
+        "url": "https://cafe.naver.com/youngtongremodelin/548339",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p19uls4e",
+    "name": "카공족 광주충장로점",
+    "category": "카페,디저트>스터디카페",
+    "address": "전남광주통합특별시 동구 서석로 43 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/cagongzok_official",
+    "lat": 35.146824,
+    "lng": 126.918224,
+    "dist": 1567,
+    "desc": "",
+    "reviews": {
+     "blog": 102,
+     "cafe": 3,
+     "latest": "2026-10-31"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 26,
+      "q": [
+       {
+        "text": "새로 생긴 '카공족 충장로점' 꼭 한번 방문해 보세요",
+        "url": "https://blog.naver.com/windandwish546/224418648460",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "카공족 광주 동천점 내돈내산 후기",
+        "url": "https://blog.naver.com/life_is_like/224421400329",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 동명동 카페] 카공족 동명점 후기｜24시간 5,900원 커피 무제한",
+        "url": "https://blog.naver.com/g_n_0213/224439006223",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "24시간 5900원 공부 작업 모두 가",
+        "url": "https://blog.naver.com/life_is_like/224421400329",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 동명동 카페] 카공족 동명점 후기｜24시간 5,900원 커피 무제한",
+        "url": "https://blog.naver.com/g_n_0213/224439006223",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "일곡동 카공족 온종일 5900원 24시 스터디카페",
+        "url": "https://blog.naver.com/cocorozip/224403610428",
+        "date": "2026-09-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "충장로점 모두 가봤답니당 ❕카공족 다녀야하는 이유❕ 모든 좌석에 콘센트 있구 외부 음식도 반입가능하구 아메리카노 무제한 제공하고☕️ 2시간 자…",
+        "url": "https://blog.naver.com/life_is_like/224421400329",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "스타벅스 콘센트 자리 3초 만에 찾는",
+        "url": "https://blog.naver.com/ka5noba/224372242717",
+        "date": "2026-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "콘센트가 많이 있어서 카공족이 와서 작업하기에 좋은 느낌이었다",
+        "url": "https://blog.naver.com/lovelyylove/223963745888",
+        "date": "2025-08-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "충장로에서 조용히 집중할 공간을 찾고 계셨다면",
+        "url": "https://blog.naver.com/windandwish546/224418648460",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "충장로 근처에서 2시간 이상 노트북 작업할 곳이 필요한 분 조용히",
+        "url": "https://blog.naver.com/dokyunkim/224427024411",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "매장이 생각보다 넓고 점심시간이나 저녁시간말고는 조용해서 카공하러",
+        "url": "https://blog.naver.com/zzuuxxuu/223857589654",
+        "date": "2025-05-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 4,
+      "q": [
+       {
+        "text": ") 넓은 공간과 자유로운 좌석 덕분에 오래 앉아 있어도 답답하지 않고",
+        "url": "https://blog.naver.com/myfirst_story_jsoo/224091331453",
+        "date": "2025-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 카공족 분들에게도 유용할듯합니당 1층 2층 3층 3층은 에어컨이 있었는데 제가 간날은 선풍기만",
+        "url": "https://blog.naver.com/dgsey0224/223912880759",
+        "date": "2025-06-26",
+        "src": "블로그"
+       },
+       {
+        "text": "게다가 테이블 간격도 넓어서 혼자 가도 편하고",
+        "url": "https://blog.naver.com/bitnal_young/223781907466",
+        "date": "2025-03-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광주 충장로 카페 가성비 최고 '헤이키 충장중앙점'",
+        "url": "https://blog.naver.com/lovelyylove/223963745888",
+        "date": "2025-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주/황금동] 잠시 쉬었다 가기 좋은 충장로 가성비 카페 추천 헤이",
+        "url": "https://blog.naver.com/qls5012/224084216599",
+        "date": "2025-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 충장로 숨은 카페 | 가성비 좋은 아메리카노 맛집 헤이키커피",
+        "url": "https://blog.naver.com/bitnal_young/223781907466",
+        "date": "2025-03-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "연인까지 모두가 즐기기 좋은 카페라는 건 직접 다녀오니 확신이 생기더라구요",
+        "url": "https://blog.naver.com/hajung0712/223736323183",
+        "date": "2025-01-23",
+        "src": "블로그"
+       },
+       {
+        "text": "첨단빙수맛집 #첨단핫플 #보이저첨단 #아크레타첨단 #광주데이트 #양동이빙수 #첨단카공 #조명맛집 #분위기맛집",
+        "url": "https://blog.naver.com/luck_eun/224213151928",
+        "date": "2026-03-11",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 광주 불로동 데이트 중 방문한 대형 베이커리 카페 프렌치페이지 솔직후기를 알려드리고자",
+        "url": "https://blog.naver.com/dgsey0224/223912880759",
+        "date": "2025-06-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 2,
+      "fit": 25,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1rgnckf",
+    "name": "Low Deep Being still",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 백서로153번길 6-1",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_low.deep.beingstill",
+    "lat": 35.143679,
+    "lng": 126.921947,
+    "dist": 1166,
+    "desc": "",
+    "reviews": {
+     "blog": 49780,
+     "cafe": 11451,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1xaa4fc",
+    "name": "에브르인테라스",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 동구 제봉로110번길 1 에브르인테라스",
+    "tel": "",
+    "link": "https://www.instagram.com/evure_terrace",
+    "lat": 35.148429,
+    "lng": 126.922197,
+    "dist": 1303,
+    "desc": "",
+    "reviews": {
+     "blog": 647,
+     "cafe": 6,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "광주 동명동 카페 에브르인테라스 늦게까지 하는 테라스 카페",
+        "url": "https://blog.naver.com/shyunnee/224468017219",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "광주대형카페 동명동 : 분위기 좋은 나는 밤 늦게",
+        "url": "https://blog.naver.com/dp5106/224461049117",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "에브르인테라스 밤 늦게까지하는 디저트 카",
+        "url": "https://blog.naver.com/honni_511/224467397527",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "에브르인테라스입니다 유럽풍의 분위기와 넓고 쾌적한 공간",
+        "url": "https://blog.naver.com/12rkddnjs/224469589462",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "넓어서 좋고 디저트도 너무 맛있어서 왠지 단골카페가 될 것 같은 곳 ㅎ 음료와 디저트 먹고 온 후기 공유드릴게요",
+        "url": "https://blog.naver.com/honni_511/224467397527",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "넓은 공간에 예쁜 테라스까지",
+        "url": "https://blog.naver.com/sprinaaa/224466693389",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주대형카페 동명동카페 에브르인테라스 테라스 야경 디저트 맛집",
+        "url": "https://blog.naver.com/mindfully7/224464507788",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "에브르인테라스 동명동 카페 디저트 맛집 동명동에서 이 벽돌 건물 모르는 사람 없겠죠",
+        "url": "https://blog.naver.com/chezeloise/224467229667",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "#동명동맛집#동명동디저트카페#에브르인테라스#광주케이크맛집#동명동케이크맛집",
+        "url": "https://cafe.naver.com/afterhu/77",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 10,
+      "fit": 17,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p924e0m",
+    "name": "호양호림",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 남구 우월순길 4 1층",
+    "tel": "",
+    "link": "https://smartstore.naver.com/hoyangholimroastery/",
+    "lat": 35.137796,
+    "lng": 126.913075,
+    "dist": 2044,
+    "desc": "",
+    "reviews": {
+     "blog": 2317,
+     "cafe": 68,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
+      "q": [
+       {
+        "text": "광주 양림동 카페 디저트 맛집 한옥 감성 가득한 호양호림",
+        "url": "https://blog.naver.com/helloseoing/224491531607",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 양림동 카페 디저트 맛집 애견동반 가능한 한옥카페 호양호림",
+        "url": "https://blog.naver.com/jo_charming/224496013403",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "양림동 디저트 맛집 호양호림 단호박 인절미와플개성주악 안녕하세요 먹는우탕입니다 오늘은 광주 양림동에서 한옥 분위기가 정말 예뻤던 카페를 소개해…",
+        "url": "https://blog.naver.com/orang293/224497744904",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "아빠와 함께 데이트를 즐기기 위해 광주 양림동에 위치한 한옥 로스터리 카페 ‘호양호림’에 다녀왔어요",
+        "url": "https://blog.naver.com/daisy-632/224494470850",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 양림동 한옥카페 광주비오는날 데이트 호양호림",
+        "url": "https://blog.naver.com/spring419_/224496096841",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주ㅣ남구] 양림동 한옥카페 ‘호양호림’ 분위기 좋은 데이트 카",
+        "url": "https://blog.naver.com/orang293/224497744904",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 19,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p2ba2j6",
+    "name": "인세인쿠키",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 백서로 212 1층",
+    "tel": "",
+    "link": "http://pf.kakao.com/_uZHhb",
+    "lat": 35.146664,
+    "lng": 126.926095,
+    "dist": 898,
+    "desc": "",
+    "reviews": {
+     "blog": 997,
+     "cafe": 178,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "평소에도 디저트를 좋아하는 편이라 디저트 맛집이 있으면 한 번씩",
+        "url": "https://blog.naver.com/artist-today/224497783488",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 디저트 맛집 인세인쿠키 포장 후기 :: 광주 선물용 디저",
+        "url": "https://blog.naver.com/hyewon3u3/224495649274",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 디저트 맛집 인세인쿠키｜쿠키 선물세트 포장 및 언박",
+        "url": "https://blog.naver.com/hajun_momma/224457201057",
+        "date": "2026-10-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 16,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1kpsw4c",
+    "name": "포코아코코",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 백서로153번길 16-4 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/pocoa.coco",
+    "lat": 35.144505,
+    "lng": 126.9219,
+    "dist": 1182,
+    "desc": "",
+    "reviews": {
+     "blog": 145,
+     "cafe": 7,
+     "latest": "2026-10-25"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 동명동 서석동 카페 포코아코코 | 조용하고 분위기 좋은 예쁜",
+        "url": "https://blog.naver.com/iam_ranzzang/224097819562",
+        "date": "2025-12-04",
+        "src": "블로그"
+       },
+       {
+        "text": "일 정기휴무) 주차: 근처 골목 주차 조용한 카페를 찾다가 발견한 따듯한 분위기의 서석동 카페 포코아코코 우드톤 + 따뜻",
+        "url": "https://blog.naver.com/remember96m/224150457715",
+        "date": "2026-01-18",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하면서도 감성적인 분위기예요",
+        "url": "https://blog.naver.com/h_yeonlog/224062921012",
+        "date": "2025-11-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "좀더 편해지는것 같구 지금생각해보니 이날 커피를 좀 마셨는데 그래서 저녁에 더 아팠던건가 싶기두 하구 그렇네요 ㅠㅠ #광주카페 #동명동카페 #…",
+        "url": "https://blog.naver.com/seon901106/224451412451",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 로테이션 소개팅 비포썸라이즈",
+        "url": "https://blog.naver.com/tommylog/224193228178",
+        "date": "2026-02-23",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 비포썸라이즈 로테이션 소개팅 솔직후기",
+        "url": "https://blog.naver.com/pje09300/224191003339",
+        "date": "2026-02-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "좀더 편해지는것 같구 지금생각해보니 이날 커피를 좀 마셨는데 그래서 저녁에 더 아팠던건가 싶기두 하구 그렇네요 ㅠㅠ #광주카페 #동명동카페 #…",
+        "url": "https://blog.naver.com/seon901106/224451412451",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "귀여워 언니들이랑 포코아코코 케이크가 맛있었다",
+        "url": "https://blog.naver.com/catharina_m/224294540450",
+        "date": "2026-05-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 4,
+      "fit": 17,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "pechrih",
+    "name": "파리바게뜨 광주서석점",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 동구 제봉로 84 1층",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 35.145957,
+    "lng": 126.922076,
+    "dist": 1204,
+    "desc": "",
+    "reviews": {
+     "blog": 868,
+     "cafe": 7,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "고속버스 공항버스 전주터미널 새벽 첫차 배달 배송 since 1996",
+        "url": "https://cafe.naver.com/gksmfcodl/134116",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "since 1996 simdori 비대면 30분내 당일방문서비스 못박기 원상복구 한국인이 귀찮을때 이용하는 압도적 1위 심부름대행사 이용방법 …",
+        "url": "https://cafe.naver.com/gksmfcodl/122440",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1na0qqi",
+    "name": "궁전제과 충장점",
+    "category": "음식점>카페,디저트>베이커리",
+    "address": "전남광주통합특별시 동구 충장로 93-6",
+    "tel": "",
+    "link": "http://gungjeon.co.kr",
+    "lat": 35.147739,
+    "lng": 126.917546,
+    "dist": 1658,
+    "desc": "",
+    "reviews": {
+     "blog": 6430,
+     "cafe": 323,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p1drukb7",
+    "name": "베라24스터디카페 조선대점",
+    "category": "스터디카페",
+    "address": "전남광주통합특별시 동구 필문대로 271 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.147041,
+    "lng": 126.928039,
+    "dist": 773,
+    "desc": "",
+    "reviews": {
+     "blog": 6,
+     "cafe": 0,
+     "latest": "2025-10-28"
+    },
+    "studentPosts": 5,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "[광주동구 / 스터디카페] 조선대학교 후문에 위치한 시설 좋은 24시",
+        "url": "https://blog.naver.com/winter3737/223054966854",
+        "date": "2023-03-25",
+        "src": "블로그"
+       },
+       {
+        "text": "주소 광주 동구 필문대로 271 2층 1문화전당역 4번 출구에서 894m영업시간 24시간 영업 연중무휴 매일 00:00 － 24:00전화번호 …",
+        "url": "https://blog.naver.com/curedlyy/223609410554",
+        "date": "2024-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "주소 광주 동구 필문대로 271 2층 1문화전당역 4번 출구에서 894m영업시간 24시간 영업 연중무휴 매일 00:00 － 24:00전화번호 …",
+        "url": "https://blog.naver.com/curedlyy/223609572957",
+        "date": "2024-10-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 1,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p8mh27q",
+    "name": "두껍베이커리",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 동구 제봉로 88 1층",
+    "tel": "",
+    "link": "https://dookkeobibakery.co.kr/",
+    "lat": 35.146322,
+    "lng": 126.922097,
+    "dist": 1215,
+    "desc": "",
+    "reviews": {
+     "blog": 1612,
+     "cafe": 140,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "가성비가",
+        "url": "https://blog.naver.com/amigo69ah/224479719312",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "소금빵택배 맛있고 가성비 좋은 두껍베이커리 소금빵 솔직후기",
+        "url": "https://blog.naver.com/ange15321/224140943833",
+        "date": "2026-01-09",
+        "src": "블로그"
+       },
+       {
+        "text": "광주에서 가성비 좋은 소금빵 맛집 찾는다면 추천하고 싶은 곳",
+        "url": "https://blog.naver.com/amigo69ah/224372317171",
+        "date": "2026-08-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 17,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p11gfwss",
+    "name": "홈타운커피스탠드",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 제봉로82번길 13-11 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hometowncoffeestand?igsh=MTY3Z2lkNDdzbWhsNw%3D%3D&utm_source=qr",
+    "lat": 35.146971,
+    "lng": 126.922529,
+    "dist": 1204,
+    "desc": "",
+    "reviews": {
+     "blog": 768,
+     "cafe": 65,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 7,
+      "q": [
+       {
+        "text": "광주 감성 카페 홈타운커피스탠드 | 조용하고 아늑한 분위기가 좋았",
+        "url": "https://blog.naver.com/lang2-/224430121695",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 카페 ACC 근처 오전 8시 오픈하는 조용하고 분위기 좋은",
+        "url": "https://blog.naver.com/nadayo2487/224478975577",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 ACC 문화전당역 근처 조용한 카페 홈타운커피스탠드",
+        "url": "https://blog.naver.com/dukjjang17/224360150166",
+        "date": "2026-07-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "pw78mdz",
+    "name": "휘핑디에그 광주동명본점",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 제봉로 140 휘핑디에그",
+    "tel": "",
+    "link": "https://blog.naver.com/rain_z",
+    "lat": 35.150446,
+    "lng": 126.920985,
+    "dist": 1515,
+    "desc": "",
+    "reviews": {
+     "blog": 323,
+     "cafe": 5,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "디저트 맛집 카페 방문 후기",
+        "url": "https://blog.naver.com/silverrain83_/224498545526",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 카페 추천 4곳 북카페부터 대형 베이커리 디저트 맛집",
+        "url": "https://blog.naver.com/h_opping/224454749901",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주디저트맛집 #휘핑디에그 #광주에그타르트 #에그타르트맛집 #동명동맛집 #광주디저트추천 #아내와데이트 #일상 #창억떡집 #호박인절미맛집 #광…",
+        "url": "https://blog.naver.com/pacoc_2008/224365191512",
+        "date": "2026-08-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "pdbqf0p",
+    "name": "치너스",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 장동로 23-6 1,2층 CHEENUS",
+    "tel": "",
+    "link": "https://www.instagram.com/cheenus_official",
+    "lat": 35.148295,
+    "lng": 126.924709,
+    "dist": 1100,
+    "desc": "",
+    "reviews": {
+     "blog": 452,
+     "cafe": 37,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "광주 동명동 카페 치너스｜구름처럼 부드러운 치즈케이크 맛집 감",
+        "url": "https://blog.naver.com/kyy8809apple/224443609858",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 치즈케이크 맛집 동명동 치너스 솔직 후기",
+        "url": "https://blog.naver.com/ivory_diary_/224402563028",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "아싸롱24가지 마카롱&카이막 아이스크림",
+        "url": "https://blog.naver.com/dngurtldhs/224476037747",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "pm6twkx",
+    "name": "스아로운",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 동구 동명로26번길 34 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/seuaroun?igsh=dXZ1ZWtoZGM5aW04",
+    "lat": 35.150682,
+    "lng": 126.92736,
+    "dist": 1108,
+    "desc": "",
+    "reviews": {
+     "blog": 532,
+     "cafe": 3,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "분위기가 너무 좋아서 데이트 장소로도 추천드러용",
+        "url": "https://blog.naver.com/myeon_seo/224487304927",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 데이트 코스 \"굴뚝빵 드시고 플라워컵 받아가세요\"",
+        "url": "https://blog.naver.com/gwangju_city/224403293722",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "카페 스아로운 방문해 기억에 남는 동명동 데이트가 되었는데요",
+        "url": "https://blog.naver.com/dhchdms/224484489248",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 9,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "pzmgwc5",
+    "name": "게이트스터디카페 광주동명점",
+    "category": "스터디카페",
+    "address": "전남광주통합특별시 동구 동명로 12 4층",
+    "tel": "",
+    "link": "",
+    "lat": 35.15006,
+    "lng": 126.92306,
+    "dist": 1337,
+    "desc": "",
+    "reviews": {
+     "blog": 148,
+     "cafe": 14,
+     "latest": "2026-09-01"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "공부인스터디카페 울산신정센터 울산광역시 남구 신정로 188 4층 카페,디저트 24시 무인카페 만월경",
+        "url": "https://blog.naver.com/taxandtalk/222952630177",
+        "date": "2022-12-11",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 [인천 계양] 24시고공수스터디카페 스터디카페 12시간씩 2회 체험권 3/12 3",
+        "url": "https://cafe.naver.com/cafeflex/46093",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 5,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "p1tozkel",
+    "name": "베비에르 롯데백화점 광주점",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 동구 독립로 268 지하1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.154512,
+    "lng": 126.911963,
+    "dist": 2449,
+    "desc": "",
+    "reviews": {
+     "blog": 949,
+     "cafe": 68,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:금남로4가역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "p113i5vu",
+    "name": "점핑배틀 광주충장점",
+    "category": "키즈카페,실내놀이터",
+    "address": "전남광주통합특별시 동구 중앙로160번길 20 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/jumping_gj",
+    "lat": 35.147032,
+    "lng": 126.914889,
+    "dist": 1866,
+    "desc": "",
+    "reviews": {
+     "blog": 181,
+     "cafe": 2,
+     "latest": "2026-10-24"
+    },
+    "studentPosts": 0,
+    "zone": "st:금남로4가역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 13,
+      "q": [
+       {
+        "text": "광주 충장로 이색 실내 데이트 ‘점핑배틀 광주충장점’ 내돈내산",
+        "url": "https://blog.naver.com/soyoung5522/224162638362",
+        "date": "2026-01-28",
+        "src": "블로그"
+       },
+       {
+        "text": "이색 스포츠 게임 발판게임 점핑배틀 실내데이트 추천",
+        "url": "https://blog.naver.com/hoonaiib/224153504331",
+        "date": "2026-01-20",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 충장 데이트 추천 점핑배틀",
+        "url": "https://blog.naver.com/god02165/223964210365",
+        "date": "2025-08-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 37,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p1uebf9n",
+    "name": "무진장 떡볶이",
+    "category": "분식>떡볶이",
+    "address": "전남광주통합특별시 동구 필문대로287번길 24-14",
+    "tel": "",
+    "link": "",
+    "lat": 35.144426,
+    "lng": 126.92949,
+    "dist": 511,
+    "desc": "",
+    "reviews": {
+     "blog": 36760,
+     "cafe": 3003,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "st:남광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "광주 즉석떡볶이 대표 가성비 최고 추억의맛 조대 무진장떡볶이",
+        "url": "https://blog.naver.com/moond5126/224489689234",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 조대후문 저렴한 즉떡 무진장떡볶이 최근 후기",
+        "url": "https://blog.naver.com/cowisme/224421062614",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "조대 후문 맛집 무진장 떡볶이ㅣ가성비 좋은 즉석 떡볶이 맛집 내돈",
+        "url": "https://blog.naver.com/rini0304_/224400274627",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "매콤달달한 즉석떡볶이에 사리까지 푸짐하게 추가해서 먹고 온 곳이에요",
+        "url": "https://blog.naver.com/yeon_dayoff/224461354723",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "부천역 CGV 푸드코트에서 배부르고 맛있는 덮밥 드시고 싶으신",
+        "url": "https://blog.naver.com/gksmf559/224497726040",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "가격은 저렴하지만 양은 많아서 배부르게 먹고 왔답니다 ㅎㅎ 완전 옛날부터 있어서 선배님들도 알고 계시더라구요~ 엄청 매운 건 아니라서 맵찔이인",
+        "url": "https://cafe.naver.com/dbsxor2008/36525",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 82,
+     "parts": {
+      "pop": 31,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1a19w8s",
+    "name": "고기오",
+    "category": "한식>닭갈비",
+    "address": "전남광주통합특별시 동구 필문대로295번길 23-12 무료공영주차장 바로앞",
+    "tel": "",
+    "link": "",
+    "lat": 35.144528,
+    "lng": 126.929269,
+    "dist": 534,
+    "desc": "",
+    "reviews": {
+     "blog": 4477,
+     "cafe": 952,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 5,
+    "zone": "st:남광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광주 조대후문 맛집 고기오 닭갈비 가성비 좋은 점심",
+        "url": "https://blog.naver.com/jaejae_story/224407303967",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 조대후문 맛집 고기오 닭갈비 가성비 맛집 추천",
+        "url": "https://blog.naver.com/pickupji/224385307085",
+        "date": "2026-08-21",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 가성비 최고인 '고기오'",
+        "url": "https://blog.naver.com/jinseong6437/224357838788",
+        "date": "2026-07-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "먹을 수 있는 광주 닭갈비 맛집 조선대 후문에서 푸짐한 닭갈비가 먹고 싶으시다면 고기오 방문 추천드립니다",
+        "url": "https://blog.naver.com/pickupji/224385307085",
+        "date": "2026-08-21",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋ 정말 양도 푸짐하고 맛있는 고기오 였어요~ 사장님꼐서 현란한",
+        "url": "https://blog.naver.com/qkqh055-/220020262942",
+        "date": "2014-06-04",
+        "src": "블로그"
+       },
+       {
+        "text": "급 닭갈비가 먹곱파서 검색해보고 방문 친구들이랑 넷이가서 3인분시키고 모듬사리 추가해서 배부르게 냠냠하고 왔답니다",
+        "url": "https://blog.naver.com/ehdspdkrktl0/220587556890",
+        "date": "2016-01-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 26,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p16wgl51",
+    "name": "주안집",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 백서로 182 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.144338,
+    "lng": 126.924521,
+    "dist": 945,
+    "desc": "",
+    "reviews": {
+     "blog": 742253,
+     "cafe": 519710,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "주안역 근처 대부분 다녀봤지만 이집만 요즘 다니네요 순대국 8000원 월요일 빼고 24시간 ㅎㅎ 일반도 맛있지만",
+        "url": "https://cafe.naver.com/driverworld/2214958",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "좀 더 자세한 후기 보고 싶다면 아래 제 블로그 참고해 주세요 연중무휴 24시간 영업",
+        "url": "https://cafe.naver.com/icstory/90",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "인천 주안역 맛집 회싸게남해수산 대방어 미추홀구 가성비 횟집 회",
+        "url": "https://blog.naver.com/foiri/224492610266",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "주안보쌈 신상맛집 신일통큰보쌈 인천주안점 가성비 넘치는 삼겹보",
+        "url": "https://blog.naver.com/najim_m/224482679139",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "무료) 주안1동 제1노상 공영주차장 이용 가능 (유료) 외관 및 웨이팅",
+        "url": "https://blog.naver.com/wndmsdl_04/224491785467",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "인천찐 순대국 웨이팅 맛집 고을순대국",
+        "url": "https://cafe.naver.com/happyibook/6316736",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 34,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1228fv",
+    "name": "동명샌드위치",
+    "category": "양식>샌드위치",
+    "address": "전남광주통합특별시 동구 제봉로82번길 13-14 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/dongmyeong__sandwich/",
+    "lat": 35.14705,
+    "lng": 126.92263,
+    "dist": 1199,
+    "desc": "",
+    "reviews": {
+     "blog": 23652,
+     "cafe": 1091,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#광주동명동점심 #광주동명동혼밥 #광주혼밥식당 #광주동명동샌드위치 #델리셔스샌드위치 #내돈내먹 델리셔스샌드위치 재방문의사는 100% 한동안 잊…",
+        "url": "https://blog.naver.com/yam_garden/224480681464",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주동명동맛집 #광주샌드위치맛집 #동명동카페 #동명동혼밥 #동명동샌드위치 #동명동맛집 #광주샌드위치 #동명동커피 #문화전당역맛집 #광주동구청…",
+        "url": "https://blog.naver.com/boat_u/224431765821",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐해도 칼로리는 낮다는 사실 :) 동명동 / 코발트 광주 브런치 카페하면 코발트",
+        "url": "https://cafe.naver.com/dbsxor2008/39939",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "샌드위치 빵도 바삭하고 안에 야채며 엄청 푸짐하게 들어있어요 넘 맛있게 잘 먹었어요",
+        "url": "https://cafe.naver.com/bgmama/374252",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 30,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1tcb57s",
+    "name": "장모사랑",
+    "category": "한식>닭요리",
+    "address": "전남광주통합특별시 동구 백서로 180-1",
+    "tel": "",
+    "link": "",
+    "lat": 35.144214,
+    "lng": 126.924474,
+    "dist": 946,
+    "desc": "",
+    "reviews": {
+     "blog": 330279,
+     "cafe": 281404,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "puzowki",
+    "name": "멘야우네리",
+    "category": "음식점>일식>일본식라면",
+    "address": "전남광주통합특별시 동구 백서로166번길 15-2 1층(서석동)",
+    "tel": "",
+    "link": "",
+    "lat": 35.142646,
+    "lng": 126.924449,
+    "dist": 934,
+    "desc": "",
+    "reviews": {
+     "blog": 178,
+     "cafe": 2,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 6,
+    "zone": "st:남광주역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "내돈내산 전남대병원 근처 맛집 혼밥가능 멘야우네리 라멘 맛집",
+        "url": "https://blog.naver.com/urrtopia/224161298455",
+        "date": "2026-01-27",
+        "src": "블로그"
+       },
+       {
+        "text": "(금) 날씨가 너무 춥네용 라멘이 땡겨서 오늘은 외식 [멘야우네리]에서 돈코츠라멘 먹었슴다 혼밥하다 아는 사람 마주쳐서 뻘쭘했음",
+        "url": "https://blog.naver.com/silver_happiness/224136613405",
+        "date": "2026-01-06",
+        "src": "블로그"
+       },
+       {
+        "text": "조선대 정문 | 조대 정문 서석동 가성비 좋은 라멘 혼밥 맛집 ‘멘야",
+        "url": "https://blog.naver.com/dorl_w0n/224022230535",
+        "date": "2025-09-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "조선대 정문 | 조대 정문 서석동 가성비 좋은 라멘 혼밥 맛집 ‘멘야",
+        "url": "https://blog.naver.com/dorl_w0n/224022230535",
+        "date": "2025-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가격도 저렴하고 맛도 있는 멘야우네리 강강추추 합니다 대신 식사 피크시간에는 웨이팅이 있으니까 참고해서 가세용",
+        "url": "https://blog.naver.com/mh23920/223772432068",
+        "date": "2025-02-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 7,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p2wkf57",
+    "name": "애호가",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 백서로166번길 5-14 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.143655,
+    "lng": 126.923961,
+    "dist": 984,
+    "desc": "",
+    "reviews": {
+     "blog": 2072887,
+     "cafe": 933984,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "phydxo4",
+    "name": "올데이우동 동명점",
+    "category": "음식점>일식>우동,소바",
+    "address": "전남광주통합특별시 동구 동계천로 151-31 1층",
+    "tel": "",
+    "link": "https://blog.naver.com/youcan8899-",
+    "lat": 35.149438,
+    "lng": 126.926201,
+    "dist": 1075,
+    "desc": "",
+    "reviews": {
+     "blog": 2031,
+     "cafe": 61,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "안녕하세용 올데이우동 후기로 돌아왔습니다 올데이우동 웨이팅이 아주 길다는 소식을 전부터 들었는데요 저는 평일 점심 1시 이후에 방문 했는데 웨…",
+        "url": "https://blog.naver.com/seongbinnn_____/224465359159",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎ 광주 우동 맛집 올데이우동 동명점 전남광주 동구 동계천로 151-13 매일 11:30-20:30 항시 웨이팅이",
+        "url": "https://blog.naver.com/myxellos/224418383495",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 맛집 올데이우동 | 내돈내산 캐치테이블 웨이팅 후기",
+        "url": "https://blog.naver.com/boat_u/224437994468",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "동명동 점심 혼밥 올데이우동 내돈내먹 후기",
+        "url": "https://blog.naver.com/psm_1230/224470444252",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 맛집 올데이우동 동명점 히모카와우동 내돈내산 혼밥",
+        "url": "https://blog.naver.com/simplykaley/224409543917",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥부터 데이트~ 가족 나들이까지 전부 커버할 수 있는 식당이라고",
+        "url": "https://blog.naver.com/did3473/224417469986",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 우동 맛집 내돈내산 솔직 후기",
+        "url": "https://blog.naver.com/ssoolog_/224414121210",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "산수쌈밥- 사실 동명동 중심은 아니고 더 가야하는데 가성비 최곱니다",
+        "url": "https://cafe.naver.com/kiawin/1319560",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 20,
+      "fit": 14,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "ptbgrm0",
+    "name": "삼평식당 동명점",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 장동로 23-33 1층 삼평식당",
+    "tel": "",
+    "link": "http://sampyeong.com/",
+    "lat": 35.148513,
+    "lng": 126.924634,
+    "dist": 1120,
+    "desc": "",
+    "reviews": {
+     "blog": 1624,
+     "cafe": 168,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 3,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "풍기는 삼평식당 동명점에 다녀왔어요 대학생때 친구들과 동명동에서 놀 때 삼겹살 땡길면 종종 방문하곤 했는데 그때부터 지금까지 동명동을 지키고있…",
+        "url": "https://blog.naver.com/chaenii0901/224398600397",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "조선대에서도 멀지 않은 위치에 있어 광주 조대 맛집 찾으시는 대학생분들이나 퇴근 후 한잔 기울이려는 분들에게 접근성이 아주 좋습니다",
+        "url": "https://blog.naver.com/jeongin_1212/224432105060",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "냉삼먹으러 다녀왔는데 깔끔하고 맛있네요~~ 대학생 때 종종 왔었던 거 같은데 추억의 맛이랄까요ㅎㅎㅎ 조만간 또 다녀와야겠어요",
+        "url": "https://cafe.naver.com/dbsxor2008/77545",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "시간 잘못 맞추면 웨이팅이 길어요 ㅠㅠ 저희도 먹고 있는데 밖에 웨이팅",
+        "url": "https://blog.naver.com/yujin4603/224475925734",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 냉삼맛집 웨이팅 맛집 삼평식당 동명점 후기",
+        "url": "https://blog.naver.com/daenu6803/224458710394",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 맛집 | 웨이팅 필수",
+        "url": "https://blog.naver.com/peb0418/224454634100",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "동명동/ 분식집 이번엔 여러 메뉴 시켜 먹기 좋은 가성비 갑",
+        "url": "https://cafe.naver.com/dbsxor2008/44930",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "주 소 : 광주광역시 동구 장동 83-3 전화번호 : 010-****-**** 영업시간 : 매일 16:30-01:00 휴 무 : 연중무휴 주요…",
+        "url": "https://cafe.naver.com/withnimgwangju16/53",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 가고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p2n4b9w",
+    "name": "후토루 동명점",
+    "category": "음식점>분식",
+    "address": "전남광주통합특별시 동구 제봉로82번길 21 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.147391,
+    "lng": 126.923516,
+    "dist": 1143,
+    "desc": "",
+    "reviews": {
+     "blog": 3262,
+     "cafe": 35,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "혼밥이 가장 편한 곳 제봉로82번길 21",
+        "url": "https://blog.naver.com/gwangjumatzip/224476997494",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 후토루 본점｜직장인 점심 혼밥 추천",
+        "url": "https://blog.naver.com/gwangjumatzip/224475840447",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 맛집 후토루 후토마키 크림파스타 혼밥집 추천",
+        "url": "https://blog.naver.com/dayone0101/224265031489",
+        "date": "2026-04-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "현대사회 직장인들도 푸짐하게 먹을 수 있는 동명동 밥집 후토루 동",
+        "url": "https://blog.naver.com/wwjdtmxk/223698119937",
+        "date": "2024-12-18",
+        "src": "블로그"
+       },
+       {
+        "text": "진짜 음식이 푸짐하고 깔끔해서 너무 맛있었어요",
+        "url": "https://blog.naver.com/haein9916/223828317675",
+        "date": "2025-04-10",
+        "src": "블로그"
+       },
+       {
+        "text": "후토루 동명점의 음식도 전체적으로 무척 깔끔하고 맛이 좋아요 재료가 아낌없이 들어간 게 눈으로 보이고 성인 남자가 먹어도 배부르게 느껴질 정도…",
+        "url": "https://blog.naver.com/peaceworld-751/223724942677",
+        "date": "2025-01-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 22,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1ewmf6",
+    "name": "솔밭솥밥",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 동명로 9-5 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/solsot_dongmyeong?xtok=ZWp5ZXNzcHhtaDB2&utm_source=qr",
+    "lat": 35.150337,
+    "lng": 126.922599,
+    "dist": 1389,
+    "desc": "",
+    "reviews": {
+     "blog": 7091,
+     "cafe": 264,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "동명동에 우치한 솥밥맛집 발음하기가 조금 어려워요 솔밭솥밥 발음주의 솥밥솥밥 아님 유명한 맛집 답게 웨이팅",
+        "url": "https://blog.naver.com/happy_heeseo/224467179530",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 솥밥 유행의 선두주자 광주 동명동 솥밥맛집 솔밭솥밥 오픈 초기에 긴 웨이팅까지 감내하며 먹을 만큼 찐맛집이었는데",
+        "url": "https://blog.naver.com/sotge/224376783893",
+        "date": "2026-08-12",
+        "src": "블로그"
+       },
+       {
+        "text": "마침 근처에 있던 동명동 웨이팅 맛집 발견 ㅇㅇㅇ그래 이거지 하고 들어가게 됩니닷 다행히",
+        "url": "https://blog.naver.com/ssony_o/224184536728",
+        "date": "2026-02-15",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "철판위에 매콤하게 볶아진 오징어와 양파가 푸짐하게 들어가 있고 깨가 솔솔 뿌려져 나와요ㅎㅎ 제가 계룡",
+        "url": "https://blog.naver.com/oden0501/224402072742",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "솥밥집에서 배달 시켰어요ㅎㅎ 배부르게 잘 먹었네요",
+        "url": "https://cafe.naver.com/vinpearl/533831",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 28,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1tjprn1",
+    "name": "카모",
+    "category": "음식점>일식>일식당",
+    "address": "전남광주통합특별시 동구 백서로 169",
+    "tel": "",
+    "link": "",
+    "lat": 35.143702,
+    "lng": 126.923393,
+    "dist": 1036,
+    "desc": "",
+    "reviews": {
+     "blog": 245791,
+     "cafe": 601424,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pl2hcb2",
+    "name": "중정",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 동명로 59 1층 중정",
+    "tel": "",
+    "link": "https://www.instagram.com/_joong_jung?igsh=MTN1b3duOGg2dDUxbQ==",
+    "lat": 35.151324,
+    "lng": 126.927069,
+    "dist": 1181,
+    "desc": "",
+    "reviews": {
+     "blog": 404120,
+     "cafe": 100943,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1lnrhct",
+    "name": "임실치즈피자",
+    "category": "음식점>피자",
+    "address": "전남광주통합특별시 동구 백서로 161",
+    "tel": "",
+    "link": "",
+    "lat": 35.143423,
+    "lng": 126.922619,
+    "dist": 1103,
+    "desc": "",
+    "reviews": {
+     "blog": 69880,
+     "cafe": 10548,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[내돈내산] 전주 평화동 원조 임실치즈 피자 본점/주차/웨이팅",
+        "url": "https://blog.naver.com/all_joy/224490017417",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "1,800원 임실피자맛집 치즈온 테이블링 웨이팅 참고로 치즈온은 테이블링을 통한 원격 줄서기도 가능하더라고요",
+        "url": "https://blog.naver.com/romiyummy/224488754619",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "#치즈온피자 #임실치즈온 #임실치즈피자 #임실찐치즈피자 #치즈피자맛집 #임실맛집 #임실피자맛집 #치즈온주말 #치즈온메뉴추천 #치즈온치즈크러스트…",
+        "url": "https://blog.naver.com/aa_1355/224420253254",
+        "date": "2026-09-22",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p13509vj",
+    "name": "광동진씨",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 백서로 208 1층 광동진씨",
+    "tel": "",
+    "link": "https://www.instagram.com/gwangdong_jinc.kr/",
+    "lat": 35.146344,
+    "lng": 126.925909,
+    "dist": 896,
+    "desc": "",
+    "reviews": {
+     "blog": 10625,
+     "cafe": 2957,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1r91utn",
+    "name": "커피창고 원두상점",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 동구 제봉로82번길 23 커피창고",
+    "tel": "",
+    "link": "",
+    "lat": 35.147467,
+    "lng": 126.923593,
+    "dist": 1140,
+    "desc": "",
+    "reviews": {
+     "blog": 2310,
+     "cafe": 195,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "커피값도 저렴하고 맛도 괜찮은 카페 광주 동구 그리고 저녁으로는 장어를 먹으러 왔다",
+        "url": "https://blog.naver.com/jadune0910/224403741420",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "[커피창고 원두상점] 광주 동명동 로스팅 하우스 가성비 좋은 커피",
+        "url": "https://blog.naver.com/coffee-119/224235400111",
+        "date": "2026-03-31",
+        "src": "블로그"
+       },
+       {
+        "text": "커피용품 저렴하게 샀어요~",
+        "url": "https://cafe.naver.com/newhd/286435",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p100q30p",
+    "name": "동명반점",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 동계천로 143-34 1층(동명동)",
+    "tel": "",
+    "link": "",
+    "lat": 35.149687,
+    "lng": 126.925563,
+    "dist": 1136,
+    "desc": "",
+    "reviews": {
+     "blog": 5000,
+     "cafe": 695,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "광주 동명동 짬뽕 맛집 \"말리화반점\" 인생 해물짬뽕 주말 웨이팅 찐",
+        "url": "https://blog.naver.com/2haeun-/224451308050",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "#대구남경반점 코비에게 간짜장 먹고싶다했더니 여기로 데려와줌 한 30분 웨이팅 했던거같은데 간은",
+        "url": "https://blog.naver.com/wisdoming___/224445045610",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "왜 어르신들도 웨이팅해가며 드시는지 바로 납득했다",
+        "url": "https://blog.naver.com/sssomebody/224448741246",
+        "date": "2026-10-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1hr6db4",
+    "name": "만권화밥 조선대점",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 조선대길 108 솔마루 2층 만권화밥",
+    "tel": "",
+    "link": "",
+    "lat": 35.141845,
+    "lng": 126.933258,
+    "dist": 166,
+    "desc": "",
+    "reviews": {
+     "blog": 20,
+     "cafe": 2,
+     "latest": "2025-03-21"
+    },
+    "studentPosts": 16,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "7,000 만권화밥 숯불돈육화밥 5,500 간장닭갈비덮밥 6,300 그리고 1,500 아메리카노 까지 ~~ #조선대밥집 #조선대혼밥 #조선대점…",
+        "url": "https://blog.naver.com/un6410/223804724713",
+        "date": "2025-03-21",
+        "src": "블로그"
+       },
+       {
+        "text": "아이엔지 #조대카페 #중화가정 #조대중국집 #만권화밥 #일식 #조대밥 #조선대학교학식 #서이추환영 #광주혼밥",
+        "url": "https://blog.naver.com/winter3737/223054195493",
+        "date": "2023-03-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "조대구내식당 #조대학생식당후기 #조대만권화밥 #조대중화가정 #조선대학교식당 #조선대식당 #조선대맛집",
+        "url": "https://blog.naver.com/happy_sin92/223470120267",
+        "date": "2024-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "3월 개강한 대학생 일상 | 국립아시아문화전당(ACC) 전시 | 자취 일상",
+        "url": "https://blog.naver.com/susngeun/223401417964",
+        "date": "2024-03-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 1,
+      "fit": 10,
+      "student": 15,
+      "near": 15,
+      "fresh": 5
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p7qqcji",
+    "name": "캬베츠",
+    "category": "음식점>일식>일식당",
+    "address": "전남광주통합특별시 동구 동명로 33-3 캬베츠",
+    "tel": "",
+    "link": "https://www.instagram.com/kyabetsu.neko/",
+    "lat": 35.152051,
+    "lng": 126.924305,
+    "dist": 1403,
+    "desc": "",
+    "reviews": {
+     "blog": 12031,
+     "cafe": 678,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "해피바이러스 지일이입니다:) 오랜만에 철판 위 음식인 오코노미야끼랑 야끼소바가 먹고 싶어서 웨이팅 맛집을 다녀왔어요",
+        "url": "https://blog.naver.com/tkfkddl6330/224434208924",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동에 있는 ‘캬베츠’ 입니다 가게 자체가 협소해서 앞에서 줄서기 등록하고 기다리시면 직원분께서 자리 안내해주십니다 저희가 시킨 메뉴는 아보…",
+        "url": "https://cafe.naver.com/nangmani/38149",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "pem62it",
+    "name": "한식경",
+    "category": "음식점>양식",
+    "address": "전남광주통합특별시 동구 동명로25번길 6-1 한식경",
+    "tel": "",
+    "link": "https://www.instagram.com/hansik_g",
+    "lat": 35.151652,
+    "lng": 126.923143,
+    "dist": 1446,
+    "desc": "",
+    "reviews": {
+     "blog": 4660,
+     "cafe": 892,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pcts90b",
+    "name": "왕산식당 동명점",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 동명로14번길 6-1 왕산식당",
+    "tel": "",
+    "link": "https://www.instagram.com/wangshan.co.cn",
+    "lat": 35.150133,
+    "lng": 126.923912,
+    "dist": 1281,
+    "desc": "",
+    "reviews": {
+     "blog": 3558,
+     "cafe": 199,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수완지구에도 있지만 동명점도 맛집이라 점심웨이팅이 있더라고요",
+        "url": "https://blog.naver.com/hey_archive/224440808370",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "남악점 총 4개 지점이 있는데 남악점 빼고는 다 가봤어요 ㅎㅎ 어느 지점을 방문하든 웨이팅있는 경우도 많고 항상 인기있는 곳이라 기대를 안고 …",
+        "url": "https://blog.naver.com/llezeety/224431185217",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "맛☆☆☆☆ 가격☆☆☆☆☆ #광주맛집#전남맛집#광주카페#왕산식당동명점#동명동짜장맛집#동명동짬뽕맛집#동명동중국집맛집#동명동줄서는맛집",
+        "url": "https://cafe.naver.com/kidtour/591",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "동구 동명로14번길 6-1 네이버예약 가능 광주 동명동 뒷골목에 홍콩분위기를 물씬풍기는 곳이 왕산식당",
+        "url": "https://blog.naver.com/hey_archive/224440808370",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "예약 가능 오늘은 광주 동명동에 위치한 중식 맛집 '왕산식당'을 소개해드릴게요",
+        "url": "https://blog.naver.com/seongaaa/224423648949",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 24,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p10f06sw",
+    "name": "화롯불 광주본점",
+    "category": "한식>육류,고기요리",
+    "address": "전남광주통합특별시 동구 백서로 168 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.143513,
+    "lng": 126.923416,
+    "dist": 1032,
+    "desc": "",
+    "reviews": {
+     "blog": 156,
+     "cafe": 4,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 7,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "조선대맛집 #전대병원맛집 #전대병원근처맛집 #광주회식장소 #광주단체모임 #광주점심맛집 #광주저녁맛집 #광주현지인맛집 #화롯불 #화롯불광주본점 …",
+        "url": "https://blog.naver.com/wjdrntmfzz/224490420455",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "❤️ #전대병원맛집 #광주서석동고기집 #화롯불광주본점 #조선대고기집 #광주삼겹살 #광주고기집 #광주동구맛집 #서석동맛집 #광주맛집 #광주맛집추…",
+        "url": "https://blog.naver.com/ujulove24/224341572032",
+        "date": "2026-07-09",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주맛집 #광주동구맛집 #화롯불광주본점 #광주삼겹살 #광주고깃집 #광주회식 #광주단체모임 #광주숯불구이 #생삼겹 #광주껍데기 #후식비빔냉면 …",
+        "url": "https://blog.naver.com/du9304/224312637125",
+        "date": "2026-06-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "단체 예약 가능한 화롯불 삼겹살",
+        "url": "https://blog.naver.com/yooo_jzj/224194072104",
+        "date": "2026-02-24",
+        "src": "블로그"
+       },
+       {
+        "text": "소고기 구이 예약가능한 동구 숯불구이 전문점 화롯불 이름만큼이나 정겨운",
+        "url": "https://blog.naver.com/leeruly_/224192893759",
+        "date": "2026-02-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 6,
+      "fit": 6,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "pqlahh4",
+    "name": "좋타코",
+    "category": "음식점>일식>일식당",
+    "address": "전남광주통합특별시 동구 지산로 1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/good_tako",
+    "lat": 35.14442,
+    "lng": 126.930126,
+    "dist": 458,
+    "desc": "",
+    "reviews": {
+     "blog": 83,
+     "cafe": 39,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 5,
+    "zone": "st:남광주역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pcx3to4",
+    "name": "서울깍두기 충장로점",
+    "category": "한식>곰탕,설렁탕",
+    "address": "전남광주통합특별시 동구 서석로 41-1 서울깍두기 충장로점",
+    "tel": "",
+    "link": "http://seoggag.com",
+    "lat": 35.146699,
+    "lng": 126.917999,
+    "dist": 1583,
+    "desc": "",
+    "reviews": {
+     "blog": 2234,
+     "cafe": 67,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "충장로서울깍두기 #충장로점심 #광주24시간식당 #광주부모님식사 #광주삼계탕맛집 #광주한정식맛집 #서울깍두기충장점 #충장로놀거리",
+        "url": "https://blog.naver.com/trot-issue/224460169840",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 충장로 24시맛집",
+        "url": "https://blog.naver.com/arooming-/224470832318",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "24:00 * 24시간 영업 / 연중무휴",
+        "url": "https://blog.naver.com/leeruly_/224441563298",
+        "date": "2026-10-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주에만 총 6개의 서울깍두기가 있더라구요~ 저는 그중 가까운 충장로로 갔습니다ㅎㅎ 설렁탕집 치고는 매장이 넓어요",
+        "url": "https://cafe.naver.com/momspanggju/3311922",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "곳은 충장로점인데 검색해보니까 광주에만 총 6개의 서울깍두기 매장이 있더라구요 저는 그중 저희집과 가까운 충장로로 갔답니다 내부도 넓고",
+        "url": "https://cafe.naver.com/ipadyumyum/283294",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 20,
+      "fit": 6,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "ptzldut",
+    "name": "규슈 동명본점",
+    "category": "음식점>일식>샤브샤브",
+    "address": "전남광주통합특별시 동구 동명로 47-3",
+    "tel": "",
+    "link": "",
+    "lat": 35.151821,
+    "lng": 126.925776,
+    "dist": 1297,
+    "desc": "",
+    "reviews": {
+     "blog": 2057,
+     "cafe": 9,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "한 번 추가해서 배부르게 먹고 온 후기였습니다",
+        "url": "https://blog.naver.com/mingming0104/224435740123",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "버섯 무한리필과 비조리 2인 세트",
+        "url": "https://blog.naver.com/criceto-/224498131638",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 맛집 규슈 동명본점 샤브샤브 야채버섯 무한리필 솔직 후기",
+        "url": "https://blog.naver.com/llpiyall/224470579082",
+        "date": "2026-11-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1tvm0yx",
+    "name": "탕화쿵푸마라탕 서석동점",
+    "category": "음식점>마라탕",
+    "address": "전남광주통합특별시 동구 필문대로295번길 23-8 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/tanghuokungfu_korea/",
+    "lat": 35.144396,
+    "lng": 126.929226,
+    "dist": 533,
+    "desc": "",
+    "reviews": {
+     "blog": 100,
+     "cafe": 3,
+     "latest": "2026-11-10"
+    },
+    "studentPosts": 12,
+    "zone": "st:남광주역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "phsjl1b",
+    "name": "도야짬뽕 광주조선대점",
+    "category": "음식점>중식당",
+    "address": "전남광주통합특별시 동구 제봉로 86 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.146086,
+    "lng": 126.922083,
+    "dist": 1208,
+    "desc": "",
+    "reviews": {
+     "blog": 69,
+     "cafe": 7,
+     "latest": "2026-08-08"
+    },
+    "studentPosts": 27,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "셀프코너 반찬리필과 도야짬뽕 조선대점은 공기밥이 무료라는거 넘",
+        "url": "https://blog.naver.com/seuah/223989150414",
+        "date": "2025-08-30",
+        "src": "블로그"
+       },
+       {
+        "text": "리필과 도야 짬뽕 조선대점은 공깃밥이 무료로 드실 수 있어요",
+        "url": "https://blog.naver.com/foreverinus/223990726644",
+        "date": "2025-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "식비 : 도야짬뽕 조선대점[짜장곱빼기(8000)+(짜장+군만두4p(9000x3) =35,000]",
+        "url": "https://cafe.naver.com/gsmbbs/2080",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p19vgbh5",
+    "name": "정희 동명점",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 동명로20번길 20 1층",
+    "tel": "",
+    "link": "https://www.junghee.kr",
+    "lat": 35.150425,
+    "lng": 126.925532,
+    "dist": 1195,
+    "desc": "",
+    "reviews": {
+     "blog": 4282,
+     "cafe": 196,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 10,
+      "q": [
+       {
+        "text": "광주동명동맛집 솔직후기 퓨전한식 웨이팅부터 메뉴",
+        "url": "https://blog.naver.com/rad1052/224461985991",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 맛집] 동명동 퓨전한식 ‘정희’ / 1시간 웨이팅해서 먹은 솔",
+        "url": "https://blog.naver.com/ddongtong2/224424250085",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "지쳐서 쓰러질 뻔 했지만 음식도 매장 분위기도 너무 좋았고 맛있었어서 웨이팅이 아깝지 않았던 것 같아요 오늘 소개 해 드릴 곳은 바로바로바로 …",
+        "url": "https://blog.naver.com/mitwo_/224415731951",
+        "date": "2026-09-18",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p107f34m",
+    "name": "무등산호랭이",
+    "category": "음식점>양식",
+    "address": "전남광주통합특별시 동구 서석로 49 1층 무등산호랭이",
+    "tel": "",
+    "link": "https://www.instagram.com/mudeung_horaeng",
+    "lat": 35.147088,
+    "lng": 126.918698,
+    "dist": 1535,
+    "desc": "",
+    "reviews": {
+     "blog": 3541,
+     "cafe": 478,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "시내갔다가 무등산호랭이 갈려고했더니 웨이팅이 많아 롤링파스타 왔더니 맛이 아쉽네요~ㅠ그나마 치즈있는거 우삼겹도리아가 먹을만했어요 날이 좋아 오…",
+        "url": "https://cafe.naver.com/momspanggju/4448975",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "오늘 데이트로 무등산 호랭이갔는데 주말이라 웨이팅이 있긴했음 다녀왔는데",
+        "url": "https://cafe.naver.com/directwedding/8255127",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1geg98a",
+    "name": "깁미타코 동명점",
+    "category": "음식점>멕시코,남미음식",
+    "address": "전남광주통합특별시 동구 장동로 19-1 1층 깁미타코",
+    "tel": "",
+    "link": "https://www.instagram.com/giveme.taco",
+    "lat": 35.148547,
+    "lng": 126.92413,
+    "dist": 1160,
+    "desc": "",
+    "reviews": {
+     "blog": 1314,
+     "cafe": 23,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[광주 동명동] 전남광주 가성비 타코 맛집_깁미타코 동명점",
+        "url": "https://blog.naver.com/gustn0660/224420636614",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 세트 메뉴와 힙한 분위",
+        "url": "https://blog.naver.com/qls5012/224429219036",
+        "date": "2026-10-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 동명동 타코 맛집 깁미타코 동명동 핫플 맛집 주차장 웨이팅",
+        "url": "https://blog.naver.com/myluckynote/224357441455",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "시작합니다 ❣️ 깁미타코 동명점에 방문했는데 입구가 심상치 않네요 ㅎㅎ 입구부터 힙한 분위기가 흘러요 ㅎㅎ ACC부설 주차장 입구로 나오면 바…",
+        "url": "https://blog.naver.com/daldalhadaru/224218370833",
+        "date": "2026-03-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p1hfhrbp",
+    "name": "송경솥밥 동명점",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 동구 동명로14번길 19-8 2층 송경솥밥",
+    "tel": "",
+    "link": "https://www.instagram.com/songkyung_sotbab/",
+    "lat": 35.150318,
+    "lng": 126.925492,
+    "dist": 1189,
+    "desc": "",
+    "reviews": {
+     "blog": 1472,
+     "cafe": 33,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "반려동물동반O 송경솥밥 동명점은 평일 점심에도 웨이팅이 있을만큼 동명동",
+        "url": "https://blog.naver.com/kjm3283/224498484507",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "점심시간 전에 캐치테이블로 미리 웨이팅을",
+        "url": "https://cafe.naver.com/masung2026/313",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "' 광주 동명동 맛집 송경솥밥을 추천합니다~ 이미 맛집으로 점심에 웨이팅이 있는 가게입니다",
+        "url": "https://cafe.naver.com/directwedding/9336233",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 솥밥 맛집 추천 | 광주 데이트 코스 | 혼밥 맛집 | 송경솥밥 솔",
+        "url": "https://blog.naver.com/angoo-/224486033590",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주동명동맛집 #동명동솥밥 #광주솥밥맛집 #송경솥밥 #송경솥밥동명점 #동명동한옥맛집 #동명동점심 #동명동혼밥 #동명동데이트 #광주동구맛집 #…",
+        "url": "https://blog.naver.com/vv_1og/224490107564",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 애견동반 맛집 송경솥밥이에요~ 매장 인테리어도 아기자기하게 이쁘고 특히 창가에 앉아서 보는 뷰가 좋아요 사람 구경하는거 좋아하는분에게 …",
+        "url": "https://cafe.naver.com/cherry48609/64179",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 17,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "pikucdb",
+    "name": "열도지",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 제봉로82번길 17",
+    "tel": "",
+    "link": "http://ok114.co.kr/0622275888",
+    "lat": 35.147086,
+    "lng": 126.923112,
+    "dist": 1161,
+    "desc": "",
+    "reviews": {
+     "blog": 3047,
+     "cafe": 435,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "멀리서부터 웨이팅하고 있는",
+        "url": "https://blog.naver.com/momentary_0/224493610592",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "서석동맛집 줄서는 중식당 열도지 후기 (아기의자 있음)",
+        "url": "https://blog.naver.com/1woolove21/224487971304",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동맛집 열도지 웨이팅 정보 열도지는 광주 동구청과 국립아시아문화전당",
+        "url": "https://blog.naver.com/queen_elephant/224462123137",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p9zgjj9",
+    "name": "강봄",
+    "category": "음식점>양식",
+    "address": "전남광주통합특별시 동구 제봉로82번길 13-7 강봄",
+    "tel": "",
+    "link": "https://www.instagram.com/__kangbom",
+    "lat": 35.146805,
+    "lng": 126.922517,
+    "dist": 1198,
+    "desc": "",
+    "reviews": {
+     "blog": 1529,
+     "cafe": 1671,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "p14119q6",
+    "name": "우동이완성되다 동명점",
+    "category": "음식점>일식>우동,소바",
+    "address": "전남광주통합특별시 동구 장동로 15 1층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/udon_be_completed?from=share&type=WAITING",
+    "lat": 35.1487,
+    "lng": 126.923709,
+    "dist": 1201,
+    "desc": "",
+    "reviews": {
+     "blog": 1597,
+     "cafe": 149,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "재방문 동명동 점심맛집 우동이완성되다 동명점 웨이팅 후기",
+        "url": "https://blog.naver.com/dms3343/224406165088",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "‘내돈내산’광주 동명맛집 ‘우동이완성되다’ 주차 웨이팅 맛집",
+        "url": "https://blog.naver.com/flower-madam/224409620459",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "미미원 육전 웨이팅 포기하고",
+        "url": "https://blog.naver.com/patriot213/224439598928",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "p15z04nv",
+    "name": "우래옥모밀",
+    "category": "음식점>일식>일식당",
+    "address": "전남광주통합특별시 동구 백서로153번길 16-8",
+    "tel": "",
+    "link": "",
+    "lat": 35.144588,
+    "lng": 126.922038,
+    "dist": 1172,
+    "desc": "",
+    "reviews": {
+     "blog": 968,
+     "cafe": 139,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가려고 한 냉모밀집 웨이팅이 넘 길어서 너무 더운 나머지 바로 근처에 있던 만두",
+        "url": "https://blog.naver.com/ko---/224492328675",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "한시간 20분 줄서서 한그릇 때리고 온 우래옥",
+        "url": "https://cafe.naver.com/enjoysuwon/27531",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "너무더워서 지하철역에 맞다아있는 냉모밀집에 잘가는데 너무유명하고 너무맛있는곳 대기가길지만",
+        "url": "https://cafe.naver.com/philatelyst/390232",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "리필 가능 하답니다~ 여기 정말 추천 드릴게용~ 조대 정문이랑도 가까우니 드시러오세용~ 도장 쾅",
+        "url": "https://blog.naver.com/yumyum_chopchop/221328565904",
+        "date": "2018-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "큰맘먹고 가는거라 육수는 리필",
+        "url": "https://cafe.naver.com/enjoysuwon/27531",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "p14wx2yi",
+    "name": "훈훈순두부",
+    "category": "한식>두부요리",
+    "address": "전남광주통합특별시 동구 제봉로82번길 13-2 1층 훈훈순두부",
+    "tel": "",
+    "link": "",
+    "lat": 35.146795,
+    "lng": 126.922974,
+    "dist": 1160,
+    "desc": "",
+    "reviews": {
+     "blog": 1182,
+     "cafe": 80,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[광주/동명동] 재료 가득 푸짐한 한 끼",
+        "url": "https://blog.naver.com/challengemechangeme/224478721316",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅠㅠㅠ) 넘 맛나게 잘먹었지뭐에영 ㅋ 배달하시는 남푠님도 훈훈~~~ 청년이신줄~~~~~ 배부르니 조으네용~ 다들",
+        "url": "https://cafe.naver.com/greengtyl5/3276",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "p3vjf96",
+    "name": "훗스테이크 광주동명점",
+    "category": "음식점>양식",
+    "address": "전남광주통합특별시 동구 동계천로 125 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.150046,
+    "lng": 126.923584,
+    "dist": 1298,
+    "desc": "",
+    "reviews": {
+     "blog": 1187,
+     "cafe": 9,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 18,
+      "q": [
+       {
+        "text": "광주 동명동 스테이크 가성비까지 훗스테이크 또또간맛집 후기 동",
+        "url": "https://blog.naver.com/tnrh0302/224424656509",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "훗스테이크 광주동명점 가성비 좋은 동명동 스테이크 맛집",
+        "url": "https://blog.naver.com/0712rhekmom/224424520441",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 가성비 좋은 스테이크 맛집에서 즐긴 특별한 한 끼",
+        "url": "https://blog.naver.com/leather13523/224258393709",
+        "date": "2026-04-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 37,
+    "top": false
+   },
+   {
+    "id": "p1i89yj6",
+    "name": "용가회전훠궈 광주충장로점",
+    "category": "음식점>중식>중식당",
+    "address": "전남광주통합특별시 동구 충장로 72 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/loonger_gwangju",
+    "lat": 35.14831,
+    "lng": 126.914998,
+    "dist": 1897,
+    "desc": "",
+    "reviews": {
+     "blog": 454,
+     "cafe": 7,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:금남로4가역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 15,
+      "q": [
+       {
+        "text": "전남광주 미친가성비 훠궈 무한리필 용가회전훠궈 광주충장로점 평",
+        "url": "https://blog.naver.com/inhye_jj/224485063396",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 시내 가성비 훠궈 무한리필 찾는다면",
+        "url": "https://blog.naver.com/sophicare/224487421947",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 충장로 맛집 용가회전훠궈 무한리필 사이드바까지 즐기는 회",
+        "url": "https://blog.naver.com/i_am__hueji/224489650554",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 9,
+      "q": [
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/yangzee_/224484284514",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "충장로 줄서서먹는 찐맛집 \"용가회전훠궈 광주충장로점\"",
+        "url": "https://blog.naver.com/saybeauty_/224448842459",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[후기] 광주 충장로 용가훠궈 웨이팅 소스 레시피 쿠폰 할인 꿀팁 내",
+        "url": "https://blog.naver.com/qkqh4376/224480662416",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "전남광주 미친가성비 훠궈 무한리필 용가회전훠궈 광주충장로점 평",
+        "url": "https://blog.naver.com/inhye_jj/224485063396",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 시내 가성비 훠궈 무한리필 찾는다면",
+        "url": "https://blog.naver.com/sophicare/224487421947",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "참고로 저랑 친구들은 술 마시려고 차 두고 왔어요 용가훠궈는 술도 저렴하거든요",
+        "url": "https://blog.naver.com/rladnals6482/224447726466",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 8,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 38,
+    "top": false
+   },
+   {
+    "id": "p1yvulyn",
+    "name": "연어쁘다 광주본점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "전남광주통합특별시 동구 동계천로 163 2층 연어쁘다",
+    "tel": "",
+    "link": "https://www.instagram.com/salmonpretty",
+    "lat": 35.149306,
+    "lng": 126.926936,
+    "dist": 1017,
+    "desc": "",
+    "reviews": {
+     "blog": 1376,
+     "cafe": 2,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "광주 동명동 연어쁘다 광주본점 후기｜ 웨이팅",
+        "url": "https://blog.naver.com/newb_ing/224495126735",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "오픈 시간대에 맞춰서 들어오시면 웨이팅 안하고 드실 수 있을 것 같아요 연어도 등급이 있었네요",
+        "url": "https://blog.naver.com/khsjsb0627/224217669404",
+        "date": "2026-03-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주] 동명동 연어쁘다 / 연어쁘다 메뉴 가격 주차 웨이팅 / 광주 연",
+        "url": "https://blog.naver.com/vvnn1-/224402177823",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 15,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 39,
+    "top": false
+   },
+   {
+    "id": "p16peqix",
+    "name": "무등돈 동명점",
+    "category": "한식>육류,고기요리",
+    "address": "전남광주통합특별시 동구 제봉로 116 광주 동구 장동 92-2번지 1층 무등돈",
+    "tel": "",
+    "link": "https://www.instagram.com/Mudeungdon",
+    "lat": 35.148749,
+    "lng": 126.922157,
+    "dist": 1324,
+    "desc": "",
+    "reviews": {
+     "blog": 1355,
+     "cafe": 25,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "평일에도 웨이팅하는 고기 맛집",
+        "url": "https://blog.naver.com/yisubini_/224400451904",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 동명동] 광주맛집 광주3대 고깃집 인정 평일에도 웨이팅 나의",
+        "url": "https://blog.naver.com/eeungseo_/224428153988",
+        "date": "2026-10-01",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 40,
+    "top": false
+   },
+   {
+    "id": "p1fwi162",
+    "name": "본투비버거 동명본점",
+    "category": "음식점>햄버거",
+    "address": "전남광주통합특별시 동구 동명로 37-1 본투비버거",
+    "tel": "",
+    "link": "https://www.instagram.com/borntobeburger",
+    "lat": 35.15187,
+    "lng": 126.924608,
+    "dist": 1370,
+    "desc": "",
+    "reviews": {
+     "blog": 1272,
+     "cafe": 11,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 41,
+    "top": false
+   },
+   {
+    "id": "pcv13g1",
+    "name": "제라진 조선대점",
+    "category": "음식점>일식>돈가스",
+    "address": "전남광주통합특별시 동구 필문대로 308 309",
+    "tel": "",
+    "link": "",
+    "lat": 35.142882,
+    "lng": 126.934625,
+    "dist": 18,
+    "desc": "",
+    "reviews": {
+     "blog": 16,
+     "cafe": 3,
+     "latest": "2023-09-04"
+    },
+    "studentPosts": 13,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 1
+     }
+    },
+    "rank": 42,
+    "top": false
+   },
+   {
+    "id": "p1goy7p1",
+    "name": "정동면옥 동명",
+    "category": "한식>냉면",
+    "address": "전남광주통합특별시 동구 서남로 4-3 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/jeongdong_myeonok",
+    "lat": 35.145291,
+    "lng": 126.922178,
+    "dist": 1175,
+    "desc": "",
+    "reviews": {
+     "blog": 470,
+     "cafe": 34,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "동명동 웨이팅 맛집 정동면옥 | 처음 먹어본 기름냉면과 정동 갈비",
+        "url": "https://blog.naver.com/hajun_momma/224492134637",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동구청 맛집 웨이팅 있는 냉면맛집 정동면옥동명 솔직후기",
+        "url": "https://blog.naver.com/dms3343/224411442398",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 있는 동명동 냉면맛집",
+        "url": "https://blog.naver.com/grin-narae/224402960515",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 동명동맛집 정동면옥 동명점 고소한 기름냉면과 푸짐한 갈비",
+        "url": "https://blog.naver.com/ieunbin517/224495184039",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "이가면옥 소불고기무한리필 산골손두부해물칼국수 백정무한리필 돼지고기우삼겹무한리필 전원소우단구점리필 공지천닭갈비 일호집금성식당소갈비찜 갈비토대왕 …",
+        "url": "https://cafe.naver.com/mocarv/2710",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 43,
+    "top": false
+   },
+   {
+    "id": "p5g8ajm",
+    "name": "삼미관",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 백서로189번길 14-32",
+    "tel": "",
+    "link": "http://itvplus.co.kr/home3/sammi/",
+    "lat": 35.145805,
+    "lng": 126.924272,
+    "dist": 1010,
+    "desc": "",
+    "reviews": {
+     "blog": 591,
+     "cafe": 106,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 44,
+    "top": false
+   },
+   {
+    "id": "ps1vpp5",
+    "name": "황룡강드래곤",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 충장로안길 22 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hwangryong_dragon?igsh=ZW13YmQ3OHc5ZWZ1&utm_source=qr",
+    "lat": 35.147798,
+    "lng": 126.915649,
+    "dist": 1823,
+    "desc": "",
+    "reviews": {
+     "blog": 1265,
+     "cafe": 31,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:금남로4가역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "빈티지한 인테리어와 특색 있는 중화요리로 웨이팅이 필수인 곳인데요",
+        "url": "https://blog.naver.com/runner_pace/224410431750",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "추석 당일 13시에 방문했는데 한 팀 기다렸음 13시 40분에 나올 땐 5팀 정도 웨이팅 크림짬뽕",
+        "url": "https://blog.naver.com/shoil-/224426188712",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "다만 어제 오후2시쯤 갔는데도 웨이팅6팀",
+        "url": "https://cafe.naver.com/hanwhaeaglesfancafe/1190095",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 45,
+    "top": false
+   },
+   {
+    "id": "puljatt",
+    "name": "캐치스피자 동명동 1호점",
+    "category": "음식점>양식",
+    "address": "전남광주통합특별시 동구 동명로 3",
+    "tel": "",
+    "link": "https://www.tabling.co.kr/restaurant/8991",
+    "lat": 35.149845,
+    "lng": 126.922198,
+    "dist": 1386,
+    "desc": "",
+    "reviews": {
+     "blog": 886,
+     "cafe": 6,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "17:00) *연중무휴 전화번호 0507-1349-1769 테이블링으로 웨이팅가능 https://www",
+        "url": "https://blog.naver.com/tasty_roy/224489966745",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 캐치스피자 행복한담벼락 웨이팅 실패 후 다녀온 피자",
+        "url": "https://blog.naver.com/taffle21/224398774384",
+        "date": "2026-09-02",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 46,
+    "top": false
+   },
+   {
+    "id": "p1o7u3id",
+    "name": "말리화반점",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 제봉로82번길 13-5",
+    "tel": "",
+    "link": "",
+    "lat": 35.146814,
+    "lng": 126.922667,
+    "dist": 1186,
+    "desc": "",
+    "reviews": {
+     "blog": 551,
+     "cafe": 55,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "주말 웨이팅 내돈내산 후기",
+        "url": "https://blog.naver.com/kimberry_/224471899949",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동구 말리화반점 짬뽕 탕수육 웨이팅 주차 솔직 후기",
+        "url": "https://blog.naver.com/blogaikr/224422037553",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 짬뽕 맛집 \"말리화반점\" 인생 해물짬뽕 주말 웨이팅 찐",
+        "url": "https://blog.naver.com/2haeun-/224451308050",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 47,
+    "top": false
+   },
+   {
+    "id": "p8fcymq",
+    "name": "피아오량 동명점",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 동구 제봉로110번길 22 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/piaoliang_official?igsh=MTNkMjR1b3poemJhag%3D%3D&utm_source=qr",
+    "lat": 35.148934,
+    "lng": 126.92407,
+    "dist": 1189,
+    "desc": "",
+    "reviews": {
+     "blog": 103,
+     "cafe": 0,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 48,
+    "top": false
+   },
+   {
+    "id": "p15c5idn",
+    "name": "임실치즈피자",
+    "category": "음식점>피자",
+    "address": "전남광주통합특별시 동구 서석동 1003-4",
+    "tel": "",
+    "link": "",
+    "lat": 35.145286,
+    "lng": 126.922517,
+    "dist": 1145,
+    "desc": "",
+    "reviews": {
+     "blog": 57,
+     "cafe": 6,
+     "latest": "2026-10-04"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 49,
+    "top": false
+   },
+   {
+    "id": "pwbablz",
+    "name": "초선양꼬치 동명본점",
+    "category": "중식>양꼬치",
+    "address": "전남광주통합특별시 동구 장동로 6-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/choseon_lamb",
+    "lat": 35.149005,
+    "lng": 126.922844,
+    "dist": 1285,
+    "desc": "",
+    "reviews": {
+     "blog": 60,
+     "cafe": 0,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "동명동 웨이팅 양꼬치 맛집 내돈내산 후",
+        "url": "https://blog.naver.com/tndks9/224468087080",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 양 꼬치 맛집 내돈내산 | 초선 양 꼬치 | 웨이팅 예약 방",
+        "url": "https://blog.naver.com/dltmfrl0424/224387219473",
+        "date": "2026-08-23",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 제외한다면 양꼬치가",
+        "url": "https://blog.naver.com/choisanoba/224445745359",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 50,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "pshp6kh",
+    "name": "청주",
+    "category": "술집>오뎅,꼬치",
+    "address": "전남광주통합특별시 동구 제봉로138번길 14-1",
+    "tel": "",
+    "link": "",
+    "lat": 35.150562,
+    "lng": 126.922651,
+    "dist": 1400,
+    "desc": "",
+    "reviews": {
+     "blog": 11387585,
+     "cafe": 13115979,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "으나쪼 국내여행 2026 청주 얼마 전 다녀왔던 청주 급하게 가게 되어서 청주 숙소 어디를 가야 할지 막막했는데 가성비 좋은 숙소를 찾다가 가…",
+        "url": "https://blog.naver.com/whsk12345/224493390130",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 근교 동계 캠핑장 추천 BEST 5｜9900원 가성비부터 실내 에어바운",
+        "url": "https://blog.naver.com/tohi_iko/224489921780",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "완저 가성비 청주 장어 맛집이에요 예약하고갔더니 상차림을 미리",
+        "url": "https://blog.naver.com/sumin2840/224483982217",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "완저 가성비 청주 장어 맛집이에요 예약하고갔더니 상차림을 미리",
+        "url": "https://blog.naver.com/sumin2840/224483982217",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "청주맛집으로 봉명동 아키아키를 예약했어요~ 주소 : 충북 청주시 흥덕구 1순환로 528 ⏰ 영업시간",
+        "url": "https://cafe.naver.com/shoppingtpw/337593",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주 실내 가볼만한곳 데이트 청주시립미술관 겨울 전시",
+        "url": "https://blog.naver.com/rainbowtuna/224495293772",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 크리스마스 카페 태그원 성안길 데이트코스 12월에 가볼만한곳",
+        "url": "https://blog.naver.com/kyjin1126/224494978869",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 34,
+      "fit": 13,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p9v1ln0",
+    "name": "하늘천따지",
+    "category": "술집>전통,민속주점",
+    "address": "전남광주통합특별시 동구 필문대로287번길 10 1층 하늘천따지",
+    "tel": "",
+    "link": "https://www.instagram.com/hadda_chosun?igsh=MTU1bGQxZGlubmlrMQ%3D%3D&utm_source=qr",
+    "lat": 35.145461,
+    "lng": 126.927972,
+    "dist": 684,
+    "desc": "",
+    "reviews": {
+     "blog": 105870,
+     "cafe": 22136,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "실내 공간도 넓고 음료와 디저트 종류도 다양했던 하늘천따지 방문 후기",
+        "url": "https://blog.naver.com/violet1004_20/224459207143",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "하늘천따지 오리고기 먹고 왔어요^^ 워낙 넓어서 자리는 널널~~ 둘째가 엄청 잘 먹어서 보람있었어요",
+        "url": "https://cafe.naver.com/bonahora/233241",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서울시립대 가성비 밥집 추천 하늘천따지 제육볶음 김치찌개 추천",
+        "url": "https://blog.naver.com/hahahoho1130-/224421583603",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "보리비빔밥 셀프바 반찬까지 가성비 한",
+        "url": "https://blog.naver.com/delicate_system/224430560618",
+        "date": "2026-10-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 26,
+      "fit": 10,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "poy83n7",
+    "name": "달빛이야기",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 필문대로287번길 1",
+    "tel": "",
+    "link": "",
+    "lat": 35.145888,
+    "lng": 126.92725,
+    "dist": 764,
+    "desc": "",
+    "reviews": {
+     "blog": 820550,
+     "cafe": 291252,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽까지 한잔｜두보의 한시에서 태어난 노래",
+        "url": "https://blog.naver.com/park2614/224485115571",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽형님도 반한 그곳",
+        "url": "https://cafe.naver.com/seemoontravel/393",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 30,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1u47g1p",
+    "name": "선",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 동명로 19-6 1층 선",
+    "tel": "",
+    "link": "",
+    "lat": 35.150967,
+    "lng": 126.923053,
+    "dist": 1401,
+    "desc": "",
+    "reviews": {
+     "blog": 64161508,
+     "cafe": 27182909,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "주말 야외 활동에도 부담 없이 쓸 수 있는 가성비 선크림을 찾다가",
+        "url": "https://blog.naver.com/limspec/224492426391",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "9,800원에 두 끼 해결하는 역대급 가성비 맛집",
+        "url": "https://blog.naver.com/mari2001k/224492713078",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 계양구청 근처 가성비 맛집 추천 선식당 점심 밥집 가볼만한곳",
+        "url": "https://blog.naver.com/jung35745/224488374848",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1uo57j9",
+    "name": "다이",
+    "category": "술집>와인",
+    "address": "전남광주통합특별시 동구 동명로67번길 37 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gjdai1",
+    "lat": 35.153399,
+    "lng": 126.925235,
+    "dist": 1466,
+    "desc": "",
+    "reviews": {
+     "blog": 2820417,
+     "cafe": 5778299,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "도쿄 츠키지시장맛집 츠키지스시다이 일본에서 가성비있게 오마카",
+        "url": "https://blog.naver.com/skrudrla7/224479434733",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "대부분 돈키호테보다 다이코쿠가 훨씬 저렴했어요",
+        "url": "https://cafe.naver.com/20daelee/950288",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 32,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1u8tn4c",
+    "name": "이츠키",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 동명로 11 1층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/itsuki_gwangju",
+    "lat": 35.150314,
+    "lng": 126.922864,
+    "dist": 1368,
+    "desc": "",
+    "reviews": {
+     "blog": 43200,
+     "cafe": 21979,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "광주 동명동 맛집 이츠키 | 크리스마스 데이트하기 좋은 이자카야",
+        "url": "https://blog.naver.com/13-00/224494849051",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주/동명동]안주 분위기 맛집 데이트 맛집 감성 좋은 이자카야 ::",
+        "url": "https://blog.naver.com/snmm706/224490417371",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[동명동 이츠키] 동명동 데이트 스팟ㅣ안주 맛집ㅣ바지락 나베와 단",
+        "url": "https://blog.naver.com/badnightmin/224483833755",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[유후인 료칸] 독채 객실과 프라이빗 노천탕",
+        "url": "https://blog.naver.com/jiw0ni_/224490529389",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "유후인 베테이 이츠키 료칸 객실종류 석식 후기(객실마다 프라이빗",
+        "url": "https://blog.naver.com/luvbittt/224445971094",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "유후인 료칸 베테이 이츠키 룸스타일 질문드려요",
+        "url": "https://cafe.naver.com/jpnstory/4443940",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "동명동 맛집 이츠키 | 새벽 3시까지 여는 대방어 사시미 이자카야",
+        "url": "https://blog.naver.com/wldbs3163/224489508318",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 이츠키의 또 다른 장점은 늦게까지 한다는 것",
+        "url": "https://blog.naver.com/ujanamu-/224489016385",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 24,
+      "fit": 13,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p140ymds",
+    "name": "밀물",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 백서로 221 밀물",
+    "tel": "",
+    "link": "http://www.instagram.com/milmul_91",
+    "lat": 35.147598,
+    "lng": 126.926557,
+    "dist": 918,
+    "desc": "",
+    "reviews": {
+     "blog": 368727,
+     "cafe": 73348,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pfqbqq5",
+    "name": "영원",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 동명로20번길 6 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/forever0won_/",
+    "lat": 35.150669,
+    "lng": 126.923952,
+    "dist": 1318,
+    "desc": "",
+    "reviews": {
+     "blog": 9028332,
+     "cafe": 3939147,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "평소에는 점심시간에 웨이팅도 꽤 있는 곳이라",
+        "url": "https://blog.naver.com/2yebbie/224491134145",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "여의도 맛집 30년 전통의 영원식당 수제비 가격 평일 점심 웨이팅 정",
+        "url": "https://blog.naver.com/lsh3172/224490003344",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "piqxmyf",
+    "name": "오메",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 동계천로 143-17 101,102,103호",
+    "tel": "",
+    "link": "",
+    "lat": 35.149634,
+    "lng": 126.925099,
+    "dist": 1163,
+    "desc": "",
+    "reviews": {
+     "blog": 314248,
+     "cafe": 277130,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 3,
+      "q": [
+       {
+        "text": "#오메 오메 전남광주 동구 동명동 75-30 0507-1375-1786 매일 15:30-03:00 ACC 부설주차장 1시간 무료 네이버 예약 …",
+        "url": "https://blog.naver.com/eunso_da/224471717954",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "03:00 ☎️ 0507-1375-1786 ✅ 네이버예약 가능 오메는 동명동 여행자의 집 맞은편에 있다 처음 안 사실이 육값어치의 두번째 브랜…",
+        "url": "https://blog.naver.com/nayaamm/224458641666",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "예약을 하고 오메를 다녀왔어요",
+        "url": "https://cafe.naver.com/0186185644/113446",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 동명동 술집 [오메] 내돈내산 솔직후기 • 주말 웨이팅 • 광주",
+        "url": "https://blog.naver.com/mvvgoozip/224462136779",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "추석 웨이팅 내돈내산 후기",
+        "url": "https://blog.naver.com/chocolatecreamchip/224424762210",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 29,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1hzgbtj",
+    "name": "베이비블루",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 제봉로82번길 13-10",
+    "tel": "",
+    "link": "https://www.instagram.com/babyblue.kr",
+    "lat": 35.146961,
+    "lng": 126.9228,
+    "dist": 1181,
+    "desc": "",
+    "reviews": {
+     "blog": 437900,
+     "cafe": 832562,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1ds1ojw",
+    "name": "문광 동명점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 장동로 23-43 1층",
+    "tel": "",
+    "link": "https://www.tabling.co.kr/restaurant/12251",
+    "lat": 35.148731,
+    "lng": 126.924684,
+    "dist": 1130,
+    "desc": "",
+    "reviews": {
+     "blog": 2895,
+     "cafe": 1720,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[광주 술집] 동명동 문광 / 데이트 하기 좋은 감성술집/ 안주맛집/ 내",
+        "url": "https://blog.naver.com/aah___y/224469981383",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "#동명동술집 #문광 #문광동명점 #동명동맛집 #광주술집 #광주맛집 #동명동데이트 #동명동한식주점 #광주데이트 #동명동핫플 #광주핫플 #광어막회…",
+        "url": "https://blog.naver.com/zxc7775/224331473498",
+        "date": "2026-06-30",
+        "src": "블로그"
+       },
+       {
+        "text": "두고 천천히 술잔을 기울이고 싶다면 동명동 문광도 기억해두시면 좋을 것 같아요 #동명동문광 #문광 #광주한식주점 #광주제철음식 #광주해산물 #…",
+        "url": "https://blog.naver.com/gh3princess/224402504715",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "24시 / 브레이크타임 15시",
+        "url": "https://blog.naver.com/gallery0801/224286559986",
+        "date": "2026-05-15",
+        "src": "블로그"
+       },
+       {
+        "text": "핸드폰에서 위 배너들을 누르시면 24시간 상담 및 상담 예약을 안내 받으실수 있습니다",
+        "url": "https://blog.naver.com/lawoppice-1/224497232982",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "puw9ush",
+    "name": "온전한실내",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 제봉로98번길 11-11 지하1층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/onjeonhansilnae?from=share&type=WAITING",
+    "lat": 35.147871,
+    "lng": 126.922498,
+    "dist": 1249,
+    "desc": "",
+    "reviews": {
+     "blog": 180554,
+     "cafe": 11470,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "광주 동명동 맛집 ❝온전한 실내❞ 기념일에 가기 딱인 한식주점",
+        "url": "https://blog.naver.com/juhabbu/224493002905",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "무엇보다 음식 비주얼이 정말 예쁘고 매장 분위기도 좋아서 데이트 장소로 추천하고 싶은",
+        "url": "https://blog.naver.com/kya7823/224482859721",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동에서 데이트나 소개팅 장소를 찾고 계신다면 추천드려요 #동명동 #온전한실내",
+        "url": "https://blog.naver.com/suyeonzzi/224466002619",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 27,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p5050gg",
+    "name": "포차천국 조선대점",
+    "category": "술집>포장마차",
+    "address": "전남광주통합특별시 동구 필문대로287번길 15",
+    "tel": "",
+    "link": "",
+    "lat": 35.145298,
+    "lng": 126.928581,
+    "dist": 627,
+    "desc": "",
+    "reviews": {
+     "blog": 51,
+     "cafe": 21,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 33,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[광주 맛집] 포차천국 조선대점 / 대학가 가성비 메뉴 술집",
+        "url": "https://blog.naver.com/zeusvigor/223373212890",
+        "date": "2024-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 안주 막창구이",
+        "url": "https://blog.naver.com/noh-hluo-/223230036747",
+        "date": "2023-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "고기 추가하고 김치도 굽고 후식 냉면까지 다음에 또 와야겠어요 #소쇄원 #조대점 #조대맛집 #조대삼겹살 #삼겹살맛집 #벌집삼겹살 #생삼겹살 #…",
+        "url": "https://blog.naver.com/zeusvigor/223347567894",
+        "date": "2024-02-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pp9unjg",
+    "name": "우마이도쿄 조대점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 필문대로287번길 14",
+    "tel": "",
+    "link": "",
+    "lat": 35.145232,
+    "lng": 126.928446,
+    "dist": 634,
+    "desc": "",
+    "reviews": {
+     "blog": 21,
+     "cafe": 1,
+     "latest": "2026-05-31"
+    },
+    "studentPosts": 7,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "저렴하면서도 맛있게 먹었답니다",
+        "url": "https://blog.naver.com/brain_music/221287725615",
+        "date": "2018-05-30",
+        "src": "블로그"
+       },
+       {
+        "text": "조선대학생들한테는 가성비 좋은 식당일",
+        "url": "https://blog.naver.com/peh1308/222767666131",
+        "date": "2022-06-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "7월 1일 물리 시험 (망)치러 가는 길 배웅해주는 냥진 종강파티 안타까우면서 즐거웠던",
+        "url": "https://blog.naver.com/xkqaprjs/222051519296",
+        "date": "2020-08-05",
+        "src": "블로그"
+       },
+       {
+        "text": "조선대학생들한테는 가성비 좋은 식당일",
+        "url": "https://blog.naver.com/peh1308/222767666131",
+        "date": "2022-06-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 1,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1vy5j4",
+    "name": "숙수",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 금남로 226-11 11층 숙수",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/suksuu?type=NONE",
+    "lat": 35.148672,
+    "lng": 126.916513,
+    "dist": 1782,
+    "desc": "",
+    "reviews": {
+     "blog": 42542,
+     "cafe": 7232,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:금남로4가역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "기념일에 간 미쉐린 2스타 한식 (룸",
+        "url": "https://blog.naver.com/binnyyang/224481355866",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "기념일 한우 코스",
+        "url": "https://blog.naver.com/twins3000/224495819073",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "기념일 식사로 궁금하다면 예약 전에 알아둘 이야기",
+        "url": "https://blog.naver.com/away1004/224482465145",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "기념일에 간 미쉐린 2스타 한식 (룸",
+        "url": "https://blog.naver.com/binnyyang/224481355866",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "성신여대 숙수도가 룸에서 – 코스 A",
+        "url": "https://blog.naver.com/twins3000/224495819073",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "파인다이닝 '권숙수' 코스 가격: 런치 25만 원~30만 원 / 디너 39만 원 (룸 및",
+        "url": "https://blog.naver.com/fllove85/224476075774",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 23,
+      "fit": 6,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p14kuqi7",
+    "name": "하찌",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 동명로 8 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/hazzi_dongmyeong/",
+    "lat": 35.14996,
+    "lng": 126.922891,
+    "dist": 1342,
+    "desc": "",
+    "reviews": {
+     "blog": 72503,
+     "cafe": 35967,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1agzgji",
+    "name": "런던포차",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 동계로10번길 6 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.152424,
+    "lng": 126.924878,
+    "dist": 1400,
+    "desc": "",
+    "reviews": {
+     "blog": 9752,
+     "cafe": 6878,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "London W1D 5AJ 영국 • 월~토 오후 12:30~15:00 / 17:00~00:30 (일요일 영업안함) • 인스타 DM으로 예약 가…",
+        "url": "https://blog.naver.com/yyyyeonjae/222922709145",
+        "date": "2022-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "런던에서 한식당이 인기인만큼 내부에 손님이 많으니 예약을 하고 방문하시는걸 추천드릴게요",
+        "url": "https://cafe.naver.com/leafs5/30249",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 21,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1vf8jzg",
+    "name": "오렌지룸소주방",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 문화전당로35번길 16-4",
+    "tel": "",
+    "link": "",
+    "lat": 35.145531,
+    "lng": 126.917579,
+    "dist": 1589,
+    "desc": "",
+    "reviews": {
+     "blog": 438,
+     "cafe": 60,
+     "latest": "2026-10-23"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 47,
+      "q": [
+       {
+        "text": "광주 첨단 오렌지룸소주방 2차하러간 첨단노래방 내돈내산 룸쏘",
+        "url": "https://blog.naver.com/nina232/224406630295",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "전주 신시가지 놀거리 노래하는오렌지 ｜ 룸소주방 노래방",
+        "url": "https://blog.naver.com/hitejinro_jeonju/224275787030",
+        "date": "2026-05-05",
+        "src": "블로그"
+       },
+       {
+        "text": "광주용봉동술집추천 볼륨 volume 룸소주방",
+        "url": "https://blog.naver.com/gotsk12/224149506511",
+        "date": "2026-01-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "신시단체모임 #오렌지룸소주방 #룸소주방 #전주룸술집 #전주노래방 #노래방룸술집 #노래방 #노래연습장",
+        "url": "https://blog.naver.com/hitejinro_jeonju/224275787030",
+        "date": "2026-05-05",
+        "src": "블로그"
+       },
+       {
+        "text": "첨단 룸소주방 오렌지 룸소주방 단체모임 추천",
+        "url": "https://blog.naver.com/wseok0131/223354385787",
+        "date": "2024-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "첨단 룸소주방 오렌지룸소주방 단체모임 추천",
+        "url": "https://blog.naver.com/ddohye326/223352681370",
+        "date": "2024-02-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "game",
+      "t": "게임 거리 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "14 전주방탈출벙 정산",
+        "url": "https://cafe.naver.com/lovelymate1004/1314502",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "14 날려먹고 다시 쓰는 전주방탈출벙 후기",
+        "url": "https://cafe.naver.com/lovelymate1004/1316115",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 실내데이트 코스 첨단오렌지룸소주방",
+        "url": "https://blog.naver.com/jjy960612/223806231041",
+        "date": "2025-06-27",
+        "src": "블로그"
+       },
+       {
+        "text": "룸소주방 :: 연인끼리놀러가기좋은곳",
+        "url": "https://blog.naver.com/davyjone777/130173365424",
+        "date": "2013-08-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 8,
+      "fit": 16,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1k5yu1t",
+    "name": "육값어치",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 동계천로 143-5 1층 103호 육값어치",
+    "tel": "",
+    "link": "",
+    "lat": 35.149286,
+    "lng": 126.925066,
+    "dist": 1141,
+    "desc": "",
+    "reviews": {
+     "blog": 9621,
+     "cafe": 227,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "ಇ+852ಇ [육값어치 육뭉방연] 방어 데이트",
+        "url": "https://blog.naver.com/wlgus121007/224486031712",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "익산 신동 원광대 근처 술집 육값어치 분위기 좋은 데이트 장소",
+        "url": "https://blog.naver.com/oinung/224453786767",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "육값어치는 동명동에서 데이트하거나 친구들과 가볍게 술 한잔하기 좋은",
+        "url": "https://blog.naver.com/eatbbuni/224461331881",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "제가 좋아하는 술집 중 한 곳인 육값어치에 다녀왔어여 갈 때 마다 웨이팅 있어서 이번엔 오픈에 맞춰",
+        "url": "https://blog.naver.com/iridescent97/224441437580",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "+ 웨이팅도 저 커다란 창에 쓰심 ㅎㅎ 육값어치 메뉴판 메뉴는 육회와",
+        "url": "https://blog.naver.com/nyamnyamyuhee/224412834871",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 또또간집 평일에도 웨이팅하는 안주 맛있는 느좋 술집",
+        "url": "https://blog.naver.com/mukkwangsu/224468679136",
+        "date": "2026-11-07",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 20,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1dkuwul",
+    "name": "방축마을 동명점",
+    "category": "음식점>술집",
+    "address": "전남광주통합특별시 동구 장동로 23-49 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/bangchuk_dongmyung/",
+    "lat": 35.148961,
+    "lng": 126.924433,
+    "dist": 1164,
+    "desc": "",
+    "reviews": {
+     "blog": 1808,
+     "cafe": 105,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[동명동 술집] 단체 모임부터 낮술",
+        "url": "https://blog.naver.com/btobsubsub/224485216731",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "각종 단체 모임 장소로도 괜찮을 것 같아요 방축마을 동명점",
+        "url": "https://blog.naver.com/khy1004321/224479208316",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[ 광주 ] 방축마을 동명점 | 동명동술집 | 단체모임가능 | 회식장소추",
+        "url": "https://blog.naver.com/des_laube/224340484492",
+        "date": "2026-07-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 16,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pokcxl3",
+    "name": "패러슈트",
+    "category": "술집>바(BAR)",
+    "address": "전남광주통합특별시 동구 장동로 4-1 1층(장동)",
+    "tel": "",
+    "link": "https://www.instagram.com/parachuteishere/",
+    "lat": 35.149038,
+    "lng": 126.922526,
+    "dist": 1312,
+    "desc": "",
+    "reviews": {
+     "blog": 11018,
+     "cafe": 5669,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1bzb1r5",
+    "name": "관지리",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 제봉로82번길 13-12 관지리",
+    "tel": "",
+    "link": "https://www.instagram.com/gwanjire_official",
+    "lat": 35.147024,
+    "lng": 126.922729,
+    "dist": 1190,
+    "desc": "",
+    "reviews": {
+     "blog": 4492,
+     "cafe": 1987,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "(전남광주 동구) 동명동 분위기 좋은 술집 '관지리' ㅣ 데이트 추천",
+        "url": "https://blog.naver.com/seongbinnn_____/224467347881",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 데이트 술집 추천 | 분위기와 안주가 모두 좋은 관지리",
+        "url": "https://blog.naver.com/tlej_/224357815523",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "위치는 Kt건물 근처에 있슴둥 친구들 혹은 연인이랑 가서 도란도란",
+        "url": "https://blog.naver.com/tlwlgp121/224387628160",
+        "date": "2026-08-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "pbbyl5o",
+    "name": "웅이웅이 광주동명점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 장동로 3-1 웅이웅이",
+    "tel": "",
+    "link": "https://www.instagram.com/oooo_pub",
+    "lat": 35.149381,
+    "lng": 126.922898,
+    "dist": 1304,
+    "desc": "",
+    "reviews": {
+     "blog": 623,
+     "cafe": 4,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "동명동술집추천 #광주동명동 #동명동데이트 #동명동데이트코스 #동명동안주맛집 #쉿비밀보장 #웅이웅이 #동명동꽃게 #꽃게마요구이 #동명동바지락탕 …",
+        "url": "https://blog.naver.com/jinhyangseon/224435465614",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "이때 동명도 데이트 했다",
+        "url": "https://blog.naver.com/nsrsje/224412716557",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동야장맛집 #동명동안주맛집 #광주방어맛집 #광주대방어 #광주술집추천 #광주야장맛집 #광주동명동맛집 #동명동모임장소 #동명동회식 #동명동데이…",
+        "url": "https://blog.naver.com/betterday-/224111574216",
+        "date": "2025-12-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 개박살",
+        "url": "https://blog.naver.com/ws0179/224452175909",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "키오스트 카드단말기 창업 준비 포스기 무선단말기 저렴한",
+        "url": "https://cafe.naver.com/firstspecialone/839",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "동명동 웨이팅 양꼬치 맛집 내돈내산 후",
+        "url": "https://blog.naver.com/tndks9/224468087080",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "먹짱장의 찐리뷰 계속될 예정이니 좋아요+댓글+서이추 환영입니다~~♥️ #동명동맛집 #동명동술집 #동명동웅이웅이 #웅이웅이 #웅이한상 #동명동야…",
+        "url": "https://blog.naver.com/arier02/224418490411",
+        "date": "2026-09-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 9,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "ptxu9cc",
+    "name": "동명동오보에루",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 동명로20번길 22-4 1층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/oboeru?from=share&type=VISIT_RESERVATION",
+    "lat": 35.150265,
+    "lng": 126.925735,
+    "dist": 1170,
+    "desc": "",
+    "reviews": {
+     "blog": 611,
+     "cafe": 31,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "광주 동명동 술집 데이트코스 오보에루 예약후기",
+        "url": "https://blog.naver.com/newha_world/224211646205",
+        "date": "2026-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[해랑소주] 로 즐긴 오랜만에 완벽한 데이트",
+        "url": "https://blog.naver.com/dpthf06/224407954267",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "오보에루 동명동에서 저녁 식사와 술 한잔까지 여유 있게 즐기고 싶은 커플에게 좋아요",
+        "url": "https://blog.naver.com/blueccabi/224432448046",
+        "date": "2026-10-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 4,
+      "q": [
+       {
+        "text": "저희는 토요일 저녁 8시반 타임으로 예약하고",
+        "url": "https://blog.naver.com/jiyunnn_/224480085273",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "문의 저희는 캐치테이블 21:10분으로 예약했어요 사실 더 일찍 방문하고 싶었는데",
+        "url": "https://blog.naver.com/newha_world/224211646205",
+        "date": "2026-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "기념일이라 어디 갈지 고민하다가 예약해서 다녀온 동명동 이자카야 오보에루 리뷰 시작해 볼게요",
+        "url": "https://blog.naver.com/n0v_22/224213099325",
+        "date": "2026-03-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "좌석 에 룸 하나라 공간은 작아요",
+        "url": "https://cafe.naver.com/chammatzip/4180",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "룸에 여섯명정도 가능",
+        "url": "https://cafe.naver.com/chammatzip/4261",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 예약이 된다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 11,
+      "fit": 9,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1s7moq6",
+    "name": "동명동골방",
+    "category": "술집>바(BAR)",
+    "address": "전남광주통합특별시 동구 제봉로98번길 8 지하1층",
+    "tel": "",
+    "link": "https://www.instagram.com/golbang_gwangju",
+    "lat": 35.147235,
+    "lng": 126.922651,
+    "dist": 1206,
+    "desc": "",
+    "reviews": {
+     "blog": 663,
+     "cafe": 66,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "서울 을지로 이색데이트 찐혼술 인현골방 음악감상 내돈내산",
+        "url": "https://blog.naver.com/heonko_/224420266563",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주동명동데이트 #광주동명동가볼만한곳 #광주동명동골방 #광주동명동혼자 #광주동명동음악감상 #광주동명동감성스테이 오늘은 광주 동명동에도 위치한…",
+        "url": "https://blog.naver.com/foodietiger/224172168310",
+        "date": "2026-02-10",
+        "src": "블로그"
+       },
+       {
+        "text": "강릉골방 14호점 광주 동명동골방 15호점 천안 불당동골방 #부산#광안리#광안리혼술바#광안리술집#뮤직바#골방#광안리골방#위스키#맛집#술#부산여…",
+        "url": "https://blog.naver.com/j-yees/224467484438",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "매주 화요일 정기휴무 1인석 금액 20,000원 평일 시간대 오후 7시,9시타임 금,토,일 오후 7시,9시,11시 타임 예약제로 운영(네이버예…",
+        "url": "https://blog.naver.com/gygygyshin/224373835227",
+        "date": "2026-08-10",
+        "src": "블로그"
+       },
+       {
+        "text": ") 주차장 동명동 골목 주차 ☎️ 예약 및 문의 동명동골방은 예약제로 운영되니 파워 J로써 꼬~옥 미리 예약하고 가셔야",
+        "url": "https://blog.naver.com/dlghwls1202/224239401548",
+        "date": "2026-04-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 예약이 된다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 13,
+      "fit": 6,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p8thha",
+    "name": "산등무",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 동명로 24 1층 산등무",
+    "tel": "",
+    "link": "https://www.instagram.com/sandeungmu",
+    "lat": 35.151189,
+    "lng": 126.92383,
+    "dist": 1365,
+    "desc": "",
+    "reviews": {
+     "blog": 1092,
+     "cafe": 22,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "동명동술집 산등무를 방문할 경우 주말에는 웨이팅이 있을 수 있으니",
+        "url": "https://blog.naver.com/nxxzi0/224407520868",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 동명동 술집] 웨이팅 핫플 산등무 오픈런 성공",
+        "url": "https://blog.naver.com/windandwish546/224467644968",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 후기 시작할게요 :) 동명동 산등무 웨이팅 저희는 토요일",
+        "url": "https://blog.naver.com/ksy020927/224423628377",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "동명동 산등무는 아늑한 분위기에서 다양한 한식 안주와 주류까지 즐길 수 있어서 동명동 데이트",
+        "url": "https://blog.naver.com/bysowon/224440805345",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "첫 데이트 코스 낭만 가득 추천",
+        "url": "https://cafe.naver.com/atholdem/2792",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 15,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p1he3zbv",
+    "name": "야키토리 도요",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 동계천로 143-5 1층 도요",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/yakitori_doyo?from=share&type=DINING",
+    "lat": 35.149238,
+    "lng": 126.925062,
+    "dist": 1137,
+    "desc": "",
+    "reviews": {
+     "blog": 907,
+     "cafe": 28,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "분위기 좋은 동명동 이자카야 야키토리 도요 주말 웨이팅",
+        "url": "https://blog.naver.com/quokka____/224412720728",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 술집 웨이팅 맛집 숯불 원시구이 야키토리도요 내돈내산 솔",
+        "url": "https://blog.naver.com/fltmzkdnek/224397068347",
+        "date": "2026-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이 너무 많아서 헤매다 겨우 들어갔어요 근데 자리가 너무 편해서 맘에 들고 안주도 맛도리였음 ( ˘ ³˘)♥ 미소녀들이 사온 케이크 둘 …",
+        "url": "https://blog.naver.com/zloll-/224383263002",
+        "date": "2026-08-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[광주 이자카야] “야키토리 도요” 광주 데이트 코스 & 술집 추천",
+        "url": "https://blog.naver.com/bikinibottom_/224382597216",
+        "date": "2026-08-18",
+        "src": "블로그"
+       },
+       {
+        "text": "입 헹구기 아메리카노와 요거트볼 ㅋㅅㅋ 요거트 저거 상큼해서 다 먹음 냠냠냠 예뜨리랑 간술데이트 동명동 #야키토리도요 안주는 오뎅탕과 꼬치구이",
+        "url": "https://blog.naver.com/mys8982/224425582315",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "첫 데이트 코스 낭만 가득 추천",
+        "url": "https://cafe.naver.com/atholdem/2792",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 14,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p190kh4g",
+    "name": "공명 금남점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 예술길 31-16 1층 공명",
+    "tel": "",
+    "link": "https://www.instagram.com/gongmyoung_izakaya/",
+    "lat": 35.149633,
+    "lng": 126.920151,
+    "dist": 1531,
+    "desc": "",
+    "reviews": {
+     "blog": 551,
+     "cafe": 77,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 금남로에 있는 분위기 좋은 술집이자 맛집인 공명 금남점 지인들과 2차로 어디로 갈까 하다가 공명 금남점으로 향함 운영시간은 오후 6시부터…",
+        "url": "https://blog.naver.com/bang2-_-/224395844288",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 늦게까지 하는 이자카야 공명 금남로 술집",
+        "url": "https://blog.naver.com/dms3343/224298002356",
+        "date": "2026-07-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 10,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p11qwan6",
+    "name": "칼퇴근김대리 광주동명점",
+    "category": "술집>맥주,호프",
+    "address": "전남광주통합특별시 동구 동명로 25 1층",
+    "tel": "",
+    "link": "https://naver.me/GDL9MJKw",
+    "lat": 35.151468,
+    "lng": 126.92369,
+    "dist": 1396,
+    "desc": "",
+    "reviews": {
+     "blog": 361,
+     "cafe": 11,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "광주 동명동 가성비 술집 살얼음 생맥주에",
+        "url": "https://blog.naver.com/rad1052/224484067345",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 칼퇴근김대리 가성비갑 술집",
+        "url": "https://blog.naver.com/superbear87/224464677812",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 동명동 가성비 술 안주 맛집 2차술집 추천",
+        "url": "https://blog.naver.com/hyoni829/224316613363",
+        "date": "2026-06-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "#동명동맛집 #광주오믈렛맛집 #동명동데이트",
+        "url": "https://blog.naver.com/wjdrntmfzz/224436395445",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "괜찮아요 :) #목하식당 #목하식당동명점 #동명동맛집 #광주동명동맛집 #동명동밥집 #동명동데이트",
+        "url": "https://blog.naver.com/imm67/224433290038",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 오믈렛 맛집 :: 데이트 하기 좋은 동명동밥집 함박오믈렛 투움",
+        "url": "https://blog.naver.com/cjh9322/224469402186",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 7,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p74evk6",
+    "name": "심야연담",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 백서로 191-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/betterplace_3311",
+    "lat": 35.145247,
+    "lng": 126.924868,
+    "dist": 938,
+    "desc": "",
+    "reviews": {
+     "blog": 254,
+     "cafe": 23,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽 2시 넘어서까지 운영하고 있는 거의 유일한 술집입니다",
+        "url": "https://blog.naver.com/doer_doer/224354923998",
+        "date": "2026-07-23",
+        "src": "블로그"
+       },
+       {
+        "text": "자정 이후 맛집",
+        "url": "https://cafe.naver.com/bablove/103861",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 6,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p154zaq3",
+    "name": "오자미해물포차 동명점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 제봉로138번길 8-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ojami_pocha",
+    "lat": 35.150474,
+    "lng": 126.922102,
+    "dist": 1434,
+    "desc": "",
+    "reviews": {
+     "blog": 677,
+     "cafe": 4,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "동명동 제철 해산물 맛집 하면 떠오른 곳 ~~ ‘ 오자미해물포차 ’ 동명점 해산물 좋아하는 분들에게 이미 유명한 곳이에요 포차 감성에 맛있는 …",
+        "url": "https://blog.naver.com/th_bom/224422260318",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "내부도 넓어서 단체로 오기 좋고 데이트 하기에도 좋겠더라구요ㅎㅎ 기본 상차림을 해주시면서 메뉴판도 같이",
+        "url": "https://blog.naver.com/magic144000/224458285961",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주맛집 #동명동맛집 #동명동해물포차 #오자미해물포차 #오자미해물포차동명점 #동명동술집 #광주술집 #광주포차 #광주횟집 #동명동횟집 #방어회…",
+        "url": "https://blog.naver.com/mindfully7/224343485903",
+        "date": "2026-07-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 12,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "pfpi6dy",
+    "name": "동명동 홋코리",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 동구 장동로 7 2층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/HotkoriiDongmyeong?from=share&type=WAITING",
+    "lat": 35.149121,
+    "lng": 126.923118,
+    "dist": 1272,
+    "desc": "",
+    "reviews": {
+     "blog": 144,
+     "cafe": 3,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "여러분도 꼭 한번 방문해보시길 추천드려요♡ #동명동홋코리 #광주홋코리 #홋코리 #동명동술집 #동명동이자카야 #동명동맛집 #동명동핫플 #동명동데…",
+        "url": "https://blog.naver.com/whdurud1009/224454254587",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 홋코리 안녕하세요 망디입니다:) 데이트 코스로 좋은 동명동 이자카야 홋코리를 다녀왔어요",
+        "url": "https://blog.naver.com/mangdi_s/224476865276",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주맛집 #광주동명동맛집 #동명동맛집 #동명동술집 #광주술집 #광주이자카야 #동명동이자카야 #홋코리 #동명동홋코리 #광주홋코리 #동명동데이트…",
+        "url": "https://blog.naver.com/du9304/224475859033",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "동명동 일본 느낌 나는 이자카야 추천 홋코리 | 가성비 안주 맛집",
+        "url": "https://blog.naver.com/monji420/224472686763",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "동명동 홋코리 아사히 생맥주 가성비 좋은 분위기 좋은 술집 흑후추",
+        "url": "https://blog.naver.com/hminnng/224435312561",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 5,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p1r4q5z",
+    "name": "공명 조대후문점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 필문대로287번길 20 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gongmyoung_izakaya/",
+    "lat": 35.145009,
+    "lng": 126.928969,
+    "dist": 581,
+    "desc": "",
+    "reviews": {
+     "blog": 62,
+     "cafe": 6,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 2,
+    "zone": "st:남광주역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "pkkvvhd",
+    "name": "간빠맥주 동명형제점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 동구 장동로 9",
+    "tel": "",
+    "link": "https://blog.naver.com/kanpeijinsea",
+    "lat": 35.149005,
+    "lng": 126.923208,
+    "dist": 1258,
+    "desc": "",
+    "reviews": {
+     "blog": 43,
+     "cafe": 0,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:문화전당역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "전남광주 동구 장동로 9 동명동 사거리 ACC 주차장 또는 참새와방앗간(前새벽달) 바로 앞에 위치해있습니다",
+        "url": "https://blog.naver.com/ae_on-/224439916610",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "간빠맥주 동명형제점 전남광주 동구 장동로 9 영업시간 : 오후 5시부터 새벽 1시까지 저녁부터 문을 여는 곳이라 퇴근하고 방문하거나 동명동에서…",
+        "url": "https://blog.naver.com/ella1s/224399959243",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "#동명동술집 #간빠맥주 #간빠맥주동명형제점 #광주생맥주맛집 광주 생맥주 맛집 광주 동명동 술집 간빠맥주 동명형제점 주소 : 전남ㄱ와주 동구 장…",
+        "url": "https://blog.naver.com/joah3837/224388114690",
+        "date": "2026-08-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "동명동 데이트 서서먹는 맥주집에서",
+        "url": "https://blog.naver.com/woochi8002/224452417206",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "광주술집 #광주맛집 #동명동신상 #간빠맥주 #삿포로생맥주 #에비스생맥주 #스탠딩바 #타치노미 #혼술 #광주데이트 #동명동데이트 #맥주맛집 #광…",
+        "url": "https://blog.naver.com/anovo_/224358982731",
+        "date": "2026-07-27",
+        "src": "블로그"
+       },
+       {
+        "text": "삿포로 맥주가 최애인 우리 커플",
+        "url": "https://blog.naver.com/yeni402/224361455337",
+        "date": "2026-07-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 2,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   }
+  ]
+ }
+}
