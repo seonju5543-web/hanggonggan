@@ -62,6 +62,15 @@ export function searchNames(school, alias = {}) {
   const a = alias[school];
   return [...new Set([a, short].filter(Boolean))];
 }
+/** 정문 고르기 — 지역 검색 「학교 이름」 결과 중 대학 분류 · 이름이 학교와 똑같은 곳이 먼저 ·
+    「○○캠퍼스」는 학교 이름에 캠퍼스가 들어 있을 때만(11-30 상명대학교 → 천안캠퍼스를 집었다 · 본교는 서울) */
+export function pickGate(items, school) {
+  const ok = (items || []).filter((it) => /대학교|대학/.test(MP.clean(it.category)) && toLatLng(it.mapx, it.mapy));
+  const title = (it) => MP.clean(it.title).replace(/\s+/g, '');
+  const want = String(school).replace(/\s+/g, '');
+  const otherCampus = (it) => /캠퍼스/.test(title(it)) && !/캠퍼스/.test(want);
+  return ok.find((it) => title(it) === want) || ok.find((it) => !otherCampus(it) && title(it).startsWith(want)) || ok.find((it) => !otherCampus(it)) || null;
+}
 /** 구역 정하기 — 정문 400m 안은 「정문 앞」 · 역 900m 안은 가장 가까운 역 · 그 밖은 동 이름 */
 export function assignZone(place, gate, zones) {
   const dGate = MP.distM(place, gate);
@@ -162,9 +171,12 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
   /* 1) 정문 — 설정에 손으로 적은 값이 먼저 · 없으면 지역 검색에서 「대학교」 분류의 첫 줄 */
   let gate = (cfg.gates || {})[school] || null;
   if (!gate) {
-    const j = await search('local', school, { display: 5 });
-    const hit = ((j && j.items) || []).find((it) => /대학교|대학/.test(MP.clean(it.category)) && toLatLng(it.mapx, it.mapy));
-    if (hit) gate = { name: MP.clean(hit.title), ...toLatLng(hit.mapx, hit.mapy) };
+    /* 본교 이름(map-config.json gateQuery) — 캠퍼스가 여럿인 학교는 본교 이름으로 찾는다(11-30 계명대 → 대학원 건물 · 상명대·가톨릭대 → 다른 캠퍼스) */
+    const gq = (cfg.gateQuery || {})[school] || school;
+    const j = await search('local', gq, { display: 5 });
+    const hit = pickGate((j && j.items) || [], gq);
+    /* 동네 이름은 지번 주소에서(도로명엔 동이 없을 때가 있다 · 11-30 동국대 경주) */
+    if (hit) gate = { name: MP.clean(hit.title), address: MP.clean(hit.address || hit.roadAddress), ...toLatLng(hit.mapx, hit.mapy) };
   }
   if (!gate) return { why: '정문 좌표를 못 찾음' };
   /* 범위 — 시내에서 먼 캠퍼스는 설정으로 넓힌다(map-config.json radius · 11-30 연세대 원주·동국대 경주 0곳) */
@@ -184,7 +196,9 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
   }
   const zones = [{ id: 'gate', name: '정문 앞', lat: gate.lat, lng: gate.lng, dist: 0 },
     ...[...stations.values()].sort((a, b) => a.dist - b.dist).slice(0, STATIONS_MAX)];
-  const anchors = [head, ...zones.filter((z) => z.id !== 'gate').slice(0, ANCHORS_MAX).map((z) => z.name)];
+  /* 정문 동네 이름(동·읍·면)도 검색어로 — 학교 이름만으로 찾으면 다른 지역 가게가 섞인다(11-30 연세대 원주: 73곳 전부 5km 밖) */
+  const gateDong = dongOf(gate.address);
+  const anchors = [...new Set([head, gateDong, ...zones.filter((z) => z.id !== 'gate').slice(0, ANCHORS_MAX).map((z) => z.name)].filter(Boolean))];
   /* 3) 갈래별 후보 — 리뷰 많은 순(sort=comment) · 여러 검색에 나온 곳이 앞 */
   const candByCat = {};
   for (const c of MP.CATS) {

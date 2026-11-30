@@ -1,0 +1,4001 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "인하대학교",
+ "key": "nkeh7pq",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "인하대학교 교육대학원",
+  "address": "인천광역시 미추홀구 용현동 253",
+  "lat": 37.451347,
+  "lng": 126.651406
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 37.451347,
+   "lng": 126.651406,
+   "dist": 0
+  },
+  {
+   "id": "st:인하대역",
+   "name": "인하대역",
+   "lat": 37.448214,
+   "lng": 126.649842,
+   "dist": 375
+  }
+ ],
+ "counts": {
+  "cafe": 19,
+  "food": 21,
+  "bar": 17
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "pu6nt7n",
+    "name": "더비하우스",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 용정공원로83번길 43 1층 131호",
+    "tel": "",
+    "link": "",
+    "lat": 37.447498,
+    "lng": 126.647634,
+    "dist": 542,
+    "desc": "",
+    "reviews": {
+     "blog": 13872,
+     "cafe": 3469,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 11,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "인하대 케이크 맛집 인하대 디저트 카페 추천 인하대 더비하우스",
+        "url": "https://blog.naver.com/lovelygurumi/224462305742",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "케이크가 맛있는 인하대 디저트맛집",
+        "url": "https://blog.naver.com/ssooo_j5/224459235673",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "디저트 카페 더비하우스아이가 좋아하는 케이크 맛집❣️",
+        "url": "https://blog.naver.com/kimmyu410/224422037985",
+        "date": "2026-09-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "더비타운에 오신 것을 환영합니다 나는 자정 무렵 비행기에서 내렸다",
+        "url": "https://blog.naver.com/manypostit/224447259091",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "#일산축구펍 #라페스타축구펍 #일산EPL #노스웨스턴더비 #리버풀맨유 #일산젝스하우스 #젝스하우스축구펍 #일산축구보는곳 #일산새벽축구",
+        "url": "https://blog.naver.com/zackshouse/224484082009",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "#일산축구펍 #일산새벽축구 #노스웨스트더비 #리버풀맨유 #일산젝스하우스 #젝스하우스",
+        "url": "https://blog.naver.com/zackshouse/224477377541",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 28,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p11m1sef",
+    "name": "스타벅스 인하대점",
+    "category": "카페,디저트>카페",
+    "address": "인천광역시 미추홀구 인하로 59 (용현동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.451827,
+    "lng": 126.654969,
+    "dist": 319,
+    "desc": "",
+    "reviews": {
+     "blog": 5235,
+     "cafe": 809,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 50,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "스벅디저트 #블랙글레이즈드라떼 #블랙글레이즈드부생카후기 #초코부생카 #블랙글레이즈드부생카칼로리 #스벅케이크칼로리 #부생카당류 #스벅할인 #인하…",
+        "url": "https://blog.naver.com/junok2460/224448906294",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "전 재입고를 노리고있어서 엠디구매는 안했고 공부하러 인하대 후문점 와있어요 :) 손님두 별루없구 머들러가 보이지 않는것빼면 벤티콩이며 14주년…",
+        "url": "https://cafe.naver.com/starbucksgossip/213866",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": ") 암튼 넓고",
+        "url": "https://cafe.naver.com/starbucksgossip/512566",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "드디어 버거킹에 이어 ⭐ 스타벅스 인하대역점 ⭐ 당일 오전7시부터 오픈스타트~✌ 당분간 저녁 10시까지 매장이용가능 넓고 훤한 탁트인 멋진 인…",
+        "url": "https://cafe.naver.com/rainup/2473039",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 26,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "prv40x4",
+    "name": "닉스냅",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 인하로77번길 34-1 1-3층",
+    "tel": "",
+    "link": "https://www.instagram.com/nixnap.coffee",
+    "lat": 37.452562,
+    "lng": 126.657692,
+    "dist": 571,
+    "desc": "",
+    "reviews": {
+     "blog": 445,
+     "cafe": 8,
+     "latest": "2026-11-11"
+    },
+    "studentPosts": 29,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "(뻘쭘) @후문 닉스냅 카공하는데 의자너무불편해서 허리가 활처럼 휘었음 토다닷 추석 내겐 그저 한식많이먹는날 니에옹",
+        "url": "https://blog.naver.com/hvebinn/224422639858",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[인천ㅡ용현동] 카공하기 좋은 인하대 후문 카페 '닉스냅' 내돈내산",
+        "url": "https://blog.naver.com/lees-log/224285063192",
+        "date": "2026-05-19",
+        "src": "블로그"
+       },
+       {
+        "text": "시험공부하러 시험 당일에 근처 카페를 찾아보다 공부하기 딱",
+        "url": "https://blog.naver.com/enffl0056/224171738934",
+        "date": "2026-02-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "카페 닉스냅에서 데이트하다 왔답니당>",
+        "url": "https://blog.naver.com/mindy122/224395192444",
+        "date": "2026-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "공부하는 학생들도 많았구 데이트 하러 온 커플들도 많았던 인하대 카페 닉스냅 소개해볼게요 닉스냅 아이스크림라떼 맛집 주소 인천 미추홀구 인하로…",
+        "url": "https://blog.naver.com/tadamyday/224099333854",
+        "date": "2025-12-05",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대후문 소개팅하기 좋은 카페 닉스냅 | 아인슈페너와 크렘브륄",
+        "url": "https://blog.naver.com/moonmatch/224189631748",
+        "date": "2026-02-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "24:00 닉스냅 nixnap 영업시간 ☎0507-1357-8386 가게내부도 삼층까지 있는데다가 꽤 넓고",
+        "url": "https://blog.naver.com/dpxo3/224171717809",
+        "date": "2026-02-04",
+        "src": "블로그"
+       },
+       {
+        "text": "셀카존도 멋지게 있어요 매장도 넓고 이뻐요 힙하달까",
+        "url": "https://blog.naver.com/dlqkwk33/224216058599",
+        "date": "2026-03-14",
+        "src": "블로그"
+       },
+       {
+        "text": "추천받았던 닉스냅에 방문하게 되었습니다 넓고 쾌적한 것은 물론",
+        "url": "https://blog.naver.com/skskalwkdwkd/223831056147",
+        "date": "2025-04-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "인하대 카페 12시까지 영업하는 조용한 카페 닉스냅",
+        "url": "https://blog.naver.com/tadamyday/224099333854",
+        "date": "2025-12-05",
+        "src": "블로그"
+       },
+       {
+        "text": "닉스냅ㅣ인하대 크로플이 맛있는 조용한 카공 카페",
+        "url": "https://blog.naver.com/zeonnzii/223901817644",
+        "date": "2025-06-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 15,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pnhi7ub",
+    "name": "카페삼층",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 인하로 53 3층 카페삼층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe3f_official?igsh=dHF1MXV6Z201MDJj&utm_source=qr",
+    "lat": 37.452014,
+    "lng": 126.654399,
+    "dist": 274,
+    "desc": "",
+    "reviews": {
+     "blog": 366311,
+     "cafe": 55419,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "[평택] 평택고양이카페 삼층고양이 후기｜평택 이색데이트",
+        "url": "https://blog.naver.com/pitterpepper/224472267594",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "평택에서 아이들과 함께 고양이 카페를 찾고 있다면 삼층 고양이 카페 한번 가보세요^^ #평택고양이카페 #삼층고양이 #평택삼층고양이 #평택카페 …",
+        "url": "https://blog.naver.com/moaru85/224448126996",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "평택 고양이카페 삼층고양이는 고양이를 좋아하는 친구나 연인과 방문을 고려해 볼 만한 곳이에요",
+        "url": "https://blog.naver.com/mieuxmoi/224450830906",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "용산역 근처에서 색다른 커피를 즐기고 싶다면 조용하고 분위기 좋은 용산역 카페",
+        "url": "https://blog.naver.com/qazwscplm_/224493762692",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "#용산카페 #용산역카페 #신용산카페 #삼층로비 #3FLOBBY #용산핸드드립 #용리단길카페 #용산조용한카페 #티라미쑥 #내돈내산카페",
+        "url": "https://blog.naver.com/skghd504/224496044934",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "조용히 머",
+        "url": "https://blog.naver.com/mellow-noon/224486893884",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 33,
+      "fit": 10,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1u9ngjj",
+    "name": "피카랩",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 독배로 311 1301호",
+    "tel": "",
+    "link": "https://www.instagram.com/fikalab_coffee_",
+    "lat": 37.448146,
+    "lng": 126.64912,
+    "dist": 409,
+    "desc": "",
+    "reviews": {
+     "blog": 219,
+     "cafe": 58,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 26,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "인하대역 카페 카공족 성지 피카랩",
+        "url": "https://blog.naver.com/jsy_0110/224490597053",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "자리마다 콘센트 있어서 카공하기 딱이었던 루프탑카",
+        "url": "https://blog.naver.com/yyree99/224487087266",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "콘센트 걱정 없이 공부하기 좋은 13층 카공 카",
+        "url": "https://blog.naver.com/kunkacute/224498397929",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "자리마다 콘센트 있어서 카공하기 딱이었던 루프탑카",
+        "url": "https://blog.naver.com/yyree99/224487087266",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "콘센트 걱정 없이 공부하기 좋은 13층 카공 카",
+        "url": "https://blog.naver.com/kunkacute/224498397929",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 콘센트 자리가 있다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 13,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p175b1vv",
+    "name": "913",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 소성로 20",
+    "tel": "",
+    "link": "",
+    "lat": 37.447654,
+    "lng": 126.652048,
+    "dist": 415,
+    "desc": "",
+    "reviews": {
+     "blog": 343831,
+     "cafe": 213022,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1qupuf4",
+    "name": "카페 위플라",
+    "category": "카페,디저트>카페",
+    "address": "인천광역시 미추홀구 인하로91번길 9 1층 카페 위플라",
+    "tel": "",
+    "link": "https://smartstore.naver.com/weplahome",
+    "lat": 37.451309,
+    "lng": 126.658505,
+    "dist": 627,
+    "desc": "",
+    "reviews": {
+     "blog": 14502,
+     "cafe": 24156,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 13,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1cii627",
+    "name": "스타벅스 인하대역점",
+    "category": "카페,디저트>카페",
+    "address": "인천광역시 미추홀구 독배로 309 (용현동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.447689,
+    "lng": 126.649384,
+    "dist": 444,
+    "desc": "",
+    "reviews": {
+     "blog": 3027,
+     "cafe": 463,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 47,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p11tuvfx",
+    "name": "망망베",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 인하로67번길 24-8 1층",
+    "tel": "",
+    "link": "https://www.youtube.com/c/%EB%A7%9D%EB%A7%9D%EB%B2%A0mangmangbae",
+    "lat": 37.452386,
+    "lng": 126.656435,
+    "dist": 459,
+    "desc": "",
+    "reviews": {
+     "blog": 408,
+     "cafe": 142,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 17,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 9,
+      "q": [
+       {
+        "text": "인천 인하대 디저트 맛집 '망망베' | 휘낭시에",
+        "url": "https://blog.naver.com/reykjavik30/224441491049",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[인천카페] 인하대 후문 디저트 맛집 카페 | 망망베",
+        "url": "https://blog.naver.com/h22ul/224387682584",
+        "date": "2026-08-23",
+        "src": "블로그"
+       },
+       {
+        "text": "망망베님 마카롱레시피 | 오븐건조 | 성공",
+        "url": "https://blog.naver.com/molegame/224197272707",
+        "date": "2026-02-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 17,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pls4hhs",
+    "name": "시에스타 커피하우스",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 인하로133번길 29-22 시에스타 커피하우스",
+    "tel": "",
+    "link": "http://instagram.com/siesta_coffee_pr",
+    "lat": 37.451072,
+    "lng": 126.662726,
+    "dist": 1000,
+    "desc": "",
+    "reviews": {
+     "blog": 1543,
+     "cafe": 300,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 15,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "하노이 가성비 호텔 TOP3 추천 구시가지 조식 포함 가격 비교까지",
+        "url": "https://blog.naver.com/today022/224487659054",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "도쿄 게스트하우스 시에스타 가성비 방문 후기",
+        "url": "https://cafe.naver.com/mkrlfd/802877",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 22,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1sy361w",
+    "name": "투썸플레이스 인천인하대후문점",
+    "category": "카페,디저트>카페",
+    "address": "인천광역시 미추홀구 인하로 75 2-3층",
+    "tel": "",
+    "link": "",
+    "lat": 37.451354,
+    "lng": 126.656695,
+    "dist": 467,
+    "desc": "",
+    "reviews": {
+     "blog": 134,
+     "cafe": 41,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 41,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "투썸플레이스 인천인하대후문점 | 인하대 후문 카공하기 좋은 투썸",
+        "url": "https://blog.naver.com/30284denis/224342427996",
+        "date": "2026-07-10",
+        "src": "블로그"
+       },
+       {
+        "text": "뚠애기와 투썸에서 카공 데이트도 참 즐겨했다죠",
+        "url": "https://blog.naver.com/edy0407/224458855856",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대후문 카공 추천 투썸플레이스 인천용마루점이 용현동에서 독",
+        "url": "https://blog.naver.com/yeheee/223783950011",
+        "date": "2025-03-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "뚠애기와 투썸에서 카공 데이트도 참 즐겨했다죠",
+        "url": "https://blog.naver.com/edy0407/224458855856",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[총정리] 인천 용현동 혼공하기 좋은 카페 모음 (계속 업데이트중)",
+        "url": "https://cafe.naver.com/yhhimomndad/18",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 11,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1gx7f09",
+    "name": "뚜레쥬르 인하대역점",
+    "category": "카페,디저트>베이커리",
+    "address": "인천광역시 미추홀구 독배로317번길 29",
+    "tel": "",
+    "link": "https://www.tlj.co.kr",
+    "lat": 37.447849,
+    "lng": 126.646885,
+    "dist": 557,
+    "desc": "",
+    "reviews": {
+     "blog": 658,
+     "cafe": 39,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 44,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1l0d6n0",
+    "name": "파리바게뜨 인하대점",
+    "category": "카페,디저트>베이커리",
+    "address": "인천광역시 미추홀구 인하로 69-2 (용현동)",
+    "tel": "",
+    "link": "https://www.instagram.com/pb_inha_24h?igsh=OWw5bm9wYmtzZ2Rl",
+    "lat": 37.451471,
+    "lng": 126.6562,
+    "dist": 423,
+    "desc": "",
+    "reviews": {
+     "blog": 479,
+     "cafe": 146,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 41,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p16hpxex",
+    "name": "디어마이",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 경인남길30번길 100-13",
+    "tel": "",
+    "link": "",
+    "lat": 37.450609,
+    "lng": 126.659788,
+    "dist": 744,
+    "desc": "",
+    "reviews": {
+     "blog": 180484,
+     "cafe": 97699,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p48eeeo",
+    "name": "우지커피 인하대역점",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 독배로317번길 15 1층 우지커피",
+    "tel": "",
+    "link": "http://www.oozycoffee.com",
+    "lat": 37.44811,
+    "lng": 126.648304,
+    "dist": 452,
+    "desc": "",
+    "reviews": {
+     "blog": 73,
+     "cafe": 16,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 23,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[인천/용현동] 가성비 최고",
+        "url": "https://blog.naver.com/coffeeprincess1/224242757412",
+        "date": "2026-04-06",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대역 카페 가성비 좋은 커피 맛집 추천",
+        "url": "https://blog.naver.com/hyezngg/224305761600",
+        "date": "2026-06-04",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대역 가성비 커피 트리플에이커피",
+        "url": "https://blog.naver.com/ardor_lucete/224034202362",
+        "date": "2025-10-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 7,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1b665vr",
+    "name": "디딤스터디카페 워크스페이스 인하대센터",
+    "category": "카페,디저트>스터디카페",
+    "address": "인천광역시 미추홀구 독배로 311 602호",
+    "tel": "",
+    "link": "https://blog.naver.com/didim_inha",
+    "lat": 37.448146,
+    "lng": 126.64912,
+    "dist": 409,
+    "desc": "",
+    "reviews": {
+     "blog": 8,
+     "cafe": 2,
+     "latest": "2025-12-21"
+    },
+    "studentPosts": 5,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "위치한 디딤스터디카페에 대해 소개해드리려고 합니다 부산 남구 스터디카페는 위치가 굉장히 좋아요 대로변과 가깝기 때문에 밤늦게나 새벽 공부를 마…",
+        "url": "https://blog.naver.com/91010i/224117636945",
+        "date": "2025-12-21",
+        "src": "블로그"
+       },
+       {
+        "text": "수능 준비 '인천 미추홀구' 연중무휴 24시간 독서실 스터디카페 베스",
+        "url": "https://blog.naver.com/manmul_8/223372434554",
+        "date": "2024-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 [서울/동작구] 24시간 스터디카페 공유 5만원 상당의 30시간 시간정액권 10/29 1",
+        "url": "https://cafe.naver.com/cafeflex/42839",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 2,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1g3a0yz",
+    "name": "아덴블랑제리 인천학익점",
+    "category": "음식점>카페,디저트",
+    "address": "인천광역시 미추홀구 노적산로 1 B동 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/aden_incheon",
+    "lat": 37.443392,
+    "lng": 126.650373,
+    "dist": 889,
+    "desc": "",
+    "reviews": {
+     "blog": 39,
+     "cafe": 0,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 19,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pn4g1n7",
+    "name": "파리바게뜨 학익랜드마크점",
+    "category": "카페,디저트>베이커리",
+    "address": "인천광역시 미추홀구 소성로 115",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.44402,
+    "lng": 126.662029,
+    "dist": 1242,
+    "desc": "",
+    "reviews": {
+     "blog": 29,
+     "cafe": 99,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청라동신축빌라 인천시 7호선 연장 3룸 청라월드메르디앙레이크원",
+        "url": "https://cafe.naver.com/digall/64317",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "청라동신축빌라 인천시 7호선 연장 3룸 청라월드메르디앙레이크원",
+        "url": "https://cafe.naver.com/digall/64590",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "청라시티타워역 청라월드메르디앙레이크원 풀옵션 방3 호수뷰 할인분양 청라 월드메르디앙 레이크원 3룸 아파텔 분양정보 #용인행정타운위버하임#용인 …",
+        "url": "https://cafe.naver.com/kblog114/1666",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 9,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pbf71z0",
+    "name": "파리바게뜨 용현SK점",
+    "category": "카페,디저트>베이커리",
+    "address": "인천광역시 미추홀구 용정공원로 33 (용현동, 인천 SK Sky VIEW) A1동 111,112",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.448221,
+    "lng": 126.646795,
+    "dist": 535,
+    "desc": "",
+    "reviews": {
+     "blog": 43,
+     "cafe": 9,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p40bk9x",
+    "name": "백소정 인하대후문점",
+    "category": "음식점>일식>돈가스",
+    "address": "인천광역시 미추홀구 인하로 73-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.451385,
+    "lng": 126.656542,
+    "dist": 453,
+    "desc": "",
+    "reviews": {
+     "blog": 1949,
+     "cafe": 12,
+     "latest": "2026-10-26"
+    },
+    "studentPosts": 42,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "맛집 백소정 인하대후문점 에서 맛있고 든든한 식사하세요 #백소정 #백소정인하대후문점 #인하대후문맛집 #인하대맛집 #인하대혼밥 #인하대가성비맛집…",
+        "url": "https://blog.naver.com/hongplchsh/223335572630",
+        "date": "2024-01-27",
+        "src": "블로그"
+       },
+       {
+        "text": "치즈돈까스와 우동이 맛있고 혼밥하기",
+        "url": "https://blog.naver.com/wony_interests/223687762001",
+        "date": "2024-12-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[인하대후문 맛집] 백소정 돈카츠 혼밥 후기",
+        "url": "https://blog.naver.com/tpdlswkd55/223853344685",
+        "date": "2025-05-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "032-891-2817 백소정 인하대후문점 백소정은 다양한 일본식 메뉴를 가성비 있고 저렴한 가격에 판매하는",
+        "url": "https://blog.naver.com/ppp5607ggg/224361575407",
+        "date": "2026-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 맛집 추천 백소정 인하대후문점 / 맛있고 착한 가격",
+        "url": "https://blog.naver.com/hongplchsh/223335572630",
+        "date": "2024-01-27",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 용현동파스타 맛집",
+        "url": "https://blog.naver.com/gywls5806/224444234400",
+        "date": "2026-10-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "오후 10시 연중무휴 주차 : 인근 노상 공영주차장 이용가능 백소정 인하대후문점 인하대 후문맛집 백소정 내부는 요렇게 깔끔~ 은근 넓고 조용해…",
+        "url": "https://blog.naver.com/mywon48/223912966179",
+        "date": "2025-06-26",
+        "src": "블로그"
+       },
+       {
+        "text": "꽤나 넓고 2인 테이블",
+        "url": "https://blog.naver.com/haniplace/223233004291",
+        "date": "2023-10-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐했던 인하대 맛집",
+        "url": "https://cafe.naver.com/booyoungislove/814798",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "자주 가는 곳 청춘조개 본점 : 오이도 조개구이 무한리필 맛집 돼지랑찌개랑 백소정",
+        "url": "https://cafe.naver.com/twozone/423339",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 88,
+     "parts": {
+      "pop": 27,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p5ufimu",
+    "name": "면식당 인하대점",
+    "category": "음식점>일식>일식당",
+    "address": "인천광역시 미추홀구 인하로 71-1 2층",
+    "tel": "",
+    "link": "https://면식당.com/",
+    "lat": 37.451492,
+    "lng": 126.656426,
+    "dist": 443,
+    "desc": "",
+    "reviews": {
+     "blog": 11369,
+     "cafe": 467,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 50,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "가성비 2인",
+        "url": "https://blog.naver.com/god4864867/224386036619",
+        "date": "2026-08-22",
+        "src": "블로그"
+       },
+       {
+        "text": "면식당 인하대점 넓고 쾌적한 매장에서 라멘과 카츠를 즐길 수 있는 가성비 최고의 일식당입니다",
+        "url": "https://cafe.naver.com/sangseekdotcom/1040",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "] 남들이 잘 모른다고 생각하는 가성비 인하대 맛집",
+        "url": "https://cafe.naver.com/inhafcc/148",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "하핳 면 위에 재료가 넉넉하게 올라가 있어서 보기만 해도 푸짐한",
+        "url": "https://blog.naver.com/cieloazul-/224487933096",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "쫄깃하면서 면 양이 정말 많아서 넘넘 배부르게 먹었답니다 ~ 고기에",
+        "url": "https://blog.naver.com/010129sungwon/224311408660",
+        "date": "2026-06-10",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 라멘 맛집 돈까스까지 푸짐한 면식당 인하대점",
+        "url": "https://blog.naver.com/god4864867/224386036619",
+        "date": "2026-08-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "♡˗ˏˋ ꒰ ♡ ꒱ ˎˊ˗♡ 명동칼국수 인하대역점 인천 용현동 맛집 / 인하대 점심 맛집 ✔️ 넓고 깔끔한 식당 내부 ⏰️ 11:00",
+        "url": "https://blog.naver.com/gkfls71/224489998983",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "고수가 무료이고 양도 많고 매장도 넓어서 친구들과 오기도 좋고 혼밥으로 와도 좋을 것 같아요",
+        "url": "https://blog.naver.com/jeeee_419/224491918575",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "면식당 인하대점 넓고 쾌적한 매장에서 라멘과 카츠를 즐길 수 있는 가성비 최고의 일식당입니다",
+        "url": "https://cafe.naver.com/sangseekdotcom/1040",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학생들이 많은 인하대에서 인하대 맛집으로 소문날정도면 ㅎㅎ 사장님 센스도 좋아야할것같아요 꿩만두",
+        "url": "https://cafe.naver.com/incheonskyview/4595",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "등록금도 자꾸 오르는 요즘 대학생에게는 한 끼의 식사 값도 가끔은 부담스러울 때가 있다",
+        "url": "https://cafe.naver.com/outcampus/44099",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 85,
+     "parts": {
+      "pop": 28,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1ml0k1d",
+    "name": "마라시대마라탕",
+    "category": "중식>마라탕",
+    "address": "인천광역시 미추홀구 소성로 16 인하아리스타 1층 108호",
+    "tel": "",
+    "link": "",
+    "lat": 37.447303,
+    "lng": 126.65169,
+    "dist": 450,
+    "desc": "",
+    "reviews": {
+     "blog": 78835,
+     "cafe": 10570,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "송도 마라탕집 마수리마라탕 고기 그람수로 담아서 가성비미친곳",
+        "url": "https://blog.naver.com/galaxytwo2/224488310997",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "68번째/ 맛집리뷰/ 구로디지털단지역 하이디라오 저렴이 버전 ver",
+        "url": "https://blog.naver.com/mang_s21/224443698728",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[인천 부평 마라샹궈] 고물가 시대에 고기 맘껏 넣을 수 있는 가성비",
+        "url": "https://blog.naver.com/dalguh/224360790775",
+        "date": "2026-07-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "마라탕 인하대 앞 마라시대 솔직리뷰 마라중독 학생맛집 혼밥추천",
+        "url": "https://blog.naver.com/ther1350/224166665792",
+        "date": "2026-01-31",
+        "src": "블로그"
+       },
+       {
+        "text": "마라섬 마라탕&딤섬 상암DMC | 마라탕 혼밥 맛집 추천 | 내돈내산",
+        "url": "https://blog.naver.com/beautiful_daisy/224480146872",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 32,
+      "fit": 14,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "ppfaqp4",
+    "name": "지붕덮밥",
+    "category": "음식점>일식>덮밥",
+    "address": "인천광역시 미추홀구 인하로120번길 5 1층 102호 지붕덮밥",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/jibung_official",
+    "lat": 37.449633,
+    "lng": 126.661349,
+    "dist": 898,
+    "desc": "",
+    "reviews": {
+     "blog": 32985,
+     "cafe": 1622,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 10,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "인하대후문맛집 혼밥하기 좋은 정갈한 한끼 지붕덮밥",
+        "url": "https://blog.naver.com/yellow12296/224453370335",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "강남역 맛집 한식 직장인 혼밥 1992 덮밥&짜글이",
+        "url": "https://blog.naver.com/cwrachel/224492192201",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 30,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "polycoe",
+    "name": "보화장",
+    "category": "중식>중식당",
+    "address": "인천광역시 미추홀구 소성로 85",
+    "tel": "",
+    "link": "",
+    "lat": 37.445305,
+    "lng": 126.658813,
+    "dist": 938,
+    "desc": "",
+    "reviews": {
+     "blog": 655,
+     "cafe": 130,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 11,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "주차료 저렴했어요",
+        "url": "https://cafe.naver.com/hanwhaeaglesfancafe/339024",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "가격 저렴하고 푸짐하고 좋네요",
+        "url": "https://cafe.naver.com/aibaijiu/28849",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "인하대 학익동 맛집 간짜장 곱빼기 먹은 보화장은 인하대 정문으로 나가야",
+        "url": "https://cafe.naver.com/grayxgpuo/33059",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "가격 저렴하고 푸짐하고 좋네요",
+        "url": "https://cafe.naver.com/aibaijiu/28849",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "줄 서서라도 먹어야 하는",
+        "url": "https://blog.naver.com/coolguyhwan/224278835683",
+        "date": "2026-05-08",
+        "src": "블로그"
+       },
+       {
+        "text": "1시 넘어서 혼밥하러 갔는데 웨이팅만 없을뿐 거의 만석 입니다",
+        "url": "https://cafe.naver.com/jjambbongstory/1485",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 20,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1w1q1c3",
+    "name": "오월의유부 인하대점",
+    "category": "음식점>일식>일식당",
+    "address": "인천광역시 미추홀구 독배로 311 1층 오월의유부",
+    "tel": "",
+    "link": "",
+    "lat": 37.448146,
+    "lng": 126.64912,
+    "dist": 409,
+    "desc": "",
+    "reviews": {
+     "blog": 532,
+     "cafe": 15,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 38,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "좋은 식당으로 소문이 났는지 방문할때마다 혼밥손님이 계셨답니다 인하대역 근처에서 혼밥하기 좋은 식당이나 가성비 좋은 인하대 맛집을 찾고 계신다…",
+        "url": "https://blog.naver.com/ssooo_j5/224325504620",
+        "date": "2026-06-30",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 근처 혼밥 추천｜오월의유부 유부초밥 솔직 리뷰",
+        "url": "https://blog.naver.com/ssooo_j5/224142684524",
+        "date": "2026-01-11",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대맛집 오월의유부 데이트장소로도 혼밥으로도 강추",
+        "url": "https://blog.naver.com/merystory/224369440771",
+        "date": "2026-08-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "인천 인하대역 가성비맛집｜[오월의유부]유부초밥과 차돌게새라동(",
+        "url": "https://blog.naver.com/art_zzim/224496750728",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "좋은 식당으로 소문이 났는지 방문할때마다 혼밥손님이 계셨답니다 인하대역 근처에서 혼밥하기 좋은 식당이나 가성비 좋은 인하대 맛집을 찾고 계신다…",
+        "url": "https://blog.naver.com/ssooo_j5/224325504620",
+        "date": "2026-06-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 17,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pn2t2uh",
+    "name": "KFC 인하대",
+    "category": "양식>햄버거",
+    "address": "인천광역시 미추홀구 인하로77번길 8",
+    "tel": "",
+    "link": "https://www.kfckorea.com/",
+    "lat": 37.451465,
+    "lng": 126.657219,
+    "dist": 513,
+    "desc": "",
+    "reviews": {
+     "blog": 896,
+     "cafe": 169,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 47,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 혼밥 가능",
+        "url": "https://blog.naver.com/junok2460/224462834067",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "대충 가성비 밥집 (원조가격파괴",
+        "url": "https://cafe.naver.com/suhui/27029945",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pzsw2sh",
+    "name": "차오팡",
+    "category": "중식>중식당",
+    "address": "인천광역시 미추홀구 용정공원로83번길 49 인하대역헤리움메트로타워 2층 214,214-1,215호",
+    "tel": "",
+    "link": "https://www.instagram.com/chao_fang_2020",
+    "lat": 37.447378,
+    "lng": 126.648519,
+    "dist": 510,
+    "desc": "",
+    "reviews": {
+     "blog": 879,
+     "cafe": 90,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 15,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[인하대역 맛집] 혼밥도 기분 좋게",
+        "url": "https://blog.naver.com/wonsik-shin/224458925678",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "처음 들어가면 혼밥석 자리가 쭉 보여요 그래서 쭝이랑 앉을 자리가 없나하고 안쪽을 보니 2인석",
+        "url": "https://blog.naver.com/ddongjju24/224495642948",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 22,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p7k5hxk",
+    "name": "버거킹 인하대역점",
+    "category": "양식>햄버거",
+    "address": "인천광역시 미추홀구 독배로 309",
+    "tel": "",
+    "link": "",
+    "lat": 37.447875,
+    "lng": 126.649367,
+    "dist": 426,
+    "desc": "",
+    "reviews": {
+     "blog": 1128,
+     "cafe": 189,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 45,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "영업시간: 오전 9시 ~ 새벽 1시경 (정보에 따라 새벽 2시까지로 나오는 곳도 있어서",
+        "url": "https://blog.naver.com/mun14/224377817699",
+        "date": "2026-08-13",
+        "src": "블로그"
+       },
+       {
+        "text": "24시국밥집에서 볼수있는 레트로감성",
+        "url": "https://blog.naver.com/gx3339/224366745034",
+        "date": "2026-08-03",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 매장 오전 4시~오전",
+        "url": "https://cafe.naver.com/staymore/2276",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 25,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pas4ljr",
+    "name": "치즈웨이브",
+    "category": "음식점>피자",
+    "address": "인천광역시 미추홀구 독배로 309 노블레스타워 203호",
+    "tel": "",
+    "link": "https://www.instagram.com/cheesewave_inha/",
+    "lat": 37.447887,
+    "lng": 126.649318,
+    "dist": 427,
+    "desc": "",
+    "reviews": {
+     "blog": 96319,
+     "cafe": 7198,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "주말에 괜히 웨이팅으로 시간 버리는 건 싫으니까",
+        "url": "https://blog.naver.com/young30ths/224470165184",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "구월 I 치즈웨이브 웨이팅 피맥 맛집 추천 _ 4가지맛 콰트로 피자",
+        "url": "https://blog.naver.com/good_star00/224413660577",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 9,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pbdksl6",
+    "name": "나쁜돼지 인하대역점",
+    "category": "한식>육류,고기요리",
+    "address": "인천광역시 미추홀구 용정공원로83번길 49 인하대역헤리움메트로타워116호",
+    "tel": "",
+    "link": "",
+    "lat": 37.447606,
+    "lng": 126.648537,
+    "dist": 487,
+    "desc": "",
+    "reviews": {
+     "blog": 678,
+     "cafe": 37,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 33,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 14,
+      "q": [
+       {
+        "text": "[인천 인하대역 맛집] 나쁜돼지 인하대역 가성비 고깃집 후기",
+        "url": "https://blog.naver.com/fidfid_/224486730764",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 삼겹살 맛집 나쁜돼지",
+        "url": "https://blog.naver.com/ajlover777/224478364737",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "솥뚜껑 삼겹살 600g 32000원 가성비 후기",
+        "url": "https://blog.naver.com/enjoylife1416/224478236103",
+        "date": "2026-11-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1yrbpke",
+    "name": "빙그레정육식당 인하대본점",
+    "category": "한식>육류,고기요리",
+    "address": "인천광역시 미추홀구 경인남길30번길 45-2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/binggrae_inha",
+    "lat": 37.452077,
+    "lng": 126.657101,
+    "dist": 509,
+    "desc": "",
+    "reviews": {
+     "blog": 206,
+     "cafe": 2,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 30,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "인하대 후문에서 가성비 좋게 소고기 먹을 수 있는 곳을 찾는다면 한번 가볼 만한 곳",
+        "url": "https://blog.naver.com/ysio84/224483527253",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 맛집 가성비 최고 소고기 맛집 빙그레정육식당 인하대본점",
+        "url": "https://blog.naver.com/yehee27/224097800620",
+        "date": "2025-12-04",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 소고기집 빙그레정육식당(가성비 소고기로 점심식사",
+        "url": "https://blog.naver.com/vitamin_notes/224122586992",
+        "date": "2025-12-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "친구와 함께 인하대후문을 찾았습니다 인하대는 수많은 맛집들이 있지만 오늘은 갓성비 인하대소고기집 #빙그레정육식당 에서 맛있고 푸짐한 식사를",
+        "url": "https://blog.naver.com/kmvine25/224216296413",
+        "date": "2026-03-14",
+        "src": "블로그"
+       },
+       {
+        "text": "입안 가-득 차오르는 육즙이 너무 꼬소함 인하대 후문에서 가성비 좋은 가격으로 푸짐-하게 소고기 먹고 싶다면 추천 신선하고 좋은 등급의 소고기…",
+        "url": "https://blog.naver.com/dbwlssid13/224197475195",
+        "date": "2026-02-27",
+        "src": "블로그"
+       },
+       {
+        "text": "자주 가는 곳 청춘조개 본점 : 오이도 조개구이 무한리필 맛집 돼지랑찌개랑",
+        "url": "https://cafe.naver.com/twozone/423339",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학교 다닐때 동아리모임 또 학과 회식 하던 생각이 나더라구요",
+        "url": "https://blog.naver.com/vitamin_notes/224122586992",
+        "date": "2025-12-25",
+        "src": "블로그"
+       },
+       {
+        "text": "(빙그레 사장님 번호 : 010-****-****) 빙그레정육식당 인하대본점 인천 미추홀구 경인남길30번길 45-2 1층 #인하대갈비탕맛집 #…",
+        "url": "https://blog.naver.com/h0010_/224202777643",
+        "date": "2026-03-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 8,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1bjdy8f",
+    "name": "화양연화",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 경인남길30번길 62 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/https://www.instagram.com/hyyh_inha_?igsh=b3Zzb3VlMGhoa2Y0&utm_source=qr",
+    "lat": 37.451485,
+    "lng": 126.657726,
+    "dist": 558,
+    "desc": "",
+    "reviews": {
+     "blog": 272827,
+     "cafe": 78744,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pg1g8au",
+    "name": "돗가비불쭈꾸미 인하대점",
+    "category": "한식>주꾸미요리",
+    "address": "인천광역시 미추홀구 매소홀로 262 2층 2010호, 2011호",
+    "tel": "",
+    "link": "https://youtube.com/channel/UCns83ldbwwC70ustVy1U-MA?si=KNMuxKeAne7vOxO9",
+    "lat": 37.44425,
+    "lng": 126.652849,
+    "dist": 799,
+    "desc": "",
+    "reviews": {
+     "blog": 334,
+     "cafe": 3,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 33,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "넓고 깔끔한 매장에서 실하고 맛있는 쭈꾸미를 푸짐하게 즐기실 수",
+        "url": "https://blog.naver.com/myangel_jh/224415604428",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "시티필드 오늘 맛집하나 찾았어요 돗가비불쭈꾸미 인하대점주꾸미요리 들깨수제비 고소하니맛있구요 쭈꾸미볶음 맵기조절두되서 좋구 전체적으로 깔끔하고 …",
+        "url": "https://cafe.naver.com/mangaya/86262",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "넓고 깔끔한 매장에서 실하고 맛있는 쭈꾸미를 푸짐하게 즐기실 수",
+        "url": "https://blog.naver.com/myangel_jh/224415604428",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "여전히 쾌적한 매장 분위기와 푸짐한 양으로",
+        "url": "https://blog.naver.com/bbiuu/224413941004",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "평일에도 웨이팅 생긴 곳",
+        "url": "https://blog.naver.com/enjoylife1416/224409136227",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "유튜브 ✔️돗가비불쭈꾸미인하대점 네이버 예약 상가 주차장 2시간 지원 가능 인하대 맛집 답게 웨이팅 명단도 준비되어 있었다",
+        "url": "https://blog.naver.com/duswn1107/224414053087",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "자리가 넓고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1dfohbs",
+    "name": "부대찌개대사관 인하대역점",
+    "category": "한식>찌개,전골",
+    "address": "인천광역시 미추홀구 용정공원로83번길 49 인하대역헤리움메트로타워 2층 216호",
+    "tel": "",
+    "link": "",
+    "lat": 37.447667,
+    "lng": 126.648542,
+    "dist": 481,
+    "desc": "",
+    "reviews": {
+     "blog": 168,
+     "cafe": 17,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 32,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 8,
+      "q": [
+       {
+        "text": "#부대찌개대사관인하대역점 은 3배 더 푸짐하게 준다고 해서 유명한데 얼마나 푸짐하게 줄지 기대가 되었어요 ㅎㅎ (출처: 네이버) 주문메뉴 1",
+        "url": "https://blog.naver.com/usaper1020/224496441659",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 부대찌개 한 끼",
+        "url": "https://blog.naver.com/healingday-/224457073731",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[부대찌개대사관 인하대역점] 푸짐한 햄 폭탄 비주얼",
+        "url": "https://blog.naver.com/okkung_05/224455730071",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "인하대맛집 부대찌개대사관 인하대역점 가성비메뉴추천 방문후기",
+        "url": "https://blog.naver.com/drain6515/224493764350",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대점심 #인하대역점심맛집 #용현동밥집 #용현동점심 #인천미추홀구맛집 #부대찌개대사관 #부대찌개대사관인하대역점 #인하대가성비맛집 #인천점심맛…",
+        "url": "https://blog.naver.com/healingday-/224457073731",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "부대찌개대사관에서 가성비 좋은 미나리 들어간 부대찌개 한번 즐겨보세요 혜리움 지하 주차장(3시간 지원) ⏰ 11:00-22:00 21:30 라…",
+        "url": "https://blog.naver.com/ansssabu/224409115458",
+        "date": "2026-09-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "다음엔 계란말이도 꼭 같이 시켜 봐야지 #인하대역맛집 #인하대역부대찌개 #부대찌개대사관 #부대찌개대사관인하대역점 #인천부대찌개맛집 #미추홀구맛…",
+        "url": "https://blog.naver.com/moomoo0212/224475961900",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "먹고싶더라고요 인하대역에 부대찌개대사관이 있길래 후다닥 다녀왔습니당 여기 매장이 넓고 쾌적해서 단체 모임하기 좋아보였어요",
+        "url": "https://blog.naver.com/yeongneong/224477051424",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 5,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1ax9bdu",
+    "name": "핵밥 인하대점",
+    "category": "음식점>일식>덮밥",
+    "address": "인천광역시 미추홀구 인하로 79 2층",
+    "tel": "",
+    "link": "https://www.hecbob.com/",
+    "lat": 37.451238,
+    "lng": 126.657178,
+    "dist": 510,
+    "desc": "",
+    "reviews": {
+     "blog": 113,
+     "cafe": 10,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 39,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "핵밥은 일본가정식으로 한끼 든든하게 먹을 수 있는 맛집이라 가성비도 괜찮고 맛도 좋다는 후기가 많더라고요",
+        "url": "https://blog.naver.com/casshu/223974759066",
+        "date": "2025-08-18",
+        "src": "블로그"
+       },
+       {
+        "text": "용현동 맛집 ㅣ 핵밥 인하대점 가성비 좋은 든든한 점심 메뉴 추천",
+        "url": "https://blog.naver.com/sseul_days/224152270208",
+        "date": "2026-01-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[인하대 덮밥 또간집] 인하대학교 후문 가성비 맛집 핵밥/ 인천 맛집",
+        "url": "https://blog.naver.com/juchae0308/224025018966",
+        "date": "2025-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[혼밥][리뷰] 인하대후문 덮밥식당 핵밥",
+        "url": "https://blog.naver.com/bright202306/223180987517",
+        "date": "2023-08-11",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥하기 좋은 정갈한 분위기의",
+        "url": "https://blog.naver.com/bb_would/223490250275",
+        "date": "2024-06-27",
+        "src": "블로그"
+       },
+       {
+        "text": "화수전통육개장/싸움의고수/혼밥대왕 /조마루감자탕/곱분이곱창/대한곱창 /밥풀릭스/한촌설렁탕/채선당/핵밥",
+        "url": "https://cafe.naver.com/noonebungee/14530",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "#인하대맛집 #인하대밥집 #인하대후문맛집 #인하대후문밥집 #인하대생맛집 #인하대점심 #인하대학생 #인하대맛집추천 #내가찜한찜닭 #궁중보쌈 #청…",
+        "url": "https://blog.naver.com/city-woman/224421384878",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 인하대 학생들이 많이 찾는 가정식 덮밥과 라멘 전문점인 핵밥 내돈내산 솔직 후기 가져왔습니다 큐브스테이크 덮밥",
+        "url": "https://blog.naver.com/lsvemaze/223348650512",
+        "date": "2024-02-10",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 상권은 대학생들을 중심으로 젊은 층의",
+        "url": "https://cafe.naver.com/startupin/12292",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 2,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1o50x8t",
+    "name": "성수완당 인하대점",
+    "category": "음식점>한식",
+    "address": "인천광역시 미추홀구 인하로 79 1층",
+    "tel": "",
+    "link": "https://www.sswd.co.kr/",
+    "lat": 37.451216,
+    "lng": 126.657138,
+    "dist": 506,
+    "desc": "",
+    "reviews": {
+     "blog": 151,
+     "cafe": 6,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 34,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[인하대맛집] 인하대 후문 웨이팅 맛집 성수완당 / 내돈내산 솔직후",
+        "url": "https://blog.naver.com/pyon4134/223863801946",
+        "date": "2025-05-13",
+        "src": "블로그"
+       },
+       {
+        "text": "줄서는식당 용현동맛집 성수완당 인하대점",
+        "url": "https://blog.naver.com/higyoing/223832028918",
+        "date": "2025-04-13",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 맛집 성수완당 줄서는 맛집이죠~",
+        "url": "https://cafe.naver.com/poohstory/240355",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "용현동 맛집 성수완당 인하대점 가족외식 가성비 메뉴",
+        "url": "https://blog.naver.com/scs9817/224134089186",
+        "date": "2026-01-04",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 핫플이 뭉친 인하대후문 신상맛집,성수완당",
+        "url": "https://blog.naver.com/sweetheehome/223926148363",
+        "date": "2025-07-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아이와도 혼밥으로도 강추",
+        "url": "https://blog.naver.com/lovehyhj/224137082755",
+        "date": "2026-01-07",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥 모두 좋을 거 같아요",
+        "url": "https://blog.naver.com/tomorrowz_/224081627563",
+        "date": "2025-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 3,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p5og8co",
+    "name": "두손메밀 인하대역점",
+    "category": "음식점>한식",
+    "address": "인천광역시 미추홀구 용정공원로83번길 43 1층 124호 두손메밀",
+    "tel": "",
+    "link": "",
+    "lat": 37.447131,
+    "lng": 126.647763,
+    "dist": 569,
+    "desc": "",
+    "reviews": {
+     "blog": 188,
+     "cafe": 8,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 32,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "티셔츠 맘에 드네 광고론 끝나자마자 두손모밀 갔는데 웨이팅 미쳤네;; 아사 직전이라 둘 다 기다리면서 횡설수설 레전드",
+        "url": "https://blog.naver.com/humbabaa/224295444053",
+        "date": "2026-05-25",
+        "src": "블로그"
+       },
+       {
+        "text": "⏰️영업시간 10:30 ~ 21:30 *브레이크 타임 15:30 ~ 17:00 *매주 화요일 정기 휴무 (점심시간 웨이팅 있을 수 있음) ☎️…",
+        "url": "https://blog.naver.com/tlsqn52/223133992195",
+        "date": "2023-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "줄 서서 먹는 판모밀과 만두 솔직 후기 (두손메",
+        "url": "https://blog.naver.com/okbest123/223967469790",
+        "date": "2025-08-12",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "인하대역두손모밀 #인하대맛집 #인하대점심 #인하대저녁 #인하대역점심 #인하대역저녁 #인하대역혼밥 #용현동맛집 #용현동모밀 #용현동점심맛집 #용…",
+        "url": "https://blog.naver.com/p_kaniii__/224489073217",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "#인하대역맛집 #인하대맛집 #두손메밀 #두손메밀인하대역점 #인하대역점심 #인하대혼밥 #인천모밀맛집 #수제만두맛집 #용현동맛집 #미추홀구맛집 #…",
+        "url": "https://blog.naver.com/choitulip12/224278320584",
+        "date": "2026-05-08",
+        "src": "블로그"
+       },
+       {
+        "text": "시원한거 먹고 싶은 날씨에요 인하대역에 있는 두손모밀을 가봤어요 여기 혼밥도 해보고",
+        "url": "https://blog.naver.com/913_059/223926365743",
+        "date": "2025-07-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pq6q5lz",
+    "name": "투파인드피터 인하대점",
+    "category": "음식점>양식>이탈리아음식",
+    "address": "인천광역시 미추홀구 독배로 311 3층 305호",
+    "tel": "",
+    "link": "https://www.instagram.com/tofindpeter_inha/",
+    "lat": 37.44819,
+    "lng": 126.649253,
+    "dist": 399,
+    "desc": "",
+    "reviews": {
+     "blog": 241,
+     "cafe": 27,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 49,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "pcan1et",
+    "name": "마라공방 인하대점",
+    "category": "중식>마라탕",
+    "address": "인천광역시 미추홀구 독배로 311 1층 116호",
+    "tel": "",
+    "link": "https://www.instagram.com/maragongbang_official/",
+    "lat": 37.44819,
+    "lng": 126.649253,
+    "dist": 399,
+    "desc": "",
+    "reviews": {
+     "blog": 240,
+     "cafe": 25,
+     "latest": "2026-11-08"
+    },
+    "studentPosts": 37,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pdi73gl",
+    "name": "라르고 인하대역점",
+    "category": "음식점>이탈리아음식",
+    "address": "인천광역시 미추홀구 용정공원로83번길 43 2층 221호",
+    "tel": "",
+    "link": "https://www.instagram.com/largo__kitchen",
+    "lat": 37.447779,
+    "lng": 126.647871,
+    "dist": 505,
+    "desc": "",
+    "reviews": {
+     "blog": 250,
+     "cafe": 2,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 32,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p9g74q4",
+    "name": "지하술집",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 인하로 77 지하1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.451305,
+    "lng": 126.656874,
+    "dist": 483,
+    "desc": "",
+    "reviews": {
+     "blog": 1097816,
+     "cafe": 83295,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "#전포지하아랫집 #전포술집 #전포한식주점 #전포보쌈 #전포동술집 #서면술집 #서면보쌈 #전포데이트 #전포동데이트 #전포맛집",
+        "url": "https://blog.naver.com/nolgomokja-119/224495107446",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "우장산역술집 I 나만아는술집 지하 이색적인 분위기 데이트 솔직후",
+        "url": "https://blog.naver.com/kjkj0517/224491449117",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "회식도 아니고 소개팅도 아닌 평범한 불금 저녁에 도보 3분 거리의 지하 술집을 향하는 내 발걸음은 비장하기까지 했다",
+        "url": "https://blog.naver.com/kevin6227/224497223940",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "서면술집 [육투] 지하 단체룸까지 있는 서면 육회 맛집 금요일 데이",
+        "url": "https://blog.naver.com/woovely_/224496071765",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "지하1층 86㎡(27) 술집이나 쇼룸으로 추천",
+        "url": "https://cafe.naver.com/tigerrealty/5309",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "* 쇼룸",
+        "url": "https://cafe.naver.com/tigerrealty/4208",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "수원역술집 이자카야 가성비 좋은 맛집 지하 102호",
+        "url": "https://blog.naver.com/hello_yuri_/224415062909",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "오랜만에 지하철로 9동 복귀했는데 살짝 눈길을 돌리니 폐업 선언 종이가 ㅜ 킹대급 가성비 술집이었는데 너무 가성비라 오히려 장사 접으신듯 ㅜ",
+        "url": "https://cafe.naver.com/9villager/13014",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "소개해드리는 콜키지정보는 제가 방문했던날 기준입니다 현재는 다를수 있으니 방문전 확인 꼭 하세요~~ 몇년전 알음알음으로 전해 오던 전설속의 중…",
+        "url": "https://cafe.naver.com/likewine/33020",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽 https://naver",
+        "url": "https://cafe.naver.com/purple90ixq/52",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "소개해드리는 콜키지정보는 제가 방문했던날 기준입니다 현재는 다를수 있으니 방문전 확인 꼭 하세요~~ 몇년전 알음알음으로 전해 오던 전설속의 중…",
+        "url": "https://cafe.naver.com/likewine/33020",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "단체도 가능한 넓고 쾌적한 매장이에요",
+        "url": "https://blog.naver.com/hello_yuri_/224415062909",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "게다가 매장도 넓어서 수원역단체 술집으로도 적합",
+        "url": "https://blog.naver.com/yumyumpooh/224434579504",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서면에서 육회 맛집이나 단체모임 장소 찾으신다면 서면술집 육투 꼭 가보세요 #서면술집 #육투 #서면술집육투 #서면육회 #서면육회맛집 #부산서면…",
+        "url": "https://blog.naver.com/woovely_/224496071765",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "저희학번은 여기서 생일파티들도 자주 했답니다ㅎㅎ 단체로",
+        "url": "https://cafe.naver.com/purple90ixq/52",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 31,
+      "fit": 25,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pfvw59l",
+    "name": "넋넋",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 용정공원로83번길 49 1층 135호 넋넋",
+    "tel": "",
+    "link": "",
+    "lat": 37.447286,
+    "lng": 126.648225,
+    "dist": 532,
+    "desc": "",
+    "reviews": {
+     "blog": 1462382,
+     "cafe": 425021,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 5,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "prqzohg",
+    "name": "주접집",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 인하로77번길 21 1층 주접집",
+    "tel": "",
+    "link": "https://www.instagram.com/ju_zubzib/",
+    "lat": 37.452134,
+    "lng": 126.657349,
+    "dist": 532,
+    "desc": "",
+    "reviews": {
+     "blog": 186606,
+     "cafe": 27651,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "광주 첨단 술집 주접 데이트하기 좋은 보쌈 맛집",
+        "url": "https://blog.naver.com/dlwngml571/224494715467",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트",
+        "url": "https://blog.naver.com/epqlftkdcn/224490177286",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 첨단 맛집] 연말 데이트 맛집 | 첨단 술집 주접 | 방문후기",
+        "url": "https://blog.naver.com/happy-day98/224489805635",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "첨단 술집 주접 안주 퀄리티와 가성비까지 괜찮았던 술집",
+        "url": "https://blog.naver.com/ysbfly/224495797586",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "인계동 맛집 나혜석거리 도시농원 가성비 좋은 솥뚜껑 닭볶음탕 웨",
+        "url": "https://blog.naver.com/qkrwldus518/224488618127",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "주접포차 최근에 방어회 먹었는데 가격도 저렴한데 양이 많아서 배터지게 먹었어요 ㅎㅎ 8",
+        "url": "https://cafe.naver.com/gumimom7/6757013",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 25,
+      "fit": 10,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pmizqbs",
+    "name": "심야식당파도",
+    "category": "술집>이자카야",
+    "address": "인천광역시 미추홀구 용정공원로83번길 49 헤리움메트로타워 219호 심야식당파도",
+    "tel": "",
+    "link": "https://www.instagram.com/inhadae_pado?igshid=MzRlODBiNWFlZA==",
+    "lat": 37.447606,
+    "lng": 126.648537,
+    "dist": 487,
+    "desc": "",
+    "reviews": {
+     "blog": 7035,
+     "cafe": 838,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 29,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "(기념일",
+        "url": "https://blog.naver.com/kbh0958/224495813663",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울 데이트/소개팅 술집 추천] 분위기",
+        "url": "https://blog.naver.com/coekgus1004/224479131748",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "여기는 2년 전 쯤에 친구들하고 방문했다가 분위기도 좋구 맛있어서 저장해둔 곳인데 요번에 남자친구랑 데이트로 다녀왔습니다",
+        "url": "https://blog.naver.com/potatoloverclub/224470311932",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "24시간 맛집 & 심야 식당 총정리 (구글 주",
+        "url": "https://cafe.naver.com/mindy7857/5515257",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "오늘 금요일 새벽 2시는 송지민 피디 차례구요",
+        "url": "https://cafe.naver.com/jason35/3653",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "알록달록한 의자가 비치되어있는곳을 찾아오면된다 매장 내부는 깔끔하고 좌석이 여유있는편 안쪽에는 예약 없이 이용할 수 있는 룸도 따로있었음 창가…",
+        "url": "https://blog.naver.com/yoni_heehee/224479223205",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "프라이빗한 심야식당이 있다는 것을 알게 되었습니다",
+        "url": "https://cafe.naver.com/kmshades/163",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 14,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pns44c",
+    "name": "래빗포차",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 용정공원로83번길 43 106호, 107호",
+    "tel": "",
+    "link": "",
+    "lat": 37.44707,
+    "lng": 126.647127,
+    "dist": 607,
+    "desc": "",
+    "reviews": {
+     "blog": 2493,
+     "cafe": 380,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "래빗포차가 연말 단체 모임으로 딱인 이유",
+        "url": "https://blog.naver.com/rabbitgo1004/224498716677",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "단체 모임부터 대관까지 가능해요 래빗",
+        "url": "https://blog.naver.com/jsm1899/224468336135",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "단체모임",
+        "url": "https://blog.naver.com/rabbitvape/224468187331",
+        "date": "2026-11-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비와 손맛까지 사로잡은 실내포",
+        "url": "https://blog.naver.com/leonadryu81/224418477432",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "뛰어난 가성비",
+        "url": "https://blog.naver.com/rabbitgo1004/224445408962",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 서구 내당동 가성비 좋고 맛있었던 술집 추천ㅣ초삐포차 내돈",
+        "url": "https://blog.naver.com/fastrabbit_/224410506299",
+        "date": "2026-09-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "한신포차로 갑니다 간단한 안주를 주문하고 다음은 뭘 할지 수다 떨어 봅니다 새벽 거리 바람이 차갑습니다 어둠",
+        "url": "https://cafe.naver.com/ohokorea/129972",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "아프리카 래빗 제주도야지 봉평 메밀 막국수 초밥집 단스시 루비통돼지 young9beer 용구비어 24시 어랑 생선구이 착한낙지 thursday…",
+        "url": "https://cafe.naver.com/orangestar0319073456/503",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 12,
+      "fit": 21,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pvruric",
+    "name": "아미가",
+    "category": "술집>맥주,호프",
+    "address": "인천광역시 미추홀구 인하로77번길 21 2,3층",
+    "tel": "",
+    "link": "",
+    "lat": 37.452157,
+    "lng": 126.657318,
+    "dist": 530,
+    "desc": "",
+    "reviews": {
+     "blog": 78025,
+     "cafe": 26133,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아미가뷰티는 강남 역삼동에 위치한 프라이빗 뷰티 스튜디오입니다",
+        "url": "https://blog.naver.com/makeup_hj/224496084135",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "전포동 동연아미가주상복합 원룸 월세 300/37 리모델링월세반전세단기보증",
+        "url": "https://cafe.naver.com/kig032/2708184",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "고려대 맛집 아미가 제육덮밥 만원에 셀프바 반찬 무한리필 가성비",
+        "url": "https://blog.naver.com/modu-review/224491977100",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "성북구 근처에서 가성비 좋은 한식집 찾으시는 분들",
+        "url": "https://blog.naver.com/skdpdns19/224469001107",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "강남 역삼동 아미가뷰티는 양가 부모님 4인을 한 번에 예약하고",
+        "url": "https://blog.naver.com/makeup_hj/224489061894",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "임패리얼펠리스 \"아미가 부페\"예약했습니다",
+        "url": "https://cafe.naver.com/hotellover/74896",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 23,
+      "fit": 13,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1mapxg6",
+    "name": "좋은사람들",
+    "category": "술집>포장마차",
+    "address": "인천광역시 미추홀구 소성로 76",
+    "tel": "",
+    "link": "",
+    "lat": 37.4453,
+    "lng": 126.657871,
+    "dist": 882,
+    "desc": "",
+    "reviews": {
+     "blog": 196799523,
+     "cafe": 59870124,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부부/연인 사이가 좋은 사람들의 특징(ft",
+        "url": "https://blog.naver.com/school-counseling/224494678422",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "로바 레니게이드 구매 커플",
+        "url": "https://blog.naver.com/khsjbl/224487557334",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p19gbwqi",
+    "name": "국제식당 인하대본점",
+    "category": "술집>이자카야",
+    "address": "인천광역시 미추홀구 경인남길30번길 45-2 2층 국제식당",
+    "tel": "",
+    "link": "https://www.instagram.com/kukje_inha/",
+    "lat": 37.452068,
+    "lng": 126.657068,
+    "dist": 506,
+    "desc": "",
+    "reviews": {
+     "blog": 380,
+     "cafe": 69,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 33,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "등심 나베가 맛있는 인하대후문 가성비 술집 국제식당 인하대본점 입니다",
+        "url": "https://blog.naver.com/ddeung016/224374299181",
+        "date": "2026-08-10",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대이자카야 국제식당 본점 가성비 넘치는 세트 메뉴 후기",
+        "url": "https://blog.naver.com/tomto_mi/224312376307",
+        "date": "2026-06-11",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대맛집 재방문한 가성비 좋은 일본 감성 이자카야 국제식당",
+        "url": "https://blog.naver.com/tomto_mi/224382677665",
+        "date": "2026-08-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "나베와 사시미 맛집 데이트",
+        "url": "https://blog.naver.com/jhmk7751/224177893972",
+        "date": "2026-02-09",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대 후문 낮술집 이자카야 편안한 분위기 데이트 장소 국제식당",
+        "url": "https://blog.naver.com/hachiday/224221869318",
+        "date": "2026-03-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 10,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pfh6ne",
+    "name": "1943 인하대역점",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 용정공원로83번길 43 213호",
+    "tel": "",
+    "link": "https://www.instagram.com/1943_inha",
+    "lat": 37.447195,
+    "lng": 126.647868,
+    "dist": 557,
+    "desc": "",
+    "reviews": {
+     "blog": 229,
+     "cafe": 55,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 39,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "인하대역 술집 1943 단체모임하기 좋은 분위기 맛집 오늘은~ 분위기 좋은 인하대역 술집 1943 인하대역점에 다녀온 후기를 남겨보겠음둥 소주…",
+        "url": "https://blog.naver.com/subong3910/224436665688",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 술집 | 분위기 좋은 인하대역 1943에 다녀왔어요",
+        "url": "https://blog.naver.com/aorora123/224183584127",
+        "date": "2026-02-14",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대역 술집 가성비 좋은 분위기 맛집 1943",
+        "url": "https://blog.naver.com/jjieun0602/224440529227",
+        "date": "2026-10-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[인천/미추홀구] 인하대역 술집 단체모임 \"1943 인하대역점\"",
+        "url": "https://blog.naver.com/hyangrim88/224438852886",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대역 술집 1943 단체모임하기 좋은 분위기 맛집",
+        "url": "https://blog.naver.com/subong3910/224436665688",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "친구들이 단체로 모일때 8-10명이 될때도 많아서 매번 어디가지 고민했었는데 다음 모임 장소는 여기로 정해야겠다 #인하대역술집 #인하대정문술집…",
+        "url": "https://blog.naver.com/yamiyam_/223287478453",
+        "date": "2023-12-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 6,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1d791ca",
+    "name": "29포차",
+    "category": "술집>포장마차",
+    "address": "인천광역시 미추홀구 인하로77번길 20",
+    "tel": "",
+    "link": "",
+    "lat": 37.452,
+    "lng": 126.65765,
+    "dist": 556,
+    "desc": "",
+    "reviews": {
+     "blog": 72270,
+     "cafe": 11369,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "안양 술집 민들레29포차 시즌2 무제한 소주 맥주 18900원 가성비 내돈",
+        "url": "https://blog.naver.com/neusoo/224399363946",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 부평 가성비 좋고 맛있는 실내 포장마차 생전포차",
+        "url": "https://blog.naver.com/jiiiihyunn/224494300654",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비에 맛까지 갖춘 포장마",
+        "url": "https://blog.naver.com/kts5899/224490528616",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "강남 개판포차 속초어시장 광어회 야장 노크 강남본점 룸술집",
+        "url": "https://blog.naver.com/pporiday/224456386587",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광양 희양회포차 전남광주 광양시 광양읍 기두2길 29-14 (용강도서관 바로 옆) 홀 입식 테이블 + 프라이빗 룸 / 남녀 구분 화장실 제철 …",
+        "url": "https://blog.naver.com/hello_gg_/224492948012",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "노원 프라이빗 포차 쉿크릿(구) 포차끝판왕",
+        "url": "https://cafe.naver.com/topclasslife/81813",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "주차 : 인근 주차장 이용 방문 전 웨이팅 확인하고 가시는 걸 추천드려요",
+        "url": "https://blog.naver.com/jeongguemja_/224486209738",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "광안동에서 대방어로 워낙 유명해서 방어 철에는 대기가 길어지는 집이에요",
+        "url": "https://blog.naver.com/dorandonut246/224494605337",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1bjdy8f",
+    "name": "화양연화",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 경인남길30번길 62 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/https://www.instagram.com/hyyh_inha_?igsh=b3Zzb3VlMGhoa2Y0&utm_source=qr",
+    "lat": 37.451485,
+    "lng": 126.657726,
+    "dist": 558,
+    "desc": "",
+    "reviews": {
+     "blog": 272827,
+     "cafe": 78744,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:인하대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pfbu0nj",
+    "name": "오드룸",
+    "category": "술집>바(BAR)",
+    "address": "인천광역시 미추홀구 인하로77번길 33 지하 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/oddroom_official",
+    "lat": 37.452618,
+    "lng": 126.657551,
+    "dist": 561,
+    "desc": "",
+    "reviews": {
+     "blog": 42492,
+     "cafe": 6728,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 34,
+      "q": [
+       {
+        "text": "더현대서울 리스닝룸 바이 오드 후기｜이북리더기 오프라인 비교해",
+        "url": "https://blog.naver.com/haruunni_/224493851131",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "서충주오드카운티 드레스룸 시공",
+        "url": "https://blog.naver.com/taehoetaehoe/224487502272",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "이북 실물 볼 수 있는 곳 더현대 서울 리스닝룸 바이 오드 체험 후기",
+        "url": "https://blog.naver.com/damibyeol/224478263112",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "스페이스오드 2층 룸 한 칸을 떠올려 보세요 #스페이스오드 #울산카페 #울주군카페 #언양카페 #스페이스오드삼동 #울산뷰맛집 #울산여행 #울산데…",
+        "url": "https://blog.naver.com/hdj7uspq/224470351918",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트를 하기에도 좋았어요:> #인하대칵테일바 #인하대술집 #인하대혼술 #인하대데이트 오드룸(ODD ROOM) 오드룸(ODD ROOM) 주소 …",
+        "url": "https://blog.naver.com/jdj1509/224152589778",
+        "date": "2026-01-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 19,
+      "fit": 6,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p17l1uow",
+    "name": "야키토리 니센",
+    "category": "술집>이자카야",
+    "address": "인천광역시 미추홀구 인하로67번길 16 1층 102호 야키토리 니센",
+    "tel": "",
+    "link": "https://blog.naver.com/jsjyjk7",
+    "lat": 37.452169,
+    "lng": 126.65632,
+    "dist": 443,
+    "desc": "",
+    "reviews": {
+     "blog": 160,
+     "cafe": 4,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 26,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "인천 인하대 용현동 술집 추천｜데이트하기 좋은 일본 감성 이자카",
+        "url": "https://blog.naver.com/yujung0134/224483106090",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기 좋은 인하대 후문 이자카야 | '야키토리 니센' 데이트 장소",
+        "url": "https://blog.naver.com/rimpang2/224450016356",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "#이자카야맛집 #토리나베 #아지후라이 #치킨난반 #전갱이튀김 #일본식닭전골 #사누끼우동 #하이볼맛집 #맥주안주 #데이트코스 #맛집탐방 #내돈내…",
+        "url": "https://blog.naver.com/sunju6989/224381191537",
+        "date": "2026-08-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "인하대 후문 이자카야 야키토리 니센 내돈내산 가성비 맛집",
+        "url": "https://blog.naver.com/helen1891/224430935607",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "인하대이자카야ㅣ가성비와 맛 모두 챙긴 야키토리 니센",
+        "url": "https://blog.naver.com/bokchi2000/224375215651",
+        "date": "2026-08-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[인천 용현동] 인하대 후문 가성비 이자카야 추천 안주 맛집 : 야키",
+        "url": "https://blog.naver.com/twinkle_e-/224380660924",
+        "date": "2026-08-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 2,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p191tyw9",
+    "name": "로바다야끼시루 본점",
+    "category": "술집>이자카야",
+    "address": "인천광역시 미추홀구 용정공원로83번길 43 e편한세상시티 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.447116,
+    "lng": 126.647596,
+    "dist": 578,
+    "desc": "",
+    "reviews": {
+     "blog": 269,
+     "cafe": 26,
+     "latest": "2026-10-11"
+    },
+    "studentPosts": 28,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "인하대역이자카야 로바다야끼시루 용현동술집 분위기 좋은 데이트",
+        "url": "https://blog.naver.com/moonmatch/224288253520",
+        "date": "2026-05-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[6월] 주안/화포식당/구구단/집 데이트/연차/구월동/라멘81번옥/홍대/",
+        "url": "https://blog.naver.com/seyomi310/223925844811",
+        "date": "2025-07-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 8,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1j6iicm",
+    "name": "국민정서 인하대후문점",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 인하로67번길 24-27 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/kmjs_inha",
+    "lat": 37.452372,
+    "lng": 126.657112,
+    "dist": 516,
+    "desc": "",
+    "reviews": {
+     "blog": 182,
+     "cafe": 6,
+     "latest": "2026-09-13"
+    },
+    "studentPosts": 26,
+    "zone": "st:인하대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "인하대 후문 가성비 술집 추천 국민정서 솔직후기(단체가능)",
+        "url": "https://blog.naver.com/rotnsdl9712/223941975913",
+        "date": "2025-07-21",
+        "src": "블로그"
+       },
+       {
+        "text": "#인하대후문맛집 #국민정서 에서 맛있는 점심식사 가성비 국민정식 #묵은지김치찜 먹고 왔어요",
+        "url": "https://blog.naver.com/jimni_o/223898436920",
+        "date": "2025-06-14",
+        "src": "블로그"
+       },
+       {
+        "text": "둘째 중대한 하자가 있었다(누수 등) ㄴ 리모델링이 잘된 집이 저렴하게 나왔을 때는 아랫집에 찾아가 이렇게 물어보자",
+        "url": "https://blog.naver.com/jinsblog/221566359381",
+        "date": "2019-06-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p2bshno",
+    "name": "비원",
+    "category": "술집>요리주점",
+    "address": "인천광역시 미추홀구 인하로 117 지하1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.450101,
+    "lng": 126.661275,
+    "dist": 882,
+    "desc": "",
+    "reviews": {
+     "blog": 178604,
+     "cafe": 73583,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1dhqhrm",
+    "name": "끝판왕포차",
+    "category": "술집>포장마차",
+    "address": "인천광역시 미추홀구 경인남길 86 끝판왕포차",
+    "tel": "",
+    "link": "",
+    "lat": 37.453326,
+    "lng": 126.657842,
+    "dist": 609,
+    "desc": "",
+    "reviews": {
+     "blog": 36257,
+     "cafe": 2646,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 12,
+      "q": [
+       {
+        "text": "️ 압도적 가성비 & 푸짐함",
+        "url": "https://blog.naver.com/alakim-/224463364276",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 끝판왕 ‘신호등포",
+        "url": "https://blog.naver.com/aiaiai77787/224424288561",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "강동구 천호 2차로 가기 좋은 가성비 끝판왕 쌍둥이네포차",
+        "url": "https://blog.naver.com/st0083/224449780786",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "이색데이트 끝판왕 캠핑포차 불멍 성",
+        "url": "https://blog.naver.com/humnyaring_0922/224387558467",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "광안리 데이트 술집 노포 감성 가득한 맹구포차",
+        "url": "https://blog.naver.com/dear_ours/224490538425",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대표 포차라 네이버예약 필수 저녁 오픈 직후부터 웨이팅 시작이라",
+        "url": "https://blog.naver.com/fdamin/224446787151",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "갈때마다 웨이팅하고 사람 엄청 많던데",
+        "url": "https://cafe.naver.com/topclasslife/58658",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 16,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   }
+  ]
+ }
+}

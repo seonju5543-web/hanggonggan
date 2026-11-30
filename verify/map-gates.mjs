@@ -78,6 +78,10 @@ export async function runMapGates(eq) {
   eq('  동 이름: 숫자 붙은 「○가」만(종로3가) · 아무 「…가」는 동이 아니다(11-30 「기차가 쪽」)', [R.dongOf('서울 종로구 종로3가 10'), R.dongOf('서울 노원구 화랑로 기차가 1')], ['종로3가', '']);
   eq('  데이트 꼬리표: 「분위기 좋아요」만으로는 안 붙는다 · 데이트·커플을 직접 말한 글만(11-30 첫 수집에서 술집 76%가 데이트)',
     [tagIds([post('a', '분위기 좋아요'), post('b', '분위기가 좋고 음악도 좋음')], 'bar').includes('date'), tagIds([post('a', '데이트하기 좋아요'), post('b', '커플이 많아요')], 'bar').includes('date')], [false, true]);
+  const gi = (t, lat) => ({ title: t, category: '대학교', mapx: '1270000000', mapy: String(Math.round(lat * 1e7)) });
+  eq('  정문 고르기: 이름이 같은 곳 먼저 · 학교 이름에 캠퍼스가 없으면 「○○캠퍼스」를 집지 않는다(11-30 상명대 → 천안캠퍼스)',
+    [R.pickGate([gi('상명대학교 천안캠퍼스', 36.8), gi('상명대학교', 37.6)], '상명대학교').title, R.pickGate([gi('상명대학교 천안캠퍼스', 36.8)], '상명대학교'), R.pickGate([gi('연세대학교 미래캠퍼스', 37.28)], '연세대학교 미래캠퍼스').title],
+    ['상명대학교', null, '연세대학교 미래캠퍼스']);
   eq('  역 이름 · 동 이름', [R.stationName('<b>공릉역</b> 7호선'), R.dongOf('서울특별시 노원구 공릉동 172')], ['공릉역', '공릉동']);
   const gate = { lat: 37.6323, lng: 127.0772 };
   const zones = [{ id: 'gate', ...gate }, { id: 'st:공릉역', name: '공릉역', lat: 37.6255, lng: 127.0729 }];

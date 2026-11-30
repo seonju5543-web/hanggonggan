@@ -1,0 +1,7122 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "아주대학교",
+ "key": "n16dvfry",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "아주대학교",
+  "lat": 37.283381,
+  "lng": 127.046072
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 37.283381,
+   "lng": 127.046072,
+   "dist": 0
+  },
+  {
+   "id": "st:광교중앙역",
+   "name": "광교중앙역",
+   "lat": 37.289189,
+   "lng": 127.051035,
+   "dist": 781
+  }
+ ],
+ "counts": {
+  "cafe": 31,
+  "food": 42,
+  "bar": 22
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "pqeaym9",
+    "name": "더몰입스터디카페",
+    "category": "스터디카페",
+    "address": "경기도 수원시 영통구 에듀타운로 25 401호, 402호",
+    "tel": "",
+    "link": "https://blog.naver.com/flow_study",
+    "lat": 37.284954,
+    "lng": 127.051777,
+    "dist": 534,
+    "desc": "",
+    "reviews": {
+     "blog": 52147,
+     "cafe": 26493,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 8,
+      "q": [
+       {
+        "text": "혼자 조용히 집중하고 싶은 분들을 위한 좌석부터 독립적으로 공부할 수 있는 좌석",
+        "url": "https://blog.naver.com/meigui05033/224432911203",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "조용히 몰입할 자리와 잠깐 숨 돌릴 공간이 나뉘어 있는지가 중요해요",
+        "url": "https://blog.naver.com/eekdud93/224483224651",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "로비는 조용하고",
+        "url": "https://blog.naver.com/strength11262/224375833691",
+        "date": "2026-08-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "송도에서 공부와 노트북 작업을 오래 이어가려면",
+        "url": "https://blog.naver.com/eekdud93/224483224651",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "공부하기 좋은 작심 신설동 스터디카페 이용 후기",
+        "url": "https://blog.naver.com/grace4956/224488154413",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "연신내 스터디카페 봄날의서재 6시간권 7000원 공부하기 좋은 곳",
+        "url": "https://blog.naver.com/shyu522/224494768440",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "시험 기간 학습 동선과 체력 관리 조언 새벽 1시가 넘은 시간에 공부를 더",
+        "url": "https://blog.naver.com/tapenet/224473518017",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "송도 스터디카페 더작심스터디카페 송도점 24시간 운영 정보",
+        "url": "https://blog.naver.com/eekdud93/224483224651",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 연중무휴로 운영된다는 점도 발걸음이 더 자주 향하게 되는 것 같아요 지금 더모어스터디카페",
+        "url": "https://cafe.naver.com/woowhat/26902",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "좌석 몰입도를 높여주는 프라이빗 1인석부터 편안하게 공부할 수 있는 좌식 공간까지",
+        "url": "https://blog.naver.com/apply_millionz/224472591835",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "스터디룸",
+        "url": "https://cafe.naver.com/woowhat/25280",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "[서초 스터디룸]서초스터디룸 찾고 있다면",
+        "url": "https://cafe.naver.com/woowhat/26908",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "금곡동 스터디카페의 특징을 더 상세히 보자면우선 공간이 넓고 좌석이 많기 때문에쾌적한 분위기 속에서 몰입할 수 있습니다고급스러우면서 안락함까지…",
+        "url": "https://cafe.naver.com/httpsoohtyn1009/636",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "전체적으로 앞뒤 및 옆 공간이 넓어 편안한 학습이 가능합니다",
+        "url": "https://cafe.naver.com/kts9719/3488546",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 95,
+     "parts": {
+      "pop": 33,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1dj0e7t",
+    "name": "카페쿠츠",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 월드컵로193번길 25 1층",
+    "tel": "",
+    "link": "http://www.instagram.com/cafe_kurz",
+    "lat": 37.278032,
+    "lng": 127.044761,
+    "dist": 606,
+    "desc": "",
+    "reviews": {
+     "blog": 2731,
+     "cafe": 4592,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 16,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "안녕하세요 림스펙입니다 제가 이번에는 카페쿠츠에 다녀왔는데요 카페쿠츠는 수원 영통구에 위치해 있어서 조용하게 카페 시간을 보내고 싶을 때 방문…",
+        "url": "https://blog.naver.com/limspec/224122455567",
+        "date": "2025-12-25",
+        "src": "블로그"
+       },
+       {
+        "text": "방문하기 전 검색했을 때 사진상으로 느껴지던 차분한 분위기가 맘에 들어서 가게되었어요~ 카페에서 조용히 책 읽을거여서 딱이다",
+        "url": "https://blog.naver.com/yuyueueu/222747854625",
+        "date": "2022-05-26",
+        "src": "블로그"
+       },
+       {
+        "text": "일본 여행에서 북적이는 관광지보다 조용한 휴식을 원한다면 료칸 쿠츠로기",
+        "url": "https://cafe.naver.com/hddforever/1661",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "눈으로만 봐도 빵이 맛있어 보이는 수원 아주대앞의 작은 카페 규모는 작지만 감각적이고 편안한이 가득한 곳입니다 아주대 카페쿠츠 영업시간 08:…",
+        "url": "https://blog.naver.com/hsc780220/224422727643",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 디저트 맛집 카페쿠츠 내돈내산 방문 후기(주차가능)",
+        "url": "https://blog.naver.com/keysuccess/224450034784",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "경기수원 영통핫플 카페쿠츠 디저트맛집 추천해요",
+        "url": "https://blog.naver.com/limspec/224122455567",
+        "date": "2025-12-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "마롱쇼룸)",
+        "url": "https://blog.naver.com/saladfighter/224147342591",
+        "date": "2026-01-15",
+        "src": "블로그"
+       },
+       {
+        "text": "쿠츠로기노야도 쥬라쿠 숙박기 + 아고다 호텔 예약 팁 (커플여행 숙소 룸컨",
+        "url": "https://cafe.naver.com/tumfamtemporary/21516",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 27,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p67b432",
+    "name": "투썸플레이스 아주대점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 영통구 월드컵로 199 캠퍼스프라자 1, 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.279287,
+    "lng": 127.043975,
+    "dist": 492,
+    "desc": "",
+    "reviews": {
+     "blog": 594,
+     "cafe": 130,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 42,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "투썸플레이스 아주대점 매장 정보 #아주대투썸플레이스 #아주대카공 운영시간 : 매일 8:30",
+        "url": "https://blog.naver.com/limontree_/224115953240",
+        "date": "2025-12-19",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 카공하기 좋은 대형 카페 투썸플레이스 무료주차 및 메",
+        "url": "https://blog.naver.com/newjspark/224153574385",
+        "date": "2026-01-21",
+        "src": "블로그"
+       },
+       {
+        "text": "곳은 투썸플레이스 아주대점인데 여기 최근에 리모델링 해서 방문하기에도 좋으니 아주대 공부하기 좋은 카페 찾으시는 분들 가보세요~",
+        "url": "https://blog.naver.com/o0ochacha/224192724973",
+        "date": "2026-02-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수원 아주대 근처에서 넓고 쾌적한 공부할 수 있는 카페를 찾으신다면 투썸플레이스 아주대점입니다",
+        "url": "https://blog.naver.com/kry9312/224415047808",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "2층의 넓은 공간에는 넉넉한 좌석이 마련되어 있다",
+        "url": "https://blog.naver.com/ifitneverends/223491905071",
+        "date": "2024-06-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원시 영통구] 카공하기 좋은 넓고 조용한 카페 / 아주대 투썸플레",
+        "url": "https://blog.naver.com/shortzee155/224208941422",
+        "date": "2026-03-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "☕️ #수원역카페 #수원역로데오거리카페 #투썸플레이스 #투썸플레이스수원역로데오점 #수원역투썸 #수원역디저트 #수원역카페추천 #수원역카페후기 #…",
+        "url": "https://blog.naver.com/wonderful_nia/224464125293",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "우리 엄빠 결혼기념일 투썸 얼그레이 케이크 케이크 까먹고 안 사 오는 바람에 배민으로 주문했다",
+        "url": "https://blog.naver.com/rosyy9114/224444961756",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "2주 전 기념일 때 처음 먹어봤는데 너무나도 제 취향이라 이번",
+        "url": "https://blog.naver.com/als1406/224313996170",
+        "date": "2026-06-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "[수원시 영통구] 카공하기 좋은 넓고 조용한 카페 / 아주대 투썸플레",
+        "url": "https://blog.naver.com/shortzee155/224208941422",
+        "date": "2026-03-24",
+        "src": "블로그"
+       },
+       {
+        "text": "몸도 많이 망가지고 너무 조용 합니다 대학가 쪽 어떤가요",
+        "url": "https://cafe.naver.com/ndp70/836",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아주대점에서 줄 서서 먹던 기억이 있는",
+        "url": "https://blog.naver.com/woojui98/224328876357",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "★줄서서먹는매장고순익 아주대 중심상권 니뽕내뽕창업",
+        "url": "https://cafe.naver.com/changupfnc/9461",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "공부하기 좋고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 16,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "ptptguv",
+    "name": "스타벅스 아주대점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 팔달구 월드컵로 205 (우만동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.279725,
+    "lng": 127.043428,
+    "dist": 469,
+    "desc": "",
+    "reviews": {
+     "blog": 3415,
+     "cafe": 575,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 48,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "원래도 노트북을 들고 잘 돌아다니는 편이다",
+        "url": "https://blog.naver.com/pourthankyou/224220512629",
+        "date": "2026-03-19",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 카공 카페 스타벅스 아주대점 모닝세트 할인 후기",
+        "url": "https://blog.naver.com/yolk_egg/224083095003",
+        "date": "2025-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "오전에 잠깐 공부하러 왔더니~ 핑크다이어라가 눈에 뙇~",
+        "url": "https://cafe.naver.com/hee11974/302758",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1x48rrs",
+    "name": "모이커피클래식",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 팔달구 월드컵로 325",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_moicoffeeclassic?igsh=MXFqdHNnbmRtZ2JrcA%3D%3D&utm_source=qr",
+    "lat": 37.287083,
+    "lng": 127.033313,
+    "dist": 1202,
+    "desc": "",
+    "reviews": {
+     "blog": 4344,
+     "cafe": 437,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "단체로 앉을 수 있는 자리도 여러 곳 마련되어 있어서 친구들 모임이나 소규모 모임 장소로도 괜찮아",
+        "url": "https://blog.naver.com/serena_kitchen/224480782472",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "단체 모임 등등 여럿이서 오기 좋은 카페예요",
+        "url": "https://blog.naver.com/hye_muzzi/224405253019",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 가족모임 카페나 단체 모임 장소를 찾는 사람들에게도 괜찮아 보였다",
+        "url": "https://blog.naver.com/leesl0610/224371575510",
+        "date": "2026-08-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "프라이빗한 미팅룸이 있는 모이커피클래식",
+        "url": "https://blog.naver.com/oominyoungoo/224483086443",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "1층에도 룸이 있어서 보니까 노트북 키고 열띤 토론중이셨던ㅎㅎ 모임할만한 카페 찾으시면 추천드려요",
+        "url": "https://blog.naver.com/so__hyeony/224479393011",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "단체 모임에 적합한 개별 공간들이 있더라고요",
+        "url": "https://blog.naver.com/jyvely/224402520884",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "수원 수플레케이크 맛집 모이커피클래식 수원월드컵경기장 카페",
+        "url": "https://blog.naver.com/jinny_place/224492530612",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 _ 주택 개조 대형 카페 수플레 팬케이크 맛집 모이커피클래식",
+        "url": "https://blog.naver.com/two-two-/224353180431",
+        "date": "2026-07-21",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 수플레 팬케이크 맛집이요",
+        "url": "https://cafe.naver.com/cosmania/37338922",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수원 월드컵경기장 근처에서 가볼만한 브런치 커피숍 #모이커피클래식 남편과 데이트 합니다",
+        "url": "https://blog.naver.com/kimsuhee87/224454308727",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "20170115 더블데이트 수원 모이커피클래식 수원 실내낚시터 수원 락볼링장 수",
+        "url": "https://cafe.naver.com/qjqmfvkdlxjghltk2/93",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "카 하나 만들고 싶은 분들 수원에서 수플레 팬케이크와 특별한 시그니처 커피를 맛보고 싶으신 분들이라면 수원 모이커피클래식에 한번 방문해보시면 …",
+        "url": "https://cafe.naver.com/poohstory/333127",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용하게 힐링하고 싶을 때 또 찾고 싶은 곳입니다",
+        "url": "https://blog.naver.com/yourgreenstar/224450015519",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "창가에 앉아 커피 한 잔을 마시며 책을 읽거나 조용히 생각을 정리하기에도 좋을 것 같은 공간입니다",
+        "url": "https://blog.naver.com/awesomebrea/224450186672",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 25,
+      "fit": 23,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pc5jtyl",
+    "name": "유메야 아주대점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 월드컵로193번길 72-6 2층",
+    "tel": "",
+    "link": "https://blog.naver.com/kes5181",
+    "lat": 37.276179,
+    "lng": 127.044709,
+    "dist": 810,
+    "desc": "",
+    "reviews": {
+     "blog": 190,
+     "cafe": 3,
+     "latest": "2026-11-13"
+    },
+    "studentPosts": 32,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "com/p/entry/place/1045317252 #수원카페 #아주대카페 #유메야아주대점 #유메아커피랩 #카공카페 #수원대형카페 #영통카페 …",
+        "url": "https://blog.naver.com/terajoohyun/224476126912",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": ") #유메야 #아주대유메야 #원천동유메야 #아주대카페 #원천동카페 #수원카페 #아주대카공 #원천동카공 #수원카공 #수원카공카페 #아주대조용한카…",
+        "url": "https://blog.naver.com/channab/224387410069",
+        "date": "2026-08-23",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 카공카페 유메야 3일 연속 방문 솔직 후기",
+        "url": "https://blog.naver.com/save_lunchtime/224336990961",
+        "date": "2026-07-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 6,
+      "q": [
+       {
+        "text": "친구들이랑 다녀온 아주대 카페 유메야아주대점 아주대에서 넓고 쾌적한데다가 노트북하기좋아서 자주가던 카페인데요",
+        "url": "https://blog.naver.com/ddbtjs/222648610109",
+        "date": "2022-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "넓은 공간으로",
+        "url": "https://blog.naver.com/kes5181/222244765460",
+        "date": "2021-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 시원한곳에서 커피한잔 어떠세요",
+        "url": "https://blog.naver.com/unjj2002/221573320741",
+        "date": "2019-06-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": ") #유메야 #아주대유메야 #원천동유메야 #아주대카페 #원천동카페 #수원카페 #아주대카공 #원천동카공 #수원카공 #수원카공카페 #아주대조용한카…",
+        "url": "https://blog.naver.com/channab/224387410069",
+        "date": "2026-08-23",
+        "src": "블로그"
+       },
+       {
+        "text": "#맛집 #카페추천 #아주대맛집 #아주대카페 #수원맛집 #수원카페 #카공 #카공카페 #유메야 #아주대유메야 #수원카공 #노트북카페 #조용한카페 …",
+        "url": "https://blog.naver.com/save_lunchtime/224336990961",
+        "date": "2026-07-05",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대공부카페 유메야 아주대점 조용한 카페",
+        "url": "https://blog.naver.com/wiselovelove/224045910648",
+        "date": "2025-10-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 4,
+      "q": [
+       {
+        "text": "031-211-6014 매일 11:00~24:00 설,추석 휴무 #아주대카페 #유메야아주대점 #분위기깡패 #사진찍기좋은카페 #가성비 #아주대학…",
+        "url": "https://blog.naver.com/esthe34/222030281051",
+        "date": "2020-07-14",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대학생들 시험기간에는 눈에 불을 켜고 공부하더라구요",
+        "url": "https://blog.naver.com/kes5181/222244765460",
+        "date": "2021-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대학교 근처에 있는 카페라서 테이블에 충전기를 연결할 수 있는 전원도 있고 공부하는 학생들이 많아서 카페규모에 비해서 조용하다",
+        "url": "https://blog.naver.com/pearl8232/223814180005",
+        "date": "2025-04-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수원아주대카페에서 데이트추천코스 샌드위치랑 시원한 레몬에이",
+        "url": "https://blog.naver.com/jjinah79/222680067462",
+        "date": "2022-03-22",
+        "src": "블로그"
+       },
+       {
+        "text": "수원데이트코스로 수원 분위기 좋은 아주대커피숍 유메야 카페 적",
+        "url": "https://blog.naver.com/ksunting/221579195651",
+        "date": "2019-07-06",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 근처 원천동 카공 노트북 작업 데이트코스 대형카페 유",
+        "url": "https://blog.naver.com/newspace98/223590116491",
+        "date": "2024-09-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "031-211-6014 매일 11:00~24:00 설,추석 휴무 #아주대카페 #유메야아주대점 #분위기깡패 #사진찍기좋은카페 #가성비 #아주대학…",
+        "url": "https://blog.naver.com/esthe34/222030281051",
+        "date": "2020-07-14",
+        "src": "블로그"
+       },
+       {
+        "text": "유메야 아주대점은 샌드위치 맛집이라고 하는데요 두툼한 샌드위치 덕분에 가성비 좋은 아주대 카페라고 학생들 사이에서 소문이 자자하다고 해요",
+        "url": "https://cafe.naver.com/kickstudy/981304",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 5,
+      "fit": 25,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p10z2xig",
+    "name": "카페 이리",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 수원시 영통구 도청로 65 자연앤힐스테이트 상가1동 지하2층 103호",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe.eeree",
+    "lat": 37.289396,
+    "lng": 127.04976,
+    "dist": 744,
+    "desc": "",
+    "reviews": {
+     "blog": 16722,
+     "cafe": 4463,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "주차 공간 넓고 면수도 많아서",
+        "url": "https://blog.naver.com/songflower__/224497159985",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "왜이리 예쁘고 아름다운지 진짜 관리 잘 하신게 느껴지는 카페였습니당 내부도 넓고 쾌적해서 단체",
+        "url": "https://blog.naver.com/9won79/224460249750",
+        "date": "2026-10-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 좋은 부평 파티룸 이상한스",
+        "url": "https://blog.naver.com/sh307518/224490943980",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "원룸촌 상가도 재건할수 있고 맛있는 음식점도 더 들어오고 집옆에서 더 편하게 생활할수 있을거라",
+        "url": "https://cafe.naver.com/fastcheonan/582135",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "딸기 생크림 케이크가 맛있었던 아늑한 디저트 맛",
+        "url": "https://blog.naver.com/mong_0311/224470274819",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "세종 신상카페 미토 Mito | 반곡동 디저트 맛집 미스토마토 확장이전",
+        "url": "https://blog.naver.com/solabooks/224429883051",
+        "date": "2026-10-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 29,
+      "fit": 13,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "ppy8he5",
+    "name": "카페그루비",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 148",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_groovy",
+    "lat": 37.293925,
+    "lng": 127.055442,
+    "dist": 1436,
+    "desc": "",
+    "reviews": {
+     "blog": 11446,
+     "cafe": 15728,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 9,
+      "q": [
+       {
+        "text": "조용한 분위기 책 읽기 좋은 북카",
+        "url": "https://blog.naver.com/daon_day7/224484821938",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 행궁동 조용한 빈티지 감성 카페",
+        "url": "https://blog.naver.com/000l0ng/224422606793",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 카페거리에서 조용히 커피 마실 곳을 찾는다면",
+        "url": "https://blog.naver.com/leechun33/224462871867",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "수원 광교 카페거리에서 데이트를 하며 잠시 쉬어갈 곳을 찾다가 방문한 카페그루비예요",
+        "url": "https://blog.naver.com/daon_day7/224484821938",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "댓글 좋아요 ㅎㅡㅎ #카페그루비 #수원카페 #행궁동카페 #수원행궁동카페 #행리단길카페 #수원데이트 #행궁동데이트 #행리단길데이트 #수원데이트코…",
+        "url": "https://blog.naver.com/hadom_/224475777783",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "#광교카페 #광교카페거리 #광교카페추천 #카페그루비 #광교카페그루비 #광교북카페 #광교테라스카페 #수원카페 #수원카페추천 #광교데이트 #광교데…",
+        "url": "https://blog.naver.com/shinymmt/224410400277",
+        "date": "2026-09-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 32,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1ety7ut",
+    "name": "온앤온",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 팔달구 아주로39번길 22 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/5n.n.5n",
+    "lat": 37.278452,
+    "lng": 127.042487,
+    "dist": 633,
+    "desc": "",
+    "reviews": {
+     "blog": 62268,
+     "cafe": 239249,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1ozgby4",
+    "name": "DU COUPLE 아주대본점",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 수원시 영통구 월드컵로 185",
+    "tel": "",
+    "link": "https://www.instagram.com/du_couple",
+    "lat": 37.278843,
+    "lng": 127.045229,
+    "dist": 510,
+    "desc": "",
+    "reviews": {
+     "blog": 263,
+     "cafe": 1,
+     "latest": "2026-11-11"
+    },
+    "studentPosts": 29,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 7,
+      "q": [
+       {
+        "text": "아주대 케이크 맛집 듀쿠플 생크림케이크",
+        "url": "https://blog.naver.com/oni_y/224464620657",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "수원) 아주대 케이크 맛집 DU COUPLE",
+        "url": "https://blog.naver.com/alluringlool/224472919930",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 케이크 맛집",
+        "url": "https://blog.naver.com/yeonhye_2/224284750558",
+        "date": "2026-05-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수원 아주대 생일 기념일 케이크 예약 망고 케이크 추천 듀쿠플 아",
+        "url": "https://blog.naver.com/gardenm_1014/224090995737",
+        "date": "2025-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "이 케이크로 말씀드리면 아주대병원 근처 '듀커플'DU COUPLE 아주대본점 디저트 맛집",
+        "url": "https://blog.naver.com/hey_mune/224127972207",
+        "date": "2025-12-30",
+        "src": "블로그"
+       },
+       {
+        "text": "DU COUPLE 아주대본점 신상 케이크 리뷰 듀큐풀 듀쿠플 듀커플 듀크풀",
+        "url": "https://blog.naver.com/vitaminse0/223258258082",
+        "date": "2023-11-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 8,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p18zkjxy",
+    "name": "디딤스터디카페 워크라운지 아주대점",
+    "category": "카페,디저트>스터디카페",
+    "address": "경기도 수원시 영통구 월드컵로193번길 7 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.278798,
+    "lng": 127.044742,
+    "dist": 523,
+    "desc": "",
+    "reviews": {
+     "blog": 10,
+     "cafe": 2,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 9,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "[ 아주대 스터디카페 추천 ] 디딤스터디카페 24시간 이용 후기 (가격,",
+        "url": "https://blog.naver.com/seafood_go/224451226675",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[디딤스터디카페 워크라운지] 수원 아주대 24시간 스터디 카페 노트",
+        "url": "https://blog.naver.com/ygbb1043/224314103335",
+        "date": "2026-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "디딤스터디카페 워크라운지 아주대점 24시간연중무휴 위치 디딤스터디카페 워크라운지 아주대점 외관 디딤스터디카페 워크라운지 아주대점 외관입니다 아…",
+        "url": "https://blog.naver.com/siwan0322/224339752707",
+        "date": "2026-07-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "수원 아주대 스터디카페 노트북 가능한 디딤스터디카페 워크라운지",
+        "url": "https://blog.naver.com/siwan0322/224339752707",
+        "date": "2026-07-08",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 카공족이 카페 대신 가는 곳 디딤 스터디카페",
+        "url": "https://blog.naver.com/banpodonggrandma/224339639302",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "카공족 아주대삼거리 아주대 정문과 가까운 워크라운지 스터디카페로 디딤스터디카페가 있습니다",
+        "url": "https://blog.naver.com/seafood_go/224456281440",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "논문없이졸업 #대학원수강신청 #공강 #우주공강 #4시간공강 #공강보내기 #스터디카페 #아주대 #아주대학교 #아주대스터디카페 #아주대근처 #디딤…",
+        "url": "https://blog.naver.com/truereviews/224401759332",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "종강을 맞이하며 이번 학기 기말고사 공부위해 방문했던 아주대 근처 스터디 카페 :) #디딤스터디카페 #디딤스터디카페워크라운지 아주대 바로 근처…",
+        "url": "https://blog.naver.com/winewithsoo/224323874864",
+        "date": "2026-06-22",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 아주대 근처라 보통 대학생들이 많이 이용할 것 같고",
+        "url": "https://blog.naver.com/kkk20s/224336290834",
+        "date": "2026-07-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 1,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pyjvoka",
+    "name": "카페 라파즈",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 152 지하1층,1층",
+    "tel": "",
+    "link": "https://smartstore.naver.com/lapaz",
+    "lat": 37.294025,
+    "lng": 127.055749,
+    "dist": 1461,
+    "desc": "",
+    "reviews": {
+     "blog": 5186,
+     "cafe": 11688,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교 카페거리의 분위기 좋은 카페 카페 라파즈 조용하게 보내기 좋았던 감성카페 솔직 후기 :-) 카페 라파즈 주 소 : 경기 수원시 영토구 센…",
+        "url": "https://blog.naver.com/dlwnsrl0819/224361941838",
+        "date": "2026-08-03",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 기본에 충실한 커피까지 딱 “조용히 좋은 카페”라는 표현이 어울리는 곳 다음에는",
+        "url": "https://blog.naver.com/kbeauty_n/224234153789",
+        "date": "2026-03-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#카페라파즈#광교카페거리#광교카페#원두맛집#커피맛집#광교핸드드립#수원감성카페#광교데이트코스#조용한카페추천#광교로스터리카페#아지트#분위기맛집",
+        "url": "https://blog.naver.com/b_0__0_b/224225691254",
+        "date": "2026-03-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#카페라파즈 #광교카페추천 #광교카페거리 #아이스바닐라라떼 #아바라 #수원카페#수원힐링카페 #광교힐링카페 #광교데이트 #수원식물카페 #수원카페…",
+        "url": "https://blog.naver.com/whitehouse_suwon/224284134565",
+        "date": "2026-05-13",
+        "src": "블로그"
+       },
+       {
+        "text": "#광교카페거리 #광교카페 #광교카페거리카페 #광교카페추천 #광교카페거리주차 #드립커피 #수원드립커피 #광교드립커피 #영통드립커피 #광교라파즈 …",
+        "url": "https://blog.naver.com/hong_e___/224277761001",
+        "date": "2026-05-07",
+        "src": "블로그"
+       },
+       {
+        "text": "#카페라파즈#광교카페거리#광교카페#원두맛집#커피맛집#광교핸드드립#수원감성카페#광교데이트코스#조용한카페추천#광교로스터리카페#아지트#분위기맛집",
+        "url": "https://blog.naver.com/b_0__0_b/224225691254",
+        "date": "2026-03-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 28,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p15l0u0",
+    "name": "아미스타",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 80-3",
+    "tel": "",
+    "link": "",
+    "lat": 37.29421,
+    "lng": 127.051466,
+    "dist": 1295,
+    "desc": "",
+    "reviews": {
+     "blog": 76932,
+     "cafe": 63135,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[동대문 데이트] DDP 근처 동대문셀프사진관 :: 아미스타 스튜디오 |",
+        "url": "https://blog.naver.com/meteor14/224242046906",
+        "date": "2026-04-06",
+        "src": "블로그"
+       },
+       {
+        "text": "동대문셀프사진관 아미스타 스튜디오 결혼기념일 사진 대성공",
+        "url": "https://blog.naver.com/ddoyoungkk/224246650348",
+        "date": "2026-04-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 34,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1a9oxav",
+    "name": "오봉베르",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 142 지하1층 오봉베르",
+    "tel": "",
+    "link": "https://www.instagram.com/au_bonbeurre/",
+    "lat": 37.293918,
+    "lng": 127.055148,
+    "dist": 1420,
+    "desc": "",
+    "reviews": {
+     "blog": 3776,
+     "cafe": 534,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "식사 후 커피와 디저트를 곁들이는 ❣️광교 데이트 코스로도 추천하는데요",
+        "url": "https://blog.naver.com/jj_moment/224497546917",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 카페거리 바게트 맛집 블랑제리 오봉베르 다녀왔어요 광교 카페거리에서 호똥꾸와 데이트하기로 했는데 여기 어때요",
+        "url": "https://blog.naver.com/eat_the_best/224440323393",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "요즘 날씨도 선선해서 주말에 데이트 겸 다녀왔는데 일단 가게",
+        "url": "https://cafe.naver.com/b00k2012/1449741",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "광교카페거리 크로아상 베이커리 디저트 맛집 카페 오봉베르 주차",
+        "url": "https://blog.naver.com/dailymoon_d/224433718547",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "•광교카페거리• 오 봉 베 르 광교 카페거리에 크로와상이 맛있는 오봉베르카페 빵이 맛있다면 어디든 가는 우리 정자매 ㅋㅋ 출동 들어서자마자 풍…",
+        "url": "https://cafe.naver.com/realsuwon/22323",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 24,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1cyfapw",
+    "name": "스타벅스 수원광교점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 (이의동) 광교c1호반베르디움",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.290262,
+    "lng": 127.049762,
+    "dist": 832,
+    "desc": "",
+    "reviews": {
+     "blog": 18695,
+     "cafe": 4208,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#광교스타벅스 #광교스타벅스41층 #스타벅스광교SK뷰레이크41F점 #광교카페 #광교카페추천 #수원뷰맛집 #수원카페추천 #광교호수공원카페 #수원…",
+        "url": "https://blog.naver.com/shubung/224475025790",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "41층에서 즐기는 스타벅스 커피 한 잔의 여유 #광교카페추천 #광교스타벅스 #광교스타벅스주차 #원천호수뷰 #광교41층카페 #수원스타벅스 #광교…",
+        "url": "https://blog.naver.com/wonchul_lee/224458681429",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "연인신혼 추천픽 113 스타벅스 광교SK41F점",
+        "url": "https://cafe.naver.com/idolschoolbot/391",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 30,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pc6j8dx",
+    "name": "아티제 수원광교점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 A115~119호",
+    "tel": "",
+    "link": "https://www.cafeartisee.com/",
+    "lat": 37.289763,
+    "lng": 127.050458,
+    "dist": 809,
+    "desc": "",
+    "reviews": {
+     "blog": 855,
+     "cafe": 78,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
+      "q": [
+       {
+        "text": "광교 아브뉴프랑 아티제 케이크 맛집 베이커리 카페 디저트 추천 스",
+        "url": "https://blog.naver.com/jh95_kim/224425816749",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "좋아한다면 아티제로 가보세요☺️ #아티제광교점 #광교아브뉴프랑 #애플망고빙수 #광교카페 #여름빙수맛집",
+        "url": "https://blog.naver.com/tiyaworld/224380234517",
+        "date": "2026-08-16",
+        "src": "블로그"
+       },
+       {
+        "text": "아티제는 케이크가 맛있기로 유명해요",
+        "url": "https://blog.naver.com/dingding486/224323503590",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "주차는 넓고 편했습니다",
+        "url": "https://blog.naver.com/ibomeum/224478989559",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "아티제 수원광교점은 홀도 넓어서 빵과 커피로 브런치하러와도 좋을듯함",
+        "url": "https://blog.naver.com/bh081127/224476088517",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "들어갔더니 너무 넓어서 깜짝 놀랐다^^;;; 아티제 좋아해서 예전에 케익 엄청 사먹었는데",
+        "url": "https://blog.naver.com/chocolatementa/223830057343",
+        "date": "2025-04-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 19,
+      "fit": 10,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p8tf0js",
+    "name": "폴 바셋 광교엘포트몰점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 영통구 광교중앙로 145 광교엘포트아이파크 1층",
+    "tel": "",
+    "link": "https://www.baristapaulbassett.co.kr/Index.pb",
+    "lat": 37.287421,
+    "lng": 127.058432,
+    "dist": 1182,
+    "desc": "",
+    "reviews": {
+     "blog": 764,
+     "cafe": 58,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "5룸 오피스텔",
+        "url": "https://cafe.naver.com/kig/16783476",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "5룸 오피스텔",
+        "url": "https://cafe.naver.com/jaegebal/3720543",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "5룸 오피스텔",
+        "url": "https://cafe.naver.com/kig/16819944",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "웨이팅 없이",
+        "url": "https://blog.naver.com/pinksummer777/224444850394",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 광교 국밥 맛집 [순대실록] 광교 엘포트몰점 (웨이팅",
+        "url": "https://blog.naver.com/o9o9o9__/224435528382",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅해도 또 가는 가성비 단골",
+        "url": "https://blog.naver.com/pinksummer777/224458983163",
+        "date": "2026-10-30",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "폴 바셋 멤버십 충전은 해당되지 않습니다",
+        "url": "https://cafe.naver.com/kundalba/801",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "폴 바셋 멤버십 충전은 해당되지 않습니다",
+        "url": "https://cafe.naver.com/joonggonara/1123080971",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "방문 장소: 폴바셋 광교엘포트몰점 (매장이 넓고 주차 지원이 편리함) 주문 메뉴: [폴바셋신메뉴] 유자그릭요거트아이스크림 토핑컵 & 블루베리 …",
+        "url": "https://blog.naver.com/pinksummer777/224437845001",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘 소개할 곳은 광교중앙역 인근에 위치한 광교에서 짬뽕으로 핫플레이스로 알려질만큼 찐 맛집 짬뽕지존 광교엘포트몰이에요 매장도 넓어서 가족 외…",
+        "url": "https://blog.naver.com/water_beean/224453559274",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "일품인 '폴바셋'부터 가성비 최고 '메가커피'",
+        "url": "https://blog.naver.com/ggsmartneuro/224243158982",
+        "date": "2026-04-06",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅해도 또 가는 가성비 단골",
+        "url": "https://blog.naver.com/pinksummer777/224458983163",
+        "date": "2026-10-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 콘센트 자리가 있다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 18,
+      "fit": 16,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p9igl95",
+    "name": "공본스터디카페 수원우만센터",
+    "category": "음식점>스터디카페",
+    "address": "경기도 수원시 팔달구 중부대로 157 3층",
+    "tel": "",
+    "link": "https://blog.naver.com/goyo_1991",
+    "lat": 37.278105,
+    "lng": 127.033597,
+    "dist": 1250,
+    "desc": "",
+    "reviews": {
+     "blog": 66,
+     "cafe": 0,
+     "latest": "2026-10-02"
+    },
+    "studentPosts": 15,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "공부하기 좋은 환경 아주대 스터디카페 공본스터디카페 동수원센터",
+        "url": "https://blog.naver.com/mannung100/223055763893",
+        "date": "2023-03-26",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 스터디카페 공부하기 좋은 공본스터디카페 동수원센터",
+        "url": "https://blog.naver.com/mlikjoayo/222969629160",
+        "date": "2022-12-29",
+        "src": "블로그"
+       },
+       {
+        "text": "#아주대 스터디카페 #우만동 스터디카페 #우만동 독서실 요즘 공부하러 다들 어디러가세요",
+        "url": "https://blog.naver.com/ondal04861/222979707449",
+        "date": "2023-01-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "경기 수원시 팔달구 중부대로 157 3층 24시간 영업 0507-1364-4821 공본스터디카페 후기 입니다",
+        "url": "https://blog.naver.com/eunheelee517/222981822502",
+        "date": "2023-01-11",
+        "src": "블로그"
+       },
+       {
+        "text": "공본스터디카페 동수원센터 경기 수원시 팔달구 중부대로 157 3층 (우만동 153-20) 010-****-**** 영업시간 : 24시간 연중무…",
+        "url": "https://blog.naver.com/baeksungane/223033238758",
+        "date": "2023-03-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "넓고 깨끗해서 많은 분들이 찾는",
+        "url": "https://blog.naver.com/yuwlsfks/222981717090",
+        "date": "2023-01-11",
+        "src": "블로그"
+       },
+       {
+        "text": "내부 공간도 넓고 특히",
+        "url": "https://blog.naver.com/pgh7092/222970232463",
+        "date": "2022-12-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 2,
+      "fit": 17,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p130s3t4",
+    "name": "퍼스트크랙",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 에듀타운로 101 에듀하임1309 상가 102동 108호",
+    "tel": "",
+    "link": "http://www.instagram.com/first_crack_cafe",
+    "lat": 37.289777,
+    "lng": 127.045209,
+    "dist": 715,
+    "desc": "",
+    "reviews": {
+     "blog": 203,
+     "cafe": 44,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 3,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교중앙카페 이의동조용한카페 퍼스트크랙 후기",
+        "url": "https://blog.naver.com/hzuzu9010/224393635800",
+        "date": "2026-08-28",
+        "src": "블로그"
+       },
+       {
+        "text": "이의동카페 조용한카페에서 분위기 내고 싶을때 퍼스트크랙",
+        "url": "https://blog.naver.com/straigtjoy/224397247152",
+        "date": "2026-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "☕️ 퍼스트크랙 경기 수원시 영통구 에듀타운로 101 에듀하임1309 102동 108호 ✔️ 복층 공간 ✔️ 주차 가능 ✔️ 파니니 & 디저트…",
+        "url": "https://blog.naver.com/graceja502/224378370122",
+        "date": "2026-08-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "수원 광교 카페 노트북 하기 좋은 퍼스트크랙 주차 가능",
+        "url": "https://blog.naver.com/mellie_/224104565548",
+        "date": "2025-12-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[광교카페/퍼스트크랙] 카공하러 왔다가 라떼에 반해",
+        "url": "https://blog.naver.com/manchudakchu/224211495396",
+        "date": "2026-03-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 7,
+      "fit": 14,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "psipwny",
+    "name": "트레저가든",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 팔달구 중부대로 181 2층 트레저가든",
+    "tel": "",
+    "link": "http://pf.kakao.com/_xmRQYG",
+    "lat": 37.277555,
+    "lng": 127.036244,
+    "dist": 1084,
+    "desc": "",
+    "reviews": {
+     "blog": 3862,
+     "cafe": 1176,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1ig04hj",
+    "name": "카페메이븐 광교",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 에듀타운로 17 104호 메이븐 더 테라스 광교",
+    "tel": "",
+    "link": "https://smartstore.naver.com/",
+    "lat": 37.284577,
+    "lng": 127.052467,
+    "dist": 581,
+    "desc": "",
+    "reviews": {
+     "blog": 2163,
+     "cafe": 116,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "카페메이븐 광교 브런치 맛있고 예쁜 데이트 카페 추천 / 주차 가능",
+        "url": "https://blog.naver.com/tgqmffhrm/224411782676",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "참여해보세요 #광교카페 #광교카페추천 #카페메이븐광교 #광교중앙역카페 #광교브런치 #광교브런치카페 #광교디저트 #광교디저트카페 #광교맛집 #광…",
+        "url": "https://blog.naver.com/coiner_/224454503161",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광교데이트 광교모임",
+        "url": "https://blog.naver.com/kelly8882/224421345683",
+        "date": "2026-09-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 20,
+      "fit": 3,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p5xn5e2",
+    "name": "디어스윗랩",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 154 1층",
+    "tel": "",
+    "link": "https://youtube.com/@dearsweetlab",
+    "lat": 37.294044,
+    "lng": 127.055895,
+    "dist": 1470,
+    "desc": "",
+    "reviews": {
+     "blog": 2136,
+     "cafe": 152,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 20,
+      "q": [
+       {
+        "text": "광교 디어스윗랩 광교디저트맛집 광교브런치카페추천",
+        "url": "https://blog.naver.com/e_e_u_/224478595725",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "초코 마카롱과 커피 즐기기 좋은 카페",
+        "url": "https://blog.naver.com/yougo00_/224452518563",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 광교카페거리 디어스윗랩 분위기 좋은 디저트 맛집 추천 +애견",
+        "url": "https://blog.naver.com/jo_ohk/224488523796",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "몇 주 전에 이전 오픈한 디어스윗랩 고양이들도 수시로 지나다니고 너무 좋아요 요즘 매주 가는 중 오늘은 추석 당일이라 아침에는 다들 바쁘실 줄…",
+        "url": "https://cafe.naver.com/hee11974/1090862",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "더현대 디어스윗랩 팝업/ 한정선 두바이 찹쌀떡 웨이팅 & 구매후기",
+        "url": "https://cafe.naver.com/amateurmagician/79453",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "요즘 더현대 지하2층 팝업 행사장 중 가장 핫 한 곳이라는 디어스윗랩 웨이팅 후기입니다",
+        "url": "https://cafe.naver.com/checkincafe/138273",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p13xqisi",
+    "name": "피크닉타이거 수원광교점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 센트럴타운로 107 광교월드스퀘어 1층 89호",
+    "tel": "",
+    "link": "https://www.instagram.com/picnic_tiger",
+    "lat": 37.292254,
+    "lng": 127.047761,
+    "dist": 998,
+    "desc": "",
+    "reviews": {
+     "blog": 617,
+     "cafe": 16,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 9,
+      "q": [
+       {
+        "text": "광교 카페 분위기 좋은 디저트 맛집 피크닉타이거 수원광교점",
+        "url": "https://blog.naver.com/trust__no_1/224117906940",
+        "date": "2025-12-21",
+        "src": "블로그"
+       },
+       {
+        "text": "수플레 디저트 맛집",
+        "url": "https://blog.naver.com/note_and/224207251161",
+        "date": "2026-03-06",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 광교 디저트 맛집 카페 '피크닉타이거' l 곰돌이 수플레 팬케",
+        "url": "https://blog.naver.com/lsjsu1241/224199123108",
+        "date": "2026-02-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[ 수원 광교 데이트 수플레 맛집 ] 피트닉 타이거 / 수플레+커피 세트",
+        "url": "https://blog.naver.com/be___yj/224201490763",
+        "date": "2026-03-02",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트 추천 카페 /",
+        "url": "https://blog.naver.com/note_and/224207251161",
+        "date": "2026-03-06",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘의 디저트 맛집을 소개합니다^^ 데이트의 성지이기도 한데요",
+        "url": "https://cafe.naver.com/iliveincan/174600",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pw917mu",
+    "name": "플라잉스콘 아브뉴프랑광교점",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 1층 B127-1호",
+    "tel": "",
+    "link": "",
+    "lat": 37.290094,
+    "lng": 127.050934,
+    "dist": 862,
+    "desc": "",
+    "reviews": {
+     "blog": 745,
+     "cafe": 8,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "#플라잉스콘 #플라잉스콘아브뉴프랑광교점 #광교카페 #광교아브뉴프랑 #광교스콘맛집 #광교디저트 #광교베이커리 #광교중앙역카페 #수원카페추천 #스…",
+        "url": "https://blog.naver.com/gomibread/224449383971",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 데이트 아브뉴프랑 어디가 맛있을까",
+        "url": "https://blog.naver.com/hongongho/224338251879",
+        "date": "2026-07-06",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트추천",
+        "url": "https://blog.naver.com/keysuccess/224358683142",
+        "date": "2026-07-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 17,
+      "fit": 3,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p5yw2c",
+    "name": "투썸플레이스 광교엘포트점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 영통구 광교중앙로 145",
+    "tel": "",
+    "link": "",
+    "lat": 37.287244,
+    "lng": 127.058241,
+    "dist": 1159,
+    "desc": "",
+    "reviews": {
+     "blog": 250,
+     "cafe": 18,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교카페 | 광교노트북 카페추천",
+        "url": "https://blog.naver.com/standbee/223232848845",
+        "date": "2023-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "좋다 투썸 엘포트점은 매장도 엄청크다 왼쪽에도 자리가 이렇게 많은데 입구 오른쪽으로도 좌석이 많다 항상 카공족으로 꽉차는 투썸 들어가면 키오스…",
+        "url": "https://blog.naver.com/nining-/223789795237",
+        "date": "2025-03-09",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘 카공은 투썸플레이스 광교 엘포트점",
+        "url": "https://blog.naver.com/sidejob200/223549556698",
+        "date": "2024-08-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교 엘포트몰 1층에 위치한 투썸이에요 투썸이 원래 다 크긴 하지만 여기도 매장이 넓었습니다",
+        "url": "https://blog.naver.com/life-_-designer/224296948594",
+        "date": "2026-05-26",
+        "src": "블로그"
+       },
+       {
+        "text": "엘포트 내부에 있는 카페들 대부분이 엄청 넓은 공간은 아니지만 투썸의 경우 내부가 직사각형으로 길고 은근",
+        "url": "https://blog.naver.com/luv_din_life/223327483357",
+        "date": "2024-01-19",
+        "src": "블로그"
+       },
+       {
+        "text": "좋다 투썸 엘포트점은 매장도 엄청크다 왼쪽에도 자리가 이렇게 많은데 입구 오른쪽으로도 좌석이 많다 항상 카공족으로 꽉차는 투썸 들어가면 키오스…",
+        "url": "https://blog.naver.com/nining-/223789795237",
+        "date": "2025-03-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "2차로 투썸가서 빙수 시리즈 뽀개고 왔습니다ㅎㅎ 매년 빙수 맛집으로 사랑받는 투썸플레이스의 빙수 라인업을 비교해볼게요",
+        "url": "https://blog.naver.com/7kori7/224317895740",
+        "date": "2026-06-16",
+        "src": "블로그"
+       },
+       {
+        "text": "광교에 케이크 맛집 있을까요",
+        "url": "https://cafe.naver.com/hee11974/1003834",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 9,
+      "fit": 17,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "pjygi3r",
+    "name": "스타벅스 광교엘포트R점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 영통구 광교중앙로 145 (이의동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.286995,
+    "lng": 127.057782,
+    "dist": 1111,
+    "desc": "",
+    "reviews": {
+     "blog": 507,
+     "cafe": 46,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "아직 모르겠네요 솔직 후기 ✔️ 좋았던 점 좌석 종류가 다양해서 선택폭 넓음 바 테이블 넓어서 노트북",
+        "url": "https://blog.naver.com/bloghajiyeon/224225398432",
+        "date": "2026-03-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원/광교]스타벅스 엘포트몰R점 주차하기 편하고 매장도 넓어서",
+        "url": "https://blog.naver.com/samantha0729/223698273672",
+        "date": "2024-12-18",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 쾌적한 매장에 맛있는 라떼커피",
+        "url": "https://cafe.naver.com/naverplace/2416",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "카공하기에도 좋은 테이블도 있어서 노트북 가지고 자주 방문하는 것 같다 입구 쪽에 있는 큰 테이블에는 콘센트도 있어서 충전하기에도 좋고 책상",
+        "url": "https://blog.naver.com/yunpark31/224409568285",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "아직 모르겠네요 솔직 후기 ✔️ 좋았던 점 좌석 종류가 다양해서 선택폭 넓음 바 테이블 넓어서 노트북",
+        "url": "https://blog.naver.com/bloghajiyeon/224225398432",
+        "date": "2026-03-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 11,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p15omyuf",
+    "name": "스타벅스 동수원DT점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 팔달구 중부대로 161 (우만동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.278052,
+    "lng": 127.033912,
+    "dist": 1228,
+    "desc": "",
+    "reviews": {
+     "blog": 442,
+     "cafe": 81,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 4,
+      "q": [
+       {
+        "text": "매장 정말 넓고 자리도 많죠",
+        "url": "https://blog.naver.com/ampm-damda/224364376653",
+        "date": "2026-08-01",
+        "src": "블로그"
+       },
+       {
+        "text": "갔습니다 스타벅스 동수원DT점 모습 DT가 Drive Through였네요 ㅎㅎ 계산대에서 문자 보여드리고 1잔 추가해서 주문했습니다 아메리카노…",
+        "url": "https://blog.naver.com/msbjh1234/221429954986",
+        "date": "2018-12-29",
+        "src": "블로그"
+       },
+       {
+        "text": "실내도 굉장히 넓고 자리도 많아서 다른사람 방해 받지 않고 대화할 수 있더라구요~ 서울,강남점 같은곳은 옆사람과 대화하는 기분이예요",
+        "url": "https://blog.naver.com/erinstudio/220762761966",
+        "date": "2016-07-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대기 시간에 내",
+        "url": "https://blog.naver.com/785lmjl8/223681720315",
+        "date": "2024-12-04",
+        "src": "블로그"
+       },
+       {
+        "text": "음료살때도 항상 줄서고~ ㅋ인테리어도",
+        "url": "https://blog.naver.com/erinstudio/220762761966",
+        "date": "2016-07-15",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 10,
+      "fit": 3,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "psk4s7e",
+    "name": "그랜마스 광교점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 96 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.293803,
+    "lng": 127.052431,
+    "dist": 1288,
+    "desc": "",
+    "reviews": {
+     "blog": 561,
+     "cafe": 29,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "곳을 찾는 가족 ️식사와 커피를 한 번에 해결하고 싶은 분 #그랜마스광교점 #그랜마스광교카페거리점 #광교맛집 #광교브런치 #광교카페거리맛집 #…",
+        "url": "https://blog.naver.com/gomibread/224445628435",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "후기였습니다 :) #광교카페거리맛집 #광교브런치맛집 #광교카페추천 #그랜마스광교점 #광교데이트 #수원브런치맛집 #광교맛집 #광교카페거리 #수원…",
+        "url": "https://blog.naver.com/kjs1039/224353238487",
+        "date": "2026-07-21",
+        "src": "블로그"
+       },
+       {
+        "text": "오랜만에 남자친구와 광교 데이트 하면서 카페거리에 있는 그랜마스에 다녀왔어요 늦은 점심이어서 간단하게 브런치 먹으러 왔답니다",
+        "url": "https://blog.naver.com/keisya00/224450857856",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "클럽샌드위치/애플브리파니니 ✔️영업시간 매일 09:00-19:30 ✔️주차 근처 노상 주차 ✔️위치 매장/주차/웨이팅 그랜마스 광교점은 광교 …",
+        "url": "https://blog.naver.com/miniggom/224235424814",
+        "date": "2026-03-31",
+        "src": "블로그"
+       },
+       {
+        "text": "어제 2시간 웨이팅 실화인가요",
+        "url": "https://cafe.naver.com/hee11974/929482",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 12,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p1j03a52",
+    "name": "홍종흔베이커리 광교엘포트점",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 수원시 영통구 광교중앙로 145 1층",
+    "tel": "",
+    "link": "http://www.hjhbakery.com/",
+    "lat": 37.287215,
+    "lng": 127.058218,
+    "dist": 1156,
+    "desc": "",
+    "reviews": {
+     "blog": 608,
+     "cafe": 18,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p59l7ky",
+    "name": "YMMD 와이엠엠디 [본점]",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 144 지하1층 와이엠엠디",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_ymmd",
+    "lat": 37.293901,
+    "lng": 127.055273,
+    "dist": 1425,
+    "desc": "",
+    "reviews": {
+     "blog": 185,
+     "cafe": 1,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광교 가볼만한곳 데이트코스 크리스마스 카페",
+        "url": "https://blog.naver.com/dearest_dain/224468180684",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "#광교호수공원카페 #광교카페추천 #광교호수공원흑임자라떼 #YMMD흑임자라떼 #광교호수공원데이트",
+        "url": "https://blog.naver.com/yamclog/224453957343",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[광교] YMMD 와이엠엠디 본점 카페거리 데이트 고양이 카페",
+        "url": "https://blog.naver.com/dal_quoise/224355099322",
+        "date": "2026-07-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "[광교카페] 광교 카페거리 반려동물 동반가능한 유럽 분위기의 조용",
+        "url": "https://blog.naver.com/san_hahahoho/224475310465",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "me/F6QWBBAQ : #고양이카페 #냥이있는카페 #조용한카페 #카페라떼",
+        "url": "https://blog.naver.com/skdltmrkd31/224373336993",
+        "date": "2026-08-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 있어요",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 3,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "pcqfh52",
+    "name": "스타벅스 광교갤러리아9F점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 수원시 영통구 광교중앙로 124 갤러리아 광교 9층 (하동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.285343,
+    "lng": 127.057235,
+    "dist": 1011,
+    "desc": "",
+    "reviews": {
+     "blog": 204,
+     "cafe": 38,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "넓고 자리가 넉넉하다",
+        "url": "https://blog.naver.com/pasta--/224115950553",
+        "date": "2025-12-19",
+        "src": "블로그"
+       },
+       {
+        "text": "오래전 다녀왔는데 올려봅니다 광교 갤러리아점 2곳 먼저 9F점 스벅입니다 자리가 넓고 탁 트인건 좋으나 분위기는",
+        "url": "https://cafe.naver.com/byulstars/31502",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p1flw2x5",
+    "name": "면식당 아주대점",
+    "category": "음식점>일식>일식당",
+    "address": "경기도 수원시 팔달구 아주로47번길 13 1층 면식당 아주대점",
+    "tel": "",
+    "link": "https://면식당.com",
+    "lat": 37.278967,
+    "lng": 127.043006,
+    "dist": 561,
+    "desc": "",
+    "reviews": {
+     "blog": 13418,
+     "cafe": 495,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 49,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비 제대로",
+        "url": "https://blog.naver.com/daaaaseul/224322472834",
+        "date": "2026-06-21",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 맛집 가성비 담이랑샤브칼국수 주차 가능",
+        "url": "https://blog.naver.com/pmina0610/224441970616",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "우만동 맛집 마차이짬뽕｜가성비 좋은 짬뽕",
+        "url": "https://blog.naver.com/wifi-traveller/224424205322",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "푸짐한 즉석 야채떡볶이 맛집",
+        "url": "https://blog.naver.com/gksgmldus27/224459031731",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "아메리카노 리필되는 아주대 디저트",
+        "url": "https://blog.naver.com/tyami/224492236119",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원/우만동] 양이 많은 24시간 국수 맛집 아주대 큰집멸치국수 내",
+        "url": "https://blog.naver.com/ildong-2/224485840797",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "#아주대맛집 #아주대술집 #아주대쌀국수 #아주대베트남음식 #아주대늦게까지하는술집 #아주대점심 #아주대저녁 #아주대대관 #아주대개강총회장소 #아…",
+        "url": "https://blog.naver.com/pearlpearlo/224475376728",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 맛집 점심 술집 현지 베트남 맛집 마담하오 새벽3시까지 운",
+        "url": "https://blog.naver.com/baristaseok88/224465045339",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원/우만동] 양이 많은 24시간 국수 맛집 아주대 큰집멸치국수 내",
+        "url": "https://blog.naver.com/ildong-2/224485840797",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "요약 아주대 근처에 위치한 넓고 쾌적한 카공",
+        "url": "https://blog.naver.com/tyami/224492236119",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "면이 넓고",
+        "url": "https://blog.naver.com/pmina0610/224441970616",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "매장도 엄청 넓고",
+        "url": "https://blog.naver.com/nmgi2/224465139450",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "수원돈부리 #아주대점심 #아주대저녁 #아주대학생맛집 #아주대혼밥 #수원규동 #수원차슈동 #소고기덮밥 #일본가정식 #수원일식당",
+        "url": "https://blog.naver.com/haeyeon8711/224465286834",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "#아주대맛집 #아주대술집 #아주대쌀국수 #아주대베트남음식 #아주대늦게까지하는술집 #아주대점심 #아주대저녁 #아주대대관 #아주대개강총회장소 #아…",
+        "url": "https://blog.naver.com/pearlpearlo/224475376728",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 90,
+     "parts": {
+      "pop": 30,
+      "fit": 23,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1cmsm8o",
+    "name": "빕스 아주대점",
+    "category": "음식점>패밀리레스토랑",
+    "address": "경기도 수원시 팔달구 중부대로 233",
+    "tel": "",
+    "link": "http://www.ivips.co.kr/",
+    "lat": 37.275758,
+    "lng": 127.041636,
+    "dist": 934,
+    "desc": "",
+    "reviews": {
+     "blog": 3555,
+     "cafe": 1100,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 49,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "수원 빕스 아주대점 추석 가족외식 후기｜샐러드바 주차 웨이팅",
+        "url": "https://blog.naver.com/30dae_sinbu/224422734123",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "빕스 광교점 후기 :: 주말 디너 가격 및 웨이팅",
+        "url": "https://blog.naver.com/jjh901108/224470074855",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "수원역은 오늘 웨이팅이 종료됐더라구여 ㅠ",
+        "url": "https://cafe.naver.com/byungs94/7815227",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "VIPS 아주대점 경기 수원시 팔달구 중부대로 233 운영시간 매일 10:30-22:00 주차 가능 vips 아주대점은 단독 건물로 운영되고 …",
+        "url": "https://blog.naver.com/hhh3575711/224403696816",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "전체적으로 저희가 방문한 VIPS 수원 아주대점은 매장이 넓고 컸는데요~ 단체석도 많고 예약시에는 행사나",
+        "url": "https://blog.naver.com/yolodreamer-/224475582451",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전체적으로 저희가 방문한 VIPS 수원 아주대점은 매장이 넓고 컸는데요~ 단체석도 많고 예약시에는 행사나",
+        "url": "https://blog.naver.com/yolodreamer-/224475582451",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "▣ 여기는 별도의 단체석",
+        "url": "https://blog.naver.com/park1011334/224489640169",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "이유가 폭립 무한리필때문이라던데",
+        "url": "https://cafe.naver.com/swmom/318033",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": ") (아주대 빕스에서 무한리필 해주는 폭립)",
+        "url": "https://cafe.naver.com/happycamper9/2460",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 75,
+     "parts": {
+      "pop": 28,
+      "fit": 13,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1dy58kb",
+    "name": "사랑집",
+    "category": "음식점>한식",
+    "address": "경기도 수원시 팔달구 아주로39번길 18-7 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.278855,
+    "lng": 127.042722,
+    "dist": 584,
+    "desc": "",
+    "reviews": {
+     "blog": 50992913,
+     "cafe": 25177508,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "홍대 방어 맛집 핫플 바다회사랑 서교점 오픈런 웨이팅 후기 데이트",
+        "url": "https://blog.naver.com/earthsun99/224497300868",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "전라도 정읍 또간집 김치찜 맛집 아들딸사랑한다 주말 점심 웨이팅",
+        "url": "https://blog.naver.com/kyunghj9742/224484654664",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p17fdnr",
+    "name": "맥도날드 수원아주대점",
+    "category": "양식>햄버거",
+    "address": "경기도 수원시 영통구 아주로 46 아록빌딩 1층",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 37.278919,
+    "lng": 127.04399,
+    "dist": 529,
+    "desc": "",
+    "reviews": {
+     "blog": 1575,
+     "cafe": 120,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 47,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 5,
+      "q": [
+       {
+        "text": "#아주대학생",
+        "url": "https://blog.naver.com/mygym_fitness/224485970830",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "#아주대학생",
+        "url": "https://blog.naver.com/mygym_fitness/224467642375",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "#아주대학생",
+        "url": "https://blog.naver.com/mygym_fitness/224458239221",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아주대 중국집 마차이짬뽕 아주대점에서 가성비와 맛도 좋은 세트",
+        "url": "https://blog.naver.com/hjun96/224447351915",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대간식 #아주대디저트 #가성비카페 #대용량커피 #수원아주대카페",
+        "url": "https://blog.naver.com/healthypig7/224431393085",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 가고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 23,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1fzcw7v",
+    "name": "츠츠",
+    "category": "중식>중식당",
+    "address": "경기도 수원시 영통구 광교중앙로37번길 11 지하 1층 츠츠",
+    "tel": "",
+    "link": "",
+    "lat": 37.278742,
+    "lng": 127.051019,
+    "dist": 677,
+    "desc": "",
+    "reviews": {
+     "blog": 16021,
+     "cafe": 4348,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서울대입구역 맛집 혼밥 심야라멘멘토리 주차",
+        "url": "https://blog.naver.com/tkfkdgody859/224497972692",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 죽전 맛집 츠츠 ｜ 혼밥하기 좋은 고등어 오차즈케 먹어본 후",
+        "url": "https://blog.naver.com/0i4i2i0/224430294031",
+        "date": "2026-10-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 31,
+      "fit": 7,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "ptgsayn",
+    "name": "기울어진뚝배기 아주대점",
+    "category": "음식점>한식>국밥",
+    "address": "경기도 수원시 팔달구 아주로 45-7 1층 기뚝",
+    "tel": "",
+    "link": "https://www.threads.com/@gittook.aj",
+    "lat": 37.278839,
+    "lng": 127.043283,
+    "dist": 562,
+    "desc": "",
+    "reviews": {
+     "blog": 488,
+     "cafe": 3,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 31,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "아주대 혼밥 맛집 추천",
+        "url": "https://blog.naver.com/sopel_/224405941017",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 순대국 월드컵경기장 맛집 혼밥 가능 ｜기울어진뚝배기 아주",
+        "url": "https://blog.naver.com/s5ye_on/224406765574",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "가족 외식이나 혼밥 장소 찾는 날 방문하기 좋았던 우만동맛집 ‘기울어진뚝배기 아주대점’ 후기였어요",
+        "url": "https://blog.naver.com/olio37/224285625021",
+        "date": "2026-05-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "안녕하세요 오늘은 아주대 근처 맛집 기울어진 뚝배기 아주대점에 다녀왔어요 가성비 좋게 든든한 한 끼 너무 잘 먹고 왔어요 후기 남겨드릴게요",
+        "url": "https://blog.naver.com/habiii1117/224414679540",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 가성비 맛집｜기울어진 뚝배기 아주대점",
+        "url": "https://blog.naver.com/uni_8513/224403501570",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 국밥 & 김치찌개 맛집 :: 가성비와 포만감을 다 챙길 수",
+        "url": "https://blog.naver.com/kangtaeng1022/224474722094",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "기울어진뚝배기 아주대점 / 수원 국밥 밥 무한리필",
+        "url": "https://blog.naver.com/h2796/224416057603",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "역시 대학교 앞에 식당들이 먹을 것도 푸짐하고 가격도 착해요 ㅎㅎ 추운 겨울날 뜨끈한 뚝배기 식사하러 방문해보세요~",
+        "url": "https://blog.naver.com/kangtaeng1022/224474722094",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 국밥",
+        "url": "https://blog.naver.com/ajyang1/224321378760",
+        "date": "2026-06-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 8,
+      "fit": 21,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p199zueh",
+    "name": "본수원갈비",
+    "category": "한식>육류,고기요리",
+    "address": "경기도 수원시 팔달구 중부대로223번길 41",
+    "tel": "",
+    "link": "https://www.instagram.com/bonsuwon",
+    "lat": 37.27798,
+    "lng": 127.040711,
+    "dist": 765,
+    "desc": "",
+    "reviews": {
+     "blog": 184018,
+     "cafe": 32666,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수원맛집 본수원갈비 본점 갈비탕 솔직 맛 후기 웨이팅 주차 예약방",
+        "url": "https://blog.naver.com/lyckyanna/224483999216",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "가족 외식 수원 갈비 맛집 '본수원갈비' 내돈내산 후기 (주말 웨이팅",
+        "url": "https://blog.naver.com/doong-kong/224486419334",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅맛집",
+        "url": "https://blog.naver.com/dodo_unnie/224493284246",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "수원 / 본수원갈비 : 평일 점심에 즐기는 푸짐한 갈비탕",
+        "url": "https://blog.naver.com/begopa1092/224366294966",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "본수원갈비(502-8434)에서 푸짐한 갈비탕을 즐겼다",
+        "url": "https://cafe.naver.com/seoulnormal14th/2512",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1q0o5pa",
+    "name": "뚱보아저씨수제돈까스 아주대점",
+    "category": "음식점>일식>돈가스",
+    "address": "경기도 수원시 팔달구 아주로39번길 14 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ddung_don_ajou",
+    "lat": 37.278442,
+    "lng": 127.042934,
+    "dist": 615,
+    "desc": "",
+    "reviews": {
+     "blog": 877,
+     "cafe": 14,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 41,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "방문자 리뷰를 무려 5,000개 이상을 지닌 뚱보아저씨수제돈까스 아주대점은 가성비 좋은 왕돈까스로 유명한 아주대 근처 돈까스",
+        "url": "https://blog.naver.com/wlgus6909/224480575148",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 웨이팅 가성비맛집\" 뚱보아저씨 수제돈까스 아주대점 주차",
+        "url": "https://blog.naver.com/yhcong/224418578409",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 가성비 레전드 맛집 뚱보아저씨 수제돈까스 물비빔국수 꿀",
+        "url": "https://blog.naver.com/harvardtastelog/224442886896",
+        "date": "2026-10-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "재방문한 아주대 수제 왕돈까스 웨이팅 맛집",
+        "url": "https://blog.naver.com/gbakk/224473365030",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 웨이팅 가성비맛집\" 뚱보아저씨 수제돈까스 아주대점 주차",
+        "url": "https://blog.naver.com/yhcong/224418578409",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "돈까스 맛집 뚱보아저씨 주말 점심 웨이팅 공영주차",
+        "url": "https://blog.naver.com/mollylife/224496529158",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "3 아주대 근처 수제 돈까스 푸짐한 곳은",
+        "url": "https://blog.naver.com/hogoust/224483786566",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 한 끼와 뜻밖의 결혼기념일",
+        "url": "https://blog.naver.com/liferahy/224441132182",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "남으면 포장해갈수있게 도시락용기도있어요 포장은셀프랍니다 양도푸짐하고 맛도좋았던 뚱보아저씨수제돈가스 아주대점 후기였습니다 ㅎㅎ #아주대맛집 #뚱…",
+        "url": "https://blog.naver.com/starteh77/224412602609",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 16,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p62mya1",
+    "name": "오이탈리안",
+    "category": "음식점>이탈리아음식",
+    "address": "경기도 수원시 영통구 센트럴타운로 85",
+    "tel": "",
+    "link": "http://www.onfcompany.com",
+    "lat": 37.291642,
+    "lng": 127.050096,
+    "dist": 985,
+    "desc": "",
+    "reviews": {
+     "blog": 101096,
+     "cafe": 10304,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "라고ㅋㅋ 오이탈리안 예약 웨이팅 블루리본 맛집이라 사전에",
+        "url": "https://blog.naver.com/sun_glitter_97/224495681441",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 및 방문 팁 오이탈리안 광교본점은 쾌적한 식사 환경과 분위기",
+        "url": "https://blog.naver.com/daol37_/224447906811",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "주말 점심 식사를 하려면 거의 웨이팅이 있다고",
+        "url": "https://blog.naver.com/loveisallihave/224409602886",
+        "date": "2026-09-12",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "오이탈리안 내부 분위기 주방과 식사 공간이 완벽히 분리된 넓은 공간",
+        "url": "https://blog.naver.com/sun_glitter_97/224495681441",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "테이블마다 간격이 넓어서 맘에 듬 이탈리안 식당 답게 토마토 캔과 와인이 오브제로 많이 놓여있었다",
+        "url": "https://blog.naver.com/archivly/224457863232",
+        "date": "2026-10-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "분위기와 가성비 모두 잡은 이탈",
+        "url": "https://blog.naver.com/chloepique/224493772076",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "가격대가 저렴한 편은 아니고",
+        "url": "https://cafe.naver.com/poohstory/356073",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 33,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pxwlg77",
+    "name": "남도예찬",
+    "category": "한식>한정식",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 광교아브뉴프랑 1층 아띠존 C111",
+    "tel": "",
+    "link": "http://www.namdoyechan.com",
+    "lat": 37.29084,
+    "lng": 127.051629,
+    "dist": 964,
+    "desc": "",
+    "reviews": {
+     "blog": 27610,
+     "cafe": 2115,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "감사했어요 남도예찬이 후기도 좋고 리뷰도 많길래 예약했는데 매장이 크고 깔끔하더라구요 확실히 상견례는 조용한 룸식당을 고르는게 정석이였어요 저…",
+        "url": "https://cafe.naver.com/directwedding/9591956",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "광교아브뉴브랑에 있는 남도예찬 다녀왔어요 부모님 모시고 갈 한정식 찾고 있었는데 여기가 전 좌석이 룸이라 괜찮더라구요 그래서 예약하고 갔는데 …",
+        "url": "https://cafe.naver.com/suwongt/249055",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "오늘은 정갈하고 푸짐한 한정식을 프라이빗한 룸에서 여유롭게 즐길 수 있는",
+        "url": "https://blog.naver.com/ddurududu/224488009678",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "수원의 남도예찬입니다 코스요리로 먹었는데요 정말 맛나고 배부르게 먹고 왔네용 신선한 회가 먼저 나왔구요 제철음식인듯한 꼬막무침 정말 상큼달콤한…",
+        "url": "https://cafe.naver.com/gloseems4/3500",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 되고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 32,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pb1frnm",
+    "name": "불패양꼬치양갈비 본점",
+    "category": "중식>양꼬치",
+    "address": "경기도 수원시 영통구 중부대로 259 2층 204호",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/unbeatablelambskewersribsleg",
+    "lat": 37.274848,
+    "lng": 127.044545,
+    "dist": 958,
+    "desc": "",
+    "reviews": {
+     "blog": 671,
+     "cafe": 12,
+     "latest": "2026-10-03"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "양고기 양도 넉넉하게 나오니까 푸짐한 느낌이 들어요",
+        "url": "https://blog.naver.com/xub42n4komy/223991537061",
+        "date": "2025-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "원천동 양갈비 \"불패양꼬치양갈비 본점\" 무한리필 맛집",
+        "url": "https://blog.naver.com/a_z_ure/223361374641",
+        "date": "2024-02-22",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 수원 양갈비 맛집 불패양꼬치양갈비 본점을 소개합니다 저는 저녁식사하러 방문했는데요~ 고급진 양갈비를 가성비 좋은 가격에 맛볼수있는곳…",
+        "url": "https://blog.naver.com/asdfasdf9696/223618767626",
+        "date": "2024-10-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋은 수원맛집",
+        "url": "https://blog.naver.com/lvycpee840/223969367352",
+        "date": "2025-08-13",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋고 분위기 편안해",
+        "url": "https://blog.naver.com/75am385r/223975589945",
+        "date": "2025-08-19",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 양갈비 맛집 가성비 좋고 맛있는 불패양꼬치양갈비 본점",
+        "url": "https://blog.naver.com/asdfasdf9696/223618767626",
+        "date": "2024-10-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 13,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pc2rmkp",
+    "name": "라고",
+    "category": "음식점>양식",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 광교 아브뉴프랑 1층 중앙광장",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/lago",
+    "lat": 37.290156,
+    "lng": 127.050638,
+    "dist": 855,
+    "desc": "",
+    "reviews": {
+     "blog": 649590,
+     "cafe": 1528063,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "약 20분 정도 웨이팅 후 입장했다",
+        "url": "https://blog.naver.com/rkdrkd436/224488752148",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "잠실 맛집 | 석촌호수 근처 화덕피자 웨이팅 맛집",
+        "url": "https://blog.naver.com/yecucumber/224480611051",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "라고 한 번 가보세여 ㅋㅋ 저녁엔 웨이팅이 좀 있지만 맛이 아주 좋습니다",
+        "url": "https://cafe.naver.com/starkart/2621601",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "초가성비 오목교 맛집 목동라고파스타 내돈내산 후기 + 퍼스트커피",
+        "url": "https://blog.naver.com/sysy_memo/224427908123",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "문래 라고파스타 데이트 가성비 맛집 추천해요",
+        "url": "https://cafe.naver.com/directwedding/9350327",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 34,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "plw11vm",
+    "name": "멘야고코로",
+    "category": "음식점>일식>일본식라면",
+    "address": "경기도 수원시 팔달구 아주로39번길 8 1층",
+    "tel": "",
+    "link": "https://www.facebook.com/menyagokoro",
+    "lat": 37.278458,
+    "lng": 127.043348,
+    "dist": 598,
+    "desc": "",
+    "reviews": {
+     "blog": 1553,
+     "cafe": 97,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 29,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p17c60ux",
+    "name": "짚신매운갈비찜 아주대점",
+    "category": "한식>육류,고기요리",
+    "address": "경기도 수원시 영통구 아주로 14-5 1층 짚신매운갈비찜",
+    "tel": "",
+    "link": "http://www.zipsinfood.co.kr/",
+    "lat": 37.276182,
+    "lng": 127.044241,
+    "dist": 817,
+    "desc": "",
+    "reviews": {
+     "blog": 1027,
+     "cafe": 12,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 40,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "메인으로 나온 매운갈비찜은 냄비에 푸짐하게 담겨 나왔어요",
+        "url": "https://blog.naver.com/lcm34/224412684841",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "매운갈비찜이 생각보다 고기 양이 많더라고요",
+        "url": "https://blog.naver.com/pearlpearlo/224463370209",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1m8pqvf",
+    "name": "백소정 광교점",
+    "category": "음식점>일식>돈가스",
+    "address": "경기도 수원시 영통구 광교중앙로 145 광교엘포트몰 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.287625,
+    "lng": 127.058188,
+    "dist": 1171,
+    "desc": "",
+    "reviews": {
+     "blog": 920,
+     "cafe": 903,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "^^ #광교엘포트몰맛집 #광교수원컨벤션센터맛집 #광교호수공원맛집 #광교데이트맛집 #광교돈까스 #광교백소정 #백소정 #광교맛집 #광교가족외식 #…",
+        "url": "https://blog.naver.com/yjmin1023/224493500651",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 엘포트몰 맛집 백소정 에비텐온소바 돈카츠 혼밥 점심 후기",
+        "url": "https://blog.naver.com/vivid419_/224483703606",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 엘포트몰 맛집 백소정 광교점 | 광교 돈까스 우동 맛집 혼밥",
+        "url": "https://blog.naver.com/hyj98822/224457603203",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광교 수원컨벤션센터 맛집 백소정 가성비 좋은 돈카츠 카레 맛집",
+        "url": "https://blog.naver.com/tattarrattat/224458355947",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅁ광교 갤러리아 백화점 저렴한권리금 소자본 수익1천이상",
+        "url": "https://cafe.naver.com/ded156/1456",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 23,
+      "fit": 14,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p15u7j13",
+    "name": "카츠부리 수원본점",
+    "category": "음식점>일식>돈가스",
+    "address": "경기도 수원시 영통구 동수원로537번길 36-9 카츠부리",
+    "tel": "",
+    "link": "https://www.instagram.com/katsu_buri",
+    "lat": 37.274947,
+    "lng": 127.04724,
+    "dist": 943,
+    "desc": "",
+    "reviews": {
+     "blog": 495,
+     "cafe": 5,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 25,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[수원/아주대] 카츠부리 | 가성비 좋은 대학로 수원돈까스 맛집 추천",
+        "url": "https://blog.naver.com/doublejay2014/224486470852",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 맛집 카츠부리 가성비 좋은 돈까스 로스카츠 히레카츠",
+        "url": "https://blog.naver.com/sun-shineey/224495981211",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "키오스트 카드단말기 창업 준비 포스기 무선단말기 저렴한",
+        "url": "https://cafe.naver.com/firstspecialone/839",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#카츠부리 #카츠부리수원본점 #아주대돈까스 #아주대돈까스맛집 #아주대점심추천 #아주대혼밥 #아주대역맛집 #동수원로맛집 #원천동맛집 #우만동맛집…",
+        "url": "https://blog.naver.com/jooo11_/224487089450",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "주소 : 경기 수원시 영통구 동수원로 537번길 36-9 카츠부리 영업시간 : 10:30 ~ 20:30 (토요일 정기휴무) 연락처 : 0507…",
+        "url": "https://blog.naver.com/myeond/224479301646",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 영통구 혼밥러들을 위한 든든 맛집 & 꿀팁 정리",
+        "url": "https://cafe.naver.com/keynx/3330",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 8,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pkmrddr",
+    "name": "건강밥상 심마니 광교점",
+    "category": "한식>백숙,삼계탕",
+    "address": "경기도 수원시 영통구 광교중앙로 145",
+    "tel": "",
+    "link": "",
+    "lat": 37.287153,
+    "lng": 127.057622,
+    "dist": 1105,
+    "desc": "",
+    "reviews": {
+     "blog": 11461,
+     "cafe": 69,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "심마니 광교점 건강밥상 심마니는 광교 엘포트몰 3층으로 올라오시면 있어요 건강식으로 먹을 수 있는 한식 메뉴가 많아서 골라먹기도 좋고 내부가 …",
+        "url": "https://blog.naver.com/silvermist__/224314368519",
+        "date": "2026-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "홀도 넓고 깨끗해서 편안하게 식사할 수 있었습니다",
+        "url": "https://cafe.naver.com/brown09fie/236",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "넓고 쾌적한 공간이라 편안하게 식사할",
+        "url": "https://cafe.naver.com/bfqjrmwjsans2/5700",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "푸짐하고 건강한 맛: 해산물의 시원함과 한방 육수의 깊은 맛이 어우러져 국물 한 입 마실 때마다 몸이",
+        "url": "https://blog.naver.com/friday2075/224389135149",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "정갈한 한상차림으로 푸짐하게 차려지는 밥상 덕분에 부담 없이 식사를",
+        "url": "https://blog.naver.com/grumpyduck111/224242363022",
+        "date": "2026-04-06",
+        "src": "블로그"
+       },
+       {
+        "text": "건강밥상 심마니 광교점에서 주문한 메뉴는 정말 푸짐하고 정성이 느껴졌습니다",
+        "url": "https://cafe.naver.com/hdprint/12",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 29,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1jlh7fh",
+    "name": "335kitchen 광교아브뉴프랑점",
+    "category": "음식점>일식>샤브샤브",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 광교아브뉴프랑 2층 208호",
+    "tel": "",
+    "link": "http://app.catchtable.co.kr/ct/shop/335kitchen_gwanggyo",
+    "lat": 37.290684,
+    "lng": 127.050389,
+    "dist": 897,
+    "desc": "",
+    "reviews": {
+     "blog": 1298,
+     "cafe": 10,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 9,
+      "q": [
+       {
+        "text": "광교 아브뉴프랑 맛집 335kitchen 광교아브뉴프랑점 샤브샤브 무한리필 가성비 좋은 뷔페식 구성이라고 이야기 들어서 호텔 조식 먹으러 가듯…",
+        "url": "https://blog.naver.com/yihyejung/224454344846",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 샤브샤브 맛집 335kitchen 광교아브뉴프랑점 무한리필 뷔페식 샐",
+        "url": "https://blog.naver.com/review_daddy/224412574659",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "소고기 샤브샤브 무한리필 <335kitchen 광교아브뉴프",
+        "url": "https://blog.naver.com/alfo7273/224347795726",
+        "date": "2026-07-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교 아브뉴프랑 맛집 335kitchen 광교아브뉴프랑점 샤브샤브 무한리필 가성비 좋은 뷔페식 구성이라고 이야기 들어서 호텔 조식 먹으러 가듯…",
+        "url": "https://blog.naver.com/yihyejung/224454344846",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "점에서 광교 아브뉴프랑 맛집 335kitchen은 가성비가 좋은 곳으로 지인들에게도 추천해 주고 싶을 만큼",
+        "url": "https://blog.naver.com/review_daddy/224412574659",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "평일 가족들 함께 다녀온 광교 아브뉴프랑 맛집 '335kitchen 광교아브뉴프랑점'은 그야말로 가성비의 끝판왕이었다",
+        "url": "https://blog.naver.com/xfitndiet/224402034368",
+        "date": "2026-09-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "재방문 후기 고고 광교 아브뉴프랑 335 Kitchen은 네이버 예약 가능하고 오전 11시부터 22:00까지 영업합니다 22:00까지라니 시간…",
+        "url": "https://blog.naver.com/jo31715/224438697833",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "335kitchen 335 키친 주소) 경기 수원시 영통구 센트럴타운로 85 광교아브뉴프랑 2층 208호 운영시간) 매일 11:00~22:00…",
+        "url": "https://blog.naver.com/phpostit/224457389223",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 19,
+      "fit": 17,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "plg0kdg",
+    "name": "버거킹 아주대병원점",
+    "category": "양식>햄버거",
+    "address": "경기도 수원시 영통구 월드컵로 206 아주대학교 본관 지하1층",
+    "tel": "",
+    "link": "http://www.burgerking.co.kr/",
+    "lat": 37.279522,
+    "lng": 127.047225,
+    "dist": 441,
+    "desc": "",
+    "reviews": {
+     "blog": 480,
+     "cafe": 113,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 48,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 맛도 좋은 햄버거라 추천",
+        "url": "https://blog.naver.com/withcoco0/224341962724",
+        "date": "2026-07-09",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대병원 식당가 버거킹아주대병원점 / 저렴하게 먹는 방법",
+        "url": "https://blog.naver.com/eklde/223508099481",
+        "date": "2024-07-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 10,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p19ytg9p",
+    "name": "놉스 광교아브뉴프랑",
+    "category": "양식>스테이크,립",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 아브뉴프랑 지하1층",
+    "tel": "",
+    "link": "https://nops.kr",
+    "lat": 37.290425,
+    "lng": 127.049804,
+    "dist": 850,
+    "desc": "",
+    "reviews": {
+     "blog": 2148,
+     "cafe": 10,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "수원 광교 가성비 스테이크 맛집 후기 wi",
+        "url": "https://blog.naver.com/throutine/224486231393",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비스테이크 놉스 베네핏 스테이크 콤보 광교아브뉴프랑식당 추",
+        "url": "https://blog.naver.com/damda223/224428075821",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "광교아브뉴프랑 맛집 “놉스” 가성비 스테이크 솔직후기 (메뉴 추",
+        "url": "https://blog.naver.com/hmdy20/224212179730",
+        "date": "2026-03-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 25,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1lp4xsd",
+    "name": "추오정남원추어탕 광교점",
+    "category": "한식>추어탕",
+    "address": "경기도 수원시 영통구 월드컵로150번길 34 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.27854,
+    "lng": 127.0503,
+    "dist": 656,
+    "desc": "",
+    "reviews": {
+     "blog": 491,
+     "cafe": 23,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 17,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교 추어탕 맛집 추오정남원추어탕 수원 아주대병원 점심 가성비",
+        "url": "https://blog.naver.com/date-mate/224498072097",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 광교 추어탕 맛집 추오정남원추어탕 광교점 소개할게요",
+        "url": "https://blog.naver.com/abcd21210/224334996723",
+        "date": "2026-07-03",
+        "src": "블로그"
+       },
+       {
+        "text": "광교에서 단체 모임 하기에도 좋고 가성비 좋은 정식",
+        "url": "https://blog.naver.com/yummyshuka/224306142597",
+        "date": "2026-06-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1pz4ecw",
+    "name": "부마보쌈족발 광교본점",
+    "category": "한식>족발,보쌈",
+    "address": "경기도 수원시 영통구 센트럴타운로 103 1층",
+    "tel": "",
+    "link": "https://torder.upsolution.co.kr/home/8951500907/1000",
+    "lat": 37.291949,
+    "lng": 127.049753,
+    "dist": 1007,
+    "desc": "",
+    "reviews": {
+     "blog": 950,
+     "cafe": 7,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광교 보쌈 맛집 부마보쌈족발 광교본점 수제비까지 푸짐한 한상",
+        "url": "https://blog.naver.com/ji3718/224364308868",
+        "date": "2026-07-31",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 중앙역 맛집 푸짐하고 가성비 좋은 부마보쌈족발 광교본점 부마보쌈족발 광교본점 단체/예약/포장/배달 가능 광교중앙역에서 440m 월화수목금…",
+        "url": "https://blog.naver.com/leearchi24/223730277783",
+        "date": "2025-01-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 중앙역 맛집 \"부마보쌈족발 광교본점\" 칼국수까지 무한리필 재",
+        "url": "https://blog.naver.com/jujihye11/224152298236",
+        "date": "2026-01-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "부마보쌈족발 광교본점 운영시간 (월 ~ 금) 16시 ~ 24시 (토 ~ 일) 12시 ~ 24시 밤늦게까지 오픈이라 퇴근후 들르기",
+        "url": "https://blog.naver.com/csyoo61/223713025403",
+        "date": "2025-01-02",
+        "src": "블로그"
+       },
+       {
+        "text": "광교중앙역 늦게까지 하는 밥집 부마보쌈족발 광교본점",
+        "url": "https://blog.naver.com/hjun96/224298730028",
+        "date": "2026-05-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "넓고 쾌적한 부마보쌈족발 광교본",
+        "url": "https://blog.naver.com/ju0_0_/224282995850",
+        "date": "2026-05-12",
+        "src": "블로그"
+       },
+       {
+        "text": "부마보쌈족발 광교본점 ⏰ 영업시간: 평일 16:00-23:30 토 12:00-23:30 일 12:00-22:30 ️ 주차: 상가 주차장 이용 …",
+        "url": "https://blog.naver.com/yooniverse_41/224124683474",
+        "date": "2025-12-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 17,
+      "fit": 13,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "pvc0gqm",
+    "name": "더몰트하우스 수원광교점",
+    "category": "음식점>양식>이탈리아음식",
+    "address": "경기도 수원시 영통구 광교중앙로 145 엘포트몰 상가 2층",
+    "tel": "",
+    "link": "http://www.instagram.com/themalt_gwanggyo/",
+    "lat": 37.287028,
+    "lng": 127.057737,
+    "dist": 1109,
+    "desc": "",
+    "reviews": {
+     "blog": 1088,
+     "cafe": 102,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "분위기 잡고싶을 때 가성비로 다녀오기 좋은 곳 같습니다",
+        "url": "https://blog.naver.com/cat12013/224322077440",
+        "date": "2026-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 컨벤션센타 바로 건너편 에포트몰에 있어요 매장이 넓고 깔끔한 분위기에요 세트메뉴가 좀 저렴한데 단품으로 주문했어요",
+        "url": "https://cafe.naver.com/mindy7857/5296047",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "5인기준 35만원정도로 푸짐하게 술까지 먹었어요",
+        "url": "https://blog.naver.com/cat12013/224322077440",
+        "date": "2026-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "리조또 양이 많았어요",
+        "url": "https://cafe.naver.com/directwedding/4613195",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 18,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p1v8di7k",
+    "name": "콘타이 갤러리아광교점",
+    "category": "음식점>태국음식",
+    "address": "경기도 수원시 영통구 광교중앙로 124 갤러리아 광교 9층",
+    "tel": "",
+    "link": "",
+    "lat": 37.285467,
+    "lng": 127.057423,
+    "dist": 1031,
+    "desc": "",
+    "reviews": {
+     "blog": 1565,
+     "cafe": 16,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 3,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅은",
+        "url": "https://blog.naver.com/bnh9288/224409785182",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "와야겠어요 갤러리아 광교에서는 가츠 전문점 \"정돈\"만 다녔는데 오늘은 웨이팅이 있어서 패스",
+        "url": "https://cafe.naver.com/hanbora/478031",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 21,
+      "fit": 0,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "pmnxltr",
+    "name": "정돈 갤러리아 광교점",
+    "category": "음식점>일식>돈가스",
+    "address": "경기도 수원시 영통구 광교중앙로 124 갤러리아 광교 9층",
+    "tel": "",
+    "link": "https://jungdon.co.kr/",
+    "lat": 37.285383,
+    "lng": 127.057299,
+    "dist": 1018,
+    "desc": "",
+    "reviews": {
+     "blog": 5876,
+     "cafe": 301,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 9,
+      "q": [
+       {
+        "text": "[수원 맛집] 수원에서 맛있기로 유명하고 주말에 웨이팅이 가득한",
+        "url": "https://blog.naver.com/ryancat_/224494247897",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원 돈까스 맛집] 정돈 갤러리아 광교점 후기(웨이팅",
+        "url": "https://blog.naver.com/jjongmai21/224483111356",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "인기 있는 식당이라 웨이팅은 기본",
+        "url": "https://blog.naver.com/suni8511/224492208910",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "phxzbli",
+    "name": "북경오리구이 광교점",
+    "category": "중식>중식당",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 C120호",
+    "tel": "",
+    "link": "https://www.facebook.com/profile.php?id=61588188311676",
+    "lat": 37.291429,
+    "lng": 127.050867,
+    "dist": 990,
+    "desc": "",
+    "reviews": {
+     "blog": 625,
+     "cafe": 162,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 너무 좋아요",
+        "url": "https://blog.naver.com/chloe7513/224495053233",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 중앙역 맛집 | 점심세트메뉴로 가성비 있게 북경오리를 먹을",
+        "url": "https://blog.naver.com/joohr1838/224441004069",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 광교 주위 (혹은 영통)에서 와인을 가져갈 수 있는 콜키지가 저렴한 혹은 프리인 식당을 좀 추천해주실 수 있을가요",
+        "url": "https://cafe.naver.com/happywinehappypeople/8400",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "북경오리구이 광교점 11:00~21:30 // 14:30~17:00 브래이크타임 엄마가 북경오리를 먹고싶다고하셔서 예약하고 가족 출동",
+        "url": "https://blog.naver.com/jyoojin620/224437505445",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "번거로우시겠지만 북경오리구이 본점에 방문 전 전화 예약을 부탁드려요 북경오리는 한 시간 전에 예약해서",
+        "url": "https://cafe.naver.com/suwongt/254352",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "pha866z",
+    "name": "샤브야키 수원광교점",
+    "category": "음식점>일식,초밥뷔페",
+    "address": "경기도 수원시 영통구 도청로18번길 26 힐스테이트 광교중앙역 상가 지하1층 샤브야키 수원광교점",
+    "tel": "",
+    "link": "https://shabuyaki.com/",
+    "lat": 37.28764,
+    "lng": 127.056869,
+    "dist": 1066,
+    "desc": "",
+    "reviews": {
+     "blog": 274,
+     "cafe": 19,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 23,
+      "q": [
+       {
+        "text": "광교중앙역 맛집 샤브야키 수원광교점 샤브샤브 회전초밥 무한리필",
+        "url": "https://blog.naver.com/wellnibly/224495918115",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "생맥주까지 무한리필인 광교중앙역 맛집 광교중앙역 맛집 샤브야키 수원광교점 초밥 접시 쌓아 올린 평일 점심 광교 샤브샤브 회전초밥 무한리필 후기…",
+        "url": "https://blog.naver.com/sajalife_/224458432064",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 광교 샤브야키 초밥 샤브샤브 무한리필 가족 외식 내돈내산 후",
+        "url": "https://blog.naver.com/sallyslaw12/224473506948",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "결론부터 말하면 가성비는 정말 좋다",
+        "url": "https://blog.naver.com/win-nine/224354206903",
+        "date": "2026-07-24",
+        "src": "블로그"
+       },
+       {
+        "text": "광교중앙역 맛집 1인 2만 원대로 즐기는 역대급 가성비 뷔페",
+        "url": "https://cafe.naver.com/ungsangjang/822118",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광교 샤브샤브 점심 혼밥도 괜찮았던 무한리필 샤브야키 수원광교",
+        "url": "https://blog.naver.com/h_sj0117/224459122459",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광교중앙역 혼밥 맛집 샤브야키",
+        "url": "https://blog.naver.com/win-nine/224354206903",
+        "date": "2026-07-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "무한리필인데 초밥 종류 다양하고 샤브샤브 채소들도 신선하고 샤브야키 처음 가봤는데 웨이팅 있었지만 진짜 배부르게 먹고 왔어요 ㅋㅋ 점바점이겠지…",
+        "url": "https://cafe.naver.com/goondae/2696763",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "웨이팅 정보 등)",
+        "url": "https://cafe.naver.com/hnmommy/219737",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 4,
+      "fit": 21,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1hibn5p",
+    "name": "에이프런 광교",
+    "category": "음식점>브런치",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 138 1층 Apron",
+    "tel": "",
+    "link": "https://www.facebook.com/profile.php?id=100076326789428",
+    "lat": 37.293904,
+    "lng": 127.055006,
+    "dist": 1412,
+    "desc": "",
+    "reviews": {
+     "blog": 2598,
+     "cafe": 283,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광교 브런치 카페 에이프런 카페거리 파스타 맛집 웨이팅 내돈내산",
+        "url": "https://blog.naver.com/13275/224422719121",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 카페거리 ㅡ 9시부터 문여는 웨이팅있는 호주식브런치 (에이프런)",
+        "url": "https://cafe.naver.com/suwongt/231991",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "pyx6je9",
+    "name": "효자면 수원광교본점",
+    "category": "한식>칼국수,만두",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 80-2 1층 효자면 광교본점",
+    "tel": "",
+    "link": "https://www.instagram.com/hyojamyeon",
+    "lat": 37.294472,
+    "lng": 127.051977,
+    "dist": 1339,
+    "desc": "",
+    "reviews": {
+     "blog": 1791,
+     "cafe": 187,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "줄서서 먹는 광교카페거리 칼국수 맛집",
+        "url": "https://blog.naver.com/decadentliz/224383472799",
+        "date": "2026-08-19",
+        "src": "블로그"
+       },
+       {
+        "text": "점심 피크타임에 방문해서인지 웨이팅도 있긴 했는데",
+        "url": "https://blog.naver.com/0_boss_/224338898355",
+        "date": "2026-07-07",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1qhhvr0",
+    "name": "솔솥 수원광교점",
+    "category": "음식점>한식",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 134",
+    "tel": "",
+    "link": "https://www.instagram.com/solsot_gwanggyo",
+    "lat": 37.29379,
+    "lng": 127.054705,
+    "dist": 1387,
+    "desc": "",
+    "reviews": {
+     "blog": 2012,
+     "cafe": 271,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p1g23d01",
+    "name": "정희 광교아브뉴프랑점",
+    "category": "음식점>한식",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 1층 B110-1, 110-2호",
+    "tel": "",
+    "link": "https://www.junghee.kr",
+    "lat": 37.290821,
+    "lng": 127.050101,
+    "dist": 901,
+    "desc": "",
+    "reviews": {
+     "blog": 1342,
+     "cafe": 35,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "퓨전한식 웨이팅 맛집 정희 광교아브뉴프랑점 메뉴 추천 [내돈내산]",
+        "url": "https://blog.naver.com/d2o2bob/224404165976",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "#광교맛집 #광교중앙역맛집 #광교아브뉴프랑 #광교퓨전한식 #광교정희 전에 웨이팅하다가 못갔던",
+        "url": "https://blog.naver.com/jjys90/224471198799",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "처음 생겼을때부터 웨이팅이 있던 곳이고",
+        "url": "https://cafe.naver.com/directwedding/8915825",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광교 아브뉴프랑 지하주차장은 매우 넓어서 주차걱정은 하지 않으셔도 됩니다:) 정희 광교 아브뉴프랑점 분위기 맛 주차 ⭕️ 아기의자 ⭕️ 양 ️…",
+        "url": "https://blog.naver.com/jjuine_log/224479848700",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "정희 광교아브뉴프랑점 근사한 점심식사를 위해 찾아가본 정희~ 테이블 간 간격도 넓고 모임장소로 딱",
+        "url": "https://blog.naver.com/morene-/224463140817",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 20,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p27bs6y",
+    "name": "버거킹 광교아브뉴프랑점",
+    "category": "양식>햄버거",
+    "address": "경기도 수원시 영통구 센트럴타운로 85",
+    "tel": "",
+    "link": "",
+    "lat": 37.289929,
+    "lng": 127.050241,
+    "dist": 816,
+    "desc": "",
+    "reviews": {
+     "blog": 372,
+     "cafe": 327,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교 아브뉴프랑 맛집 바스버거 가성비 좋은 수제버거집",
+        "url": "https://blog.naver.com/gkdmso3o/224431762356",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 아브뉴프랑 저렴한 권리금의 한식매장 양도양수 창업매물",
+        "url": "https://cafe.naver.com/hcy114cokr/9383",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "수원 광교 아브뉴프랑창업 푸드코트창업 1억 소자본 가성비매장",
+        "url": "https://cafe.naver.com/changupisanswer/1921",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "pq6uore",
+    "name": "멘지 광교엘포트몰점",
+    "category": "음식점>일식>일본식라면",
+    "address": "경기도 수원시 영통구 광교중앙로 145 1층 멘지",
+    "tel": "",
+    "link": "https://naver.me/FkjLQHp1",
+    "lat": 37.287681,
+    "lng": 127.058138,
+    "dist": 1170,
+    "desc": "",
+    "reviews": {
+     "blog": 616,
+     "cafe": 8,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#광교엘포트몰맛집 #광교수원컨벤션센터맛집 #광교호수공원맛집 #광교데이트맛집 #광교라멘 #멘지 #멘지광교엘포트몰점 #수원광교맛집 #광교중앙역맛집…",
+        "url": "https://blog.naver.com/a_0_v123/224488769799",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 라멘 맛집 엘포트몰 멘지 바질라멘 혼밥 추천",
+        "url": "https://blog.naver.com/h_sj0117/224491557670",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "✔️ 탄탄한 생면의 탱글한 식감 ✔️ 매콤가지규동은 부드러운 가지와 매콤달콤 양념 ✔️ 바테이블이 있어 혼밥도 가능 #광교맛집 #광교중앙역맛집…",
+        "url": "https://blog.naver.com/hwaaann_i/224480480001",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "p1x98284",
+    "name": "이가네양꼬치 광교직영점",
+    "category": "음식점>중식>양꼬치",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 CB33-34호",
+    "tel": "",
+    "link": "",
+    "lat": 37.291525,
+    "lng": 127.050759,
+    "dist": 996,
+    "desc": "",
+    "reviews": {
+     "blog": 730,
+     "cafe": 6,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "광교 웨이팅 맛집",
+        "url": "https://blog.naver.com/jmc2214/224402422043",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "안그러면 웨이팅이",
+        "url": "https://blog.naver.com/carpediem-y/224446568585",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광교맛집 이가네양꼬치 광교 아브뉴프랑 주말 웨이팅 후기",
+        "url": "https://blog.naver.com/for_sm/224469093577",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "031-215-8808 (네이버 예약/전화 예약 가능) 또또또또또간집",
+        "url": "https://blog.naver.com/carpediem-y/224405752379",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "031-215-8808 (네이버 예약/전화 예약 가능) 하루 전 날 네이버로 예약하고 오세요",
+        "url": "https://blog.naver.com/carpediem-y/224446568585",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 14,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "pe7sq0i",
+    "name": "동양솥밥 광교엘포트점",
+    "category": "음식점>한식",
+    "address": "경기도 수원시 영통구 광교중앙로 145 지하1층 4호",
+    "tel": "",
+    "link": "https://dongyangsot.com/",
+    "lat": 37.287028,
+    "lng": 127.057737,
+    "dist": 1109,
+    "desc": "",
+    "reviews": {
+     "blog": 328,
+     "cafe": 4,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "[광교 한식 맛집] 동양솥밥 광교엘포트점 | 가성비 넘치는 묵은지삼",
+        "url": "https://blog.naver.com/zoorancheska/224479127914",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 한식 맛집 동양솥밥 광교점｜엘포트 점심 가성비 좋은 솥밥",
+        "url": "https://blog.naver.com/hootrio33/224415616867",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원 광교 엘포트 맛집] 정갈한 한식 점심 데이트 & 가성비 덮솥밥",
+        "url": "https://blog.naver.com/goodboy282/224461866965",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "오늘도 읽어주셔서 감사합니다 :) #동양솥밥 #동양솥밥광교엘포트점 #광교엘포트몰맛집 #광교맛집 #광교솥밥 #광교한식 #광교엘포트몰 #광교점심 …",
+        "url": "https://blog.naver.com/hong_e___/224450120880",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 엘포트몰 맛집 동양솥밥 & 혼밥 하기 좋은 묵은지삼겹살솥밥",
+        "url": "https://blog.naver.com/dongmin204/224432341174",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 엘포트 맛집 동양솥밥 정갈한 한식 혼밥",
+        "url": "https://blog.naver.com/skr6460/224412924744",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 5,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "plc4g0a",
+    "name": "칸지고고 광교엘포트점",
+    "category": "음식점>중식당",
+    "address": "경기도 수원시 영통구 광교중앙로 145 지하1층 칸지고고",
+    "tel": "",
+    "link": "http://instagram.com/congeegogo_gwanggyo",
+    "lat": 37.28705,
+    "lng": 127.057737,
+    "dist": 1110,
+    "desc": "",
+    "reviews": {
+     "blog": 560,
+     "cafe": 55,
+     "latest": "2026-10-22"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "했어요 칸지고고가 체인형태라 다른 지점에도 있지만 평일 점심이나 주말에 이런 가성비 세트가 있는걸로도",
+        "url": "https://blog.naver.com/naye517/224161560463",
+        "date": "2026-01-27",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 엘포트몰 맛집 칸지고고 광교엘포트점에서 가성비 끝판왕 코",
+        "url": "https://blog.naver.com/501plus/221885397205",
+        "date": "2020-04-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "p1e1641l",
+    "name": "제주고사리닭칼국수 시콜",
+    "category": "한식>칼국수,만두",
+    "address": "경기도 수원시 영통구 센트럴타운로 106 1층 107호 제주고사리닭칼국수 시콜",
+    "tel": "",
+    "link": "https://www.instagram.com/gosari_seacole/",
+    "lat": 37.292576,
+    "lng": 127.049854,
+    "dist": 1076,
+    "desc": "",
+    "reviews": {
+     "blog": 387,
+     "cafe": 1,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광교 웨이팅 맛집 제주고사리닭칼국수시콜 솔직방문후기",
+        "url": "https://blog.naver.com/ku6947/224494439653",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원광교맛집] 웨이팅 필수 ‘제주고사리닭칼국수 시콜’ 솔직후",
+        "url": "https://blog.naver.com/yoonsbb36/224478026005",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "고사리가 일품 광교 줄서서먹는 광교중앙역맛집 시콜",
+        "url": "https://blog.naver.com/makziptravel/224446324696",
+        "date": "2026-10-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광교중앙역 점심맛집 | 1만원 가성비",
+        "url": "https://blog.naver.com/qkrwodms56/224467017974",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 가을 맞이 뜨끈한 닭칼국수 먹으러 광교중앙역 인근에 위치한 “제주고사리닭칼국수 시콜”에 방문했다✨ 단일 메뉴로 무려 10,000원이라는…",
+        "url": "https://blog.naver.com/polep5959/224417803143",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 6,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 37,
+    "top": false
+   },
+   {
+    "id": "pcstu45",
+    "name": "짬뽕지존 광교엘포트몰점",
+    "category": "음식점>중식당",
+    "address": "경기도 수원시 영통구 광교중앙로 145 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.287617,
+    "lng": 127.058097,
+    "dist": 1163,
+    "desc": "",
+    "reviews": {
+     "blog": 450,
+     "cafe": 14,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 4,
+      "q": [
+       {
+        "text": "이곳은 건물 자체 지하주차장이 워낙 넓어서 초보 운전자도 주차 걱정 없이 편하게 들를 수 있는 곳이에요",
+        "url": "https://blog.naver.com/zigulzigul52/224485234088",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "광교엘포트몰은 맛집도 많고 카페도 많고 건물 내 주차장이 넓어서 자주 방문하는",
+        "url": "https://blog.naver.com/miheew2/224413935577",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "매장이 넓고 청결한 편이라 편하게 식사할 수 있어요",
+        "url": "https://cafe.naver.com/hee11974/1073453",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대관",
+        "url": "https://blog.naver.com/youngone117/224414288598",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "테이블도 무지 많아서 단체 모임이나 가족식사하기도 좋을 것 같더라고요",
+        "url": "https://blog.naver.com/jjung5542/224411835103",
+        "date": "2026-09-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 7,
+      "fit": 6,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 38,
+    "top": false
+   },
+   {
+    "id": "pjtitiw",
+    "name": "탕화쿵푸마라탕 광교월드마크점",
+    "category": "음식점>마라탕",
+    "address": "경기도 수원시 영통구 센트럴타운로 107 1층 18호 (써브웨이 바로옆에)",
+    "tel": "",
+    "link": "https://www.instagram.com/tanghuokungfu_korea/",
+    "lat": 37.291161,
+    "lng": 127.048701,
+    "dist": 896,
+    "desc": "",
+    "reviews": {
+     "blog": 261,
+     "cafe": 13,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 39,
+    "top": false
+   },
+   {
+    "id": "p17fjxm8",
+    "name": "선비칼국수 광교중앙역본점",
+    "category": "음식점>한식>칼국수,만두",
+    "address": "경기도 수원시 영통구 도청로 95 유니코어 배타동 지하 1층 선비칼국수 광교중앙역본점",
+    "tel": "",
+    "link": "https://sunbison.com/",
+    "lat": 37.29064,
+    "lng": 127.048036,
+    "dist": 826,
+    "desc": "",
+    "reviews": {
+     "blog": 238,
+     "cafe": 0,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 1,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 40,
+    "top": false
+   },
+   {
+    "id": "pt04ly2",
+    "name": "봉혜자네주방 광교아브뉴프랑점",
+    "category": "음식점>한식",
+    "address": "경기도 수원시 영통구 센트럴타운로 85 광교 롯데마트 지상1층 광장 커피빈 맞은편",
+    "tel": "",
+    "link": "https://www.instagram.com/bonghyeja_gwanggyo?igsh=MXdqYXZkN2Q3dmUxMQ==",
+    "lat": 37.290269,
+    "lng": 127.050808,
+    "dist": 873,
+    "desc": "",
+    "reviews": {
+     "blog": 194,
+     "cafe": 6,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 20,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 41,
+    "top": false
+   },
+   {
+    "id": "p1koracx",
+    "name": "로일당",
+    "category": "중식>중식당",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 80-14 상가 1층 102호",
+    "tel": "",
+    "link": "https://www.instagram.com/roildang",
+    "lat": 37.29448,
+    "lng": 127.050861,
+    "dist": 1305,
+    "desc": "",
+    "reviews": {
+     "blog": 185,
+     "cafe": 50,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "수원 광교 카페거리 웨이팅 필수 중식맛집 로일당",
+        "url": "https://blog.naver.com/yjhwang427/224494351464",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 광교 로일당 간짜장 내돈내산 후기 웨이팅 주차",
+        "url": "https://blog.naver.com/sh7519_/224450545309",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/daaonii/224459395646",
+        "date": "2026-10-30",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 42,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p1muz7fy",
+    "name": "일호선",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 중부대로271번길 19-6 1층 일호선",
+    "tel": "",
+    "link": "https://www.instagram.com/station.kr/",
+    "lat": 37.275426,
+    "lng": 127.045351,
+    "dist": 887,
+    "desc": "",
+    "reviews": {
+     "blog": 3458096,
+     "cafe": 800256,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "도끼를 든 작살잡이 1824년 1월 26일 새벽",
+        "url": "https://blog.naver.com/glors/224494070137",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "민트 3줄 무슨 일 21일 새벽",
+        "url": "https://blog.naver.com/mintnote_kr/224487163929",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘 새벽 경부선을 타려던 분들이라면 아침부터 마음이 급해졌을 겁니다",
+        "url": "https://blog.naver.com/joonmeis/224485681116",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1wrfnnd",
+    "name": "미테펍",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 월드컵로193번길 74 지하1층 미테펍",
+    "tel": "",
+    "link": "http://instagram.com/meet.e.pub",
+    "lat": 37.2759,
+    "lng": 127.044735,
+    "dist": 840,
+    "desc": "",
+    "reviews": {
+     "blog": 625,
+     "cafe": 36,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 24,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수원&광교 데이트할만한곳추천 | 식당•맛집•카페 | 내돈내산",
+        "url": "https://blog.naver.com/diniddu/224490655873",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "나의 데이트 기록 | 아주대 미테펍 | 스테이크",
+        "url": "https://blog.naver.com/wn7629/223525673191",
+        "date": "2024-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "ㄷ 또 만난 이 커플 공룡슈퍼에서 찍은 완전",
+        "url": "https://blog.naver.com/thehalcyondayz/223007496624",
+        "date": "2023-02-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "배불러서 많이 못 먹어서 조금 아쉽••• 새벽에 코노까지",
+        "url": "https://blog.naver.com/voyagedenini/223226198504",
+        "date": "2023-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "그라고 밤 늦게 (한 10시 정도) 는 일단 좀 무조건 위험하니 일찍 숙소에들어와야할까요",
+        "url": "https://cafe.naver.com/firenze/4080393",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1rtqj0s",
+    "name": "휘얼 아주대점",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 아주로 6-3 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/whiearl_1",
+    "lat": 37.275527,
+    "lng": 127.04436,
+    "dist": 886,
+    "desc": "",
+    "reviews": {
+     "blog": 597,
+     "cafe": 7,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 36,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 25,
+      "q": [
+       {
+        "text": "❤️ #휘얼 #휘얼아주대점 #아주대술집 #아주대맛집 #수원맛집 #수원술집 #영통맛집 #아주대안주맛집 #아주대역맛집 #아주대데이트 #아주대삼거리…",
+        "url": "https://blog.naver.com/tangmineee/224486892847",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "❣️ #휘얼 #아주대술집 #한식주점 #수원맛집 #아주대맛집 #아주대휘얼 #휘얼아주대점 #아주대한식주점 #아주대데이트 #아주대회식 #아주대안주맛…",
+        "url": "https://blog.naver.com/nibusc/224493572001",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 해콩달콩 해와달커플입니다 이번 실방문일기는 아주대 술집 휘얼 아주대점 방문 일기입니다 아주대 술집 휘얼 아주대점 건물외관 오늘은 아…",
+        "url": "https://blog.naver.com/yyy6521/224454717713",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "메뉴 선택의 폭이 넓어서 가볍게 안주를 곁들이는 자리부터 여럿이 모이는 저녁 약속까지 다양하게",
+        "url": "https://blog.naver.com/phi0216/224441688020",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "개미굴 처럼 깊고 넓어서 맘에 드네요",
+        "url": "https://cafe.naver.com/suwongt/250404",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아주대 상권은 학생들 대상의 가성비 술집이 많은 편인데",
+        "url": "https://blog.naver.com/ddong__22/224403607544",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 술집에서 맛본 분위기와 가성비의 끝은 어디일까",
+        "url": "https://cafe.naver.com/sellceo/7025",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 18,
+      "fit": 13,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1cad0kt",
+    "name": "권육회",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 월드컵로193번길 31 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.277792,
+    "lng": 127.044815,
+    "dist": 631,
+    "desc": "",
+    "reviews": {
+     "blog": 287483,
+     "cafe": 30252,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 부전시장 가성비 육회 '큰부자식육점' 내돈내산 재방문 솔직후",
+        "url": "https://blog.naver.com/maybelle918/224482623466",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 덕천역 맛집] 돌비식육식당 한우차돌 육회 소고기 가성비 찐",
+        "url": "https://blog.naver.com/traveiiog/224482728366",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 29,
+      "fit": 7,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1uawscv",
+    "name": "사호선",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 중부대로271번길 19-6 102호 사호선",
+    "tel": "",
+    "link": "https://www.instagram.com/station.kr/",
+    "lat": 37.275411,
+    "lng": 127.045372,
+    "dist": 888,
+    "desc": "",
+    "reviews": {
+     "blog": 2123001,
+     "cafe": 577115,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1gr65pt",
+    "name": "동막골포차",
+    "category": "술집>포장마차",
+    "address": "경기도 수원시 영통구 월드컵로193번길 83",
+    "tel": "",
+    "link": "",
+    "lat": 37.275324,
+    "lng": 127.044983,
+    "dist": 901,
+    "desc": "",
+    "reviews": {
+     "blog": 949,
+     "cafe": 161,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 27,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "새마을39운동포차 가성비 갑+레트로 분위기 안녕하세요 건대에 새마을39 운동포차 소개하겠습니다",
+        "url": "https://blog.naver.com/tjgmltjdus5638/224478981447",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대 술집 동막골포차 노포 감성에 가성비까지",
+        "url": "https://blog.naver.com/strawberrytrifle/224146921859",
+        "date": "2026-01-14",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 아주대 저렴한 술집 동막골 포차 주말에 남친과 남친 친구들과 함께 수원 아주대앞에 저렴한 술집 동막골 포차에서 술 한잔 했어욤 >_< 외…",
+        "url": "https://blog.naver.com/canonminhee/220861657959",
+        "date": "2016-11-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 22,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pfhhdj8",
+    "name": "비밀공간",
+    "category": "술집>바(BAR)",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 67 101호",
+    "tel": "",
+    "link": "http://www.instagram.com/gwanggyo_secretplace",
+    "lat": 37.294227,
+    "lng": 127.052751,
+    "dist": 1343,
+    "desc": "",
+    "reviews": {
+     "blog": 4492935,
+     "cafe": 897858,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "인천 파티룸 추천 '파티룸 비밀공간 인천서구청점' 평일8만원",
+        "url": "https://blog.naver.com/yelim_blog/224484309439",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 서구청 파티룸 ｜ 파티룸비밀공간 인천서구청점｜아이들과 지",
+        "url": "https://blog.naver.com/ooo3440/224475798928",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 파티룸 비밀공간 인천서구청점 서구청역 가까운 인천 공간대",
+        "url": "https://blog.naver.com/ssjj0066/224482161429",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "다다맘이 직접 이용해 본 솔직한 이용 소감 이번에 파티룸비밀공간 인천서구청점을 이용하면서 좋았던 점은 넓은 공간과 인원수에 대한 부담이 적다는…",
+        "url": "https://blog.naver.com/ooo3440/224475798928",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "담양4호 하지만 열면 안에 아주 넓은 공간이 자리잡고 있습니다",
+        "url": "https://cafe.naver.com/housingfactory/19406",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "술집이나 수원 술집 중에 조용하고 고급진 데이트 장소 찾으면 지하 1층 비밀공간 심미경 인계동 가보시라~",
+        "url": "https://blog.naver.com/daily_yona/224489663758",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "옷을 사러 갔다가 데이트까지 즐기는 공간으로 변신한 이유",
+        "url": "https://blog.naver.com/tea2219/224487595348",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 9,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1v03lx5",
+    "name": "깡우동 아주대점",
+    "category": "술집>포장마차",
+    "address": "경기도 수원시 영통구 월드컵로193번길 63",
+    "tel": "",
+    "link": "",
+    "lat": 37.276407,
+    "lng": 127.044873,
+    "dist": 783,
+    "desc": "",
+    "reviews": {
+     "blog": 531,
+     "cafe": 30,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 39,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "ㅜ 우동사리 추가 필수 가성비 전문가답게 설빙 반값정보를 알아오셨다 알아서 시키라니가 두바이로 굳",
+        "url": "https://blog.naver.com/yummy_amin/224498678677",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "아주대맛집 아주대가성비술집 우동전문점",
+        "url": "https://blog.naver.com/eksintermission/223031462321",
+        "date": "2023-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "6월7일 수욜 아주대 가성비로 한잔 빨고 들어가실분 ^^ 군벙예상 ^^ 순수하게",
+        "url": "https://cafe.naver.com/dohak27/1675350",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "100%✨ #아주대맛집 #깡우동 #깡우동아주대점 #수원아주대맛집 #수원우동맛집 #아주대우동 #아주대술집 #아주대야식 #수제탕수육 #어묵우동 #…",
+        "url": "https://blog.naver.com/durinserin/224465818798",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 9월 20일 전국 음식점 578곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224417495227",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 16,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pkf86py",
+    "name": "락이네술집 수원아주대점",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 아주로 40-5 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.278507,
+    "lng": 127.044271,
+    "dist": 565,
+    "desc": "",
+    "reviews": {
+     "blog": 103,
+     "cafe": 11,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 20,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "오브 락 서울 강남 룸브레이크 파라오의 저주 서울 강남 룸브레이크 탐정 X 서울 강남 룸브레이크 해부실험실 서울 강남 룸브레이크 Haunted…",
+        "url": "https://cafe.naver.com/escaperoomcafe/320381",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "오브 락 룸브레이크 파라오의 저주 룸브레이크 탐정 X 룸브레이크 해부실험실 룸브레이크 Haunted house 마스터키 강남점 이자카야 츠이오…",
+        "url": "https://cafe.naver.com/escaperoomcafe/301720",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "오브 락 룸브레이크 파라오의 저주 룸브레이크 탐정 X 룸브레이크 해부실험실 룸브레이크 Haunted house 미스터리룸이스케이프 강남점 파이…",
+        "url": "https://cafe.naver.com/escaperoomcafe/159813",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "ㅎㅎ #아주대맛집 #아주대삼겹살 #아주대회식 #돼통령아주대점 #돼통령 #아주대고기집 #아주대고깃집 #아주대술집 #아주대데이트 #아주대모임 #아…",
+        "url": "https://blog.naver.com/hyj98822/224449743214",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "요즘 불닭 냉면이 유행이길래 저도 한번 만들어 봤는데요 육수가 차가워서 면발이 좀 딱딱하긴 한데 맛은 합격 ❤️ 주말엔 넷이 데이트하는 게 필…",
+        "url": "https://blog.naver.com/guswn_305/224290597246",
+        "date": "2026-05-19",
+        "src": "블로그"
+       },
+       {
+        "text": "사러 #수원의아침 초코바게트 사러 온 건데 내 앞 커플이 다 털어감 초코바게트 갑자기 품절됨",
+        "url": "https://blog.naver.com/zgubook/224304820522",
+        "date": "2026-06-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수원 아주대 가성비 회식 장소 추천",
+        "url": "https://blog.naver.com/iroeho/224415946607",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 락이네 술집 수원아주대점 감성술집 가성비 하이볼 맛집 연말",
+        "url": "https://blog.naver.com/chae0l33/224114146719",
+        "date": "2025-12-18",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 광교 술집 다이닝펍 이서 | 경기대 가성비 감성 술집",
+        "url": "https://blog.naver.com/gosumin_/224082429193",
+        "date": "2025-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 10,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "prpcjjg",
+    "name": "주뎅",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 팔달구 아주로27번길 43 드림타워 1층 주뎅",
+    "tel": "",
+    "link": "",
+    "lat": 37.277112,
+    "lng": 127.041206,
+    "dist": 819,
+    "desc": "",
+    "reviews": {
+     "blog": 1568,
+     "cafe": 612,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 12,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p100c8cm",
+    "name": "육회바른연어 아주대점",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 팔달구 아주로 41-1 1층",
+    "tel": "",
+    "link": "https://yby.co.kr",
+    "lat": 37.278611,
+    "lng": 127.043576,
+    "dist": 575,
+    "desc": "",
+    "reviews": {
+     "blog": 181,
+     "cafe": 6,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 27,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "아주대 근처에서 가성비 챙기고 싶다면 추천하는 육회바른연어~ 점심특선으로 즐기면 더 좋다",
+        "url": "https://blog.naver.com/yeneu01/224496033296",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[수원|아주대] 우만동 가성비 맛집",
+        "url": "https://blog.naver.com/leejaeeun0324/224222320316",
+        "date": "2026-03-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[아주대 맛집] 육회바른연어 아주대점 내돈내산 | 가성비 신선육회",
+        "url": "https://blog.naver.com/ambitious99_/224380384506",
+        "date": "2026-08-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "ph9u82h",
+    "name": "한신포차 아주대점",
+    "category": "술집>포장마차",
+    "address": "경기도 수원시 영통구 월드컵로179번길 14-10 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.278339,
+    "lng": 127.045059,
+    "dist": 568,
+    "desc": "",
+    "reviews": {
+     "blog": 412,
+     "cafe": 37,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 39,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 9월 20일 전국 음식점 578곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224417495227",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "공감과 댓글 부탁드립니다 #수원맛집 #수원데이트코스 #아주대닭발 #아주대포차 #아주대술집 #한신포차",
+        "url": "https://blog.naver.com/skwsong1/223585221413",
+        "date": "2024-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 14,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pxpunj8",
+    "name": "아주단밤",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 아주로 42 지하1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.278595,
+    "lng": 127.044045,
+    "dist": 562,
+    "desc": "",
+    "reviews": {
+     "blog": 9465,
+     "cafe": 2090,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "고구마켄피 등 아주 다양한 곳이 있었어요 웨이팅은 화요일 17시 30분 기준이라고 생각하고 봐주시면 될 듯해요 한정선 일단 지하 1층 내려가자…",
+        "url": "https://blog.naver.com/kaewhappylife/224448067865",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "줄서서 가지고 오는 칼집단밤입니다",
+        "url": "https://cafe.naver.com/ulsanmiraju/14319",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pspr81a",
+    "name": "맛동산",
+    "category": "술집>포장마차",
+    "address": "경기도 수원시 영통구 월드컵로193번길 33 1층 맛동산",
+    "tel": "",
+    "link": "http://www.instagram.com/matdongsan.suwon",
+    "lat": 37.277654,
+    "lng": 127.044793,
+    "dist": 647,
+    "desc": "",
+    "reviews": {
+     "blog": 149051,
+     "cafe": 268912,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 평리동 맛집 웨이팅까지 하는 맛동산 숯불갈비 내돈내산 후기",
+        "url": "https://blog.naver.com/s___hjyul/224495231790",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 서구 돼지갈비 1티어 맛집 맛동산 숯불갈비 웨이팅은 필수 솥",
+        "url": "https://blog.naver.com/radman99/224484070661",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1ofu6st",
+    "name": "더 스월",
+    "category": "술집>와인",
+    "address": "경기도 수원시 영통구 센트럴파크로127번길 95 B1",
+    "tel": "",
+    "link": "https://www.instagram.com/the_swirl_wine",
+    "lat": 37.293972,
+    "lng": 127.052386,
+    "dist": 1303,
+    "desc": "",
+    "reviews": {
+     "blog": 80752,
+     "cafe": 35567,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1myqaiy",
+    "name": "철길부산집 수원광교점",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 센트럴타운로 111 광교서희스타힐스오피스텔 110호",
+    "tel": "",
+    "link": "",
+    "lat": 37.292529,
+    "lng": 127.049377,
+    "dist": 1058,
+    "desc": "",
+    "reviews": {
+     "blog": 437,
+     "cafe": 188,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "데이트장소 추천 분위기 좋",
+        "url": "https://blog.naver.com/hjun96/224373707708",
+        "date": "2026-08-10",
+        "src": "블로그"
+       },
+       {
+        "text": "어묵바 이자카야 데이트 장소로 제격인 철길부산집 수원",
+        "url": "https://blog.naver.com/swannyswan/223173767706",
+        "date": "2023-08-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pcim8yq",
+    "name": "부엉이산장 광교점",
+    "category": "음식점>술집>요리주점",
+    "address": "경기도 수원시 영통구 센트럴타운로 15 115호, 116호",
+    "tel": "",
+    "link": "",
+    "lat": 37.288053,
+    "lng": 127.057318,
+    "dist": 1122,
+    "desc": "",
+    "reviews": {
+     "blog": 152,
+     "cafe": 107,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[수원] 광교 한식주점 ‘부엉이산장 광교점’ | 광교 데이트",
+        "url": "https://blog.naver.com/rachel__log/224365552323",
+        "date": "2026-08-02",
+        "src": "블로그"
+       },
+       {
+        "text": "겨울 제철 대방어 맛집 데이트는 바로 여기",
+        "url": "https://blog.naver.com/nyong13/224479886134",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "같아요 #광교맛집 #광교술집 #광교역맛집 #광교역술집 #광교술집추천 #광교맛집추천 #광교데이트 #광교데이트맛집 #수원맛집 #수원술집 #수원맛집…",
+        "url": "https://blog.naver.com/hihhihi_/224380198366",
+        "date": "2026-08-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 13,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pav6n4r",
+    "name": "토모다찌 광교중앙역점",
+    "category": "음식점>술집",
+    "address": "경기도 수원시 영통구 센트럴타운로 107 204동 1층 51호",
+    "tel": "",
+    "link": "https://www.instagram.com/tomodachi_gwanggyo?igsh=ODFxOTJhaXlzaGxt&utm_source=qr",
+    "lat": 37.291378,
+    "lng": 127.048459,
+    "dist": 914,
+    "desc": "",
+    "reviews": {
+     "blog": 63,
+     "cafe": 0,
+     "latest": "2026-10-12"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "107 204동 1층 51호 광교중앙역에서 도보로 이동 가능한 거리라 퇴근 후 가볍게 한잔하기에도 좋고 데이트",
+        "url": "https://blog.naver.com/lemon_princess/224115556117",
+        "date": "2025-12-19",
+        "src": "블로그"
+       },
+       {
+        "text": "수원맛집추천 #광교중앙역맛집 #광교중앙역술집 #광교중앙역데이트 #광교데이트 #광교데이트코스",
+        "url": "https://blog.naver.com/daha1025/224338599662",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "광교중앙역 이자카야 데이트 술집 토모다찌 광교중앙역점",
+        "url": "https://blog.naver.com/zns0624/224081509850",
+        "date": "2025-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광교중앙역 술집 가성비 좋은 이자카야 토모다찌 방문 후기",
+        "url": "https://blog.naver.com/yoonsol776/224300872905",
+        "date": "2026-05-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광교중앙역 이자카야 추천｜안주 가성비 좋은 아지트 같은 술집",
+        "url": "https://blog.naver.com/hongssu486/224158877294",
+        "date": "2026-01-25",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 이자카야 [토모다찌]",
+        "url": "https://blog.naver.com/susungus/224329619894",
+        "date": "2026-06-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 3,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pdwcsco",
+    "name": "라운지목화 광교중앙관",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 센트럴타운로 107 204동 B1층 3호",
+    "tel": "",
+    "link": "",
+    "lat": 37.291821,
+    "lng": 127.049461,
+    "dist": 985,
+    "desc": "",
+    "reviews": {
+     "blog": 71,
+     "cafe": 0,
+     "latest": "2025-09-03"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광교 맛집 라운지목화 광교중앙관 특별한 연인과의 데이트 장소로",
+        "url": "https://blog.naver.com/thtjs0420/223450190586",
+        "date": "2024-05-17",
+        "src": "블로그"
+       },
+       {
+        "text": "광교 맛집 라운지목화 광교중앙관 경기 수원시 영통구 센트럴타운로 107 204동 B1층 3호 인테리어 또한 몽환적이고 레트로한 감성을 자랑하는…",
+        "url": "https://blog.naver.com/asd2030vb/223450631893",
+        "date": "2024-05-18",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트하거나 모임과 혼술을 하기에도 좋은 장소,퇴근 후 집 앞에서",
+        "url": "https://blog.naver.com/they9026/223456838875",
+        "date": "2024-05-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "술집 라운지목화 광교중앙관 리뷰 지금 바로 시작할게요 위치는요 주소 : 경기 수원시 영통구 센트럴타운로 107 204동 B1층 3호 영업시간 …",
+        "url": "https://blog.naver.com/1407wjl/223423739869",
+        "date": "2024-04-22",
+        "src": "블로그"
+       },
+       {
+        "text": "위치 : 경기 수원시 영통구 센트럴타운로 107 204동 B1층 3호 영업시간 : 월-금 오후 5시부터 새벽 1시 토 오후 5시부터 24시 매…",
+        "url": "https://blog.naver.com/loollu__/223990390768",
+        "date": "2025-09-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 6,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1qikivr",
+    "name": "후라이드킹 광교중앙역 본점",
+    "category": "술집>맥주,호프",
+    "address": "경기도 수원시 영통구 에듀타운로106번길 46 1층 18호",
+    "tel": "",
+    "link": "https://www.instagram.com/friedking82/",
+    "lat": 37.290745,
+    "lng": 127.046823,
+    "dist": 822,
+    "desc": "",
+    "reviews": {
+     "blog": 97,
+     "cafe": 5,
+     "latest": "2026-11-03"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1tpa5hb",
+    "name": "키타야 수원광교점",
+    "category": "술집>이자카야",
+    "address": "경기도 수원시 영통구 센트럴타운로 107 204동 지1층 비22, 23호",
+    "tel": "",
+    "link": "https://www.instagram.com/robata.kitaya",
+    "lat": 37.292615,
+    "lng": 127.04834,
+    "dist": 1046,
+    "desc": "",
+    "reviews": {
+     "blog": 67,
+     "cafe": 0,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[광교이자카야] 수원 광교 이자카야 키타야 분위기 데이트 소개팅",
+        "url": "https://blog.naver.com/thankfulme/224485015939",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "#광교맛집#광교술집#광교이자카야#키타야광교점#광교단새우#수원데이트#광교데이트#광교핫플#광교회식",
+        "url": "https://blog.naver.com/wlyu_/224309232013",
+        "date": "2026-06-08",
+        "src": "블로그"
+       },
+       {
+        "text": "광교이자카야 데이트코스로 추천하는 키타야 수원광교점",
+        "url": "https://blog.naver.com/qkrgusdud5013/223326057601",
+        "date": "2024-01-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 5,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p60qzxr",
+    "name": "육회왕자연어공주 광교중앙역점",
+    "category": "술집>요리주점",
+    "address": "경기도 수원시 영통구 에듀타운로 65 상가 1동 105호",
+    "tel": "",
+    "link": "http://ypyp.co.kr",
+    "lat": 37.288252,
+    "lng": 127.047312,
+    "dist": 553,
+    "desc": "",
+    "reviews": {
+     "blog": 51,
+     "cafe": 1,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "st:광교중앙역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   }
+  ]
+ }
+}
