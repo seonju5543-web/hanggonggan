@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "학생지도 학교별 파일 색인 — 앱은 match-engine.js mapFileFor 로 자기 학교 파일을 바로 받는다. check-live.yml 이 이 색인의 파일을 확인한다.",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "schools": [
   {
    "school": "경희대학교",
@@ -364,6 +364,16 @@
    }
   },
   {
+   "school": "영남대학교",
+   "file": "data/map/n12kfbyt.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 23,
+    "food": 34,
+    "bar": 19
+   }
+  },
+  {
    "school": "전북대학교",
    "file": "data/map/ncuyr4z.json",
    "updatedAt": "2026-11-30",
@@ -371,6 +381,26 @@
     "cafe": 15,
     "food": 24,
     "bar": 16
+   }
+  },
+  {
+   "school": "충남대학교",
+   "file": "data/map/nl1xm19.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 47
+   }
+  },
+  {
+   "school": "전남대학교",
+   "file": "data/map/nwqmwga.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 30,
+    "food": 33,
+    "bar": 37
    }
   },
   {
@@ -401,6 +431,16 @@
     "cafe": 22,
     "food": 34,
     "bar": 16
+   }
+  },
+  {
+   "school": "강원대학교",
+   "file": "data/map/nlzhvsh.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 16,
+    "food": 26,
+    "bar": 15
    }
   },
   {
