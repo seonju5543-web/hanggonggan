@@ -210,7 +210,7 @@ export function applyReview({ it, parts = [], entry, roles4 = [], prevRoles = []
     /* 6-2 — 클릭 질문·자체 제작 문서는 완성본 카드의 자격 줄과 원문으로 거른다(asksOf·aiDocOf 한 곳) · 카드를 못 읽은 답(아래 else)은 옛 카드의 것 그대로 */
     const source = sourceText(parts || []);
     const asks = asksOf(o.asks, { lines: next.eligibility || [], source, traitKeys: TRAIT_KEYS });
-    entryOut = { ...next, asks, aiDoc: aiDocOf(o.aiDoc, { source, asksLen: asks.length, profileKeys: PROFILE_KEYS }), hash: entry.hash, readAt: entry.readAt, reviewedAt: today };
+    entryOut = { ...next, asks, aiDoc: aiDocOf(o.aiDoc, { source, asks, profileKeys: PROFILE_KEYS }), hash: entry.hash, readAt: entry.readAt, reviewedAt: today };
     changes.push(...diffCard(entry, next));
   }
   else problems.push({ kind: 'unreadable', doc: '공고 카드', reason: '둘째 AI 가 이 공고의 원문에서 카드에 실을 내용을 찾지 못했습니다 — 카드는 앞 단계가 쓴 그대로 두었습니다.', check: '원문을 열어 공고 내용이 맞는지, 카드가 엉뚱한 글에서 나온 것이 아닌지 확인해 주세요.' });

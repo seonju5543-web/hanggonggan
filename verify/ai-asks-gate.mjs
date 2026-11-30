@@ -30,8 +30,8 @@ export async function aiAsksGate(eq) {
   eq('  근거 문장이 8자보다 짧으면 버린다(우연히 맞는 짧은 낱말)', A.asksOf([{ ...raw[0], quote: '12학점' }], { lines, source: src, traitKeys: [] }).length, 0);
   eq('  같은 줄의 질문은 하나만 · 배열이 아니면 빈 목록', [A.asksOf([raw[0], raw[0]], { lines, source: src, traitKeys: [] }).length, A.asksOf(null, { lines, source: src }).length], [1, 0]);
   eq('aiDoc — 근거 없는 절·모르는 profile 열쇠·범위 밖 ask 번호는 버린다(빈칸은 남고 채울 곳만 없앤다) · 절이 없으면 null', [
-    A.aiDocOf({ sections: [{ title: '수학 계획', guide: '…', quote: '직전 학기 12학점 이상', blanks: [{ label: '학번', fill: 'profile:studentId' }, { label: 'x', fill: 'profile:nope' }, { label: 'y', fill: 'ask:5' }, { label: 'z', fill: 'ask:0' }] }] }, { source: src, asksLen: 1, profileKeys: ['studentId'] }).sections[0].blanks.map((b) => b.fill),
-    A.aiDocOf({ sections: [{ title: 't', guide: 'g', quote: '원문에 없음', blanks: [] }] }, { source: src, asksLen: 1, profileKeys: [] }),
+    A.aiDocOf({ sections: [{ title: '수학 계획', guide: '…', quote: '직전 학기 12학점 이상', blanks: [{ label: '학번', fill: 'profile:studentId' }, { label: 'x', fill: 'profile:nope' }, { label: 'y', fill: 'ask:5' }, { label: 'z', fill: 'ask:0' }] }] }, { source: src, asks: [{ src: 0 }], profileKeys: ['studentId'] }).sections[0].blanks.map((b) => b.fill),
+    A.aiDocOf({ sections: [{ title: 't', guide: 'g', quote: '원문에 없음', blanks: [] }] }, { source: src, asks: [{ src: 0 }], profileKeys: [] }),
     A.aiDocOf({ sections: [] }, { source: src }), A.aiDocOf(null, { source: src }),
   ], [['profile:studentId', null, null, 'ask:0'], null, null, null]);
   eq('  normLine — 공백만 접는다', A.normLine('  가 \n 나\t다 '), '가 나 다');
@@ -96,6 +96,46 @@ export async function aiVerdictGate(eq) {
   eq('sync-strips — 서버 사본에는 공고별 답을 안 싣는다(처지 답은 그대로)', (() => { const o = SC.syncSafeProfile({ lineAnswers: { a: { x: 0 } }, traits: { dorm: true } }, true); return ['lineAnswers' in o, o.traits]; })(), [false, { dorm: true }]);
 }
 
+/* 자체 제작 문서 — 원본 양식 없는 장학 공고의 「신청 준비」 문서에 AI 절(forms.js buildPrepTemplate · 진짜 forms.js 를 Node 에서 · form-engine-node.mjs) */
+export async function aiDocGate(eq) {
+  console.log('\n■ AI 클릭 질문 — 자체 제작 문서 (forms.js buildPrepTemplate · aiDoc 절)');
+  const A = await import('../collector/ai-asks.mjs');
+  /* 🔴 AI 가 매긴 질문 번호(ask:<n>)는 **AI 의 목록** 번호다 — asksOf 가 몇 개를 버리면 번호가 밀린다. 원래 번호로 남은 질문을 찾아야 한다 */
+  const src = '지원자격\n1. 본교 미래설계 프로그램 수료자\n2. 교내 봉사단 3학기 이상 활동한 자';
+  const lines = ['본교 미래설계 프로그램 수료자', '교내 봉사단 3학기 이상 활동한 자'];
+  const opt = [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }];
+  const raw = [{ line: '없는 줄', q: '버려질 질문', options: opt, fact: '', quote: '본교 미래설계 프로그램 수료자' },
+    { line: lines[1], q: '봉사단에서 3학기 이상 활동했나요?', options: opt, fact: '', quote: lines[1] }];
+  const asks = A.asksOf(raw, { lines, source: src, traitKeys: [] });
+  const doc = A.aiDocOf({ sections: [{ title: '활동 내역', guide: '봉사 활동을 적습니다', quote: '교내 봉사단 3학기', blanks: [{ label: '봉사단 활동', fill: 'ask:1' }, { label: '버려진 질문 칸', fill: 'ask:0' }] }] }, { source: src, asks });
+  eq('ask 번호 — AI 목록의 번호(ask:1)는 남은 질문의 새 번호(0)로 · 버려진 질문을 가리키던 칸은 채울 곳 없음', doc && doc.sections[0].blanks.map((b) => b.fill), ['ask:0', null]);
+
+  const { loadFormEngine, SAMPLE_PROFILE } = await import('./form-engine-node.mjs');
+  const eng = loadFormEngine({ profile: SAMPLE_PROFILE });
+  eq('aiDocFor 가 있다', typeof eng.aiDocFor, 'function');
+  if (typeof eng.aiDocFor !== 'function') return;
+  const aiDoc = { sections: [
+    { title: '수학 계획', guide: '남은 학기 수강 계획을 씁니다', quote: '수학계획서를 제출', blanks: [{ label: '학번', fill: 'profile:studentId' }, { label: '봉사단 활동', fill: 'ask:0' }, { label: '희망 진로', fill: null }] },
+    { title: '추천인', guide: '지도교수 추천을 받습니다', quote: '지도교수 추천', blanks: [] }] };
+  const base = { id: 'x1', name: '테스트장학 2026-2', provider: '테스트재단', deadline: '2099-01-01', documents: [], attachments: [], eligibilityLines: lines,
+    cardRead: { eligibility: lines, asks, aiDoc } };
+  const heads = (t) => t.sections.map((x) => x.heading);
+  const plain = eng.buildPrepTemplate({ ...base, cardRead: { eligibility: lines, asks } });
+  const withAi = eng.buildPrepTemplate(base);
+  eq('aidoc-sections — 「신청 개요」 다음에 AI 절이 들어가고 지금 절은 하나도 안 빠진다',
+    heads(withAi), [heads(plain)[0], '수학 계획', '추천인', ...heads(plain).slice(1)]);
+  const sec = withAi.sections[1];
+  eq('  AI 절 — 안내는 절 설명 줄 · 학번은 학적정보로(auto) · 질문 칸은 그 질문의 보기로 고르기(잘 모르겠어요 빼고) · 나머지는 빈 글 칸',
+    [sec.note, sec.fields.map((f) => [f.label, f.type, f.auto || null, f.options || null])],
+    ['남은 학기 수강 계획을 씁니다', [['학번', 'text', 'studentId', null], ['봉사단 활동', 'choice', null, ['예', '아니요']], ['희망 진로', 'text', null, null]]]);
+  eq('aidoc-not-free — AI 문서가 있어도 머리말은 그대로(「그대로 제출」은 prepDoc: true 만)', withAi.tag, plain.tag);
+  eq('aidoc-written-keeps — 그 공고에 쓰던 답(formAns)이 있으면 AI 절 없이(쓰던 문서는 바꾸지 않는다) · 다른 공고의 답은 상관없다',
+    [eng.aiDocFor(base, [{ id: 'x1', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x2', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x1' }])], [null, true, true]);
+  eq('  카드에 aiDoc 이 없거나 절이 비면 null', [eng.aiDocFor({ ...base, cardRead: { eligibility: lines } }, []), eng.aiDocFor({ ...base, cardRead: { aiDoc: { sections: [] } } }, []), eng.aiDocFor({ id: 'z' }, [])], [null, null, null]);
+  const html = eng.renderFormDoc ? eng.renderFormDoc(withAi, SAMPLE_PROFILE, Object.fromEntries(withAi.sections.flatMap((x) => x.fields || []).filter((f) => /checks|choice/.test(f.type)).map((f) => [f.id, { checks: [], text: '' }]))) : '';   // 답 꼴 맞추기는 앱에선 form-plan formAnswerFor 가 한다(이 시험대는 form-plan 을 안 싣는다)
+  eq('  문서 그림에 AI 절 제목·안내가 보인다', [/수학 계획/.test(html), /남은 학기 수강 계획을 씁니다/.test(html)], [true, true]);
+}
+
 /* 따로 돌리기 */
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   let fail = 0;
@@ -105,6 +145,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   };
   await aiAsksGate(eq);
   await aiVerdictGate(eq);
+  await aiDocGate(eq);
   console.log(fail ? `\n✕ 실패 ${fail}건` : '\n✓ AI 클릭 질문 관문 통과');
   process.exit(fail ? 1 : 0);
 }

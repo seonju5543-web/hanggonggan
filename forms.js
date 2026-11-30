@@ -645,6 +645,37 @@ function prepSubmitNote(sch) {
   return `${[where, due].filter(Boolean).join(' · ')} · 학교·재단에 실제로 접수되는 것은 아니며 제출은 학생이 직접 합니다.`;
 }
 
+/* 6-2 자체 제작 문서 (2026-11-30 개발자 지시 · 설계 docs/designs/ai-click-questions.md 5-4) — 6번 AI 가 그 공고를 읽고 짠 절(cardRead.aiDoc · collector/ai-asks.mjs aiDocOf 가 거른 것).
+   「신청 개요」 다음에 끼우고 지금 절(작성형 서류·자격 확인·서류·제출 안내)은 그대로 둔다 · 머리말(PREP_TAG)도 그대로 — 「그대로 제출」은 prepDoc: true 만.
+   🔴 쓰던 문서는 바꾸지 않는다 — 그 공고에 다 쓴 답(applications 의 formAns)이나 쓰던 신청서(이어서 쓰기 장부)가 있으면 AI 절 없이(formTplIdFor 의 written 과 같은 뜻).
+   원본 신청서가 있는 공고는 이 문서를 새로 시작하지 않는다(app-live formTplIdFor · hasOriginalForm) — 여기서 따로 보지 않는다. */
+function aiDocFor(sch, apps) {
+  const d = sch && sch.cardRead && sch.cardRead.aiDoc;
+  if (!d || !Array.isArray(d.sections) || !d.sections.length) return null;
+  if ((apps || []).some((a) => a && a.id === sch.id && a.formAns)) return null;
+  const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
+  if (draft && draft.form && draft.form.schId === sch.id) return null;
+  return d;
+}
+/* AI 절 → 문서 절 — 빈칸: 학적정보(profile:<칸>)는 자동 채움(auto) · 질문 답(ask:<n>)은 그 질문의 보기 고르기(잘 모르겠어요 빼고) · 나머지는 학생이 쓰는 칸 */
+function aiDocSections(sch, d) {
+  const asks = (sch.cardRead && sch.cardRead.asks) || [];
+  return d.sections.map((sec, si) => ({
+    heading: sec.title,
+    note: sec.guide || '',
+    fields: (sec.blanks || []).map((b, bi) => {
+      const id = `ai${si + 1}_${bi + 1}`;
+      const pk = /^profile:(\w+)$/.exec(b.fill || '');
+      if (pk) return { id, label: b.label, type: 'text', q: b.label, auto: pk[1] };
+      const qa = /^ask:(\d+)$/.exec(b.fill || '');
+      const a = qa && asks[Number(qa[1])];
+      const opts = a ? (a.options || []).filter((o) => o && o.verdict !== 'unknown').map((o) => o.label) : [];
+      if (opts.length >= 2) return { id, label: b.label, type: 'choice', q: a.q, options: opts };
+      return { id, label: b.label, type: 'text', q: b.label };
+    }),
+  }));
+}
+
 function buildPrepTemplate(sch) {
   const kind = prepKindFor(sch);
   const writeDocs = prepWriteDocs(sch);
@@ -661,6 +692,8 @@ function buildPrepTemplate(sch) {
       ]
     },
   ];
+  const ad = aiDocFor(sch, (typeof state !== 'undefined' && state && state.applications) || []);   // 6-2 AI 절(쓰던 문서면 null)
+  if (ad) sections.push(...aiDocSections(sch, ad));
   if (writeDocs.length) {
     /* 공고가 이름 붙여 요구한 작성형 서류마다 절 하나 — 절 이름은 원문 서류 이름 그대로 */
     writeDocs.forEach((w, i) => sections.push({

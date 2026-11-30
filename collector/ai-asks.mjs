@@ -10,7 +10,7 @@
    ============================================================ */
 export const ASK_VERDICTS = ['yes', 'no', 'unknown'];
 export const UNKNOWN_LABEL = '잘 모르겠어요';
-export const PROFILE_KEYS = ['name', 'school', 'major', 'studentId', 'phone', 'email', 'grade'];   // forms.js 「신청 개요」 칸과 같은 이름
+export const PROFILE_KEYS = ['name', 'school', 'major', 'studentId', 'phone', 'email', 'year', 'campus'];   // forms.js 자동 채움 열쇠(form-plan FORM_AUTO_KEYS_ALL)의 민감하지 않은 것
 const QUOTE_MIN = 8;
 
 export const normLine = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
@@ -22,7 +22,7 @@ export function asksOf(raw, { lines = [], source = '', traitKeys = [] } = {}) {
   if (!Array.isArray(raw)) return [];
   const byKey = new Map((lines || []).map((l) => [normLine(l), l]));
   const out = [];
-  for (const a of raw) {
+  for (const [src, a] of raw.entries()) {
     if (!a || typeof a !== 'object') continue;
     const line = byKey.get(normLine(a.line));
     if (!line || out.some((x) => x.line === line) || !inSource(source, a.quote)) continue;
@@ -39,20 +39,22 @@ export function asksOf(raw, { lines = [], source = '', traitKeys = [] } = {}) {
       options = [{ label: '예', verdict: yes.verdict }, { label: '아니요', verdict: no.verdict }];
     } else options = opts.slice(0, 4);
     if (options.length < 2) continue;
-    out.push({ line, q: cut(a.q, 120), options: [...options, { label: UNKNOWN_LABEL, verdict: 'unknown' }], fact, quote: cut(a.quote, 300) });
+    out.push({ line, q: cut(a.q, 120), options: [...options, { label: UNKNOWN_LABEL, verdict: 'unknown' }], fact, quote: cut(a.quote, 300), src });   // src = AI 목록의 번호(aiDoc 의 ask:<n> 이 가리킨다)
   }
   return out;
 }
 
-/** aiDoc 다듬기 — 근거가 원문에 있는 절만 · 빈칸의 채울 곳은 아는 프로필 칸·있는 질문 번호만(아니면 null) · 절이 없으면 null */
-export function aiDocOf(raw, { source = '', asksLen = 0, profileKeys = PROFILE_KEYS } = {}) {
+/** aiDoc 다듬기 — 근거가 원문에 있는 절만 · 빈칸의 채울 곳은 아는 프로필 칸·남은 질문만(아니면 null) · 절이 없으면 null.
+ *  🔴 AI 의 ask:<n> 은 **AI 목록**의 번호다 — asksOf 가 버린 질문 때문에 밀리므로 src 로 찾아 남은 목록(asks)의 번호로 바꾼다 */
+export function aiDocOf(raw, { source = '', asks = [], profileKeys = PROFILE_KEYS } = {}) {
   const secs = raw && Array.isArray(raw.sections) ? raw.sections : [];
   const fillOf = (f) => {
     const s = String(f || '').trim();
     const p = /^profile:(\w+)$/.exec(s);
     if (p) return profileKeys.includes(p[1]) ? s : null;
     const q = /^ask:(\d+)$/.exec(s);
-    return q && Number(q[1]) < asksLen ? `ask:${Number(q[1])}` : null;
+    const i = q ? (asks || []).findIndex((a) => a && a.src === Number(q[1])) : -1;
+    return i >= 0 ? `ask:${i}` : null;
   };
   const sections = secs.filter((s) => s && normLine(s.title) && inSource(source, s.quote)).map((s) => ({
     title: cut(s.title, 60), guide: cut(s.guide, 400), quote: cut(s.quote, 300),
