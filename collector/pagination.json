@@ -326,7 +326,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-11-28"
+  "checkedAt": "2026-11-29"
  },
  "https://www.ikef.or.kr/page.php?id=%2Fkj%2Fscholar_schedule": {
   "ok": true,
@@ -478,11 +478,11 @@
  },
  "https://www.sookmyung.ac.kr/kr/news/event.do": {
   "ok": false,
-  "checkedAt": "2026-11-15"
+  "checkedAt": "2026-11-29"
  },
  "https://youth.chungnam.go.kr/web/main/bbs/cnyouth_notice/list": {
   "ok": false,
-  "checkedAt": "2026-11-15"
+  "checkedAt": "2026-11-29"
  },
  "https://kucss.or.kr/dp_notice": {
   "ok": true,
@@ -490,7 +490,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-11-28"
+  "checkedAt": "2026-11-29"
  },
  "https://www.seoultech.ac.kr/service/board/rec": {
   "ok": true,
