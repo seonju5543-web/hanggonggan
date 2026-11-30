@@ -5544,19 +5544,23 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 /* ── 학생지도 (2026-11-29 · campus-map.js · 계획서 docs/designs/student-map-plan.md) ──
    홈은 그림 칸 「학교 주변」 하나(HERO_TILES) · 누르면 지도 화면(#map-view)이 가득 뜬다 — 위 갈래 칩 · 가운데 지도(map.html iframe) · 아래 접히는 목록 판.
    카드는 공고 카드 한 벌(.sch-card) 그대로 · 가게 시트는 #detail-sheet(z 100)가 지도 화면(z 60) 위에 뜬다 */
-.map-view { position: fixed; inset: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 60; background: var(--bg); }
-.map-view-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: flex-start; gap: var(--sp-2); padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) var(--sp-2); }
+.map-view { position: fixed; inset: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 60; background: var(--bg); display: flex; flex-direction: column; }
+/* 위 띠 — 칩 두 줄은 지도 위에 띄우지 않고 바탕색 띠에 둔다(지도 위 글자는 핀과 겹치고 안 읽힌다 · 11-30) · 지도는 그 아래부터 */
+.map-view-top { position: relative; z-index: 2; flex: none; display: flex; align-items: flex-start; gap: var(--sp-2); padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) var(--sp-2); background: var(--surface); border-bottom: 1px solid var(--line); }
 .map-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); cursor: pointer; }
 .map-back svg { width: 22px; height: 22px; }
-.map-chips { display: grid; gap: 6px; min-width: 0; }
+.map-chips { display: grid; gap: 4px; min-width: 0; }
 .map-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.map-subs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.map-sub { flex: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
-.map-sub.active { border-color: var(--text); color: var(--text); }
+/* 하위 칩 — 위 갈래 칩(알약)과 모양을 일부러 다르게: 글자만 · 고르면 남색(--accent) + 굵게 (11-30 개발자 지시)
+   굵기도 바꾸는 까닭: 색만으로 「골랐다」를 전하지 않는다(색각 이상) · 위 띠(바탕색) 위에 있어 지도와 겹치지 않는다 */
+.map-subs { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 2px 4px; }
+.map-sub { flex: none; padding: 4px 0; border: 0; background: none; font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); cursor: pointer;
+ }
+.map-sub.active { color: var(--accent); font-weight: 800; }
 .map-chip { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); cursor: pointer; }
 .map-chip.active { background: var(--text); border-color: var(--text); color: var(--surface); }
 .map-chip.is-locked { color: var(--text-weak); }
-.map-stage { position: absolute; inset: 0; }
+.map-stage { position: relative; flex: 1; min-height: 0; }
 .map-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
 .map-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; max-height: 34%; overflow: hidden; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: 0 var(--sp-4) max(var(--sp-3), env(safe-area-inset-bottom)); transition: max-height 0.25s ease; }
 .map-panel.is-open { max-height: 72%; overflow-y: auto; overscroll-behavior: contain; }

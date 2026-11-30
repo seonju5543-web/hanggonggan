@@ -93,8 +93,18 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     eq('  머리를 누르면 펼친다 — 공고 카드 한 벌로 14곳 · 상위 10곳만 「n위」', [cards.length, cards.filter((x) => x.rank).length, cards[10].rank], [14, 10, '']);
     const subs = () => page.$$eval('#map-view .map-sub', (els) => els.map((e) => e.textContent + (e.classList.contains('active') ? '*' : '')));
     eq('  하위 칩 — 가게가 있는 칩만(이 표본의 카페는 베이커리 업종만 근거가 있다) · 처음엔 전체', await subs(), ['전체*', '유명디저트']);
+    const look = async () => page.$eval('#map-view', (m) => {
+      const st = (el) => { const c = getComputedStyle(el); return { border: c.borderTopWidth, bg: c.backgroundColor, color: c.color, weight: c.fontWeight }; };
+      return { sub: st(m.querySelector('.map-sub:not(.active)')), subOn: st(m.querySelector('.map-sub.active')), cat: st(m.querySelector('.map-chip')) };
+    });
+    let lk = await look();
+    eq('  하위 칩 모양(11-30 지시) — 글자만(테두리·바탕 없음) · 고른 칩은 남색(--accent)·굵게 · 위 갈래 칩(알약)과 모양이 다르다',
+      [lk.sub.border, lk.sub.bg, lk.subOn.color, lk.subOn.weight, lk.sub.weight !== lk.subOn.weight, lk.cat.border !== '0px' || lk.cat.bg !== 'rgba(0, 0, 0, 0)'],
+      ['0px', 'rgba(0, 0, 0, 0)', 'rgb(39, 80, 143)', '800', true, true]);
     await page.click('#map-view [data-map-sub="dessert"]');
     await page.waitForTimeout(400);
+    lk = await look();
+    eq('  누른 칩이 남색이 된다(유명디저트)', [await page.$eval('#map-view .map-sub.active', (e) => e.textContent), lk.subOn.color], ['유명디저트', 'rgb(39, 80, 143)']);
     const dc = await panelCards(page);
     eq('  유명디저트를 누르면 그 가게만 · 그 안에서 다시 1위부터 · 머리 「카페 · 유명디저트 상위 5곳」 · 지도 핀도 5',
       [dc.map((x) => x.name), dc.map((x) => x.rank), await page.$eval('#map-view .map-panel-title', (h) => h.textContent), await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins)],
