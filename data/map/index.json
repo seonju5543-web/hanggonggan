@@ -104,6 +104,36 @@
    }
   },
   {
+   "school": "서울시립대학교",
+   "file": "data/map/n1au199v.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 42
+   }
+  },
+  {
+   "school": "건국대학교",
+   "file": "data/map/nmpm6i7.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 19,
+    "food": 33,
+    "bar": 27
+   }
+  },
+  {
+   "school": "동국대학교",
+   "file": "data/map/n1or8oiw.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 34,
+    "food": 50,
+    "bar": 42
+   }
+  },
+  {
    "school": "홍익대학교",
    "file": "data/map/nv8pha4.json",
    "updatedAt": "2026-11-30",
@@ -111,6 +141,26 @@
     "cafe": 24,
     "food": 50,
     "bar": 28
+   }
+  },
+  {
+   "school": "숙명여자대학교",
+   "file": "data/map/n1a4mxa4.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 50
+   }
+  },
+  {
+   "school": "광운대학교",
+   "file": "data/map/n6xhy7d.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 46
    }
   },
   {
