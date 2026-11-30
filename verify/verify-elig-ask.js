@@ -369,6 +369,23 @@ async function seed(page) {
   const dormDone = { row: await aiRow('행복관'), n: await page.evaluate(() => (document.querySelector('[data-elig-open] b') || {}).textContent) };
   ok('  처지 답(기숙사 예)이 이미 있으면 묻지 않고 그 줄을 푼다(✓ · 남은 질문 2)', /r-ok/.test(dormDone.row) && dormDone.n === '2', JSON.stringify(dormDone));
 
+  /* ⑬ 목록에서 빠진 공고의 AI 질문 답은 앱을 열 때 지운다 (2026-12-01 개발자 지시 — 안 지우면 폰에 쌓인다). 목록에 있는 공고·담아 둔 공고의 답은 남는다.
+     공고 id 는 박지 않는다 — 지금 실린 등록 공고 하나를 화면에서 고른다 */
+  const liveId = await page.evaluate(() => (registeredList[0] || {}).id || '');
+  await page.evaluate(([prof, id]) => {
+    const la = { 'zz-gone-notice': { 줄: '예' }, 'zz-kept-saved': { 줄: '예' }, 'act:https://gone.example/1': { 줄: '예' } };
+    if (id) la[id] = { 줄: '아니요' };
+    localStorage.setItem('handaejang.v1', JSON.stringify({ profile: Object.assign({}, prof, { lineAnswers: la }), consent: { sensitive: false }, applications: [], saved: [{ id: 'zz-kept-saved', at: Date.now() }] }));
+    localStorage.removeItem('handaejang.resume');
+  }, [PROFILE, liveId]);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('#bottom-nav:not([hidden])');
+  await page.waitForFunction(() => typeof registeredList !== 'undefined' && registeredList.length > 0 && liveActivities && Array.isArray(liveActivities.items), null, { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  const pruned = await page.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('handaejang.v1')).profile.lineAnswers) || {}).sort());
+  ok('답 정리 — 목록에서 빠진 장학 공고·활동 글의 답은 지워지고 · 실려 있는 공고와 담아 둔 공고의 답은 남는다',
+    !!liveId && JSON.stringify(pruned) === JSON.stringify([liveId, 'zz-kept-saved'].sort()), JSON.stringify({ liveId, pruned }));
+
   console.log(`\n${fails.length ? `✕ 실패 ${fails.length}건` : `✓ 전부 통과 (${pass}항목)`}`);
   fails.forEach((f) => console.log(`   - ${f}`));
   await browser.close();

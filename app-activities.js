@@ -35,9 +35,11 @@ function loadActivities() {
   ])
     .then(([d, ar]) => {
       tidyData(d); tidyData(ar);   // 깨진 글자 씻기(2026-11-17) — 받는 순간 한 번
+      const rawActIds = d && Array.isArray(d.items) ? d.items.map((n) => n && `act:${n.url}`) : null;   // 거르기 전 목록 — AI 질문 답 정리에 쓴다(아래)
       if (d && Array.isArray(d.items)) d.items = typeof publishedActivities === 'function' ? publishedActivities(d.items, ar, undefined, { dropRe: SAYS_UNKNOWN, flat: noticeFlat, label: typeof nsLabel === 'function' ? nsLabel : undefined }) : d.items.filter((n) => !n.paidGate || n.paidOpen);
       liveActivities = d || liveActivities || { items: [], updatedAt: null };
       refreshActivitySnaps();
+      if (rawActIds && typeof pruneAiAnswers === 'function') pruneAiAnswers(rawActIds, (id) => String(id).startsWith('act:'));   // 목록에서 빠진 활동 글의 AI 질문 답 정리(app-live.js)
       fillInterestFields();   // 온보딩 관심 분야 칸 — 목록이 이제 왔다(고른 것은 지킨다)
       rerenderVisible();
     });

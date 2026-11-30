@@ -5478,7 +5478,7 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 }
 .prep-toggle.is-undo { border-color: transparent; color: var(--text-weak); font-weight: 600; padding-right: 0; }
 /* 줄 밑 내용 — 표식(22px) + 틈(12px) 만큼 들여서 줄 이름 아래에 선다 */
-.prep-detail { margin: var(--space-8) 0 0 34px; }
+.prep-detail { margin: var(--space-8) 0 0 var(--sp-4); }
 .prep-detail .doc-list.doc-check li { padding: var(--space-4) 0; font-size: var(--t-sm); color: var(--text-sub); }
 .prep-detail .dp-note { text-align: left; margin-top: var(--space-6); }
 .prep-detail .guide-list { margin: var(--space-6) 0 0 var(--space-16); font-size: var(--t-sm); gap: var(--space-4); }
@@ -5550,13 +5550,13 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-view-top > * { pointer-events: auto; }
 .map-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); color: var(--text); cursor: pointer; }
 .map-back svg { width: 22px; height: 22px; }
-.map-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 6px 16px 20px 4px; margin: -6px -16px -20px -4px; }   /* 그림자(--shadow-chip)가 스크롤 칸에 잘리지 않게 안쪽 여백을 주고 바깥 여백으로 되돌린다 */
+.map-cats { display: flex; gap: var(--space-6); overflow-x: auto; scrollbar-width: none; padding: var(--space-6) var(--space-16) var(--space-20) var(--space-4); margin: calc(var(--space-6) * -1) calc(var(--space-16) * -1) calc(var(--space-20) * -1) calc(var(--space-4) * -1); }   /* 그림자(--shadow-chip)가 스크롤 칸에 잘리지 않게 안쪽 여백을 주고 바깥 여백으로 되돌린다 */
 /* 하위 칩 — 아래 목록 판 맨 위의 작은 테두리 칩(구글 지도 결과 판 안 거르기 · Mobbin 칩 정리) · 고르면 남색 테두리 + 남색 글자 + 옅은 남색 바탕 + 굵게
    (색만으로 상태를 전하지 않게 굵기도 바꾼다) · 판을 접어 둬도 보인다 */
-.map-subs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 2px 0 var(--sp-1); }
-.map-sub { flex: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
+.map-subs { display: flex; gap: var(--space-6); overflow-x: auto; scrollbar-width: none; margin: var(--space-2) 0 var(--sp-1); }
+.map-sub { flex: none; padding: var(--space-6) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
 .map-sub.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
-.map-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px 8px 11px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); cursor: pointer; }
+.map-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: var(--space-8) var(--sp-2) var(--space-8) 11px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); cursor: pointer; }
 .map-chip svg { width: 18px; height: 18px; flex: none; }
 .map-chip.active { background: var(--text); color: var(--surface); }
 .map-chip.is-locked { color: var(--text-weak); }
@@ -5567,15 +5567,15 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-panel.is-dragging { transition: none; }
 .map-panel-body { flex: 1; min-height: 0; overflow: hidden; overscroll-behavior: contain; padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom)); }
 .map-panel[data-snap="full"] .map-panel-body { overflow-y: auto; }
-.map-panel-head { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 0 0 4px; color: var(--text); }
-.map-grip { display: flex; justify-content: center; flex-basis: 100%; padding: 8px 0 10px; border: 0; background: none; cursor: pointer; }
+.map-panel-head { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 0 0 var(--space-4); color: var(--text); }
+.map-grip { display: flex; justify-content: center; flex-basis: 100%; padding: var(--space-8) 0 calc(var(--space-6) + var(--space-4)); border: 0; background: none; cursor: pointer; }
 .map-grip .sheet-handle { margin: 0; }
 .map-panel-title { font-size: var(--t-md); font-weight: 700; }
-.map-unpick { padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--accent); cursor: pointer; }
-.map-zone-pick { position: relative; flex: none; display: inline-flex; align-items: center; gap: 2px; margin-left: auto; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
+.map-unpick { padding: var(--space-4) calc(var(--space-6) + var(--space-4)); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--accent); cursor: pointer; }
+.map-zone-pick { position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
 .map-zone-pick svg { width: 14px; height: 14px; }
 .map-zone-pick.active { border-color: var(--accent); color: var(--accent); font-weight: 800; }
-.map-zone-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.map-zone-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: var(--t-input); cursor: pointer; }
 .map-note { margin-top: var(--sp-2); font-size: var(--t-xs); color: var(--text-weak); }
 .badge-map-rank { background: var(--primary-weak); color: var(--text); font-weight: 700; }
 .map-summary { margin-top: var(--sp-2); font-size: var(--t-md); color: var(--text-sub); }
@@ -5583,9 +5583,9 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-tag-row { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
 .map-tag-row:last-child { border-bottom: 0; }
 .map-tag { font-size: var(--t-md); font-weight: 700; color: var(--text); }
-.map-tag-n { margin-left: 6px; font-size: var(--t-xs); color: var(--text-weak); }
-.map-quote { margin-top: 4px; font-size: var(--t-sm); color: var(--text-sub); }
+.map-tag-n { margin-left: var(--space-6); font-size: var(--t-xs); color: var(--text-weak); }
+.map-quote { margin-top: var(--space-4); font-size: var(--t-sm); color: var(--text-sub); }
 .map-quote a { color: var(--text-weak); white-space: nowrap; }
 .map-notes-head { margin-top: var(--sp-2); font-size: var(--t-xs); font-weight: 700; color: var(--text-weak); }
-.map-info { margin-top: 4px; font-size: var(--t-sm); color: var(--text-sub); }
+.map-info { margin-top: var(--space-4); font-size: var(--t-sm); color: var(--text-sub); }
 .map-naver { display: inline-block; margin-top: var(--sp-2); }

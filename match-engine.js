@@ -897,6 +897,18 @@ function aiAskVerdict(text, p, ctx, isExclude) {
   }
   return (opt && AI_ASK_VERDICT[opt.verdict]) || null;
 }
+/* 목록에서 빠진 공고(마감 지나 내려간 것)의 답을 지운다 — 안 지우면 기기에 끝없이 쌓인다(2026-12-01 개발자 지시).
+   live = 방금 받은 목록의 공고 id(🔴 거르기 전 원본 — 유료 결과 파일을 못 받은 날 숨겨진 공고의 답을 지우면 안 된다) · keep = 담아 둔 공고·신청 내역의 id ·
+   mine(id) = 이 목록이 맡는 id 인가(장학 목록은 act: 아닌 것 · 활동 목록은 act:). 지울 것이 없으면 **같은 물건**을 돌려준다(부르는 쪽이 저장하지 않게) */
+function pruneLineAnswers(answers, { live = [], keep = [], mine = () => true } = {}) {
+  if (!answers || typeof answers !== 'object') return answers;
+  const stay = new Set([...live, ...keep]);
+  const drop = Object.keys(answers).filter((id) => mine(id) && !stay.has(id));
+  if (!drop.length) return answers;
+  const out = Object.assign({}, answers);
+  for (const id of drop) delete out[id];
+  return out;
+}
 function lineVerdict(text, p, isExclude, ctx, detail) {
   if (!p) return null;
   /* 🔴 **표의 한 칸만** 건너뛴다 (2026-09-12 · 노션 핵심-4). 예전에는 `gradOnly` 로
@@ -2670,7 +2682,7 @@ if (typeof module !== 'undefined' && module.exports) {
                      RESIDENCE_SPANS, residenceSpan,
                      joinSpacedSyllables, decodeEntities, looksFragment,
                      scopedToProfile, inSchoolsAny, notStale, STALE_DAYS, feedOnlyFormal, feedOnlyBoardRows,
-                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber, aiLineKey, aiAskFor, aiAskVerdict,
+                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber, aiLineKey, aiAskFor, aiAskVerdict, pruneLineAnswers,
                      REQ_SIGNAL, NOT_A_REQUIREMENT, EXCLUDE_LINE, HARD_THRESHOLD,
                      noticeForProfile, activityForProfile, taggedSchool, SHARED_BOARD_BRANCH, SERVED_SCHOOLS,
                      noticeKind, NOTICE_CAMPUS_MARK, OWN_PROGRAMS,

@@ -649,10 +649,12 @@ function prepSubmitNote(sch) {
    「신청 개요」 다음에 끼우고 지금 절(작성형 서류·자격 확인·서류·제출 안내)은 그대로 둔다 · 머리말(PREP_TAG)도 그대로 — 「그대로 제출」은 prepDoc: true 만.
    🔴 쓰던 문서는 바꾸지 않는다 — 그 공고에 다 쓴 답(applications 의 formAns)이나 쓰던 신청서(이어서 쓰기 장부)의 답을 본다:
       AI 절 칸(ai…)이 든 답이면 AI 절로 쓰던 문서라 그대로 두고(리뷰 I3 — 목록을 다시 받을 때마다 문서를 다시 짓는다), 답은 있는데 AI 칸이 없으면 AI 절 전에 시작한 문서라 AI 절 없이.
+      채울 칸이 하나도 없는 AI 문서(안내 절뿐)는 늘 그대로 — 답이 안 바뀌고, 빼면 쓰던 학생의 문서에서 안내가 사라진다(2026-12-01 개발자 지시).
    원본 신청서가 있는 공고는 이 문서를 새로 시작하지 않는다(app-live formTplIdFor · hasOriginalForm) — 여기서 따로 보지 않는다. */
 function aiDocFor(sch, apps) {
   const d = sch && sch.cardRead && sch.cardRead.aiDoc;
   if (!d || !Array.isArray(d.sections) || !d.sections.length) return null;
+  if (!d.sections.some((x) => x && (x.blanks || []).length)) return d;
   const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
   const answers = (apps || []).filter((a) => a && a.id === sch.id && a.formAns).map((a) => a.formAns)
     .concat(draft && draft.form && draft.form.schId === sch.id && draft.form.ans ? [draft.form.ans] : []);

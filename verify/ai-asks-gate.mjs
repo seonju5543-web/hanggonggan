@@ -113,6 +113,17 @@ export async function aiVerdictGate(eq) {
   const appSrc = cr2(import.meta.url)('./app-source.cjs').appSource(new URL('../', import.meta.url));
   eq('sync-keeps — 🔴 로그인·동기화로 서버 프로필을 받아도 이 기기의 공고별 답(lineAnswers)은 남긴다(서버엔 없으니 · 리뷰 I2)',
     /if \(localP\.lineAnswers && !p\.lineAnswers\) p\.lineAnswers = localP\.lineAnswers;/.test(appSrc), true);
+  /* 마감 지나 목록에서 빠진 공고의 답은 기기에서 지운다(2026-12-01 개발자 지시 — 안 지우면 폰에 끝없이 쌓인다).
+     🔴 방금 받은 목록이 맡는 공고만(장학 목록은 act: 아닌 것 · 활동 목록은 act:) · 담아 둔 공고·신청 내역의 공고는 남긴다 · 지울 것이 없으면 같은 물건(저장 안 함) */
+  eq('prune — pruneLineAnswers 가 있다', typeof M.pruneLineAnswers, 'function');
+  if (typeof M.pruneLineAnswers === 'function') {
+    const ans = { a: { x: '예' }, b: { x: '예' }, c: { x: '아니요' }, 'act:u': { y: '예' } };
+    const sch = (id) => !String(id).startsWith('act:');
+    const r1 = M.pruneLineAnswers(ans, { live: ['a'], keep: ['b'], mine: sch });
+    eq('  목록에 없는 공고(c)만 지운다 · 목록에 있는 것(a)·담아 둔 것(b)·다른 목록의 것(act:u)은 남긴다', Object.keys(r1).sort(), ['a', 'act:u', 'b']);
+    eq('  지울 것이 없으면 같은 물건을 돌려준다(저장하지 않게) · 빈 답이면 그대로', [M.pruneLineAnswers(r1, { live: ['a'], keep: ['b'], mine: sch }) === r1, M.pruneLineAnswers(undefined, { live: [], keep: [], mine: sch })], [true, undefined]);
+    eq('  활동 목록은 act: 답만 맡는다', Object.keys(M.pruneLineAnswers(ans, { live: [], keep: [], mine: (id) => String(id).startsWith('act:') })).sort(), ['a', 'b', 'c']);
+  }
   eq('sync-strips — 서버 사본에는 공고별 답을 안 싣는다(처지 답은 그대로)', (() => { const o = SC.syncSafeProfile({ lineAnswers: { a: { x: 0 } }, traits: { dorm: true } }, true); return ['lineAnswers' in o, o.traits]; })(), [false, { dorm: true }]);
 }
 
@@ -152,6 +163,9 @@ export async function aiDocGate(eq) {
   eq('aidoc-written-keeps — 그 공고에 쓰던 답(formAns)이 있으면 AI 절 없이(쓰던 문서는 바꾸지 않는다) · 다른 공고의 답은 상관없다',
     [eng.aiDocFor(base, [{ id: 'x1', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x2', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x1' }])], [null, true, true]);
   eq('  카드에 aiDoc 이 없거나 절이 비면 null', [eng.aiDocFor({ ...base, cardRead: { eligibility: lines } }, []), eng.aiDocFor({ ...base, cardRead: { aiDoc: { sections: [] } } }, []), eng.aiDocFor({ id: 'z' }, [])], [null, null, null]);
+  const notes = { sections: [{ title: '추천인', guide: '지도교수 추천을 받습니다', quote: '지도교수 추천', blanks: [] }] };
+  eq('aidoc-notes-only — 안내 절만 있는 AI 문서(채울 칸 없음)는 쓰던 학생에게도 그대로(답이 안 바뀐다 · 개발자 지시 12-01)',
+    !!eng.aiDocFor({ ...base, cardRead: { ...base.cardRead, aiDoc: notes } }, [{ id: 'x1', formAns: { grade: '3' } }]), true);
   eq('aidoc-ai-started-keeps — 🔴 AI 절로 쓰기 시작한 학생(답에 ai… 칸)은 다시 실어도 AI 절이 그대로(리뷰 I3) · AI 절 없이 시작한 학생만 빼고 그린다',
     [!!eng.aiDocFor(base, [{ id: 'x1', formAns: { ai1_1: '', grade: '3' } }]), eng.aiDocFor(base, [{ id: 'x1', formAns: { grade: '3' } }])], [true, null]);
   const html = eng.renderFormDoc ? eng.renderFormDoc(withAi, SAMPLE_PROFILE, Object.fromEntries(withAi.sections.flatMap((x) => x.fields || []).filter((f) => /checks|choice/.test(f.type)).map((f) => [f.id, { checks: [], text: '' }]))) : '';   // 답 꼴 맞추기는 앱에선 form-plan formAnswerFor 가 한다(이 시험대는 form-plan 을 안 싣는다)
