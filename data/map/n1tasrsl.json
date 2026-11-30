@@ -1,0 +1,5199 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "국민대학교",
+ "key": "n1tasrsl",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "국민대학교",
+  "lat": 37.610811,
+  "lng": 126.996902
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 37.610811,
+   "lng": 126.996902,
+   "dist": 0
+  },
+  {
+   "id": "st:북한산보국문역",
+   "name": "북한산보국문역",
+   "lat": 37.612216,
+   "lng": 127.008154,
+   "dist": 1003
+  },
+  {
+   "id": "st:정릉역",
+   "name": "정릉역",
+   "lat": 37.602667,
+   "lng": 127.013494,
+   "dist": 1719
+  },
+  {
+   "id": "st:솔샘역",
+   "name": "솔샘역",
+   "lat": 37.620266,
+   "lng": 127.013535,
+   "dist": 1803
+  },
+  {
+   "id": "dong:B동",
+   "name": "B동 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 24,
+  "food": 49,
+  "bar": 14
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "p1yhqjws",
+    "name": "플레이스엔",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 성북구 정릉로 77 국민대학교",
+    "tel": "",
+    "link": "",
+    "lat": 37.610686,
+    "lng": 126.995522,
+    "dist": 122,
+    "desc": "",
+    "reviews": {
+     "blog": 75980,
+     "cafe": 19060,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[성북] 국민대 가성비 빵집",
+        "url": "https://blog.naver.com/lifebal/224489150686",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "후쿠오카 하카타 가성비 초밥 맛집",
+        "url": "https://blog.naver.com/songi7942/224479680732",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "룸레잇이 저렴해져 온 김에 투숙했습니다",
+        "url": "https://cafe.naver.com/yamipapa/4030",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "룸레잇이 저렴해져 온 김에 투숙했습니다",
+        "url": "https://cafe.naver.com/yamipapa/4030",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "글리지만 하플교는 룸업글이 제공되지 않는 곳입니다",
+        "url": "https://cafe.naver.com/checkincafe/148136",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "룸레잇은 7",
+        "url": "https://cafe.naver.com/checkincafe/148196",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "방문 전 확인하세요 웨이팅",
+        "url": "https://blog.naver.com/ourtable_note/224480350047",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "삿포로 회전초밥 하나마루 3곳 비교 스텔라플레이스 미레도 웨이팅",
+        "url": "https://blog.naver.com/sogumii_/224490552320",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 32,
+      "fit": 6,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pkxvj24",
+    "name": "카페 그레테",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 성북구 보국문로 87-6 카페그레테 1층, 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafegrete/",
+    "lat": 37.612028,
+    "lng": 127.007802,
+    "dist": 970,
+    "desc": "",
+    "reviews": {
+     "blog": 457,
+     "cafe": 500,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 3,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "카페 그레테 정릉천 바로 옆에 위치한 카페에요 여기두 기본적으로 카공하시는 분들이 많고 특히 시험기간엔 학생분들로 북적북적 통창이 크게 나 있…",
+        "url": "https://blog.naver.com/dlwltn5452/224467410215",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[카페탐방] 북한산보국문역 카공하기 좋은 카페 '카페 그레테'",
+        "url": "https://blog.naver.com/manduu0/224297619205",
+        "date": "2026-05-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[정릉시장/북한산보국문] 카공하기 좋은 넓은 북한산보국문역 카페",
+        "url": "https://blog.naver.com/rachelloll/224197942303",
+        "date": "2026-03-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "정릉 공부하기 좋은 조용한 대형 카페 그레테 주차",
+        "url": "https://blog.naver.com/z2ang25/223664266291",
+        "date": "2024-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "강북구 조용한 힐링카페",
+        "url": "https://blog.naver.com/k057035j/224191245535",
+        "date": "2026-02-22",
+        "src": "블로그"
+       },
+       {
+        "text": "22:30 ☎ 0507-1448-1633 외관 / 주차 조용한 정릉 주택가",
+        "url": "https://blog.naver.com/leesm8784/224005044143",
+        "date": "2025-09-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "룸 사용시 예약제 2시간까지 무료",
+        "url": "https://blog.naver.com/cafeandart/223259063399",
+        "date": "2023-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "정릉천이 보이는 대형카페에 프라이빗룸과 회의",
+        "url": "https://blog.naver.com/i_cho_ose/223338553319",
+        "date": "2024-01-30",
+        "src": "블로그"
+       },
+       {
+        "text": "또 다른 룸메이트 그레테는 아직도 자고 있었다",
+        "url": "https://cafe.naver.com/queen2010417/10631",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "오늘은 정릉 카페그레테에서 바닐라라떼 마셨어요~ 시원한 바닐라라떼에 샷 추가해서 카페인 충전 제대로 했네요",
+        "url": "https://cafe.naver.com/gkc2016/103878",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "오늘도 날씨가 더워서 동네 카페 그레테에서 시원한 아이스 아메리카노로 카페인 충전하고 있어요",
+        "url": "https://cafe.naver.com/gkc2016/45242",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "주문하고 1층에 테이블 좀 있구 2층에 좌석이 많음 ㅎㅎ 동네 카페 치고",
+        "url": "https://blog.naver.com/dbelsdl92/222114501587",
+        "date": "2020-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "주차장도 넓고 수월한 편이라 좋아요",
+        "url": "https://blog.naver.com/i_cho_ose/223338553319",
+        "date": "2024-01-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "ㅎㅎ 그래도 빵은 포기할수없잖아요~~ 여러분도 데이트하시다가 정릉동 오실일있으시면 그레테카페 꼭 가보세용~~^^",
+        "url": "https://cafe.naver.com/directwedding/5240234",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "성북구 카페 데이트코스 추천",
+        "url": "https://cafe.naver.com/poohstory/351052",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 75,
+     "parts": {
+      "pop": 22,
+      "fit": 25,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "ptlyxtd",
+    "name": "빵데이",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 강북구 솔샘로 237",
+    "tel": "",
+    "link": "",
+    "lat": 37.620004,
+    "lng": 127.019141,
+    "dist": 2210,
+    "desc": "",
+    "reviews": {
+     "blog": 1578476,
+     "cafe": 178366,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "명란감자 소금빵이 맛있었던",
+        "url": "https://blog.naver.com/dmdwldnjs/224480237323",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "빵이 맛있는 구미 대형 베이커리 카페 어나더데이",
+        "url": "https://blog.naver.com/104204303/224479644544",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "중 데이트 코스로도 추천하고 싶은 곳이었어요 그럼 직접 다녀온 후기",
+        "url": "https://blog.naver.com/cjc0604/224483094378",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "10월 대구 소금빵 원데이클래스 후기 /베이킹 처음이라는 커플이 이",
+        "url": "https://blog.naver.com/woo_ram_/224459829722",
+        "date": "2026-10-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 35,
+      "fit": 10,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "panhy0q",
+    "name": "카공족 성신여대점",
+    "category": "카페,디저트>스터디카페",
+    "address": "서울특별시 성북구 아리랑로4길 5 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/cagongzok_official",
+    "lat": 37.594592,
+    "lng": 127.016441,
+    "dist": 2493,
+    "desc": "",
+    "reviews": {
+     "blog": 539,
+     "cafe": 8,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 33,
+      "q": [
+       {
+        "text": "카공족 성신여대점 / 하루 종일 이용권 5,900원 성신여대스터디카페",
+        "url": "https://blog.naver.com/hyun_ok_22/224333777733",
+        "date": "2026-07-02",
+        "src": "블로그"
+       },
+       {
+        "text": "한성대입구역] 성신여대 한성대 카공카페 추천｜",
+        "url": "https://blog.naver.com/bsht_126/224478564397",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "48 카공족 성신여대점 605 582 9 4",
+        "url": "https://blog.naver.com/hbs2002i/224387278249",
+        "date": "2026-08-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 8,
+      "q": [
+       {
+        "text": "카페 카공족 성신여대점 다녀왔어요 ✨ 카공족 성신여대점 ✨ 위치 : 서울특별시 성북구 아리랑로 4길 5 2층 ⏰ 영업시간 : 24시간 운영 2…",
+        "url": "https://blog.naver.com/hyun_ok_22/224333777733",
+        "date": "2026-07-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[돈암/성신 카페] 24시간 작업하기 좋은 조용한 스터디카페 | 성신여",
+        "url": "https://blog.naver.com/jclok3/224216471975",
+        "date": "2026-03-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[카공족 성신여대점] 개방감 좋은 24시 스터디카페 내돈내산 후기 왕",
+        "url": "https://blog.naver.com/mangro365/224088191251",
+        "date": "2025-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "창가에 콘센트 코너도 잘 마련되어있어서 카공하기도 좋을 것 같아요",
+        "url": "https://blog.naver.com/mangzzang369/224484896123",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "성신여대스터디카페 모먼트라운지 한성대점 전좌석콘센트 24시간 5,",
+        "url": "https://blog.naver.com/jeongdahee_/224418118142",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용한",
+        "url": "https://blog.naver.com/seosoonnni/224476372959",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[돈암/성신 카페] 24시간 작업하기 좋은 조용한 스터디카페 | 성신여",
+        "url": "https://blog.naver.com/jclok3/224216471975",
+        "date": "2026-03-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "덕성여대가 근처에 있어서 학생들이 많이 오는듯하다",
+        "url": "https://cafe.naver.com/camstudypeople/135",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "보문동 & 안암동 인근: 성신여대와 고려대를 잇는 길목의 베이커리들은 카공족과 대학생들의 든든한 간식으로",
+        "url": "https://cafe.naver.com/fashiontoc/430",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 16,
+      "fit": 25,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1e64pm3",
+    "name": "투썸플레이스 미아테라스파크점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 강북구 삼양로27길 43 위브 테라스 파크",
+    "tel": "",
+    "link": "http://nfcqr.kr/twosomemia",
+    "lat": 37.618653,
+    "lng": 127.018888,
+    "dist": 2124,
+    "desc": "",
+    "reviews": {
+     "blog": 307,
+     "cafe": 176409,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "투썸플레이스미아테라스파크점 #투썸플레이스 #우리팥흑임자빙수 #스초생 #딸기듬뿍라떼 #투썸빙수 #주말데이트 #내돈내산 #카페",
+        "url": "https://blog.naver.com/magic_logic/224346993118",
+        "date": "2026-07-15",
+        "src": "블로그"
+       },
+       {
+        "text": "기념일케이크추천",
+        "url": "https://blog.naver.com/12345-5/223409742466",
+        "date": "2024-04-08",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 10일 전국 음식점 625곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224436831359",
+        "date": "2026-10-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "위브테라스파크 2층에 위치한 투썸플레이스 미아테라스파크점 다녀온 후기로는 가게 내부가 정말 넓고",
+        "url": "https://blog.naver.com/rjh123012/223569145261",
+        "date": "2024-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[강북구카페/미아사거리카페] 투썸플레이스 미아테라스파크점 넓고",
+        "url": "https://blog.naver.com/tomi6/221239723877",
+        "date": "2018-03-29",
+        "src": "블로그"
+       },
+       {
+        "text": "동남아시아 굉장히 매장이 넓어 얘기하거나 공부하기에도 좋아 보였어요 테라스가 있어 날씨 좋을 때 밖에서 음료 마시면",
+        "url": "https://blog.naver.com/freelyham/224265141951",
+        "date": "2026-04-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "5룸+드레스룸+테라스 높은 전용률 67",
+        "url": "https://cafe.naver.com/2627562/316563",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "5룸+드레스룸+테라스 높은 전용률 67",
+        "url": "https://cafe.naver.com/wonju24time/99952",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "5룸+드레스룸+테라스 높은 전용률 67",
+        "url": "https://cafe.naver.com/wonju24time/110906",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "삼양동 맛집 덮앤덮밥 미아 테라스파크점 가성비 좋은 짜글이 세트",
+        "url": "https://blog.naver.com/tan_kong/224486117385",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "#가성비케이크",
+        "url": "https://blog.naver.com/12345-5/223409742466",
+        "date": "2024-04-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 34,
+      "fit": 12,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1ag0nhw",
+    "name": "공차 국민대점",
+    "category": "카페,디저트>차",
+    "address": "서울특별시 성북구 정릉로 77 북악관 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.6122,
+    "lng": 126.996921,
+    "dist": 154,
+    "desc": "",
+    "reviews": {
+     "blog": 480,
+     "cafe": 77,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 40,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1b0692w",
+    "name": "언더그라운드 커피웍스 정릉",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 성북구 정릉로6길 23 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/underground_coffeeworks",
+    "lat": 37.61011,
+    "lng": 126.995121,
+    "dist": 175,
+    "desc": "",
+    "reviews": {
+     "blog": 87,
+     "cafe": 6,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 23,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[내돈내산] 국민대 카페 추천 성북구 카공 언더그라운드 커피웍스",
+        "url": "https://blog.naver.com/seniiverse/224263894041",
+        "date": "2026-04-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[카공하기 좋은 카페] 심심한데 카페에서 공부나 할까",
+        "url": "https://blog.naver.com/kmu_amb/223041674016",
+        "date": "2023-03-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1h0irxs",
+    "name": "커피로스터스 숲",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 성북구 보국문로 180",
+    "tel": "",
+    "link": "https://www.instagram.com/coffeeroasters_soop",
+    "lat": 37.617631,
+    "lng": 127.001479,
+    "dist": 859,
+    "desc": "",
+    "reviews": {
+     "blog": 20962,
+     "cafe": 832,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "밀양 단장면커피로스터스 데이트추천",
+        "url": "https://cafe.naver.com/secretcontessa/111114",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "순천카페) [데이트하기 좋은 순천예쁜카페 14곳 총정리",
+        "url": "https://cafe.naver.com/ribbonc/8950",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pj2vwm3",
+    "name": "카페인피니티 (도서관)",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 성북구 정릉로 77",
+    "tel": "",
+    "link": "",
+    "lat": 37.612653,
+    "lng": 126.993501,
+    "dist": 363,
+    "desc": "",
+    "reviews": {
+     "blog": 6044,
+     "cafe": 4025,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "더샵탕정인피니티시티",
+        "url": "https://blog.naver.com/dkdk44/224487634531",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "프라이빗 샤워",
+        "url": "https://blog.naver.com/iuidiary/224488266025",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "스팀사우나룸 3층 안쪽에 아이들 키즈룸 도서관 있음 지하 2층에 하드락 카페 저녁에는 공연도 하는데 저정도 손님으로",
+        "url": "https://blog.naver.com/anicess/224486210650",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 28,
+      "fit": 3,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pfuyrwq",
+    "name": "타임유스터디카페 솔샘점",
+    "category": "스터디카페",
+    "address": "서울특별시 강북구 솔샘로 225 2층 타임유스터디카페",
+    "tel": "",
+    "link": "https://blog.naver.com/rain7080",
+    "lat": 37.620171,
+    "lng": 127.017781,
+    "dist": 2113,
+    "desc": "",
+    "reviews": {
+     "blog": 53,
+     "cafe": 2,
+     "latest": "2025-11-01"
+    },
+    "studentPosts": 2,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "콘센트가 있어서 노트북이나 태블릿을 사용하기에도 좋더라구요~~ 또한",
+        "url": "https://blog.naver.com/kwonji4288/223794501283",
+        "date": "2025-03-13",
+        "src": "블로그"
+       },
+       {
+        "text": "서울시 강북구 미아동 솔샘역에 위치한 공부하기 좋은 공간",
+        "url": "https://blog.naver.com/rain7080/222200781487",
+        "date": "2021-01-08",
+        "src": "블로그"
+       },
+       {
+        "text": "타임유 스터디카페 솔샘점의 공부하기 좋은 데스크를 소개합니다",
+        "url": "https://blog.naver.com/rain7080/222206824702",
+        "date": "2021-01-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "타임유스터디카페 솔샘점 조용하고 깔끔한 분위기가 좋아요",
+        "url": "https://blog.naver.com/bora0120_/223765940743",
+        "date": "2025-02-19",
+        "src": "블로그"
+       },
+       {
+        "text": "✏️ 솔샘역 근처에서 조용하고 쾌적한 스터디카페를 찾으신다면 \"타임유 스터디카페 솔샘점\"과 함께하세요~ 저는 다음에 또 이용할 예정이에요",
+        "url": "https://blog.naver.com/poo_reviewer/223783873079",
+        "date": "2025-03-05",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하고 쾌적한 공부 공간",
+        "url": "https://blog.naver.com/jujuhehe6466/224061320583",
+        "date": "2025-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "삼양동스터디룸 #국민대카페 #서경대카페 #대일외고스터디카페 #솔샘카페 #한신대카페",
+        "url": "https://blog.naver.com/rain7080/221499073241",
+        "date": "2019-03-27",
+        "src": "블로그"
+       },
+       {
+        "text": "타임유 스터디카페 솔샘점 스터디룸 공지사항",
+        "url": "https://blog.naver.com/rain7080/221498993398",
+        "date": "2019-03-27",
+        "src": "블로그"
+       },
+       {
+        "text": "#미아동 #솔샘 #스터디룸 #독서실 #공스타그램 #두근두근 #혜화여고 #서경대학교 #삼각산중 #미양중 #대일외고 #스터디공간",
+        "url": "https://blog.naver.com/rain7080/221478105833",
+        "date": "2019-03-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "24시간 운영되니까 시간 걱정 없이 집중할 수 있어 좋았답니다",
+        "url": "https://blog.naver.com/kwonji4288/223794501283",
+        "date": "2025-03-13",
+        "src": "블로그"
+       },
+       {
+        "text": "카카오톡 친구 검색창에서 \"타임유 스터디카페 솔샘점\"을 검색 후 친구추가 하면 24시간 문의가 가능하다는 사실~~ 시험 기간 좌석 수가",
+        "url": "https://blog.naver.com/rain7080/221517129236",
+        "date": "2019-04-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 4,
+      "fit": 24,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pv18ewf",
+    "name": "베이클",
+    "category": "키즈카페,실내놀이터",
+    "address": "서울특별시 강북구 삼양로27길 80 두산위브트레지움 상가 112호 베이클",
+    "tel": "",
+    "link": "http://pf.kakao.com/_rEBLxj",
+    "lat": 37.61964,
+    "lng": 127.016585,
+    "dist": 1992,
+    "desc": "",
+    "reviews": {
+     "blog": 15347,
+     "cafe": 1727,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "ps6lorg",
+    "name": "파리바게뜨 삼양시장점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 강북구 삼양로 241",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.625077,
+    "lng": 127.017993,
+    "dist": 2443,
+    "desc": "",
+    "reviews": {
+     "blog": 2379,
+     "cafe": 607,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "phcorjx",
+    "name": "온타임스터디카페 미아점",
+    "category": "스터디카페",
+    "address": "서울특별시 강북구 삼양로19길 138 1층 온타임스터디카페 미아점",
+    "tel": "",
+    "link": "",
+    "lat": 37.6166,
+    "lng": 127.015757,
+    "dist": 1781,
+    "desc": "",
+    "reviews": {
+     "blog": 423,
+     "cafe": 147,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "V타임밀크V wit_realtor World www eldora co kr your 성공파트너 YouTunnelTV Steve yuuja ㄱB…",
+        "url": "https://blog.naver.com/aomayoga/222118025231",
+        "date": "2020-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "맘마미아 가성비: 중 영어 난이도: 중 무대장치: 하 맘마미아는 엄청난",
+        "url": "https://cafe.naver.com/firenze/8979956",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1kv5ezc",
+    "name": "스타벅스 미아뉴타운점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 강북구 삼양로 161 (미아동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.618319,
+    "lng": 127.021072,
+    "dist": 2287,
+    "desc": "",
+    "reviews": {
+     "blog": 1909,
+     "cafe": 480,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1zrths",
+    "name": "배스킨라빈스 삼양점",
+    "category": "카페,디저트>아이스크림",
+    "address": "서울특별시 강북구 솔샘로 225",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 37.620114,
+    "lng": 127.017828,
+    "dist": 2114,
+    "desc": "",
+    "reviews": {
+     "blog": 1042,
+     "cafe": 414,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1g312u3",
+    "name": "성북동 빵공장",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 성북구 대사관로 40 B동",
+    "tel": "",
+    "link": "https://www.instagram.com/sb_bread_factory",
+    "lat": 37.595872,
+    "lng": 126.988419,
+    "dist": 1821,
+    "desc": "",
+    "reviews": {
+     "blog": 673,
+     "cafe": 21,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:B동",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 23일 전국 음식점 1,056곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이…",
+        "url": "https://blog.naver.com/newtable77/224450896789",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "갈비찜맛집 #캐치테이블맛집 #성북동데이트 #성북동빵공장",
+        "url": "https://blog.naver.com/soolee9911/224400279710",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 31일 전국 음식점 536곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224459825950",
+        "date": "2026-10-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 20,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p7p16hb",
+    "name": "조이엘케이크 앤 베이킹스튜디오",
+    "category": "카페,디저트>케이크전문",
+    "address": "서울특별시 강북구 솔샘로47길 18 1층",
+    "tel": "",
+    "link": "https://blog.naver.com/joyelbakingstudio",
+    "lat": 37.620875,
+    "lng": 127.018369,
+    "dist": 2197,
+    "desc": "",
+    "reviews": {
+     "blog": 341,
+     "cafe": 1,
+     "latest": "2026-10-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
+      "q": [
+       {
+        "text": "미아역 케이크 수유 레터링케이크 맛집 조이엘케이크 앤 베이킹스",
+        "url": "https://blog.naver.com/ju_giyo/224363311714",
+        "date": "2026-07-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울]기념일선물추천 노원수유케이크맛집_조이엘케이크앤베이킹",
+        "url": "https://blog.naver.com/norook_/224223089151",
+        "date": "2026-03-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[강북/수유] 늦은 시간 픽업 가능한 레터링 케이크 맛집",
+        "url": "https://blog.naver.com/yeshyuni_/224331677489",
+        "date": "2026-06-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "강북구 솔샘로 수유케이크 기념일 생일 레터링 도시락 케이크 제작",
+        "url": "https://blog.naver.com/oreoresuznee/224441566783",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "기념일 생일케이크 주문하기 좋은 조이엘케이크앤베이킹스튜디오 미아역케이크 카카오톡 통해서 주문하고 픽업했어요",
+        "url": "https://blog.naver.com/expenditure/224381886468",
+        "date": "2026-08-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울]기념일선물추천 노원수유케이크맛집_조이엘케이크앤베이킹",
+        "url": "https://blog.naver.com/norook_/224223089151",
+        "date": "2026-03-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 13,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pbsigv3",
+    "name": "메가MGC커피 삼양점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 강북구 솔샘로 213-2",
+    "tel": "",
+    "link": "",
+    "lat": 37.620186,
+    "lng": 127.016516,
+    "dist": 2018,
+    "desc": "",
+    "reviews": {
+     "blog": 279,
+     "cafe": 93,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "하는데 가성비 좋은 카페라 잘 될 거 같습니디^^ 함께 상생하는 메가 커피가 되시길~ 모든 자영업 사장님들",
+        "url": "https://blog.naver.com/margarita153/224255717933",
+        "date": "2026-04-17",
+        "src": "블로그"
+       },
+       {
+        "text": "저가 커피 브랜드가 빠르게 커지면서 가성비만으로는 차별화가",
+        "url": "https://enterfn.tistory.com/6637",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 15,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p4rr3px",
+    "name": "KINFOLKS COFFEE",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 성북구 보국문로 87-22 1층 KINFOLKS COFFEE",
+    "tel": "",
+    "link": "https://www.instagram.com/kinfolkscoffee17",
+    "lat": 37.611851,
+    "lng": 127.007801,
+    "dist": 967,
+    "desc": "",
+    "reviews": {
+     "blog": 101,
+     "cafe": 4,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 1,
+    "zone": "st:북한산보국문역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1wdeecj",
+    "name": "뚜레쥬르 미아테라스파크점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 강북구 삼양로27길 43",
+    "tel": "",
+    "link": "https://www.tlj.co.kr",
+    "lat": 37.618494,
+    "lng": 127.018839,
+    "dist": 2113,
+    "desc": "",
+    "reviews": {
+     "blog": 90,
+     "cafe": 59,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 2,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "puzxca2",
+    "name": "파리바게뜨 북한산시티점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 강북구 솔샘로 207-1",
+    "tel": "",
+    "link": "http://www.paris.co.kr/",
+    "lat": 37.620241,
+    "lng": 127.015757,
+    "dist": 1964,
+    "desc": "",
+    "reviews": {
+     "blog": 103,
+     "cafe": 51,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1vy1umt",
+    "name": "영우국민대복지관카페",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 성북구 정릉로 77",
+    "tel": "",
+    "link": "",
+    "lat": 37.610415,
+    "lng": 126.996058,
+    "dist": 86,
+    "desc": "",
+    "reviews": {
+     "blog": 3,
+     "cafe": 0,
+     "latest": "2023-04-01"
+    },
+    "studentPosts": 2,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 23,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 6,
+      "near": 15,
+      "fresh": 1
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "puit1cu",
+    "name": "우지커피 미아테라스파크점",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 강북구 삼양로27길 43 1층 106호",
+    "tel": "",
+    "link": "http://www.oozycoffee.com",
+    "lat": 37.618423,
+    "lng": 127.018916,
+    "dist": 2116,
+    "desc": "",
+    "reviews": {
+     "blog": 72,
+     "cafe": 13,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#우지커피미아테라스파크점 #우지커피미아테라스파크점후기 #우지커피미아테라스파크점메뉴 #우지커피미아테라스파크점영업시간 #미아테라스파크카페 #미아동…",
+        "url": "https://blog.naver.com/dreamceramic0321/224190477407",
+        "date": "2026-02-21",
+        "src": "블로그"
+       },
+       {
+        "text": "삼양동사거리에 우지커피가 새로오픈했더라구요 우지커피 : OOZY COFFEE ️ 서울 강북구 삼양로27길 43 1층 106호 ⏰ 월-금 8:0…",
+        "url": "https://blog.naver.com/peachichuuu0/223946680585",
+        "date": "2025-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "제가 자주 가는 가성비 좋은 카페인데 선생님들이 분위기도 좋고 커피도 맛있다고 좋아해 주셨네요^^ (뜨",
+        "url": "https://blog.naver.com/margarita153/224231915555",
+        "date": "2026-03-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pzt4vyj",
+    "name": "더프리미엄스터디카페 솔샘역점",
+    "category": "스터디카페",
+    "address": "서울특별시 강북구 솔샘로 167 상가동 3층",
+    "tel": "",
+    "link": "",
+    "lat": 37.620179,
+    "lng": 127.011236,
+    "dist": 1637,
+    "desc": "",
+    "reviews": {
+     "blog": 20,
+     "cafe": 9,
+     "latest": "2025-09-01"
+    },
+    "studentPosts": 2,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 17,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 6,
+      "near": 3,
+      "fresh": 5
+     }
+    },
+    "rank": 24,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p1ulcxg2",
+    "name": "사발떡볶이",
+    "category": "분식>떡볶이",
+    "address": "서울특별시 성북구 정릉로6길 45",
+    "tel": "",
+    "link": "",
+    "lat": 37.61033,
+    "lng": 126.994103,
+    "dist": 252,
+    "desc": "",
+    "reviews": {
+     "blog": 46615,
+     "cafe": 6345,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 14,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐한 한 그릇으로 즐긴 내돈",
+        "url": "https://blog.naver.com/paranikid/224458639145",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "이게 갑자기 생각이 나서 갔는데 양이 푸짐해서",
+        "url": "https://blog.naver.com/main22637/224486851324",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 30,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p14wy5d6",
+    "name": "맛있는밥집",
+    "category": "음식점>한식",
+    "address": "서울특별시 강북구 솔샘로 184",
+    "tel": "",
+    "link": "",
+    "lat": 37.61994,
+    "lng": 127.012925,
+    "dist": 1738,
+    "desc": "",
+    "reviews": {
+     "blog": 4052033,
+     "cafe": 98993,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋고 맛있는 밥집",
+        "url": "https://blog.naver.com/kimoh_story/224490318913",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "저녁 뿐만아니라 점심엔 저렴한 가격에 맛있는 덮밥 정식을 먹을 수 있는 홍대 밥집으로 추천드립니다 ㅎㅎ",
+        "url": "https://blog.naver.com/minnzzu/224489752035",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "신림동 가성비좋고 맛있는 \"서울밥집\"",
+        "url": "https://cafe.naver.com/happygwanakgu/1791",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "구미 봉곡동 맛집 으뜸식당 혼밥 가능한 한식 밥집 대박 맛있음",
+        "url": "https://blog.naver.com/captain_gee/224488039043",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "방통대근처에서 일을하는데 이쪽은 첨이라 밥먹을곳이 없네요 혼자 먹어도 이상하지 않는",
+        "url": "https://cafe.naver.com/bgmama/108381",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "안녕하세요 요즘같은 혼밥시대에 이촌동에서 혼자오면 손님을 안받는 식당이 있습니다",
+        "url": "https://cafe.naver.com/ichon1dong/343843",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "창원 상남시장 맛집 엄마손맛 만원대에 푸짐하고 맛있는 밥집",
+        "url": "https://blog.naver.com/wldp1202/224498139865",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "양산 물금 매콤 푸짐한 아구찜 맛집 일미활아구",
+        "url": "https://blog.naver.com/hykslover0328/224492238836",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "지난번에는 된장찌개 먹었는데 6천원 오늘은 오징어볶음 11000원에 맛있고 푸짐하게 먹고가네요",
+        "url": "https://cafe.naver.com/godeokmaman/195924",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 34,
+      "fit": 21,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1kbvq64",
+    "name": "길이식당 국민대점",
+    "category": "중식>중식당",
+    "address": "서울특별시 성북구 정릉로21길 71",
+    "tel": "",
+    "link": "",
+    "lat": 37.608423,
+    "lng": 127.007809,
+    "dist": 997,
+    "desc": "",
+    "reviews": {
+     "blog": 785,
+     "cafe": 135,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 37,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 4,
+      "q": [
+       {
+        "text": "대학생기후행동 서울여대지부",
+        "url": "https://blog.naver.com/zero_seoul_official/224421049803",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "보여요 국민대나 서경대 중국에서 유학온 학생들이 많이 온다네요 중국인 사장님이 운영하시는데 아줌마는",
+        "url": "https://cafe.naver.com/3gumomclub/412116",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "이 층의 시설로는 각종 동아리방",
+        "url": "https://cafe.naver.com/gistgbunge/327",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "배민으로 푸짐한 마라탕 배달시키고 싶은 분",
+        "url": "https://blog.naver.com/yeslord84/224424927268",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "쌍다리 기사식당서 배부르게 밥먹여줄까했는데",
+        "url": "https://cafe.naver.com/walkwalk/15985",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 가고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pi3csfw",
+    "name": "버거운버거 국민대점",
+    "category": "음식점>햄버거",
+    "address": "서울특별시 성북구 정릉로 77 지하1층 B107, B108, B109호",
+    "tel": "",
+    "link": "https://www.burgerunburger.com/",
+    "lat": 37.610257,
+    "lng": 126.995911,
+    "dist": 107,
+    "desc": "",
+    "reviews": {
+     "blog": 40,
+     "cafe": 4,
+     "latest": "2026-10-18"
+    },
+    "studentPosts": 27,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "건대입구역ㅣ퀄리티 좋은 건대 가성비 수제버거 ❛버거운버거 건",
+        "url": "https://blog.naver.com/per-o/224445943392",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "좋은 퀄리티와 가성비 국민대 맛집 \"버거운버거 국민대점\"",
+        "url": "https://blog.naver.com/kknn_kknn/223570929969",
+        "date": "2024-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "[버거운 버거] 한 입 먹기 버거운 버거 / 다나카가 광고하는 가성비",
+        "url": "https://blog.naver.com/ahxun/223714763231",
+        "date": "2025-01-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "건대입구역ㅣ퀄리티 좋은 건대 가성비 수제버거 ❛버거운버거 건국대점❜ㅣ건대 맛집ㅣ혼밥",
+        "url": "https://blog.naver.com/per-o/224445943392",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "만나서 버거운버거에서 같이 햄버거 먹었어요 혼밥 탈출할 수 있어서 너무 좋았다 --- 260909수 고양이",
+        "url": "https://blog.naver.com/mincord05/224407641392",
+        "date": "2026-09-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "국민대맛집 추천 | 개강이 버거운 대학생에겐 ::버거운버거::가 필요",
+        "url": "https://blog.naver.com/dghs7thco/223577081973",
+        "date": "2024-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "저지금종강했고너무행복합니다",
+        "url": "https://blog.naver.com/onlyluv__/224123991218",
+        "date": "2025-12-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 7,
+      "fit": 17,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pq0qdn3",
+    "name": "맘스터치 국민대점",
+    "category": "양식>맘스터치",
+    "address": "서울특별시 성북구 정릉로 77",
+    "tel": "",
+    "link": "http://momstouch.co.kr/",
+    "lat": 37.611724,
+    "lng": 126.993606,
+    "dist": 308,
+    "desc": "",
+    "reviews": {
+     "blog": 330,
+     "cafe": 231,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 46,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "추천 맛집: 학식 (가성비)",
+        "url": "https://blog.naver.com/therealreview/224077886086",
+        "date": "2025-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ 그래서 그런지 다른 저렴한 음식점들도 많지만 젊은 층들을 위한 맘스터치는 국민대 맛집으로 단연 넘버원으로 인정한다",
+        "url": "https://blog.naver.com/tmdaldnwjd/220646397498",
+        "date": "2016-03-05",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴한 가격으로 맛있는 햄버거와 치킨을 먹을 수 있기",
+        "url": "https://blog.naver.com/kmu_amb/70174356880",
+        "date": "2013-08-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p6v2byf",
+    "name": "수라상",
+    "category": "한식>백반,가정식",
+    "address": "서울특별시 성북구 보국문로 157",
+    "tel": "",
+    "link": "",
+    "lat": 37.616519,
+    "lng": 127.00356,
+    "dist": 864,
+    "desc": "",
+    "reviews": {
+     "blog": 236247,
+     "cafe": 36793,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "목포 평화광장 맛집 수라상 한식뷔페 성인 12,000원 푸짐한 점심 후기",
+        "url": "https://blog.naver.com/jzzzz00/224484309103",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "파주 민물매운탕 맛집 참게 메기 푸짐한 임진강수라상 문산 매운탕",
+        "url": "https://blog.naver.com/zion258/224495125770",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 수라채움 식사는 푸짐하고 맛있었답니다 특히 소갈비찜이 부드럽고 좋았습니다^^ 안산시흥",
+        "url": "https://cafe.naver.com/imsanbu/80588335",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1iw8npw",
+    "name": "그림비",
+    "category": "음식점>한식",
+    "address": "서울특별시 성북구 정릉로6길 55",
+    "tel": "",
+    "link": "",
+    "lat": 37.610389,
+    "lng": 126.993544,
+    "dist": 299,
+    "desc": "",
+    "reviews": {
+     "blog": 6362509,
+     "cafe": 1566021,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pi0kpkg",
+    "name": "델리버스",
+    "category": "음식점>이탈리아음식",
+    "address": "서울특별시 성북구 정릉로 77",
+    "tel": "",
+    "link": "",
+    "lat": 37.610386,
+    "lng": 126.995931,
+    "dist": 98,
+    "desc": "",
+    "reviews": {
+     "blog": 76365,
+     "cafe": 13404,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "저는 새벽이라 우버를 이용했고 아침에 이동하실거라면 지하철 이동도",
+        "url": "https://blog.naver.com/zysu3517/224459471813",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "저는 자정 무렵",
+        "url": "https://cafe.naver.com/india2004/239171",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "델리공항 터미널3에서 터미널1 가는 셔틀버스는 24시간인가요",
+        "url": "https://cafe.naver.com/india2004/201469",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pivv7fn",
+    "name": "명륜진사갈비 서울미아점",
+    "category": "한식>육류,고기요리",
+    "address": "서울특별시 강북구 삼양로27길 80",
+    "tel": "",
+    "link": "https://blog.naver.com/jinsafd",
+    "lat": 37.619642,
+    "lng": 127.016002,
+    "dist": 1948,
+    "desc": "",
+    "reviews": {
+     "blog": 771,
+     "cafe": 522,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 11,
+      "q": [
+       {
+        "text": "#명륜진사갈비서울미아점 #강북구맛집 #삼양동맛집 #솔샘역맛집 #명륜진사갈비 #고기무한리필 #명륜진사갈비막창 #강북구고기집",
+        "url": "https://blog.naver.com/ghdtmdxoz777/224471256753",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[미아사거리 맛집] 명륜진사갈비 / 숯불통막창 무한리필 신메뉴 먹",
+        "url": "https://blog.naver.com/deokbae__/224419246068",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "명륜진사갈비 6천원 적립 할인 혜택 받는 방법 무한리필 고깃집 생각날 때",
+        "url": "https://blog.naver.com/tuesdaycherry/224405570595",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 뷔페까지 10선",
+        "url": "https://blog.naver.com/ridossalad/223993776372",
+        "date": "2025-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 무한리필 맛집 명륜진사갈비 에서 네이버페이 포인트",
+        "url": "https://blog.naver.com/tuesdaycherry/224294201091",
+        "date": "2026-05-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비가 진짜 좋았던 서울미아점 내돈내산",
+        "url": "https://cafe.naver.com/ksksks123/886",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "3월30일 드론로봇융합학과 모임 상세 안내 입니다",
+        "url": "https://cafe.naver.com/dronerobot/92",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "2024년 3월 30일 [드론로봇융합학과 모임]",
+        "url": "https://cafe.naver.com/dronerobot/90",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 23,
+      "fit": 17,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1bhxvpp",
+    "name": "마마우동 정릉점",
+    "category": "음식점>일식>우동,소바",
+    "address": "서울특별시 성북구 보국문로 92-1",
+    "tel": "",
+    "link": "",
+    "lat": 37.612458,
+    "lng": 127.008221,
+    "dist": 1014,
+    "desc": "",
+    "reviews": {
+     "blog": 240,
+     "cafe": 40,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 3,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "정릉맛집 마마우동 북한산보국문역 가성비 점심 음식점",
+        "url": "https://blog.naver.com/rachelloll/224396225781",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "엄청난 가성비의 메뉴가 알찬 우동집(밥",
+        "url": "https://blog.naver.com/toasla77/224145463422",
+        "date": "2026-01-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[성북구/북한산보국문역] 강황가루 사용하는 메뉴 많고 저렴한 정릉",
+        "url": "https://blog.naver.com/mang0-/223617785063",
+        "date": "2024-10-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "정릉 24시 분식집 ‘마마우동’",
+        "url": "https://blog.naver.com/loughroad/223911368152",
+        "date": "2025-06-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[정릉동맛집*24시간 마마우동]",
+        "url": "https://blog.naver.com/hminana/220693387828",
+        "date": "2016-04-26",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 성북구 보국문로 92-1 북한산보국문역 1번 출구 바로 옆 02-909-5990 평소에 자주 애용하는 정릉 분식 맛집 마마우동 코로나 이…",
+        "url": "https://blog.naver.com/ekgo1282/224170006729",
+        "date": "2026-02-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "정릉 혼밥 맛집 마마우동",
+        "url": "https://blog.naver.com/toasla77/224145463422",
+        "date": "2026-01-14",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥석 있을유 입석 좌석 있을 유 남자 화장실은 방에 있음 메뉴가 왕많은데 마마우동 특이점은",
+        "url": "https://blog.naver.com/mang0-/223617785063",
+        "date": "2024-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[정릉/북한산보국문] 내돈내산 정릉 혼밥 맛집 '마마우동'",
+        "url": "https://blog.naver.com/rachelloll/224064762223",
+        "date": "2025-11-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 16,
+      "fit": 17,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1e708r4",
+    "name": "국민인생대패",
+    "category": "음식점>한식",
+    "address": "서울특별시 성북구 솔샘로1길 19 B105~106호",
+    "tel": "",
+    "link": "",
+    "lat": 37.608335,
+    "lng": 127.003965,
+    "dist": 680,
+    "desc": "",
+    "reviews": {
+     "blog": 6003,
+     "cafe": 1258,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청고장대패무한 #무한리필 #수암골쪽갈비마을 #치킨 #BHC #BBQ #669",
+        "url": "https://blog.naver.com/og9_dongam/224494598628",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "천안 쌍용동 맛집 국민대패나라 봉명동 고기집 푸짐한 대패삼겹살",
+        "url": "https://blog.naver.com/dlwldus8414/224427435323",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "청고장대패무한 #무한리필 #수암골쪽갈비마을 #치킨 #BHC #BBQ #669",
+        "url": "https://blog.naver.com/og9_dongam/224487291071",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 28,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pwd6r9h",
+    "name": "동동 활어회",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 강북구 솔샘로 219 1층3호",
+    "tel": "",
+    "link": "",
+    "lat": 37.620134,
+    "lng": 127.017122,
+    "dist": 2061,
+    "desc": "",
+    "reviews": {
+     "blog": 16668,
+     "cafe": 662,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 8,
+      "q": [
+       {
+        "text": "신선한 활어회가 듬뿍 올라간 활어물회는 보기만 해도 양이 꽤 푸짐해요",
+        "url": "https://blog.naver.com/amiii_iii/224486403226",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 해운대 미포 맛집] 환상적인 바다 야경과 푸짐한 자연산 활어",
+        "url": "https://blog.naver.com/daymong365/224496671763",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "한국기행 여수 갈치회 무한리필",
+        "url": "https://blog.naver.com/rabiel/224486834186",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비 활어회부터 시",
+        "url": "https://blog.naver.com/dsh226239/224483696232",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 l 감포 물회 맛집 대게 저렴한 곳 돌고래횟집",
+        "url": "https://blog.naver.com/glory_atelier/224492095627",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 끝판왕 하남",
+        "url": "https://blog.naver.com/q4416/224479774357",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부산 송정 물회 맛집 송원물회 활어물회 내돈내산 오픈런 웨이팅 후",
+        "url": "https://blog.naver.com/amiii_iii/224486403226",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "창원 횟집 주말 웨이팅 핫플 30년 내공 한 상 가득 남해회센터 솔직",
+        "url": "https://blog.naver.com/yen_oyo/224495224985",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 관리",
+        "url": "https://cafe.naver.com/foodconcept/2053",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 29,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1yzhgpa",
+    "name": "임금님자장면",
+    "category": "중식>중식당",
+    "address": "서울특별시 성북구 보국문로 91",
+    "tel": "",
+    "link": "",
+    "lat": 37.612489,
+    "lng": 127.007691,
+    "dist": 968,
+    "desc": "",
+    "reviews": {
+     "blog": 1496,
+     "cafe": 305,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 2,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "후문 14분 ▶ 시험이 끝나는 시각과 인원으로 고르는 조합 혼밥: 꿀사발떡볶이(정문 2분)",
+        "url": "https://blog.naver.com/lovelyours/224486826357",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "정릉,북한산보국문역,서경대/임금님짜장면(내돈내산,혼밥가능)",
+        "url": "https://blog.naver.com/didizhdb/224253027224",
+        "date": "2026-04-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 24,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1ntrwsx",
+    "name": "지세인지세",
+    "category": "음식점>한식",
+    "address": "서울특별시 성북구 정릉로6길 27 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.610154,
+    "lng": 126.994955,
+    "dist": 186,
+    "desc": "",
+    "reviews": {
+     "blog": 453,
+     "cafe": 149,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 12,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p14h1d72",
+    "name": "시골집연탄석쇠구이",
+    "category": "한식>백반,가정식",
+    "address": "서울특별시 성북구 보국문로 209",
+    "tel": "",
+    "link": "https://www.instagram.com/seosunseog17/",
+    "lat": 37.617963,
+    "lng": 126.998237,
+    "dist": 804,
+    "desc": "",
+    "reviews": {
+     "blog": 2838,
+     "cafe": 312,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "김해시 삼계동의 연탄 석쇠불고기가 맛있는 가성비 최고 맛집 7번가",
+        "url": "https://blog.naver.com/bombi3010/224417170539",
+        "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "헤이리 마을 놀러갔다가 진짜 개배고픈 상태에서 남편이 찾은 가성비 맛집 “고향집 시골밥상”",
+        "url": "https://blog.naver.com/kmary0034/224493312889",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p18sngsl",
+    "name": "두메골",
+    "category": "음식점>한식",
+    "address": "서울특별시 강북구 삼양로 187",
+    "tel": "",
+    "link": "",
+    "lat": 37.620557,
+    "lng": 127.020538,
+    "dist": 2347,
+    "desc": "",
+    "reviews": {
+     "blog": 5551,
+     "cafe": 1173,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "구리 다산 한정식 맛집 두메골 1997년 노포 가성비 전통 한정식 추천",
+        "url": "https://blog.naver.com/p7777877/224467370497",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "다산 한정식 맛집 두메골 푸짐한 한상차림에 착한 가격까지",
+        "url": "https://blog.naver.com/skysmile000/224467495758",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "30년 전통 가성비 구리한정식 두메골 정갈하고 푸짐해",
+        "url": "https://blog.naver.com/ziggu-ziggu/224404648815",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[불광동 맛집] 두메골 | 신선한 쌈채소 무한리필",
+        "url": "https://blog.naver.com/johnny0727/224421313521",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "다산 한정식 맛집 두메골 푸짐한 한상차림에 착한 가격까지",
+        "url": "https://blog.naver.com/skysmile000/224467495758",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "30년 전통 가성비 구리한정식 두메골 정갈하고 푸짐해",
+        "url": "https://blog.naver.com/ziggu-ziggu/224404648815",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 27,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1t2qbdb",
+    "name": "써브웨이 국민대점",
+    "category": "음식점>샌드위치",
+    "address": "서울특별시 성북구 정릉로 77 국민대학교 북악관 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.612117,
+    "lng": 126.997037,
+    "dist": 146,
+    "desc": "",
+    "reviews": {
+     "blog": 75,
+     "cafe": 8,
+     "latest": "2026-10-29"
+    },
+    "studentPosts": 33,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1hqrb02",
+    "name": "도미노피자 미아점",
+    "category": "음식점>피자",
+    "address": "서울특별시 강북구 삼양로24길 19 현대성우아파트",
+    "tel": "",
+    "link": "https://web.dominos.co.kr/main",
+    "lat": 37.617203,
+    "lng": 127.021953,
+    "dist": 2318,
+    "desc": "",
+    "reviews": {
+     "blog": 1323,
+     "cafe": 991,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "신상 입고된 로만 삼양사거리점 24시",
+        "url": "https://blog.naver.com/qja356/224490062573",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "M사이즈부터 10XL까지 준비된 삼양사거리 24시",
+        "url": "https://blog.naver.com/chunun94/224473303751",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "카페에서 활햄 미아된지 24시간 경과",
+        "url": "https://cafe.naver.com/samwardomino/234915",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "다른 카페에서 보고 나가는 길에 미아점(성우아파트)에 주문했어요~~ 지금 주문하면 두시간 걸린다네요~ 전 집에 돌아올때 찾을거라 시간 예약하고…",
+        "url": "https://cafe.naver.com/skmoms/21565",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "지금 도미노피자 송산점 포장예약 가능요",
+        "url": "https://cafe.naver.com/ujb2014/250297",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 26,
+      "fit": 6,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p8ido8m",
+    "name": "인차이나",
+    "category": "중식>중식당",
+    "address": "서울특별시 강북구 삼양로29길 11",
+    "tel": "",
+    "link": "",
+    "lat": 37.618963,
+    "lng": 127.020488,
+    "dist": 2267,
+    "desc": "",
+    "reviews": {
+     "blog": 974589,
+     "cafe": 285309,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1uvnq6r",
+    "name": "푸지매",
+    "category": "음식점>한식",
+    "address": "서울특별시 성북구 정릉로6길 41-3 푸지매(정릉동)",
+    "tel": "",
+    "link": "",
+    "lat": 37.61035,
+    "lng": 126.994336,
+    "dist": 232,
+    "desc": "",
+    "reviews": {
+     "blog": 151,
+     "cafe": 28,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 9,
+      "q": [
+       {
+        "text": "광진구 자양동 맛집 푸지매 감자탕 얼큰하고 푸짐한 감자탕 좋아하는 분들 많으시죠",
+        "url": "https://blog.naver.com/detourdada/221040359654",
+        "date": "2017-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "한판수육전골 39,000원 한우 순두부 해장국 12,000원 밑반찬으로는 김치와 무김치가 나왔어요 푸짐하다 푸지매~~ 한판수육전골은 보글보글 …",
+        "url": "https://blog.naver.com/dudu0_/224353767390",
+        "date": "2026-07-22",
+        "src": "블로그"
+       },
+       {
+        "text": "찾아보다가 푸지매 칼국수 가자~ 하길래 푸짐해~",
+        "url": "https://blog.naver.com/hanzzi_/224185824771",
+        "date": "2026-02-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 3,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p12tw4d0",
+    "name": "마몽함박 정릉본점",
+    "category": "음식점>양식",
+    "address": "서울특별시 성북구 보국문로 92",
+    "tel": "",
+    "link": "http://www.instagram.com/__mamong___",
+    "lat": 37.612384,
+    "lng": 127.008246,
+    "dist": 1014,
+    "desc": "",
+    "reviews": {
+     "blog": 116,
+     "cafe": 4,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 2,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "정릉역 혼밥하기 좋은 곳 가성비 식당 함박스테이크 맛집 [마몽함박",
+        "url": "https://blog.naver.com/seominji0828/224458847973",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "26(수) 가격도 저렴하고 맛있었다",
+        "url": "https://blog.naver.com/bigang67/224396877870",
+        "date": "2026-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "서경대 근처 가성비 함박스테이크 후",
+        "url": "https://blog.naver.com/chae_log_trip/224460907278",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "정릉역 혼밥하기 좋은 곳 가성비 식당 함박스테이크 맛집 [마몽함박",
+        "url": "https://blog.naver.com/seominji0828/224458847973",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "정릉 맛집 백종원의 골목식당 혼밥하기 좋은 곳 마몽 함박 정릉본점 운영 연중무휴 11시 30분 ~ 21시 (일요일은 15시까지 / 라스트오더 …",
+        "url": "https://blog.naver.com/sujung9891/224074552954",
+        "date": "2025-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "재방문 의사는 있지만 웨이팅은 노우",
+        "url": "https://blog.naver.com/yanooose/223432081114",
+        "date": "2024-04-30",
+        "src": "블로그"
+       },
+       {
+        "text": "나왔던 마몽함박 여기 오픈하고 얼마 지나지 않아 대기가 엄청 길 때도 함께 갔었던 멤버들ㅋㅋ 오늘은 다행히 대기 없이 입장^^ 젤 유명한 건 …",
+        "url": "https://blog.naver.com/soajy/223297904471",
+        "date": "2023-12-20",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 10,
+      "fit": 14,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1lhtcp2",
+    "name": "중화원칙",
+    "category": "중식>중식당",
+    "address": "서울특별시 강북구 삼양로27길 80 중화원칙",
+    "tel": "",
+    "link": "",
+    "lat": 37.619647,
+    "lng": 127.016531,
+    "dist": 1989,
+    "desc": "",
+    "reviews": {
+     "blog": 125855,
+     "cafe": 72754,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1wkdw9",
+    "name": "함흥냉면전문점",
+    "category": "한식>냉면",
+    "address": "서울특별시 강북구 솔샘로48길 3",
+    "tel": "",
+    "link": "",
+    "lat": 37.619735,
+    "lng": 127.018677,
+    "dist": 2159,
+    "desc": "",
+    "reviews": {
+     "blog": 170830,
+     "cafe": 6115,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[금천/가산] 가산 맛집 웨이팅 필수",
+        "url": "https://blog.naver.com/cherry_cacao/224402715310",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "심지어 웨이팅까지 있었다",
+        "url": "https://blog.naver.com/tndus2012/224398358627",
+        "date": "2026-09-02",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "ptcz5v1",
+    "name": "삼양동우동집 삼양사거리본점",
+    "category": "음식점>일식>우동,소바",
+    "address": "서울특별시 강북구 삼양로 170 1층 삼양동우동집 삼양사거리본점",
+    "tel": "",
+    "link": "https://blog.naver.com/samyang0803",
+    "lat": 37.618956,
+    "lng": 127.021379,
+    "dist": 2338,
+    "desc": "",
+    "reviews": {
+     "blog": 310,
+     "cafe": 69,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "삼양사거리 혼밥 추천 삼양동우동집 본점 김밥 후기",
+        "url": "https://blog.naver.com/hanju0-/224339233765",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "삼양사거리역 혼밥 삼양동우동집 삼양사거리본점 잔치국수 김밥 분",
+        "url": "https://blog.naver.com/qorgh1236/223896240182",
+        "date": "2025-06-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[미아 맛집] 삼양 사거리 삼양동우동집본점 혼밥 후기",
+        "url": "https://blog.naver.com/heuiju77_/223206348395",
+        "date": "2023-09-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "삼양사거리역 근처에서 혼밥하기 좋은 식당이나 가성비 좋은 한 끼를 찾고 계신다면 삼양동우동집 삼양사거리본점을 한 번 방문해 보시는 것을 추천드…",
+        "url": "https://blog.naver.com/hanju0-/224339233765",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "여러 메뉴들을 착한 가격에",
+        "url": "https://blog.naver.com/mini6840/221881824515",
+        "date": "2020-05-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 16,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1hohxke",
+    "name": "돼지촌",
+    "category": "한식>돼지고기구이",
+    "address": "서울특별시 강북구 솔샘로40길 11 1층돼지촌",
+    "tel": "",
+    "link": "",
+    "lat": 37.619895,
+    "lng": 127.01625,
+    "dist": 1981,
+    "desc": "",
+    "reviews": {
+     "blog": 7495,
+     "cafe": 976,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[강서/신방화] 줄 서는 김포공항 맛집 '꾸이꾸이 돼지촌 쭈꾸미'",
+        "url": "https://blog.naver.com/amalfilemon/224466194842",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "남도돼지촌은 웨이팅이 있는 맛집이라 매장 앞에 캐치테이블 기계가 놓여져있었구 용산 남도돼지촌 1층은 이미 만석이라 2층으로",
+        "url": "https://blog.naver.com/dmswjd3759/224470656542",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "신방화역에 꾸이꾸이 돼지촌 쭈꾸미집이라고 있는데요 지인이 배달로 맨날 시켜먹는데 엄청 맛있어서 쭈꾸미는 여기서만 시킨다고 하더라구요 마침 그 …",
+        "url": "https://cafe.naver.com/povo/46028",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "pl3s8nk",
+    "name": "피자마루 삼양점",
+    "category": "음식점>피자",
+    "address": "서울특별시 강북구 솔샘로 225",
+    "tel": "",
+    "link": "https://www.pizzamaru.co.kr/",
+    "lat": 37.620114,
+    "lng": 127.017856,
+    "dist": 2116,
+    "desc": "",
+    "reviews": {
+     "blog": 826,
+     "cafe": 261,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "강북구 피자맛집 배달맛집 가성비좋은 피자마루메뉴추천",
+        "url": "https://blog.naver.com/gkdlfn4500/223783501323",
+        "date": "2025-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "피자가 저렴하고 맛있는 곳 피자마루 삼양점에 다녀왔지요^^",
+        "url": "https://blog.naver.com/zhou0808/220769435012",
+        "date": "2016-07-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 22,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p1xt5vjl",
+    "name": "명자가정식",
+    "category": "한식>백반,가정식",
+    "address": "서울특별시 강북구 솔샘로 243-4",
+    "tel": "",
+    "link": "",
+    "lat": 37.620015,
+    "lng": 127.020143,
+    "dist": 2289,
+    "desc": "",
+    "reviews": {
+     "blog": 1453,
+     "cafe": 454,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p10lziay",
+    "name": "가마치통닭 서울 정릉역점",
+    "category": "음식점>치킨,닭강정",
+    "address": "서울특별시 성북구 정릉로 272",
+    "tel": "",
+    "link": "",
+    "lat": 37.603119,
+    "lng": 127.013543,
+    "dist": 1697,
+    "desc": "",
+    "reviews": {
+     "blog": 214,
+     "cafe": 4,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:정릉역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "✨ 정릉역 근처에 위치한 ‘가마치통닭 서울 정릉역점’은 가성비 좋은 맛집으로 소문이 자자하답니다",
+        "url": "https://blog.naver.com/osetprohyz7433/224191014882",
+        "date": "2026-02-22",
+        "src": "블로그"
+       },
+       {
+        "text": "여기에서 치킨을 즐기면 가성비가 좋다는 느낌을 확실히 받을 수 있답니다",
+        "url": "https://blog.naver.com/arvistrejsr105/224183250325",
+        "date": "2026-02-14",
+        "src": "블로그"
+       },
+       {
+        "text": "이곳은 제가 좋아하는 가성비 맛집으로",
+        "url": "https://blog.naver.com/pknudyw552/224191023132",
+        "date": "2026-02-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "이 곳은 합리적인 가격에 푸짐한 양과 맛을 자랑하는 통닭 전문점이에요",
+        "url": "https://blog.naver.com/sharochrisqjzhu/224151319475",
+        "date": "2026-01-19",
+        "src": "블로그"
+       },
+       {
+        "text": "여기서는 푸짐한 양과 바삭한 맛으로 치킨의 매력을 제대로 느낄 수",
+        "url": "https://blog.naver.com/hcthioie4855/224146941281",
+        "date": "2026-01-15",
+        "src": "블로그"
+       },
+       {
+        "text": "무한리필집이 사라지고",
+        "url": "https://blog.naver.com/kyujini27/224374017932",
+        "date": "2026-08-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 14,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "puqb285",
+    "name": "주대국초밥집 미아점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "서울특별시 강북구 솔샘로48길 4",
+    "tel": "",
+    "link": "",
+    "lat": 37.619749,
+    "lng": 127.018437,
+    "dist": 2141,
+    "desc": "",
+    "reviews": {
+     "blog": 235,
+     "cafe": 32,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "한 줄 요약: 와사비 불호파도 마음 편히 즐길 수 있는 가성비와 퀄리티 다 잡은 미아동 찐 단골 초밥 맛집",
+        "url": "https://blog.naver.com/kooyonlog/224495291734",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "주대국초밥집 길음점 가성비 사시미정식 2인 56",
+        "url": "https://blog.naver.com/belllluga/224480228096",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "삼양사거리초밥 #초밥맛집 #가성비초밥집 #강북구초밥집 #강북구가성비초밥 #미아동가성비초밥",
+        "url": "https://blog.naver.com/zbxmgks12/224460497035",
+        "date": "2026-10-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "미아동 맛집 추천｜점심엔 웨이팅",
+        "url": "https://blog.naver.com/xinxin191016/224397959432",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "다만 인기 맛집이라 웨이팅이 있을순 있어서 피크시간대는 피하시는게 좋을것 같아요 :) #미아사거리맛집 #미아맛집 #미아초밥 #미아사거리초밥 #…",
+        "url": "https://blog.naver.com/imdressholic/224312852629",
+        "date": "2026-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이 있지만 가볍게 기다릴 정도의 웨이팅 동네에서 부담없이 가볍게 먹을 수 있는 동네 맛집임 #주대국초밥집미아점 #점심세트메뉴 #초밥#우동…",
+        "url": "https://blog.naver.com/chocho_528/223856925669",
+        "date": "2025-05-06",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1g2k18m",
+    "name": "꾸지뽕민물매운탕&장단콩마을",
+    "category": "한식>매운탕,해물탕",
+    "address": "서울특별시 성북구 보국문로 197 1층",
+    "tel": "",
+    "link": "https://litt.ly/namhan03",
+    "lat": 37.617664,
+    "lng": 126.999264,
+    "dist": 790,
+    "desc": "",
+    "reviews": {
+     "blog": 179,
+     "cafe": 1,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 넘치는 청국장이나 콩비지로 맞추면 12,000이고 매운탕은",
+        "url": "https://blog.naver.com/touehi/224444621287",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비와 메뉴별 맛집 탐방",
+        "url": "https://blog.naver.com/touehi/224444499905",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "pvcm9bm",
+    "name": "조선감저",
+    "category": "한식>감자탕",
+    "address": "서울특별시 강북구 솔샘로 220 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gamjatang_chosun",
+    "lat": 37.619924,
+    "lng": 127.01701,
+    "dist": 2041,
+    "desc": "",
+    "reviews": {
+     "blog": 1612,
+     "cafe": 240,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p4zgead",
+    "name": "롯데리아 삼양사거리점",
+    "category": "양식>햄버거",
+    "address": "서울특별시 강북구 솔샘로 237 1, 2층 롯데리아",
+    "tel": "",
+    "link": "https://www.lotteria.com/",
+    "lat": 37.619996,
+    "lng": 127.019259,
+    "dist": 2218,
+    "desc": "",
+    "reviews": {
+     "blog": 787,
+     "cafe": 295,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "강북구 삼양사거리 24시 빅사이즈 무인",
+        "url": "https://blog.naver.com/cnsdjssla/224451396067",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "특히 KFC와 롯데리아 등의 패스트푸드점이 24시간 영업을 하고 있고 지하철 2번 출구 주변 먹자골목 역시",
+        "url": "https://cafe.naver.com/gotuja/14131",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 21,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p1r81c6s",
+    "name": "레도피자",
+    "category": "음식점>피자",
+    "address": "서울특별시 성북구 정릉로6길 37 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/redopizza?igsh=MXVuMXEzdHhpYWpldw%3D%3D&utm_source=qr",
+    "lat": 37.610329,
+    "lng": 126.994506,
+    "dist": 218,
+    "desc": "",
+    "reviews": {
+     "blog": 15,
+     "cafe": 1,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 3,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 9,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "p116xzo5",
+    "name": "돈까스짱 삼양사거리점",
+    "category": "음식점>일식>돈가스",
+    "address": "서울특별시 강북구 솔샘로 238",
+    "tel": "",
+    "link": "http://www.돈까스짱.com",
+    "lat": 37.619761,
+    "lng": 127.019119,
+    "dist": 2195,
+    "desc": "",
+    "reviews": {
+     "blog": 171,
+     "cafe": 12,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[삼양사거리 맛집] 돈까스짱 삼양사거리점 : 가성비 포장돈까스 솔",
+        "url": "https://blog.naver.com/rytmq96/222339520534",
+        "date": "2021-05-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[미아동 돈까스맛집] 돈까스짱 삼양사거리점 ::가성비짱인 포장전문",
+        "url": "https://blog.naver.com/romance9911/222332446319",
+        "date": "2021-05-02",
+        "src": "블로그"
+       },
+       {
+        "text": "삼양사거리 맛집 가성비 소고기 맛집을 찾는다면 현방오백소갈비살",
+        "url": "https://blog.naver.com/920414_/223617624152",
+        "date": "2024-10-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "CU화곡사거리점 생활편의,24시편의점 1F 일등부동산 02-2608-7988 1F 가노다 010-****-**** 14시~23시 패션",
+        "url": "https://cafe.naver.com/gangseoholic/45",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "떡볶이 먹을려고 새벽 5시 50분에 일어나보셨나요",
+        "url": "https://cafe.naver.com/tteokbokki1004/6915",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 13,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "p2q6bma",
+    "name": "맥도날드 미아DT점",
+    "category": "양식>햄버거",
+    "address": "서울특별시 강북구 삼양로 158",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 37.618155,
+    "lng": 127.021663,
+    "dist": 2329,
+    "desc": "",
+    "reviews": {
+     "blog": 416,
+     "cafe": 51,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "맥도날드 미아DT점 강북구 삼양로 158 24시간 운영 드라이브스루 삼양사거리역 인근",
+        "url": "https://blog.naver.com/budongsan114ai/224488329234",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[담백평]삼양사거리역 24시간 카페 맥도날드 미아DT점 햄버거 점심&",
+        "url": "https://blog.naver.com/greenbini/224268210455",
+        "date": "2026-04-28",
+        "src": "블로그"
+       },
+       {
+        "text": "맥도날드 미아DT점: 24시간 드라이브스루의 편리함",
+        "url": "https://gamsam.tistory.com/454",
+        "date": "2025-11-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 18,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "pdy385",
+    "name": "웍스터 정릉역",
+    "category": "중식>중식당",
+    "address": "서울특별시 성북구 아리랑로19길 11 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/wokster_7.24/",
+    "lat": 37.602504,
+    "lng": 127.012772,
+    "dist": 1676,
+    "desc": "",
+    "reviews": {
+     "blog": 212,
+     "cafe": 22,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "st:정릉역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "매장이 깔끔했고 혼밥하시는 분들에게 좋을꺼 같아요~ 저희도 오랫만에 창밖을 보고 식사했네요~~ 갬성이 줄줄 흐르네요",
+        "url": "https://blog.naver.com/cys275327/223948164358",
+        "date": "2025-07-26",
+        "src": "블로그"
+       },
+       {
+        "text": "정릉역맛집 정릉동중식 정릉 혼밥 맛집 찾는다면｜웍스터 정릉역점",
+        "url": "https://blog.naver.com/peachsoda21/223565580517",
+        "date": "2024-08-29",
+        "src": "블로그"
+       },
+       {
+        "text": "1층 정릉역 도보 3분 ⏰ 영업시간: 11:30 ~ 21:00 15:00 ~ 17:00 브레이크타임 매주 수요일 휴무 #정릉역맛집 #정릉역중식…",
+        "url": "https://blog.naver.com/kmmmmmmyy/223952310427",
+        "date": "2025-07-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 14,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "phpxr4b",
+    "name": "피자스쿨 삼양점",
+    "category": "음식점>피자",
+    "address": "서울특별시 강북구 솔샘로 219",
+    "tel": "",
+    "link": "",
+    "lat": 37.620141,
+    "lng": 127.017031,
+    "dist": 2054,
+    "desc": "",
+    "reviews": {
+     "blog": 648,
+     "cafe": 164,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 37,
+    "top": false
+   },
+   {
+    "id": "p193cjw",
+    "name": "현방오백소갈비살 미아점",
+    "category": "한식>육류,고기요리",
+    "address": "서울특별시 강북구 솔샘로 266-1 1층 전체",
+    "tel": "",
+    "link": "",
+    "lat": 37.619004,
+    "lng": 127.022091,
+    "dist": 2398,
+    "desc": "",
+    "reviews": {
+     "blog": 136,
+     "cafe": 3,
+     "latest": "2026-10-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 18,
+      "q": [
+       {
+        "text": "소고기가 저렴한 현방오백소갈비살 미아점",
+        "url": "https://blog.naver.com/mattori7979/223819230382",
+        "date": "2025-04-02",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 현방오백소갈비살 미아점 내돈내산 후기 위치 정보 서울 강북구 솔샘로 266-1",
+        "url": "https://blog.naver.com/chil_bog/224128062027",
+        "date": "2025-12-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[미아 맛집] 삼양 사거리 가성비 좋은 소고기 맛집 현방오백소갈비",
+        "url": "https://blog.naver.com/hee_jae0914/224017499970",
+        "date": "2025-09-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 38,
+    "top": false
+   },
+   {
+    "id": "p10aoudv",
+    "name": "옹골찬아구동태해물찜탕 삼양점",
+    "category": "한식>해물,생선요리",
+    "address": "서울특별시 강북구 삼양로27길 80 두산위브 아파트 2단지 상가 107호",
+    "tel": "",
+    "link": "",
+    "lat": 37.619635,
+    "lng": 127.016362,
+    "dist": 1975,
+    "desc": "",
+    "reviews": {
+     "blog": 23,
+     "cafe": 1,
+     "latest": "2026-06-01"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "아구찜 39,000 다섯명이서 갔는데 살점도많고 꽤 푸짐했다 ㅋㅋ 센스있으신사장님께서 제가 사진을 찍고있는걸",
+        "url": "https://blog.naver.com/ejstudio4385/221087341889",
+        "date": "2017-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "아는동네맛집 을 찾았어요 ㅋㅋㅋㅋ #합리적인 가격 #푸짐한양 #아구찜 #해물찜 #명태조림 등등 찜,,탕 먹어봤는데요 저렴한가격에",
+        "url": "https://blog.naver.com/k1h0m7/221059861471",
+        "date": "2017-07-26",
+        "src": "블로그"
+       },
+       {
+        "text": "맛있고 푸짐하고 가격까지 착해요",
+        "url": "https://cafe.naver.com/mianewtown1004/199",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "삼양사거리 맛집 옹골찬아구동태해물찜탕 가성비 점심특선 명태코",
+        "url": "https://blog.naver.com/shallwego_/223926966543",
+        "date": "2025-07-09",
+        "src": "블로그"
+       },
+       {
+        "text": "아는동네맛집 을 찾았어요 ㅋㅋㅋㅋ #합리적인 가격 #푸짐한양 #아구찜 #해물찜 #명태조림 등등 찜,,탕 먹어봤는데요 저렴한가격에",
+        "url": "https://blog.naver.com/k1h0m7/221059861471",
+        "date": "2017-07-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 4,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 39,
+    "top": false
+   },
+   {
+    "id": "p6jle47",
+    "name": "삼각",
+    "category": "중식>중식당",
+    "address": "서울특별시 강북구 삼양로27길 19 204상가동 118호",
+    "tel": "",
+    "link": "https://www.instagram.com/samgak_mia",
+    "lat": 37.618002,
+    "lng": 127.021299,
+    "dist": 2293,
+    "desc": "",
+    "reviews": {
+     "blog": 334,
+     "cafe": 52,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 17,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 40,
+    "top": false
+   },
+   {
+    "id": "p1h4m1g",
+    "name": "홍콩반점0410 삼양동사거리점",
+    "category": "음식점>중식당",
+    "address": "서울특별시 강북구 삼양로24길 19 101동 상가 홍콩반점 삼양동사거리점",
+    "tel": "",
+    "link": "https://start.theborn.co.kr/prebrand_detail.php?bc=26",
+    "lat": 37.61759,
+    "lng": 127.021837,
+    "dist": 2322,
+    "desc": "",
+    "reviews": {
+     "blog": 75,
+     "cafe": 5,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 9,
+      "q": [
+       {
+        "text": "[로만옷가게 삼양사거리점] 24시 무인 매장 리얼 방문기입니다",
+        "url": "https://blog.naver.com/200600-/224399748931",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "인터넷 쇼핑 싹 다 끊었다\" 100kg 넘는 형님들이 새벽마다 로만옷가게",
+        "url": "https://blog.naver.com/200600-/224407242006",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "❓ [삼양동 24시 옷가게] \"주차 편하고 10XL 오버핏 있는 곳",
+        "url": "https://blog.naver.com/sol9309_/224368987265",
+        "date": "2026-08-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 9,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 41,
+    "top": false
+   },
+   {
+    "id": "pqvlpi0",
+    "name": "올타코나",
+    "category": "음식점>멕시코,남미음식",
+    "address": "서울특별시 강북구 삼양로27길 43 1층 113호",
+    "tel": "",
+    "link": "",
+    "lat": 37.618551,
+    "lng": 127.018847,
+    "dist": 2116,
+    "desc": "",
+    "reviews": {
+     "blog": 58,
+     "cafe": 7,
+     "latest": "2026-09-21"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 42,
+    "top": false
+   },
+   {
+    "id": "ped7y5g",
+    "name": "우이천닭칼국수 솔샘역점",
+    "category": "한식>칼국수,만두",
+    "address": "서울특별시 강북구 솔샘로 199-3 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.620391,
+    "lng": 127.014927,
+    "dist": 1912,
+    "desc": "",
+    "reviews": {
+     "blog": 25,
+     "cafe": 2,
+     "latest": "2026-08-31"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "보리밥은 무한리필",
+        "url": "https://blog.naver.com/po_lo_lee/224396257445",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "두번 리필해먹음 가성비 대비 너무 만족함 다음번에는 수육도 주문해서 먹어봐야겠다 지도 #닭칼국수미아동맛집 #수육맛보기세트 #보리밥맛보기 #우이…",
+        "url": "https://blog.naver.com/chocho_528/224184451633",
+        "date": "2026-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "#우이천닭칼국수 #미아동칼국수 #칼국수맛집 #내돈내산 #닭칼국수 #보리밥무한리필",
+        "url": "https://blog.naver.com/kisa32/224209152830",
+        "date": "2026-03-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 43,
+    "top": false
+   },
+   {
+    "id": "p1vy1umt",
+    "name": "영우국민대복지관카페",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 성북구 정릉로 77",
+    "tel": "",
+    "link": "",
+    "lat": 37.610415,
+    "lng": 126.996058,
+    "dist": 86,
+    "desc": "",
+    "reviews": {
+     "blog": 3,
+     "cafe": 0,
+     "latest": "2023-04-01"
+    },
+    "studentPosts": 2,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 23,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 6,
+      "near": 15,
+      "fresh": 1
+     }
+    },
+    "rank": 44,
+    "top": false
+   },
+   {
+    "id": "p3cmazh",
+    "name": "라와마라탕 삼양사거리점",
+    "category": "중식>마라탕",
+    "address": "서울특별시 강북구 삼양로27길 43 2층 205호",
+    "tel": "",
+    "link": "",
+    "lat": 37.61852,
+    "lng": 127.018829,
+    "dist": 2113,
+    "desc": "",
+    "reviews": {
+     "blog": 25,
+     "cafe": 4,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 45,
+    "top": false
+   },
+   {
+    "id": "pcc9k1p",
+    "name": "써브웨이 삼양솔샘점",
+    "category": "음식점>샌드위치",
+    "address": "서울특별시 강북구 삼양로 162",
+    "tel": "",
+    "link": "http://www.subway.co.kr/",
+    "lat": 37.618417,
+    "lng": 127.021578,
+    "dist": 2332,
+    "desc": "",
+    "reviews": {
+     "blog": 35,
+     "cafe": 5,
+     "latest": "2026-09-09"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 46,
+    "top": false
+   },
+   {
+    "id": "p1tb2541",
+    "name": "노모어피자 삼양사거리점",
+    "category": "음식점>양식>피자",
+    "address": "서울특별시 강북구 솔샘로 246 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/nomorepizza.kr",
+    "lat": 37.619611,
+    "lng": 127.020081,
+    "dist": 2264,
+    "desc": "",
+    "reviews": {
+     "blog": 27,
+     "cafe": 2,
+     "latest": "2026-05-16"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 47,
+    "top": false
+   },
+   {
+    "id": "pt6ytwj",
+    "name": "아워홈국민대성북점델리버스",
+    "category": "음식점>한식",
+    "address": "서울특별시 성북구 정릉로 77",
+    "tel": "",
+    "link": "",
+    "lat": 37.610513,
+    "lng": 126.995932,
+    "dist": 92,
+    "desc": "",
+    "reviews": {
+     "blog": 1,
+     "cafe": 2,
+     "latest": "2020-07-06"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 17,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 0,
+      "near": 15,
+      "fresh": 1
+     }
+    },
+    "rank": 48,
+    "top": false
+   },
+   {
+    "id": "px93d99",
+    "name": "더품 삼양사거리본점",
+    "category": "음식점>일식>덮밥",
+    "address": "서울특별시 강북구 솔샘로50길 16 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hojung1904?igsi=MTJzdjhsaHd3eHpudg==",
+    "lat": 37.619315,
+    "lng": 127.019198,
+    "dist": 2180,
+    "desc": "",
+    "reviews": {
+     "blog": 5,
+     "cafe": 0,
+     "latest": "2026-09-18"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 15,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 49,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p1noqghy",
+    "name": "수정이네포차",
+    "category": "술집>포장마차",
+    "address": "서울특별시 강북구 삼양로29길 32",
+    "tel": "",
+    "link": "",
+    "lat": 37.619381,
+    "lng": 127.019532,
+    "dist": 2209,
+    "desc": "",
+    "reviews": {
+     "blog": 33777,
+     "cafe": 9396,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "울산 삼산동 가성비 좋고 야장 느낌 물씬 나는 수정이네 포차",
+        "url": "https://blog.naver.com/malbong5755/224473489122",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "울산데이트코스 #울산핫플 #울산삼산핫플 #울산맛집추천 #울산술집핫플 #수정이네포차 #삼산수정이네포차 #울산포차추천 #비오는날술집추천 #비오는날…",
+        "url": "https://blog.naver.com/dbswb0628/224458628887",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "남한산성입구역술집 맛과 가성비까지 좋은 오천포차 후기",
+        "url": "https://blog.naver.com/seo_dorak/224489578604",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "새벽 01:00 매주 일,월 정기휴무 ☎️031-748-8035 또또또 또간집 논골포차",
+        "url": "https://blog.naver.com/es_921010/224412252788",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "수정이네 포차 울산 남구 달동에서 가볍게 한잔하기 너무 좋았던 곳이에요 1차 이자카야에서 폭풍 식사 후 소화시킬 겸 걸어다니다가 우연히 발견하…",
+        "url": "https://blog.naver.com/lovelovelove915/224333145675",
+        "date": "2026-07-01",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요~~~ 안중 와와수산포차 변경된 영업시간 알려드려요~ 월요일부터 토요일까지 오후 2시오픈 새벽 4시까지영업합니다 일요일은 새벽1시까지…",
+        "url": "https://cafe.naver.com/booyoungislove/878047",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "울산데이트코스 #울산핫플 #울산삼산핫플 #울산맛집추천 #울산술집핫플 #수정이네포차 #삼산수정이네포차 #울산포차추천 #비오는날술집추천 #비오는날…",
+        "url": "https://blog.naver.com/dbswb0628/224458628887",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[위례맛집] 모도리동네포차｜위례술집추천｜위례회식｜위례데이트",
+        "url": "https://blog.naver.com/bbangttomeok/224486396451",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅 등",
+        "url": "https://blog.naver.com/heemuk_/224458339592",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이",
+        "url": "https://blog.naver.com/es_921010/224412252788",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 28,
+      "fit": 17,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1u43uyg",
+    "name": "산전수전",
+    "category": "술집>요리주점",
+    "address": "서울특별시 성북구 보국문로 171",
+    "tel": "",
+    "link": "",
+    "lat": 37.617066,
+    "lng": 127.002221,
+    "dist": 839,
+    "desc": "",
+    "reviews": {
+     "blog": 160887,
+     "cafe": 59072,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:북한산보국문역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1ghlsw",
+    "name": "아지트 꿈이있는공간",
+    "category": "술집>바(BAR)",
+    "address": "서울특별시 강북구 솔매로 3 1층 101호",
+    "tel": "",
+    "link": "",
+    "lat": 37.625207,
+    "lng": 127.012827,
+    "dist": 2128,
+    "desc": "",
+    "reviews": {
+     "blog": 71466,
+     "cafe": 9208,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 동구 청년센터 아지트 무료 공간대여 스터디룸 멘토링 프로그",
+        "url": "https://blog.naver.com/h_opping/224454812211",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "스터디룸에 멘토링까지",
+        "url": "https://blog.naver.com/jeonnam-gwangju-city/224459177453",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "독립된 공간을 꿈꾸는 주부가 등장합니다",
+        "url": "https://cafe.naver.com/watchholic/851418",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 30,
+      "fit": 3,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1m43own",
+    "name": "언덕",
+    "category": "술집>이자카야",
+    "address": "서울특별시 강북구 솔매로 38 1층 언덕",
+    "tel": "",
+    "link": "",
+    "lat": 37.625426,
+    "lng": 127.016369,
+    "dist": 2362,
+    "desc": "",
+    "reviews": {
+     "blog": 5557888,
+     "cafe": 1634311,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pohhvo2",
+    "name": "도우죠",
+    "category": "술집>이자카야",
+    "address": "서울특별시 강북구 솔샘로40길 11 1층 도우죠",
+    "tel": "",
+    "link": "",
+    "lat": 37.619887,
+    "lng": 127.016315,
+    "dist": 1986,
+    "desc": "",
+    "reviews": {
+     "blog": 1983,
+     "cafe": 555,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 있는 생굴을 먹어보고 싶다면 추천",
+        "url": "https://blog.naver.com/awdr515/224427237824",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "렌즈는 저렴한걸로",
+        "url": "https://cafe.naver.com/digitalleicaclub/23146",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 20,
+      "fit": 7,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p4s5ktj",
+    "name": "하나마토 삼양점",
+    "category": "술집>요리주점",
+    "address": "서울특별시 강북구 솔매로 46-1 1층 101호",
+    "tel": "",
+    "link": "",
+    "lat": 37.625088,
+    "lng": 127.017353,
+    "dist": 2401,
+    "desc": "",
+    "reviews": {
+     "blog": 128,
+     "cafe": 23,
+     "latest": "2026-08-17"
+    },
+    "studentPosts": 1,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[서울 강북] 하나마토 삼양점 | 일본 감성 가득한 가성비 술집 삼양",
+        "url": "https://blog.naver.com/josubin010430/224312255228",
+        "date": "2026-06-10",
+        "src": "블로그"
+       },
+       {
+        "text": "좋아했지만 가성비가 떨어져서 앞으로 자주 갈 것 같지 않네요;; 영업시간 매일 17 : 00",
+        "url": "https://blog.naver.com/jandi_222/224151826049",
+        "date": "2026-01-19",
+        "src": "블로그"
+       },
+       {
+        "text": "삼양역 술집 일본 현지 감성 이자카야 하나마토 가성비 오뎅 야끼토",
+        "url": "https://blog.naver.com/don_don_gas/224306920801",
+        "date": "2026-06-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "삼양동에서 분위기 좋은 이자카야나 데이트 술집 찾는다면 완전 추천합미다~ 바이바이 궁금하신 내용은 댓글 달아주세요 #삼양동맛집 #삼양동술집 #…",
+        "url": "https://blog.naver.com/sksk319/224308140006",
+        "date": "2026-06-07",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 이자카야 추천 하나마토 삼양역 데이트 술집 후기",
+        "url": "https://blog.naver.com/97duswl/224277717116",
+        "date": "2026-05-07",
+        "src": "블로그"
+       },
+       {
+        "text": "삼양 핫플 데이트 코스로 딱 좋",
+        "url": "https://blog.naver.com/koms9/224309989853",
+        "date": "2026-06-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "루프탑 좌석까지 있어서 다른 지점보다는 더 넓고 웅장하게",
+        "url": "https://blog.naver.com/sssyyyppp9/224307158695",
+        "date": "2026-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "하나마토 삼양점 ✅ 매일 17:00 ~ 02:00 ✅ 삼양역 인근 ✅ 일본 분위기 제대로 ✅ 다양한 메뉴 ✅ 넓고 쾌적한 매장 • • • 하나…",
+        "url": "https://blog.naver.com/gksquf410/224276503039",
+        "date": "2026-05-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 13,
+      "fit": 13,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1eyizph",
+    "name": "록녹",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 성북구 보국문로 92 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/rocknock.music.drinks",
+    "lat": 37.61237,
+    "lng": 127.008254,
+    "dist": 1015,
+    "desc": "",
+    "reviews": {
+     "blog": 61,
+     "cafe": 135,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:북한산보국문역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[북한산보국문역 록녹] 정릉동 느좋 술집 뮤직펍 록녹 데이트 장소",
+        "url": "https://blog.naver.com/nyamfinder/224331908505",
+        "date": "2026-06-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[내돈내산] 성북구 데이트 코스 추천",
+        "url": "https://blog.naver.com/jhy622/224027969684",
+        "date": "2025-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "사장님 커플 두분이서 한땀 한땀 정성껏 준비하시는 것을 지켜본터라 잔생각 단골로써 홍보를 안할 수 가 없네요 편하게 들러 주세요",
+        "url": "https://cafe.naver.com/bluegraygg8ui/3859",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 15,
+      "fit": 3,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "phivaj2",
+    "name": "삼양막걸리",
+    "category": "술집>요리주점",
+    "address": "서울특별시 강북구 삼양로27길 8",
+    "tel": "",
+    "link": "https://www.facebook.com/ducsoMiller/",
+    "lat": 37.618807,
+    "lng": 127.020837,
+    "dist": 2288,
+    "desc": "",
+    "reviews": {
+     "blog": 19691,
+     "cafe": 5831,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p11apgl7",
+    "name": "포차처럼 미아뉴타운점",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 강북구 삼양로27길 43 110호",
+    "tel": "",
+    "link": "",
+    "lat": 37.618551,
+    "lng": 127.018847,
+    "dist": 2116,
+    "desc": "",
+    "reviews": {
+     "blog": 224,
+     "cafe": 35,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "길음동 맛집 “왕자곱창” 방문 후기 | 가성비 최고 길음뉴타운 곱",
+        "url": "https://blog.naver.com/rkgud125/224320166895",
+        "date": "2026-06-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[강북구점포,미아역점포] 권리금 저렴한 포차 급급매물 ~~ ~~",
+        "url": "https://blog.naver.com/bongbong72/130154362871",
+        "date": "2012-12-18",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비뷔페 부활",
+        "url": "https://blog.naver.com/inswaehada/224187246133",
+        "date": "2026-02-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pgq4h9s",
+    "name": "가정식포차",
+    "category": "술집>포장마차",
+    "address": "서울특별시 강북구 삼양로 205",
+    "tel": "",
+    "link": "",
+    "lat": 37.622132,
+    "lng": 127.019962,
+    "dist": 2390,
+    "desc": "",
+    "reviews": {
+     "blog": 12525,
+     "cafe": 3567,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p66fy91",
+    "name": "풍림소월",
+    "category": "술집>요리주점",
+    "address": "서울특별시 강북구 솔샘로31길 6 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/poong_lim_so_wal",
+    "lat": 37.620581,
+    "lng": 127.012776,
+    "dist": 1771,
+    "desc": "",
+    "reviews": {
+     "blog": 106,
+     "cafe": 17,
+     "latest": "2026-10-09"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "풍림소월 별관 프라이빗룸회식 가능한 서경대 근처 감성 술집",
+        "url": "https://blog.naver.com/don_don_gas/224138042287",
+        "date": "2026-01-08",
+        "src": "블로그"
+       },
+       {
+        "text": "정릉술집 풍림소월 솔샘역 프라이빗룸 단체 회식 모임 장소 닭구이",
+        "url": "https://blog.naver.com/qorgh1236/224121493833",
+        "date": "2025-12-24",
+        "src": "블로그"
+       },
+       {
+        "text": "솔샘역술집 풍림소월 프라이빗룸이 있어 모임하기좋은곳 쫄뱅이 순",
+        "url": "https://blog.naver.com/loveme1695/224242960671",
+        "date": "2026-04-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 10,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pcdzvgj",
+    "name": "제이제이캡틴",
+    "category": "술집>바(BAR)",
+    "address": "서울특별시 강북구 삼양로27길 19 상가 216동 104호",
+    "tel": "",
+    "link": "https://www.facebook.com/제이제이캡틴-2015828121846411/",
+    "lat": 37.618576,
+    "lng": 127.019673,
+    "dist": 2184,
+    "desc": "",
+    "reviews": {
+     "blog": 98,
+     "cafe": 19,
+     "latest": "2026-08-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 21,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p19eancv",
+    "name": "찰리네맥주집 삼양점",
+    "category": "음식점>술집>맥주,호프",
+    "address": "서울특별시 강북구 삼양로27길 8",
+    "tel": "",
+    "link": "",
+    "lat": 37.618783,
+    "lng": 127.02091,
+    "dist": 2293,
+    "desc": "",
+    "reviews": {
+     "blog": 88,
+     "cafe": 1,
+     "latest": "2026-10-31"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1wonigl",
+    "name": "삼양동 클라쓰",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 강북구 삼양로27길 80 2단지 상가동 106호",
+    "tel": "",
+    "link": "",
+    "lat": 37.619637,
+    "lng": 127.016292,
+    "dist": 1970,
+    "desc": "",
+    "reviews": {
+     "blog": 18,
+     "cafe": 0,
+     "latest": "2026-01-18"
+    },
+    "studentPosts": 0,
+    "zone": "st:솔샘역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 16,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   }
+  ]
+ }
+}
