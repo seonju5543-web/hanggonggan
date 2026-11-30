@@ -44,15 +44,33 @@ export async function runMapGates(eq) {
   eq('  처음 점수 = 리뷰 인기 35 + 조건 + 학생 언급 + 가까움 + 최근(100 넘지 않음)', [s1.parts, s1.total <= 100], [{ pop: 35, fit: 14, student: 3, near: 15, fresh: 10 }, true]);
   eq('  리뷰 글 수 순위: 0건은 0 · 가장 많은 곳 1', MP.popRanks([0, 5, 10, 10]), [0, 1 / 3, 1, 1]);
 
-  /* ④ 과팅 장소 — 「과팅」 글에 이름이 나왔거나 룸·단체석·게임이 확인된 곳만 */
-  eq('과팅 장소: 근거 없는 곳은 싣지 않는다', [MP.meetEligible({ tags: [{ id: 'cheap', n: 3 }] }), MP.meetEligible({ meetMention: 1 }), MP.meetEligible({ tags: [{ id: 'private', n: 2 }] })], [false, true, true]);
-  eq('  과팅 글에서 가게 이름 찾기(띄어쓰기 무시 · 지점 이름 떼고)', R.mentionCount([post('u1', '홍대 과팅은 무슨무슨 포차에서'), post('u2', '무슨무슨포차 최고')], '무슨무슨 포차 홍대점'), 2);
+  /* ④ 맛집(11-29 개발자 지시 — 「과팅 장소」를 빼고 넣었다) — 혼밥·양·가성비가 맛집의 조건 꼬리표 · 과팅 갈래는 없다 */
+  eq('맛집: 혼밥·양 많음 꼬리표 · 카페엔 혼밥 꼬리표 없음 · 갈래는 카페·맛집·술집(과팅 없음)',
+    [tagIds([post('a', '혼밥하기 좋아요'), post('b', '혼자 먹기 편함')], 'food').includes('solo'), tagIds([post('a', '양이 많아요'), post('b', '푸짐하게 나옴')], 'food').includes('portion'),
+      tagIds([post('a', '혼밥하기 좋아요'), post('b', '혼자 먹기 편함')], 'cafe').includes('solo'), MP.CATS.map((c) => c.key), typeof MP.meetEligible], [true, true, false, ['cafe', 'food', 'bar'], 'undefined']);
+
+  /* ④-2 하위 칩(11-30 지시) — 이름·차례는 지시 그대로 · 근거는 업종·가게 설명(네이버 지역 검색) + 리뷰 꼬리표(2건 이상)뿐 */
+  eq('하위 칩: 카페 유명디저트·카공·데이트 · 맛집 한식·중식·일식·양식 · 술집 데이트·단체·프라이빗',
+    MP.CATS.map((c) => [c.key, MP.SUBS[c.key].map((x) => x.label)]),
+    [['cafe', ['유명디저트', '카공', '데이트']], ['food', ['한식', '중식', '일식', '양식']], ['bar', ['데이트', '단체', '프라이빗']]]);
+  eq('  업종으로: 초밥 → 일식 · 짬뽕 → 중식 · 파스타 → 양식 · 국밥 → 한식 · 베이커리 카페 → 유명디저트',
+    [MP.placeSubs({ category: '음식점>일식>초밥,롤' }, 'food'), MP.placeSubs({ category: '중식>짬뽕' }, 'food'), MP.placeSubs({ category: '양식>이탈리아음식' }, 'food'),
+      MP.placeSubs({ category: '한식>국밥' }, 'food'), MP.placeSubs({ category: '카페,디저트>베이커리' }, 'cafe')], [['jp'], ['cn'], ['west'], ['kr'], ['dessert']]);
+  eq('  🔴 네이버의 일반 업종 「카페,디저트」만으로는 유명디저트가 아니다(모든 카페가 그렇게 적힌다) · 「카페,디저트>베이커리」는 맞다',
+    [MP.placeSubs({ category: '카페,디저트>카페' }, 'cafe'), MP.placeSubs({ category: '카페, 디저트' }, 'cafe'), MP.placeSubs({ category: '카페,디저트>베이커리' }, 'cafe')], [[], [], ['dessert']]);
+  eq('  가게 설명으로: 「단체석·개별룸」 술집 → 단체·프라이빗',
+    MP.placeSubs({ category: '술집>요리주점', desc: '최대 40명 단체석, 개별룸 완비' }, 'bar'), ['group', 'private']);
+  eq('  리뷰 꼬리표로: 2건 이상만 — 데이트 1건은 안 든다 · 콘센트+조용 둘 다면 카공',
+    [MP.placeSubs({ category: '카페', tags: [{ id: 'date', n: 1 }] }, 'cafe'), MP.placeSubs({ category: '카페', tags: [{ id: 'date', n: 2 }] }, 'cafe'),
+      MP.placeSubs({ category: '카페', tags: [{ id: 'outlet', n: 2 }] }, 'cafe'), MP.placeSubs({ category: '카페', tags: [{ id: 'outlet', n: 2 }, { id: 'quiet', n: 3 }] }, 'cafe')],
+    [[], ['date'], [], ['study']]);
+  eq('  아무 근거 없는 가게는 어느 하위 칩에도 안 든다(지어내지 않는다)', [MP.placeSubs({ category: '음식점' }, 'food'), MP.placeSubs({}, 'bar')], [[], []]);
 
   /* ⑤ 학생 의견 비중(결정 5) · 성인만(결정 3) */
   eq('학생 의견 비중: 5명 미만 0 · 5명 50% · 20명 이상 90%', [MP.studentWeight(4), MP.studentWeight(5), MP.studentWeight(20), MP.studentWeight(99)], [0, 0.5, 0.9, 0.9]);
   const now = new Date('2026-11-29');
   eq('성인 판정: 출생 연도를 모르면 성인이 아니다 · 연 나이 19', [MP.isAdult({}, now), MP.isAdult({ birthYear: 2007 }, now), MP.isAdult({ birthYear: 2008 }, now)], [false, true, false]);
-  eq('  술집·과팅 장소는 성인이 아니면 잠긴다 · 카페는 열린다', MP.catsFor({ birthYear: 2010 }, now).map((c) => [c.key, c.locked]), [['cafe', false], ['bar', true], ['meet', true]]);
+  eq('  술집은 성인이 아니면 잠긴다 · 카페·맛집은 열린다', MP.catsFor({ birthYear: 2010 }, now).map((c) => [c.key, c.locked]), [['cafe', false], ['food', false], ['bar', true]]);
 
   /* ⑥ 로봇 순수 함수 */
   eq('로봇: 지역 검색 좌표(WGS84×1e7) → 위도·경도 · 옛 카텍·국내 밖은 버린다',
@@ -70,7 +88,7 @@ export async function runMapGates(eq) {
   fs.mkdirSync(path.join(tmp, 'collector'), { recursive: true });
   fs.writeFileSync(path.join(tmp, 'collector/map-config.json'), JSON.stringify({ enabled: true, schools: ['홍익대학교'], refreshDays: 7, searchMax: 2000, alias: { 홍익대학교: '홍대' } }));
   const ll = (lat, lng) => ({ mapx: String(Math.round(lng * 1e7)), mapy: String(Math.round(lat * 1e7)) });
-  const shops = Array.from({ length: 13 }, (_, i) => ({ title: `<b>가게${i}</b> 카페`, category: '카페,디저트>카페', roadAddress: `서울 마포구 서교동 ${i}`, link: '', telephone: '', ...ll(37.5510 + i * 0.0004, 126.9230) }));
+  const shops = Array.from({ length: 13 }, (_, i) => ({ title: `<b>가게${i}</b> 카페`, category: '카페,디저트>카페', description: i === 0 ? '<b>수제 케이크</b>와 &amp; 베이커리' : '', roadAddress: `서울 마포구 서교동 ${i}`, link: '', telephone: '', ...ll(37.5510 + i * 0.0004, 126.9230) }));
   let turn = 0;
   const fakeFetch = async (url) => {
     const u = new URL(url); const kind = u.pathname.split('/').pop(); const qy = u.searchParams.get('query');
@@ -93,14 +111,18 @@ export async function runMapGates(eq) {
   const rel = ME.mapFileFor('홍익대학교');
   const doc = JSON.parse(fs.readFileSync(path.join(tmp, rel), 'utf8'));
   const cafes = doc.cats.cafe;
-  eq('로봇 끝까지: 학교 파일을 쓰고 카페 상위 10곳만 top · 술집·과팅은 근거가 없으면 비어 있다',
-    [r1.wrote, cafes.filter((p) => p.top).length, doc.cats.bar.length, doc.cats.meet.length], [[rel], 10, 0, 0]);
+  eq('로봇 끝까지: 학교 파일을 쓰고 카페 상위 10곳만 top · 후보가 없는 맛집·술집은 비어 있다 · 과팅 갈래 없음',
+    [r1.wrote, cafes.filter((p) => p.top).length, doc.cats.food.length, doc.cats.bar.length, 'meet' in doc.cats], [[rel], 10, 0, 0, false]);
   eq('  모든 꼬리표에 근거 2건 이상 · 발췌 80자 이하 · 글 전문(posts)·내부 열쇠(key)는 파일에 없다',
     [cafes.every((p) => p.tags.every((t) => t.n >= MP.MIN_EVIDENCE && t.q.every((x) => x.text.length <= 80))), cafes.some((p) => 'posts' in p || 'key' in p)], [true, false]);
+  const g0 = cafes.find((p) => p.name === '가게0 카페');
+  eq('  가게 설명란(네이버가 준 값)을 태그를 걷어 저장 · 그 말로 하위 칩(케이크·베이커리 → 유명디저트)', [g0 && g0.desc, g0 && MP.placeSubs(g0, 'cafe').includes('dessert')], ['수제 케이크와 & 베이커리', true]);
   eq('  구역·정문 좌표가 있다 · 색인 파일', [doc.gate.lat > 37, doc.zones.some((z) => z.id === 'st:홍대입구역'), fs.existsSync(path.join(tmp, 'data/map/index.json'))], [true, true, true]);
   const before = fs.readFileSync(path.join(tmp, rel), 'utf8');
-  await R.runMap({ root: tmp, today: '2026-12-09', fetchImpl: async () => ({ ok: false, status: 500, json: async () => ({}) }), env, log: () => {} });
+  const r401 = await R.runMap({ root: tmp, today: '2026-12-09', all: true, fetchImpl: async () => ({ ok: false, status: 401, json: async () => ({}) }), env, log: () => {} });
   eq('  검색이 막힌 날(0곳)은 옛 파일을 덮지 않는다', fs.readFileSync(path.join(tmp, rel), 'utf8'), before);
+  eq('  열쇠 점검: 종류마다 한 번 물어 응답을 적고, 지역 검색이 막히면 학교를 돌지 않는다(헛검색 없음)',
+    [r401.stats.calls, r401.report.some((l) => /^열쇠 점검: local ❌ 응답 401/.test(l)), r401.report.some((l) => /🙋 지역 검색\(local\)이 막혀/.test(l))], [R.PROBE_KINDS.length, true, true]);
   const off = await R.runMap({ root: tmp, today: '2026-12-09', fetchImpl: fakeFetch, env: {}, dry: true, log: () => {} });
   eq('  열쇠가 없으면 꺼짐(검색하지 않는다)', off.report.some((l) => /열쇠 없음/.test(l)), true);
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -108,14 +130,21 @@ export async function runMapGates(eq) {
   /* ⑧ 앱·지도 페이지 연결 */
   const html = read('index.html'), sw = read('sw.js'), cm = read('campus-map.js'), mh = read('map.html'), app = require('./app-source.cjs').appSource();
   const at = (s) => html.indexOf(`src="${s}"`);
-  eq('앱: 홈 「우리 학교 주변」 자리 · 규칙→설정→화면 차례로 app.js 뒤에 싣는다',
-    [html.includes('id="home-map"'), at('app.js') < at('map-places.js') && at('map-places.js') < at('map-config.js') && at('map-config.js') < at('campus-map.js')], [true, true]);
+  /* 11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고 … 처음부터 보이게 하지 말고" — 홈엔 그림 칸 하나 · 갈래·목록을 홈에 펼치지 않는다 */
+  const live = read('app-live.js'), ev = read('app-events.js');
+  eq('앱: 홈엔 그림 칸 「학교 주변」 하나(옛 홈 구역 #home-map 없음) · 누르면 지도 화면 · 규칙→설정→화면 차례로 app.js 뒤에 싣는다',
+    [html.includes('id="home-map"'), /\{ go: 'map', name: '학교 주변'[^}]*map: true/.test(live), /if \(go === 'map'\) \{ if \(typeof openMapView === 'function'\) openMapView\(\); return; \}/.test(ev),
+      /\.filter\(\(t\) => !t\.map \|\| \(typeof mapHomeReady === 'function' && mapHomeReady\(\)\)\)/.test(app),
+      at('app.js') < at('map-places.js') && at('map-places.js') < at('map-config.js') && at('map-config.js') < at('campus-map.js')], [false, true, true, true, true]);
+  eq('  지도 화면: 처음엔 목록 판이 접혀 1위 카드 하나만(지도가 있을 때) · 머리를 누르면 펼친다',
+    [/open: !mapConfigured\(\)/.test(cm), /\(open \? shown : shown\.slice\(0, 1\)\)/.test(cm), /\[data-map-panel\]'\)\) \{ mapView\.open = !mapView\.open;/.test(cm)], [true, true, true]);
   const csp = (h) => (/Content-Security-Policy" content="([^"]+)"/.exec(h) || [])[1] || '';
   eq('  🔴 앱 본체는 네이버 스크립트를 허용하지 않는다(script-src \'self\') · 지도 페이지에만 허용', [/script-src 'self';/.test(csp(html)), /naver/.test(csp(html)), /script-src 'self' https:\/\/oapi\.map\.naver\.com/.test(csp(mh))], [true, false, true]);
   eq('  지도 페이지는 Referer 를 끄지 않는다(네이버가 서비스 URL 을 Referer 로 확인)', /name="referrer" content="no-referrer"/.test(mh), false);
   eq('  🔴 화면이 로봇 특징을 「학생 리뷰」·「후기」라 부르지 않는다 · 「리뷰 n건에서 모은 특징」', [/학생 ?리뷰|재학생 리뷰|후기/.test(cm), /에서 모은 특징/.test(cm)], [false, true]);
   eq('  홈을 그릴 때 부른다 · 지도는 같은 출처의 말만 듣는다', [/renderHomeMap\(\)/.test(app), /e\.origin !== MAP_FRAME_ORIGIN/.test(cm), /e\.origin !== ORIGIN/.test(read('map-frame.js'))], [true, true, true]);
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
+  eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /return mapEnabled\(\) && /.test(cm)], [true, true, true]);
   eq('  지도 Client ID 자리가 있다(비면 지도 칸 없이 목록만 · Secret 은 두지 않는다)', [/naverClientId/.test(read('map-config.js')), /secret/i.test(read('map-config.js').replace(/Client Secret 은 여기 넣지 않는다/, ''))], [true, false]);
 
   /* ⑨ 워크플로 — push-to-run 은 branches · 배포 감시 목록 · 라이브 점검 */

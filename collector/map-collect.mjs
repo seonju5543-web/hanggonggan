@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* 학생지도 — 대학가 가게 모으기 로봇 (2026-11-29 개발자 지시 · 계획서 docs/designs/student-map-plan.md)
 
-   학교마다: 정문 좌표 → 가까운 역(대학가 구역의 기준점) → 갈래(카페·술집·과팅 장소)별 가게 후보 →
+   학교마다: 정문 좌표 → 가까운 역(대학가 구역의 기준점) → 갈래(카페·맛집·술집 — 11-29 「과팅 장소」를 빼고 「맛집」)별 가게 후보 →
    가게마다 블로그·카페 글 발췌 → 특징 꼬리표·요약·처음 점수(map-places.js 한 곳) → data/map/<학교키>.json
 
    🔴 쓰는 곳은 **정식 검색 API 뿐**이다(NAVER API HUB — 지역·블로그·카페글 검색 · 열쇠 NAVER_CLIENT_ID/SECRET).
@@ -25,11 +25,12 @@ const MP = require('../map-places.js');
 const { mapFileFor, noticeFileKey } = require('../match-engine.js');
 const SERVED_SCHOOLS = require('../match-engine.js').SERVED_SCHOOLS;   // 수집 학교 목록 한 곳(앱·알림·발행 공용)
 
+export const PROBE_KINDS = ['local', 'blog', 'cafearticle', 'webkr'];
 export const SEARCH_BASE = process.env.MAP_SEARCH_BASE || 'https://naverapihub.apigw.ntruss.com/search/v1/';
 const NOTE = '학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.';
 const GATE_NEAR_M = 400;      // 이 안이면 「정문 앞」
 const ZONE_NEAR_M = 900;      // 역에서 이 안이면 그 역 구역
-const PER_CAT_CANDIDATES = 40;
+const PER_CAT_CANDIDATES = 50;   // KEEP(50)만큼 — 하위 칩으로 좁혀도 남게(11-30)
 const STATIONS_MAX = 6;
 const ANCHORS_MAX = 3;        // 지역 검색에 붙이는 역 이름 수(학교 이름 + 역 셋)
 
@@ -53,23 +54,6 @@ export function stationName(title) {
 export function dongOf(address) {
   const m = /\s(\S+?(?:동|가|읍|면))(?:\s|\d|$)/.exec(' ' + String(address || ''));
   return m ? m[1] : '';
-}
-/** 가게 이름의 몸통 — 「○○ 공릉역점」 → 「○○」 (과팅 글에서 이름을 찾을 때) */
-export function coreName(name) {
-  const n = MP.clean(name);
-  const cut = n.replace(/\s*\S+점$/, '').trim();
-  return cut.length >= 2 ? cut : n;
-}
-/** 글 묶음에서 이 가게 이름이 나온 글 수(띄어쓰기 무시) — 두 글자 이름은 우연히 겹치기 쉬워 세지 않는다 */
-export function mentionCount(posts, name) {
-  const key = coreName(name).replace(/\s+/g, '');
-  if (key.length < 3) return 0;
-  const seen = new Set();
-  for (const p of posts || []) {
-    const text = (MP.clean(p.title) + ' ' + MP.clean(p.text)).replace(/\s+/g, '');
-    if (p.url && text.includes(key)) seen.add(p.url);
-  }
-  return seen.size;
 }
 /** 검색 이름 — 「서울과학기술대학교」 → 「서울과학기술대」 · 「연세대학교 미래캠퍼스」 → 「연세대 미래캠퍼스」 (+ 설정의 별칭) */
 export function searchNames(school, alias = {}) {
@@ -109,7 +93,8 @@ export function localToCandidate(item, gate, cat) {
   if (!name) return null;
   const link = /^https?:\/\//.test(String(item.link || '')) ? String(item.link) : '';
   return { key: placeKey(item), id: 'p' + fnv(placeKey(item)), name, category, address: MP.clean(item.roadAddress || item.address),
-    tel: MP.clean(item.telephone), link, lat: ll.lat, lng: ll.lng, dist };
+    tel: MP.clean(item.telephone), link, lat: ll.lat, lng: ll.lng, dist,
+    desc: MP.clean(item.description).slice(0, 120) };   // 가게 설명란(네이버가 준 값 그대로 · 하위 칩 근거 — map-places.js placeSubs)
 }
 /** 블로그·카페 검색 결과 → 글 목록 */
 export function toPosts(json, src) {
@@ -119,17 +104,16 @@ export function toPosts(json, src) {
   })).filter((p) => p.url);
 }
 /** 가게 하나 마무리 — 꼬리표·요약·학생 언급 (점수는 갈래 안 순위가 필요해 buildCategory 에서) */
-export function finishPlace(cand, rev, { names = [], meetPosts = [] } = {}) {
+export function finishPlace(cand, rev, { names = [] } = {}) {
   const posts = [...(rev.blogPosts || []), ...(rev.cafePosts || [])];
   const nameRe = names.length ? new RegExp(names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')) : null;
   const studentPosts = new Set(posts.filter((p) => { const t = MP.clean(p.title) + ' ' + MP.clean(p.text); return MP.STUDENT_WORD.test(t) || (nameRe && nameRe.test(t)); }).map((p) => p.url)).size;
   const latest = posts.map((p) => p.date).filter(Boolean).sort().pop() || '';
-  return { ...cand, reviews: { blog: rev.blogTotal || 0, cafe: rev.cafeTotal || 0, latest }, studentPosts, meetMention: mentionCount(meetPosts, cand.name), posts };
+  return { ...cand, reviews: { blog: rev.blogTotal || 0, cafe: rev.cafeTotal || 0, latest }, studentPosts, posts };
 }
 /** 한 갈래 — 꼬리표 · 순위 점수 · 차례 · 앞 KEEP 곳 */
 export function buildCategory(cat, places, { asOf } = {}) {
   let rows = places.map((p) => ({ ...p, tags: MP.extractTags(p.posts, cat) }));
-  if (cat === 'meet') rows = rows.filter(MP.meetEligible);
   const ranks = MP.popRanks(rows.map((p) => MP.reviewCount(p)));
   rows = rows.map((p, i) => {
     const score = MP.scorePlace(p, { cat, asOf, popRank: ranks[i] });
@@ -223,15 +207,12 @@ async function collectSchool(school, { search, cfg, today, log }) {
     revCache.set(cand.key, rev);
     return rev;
   };
-  /* 과팅 글 — 학교마다 한 번 (가게 이름이 직접 나온 곳을 찾는다) */
-  const meetPosts = [];
-  for (const q of [`${head} 과팅`, `${head} 미팅 술집`]) meetPosts.push(...toPosts(await search('blog', q, { display: 50, sort: 'sim' }), '블로그'));
   const cats = {};
   for (const c of MP.CATS) {
     const rows = [];
     for (const cand of candByCat[c.key]) {
       const rev = await reviewsOf(cand);
-      const placed = finishPlace(cand, rev, { names, meetPosts });
+      const placed = finishPlace(cand, rev, { names });
       placed.zone = assignZone(placed, gate, zones);
       delete placed.hits;
       rows.push(placed);
@@ -265,7 +246,17 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   const search = makeSearch({ keys, fetchImpl, stats, max: cfg.searchMax || 6000, log, gapMs: env.MAP_SEARCH_GAP_MS != null ? Number(env.MAP_SEARCH_GAP_MS) : 110 });
   const budget = makeBudget(Number(env.MAP_COLLECT_MS || 25 * 60000));
   const wrote = [], rows = [];
-  for (const school of targets) {
+  /* 열쇠 점검 — 검색 종류마다 한 번씩 물어 응답을 리포트에 적는다(2026-11-29 첫 실행: 지역 검색 401 · 원인은 이 줄로 가린다).
+     웹문서(webkr)는 층2 사냥꾼이 같은 열쇠로 쓰는 길이라 비교 기준이다. 지역 검색이 막히면 학교를 돌지 않는다(헛검색 방지) */
+  const probe = {};
+  for (const kind of PROBE_KINDS) {
+    const j = await search(kind, '카페', { display: 1 });
+    probe[kind] = j ? '✅' : `❌ ${(stats.byKind[kind] || {}).last || '실패'}`;
+  }
+  lines.push(`열쇠 점검: ${PROBE_KINDS.map((k) => `${k} ${probe[k]}`).join(' · ')}`, '');
+  const localOk = probe.local === '✅';
+  if (!localOk) lines.push('🙋 지역 검색(local)이 막혀 학교를 돌지 않았습니다 — NAVER API HUB 콘솔에서 이 열쇠(NAVER_CLIENT_ID)에 「지역 검색」 사용 신청이 되어 있는지 확인해 주세요(웹문서가 ✅ 면 열쇠 자체는 살아 있습니다).', '');
+  for (const school of localOk ? targets : []) {
     if (budget.expired() || !budget.hasRoom(90000) || stats.calls >= (cfg.searchMax || 6000) - 300) { rows.push(`| ${school} | ⏭ 예산·상한 — 다음 실행 |  |`); continue; }
     log(`■ ${school}`);
     let res;

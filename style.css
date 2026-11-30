@@ -5542,17 +5542,37 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 #adinq-body { padding: 0 var(--sp-4) var(--sp-4); }
 
 /* ── 학생지도 (2026-11-29 · campus-map.js · 계획서 docs/designs/student-map-plan.md) ──
-   홈 「우리 학교 주변」 갈래 칸 · 시트 안 지도 칸(map.html iframe) · 가게 시트의 특징 꼬리표. 카드는 공고 카드 한 벌(.sch-card) 그대로 */
-.home-map { margin-top: var(--sp-4); }
-.map-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
-.map-tile { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); min-width: 0; padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font: inherit; text-align: left; cursor: pointer; }
-.map-tile-label { font-size: var(--t-md); font-weight: 700; color: var(--text); }
-.map-tile-sub { max-width: 100%; font-size: var(--t-xs); color: var(--text-weak); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.map-tile.is-locked .map-tile-label { color: var(--text-weak); }
-.map-cats { margin-top: var(--sp-3); }
-.map-zones { margin-top: var(--sp-2); }
-.chip.is-locked { color: var(--text-weak); }
-.map-frame { display: block; width: 100%; height: 280px; margin-top: var(--sp-3); border: 0; border-radius: var(--radius-sm); background: var(--bg); }
+   홈은 그림 칸 「학교 주변」 하나(HERO_TILES) · 누르면 지도 화면(#map-view)이 가득 뜬다 — 위 갈래 칩 · 가운데 지도(map.html iframe) · 아래 접히는 목록 판.
+   카드는 공고 카드 한 벌(.sch-card) 그대로 · 가게 시트는 #detail-sheet(z 100)가 지도 화면(z 60) 위에 뜬다 */
+.map-view { position: fixed; inset: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 60; background: var(--bg); }
+/* 위 — 갈래 칩만 지도 위에 띄운다(흰 알약 + 그림자 · 구글 지도의 떠 있는 갈래 칩) · 하위 칩은 아래 목록 판 맨 위(11-30 다른 앱 조사 반영) */
+.map-view-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2); padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) var(--sp-2); pointer-events: none; }
+.map-view-top > * { pointer-events: auto; }
+.map-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); color: var(--text); cursor: pointer; }
+.map-back svg { width: 22px; height: 22px; }
+.map-cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 6px 16px 20px 4px; margin: -6px -16px -20px -4px; }   /* 그림자(--shadow-chip)가 스크롤 칸에 잘리지 않게 안쪽 여백을 주고 바깥 여백으로 되돌린다 */
+/* 하위 칩 — 아래 목록 판 맨 위의 작은 테두리 칩(구글 지도 결과 판 안 거르기 · Mobbin 칩 정리) · 고르면 남색 테두리 + 남색 글자 + 옅은 남색 바탕 + 굵게
+   (색만으로 상태를 전하지 않게 굵기도 바꾼다) · 판을 접어 둬도 보인다 */
+.map-subs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 2px 0 var(--sp-1); }
+.map-sub { flex: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
+.map-sub.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+.map-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 8px 14px 8px 11px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); cursor: pointer; }
+.map-chip svg { width: 18px; height: 18px; flex: none; }
+.map-chip.active { background: var(--text); color: var(--surface); }
+.map-chip.is-locked { color: var(--text-weak); }
+.map-stage { position: absolute; inset: 0; }
+.map-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+.map-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; max-height: 40%; overflow: hidden; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: 0 var(--sp-4) max(var(--sp-3), env(safe-area-inset-bottom)); transition: max-height 0.25s ease; }
+.map-panel.is-open { max-height: 72%; overflow-y: auto; overscroll-behavior: contain; }
+.map-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; width: 100%; padding: 8px 0 4px; border: 0; background: none; font: inherit; color: var(--text); cursor: pointer; text-align: left; }
+.map-grip { display: flex; justify-content: center; flex-basis: 100%; margin-bottom: 10px; }
+.map-grip .sheet-handle { margin: 0; }
+.map-panel-title { font-size: var(--t-md); font-weight: 700; }
+.map-panel-more { font-size: var(--t-sm); color: var(--accent); }
+.map-zone-pick { position: relative; flex: none; display: inline-flex; align-items: center; gap: 2px; margin-left: auto; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
+.map-zone-pick svg { width: 14px; height: 14px; }
+.map-zone-pick.active { border-color: var(--accent); color: var(--accent); font-weight: 800; }
+.map-zone-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
 .map-note { margin-top: var(--sp-2); font-size: var(--t-xs); color: var(--text-weak); }
 .badge-map-rank { background: var(--primary-weak); color: var(--text); font-weight: 700; }
 .map-summary { margin-top: var(--sp-2); font-size: var(--t-md); color: var(--text-sub); }
@@ -5563,6 +5583,6 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-tag-n { margin-left: var(--space-6); font-size: var(--t-xs); color: var(--text-weak); }
 .map-quote { margin-top: var(--space-4); font-size: var(--t-sm); color: var(--text-sub); }
 .map-quote a { color: var(--text-weak); white-space: nowrap; }
-.map-sub { margin-top: var(--sp-2); font-size: var(--t-xs); font-weight: 700; color: var(--text-weak); }
-.map-info { margin-top: var(--space-4); font-size: var(--t-sm); color: var(--text-sub); }
+.map-notes-head { margin-top: var(--sp-2); font-size: var(--t-xs); font-weight: 700; color: var(--text-weak); }
+.map-info { margin-top: 4px; font-size: var(--t-sm); color: var(--text-sub); }
 .map-naver { display: inline-block; margin-top: var(--sp-2); }

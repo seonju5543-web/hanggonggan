@@ -13,43 +13,89 @@
   'use strict';
 
   var TOPN = 10;            // 갈래마다 지도에 번호 핀으로 강조하는 수 (11-29 지시 "카테고리별 10개씩")
-  var KEEP = 30;            // 파일에 남기는 수 — 11위부터는 작은 점 + 목록
+  var KEEP = 50;            // 파일에 남기는 수 — 11위부터는 작은 점 + 목록 · 하위 칩(일식·카공명소 …)으로 좁혀도 남는 곳이 있게 50(11-30)
   var MIN_EVIDENCE = 2;     // 꼬리표를 붙이는 최소 글 수
   var RADIUS_M = 2500;      // 대학가 바깥 끝(가정 — 재학생 「구역이 달라요」로 고친다)
   var MAX = { pop: 35, fit: 25, student: 15, near: 15, fresh: 10 };
 
-  /* 갈래 — adult: 술집·과팅은 성인 프로필만(결정 3) · queries: 지역 검색에 붙이는 말 · naverCat: 지역 검색 분류가 이 갈래인가 */
+  /* 갈래 — adult: 술집은 성인 프로필만(결정 3) · 11-29 개발자 지시로 「과팅 장소」를 빼고 「맛집」을 넣었다 · queries: 지역 검색에 붙이는 말 · naverCat: 지역 검색 분류가 이 갈래인가 */
   var CATS = [
     { key: 'cafe', label: '카페', adult: false,
-      queries: ['카페', '스터디카페', '카공', '디저트카페', '24시 카페'],
+      queries: ['카페', '디저트 맛집', '케이크 맛집', '카공', '스터디카페', '데이트 카페', '분위기 좋은 카페'],
       naverCat: /카페|디저트|베이커리|스터디|북카페|제과/ },
+    { key: 'food', label: '맛집', adult: false,
+      queries: ['맛집', '밥집', '한식', '중식', '일식', '양식', '가성비 맛집'],
+      naverCat: /음식점|한식|중식|일식|양식|분식|고기|육류|국밥|찌개|국수|냉면|돈가스|돈까스|햄버거|피자|치킨|아시아|베트남|태국|인도|멕시코|덮밥|백반|식당|요리|라멘|초밥|칼국수|족발|보쌈|곱창/ },
     { key: 'bar', label: '술집', adult: true,
-      queries: ['술집', '호프', '이자카야', '포차', '요리주점'],
+      queries: ['술집', '이자카야', '포차', '요리주점', '와인바', '단체 술집', '룸술집'],
       naverCat: /술집|주점|호프|이자카야|포장마차|맥주|와인|칵테일|바\(BAR\)|이자카야|요리주점|전통,민속주점/ },
-    { key: 'meet', label: '과팅 장소', adult: true,
-      queries: ['과팅', '미팅 장소', '룸술집', '보드게임카페', '단체 술집'],
-      naverCat: /술집|주점|호프|이자카야|포장마차|보드|방탈출|룸|파티|코인노래|노래방|음식점|한식|고기|양식|일식|카페/ },
   ];
   var CAT_BY_KEY = {}; CATS.forEach(function (c) { CAT_BY_KEY[c.key] = c; });
 
   /* 특징 꼬리표 — t: 꼬리표 글자 · and/end: 요약 문장 조각 · cats: 이 갈래에서만 · key: 그 갈래의 「조건」 점수에 드는 것 · note: 알아 둘 것(점수 없음) */
   var TAGS = [
-    { id: 'late', t: '늦게까지 영업', and: '늦게까지 열고', end: '늦게까지 연다는', re: /새벽|늦게까지|24시간|24시|자정|밤 ?늦/, cats: ['cafe', 'bar', 'meet'], key: ['cafe', 'bar'] },
+    { id: 'late', t: '늦게까지 영업', and: '늦게까지 열고', end: '늦게까지 연다는', re: /새벽|늦게까지|24시간|24시|자정|밤 ?늦/, cats: ['cafe', 'bar', 'food'], key: ['cafe', 'bar'] },
     { id: 'outlet', t: '콘센트 있음', and: '콘센트 자리가 있고', end: '콘센트 자리가 있다는', re: /콘센트|멀티탭|충전/, cats: ['cafe'], key: ['cafe'] },
     { id: 'study', t: '카공하기 좋음', and: '공부하기 좋고', end: '공부하기 좋다는', re: /카공|공부하기 좋|작업하기 좋|공부하러|노트북/, cats: ['cafe'], key: ['cafe'] },
     { id: 'quiet', t: '조용한 편', and: '조용하고', end: '조용하다는', re: /조용/, cats: ['cafe'], key: ['cafe'] },
-    { id: 'roomy', t: '자리가 넓음', and: '자리가 넓고', end: '자리가 넓다는', re: /넓은 공간|매장이 넓|공간이 넓|자리가 많|좌석이 많|넓어서|넓고/, cats: ['cafe', 'bar', 'meet'] },
-    { id: 'private', t: '프라이빗 공간 있음', and: '따로 앉는 공간이 있고', end: '프라이빗한 공간이 있다는', re: /프라이빗|룸|개별 ?공간|독립된 공간|칸막이|단독 ?공간/, cats: ['cafe', 'bar', 'meet'], key: ['meet'] },
-    { id: 'group', t: '단체석 있음', and: '단체로 앉기 좋고', end: '단체석이 있다는', re: /단체석|단체 ?모임|단체로|대관|여럿이|인원이 많/, cats: ['cafe', 'bar', 'meet'], key: ['bar', 'meet'] },
-    { id: 'cheap', t: '가성비 좋음', and: '값이 싼 편이고', end: '가성비가 좋다는', re: /가성비|저렴|착한 가격|부담 없는 가격/, cats: ['cafe', 'bar', 'meet'], key: ['bar'] },
-    { id: 'reserve', t: '예약 가능', and: '예약이 되고', end: '예약이 된다는', re: /예약 ?가능|예약하고|예약해서|예약을 하고|예약했/, cats: ['bar', 'meet'], key: ['meet'] },
-    { id: 'game', t: '게임 거리 있음', and: '게임 거리가 있고', end: '게임 거리가 있다는', re: /보드게임|술게임|게임기|다트|포켓볼|방탈출/, cats: ['bar', 'meet'], key: ['meet'] },
-    { id: 'students', t: '대학생이 많이 감', and: '대학생이 많이 가고', end: '대학생이 많이 간다는', re: /대학생|학생들이 많|과 ?모임|개강 ?총회|종강|동아리|MT/, cats: ['cafe', 'bar', 'meet'] },
-    { id: 'wait', t: '웨이팅 있을 때가 있음', and: '', end: '', re: /웨이팅|줄 ?서|대기 ?시간|대기가/, cats: ['cafe', 'bar', 'meet'], note: true },
+    { id: 'roomy', t: '자리가 넓음', and: '자리가 넓고', end: '자리가 넓다는', re: /넓은 공간|매장이 넓|공간이 넓|자리가 많|좌석이 많|넓어서|넓고/, cats: ['cafe', 'bar', 'food'] },
+    { id: 'private', t: '프라이빗 공간 있음', and: '따로 앉는 공간이 있고', end: '프라이빗한 공간이 있다는', re: /프라이빗|룸|개별 ?공간|독립된 공간|칸막이|단독 ?공간/, cats: ['cafe', 'bar'] },
+    { id: 'group', t: '단체석 있음', and: '단체로 앉기 좋고', end: '단체석이 있다는', re: /단체석|단체 ?모임|단체로|대관|여럿이|인원이 많/, cats: ['cafe', 'bar', 'food'], key: ['bar'] },
+    { id: 'cheap', t: '가성비 좋음', and: '값이 싼 편이고', end: '가성비가 좋다는', re: /가성비|저렴|착한 가격|부담 없는 가격/, cats: ['cafe', 'bar', 'food'], key: ['bar', 'food'] },
+    { id: 'reserve', t: '예약 가능', and: '예약이 되고', end: '예약이 된다는', re: /예약 ?가능|예약하고|예약해서|예약을 하고|예약했/, cats: ['bar', 'food'] },
+    { id: 'game', t: '게임 거리 있음', and: '게임 거리가 있고', end: '게임 거리가 있다는', re: /보드게임|술게임|게임기|다트|포켓볼|방탈출/, cats: ['bar'] },
+    { id: 'solo', t: '혼밥하기 좋음', and: '혼자 먹기 좋고', end: '혼밥하기 좋다는', re: /혼밥|혼자 먹|혼자 가기|1인석|바 ?자리/, cats: ['food'], key: ['food'] },
+    { id: 'portion', t: '양이 많음', and: '양이 많고', end: '양이 많다는', re: /양이 많|푸짐|곱빼기|리필|무한 ?리필|배부르/, cats: ['food'], key: ['food'] },
+    { id: 'fast', t: '빨리 나옴', and: '음식이 빨리 나오고', end: '음식이 빨리 나온다는', re: /빨리 나|금방 나|회전이 빠/, cats: ['food'] },
+    { id: 'dessert', t: '디저트가 유명함', and: '디저트가 유명하고', end: '디저트가 유명하다는', re: /디저트 ?맛집|케이크 ?맛집|디저트가 맛있|케이크가 맛있|빵이 맛있|마카롱|시그니처 ?디저트|디저트 ?유명|빙수 ?맛집/, cats: ['cafe'], key: ['cafe'] },
+    { id: 'date', t: '데이트하기 좋음', and: '데이트하기 좋고', end: '데이트하기 좋다는', re: /데이트|분위기 ?좋|분위기 ?있|커플|연인|기념일|뷰가 좋|야경/, cats: ['cafe', 'bar'] },
+    { id: 'students', t: '대학생이 많이 감', and: '대학생이 많이 가고', end: '대학생이 많이 간다는', re: /대학생|학생들이 많|과 ?모임|개강 ?총회|종강|동아리|MT/, cats: ['cafe', 'bar', 'food'] },
+    { id: 'wait', t: '웨이팅 있을 때가 있음', and: '', end: '', re: /웨이팅|줄 ?서|대기 ?시간|대기가/, cats: ['cafe', 'bar', 'food'], note: true },
   ];
+  /* 하위 칩 (2026-11-30 개발자 지시 "카페 누르면 유명디저트, 카공, 데이트 · 맛집은 일중양한식 · 술집은 데이트, 단체, 프라이빗 …
+     카테고리 나누는거는 네이버리뷰나 가게 설명란에서 끌어와서")
+     🔴 근거는 셋뿐 — 지어내지 않는다:
+        ① 업종(category) · ② 가게 설명(desc) — 둘 다 네이버 지역 검색 API 가 가게마다 준 값(가게가 스스로 등록한 것)
+        ③ 리뷰 꼬리표(tags) — 네이버 블로그·카페 리뷰 글 발췌, 서로 다른 글 2건 이상에서 확인된 것만
+        🔴 네이버 지도 앱의 방문자 리뷰 화면은 읽지 않는다(robots.txt 가 AI 수집을 금지 · 11-25 확인) — 그래서 「네이버 리뷰」는 블로그·카페 글이다.
+     한 가게가 여러 칩에 들 수 있다(양식이면서 데이트). 칩 안의 차례는 갈래 차례 그대로(점수 높은 순).
+     words = 업종·설명에서 찾을 말 · tags = 리뷰 꼬리표(하나라도) · allTags = 꼬리표가 모두 */
+  var SUBS = {
+    cafe: [
+      { key: 'dessert', label: '유명디저트', tags: ['dessert'], words: /디저트|베이커리|제과|케이크|마카롱|도넛|빙수|베이글|크로플|타르트/ },
+      { key: 'study', label: '카공', tags: ['study'], allTags: ['outlet', 'quiet'], words: /스터디카페|스터디 ?카페|북카페|공부|작업 ?공간/ },
+      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|분위기|루프탑|뷰 ?맛집|야경/ },
+    ],
+    food: [
+      { key: 'kr', label: '한식', words: /한식|분식|국밥|찌개|백반|한정식|고기|삼겹|갈비|곱창|막창|족발|보쌈|냉면|칼국수|국수|감자탕|닭갈비|순대|비빔밥|해장국|설렁탕|육류/ },
+      { key: 'cn', label: '중식', words: /중식|중국|중화|마라|짜장|짬뽕|양꼬치|딤섬|훠궈/ },
+      { key: 'jp', label: '일식', words: /일식|일본|초밥|스시|라멘|우동|돈가스|돈까스|덮밥|오마카세|규동|소바|이자카야/ },
+      { key: 'west', label: '양식', words: /양식|이탈리아|파스타|피자|스테이크|브런치|햄버거|버거|프랑스|멕시코|레스토랑|비스트로/ },
+    ],
+    bar: [
+      { key: 'date', label: '데이트', tags: ['date'], words: /데이트|커플|분위기|와인바|칵테일|루프탑|야경/ },
+      { key: 'group', label: '단체', tags: ['group'], words: /단체|대관|모임|회식|연회/ },
+      { key: 'private', label: '프라이빗', tags: ['private'], words: /룸|프라이빗|개별 ?룸|독립 ?공간|칸막이/ },
+    ],
+  };
+  /* 이 가게가 이 갈래에서 드는 하위 칩들 — 업종·설명에 말이 있거나, 리뷰 꼬리표가 확인되거나(tags 하나 · allTags 모두) */
+  function placeSubs(place, cat) {
+    var have = {};
+    (place && place.tags || []).forEach(function (t) { if (!t.note && (t.n || 0) >= MIN_EVIDENCE) have[t.id] = 1; });
+    /* 🔴 네이버는 평범한 카페도 업종을 「카페,디저트」로 적는다 — 그 일반 분류 글자를 떼고 본다(안 떼면 모든 카페가 「유명디저트」 · 11-30 화면 검사가 잡았다).
+       「카페,디저트>베이커리」처럼 뒤에 붙은 세부 업종은 그대로 남는다 */
+    var category = String((place && place.category) || '').replace(/카페\s*,\s*디저트/g, '카페');
+    var text = category + ' ' + String((place && place.desc) || '');
+    return (SUBS[cat] || []).filter(function (s) {
+      if (s.words && s.words.test(text)) return true;
+      if ((s.tags || []).some(function (id) { return have[id]; })) return true;
+      return !!(s.allTags && s.allTags.every(function (id) { return have[id]; }));
+    }).map(function (s) { return s.key; });
+  }
+
   /* 부정 — 그 말이 든 마디에 이런 말이 붙어 있으면 근거가 아니다 */
   var NEGATE = /없[어었는고음다지]|없더|안 ?[되돼됨]|불가|부족|아쉬[웠운]|별로|못 ?[하했]/;
-  var STUDENT_WORD = /과팅|미팅|소개팅|개강|종강|MT|동아리|과 ?모임|대학생|학생/;
+  var STUDENT_WORD = /개강|종강|MT|동아리|과 ?모임|대학생|학생/;
 
   function clean(s) {
     return String(s == null ? '' : s).replace(/<[^>]*>/g, '')
@@ -117,7 +163,7 @@
   }
 
   /* 처음 점수(100) — 계획서 5절. 학생 평가가 아니다(화면에 그렇게 적는다).
-     place: { reviews: { blog, cafe, latest }, tags, dist, studentPosts, meetMention }
+     place: { reviews: { blog, cafe, latest }, tags, dist, studentPosts }
      ctx: { cat, asOf, popRank: 0~1 (같은 학교·갈래 안에서 리뷰 글 수 순위 — 1 이 가장 많음) } */
   function scorePlace(place, ctx) {
     var cat = ctx.cat;
@@ -132,7 +178,7 @@
     var parts = {
       pop: Math.round(MAX.pop * Math.max(0, Math.min(1, ctx.popRank == null ? 0 : ctx.popRank))),
       fit: Math.min(MAX.fit, fit),
-      student: Math.min(MAX.student, 3 * (place.studentPosts || 0) + (cat === 'meet' ? 6 * (place.meetMention || 0) : 0)),
+      student: Math.min(MAX.student, 3 * (place.studentPosts || 0)),
       near: nearPts(place.dist),
       fresh: latest == null ? 3 : latest <= 12 ? 10 : latest <= 24 ? 5 : 1,
     };
@@ -147,12 +193,6 @@
       var upTo = 0; while (upTo < sorted.length && sorted[upTo] <= c) upTo++;   // c 이하인 수의 비율 — 같은 수는 같은 값 · 가장 많은 곳은 1
       return upTo / sorted.length;
     });
-  }
-
-  /* 과팅 장소로 실을 수 있는가 — 「과팅」 글에 이름이 직접 나왔거나, 룸·단체석·게임이 확인된 곳만(계획서 2-3) */
-  function meetEligible(place) {
-    if ((place.meetMention || 0) > 0) return true;
-    return (place.tags || []).some(function (t) { return !t.note && (t.id === 'private' || t.id === 'group' || t.id === 'game'); });
   }
 
   /* 한 갈래의 차례 — 점수 높은 순 · 같으면 리뷰 글 많은 순 → 가까운 순. 앞 TOPN 곳에 top:true · rank 1~ */
@@ -192,11 +232,12 @@
   }
 
   var api = {
+    SUBS: SUBS, placeSubs: placeSubs,
     TOPN: TOPN, KEEP: KEEP, MIN_EVIDENCE: MIN_EVIDENCE, RADIUS_M: RADIUS_M, MAX: MAX,
     CATS: CATS, CAT_BY_KEY: CAT_BY_KEY, TAGS: TAGS, STUDENT_WORD: STUDENT_WORD,
     clean: clean, hitClause: hitClause, extractTags: extractTags, summarize: summarize,
     distM: distM, meters: meters, monthsAgo: monthsAgo, scorePlace: scorePlace, popRanks: popRanks,
-    meetEligible: meetEligible, rankCategory: rankCategory, reviewCount: reviewCount,
+    rankCategory: rankCategory, reviewCount: reviewCount,
     studentWeight: studentWeight, blendScore: blendScore, isAdult: isAdult, catsFor: catsFor,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
