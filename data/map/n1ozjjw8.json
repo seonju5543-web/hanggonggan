@@ -1,0 +1,345 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "상명대학교",
+ "key": "n1ozjjw8",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "상명대학교 예술디자인대학원",
+  "address": "서울특별시 종로구 동숭길 133",
+  "lat": 37.583342,
+  "lng": 127.002722
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 37.583342,
+   "lng": 127.002722,
+   "dist": 0
+  },
+  {
+   "id": "dong:인사동",
+   "name": "인사동 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 0,
+  "food": 3,
+  "bar": 1
+ },
+ "cats": {
+  "cafe": [],
+  "food": [
+   {
+    "id": "p1t3jkog",
+    "name": "인사동 촌",
+    "category": "한식>한정식",
+    "address": "서울특별시 종로구 인사동14길 19",
+    "tel": "",
+    "link": "",
+    "lat": 37.575001,
+    "lng": 126.985123,
+    "dist": 1807,
+    "desc": "",
+    "reviews": {
+     "blog": 104195,
+     "cafe": 25544,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "dong:인사동",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "인사동 한정식 맛집 푸짐한 한상차림 인사동 촌",
+        "url": "https://blog.naver.com/mimimimi111111/224476596515",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "안국역맛집 품격있는 식사가 가능한 인사동 촌 인사동에서 품격있는 식사를 즐기고 싶다면 인사동 촌 추천 드리는데요 이곳은 인사동에서는 이미 입소…",
+        "url": "https://blog.naver.com/changsuk5812/224485238411",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p2frl9p",
+    "name": "온센 안국점",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 종로구 율곡로 57-4 온센 안국점",
+    "tel": "",
+    "link": "https://www.instagram.com/onsen_anguk/",
+    "lat": 37.576991,
+    "lng": 126.985684,
+    "dist": 1659,
+    "desc": "",
+    "reviews": {
+     "blog": 848,
+     "cafe": 27,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "안국역에서 혼밥 매장 찾고 계시는 분들 온센 안국점에 가셔서 텐동 한번 드셔보시면 좋을 거 같아요",
+        "url": "https://blog.naver.com/sunnydre/224418971078",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "종로맛집 안국역 혼밥 맛집 온센 안국점 내돈내산 비오는날 텐동 소",
+        "url": "https://blog.naver.com/ellykimchannel/224419186551",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "감각 안국역 근처에 혼밥하기 좋은 곳으로 오레노라멘을 갈지 온센을 갈지 고민하다 일본라멘 지난주 먹었으니 텐동 맛집 온센으로 갑니다 이제는 만…",
+        "url": "https://blog.naver.com/xingfukongjian/224402670575",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[안국 맛집] 국립현대미술관 근처 가성비 맛집",
+        "url": "https://blog.naver.com/dyj_0211/224424231237",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "더 맛있었어요 ㅎㅎ 앞으로 텐동이 생각날 때 종종 가볼 것 같아요 #텐동 #안국 #점심 #가성비 #텐동맛집",
+        "url": "https://blog.naver.com/get-ver/224159563919",
+        "date": "2026-01-26",
+        "src": "블로그"
+       },
+       {
+        "text": "안국역 텐동 맛집 온센 솔직 후기｜가성비 좋은 일식당 내돈내산",
+        "url": "https://blog.naver.com/kimpaksoo/224124856562",
+        "date": "2025-12-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "찍어둔 식당이 있었는뎁 웨이팅이 개쌉오바여서^^ 걍 익숙한 프랜차이즈 텐동집이 근처에 있어서 감ㅋ 온센 안국점 안국역 2,3번 출구로 나와서 …",
+        "url": "https://blog.naver.com/clovertoby/224493519360",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "안국역 미슐렝맛집 '오레노라멘 인사점' 점심시간 지나서 방문이라 웨이팅없이 입장",
+        "url": "https://blog.naver.com/sunshine11_13/224218058523",
+        "date": "2026-03-16",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이 무조건 있는 집이라고 하는데",
+        "url": "https://cafe.naver.com/directwedding/5174525",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 23,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pr0j9m0",
+    "name": "강문순두부 종각본점",
+    "category": "음식점>한식",
+    "address": "서울특별시 종로구 종로5길 7 타워8 1층 102-1호",
+    "tel": "",
+    "link": "https://www.instagram.com/kangmoon_official",
+    "lat": 37.570624,
+    "lng": 126.980397,
+    "dist": 2423,
+    "desc": "",
+    "reviews": {
+     "blog": 283,
+     "cafe": 6,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#종각순두부맛집 #종각맛집 #종각역맛집 #종로맛집 #강문순두부 #강문순두부종각본점 #종각저녁 #종각저녁맛집 #종각혼밥 #종로저녁 #퇴근길맛집 …",
+        "url": "https://blog.naver.com/mmemein/224473165845",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울/종각] 최우영스시야 종로점: 혼밥에 최적화된 초밥 맛집(모듬",
+        "url": "https://blog.naver.com/donggree_0_0/224463761517",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "직장인 점심 저녁메뉴 혼밥 해장 추천",
+        "url": "https://blog.naver.com/suemine/224120959096",
+        "date": "2025-12-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "오늘 서울에서 교육이 있어서 상경해떠요 서울에만 있는 식당 가고싶어서 찾다가 강문순두부 종각본점을 가려고 했어요 근데 웨이팅이 어마무시해서 2…",
+        "url": "https://blog.naver.com/donggree_0_0/224463761517",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "광화문 점심 강문 순두부 종각 본점 직장인 맛집 웨이팅",
+        "url": "https://blog.naver.com/dan_kam/224358944535",
+        "date": "2026-07-27",
+        "src": "블로그"
+       },
+       {
+        "text": "있었던 강문순두부 종각본점에 다녀와 봤다 점심 시간을 살짝 비껴간 시간이었던지라 웨이팅 없이 바로 착석할 수 있었던 종로 강문순두부 주문은 앉…",
+        "url": "https://blog.naver.com/youme_h/224104496832",
+        "date": "2025-12-17",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   }
+  ],
+  "bar": [
+   {
+    "id": "p5ocafk",
+    "name": "카린지린가네스낵바 광화문점",
+    "category": "술집>요리주점",
+    "address": "서울특별시 종로구 종로5길 32-3 1층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/karinjiringane_gwanghwamun",
+    "lat": 37.571867,
+    "lng": 126.980751,
+    "dist": 2319,
+    "desc": "",
+    "reviews": {
+     "blog": 2503,
+     "cafe": 7,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "종각 카린지린가네스낵바 광화문점 2차데이트장소추천",
+        "url": "https://blog.naver.com/jhggo3/224299393517",
+        "date": "2026-05-28",
+        "src": "블로그"
+       },
+       {
+        "text": "⸻ #광화문맛집 #광화문점심맛집 #광화문술집 #광화문이자카야 #광화문카레 #광화문돈카츠 #광화문점심 #광화문저녁 #카린지 #린가네스낵바 #카린…",
+        "url": "https://blog.naver.com/cuisinier95/224226581027",
+        "date": "2026-03-23",
+        "src": "블로그"
+       },
+       {
+        "text": "(종로맛집) 카린지린가네스낵바 광화문점 술 데이트코스로 딱",
+        "url": "https://blog.naver.com/ojhida/224212922758",
+        "date": "2026-03-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   }
+  ]
+ }
+}

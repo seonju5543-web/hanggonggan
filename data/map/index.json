@@ -44,6 +44,16 @@
    }
   },
   {
+   "school": "연세대학교 미래캠퍼스",
+   "file": "data/map/n1if6uwu.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 13,
+    "food": 29,
+    "bar": 11
+   }
+  },
+  {
    "school": "고려대학교",
    "file": "data/map/n1lw6ycq.json",
    "updatedAt": "2026-11-30",
@@ -174,6 +184,16 @@
    }
   },
   {
+   "school": "상명대학교",
+   "file": "data/map/n1ozjjw8.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 0,
+    "food": 3,
+    "bar": 1
+   }
+  },
+  {
    "school": "가천대학교",
    "file": "data/map/nzzc8bm.json",
    "updatedAt": "2026-11-30",
@@ -224,6 +244,66 @@
    }
   },
   {
+   "school": "이화여자대학교",
+   "file": "data/map/n1tk2q9m.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 44,
+    "food": 50,
+    "bar": 50
+   }
+  },
+  {
+   "school": "인하대학교",
+   "file": "data/map/nkeh7pq.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 19,
+    "food": 21,
+    "bar": 17
+   }
+  },
+  {
+   "school": "부산대학교",
+   "file": "data/map/n13zozby.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 18,
+    "food": 33,
+    "bar": 16
+   }
+  },
+  {
+   "school": "가톨릭대학교",
+   "file": "data/map/n174lvh5.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 0,
+    "food": 2,
+    "bar": 0
+   }
+  },
+  {
+   "school": "한국항공대학교",
+   "file": "data/map/n1as48ix.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 6,
+    "food": 12,
+    "bar": 5
+   }
+  },
+  {
+   "school": "경기대학교",
+   "file": "data/map/ntxxf09.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 36,
+    "food": 50,
+    "bar": 23
+   }
+  },
+  {
    "school": "서울과학기술대학교",
    "file": "data/map/n14kv35j.json",
    "updatedAt": "2026-11-30",
@@ -231,6 +311,16 @@
     "cafe": 45,
     "food": 50,
     "bar": 28
+   }
+  },
+  {
+   "school": "서울교육대학교",
+   "file": "data/map/n18ebv4b.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 41,
+    "food": 50,
+    "bar": 34
    }
   },
   {
