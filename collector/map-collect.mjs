@@ -83,13 +83,13 @@ function fnv(s) {
 }
 export function placeKey(item) { return MP.clean(item.title).replace(/\s+/g, '') + '|' + MP.clean(item.roadAddress || item.address); }
 /** 지역 검색 한 줄 → 후보 (좌표·거리·갈래 분류가 맞을 때만) */
-export function localToCandidate(item, gate, cat) {
+export function localToCandidate(item, gate, cat, radius = MP.RADIUS_M, diag = null) {
   const ll = toLatLng(item.mapx, item.mapy);
-  if (!ll) return null;
+  if (!ll) { if (diag) diag.noPos += 1; return null; }
   const dist = MP.distM(ll, gate);
-  if (dist == null || dist > MP.RADIUS_M) return null;
+  if (dist == null || dist > radius) { if (diag) diag.far += 1; return null; }
   const category = MP.clean(item.category);
-  if (!MP.CAT_BY_KEY[cat].naverCat.test(category)) return null;
+  if (!MP.CAT_BY_KEY[cat].naverCat.test(category)) { if (diag) diag.cat += 1; return null; }
   const name = MP.clean(item.title);
   if (!name) return null;
   const link = /^https?:\/\//.test(String(item.link || '')) ? String(item.link) : '';
@@ -167,6 +167,9 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
     if (hit) gate = { name: MP.clean(hit.title), ...toLatLng(hit.mapx, hit.mapy) };
   }
   if (!gate) return { why: '정문 좌표를 못 찾음' };
+  /* 범위 — 시내에서 먼 캠퍼스는 설정으로 넓힌다(map-config.json radius · 11-30 연세대 원주·동국대 경주 0곳) */
+  const radius = Number((cfg.radius || {})[school]) || MP.RADIUS_M;
+  const diag = { raw: 0, noPos: 0, far: 0, cat: 0 };
   /* 2) 역 — 대학가 구역의 기준점 */
   const stations = new Map();
   for (const q of [`${head} 근처 지하철역`, `${names[names.length - 1]} 지하철역`]) {
@@ -176,7 +179,7 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
       const ll = toLatLng(it.mapx, it.mapy), name = stationName(it.title);
       if (!ll || !name || stations.has(name)) continue;
       const dist = MP.distM(ll, gate);
-      if (dist != null && dist <= MP.RADIUS_M) stations.set(name, { id: 'st:' + name, name, ...ll, dist });
+      if (dist != null && dist <= radius) stations.set(name, { id: 'st:' + name, name, ...ll, dist });
     }
   }
   const zones = [{ id: 'gate', name: '정문 앞', lat: gate.lat, lng: gate.lng, dist: 0 },
@@ -189,13 +192,18 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
     for (const a of anchors) for (const q of c.queries) {
       const j = await search('local', `${a} ${q}`, { display: 5, sort: 'comment' });
       for (const it of (j && j.items) || []) {
-        const cand = localToCandidate(it, gate, c.key);
+        diag.raw += 1;
+        const cand = localToCandidate(it, gate, c.key, radius, diag);
         if (!cand) continue;
         const had = seen.get(cand.key);
         if (had) had.hits += 1; else seen.set(cand.key, { ...cand, hits: 1 });
       }
     }
     candByCat[c.key] = [...seen.values()].sort((x, y) => y.hits - x.hits || x.dist - y.dist).slice(0, PER_CAT_CANDIDATES);
+  }
+  if (MP.CATS.every((c) => !candByCat[c.key].length)) {
+    /* 0곳의 까닭을 리포트에 — 짐작하지 않게(정문이 엉뚱한 곳인지 · 가게가 범위 밖인지 · 업종이 안 맞는지) */
+    return { why: `후보 없음 — 정문 「${gate.name || '?'}」(${gate.lat},${gate.lng}) · 네이버가 준 가게 ${diag.raw}곳 중 범위(${radius}m) 밖 ${diag.far} · 업종 안 맞음 ${diag.cat} · 좌표 없음 ${diag.noPos}` };
   }
   /* 4) 가게마다 글 — 같은 가게는 한 번만 묻는다(갈래가 겹쳐도) */
   const revCache = new Map();

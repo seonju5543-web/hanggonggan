@@ -143,6 +143,27 @@ export async function runMapGates(eq) {
   eq('  블로그 검색이 막히면 웹문서 검색으로 리뷰 글을 받아 꼬리표가 붙는다 · 리포트에 그렇게 적는다',
     [dw.cats.cafe.some((p) => p.tags.length > 0), srcs.has('웹문서'), srcs.has('블로그'), rw.report.some((l) => /웹문서 검색으로 대신/.test(l))], [true, true, false, true]);
   fs.rmSync(tmp2, { recursive: true, force: true });
+  /* 0곳이면 까닭을 리포트에(11-30 연세대 원주·동국대 경주) — 가게가 범위 밖이면 그렇게 적는다 · 설정 radius 로 넓히면 잡힌다 */
+  const tmp3 = fs.mkdtempSync(path.join(os.tmpdir(), 'map-gate-far-'));
+  fs.mkdirSync(path.join(tmp3, 'collector'), { recursive: true });
+  const farFetch = async (url) => {
+    const u = new URL(url), kind = u.pathname.split('/').pop(), qy = u.searchParams.get('query');
+    const json = (o) => ({ ok: true, json: async () => o });
+    if (kind === 'local') {
+      if (qy === '홍익대학교') return json({ items: [{ title: '홍익대학교', category: '대학교', ...ll(37.5509, 126.9255) }] });
+      if (/카페/.test(qy)) return json({ items: [{ title: '먼카페', category: '카페,디저트>카페', roadAddress: '어딘가 1', ...ll(37.5509 + 0.03, 126.9255) }] });
+      return json({ items: [] });
+    }
+    return json({ total: 0, items: [] });
+  };
+  const cfgFar = (radius) => fs.writeFileSync(path.join(tmp3, 'collector/map-config.json'), JSON.stringify({ enabled: true, schools: ['홍익대학교'], refreshDays: 7, searchMax: 2000, alias: {}, radius }));
+  cfgFar({});
+  const rf = await R.runMap({ root: tmp3, today: '2026-11-29', fetchImpl: farFetch, env, log: () => {} });
+  cfgFar({ 홍익대학교: 5000 });
+  const rf2 = await R.runMap({ root: tmp3, today: '2026-11-29', all: true, fetchImpl: farFetch, env, log: () => {} });
+  eq('  0곳이면 까닭을 적는다(정문 · 범위 밖 수) · 설정 radius 로 넓히면 그 가게가 잡힌다',
+    [rf.report.some((l) => /후보 없음 — 정문 「홍익대학교」.*범위\(2500m\) 밖 [1-9]/.test(l)), rf2.wrote.length], [true, 1]);
+  fs.rmSync(tmp3, { recursive: true, force: true });
   const off = await R.runMap({ root: tmp, today: '2026-12-09', fetchImpl: fakeFetch, env: {}, dry: true, log: () => {} });
   eq('  열쇠가 없으면 꺼짐(검색하지 않는다)', off.report.some((l) => /열쇠 없음/.test(l)), true);
   fs.rmSync(tmp, { recursive: true, force: true });
