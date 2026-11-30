@@ -146,7 +146,8 @@ async function gtProfileSave() {
     path = up.path;
   }
   const res = await scRpc('gating_profile_save', { p_gender: g.gender ? null : gender, p_class_year: year, p_intro: scVal('gt-intro'), p_tags: tags, p_photo_path: path });
-  if (!res.ok) { scErrShow('gt-perr', scErrText(res)); return; }
+  if (!res.ok) { if (path && path !== g.photo_path) scDeleteFile(path); scErrShow('gt-perr', scErrText(res)); return; }
+  if (g.photo_path && g.photo_path !== path) scDeleteFile(g.photo_path);   // 바꾸거나 내린 옛 사진은 남기지 않는다(프로필에서 떨어진 뒤라 지워진다)
   await gtLoadMe();
   toast('저장했어요');
   gt.sub = 'posts';
@@ -202,7 +203,8 @@ async function gtOpenPost(id) {
         ${s.mine && s.status === 'invited' ? `<button type="button" class="btn btn-outline" data-gt="invite-answer" data-seat="${s.id}" data-ok="0">거절</button>
           <button type="button" class="btn btn-primary" data-gt="invite-answer" data-seat="${s.id}" data-ok="1">초대 받기</button>` : ''}
         ${s.mine && !p.mine && p.status === 'open' && (s.status === 'joined' || s.status === 'applied') ? `<button type="button" class="btn-link" data-gt="seat-leave" data-seat="${s.id}">자리 물리기</button>` : ''}
-        ${s.mine ? '' : `<button type="button" class="btn-link" data-sc="report" data-type="${s.opened && s.photo_path ? 'photo' : 'gating_post'}" data-id="${s.opened && s.photo_path ? s.photo_id : p.id}">신고·차단</button>`}
+        ${/* 🔴 그 **자리의 사람**을 가리킨다(photo = 과팅 프로필 번호). 글 번호로 보내면 손님을 신고해도 주선자가 신고·차단됐다(2026-11-30 독립 리뷰 13번) */ ''}
+        ${s.mine ? '' : `<button type="button" class="btn-link" data-sc="report" data-type="photo" data-id="${s.photo_id}">신고·차단</button>`}
       </p>
     </div>`;
   const side = (key, label) => {

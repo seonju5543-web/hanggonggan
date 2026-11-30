@@ -195,8 +195,8 @@ console.log('\n[2] 회원 확인 — 학교 메일 · 서류 · 성인 확인 ·
   bad(as(U.d, `select public.verify_doc_submit('student_id', '부산대학교', '사학과', 'verify/${U.a}/x.jpg')`), /bad_path/, '서류 — 남의 폴더 주소는 못 낸다');
   good(as(U.d, `select public.verify_doc_submit('student_id', '부산대학교', '사학과', 'verify/${U.d}/x.jpg')`), '서류를 낸다');
   bad(as(U.d, `select public.verify_doc_submit('enrollment', '부산대학교', '사학과', 'verify/${U.d}/y.jpg')`), /doc_pending/, '기다리는 서류는 하나만');
-  bad(as(U.d, `select public.verify_doc_review(1, true, null)`), /permission denied/, '학생이 서류 심사를 못 한다');
-  val(svc(`select public.verify_doc_review((select id from public.verify_docs where user_id = '${U.d}'), true, null)`),
+  bad(as(U.d, `select public.verify_doc_review(1, true, null, null)`), /permission denied/, '학생이 서류 심사를 못 한다');
+  val(svc(`select public.verify_doc_review((select id from public.verify_docs where user_id = '${U.d}'), true, null, null)`),
     `verify/${U.d}/x.jpg`, '운영자가 승인하면 지울 사진 주소가 돌아온다');
   val(su(`select verified_via || '/' || school from public.members where user_id = '${U.d}'`), 'doc/부산대학교', '… 회원 행이 서류 확인으로 생긴다');
   val(su(`select file_path is null from public.verify_docs where user_id = '${U.d}'`), 't', '… 사진 주소는 지워진다');
@@ -356,7 +356,18 @@ console.log('\n[4] 커뮤니티 — 게시판 · 글 · 댓글');
   good(as(U.b, `select public.block_by_target('post', ${p1})`), '익명 글의 글쓴이를 막는다');
   val(as(U.b, `select label from public.my_blocks_v`), '익명', '🔴 차단 목록에 익명 글쓴이의 이름이 안 남는다');
   val(as(U.b, `select count(*) from public.cm_posts_v where id = ${p1}`), 0, '막으면 그 사람 글이 안 보인다');
+  /* 🔴 리뷰 1번 — 익명 글 하나를 막았을 때 그 사람의 이름 있는 글까지 사라지면 글쓴이가 드러난다 */
+  const named = as(U.a, `select public.post_create(${FREE}, '이름 걸고 쓴 글', '본문', false, null, null, null, 0)`).out;
+  val(as(U.b, `select nickname from public.cm_posts_v where id = ${named}`), '가람이', '🔴 익명 글로 막은 것은 익명 글에만 듣는다 — 같은 사람의 이름 있는 글은 그대로 보인다(사라지면 글쓴이가 드러난다)');
+  val(as(U.b, `select count(*) from public.cm_comments_v where post_id = ${q1} and name = '가람이'`), 1, '… 이름으로 단 댓글도 그대로 보인다');
+  val(as(U.a, `select count(*) from public.cm_posts_v where id = ${q1}`), 1, '… 상대도 내 이름 있는 글을 그대로 본다');
+  good(as(U.b, `select public.block_by_target('post', ${named})`), '이름 있는 글을 가리켜 막으면');
+  val(as(U.b, `select string_agg(label, ',' order by id) from public.my_blocks_v`), '익명,가람이', '… 차단 목록에 익명 것과 이름 것이 따로 남는다');
+  val(as(U.b, `select count(*) from public.cm_posts_v where id = ${named}`), 0, '… 이름 있는 글이 안 보인다');
   val(as(U.a, `select count(*) from public.cm_posts_v where id = ${q1}`), 0, '… 상대에게도 내 글이 안 보인다(양방향)');
+  good(as(U.b, `select public.block_remove((select max(id) from public.my_blocks_v))`), '이름으로 막은 것을 푼다');
+  bad(as(U.b, `select public.is_blocked_item('${U.a}', '${U.b}', true)`), /permission denied/, '🔴 학생은 차단 관계를 묻는 함수를 못 부른다(번호 하나로 묻는 도우미도 없다)');
+  val(su(`select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'blocked_with'`), 0, '… blocked_with 는 없다(과팅 사진 주소의 계정 번호로 캐묻는 길 — 리뷰 1번)');
   good(as(U.b, `select public.block_remove((select id from public.my_blocks_v))`), '차단을 푼다');
   val(as(U.b, `select count(*) from public.cm_posts_v where id = ${p1}`), 1, '… 다시 보인다');
   /* 학생이 만든 게시판 */
@@ -387,16 +398,44 @@ console.log('\n[4] 커뮤니티 — 게시판 · 글 · 댓글');
   val(as(U.c, `select locked || '/' || (body like '%진짜 내용') from public.cm_posts_v where id = ${rv}`), 'false/true', '… 본문 전체가 나온다');
   val(as(U.c, `select public.review_unlock(${rv})`), 'f', '… 두 번 받지 않는다');
   val(as(U.b, `select free from public.wallets`), 68, '글쓴이에게 열람 몫(1)');
+  bad(as(U.b, `select public.post_delete(${rv})`), /has_readers/, '🔴 값을 내고 읽은 사람이 있는 후기는 지우지 못한다');
+  bad(as(U.b, `select public.post_create(${REV}, '또 후기', '합격', false, 'activity', 'act-1', '공모전', 0)`), /review_exists/, '한 공고에 후기는 한 번');
+  {
+    /* 리뷰 6번 — 후기를 쓰고 지우고 다시 쓰면 적립이 또 나왔다 */
+    svc(`insert into public.member_badges (user_id, kind, ref, title) values ('${U.b}', 'win', 'act-2', '둘째 공모전')`);
+    const rv2 = as(U.b, `select public.post_create(${REV}, '둘째 후기', '합격', false, 'activity', 'act-2', '둘째 공모전', 0)`).out;
+    val(as(U.b, `select free from public.wallets`), 83, '둘째 후기 적립(15)');
+    good(as(U.b, `select public.post_delete(${rv2})`), '읽은 사람이 없는 후기를 지우면');
+    val(as(U.b, `select free from public.wallets`), 68, '🔴 … 그 후기로 받은 적립을 거둔다');
+    bad(as(U.b, `select public.post_create(${REV}, '다시 쓴 후기', '합격', false, 'activity', 'act-2', '둘째 공모전', 0)`), /review_exists/, '🔴 … 지운 뒤 다시 써서 또 받을 수 없다(리뷰 6번)');
+  }
+  {
+    /* 리뷰 7번 — 내려간 답은 답이다 · 지운 글의 답은 채택하지 못한다 */
+    const q3 = as(U.b, `select public.post_create(${QNA}, '현상금 질문', '본문', false, null, null, null, 5)`).out;
+    const a3 = as(U.a, `select public.comment_create(${q3}, '답입니다', false, null)`).out;
+    su(`update public.cm_comments set status = 'hidden' where id = ${a3}`);                                   // 신고로 내려간 답
+    su(`update public.cm_posts set comment_count = 0 where id = ${q3}`);                                      // 댓글 수 칸이 0 으로 보이는 상태
+    bad(as(U.b, `select public.post_delete(${q3})`), /has_comments/, '🔴 답이 내려가 있어도(댓글 수 0) 현상금 글은 지우지 못한다 — 수를 믿지 않고 지금 센다(리뷰 7번)');
+    su(`update public.cm_comments set status = 'open' where id = ${a3}`);
+    su(`update public.cm_posts set status = 'deleted' where id = ${q3}`);
+    bad(as(U.b, `select public.comment_accept(${a3})`), /not_found/, '🔴 지운 글의 답은 채택하지 못한다(현상금을 돌려받고 또 주는 길)');
+    su(`update public.cm_posts set status = 'open' where id = ${q3}`);
+    good(as(U.b, `select public.comment_accept(${a3})`), '(뒷정리) 열린 글에서는 채택된다');
+  }
+  val(su(`select count(*) from public.token_ledger where ref ~ '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}'`), 0, '🔴 장부의 ref 에 계정 번호가 없다(글쓴이가 읽은 사람을, 초대한 사람이 초대받은 사람을 알 수 없다 — 리뷰 14번)');
   /* 베스트 글 */
   su(`update public.cm_posts set like_count = 12 where id = ${p1}`);
   bad(as(U.a, `select public.run_best_posts(10)`), /permission denied/, '베스트 선정은 서버만');
   val(svc(`select public.run_best_posts(10)`), 1, '추천이 기준을 넘은 글이 베스트가 된다');
-  val(as(U.a, `select free from public.wallets`), 18, '… 글쓴이 적립(10)');
+  val(as(U.a, `select free from public.wallets`), 26, '… 글쓴이 적립(10)');
   val(svc(`select public.run_best_posts(10)`), 0, '… 한 번만');
   /* 내린 글의 적립 회수 */
-  as(U.c, `select public.report_create('post', ${p1}, '기타', null)`);
+  bad(as(U.c, `select public.report_create('post', ${p1}, '기타', null)`), /not_found/, '🔴 내게 안 보이는 글(다른 학교 게시판)은 신고하지 못한다(리뷰 5번)');
+  bad(as(U.c, `select public.block_by_target('post', ${p1})`), /not_found/, '🔴 … 차단도 못 한다(막은 목록으로 글쓴이 닉네임을 알아내는 길)');
+  bad(as(U.e, `select public.report_create('post', ${p2}, '기타', null)`), /not_verified/, '🔴 학교 확인 전 계정은 신고하지 못한다(계정 셋이면 무엇이든 내릴 수 있었다)');
+  as(U.b, `select public.report_create('post', ${p1}, '기타', null)`);
   good(svc(`select public.mod_resolve((select max(id) from public.member_reports where target_id = ${p1}), 'suspend7')`), '운영자 — 내리고 7일 정지');
-  val(as(U.a, `select free from public.wallets`), 8, '🔴 내려간 글로 받은 토큰은 거둔다');
+  val(as(U.a, `select free from public.wallets`), 16, '🔴 내려간 글로 받은 토큰은 거둔다');
   bad(as(U.a, `select public.post_create(${ALL}, '정지 중', '본문', false, null, null, null, 0)`), /suspended/, '정지된 회원은 글을 못 쓴다');
   su(`update public.members set status = 'ok', suspended_until = null where user_id = '${U.a}'`);
 }
@@ -463,6 +502,12 @@ console.log('\n[5] 팀 빌딩 — 모집 · 지원 · 영입 · 팀 방');
   val(svc(`select public.team_run_expiry()`), 1, '72시간 무응답이면 만료된다');
   val(as(U.a, `select count from public.tickets where kind = 'team_apply'`), 4, '🔴 … 티켓이 돌아온다');
   good(as(U.a, `select public.team_apply(${tp2}, '다시')`), '다시 지원');
+  su(`update public.team_offers set expires_at = now() - interval '1 hour' where post_id = ${tp2} and status = 'waiting'`);
+  const lateOffer = su(`select id from public.team_offers where post_id = ${tp2} and status = 'waiting'`).out;
+  val(as(U.b, `select public.team_offer_answer(${lateOffer}, true)`), -1, '기한이 지난 신청에 답하면 오류 대신 -1 이 온다');
+  val(su(`select (select status from public.team_offers where post_id = ${tp2} order by id desc limit 1) || '/' || (select count from public.tickets where user_id = '${U.a}' and kind = 'team_apply')`),
+    'expired/4', '🔴 … 그 자리에서 만료로 적히고 티켓이 돌아온다(오류를 내면 그 처리가 함께 되돌려졌다 — 리뷰 15번)');
+  good(as(U.a, `select public.team_apply(${tp2}, '세 번째')`), '또 지원');
   good(as(U.b, `select public.team_post_close(${tp2})`), '팀장이 글을 닫으면');
   val(as(U.a, `select count from public.tickets where kind = 'team_apply'`), 4, '… 기다리던 지원의 티켓이 돌아온다');
   good(as(U.c, `select public.room_leave(${room})`), '방에서 나간다');
@@ -504,8 +549,12 @@ console.log('\n[6] 과팅 · 학팅');
   val(as(U.c, `select host_joined || ':' || guest_joined || '/' || size from public.gating_posts_v where id = ${gp}`), '1:0/2', '상대에게 자리 현황이 보인다');
   val(as(U.d, `select count(*) from public.gating_posts_v`), 0, '🔴 성인 확인·과팅 프로필이 없는 회원에게는 안 보인다');
   /* 초대 — 같은 팀 친구 */
-  bad(as(U.a, `select public.gating_invite(${gp}, '나래')`), /side_gender/, '같은 팀 자리에 다른 성별은 못 부른다');
-  bad(as(U.a, `select public.gating_invite(${gp}, '다온')`), /side_gender|side_school/, '… 다른 학교도 못 부른다');
+  bad(as(U.a, `select public.gating_invite(${gp}, '나래')`), /cannot_invite/, '같은 팀 자리에 다른 성별은 못 부른다');
+  bad(as(U.a, `select public.gating_invite(${gp}, '다온')`), /cannot_invite/, '… 다른 학교도 못 부른다');
+  {
+    const errs = ['나래', '다온', '라온', '없는닉네임'].map((n) => as(U.a, `select public.gating_invite(${gp}, '${n}')`).err.replace(/\s*\|.*$/, ''));
+    ok(new Set(errs).size === 1 && /cannot_invite/.test(errs[0]), '🔴 부를 수 없는 까닭을 가려 말하지 않는다 — 성별이 다른 사람 · 다른 학교 · 과팅을 안 쓰는 사람 · 없는 닉네임이 전부 같은 답(닉네임으로 과팅 가입·성별을 캐묻는 길 — 리뷰 11번)', errs);
+  }
   const inv = as(U.a, `select public.gating_invite(${gp}, '사랑')`).out;
   val(as(U.g, `select status || '/' || side from public.gating_seats_v where id = ${inv}`), 'invited/host', '초대받은 사람에게 보인다');
   val(as(U.c, `select count(*) from public.gating_seats_v where id = ${inv}`), 0, '… 남에게는 초대가 안 보인다');
@@ -537,6 +586,10 @@ console.log('\n[6] 과팅 · 학팅');
   val(as(U.e, `select public.gating_photo_visible('gating/${U.a}/p.jpg')`), 'f', '🔴 값을 안 낸 사람에게는 여전히 닫혀 있다');
   /* 수락 → 성사 */
   val(as(U.a, `select coalesce(public.gating_seat_answer(${sC}, true)::text, '-')`), '-', 'C 를 받는다 — 아직 성사 전');
+  val(as(U.a, `select opened || '/' || coalesce(intro, '-') from public.gating_seats_v where post_id = ${gp} and nickname = '다온'`), 'false/-',
+    '🔴 성사 전에는 받아 준 사람의 소개도 값을 내야 본다 — 받아서 보고 글을 닫으면 티켓이 전부 돌아와 공짜로 볼 수 있었다(리뷰 9번)');
+  good(as(U.c, `select public.report_create('photo', (select photo_id from public.gating_seats_v where post_id = ${gp} and nickname = '가람이'), '사칭·허위', null)`), '자리에 앉은 사람을 가리켜 신고한다');
+  val(su(`select target_user = '${U.a}' from public.member_reports where target_type = 'photo' order by id desc limit 1`), 't', '… 신고가 글 주인이 아니라 그 자리의 사람에게 간다(리뷰 13번)');
   val(as(U.a, `select coalesce(public.gating_seat_answer(${sF}, true)::text, '-')`), '-', 'F 도 받는다(같은 서울대) — 손님 팀이 찼다 · 주선자 팀이 아직');
   bad(as(U.a, `select public.gating_seat_answer(${sE}, true)`), /side_full/, '찬 팀에는 더 못 앉힌다');
   val(as(U.g, `select count(*) from public.rooms_v`), 0, '성사 전에는 방이 없다');
@@ -574,6 +627,26 @@ console.log('\n[6] 과팅 · 학팅');
   su(`update public.gating_posts set expires_at = now() - interval '1 hour' where id = ${gp3}`);
   good(svc(`select public.gating_run_expiry()`), '만료 정리(서버)');
   val(as(U.h, `select count from public.tickets where kind = 'gating_open'`), 1, '… 기한이 지난 글의 개설권이 돌아온다');
+  /* 리뷰 3번 — 신고로 내려간 글에 맡긴 티켓이 묶이지 않는다 */
+  {
+    const hide = (post) => ['e', 'f', 'g'].map((k) => as(U[k], `select public.report_create('gating_post', ${post}, '기타', null)`).ok);
+    const g4 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅 다시')`).out;
+    const s4 = as(U.b, `select public.gating_apply(${g4}, 'guest')`).out;
+    { const did = hide(g4); ok(did.every(Boolean), '세 사람이 과팅 글을 신고한다', did); }
+    val(su(`select status from public.gating_posts where id = ${g4}`), 'hidden', '… 글이 내려간다');
+    good(as(U.b, `select public.gating_seat_leave(${s4})`), '🔴 내려간 글에서도 자리를 물릴 수 있다');
+    val(as(U.b, `select count from public.tickets where kind = 'gating_join'`), 1, '… 참가권이 돌아온다');
+    good(as(U.h, `select public.gating_post_close(${g4})`), '🔴 주선자는 내려간 글을 닫을 수 있다');
+    val(as(U.h, `select count from public.tickets where kind = 'gating_open'`), 1, '… 개설권이 돌아온다');
+    const g5 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅 또')`).out;
+    as(U.b, `select public.gating_apply(${g5}, 'guest')`);
+    hide(g5);
+    good(svc(`select public.mod_resolve((select min(id) from public.member_reports where target_type = 'gating_post' and target_id = ${g5}), 'hide')`), '운영자가 그 글을 내린 채로 처리하면');
+    val(su(`select (select count from public.tickets where user_id = '${U.h}' and kind = 'gating_open') || '/' || (select count from public.tickets where user_id = '${U.b}' and kind = 'gating_join')
+      || '/' || (select count(*) from public.ticket_holds where ref_type = 'gating_post' and ref_id = ${g5} and status = 'held')
+      || '/' || (select count(*) from public.gating_seats where post_id = ${g5} and status in ('joined', 'applied', 'invited'))`), '1/1/0/0',
+      '🔴 … 맡긴 티켓이 전부 돌아오고 자리도 비워진다(전에는 영영 묶였다 — 리뷰 3번)');
+  }
   /* 자동 매칭 */
   const rq = as(U.e, `select public.gating_request_create(3, 'any', 'weekend_eve')`).out;
   bad(as(U.e, `select public.gating_request_create(3, 'any', 'any')`), /rate:requests/, '기다리는 매칭 요청은 하나만');
@@ -601,6 +674,16 @@ console.log('\n[7] 사진 저장소 · 탈퇴');
   su(`insert into storage.objects (bucket_id, name, owner) values ('social-private', 'gating/${U.a}/p.jpg', '${U.a}')`);
   val(as(U.c, `select count(*) from storage.objects where name like 'gating/%'`), 1, '값을 낸 사람은 확인된 과팅 사진을 읽는다');
   val(as(U.e, `select count(*) from storage.objects where name like 'gating/%'`), 0, '🔴 값을 안 낸 사람은 못 읽는다');
+  /* 리뷰 4번 — 확인된 사진을 지우고 같은 이름으로 다른 사진을 올리는 길 */
+  as(U.a, `delete from storage.objects where name = 'gating/${U.a}/p.jpg'`);
+  val(su(`select count(*) from storage.objects where name = 'gating/${U.a}/p.jpg'`), 1, '🔴 프로필에 걸린 과팅 사진은 본인도 지우지 못한다(지우고 같은 이름으로 올리면 확인 없이 바뀐다 — 리뷰 4번)');
+  as(U.b, `delete from storage.objects where name = 'verify/${U.b}/id.jpg'`);
+  val(su(`select count(*) from storage.objects where name = 'verify/${U.b}/id.jpg'`), 0, '쓰이지 않는 자기 파일은 지울 수 있다');
+  bad(as(U.a, `select public.is_blocked_pair('${U.a}', '${U.b}')`), /permission denied/, '(대조) 관계를 캐묻는 함수는 여전히 못 부른다');
+  /* 리뷰 2번 — 이용 정지 중에는 커뮤니티 기록을 지우지 못한다 */
+  su(`update public.members set status = 'suspended', suspended_until = null where user_id = '${U.d}'`);
+  bad(as(U.d, `select public.social_forget_me()`), /suspended/, '🔴 이용 정지 중인 회원은 커뮤니티 기록을 지우지 못한다(지우면 같은 메일로 곧바로 다시 들어온다 — 리뷰 2번)');
+  val(su(`select status from public.members where user_id = '${U.d}'`), 'suspended', '… 정지가 그대로 남는다');
   /* 탈퇴 */
   const before = su(`select (select count(*) from public.cm_posts where author = '${U.c}') + (select count(*) from public.gating_seats where user_id = '${U.c}')`).out;
   ok(Number(before) > 0, '탈퇴 전 — C 가 남긴 것이 있다', before);
@@ -613,6 +696,11 @@ console.log('\n[7] 사진 저장소 · 탈퇴');
     0, '🔴 회원 행 · 글 · 댓글 · 지원 · 대화 · 과팅 프로필이 지워진다');
   ok(Number(su(`select count(*) from public.token_ledger where user_id = '${U.c}'`).out) > 0, '토큰 장부는 남는다(환불·분쟁 기록)', null);
   val(as(U.c, `select (public.member_me() ->> 'member') is null`), 't', '… 다시 확인 전 상태가 된다');
+  /* 리뷰 2번 — 탈퇴하고 다시 들어와도 과팅 성별은 그 사람에게 묶여 있다 */
+  ok(verify('c', '서울대학교', '다온', '컴퓨터공학과') === null, 'C 가 다시 학교 확인을 한다', null);
+  svc(`select public.member_set_adult('${U.c}', 'ci2-c', true)`);
+  bad(as(U.c, `select public.gating_profile_save('남', 23, null, '{}', null)`), /gender_fixed/, '🔴 탈퇴하고 다시 들어와도 다른 성별로 과팅 프로필을 못 만든다(성별은 본인확인 값에 묶인다 — 리뷰 2번)');
+  good(as(U.c, `select public.gating_profile_save('여', 23, null, '{}', null)`), '… 전에 정한 성별로는 만든다');
 }
 
 console.log(fail ? `\n❌ 실패 ${fail}건 (전체 ${count}항목)\n` : `\n✅ 커뮤니티 서버 표 검증 전부 통과 (${count}항목)\n`);

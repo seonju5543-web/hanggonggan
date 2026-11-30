@@ -143,6 +143,8 @@ const SC_ERR = [
   [/same_school/, '학팅은 다른 학교끼리 만나요'],
   [/same_dept/, '과팅은 다른 학과끼리 만나요'],
   [/mates_closed/, '이 글은 같은 팀 자리를 열어 두지 않았어요'],
+  [/cannot_invite/, '이 닉네임은 초대할 수 없어요'],
+  [/has_readers/, '읽은 사람이 있는 후기는 지울 수 없어요'],
   [/host_cannot_leave/, '주선자는 글을 닫아 주세요'],
   [/gender_fixed/, '성별은 바꿀 수 없어요'],
   [/bad_pack|no_price/, '지금은 살 수 없어요'],
@@ -259,6 +261,35 @@ async function scUpload(area, file) {
     return { ok: true, path };
   } catch (e) {
     return { ok: false, error: '인터넷 연결을 확인해 주세요' };
+  }
+}
+/* 쓰지 않게 된 내 사진 지우기 — 올렸는데 신청이 실패했거나, 과팅 사진을 바꿨거나, 탈퇴할 때(2026-11-30 독립 리뷰 8번 — 행만 지워지고 사진이 남았다).
+   🔴 지금 쓰이는 사진(프로필에 걸린 것 · 심사 중인 서류)은 서버가 지우지 못하게 막는다(0009 social_file_locked) — 그래서 행을 먼저 지우거나 바꾼 **뒤에** 부른다.
+   실패해도 조용히 지나간다(하던 일을 막지 않는다). ⚠️ 실제 Supabase Storage 와 맞춰 본 적은 없다. */
+async function scDeleteFile(path) {
+  const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
+  if (!token || !path || path.split('/')[1] !== scMyId()) return false;
+  try {
+    const res = await fetch(sbUrl('/storage/v1/object/social-private/' + path), {
+      method: 'DELETE', headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token },
+    });
+    return res.ok;
+  } catch (e) { return false; }
+}
+/* 내 폴더 셋(verify · claims · gating)에 남은 사진을 전부 지운다 — 탈퇴할 때 */
+async function scDeleteMyFiles() {
+  const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
+  const uid = scMyId();
+  if (!token || !uid) return;
+  for (const area of ['verify', 'claims', 'gating']) {
+    try {
+      const res = await fetch(sbUrl('/storage/v1/object/list/social-private'), {
+        method: 'POST', headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prefix: `${area}/${uid}`, limit: 100 }),
+      });
+      const rows = res.ok ? await res.json().catch(() => []) : [];
+      for (const f of Array.isArray(rows) ? rows : []) if (f && f.name) await scDeleteFile(`${area}/${uid}/${f.name}`);
+    } catch (e) { /* 못 지운 것은 남는다 — 운영자가 볼 수 있게 설계 문서에 적어 두었다 */ }
   }
 }
 /* 비공개 사진 보기 — 내 토큰으로 받아 기기 안 주소(blob)로 바꾼다. 볼 수 없는 사진이면 null. */
@@ -460,7 +491,7 @@ async function scDocSend() {
   const up = await scUpload('verify', file[0]);
   if (!up.ok) { scErrShow('sc-verr', up.error); return; }
   const res = await scRpc('verify_doc_submit', { p_kind: kind, p_school: school, p_dept: dept, p_path: up.path });
-  if (!res.ok) { scErrShow('sc-verr', scErrText(res)); return; }
+  if (!res.ok) { scDeleteFile(up.path); scErrShow('sc-verr', scErrText(res)); return; }   // 신청이 안 됐으면 올린 사진을 남기지 않는다
   await scLoadMe();
   toast('확인을 요청했어요');
   scVerifyOpen();
@@ -601,7 +632,7 @@ async function scClaimSend() {
     path = up.path;
   } else if (kind === 'win_proof' || kind === 'receipt') { scErrShow('sc-cerr', '사진을 함께 올려 주세요'); return; }
   const res = await scRpc('claim_submit', { p_kind: kind, p_ref: ref, p_title: title, p_note: note, p_path: path });
-  if (!res.ok) { scErrShow('sc-cerr', scErrText(res)); return; }
+  if (!res.ok) { if (path) scDeleteFile(path); scErrShow('sc-cerr', scErrText(res)); return; }   // 신청이 안 됐으면 올린 사진을 남기지 않는다
   closeSheet();
   toast('올렸어요 · 확인이 끝나면 지갑에 들어와요');
 }
@@ -804,7 +835,10 @@ async function scSend() {
     input.value = body;
     toast(scErrText(res));
   } else {
+    /* 🔴 서버가 준 번호를 임시 말에 붙인다 — 안 붙이면 다음 확인 때 같은 말이 진짜 번호로 한 번 더 들어와 두 번 보였다(2026-11-30 독립 리뷰 12번).
+       lastId 는 여기서 올리지 않는다(같은 순간 상대가 보낸 더 작은 번호의 말을 건너뛴다 — 2026-09-21 리뷰) · 다시 받아 온 내 말은 번호로 걸러진다 */
     temp.pending = false;
+    if (typeof res.json === 'number') temp.id = res.json;
     r.idleSince = Date.now();
     r.step = 0;
     scRoomSchedule();
@@ -883,7 +917,11 @@ async function socialApplyGate(sch, proceed) {
 /* 탈퇴 — 커뮤니티에 남긴 것을 먼저 지운다(supabase-client.js authDeleteData 가 부른다). 꺼져 있으면 요청 없음. */
 async function socialForget() {
   if (!scOn()) return;
-  try { await scRpc('social_forget_me'); } catch (e) { /* 표가 아직 없을 수 있다 */ }
+  try {
+    const res = await scRpc('social_forget_me');
+    /* 행이 지워진 뒤에 사진을 지운다(그 전에는 서버가 쓰이는 사진을 못 지우게 막는다). 이용 정지 중이면 서버가 거절한다 — 그때는 사진도 남는다 */
+    if (res.ok) await scDeleteMyFiles();
+  } catch (e) { /* 표가 아직 없을 수 있다 */ }
 }
 
 /* ---------------- 배선 — 앱 전체에 한 번 ---------------- */

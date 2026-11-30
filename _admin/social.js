@@ -198,7 +198,12 @@
         `<span class="pill info">${esc(DOC_KIND[it.kind] || it.kind || '서류')}</span>
          <b>${esc(it.school || '학교 적지 않음')}</b><span class="so-when">${esc(when(it.created_at))}</span>`,
         `<dl class="so-facts">${factAlways('학생이 적은 학교', it.school)}${factAlways('학생이 적은 학과', it.dept)}</dl>
-         ${proofHtml(it)}${reasonHtml(k)}${okRejectHtml('서류와 맞습니다', '돌려보내기')}`);
+         ${proofHtml(it)}
+         <div class="field">
+           <label for="so-s-${esc(k)}">학교 이름 <span class="hint">(줄여 적었거나 사진과 다르면 앱의 학교 이름으로 바로잡아 주세요 · 같은 학교끼리 게시판이 갈라지지 않게)</span></label>
+           <input type="text" id="so-s-${esc(k)}" data-school maxlength="40" autocomplete="off" value="${esc(it.school || '')}" />
+         </div>
+         ${reasonHtml(k)}${okRejectHtml('서류와 맞습니다', '돌려보내기')}`);
     },
     claims(it, k) {
       const isTip = it.kind === 'link_tip';
@@ -376,7 +381,11 @@
       if (input) input.focus();
       return;
     }
-    send(card, { id: item.id, ok, reason: ok ? '' : reason }, ok ? '확인했습니다' : '돌려보냈습니다');
+    const body = { id: item.id, ok, reason: ok ? '' : reason };
+    /* 서류 확인만 — 운영자가 바로잡은 학교 이름을 함께 보낸다(학생이 적은 것과 같으면 그대로 간다) */
+    const schoolIn = q === 'docs' ? $('[data-school]', card) : null;
+    if (schoolIn) body.school = schoolIn.value.trim();
+    send(card, body, ok ? '확인했습니다' : '돌려보냈습니다');
   }
 
   function reportAct(card, action) {

@@ -223,7 +223,8 @@ async function tmAnswer(id, ok) {
   tmReset();
   sc.rooms = null;
   scLoadWallet();
-  if (ok && res.json) { toast('팀 방이 열렸어요'); scOpenRoom(res.json); }
+  if (res.json === -1) { toast('기한이 지난 신청이에요 · 티켓은 보낸 사람에게 돌아갔어요'); if (sc.tab === 'team') tmRender(); }
+  else if (ok && res.json) { toast('팀 방이 열렸어요'); scOpenRoom(res.json); }
   else { toast(ok ? '받았어요' : '거절했어요'); if (sc.tab === 'team') tmRender(); }
 }
 async function tmCardEdit() {

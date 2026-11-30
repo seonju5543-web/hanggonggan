@@ -127,7 +127,7 @@ create or replace function public.cm_post_visible(p_post bigint) returns boolean
   select exists (
     select 1 from public.cm_posts p
     where p.id = p_post
-      and ((p.status = 'open' and public.cm_board_visible(p.board_id, p.school) and not public.is_blocked_pair(auth.uid(), p.author))
+      and ((p.status = 'open' and public.cm_board_visible(p.board_id, p.school) and not public.is_blocked_item(auth.uid(), p.author, p.anon))
            or (p.author = auth.uid() and p.status <> 'deleted'))
   );
 $$;
@@ -180,7 +180,8 @@ begin
     if p_ref_id is null or not exists (select 1 from public.member_badges where user_id = m.user_id and kind = 'win' and ref = p_ref_id) then
       raise exception 'need_badge';
     end if;
-    if exists (select 1 from public.cm_posts where board_id = b.id and author = m.user_id and ref_id = p_ref_id and status <> 'deleted') then
+    -- 🔴 지운 후기도 센다 — 한 공고에 후기는 한 번이다. 지웠다 다시 쓰면 적립이 또 나왔다(리뷰 6번 · 재현). 고치려면 「고치기」.
+    if exists (select 1 from public.cm_posts where board_id = b.id and author = m.user_id and ref_id = p_ref_id) then
       raise exception 'review_exists';
     end if;
   end if;
@@ -209,13 +210,22 @@ $$;
 -- 지우기 — 흔적만 남긴다(deleted). 현상금 글은 댓글이 달린 뒤에는 못 지운다(답만 받고 지우는 것을 막는다).
 create or replace function public.post_delete(p_id bigint) returns void
   language plpgsql security definer set search_path = public as $$
-declare uid uuid := public.social_uid(); p public.cm_posts;
+declare uid uuid := public.social_uid(); p public.cm_posts; b public.cm_boards;
 begin
   select * into p from public.cm_posts where id = p_id and author = uid and status <> 'deleted' for update;
   if not found then raise exception 'not_found'; end if;
+  select * into b from public.cm_boards where id = p.board_id;
   if p.bounty > 0 and p.accepted_id is null then
-    if p.comment_count > 0 then raise exception 'has_comments'; end if;
+    -- 🔴 댓글 수 칸(comment_count)을 믿지 않고 지금 세어 본다 — 신고로 내려간 답도 답이다. 그 칸은 신고·운영자 처리 때 다시 세지 않아
+    --    '0'으로 보일 수 있고, 그러면 현상금을 돌려받은 뒤 되살아난 답을 채택해 또 줄 수 있었다(리뷰 7번 · 재현).
+    if exists (select 1 from public.cm_comments c where c.post_id = p.id and c.author <> uid and c.status <> 'deleted') then
+      raise exception 'has_comments';
+    end if;
     perform public.wallet_add(uid, 0, p.bounty, 'bounty_back', 'post:' || p.id, 'bounty_back:' || p.id);
+  end if;
+  if b.review then
+    if exists (select 1 from public.unlocks u where u.key = 'review.read' and u.ref = p.id::text) then raise exception 'has_readers'; end if;
+    perform public.earn_revoke(uid, 'post', p.id::text);
   end if;
   update public.cm_posts set status = 'deleted' where id = p_id;
 end;
@@ -302,6 +312,7 @@ begin
   select * into p from public.cm_posts where id = c.post_id for update;
   select * into b from public.cm_boards where id = p.board_id;
   if p.author <> uid then raise exception 'not_author'; end if;
+  if p.status <> 'open' then raise exception 'not_found'; end if;   -- 지웠거나 내려간 글의 답은 채택하지 못한다(현상금을 돌려받은 뒤일 수 있다 — 리뷰 7번)
   if not b.qna then raise exception 'bounty_off'; end if;
   if p.accepted_id is not null then raise exception 'already_answered'; end if;
   if c.author = uid then raise exception 'own_target'; end if;
@@ -333,7 +344,8 @@ begin
   if not found then raise exception 'not_found'; end if;
   if p.author = m.user_id then return false; end if;
   paid := public.unlock_pay(m.user_id, 'review.read', p_post::text);
-  if paid then perform public.earn_grant(p.author, 'review.read_share', 'read:' || p_post || ':' || m.user_id); end if;
+  -- 글쓴이 장부(ref)에 읽은 사람의 계정 번호를 남기지 않는다(리뷰 14번)
+  if paid then perform public.earn_grant(p.author, 'review.read_share', 'read:' || p_post || ':' || md5(m.user_id::text)); end if;
   return paid;
 end;
 $$;
@@ -411,7 +423,7 @@ create or replace view public.cm_posts_v with (security_barrier = true) as
     exists (select 1 from public.cm_votes v where v.post_id = p.id and v.user_id = auth.uid()) as liked,
     exists (select 1 from public.cm_bookmarks k where k.post_id = p.id and k.user_id = auth.uid()) as saved
   from public.cm_posts p join public.cm_boards b on b.id = p.board_id
-  where (p.status = 'open' and public.cm_board_visible(p.board_id, p.school) and not public.blocked_with(p.author))
+  where (p.status = 'open' and public.cm_board_visible(p.board_id, p.school) and not exists (select 1 from public.member_blocks x where x.via_anon = p.anon and ((x.blocker = auth.uid() and x.blocked = p.author) or (x.blocker = p.author and x.blocked = auth.uid()))))
      or (p.author = auth.uid() and p.status <> 'deleted');
 
 create or replace view public.cm_comments_v with (security_barrier = true) as
@@ -424,7 +436,7 @@ create or replace view public.cm_comments_v with (security_barrier = true) as
   from public.cm_comments c join public.cm_posts p on p.id = c.post_id
   where public.cm_post_visible(c.post_id)
     and (c.status = 'open' or exists (select 1 from public.cm_comments r where r.parent_id = c.id and r.status = 'open'))
-    and not public.blocked_with(c.author);
+    and not exists (select 1 from public.member_blocks x where x.via_anon = c.anon and ((x.blocker = auth.uid() and x.blocked = c.author) or (x.blocker = c.author and x.blocked = auth.uid())));
 
 -- 공고마다 이야기가 몇 건인가 — 카드에 「이야기 n」
 create or replace view public.cm_ref_counts_v with (security_barrier = true) as

@@ -814,7 +814,15 @@ say('\n■ 운영자 — 심사 줄 · 파일 · 심사 · 환불');
   /* 심사 → 사진 지우기 */
   let n = rpcCalls.length;
   r = await call('/admin/doc', { ...A, body: { id: 1, ok: true, reason: '' } });
-  ok(r.status === 200 && same(r.json, { ok: true }) && same(rpcSince(n)[0], { fn: 'verify_doc_review', args: { p_id: 1, p_ok: true, p_reason: '' } }), '서류 승인 — DB 함수 verify_doc_review 를 부른다', [r.json, rpcSince(n)]);
+  ok(r.status === 200 && same(r.json, { ok: true }) && same(rpcSince(n)[0], { fn: 'verify_doc_review', args: { p_id: 1, p_ok: true, p_reason: '', p_school: null } }), '서류 승인 — DB 함수 verify_doc_review 를 부른다(학교 이름을 안 고치면 null)', [r.json, rpcSince(n)]);
+  {
+    const n2 = rpcCalls.length;
+    await call('/admin/doc', { ...A, body: { id: 999, ok: true, reason: '', school: '  한국외국어대학교 ' } });
+    ok(same((rpcSince(n2)[0] || {}).args, { p_id: 999, p_ok: true, p_reason: '', p_school: '한국외국어대학교' }), '  운영자가 바로잡은 학교 이름은 앞뒤 빈칸을 떼어 함께 넘긴다(리뷰 16번)', rpcSince(n2));
+    const n3 = rpcCalls.length;
+    await call('/admin/claim', { ...A, body: { id: 999, ok: false, reason: 'x', school: '끼워넣기' } });
+    ok(!('p_school' in ((rpcSince(n3)[0] || {}).args || {})), '  다른 심사에는 학교 칸을 넘기지 않는다(인자 이름이 다르면 DB 함수가 안 불린다)', rpcSince(n3));
+  }
   ok(!files.has(`verify/${U1}/a.png`), '🔴 심사가 끝난 학생증 사진은 저장소에서 지운다(승인이어도)');
   const del = calls.filter((c) => c.method === 'DELETE' && c.url.includes('/storage/v1/object/'))[0];
   ok(del && del.url === `${SB}/storage/v1/object/social-private/verify/${U1}/a.png`, '  지우는 곳은 DB 함수가 돌려준 그 경로 하나', del && del.url);

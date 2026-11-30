@@ -150,7 +150,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 |---|---|
 | `GET /admin/queue` | 기다리는 것만 · 오래된 것부터 · 묶음마다 50건 — `docs` · `claims` · `boards` · `reports` · `photos` |
 | `GET /admin/file?path=…` | 비공개 통의 사진 한 장(`verify/` · `claims/` · `gating/` 으로 시작하는 경로만) |
-| `POST /admin/doc { id, ok, reason }` · `/admin/claim { id, ok, reason }` · `/admin/photo { photo_id, ok }` | 심사 — 🔴 끝나면 그 사진을 지운다(과팅 사진은 거절일 때만) |
+| `POST /admin/doc { id, ok, reason, school }`(school = 운영자가 바로잡은 학교 이름 · 없으면 학생이 적은 그대로) · `/admin/claim { id, ok, reason }` · `/admin/photo { photo_id, ok }` | 심사 — 🔴 끝나면 그 사진을 지운다(과팅 사진은 거절일 때만) |
 | `POST /admin/board { id, ok, reason }` · `/admin/report { id, action }` | 게시판 신청 · 신고 처리(`none` · `hide` · `suspend7` · `suspend30` · `ban`) |
 | `POST /admin/refund { order_id }` | 토큰을 거둔 뒤(`refunded`)에만 결제를 취소한다. `used`(이미 씀) · `not_paid` 면 취소하지 않는다 |
 

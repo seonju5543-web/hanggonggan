@@ -182,22 +182,26 @@ $$;
 -- 답하기 — 받은 사람만. 받아 주면 팀 방이 열리고(이미 있으면 들어가고) 티켓이 쓰인다. 방 번호를 돌려준다.
 create or replace function public.team_offer_answer(p_offer bigint, p_accept boolean) returns bigint
   language plpgsql security definer set search_path = public as $$
-declare m public.members := public.member_need(); o public.team_offers; p public.team_posts; rid bigint; newbie uuid;
+declare m public.members := public.member_need(); o public.team_offers; p public.team_posts; rid bigint; newbie uuid; pid bigint;
 begin
+  -- 잠그는 차례는 글 → 신청(글을 닫는 함수와 같은 차례 — 엇갈리면 서로를 기다린다)
+  select post_id into pid from public.team_offers where id = p_offer and to_user = m.user_id;
+  if pid is null then raise exception 'not_found'; end if;
+  select * into p from public.team_posts where id = pid for update;
   select * into o from public.team_offers where id = p_offer and to_user = m.user_id for update;
   if not found then raise exception 'not_found'; end if;
   if o.status <> 'waiting' then raise exception 'already_answered'; end if;
   if o.expires_at <= now() then
+    -- 🔴 여기서 오류를 내면 위 두 줄이 함께 되돌려진다(만료 처리가 스스로 지워진다 — 리뷰 15번). 오류 대신 -1 을 돌려준다(앱이 '기한이 지났다'고 말한다).
     update public.team_offers set status = 'expired' where id = o.id;
     perform public.ticket_settle(o.hold_id, 'returned');
-    raise exception 'expired';
+    return -1;
   end if;
   if not coalesce(p_accept, false) then
     update public.team_offers set status = 'declined' where id = o.id;
     perform public.ticket_settle(o.hold_id, 'returned');
     return null;
   end if;
-  select * into p from public.team_posts where id = o.post_id for update;
   if p.status <> 'open' or p.joined >= p.need then raise exception 'post_closed'; end if;
   newbie := case when o.kind = 'apply' then o.from_user else o.to_user end;
   update public.team_offers set status = 'accepted' where id = o.id;
@@ -276,7 +280,7 @@ create or replace view public.team_post_counts_v with (security_barrier = true) 
   from public.team_posts p
   where auth.uid() is not null and p.activity_id is not null and p.status = 'open' and p.expires_at > now()
     and (not p.same_school or p.school = public.my_school())
-    and not public.blocked_with(p.author)
+    and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = p.author) or (x.blocker = p.author and x.blocked = auth.uid())))
   group by p.activity_id;
 
 create or replace view public.team_cards_v with (security_barrier = true) as
@@ -287,7 +291,7 @@ create or replace view public.team_cards_v with (security_barrier = true) as
        order by b.id desc limit 3) t) as win_titles
   from public.team_cards c join public.members m on m.user_id = c.user_id
   where c.user_id = auth.uid()
-     or (c.open and public.i_am_member() and not public.blocked_with(c.user_id)
+     or (c.open and public.i_am_member() and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = c.user_id) or (x.blocker = c.user_id and x.blocked = auth.uid())))
          and m.nickname is not null and m.verify_until >= current_date
          and (m.status = 'ok' or (m.suspended_until is not null and m.suspended_until < now())));
 

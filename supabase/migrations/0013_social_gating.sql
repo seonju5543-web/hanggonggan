@@ -34,6 +34,14 @@ create table if not exists public.gating_profiles (
   updated_at    timestamptz not null default now()
 );
 
+-- 성별 고정 — **사람**(본인확인 값의 해시)에 묶는다. 과팅 프로필이나 회원 행에 두면 탈퇴하고 다시 들어와 반대편 성별을 고를 수 있었다(리뷰 2번 · 재현).
+-- 탈퇴해도 남는다(해시와 성별뿐 — 약관에 적는다 · docs/designs/social.md 8절).
+create table if not exists public.gating_gender_locks (
+  idv_hash    text primary key,
+  gender      text not null check (gender in ('남', '여')),
+  created_at  timestamptz not null default now()
+);
+
 create table if not exists public.gating_posts (
   id            bigint generated always as identity primary key,
   author        uuid not null references auth.users on delete cascade,
@@ -131,9 +139,13 @@ create or replace function public.gating_can_open(p_owner uuid) returns boolean
   language sql stable security definer set search_path = public as $$
   select p_owner = auth.uid()
       or (public.gating_ready(auth.uid()) and not public.is_blocked_pair(auth.uid(), p_owner) and (
-           exists (select 1 from public.unlocks u where u.user_id = auth.uid() and u.key = 'profile.peek' and u.ref = p_owner::text)
+           exists (select 1 from public.unlocks u join public.gating_profiles g on g.photo_id::text = u.ref
+                   where u.user_id = auth.uid() and u.key = 'profile.peek' and g.user_id = p_owner)
+        -- 🔴 **성사된** 글에 함께 앉은 사이만 그냥 본다. 성사 전까지 열면 주선자가 신청을 받아 소개·사진을 보고 글을 닫아(티켓은 전부 돌아온다)
+        --    값을 내지 않고 몇 번이고 볼 수 있었다(리뷰 9번 · 재현).
         or exists (select 1 from public.gating_seats a join public.gating_seats b on b.post_id = a.post_id
-                   where a.user_id = auth.uid() and b.user_id = p_owner and a.status = 'joined' and b.status = 'joined')
+                   join public.gating_posts gp on gp.id = a.post_id
+                   where a.user_id = auth.uid() and b.user_id = p_owner and a.status = 'joined' and b.status = 'joined' and gp.status = 'matched')
         or exists (select 1 from public.gating_matches x
                    where (x.user_a = auth.uid() and x.user_b = p_owner) or (x.user_b = auth.uid() and x.user_a = p_owner))))
 $$;
@@ -179,11 +191,13 @@ create or replace function public.gating_refund_post(p_post bigint, p_status tex
 declare p public.gating_posts; s record;
 begin
   select * into p from public.gating_posts where id = p_post for update;
-  if p.status <> 'open' then return; end if;
+  -- 🔴 신고로 내려간 글(hidden)도 닫는다 — 'open' 만 보면 내려간 글에 맡긴 티켓이 영영 묶였다(닫기·자리 물리기·만료·탈퇴가 전부 건너뛰었다 — 리뷰 3번 · 재현)
+  if not found or p.status not in ('open', 'hidden') then return; end if;
   update public.gating_posts set status = p_status where id = p_post;
   perform public.ticket_settle(p.hold_id, 'returned');
   for s in select id, hold_id from public.gating_seats where post_id = p_post and status in ('joined', 'applied', 'invited') loop
     perform public.ticket_settle(s.hold_id, 'returned');
+    update public.gating_seats set status = 'left' where id = s.id;   -- 닫힌 글에 '앉아 있는' 자리가 남지 않게(리뷰 9번)
   end loop;
 end;
 $$;
@@ -215,7 +229,10 @@ begin
   if public.social_has_contact(coalesce(v_intro, '') || ' ' || array_to_string(coalesce(p_tags, '{}'), ' '), true) then raise exception 'contact'; end if;
   select * into g from public.gating_profiles where user_id = m.user_id for update;
   if not found then
-    if p_gender not in ('남', '여') then raise exception 'bad_gender'; end if;
+    if p_gender is null or p_gender not in ('남', '여') then raise exception 'bad_gender'; end if;
+    -- 이 사람이 전에 정한 성별이 있으면 그것만 된다(위 gating_gender_locks)
+    insert into public.gating_gender_locks (idv_hash, gender) values (m.idv_hash, p_gender) on conflict (idv_hash) do nothing;
+    if (select gender from public.gating_gender_locks where idv_hash = m.idv_hash) <> p_gender then raise exception 'gender_fixed'; end if;
     insert into public.gating_profiles (user_id, gender, class_year, intro, tags, photo_path, photo_status)
       values (m.user_id, p_gender, p_class_year, v_intro, coalesce(p_tags, '{}'), p_photo_path,
               case when p_photo_path is null then 'none' else 'pending' end);
@@ -255,7 +272,7 @@ create or replace function public.gating_post_close(p_id bigint) returns void
   language plpgsql security definer set search_path = public as $$
 declare uid uuid := public.social_uid();
 begin
-  if not exists (select 1 from public.gating_posts where id = p_id and author = uid and status = 'open') then raise exception 'not_found'; end if;
+  if not exists (select 1 from public.gating_posts where id = p_id and author = uid and status in ('open', 'hidden')) then raise exception 'not_found'; end if;
   perform public.gating_refund_post(p_id, 'closed');
 end;
 $$;
@@ -295,10 +312,14 @@ begin
   select * into me from public.gating_seats where post_id = p_post and user_id = g.user_id and status = 'joined';
   if not found then raise exception 'not_member'; end if;
   select user_id into who from public.members where lower(nickname) = lower(btrim(coalesce(p_nickname, '')));
-  if who is null then raise exception 'not_found'; end if;
   if who = g.user_id then raise exception 'own_target'; end if;
-  perform public.gating_check_seat(p, who, me.side);
-  if public.is_blocked_pair(g.user_id, who) then raise exception 'blocked'; end if;
+  -- 🔴 부를 수 없는 까닭을 가려 말하지 않는다 — 가려 말하면 커뮤니티에서 본 닉네임을 넣어 그 사람이 과팅을 쓰는지·성별·학교를 알아낼 수 있었다(리뷰 11번 · 재현)
+  begin
+    if who is null or public.is_blocked_pair(g.user_id, who) then raise exception 'x'; end if;
+    perform public.gating_check_seat(p, who, me.side);
+  exception when others then
+    raise exception 'cannot_invite';
+  end;
   if (select count(*) from public.gating_seats where post_id = p_post and side = me.side and status in ('joined', 'invited')) >= p.size then
     raise exception 'side_full';
   end if;
@@ -313,15 +334,18 @@ $$;
 
 create or replace function public.gating_invite_answer(p_seat bigint, p_accept boolean) returns bigint
   language plpgsql security definer set search_path = public as $$
-declare g public.gating_profiles := public.gating_need(); s public.gating_seats; p public.gating_posts;
+declare g public.gating_profiles := public.gating_need(); s public.gating_seats; p public.gating_posts; pid bigint;
 begin
+  -- 🔴 잠그는 차례는 늘 **글 → 자리**다(자리를 바꾸는 함수 전부 — 차례가 엇갈리면 성사와 자리 물리기가 서로를 기다린다 · 리뷰 10번)
+  select post_id into pid from public.gating_seats where id = p_seat and user_id = g.user_id;
+  if pid is null then raise exception 'not_found'; end if;
+  select * into p from public.gating_posts where id = pid for update;
   select * into s from public.gating_seats where id = p_seat and user_id = g.user_id and status = 'invited' for update;
   if not found then raise exception 'not_found'; end if;
   if not coalesce(p_accept, false) then
     update public.gating_seats set status = 'declined' where id = s.id;
     return null;
   end if;
-  select * into p from public.gating_posts where id = s.post_id for update;
   if p.status <> 'open' then raise exception 'post_closed'; end if;
   perform public.gating_check_seat(p, g.user_id, s.side);
   if public.gating_joined(p.id, s.side) >= p.size then raise exception 'side_full'; end if;
@@ -356,12 +380,14 @@ $$;
 -- 신청에 답하기 — 주선자만. 받아 주면 앉고, 양쪽이 다 차면 성사된다(방 번호를 돌려준다).
 create or replace function public.gating_seat_answer(p_seat bigint, p_accept boolean) returns bigint
   language plpgsql security definer set search_path = public as $$
-declare uid uuid := public.social_uid(); s public.gating_seats; p public.gating_posts;
+declare uid uuid := public.social_uid(); s public.gating_seats; p public.gating_posts; pid bigint;
 begin
+  select post_id into pid from public.gating_seats where id = p_seat;
+  if pid is null then raise exception 'not_found'; end if;
+  select * into p from public.gating_posts where id = pid for update;   -- 글 → 자리(위 gating_invite_answer 의 🔴)
+  if p.author <> uid then raise exception 'not_author'; end if;
   select * into s from public.gating_seats where id = p_seat and status = 'applied' for update;
   if not found then raise exception 'not_found'; end if;
-  select * into p from public.gating_posts where id = s.post_id for update;
-  if p.author <> uid then raise exception 'not_author'; end if;
   if not coalesce(p_accept, false) then
     update public.gating_seats set status = 'declined' where id = s.id;
     perform public.ticket_settle(s.hold_id, 'returned');
@@ -378,13 +404,16 @@ $$;
 -- 자리에서 일어나기(성사 전) — 맡긴 티켓이 돌아온다. 주선자는 글 닫기를 쓴다.
 create or replace function public.gating_seat_leave(p_seat bigint) returns void
   language plpgsql security definer set search_path = public as $$
-declare uid uuid := public.social_uid(); s public.gating_seats; p public.gating_posts;
+declare uid uuid := public.social_uid(); s public.gating_seats; p public.gating_posts; pid bigint;
 begin
+  select post_id into pid from public.gating_seats where id = p_seat and user_id = uid;
+  if pid is null then raise exception 'not_found'; end if;
+  -- 🔴 글 줄을 먼저 잠근다 — 안 잠그면 주선자가 마지막 자리를 받는 순간(성사) 물린 자리가 '물렸는데 티켓은 쓰이고 방에는 들어간' 꼴이 됐다(리뷰 10번 · 재현)
+  select * into p from public.gating_posts where id = pid for update;
+  if p.author = uid then raise exception 'host_cannot_leave'; end if;
+  if p.status not in ('open', 'hidden') then raise exception 'post_closed'; end if;   -- 내려간 글에서도 물릴 수 있다(티켓이 묶이지 않게 — 리뷰 3번)
   select * into s from public.gating_seats where id = p_seat and user_id = uid and status in ('joined', 'applied', 'invited') for update;
   if not found then raise exception 'not_found'; end if;
-  select * into p from public.gating_posts where id = s.post_id;
-  if p.author = uid then raise exception 'host_cannot_leave'; end if;
-  if p.status <> 'open' then raise exception 'post_closed'; end if;
   update public.gating_seats set status = 'left' where id = s.id;
   perform public.ticket_settle(s.hold_id, 'returned');
 end;
@@ -399,7 +428,8 @@ begin
   if not found then raise exception 'not_found'; end if;
   if s.user_id = g.user_id or public.gating_can_open(s.user_id) then return false; end if;
   if public.is_blocked_pair(g.user_id, s.user_id) then raise exception 'blocked'; end if;
-  return public.unlock_pay(g.user_id, 'profile.peek', s.user_id::text);
+  -- 값 낸 기록(unlocks.ref)은 학생이 읽는다 — 상대의 계정 번호 대신 프로필 번호를 적는다(리뷰 14번)
+  return public.unlock_pay(g.user_id, 'profile.peek', (select photo_id::text from public.gating_profiles where user_id = s.user_id));
 end;
 $$;
 
@@ -432,7 +462,7 @@ create or replace function public.gating_forget(p_uid uuid) returns void
   language plpgsql security definer set search_path = public as $$
 declare r record;
 begin
-  for r in select id from public.gating_posts where author = p_uid and status = 'open' loop
+  for r in select id from public.gating_posts where author = p_uid and status in ('open', 'hidden') loop
     perform public.gating_refund_post(r.id, 'closed');
   end loop;
   for r in select id, hold_id from public.gating_seats where user_id = p_uid and status in ('joined', 'applied', 'invited') loop
@@ -492,7 +522,7 @@ create or replace function public.gating_run_expiry() returns void
 declare r record;
 begin
   perform public.social_service_only();
-  for r in select id from public.gating_posts where status = 'open' and expires_at <= now() loop
+  for r in select id from public.gating_posts where status in ('open', 'hidden') and expires_at <= now() loop
     perform public.gating_refund_post(r.id, 'closed');
   end loop;
   update public.gating_requests set status = 'expired' where status = 'waiting' and expires_at <= now();
@@ -518,7 +548,7 @@ create or replace view public.gating_posts_v with (security_barrier = true) as
     (select count(*) from public.gating_seats s where s.post_id = p.id and s.status = 'applied' and p.author = auth.uid()) as waiting
   from public.gating_posts p
   where public.i_am_gating_ready()
-    and ((p.status = 'open' and p.expires_at > now() and not public.blocked_with(p.author))
+    and ((p.status = 'open' and p.expires_at > now() and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = p.author) or (x.blocker = p.author and x.blocked = auth.uid()))))
          or exists (select 1 from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid() and s.status in ('joined', 'applied', 'invited')));
 
 -- 자리 — 앉은 사람은 그 글을 보는 모두에게 · 신청은 주선자와 본인에게만 · 초대는 부른 사람과 본인에게만.
@@ -535,7 +565,7 @@ create or replace view public.gating_seats_v with (security_barrier = true) as
   join public.members m on m.user_id = s.user_id
   join public.gating_profiles g on g.user_id = s.user_id
   where public.i_am_gating_ready()
-    and not public.blocked_with(s.user_id)
+    and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = s.user_id) or (x.blocker = s.user_id and x.blocked = auth.uid())))
     and (s.user_id = auth.uid()
       or (s.status = 'joined' and (p.status = 'open' or exists (
             select 1 from public.gating_seats me where me.post_id = p.id and me.user_id = auth.uid() and me.status = 'joined')))
@@ -560,8 +590,9 @@ alter table public.gating_posts enable row level security;
 alter table public.gating_seats enable row level security;
 alter table public.gating_requests enable row level security;
 alter table public.gating_matches enable row level security;
+alter table public.gating_gender_locks enable row level security;
 
-revoke all on table public.gating_profiles, public.gating_posts, public.gating_seats, public.gating_requests, public.gating_matches,
+revoke all on table public.gating_gender_locks, public.gating_profiles, public.gating_posts, public.gating_seats, public.gating_requests, public.gating_matches,
   public.gating_posts_v, public.gating_seats_v, public.gating_requests_v
   from public, anon, authenticated;
 grant select on table public.gating_posts_v, public.gating_seats_v, public.gating_requests_v to authenticated;

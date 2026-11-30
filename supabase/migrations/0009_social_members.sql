@@ -94,8 +94,11 @@ create table if not exists public.member_blocks (
   blocker     uuid not null references auth.users on delete cascade,
   blocked     uuid not null references auth.users on delete cascade,
   label       text not null default '익명',     -- 막을 때 보이던 이름(익명 글이면 '익명')
+  -- 🔴 익명 글·댓글을 가리켜 막았는가. 익명으로 막은 것은 그 사람의 **익명 글에만**, 이름 있는 글로 막은 것은 이름 있는 글·대화에만 듣는다.
+  --    가르지 않으면 익명 글 하나를 막았을 때 그 사람의 이름 있는 글까지 사라져 **글쓴이가 드러난다**(2026-11-30 독립 리뷰 1번 · 재현).
+  via_anon    boolean not null default false,
   created_at  timestamptz not null default now(),
-  unique (blocker, blocked),
+  unique (blocker, blocked, via_anon),
   check (blocker <> blocked)
 );
 
@@ -210,9 +213,19 @@ $$;
 
 create or replace function public.is_blocked_pair(a uuid, b uuid) returns boolean
   language sql stable security definer set search_path = public as $$
+  -- 이름을 알고 막은 사이인가(익명 글로 막은 것은 여기 안 든다 — 위 via_anon)
   select exists (
     select 1 from public.member_blocks x
-    where (x.blocker = a and x.blocked = b) or (x.blocker = b and x.blocked = a)
+    where not x.via_anon and ((x.blocker = a and x.blocked = b) or (x.blocker = b and x.blocked = a))
+  );
+$$;
+
+-- 글·댓글 한 건이 차단으로 가려지는가 — 익명 글은 익명으로 막은 것만, 이름 있는 글은 이름으로 막은 것만 본다
+create or replace function public.is_blocked_item(a uuid, b uuid, p_anon boolean) returns boolean
+  language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.member_blocks x
+    where x.via_anon = coalesce(p_anon, false) and ((x.blocker = a and x.blocked = b) or (x.blocker = b and x.blocked = a))
   );
 $$;
 
@@ -224,11 +237,9 @@ $$;
 -- 🔴 창이 부르는 도우미 — Postgres 는 창 안의 함수를 **창을 읽는 사람의 권한**으로 부른다
 --    (2026-11-28 실제로 돌려 보고 알았다 — 도우미를 전부 막았더니 창이 통째로 "permission denied").
 --    그래서 창에 쓰는 것은 따로 두고 학생에게 연다. 규칙 하나: **'나'에 대한 참/거짓만** 돌려준다
---    (남의 계정 번호 둘을 넣어 관계를 캐묻는 꼴 — is_blocked_pair(a, b) · is_member(누구) — 은 열지 않는다).
-create or replace function public.blocked_with(p_other uuid) returns boolean
-  language sql stable security definer set search_path = public as $$
-  select public.is_blocked_pair(auth.uid(), p_other)
-$$;
+--    (남의 계정 번호를 넣어 관계를 캐묻는 꼴 — is_blocked_pair(a, b) · is_member(누구) — 은 열지 않는다.
+--     🔴 '나와 막힌 사이인가'를 번호 하나로 묻는 도우미도 두지 않는다 — 과팅 사진 주소에 계정 번호가 들어 있어 캐묻는 길이 된다(리뷰 1번).
+--        차단은 창 안에 풀어 쓴다(창이 표를 읽는 것은 창 주인의 권한이라 학생에게 열 것이 없다)).
 create or replace function public.in_room(p_room bigint) returns boolean
   language sql stable security definer set search_path = public as $$
   select public.is_room_member(p_room, auth.uid())
@@ -289,6 +300,28 @@ begin
   end if;
   if who is null then raise exception 'not_found'; end if;
   return who;
+end;
+$$;
+
+-- 신고·차단하려는 것이 **내게 보이는 것인가** — 학생이 읽는 창으로 그대로 묻는다(창이 곧 볼 수 있는 범위다).
+-- 없으면 방 밖 사람이 남의 대화 번호를 찍어 신고·차단할 수 있고(세 명이면 내려간다), 막은 목록에 그 사람 닉네임이 남는다(리뷰 5번 · 재현).
+create or replace function public.social_target_visible(p_type text, p_id bigint) returns boolean
+  language plpgsql stable security definer set search_path = public as $$
+declare v text; col text := 'id'; ok boolean;
+begin
+  case p_type
+    when 'post'        then v := 'public.cm_posts_v';
+    when 'comment'     then v := 'public.cm_comments_v';
+    when 'team_post'   then v := 'public.team_posts_v';
+    when 'gating_post' then v := 'public.gating_posts_v';
+    when 'message'     then v := 'public.room_messages_v';
+    when 'board'       then v := 'public.cm_boards_v';
+    when 'photo'       then v := 'public.gating_seats_v'; col := 'photo_id';
+    else return false;
+  end case;
+  if to_regclass(v) is null then return false; end if;
+  execute format('select exists (select 1 from %s where %I = $1)', v, col) into ok using p_id;
+  return coalesce(ok, false);
 end;
 $$;
 
@@ -361,9 +394,10 @@ $$;
 -- 신고
 create or replace function public.report_create(p_type text, p_id bigint, p_reason text, p_detail text) returns void
   language plpgsql security definer set search_path = public as $$
-declare uid uuid := public.social_uid(); who uuid; t record; n integer;
+declare m public.members := public.member_need(); uid uuid := m.user_id; who uuid; t record; n integer;
 begin
   perform public.social_rate('public.member_reports', 'reporter', uid, 10, 'reports');
+  if not public.social_target_visible(p_type, p_id) then raise exception 'not_found'; end if;
   who := public.social_target_author(p_type, p_id);
   if who = uid then raise exception 'own_target'; end if;
   insert into public.member_reports (reporter, target_type, target_id, target_user, reason, detail)
@@ -381,22 +415,23 @@ $$;
 -- 차단 — 글·댓글·말을 가리켜 그 글쓴이를 막는다(익명이어도 된다 — 누구인지는 서버만 안다).
 create or replace function public.block_by_target(p_type text, p_id bigint) returns void
   language plpgsql security definer set search_path = public as $$
-declare uid uuid := public.social_uid(); who uuid; lbl text;
+declare m public.members := public.member_need(); uid uuid := m.user_id; who uuid; lbl text; anon boolean := false;
 begin
+  if not public.social_target_visible(p_type, p_id) then raise exception 'not_found'; end if;
   who := public.social_target_author(p_type, p_id);
   if who = uid then raise exception 'own_target'; end if;
   if (select count(*) from public.member_blocks where blocker = uid) >= 200 then raise exception 'rate:blocks'; end if;
-  -- 익명 글이면 이름을 남기지 않는다(막은 사람이 목록에서 글쓴이를 알아내면 안 된다)
-  lbl := '익명';
-  if p_type in ('team_post', 'gating_post', 'message', 'photo') then
-    select coalesce(nickname, '익명') into lbl from public.members where user_id = who;
-  elsif p_type = 'post' then
-    select case when p.anon then '익명' else p.nickname end into lbl from public.cm_posts p where p.id = p_id;
+  if p_type = 'post' then
+    select p.anon, p.nickname into anon, lbl from public.cm_posts p where p.id = p_id;
   elsif p_type = 'comment' then
-    select case when c.anon then '익명' else c.nickname end into lbl from public.cm_comments c where c.id = p_id;
+    select c.anon, c.nickname into anon, lbl from public.cm_comments c where c.id = p_id;
+  else
+    select nickname into lbl from public.members where user_id = who;
   end if;
-  insert into public.member_blocks (blocker, blocked, label) values (uid, who, coalesce(lbl, '익명'))
-    on conflict (blocker, blocked) do nothing;
+  -- 익명 글이면 이름을 남기지 않는다(막은 사람이 목록에서 글쓴이를 알아내면 안 된다) · 그 차단은 익명 글에만 듣는다
+  if coalesce(anon, false) then lbl := '익명'; end if;
+  insert into public.member_blocks (blocker, blocked, label, via_anon) values (uid, who, coalesce(lbl, '익명'), coalesce(anon, false))
+    on conflict (blocker, blocked, via_anon) do nothing;
 end;
 $$;
 
@@ -447,6 +482,12 @@ create or replace function public.social_forget_me() returns void
   language plpgsql security definer set search_path = public as $$
 declare uid uuid := public.social_uid(); h record;
 begin
+  -- 🔴 이용 정지 중인 회원은 커뮤니티 기록을 지우지 못한다 — 회원 행(정지 · 학교 메일 해시)이 지워지면 같은 메일로 곧바로 다시 확인받는다(리뷰 2번 · 재현).
+  --    앱의 탈퇴는 이 함수가 실패해도 이어진다(장학금 프로필은 지워진다 · supabase-client.js) — 남는 것은 닉네임·학교와 정지 사실뿐이다.
+  if exists (select 1 from public.members where user_id = uid and status = 'suspended'
+             and (suspended_until is null or suspended_until >= now())) then
+    raise exception 'suspended';
+  end if;
   for h in select fn from public.social_forget_hooks order by fn::text loop
     execute format('select %s($1)', h.fn) using uid;
   end loop;
@@ -508,20 +549,23 @@ end;
 $$;
 
 -- 서류 확인 — 운영자. 승인하면 회원 행이 생긴다. 사진 지우기는 워커가 이어서 한다.
-create or replace function public.verify_doc_review(p_id bigint, p_ok boolean, p_reason text) returns text
+create or replace function public.verify_doc_review(p_id bigint, p_ok boolean, p_reason text, p_school text) returns text
   language plpgsql security definer set search_path = public as $$
-declare d public.verify_docs; path text;
+declare d public.verify_docs; path text; v_school text;
 begin
   perform public.social_service_only();
   select * into d from public.verify_docs where id = p_id for update;
   if not found then raise exception 'not_found'; end if;
   if d.status <> 'pending' then raise exception 'already_answered'; end if;
   path := d.file_path;
-  update public.verify_docs set status = case when p_ok then 'approved' else 'rejected' end,
+  -- 학생이 적은 학교 이름은 자유 글자다(「한국외대」) — 운영자가 사진을 보고 앱의 학교 이름으로 바로잡는다.
+  -- 안 맞으면 같은 학교인데 게시판이 갈라지고 「우리 학교만」·과팅 팀 규칙이 어긋난다(리뷰 16번).
+  v_school := coalesce(nullif(btrim(coalesce(p_school, '')), ''), d.school);
+  update public.verify_docs set status = case when p_ok then 'approved' else 'rejected' end, school = v_school,
     reason = nullif(btrim(coalesce(p_reason, '')), ''), reviewed_at = now(), file_path = null where id = p_id;
   if p_ok then
     insert into public.members (user_id, school, dept, verified_via, verify_until)
-      values (d.user_id, d.school, d.dept, 'doc', public.social_verify_until(current_date))
+      values (d.user_id, v_school, d.dept, 'doc', public.social_verify_until(current_date))
     on conflict (user_id) do update set
       school = excluded.school, dept = coalesce(public.members.dept, excluded.dept), verified_via = 'doc',
       verified_domain = null, verified_at = now(), verify_until = excluded.verify_until;
@@ -564,6 +608,10 @@ begin
                                       when 'suspend30' then now() + interval '30 days' else null end
       where user_id = r.target_user;
   end if;
+  -- 과팅 글을 내리면 그 글에 맡겨 둔 티켓을 전부 돌려준다(0013 · 내려간 글에 티켓이 묶이지 않게 — 리뷰 3번)
+  if r.target_type = 'gating_post' and p_action <> 'none' and to_regprocedure('public.gating_refund_post(bigint,text)') is not null then
+    perform public.gating_refund_post(r.target_id, 'hidden');
+  end if;
   -- 같은 것을 가리킨 신고는 함께 닫는다
   update public.member_reports set status = 'done', action = p_action, handled_at = now()
     where target_type = r.target_type and target_id = r.target_id and status = 'open';
@@ -587,12 +635,12 @@ create or replace view public.rooms_v with (security_barrier = true) as
     lm.body as last_body, lm.created_at as last_at, lm.id as last_id, (lm.sender = auth.uid()) as last_mine,
     (select count(*) from public.room_messages m
        where m.room_id = r.id and m.id > me.last_read_id and m.sender <> auth.uid() and m.status = 'open'
-         and not public.blocked_with(m.sender)) as unread
+         and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = m.sender) or (x.blocker = m.sender and x.blocked = auth.uid())))) as unread
   from public.rooms r
   join public.room_members me on me.room_id = r.id and me.user_id = auth.uid() and me.left_at is null
   left join lateral (
     select m.id, m.body, m.created_at, m.sender from public.room_messages m
-    where m.room_id = r.id and m.status = 'open' and not public.blocked_with(m.sender)
+    where m.room_id = r.id and m.status = 'open' and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = m.sender) or (x.blocker = m.sender and x.blocked = auth.uid())))
     order by m.id desc limit 1
   ) lm on true;
 
@@ -605,7 +653,26 @@ create or replace view public.room_messages_v with (security_barrier = true) as
   select m.id, m.room_id, m.sender_no, m.body, m.created_at, (m.sender = auth.uid()) as mine
   from public.room_messages m
   where public.in_room(m.room_id) and m.status = 'open'
-    and not public.blocked_with(m.sender);
+    and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = m.sender) or (x.blocker = m.sender and x.blocked = auth.uid())));
+
+-- 이 파일이 지금 쓰이고 있는가 — Storage 지우기 정책이 학생 권한으로 부른다('내 파일'에 대한 참/거짓만 돌려준다).
+-- 과팅 표·적립 표는 뒤 파일에서 생기므로 있을 때만 본다.
+create or replace function public.social_file_locked(p_name text) returns boolean
+  language plpgsql stable security definer set search_path = public as $$
+declare hit boolean := false;
+begin
+  if exists (select 1 from public.verify_docs d where d.file_path = p_name and d.status = 'pending') then return true; end if;
+  if to_regclass('public.earn_claims') is not null then
+    execute 'select exists (select 1 from public.earn_claims c where c.file_path = $1 and c.status = ''pending'')' into hit using p_name;
+    if hit then return true; end if;
+  end if;
+  if to_regclass('public.gating_profiles') is not null then
+    execute 'select exists (select 1 from public.gating_profiles g where g.photo_path = $1)' into hit using p_name;
+    if hit then return true; end if;
+  end if;
+  return false;
+end;
+$$;
 
 -- ------------------------------------------------------------
 -- 6. 저장소(Storage) — 비공개 통 하나
@@ -626,9 +693,12 @@ create policy "social 자기 폴더에 올리기" on storage.objects for insert 
 drop policy if exists "social 자기 파일 읽기" on storage.objects;
 create policy "social 자기 파일 읽기" on storage.objects for select to authenticated
   using (bucket_id = 'social-private' and (storage.foldername(name))[2] = auth.uid()::text);
+-- 🔴 지금 쓰이고 있는 사진(과팅 프로필에 걸린 것 · 심사를 기다리는 서류·증빙)은 지우지 못한다.
+--    지울 수 있으면 운영자가 확인한 사진을 지우고 **같은 이름으로 다른 사진**을 올려 확인 없이 바꿔치기한다(리뷰 4번).
+--    사진을 바꾸려면 새 이름으로 올리고 프로필을 저장한다 — 그러면 다시 확인을 기다린다(0013 gating_profile_save).
 drop policy if exists "social 자기 파일 지우기" on storage.objects;
 create policy "social 자기 파일 지우기" on storage.objects for delete to authenticated
-  using (bucket_id = 'social-private' and (storage.foldername(name))[2] = auth.uid()::text);
+  using (bucket_id = 'social-private' and (storage.foldername(name))[2] = auth.uid()::text and not public.social_file_locked(name));
 
 -- ------------------------------------------------------------
 -- 7. 권한 — 🔴 이 블록이 유일한 문이다(머리말 ②)
@@ -663,10 +733,10 @@ declare
   client_fns text[] := array['member_me', 'member_set_profile', 'verify_doc_submit', 'report_create',
     'block_by_target', 'block_remove', 'room_send', 'room_read', 'room_leave', 'social_forget_me'];
   -- 창이 부른다 — '나'에 대한 참/거짓·내 학교만 돌려준다(위 도우미 절의 🔴)
-  view_fns text[] := array['my_school', 'blocked_with', 'in_room', 'i_am_member'];
+  view_fns text[] := array['my_school', 'in_room', 'i_am_member', 'social_file_locked'];
   -- 서버만 (도우미 포함)
   server_fns text[] := array['social_uid', 'social_service_only', 'social_verify_until', 'is_member', 'member_need',
-    'is_blocked_pair', 'is_room_member', 'social_has_contact', 'social_rate', 'social_target',
+    'is_blocked_pair', 'is_blocked_item', 'social_target_visible', 'is_room_member', 'social_has_contact', 'social_rate', 'social_target',
     'social_target_author', 'social_touch', 'room_open', 'room_add', 'member_verify_mail', 'verify_doc_review',
     'member_set_adult', 'mod_resolve'];
   f record;

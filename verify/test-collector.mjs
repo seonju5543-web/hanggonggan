@@ -21314,10 +21314,16 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
   eq('  🔴 학교 이름을 보내는 곳은 서류 확인 하나뿐(운영자가 사진과 대조한다) · 성별은 과팅 프로필 첫 저장에만',
     [[...all.matchAll(/\('([a-z_]+)', \{[^}]*p_school:/g)].map((m) => m[1]), [...all.matchAll(/\('([a-z_]+)', \{[^}]*p_gender:/g)].map((m) => m[1])], [['verify_doc_submit'], ['gating_profile_save']]);
   eq('  서버가 준 오류의 details 를 화면에 옮기지 않는다(운영 원칙 10 — 실패한 행이 통째로 들어 있다)', /\.details\b/.test(all), false);
-  eq('  표에 직접 쓰지 않는다 — 쓰기는 전부 서버 함수(scRpc) · PATCH·DELETE·표로 가는 POST 가 없다',
-    [/method: '(PATCH|DELETE|PUT)'/.test(all), [...all.matchAll(/sbAuthed\('\/rest\/v1\/(?!rpc\/)[^']*',\s*\{\s*method: 'POST'/g)].length], [false, 0]);
-  eq('  사진은 올리기 전에 기기에서 다시 그린다(위치 정보가 떨어진다) — 올리는 길은 scUpload 하나',
-    [/async function scUpload\(area, file\) \{\s*const blob = await scShrinkImage\(file\);/.test(core), (all.match(/storage\/v1\/object\/social-private\//g) || []).length], [true, 1]);
+  eq('  표에 직접 쓰지 않는다 — 쓰기는 전부 서버 함수(scRpc) · PATCH·PUT·표로 가는 POST 가 없다 · DELETE 는 내 사진 지우기 한 곳뿐(scDeleteFile — 저장소 주소로만)',
+    [/method: '(PATCH|PUT)'/.test(all), [...all.matchAll(/sbAuthed\('\/rest\/v1\/(?!rpc\/)[^']*',\s*\{\s*method: 'POST'/g)].length,
+      (all.match(/method: 'DELETE'/g) || []).length, /async function scDeleteFile\(path\) \{[^}]*?path\.split\('\/'\)\[1\] !== scMyId\(\)\) return false;[\s\S]{0,160}?sbUrl\('\/storage\/v1\/object\/social-private\/' \+ path\), \{\s*method: 'DELETE'/.test(core)],
+    [false, 0, 1, true]);
+  eq('  사진은 올리기 전에 기기에서 다시 그린다(위치 정보가 떨어진다) — 올리는 길은 scUpload 하나(저장소에 POST 하는 곳이 그 함수뿐)',
+    [/async function scUpload\(area, file\) \{\s*const blob = await scShrinkImage\(file\);/.test(core),
+      [...all.matchAll(/sbUrl\('\/storage\/v1\/object\/social-private\/' \+ path\), \{\s*method: 'POST'/g)].length, (all.match(/storage\/v1\/object\/social-private\//g) || []).length], [true, 1, 2]);
+  eq('  탈퇴는 행을 지운 **뒤에** 사진을 지운다(그 전에는 서버가 쓰이는 사진을 못 지우게 막는다) · 과팅 자리의 신고는 프로필 번호(photo)로',
+    [/const res = await scRpc\('social_forget_me'\);[\s\S]{0,260}?if \(res\.ok\) await scDeleteMyFiles\(\);/.test(core), /data-sc="report" data-type="photo" data-id="\$\{s\.photo_id\}"/.test(parts['social-gating.js']), /data-type="gating_post"/.test(parts['social-gating.js'])],
+    [true, true, false]);
   /* ⑤ 앱 쪽 갈고리가 제자리에 있다 */
   {
     const prep = rd('app-prep.js'), cli = rd('supabase-client.js'), act = rd('app-activities.js'), sheet = rd('app-sheet.js');

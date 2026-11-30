@@ -704,7 +704,14 @@ async function admin(request, env, url, path) {
   if (!fn) return json({ error: 'not_found' }, 404);
   const id = idOf(body.id);
   if (id === null || typeof body.ok !== 'boolean') return json({ error: 'bad_request' }, 400);
-  return adminReview(env, fn, { p_id: id, p_ok: body.ok, p_reason: reasonOf(body.reason) });
+  const args = { p_id: id, p_ok: body.ok, p_reason: reasonOf(body.reason) };
+  /* 서류 확인 — 운영자가 사진을 보고 바로잡은 학교 이름(없으면 null = 학생이 적은 그대로). 학생이 적는 칸은 자유 글자라
+     「한국외대」처럼 적히면 같은 학교인데 게시판이 갈라진다(2026-11-30 독립 리뷰 16번). DB 함수가 인자 넷을 이름으로 받는다. */
+  if (path === '/admin/doc') {
+    const school = body.school == null ? '' : String(body.school).trim().slice(0, 40);
+    args.p_school = school.length >= 2 ? school : null;
+  }
+  return adminReview(env, fn, args);
 }
 
 /* ---------------- ⑤ 매칭: 짝 고르기 (순수 함수) ----------------

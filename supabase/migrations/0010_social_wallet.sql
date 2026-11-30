@@ -452,7 +452,8 @@ begin
   end;
   -- 한 사람이 한 달에 받는 초대 적립은 열 번까지
   if (select count(*) from public.member_invites where inviter = who and created_at > now() - interval '30 days') <= 10 then
-    perform public.earn_grant(who, 'invite', m.user_id::text);
+    -- 장부의 ref 는 초대한 사람이 읽는다 — 초대받은 사람의 계정 번호를 그대로 적지 않는다(리뷰 14번)
+    perform public.earn_grant(who, 'invite', md5(m.user_id::text));
   end if;
 end;
 $$;

@@ -315,17 +315,18 @@ function serve(dir, cfg) {
   const blob12 = await page.getAttribute(`${card('docs:12')} img`, 'src');
   await page.click(`${card('docs:12')} [data-act="ok"]`);
   ok(await gone(card('docs:12')), '승인하면 카드가 사라진다');
-  ok(same(lastPost('/admin/doc').body, { id: 12, ok: true, reason: '' }), '  POST /admin/doc {id, ok:true, reason:""} — 번호는 받은 꼴(숫자) 그대로', lastPost('/admin/doc').body);
+  ok(same(lastPost('/admin/doc').body, { id: 12, ok: true, reason: '', school: '경희대학교' }), '  POST /admin/doc {id, ok:true, reason:"", school} — 번호는 받은 꼴(숫자) 그대로 · 학교 이름을 안 고쳤으면 학생이 적은 그대로', lastPost('/admin/doc').body);
   ok(await count('docs') === 2, '  건수가 줄어든다', await count('docs'));
   ok(!(await blobAlive(blob12)), '🔴 심사를 보내 카드가 사라지면 보던 사진(blob)도 버려진다');
   {
     const sent = await quiet(() => page.click(`${card('docs:11')} [data-act="reject"]`));
     ok(sent === 0 && await page.isVisible(`${card('docs:11')} [data-err]`) && /이유를 적어 주세요/.test(await page.textContent(`${card('docs:11')} [data-err]`)), '🔴 이유 없이 돌려보내기 — 요청이 안 나가고 이유를 적으라고 알린다(서류)', sent);
     ok(await page.locator(card('docs:11')).count() === 1, '  카드는 그대로 있다');
+    await page.fill(`${card('docs:11')} [data-school]`, '  한국외대 → 한국외국어대학교 ');
     await page.fill(`${card('docs:11')} [data-reason]`, '  사진이 흐려서 이름이 안 보여요  ');
     await page.click(`${card('docs:11')} [data-act="reject"]`);
     ok(await gone(card('docs:11')), '이유를 적으면 돌려보내진다');
-    ok(same(lastPost('/admin/doc').body, { id: 11, ok: false, reason: '사진이 흐려서 이름이 안 보여요' }), '  POST /admin/doc {id, ok:false, reason} — 앞뒤 빈칸은 뗀다', lastPost('/admin/doc').body);
+    ok(same(lastPost('/admin/doc').body, { id: 11, ok: false, reason: '사진이 흐려서 이름이 안 보여요', school: '한국외대 → 한국외국어대학교' }), '  POST /admin/doc {id, ok:false, reason, school} — 앞뒤 빈칸은 뗀다 · 운영자가 바로잡은 학교 이름이 함께 간다(리뷰 16번)', lastPost('/admin/doc').body);
   }
 
   /* ── ⑤-2 적립 심사 ───────────────────────────────────────── */
