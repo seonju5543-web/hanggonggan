@@ -34,6 +34,9 @@ export async function aiAsksGate(eq) {
     A.aiDocOf({ sections: [{ title: 't', guide: 'g', quote: '원문에 없음', blanks: [] }] }, { source: src, asks: [{ src: 0 }], profileKeys: [] }),
     A.aiDocOf({ sections: [] }, { source: src }), A.aiDocOf(null, { source: src }),
   ], [['profile:studentId', null, null, 'ask:0'], null, null, null]);
+  eq('aiDoc — 긴 글 칸(fill 「write」)은 그대로 남긴다(앱이 글 칸으로 그린다 · 2026-12-01 승인 시안 「지원 동기」)',
+    A.aiDocOf({ sections: [{ title: '지원 동기', guide: '500자 이내', quote: '직전 학기 12학점 이상', blanks: [{ label: '지원 동기', fill: 'write' }] }] }, { source: src }).sections[0].blanks, [{ label: '지원 동기', fill: 'write' }]);
+  eq('  지시문이 긴 글 칸(write)을 말한다', /「write」/.test(A.askRules({ dorm: '기숙사 입사' })), true);
   eq('  normLine — 공백만 접는다', A.normLine('  가 \n 나\t다 '), '가 나 다');
 
   /* applyReview 배선 — 카드 항목에 asks·aiDoc 이 실린다 */
@@ -156,8 +159,8 @@ export async function aiDocGate(eq) {
   const heads = (t) => t.sections.map((x) => x.heading);
   const plain = eng.buildPrepTemplate({ ...base, cardRead: { eligibility: lines, asks } });
   const withAi = eng.buildPrepTemplate(base);
-  eq('aidoc-sections — 「신청 개요」 다음에 AI 절이 들어가고 지금 절은 하나도 안 빠진다',
-    heads(withAi), [heads(plain)[0], '수학 계획', '추천인', ...heads(plain).slice(1)]);
+  eq('aidoc-sections — 「신청 개요」 다음에 AI 절이 들어가고 · 장학금용 기본 절 셋은 빠지고(12-01 승인 시안 — 아래 aidoc-drops-generic) · 나머지 절은 그대로',
+    heads(withAi), [heads(plain)[0], '수학 계획', '추천인', ...heads(plain).slice(1).filter((h) => !['지원 동기 및 신청 사유', '학업 및 활동 요약', '향후 계획'].includes(h))]);
   const sec = withAi.sections[1];
   eq('  AI 절 — 안내는 절 설명 줄 · 학번은 학적정보로(auto) · 질문 칸은 그 질문의 보기로 고르기(잘 모르겠어요 빼고) · 나머지는 빈 글 칸',
     [sec.note, sec.fields.map((f) => [f.label, f.type, f.auto || null, f.options || null])],
@@ -166,6 +169,18 @@ export async function aiDocGate(eq) {
   eq('aidoc-written-keeps — 그 공고에 쓰던 답(formAns)이 있으면 AI 절 없이(쓰던 문서는 바꾸지 않는다) · 다른 공고의 답은 상관없다',
     [eng.aiDocFor(base, [{ id: 'x1', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x2', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x1' }])], [null, true, true]);
   eq('  카드에 aiDoc 이 없거나 절이 비면 null', [eng.aiDocFor({ ...base, cardRead: { eligibility: lines } }, []), eng.aiDocFor({ ...base, cardRead: { aiDoc: { sections: [] } } }, []), eng.aiDocFor({ id: 'z' }, [])], [null, null, null]);
+  /* 2026-12-01 승인 시안(docs/designs/mockups/ai-doc-activities.html · 개발자 「ㅇㅇ」) — AI 문서가 있으면 장학금용 기본 절 셋을 뺀다(장학·활동 둘 다 · AI 「지원 동기」와 겹친다) ·
+     긴 글 칸(write)은 키워드 칩 없는 빈 글 칸 · 활동 문서의 둘째 줄은 활동 말투 */
+  const GENERIC = ['지원 동기 및 신청 사유', '학업 및 활동 요약', '향후 계획'];
+  eq('aidoc-drops-generic — AI 문서가 없으면 기본 절 셋이 있고 · 있으면 셋 다 없다(나머지 절은 그대로)',
+    [GENERIC.filter((h) => heads(plain).includes(h)).length, GENERIC.filter((h) => heads(withAi).includes(h)).length, heads(withAi).slice(-2)], [3, 0, heads(plain).slice(-2)]);
+  const wDoc = { sections: [{ title: '지원 동기', guide: 'ESG 서포터즈에 지원하는 이유를 500자 이내로 씁니다.', quote: 'x', blanks: [{ label: '지원 동기', fill: 'write' }] }] };
+  const wSec = eng.buildPrepTemplate({ ...base, cardRead: { ...base.cardRead, aiDoc: wDoc } }).sections[1];
+  eq('aidoc-write — 긴 글 칸은 글 칸(textarea) 하나 · 묻는 말은 그 절의 안내 · 키워드 칩이 붙는 갈래(kind)가 아니다',
+    wSec.fields.map((f) => [f.type, f.q, f.kind || null]), [['textarea', 'ESG 서포터즈에 지원하는 이유를 500자 이내로 씁니다.', null]]);
+  const actTpl = eng.buildPrepTemplate({ ...base, id: 'act:https://e.org/1', activity: true, cardRead: { ...base.cardRead, aiDoc: wDoc } });
+  eq('aidoc-activity-lead — 활동 문서의 둘째 줄은 활동 말투(시안 ③) · 머리말(PREP_TAG)은 장학과 같다',
+    [actTpl.lead, actTpl.tag === withAi.tag], ['활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로', true]);
   const notes = { sections: [{ title: '추천인', guide: '지도교수 추천을 받습니다', quote: '지도교수 추천', blanks: [] }] };
   eq('aidoc-notes-only — 안내 절만 있는 AI 문서(채울 칸 없음)는 쓰던 학생에게도 그대로(답이 안 바뀐다 · 개발자 지시 12-01)',
     !!eng.aiDocFor({ ...base, cardRead: { ...base.cardRead, aiDoc: notes } }, [{ id: 'x1', formAns: { grade: '3' } }]), true);

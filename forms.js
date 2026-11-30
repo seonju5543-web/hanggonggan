@@ -627,6 +627,7 @@ const PREP_LEADS = {
   unknown: '공고에 낼 내용을 정리합니다 — 제출은 공고가 정한 방법으로',
   kosaf: '재단 접수 공고 — 선발 공고문의 서식·방법에 맞춰 옮겨 적을 내용을 정리합니다',
 };
+const PREP_LEAD_ACTIVITY = '활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로';   // 대외활동·공모전 지원문서의 둘째 줄(2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html)
 /* 지원 자격 줄 → 학생이 스스로 확인하는 체크 항목(판정이 아니다 · 너무 긴 줄·조각 줄은 뺀다 · 여섯 줄까지) */
 function prepEligOptions(sch) {
   const lines = (sch.eligibilityLines || []).map((l) => String(l || '').replace(/\s+/g, ' ').trim());
@@ -661,7 +662,8 @@ function aiDocFor(sch, apps) {
   if (answers.some((a) => Object.keys(a).some((k) => /^ai\d+_/.test(k)))) return d;
   return answers.length ? null : d;
 }
-/* AI 절 → 문서 절 — 빈칸: 학적정보(profile:<칸>)는 자동 채움(auto) · 질문 답(ask:<n>)은 그 질문의 보기 고르기(잘 모르겠어요 빼고) · 나머지는 학생이 쓰는 칸 */
+/* AI 절 → 문서 절 — 빈칸: 학적정보(profile:<칸>)는 자동 채움(auto) · 질문 답(ask:<n>)은 그 질문의 보기 고르기(잘 모르겠어요 빼고) · 긴 글(write)은 글 칸 · 나머지는 학생이 쓰는 한 줄 칸.
+   🔴 긴 글 칸에 kind:'story' 를 달지 않는다(2026-12-01 승인 시안) — 그 갈래는 장학금용 키워드 칩(「장학금이 필요한 사정 · 등록금 부담」)을 붙인다 */
 function aiDocSections(sch, d) {
   const asks = (sch.cardRead && sch.cardRead.asks) || [];
   return d.sections.map((sec, si) => ({
@@ -669,6 +671,7 @@ function aiDocSections(sch, d) {
     note: sec.guide || '',
     fields: (sec.blanks || []).map((b, bi) => {
       const id = `ai${si + 1}_${bi + 1}`;
+      if (b.fill === 'write') return { id, label: b.label, type: 'textarea', q: sec.guide || b.label };
       const pk = /^profile:(\w+)$/.exec(b.fill || '');
       if (pk) return { id, label: b.label, type: 'text', q: b.label, auto: pk[1] };
       const qa = /^ask:(\d+)$/.exec(b.fill || '');
@@ -698,13 +701,15 @@ function buildPrepTemplate(sch) {
   ];
   const ad = aiDocFor(sch, (typeof state !== 'undefined' && state && state.applications) || []);   // 6-2 AI 절(쓰던 문서면 null)
   if (ad) sections.push(...aiDocSections(sch, ad));
+  /* 🔴 AI 문서가 있으면 장학금용 기본 절 셋(지원 동기 및 신청 사유 · 학업 및 활동 요약 · 향후 계획)을 넣지 않는다(2026-12-01 승인 시안 · 장학·활동 둘 다) —
+     AI 가 그 공고를 읽고 짠 절(「지원 동기」 등)과 겹치고, 활동 글에 「이 장학금에 지원하는 동기」가 붙는다. 공고가 이름 붙여 요구한 작성형 서류 절은 그대로 */
   if (writeDocs.length) {
     /* 공고가 이름 붙여 요구한 작성형 서류마다 절 하나 — 절 이름은 원문 서류 이름 그대로 */
     writeDocs.forEach((w, i) => sections.push({
       heading: w.doc,
       fields: [{ id: `write${i + 1}`, label: w.doc, type: 'textarea', kind: 'story', q: w.q }],
     }));
-  } else {
+  } else if (!ad) {
     sections.push(
       {
         heading: '지원 동기 및 신청 사유',
@@ -753,7 +758,7 @@ function buildPrepTemplate(sch) {
     docName: `지원문서_${(sch.name || '').replace(/[^가-힣a-zA-Z0-9]/g, '').slice(0, 24) || '장학금'}`,
     org: sch.provider || '',
     tag: PREP_TAGS[kind],
-    lead: PREP_LEADS[kind],
+    lead: sch.activity && kind === 'unknown' ? PREP_LEAD_ACTIVITY : PREP_LEADS[kind],   // 활동 글은 활동 말투(시안 ③) — 접수 방법을 읽은 갈래(메일·포털 등)는 그 문장 그대로
     prepKind: kind,
     unofficial: true,
     pledge: '위 내용은 사실과 다름이 없습니다.',

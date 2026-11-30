@@ -50,6 +50,7 @@ export function aiDocOf(raw, { source = '', asks = [], profileKeys = PROFILE_KEY
   const secs = raw && Array.isArray(raw.sections) ? raw.sections : [];
   const fillOf = (f) => {
     const s = String(f || '').trim();
+    if (s === 'write') return 'write';   // 긴 글 칸(지원 동기·자기소개 등) — 앱이 글 칸으로 그린다(forms.js aiDocSections · 2026-12-01 승인 시안)
     const p = /^profile:(\w+)$/.exec(s);
     if (p) return profileKeys.includes(p[1]) ? s : null;
     const q = /^ask:(\d+)$/.exec(s);
@@ -76,6 +77,6 @@ export function askRules(traitLabel = {}, who = '지원 자격') {
    물을 줄이 없으면 빈 목록.
 6. aiDoc — 첨부 가운데 신청 양식(form·mixed)이 **없을 때만** 학생이 제출할 자체 제작 문서의 뼈대 sections. 있으면 sections 를 빈 목록으로.
    - 절마다 title(절 이름) · guide(무엇을 쓰라는지 원문에 근거한 안내 한두 문장) · quote(그 근거가 된 원문 문장 그대로) · blanks(채울 칸: label 과 fill)
-   - fill: 학적정보면 「profile:칸」(칸 = ${PROFILE_KEYS.join('·')}) · 위 asks 의 답으로 채울 칸이면 「ask:번호」(0부터) · 학생이 직접 쓸 칸이면 빈 글자
-   - 🔴 원문에 없는 서류·항목·분량을 지어내지 않습니다. 자기소개서·학업계획서처럼 글을 쓰는 서류는 앱에 이미 쓰는 칸이 있으니 절 이름과 안내만 냅니다.`;
+   - fill: 학적정보면 「profile:칸」(칸 = ${PROFILE_KEYS.join('·')}) · 위 asks 의 답으로 채울 칸이면 「ask:번호」(0부터) · 학생이 긴 글을 쓰는 칸(지원 동기·자기소개·활동 계획 등)이면 「write」 · 짧게 적는 칸이면 빈 글자
+   - 🔴 원문에 없는 서류·항목·분량을 지어내지 않습니다. 글을 쓰는 서류(자기소개서·지원 동기 등)는 그 절에 「write」 칸 하나를 두고(label = 쓸 글의 이름), 분량·쓸 내용은 guide 에 원문대로 적습니다.`;
 }

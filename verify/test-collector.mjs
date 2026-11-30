@@ -17966,10 +17966,10 @@ module.exports = class Anthropic {
     const h16 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
     eq('⓪ 4번 지시문(SYSTEM)과 카드 규칙(CARD_RULES)이 바이트까지 그대로다', [h16(CR.SYSTEM), h16(CR.CARD_RULES)], ['8f0be3fb63149028', 'ecc5622301936bfa']);
     /* 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(할 일 5·6 · collector/ai-asks.mjs askRules · 설계 docs/designs/ai-click-questions.md). 검토한 공고를 한 번씩 돈 내고 다시 본다 — 개발자 「켜」 뒤에만 기본 브랜치에 */
-    eq('  6번 지시문(SYSTEM)이 바이트까지 그대로다', h16(FR.SYSTEM), '73bc776500ccc287');
+    eq('  6번 지시문(SYSTEM)이 바이트까지 그대로다', h16(FR.SYSTEM), '87f56c8df1218a04');
     eq('  원문 해시(sourceHash) — 인자를 하나만 주면 장학금 지시문으로 센다(조회수 숫자는 뗀다)', CR.sourceHash('고정 원문 — 활동 관문 0\n조회수 12'), '27f7d5167dc8c975');
     eq('  검토 해시(reviewHash) — 인자 넷이면 장학금 지시문으로 센다',
-      FR.reviewHash('고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]), '96e5622b4d9cd85a');   // 6-2 지시문이 바뀌어 같이 바뀜(2026-11-30)
+      FR.reviewHash('고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]), '4647220c991f7eda');   // 6-2 지시문이 바뀌어 같이 바뀜(2026-11-30)
   }
 
   /* ── 대외활동 유료 관문 ① 원문 글자 저장 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-2) ──
@@ -18358,7 +18358,7 @@ module.exports = class Anthropic {
     const SCH_FR = ['data/card-read.json', 'collector/final-review.json', 'collector/final-review-ledger.json'];
     eq('① 검토 지시문은 활동용이 따로다(ACT_REVIEW_SYSTEM) — 활동 카드 규칙 한 벌을 담는다(4번과 6번이 같은 말) · 장학금 검토 지시문과 다른 글자 · 🔴 바꾸면 열려 있는 활동 글을 전부 돈 내고 다시 본다(아래 값은 일부러 고칠 때만 바꾼다)',
       [String(AC.ACT_REVIEW_SYSTEM || '').includes(AC.ACT_CARD_RULES), AC.ACT_REVIEW_SYSTEM !== FR.SYSTEM, /장학금 공고의 최종 검토자/.test(String(AC.ACT_REVIEW_SYSTEM)), /대외활동·공모전/.test(String(AC.ACT_REVIEW_SYSTEM)), h16(AC.ACT_REVIEW_SYSTEM)],
-      [true, true, false, true, '9acde9af125db732']);   // 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(askRules · 「켜」 뒤에만 기본 브랜치에)
+      [true, true, false, true, 'a4f8b5c20e0c1575']);   // 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(askRules · 「켜」 뒤에만 기본 브랜치에)
     const rhArgs = ['고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]];
     eq('  검토 해시는 지시문 둘(검토 지시문 · 카드 지시문)을 인자로 받는다 — 안 주면 장학금 것(위 ⓪ 의 값) · 활동 것은 장학금 지시문 어느 쪽에도 기대지 않는다(장학금 지시문을 고쳐도 활동 글을 다시 사지 않는다)',
       [FR.reviewHash(...rhArgs) === FR.reviewHash(...rhArgs, FR.SYSTEM, CR.SYSTEM), FR.reviewHash(...rhArgs, AC.ACT_REVIEW_SYSTEM, AC.ACT_SYSTEM) === FR.reviewHash(...rhArgs),
