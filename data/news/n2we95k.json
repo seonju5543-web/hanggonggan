@@ -1,7 +1,19 @@
 {
  "school": "동국대학교 WISE캠퍼스",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "교내 공사(급수배관 및 도로포장) 관련 교통 통제 계획 안내",
+   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521399",
+   "postedAt": "2026-11-30",
+   "postId": "521399",
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "src": "b8e598c1",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/692b478f4f8d1588.webp",
+   "desc": "1. 공사 일정 공사 기간 공사 구역 도로 포장 백주년기념관 주변 도로 급수 배관 원효관 주변 도로 ~ 후문 도로"
+  },
   {
    "title": "2026학년도 학과동아리 활성화 지원사업 안내",
    "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521390",
