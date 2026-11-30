@@ -6,7 +6,7 @@
  "updatedAt": "2026-11-30",
  "gate": {
   "name": "가톨릭대학교 성심교정",
-  "address": "경기도 부천시 원미구 지봉로 43",
+  "address": "경기도 부천시 원미구 역곡동 43-1",
   "lat": 37.486253,
   "lng": 126.801699
  },
@@ -20,70 +20,1253 @@
   }
  ],
  "counts": {
-  "cafe": 0,
-  "food": 2,
-  "bar": 0
+  "cafe": 15,
+  "food": 24,
+  "bar": 15
  },
  "cats": {
-  "cafe": [],
-  "food": [
+  "cafe": [
    {
-    "id": "p2z3y08",
-    "name": "크라이치즈버거 역곡점",
-    "category": "음식점>양식>햄버거",
-    "address": "경기도 부천시 원미구 지봉로34번길 19",
+    "id": "p1wfaf4m",
+    "name": "카페 오르다",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 부천시 원미구 지봉로 46 백호빌딩 2층 카페 오르다",
     "tel": "",
-    "link": "https://www.crycheeseburger.com/",
-    "lat": 37.485433,
-    "lng": 126.806039,
-    "dist": 394,
+    "link": "https://www.instagram.com/cafe_5rda",
+    "lat": 37.485893,
+    "lng": 126.804892,
+    "dist": 285,
     "desc": "",
     "reviews": {
-     "blog": 1135,
-     "cafe": 49,
-     "latest": "2026-11-19"
+     "blog": 4452871,
+     "cafe": 8566193,
+     "latest": "2026-11-30"
     },
-    "studentPosts": 12,
+    "studentPosts": 0,
     "zone": "gate",
     "tags": [
      {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 6,
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
       "q": [
        {
-        "text": "가성비 수제버거 '크라이치즈버거'",
-        "url": "https://blog.naver.com/oh_today_/224449514616",
-        "date": "2026-10-21",
+        "text": "부산 사상 크리스마스 카페 오르디 디저트 맛집 주차 눈 내리는 시",
+        "url": "https://blog.naver.com/psybobo11/224498502033",
+        "date": "2026-11-30",
         "src": "블로그"
        },
        {
-        "text": "콜키지 프리 가성비 횟집 초장집 환상의",
-        "url": "https://blog.naver.com/silversh85/224474283153",
-        "date": "2026-11-19",
+        "text": "메뉴판 디저트 맛집 카페답게 베이커리 종류들이 눈길이 확 가더라구요",
+        "url": "https://blog.naver.com/wkehddlsp/224475616679",
+        "date": "2026-11-14",
         "src": "블로그"
        },
        {
-        "text": "가성비최고 수제버거 맛집 크라이치즈버거 역곡점",
-        "url": "https://blog.naver.com/hwajwj77/221761423292",
-        "date": "2020-01-06",
+        "text": "부산 애견동반 카페 오르디 | 케이크 맛집부터 눈 내리는 스노우타",
+        "url": "https://blog.naver.com/iin007/224487591936",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "나트랑 시내 투어하면서 무조건 들러야 하는 감성 카페 올라카페(OLA Cafe)에 다녀왔어요 여름 나트랑 날씨가 워낙 덥다 보니 중간중간 시원…",
+        "url": "https://blog.naver.com/giibee22/224483939417",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "올라카페 가셔서 겆다가 충전이 필요할때 사진도찍고 잠시 쉬었다가 가시면 좋을것 같아요~~~~ 분위기도 너무너무",
+        "url": "https://cafe.naver.com/zzop/4232024",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대형카페라 연말 데이트 코스로 추천하는곳이랍니다ㅎㅎ 01",
+        "url": "https://blog.naver.com/hygea2030/224492199505",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트 장소추천",
+        "url": "https://blog.naver.com/chanran_1215/224493691667",
+        "date": "2026-11-26",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "가성비가 좋다는 글이 많아요",
+    "summary": "디저트가 유명하고 콘센트 자리가 있다는 글이 있어요",
     "score": {
-     "total": 79,
+     "total": 75,
+     "parts": {
+      "pop": 33,
+      "fit": 17,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pzdpqyi",
+    "name": "밀다",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 부천시 원미구 지봉로 71 Millda",
+    "tel": "",
+    "link": "https://www.instagram.com/millda_bakery/",
+    "lat": 37.487131,
+    "lng": 126.80722,
+    "dist": 497,
+    "desc": "",
+    "reviews": {
+     "blog": 10211700,
+     "cafe": 3961981,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "옥련동 20년차 주민이 알려주는 밀우 웨이팅 꿀팁부터 주차 정보까",
+        "url": "https://blog.naver.com/ssm6442/224494908031",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "기장에 점심 먹으러 갔다가 식당에 대기가 있어서",
+        "url": "https://blog.naver.com/yoni___kim/224484388319",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 송도 케이크 맛집 밀우 평일 웨이팅 내돈내산 후기",
+        "url": "https://blog.naver.com/little_lotte/224483050695",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "안녕하세요 :) 오늘은 고등학생 때부터 자주 다니던 옥련동 케이크 맛집 밀우에 다녀왔어요",
+        "url": "https://blog.naver.com/ssm6442/224494908031",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[인천연수구 카페] 인스타에서 핫한 찰리케이크 맛집",
+        "url": "https://blog.naver.com/jiully_/224489988728",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 송도 케이크 맛집 밀우 평일 웨이팅 내돈내산 후기",
+        "url": "https://blog.naver.com/little_lotte/224483050695",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 67,
      "parts": {
       "pop": 35,
       "fit": 7,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pg8nofz",
+    "name": "카공족 역곡역점",
+    "category": "카페,디저트>스터디카페",
+    "address": "경기도 부천시 원미구 부일로 719 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/cagongzok_official",
+    "lat": 37.485471,
+    "lng": 126.809763,
+    "dist": 717,
+    "desc": "",
+    "reviews": {
+     "blog": 104,
+     "cafe": 3,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 28,
+      "q": [
+       {
+        "text": "[내돈내산] 역곡역 카공족 후기｜24시간 5,900원 카페형 공부 공간",
+        "url": "https://blog.naver.com/www456852/224468474884",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "매장이 넓고 깔끔하고 카공좌석까지 있는곳이라서 추천드려요",
+        "url": "https://blog.naver.com/jeonzzini/224496167863",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "버거리 큰아들이 수능준비로 카공족에서 공부를 하다보니 점심을 먹기위해 근방으로갔다가 버거리 햄버거집이보이네요~ 웬지있어보이는 햄버거집",
+        "url": "https://blog.naver.com/imgamer/224461110099",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 6,
+      "q": [
+       {
+        "text": "그래도 대체로 조용하고 집중도 잘 됩니다",
+        "url": "https://blog.naver.com/korea_traveler/224359645823",
+        "date": "2026-07-27",
+        "src": "블로그"
+       },
+       {
+        "text": "모퉁이돌마을카페 주택을 개조한 북카페 스타일로 조용한 분위기를 선호하는 '카공족'에게",
+        "url": "https://blog.naver.com/ohhyoc/224236153748",
+        "date": "2026-03-31",
+        "src": "블로그"
+       },
+       {
+        "text": "카페 밀다 역곡｜가톨릭대 근처 예쁘고 조용한 카페 찾음｜역곡역",
+        "url": "https://blog.naver.com/okmamang/224414714589",
+        "date": "2026-09-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "[내돈내산] 역곡역 카공족 후기｜24시간 5,900원 카페형 공부 공간",
+        "url": "https://blog.naver.com/www456852/224468474884",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡 24시간 5,900원 스터디카페 솔직한 이용후기 (카공족 역곡역점)",
+        "url": "https://blog.naver.com/giverseok/224241831267",
+        "date": "2026-04-05",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 공부 가능한 곳",
+        "url": "https://blog.naver.com/korea_traveler/224359645823",
+        "date": "2026-07-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 4,
+      "q": [
+       {
+        "text": "매장이 넓고 깔끔하고 카공좌석까지 있는곳이라서 추천드려요",
+        "url": "https://blog.naver.com/jeonzzini/224496167863",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역점은 역이랑도 가깝고 매장이 전체적으로 넓고",
+        "url": "https://blog.naver.com/go_everywhere/224280646633",
+        "date": "2026-05-10",
+        "src": "블로그"
+       },
+       {
+        "text": "좌석도 넓고 카공하기도 좋아서 역곡 카페 찾으시는 분들 추천드려요 :) #사이에커피 #역곡카공 #역곡휘낭시에 #역곡후르츠산도 #서이추 #서이추…",
+        "url": "https://blog.naver.com/qkrekdms0628/224424264894",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "혹시 카페에서 카공하실 때 콘센트 좌석을 찾느라 시간을 쓰셨나요",
+        "url": "https://blog.naver.com/cagongzok_official/224245750772",
+        "date": "2026-04-08",
+        "src": "블로그"
+       },
+       {
+        "text": "콘센트 많은 카",
+        "url": "https://blog.naver.com/okmamang/224441925985",
+        "date": "2026-10-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 12,
+      "fit": 25,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1ln75rk",
+    "name": "드르르",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 부천시 원미구 역곡로20번길 49 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/durrhr.coffee",
+    "lat": 37.487881,
+    "lng": 126.813523,
+    "dist": 1059,
+    "desc": "",
+    "reviews": {
+     "blog": 24580,
+     "cafe": 27652,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "역곡역 카페 조용히 머물다 가기 좋은 감성 카페 ‘드르르’",
+        "url": "https://blog.naver.com/myozo0907/224497122965",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "조용해",
+        "url": "https://blog.naver.com/lovely_951012/224437925774",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 카페 드르르 역곡역 근처 조용한 카페,디저트 맛집",
+        "url": "https://blog.naver.com/yu_m1/224422745983",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "부천 역곡역 카페 골목 속 숨은 디저트 맛집 카페 드르르",
+        "url": "https://blog.naver.com/daily_soso9012/224482744431",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 카페 드르르 역곡역 근처 조용한 카페,디저트 맛집",
+        "url": "https://blog.naver.com/yu_m1/224422745983",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 역곡 드르르(durrhr) 카페 부천케이크 두부 디저트맛집 부천데이",
+        "url": "https://blog.naver.com/miyeo_kj/224464769376",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "역곡 카페 데이트 드르르 내돈내산 후기",
+        "url": "https://blog.naver.com/mayme_b/224497050787",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "부천데이트할 곳 찾는다면",
+        "url": "https://blog.naver.com/mindy122/224444196766",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[부천/역곡]부천데이트 카페",
+        "url": "https://blog.naver.com/silverstone1231/224410290506",
+        "date": "2026-09-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 28,
+      "fit": 17,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p5fd4w6",
+    "name": "스타벅스 역곡역DT점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 부천시 소사구 경인로 485 (괴안동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.483524,
+    "lng": 126.80931,
+    "dist": 737,
+    "desc": "",
+    "reviews": {
+     "blog": 516,
+     "cafe": 70,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "3층 단독 건물~ 조용한 카페 커피~ 카공 독서 가능~",
+        "url": "https://blog.naver.com/makesunworld/224133688836",
+        "date": "2026-01-04",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 조용한 카페",
+        "url": "https://blog.naver.com/ktechedu/220964488690",
+        "date": "2017-03-22",
+        "src": "블로그"
+       },
+       {
+        "text": "스타벅스 드라이브스루 역곡역 dt점: 조용하니 좋네",
+        "url": "https://blog.naver.com/kangdol07/221055246198",
+        "date": "2017-07-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1jzisn4",
+    "name": "만랩커피 부천역곡점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 부천시 원미구 부일로 743 2층",
+    "tel": "",
+    "link": "http://www.10000lap.com",
+    "lat": 37.486251,
+    "lng": 126.812249,
+    "dist": 931,
+    "desc": "",
+    "reviews": {
+     "blog": 54,
+     "cafe": 10,
+     "latest": "2026-10-19"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "[역곡역 카페 추천] 만랩커피 | 공부하기 좋은 카공 카페 솔직 후기",
+        "url": "https://blog.naver.com/raon_dorandoran/224066798025",
+        "date": "2025-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "만랩커피 부천역곡점 공부하기 좋은 역곡역 카페 내돈내산 추천리",
+        "url": "https://blog.naver.com/rubyandnick/223543987205",
+        "date": "2024-08-12",
+        "src": "블로그"
+       },
+       {
+        "text": "공부하러 오시거나",
+        "url": "https://blog.naver.com/muid2017/221317099503",
+        "date": "2018-07-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "역곡 커피는 저렴하고 맛있는 '만랩커피 역곡점'",
+        "url": "https://blog.naver.com/jay_lemon_s2/221404770106",
+        "date": "2018-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 만랩커피 부천역곡점",
+        "url": "https://blog.naver.com/j_davely/223970186373",
+        "date": "2025-08-14",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 역곡역 카페 만랩커피(메뉴",
+        "url": "https://blog.naver.com/mini_eon/223153514130",
+        "date": "2023-07-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부천 역곡에서 넓고 쾌적한데 가성비까지 좋다고 한 카페가 있다고 하여 다녀왔어요",
+        "url": "https://blog.naver.com/xodrnfl0227/223075474046",
+        "date": "2023-04-15",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역 근처 넓고 쾌적한 카페 추천(10000LAB)",
+        "url": "https://blog.naver.com/ksuny0822/222876400284",
+        "date": "2022-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡북부역 넓고 작업하기 좋은 카페 만랩커피 부천역곡점",
+        "url": "https://blog.naver.com/haranalice/221677943086",
+        "date": "2019-12-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "근처 대학교 다니는 대학생들이나 동네 사람들이 자주 갈 것 같은 카페였다",
+        "url": "https://blog.naver.com/mini_eon/223153514130",
+        "date": "2023-07-12",
+        "src": "블로그"
+       },
+       {
+        "text": "시댁에 갔다가 조용하게 카페가서 노트북 하고 싶어서 대학생 시누한테 물어봤는데 만랩커피를 추천해주더라고요",
+        "url": "https://blog.naver.com/itsgonnaberolling_/223596447464",
+        "date": "2024-09-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 9,
+      "fit": 16,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1ohiycl",
+    "name": "플로리안",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 부천시 원미구 지봉로77번길 35 101호",
+    "tel": "",
+    "link": "https://instagram.com/florian_yeokgok?igshid=dhtf871vqrej",
+    "lat": 37.488903,
+    "lng": 126.806898,
+    "dist": 545,
+    "desc": "",
+    "reviews": {
+     "blog": 65794,
+     "cafe": 62359,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p195dckv",
+    "name": "조아저씨빵집",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 부천시 원미구 역곡로 46 1, 3, 4층",
+    "tel": "",
+    "link": "https://blog.naver.com/unclejoe_bakery",
+    "lat": 37.489207,
+    "lng": 126.810042,
+    "dist": 806,
+    "desc": "",
+    "reviews": {
+     "blog": 8618,
+     "cafe": 678,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "#부천빵집 #조아저씨빵집 #부천베이커리 #부천카페 #부천디저트 #부천빵맛집 #소사빵집 #부천맛집 #베이커리맛집 #빵지순례 #빵스타그램 #빵맛집…",
+        "url": "https://blog.naver.com/sunsky6350/224344823512",
+        "date": "2026-07-13",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘 마카롱 무료 시식",
+        "url": "https://cafe.naver.com/f800r/2786",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p6fy2p3",
+    "name": "분더커피바 역곡본점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 부천시 원미구 부일로763번길 30",
+    "tel": "",
+    "link": "https://blog.naver.com/wundercoffee",
+    "lat": 37.487962,
+    "lng": 126.8138,
+    "dist": 1084,
+    "desc": "",
+    "reviews": {
+     "blog": 1076,
+     "cafe": 5,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "배달 #역곡동카페 #역곡역카페 #분더커피바 #분더커피바역곡본점 #역곡동커피맛집 #역곡역맛집 #부천카페 #부천커피맛집 #역곡동디저트 #아인슈페너…",
+        "url": "https://blog.naver.com/g00d_daddy/224492864707",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "먹으니 더 맛있었습니다 피치블룸 7,000원 추천이라 써있어서 주문해본 스페셜티",
+        "url": "https://blog.naver.com/sunsee365/224350848998",
+        "date": "2026-07-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부천크림커피 맛집 부천데이트코스",
+        "url": "https://blog.naver.com/dkslakak/224419568051",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "휘낭시에 등 다양한 메뉴가 있어 연인 데이트 장소로 추천합니다",
+        "url": "https://blog.naver.com/ohhyoc/224473786411",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 23,
+      "fit": 6,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1kx6hgl",
+    "name": "까르디에스프레소바 역곡역점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 부천시 원미구 부일로 705 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cardi.espresso.bar",
+    "lat": 37.484949,
+    "lng": 126.808269,
+    "dist": 598,
+    "desc": "",
+    "reviews": {
+     "blog": 165,
+     "cafe": 2,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부천데이트 할 때 역곡역카페 중 커피 맛집을 찾고 계신다면 '까르디에스프레소바'를 추천드리려구요",
+        "url": "https://blog.naver.com/tjdud5446/224447227791",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ #역곡역카페 #역곡역맛집 #역곡역에스프레소바 #부천카페 #부천카페추천 #부천데이트 #역곡역데이트 #까르디에스프레소바 #까르디에스프레소바역…",
+        "url": "https://blog.naver.com/bab_alss/224463405451",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기좋은 역곡역카페 부천데이트 / 까르디에스프레소바 역곡역점",
+        "url": "https://blog.naver.com/88ghm/224398067439",
+        "date": "2026-09-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 16,
+      "fit": 3,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1inqw60",
+    "name": "투썸플레이스 부천괴안점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 부천시 소사구 경인로536번길 27 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.484739,
+    "lng": 126.815563,
+    "dist": 1235,
+    "desc": "",
+    "reviews": {
+     "blog": 306,
+     "cafe": 66,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "물론 자리도 넓고 쾌적해서 가는것도 있긴 함ㅋㅋㅋ 내 불효를 이렇게 무마한다ㅎ 투썸플레이스 부천",
+        "url": "https://blog.naver.com/kimsuhyun94/224453219134",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "괜찮으면 정식 카페 포스팅으로 돌아올게용 ~~ (여기 투썸 넓어서 너무 좋았어요) 봉사하는 날 수요일",
+        "url": "https://blog.naver.com/sari023/224046087222",
+        "date": "2025-10-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p14l7lxx",
+    "name": "뚜레쥬르 역곡역남부점",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 부천시 소사구 경인로 517",
+    "tel": "",
+    "link": "https://www.tlj.co.kr",
+    "lat": 37.484811,
+    "lng": 126.812422,
+    "dist": 960,
+    "desc": "",
+    "reviews": {
+     "blog": 133,
+     "cafe": 14,
+     "latest": "2026-11-03"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pb6wzde",
+    "name": "메가MGC커피 역곡남부역점",
+    "category": "카페,디저트>카페",
+    "address": "경기도 부천시 소사구 경인로 517 1층103호 메가엠지씨커피",
+    "tel": "",
+    "link": "",
+    "lat": 37.484846,
+    "lng": 126.812372,
+    "dist": 955,
+    "desc": "",
+    "reviews": {
+     "blog": 43,
+     "cafe": 2,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[역곡역가성비커피] \"메가커피 역곡남부역점\" 콘센트O",
+        "url": "https://blog.naver.com/baeum9393/224477699757",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 역곡 ♥️ 메가커피 달달 골드키위주스 가성비 카페 음료 맛집",
+        "url": "https://blog.naver.com/wecando_everything/223602325334",
+        "date": "2024-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 역곡역카페 메가커피 : 메가MGC커피 역곡북부역점",
+        "url": "https://blog.naver.com/ohj2023/223216366084",
+        "date": "2023-09-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 7,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pfav40g",
+    "name": "파리바게뜨 역곡역남부점",
+    "category": "카페,디저트>베이커리",
+    "address": "경기도 부천시 소사구 경인로 505",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.48426,
+    "lng": 126.811143,
+    "dist": 862,
+    "desc": "",
+    "reviews": {
+     "blog": 32,
+     "cafe": 8,
+     "latest": "2026-10-21"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pydt4it",
+    "name": "우지커피 부천건주병원점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 부천시 소사구 경인로536번길 30 1층 일부호(괴안동)",
+    "tel": "",
+    "link": "http://www.oozycoffee.com",
+    "lat": 37.48432,
+    "lng": 126.815351,
+    "dist": 1224,
+    "desc": "",
+    "reviews": {
+     "blog": 13,
+     "cafe": 3,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "peqbazd",
+    "name": "마고피자",
+    "category": "음식점>피자",
+    "address": "경기도 부천시 원미구 부일로699번길 30 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.485761,
+    "lng": 126.80711,
+    "dist": 481,
+    "desc": "",
+    "reviews": {
+     "blog": 8769,
+     "cafe": 1520,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "부천 가톨릭대 가성비 피자 맛집 마고피자",
+        "url": "https://blog.naver.com/pinkpearl135/224460280746",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 가성비 갑 피자 맛집 [마고피자]",
+        "url": "https://blog.naver.com/jioun210/223428378725",
+        "date": "2024-04-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[맛집] 역곡역 가성비 피자 맛집 ‘마고피자’ : 반반세트메뉴",
+        "url": "https://blog.naver.com/gandayeon/224180710555",
+        "date": "2026-02-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "매장되 넓고 너무 좋아용",
+        "url": "https://blog.naver.com/dduvidu/223713429901",
+        "date": "2025-01-03",
+        "src": "블로그"
+       },
+       {
+        "text": "깔끔하고 넓어서",
+        "url": "https://blog.naver.com/phrygian__/223715227723",
+        "date": "2025-01-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 32,
+      "fit": 10,
       "student": 15,
       "near": 12,
       "fresh": 10
      }
     },
     "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p19c67jq",
+    "name": "신동랩 역곡점",
+    "category": "음식점>일식>일식당",
+    "address": "경기도 부천시 원미구 부일로685번길 40-2",
+    "tel": "",
+    "link": "https://www.instagram.com/shindong_lab",
+    "lat": 37.485749,
+    "lng": 126.80553,
+    "dist": 343,
+    "desc": "",
+    "reviews": {
+     "blog": 948,
+     "cafe": 38,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 15,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "신동랩 역곡점 부천 가톨릭대 일식 가성비 맛집 지브리 감성에 풍덩",
+        "url": "https://blog.naver.com/sennis99/224211439493",
+        "date": "2026-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[역곡역/가톨릭대 맛집] 일식집 가성비 “신동랩 역곡점” 스키야키",
+        "url": "https://blog.naver.com/euporia-/224221513613",
+        "date": "2026-03-18",
+        "src": "블로그"
+       },
+       {
+        "text": "#부천맛집 #역곡역맛집 #신동랩역곡점 #규카츠맛집 #일본덮밥전문 #엄마딸외식 #가봉이추천 #가성비맛집 #혼밥가능맛집 #부천역곡밥집 #부천일식맛…",
+        "url": "https://blog.naver.com/knitting_color/223949693691",
+        "date": "2025-07-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "대기석도 있어서 웨이팅 시",
+        "url": "https://blog.naver.com/sennis99/224211439493",
+        "date": "2026-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "예약 가능 웨이팅 의자 ️ 나",
+        "url": "https://blog.naver.com/euporia-/224221513613",
+        "date": "2026-03-18",
+        "src": "블로그"
+       },
+       {
+        "text": "줄서는 맛집이라는 소문듣고 가게 된 규카츠 맛집 신동랩 역곡점 이에요",
+        "url": "https://blog.naver.com/jimin8005/224280734246",
+        "date": "2026-05-10",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#가톨릭대맛집 #역곡맛집 #신동랩 #신동랩역곡점 #규가츠 #스테이크마부시 #연어정식 #역곡역맛집 #가톨릭대학교맛집 #역곡데이트 #부천맛집 #일…",
+        "url": "https://blog.naver.com/sabinasy90/224363306253",
+        "date": "2026-07-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#부천맛집 #역곡역맛집 #신동랩역곡점 #규카츠맛집 #일본덮밥전문 #엄마딸외식 #가봉이추천 #가성비맛집 #혼밥가능맛집 #부천역곡밥집 #부천일식맛…",
+        "url": "https://blog.naver.com/knitting_color/223949693691",
+        "date": "2025-07-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 20,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
     "top": true
    },
    {
@@ -158,19 +1341,2557 @@
     ],
     "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
     "score": {
-     "total": 72,
+     "total": 70,
      "parts": {
-      "pop": 18,
+      "pop": 16,
       "fit": 14,
       "student": 15,
       "near": 15,
       "fresh": 10
      }
     },
-    "rank": 2,
+    "rank": 3,
     "top": true
+   },
+   {
+    "id": "p1rt2fev",
+    "name": "마라공간 마라탕",
+    "category": "중식>중식당",
+    "address": "경기도 부천시 소사구 경인로 505 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.484665,
+    "lng": 126.81097,
+    "dist": 837,
+    "desc": "",
+    "reviews": {
+     "blog": 422287,
+     "cafe": 42326,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가디 혼밥 라홍방마라탕 가산디지털단지점 방문 후기",
+        "url": "https://blog.naver.com/sooarum_atelier/224487930689",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": ") 쾌적한 공간 & 역세권 접근성: 신촌역 도보 3분 거리 + 넓고 깔끔한 인테리어 + 혼밥부터 모임까지 편리한 좌석 구성 총평",
+        "url": "https://blog.naver.com/ziozio123-/224489920217",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "범계마라탕 맛집 마라샹궈 전문점 마라공방 범계점 혼밥",
+        "url": "https://blog.naver.com/hopeandlove-/224492992066",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐하게 즐기는 마라탕 한 그릇",
+        "url": "https://blog.naver.com/graceful5959/224492096289",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "탕화쿵푸마라탕에서 즐긴 푸짐한 한 그릇",
+        "url": "https://blog.naver.com/eos0406/224486759980",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 35,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "px9qhyj",
+    "name": "홍중샤브샤브",
+    "category": "중식>중식당",
+    "address": "경기도 부천시 소사구 경인로 493",
+    "tel": "",
+    "link": "https://blog.naver.com/sj3550",
+    "lat": 37.483851,
+    "lng": 126.810219,
+    "dist": 798,
+    "desc": "",
+    "reviews": {
+     "blog": 2964,
+     "cafe": 74,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 25,
+      "q": [
+       {
+        "text": "[신도림 맛집] 가성비 훠궈 무한리필",
+        "url": "https://blog.naver.com/wookoo_couple/224495906635",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역 훠궈 무한리필 뷔페 홍중샤브샤브(내돈내산)",
+        "url": "https://blog.naver.com/10yjs10/224450379406",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "신도림 훠궈 무한리필: 홍중샤브샤브 뷔페 토마토탕 맛집 후기",
+        "url": "https://blog.naver.com/tkfkd5202/224409139242",
+        "date": "2026-09-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "웨이팅이 있을 수",
+        "url": "https://blog.naver.com/youya93/224359175012",
+        "date": "2026-07-27",
+        "src": "블로그"
+       },
+       {
+        "text": "하지만 하이디라오는 너무 비싸고 웨이팅 지옥이라 못가겠어서 괜찮은 곳 찾다가",
+        "url": "https://blog.naver.com/dony9297/224317816405",
+        "date": "2026-06-16",
+        "src": "블로그"
+       },
+       {
+        "text": "바로 요기 홍중샤브부페 웨이팅 한 30분은 한것 같네요 빨리 가셔서 대기표 뽑고 대기해야되요~ 총평은",
+        "url": "https://cafe.naver.com/iamotaku/382",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "홍중샤브뷔페 : 대림역 연중무휴 24시 영업 무제한 리필 훠궈 맛집",
+        "url": "https://blog.naver.com/beautifulandnormal/224490492981",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "대림역공영주차장 대림중앙시장공영주차장 추천 (밥먹고 시장구경 무조건 추천해요) 24시간 영업 / 2시간 시간제안 일요일 7시반쯤 방문했어요",
+        "url": "https://blog.naver.com/youya93/224359175012",
+        "date": "2026-07-27",
+        "src": "블로그"
+       },
+       {
+        "text": "대림역 홍중샤브뷔페 ㅣ깔끔한 24시간 무한리필맛집",
+        "url": "https://blog.naver.com/kuro_shiba/224355997201",
+        "date": "2026-07-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[신도림 맛집] 가성비 훠궈 무한리필",
+        "url": "https://blog.naver.com/wookoo_couple/224495906635",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "홍중샤브뷔페의 경우 무제한 1인 21,000원으로 엄청 저렴하고 배터지게 먹을 수 있는 가성비 높은",
+        "url": "https://blog.naver.com/beautifulandnormal/224490492981",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "얼마전에 훠궈 무한리필집을 다녀왔는데 가성비도 좋고 여러모로 넘 만족스러웠어서 소개해봅니당 ㅎㅎ 바로 신도림에 위치한 홍중샤브샤브",
+        "url": "https://cafe.naver.com/poohstory/351881",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 31,
+      "fit": 17,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p2z3y08",
+    "name": "크라이치즈버거 역곡점",
+    "category": "음식점>양식>햄버거",
+    "address": "경기도 부천시 원미구 지봉로34번길 19",
+    "tel": "",
+    "link": "https://www.crycheeseburger.com/",
+    "lat": 37.485433,
+    "lng": 126.806039,
+    "dist": 394,
+    "desc": "",
+    "reviews": {
+     "blog": 1135,
+     "cafe": 49,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 12,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "가성비 수제버거 '크라이치즈버거'",
+        "url": "https://blog.naver.com/oh_today_/224449514616",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "콜키지 프리 가성비 횟집 초장집 환상의",
+        "url": "https://blog.naver.com/silversh85/224474283153",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비최고 수제버거 맛집 크라이치즈버거 역곡점",
+        "url": "https://blog.naver.com/hwajwj77/221761423292",
+        "date": "2020-01-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 22,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pzzsbsw",
+    "name": "김부삼 역곡점",
+    "category": "육류,고기요리>돼지고기구이",
+    "address": "경기도 부천시 원미구 부일로 714 . 104,105,106호",
+    "tel": "",
+    "link": "",
+    "lat": 37.484965,
+    "lng": 126.809182,
+    "dist": 676,
+    "desc": "",
+    "reviews": {
+     "blog": 1735,
+     "cafe": 12,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 12,
+      "q": [
+       {
+        "text": "역곡역 삼겹살 맛집 김부삼 역곡점 / 가성비 좋은 공간 넓은 고기집",
+        "url": "https://blog.naver.com/akqjqvlxjvos/224495713960",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡 삼겹살 김부삼 역곡점 구워주는 가성비 고깃집 솔직 후기",
+        "url": "https://blog.naver.com/hor_25/224451187606",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "고기 두께도 두툼하고 같이 구워먹는 찬들이 많아 밥 한공기 금방 뚝딱이었어요 남편은 명이나물에 싸서 잘 먹더라구요 ㅎㅎ 역곡삼겹살 맛집 김부삼…",
+        "url": "https://blog.naver.com/thsekgus96/224422172079",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "먹고 볶음밥 까지 먹고 아주 배부르고 맛있게 먹고 왔어요",
+        "url": "https://blog.naver.com/tjdud5446/224496505964",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "친구들과 푸짐하게 고기 먹은 날",
+        "url": "https://blog.naver.com/fromplant_/224445352302",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "고기뿐만 아니라 기본 반찬부터 서비스 메뉴까지 푸짐해서 만족스러웠던 역곡삼겹살 맛집이에요",
+        "url": "https://blog.naver.com/sun_0521/224497688758",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 26,
+      "fit": 14,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pry5663",
+    "name": "길동우동 부천역곡점",
+    "category": "음식점>일식>우동,소바",
+    "address": "경기도 부천시 소사구 경인로 499",
+    "tel": "",
+    "link": "https://blog.naver.com/gildongudong",
+    "lat": 37.484123,
+    "lng": 126.810809,
+    "dist": 838,
+    "desc": "",
+    "reviews": {
+     "blog": 1472,
+     "cafe": 1176,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부천 역곡역 혼밥하기 좋은 분식 맛집 길동우동 부천역곡점 후기",
+        "url": "https://blog.naver.com/jjkk0066_/224353077055",
+        "date": "2026-07-21",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역 혼밥하기 좋은 더운 여름 냉우동 추천",
+        "url": "https://blog.naver.com/ghkwls6221/224373066881",
+        "date": "2026-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 역곡역 혼밥하기 좋은 우동 맛집 ‘길동우동’ 내돈내산 후기",
+        "url": "https://blog.naver.com/mukgonolg/223696340378",
+        "date": "2024-12-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "저렴한 가격으로 고품질 홍보물 인쇄를 책임집니다",
+        "url": "https://blog.naver.com/cjgbcu/223018675381",
+        "date": "2023-02-17",
+        "src": "블로그"
+       },
+       {
+        "text": "#역곡역맛집 #부천맛집 #역곡맛집 #길동우동 #길동우동부천역곡점 #역곡분식 #역곡돈까스 #역곡떡볶이 #역곡CGV맛집 #가성비맛집 #분식맛집 #…",
+        "url": "https://blog.naver.com/wendy_48/224021868089",
+        "date": "2025-09-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 29,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1v2hlgh",
+    "name": "온풀샤브칼국수",
+    "category": "음식점>한식",
+    "address": "서울특별시 구로구 부일로1길 26-12 지1층 B01호",
+    "tel": "",
+    "link": "",
+    "lat": 37.492174,
+    "lng": 126.821043,
+    "dist": 1829,
+    "desc": "",
+    "reviews": {
+     "blog": 33123,
+     "cafe": 1629,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 9,
+      "q": [
+       {
+        "text": "[아산 배방 맛집] '편백가든 아산배방점' 편백찜부터 무한리필 샤브",
+        "url": "https://blog.naver.com/yujanjureum/224492179124",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅은 좀 있었지만 쫀득한 자가제면 넓적 칼국수에 푸짐한 샤브",
+        "url": "https://blog.naver.com/suhyunyuja87/224496738819",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 화룡점정 볶음밥까지 배부르게 즐기고 온 점심 후기 들려드릴게용~ CONTENTS 1",
+        "url": "https://blog.naver.com/okiokiokidoki/224495895007",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "극강의 가성비에 맛도 좋은 샤브칼국수",
+        "url": "https://blog.naver.com/frogpond/224493139998",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "비싼 샤브샤브를 혼자서도 가성비 넘치게 즐길 수 있는",
+        "url": "https://blog.naver.com/usererer_23/224494741720",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "착한 가격에 풀코스로",
+        "url": "https://blog.naver.com/maroyuki/224497194901",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅은 좀 있었지만 쫀득한 자가제면 넓적 칼국수에 푸짐한 샤브",
+        "url": "https://blog.naver.com/suhyunyuja87/224496738819",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "노포 느낌의 작은 가게이다보니 웨이팅 있어요",
+        "url": "https://cafe.naver.com/happyibook/6367102",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 34,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1wz9ef7",
+    "name": "백소정 역곡역점",
+    "category": "음식점>일식>돈가스",
+    "address": "경기도 부천시 원미구 부일로 740 2층 일부호",
+    "tel": "",
+    "link": "https://baeksojeong.com/",
+    "lat": 37.485775,
+    "lng": 126.811878,
+    "dist": 900,
+    "desc": "",
+    "reviews": {
+     "blog": 2164,
+     "cafe": 34,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "함께 검색하면 좋은 키워드 #역곡백소정 #백소정역곡점 #역곡역맛집 #역곡맛집 #역곡역점심 #역곡점심맛집 #역곡역혼밥 #역곡혼밥 #역곡마제소바 …",
+        "url": "https://blog.naver.com/khee___/224382623643",
+        "date": "2026-08-18",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역맛집 혼밥하기 좋은 마제소바 맛집 백소정",
+        "url": "https://blog.naver.com/mindy122/224385968930",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "만해요 #백소정 #백소정역곡역점 #역곡맛집 #역곡역맛집 #부천맛집 #부천카레 #역곡혼밥 #혼밥맛집 #일식맛집 #새우튀김 #돈카츠맛집 #카레맛집…",
+        "url": "https://blog.naver.com/ntjdud0527/224181018653",
+        "date": "2026-02-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 28,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1q4jm20",
+    "name": "롯데리아 역곡역점",
+    "category": "양식>햄버거",
+    "address": "경기도 부천시 원미구 부일로 727",
+    "tel": "",
+    "link": "https://www.lotteria.com/",
+    "lat": 37.485728,
+    "lng": 126.810548,
+    "dist": 783,
+    "desc": "",
+    "reviews": {
+     "blog": 1447,
+     "cafe": 164,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "소사역맛집 왓더버거 퀄리티는 수제버거 가격은 롯데리아인 가성비",
+        "url": "https://blog.naver.com/galaxytwo2/224487129623",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "버거리 역곡역점 영업시간 매일 11:00-22:00 라스트오더 21:30 가성비 수제버거 맛집 #버거리 잇님들",
+        "url": "https://blog.naver.com/mimm22_/224407161317",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "초,중고등학교 인접 대학교주변이라 먹거리도 저렴하고 풍성한 음식점들이 아주 많아요 또한 1호선 역곡역이 가까워 롯데리아,커피숍,음식점등 다양하…",
+        "url": "https://cafe.naver.com/bmwceo/3042",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1oer9rx",
+    "name": "고품달 역곡점",
+    "category": "한식>육류,고기요리",
+    "address": "경기도 부천시 원미구 부일로 696",
+    "tel": "",
+    "link": "https://blog.naver.com/gopumdal_yeokgok",
+    "lat": 37.484355,
+    "lng": 126.807288,
+    "dist": 536,
+    "desc": "",
+    "reviews": {
+     "blog": 461,
+     "cafe": 14,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 GOOD 된장술밥 역곡역 근처에서 고기 먹을 곳 찾으시면 고품달 역곡점 한 번 가보세요",
+        "url": "https://blog.naver.com/ussong916/224469500999",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "콜키지 프리 가성비 횟집 초장집 환상의",
+        "url": "https://blog.naver.com/silversh85/224474283153",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 있는 곳으로 고기질이나 신선도가 넘 좋아서 맛난 고기집이더라구요",
+        "url": "https://cafe.naver.com/directwedding/5449808",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "특징: 자극적이지 않고 부드러운 들깨 요리와 보리밥으로 속 편한 한 끼를 할 수 있는 웨이팅 맛집입니다",
+        "url": "https://blog.naver.com/astradd126/224402432251",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역 고기집 삼겹살 꽃목살 웨이팅 고깃집",
+        "url": "https://cafe.naver.com/skywasblue/116568",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "오후 7시가 되니 하늘에서 눈이~ 올해는 눈도 자주내리는것같아요 집근처 고기집인데 오후시간엔 대기가 많은집이예요 혹시라도 역곡에 오실일이 있으…",
+        "url": "https://cafe.naver.com/khjppow/66531",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1efcwkh",
+    "name": "맛나린양꼬치 항동5호점",
+    "category": "중식>양꼬치",
+    "address": "서울특별시 구로구 연동로11길 30",
+    "tel": "",
+    "link": "https://www.instagram.com/gimyeong8485/",
+    "lat": 37.483344,
+    "lng": 126.82197,
+    "dist": 1818,
+    "desc": "",
+    "reviews": {
+     "blog": 935,
+     "cafe": 1,
+     "latest": "2026-10-17"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "양도 아주 푸짐했고요",
+        "url": "https://blog.naver.com/kiray7/223544325352",
+        "date": "2024-08-11",
+        "src": "블로그"
+       },
+       {
+        "text": "다른 양꼬치집에 ㅂ해 훨씬 양이 많고 푸짐하고요 냄새에",
+        "url": "https://blog.naver.com/lsc4646/223626779515",
+        "date": "2024-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "진짜 양꼬치의 양이 많아요",
+        "url": "https://blog.naver.com/bcc5079/223576029499",
+        "date": "2024-09-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비좋은 양꼬치를 찾는다면 맛나린을 기억하세요",
+        "url": "https://blog.naver.com/bcc5079/223576029499",
+        "date": "2024-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "가격도 저렴한 편이고~ 양 많은거 너무 좋아요",
+        "url": "https://blog.naver.com/hello_seul_/223545464694",
+        "date": "2024-08-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 19,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pala2k3",
+    "name": "경인로570숯불구이",
+    "category": "한식>육류,고기요리",
+    "address": "경기도 부천시 소사구 경인로 570",
+    "tel": "",
+    "link": "https://www.youtube.com/@%EA%B2%BD%EC%9D%B8%EB%A1%9C570%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4",
+    "lat": 37.486499,
+    "lng": 126.817739,
+    "dist": 1416,
+    "desc": "",
+    "reviews": {
+     "blog": 1541,
+     "cafe": 96,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "단체모임 장소로 좋아보였어요",
+        "url": "https://blog.naver.com/round_meonji/224477705195",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 단체모임 하기 좋은 경인로570숯불구이",
+        "url": "https://blog.naver.com/yeah_reworld/224444119373",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "전설의 맛 ▲황태회관 강원 평창군 대관령면 눈마을길 19 메뉴 : 황태구이",
+        "url": "https://cafe.naver.com/kwangshin1/7773",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 25,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p12au5c5",
+    "name": "뻥쟁이네 역곡점",
+    "category": "음식점>한식>육류,고기요리>돼지고기구이",
+    "address": "경기도 부천시 소사구 경인로 495",
+    "tel": "",
+    "link": "https://www.facebook.com/bbung.jang2/",
+    "lat": 37.483962,
+    "lng": 126.810459,
+    "dist": 814,
+    "desc": "",
+    "reviews": {
+     "blog": 893,
+     "cafe": 19,
+     "latest": "2026-11-11"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "고소합니다 이 근방에 무한리필집",
+        "url": "https://blog.naver.com/johanadool/224473106037",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "28 뻥쟁이네 역곡점 2830 2377 672 29 우리동네 소고기무한리필 부천역점 2678 2375 1378 30 조가네갑오징어 부천점 26…",
+        "url": "https://blog.naver.com/hbs2002i/224472479900",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "ptc5pxa",
+    "name": "마라공간마라탕 역곡점",
+    "category": "중식>중식당",
+    "address": "경기도 부천시 소사구 경인로 505 역곡하이뷰 1층 마라공간",
+    "tel": "",
+    "link": "https://new-m.smartplace.naver.com/bizes/place/5451272",
+    "lat": 37.484414,
+    "lng": 126.811171,
+    "dist": 860,
+    "desc": "",
+    "reviews": {
+     "blog": 616,
+     "cafe": 23,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "역곡역맛집 용용선생 단체모임 데이트",
+        "url": "https://blog.naver.com/jmx_pp/224494852426",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅤ \"마라 처음인 사람도 괜찮을까\" \"단체로 앉을 자리가 있을까\" \"주차는 편할까\" ㅤ 오늘은 역곡역맛집을 찾는 분들을 위해 용용선생 역곡점을…",
+        "url": "https://blog.naver.com/leejaeldsoj245/224498628550",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[내돈내산] 부천 역곡역 1번출구 3분거리 역곡CGV 혼밥 성지 마라공간",
+        "url": "https://blog.naver.com/ohnulmom/224190638075",
+        "date": "2026-02-21",
+        "src": "블로그"
+       },
+       {
+        "text": "요즘 마라탕이 유행인거 같아서 저도 한번도전 집근처 혼밥하러 왔어요 역곡역에 마라공간 마라탕이요 재료가 셀프네요 소고기추가했으요",
+        "url": "https://cafe.naver.com/dohak27/2398794",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "올만에 역곡 왔는데 사람들이 ㅈㄴ 줄 서 있길래 역곡 박사님한테 물어보니까 와플이 1500원이라함",
+        "url": "https://blog.naver.com/kimmin958/224481655063",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "항상 우리는 역곡 CGV에서 영화보고 내려오면 마라공간 에서 웨이팅있길래 너무 궁금했는데 이번에",
+        "url": "https://blog.naver.com/marketer1210/221720419926",
+        "date": "2019-11-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "단체로 앉기 좋고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1skzob5",
+    "name": "써브웨이 부천역곡역점",
+    "category": "음식점>샌드위치",
+    "address": "경기도 부천시 원미구 부일로 725 1층",
+    "tel": "",
+    "link": "http://www.subway.co.kr/",
+    "lat": 37.485662,
+    "lng": 126.810346,
+    "dist": 766,
+    "desc": "",
+    "reviews": {
+     "blog": 229,
+     "cafe": 40,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내부 내부는 꽤 넓고 1-2인부터 4인석까지",
+        "url": "https://blog.naver.com/esoicd/224058508648",
+        "date": "2025-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "부천역 근처 샌드위치 전문점 써브웨이 부천역곡역점 -매장 넓어서 먹기 편함 -역곡역 근처에 있어서 이용 편함 -직원분들 친절하심 찾아가는 길 …",
+        "url": "https://blog.naver.com/bucketmin/222976749244",
+        "date": "2023-01-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "배는 금방 꺼지지만 해쉬브라운 커피까지 가성비가 괜찮아서 써브",
+        "url": "https://blog.naver.com/la_faveur/223732095862",
+        "date": "2025-01-20",
+        "src": "블로그"
+       },
+       {
+        "text": "서브웨이 부천역곡점 이벤트 새우철이라 그런지 쉬림프랑 커피를 세트로 저렴한 가격에 판매해요",
+        "url": "https://blog.naver.com/esoicd/224058508648",
+        "date": "2025-10-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 7,
+      "fit": 10,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p8q5xbl",
+    "name": "김밥보석비빔밥 역곡역점",
+    "category": "한식>비빔밥",
+    "address": "경기도 부천시 원미구 부일로 740",
+    "tel": "",
+    "link": "",
+    "lat": 37.485801,
+    "lng": 126.81187,
+    "dist": 899,
+    "desc": "",
+    "reviews": {
+     "blog": 221,
+     "cafe": 10,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "#김밥보석비빔밥 #김밥보석비빔밥역곡역점 #역곡역맛집 #역곡김밥 #역곡역김밥맛집 #역곡분식 #역곡역혼밥",
+        "url": "https://blog.naver.com/zungblack/224443532604",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "이른 아침 혼밥 가능한 식",
+        "url": "https://blog.naver.com/mayme_b/224486370620",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡북부역 분식 맛집 김밥보석비빔밥 김밥 떡볶이 혼밥하기 좋은",
+        "url": "https://blog.naver.com/soms0m/224312586185",
+        "date": "2026-06-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "부천 역곡역 24시 분식집 김밥보석비빔밥",
+        "url": "https://blog.naver.com/mayme_b/224486370620",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "김밥보석비빔밥 역곡역점 24시간 혼밥 가능한 레전드 키토김밥 후기",
+        "url": "https://blog.naver.com/wg2402/224287609225",
+        "date": "2026-05-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[역곡역 맛집] 24시간 맛있는 김밥보석비빔밥 내돈내산",
+        "url": "https://blog.naver.com/hyejoois/224102479983",
+        "date": "2025-12-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[역곡역 맛집] 구천구백닭강정 : 새로 오픈한 9,900원 가성비 닭강정",
+        "url": "https://blog.naver.com/esoicd/224443633465",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "부천닭강정으로 가성비 최고_[구천구백닭강정 역곡점]",
+        "url": "https://blog.naver.com/dabin6105/224459410386",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[역곡역/부천] 혼밥가능 가성비 최고 김밥보석비빔밥 역곡역점 참치",
+        "url": "https://blog.naver.com/kkkkikki-/223852237109",
+        "date": "2025-05-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 4,
+      "fit": 17,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1xl6wkh",
+    "name": "소담촌 역곡직영점",
+    "category": "음식점>일식>샤브샤브",
+    "address": "경기도 부천시 소사구 경인로 511 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.484656,
+    "lng": 126.812015,
+    "dist": 927,
+    "desc": "",
+    "reviews": {
+     "blog": 236,
+     "cafe": 7,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "샤브샤브 무한리필 다이어트 외식 추천 소담촌 역곡직영점",
+        "url": "https://blog.naver.com/torigolory/224323527870",
+        "date": "2026-06-22",
+        "src": "블로그"
+       },
+       {
+        "text": "월남쌈 샤브샤브 무한리필 + 치",
+        "url": "https://blog.naver.com/sa86_/224263489770",
+        "date": "2026-04-24",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 역곡 에서 푸짐한 야채에",
+        "url": "https://blog.naver.com/jhk320jhk/224216822863",
+        "date": "2026-03-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "여럿이 함께할 메뉴를 고민하실 때 참고해 보세요~~ 이상으로 역곡 소담촌 후기였습니다",
+        "url": "https://blog.naver.com/wingwing12192/224463168332",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "매장은 꽤 넓고 깔끔해서 단체로 오기도 좋아보였음",
+        "url": "https://blog.naver.com/hi_kimcookie/224420089564",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡샤브샤브 #월남쌈맛집 #샤브샤브맛집 #역곡가족모임 #역곡단체모임 #소담촌후기 #역곡소담촌 #소담촌역곡직영점 #역곡역 #부천소담촌 #역곡월남…",
+        "url": "https://blog.naver.com/pgbjh/223784769789",
+        "date": "2025-03-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 6,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1blzvom",
+    "name": "맥도날드 부천역곡역DT점",
+    "category": "양식>햄버거",
+    "address": "경기도 부천시 소사구 경인로 487",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 37.483703,
+    "lng": 126.809531,
+    "dist": 747,
+    "desc": "",
+    "reviews": {
+     "blog": 343,
+     "cafe": 16,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "매장 정보 맥도날드 부천역곡역DT점 경기도 부천시 소사구 경인로 487 24시간 운영으로 안내됨 드라이브스루 이용 가능",
+        "url": "https://blog.naver.com/rachelchel10/224413527613",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "상호 : 맥도날드 부천역곡역DT점 주소 : 경기도 부천시 소사구 괴안동 112-23 (경기도 부천시 소사구 경인로 487) 전화번호 : 032…",
+        "url": "https://blog.naver.com/yygraphikos/224424849506",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "부천역곡역DT 부천시 경기 부천시 경인로 487 032-214-9000 24시간 중동DT점 부천시 경기 부천시 중동로262번길 94 (중동) …",
+        "url": "https://blog.naver.com/ghs12321/224394647191",
+        "date": "2026-08-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 10,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1ejqpwk",
+    "name": "차이나몽 부천",
+    "category": "중식>중식당",
+    "address": "경기도 부천시 소사구 범안로 78",
+    "tel": "",
+    "link": "",
+    "lat": 37.474929,
+    "lng": 126.808212,
+    "dist": 1384,
+    "desc": "",
+    "reviews": {
+     "blog": 367,
+     "cafe": 126,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p7iwo2n",
+    "name": "갈비도락 구로항동점",
+    "category": "한식>육류,고기요리",
+    "address": "서울특별시 구로구 서해안로 2070 2층, 3층",
+    "tel": "",
+    "link": "",
+    "lat": 37.478003,
+    "lng": 126.821169,
+    "dist": 1948,
+    "desc": "",
+    "reviews": {
+     "blog": 252,
+     "cafe": 27,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "예약 가능 갈비도락은 천덕상 대한민국 명장이 총괄쉐프로 명장 증서와 표창장 등이 입구에 쫙",
+        "url": "https://blog.naver.com/s980214/224428406505",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "16 항동 갈비도락 네이버 예약 할미 생일인 8월에는 너무 더워서 여행을 못 갈듯 하여 생일 파티를 여러번 합니다 ㅎㅎ 또 당일 즈음 되서 안…",
+        "url": "https://blog.naver.com/raccoonbubu/224463191998",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 9,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p9guui0",
+    "name": "치히로 항동수목원점",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 구로구 연동로11길 13 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.483245,
+    "lng": 126.820869,
+    "dist": 1724,
+    "desc": "",
+    "reviews": {
+     "blog": 186,
+     "cafe": 14,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p12rkkpy",
+    "name": "유카이도",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 구로구 연동로11길 9 케렌시아 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/yukaido_est.2011?igsh=d3h5eG5qbDNrd3A2&utm_source=qr",
+    "lat": 37.483472,
+    "lng": 126.821276,
+    "dist": 1755,
+    "desc": "",
+    "reviews": {
+     "blog": 48,
+     "cafe": 1,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 14,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
    }
   ],
-  "bar": []
+  "bar": [
+   {
+    "id": "p1w8dn4e",
+    "name": "대한주점",
+    "category": "술집>요리주점",
+    "address": "경기도 부천시 원미구 역곡로19번길 4",
+    "tel": "",
+    "link": "https://www.instagram.com/daejoo_official",
+    "lat": 37.486913,
+    "lng": 126.810556,
+    "dist": 785,
+    "desc": "",
+    "reviews": {
+     "blog": 346068,
+     "cafe": 80243,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "봉명동 메인상권 성업 중인 룸술집 임대｜우산거리 약59평형 주점",
+        "url": "https://blog.naver.com/5wn2rs/224493108221",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "작년 9월 1년 넘게 직장동료들이랑 술마시고 룸싸롱,가요주점,노래방",
+        "url": "https://cafe.naver.com/sjs986/870045",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "제철해산물 #기장멸치회 #생멸치회 #황게탕 #남해황게 #새우전 #금풍생이 #여수금풍생이 #한남동해산물 #용산맛집 #한남동데이트 #한남동안주 #…",
+        "url": "https://cafe.naver.com/shopjirmsin/11668780",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "망원도 데이트 맛집 한식 퓨전 요리주점 \"요술담\"",
+        "url": "https://cafe.naver.com/directwedding/9531719",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 35,
+      "fit": 6,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1j21mz9",
+    "name": "실내포장마차",
+    "category": "술집>포장마차",
+    "address": "경기도 부천시 소사구 부광로7번길 28",
+    "tel": "",
+    "link": "",
+    "lat": 37.484415,
+    "lng": 126.814205,
+    "dist": 1122,
+    "desc": "",
+    "reviews": {
+     "blog": 222204,
+     "cafe": 16026,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "인천 부평 가성비 좋고 맛있는 실내 포장마차 생전포차",
+        "url": "https://blog.naver.com/jiiiihyunn/224494300654",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[내돈내산] 봉천동 찐 가성비 노포 ‘실내 포장마차’ | 닭백숙에 칼",
+        "url": "https://blog.naver.com/ricecat8330/224491637697",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "실내 포차인데 안주 가성비 좋",
+        "url": "https://blog.naver.com/chxchx_10/224485297334",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽 늦게까지 운영해서 3차로 가기에도 좋은 괴정동 술집이에요~ 사장님도 친절하시고 안주도",
+        "url": "https://blog.naver.com/ljnky1157/224448338455",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[노량진술집] 새벽까지 다래 실내포장마차｜김치찌개 계란말이 먹",
+        "url": "https://blog.naver.com/ogiseogi/224467437115",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "오픈 전 웨이팅 꿀팁부",
+        "url": "https://blog.naver.com/wlsgml7857/224486933224",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[용산] 용산 신용산역 근처 나만 알고 싶은 골목 안 숨어있는 웨이팅",
+        "url": "https://blog.naver.com/zzong2_king/224485804914",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 30,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pxvtzmv",
+    "name": "빨간오뎅",
+    "category": "술집>오뎅,꼬치",
+    "address": "경기도 부천시 소사구 경인로 511",
+    "tel": "",
+    "link": "",
+    "lat": 37.48472,
+    "lng": 126.812003,
+    "dist": 925,
+    "desc": "",
+    "reviews": {
+     "blog": 243289,
+     "cafe": 25823,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "빨간오뎅 (2개) 1,000원 / 물오뎅 (2개) 1,000원 떡꼬치 (2개) 1,000원 소시지 (1개) 2,000원 김말이 (2개) 1,0…",
+        "url": "https://blog.naver.com/mming0104/224456014147",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "꽤저렴하게 판매 중이다",
+        "url": "https://cafe.naver.com/cjgathering/174567",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "그사이에 메뉴가 늘었더군요~ 꼬마김밥,빨간오뎅,기본오뎅,야끼만두 먹고왔어요~ 진짜 다 저렴하고 너무 맛있었어요~ 서비스로 야채튀김도 해주셨는데…",
+        "url": "https://cafe.naver.com/samcheokmom/344597",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p15z7ylg",
+    "name": "전주막걸리포차",
+    "category": "술집>요리주점",
+    "address": "경기도 부천시 원미구 부일로 719",
+    "tel": "",
+    "link": "",
+    "lat": 37.485427,
+    "lng": 126.80972,
+    "dist": 714,
+    "desc": "",
+    "reviews": {
+     "blog": 6699,
+     "cafe": 508,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "[부천/역곡 술집]역곡 가성비 술집 '전주막걸리포차' 10가지 안주 한",
+        "url": "https://blog.naver.com/cong_ga_/224411066834",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 역곡 가성비가 넘쳐흐르는 맛집 전주막걸리포차 후기",
+        "url": "https://blog.naver.com/jjkk0066_/224405036075",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 안주 술집",
+        "url": "https://blog.naver.com/youz1003/224488534011",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "송년회 1차 고기부터 새벽 2차까지 직접",
+        "url": "https://blog.naver.com/hogalog/224483824128",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "간단하게 술 땡겨서 방문한 포차느낌 가득한 전주 중화산동 새벽시",
+        "url": "https://blog.naver.com/dailysozzang/224451041515",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 23,
+      "fit": 14,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p17uvo2g",
+    "name": "육회주막",
+    "category": "술집>이자카야",
+    "address": "경기도 부천시 원미구 역곡로19번길 4",
+    "tel": "",
+    "link": "http://instagram.com/preenight",
+    "lat": 37.486926,
+    "lng": 126.810607,
+    "dist": 790,
+    "desc": "",
+    "reviews": {
+     "blog": 15115,
+     "cafe": 974,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "해창 막걸리 꼭 먹어보는 걸로ㅎㅎ #당산맛집 #당산술집 #당산역술집 #당산육회 #당산역맛집 #인씨주막 #당산인씨주막 #당산회식 #당산단체술집 …",
+        "url": "https://blog.naver.com/mindoyo/224431089035",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "한양대술집 추천 한양주막 안주맛집 데이트추천",
+        "url": "https://blog.naver.com/hangryhero/224471101642",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "맛있고 사장님도 친절혀사서데이트 맛집 소개를 해드리고 싶었습니다",
+        "url": "https://cafe.naver.com/directwedding/9363419",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "육회비빔밥 맛집 누엣골 주막 내부는 4인 테이블 여러 개 놓인 넓고 깔끔한 공간이었습니다",
+        "url": "https://blog.naver.com/dada7430/224432383163",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 세련된 공간에 다양한 한식 안주까지 즐길 수 있어서 직장인",
+        "url": "https://blog.naver.com/soolggun-bap/224468375131",
+        "date": "2026-11-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학가답게 안주들도 저렴하고 다양했어요 ㅎㅎ 1차로와도",
+        "url": "https://blog.naver.com/nickel_20/224446694017",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[한양대 가성비 맛집] 한양주막 | 분위기 좋은 한양대 술집 솔직 후",
+        "url": "https://blog.naver.com/chick_undergraduate/224462556326",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 26,
+      "fit": 13,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pz9mjn6",
+    "name": "야심만만",
+    "category": "술집>포장마차",
+    "address": "경기도 부천시 소사구 부광로8번길 9",
+    "tel": "",
+    "link": "",
+    "lat": 37.483622,
+    "lng": 126.812313,
+    "dist": 981,
+    "desc": "",
+    "reviews": {
+     "blog": 31094,
+     "cafe": 17346,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p7545ef",
+    "name": "용용선생 부천역곡점",
+    "category": "음식점>술집>요리주점",
+    "address": "경기도 부천시 원미구 역곡로 24",
+    "tel": "",
+    "link": "http://generalyongyong.com/",
+    "lat": 37.487256,
+    "lng": 126.811044,
+    "dist": 832,
+    "desc": "",
+    "reviews": {
+     "blog": 724,
+     "cafe": 16,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "역곡역맛집 용용선생 단체모임 데이트",
+        "url": "https://blog.naver.com/jmx_pp/224494852426",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역맛집 마라탕 데이트는 용용선생 부천역곡점에서❤️",
+        "url": "https://blog.naver.com/mindy122/224410359946",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡점에서 만나요 ✨ ㅤ 용용선생 역곡점 ㅤ #역곡역맛집 #단체모임 #데이트맛집 #분위기맛집 #역곡맛집 #생일파티 #가족모임 #역곡마라탕 #역…",
+        "url": "https://blog.naver.com/leejaeldsoj245/224477128099",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "역곡역맛집 용용선생 단체모임 데이트",
+        "url": "https://blog.naver.com/jmx_pp/224494852426",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역맛집 용용선생 역곡점 마라탕 단체모임 장소",
+        "url": "https://blog.naver.com/leejaeldsoj245/224477128099",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "용용선생 역곡점 ㅤ #역곡역맛집 #단체모임 #데이트맛집 #분위기맛집 #역곡맛집 #생일파티 #가족모임 #용용선생 #용용선생역곡점 #역곡마라탕 #…",
+        "url": "https://blog.naver.com/leejaeldsoj245/224498628550",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 16,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1ompmnn",
+    "name": "이자카야 울림",
+    "category": "술집>이자카야",
+    "address": "경기도 부천시 원미구 부일로 744",
+    "tel": "",
+    "link": "https://www.instagram.com/izakaya_ulrim",
+    "lat": 37.486018,
+    "lng": 126.81239,
+    "dist": 944,
+    "desc": "",
+    "reviews": {
+     "blog": 3734,
+     "cafe": 253,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "역곡역 맛집 | 데이트하기 좋은 감성 이자카야 ‘울림’ 맛과 분위",
+        "url": "https://blog.naver.com/chlalfks203/224418773594",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 역곡 오마카세 술집 이자카야 울림 분위기 좋은 데이트코스 림",
+        "url": "https://blog.naver.com/shinja0930/224376941891",
+        "date": "2026-08-13",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기 데이트 맛집 그 자체",
+        "url": "https://blog.naver.com/ryuryu0407/224431909398",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p7mzcrd",
+    "name": "꼬치포차탄",
+    "category": "술집>요리주점",
+    "address": "경기도 부천시 원미구 역곡로20번길 3",
+    "tel": "",
+    "link": "",
+    "lat": 37.487156,
+    "lng": 126.811344,
+    "dist": 857,
+    "desc": "",
+    "reviews": {
+     "blog": 6046,
+     "cafe": 368,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부천 역곡 꼬치포차탄 안녕하세요 오늘은 부천 역곡에 위치한 꼬치전문점을 소개해드리려고 하는데요 여기는 웨이팅이 심하기도 하고",
+        "url": "https://blog.naver.com/wozlt/224339389625",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "고속터미널 웨이팅많은 이자카야",
+        "url": "https://cafe.naver.com/restaurantrecipelab/2517",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 21,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pzz8gb7",
+    "name": "철길부산집 부천역곡점",
+    "category": "술집>요리주점",
+    "address": "경기도 부천시 원미구 역곡로13번길 17-1",
+    "tel": "",
+    "link": "https://www.instagram.com/busanjib_yk?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "lat": 37.485908,
+    "lng": 126.810191,
+    "dist": 750,
+    "desc": "",
+    "reviews": {
+     "blog": 232,
+     "cafe": 25,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "역곡역이자카야 분위기 좋은 철길부산집 부천역곡점 데이트",
+        "url": "https://blog.naver.com/followmytaste/224335970354",
+        "date": "2026-07-05",
+        "src": "블로그"
+       },
+       {
+        "text": "#역곡술집 #역곡역술집 #역곡이자카야 #역곡역이자카야 #부천오뎅바 #역곡오뎅바 #역곡역맛집 #역곡데이트 #역곡술집추천 #역곡역술집추천 #부천이…",
+        "url": "https://blog.naver.com/chltpdms0210/224428559217",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡이자카야 오붓하게 데이트하기 좋은 부천오뎅바 철길부산집",
+        "url": "https://blog.naver.com/mindy122/224476177977",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 12,
+      "fit": 3,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "phsmt29",
+    "name": "육회왕김연어",
+    "category": "술집>요리주점",
+    "address": "경기도 부천시 소사구 부광로8번길 15",
+    "tel": "",
+    "link": "",
+    "lat": 37.483466,
+    "lng": 126.812044,
+    "dist": 964,
+    "desc": "",
+    "reviews": {
+     "blog": 282,
+     "cafe": 3,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "#육회왕김연어 #육회왕김연어역곡점 #역곡맛집 #역곡역맛집 #역곡동맛집 #부천맛집 #부천육회맛집 #부천연어맛집 #역곡연어맛집 #역곡육회맛집 #육…",
+        "url": "https://blog.naver.com/cogml125/224495111766",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "#역곡역맛집 #역곡맛집 #육회왕김연어 #역곡역연어 #역곡역육회 #부천맛집 #부천연어맛집 #연어맛집 #육회맛집 #부천데이트 #역곡역술집 #부천맛…",
+        "url": "https://blog.naver.com/lehan11/224450972245",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "참고해보세요~ #육회왕김연어 #육회왕김연어역곡점 #역곡맛집 #역곡역맛집 #역곡술집 #역곡역술집 #역곡육회 #역곡연어 #역곡육회맛집 #역곡연어맛…",
+        "url": "https://blog.naver.com/ydm680345/224413473111",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 14,
+      "fit": 3,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1qrl1wd",
+    "name": "우후죽순 역곡점",
+    "category": "술집>요리주점",
+    "address": "경기도 부천시 원미구 부일로 725 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.485774,
+    "lng": 126.810255,
+    "dist": 757,
+    "desc": "",
+    "reviews": {
+     "blog": 144,
+     "cafe": 10,
+     "latest": "2026-10-19"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "역곡역 초가성비 요리주점 우후죽순 내돈내산 후기 및 꿀팁",
+        "url": "https://blog.naver.com/even_ennui/224152247319",
+        "date": "2026-01-19",
+        "src": "블로그"
+       },
+       {
+        "text": "오직 실력으로 승부하는 '프리미엄하우징'만의 차별화된 약속 줄눈 시공이 대중화되면서 저렴한 가격만을 내세우는 신생 업체나 무책임한 대행업체들이…",
+        "url": "https://blog.naver.com/sinhyunwoong/224350545048",
+        "date": "2026-07-18",
+        "src": "블로그"
+       },
+       {
+        "text": "추천 #역곡역술집 #역곡술집 #역곡안주맛집 #역곡이자카야 #우후죽순 #우후죽순역곡점 #역곡맛집 #역곡맛집추천 #간장닭구이 #명란감태주먹밥 #묵…",
+        "url": "https://blog.naver.com/zzyongimda/223399160056",
+        "date": "2024-03-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1p9in8p",
+    "name": "역곡술집로지야",
+    "category": "음식점>술집",
+    "address": "경기도 부천시 원미구 부일로 741 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.486182,
+    "lng": 126.811961,
+    "dist": 905,
+    "desc": "",
+    "reviews": {
+     "blog": 99,
+     "cafe": 2,
+     "latest": "2026-11-07"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "무조건드셔보시길~ #역곡로지야 #로지야 #로지야술집 #역곡술집 #역곡역술집 #역곡역술집추천 #역곡역술집맛집 #역곡역술집단체 #역곡역술집데이트 …",
+        "url": "https://blog.naver.com/i0412i/223989982840",
+        "date": "2025-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "쥬 커플 + 현이가 추천해서 더 궁금했다",
+        "url": "https://blog.naver.com/0ddo2_/223207548456",
+        "date": "2023-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "부천 데이트장소 역곡 술집 로지야",
+        "url": "https://blog.naver.com/ghdusvss/223285060143",
+        "date": "2023-12-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "69 가격들이 저렴하고 맛도 분위기도 평타이상 #역곡역술집 #역곡이자카야 #로지야 #스몰이자카야 #이자카야펍 #홍게나베 #모찌리도후 #서이추환…",
+        "url": "https://blog.naver.com/bulse1092/223238798410",
+        "date": "2023-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "진짜 가성비 엄청납니다 #내돈내산부천술집 #역곡내돈내산 김치나베우동 9,9 고체연료 사용하는 김치가",
+        "url": "https://blog.naver.com/ghdusvss/223285060143",
+        "date": "2023-12-06",
+        "src": "블로그"
+       },
+       {
+        "text": "역곡역안주가 저렴한 이자카야 로지야",
+        "url": "https://blog.naver.com/bulse1092/223991887590",
+        "date": "2025-09-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 7,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "ptctfx6",
+    "name": "포차천국 구로항동점",
+    "category": "술집>포장마차",
+    "address": "서울특별시 구로구 서해안로 2102 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.480188,
+    "lng": 126.823324,
+    "dist": 2024,
+    "desc": "",
+    "reviews": {
+     "blog": 70,
+     "cafe": 7,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[항동맛집]가격좋은 안주가 다양하고 가성비 좋은 밥메뉴도 있는 포",
+        "url": "https://blog.naver.com/akfldk10123/223404697874",
+        "date": "2024-04-03",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 너무 좋은 항동맛집",
+        "url": "https://blog.naver.com/jnotw/223426346942",
+        "date": "2024-04-25",
+        "src": "블로그"
+       },
+       {
+        "text": "항동술집 포차천국 구로항동점 가성비 안주가 다양한",
+        "url": "https://blog.naver.com/gaja828282/223415966473",
+        "date": "2024-04-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 9월 24일 전국 음식점 444곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224421545029",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "구로술집 포차천국 구로항동점 항동철길 저녁 데이트코스",
+        "url": "https://blog.naver.com/ainbooks/223416624623",
+        "date": "2024-04-15",
+        "src": "블로그"
+       },
+       {
+        "text": "구로술집 포차천국 구로항동점 구로데이트 장소 굿",
+        "url": "https://blog.naver.com/hyunjin_0627/223413148941",
+        "date": "2024-04-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 5,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p58mqcg",
+    "name": "히미코 소사역점",
+    "category": "술집>이자카야",
+    "address": "경기도 부천시 소사구 경인옛로 37 201호, 202호",
+    "tel": "",
+    "link": "",
+    "lat": 37.481629,
+    "lng": 126.796045,
+    "dist": 716,
+    "desc": "",
+    "reviews": {
+     "blog": 47,
+     "cafe": 1,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "감성 이자카 \"히미코 소사역점\" 데이트",
+        "url": "https://blog.naver.com/tej7209/224459263417",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "친구와의 저녁 약속이나 데이트 장소로도 추천드려요",
+        "url": "https://blog.naver.com/pyororong7/224457065539",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "#히미코소사역점 #소사역맛집 #소사역술집 #소사역이자카야 #소사역꼬치 #숯불꼬치 #야키토리 #모듬꼬치 #명란오일파스타 #소사역데이트 #부천맛집…",
+        "url": "https://blog.naver.com/ianyounai/224454101219",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 2,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   }
+  ]
  }
 }

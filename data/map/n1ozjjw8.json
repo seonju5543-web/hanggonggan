@@ -5,79 +5,188 @@
  "key": "n1ozjjw8",
  "updatedAt": "2026-11-30",
  "gate": {
-  "name": "상명대학교 예술디자인대학원",
-  "address": "서울특별시 종로구 동숭길 133",
-  "lat": 37.583342,
-  "lng": 127.002722
+  "name": "상명대학교서울캠퍼스",
+  "address": "서울특별시 종로구 홍지동 7-1",
+  "lat": 37.602767,
+  "lng": 126.955153
  },
  "zones": [
   {
    "id": "gate",
    "name": "정문 앞",
-   "lat": 37.583342,
-   "lng": 127.002722,
+   "lat": 37.602767,
+   "lng": 126.955153,
    "dist": 0
   },
   {
-   "id": "dong:인사동",
-   "name": "인사동 쪽"
+   "id": "st:녹번역",
+   "name": "녹번역",
+   "lat": 37.600879,
+   "lng": 126.93578,
+   "dist": 1720
+  },
+  {
+   "id": "st:홍제역",
+   "name": "홍제역",
+   "lat": 37.588803,
+   "lng": 126.944113,
+   "dist": 1832
+  },
+  {
+   "id": "dong:청학동",
+   "name": "청학동 쪽"
+  },
+  {
+   "id": "dong:백석동",
+   "name": "백석동 쪽"
+  },
+  {
+   "id": "dong:상가동",
+   "name": "상가동 쪽"
   }
  ],
  "counts": {
-  "cafe": 0,
-  "food": 3,
-  "bar": 1
+  "cafe": 46,
+  "food": 50,
+  "bar": 33
  },
  "cats": {
-  "cafe": [],
-  "food": [
+  "cafe": [
    {
-    "id": "p1t3jkog",
-    "name": "인사동 촌",
-    "category": "한식>한정식",
-    "address": "서울특별시 종로구 인사동14길 19",
+    "id": "pg0wjfq",
+    "name": "당근 스터디카페",
+    "category": "스터디카페",
+    "address": "서울특별시 서대문구 세검정로 64-1 3층",
     "tel": "",
-    "link": "",
-    "lat": 37.575001,
-    "lng": 126.985123,
-    "dist": 1807,
+    "link": "https://kiosk.letmeup.co.kr/auth/login",
+    "lat": 37.593392,
+    "lng": 126.947976,
+    "dist": 1219,
     "desc": "",
     "reviews": {
-     "blog": 104195,
-     "cafe": 25544,
-     "latest": "2026-11-29"
+     "blog": 30685,
+     "cafe": 20348,
+     "latest": "2026-11-30"
     },
-    "studentPosts": 0,
-    "zone": "dong:인사동",
+    "studentPosts": 2,
+    "zone": "st:홍제역",
     "tags": [
      {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 2,
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
       "q": [
        {
-        "text": "인사동 한정식 맛집 푸짐한 한상차림 인사동 촌",
-        "url": "https://blog.naver.com/mimimimi111111/224476596515",
-        "date": "2026-11-14",
+        "text": "24시간 스터디카페 날밤카공 역촌점 | 커피 무제한 아늑한 구산역 카",
+        "url": "https://blog.naver.com/sero-home/224490681681",
+        "date": "2026-11-25",
         "src": "블로그"
        },
        {
-        "text": "안국역맛집 품격있는 식사가 가능한 인사동 촌 인사동에서 품격있는 식사를 즐기고 싶다면 인사동 촌 추천 드리는데요 이곳은 인사동에서는 이미 입소…",
-        "url": "https://blog.naver.com/changsuk5812/224485238411",
-        "date": "2026-11-20",
+        "text": "신림24시간카페 #당근무료쿠폰 1차 선착순 30명｜카공 24시간 무료이용 (신림동) https://www",
+        "url": "https://blog.naver.com/yellowviolet0109/224467262932",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 5시 30분",
+        "url": "https://blog.naver.com/goldcoffee2/224465833098",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "24시간 스터디카페 날밤카공 역촌점 | 커피 무제한 아늑한 구산역 카",
+        "url": "https://blog.naver.com/sero-home/224490681681",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "신림 가성비 스터디카페 카공작업실 난곡1호점 무료 이용 방법",
+        "url": "https://blog.naver.com/yellowviolet0109/224467262932",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "브런치 맛집 가고픈 분들 ✔️맛있는 모찌 케이크를 시도하고픈 분들 ✔️남부터미널에서 카공",
+        "url": "https://blog.naver.com/loopy_everywhere/224489743980",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "사람들이 오기 전 조용한 스터디카페에서 청소를 한다",
+        "url": "https://blog.naver.com/dreamssony/224427468004",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "저도 이번에 조용하면서도",
+        "url": "https://blog.naver.com/place_sketch/224427146318",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "에 있는 단체석과 진실의입 포토존 스터디룸으로 쓰기도 좋아보였다",
+        "url": "https://blog.naver.com/yjeb1004/224496118321",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제스터디룸 제가 드디어 19일부로 정식운영자가 되었어요 짝짝짝 우여곡절이 많았던 인수인계를 드디어 마쳤는데요",
+        "url": "https://blog.naver.com/carrotruby1207/224082498253",
+        "date": "2025-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "신림 가성비 스터디카페 카공작업실 난곡1호점 무료 이용 방법",
+        "url": "https://blog.naver.com/yellowviolet0109/224467262932",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "단돈 5900원에 24시간 이용가능 커피 무제한 외출 무제한 콘센트 와이파이 무제한 완전 가성비 대혜자인 남성역 이수역 사이 새로오픈한 사당스…",
+        "url": "https://blog.naver.com/fkfkaldb23/224498740795",
+        "date": "2026-11-30",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "양이 많다는 글이 있어요",
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 많아요",
     "score": {
-     "total": 55,
+     "total": 77,
      "parts": {
-      "pop": 35,
-      "fit": 7,
-      "student": 0,
-      "near": 3,
+      "pop": 30,
+      "fit": 25,
+      "student": 6,
+      "near": 6,
       "fresh": 10
      }
     },
@@ -85,45 +194,1058 @@
     "top": true
    },
    {
-    "id": "p2frl9p",
-    "name": "온센 안국점",
-    "category": "음식점>일식>일식당",
-    "address": "서울특별시 종로구 율곡로 57-4 온센 안국점",
+    "id": "psnnzk4",
+    "name": "프리롤 카페",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 은평구 진흥로 201 1층, 2층",
     "tel": "",
-    "link": "https://www.instagram.com/onsen_anguk/",
-    "lat": 37.576991,
-    "lng": 126.985684,
-    "dist": 1659,
+    "link": "https://www.instagram.com/freerole_seoul",
+    "lat": 37.609224,
+    "lng": 126.931673,
+    "dist": 2189,
     "desc": "",
     "reviews": {
-     "blog": 848,
-     "cafe": 27,
+     "blog": 43599,
+     "cafe": 78672,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "메뉴 불광역카페 프리롤카페는 작업하기 좋은 카페라 카페 이용시간이 따로 정래져있더라구요 3시간이면 넉넉하짘ㅋㅋ 저희는 프리롤카페 시그니처커피인…",
+        "url": "https://blog.naver.com/m__nique/224440477116",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "불광 【프리롤 카페】 : 낮&밤 분위기(카공하기 좋은지)",
+        "url": "https://blog.naver.com/1004gjtjdms04/224471553194",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[불광역카공] 카공하기 좋은 불광역 디저트카페ㅣ프리롤",
+        "url": "https://blog.naver.com/tjwls747/224474777014",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "제주 이도이동 카페 구남동 글루텐 프리 케이크 맛집 베리모어",
+        "url": "https://blog.naver.com/pigprincessofpigland/224487116348",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 봄 계절에 나들이 장소 찾고계셨다면 연남동 앙베어 베이크 추천드려봅니다 :) #홍대카페 #연남카페 #감성카페 #케이크맛집 #연남동소개팅…",
+        "url": "https://blog.naver.com/gamja_ground/224418372485",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "하남베이커리카페 #미사베이커리 #하남쌀베이커리 #미사쌀베이커리 #하남글루텐프리 #미사글루텐프리 #글루텐프리베이커리 #하남쌀케이크 #미사쌀케이크…",
+        "url": "https://blog.naver.com/summerdaily93/224486087904",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "블랙 화이트 인테리어에 조용한 분위기라 작업이나 독서",
+        "url": "https://blog.naver.com/luxpace818/224469046620",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "막상 2층에 올라가니 거의 다 혼자 온 손님들이 조용히 공부를 하고 계셨고",
+        "url": "https://blog.naver.com/4491887/224478917461",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "불광) 디저트도 맛있는 차분한 분위기의 조용한 카페 '프리롤 카페'",
+        "url": "https://blog.naver.com/dal0209/224474630465",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "— 밀사 해시태그 #프리롤 #프리롤카페 #불광역카페 #불광동카페 #은평구카페 #불광역주차카페 #불광동주차카페 #은평구주차카페 #주차가능카페 #…",
+        "url": "https://blog.naver.com/dotoriii_notes/224419592504",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 봄 계절에 나들이 장소 찾고계셨다면 연남동 앙베어 베이크 추천드려봅니다 :) #홍대카페 #연남카페 #감성카페 #케이크맛집 #연남동소개팅…",
+        "url": "https://blog.naver.com/gamja_ground/224418372485",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "혼자 방문해도 좋고 친구나 연인과 함께 찾아도 만족스러운 공간이라 은평구에서 분위기 좋은 카페를 찾고 계신다면 프리롤도 추천드릴게요",
+        "url": "https://blog.naver.com/koreafoodmap/224429588141",
+        "date": "2026-10-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 30,
+      "fit": 24,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1yunzhp",
+    "name": "카페 마이스토리",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 홍지문2길 16 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.601585,
+    "lng": 126.95563,
+    "dist": 138,
+    "desc": "",
+    "reviews": {
+     "blog": 139757,
+     "cafe": 468202,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "리스본 가성비 숙소 | 마이스토리호텔 테조 트윈룸 숙박 및 조식 후",
+        "url": "https://blog.naver.com/brbr1121/224489672178",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 마이스토리 호텔 비교 내돈내",
+        "url": "https://blog.naver.com/tjwjdtnr9090/224450403520",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "일요일 주문진에서 맛있는 점심을먹고 남편이랑 오랫만에 카페데이트 강문에 위치한 오션뷰의 베이커리카페 346커피스토리 go go",
+        "url": "https://blog.naver.com/djlovese/224489903593",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "#마이애니멀스토리 #평강랜드 #아이랑 #서울근교여행 #주말갈만한곳 #서울근교데이트 #산정호수 #동물원 #식물원",
+        "url": "https://blog.naver.com/ggangstar-/224493827738",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 34,
+      "fit": 6,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pp3no3i",
+    "name": "더 토트",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 자하문로 285 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/thetot_seoul",
+    "lat": 37.598546,
+    "lng": 126.961077,
+    "dist": 702,
+    "desc": "",
+    "reviews": {
+     "blog": 468482,
+     "cafe": 170323,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "사이즈가 커서 보부상처럼 들고 다니는데 이너백이 하나 있어야 노트북 넣어도 모양이 유지될",
+        "url": "https://cafe.naver.com/dieselmania/47285747",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "노트북 들어가는 빅백 선호하고",
+        "url": "https://cafe.naver.com/parisienlook/5080285",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "29cm에는 더 저렴하게 판매했다",
+        "url": "https://blog.naver.com/dhdldglglgl/224428296604",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "N/S 파크백이 취향이 아니신 분들은 62만원 더 저렴한 파크 토트백 미듐 놓치지 말고 직구해 보세요",
+        "url": "https://blog.naver.com/zzoggiri/224438997877",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 35,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pjkqhoe",
+    "name": "가고싶은카페 오름",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 세검정로7가길 16 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe.orm",
+    "lat": 37.602324,
+    "lng": 126.959263,
+    "dist": 365,
+    "desc": "",
+    "reviews": {
+     "blog": 291636,
+     "cafe": 65001,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "⸻ 총평 오름은 울산 울주군 삼남읍에서 조용하고 귀여운 카페를 찾는",
+        "url": "https://blog.naver.com/keaidunge/224409331810",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "조용한 카페나 식당",
+        "url": "https://cafe.naver.com/jejutip/2683283",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "ppfe7j4",
+    "name": "카페 빈버드",
+    "category": "카페,디저트>테이크아웃커피",
+    "address": "서울특별시 은평구 불광로 16 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.609691,
+    "lng": 126.928249,
+    "dist": 2492,
+    "desc": "",
+    "reviews": {
+     "blog": 13411,
+     "cafe": 10218,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[수원 행궁동 카페] 홉 HOPP｜버드나무 통창뷰와 데이트",
+        "url": "https://blog.naver.com/poodog2000/224418466368",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "#수원카페 #수원데이트 #방화수류정카페 #방화수류정 #연무동카페 #수원핫플 #버드커피브루어스 #수원디저트 #호지차라떼 #수원갈대밭 #일본감성카…",
+        "url": "https://blog.naver.com/thejo22/224475008230",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "버드나무 테라스 뷰 말차 맛집 류온 행궁동점 #수원행궁동카페 #수원버드나무뷰카페 #수원말차카페 #수원행궁동테라스카페 #수원데이트 #수원분위기좋…",
+        "url": "https://blog.naver.com/attiattique/224489128981",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "작업하기 좋",
+        "url": "https://blog.naver.com/poodog2000/224418466368",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "@불광 공부하기 좋은 카페",
+        "url": "https://blog.naver.com/a8a51004/222124110971",
+        "date": "2020-10-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 29,
+      "fit": 10,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pva23s3",
+    "name": "하이드미플리즈 홍제",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 서대문구 통일로39나길 5",
+    "tel": "",
+    "link": "https://www.instagram.com/hide_me_plz/",
+    "lat": 37.588441,
+    "lng": 126.943157,
+    "dist": 1912,
+    "desc": "",
+    "reviews": {
+     "blog": 1245,
+     "cafe": 82,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 14,
+      "q": [
+       {
+        "text": "홍제역카페 하이드미플리즈 홍제 | 디저트맛집 휘낭시에",
+        "url": "https://blog.naver.com/selflove__/224494613692",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제역카페 하이드미플리즈 홍제｜디저트맛집 말차",
+        "url": "https://blog.naver.com/fromlyss/224490752212",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "만족스러우실거에요:) ✅️ 카페정보는 요기 ✅️ #서대문구카페 #홍제동맛집 #홍제동카페 #하이드미플리즈홍제 #하이드미플리즈 #휘낭시에 #디저트…",
+        "url": "https://blog.naver.com/dbstjs9807/224413007763",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "당일 구운 휘낭시에가 진열장 가득한 곳 하이드미플리즈 홍제 혼자 조용히 앉아 있을 홍제역카페를 찾다가 하이드미플리즈홍제에 다녀왔어요",
+        "url": "https://blog.naver.com/selflove__/224494613692",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "서울크리스마스카페 하이드미플리즈 홍제 조용한 분위기",
+        "url": "https://blog.naver.com/tntdud624/224477282130",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 주민이 아니더라도 방문해보는 걸 추천해요 하이드미플리즈는 조용하고 나른한",
+        "url": "https://blog.naver.com/seoloo-/224426354561",
+        "date": "2026-09-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[서대문/홍제] 하이드미플리즈홍제｜디저트와 함께 카공 노트북 가",
+        "url": "https://blog.naver.com/aside109/224478041809",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제 카페 [하이드미플리즈 홍제] 카공족 당충전에 효과적인 디저트",
+        "url": "https://blog.naver.com/hongsik_9/224480404859",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[홍제] 카공하기 좋은 홍제역 감성카페",
+        "url": "https://blog.naver.com/seoloo-/224426354561",
+        "date": "2026-09-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "확인하기 #하이드미플리즈 #하이드미플리즈홍제 #홍제동카페 #홍제역카페 #홍제동핫플 #홍제동디저트 #홍제휘낭시에 #말차라떼맛집 #홍제동데이트 #…",
+        "url": "https://blog.naver.com/wj6718/224425156121",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제역에서 카페 찾고 있다면 한 번 들러보세요 :) #홍제동카페 #디저트맛집 #하이드플리즈 #홍제동맛집 #하미플라떼 #홍제역카페 #홍제감성카페…",
+        "url": "https://blog.naver.com/movenam/224402689164",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 조용하다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 18,
+      "fit": 24,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1fujx38",
+    "name": "부빙",
+    "category": "카페,디저트>빙수",
+    "address": "서울특별시 종로구 창의문로 136 부빙",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/boobing?from=share&type=WAITING",
+    "lat": 37.592766,
+    "lng": 126.965352,
+    "dist": 1430,
+    "desc": "",
+    "reviews": {
+     "blog": 14859,
+     "cafe": 3811,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 16,
+      "q": [
+       {
+        "text": "[부빙/연남] 부빙 연남점 빙수 맛집: 팥빙수",
+        "url": "https://blog.naver.com/lulupink_/224468346495",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 빙수 맛집 부빙 딸기빙수 웨이팅 메뉴 가격 내돈내산 후기",
+        "url": "https://blog.naver.com/chenni_27/224447079506",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "가을에만 먹을 수 있는 무화과빙수가 궁금해서 다녀온 북촌 빙수 맛집 부빙 위치 및 영업시간 부빙",
+        "url": "https://blog.naver.com/voulezmoi/224423876188",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "부암동 빙수 맛집 부빙 딸기빙수 웨이팅 메뉴 가격 내돈내산 후기",
+        "url": "https://blog.naver.com/chenni_27/224447079506",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "북촌 부빙 가을시즌 무화과빙수 단호박빙수 후기 웨이팅 주차 캐치",
+        "url": "https://blog.naver.com/voulezmoi/224423876188",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 빙수 맛집 추천 줄서서 먹는 블루리본 빙수집 ‘부빙‘",
+        "url": "https://blog.naver.com/sojinee_/224424098446",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 28,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pgo0elo",
+    "name": "라프라",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 자하문로 273 102호",
+    "tel": "",
+    "link": "https://blog.naver.com/patisserie_laprat",
+    "lat": 37.598042,
+    "lng": 126.961954,
+    "dist": 797,
+    "desc": "",
+    "reviews": {
+     "blog": 3045,
+     "cafe": 1950,
      "latest": "2026-11-29"
     },
     "studentPosts": 0,
     "zone": "etc",
     "tags": [
      {
-      "id": "solo",
-      "t": "혼밥하기 좋음",
-      "n": 9,
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
       "q": [
        {
-        "text": "안국역에서 혼밥 매장 찾고 계시는 분들 온센 안국점에 가셔서 텐동 한번 드셔보시면 좋을 거 같아요",
-        "url": "https://blog.naver.com/sunnydre/224418971078",
-        "date": "2026-09-21",
+        "text": "석파정 근처 케이크 맛집 주차 후기",
+        "url": "https://blog.naver.com/ssolrara/224484778248",
+        "date": "2026-11-20",
         "src": "블로그"
        },
        {
-        "text": "종로맛집 안국역 혼밥 맛집 온센 안국점 내돈내산 비오는날 텐동 소",
-        "url": "https://blog.naver.com/ellykimchannel/224419186551",
-        "date": "2026-09-21",
+        "text": "부암동 카페- 라프라 서울 디저트 케이크 맛집",
+        "url": "https://blog.naver.com/rorowitch/224468972535",
+        "date": "2026-11-08",
         "src": "블로그"
        },
        {
-        "text": "감각 안국역 근처에 혼밥하기 좋은 곳으로 오레노라멘을 갈지 온센을 갈지 고민하다 일본라멘 지난주 먹었으니 텐동 맛집 온센으로 갑니다 이제는 만…",
-        "url": "https://blog.naver.com/xingfukongjian/224402670575",
-        "date": "2026-09-06",
+        "text": "서울 디저트 맛집 부암동 데이트 라프라 ㅣ 선물",
+        "url": "https://blog.naver.com/bogemi2/224428596719",
+        "date": "2026-10-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서울 디저트 맛집 부암동 데이트 라프라 ㅣ 선물",
+        "url": "https://blog.naver.com/bogemi2/224428596719",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "ㄹㅎ랑 부암동 사하즈 갔다가 라프라에서 케이크 포장해서 집 옴 ^^ 넘 예뿌죠 짱맛 bb 흠 이런 동가스는 취향이 아녀아녀아녀유 오타쿠의 데이…",
+        "url": "https://blog.naver.com/8camouflage8/224485094558",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 25,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p7u99v1",
+    "name": "부암동스코프",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 종로구 창의문로 149 1층",
+    "tel": "",
+    "link": "http://www.instagram.com/scoffbakehouse",
+    "lat": 37.593118,
+    "lng": 126.963659,
+    "dist": 1309,
+    "desc": "",
+    "reviews": {
+     "blog": 10841,
+     "cafe": 624,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "[부암동카페] 영국 감성 가득한 디저트 맛집",
+        "url": "https://blog.naver.com/simyung0503/224482464917",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "#부암동스코프 #스콘맛집 #부암동카페 #부암동가볼만한곳 #카페추천 #부암동맛집 #디저트맛집",
+        "url": "https://blog.naver.com/gamsa505/224449709206",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "줄서기 싫어하는 남동생 설득해 줄서서 들어간 디저트 맛집 스코프",
+        "url": "https://cafe.naver.com/fibonaccichannel/19616",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부암동 스코프 베이커리 카페 스콘맛집 주말 웨이팅 내돈내산 후기",
+        "url": "https://blog.naver.com/revieworld1017/224405203361",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "줄서기 싫어하는 남동생 설득해 줄서서 들어간 디저트 맛집 스코프",
+        "url": "https://cafe.naver.com/fibonaccichannel/19616",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "저도 이곳의 빵은 예전부터 애정했던지라 잘되시니 좋기는 한데 줄서야해서 귀찮아졌어요",
+        "url": "https://cafe.naver.com/mnmfreaks/156309",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#부암동카페 #부암동스코프 #스코프부암동 #종로부암동맛집 #스콘맛집 #부암동디저트 #서울스콘맛집 #브라우니맛집 #부암동데이트 #종로카페추천 #…",
+        "url": "https://blog.naver.com/bsh0756/224461616268",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "#부암동스코프 #스코프 #SCOFF #부암동맛집 #부암동카페 #부암동빵집 #부암동스콘 #부암동디저트 #부암동베이커리 #부암동가볼만한곳 #부암동…",
+        "url": "https://blog.naver.com/y_sunhwa/224453746548",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 27,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "puf6hbv",
+    "name": "티비에이비",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 종로구 자하문로45길 8-11 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe.tbab/",
+    "lat": 37.598779,
+    "lng": 126.958906,
+    "dist": 553,
+    "desc": "",
+    "reviews": {
+     "blog": 3957,
+     "cafe": 838,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "테라스 있는 데서 사람 없이 조용하게 힐링하고 싶어서 인스타를 뒤졌다 부암동에 티비에이비라고 애견동반 되는 곳이 있길래 두부 데리고 다녀왔다 …",
+        "url": "https://blog.naver.com/tjsk002/224428565685",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "티비에이비(TBAB) – 부암동 골목의 아늑한 카페 종로구 부암동에 있는 티밥은 조용한 골목과 주변 풍경을 함께 즐길 수 있는 작은 카페입니다",
+        "url": "https://blog.naver.com/nextpage365/224442692749",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하고",
+        "url": "https://cafe.naver.com/onmirclub/8880",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 24,
+      "fit": 7,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1d6qf6w",
+    "name": "슈가스탑",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 서대문구 통일로37길 5 1층(계단위)",
+    "tel": "",
+    "link": "https://www.instagram.com/sugarstop.cafe",
+    "lat": 37.587823,
+    "lng": 126.944649,
+    "dist": 1902,
+    "desc": "",
+    "reviews": {
+     "blog": 3667,
+     "cafe": 908,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "홍제역 카페 슈가스탑｜혼자 노트북 작업하기",
+        "url": "https://blog.naver.com/puppy5385/224441307353",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 홍제역 바로앞에 위치한 노트북작업하기 좋은 카페 슈가스",
+        "url": "https://blog.naver.com/rldnwls123/224141912483",
+        "date": "2026-01-10",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 공부하기 좋은 카페 슈가스탑 방문기 카공족 추천 조용한 카",
+        "url": "https://blog.naver.com/mukviewskllok/224090552324",
+        "date": "2025-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용한 분위기에서 음료 한잔하기 좋았고",
+        "url": "https://blog.naver.com/bbangdaengs/224363077812",
+        "date": "2026-07-31",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 공부하기 좋은 카페 슈가스탑 방문기 카공족 추천 조용한 카",
+        "url": "https://blog.naver.com/mukviewskllok/224090552324",
+        "date": "2025-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "홍제역 넓은 공간과 진한 커피를 찾는다면",
+        "url": "https://blog.naver.com/bigsilk67/224206654133",
+        "date": "2026-03-06",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제역 근처에는 생각보다 넓고 조용한 카페가 많지 않은데",
+        "url": "https://blog.naver.com/mukviewskllok/224090552324",
+        "date": "2025-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 23,
+      "fit": 17,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pddugiw",
+    "name": "산모퉁이",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 종로구 백석동길 153",
+    "tel": "",
+    "link": "",
+    "lat": 37.595415,
+    "lng": 126.967922,
+    "dist": 1391,
+    "desc": "",
+    "reviews": {
+     "blog": 228609,
+     "cafe": 45403,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[종로 데이트]부암동 카페 산모퉁이 vs 희작 워킹 방문 후기",
+        "url": "https://blog.naver.com/tnqls2292/224463429990",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 데이트 코스를 계획 중이시거나",
+        "url": "https://blog.naver.com/river-2205/224464877710",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 33,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pz27hqr",
+    "name": "호트커피",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 은평구 은평로 203-16 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.602183,
+    "lng": 126.930247,
+    "dist": 2195,
+    "desc": "",
+    "reviews": {
+     "blog": 1502,
+     "cafe": 161,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "은평구청 근처에서 조용하게 커피 한 잔 즐기고 싶다면 바로 호트커피가 딱이다",
+        "url": "https://blog.naver.com/myhha/224340282423",
+        "date": "2026-07-08",
+        "src": "블로그"
+       },
+       {
+        "text": "녹번역 주변 조용한 골목에 위치한 ‘호트커피’입니다~ 먹보슐랭 맛집기준 맛 (제일 중요",
+        "url": "https://blog.naver.com/ehdgus4564/224256972436",
+        "date": "2026-04-18",
+        "src": "블로그"
+       },
+       {
+        "text": "조용했던 카페 맘에 들었던 연유커피 / 소금커피 / 크루와상 바로 옆 기념품샵까지",
+        "url": "https://blog.naver.com/zzzini_g/224491357686",
+        "date": "2026-11-25",
         "src": "블로그"
        }
       ]
@@ -134,168 +1256,323 @@
       "n": 3,
       "q": [
        {
-        "text": "[안국 맛집] 국립현대미술관 근처 가성비 맛집",
-        "url": "https://blog.naver.com/dyj_0211/224424231237",
-        "date": "2026-09-27",
+        "text": "스테이777 부산 해운대 감성숙소 에어비앤비 부산여행 가성비 독채",
+        "url": "https://blog.naver.com/whgpdms1774/224498745418",
+        "date": "2026-11-30",
         "src": "블로그"
        },
        {
-        "text": "더 맛있었어요 ㅎㅎ 앞으로 텐동이 생각날 때 종종 가볼 것 같아요 #텐동 #안국 #점심 #가성비 #텐동맛집",
-        "url": "https://blog.naver.com/get-ver/224159563919",
-        "date": "2026-01-26",
+        "text": "미국 Indiana 테러 호트 지역 호텔,숙박 가격비교/저렴한 숙박시설(싼",
+        "url": "https://blog.naver.com/imhoteldb/10133669862",
+        "date": "2012-03-06",
         "src": "블로그"
        },
        {
-        "text": "안국역 텐동 맛집 온센 솔직 후기｜가성비 좋은 일식당 내돈내산",
-        "url": "https://blog.naver.com/kimpaksoo/224124856562",
-        "date": "2025-12-28",
+        "text": "코나커피맛 등등 다양한 종류의 마카다미아 넛과 다양한 가격대의 제품이 있습니다 ✔︎ 가장 유명한 브랜드로는 하와이안 호트가 유명하며 사이즈가 …",
+        "url": "https://cafe.naver.com/hawaiinet/336",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "노트북 작업을 하기에도 참 편안한 공간이에요",
+        "url": "https://blog.naver.com/mukviewskllok/224077682064",
+        "date": "2025-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울/녹번역] '호트커피' 카공카페 ☕️ 후기(내 )",
+        "url": "https://blog.naver.com/apple7027_jm/224087329959",
+        "date": "2025-11-25",
         "src": "블로그"
        }
       ]
      },
      {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 3,
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
       "q": [
        {
-        "text": "찍어둔 식당이 있었는뎁 웨이팅이 개쌉오바여서^^ 걍 익숙한 프랜차이즈 텐동집이 근처에 있어서 감ㅋ 온센 안국점 안국역 2,3번 출구로 나와서 …",
-        "url": "https://blog.naver.com/clovertoby/224493519360",
-        "date": "2026-11-26",
+        "text": "특히 넓고 쾌적한",
+        "url": "https://blog.naver.com/mukviewskllok/224077682064",
+        "date": "2025-11-16",
         "src": "블로그"
        },
        {
-        "text": "안국역 미슐렝맛집 '오레노라멘 인사점' 점심시간 지나서 방문이라 웨이팅없이 입장",
-        "url": "https://blog.naver.com/sunshine11_13/224218058523",
-        "date": "2026-03-16",
+        "text": "저희는 1층만있는 줄알았는데 계단 내려가면 지하에 넓은 공간이 있더라구요",
+        "url": "https://blog.naver.com/hj2859/223905678779",
+        "date": "2025-06-20",
         "src": "블로그"
-       },
-       {
-        "text": "웨이팅이 무조건 있는 집이라고 하는데",
-        "url": "https://cafe.naver.com/directwedding/5174525",
-        "date": "",
-        "src": "카페"
        }
-      ],
-      "note": true
+      ]
      }
     ],
-    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "summary": "조용하고 가성비가 좋다는 글이 있어요",
     "score": {
-     "total": 50,
+     "total": 51,
      "parts": {
-      "pop": 23,
-      "fit": 14,
+      "pop": 18,
+      "fit": 20,
       "student": 0,
       "near": 3,
       "fresh": 10
      }
     },
-    "rank": 2,
-    "top": true
+    "rank": 14,
+    "top": false
    },
    {
-    "id": "pr0j9m0",
-    "name": "강문순두부 종각본점",
-    "category": "음식점>한식",
-    "address": "서울특별시 종로구 종로5길 7 타워8 1층 102-1호",
+    "id": "p11o4v4b",
+    "name": "카공족 홍제역점",
+    "category": "카페,디저트>스터디카페",
+    "address": "서울특별시 서대문구 통일로 442-9 3층",
     "tel": "",
-    "link": "https://www.instagram.com/kangmoon_official",
-    "lat": 37.570624,
-    "lng": 126.980397,
-    "dist": 2423,
+    "link": "https://www.instagram.com/hongje_cagongzok/",
+    "lat": 37.588832,
+    "lng": 126.945001,
+    "dist": 1789,
     "desc": "",
     "reviews": {
-     "blog": 283,
-     "cafe": 6,
-     "latest": "2026-11-30"
+     "blog": 69,
+     "cafe": 3,
+     "latest": "2026-11-20"
     },
-    "studentPosts": 0,
-    "zone": "etc",
+    "studentPosts": 3,
+    "zone": "st:홍제역",
     "tags": [
      {
-      "id": "solo",
-      "t": "혼밥하기 좋음",
-      "n": 3,
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 28,
       "q": [
        {
-        "text": "#종각순두부맛집 #종각맛집 #종각역맛집 #종로맛집 #강문순두부 #강문순두부종각본점 #종각저녁 #종각저녁맛집 #종각혼밥 #종로저녁 #퇴근길맛집 …",
-        "url": "https://blog.naver.com/mmemein/224473165845",
+        "text": "홍제역 스터디카페 카공족 | 카페처럼 탁 트인 라운지형 공간",
+        "url": "https://blog.naver.com/tastechaser/224475839820",
         "date": "2026-11-13",
         "src": "블로그"
        },
        {
-        "text": "[서울/종각] 최우영스시야 종로점: 혼밥에 최적화된 초밥 맛집(모듬",
-        "url": "https://blog.naver.com/donggree_0_0/224463761517",
-        "date": "2026-11-03",
+        "text": "홍제역 카공족 스터디카페 온 가족 출동 기",
+        "url": "https://blog.naver.com/rerereviewviewview/224468999557",
+        "date": "2026-11-08",
         "src": "블로그"
        },
        {
-        "text": "직장인 점심 저녁메뉴 혼밥 해장 추천",
-        "url": "https://blog.naver.com/suemine/224120959096",
-        "date": "2025-12-25",
+        "text": "카공족 홍제역점 방문기 (스카 유목민의 솔직한 후기)",
+        "url": "https://blog.naver.com/slslsl-1/224423492030",
+        "date": "2026-09-27",
         "src": "블로그"
        }
       ]
      },
      {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
+      "q": [
+       {
+        "text": "디저트맛집이기도 한 하이드미플리즈 홍제",
+        "url": "https://blog.naver.com/hongsik_9/224480404859",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제 카페 하이드미플리즈홍제 | 홍제역카페 디저트맛집 추천",
+        "url": "https://blog.naver.com/haenstory/224421386587",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제역 카페 다양한 종류의 휘낭시에 디저트 맛집 <하이드미플리즈",
+        "url": "https://blog.naver.com/tuxedo_cat/224404141270",
+        "date": "2026-09-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "홍제 카페 [하이드미플리즈 홍제] 카공족 당충전에 효과적인 디저트",
+        "url": "https://blog.naver.com/hongsik_9/224480404859",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "무엇보다 실제로 노트북을 펴놓고 있는 사람들이 꽤 있었는데 내가 앉은 쪽을 포함해 좌석 주변에 콘센트를 사용할 수 있게 되어 있어서 카공족들이…",
+        "url": "https://blog.naver.com/haenstory/224421386587",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "곳곳에 콘센트도 많고 집중하기 좋은 공간들도 있어서 카공족에게도 인기있는 카페에요",
+        "url": "https://blog.naver.com/piaoje01/224118462310",
+        "date": "2025-12-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "오늘은 주말에도 조용한 공간에서 공부가 가능한 카공족 소개해드리려 합니다",
+        "url": "https://blog.naver.com/jsk2088/224484600240",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 운영되는 우리동네 조용한 사무",
+        "url": "https://blog.naver.com/philans5502/224391051614",
+        "date": "2026-08-26",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 공부하기 좋은 카페 슈가스탑 방문기 카공족 추천 조용한 카",
+        "url": "https://blog.naver.com/mukviewskllok/224090552324",
+        "date": "2025-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
       "n": 3,
       "q": [
        {
-        "text": "오늘 서울에서 교육이 있어서 상경해떠요 서울에만 있는 식당 가고싶어서 찾다가 강문순두부 종각본점을 가려고 했어요 근데 웨이팅이 어마무시해서 2…",
-        "url": "https://blog.naver.com/donggree_0_0/224463761517",
-        "date": "2026-11-03",
+        "text": "공간 넓어서 좋아요 ㅠ",
+        "url": "https://blog.naver.com/slslsl-1/224423492030",
+        "date": "2026-09-27",
         "src": "블로그"
        },
        {
-        "text": "광화문 점심 강문 순두부 종각 본점 직장인 맛집 웨이팅",
-        "url": "https://blog.naver.com/dan_kam/224358944535",
-        "date": "2026-07-27",
+        "text": "공부하시는 분들이 있어서 사진을 많이는 못 찍었지만 사진보다 훨씬 넓고 깔끔한 느낌이에요",
+        "url": "https://blog.naver.com/sunny_side_3000/224423051421",
+        "date": "2026-09-26",
         "src": "블로그"
        },
        {
-        "text": "있었던 강문순두부 종각본점에 다녀와 봤다 점심 시간을 살짝 비껴간 시간이었던지라 웨이팅 없이 바로 착석할 수 있었던 종로 강문순두부 주문은 앉…",
-        "url": "https://blog.naver.com/youme_h/224104496832",
-        "date": "2025-12-17",
+        "text": "카페 내부 공간이 넓어 모임하기 좋고",
+        "url": "https://blog.naver.com/piaoje01/224118462310",
+        "date": "2025-12-22",
         "src": "블로그"
        }
-      ],
-      "note": true
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "입구 보고 홀린 듯이 지하에 가서 말랑이를 살 뻔 했어요 ㅎㅎ 24시간에 5,900원",
+        "url": "https://blog.naver.com/juuniverse_/224455542326",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 운영되는 우리동네 조용한 사무",
+        "url": "https://blog.naver.com/philans5502/224391051614",
+        "date": "2026-08-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "혼카페 & 데이트하기 좋은 온더문 솔직후기 (영상포",
+        "url": "https://blog.naver.com/wooyeonday/224358507768",
+        "date": "2026-07-26",
+        "src": "블로그"
+       },
+       {
+        "text": "‘데이트족’ 공략에 탁월합니다 ② 소형 덮밥 전문점 이화여대",
+        "url": "https://cafe.naver.com/franchisemoanavigato/131",
+        "date": "",
+        "src": "카페"
+       }
+      ]
      }
     ],
-    "summary": "혼밥하기 좋다는 글이 있어요",
+    "summary": "공부하기 좋고 디저트가 유명하다는 글이 많아요",
     "score": {
-     "total": 32,
+     "total": 51,
      "parts": {
-      "pop": 12,
-      "fit": 7,
-      "student": 0,
+      "pop": 4,
+      "fit": 25,
+      "student": 9,
       "near": 3,
       "fresh": 10
      }
     },
-    "rank": 3,
-    "top": true
-   }
-  ],
-  "bar": [
+    "rank": 15,
+    "top": false
+   },
    {
-    "id": "p5ocafk",
-    "name": "카린지린가네스낵바 광화문점",
-    "category": "술집>요리주점",
-    "address": "서울특별시 종로구 종로5길 32-3 1층",
+    "id": "pfj2xzt",
+    "name": "클럽에스프레소",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 종로구 창의문로 132",
     "tel": "",
-    "link": "https://app.catchtable.co.kr/ct/shop/karinjiringane_gwanghwamun",
-    "lat": 37.571867,
-    "lng": 126.980751,
-    "dist": 2319,
+    "link": "https://www.instagram.com/clubespresso_1990",
+    "lat": 37.592684,
+    "lng": 126.965945,
+    "dist": 1470,
     "desc": "",
     "reviews": {
-     "blog": 2503,
-     "cafe": 7,
-     "latest": "2026-11-28"
+     "blog": 69628,
+     "cafe": 129178,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1uslljk",
+    "name": "느루의",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 은평구 진흥로 184-1 1층 102호",
+    "tel": "",
+    "link": "https://www.instagram.com/nelueui",
+    "lat": 37.608249,
+    "lng": 126.930053,
+    "dist": 2294,
+    "desc": "",
+    "reviews": {
+     "blog": 99527,
+     "cafe": 45844,
+     "latest": "2026-11-29"
     },
     "studentPosts": 0,
     "zone": "etc",
@@ -306,21 +1583,646 @@
       "n": 3,
       "q": [
        {
-        "text": "종각 카린지린가네스낵바 광화문점 2차데이트장소추천",
-        "url": "https://blog.naver.com/jhggo3/224299393517",
-        "date": "2026-05-28",
+        "text": "제주금호리조트 근처 맛집에서 알배추구이에 반한 부부 데이트 본 포스팅은 느루로부터 알배추구이 샐러드와 식사",
+        "url": "https://blog.naver.com/jeju_pjh/224492063840",
+        "date": "2026-11-25",
         "src": "블로그"
        },
        {
-        "text": "⸻ #광화문맛집 #광화문점심맛집 #광화문술집 #광화문이자카야 #광화문카레 #광화문돈카츠 #광화문점심 #광화문저녁 #카린지 #린가네스낵바 #카린…",
-        "url": "https://blog.naver.com/cuisinier95/224226581027",
-        "date": "2026-03-23",
+        "text": "친구랑 데이트 삼아서 한번 가본 곳이었는데요",
+        "url": "https://cafe.naver.com/poodtravel/1479",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "느루 1주년행사에 함께 할수있어서 너무 행복했습니다ㅎㅎ 마침 행사날 저희 부부 결혼기념일이라 더더욱",
+        "url": "https://cafe.naver.com/neurucamping/1093",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pdw1ggq",
+    "name": "자하1993",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 백석동길 8",
+    "tel": "",
+    "link": "https://www.instagram.com/zaha1993_/",
+    "lat": 37.592882,
+    "lng": 126.966012,
+    "dist": 1457,
+    "desc": "",
+    "reviews": {
+     "blog": 2717,
+     "cafe": 319,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "윤동주문학관 앞으로 내려다 보이는 풍경이 너무 멋지더라구요 조용하고 여유있는 동네입니다 윤동주문학관에서 3분정도 걸으면 자하 1993 한옥 카…",
+        "url": "https://blog.naver.com/raining_petals/224468016262",
+        "date": "2026-11-07",
         "src": "블로그"
        },
        {
-        "text": "(종로맛집) 카린지린가네스낵바 광화문점 술 데이트코스로 딱",
-        "url": "https://blog.naver.com/ojhida/224212922758",
-        "date": "2026-03-11",
+        "text": "내부가 넓고 조용한 편이라 편안하게 쉬면서 전시 감상평 나누기 좋았어요 https://naver",
+        "url": "https://blog.naver.com/kkoo_log/224437556491",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "창의문을 지나서 내려오면 보이는 #한옥카페 #자하1993 북악산 산자락 백석동길에 위치해 조용하고 고즈넉한 분위기 안으로 들어가면 예쁜 정원 …",
+        "url": "https://blog.naver.com/doma75/224422579332",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/multimillionaire1/224455978842",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "오후 3시 30분에도 웨이팅",
+        "url": "https://blog.naver.com/hallogirl1/224486698527",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 자하손만두: 캐치테이블 줄서기예약으로 주말 바로입장/ 아",
+        "url": "https://blog.naver.com/tsukigakireides/224460925938",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[종로/가을데이트] 서촌 간장게장 맛집 연잎한옥밥상 / 부암동 한옥",
+        "url": "https://blog.naver.com/raining_petals/224468016262",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "부모님 모시고 가기에도 좋고 부암동 데이트 코스로도 좋은",
+        "url": "https://blog.naver.com/thirsty_offwork_girl/224429564419",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "종로 부암동 데이트코스 자하1993 카페 추천",
+        "url": "https://cafe.naver.com/poohstory/351566",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pukrkak",
+    "name": "카공족 은평구청점",
+    "category": "스터디카페",
+    "address": "서울특별시 은평구 은평로 193-2 2층 우측",
+    "tel": "",
+    "link": "https://www.instagram.com/cagongzok_official/",
+    "lat": 37.602133,
+    "lng": 126.92893,
+    "dist": 2311,
+    "desc": "",
+    "reviews": {
+     "blog": 68,
+     "cafe": 11,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 5,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 30,
+      "q": [
+       {
+        "text": "나도 가봤다 카공족 워크스페이스",
+        "url": "https://blog.naver.com/mindy_life/224407502290",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울 은평구] 카공족 은평구청점을 소개합니다",
+        "url": "https://blog.naver.com/cagongzok_official/224359459194",
+        "date": "2026-07-27",
+        "src": "블로그"
+       },
+       {
+        "text": "집중해서 작업하기 좋았던 카공족 은평구청점",
+        "url": "https://blog.naver.com/wendy_eujin/224354154202",
+        "date": "2026-07-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "은평구청역 근처에서 5,900원으로 24시간 이용하고 무제한",
+        "url": "https://blog.naver.com/cagongzok_official/224359459194",
+        "date": "2026-07-27",
+        "src": "블로그"
+       },
+       {
+        "text": "사실 저의 20년 지기 친구가 정성 들여 오랜 준비 끝에 문을 연 공간이라 응원하는 마음으로 다녀왔어요 :-) 카공족 은평구청점 카공족 은평구…",
+        "url": "https://blog.naver.com/wendy_eujin/224354154202",
+        "date": "2026-07-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[연신내 카페] 새벽 4시까지 하는 힙한 감성 맛집 '닷닷닷2' 솔직후",
+        "url": "https://blog.naver.com/dkgk1011/224329685689",
+        "date": "2026-06-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 5,
+      "fit": 14,
+      "student": 15,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p7apcxd",
+    "name": "카페랏토",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 자하문로 258 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ratto_buam",
+    "lat": 37.597283,
+    "lng": 126.963559,
+    "dist": 959,
+    "desc": "",
+    "reviews": {
+     "blog": 220,
+     "cafe": 143,
+     "latest": "2026-11-10"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "부암동 데이트 고즈넉한 앤틱 카페 종로 '카페랏토'",
+        "url": "https://blog.naver.com/cs002525/224243688525",
+        "date": "2026-04-07",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 미니어처 북하우스 만들기 데이트 취미 미니어처 북누크 카",
+        "url": "https://blog.naver.com/vanilla9090/224099909991",
+        "date": "2025-12-06",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 이색 데이트 카페 근데 이제 미니어처 북하우스를 곁들인 <",
+        "url": "https://blog.naver.com/yumyumtt/224230323807",
+        "date": "2026-03-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 9,
+      "q": [
+       {
+        "text": "조용하고 좋아서 세 번 정도 왔었다",
+        "url": "https://blog.naver.com/mahaha0303/224470210332",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "조용한 부암동 카페",
+        "url": "https://blog.naver.com/yesria__/224235914972",
+        "date": "2026-03-31",
+        "src": "블로그"
+       },
+       {
+        "text": "클래식하고 조용한 감성",
+        "url": "https://blog.naver.com/norahmonde/224310513999",
+        "date": "2026-06-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 14,
+      "fit": 10,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p14q2osf",
+    "name": "니모닉커피하우스",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 자하문로 236 1층",
+    "tel": "",
+    "link": "http://smartstore.naver.com/nimoniccoffeehouse",
+    "lat": 37.595264,
+    "lng": 126.963892,
+    "dist": 1135,
+    "desc": "",
+    "reviews": {
+     "blog": 307,
+     "cafe": 8,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "서울미술관 옆 조용하고 아늑한 카",
+        "url": "https://blog.naver.com/with_yoonn/224266262230",
+        "date": "2026-04-27",
+        "src": "블로그"
+       },
+       {
+        "text": "들어가서 커피랑 쿠키 주문 쿠키는 내 입맛이랑은 살짝 안 맞았고 커피는 꽤 괜찮았다 통창 아래 바 자리 있는데 거기 앉아서 책 읽으면 딱일 것…",
+        "url": "https://blog.naver.com/es38317/224261007195",
+        "date": "2026-04-25",
+        "src": "블로그"
+       },
+       {
+        "text": "요즘 주말에는 서촌에도 많은 분들이 몰리다보니 조용한 곳을 좋아하는 저는 점점 위로",
+        "url": "https://blog.naver.com/etoile_02/224224810143",
+        "date": "2026-03-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부암동 니모닉커피하우스 :: 작업하기 좋은 카페",
+        "url": "https://blog.naver.com/gmin0913/224430667669",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "아직은 사람들에게 잘 알려져 있지 않은 부암동에서 작업하기 좋은",
+        "url": "https://cafe.naver.com/oranke/28534",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부암동데이트",
+        "url": "https://blog.naver.com/parkjh9710/224306896157",
+        "date": "2026-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트 #니모닉커피하우스#클럽에스프레소#3025coffee 바닥글: (저장필수)혼자만의 시간이 필요할 때,작업할 공간이 필요할 때 여기로 가보…",
+        "url": "https://cafe.naver.com/oranke/28534",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 13,
+      "fit": 17,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1tvm176",
+    "name": "씨앤코컴퍼니",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 홍지문2길 20",
+    "tel": "",
+    "link": "",
+    "lat": 37.602767,
+    "lng": 126.955153,
+    "dist": 0,
+    "desc": "",
+    "reviews": {
+     "blog": 52,
+     "cafe": 13,
+     "latest": "2026-10-08"
+    },
+    "studentPosts": 8,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 4,
+      "q": [
+       {
+        "text": "대학생 라이프 어플리케이션 네이밍 공모전시크릿오더 주문 어플리",
+        "url": "https://blog.naver.com/thinkcontest/223751086017",
+        "date": "2024-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 라이프 어플리케이션 네이밍 공모전(시크릿",
+        "url": "https://blog.naver.com/dadukhd/223648732684",
+        "date": "2024-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[어플리케이션 네이밍 공모전] 대학생 라이프 어플리케이션 네이밍 공모전(",
+        "url": "https://cafe.naver.com/specup/7531157",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 2,
+      "fit": 3,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1gynck5",
+    "name": "빈티지204",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 은평구 은평로 193-1",
+    "tel": "",
+    "link": "",
+    "lat": 37.601986,
+    "lng": 126.92913,
+    "dist": 2294,
+    "desc": "",
+    "reviews": {
+     "blog": 8260,
+     "cafe": 7538,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "빈티지204 카페 은평구 은평로 193-1 감성 빈티지 카페 은평구청 인근에 위치한 빈티지204 카페는 넓은 공간과 엔틱한 소품",
+        "url": "https://blog.naver.com/keykey10/224286457727",
+        "date": "2026-05-15",
+        "src": "블로그"
+       },
+       {
+        "text": "은평구청쪽 갈 일이 있어 지인들과 커피 마시러 찾은 카페에요 매장도 넓고 조용해서 대화 나누기 좋더라고요 소품과 옛날 물건까지 구경하는 재미도…",
+        "url": "https://cafe.naver.com/kmslegend/37331",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 27,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p3d1p5j",
+    "name": "희작",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 백석동길 155 지하1",
+    "tel": "",
+    "link": "https://www.instagram.com/huijak_seoul",
+    "lat": 37.595511,
+    "lng": 126.967732,
+    "dist": 1371,
+    "desc": "",
+    "reviews": {
+     "blog": 4054,
+     "cafe": 599,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "들러보려고요 #부암동카페 #부암동희작 #희작 #인왕산뷰카페 #부암동뷰맛집 #종로구카페 #서촌카페 #부암동데이트",
+        "url": "https://blog.naver.com/kkkkkk_dm/224486243349",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[종로 데이트]부암동 카페 산모퉁이 vs 희작 워킹 방문 후기",
+        "url": "https://blog.naver.com/tnqls2292/224463429990",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "카페 희작 데이트코스로 추천드려요 #희작 #희작카페 #희작카페주차장",
+        "url": "https://blog.naver.com/bori_diary_/224462679160",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "카페 희작이에요 ㅎ 토요일 오후에 차 타고 갔는데 주차랑 웨이팅 팁도 있어서 같이 정리해 볼게요",
+        "url": "https://blog.naver.com/gmltjd05170/224467992345",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "거기보다 희작이 사람도 많고 평일 점심 먹은 뒤인데도 웨이팅이 있었다",
+        "url": "https://blog.naver.com/2joo109/224452627777",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "주말 웨이팅",
+        "url": "https://blog.naver.com/parkavo523/224479558357",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 24,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p10ckhld",
+    "name": "아델라베이커리",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 종로구 북악산로 48 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/_adelabakery_",
+    "lat": 37.595161,
+    "lng": 126.970172,
+    "dist": 1570,
+    "desc": "",
+    "reviews": {
+     "blog": 3459,
+     "cafe": 252,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[종로] 종로맛집 아델라베일리｜데이트하기 좋은 분위기 좋은 레스",
+        "url": "https://blog.naver.com/mychance16/224482711935",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[북악산/종로] 북악스카이웨이 데이트 부암동 맛집 | 아델라 베일리",
+        "url": "https://blog.naver.com/turtleinhome/224491155652",
+        "date": "2026-11-25",
         "src": "블로그"
        }
       ]
@@ -328,17 +2230,5968 @@
     ],
     "summary": "데이트하기 좋다는 글이 있어요",
     "score": {
-     "total": 51,
+     "total": 41,
      "parts": {
-      "pop": 35,
+      "pop": 22,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "pgoksqv",
+    "name": "스타벅스 홍제역점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 서대문구 통일로 451 (홍제동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.588658,
+    "lng": 126.943864,
+    "dist": 1858,
+    "desc": "",
+    "reviews": {
+     "blog": 2103,
+     "cafe": 615,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "[홍제역 카페 추천] 쾌적한 스타벅스 홍제역점 & 테라스 디저트 맛집",
+        "url": "https://blog.naver.com/mjruby/224438627991",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제역카페 하이드미플리즈홍제 골목에 숨어있는 디저트맛집 추천",
+        "url": "https://blog.naver.com/movenam/224402689164",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "디저트 맛집",
+        "url": "https://blog.naver.com/iu20511/224426963645",
+        "date": "2026-09-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 20,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "pmtmsro",
+    "name": "주재근베이커리",
+    "category": "음식점>카페,디저트>베이커리",
+    "address": "서울특별시 서대문구 통일로 438",
+    "tel": "",
+    "link": "",
+    "lat": 37.588166,
+    "lng": 126.945263,
+    "dist": 1843,
+    "desc": "",
+    "reviews": {
+     "blog": 4097,
+     "cafe": 1663,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "phnm6x1",
+    "name": "디오브닝",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 서대문구 세무서8길 30 홍제해링턴플레이스 B1층 45호",
+    "tel": "",
+    "link": "https://www.instagram.com/d_ovening",
+    "lat": 37.589875,
+    "lng": 126.946211,
+    "dist": 1636,
+    "desc": "",
+    "reviews": {
+     "blog": 136,
+     "cafe": 11,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "홍제 숨은 디저트 맛집 발견",
+        "url": "https://blog.naver.com/zzangda___/223906167987",
+        "date": "2025-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 디저트 맛집 디오브닝 홍제역 카페 추천",
+        "url": "https://blog.naver.com/benefit_h/223704116967",
+        "date": "2024-12-24",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 주민의 디저트 맛집 카페 추천",
+        "url": "https://blog.naver.com/dbstn710/223918229765",
+        "date": "2025-07-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용하게 쉬기 좋은 홍제동 카페 후기",
+        "url": "https://blog.naver.com/happyzziny-/224369091847",
+        "date": "2026-08-06",
+        "src": "블로그"
+       },
+       {
+        "text": "가격 괜찮고 조용해요",
+        "url": "https://cafe.naver.com/fksgml/129373",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 조용하다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 8,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p1i3wx2p",
+    "name": "헤일우드",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 서대문구 통일로34길 7 1층 헤일우드",
+    "tel": "",
+    "link": "https://www.instagram.com/hailwood_coffee",
+    "lat": 37.585415,
+    "lng": 126.948632,
+    "dist": 2013,
+    "desc": "",
+    "reviews": {
+     "blog": 2635,
+     "cafe": 496,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 21,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "pa4op6b",
+    "name": "스타벅스 은평구청입구점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 은평구 은평로 170 (응암동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.601253,
+    "lng": 126.926845,
+    "dist": 2500,
+    "desc": "",
+    "reviews": {
+     "blog": 964,
+     "cafe": 363,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 10일 전국 음식점 625곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224436831359",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 30일 전국 음식점 510곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224458618243",
+        "date": "2026-10-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 18,
       "fit": 3,
       "student": 0,
       "near": 3,
       "fresh": 10
      }
     },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p1idwcnu",
+    "name": "이디야커피 홍은사거리점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 서대문구 통일로 510",
+    "tel": "",
+    "link": "https://blog.naver.com/ediya-coffee",
+    "lat": 37.59198,
+    "lng": 126.941705,
+    "dist": 1686,
+    "desc": "",
+    "reviews": {
+     "blog": 127,
+     "cafe": 45,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "커피나 원두도 좋은데 왠지 저렴한 브랜드로 인식되어서 아쉬움 솔직히 스벅보다 맛좋음",
+        "url": "https://blog.naver.com/tom2nae/223270914215",
+        "date": "2023-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제 적당히 잠깐 더위사냥 하기 좋은 저렴 카페 2곳 / 홍은사거리점",
+        "url": "https://blog.naver.com/puppy5385/224389706217",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "이디야커피 홍은사거리점 가격도 저렴하고 맛있어서 이디야를 추천합니다",
+        "url": "https://dd-ssss.tistory.com/67",
+        "date": "2021-04-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "홍은사거리 근처에서 조용히 커피 한잔하며 시간 보내실 이웃님들은 꼭 한번 들러보시길 강력 추천해요 ✌️ #이디야커피 #이디야홍은사거리점 #홍은…",
+        "url": "https://blog.naver.com/wj6718/224392532941",
+        "date": "2026-08-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[홍제역 카페] 유진상가 쪽에 있는 넓고 조용한 카페 '이디야커피 홍",
+        "url": "https://introvert-iter.tistory.com/52",
+        "date": "2022-03-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 조용하다는 글이 많아요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 10,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "pf4p50q",
+    "name": "배스킨라빈스 녹번역",
+    "category": "카페,디저트>아이스크림",
+    "address": "서울특별시 은평구 은평로 235",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 37.601187,
+    "lng": 126.933923,
+    "dist": 1879,
+    "desc": "",
+    "reviews": {
+     "blog": 141,
+     "cafe": 31,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "TamfmLggk0EeJiNNpzkF 상품 정보 상품명 배스킨라빈스 패밀리 기프티콘 18900원 팔아요 가격 18,900 원 거래방법 직거래 …",
+        "url": "https://cafe.naver.com/joonggonara/1000010117",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "TamfmLggk0EeJiNNpzkF 상품 정보 상품명 배스킨라빈스 패밀리 기프티콘 19500원 팔아요 가격 19,500 원 거래방법 직거래 …",
+        "url": "https://cafe.naver.com/joonggonara/999087270",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "TamfmLggk0EeJiNNpzkF 상품 정보 상품명 배스킨라빈스 패밀리 기프티콘 18900원 팔아요 가격 18,900 원 거래방법 직거래 …",
+        "url": "https://cafe.naver.com/joonggonara/999634013",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 19일 전국 음식점 337곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224482915611",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 2일 전국 음식점 475곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224461816149",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "⭐️ / 이날 밤에 손톱 바로 자름 ㅎㅎ 헤어지기 아쉬워서 녹번역 베라 가서 아스크림 먹음 나는 이달의 맛 블루서퍼비치랑 서연은 뉴치케 냠냠 …",
+        "url": "https://blog.naver.com/roryjanecooper/223529464040",
+        "date": "2024-07-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 10,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "pxuxp39",
+    "name": "홍콩티",
+    "category": "카페,디저트>홍차전문점",
+    "address": "서울특별시 은평구 불광로 20 NC백화점 B1 푸드코트",
+    "tel": "",
+    "link": "https://www.threads.com/@hongkongtea_kr",
+    "lat": 37.60975,
+    "lng": 126.928878,
+    "dist": 2441,
+    "desc": "",
+    "reviews": {
+     "blog": 2530,
+     "cafe": 82,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "pi3p9ak",
+    "name": "비르투앤포르투나",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 은평구 통일로 626 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/vnf__bakery",
+    "lat": 37.602454,
+    "lng": 126.935379,
+    "dist": 1742,
+    "desc": "",
+    "reviews": {
+     "blog": 190,
+     "cafe": 26,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "은평구 녹번역 빵,디저트맛집 | 비르투앤포르투나",
+        "url": "https://blog.naver.com/niceday11111/224364798966",
+        "date": "2026-08-01",
+        "src": "블로그"
+       },
+       {
+        "text": "추천춫추추춫추추춫추추춫춫추추춫추 #녹번역케이크 #녹번딸기케이크 #녹번역빵집 #비르투앤포르투나 #비르투앤포르투나녹번 #비르투앤포르투나케이크 #은…",
+        "url": "https://blog.naver.com/walk_walk_/224201643921",
+        "date": "2026-03-02",
+        "src": "블로그"
+       },
+       {
+        "text": "#비르투앤포르투나 #비르투앤포르투나녹번점 #녹번동카페 #녹번카페 #은평구카페 #동네카페 #카페투어 #카페일상 #레어치즈케이크 #치즈케이크맛집 …",
+        "url": "https://blog.naver.com/scolora/224116468066",
+        "date": "2025-12-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "p1cpxcba",
+    "name": "슬리트커피컴퍼니",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 서대문구 통일로26길 5 1층",
+    "tel": "",
+    "link": "https://smartstore.naver.com/sleetcoffee",
+    "lat": 37.583273,
+    "lng": 126.950331,
+    "dist": 2209,
+    "desc": "",
+    "reviews": {
+     "blog": 91,
+     "cafe": 10,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 6,
+      "q": [
+       {
+        "text": "[무악재역 카페] sleet coffee 슬리트커피컴퍼니 / 분위기 좋고 조용한",
+        "url": "https://blog.naver.com/lhls0314/224442151336",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "☕️슬리트커피컴퍼니☕️ 운영시간 8:30~18:00 휴무일 수요일 주소 서울 서대문구 통일로26길 5 1층 필터커피 있음 (종류 매우 많음) …",
+        "url": "https://blog.naver.com/somsomlog_0218/224390727659",
+        "date": "2026-08-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[무악재 카페] 조용하고 아늑한 동네 카페",
+        "url": "https://blog.naver.com/dalsong92/224303863177",
+        "date": "2026-06-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "pl5bmp2",
+    "name": "파리바게트 녹번역점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 은평구 은평로 237 1, 2층",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.601149,
+    "lng": 126.93412,
+    "dist": 1862,
+    "desc": "",
+    "reviews": {
+     "blog": 289,
+     "cafe": 81,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "st:녹번역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "pjpkekn",
+    "name": "파리바게뜨 홍제역점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 서대문구 통일로 431-1 파리바게트 1, 2층",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 37.587558,
+    "lng": 126.945307,
+    "dist": 1901,
+    "desc": "",
+    "reviews": {
+     "blog": 509,
+     "cafe": 124,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 37,
+    "top": false
+   },
+   {
+    "id": "pbdhqpp",
+    "name": "빽다방 은평초교점",
+    "category": "카페,디저트>테이크아웃커피",
+    "address": "서울특별시 은평구 은평로 235 1층 빽다방",
+    "tel": "",
+    "link": "",
+    "lat": 37.601171,
+    "lng": 126.933932,
+    "dist": 1878,
+    "desc": "",
+    "reviews": {
+     "blog": 72,
+     "cafe": 15,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 3,
+    "zone": "st:녹번역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 7,
+      "fit": 0,
+      "student": 9,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 38,
+    "top": false
+   },
+   {
+    "id": "p14ykz0x",
+    "name": "공차 녹번역점",
+    "category": "카페,디저트>차",
+    "address": "서울특별시 은평구 은평로 226 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.60097,
+    "lng": 126.932648,
+    "dist": 1993,
+    "desc": "",
+    "reviews": {
+     "blog": 371,
+     "cafe": 84,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 15,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 39,
+    "top": false
+   },
+   {
+    "id": "pbgvgvv",
+    "name": "뚜레쥬르 녹번역점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 은평구 은평로 240 힐스테이트 상가 1층 뚜레쥬르",
+    "tel": "",
+    "link": "https://www.tlj.co.kr",
+    "lat": 37.600722,
+    "lng": 126.934594,
+    "dist": 1825,
+    "desc": "",
+    "reviews": {
+     "blog": 230,
+     "cafe": 34,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "은평구 불광동/대조동 불광역 2분거리 깨끗하고 안전한 원룸입니다(1000/40)",
+        "url": "https://cafe.naver.com/kig/6757713",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "은평구청 맞은편 깨끗한 신축원룸 보증금 1000/45만원 관리비 4만원",
+        "url": "https://cafe.naver.com/kig/4876104",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "은평구청 맞은편 신축원룸 1000/45 관리비 4만원",
+        "url": "https://cafe.naver.com/kig/4836602",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 12,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 40,
+    "top": false
+   },
+   {
+    "id": "pphozk9",
+    "name": "우지커피 불광역점",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 은평구 진흥로 199 1층",
+    "tel": "",
+    "link": "http://www.oozycoffee.com",
+    "lat": 37.609175,
+    "lng": 126.931567,
+    "dist": 2197,
+    "desc": "",
+    "reviews": {
+     "blog": 115,
+     "cafe": 69,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "불광역 카페 우지커피 불광중앙점｜통창 분위기와 가성비",
+        "url": "https://blog.naver.com/iu20511/224433996331",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "출근길에 딱 좋은 가성비 테이크아웃 카페",
+        "url": "https://blog.naver.com/kkboh_/224152190359",
+        "date": "2026-01-19",
+        "src": "블로그"
+       },
+       {
+        "text": ":) 오늘은 은평구카페 불광역카페 불광 우지커피 다녀왔어요 은평구가성비카페 #은평구가성비카페#은평구카페추천#불광동카페 #불광역카페#우지커피#불…",
+        "url": "https://blog.naver.com/babootingei/224395667412",
+        "date": "2026-08-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 11,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 41,
+    "top": false
+   },
+   {
+    "id": "ppibg2c",
+    "name": "디딤스터디카페 홍제센터",
+    "category": "카페,디저트>스터디카페",
+    "address": "서울특별시 서대문구 간호대로1길 31 2, 3, 4층",
+    "tel": "",
+    "link": "",
+    "lat": 37.595166,
+    "lng": 126.948267,
+    "dist": 1040,
+    "desc": "",
+    "reviews": {
+     "blog": 12,
+     "cafe": 6,
+     "latest": "2026-10-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "여러 명이 오면 화장실 옆쪽 반룸 자리가 있음",
+        "url": "https://blog.naver.com/chet70321/223978174706",
+        "date": "2025-08-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[청년공간:서울] 청년들을 위한 무료 스터디룸",
+        "url": "https://blog.naver.com/luv0626/222541095538",
+        "date": "2021-10-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 1,
+      "fit": 3,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 42,
+    "top": false
+   },
+   {
+    "id": "pqax3b0",
+    "name": "배스킨라빈스 홍제삼거리",
+    "category": "카페,디저트>아이스크림",
+    "address": "서울특별시 서대문구 통일로 420",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 37.586985,
+    "lng": 126.946498,
+    "dist": 1913,
+    "desc": "",
+    "reviews": {
+     "blog": 73,
+     "cafe": 12,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": ") 자리가 많다 맨 오른쪽에 케이크랑 여러 가지 상품",
+        "url": "https://blog.naver.com/trueonlyu/224452403859",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "매장도 넓고",
+        "url": "https://blog.naver.com/ikaros84/221745548916",
+        "date": "2019-12-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 5,
+      "fit": 3,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 43,
+    "top": false
+   },
+   {
+    "id": "p1bsd3uu",
+    "name": "파리바게뜨 홍은벽산점",
+    "category": "카페,디저트>베이커리",
+    "address": "서울특별시 서대문구 홍은중앙로 29 홍은동 벽산아파트 초입",
+    "tel": "",
+    "link": "http://www.paris.co.kr/",
+    "lat": 37.594153,
+    "lng": 126.946142,
+    "dist": 1244,
+    "desc": "",
+    "reviews": {
+     "blog": 60,
+     "cafe": 26,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 44,
+    "top": false
+   },
+   {
+    "id": "pfvah1r",
+    "name": "메가MGC커피 홍제역점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 서대문구 세무서길 6 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.588275,
+    "lng": 126.945386,
+    "dist": 1827,
+    "desc": "",
+    "reviews": {
+     "blog": 64,
+     "cafe": 8,
+     "latest": "2026-10-22"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#메가커피홍제역점 #메가커피 #홍제역카페 #홍제동카페 #홍제역커피 #홍제동커피 #서대문구카페 #홍제역가성비카페 #가성비카페 #메가커피추천 #메…",
+        "url": "https://blog.naver.com/rerereviewviewview/224431787778",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "#메가커피 #메가커피청포도에이드 #메가커피홍제역점 #홍제역카페 #청포도에이드 #메가커피추천메뉴 #홍제동카페 #가성비카페 #카페음료추천 #메가커…",
+        "url": "https://blog.naver.com/pinkatena-/224098791345",
+        "date": "2025-12-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 20,
+     "parts": {
+      "pop": 4,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 45,
+    "top": false
+   },
+   {
+    "id": "pgwnabz",
+    "name": "투썸플레이스 홍제삼거리점",
+    "category": "카페,디저트>카페",
+    "address": "서울특별시 서대문구 통일로 397 상가동 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.585404,
+    "lng": 126.947495,
+    "dist": 2045,
+    "desc": "",
+    "reviews": {
+     "blog": 28,
+     "cafe": 4,
+     "latest": "2025-12-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 15,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 46,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "pb4on61",
+    "name": "한국초밥",
+    "category": "음식점>일식>초밥,롤",
+    "address": "서울특별시 종로구 자하문로 314 1층 한국초밥",
+    "tel": "",
+    "link": "",
+    "lat": 37.599921,
+    "lng": 126.958569,
+    "dist": 437,
+    "desc": "",
+    "reviews": {
+     "blog": 1063540,
+     "cafe": 97660,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "제 별점은요 맛 ★★★★ (4) 같은 가격 한국 초밥보다 훨씬 맛있어요 가성비 ★★★★ (4) 둘이 배불리 먹고 6,787엔 편의성 ★★★★ …",
+        "url": "https://blog.naver.com/daily_mani/224487528320",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "더 많이 먹었는데 더 저렴했던 곳\" 이에요 ㅋㅋ ✔️ 완전 신선하고",
+        "url": "https://blog.naver.com/oopsmyhome/224491302063",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가격도 역시 저렴한 편이죠",
+        "url": "https://blog.naver.com/sikdorock1357/224493609167",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "혼밥까지 회전초밥을 일상적으로 이용합니다",
+        "url": "https://blog.naver.com/jp-signcross/224474761242",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "후쿠오카 타워 초밥 스시 마사쇼 혼밥하기 좋은 현지인 맛집 추천",
+        "url": "https://blog.naver.com/zzamonge0911/224484407964",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "혼자 먹을 때고 있지만 행사나 모임이 있을때 단체로 주문을 많이 하는",
+        "url": "https://cafe.naver.com/plusi/45304",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회전초밥 전문점 스시로 얼마 전 여행 가서 맛있게 먹고 온 곳이라 한국에서 만나니 더 반가웠답니다 스시로 웨이팅 방법 매장 입구에 있는 태블릿…",
+        "url": "https://blog.naver.com/soobin4392/224482629782",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "삿포로 회전초밥 토리톤 마루야마점 | 웨이팅 적은 지점",
+        "url": "https://blog.naver.com/whitehorseeverywhere/224492832313",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 33,
+      "fit": 14,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
     "rank": 1,
     "top": true
+   },
+   {
+    "id": "p4df2ps",
+    "name": "송스키친",
+    "category": "음식점>퓨전음식",
+    "address": "서울특별시 종로구 세검정로6길 16 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.600631,
+    "lng": 126.960151,
+    "dist": 500,
+    "desc": "",
+    "reviews": {
+     "blog": 5142,
+     "cafe": 867,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "경복궁 송스키친 얼마전 이웃언니의 포스팅을보고 송스키친 꼭 가고 싶었는데 듣뎌 저도 송주와 단호박 해물떡볶이를 먹고왔어요~ 호박에 떡볶이와 해…",
+        "url": "https://blog.naver.com/bahna2/70167981599",
+        "date": "2013-05-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[냉장고장 수납장 공구] 송스키친 다른곳보다 저렴",
+        "url": "https://cafe.naver.com/moinsaram/6",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "후기가 가장 많고 가격도 합리적이여서ㅎㅎ 30세대이상 모이거나 같은날 2세대 공사가 가능하면 공동구매가로 저렴하게 가능하다고",
+        "url": "https://cafe.naver.com/truelecocity/770",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 25,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p15xpqpf",
+    "name": "맘스키친",
+    "category": "음식점>일식>일식당",
+    "address": "서울특별시 종로구 창의문로 146",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/momskitchen",
+    "lat": 37.592928,
+    "lng": 126.964392,
+    "dist": 1364,
+    "desc": "",
+    "reviews": {
+     "blog": 20134,
+     "cafe": 48225,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 11,
+      "q": [
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/iamme_blog/224479640357",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 걸고 들렀다 Info",
+        "url": "https://blog.naver.com/juggumi_/224482371119",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "분명 평일 오후1시가 넘은 시간에 방문했는데도 웨이팅이 있더라고요",
+        "url": "https://blog.naver.com/traumberuf/224465290274",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[달랏 맛집] 가성비 짱맛있는 한식이 땡길땐 \"맘스 키친\"",
+        "url": "https://cafe.naver.com/zzop/3629215",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "리뷰도 뒤져보고 하다보니 키친아트께 눈에 들어오더라구요 신일보다도 저렴한편인데 스텐,유리용기 다줘요",
+        "url": "https://cafe.naver.com/imsanbu/80027152",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부암동에 2018년부터 자리 잡은 일본 가정식 맛집 맘스키친에 혼밥하러 갔다요",
+        "url": "https://blog.naver.com/chch5755/224490244739",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "(부암동)혼밥도 가능한 일본가정식 맘스키친",
+        "url": "https://cafe.naver.com/amateurmagician/41460",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "건더기도 푸짐하고 칼칼하니 맛있었어요",
+        "url": "https://cafe.naver.com/frpolice/42074",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "저도 배달시켜 먹어봤는데 75불에 맛도 좋고 양이 푸짐해요",
+        "url": "https://cafe.naver.com/londonkoreans/14",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 31,
+      "fit": 21,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1qpuiny",
+    "name": "명성족발",
+    "category": "한식>족발,보쌈",
+    "address": "서울특별시 서대문구 통일로 460",
+    "tel": "",
+    "link": "",
+    "lat": 37.589628,
+    "lng": 126.943512,
+    "dist": 1785,
+    "desc": "",
+    "reviews": {
+     "blog": 23533,
+     "cafe": 2792,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "가성비 점심 가능한 연신내역맛집 명",
+        "url": "https://blog.naver.com/yunyyamy/224483701799",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 맛집 명성족발 가성비 정말 좋은 홍제역 족발집 발견",
+        "url": "https://blog.naver.com/usa1983/224464416391",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "명성왕족발 갈현점 서울 은평구 연서로29길 14-17 1층 #연신내역맛집 #연신내역족발 #연신내족발 #은평구족발 #은평구맛집 #명성왕족발 #명…",
+        "url": "https://blog.naver.com/woonga27/224494485256",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "#연신내역맛집 #연신내역족발 #연신내족발 #은평구족발 #은평구맛집 #연신내점심 #연신내백반 #연신내혼밥 #명성왕족발 #명성왕족발갈현점 #연신내…",
+        "url": "https://blog.naver.com/helado-77/224489216273",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "연신내혼밥 명성왕족발 갈현 족발과 순대국 막국수 후기",
+        "url": "https://blog.naver.com/minerva_929/224477065842",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "연신내 혼밥 맛집 명성왕족발 갈현점 족발과 보쌈이 생각날 때",
+        "url": "https://blog.naver.com/kungoo88/224454781405",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "《명성왕족발 갈현점》 푸짐한 족발과 막국수로 즐긴 저녁 한 끼",
+        "url": "https://blog.naver.com/terryjung21c/224464683076",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 족발에 계란말이",
+        "url": "https://blog.naver.com/woonga27/224494485256",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "바로 명성왕족발이에요 메뉴는 족발 전 쟁반국수 민물장어 등이 많은데요 저는 족발 중짜를 주문했어요 반찬도 여러가지가 나오는데 특히 부추무침이 …",
+        "url": "https://blog.naver.com/kukururu/224420481201",
+        "date": "2026-09-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광명시장 먹거리 추천｜달순이네 붕어빵 30분 웨이팅",
+        "url": "https://blog.naver.com/molinae/224470643700",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "송파 가락동 경찰병원 맛집 오향가 : 금요일 웨이팅 정보",
+        "url": "https://blog.naver.com/mrkimiscrazy/224487602589",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 30,
+      "fit": 21,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "plkg9u",
+    "name": "카츠카린",
+    "category": "음식점>일식>돈가스",
+    "address": "서울특별시 종로구 홍지문2길 6",
+    "tel": "",
+    "link": "",
+    "lat": 37.601183,
+    "lng": 126.956383,
+    "dist": 207,
+    "desc": "",
+    "reviews": {
+     "blog": 918,
+     "cafe": 1398,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 17,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1ubgbo4",
+    "name": "하림각",
+    "category": "중식>중식당",
+    "address": "서울특별시 종로구 자하문로 255",
+    "tel": "",
+    "link": "http://www.hwcc.co.kr/harimgak",
+    "lat": 37.597158,
+    "lng": 126.962706,
+    "dist": 912,
+    "desc": "",
+    "reviews": {
+     "blog": 9509,
+     "cafe": 2889,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 15,
+      "q": [
+       {
+        "text": "남양주 진접 하림각 웨이팅 꿀팁 | 옛날탕수육 맛집",
+        "url": "https://blog.naver.com/s1595777/224490896975",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "진접 하림각의 오픈런 시간 주차 꿀팁 웨이팅 시간 웨이팅 번호별 대기시간 탕수육 짬뽕 간짜장 후기 를 써보겟음 ㅇㅅㅇ 하림각",
+        "url": "https://blog.naver.com/non-alcohol-free/224498212307",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "가자마자 나를 반겨준건 수많은 웨이팅",
+        "url": "https://blog.naver.com/sksaudwls33/224498095600",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[고양시 일산서구] 가성비 좋은 주엽역 중식 맛집 '하림각'",
+        "url": "https://blog.naver.com/baekah0405/224494535330",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "가격도 저렴한데 그 가격정도의 재료가 들어간다",
+        "url": "https://blog.naver.com/kimalswl6676/224490540561",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "탕수육이 진짜 저렴하다",
+        "url": "https://blog.naver.com/2skye1/224498617582",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "볶음밥에 탕수육까지 배부르게 먹고 온",
+        "url": "https://blog.naver.com/donmany0/224478244165",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "네명이서 대자 주문했는데 배부르게 먹고 살짝 남는 정도 양이었습니당 (양 비교짤) 하림각이 포장이",
+        "url": "https://blog.naver.com/2skye1/224498617582",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 28,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1c45dmz",
+    "name": "오렌지김밥 본점",
+    "category": "분식>김밥",
+    "address": "서울특별시 서대문구 세무서길 43-1 1층 오렌지김밥",
+    "tel": "",
+    "link": "",
+    "lat": 37.58992,
+    "lng": 126.945881,
+    "dist": 1646,
+    "desc": "",
+    "reviews": {
+     "blog": 7134,
+     "cafe": 558,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "세무서길의 오렌지김밥 본점이 속재료 꽉 찬 가성비 김밥으로",
+        "url": "https://blog.naver.com/hogoust/224448531328",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제역맛집 가성비최고 오렌지김밥 본점 야채김밥 3,300원 정말 맛있",
+        "url": "https://blog.naver.com/yhj11242277/224152260101",
+        "date": "2026-01-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[경산 영남대] 가성비 갑 신불떡볶이 경북영대점 떡볶이 튀김 김밥",
+        "url": "https://blog.naver.com/serendipity48_/224492034823",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "#해운대맛집 #해운대분식 #충무공김밥 #충무공김밥해운대로데오본점 #해운대로데오맛집 #공라면 #해운대혼밥 #해운대가성비맛집 #부산분식맛집 #해운…",
+        "url": "https://blog.naver.com/mindend/224479079295",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "홀스김밥 본점 | 교대역 맛집 혼밥 닭강정 교대맛집",
+        "url": "https://blog.naver.com/lexington_ave/224304651719",
+        "date": "2026-06-03",
+        "src": "블로그"
+       },
+       {
+        "text": "교대역 맛집 홀스김밥 본점 | 점심교대 혼밥 하기 좋은 김밥 맛집 추",
+        "url": "https://blog.naver.com/jia_222/224441415197",
+        "date": "2026-10-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "줄서먹는 홍제역 대박 김밥집 ft",
+        "url": "https://blog.naver.com/purpist/224419886077",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 동네 주민들이 줄 서는 홍제역 김밥 맛집을 소개하려고 해요",
+        "url": "https://blog.naver.com/diwoo1017/224169202407",
+        "date": "2026-02-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울/서대문] 홍제동 김밥으로 유명한줄서는 맛집 오렌지김밥 늘",
+        "url": "https://blog.naver.com/lambabyk_8/224296131037",
+        "date": "2026-05-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전국 배송 가능한 푸짐한 도시락",
+        "url": "https://blog.naver.com/nohair87/224492211092",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "결론부터 말하면 양이 꽤 되는 편인 저도 배부르게 먹고 나왔습니다",
+        "url": "https://blog.naver.com/lexington_ave/224304651719",
+        "date": "2026-06-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 27,
+      "fit": 21,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p10y8uuj",
+    "name": "부암김밥 홍지동점",
+    "category": "분식>종합분식",
+    "address": "서울특별시 종로구 자하문로 300 1층",
+    "tel": "",
+    "link": "https://buamkimbap.com/",
+    "lat": 37.599476,
+    "lng": 126.959934,
+    "dist": 558,
+    "desc": "",
+    "reviews": {
+     "blog": 175,
+     "cafe": 33,
+     "latest": "2026-09-29"
+    },
+    "studentPosts": 9,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[상명대맛집] 부암김밥 홍지동점 가성비맛집",
+        "url": "https://blog.naver.com/gkdysk423/224143546778",
+        "date": "2026-01-12",
+        "src": "블로그"
+       },
+       {
+        "text": "가능 #홍지동김밥맛집 #부암김밥홍지동점 #장아찌김밥 #상명대인근맛집 #상명대맛집 #김밥맛집 #가성비맛집 #혼밥추천 #홍지동분식 #부암동분식 #…",
+        "url": "https://blog.naver.com/hhhlog312/224141958955",
+        "date": "2026-01-10",
+        "src": "블로그"
+       },
+       {
+        "text": "#부암김밥 #부암김밥홍지동점 #샐러드빵 #홍지동맛집 #상명대맛집 #종로김밥추천 #오징어장아찌김밥 #수제샐러드빵 #가성비맛집 #정직한맛집 #추억…",
+        "url": "https://blog.naver.com/chsj0001/224136435968",
+        "date": "2026-01-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#홍지동김밥맛집 #부암김밥 #장아찌김밥 #상명대인근맛집 #부암김밥홍지동점 #오징어장아찌김밥 #유퀴즈김밥 #생활의달인맛집 #홍지동분식 #종로구김…",
+        "url": "https://blog.naver.com/nomi2025/224148728963",
+        "date": "2026-01-16",
+        "src": "블로그"
+       },
+       {
+        "text": "가능 #홍지동김밥맛집 #부암김밥홍지동점 #장아찌김밥 #상명대인근맛집 #상명대맛집 #김밥맛집 #가성비맛집 #혼밥추천 #홍지동분식 #부암동분식 #…",
+        "url": "https://blog.naver.com/hhhlog312/224141958955",
+        "date": "2026-01-10",
+        "src": "블로그"
+       },
+       {
+        "text": "부암김밥 홍지동점 꼭 한 번 방문하셔서 장아찌 김밥 드셔보세요~~~ #홍지동김밥 #부암김밥 #장아찌김밥 #상명대맛집 #김밥맛집 #혼밥추천 #샐…",
+        "url": "https://blog.naver.com/roungangnam/224148920544",
+        "date": "2026-01-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 10,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p3x2g3s",
+    "name": "부대통령뚝배기 상명대점",
+    "category": "한식>찌개,전골",
+    "address": "서울특별시 종로구 홍지문2길 7",
+    "tel": "",
+    "link": "",
+    "lat": 37.601033,
+    "lng": 126.955928,
+    "dist": 205,
+    "desc": "",
+    "reviews": {
+     "blog": 18,
+     "cafe": 2,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 15,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "독특한 인테리어와 가성비 좋은 다채로운 요리로 오랫동안 사랑받고 있는 지역 맛집",
+        "url": "https://blog.naver.com/hsc_one1/224461157234",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "아무래도 가격이 저렴하다보니 이정도는 감안해야 될 것 같습니다",
+        "url": "https://blog.naver.com/kung-ya/223230762368",
+        "date": "2023-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "상명대 부대찌개 가성비 맛집 부대통령뚝배기 상명대점 부대찌개",
+        "url": "https://blog.naver.com/yd98002/222255286133",
+        "date": "2021-03-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#부대통령뚝배기 #부대통령뚝배기상명대점 #부대통령뚝배기메뉴 #부대통령뚝배기가격 #부대통령뚝배기혼밥 #상명대혼밥",
+        "url": "https://blog.naver.com/ch_privacy/223827784064",
+        "date": "2025-04-09",
+        "src": "블로그"
+       },
+       {
+        "text": "상명대 맛집 부대통령뚝배기 혼밥 환영한다",
+        "url": "https://blog.naver.com/kung-ya/223230762368",
+        "date": "2023-10-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "#부대통령 #뚝배기 #부대통령뚝배기 #상명대 #맛집 #가성비 #대학생 #상명대맛집 #부대찌개 #닭갈비 #치즈닭갈비 #사리추가 #공기밥 #무한리필",
+        "url": "https://blog.naver.com/afflite/222151546990",
+        "date": "2020-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[대학생일상] 학교는 눈치껏 종강하자",
+        "url": "https://blog.naver.com/happhuixuu/222938894438",
+        "date": "2022-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 3,
+      "fit": 17,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pe356mm",
+    "name": "청와설렁탕",
+    "category": "한식>곰탕,설렁탕",
+    "address": "서울특별시 종로구 홍지문길 3",
+    "tel": "",
+    "link": "",
+    "lat": 37.599976,
+    "lng": 126.956932,
+    "dist": 348,
+    "desc": "",
+    "reviews": {
+     "blog": 353,
+     "cafe": 66,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 15,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "바로 깊고 진한 국물의 도가니탕과 푸짐한 뚝배기탕 그리고 쫄깃한 수육까지 맛볼 수 있는 '청와설렁탕'입니다",
+        "url": "https://blog.naver.com/tastecurator/224464171370",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "상명대 인근)에 위치한 청와설렁탕은 직접 썬 듯한 두툼하고 푸짐한 고기가 듬뿍 들어간 설렁탕과 담백한 꼬리찜으로 사랑받는 국밥 맛집",
+        "url": "https://blog.naver.com/hsc_one1/224461157234",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1tpwbvf",
+    "name": "산천마루",
+    "category": "한식>백숙,삼계탕",
+    "address": "서울특별시 서대문구 세검정로1길 21",
+    "tel": "",
+    "link": "",
+    "lat": 37.592559,
+    "lng": 126.942865,
+    "dist": 1569,
+    "desc": "",
+    "reviews": {
+     "blog": 16623,
+     "cafe": 4244,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "여럿이",
+        "url": "https://blog.naver.com/sooyoungparo7/224468539639",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "단체모임하기 좋게끔 50여명이 함께 앉을 수 있는 자리가 있어 좋아보였어요",
+        "url": "https://cafe.naver.com/themukja/281608",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐한 닭백숙에 고소한 누룽지까지 제대로 즐기고 온 서대문 백숙",
+        "url": "https://blog.naver.com/yunyyamy/224479702395",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[서대문|홍제] 누룽지까지 푸짐했던 보양식 맛집 산천마루 닭백숙",
+        "url": "https://blog.naver.com/happybbyu/224462526939",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 29,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pt7xxa4",
+    "name": "담소",
+    "category": "음식점>브런치",
+    "address": "서울특별시 은평구 은평로 227 6층 담소",
+    "tel": "",
+    "link": "https://www.instagram.com/damso0805?igsh=cWdlbGRxMnJuOXYy&utm_source=qr",
+    "lat": 37.601264,
+    "lng": 126.933042,
+    "dist": 1955,
+    "desc": "",
+    "reviews": {
+     "blog": 1400088,
+     "cafe": 1190569,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "양산 맛집 룸식당 담소 본점 가성비 한우 추천",
+        "url": "https://blog.naver.com/monilife-/224486419398",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울맛집] 가성비 좋았던 아침식사 하기좋은 얼큰순대국 + 육개장",
+        "url": "https://blog.naver.com/rlathddl0423/224488666953",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 34,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pvitph5",
+    "name": "유진식당",
+    "category": "음식점>한식",
+    "address": "서울특별시 서대문구 통일로40안길 6 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.590438,
+    "lng": 126.943758,
+    "dist": 1699,
+    "desc": "",
+    "reviews": {
+     "blog": 148515,
+     "cafe": 12826,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "홍제역 근처 가성비 맛집",
+        "url": "https://blog.naver.com/ooyako88/224469467816",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 굿 식객 허영만의 백반기행 서울 종로 유진식당",
+        "url": "https://blog.naver.com/gida1/224409903695",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "종로3가 맛집 소수육 돼지수육 허영만 백반기행 넷플릭스 미친맛집 가성비 시즌 1부터 즐겨보던 맛집 프로그램인 넷플릭스의 '미친맛집'에 등장했던…",
+        "url": "https://blog.naver.com/cruz0407/224405415596",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "지나는 행인들의 연령대가 매우 높습니다 점심시간에 들렸는데 아직 냉면 먹기엔 날이 추운지 웨이팅 없이 바로 들어갈 수",
+        "url": "https://cafe.naver.com/watermelonzoo/3859",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "저는 물냉면보다 비빔냉면을 훨 더 좋아해서 습관적으로 시켰는데 다대기가 넘 맵지도 싸지도 않고 간이 딱",
+        "url": "https://cafe.naver.com/4infomation/364",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 32,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pfcnkvv",
+    "name": "계열사",
+    "category": "음식점>치킨,닭강정",
+    "address": "서울특별시 종로구 백석동길 7",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/gaeyeoalsa",
+    "lat": 37.5929,
+    "lng": 126.965656,
+    "dist": 1435,
+    "desc": "",
+    "reviews": {
+     "blog": 3761842,
+     "cafe": 1253190,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1j3dqmr",
+    "name": "파란대문",
+    "category": "음식점>이탈리아음식",
+    "address": "서울특별시 종로구 창의문로 168 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.594787,
+    "lng": 126.963859,
+    "dist": 1173,
+    "desc": "",
+    "reviews": {
+     "blog": 106073,
+     "cafe": 15787,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "그런데 6월 24일 자정 무렵",
+        "url": "https://blog.naver.com/minolls/224439425133",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "이들은 지난 24일 자정쯤 한 주택 담벼락에 심어진 장미꽃과 가지를 잘라간 혐의를 받고 있다",
+        "url": "https://cafe.naver.com/musicalnote1/465363",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 32,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p527pvl",
+    "name": "GRILL N 4",
+    "category": "음식점>양식",
+    "address": "서울특별시 종로구 자하문로 240",
+    "tel": "",
+    "link": "",
+    "lat": 37.595594,
+    "lng": 126.964034,
+    "dist": 1117,
+    "desc": "",
+    "reviews": {
+     "blog": 4319,
+     "cafe": 837,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "폭립 무한리필",
+        "url": "https://blog.naver.com/soon_d_/224496399390",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "폭립 무한리필 + 홍합 요리 추천 House of Ribs N Grill 하루 종일 걸어 다녔으니 저녁은 든든하게",
+        "url": "https://blog.naver.com/soon_d_/224496397433",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅 지옥 피해서 둘만 오붓하게",
+        "url": "https://blog.naver.com/jp9584/224486852980",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "밖에서 줄 서면서 미리 주문하고 안에서는 음식만 받으면 돼요",
+        "url": "https://blog.naver.com/letsgolktt/224423261477",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 25,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1vn7mbq",
+    "name": "마라장룡",
+    "category": "중식>마라탕",
+    "address": "서울특별시 서대문구 세무서길 25 . 제1호",
+    "tel": "",
+    "link": "https://youtu.be/OQM4AhS-UzE?si=qCLKK4aZ23-zMCbg",
+    "lat": 37.589176,
+    "lng": 126.945494,
+    "dist": 1734,
+    "desc": "",
+    "reviews": {
+     "blog": 1679,
+     "cafe": 173,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "공기밥 무료 무한리필",
+        "url": "https://blog.naver.com/dr-kkomi/224466744527",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "돈까스 하이디라오 나 이렇게 푸짐한 하이디라오 처음보잖아 이 뒤로 5접시 더 나옴 중국이 사랑하는 인재 후식으로 한정선때리기 아웃백갔다가 듄 …",
+        "url": "https://blog.naver.com/overcookedegg/224478763056",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "영종도 맛집 무한리필 마라 장룡 페스타",
+        "url": "https://cafe.naver.com/urachachasajang/4",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "이런 날 더욱 생각나는 훠궈를 저렴한 가격에 드실 수있는 방법을 알려드리려고 합니다",
+        "url": "https://cafe.naver.com/yeongjongdolove/900210",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "마라샹궈 100g당 2500원이라서 저렴하더라구요",
+        "url": "https://cafe.naver.com/red9602/75906",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 21,
+      "fit": 14,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pexjqjt",
+    "name": "파파존스 홍제상명대점",
+    "category": "음식점>피자",
+    "address": "서울특별시 종로구 홍지문길 2",
+    "tel": "",
+    "link": "https://blog.naver.com/papa_mania",
+    "lat": 37.600087,
+    "lng": 126.95743,
+    "dist": 359,
+    "desc": "",
+    "reviews": {
+     "blog": 81,
+     "cafe": 21,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 34,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "(도미노피자보다 저렴한 것도 한 몫하겠죠",
+        "url": "https://blog.naver.com/0sunflower0/224407975257",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 금요일마다 파파존스를 저렴하게 먹을 수 있는 ‘파파",
+        "url": "https://blog.naver.com/eoary/224400961145",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1apakt",
+    "name": "리또리또 상명대점",
+    "category": "음식점>멕시코,남미음식",
+    "address": "서울특별시 종로구 홍지문2길 7 1층 리또리또",
+    "tel": "",
+    "link": "",
+    "lat": 37.601007,
+    "lng": 126.955913,
+    "dist": 207,
+    "desc": "",
+    "reviews": {
+     "blog": 23,
+     "cafe": 3,
+     "latest": "2026-06-16"
+    },
+    "studentPosts": 25,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋은 부리또 맛",
+        "url": "https://blog.naver.com/chang2217/224317873666",
+        "date": "2026-06-16",
+        "src": "블로그"
+       },
+       {
+        "text": "*리또리또* 상명대점 상명대 근처에서 간단한 점심 먹고 싶을 때 저렴하고 맛있는 점심 먹고 싶을 때",
+        "url": "https://blog.naver.com/ch_privacy/223831026072",
+        "date": "2025-04-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[상명대] 브리또 맛집 가성비 맛집 추천 '리또리또' 내돈내산 리뷰",
+        "url": "https://blog.naver.com/yang2647/223870368115",
+        "date": "2025-05-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1m3pd9f",
+    "name": "소소한풍경",
+    "category": "음식점>한식",
+    "address": "서울특별시 종로구 자하문로40길 75",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/sosohanscenery",
+    "lat": 37.593724,
+    "lng": 126.965977,
+    "dist": 1386,
+    "desc": "",
+    "reviews": {
+     "blog": 2974310,
+     "cafe": 155146,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1pzsxk9",
+    "name": "석파랑",
+    "category": "한식>한정식",
+    "address": "서울특별시 종로구 자하문로 307",
+    "tel": "",
+    "link": "http://www.instagram.com/seokparang",
+    "lat": 37.599386,
+    "lng": 126.958411,
+    "dist": 473,
+    "desc": "",
+    "reviews": {
+     "blog": 8638,
+     "cafe": 2213,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "po4x33l",
+    "name": "란저우우육면",
+    "category": "중식>중식당",
+    "address": "서울특별시 종로구 창의문로 138 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.592806,
+    "lng": 126.965262,
+    "dist": 1421,
+    "desc": "",
+    "reviews": {
+     "blog": 6561,
+     "cafe": 340,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "주말이랑 점심에는 웨이팅이 있다구 합니다",
+        "url": "https://blog.naver.com/happily_log_/224489783218",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 란저우육면 | 웨이팅각",
+        "url": "https://blog.naver.com/ttattappa/224492521958",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "진창우육면(金强牛肉面) 한자음으론 금강 중국어 발음으론 진창 1993년 란저우에서 시작 2024년에 상하이에 들어와 24시간 매장 2곳을 운영…",
+        "url": "https://blog.naver.com/m-sol/224486434560",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "소고기가 아낌없이 들어가 가성비가 좋았어요",
+        "url": "https://blog.naver.com/stucktravel/224439227657",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "gl/UwA4RwiEVcuGKZnP6 란저우식 우육면 가성비 좋은 C세트",
+        "url": "https://cafe.naver.com/mumumhoju/398104",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1tvm176",
+    "name": "씨앤코컴퍼니",
+    "category": "음식점>카페,디저트",
+    "address": "서울특별시 종로구 홍지문2길 20",
+    "tel": "",
+    "link": "",
+    "lat": 37.602767,
+    "lng": 126.955153,
+    "dist": 0,
+    "desc": "",
+    "reviews": {
+     "blog": 52,
+     "cafe": 13,
+     "latest": "2026-10-08"
+    },
+    "studentPosts": 8,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 4,
+      "q": [
+       {
+        "text": "대학생 라이프 어플리케이션 네이밍 공모전시크릿오더 주문 어플리",
+        "url": "https://blog.naver.com/thinkcontest/223751086017",
+        "date": "2024-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 라이프 어플리케이션 네이밍 공모전(시크릿",
+        "url": "https://blog.naver.com/dadukhd/223648732684",
+        "date": "2024-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[어플리케이션 네이밍 공모전] 대학생 라이프 어플리케이션 네이밍 공모전(",
+        "url": "https://cafe.naver.com/specup/7531157",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p1u48g9h",
+    "name": "샌드앤닭",
+    "category": "양식>샌드위치",
+    "address": "서울특별시 종로구 홍지문2길 2",
+    "tel": "",
+    "link": "",
+    "lat": 37.601009,
+    "lng": 126.956591,
+    "dist": 233,
+    "desc": "",
+    "reviews": {
+     "blog": 190,
+     "cafe": 10,
+     "latest": "2026-09-20"
+    },
+    "studentPosts": 11,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p18afqt9",
+    "name": "자하손만두",
+    "category": "분식>만두",
+    "address": "서울특별시 종로구 백석동길 12",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/jahasonmandoo",
+    "lat": 37.593216,
+    "lng": 126.966093,
+    "dist": 1434,
+    "desc": "",
+    "reviews": {
+     "blog": 12250,
+     "cafe": 1516,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "오후 3시 30분에도 웨이팅",
+        "url": "https://blog.naver.com/hallogirl1/224486698527",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/multimillionaire1/224455978842",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "종로 부암동 맛집 자하손만두 웨이팅 미슐랭 만두전골 데이트 코스",
+        "url": "https://blog.naver.com/orangesirena/224465708162",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p12kutev",
+    "name": "팔선생 상명대점",
+    "category": "중식>중식당",
+    "address": "서울특별시 종로구 홍지문길 1 B1층 팔선생 상명대점",
+    "tel": "",
+    "link": "https://www.instagram.com/eight_teachers/",
+    "lat": 37.599716,
+    "lng": 126.957101,
+    "dist": 380,
+    "desc": "",
+    "reviews": {
+     "blog": 182,
+     "cafe": 17,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 41,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p48oozn",
+    "name": "청운토속집",
+    "category": "음식점>한식",
+    "address": "서울특별시 종로구 자하문로 240 1층 청운토속집",
+    "tel": "",
+    "link": "",
+    "lat": 37.595588,
+    "lng": 126.964006,
+    "dist": 1116,
+    "desc": "",
+    "reviews": {
+     "blog": 1307,
+     "cafe": 195,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "“부암동에서 찾은 가성비 하루 코스” 서울 데이트가 단돈 2만원대",
+        "url": "https://blog.naver.com/goldllbga26/224445627688",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "상명대 근처 만원의 행복 가성비 백반/정식 찾는 팁과 추천",
+        "url": "https://cafe.naver.com/2matzip/2222",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "산마을 우물가는 안양종합운동장 안쪽에 위치 해있습니다 푸른정원과 옛것이 조화가 이루어지는 편안한 곳입니다 관악산 산림욕장 입구에 있다보니 등산…",
+        "url": "https://cafe.naver.com/cjddnstjstod/22656",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "하동 화개 청운식당] 쌍계사 근처 맛집 산채더덕구이정식 웨이팅 후",
+        "url": "https://blog.naver.com/dnjsl2568/224442596824",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "셰프의 '도량' 토속촌 삼계탕 수제비와 보리밥 즉석떡볶이집 웨이팅도 길던데 맛있어 보였어요 이 골목을",
+        "url": "https://blog.naver.com/minuk327/224472365960",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1mbsxj9",
+    "name": "레이지버거클럽 부암점",
+    "category": "음식점>햄버거",
+    "address": "서울특별시 종로구 창의문로 137 2층",
+    "tel": "",
+    "link": "http://instagram.com/lazyburgerclub",
+    "lat": 37.592561,
+    "lng": 126.96527,
+    "dist": 1443,
+    "desc": "",
+    "reviews": {
+     "blog": 1437,
+     "cafe": 34,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "맛집 부암동에서 빵집을 방문했다면 근처 맛집과 카페도 함께 둘러보세요 레이지버거클럽 부암점 창가에서 여유롭게 즐기는 수제버거 ☕ 몽유도원 소나…",
+        "url": "https://blog.naver.com/ghkdud2393/224480506384",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 몽유도원 카페｜서울 가을 단풍 명소 넓고 분위기 좋은 내돈",
+        "url": "https://blog.naver.com/ghkdud2393/224475807000",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부암동 돈가스집 1979 [01:42]: 옛날 돈가스 스타일로 양이 푸짐하며",
+        "url": "https://cafe.naver.com/pungmusarang/1328",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "햇빛 쬐기 좋은 날씨에 바깥에 앉아 푸짐한 패티가 가득 든 햄버거를",
+        "url": "https://cafe.naver.com/3onegplay/32",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅 있어요",
+        "url": "https://blog.naver.com/goollre/224453839714",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 버거 맛집 레이지버거클럽 메뉴 가격 웨이팅 솔직 후기",
+        "url": "https://blog.naver.com/chenni_27/224445009875",
+        "date": "2026-10-17",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "자리가 넓고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p16ykcr7",
+    "name": "정오아카데미 상명대점",
+    "category": "음식점>한식",
+    "address": "서울특별시 종로구 홍지문2길 20 상명대학교 미래백년관 5층",
+    "tel": "",
+    "link": "",
+    "lat": 37.602767,
+    "lng": 126.955153,
+    "dist": 0,
+    "desc": "",
+    "reviews": {
+     "blog": 24,
+     "cafe": 3,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 6,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "pe3n3ld",
+    "name": "홍제상회",
+    "category": "술집>요리주점",
+    "address": "서울특별시 서대문구 세무서길 67 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hongje_store",
+    "lat": 37.590964,
+    "lng": 126.946426,
+    "dist": 1521,
+    "desc": "",
+    "reviews": {
+     "blog": 2123,
+     "cafe": 536,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p81jrl6",
+    "name": "맥도날드 홍제역점",
+    "category": "양식>햄버거",
+    "address": "서울특별시 서대문구 통일로 442-1",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 37.588652,
+    "lng": 126.944655,
+    "dist": 1822,
+    "desc": "",
+    "reviews": {
+     "blog": 1477,
+     "cafe": 168,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "카공족 홍제역점 위치 : 서울 서대문구 통일로 442-9 3층 ⏰ 영업시간 : 24시간 영업 주차 : ❌ ✅ 위치 카공족 홍제역점은 홍제역 2…",
+        "url": "https://blog.naver.com/tastechaser/224475839820",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제역점 24시 햄버거 에 다녀오다 : 역시 아는",
+        "url": "https://blog.naver.com/yoona3702/221863909307",
+        "date": "2020-03-20",
+        "src": "블로그"
+       },
+       {
+        "text": "신촌 나가기도 편해요 주위에 24시간 편의점",
+        "url": "https://cafe.naver.com/kig/19709179",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "홍제역 맛집 버거리ㅣ홍제동 수제버거 가성비 찐맛집",
+        "url": "https://blog.naver.com/kjimmmy/224422477336",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "마침 홍제역 바로 인근에 가성비와 시설 면에서 입소문이 자자한 '카공족 홍제역점'이 있어 이번 주말",
+        "url": "https://blog.naver.com/rerereviewviewview/224468999557",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 19,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p1iaczhe",
+    "name": "춘리마라탕 상명대점",
+    "category": "중식>마라탕",
+    "address": "서울특별시 종로구 홍지문2길 16 지하1층 B101호",
+    "tel": "",
+    "link": "",
+    "lat": 37.601704,
+    "lng": 126.955746,
+    "dist": 129,
+    "desc": "",
+    "reviews": {
+     "blog": 17,
+     "cafe": 0,
+     "latest": "2026-10-31"
+    },
+    "studentPosts": 12,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p90z1q7",
+    "name": "꼰떼",
+    "category": "음식점>이탈리아음식",
+    "address": "서울특별시 종로구 창의문로5길 6-1 1층",
+    "tel": "",
+    "link": "http://trattoria _conte",
+    "lat": 37.592273,
+    "lng": 126.96383,
+    "dist": 1395,
+    "desc": "",
+    "reviews": {
+     "blog": 1869,
+     "cafe": 390,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 3,
+      "q": [
+       {
+        "text": "미리 예약을 하고 갔다",
+        "url": "https://blog.naver.com/woook/224469458701",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": ")먹고 오후 전화 예약에 성공 미리 예약하고 방문하세요",
+        "url": "https://blog.naver.com/hoho_haha_hihi/224456665396",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "맛집 라고 다들 추천하길래 미리 예약하고 들어갔다",
+        "url": "https://blog.naver.com/sowhat_iamhappy/224487540575",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 22,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "pt35dgj",
+    "name": "아델라베일리",
+    "category": "음식점>이탈리아음식",
+    "address": "서울특별시 종로구 북악산로 48",
+    "tel": "",
+    "link": "https://blog.naver.com/kiyna",
+    "lat": 37.595244,
+    "lng": 126.97025,
+    "dist": 1571,
+    "desc": "",
+    "reviews": {
+     "blog": 4463,
+     "cafe": 482,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "p1hpp82b",
+    "name": "세검정돈까스",
+    "category": "음식점>일식>돈가스",
+    "address": "서울특별시 종로구 자하문로 240 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.595611,
+    "lng": 126.964015,
+    "dist": 1115,
+    "desc": "",
+    "reviews": {
+     "blog": 1507,
+     "cafe": 204,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부암동 돈까스 맛집 추천 세검정돈까스 웨이팅 주차정보",
+        "url": "https://blog.naver.com/cometomyuniverse_/224478583617",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "석파정앞에있는 세검정 돈까스로 점심먹으러 갔어요 웨이팅좀 했는데 기다려서 먹길 잘한것 같아요 고기도 두툼하고 맛있었어요 신랑은 차빼러가고 전 …",
+        "url": "https://cafe.naver.com/easytodrive/149850",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "늦으면 웨이팅을 한다기에 다섯시 반 땡",
+        "url": "https://cafe.naver.com/directwedding/9118498",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "p38d709",
+    "name": "중화정",
+    "category": "중식>중식당",
+    "address": "서울특별시 종로구 자하문로 291",
+    "tel": "",
+    "link": "",
+    "lat": 37.59884,
+    "lng": 126.96035,
+    "dist": 633,
+    "desc": "",
+    "reviews": {
+     "blog": 904,
+     "cafe": 421,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "한번 가보고 싶었지만 웨이팅이 있다는 말에 미루다가 경복궁역 근처에 있는 서촌점으로 다녀왔다",
+        "url": "https://blog.naver.com/urbanscope/224478701023",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "뭐든 1프라이팬 = 1인분 오랜만에 중화정 평일 웨이팅 무슨 일이야",
+        "url": "https://blog.naver.com/brocc0li_zi/224187097695",
+        "date": "2026-02-18",
+        "src": "블로그"
+       },
+       {
+        "text": "요즘에도 웨이팅 할 정도로 사람이 많더라고요~ 저희는 평일 오후 5시쯤 방문했는데",
+        "url": "https://blog.naver.com/bbo-yaa/224345666763",
+        "date": "2026-07-13",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "중화정 송천점 063-255-7787 전주시 덕진구 붓내3길 12 11~24시 정통중국북경오리반마리5만(3시간전예약필수) 한",
+        "url": "https://cafe.naver.com/jbsdr/11542",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "요즘 고생하는 알바를 위해서~~퇴근후 메뉴정하라니 양꼬치가 먹고 싶다해서 노동청사앞 중화정으로 ㄱㄱ 새벽3시까지라 저같은 사람한테는 좋으네요~…",
+        "url": "https://cafe.naver.com/mjong73/13085",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 17,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "pq0g00n",
+    "name": "부암동돈가스집1979",
+    "category": "음식점>일식>돈가스",
+    "address": "서울특별시 종로구 백석동길 5 1층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/buamkatsu_1979",
+    "lat": 37.592852,
+    "lng": 126.965656,
+    "dist": 1439,
+    "desc": "",
+    "reviews": {
+     "blog": 644,
+     "cafe": 45,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부암동돈가스가 오래되고 유명하다고 추천받아서 점심먹으로 다녀왔어요 12시 10분쯤 도착했는데 웨이팅없이 입장했어요 위에 사진은 다 먹고 나오니…",
+        "url": "https://blog.naver.com/soyummy_0/224466967779",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "종로 돈가스 / 부암동돈가스집1979 주말 웨이팅 후기(ft",
+        "url": "https://blog.naver.com/clclcl342/224455932812",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "평일에도 웨이팅있는 경양식 돈가",
+        "url": "https://blog.naver.com/tmddus930/224469514559",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부암동 돈가스집 1979 [01:42]: 옛날 돈가스 스타일로 양이 푸짐하며",
+        "url": "https://cafe.naver.com/pungmusarang/1328",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "부암동돈가스집1979이라는 곳인데 돈가스와 메밀을 시켰고 전체적으로 양이 많고 맛있었다",
+        "url": "https://cafe.naver.com/oohoo/55298",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 37,
+    "top": false
+   },
+   {
+    "id": "p10rfpvb",
+    "name": "중화요리연 홍제역점",
+    "category": "중식>중식당",
+    "address": "서울특별시 서대문구 세무서8길 30 지상2층 25호, 26호",
+    "tel": "",
+    "link": "https://blog.naver.com/yeon_hongje",
+    "lat": 37.590748,
+    "lng": 126.946956,
+    "dist": 1519,
+    "desc": "",
+    "reviews": {
+     "blog": 789,
+     "cafe": 55,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "룸 있는 가성비 중화요리 맛집 중",
+        "url": "https://blog.naver.com/ramram0823/224205175644",
+        "date": "2026-03-05",
+        "src": "블로그"
+       },
+       {
+        "text": "다녀왔는데요 친절한 직원들 + 맛있고 가성비 좋은 음식 + 여러 이벤트들 덕분에 너무 행복한 식사 시간 보냈습니다 ㅎㅎ 홍제동 맛집 찾으신다면…",
+        "url": "https://blog.naver.com/lllss-/224238685221",
+        "date": "2026-04-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 38,
+    "top": false
+   },
+   {
+    "id": "p1b79gf4",
+    "name": "마라하오 상명대점",
+    "category": "중식>마라탕",
+    "address": "서울특별시 종로구 홍지문2길 6",
+    "tel": "",
+    "link": "",
+    "lat": 37.60124,
+    "lng": 126.956331,
+    "dist": 199,
+    "desc": "",
+    "reviews": {
+     "blog": 5,
+     "cafe": 2,
+     "latest": "2026-08-19"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 12,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 39,
+    "top": false
+   },
+   {
+    "id": "puk6hly",
+    "name": "멜팅그릴 상명대점",
+    "category": "음식점>양식>햄버거",
+    "address": "서울특별시 종로구 홍지문2길 7 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.601007,
+    "lng": 126.955912,
+    "dist": 207,
+    "desc": "",
+    "reviews": {
+     "blog": 15,
+     "cafe": 2,
+     "latest": "2025-05-03"
+    },
+    "studentPosts": 15,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 5
+     }
+    },
+    "rank": 40,
+    "top": false
+   },
+   {
+    "id": "pg8hd8w",
+    "name": "문화옥",
+    "category": "음식점>한식",
+    "address": "서울특별시 서대문구 세검정로1길 100-5 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.594676,
+    "lng": 126.946406,
+    "dist": 1185,
+    "desc": "",
+    "reviews": {
+     "blog": 1568,
+     "cafe": 200,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "우래옥의 웨이팅이 싫다면",
+        "url": "https://blog.naver.com/endlessgreed/224481481550",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "도가니탕서울 중구 창경궁로 62-51인 1뚝배기 우래옥 웨이팅이 길면 어디로 가면 될까요",
+        "url": "https://blog.naver.com/hogoust/224441054349",
+        "date": "2026-10-14",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 41,
+    "top": false
+   },
+   {
+    "id": "p8r5en1",
+    "name": "수유리우동집 녹번역점",
+    "category": "음식점>일식>우동,소바",
+    "address": "서울특별시 은평구 은평로 240 힐스에비뉴 상가1층 b325",
+    "tel": "",
+    "link": "",
+    "lat": 37.600731,
+    "lng": 126.934549,
+    "dist": 1829,
+    "desc": "",
+    "reviews": {
+     "blog": 193,
+     "cafe": 9,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "[은평구]수유리우동집 녹번역점 가성비혼밥맛집",
+        "url": "https://blog.naver.com/pyo7244/224458204653",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "녹번역 혼밥 맛집 추천｜수유리우동집 녹번역점 가성비 우동",
+        "url": "https://blog.naver.com/prettylee620/224120785877",
+        "date": "2025-12-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울ㅣ중구] '내돈내산' 저렴하고 맛있는 우동 & 쫄면 맛집 '수유리",
+        "url": "https://blog.naver.com/gloryjoy718/223325308085",
+        "date": "2024-01-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "[은평구]수유리우동집 녹번역점 가성비혼밥맛집",
+        "url": "https://blog.naver.com/pyo7244/224458204653",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "녹번역 혼밥 하기 좋은 맛집 수유리우동집 녹번역점",
+        "url": "https://blog.naver.com/ohho0419/224360302430",
+        "date": "2026-07-28",
+        "src": "블로그"
+       },
+       {
+        "text": "녹번역 혼밥 맛집 추천｜수유리우동집 녹번역점 가성비 우동",
+        "url": "https://blog.naver.com/prettylee620/224120785877",
+        "date": "2025-12-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 9,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 42,
+    "top": false
+   },
+   {
+    "id": "pzjk6md",
+    "name": "김밥천국 녹번점",
+    "category": "음식점>분식",
+    "address": "서울특별시 은평구 은평로 233 1층 김밥천국",
+    "tel": "",
+    "link": "",
+    "lat": 37.601211,
+    "lng": 126.933601,
+    "dist": 1907,
+    "desc": "",
+    "reviews": {
+     "blog": 335,
+     "cafe": 63,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 10,
+      "q": [
+       {
+        "text": "24시간 운영하는 유일한 녹번역 분식집~ 오늘은 식사메뉴를 먹어서",
+        "url": "https://blog.naver.com/kms791414/223423155378",
+        "date": "2024-04-22",
+        "src": "블로그"
+       },
+       {
+        "text": "“김밥천국 녹번점” 은평구 녹번역 24시 영업 분식집 김밥 맛집",
+        "url": "https://blog.naver.com/gamsungee/223798051030",
+        "date": "2025-03-16",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 은평구 24시간 영업하는 녹번역 맛집 김밥천국 녹번점",
+        "url": "https://blog.naver.com/hjcho429/223708500667",
+        "date": "2024-12-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[녹번역 맛집] 가성비 있게 한끼 하기 좋은 \"김밥천국 녹번점\" 녹번",
+        "url": "https://blog.naver.com/clzlsalskfl/224272230215",
+        "date": "2026-05-02",
+        "src": "블로그"
+       },
+       {
+        "text": "김밥천국 녹번점은 24시간 영업해요 메뉴판 요즘 김밥도 4,000~5,000원씩 하는데 김밥천국 김밥은 아직도 저렴한 편이긴 하네요",
+        "url": "https://blog.naver.com/ssongssong127/223088539819",
+        "date": "2023-04-29",
+        "src": "블로그"
+       },
+       {
+        "text": "녹번역 호텔 은평 CS에비뉴 가성비 넘치는 비즈니스 숙소",
+        "url": "https://blog.naver.com/jbckd/224455997899",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 12,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 43,
+    "top": false
+   },
+   {
+    "id": "p116o4tj",
+    "name": "당가원 홍제점",
+    "category": "중식>중식당",
+    "address": "서울특별시 서대문구 세무서7길 20 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.591798,
+    "lng": 126.945929,
+    "dist": 1466,
+    "desc": "",
+    "reviews": {
+     "blog": 253,
+     "cafe": 85,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "메뉴는 한가지 김치찌개를 저렴한 가격 3,000원에 먹을",
+        "url": "https://blog.naver.com/golmoktravel/224425495048",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "해물 짬뽕은 착한 가격의 평펌한 밋이었습니다",
+        "url": "https://cafe.naver.com/old4567/182104",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "서울에서도 이런 가성비가 가능하네요~홍제동 계화원",
+        "url": "https://cafe.naver.com/jjambbongstory/118948",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 44,
+    "top": false
+   },
+   {
+    "id": "pt7t1mf",
+    "name": "천진포자 부암점",
+    "category": "중식>딤섬,중식만두",
+    "address": "서울특별시 종로구 창의문로 133 천진포자",
+    "tel": "",
+    "link": "",
+    "lat": 37.592454,
+    "lng": 126.965819,
+    "dist": 1483,
+    "desc": "",
+    "reviews": {
+     "blog": 912,
+     "cafe": 53,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 45,
+    "top": false
+   },
+   {
+    "id": "p4j6pgz",
+    "name": "뤼도 발루즈",
+    "category": "양식>샌드위치",
+    "address": "서울특별시 종로구 창의문로 142-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ludo.balouze",
+    "lat": 37.59292,
+    "lng": 126.964888,
+    "dist": 1391,
+    "desc": "",
+    "reviews": {
+     "blog": 695,
+     "cafe": 10,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "웨이팅이 미친듯이 있어도 이상하지 않을 텐데",
+        "url": "https://blog.naver.com/artisticspeaker/224466849812",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "19:00 /18:00 라스트오더 (목요일 휴무) 뤼도 발루즈 웨이팅 (주말 토요일 기준) 저는 정확하게 9월 12일 토요일",
+        "url": "https://blog.naver.com/dangdang0709/224416418582",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "#뤼도발루즈 한창 떠오를 때는 평일에도 웨이팅이 있다고 했는데 주말 오전에 갔을 때 웨이팅이 있진",
+        "url": "https://blog.naver.com/eewwise/224496696942",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 46,
+    "top": false
+   },
+   {
+    "id": "pi2rtvm",
+    "name": "버거킹 홍제역점",
+    "category": "양식>햄버거",
+    "address": "서울특별시 서대문구 통일로 464 홍제빌딩",
+    "tel": "",
+    "link": "http://www.burgerking.co.kr",
+    "lat": 37.590033,
+    "lng": 126.943073,
+    "dist": 1771,
+    "desc": "",
+    "reviews": {
+     "blog": 559,
+     "cafe": 238,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 15,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 47,
+    "top": false
+   },
+   {
+    "id": "p1vw1pqt",
+    "name": "데미타스 부암동본점",
+    "category": "음식점>한식",
+    "address": "서울특별시 종로구 창의문로 133 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/_demitasse/",
+    "lat": 37.592449,
+    "lng": 126.965719,
+    "dist": 1477,
+    "desc": "",
+    "reviews": {
+     "blog": 286,
+     "cafe": 9,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 48,
+    "top": false
+   },
+   {
+    "id": "pywbrnw",
+    "name": "화포식당 녹번점",
+    "category": "육류,고기요리>돼지고기구이",
+    "address": "서울특별시 은평구 은평로 240 상가동 B1층 지상2층 138호, 139호",
+    "tel": "",
+    "link": "",
+    "lat": 37.60063,
+    "lng": 126.935143,
+    "dist": 1779,
+    "desc": "",
+    "reviews": {
+     "blog": 43,
+     "cafe": 1,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 49,
+    "top": false
+   },
+   {
+    "id": "phvi8hn",
+    "name": "복래찬합",
+    "category": "한식>백반,가정식",
+    "address": "서울특별시 서대문구 통일로 497 1층 복래찬합",
+    "tel": "",
+    "link": "",
+    "lat": 37.592283,
+    "lng": 126.940859,
+    "dist": 1716,
+    "desc": "",
+    "reviews": {
+     "blog": 32,
+     "cafe": 1,
+     "latest": "2026-09-13"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 50,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p1qzndnn",
+    "name": "10평",
+    "category": "술집>요리주점",
+    "address": "서울특별시 서대문구 세검정로 19-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.592359,
+    "lng": 126.943651,
+    "dist": 1538,
+    "desc": "",
+    "reviews": {
+     "blog": 12188688,
+     "cafe": 4930266,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "10평 원룸 인테리어 좁은 집도 호텔처럼 꾸미는 법",
+        "url": "https://blog.naver.com/rose_meee/224492668753",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "삼성 공기청정기 블루스카이 3100 10평 가정용 원룸 AP70F03102RTD 스펙",
+        "url": "https://blog.naver.com/dongxnnx/224489914959",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "▶ 8평 안쪽 방은 블루스카이 3100 ▶ 10평 원룸은 샤오미 스마트",
+        "url": "https://blog.naver.com/groovinha/224490131756",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 공기청정기 추천",
+        "url": "https://blog.naver.com/groovinha/224490131756",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋을수록 좋습니다) 선호 디자인(필수): 월넛/원목 계열의 빈티지한 무드를 좋아합니다",
+        "url": "https://cafe.naver.com/audiodudu/850749",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 35,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1afhl4k",
+    "name": "옥상",
+    "category": "술집>요리주점",
+    "address": "서울특별시 종로구 세검정로 232 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.600304,
+    "lng": 126.958541,
+    "dist": 405,
+    "desc": "",
+    "reviews": {
+     "blog": 4877730,
+     "cafe": 2194504,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pvblefg",
+    "name": "쑬",
+    "category": "술집>요리주점",
+    "address": "서울특별시 종로구 세검정로6길 8 1층 쑬",
+    "tel": "",
+    "link": "",
+    "lat": 37.600648,
+    "lng": 126.959683,
+    "dist": 463,
+    "desc": "",
+    "reviews": {
+     "blog": 23644,
+     "cafe": 9597,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "오크밸리 리조트 가족여행 추천 | 매년 방문하는 가성비 숙소",
+        "url": "https://blog.naver.com/suuuring_/224487639310",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "사제가가성비좋긴한데 새차에손대고 나중에 서비스받을때 문제되지않울까해서요",
+        "url": "https://cafe.naver.com/clubv300/612614",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "제가컴퓨터초짜인데 새로사려는데 노래방화장실에붙어잇길래관심잇는데 여기서사면잘하는걸까요 또가격싸면서도5년이상쑬슈잇눈 최소최고가성비사양조립컴퓨터 추…",
+        "url": "https://cafe.naver.com/ingiless/221356",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "OAKVALLEY RESORT Valley Village 원주 오크밸리 리조트 | 밸리빌리지 스탠다드룸 안녕하세요",
+        "url": "https://blog.naver.com/suuuring_/224487639310",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 이제부산_기장 프라이빗 루프탑 풀장에서 열심히 놀고",
+        "url": "https://blog.naver.com/wnnb3701/224483980817",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 17,
+      "fit": 10,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "psjq8fu",
+    "name": "청학동",
+    "category": "술집>요리주점",
+    "address": "서울특별시 종로구 세검정로 234 2층, 3층 청학동",
+    "tel": "",
+    "link": "https://sj-fnb.seongjinchoi.chatgpt.site/cheonghakdong",
+    "lat": 37.600425,
+    "lng": 126.958732,
+    "dist": 409,
+    "desc": "",
+    "reviews": {
+     "blog": 475525,
+     "cafe": 166073,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "dong:청학동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "phpisvf",
+    "name": "이자카야신",
+    "category": "술집>이자카야",
+    "address": "서울특별시 서대문구 세무서길 89",
+    "tel": "",
+    "link": "",
+    "lat": 37.591737,
+    "lng": 126.947095,
+    "dist": 1417,
+    "desc": "",
+    "reviews": {
+     "blog": 463079,
+     "cafe": 41831,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "이자카야 고코 강남신논현점｜강남역 술집 모임 데이트 추천",
+        "url": "https://blog.naver.com/potatoloverclub/224485847784",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "강남역 술집 신논현역 이자카야 고코 데이트 맛집",
+        "url": "https://blog.naver.com/london180107/224484457230",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "울산 삼산 술집 교타쿠는 감성 가득한 이자카야인만큼 데이트나",
+        "url": "https://blog.naver.com/yulyulblog/224491143658",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "신논현 룸술집 이자카야 기세끼 논현점",
+        "url": "https://blog.naver.com/choihoodie/224493744553",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "신논현역 룸이자카야 논현역 단체 룸술집 모미지 메뉴 추천 내돈내",
+        "url": "https://blog.naver.com/slovesg/224482982424",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 28,
+      "fit": 6,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "ptdth1m",
+    "name": "STOPBY",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 종로구 세검정로 236",
+    "tel": "",
+    "link": "",
+    "lat": 37.600492,
+    "lng": 126.958779,
+    "dist": 407,
+    "desc": "",
+    "reviews": {
+     "blog": 556727,
+     "cafe": 158959,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "ps4hgky",
+    "name": "대박포차",
+    "category": "술집>포장마차",
+    "address": "서울특별시 서대문구 통일로40길 17 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.590337,
+    "lng": 126.943836,
+    "dist": 1704,
+    "desc": "",
+    "reviews": {
+     "blog": 210613,
+     "cafe": 20103,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "서울 마포 돼지꼬리 맛집 대박포차 방문후기 (웨이팅 방법",
+        "url": "https://blog.naver.com/has2jun/224480602571",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 감수하고 먹는 숯불돼",
+        "url": "https://blog.naver.com/ilang222/224473625840",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "대박포차 (주말 웨이팅 후기)",
+        "url": "https://blog.naver.com/ovvlog/224462059984",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "새벽 수영 후 빽다방 아이스",
+        "url": "https://blog.naver.com/five95/224491214726",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "영업 정보 매일 : 10:00~22:00 (토,일 24시까지 영업) 매달 2,4번째 수요일 정기휴무 주소 : 경북 포항시 남구 호미곶면 대보리…",
+        "url": "https://blog.naver.com/mjdjmjdj/224424457278",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "조용한 새벽 막차는 ▶ 래원포차였어요",
+        "url": "https://blog.naver.com/520mandoo/224482635398",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[마포구청 술집] 가성비 좋은 안주 맛집 대박포차 | 내돈 내산",
+        "url": "https://blog.naver.com/ss_bblgg/224435151603",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "[대박포차] 야탑역 가성비 포차",
+        "url": "https://blog.naver.com/driver191/224471730682",
+        "date": "2026-11-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 25,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1w2pbtx",
+    "name": "몽글",
+    "category": "술집>바(BAR)",
+    "address": "서울특별시 서대문구 세검정로1길 100-3 상가 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.594735,
+    "lng": 126.946453,
+    "dist": 1177,
+    "desc": "",
+    "reviews": {
+     "blog": 1337009,
+     "cafe": 226233,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "화정 겨울 실내 데이트 놀거리",
+        "url": "https://blog.naver.com/dah_e/224493500104",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "일산 데이트 놀거리 화정 만화카페 몽글 화정역점 아이랑 실내 가볼",
+        "url": "https://blog.naver.com/0307khy/224464376608",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1kqeabi",
+    "name": "날로",
+    "category": "술집>이자카야",
+    "address": "서울특별시 서대문구 통일로37길 12 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.58778,
+    "lng": 126.944205,
+    "dist": 1925,
+    "desc": "",
+    "reviews": {
+     "blog": 2888995,
+     "cafe": 895294,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "기념일] 12월 3일이 국민주권의 날로 지정",
+        "url": "https://blog.naver.com/ektsn/224490306862",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "국민주권의 날 기념일 지정 추진",
+        "url": "https://blog.naver.com/parkih99/224491777338",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "국가기념일과 법정공휴일 차이는",
+        "url": "https://blog.naver.com/n-reboot/224491257263",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 33,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "puhz39m",
+    "name": "업다운",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 서대문구 통일로 481 1층 업다운",
+    "tel": "",
+    "link": "",
+    "lat": 37.590881,
+    "lng": 126.941626,
+    "dist": 1780,
+    "desc": "",
+    "reviews": {
+     "blog": 1734456,
+     "cafe": 764264,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1dgbw1t",
+    "name": "7호포차",
+    "category": "술집>포장마차",
+    "address": "서울특별시 서대문구 홍제내길 168",
+    "tel": "",
+    "link": "",
+    "lat": 37.589009,
+    "lng": 126.938181,
+    "dist": 2139,
+    "desc": "",
+    "reviews": {
+     "blog": 59435,
+     "cafe": 10168,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "여수 비치펜션 낭만포차 근처 오션뷰 루프탑 바베큐 가성비 숙소",
+        "url": "https://blog.naver.com/lovely_weekday/224490682425",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "노량진맛집ㅣ가성비 횟집 모듬회 방어ㅣ또또또간집 [ 해물포차 꼴",
+        "url": "https://blog.naver.com/hanzanhae-/224472995713",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "고객 평가 및 인기 요소 가성비: 모둠회 가격이 저렴하고 양도 만족스럽다는 평가가 대표적 음식: 회의 식감과 다양한 횟감 구성",
+        "url": "https://cafe.naver.com/tflaboratory/1152",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부산 방어 맛집 우리포차 웨이팅 방법",
+        "url": "https://blog.naver.com/talangyee/224487300262",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "\"웨이팅 취소됐어요\" 부산 광안 대방어 맛집 우리포차 후기",
+        "url": "https://blog.naver.com/violet060597/224496243431",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "늘 얘기만 들었는데 어마어마한 웨이팅 덕분에 가볼 엄두도 못내고 있다가2호점도 생기고 이제 끝물이라 괜찮겠지",
+        "url": "https://cafe.naver.com/enjoybusan/164358",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "방이동 룸술집 추천",
+        "url": "https://blog.naver.com/adroble_anna/224493109091",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "장소(룸술집 금지) ← 이 줄을 '글 제목'으로 해주세요",
+        "url": "https://cafe.naver.com/meatingpeople/54976",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 22,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pyka2gf",
+    "name": "포차노가리",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 서대문구 통일로37길 19",
+    "tel": "",
+    "link": "",
+    "lat": 37.587395,
+    "lng": 126.944262,
+    "dist": 1960,
+    "desc": "",
+    "reviews": {
+     "blog": 22399,
+     "cafe": 2098,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "2차 술집으로 딱인 밤리단길 포차 노가리와 생맥주 친숙한 바로 그 느낌 주말 밤에 갔더니 바글바글 만석이었어요 가성비 좋은 n차 술집이나 편하…",
+        "url": "https://blog.naver.com/skya9494/224481856994",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[도리도리야포차 상봉] 상봉먹자골목 가성비 포차",
+        "url": "https://blog.naver.com/chsarang710/224494599928",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "맥주집창업 퓨전술집창업 추천상가안내 홍대상권밀집지역 저렴한 임대료매장 추천업종 : 맥주집,스몰비어,퓨전술집,치맥 안녕하세요 상가전문 우리들부동…",
+        "url": "https://cafe.naver.com/onetwo99/33126",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "을지로 데이트코스 세운상가에서 노가리 골목까지",
+        "url": "https://blog.naver.com/itti_log/224485908136",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "sns핫플 만선호프을지로데이트을지로포장마차 노가리골목에서 포장마차 갬",
+        "url": "https://cafe.naver.com/clanchina/76",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 16,
+      "fit": 10,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "psmckvw",
+    "name": "스탑바이",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 종로구 세검정로 236",
+    "tel": "",
+    "link": "",
+    "lat": 37.60046,
+    "lng": 126.958794,
+    "dist": 411,
+    "desc": "",
+    "reviews": {
+     "blog": 26430,
+     "cafe": 6948,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pnpz25m",
+    "name": "포도방27 은평점",
+    "category": "술집>와인",
+    "address": "서울특별시 은평구 통일로 630-1 101호",
+    "tel": "",
+    "link": "https://godsmwtt27.netlify.app/?channel=naver",
+    "lat": 37.603113,
+    "lng": 126.937456,
+    "dist": 1559,
+    "desc": "",
+    "reviews": {
+     "blog": 1049,
+     "cafe": 243,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 13,
+      "q": [
+       {
+        "text": "와인일기31#] 포도방27 은평점 와인바 프라이빗룸 데이트 솔직 후기 (",
+        "url": "https://blog.naver.com/sarahlouge/224330309410",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "녹번 파티룸 포도방27 모임하기 좋은 프라이빗 와인룸 공간대여 후",
+        "url": "https://blog.naver.com/mukviewskllok/224346985343",
+        "date": "2026-07-15",
+        "src": "블로그"
+       },
+       {
+        "text": "포도방27 은평구파티룸 와인자판기 후기",
+        "url": "https://blog.naver.com/scolora/224339158060",
+        "date": "2026-07-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "와인일기31#] 포도방27 은평점 와인바 프라이빗룸 데이트 솔직 후기 (",
+        "url": "https://blog.naver.com/sarahlouge/224330309410",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "은평구데이트 추천",
+        "url": "https://blog.naver.com/scolora/224339158060",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "[포도방27 은평점] 은평구데이트 은평구파티룸 은평구공간대여 와인",
+        "url": "https://blog.naver.com/tjs5079/224329648648",
+        "date": "2026-06-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "그곳은 바로 포도방 27 은평파티룸이나 은평공간대여 찾는 분들에게 잘 어울릴 것 같은 공간이라 후기남겨봅니당 주소: 서울시 은평구 통일로 63…",
+        "url": "https://blog.naver.com/carolina450/224287293063",
+        "date": "2026-05-16",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 새벽입니다 :) 오늘은 녹번역에 위치한 프라이빗한 은평 파티룸 포도방 27 은평점을 다녀왔는데 과연 어떤 공간이기에 제가 프라이빗하…",
+        "url": "https://blog.naver.com/miyamoto_/224283541873",
+        "date": "2026-05-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "천안은 생각보다 지역이 넓어서 처음부터 전체 약국을 찾아보기보다는 제가 이동하기 편한 곳부터 확인하는 게 좋겠더라고요",
+        "url": "https://cafe.naver.com/helan/449288",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "용인 기흥 쪽에서 필요한 제품을 찾다 보면 생각보다 지역 범위가 넓어서 어디부터 알아봐야 할지 고민될 때가 있어요",
+        "url": "https://cafe.naver.com/helan/450463",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 10,
+      "fit": 16,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1f7w4tr",
+    "name": "육로",
+    "category": "술집>요리주점",
+    "address": "서울특별시 서대문구 통일로39길 6 1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.588388,
+    "lng": 126.943824,
+    "dist": 1885,
+    "desc": "",
+    "reviews": {
+     "blog": 225704,
+     "cafe": 76026,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pas3vvv",
+    "name": "이바와",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 은평구 서오릉로2길 12 1층 103호",
+    "tel": "",
+    "link": "https://www.instagram.com/in_mac_gun_epgc?igsh=Y21tOW5oc2VuZG1n",
+    "lat": 37.602222,
+    "lng": 126.928052,
+    "dist": 2388,
+    "desc": "",
+    "reviews": {
+     "blog": 44311,
+     "cafe": 46874,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:녹번역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pkb487z",
+    "name": "낭만상회",
+    "category": "술집>요리주점",
+    "address": "서울특별시 은평구 은평로14길 4-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/nangmansanghoe",
+    "lat": 37.601035,
+    "lng": 126.928749,
+    "dist": 2334,
+    "desc": "",
+    "reviews": {
+     "blog": 32857,
+     "cafe": 3736,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:녹번역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비와 구성",
+        "url": "https://blog.naver.com/bkmonster33/224496990953",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "길동 가성비 횟집 낭만상회 낭만한상 2인 후기",
+        "url": "https://blog.naver.com/mm00n0/224451051384",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p12q57qa",
+    "name": "AMO",
+    "category": "술집>요리주점",
+    "address": "서울특별시 은평구 통일로65길 17 1, 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/amo_pub/",
+    "lat": 37.608914,
+    "lng": 126.928967,
+    "dist": 2406,
+    "desc": "",
+    "reviews": {
+     "blog": 87698,
+     "cafe": 34565,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1kdofvm",
+    "name": "서정식탁",
+    "category": "술집>요리주점",
+    "address": "서울특별시 서대문구 세검정로1길 67",
+    "tel": "",
+    "link": "",
+    "lat": 37.593666,
+    "lng": 126.94518,
+    "dist": 1340,
+    "desc": "",
+    "reviews": {
+     "blog": 18357,
+     "cafe": 2848,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 대박맛집 소담식탁 서정마을 12단지 상가에 생긴 식당",
+        "url": "https://cafe.naver.com/isajime/4316117",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "백화점브랜드가구 아파트입주가구 저렴한곳 가구대통령에서 셀레느 황토가죽 온돌쇼파 일산 서정홈타운",
+        "url": "https://cafe.naver.com/gagupresident/318266",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 14,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p144x1eg",
+    "name": "안짱",
+    "category": "술집>이자카야",
+    "address": "서울특별시 서대문구 통일로39길 32 1층 안짱",
+    "tel": "",
+    "link": "http://www.instagram.com/anjjang.3.5",
+    "lat": 37.587818,
+    "lng": 126.942759,
+    "dist": 1989,
+    "desc": "",
+    "reviews": {
+     "blog": 33329,
+     "cafe": 4214,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "자제해야게따 #합정술집 #합정이자카야 #합정안짱 #합정모임장소 #합정데이트 #합정쿠시카츠맛집",
+        "url": "https://blog.naver.com/e151012/224444810997",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제 이자카야 [ 안짱 ] 분위기 좋은 데이트 맛집 홍제역 근처 조용한 골목 안에 숨어 있는 이자카야 \" 안 짱 \" 안주도 맛있고 분위기도 너…",
+        "url": "https://blog.naver.com/white_nine/224336424806",
+        "date": "2026-07-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 20,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p151y9ip",
+    "name": "호랑이와 곶감",
+    "category": "술집>요리주점",
+    "address": "서울특별시 서대문구 통일로 434 2층 호랑이와 곶감",
+    "tel": "",
+    "link": "",
+    "lat": 37.587947,
+    "lng": 126.945575,
+    "dist": 1851,
+    "desc": "",
+    "reviews": {
+     "blog": 30283,
+     "cafe": 10451,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 21,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1tg2cnp",
+    "name": "피터팬퓨전포차",
+    "category": "술집>요리주점",
+    "address": "서울특별시 서대문구 통일로 385 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.584315,
+    "lng": 126.948635,
+    "dist": 2131,
+    "desc": "",
+    "reviews": {
+     "blog": 139,
+     "cafe": 208,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "오후5시부터 새벽2시까지 금토는 새벽3시까지 영업 홍제동 안주맛집 피터팬퓨전포차 홍제동 자주가는데 정말 안주맛집 찾기힘든데 간만에 안주맛집 찾…",
+        "url": "https://blog.naver.com/ttttsssss/224152390533",
+        "date": "2026-01-19",
+        "src": "블로그"
+       },
+       {
+        "text": "일터가 공덕동인 골공이 버전 오랜만에 일터 앞에서 주우우욱 달려준 날 황금콩밭 갔다 덩크트레이 찍고 가보고 싶었던 포장마차로 3차 이키마쇼 은…",
+        "url": "https://blog.naver.com/ga1872_/223706698659",
+        "date": "2025-01-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "홍제동 술집 : 생마차 홍제역점 홍제동 핫플 가성비 술집 + 신상 술",
+        "url": "https://blog.naver.com/izzyoh/223884681848",
+        "date": "2025-06-01",
+        "src": "블로그"
+       },
+       {
+        "text": "오픈한지3개월되엇는데 몸이힘들어 밤일은 포기할까해서 저렴하게 내놓습니다",
+        "url": "https://cafe.naver.com/kig032/857540",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 7,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1p4yy7q",
+    "name": "이층의 주당들",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 서대문구 통일로 473 2층 이층의 주당들",
+    "tel": "",
+    "link": "",
+    "lat": 37.590145,
+    "lng": 126.942167,
+    "dist": 1811,
+    "desc": "",
+    "reviews": {
+     "blog": 1032,
+     "cafe": 424,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "커플/남남/여여 $120 무료 밥과 세탁제공 2인1실 장기/단기거",
+        "url": "https://cafe.naver.com/hozooro/284454",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "커플/남남/여여 $120 무료 밥과 세탁제공 2인1",
+        "url": "https://cafe.naver.com/hozooro/284033",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "커플/남남/여여 $120 무료 밥과 세탁제공 2인1실 장",
+        "url": "https://cafe.naver.com/hozooro/285874",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "공과금모두 포함 마스터 (독방) 주당 260- 공과금 모두 포함 세컨룸",
+        "url": "https://cafe.naver.com/hozooro/78840",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "쉐어생들은 이층에 있어서 독립된 공간을 쓰실 수 있고요 냉장고",
+        "url": "https://cafe.naver.com/hocha4/22659",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "입주 당장 가능하구요 마스터룸1,더블룸2,화장실2,욕실1",
+        "url": "https://cafe.naver.com/hojuassociation/18202",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 11,
+      "fit": 6,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pllmgy6",
+    "name": "랩오아시스",
+    "category": "술집>바(BAR)",
+    "address": "서울특별시 서대문구 인왕시장길 18 1층 Lab Oasis",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/laboasis",
+    "lat": 37.591202,
+    "lng": 126.943752,
+    "dist": 1632,
+    "desc": "",
+    "reviews": {
+     "blog": 17233,
+     "cafe": 4835,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 15,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "pe3n3ld",
+    "name": "홍제상회",
+    "category": "술집>요리주점",
+    "address": "서울특별시 서대문구 세무서길 67 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hongje_store",
+    "lat": 37.590964,
+    "lng": 126.946426,
+    "dist": 1521,
+    "desc": "",
+    "reviews": {
+     "blog": 2123,
+     "cafe": 536,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "pjnyj88",
+    "name": "매하",
+    "category": "술집>이자카야",
+    "address": "서울특별시 은평구 통일로66길 11 1층 매하",
+    "tel": "",
+    "link": "https://www.instagram.com/san2ne",
+    "lat": 37.61083,
+    "lng": 126.931351,
+    "dist": 2280,
+    "desc": "",
+    "reviews": {
+     "blog": 10181,
+     "cafe": 2308,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "pfma4jr",
+    "name": "모찌네안마당",
+    "category": "술집>요리주점",
+    "address": "서울특별시 은평구 통일로67길 3-1 1층",
+    "tel": "",
+    "link": "https://catchtable.co.kr/mozzicourtyard",
+    "lat": 37.610886,
+    "lng": 126.928715,
+    "dist": 2498,
+    "desc": "",
+    "reviews": {
+     "blog": 138,
+     "cafe": 9,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "은평구 불광 혼술 혼밥 애견동반 크리스마스 데이트 연말파티 모찌",
+        "url": "https://blog.naver.com/woobe3996/224105447314",
+        "date": "2025-12-11",
+        "src": "블로그"
+       },
+       {
+        "text": "커플이 방문하기에 좋은 드라이브 장소네요♡ 물런아이들과도 즐거운 시간을 보낼수가 있습니다",
+        "url": "https://cafe.naver.com/ilgiilhui/9130",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p3gfduc",
+    "name": "아부앙",
+    "category": "술집>와인",
+    "address": "서울특별시 종로구 창의문로5길 2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/_a_bouam_",
+    "lat": 37.592549,
+    "lng": 126.963884,
+    "dist": 1372,
+    "desc": "",
+    "reviews": {
+     "blog": 101,
+     "cafe": 4,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부암동데이트 #부암동와인바 #북촌한옥마을 #아부앙 #종로데이트코스",
+        "url": "https://blog.naver.com/kyr1018/224484094790",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "부암동 데이트 코스 추천 분위기 좋은 와인바",
+        "url": "https://blog.naver.com/giveol/224396203118",
+        "date": "2026-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트코",
+        "url": "https://blog.naver.com/j__jeong__/224340020000",
+        "date": "2026-07-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "(애초에 배부르려고 가는 곳이 아닌데 자꾸 이러시면) 길 건너편에 보이는 '강석종' 여기는 계속 줄 서",
+        "url": "https://blog.naver.com/kasts91/224315799328",
+        "date": "2026-06-14",
+        "src": "블로그"
+       },
+       {
+        "text": "포장 하려다가 곧 먹어야될 떡을 위해 참았다 다시 포이타에 웨이팅 확인하러 가다가 쥔장 강쥐 탈출 사장님이 애타게 불러도 멀뚱멀뚱 쳐다보더라 ,",
+        "url": "https://blog.naver.com/kkb9871/224408154200",
+        "date": "2026-09-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 5,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "pfbpfes",
+    "name": "생마차 홍제역점",
+    "category": "술집>이자카야",
+    "address": "서울특별시 서대문구 통일로37길 4",
+    "tel": "",
+    "link": "https://www.instagram.com/saengmacha_hongje",
+    "lat": 37.588073,
+    "lng": 126.944515,
+    "dist": 1884,
+    "desc": "",
+    "reviews": {
+     "blog": 82,
+     "cafe": 2,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "[홍제역 술집]가성비로 즐기는 퇴근길 생맥주 맛집 생마차 홍제역점",
+        "url": "https://blog.naver.com/carpediem_0302/224418542334",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "맛과 가성비 모두 잡은 여리네 닭갈비 본점 솔직 후기 (치즈사리+볶",
+        "url": "https://blog.naver.com/alba83/224414410272",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "홍제동 맛집 명성족발 가성비 정말 좋은 홍제역 족발집 발견",
+        "url": "https://blog.naver.com/usa1983/224464416391",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1dheh1z",
+    "name": "보떼가꼰떼",
+    "category": "술집>와인",
+    "address": "서울특별시 종로구 창의문로 144",
+    "tel": "",
+    "link": "",
+    "lat": 37.592896,
+    "lng": 126.96471,
+    "dist": 1383,
+    "desc": "",
+    "reviews": {
+     "blog": 67,
+     "cafe": 3,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "종로 핫플 부암동 가볼만한곳 데이트코스 꼰떼",
+        "url": "https://blog.naver.com/cnd4u/224477861985",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "전시데이트 후 부암동맛집 이탈리아가정식 트라토리아 꼰떼",
+        "url": "https://blog.naver.com/iwalktoeat/224374409181",
+        "date": "2026-08-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 3,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p1knd7sk",
+    "name": "주땅",
+    "category": "술집>맥주,호프",
+    "address": "서울특별시 서대문구 통일로 436 지층",
+    "tel": "",
+    "link": "",
+    "lat": 37.588011,
+    "lng": 126.945436,
+    "dist": 1851,
+    "desc": "",
+    "reviews": {
+     "blog": 1058,
+     "cafe": 165,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:홍제역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 21,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p11qx7c1",
+    "name": "이로리 비전",
+    "category": "술집>와인",
+    "address": "서울특별시 종로구 백석동1가길 19",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/Y2F0Y2hfS1gyRld6VEdncHpHN3VWS0FDSmRnUT09",
+    "lat": 37.594065,
+    "lng": 126.967183,
+    "dist": 1435,
+    "desc": "",
+    "reviews": {
+     "blog": 8,
+     "cafe": 0,
+     "latest": "2026-10-04"
+    },
+    "studentPosts": 0,
+    "zone": "dong:백석동",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부암동 데이트하기 좋은 분위기좋은 와인바 이로리비전",
+        "url": "https://blog.naver.com/fpdl5/224361733357",
+        "date": "2026-07-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[hazelist] 서울 맛집 카페 다이닝 리스트 2026 (최신 버전) 몇 년 동안 누적해오던 헤이즐리스트 수기 업데이트를 멈추고 카카오맵 …",
+        "url": "https://blog.naver.com/hazelraum/224360732688",
+        "date": "2026-07-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 20,
+     "parts": {
+      "pop": 1,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p1n7yjyz",
+    "name": "육회바른연어 불광롯데캐슬점",
+    "category": "술집>요리주점",
+    "address": "서울특별시 은평구 불광로 64 불광롯데캐슬 상가동 112호",
+    "tel": "",
+    "link": "https://yby.co.kr",
+    "lat": 37.612714,
+    "lng": 126.932182,
+    "dist": 2306,
+    "desc": "",
+    "reviews": {
+     "blog": 34,
+     "cafe": 2,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 0,
+    "zone": "dong:상가동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 15,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
    }
   ]
  }

@@ -1,0 +1,7431 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "전남대학교",
+ "key": "nwqmwga",
+ "updatedAt": "2026-12-01",
+ "gate": {
+  "name": "전남대학교 광주캠퍼스",
+  "address": "전남광주통합특별시 북구 용봉동 300",
+  "lat": 35.177819,
+  "lng": 126.908045
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 35.177819,
+   "lng": 126.908045,
+   "dist": 0
+  },
+  {
+   "id": "st:광주역",
+   "name": "광주역",
+   "lat": 35.166763,
+   "lng": 126.910464,
+   "dist": 1249
+  },
+  {
+   "id": "dong:정동",
+   "name": "정동 쪽"
+  },
+  {
+   "id": "dong:주건축물제1동",
+   "name": "주건축물제1동 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 30,
+  "food": 33,
+  "bar": 37
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "puxwmdy",
+    "name": "풀덤 전대점",
+    "category": "카페,디저트>북카페",
+    "address": "전남광주통합특별시 북구 호동로43번길 60 1, 2층 만화카페 풀덤전대점",
+    "tel": "",
+    "link": "http://www.fulldom.co.kr",
+    "lat": 35.176109,
+    "lng": 126.913539,
+    "dist": 534,
+    "desc": "",
+    "reviews": {
+     "blog": 32207,
+     "cafe": 6868,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 9,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "#광주만화카페 #풀덤전대점 #전대만화카페 #광주아이와가볼만한곳 #광주실내데이트",
+        "url": "https://blog.naver.com/aromede/224463925209",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주만화카페 #전대만화카페 #풀덤전대점 #풀덤만화카페 #전남대만화카페 #광주실내데이트 #전남대데이트 #광주아이와가볼만한곳 #광주실내놀거리 #…",
+        "url": "https://blog.naver.com/jennykim1231/224444242637",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "#전대밥집 #전대밥집추천 #전대하루솥밥 #광주북구솥밥 #전대하루연어 #광주맛집 #전라도광주맛집 #광주솥밥 #전남대밥집 #전대맛집 #전대점심 #…",
+        "url": "https://blog.naver.com/gardening_jw/224453542085",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "토는 24시간 운영한다고 합니다 제가 알기로 시험기간에는 24시간 영업하는 날이 더 많은 걸로 알고 있어요",
+        "url": "https://blog.naver.com/encantwa/224416199271",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ 찐후기 남겨봅니댱 ㅎㅎ 전대후문 맛집 '서울깍두기 전남대점' 위치 전남광주 북구 우치로 80 1층 영업시간 24시 전대후문 맛집",
+        "url": "https://blog.naver.com/z5298177/224466265110",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "2층 만화카페 풀덤전대점 전대 풀덤 ✅영업시간 평일 (월,화,수,목,일) 09:00 ~ 24:00 주말 (금,토) 24시간 복개도로 공영 주차…",
+        "url": "https://blog.naver.com/metainfinity/224401396483",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전대후문 가성비 맛집 '너랑나랑' 돼지찌",
+        "url": "https://blog.naver.com/skdudclfgus/224482640378",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋고 양 많은 양꼬치 전문점 전대 일미양꼬치",
+        "url": "https://blog.naver.com/spring_sunshine2/224401319709",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 28,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1x7y2n4",
+    "name": "용봉커피",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 호동로43번길 24 1,2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.17614,
+    "lng": 126.915521,
+    "dist": 705,
+    "desc": "",
+    "reviews": {
+     "blog": 29746,
+     "cafe": 2543,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "다양한 음료와 디저트가 있는 디저트맛집 :) 용봉동카페 용봉커피 기록할게요",
+        "url": "https://blog.naver.com/1ekdma1/224411477340",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉커피 검색하면 용봉동의 모든카페가 나온다 키오스크로 주문 디저트도 분위기도 죄다 크리스마스 케이크가 맛있다는 소문 1층은 아담하지만 주문하…",
+        "url": "https://blog.naver.com/yuyubin89/224492043132",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주] 용봉동 카페 용봉커피 | 전대 후문 디저트 맛집 솔직 후기_내",
+        "url": "https://blog.naver.com/yum_live/224442410736",
+        "date": "2026-10-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "용봉동 비엔날레 새벽 두시까지하는 신상카페 치키커피",
+        "url": "https://blog.naver.com/ryuhh165/224473308404",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "\" 치키커피 \" 광주 늦게까지하는 카페 내돈내산 솔직후기",
+        "url": "https://blog.naver.com/ming_guriii/224486975801",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "휘낭시에도 맛있게 먹었어용ㅎㅎ 힙한 분위기에서 편하고 자유롭게 즐길 수 있는 광주 용봉동 신상 카페 치키커피 용봉동 늦게까지 하는 심야카페 찾…",
+        "url": "https://blog.naver.com/shyunnee/224481539523",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "평범한 일상 속에서 기분 좋은 '맛있는 휴식'을 만나보실 수 있을 거예요 ✨ #용봉동카페 #용봉동댄싱컵 #광주댄싱컵 #댄싱컵광주용봉점 #용봉동…",
+        "url": "https://blog.naver.com/seoyeonsun/224429741732",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "커피 맛과 가성비 모두 잡은 솔",
+        "url": "https://blog.naver.com/godisawo/224427383767",
+        "date": "2026-09-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[광주/용봉동] 용봉동 데이트 코스 추천",
+        "url": "https://blog.naver.com/qls5012/224447365515",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "첨단카페 치키커피 애견동반 심야카페 데이트장소 추천",
+        "url": "https://blog.naver.com/littleyun03/224494947349",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 27,
+      "fit": 20,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pfnxz2w",
+    "name": "카페거북이",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 우치로 177",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe._.turtle",
+    "lat": 35.182172,
+    "lng": 126.909246,
+    "dist": 496,
+    "desc": "",
+    "reviews": {
+     "blog": 651311,
+     "cafe": 2549962,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "사당 카페거북이 비건 케이크 맛집",
+        "url": "https://blog.naver.com/pothun0504/224486431891",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "비건 케이크 맛집",
+        "url": "https://blog.naver.com/qlsxhf21/224492202097",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[서울,내돈내산]방배 빙수 맛집_카페거북이",
+        "url": "https://blog.naver.com/jeeyoonlee22/224403549372",
+        "date": "2026-09-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "크리스마스 분위기 데이트 카페",
+        "url": "https://blog.naver.com/pothun0504/224486431891",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "단팥빵 거북이단팥 대형카페라 넘 좋더라구용 ㅎㅎ 안쪽에서 바라본 홀 전경도 깔끔하게 정돈돼 있어요~ 가족 단위나 연인끼리 와서 여유롭게 디저트…",
+        "url": "https://blog.naver.com/doony77/224485985352",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "판교 거북이 카페 거부기 앤 쿠펫 | 파미어스몰 이색 데이트",
+        "url": "https://blog.naver.com/binary_yujin/224486342382",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "귀리 바닐라라떼와 비건 디저트를 즐기기 좋은 곳 with 인천가이 사당역 근처에서 조용하고 분위기 좋은 카페를 찾다가 방문한 곳은 비건 디저트…",
+        "url": "https://blog.naver.com/kjh05121/224497040330",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[사당] 조용한 분위기 비건 카페 거북이",
+        "url": "https://blog.naver.com/ria318/224450654641",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 30,
+      "fit": 17,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1mf0ykh",
+    "name": "비온더커피",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 용주로30번길 81",
+    "tel": "",
+    "link": "http://instagram.com/beyond_the_coffee",
+    "lat": 35.181498,
+    "lng": 126.90422,
+    "dist": 537,
+    "desc": "",
+    "reviews": {
+     "blog": 6161376,
+     "cafe": 601335,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용하게 책을 읽거나",
+        "url": "https://blog.naver.com/congsooki/224472012331",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "군소리한다 할까봐 조용히 냉동실 문열어서 엑설런트 하나 더 퐁당할까해요~ㅋㅋ 비오니깐 커피향이 더 좋고",
+        "url": "https://cafe.naver.com/umsagong/26086",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "베이글 맛집 비 오는 날 더 반했던 교동커피 데이트",
+        "url": "https://blog.naver.com/aramyaho_/224484076795",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 아들 호이와 데이트도 할 겸 제주시 외도동에 위치한 위즈커피를 방문했어요",
+        "url": "https://blog.naver.com/jjyeonji/224470706759",
+        "date": "2026-11-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 33,
+      "fit": 10,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pzkih8k",
+    "name": "모먼트오월",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 우치로 39-1 모먼트오월",
+    "tel": "",
+    "link": "https://www.instagram.com/owol_05",
+    "lat": 35.171074,
+    "lng": 126.911328,
+    "dist": 807,
+    "desc": "",
+    "reviews": {
+     "blog": 27127,
+     "cafe": 2835,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 2,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "예약할 당시 그랜드 모먼트가 다른 숙소에 비해 가장 저렴한 편에 속하였으며",
+        "url": "https://blog.naver.com/owlamnuel/224406579599",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "(개취입니다) 쉐어더모먼트 감성있는 가성비 스튜디오 일단 돈을 너무 많이 들이지 않기로 했기 때문에",
+        "url": "https://blog.naver.com/dongagee/224441559525",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[ 모먼트무브 ]대전 라도무스 DVD 모먼트무브｜대전 가성비 본식 DVD",
+        "url": "https://blog.naver.com/ezy_0/224463197821",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽부터 정성껏 빚은 소금빵과 깊은 향의 커피를 선보여 광주 디저트 맛집으로 알려져 있어요",
+        "url": "https://blog.naver.com/tkrfistezjvb/224491870419",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "이른 새벽부터 정성껏 빚은 소금빵과 쌉싸름한 커피를 함께",
+        "url": "https://blog.naver.com/keajfmvptz/224492316570",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽부터 정성껏 빚은 소금빵과 깊은 향의 커피를 선보여 광주 디저트 맛집으로 알려져 있어요",
+        "url": "https://blog.naver.com/tkrfistezjvb/224491870419",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "소금빵이 맛있다는 소문을 듣고 소금빵 좋아하는 뽀시래기를 데꼬 가봤습니다",
+        "url": "https://cafe.naver.com/sabysa/214",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 26,
+      "fit": 17,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1fek5gj",
+    "name": "스타벅스 광주용봉점",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 저불로 45 (용봉동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.178664,
+    "lng": 126.895196,
+    "dist": 1172,
+    "desc": "",
+    "reviews": {
+     "blog": 4930,
+     "cafe": 298,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 24시간 카페 총정리 11곳｜엔제리너스",
+        "url": "https://blog.naver.com/sasu0102/224484119848",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "전남광주 북구 용봉택지로 69 1층 ☎️ 0507-1307-2415 ⏰ 24시간영업/ 연중무휴 무선인터넷,포장,배달,예약,유아의자 광주 용봉동…",
+        "url": "https://blog.naver.com/141327/224422240035",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "영업시간오전 11시 30분부터 새벽 3시까지 전철우 사거리에 스타벅스 인근에 위치하고 있는 광주 용봉동 맛집 취향루대학가인 동시에 현지인",
+        "url": "https://cafe.naver.com/cosmania/26679164",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 용봉동 전철우사거리 맛집 추천 구전국밥 재방문할 가성비 한",
+        "url": "https://blog.naver.com/sksakffk/224488493062",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 만미당 | 장어덮밥 점심특선 가성비 맛집",
+        "url": "https://blog.naver.com/iam_ranzzang/224472757109",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "가전제품은 오픈점이 가장 저렴합니다",
+        "url": "https://cafe.naver.com/gwangjumcafe/2029",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "브런치 즐겼어요 광주용봉점 충전 행사 하네요",
+        "url": "https://cafe.naver.com/starbucksgossip/87339",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "광주 용봉점 단독으로 3만원 이상 충전시 아메리카노나 라떼 톨 사이즈 즉석 증정 행사를 다시 하네요",
+        "url": "https://cafe.naver.com/starbucksgossip/97016",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 20,
+      "fit": 17,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1f43j4t",
+    "name": "다이브 인 커피",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 서방로19번길 9-4",
+    "tel": "",
+    "link": "http://www.instagram.com/diveincoffee_official",
+    "lat": 35.173899,
+    "lng": 126.915203,
+    "dist": 783,
+    "desc": "",
+    "reviews": {
+     "blog": 23510,
+     "cafe": 3082,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "해서 찾아간 곳이였답니다~ 전대후문카페 전대디저트카페 전대데이트 다이브 인 커피 주소 전남광주 북구 서방로19번길 9-4 영업시간 12:00",
+        "url": "https://blog.naver.com/90r_rabbit/224493394662",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전남대 데이트 카페 추천 | 다이브인커피 소개 | 썸남과 함께",
+        "url": "https://blog.naver.com/chanmimi1/224472022245",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "감성적인 인테리어에 데이트코스로도 완벽한 이 곳",
+        "url": "https://blog.naver.com/mjdjmjdj/224467693869",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "시끄러운 거리의 카페가 아니라 한적한 곳에서 조용한 카페라서 더욱더 맘에 들었던 카페",
+        "url": "https://blog.naver.com/luv_zii/224490112127",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "평소 조용하고 감성적인 카페를 좋아하는 편인데",
+        "url": "https://blog.naver.com/kyy8809apple/224454470866",
+        "date": "2026-10-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 25,
+      "fit": 10,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pbvau1d",
+    "name": "010카페",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 우치로100번길 9-3 1층 010카페&통신",
+    "tel": "",
+    "link": "https://www.instagram.com/010_cafe_m",
+    "lat": 35.176689,
+    "lng": 126.91289,
+    "dist": 458,
+    "desc": "",
+    "reviews": {
+     "blog": 6725304,
+     "cafe": 53387697,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "얼렁~ 오늘은 속초 오션뷰 카페 우디 주말 웨이팅 후기를 들고 왔다",
+        "url": "https://blog.naver.com/rhfdpdhkd/224493603860",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "제주시 픽업카페 본점 Ι 제주 소금빵 맛집 평일 웨이팅 메뉴 추천",
+        "url": "https://blog.naver.com/jjoooooo_o/224492020211",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "주차/웨이팅과 분위기",
+        "url": "https://blog.naver.com/oujihyuk/224490614506",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "010-****-**** 주차 반려동물동반 ⭕️ ️ 주차정보 가게근처에 주차공간이 협소해서 왜관남부공영주차장에 주차하시고 걸어오시는걸 추천드립…",
+        "url": "https://blog.naver.com/foodrecit/224488670262",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "성수 etf 베이커리 딸기요거트 찹쌀떡 2,980원 가성비 대형카페",
+        "url": "https://blog.naver.com/228112lee/224492680628",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전대후문케이크 #사무실기념일 #광주디저트카페 #내돈내산후기",
+        "url": "https://blog.naver.com/syp890218/224398243372",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "베이커리카페 : 010-****-**** 평일오전 지인짜 오랜만에 동생이랑 데이트 부산 대형카페로 이미 너무 유명한 만덕 카엘리움에서 울긋불긋…",
+        "url": "https://blog.naver.com/bjghm/224491216584",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 35,
+      "fit": 6,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1oiomuu",
+    "name": "주디마리 전대점",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 우치로 86 지하1층",
+    "tel": "",
+    "link": "https://judymary.com",
+    "lat": 35.175092,
+    "lng": 126.912753,
+    "dist": 524,
+    "desc": "",
+    "reviews": {
+     "blog": 1253,
+     "cafe": 30,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 9,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "기아타이거즈 직관 후 가기 좋은 광주 디저트 맛집",
+        "url": "https://blog.naver.com/gwangju_city/224255323104",
+        "date": "2026-04-17",
+        "src": "블로그"
+       },
+       {
+        "text": "붐업되는 그날 기다리며 안녕~ #광주주디마리 #광주디저트카페 #주디마리 #광주디저트맛집 #광주카페 #전대맛집 #전남대카페 #전남대카페추천 #전…",
+        "url": "https://blog.naver.com/nc2560/224261779574",
+        "date": "2026-04-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 디저트 카페 추천 BEST 3｜귀여운 캐릭터 마카롱",
+        "url": "https://blog.naver.com/dltmfskfk1/224475388024",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#광주카페 #광주북구카페 #전대카페 #전대후문카페 #쥬디마리 #쥬디마리전대점 #광주푸딩맛집 #푸딩맛집 #파르페맛집 #광주디저트카페 #감성카페 …",
+        "url": "https://blog.naver.com/gkrhtlvdmsrjgkrl/224117361245",
+        "date": "2025-12-21",
+        "src": "블로그"
+       },
+       {
+        "text": "광주맛집 #광주데이트 #광주아이랑가볼만한곳 #광주가볼만한곳 #광주전남카페 #첨단카페 #교집홈 #전대후문카페 #주디마리 #주디마리전대본점 #상무…",
+        "url": "https://blog.naver.com/dltmfskfk1/224475388024",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1qkl0vi",
+    "name": "카공족 전남대1호점",
+    "category": "카페,디저트>스터디카페",
+    "address": "전남광주통합특별시 북구 우치로 98-1 3, 4층",
+    "tel": "",
+    "link": "https://www.instagram.com/cagongzok_official/",
+    "lat": 35.176227,
+    "lng": 126.912621,
+    "dist": 452,
+    "desc": "",
+    "reviews": {
+     "blog": 23,
+     "cafe": 1,
+     "latest": "2026-09-14"
+    },
+    "studentPosts": 17,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "광주 전대후문 카공족 내돈내산 후기｜전남대 근처 공부하기 좋은",
+        "url": "https://blog.naver.com/runkku02/224411537725",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[전남광주 북구] 카공족 전남대 1호점을 소개합니다",
+        "url": "https://blog.naver.com/cagongzok_official/224345278818",
+        "date": "2026-07-13",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주24시카페] 전대 후문 스터디카페 추천 카공족 전남대1호점",
+        "url": "https://blog.naver.com/qkrwltn5229/224323776115",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 8,
+      "q": [
+       {
+        "text": "카공족 전남대1호점은 24시간 이용이 안내된 공간이라 시간에 쫓기지 않고 공부할 수 있다는 점도",
+        "url": "https://blog.naver.com/runkku02/224411537725",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주24시카페] 전대 후문 스터디카페 추천 카공족 전남대1호점",
+        "url": "https://blog.naver.com/qkrwltn5229/224323776115",
+        "date": "2026-06-22",
+        "src": "블로그"
+       },
+       {
+        "text": "전대 후문 스터디카페 카공족 라운지형 24시간영업하는 곳",
+        "url": "https://blog.naver.com/songyeon5659/224324656992",
+        "date": "2026-06-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "오래 머물 수 있는 가성비 카공 카페를 찾으신다면 을 방문해 보세요",
+        "url": "https://blog.naver.com/cagongzok_official/224345278818",
+        "date": "2026-07-13",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문 깔끔하고 저렴한 가성비24시간 공부하기 좋은곳 [전대 카",
+        "url": "https://blog.naver.com/sjsj8840/224330782984",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "공부하기 좋은 2층 뷰 가성비 카페 ☕️",
+        "url": "https://blog.naver.com/hyepneeee/224035011091",
+        "date": "2025-10-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전 좌석 콘센트가 안내되어 있어 노트북",
+        "url": "https://blog.naver.com/runkku02/224411537725",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "테이블은 7-8개 준비가 되어있습니다 자리마다 콘센트가 있어 카공족",
+        "url": "https://blog.naver.com/mukkkaebi_/223496780799",
+        "date": "2024-06-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 1,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1qa36d8",
+    "name": "스타벅스 전남대점",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 우치로 110 1,2,3층 (용봉동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.177199,
+    "lng": 126.912479,
+    "dist": 409,
+    "desc": "",
+    "reviews": {
+     "blog": 3016,
+     "cafe": 321,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 50,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "전남대여성원룸 공대쪽문 여학생원룸 입주모집",
+        "url": "https://blog.naver.com/treeonhouse/224452869967",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "공대 쪽문 1분 위치 최상 여학생 전용 원룸 '트리온' 원",
+        "url": "https://blog.naver.com/treeonhouse/224413468134",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "시각은 8시 30분경",
+        "url": "https://blog.naver.com/junseojang559/224487376971",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "전남대 맛집 만미당 가성비도 좋은 장어덮밥 장어구이집 추천",
+        "url": "https://blog.naver.com/ghehdalswh/224483115845",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "여기는 진짜 가성비부터 남다른",
+        "url": "https://blog.naver.com/imm67/224454153913",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎ 대학가라서 학생들도 부담없이 쓸수있는 저렴한 패션안경과 퀄리티가 좋은 다양한 하우스브랜드 상품들이 있습니다",
+        "url": "https://cafe.naver.com/clebu/50149",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "빨 간 간판이랑 깃발이 보이면 도착이에요 ㅎ 문에 웨이팅",
+        "url": "https://blog.naver.com/rladudwo2304/224472718305",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 북구] 줄서서 먹는 모찌맛집",
+        "url": "https://blog.naver.com/oholic5683/224483230752",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 18,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p19ssyk1",
+    "name": "다락",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 호동로63번길 72 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.177053,
+    "lng": 126.913983,
+    "dist": 546,
+    "desc": "",
+    "reviews": {
+     "blog": 2681960,
+     "cafe": 1031192,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "강남역 파스타 점심 맛집 을지다락 가성비 좋은 데이트 추천",
+        "url": "https://blog.naver.com/myhee0831/224494695475",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 회전초밥 \"다락\"에 다녀왔어요",
+        "url": "https://cafe.naver.com/loyaltylife/371736",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "압구정로데오 #을지다락 퇴근후 데이트 후기 (가성비 청모 명소,도산공원브",
+        "url": "https://cafe.naver.com/directwedding/9530059",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "여의도 소개팅 장소 을지다락",
+        "url": "https://blog.naver.com/iyazawa3/224483461717",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "강남역 파스타 점심 맛집 을지다락 가성비 좋은 데이트 추천",
+        "url": "https://blog.naver.com/myhee0831/224494695475",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "압구정 파스타 맛집 소개팅 데이트 핫플 추천 을지다락 도산",
+        "url": "https://blog.naver.com/jiwu_9812/224485384600",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "주말에는 웨이팅도 있다고하는데 저는 평일방문이라 바로",
+        "url": "https://blog.naver.com/daily_bbovely/224490406712",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "메뉴 가격과 웨이팅 솔직 후기",
+        "url": "https://blog.naver.com/xpselvptm/224484534756",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "성수 핫플 양식 맛집 추천 성수다락 웨이팅 시간 브런치 맛집 인정",
+        "url": "https://blog.naver.com/rovuelog/224490100175",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 32,
+      "fit": 6,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pqpd6hg",
+    "name": "안전가옥커피",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 우치로90번길 8-8 1층 안전가옥",
+    "tel": "",
+    "link": "https://www.instagram.com/anjungaock",
+    "lat": 35.17509,
+    "lng": 126.913035,
+    "dist": 546,
+    "desc": "",
+    "reviews": {
+     "blog": 20597,
+     "cafe": 2537,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "무료 주차장도 넓고 안전하게 잘 갖춰져 있으니 주차 요금 걱정 없이 편하게 이용하실 수 있어요",
+        "url": "https://cafe.naver.com/fanluvbeta/4573",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "차를 가져오신다면 무료 주차장도 넓고 안전해서 주차 걱정 없이 편하게",
+        "url": "https://cafe.naver.com/jinjuhappysuper/31950",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아이파크몰 안전가옥 팝업 스토어 소설책 좋아하시는 분들에겐 취향 저격 (-11/25까지) 도파민스테이션 내 다양한 팝업 구경하면 시간 순삭 이…",
+        "url": "https://blog.naver.com/frommhyunj1/224498024704",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[말세] 드레스룸 안전가옥",
+        "url": "https://blog.naver.com/speedreading_77/224371563754",
+        "date": "2026-08-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "용산 삼각지역 하루 데이트코스 추천 | 숨겨진 타코 맛집부터 하트",
+        "url": "https://blog.naver.com/frommhyunj1/224498024704",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "아고다 할인코드 적용법 말고도 데이트 가",
+        "url": "https://cafe.naver.com/tumfamtemporary/9605",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 23,
+      "fit": 9,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1y8g5oo",
+    "name": "카페 글로어 전대정문점",
+    "category": "카페,디저트>도넛",
+    "address": "전남광주통합특별시 북구 자미로 64 카페 글로어 전대정문점",
+    "tel": "",
+    "link": "",
+    "lat": 35.171659,
+    "lng": 126.904753,
+    "dist": 747,
+    "desc": "",
+    "reviews": {
+     "blog": 857,
+     "cafe": 27,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 17,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "카공하면서 디저트 먹기에도 좋아요 그럼 시작할게요 히히 카페 글로어 전대정문점 1",
+        "url": "https://blog.naver.com/wagzak-/224480857083",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "디저트까지 같이 즐기고 싶을 때 들러볼 만한 곳이었어요◡̈ #전대정문카페 #전남대카페 #용봉동카페 #카페글로어 #카페글로어전대정문점 #전대정문…",
+        "url": "https://blog.naver.com/thfl0201/224404929062",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동 디저트 카페 글로어 전대정문점｜밤 12시 반까지 카공하기",
+        "url": "https://blog.naver.com/fd5423/224462084788",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "이층에 큰 건물에 저렴하고 퀄리티 좋은 핸드메이드 도넛",
+        "url": "https://blog.naver.com/coffee-119/224470820116",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비도 최고",
+        "url": "https://cafe.naver.com/jjj230105/451",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 14,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "psslh92",
+    "name": "오크레페 전대후문점",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 우치로100번길 12 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/oh_crepe_chonnam",
+    "lat": 35.176373,
+    "lng": 126.913096,
+    "dist": 486,
+    "desc": "",
+    "reviews": {
+     "blog": 351,
+     "cafe": 3,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "디저트 맛집",
+        "url": "https://blog.naver.com/oooui_/224463277609",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주카페]전대후문 디저트 맛집 오크레페 전남대점 내돈내산 후기",
+        "url": "https://blog.naver.com/runkku02/224403937785",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주크레페 #오크레페 #오크레페전대후문점 #전대후문크레페 #오크레페전대후문 광주디저트맛집 오크레페 전대후문점 내부 모습 a tradition…",
+        "url": "https://blog.naver.com/3768446/224423571173",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "✔️ 달콤한 디저트부터 든든한 식사 크레페까지 즐길 수 있는 전대후문 맛집 ✔️ 주문 즉시 만들어 겉은 바삭하고 속은 촉촉한 프랑스식 크레페 …",
+        "url": "https://blog.naver.com/runkku02/224403937785",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 커플 하루 데이트 코스 Ⅱ 충장로 ~ 화순 ~ 전대 맛집부터 놀거",
+        "url": "https://blog.naver.com/happy_heeseo/224494501118",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 11,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pu5yoz4",
+    "name": "몽하스 전대후문카페",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 중문로 21 1~3층",
+    "tel": "",
+    "link": "https://www.instagram.com/monghas__",
+    "lat": 35.174745,
+    "lng": 126.918637,
+    "dist": 1022,
+    "desc": "",
+    "reviews": {
+     "blog": 253,
+     "cafe": 1,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "전대후문카페 디저트맛집 루프탑카페 몽하스 안녕하세요 밤에가면 더 예쁜 광주심야카페 전대후문카페 몽하스 다녀왔어요 오픈초에도 방문하고 벌써 세번…",
+        "url": "https://blog.naver.com/reviviver/224488847717",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "몽하스 전대후문카페 광주 북구 중문로 21 안녕하세요 광주 북구 중흥동에 위치한 몽하스 전대후문카페를 방문하였어요 커피와 디저트 맛집이라는 소…",
+        "url": "https://blog.naver.com/goodtiger707/224420906836",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문카페 몽하스 분위기 좋은 이색 루프탑 카페 빙수 맛집 후기",
+        "url": "https://blog.naver.com/oiv1794/224423316005",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "늦게까지 영업하는 광주 루프탑카페 몽하스 전대후문카페",
+        "url": "https://blog.naver.com/reviviver/224488847717",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "늦게까지하는 전대후문카페 몽하스 광주 크리스마스 카페",
+        "url": "https://blog.naver.com/dodam_hoho/224492570185",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "늦게까지 하는 심야카페 몽하스 전대후문카페",
+        "url": "https://blog.naver.com/dyfltk0804/224424277260",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "전남대 후문 조용한 골목 안쪽에 위치한 '몽하스 전대후문카페'에 다녀왔는데요",
+        "url": "https://blog.naver.com/guddns251/224337384504",
+        "date": "2026-07-05",
+        "src": "블로그"
+       },
+       {
+        "text": "전남대학교 후문 근처에서 조용하게 쉬어갈 만한 곳을 찾다가 들른 전대후문 카페 몽하스였어요",
+        "url": "https://blog.naver.com/dana-_/224356962295",
+        "date": "2026-07-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 6,
+      "fit": 21,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "ppbkbcy",
+    "name": "투썸플레이스 전남대점",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 호동로 25",
+    "tel": "",
+    "link": "",
+    "lat": 35.175142,
+    "lng": 126.915342,
+    "dist": 727,
+    "desc": "",
+    "reviews": {
+     "blog": 525,
+     "cafe": 93,
+     "latest": "2026-10-30"
+    },
+    "studentPosts": 47,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[광주 카페] 전대 후문 카공 수다 떨기 최적화된 카페",
+        "url": "https://blog.naver.com/happyjojo_/224295581173",
+        "date": "2026-05-25",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문 카페 공부하기 좋은 투썸플레이스 전남대점",
+        "url": "https://blog.naver.com/seulzzang_log/222130373567",
+        "date": "2020-10-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전남대후문 고시원 추천 깨끗한 원룸형 고시텔 스타방스",
+        "url": "https://blog.naver.com/star_bangs/224211290037",
+        "date": "2026-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "☕ # 광주고시텔 # 전대후문고시텔 # 전남대고시텔 # 광주원룸텔 # 전남대원룸텔",
+        "url": "https://blog.naver.com/star_bangs/224234126771",
+        "date": "2026-03-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 13,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1fsmmxn",
+    "name": "스타벅스 광주북구청점",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 서방로9번길 30 (중흥동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.174784,
+    "lng": 126.914414,
+    "dist": 670,
+    "desc": "",
+    "reviews": {
+     "blog": 2060,
+     "cafe": 2811,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 27일 전국 음식점 315곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224494040533",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "전남대맛집 #전대맛집 #전대점심 #전대데이트 #용봉동맛집 #중흥동맛집 #북구청맛집 #북구청점심 #광주북구맛집",
+        "url": "https://blog.naver.com/lxkazuyaxl/224456016144",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 23일 전국 음식점 1,056곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이…",
+        "url": "https://blog.naver.com/newtable77/224450896789",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1gxximj",
+    "name": "보드게임카페 레드버튼 광주 전남대점",
+    "category": "스포츠,오락>보드카페",
+    "address": "전남광주통합특별시 북구 우치로90번길 5 아트박스 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/redbutton_cnu/",
+    "lat": 35.175608,
+    "lng": 126.912855,
+    "dist": 502,
+    "desc": "",
+    "reviews": {
+     "blog": 275,
+     "cafe": 20,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "전남레드버튼 전대점 광주 실내데이트 추천 광주 아이들과 가볼만",
+        "url": "https://blog.naver.com/idea2826/224278218220",
+        "date": "2026-05-07",
+        "src": "블로그"
+       },
+       {
+        "text": "오죽하면 소개팅은 물론 청모에서도 보드게임카페를 가는 보드게임에 미친자 그중에 레드버튼은 게임",
+        "url": "https://blog.naver.com/ooohsoao/224313305923",
+        "date": "2026-06-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 북구/전대후문놀거리] 전대후문 실내데이트 추천",
+        "url": "https://blog.naver.com/couchpotato89/224259868860",
+        "date": "2026-04-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "전대 보드게임카페 레드버튼 전남대점 후기 | 전대 놀거리 단체룸에",
+        "url": "https://blog.naver.com/juk3291/224310747085",
+        "date": "2026-06-09",
+        "src": "블로그"
+       },
+       {
+        "text": "전대점 광주 실내데이트 추천 광주 아이들과 가볼만한곳 전대 보드게임카페 레드버튼 전남대점 전대 보드게임카페 ✔ 다양한 보드게임 보유 ✔ 프라이…",
+        "url": "https://blog.naver.com/idea2826/224278218220",
+        "date": "2026-05-07",
+        "src": "블로그"
+       },
+       {
+        "text": "프라이빗하게 즐기는 전대 실내 놀거리 전대 보드게임카페 안녕하세요",
+        "url": "https://blog.naver.com/faithonly0/223897361490",
+        "date": "2025-06-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 9,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1r49wt5",
+    "name": "키즈베이 광주점",
+    "category": "키즈카페,실내놀이터",
+    "address": "전남광주통합특별시 북구 문화소통로 170 2층 206호",
+    "tel": "",
+    "link": "https://kidsbay-reservation-0428.netlify.app/",
+    "lat": 35.182494,
+    "lng": 126.912087,
+    "dist": 637,
+    "desc": "",
+    "reviews": {
+     "blog": 4035,
+     "cafe": 60004,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "새로 생긴 키즈카페가 있다고 해서 이웃과 함께 아이들을 데리고 왔는데 사람들 대기가 어마어마하네요",
+        "url": "https://cafe.naver.com/hongsam09/7107188",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "세상에 키즈까페 웨이팅 해서 오긴 거의 첨인거같아요 아이는 몇번 왔지만 애기 아빠가 안와봐서 같이",
+        "url": "https://cafe.naver.com/hongsam09/7119193",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "왔는데 대기가 거의 1시간 이라고 해서 평일 오픈런 했는데 딱 좋네요",
+        "url": "https://cafe.naver.com/hongsam09/7096168",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 29,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1kvanj3",
+    "name": "광수빵집",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 북구 용봉택지로 39 g플레이스 101호",
+    "tel": "",
+    "link": "http://instagram.com/gwangsu_bakery",
+    "lat": 35.178805,
+    "lng": 126.890748,
+    "dist": 1576,
+    "desc": "",
+    "reviews": {
+     "blog": 3441,
+     "cafe": 7028,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 14,
+      "q": [
+       {
+        "text": "광주 케이크 맛집 광수빵집 수제 딸기케이크 크리스마스 빵집",
+        "url": "https://blog.naver.com/sharp-storm/224497302705",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동 케이크 맛집 광수빵집 35,000원 딸기케이크 1호 내돈내산 찐",
+        "url": "https://blog.naver.com/reumreumlog/224497368172",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 딸기 케이크 맛집 용봉동 광수빵집 존맛",
+        "url": "https://blog.naver.com/ruumikong/224496251333",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가족 기념일에 특별한 축하를 하고 싶어서 크리스마스 분위기도 미리 내볼겸 수제 케이크로 유명한 용봉동 광수빵집에 딸기케이크를 예약했습니다",
+        "url": "https://blog.naver.com/sharp-storm/224497302705",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 과일케이크 광수빵집 요거트 골드키위 무화과 기념일 케이크",
+        "url": "https://blog.naver.com/meow_mew_/224404039948",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 케이크 광수빵집 과일 듬뿍 기념일 수제 케이크로 좋은 요거트",
+        "url": "https://blog.naver.com/kmlove3377/224407189104",
+        "date": "2026-09-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 22,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p12oahug",
+    "name": "마당",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 용봉택지로 51 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_madang",
+    "lat": 35.17872,
+    "lng": 126.891911,
+    "dist": 1470,
+    "desc": "",
+    "reviews": {
+     "blog": 9812683,
+     "cafe": 5912221,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "prcqxgi",
+    "name": "로우쉬프트",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 저불로 2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/lowshift_official",
+    "lat": 35.174533,
+    "lng": 126.895135,
+    "dist": 1229,
+    "desc": "",
+    "reviews": {
+     "blog": 2849,
+     "cafe": 3753,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 11,
+      "q": [
+       {
+        "text": "밤늦게까지 하는 카페라 저녁 먹고 느지막이 다녀왔어요 용봉동 골목에 있는 하얀 건물이",
+        "url": "https://blog.naver.com/yummyjooey/224459300374",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 3시까지 운영하는 분위기 좋은",
+        "url": "https://blog.naver.com/yeontto_/224453527888",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 늦게까지 하는 카페 로우쉬프트",
+        "url": "https://blog.naver.com/415sunny/224496315915",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "poqft64",
+    "name": "파리바게뜨 광주북구청점",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 북구 서방로 26",
+    "tel": "",
+    "link": "",
+    "lat": 35.173057,
+    "lng": 126.915705,
+    "dist": 875,
+    "desc": "",
+    "reviews": {
+     "blog": 303,
+     "cafe": 2371,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 3,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "북구청에서 횡단보도 건너서 복개도로 쪽 사거리에 있는 파바 북구청점 오랜만에 가성비 프랜차이즈 빵이 땡겼기도 하고 파바 깊티 생긴 김에 한번 …",
+        "url": "https://blog.naver.com/zhfldkfldk/222567088217",
+        "date": "2021-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "최저권리금 파리바게트 창업비용 저렴 / 파리바게",
+        "url": "https://cafe.naver.com/llllllunlllll/1726",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "화성 메가커피 양도양수 초저렴 권리매매 창업예산 6500만원",
+        "url": "https://cafe.naver.com/start336655/624",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 16,
+      "fit": 3,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1v4txjy",
+    "name": "사보르커피 전대후문카페",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 우치로 98-4",
+    "tel": "",
+    "link": "",
+    "lat": 35.176083,
+    "lng": 126.912794,
+    "dist": 473,
+    "desc": "",
+    "reviews": {
+     "blog": 224,
+     "cafe": 3,
+     "latest": "2026-10-22"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 터지는 전대후문 꿀딸기 아이스크림 디저트 맛집 용봉동 사",
+        "url": "https://blog.naver.com/subag1027/224299938325",
+        "date": "2026-05-29",
+        "src": "블로그"
+       },
+       {
+        "text": "베트남이 아닌 한국에서 코코넛커피를 마시고 싶거나 제철딸기가 듬뿍인 꿀딸기 아이스크림을 먹고싶거나 가성비 좋은 맛좋은 커피를 맛보고 싶다면 사…",
+        "url": "https://blog.naver.com/sdh03248/223346312442",
+        "date": "2024-02-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 5,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p6hrel8",
+    "name": "셀렉션로스터리중흥동점",
+    "category": "카페,디저트>카페",
+    "address": "전남광주통합특별시 북구 당뫼로 66 1층 셀렉션로스터리",
+    "tel": "",
+    "link": "",
+    "lat": 35.172025,
+    "lng": 126.915592,
+    "dist": 941,
+    "desc": "",
+    "reviews": {
+     "blog": 133,
+     "cafe": 2,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "[광주/중흥동]조용하게 커피 한잔의 여유를 즐길 수 있는 카페",
+        "url": "https://blog.naver.com/hhjn0208/224493317138",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "북구 중흥동에 위치한 카페 셀렉션로스터리중흥동점은 조용하고 분위기 좋은 커피 맛집이었어요 사장님과 직원분들도 친절하시고 공간 자체도 매력있는 …",
+        "url": "https://blog.naver.com/suyeon5597/224456958252",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 북구 중흥동에 위치한 셀렉션 로스터리 카페 셀렉션로스터리중흥본점의 장점은 “조용하게 커피 자체를 즐기기 좋은 로스터리 카페” 느낌이 강하…",
+        "url": "https://blog.naver.com/rlagusaaal/224289689378",
+        "date": "2026-05-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "커피 맛과 가성비 모두 잡은 솔",
+        "url": "https://blog.naver.com/godisawo/224427383767",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "24 셀렉션 로스터리 중흥동점 밥먹기전 카페 맛있고 가격도 저렴해서 좋았다 또 걸스토크에 낀 주0",
+        "url": "https://blog.naver.com/8608song/224451738610",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 4,
+      "fit": 10,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p171019d",
+    "name": "머슬 샐러드 광주전대본점",
+    "category": "브런치카페",
+    "address": "전남광주통합특별시 북구 용봉로 76 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/musclesalad.kr?igsh=MWJlZ2RxajR3dXd6NA%3D%3D&utm_source=qr",
+    "lat": 35.172274,
+    "lng": 126.905139,
+    "dist": 671,
+    "desc": "",
+    "reviews": {
+     "blog": 258,
+     "cafe": 0,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 12,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "배민으로 시켜보는 머슬샐러드 가성비 괜찮네~",
+        "url": "https://blog.naver.com/winsome_486/224019594825",
+        "date": "2025-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "“머슬 샐러드 광주전대본점” 브런치카페 그 다음날,1시쯤 광주대학교 근처에 일정이 있어서 체크아웃 하고 광주대학교 근처에 가성비 맛집 브런치카…",
+        "url": "https://blog.naver.com/yuyuyu_02/224295707080",
+        "date": "2026-05-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 7,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "pjmjgh9",
+    "name": "파리바게뜨 광주용봉점",
+    "category": "카페,디저트>베이커리",
+    "address": "전남광주통합특별시 북구 비엔날레로 101 .",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 35.180916,
+    "lng": 126.8899,
+    "dist": 1685,
+    "desc": "",
+    "reviews": {
+     "blog": 240,
+     "cafe": 23,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "광주 용봉동24시간 빵집에 카페공간까지 연중무휴",
+        "url": "https://blog.naver.com/2317995/224429432941",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "4층 ⏰ 24시간",
+        "url": "https://blog.naver.com/nooyea_j/224436240958",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "헬스대학 전남대점 24시간 운영에 헬린이도 운동하기 좋은 신상 헬",
+        "url": "https://blog.naver.com/imm67/224468670645",
+        "date": "2026-11-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 15,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p8jpkih",
+    "name": "케주베이커리부티크",
+    "category": "음식점>카페,디저트",
+    "address": "전남광주통합특별시 북구 용주로30번길 41 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/kejubakery_boutique",
+    "lat": 35.180879,
+    "lng": 126.902972,
+    "dist": 573,
+    "desc": "",
+    "reviews": {
+     "blog": 122,
+     "cafe": 0,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
+      "q": [
+       {
+        "text": "광주 용봉동 디저트 맛집 케주베이커리 후르츠산도 후기",
+        "url": "https://blog.naver.com/papu_rika/224417880861",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "광주카페 :: 광주 용봉동 카페 전대상대 디저트 맛집 케주베이커리",
+        "url": "https://blog.naver.com/charming_095/224403014112",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "추천 해시태그 #광주카페 #광주카페추천 #광주디저트 #광주디저트카페 #케주베이커리 #케주베이커리부티크 #광주베이커리 #광주베이커리카페 #광주과…",
+        "url": "https://blog.naver.com/oper3362/224445878391",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "또 케주에 웨이팅을 한다는 소식과 이번엔 머랭롤을 사먹는다는",
+        "url": "https://blog.naver.com/codnjs414/224497036911",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "이제 두쫀쿠 웨이팅은 안하는 것 같긴 한데",
+        "url": "https://blog.naver.com/jjulog__/224425702727",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 [케주 베이커리] 두바이 두쫀모 두쫀쿠 웨이팅 후기",
+        "url": "https://blog.naver.com/deviant1003/224130378561",
+        "date": "2026-01-01",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 2,
+      "fit": 7,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1wyp2qd",
+    "name": "배스킨라빈스 광주용봉",
+    "category": "카페,디저트>아이스크림",
+    "address": "전남광주통합특별시 북구 용봉택지로 94",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 35.178221,
+    "lng": 126.896745,
+    "dist": 1028,
+    "desc": "",
+    "reviews": {
+     "blog": 542,
+     "cafe": 53,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p1maoj6n",
+    "name": "후토후토",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 북구 우치로 92-1 1층 후토후토",
+    "tel": "",
+    "link": "",
+    "lat": 35.175706,
+    "lng": 126.912653,
+    "dist": 480,
+    "desc": "",
+    "reviews": {
+     "blog": 725,
+     "cafe": 15,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 16,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "전대 후문 맛집 후토후토 가성비 3만 원 후토마키 세트",
+        "url": "https://blog.naver.com/rehab0827/224409418601",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주북구]혼밥하기좋은 가성비 후토마끼 돈까스 전대 후문 맛집",
+        "url": "https://blog.naver.com/puppy7643/224411736856",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "세트메뉴 가성비 최고",
+        "url": "https://blog.naver.com/owy1010/224411428668",
+        "date": "2026-09-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "내돈내산 [후토후토] 광주 전남대 후문에서 혼밥하기 좋은 후토마키",
+        "url": "https://blog.naver.com/matjipmangam/224438102250",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주북구]혼밥하기좋은 가성비 후토마끼 돈까스 전대 후문 맛집",
+        "url": "https://blog.naver.com/puppy7643/224411736856",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문에서 혼밥하기 위해서 찾다가 발견한 ' 후토후토 ' 입니다",
+        "url": "https://blog.naver.com/kim-y_eon/224314061974",
+        "date": "2026-06-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "ㅎㅎㅎ 아주 간편하게 배부르게 먹을 수 있는 후토후토 추천합니다",
+        "url": "https://blog.naver.com/happpysmilee/224441058598",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "후토후토는 이름에서 알 수 있듯 속재료를 푸짐하게 넣은 후토마키를",
+        "url": "https://blog.naver.com/raphaelachoi/224411753072",
+        "date": "2026-09-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 81,
+     "parts": {
+      "pop": 23,
+      "fit": 21,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "psudiya",
+    "name": "월미당 광주전남대점",
+    "category": "음식점>베트남음식",
+    "address": "전남광주통합특별시 북구 우치로 62 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.172934,
+    "lng": 126.912606,
+    "dist": 683,
+    "desc": "",
+    "reviews": {
+     "blog": 970,
+     "cafe": 4,
+     "latest": "2026-12-01"
+    },
+    "studentPosts": 33,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 18,
+      "q": [
+       {
+        "text": "전남대후문맛집 #전남대밥집 #월미당 #월미당전남대점 #광주월미당 #광주쌀국수 #광주베트남음식 #광주혼밥",
+        "url": "https://blog.naver.com/happyy1098/224495169630",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 쌀국수 맛집 월미당 쌀국수 혼밥하기 좋아요",
+        "url": "https://blog.naver.com/bibongic/224484402880",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주쌀국수맛집 #광주북구맛집점심 #전남대맛집혼밥 #월미당광주전남대점 #전남대후문맛집 #광주전남대맛집 #전대후문쌀국수 #광주북구쌀국수 #전남대…",
+        "url": "https://blog.naver.com/p920803/224495848674",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "푸짐한 분짜까지 즐기는 전대가성비",
+        "url": "https://blog.naver.com/12rkddnjs/224487345560",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주쌀국수맛집 #광주북구맛집 #광주북구맛집점심 #전남대맛집 #전남대맛집혼밥 #전대맛집 #전대쌀국수 #월미당 #월미당광주전남대점 #광주쌀국수 …",
+        "url": "https://blog.naver.com/gjkiki/224497873645",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[월미당 광주전남대점] 전남대 가성비 좋은 베트남 음식 / 광주 쌀국",
+        "url": "https://blog.naver.com/ehofl_/224469256987",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "푸짐한 분짜까지 즐기는 전대가성비",
+        "url": "https://blog.naver.com/12rkddnjs/224487345560",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 쌀국수 맛집 월미당 전남대근처 무한리필｜차돌양지힘줄쌀국",
+        "url": "https://blog.naver.com/5_channy_/224482593594",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 면 무한리필 광주 쌀국수 맛집 월미당 광주전남대점",
+        "url": "https://blog.naver.com/reviviver/224480921064",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 80,
+     "parts": {
+      "pop": 25,
+      "fit": 21,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1q3yd0q",
+    "name": "정동 전대점",
+    "category": "음식점>일식>돈가스",
+    "address": "전남광주통합특별시 북구 우치로90번길 25 1층 정동 전대점",
+    "tel": "",
+    "link": "https://www.jungd.co.kr/",
+    "lat": 35.175629,
+    "lng": 126.914037,
+    "dist": 597,
+    "desc": "",
+    "reviews": {
+     "blog": 4091,
+     "cafe": 448,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 10,
+    "zone": "dong:정동",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전대 혼밥 맛집 정동 후기 | 규카츠 먹고 왔어요",
+        "url": "https://blog.naver.com/rlatjdud7898/224491957200",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전대후문 정동 점심 혼밥 가능 숯불규카츠 맛집",
+        "url": "https://blog.naver.com/swoh1227/224362446125",
+        "date": "2026-07-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pgsuk85",
+    "name": "전대별식",
+    "category": "음식점>일식>일식당",
+    "address": "전남광주통합특별시 북구 우치로90번길 17 1층 전대별식",
+    "tel": "",
+    "link": "",
+    "lat": 35.175582,
+    "lng": 126.913607,
+    "dist": 563,
+    "desc": "",
+    "reviews": {
+     "blog": 1219,
+     "cafe": 147,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "양이 많았다",
+        "url": "https://blog.naver.com/true_0417/224254770991",
+        "date": "2026-04-16",
+        "src": "블로그"
+       },
+       {
+        "text": "배부르네요ㅎㅎㅎㅎ",
+        "url": "https://cafe.naver.com/dbsxor2008/23071",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 29,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1jsmzid",
+    "name": "송고집 전대후문점",
+    "category": "한식>족발,보쌈",
+    "address": "전남광주통합특별시 북구 우치로110번길 16 1층 송고집",
+    "tel": "",
+    "link": "",
+    "lat": 35.177294,
+    "lng": 126.913142,
+    "dist": 467,
+    "desc": "",
+    "reviews": {
+     "blog": 656,
+     "cafe": 19,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 10,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "탕수육 서비스 송고집 전대후문점이 전대후문맛집이자 든든한 전대후문밥집으로 불리는 진짜 이유는 푸짐한 서비스 구성에 있습니다",
+        "url": "https://blog.naver.com/jbk11111/224494990194",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "굴보쌈 주문했더니 중식까지 푸짐한 한상",
+        "url": "https://blog.naver.com/moomlit/224488638168",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "광주전남대 전대후문맛집 송고집 뼈짬뽕 보쌈 탕수육까지 푸짐한",
+        "url": "https://blog.naver.com/yhs2968/224433633682",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광주 용봉동 족발 맛집 '송고집 전대후문점' 전대 후문 바베큐 족발과 짬뽕이 맛있는 신상 가성비 족발집 송고집 전대후문점 광주 용봉동 족발 맛…",
+        "url": "https://blog.naver.com/chungjeng/224451003708",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[용봉동 송고집] 전대후문 송고집 광주 가성비 족발 추천｜짜장면이",
+        "url": "https://blog.naver.com/wagzak-/224453508384",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문에서 푸짐하고 맛있는 한 끼 찾는다면 송고집 추천해요 #광주맛집 #전대후문맛집 #송고집 #송고집전대후문점 #광주족발맛집 #용봉동맛집 #…",
+        "url": "https://blog.naver.com/imm67/224454153913",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 22,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p12r9ff3",
+    "name": "상무초밥 용봉점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "전남광주통합특별시 북구 용봉택지로 95 1층",
+    "tel": "",
+    "link": "http://sangmusushi.kr/",
+    "lat": 35.178524,
+    "lng": 126.897288,
+    "dist": 981,
+    "desc": "",
+    "reviews": {
+     "blog": 2436,
+     "cafe": 325,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#광주초밥맛집 #용봉동맛집 #광주맛집추천 #광주점심맛집 #용봉동초밥 #상무초밥용봉점 #광주데이트맛집 #광주가성비맛집 #광주초밥추천 #용봉동점심",
+        "url": "https://blog.naver.com/retenotebook/224233337118",
+        "date": "2026-03-29",
+        "src": "블로그"
+       },
+       {
+        "text": "광주에서 소문난 가성비 만점의 스시 전문점 '하루야스시'은 다양한 초밥과 참치",
+        "url": "https://cafe.naver.com/rgmceo/3051",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "용봉점도 가보고 이렇게 계림점도 먹어봤지만 맛이 일관되서 좋더라구요 역시나 맛있어요 맛도 좋은데 아직까지도 가격이 이정도면 가성비가 좋다고 생…",
+        "url": "https://cafe.naver.com/sutdytool/273530",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "상무 모둠 초밥 12p 푸짐하게",
+        "url": "https://blog.naver.com/sarangij/224487542313",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 맛집 상무초밥 용봉점｜푸짐한 자부심모듬초밥 솔직",
+        "url": "https://blog.naver.com/200311828/224458336369",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 32,
+      "fit": 14,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pcgkt2e",
+    "name": "서울깍두기 전남대점",
+    "category": "한식>곰탕,설렁탕",
+    "address": "전남광주통합특별시 북구 우치로 80 1층 104호",
+    "tel": "",
+    "link": "http://seoggag.com",
+    "lat": 35.174551,
+    "lng": 126.91285,
+    "dist": 568,
+    "desc": "",
+    "reviews": {
+     "blog": 466,
+     "cafe": 23,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 38,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "주소 : 전남광주통합특별시 북구 우치로 80 이용시간 : 월 ~ 일 / 24시간 운영",
+        "url": "https://blog.naver.com/teddygirl78/224487594847",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "제가 다녀온 곳은 서울깍두기 전남대점인데용 24시라서 언제든 방문 가능한데 저는 퇴근 후에 고고",
+        "url": "https://blog.naver.com/dyfltk0804/224328371874",
+        "date": "2026-06-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 보양식 추천 《서울깍두기 전남대점》 24시간 연중무휴",
+        "url": "https://blog.naver.com/dudghk0030/224316904729",
+        "date": "2026-06-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서울깍두기 광주 전남대점 설렁탕 한 그릇 푸짐하",
+        "url": "https://blog.naver.com/okuimasami/224385917939",
+        "date": "2026-08-21",
+        "src": "블로그"
+       },
+       {
+        "text": "비싸지만 푸짐한 비주얼과 구성을 보면 한번쯤",
+        "url": "https://blog.naver.com/eprime007/224433433503",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1jqgsqk",
+    "name": "라멘 키노리 전대후문",
+    "category": "음식점>일식>일식당",
+    "address": "전남광주통합특별시 북구 호동로 9-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ramen_kinori",
+    "lat": 35.175064,
+    "lng": 126.91348,
+    "dist": 581,
+    "desc": "",
+    "reviews": {
+     "blog": 365,
+     "cafe": 9,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 14,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "전라도 광주 라멘키노리 혼밥 가능한 일본라멘 맛집",
+        "url": "https://blog.naver.com/swoh1227/224363495209",
+        "date": "2026-07-31",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥 하기 좋은 전대 후문 라멘집 라멘 키노리 월-일 AM11:30 ~ PM 20:30 (PM20:00 라스트오더) 브레이크 타임 PM 15:…",
+        "url": "https://blog.naver.com/imssi72/224270735031",
+        "date": "2026-04-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#내돈내산 #솔직리뷰 #용봉동맛집 #용봉동점심맛집 #용봉동라멘 #라멘맛집 #광주라멘 #광주라멘맛집 #라멘 #카라파이탄 #토리파이탄 #전대맛집 …",
+        "url": "https://blog.naver.com/bobusang_9/224156874980",
+        "date": "2026-01-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[광주 용봉동 라멘 키노리] 전대후문 가성비도 맛도 사로잡은 숨은",
+        "url": "https://blog.naver.com/jiwldud0218/223751023053",
+        "date": "2025-02-07",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비갑이고 차슈랑 닭고기가 부드럽고 맛있다고",
+        "url": "https://cafe.naver.com/yeringainu/36406",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 14,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1m1wl50",
+    "name": "버거킹 전남대후문점",
+    "category": "양식>햄버거",
+    "address": "전남광주통합특별시 북구 우치로 76",
+    "tel": "",
+    "link": "",
+    "lat": 35.174153,
+    "lng": 126.912899,
+    "dist": 601,
+    "desc": "",
+    "reviews": {
+     "blog": 1022,
+     "cafe": 23,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 44,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "[킹모닝 전체 모습] 기본정보 구분 내용 첫 방문 버거킹 전남대후문점 주소 광주 북구 우치로 76 두 번째 방문 버거킹 제주노형점 주소 제주 …",
+        "url": "https://blog.naver.com/happyhappyme-/224396560035",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "버거킹 아침 메뉴 가격 종류 24시간 운영 매장 리스트 및 오전 오픈",
+        "url": "https://blog.naver.com/tuesdaycherry/224360936665",
+        "date": "2026-07-28",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 매장 오전 4시~오전",
+        "url": "https://cafe.naver.com/staymore/2276",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 27,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1ofd0ej",
+    "name": "월계수식당 전대후문점",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 북구 우치로90번길 26 월계수식당",
+    "tel": "",
+    "link": "",
+    "lat": 35.175489,
+    "lng": 126.914063,
+    "dist": 605,
+    "desc": "",
+    "reviews": {
+     "blog": 409,
+     "cafe": 60,
+     "latest": "2026-10-01"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "괜찮은 맛집 찾으시는 분 #광주전남맛집 #광주전대후문맛집 #광주전대후문밥집 #광주전대후문월계수식당 #월계수식당전대후문점 #월계수식당 #월계수식…",
+        "url": "https://blog.naver.com/mmmma44227/224417309808",
+        "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주광역시 #광주맛집 #전대후문식당 #전대후문맛집 #월계수식당전대후문점 #돈까스맛집 #혼밥식당",
+        "url": "https://blog.naver.com/rnldusl32/224357349618",
+        "date": "2026-07-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "월계수 식당 전대후문점 입니다 :-) 전대후문 쪽은 아무래도 학생들이 많이 있어서 점심시간에 부담 없이 먹을 수 있는 식당들이 많이 있는 거 …",
+        "url": "https://blog.naver.com/ddu_log__/224425339463",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "학생들이 많이 다니는 곳이라 식당이나 카페도 많고",
+        "url": "https://blog.naver.com/gogoing2754/224412235269",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 19,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1qjjx1b",
+    "name": "고향보쌈칼국수 용봉점",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 북구 설죽로 136 1층 고향보쌈칼국수 용봉점",
+    "tel": "",
+    "link": "https://gobokal.com/",
+    "lat": 35.172359,
+    "lng": 126.897018,
+    "dist": 1172,
+    "desc": "",
+    "reviews": {
+     "blog": 807,
+     "cafe": 30,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 25,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "고풍스러운 한옥 분위기 속에서 정성 가득한 보쌈과 푸짐한 서비스 전골",
+        "url": "https://blog.naver.com/yoon_today_/224495876594",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 한 상 즐기고 싶은 용봉맛집 유목민분들은 꼭 방문해 보시길 추천드려요 ㅎㅎ #용봉맛집 #챔피언스필드맛집 #전남대맛집 #용봉동맛집 #고향…",
+        "url": "https://blog.naver.com/flowers_o__o/224484290897",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "든든하고 푸짐한 한식 한 상을 즐기기 위해 광주 북구 설죽로에 자리 잡은 용봉 맛집 고향보쌈 칼국수 용봉점에 방문했습니다",
+        "url": "https://blog.naver.com/jbk11111/224464949094",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 24,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1aauvf4",
+    "name": "산카쿠 : 라멘&오니기리 전대본점",
+    "category": "음식점>일식>일본식라면",
+    "address": "전남광주통합특별시 북구 용봉로138번길 24 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/sankaku_official",
+    "lat": 35.172229,
+    "lng": 126.911097,
+    "dist": 681,
+    "desc": "",
+    "reviews": {
+     "blog": 311,
+     "cafe": 0,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 7,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "요리가 준비된 걸 보니까 가성비",
+        "url": "https://blog.naver.com/wooyufamily/224448057320",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전대맛집 산카쿠 전대본점은 다양한 오니기리와 라멘을 포함한 가성비 좋은 세트메뉴까지 판매하고 있어요",
+        "url": "https://blog.naver.com/ehofl_/224410357753",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 라멘뿐만 아니라 일본 전통방식으로 만드는 오니기리도 맛있었고 가성비까지 좋아서 전대 혼밥하는 사람들도 부담없이 찾는 광주라멘맛집 산카쿠…",
+        "url": "https://blog.naver.com/gaaany0612/224411915353",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주신상맛집 #전대후문맛집 #전대라멘 #광주라멘 #광주돈코츠라멘 #광주소유라멘 #산카쿠 #전대산카쿠 #산카쿠전대본점 #광주라멘맛집 #광주오니기…",
+        "url": "https://blog.naver.com/yeni402/224446291819",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광주/중흥동 | 전대 후문 혼밥 라멘 맛집 산카쿠 전대본점 오니기리",
+        "url": "https://blog.naver.com/9-2-1/224438434818",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 라멘뿐만 아니라 일본 전통방식으로 만드는 오니기리도 맛있었고 가성비까지 좋아서 전대 혼밥하는 사람들도 부담없이 찾는 광주라멘맛집 산카쿠…",
+        "url": "https://blog.naver.com/gaaany0612/224411915353",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 13,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p15gkj91",
+    "name": "마라미녀 마라탕 전대점",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 북구 설죽로214번길 86",
+    "tel": "",
+    "link": "",
+    "lat": 35.177727,
+    "lng": 126.902294,
+    "dist": 523,
+    "desc": "",
+    "reviews": {
+     "blog": 233,
+     "cafe": 38,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 8,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "광주꾸덕마라탕 마라미녀 전대점 5900원 가성비 용봉동 마라탕 맛집",
+        "url": "https://blog.naver.com/ieunbin517/224482148182",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "그래서 전대 근처에 가성비로 꾸덕마라탕을 파는 집이 있다 해서 가봤습니다",
+        "url": "https://blog.naver.com/sum___ing/224480272273",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "방역업체 새니텍입니다 업계 2위이며 해충관련 정기방제 기본계약 2년이지만 계약기간 조정 가능합니다 현재 타 업체 이용중이시면 같은 조건으로 더…",
+        "url": "https://cafe.naver.com/gimhaeprugio/7785",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "저는 혼밥하러 와서 2인 자리에 앉았습니다",
+        "url": "https://blog.naver.com/jhe061109/224090142965",
+        "date": "2025-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "외부 및 내부 일요일 점심을 먹으러 갔는데 초등학생들도 많고 혼밥하러 온 자취러들도 많았습니다 용봉동맛집 마라미녀 전대점 위치가 전대상대쪽에 …",
+        "url": "https://blog.naver.com/jmjm0507ss/223513025402",
+        "date": "2024-07-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 10,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1cvehfn",
+    "name": "백소정 전남대점",
+    "category": "음식점>일식>돈가스",
+    "address": "전남광주통합특별시 북구 우치로90번길 28 1층",
+    "tel": "",
+    "link": "https://baeksojeong.com/",
+    "lat": 35.175509,
+    "lng": 126.914219,
+    "dist": 617,
+    "desc": "",
+    "reviews": {
+     "blog": 410,
+     "cafe": 4,
+     "latest": "2026-11-10"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "1213 무선인터넷 ⛱️예약가능 포장가능 남녀화장실 구분 #백소정 #백소정전남대점 #전남대맛집 #전대후문맛집 #용봉동맛집 #광주북구맛집 #광주…",
+        "url": "https://blog.naver.com/taeyangsnsgroup24/224357526985",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "1213 무선인터넷 ⛱️예약가능 포장가능 남녀화장실 구분 #백소정 #백소정전남대점 #전남대맛집 #전대후문맛집 #용봉동맛집 #광주북구맛집 #광주…",
+        "url": "https://cafe.naver.com/taeyangsnsgroup/1226",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전대후문맛집 혼밥하기 좋은 곳ㅣ 백소정 전남대점 치즈카츠 냉소",
+        "url": "https://blog.naver.com/tidndnj-__-/224288264438",
+        "date": "2026-05-17",
+        "src": "블로그"
+       },
+       {
+        "text": "내부가 상당히 밝고 깨끗한 분위기라 혼밥이나 데이트 직장인들 점심시간 오기에도 좋은 백소정 입니다",
+        "url": "https://blog.naver.com/minmin_lee/224061371304",
+        "date": "2025-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "안녕하세요~ 쩡이입니닷 : ) 전대 후문 점심 먹기위해 아이들과 잠시 외출하면서 전대후문밥집 줄서서먹는식당 백소정전남대점 오랜만에 재방문한 후…",
+        "url": "https://blog.naver.com/ourtime486/224409213562",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "백소정 전남대점 매일 11:00~21:00 브레이크타임 15:00~17:00 라스트오더 20:00 토욜에 점심 때에 방문했더니 앞에 한팀정도 …",
+        "url": "https://blog.naver.com/wyjksm_250111/224345105099",
+        "date": "2026-07-13",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "예약이 되고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 16,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pmwuu0r",
+    "name": "깁미타코 전대후문점",
+    "category": "음식점>멕시코,남미음식",
+    "address": "전남광주통합특별시 북구 우치로 100 1층 깁미타코",
+    "tel": "",
+    "link": "https://www.instagram.com/giveme.taco",
+    "lat": 35.176342,
+    "lng": 126.912557,
+    "dist": 442,
+    "desc": "",
+    "reviews": {
+     "blog": 383,
+     "cafe": 0,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "ㅎㅎ Taco set는 가성비도 좋아서 먹기 좋더라구요 ㅎㅎ 다음에는 setA나 setB로 먹어보려구요^^ 깁미타코 전대후문점 내돈내산 방문후…",
+        "url": "https://blog.naver.com/name935/224410609713",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "요즘 타코가 이렇게 저렴해",
+        "url": "https://blog.naver.com/jihyun8037/224472920469",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1pebizr",
+    "name": "로니로티 전남대점",
+    "category": "음식점>이탈리아음식",
+    "address": "전남광주통합특별시 북구 호동로15번길 13 로니로티",
+    "tel": "",
+    "link": "",
+    "lat": 35.17575,
+    "lng": 126.914241,
+    "dist": 608,
+    "desc": "",
+    "reviews": {
+     "blog": 397,
+     "cafe": 20,
+     "latest": "2026-10-23"
+    },
+    "studentPosts": 37,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "광주 가성비 양식맛집 로니로티 전남대점",
+        "url": "https://blog.naver.com/rkddmswl7737/224450400707",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "❶ 로니로티 전남대점 전남대에서 가장 가성비 좋은 양식집을 꼽으라면",
+        "url": "https://blog.naver.com/yujaehui_/224430572284",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "특별한날이나 데이트 또는 가족외식으로 저렴한가격에 맛있는식사 할수있을것같아요 그럼 안녀어엉 #전대후문 #로니로티 #로니로티전남대점 #전대후문로…",
+        "url": "https://blog.naver.com/jig0303/222688628991",
+        "date": "2022-04-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 17,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p2p4r9s",
+    "name": "돈까스만드는남자 용봉비엔날레본점",
+    "category": "음식점>일식>돈가스",
+    "address": "전남광주통합특별시 북구 비엔날레로 134 용산빌딩3층",
+    "tel": "",
+    "link": "https://talk.naver.com/profile/w43gsp",
+    "lat": 35.183078,
+    "lng": 126.892036,
+    "dist": 1568,
+    "desc": "",
+    "reviews": {
+     "blog": 2056,
+     "cafe": 5,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "디저트까지 한자리에서 푸짐하게 즐길 수 있는 광주 용봉동 맛집",
+        "url": "https://blog.naver.com/bellalove0218/224498805559",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주] 돈까스만드는남자 용봉비엔날레본점 | 용봉동 맛집 푸짐한",
+        "url": "https://blog.naver.com/hanukanus2/224486939743",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 31,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p2nengz",
+    "name": "영미오리탕",
+    "category": "한식>오리요리",
+    "address": "전남광주통합특별시 북구 경양로 126",
+    "tel": "",
+    "link": "",
+    "lat": 35.161393,
+    "lng": 126.90551,
+    "dist": 1841,
+    "desc": "",
+    "reviews": {
+     "blog": 15168,
+     "cafe": 1975,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 13,
+      "q": [
+       {
+        "text": "군자역 현지인 노포찐맛집 영미오리탕 주말 일요일 웨이팅 주차 내",
+        "url": "https://blog.naver.com/pooojini/224493088367",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 영미오리탕 상무점 후기｜30분 웨이팅에도 만족한 들깨 오리탕",
+        "url": "https://blog.naver.com/double_kk/224490943376",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "군자역 맛집 영미 오리탕 2인 평일 웨이팅 후 먹은 내돈내산 후기,포",
+        "url": "https://blog.naver.com/ot_joy/224494627148",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "볶음밥(주물럭 주문시 가능) * 육수 1회 리필 가능",
+        "url": "https://blog.naver.com/jess_hy/224490927655",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "미나리는 필히 리필 1회했고",
+        "url": "https://cafe.naver.com/nyamnyam/289076",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1eobfe9",
+    "name": "들깨마을칼국수전문점",
+    "category": "한식>칼국수,만두",
+    "address": "전남광주통합특별시 북구 용봉택지로 50",
+    "tel": "",
+    "link": "",
+    "lat": 35.178432,
+    "lng": 126.891837,
+    "dist": 1475,
+    "desc": "",
+    "reviews": {
+     "blog": 11917,
+     "cafe": 1173,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "pwsctmu",
+    "name": "구전국밥 용봉본점",
+    "category": "한식>국밥",
+    "address": "전남광주통합특별시 북구 용봉택지로 69 1층 구전국밥",
+    "tel": "",
+    "link": "https://blog.naver.com/gujeon_gukbap",
+    "lat": 35.178712,
+    "lng": 126.894066,
+    "dist": 1274,
+    "desc": "",
+    "reviews": {
+     "blog": 290,
+     "cafe": 2,
+     "latest": "2026-12-01"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 14,
+      "q": [
+       {
+        "text": "식당 이름 : 구전국밥 용봉본점 ⛪️주소 : 전남광주통합특별시 북구 용봉택지로 69 연락처 : 0507-1307-2415 ⏰영업시간 : 24시…",
+        "url": "https://blog.naver.com/chuchuchu0929/224492058666",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 맛집 24시간 영업하는 구전국밥 용봉본점",
+        "url": "https://blog.naver.com/sujeong5336/224493617837",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "24:00/24시간 연중 번호 : 0507-1307-2415 주차장 : 건물 뒤편 전용주차장 주차장 광주 용봉동 점심맛집 구전국밥 용봉본점",
+        "url": "https://blog.naver.com/24nu8625/224494099492",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋은 모둠국밥 순",
+        "url": "https://blog.naver.com/chuchuchu0929/224492058666",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 전철우사거리 맛집 추천 구전국밥 재방문할 가성비 한",
+        "url": "https://blog.naver.com/sksakffk/224488493062",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "광주용봉동맛집 #용봉동맛집 #광주국밥 #용봉동국밥 #국밥맛집 #국밥24시 #24시국밥 #광주24시맛집 #광주챔피언스필드 #챔피언스필드맛집 #광…",
+        "url": "https://blog.naver.com/gwangju_food-/224401500732",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "안녕하세요~ 오늘은 전라도식과 제주식 국밥을 모두 먹을 수 있는 광주 국밥 맛집 1티어 웨이팅이 기본인 ‘구전국밥 용봉본점’ 내돈내산 후기 자…",
+        "url": "https://blog.naver.com/yeol_log/224497908560",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "신상맛집 구전국밥 용봉본점 24시간 연중무휴로 영업하고 있어서 언제나 편하게 방문할 수 있음 식사 피크타임에는 웨이팅이 발생하는 맛집",
+        "url": "https://blog.naver.com/mukkwangsu/224494639046",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "✨ 저번에 한번 방문하려다가 웨이팅이 너무 심해서 아쉽게 포기했던 구전국밥 학동점에 드디어 다녀왔어요",
+        "url": "https://blog.naver.com/youmama-/224494269703",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 용봉동 혼밥하기 좋은 감각적인 인테리어 '구전국밥 용봉본점'",
+        "url": "https://blog.naver.com/mukkwangsu/224494639046",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "광주맛집 :: 광주 전철우사거리 24시간 맛집 용봉동 점심 혼밥 구전",
+        "url": "https://blog.naver.com/charming_095/224404383847",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 11,
+      "fit": 17,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pjdh7tt",
+    "name": "만배식탁 광주전남대점",
+    "category": "음식점>한식",
+    "address": "전남광주통합특별시 북구 호동로15번길 9 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.17564,
+    "lng": 126.914192,
+    "dist": 609,
+    "desc": "",
+    "reviews": {
+     "blog": 187,
+     "cafe": 15,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 26,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "가성비",
+        "url": "https://blog.naver.com/nohns76/221269341744",
+        "date": "2018-05-06",
+        "src": "블로그"
+       },
+       {
+        "text": "지역별 미디어 센터 무료 영화보기 저렴한촬영 장비 대여 — 진한서",
+        "url": "https://rainbo.tistory.com/15884683",
+        "date": "2025-01-27",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴한 비용으로 업종변경을 성공한 만배식탁 전남대점 업종변경",
+        "url": "https://blog.naver.com/manbea10000/223905770117",
+        "date": "2025-06-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "메뉴 #내돈내산 #전대후문맛집 #용봉동라멘 #용봉동돈까스맛집 #전대후문밥집 #광주스테이크덮밥 #전남대후문 #점심 #저녁 #만배식탁광주전남대점 …",
+        "url": "https://blog.naver.com/parsley333/224375621546",
+        "date": "2026-08-11",
+        "src": "블로그"
+       },
+       {
+        "text": "✔️혼밥하기 편한 곳 찾을 때 가볍게 가볼 수 있을듯",
+        "url": "https://blog.naver.com/yamnyamii_/223946499362",
+        "date": "2025-07-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 5,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1pm1qqr",
+    "name": "맥도날드 전남대DT점",
+    "category": "양식>햄버거",
+    "address": "전남광주통합특별시 북구 우치로 134",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 35.179476,
+    "lng": 126.912258,
+    "dist": 425,
+    "desc": "",
+    "reviews": {
+     "blog": 289,
+     "cafe": 12,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 37,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "다올 보컬트레이닝 핵심 정보 위치: 북구 우치로 128 5층 (맥도날드 전남대 DT점 바로 옆 건물) 운영시간: 연중무휴 24시간 운영 주차:…",
+        "url": "https://blog.naver.com/huiseung--/224494716227",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "전남대 맥도날드는 24시간 운영하며 2층으로 운영중이라 널널하게 먹을수 있어 좋았다",
+        "url": "https://blog.naver.com/youngil25000/224324898369",
+        "date": "2026-06-23",
+        "src": "블로그"
+       },
+       {
+        "text": "보컬 레슨 경험자로써 극극극추천 후기입니다 >~< 24시간 운영 건물 주차장",
+        "url": "https://blog.naver.com/dbwl531/224466834910",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 12,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1icpwj9",
+    "name": "광주호시 게장&새우장 전문점",
+    "category": "한식>게요리",
+    "address": "전남광주통합특별시 북구 버들로19번길 31 1층",
+    "tel": "",
+    "link": "https://blog.naver.com/dlxodus6656",
+    "lat": 35.158409,
+    "lng": 126.907588,
+    "dist": 2159,
+    "desc": "",
+    "reviews": {
+     "blog": 475,
+     "cafe": 6,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주_ 가성비 좋은 간장게장 정식과 양념 새우장 맛집 ‘호시 게장 &",
+        "url": "https://blog.naver.com/hahatherapy/224222721162",
+        "date": "2026-03-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 북구 호시게장&새우장 전문점 | 가성비 좋은 게장 찐맛집 (주차",
+        "url": "https://blog.naver.com/kry0321/224160069810",
+        "date": "2026-01-26",
+        "src": "블로그"
+       },
+       {
+        "text": "키오스트 카드단말기 창업 준비 포스기 무선단말기 저렴한",
+        "url": "https://cafe.naver.com/firstspecialone/839",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "‘광주호시 게장&새우장 전문점’ 혼밥도 추천하는 광주 북구 게장",
+        "url": "https://blog.naver.com/bunwi6i/224422679547",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "하다가 광주 호시 게장&새우장 전문점 가기로 결정 매장 내부 분위기는 이렇게 생김 저기 보면 1인석도",
+        "url": "https://blog.naver.com/rladptha/224337046997",
+        "date": "2026-07-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 20,
+      "fit": 14,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pextyub",
+    "name": "깐깐한족발 용봉점",
+    "category": "한식>족발,보쌈",
+    "address": "전남광주통합특별시 북구 용봉택지로 82 깐깐한족발 용봉점",
+    "tel": "",
+    "link": "http://instagram.com/kkanjok_official/?hl=ko",
+    "lat": 35.178278,
+    "lng": 126.895606,
+    "dist": 1132,
+    "desc": "",
+    "reviews": {
+     "blog": 1986,
+     "cafe": 35,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "pwjoa7q",
+    "name": "탕화쿵푸마라탕 전대점",
+    "category": "음식점>마라탕",
+    "address": "전남광주통합특별시 북구 우치로 60 1층 102호",
+    "tel": "",
+    "link": "https://www.instagram.com/tanghuokungfu_korea/",
+    "lat": 35.172639,
+    "lng": 126.912555,
+    "dist": 707,
+    "desc": "",
+    "reviews": {
+     "blog": 422,
+     "cafe": 15,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 4,
+    "zone": "st:광주역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1l0ftr1",
+    "name": "애상마라탕&훠궈무한리필",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 북구 면앙로6번길 68 1층 애상마라탕. 훠궈무한리필",
+    "tel": "",
+    "link": "",
+    "lat": 35.177276,
+    "lng": 126.913398,
+    "dist": 490,
+    "desc": "",
+    "reviews": {
+     "blog": 134,
+     "cafe": 1,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 30,
+      "q": [
+       {
+        "text": "이번에 다녀온 광주 애상훠궈 무한리필은 훠궈를 좋아하는 분들이라면 한 번쯤 방문해보기 좋은 곳이었어요",
+        "url": "https://blog.naver.com/hika_chann/224428312247",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "금방 리필되긴 했어용 주류",
+        "url": "https://blog.naver.com/naynay998/224483088814",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 훠궈 무한리필 북구 용봉동 전대 맛집 애상마라탕&훠궈무한리",
+        "url": "https://blog.naver.com/e3717704/224440464335",
+        "date": "2026-10-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 애상훠궈 신상맛집 충장로 훠궈집 마라탕 무한리필 가성비 맛",
+        "url": "https://blog.naver.com/meenoi88/224408103994",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비의 무한리필 훠궈 맛집",
+        "url": "https://blog.naver.com/guddns251/224413818622",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "충장로 맛집 애상회전훠궈 가성비 미쳤다",
+        "url": "https://blog.naver.com/mikyaksnfk7/224457630924",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 충장로 훠궈 마라탕 무한리필 혼밥 성지",
+        "url": "https://blog.naver.com/unibebe84/224456435423",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥 추천 |",
+        "url": "https://blog.naver.com/haanah_5423/224425585935",
+        "date": "2026-09-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 3,
+      "fit": 21,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p1hx9ppg",
+    "name": "써브웨이 광주전남대후문점",
+    "category": "음식점>샌드위치",
+    "address": "전남광주통합특별시 북구 우치로 124 1층",
+    "tel": "",
+    "link": "http://www.subway.co.kr/",
+    "lat": 35.178435,
+    "lng": 126.912261,
+    "dist": 389,
+    "desc": "",
+    "reviews": {
+     "blog": 127,
+     "cafe": 4,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 30,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "전대 후문까지 갔는데 혼자 가기 쫄려가지고 김희진 소환시켜서 델꼬감 면접 끝나고 잠깐 전남대 들어가서 산책했는데 사실 광주대학 갈",
+        "url": "https://blog.naver.com/q_cha3a/224428741414",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "전남대 간단하게 먹을 수 있는 써브웨이에서 혼밥추천",
+        "url": "https://blog.naver.com/hello_1525/223158591661",
+        "date": "2023-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문 공대쪽문 횡단보도 앞에 위치한 서브웨이 광주 전남대후문점 평일 점심시간에는 사람이 거의 꽉 찰 정도로 학생 손님들이 많은 지점이에요 …",
+        "url": "https://blog.naver.com/suyom23/224085363799",
+        "date": "2025-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 2,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "pw3f9oc",
+    "name": "푸다회전훠궈 전대점",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 북구 우치로90번길 7-7 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.175875,
+    "lng": 126.912955,
+    "dist": 496,
+    "desc": "",
+    "reviews": {
+     "blog": 163,
+     "cafe": 2,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 9,
+      "q": [
+       {
+        "text": "용봉동맛집 푸다훠궈 전대점 꿔바로우 마라샹궈 무한리필 솔직후기",
+        "url": "https://blog.naver.com/spring419_/224493579938",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 푸다회전훠거 전대점 내돈내산후기 광주 무한리필훠거 추천",
+        "url": "https://blog.naver.com/hyeza__zip/224470682708",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 훠궈 무한리필 푸다회전훠궈 전대점 점심 메뉴 추천",
+        "url": "https://blog.naver.com/bgh1563/224471822822",
+        "date": "2026-11-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "끗 #푸다훠궈 #광주훠궈 #광주1인훠궈 #용봉동훠궈 #용봉동맛집 #전대훠궈 #전대후문훠궈 #솔직후기 #내돈내산 #푸다회전훠궈 #전대점 #광주훠…",
+        "url": "https://blog.naver.com/ok__zoo/224414370096",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동 맛집 푸다회전훠궈답게 웨이팅하는",
+        "url": "https://blog.naver.com/141327/224392059665",
+        "date": "2026-08-27",
+        "src": "블로그"
+       },
+       {
+        "text": "곳이에요 전대후문 거리에 위치해있는 푸다회전훠궈 전대점 4가지 프리미엄 육수가 준비되어 있어서 원하는 육수로 골라 즐길 수 있습니다 혹시나 웨…",
+        "url": "https://blog.naver.com/piou3693/224369029159",
+        "date": "2026-08-05",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p1babuw0",
+    "name": "도야짬뽕 용봉점",
+    "category": "음식점>중식당",
+    "address": "전남광주통합특별시 북구 용주로30번길 50",
+    "tel": "",
+    "link": "",
+    "lat": 35.180671,
+    "lng": 126.903448,
+    "dist": 525,
+    "desc": "",
+    "reviews": {
+     "blog": 218,
+     "cafe": 5,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 7,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p19zir53",
+    "name": "영발원",
+    "category": "중식>중식당",
+    "address": "전남광주통합특별시 북구 서림로 141",
+    "tel": "",
+    "link": "",
+    "lat": 35.160042,
+    "lng": 126.900349,
+    "dist": 2097,
+    "desc": "",
+    "reviews": {
+     "blog": 1001,
+     "cafe": 189,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "매장 정보 및 웨이팅 팁 상호: 영발원 (1955년 개업 정통 중화요리)",
+        "url": "https://blog.naver.com/crispsnovv/224487268629",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "11시 40분쯤 지인을 유동4거리에서 만나 주변에서 유명한 중국음식점인 영발원에서 줄서서 기다린지 10분 지나 자리를 배정받아 점심을 먹고 근…",
+        "url": "https://blog.naver.com/swk1717/224475106025",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "선수들도 줄 서서 먹는 건짬뽕 대표 맛집",
+        "url": "https://blog.naver.com/mio_moneyworld/224444825727",
+        "date": "2026-10-17",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p1v45a0b",
+    "name": "돼지똥꼬 전대후문본점",
+    "category": "한식>곱창,막창,양",
+    "address": "전남광주통합특별시 북구 서방로9번길 27 1층 돼지똥꼬",
+    "tel": "",
+    "link": "",
+    "lat": 35.174731,
+    "lng": 126.914211,
+    "dist": 657,
+    "desc": "",
+    "reviews": {
+     "blog": 243,
+     "cafe": 5,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "편하고 가성비 좋게 쫄깃한 막창 즐기고 싶으시다면",
+        "url": "https://blog.naver.com/g_ngmo/224481709038",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전대후문 막창 맛집 _돼지똥꼬 | 연탄구이 돼지막창 가성비 술",
+        "url": "https://blog.naver.com/jjostory_o/224176977851",
+        "date": "2026-02-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#성심당 성심당 롯백 웨이팅 미쳤더라 카트 꼭 챙기시길 전대후문 막창 곱창 맛집 #돼지똥꼬 ㅎ이가 극찬한 이유가 있다 소방관인 동기 언니 남편…",
+        "url": "https://blog.naver.com/mono760_/224365089616",
+        "date": "2026-08-01",
+        "src": "블로그"
+       },
+       {
+        "text": "#광주 #전대후문#전대본점#막창#곱창#돼지똥꼬#친구 #수다#불금 돼지똥꼬 친구들과 오랜만에 만나서 간 집근처에 있는 돼지똥꼬 웨이팅 기기도 있…",
+        "url": "https://blog.naver.com/rlaekgp1702/221940518254",
+        "date": "2020-05-02",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p1acn19f",
+    "name": "맥도날드 용봉DT점",
+    "category": "양식>햄버거",
+    "address": "전남광주통합특별시 북구 설죽로 283",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 35.185108,
+    "lng": 126.898231,
+    "dist": 1205,
+    "desc": "",
+    "reviews": {
+     "blog": 196,
+     "cafe": 13,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "24시간 용봉DT 북구 광주 북구 설죽로 283 062-419-2300 24시간",
+        "url": "https://blog.naver.com/ghs12321/224394645387",
+        "date": "2026-08-30",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동24시간영업 맛집 맥도날드에서 먹는 맥스파이시 토마토 치즈",
+        "url": "https://blog.naver.com/hello_1525/223410663441",
+        "date": "2024-04-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주맛집/용봉동 햄버거] 24시간 버거가 생각날땐 맥도날드 용봉DT",
+        "url": "https://blog.naver.com/merrell777/150174758821",
+        "date": "2013-08-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "pyi8wio",
+    "name": "더마라",
+    "category": "중식>마라탕",
+    "address": "전남광주통합특별시 북구 용봉택지로 46 주건축물제1동 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.17844,
+    "lng": 126.891259,
+    "dist": 1527,
+    "desc": "",
+    "reviews": {
+     "blog": 6,
+     "cafe": 0,
+     "latest": "2024-10-23"
+    },
+    "studentPosts": 0,
+    "zone": "dong:주건축물제1동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 8,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 1
+     }
+    },
+    "rank": 33,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "pp432ix",
+    "name": "하루연어 전남대점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 호동로15번길 55 1층 하루연어",
+    "tel": "",
+    "link": "",
+    "lat": 35.177617,
+    "lng": 126.914294,
+    "dist": 568,
+    "desc": "",
+    "reviews": {
+     "blog": 1497,
+     "cafe": 48,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 37,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 12,
+      "q": [
+       {
+        "text": "광주 북구 하루연어(전남대점) | 일식집 가성비 혜자 덮밥 전문점 리",
+        "url": "https://blog.naver.com/runtimelife/224402941595",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 푸짐한 솥밥 한 끼",
+        "url": "https://blog.naver.com/seyoung5600/224460257643",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "10000% • • • #하루연어 #전대하루연어 #전대연어 #전대방어 #전남대방어 #광주방어맛집 #전대맛집 #전대술집 #전대사시미 #전대찐맛집…",
+        "url": "https://blog.naver.com/mvvgoozip/224489525630",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "전대맛집 #전대점심 #전대데이트 #용봉동맛집 #중흥동맛집 #북구청맛집 #북구청점심 #전대하루연어",
+        "url": "https://blog.naver.com/seyoung5600/224460257643",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "#전남대밥집 #전대하루솥밥 #광주북구솥밥 #전대하루연어 #광주맛집 #광주솥밥 #광주북구맛집 #전남대맛집 #전남대밥집 #전대맛집 #전대점심 #전…",
+        "url": "https://blog.naver.com/mariah1010/224452509516",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "❤️ 해시태그 #전남대밥집 #전대하루솥밥 #광주북구솥밥 #광주맛집 #광주솥밥 #광주북구맛집 #전남대맛집 #전대맛집 #전대점심 #전대데이트 #용…",
+        "url": "https://blog.naver.com/pinr2424/224464036869",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "전남대학교 후문 근처에서 식사할 곳을 찾거나 친구들과 모임",
+        "url": "https://blog.naver.com/kttn559/224456049320",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "전남대 맛집 하루연어 전대점 점심특선 가성비 대학생 식사 광주 북",
+        "url": "https://blog.naver.com/mylifezip/224407688322",
+        "date": "2026-09-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 21,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pbqkgvs",
+    "name": "레트로포차",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 자미로 59",
+    "tel": "",
+    "link": "",
+    "lat": 35.171305,
+    "lng": 126.904192,
+    "dist": 805,
+    "desc": "",
+    "reviews": {
+     "blog": 133958,
+     "cafe": 3071,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "추천드립니다 #신림역술집 #신림술집 #신림역포차 #신림포차 #신림역맛집 #신림맛집 #청년포차 #신림청년포차 #신림오뎅탕 #신림역오뎅탕 #신림가…",
+        "url": "https://blog.naver.com/chingya_ayo/224491011211",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "포항 쌍사 술집 빅대디포장마차 쌍사점 레트로 감성 가성비 안주 맛",
+        "url": "https://blog.naver.com/ggobely/224492057098",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[건대]짱구야학교가자 건대점/건대 가성비 술집/건대 레트로 포차",
+        "url": "https://blog.naver.com/siwonhadang/224490491122",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "광안리 맛집 데이트 맹구포차 광안본점",
+        "url": "https://blog.naver.com/pba02183/224492579833",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "이번에 남자친구와 상무지구 데이트를 하면서 청불천막집포차 광주상무점에 다녀왔어요",
+        "url": "https://blog.naver.com/davio-/224496028226",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "#신논현역맛집 #신논현맛집 #논현동맛집 #이팔청춘 #신논현이팔청춘 #신논현역술집 #신논현술집 #논현동술집 #신논현닭볶음탕 #강남닭볶음탕 #강남…",
+        "url": "https://blog.naver.com/dingdong5916/224492672213",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "넓고 쾌적한 매장과 친절한 서비스",
+        "url": "https://blog.naver.com/koharu19543/224491281836",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "매장이 넓고 대형 스크린도 있어서",
+        "url": "https://blog.naver.com/matitjin/224488817703",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 쾌적한데 포차 특유의 감성도 있어서 분위기 자체가 재밌어요 ㅎㅎ 사진",
+        "url": "https://cafe.naver.com/cheony/289",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽 03:00까지 *금,토는 새벽 04:00까지 ☎️전화번호 0507-1476-0011 삼산에 위치한 레트로 포차 감성의 술집 만남의 광장,…",
+        "url": "https://blog.naver.com/naltok0723/224484003800",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "방이먹자골목 24시간 레트로 포차",
+        "url": "https://blog.naver.com/matitjin/224488817703",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 29,
+      "fit": 20,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1w9whab",
+    "name": "와인에빠지다",
+    "category": "술집>와인",
+    "address": "전남광주통합특별시 북구 설죽로217번길 28 1층 와인에빠지다",
+    "tel": "",
+    "link": "https://www.instagram.com/wabba_yb",
+    "lat": 35.179302,
+    "lng": 126.894627,
+    "dist": 1231,
+    "desc": "",
+    "reviews": {
+     "blog": 1981585,
+     "cafe": 178955,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "잠실새내 24시간 맛집 와인에 빠진 저팔계 잠실 찐맛집",
+        "url": "https://blog.naver.com/chamchi_baebae/224457448734",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "잠실새내 24시간 야장 고깃집 와인에빠진저팔계",
+        "url": "https://blog.naver.com/tnrud2665/224434444604",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "잠실새내역 맛집 와인에빠진저팔계 24시간 영업 고기 맛집",
+        "url": "https://blog.naver.com/tzy2909/224431903321",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 동명동 와인바 추천｜분위기 좋은 와인에빠지다 데이트 후기",
+        "url": "https://blog.naver.com/cwypmhroyal/224478324234",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ #용봉동술집 #전철우술집 #광주와인바 #광주와인에빠지다 #용봉동데이트 #전철우데이트 #용봉동맛집 #전철우맛집 #전철우사거리술집 #전철우사…",
+        "url": "https://blog.naver.com/mimi930806/224428169338",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주] 분위기 좋은 와인에 빠지다 봉선점_데이트 코스",
+        "url": "https://blog.naver.com/kikipuma/224127135439",
+        "date": "2025-12-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 35,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1hzwxak",
+    "name": "토키도키 전대후문점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 우치로110번길 28 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.177285,
+    "lng": 126.913931,
+    "dist": 538,
+    "desc": "",
+    "reviews": {
+     "blog": 108,
+     "cafe": 0,
+     "latest": "2026-07-17"
+    },
+    "studentPosts": 10,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "전대후문 술집 토키도키 전대후문점 전남대 가성비 술집",
+        "url": "https://blog.naver.com/pp_pp__/223269507713",
+        "date": "2023-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 전대생에게 인기있는 맛집 토키도키 후기를 남길려고합니다 여기 꼬지가 맛있고 전체적으로 안주가격이 저렴해서 오기 좋더라고요 토키도키 위치…",
+        "url": "https://blog.naver.com/wjdgml3824/224148665946",
+        "date": "2026-01-16",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 전남대학교 후문 저렴하고 맛있는 술집 '토키도키 전대",
+        "url": "https://blog.naver.com/tturuu_/223698363366",
+        "date": "2024-12-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[광주 용봉동] 단체 모임 가능한 전대후문술집 토키도키 이자카야",
+        "url": "https://blog.naver.com/richgirl9999/224094631469",
+        "date": "2025-12-01",
+        "src": "블로그"
+       },
+       {
+        "text": "단체석 있는 전대후문 이자카야 2차회식 맛집",
+        "url": "https://blog.naver.com/marvelhill/224163151334",
+        "date": "2026-01-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 북구] 용봉동 전대후문-토키도키,이자카야,단체석,술집,아사",
+        "url": "https://blog.naver.com/12rkddnjs/223369470738",
+        "date": "2024-02-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "5/5) #전대후문 #전대후문술집 #전대후문이자카야 #토키도키 #토키도키이자카야 #전대후문맛집 #전대후문2차 #대학생술집 #대학가술집 #내돈내…",
+        "url": "https://blog.naver.com/marvelhill/224163151334",
+        "date": "2026-01-28",
+        "src": "블로그"
+       },
+       {
+        "text": "뭐 맡기면 보조배터리도 빌려 준다한거같아요 여튼 토키도키 다음으로 전대후문 아지트 될거같아요 진짜 이가격에 이맛에 이많은 안주 다 내 취향저격…",
+        "url": "https://blog.naver.com/eeungseo_/224337047743",
+        "date": "2026-07-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 9,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "px7omhz",
+    "name": "겟썸",
+    "category": "술집>바(BAR)",
+    "address": "전남광주통합특별시 북구 우치로100번길 10-4 겟썸",
+    "tel": "",
+    "link": "https://www.instagram.com/getsome_cocktail/",
+    "lat": 35.176212,
+    "lng": 126.912922,
+    "dist": 478,
+    "desc": "",
+    "reviews": {
+     "blog": 37615,
+     "cafe": 10017,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "추천드려요 :) #강남 #강남카페 #겟썸커피 #강남겟썸커피 #강남카페추천 #강남데이트코스 #getsomecoffee",
+        "url": "https://blog.naver.com/spring136/221810225476",
+        "date": "2020-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 겟썸커피 데이트 추천",
+        "url": "https://cafe.naver.com/secretcontessa/167129",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 28,
+      "fit": 3,
+      "student": 9,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p103m4kp",
+    "name": "수작 전남대점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 호동로15번길 38",
+    "tel": "",
+    "link": "https://ililsoojak.com/",
+    "lat": 35.17682,
+    "lng": 126.914584,
+    "dist": 605,
+    "desc": "",
+    "reviews": {
+     "blog": 380,
+     "cafe": 47,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 40,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "전대술집 당나발포차 전남대점 주문 빠르고 가성비 2차용",
+        "url": "https://blog.naver.com/muteppo1010/224321467139",
+        "date": "2026-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비랑 분위기",
+        "url": "https://blog.naver.com/qmdmdl1211/224337465448",
+        "date": "2026-07-06",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문 술집 / 저렴하고 다양한 안주 맛집 *수작*",
+        "url": "https://blog.naver.com/heedong2-/223107225920",
+        "date": "2023-05-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "game",
+      "t": "게임 거리 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "9월 테마활동 방탈출 F조",
+        "url": "https://cafe.naver.com/ykajnu/135",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "9월 테마활동 방탈출 E조",
+        "url": "https://cafe.naver.com/ykajnu/129",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 게임 거리가 있다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 16,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "py148q8",
+    "name": "생생호프 전남대점",
+    "category": "술집>맥주,호프",
+    "address": "전남광주통합특별시 북구 호동로63번길 64 1, 2층",
+    "tel": "",
+    "link": "https://www.sangsanghof.com/",
+    "lat": 35.177036,
+    "lng": 126.914303,
+    "dist": 575,
+    "desc": "",
+    "reviews": {
+     "blog": 126,
+     "cafe": 10,
+     "latest": "2026-09-15"
+    },
+    "studentPosts": 34,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "️ 맛집 기행 뚜뚜입니다 오늘은 가성비 좋은데 안주도 맛있고 시원한 살얼음 맥주부터 하이볼",
+        "url": "https://blog.naver.com/sujeong5336/224132733061",
+        "date": "2026-01-03",
+        "src": "블로그"
+       },
+       {
+        "text": "생생호프 전남대점은 맛있는 안주와 가성비 좋은 술 그리고 감각적인 분위기까지 삼박자를 모두 갖춘 전남대술집입니다",
+        "url": "https://blog.naver.com/jbk11111/224103900065",
+        "date": "2025-12-09",
+        "src": "블로그"
+       },
+       {
+        "text": "#전남대술집 #전남대맛집 #생생호프 #생생호프전남대점 #전남대호프집 #전남대맥주 #전남대치킨 #전남대피자 #광주술집 #광주맛집 #광주전남대 #…",
+        "url": "https://blog.naver.com/tjsdnr27/224133257139",
+        "date": "2026-01-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "전남대 후문 핫플 상아슈퍼 단체모임 하기 좋은 곳 안녕하세요",
+        "url": "https://blog.naver.com/kingrldus55/224412311341",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 전대후문 단체 모임 술집 추천 생생호프 전남대점",
+        "url": "https://blog.naver.com/als1023dk_/224102939545",
+        "date": "2025-12-09",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문 신상 술집 / 단체로 방문하기 좋을 2차 맥주집 *생생호프",
+        "url": "https://blog.naver.com/heedong2-/223294596488",
+        "date": "2023-12-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 9,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1kr0l12",
+    "name": "포차야해",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 저불로 38 1층 포차야해 (전철우사거리 인근)",
+    "tel": "",
+    "link": "",
+    "lat": 35.177743,
+    "lng": 126.895379,
+    "dist": 1151,
+    "desc": "",
+    "reviews": {
+     "blog": 5437,
+     "cafe": 643,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "여수 | 더호텔수 가성비 호텔 추천 수영장 무료",
+        "url": "https://blog.naver.com/kjw6162/224401567440",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 여수 숙소 오션뷰 낭만포차 B",
+        "url": "https://blog.naver.com/okm631004a/224492060333",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "여수 호텔 오션뷰 숙소 가성비 좋은 더호텔수 바베큐 & 조식 후기",
+        "url": "https://blog.naver.com/arangharang/224437325257",
+        "date": "2026-10-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#여수맛집 #여수낭만포차 #여수낭만포차야해 #여수야해 #호텔더수 #여수호텔더수 #여수라운지바 #여수BBQ #여수돌산맛집 #여수밤바다 #여수야경…",
+        "url": "https://blog.naver.com/invu1004xxx/224429426182",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "10,000원 ✔️낭만포차 야해: 18:00 ~ 24:00 ✔️ 루프탑 수영장: 15:00 ~ 21:00 (계절별 운영 여부 확인) 커플이 하…",
+        "url": "https://blog.naver.com/hyeon89102/224443152540",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[천안아산데이트코스]천안근교드라이브야경/당진애견동반횟집바다",
+        "url": "https://blog.naver.com/wldus6003/224411678102",
+        "date": "2026-09-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 용봉동 회식하기 좋은 단체 술집 포차야해 스무 번 넘게 방문 회식만 열 번 이상 광주 용봉동 단체모임 회식은 포차야해",
+        "url": "https://blog.naver.com/kingrldus55/224338210167",
+        "date": "2026-07-06",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동 술집 [포차야해] 단체모임 스포츠 관람하기 좋은곳",
+        "url": "https://blog.naver.com/barona0920/224169785928",
+        "date": "2026-02-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 26,
+      "fit": 17,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pdxqxts",
+    "name": "미나미",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 우치로 104-3 1층 왼쪽가게 미나미",
+    "tel": "",
+    "link": "https://www.instagram.com/minami.__.mi",
+    "lat": 35.176834,
+    "lng": 126.912623,
+    "dist": 430,
+    "desc": "",
+    "reviews": {
+     "blog": 354465,
+     "cafe": 181293,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "일본 시즈오카 시미즈코 미나미 천연 남방참치덮밥 미나미 마구로동 평일 점심 웨이팅 후기 시즈오카",
+        "url": "https://blog.naver.com/arare_erara/224480636642",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "한국어 메뉴판도 있더라구요 초밥 웨이팅 싫으신분들은 미나미나미 가보세요 도톤보리 10분내 거리였어요~",
+        "url": "https://cafe.naver.com/worldtravelcafe/1126402",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1sgqcnj",
+    "name": "화반",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 중문로9번길 54 1층",
+    "tel": "",
+    "link": "http://instagram.com/hwa_ban",
+    "lat": 35.174305,
+    "lng": 126.915485,
+    "dist": 781,
+    "desc": "",
+    "reviews": {
+     "blog": 74187,
+     "cafe": 131558,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1f3sss",
+    "name": "스페샬나잇트 전대후문점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 호동로15번길 26-1",
+    "tel": "",
+    "link": "https://www.instagram.com/specialnight_chonnam",
+    "lat": 35.176273,
+    "lng": 126.91461,
+    "dist": 621,
+    "desc": "",
+    "reviews": {
+     "blog": 313,
+     "cafe": 1,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "스페셜나잇트 전대후문점 재방문 할정도로 너무 맛있었고 분위기도 좋아서 데이트맛집이면서 가격대가",
+        "url": "https://blog.naver.com/ji_life_/224418755278",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전대후문 데이트 코스 총정리 | 전남대학교 맛집",
+        "url": "https://blog.naver.com/yujaehui_/224430572284",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동 [ 스페샬나잇트 전대후문점 ] 데이트 단체 모임 하기 좋은 감",
+        "url": "https://blog.naver.com/zzan_i_/224383065752",
+        "date": "2026-08-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "용봉동 [ 스페샬나잇트 전대후문점 ] 데이트 단체 모임 하기 좋은 감",
+        "url": "https://blog.naver.com/zzan_i_/224383065752",
+        "date": "2026-08-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 스페샬나잇트<전대후문 일본식 핫플 술집/단체모임 가",
+        "url": "https://blog.naver.com/igotoschoolbybus709/224211861193",
+        "date": "2026-03-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 13,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pmc6g00",
+    "name": "토라 전남대점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 호동로63번길 71 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.176842,
+    "lng": 126.914011,
+    "dist": 553,
+    "desc": "",
+    "reviews": {
+     "blog": 105,
+     "cafe": 3,
+     "latest": "2026-10-20"
+    },
+    "studentPosts": 28,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "[광주 용봉동] 전대후문 가성비 이자카야 다양한 하이볼 '토라 전남",
+        "url": "https://blog.naver.com/richgirl9999/224286167950",
+        "date": "2026-05-15",
+        "src": "블로그"
+       },
+       {
+        "text": "전대 후문 맛집 후토후토 가성비 3만 원 후토마키 세트",
+        "url": "https://blog.naver.com/rehab0827/224409418601",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문술집 '토라 전남대점' 가격도 저렴하고",
+        "url": "https://blog.naver.com/cool0278/223243739956",
+        "date": "2023-10-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "전남대 밥집 데이트에 딱이야",
+        "url": "https://blog.naver.com/like3624/224175456369",
+        "date": "2026-02-07",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문토라 #토라 #이자캉토라 #북구 #저녁메뉴 #일상 #데이트 #내돈내산 #회식 #술모임 #술집추천#단체",
+        "url": "https://blog.naver.com/wlgus760/223555378179",
+        "date": "2024-08-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 9,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1ri20z7",
+    "name": "기밀",
+    "category": "술집>와인",
+    "address": "전남광주통합특별시 북구 우치로100번길 84 1층 101호",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/key__meal",
+    "lat": 35.176562,
+    "lng": 126.917008,
+    "dist": 827,
+    "desc": "",
+    "reviews": {
+     "blog": 995249,
+     "cafe": 270390,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1bxj2mp",
+    "name": "니쿠",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 저불로69번길 19 1층",
+    "tel": "",
+    "link": "https://www.youtube.com/@nikutube_",
+    "lat": 35.180549,
+    "lng": 126.893193,
+    "dist": 1384,
+    "desc": "",
+    "reviews": {
+     "blog": 34739,
+     "cafe": 4649,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "테이블에 앉아 메뉴를 살펴보다가 가성비가 돋보이는 니쿠세트를 주문해 보았습니다",
+        "url": "https://blog.naver.com/jeil274/224494792659",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 니쿠",
+        "url": "https://blog.naver.com/mm0107733/224494796258",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 기장 일광 놀이방이 있는 가성비 고깃집 추천 l 한끼니쿠",
+        "url": "https://blog.naver.com/oooon0811/224484041917",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 27,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pir6olw",
+    "name": "통발 전대상대점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 반룡로28번길 32-1",
+    "tel": "",
+    "link": "http://www.instagram.com/gwangju_tong_bal",
+    "lat": 35.177542,
+    "lng": 126.90056,
+    "dist": 681,
+    "desc": "",
+    "reviews": {
+     "blog": 289,
+     "cafe": 23,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 8,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "맛집 #광주맛집 #북구맛집 #용봉동맛집 #전대술집 #전대가성비 #전대저렴한 #광주술집 #전대야구술집 #전대대형스크린 #전대곱도리탕 #광주곱도리…",
+        "url": "https://blog.naver.com/omk3235/224445651964",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "#통발 #통발전대상대점 #광주북구맛집 #광주북구술집 #전대상대맛집 #전대상대술집 #전대맛집 #전대후문맛집 #전대회식 #전대상대모임 #광주낙곱새…",
+        "url": "https://blog.naver.com/hrbuffett/224422487339",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p5egjmz",
+    "name": "당나발포차 전남대점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 호동로15번길 36 지상 1층, 2층",
+    "tel": "",
+    "link": "https://dangnabal.com/",
+    "lat": 35.176707,
+    "lng": 126.914586,
+    "dist": 607,
+    "desc": "",
+    "reviews": {
+     "blog": 90,
+     "cafe": 1,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 31,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 15,
+      "q": [
+       {
+        "text": "#광주맛집 #당나발포차전남대점 #전대술집 #전대후문술집 #용봉동술집 #광주용봉동술집 #전남대술집 #전남대후문술집 #광주가성비술집 #전대후문가성…",
+        "url": "https://blog.naver.com/bozzang_log/224445028890",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "전대 후문 가성비 술집 추천 안주와 생맥주가 맛있는 당나발포차 전",
+        "url": "https://blog.naver.com/jbk11111/224420604443",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[전대술집] 단체 모임하기 좋은 가성비 최고 핫플",
+        "url": "https://blog.naver.com/ossamstudy/224431695930",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[전대술집] 단체 모임하기 좋은 가성비 최고 핫플",
+        "url": "https://blog.naver.com/ossamstudy/224431695930",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "발급 당나발포차 전남대점은 1,2층에 있으며 한 층 당 테이블이 많아 단체석이 가능해요",
+        "url": "https://blog.naver.com/rlagywls265/224322824737",
+        "date": "2026-06-21",
+        "src": "블로그"
+       },
+       {
+        "text": "단체모임하기 좋은 술집으로 추천해요",
+        "url": "https://blog.naver.com/nyunyumom/224438417859",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 5,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1cncj0m",
+    "name": "한향",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 용주로8번길 46 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hanhyang_/",
+    "lat": 35.179942,
+    "lng": 126.901249,
+    "dist": 661,
+    "desc": "",
+    "reviews": {
+     "blog": 2172,
+     "cafe": 966,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가격도 저렴하고 이 정도 맛이면 고향의 맛 인정",
+        "url": "https://cafe.naver.com/sapporolife/29",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "더구나 가성비도 좋고요",
+        "url": "https://cafe.naver.com/nanhye2015/10126",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p17zaduk",
+    "name": "심쿵노래홀",
+    "category": "술집>유흥주점",
+    "address": "전남광주통합특별시 북구 중흥로 86 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.163648,
+    "lng": 126.903609,
+    "dist": 1627,
+    "desc": "",
+    "reviews": {
+     "blog": 5150,
+     "cafe": 767,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "단체 모임에 활용하기 좋은 공간 구성 심쿵아라가자는 넓은 홀과 독립된 룸 2개를 갖추고 있어요",
+        "url": "https://blog.naver.com/kimblog09/224457354560",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "모임 노래 좋아하는 사람들의 친목 모임 낮부터 즐기는 특별한 파티 검단 아라역 인근 심쿵 아라가자 낮술: 사전예약 문의 (낮에문여는거가능) 룸…",
+        "url": "https://blog.naver.com/kkk_2444/224450661393",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "때 심쿵아라가자로 놀러오세요 검단신도시 아라역 인근 ⏰ 영업시간 19:00 ~ 04:00 홀 + 룸 노래 가능 단체모임 환영 #검단술집 #아라…",
+        "url": "https://blog.naver.com/kkk_2444/224413076903",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "단체 모임에 활용하기 좋은 공간 구성 심쿵아라가자는 넓은 홀과 독립된 룸 2개를 갖추고 있어요",
+        "url": "https://blog.naver.com/kimblog09/224457354560",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "때 심쿵아라가자로 놀러오세요 검단신도시 아라역 인근 ⏰ 영업시간 19:00 ~ 04:00 홀 + 룸 노래 가능 단체모임 환영 #검단술집 #아라…",
+        "url": "https://blog.naver.com/kkk_2444/224413076903",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "아라동 단체모임술집 [심쿵 아라가자] 2026년 연말단체모임 예약받습",
+        "url": "https://blog.naver.com/kkk_2444/224437439668",
+        "date": "2026-10-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "거기서 연인인 남녀의 노래가 들린다고 했던",
+        "url": "https://cafe.naver.com/yunchanlims/610",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "같이 실린 ‘노코멘트’는 반대로 연인의 마지막 인터뷰를 노래한 곡이라",
+        "url": "https://cafe.naver.com/weandyou/14626",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 25,
+      "fit": 13,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pvy3cc6",
+    "name": "이솝 용봉점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 저불로39번길 7-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/e_sop_yongbong/",
+    "lat": 35.177949,
+    "lng": 126.894572,
+    "dist": 1225,
+    "desc": "",
+    "reviews": {
+     "blog": 367,
+     "cafe": 14,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "일단 18시에 오픈하고 새벽3시에 문을 닫네요",
+        "url": "https://blog.naver.com/flhd1004/224427137435",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "21세기동물병원 대구광역시 동구 아양로 216 24시 대전동물의료센터",
+        "url": "https://cafe.naver.com/krvt/2066",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광주 용봉동 이자카야 술집 이솝ㅣ족발창고 가성비 최고",
+        "url": "https://blog.naver.com/teammacsw/224497097141",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 술집 이솝 | 가성비 좋은 이자카야",
+        "url": "https://blog.naver.com/dlghwls1202/224286302228",
+        "date": "2026-05-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#용봉동이자카야 #용봉동술집 #용봉동맛집 #이솝용봉점 #전철우사거리맛집 #용봉동이솝 #광주이자카야 #광주용봉동맛집 #용봉동사시미 #광어사시미 …",
+        "url": "https://blog.naver.com/richgirl9999/224420096577",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "매장분위기도 좋아서 데이트 코스로도 괜찮을 듯",
+        "url": "https://blog.naver.com/zidols_choice/224347324741",
+        "date": "2026-07-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 15,
+      "fit": 17,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "pxady4p",
+    "name": "쇼부 용봉점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 저불로69번길 20 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/shobu_official",
+    "lat": 35.180848,
+    "lng": 126.893284,
+    "dist": 1383,
+    "desc": "",
+    "reviews": {
+     "blog": 483,
+     "cafe": 13,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "#용봉동술집 #용봉동이자카야 #용봉동횟집 #용봉동맛집 #쇼부 #쇼부용봉점 #광주용봉동맛집 #광주용봉동술집 #광주이자카야 #광주횟집 #광주해산물…",
+        "url": "https://blog.naver.com/richgirl9999/224475952128",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "#쇼부 #광주쇼부 #쇼부용봉점 #용봉동술집 #용봉동이자카야 #광주북구맛집 #광주술집 #광주맛집 #용봉동맛집 #용봉동해산물 #광주해산물맛집 #광…",
+        "url": "https://blog.naver.com/myflourish365/224354454320",
+        "date": "2026-07-22",
+        "src": "블로그"
+       },
+       {
+        "text": "이자카야 쇼부는 제철 해산물을 꽉찬 구성으로 맛볼수 있는 곳으로 연인들 사이에서 요즘 아주 핫한 곳이랍니다 용봉 본점 /수완직영점/풍암직영점 …",
+        "url": "https://blog.naver.com/forsy113/224480296869",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "쇼부 용봉점 매일 만석에 웨이팅있는 해산물맛집 [쇼부",
+        "url": "https://blog.naver.com/jhj_m/224461492504",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 용봉동 술집] 광주 해산물맛집 '쇼부' 매일 만석 웨이팅 필수",
+        "url": "https://blog.naver.com/guddns251/224363719886",
+        "date": "2026-07-31",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동에서 가장 핫한 해산물집 웨이팅이 거의 있는곳 광주 하남2지구에 독도랑 거의 비슷한곳",
+        "url": "https://cafe.naver.com/chammatzip/4806",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "우산동 / 득량만횟집 광주 가성비",
+        "url": "https://cafe.naver.com/dbsxor2008/74820",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "방역업체 새니텍입니다 업계 2위이며 해충관련 정기방제 기본계약 2년이지만 계약기간 조정 가능합니다 현재 타 업체 이용중이시면 같은 조건으로 더…",
+        "url": "https://cafe.naver.com/gray68eg7/200",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "방역업체 새니텍입니다 업계 2위이며 해충관련 정기방제 기본계약 2년이지만 계약기간 조정 가능합니다 현재 타 업체 이용중이시면 같은 조건으로 더…",
+        "url": "https://cafe.naver.com/gray68eg7/187",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 17,
+      "fit": 10,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pblfy7m",
+    "name": "해방촌",
+    "category": "술집>포장마차",
+    "address": "전남광주통합특별시 북구 경열로 211",
+    "tel": "",
+    "link": "",
+    "lat": 35.158425,
+    "lng": 126.905782,
+    "dist": 2166,
+    "desc": "",
+    "reviews": {
+     "blog": 371466,
+     "cafe": 65219,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "노을까지 보는 데이트코",
+        "url": "https://blog.naver.com/lifeliking/224489007950",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "해방촌 신흥시장 용산 놀거리 데이트 코스 서울 가볼만한곳",
+        "url": "https://blog.naver.com/zzzzz038/224494956172",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "해방촌술집 슈타인운드바움 | 해방촌 데이트",
+        "url": "https://blog.naver.com/nuyread_/224494583608",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 32,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1qln54k",
+    "name": "용봉슈퍼",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 저불로 31 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/yongbong_super?igsh=MW1xMGJ1NW96MzBsYQ==",
+    "lat": 35.177236,
+    "lng": 126.895033,
+    "dist": 1184,
+    "desc": "",
+    "reviews": {
+     "blog": 3879,
+     "cafe": 2045,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p18r47f2",
+    "name": "육회바른연어 전남대점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 우치로 98 1층",
+    "tel": "",
+    "link": "https://yby.co.kr",
+    "lat": 35.176097,
+    "lng": 126.912639,
+    "dist": 459,
+    "desc": "",
+    "reviews": {
+     "blog": 59,
+     "cafe": 5,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 22,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "광주 전대후문 맛집 육회바른연어｜가성비 좋은 점심특선 육연덮밥",
+        "url": "https://blog.naver.com/qdf1234/224441225500",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전대후문 가성비 맛집 육회바른연어 내돈내산 메뉴 추천",
+        "url": "https://blog.naver.com/yumiyomi_opo/224305628251",
+        "date": "2026-06-04",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전대점 가성비 육회맛집 육회바른연어",
+        "url": "https://blog.naver.com/ylh1907/224381133987",
+        "date": "2026-08-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pd4wdiv",
+    "name": "포차1번지 먹새통 전남대점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 호동로63번길 74 1층 포차1번지 먹새통 전남대점",
+    "tel": "",
+    "link": "",
+    "lat": 35.176992,
+    "lng": 126.913786,
+    "dist": 530,
+    "desc": "",
+    "reviews": {
+     "blog": 19,
+     "cafe": 0,
+     "latest": "2026-09-24"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "강원대술집 포차1번지먹새통 강대후문점 가성비 좋은 포차",
+        "url": "https://blog.naver.com/jth3824/224421664212",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "전대후문 가성비 포차 추천 먹새통",
+        "url": "https://blog.naver.com/cowisme/223264152544",
+        "date": "2023-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전대후문 술집 [포차1번지 먹새통 전남대점] 가성비 안주 맛집",
+        "url": "https://blog.naver.com/suyom23/223280382135",
+        "date": "2023-12-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "시험 끝나고 갓생 살아야겠다 생각하지만 종강하고 나서 실행 안 하",
+        "url": "https://blog.naver.com/dladmswls0726/223778581779",
+        "date": "2025-02-28",
+        "src": "블로그"
+       },
+       {
+        "text": "학과제휴 혜택도 많더라구요ㅎㅎ 전남대 동아리 모임 등 여기서",
+        "url": "https://blog.naver.com/ssublogg_/223476410833",
+        "date": "2024-06-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 많아요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 1,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "pz5xp9i",
+    "name": "탁주",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 운용로95번길 25-9 1층, 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/takkju_",
+    "lat": 35.177857,
+    "lng": 126.896222,
+    "dist": 1075,
+    "desc": "",
+    "reviews": {
+     "blog": 183042,
+     "cafe": 40579,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "pxtei1o",
+    "name": "테라스룸소주방",
+    "category": "술집>유흥주점",
+    "address": "전남광주통합특별시 북구 설죽로217번길 20 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.179303,
+    "lng": 126.89557,
+    "dist": 1146,
+    "desc": "",
+    "reviews": {
+     "blog": 591,
+     "cafe": 58,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 39,
+      "q": [
+       {
+        "text": "[전주 혁신도시 노래방] 플렉스 뮤직타운 룸소주방 솔직후기 분위기",
+        "url": "https://blog.naver.com/yeon_nn_n/224484469147",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동 테라스 룸소주방에서 상금걸고 노래자랑(",
+        "url": "https://blog.naver.com/8chlrlftns/220369954664",
+        "date": "2015-05-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주룸소주방인테리어 / 용봉동 테라스 룸소주방 by 행복공간",
+        "url": "https://blog.naver.com/pckangdoll/222013125679",
+        "date": "2020-06-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "용봉동 룸소주방 《테라스 룸소주방》 단체모임 피로연 하기 좋은",
+        "url": "https://blog.naver.com/abc7777077/222956776558",
+        "date": "2022-12-15",
+        "src": "블로그"
+       },
+       {
+        "text": "[첨단 단체모임장소 추천] 룸소주방 제이제이",
+        "url": "https://blog.naver.com/happyssohee_blog/223385957850",
+        "date": "2024-03-17",
+        "src": "블로그"
+       },
+       {
+        "text": "운암동 전철우 사거리쪽 단체석 있는 식당",
+        "url": "https://cafe.naver.com/bablove/89619",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "ptdj7dl",
+    "name": "더오렌지룸소주방",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 저불로 60",
+    "tel": "",
+    "link": "",
+    "lat": 35.179887,
+    "lng": 126.895666,
+    "dist": 1148,
+    "desc": "",
+    "reviews": {
+     "blog": 297,
+     "cafe": 20,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 30,
+      "q": [
+       {
+        "text": "모임 장소로 딱 좋은 광주 룸소주방 상무 블랙 룸소주",
+        "url": "https://blog.naver.com/h_yun0725/224449337394",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "2차와 3차 :) 용봉동 더 오렌지 룸소주방",
+        "url": "https://blog.naver.com/pp04350/221102720400",
+        "date": "2017-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 상무지구 룸소주방 추천",
+        "url": "https://blog.naver.com/ke9_mi5/224451147184",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 16일 전국 음식점 717곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224478607042",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 실내데이트 코스 첨단오렌지룸소주방",
+        "url": "https://blog.naver.com/jjy960612/223806231041",
+        "date": "2025-06-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 18일 전국 음식점 572곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224445242072",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "첨단 룸소주방 오렌지 룸소주방 단체모임 추천",
+        "url": "https://blog.naver.com/wseok0131/223354385787",
+        "date": "2024-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 상무지구 룸소주방 추천 단체모임 하기 좋은 <상무 블랙 룸소",
+        "url": "https://blog.naver.com/dlwjddms0921/224285876016",
+        "date": "2026-05-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "game",
+      "t": "게임 거리 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "14 전주 방탈출 뭅벙",
+        "url": "https://cafe.naver.com/lovelymate1004/1313647",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "14 날려먹고 다시 쓰는 전주방탈출벙 후기",
+        "url": "https://cafe.naver.com/lovelymate1004/1316115",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 14,
+      "fit": 16,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1vwbbce",
+    "name": "파쿠야 용봉점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 설죽로217번길 37-2 1층",
+    "tel": "",
+    "link": "https://noti.tabling.co.kr/link/point?path=restaurant_details&restaurant_idx=7143",
+    "lat": 35.179191,
+    "lng": 126.893351,
+    "dist": 1344,
+    "desc": "",
+    "reviews": {
+     "blog": 709,
+     "cafe": 6,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[리안토] 광주 기아챔피언스필드 인근 크리스마스 데이트",
+        "url": "https://blog.naver.com/ehofl_/224479215534",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 크리스마스 맛집 '리안토' 분위기 좋은 연말 데이트 코",
+        "url": "https://blog.naver.com/richgirl9999/224488140768",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 맛집 / 내돈내산] 전철우사거리 분위기 좋은 소개팅 하기 좋은",
+        "url": "https://blog.naver.com/qwer37461/224330939438",
+        "date": "2026-06-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "웨이팅여부는 테이블링 어플 이용해주시면 됩니다",
+        "url": "https://hotel-iu.tistory.com/8029",
+        "date": "2025-02-04",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동맛집 평일에도 웨이팅 필수 분위기 좋은 전철우 술집 파쿠야",
+        "url": "https://blog.naver.com/jbk11111/224272619657",
+        "date": "2026-05-02",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 파쿠야 용봉점 신상 술집 메뉴판 웨이팅 꿀팁 꼬치 맛집",
+        "url": "https://blog.naver.com/yoo1104/222872717804",
+        "date": "2022-09-12",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "전철우 사거리 쪽에서 늦게까지 하는 카페를 찾던 중 발견한 카페이다",
+        "url": "https://blog.naver.com/spectateur-/224460683500",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주/용봉동] 늦게까지 운영 하는 분위기 좋은 용봉동 술집 ‘파쿠",
+        "url": "https://blog.naver.com/ming1204_/224132006545",
+        "date": "2026-01-02",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 용봉동 술집 파쿠야 용봉점 주소 광주 북구 설죽로217번길 37-2 ⏰ 영업시간 매일 17:30- 새벽 04:00 ☎️ 전화 0507-1…",
+        "url": "https://blog.naver.com/2zonee/224274875587",
+        "date": "2026-05-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 19,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "pgaroe7",
+    "name": "번트시에나",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 자미로66번길 50 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.170984,
+    "lng": 126.907344,
+    "dist": 763,
+    "desc": "",
+    "reviews": {
+     "blog": 4100,
+     "cafe": 823,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:광주역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1epsrwe",
+    "name": "골프룸소주방",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 경열로 215",
+    "tel": "",
+    "link": "",
+    "lat": 35.158696,
+    "lng": 126.906022,
+    "dist": 2134,
+    "desc": "",
+    "reviews": {
+     "blog": 805,
+     "cafe": 88,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 23,
+      "q": [
+       {
+        "text": "나주 혁신도시ㅣ3차로 가기 좋은 룸소주방ㅣ\"키읔키읔 룸소주방\"",
+        "url": "https://blog.naver.com/tamam_rachel/224101969140",
+        "date": "2026-02-14",
+        "src": "블로그"
+       },
+       {
+        "text": "전문점 (룸 구비 회식전문) 가락동리어카포장마차 지금 보고싶다",
+        "url": "https://blog.naver.com/tomatoka0719/224459016475",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "뷰 ,디럭스 룸 등으로 구성된다",
+        "url": "https://blog.naver.com/kyoo68/130097007645",
+        "date": "2010-11-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가격 ㅡ 가성비굿~~사진보시면도움이되실거에요ㅋ 3",
+        "url": "https://cafe.naver.com/angelesmonarch/516",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "가성비 좋고 분위기 좋은 소주방 입니다",
+        "url": "https://cafe.naver.com/angeleshyu/8094",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 20,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p169n1w7",
+    "name": "본쿠라",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 호동로43번길 3 본쿠라",
+    "tel": "",
+    "link": "",
+    "lat": 35.175804,
+    "lng": 126.916517,
+    "dist": 802,
+    "desc": "",
+    "reviews": {
+     "blog": 1323,
+     "cafe": 872,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p1tvzwwy",
+    "name": "술링 용봉점",
+    "category": "술집>요리주점",
+    "address": "전남광주통합특별시 북구 저불로 36 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.177609,
+    "lng": 126.895396,
+    "dist": 1150,
+    "desc": "",
+    "reviews": {
+     "blog": 172,
+     "cafe": 1,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 27,
+      "q": [
+       {
+        "text": "광주룸술집 술링 용봉점 프라이빗한 테마룸에 한강라면까지 즐기는",
+        "url": "https://blog.naver.com/zkzkdbqls/224495793830",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "전철우사거리술집 용봉동 술링 ｜광주룸술집 추천",
+        "url": "https://blog.naver.com/shrecord-/224431390271",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "TV 있는 룸술집 오돌뼈 맛집",
+        "url": "https://blog.naver.com/gb5391/224443015911",
+        "date": "2026-10-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": ":) #광주용봉동술집 #용봉동술집 #용봉동룸술집 #광주룸술집 #술링 #술링용봉점 #용봉동데이트 #광주북구술집 #용봉동술집추천 #용봉동오돌뼈 #…",
+        "url": "https://blog.naver.com/gb5391/224443015911",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 전철우사거리 룸술집 술링 용봉점 데이트 소개팅장소 추천",
+        "url": "https://blog.naver.com/zosel6371/224149255724",
+        "date": "2026-01-16",
+        "src": "블로그"
+       },
+       {
+        "text": "용봉동술집ㅣ술링ㅣ이색데이트 추천ㅣ룸마다 테마가 있어 보는 재",
+        "url": "https://blog.naver.com/zl3820/223107252465",
+        "date": "2023-05-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 좋은 치즈등갈비 내돈내산 솔직후기 매운날 용봉점",
+        "url": "https://blog.naver.com/nayaamm/224410785570",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주/용봉동] 안주 맛집 가성비 좋은 전철우 룸술집 ‘술링 용봉점",
+        "url": "https://blog.naver.com/ming1204_/224125887529",
+        "date": "2025-12-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 10,
+      "fit": 13,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p1vzc0oq",
+    "name": "아마츠 전대점",
+    "category": "술집>이자카야",
+    "address": "전남광주통합특별시 북구 서방로9번길 26 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/amatsyakitori?igsh=MWQzb3l0Y3BrMXlpZw==",
+    "lat": 35.174676,
+    "lng": 126.91451,
+    "dist": 684,
+    "desc": "",
+    "reviews": {
+     "blog": 93,
+     "cafe": 14,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "좋답니다 전대후문 술집 데이트 약속 으로 딱일 것 같아요",
+        "url": "https://blog.naver.com/tkfkd7824/224237167422",
+        "date": "2026-04-01",
+        "src": "블로그"
+       },
+       {
+        "text": "전대 아마츠 전대맛집 데이트장소추천 일본식 야키토리 맛집 전대",
+        "url": "https://blog.naver.com/leehwangji/224247594390",
+        "date": "2026-04-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 7,
+      "fit": 3,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "p1p0qw6z",
+    "name": "탄광맥주 광주중흥점",
+    "category": "술집>맥주,호프",
+    "address": "전남광주통합특별시 북구 와우로 11 1층",
+    "tel": "",
+    "link": "https://tangwang.imweb.me/",
+    "lat": 35.17092,
+    "lng": 126.916273,
+    "dist": 1071,
+    "desc": "",
+    "reviews": {
+     "blog": 89,
+     "cafe": 17,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 1,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "광주 중흥동 다양한 수제맥주와 저렴한 안주가 있는 '탄광맥주'",
+        "url": "https://blog.naver.com/nicetumichu2/223410928073",
+        "date": "2024-04-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 수제맥주] 리얼수제맥주/전남대 가성비 안주맛집 '탄광맥주",
+        "url": "https://blog.naver.com/z5298177/223293772398",
+        "date": "2023-12-15",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 수제맥주 맛집 탄광맥주 광주중흥점 가성비 좋은 중흥동 술집",
+        "url": "https://blog.naver.com/pp_pp__/223271557044",
+        "date": "2023-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "중흥동데이트 #중흥동치킨 #중흥동피자 #광주감성주점 #광주주점 #광주분위기술집 #탄광맥주 #광주탄광맥주 #탄광맥주광주중흥점 #맛집 #주변맛집 …",
+        "url": "https://blog.naver.com/peh1308/223306998181",
+        "date": "2023-12-29",
+        "src": "블로그"
+       },
+       {
+        "text": "연인",
+        "url": "https://cafe.naver.com/xioullim/14510",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 6,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   },
+   {
+    "id": "p1visgpy",
+    "name": "츠츠허허 용봉점",
+    "category": "술집>포장마차",
+    "address": "전남광주통합특별시 북구 설죽로217번길 12 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.179202,
+    "lng": 126.89623,
+    "dist": 1085,
+    "desc": "",
+    "reviews": {
+     "blog": 203,
+     "cafe": 4,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "용봉동 맛집으로 인정입니당 혹시 용봉동 먹자 골목으로 와서 용봉동맛집을 찾고 계신다면 가성비 중국 요리도 많고 양꼬치도 맛있는 츠츠허허 용봉점…",
+        "url": "https://blog.naver.com/yeoyun_/223777549959",
+        "date": "2025-02-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주북구]용봉동 가성비 좋은 중화요리 포차 츠츠허허",
+        "url": "https://blog.naver.com/jjugo123/223168738383",
+        "date": "2023-07-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 35,
+    "top": false
+   },
+   {
+    "id": "prjoq6j",
+    "name": "빙고룸소주방",
+    "category": "술집>단란주점",
+    "address": "전남광주통합특별시 북구 중흥로 95 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.163776,
+    "lng": 126.904736,
+    "dist": 1590,
+    "desc": "",
+    "reviews": {
+     "blog": 28,
+     "cafe": 4,
+     "latest": "2026-02-17"
+    },
+    "studentPosts": 0,
+    "zone": "st:광주역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 9,
+      "q": [
+       {
+        "text": "여수시 빙고 룸소주방 노래타운 봉산동",
+        "url": "https://blog.naver.com/mingkyuc/222186914045",
+        "date": "2020-12-27",
+        "src": "블로그"
+       },
+       {
+        "text": "신안동 / 매봉산촌 (+빙고룸소주방)",
+        "url": "https://blog.naver.com/gkdus0718/223950302621",
+        "date": "2025-07-28",
+        "src": "블로그"
+       },
+       {
+        "text": "신촌노래방 신촌파티룸 \"연인노래방 신촌점\" 후기",
+        "url": "https://blog.naver.com/rcbpggubh/224186196646",
+        "date": "2026-02-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 3,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 36,
+    "top": false
+   },
+   {
+    "id": "pvft5be",
+    "name": "YB룸소주방",
+    "category": "술집>유흥주점",
+    "address": "전남광주통합특별시 북구 설죽로217번길 28 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.179315,
+    "lng": 126.894584,
+    "dist": 1235,
+    "desc": "",
+    "reviews": {
+     "blog": 10,
+     "cafe": 15,
+     "latest": "2024-11-20"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 16,
+      "q": [
+       {
+        "text": "광주 북구 용봉동 'YB 룸소주방 인테리어'/ 광주 노래방 인테리어 핫",
+        "url": "https://blog.naver.com/marble_enc/223594870384",
+        "date": "2024-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주/용봉지구] 새로 오픈한 YB 룸소주방 #핫플레이스#완전강추",
+        "url": "https://blog.naver.com/attie315/223571243618",
+        "date": "2024-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "요거 국물이 완전 해장되는맛 마지막 안주는 오꼬노미야끼 조개구이 웨이팅 기다리면서 안주를 이것저것 시키다보니 결국,,배가 차버렸다ㅋㅋㅋ 조개구…",
+        "url": "https://blog.naver.com/kkah917/223667558006",
+        "date": "2024-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 15,
+     "parts": {
+      "pop": 2,
+      "fit": 3,
+      "student": 3,
+      "near": 6,
+      "fresh": 1
+     }
+    },
+    "rank": 37,
+    "top": false
+   }
+  ]
+ }
+}

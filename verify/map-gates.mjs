@@ -82,6 +82,12 @@ export async function runMapGates(eq) {
   eq('  정문 고르기: 이름이 같은 곳 먼저 · 학교 이름에 캠퍼스가 없으면 「○○캠퍼스」를 집지 않는다(11-30 상명대 → 천안캠퍼스)',
     [R.pickGate([gi('상명대학교 천안캠퍼스', 36.8), gi('상명대학교', 37.6)], '상명대학교').title, R.pickGate([gi('상명대학교 천안캠퍼스', 36.8)], '상명대학교'), R.pickGate([gi('연세대학교 미래캠퍼스', 37.28)], '연세대학교 미래캠퍼스').title],
     ['상명대학교', null, '연세대학교 미래캠퍼스']);
+  eq('  정문 고르기: 대학원·병원 같은 건물은 정문이 아니다 · 캠퍼스 이름뿐인 학교는 본교 이름(gateQuery)으로 찾는다(11-30 영남대·충남대)',
+    [R.pickGate([gi('영남대학교경영대학원', 35.84), gi('영남대학교병원', 35.84)], '영남대학교'), R.pickGate([gi('충남대학교병원', 36.3), gi('충남대학교 대덕캠퍼스', 36.36)], '충남대학교 대덕캠퍼스').title],
+    [null, '충남대학교 대덕캠퍼스']);
+  eq('  캠퍼스 이름뿐이면 기본은 안 고르고(지난 정문을 먼저 쓴다) · 그것도 없을 때만 건물 아닌 첫 캠퍼스(12-01 홍대·서울대 등)',
+    [R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교'), R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교', { allowCampus: true }).title],
+    [null, '서울대학교 관악캠퍼스']);
   eq('  역 이름 · 동 이름', [R.stationName('<b>공릉역</b> 7호선'), R.dongOf('서울특별시 노원구 공릉동 172')], ['공릉역', '공릉동']);
   const gate = { lat: 37.6323, lng: 127.0772 };
   const zones = [{ id: 'gate', ...gate }, { id: 'st:공릉역', name: '공릉역', lat: 37.6255, lng: 127.0729 }];
@@ -170,6 +176,11 @@ export async function runMapGates(eq) {
   fs.rmSync(tmp3, { recursive: true, force: true });
   const off = await R.runMap({ root: tmp, today: '2026-12-09', fetchImpl: fakeFetch, env: {}, dry: true, log: () => {} });
   eq('  열쇠가 없으면 꺼짐(검색하지 않는다)', off.report.some((l) => /열쇠 없음/.test(l)), true);
+  /* 정문 검색이 캠퍼스 이름뿐·빈 날 — 지난 파일의 정문을 이어 써서 학교를 비우지 않는다(12-01 홍대 등) */
+  turn = 0;
+  const noGate = async (url) => { const u = new URL(url); if (u.pathname.endsWith('/local') && u.searchParams.get('query') === '홍익대학교') return { ok: true, json: async () => ({ items: [] }) }; return fakeFetch(url); };
+  const rg = await R.runMap({ root: tmp, today: '2026-12-20', all: true, fetchImpl: noGate, env, log: () => {} });
+  eq('  정문 검색이 비어도 지난 파일의 정문으로 다시 모은다', [rg.wrote, JSON.parse(fs.readFileSync(path.join(tmp, rel), 'utf8')).gate.name], [[rel], '홍익대학교']);
   fs.rmSync(tmp, { recursive: true, force: true });
 
   /* ⑧ 앱·지도 페이지 연결 */

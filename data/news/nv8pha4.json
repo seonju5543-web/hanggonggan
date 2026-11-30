@@ -1,7 +1,17 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "생성형 AI 플랫폼 「BAZE Enterprise」 서비스 개시 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160880&noCat=500",
+   "postedAt": "2026-11-27",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-01",
+   "desc": "본교에서는 학부 재학생들의 학습 및 연구 역량 강화를 위해 생성형 AI 통합 플랫폼 「BAZE Enterprise」를 도입하여 운영하오니 각 단과대학 및 학부에서는 학부 재학생에게 안내하여 주시기 바랍니다."
+  },
   {
    "title": "[세종앵커사업단] '박물관과 문화유산 그리고 디지털콘텐츠' 심포지엄 개최 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160914&noCat=32",

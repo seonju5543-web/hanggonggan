@@ -1,0 +1,3890 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "동국대학교 WISE캠퍼스",
+ "key": "n2we95k",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "동국대학교 WISE캠퍼스",
+  "address": "경상북도 경주시 석장동 707",
+  "lat": 35.863666,
+  "lng": 129.194622
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 35.863666,
+   "lng": 129.194622,
+   "dist": 0
+  }
+ ],
+ "counts": {
+  "cafe": 11,
+  "food": 27,
+  "bar": 24
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "p1wyh3gn",
+    "name": "더케냐",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경주시 석현로 43 더케냐",
+    "tel": "",
+    "link": "http://instagram.com/cafe.t.kenya",
+    "lat": 35.859525,
+    "lng": 129.191351,
+    "dist": 547,
+    "desc": "",
+    "reviews": {
+     "blog": 268656,
+     "cafe": 42707,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pj60wyn",
+    "name": "르씨엘",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경주시 흥무로 155 르씨엘",
+    "tel": "",
+    "link": "https://www.instagram.com/leciel_2023",
+    "lat": 35.850231,
+    "lng": 129.197,
+    "dist": 1509,
+    "desc": "",
+    "reviews": {
+     "blog": 42967,
+     "cafe": 24773,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "한화 르씨엘회원권 | 예약 잘 되는 프라이빗리조트",
+        "url": "https://blog.naver.com/speed4724/224470112833",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "우리는 르씨엘 프리미엄 룸에서 숙박했다",
+        "url": "https://blog.naver.com/reongreong/224487611187",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "2룸 오션뷰 욕조와 체크인",
+        "url": "https://blog.naver.com/myssstudio/224417834707",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 32,
+      "fit": 3,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1f5e108",
+    "name": "브로피",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경주시 북문로77번길 2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/broffee_breadcafe/",
+    "lat": 35.850245,
+    "lng": 129.211071,
+    "dist": 2103,
+    "desc": "",
+    "reviews": {
+     "blog": 3133,
+     "cafe": 664,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주 성건동 카페 브로피)경주 소금빵이 맛있는 카페 동국대경주캠",
+        "url": "https://blog.naver.com/qhfka4964/224458798310",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[경주카페] 분위기 좋은 디저트 맛집 브로피 후기",
+        "url": "https://blog.naver.com/kkosso_/224405218989",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 29,
+      "fit": 7,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1vi2knk",
+    "name": "밋업커피하우스",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경주시 북문로 30 융용빌딩 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/meetupcoffeehouse/",
+    "lat": 35.849827,
+    "lng": 129.205906,
+    "dist": 1844,
+    "desc": "",
+    "reviews": {
+     "blog": 1756,
+     "cafe": 151,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "경주 밋업커피하우스 | 조용히 작업하기 좋은 숨은 감성 카페",
+        "url": "https://blog.naver.com/hiiiong/224382472170",
+        "date": "2026-08-18",
+        "src": "블로그"
+       },
+       {
+        "text": "[경주 / 성건동] 경주 성건동 카페 밋업커피하우스 조용한 분위기 좋",
+        "url": "https://blog.naver.com/ddrrh1/224214804970",
+        "date": "2026-03-13",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 감성 카페 : 밋업커피하우스 조용히 책 읽기 좋은 곳",
+        "url": "https://blog.naver.com/2005yoon/224319068725",
+        "date": "2026-06-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부산 성건동에 위치한 카페 밋업커피하우스 바로 맞은편에 정민꾸움이라는 맛있는 제과점이 있어서 코스로도 아주 좋지요 ~ 귀엽고 아기자기한 잔들로…",
+        "url": "https://blog.naver.com/reddotskirt/224399373731",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "마들렌부터 다먹었노 ㅎ 이제 일기 / 독서 타임 테이블 넓어서 조 하 여름 오기전에 여름책 미리 읽어주고 bgm 잔잔해서 집중 잘돼 ㅠ 진짜 …",
+        "url": "https://blog.naver.com/dadathe/224305447682",
+        "date": "2026-06-04",
+        "src": "블로그"
+       },
+       {
+        "text": "화장실도 넓고 깔끔해요",
+        "url": "https://blog.naver.com/daso2085/224340607157",
+        "date": "2026-07-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 25,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p2sp5uf",
+    "name": "이디야커피 경주동국대병원점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경주시 동대로 87",
+    "tel": "",
+    "link": "https://blog.naver.com/ediya-coffee",
+    "lat": 35.858308,
+    "lng": 129.196658,
+    "dist": 623,
+    "desc": "",
+    "reviews": {
+     "blog": 48,
+     "cafe": 24,
+     "latest": "2026-10-06"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pzqgquz",
+    "name": "동바커피",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경주시 북문로75번길 24 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/manalgom0952/",
+    "lat": 35.852182,
+    "lng": 129.210853,
+    "dist": 1942,
+    "desc": "",
+    "reviews": {
+     "blog": 180,
+     "cafe": 7,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경주 데이트 코스로 추천",
+        "url": "https://blog.naver.com/oo7547/224494912554",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 데이트 코스 저장 꾹",
+        "url": "https://blog.naver.com/yb060612/224487054569",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 커피맛집 동바커피 갬성 데이트 성공",
+        "url": "https://blog.naver.com/bori37777/224453683869",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "조용하고 아늑한 주택가에 자리한 오늘의 주인공 동바커피도",
+        "url": "https://blog.naver.com/ljheeljhee/224496338453",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 조용한 카페 동바커피_ 80년대 구옥을 고친 빈티지 식물카페",
+        "url": "https://blog.naver.com/random820/224321982201",
+        "date": "2026-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "조용히 숨어있는 감성 카페 동바커피",
+        "url": "https://cafe.naver.com/green7777/19352",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 19,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1gw61yi",
+    "name": "슈만과 클라라 본점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경주시 한빛길36번길 36-1 1층 슈만과클라라",
+    "tel": "",
+    "link": "",
+    "lat": 35.85361,
+    "lng": 129.203172,
+    "dist": 1358,
+    "desc": "",
+    "reviews": {
+     "blog": 776,
+     "cafe": 148,
+     "latest": "2026-11-02"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "지세포본점 앞에 웨이팅이 있더라는 ㅠㅠ 8시까지 웨이팅이 계속 되었다는",
+        "url": "https://blog.naver.com/letsko_/224442630200",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "줄서서 사먹는 한정선",
+        "url": "https://cafe.naver.com/gosnc/189705",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1uae6z",
+    "name": "배스킨라빈스 경주동대점",
+    "category": "카페,디저트>아이스크림",
+    "address": "경상북도 경주시 동대로 10",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 35.855461,
+    "lng": 129.206018,
+    "dist": 1374,
+    "desc": "",
+    "reviews": {
+     "blog": 61,
+     "cafe": 9,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p17bpuwy",
+    "name": "파리바게뜨 경주성건점",
+    "category": "카페,디저트>베이커리",
+    "address": "경상북도 경주시 금성로 278 연안빌딩",
+    "tel": "",
+    "link": "http://www.paris.co.kr/",
+    "lat": 35.842299,
+    "lng": 129.207224,
+    "dist": 2633,
+    "desc": "",
+    "reviews": {
+     "blog": 51,
+     "cafe": 14,
+     "latest": "2026-09-14"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가격인데 경주 황남샌드가 1,800~2,000원 정도하니까 저렴한 편인거 같아요",
+        "url": "https://blog.naver.com/rong_g/223550389497",
+        "date": "2024-08-16",
+        "src": "블로그"
+       },
+       {
+        "text": "점심 메뉴가 늘어난 파리바게뜨 경주중앙점 (신한은행 사거리) #가성비점심",
+        "url": "https://cafe.naver.com/kyeongjulife/1030",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 10,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1yc29hq",
+    "name": "파리바게뜨 경주동국대점",
+    "category": "카페,디저트>베이커리",
+    "address": "경상북도 경주시 한빛길6번길 52",
+    "tel": "",
+    "link": "https://www.paris.co.kr/",
+    "lat": 35.855249,
+    "lng": 129.206329,
+    "dist": 1410,
+    "desc": "",
+    "reviews": {
+     "blog": 32,
+     "cafe": 20,
+     "latest": "2026-05-09"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1ggeye3",
+    "name": "제트투에이 워케이션",
+    "category": "스터디카페",
+    "address": "경상북도 경주시 북문로 59 2층 제트투에이 워케이션",
+    "tel": "",
+    "link": "",
+    "lat": 35.85026,
+    "lng": 129.209125,
+    "dist": 1983,
+    "desc": "",
+    "reviews": {
+     "blog": 7,
+     "cafe": 0,
+     "latest": "2026-08-24"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 16,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p18q68zl",
+    "name": "죽림식당",
+    "category": "한식>백반,가정식",
+    "address": "경상북도 경주시 석장길 48-9 죽림식당",
+    "tel": "",
+    "link": "",
+    "lat": 35.861861,
+    "lng": 129.191438,
+    "dist": 350,
+    "desc": "",
+    "reviews": {
+     "blog": 73102,
+     "cafe": 13162,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "통영 죽림 맛집 인생곳간 육회비빔밥 세트 가성비 맛 양 모두 최고",
+        "url": "https://blog.naver.com/he120575/224482746839",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "가족 모임에도 좋은 구조예요 상차림비 없으면서 이 퀄리티면요 죽림 쪽에서 가성비 최고인 것 같아요ㅎㅎ",
+        "url": "https://cafe.naver.com/drama125/130470",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "ㅋㅋㅋㅋㅋ 통영 죽림에 갔다가 친구네랑 들렸는데 진짜 관광지에 어울리는 분위기였는데 가성비는 동네",
+        "url": "https://cafe.naver.com/imsanbu/80012936",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "현지인이 추천하는 푸짐",
+        "url": "https://blog.naver.com/heesook0908/224491075974",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "결론부터 말씀드리면 해물도 푸짐하고 국물도 정말 시원해서 다음에 또 방문하고 싶은 곳이었어요❤️ 여수 죽림해물칼국수 상호 : 죽림해물칼국수 위…",
+        "url": "https://blog.naver.com/bbok2mom1114/224475659843",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "통영종합버스터미널 근처에 위치해 있던 통영 죽림 맛집 늘행복식당은 음식들이 정말 푸짐했고 맛있는데다 가격까지 저렴해서 상호처럼 식사하는 동안 …",
+        "url": "https://cafe.naver.com/cosmania/33888736",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "터미널 근처여서 그런지 혼밥 하는 사람들도",
+        "url": "https://blog.naver.com/kskxox111/224491838051",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "소내장탕 11000원 역시 손님많고 에어컨빵빵 쾌적 혼밥은 쟁반에 셋팅해주십니다",
+        "url": "https://cafe.naver.com/cnscjsakt/158514",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 29,
+      "fit": 21,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "ptybtkz",
+    "name": "복터진집 경주점",
+    "category": "해물,생선요리>복어요리",
+    "address": "경상북도 경주시 석현로 75",
+    "tel": "",
+    "link": "https://www.threads.com/@bokteojinjib_gj",
+    "lat": 35.860212,
+    "lng": 129.187725,
+    "dist": 731,
+    "desc": "",
+    "reviews": {
+     "blog": 13012,
+     "cafe": 1735,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "고급스러운데 가성비까지",
+        "url": "https://blog.naver.com/hugnsupport/224402677595",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 맛집 복터진집 경주점 가성비 좋은 고급 복어 코스요리",
+        "url": "https://blog.naver.com/masining/224477525194",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 맛집 추천 가성비 복어 코스요리부터 데이트",
+        "url": "https://blog.naver.com/s_tae_y/224467051207",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "경주맛집 복터진집 경주점 독도밀복 점심특선 푸짐한 복어 한상",
+        "url": "https://blog.naver.com/lmmmv/224478394503",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "경주맛집 복터진집 경주점 복불고기코스 푸짐한 복어 요리 후기",
+        "url": "https://blog.naver.com/kiki_2124/224404784197",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 황복불고기 코스 요리",
+        "url": "https://blog.naver.com/lovely3mong/224476809224",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "추천드려요 :) #경주맛집 #경주단체모임 #경주가족모임 #경주회식장소 #복터진집경주점 #경주복어맛집 #경주복어전문점 #독도밀복점심특선 #경주점…",
+        "url": "https://blog.naver.com/seojs0616/224468333365",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐하고 맛있는 복어 요리를 배부르게 즐기고 싶다면 복터진집 경주점에서 특별한 식사를 해보세요 #경주맛집 #경주현지인맛집 #경주단체식당 #복터…",
+        "url": "https://blog.naver.com/lovely3mong/224476809224",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "부모님 생신 겸 가족모임 장소를 찾다가 복터진집 경주점 예약해서 갔는데",
+        "url": "https://cafe.naver.com/green7777/19347",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "부모님 생신 겸 가족모임 장소를 찾다가 복터진집 경주점 예약해서 갔는데",
+        "url": "https://cafe.naver.com/01095280423/46646",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 25,
+      "fit": 20,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1o7xorf",
+    "name": "바이송",
+    "category": "음식점>양식",
+    "address": "경상북도 경주시 금성로 418 간판 경신방앗간",
+    "tel": "",
+    "link": "http://instagram.com/_bysong_",
+    "lat": 35.854952,
+    "lng": 129.206985,
+    "dist": 1477,
+    "desc": "",
+    "reviews": {
+     "blog": 56829,
+     "cafe": 72262,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p15pv50q",
+    "name": "중앙수제돈가스",
+    "category": "음식점>일식>돈가스",
+    "address": "경상북도 경주시 금성로 295",
+    "tel": "",
+    "link": "",
+    "lat": 35.843961,
+    "lng": 129.206745,
+    "dist": 2448,
+    "desc": "",
+    "reviews": {
+     "blog": 30758,
+     "cafe": 1393,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "춘천 명동 수제돈까스",
+        "url": "https://blog.naver.com/yunmi8787/224487267653",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 돈가스까지 깔끔하게 차려 나오는 한상 추운 날씨에 먹기 좋은 우동 저렴한 어묵이 아니라",
+        "url": "https://blog.naver.com/uuuvv_/224489826602",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "스프와 밥이 포함된 가성비에 혼밥으로도 편안하게 식사할 수 있어서 개인적으로 정말 만족스러웠습니다",
+        "url": "https://blog.naver.com/goodeye2001/224490296222",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "스프와 밥이 포함된 가성비에 혼밥으로도 편안하게 식사할 수 있어서 개인적으로 정말 만족스러웠습니다",
+        "url": "https://blog.naver.com/goodeye2001/224490296222",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "#30cm옛날수제왕돈가스 #안산 #중앙동 #고잔동 #중앙역 #고잔역 #경양식 #돈가스 #돈까스 #도전돈까스 #치즈돈까스 #김치볶음밥 #우동 #…",
+        "url": "https://blog.naver.com/review_base/224457439949",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[만석공원 근처 혼밥하기 좋은 곳] 송죽동 하돈 수제돈가스 솔직 후",
+        "url": "https://blog.naver.com/hanlajeon/224497205882",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 26,
+      "fit": 14,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1b8973j",
+    "name": "경아밥집",
+    "category": "음식점>한식",
+    "address": "경상북도 경주시 금성로 295",
+    "tel": "",
+    "link": "",
+    "lat": 35.84396,
+    "lng": 129.206745,
+    "dist": 2448,
+    "desc": "",
+    "reviews": {
+     "blog": 2816,
+     "cafe": 75,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "먹고싶다면 경아네빕밥을 추천드립니다 #경상대근처맛집 #경상대근처밥집 #진주밥집 #진주맛집 #진주한정식 #진주한식맛집 #진주노포맛집 #진주노포 …",
+        "url": "https://blog.naver.com/hodooo52/224494652536",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "경상대맛집 경아네집밥｜두루치기 정식부터 비빔밥까지 가성비 좋",
+        "url": "https://blog.naver.com/shr55553/224437951203",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "전주한옥마을밥집 #전주한옥마을가성비맛집 #전주한옥마을식당 #전주한옥마을분식 #전주한옥마을먹거리 #전주경아분식 #경아분식 #동문사거리맛집 #전주…",
+        "url": "https://blog.naver.com/song1365-/224487571765",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "진주 가좌동 맛집 경아네집밥｜혼자서도 푸짐하게 즐기는 집밥 한",
+        "url": "https://blog.naver.com/mukpalgae/224413892281",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "진주 가좌동 맛집 경아네집밥｜경상국립대 근처 푸짐한 집밥",
+        "url": "https://blog.naver.com/mukkebiyo/224413876598",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "부대찌개 먹으러 가서 아주 푸짐하게 먹었다",
+        "url": "https://blog.naver.com/project_pop/224469237951",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "방문하며 느낀 분위기를 말하자면 술 손님부터 시작해서 혼밥러",
+        "url": "https://blog.naver.com/kkimyoneo/224476386521",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "#진주맛집 #가좌동맛집 #진주가좌동맛집 #경아네집밥 #진주경아네집밥 #경상국립대맛집 #경상대맛집 #진주밥집 #가좌동밥집 #진주한식 #진주집밥 …",
+        "url": "https://blog.naver.com/mukpalgae/224413892281",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘도 잘 먹었습니다 #진주맛집 #진주가좌동맛집 #가좌동맛집 #경아네집밥 #진주경아네집밥 #경상국립대맛집 #경상대맛집 #진주밥집 #가좌동밥집 …",
+        "url": "https://blog.naver.com/mukkebiyo/224413876598",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 19,
+      "fit": 21,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p8wh1zs",
+    "name": "삼미식당",
+    "category": "한식>백반,가정식",
+    "address": "경상북도 경주시 원효로51번길 1",
+    "tel": "",
+    "link": "",
+    "lat": 35.842483,
+    "lng": 129.206288,
+    "dist": 2579,
+    "desc": "",
+    "reviews": {
+     "blog": 79338,
+     "cafe": 8122,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 9,
+      "q": [
+       {
+        "text": "웨이팅 꿀팁",
+        "url": "https://blog.naver.com/minging222/224475449933",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "대만 대왕연어초밥 맛집 삼미식당 웨이팅 후기 | 대만 “삼미식당”",
+        "url": "https://blog.naver.com/rim_step/224414620394",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "대만 초밥 맛집 삼미식당 대왕 연어초밥 웨이팅 솔직후기",
+        "url": "https://blog.naver.com/gaengstravel/224443878688",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 진천역 맛집 가성비 고기집 982 삼미식당 72시간 숙",
+        "url": "https://blog.naver.com/neverstop__/224476886676",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 달서구 진천동 가성비 좋은 돼지갈비 맛집 삼미식당ㅣ진천역",
+        "url": "https://blog.naver.com/jinnzn/224477075052",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 30,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pfyrnus",
+    "name": "홍시",
+    "category": "한식>한정식",
+    "address": "경상북도 경주시 화랑로19번길 5",
+    "tel": "",
+    "link": "",
+    "lat": 35.84543,
+    "lng": 129.202686,
+    "dist": 2154,
+    "desc": "",
+    "reviews": {
+     "blog": 760230,
+     "cafe": 271211,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p74pf1j",
+    "name": "동네롤집",
+    "category": "음식점>일식>일식당",
+    "address": "경상북도 경주시 금성로396번길 7",
+    "tel": "",
+    "link": "",
+    "lat": 35.853612,
+    "lng": 129.20768,
+    "dist": 1623,
+    "desc": "",
+    "reviews": {
+     "blog": 392221,
+     "cafe": 54581,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "요즘 줄 서는 머랭롤 — 원조 러시아케익부터 동네 카페까지",
+        "url": "https://blog.naver.com/tastelog_official/224494010733",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "오픈런 전에 웨이팅",
+        "url": "https://blog.naver.com/karlsty/224490465747",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "신사 새들러하우스 딸기머랭롤 내돈내산 평일 웨이팅 포장 후기",
+        "url": "https://blog.naver.com/rladudrhkd31/224494028123",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pz0vea7",
+    "name": "마라향 마라탕",
+    "category": "중식>중식당",
+    "address": "경상북도 경주시 동대로18번길 4",
+    "tel": "",
+    "link": "",
+    "lat": 35.855773,
+    "lng": 129.205094,
+    "dist": 1289,
+    "desc": "",
+    "reviews": {
+     "blog": 90910,
+     "cafe": 3375,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p11v135v",
+    "name": "산갈래닭갈비 본점",
+    "category": "음식점>한식",
+    "address": "경상북도 경주시 금성로395번길 25 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.852892,
+    "lng": 129.204133,
+    "dist": 1473,
+    "desc": "",
+    "reviews": {
+     "blog": 1189,
+     "cafe": 60,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "웨이팅부터 치즈 추가 후기까지",
+        "url": "https://blog.naver.com/note_zip_ez/224476352335",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "동탄 닭갈비 웨이팅 맛집 산갈래닭갈비 내돈",
+        "url": "https://blog.naver.com/wnsml1208/224415514164",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 맛집 추천 산갈래 닭갈비 웨이팅 주차 맛 후기",
+        "url": "https://blog.naver.com/furseal0918/224247427001",
+        "date": "2026-04-10",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비: 이유 및 후기: 닭갈비 가격은 보통인 것 같아요",
+        "url": "https://cafe.naver.com/postmore/88923",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "착한 가격",
+        "url": "https://cafe.naver.com/gjnicehouse/596",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐한 양과 맛에 반하고 옴",
+        "url": "https://blog.naver.com/guurra_/224483215910",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 인심",
+        "url": "https://cafe.naver.com/gjnicehouse/596",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 14,
+      "fit": 14,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pj60wyn",
+    "name": "르씨엘",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경주시 흥무로 155 르씨엘",
+    "tel": "",
+    "link": "https://www.instagram.com/leciel_2023",
+    "lat": 35.850231,
+    "lng": 129.197,
+    "dist": 1509,
+    "desc": "",
+    "reviews": {
+     "blog": 42967,
+     "cafe": 24773,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p12z7kbw",
+    "name": "동강반점",
+    "category": "중식>중식당",
+    "address": "경상북도 경주시 한빛길14번길 29",
+    "tel": "",
+    "link": "",
+    "lat": 35.85313,
+    "lng": 129.205253,
+    "dist": 1513,
+    "desc": "",
+    "reviews": {
+     "blog": 2075,
+     "cafe": 520,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주 성건동 중식맛집 [동강반점] 가성비",
+        "url": "https://blog.naver.com/ejrdl_0217/223412588490",
+        "date": "2024-04-11",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 성건동 해물차돌짬뽕 가성비 중국집 동강반점",
+        "url": "https://blog.naver.com/hwenc1/223760771526",
+        "date": "2025-02-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pwzar90",
+    "name": "어반 922",
+    "category": "음식점>일식>초밥,롤",
+    "address": "경상북도 경주시 동문로 98 1,2층",
+    "tel": "",
+    "link": "https://www.instagram.com/A.VAN922",
+    "lat": 35.853142,
+    "lng": 129.214459,
+    "dist": 2137,
+    "desc": "",
+    "reviews": {
+     "blog": 1500,
+     "cafe": 1546,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 21,
+      "fit": 0,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1fsm8fc",
+    "name": "장군암소숯불",
+    "category": "한식>소고기구이",
+    "address": "경상북도 경주시 부엉길 13",
+    "tel": "",
+    "link": "http://www.janggunhanwoo.com/",
+    "lat": 35.849749,
+    "lng": 129.196525,
+    "dist": 1557,
+    "desc": "",
+    "reviews": {
+     "blog": 1895,
+     "cafe": 293,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 22,
+      "q": [
+       {
+        "text": "경주 소고기 맛집 장군암소숯불 가성비 최고",
+        "url": "https://blog.naver.com/dusal1991/224490178370",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 소고기 한우 맛집 현지인 택시기사님 추천 가성비 좋은 장군암",
+        "url": "https://blog.naver.com/dangmu90/224485655091",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "경주장군암소숯불 #경주고기집 #경주효도여행 #경주가족여행 #경주가성비한우 #한우갈비살 #장군모듬한판 #경주된장찌개맛집",
+        "url": "https://blog.naver.com/oneeyejjin/224491089517",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경주 로컬 웨이팅 고기 맛집 “장군암소숯불” 솔직 후기",
+        "url": "https://blog.naver.com/dmstjs1010/224480367575",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 여행 현지인 추천 맛집 장군암소숯불 + 주말 웨이팅",
+        "url": "https://blog.naver.com/hsa_31/224445687569",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "안창살 팁: 저녁 시간대에는 대기가 있을 수 있으니 조금",
+        "url": "https://blog.naver.com/goodlife0223/224431702994",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 17,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1f5e108",
+    "name": "브로피",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경주시 북문로77번길 2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/broffee_breadcafe/",
+    "lat": 35.850245,
+    "lng": 129.211071,
+    "dist": 2103,
+    "desc": "",
+    "reviews": {
+     "blog": 3133,
+     "cafe": 664,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pdneetx",
+    "name": "오복닭집",
+    "category": "음식점>치킨,닭강정",
+    "address": "경상북도 경주시 금성로 295",
+    "tel": "",
+    "link": "",
+    "lat": 35.844048,
+    "lng": 129.206343,
+    "dist": 2424,
+    "desc": "",
+    "reviews": {
+     "blog": 2923,
+     "cafe": 325,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "1️⃣ 기본 정보 2️⃣ 가게 분위기 & 웨이팅 3️⃣ 메뉴 소개 4️⃣ 마늘",
+        "url": "https://blog.naver.com/stu081420/224212787705",
+        "date": "2026-03-11",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 야식 추천 충효닭집 & 가마솥족발 예약 및 웨이팅 솔직후기",
+        "url": "https://blog.naver.com/ksk98815/224400664034",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[경주] 중앙시장 로컬맛집 ‘오복닭집’ 마늘치킨 포장 웨이팅,가격",
+        "url": "https://blog.naver.com/ojan1029/224342557569",
+        "date": "2026-07-10",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주 현지인 맛집에 가고 싶어서 엄청난 서치를 해서 간 알찬 뒷고기 알아보니 미리 예약을 해야한다고해서 네이버로 당일 예약을 하고 방문했다",
+        "url": "https://blog.naver.com/minioung/224414915754",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "다음에 경주를 와도 여기는 들를예정 3) 오복닭집 황리단 길 구경 갔다가 오면서 전화 예약하고 방문했다",
+        "url": "https://blog.naver.com/burning0306/224419935588",
+        "date": "2026-09-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 22,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1kng529",
+    "name": "마라순코우마라탕 동국대점",
+    "category": "중식>중식당",
+    "address": "경상북도 경주시 석장1길 2",
+    "tel": "",
+    "link": "",
+    "lat": 35.861426,
+    "lng": 129.189903,
+    "dist": 493,
+    "desc": "",
+    "reviews": {
+     "blog": 13,
+     "cafe": 0,
+     "latest": "2026-10-30"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "마라순코우 동국대점(중식당) 주소: 경북 경주시 석장1길 2 마라순코우마라탕 동국대점 화랑마을 및 경주 동국대학교 인근에 위치한 대학생들의 단…",
+        "url": "https://blog.naver.com/lhjpy6love/224043157390",
+        "date": "2025-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "몇일전 지인과 경주시 석장동 동국대학교 인근에 위치하고 있는 마라탕집에서 맛있는 점심을 먹었는데 대학생들이 즐겨찾는 맛집인 그 곳은 바로 '마…",
+        "url": "https://blog.naver.com/hwenc1/223669742648",
+        "date": "2024-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 1,
+      "fit": 3,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pgtrgzg",
+    "name": "대남통닭",
+    "category": "음식점>치킨,닭강정",
+    "address": "경상북도 경주시 금성로 295",
+    "tel": "",
+    "link": "",
+    "lat": 35.843962,
+    "lng": 129.206746,
+    "dist": 2448,
+    "desc": "",
+    "reviews": {
+     "blog": 1745,
+     "cafe": 209,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "저녁엔 웨이팅이 있다고 해서 전화주문하고 갔는데 후기알려드릴게요 경주 맛집",
+        "url": "https://blog.naver.com/dawn_of_winter/224457488344",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[경주통닭맛집] 전화주문필수 웨이팅 있는 대남통닭",
+        "url": "https://blog.naver.com/hae4257/224450889195",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 있을 수 있으니 미리 전화주문하고 찾으러 가세요~",
+        "url": "https://cafe.naver.com/tripicka/17712",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주에서 닭강정은 충효닭집이라고 하더니 왜 맛있다고 하는지 알겠더라구요 양도 푸짐하고 깔끔",
+        "url": "https://blog.naver.com/82941/224497282254",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "중앙시장 안에 있고 포장만 가능한데 맛도 다양하고 양도 푸짐하니 가성비도 좋은데 무엇보다 맛있다는 거",
+        "url": "https://cafe.naver.com/tripicka/17712",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 16,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p181u1h9",
+    "name": "eOLIo",
+    "category": "음식점>이탈리아음식",
+    "address": "경상북도 경주시 석장길 69 e OLIo(이올리오)",
+    "tel": "",
+    "link": "",
+    "lat": 35.861115,
+    "lng": 129.189402,
+    "dist": 549,
+    "desc": "",
+    "reviews": {
+     "blog": 126,
+     "cafe": 3,
+     "latest": "2026-09-23"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경주 피자 파스타 맛집 : 이올리오 / 동국대 가성비 데이트 레스토랑",
+        "url": "https://blog.naver.com/surang333/224309208216",
+        "date": "2026-06-10",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 맛집 파스타 양식 eOLIo 이올리오 eolio 경주 여행 시내 노동동 맛집 맛도 있는데 가성비가 좋아서",
+        "url": "https://blog.naver.com/sherinks/223809298684",
+        "date": "2025-03-25",
+        "src": "블로그"
+       },
+       {
+        "text": "저 정도 퀄리티면 정말 저렴하다고 생각합니다",
+        "url": "https://blog.naver.com/guapamj/222938462736",
+        "date": "2022-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1sx750r",
+    "name": "충효닭집 본점",
+    "category": "음식점>치킨,닭강정",
+    "address": "경상북도 경주시 원효로51번길 5",
+    "tel": "",
+    "link": "http://충효닭집.com",
+    "lat": 35.842758,
+    "lng": 129.206307,
+    "dist": 2552,
+    "desc": "",
+    "reviews": {
+     "blog": 829,
+     "cafe": 23,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경주 웨이팅 맛집 충효닭집 본점 경주의 만석 닭강정이라고 불리는 유명한 통닭집 경주 충효닭집 본점을 방문했어요",
+        "url": "https://blog.naver.com/0312848/224423472180",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 야식 추천 충효닭집 & 가마솥족발 예약 및 웨이팅 솔직후기",
+        "url": "https://blog.naver.com/ksk98815/224400664034",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "바로 [충효닭집] 시장에도 맛있는 집이 있었는데 같이 간 지인이 여기가 더 맛있어 보인다고 해서 후다닥 이쪽으로 옴 보통은 웨이팅이 있거나 닭…",
+        "url": "https://blog.naver.com/tmdghk18tkf/224426859139",
+        "date": "2026-09-30",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "시 말머리 설정 필수 ⭐장소 기능 사용 필수 : 게시글 작성 클릭 > 게시글 기능 중 우측 점 3개 클릭 후 장소 선택 후 입력 경주 중앙시장…",
+        "url": "https://cafe.naver.com/cantsb/2088625",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "충효닭집 옛날 통닭집스타일 이라고 생각하면 될듯해요 속초 만석은 예전같지 않게 초심을 잃고 양이 많이",
+        "url": "https://cafe.naver.com/hotellife/1693712",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "pwbqjps",
+    "name": "소문각",
+    "category": "중식>중식당",
+    "address": "경상북도 경주시 화랑로22번길 17 소문각",
+    "tel": "",
+    "link": "",
+    "lat": 35.843239,
+    "lng": 129.203065,
+    "dist": 2395,
+    "desc": "",
+    "reviews": {
+     "blog": 294,
+     "cafe": 52,
+     "latest": "2026-10-18"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "경주 중식 소문각ㅣ새벽까지 영업하는 경주 황리단길 시외버스터미",
+        "url": "https://blog.naver.com/springonion_eggs/224293802913",
+        "date": "2026-05-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[경주 가성비 중식당] 새벽 2시까지 영업하는 ‘소문각’ 짬뽕",
+        "url": "https://blog.naver.com/forifood/224103083062",
+        "date": "2025-12-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경주는 늦게까지",
+        "url": "https://blog.naver.com/hyojin_96117/224246738602",
+        "date": "2026-04-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "♣ 경주시외버스터미널 부근 가성비 맛집 #소문각 깐풍기와",
+        "url": "https://blog.naver.com/timeless6779/224207599375",
+        "date": "2026-03-07",
+        "src": "블로그"
+       },
+       {
+        "text": "[경주 가성비 중식당] 새벽 2시까지 영업하는 ‘소문각’ 짬뽕",
+        "url": "https://blog.naver.com/forifood/224103083062",
+        "date": "2025-12-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 성건동 터미널 인근 가성비 중국집 소문각",
+        "url": "https://blog.naver.com/hwenc1/224140047223",
+        "date": "2026-01-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 10,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "pkks917",
+    "name": "청주본가 부산가야밀면전문점",
+    "category": "한식>갈비탕",
+    "address": "경상북도 경주시 화랑로 31 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.844977,
+    "lng": 129.20419,
+    "dist": 2250,
+    "desc": "",
+    "reviews": {
+     "blog": 228,
+     "cafe": 40,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비가 좋은것 같아요",
+        "url": "https://blog.naver.com/chu062706/224374977150",
+        "date": "2026-08-11",
+        "src": "블로그"
+       },
+       {
+        "text": "착한 가격에 이 정도 고퀄리티 음식을 집 근처에서 즐길 수 있다니 정말 감사한 일이었어요 시원한 밀면과 불고기를 9,000원에 즐길 수있는 경…",
+        "url": "https://blog.naver.com/heyaday/224260137042",
+        "date": "2026-04-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1u05h8r",
+    "name": "도미노피자 경주성건점",
+    "category": "음식점>피자",
+    "address": "경상북도 경주시 금성로395번길 3 서라벌빌딩",
+    "tel": "",
+    "link": "https://web.dominos.co.kr/main",
+    "lat": 35.852927,
+    "lng": 129.206672,
+    "dist": 1614,
+    "desc": "",
+    "reviews": {
+     "blog": 149,
+     "cafe": 50,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "피자 2판을 주문하면 동일 가격 또는 더 저렴한 피자 1판이 무료로 적용되는 방식이에요",
+        "url": "https://blog.naver.com/hsk0734/224391748269",
+        "date": "2026-08-27",
+        "src": "블로그"
+       },
+       {
+        "text": "경주배달 맛집 도미노 피자만큼 맛있는 청년피자 가성비 끝판왕",
+        "url": "https://blog.naver.com/llbuta/222139296763",
+        "date": "2020-11-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 26,
+     "parts": {
+      "pop": 6,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p1vjh31z",
+    "name": "누룽지삼계탕 본마실",
+    "category": "한식>백숙,삼계탕",
+    "address": "경상북도 경주시 알천남로 64",
+    "tel": "",
+    "link": "",
+    "lat": 35.855905,
+    "lng": 129.209721,
+    "dist": 1611,
+    "desc": "",
+    "reviews": {
+     "blog": 334,
+     "cafe": 30,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1kxhdpx",
+    "name": "일레븐체스터필드웨이",
+    "category": "음식점>프랑스음식",
+    "address": "경상북도 경주시 화랑로37번길 30-1 1층",
+    "tel": "",
+    "link": "http://catchtable.co.kr/11chesterfieldway",
+    "lat": 35.847437,
+    "lng": 129.205022,
+    "dist": 2033,
+    "desc": "",
+    "reviews": {
+     "blog": 197,
+     "cafe": 127,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 3,
+      "q": [
+       {
+        "text": "일레븐체스터필드웨이 대표님 인스타그램보다가 알게된 BAR 분의 월정교점 오픈 소식 보자마자 드릉드릉해서 언제가보지하다 급 경주에 꽂혀서 급하게…",
+        "url": "https://blog.naver.com/skswonly/224247617597",
+        "date": "2026-04-10",
+        "src": "블로그"
+       },
+       {
+        "text": "그래서 이번 경주 방문때는 1순위로 여기를 예약하고 들렀습니다",
+        "url": "https://blog.naver.com/ilovebbs/222966107835",
+        "date": "2022-12-31",
+        "src": "블로그"
+       },
+       {
+        "text": "경주로 여행가서 일레븐체스터필드웨이라는 식당 예약해서 밥을 먹었습니다",
+        "url": "https://cafe.naver.com/directwedding/8681138",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 9,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1v5m4ij",
+    "name": "뉴욕버거 동국대WISE점",
+    "category": "양식>햄버거",
+    "address": "경상북도 경주시 석장1길 12 1층 뉴욕버거",
+    "tel": "",
+    "link": "https://blog.naver.com/nybgblog",
+    "lat": 35.86213,
+    "lng": 129.189693,
+    "dist": 476,
+    "desc": "",
+    "reviews": {
+     "blog": 17,
+     "cafe": 0,
+     "latest": "2026-05-15"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 25,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "pxob9g4",
+    "name": "화평루",
+    "category": "중식>중식당",
+    "address": "경상북도 경주시 한빛길6번길 50 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.854983,
+    "lng": 129.206319,
+    "dist": 1429,
+    "desc": "",
+    "reviews": {
+     "blog": 147,
+     "cafe": 28,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 21,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p13cgj52",
+    "name": "꽉포차",
+    "category": "술집>요리주점",
+    "address": "경상북도 경주시 석장길 47-1 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/kkwak_pocha/",
+    "lat": 35.860819,
+    "lng": 129.191584,
+    "dist": 419,
+    "desc": "",
+    "reviews": {
+     "blog": 154954,
+     "cafe": 5901,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "선유도해수욕장에서 가까운 가성비 좋고 맛도 좋은 고래포차",
+        "url": "https://blog.naver.com/tree_y/224488993654",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[도리도리야포차 상봉] 상봉먹자골목 가성비 포차",
+        "url": "https://blog.naver.com/chsarang710/224494599928",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "대전 중앙시장 안에 있는 가성비 해산물 포차 해녀와어부",
+        "url": "https://blog.naver.com/johwaran_/224491553407",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "웨이팅 맛집 동탄 북광장 광장포차에서 대방어와 깻잎막회",
+        "url": "https://blog.naver.com/powerj_mom/224490636952",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "자리가 꽉 차 있었어요 예약 손님 때문에 웨이팅해야 한다고 하셨는데 예약 손님 오기 전까지만 먹기로",
+        "url": "https://blog.naver.com/ykke_/224489768320",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "신림역 맛집이라고 유명해서 웨이팅을 피하기 위해",
+        "url": "https://blog.naver.com/02170407/224438962843",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "옥수 데이트 한강산책과 포차포포 (흑백요리사 김성운셰프)",
+        "url": "https://blog.naver.com/sweetplumtea/224484450508",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "부평데이트장소 어데고",
+        "url": "https://blog.naver.com/sweetbmk/224489607682",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "연인 모임 한줄 총평 쫀득한 홍가리비 한입에 포차 감성까지 꽉 찬 동탄 해산물집 #동탄명량수산 #명량수산포차 #동탄맛집 #병점맛집 #홍가리비찜…",
+        "url": "https://blog.naver.com/greenylife111/224492457250",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 25,
+      "fit": 10,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1d8gh6y",
+    "name": "바라던",
+    "category": "술집>요리주점",
+    "address": "경상북도 경주시 원효로 41 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.842356,
+    "lng": 129.205366,
+    "dist": 2560,
+    "desc": "",
+    "reviews": {
+     "blog": 732510,
+     "cafe": 216092,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "바라던썸101 서울로테이션 소개팅 후기",
+        "url": "https://blog.naver.com/alholic_/224481551151",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "서울 로테이션 소개팅 여러 곳 다녀봤지만 결국 바라던썸101이 가장",
+        "url": "https://blog.naver.com/frontea/224471006510",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "남양주 데이트 평내호평역 바라던그림드로잉카페 브릭베어 후기",
+        "url": "https://blog.naver.com/365famished/224480748905",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "game",
+      "t": "게임 거리 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[홍대/합정] 이머시브 방탈출 추천 “레다스퀘어 홍대점 <아득히 바",
+        "url": "https://blog.naver.com/cocofocod/224404432454",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "[홍대 이머시브 방탈출 추천] \"아득히 바라던 타오름에 대하여\" 홍대",
+        "url": "https://blog.naver.com/ready_for_happy/224425571759",
+        "date": "2026-09-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 게임 거리가 있다는 글이 있어요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 34,
+      "fit": 6,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1yohrwd",
+    "name": "생생포차",
+    "category": "술집>포장마차",
+    "address": "경상북도 경주시 석장길 48-7",
+    "tel": "",
+    "link": "https://www.instagram.com/sang.sang2016?igsh=MWs2anczeXE4eHdmbg==",
+    "lat": 35.861737,
+    "lng": 129.191201,
+    "dist": 376,
+    "desc": "",
+    "reviews": {
+     "blog": 18574,
+     "cafe": 2131,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "모둠회 大 28,000원 가성비횟집> ▶ 꼴통포차☎070-8614",
+        "url": "https://blog.naver.com/ranlyu/224491682315",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "가격도 저렴하고 양도",
+        "url": "https://cafe.naver.com/tvinfoshow/109",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "생생정보통 미아사거리횟집 바다포차 NAVER Corp 서울특별시 도봉로8길 31 맛 분위기 서비스 가성비 주소 서울 86024 영업 매일 11…",
+        "url": "https://cafe.naver.com/mbestjungchi/242",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "부엉이포차 안녕하세용~ 오늘은 부암동 오마카세 술집인 ”부엉이포차“ 다녀왔는데요~ ✅ 위치 부산 부산진구 가야대로747번길 69 2층 ☎️ 전…",
+        "url": "https://blog.naver.com/haeroro99/224465596889",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "장소변경 생생반대 새벽을 여는포차 여러분 잊지않고 있습니다 ^^ 7:30분",
+        "url": "https://cafe.naver.com/ulsanh1/1854",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 16,
+      "fit": 14,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1dsubpb",
+    "name": "고물상",
+    "category": "술집>요리주점",
+    "address": "경상북도 경주시 동대로22번길 8 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.856252,
+    "lng": 129.204839,
+    "dist": 1236,
+    "desc": "",
+    "reviews": {
+     "blog": 353432,
+     "cafe": 600327,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1l0ci1z",
+    "name": "흐흐흐",
+    "category": "술집>맥주,호프",
+    "address": "경상북도 경주시 태종로727번길 23-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hhh.054/",
+    "lat": 35.841304,
+    "lng": 129.20771,
+    "dist": 2752,
+    "desc": "",
+    "reviews": {
+     "blog": 585580,
+     "cafe": 359711,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주흐흐흐 #내돈내산 #경주스틸룸 #경주기둥집 #흐흐흐맥주 #1박2일 #기차여행 #뚜벅이국내여행 #뚜벅이",
+        "url": "https://blog.naver.com/miye8842/224453530361",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "흐흐흐 부산탭룸)",
+        "url": "https://cafe.naver.com/beer2013/285195",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 32,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pg8urwh",
+    "name": "달 한스푼",
+    "category": "술집>요리주점",
+    "address": "경상북도 경주시 원지길12번길 7 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/dal_hanspoon?igsh=MWRncnU1dWY5Njlvcw%3D%3D&utm_source=qr",
+    "lat": 35.867742,
+    "lng": 129.219383,
+    "dist": 2277,
+    "desc": "",
+    "reviews": {
+     "blog": 612005,
+     "cafe": 77377,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부모님데이트코스로 좋은 뮤지컬 <달빛",
+        "url": "https://blog.naver.com/93idol/224444705127",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "가족과 연인이 함께 하기 좋은 뮤지컬 달빛 한스푼 공연 관람 후기",
+        "url": "https://blog.naver.com/heyrrot/224446629468",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1e1f9pn",
+    "name": "다카라초",
+    "category": "술집>이자카야",
+    "address": "경상북도 경주시 화랑로22번길 10 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.843949,
+    "lng": 129.202875,
+    "dist": 2315,
+    "desc": "",
+    "reviews": {
+     "blog": 21290,
+     "cafe": 6646,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "맥주 지리우스 유호재 티룸",
+        "url": "https://blog.naver.com/db4799/224495256279",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "호텔 몬토레 라 스루 긴자 숙박세 스몰 더블 트윈 룸 할인 정리",
+        "url": "https://blog.naver.com/lki6627130/224493695245",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[경주] 경주시외버스터미널 인근 2차로 방문하기 좋은 가성비 술집",
+        "url": "https://blog.naver.com/87wls/224467142340",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "총평 경주 다카라초 이자카야는 화려하진 않지만 마치 일본 소도시에 와있는 듯한 편안한 분위기에 가성비 좋은 안주로 가볍게 술 한잔하기 좋은 곳…",
+        "url": "https://blog.naver.com/hisgamsung/224210533743",
+        "date": "2026-03-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1kyg5qt",
+    "name": "밤마실",
+    "category": "술집>요리주점",
+    "address": "경상북도 경주시 금성로 388 1층 밤마실",
+    "tel": "",
+    "link": "",
+    "lat": 35.852321,
+    "lng": 129.207057,
+    "dist": 1687,
+    "desc": "",
+    "reviews": {
+     "blog": 157230,
+     "cafe": 249538,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부산 송정 카페 수월경화 밤마실 티칵테일 맛집 데이트코스",
+        "url": "https://blog.naver.com/jinigo365/224486845890",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 송정 야간 데이트 코스 카페 추천 수월경화 밤마실",
+        "url": "https://blog.naver.com/busanmatjip/224496832892",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "금요일 퇴근 후 대구 데이트 추천｜근대골목 제2코스부터 밤마실투",
+        "url": "https://blog.naver.com/hello_lovelyblossom/224404737593",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 29,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pbwm9db",
+    "name": "풍문",
+    "category": "술집>이자카야",
+    "address": "경상북도 경주시 화랑로22번길 6 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.84416,
+    "lng": 129.202882,
+    "dist": 2293,
+    "desc": "",
+    "reviews": {
+     "blog": 226270,
+     "cafe": 86597,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pd6a6b6",
+    "name": "콘서트7080",
+    "category": "술집>단란주점",
+    "address": "경상북도 경주시 양정로251번길 10 . 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.855375,
+    "lng": 129.223265,
+    "dist": 2741,
+    "desc": "",
+    "reviews": {
+     "blog": 43302,
+     "cafe": 10775,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#2026타임캡슐슈퍼콘서트 #타임캡슐슈퍼콘서트 #타임캡슐콘서트 #일산콘서트 #킨텍스공연 #7080년생 #90년대가수 #90년대댄스음악 #추억의…",
+        "url": "https://blog.naver.com/fill7607/224478792307",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "'연인들의 이야기' [콘서트7080",
+        "url": "https://blog.naver.com/posan21/224498859625",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 22,
+      "fit": 3,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1jetde5",
+    "name": "경주포차",
+    "category": "술집>포장마차",
+    "address": "경상북도 경주시 석장길 47-29 C-2",
+    "tel": "",
+    "link": "",
+    "lat": 35.860692,
+    "lng": 129.189968,
+    "dist": 534,
+    "desc": "",
+    "reviews": {
+     "blog": 31038,
+     "cafe": 3812,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "#경주여행 #경주축제 #윈터포차라이트 #경주윈터포차라이트 #윈터포차 #구경주역 #옛경주역 #경주가볼만한곳 #경주야경 #경주데이트 #경주주말나들…",
+        "url": "https://blog.naver.com/love7128a/224485753118",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "추천 #경주윈터포차라이트 #윈터포차라이트 #경주포차 #경주겨울축제 #경주축제 #경주문화관1918 #구경주역 #경주가볼만한곳 #경주데이트코스 #…",
+        "url": "https://blog.naver.com/springonion_eggs/224485354584",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "연인",
+        "url": "https://blog.naver.com/nalkang92/224478265485",
+        "date": "2026-11-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pcudpzw",
+    "name": "프렙",
+    "category": "술집>바(BAR)",
+    "address": "경상북도 경주시 원효로 97 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/bar.prep",
+    "lat": 35.842108,
+    "lng": 129.211585,
+    "dist": 2843,
+    "desc": "",
+    "reviews": {
+     "blog": 205694,
+     "cafe": 98376,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1ujfbi1",
+    "name": "죽고못사는포차",
+    "category": "술집>포장마차",
+    "address": "경상북도 경주시 한빛길6번길 41",
+    "tel": "",
+    "link": "https://단골집.com/Store/?storeId=712",
+    "lat": 35.854286,
+    "lng": 129.20609,
+    "dist": 1468,
+    "desc": "",
+    "reviews": {
+     "blog": 68935,
+     "cafe": 2867,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "살짝 웨이팅했다",
+        "url": "https://blog.naver.com/0516won/224484638625",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "포차 시작하는 거리 초입에 웨이팅을 하는 곳이 있었음 아직 오픈하지 않아서 웨이팅이 있던거였고",
+        "url": "https://blog.naver.com/albam_trip/224497174180",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p3dwrst",
+    "name": "광땡포차",
+    "category": "술집>포장마차",
+    "address": "경상북도 경주시 금성로 418",
+    "tel": "",
+    "link": "",
+    "lat": 35.85493,
+    "lng": 129.207008,
+    "dist": 1480,
+    "desc": "",
+    "reviews": {
+     "blog": 260,
+     "cafe": 26,
+     "latest": "2026-09-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "[광주/신창동] 애견동반 가능한 가성비 좋은 안주 맛집 신창동포차",
+        "url": "https://blog.naver.com/ming1204_/224415265209",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 신창] 가성비 좋은 광주 신창동 맛집",
+        "url": "https://blog.naver.com/aaulmani/224014263503",
+        "date": "2025-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "광주 신창동 맛집 38광땡 포차- 가성비 한식주점",
+        "url": "https://blog.naver.com/hyeoney_life/223966497707",
+        "date": "2025-08-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주 늦게까지하는 술집 [광땡포차]",
+        "url": "https://blog.naver.com/0000o0o/222161343801",
+        "date": "2020-12-03",
+        "src": "블로그"
+       },
+       {
+        "text": "성건동에 늦게까지 하는 맛집이",
+        "url": "https://cafe.naver.com/2005mam/1520240",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 7,
+      "fit": 14,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p7955x7",
+    "name": "경주레트로",
+    "category": "술집>요리주점",
+    "address": "경상북도 경주시 화랑로22번길 17 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gj_retro",
+    "lat": 35.843192,
+    "lng": 129.203029,
+    "dist": 2399,
+    "desc": "",
+    "reviews": {
+     "blog": 45226,
+     "cafe": 4814,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "#경주레트로y2k감성카페 #경주정상에서 #정상에서 #경주카페 #경주레트로카페 #경주y2k카페 #경주감성카페 #경주디저트카페 #경주파르페 #경주…",
+        "url": "https://blog.naver.com/oo7547/224492292387",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "연인과 경주 데이트 하는 분 본 포스팅은 내돈내산입니다",
+        "url": "https://blog.naver.com/dmbbu_/224491814217",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "#경주카페 #경주가볼만한곳 #경주여행 #경주황오동카페 #정상에서 #경주레트로카페 #경주파르페 #경주이색카페 #경주감성카페 #경주데이트코스",
+        "url": "https://blog.naver.com/bluemj2003/224488972442",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 20,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p46dmdo",
+    "name": "리얼펍 경주터미널점",
+    "category": "술집>맥주,호프",
+    "address": "경상북도 경주시 동성로 21 1층",
+    "tel": "",
+    "link": "http://realpub.co.kr/",
+    "lat": 35.84367,
+    "lng": 129.202772,
+    "dist": 2342,
+    "desc": "",
+    "reviews": {
+     "blog": 248,
+     "cafe": 21,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "데이트나 친구들과의 모임에",
+        "url": "https://blog.naver.com/tipsypill/224221893669",
+        "date": "2026-03-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 14일 전국 음식점 455곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224476532272",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 4일 전국 음식점 714곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224430838648",
+        "date": "2026-10-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[경주] 리얼펍 터미널점 | 안주 맛집 가성비 좋은 터미널 근처 술집",
+        "url": "https://blog.naver.com/ppochaknyang/223673134151",
+        "date": "2024-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 터미널 근처 맛집",
+        "url": "https://blog.naver.com/ueu_dix_/223815701671",
+        "date": "2025-03-31",
+        "src": "블로그"
+       },
+       {
+        "text": "문토리입니다 오늘의 포스팅 경주터미널 맛집 리얼펍 경주터미널점을 소개할게요 착한 가격으로 여러가지의 맛있는 안주가 준비되어있어요 가격도 저렴한…",
+        "url": "https://blog.naver.com/m__moooon/223703362594",
+        "date": "2024-12-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "펍 * ⭐ 특징: 다양한 안주 메뉴 / 생맥주 / 경주터미널 근처 술집 / 늦게까지 운영 리얼펍 경주터미널점 은 경주고속버스터미널 기준 도보로…",
+        "url": "https://blog.naver.com/susub2_/224285808144",
+        "date": "2026-05-14",
+        "src": "블로그"
+       },
+       {
+        "text": "• 밤늦게까지 세우려면 터미널옆 공영주차장(15면)이 24시간이에요",
+        "url": "https://blog.naver.com/center0729/224461096554",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 6,
+      "fit": 17,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p5bav1d",
+    "name": "피클즈",
+    "category": "술집>바(BAR)",
+    "address": "경상북도 경주시 한빛길10번길 42-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/picklz_bar",
+    "lat": 35.854315,
+    "lng": 129.205862,
+    "dist": 1452,
+    "desc": "",
+    "reviews": {
+     "blog": 1180,
+     "cafe": 3007,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[서울 연희동] 피클즈클럽(pickles club) 쇼룸 방문 후기 | 빈티지 가구",
+        "url": "https://blog.naver.com/botongirok/224402786733",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "여기도 카페이자 빈티지 가구들을 구경할 수 있는 쇼룸이다",
+        "url": "https://blog.naver.com/bonne__idee__/224254110244",
+        "date": "2026-04-16",
+        "src": "블로그"
+       },
+       {
+        "text": "케릭풀이 콘블룸 3통 레굴2통 소네트2통 이게 끝이랍니다",
+        "url": "https://cafe.naver.com/reverse1999/51267",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 15,
+      "fit": 3,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p4s6h0r",
+    "name": "토리우",
+    "category": "술집>이자카야",
+    "address": "경상북도 경주시 원효로45번길 3 Yakitori 토리우",
+    "tel": "",
+    "link": "https://www.instagram.com/toriwoo_yakitori",
+    "lat": 35.842558,
+    "lng": 129.205848,
+    "dist": 2556,
+    "desc": "",
+    "reviews": {
+     "blog": 328,
+     "cafe": 45,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "땀 쫙 빼고 마시는 생맥과 숯불 향 그득한 음식들 이 날 저희는 열심히 먹다 자정을 넘기고서야 지친 몸을 누일 수 있었습니더",
+        "url": "https://blog.naver.com/minni2_2/224424311292",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "Yakitori 토리우 (성건동) 영업시간 저녁 6시 30분 ~ 새벽 1시 새벽 12시",
+        "url": "https://blog.naver.com/rlduael11/224207656041",
+        "date": "2026-03-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주 황리단길 데이트 코스 추천｜맛집 카페 하루코스 정리",
+        "url": "https://blog.naver.com/easy_hage/224309758803",
+        "date": "2026-06-08",
+        "src": "블로그"
+       },
+       {
+        "text": "백만년만의 남편과 데이트 장소 추천해주세요",
+        "url": "https://cafe.naver.com/2005mam/1700890",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "만에 토리우 갔는데 만석 ㅠㅠ 웨이팅 ㅠㅠ 절대 다른데 가기 싫어서 편의점에서 호빵먹으면서 기다림 헤헤 우리 들어왔어용 우리는 늘 꼬지 5종",
+        "url": "https://blog.naver.com/mingu0903/224466267866",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "이자카야 토리우 공간이 넓진 않아 대기가 길어질 것 같았다 경주",
+        "url": "https://blog.naver.com/rlduael11/224207656041",
+        "date": "2026-03-07",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 9,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p159ysky",
+    "name": "오아시스 경주 황리단길",
+    "category": "술집>와인",
+    "address": "경상북도 경주시 사정로50번길 1-1 오아시스",
+    "tel": "",
+    "link": "https://catchtable.co.kr/oasis",
+    "lat": 35.836434,
+    "lng": 129.208634,
+    "dist": 3281,
+    "desc": "",
+    "reviews": {
+     "blog": 2461,
+     "cafe": 90,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "* 발 마사지기까지 돌려주면 끄읏- 오아시스 경주 황리단길 기념일에 빠질 수 없겠죠 ㅎㅎㅎ 올해 초에 가보고 자꾸 생각나서 또 들렀어요",
+        "url": "https://blog.naver.com/konzip/224407023183",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 바이닐바이브 | LP카페 • 황리단길 카페 • 데이트코스 추천",
+        "url": "https://blog.naver.com/cinemaranwt/224438399283",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 황리단길 데이트 코스 추천｜맛집 카페 하루코스 정리",
+        "url": "https://blog.naver.com/easy_hage/224309758803",
+        "date": "2026-06-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용한 와인바 찾고 있다면 완젼완젼 추천입니댜 예약하고 가면",
+        "url": "https://blog.naver.com/konzip/224407023183",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "2차로 와도 좋고 조용하고 음식두 맛나서 좋아하는곳 위치 / 주차 주소 :경상북도 경주시 사정로50번길 1-1 오아시스 주차 : 인근 공영주차…",
+        "url": "https://blog.naver.com/plu8m/224446967203",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 예약이 된다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 12,
+      "fit": 6,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p5x3o4c",
+    "name": "모모치준 황남",
+    "category": "술집>이자카야",
+    "address": "경상북도 경주시 첨성로81번길 7 2층",
+    "tel": "",
+    "link": "http://www.instagram.com/momochijoon_official/",
+    "lat": 35.833714,
+    "lng": 129.210992,
+    "dist": 3643,
+    "desc": "",
+    "reviews": {
+     "blog": 2706,
+     "cafe": 21,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 12,
+      "q": [
+       {
+        "text": "황리단길맛집｜모모치준 황남 이자카야 경주핫플 데이트 야끼니꾸",
+        "url": "https://blog.naver.com/jangvley_/224488159292",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "야끼니꾸나 이자카야를 찾으신다면 모모치준 황남 추천드려요 #경주 #경주황리단길 #황리단길 #황리단길맛집 #황리단길술집 #황리단길이자카야 #이자…",
+        "url": "https://blog.naver.com/khj6806/224419269044",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 황리단길 이자카야 데이트 코스",
+        "url": "https://blog.naver.com/lcighn1996/224484002429",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경주 왕릉뷰 맛집 모모치준 황남 황리단길 술집 모모치준 황남은 대구에서 줄 서서 먹는 후쿠오카",
+        "url": "https://blog.naver.com/jjeongwony/224477715934",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ 별도 웨이팅존이 있을",
+        "url": "https://cafe.naver.com/mplayjongno/346",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 13,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1peqfcu",
+    "name": "경주골방 황리단길",
+    "category": "술집>와인",
+    "address": "경상북도 경주시 중앙로16번길 5-3 1층",
+    "tel": "",
+    "link": "https://naver.me/F6nMs2Gv",
+    "lat": 35.841299,
+    "lng": 129.21224,
+    "dist": 2951,
+    "desc": "",
+    "reviews": {
+     "blog": 481,
+     "cafe": 16,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "야외 커플 웨딩",
+        "url": "https://blog.naver.com/0__eat/224484790821",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 황리단길 이색데이트 놀거리 | ‘경주골방’ 혼술바 솔직후기",
+        "url": "https://blog.naver.com/bw1118_/224242718026",
+        "date": "2026-04-06",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 이색데이트 대화금지 뮤직바 : 경주골방",
+        "url": "https://blog.naver.com/imseoaa/223702234403",
+        "date": "2024-12-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 3,
+      "q": [
+       {
+        "text": "그래서 이번 경주 여행 때 네이버로 예약해서 방문했답니당",
+        "url": "https://blog.naver.com/dd2471/224384215262",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "혼자 조용히 술 마시면서 음악 감상 하기 좋은 경주골방 후기 경주골방 경북 경주시 중앙로16번길 5-3 1층 예약필수 (네이버 예약) 15시/…",
+        "url": "https://blog.naver.com/04narajao/223889804935",
+        "date": "2025-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "경주골방을 9시에 예약했는데 숙소에서 예상보다 일찍 나와서 2시간이 비어버렸다 나 분명 계획했는데 왜 시간이 안맞지",
+        "url": "https://blog.naver.com/solgyulbrow/224394911966",
+        "date": "2026-08-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 10,
+      "fit": 6,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "pvqq2ks",
+    "name": "뉴코 노래타운 경주동천점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경주시 양정로 249 지하1층",
+    "tel": "",
+    "link": "https://www.instagram.com/newko_official/",
+    "lat": 35.855001,
+    "lng": 129.223997,
+    "dist": 2817,
+    "desc": "",
+    "reviews": {
+     "blog": 44,
+     "cafe": 0,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 15,
+      "q": [
+       {
+        "text": "사진 Copyright © 2026 [어느오후의 발견] 뉴코노래타운 경주동천점은 경주시 동천동에 있는 노래타운식 룸술집입니다",
+        "url": "https://blog.naver.com/wibinalalala/224482677414",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "뉴코 노래타운으로 지금 당장 발걸음을 옮겨보세요 히히 #경주노래타운 #경주룸술집 #경주노래방 #경주술집 #경주놀거리 #뉴코노래타운 #경주뉴코노…",
+        "url": "https://blog.naver.com/heyaday/224493110520",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 룸술집",
+        "url": "https://blog.naver.com/jenny9801/223463626292",
+        "date": "2024-05-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "[경주노래방] 가성비가 좔좔 흐르는 노래와 안주 맛집 경주 노래타",
+        "url": "https://blog.naver.com/jjoa92/223459272328",
+        "date": "2024-05-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋게 즐길 수 있는 동천동 경주 노래방 뉴코노래타운 경주동",
+        "url": "https://blog.naver.com/lpig15/223420394121",
+        "date": "2024-04-19",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 동천에 있는 가성비 좋은 노래타운 뉴코 노래타운 경주 동천점 소개합니다 :) #경주노래타운 #경주노래방 뉴코 노래타운은 평일에 무제한으로…",
+        "url": "https://blog.naver.com/jenny9801/223463626292",
+        "date": "2024-05-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "경주 노래타운 실내데이트 뉴코노래타운 경주동천점 다녀왔어요",
+        "url": "https://blog.naver.com/hyeun2724/223430595172",
+        "date": "2024-04-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[경주 이색 데이트] 룸 술집에서 술 마시고 노래 부르고 가성비 노래",
+        "url": "https://blog.naver.com/tjd1214wl/223432438738",
+        "date": "2024-04-30",
+        "src": "블로그"
+       },
+       {
+        "text": "노래방 데이트 경주 동천점 뉴코뮤직타운",
+        "url": "https://blog.naver.com/l4o8v6ez/223370366423",
+        "date": "2024-03-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 1,
+      "fit": 13,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1yvblhe",
+    "name": "바분 황리단길점",
+    "category": "술집>바(BAR)",
+    "address": "경상북도 경주시 포석로 1058-7 56호",
+    "tel": "",
+    "link": "https://www.instagram.com/bar.boon.gj",
+    "lat": 35.835551,
+    "lng": 129.210141,
+    "dist": 3425,
+    "desc": "",
+    "reviews": {
+     "blog": 247,
+     "cafe": 1,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#경주바분 #바분 #바분황리단길점 #황리단길바분 #황리단길칵테일바 #황리단길술집 #황리단길술집추천 #황리단길데이트 #황리단길데이트코스 #황리단…",
+        "url": "https://blog.naver.com/ssung0466/224434630586",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 이색 술집 바분 월정교 야경 데이트코스 추천",
+        "url": "https://blog.naver.com/digh19/224436090363",
+        "date": "2026-10-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 20,
+     "parts": {
+      "pop": 4,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p1gevfu9",
+    "name": "신세계7080 뮤직홀",
+    "category": "술집>유흥주점",
+    "address": "경상북도 경주시 양정로 251 5층",
+    "tel": "",
+    "link": "",
+    "lat": 35.855269,
+    "lng": 129.223959,
+    "dist": 2804,
+    "desc": "",
+    "reviews": {
+     "blog": 159,
+     "cafe": 31,
+     "latest": "2026-11-13"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "공공데이터포털을 통해 제공하는 2026년 7월 16일 업데이트 정보 중 서울시",
+        "url": "https://blog.naver.com/yamyam_rabbit/224352188964",
+        "date": "2026-07-20",
+        "src": "블로그"
+       },
+       {
+        "text": "고구마퀘사디아네이버 순위 베스트 100 최근 2일/7일 기준 네이버쇼핑을 통한 판매실적과 상품클릭수를 반영하여 매일 업데이트 됩니다",
+        "url": "https://cafe.naver.com/20cafecafe/2",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 3,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   }
+  ]
+ }
+}

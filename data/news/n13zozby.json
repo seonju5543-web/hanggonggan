@@ -1,7 +1,29 @@
 {
  "school": "부산대학교",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "[도서관] 2026학년도 2학기 노션(Notion) 이용교육 안내 (12월)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512541",
+   "postedAt": "2026-11-30",
+   "kind": "생활",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-01",
+   "desc": "📚 도서관과 함께 노션 시작하기 Notion 은 학업의 효율을 높일 수 있는 생산성 향상 도구입니다!"
+  },
+  {
+   "title": "[학생성공개발원] 2026학년도 동계 글로벌 비즈니스 영어 역량강화 프로그램 참...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512540",
+   "postedAt": "2026-11-30",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/97439fa1779c4999.webp",
+   "desc": "부산대학교 학생성공개발원에서는 학생들의 실용 영어능력 향상 및 글로벌 취업경쟁력 강화를 위해 「2026학년도 동계 글로벌 비즈니스 영어 역량강화 프로그램」 참여학생을 모집합니다."
+  },
   {
    "title": "[교양교육원] 2026학년도 2학기 독서토론대회 결승전 개최 안내(12/4 기념...",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512511",
@@ -409,26 +431,6 @@
    "src": "2d0d4013",
    "foundAt": "2026-11-20",
    "desc": "반갑습니다 . 마음이 쉬어가는 곳 , 효원상담원입니다 . 8 차 주제 내안의 긍정자원을 찾는 심리안정화 기술 익히기 8 차 일정 : 2026.12.23. ( 수 ) 10:30 &sim; 11:30 8 차 신청기한…"
-  },
-  {
-   "title": "[효원상담원] 손 끝으로 측정하는 나의 스트레스 지수! (오늘 참여 가능)",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512344",
-   "postedAt": "2026-11-20",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-20",
-   "desc": "혹시 요즘 밤에 잠이 들기 어려우신가요? 아니면 일상에서 작은일에도 쉽게 짜증이 느껴지나요? 효원상담원에서는 학생들의 몸과 마음에 누적된 스트레스를 확인 하기 위해 '유비오 맥파 검사' 검사를 실시하고 있습니다."
-  },
-  {
-   "title": "[학생성공개발원] 학생성공개발원 슬로건 공모전 2차 학생 투표 일정 변경 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512341",
-   "postedAt": "2026-11-20",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-20",
-   "desc": "학생성공개발원 슬로건 공모전에 보내 주신 많은 관심과 참여에 진심으로 감사드립니다. 이번 공모전에는 총 412건의 작품이 접수되었습니다."
   }
  ]
 }

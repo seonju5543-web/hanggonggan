@@ -1,12 +1,12 @@
 {
  "v": 1,
  "note": "학생지도 학교별 파일 색인 — 앱은 match-engine.js mapFileFor 로 자기 학교 파일을 바로 받는다. check-live.yml 이 이 색인의 파일을 확인한다.",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "schools": [
   {
    "school": "경희대학교",
    "file": "data/map/n1w4hprp.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 24,
     "food": 26,
@@ -16,7 +16,7 @@
   {
    "school": "한국외국어대학교",
    "file": "data/map/n19cz03g.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 41,
     "food": 48,
@@ -26,7 +26,7 @@
   {
    "school": "서울대학교",
    "file": "data/map/nsgh1oi.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 35,
     "food": 50,
@@ -36,9 +36,9 @@
   {
    "school": "연세대학교",
    "file": "data/map/nz3ew5y.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
-    "cafe": 49,
+    "cafe": 50,
     "food": 50,
     "bar": 50
    }
@@ -56,7 +56,7 @@
   {
    "school": "고려대학교",
    "file": "data/map/n1lw6ycq.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 50,
     "food": 50,
@@ -66,19 +66,19 @@
   {
    "school": "고려대학교 세종캠퍼스",
    "file": "data/map/n1ch7t87.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
-    "cafe": 9,
-    "food": 20,
-    "bar": 12
+    "cafe": 18,
+    "food": 28,
+    "bar": 16
    }
   },
   {
    "school": "서강대학교",
    "file": "data/map/n14n199r.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
-    "cafe": 48,
+    "cafe": 50,
     "food": 50,
     "bar": 50
    }
@@ -86,7 +86,7 @@
   {
    "school": "성균관대학교",
    "file": "data/map/n1x6ubj9.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 50,
     "food": 50,
@@ -96,7 +96,7 @@
   {
    "school": "한양대학교",
    "file": "data/map/n1b3og5n.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 43,
     "food": 50,
@@ -106,9 +106,9 @@
   {
    "school": "중앙대학교",
    "file": "data/map/n1iz3lr8.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
-    "cafe": 49,
+    "cafe": 50,
     "food": 50,
     "bar": 41
    }
@@ -144,9 +144,19 @@
    }
   },
   {
+   "school": "동국대학교 WISE캠퍼스",
+   "file": "data/map/n2we95k.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 11,
+    "food": 27,
+    "bar": 24
+   }
+  },
+  {
    "school": "홍익대학교",
    "file": "data/map/nv8pha4.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 24,
     "food": 50,
@@ -188,9 +198,9 @@
    "file": "data/map/n1ozjjw8.json",
    "updatedAt": "2026-11-30",
    "counts": {
-    "cafe": 0,
-    "food": 3,
-    "bar": 1
+    "cafe": 46,
+    "food": 50,
+    "bar": 33
    }
   },
   {
@@ -278,9 +288,9 @@
    "file": "data/map/n174lvh5.json",
    "updatedAt": "2026-11-30",
    "counts": {
-    "cafe": 0,
-    "food": 2,
-    "bar": 0
+    "cafe": 15,
+    "food": 24,
+    "bar": 15
    }
   },
   {
@@ -306,11 +316,21 @@
   {
    "school": "서울과학기술대학교",
    "file": "data/map/n14kv35j.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
-    "cafe": 45,
+    "cafe": 46,
     "food": 50,
     "bar": 28
+   }
+  },
+  {
+   "school": "계명대학교",
+   "file": "data/map/n1nel147.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 37,
+    "food": 50,
+    "bar": 29
    }
   },
   {
@@ -324,13 +344,113 @@
    }
   },
   {
+   "school": "한국방송통신대학교",
+   "file": "data/map/n1uf7bji.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 49
+   }
+  },
+  {
+   "school": "경북대학교",
+   "file": "data/map/nf097dk.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 32,
+    "food": 28,
+    "bar": 27
+   }
+  },
+  {
+   "school": "영남대학교",
+   "file": "data/map/n12kfbyt.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 23,
+    "food": 34,
+    "bar": 19
+   }
+  },
+  {
    "school": "전북대학교",
    "file": "data/map/ncuyr4z.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
     "cafe": 15,
     "food": 24,
     "bar": 16
+   }
+  },
+  {
+   "school": "충남대학교",
+   "file": "data/map/nl1xm19.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 47
+   }
+  },
+  {
+   "school": "전남대학교",
+   "file": "data/map/nwqmwga.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 30,
+    "food": 33,
+    "bar": 37
+   }
+  },
+  {
+   "school": "조선대학교",
+   "file": "data/map/n1qr99q6.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 37,
+    "food": 50,
+    "bar": 34
+   }
+  },
+  {
+   "school": "충북대학교",
+   "file": "data/map/n16l2078.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 28,
+    "food": 47,
+    "bar": 30
+   }
+  },
+  {
+   "school": "부경대학교",
+   "file": "data/map/n1nesasz.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 22,
+    "food": 34,
+    "bar": 16
+   }
+  },
+  {
+   "school": "강원대학교",
+   "file": "data/map/nlzhvsh.json",
+   "updatedAt": "2026-12-01",
+   "counts": {
+    "cafe": 16,
+    "food": 26,
+    "bar": 15
+   }
+  },
+  {
+   "school": "성신여자대학교",
+   "file": "data/map/n1apcl15.json",
+   "updatedAt": "2026-11-30",
+   "counts": {
+    "cafe": 43,
+    "food": 50,
+    "bar": 30
    }
   }
  ]

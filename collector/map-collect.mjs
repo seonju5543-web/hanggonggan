@@ -64,12 +64,20 @@ export function searchNames(school, alias = {}) {
 }
 /** 정문 고르기 — 지역 검색 「학교 이름」 결과 중 대학 분류 · 이름이 학교와 똑같은 곳이 먼저 ·
     「○○캠퍼스」는 학교 이름에 캠퍼스가 들어 있을 때만(11-30 상명대학교 → 천안캠퍼스를 집었다 · 본교는 서울) */
-export function pickGate(items, school) {
+export function pickGate(items, school, { allowCampus = false } = {}) {
   const ok = (items || []).filter((it) => /대학교|대학/.test(MP.clean(it.category)) && toLatLng(it.mapx, it.mapy));
   const title = (it) => MP.clean(it.title).replace(/\s+/g, '');
   const want = String(school).replace(/\s+/g, '');
   const otherCampus = (it) => /캠퍼스/.test(title(it)) && !/캠퍼스/.test(want);
-  return ok.find((it) => title(it) === want) || ok.find((it) => !otherCampus(it) && title(it).startsWith(want)) || ok.find((it) => !otherCampus(it)) || null;
+  /* 학교 안 건물·딸린 기관은 정문이 아니다(11-30 영남대 → 대구 시내 「영남대학교경영대학원」 · 계명대 → 대학원 건물) */
+  const building = (it) => /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육/.test(title(it));
+  return ok.find((it) => title(it) === want)
+    || ok.find((it) => !otherCampus(it) && !building(it) && title(it).startsWith(want))
+    || ok.find((it) => !otherCampus(it) && !building(it))
+    /* 캠퍼스 이름뿐인 학교는 기본으로는 짐작해 고르지 않는다(상명대 → 천안) — 지난 정문도 없을 때만 allowCampus 로 첫 캠퍼스(검색 차례 = 네이버가 앞에 둔 것)
+       (12-01 홍대·경희대·외대·서울대·고려대가 「○○대학교 서울캠퍼스」 이름뿐이라 엄격 규칙에 막혔다 — 그래서 지난 정문을 먼저 쓴다) */
+    || (allowCampus ? ok.find((it) => !building(it) && title(it).startsWith(want.replace(/캠퍼스$/, ''))) : null)
+    || null;
 }
 /** 구역 정하기 — 정문 400m 안은 「정문 앞」 · 역 900m 안은 가장 가까운 역 · 그 밖은 동 이름 */
 export function assignZone(place, gate, zones) {
@@ -165,7 +173,7 @@ function makeSearch({ keys, fetchImpl, stats, max, log, gapMs = 110 }) {
   };
 }
 
-async function collectSchool(school, { search, cfg, today, log, can = { blog: true, cafe: true, web: false } }) {
+async function collectSchool(school, { search, cfg, today, log, can = { blog: true, cafe: true, web: false }, prevGate = null }) {
   const names = searchNames(school, cfg.alias || {});
   const head = names[0];
   /* 1) 정문 — 설정에 손으로 적은 값이 먼저 · 없으면 지역 검색에서 「대학교」 분류의 첫 줄 */
@@ -177,6 +185,12 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
     const hit = pickGate((j && j.items) || [], gq);
     /* 동네 이름은 지번 주소에서(도로명엔 동이 없을 때가 있다 · 11-30 동국대 경주) */
     if (hit) gate = { name: MP.clean(hit.title), address: MP.clean(hit.address || hit.roadAddress), ...toLatLng(hit.mapx, hit.mapy) };
+    /* 못 찾으면 ① 지난번에 찾아 쓰던 정문 ② 그것도 없으면 건물 아닌 첫 캠퍼스 */
+    if (!gate && prevGate && prevGate.lat) gate = prevGate;
+    if (!gate) {
+      const hit2 = pickGate((j && j.items) || [], gq, { allowCampus: true });
+      if (hit2) gate = { name: MP.clean(hit2.title), address: MP.clean(hit2.address || hit2.roadAddress), ...toLatLng(hit2.mapx, hit2.mapy) };
+    }
   }
   if (!gate) return { why: '정문 좌표를 못 찾음' };
   /* 범위 — 시내에서 먼 캠퍼스는 설정으로 넓힌다(map-config.json radius · 11-30 연세대 원주·동국대 경주 0곳) */
@@ -293,7 +307,8 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
     log(`■ ${school}`);
     const t0 = Date.now();
     let res;
-    try { res = await collectSchool(school, { search, cfg, today, log, can }); } catch (e) { res = { why: String((e && e.message) || e).slice(0, 80) }; }
+    const prevGate = (readJ(mapFileFor(school), {}) || {}).gate || null;   // 지난 파일의 정문(이미 확인해 쓰던 것)
+    try { res = await collectSchool(school, { search, cfg, today, log, can, prevGate }); } catch (e) { res = { why: String((e && e.message) || e).slice(0, 80) }; }
     took.push(Date.now() - t0);
     const f = res.file;
     const total = f ? MP.CATS.reduce((s, c) => s + f.counts[c.key], 0) : 0;
