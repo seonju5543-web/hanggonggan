@@ -627,10 +627,11 @@
   "attGap": 0
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127125/artclView.do": {
-  "ok": "2026-11-24",
-  "at": "2026-11-24",
-  "tries": 0,
+  "tries": 1,
+  "at": "2026-12-01",
+  "minBody": 100,
   "name": "2026-2학기 장학사정관(릴레이쉽) 장학금 신청 안내",
+  "ok": "2026-11-24",
   "att": "2026-11-24",
   "attSeen": 2,
   "attGap": 0
@@ -1109,6 +1110,16 @@
  "https://www.smu.ac.kr/kor/life/notice.do?articleno=770739": {
   "att": "2026-11-28",
   "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.yonsei.ac.kr/bbs/sc/58/944761/artclView.do": {
+  "att": "2026-12-01",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.mju.ac.kr/bbs/mjukr/145/237588/artclView.do": {
+  "att": "2026-12-01",
+  "attSeen": 1,
   "attGap": 0
  }
 }
