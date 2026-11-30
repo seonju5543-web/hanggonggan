@@ -985,10 +985,29 @@ let eligAsk = null;   /* { id, open, shown } — 지금 펼친 공고와 그때 
    (`.elig-ask-head .elig-chev { transform: rotate(180deg) }`). */
 const ELIG_CHEV = '<svg class="elig-chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+/* 6-2 AI 클릭 질문 (2026-11-30 · 설계 docs/designs/ai-click-questions.md) — 6번 AI 가 낸 질문(cardRead.asks) 가운데 **엔진이 모름으로 두고 엔진이 묻지 않는 줄**의 것만.
+   처지에 이은 질문(fact)은 여기 안 그린다 — 판정이 공용 lineVerdict 를 거치므로 위 처지 예/아니요(askableForSch 탐침)가 앱 표준 문구로 이미 묻는다(같은 줄에 질문 둘 금지).
+   lines = 볼 줄(펼칠 때 본 줄 eligAsk.shown — 답해서 풀린 줄이 목록에서 사라지지 않게) */
+function eligAiAsks(sch, lines) {
+  if (typeof aiAskFor !== 'function') return [];
+  return (lines || []).map((l) => [l, aiAskFor(sch, l)])
+    .filter(([l, a]) => a && !a.fact && !askableFields(l, state.profile, sch).length)
+    .map(([l, a]) => ({ line: l, ask: a }));
+}
+function eligAiRowsHtml(sch, items) {
+  const mine = ((state.profile && state.profile.lineAnswers) || {})[sch.id] || {};
+  return items.map(({ line, ask }) => {
+    const k = aiLineKey(line);
+    return `<div class="elig-ask-row elig-ask-yn elig-ask-ai"><span>${esc(ask.q)}</span><span class="elig-yn-pair">`
+      + ask.options.map((o, i) => `<button type="button" class="elig-yn${mine[k] === i ? ' on' : ''}" data-elig-ai="${esc(k)}" data-elig-sch="${esc(sch.id)}" data-elig-opt="${i}">${esc(o.label)}</button>`).join('')
+      + `</span></div>`;
+  }).join('');
+}
 function eligAskHtml(sch) {
   const keys = askableForSch(sch, state.profile);
   const mine = eligAsk && eligAsk.id === sch.id ? eligAsk : null;
-  if (!keys.length && !mine) return '';        /* 물을 것이 없으면 자리도 안 만든다 */
+  const aiNow = eligAiAsks(sch, requirementLines(sch, null, { all: true }).filter((l) => !requirementMatch(l, state.profile, sch)));
+  if (!keys.length && !aiNow.length && !mine) return '';        /* 물을 것이 없으면 자리도 안 만든다 */
   /* 🔴 화면에 보일 자격 줄이 없으면 묻지도 않는다 (2026-11-15 개발자 재제보 — 실측 4건: 「지원 자격 — 미확인 자격 0」 만 남은 빈 칸).
      질문 거리(askableForSch)는 **저장된 줄 전부**에서 잡고 화면 줄(requirementLines)은 서류 안내·※ 조각을 걸러서, 줄은 0개인데 질문만 남았다 —
      답해도 바뀔 줄이 없다(답하면 칸이 통째로 사라졌다). 제외 줄(✗)만 있는 시트도 같다(리뷰). 관문 `verify-elig-ask.js` ⑩ */
@@ -1003,7 +1022,8 @@ function eligAskHtml(sch) {
       + ` data-elig-open="${esc(sch.id)}" aria-expanded="false">`
       + `맞춰 볼 자격 <b>${left}</b>${ELIG_CHEV}</button></div>`;   // 이름 「미확인 자격」 → 「맞춰 볼 자격」(2026-11-15 · 개발자 결정 11-02)
   }
-  const rows = eligAskRowsHtml(keys);
+  const ai = eligAiAsks(sch, shown);
+  const rows = eligAskRowsHtml(keys) + eligAiRowsHtml(sch, ai);
   /* 🔴 **미확인 줄을 여기 다시 나열하지 않는다** (2026-09-18 실측으로 드러났다).
      위 자격 블록이 이미 그 줄들을 보여 주고 있어서, 펼치면 똑같은 줄이 회색으로
      한 번 더 나왔다 — 화면이 두 배로 길어지고 표처럼 어수선했다.
@@ -1012,7 +1032,7 @@ function eligAskHtml(sch) {
      「나중에 하기」가 빈 줄에 덩그러니 남았다(실측). 누를 것이 없으면 자리도 없앤다.
      🔴 저장은 **작은 알약**이다 — 꽉 찬 남색 판으로 두면 아래의 진짜 주 버튼
      (신청 준비 / 마감된 장학금)과 무게가 같아져 무엇이 주인지 흐려진다. */
-  const foot = keys.length
+  const foot = keys.length || ai.length
     ? `<div class="elig-ask-foot">`
       + `<button type="button" class="elig-ask-later" data-elig-close="${esc(sch.id)}">나중에 하기</button>`
       + `<button type="button" class="elig-ask-save" data-elig-save="${esc(sch.id)}">저장</button>`
@@ -1074,6 +1094,12 @@ function eligAskWireTraits(root) {
     b.classList.add('on');
     b.dataset.eligPicked = '1';   // 학생이 **이번에 누른** 알약 — 처음부터 켜져 있던 것과 가른다(eligAskCollect)
   }));
+  /* AI 질문의 보기 알약 — 같은 줄(data-elig-ai)의 보기 가운데 하나만 */
+  $$('[data-elig-ai]', root).forEach((b) => b.addEventListener('click', () => {
+    $$('[data-elig-ai]', root).filter((o) => o.dataset.eligAi === b.dataset.eligAi).forEach((o) => { o.classList.toggle('on', false); delete o.dataset.eligPicked; });
+    b.classList.add('on');
+    b.dataset.eligPicked = '1';
+  }));
 }
 /* 그 줄들에 적힌 답을 프로필에 옮긴다(저장은 부르는 쪽이) — 처지는 **고른 것만**(안 고른 칸을 false 로 적으면 '아니요'라고 답한 것이 된다).
    🔴 **학생이 건드린 칸만 적는다** (2026-11-15 리뷰). 대외활동 관문은 이미 답한 칸도 채워서 보이므로, 보인 값을 그대로 되적으면
@@ -1096,6 +1122,13 @@ function eligAskCollect(root) {
   if (picked.length) {
     state.profile.traits = Object.assign({}, state.profile.traits || {});
     picked.forEach((b) => { state.profile.traits[b.dataset.eligTrait] = b.dataset.eligVal === '1'; });
+  }
+  /* AI 질문의 답 — 공고별로(그 줄의 열쇠 aiLineKey → 보기 번호) · 서버 사본에는 안 실린다(syncSafeProfile) */
+  const aiPicked = $$('[data-elig-ai].on[data-elig-picked]', root);
+  if (aiPicked.length) {
+    const all = Object.assign({}, state.profile.lineAnswers || {});
+    aiPicked.forEach((b) => { all[b.dataset.eligSch] = Object.assign({}, all[b.dataset.eligSch] || {}, { [b.dataset.eligAi]: Number(b.dataset.eligOpt) }); });
+    state.profile.lineAnswers = all;
   }
 }
 
