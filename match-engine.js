@@ -862,7 +862,44 @@ function failInDoubt(text, c, p, ctx) {
 
 /* detail — 있으면 본 경로가 판정한 조건 수(total)와 맞은 조건 수(pass)를 적어 준다(적합도가 조건 단위로 세는 데 쓴다 · 2026-10-29).
    앞에서 돌아가는 갈래(표 칸·참고 줄·경우별·범위·묶음·묻지 않은 처지)는 적지 않는다 — 그때는 부르는 쪽이 줄 하나로 센다 */
+/* ── 6-2 AI 클릭 질문 (2026-11-30 개발자 지시 · 설계 docs/designs/ai-click-questions.md) ──
+   6번 최종 검토 AI 가 카드 자격 줄마다 낸 질문(cardRead.asks · collector/ai-asks.mjs 가 거른 것)에 학생이 답하면, **엔진이 「모름」으로 둔 줄만** 그 답으로 판정한다.
+   🔴 엔진이 ✓·✕ 를 낸 줄은 AI 답이 못 덮는다 · 제외 칸은 안 덮는다 · 「잘 모르겠어요」는 모름 — 틀린 미달은 못 받는 것보다 나쁘다(운영 원칙).
+   🔴 처지에 이은 질문(fact: 'trait:<k>')은 학생이 답한 처지 사실(p.traits[k])을 이 공고의 보기 표로 옮긴다 — 엔진이 그 줄에서 처지를 알아봤으면
+      (확신이 낮아 일부러 모름으로 둔 줄) 덮지 않는다. 답은 프로필에: 공고별 p.lineAnswers[공고 id][aiLineKey(줄)] = 보기 번호 · 처지는 p.traits.
+   관리자가 자격 줄을 고친 공고는 카드 자격이 화면에 안 쓰여(withCardRead · eligibility null) 질문도 안 쓴다. 관문 verify/ai-asks-gate.mjs */
+const aiLineKey = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();   // 로봇 collector/ai-asks.mjs normLine 과 같은 규칙(관문이 견준다)
+function aiAsksOf(cr) { return cr && Array.isArray(cr.eligibility) && Array.isArray(cr.asks) ? cr.asks : null; }
+function aiAskFor(sch, line) {
+  const asks = aiAsksOf(sch && sch.cardRead);
+  if (!asks) return null;
+  const k = aiLineKey(line);
+  return asks.find((a) => a && aiLineKey(a.line) === k) || null;
+}
+const AI_ASK_VERDICT = { yes: 'ok', no: 'no' };   // unknown·모르는 값은 모름(null)
+function aiAskVerdict(text, p, ctx, isExclude) {
+  if (isExclude || !p || !ctx || !ctx.asks) return null;
+  const k = aiLineKey(text);
+  const a = ctx.asks.find((x) => x && aiLineKey(x.line) === k);
+  if (!a || !Array.isArray(a.options)) return null;
+  let opt = null;
+  const m = /^trait:(.+)$/.exec(String(a.fact || ''));
+  if (m) {
+    if (PR.parseLine(PR.untag(text), false).conds.some((c) => c.kind === 'trait')) return null;
+    const v = (p.traits || {})[m[1]];
+    opt = v === true ? a.options.find((o) => o && o.label === '예') : v === false ? a.options.find((o) => o && o.label === '아니요') : null;
+  } else {
+    const i = ((p.lineAnswers || {})[ctx.id] || {})[k];
+    opt = Number.isInteger(i) ? a.options[i] : null;
+  }
+  return (opt && AI_ASK_VERDICT[opt.verdict]) || null;
+}
 function lineVerdict(text, p, isExclude, ctx, detail) {
+  const v = lineVerdictBase(text, p, isExclude, ctx, detail);
+  if (v === 'ok' || v === 'no' || isExclude) return v;
+  return aiAskVerdict(text, p, ctx, isExclude) || v;
+}
+function lineVerdictBase(text, p, isExclude, ctx, detail) {
   if (!p) return null;
   /* 🔴 **표의 한 칸만** 건너뛴다 (2026-09-12 · 노션 핵심-4). 예전에는 `gradOnly` 로
      대학원을 말하는 줄을 **전부** 지나쳤다 — 그래서 `국내 … 대학원 석/박사 과정 재학생`
@@ -1088,7 +1125,8 @@ function noticeCtx(sch) {
      성적 줄 미달은 다른 갈래(대회 입상)로 될 수 있어 모름이다(lineVerdict · 전엔 평점 2.9 학생 ✕). 성적 ✓ 는 그대로 */
   const whoLines = (sch && sch.kosafWhoLines) || [];
   const gradeAlt = [...lines, ...whoLines].some((l) => GRADE_ALT_MARK.test(PR.untag(String(l || ''))));
-  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt };
+  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt,
+    id: sch && sch.id, asks: aiAsksOf(sch && sch.cardRead) };   // 6-2 AI 클릭 질문(lineVerdict 가 모름 줄만 덮는다)
 }
 const GRADE_ALT_MARK = /성적\s?기준\s?(?:과|와)?\s?(?:[^.]{0,30}?\s)?중\s?택\s?(?:1|일|하나)|(?:또는|이거나)\s?(?:학업\s?)?성적/;
 
@@ -2631,7 +2669,7 @@ if (typeof module !== 'undefined' && module.exports) {
                      RESIDENCE_SPANS, residenceSpan,
                      joinSpacedSyllables, decodeEntities, looksFragment,
                      scopedToProfile, inSchoolsAny, notStale, STALE_DAYS, feedOnlyFormal, feedOnlyBoardRows,
-                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber,
+                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber, aiLineKey, aiAskFor, aiAskVerdict,
                      REQ_SIGNAL, NOT_A_REQUIREMENT, EXCLUDE_LINE, HARD_THRESHOLD,
                      noticeForProfile, activityForProfile, taggedSchool, SHARED_BOARD_BRANCH, SERVED_SCHOOLS,
                      noticeKind, NOTICE_CAMPUS_MARK, OWN_PROGRAMS,

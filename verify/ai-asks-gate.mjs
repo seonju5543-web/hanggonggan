@@ -55,6 +55,47 @@ export async function aiAsksGate(eq) {
   eq('  활동 지시문(ACT_REVIEW_SYSTEM)도 같다', [/asks/.test(AC.ACT_REVIEW_SYSTEM), /aiDoc/.test(AC.ACT_REVIEW_SYSTEM)], [true, true]);
 }
 
+/* 판정 — 공용 lineVerdict 한 곳이 엔진이 「모름」으로 둔 줄만 AI 답으로 덮는다(match-engine · 화면·알림·적합도가 같은 판정) */
+export async function aiVerdictGate(eq) {
+  console.log('\n■ AI 클릭 질문 — 판정 (match-engine lineVerdict · 엔진이 모름으로 둔 줄만)');
+  const { createRequire } = await import('node:module');
+  const req = createRequire(import.meta.url);
+  const M = req('../match-engine.js');
+  const SC = req('../supabase-client.js');
+  const A = await import('../collector/ai-asks.mjs');
+  eq('aiAskFor·aiLineKey 가 있다', [typeof M.aiAskFor, typeof M.aiLineKey], ['function', 'function']);
+  if (typeof M.aiAskFor !== 'function') return;
+  const L1 = '본교 미래설계 프로그램 수료자', L2 = '평점 3.0 이상', L3 = '본교 행복관 입주 학생'   // 엔진이 처지를 못 알아보는 줄(행복관 = 그 학교 기숙사 이름);
+  const ask1 = { line: L1, q: '미래설계 프로그램을 수료했나요?', options: [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }, { label: '잘 모르겠어요', verdict: 'unknown' }], fact: null, quote: L1 };
+  const askFact = { line: L3, q: '기숙사에 사나요?', options: [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'unknown' }, { label: '잘 모르겠어요', verdict: 'unknown' }], fact: 'trait:dorm', quote: L3 };
+  const ask2 = { ...ask1, line: L2, quote: L2 };
+  const sch = (lines, asks, extra = {}) => ({ id: 's1', name: '시험 장학', eligibilityLines: lines, cardRead: { eligibility: lines, asks }, ...extra });
+  const s1 = sch([L1, L2], [ask1, ask2]);
+  const p = (ans, more = {}) => ({ school: '시험대학교', year: 3, ...(ans == null ? {} : { lineAnswers: { s1: { [M.aiLineKey(L1)]: ans, [M.aiLineKey(L2)]: ans } } }), ...more });
+  eq('ask-basic — 엔진이 모름으로 둔 줄: 답 없음 모름 · 예 ✓ · 아니요 ✕ · 잘 모르겠어요 모름', [null, 0, 1, 2].map((a) => M.requirementMatch(L1, p(a), s1)), [null, 'ok', 'no', null]);
+  eq('ask-engine-wins — 엔진이 판정한 줄은 AI 답이 못 덮는다(평점 2.5 → ✕ · 답이 예여도)', [M.requirementMatch(L2, p(0, { gpa: 2.5 }), s1), M.requirementMatch(L2, p(1, { gpa: 3.5 }), s1)], ['no', 'ok']);
+  const sf = sch([L3], [askFact]);
+  eq('ask-fact — 처지 사실(traits.dorm)로 그 공고의 보기 표를 따른다: 예 ✓ · 아니요 → 이 공고는 모름(✕ 아님) · 답 없음 모름',
+    [true, false, undefined].map((v) => M.requirementMatch(L3, { school: '시험대학교', traits: v === undefined ? {} : { dorm: v } }, sf)), ['ok', null, null]);
+  const sTrait = sch(['기숙사 재사생 등'], [{ ...askFact, line: '기숙사 재사생 등', quote: '기숙사 재사생 등' }]);
+  eq('  엔진이 처지를 알아본 줄(「기숙사 재사생 등」 — 열린 목록이라 확신 낮음)은 처지 사실로 덮지 않는다(엔진이 일부러 모름으로 둔 줄 · 보기 표가 아니요=✕ 여도)',
+    M.requirementMatch('기숙사 재사생 등', { school: '시험대학교', traits: { dorm: false } }, { ...sTrait, cardRead: { ...sTrait.cardRead, asks: [{ ...sTrait.cardRead.asks[0], options: [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }, { label: '잘 모르겠어요', verdict: 'unknown' }] }] } }), null);
+  eq('ask-exclude — 제외 칸 판정(fitDetail 의 제외 줄)은 덮지 않는다', M.aiAskVerdict(L1, p(1), { asks: [ask1], id: 's1' }, true), null);
+  eq('ask-line-mismatch — 관리자가 자격을 고친 공고(카드 자격 null)는 답이 있어도 모름',
+    M.requirementMatch(L1, p(0), { ...s1, cardRead: { eligibility: null, asks: [ask1] } }), null);
+  eq('no-asks-no-override — 카드에 질문이 없으면 저장된 답도 안 쓴다', M.requirementMatch(L1, p(0), { ...s1, cardRead: { eligibility: [L1, L2] } }), null);
+  const sw = sch(['본교  미래설계\n프로그램 수료자'], [{ ...ask1, line: '본교  미래설계\n프로그램 수료자' }]);
+  eq('line-key-whitespace — 띄어쓰기·줄바꿈만 다른 줄도 같은 답', M.requirementMatch('본교  미래설계\n프로그램 수료자', p(0), sw), 'ok');
+  const samples = ['  가 \n 나', '본교  미래설계\n프로그램 수료자', '평점\t3.0 이상', 'a', ''];
+  eq('  로봇(normLine)과 앱(aiLineKey)의 줄 열쇠가 같다', samples.map((x) => M.aiLineKey(x) === A.normLine(x)), samples.map(() => true));
+  const one = sch([L1], [ask1]);
+  const fdNo = M.fitDetail(one, p(null)), fdYes = M.fitDetail(one, p(0)), fdBad = M.fitDetail(one, p(1));
+  eq('fit-moves — 적합도: 답 없음 모름 · 예 → 맞힌 수 +1 · 아니요 → 미달 사유에 그 줄', [fdNo.met, fdYes.met, fdBad.fails.length > 0], [0, 1, true]);
+  const FC = req('./fit-consistency.cjs');
+  eq('  화면 ✓✕ 와 적합도가 같은 말(fit-consistency)', [p(0), p(1), p(2)].map((pp) => FC.fitInconsistency(M, one, pp)), [null, null, null]);
+  eq('sync-strips — 서버 사본에는 공고별 답을 안 싣는다(처지 답은 그대로)', (() => { const o = SC.syncSafeProfile({ lineAnswers: { a: { x: 0 } }, traits: { dorm: true } }, true); return ['lineAnswers' in o, o.traits]; })(), [false, { dorm: true }]);
+}
+
 /* 따로 돌리기 */
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   let fail = 0;
@@ -63,6 +104,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (!ok) { fail++; console.log(`  ✕ ${label}\n      받은 값: ${JSON.stringify(got)}\n      기대 값: ${JSON.stringify(want)}`); } else console.log(`  ✓ ${label}`);
   };
   await aiAsksGate(eq);
+  await aiVerdictGate(eq);
   console.log(fail ? `\n✕ 실패 ${fail}건` : '\n✓ AI 클릭 질문 관문 통과');
   process.exit(fail ? 1 : 0);
 }

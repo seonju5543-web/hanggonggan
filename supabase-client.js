@@ -524,6 +524,7 @@ async function authLoginEvents(limit) {
 function syncSafeProfile(profile, sensitiveOk) {
   if (!profile) return null;
   const p = JSON.parse(JSON.stringify(profile));
+  delete p.lineAnswers;   // 6-2 공고별 클릭 답은 기기 안에만(설계 docs/designs/ai-click-questions.md 5-2)
   if (p.common) {
     for (const k of SYNC_OMIT_COMMON) delete p.common[k];
   }

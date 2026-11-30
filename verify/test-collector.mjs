@@ -21291,8 +21291,9 @@ console.log('■ 로그인 판 — 소셜 로그인도 로그인 상태로 보�
 
 /* ■ AI 클릭 질문 (6-2 · 2026-11-30 · 설계 docs/designs/ai-click-questions.md) — 절은 verify/ai-asks-gate.mjs 에(따로도 돈다) */
 {
-  const { aiAsksGate } = await import('./ai-asks-gate.mjs');
+  const { aiAsksGate, aiVerdictGate } = await import('./ai-asks-gate.mjs');
   await aiAsksGate(eq);
+  await aiVerdictGate(eq);
 }
 
 console.log(fail ? `\n✕ 실패 ${fail}건 — 수집기 중복 제거 규칙이 깨졌습니다` : '\n✓ 수집기 규칙 전부 통과');
