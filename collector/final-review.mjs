@@ -103,7 +103,8 @@ export function pdfsOf(it, { formsPdf = {}, formPages = {}, docsPdf = {}, parts 
   };
   for (const f of formsPdf[it.id] || []) add('form', 'forms-pdf', f, f && f.name);
   for (const f of formPages[it.id] || []) add('pages', 'form-pages', f, f && f.src);
-  for (const f of docsPdf[it.id] || []) add('doc', 'docs-pdf', f, f && f.name);
+  /* asIs — 원래 PDF 를 그대로 복사한 사본(doc-pdf ORIG_PDF · 2026-11-30)은 보내지 않는다: 원본과 같은 바이트라 볼 것이 없고, 보내면 「사본 목록이 바뀌었다」며 공고마다 돈 내고 다시 본다 */
+  for (const f of docsPdf[it.id] || []) if (!(f && f.asIs)) add('doc', 'docs-pdf', f, f && f.name);
   return out;
 }
 /* 모델에게 파일째 보낼 사본 고르기 — 차례대로(신청서 → 서식 쪽 → 공고문) 담되, 없는 파일·너무 큰 파일·쪽 수 합 상한을 넘는 것은 보내지 않는다(skip 에 까닭).

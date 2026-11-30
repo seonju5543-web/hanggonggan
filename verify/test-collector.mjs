@@ -20660,12 +20660,14 @@ console.log('■ 공고문 PDF 사본 — 고르기 · 글자 대조 · 쉼 (202
       { code: '789', due: '', files: [{ name: '공고.docx', path: 'data/kosaf-files/789/공고.docx' }] },
     ];
     const got = DP.pickDocTargets({ registered: reg, activities: act, kosaf: ko }, { today, isApplicationForm });
-    eq('① 대상 — 마감 전·상시 아님·숨김 아님 공고의 한글·워드 첨부 중 신청서가 아닌 것 · 같은 이름은 한 번 · 본문 사진 아님 · 층2 는 신청서 이름이어도 전부 · 마감 모르는 재단은 둔다',
+    /* 🔴 층1·활동의 원래 PDF 도 대상이다(2026-11-30 개발자 제보 「공고 카드에서 pdf 파일 누르면 뒤로 안 가진다」) — 학교 주소의 PDF 는 설치한 앱에서
+          폰의 바깥 창(왼쪽 위 X)으로 열려 돌아오지 못했다. 우리 집 사본이면 앱 안 보기(pdf-view.js · 뒤로 단추)가 연다. 층2 PDF 는 이미 우리 집 사본(kosaf-files)이라 뺀다 */
+    eq('① 대상 — 마감 전·상시 아님·숨김 아님 공고의 한글·워드·PDF 첨부 중 신청서가 아닌 것 · 같은 이름은 한 번 · 본문 사진 아님 · 층2 는 한글·워드만(신청서 이름이어도 전부) · 마감 모르는 재단은 둔다',
       got.map((t) => [t.id, t.files.map((f) => f.name)]),
-      [['r1', ['공고문.hwp chevron_forward']], ['act-1', ['모집 요강.hwpx']], ['kosaf-123', ['선발 공고.hwpx', '장학생 신청서.hwp']], ['kosaf-789', ['공고.docx']]]);
+      [['r1', ['공고문.hwp chevron_forward', '모집요강.pdf']], ['act-1', ['모집 요강.hwpx']], ['kosaf-123', ['선발 공고.hwpx', '장학생 신청서.hwp']], ['kosaf-789', ['공고.docx']]]);
     const withRoles = DP.pickDocTargets({ registered: reg }, { today, isApplicationForm, roles: { r1: { '장학생 신청서.hwp': 'notice', '공고문.hwp chevron_forward': 'form' } } });
     eq('  신청서 판정은 form-pdf·앱(attIsForm)과 같은 기준 — 로봇이 원본 내용으로 가른 roles 가 먼저(속이 안내문인 「…신청서」는 여기서 바꾸고 · 진짜 서식은 건너뛴다)',
-      withRoles.map((t) => [t.id, t.files.map((f) => f.name)]), [['r1', ['장학생 신청서.hwp']]]);
+      withRoles.map((t) => [t.id, t.files.map((f) => f.name)]), [['r1', ['장학생 신청서.hwp', '모집요강.pdf']]]);
     eq('  층1·활동은 첨부 주소(url)와 원문 주소(pageUrl)로 받고 · 층2 는 저장소 사본(src)에서 바꾼다',
       [got[0].files[0].url, got[0].pageUrl, got[1].pageUrl, got[2].files[0].src], ['https://x.ac.kr/f/1', 'https://x.ac.kr/v?id=1', 'https://y.or.kr/1', 'data/kosaf-files/123/선발 공고.hwpx']);
     const T = '가나다라마바사아자차카타파하'.repeat(5) + '2026';
@@ -20894,6 +20896,51 @@ console.log('■ 공고문 PDF 사본 — 고르기 · 글자 대조 · 쉼 (202
     const big = SO.sofficeToPdfRelaxed(srcDoc, path.join(box, 'w4'), { soffice: fake, maxBytes: 10 });
     eq('  중간 꼴이 상한보다 크면 읽지 않고 돌아선다(통째로 읽다 메모리가 모자라 죽으면 실패 장부에도 안 남는다 · 리뷰 11-20) · 상한은 64MB',
       [big.ok, /^중간 꼴이 너무 큼\(\d+MB\)$/.test(big.why || ''), SO.MAX_FLAT_BYTES], [false, true, 64 * 1024 * 1024]);
+    fs.rmSync(box, { recursive: true, force: true });
+  }
+  /* ⑲ 원래 PDF 는 그대로 복사한다(2026-11-30 · 「공고 카드에서 pdf 파일 누르면 뒤로 안 가진다」) — 바꾸지도 자르지도 않는다(지금 학생이 보던 그 파일 그대로) ·
+        색인 줄에 asIs 표식 · 🔴 최종 검토(6번 · 유료)는 asIs 사본을 보내지 않는다 — 원본과 같은 바이트라 볼 것이 없고, 보내면 「사본 목록이 바뀌었다」며 공고마다 돈 내고 다시 본다 */
+  {
+    process.env.DOC_PDF_AS_LIB = '1';
+    process.env.FORM_PDF_AS_LIB = '1';
+    const DPq = await import('../collector/doc-pdf.mjs');
+    const FPq = await import('../collector/form-pdf.mjs');
+    const FRq = await import('../collector/final-review.mjs');
+    const box = fs.mkdtempSync(path.join(os.tmpdir(), 'docpdf-orig-'));
+    const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(box, rel)), { recursive: true }); fs.writeFileSync(path.join(box, rel), body); };
+    const NAME = '2026 장학생 모집요강.pdf';
+    const PDF = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(3000, 0x20), Buffer.from('\n%%EOF')]);
+    put('data/registered.json', JSON.stringify({ items: [{ id: 'p1', name: '원래 PDF', deadline: '2026-12-31', sourceUrl: 'https://x.ac.kr/v?id=7', attachments: [{ name: NAME, url: 'https://x.ac.kr/download.do?f=7' }] },
+      /* p2 — PDF 가 한글 문서보다 **앞에** 붙은 공고 · 한글 사본(1-y.pdf)은 이 변경 전에 이미 있었다 */
+      { id: 'p2', name: '앞에 PDF', deadline: '2026-12-31', sourceUrl: 'https://x.ac.kr/v?id=8', attachments: [{ name: 'x.pdf', url: 'https://x.ac.kr/download.do?f=8' }, { name: 'y.hwp', url: 'https://x.ac.kr/download.do?f=9' }] }] }));
+    put('data/docs-pdf/p2/1-y.pdf', '%PDF-1.4 옛 한글 사본');
+    put('data/docs-pdf/index.json', JSON.stringify({ items: { p2: [{ file: 'p2/1-y.pdf', name: 'y.hwp', pages: 1, bytes: 20, fonts: FPq.FONT_STAMP, kept: 1, mk: DPq.MAKER, at: '2026-11-29' }] }, tried: {} }));
+    put('data/activities.json', JSON.stringify({ items: [] }));
+    put('data/kosaf-open.json', JSON.stringify({ items: [] }));
+    const aiRoles = { p1: { 'elig-p1-1.pdf': { file: 'elig-p1-1.pdf', attach: NAME, hash: '', role: 'mixed', formStart: '신 청 서', why: '표본', by: 'read' } } };
+    let cutCalls = 0, fetches = 0;
+    const runQ = (today) => DPq.runDocPdf({ root: box, today, isApplicationForm: () => false, log: () => {}, aiRoles,
+      fetchImpl: async () => { fetches += 1; return { ok: true, status: 200, arrayBuffer: async () => PDF }; }, convert: FPq.convertOne,
+      relax: () => ({ ok: false, why: '시험' }), origText: () => '', pdfText: () => '',
+      startPage: () => 2, cutPdf: () => { cutCalls += 1; return { ok: false }; } });
+    const first = await runQ('2026-11-30');
+    const items1 = JSON.parse(readText(path.join(box, 'data/docs-pdf/index.json'))).items || {};
+    const row = (items1.p1 || [])[0] || {};
+    /* 🔴 리뷰 11-30 — PDF 를 첨부 차례대로 끼우면 뒤의 한글 사본 번호가 1- → 2- 로 밀려, 멀쩡한 사본을 다시 받아 바꾸고 옛 파일을 지우며
+          파일 이름이 바뀐 사본 목록 때문에 6번(유료)이 그 공고를 다시 본다. PDF 는 한글·워드 뒤에 둔다(앱은 이름으로 짝지어 차례와 상관없다) */
+    eq('  PDF 가 한글 문서보다 앞에 붙어도 이미 있던 한글 사본의 번호는 그대로(받지 않고 건너뜀) · PDF 사본은 그 뒤 번호',
+      [(items1.p2 || []).map((e) => [e.name, e.file]), first.skipped, fs.existsSync(path.join(box, 'data/docs-pdf/p2/1-y.pdf'))],
+      [[['y.hwp', 'p2/1-y.pdf'], ['x.pdf', 'p2/2-x.pdf']], 1, true]);
+    const out = row.file ? path.join(box, 'data/docs-pdf', row.file) : '';
+    eq('⑲ 원래 PDF 는 받은 바이트 그대로 사본이 된다 — 붙은 문서라는 AI 답이 있어도 자르지 않는다 · 색인 줄에 asIs',
+      [row.name, !!out && fs.existsSync(out) && readText(out) === PDF.toString('latin1'), cutCalls, row.asIs, 'ai' in row], [NAME, true, 0, true, false]);
+    const sent = FRq.pdfsOf({ id: 'p1' }, { dataDir: '/D', size: () => 100, pages: () => 1,
+      docsPdf: { p1: [{ file: 'p1/1-a.pdf', name: NAME, pages: 1, asIs: true }, { file: 'p1/2-b.pdf', name: '안내.hwp', pages: 1 }] } });
+    fetches = 0;
+    const again = await runQ('2026-12-01');
+    eq('  이튿날은 받지 않고 건너뛴다(AI 답이 붙은 문서여도 — 자르지 않는 사본이라 「답이 바뀌었다」가 아니다) · 「대조 안 함」으로 세지 않는다',
+      [fetches, again.skipped, first.unchecked.length], [0, 3, 0]);
+    eq('  최종 검토(6번)는 asIs 사본을 보내지 않는다 — 바꾼 사본(한글·워드)만', sent.map((p) => p.name), ['안내.hwp']);
     fs.rmSync(box, { recursive: true, force: true });
   }
   /* ⑱ 배포용 문서(잠긴 한글) — 본문 뽑기가 읽는 것은 안내 문구 한 줄이다. 그것과 대조하면 틀린 「글자 빠짐」(이공계 환수 업무처리기준.hwp 90% · PDF 30쪽은 멀쩡했다) → 잴 수 없음으로 */
@@ -21129,7 +21176,7 @@ console.log('\n■ PDF 보기 — 설치한 앱에서 돌아올 길 (2026-11-21 
     [true, true, true, true, false]);
   eq('  엔진 주소가 실제 파일 이름과 같다 (틀리면 판이 「열지 못했어요」만 띄운다)',
     [pv.includes("const PDFV_LIB = 'pdfjs/pdf.min.mjs'"), pv.includes("const PDFV_WORKER = 'pdfjs/pdf.worker.min.mjs'")], [true, true]);
-  eq('  가로채는 조건 = 설치한 앱 + 같은 집 .pdf — 브라우저는 새 탭 그대로 · 바깥 PDF 는 폰이 「완료」 있는 창으로 연다',
+  eq('  가로채는 조건 = 설치한 앱 + 같은 집 .pdf — 브라우저는 새 탭 그대로 · 바깥 PDF 는 못 가로챈다(그래서 로봇이 우리 집 사본을 둔다 — 「공고문 PDF 사본」 ⑲)',
     [/!pdfvStandalone\(\) \|\| !pdfvOwnPdf\(/.test(pv), /navigator\.standalone === true/.test(pv), /display-mode: standalone/.test(pv), /u\.origin === location\.origin && \/\\\.pdf\$\/i\.test\(u\.pathname\)/.test(pv)],
     [true, true, true, true]);
   eq('  판에 뒤로(닫기) 단추가 있고 닫기가 판을 감춘다', [/class="sub-back pdfv-close" aria-label="닫기"/.test(pv), /querySelector\('\.pdfv-close'\)\.addEventListener\('click', closePdfView\)/.test(pv), /el\.hidden = true/.test(pv)], [true, true, true]);
