@@ -171,9 +171,12 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
   /* 1) 정문 — 설정에 손으로 적은 값이 먼저 · 없으면 지역 검색에서 「대학교」 분류의 첫 줄 */
   let gate = (cfg.gates || {})[school] || null;
   if (!gate) {
-    const j = await search('local', school, { display: 5 });
-    const hit = pickGate((j && j.items) || [], school);
-    if (hit) gate = { name: MP.clean(hit.title), address: MP.clean(hit.roadAddress || hit.address), ...toLatLng(hit.mapx, hit.mapy) };
+    /* 본교 이름(map-config.json gateQuery) — 캠퍼스가 여럿인 학교는 본교 이름으로 찾는다(11-30 계명대 → 대학원 건물 · 상명대·가톨릭대 → 다른 캠퍼스) */
+    const gq = (cfg.gateQuery || {})[school] || school;
+    const j = await search('local', gq, { display: 5 });
+    const hit = pickGate((j && j.items) || [], gq);
+    /* 동네 이름은 지번 주소에서(도로명엔 동이 없을 때가 있다 · 11-30 동국대 경주) */
+    if (hit) gate = { name: MP.clean(hit.title), address: MP.clean(hit.address || hit.roadAddress), ...toLatLng(hit.mapx, hit.mapy) };
   }
   if (!gate) return { why: '정문 좌표를 못 찾음' };
   /* 범위 — 시내에서 먼 캠퍼스는 설정으로 넓힌다(map-config.json radius · 11-30 연세대 원주·동국대 경주 0곳) */
