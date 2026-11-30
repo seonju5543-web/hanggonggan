@@ -3,6 +3,10 @@
  "updatedAt": "2026-11-30",
  "schools": 44,
  "files": {
+  "동국대학교": {
+   "file": "n1or8oiw.json",
+   "count": 60
+  },
   "연세대학교": {
    "file": "nz3ew5y.json",
    "count": 38
@@ -42,10 +46,6 @@
   "명지대학교": {
    "file": "ntyl0r5.json",
    "count": 19
-  },
-  "동국대학교": {
-   "file": "n1or8oiw.json",
-   "count": 60
   },
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
