@@ -652,13 +652,19 @@ function prepSubmitNote(sch) {
       AI 절 칸(ai…)이 든 답이면 AI 절로 쓰던 문서라 그대로 두고(리뷰 I3 — 목록을 다시 받을 때마다 문서를 다시 짓는다), 답은 있는데 AI 칸이 없으면 AI 절 전에 시작한 문서라 AI 절 없이.
       채울 칸이 하나도 없는 AI 문서(안내 절뿐)는 늘 그대로 — 답이 안 바뀌고, 빼면 쓰던 학생의 문서에서 안내가 사라진다(2026-12-01 개발자 지시).
    원본 신청서가 있는 공고는 이 문서를 새로 시작하지 않는다(app-live formTplIdFor · hasOriginalForm) — 여기서 따로 보지 않는다. */
+/* 그 공고에 학생이 이미 쓴 답들 — 다 쓴 문서(applications 의 formAns)와 쓰던 신청서(이어서 쓰기 장부). 빈 칸도 열쇠로 남는다(collectFormAnswers) */
+function prepPriorAnswers(sch, apps) {
+  const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
+  return (apps || []).filter((a) => a && a.id === sch.id && a.formAns).map((a) => a.formAns)
+    .concat(draft && draft.form && draft.form.schId === sch.id && draft.form.ans ? [draft.form.ans] : []);
+}
+const PREP_GENERIC_KEYS = ['reason', 'study', 'activity', 'plan'];   // 장학금용 기본 절 셋의 칸(buildPrepTemplate)
 function aiDocFor(sch, apps) {
   const d = sch && sch.cardRead && sch.cardRead.aiDoc;
   if (!d || !Array.isArray(d.sections) || !d.sections.length) return null;
+  if (sch.activity) return d;   // 활동 글의 지원문서는 AI 문서뿐이다(장학금용 기본 문서로 물러서지 않는다 — activitySchFor)
   if (!d.sections.some((x) => x && (x.blanks || []).length)) return d;
-  const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
-  const answers = (apps || []).filter((a) => a && a.id === sch.id && a.formAns).map((a) => a.formAns)
-    .concat(draft && draft.form && draft.form.schId === sch.id && draft.form.ans ? [draft.form.ans] : []);
+  const answers = prepPriorAnswers(sch, apps);
   if (answers.some((a) => Object.keys(a).some((k) => /^ai\d+_/.test(k)))) return d;
   return answers.length ? null : d;
 }
@@ -683,7 +689,7 @@ function aiDocSections(sch, d) {
   }));
 }
 
-function buildPrepTemplate(sch) {
+function buildPrepTemplate(sch, apps) {
   const kind = prepKindFor(sch);
   const writeDocs = prepWriteDocs(sch);
   const sections = [
@@ -699,7 +705,11 @@ function buildPrepTemplate(sch) {
       ]
     },
   ];
-  const ad = aiDocFor(sch, (typeof state !== 'undefined' && state && state.applications) || []);   // 6-2 AI 절(쓰던 문서면 null)
+  const appsNow = apps || (typeof state !== 'undefined' && state && state.applications) || [];
+  const ad = aiDocFor(sch, appsNow);   // 6-2 AI 절(쓰던 문서면 null)
+  /* 🔴 기본 절에 이미 쓴 답이 있으면 그 절을 남긴다(리뷰 2026-12-01 C1) — AI 문서가 나중에 붙었다고 빼면 「작성한 양식 문서」·PDF 에서 그 글이 빠지고,
+     다시 작성·자동 저장이 답을 다시 모으며 영영 지운다. 활동 글에는 어떤 경우에도 장학금용 기본 절을 붙이지 않는다 */
+  const wroteGeneric = !sch.activity && prepPriorAnswers(sch, appsNow).some((a) => PREP_GENERIC_KEYS.some((k) => k in a));
   if (ad) sections.push(...aiDocSections(sch, ad));
   /* 🔴 AI 문서가 있으면 장학금용 기본 절 셋(지원 동기 및 신청 사유 · 학업 및 활동 요약 · 향후 계획)을 넣지 않는다(2026-12-01 승인 시안 · 장학·활동 둘 다) —
      AI 가 그 공고를 읽고 짠 절(「지원 동기」 등)과 겹치고, 활동 글에 「이 장학금에 지원하는 동기」가 붙는다. 공고가 이름 붙여 요구한 작성형 서류 절은 그대로 */
@@ -709,7 +719,7 @@ function buildPrepTemplate(sch) {
       heading: w.doc,
       fields: [{ id: `write${i + 1}`, label: w.doc, type: 'textarea', kind: 'story', q: w.q }],
     }));
-  } else if (!ad) {
+  } else if ((!ad && !sch.activity) || wroteGeneric) {
     sections.push(
       {
         heading: '지원 동기 및 신청 사유',

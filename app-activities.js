@@ -356,7 +356,9 @@ function activitySchFor(url) {
   if (!n) return null;
   const sch = activityAsSch(n);
   sch.actFeed = n;
-  const written = (state.applications || []).some((a) => a.id === sch.id && a.formAns);
+  /* 쓴 문서·쓰던 초안이 있으면 원본 양식이 나중에 생겨도(색인이 늦게 도착) 그 문서를 그대로 연다(리뷰 12-01 — 안 지키면 「이어서 쓰기」가 장학금용 「신청 준비」 시트로 샌다) */
+  const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
+  const written = (state.applications || []).some((a) => a.id === sch.id && a.formAns) || !!(draft && draft.form && draft.form.schId === sch.id);
   if (sch.cardRead && sch.cardRead.aiDoc && (written || !activityHasForm(n)) && typeof attachPrepTemplate === 'function') attachPrepTemplate(sch);
   return sch;
 }
@@ -375,6 +377,8 @@ function activityApplyHtml(n) {
         </span>
       </div>${activityLinkHtml(n)}`;
   }
+  /* 마감이 지난 글은 새로 시작하지 않는다(장학 시트의 「마감된 장학금」 잠금과 같은 뜻) — 원문 단추로 물러선다 · 마감을 모르는 글은 연다 */
+  if (n.deadline && dday(n.deadline).days < 0) return activityLinkHtml(n);
   return '<button class="btn btn-primary btn-lg" id="btn-act-apply">신청 준비 시작</button>';
 }
 function activityApplyWire(n) {

@@ -213,7 +213,7 @@ function renderApplications() {
   const totalExpected = apps.reduce((sum, a) => sum + amountOf(a), 0);
   const wonAmount = wonApps.reduce((sum, a) => sum + amountOf(a), 0);
   const counted = wonApps.length ? wonApps : apps;
-  const unknownAmount = counted.filter((a) => !amountOf(a)).length;
+  const unknownAmount = counted.filter((a) => !isActivityId(a.id) && !amountOf(a)).length;   // 활동 신청(6-2)은 금액을 「못 읽은」 것이 아니다 — 금액이 없는 갈래
   /* 🔴 **합이 0 이면 '0원'이라고 쓰지 않는다** — 그건 '한 푼도 못 받는다'로 읽힌다.
      금액을 못 읽은 공고가 많아서(실측 68건 중 41건) 그중 하나를 선정으로 기록하면
      화면이 '선정된 장학금 0원'이라고 말하고 있었다. 모르는 것은 모른다고 적는다

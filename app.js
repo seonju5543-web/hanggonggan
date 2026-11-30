@@ -296,7 +296,7 @@ function activityItem(url) {
   if (sv && sv.snap) return sv.snap;
   /* 신청 내역에 담은 활동 글 — 피드에서 내려간 뒤에도 그 줄을 누르면 열리게 사본 안의 원본(actFeed · activitySchFor)으로 */
   const ap = (state.applications || []).find((a) => a.id === `act:${url}`);
-  return (ap && ap.snap && ap.snap.actFeed) || null;
+  return (ap && !ap.result && ap.snap && ap.snap.actFeed) || null;   // 결과를 적었으면 내려간 글의 줄은 빠진다(장학 appSch 와 같은 규칙)
 }
 /* 담아 둔 활동의 사본을 피드의 새 글로 갈아 둔다 — 피드에서 빠진 뒤에 쓰이는 사본이 담던 날의 옛 마감을 말하지 않게(2026-10-02 리뷰).
    기기 안 캐시라 saveState({ local: true }) — 학생이 고친 것으로 찍지 않는다(신청 내역 사본과 같은 규칙) */

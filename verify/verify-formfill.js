@@ -64,7 +64,7 @@ const PROFILE = {
       if (!rel) { noField = noField || { id }; continue; }
       const F = fj.files[rel];
       const auto = F.fields.filter((f) => f.key);
-      return { id, rel, pages: F.pages.length, n: F.fields.length, keyed: auto.length, keys: auto.map((f) => f.key), labels: F.fields.map((f) => f.label), noField };
+      return { id, rel, pages: F.pages.length, n: F.fields.length, keyed: auto.length, keys: auto.map((f) => f.key), labels: F.fields.map((f) => f.label), nameKeyed: F.fields.filter((f) => f.label === '이름' && f.key === 'name').length, noField };
     }
     return null;
   });
@@ -110,7 +110,10 @@ const PROFILE = {
   eq('  글자 크기는 쪽 그림 폭을 따라간다 (--ffpt 가 쪽마다 계산돼 있다)', /^\d*\.?\d+px$/.test(scr.scale) && scr.scale !== '1px', true);
   eq('  화면 머리에 공고 이름이 있다', scr.title.length > 0, true);
   const nameVals = scr.byLabel.filter(([l]) => l === '이름').map(([, v]) => v);
-  if (target.labels.includes('이름')) eq('🔴 이름 칸은 학적정보 이름으로 먼저 채워진다', nameVals.every((v) => v === PROFILE.name), true);
+  /* 🔴 「이름」 칸이라고 다 학생 이름이 아니다(2026-12-01 실측 — 삼성꿈장학재단 신청서: 3쪽은 학생 이름(key name) · 5쪽은 학생이 아닌 사람의 이름(key 없음)).
+     장부가 학생 이름이라 한 칸(key name)만 채워지고, 나머지 「이름」 칸은 비어 있어야 한다 — 남의 이름 칸에 학생 이름을 지어 넣지 않는다 */
+  if (target.labels.includes('이름')) eq('🔴 학생 이름 칸(장부의 key name)은 학적정보 이름으로 먼저 채워지고 · 그 밖의 「이름」 칸은 비어 있다',
+    [nameVals.filter((v) => v === PROFILE.name).length, nameVals.filter((v) => v !== PROFILE.name).every((v) => v === '')], [target.nameKeyed, true]);
   const emptyKeyed = await page.evaluate(() => [...document.querySelectorAll('#fill-pages .fillp-field')].filter((e) => !e.value).length);
   const leftN = Number((scr.left.match(/\d+/) || [0])[0]);
   eq('「남은 칸」 알약이 빈 칸 수를 말한다', scr.left.startsWith('남은 칸') ? leftN : (scr.left === '다 채웠어요' ? 0 : -1), emptyKeyed);

@@ -181,6 +181,18 @@ export async function aiDocGate(eq) {
   const actTpl = eng.buildPrepTemplate({ ...base, id: 'act:https://e.org/1', activity: true, cardRead: { ...base.cardRead, aiDoc: wDoc } });
   eq('aidoc-activity-lead — 활동 문서의 둘째 줄은 활동 말투(시안 ③) · 머리말(PREP_TAG)은 장학과 같다',
     [actTpl.lead, actTpl.tag === withAi.tag], ['활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로', true]);
+  /* 🔴 리뷰 2026-12-01 C1 — AI 문서가 생기기 전에 기본 절(지원 동기 및 신청 사유 등)에 글을 써 둔 학생: AI 문서(안내 절뿐)가 붙어도 그 절이 문서에 남아야 한다.
+        빼면 「작성한 양식 문서」·PDF 에서 글이 빠지고, 다시 작성·자동 저장이 답을 다시 모으며 그 글을 영영 지운다 */
+  const wroteOld = [{ id: 'x1', formAns: { grade: '3', reason: '등록금 부담을 덜고 싶습니다', study: '', activity: '', plan: '' } }];
+  const notesDoc = { sections: [{ title: '추천인', guide: '지도교수 추천을 받습니다', quote: '지도교수 추천', blanks: [] }] };
+  eq('aidoc-keeps-written-generic — 기본 절에 써 둔 답이 있으면 AI 문서가 붙어도 기본 절 셋이 남는다(안내 절은 더해진다) · 써 둔 답이 없는 학생은 빠진다',
+    [GENERIC.filter((h) => heads(eng.buildPrepTemplate({ ...base, cardRead: { ...base.cardRead, aiDoc: notesDoc } }, wroteOld)).includes(h)).length,
+      heads(eng.buildPrepTemplate({ ...base, cardRead: { ...base.cardRead, aiDoc: notesDoc } }, wroteOld)).includes('추천인'),
+      GENERIC.filter((h) => heads(eng.buildPrepTemplate({ ...base, cardRead: { ...base.cardRead, aiDoc: notesDoc } }, [])).includes(h)).length,
+      GENERIC.filter((h) => heads(eng.buildPrepTemplate(base, wroteOld)).includes(h)).length], [3, true, 0, 3]);
+  const actBase = { ...base, id: 'act:https://e.org/1', activity: true, cardRead: { ...base.cardRead, aiDoc: wDoc } };
+  eq('aidoc-activity-never-generic — 활동 글은 어떤 경우에도 장학금용 기본 절을 붙이지 않는다(쓰던 답에 AI 칸이 없어도 AI 문서 그대로)',
+    [GENERIC.filter((h) => heads(eng.buildPrepTemplate(actBase, [{ id: actBase.id, formAns: { grade: '3' } }])).includes(h)).length, !!eng.aiDocFor(actBase, [{ id: actBase.id, formAns: { grade: '3' } }])], [0, true]);
   const notes = { sections: [{ title: '추천인', guide: '지도교수 추천을 받습니다', quote: '지도교수 추천', blanks: [] }] };
   eq('aidoc-notes-only — 안내 절만 있는 AI 문서(채울 칸 없음)는 쓰던 학생에게도 그대로(답이 안 바뀐다 · 개발자 지시 12-01)',
     !!eng.aiDocFor({ ...base, cardRead: { ...base.cardRead, aiDoc: notes } }, [{ id: 'x1', formAns: { grade: '3' } }]), true);

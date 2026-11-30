@@ -489,6 +489,19 @@ const PLACEHOLDER_RE = /(원문\s*공고에서\s*확인|공고문에서\s*확인
     eq('  🔴 장학금용 기본 절·키워드 칩이 없다(이 장학금에 지원하는 동기 · 등록금 부담 · 학업 및 활동 요약 · 향후 계획) · 글 칸은 하나',
       [/이 장학금에 지원하는 동기|등록금 부담|키워드만 골라|학업 및 활동 요약|향후 계획/.test(form.text), form.areas], [false, 1]);
     await page.fill('#detail-sheet textarea', '환경 동아리에서 2년간 플로깅 활동을 이끌었습니다.');
+    /* 🔴 리뷰 12-01 I1 — 쓰던 초안이 있으면, 그 사이 신청 양식 원본이 생겨도(색인이 늦게 도착) 그 문서를 그대로 연다. 초안 없는 글은 원본이 있으면 지원문서가 없다 */
+    await page.waitForTimeout(1100);   // 쓰던 것 자동 저장(700ms)
+    const draftKept = await page.evaluate((u) => {
+      const n = findActivity(u); n.id = 'act-zz-sample';
+      formsPdfIndex.items = Object.assign({}, formsPdfIndex.items, { 'act-zz-sample': [{ file: 'act-zz-sample/1-x.pdf', name: '신청서.hwp', pages: 1 }] });
+      const withDraft = !!(findSch('act:' + u) || {}).prepFormId;
+      const saved = localStorage.getItem('handaejang.resume'); localStorage.removeItem('handaejang.resume');
+      const noDraft = !!(findSch('act:' + u) || {}).prepFormId;
+      if (saved) localStorage.setItem('handaejang.resume', saved);
+      delete formsPdfIndex.items['act-zz-sample']; delete n.id;
+      return [withDraft, noDraft];
+    }, U);
+    eq('  쓰던 초안이 있으면 원본 양식이 나중에 생겨도 그 문서가 열린다 · 초안이 없으면 원본이 있는 글엔 지원문서가 없다', draftKept, [true, false]);
     await page.click('#btn-ff-generate');
     await page.waitForSelector('#btn-ff-confirm');
     const doc = await page.evaluate(() => document.querySelector('#ff-doc').innerText);
@@ -514,6 +527,28 @@ const PLACEHOLDER_RE = /(원문\s*공고에서\s*확인|공고문에서\s*확인
     });
     eq('  다 쓴 뒤의 시트 — 「작성한 양식 문서」 줄(PDF 저장 · 다시 작성)과 원문으로 가는 단추(제출은 원문에서) · 「신청 준비 시작」은 없다',
       after, { doc: true, print: true, edit: true, apply: false, link: 1 });
+    /* 리뷰 12-01 I2·M2·M3 — 활동 신청은 장학금 금액 셈에 「금액 못 읽은 1건」으로 끼지 않는다 · 마감 지난 활동 글은 새로 시작하지 않는다 */
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => {
+      /* 금액을 아는 장학 신청 하나(표본)와 활동 신청만 남긴다 — 다른 줄의 「못 읽은 금액」이 섞이지 않게 */
+      NATIONAL_SCHOLARSHIPS.push(Object.assign({}, NATIONAL_SCHOLARSHIPS[0], { id: 'zz-amt', name: '금액 표본', program: false, amountValue: 1000000, amount: '100만원', eligibility: {}, eligibilityLines: [] }));
+      state.applications = state.applications.filter((a) => String(a.id).startsWith('act:'));
+      state.applications.push({ id: 'zz-amt', name: '금액 표본', appliedAt: Date.now(), step: 0, pending: false, prep: {} });
+      showScreen('applications');
+    });
+    await page.waitForTimeout(300);
+    const sumText = await page.evaluate(() => document.querySelector('#apps-summary').innerText);
+    eq('  신청 내역 요약 — 금액 합은 장학금 것 그대로(100만원) · 활동 신청을 「금액을 못 읽은 n건」으로 세지 않는다', [/100만원/.test(sumText), /금액을 못 읽은/.test(sumText)], [true, false]);
+    const closed = await page.evaluate((u2) => {
+      const n = findActivity(u2);
+      n.cardRead = { eligibility: n.eligibilityLines, asks: [], aiDoc: { sections: [{ title: '지원 동기', guide: '쓴다', quote: 'q', blanks: [{ label: '지원 동기', fill: 'write' }] }] } };
+      openActivityDetail(u2);
+      const open = !!document.querySelector('#detail-sheet #btn-act-apply');
+      n.deadline = '2020-01-01';
+      openActivityDetail(u2);
+      return [open, !!document.querySelector('#detail-sheet #btn-act-apply')];
+    }, U2);
+    eq('  마감 전에는 「신청 준비 시작」 · 마감이 지난 활동 글은 새로 시작하는 단추가 없다', closed, [true, false]);
     await page.keyboard.press('Escape');
   }
 
