@@ -87,20 +87,21 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     eq('  지도에 상위 10곳을 번호 핀으로 보낸다', await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins), '10');
     let cards = await panelCards(page);
     eq('  목록 판은 접힌 채 — 1위 카드 하나 · 머리 「카페 상위 10곳 · 목록 보기」', [cards, await page.$eval('#map-view .map-panel-head', (h) => h.innerText.replace(/\s+/g, ' ').trim())], [[{ rank: '1위', name: '시험카페0' }], '카페 상위 10곳 목록 보기']);
+    eq('  하위 칩은 판을 접어 둬도 보인다(판 맨 위)', await page.$$eval('#map-view .map-panel .map-sub', (els) => els.map((e) => e.textContent)), ['전체', '유명디저트']);
     await page.click('#map-view [data-map-panel]');
     await page.waitForTimeout(400);
     cards = await panelCards(page);
     eq('  머리를 누르면 펼친다 — 공고 카드 한 벌로 14곳 · 상위 10곳만 「n위」', [cards.length, cards.filter((x) => x.rank).length, cards[10].rank], [14, 10, '']);
-    const subs = () => page.$$eval('#map-view .map-sub', (els) => els.map((e) => e.textContent + (e.classList.contains('active') ? '*' : '')));
+    const subs = () => page.$$eval('#map-view .map-panel .map-sub', (els) => els.map((e) => e.textContent + (e.classList.contains('active') ? '*' : '')));
     eq('  하위 칩 — 가게가 있는 칩만(이 표본의 카페는 베이커리 업종만 근거가 있다) · 처음엔 전체', await subs(), ['전체*', '유명디저트']);
     const look = async () => page.$eval('#map-view', (m) => {
       const st = (el) => { const c = getComputedStyle(el); return { border: c.borderTopWidth, bg: c.backgroundColor, color: c.color, weight: c.fontWeight }; };
       return { sub: st(m.querySelector('.map-sub:not(.active)')), subOn: st(m.querySelector('.map-sub.active')), cat: st(m.querySelector('.map-chip')) };
     });
     let lk = await look();
-    eq('  하위 칩 모양(11-30 지시) — 글자만(테두리·바탕 없음) · 고른 칩은 남색(--accent)·굵게 · 위 갈래 칩(알약)과 모양이 다르다',
-      [lk.sub.border, lk.sub.bg, lk.subOn.color, lk.subOn.weight, lk.sub.weight !== lk.subOn.weight, lk.cat.border !== '0px' || lk.cat.bg !== 'rgba(0, 0, 0, 0)'],
-      ['0px', 'rgba(0, 0, 0, 0)', 'rgb(39, 80, 143)', '800', true, true]);
+    eq('  하위 칩 모양(11-30 다른 앱 조사 반영) — 목록 판 안의 작은 테두리 칩 · 고른 칩은 남색 테두리·글자·굵게 · 위 갈래 칩은 그림 + 이름',
+      [lk.sub.border, lk.subOn.color, lk.subOn.weight, lk.sub.weight !== lk.subOn.weight, await page.$$eval('#map-view .map-view-top .map-sub', (e) => e.length), await page.$$eval('#map-view .map-chip svg', (e) => e.length)],
+      ['1px', 'rgb(39, 80, 143)', '800', true, 0, 3]);
     await page.click('#map-view [data-map-sub="dessert"]');
     await page.waitForTimeout(400);
     lk = await look();
@@ -112,7 +113,8 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.click('#map-view [data-map-sub=""]');
     await page.waitForTimeout(300);
     eq('  전체를 누르면 다시 14곳', (await panelCards(page)).length, 14);
-    await page.click('#map-view [data-map-zone="st:홍대입구역"]');
+    eq('  구역은 칩 줄이 아니라 「구역 전체 ▾」 하나(펼친 판에서만) · 하위 칩 줄 안 오른쪽', [await page.$$eval('#map-view [data-map-zone]', (e) => e.length), await page.$eval('#map-view .map-subs .map-zone-pick > span', (e) => e.textContent.trim())], [0, '구역 전체']);
+    await page.selectOption('#map-view [data-map-zone-select]', 'st:홍대입구역');
     await page.waitForTimeout(300);
     eq('  구역 칩 — 그 구역 가게만 · 지도도 그 구역만', [(await panelCards(page)).length, await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins)], [7, '5']);
     await page.click('#map-view .map-panel [data-map-place]');

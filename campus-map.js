@@ -85,9 +85,17 @@ function mapViewEl() {
   document.body.appendChild(el);
   return el;
 }
+/* 갈래 칩 그림 — 직접 그린 SVG(이모지 금지 · ui-tone) · 글자색을 따른다 */
+const MAP_CAT_ICON = {
+  cafe: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16 10.5h1.5a2.5 2.5 0 010 5H16" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 3.5c0 1.2 1 1.6 1 2.8M12.5 3.5c0 1.2 1 1.6 1 2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  food: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17a8.5 8.5 0 01-17 0z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14 4l5 6M17.5 3.5L20 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  bar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l-1.4 6.5A4.7 4.7 0 0112 14.2a4.7 4.7 0 01-4.6-3.7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 14.2V20M8.5 20h7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+};
+/* 위 갈래 칩 — 다른 지도 앱(구글 지도의 떠 있는 갈래 칩)처럼 그림 + 이름의 흰 알약 · 고른 것은 잉크로 채움.
+   하위 칩은 위에 두지 않고 아래 목록 판 맨 위에(구글 지도의 결과 판 안 거르기 · 11-30 개발자 지시 "다른 앱에서는 어떻게 … 그거 적용") */
 function mapCatChipsHtml() {
   return mapCats().filter((c) => mapPlaces(c.key).length).map((c) =>
-    `<button type="button" class="map-chip${c.key === mapView.cat ? ' active' : ''}${c.locked ? ' is-locked' : ''}" data-map-cat="${esc(c.key)}" aria-pressed="${c.key === mapView.cat}">${esc(c.label)}</button>`).join('');
+    `<button type="button" class="map-chip${c.key === mapView.cat ? ' active' : ''}${c.locked ? ' is-locked' : ''}" data-map-cat="${esc(c.key)}" aria-pressed="${c.key === mapView.cat}">${MAP_CAT_ICON[c.key] || ''}<span>${esc(c.label)}</span></button>`).join('');
 }
 /* 하위 칩(11-30 지시 — 카페: 유명디저트·카공·데이트 · 맛집: 한식·중식·일식·양식 · 술집: 데이트·단체·프라이빗) — 가르는 규칙은 map-places.js placeSubs 한 곳.
    가게가 한 곳이라도 있는 칩만 그린다 · 칩을 고르면 그 안에서 다시 1위부터(상위 10곳이 번호 핀) */
@@ -113,10 +121,10 @@ function mapPanelHtml() {
   const subDef = (MapPlaces.SUBS[cat] || []).find((s) => s.key === sub);
   const label = ((MapPlaces.CAT_BY_KEY[cat] || {}).label || '') + (subDef ? ' · ' + subDef.label : '');
   const tops = Math.min(MapPlaces.TOPN, ranked.length);
-  const zoneChips = zones.length > 1 ? `<div class="chip-group map-zones">
-      <button type="button" class="chip chip-sm${zone ? '' : ' active'}" data-map-zone="">전체</button>
-      ${zones.map((z) => `<button type="button" class="chip chip-sm${z === zone ? ' active' : ''}" data-map-zone="${esc(z)}">${esc(mapZoneName(z))}</button>`).join('')}
-    </div>` : '';
+  const subChips = mapSubChipsHtml();
+  /* 구역은 칩 줄을 하나 더 두지 않고 「구역 ▾」 하나로(하위 칩 줄과 헷갈리지 않게 · 아래로 펼쳐 고르는 칩 — Mobbin 칩 정리) · 폰의 고르기 창을 그대로 쓴다 */
+  const zoneChips = zones.length > 1 ? `<label class="map-zone-pick${zone ? ' active' : ''}"><span>${esc(zone ? mapZoneName(zone) : '구역 전체')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <select data-map-zone-select aria-label="구역 고르기"><option value="">구역 전체</option>${zones.map((z) => `<option value="${esc(z)}"${z === zone ? ' selected' : ''}>${esc(mapZoneName(z))}</option>`).join('')}</select></label>` : '';
   const cards = (open ? shown : shown.slice(0, 1)).map((r) => mapCardHtml(r.p, cat, r.rank)).join('');
   return `
     <button type="button" class="map-panel-head" data-map-panel aria-expanded="${open}">
@@ -125,7 +133,7 @@ function mapPanelHtml() {
       <span class="map-panel-more">${open ? '지도 크게' : '목록 보기'}</span>
     </button>
     <div class="map-panel-body">
-      ${open ? zoneChips : ''}
+      ${subChips || (open && zoneChips) ? `<div class="map-subs" role="group" aria-label="${esc(label)} 나눠 보기">${subChips}${open ? zoneChips : ''}</div>` : ''}
       ${open ? '<p class="map-note">리뷰 글로 매긴 순서예요 · 재학생 의견이 쌓이면 의견이 먼저예요</p>' : ''}
       <div class="card-list">${cards || '<p class="empty">이 구역엔 아직 모은 곳이 없어요</p>'}</div>
     </div>`;
@@ -137,15 +145,12 @@ function renderMapView() {
     el.innerHTML = `
       <div class="map-view-top">
         <button type="button" class="map-back" data-map-close aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="map-chips"><div class="map-cats"></div><div class="map-subs"></div></div>
+        <div class="map-cats"></div>
       </div>
       <div class="map-stage">${mapConfigured() ? '<iframe class="map-frame" id="map-frame" src="map.html" title="학교 주변 지도"></iframe>' : ''}</div>
       <div class="map-panel"></div>`;
   }
   el.querySelector('.map-cats').innerHTML = mapCatChipsHtml();
-  const subs = el.querySelector('.map-subs');
-  subs.innerHTML = mapSubChipsHtml();
-  subs.hidden = !subs.innerHTML;
   const panel = el.querySelector('.map-panel');
   panel.classList.toggle('is-open', mapView.open);
   panel.innerHTML = mapPanelHtml();
@@ -204,7 +209,7 @@ function mapPlaceSheetHtml(pl) {
       ${pros.length || notes.length ? `<section class="sheet-sec">
         <h4>리뷰${rc ? ` 글 ${esc(String(rc))}건` : ''}에서 모은 특징</h4>
         <ul class="map-tags">${pros.map(tagRow).join('')}</ul>
-        ${notes.length ? `<p class="map-sub">알아 둘 것</p><ul class="map-tags">${notes.map(tagRow).join('')}</ul>` : ''}
+        ${notes.length ? `<p class="map-notes-head">알아 둘 것</p><ul class="map-tags">${notes.map(tagRow).join('')}</ul>` : ''}
       </section>` : ''}
       <section class="sheet-sec">
         <h4>기본 정보</h4>
@@ -252,12 +257,14 @@ document.addEventListener('click', (e) => {
     mapSendToFrame();
     return;
   }
-  const zoneBtn = t.closest('[data-map-zone]');
-  if (zoneBtn) {
-    mapView.zone = zoneBtn.getAttribute('data-map-zone') || '';
-    renderMapView();
-    mapSendToFrame();
-  }
+});
+/* 구역 고르기(폰의 고르기 창) — 고르면 그 구역만 · 순위는 그대로 */
+document.addEventListener('change', (e) => {
+  const sel = e.target && e.target.closest && e.target.closest('#map-view [data-map-zone-select]');
+  if (!sel) return;
+  mapView.zone = sel.value || '';
+  renderMapView();
+  mapSendToFrame();
 });
 
 /* 지도에서 온 말 — 같은 출처(map.html)만 믿는다 */
