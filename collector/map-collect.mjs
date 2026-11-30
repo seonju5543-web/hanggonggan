@@ -69,7 +69,13 @@ export function pickGate(items, school) {
   const title = (it) => MP.clean(it.title).replace(/\s+/g, '');
   const want = String(school).replace(/\s+/g, '');
   const otherCampus = (it) => /캠퍼스/.test(title(it)) && !/캠퍼스/.test(want);
-  return ok.find((it) => title(it) === want) || ok.find((it) => !otherCampus(it) && title(it).startsWith(want)) || ok.find((it) => !otherCampus(it)) || null;
+  /* 학교 안 건물·딸린 기관은 정문이 아니다(11-30 영남대 → 대구 시내 「영남대학교경영대학원」 · 계명대 → 대학원 건물) */
+  const building = (it) => /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육/.test(title(it));
+  return ok.find((it) => title(it) === want)
+    || ok.find((it) => !otherCampus(it) && !building(it) && title(it).startsWith(want))
+    || ok.find((it) => !otherCampus(it) && !building(it))
+    /* 캠퍼스 이름뿐인 학교(충남대·전남대·강원대 — 11-30 「정문을 못 찾음」)는 여기서 짐작해 고르지 않는다 — 본교 이름을 gateQuery 에 적는다(다른 캠퍼스를 집는 것보다 못 찾음이 낫다) */
+    || null;
 }
 /** 구역 정하기 — 정문 400m 안은 「정문 앞」 · 역 900m 안은 가장 가까운 역 · 그 밖은 동 이름 */
 export function assignZone(place, gate, zones) {
