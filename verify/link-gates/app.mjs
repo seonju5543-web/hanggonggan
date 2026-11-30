@@ -159,7 +159,8 @@ export default async function gate(eq, ctx) {
       /* 갈래(cls)와 주소(href) 둘 다 sourceLink 에서 — 바로잡은 원문(⑥)을 제출처도 쓴다(2026-10-04) */
       return /const sl = typeof sourceLink === 'function' \? sourceLink\(sch, 'detail'\)/.test(oc) && /sl\.href/.test(oc) && /sl\.cls/.test(oc) && !/url: sch\.sourceUrl/.test(oc); })()], [true, true]);
   eq('  상세 시트·활동 시트·금액·신청 내역·첨부가 그 함수들을 실제로 쓴다',
-    [/sourceLinkHtml\(sch\)/.test(stripComments(T.fn('sheetSectionsHtml'))), /activityLinkHtml\(n\)/.test(stripComments(T.fn('openActivityDetail'))),   // 상세 시트의 「원문」 절은 sheetSectionsHtml 한 곳(2026-11-02)
+    [/sourceLinkHtml\(sch\)/.test(stripComments(T.fn('sheetSectionsHtml'))), /activityApplyHtml\(n\)/.test(stripComments(T.fn('openActivityDetail'))) && /activityLinkHtml\(n\)/.test(stripComments(T.fn('activityApplyHtml'))),   // 활동 시트 맨 아래는 activityApplyHtml — 지원문서가 없으면 원문 단추(activityLinkHtml)로 물러선다(2026-12-01 승인 시안)
+        // 상세 시트의 「원문」 절은 sheetSectionsHtml 한 곳(2026-11-02)
       /amountSourceLinkHtml\(sch\)/.test(stripComments(T.fn('amountDetailRow'))), /appLogLinkHtml\(sch\)/.test(code['app.js']),
       (code['app.js'].match(/attachmentLinkHtml\(a/g) || []).length >= 3], [true, true, true, true, true]);
   eq('  첨부를 `<a href="${esc(safeUrl(a.url))}"` 로 직접 그리는 자리가 남지 않았다 (빈 href 는 앱 자신을 연다)',
