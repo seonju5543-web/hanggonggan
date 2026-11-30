@@ -123,6 +123,23 @@ export async function runMapGates(eq) {
   eq('  검색이 막힌 날(0곳)은 옛 파일을 덮지 않는다', fs.readFileSync(path.join(tmp, rel), 'utf8'), before);
   eq('  열쇠 점검: 종류마다 한 번 물어 응답을 적고, 지역 검색이 막히면 학교를 돌지 않는다(헛검색 없음)',
     [r401.stats.calls, r401.report.some((l) => /^열쇠 점검: local ❌ 응답 401/.test(l)), r401.report.some((l) => /🙋 지역 검색\(local\)이 막혀/.test(l))], [R.PROBE_KINDS.length, true, true]);
+  /* 블로그 검색이 막힌 열쇠(NAVER API HUB 검색 목록에 블로그가 없다는 안내 · 11-30) — 웹문서 검색으로 리뷰 글을 대신 받는다 */
+  const tmp2 = fs.mkdtempSync(path.join(os.tmpdir(), 'map-gate-web-'));
+  fs.mkdirSync(path.join(tmp2, 'collector'), { recursive: true });
+  fs.copyFileSync(path.join(tmp, 'collector/map-config.json'), path.join(tmp2, 'collector/map-config.json'));
+  turn = 0;
+  const noBlog = async (url) => {
+    const u = new URL(url), kind = u.pathname.split('/').pop();
+    if (kind === 'blog') return { ok: false, status: 401, json: async () => ({}) };
+    if (kind === 'webkr') { u.pathname = u.pathname.replace(/webkr$/, 'blog'); return fakeFetch(u.toString()); }
+    return fakeFetch(url);
+  };
+  const rw = await R.runMap({ root: tmp2, today: '2026-11-29', fetchImpl: noBlog, env, log: () => {} });
+  const dw = JSON.parse(fs.readFileSync(path.join(tmp2, rel), 'utf8'));
+  const srcs = new Set(dw.cats.cafe.flatMap((p) => p.tags.flatMap((t) => t.q.map((x) => x.src))));
+  eq('  블로그 검색이 막히면 웹문서 검색으로 리뷰 글을 받아 꼬리표가 붙는다 · 리포트에 그렇게 적는다',
+    [dw.cats.cafe.some((p) => p.tags.length > 0), srcs.has('웹문서'), srcs.has('블로그'), rw.report.some((l) => /웹문서 검색으로 대신/.test(l))], [true, true, false, true]);
+  fs.rmSync(tmp2, { recursive: true, force: true });
   const off = await R.runMap({ root: tmp, today: '2026-12-09', fetchImpl: fakeFetch, env: {}, dry: true, log: () => {} });
   eq('  열쇠가 없으면 꺼짐(검색하지 않는다)', off.report.some((l) => /열쇠 없음/.test(l)), true);
   fs.rmSync(tmp, { recursive: true, force: true });

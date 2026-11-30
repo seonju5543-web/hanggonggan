@@ -155,7 +155,7 @@ function makeSearch({ keys, fetchImpl, stats, max, log, gapMs = 110 }) {
   };
 }
 
-async function collectSchool(school, { search, cfg, today, log }) {
+async function collectSchool(school, { search, cfg, today, log, can = { blog: true, cafe: true, web: false } }) {
   const names = searchNames(school, cfg.alias || {});
   const head = names[0];
   /* 1) 정문 — 설정에 손으로 적은 값이 먼저 · 없으면 지역 검색에서 「대학교」 분류의 첫 줄 */
@@ -201,9 +201,12 @@ async function collectSchool(school, { search, cfg, today, log }) {
   const reviewsOf = async (cand) => {
     if (revCache.has(cand.key)) return revCache.get(cand.key);
     const q = `${cand.name} ${dongOf(cand.address)}`.trim();
-    const b = await search('blog', q, { display: 30, sort: 'sim' });
-    const cf = await search('cafearticle', q, { display: 20, sort: 'sim' });
-    const rev = { blogTotal: (b && b.total) || 0, cafeTotal: (cf && cf.total) || 0, blogPosts: toPosts(b, '블로그'), cafePosts: toPosts(cf, '카페') };
+    /* 리뷰 글 — 블로그 검색이 막힌 열쇠면(NAVER API HUB 검색 목록에 블로그가 없다는 안내 · 11-30) 웹문서 검색으로 대신 받는다(블로그 글도 섞여 나온다) */
+    const b = can.blog ? await search('blog', q, { display: 30, sort: 'sim' }) : null;
+    const w = !can.blog && can.web ? await search('webkr', q, { display: 30 }) : null;
+    const cf = can.cafe ? await search('cafearticle', q, { display: 20, sort: 'sim' }) : null;
+    const rev = { blogTotal: (b && b.total) || (w && w.total) || 0, cafeTotal: (cf && cf.total) || 0,
+      blogPosts: b ? toPosts(b, '블로그') : toPosts(w, '웹문서'), cafePosts: toPosts(cf, '카페') };
     revCache.set(cand.key, rev);
     return rev;
   };
@@ -237,7 +240,9 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   const keys = { id: env.NAVER_CLIENT_ID || '', secret: env.NAVER_CLIENT_SECRET || '' };
   if (!keys.id || !keys.secret) { lines.push('꺼짐(열쇠 없음) — GitHub Secrets 의 NAVER_CLIENT_ID · NAVER_CLIENT_SECRET'); return { report: done(), wrote: [] }; }
 
-  const pool = (cfg.allSchools || !(cfg.schools || []).length) ? SERVED_SCHOOLS : cfg.schools.filter((s) => SERVED_SCHOOLS.includes(s));
+  const base = (cfg.allSchools || !(cfg.schools || []).length) ? SERVED_SCHOOLS : cfg.schools.filter((s) => SERVED_SCHOOLS.includes(s));
+  const first = (cfg.first || []).filter((s) => base.includes(s));
+  const pool = [...first, ...base.filter((s) => !first.includes(s))];   // 먼저 볼 학교(시범교)부터 — 같은 날짜면 이 차례(정렬은 안정적)
   const daysAgo = (d) => (d ? Math.floor((Date.parse(today) - Date.parse(d)) / 86400000) : Infinity);
   const targets = only ? pool.filter((s) => s === only || s.includes(only))
     : pool.filter((s) => all || daysAgo((state.schools[s] || {}).checkedAt) >= (cfg.refreshDays || 7))
@@ -255,12 +260,14 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   }
   lines.push(`열쇠 점검: ${PROBE_KINDS.map((k) => `${k} ${probe[k]}`).join(' · ')}`, '');
   const localOk = probe.local === '✅';
+  const can = { blog: probe.blog === '✅', cafe: probe.cafearticle === '✅', web: probe.webkr === '✅' };
+  if (localOk && !can.blog) lines.push(can.web ? '블로그 검색이 막혀 리뷰 글은 웹문서 검색으로 대신 받았습니다.' : '🙋 블로그·웹문서 검색이 모두 막혀 리뷰 글을 받지 못했습니다(꼬리표가 비어요).', '');
   if (!localOk) lines.push('🙋 지역 검색(local)이 막혀 학교를 돌지 않았습니다 — NAVER API HUB 콘솔에서 이 열쇠(NAVER_CLIENT_ID)에 「지역 검색」 사용 신청이 되어 있는지 확인해 주세요(웹문서가 ✅ 면 열쇠 자체는 살아 있습니다).', '');
   for (const school of localOk ? targets : []) {
     if (budget.expired() || !budget.hasRoom(90000) || stats.calls >= (cfg.searchMax || 6000) - 300) { rows.push(`| ${school} | ⏭ 예산·상한 — 다음 실행 |  |`); continue; }
     log(`■ ${school}`);
     let res;
-    try { res = await collectSchool(school, { search, cfg, today, log }); } catch (e) { res = { why: String((e && e.message) || e).slice(0, 80) }; }
+    try { res = await collectSchool(school, { search, cfg, today, log, can }); } catch (e) { res = { why: String((e && e.message) || e).slice(0, 80) }; }
     const f = res.file;
     const total = f ? MP.CATS.reduce((s, c) => s + f.counts[c.key], 0) : 0;
     if (!f || !total) {
