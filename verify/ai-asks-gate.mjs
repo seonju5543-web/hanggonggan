@@ -122,7 +122,10 @@ export async function aiVerdictGate(eq) {
     const r1 = M.pruneLineAnswers(ans, { live: ['a'], keep: ['b'], mine: sch });
     eq('  목록에 없는 공고(c)만 지운다 · 목록에 있는 것(a)·담아 둔 것(b)·다른 목록의 것(act:u)은 남긴다', Object.keys(r1).sort(), ['a', 'act:u', 'b']);
     eq('  지울 것이 없으면 같은 물건을 돌려준다(저장하지 않게) · 빈 답이면 그대로', [M.pruneLineAnswers(r1, { live: ['a'], keep: ['b'], mine: sch }) === r1, M.pruneLineAnswers(undefined, { live: [], keep: [], mine: sch })], [true, undefined]);
-    eq('  활동 목록은 act: 답만 맡는다', Object.keys(M.pruneLineAnswers(ans, { live: [], keep: [], mine: (id) => String(id).startsWith('act:') })).sort(), ['a', 'b', 'c']);
+    eq('  활동 목록은 act: 답만 맡는다', Object.keys(M.pruneLineAnswers(ans, { live: ['act:other'], keep: [], mine: (id) => String(id).startsWith('act:') })).sort(), ['a', 'b', 'c']);
+    eq('  🔴 받은 목록이 비었으면(빈 파일·items 없음) 아무것도 지우지 않는다 — 답은 기기에만 있어 되살릴 수 없다(리뷰 12-01)', M.pruneLineAnswers(ans, { live: [], keep: [], mine: sch }) === ans, true);
+    const liveSrc = (await import('node:fs')).readFileSync(new URL('../app-live.js', import.meta.url), 'utf8');
+    eq('  남기는 공고 = 담아 둔 것·신청 내역·휴지통(30일 안에 되살리면 답도 돌아와야 한다)', /state\.trash \|\| \[\]\)\.map\(\(t\) => t && t\.app && t\.app\.id\)/.test(liveSrc), true);
   }
   eq('sync-strips — 서버 사본에는 공고별 답을 안 싣는다(처지 답은 그대로)', (() => { const o = SC.syncSafeProfile({ lineAnswers: { a: { x: 0 } }, traits: { dorm: true } }, true); return ['lineAnswers' in o, o.traits]; })(), [false, { dorm: true }]);
 }

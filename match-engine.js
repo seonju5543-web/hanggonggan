@@ -902,6 +902,8 @@ function aiAskVerdict(text, p, ctx, isExclude) {
    mine(id) = 이 목록이 맡는 id 인가(장학 목록은 act: 아닌 것 · 활동 목록은 act:). 지울 것이 없으면 **같은 물건**을 돌려준다(부르는 쪽이 저장하지 않게) */
 function pruneLineAnswers(answers, { live = [], keep = [], mine = () => true } = {}) {
   if (!answers || typeof answers !== 'object') return answers;
+  /* 🔴 받은 목록이 비었으면 지우지 않는다(리뷰 2026-12-01) — 빈 파일·items 없는 응답을 「전부 내려갔다」로 읽으면 학생 답이 통째로 사라진다(기기에만 있어 되살릴 수 없다) */
+  if (!(live || []).filter(Boolean).length) return answers;
   const stay = new Set([...live, ...keep]);
   const drop = Object.keys(answers).filter((id) => mine(id) && !stay.has(id));
   if (!drop.length) return answers;

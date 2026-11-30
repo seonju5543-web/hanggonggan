@@ -5478,7 +5478,7 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 }
 .prep-toggle.is-undo { border-color: transparent; color: var(--text-weak); font-weight: 600; padding-right: 0; }
 /* 줄 밑 내용 — 표식(22px) + 틈(12px) 만큼 들여서 줄 이름 아래에 선다 */
-.prep-detail { margin: var(--space-8) 0 0 var(--sp-4); }
+.prep-detail { margin: var(--space-8) 0 0 calc(var(--space-20) + var(--space-2) + var(--space-12)); }   /* 34px = 표시 22 + 틈 12 — 세로 리듬 토큰(--sp-4)에 얹지 않는다(그 척도가 바뀌면 표시에서 어긋난다) */
 .prep-detail .doc-list.doc-check li { padding: var(--space-4) 0; font-size: var(--t-sm); color: var(--text-sub); }
 .prep-detail .dp-note { text-align: left; margin-top: var(--space-6); }
 .prep-detail .guide-list { margin: var(--space-6) 0 0 var(--space-16); font-size: var(--t-sm); gap: var(--space-4); }
@@ -5556,7 +5556,7 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-subs { display: flex; gap: var(--space-6); overflow-x: auto; scrollbar-width: none; margin: var(--space-2) 0 var(--sp-1); }
 .map-sub { flex: none; padding: var(--space-6) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
 .map-sub.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
-.map-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: var(--space-8) var(--sp-2) var(--space-8) 11px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); cursor: pointer; }
+.map-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: var(--space-8) calc(var(--space-8) + var(--space-6)) var(--space-8) 11px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); cursor: pointer; }
 .map-chip svg { width: 18px; height: 18px; flex: none; }
 .map-chip.active { background: var(--text); color: var(--surface); }
 .map-chip.is-locked { color: var(--text-weak); }

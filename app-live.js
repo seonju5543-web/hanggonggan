@@ -391,7 +391,8 @@ function attachPdfRowsHtml(sch, atts) {
    기기 안 정리라 saveState({ local: true }) — 학생이 고친 것으로 찍지 않는다. 장학 목록(loadRegistered)과 활동 목록(loadActivities)이 제 몫만 부른다 */
 function pruneAiAnswers(liveIds, mine) {
   if (typeof pruneLineAnswers !== 'function' || !state.profile || !state.profile.lineAnswers) return;
-  const keep = [...(state.saved || []).map((x) => x && x.id), ...(state.applications || []).map((a) => a && a.id)];
+  /* 남기는 공고 — 담아 둔 것 · 신청 내역 · 휴지통(30일 안에 되살리면 그 공고의 답도 그대로여야 한다) */
+  const keep = [...(state.saved || []).map((x) => x && x.id), ...(state.applications || []).map((a) => a && a.id), ...(state.trash || []).map((t) => t && t.app && t.app.id)];
   const next = pruneLineAnswers(state.profile.lineAnswers, { live: liveIds, keep, mine });
   if (next === state.profile.lineAnswers) return;
   state.profile.lineAnswers = next;
