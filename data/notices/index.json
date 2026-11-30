@@ -1,8 +1,24 @@
 {
  "note": "학교별 실시간 공고 파일 색인. 앱은 noticeFileKey 로 자기 파일을 바로 찾아가고, 그 파일이 없을 때 옛 data/notices.json 을 받을지 말지를 이 색인으로 판단한다(match-engine.js noticeFallbackNeeded). 사람이 어느 파일이 어느 학교인지 보는 데도 쓴다.",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "schools": 44,
  "files": {
+  "국민대학교": {
+   "file": "n1tasrsl.json",
+   "count": 39
+  },
+  "숭실대학교": {
+   "file": "nmljo8t.json",
+   "count": 32
+  },
+  "경기대학교": {
+   "file": "ntxxf09.json",
+   "count": 18
+  },
+  "전북대학교": {
+   "file": "ncuyr4z.json",
+   "count": 23
+  },
   "중앙대학교": {
    "file": "n1iz3lr8.json",
    "count": 41
@@ -55,14 +71,6 @@
    "file": "nv8pha4.json",
    "count": 32
   },
-  "국민대학교": {
-   "file": "n1tasrsl.json",
-   "count": 38
-  },
-  "숭실대학교": {
-   "file": "nmljo8t.json",
-   "count": 31
-  },
   "상명대학교": {
    "file": "n1ozjjw8.json",
    "count": 36
@@ -74,10 +82,6 @@
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
    "count": 50
-  },
-  "전북대학교": {
-   "file": "ncuyr4z.json",
-   "count": 22
   },
   "전남대학교": {
    "file": "nwqmwga.json",
@@ -134,10 +138,6 @@
   "한국항공대학교": {
    "file": "n1as48ix.json",
    "count": 16
-  },
-  "경기대학교": {
-   "file": "ntxxf09.json",
-   "count": 17
   },
   "충남대학교": {
    "file": "nl1xm19.json",

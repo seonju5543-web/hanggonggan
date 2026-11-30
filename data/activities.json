@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "items": [
   {
    "title": "2026년 여성창업 멘토링 및 컨설팅 참여자 모집공고",
@@ -4795,7 +4795,8 @@
    "campus": "",
    "foundAt": "2026-11-17",
    "id": "act-0427n7y",
-   "documentsV": 1
+   "documentsV": 2,
+   "attachV": 1
   },
   {
    "title": "[일반] (연장공고) 2026년 제1회 총장배 세계인권의 날 공모전 안내",
@@ -4847,7 +4848,16 @@
    "title": "2026학년도 동계(제34기) 대학생 재능봉사 캠프 멘토 모집",
    "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2546&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
    "kind": "대외활동",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "붙임. 2026학년도 대학생 재능봉사 동계 캠프 대학생 멘토 모집 공고문.pdf",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261124111418659.pdf&path=/bbs/34&fn=%EB%B6%99%EC%9E%84.%202026%ED%95%99%EB%85%84%EB%8F%84%20%EB%8C%80%ED%95%99%EC%83%9D%20%EC%9E%AC%EB%8A%A5%EB%B4%89%EC%82%AC%20%EB%8F%99%EA%B3%84%20%EC%BA%A0%ED%94%84%20%EB%8C%80%ED%95%99%EC%83%9D%20%EB%A9%98%ED%86%A0%20%EB%AA%A8%EC%A7%91%20%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf"
+    },
+    {
+     "name": "양식4. (멘토용) 2026년 대학생 재능봉사 프로그램 계획서.hwp",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261124111418747.hwp&path=/bbs/34&fn=%EC%96%91%EC%8B%9D4.%20(%EB%A9%98%ED%86%A0%EC%9A%A9)%202026%EB%85%84%20%EB%8C%80%ED%95%99%EC%83%9D%20%EC%9E%AC%EB%8A%A5%EB%B4%89%EC%82%AC%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EA%B3%84%ED%9A%8D%EC%84%9C.hwp"
+    }
+   ],
    "deadlineHint": null,
    "detailsV": 7,
    "field": "봉사",
@@ -4868,7 +4878,8 @@
    ],
    "eligibilityFrom": "공고문 첨부(OCR)",
    "docsV": 7,
-   "documentsV": 1
+   "documentsV": 1,
+   "attachV": 1
   },
   {
    "title": "[한국연구재단] 대학혁신지원사업 수기공모전 모집",
@@ -4909,7 +4920,8 @@
    ],
    "eligibilityFrom": "공고문 첨부(OCR)",
    "docsV": 7,
-   "documentsV": 1
+   "documentsV": 1,
+   "attachV": 1
   },
   {
    "title": "[세명대 저널리즘대학원] 제29기 세명대 저널리즘대학원 예비언론인캠프 모집",
@@ -4940,7 +4952,8 @@
    "campus": "",
    "foundAt": "2026-11-17",
    "id": "act-0slj2js",
-   "documentsV": 1
+   "documentsV": 2,
+   "attachV": 1
   },
   {
    "title": "[서울대학교 융합과학기술대학원] 2026학년도 동계 융합연구프로그램 모집",
@@ -5007,7 +5020,8 @@
    "campus": "",
    "foundAt": "2026-11-17",
    "id": "act-1hrudvx",
-   "documentsV": 1
+   "documentsV": 2,
+   "attachV": 1
   },
   {
    "title": "[HUSS] 미래융합 아카데미(겨울 계절수업) 참여학생 모집(11/26 마감)",
@@ -5086,7 +5100,8 @@
    "campus": "",
    "foundAt": "2026-11-17",
    "id": "act-0rqjl6c",
-   "documentsV": 1
+   "documentsV": 2,
+   "attachV": 1
   },
   {
    "title": "「2026년 지능정보사회 법제도 포럼 하반기 공개세미나」개최 안내",
@@ -6798,262 +6813,6 @@
    "campus": "",
    "foundAt": "2026-11-16",
    "id": "act-0ma6gef",
-   "documentsV": 1
-  },
-  {
-   "title": "[필독] 2026년 (주)한진&항공대 아이디어 허브 공모전 행사 참가팀 모집 안내(2026.03.12 업데이트)",
-   "url": "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10296",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "2026년 ㈜한진 공모전 참가팀 지원서.hwp",
-     "url": "https://kau.ac.kr/upfile/2026/03/04/20260304204030-3538.hwp"
-    }
-   ],
-   "deadlineHint": "모집 기간 : 2026. 3. 4.( 수 ) ~ 4. 10.( 금 ) 15 시 ○ 본 행사 ( 예정 ) : 2026. 5. 26.( 화 ) ○",
-   "deadline": "2026-04-10",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026. 4. 10. ( 금 ) 15 시"
-    }
-   ],
-   "eligibilityLines": [
-    "대상 : (1 팀 )",
-    "㈜ 한진 단기 현장실습 기회 ,",
-    "장학금 수여 ( 팀당 1200 만원 )",
-    "※ 시상 내역은 사정에 따라 변경될 수 있음",
-    "※ 등위별 장학금 차등 지급",
-    "(1 팀 )",
-    "장학금 수여 ( 팀당 800 만원 )",
-    "(2 팀 )",
-    "장학금 수여 ( 팀당 200 만원 )",
-    "※ ( 주 ) 한진 단기 현장 실습",
-    "- 방학 중 1 개월 운영, 단기 현장 실습 3 학점 부여, 단기 현장 실습 지원비 지급",
-    "“2026 학년도 ㈜ 한진 & 항공대 아이디어 허브 공모전 ”",
-    "참가팀 모집 안내"
-   ],
-   "detailsV": 7,
-   "field": "기획·아이디어",
-   "excerptsAt": "2026-11-16",
-   "school": "한국항공대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0mz7fbp",
-   "documentsV": 1
-  },
-  {
-   "title": "2026년 (주)한진&항공대 아이디어 허브 공모전 행사 STAFF 모집 안내",
-   "url": "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10271",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "2026 (주)한진 공모전 스텝 모집 지원서.hwpx",
-     "url": "https://kau.ac.kr/upfile/2026/02/26/20260226211147-6567.hwpx"
-    }
-   ],
-   "deadlineHint": "마감 : 2026. 3. 8 ( 일 ) 17 시 1. 행사명 : 2026 년 ㈜ 한진 & 항공대 아이디어 허브 공모전 2. 공모전 주제 가. 할",
-   "deadline": "2026-03-08",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026. 2. 26( 목 ) ~ 3. 8( 일 ) 17 시"
-    },
-    {
-     "label": "활동기간",
-     "text": "선발 확정 후 ~ 2026. 6. 23( 화 )"
-    }
-   ],
-   "eligibilityLines": [
-    "가 . 지원 대상 (2026. 3. 1) 기준",
-    "- 우리 대학교 학부생 ( 휴학생 포함 ) _ 수료자 및 대학원생 지원 불가",
-    "- 이상 10 명 이내 ( 모집인원은 상황에 따라 변경될 수 있음 )"
-   ],
-   "detailsV": 7,
-   "field": "기획·아이디어",
-   "excerptsAt": "2026-11-16",
-   "school": "한국항공대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0ssdyai",
-   "documentsV": 1
-  },
-  {
-   "title": "[기간연장 및 개인별 신청 가능]미래 항공·물류 산업 트렌드 탐방(전공 산업 박람회 체험) 참가팀 모집 공고",
-   "url": "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=9770",
-   "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "결과보고서(전공산업박람회).hwp",
-     "url": "https://kau.ac.kr/upfile/2025/10/22/20251022175910-2807.hwp"
-    },
-    {
-     "name": "참가신청서(전공산업박람회).hwp",
-     "url": "https://kau.ac.kr/upfile/2025/10/29/20251029165845-2568.hwp"
-    }
-   ],
-   "deadlineHint": "신청기한 2025.11.03.( 월 ) 오후 5 시까지 2025.11.13.( 목 ) 오후 5 시까지 1) 박람회 중복 신청 가능 2) 중복 신",
-   "deadline": "2025-11-03",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2025.11.05.( 수 ) ~2025.11.08.( 토 )"
-    },
-    {
-     "label": "대상",
-     "text": "항공교통 및 물류전공에 관심있는 1 학년 재학생 및 2~4 학년 항공교통물류학부 재학생 ( 또는 항공교통 / 물류 복수 / 부전공자 )"
-    }
-   ],
-   "eligibilityLines": [
-    "대상 : 항공교통 및 물류전공에 관심있는 1 학년 재학생 및 2~4 학년 항공교통물류학부 재학생 ( 또는 항공교통 / 물류 복수 / 부전공자 )"
-   ],
-   "detailsV": 7,
-   "field": "해외·교류",
-   "excerptsAt": "2026-11-16",
-   "school": "한국항공대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0qy2w6m",
-   "documentsV": 1
-  },
-  {
-   "title": "2025 KAU-리빙랩 아이디어 공모전 실시",
-   "url": "https://kau.ac.kr/kaulife/event.php?code=s1401&page=3&mode=read&seq=9729",
-   "kind": "공모전",
-   "attachments": [],
-   "deadlineHint": "제출기간 : 2025. 11. 3.(월) ~ 11. 14.(금) 3. 시상 가 . 최우수작 : 30 만원 (1 팀 ), 우수작 : 각 20 만원",
-   "deadline": "2025-11-14",
-   "noticeLines": [
-    "제출방법 : 본교 역량관리시스템 > 2025 KAU- 리빙랩 아이디어 공모전 > 해당양식 업로드"
-   ],
-   "detailsV": 7,
-   "field": "기획·아이디어",
-   "excerptsAt": "2026-11-16",
-   "school": "한국항공대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-1negq8o",
-   "documentsV": 1
-  },
-  {
-   "title": "[구로노인종합복지관] 노인일자리 어르신 성과보고회 자원봉사자 모집",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=277741&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "field": "봉사",
-   "excerptsAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0uya2sn",
-   "documentsV": 1
-  },
-  {
-   "title": "「2026년 제5회 부천건축문화제」 자원봉사활동자 모집 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=277732&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "활동기간",
-     "text": "2026. 11. 20.(금) ~ 11. 22.(일) *부천공고 11. 21.(토) ~ 11. 22.(일)"
-    },
-    {
-     "label": "모집인원",
-     "text": "총 80명(학교·학과별 16명)"
-    },
-    {
-     "label": "활동지역",
-     "text": "한국만화박물관"
-    }
-   ],
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "field": "봉사",
-   "excerptsAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0tk8wtt",
-   "documentsV": 1
-  },
-  {
-   "title": "2026 청년 수출물류 도약 캠프 참가자 모집",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=277627&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0kk1u70",
-   "documentsV": 1
-  },
-  {
-   "title": "「2026년 충청북도 탄소중립 창작 그림책 공모전」공모 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=277516&article.offset=0&articleLimit=10",
-   "kind": "공모전",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "field": "디자인·미술",
-   "excerptsAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0fggmvd",
-   "documentsV": 1
-  },
-  {
-   "title": "\"제1회 도봉 민간기록물 수집 공모전\" 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=277465&article.offset=0&articleLimit=10",
-   "kind": "공모전",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "excerptsAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0e1aj9k",
-   "documentsV": 1
-  },
-  {
-   "title": "「부산 동구 AI 숏폼 영상 공모전」 개최 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=277437&article.offset=0&articleLimit=10",
-   "kind": "공모전",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "field": "영상·사진",
-   "excerptsAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-1e3cwcb",
    "documentsV": 1
   },
   {
