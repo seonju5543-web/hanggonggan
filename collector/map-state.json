@@ -63,6 +63,64 @@
     "bar": 50
    },
    "zones": 4
+  },
+  "연세대학교 미래캠퍼스": {
+   "triedAt": "2026-11-30",
+   "why": "후보 없음"
+  },
+  "고려대학교": {
+   "checkedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 39
+   },
+   "zones": 6
+  },
+  "고려대학교 세종캠퍼스": {
+   "checkedAt": "2026-11-30",
+   "counts": {
+    "cafe": 9,
+    "food": 20,
+    "bar": 12
+   },
+   "zones": 2
+  },
+  "서강대학교": {
+   "checkedAt": "2026-11-30",
+   "counts": {
+    "cafe": 48,
+    "food": 50,
+    "bar": 50
+   },
+   "zones": 4
+  },
+  "성균관대학교": {
+   "checkedAt": "2026-11-30",
+   "counts": {
+    "cafe": 50,
+    "food": 50,
+    "bar": 50
+   },
+   "zones": 5
+  },
+  "한양대학교": {
+   "checkedAt": "2026-11-30",
+   "counts": {
+    "cafe": 43,
+    "food": 50,
+    "bar": 32
+   },
+   "zones": 4
+  },
+  "중앙대학교": {
+   "checkedAt": "2026-11-30",
+   "counts": {
+    "cafe": 49,
+    "food": 50,
+    "bar": 41
+   },
+   "zones": 5
   }
  }
 }
