@@ -1,0 +1,304 @@
+/* 커뮤니티 화면 시안 찍기  (2026-11-30 · 개발자 「시안 봐봐」)
+   ─────────────────────────────────────────────────────────────────────
+   그린 그림이 아니다 — **지금 저장소의 앱 코드**를 켜진 상태로 띄우고, 가짜 서버가 본보기 글을 주게 해서
+   화면을 그대로 찍는다. 코드를 고치면 다시 돌려 같은 자리의 그림이 바뀐다.
+
+   · 검사가 아니다(통과·실패가 없다). 화면이 맞는지는 verify/verify-social.js 가 본다.
+   · 본보기 글·닉네임·숫자는 전부 지어낸 것이다(실제 학생 글이 아니다). 토큰·티켓 값은 서버 표의 가정값 그대로.
+   · 원본 저장소는 건드리지 않는다(임시 사본에서만 스위치를 켠다) · 돈 0원 · 인터넷 불필요.
+
+   실행: CHROME_PATH=<크롬> node tools/social-shots.js [그림 둘 폴더]
+         (기본 폴더 docs/designs/mockups/social/shots)
+   ───────────────────────────────────────────────────────────────────── */
+const { chromium } = require('playwright-core');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const http = require('http');
+const { bootGone } = require('../verify/onboard-helper.js');
+
+const ROOT = path.join(__dirname, '..');
+const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'docs/designs/mockups/social/shots'));
+const EXE = process.env.CHROME_PATH;
+if (!EXE) { console.error('CHROME_PATH 를 주세요 (예: ls /opt/pw-browsers 로 찾은 크롬 경로)'); process.exit(2); }
+
+const UID = '11111111-2222-4333-8444-555555555555';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const TOKEN = `${b64({ alg: 'HS256' })}.${b64({ sub: UID, email: 'sample@test.kr', role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`;
+const SEED = {
+  profile: { name: '본보기', school: '한국외국어대학교', track: 'humanities', major: '영어통번역학과', year: 3, status: 'enrolled', gpa: 3.6, bracket: 5,
+    campus: '서울캠퍼스', region: 'seoul', nationality: 'korean', credits: 15, birthYear: 2003, flags: [], common: {}, interestKinds: ['대외활동', '공모전'] },
+  applications: [], consent: { sensitive: false }, updatedAt: '2026-11-01T00:00:00.000Z',
+};
+const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+const later = (h) => new Date(Date.now() + h * 3600000).toISOString();
+const MEMBER = { nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', via: 'mail', verified_at: ago(9000), verify_until: '2027-03-31', expired: false, adult: true, suspended: false };
+const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null };
+
+const post = (o) => Object.assign({ board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, school: '한국외국어대학교', anon: true, nickname: '익명', locked: false,
+  ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 0, comment_count: 0, best: false, mine: false, liked: false, saved: false }, o);
+const POSTS = [
+  post({ id: 11, title: '시험 기간 중앙도서관 몇 시까지 여나요', body: '이번 주부터 연장한다고 들었는데 정확한 시간을 아시는 분 계신가요?\n4열람실 자리는 몇 시쯤 가야 있을까요.', like_count: 14, comment_count: 3, best: true, created_at: ago(35) }),
+  post({ id: 12, title: '교양 「언어와 사회」 들어 보신 분', body: '다음 학기에 넣을까 하는데 과제 양이 궁금해요.', like_count: 6, comment_count: 5, created_at: ago(120) }),
+  post({ id: 13, board_id: 2, board_slug: 'qna', board_name: '질문게시판', title: '국가장학금 2차 신청 놓치면 어떻게 되나요', body: '1차를 놓쳤는데 2차로 내도 같은 금액인지 궁금합니다.', bounty: 5, like_count: 4, comment_count: 2, created_at: ago(200) }),
+  post({ id: 14, anon: false, nickname: '나래', title: '이문동 혼밥하기 좋은 곳 정리', body: '정문 쪽 세 곳, 후문 쪽 두 곳 다녀와서 적어 봅니다.', like_count: 21, comment_count: 8, best: true, saved: true, created_at: ago(600) }),
+  post({ id: 15, board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기', title: '서류 합격하신 분 면접 어땠나요', body: '다음 주 면접인데 분위기가 궁금해요.', ref_kind: 'scholarship', ref_id: 'sample', ref_title: '본보기 재단 장학생 선발', like_count: 3, comment_count: 4, created_at: ago(1500) }),
+];
+const REF_POSTS = () => [
+  post({ id: 16, board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기', title: '작년 수상작 어디서 볼 수 있나요', body: '', ref_kind: 'activity', ref_id: st.actIds[0], ref_title: st.actTitle, comment_count: 2, created_at: ago(90) }),
+  post({ id: 17, board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기', title: '개인 참가도 되는지 아시는 분', body: '', ref_kind: 'activity', ref_id: st.actIds[0], ref_title: st.actTitle, comment_count: 1, created_at: ago(400) }),
+];
+const COMMENTS = [
+  { id: 21, post_id: 11, parent_id: null, body: '평일은 새벽 2시까지, 주말은 밤 11시까지로 공지 올라왔어요.', name: '익명1', by_author: false, status: 'open', created_at: ago(30), mine: false, accepted: false },
+  { id: 22, post_id: 11, parent_id: 21, body: '감사합니다!', name: '글쓴이', by_author: true, status: 'open', created_at: ago(28), mine: false, accepted: false },
+  { id: 23, post_id: 11, parent_id: null, body: '4열람실은 아침 9시 전에 가야 창가 자리가 있어요.', name: '익명2', by_author: false, status: 'open', created_at: ago(12), mine: false, accepted: false },
+];
+const team = (o) => Object.assign({ school: '한국외국어대학교', same_school: false, status: 'open', expires_at: later(240), mine: false, my_offer: null, room_id: null, waiting: 0, joined: 0 }, o);
+const TEAMS = () => [
+  team({ id: 31, nickname: '나래', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '편집'], need: 1, created_at: ago(50) }),
+  team({ id: 32, nickname: '다온', school: '경희대학교', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료 조사'], need: 2, joined: 1, created_at: ago(300) }),
+  team({ id: 33, nickname: '하늘', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, created_at: ago(900) }),
+];
+const gpost = (o) => Object.assign({ open_mates: false, status: 'open', expires_at: later(60), mine: false, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 }, o);
+const GPOSTS = [
+  gpost({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요. 보드게임 좋아하시는 분들이면 좋겠어요.', host_joined: 3, created_at: ago(40) }),
+  gpost({ id: 62, nickname: '서윤', school: '한국외국어대학교', dept: '경영학부', gender: '여', mode: 'gwating', size: 4, when_pref: 'weekday_eve', area: '회기', open_mates: true, body: '4:4 과팅 주선합니다. 저희 쪽 한 자리 비었어요.', host_joined: 3, guest_joined: 2, created_at: ago(180) }),
+  gpost({ id: 63, nickname: '지우', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, when_pref: 'weekend_day', area: '성수', body: '2:2 가볍게 카페에서 만나요.', host_joined: 2, created_at: ago(700) }),
+];
+const SEATS = [
+  { id: 71, post_id: 61, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: true, intro: '보드게임이랑 전시 보러 다니는 걸 좋아해요.', tags: ['보드게임', '전시', '러닝'], photo_path: 'gating/sample/1.jpg', has_photo: true, photo_id: 7 },
+  { id: 72, post_id: 61, side: 'host', status: 'joined', nickname: '유나', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 8 },
+  { id: 73, post_id: 61, side: 'host', status: 'joined', nickname: '소이', school: '서울대학교', dept: '통계학과', class_year: 24, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 9 },
+];
+const ROOMS = [
+  { id: 41, kind: 'team', ref_id: 31, title: '영상 편집 가능한 분 한 분 구해요', people: 2, last_body: '포트폴리오 링크 보내 드릴게요', last_at: ago(8), last_mine: false, unread: 2, closed_at: null },
+  { id: 42, kind: 'gating', ref_id: 62, title: '과팅 4:4 · 회기', people: 8, last_body: '토요일 6시 어떠세요?', last_at: ago(90), last_mine: true, unread: 0, closed_at: null },
+];
+const MSGS = () => {
+  const all = [
+    { id: 51, sender_no: 1, body: '안녕하세요, 지원해 주셔서 감사해요.', created_at: ago(20), mine: false },
+    { id: 52, sender_no: 2, body: '안녕하세요! 영상 편집은 동아리에서 2년 했어요.', created_at: ago(15), mine: true },
+    { id: 53, sender_no: 1, body: '좋아요. 이번 주 목요일 저녁에 한번 모일 수 있을까요?', created_at: ago(10), mine: false },
+    { id: 54, sender_no: 1, body: '포트폴리오 링크 보내 드릴게요', created_at: ago(8), mine: false },
+  ];
+  if (st.sent) all.push({ id: 55, sender_no: 2, body: st.sent, created_at: ago(0), mine: true });
+  return all;
+};
+const BOARDS = [
+  { id: 1, slug: 'free', name: '자유게시판', description: '우리 학교 학생끼리', partition: true, qna: false, review: false, ref_board: false },
+  { id: 2, slug: 'qna', name: '질문게시판', description: '답을 채택하면 답한 사람이 토큰을 받아요', partition: true, qna: true, review: false, ref_board: false },
+  { id: 3, slug: 'freshman', name: '새내기', description: null, partition: true, qna: false, review: false, ref_board: false },
+  { id: 5, slug: 'notice-talk', name: '공고 이야기', description: null, partition: false, qna: true, review: false, ref_board: true },
+  { id: 6, slug: 'review', name: '합격 후기', description: null, partition: false, qna: false, review: true, ref_board: true },
+].map((b) => Object.assign({ kind: 'official', anon_ok: true, status: 'open', school_only: false, mine: false }, b))
+  .concat([{ id: 9, slug: null, name: '동아리 홍보', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'pending', reject_reason: null, school_only: true, mine: true }]);
+
+const eqOf = (q, key) => { const m = q.match(new RegExp(`(?:^|&)${key}=eq\\.([^&]*)`)); return m ? m[1] : null; };
+const VIEWS = {
+  cm_boards_v: () => BOARDS,
+  cm_posts_v: (q) => {
+    const b = eqOf(q, 'board_id'), id = eqOf(q, 'id'), ref = eqOf(q, 'ref_id');
+    if (ref) return st.actIds[0] && ref === st.actIds[0] ? REF_POSTS() : [];
+    return POSTS.filter((p) => (!b || String(p.board_id) === b) && (!id || String(p.id) === id));
+  },
+  cm_comments_v: (q) => COMMENTS.filter((c) => String(c.post_id) === (eqOf(q, 'post_id') || '11')),
+  cm_ref_counts_v: () => [],
+  team_posts_v: (q) => { const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'); return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id)); },
+  team_post_counts_v: () => st.actIds.map((id, i) => ({ activity_id: id, posts: i === 0 ? 2 : 1 })),
+  team_cards_v: () => [], team_offers_v: () => [],
+  rooms_v: () => ROOMS,
+  room_members_v: () => [{ no: 1, nickname: '나래', school: '한국외국어대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
+  room_messages_v: (q) => { const after = Number((q.match(/id=gt\.(\d+)/) || [])[1] || 0); return MSGS().filter((m) => m.id > after); },
+  gating_posts_v: (q) => { const id = eqOf(q, 'id'); return GPOSTS.filter((g) => !id || String(g.id) === id); },
+  gating_seats_v: (q) => SEATS.filter((s) => String(s.post_id) === (eqOf(q, 'post_id') || '61')),
+  gating_requests_v: () => [], my_blocks_v: () => [],
+  token_ledger: () => [
+    { id: 4, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', created_at: ago(40) },
+    { id: 3, d_paid: 0, d_free: 10, reason: 'earn:post.best', created_at: ago(600) },
+    { id: 2, d_paid: 0, d_free: -1, reason: 'spend:apply.prep', created_at: ago(3000) },
+    { id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', created_at: ago(9000) },
+  ],
+  unlocks: () => [], member_badges: () => [],
+};
+const RPC = {
+  member_me: () => ({ member: st.member, doc: null }),
+  wallet_me: () => ({ paid: 0, free: 37, tickets: { team_apply: 2, team_scout: 1, gating_open: 1, gating_join: 1 }, held: 0, weekly_claimed: false, badges: 1, packs: [],
+    kinds: [{ kind: 'gating_join', label: '과팅 참가권', weekly_free: 1, price: 5 }, { kind: 'gating_open', label: '과팅 개설권', weekly_free: 1, price: 5 },
+      { kind: 'team_apply', label: '팀 지원권', weekly_free: 2, price: 2 }, { kind: 'team_scout', label: '팀 영입권', weekly_free: 1, price: 3 }],
+    prices: { 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
+    earn: [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' },
+      { key: 'review.write', tokens: 15, per_day: 0, label: '합격 후기 쓰기' }, { key: 'post.best', tokens: 10, per_day: 0, label: '베스트 글' },
+      { key: 'invite', tokens: 10, per_day: 0, label: '친구 초대' }, { key: 'answer.accepted', tokens: 3, per_day: 0, label: '답변 채택' }] }),
+  gating_me: () => st.gating,
+  room_send: (b) => { st.sent = b.p_body; return 55; },
+};
+/* 사진 자리에 넣는 본보기 그림(사람 사진이 아니다 — 자리만 보인다) */
+const AVATAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#dfe5f0"/><circle cx="48" cy="38" r="17" fill="#9aa8c2"/><path d="M14 96c2-22 16-32 34-32s32 10 34 32z" fill="#9aa8c2"/></svg>';
+
+function startFake() {
+  return new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      const [p, query = ''] = req.url.split('?');
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', () => {
+        let body = null;
+        try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null'); } catch (e) { body = null; }
+        const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+        const send = (code, obj) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json' }, cors)); res.end(obj === undefined ? '' : JSON.stringify(obj)); };
+        if (req.method === 'OPTIONS') return send(204);
+        if (p === '/auth/v1/user') return send(200, { id: UID, email: 'sample@test.kr' });
+        if (p.startsWith('/storage/v1/object/authenticated/')) { res.writeHead(200, Object.assign({ 'content-type': 'image/svg+xml' }, cors)); return res.end(AVATAR); }
+        const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
+        if (m) return send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null);
+        const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
+        if (v && VIEWS[v[1]] && req.method === 'GET') return send(200, VIEWS[v[1]](decodeURIComponent(query)));
+        return send(200, []);
+      });
+    });
+    srv.listen(0, () => resolve(srv));
+  });
+}
+const setStr = (src, key, val) => src.replace(new RegExp(`(\\b${key}:\\s*)'[^']*'`), `$1'${val}'`);
+function makeAppCopy(fakePort) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handaejang-social-shots-'));
+  for (const f of fs.readdirSync(ROOT)) {
+    if (['.git', 'node_modules', 'verify', 'proposals', 'collector', 'supabase', '_admin', 'server', 'docs', 'tools'].includes(f)) continue;
+    fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
+  }
+  const origin = `http://localhost:${fakePort}`;
+  const edit = (file, fn) => fs.writeFileSync(path.join(dir, file), fn(fs.readFileSync(path.join(dir, file), 'utf8')));
+  edit('supabase-config.js', (s) => setStr(setStr(s, 'url', origin), 'anonKey', 'anon-test-key'));
+  edit('social-config.js', (s) => setStr(s, 'endpoint', origin + '/worker'));
+  edit('index.html', (s) => s.replace('https://*.supabase.co', `https://*.supabase.co ${origin}`));
+  if (!fs.readFileSync(path.join(dir, 'social-config.js'), 'utf8').includes(origin)) throw new Error('social-config.js 의 endpoint 를 바꾸지 못했습니다');
+  return dir;
+}
+function serve(dir) {
+  return new Promise((resolve) => {
+    const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
+    const srv = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0]);
+      if (p === '/') p = '/index.html';
+      const file = path.join(dir, p);
+      if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('404'); return; }
+      res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      res.end(fs.readFileSync(file));
+    });
+    srv.listen(0, () => resolve(srv));
+  });
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const fake = await startFake();
+  const app = await serve(makeAppCopy(fake.address().port));
+  const base = `http://localhost:${app.address().port}/`;
+  const browser = await chromium.launch({ executablePath: EXE });
+  const done = [];
+  const failed = [];
+  const open = async (signedIn) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    await page.addInitScript(([seed, auth]) => {
+      if (!localStorage.getItem('handaejang.v1')) localStorage.setItem('handaejang.v1', seed);
+      if (auth && !localStorage.getItem('handaejang.auth')) localStorage.setItem('handaejang.auth', auth);
+    }, [JSON.stringify(SEED), signedIn ? JSON.stringify({ accessToken: TOKEN, refreshToken: 'r-1', expiresAt: Date.now() + 3000000, userId: UID, email: 'sample@test.kr' }) : null]);
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    await bootGone(page);
+    for (let i = 0; i < 5; i++) {
+      await page.evaluate(() => { if (typeof notifyMaybeAskConsent === 'function') window.notifyMaybeAskConsent = () => {}; if (typeof closeNotifyPanel === 'function') closeNotifyPanel(); }).catch(() => {});
+      await page.waitForTimeout(500);
+    }
+    return { ctx, page };
+  };
+  /* 한 장이 안 찍혀도 나머지는 찍는다 — 못 찍은 것은 끝에 이름으로 말한다 */
+  const step = async (page, name, fn) => {
+    try {
+      if (fn) await fn();
+      await page.waitForTimeout(700);
+      await page.evaluate(() => document.querySelectorAll('.toast, #toast, #chat-hint').forEach((t) => { t.hidden = true; })).catch(() => {});   // 잠깐 뜨는 알림·말풍선은 화면을 가려 뺀다
+      await page.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 84 });   // PNG 20장은 14MB — 저장소에 두기엔 무겁다
+      done.push(name);
+    } catch (e) { failed.push(name + ' — ' + String(e && e.message || e).split('\n')[0]); }
+  };
+  const closeSheets = (page) => page.evaluate(() => { if (typeof closeSheet === 'function') closeSheet(); }).then(() => page.waitForTimeout(400));
+  const tab = (page, label) => page.click(`.sc-tabs .chip:has-text("${label}")`);
+  const nav = (page, name) => page.click(`.nav-item[data-nav="${name}"]`);
+
+  try {
+    /* ① 로그인 전 · 학교 확인 전 */
+    {
+      const { ctx, page } = await open(false);
+      await step(page, '01-login-gate', () => nav(page, 'community'));
+      await ctx.close();
+    }
+    {
+      const { ctx, page } = await open(true);
+      await step(page, '02-before-verify', () => nav(page, 'community'));
+      await step(page, '03-verify-sheet', () => page.click('[data-sc="verify"]'));
+      await ctx.close();
+    }
+    /* ② 학교 확인을 마친 학생 */
+    st.member = MEMBER;
+    st.gating = { gender: '남', class_year: 22, intro: '영화 보고 러닝하는 걸 좋아해요.', tags: ['영화', '러닝'], photo_path: null, photo_status: 'none' };
+    const { ctx, page } = await open(true);
+    const act = await page.evaluate(async () => {
+      if (typeof loadActivities === 'function') await loadActivities();
+      const list = ((typeof activitiesForMe === 'function' ? activitiesForMe() : []) || []);
+      const pick = list.length ? list : (typeof liveActivities !== 'undefined' ? liveActivities : []) || [];
+      return pick.slice(0, 2).map((n) => ({ id: n.id || n.url, url: n.url, title: n.title }));
+    }).catch(() => []);
+    st.actIds = act.map((a) => a.id);
+    st.actTitle = act[0] ? String(act[0].title).slice(0, 28) : '';
+
+    await step(page, '04-board-hot', () => nav(page, 'community'));
+    await step(page, '05-board-free', () => page.click('#cm-boards .chip:has-text("자유게시판")'));
+    await step(page, '06-post-sheet', () => page.click('.sc-post[data-cm="open"]'));
+    await closeSheets(page);
+    await step(page, '07-compose', () => page.click('[data-cm="compose"]'));
+    await closeSheets(page);
+
+    await step(page, '08-team-list', () => tab(page, '팀 모집'));
+    await step(page, '09-team-apply', () => page.click('[data-tm="apply"]'));
+    await closeSheets(page);
+    await step(page, '10-team-compose', () => page.click('[data-tm="compose"]'));
+    await closeSheets(page);
+
+    await step(page, '11-gating-list', () => tab(page, '과팅'));
+    await step(page, '12-gating-sheet', () => page.click('.sc-post[data-gt="open"]'));
+    await closeSheets(page);
+    await step(page, '13-gating-compose', () => page.click('[data-gt="compose"]'));
+    await closeSheets(page);
+
+    await step(page, '14-rooms', () => tab(page, '대화'));
+    await step(page, '15-room', () => page.click('.sc-room-row'));
+    await closeSheets(page);
+
+    await step(page, '16-wallet', () => tab(page, '지갑'));
+    await step(page, '17-wallet-earn', () => page.evaluate(() => { const s = typeof appScroller === 'function' ? appScroller() : document.getElementById('app'); s.scrollTop = s.scrollHeight; }));
+
+    /* ③ 공고 쪽에 붙는 자리 */
+    if (act[0]) {
+      await step(page, '18-activity-cards', async () => { await nav(page, 'activities'); await page.waitForTimeout(900); });
+      await step(page, '19-activity-sheet-team', async () => {
+        await page.evaluate((u) => openActivityDetail(u), act[0].url);
+        await page.waitForTimeout(1200);
+        await page.evaluate(() => { const a = document.querySelector('#detail-sheet .sc-attach'); if (a) a.scrollIntoView({ block: 'center' }); });
+      });
+      await closeSheets(page);
+    } else failed.push('18·19 — 본보기로 쓸 활동 공고를 못 찾았다');
+    await step(page, '20-apply-gate', async () => {
+      await page.evaluate(() => applyTo(allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:'))));
+      await page.waitForTimeout(900);
+    });
+    await ctx.close();
+  } finally {
+    await browser.close();
+    fake.close(); app.close();
+  }
+  console.log(`찍은 화면 ${done.length}장 → ${OUT}`);
+  done.forEach((n) => console.log('  ' + n + '.jpg'));
+  if (failed.length) { console.log(`못 찍은 화면 ${failed.length}장`); failed.forEach((n) => console.log('  ✗ ' + n)); }
+  process.exit(failed.length ? 1 : 0);
+})();

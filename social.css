@@ -30,7 +30,13 @@
 .sc-scroll::-webkit-scrollbar { display: none; }
 .sc-scroll .chip { white-space: nowrap; flex: none; }
 .sc-chip-add { color: var(--accent); }
-.sc-check { display: flex; align-items: center; gap: var(--space-8); font-size: var(--t-sm); color: var(--text-sub); margin: var(--space-8) 0 var(--sp-2); }
+.sc-check { display: flex; align-items: center; gap: var(--space-8); font-size: var(--t-sm); color: var(--text-sub); margin: var(--space-8) 0 var(--sp-2); cursor: pointer; }
+/* 체크 상자 — 앱의 입력칸 공통 규칙(너비 100%·모양 없음)을 그대로 받으면 **빈 글상자**로 보인다(2026-11-30 시안 사진으로 확인).
+   로그인 화면의 「아이디 저장」(.auth-remember)과 같은 모양으로 맞춘다. */
+.sc-check input { width: var(--space-20); height: var(--space-20); padding: 0; flex: none; border-radius: var(--radius-xs);
+  border-color: var(--text-weak); background: var(--surface) center / 62% no-repeat; cursor: pointer; }
+.sc-check input:checked { border-color: var(--primary); background-color: var(--primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* 머리줄의 토큰 단추 */
 .sc-purse { margin-left: auto; font-size: var(--t-sm); font-weight: 700; color: var(--accent); background: var(--accent-soft);

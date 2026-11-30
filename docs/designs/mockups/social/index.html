@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>커뮤니티 화면 시안</title>
+<!-- 커뮤니티 · 팀 모집 · 과팅 · 토큰 — 화면 시안 (2026-11-30)
+     그린 그림이 아니라 **지금 저장소의 앱 코드**를 켜진 상태로 띄워 찍은 사진이다(tools/social-shots.js).
+     글·닉네임·숫자는 지어낸 본보기다. 토큰·티켓 값은 서버 표의 가정값(확정 전).
+     다시 찍기: CHROME_PATH=<크롬> node tools/social-shots.js -->
+<style>
+  :root { --ink: #12161f; --sub: #5b6475; --line: #e3e6ec; --bg: #f4f5f8; --navy: #1e2a44; --accent: #2a4a8a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; line-height: 1.6; }
+  header, section { max-width: 1280px; margin: 0 auto; padding: 28px 24px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  header p, section > p { margin: 4px 0; color: var(--sub); font-size: 15px; }
+  .note { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 14px; font-size: 14px; color: var(--ink); }
+  .note b { color: var(--accent); }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 18px; }
+  figure { margin: 0; }
+  figure img { width: 100%; display: block; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+  figcaption { margin-top: 10px; font-size: 14px; color: var(--sub); }
+  figcaption b { display: block; color: var(--ink); font-size: 15px; }
+  section + section { border-top: 1px solid var(--line); }
+  .ask { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; margin-top: 8px; }
+  .ask h2 { color: #fff; }
+  .ask ol { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
+  @media (max-width: 860px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>커뮤니티 화면 시안</h1>
+  <p>게시판 · 팀 모집 · 과팅·학팅 · 대화 · 지갑(토큰·티켓), 그리고 공고 쪽에 붙는 자리.</p>
+  <div class="note">
+    <b>이 그림은 무엇인가</b> — 따로 그린 그림이 아니라, 만들어 둔 화면을 켠 상태로 띄워 찍은 사진입니다.
+    실제 앱에서는 아직 <b>꺼져 있어</b> 학생에게는 보이지 않습니다.
+    글·닉네임·숫자는 전부 지어낸 본보기이고, 토큰·티켓 값은 <b>확정 전 가정값</b>입니다.
+    사진 자리에는 사람 사진 대신 회색 본보기 그림을 넣었습니다.
+  </div>
+</header>
+
+<section id="s1">
+  <h2>1. 들어가기 — 로그인 · 학교 확인</h2>
+  <p>아래 탭에 「커뮤니티」가 MY 앞에 하나 생깁니다. 글 읽기는 로그인만, 글쓰기·지원은 학교 확인 뒤에 됩니다.</p>
+  <div class="row">
+    <figure><img src="shots/01-login-gate.jpg" alt="" /><figcaption><b>로그인 전</b>문턱만 보입니다. 이때는 서버에 아무것도 묻지 않습니다.</figcaption></figure>
+    <figure><img src="shots/02-before-verify.jpg" alt="" /><figcaption><b>학교 확인 전</b>글은 읽을 수 있고, 맨 위에 「학교 확인」 안내가 붙습니다.</figcaption></figure>
+    <figure><img src="shots/03-verify-sheet.jpg" alt="" /><figcaption><b>학교 확인</b>학교 메일로 번호 받기, 또는 학생증·재학증명서 사진(관리자가 봄).</figcaption></figure>
+    <figure><img src="shots/04-board-hot.jpg" alt="" /><figcaption><b>확인을 마친 첫 화면</b>닉네임·학교가 위에, 탭 다섯(게시판·팀 모집·과팅·대화·지갑), 오른쪽 위에 토큰 수.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>2. 게시판</h2>
+  <p>공식 게시판 여섯 + 학생이 신청해 운영자가 승인한 게시판. 익명이 기본으로 켜져 있습니다.</p>
+  <div class="row">
+    <figure><img src="shots/05-board-free.jpg" alt="" /><figcaption><b>자유게시판</b>「베스트」 표시, 추천·댓글 수. 내가 신청한 게시판은 「승인을 기다리고 있어요」로 보입니다.</figcaption></figure>
+    <figure><img src="shots/06-post-sheet.jpg" alt="" /><figcaption><b>글 · 댓글</b>추천 · 저장 · 신고·차단. 댓글은 「익명1」「글쓴이」로 구분됩니다.</figcaption></figure>
+    <figure><img src="shots/07-compose.jpg" alt="" /><figcaption><b>글쓰기</b>전화번호·오픈채팅 주소는 적을 수 없다는 안내가 붙습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>3. 팀 모집</h2>
+  <p>지원하면 「팀 지원권」 1장을 맡기고, 팀장이 받아 주면 쓰이고 거절·사흘 무응답이면 돌아옵니다.</p>
+  <div class="row">
+    <figure><img src="shots/08-team-list.jpg" alt="" /><figcaption><b>모집 글 목록</b>어느 공고의 팀인지가 글 위에 파란 글씨로 붙습니다.</figcaption></figure>
+    <figure><img src="shots/09-team-apply.jpg" alt="" /><figcaption><b>지원하기</b>맡길 티켓과 지금 가진 장수를 먼저 말해 줍니다.</figcaption></figure>
+    <figure><img src="shots/10-team-compose.jpg" alt="" /><figcaption><b>모집 글 쓰기</b>찾는 역할(여러 개)·몇 명을 칩으로 고릅니다.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>4. 과팅 · 학팅</h2>
+  <p>성인 확인(휴대폰 본인확인)을 마친 학생만 들어옵니다. 글을 열면 개설권, 자리를 신청하면 참가권을 맡깁니다.</p>
+  <div class="row">
+    <figure><img src="shots/11-gating-list.jpg" alt="" /><figcaption><b>글 목록</b>「학팅 3:3」 같은 표시와 양쪽 자리 현황(주선 팀 3/3 · 상대 팀 0/3).</figcaption></figure>
+    <figure><img src="shots/12-gating-sheet.jpg" alt="" /><figcaption><b>자리 · 프로필</b>첫 사람은 프로필을 연 모습(사진·소개·관심사). 나머지는 「프로필 더 보기 · 토큰 2」를 눌러야 보입니다.</figcaption></figure>
+    <figure><img src="shots/13-gating-compose.jpg" alt="" /><figcaption><b>글 열기</b>과팅/학팅 · 몇 대 몇 · 언제 · 어디서를 고릅니다.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s5">
+  <h2>5. 대화 · 지갑</h2>
+  <p>팀이 맺어지거나 과팅이 성사되면 대화방이 열립니다. 지갑에서 토큰·티켓을 봅니다.</p>
+  <div class="row">
+    <figure><img src="shots/14-rooms.jpg" alt="" /><figcaption><b>대화 목록</b>안 읽은 말이 있으면 아래 탭에 빨간 점이 뜹니다.</figcaption></figure>
+    <figure><img src="shots/15-room.jpg" alt="" /><figcaption><b>대화방</b>말마다 「신고」, 오른쪽 위 「나가기」.</figcaption></figure>
+    <figure><img src="shots/16-wallet.jpg" alt="" /><figcaption><b>지갑</b>토큰 잔액, 매주 무료 티켓 받기, 티켓 네 종류를 토큰으로 사기.</figcaption></figure>
+    <figure><img src="shots/17-wallet-earn.jpg" alt="" /><figcaption><b>토큰 받는 방법 · 최근 내역</b>학교 확인·합격 인증·후기·베스트 글·친구 초대. (결제 단추는 꺼져 있어 안 보입니다.)</figcaption></figure>
+  </div>
+</section>
+
+<section id="s6">
+  <h2>6. 공고 쪽에 붙는 자리</h2>
+  <p>지시하신 대로 팀원 모집 글이 공고 카드와 공고 화면 안에도 보입니다.</p>
+  <div class="row">
+    <figure><img src="shots/18-activity-cards.jpg" alt="" /><figcaption><b>대외활동 카드</b>카드 아랫줄 왼쪽에 「팀원 모집 2」. 모집 글이 없는 공고는 빈칸 그대로입니다.</figcaption></figure>
+    <figure><img src="shots/19-activity-sheet-team.jpg" alt="" /><figcaption><b>공고 화면 아래</b>그 공고의 「팀원 모집」 글과 「이야기」 글, 바로 쓰는 단추.</figcaption></figure>
+    <figure><img src="shots/20-apply-gate.jpg" alt="" /><figcaption><b>신청 준비 앞의 토큰 안내</b>「토큰 1개 쓰고 시작」. 같은 공고는 두 번 내지 않습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="ask">
+    <h2>정해 주시면 되는 것</h2>
+    <ol>
+      <li>이 모양 그대로 갈지, 바꿀 화면이 있는지 (번호로 말씀해 주시면 됩니다 — 예: "12번 사진 더 크게").</li>
+      <li>아래 탭이 여섯 칸이 됩니다. 이대로 둘지, 커뮤니티를 다른 자리(예: 홈 안)로 넣을지.</li>
+      <li>토큰·티켓 값(지원권 2 · 영입권 3 · 과팅 개설·참가 5 · 프로필 보기 2 · 신청 준비 1)은 가정값입니다.</li>
+    </ol>
+  </div>
+</section>
+</body>
+</html>
