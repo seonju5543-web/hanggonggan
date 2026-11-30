@@ -1,6 +1,6 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-11-30",
  "items": [
   {
    "title": "서울 2026 학생포상제 결과 발표 및 시상식 안내",
@@ -341,16 +341,6 @@
    "src": "a92b27ac",
    "foundAt": "2026-11-03",
    "desc": "경희대학교 국제캠퍼스 연구처 연구진흥팀에서 함께 근무할 직원을 아래와 같이 모집합니다 ."
-  },
-  {
-   "title": "공통 긴급 보안 PHP 패치 작업에 따른 정보서비스 중지 안내(11.1(일) 오전 6시 ~ 8시)",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323453",
-   "postedAt": "2026-10-30",
-   "postId": "323453",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-10-30"
   }
  ]
 }

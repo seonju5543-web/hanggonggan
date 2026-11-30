@@ -1,7 +1,31 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-11-30",
  "items": [
+  {
+   "title": "[입학에서 취업까지] ※막학기 학생 필독!!※[졸업요건 인권과성평등교육] 이수 확인 및 외부이수증 제출 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627410&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/c45cca2b75b479d9.webp",
+   "desc": "대상: 2020학년도 입학생부터(편입생은 2018학번부터)"
+  },
+  {
+   "title": "[대학생활/업무안내] 경기대학교 실용음악학과 알콩달콩수햄이밴드, 무안 YD페스티벌 YDF 전국대학가요제 인기상 수상",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627405&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-30",
+   "kind": "행사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/525d752215ad0b82.webp",
+   "desc": "2026년 11월 22일 전남 무안군 삼향읍 남악중앙공원에서 열린 제6회 무안 YD 페스티벌 전국대학가요제는 전국 대학생들이 음악적 재능을 겨루는 경연의 장이었다."
+  },
   {
    "title": "[일반] [경제학전공] 26년 12월 재정데이터 분석·활용교육 신청 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627400&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
@@ -390,27 +414,6 @@
    "foundAt": "2026-11-13",
    "thumb": "data/news/img/abb87a299e32be62.webp",
    "desc": "안녕하세요. 경제학과사무실입니다. 올해 처음 개최된 사회과학대학 학술제에서 경제학전공 학생들이 논문발표분야(총 12개팀), 포스터분야(총 12개팀)에서 각각 \"최우수상\"을 수상했다는 기쁜 소식을 전달해드립니다…"
-  },
-  {
-   "title": "[일반] 2027년학년도 국립중앙도서관 실습생 모집",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627180&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-12",
-   "kind": "생활",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-12",
-   "desc": "공지 내 일정 및 안내사항 확인 후 신청 바랍니다. * 도서관 실습 전공 필수 교과목과 별개로 운영됩니다. 국립중앙도서관 실무수습을 경험해보고 싶은 학생이 신청하여 주시기 바랍니다."
-  },
-  {
-   "title": "[입학에서 취업까지] 학부생 대상「인권과 성평등교육」실시 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627178&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-12",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-12",
-   "desc": "안녕하세요~! 인권과 성평등 교육 안내입니다. 인권과 성평등 교육 미이수로 인해 졸업사정에 불이익이 발생하지 않도록 학생분들은 확인 부탁드립니다."
   }
  ]
 }

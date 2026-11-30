@@ -1,7 +1,18 @@
 {
  "school": "서울시립대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-11-30",
  "items": [
+  {
+   "title": "2026 교육혁신 사례 영상 공모전 수상작 발표",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31930&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-11-30",
+   "postId": "31930",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-11-30",
+   "desc": "안녕하세요. 「2026 교육혁신 사례 영상 공모전」에 관심을 가지고 작품을 출품해 주셔서 감사합니다. 본선 심사 결과, 아래와 같이 롱폼 부문 8편, 숏폼 부문 3편의 작품이 선정되었습니다."
+  },
   {
    "title": "[조기취업형계약학과사업단]📢MBC 오승훈 아나운서와 만나는「미디어와 과학기술」🎁 기념품 증정",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31929&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
@@ -456,17 +467,6 @@
    "campus": "",
    "src": "80d7d3bc",
    "foundAt": "2026-11-20"
-  },
-  {
-   "title": "[청년취업사관학교] 📌AI로 영상을 제작한다고@.@",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31874&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-19",
-   "postId": "31874",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-19",
-   "desc": "인재개발실 서울시립대학교 청년취업사관학교 AI 융합 전문가 과정 Ⅱ AI 영상·광고 콘텐츠 제작 과정"
   }
  ]
 }
