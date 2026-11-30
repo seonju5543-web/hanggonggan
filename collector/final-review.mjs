@@ -30,8 +30,8 @@ import { makeSources, sourceText, sourceHash, norm, FIELD_LABEL, LIST_FIELDS, cl
 import { loadNoticeDocIndex } from './attachment-text.mjs';
 import { pdfPages } from './attach-role-read.mjs';
 import { ACT_FILES, ACT_SYSTEM, ACT_REVIEW_SYSTEM, actGateOn, actItems, makeActSources } from './act-card.mjs';
-import { applyPdfVerdicts, loadPdfVerdicts } from './pdf-verdicts.mjs';
-import { asksOf, aiDocOf, askRules, PROFILE_KEYS } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서(2026-11-30 · 받는 정리 한 곳)   // ok 가 아닌 사본을 앱에서 내린다(변환 로봇을 불러오지 않는 파일 — 그 셋은 불러오는 순간 본편이 돈다)
+import { applyPdfVerdicts, loadPdfVerdicts } from './pdf-verdicts.mjs';   // ok 가 아닌 사본을 앱에서 내린다(변환 로봇을 불러오지 않는 파일 — 그 셋은 불러오는 순간 본편이 돈다)
+import { asksOf, aiDocOf, askRules, PROFILE_KEYS } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서(2026-11-30 · 받는 정리 한 곳)
 
 const require = createRequire(import.meta.url);
 /* 앱의 처지 열쇠 — 지시문에 박고(askRules) 받은 답의 처지 연결을 거른다(asksOf). 앱 질문 이름표와 같은 표(elig-ask.js) */
