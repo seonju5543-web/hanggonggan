@@ -37,6 +37,15 @@ export async function aiAsksGate(eq) {
   eq('aiDoc — 긴 글 칸(fill 「write」)은 그대로 남긴다(앱이 글 칸으로 그린다 · 2026-12-01 승인 시안 「지원 동기」)',
     A.aiDocOf({ sections: [{ title: '지원 동기', guide: '500자 이내', quote: '직전 학기 12학점 이상', blanks: [{ label: '지원 동기', fill: 'write' }] }] }, { source: src }).sections[0].blanks, [{ label: '지원 동기', fill: 'write' }]);
   eq('  지시문이 긴 글 칸(write)을 말한다', /「write」/.test(A.askRules({ dorm: '기숙사 입사' })), true);
+  /* 학생 화면에 '모름'류 글자가 없다(2026-11-02 개발자 결정 · 관문 「학생 화면에 '모름'류 글자가 없다」) — AI 가 쓴 질문·안내도 학생 화면에 그대로 나오므로 받는 쪽에서 거른다.
+     낱말 표는 앱의 SAYS_UNKNOWN 과 같은 글자여야 한다(로봇은 app.js 를 못 불러와 사본을 둔다 — 여기서 견준다) */
+  const appSrcU = (await import('node:fs')).readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const appPat = (appSrcU.match(/const SAYS_UNKNOWN = \/(.+)\/;/) || [])[1];
+  eq('unknown-words — 낱말 표가 앱의 SAYS_UNKNOWN 과 글자까지 같다', A.SAYS_UNKNOWN && A.SAYS_UNKNOWN.source, appPat);
+  eq('  질문 글에 그 낱말·「다른 공고에도」가 들면 그 질문은 버린다(멀쩡한 질문은 남는다)',
+    [{ ...raw[0], q: '자격은 원문에서 확인 필요한가요?' }, { ...raw[0], q: '답하면 다른 공고에도 적용되는 수료 여부인가요?' }, raw[0]].map((x) => A.asksOf([x], { lines, source: src, traitKeys: [] }).length), [0, 0, 1]);
+  const dw = A.aiDocOf({ sections: [{ title: '수학 계획', guide: '분량은 원문에서 확인', quote: '직전 학기 12학점 이상', blanks: [{ label: '미확인 항목', fill: '' }, { label: '학번', fill: 'profile:studentId' }] }] }, { source: src });
+  eq('  문서 — 그 낱말이 든 안내는 비우고(절은 남긴다) · 그 낱말이 든 칸은 버린다', [dw.sections[0].guide, dw.sections[0].blanks.map((b) => b.label)], ['', ['학번']]);
   eq('  normLine — 공백만 접는다', A.normLine('  가 \n 나\t다 '), '가 나 다');
 
   /* applyReview 배선 — 카드 항목에 asks·aiDoc 이 실린다 */

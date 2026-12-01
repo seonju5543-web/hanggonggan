@@ -12,6 +12,10 @@ export const ASK_VERDICTS = ['yes', 'no', 'unknown'];
 export const UNKNOWN_LABEL = '잘 모르겠어요';
 export const PROFILE_KEYS = ['name', 'school', 'major', 'studentId', 'phone', 'email', 'year', 'campus'];   // forms.js 자동 채움 열쇠(form-plan FORM_AUTO_KEYS_ALL)의 민감하지 않은 것
 const QUOTE_MIN = 8;
+/* 학생 화면에 '모름'류 글자가 없다(2026-11-02 개발자 결정) — AI 가 쓴 질문·안내는 학생 화면에 그대로 나온다. 낱말 표는 앱(app.js SAYS_UNKNOWN)과 같은 글자
+   (로봇은 app.js 를 못 불러와 사본 — 관문 verify/ai-asks-gate.mjs 가 견준다). 「다른 공고에도」는 재사용을 화면이 말하지 않는다는 결정(2026-09-17) */
+export const SAYS_UNKNOWN = /모름|미확인|원문(?:에서)? 확인|확인\s?필요|기한 확인 중|정보 입력 필요/;
+const badWords = (t) => SAYS_UNKNOWN.test(String(t || '')) || /다른 공고에도/.test(String(t || ''));
 
 export const normLine = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
 const cut = (s, n) => normLine(s).slice(0, n);
@@ -25,7 +29,7 @@ export function asksOf(raw, { lines = [], source = '', traitKeys = [] } = {}) {
   for (const [src, a] of raw.entries()) {
     if (!a || typeof a !== 'object') continue;
     const line = byKey.get(normLine(a.line));
-    if (!line || out.some((x) => x.line === line) || !inSource(source, a.quote)) continue;
+    if (!line || out.some((x) => x.line === line) || !inSource(source, a.quote) || badWords(a.q)) continue;
     const m = /^trait:(.+)$/.exec(String(a.fact || '').trim());
     const fact = m && traitKeys.includes(m[1]) ? `trait:${m[1]}` : null;
     const opts = (Array.isArray(a.options) ? a.options : [])
@@ -57,9 +61,9 @@ export function aiDocOf(raw, { source = '', asks = [], profileKeys = PROFILE_KEY
     const i = q ? (asks || []).findIndex((a) => a && a.src === Number(q[1])) : -1;
     return i >= 0 ? `ask:${i}` : null;
   };
-  const sections = secs.filter((s) => s && normLine(s.title) && inSource(source, s.quote)).map((s) => ({
-    title: cut(s.title, 60), guide: cut(s.guide, 400), quote: cut(s.quote, 300),
-    blanks: (Array.isArray(s.blanks) ? s.blanks : []).filter((b) => b && normLine(b.label)).slice(0, 12).map((b) => ({ label: cut(b.label, 40), fill: fillOf(b.fill) })),
+  const sections = secs.filter((s) => s && normLine(s.title) && !badWords(s.title) && inSource(source, s.quote)).map((s) => ({
+    title: cut(s.title, 60), guide: badWords(s.guide) ? '' : cut(s.guide, 400), quote: cut(s.quote, 300),
+    blanks: (Array.isArray(s.blanks) ? s.blanks : []).filter((b) => b && normLine(b.label) && !badWords(b.label)).slice(0, 12).map((b) => ({ label: cut(b.label, 40), fill: fillOf(b.fill) })),
   }));
   return sections.length ? { sections: sections.slice(0, 8) } : null;
 }
