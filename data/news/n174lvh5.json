@@ -3,6 +3,26 @@
  "updatedAt": "2026-12-01",
  "items": [
   {
+   "title": "[인권센터] 2026학년도 2학기 기말고사 성적확인 필수교육 '재학생 폭력예방교육' 재안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278398&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "[시설건축팀] 김수환관 3층 긴급 방역 실시에 따른 협조요청",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278400&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-01",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-01",
+   "desc": "김수환관 3층 긴급 방역 관련 안내 1. 최근 김수환관 1층과 3층에서 보행해충(바퀴벌레)가 자주 발견되어 아래의 내용으로 긴급 방역을 진행하고자 하오니 구성원 여러분들의 협조를 부탁드립니다."
+  },
+  {
    "title": "[대외협력팀] 2026-2학기 기말고사 간식행사(~12/2 선착순 접수)",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278359&article.offset=0&articleLimit=10",
    "postedAt": "2026-11-30",
@@ -404,29 +424,6 @@
    "src": "5d85d287",
    "foundAt": "2026-11-08",
    "desc": "※ 본 안내문은 타대학에서 가톨릭대학교로 학점교류를 희망하는 학생들을 위해 게시한 것으로 본교생은 해당 없음"
-  },
-  {
-   "title": "[대학일자리플러스센터] 인천글로벌캠퍼스운영재단 미래내일 일경험(공공행정 인턴형) 지원자 모집 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277422&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-03",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-03",
-   "thumb": "data/news/img/9cbb9499ec9bd6d7.webp",
-   "desc": "안녕하세요, 대학일자리플러스센터입니다. 자세한 내용은 아래와 첨부파일을 참고해주시기 바랍니다. 감사합니다."
-  },
-  {
-   "title": "[학생지원팀] 부천시장님과 가톨릭대 청년이 함께하는 '영톡스클럽' 행사 개최 안내(사전신청링크)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277377&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-02",
-   "kind": "행사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/576f257757e812af.webp",
-   "desc": "가톨릭대학교 청춘이 전하는 요즘 트렌드, 요즘 고민을 시장님과 함께 대화하며 나누고 청년들이 꿈꾸는 미래와 지역사회가 함께 만드는 부천시를 그리며, 특별한 대화의 장을 개최합니다!"
   }
  ]
 }

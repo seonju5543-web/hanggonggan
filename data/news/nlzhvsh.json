@@ -3,6 +3,28 @@
  "updatedAt": "2026-12-01",
  "items": [
   {
+   "title": "강원대학교 평생교육원 2026학년도 동계 계절학기 수강생 모집",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11711&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/e2d6b7c346d98cd5.webp",
+   "desc": "강원대학교 평생교육원은 지역주민의 평생학습기회 확대와 활성화를 위해 다양한 평생교육 프로그램을 개설 운영하고 있습니다."
+  },
+  {
+   "title": "제8회 강원교양인 토론대회 본선 심사 결과 및 결선 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11710&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-01",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-01",
+   "desc": "제8회 강원교양인 토론대회 본선 심사 결과에 따른 결선 진출팀 및 우수상, 장려상 수상 팀 을 아래와 같이 안내해 드립니다."
+  },
+  {
    "title": "[창업지원본부 창업교육센터] 2026 Startup Approach Week 운영(강릉앵커사업단 및 창업교육센 홍보 캠페인)",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11705&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
    "postedAt": "2026-11-30",
@@ -396,27 +418,6 @@
    "campus": "",
    "src": "784a7e0d",
    "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[유니세프] 2026 더아동페스타: Unseen is Urgent 사전등록(~11/19)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11621&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-05",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17",
-   "desc": "더아동페스타는 유니세프 한국위원회가 매년 주요 아동 이슈를 선정해 정부·기업·학계·시민사회·아동·청소년 등 다양한 주체와 함께 이야기하고 해법을 모색하는 대표 아동권리 포럼입니다.",
-   "thumb": "data/news/img/dd519cc0cc6b0ec0.webp"
-  },
-  {
-   "title": "강원대학교 캠퍼스 혁신파크 산학연혁신허브 입주기업 모집 공고(3차)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11619&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-05",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17",
-   "desc": "강원대학교는 한국토지주택공사(LH)와 함께 대학 내 우수한 산학협력 인프라를 바탕으로 유망기업을 발굴 및 육성하고자 「강원대학교 캠퍼스 혁신파크 도시첨단산업단지 산학연혁신허브」를 조성하여 신규 입주기업을 모집하고…"
   }
  ]
 }
