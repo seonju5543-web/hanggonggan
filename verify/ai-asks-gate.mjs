@@ -46,16 +46,41 @@ export async function aiAsksGate(eq) {
   const entry = { title: '시험 장학금', host: '재단', eligibility: lines, excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, head: 0, deadline: null, hash: 'h4', readAt: '2026-11-20', asks: [{ line: 'x' }], aiDoc: { sections: [] } };
   const out = { title: '시험 장학금', host: '재단', eligibility: lines, excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, unreadable: false,
     deadline: { date: '', quote: '' }, attachments: [], pdfs: [], summary: '고친 것 없음' };
-  const withAsks = FR.applyReview({ it, parts, entry, out: { ...out, asks: [raw[0]], aiDoc: { sections: [{ title: '수학 계획', guide: '쓸 것', quote: '직전 학기 12학점 이상', blanks: [] }] } }, today: '2026-11-30' }).entry;
+  /* 🔴 6번 답의 꼴은 **납작하다**(2026-12-01 사고 — 보기 배열·절 안의 빈칸 배열처럼 겹친 꼴을 더했더니 형식 검사기가 「The compiled grammar is too large」로
+     모든 검토 요청을 거절했다 · 돈은 안 나갔지만 6번이 18시간 멈췄다). 질문은 예/아니요 둘(ifYes·ifNo), 문서는 절 목록(docSections)과 빈칸 목록(docBlanks · section = 절 번호) */
+  const flatAsk = { line: raw[0].line, q: raw[0].q, ifYes: 'yes', ifNo: 'no', fact: '', quote: raw[0].quote };
+  const withAsks = FR.applyReview({ it, parts, entry, out: { ...out, asks: [flatAsk], docSections: [{ title: '수학 계획', guide: '쓸 것', quote: '직전 학기 12학점 이상' }],
+    docBlanks: [{ section: '0', label: '학번', fill: 'profile:studentId' }, { section: '7', label: '없는 절의 칸', fill: '' }] }, today: '2026-11-30' }).entry;
+  eq('  납작한 답 → 앱이 쓰는 꼴: 질문의 보기는 예·아니요·잘 모르겠어요 · 빈칸은 제 절에(없는 절 번호는 버린다)',
+    [((withAsks.asks || [])[0] || {}).options, withAsks.aiDoc && withAsks.aiDoc.sections.map((s) => s.blanks)],
+    [[{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }, { label: '잘 모르겠어요', verdict: 'unknown' }], [[{ label: '학번', fill: 'profile:studentId' }]]]);
+  /* 겹친 배열이 없다 — 꼴의 어느 배열 항목도 그 안에 또 배열을 두지 않는다(asks·docSections·docBlanks) · enum 도 없다(값은 받는 쪽이 거른다) */
+  const flat = (k) => { const it2 = ((FR.SCHEMA.properties || {})[k] || {}).items || {}; return !!it2.properties && Object.values(it2.properties).every((p) => p.type === 'string' && !p.enum); };
+  eq('  🔴 새 세 칸(asks·docSections·docBlanks)은 글자 칸만 든 납작한 목록이다(겹친 배열·enum 없음) · 옛 aiDoc 칸은 꼴에 없다',
+    [['asks', 'docSections', 'docBlanks'].map(flat), 'aiDoc' in (FR.SCHEMA.properties || {})], [[true, true, true], false]);
+  /* 형식이 그래도 거절되면 검토 자체는 살린다 — 질문·문서 칸을 뺀 꼴(BASE_SCHEMA)로 한 번 더 */
+  eq('  물러설 꼴(BASE_SCHEMA)이 있다 — 새 세 칸이 없고 나머지는 같다',
+    [!!FR.BASE_SCHEMA, FR.BASE_SCHEMA ? ['asks', 'docSections', 'docBlanks'].some((k) => k in FR.BASE_SCHEMA.properties || FR.BASE_SCHEMA.required.includes(k)) : null,
+      FR.BASE_SCHEMA ? Object.keys(FR.BASE_SCHEMA.properties).length === Object.keys(FR.SCHEMA.properties).length - 3 : null], [true, false, true]);
+  if (typeof FR.askWithFallback === 'function') {
+    const calls = [];
+    const tooLarge = Object.assign(new Error('400 {"type":"error","error":{"type":"invalid_request_error","message":"The compiled grammar is too large, which would cause performance issues."}}'), { status: 400 });
+    const fakeAsk = async (schema) => { calls.push(schema === FR.SCHEMA ? 'full' : schema === FR.BASE_SCHEMA ? 'base' : '?'); if (schema === FR.SCHEMA) throw tooLarge; return { out: { ok: 1 }, usd: 0.1 }; };
+    const st = {};
+    const r1 = await FR.askWithFallback(fakeAsk, st), r2 = await FR.askWithFallback(fakeAsk, st);
+    const other = await FR.askWithFallback(async () => { throw new Error('529 overloaded'); }, {}).catch((e) => String(e.message));
+    eq('  🔴 형식 거절(grammar too large)이면 물러선 꼴로 다시 묻고 · 그 실행의 다음 공고는 처음부터 물러선 꼴로(거절을 되풀이하지 않는다) · 다른 오류는 그대로 던진다',
+      [calls, r1.out, r1.noAsks, r2.noAsks, st.baseOnly, other], [['full', 'base', 'base'], { ok: 1 }, true, true, true, '529 overloaded']);
+  } else eq('  askWithFallback 이 있다', false, true);
   const none = FR.applyReview({ it, parts, entry, out, today: '2026-11-30' }).entry;
   const unread = FR.applyReview({ it, parts, entry, out: { ...out, unreadable: true }, today: '2026-11-30' }).entry;
   eq('applyReview — 6번 답의 asks·aiDoc 이 카드에 실린다 · 답에 없으면 빈 목록·null · 카드를 못 읽었으면(unreadable) 옛 카드의 것 그대로',
     [(withAsks.asks || []).map((a) => a.line), (withAsks.aiDoc && withAsks.aiDoc.sections.map((s) => s.title)), none.asks, none.aiDoc, unread.asks],
     [['직전 학기 12학점 이상 이수한 자'], ['수학 계획'], [], null, [{ line: 'x' }]]);
-  eq('  응답 꼴(SCHEMA)에 asks·aiDoc 이 필수 칸이다', ['asks', 'aiDoc'].map((k) => FR.SCHEMA.required.includes(k) && !!(FR.SCHEMA.properties || {})[k]), [true, true]);
-  eq('  지시문(SYSTEM)이 질문·문서를 시키고 처지 열쇠 목록을 박아 준다(dorm)', [/asks/.test(FR.SYSTEM), /aiDoc/.test(FR.SYSTEM), /\bdorm\b/.test(FR.SYSTEM)], [true, true, true]);
+  eq('  응답 꼴(SCHEMA)에 asks·docSections·docBlanks 가 필수 칸이다', ['asks', 'docSections', 'docBlanks'].map((k) => FR.SCHEMA.required.includes(k) && !!(FR.SCHEMA.properties || {})[k]), [true, true, true]);
+  eq('  지시문(SYSTEM)이 질문·문서를 시키고(ifYes·docSections·docBlanks) 처지 열쇠 목록을 박아 준다(dorm)', [/asks/.test(FR.SYSTEM), /ifYes/.test(FR.SYSTEM) && /docSections/.test(FR.SYSTEM) && /docBlanks/.test(FR.SYSTEM), /\bdorm\b/.test(FR.SYSTEM)], [true, true, true]);
   const AC = await import('../collector/act-card.mjs');
-  eq('  활동 지시문(ACT_REVIEW_SYSTEM)도 같다', [/asks/.test(AC.ACT_REVIEW_SYSTEM), /aiDoc/.test(AC.ACT_REVIEW_SYSTEM)], [true, true]);
+  eq('  활동 지시문(ACT_REVIEW_SYSTEM)도 같다', [/asks/.test(AC.ACT_REVIEW_SYSTEM), /docSections/.test(AC.ACT_REVIEW_SYSTEM)], [true, true]);
 }
 
 /* 판정 — 공용 lineVerdict 한 곳이 엔진이 「모름」으로 둔 줄만 AI 답으로 덮는다(match-engine · 화면·알림·적합도가 같은 판정) */

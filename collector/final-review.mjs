@@ -31,7 +31,7 @@ import { loadNoticeDocIndex } from './attachment-text.mjs';
 import { pdfPages } from './attach-role-read.mjs';
 import { ACT_FILES, ACT_SYSTEM, ACT_REVIEW_SYSTEM, actGateOn, actItems, makeActSources } from './act-card.mjs';
 import { applyPdfVerdicts, loadPdfVerdicts } from './pdf-verdicts.mjs';   // ok 가 아닌 사본을 앱에서 내린다(변환 로봇을 불러오지 않는 파일 — 그 셋은 불러오는 순간 본편이 돈다)
-import { asksOf, aiDocOf, askRules, PROFILE_KEYS } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서(2026-11-30 · 받는 정리 한 곳)
+import { asksOf, aiDocOf, askRules, PROFILE_KEYS, ASK_SCHEMA, unflattenAsks, unflattenDoc } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서(2026-11-30 · 받는 정리 한 곳)
 
 const require = createRequire(import.meta.url);
 /* 앱의 처지 열쇠 — 지시문에 박고(askRules) 받은 답의 처지 연결을 거른다(asksOf). 앱 질문 이름표와 같은 표(elig-ask.js) */
@@ -80,21 +80,21 @@ ${askRules(TRAIT_LABEL, '지원 자격')}
 ${CARD_RULES}`;
 const S = { type: 'string' };
 /* 응답 = 고친 카드(4번과 같은 꼴 · 첨부 구분 포함) + PDF 판정 + 한 줄 요약 */
-export const SCHEMA = {
+/* 물러설 꼴 — 6-2 의 세 칸(질문·문서)을 뺀, 2026-11-30 까지 쓰던 꼴. 형식 검사기가 큰 꼴을 거절하면(askWithFallback) 이것으로 검토만이라도 한다 */
+export const BASE_SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: [...CARD_SCHEMA.required, 'pdfs', 'summary', 'asks', 'aiDoc'],
+  required: [...CARD_SCHEMA.required, 'pdfs', 'summary'],
   properties: {
     ...CARD_SCHEMA.properties,
-    /* 6-2 — 「없음」은 null 대신 빈 글자·빈 목록(카드 deadline 과 같은 꼴 · 받는 쪽 asksOf·aiDocOf 가 null 로) */
-    asks: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['line', 'q', 'options', 'fact', 'quote'], properties: {
-      line: S, q: S, fact: S, quote: S,
-      options: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'verdict'], properties: { label: S, verdict: { type: 'string', enum: ['yes', 'no', 'unknown'] } } } } } } },
-    aiDoc: { type: 'object', additionalProperties: false, required: ['sections'], properties: { sections: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'guide', 'quote', 'blanks'], properties: {
-      title: S, guide: S, quote: S,
-      blanks: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'fill'], properties: { label: S, fill: S } } } } } } } },
     pdfs: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['tag', 'verdict', 'why'], properties: { tag: S, verdict: { type: 'string', enum: PDF_VERDICTS }, why: S } } },
     summary: S,
   },
+};
+/* 6-2 — 질문·문서 칸은 **글자 칸만 든 납작한 목록 셋**(ai-asks ASK_SCHEMA). 🔴 겹친 배열·enum 을 여기에 더하지 말 것(2026-12-01 — 「compiled grammar is too large」로 요청이 전부 거절됐다) */
+export const SCHEMA = {
+  ...BASE_SCHEMA,
+  required: [...BASE_SCHEMA.required, 'asks', 'docSections', 'docBlanks'],
+  properties: { ...BASE_SCHEMA.properties, ...ASK_SCHEMA },
 };
 
 const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim();
@@ -209,8 +209,8 @@ export function applyReview({ it, parts = [], entry, roles4 = [], prevRoles = []
   if (next) {
     /* 6-2 — 클릭 질문·자체 제작 문서는 완성본 카드의 자격 줄과 원문으로 거른다(asksOf·aiDocOf 한 곳) · 카드를 못 읽은 답(아래 else)은 옛 카드의 것 그대로 */
     const source = sourceText(parts || []);
-    const asks = asksOf(o.asks, { lines: next.eligibility || [], source, traitKeys: TRAIT_KEYS });
-    entryOut = { ...next, asks, aiDoc: aiDocOf(o.aiDoc, { source, asks, profileKeys: PROFILE_KEYS }), hash: entry.hash, readAt: entry.readAt, reviewedAt: today };
+    const asks = asksOf(unflattenAsks(o.asks), { lines: next.eligibility || [], source, traitKeys: TRAIT_KEYS });
+    entryOut = { ...next, asks, aiDoc: aiDocOf(unflattenDoc(o.docSections, o.docBlanks), { source, asks, profileKeys: PROFILE_KEYS }), hash: entry.hash, readAt: entry.readAt, reviewedAt: today };
     changes.push(...diffCard(entry, next));
   }
   else problems.push({ kind: 'unreadable', doc: '공고 카드', reason: '둘째 AI 가 이 공고의 원문에서 카드에 실을 내용을 찾지 못했습니다 — 카드는 앞 단계가 쓴 그대로 두었습니다.', check: '원문을 열어 공고 내용이 맞는지, 카드가 엉뚱한 글에서 나온 것이 아닌지 확인해 주세요.' });
@@ -266,11 +266,22 @@ export function reviewContent(it, { source, entry, roles4 = [], parts = [], pdfs
   }
   return blocks;
 }
-export async function ask(client, content, effort, system = SYSTEM) {
+/* 형식 거절에 물러서기 (2026-12-01) — 형식 검사기가 큰 꼴을 거절하면(400 「compiled grammar is too large」 · 돈은 안 나간다) 질문·문서 칸을 뺀 꼴(BASE_SCHEMA)로
+   한 번 더 물어 **검토 자체는 살린다**. 한 번 거절됐으면 그 실행의 나머지 공고는 처음부터 물러선 꼴로(state.baseOnly — 거절을 되풀이하지 않는다).
+   askFn(schema) = 그 꼴로 한 번 묻는 함수 · 돌려주는 것에 noAsks(질문·문서 없이 검토했다)를 단다. 다른 오류는 그대로 던진다 */
+export const GRAMMAR_TOO_LARGE = /compiled grammar is too large/i;
+export async function askWithFallback(askFn, state = {}) {
+  if (!state.baseOnly) {
+    try { return { ...(await askFn(SCHEMA)), noAsks: false }; }
+    catch (e) { if (!GRAMMAR_TOO_LARGE.test(String((e && e.message) || e))) throw e; state.baseOnly = true; }
+  }
+  return { ...(await askFn(BASE_SCHEMA)), noAsks: true };
+}
+export async function ask(client, content, effort, system = SYSTEM, schema = SCHEMA) {
   /* 카드 읽기(card-read ask)와 같은 꼴 — thinking 을 끄지 않는다 · 꼴은 output_config.format · 거절 대비 서버 쪽 대체 모델 */
   const stream = client.beta.messages.stream({
     model: MODEL, max_tokens: 24000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', system,
-    output_config: { effort, format: { type: 'json_schema', schema: SCHEMA } },
+    output_config: { effort, format: { type: 'json_schema', schema } },
     messages: [{ role: 'user', content }],
   });
   const msg = await stream.finalMessage();
@@ -357,7 +368,8 @@ if (process.argv[1] && ranDirectly()) {
   let client = null;
   if (!fake) { const { default: Anthropic } = await import('@anthropic-ai/sdk'); client = new Anthropic(); }
   const t0 = Date.now();
-  let usd = 0, done = 0, failed = 0, streak = 0, fixed = 0, stopped = '';
+  let usd = 0, done = 0, failed = 0, streak = 0, fixed = 0, stopped = '', noAsks = 0;
+  const fallback = {};   // 형식 거절에 물러선 실행인가(askWithFallback)
   try {
     for (const t of targets) {
       if (done + failed >= cfg.maxPerRun) { stopped = `한 실행 상한 ${cfg.maxPerRun}건`; break; }
@@ -369,8 +381,9 @@ if (process.argv[1] && ranDirectly()) {
       if (led.hash !== t.hash) { led.hash = t.hash; led.tries = 0; led.done = false; }
       try {
         const entry = cr.items[t.it.id];
-        const r = fake ? { out: fake[t.it.id], usd: 0 }
-          : await ask(client, reviewContent(t.it, { source: t.source, entry, roles4: t.r4, parts: t.parts, pdfs: t.pdfs }), cfg.effort, SYS);
+        const content = fake ? null : reviewContent(t.it, { source: t.source, entry, roles4: t.r4, parts: t.parts, pdfs: t.pdfs });
+        const r = fake ? { out: fake[t.it.id], usd: 0 } : await askWithFallback((schema) => ask(client, content, cfg.effort, SYS, schema), fallback);
+        if (r.noAsks) noAsks += 1;
         usd += r.usd; led.usd = Math.round(((led.usd || 0) + r.usd) * 10000) / 10000;
         const a = applyReview({ it: t.it, parts: t.parts, entry, roles4: t.r4, prevRoles: (result.items[t.it.id] || {}).roles, out: r.out, pdfs: t.pdfs, wonIn, today: TODAY });
         if (a.entry !== entry) { cr.items[t.it.id] = a.entry; crDirty = true; }
@@ -407,6 +420,6 @@ if (process.argv[1] && ranDirectly()) {
       save();   // 건마다 저장 — 강제 종료돼도 돈을 쓴 결과를 잃지 않는다
     }
   } finally { save(); }
-  log(`끝 — 검토 ${done}건(고친 공고 ${fixed}) · 실패 ${failed}건 · 쓴 돈 $${usd.toFixed(4)}${stopped ? ` · 멈춘 까닭: ${stopped}` : ''}`);
+  log(`끝 — 검토 ${done}건(고친 공고 ${fixed}) · 실패 ${failed}건 · 쓴 돈 $${usd.toFixed(4)}${stopped ? ` · 멈춘 까닭: ${stopped}` : ''}${noAsks ? ` · ⚠ 형식 거절(grammar too large)로 질문·문서 칸 없이 검토 ${noAsks}건 — ai-asks ASK_SCHEMA 를 더 줄여야 한다` : ''}`);
   if (failed) process.exit(1);
 }

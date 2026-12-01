@@ -64,19 +64,50 @@ export function aiDocOf(raw, { source = '', asks = [], profileKeys = PROFILE_KEY
   return sections.length ? { sections: sections.slice(0, 8) } : null;
 }
 
+/* ── 6번 답의 꼴은 납작하다 (2026-12-01 사고) ──
+   보기 배열·절 안의 빈칸 배열처럼 **겹친 배열**을 응답 꼴에 더했더니 형식 검사기가 「The compiled grammar is too large」로 검토 요청을 전부 거절했다
+   (돈은 안 나갔지만 6번이 18시간 멈췄다). 그래서 모델에게 받는 꼴은 글자 칸만 든 목록 셋이고, 앱이 쓰는 겹친 꼴은 여기서 짓는다:
+     asks        [{ line, q, ifYes, ifNo, fact, quote }]   — 예/아니요 질문. ifYes·ifNo = 그 답이면 이 줄이 yes·no·unknown
+     docSections [{ title, guide, quote }]
+     docBlanks   [{ section, label, fill }]                — section = docSections 의 번호(0부터 · 글자) */
+const STR = { type: 'string' };
+const flatList = (keys) => ({ type: 'array', items: { type: 'object', additionalProperties: false, required: keys, properties: Object.fromEntries(keys.map((k) => [k, STR])) } });
+export const ASK_SCHEMA = {
+  asks: flatList(['line', 'q', 'ifYes', 'ifNo', 'fact', 'quote']),
+  docSections: flatList(['title', 'guide', 'quote']),
+  docBlanks: flatList(['section', 'label', 'fill']),
+};
+/** 납작한 질문 → asksOf 가 받는 꼴(보기 예·아니요) */
+export function unflattenAsks(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((a) => a && typeof a === 'object').map((a) => ({ line: a.line, q: a.q, fact: a.fact, quote: a.quote,
+    options: Array.isArray(a.options) ? a.options : [{ label: '예', verdict: String(a.ifYes || '').trim() }, { label: '아니요', verdict: String(a.ifNo || '').trim() }] }));
+}
+/** 납작한 문서(절 목록 + 빈칸 목록) → aiDocOf 가 받는 꼴(절 안에 빈칸) · 없는 절 번호의 빈칸은 버린다 */
+export function unflattenDoc(sections, blanks) {
+  if (!Array.isArray(sections) || !sections.length) return null;
+  const secs = sections.filter((x) => x && typeof x === 'object').map((x) => ({ title: x.title, guide: x.guide, quote: x.quote, blanks: [] }));
+  for (const b of Array.isArray(blanks) ? blanks : []) {
+    const i = /^\d+$/.test(String((b && b.section) ?? '').trim()) ? Number(String(b.section).trim()) : -1;
+    if (b && secs[i]) secs[i].blanks.push({ label: b.label, fill: b.fill });
+  }
+  return { sections: secs };
+}
+
 /** 6번 지시문에 붙는 할 일 5·6 — 장학금·활동 두 지시문이 같은 글을 쓴다(베끼면 갈라진다). traitLabel = elig-ask TRAIT_LABEL(열쇠 → 앱 질문) · who = 「지원 자격」/「참가 자격」 */
 export function askRules(traitLabel = {}, who = '지원 자격') {
   const traits = Object.entries(traitLabel || {}).map(([k, v]) => `${k}=${v}`).join(' · ');
-  return `5. asks — 학생에게 보일 클릭 질문. 완성본 카드의 「${who}」(eligibility) 줄 가운데, 학생 본인만 아는 사실(이수 학점·수료한 프로그램·소속·활동 이력·처지 등)을 물어야 맞는지 알 수 있는 줄마다 하나씩(앱이 학년·성적·소득 구간·학과·지역은 이미 압니다 — 그것만 묻는 줄에는 내지 않습니다).
+  return `5. asks — 학생에게 보일 예/아니요 질문. 완성본 카드의 「${who}」(eligibility) 줄 가운데, 학생 본인만 아는 사실(이수 학점·수료한 프로그램·소속·활동 이력·처지 등)을 물어야 맞는지 알 수 있는 줄마다 하나씩(앱이 학년·성적·소득 구간·학과·지역은 이미 압니다 — 그것만 묻는 줄에는 내지 않습니다).
    - line: 그 자격 줄의 글자 그대로(완성본 eligibility 의 한 줄)
-   - q: 학생에게 묻는 한 줄 — 「…인가요?」「…했나요?」 꼴의 쉬운 말
-   - options: 보기 2~4개. 각 보기에 label(누를 글자)과 verdict(그 답이면 이 줄이 yes=충족 · no=미충족 · unknown=알 수 없음). 「잘 모르겠어요」는 앱이 붙이니 넣지 않습니다.
+   - q: 학생에게 묻는 한 줄 — 「…인가요?」「…했나요?」 꼴의 쉬운 말로, 예/아니요로 답할 수 있게
+   - ifYes · ifNo: 학생이 「예」/「아니요」라고 답하면 이 줄이 어떻게 되는가 — yes(충족) · no(미충족) · unknown(알 수 없음) 가운데 하나. 「잘 모르겠어요」는 앱이 붙입니다.
      🔴 그 답만으로 미충족이 확실할 때만 no — 예외·대체 조건·「등」으로 열린 목록이면 unknown 으로 둡니다(틀린 미충족은 학생이 받을 장학금을 놓치게 합니다).
-   - fact: 그 줄이 아래 처지 하나를 묻는 것이면 「trait:열쇠」, 아니면 빈 글자. 처지에 이으면 앱은 q 대신 제 질문(예/아니요)으로 묻고 그 답을 다른 공고에도 씁니다 — 보기는 label 「예」·「아니요」 둘로 내고 이 줄에서의 판정만 정합니다. 처지: ${traits}
+   - fact: 그 줄이 아래 처지 하나를 묻는 것이면 「trait:열쇠」, 아니면 빈 글자. 처지에 이으면 앱은 q 대신 제 질문(예/아니요)으로 묻고 그 답을 다른 공고에도 씁니다. 처지: ${traits}
    - quote: 그 조건을 적은 원문 문장 그대로(원문에 없으면 그 질문은 버려집니다)
    물을 줄이 없으면 빈 목록.
-6. aiDoc — 첨부 가운데 신청 양식(form·mixed)이 **없을 때만** 학생이 제출할 자체 제작 문서의 뼈대 sections. 있으면 sections 를 빈 목록으로.
-   - 절마다 title(절 이름) · guide(무엇을 쓰라는지 원문에 근거한 안내 한두 문장) · quote(그 근거가 된 원문 문장 그대로) · blanks(채울 칸: label 과 fill)
-   - fill: 학적정보면 「profile:칸」(칸 = ${PROFILE_KEYS.join('·')}) · 위 asks 의 답으로 채울 칸이면 「ask:번호」(0부터) · 학생이 긴 글을 쓰는 칸(지원 동기·자기소개·활동 계획 등)이면 「write」 · 짧게 적는 칸이면 빈 글자
+6. docSections · docBlanks — 첨부 가운데 신청 양식(form·mixed)이 **없을 때만** 학생이 제출할 자체 제작 문서의 뼈대. 있으면 둘 다 빈 목록으로.
+   - docSections: 절마다 title(절 이름) · guide(무엇을 쓰라는지 원문에 근거한 안내 한두 문장) · quote(그 근거가 된 원문 문장 그대로)
+   - docBlanks: 채울 칸마다 section(그 칸이 든 절의 번호 — docSections 의 차례, 0부터) · label(칸 이름) · fill
+   - fill: 학적정보면 「profile:칸」(칸 = ${PROFILE_KEYS.join('·')}) · 위 asks 의 답으로 채울 칸이면 「ask:번호」(asks 의 차례, 0부터) · 학생이 긴 글을 쓰는 칸(지원 동기·자기소개·활동 계획 등)이면 「write」 · 짧게 적는 칸이면 빈 글자
    - 🔴 원문에 없는 서류·항목·분량을 지어내지 않습니다. 글을 쓰는 서류(자기소개서·지원 동기 등)는 그 절에 「write」 칸 하나를 두고(label = 쓸 글의 이름), 분량·쓸 내용은 guide 에 원문대로 적습니다.`;
 }
