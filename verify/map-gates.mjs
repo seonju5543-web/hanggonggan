@@ -96,6 +96,15 @@ export async function runMapGates(eq) {
      R.isBuildingName('한국방송통신대학교 평택학생회'),
      /gateArea/.test(read("collector/map-collect.mjs")) && /정문 「\$\{f\.gate\.name/.test(read("collector/map-collect.mjs"))],
     [null, '한국방송통신대학교 서울캠퍼스', true, true]);
+  /* 12-02 다섯째 실행: 방송대가 종로구 안에서 정문을 못 찾았는데 무엇을 받았는지 몰랐다 — 검색어를 차례로 · 받은 결과를 남긴다 */
+  if (typeof R.findGate === 'function') {
+    const fake = (tbl) => async (_k, q) => ({ items: tbl[q] || [] });
+    const f1 = await R.findGate(fake({ A: [ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동')], B: [ga('한국방송통신대학교', '서울특별시 종로구 동숭동 169')] }), ['A', 'B'], { area: '종로구' });
+    const f2 = await R.findGate(fake({ A: [ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동')] }), ['A'], { area: '종로구', prevGate: { name: '한국방송통신대학교 평택학생회', address: '경기도 평택시', lat: 37, lng: 127 } });
+    eq('  정문 찾기: 첫 검색어에서 동네 밖이면 다음 검색어 · 못 찾으면 받은 결과(이름·주소)를 남기고 동네 밖 지난 정문은 안 쓴다 · 리포트에 받은 결과',
+      [f1.gate && f1.gate.name, f2.gate, f2.seen, /받은 결과: \$\{seenGate/.test(read('collector/map-collect.mjs'))],
+      ['한국방송통신대학교', null, ['한국방송통신대학교 평택캠퍼스(경기도 평택시 통복동)'], true]);
+  } else eq('  정문 찾기 함수(findGate)가 있다', false, true);
   eq('  역 이름 · 동 이름', [R.stationName('<b>공릉역</b> 7호선'), R.dongOf('서울특별시 노원구 공릉동 172')], ['공릉역', '공릉동']);
   const gate = { lat: 37.6323, lng: 127.0772 };
   const zones = [{ id: 'gate', ...gate }, { id: 'st:공릉역', name: '공릉역', lat: 37.6255, lng: 127.0729 }];

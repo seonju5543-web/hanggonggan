@@ -209,27 +209,37 @@ export function extraDongs(cands, used = [], n = DONG_ANCHORS) {
   for (const c of cands || []) { const d = dongOf(c.address); if (d && !used.includes(d)) count.set(d, (count.get(d) || 0) + 1); }
   return [...count.entries()].filter(([, k]) => k >= 2).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([d]) => d);
 }
+/** 정문 찾기 — 검색어를 차례로 · 정문 동네(area)를 지킨다 · 못 찾으면 ① 지난 정문(건물 아님·동네 안) ② 건물 아닌 첫 캠퍼스.
+    seen 은 받은 결과 「이름(주소 앞부분)」 — 못 찾았을 때 리포트에 적는다 */
+export async function findGate(search, queries, { area = '', prevGate = null } = {}) {
+  const got = [], seen = [];
+  const asGate = (it) => ({ name: MP.clean(it.title), address: MP.clean(it.address || it.roadAddress), ...toLatLng(it.mapx, it.mapy) });
+  for (const gq of queries) {
+    const j = await search('local', gq, { display: 5 });
+    const items = (j && j.items) || [];
+    got.push([gq, items]);
+    for (const it of items) seen.push(`${MP.clean(it.title)}(${MP.clean(it.address || it.roadAddress).split(' ').slice(0, 3).join(' ')})`);
+    /* 동네 이름은 지번 주소에서(도로명엔 동이 없을 때가 있다 · 11-30 동국대 경주) */
+    const hit = pickGate(items, gq, { area });
+    if (hit) return { gate: asGate(hit), seen };
+  }
+  if (prevGate && prevGate.lat && !isBuildingName(prevGate.name) && (!area || String(prevGate.address || '').includes(area))) return { gate: prevGate, seen };   // 지난 정문이 건물이면 이어 쓰지 않는다
+  for (const [gq, items] of got) { const hit2 = pickGate(items, gq, { allowCampus: true, area }); if (hit2) return { gate: asGate(hit2), seen }; }
+  return { gate: null, seen };
+}
 async function collectSchool(school, { search, cfg, today, log, can = { blog: true, cafe: true, web: false }, prevGate = null }) {
   const names = searchNames(school, cfg.alias || {});
   const head = names[0];
   /* 1) 정문 — 설정에 손으로 적은 값이 먼저 · 없으면 지역 검색에서 「대학교」 분류의 첫 줄 */
   let gate = (cfg.gates || {})[school] || null;
+  let seenGate = [];
   if (!gate) {
-    /* 본교 이름(map-config.json gateQuery) — 캠퍼스가 여럿인 학교는 본교 이름으로 찾는다(11-30 계명대 → 대학원 건물 · 상명대·가톨릭대 → 다른 캠퍼스) */
-    const gq = (cfg.gateQuery || {})[school] || school;
-    const area = (cfg.gateArea || {})[school] || '';
-    const j = await search('local', gq, { display: 5 });
-    const hit = pickGate((j && j.items) || [], gq, { area });
-    /* 동네 이름은 지번 주소에서(도로명엔 동이 없을 때가 있다 · 11-30 동국대 경주) */
-    if (hit) gate = { name: MP.clean(hit.title), address: MP.clean(hit.address || hit.roadAddress), ...toLatLng(hit.mapx, hit.mapy) };
-    /* 못 찾으면 ① 지난번에 찾아 쓰던 정문 ② 그것도 없으면 건물 아닌 첫 캠퍼스 */
-    if (!gate && prevGate && prevGate.lat && !isBuildingName(prevGate.name) && (!area || String(prevGate.address || '').includes(area))) gate = prevGate;   // 지난 정문이 건물이면 이어 쓰지 않는다
-    if (!gate) {
-      const hit2 = pickGate((j && j.items) || [], gq, { allowCampus: true, area });
-      if (hit2) gate = { name: MP.clean(hit2.title), address: MP.clean(hit2.address || hit2.roadAddress), ...toLatLng(hit2.mapx, hit2.mapy) };
-    }
+    /* 본교 이름(map-config.json gateQuery · 여럿이면 차례로) — 캠퍼스가 여럿인 학교는 본교 이름으로 찾는다(11-30 계명대 → 대학원 건물 · 상명대·가톨릭대 → 다른 캠퍼스) */
+    const found = await findGate(search, [].concat((cfg.gateQuery || {})[school] || school), { area: (cfg.gateArea || {})[school] || '', prevGate });
+    gate = found.gate; seenGate = found.seen;
   }
-  if (!gate) return { why: '정문 좌표를 못 찾음' };
+  /* 못 찾으면 네이버가 준 결과를 리포트에 적는다 — 다음 검색어를 짐작이 아니라 이걸 보고 정한다(12-02 방송대) */
+  if (!gate) return { why: `정문 좌표를 못 찾음 — 받은 결과: ${seenGate.slice(0, 6).join(' / ') || '없음'}` };
   /* 범위 — 시내에서 먼 캠퍼스는 설정으로 넓힌다(map-config.json radius · 11-30 연세대 원주·동국대 경주 0곳) */
   const radius = Number((cfg.radius || {})[school]) || MP.RADIUS_M;
   const diag = { raw: 0, noPos: 0, far: 0, cat: 0 };
