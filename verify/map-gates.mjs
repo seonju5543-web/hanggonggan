@@ -104,6 +104,12 @@ export async function runMapGates(eq) {
     eq('  정문 찾기: 첫 검색어에서 동네 밖이면 다음 검색어 · 못 찾으면 받은 결과(이름·주소)를 남기고 동네 밖 지난 정문은 안 쓴다 · 리포트에 받은 결과',
       [f1.gate && f1.gate.name, f2.gate, f2.seen, /받은 결과: \$\{seenGate/.test(read('collector/map-collect.mjs'))],
       ['한국방송통신대학교', null, ['한국방송통신대학교 평택캠퍼스(경기도 평택시 통복동)'], true]);
+    /* 12-02 여섯째 실행 실측: 본부가 「국립 한국방송통신대학교」 — 앞의 「국립」을 떼면 학교 이름과 같다 · 분류가 대학이 아니어도 이름이 같으면 정문 · 주차장은 아니다 */
+    const real = [{ title: '국립 한국방송통신대학교주차장', category: '주차장', address: '서울특별시 종로구 동숭동 1', mapx: '1270020000', mapy: '375790000' },
+      { title: '한국방송통신대학교 별관', category: '대학교', address: '서울특별시 종로구 이화동 1', mapx: '1270030000', mapy: '375780000' },
+      { title: '국립 한국방송통신대학교', category: '교육,학문>교육기관', address: '서울특별시 종로구 동숭동 169', mapx: '1270028000', mapy: '375791000' }];
+    const f3 = await R.findGate(fake({ Q: real }), ['Q'], { area: '종로구', school: '한국방송통신대학교' });
+    eq('  정문 찾기: 「국립 ○○대학교」는 ○○대학교와 같은 이름 · 분류가 달라도 이름이 같으면 정문 · 주차장·별관은 아니다(방송대 실측)', f3.gate && f3.gate.name, '국립 한국방송통신대학교');
   } else eq('  정문 찾기 함수(findGate)가 있다', false, true);
   eq('  역 이름 · 동 이름', [R.stationName('<b>공릉역</b> 7호선'), R.dongOf('서울특별시 노원구 공릉동 172')], ['공릉역', '공릉동']);
   const gate = { lat: 37.6323, lng: 127.0772 };
