@@ -200,6 +200,24 @@ try {
      앱은 못 받은 그림을 빼고 글자 카드로 그리고(error 잡이), 다음 썸네일 단계가 칸을 다시 맞춘다. */
   if (missThumb) warns.push(`news — 썸네일 파일이 없는 글 ${missThumb}건 (다음 썸네일 단계가 칸을 맞춘다 · collector/collect-news-thumbs.mjs)`);
   if (bigThumb) errors.push(`news — ${THUMB_MAX / 1024}KB 를 넘는 썸네일 ${bigThumb}건 (360px WebP 로 줄인 것만 싣는다)`);
+  /* 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠) — 색인의 그림은 로봇이 만든 해시 이름만(match-engine ACT_POSTER_RE) · 크기 상한(collector/act-posters.mjs POSTER_MAX_BYTES 와 같게).
+     파일이 없는 것은 경고다(소식 사진과 같은 까닭 — 앱은 못 받은 그림의 칸을 회색으로 두고, 다음 실행이 색인을 다시 맞춘다) */
+  {
+    const ME = require('../match-engine.js');
+    const ip = path.join(ROOT, ME.ACT_POSTERS_FILE);
+    if (fs.existsSync(ip)) {
+      let posters = null;
+      try { posters = JSON.parse(fs.readFileSync(ip, 'utf8')).posters; } catch { errors.push('act-posters — 색인(data/act-posters.json)을 못 읽는다'); }
+      const vals = posters && typeof posters === 'object' ? Object.values(posters) : [];
+      const bad = vals.filter((p) => !p || !ME.ACT_POSTER_RE.test(String(p.f || ''))).length;
+      const ok = vals.filter((p) => p && ME.ACT_POSTER_RE.test(String(p.f || '')));
+      const miss = ok.filter((p) => !fs.existsSync(path.join(ROOT, p.f))).length;
+      const big = ok.filter((p) => fs.existsSync(path.join(ROOT, p.f)) && fs.statSync(path.join(ROOT, p.f)).size > 90 * 1024).length;
+      if (bad) errors.push(`act-posters — 그림 값이 로봇 꼴(data/act-posters/<해시>.webp)이 아닌 글 ${bad}건 (바깥 주소는 앱이 안 그린다 · collector/act-posters.mjs)`);
+      if (big) errors.push(`act-posters — 90KB 를 넘는 포스터 사본 ${big}건 (372px WebP 로 줄인 것만 싣는다)`);
+      if (miss) warnings.push(`act-posters — 색인에 있는데 파일이 없는 포스터 ${miss}건 (다음 포스터 실행이 색인을 다시 맞춘다)`);
+    }
+  }
   if (dup) errors.push(`news — 교내 소식 파일 안에 중복 ${dup}건 (수집기 중복 제거가 동작하지 않았습니다)`);
   if (badKind) errors.push(`news — 갈래가 ${NEWS_KINDS.join('·')} 밖인 글 ${badKind}건 (판정은 collector/news-kind.mjs 한 곳)`);
   if (badSchool) errors.push(`news — 파일의 학교와 다르거나 서비스하지 않는 학교의 글 ${badSchool}건 (match-engine.js SERVED_SCHOOLS)`);

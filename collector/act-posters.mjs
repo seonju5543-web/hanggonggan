@@ -1,0 +1,258 @@
+#!/usr/bin/env node
+/* ============================================================
+   활동 포스터 사본 로봇 (2026-12-02 개발자 지시 — 홈 「나에게 맞는 대외활동·공모전」을 포스터 띠로)
+
+   대외활동·공모전 글의 원문 화면에 붙은 **포스터 그림**을 작게 줄여 data/act-posters/<해시>.webp 에 두고,
+   어느 글에 어느 그림인지를 data/act-posters.json 에 적는다. 앱은 그 색인으로 홈의 포스터 띠를 그린다(app.js homeActivitiesHtml).
+   🔴 data/activities.json 은 **읽기만** 한다 — 그 파일은 수집·공공 API·원문 받기·관리자 등 여러 로봇이 쓰므로, 포스터는 제 파일 둘(색인·장부)에만 적는다.
+   하는 일:
+     ① 마감 전 글 가운데 아직 포스터를 안 찾아본 글을 연다(같은 사이트는 하나씩 틈을 두고 · 사이트끼리는 LANES 줄) — 장부 collector/act-posters.json
+     ② 후보는 자격을 읽는 로봇과 같은 눈(activity-docs.mjs candidateFiles — 제목 뒤 본문 그림·그림 첨부 · 꾸밈 그림 제외)으로 고르고,
+        받아서 포스터 꼴(posterShaped)·크기·QR 을 본다. 글 화면에 그 글 제목이 없으면(오류 화면) 받지 않는다(news-thumb pageHasTitle).
+     ③ 세로 포스터는 372×522(5:7 · 위쪽부터)로, 정사각·가로 그림은 통째로 372px 폭 WebP 로 줄인다(sharp — 워크플로가 이 단계에서만 설치).
+     ※ 학교 게시판이 아닌 글(공공·재단 사이트)은 그 사이트의 robots.txt 가 허락할 때만 연다(collector/robots.mjs — 수집 로봇과 같은 규칙).
+     ④ 같은 사이트의 두 글에서 본 같은 그림은 공통 그림이라 막는다(news-thumb 의 srcSeen·commonFiles 규칙 그대로 — 틀린 포스터는 없는 것보다 나쁘다).
+     ⑤ 색인을 다시 쓰고(마감 전·안 숨긴 글만) 아무 글도 안 쓰는 그림 파일은 지운다.
+   🔴 포스터의 저작권은 주최 측에 있다 — 작게 줄인 사본만 두고, 띠의 칸은 그 글의 시트(원문 링크)로 이어지며, 글이 마감되면 파일도 지운다(⑤).
+      빼 달라는 요청이 오면 collector/activity-config.json 의 noPoster 에 글 id 를 적는다(전체 끄기는 posters: "off").
+   관문 test-collector 「활동 포스터 사본」(verify/act-posters-gate.mjs) · 설계 docs/designs/activities-tab.md
+   ============================================================ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fetchBoard, netReason } from './fetch-board.mjs';
+import { FETCH_HEADERS } from './http-headers.mjs';
+import { withDeadline, TIMED_OUT } from './harvest-budget.mjs';
+import * as T from './news-thumb.mjs';
+import { robotsAllows } from './robots.mjs';
+
+/* activity-docs 는 불러오는 순간 도는 로봇이다 — 함수만 빌린다. 표식은 되돌린다(남기면 같은 프로세스가 띄우는 로봇 자식이 헛돈다 · 관문 「로봇·도구 점검 관문」 ② ⓓ) */
+const prevLib = process.env.ACTIVITY_DOCS_AS_LIB;
+process.env.ACTIVITY_DOCS_AS_LIB = '1';
+const { candidateFiles, posterShaped } = await import('./activity-docs.mjs');
+if (prevLib === undefined) delete process.env.ACTIVITY_DOCS_AS_LIB; else process.env.ACTIVITY_DOCS_AS_LIB = prevLib;
+
+export const POSTER_DIR = 'data/act-posters';
+export const POSTER_INDEX = 'data/act-posters.json';
+export const POSTER_RE = /^data\/act-posters\/[0-9a-f]{16}\.webp$/;
+export const posterName = (buf) => `${POSTER_DIR}/${createHash('sha1').update(buf).digest('hex').slice(0, 16)}.webp`;
+export const POSTER_W = 372;            // 띠의 칸 124×174 의 3배(고밀도 화면)
+export const POSTER_H = 522;
+export const POSTER_MAX_BYTES = 90 * 1024;
+export const MIN_IMG_BYTES = 40 * 1024; // 이보다 작은 그림은 아이콘·버튼이다(activity-docs 와 같은 선)
+export const TALL_RATIO = 1.2;          // 세로 ÷ 가로가 이 이상이면 세로 포스터(위쪽부터 5:7 로) · 아니면 통째로(whole)
+export const RULES_V = 1;               // 고르는 규칙이 바뀌면 올린다 — 옛 규칙의 결과는 버리고 다시 찾는다(소급)
+const IMG_EXT = /\.(png|jpe?g|webp)(?:[?#]|$)/i;
+
+export const hostOf = (url) => { try { return new URL(url).host; } catch { return ''; } };
+export const isOpen = (n, today) => !!n && !n.hidden && /^https?:/i.test(String(n.url || '')) && (!n.deadline || n.deadline >= today);
+const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+/** 학교 게시판 글이 아니면 robots.txt 를 묻는다(공공·재단 사이트 · CLAUDE.md 「대외활동·공모전 탭」 — 학교 게시판은 묻지 않는다) */
+export const needsRobots = (n) => !(n && n.school);
+
+/** 포스터 후보 — 자격 로봇과 같은 고르기에서 그림만(주소가 http 인 것 · javascript: 첨부·data: 그림은 건너뛴다) */
+export function posterCandidates(n, html, pageUrl) {
+  return candidateFiles(n, html, pageUrl).filter((f) => /^https?:/i.test(f.url) && (f.from === 'img' || IMG_EXT.test(f.name || '') || IMG_EXT.test(f.url)));
+}
+
+/** 줄일 꼴 — 진짜 가로·세로(sharp 가 잰 값)로 정한다. null = 포스터가 아니다(작은 배너·치우친 띠) */
+export function posterPlan(w, h) {
+  if (!(w > 0 && h > 0) || !posterShaped({ w, h }) || w < 300 || h < 200 || w / h > T.MAX_RATIO) return null;
+  return h / w >= TALL_RATIO ? { whole: false } : { whole: true };
+}
+
+/** 이번 실행에 열어 볼 글 — 마감 전·안 숨김·뺀 글 아님 · 받은 것(파일이 있다)·없음은 건너뛰고 · 실패는 하루 뒤 다시(세 번까지) · 새 글부터 */
+export function planQueue(items, ledger, { today, max = 60, noPoster = new Set(), fileExists = () => true } = {}) {
+  const out = [];
+  for (const n of items || []) {
+    if (!isOpen(n, today) || !n.id || noPoster.has(n.id)) continue;
+    const e = (ledger.posts || {})[n.id];
+    if (e && (e.v ?? 1) >= RULES_V) {
+      if (e.file && fileExists(e.file)) continue;
+      if (e.none) continue;
+      if (e.err && ((e.tries || 1) >= T.MAX_TRIES || dayDiff(e.at, today) < T.RETRY_DAYS)) continue;
+    }
+    out.push(n);
+  }
+  return out.sort((a, b) => String(b.foundAt || '').localeCompare(String(a.foundAt || ''))).slice(0, max);
+}
+
+/** 앱이 받는 색인 — { 글 id: { f, whole? } } · 마감 전·안 숨긴 글 가운데 장부에 파일이 있고(실제로 있고) 공통 그림이 아닌 것만 */
+export function buildIndex(items, ledger, { today, noPoster = new Set(), fileExists = () => true } = {}) {
+  const posters = {};
+  for (const n of [...(items || [])].sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
+    if (!isOpen(n, today) || !n.id || noPoster.has(n.id)) continue;
+    const e = (ledger.posts || {})[n.id];
+    if (!e || !e.file || !POSTER_RE.test(e.file) || !fileExists(e.file) || T.isCommonFile(ledger, e.school, e.file)) continue;
+    posters[n.id] = e.whole ? { f: e.file, whole: true } : { f: e.file };
+  }
+  return posters;
+}
+
+/* ── 여기부터는 직접 실행할 때만 (관문은 위 함수만 불러 쓴다) ── */
+const isMain = !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) await main();
+
+async function main() {
+  const ROOT = process.env.ACT_POSTER_ROOT || fileURLToPath(new URL('..', import.meta.url));
+  const IMG_DIR = path.join(ROOT, POSTER_DIR);
+  const LEDGER_PATH = path.join(ROOT, 'collector/act-posters.json');
+  const REPORT_PATH = path.join(ROOT, 'collector/act-posters-report.md');
+  const BUDGET_MS = Number(process.env.ACT_POSTER_BUDGET_MS || 150000);
+  const PER_RUN = Number(process.env.ACT_POSTER_MAX || 60);
+  const ITEM_HARD_MS = 30000;
+  const GAP_MS = 400;        // 같은 사이트에 잇달아 두드리지 않게
+  const LANES = 4;
+  const MAX_CANDS = 3;
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const t0 = Date.now();
+  const readJson = (p, fb) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fb; } };
+  const fileExists = (rel) => fs.existsSync(path.join(ROOT, rel));
+
+  const items = (readJson(path.join(ROOT, 'data/activities.json'), {}).items || []);
+  const cfg = readJson(path.join(ROOT, 'collector/activity-config.json'), {});
+  const noPoster = new Set(Array.isArray(cfg.noPoster) ? cfg.noPoster : []);
+  const OFF = cfg.posters === 'off';
+  const ledger = Object.assign(T.emptyLedger(), readJson(LEDGER_PATH, {}));
+  ledger.posts ||= {}; ledger.srcSeen ||= {}; ledger.commonFiles ||= {};
+  for (const [k, e] of Object.entries(ledger.posts)) if ((e.v ?? 1) < RULES_V) delete ledger.posts[k];
+
+  let sharp = null; let sharpErr = '';
+  if (process.env.ACT_POSTER_OFFLINE) sharpErr = '관문 실행 (ACT_POSTER_OFFLINE) — 받지 않음';
+  else try { sharp = (await import('sharp')).default; } catch (e) { sharpErr = String((e && e.message) || e).slice(0, 120); }
+
+  const runLog = [];
+  async function pageText(url) {
+    const res = await fetchBoard(url, { tries: 1, firstMs: 12000 });
+    if (!res.ok) return { err: `글 HTTP ${res.status}` };
+    const ct = res.headers.get('content-type') || '';
+    if (/pdf|image\/|octet-stream|zip|hwp/i.test(ct)) return { none: '글 화면이 아니라 파일' };
+    const buf = Buffer.from(await res.arrayBuffer());
+    let html = buf.toString('utf8');
+    if (/euc-kr|ks_c_5601|cp949/i.test(ct) || /charset=["']?(?:euc-kr|ks_c_5601|cp949)/i.test(html.slice(0, 3000))) html = new TextDecoder('euc-kr').decode(buf);
+    return { html, url: res.url || url };
+  }
+  async function getImage(src, referer) {
+    const res = await fetch(src, { redirect: 'follow', headers: { ...FETCH_HEADERS, Referer: referer, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' }, signal: AbortSignal.timeout(15000) });
+    if (!res.ok) return { problem: `그림 HTTP ${res.status}`, transient: res.status >= 500 || res.status === 429 || res.status === 408 };
+    const ct = res.headers.get('content-type') || '';
+    if (/text\/html|json|xml/i.test(ct)) return { problem: `그림이 아니라 ${ct.split(';')[0]}` };
+    if (Number(res.headers.get('content-length') || 0) > T.IMG_MAX_BYTES) return { problem: '그림이 너무 큼' };
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > T.IMG_MAX_BYTES) return { problem: '그림이 너무 큼' };
+    if (buf.length < MIN_IMG_BYTES) return { problem: '그림이 너무 작음(아이콘·버튼)' };
+    return { buf };
+  }
+  async function shrink(buf) {
+    const base = () => sharp(buf, { animated: false, limitInputPixels: 80e6 }).rotate();
+    const meta = await base().metadata();
+    const turned = (meta.orientation || 1) >= 5;
+    const w = turned ? meta.height : meta.width; const h = turned ? meta.width : meta.height;
+    const plan = posterPlan(w, h);
+    if (!plan) return { problem: `포스터 꼴이 아님 (${w}×${h})` };
+    const make = (q) => (plan.whole ? base().resize({ width: POSTER_W, withoutEnlargement: true }) : base().resize(POSTER_W, POSTER_H, { fit: 'cover', position: 'top' })).webp({ quality: q }).toBuffer();
+    let out = await make(72);
+    if (out.length > POSTER_MAX_BYTES) out = await make(50);
+    if (out.length > POSTER_MAX_BYTES) out = await make(32);
+    if (out.length > POSTER_MAX_BYTES) return { problem: '줄여도 너무 큼' };
+    const rgb = await base().resize(160, 160, { fit: 'inside', kernel: 'nearest' }).removeAlpha().toColourspace('srgb').raw().toBuffer();
+    if (T.looksLikeQr(T.monoParts(rgb))) return { problem: 'QR 코드로 보임' };
+    return { buf: out, whole: plan.whole, size: `${w}×${h}` };
+  }
+  async function posterFor(n, ctx) {
+    if (needsRobots(n) && !(await robotsAllows(n.url))) return { none: 'robots.txt 가 막은 주소' };
+    let page;
+    try { page = await pageText(n.url); } catch (e) { return { err: `글 열기 실패 (${netReason(e)})` }; }
+    if (page.err || page.none) return page;
+    if (!T.pageHasTitle(page.html, n.title)) return { err: '글 화면에 그 글의 제목이 없음 — 다음에 다시' };
+    const cands = posterCandidates(n, page.html, page.url);
+    const host = hostOf(n.url);
+    T.recordPage(ledger, host, n.id, cands.map((c) => c.url));
+    const blocked = T.blockedFor(ledger, host);
+    const notes = []; let tried = 0; let transient = false;
+    for (const c of cands) {
+      if (blocked.has(c.url)) { notes.push('여러 글에 같은 그림(공통 그림)'); continue; }
+      if (tried >= MAX_CANDS || ctx.dead) break;
+      tried += 1;
+      let got;
+      try { got = await getImage(c.url, page.url); } catch (e) { transient = true; notes.push(`받기 실패 (${netReason(e)})`); continue; }
+      if (got.problem) { if (got.transient) transient = true; notes.push(got.problem); continue; }
+      let out;
+      try { out = await shrink(got.buf); } catch (e) { notes.push(`줄이기 실패 (${String(e.message).slice(0, 60)})`); continue; }
+      if (out.problem) { notes.push(out.problem); continue; }
+      const rel = posterName(out.buf);
+      if (T.isCommonFile(ledger, host, rel)) { notes.push('여러 글에 같은 그림(같은 파일)'); continue; }
+      if (T.fileTwins(ledger, host, rel, n.id).length) { T.markCommonFile(ledger, host, rel); notes.push('여러 글에 같은 그림(같은 파일)'); continue; }
+      if (ctx.dead) return { err: '시한 넘김' };
+      fs.mkdirSync(IMG_DIR, { recursive: true });
+      if (!fileExists(rel)) fs.writeFileSync(path.join(ROOT, rel), out.buf);
+      return { file: rel, src: c.url, whole: out.whole, note: `${out.size} → ${Math.round(out.buf.length / 1024)}KB` };
+    }
+    const why = [...new Set(notes)].slice(0, 3).join(' · ');
+    if (transient) return { err: `잠깐의 실패로 못 받음 (${why})` };
+    return { none: cands.length ? `포스터로 쓸 그림 없음 (${why})` : '글에 그림이 없음' };
+  }
+
+  let done = 0;
+  if (sharp && !OFF) {
+    const byHost = new Map();
+    for (const n of planQueue(items, ledger, { today, max: PER_RUN, noPoster, fileExists })) { const h = hostOf(n.url); if (!byHost.has(h)) byHost.set(h, []); byHost.get(h).push(n); }
+    const ready = [...byHost.keys()];
+    let budgetNoted = false;
+    const one = async (n) => {
+      const ctx = { dead: false };
+      const r = await withDeadline(posterFor(n, ctx).catch((e) => ({ err: `오류 (${String((e && e.message) || e).slice(0, 80)})` })), ITEM_HARD_MS);
+      if (r === TIMED_OUT) ctx.dead = true;
+      const out = r === TIMED_OUT ? { err: `${ITEM_HARD_MS / 1000}초 안에 못 끝냄` } : r;
+      const prev = ledger.posts[n.id]; const host = hostOf(n.url);
+      ledger.posts[n.id] = out.file ? { at: today, school: host, file: out.file, src: out.src, v: RULES_V, ...(out.whole ? { whole: true } : {}) }
+        : out.none ? { at: today, school: host, none: out.none, v: RULES_V }
+        : { at: today, school: host, err: out.err, tries: ((prev && prev.err && prev.tries) || 0) + 1, v: RULES_V };
+      runLog.push(`- ${n.school || n.host || host} · ${String(n.title).slice(0, 40)} — ${out.file ? `✅ ${out.note} · ${out.file}` : out.none ? `— ${out.none}` : `⚠️ ${out.err}`}`);
+      done += 1;
+      /* 이 글로 공통 그림이 드러났으면 그 그림을 포스터로 받은 다른 글을 되돌린다(다음 실행이 다시 찾는다) */
+      for (const k of T.revokeRepeated(ledger, host)) runLog.push(`- ↩️ ${k} — 포스터가 여러 글의 공통 그림이었음`);
+    };
+    const worker = async () => {
+      for (;;) {
+        if (Date.now() - t0 > BUDGET_MS) { if (!budgetNoted) { budgetNoted = true; runLog.push(`- ⏰ 예산(${Math.round(BUDGET_MS / 1000)}초) 소진 — 남은 글은 다음 실행에`); } return; }
+        const host = ready.shift();
+        if (!host) return;
+        const list = byHost.get(host);
+        const n = list.shift();
+        if (n) { await one(n); await new Promise((res) => setTimeout(res, GAP_MS)); }
+        if (list.length) ready.push(host);
+      }
+    };
+    await Promise.all(Array.from({ length: LANES }, worker));
+  }
+
+  /* ⑤ 색인 · 고아 파일 · 장부 */
+  const posters = OFF ? {} : buildIndex(items, ledger, { today, noPoster, fileExists });
+  const next = JSON.stringify({ note: '활동 포스터 사본 색인 — collector/act-posters.mjs 가 쓴다 · { 글 id: { f: 그림, whole: 통째로 보일 그림(정사각·가로) } } · 앱 홈의 포스터 띠가 읽는다', posters }, null, 1) + '\n';
+  const indexPath = path.join(ROOT, POSTER_INDEX);
+  const indexChanged = !fs.existsSync(indexPath) || fs.readFileSync(indexPath, 'utf8') !== next;
+  if (indexChanged) fs.writeFileSync(indexPath, next);
+  const used = new Set(Object.values(posters).map((p) => p.f));
+  let removed = 0;
+  for (const f of (fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR) : [])) if (!used.has(`${POSTER_DIR}/${f}`)) { fs.unlinkSync(path.join(IMG_DIR, f)); removed += 1; }
+  T.pruneLedger(ledger, new Set(items.filter((n) => isOpen(n, today)).map((n) => n.id)), today);
+  fs.writeFileSync(LEDGER_PATH, JSON.stringify({ note: '활동 포스터 사본 장부 — collector/act-posters.mjs 가 쓴다. posts: 글 id 별 결과(file·none·err · school 칸은 그 글의 사이트) · srcSeen: 사이트별 그림 주소를 본 글(두 글 이상 = 공통 그림) · commonFiles: 사이트별 공통 그림 파일', ...ledger }, null, 1) + '\n');
+
+  const open = items.filter((n) => isOpen(n, today));
+  const st = { poster: 0, none: 0, err: 0, wait: 0 };
+  for (const n of open) { const e = ledger.posts[n.id]; if (posters[n.id]) st.poster += 1; else if (e && e.none) st.none += 1; else if (e && e.err) st.err += 1; else st.wait += 1; }
+  const lines = [
+    `## 🖼 활동 포스터 사본 리포트 (${today})`, '',
+    OFF ? '🔧 스위치 posters: off (collector/activity-config.json) — 받지 않고 색인을 비웠습니다.' : sharp ? `이번 실행: 글 ${done}건을 열어 봤습니다 (${Math.round((Date.now() - t0) / 1000)}초 · 예산 ${Math.round(BUDGET_MS / 1000)}초)` : `⚠️ 그림 도구(sharp)를 못 불러 이번엔 받지 않았습니다 — ${sharpErr}`,
+    '',
+    `**마감 전 글 ${open.length}건 중 포스터 ${st.poster}건** · 포스터 없음 ${st.none}건 · 실패(다시 시도) ${st.err}건 · 아직 안 봄 ${st.wait}건 · 지운 그림 ${removed}개`,
+    '', '### 이번 실행에 연 글', '', ...runLog.slice(0, 200),
+  ];
+  /* 리포트는 **무언가 한 실행**만 남긴다(글을 열었거나 · 색인이 바뀌었거나 · 그림을 지웠거나) — 날짜·걸린 시간이 든 글이라, 날마다 쓰면 바뀐 것이 없어도 하루 두 번 빈 커밋이 생긴다 */
+  if (done || removed || indexChanged || !fs.existsSync(REPORT_PATH)) fs.writeFileSync(REPORT_PATH, lines.join('\n') + '\n');
+  console.log(lines.slice(0, 5).join('\n'));
+  if (!sharp && !OFF && !process.env.ACT_POSTER_OFFLINE) process.exitCode = 1;   // 도구가 없어 못 받았으면 단계가 빨갛게 남아 경보가 간다
+}

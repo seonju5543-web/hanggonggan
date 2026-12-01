@@ -21297,5 +21297,12 @@ console.log('■ 로그인 판 — 소셜 로그인도 로그인 상태로 보�
   await aiDocGate(eq);
 }
 
+/* 홈 포스터 띠(2026-12-02) — 절의 본문은 verify/act-posters-gate.mjs 에(따로도 돈다). 아래 머리줄은 문서 관문이 절 이름으로 읽는다 */
+console.log('\n■ 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠)');
+{
+  const { actPostersGate } = await import('./act-posters-gate.mjs');
+  await actPostersGate(eq);
+}
+
 console.log(fail ? `\n✕ 실패 ${fail}건 — 수집기 중복 제거 규칙이 깨졌습니다` : '\n✓ 수집기 규칙 전부 통과');
 process.exit(fail ? 1 : 0);

@@ -1,0 +1,139 @@
+name: 활동 포스터 사본
+
+# 홈 「나에게 맞는 대외활동·공모전」 포스터 띠(2026-12-02 개발자 지시)에 쓸 포스터 사본 — 로봇 collector/act-posters.mjs.
+#   마감 전 활동 글의 원문 화면에 붙은 포스터를 작게 줄여 data/act-posters/<해시>.webp 에 두고, 색인 data/act-posters.json 을 쓴다.
+#   🔴 data/activities.json 은 읽기만 한다(여러 로봇이 쓰는 파일) — 이 로봇은 제 파일(색인·그림·장부·리포트)만 저장한다.
+#   🔴 전체 예산 2.5분 안에 스스로 끝낸다(남은 글은 다음 실행) — 상한을 키워 때우지 말 것. 무료(유료 호출 없음).
+#   🔴 저장 직전에 규칙 관문(test-collector 「활동 포스터 사본」) + 데이터 감사. 빨가면 저장하지 않고 경보.
+# 실행: 매일 08:11·12:51 KST(장학·활동 수집 07:41·11:41 뒤) · Actions 수동
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 홀수 분 · UTC 정각/자정 피함 · 다른 커밋 로봇과 같은 분이 아니다(관문 「예약 겹침」)
+    - cron: '11 23 * * *'   # 08:11 KST
+    - cron: '51 3 * * *'    # 12:51 KST
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: act-posters
+  cancel-in-progress: false
+
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'claude/nice-heisenberg-WESq5'
+    # 상한 > 단계 합: 준비 ~1 + 받기 5(예산 2.5 + 글 하나 시한 0.5 + 설치·정리) + 관문 5 + 저장·경보 ~3 = 14 → 18
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - name: 협업 병합기 등록 (충돌 자동 해소 — COLLAB.md)
+        run: bash tools/setup-collab.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - id: posters
+        name: 포스터 받기
+        timeout-minutes: 5
+        env:
+          ACT_POSTER_BUDGET_MS: '150000'
+        # 🔴 sharp 판 고정 — collect-news.yml 과 같은 판(@0.35 · node-version 을 올릴 때 같이 올린다). 설치는 이 단계에서만
+        run: |
+          npm i sharp@0.35 --no-save --no-package-lock --no-audit --no-fund --silent
+          node collector/act-posters.mjs
+
+      - name: 데이터 관문
+        id: audit
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 5
+        # data/ 를 쓰므로 데이터 감사(audit-data)도 함께 — 둘 다 초록일 때만 저장
+        run: node verify/test-collector.mjs && node verify/audit-data.js
+
+      - name: 결과 저장 (기본 브랜치)
+        id: save
+        if: always() && steps.audit.outcome == 'success'
+        timeout-minutes: 2
+        run: |
+          git config user.name "handaejang-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/act-posters ] && git add data/act-posters
+          [ -f data/act-posters.json ] && git add data/act-posters.json
+          [ -f collector/act-posters.json ] && git add collector/act-posters.json
+          [ -f collector/act-posters-report.md ] && git add collector/act-posters-report.md
+          if ! git diff --cached --quiet; then
+            git commit -m "활동 포스터 사본 — 갱신"
+            pushed=0
+            for i in 1 2 3; do
+              if git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git pull --rebase --autostash origin "${{ github.ref_name }}" || git rebase --abort || true
+            done
+            if [ "$pushed" != "1" ]; then
+              echo "::error::활동 포스터 사본 push 실패 — 3회 재시도 모두 실패."
+              exit 1
+            fi
+          fi
+
+      - name: 리포트 출력
+        if: always()
+        timeout-minutes: 1
+        run: cat collector/act-posters-report.md 2>/dev/null || true
+
+      - name: 🚨 데이터 관문 실패 — 경보 이슈
+        if: always() && steps.audit.outcome == 'failure'
+        timeout-minutes: 1
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: open
+          match: prefix
+          title: 🚨 활동 포스터 사본 — 데이터 관문 실패
+          label: act-posters-gate
+          label-description: 활동 포스터 사본 — 데이터 관문 실패
+          body: |
+            데이터 관문(test-collector·audit-data)이 빨개서 이번 포스터 사본은 저장하지 않았습니다.
+            실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} · Claude 세션에 '활동 포스터 관문 실패 확인해줘'라고 지시하세요.
+      - name: ✅ 데이터 관문 회복 — 경보 닫기
+        if: always() && steps.audit.outcome == 'success'
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: resolve
+          match: prefix
+          title: 🚨 활동 포스터 사본 — 데이터 관문 실패
+          body: |
+            ✅ 데이터 관문이 다시 통과했습니다 — 자동으로 닫습니다.
+            실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: 🚨 받기 단계 실패 알림
+        if: (failure() || cancelled()) && steps.posters.outcome != 'success'
+        timeout-minutes: 1
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: open
+          title: 🚨 활동 포스터 사본 — 받기 단계가 끝까지 못 갔어요
+          label: act-posters-step
+          label-description: 활동 포스터 사본 — 받기 단계 실패
+          body: |
+            포스터 받기 단계가 넘어졌거나 시간 상한에 잘렸습니다(그림 도구 설치 실패 포함). 홈의 포스터 띠는 지난 사본으로 그대로 나갑니다.
+            실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - name: ✅ 받기 단계 회복 — 경보 닫기
+        if: always() && steps.posters.outcome == 'success'
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: resolve
+          title: 🚨 활동 포스터 사본 — 받기 단계가 끝까지 못 갔어요
+          body: |
+            ✅ 받기 단계가 다시 끝까지 갔습니다 — 자동으로 닫습니다.
