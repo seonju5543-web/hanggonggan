@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -475,6 +475,40 @@
      "role": "form",
      "formStart": "",
      "why": "학생이 학번·성명·근무 가능 시간 등을 채워 제출하는 교내근로 지원서 서식이며, 뒤의 참고사항은 서식에 딸린 안내입니다."
+    }
+   ]
+  },
+  "auto-oardid323695menuno200318": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "elig-142su5-1.pdf",
+     "attach": null,
+     "hash": "8edbf8ab3c2bd8df",
+     "role": "content",
+     "formStart": "",
+     "why": "근로 희망 부서를 고를 때 참고하는 근로지별 모집인원·희망요건·업무내용 안내 문서입니다."
+    }
+   ]
+  },
+  "auto-sknou51823883artclviewdo": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "form-1wf96q-1.hwp",
+     "attach": "붙임1 국가근로장학생 지원서(지원자 성명).hwp",
+     "hash": "cae7e8bccb20a756",
+     "role": "form",
+     "formStart": "",
+     "why": "지원자가 직접 작성해 내는 국가 근로장학생 지원서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1wf96q-2.hwp",
+     "attach": "붙임2 개인정보 수집·이용 및 제공·조회 동의서(지원자 성명).hwp",
+     "hash": "4b0efc4a2deb47e4",
+     "role": "form",
+     "formStart": "",
+     "why": "지원자가 서명해 내는 개인정보 수집·이용 및 제공·조회 동의서 서식만 들어 있습니다."
     }
    ]
   }

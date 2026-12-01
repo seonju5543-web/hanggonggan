@@ -557,16 +557,6 @@
     "at": "2026-12-01"
    },
    {
-    "file": "act-0qfezqt/2-3._워드_개인_정보_수집_이용_제공_조회_동의서.pdf",
-    "name": "3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx",
-    "pages": 4,
-    "bytes": 278579,
-    "srcBytes": 152182,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-01"
-   },
-   {
     "file": "act-0qfezqt/3-2._한글_서부공감_위피스쿨_18기_멘토_모집_지원서.pdf",
     "name": "2. (한글) 서부공감 위피스쿨 18기 멘토 모집 지원서.hwp",
     "pages": 5,
@@ -582,30 +572,6 @@
     "pages": 4,
     "bytes": 310819,
     "srcBytes": 55009,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-01"
-   }
-  ],
-  "act-14ugwqq": [
-   {
-    "file": "act-14ugwqq/1-Attachment_아이디어_공모전_작성_양식_신청서_등_.pdf",
-    "name": "Attachment 아이디어 공모전 작성 양식(신청서 등).hwp",
-    "pages": 2,
-    "bytes": 114266,
-    "srcBytes": 94720,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-01"
-   }
-  ],
-  "act-10jzmu4": [
-   {
-    "file": "act-10jzmu4/1-아이디어_공모전_작성_양식_신청서_등_.pdf",
-    "name": "아이디어 공모전 작성 양식(신청서 등).hwp",
-    "pages": 2,
-    "bytes": 114266,
-    "srcBytes": 94720,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-01"
@@ -661,6 +627,24 @@
    "fonts": "ko-nanum-1",
    "verdict": "broken",
    "at": "2026-11-25"
+  },
+  "act-14ugwqq|Attachment 아이디어 공모전 작성 양식(신청서 등).hwp": {
+   "srcBytes": 94720,
+   "fonts": "ko-nanum-1",
+   "verdict": "broken",
+   "at": "2026-12-02"
+  },
+  "act-10jzmu4|아이디어 공모전 작성 양식(신청서 등).hwp": {
+   "srcBytes": 94720,
+   "fonts": "ko-nanum-1",
+   "verdict": "broken",
+   "at": "2026-12-02"
+  },
+  "act-0qfezqt|3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx": {
+   "srcBytes": 152182,
+   "fonts": "ko-nanum-1",
+   "verdict": "broken",
+   "at": "2026-12-02"
   }
  }
 }

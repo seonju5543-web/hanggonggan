@@ -1,6 +1,31 @@
 {
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "공통 엔젤루트국제교류장학회 2027년 청년역량개발지원사업 일본 어학연수 학비지원 장학생 선발 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323707",
+   "attachments": [
+    {
+     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=36629976b8cb49e193212c6f53b9d0f4&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "(안성)칠장사 지역미래불자육성장학 장학생 선발 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767191",
+   "attachments": [],
+   "deadlineHint": "신청기한 : ~12.6.( 일 ) 23:59 까지 8. 장학생 주요 의무 사항 - 교내 장학증서 수여식 참석 (12.17.( 목 ) 14 시 예",
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "bodyDeadline": "2026-12-06",
+   "bodyDeadlineText": "7. 신청기한 : ~12.6.( 일 ) 23:59 까지"
+  },
   {
    "title": "[학생상담센터(서울)] (기간연장) 2026학년도 상담 및 프로그램 참여 수기 공모전 안내(장학금 총140만원)",
    "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=770773&article.offset=0&articleLimit=10",
@@ -36,7 +61,9 @@
    "deadlineHint": null,
    "school": "경희대학교",
    "campus": "",
-   "foundAt": "2026-12-01"
+   "foundAt": "2026-12-01",
+   "bodyDeadline": "2026-12-31",
+   "bodyDeadlineText": "[창업교육센터] 2026-2학기 스타트업(StartUp)장학 신청 안내(~12/31)"
   },
   {
    "title": "공통 2026-2학기 융합인재장학 신청 안내",
@@ -76,17 +103,6 @@
    "school": "계명대학교",
    "campus": "",
    "foundAt": "2026-12-01"
-  },
-  {
-   "title": "(안성)칠장사 지역미래불자육성장학 장학생 선발 안내",
-   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767191",
-   "attachments": [],
-   "deadlineHint": "신청기한 : ~12.6.( 일 ) 23:59 까지 8. 장학생 주요 의무 사항 - 교내 장학증서 수여식 참석 (12.17.( 목 ) 14 시 예",
-   "school": "동국대학교",
-   "campus": "",
-   "foundAt": "2026-12-01",
-   "bodyDeadline": "2026-12-06",
-   "bodyDeadlineText": "7. 신청기한 : ~12.6.( 일 ) 23:59 까지"
   },
   {
    "title": "2026학년도 2학기 주거안정장학금 11월분 지급요청서 제출 안내",
@@ -540,7 +556,9 @@
    "school": "중앙대학교",
    "campus": "",
    "foundAt": "2026-11-30",
-   "boardTitle": "2027학년도 제14기 운해장학생 선발 공고"
+   "boardTitle": "2027학년도 제14기 운해장학생 선발 공고",
+   "bodyDeadline": "2026-12-23",
+   "bodyDeadlineText": "2027학년도 제14기 운해장학생 선발 공고 □ 지원기간 : 2026. 12. 23. 17 시까지"
   },
   {
    "title": "2026-2학기 마일리지 장학금 일정 및 증빙서류 제출안내",
@@ -8026,15 +8044,6 @@
    "foundAt": "2026-10-29",
    "bodyDeadline": "2026-11-23",
    "bodyDeadlineText": "희망하는 학생은 신청하시기 바랍니다. 1. 접수기간: 2026. 11. 2.(월) ~ 11. 23.(월)"
-  },
-  {
-   "title": "공통 2026학년도 통영시 저소득 대학생 장학금 지원대상자 선발 공고",
-   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323436",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "경희대학교",
-   "campus": "",
-   "foundAt": "2026-10-28"
   },
   {
    "title": "2026학년도 2학기 외국인재학생장학금 신청 안내(~11/18)",

@@ -88,6 +88,29 @@ export async function runMapGates(eq) {
   eq('  캠퍼스 이름뿐이면 기본은 안 고르고(지난 정문을 먼저 쓴다) · 그것도 없을 때만 건물 아닌 첫 캠퍼스(12-01 홍대·서울대 등)',
     [R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교'), R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교', { allowCampus: true }).title],
     [null, '서울대학교 관악캠퍼스']);
+  /* 12-02 넷째 실행: 방송대 → 「평택학생회」(경기 평택) · 정문이 있을 동네(map-config.json gateArea)를 적은 학교는 그 주소만 정문 */
+  const ga = (t, addr) => ({ ...gi(t, 37.5), address: addr });
+  eq('  정문 동네(gateArea): 주소에 그 동네가 없으면 정문이 아니다 · 있으면 고른다 · 학생회도 건물 · 로봇은 동네를 설정에서 읽고 리포트에 정문 이름을 적는다',
+    [R.pickGate([ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동 38-1')], '한국방송통신대학교', { allowCampus: true, area: '종로구' }),
+     R.pickGate([ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동'), ga('한국방송통신대학교 서울캠퍼스', '서울특별시 종로구 동숭동 169')], '한국방송통신대학교', { allowCampus: true, area: '종로구' }).title,
+     R.isBuildingName('한국방송통신대학교 평택학생회'),
+     /gateArea/.test(read("collector/map-collect.mjs")) && /정문 「\$\{f\.gate\.name/.test(read("collector/map-collect.mjs"))],
+    [null, '한국방송통신대학교 서울캠퍼스', true, true]);
+  /* 12-02 다섯째 실행: 방송대가 종로구 안에서 정문을 못 찾았는데 무엇을 받았는지 몰랐다 — 검색어를 차례로 · 받은 결과를 남긴다 */
+  if (typeof R.findGate === 'function') {
+    const fake = (tbl) => async (_k, q) => ({ items: tbl[q] || [] });
+    const f1 = await R.findGate(fake({ A: [ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동')], B: [ga('한국방송통신대학교', '서울특별시 종로구 동숭동 169')] }), ['A', 'B'], { area: '종로구' });
+    const f2 = await R.findGate(fake({ A: [ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동')] }), ['A'], { area: '종로구', prevGate: { name: '한국방송통신대학교 평택학생회', address: '경기도 평택시', lat: 37, lng: 127 } });
+    eq('  정문 찾기: 첫 검색어에서 동네 밖이면 다음 검색어 · 못 찾으면 받은 결과(이름·주소)를 남기고 동네 밖 지난 정문은 안 쓴다 · 리포트에 받은 결과',
+      [f1.gate && f1.gate.name, f2.gate, f2.seen, /받은 결과: \$\{seenGate/.test(read('collector/map-collect.mjs'))],
+      ['한국방송통신대학교', null, ['한국방송통신대학교 평택캠퍼스(경기도 평택시 통복동)'], true]);
+    /* 12-02 여섯째 실행 실측: 본부가 「국립 한국방송통신대학교」 — 앞의 「국립」을 떼면 학교 이름과 같다 · 분류가 대학이 아니어도 이름이 같으면 정문 · 주차장은 아니다 */
+    const real = [{ title: '국립 한국방송통신대학교주차장', category: '주차장', address: '서울특별시 종로구 동숭동 1', mapx: '1270020000', mapy: '375790000' },
+      { title: '한국방송통신대학교 별관', category: '대학교', address: '서울특별시 종로구 이화동 1', mapx: '1270030000', mapy: '375780000' },
+      { title: '국립 한국방송통신대학교', category: '교육,학문>교육기관', address: '서울특별시 종로구 동숭동 169', mapx: '1270028000', mapy: '375791000' }];
+    const f3 = await R.findGate(fake({ Q: real }), ['Q'], { area: '종로구', school: '한국방송통신대학교' });
+    eq('  정문 찾기: 「국립 ○○대학교」는 ○○대학교와 같은 이름 · 분류가 달라도 이름이 같으면 정문 · 주차장·별관은 아니다(방송대 실측)', f3.gate && f3.gate.name, '국립 한국방송통신대학교');
+  } else eq('  정문 찾기 함수(findGate)가 있다', false, true);
   eq('  역 이름 · 동 이름', [R.stationName('<b>공릉역</b> 7호선'), R.dongOf('서울특별시 노원구 공릉동 172')], ['공릉역', '공릉동']);
   const gate = { lat: 37.6323, lng: 127.0772 };
   const zones = [{ id: 'gate', ...gate }, { id: 'st:공릉역', name: '공릉역', lat: 37.6255, lng: 127.0729 }];
@@ -265,6 +288,10 @@ export async function runMapGates(eq) {
     eq('  나란히 묻기: 차례 그대로 · 동시에 n 개까지만 · 4개(초당 10번 아래 — 시작 간격 110ms)', [po, peak, R.SEARCH_PARALLEL], [[50, 10, 30, 20, 40], 2, 4]);
     /* 12-01 셋째 실행 — 하루 한도(429)가 차서 숭실대가 꼬리표 빈 파일로 덮이고 1,140번이 헛걸음 · 지난 정문이 「교육대학원」·「별관」으로 이어져 옴 */
     eq('  건물 이름은 정문이 아니다(교육대학원·법학전문대학원·별관) · 학교·캠퍼스 이름은 정문', ['인하대학교 교육대학원', '부산대학교 법학전문대학원', '한국방송통신대학교 별관', '인하대학교', '건국대학교 서울캠퍼스'].map(R.isBuildingName), [true, true, true, false, false]);
+    /* 12-02 실행: 경기대 → 서울 「사회교육원」 · 방송대 → 「안양시학습관」 · 중앙대 → 「적십자간호대학」이 정문으로 뽑혔다 */
+    eq('  딸린 기관(사회교육원·학습관·지역대학·간호대학)도 정문이 아니다 · 지역 이름이 든 학교·캠퍼스는 정문', ['경기대학교 사회교육원', '한국방송통신대학교 안양시학습관', '한국방송통신대학교 서울지역대학', '중앙대학교 적십자간호대학', '서울교육대학교', '경기대학교 수원캠퍼스'].map(R.isBuildingName), [true, true, true, true, false, false]);
+    /* 12-02 둘째 실행: 부경대 → 「창의관」 — ○○관·○○홀로 끝나면 건물 */
+    eq('  ○○관·○○홀로 끝나는 이름은 건물 · 캠퍼스·교정은 정문', ['부경대학교 창의관', '연세대학교 백주년기념관', '고려대학교 인촌기념홀', '부경대학교 대연캠퍼스', '가톨릭대학교 성심교정'].map(R.isBuildingName), [true, true, true, false, false]);
     eq('  한 학교 검색이 2% 넘게(그리고 5번 넘게) 실패하면 그 파일은 안 쓴다', [R.tooManyFails(800, 5), R.tooManyFails(800, 17), R.tooManyFails(100, 6), R.tooManyFails(800, 16)], [false, true, true, false]);
     const st4 = JSON.parse(fs.readFileSync(stP, 'utf8'));
     st4.schools['홍익대학교'] = { checkedAt: '2027-01-01', v: R.COLLECT_V - 1 };
