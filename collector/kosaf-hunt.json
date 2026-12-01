@@ -26,6 +26,33 @@
    "by": "로봇(층2 글 사냥꾼)",
    "addedAt": "2026-11-27",
    "note": "네이버 검색에서 고름 — 공고문 파일 제목 +2 · 사업 이름 +1 · 마감 해 +1"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2703678001"
+   },
+   "url": "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343",
+   "title": "2026년 (사)개벽장학회 하반기 장학생 선발 안내",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-01",
+   "note": "http://www.kaebyok.co.kr/board/pick/list?page=1 목록에서 고름 — 공고문 파일 제목 +2 · 재단 이름 +1 · 마감 해 +1 · 학기·반기 +1 · 장학 낱말 +1 · 게시일 +1",
+   "also": [
+    "2703678002",
+    "2703678003"
+   ]
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2000477008"
+   },
+   "board": "https://www.asanfoundation.or.kr/af/library/bbs/afLibraryPhotoBbsList.do",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-01",
+   "note": "게시판처럼 보이는 쪽(공고 3건 · 글 줄 12) — 확인 로봇이 목록을 다시 읽어 고른다"
   }
  ]
 }
