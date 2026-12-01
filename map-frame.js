@@ -1,7 +1,7 @@
 /* 학생지도 — map.html 안에서 네이버 지도를 그린다 (2026-11-29 · 결정 2 · 11-30 네이버 지도처럼 묶음·누르기)
    앱(campus-map.js)이 postMessage 로 { type:'places', gate, places:[{id,name,lat,lng,rank,top}], focus:[id…], keepView } 를 보낸다.
-   · 가까운 핀은 「n곳」 묶음으로 모은다 — 확대할수록 화면 거리가 벌어져 저절로 풀린다(규칙은 map-places.js clusterPoints 한 곳)
-   · 묶음이 아닌 핀: 상위 10곳은 번호 핀 · 나머지는 작은 점 · 정문은 이름표 하나
+   · 가까운 핀은 숫자 동그라미로 모은다 — 확대할수록 화면 거리가 벌어져 저절로 풀린다(규칙은 map-places.js clusterPoints 한 곳)
+   · 지도 위엔 순위를 쓰지 않는다(12-01 지시 — 순위는 목록·시트에만) · 한 곳은 모두 같은 핀 · 정문은 이름표 하나
    · 핀을 누르면 { type:'pick', ids:[id] } · 묶음을 누르면 { type:'pick', ids:[묶음 가게들] } + 두 단계 확대 → 앱이 그 자리 가게 목록을 아래 판에 띄운다
    🔴 같은 출처의 부모만 믿는다(origin + source 확인) · 글자는 textContent 로만 넣는다.
    🔴 열쇠(MAP_CONFIG.naverClientId)가 비면 아무것도 싣지 않는다(앱도 이때는 이 페이지를 띄우지 않는다). */
@@ -9,7 +9,8 @@
   'use strict';
   var ORIGIN = location.origin;
   var id = (typeof MAP_CONFIG !== 'undefined' && MAP_CONFIG && MAP_CONFIG.naverClientId) || '';
-  var CLUSTER_PX = 38;   // 이 화면 거리(px) 안의 핀은 묶는다 — 번호 핀 지름(26) + 여유
+  var CLUSTER_PX = 38;   // 이 화면 거리(px) 안의 핀은 묶는다 — 핀 폭(24) + 여유
+  var LABEL_ZOOM = 17;   // 이만큼 확대하면 핀 옆에 가게 이름
   var map = null, markers = [], pending = null, gateMarker = null, data = null, idleHooked = false;
 
   function post(msg) { if (window.parent && window.parent !== window) window.parent.postMessage(msg, ORIGIN); }
@@ -36,20 +37,24 @@
       var lead = c.lead.p, pos = new N.LatLng(lead.lat, lead.lng);
       var ids = c.members.map(function (m) { return m.id; });
       var sel = ids.some(function (x) { return focus.indexOf(x) >= 0; });
-      var node, size, z;
-      if (c.members.length > 1) {
-        node = el('clu' + (sel ? ' is-sel' : ''), c.members.length + '곳'); size = 34; z = 300;
-      } else if (lead.top) {
-        node = el('mk' + (sel ? ' is-sel' : ''), String(lead.rank)); size = sel ? 32 : 26; z = 200 - (lead.rank || 0);
+      /* 네이버 지도처럼 — 지도 위엔 순위를 쓰지 않는다(순위는 아래 목록·가게 시트에만)
+         · 겹친 곳: 숫자만 든 동그라미(확대해도 겹쳐 있으면 계속 숫자) · 한 곳: 모두 같은 핀 · 크게 확대하면 이름표 */
+      var n = c.members.length, node, w, h, ax, ay, z;
+      if (n > 1) {
+        var d = n >= 100 ? 44 : n >= 10 ? 38 : 32;
+        node = el('clu' + (sel ? ' is-sel' : ''), String(n)); w = h = d; ax = d / 2; ay = d / 2; z = 300 + n;
       } else {
-        node = el('dot'); size = 9; z = 10;
+        node = el('pin' + (sel ? ' is-sel' : ''));
+        node.appendChild(el('pin-head'));
+        if (zoom >= LABEL_ZOOM || sel) node.appendChild(el('pin-name', lead.name));
+        w = 24; h = 30; ax = 12; ay = 30; z = sel ? 400 : 100;
       }
-      var w = c.members.length > 1 ? Math.max(34, 18 + String(c.members.length).length * 8 + 14) : size;
-      var m = new N.Marker({ position: pos, map: map, title: c.members.length > 1 ? c.members.length + '곳' : lead.name, zIndex: z,
-        icon: { content: node.outerHTML, anchor: new N.Point(w / 2, size / 2) } });
+      node.style.width = w + 'px'; node.style.height = h + 'px';
+      var m = new N.Marker({ position: pos, map: map, title: n > 1 ? n + '곳' : lead.name, zIndex: z,
+        icon: { content: node.outerHTML, anchor: new N.Point(ax, ay) } });
       N.Event.addListener(m, 'click', function () {
         post({ type: 'pick', ids: ids });
-        if (c.members.length > 1 && map.getZoom() < 19) {
+        if (n > 1 && map.getZoom() < 19) {
           if (typeof map.morph === 'function') map.morph(pos, map.getZoom() + 2);
           else { map.setCenter(pos); map.setZoom(map.getZoom() + 2); }
         }

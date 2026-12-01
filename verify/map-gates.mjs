@@ -207,6 +207,11 @@ export async function runMapGates(eq) {
   eq('  지도 페이지는 Referer 를 끄지 않는다(네이버가 서비스 URL 을 Referer 로 확인)', /name="referrer" content="no-referrer"/.test(mh), false);
   eq('  🔴 화면이 로봇 특징을 「학생 리뷰」·「후기」라 부르지 않는다 · 「리뷰 n건에서 모은 특징」', [/학생 ?리뷰|재학생 리뷰|후기/.test(cm), /에서 모은 특징/.test(cm)], [false, true]);
   eq('  홈을 그릴 때 부른다 · 지도는 같은 출처의 말만 듣는다', [/renderHomeMap\(\)/.test(app), /e\.origin !== MAP_FRAME_ORIGIN/.test(cm), /e\.origin !== ORIGIN/.test(read('map-frame.js'))], [true, true, true]);
+  { /* 12-01 지시 — 지도 위엔 순위가 없다(네이버처럼 겹친 곳은 숫자만 · 한 곳은 같은 핀) · 순위는 목록·시트에만 */
+    const mf = read('map-frame.js');
+    const body = mf.slice(mf.indexOf('function render()'), mf.indexOf('function place('));
+    eq('  지도 표식에 순위 글자가 없다 · 묶음은 숫자만 · 한 곳은 같은 핀', [/lead\.rank|String\([^)]*rank/.test(body), /members\.length \+ '곳'\)|String\(n\) \+/.test(body), /el\('clu'[^;]*String\(n\)\)/.test(body), /lead\.top/.test(body), /el\('pin'/.test(body)], [false, false, true, false, true]);
+  }
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
   eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /return mapEnabled\(\) && /.test(cm)], [true, true, true]);
   eq('  지도 Client ID 자리가 있다(비면 지도 칸 없이 목록만 · Secret 은 두지 않는다)', [/naverClientId/.test(read('map-config.js')), /secret/i.test(read('map-config.js').replace(/Client Secret 은 여기 넣지 않는다/, ''))], [true, false]);

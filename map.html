@@ -14,11 +14,13 @@
   <style>
     html, body, #map { margin: 0; width: 100%; height: 100%; }
     body { background: #f6f4f0; font-family: Pretendard, -apple-system, system-ui, sans-serif; }
-    .mk { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #191713; color: #fff; font-size: 12.5px; font-weight: 800; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); border: 2px solid #fff; box-sizing: border-box; }
-    .mk.is-sel { width: 32px; height: 32px; background: #8a6a1f; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #8b857b; border: 1.5px solid #fff; box-sizing: border-box; }
-    .clu { display: flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px; background: #27508f; color: #fff; font-size: 12.5px; font-weight: 800; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); border: 2px solid #fff; box-sizing: border-box; white-space: nowrap; }
-    .clu.is-sel { background: #191713; }
+    .clu { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #27508f; color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); border: 2px solid #fff; box-sizing: border-box; }
+    .clu.is-sel { background: #1b3a6b; box-shadow: 0 0 0 3px rgba(39, 80, 143, 0.35); }
+    .pin { position: relative; box-sizing: border-box; }
+    .pin-head { position: absolute; left: 2px; top: 0; width: 20px; height: 20px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #27508f; border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+    .pin-head::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; }
+    .pin.is-sel .pin-head { background: #e8483b; }
+    .pin-name { position: absolute; left: 26px; top: 1px; white-space: nowrap; font-size: 12px; font-weight: 700; color: #191713; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 2px #fff; }
     .gate { padding: 3px 7px; border-radius: 999px; background: #fff; color: #191713; font-size: 11.5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); white-space: nowrap; }
   </style>
 </head>
