@@ -119,6 +119,40 @@
      "why": "공모 주제·접수 기간·참가 대상·상금·일정·주최 등을 담은 공모전 홍보 포스터입니다."
     }
    ]
+  },
+  "act-0ljoov3": {
+   "at": "2026-12-01",
+   "docs": [
+    {
+     "file": "text-797c67e4b18344ae",
+     "attach": null,
+     "hash": "797c67e4b18344ae",
+     "role": "content",
+     "formStart": "",
+     "why": "행사 일정·프로그램·오픈 챌린지 안내가 담긴 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-0dw5tte": {
+   "at": "2026-12-01",
+   "docs": [
+    {
+     "file": "text-117c00847ca6d698",
+     "attach": null,
+     "hash": "117c00847ca6d698",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 일시·장소·주제·주최를 안내하는 포스터입니다."
+    },
+    {
+     "file": "text-c06988598e3b6320",
+     "attach": null,
+     "hash": "c06988598e3b6320",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 세부 일정(프로그램)을 안내하는 읽는 글입니다."
+    }
+   ]
   }
  },
  "updatedAt": "2026-12-01"
