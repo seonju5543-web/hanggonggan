@@ -265,6 +265,8 @@ export async function runMapGates(eq) {
     eq('  나란히 묻기: 차례 그대로 · 동시에 n 개까지만 · 4개(초당 10번 아래 — 시작 간격 110ms)', [po, peak, R.SEARCH_PARALLEL], [[50, 10, 30, 20, 40], 2, 4]);
     /* 12-01 셋째 실행 — 하루 한도(429)가 차서 숭실대가 꼬리표 빈 파일로 덮이고 1,140번이 헛걸음 · 지난 정문이 「교육대학원」·「별관」으로 이어져 옴 */
     eq('  건물 이름은 정문이 아니다(교육대학원·법학전문대학원·별관) · 학교·캠퍼스 이름은 정문', ['인하대학교 교육대학원', '부산대학교 법학전문대학원', '한국방송통신대학교 별관', '인하대학교', '건국대학교 서울캠퍼스'].map(R.isBuildingName), [true, true, true, false, false]);
+    /* 12-02 실행: 경기대 → 서울 「사회교육원」 · 방송대 → 「안양시학습관」 · 중앙대 → 「적십자간호대학」이 정문으로 뽑혔다 */
+    eq('  딸린 기관(사회교육원·학습관·지역대학·간호대학)도 정문이 아니다 · 지역 이름이 든 학교·캠퍼스는 정문', ['경기대학교 사회교육원', '한국방송통신대학교 안양시학습관', '한국방송통신대학교 서울지역대학', '중앙대학교 적십자간호대학', '서울교육대학교', '경기대학교 수원캠퍼스'].map(R.isBuildingName), [true, true, true, true, false, false]);
     eq('  한 학교 검색이 2% 넘게(그리고 5번 넘게) 실패하면 그 파일은 안 쓴다', [R.tooManyFails(800, 5), R.tooManyFails(800, 17), R.tooManyFails(100, 6), R.tooManyFails(800, 16)], [false, true, true, false]);
     const st4 = JSON.parse(fs.readFileSync(stP, 'utf8'));
     st4.schools['홍익대학교'] = { checkedAt: '2027-01-01', v: R.COLLECT_V - 1 };

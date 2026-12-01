@@ -68,7 +68,7 @@ export function searchNames(school, alias = {}) {
   return [...new Set([a, short].filter(Boolean))];
 }
 /** 학교 안 건물·딸린 기관 이름인가 — 정문으로 쓰지 않는다(12-01 인하대·경기대·부경대 「교육대학원」 · 부산대 「법학전문대학원」 · 방송대 「별관」이 지난 정문으로 이어져 왔다) */
-export function isBuildingName(name) { return /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육|별관|분관/.test(String(name || '').replace(/\s+/g, '')); }
+export function isBuildingName(name) { return /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육|교육원|학습관|지역대학|간호대학|연수원|별관|분관/.test(String(name || '').replace(/\s+/g, '')); }
 /** 정문 고르기 — 지역 검색 「학교 이름」 결과 중 대학 분류 · 이름이 학교와 똑같은 곳이 먼저 ·
     「○○캠퍼스」는 학교 이름에 캠퍼스가 들어 있을 때만(11-30 상명대학교 → 천안캠퍼스를 집었다 · 본교는 서울) */
 export function pickGate(items, school, { allowCampus = false } = {}) {
