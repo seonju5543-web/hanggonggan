@@ -27940,6 +27940,212 @@
     "10. 문의처: KAI사업본부 (070-4649-5281, 부재시 이메일 문의)"
    ],
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-oardid323695menuno200318",
+   "name": "서울 국가근로장학 2026-2 동계방학 중 충원인원 모집 안내(~12/8(화)까지)",
+   "boardTitle": "서울 국가근로장학 2026-2 동계방학 중 충원인원 모집 안내(~12/8(화)까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「국가근로」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2026-12-08",
+   "deadlineFrom": "게시판 요약 · ~12/8",
+   "period": "접수 ~2026-12-08",
+   "summary": "경희대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "경희대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-01",
+   "attachments": [
+    {
+     "name": "2026-2학기_동계방학_국가근로장학_근로지_안내.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=6503d741005a4d7aad6396516cc62b90&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323695",
+   "sourceKind": "auto",
+   "applyPortal": "인포21",
+   "applyPortalSource": "- 인포 21 신청(~ 2026년 12월 8일(화)까지)",
+   "applyPortalFrom": "공고 원문",
+   "eligibilityLines": [
+    "<지원자격>",
+    "1. 2026-2학기 국가근로장학금 신청기간 내 국가근로장학을 신청한 학생",
+    "2. 현재 국가근로를 진행하고 있는 학생은 신청 불가",
+    "3. 2026-2학기 학적변동자 ( 휴학생, 제적 등) 지원 불가",
+    "4. 한국장학재단 학자금 지원구간 1~9구간 학생만 지원 가능 (10구간 학생 지원 불가)",
+    "<근로기간>",
+    "2026-2학기 : 2026. 12. 22.(월) ~ 2027. 2. 21.(일)",
+    "2026-2학기 졸업자(졸업유예생): 2026. 12. 22.(월) ~ 2027. 2. 12.(금)",
+    "*선발 후 근로지 담당자와 협의하여 근로기간 조정 가능",
+    "* 2027년 2월 졸업예정자는 2027년 2월 12일까지 근무 가능, 이후 근로장학금은 지급하지 않음",
+    "<지원방법>",
+    "- 인포 21 신청(~ 2026년 12월 8일(화)까지)",
+    "- 첨부파일을 참고하여 근로를 희망하는 부서(기관)를 1순위부터 3순위까지 작성 (최대 3곳만 작성 가능)",
+    "- 희망 근로기관 미기재 시 선발 대상에서 제외됨"
+   ],
+   "excerpts": [
+    "1. 2026-2학기 국가근로장학금 신청기간 내 국가근로장학을 신청한 학생"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-oardid323693menuno200318",
+   "name": "공통 [창업교육센터] 2026-2학기 스타트업(StartUp)장학 신청 안내(~12/31)",
+   "boardTitle": "공통 [창업교육센터] 2026-2학기 스타트업(StartUp)장학 신청 안내(~12/31)",
+   "type": "교외",
+   "kindEvidence": [
+    "본문 「본교 장학」"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2026-12-31",
+   "deadlineFrom": "게시판 요약 · ~12/31",
+   "period": "접수 ~2026-12-31",
+   "summary": "경희대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "경희대학교"
+   },
+   "documents": [
+    "신청서",
+    "증빙서류(PDF)",
+    "재학증명서",
+    "성적증명서",
+    "개인정보 수집·이용 동의서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-01",
+   "attachments": [],
+   "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323693",
+   "sourceKind": "auto",
+   "openDate": "2026-12-01",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "3. 지원대상",
+    "1) 서울캠퍼스 및 국제캠퍼스 학부 재학생 중 실적 인정기간 내 창업역량 실적 달성자",
+    "2) 본교 장학규정 제6호 충족자"
+   ],
+   "excerpts": [
+    "1. 신청기간: 2026. 12. 01.(화) ~ 2026. 12. 31.(목)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "exclusivity": {
+    "kind": "forbidden",
+    "scope": "external",
+    "raw": "※교내 타 장학금 수혜 실적은 중복 신청이 불가하오니 유의하시기 바랍니다."
+   },
+   "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-oardid323691menuno200318",
+   "name": "공통 2026-2학기 융합인재장학 신청 안내",
+   "boardTitle": "공통 2026-2학기 융합인재장학 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": null,
+   "listedAt": "2026-12-01",
+   "period": "접수 기간 원문 확인",
+   "summary": "경희대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "경희대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-01",
+   "attachments": [],
+   "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323691",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-ghaknoticedetail26767191",
+   "name": "(안성)칠장사 지역미래불자육성장학 장학생 선발 안내",
+   "boardTitle": "(안성)칠장사 지역미래불자육성장학 장학생 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "본문 「교내 장학」"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "100만원",
+   "amountValue": 1000000,
+   "deadline": "2026-12-06",
+   "deadlineFrom": "공고 원문 · 7. 신청기한 : ~12.6.( 일 ) 23:59 까지",
+   "period": "접수 ~2026-12-06",
+   "summary": "동국대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "동국대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-01",
+   "attachments": [],
+   "sourceUrl": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767191",
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "5. 지원 자격",
+    "① 2026 학년도 2 학기 재학생으로서 안성 , 평택 지역 주소지 또는 지역 고교 출신 학생",
+    "② 불교동아리 부원이거나 가입 예정 인 학생"
+   ],
+   "excerpts": [
+    "6. 신청방법 : [nDRIMS 접속 ] → [ 왼쪽상단 ] → [ 학생신청 ] 신청함",
+    "7. 신청기한 : ~12.6.( 일 ) 23:59 까지"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1000000,
+    "ratio": 0,
+    "min": 1000000,
+    "max": 1000000,
+    "raw": "3. 장학금 : 100 만원 ( 생활비성 ) ※ 타 불교계장학 이중수혜 불가 ( 동국건학장학 , 총무원장학 , 인서장학 , 불교청년지도자육성장학 , 월드머시코리아장학 , 지역미래불자육성장학 (2026 학년도 수혜자만 해당 , 152 회 ( 영캠프 ) 는 예외 ) 4. 선발 인원 : 10 명"
+   },
+   "amountFrom": "공고 원문",
+   "exclusivity": {
+    "kind": "forbidden",
+    "scope": "external",
+    "raw": "※ 타 불교계장학 이중수혜 불가"
+   },
+   "exclusivityFrom": "공고 원문"
   }
  ]
 }
