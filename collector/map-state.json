@@ -277,24 +277,24 @@
    "v": 2
   },
   "충북대학교": {
-   "checkedAt": "2026-11-30",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 28,
-    "food": 47,
-    "bar": 30
+    "cafe": 48,
+    "food": 80,
+    "bar": 48
    },
-   "zones": 4,
-   "triedAt": "2026-12-01",
-   "why": "후보 없음 — 정문 「충북대학교」(36.62955,127.456014) · 네이버가 준 가게 0곳 중 범위(2500m) 밖 0 · 업종 안 맞음 0 · 좌표 없음 0"
+   "zones": 5,
+   "v": 2
   },
   "부경대학교": {
-   "checkedAt": "2026-11-30",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 22,
-    "food": 34,
-    "bar": 16
+    "cafe": 41,
+    "food": 73,
+    "bar": 29
    },
-   "zones": 4
+   "zones": 3,
+   "v": 2
   },
   "강원대학교": {
    "checkedAt": "2026-12-01",
@@ -306,85 +306,94 @@
    "zones": 3
   },
   "성신여자대학교": {
-   "checkedAt": "2026-11-30",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 43,
-    "food": 50,
-    "bar": 30
+    "cafe": 70,
+    "food": 80,
+    "bar": 44
    },
-   "zones": 5
+   "zones": 6,
+   "v": 2
   },
   "서울과학기술대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 46,
-    "food": 50,
-    "bar": 28
+    "cafe": 80,
+    "food": 80,
+    "bar": 56
    },
-   "zones": 6
+   "zones": 6,
+   "v": 2
   },
   "홍익대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 24,
-    "food": 50,
-    "bar": 28
-   },
-   "zones": 3
-  },
-  "전북대학교": {
-   "checkedAt": "2026-12-01",
-   "counts": {
-    "cafe": 15,
-    "food": 24,
-    "bar": 16
-   },
-   "zones": 2
-  },
-  "경희대학교": {
-   "checkedAt": "2026-12-01",
-   "counts": {
-    "cafe": 24,
-    "food": 26,
-    "bar": 17
-   },
-   "zones": 3
-  },
-  "한국외국어대학교": {
-   "checkedAt": "2026-12-01",
-   "counts": {
-    "cafe": 41,
-    "food": 48,
-    "bar": 29
-   },
-   "zones": 3
-  },
-  "서울대학교": {
-   "checkedAt": "2026-12-01",
-   "counts": {
-    "cafe": 35,
-    "food": 50,
-    "bar": 33
-   },
-   "zones": 4
-  },
-  "연세대학교": {
-   "checkedAt": "2026-12-01",
-   "counts": {
-    "cafe": 50,
-    "food": 50,
-    "bar": 50
-   },
-   "zones": 4
-  },
-  "고려대학교": {
-   "checkedAt": "2026-12-01",
-   "counts": {
-    "cafe": 50,
-    "food": 50,
+    "cafe": 48,
+    "food": 80,
     "bar": 39
    },
-   "zones": 6
+   "zones": 3,
+   "v": 2
+  },
+  "전북대학교": {
+   "checkedAt": "2026-12-02",
+   "counts": {
+    "cafe": 35,
+    "food": 47,
+    "bar": 30
+   },
+   "zones": 3,
+   "v": 2
+  },
+  "경희대학교": {
+   "checkedAt": "2026-12-02",
+   "counts": {
+    "cafe": 38,
+    "food": 57,
+    "bar": 27
+   },
+   "zones": 3,
+   "v": 2
+  },
+  "한국외국어대학교": {
+   "checkedAt": "2026-12-02",
+   "counts": {
+    "cafe": 58,
+    "food": 80,
+    "bar": 45
+   },
+   "zones": 3,
+   "v": 2
+  },
+  "서울대학교": {
+   "checkedAt": "2026-12-02",
+   "counts": {
+    "cafe": 53,
+    "food": 80,
+    "bar": 49
+   },
+   "zones": 4,
+   "v": 2
+  },
+  "연세대학교": {
+   "checkedAt": "2026-12-02",
+   "counts": {
+    "cafe": 80,
+    "food": 80,
+    "bar": 80
+   },
+   "zones": 4,
+   "v": 2
+  },
+  "고려대학교": {
+   "checkedAt": "2026-12-02",
+   "counts": {
+    "cafe": 80,
+    "food": 80,
+    "bar": 59
+   },
+   "zones": 6,
+   "v": 2
   },
   "고려대학교 세종캠퍼스": {
    "checkedAt": "2026-12-01",
