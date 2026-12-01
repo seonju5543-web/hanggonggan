@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
- "updatedAt": "2026-11-30",
- "count": 1635,
+ "updatedAt": "2026-12-01",
+ "count": 1644,
  "items": [
   {
    "title": "2027년 협성장학생 선발 안내",
@@ -98,6 +98,33 @@
    "bodyDeadlineText": "– 국가장학금은 반드시 매학기 신청 ( 서류제출 및 가구원동의 포함 ) 하여야 함 1. 국가장학금 신청기간 (1 차 ): 2026.11.24.(화) 9:00 ∼ 2027.1.7.(목) 18:00까지"
   },
   {
+   "title": "장학 2027년 (재)협성문화재단 신규 협성장학생 선발 안내(12/14 월~1/4 월)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2027%EB%85%84-%EC%9E%AC%ED%98%91%EC%84%B1%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8-%EC%8B%A0%EA%B7%9C-%ED%98%91%EC%84%B1%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EC%95%88%EB%82%B4&keyword=%EC%9E%A5%ED%95%99",
+   "attachments": [
+    {
+     "name": "붙임1-2027년-부산·울산·경남지역-고교출신-대학생-신규-협성장학생-선발계획안.pdf",
+     "url": "https://scatch.ssu.ac.kr/download.php?data=1iZBAEYP01G24N2v6wVl9s5jGa0smQ8%2B8HVba1YhOwKiKp0Ym%2FP%2FpR0dBOZOTbHzGy%2BTusAioC15PqvrQTvbsxbs3DXIE4tKW%2FpUOm6r2k1womwrRaZ7JOWe4mna7cDfG8LkTk%2BzaNXSSvySn8Zly00YpjfwP%2FOhGaDu4exlRkOG16Sz6i2jDdnI0B827KFg0b6IUwDFVKRIKisszzoXWcxdB%2BNq0cM%2FIWyTbgWZmMJaHeC46HVnVOwTk95DLU7HFUJSngaQ7n9O%2FmTHCXXTk3jWY6jDZ3Q6vhBFWb0DA9ZXd3MhgxxP3twKP%2BRfDlU2GTTq5aLn3ysuGpJyGsYzzjrQG0wqZlTjsGTDd0iGnjoKSqF1PhJc6M6ntvtCP2qcSNdMYq8sbSKuAF6ePx1QUw%3D%3D"
+    },
+    {
+     "name": "붙임1-1-2027년-건설근로자-자녀-대학생-신규-협성장학생-선발-계획안.pdf",
+     "url": "https://scatch.ssu.ac.kr/download.php?data=1iZBAEYP01G24N2v6wVl9s5jGa0smQ8%2B8HVba1YhOwKiKp0Ym%2FP%2FpR0dBOZOTbHzGy%2BTusAioC15PqvrQTvbs7hAnAYYHmum%2BtDrxvNvLI57ZW70CcaP03WEu4nAnB31YRfqD7f0o5NKEEt78CfXda7gkWrHmyTr7Bwtw0dnR3NQQqvgtzPKa7ZV30iTmpXcfi0iUz26YiYVBLISPY43vSmMyzN8nWqLt%2F0qrSEl%2F65wbi2B2YTv6q2l3SVlIKcVuOqLwLw2Ikhe6PkuC%2FIdbhMVtr34CUlKrE7ZKU9PC0JZdr22UoJCISWSYaad5UoeIEo%2FUfGaIjEObp%2F%2BP2Mf7xkHW1C1iu5EjS3%2Fzd6rlpY%3D"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "숭실대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "2027학년도 제14기 운해장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5#n-2027%ED%95%99%EB%85%84%EB%8F%84%20%EC%A0%9C14%EA%B8%B0%20%EC%9A%B4%ED%95%B4%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
    "title": "(재)한국농어촌희망재단 2027학년도 1학기 청년창업농장학금 장학생 선발 안내",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=171987&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
    "attachments": [
@@ -164,6 +191,15 @@
    "foundAt": "2026-11-30"
   },
   {
+   "title": "(재)협성문화재단 &#039;2027년 협성장학생&#039; 선발 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/220475/detailView.do?category=6",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "전북대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
    "title": "[교내][등록금]2026학년도 2학기 복지장학금 지급 안내(2026. 12. 3.(목) 18:00 이후)",
    "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1213300/artclView.do",
    "attachments": [],
@@ -182,6 +218,53 @@
    "foundAt": "2026-11-30"
   },
   {
+   "title": "2026학년도 2학기 국가근로장학금 희망근로기관 5차신청 및 선발안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12673/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": "신청기간 : 11.30.(월) ~ 12.01.(화 ) ( 기한 엄수 ) ※ 24 시간 신청 가능함 . 나 . 희망근로지 신청시 첨부된 엑셀자료의",
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-11-30",
+   "bodyDeadline": "2026-12-01",
+   "bodyDeadlineText": "가 . 희망근로지 5차신청기간 : 11.30.(월) ~ 12.01.(화 ) ( 기한 엄수 )"
+  },
+  {
+   "title": "[교외-1/4]2027학년도 협성문화재단 신규장학생(부산,울산,경남 고교출신&건설근로자 자녀) 선발 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MDUlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "[교외-1/4]2027학년도 협성문화재단 신규장학생(부산,울산,경남 고교출신&건설근로자 자녀) 선발 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do#n-%5B%EA%B5%90%EC%99%B8-1%2F4%5D2027%ED%95%99%EB%85%84%EB%8F%84%20%ED%98%91%EC%84%B1%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8%20%EC%8B%A0%EA%B7%9C%EC%9E%A5%ED%95%99%EC%83%9D(%EB%B6%80%EC%82%B0%2C%EC%9A%B8%EC%82%B0%2C%EA%B2%BD%EB%82%A8%20%EA%B3%A0%EA%B5%90",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "[입학에서 취업까지] [(재)협성문화재단] 2027년 협성장학생 선발 안내 (2026.12.14.(월) ~ 2027.01.04.(월))",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627422&pageUnit=10&searchCnd=WRTER&searchKrwd=%ec%9e%a5%ed%95%99&sf.pnos=1073&sf.pnos=888",
+   "attachments": [
+    {
+     "name": "（붙임1）2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://www.kyonggi.ac.kr/www/downloadBbsFile.do?atchmnflNo=990768"
+    },
+    {
+     "name": "（붙임1-1）2027 건설노동자 자녀 협성장학생 선발계획안.pdf",
+     "url": "https://www.kyonggi.ac.kr/www/downloadBbsFile.do?atchmnflNo=990769"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경기대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
    "title": "[인문캠퍼스-교내근로] 2026학년도 동계방학 인문캠퍼스 국가근로장학생 모집",
    "url": "https://www.mju.ac.kr/bbs/mjukr/145/237588/artclView.do",
    "attachments": [
@@ -192,6 +275,36 @@
    ],
    "deadlineHint": null,
    "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "2026-2학기 마일리지 장학금 일정 및 증빙서류 제출안내",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898279&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "attachments": [
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    },
+    {
+     "name": "(붙임1) 2026학년도 2학기 「마일리지 장학금」 신청안내.hwpx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=8684D448B3564AC2B8866F01EFBB4815_.hwpx&ogrfname=%28%EB%B6%99%EC%9E%841%29+2026%ED%95%99%EB%85%84%EB%8F%84+2%ED%95%99%EA%B8%B0+%E3%80%8C%EB%A7%88%EC%9D%BC%EB%A6%AC%EC%A7%80+%EC%9E%A5%ED%95%99%EA%B8%88%E3%80%8D+%EC%8B%A0%EC%B2%AD%EC%95%88%EB%82%B4.hwpx"
+    },
+    {
+     "name": "(붙임1) 2026학년도 2학기 「마일리지 장학금」 신청안내.hwpx",
+     "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898279&qidx=5233&cate=0&allboard=true&nowpage=1#n-(%EB%B6%99%EC%9E%841)%202026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%E3%80%8C%EB%A7%88%EC%9D%BC%EB%A6%AC%EC%A7%80%20%EC%9E%A5%ED%95%99%EA%B8%88%E3%80%8D%20%EC%8B%A0%EC%B2%AD%EC%95%88%EB%82%B4.hwpx"
+    }
+   ],
+   "deadlineHint": "제출기간 : '26. 12. 7.(월) ~ 12. 21.(월) ○ ′26년 2학기 증빙 인정기간 : ′26. 6. 23.(화) ～ ′26. 12",
+   "school": "서울과학기술대학교",
    "campus": "",
    "foundAt": "2026-11-30"
   },
@@ -238,6 +351,20 @@
    "foundAt": "2026-11-30",
    "bodyDeadline": "2027-01-04",
    "bodyDeadlineText": "1) 모집 정보 - 접수 기간: 2026년 12월 14일(월) ~ 2027년 1월 4일(월) (등기우편 마감일 도착분까지 인정)"
+  },
+  {
+   "title": "[에몬스] 2027년도 장학생 모집 안내",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=3004&bbsId=1083&nttSn=56029",
+   "attachments": [
+    {
+     "name": "에몬스 포스터.jpg (다운로드 : 21회)",
+     "url": "https://portal.snue.ac.kr/common/nttFileDownload.do?fileKey=39a05bf6f5dbceab34cedf72d35ebfb4&bbsId=1083"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2026년 12월 14일(월) 오전 0시 ~ 2027년 1월 8일(금) 오후 17시 2) 선발 발표 : 2027년 2월 10일(수)",
+   "school": "서울교육대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
   },
   {
    "title": "2027년 협성장학생 선발 안내",

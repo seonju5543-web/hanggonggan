@@ -387,6 +387,18 @@ function attachPdfRowsHtml(sch, atts) {
   }).join('');
 }
 
+/* 6-2 — 목록에서 빠진 공고의 AI 질문 답(profile.lineAnswers)을 지운다(match-engine pruneLineAnswers · 2026-12-01). 담아 둔 공고·신청 내역의 공고는 남긴다.
+   기기 안 정리라 saveState({ local: true }) — 학생이 고친 것으로 찍지 않는다. 장학 목록(loadRegistered)과 활동 목록(loadActivities)이 제 몫만 부른다 */
+function pruneAiAnswers(liveIds, mine) {
+  if (typeof pruneLineAnswers !== 'function' || !state.profile || !state.profile.lineAnswers) return;
+  /* 남기는 공고 — 담아 둔 것 · 신청 내역 · 휴지통(30일 안에 되살리면 그 공고의 답도 그대로여야 한다) */
+  const keep = [...(state.saved || []).map((x) => x && x.id), ...(state.applications || []).map((a) => a && a.id), ...(state.trash || []).map((t) => t && t.app && t.app.id)];
+  const next = pruneLineAnswers(state.profile.lineAnswers, { live: liveIds, keep, mine });
+  if (next === state.profile.lineAnswers) return;
+  state.profile.lineAnswers = next;
+  saveState({ local: true });
+}
+
 function loadRegistered() {
   return Promise.all([
     fetch('data/registered.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
@@ -405,6 +417,7 @@ function loadRegistered() {
       registeredList = typeof publishedList === 'function' ? publishedList(d.items || [], cardRead, null, cardFixes) : (d.items || []).filter((s) => !s.paidGate);
       dataFetchedAt = new Date();
       attachPrepTemplates(registeredList);
+      pruneAiAnswers((d.items || []).map((s) => s && s.id), (id) => !String(id).startsWith('act:'));   // 목록에서 빠진 공고의 AI 질문 답 정리(거르기 전 원본 목록으로)
     })
     .catch(() => { if (appsData.registered !== 'ok') appsData.registered = 'fail'; /* 오프라인 등 — 신청 내역이 '못 받음'으로 말한다 */ })
     /* 🔴 **성공이든 실패든 여기를 지난다** — 못 받아 왔을 때도 화면을 한 번 다시 그려야

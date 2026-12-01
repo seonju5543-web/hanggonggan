@@ -49,7 +49,7 @@ export function loadFormEngine({ profile = null } = {}) {
   `;
   const epilogue = `
     return { FORM_TEMPLATES, formAutoVal, formQuestionsHtml, renderFormDoc, formDocFullHtml,
-             FORM_DAYS, buildPrepTemplate,
+             FORM_DAYS, buildPrepTemplate, aiDocFor: (typeof aiDocFor === 'function' ? aiDocFor : null),
              planFormQuestions: (typeof planFormQuestions === 'function' ? planFormQuestions : null),
              formAutoKey: (typeof formAutoKey === 'function' ? formAutoKey : null),
              formAnswerFor: (typeof formAnswerFor === 'function' ? formAnswerFor : null) };

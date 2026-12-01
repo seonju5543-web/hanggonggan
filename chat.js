@@ -464,6 +464,7 @@ function chatAnswerMyApps() {
     };
   }
   const rows = apps.map((a) => {
+    if (String(a.id).startsWith('act:')) return null;   // 활동 신청(6-2)은 「준비한 장학금」에 세지 않는다
     const sch = chatSafe(() => findSch(a.id), null);
     if (!sch) return null;
     const step = chatSafe(() => APP_STEPS[effectiveStep(a, sch)], '준비 완료');

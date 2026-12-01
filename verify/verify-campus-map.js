@@ -2,7 +2,8 @@
    화면 모양은 11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고 … 처음부터 보이게 하지 말고" 그대로.
    무엇을 재나
      ① 홈 — 그림 칸 줄에 「학교 주변」 칸 하나(옛 홈 구역 없음) · 가게 파일이 없으면(404) 칸이 없다
-     ② 지도 화면 — 누르면 화면 가득 · 위에 뒤로 + 갈래 칩 · 지도(열쇠가 있으면 map.html) · 목록 판은 접힌 채 1위 카드 하나 → 머리를 누르면 전부(공고 카드 한 벌 · 상위 10곳만 「n위」 · 구역 칩)
+     ② 지도 화면 — 누르면 화면 가득 · 위에 뒤로 + 갈래 칩 · 지도(열쇠가 있으면 map.html) · 아래 판은 낮게 시작해 손가락으로 끌어 올린다(11-30 · 「목록 보기」 단추 없음)
+        · 지도 핀·묶음을 누르면 그 자리 가게만 아래 판에 · 「전체 보기」로 되돌린다
      ③ 성인 잠금(결정 3) — 출생 연도가 없거나 미성년이면 술집 칩이 잠겨 눌러도 목록이 안 바뀐다
      ④ 가게 시트 — 절 차례: 재학생 의견(비어 있으면 비었다고만) → 리뷰에서 모은 특징(근거 수 · 발췌 · 원글 링크) → 기본 정보(네이버 지도 링크)
         🔴 「학생 리뷰」·「후기」라고 부르지 않는다(결정 1) · 내리면 지도 화면이 그대로 · 뒤로를 누르면 홈
@@ -56,7 +57,7 @@ async function fresh(browser, profile, mode) {
   if (mode !== 'off') await page.route('**/map-config.js*', (route) => route.fulfill({ status: 200, contentType: 'application/javascript', body: `const MAP_CONFIG = { enabled: true, naverClientId: '${mode === 'key' ? 'TEST' : ''}' };` }));
   /* 열쇠가 있는 판 — 진짜 네이버 대신 받은 핀 수만 적는 지도 페이지(앱과 지도 사이 말 주고받기를 잰다) */
   if (mode === 'key') await page.route('**/map.html*', (route) => route.fulfill({ status: 200, contentType: 'text/html',
-    body: '<!doctype html><body><script>addEventListener("message",function(e){if(e.origin!==location.origin)return;var d=e.data||{};if(d.type==="places")document.body.dataset.pins=String(d.places.filter(function(p){return p.top}).length);});parent.postMessage({type:"ready"},location.origin);<\/script></body>' }));
+    body: '<!doctype html><body><script>addEventListener("message",function(e){if(e.origin!==location.origin)return;var d=e.data||{};if(d.type==="places"){document.body.dataset.pins=String(d.places.filter(function(p){return p.top}).length);document.body.dataset.focus=String((d.focus||[]).length);}});parent.postMessage({type:"ready"},location.origin);<\/script></body>' }));
   await page.route(`**/${MY_FILE}*`, (route) => (mode === '404'
     ? route.fulfill({ status: 404, body: 'no' })
     : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIXTURE) })));
@@ -86,12 +87,42 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.waitForTimeout(600);
     eq('  지도에 상위 10곳을 번호 핀으로 보낸다', await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins), '10');
     let cards = await panelCards(page);
-    eq('  목록 판은 접힌 채 — 1위 카드 하나 · 머리 「카페 상위 10곳 · 목록 보기」', [cards, await page.$eval('#map-view .map-panel-head', (h) => h.innerText.replace(/\s+/g, ' ').trim())], [[{ rank: '1위', name: '시험카페0' }], '카페 상위 10곳 목록 보기']);
-    eq('  하위 칩은 판을 접어 둬도 보인다(판 맨 위)', await page.$$eval('#map-view .map-panel .map-sub', (els) => els.map((e) => e.textContent)), ['전체', '유명디저트']);
-    await page.click('#map-view [data-map-panel]');
+    const snap = () => page.$eval('#map-view .map-panel', (p) => p.dataset.snap);
+    const headTxt = () => page.$eval('#map-view .map-panel-head', (h) => h.innerText.replace(/\s+/g, ' ').trim());
+    /* 손가락 끌기 — TouchEvent 로(CLAUDE.md 「시트는 전부 아래로 쓸어 닫는다 · 회귀는 TouchEvent 로」) · ms 가 짧으면 빠른 튕김 */
+    const drag = (dy, ms) => page.evaluate(async ({ dy, ms }) => {
+      const el = document.querySelector('#map-view .map-panel .card-list');
+      const r = el.getBoundingClientRect(), x = r.left + 30, y0 = Math.min(r.top + 20, innerHeight - 40);
+      const fire = (type, yy) => { const t = new Touch({ identifier: 1, target: el, clientX: x, clientY: yy }); el.dispatchEvent(new TouchEvent(type, { touches: type === 'touchend' ? [] : [t], changedTouches: [t], bubbles: true, cancelable: true })); };
+      fire('touchstart', y0);
+      for (let i = 1; i <= 8; i++) { await new Promise((res) => setTimeout(res, ms / 8)); fire('touchmove', y0 + dy * i / 8); }
+      fire('touchend', y0 + dy);
+      await new Promise((res) => setTimeout(res, 350));
+    }, { dy, ms });
+    eq('  아래 판은 낮게 시작 · 「목록 보기·지도 크게」 단추 없음 · 머리 「카페 상위 10곳」 · 카드는 14곳 다 그려 둔다(끌어 올리면 바로 보이게)',
+      [await snap(), await headTxt(), cards.length, cards[0]], ['peek', '카페 상위 10곳', 14, { rank: '1위', name: '시험카페0' }]);
+    eq('  하위 칩은 낮게 둬도 보인다(판 맨 위)', await page.$$eval('#map-view .map-panel .map-sub', (els) => els.map((e) => e.textContent)), ['전체', '유명디저트']);
+    await drag(-250, 800);
+    eq('  목록을 천천히 위로 밀면 판이 따라 올라와 가까운 단계(중간)에 선다', await snap(), 'half');
+    await drag(-250, 100);
+    eq('  빠르게 위로 튕기면 다음 단계(높게)', await snap(), 'full');
+    await drag(220, 800);
+    eq('  높게에서 목록 맨 위일 때 아래로 당기면 판이 내려온다(중간)', await snap(), 'half');
+    await page.mouse.move(195, 760); await page.mouse.wheel(0, 120); await page.waitForTimeout(400);
+    eq('  마우스 휠로도 한 단계씩(아래로 굴리면 올라옴)', await snap(), 'full');
+    await page.click('#map-view [data-map-grip]'); await page.waitForTimeout(350);
+    eq('  손잡이를 누르면 한 단계씩 — 높게에서 누르면 맨 아래로', await snap(), 'peek');
+    /* 지도에서 핀·묶음을 누른 것처럼 — 지도 페이지 안에서 부모에게 말을 보낸다 */
+    const frame = page.frames().find((f) => /map\.html/.test(f.url()));
+    await frame.evaluate(() => parent.postMessage({ type: 'pick', ids: ['p-cafe-0', 'p-cafe-2', 'p-cafe-zzz'] }, location.origin));
     await page.waitForTimeout(400);
     cards = await panelCards(page);
-    eq('  머리를 누르면 펼친다 — 공고 카드 한 벌로 14곳 · 상위 10곳만 「n위」', [cards.length, cards.filter((x) => x.rank).length, cards[10].rank], [14, 10, '']);
+    eq('③ 핀·묶음을 누르면 그 자리 가게만 아래 판에(모르는 id 는 버림) · 순위는 원래 순위 · 판이 중간까지 올라옴 · 지도엔 고른 핀 표시 · 가게 시트는 바로 안 열림',
+      [await headTxt(), cards.map((x) => x.rank + ' ' + x.name), await snap(), await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.focus), await page.$eval('#detail-sheet', (e) => e.classList.contains('show'))],
+      ['이 위치 2곳 전체 보기', ['1위 시험카페0', '3위 시험카페2'], 'half', '2', false]);
+    await page.click('#map-view [data-map-unpick]'); await page.waitForTimeout(300);
+    cards = await panelCards(page);
+    eq('  「전체 보기」를 누르면 다시 카페 상위 목록', [await headTxt(), cards.length], ['카페 상위 10곳', 14]);
     const subs = () => page.$$eval('#map-view .map-panel .map-sub', (els) => els.map((e) => e.textContent + (e.classList.contains('active') ? '*' : '')));
     eq('  하위 칩 — 가게가 있는 칩만(이 표본의 카페는 베이커리 업종만 근거가 있다) · 처음엔 전체', await subs(), ['전체*', '유명디저트']);
     const look = async () => page.$eval('#map-view', (m) => {
@@ -113,7 +144,7 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.click('#map-view [data-map-sub=""]');
     await page.waitForTimeout(300);
     eq('  전체를 누르면 다시 14곳', (await panelCards(page)).length, 14);
-    eq('  구역은 칩 줄이 아니라 「구역 전체 ▾」 하나(펼친 판에서만) · 하위 칩 줄 안 오른쪽', [await page.$$eval('#map-view [data-map-zone]', (e) => e.length), await page.$eval('#map-view .map-subs .map-zone-pick > span', (e) => e.textContent.trim())], [0, '구역 전체']);
+    eq('  구역은 칩 줄이 아니라 「구역 전체 ▾」 하나 · 하위 칩 줄 안 오른쪽', [await page.$$eval('#map-view [data-map-zone]', (e) => e.length), await page.$eval('#map-view .map-subs .map-zone-pick > span', (e) => e.textContent.trim())], [0, '구역 전체']);
     await page.selectOption('#map-view [data-map-zone-select]', 'st:홍대입구역');
     await page.waitForTimeout(300);
     eq('  구역 칩 — 그 구역 가게만 · 지도도 그 구역만', [(await panelCards(page)).length, await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.pins)], [7, '5']);
@@ -128,7 +159,7 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     eq('  원글 링크·네이버 지도 링크는 새 탭', [links.some(([h, tg]) => h === 'https://blog.example/late' && tg === '_blank'), links.some(([h, tg]) => /^https:\/\/map\.naver\.com\/p\/search\//.test(h) && tg === '_blank')], [true, true]);
     await page.evaluate(() => dismissSheet());
     await page.waitForTimeout(700);
-    eq('  내리면 지도 화면이 그대로(같은 구역 · 펼친 판)', [await page.$eval('#map-view', (m) => m.hidden), (await panelCards(page)).length], [false, 7]);
+    eq('  내리면 지도 화면이 그대로(같은 구역)', [await page.$eval('#map-view', (m) => m.hidden), (await panelCards(page)).length], [false, 7]);
     await page.click('#map-view [data-map-close]');
     await page.waitForTimeout(300);
     eq('  뒤로를 누르면 홈 · 페이지 오류 없음', [await page.$eval('#map-view', (m) => m.hidden), !(await page.$eval('#screen-home', (s) => s.hidden)), errors], [true, true, []]);
@@ -139,7 +170,7 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
   {
     const { page, errors, ctx } = await fresh(browser, { ...base, birthYear: 2003 });
     await openMap(page);
-    eq('⑤ 지도 칸 없음 · 목록 14곳이 펼쳐진 채 · 오류 없음', [await page.$('#map-frame') === null, (await panelCards(page)).length, errors], [true, 14, []]);
+    eq('⑤ 지도 칸 없음 · 판은 중간 높이로 · 목록 14곳 · 오류 없음', [await page.$('#map-frame') === null, await page.$eval('#map-view .map-panel', (p) => p.dataset.snap), (await panelCards(page)).length, errors], [true, 'half', 14, []]);
     await ctx.close();
   }
 

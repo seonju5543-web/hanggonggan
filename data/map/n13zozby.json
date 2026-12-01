@@ -1,0 +1,5283 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "부산대학교",
+ "key": "n13zozby",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "부산대학교 법학전문대학원",
+  "address": "부산광역시 금정구 부산대학로63번길 2",
+  "lat": 35.236921,
+  "lng": 129.078539
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 35.236921,
+   "lng": 129.078539,
+   "dist": 0
+  },
+  {
+   "id": "st:장전역",
+   "name": "장전역",
+   "lat": 35.238117,
+   "lng": 129.088114,
+   "dist": 880
+  }
+ ],
+ "counts": {
+  "cafe": 18,
+  "food": 33,
+  "bar": 16
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "p1t1dubp",
+    "name": "유일무이 카페",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 금정구 부산대학로 62-1 1, 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.231754,
+    "lng": 129.084525,
+    "dist": 791,
+    "desc": "",
+    "reviews": {
+     "blog": 83332,
+     "cafe": 337249,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 2,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
+      "q": [
+       {
+        "text": "있어요 #유일무이 #유일무이카페 #유일무이디저트카페 #유일무이케이크맛집 #동탄카페 #동탄추천카페 #동탄카페맛집 #동탄디저트카페 #동탄디저트카페…",
+        "url": "https://blog.naver.com/hyunk9539/224483805576",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "이벤트도 꼭 챙기세요 네이버 영수증 리뷰를 남기시면 우유 아이스크림을 무료로 받을 수 있어요 #동탄카페 #동탄호수공원카페 #송동카페 #2동탄카…",
+        "url": "https://blog.naver.com/cacao78_/224476710347",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "동탄호수공원 카페 주차 가능한 동탄 디저트 맛집",
+        "url": "https://blog.naver.com/wnsml1208/224411875702",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#목요일아침 #목요일오전 #동탄카페 #동탄호수공원카페 #카페유일무이 #동탄유일무이 #동탄브런치 #동탄샌드위치 #에그마요루꼴라샌드위치 #동탄트리…",
+        "url": "https://blog.naver.com/qlstnwjd/224492979930",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "동탄 유일무이 카페 방문 후기｜결혼기념일에 가족들과 다녀온 솔",
+        "url": "https://blog.naver.com/jjaeaem/224410079725",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "동탄유일무이 #카페유일무이동탄호수공원 #카페유일무이 #2동탄카페 #2동탄카페추천 #2동탄디저트추천 #동탄데이트 #동탄데이트코스 #동탄가볼만한곳…",
+        "url": "https://blog.naver.com/h_0_n_g/224399816888",
+        "date": "2026-09-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "내돈내산ㅣ대전 원신흥동 카페 도프ㅣ늦게까지하는 카페 유일무이",
+        "url": "https://blog.naver.com/ryong1se/224486306820",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간",
+        "url": "https://cafe.naver.com/nobmc/191698",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 35,
+      "fit": 17,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1bg0e34",
+    "name": "소사베이커리",
+    "category": "카페,디저트>베이커리",
+    "address": "부산광역시 금정구 금정로119번길 14 1F",
+    "tel": "",
+    "link": "https://smartstore.naver.com/sosabakery",
+    "lat": 35.235481,
+    "lng": 129.086708,
+    "dist": 759,
+    "desc": "",
+    "reviews": {
+     "blog": 8879,
+     "cafe": 100264,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 9,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "[부산 카페] 파운드케이크가 맛있는 부산대 카페 '소사베이커리' 내",
+        "url": "https://blog.naver.com/eatandride_/224498681193",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 얼마 전 강남 신세계백화점 스위트파크 팝업 스토어에서 발견한 파운드케이크 맛집",
+        "url": "https://blog.naver.com/wldud2357/224426425402",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 디저트 맛집 소사베이커리",
+        "url": "https://blog.naver.com/msj132/224470681491",
+        "date": "2026-11-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 33,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "phd9nz7",
+    "name": "의정서",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 금정구 부산대학로38번길 21 1층 카페 의정서",
+    "tel": "",
+    "link": "https://www.instagram.com/uijeongseo_",
+    "lat": 35.232154,
+    "lng": 129.087262,
+    "dist": 953,
+    "desc": "",
+    "reviews": {
+     "blog": 77224,
+     "cafe": 18032,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 14,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산대 카페 추천 : 무화과 디저트 맛집 의정서",
+        "url": "https://blog.naver.com/lloskomjoll/224485450967",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대 카페] 부산대 디저트 맛집 '의정서'",
+        "url": "https://blog.naver.com/qwerbeg/224485779804",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "오느른 부산대 디저트 맛집인 ‘카페 의정서’에 다녀왔는데요 부산 금정구 부산대학로38번길 21 1층",
+        "url": "https://blog.naver.com/ekdl6398/224483915469",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 31,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p16roebx",
+    "name": "스타벅스 부산대정문점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 금정구 부산대학로64번길 12 (장전동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.232144,
+    "lng": 129.084499,
+    "dist": 758,
+    "desc": "",
+    "reviews": {
+     "blog": 1165,
+     "cafe": 86,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 48,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 4,
+      "q": [
+       {
+        "text": "대학생",
+        "url": "https://blog.naver.com/about_hyundai/224436204968",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "주말임에도 불구하고 개강전이라 그런지 공부하는 대학생들이 아주 많았답니다",
+        "url": "https://blog.naver.com/preppik/224394239116",
+        "date": "2026-08-29",
+        "src": "블로그"
+       },
+       {
+        "text": "주로 대학생들이 즐비인는것을 볼 수 있다",
+        "url": "https://cafe.naver.com/cooklog/52422",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부산대 스타벅스 카공 | 신메뉴 밀크 캬라멜라떼 리뷰",
+        "url": "https://blog.naver.com/wheregy0910/224249624936",
+        "date": "2026-04-12",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 정문쪽 카페는 카공족뿐ㅋㅋ 벽자리에서 창가자리로 옮겼는데 뷰가 아쉽 ㅜ 대부분이",
+        "url": "https://blog.naver.com/scarletfirstvn/224208303582",
+        "date": "2026-03-08",
+        "src": "블로그"
+       },
+       {
+        "text": "NC 백화점 앞에 있는 스타벅스 부산대 정문점을 추천합니다 학교 앞 카페라 카공하는 사람도 많고",
+        "url": "https://cafe.naver.com/koredunewspaper/193",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "그래서 또 만원주고 충전했다 ㅋㅋㅋㅋ 이제 만원 충전해야 되는구나 예전엔",
+        "url": "https://blog.naver.com/sesirlis/224147986519",
+        "date": "2026-01-15",
+        "src": "블로그"
+       },
+       {
+        "text": "당충전은 부대정문점에서",
+        "url": "https://cafe.naver.com/smartys/533149",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 가고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 21,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pciwvoc",
+    "name": "모모후",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 금정구 금정로52번길 46",
+    "tel": "",
+    "link": "http://momohuu.com",
+    "lat": 35.228773,
+    "lng": 129.088592,
+    "dist": 1286,
+    "desc": "",
+    "reviews": {
+     "blog": 9514,
+     "cafe": 2338,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 34,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "부산대 \" 모모후 \" 글 / 사진 \"소희로그\" 오늘은 부산대에서 붕어빵을 만들 수 있는 카페가 있다고 하여 부산대 모모후 후기 ㄱㄱ #부산대맛…",
+        "url": "https://blog.naver.com/s__01002/224469843526",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대디저트 맛집 모모후",
+        "url": "https://blog.naver.com/kimseeun85/224471952160",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "일본 감성 가득한 디저트 맛집",
+        "url": "https://blog.naver.com/jjungmany_/224476246116",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대 이색 데이트 붕어빵 만들기 일본 갬성 카페 모모후 추천",
+        "url": "https://blog.naver.com/s__01002/224469843526",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대맛집 #부산대카페 #부산대디저트 #디저트맛집 #모모후 #부산대푸딩 #붕어빵만들기 #부산대데이트 #부산대카페추천",
+        "url": "https://blog.naver.com/juuu27/224462835619",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 29,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "piqrk4h",
+    "name": "몽벨쉘터 부산대점",
+    "category": "카페,디저트>베이커리",
+    "address": "부산광역시 금정구 금정로52번길 3-10 1층, 2층",
+    "tel": "",
+    "link": "http://www.montbellshelter.co.kr",
+    "lat": 35.229647,
+    "lng": 129.086744,
+    "dist": 1100,
+    "desc": "",
+    "reviews": {
+     "blog": 1459,
+     "cafe": 8,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 37,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "카페예요 #몽벨쉘터 #부산대카페 #몽벨쉘터부산대점 #부산대브런치 #부산대몽벨쉘터 #부산대브런치카페 #부산대데이트 #부산대맛집 #부산카페 #부산…",
+        "url": "https://blog.naver.com/hdj7uspq/224478109283",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대브런치카페 #몽벨쉘터 #몽벨쉘터부산대점 #부산대카페 #부산대브런치 #부산대베이커리카페 #부산대에그타르트 #부산대데이트 #장전동카페",
+        "url": "https://blog.naver.com/junee201/224431804482",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "쑥라떼 추천 방문 : 카페 데이트",
+        "url": "https://blog.naver.com/hakong0909/224483258390",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "공간 #부산대카페 #부산대카페추천 #부산대맛집 #부산대디저트 #부산대디저트맛집 #부산대빵집 #부산대베이커리 #부산대베이커리카페 #부산대역카페 …",
+        "url": "https://blog.naver.com/yeah_juicy/224457644059",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "디저트맛집 '몽벨쉘터 부산대점'",
+        "url": "https://blog.naver.com/mina3153/224452968534",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 디저트 맛집 '몽벨쉘터'에 다녀왔어요 (●'◡'●) 유럽풍느낌이랄까 외관도 되게 이쁘더라구요~",
+        "url": "https://blog.naver.com/mj84318431/224473555468",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 25,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1gd859a",
+    "name": "보노베리 부산대본점",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 금정구 장전온천천로 67-1 1. 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/bonoberry2016/",
+    "lat": 35.231033,
+    "lng": 129.088817,
+    "dist": 1140,
+    "desc": "",
+    "reviews": {
+     "blog": 1255,
+     "cafe": 13,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 40,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 15,
+      "q": [
+       {
+        "text": "안녕하세요 알라에요 오늘은 부산대에 있는 디저트 맛집을 소개하려고 왔어요 타르트 및 조각케이크 맛집으로 이미 많이 알려진 이곳은 보노베리 부산…",
+        "url": "https://blog.naver.com/sweets3811/224483219466",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 디저트 맛집 보노베리 부산대 본점｜10년 넘은 과일타르트",
+        "url": "https://blog.naver.com/merryenjoy_/224414063488",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 금정구] 부산대 디저트 맛집 보노베리｜ 딸기 생크림 케이크",
+        "url": "https://blog.naver.com/jeon11_06/224491044821",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "커피와 함께 맛있는 디저트를 즐기고 싶다면 보노베리에 방문해 보세요 #부산대보노베리 #부산대데이트 #부산대카페 #장전동맛집 #부산대디저트 #부…",
+        "url": "https://blog.naver.com/juuu27/224436533862",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "자신 있게 추천드려요 ✨ #부산대카페 #부산대보노베리 #보노베리본점 #부산대디저트 #후르츠에끌레어 #커피쉐이크 #부산타르트맛집 #부산대역카페 …",
+        "url": "https://blog.naver.com/jionlyou/224408757167",
+        "date": "2026-09-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 23,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1nqfueg",
+    "name": "어벤더치 부산대본점",
+    "category": "음식점>카페,디저트>카페",
+    "address": "부산광역시 금정구 장전온천천로 45",
+    "tel": "",
+    "link": "http://www.avendutch.com/",
+    "lat": 35.229101,
+    "lng": 129.089097,
+    "dist": 1294,
+    "desc": "",
+    "reviews": {
+     "blog": 237,
+     "cafe": 18,
+     "latest": "2026-08-20"
+    },
+    "studentPosts": 46,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "광고#협찬#어벤커피#어벤더치#어벤어른#어벤쟁이#카페서포터즈#더치커피#콜드블루#대외활동#홍보#커피프랜차이즈#가성비 #맛#아딸#아이스크림#대외활동…",
+        "url": "https://blog.naver.com/rlawl0175/222736135996",
+        "date": "2022-05-17",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대역 카페 가성비 깡패 어벤더치 내돈내산 방문후기",
+        "url": "https://blog.naver.com/postmealdiary/224133069853",
+        "date": "2026-01-03",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 가성비 최고 아메리카노 맛집 어벤더치 내돈내산 아메리카",
+        "url": "https://blog.naver.com/tweety2806/223470645119",
+        "date": "2024-06-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 5,
+      "q": [
+       {
+        "text": "주말 10:00-22:00 어벤더치는 제가 대학생 시절 때 빠져버렸던 카페 프렌차이즈 중 하나입니다",
+        "url": "https://blog.naver.com/borihost/223199177156",
+        "date": "2023-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[카페폴인] 어벤더치커피 대학생 서포터즈 어벤쟁이 5기 모집 (~10/20)",
+        "url": "https://cafe.naver.com/outcampus/680248",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "[대외활동] 어벤더치커피 대학생 서포터즈 어벤쟁이 5기 모집",
+        "url": "https://cafe.naver.com/allcontests/26075",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[부산] 부산대 공부하기 좋은 카페/이야기하기 좋은 카페 _ 어벤더치",
+        "url": "https://blog.naver.com/duckzu/222044785713",
+        "date": "2020-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[어벤더치 부산대본점]방문 :카공하기 좋은 카페",
+        "url": "https://blog.naver.com/csmcp9902/222914101938",
+        "date": "2022-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 부산대 공부하기 좋은 가성비 카페 어벤더치",
+        "url": "https://blog.naver.com/allyou8968/223055449679",
+        "date": "2023-03-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대 조용한카페 어벤더치 부산대본점",
+        "url": "https://blog.naver.com/peachtrain999/223907517358",
+        "date": "2025-06-22",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋㅋㅋㅋㅋㅋㅋㅋ #부산대카페 #부산대카페추천 #부산대카페가볼만한곳 #부산대조용한카페 #부산대스터디카페 #부산대공부하기좋은카페 #금정구카페추천…",
+        "url": "https://blog.naver.com/050505yeon/222880201806",
+        "date": "2022-09-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "2층에서 마주 보이는 부산대역 부산대에 아이와 데이트 나왔다가 집에 들어가기 아쉬워서 지하철 타러 가던 길에 어벤더치 부산대본점에 들렀다",
+        "url": "https://blog.naver.com/ashe486/224384133183",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대역카페 #부산대맛집내돈내산 #부산대카페 #어벤더치 #어벤더치부산대본점 #부산대가성비카페 #부산대맛집 #부산대카페추천 #부산여행 #부산대…",
+        "url": "https://blog.naver.com/postmealdiary/224133069853",
+        "date": "2026-01-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 6,
+      "fit": 23,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p14ga8g3",
+    "name": "스타벅스 부산대역점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 금정구 장전로12번길 64 1~4층 (장전동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.230522,
+    "lng": 129.088694,
+    "dist": 1165,
+    "desc": "",
+    "reviews": {
+     "blog": 4001,
+     "cafe": 700,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 47,
+    "zone": "st:장전역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 27,
+      "fit": 0,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pmlumwt",
+    "name": "코코몽키즈랜드 NC백화점부산대점",
+    "category": "키즈카페,실내놀이터",
+    "address": "부산광역시 금정구 부산대학로63번길 2 NC백화점 부산대점 5층",
+    "tel": "",
+    "link": "",
+    "lat": 35.232158,
+    "lng": 129.083962,
+    "dist": 723,
+    "desc": "",
+    "reviews": {
+     "blog": 852,
+     "cafe": 33,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 48,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "코코몽 키즈랜드 부산점은 주말인데도 앉을 자리가 많아서 아이들 노는 동안 편하게 쉴 수 있었던 점이 큰 장점이었어요 ☕️ 다양한 역할놀이",
+        "url": "https://blog.naver.com/ptkrl1030/224430346156",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "생각했던거 보다 넓어서 괜찮았어요",
+        "url": "https://cafe.naver.com/happyhaeundae/321144",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#부산키즈카페추천 #부산실내놀이터 #코코몽키즈랜드NC백화점부산대점 #부산대키즈카페 #부산아이와가볼만한곳 #부산키즈카페 #여름방학가볼만한곳 #부…",
+        "url": "https://blog.naver.com/seome_/224354060033",
+        "date": "2026-07-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 코코몽키즈랜드 데이트 추천",
+        "url": "https://cafe.naver.com/secretcontessa/156906",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 18,
+      "fit": 6,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1vbewi6",
+    "name": "화이트펜슬 스터디카페 부산대점",
+    "category": "스터디카페",
+    "address": "부산광역시 금정구 금정로60번길 24 6층",
+    "tel": "",
+    "link": "https://www.instagram.com/whitepencil___busandae",
+    "lat": 35.229506,
+    "lng": 129.08748,
+    "dist": 1157,
+    "desc": "",
+    "reviews": {
+     "blog": 145,
+     "cafe": 10,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 34,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "#화이트펜슬 #부산대화이트펜슬 #부산대역화이트펜슬 #화이트펜슬스터디카페 #부산대스터디카페 #부산대역스터카페 #부산대역24시스터디 #부산대역24…",
+        "url": "https://blog.naver.com/equilibriumpoint/222837156337",
+        "date": "2022-08-02",
+        "src": "블로그"
+       },
+       {
+        "text": "카페가 화이트펜슬 스터디카페 부산대점인데요 잠시 소개합니다 부산대 화이트펜슬 '프리미엄 스터디카페'는 24시간 365일 운영되는 곳으로",
+        "url": "https://blog.naver.com/sja-0691/223127474414",
+        "date": "2023-06-13",
+        "src": "블로그"
+       },
+       {
+        "text": "5천원으로 즐기는 나만의 24시간 공부 아지트",
+        "url": "https://blog.naver.com/swsm0107/222358930922",
+        "date": "2021-05-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "조용합니다 ^^ 카페존 입니다",
+        "url": "https://blog.naver.com/whitepencil_busandae/223379031561",
+        "date": "2024-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "스터디카페는 조용하고 공부하기 좋은 화이트펜슬 스터디카페 부산",
+        "url": "https://blog.naver.com/hirosie/223127189993",
+        "date": "2023-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "부산스터디카페 조용해서 공부잘되는 화이트펜슬 스터디카페 부산",
+        "url": "https://blog.naver.com/red258011/223126930094",
+        "date": "2023-06-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "'부산대스터디룸'",
+        "url": "https://hotel-iu.tistory.com/6171",
+        "date": "2024-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "^^ 화장실은 깨끗히 사용 부탁드립니다 스터디룸 공간 입니다",
+        "url": "https://blog.naver.com/whitepencil_busandae/223379031561",
+        "date": "2024-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "주얼리-셜록홈즈 부산대점,코드네임101 화이트펜슬스터디카페 사상터미널점-이스케이프헤라 턴연기뮤지컬학원-이스케이프홀릭 신나는 마녀(타로샵)-부산…",
+        "url": "https://cafe.naver.com/escaperoomcafe/160364",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "외부음식 취식도 가능하고 노트북으로",
+        "url": "https://blog.naver.com/whitepencil_busandae/223379031561",
+        "date": "2024-03-10",
+        "src": "블로그"
+       },
+       {
+        "text": "스터디카페는 조용하고 공부하기 좋은 화이트펜슬 스터디카페 부산",
+        "url": "https://blog.naver.com/hirosie/223127189993",
+        "date": "2023-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대 카페] 카공",
+        "url": "https://blog.naver.com/davidhms/224245405544",
+        "date": "2026-04-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 조용하다는 글이 많아요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 2,
+      "fit": 24,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pnvrnj",
+    "name": "스타벅스 금정구청DT점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 금정구 중앙대로 1730 (부곡동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.238812,
+    "lng": 129.093004,
+    "dist": 1330,
+    "desc": "",
+    "reviews": {
+     "blog": 382,
+     "cafe": 66,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 7,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "맛있는 거라도 먹으면서 해야죠 #스타벅스 #스타벅스금정구청DT점 #금정구청DT점 #금정구카페 #부산카페 #부산카공 #금정구카공 #스타벅스디카페…",
+        "url": "https://blog.naver.com/chltndus613/224427265786",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ --- #스타벅스금정구청DT점 #스타벅스금정구청 #금정구카페 #부산금정구카페 #부산스타벅스 #부산대카페 #부산대카페추천 #금정구청카페 #…",
+        "url": "https://blog.naver.com/chltndus613/224397205611",
+        "date": "2026-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "노트북은 혼자 공부중^^ #아이스슈크림말차라떼 #스타벅스 #코지하우스 #파스타 #새우토마토파스타 #캐리커처 #자원봉사 #금정구자원봉사",
+        "url": "https://blog.naver.com/shart5928/224279441309",
+        "date": "2026-05-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[부산 금정구 카페] 넓고 편해서 자주 가는 스타벅스 금정구청 DT점",
+        "url": "https://blog.naver.com/chltndus613/224397205611",
+        "date": "2026-09-01",
+        "src": "블로그"
+       },
+       {
+        "text": "금정구청dt점은 처음 가봤는데 1층2층 주차장이 따로있어서 주차하기가 너무 좋았어요 매장안이 생각보다 넓어서 좋았어요 공부하는 사람이 다른곳들…",
+        "url": "https://cafe.naver.com/homeple/1663",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "데이트코스",
+        "url": "https://blog.naver.com/asimofe/224411677352",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 23일 전국 음식점 1,056곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이…",
+        "url": "https://blog.naver.com/newtable77/224450896789",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 12,
+      "fit": 13,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1nvznkx",
+    "name": "빈스에스프레소 본점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 금정구 금정로 59-7 빈스에스프레소",
+    "tel": "",
+    "link": "https://smartstore.naver.com/beansespresso",
+    "lat": 35.229993,
+    "lng": 129.085804,
+    "dist": 1014,
+    "desc": "",
+    "reviews": {
+     "blog": 340,
+     "cafe": 66,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 16,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "장전동] 부산대 카공 카페 빈스에스프레소 본점",
+        "url": "https://blog.naver.com/airhandle/224481502146",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 앞 공부하기 좋은 조용한 카페 빈스에스프레소 본점",
+        "url": "https://blog.naver.com/auskbbbv/223569269024",
+        "date": "2024-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대 빈스에스프레소] 카공하기 좋은 부산대 카페 | 금정구 카페",
+        "url": "https://blog.naver.com/takeionme/224222936489",
+        "date": "2026-03-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산대 앞 공부하기 좋은 조용한 카페 빈스에스프레소 본점",
+        "url": "https://blog.naver.com/auskbbbv/223569269024",
+        "date": "2024-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대카공 #부산대카페추천 #부산대카페 #부산대정문 #부산대정문카페 #부산대공부카페 #부산대카공카페 #빈스에스프레소 #빈스에스프레소본점 #부…",
+        "url": "https://blog.naver.com/jlovehoiks/223833137576",
+        "date": "2025-04-14",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 공부 카페 암묵적으로 조용한 대형 빈스에스프레소 본점",
+        "url": "https://blog.naver.com/ggooxxoo/223348518780",
+        "date": "2024-02-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 10,
+      "fit": 14,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "ptk353b",
+    "name": "이흥용과자점 부산대직영점",
+    "category": "카페,디저트>베이커리",
+    "address": "부산광역시 금정구 부산대학로63번길 30 이흥용과자점",
+    "tel": "",
+    "link": "https://blog.naver.com/bakery1995/224222312545",
+    "lat": 35.230316,
+    "lng": 129.083985,
+    "dist": 885,
+    "desc": "",
+    "reviews": {
+     "blog": 925,
+     "cafe": 18,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 33,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pog8suf",
+    "name": "보드게임카페 레드버튼 부산대점",
+    "category": "스포츠,오락>보드카페",
+    "address": "부산광역시 금정구 금정로 75 3층",
+    "tel": "",
+    "link": "https://www.instagram.com/official_redbutton/",
+    "lat": 35.231486,
+    "lng": 129.086362,
+    "dist": 933,
+    "desc": "",
+    "reviews": {
+     "blog": 327,
+     "cafe": 53,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 44,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "❤️ #부산대놀거리 #부산대레드버튼 #부산대보드게임카페 #부산대데이트",
+        "url": "https://blog.naver.com/genius_eun/224486106212",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 놀거리] 부산대 보드게임카페 추천 | 부산대 데이트코스 | 레",
+        "url": "https://blog.naver.com/stdim/224456686615",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 놀거리 | 데이트 코스로 완벽한 보드게임카페 레드버튼 부",
+        "url": "https://blog.naver.com/tpdmsskd/224423360851",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "프라이빗하게 게임을 즐기기 딱 좋더라고요 청결도",
+        "url": "https://blog.naver.com/tpdmsskd/224423360851",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 보드게임카페 레드버튼｜깔끔한 룸에서 즐기는 이색 데이트",
+        "url": "https://blog.naver.com/merryenjoy_/224419665111",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "프라이빗룸",
+        "url": "https://blog.naver.com/jinigo365/224358602581",
+        "date": "2026-07-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "하고 싶거나 단체 모임이 있을 때 저는 항상 레드버튼을 가는데 신상 게임도 주기적으로 업데이트 되고 있는 부산대점으로 가시는 걸 추천드려요",
+        "url": "https://blog.naver.com/my0ong/224304409313",
+        "date": "2026-06-03",
+        "src": "블로그"
+       },
+       {
+        "text": "이후에는 레드버튼에 와서 보드게임을 했어여 인원이 많아서 그런지 시간가는줄 모르겠더라구여 뱅이랑",
+        "url": "https://cafe.naver.com/gametarbucks/5970",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 8,
+      "fit": 9,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p146jgij",
+    "name": "쏘쏘사라다 부산대본점",
+    "category": "카페,디저트>베이커리",
+    "address": "부산광역시 금정구 장전로12번길 19 1층, 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/soso_sarada/",
+    "lat": 35.228748,
+    "lng": 129.087695,
+    "dist": 1232,
+    "desc": "",
+    "reviews": {
+     "blog": 595,
+     "cafe": 23,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 50,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "가성비 좋고 디저트 간식 으로도 너무 좋은 부산대 맛집 쏘쏘사라다에 방문했어요 부산 부산대 맛집 쏘쏘사라다 부산대본점 고로케 사라다빵 ■영업시…",
+        "url": "https://blog.naver.com/tkfkd7723/224431089527",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 쏘쏘사라다 부산대본점에서 US PORK 신메뉴가 출시했다고해서 방문했어요 가성비 좋은 사라다빵과 샌드위치 베이커리 전문점이예요 요즘 어…",
+        "url": "https://blog.naver.com/jny0885/224405391272",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 가성비갑",
+        "url": "https://blog.naver.com/minjjos/224446116889",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 16,
+      "fit": 3,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1bznzd1",
+    "name": "브런치앤디너 테라비 부산대점",
+    "category": "브런치카페",
+    "address": "부산광역시 금정구 장전로20번길 28 브런치앤디너 테라비 부산대점",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/terrab__pnu",
+    "lat": 35.229382,
+    "lng": 129.087371,
+    "dist": 1160,
+    "desc": "",
+    "reviews": {
+     "blog": 481,
+     "cafe": 2,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 7일 전국 음식점 455곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224467951116",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "연인과 데이트하기 좋은 브런치 맛집 / 브런치앤디너",
+        "url": "https://blog.naver.com/dnjsljtl6/224378986470",
+        "date": "2026-08-15",
+        "src": "블로그"
+       },
+       {
+        "text": "[남포동 맛집] 분위기가 너무 좋아 데이트하기 좋은 브런치 파스타",
+        "url": "https://blog.naver.com/1987__12/224411636640",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 14,
+      "fit": 3,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1c9tfdt",
+    "name": "티앤북스 부산대본점",
+    "category": "음식점>북카페",
+    "address": "부산광역시 금정구 부산대학로 29 네오스퀘어 4층 티앤북스부산대",
+    "tel": "",
+    "link": "https://www.instagram.com/teanbookspnu",
+    "lat": 35.2308,
+    "lng": 129.088023,
+    "dist": 1098,
+    "desc": "",
+    "reviews": {
+     "blog": 225,
+     "cafe": 4,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 34,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "부산대 실내 데이트 티앤북스 부산대본점",
+        "url": "https://blog.naver.com/mystery03/224493624222",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "햇살가득 따뜻하게 실내 만화 데이트 부산대주차카페- 티앤북스 부",
+        "url": "https://blog.naver.com/ijubree/224488238187",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산] 부산대 데이트 장소 추천 / 부산대 카공 카페 / 부산대 만화카",
+        "url": "https://blog.naver.com/9gongryong/224456715373",
+        "date": "2026-10-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "부산대 만화 카페ㅣ티앤북스 부산대본점 카공 주차",
+        "url": "https://blog.naver.com/belove712/224485897765",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산] 부산대 데이트 장소 추천 / 부산대 카공 카페 / 부산대 만화카",
+        "url": "https://blog.naver.com/9gongryong/224456715373",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 데이트 가족 놀거리 만화책 북카페 만화카페 카공 음료 맛집",
+        "url": "https://blog.naver.com/nyaaaaam_/224498316083",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 4,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p69vfpl",
+    "name": "모시모시 부산대점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "부산광역시 금정구 금강로 271-5 1층 모시모시",
+    "tel": "",
+    "link": "https://blog.naver.com/bnu_mosimosi",
+    "lat": 35.232348,
+    "lng": 129.084979,
+    "dist": 775,
+    "desc": "",
+    "reviews": {
+     "blog": 3346,
+     "cafe": 128,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 50,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "T 15시 ~ 16시 30분 (주말제외) 라스트오더 21시 부산대 초밥 맛집 모시모시 부산대점 푸짐한 구성에 가성비까지 좋은 스시 맛집 모시모…",
+        "url": "https://blog.naver.com/byulho_mom/224496662733",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "버섯 넘 맛있어요 우동면도 쫄깃쫄깃 짭조름하니 제 스타일이에요오 세트 메뉴는 가격도 저렴하구 입에서 녹아요 녹아",
+        "url": "https://cafe.naver.com/gongnamdae/219",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "부산대맛집 가성비 좋은 초밥집 모시모시",
+        "url": "https://cafe.naver.com/enjoypusan/78679",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "T 15시 ~ 16시 30분 (주말제외) 라스트오더 21시 부산대 초밥 맛집 모시모시 부산대점 푸짐한 구성에 가성비까지 좋은 스시 맛집 모시모…",
+        "url": "https://blog.naver.com/byulho_mom/224496662733",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "초밥 사시미 알밥까지 푸짐한",
+        "url": "https://blog.naver.com/powermom1010/224431009708",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "스시 조합으로 푸짐하게 즐길 수 있는 곳이에요 부산대 근처 데이트 코스나 맛있는 스시집을 찾으신다면 모시모시 부산대점 추천드려요 #모시모시 #…",
+        "url": "https://blog.naver.com/xmnkee0607/224448162475",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "예약 가능 오늘은",
+        "url": "https://blog.naver.com/s2eun_9397/224442618089",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대에는 정말 4~5년만에 가본거였어요 부산에 20년을 살며 부산대는 2번째갔답니다 부산대 정문 근처에 위치해있는 모시모시 12시 예약해서 …",
+        "url": "https://cafe.naver.com/blogerstyle/463",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학생때 가던 맛집 이젠 아이",
+        "url": "https://blog.naver.com/bareuge2424/224491278817",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 시절에도 정말 자주갔고 지금도 생각나는 스시맛집입니다",
+        "url": "https://cafe.naver.com/phonemarket0/12173",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 24,
+      "fit": 20,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pglqhjm",
+    "name": "황금 양꼬치",
+    "category": "중식>양꼬치",
+    "address": "부산광역시 금정구 장전로12번길 31 1층 101호",
+    "tel": "",
+    "link": "https://www.instagram.com/g_o_l_d_sheep",
+    "lat": 35.229113,
+    "lng": 129.087925,
+    "dist": 1217,
+    "desc": "",
+    "reviews": {
+     "blog": 46249,
+     "cafe": 5274,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "B세트는 일반 양꼬치 10개에 매운꼬치 10개 구성이라서 양이 아주 푸짐합니다 돌리고~ 돌리고~~ 돌리고",
+        "url": "https://blog.naver.com/eflowne/224481554468",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "꼬치세트 주문하면 2명이서 적당히 배부르다 정도의 양이었어요",
+        "url": "https://blog.naver.com/oh_log_/224459338771",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[평택] 고덕 양꼬치 훠궈 무한리필 황금훠궈 내돈내산 리뷰",
+        "url": "https://blog.naver.com/0537jjh/224425694405",
+        "date": "2026-09-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "인천중식맛집 #연수동맛집 #연수동가성비맛집 #연수동양꼬치 #연수동중식 #연수동중식맛집 #연수동중식당 #연태고량주 #연맥 #연맥황금비율 #연맥레…",
+        "url": "https://blog.naver.com/hm5463/224497736419",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "조금더 저렴한 거는 1만5000원대",
+        "url": "https://cafe.naver.com/severking/24128",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 76,
+     "parts": {
+      "pop": 31,
+      "fit": 14,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pw3orhq",
+    "name": "버거킹 부산대점",
+    "category": "양식>햄버거",
+    "address": "부산광역시 금정구 금정로 66",
+    "tel": "",
+    "link": "",
+    "lat": 35.230448,
+    "lng": 129.086531,
+    "dist": 1022,
+    "desc": "",
+    "reviews": {
+     "blog": 2286,
+     "cafe": 4630,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 49,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "여기가 가성비도 좋고 맛있는 수제버거맛집이더라구요 그래서 또 재방문해서 안먹어본 메뉴를 먹으려 왔어요 ㅎㅎ 부산대학요 부산은행 사거리에서 조금…",
+        "url": "https://cafe.naver.com/tekken1shot/595",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "205867 가성비 짱서브폰 갤럭시 A31 75",
+        "url": "https://cafe.naver.com/joonggonara/1138730369",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "197764 가성비굿 갤럭시 점프2_10만원 ⁉️",
+        "url": "https://cafe.naver.com/joonggonara/1137344259",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#부산대버거킹 #버거킹부산대점 #부산대맛집 #부산대햄버거 #부산대햄버거맛집 #장전동맛집 #장전동햄버거 #부산대혼밥 #부산대간식 #부산대점심 #…",
+        "url": "https://blog.naver.com/mejusexy/224497625847",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "볼까요~ 버거킹 부산대점입니다 2층으로 되어있는데 1층은 2인석이나 1인석이 많았어요 2층은 2",
+        "url": "https://blog.naver.com/seong020208/224376643484",
+        "date": "2026-08-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 29,
+      "fit": 14,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1fhz5vh",
+    "name": "수림식당 부산대점",
+    "category": "중식>중식당",
+    "address": "부산광역시 금정구 금강로 286",
+    "tel": "",
+    "link": "http://instagram.com/surim_kitchen_pnu",
+    "lat": 35.233525,
+    "lng": 129.085788,
+    "dist": 759,
+    "desc": "",
+    "reviews": {
+     "blog": 3340,
+     "cafe": 155,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 49,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부산대 가성비 맛집 시골통돼지볶음 부산대점 통돼지구이 통돼지찌",
+        "url": "https://blog.naver.com/dlsehf3693/224444104877",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "수림식당 부산대점 후기｜부산대 가성비 맛집 찾는다면",
+        "url": "https://blog.naver.com/heojung89/224148003706",
+        "date": "2026-01-15",
+        "src": "블로그"
+       },
+       {
+        "text": "중식당가면 4-5만원하는 거 여기선 만원대로 겟ㅎ 중식으로 부산대 가성비 맛집 찾으신다면 수림식당 부산대점 강추",
+        "url": "https://blog.naver.com/hitto1227/224240858752",
+        "date": "2026-04-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부산대 맛집 수림식당 부산대점 동파육덮밥 혼밥 후기",
+        "url": "https://blog.naver.com/mynewwid/224454869985",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "키오스크로 간편하게 주문할 수 있고 혼밥세트도 준비되어 있어 혼밥은 물론",
+        "url": "https://blog.naver.com/wjddk20200/224439372252",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대맛집] 바삭한 가지튀김이 있는 \"수림식당\" 부산대 혼밥가능",
+        "url": "https://blog.naver.com/wase_da/224437020267",
+        "date": "2026-10-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "저기 사람들 줄서있는 곳이 바로 식당입니다 ㅎㅎ 왠맘하면 웨이팅이 있어요 ㅠ-ㅠ 맛집은 맛집인가 보네오 ☺️ 메뉴는",
+        "url": "https://cafe.naver.com/abenb/102343",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "제가 간곳이 본점이구2호점은 부산대에 있는데 거긴 웨이팅이 많타구해서본점으로",
+        "url": "https://cafe.naver.com/secretcontessa/100157",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 25,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p9ke52w",
+    "name": "톤쇼우",
+    "category": "음식점>일식>돈가스",
+    "address": "부산광역시 금정구 금강로 247-10",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/tonshou",
+    "lat": 35.230411,
+    "lng": 129.084262,
+    "dist": 891,
+    "desc": "",
+    "reviews": {
+     "blog": 64907,
+     "cafe": 5261,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 10,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 35,
+      "q": [
+       {
+        "text": "[톤쇼우 광안점] 100번대 웨이팅 시간",
+        "url": "https://blog.naver.com/alsdld000/224490632120",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 남포동 맛집｜톤쇼우 남포점 캐치테이블 웨이팅",
+        "url": "https://blog.naver.com/pbang-dyoung/224490250231",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "'톤쇼우 광안점' 일요일 기준 11시에 캐치테이블 웨이팅으로 150번째였는데 오후 4시10분정도에 입장",
+        "url": "https://blog.naver.com/ekdud2850/224492696282",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "한달전쯤 톤쇼우 광안점으로 예약해서 언제 5월 16일이 오나 싶었는데",
+        "url": "https://cafe.naver.com/valkor/230895",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "주변에서 너무 추천을 많이해서 아침일찍 캐치테이블로 예약했어요",
+        "url": "https://cafe.naver.com/hkct/1077772",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 33,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pp8gt94",
+    "name": "부산대 카츠안",
+    "category": "음식점>일식>돈가스",
+    "address": "부산광역시 금정구 금정로 59-8 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/katsu_ann__/?hl=ko",
+    "lat": 35.230127,
+    "lng": 129.085815,
+    "dist": 1004,
+    "desc": "",
+    "reviews": {
+     "blog": 1110,
+     "cafe": 66,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 49,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "#부산대맛집 #부산대카츠안 #카츠안 #부산대돈까스 #부산대돈까스맛집 #부산대점심 #부산대저녁 #부산대웨이팅맛집 #부산대가성비맛집 #금정구맛집 …",
+        "url": "https://blog.naver.com/twobinpapa1004/224496419474",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "✔️ 꼬소한 치즈카츠 맛집을 찾으시는분 ✔️ 부산대 점심 맛집을 찾으시는분 ✔️ 부산대 가성비",
+        "url": "https://blog.naver.com/songhui_i/224471239316",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "추천해요 :) 부산대 가성비 맛집 #부산대맛집 #부산대돈까스 #부산대돈까스맛집 #카츠안 #카츠안부산대점 #부산대역맛집 #부산대점심 #부산대혼밥…",
+        "url": "https://blog.naver.com/pizzahyemin/224497190813",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부산대 혼밥하기 좋은 돈까스 맛집 카츠안 평일 저녁 후기",
+        "url": "https://blog.naver.com/intraveling/224485846217",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 혼밥 맛집 카츠안 등심카츠",
+        "url": "https://blog.naver.com/smlek00/224488579643",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "추천해요 :) 부산대 가성비 맛집 #부산대맛집 #부산대돈까스 #부산대돈까스맛집 #카츠안 #카츠안부산대점 #부산대역맛집 #부산대점심 #부산대혼밥…",
+        "url": "https://blog.naver.com/pizzahyemin/224497190813",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부산대 돈까스 카츠안에서 등심카츠 먹고 온 날 점심시간엔 늘 웨이팅이 길어서 그동안은 엄두를 못 냈던 곳이에요 등심카츠는 10,000원 철망 …",
+        "url": "https://blog.naver.com/jam2song/224481914094",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 맛집 카츠안 저녁 방문 솔직",
+        "url": "https://blog.naver.com/twobinpapa1004/224496419474",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "기타 대학가라 대기가 많을 수 있어요",
+        "url": "https://cafe.naver.com/busanzumma/285678",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "쫄순 등 곁들여 먹기 좋은 조합의 메뉴들 푸짐하게 먹을 수 있고",
+        "url": "https://blog.naver.com/my_go5rae/224335360536",
+        "date": "2026-07-03",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 횟집 칼맛나는 푸짐한 횟집 가을방어",
+        "url": "https://blog.naver.com/pibi2000/224457996645",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 18,
+      "fit": 21,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pmhxgsp",
+    "name": "수림식당 본점",
+    "category": "중식>중식당",
+    "address": "부산광역시 금정구 금샘로 7",
+    "tel": "",
+    "link": "http://instagram.com/surim_official",
+    "lat": 35.226663,
+    "lng": 129.077743,
+    "dist": 1143,
+    "desc": "",
+    "reviews": {
+     "blog": 4704,
+     "cafe": 363,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 15,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "많고 식당 내부 시설은 매무 좁은 편이라 식사시간에는 웨이팅이 발생할수 있다 별도의 예약은 받지 않으니",
+        "url": "https://blog.naver.com/happyneon200/224384454444",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "맛집 수림식당 본점은 평일에도 웨이팅이 있을정도로 탄탄면 맛집으로 입소문이 난곳인데 정말 맛잇어요",
+        "url": "https://cafe.naver.com/cooklog/61699",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "우삼겹추가 설명 : 탄탄멘 맛집으로 유명하고 웨이팅이 있는 집입니다",
+        "url": "https://cafe.naver.com/bssolo/10220",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대 맛집 수림식당 부산대점 동파육덮밥 혼밥 후기",
+        "url": "https://blog.naver.com/mynewwid/224454869985",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "홍대 내돈내산 가지만두 맛집 혼밥하기 좋은 수림식당 홍대점",
+        "url": "https://blog.naver.com/skydragonpe/224399719014",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 금정구에 위치한 수림식당 본점은 편안하고 캐주얼하며 트렌디한 분위기이다 주로 대학생들이",
+        "url": "https://blog.naver.com/happyneon200/224384454444",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "현대백화점 부산점 수림식당 동파육덮밥 탄탄면 가지만두 JMT",
+        "url": "https://cafe.naver.com/dkvkgkwlakdy/46337",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 28,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pgwp4ei",
+    "name": "부산대 매일꽃돈",
+    "category": "한식>육류,고기요리",
+    "address": "부산광역시 금정구 장전로12번길 31 1층 117호",
+    "tel": "",
+    "link": "https://blog.naver.com/bessilver1107",
+    "lat": 35.229218,
+    "lng": 129.087974,
+    "dist": 1212,
+    "desc": "",
+    "reviews": {
+     "blog": 3337,
+     "cafe": 281,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 45,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "부산대고기집 매일꽃돈 가성비부터 분위기까지 굿",
+        "url": "https://blog.naver.com/fromj402/224430249938",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대맛집 부산대고기집 매일꽃돈｜꽃삼겹살 가성비 좋은 맛집 추",
+        "url": "https://blog.naver.com/my_go5rae/224497729747",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대고기집 매일꽃돈 가성비 착한 야장 감성 맛집 주차 웨이팅",
+        "url": "https://blog.naver.com/eunzzang62/224466780256",
+        "date": "2026-11-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산웨이팅맛집 부산대삼겹살 매일꽃돈 (웨이팅정보",
+        "url": "https://blog.naver.com/s_orra/224487493620",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대고기집 매일꽃돈 가성비 착한 야장 감성 맛집 주차 웨이팅",
+        "url": "https://blog.naver.com/eunzzang62/224466780256",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 고기집 매일꽃돈 내돈내산 후기 오랜만에 부산대에 갈일이 있어서 들렀던 우리부부 뭘먹을까 둘러보다가 발견한 #부산대고기집 #부산대가성비고…",
+        "url": "https://blog.naver.com/gonjee73/224372456203",
+        "date": "2026-08-08",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "pm 24시 매주 월요일",
+        "url": "https://blog.naver.com/seon_9_4/224432659631",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "동래 맛집 24시간 끓인 한우 사골 포맨티코 쌀국수 내돈내산",
+        "url": "https://cafe.naver.com/shopjirmsin/11678005",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "선생은 많을 때는 직원 스무명과 매일 새벽까지 약을 지어 큰돈을",
+        "url": "https://cafe.naver.com/pungsoo/14905",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 27,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pg49dz5",
+    "name": "부산대 포맨티코 본점",
+    "category": "음식점>베트남음식",
+    "address": "부산광역시 금정구 장전로12번길 16 1층 부산대 포맨티코",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/phomantico",
+    "lat": 35.228452,
+    "lng": 129.087787,
+    "dist": 1262,
+    "desc": "",
+    "reviews": {
+     "blog": 1520,
+     "cafe": 39,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 50,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 10,
+      "q": [
+       {
+        "text": "벌써 매장이 만석이라 웨이팅을 했답니다",
+        "url": "https://blog.naver.com/riraovo/224440803392",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅부터 메뉴",
+        "url": "https://blog.naver.com/ize9004/224401445508",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대 포맨티코 본점] 부산 웨이팅 맛집",
+        "url": "https://blog.naver.com/alsdld000/224450724842",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부산대 혼밥 데이트 포맨티코 : 포토푀쌀국수 파인애플볶음밥 후기",
+        "url": "https://blog.naver.com/cvgf44302/224486590553",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "쌀국수맛집 #부산맛집추천 #파인애플볶음밥 #부산대맛집추천 #부산대저녁 #부산대혼밥 #비빔쌀국수 #포맨티코본점 #부산대핫플 #부산베트남음식 #온…",
+        "url": "https://blog.naver.com/shinbi_note/224395422654",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 맛집 포맨티코 다녀왔어요 부산대 쌀국수 맛집인데요 부산대 혼밥 맛집 찾다가 발견했어요 ⬆️ 부산대 포맨티코 본점 매장 외관 #부산대 #…",
+        "url": "https://blog.naver.com/judy0806/224451376562",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "동래 맛집 24시간 끓인 한우 사골 포맨티코 쌀국수 내돈내산",
+        "url": "https://cafe.naver.com/shopjirmsin/11678005",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "이곳은 24시간 끓인 사골뼈로 만든 국물과 다양한 메뉴로 손님들을 맞이하는 곳으로",
+        "url": "https://cafe.naver.com/onewaymarketing/2740",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대맛집 부산대 포맨티코 본점 진한 사골쌀국수와 푸짐한 2인 B",
+        "url": "https://blog.naver.com/kimseeun85/224384607264",
+        "date": "2026-08-21",
+        "src": "블로그"
+       },
+       {
+        "text": "동래 맛집 사골 육수 무한 리필 포맨티코 2인 B세트 내돈내산",
+        "url": "https://cafe.naver.com/shopjirmsin/11670600",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 20,
+      "fit": 17,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1kbfi6",
+    "name": "스나쿠 부산대",
+    "category": "음식점>일식>일식당",
+    "address": "부산광역시 금정구 금정로52번길 45 101호, 102호",
+    "tel": "",
+    "link": "https://www.instagram.com/snacku.kr",
+    "lat": 35.228888,
+    "lng": 129.088418,
+    "dist": 1266,
+    "desc": "",
+    "reviews": {
+     "blog": 883,
+     "cafe": 26,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 50,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "#부산대맛집 #부산대밥집 #부산대점심 #부산대점심추천 #스나쿠 #스나쿠부산대점 #부산대가라아게동 #부산대덮밥 #부산대일식 #부산대가성비맛집 #…",
+        "url": "https://blog.naver.com/rlatncks0521/224493790006",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 금정구 혼밥하기 좋은 일본 감성 맛집 스나쿠",
+        "url": "https://blog.naver.com/jhslls/224457062189",
+        "date": "2026-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "✌️ #스나쿠부산대 #부산대맛집 #부산대밥집 #부산대가성비밥집 #부산대데이트 #부산대맛집추천 #부산대밥집추천 #부산대가성비맛집 #부산대카페거리…",
+        "url": "https://blog.naver.com/rabong_1120/224405806792",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "#부산대맛집 #부산대밥집 #부산대점심 #부산대점심추천 #스나쿠 #스나쿠부산대점 #부산대가라아게동 #부산대덮밥 #부산대일식 #부산대가성비맛집 #…",
+        "url": "https://blog.naver.com/rlatncks0521/224493790006",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 스나쿠는 처음 주문할 때만 해도 11,900원이 저렴하다는 느낌은 아니었는데",
+        "url": "https://blog.naver.com/busan_kimzigap/224413939980",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 가성비 밥집 추천 가라아게동이 맛있는 일식 한끼",
+        "url": "https://blog.naver.com/rabong_1120/224405806792",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가라아게동 11,900원 양도 푸짐했던 점심",
+        "url": "https://blog.naver.com/busan_kimzigap/224413939980",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "무료 리필되는 가성비 밥집 스나쿠",
+        "url": "https://blog.naver.com/warmth_archive/224206061812",
+        "date": "2026-03-06",
+        "src": "블로그"
+       },
+       {
+        "text": "돈까스카레~ 점보 사이즈는 확실히 양이 많더라구요~ 점보 규동에 시치미를",
+        "url": "https://cafe.naver.com/mochisoop/8235",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부산대에 가봅니다 혼돈 = 피자 +돈까스 참을수 없잖아요 줄선다길래 긴장하고 갔는데 바로 입장 ㅎㅎ 저말고 3팀정도 ㅋㅋㅋ 뒷면은 돈까스 앞면…",
+        "url": "https://cafe.naver.com/myfriendsorage/73596",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "부산 웨이팅맛집 '스나쿠'가 드디어 가맹사업을 시작했습니다(순수익2천이",
+        "url": "https://cafe.naver.com/kig032/2649864",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "부산 웨이팅맛집 '스나쿠'가 드디어 가맹사업을 시작했습니다(순수익2천이",
+        "url": "https://cafe.naver.com/kig032/2656001",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 16,
+      "fit": 21,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pv5hd0x",
+    "name": "맛나감자탕 부산대점",
+    "category": "한식>감자탕",
+    "address": "부산광역시 금정구 장전온천천로 73 재영빌딩",
+    "tel": "",
+    "link": "http://pf.kakao.com/_HJkzG",
+    "lat": 35.231505,
+    "lng": 129.088643,
+    "dist": 1098,
+    "desc": "",
+    "reviews": {
+     "blog": 1728,
+     "cafe": 107,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 49,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "오늘은 푸짐한 구성과 깔끔한 매장 분위기로 입소문 난 부산대 밥집",
+        "url": "https://blog.naver.com/hapever200/224482766309",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 금정구] 부산대 감자탕 맛집 맛나감자탕 푸짐한 뼈와 볶음밥",
+        "url": "https://blog.naver.com/grandmajudy/224484063393",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐하게 먹기 좋은 장전동 감자탕 내돈내",
+        "url": "https://blog.naver.com/mejusexy/224417927223",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부산대맛집 [맛나감자탕 부산대점] 놀이방식당 주차편한 가성비 푸",
+        "url": "https://blog.naver.com/pinktiny/224480337778",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋게 몸보신하기 좋은 부",
+        "url": "https://blog.naver.com/yuni7893/224401695940",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 비법 특제소스 부산대 맛나감자",
+        "url": "https://blog.naver.com/jaoorim/224375579463",
+        "date": "2026-08-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 22,
+      "fit": 14,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p145vh2p",
+    "name": "백소정 부산대점",
+    "category": "음식점>일식>돈가스",
+    "address": "부산광역시 금정구 부산대학로49번길 14 1층 백소정 부산대점",
+    "tel": "",
+    "link": "https://baeksojeong.com/",
+    "lat": 35.230747,
+    "lng": 129.085661,
+    "dist": 943,
+    "desc": "",
+    "reviews": {
+     "blog": 597,
+     "cafe": 94,
+     "latest": "2026-09-23"
+    },
+    "studentPosts": 46,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "점심 시간 11시 40분쯤 도착하니 기다리지 않고 바로 들어갔는데 12시 넘어가니 웨이팅 줄이 생기고 있었다",
+        "url": "https://blog.naver.com/swiss_lily/222913742435",
+        "date": "2022-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "핫한만큼 웨이팅이 있지만 회전이 빨라서 오래 기다리진 않았구요 소바맛집이라는데 튀김 맛집이라해도 될 만큼 돈카츠랑 에비텐(새우튀김)이 맛있어요…",
+        "url": "https://cafe.naver.com/mufil/2167",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "그나마 현장에서 줄 서면 먹을 수 있는 부산대점으로 가서 확인해보기로",
+        "url": "https://cafe.naver.com/chodancafe/13716",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "위치한 백소정 부산대점은 부산대학교와 가까워서 NC백화점 쇼핑하고 가기도 좋고 부산대에서 가기도 좋아요 천장 조명까지 예쁘게 꾸며진 부산대 돈…",
+        "url": "https://blog.naver.com/ddini-/223633995227",
+        "date": "2024-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "있었던거 같고 안쪽 테이블에서 혼밥하는 손님도 있었다",
+        "url": "https://blog.naver.com/dbgml1102/222983033504",
+        "date": "2023-01-13",
+        "src": "블로그"
+       },
+       {
+        "text": "양산에 ‘혼밥 난이도 0’인 식당 어디 있을까요",
+        "url": "https://cafe.naver.com/chobomamy/2711649",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대 학생들을 위한 가성비 점심",
+        "url": "https://cafe.naver.com/keynx/2933",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "현지인만 아는 찐 가성비 식당 BEST 5",
+        "url": "https://cafe.naver.com/keynx/2932",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "국내산 돈등심으로 튀긴 돈카츠 백번을 먹어도 정성스럽고 푸짐한 음식에 항상 즐겁게 머물다 갈 수 있다는 식당'이라는 뜻을 가진 백소정",
+        "url": "https://blog.naver.com/seouldatepop/223750642073",
+        "date": "2022-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "우동도 메뉴가 하나하나 다 맛있어서 만족 스러워요 ㅋ 양도 푸짐해서 완전 든든 ㅋ 백번을 먹어도 맛있게 먹을 부산대맛집 백소정에서 오늘 점심 …",
+        "url": "https://blog.naver.com/fghy1234/223539528854",
+        "date": "2024-08-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 12,
+      "fit": 21,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1r95zkh",
+    "name": "코하루",
+    "category": "음식점>일식>일본식라면",
+    "address": "부산광역시 금정구 부산대학로38번길 16",
+    "tel": "",
+    "link": "",
+    "lat": 35.232001,
+    "lng": 129.087425,
+    "dist": 975,
+    "desc": "",
+    "reviews": {
+     "blog": 33138,
+     "cafe": 31496,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 11,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "일본 후쿠오카 근교 여행 유후인 코하루우동 주말 오픈런 웨이팅 후",
+        "url": "https://blog.naver.com/wkaql5367/224469550481",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "내리자마자 코하루우동으로 가서 웨이팅 번호표를 뽑았습니다",
+        "url": "https://blog.naver.com/mjlog_0316/224467136876",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "유후인 맛집 우동 코하루우동 웨이팅 메뉴 추천",
+        "url": "https://blog.naver.com/titidiary/224479436213",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1nkjey3",
+    "name": "맥도날드 부산대2호점",
+    "category": "양식>햄버거",
+    "address": "부산광역시 금정구 금정로60번길 24 해자빌딩",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 35.229559,
+    "lng": 129.08749,
+    "dist": 1154,
+    "desc": "",
+    "reviews": {
+     "blog": 1503,
+     "cafe": 178,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 48,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "♥ 맥도날드 부산대2호점 부산 금정구 금정로60번길 24 해자빌딩 ◽️ 24시간 운영 ◽️ 연중무휴",
+        "url": "https://blog.naver.com/520mandoo/223848542366",
+        "date": "2025-04-28",
+        "src": "블로그"
+       },
+       {
+        "text": "맥도날드 매장 정보 저는 맥도날드 부산대2호점 방문 했는데요 토요일 저녁 9시 넘은 시간에 방문 했는데도 손님들이 꽤 많더라고요 여기는 연중무…",
+        "url": "https://blog.naver.com/pyask0702/224343884325",
+        "date": "2026-07-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#와사비슈비버거 #맥도날드신메뉴 #맥도날드버거 #슈비버거 #맥도날드와사비슈비버거 #와사비버거 #새우버거 #맥도날드런치 #맥도날드부산대2호점 #…",
+        "url": "https://blog.naver.com/junee201/224293312086",
+        "date": "2026-05-22",
+        "src": "블로그"
+       },
+       {
+        "text": "미접종 혼밥은 가능한것같아요)",
+        "url": "https://cafe.naver.com/evilstores/7689",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "psocje7",
+    "name": "해쉬",
+    "category": "음식점>양식",
+    "address": "부산광역시 금정구 금강로 248-3 1층 해쉬",
+    "tel": "",
+    "link": "",
+    "lat": 35.23038,
+    "lng": 129.085137,
+    "dist": 942,
+    "desc": "",
+    "reviews": {
+     "blog": 470659,
+     "cafe": 107028,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "남포동 해쉬 HASH 남포동 가성비 양식 맛집 남포동에서 스파게티 먹고 싶을 때 찾는 해쉬 부산 남포직영점",
+        "url": "https://blog.naver.com/joona_zooey/224491155743",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "남포 맛집 부산 데이트는 가성비 좋은 파스타 해쉬",
+        "url": "https://blog.naver.com/solvivi/224495142061",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "창원가로수길카페 가성비 딥바닐라 맛집 해쉬커피",
+        "url": "https://blog.naver.com/dbflclsrn7/224494720539",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1oe5v1f",
+    "name": "식당3선 금정점",
+    "category": "음식점>한식",
+    "address": "부산광역시 금정구 중앙대로 1709",
+    "tel": "",
+    "link": "https://www.instagram.com/sikdang3sun_busan",
+    "lat": 35.236965,
+    "lng": 129.091901,
+    "dist": 1214,
+    "desc": "",
+    "reviews": {
+     "blog": 9421,
+     "cafe": 2351,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 7,
+      "q": [
+       {
+        "text": "식당3선 금정점은 2층의 넓고 쾌적한 홀과 3 층의 프라이빗 룸은 단체 모임은 물론",
+        "url": "https://blog.naver.com/happymom7252/224417549857",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 고급스러운 실내에 식물과 물이",
+        "url": "https://blog.naver.com/sophiafinds/224452188469",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "주차공간도 넓고",
+        "url": "https://blog.naver.com/wannibe_/224418654712",
+        "date": "2026-09-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "식당3선 금정점은 2층의 넓고 쾌적한 홀과 3 층의 프라이빗 룸은 단체 모임은 물론",
+        "url": "https://blog.naver.com/happymom7252/224417549857",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "#식당3선 #식당3선금정점 #부산식당3선 #금정구맛집 #부산가족외식 #부산단체모임식당 #부산룸식당 #부산돼지갈비",
+        "url": "https://blog.naver.com/crystalfilm/224423405166",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "금정밥집| 단체 모임 회식하기 좋았던 분위기 좋은 룸 밥집 ‘식당3",
+        "url": "https://blog.naver.com/heeya_108/224434605969",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 5,
+      "q": [
+       {
+        "text": "예약가능",
+        "url": "https://blog.naver.com/heeya_108/224434605969",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎ 친정 근처로 식당 예약했어요",
+        "url": "https://cafe.naver.com/ungsangjang/881316",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "예약 가능",
+        "url": "https://cafe.naver.com/nemo88/804",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 30,
+      "fit": 9,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p22wpmt",
+    "name": "샤브20 부산금정점",
+    "category": "음식점>일식>샤브샤브",
+    "address": "부산광역시 금정구 중앙대로 1718 2층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/shabu20_geumjeong?from=share&type=WAITING",
+    "lat": 35.237657,
+    "lng": 129.092749,
+    "dist": 1293,
+    "desc": "",
+    "reviews": {
+     "blog": 2637,
+     "cafe": 312,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 9,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 14,
+      "q": [
+       {
+        "text": "샤브20 부산금정점 내돈내산 후기｜고기 무한리필 가격과 샐러드바",
+        "url": "https://blog.naver.com/allinmom_review/224453164408",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "시간이었습니다 :) #부산맛집 #금정구맛집 #장전동맛집 #장전역맛집 #샤브20 #샤브20부산금정점 #부산샤브샤브 #금정구샤브샤브 #장전동샤브샤…",
+        "url": "https://blog.naver.com/baby_chaltteogi/224410889708",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "❤️ #부산맛집 #부산금정맛집 #금정구맛집 #샤브20 #샤브20부산금정점 #부산샤브샤브 #금정구샤브샤브 #부산월남쌈 #부산무한리필 #부산데이트…",
+        "url": "https://blog.naver.com/dbsryd_/224428735158",
+        "date": "2026-10-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "샤브20 부산금정점 금정구 샤브샤브 맛집 무한리필 주차 웨이팅 후",
+        "url": "https://blog.naver.com/cafe_and_book/224389755034",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "가족모임 하기 좋은 샤브20 부산 금정점 주차정보 웨이팅 시간",
+        "url": "https://blog.naver.com/smile09_05/224135715349",
+        "date": "2026-01-06",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 23,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "ph0k1e1",
+    "name": "짬뽕상회 부산대점",
+    "category": "중식>중식당",
+    "address": "부산광역시 금정구 부산대학로38번길 9 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.231757,
+    "lng": 129.087202,
+    "dist": 974,
+    "desc": "",
+    "reviews": {
+     "blog": 1479,
+     "cafe": 51,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 26,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "다양한 메뉴와 푸짐한 양",
+        "url": "https://blog.naver.com/choon9034/223613092967",
+        "date": "2024-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 건더기부터 깔끔하고 시원한 국물맛에 뿅~하고 반하고 온 나 자신",
+        "url": "https://blog.naver.com/rkd0114/223609871799",
+        "date": "2024-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "너무 맛있는데 ㅜㅜ 매운 짜장 매콤 하고 맛있고 미니탕수육이지만 양이 많아서 좋아요",
+        "url": "https://cafe.naver.com/homeple/6317",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1eaigyz",
+    "name": "포포포 부산대본점",
+    "category": "음식점>베트남음식",
+    "address": "부산광역시 금정구 금강로 264",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/PhoForPhoBusanUniv?from=share&type=WAITING",
+    "lat": 35.231641,
+    "lng": 129.08528,
+    "dist": 848,
+    "desc": "",
+    "reviews": {
+     "blog": 663,
+     "cafe": 6,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 35,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "싶네요 #부산대맛집 #부산대쌀국수 #부산대밥집 #부산대역맛집 #부산대점심 #부산대저녁 #부산대혼밥 #부산쌀국수 #부산쌀국수맛집 #포포포 #포포…",
+        "url": "https://blog.naver.com/ggon_2/224437720976",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대맛집 #부산대쌀국수 #포포포부산대본점 #장전동맛집 #부산대혼밥 #부산대점심 #부산대저녁 #부산대베트남음식 #부산쌀국수맛집 #부산대맛집추…",
+        "url": "https://blog.naver.com/kumananana/224470439531",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "포포포 서면전포점 혼밥｜레어 양지차돌 쌀국수에 새우 짜조 하나",
+        "url": "https://blog.naver.com/daysfromsomewhere/224493778346",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "점심 웨이팅은 10분쯤",
+        "url": "https://blog.naver.com/daysfromsomewhere/224493778346",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "일요일 1시 50분쯤 방문했을 때 만석이여서 '포포포 부산대본점' 매장 밖에 있는 캐치테이블로 웨이팅 걸어두고 주변을 걷고 있었는데요",
+        "url": "https://blog.naver.com/eeziann/224426115381",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이 필수지만 그만큼 맛있어요",
+        "url": "https://cafe.naver.com/zzop/3813573",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "회전율 빠르고 가성비",
+        "url": "https://blog.naver.com/eeziann/224426115381",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 학생들을 위한 가성비 점심",
+        "url": "https://cafe.naver.com/keynx/2933",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 11,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "pefbw9p",
+    "name": "수수하지만굉장해 부산대점",
+    "category": "음식점>일식>돈가스",
+    "address": "부산광역시 금정구 금정로52번길 23 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/susu_sncp/",
+    "lat": 35.229054,
+    "lng": 129.087565,
+    "dist": 1199,
+    "desc": "",
+    "reviews": {
+     "blog": 907,
+     "cafe": 33,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 50,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부산대맛집 수수하지만 굉장해 부산대점 웨이팅하고 먹은 부산대돈",
+        "url": "https://blog.naver.com/delight-12/224446429557",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 금정구] 부산대 앞 웨이팅 필수 찐 돈카츠 맛집 '수수하지만",
+        "url": "https://blog.naver.com/phc119119/224407473998",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "금정구 장전동 웨이팅맛집 수수하지만 굉장해 부산대점",
+        "url": "https://blog.naver.com/zoneloveumez/224450852573",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "수수하지만굉장해 #수수하지만굉장해부산대점 #부산대데이트 #부산대혼밥 #부산대일식",
+        "url": "https://blog.naver.com/duroni/224423096451",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 맛집 장전동 돈까스 밥집 혼밥 부산대역 소바 수수하지만굉",
+        "url": "https://blog.naver.com/carrrie94/224451726885",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대맛집 #수수하지만굉장해 #수수하지만굉장해부산대점 #수수굉 #부산대돈카츠 #부산대돈까스 #장전동맛집 #금정구맛집 #부산대아이랑 #부산대혼…",
+        "url": "https://blog.naver.com/kospread17/224423247529",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대학가맛집 #부산대학생맛집 #장전동맛집 #수수하지만굉장해 #수수굉 #부산대데이트맛집 #서이추환영",
+        "url": "https://blog.naver.com/ehdvud1342/224418945350",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "시험치고 오시는 대학생 분들이나 동아리",
+        "url": "https://blog.naver.com/alsdld000/224441469739",
+        "date": "2026-10-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 17,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p10jnf6y",
+    "name": "키노",
+    "category": "음식점>양식",
+    "address": "부산광역시 금정구 장전로12번길 30 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/kino_busan/",
+    "lat": 35.229022,
+    "lng": 129.088082,
+    "dist": 1234,
+    "desc": "",
+    "reviews": {
+     "blog": 233961,
+     "cafe": 123432,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[삿포로] 신치토세공항 아이스크림 키노토야 위치 웨이팅 가격 후기",
+        "url": "https://blog.naver.com/hanna12_22/224486991115",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 꿀팁 삿포",
+        "url": "https://blog.naver.com/life-log-/224468455621",
+        "date": "2026-11-07",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p14l46oj",
+    "name": "부막숯불닭갈비 부산대점",
+    "category": "한식>육류,고기요리",
+    "address": "부산광역시 금정구 장전온천천로 81 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/bumak_pnu",
+    "lat": 35.232228,
+    "lng": 129.088777,
+    "dist": 1066,
+    "desc": "",
+    "reviews": {
+     "blog": 646,
+     "cafe": 163,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 50,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "가성비와 분위",
+        "url": "https://blog.naver.com/ta2296/224480328660",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "낭만토끼입니다 오늘은 부산대 데이트 맛집 추천 부막숯불닭갈비 부산대점에 다녀온 후기를 써보려 해요~ 여기는 부산대 데이트하기 좋은 분위기이며 …",
+        "url": "https://blog.naver.com/acksa335/224440829133",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대학교 저녁 맛집 추천 | 부막닭갈비 부산대점 가성비 좋은 숯",
+        "url": "https://blog.naver.com/adorable__173/224449798518",
+        "date": "2026-10-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부산대 웨이팅 춘천식 철판닭갈비",
+        "url": "https://blog.naver.com/happyday38_/224407993586",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 숯불닭구이 닭갈비 맛집 웨이팅 맛집 부막숯불닭갈비",
+        "url": "https://blog.naver.com/greatmacia/224468594947",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "평일 저녁에도 웨이팅",
+        "url": "https://blog.naver.com/ddoongi2024/224492044500",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1q8nkmx",
+    "name": "지대루참숯왕소금구이",
+    "category": "한식>육류,고기요리",
+    "address": "부산광역시 금정구 식물원로 28 지대루 참숯 왕 소금구이",
+    "tel": "",
+    "link": "https://www.instagram.com/welcometobusanbbq?igsh=MWt6NXMwc2t1YWp0Nw==",
+    "lat": 35.224805,
+    "lng": 129.085256,
+    "dist": 1479,
+    "desc": "",
+    "reviews": {
+     "blog": 550,
+     "cafe": 51,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 8,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "온천장 가성비 고기집 지대루 참숯 왕소금구이 방문 후기 국내산 최고급 생돼지고기를 취급하는 지대루 참숯 왕소금구이는 온천장역 5번 출구에서 5…",
+        "url": "https://blog.naver.com/happymom7252/224438445482",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "삼겹살과 특수부위가 150g(1인분)에 모두 6,000원 울산시내에서는 생고기를 이보다 저렴하게 먹을수는 없을듯합니다",
+        "url": "https://cafe.naver.com/kyerongapartment/26548",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "111 1등급 한우를 직접 산지에서 가져와서 저렴하게 팔고 있는곳",
+        "url": "https://cafe.naver.com/imsanbu/15733763",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "ㅋㅋㅋㅋㅋ 유행은 따라간다 오늘 복날이라고 식당에서 삼계탕 나왔다 영계 반마리지만 생각보다 푸짐해 #지대루참숯왕소금구이 픽쳐스 생일이라서 생파…",
+        "url": "https://blog.naver.com/jisuuul/224444091816",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "감자구이도 맛나서 셀프바에서 리필에 리필까지 더해서 먹었거든요",
+        "url": "https://blog.naver.com/joystorybloom/224205214844",
+        "date": "2026-03-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "️ 기본 정보 상호명: 지대루참숯왕소금구이 위치: 영업시간 / 휴무일: 매일 16:00 ~ 02:00 주차 가능 여부: 5대 정도 가능 예약 …",
+        "url": "https://blog.naver.com/beeka_/223890584625",
+        "date": "2025-06-06",
+        "src": "블로그"
+       },
+       {
+        "text": "주차와 대기 시간을 체크해보자",
+        "url": "https://cafe.naver.com/sellceo/7496",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 8,
+      "fit": 14,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p18ymlae",
+    "name": "스시마이우 부산대점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "부산광역시 금정구 부산대학로 34 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.231245,
+    "lng": 129.087685,
+    "dist": 1043,
+    "desc": "",
+    "reviews": {
+     "blog": 445,
+     "cafe": 12,
+     "latest": "2026-11-11"
+    },
+    "studentPosts": 42,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "부산대 가성비 스시 맛집 ‘스시마이우‘ 점심 특선 솔직 후기",
+        "url": "https://blog.naver.com/happy-young_/224357369954",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "퀄리티 좋은 초밥을 가성비 있게 먹을 수 있는 스시마이우 부산대점 추천드립니다",
+        "url": "https://blog.naver.com/yongyong2hi/224236480031",
+        "date": "2026-04-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대 맛집 스시] 모둠스시를 먹을 수 있는 가성비맛집 장전동맛",
+        "url": "https://blog.naver.com/haez2ang/224412160720",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#부산대 맛집 #부산대 혼밥 #부산대 스시 #스시마이우 부산대점 #부산대 가성비 스시 #활어세트 #B세트 #부산대 찐맛집",
+        "url": "https://blog.naver.com/yongyong2hi/224236480031",
+        "date": "2026-04-02",
+        "src": "블로그"
+       },
+       {
+        "text": "물론 생선초밥은 예외~~ 혼밥하기도 좋은 곳 스시마이우 부산대점이다",
+        "url": "https://blog.naver.com/winnerlhj/222527679939",
+        "date": "2021-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "(선택) : ⭐ 플레이스 지도 첨부 부산대쪽 갈 일 있으면 혼밥을 위해 방문하는 곳이에요",
+        "url": "https://cafe.naver.com/zzangbusan/27015",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 5,
+      "fit": 14,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1uxswe7",
+    "name": "그집짬뽕0927 부산대점",
+    "category": "음식점>중식당",
+    "address": "부산광역시 금정구 부산대학로 53-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.231126,
+    "lng": 129.085393,
+    "dist": 896,
+    "desc": "",
+    "reviews": {
+     "blog": 755,
+     "cafe": 6,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 35,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "#부산대 #부산대맛집 #부산대겨울맛집 #부산대국물맛집 #부산대짬뽕 #그집짬뽕 #그집짬뽕0927 #그집짬뽕부산대점 #부산대웨이팅맛집 #소고기짬뽕…",
+        "url": "https://blog.naver.com/pnu_golmok/224497483456",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대 웨이팅 맛집] 줄 서서 먹는 데에는 이유가 있는 그집짬뽕0927",
+        "url": "https://blog.naver.com/pnu_golmok/224497483807",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대 #부산대상권 #부산대맛집 #부산대중국집 #부산대중식당 #부산대짬뽕 #부산대짜장면 #부산대탕수육 #그집짬뽕0927 #그집짬뽕부산대점 #…",
+        "url": "https://blog.naver.com/pnu_golmok/224497484719",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "poosb4q",
+    "name": "스시투어 장전점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "부산광역시 금정구 금강로 363 1층",
+    "tel": "",
+    "link": "https://sushitour.co.kr/",
+    "lat": 35.240476,
+    "lng": 129.086346,
+    "dist": 812,
+    "desc": "",
+    "reviews": {
+     "blog": 468,
+     "cafe": 45,
+     "latest": "2026-10-28"
+    },
+    "studentPosts": 12,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "장전동 맛집 | 스시투어 장전점 한 접시 2,850원 가성비 좋은 회전초",
+        "url": "https://blog.naver.com/whsthfl/224404676465",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 금정구 가성비 좋은 회전 초밥 맛집 스시투어 장전점",
+        "url": "https://blog.naver.com/gganggeee/224334143425",
+        "date": "2026-07-02",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 맛집 | 장전역 근처 가성비 좋은 회전초밥집 스시투어 장전",
+        "url": "https://blog.naver.com/hyechon49/224221725778",
+        "date": "2026-03-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 6,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "pgzyo3y",
+    "name": "등촌샤브칼국수 부산대점",
+    "category": "음식점>한식>칼국수,만두",
+    "address": "부산광역시 금정구 금정로 61 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/deungchon_pnu",
+    "lat": 35.230081,
+    "lng": 129.086164,
+    "dist": 1029,
+    "desc": "",
+    "reviews": {
+     "blog": 478,
+     "cafe": 41,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 36,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "부산대 가성비 밥집ㅣ추운날이면 생각나는 ‘등촌샤브칼국수’ 내",
+        "url": "https://blog.naver.com/heeya_108/224498332557",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 점심특선 가성비 샤브샤브 맛집",
+        "url": "https://blog.naver.com/feliz927/224447751627",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 가성비 좋은 샤브맛집 등촌샤브칼국수",
+        "url": "https://blog.naver.com/luyh622/224158947375",
+        "date": "2026-01-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "put8gp8",
+    "name": "장호가양꼬치 부산대점",
+    "category": "중식>양꼬치",
+    "address": "부산광역시 금정구 부산대학로38번길 17 장호가양꼬치 부산대점",
+    "tel": "",
+    "link": "https://www.instagram.com/jjangho_lamb?igsh=d3FyM3h1ZXcybzY0",
+    "lat": 35.232035,
+    "lng": 129.08725,
+    "dist": 960,
+    "desc": "",
+    "reviews": {
+     "blog": 355,
+     "cafe": 11,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 39,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "짜장면 5천원 짬뽕 6천원 극강의 가성비 중식당",
+        "url": "https://blog.naver.com/rongleader/224498222063",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "양꼬치와 옥수수냉면이 진리인 가성비 또또",
+        "url": "https://blog.naver.com/zoneloveumez/224297417203",
+        "date": "2026-05-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대) 양꼬치 웨이팅 맛집 추천 [장호가양꼬치]",
+        "url": "https://blog.naver.com/yepplog/224367147207",
+        "date": "2026-08-03",
+        "src": "블로그"
+       },
+       {
+        "text": "양 특유의 누린내도 정말 적고 평소에 못드시는분들도 충분히 드실 수 있을 것 같았어용ㅋㅋㅋㅋ 웨이팅하는",
+        "url": "https://cafe.naver.com/coinlab00/644",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p1mmjttq",
+    "name": "만서리 이가네 막국수 본점",
+    "category": "한식>막국수",
+    "address": "부산광역시 금정구 식물원로 27",
+    "tel": "",
+    "link": "",
+    "lat": 35.22445,
+    "lng": 129.085081,
+    "dist": 1509,
+    "desc": "",
+    "reviews": {
+     "blog": 671,
+     "cafe": 24,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "만서리이가네막국수 본점 주차 웨이팅 @ 해운대 막국수 맛집",
+        "url": "https://blog.naver.com/ouogus/224474712939",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "사실 이날 롯데 야구 보고 나서 원래 주문진막국수 가려고 했는데 웨이팅이 너무 길지 뭐예요 ㅠㅠ",
+        "url": "https://blog.naver.com/zoneloveumez/224441755602",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "이 집은 인기 맛집이라 갈때마다 주차하기도 힘들고 웨이팅 걸리기가 일쑤인데요",
+        "url": "https://blog.naver.com/doheeg018/224466322779",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p1q95xsj",
+    "name": "육수재 부산대본점",
+    "category": "한식>국밥",
+    "address": "부산광역시 금정구 금강로 252 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/yuksujae_busan/?hl=ko",
+    "lat": 35.230426,
+    "lng": 129.08496,
+    "dist": 928,
+    "desc": "",
+    "reviews": {
+     "blog": 288,
+     "cafe": 0,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "돼지국밥이나 혼밥 식당 찾으실 때 들러보시길 추천해요",
+        "url": "https://blog.naver.com/xero-sos/224490351656",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[육수재 부산대본점] 부산대 맑은 국밥 전문점 / 혼밥 가능 / 주차 정",
+        "url": "https://blog.naver.com/alsdld000/224455643788",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥하기 좋은 세련된 국밥집 리뷰 안녕하세요 쪼꼬부부입니다 :) 돼지국밥은 부산의 소울푸드지만",
+        "url": "https://blog.naver.com/mystery03/224449419909",
+        "date": "2026-10-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 3,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "ppuj93y",
+    "name": "형제식육식당직영점",
+    "category": "한식>소고기구이",
+    "address": "부산광역시 금정구 부곡온천천로 116 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.236632,
+    "lng": 129.089064,
+    "dist": 956,
+    "desc": "",
+    "reviews": {
+     "blog": 516,
+     "cafe": 92,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "범물본점ㅡ24시간 직영 칠곡동아점ㅡ24시간 직영 진천점ㅡ12시간",
+        "url": "https://blog.naver.com/dlckdfhr8485/224412821903",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주 상무지구 맛집] 24시간 언제든 즐기는 고품질 고기",
+        "url": "https://blog.naver.com/yangsim_review/224402687590",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 10,
+      "fit": 3,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p1w9mf5i",
+    "name": "가마치통닭 장전역점",
+    "category": "음식점>치킨,닭강정",
+    "address": "부산광역시 금정구 부곡온천천로 140 1층 가마치통닭",
+    "tel": "",
+    "link": "",
+    "lat": 35.238419,
+    "lng": 129.088607,
+    "dist": 929,
+    "desc": "",
+    "reviews": {
+     "blog": 114,
+     "cafe": 4,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 1,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "장전역 매장이 크고 술 가격이 저렴한 치킨집 ‘가마치통닭 장전역",
+        "url": "https://blog.naver.com/bolt_house/223754557135",
+        "date": "2025-02-09",
+        "src": "블로그"
+       },
+       {
+        "text": "장전동 가성비 술집 치킨 맛집 가마치통닭 장전역점♡",
+        "url": "https://blog.naver.com/swsw5848/224213414867",
+        "date": "2026-03-12",
+        "src": "블로그"
+       },
+       {
+        "text": "다음엔 양념이나 간장 먹으려구요 ㅎㅎ 맛과 가성비 모두 훌륭한 가마치통닭 장전역점 단체 모임 장소로 추천드려요",
+        "url": "https://blog.naver.com/gildongkim_/223237532016",
+        "date": "2023-10-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 2,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p6u3r7j",
+    "name": "불끈낙지보쌈 구서점",
+    "category": "음식점>한식>해물,생선요리>낙지요리",
+    "address": "부산광역시 금정구 금정로 226 1층 불끈낙지 구서점",
+    "tel": "",
+    "link": "https://youtube.com/@불끈낙지보쌈-y4b",
+    "lat": 35.243939,
+    "lng": 129.090663,
+    "dist": 1350,
+    "desc": "",
+    "reviews": {
+     "blog": 89,
+     "cafe": 2,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 1,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "낙지볶음+보쌈+피자까지 한 상에서 다 즐길 수 있어서 가성비도 정말 좋았어요 ㅣ 부산 금정구 금정로 226 1층 불끈낙지 구서점 ☎️ㅣ 050…",
+        "url": "https://blog.naver.com/grace_baek/224338531274",
+        "date": "2026-07-06",
+        "src": "블로그"
+       },
+       {
+        "text": "부산금정구가성비맛집 불끈낙지보쌈 구서점 화끈함과 부드러움을",
+        "url": "https://blog.naver.com/stella63/224264989384",
+        "date": "2026-04-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 1,
+      "fit": 7,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "pegkedv",
+    "name": "타코노유메",
+    "category": "술집>이자카야",
+    "address": "부산광역시 금정구 금정로52번길 50",
+    "tel": "",
+    "link": "http://instagram.com/takonoyume",
+    "lat": 35.228871,
+    "lng": 129.088778,
+    "dist": 1291,
+    "desc": "",
+    "reviews": {
+     "blog": 1604,
+     "cafe": 64,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 47,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "부산대 타코노유메 ★ 부산광역시 금정구 금정로52번길 50 지난번부터 몇번이나 가고 싶었지만 수없이 긴 웨이팅 때문에 못갔다가 드디어 방문하게…",
+        "url": "https://blog.naver.com/qndhl0621/222462737453",
+        "date": "2021-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "타코야끼를 만들어 먹을 수 있는 타코노유메에 다녀왔어요 주차 공영주차장 이용하셔야 합니다 남측 공영주차장과 더 가까워요 웨이팅 매장 들어가자마…",
+        "url": "https://blog.naver.com/juuu27/224375296642",
+        "date": "2026-08-18",
+        "src": "블로그"
+       },
+       {
+        "text": "타코노유메 (부산 금정구 금정로52번길 50) -월~목 16:00~01:00 -금,토 16:00~02:00 -매주 일요일 휴무 -평일 저녁 기…",
+        "url": "https://blog.naver.com/lovely-kkabo/223359184997",
+        "date": "2024-02-20",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "빠용 #부산대맛집 #부산대술집 #금정구맛집 #부산맛집 #타코노유메 #부산대타코노유메 #타코야끼 #부산타코야끼 #부산대타코야끼 #타코야끼만들기 …",
+        "url": "https://blog.naver.com/joonad9521/224479863896",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대역쪽에서 2차 할곳 찾으신다면 특별한 이색 데이트 원하신다면 직접 타코야끼 만들어먹을 수 있는 곳 \"타코노유메\" 추천드립니다",
+        "url": "https://blog.naver.com/kjh980713/224440354234",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 데이트 코스 부산대역 타코야끼 맛집 직접 만들어 먹는 타코야끼 타코노유메 입니다~",
+        "url": "https://blog.naver.com/jjaeaejji/224330419312",
+        "date": "2026-06-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "타코노유메 매일(일요일 정기휴무) open 16:00 월,화,수,목 close 새벽 01:00 금,토 새벽 02:00 친구랑 예전부터 가보고 …",
+        "url": "https://blog.naver.com/foreveryoung28/222834511634",
+        "date": "2022-07-30",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 2시 타코노유메는 부산대역 1번 출구 완전 근처에 위치하고 있어요",
+        "url": "https://blog.naver.com/eluar/222885610760",
+        "date": "2022-09-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 20,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "papdfas",
+    "name": "오투정거장",
+    "category": "술집>포장마차",
+    "address": "부산광역시 금정구 부곡온천천로 28-2 오투정거장",
+    "tel": "",
+    "link": "",
+    "lat": 35.228668,
+    "lng": 129.089817,
+    "dist": 1375,
+    "desc": "",
+    "reviews": {
+     "blog": 1027,
+     "cafe": 109,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 46,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대역 야장 | | 부산대 가성비 횟집 | 부대역2번출구",
+        "url": "https://blog.naver.com/happyeating-/224486379858",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "새언님의 호출로 조카몬들과의 4박5일간의 일정을 마무리하며 들린 오투정거장 부산대서 꽤나 오랫동안 사랑받고 있는곳 곁찬으로 나오는 제철 멍개회…",
+        "url": "https://cafe.naver.com/busangourmandism/30290",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "오투휠스 MN2 29인치 알루미늄 입문용 산악 MTB 자전거 스펙 및 출퇴근 주행",
+        "url": "https://cafe.naver.com/primebohum/5354",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "어린이 입문용 산악 MTB 자전거 크기 및 안전성 스펙 비교 (초등학생용) 사용",
+        "url": "https://cafe.naver.com/primebohum/4809",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pu93qtp",
+    "name": "꼭지네 부산대점",
+    "category": "술집>포장마차",
+    "address": "부산광역시 금정구 부산대학로50번길 7-4 1, 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/kkokzzis_",
+    "lat": 35.231875,
+    "lng": 129.085724,
+    "dist": 861,
+    "desc": "",
+    "reviews": {
+     "blog": 532,
+     "cafe": 66,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 32,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부산대역 가성비 포장마차감성 야장술집 꼭지네 부산대점 다녀온",
+        "url": "https://blog.naver.com/vvbys/224434702666",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기도 좋고 안주도 저렴해서 부담 없게",
+        "url": "https://blog.naver.com/miiii0327/224446349169",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 가성비 소고기 맛집",
+        "url": "https://blog.naver.com/nanda159/224234861478",
+        "date": "2026-03-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 21일 전국 음식점 378곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224485670035",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 9월 20일 전국 음식점 578곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224417495227",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pd7r2nk",
+    "name": "심취",
+    "category": "술집>요리주점",
+    "address": "부산광역시 금정구 부산대학로50번길 44 1층 심취",
+    "tel": "",
+    "link": "http://www.instagram.com/simchui_bin",
+    "lat": 35.233258,
+    "lng": 129.086529,
+    "dist": 832,
+    "desc": "",
+    "reviews": {
+     "blog": 660718,
+     "cafe": 166813,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 2,
+    "zone": "st:장전역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pkvgbr0",
+    "name": "이츠키",
+    "category": "술집>이자카야",
+    "address": "부산광역시 금정구 장전로12번길 24 1층",
+    "tel": "",
+    "link": "http://instagram.com/itsuki_izakaya",
+    "lat": 35.228786,
+    "lng": 129.087995,
+    "dist": 1247,
+    "desc": "",
+    "reviews": {
+     "blog": 43198,
+     "cafe": 21979,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "광주 동명동 맛집 이츠키 | 크리스마스 데이트하기 좋은 이자카야",
+        "url": "https://blog.naver.com/13-00/224494849051",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[광주/동명동]안주 분위기 맛집 데이트 맛집 감성 좋은 이자카야 ::",
+        "url": "https://blog.naver.com/snmm706/224490417371",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[동명동 이츠키] 동명동 데이트 스팟ㅣ안주 맛집ㅣ바지락 나베와 단",
+        "url": "https://blog.naver.com/badnightmin/224483833755",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[유후인 료칸] 독채 객실과 프라이빗 노천탕",
+        "url": "https://blog.naver.com/jiw0ni_/224490529389",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "유후인 베테이 이츠키 료칸 객실종류 석식 후기(객실마다 프라이빗",
+        "url": "https://blog.naver.com/luvbittt/224445971094",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "유후인 료칸 베테이 이츠키 룸스타일 질문드려요",
+        "url": "https://cafe.naver.com/jpnstory/4443940",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "동명동 맛집 이츠키 | 새벽 3시까지 여는 대방어 사시미 이자카야",
+        "url": "https://blog.naver.com/wldbs3163/224489508318",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 이츠키의 또 다른 장점은 늦게까지 한다는 것",
+        "url": "https://blog.naver.com/ujanamu-/224489016385",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 24,
+      "fit": 13,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p4cpyxm",
+    "name": "장전상회",
+    "category": "음식점>술집",
+    "address": "부산광역시 금정구 부산대학로64번길 142 1층 장전상회",
+    "tel": "",
+    "link": "",
+    "lat": 35.237798,
+    "lng": 129.086148,
+    "dist": 698,
+    "desc": "",
+    "reviews": {
+     "blog": 24476,
+     "cafe": 10608,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 6,
+    "zone": "st:장전역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p179lhtv",
+    "name": "백석",
+    "category": "술집>바(BAR)",
+    "address": "부산광역시 금정구 부산대학로38번길 23-1 1층 부산대 백석",
+    "tel": "",
+    "link": "https://www.instagram.com/h_e_e_e_k?igsh=ZWRtMnp2ZmNkcWdv",
+    "lat": 35.232299,
+    "lng": 129.087141,
+    "dist": 935,
+    "desc": "",
+    "reviews": {
+     "blog": 1671753,
+     "cafe": 1251992,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:장전역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pbxzhxr",
+    "name": "행님포차 부산대점",
+    "category": "술집>포장마차",
+    "address": "부산광역시 금정구 부산대학로49번길 19 2층 행님포차",
+    "tel": "",
+    "link": "http://www.instagram.com/hengnimpocha",
+    "lat": 35.230361,
+    "lng": 129.085806,
+    "dist": 984,
+    "desc": "",
+    "reviews": {
+     "blog": 370,
+     "cafe": 5,
+     "latest": "2026-10-27"
+    },
+    "studentPosts": 33,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "부산대술집 가성비 맛집 추천 후기 [행님포차 부산",
+        "url": "https://blog.naver.com/aic410/224314417476",
+        "date": "2026-06-13",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 부산대술집 장전동",
+        "url": "https://blog.naver.com/sj960703/224181556359",
+        "date": "2026-02-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산대 행님포차] 포차 느낌나는 가성비 좋은 부산대역 근처 술집",
+        "url": "https://blog.naver.com/subini1611/224308423467",
+        "date": "2026-06-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가게는 60평대 규모로 넓고 쾌적했고 90년대",
+        "url": "https://blog.naver.com/datepop/223875447269",
+        "date": "2025-05-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가족과도 편하게 즐길 수 있으며 넓은 공간속에서 생일",
+        "url": "https://cafe.naver.com/rudtjdeo/153",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 11,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p10xzlnk",
+    "name": "술이생각날때",
+    "category": "술집>맥주,호프",
+    "address": "부산광역시 금정구 금정로60번길 42 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/soolsaeng_pnu",
+    "lat": 35.2293,
+    "lng": 129.088496,
+    "dist": 1239,
+    "desc": "",
+    "reviews": {
+     "blog": 13611968,
+     "cafe": 1525424,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1i4vho6",
+    "name": "빅대디포장마차 부산대점",
+    "category": "술집>요리주점",
+    "address": "부산광역시 금정구 부산대학로50번길 22 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/bigdaddy_pnu?igsh=MTNoc3E5dDlqaWZkdA==",
+    "lat": 35.232366,
+    "lng": 129.086263,
+    "dist": 865,
+    "desc": "",
+    "reviews": {
+     "blog": 518,
+     "cafe": 1,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 30,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부산대 가성비 좋은 포장마차 술집 안주 맛집",
+        "url": "https://blog.naver.com/feliz927/224449314278",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 가성비 술집 치킨 5900원 빅대디포장마차 내돈내산 방문후기",
+        "url": "https://blog.naver.com/postmealdiary/224141930394",
+        "date": "2026-01-10",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 가성비 맛집 빅대디포장마차 솔직 방문 후기",
+        "url": "https://blog.naver.com/career-skh/223847593063",
+        "date": "2025-04-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pobxyti",
+    "name": "밀실",
+    "category": "술집>바(BAR)",
+    "address": "부산광역시 금정구 부산대학로38번길 32 2층 밀실",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/millsilbar",
+    "lat": 35.232601,
+    "lng": 129.087631,
+    "dist": 955,
+    "desc": "",
+    "reviews": {
+     "blog": 226850,
+     "cafe": 60075,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대 칵테일바 밀실｜부산대 데이트 2차로 추천하는 감성 바",
+        "url": "https://blog.naver.com/shu-kkikki/224484471591",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "밀실 70억 줄거리 50일을 버티면 500만 달러 영화의 주인공은 연인 관계인",
+        "url": "https://blog.naver.com/jshee45/224401201777",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 28,
+      "fit": 3,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pnpiedm",
+    "name": "거누광장 부산대 본점",
+    "category": "술집>요리주점",
+    "address": "부산광역시 금정구 부산대학로50번길 13 지하1층 거누광장",
+    "tel": "",
+    "link": "https://www.instagram.com/geonusquare_busan",
+    "lat": 35.231943,
+    "lng": 129.086001,
+    "dist": 875,
+    "desc": "",
+    "reviews": {
+     "blog": 53,
+     "cafe": 0,
+     "latest": "2026-09-03"
+    },
+    "studentPosts": 30,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "부산대 안주맛집 단체모임 가성비 술집 거누광장 부산대 본점 시사",
+        "url": "https://blog.naver.com/lovetodaylivetomorow/224350513689",
+        "date": "2026-07-18",
+        "src": "블로그"
+       },
+       {
+        "text": "거누광장은 부산대학교 인근에서 이미 가성비 좋은 술집으로 입소문이",
+        "url": "https://blog.naver.com/sunranan/224156455131",
+        "date": "2026-01-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 술집 단체 모임 가성비 가맥집 거누광장",
+        "url": "https://blog.naver.com/qorrud12676/224152282463",
+        "date": "2026-01-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산대 술집 단체 모임 가능한 거누광장",
+        "url": "https://blog.naver.com/oyj5375/224348806472",
+        "date": "2026-07-16",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 안주맛집 단체모임 가성비 술집 거누광장 부산대 본점 시사",
+        "url": "https://blog.naver.com/lovetodaylivetomorow/224350513689",
+        "date": "2026-07-18",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 술집 단체 모임 가성비 가맥집 거누광장",
+        "url": "https://blog.naver.com/qorrud12676/224152282463",
+        "date": "2026-01-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 4,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1oa2c9g",
+    "name": "하이뎅",
+    "category": "술집>요리주점",
+    "address": "부산광역시 금정구 장전로12번길 30 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/hideng_official?igsh=ZXBsNjRuNmhvdGdh&utm_source=qr",
+    "lat": 35.229002,
+    "lng": 129.088021,
+    "dist": 1232,
+    "desc": "",
+    "reviews": {
+     "blog": 301,
+     "cafe": 14,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 28,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산대 근처에서 밤늦게 든든하게 먹을 데 찾다가 '하이뎅",
+        "url": "https://blog.naver.com/kar3215/224418701372",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "먹으러 ‘하이뎅’ 방문해보세요 새벽두시까지하는집이니 늦게가도",
+        "url": "https://blog.naver.com/juhahae/224150176808",
+        "date": "2026-01-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "여기도 웨이팅 개쩜 ㅠ 여기도 갔는데 자리 텅텅 비었는데 자리",
+        "url": "https://blog.naver.com/junee201/224469871965",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대맛집 하이뎅 줄 서서 먹는 찐 맛집 부산대스지 술이 잘 들어",
+        "url": "https://blog.naver.com/somiii_j/223036819674",
+        "date": "2023-03-06",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1yzmev9",
+    "name": "퍼멘타하우스",
+    "category": "음식점>술집",
+    "address": "부산광역시 금정구 부산대학로50번길 37 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/fermenta.house",
+    "lat": 35.233011,
+    "lng": 129.08627,
+    "dist": 826,
+    "desc": "",
+    "reviews": {
+     "blog": 85,
+     "cafe": 0,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 28,
+    "zone": "st:장전역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "분위기 좋은 데이트 맛집 퍼멘타하우스",
+        "url": "https://blog.naver.com/warmth_archive/224224263126",
+        "date": "2026-03-21",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 술집 추천｜데이트하기 좋은 전통주점 퍼멘타하우스",
+        "url": "https://blog.naver.com/gisel2002/224180708327",
+        "date": "2026-02-12",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 감성 술집 데이트 느좋 술집 전통주 한식 주점 상세정보 퍼멘타하우스 ️ 영업시간 [월~토] 18:00~2:00 정기휴무 일요일 ✅ 부산…",
+        "url": "https://blog.naver.com/nyaaaaam_/224252943232",
+        "date": "2026-04-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 장전동 술집 부산대 술집 퍼멘타하우스 Fermenta house 장전동 사랑방 위치 부산 금정구 부산대학로 50번길 37 2층 ⏰ 운영시…",
+        "url": "https://blog.naver.com/lovedonutsyou/224037997688",
+        "date": "2025-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대 감성 술집 데이트 느좋 술집 전통주 한식 주점 상세정보 퍼멘타하우스 ️ 영업시간 [월~토] 18:00~2:00 정기휴무 일요일 ✅ 부산…",
+        "url": "https://blog.naver.com/nyaaaaam_/224252943232",
+        "date": "2026-04-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 예약이 된다는 글이 많아요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 7,
+      "fit": 6,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "plt01yk",
+    "name": "우마이",
+    "category": "술집>이자카야",
+    "address": "부산광역시 금정구 금정로60번길 48-2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/umaibusan",
+    "lat": 35.229133,
+    "lng": 129.088654,
+    "dist": 1263,
+    "desc": "",
+    "reviews": {
+     "blog": 119148,
+     "cafe": 54476,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "웨이팅하는 이유 드디어 알았다",
+        "url": "https://blog.naver.com/ekdud988/224488883499",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "연남동 걸을 때마다 웨이팅 지리던,",
+        "url": "https://blog.naver.com/from160201/224486098484",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "일본 다카마쓰 해물 우마이몬야 하마카이도 카지야마치점 웨이팅없",
+        "url": "https://blog.naver.com/choi__castle/224473040559",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p11z5q5g",
+    "name": "원더러스트 커피치킨호프",
+    "category": "술집>맥주,호프",
+    "address": "부산광역시 금정구 금정로 197 한국캘리그라피디자인센터 사옥내",
+    "tel": "",
+    "link": "https://blog.naver.com/vitaok",
+    "lat": 35.242226,
+    "lng": 129.088482,
+    "dist": 1079,
+    "desc": "",
+    "reviews": {
+     "blog": 24,
+     "cafe": 4,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 1,
+    "zone": "st:장전역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 21,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   }
+  ]
+ }
+}

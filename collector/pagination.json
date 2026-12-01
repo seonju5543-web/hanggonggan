@@ -8,11 +8,7 @@
   "checkedAt": "2026-11-30"
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSeq=257": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "page"
-  },
+  "ok": false,
   "checkedAt": "2026-11-30"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice06.do": {
@@ -156,12 +152,8 @@
   "checkedAt": "2026-11-17"
  },
  "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "page"
-  },
-  "checkedAt": "2026-10-11"
+  "ok": false,
+  "checkedAt": "2026-11-30"
  },
  "https://www.sogang.ac.kr/ko/scholarship-notice": {
   "ok": false,
@@ -188,11 +180,7 @@
   "checkedAt": "2026-09-30"
  },
  "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "pageNo"
-  },
+  "ok": false,
   "checkedAt": "2026-11-30"
  },
  "https://www.smu.ac.kr/kor/life/notice.do": {

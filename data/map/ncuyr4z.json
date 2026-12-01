@@ -3,27 +3,24 @@
  "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
  "school": "전북대학교",
  "key": "ncuyr4z",
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "gate": {
-  "name": "전북대학교 전주캠퍼스",
-  "lat": 35.846257,
-  "lng": 127.132005
+  "name": "전북대학교 삼성문화회관",
+  "address": "전북특별자치도 전주시 덕진구 금암동 665",
+  "lat": 35.843399,
+  "lng": 127.130063
  },
  "zones": [
   {
    "id": "gate",
    "name": "정문 앞",
-   "lat": 35.846257,
-   "lng": 127.132005,
+   "lat": 35.843399,
+   "lng": 127.130063,
    "dist": 0
   },
   {
    "id": "dong:(덕진동",
    "name": "(덕진동 쪽"
-  },
-  {
-   "id": "dong:락엔락상가",
-   "name": "락엔락상가 쪽"
   }
  ],
  "counts": {
@@ -42,15 +39,15 @@
     "link": "",
     "lat": 35.843029,
     "lng": 127.128743,
-    "dist": 464,
+    "dist": 126,
     "desc": "",
     "reviews": {
-     "blog": 110810,
+     "blog": 110828,
      "cafe": 11790,
      "latest": "2026-11-29"
     },
     "studentPosts": 3,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "study",
@@ -80,18 +77,18 @@
      {
       "id": "late",
       "t": "늦게까지 영업",
-      "n": 4,
+      "n": 5,
       "q": [
-       {
-        "text": "24시간 5,900원에 커피까지",
-        "url": "https://blog.naver.com/ssseriesss/224496832643",
-        "date": "2026-11-29",
-        "src": "블로그"
-       },
        {
         "text": "[영등포구청 스터디카페] 영등포구청역 스터디카페 24시간 5,900원 커",
         "url": "https://blog.naver.com/jjupjjupbaksaya/224483468602",
         "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 5,900원에 커피까지",
+        "url": "https://blog.naver.com/ssseriesss/224496832643",
+        "date": "2026-11-29",
         "src": "블로그"
        },
        {
@@ -174,144 +171,16 @@
     ],
     "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
     "score": {
-     "total": 79,
+     "total": 82,
      "parts": {
       "pop": 23,
       "fit": 25,
       "student": 9,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
     "rank": 1,
-    "top": true
-   },
-   {
-    "id": "p1vrmxiy",
-    "name": "카페 프로바이더",
-    "category": "카페,디저트>카페",
-    "address": "전북특별자치도 전주시 덕진구 명륜3길 13-1",
-    "tel": "",
-    "link": "https://www.instagram.com/cafeprovider",
-    "lat": 35.842596,
-    "lng": 127.127577,
-    "dist": 570,
-    "desc": "",
-    "reviews": {
-     "blog": 7960,
-     "cafe": 5839,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 5,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 11,
-      "q": [
-       {
-        "text": "카페 분위기 자체도 좋아서 데이트나 친구랑 놀러가기도 참 좋은",
-        "url": "https://blog.naver.com/mnkj97/224482954167",
-        "date": "2026-11-19",
-        "src": "블로그"
-       },
-       {
-        "text": "밤에는 bar로 즐기는 분위기 좋은 성수 핫플 성수에는 카페가 워낙 많아서 어디를 갈지 정하는 것도 일이었음",
-        "url": "https://blog.naver.com/jay0_088/224430664919",
-        "date": "2026-10-03",
-        "src": "블로그"
-       },
-       {
-        "text": "오랜만에 평일에 연차쓰고 성수로 놀러 왔어요 성수는 메인 거리도 예쁘고 분위기 좋은 카페가 많지만 이렇게 골목골목 숨은",
-        "url": "https://blog.naver.com/hyei_00_/224423435293",
-        "date": "2026-09-26",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "study",
-      "t": "카공하기 좋음",
-      "n": 4,
-      "q": [
-       {
-        "text": "사운드프로바이더 | 성수 카공 카페",
-        "url": "https://blog.naver.com/choo_jin/224480620085",
-        "date": "2026-11-18",
-        "src": "블로그"
-       },
-       {
-        "text": "성수 분위기 좋은 느좋 카페 사운드프로바이더 조용한 카공 작업 추",
-        "url": "https://blog.naver.com/imdongri/224460607288",
-        "date": "2026-11-01",
-        "src": "블로그"
-       },
-       {
-        "text": "[성수동 카페] 낮에는 카공하기 좋은 쾌적한 카페 ‘사운드프로바이",
-        "url": "https://blog.naver.com/wowsohn/224436949244",
-        "date": "2026-10-10",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "quiet",
-      "t": "조용한 편",
-      "n": 3,
-      "q": [
-       {
-        "text": "성수 분위기 좋은 느좋 카페 사운드프로바이더 조용한 카공 작업 추",
-        "url": "https://blog.naver.com/imdongri/224460607288",
-        "date": "2026-11-01",
-        "src": "블로그"
-       },
-       {
-        "text": "[일상/나들이] 성수 조용한 골목에서 자매 데이트 (무녹/munok/사운드",
-        "url": "https://blog.naver.com/lyoon03/224424272664",
-        "date": "2026-09-28",
-        "src": "블로그"
-       },
-       {
-        "text": "성수 조용한 카페 추천 사운드 프로바이더 카페앤바",
-        "url": "https://blog.naver.com/cherish317_/224326760776",
-        "date": "2026-06-25",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "dessert",
-      "t": "디저트가 유명함",
-      "n": 2,
-      "q": [
-       {
-        "text": "술한잔하고 싶을때 들러도 좋을것 같다 성수 디저트 맛집이 궁금하다면 *⁀➷ https://m",
-        "url": "https://blog.naver.com/eunor0/224368372081",
-        "date": "2026-08-05",
-        "src": "블로그"
-       },
-       {
-        "text": "위치 #카페프로바이더 #전북대카페 #전북대인갬카페 #전북대디저트맛집 #데이트코스카페 #전주카페추천 #디저트맛집 #전북대 #전주디저트맛집 #전주…",
-        "url": "https://blog.naver.com/qazxcsd22/222225568998",
-        "date": "2021-01-30",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "데이트하기 좋고 공부하기 좋다는 글이 많아요",
-    "score": {
-     "total": 77,
-     "parts": {
-      "pop": 16,
-      "fit": 24,
-      "student": 15,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 2,
     "top": true
    },
    {
@@ -323,20 +192,20 @@
     "link": "",
     "lat": 35.841692,
     "lng": 127.126941,
-    "dist": 683,
+    "dist": 339,
     "desc": "",
     "reviews": {
-     "blog": 91828,
-     "cafe": 84613,
+     "blog": 91863,
+     "cafe": 84617,
      "latest": "2026-11-28"
     },
     "studentPosts": 1,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 5,
+      "n": 4,
       "q": [
        {
         "text": "했다 #구디카페 #구로디지털단지역카페 #구디디저트카페 #온초점 #카페온초점 #구디온초점 #독산동카페 #금천구카페 #구디감성카페 #구로디지털단지…",
@@ -434,14 +303,142 @@
       ]
      }
     ],
-    "summary": "데이트하기 좋고 공부하기 좋다는 글이 많아요",
+    "summary": "데이트하기 좋고 공부하기 좋다는 글이 있어요",
     "score": {
-     "total": 74,
+     "total": 77,
      "parts": {
       "pop": 28,
       "fit": 24,
       "student": 3,
-      "near": 9,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1vrmxiy",
+    "name": "카페 프로바이더",
+    "category": "카페,디저트>카페",
+    "address": "전북특별자치도 전주시 덕진구 명륜3길 13-1",
+    "tel": "",
+    "link": "https://www.instagram.com/cafeprovider",
+    "lat": 35.842596,
+    "lng": 127.127577,
+    "dist": 241,
+    "desc": "",
+    "reviews": {
+     "blog": 7960,
+     "cafe": 5837,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "카페 분위기 자체도 좋아서 데이트나 친구랑 놀러가기도 참 좋은",
+        "url": "https://blog.naver.com/mnkj97/224482954167",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "성수동 데이트 코스 음악과 커피가 있는 사운드프로바이더",
+        "url": "https://blog.naver.com/jinispace_/224498702911",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[일상/나들이] 성수 조용한 골목에서 자매 데이트 (무녹/munok/사운드",
+        "url": "https://blog.naver.com/lyoon03/224424272664",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "사운드프로바이더 | 성수 카공 카페",
+        "url": "https://blog.naver.com/choo_jin/224480620085",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "성수 분위기 좋은 느좋 카페 사운드프로바이더 조용한 카공 작업 추",
+        "url": "https://blog.naver.com/imdongri/224460607288",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "[성수동 카페] 낮에는 카공하기 좋은 쾌적한 카페 ‘사운드프로바이",
+        "url": "https://blog.naver.com/wowsohn/224436949244",
+        "date": "2026-10-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "성수 분위기 좋은 느좋 카페 사운드프로바이더 조용한 카공 작업 추",
+        "url": "https://blog.naver.com/imdongri/224460607288",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "[일상/나들이] 성수 조용한 골목에서 자매 데이트 (무녹/munok/사운드",
+        "url": "https://blog.naver.com/lyoon03/224424272664",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "성수 조용한 카페 추천 사운드 프로바이더 카페앤바",
+        "url": "https://blog.naver.com/cherish317_/224326760776",
+        "date": "2026-06-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "술한잔하고 싶을때 들러도 좋을것 같다 성수 디저트 맛집이 궁금하다면 *⁀➷ https://m",
+        "url": "https://blog.naver.com/eunor0/224368372081",
+        "date": "2026-08-05",
+        "src": "블로그"
+       },
+       {
+        "text": "메뉴판이미지 카페프로바이더는 디저트 맛집으로 알려진만큼 다양한 음료와 디저트들이 있었어요",
+        "url": "https://blog.naver.com/nyum_yummy/224222730775",
+        "date": "2026-03-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 16,
+      "fit": 24,
+      "student": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -457,41 +454,16 @@
     "link": "https://www.instagram.com/os_square_",
     "lat": 35.843399,
     "lng": 127.130063,
-    "dist": 363,
+    "dist": 0,
     "desc": "",
     "reviews": {
-     "blog": 6599,
+     "blog": 6600,
      "cafe": 2204,
      "latest": "2026-11-30"
     },
     "studentPosts": 28,
     "zone": "gate",
     "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 5,
-      "q": [
-       {
-        "text": "전북대 카페 오스스퀘어 | 디저트가 맛있는 전주 데이트 카페",
-        "url": "https://blog.naver.com/milktour_review/224480437492",
-        "date": "2026-11-17",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 디저트 분위기 좋은 전북대학교 카페 오스스퀘어 케이크와",
-        "url": "https://blog.naver.com/beautybitebyyeonsoo/224426177875",
-        "date": "2026-10-21",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 구정문 근처 분위기 좋으면서 카공하기 좋은 카페인 오스스퀘어 카페에 다녀왔어요 여긴 여러 번 방문했었는데 올 때마다 좋았던 기억이 남아…",
-        "url": "https://blog.naver.com/bbsisi_/224468761168",
-        "date": "2026-11-08",
-        "src": "블로그"
-       }
-      ]
-     },
      {
       "id": "roomy",
       "t": "자리가 넓음",
@@ -581,14 +553,14 @@
       ]
      }
     ],
-    "summary": "데이트하기 좋고 자리가 넓다는 글이 많아요",
+    "summary": "자리가 넓고 프라이빗한 공간이 있다는 글이 있어요",
     "score": {
      "total": 74,
      "parts": {
       "pop": 14,
-      "fit": 23,
+      "fit": 20,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -604,87 +576,28 @@
     "link": "https://www.instagram.com/freepark______",
     "lat": 35.844011,
     "lng": 127.125174,
-    "dist": 664,
+    "dist": 446,
     "desc": "",
     "reviews": {
-     "blog": 2962541,
-     "cafe": 2575510,
+     "blog": 2962897,
+     "cafe": 2575634,
      "latest": "2026-11-28"
     },
-    "studentPosts": 3,
+    "studentPosts": 4,
     "zone": "etc",
     "tags": [],
     "summary": "",
     "score": {
-     "total": 63,
+     "total": 69,
      "parts": {
       "pop": 35,
       "fit": 0,
-      "student": 9,
-      "near": 9,
+      "student": 12,
+      "near": 12,
       "fresh": 10
      }
     },
     "rank": 5,
-    "top": true
-   },
-   {
-    "id": "p1y0vln6",
-    "name": "카페 한올",
-    "category": "음식점>카페,디저트",
-    "address": "전북특별자치도 전주시 덕진구 창포길 49-10 카페 한올(국제컨벤션센터 옥상)",
-    "tel": "",
-    "link": "https://www.instagram.com/cafe_hanol/",
-    "lat": 35.850696,
-    "lng": 127.122515,
-    "dist": 988,
-    "desc": "",
-    "reviews": {
-     "blog": 61499,
-     "cafe": 87026,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 7,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 14,
-      "q": [
-       {
-        "text": "전주 카페 한올 | 야경 예쁜 카페",
-        "url": "https://blog.naver.com/ckrzl1212/224486445323",
-        "date": "2026-11-22",
-        "src": "블로그"
-       },
-       {
-        "text": "전주에 많은 한옥 카페들 중 덕진공원 뷰가 좋다는 후기를 보고 다녀온 \"전주 한올카페\" 인스타나 블로그 후기의 예쁜 뷰 보고 갔다면 살짝 실망…",
-        "url": "https://blog.naver.com/itshoe_17/224498497166",
-        "date": "2026-11-30",
-        "src": "블로그"
-       },
-       {
-        "text": "#전주카페 #전주카페추천 #카페한올 #전주카페한올 #전주한옥카페 #덕진공원카페 #전북대카페 #전주대형카페 #전주뷰맛집 #전주베이커리카페 #전주…",
-        "url": "https://blog.naver.com/shy414603/224490112128",
-        "date": "2026-11-24",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "데이트하기 좋다는 글이 많아요",
-    "score": {
-     "total": 63,
-     "parts": {
-      "pop": 26,
-      "fit": 3,
-      "student": 15,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 6,
     "top": true
    },
    {
@@ -696,15 +609,15 @@
     "link": "https://formalcoffee.com",
     "lat": 35.841953,
     "lng": 127.128753,
-    "dist": 561,
+    "dist": 199,
     "desc": "",
     "reviews": {
-     "blog": 19351,
+     "blog": 19354,
      "cafe": 1706,
      "latest": "2026-11-26"
     },
     "studentPosts": 10,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "date",
@@ -728,100 +641,16 @@
     ],
     "summary": "데이트하기 좋다는 글이 있어요",
     "score": {
-     "total": 61,
+     "total": 64,
      "parts": {
       "pop": 21,
       "fit": 3,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
-    "rank": 7,
-    "top": true
-   },
-   {
-    "id": "ppc0qn0",
-    "name": "진스갤러리",
-    "category": "음식점>카페,디저트",
-    "address": "전북특별자치도 전주시 덕진구 들사평3길 20 진스갤러리",
-    "tel": "",
-    "link": "https://www.instagram.com/p/Cp5Awj9ra3C/?igshid=YmMyMTA2M2Y=",
-    "lat": 35.840233,
-    "lng": 127.123032,
-    "dist": 1050,
-    "desc": "",
-    "reviews": {
-     "blog": 9476,
-     "cafe": 10045,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 15,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 6,
-      "q": [
-       {
-        "text": "쌀쌀한 날엔 따뜻한 커피 한 잔에 달달한 디저트가 생각나요~~조용히 앉아서 쉬다 오고 싶은 날이면 분위기 좋은 카페가 더 간절해지더라고요 ㅎㅎ…",
-        "url": "https://blog.naver.com/smallcloud1115/224486762368",
-        "date": "2026-11-23",
-        "src": "블로그"
-       },
-       {
-        "text": "분위기 좋은 전주 갤러리 카페 추천",
-        "url": "https://blog.naver.com/dear_jade/224480125659",
-        "date": "2026-11-17",
-        "src": "블로그"
-       },
-       {
-        "text": "코코미소에요 :) 오늘은 전주 여행 중 방문했던 분위기 좋은 전주카페 '진스갤러리' 를 소개해 드리려고 해요 :) 이번에 방문한 '진스갤러리'…",
-        "url": "https://blog.naver.com/phlbestf1052/224455451687",
-        "date": "2026-10-27",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "quiet",
-      "t": "조용한 편",
-      "n": 3,
-      "q": [
-       {
-        "text": "쌀쌀한 날엔 따뜻한 커피 한 잔에 달달한 디저트가 생각나요~~조용히 앉아서 쉬다 오고 싶은 날이면 분위기 좋은 카페가 더 간절해지더라고요 ㅎㅎ…",
-        "url": "https://blog.naver.com/smallcloud1115/224486762368",
-        "date": "2026-11-23",
-        "src": "블로그"
-       },
-       {
-        "text": "평소에 조용한 분위기에서 커피를 즐기는 걸 좋아해서 이번에 새로운 공간을 찾아보게 되었어요",
-        "url": "https://blog.naver.com/phn2514/224462041463",
-        "date": "2026-11-02",
-        "src": "블로그"
-       },
-       {
-        "text": "전주 구 법원 인근의 조용한 주택 골목 안에 자리 잡고 있는 카페예요",
-        "url": "https://blog.naver.com/iam_ssoi/224456880798",
-        "date": "2026-10-28",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "데이트하기 좋고 조용하다는 글이 많아요",
-    "score": {
-     "total": 60,
-     "parts": {
-      "pop": 19,
-      "fit": 10,
-      "student": 15,
-      "near": 6,
-      "fresh": 10
-     }
-    },
-    "rank": 8,
+    "rank": 6,
     "top": true
    },
    {
@@ -833,7 +662,7 @@
     "link": "https://blog.naver.com/daesulcompany",
     "lat": 35.843305,
     "lng": 127.127016,
-    "dist": 557,
+    "dist": 275,
     "desc": "",
     "reviews": {
      "blog": 3059,
@@ -841,7 +670,7 @@
      "latest": "2026-11-29"
     },
     "studentPosts": 26,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "dessert",
@@ -896,12 +725,130 @@
     ],
     "summary": "디저트가 유명하고 데이트하기 좋다는 글이 많아요",
     "score": {
-     "total": 59,
+     "total": 62,
      "parts": {
       "pop": 12,
       "fit": 10,
       "student": 15,
-      "near": 12,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1y0vln6",
+    "name": "카페 한올",
+    "category": "음식점>카페,디저트",
+    "address": "전북특별자치도 전주시 덕진구 창포길 49-10 카페 한올(국제컨벤션센터 옥상)",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_hanol/",
+    "lat": 35.850696,
+    "lng": 127.122515,
+    "dist": 1059,
+    "desc": "",
+    "reviews": {
+     "blog": 61501,
+     "cafe": 87029,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "전주데이트 #전주여행 #전주여행코스 #전주가볼만한곳 #전주핫플 #전주신상카페 #카페한올 #전주덕진공원 #전주감성카페 #카페한올후기 #카페한올메…",
+        "url": "https://blog.naver.com/dreamenet/224423018647",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "#전주카페 #전주카페추천 #카페한올 #전주카페한올 #전주한옥카페 #덕진공원카페 #전북대카페 #전주대형카페 #전주뷰맛집 #전주베이커리카페 #전주…",
+        "url": "https://blog.naver.com/shy414603/224490112128",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "#전주카페 #전주카페추천 #카페한올 #전주한올카페 #덕진공원 #덕진공원카페 #덕진공원근처카페 #전주뷰좋은카페 #전주한옥카페 #전주대형카페 #전…",
+        "url": "https://blog.naver.com/2daug/224417608741",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 26,
+      "fit": 3,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "ppc0qn0",
+    "name": "진스갤러리",
+    "category": "음식점>카페,디저트",
+    "address": "전북특별자치도 전주시 덕진구 들사평3길 20 진스갤러리",
+    "tel": "",
+    "link": "https://www.instagram.com/p/Cp5Awj9ra3C/?igshid=YmMyMTA2M2Y=",
+    "lat": 35.840233,
+    "lng": 127.123032,
+    "dist": 725,
+    "desc": "",
+    "reviews": {
+     "blog": 9481,
+     "cafe": 10046,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 15,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "쌀쌀한 날엔 따뜻한 커피 한 잔에 달달한 디저트가 생각나요~~조용히 앉아서 쉬다 오고 싶은 날이면 분위기 좋은 카페가 더 간절해지더라고요 ㅎㅎ…",
+        "url": "https://blog.naver.com/smallcloud1115/224486762368",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "평소에 조용한 분위기에서 커피를 즐기는 걸 좋아해서 이번에 새로운 공간을 찾아보게 되었어요",
+        "url": "https://blog.naver.com/phn2514/224462041463",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "전주 구 법원 인근의 조용한 주택 골목 안에 자리 잡고 있는 카페예요",
+        "url": "https://blog.naver.com/iam_ssoi/224456880798",
+        "date": "2026-10-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
       "fresh": 10
      }
     },
@@ -917,20 +864,20 @@
     "link": "https://youtube.com/@infull-pb9yd?si=esc74_TLtQruBew-",
     "lat": 35.843441,
     "lng": 127.127548,
-    "dist": 509,
+    "dist": 227,
     "desc": "",
     "reviews": {
      "blog": 688,
      "cafe": 51,
-     "latest": "2026-11-30"
+     "latest": "2026-11-22"
     },
     "studentPosts": 35,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "late",
       "t": "늦게까지 영업",
-      "n": 20,
+      "n": 21,
       "q": [
        {
         "text": "11 호 #만화 #전주 #데이트 #웹툰 #신간도서 #입고 #24시 #연중무휴 #카페 #머든 #머든전북대점 #신간",
@@ -955,7 +902,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 8,
+      "n": 9,
       "q": [
        {
         "text": "11 호 #만화 #전주 #데이트 #웹툰 #신간도서 #입고 #24시 #연중무휴 #카페 #머든 #머든전북대점 #신간",
@@ -976,25 +923,6 @@
         "src": "블로그"
        }
       ]
-     },
-     {
-      "id": "students",
-      "t": "대학생이 많이 감",
-      "n": 2,
-      "q": [
-       {
-        "text": "만화카페 머든 전북대점은 전북대 정문에서 가까워 대학생들도 많고 접근성도 좋아요",
-        "url": "https://blog.naver.com/ed2337/224486517140",
-        "date": "2026-11-22",
-        "src": "블로그"
-       },
-       {
-        "text": "남편도 친구들과 모임이 있어서",
-        "url": "https://blog.naver.com/gpdk10/224498196941",
-        "date": "2026-11-30",
-        "src": "블로그"
-       }
-      ]
      }
     ],
     "summary": "늦게까지 열고 데이트하기 좋다는 글이 많아요",
@@ -1002,9 +930,9 @@
      "total": 57,
      "parts": {
       "pop": 7,
-      "fit": 13,
+      "fit": 10,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -1020,7 +948,7 @@
     "link": "https://smartstore.naver.com/peaceorpeace",
     "lat": 35.842462,
     "lng": 127.126473,
-    "dist": 653,
+    "dist": 340,
     "desc": "",
     "reviews": {
      "blog": 1334,
@@ -1028,7 +956,7 @@
      "latest": "2026-11-28"
     },
     "studentPosts": 24,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "study",
@@ -1083,12 +1011,12 @@
     ],
     "summary": "공부하기 좋고 데이트하기 좋다는 글이 있어요",
     "score": {
-     "total": 53,
+     "total": 56,
      "parts": {
       "pop": 9,
       "fit": 10,
       "student": 15,
-      "near": 9,
+      "near": 12,
       "fresh": 10
      }
     },
@@ -1104,11 +1032,11 @@
     "link": "",
     "lat": 35.851563,
     "lng": 127.121198,
-    "dist": 1139,
+    "dist": 1209,
     "desc": "",
     "reviews": {
-     "blog": 478197,
-     "cafe": 789128,
+     "blog": 478314,
+     "cafe": 789169,
      "latest": "2026-11-28"
     },
     "studentPosts": 0,
@@ -1163,11 +1091,11 @@
     "link": "http://www.instagram.com/oboe_cafe",
     "lat": 35.841482,
     "lng": 127.138765,
-    "dist": 808,
+    "dist": 813,
     "desc": "",
     "reviews": {
-     "blog": 126249,
-     "cafe": 54543,
+     "blog": 126264,
+     "cafe": 54547,
      "latest": "2026-11-30"
     },
     "studentPosts": 1,
@@ -1196,7 +1124,7 @@
     "link": "http://www.starbucks.co.kr/",
     "lat": 35.843016,
     "lng": 127.126771,
-    "dist": 594,
+    "dist": 300,
     "desc": "",
     "reviews": {
      "blog": 496,
@@ -1204,7 +1132,7 @@
      "latest": "2026-11-20"
     },
     "studentPosts": 45,
-    "zone": "dong:(덕진동",
+    "zone": "gate",
     "tags": [
      {
       "id": "private",
@@ -1247,12 +1175,12 @@
     ],
     "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 있어요",
     "score": {
-     "total": 48,
+     "total": 51,
      "parts": {
       "pop": 5,
       "fit": 6,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -1268,7 +1196,7 @@
     "link": "http://www.starbucks.co.kr/",
     "lat": 35.842878,
     "lng": 127.124205,
-    "dist": 797,
+    "dist": 531,
     "desc": "",
     "reviews": {
      "blog": 139,
@@ -1280,12 +1208,12 @@
     "tags": [],
     "summary": "",
     "score": {
-     "total": 36,
+     "total": 39,
      "parts": {
       "pop": 2,
       "fit": 0,
       "student": 15,
-      "near": 9,
+      "near": 12,
       "fresh": 10
      }
     },
@@ -1303,15 +1231,15 @@
     "link": "https://면식당.com/",
     "lat": 35.843908,
     "lng": 127.12663,
-    "dist": 550,
+    "dist": 315,
     "desc": "",
     "reviews": {
-     "blog": 12331,
+     "blog": 12334,
      "cafe": 406,
-     "latest": "2026-11-26"
+     "latest": "2026-11-27"
     },
     "studentPosts": 49,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "solo",
@@ -1331,9 +1259,9 @@
         "src": "블로그"
        },
        {
-        "text": "혼밥하기 좋은 1인 샤브샤브 맛집 샤브온당 전북",
-        "url": "https://blog.naver.com/gpalgpal2/224488055216",
-        "date": "2026-11-23",
+        "text": "전북대 혼밥 단체 식사 맛스러운 언양",
+        "url": "https://blog.naver.com/zz0507/224466225638",
+        "date": "2026-11-05",
         "src": "블로그"
        }
       ]
@@ -1350,15 +1278,15 @@
         "src": "블로그"
        },
        {
-        "text": "& #전북대맛집 #전북대밥집 #전북대점심 #전북대데이트 #전북대가성비 #전북대면식당 #내돈내산 #솔직후기 #가성비맛집 #전북대가성비맛집 #전북…",
-        "url": "https://blog.naver.com/yoon_100_/224437779627",
-        "date": "2026-11-01",
-        "src": "블로그"
-       },
-       {
         "text": "패대기집 전북대점 | 전주 전북대 앞 24시간 연중무휴 가성비 좋은",
         "url": "https://blog.naver.com/ekrua01090/224493289762",
         "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "& #전북대맛집 #전북대밥집 #전북대점심 #전북대데이트 #전북대가성비 #전북대면식당 #내돈내산 #솔직후기 #가성비맛집 #전북대가성비맛집 #전북…",
+        "url": "https://blog.naver.com/yoon_100_/224437779627",
+        "date": "2026-11-01",
         "src": "블로그"
        }
       ]
@@ -1389,31 +1317,6 @@
       ]
      },
      {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 3,
-      "q": [
-       {
-        "text": "안녕하세요 고냠이입니다 :) 오늘은 전북대에서 훠궈를 무한리필로 먹을 수 있는 ' 굿굿훠궈마라탕",
-        "url": "https://blog.naver.com/gonyami_/224482607293",
-        "date": "2026-11-18",
-        "src": "블로그"
-       },
-       {
-        "text": "고기 푸짐한",
-        "url": "https://blog.naver.com/manttomuk/224479748005",
-        "date": "2026-11-16",
-        "src": "블로그"
-       },
-       {
-        "text": "[전주/카레] 전북대 혼밥 맛집 고씨네｜밥 리필까지 무료인 든든한",
-        "url": "https://blog.naver.com/euniraguyo/224491471530",
-        "date": "2026-11-25",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
       "id": "group",
       "t": "단체석 있음",
       "n": 2,
@@ -1427,6 +1330,25 @@
        {
         "text": "전주시 덕진구 명륜4길 11-1 여럿이",
         "url": "https://blog.naver.com/make_it_big_ds/224490941273",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "고기 푸짐한",
+        "url": "https://blog.naver.com/manttomuk/224479748005",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[전주/카레] 전북대 혼밥 맛집 고씨네｜밥 리필까지 무료인 든든한",
+        "url": "https://blog.naver.com/euniraguyo/224491471530",
         "date": "2026-11-25",
         "src": "블로그"
        }
@@ -1456,15 +1378,15 @@
     "link": "",
     "lat": 35.843381,
     "lng": 127.126567,
-    "dist": 585,
+    "dist": 315,
     "desc": "",
     "reviews": {
-     "blog": 842211,
-     "cafe": 79446,
+     "blog": 842462,
+     "cafe": 79448,
      "latest": "2026-11-30"
     },
     "studentPosts": 3,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "portion",
@@ -1572,15 +1494,15 @@
     "link": "",
     "lat": 35.844894,
     "lng": 127.126101,
-    "dist": 553,
+    "dist": 394,
     "desc": "",
     "reviews": {
-     "blog": 5529682,
-     "cafe": 1013009,
+     "blog": 5531086,
+     "cafe": 1013072,
      "latest": "2026-11-27"
     },
-    "studentPosts": 7,
-    "zone": "etc",
+    "studentPosts": 6,
+    "zone": "gate",
     "tags": [
      {
       "id": "cheap",
@@ -1588,15 +1510,15 @@
       "n": 3,
       "q": [
        {
-        "text": "천안 불당동 가성비 뷔페 맛집 \"THE 담음\" 수제치킨부터 수제돈가스",
-        "url": "https://blog.naver.com/hye7817/224484273113",
-        "date": "2026-11-20",
-        "src": "블로그"
-       },
-       {
         "text": "불당동에서 요즘 고물가 시대에도 13,900원에 즐길 수 있는 가성비 좋은 한식뷔페에 다녀왔어요",
         "url": "https://blog.naver.com/kima114/224489004638",
         "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "천안 불당동 가성비 뷔페 맛집 \"THE 담음\" 수제치킨부터 수제돈가스",
+        "url": "https://blog.naver.com/hye7817/224484273113",
+        "date": "2026-11-20",
         "src": "블로그"
        },
        {
@@ -1650,21 +1572,27 @@
     "link": "",
     "lat": 35.842763,
     "lng": 127.128161,
-    "dist": 521,
+    "dist": 185,
     "desc": "",
     "reviews": {
-     "blog": 2258,
+     "blog": 2259,
      "cafe": 17,
-     "latest": "2026-11-29"
+     "latest": "2026-11-30"
     },
     "studentPosts": 45,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "cheap",
       "t": "가성비 좋음",
       "n": 18,
       "q": [
+       {
+        "text": "오일내 전북대점 | 전북대 가성비 끝판왕 고기",
+        "url": "https://blog.naver.com/aengni/224498914380",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
        {
         "text": "[전북대맛집] 오일내 저렴하고 맛좋은 가성비 고기맛집 강추",
         "url": "https://blog.naver.com/blackswan0926/224494242180",
@@ -1675,12 +1603,6 @@
         "text": "[전주/전북대] 오일내 전북대점 : 가성비와 맛 둘다 잡은 한돈 고깃",
         "url": "https://blog.naver.com/melayzee/224480927238",
         "date": "2026-11-17",
-        "src": "블로그"
-       },
-       {
-        "text": "[전북/전주] 전북대 가성비 좋은 혼밥 고기 맛집 추천: 오일내 전북",
-        "url": "https://blog.naver.com/wlgml8678/224477451810",
-        "date": "2026-11-15",
         "src": "블로그"
        }
       ]
@@ -1726,113 +1648,16 @@
     ],
     "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
     "score": {
-     "total": 77,
+     "total": 80,
      "parts": {
       "pop": 23,
       "fit": 17,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
     "rank": 4,
-    "top": true
-   },
-   {
-    "id": "pb0rxio",
-    "name": "해브어굿테이블",
-    "category": "음식점>한식",
-    "address": "전북특별자치도 전주시 덕진구 명륜3길 18-8 2층",
-    "tel": "",
-    "link": "",
-    "lat": 35.842291,
-    "lng": 127.128327,
-    "dist": 552,
-    "desc": "",
-    "reviews": {
-     "blog": 2105,
-     "cafe": 664,
-     "latest": "2026-11-24"
-    },
-    "studentPosts": 23,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "group",
-      "t": "단체석 있음",
-      "n": 3,
-      "q": [
-       {
-        "text": "50명부터 무료 대관도 가능하다고 하니 소규모 모임뿐만 아니라 큰 모임을",
-        "url": "https://blog.naver.com/halippo/224393484430",
-        "date": "2026-08-28",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 술집 추천 해브어굿테이블 전북대 맛집 단체모임",
-        "url": "https://blog.naver.com/valuable7883/224309607541",
-        "date": "2026-06-08",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 술집 해브어굿테이블｜대관 가능한 분위기 좋은 맛집",
-        "url": "https://blog.naver.com/eektwnl9/224391191631",
-        "date": "2026-08-27",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "종강모임 가성비 좋은 전북대 술집 해브어굿테이블 구정문 닭갈비 골목 끝에 위치해 있습니다 2층이라 비오는 날",
-        "url": "https://inhyun123.tistory.com/2118",
-        "date": "2025-05-14",
-        "src": "블로그"
-       },
-       {
-        "text": "전주시 덕진구 덕진동 해브어굿테이블 전북대 맛집 안녕하세요~ 오늘은 전북대 맛집 해브어굿테이블 후기를 적어보려 해요~~ 해브어굿테이블은 가성비…",
-        "url": "https://blog.naver.com/21stcenturyarchives/224292172030",
-        "date": "2026-05-23",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "students",
-      "t": "대학생이 많이 감",
-      "n": 2,
-      "q": [
-       {
-        "text": "종강모임 가성비 좋은 전북대 술집 해브어굿테이블 구정문 닭갈비 골목 끝에 위치해 있습니다 2층이라 비오는 날",
-        "url": "https://inhyun123.tistory.com/2118",
-        "date": "2025-05-14",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 학생들한테 인기가 많은 전북대 맛집 해브어굿테이블에 다녀왔어요~ 남편이 대학생이었을 때부터 있던 집이라니까 꽤 오래된 집이죠ㅎㅎ 전북대…",
-        "url": "https://blog.naver.com/oog1217/224282696031",
-        "date": "2026-05-13",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 있어요",
-    "score": {
-     "total": 76,
-     "parts": {
-      "pop": 26,
-      "fit": 13,
-      "student": 15,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 5,
     "top": true
    },
    {
@@ -1844,42 +1669,16 @@
     "link": "https://www.instagram.com/cozy_burger__",
     "lat": 35.842443,
     "lng": 127.127215,
-    "dist": 605,
+    "dist": 278,
     "desc": "",
     "reviews": {
-     "blog": 12571,
+     "blog": 12575,
      "cafe": 1811,
      "latest": "2026-11-29"
     },
-    "studentPosts": 15,
-    "zone": "etc",
+    "studentPosts": 13,
+    "zone": "gate",
     "tags": [
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 3,
-      "q": [
-       {
-        "text": "외관에 재치있는 머시기 사용 가능 종이들과 웨이팅 할 수 있는 의자가 있어요",
-        "url": "https://blog.naver.com/cja7302/224480707114",
-        "date": "2026-11-17",
-        "src": "블로그"
-       },
-       {
-        "text": "[전북대 맛집] 육즙 가득 수제버거 '코지버거' 내돈내산 솔직후기 (웨이팅",
-        "url": "https://blog.naver.com/plusidea_/224369974989",
-        "date": "2026-08-06",
-        "src": "블로그"
-       },
-       {
-        "text": ") 학기중에는 웨이팅 있음 전북대학교",
-        "url": "https://blog.naver.com/dayone264/224391713435",
-        "date": "2026-08-27",
-        "src": "블로그"
-       }
-      ],
-      "note": true
-     },
      {
       "id": "cheap",
       "t": "가성비 좋음",
@@ -1898,20 +1697,40 @@
         "src": "카페"
        }
       ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "외관에 재치있는 머시기 사용 가능 종이들과 웨이팅 할 수 있는 의자가 있어요",
+        "url": "https://blog.naver.com/cja7302/224480707114",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[전북대 맛집] 육즙 가득 수제버거 '코지버거' 내돈내산 솔직후기 (웨이팅",
+        "url": "https://blog.naver.com/plusidea_/224369974989",
+        "date": "2026-08-06",
+        "src": "블로그"
+       }
+      ],
+      "note": true
      }
     ],
     "summary": "가성비가 좋다는 글이 있어요",
     "score": {
-     "total": 72,
+     "total": 78,
      "parts": {
       "pop": 31,
       "fit": 7,
       "student": 15,
-      "near": 9,
+      "near": 15,
       "fresh": 10
      }
     },
-    "rank": 6,
+    "rank": 5,
     "top": true
    },
    {
@@ -1923,20 +1742,20 @@
     "link": "",
     "lat": 35.843103,
     "lng": 127.128339,
-    "dist": 482,
+    "dist": 159,
     "desc": "",
     "reviews": {
-     "blog": 31718,
+     "blog": 31722,
      "cafe": 6435,
      "latest": "2026-11-30"
     },
-    "studentPosts": 1,
-    "zone": "etc",
+    "studentPosts": 2,
+    "zone": "gate",
     "tags": [
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 6,
+      "n": 5,
       "q": [
        {
         "text": "수원 농수산물시장 회 맛집 오양수산｜방어까지 들어간 푸짐한 모",
@@ -1945,15 +1764,40 @@
         "src": "블로그"
        },
        {
+        "text": "[보령 맛집] 대천 칼국수 맛집 \"오양손칼국수\" 보리밥 무한리필",
+        "url": "https://blog.naver.com/y6637/224437154115",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
         "text": "오늘은 신선한 해산물을 푸짐하게 먹고 온 하남 수산물시장 오양수산 & 오양식당 후기를 가져왔어요",
         "url": "https://blog.naver.com/ououoe/224437937338",
         "date": "2026-10-11",
         "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "계란말이가 나오는 오양정식 2인 26,000원의 맛과 가성비를 소개합니다",
+        "url": "https://blog.naver.com/markjacob1522/224452812273",
+        "date": "2026-10-25",
+        "src": "블로그"
        },
        {
-        "text": "[보령 맛집] 대천 칼국수 맛집 \"오양손칼국수\" 보리밥 무한리필",
-        "url": "https://blog.naver.com/y6637/224437154115",
-        "date": "2026-10-10",
+        "text": "기장 가성비 좋고 신선한 붕장어 맛집 기장대변항 오양수산장어구이 [내돈내산] 영업시간 : 10:00",
+        "url": "https://blog.naver.com/kwanghun3688/224462761278",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "신선한 회와 치킨을 한번에 가성비",
+        "url": "https://blog.naver.com/kklim74/224466173599",
+        "date": "2026-11-05",
         "src": "블로그"
        }
       ]
@@ -1983,41 +1827,94 @@
        }
       ],
       "note": true
-     },
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 32,
+      "fit": 14,
+      "student": 6,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pb0rxio",
+    "name": "해브어굿테이블",
+    "category": "음식점>한식",
+    "address": "전북특별자치도 전주시 덕진구 명륜3길 18-8 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.842291,
+    "lng": 127.128327,
+    "dist": 199,
+    "desc": "",
+    "reviews": {
+     "blog": 2105,
+     "cafe": 664,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 23,
+    "zone": "gate",
+    "tags": [
      {
-      "id": "cheap",
-      "t": "가성비 좋음",
+      "id": "group",
+      "t": "단체석 있음",
       "n": 3,
       "q": [
        {
-        "text": "계란말이가 나오는 오양정식 2인 26,000원의 맛과 가성비를 소개합니다",
-        "url": "https://blog.naver.com/markjacob1522/224452812273",
-        "date": "2026-10-25",
+        "text": "50명부터 무료 대관도 가능하다고 하니 소규모 모임뿐만 아니라 큰 모임을",
+        "url": "https://blog.naver.com/halippo/224393484430",
+        "date": "2026-08-28",
         "src": "블로그"
        },
        {
-        "text": "기장 가성비 좋고 신선한 붕장어 맛집 기장대변항 오양수산장어구이 [내돈내산] 영업시간 : 10:00",
-        "url": "https://blog.naver.com/kwanghun3688/224462761278",
-        "date": "2026-11-03",
+        "text": "전북대 술집 해브어굿테이블｜대관 가능한 분위기 좋은 맛집",
+        "url": "https://blog.naver.com/eektwnl9/224391191631",
+        "date": "2026-08-27",
         "src": "블로그"
        },
        {
-        "text": "신선한 회와 치킨을 한번에 가성비",
-        "url": "https://blog.naver.com/kklim74/224466173599",
-        "date": "2026-11-05",
+        "text": "전북대 술집 추천 해브어굿테이블 전북대 맛집 단체모임",
+        "url": "https://blog.naver.com/valuable7883/224309607541",
+        "date": "2026-06-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "종강모임 가성비 좋은 전북대 술집 해브어굿테이블 구정문 닭갈비 골목 끝에 위치해 있습니다 2층이라 비오는 날",
+        "url": "https://inhyun123.tistory.com/2118",
+        "date": "2025-05-14",
+        "src": "블로그"
+       },
+       {
+        "text": "전북대 학생들한테 인기가 많은 전북대 맛집 해브어굿테이블에 다녀왔어요~ 남편이 대학생이었을 때부터 있던 집이라니까 꽤 오래된 집이죠ㅎㅎ 전북대…",
+        "url": "https://blog.naver.com/oog1217/224282696031",
+        "date": "2026-05-13",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "summary": "단체로 앉기 좋고 대학생이 많이 간다는 글이 있어요",
     "score": {
-     "total": 71,
+     "total": 72,
      "parts": {
-      "pop": 32,
-      "fit": 14,
-      "student": 3,
-      "near": 12,
+      "pop": 26,
+      "fit": 6,
+      "student": 15,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2033,15 +1930,15 @@
     "link": "https://www.instagram.com/knew.knewkitchen?igsh=MTExa3FkOXFhcmR3NA==",
     "lat": 35.843636,
     "lng": 127.127927,
-    "dist": 469,
+    "dist": 194,
     "desc": "",
     "reviews": {
-     "blog": 2222,
+     "blog": 2225,
      "cafe": 71,
-     "latest": "2026-11-28"
+     "latest": "2026-11-30"
     },
-    "studentPosts": 23,
-    "zone": "etc",
+    "studentPosts": 22,
+    "zone": "gate",
     "tags": [
      {
       "id": "cheap",
@@ -2065,17 +1962,272 @@
     ],
     "summary": "가성비가 좋다는 글이 있어요",
     "score": {
-     "total": 69,
+     "total": 72,
      "parts": {
       "pop": 25,
       "fit": 7,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
     "rank": 8,
     "top": true
+   },
+   {
+    "id": "p7erzpx",
+    "name": "오늘김해뒷고기 전북대점",
+    "category": "육류,고기요리>돼지고기구이",
+    "address": "전북특별자치도 전주시 덕진구 권삼득로 309-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.843409,
+    "lng": 127.127854,
+    "dist": 199,
+    "desc": "",
+    "reviews": {
+     "blog": 349,
+     "cafe": 2,
+     "latest": "2026-10-28"
+    },
+    "studentPosts": 32,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "오늘김해뒷고기 영등점: 가성비 좋은 추천하고싶은 고깃집",
+        "url": "https://blog.naver.com/luj9880/224449793024",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "전북대 고기집 가성비 끝판왕 오늘김해뒷고기 4인분 24,000원 솔직 후",
+        "url": "https://blog.naver.com/big-rich_/224204560741",
+        "date": "2026-03-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[내돈내산] 전북대 근처 가성비 고깃집 추천 삼겹살 맛집 오늘김해",
+        "url": "https://blog.naver.com/potatoddo/224378405931",
+        "date": "2026-08-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "본점 후기를 보면 줄 서서 먹는 집이라는 얘기가 많고",
+        "url": "https://blog.naver.com/hk_sunflower/224418442265",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "전북대 구정문 골목에 있고 여전히 사람이 많네요^^ 웨이팅을",
+        "url": "https://blog.naver.com/hi00606/223876612466",
+        "date": "2025-05-24",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘 김해 뒷고기 전북대점 -전북 전주시 덕진구 권삼득로 309-1 1층 -(매일) 16:00~01:00 저녁이나 주말에는 항상 웨이팅이",
+        "url": "https://blog.naver.com/onew1129/223668832670",
+        "date": "2024-11-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "항상 사람이 많은 오늘김해뒷고기 전북대점 소개해드려구요~~ 학교에서 친구들과 단체로 많이 찾기도 하는 곳이예요 ㅎㅎ 영업 시간은 16:00-0…",
+        "url": "https://blog.naver.com/yougool2/223965066244",
+        "date": "2025-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "#전북대데이트 #전북대회식 #전북대모임 #전북대단체모임 #전주데이트 #전주회식 #전주모임 #전주단체모임 #전북대맛집 #전북대오늘김해뒷고기 #전…",
+        "url": "https://blog.naver.com/yoon_100_/224212995216",
+        "date": "2026-03-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "착한 가격에 맛있는 뒷고기를 푸짐하게 즐기고 싶다면",
+        "url": "https://jjbadboy1026.tistory.com/531",
+        "date": "2025-05-23",
+        "src": "블로그"
+       },
+       {
+        "text": "육즙 가득한 고기와 푸짐한 구성 덕분에 재방문 욕구 제대로 생기는",
+        "url": "https://blog.naver.com/jerrydddd/223929057717",
+        "date": "2025-07-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 12,
+      "fit": 17,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p8zv4tb",
+    "name": "50end pizza",
+    "category": "음식점>피자",
+    "address": "전북특별자치도 전주시 덕진구 명륜5길 10-2 50end 피자 (코원빌딩 건물 입구 오른쪽 검정문)",
+    "tel": "",
+    "link": "http://instagram.com/50endpizza",
+    "lat": 35.843181,
+    "lng": 127.125516,
+    "dist": 411,
+    "desc": "",
+    "reviews": {
+     "blog": 3329,
+     "cafe": 684,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "소개해드릴게영 전주 코원빌딩 입구 바로 우측에 있는 50END PIZZA 건물 안으로 들어가는 게 아니라 입구 옆에 바로 있어서 처음엔 살짝 …",
+        "url": "https://blog.naver.com/anysuer0617/224479746722",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "전주에서 짱짱 유명하다는 하루 50판 한정판매한다는 50end pizza 다녀왔슴다 본점보다 혁신도시점이 더 가깝기도 했고 웨이팅이 더 적다고…",
+        "url": "https://blog.naver.com/eeungseo_/224298804707",
+        "date": "2026-05-28",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "ppdn6z6",
+    "name": "짬뽕지존 덕진점",
+    "category": "음식점>중식당",
+    "address": "전북특별자치도 전주시 덕진구 기린대로 499",
+    "tel": "",
+    "link": "",
+    "lat": 35.843615,
+    "lng": 127.123491,
+    "dist": 593,
+    "desc": "",
+    "reviews": {
+     "blog": 808,
+     "cafe": 36,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 23,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 23,
+      "q": [
+       {
+        "text": "전북대 근처 짬뽕지존 후기｜24시간 영업",
+        "url": "https://blog.naver.com/man4youjr1/224418077867",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 영업에 완벽한 위치 혼밥도 ok",
+        "url": "https://blog.naver.com/flatflatwhite/224414509483",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "전주 24시 맛집 짬뽕지존 덕진점 후기｜전주 짬뽕 맛집",
+        "url": "https://blog.naver.com/halippo/224399588574",
+        "date": "2026-09-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "24시간 영업에 완벽한 위치 혼밥도 ok",
+        "url": "https://blog.naver.com/flatflatwhite/224414509483",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "5 덕진동1가 명륜3길 18-6 \"혼밥하기가 조금 눈치 보이지만 가성비 좋고 맛있습니다",
+        "url": "https://blog.naver.com/d0njusey0/224127940982",
+        "date": "2025-12-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
    },
    {
     "id": "p14b1p4o",
@@ -2086,7 +2238,7 @@
     "link": "",
     "lat": 35.844129,
     "lng": 127.126211,
-    "dist": 573,
+    "dist": 357,
     "desc": "",
     "reviews": {
      "blog": 338,
@@ -2094,7 +2246,7 @@
      "latest": "2026-11-20"
     },
     "studentPosts": 31,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "solo",
@@ -2152,8 +2304,8 @@
       "fresh": 10
      }
     },
-    "rank": 9,
-    "top": true
+    "rank": 12,
+    "top": false
    },
    {
     "id": "p11a2r40",
@@ -2164,7 +2316,7 @@
     "link": "",
     "lat": 35.844655,
     "lng": 127.126394,
-    "dist": 536,
+    "dist": 359,
     "desc": "",
     "reviews": {
      "blog": 450,
@@ -2172,7 +2324,7 @@
      "latest": "2026-11-23"
     },
     "studentPosts": 25,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "cheap",
@@ -2202,7 +2354,7 @@
      {
       "id": "late",
       "t": "늦게까지 영업",
-      "n": 7,
+      "n": 8,
       "q": [
        {
         "text": "새벽같이 일어나 백일도안된 아기를 뒤로하고 전주현장을 향해 집을 나섭니다",
@@ -2236,248 +2388,6 @@
       "fresh": 10
      }
     },
-    "rank": 10,
-    "top": true
-   },
-   {
-    "id": "p7erzpx",
-    "name": "오늘김해뒷고기 전북대점",
-    "category": "육류,고기요리>돼지고기구이",
-    "address": "전북특별자치도 전주시 덕진구 권삼득로 309-1 1층",
-    "tel": "",
-    "link": "",
-    "lat": 35.843409,
-    "lng": 127.127854,
-    "dist": 490,
-    "desc": "",
-    "reviews": {
-     "blog": 349,
-     "cafe": 2,
-     "latest": "2026-10-28"
-    },
-    "studentPosts": 32,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 15,
-      "q": [
-       {
-        "text": "오늘김해뒷고기 영등점: 가성비 좋은 추천하고싶은 고깃집",
-        "url": "https://blog.naver.com/luj9880/224449793024",
-        "date": "2026-10-22",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 고기집 가성비 끝판왕 오늘김해뒷고기 4인분 24,000원 솔직 후",
-        "url": "https://blog.naver.com/big-rich_/224204560741",
-        "date": "2026-03-04",
-        "src": "블로그"
-       },
-       {
-        "text": "[내돈내산] 전북대 근처 가성비 고깃집 추천 삼겹살 맛집 오늘김해",
-        "url": "https://blog.naver.com/potatoddo/224378405931",
-        "date": "2026-08-14",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 3,
-      "q": [
-       {
-        "text": "착한 가격에 맛있는 뒷고기를 푸짐하게 즐기고 싶다면",
-        "url": "https://jjbadboy1026.tistory.com/531",
-        "date": "2025-05-23",
-        "src": "블로그"
-       },
-       {
-        "text": "모든 것을 맘껏 리필할 수 있는~~ 앞치마까지 오늘김해뒷고기 ㅋㅋㅋ 넘 귀엽네용 역시 뒷고기가 메인인",
-        "url": "https://blog.naver.com/niey04/224372917810",
-        "date": "2026-08-09",
-        "src": "블로그"
-       },
-       {
-        "text": "육즙 가득한 고기와 푸짐한 구성 덕분에 재방문 욕구 제대로 생기는",
-        "url": "https://blog.naver.com/jerrydddd/223929057717",
-        "date": "2025-07-10",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 3,
-      "q": [
-       {
-        "text": "본점 후기를 보면 줄 서서 먹는 집이라는 얘기가 많고",
-        "url": "https://blog.naver.com/hk_sunflower/224418442265",
-        "date": "2026-09-21",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 구정문 골목에 있고 여전히 사람이 많네요^^ 웨이팅을",
-        "url": "https://blog.naver.com/hi00606/223876612466",
-        "date": "2025-05-24",
-        "src": "블로그"
-       },
-       {
-        "text": "오늘 김해 뒷고기 전북대점 -전북 전주시 덕진구 권삼득로 309-1 1층 -(매일) 16:00~01:00 저녁이나 주말에는 항상 웨이팅이",
-        "url": "https://blog.naver.com/onew1129/223668832670",
-        "date": "2024-11-21",
-        "src": "블로그"
-       }
-      ],
-      "note": true
-     }
-    ],
-    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
-    "score": {
-     "total": 63,
-     "parts": {
-      "pop": 12,
-      "fit": 14,
-      "student": 15,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 11,
-    "top": false
-   },
-   {
-    "id": "p8zv4tb",
-    "name": "50end pizza",
-    "category": "음식점>피자",
-    "address": "전북특별자치도 전주시 덕진구 명륜5길 10-2 50end 피자 (코원빌딩 건물 입구 오른쪽 검정문)",
-    "tel": "",
-    "link": "http://instagram.com/50endpizza",
-    "lat": 35.843181,
-    "lng": 127.125516,
-    "dist": 678,
-    "desc": "",
-    "reviews": {
-     "blog": 3328,
-     "cafe": 684,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 6,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 2,
-      "q": [
-       {
-        "text": "소개해드릴게영 전주 코원빌딩 입구 바로 우측에 있는 50END PIZZA 건물 안으로 들어가는 게 아니라 입구 옆에 바로 있어서 처음엔 살짝 …",
-        "url": "https://blog.naver.com/anysuer0617/224479746722",
-        "date": "2026-11-16",
-        "src": "블로그"
-       },
-       {
-        "text": "전주에서 짱짱 유명하다는 하루 50판 한정판매한다는 50end pizza 다녀왔슴다 본점보다 혁신도시점이 더 가깝기도 했고 웨이팅이 더 적다고…",
-        "url": "https://blog.naver.com/eeungseo_/224298804707",
-        "date": "2026-05-28",
-        "src": "블로그"
-       }
-      ],
-      "note": true
-     }
-    ],
-    "summary": "",
-    "score": {
-     "total": 62,
-     "parts": {
-      "pop": 28,
-      "fit": 0,
-      "student": 15,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 12,
-    "top": false
-   },
-   {
-    "id": "ppdn6z6",
-    "name": "짬뽕지존 덕진점",
-    "category": "음식점>중식당",
-    "address": "전북특별자치도 전주시 덕진구 기린대로 499",
-    "tel": "",
-    "link": "",
-    "lat": 35.843615,
-    "lng": 127.123491,
-    "dist": 822,
-    "desc": "",
-    "reviews": {
-     "blog": 808,
-     "cafe": 36,
-     "latest": "2026-11-28"
-    },
-    "studentPosts": 24,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 22,
-      "q": [
-       {
-        "text": "전북대 근처 짬뽕지존 후기｜24시간 영업",
-        "url": "https://blog.naver.com/man4youjr1/224418077867",
-        "date": "2026-09-20",
-        "src": "블로그"
-       },
-       {
-        "text": "24시간 영업에 완벽한 위치 혼밥도 ok",
-        "url": "https://blog.naver.com/flatflatwhite/224414509483",
-        "date": "2026-09-17",
-        "src": "블로그"
-       },
-       {
-        "text": "전주 24시 맛집 짬뽕지존 덕진점 후기｜전주 짬뽕 맛집",
-        "url": "https://blog.naver.com/halippo/224399588574",
-        "date": "2026-09-03",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "solo",
-      "t": "혼밥하기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "24시간 영업에 완벽한 위치 혼밥도 ok",
-        "url": "https://blog.naver.com/flatflatwhite/224414509483",
-        "date": "2026-09-17",
-        "src": "블로그"
-       },
-       {
-        "text": "5 덕진동1가 명륜3길 18-6 \"혼밥하기가 조금 눈치 보이지만 가성비 좋고 맛있습니다",
-        "url": "https://blog.naver.com/d0njusey0/224127940982",
-        "date": "2025-12-30",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "늦게까지 열고 혼밥하기 좋다는 글이 많아요",
-    "score": {
-     "total": 62,
-     "parts": {
-      "pop": 18,
-      "fit": 10,
-      "student": 15,
-      "near": 9,
-      "fresh": 10
-     }
-    },
     "rank": 13,
     "top": false
    },
@@ -2490,7 +2400,7 @@
     "link": "http://chihiro.co.kr",
     "lat": 35.843201,
     "lng": 127.128173,
-    "dist": 485,
+    "dist": 172,
     "desc": "",
     "reviews": {
      "blog": 1334,
@@ -2498,7 +2408,7 @@
      "latest": "2026-11-30"
     },
     "studentPosts": 43,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "wait",
@@ -2529,12 +2439,12 @@
     ],
     "summary": "",
     "score": {
-     "total": 59,
+     "total": 62,
      "parts": {
       "pop": 22,
       "fit": 0,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2550,7 +2460,7 @@
     "link": "https://www.instagram.com/tanghuokungfu_korea/",
     "lat": 35.843806,
     "lng": 127.126796,
-    "dist": 543,
+    "dist": 298,
     "desc": "",
     "reviews": {
      "blog": 447,
@@ -2558,7 +2468,7 @@
      "latest": "2026-11-29"
     },
     "studentPosts": 42,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "cheap",
@@ -2588,12 +2498,12 @@
     ],
     "summary": "가성비가 좋다는 글이 있어요",
     "score": {
-     "total": 59,
+     "total": 62,
      "parts": {
       "pop": 15,
       "fit": 7,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2609,7 +2519,7 @@
     "link": "https://app.catchtable.co.kr/ct/shop/kotsumo_?from=share&type=WAITING",
     "lat": 35.842273,
     "lng": 127.128665,
-    "dist": 536,
+    "dist": 178,
     "desc": "",
     "reviews": {
      "blog": 1135,
@@ -2617,7 +2527,7 @@
      "latest": "2026-11-29"
     },
     "studentPosts": 27,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "wait",
@@ -2648,12 +2558,12 @@
     ],
     "summary": "",
     "score": {
-     "total": 57,
+     "total": 60,
      "parts": {
       "pop": 20,
       "fit": 0,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2669,7 +2579,7 @@
     "link": "https://baeksojeong.com/",
     "lat": 35.842872,
     "lng": 127.128236,
-    "dist": 507,
+    "dist": 175,
     "desc": "",
     "reviews": {
      "blog": 910,
@@ -2677,7 +2587,7 @@
      "latest": "2026-10-28"
     },
     "studentPosts": 35,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "wait",
@@ -2697,9 +2607,9 @@
         "src": "블로그"
        },
        {
-        "text": "백소정 전북대점 전북 전주시 덕진구 명륜3길 22 1층 109호,110호 매일 11:00 ~ 21:00 브레이크타임 15:00 ~ 17:00 …",
-        "url": "https://blog.naver.com/hb160109/222776206625",
-        "date": "2022-06-16",
+        "text": "오랜만에 북대에서 밥을 먹어야하는데 뭘 먹을까 하면서 지나가다 발견 전에 여기 2층에서 여름학교 모임 가는데 상가 통로까지 웨이팅줄이 쭈우우욱…",
+        "url": "https://blog.naver.com/dlwngml0010/222843433297",
+        "date": "2022-08-09",
         "src": "블로그"
        }
       ],
@@ -2708,12 +2618,12 @@
     ],
     "summary": "",
     "score": {
-     "total": 56,
+     "total": 59,
      "parts": {
       "pop": 19,
       "fit": 0,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2729,15 +2639,15 @@
     "link": "",
     "lat": 35.842449,
     "lng": 127.128406,
-    "dist": 533,
+    "dist": 183,
     "desc": "",
     "reviews": {
-     "blog": 206,
+     "blog": 207,
      "cafe": 4,
      "latest": "2026-11-30"
     },
     "studentPosts": 34,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "portion",
@@ -2786,12 +2696,12 @@
     ],
     "summary": "양이 많고 대학생이 많이 간다는 글이 있어요",
     "score": {
-     "total": 54,
+     "total": 57,
      "parts": {
       "pop": 7,
       "fit": 10,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2807,7 +2717,7 @@
     "link": "https://부대찌개대사관.kr/",
     "lat": 35.8429,
     "lng": 127.127926,
-    "dist": 524,
+    "dist": 200,
     "desc": "",
     "reviews": {
      "blog": 152,
@@ -2815,7 +2725,7 @@
      "latest": "2026-11-25"
     },
     "studentPosts": 31,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "portion",
@@ -2864,12 +2774,12 @@
     ],
     "summary": "양이 많고 가성비가 좋다는 글이 많아요",
     "score": {
-     "total": 54,
+     "total": 57,
      "parts": {
       "pop": 3,
       "fit": 14,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2885,15 +2795,15 @@
     "link": "https://www.instagram.com/chunli_jeonju",
     "lat": 35.84298,
     "lng": 127.128177,
-    "dist": 502,
+    "dist": 176,
     "desc": "",
     "reviews": {
      "blog": 171,
      "cafe": 1,
-     "latest": "2026-09-11"
+     "latest": "2026-10-06"
     },
-    "studentPosts": 28,
-    "zone": "etc",
+    "studentPosts": 25,
+    "zone": "gate",
     "tags": [
      {
       "id": "solo",
@@ -2917,12 +2827,12 @@
     ],
     "summary": "혼밥하기 좋다는 글이 있어요",
     "score": {
-     "total": 48,
+     "total": 51,
      "parts": {
       "pop": 4,
       "fit": 7,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2938,24 +2848,24 @@
     "link": "https://cheatingday.store",
     "lat": 35.842419,
     "lng": 127.127399,
-    "dist": 595,
+    "dist": 264,
     "desc": "",
     "reviews": {
      "blog": 331,
      "cafe": 4,
      "latest": "2026-11-11"
     },
-    "studentPosts": 30,
-    "zone": "etc",
+    "studentPosts": 29,
+    "zone": "gate",
     "tags": [],
     "summary": "",
     "score": {
-     "total": 47,
+     "total": 50,
      "parts": {
       "pop": 10,
       "fit": 0,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -2971,10 +2881,10 @@
     "link": "https://www.mcdonalds.co.kr/",
     "lat": 35.843857,
     "lng": 127.123087,
-    "dist": 847,
+    "dist": 631,
     "desc": "",
     "reviews": {
-     "blog": 289,
+     "blog": 290,
      "cafe": 16,
      "latest": "2026-11-07"
     },
@@ -3030,7 +2940,7 @@
     "link": "https://mimimala.kr",
     "lat": 35.844,
     "lng": 127.126701,
-    "dist": 540,
+    "dist": 310,
     "desc": "",
     "reviews": {
      "blog": 207,
@@ -3038,7 +2948,7 @@
      "latest": "2026-11-01"
     },
     "studentPosts": 27,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [],
     "summary": "",
     "score": {
@@ -3063,7 +2973,7 @@
     "link": "",
     "lat": 35.843494,
     "lng": 127.127199,
-    "dist": 531,
+    "dist": 258,
     "desc": "",
     "reviews": {
      "blog": 114,
@@ -3071,16 +2981,16 @@
      "latest": "2026-11-27"
     },
     "studentPosts": 32,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [],
     "summary": "",
     "score": {
-     "total": 38,
+     "total": 41,
      "parts": {
       "pop": 1,
       "fit": 0,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -3090,123 +3000,6 @@
   ],
   "bar": [
    {
-    "id": "p1d49qo0",
-    "name": "바깥 전북대",
-    "category": "술집>포장마차",
-    "address": "전북특별자치도 전주시 덕진구 명륜3길 17-1 1층",
-    "tel": "",
-    "link": "",
-    "lat": 35.84293,
-    "lng": 127.127697,
-    "dist": 536,
-    "desc": "",
-    "reviews": {
-     "blog": 5095,
-     "cafe": 365,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 39,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "전북대 디저트 분위기 좋은 전북대학교 카페 오스스퀘어 케이크와",
-        "url": "https://blog.naver.com/beautybitebyyeonsoo/224426177875",
-        "date": "2026-10-21",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 카페 오스스퀘어 | 디저트가 맛있는 전주 데이트 카페",
-        "url": "https://blog.naver.com/milktour_review/224480437492",
-        "date": "2026-11-17",
-        "src": "블로그"
-       },
-       {
-        "text": "전북대 야경 좋다고 해서 전주 놀러가는 김에 너무 늦지 않은 저녁에 아기랑 산책 갔다 오려는데요",
-        "url": "https://cafe.naver.com/kunsanbeauty/1525757",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 2,
-      "q": [
-       {
-        "text": "같이 팔길래 고민했는데 고민왜 했니 ㅎ 저 감자샐러드 대존맛이라 한번 리필했어요 ㅎㅎ 감튀도 맛있고 치즈스틱도 맛났다 바깥 추천드려요 테이블도…",
-        "url": "https://blog.naver.com/gpdms0/224447034341",
-        "date": "2026-10-19",
-        "src": "블로그"
-       },
-       {
-        "text": "#전북대술집 #전북대포차 #바깥전북대점 #전북대맛집 #전북대새벽영업 바깥\"오시는길 전주시 덕진구 명륜 3길 17-1",
-        "url": "https://blog.naver.com/avante1100/224396285672",
-        "date": "2026-08-31",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "전북대 구정문 앞 가성비 최고",
-        "url": "https://blog.naver.com/soohye__/224487006266",
-        "date": "2026-11-22",
-        "src": "블로그"
-       },
-       {
-        "text": "1층 \"새벽 6시까지 영업\" 안주가 푸짐하고 가성비 좋습니다 가성비 좋고 맛도 좋습니다 맛도",
-        "url": "https://blog.naver.com/avante1100/224396285672",
-        "date": "2026-08-31",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 2,
-      "q": [
-       {
-        "text": "시간 좀 지나니 웨이팅도 있는거 같았어요 메뉴 주문은 테이블에 있는 태블릿으로 하시면 돼요 전북대 바깥은 메뉴가 정",
-        "url": "https://blog.naver.com/hip2422/224424106423",
-        "date": "2026-09-27",
-        "src": "블로그"
-       },
-       {
-        "text": "02:00 주차장 X 바깥에 웨이팅 하고 계셔서 외관을 못 찍었음 ㅜㅜㅜ 코츠모는 이전에 있던 자리 그대로 있습니당 전북대 만만 바로",
-        "url": "https://blog.naver.com/nayonida27/224470079200",
-        "date": "2026-11-09",
-        "src": "블로그"
-       }
-      ],
-      "note": true
-     }
-    ],
-    "summary": "데이트하기 좋고 늦게까지 연다는 글이 있어요",
-    "score": {
-     "total": 80,
-     "parts": {
-      "pop": 26,
-      "fit": 17,
-      "student": 15,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 1,
-    "top": true
-   },
-   {
     "id": "p5kle6l",
     "name": "바인쿡",
     "category": "술집>요리주점",
@@ -3215,27 +3008,21 @@
     "link": "http://instagram.com/barincook.official",
     "lat": 35.842152,
     "lng": 127.12755,
-    "dist": 608,
+    "dist": 266,
     "desc": "",
     "reviews": {
      "blog": 2135,
      "cafe": 296,
      "latest": "2026-11-30"
     },
-    "studentPosts": 16,
-    "zone": "etc",
+    "studentPosts": 17,
+    "zone": "gate",
     "tags": [
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 9,
+      "n": 5,
       "q": [
-       {
-        "text": "분위기 좋은",
-        "url": "https://blog.naver.com/song1365-/224498516958",
-        "date": "2026-11-30",
-        "src": "블로그"
-       },
        {
         "text": "#전북대술집 #전북대맛집 #전주술집 #전주맛집 #바인쿡 #전북대데이트",
         "url": "https://blog.naver.com/yjyj7777888/224351187045",
@@ -3243,9 +3030,15 @@
         "src": "블로그"
        },
        {
-        "text": "가게 분위기 좋죠",
-        "url": "https://blog.naver.com/sm0212_/224358647856",
-        "date": "2026-07-26",
+        "text": "전주 바인쿡 한옥마을점 한옥마을에서 데이트를 하면 좋다",
+        "url": "https://blog.naver.com/pengdori3000/224277490062",
+        "date": "2026-05-11",
+        "src": "블로그"
+       },
+       {
+        "text": "전주 술집 | 데이트 코스로 추천하는 바인쿡 전북대점 솔직후기",
+        "url": "https://blog.naver.com/chouchou_48/224329071975",
+        "date": "2026-06-27",
         "src": "블로그"
        }
       ]
@@ -3297,16 +3090,16 @@
     ],
     "summary": "데이트하기 좋고 가성비가 좋다는 글이 많아요",
     "score": {
-     "total": 70,
+     "total": 77,
      "parts": {
-      "pop": 23,
+      "pop": 24,
       "fit": 13,
       "student": 15,
-      "near": 9,
+      "near": 15,
       "fresh": 10
      }
     },
-    "rank": 2,
+    "rank": 1,
     "top": true
    },
    {
@@ -3318,7 +3111,7 @@
     "link": "https://app.catchtable.co.kr/ct/shop/kotsumo?from=share&type=WAITING",
     "lat": 35.842423,
     "lng": 127.128214,
-    "dist": 546,
+    "dist": 199,
     "desc": "",
     "reviews": {
      "blog": 1336,
@@ -3326,19 +3119,13 @@
      "latest": "2026-11-30"
     },
     "studentPosts": 26,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 8,
+      "n": 5,
       "q": [
-       {
-        "text": "[전주]전북대 현지인 술집 분위기 좋은 일본 감성 이자카야 맛집 추",
-        "url": "https://blog.naver.com/haeun151347/224456437667",
-        "date": "2026-11-02",
-        "src": "블로그"
-       },
        {
         "text": "[전주/전북대]연인끼리 가기 좋은 이자카야 맛집 \"코츠모\"(내돈내산/",
         "url": "https://blog.naver.com/imgo_great/224462258158",
@@ -3350,6 +3137,12 @@
         "url": "https://blog.naver.com/nayonida27/224498659417",
         "date": "2026-11-30",
         "src": "블로그"
+       },
+       {
+        "text": "com/banny1357/223765796079 이자카야 술집 좋아하는데 분위기도 좋고 데이트장소로 추천이용",
+        "url": "https://cafe.naver.com/adsome87/9039",
+        "date": "",
+        "src": "카페"
        }
       ]
      },
@@ -3401,12 +3194,71 @@
     ],
     "summary": "데이트하기 좋고 늦게까지 연다는 글이 많아요",
     "score": {
-     "total": 68,
+     "total": 72,
      "parts": {
-      "pop": 21,
+      "pop": 22,
       "fit": 10,
       "student": 15,
-      "near": 12,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "ptozo0p",
+    "name": "7월의밤",
+    "category": "술집>이자카야",
+    "address": "전북특별자치도 전주시 덕진구 명륜2길 15-5 102호",
+    "tel": "",
+    "link": "https://www.instagram.com/_7dnd_?igsh=MW5zcmd6emt1cm1pOA%3D%3D&utm_source=qr",
+    "lat": 35.842258,
+    "lng": 127.128433,
+    "dist": 194,
+    "desc": "",
+    "reviews": {
+     "blog": 7047621,
+     "cafe": 2156455,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 8,
+      "q": [
+       {
+        "text": "1889년 7월 22일 새벽하늘의",
+        "url": "https://blog.naver.com/ujustory/224450935629",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "별이 빛나는 밤 하늘은 왜 1889년 7월 22일 새벽일까",
+        "url": "https://blog.naver.com/tokyopainter/224486770883",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "7월 새벽설은 어디까지 확인됐을까",
+        "url": "https://blog.naver.com/nyang-doyle/224451616193",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 3,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -3422,7 +3274,7 @@
     "link": "https://www.instagram.com/hwa.nyeong_jeonbuk_univ",
     "lat": 35.844181,
     "lng": 127.125961,
-    "dist": 592,
+    "dist": 380,
     "desc": "",
     "reviews": {
      "blog": 609,
@@ -3430,12 +3282,12 @@
      "latest": "2026-11-23"
     },
     "studentPosts": 35,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 16,
+      "n": 15,
       "q": [
        {
         "text": "#전북대맛집 #전북대술집 #전북대맛집술집 #전북대데이트 #전북대맛집데이트 #전주전북대맛집 #전주전북대맛집저녁 #전주맛집 #전주술집",
@@ -3498,9 +3350,9 @@
     ],
     "summary": "데이트하기 좋고 단체석이 있다는 글이 많아요",
     "score": {
-     "total": 68,
+     "total": 69,
      "parts": {
-      "pop": 14,
+      "pop": 15,
       "fit": 17,
       "student": 15,
       "near": 12,
@@ -3511,108 +3363,67 @@
     "top": true
    },
    {
-    "id": "ptozo0p",
-    "name": "7월의밤",
-    "category": "술집>이자카야",
-    "address": "전북특별자치도 전주시 덕진구 명륜2길 15-5 102호",
+    "id": "p19c7zyb",
+    "name": "만리포해물포차",
+    "category": "술집>포장마차",
+    "address": "전북특별자치도 전주시 덕진구 명륜3길 17-2",
     "tel": "",
-    "link": "https://www.instagram.com/_7dnd_?igsh=MW5zcmd6emt1cm1pOA%3D%3D&utm_source=qr",
-    "lat": 35.842258,
-    "lng": 127.128433,
-    "dist": 549,
+    "link": "",
+    "lat": 35.843085,
+    "lng": 127.127694,
+    "dist": 216,
     "desc": "",
     "reviews": {
-     "blog": 7045308,
-     "cafe": 2156358,
-     "latest": "2026-11-27"
+     "blog": 191,
+     "cafe": 24,
+     "latest": "2026-11-24"
     },
-    "studentPosts": 1,
-    "zone": "etc",
+    "studentPosts": 31,
+    "zone": "gate",
     "tags": [
      {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 8,
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
       "q": [
        {
-        "text": "1889년 7월 22일 새벽하늘의",
-        "url": "https://blog.naver.com/ujustory/224450935629",
-        "date": "2026-10-23",
+        "text": "전주 | 전주덕진동맛집 전북대신상술집 가성비 횟집 추천 [만리포해",
+        "url": "https://blog.naver.com/taste0716/224434704008",
+        "date": "2026-10-08",
         "src": "블로그"
        },
        {
-        "text": "별이 빛나는 밤 하늘은 왜 1889년 7월 22일 새벽일까",
-        "url": "https://blog.naver.com/tokyopainter/224486770883",
-        "date": "2026-11-25",
+        "text": "전주덕진동맛집 전북대신상술집 전북대 숙성회 가성비 좋은 현지인",
+        "url": "https://blog.naver.com/dbswl8111/224478376217",
+        "date": "2026-11-15",
         "src": "블로그"
        },
        {
-        "text": "7월 새벽설은 어디까지 확인됐을까",
-        "url": "https://blog.naver.com/nyang-doyle/224451616193",
-        "date": "2026-10-23",
+        "text": "전주덕진동맛집 전북대신상술집 전북대 가성비 횟집 만리포해물포",
+        "url": "https://blog.naver.com/tnlavy12/224468245595",
+        "date": "2026-11-07",
         "src": "블로그"
        }
       ]
-     }
-    ],
-    "summary": "늦게까지 연다는 글이 많아요",
-    "score": {
-     "total": 67,
-     "parts": {
-      "pop": 35,
-      "fit": 7,
-      "student": 3,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 5,
-    "top": true
-   },
-   {
-    "id": "p42dcl3",
-    "name": "빨간손님",
-    "category": "술집>요리주점",
-    "address": "전북특별자치도 전주시 덕진구 백제대로 587-1 1층 빨간손님",
-    "tel": "",
-    "link": "https://instagram.com/red_guest_?igshid=NTc4MTIwNjQ2YQ==",
-    "lat": 35.841359,
-    "lng": 127.133806,
-    "dist": 568,
-    "desc": "",
-    "reviews": {
-     "blog": 1408464,
-     "cafe": 88351,
-     "latest": "2026-11-29"
-    },
-    "studentPosts": 4,
-    "zone": "etc",
-    "tags": [
+     },
      {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 7,
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
       "q": [
        {
-        "text": "[수원 행궁동 여행] 빨간지붕 2시간 웨이팅 실화",
-        "url": "https://blog.naver.com/anjipetnote/224492598087",
-        "date": "2026-11-26",
+        "text": "새벽 3시 무아지경",
+        "url": "https://blog.naver.com/zxzjaxj/224483921068",
+        "date": "2026-11-19",
         "src": "블로그"
        },
        {
-        "text": "맛나당칼국수 | 세종 부강 맛집 맛나당칼국수 본점 웨이팅 빨간 칼",
-        "url": "https://blog.naver.com/daily_ian/224473020286",
-        "date": "2026-11-20",
-        "src": "블로그"
-       },
-       {
-        "text": "대기 시간은 약 12분",
-        "url": "https://blog.naver.com/gonlog/224430041457",
-        "date": "2026-10-03",
+        "text": "새벽 3시까지 영업하는 전북대신상술집 숙성회",
+        "url": "https://blog.naver.com/hij10004/224442568983",
+        "date": "2026-10-15",
         "src": "블로그"
        }
-      ],
-      "note": true
+      ]
      },
      {
       "id": "date",
@@ -3620,32 +3431,32 @@
       "n": 2,
       "q": [
        {
-        "text": "전북대 빨간손님 :: 분위기 좋은 데이트 술집 강추 / 신정문 야장 감",
-        "url": "https://blog.naver.com/jiwonk00/224442828178",
-        "date": "2026-10-15",
+        "text": "전주덕진동맛집 전북대신상술집 전북대숙성회 데이트맛집 |만리포",
+        "url": "https://blog.naver.com/gkaalwl2001/224482958534",
+        "date": "2026-11-19",
         "src": "블로그"
        },
        {
-        "text": "찬스돔은 수도권 수량 1등이기 때문에 평소 일,월요일도 분위기 좋아서 오늘도 분명히 노시기에 충분하실겁니다",
-        "url": "https://cafe.naver.com/letsdate/777741",
+        "text": "2024-12-23 업데이트",
+        "url": "https://cafe.naver.com/travelplayground/3495",
         "date": "",
         "src": "카페"
        }
       ]
      }
     ],
-    "summary": "데이트하기 좋다는 글이 있어요",
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 있어요",
     "score": {
-     "total": 67,
+     "total": 68,
      "parts": {
-      "pop": 30,
-      "fit": 3,
-      "student": 12,
-      "near": 12,
+      "pop": 11,
+      "fit": 17,
+      "student": 15,
+      "near": 15,
       "fresh": 10
      }
     },
-    "rank": 6,
+    "rank": 5,
     "top": true
    },
    {
@@ -3657,15 +3468,15 @@
     "link": "https://www.instagram.com/m940305",
     "lat": 35.843999,
     "lng": 127.126491,
-    "dist": 557,
+    "dist": 329,
     "desc": "",
     "reviews": {
-     "blog": 338378,
-     "cafe": 233536,
+     "blog": 338421,
+     "cafe": 233540,
      "latest": "2026-11-29"
     },
     "studentPosts": 0,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "late",
@@ -3736,7 +3547,7 @@
       "fresh": 10
      }
     },
-    "rank": 7,
+    "rank": 6,
     "top": true
    },
    {
@@ -3748,15 +3559,15 @@
     "link": "http://www.instagram.com/dle_tuk",
     "lat": 35.842501,
     "lng": 127.127548,
-    "dist": 580,
+    "dist": 248,
     "desc": "",
     "reviews": {
-     "blog": 932,
+     "blog": 933,
      "cafe": 40,
      "latest": "2026-11-19"
     },
     "studentPosts": 12,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "cheap",
@@ -3776,35 +3587,70 @@
         "src": "블로그"
        }
       ]
-     },
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 20,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1d49qo0",
+    "name": "바깥 전북대",
+    "category": "술집>포장마차",
+    "address": "전북특별자치도 전주시 덕진구 명륜3길 17-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.84293,
+    "lng": 127.127697,
+    "dist": 220,
+    "desc": "",
+    "reviews": {
+     "blog": 5097,
+     "cafe": 365,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 39,
+    "zone": "gate",
+    "tags": [
      {
-      "id": "date",
-      "t": "데이트하기 좋음",
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
       "n": 2,
       "q": [
        {
-        "text": "커플 발견 오빠는 이토록 많은 세상을 구경 중인 다소 산만한 저의 발걸음을 항상 맞춰 줍니다 ◼️들턱 훈이랑 오늘의 마지막 끼니 ˚ ✦",
-        "url": "https://blog.naver.com/i-am-late/224323730467",
-        "date": "2026-06-22",
+        "text": "시간 좀 지나니 웨이팅도 있는거 같았어요 메뉴 주문은 테이블에 있는 태블릿으로 하시면 돼요 전북대 바깥은 메뉴가 정",
+        "url": "https://blog.naver.com/hip2422/224424106423",
+        "date": "2026-09-27",
         "src": "블로그"
        },
        {
-        "text": "요즘 괜찮은 분위기 좋은 술집있을까요",
-        "url": "https://cafe.naver.com/gunsanletsgo/22809",
-        "date": "",
-        "src": "카페"
+        "text": "02:00 주차장 X 바깥에 웨이팅 하고 계셔서 외관을 못 찍었음 ㅜㅜㅜ 코츠모는 이전에 있던 자리 그대로 있습니당 전북대 만만 바로",
+        "url": "https://blog.naver.com/nayonida27/224470079200",
+        "date": "2026-11-09",
+        "src": "블로그"
        }
-      ]
+      ],
+      "note": true
      }
     ],
-    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "summary": "",
     "score": {
      "total": 66,
      "parts": {
-      "pop": 19,
-      "fit": 10,
+      "pop": 26,
+      "fit": 0,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -3812,101 +3658,58 @@
     "top": true
    },
    {
-    "id": "p19c7zyb",
-    "name": "만리포해물포차",
-    "category": "술집>포장마차",
-    "address": "전북특별자치도 전주시 덕진구 명륜3길 17-2",
+    "id": "p42dcl3",
+    "name": "빨간손님",
+    "category": "술집>요리주점",
+    "address": "전북특별자치도 전주시 덕진구 백제대로 587-1 1층 빨간손님",
     "tel": "",
-    "link": "",
-    "lat": 35.843085,
-    "lng": 127.127694,
-    "dist": 525,
+    "link": "https://instagram.com/red_guest_?igshid=NTc4MTIwNjQ2YQ==",
+    "lat": 35.841359,
+    "lng": 127.133806,
+    "dist": 407,
     "desc": "",
     "reviews": {
-     "blog": 191,
-     "cafe": 24,
-     "latest": "2026-11-24"
+     "blog": 1408719,
+     "cafe": 88357,
+     "latest": "2026-11-30"
     },
-    "studentPosts": 31,
+    "studentPosts": 4,
     "zone": "etc",
     "tags": [
      {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 3,
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 6,
       "q": [
        {
-        "text": "전주 | 전주덕진동맛집 전북대신상술집 가성비 횟집 추천 [만리포해",
-        "url": "https://blog.naver.com/taste0716/224434704008",
-        "date": "2026-10-08",
+        "text": "[수원 행궁동 여행] 빨간지붕 2시간 웨이팅 실화",
+        "url": "https://blog.naver.com/anjipetnote/224492598087",
+        "date": "2026-11-26",
         "src": "블로그"
        },
        {
-        "text": "전주덕진동맛집 전북대신상술집 전북대 숙성회 가성비 좋은 현지인",
-        "url": "https://blog.naver.com/dbswl8111/224478376217",
-        "date": "2026-11-15",
+        "text": "맛나당칼국수 | 세종 부강 맛집 맛나당칼국수 본점 웨이팅 빨간 칼",
+        "url": "https://blog.naver.com/daily_ian/224473020286",
+        "date": "2026-11-20",
         "src": "블로그"
        },
        {
-        "text": "전주덕진동맛집 전북대신상술집 전북대 가성비 횟집 만리포해물포",
-        "url": "https://blog.naver.com/tnlavy12/224468245595",
-        "date": "2026-11-07",
+        "text": "대기 시간은 약 12분",
+        "url": "https://blog.naver.com/gonlog/224430041457",
+        "date": "2026-10-03",
         "src": "블로그"
        }
-      ]
-     },
-     {
-      "id": "date",
-      "t": "데이트하기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "전주덕진동맛집 전북대신상술집 전북대숙성회 데이트맛집 |만리포",
-        "url": "https://blog.naver.com/gkaalwl2001/224482958534",
-        "date": "2026-11-19",
-        "src": "블로그"
-       },
-       {
-        "text": "언지입니다 ٩(๑❛ᴗ❛๑)۶ 오늘은 전북대 대학로에서 분위기 좋고 회의 신선도가 남다른 ‘만리포해물포차’에 다녀온 방문 후기를 남겨보려고 합니다",
-        "url": "https://blog.naver.com/p0414j/224474056493",
-        "date": "2026-11-12",
-        "src": "블로그"
-       },
-       {
-        "text": "2024-12-23 업데이트",
-        "url": "https://cafe.naver.com/travelplayground/3495",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 2,
-      "q": [
-       {
-        "text": "새벽 3시 무아지경",
-        "url": "https://blog.naver.com/zxzjaxj/224483921068",
-        "date": "2026-11-19",
-        "src": "블로그"
-       },
-       {
-        "text": "새벽 3시까지 영업하는 전북대신상술집 숙성회",
-        "url": "https://blog.naver.com/hij10004/224442568983",
-        "date": "2026-10-15",
-        "src": "블로그"
-       }
-      ]
+      ],
+      "note": true
      }
     ],
-    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "summary": "",
     "score": {
-     "total": 63,
+     "total": 65,
      "parts": {
-      "pop": 9,
-      "fit": 17,
-      "student": 15,
+      "pop": 31,
+      "fit": 0,
+      "student": 12,
       "near": 12,
       "fresh": 10
      }
@@ -3923,7 +3726,7 @@
     "link": "",
     "lat": 35.843232,
     "lng": 127.12785,
-    "dist": 503,
+    "dist": 200,
     "desc": "",
     "reviews": {
      "blog": 147,
@@ -3931,7 +3734,7 @@
      "latest": "2026-09-29"
     },
     "studentPosts": 26,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "cheap",
@@ -4005,12 +3808,12 @@
     ],
     "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
     "score": {
-     "total": 59,
+     "total": 64,
      "parts": {
-      "pop": 5,
+      "pop": 7,
       "fit": 17,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
@@ -4026,7 +3829,7 @@
     "link": "https://ililsoojak.com/",
     "lat": 35.844097,
     "lng": 127.125188,
-    "dist": 660,
+    "dist": 446,
     "desc": "",
     "reviews": {
      "blog": 862,
@@ -4039,7 +3842,7 @@
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 5,
+      "n": 2,
       "q": [
        {
         "text": "연인",
@@ -4048,32 +3851,167 @@
         "src": "블로그"
        },
        {
-        "text": "전주전북대술집 분위기 좋은 수작 전북대점",
-        "url": "https://blog.naver.com/wnsuddl125/223914772016",
-        "date": "2025-06-28",
-        "src": "블로그"
-       },
-       {
-        "text": "안주맛집 + 분위기 좋은 곳으로 수작 한 번 들러보세요",
-        "url": "https://blog.naver.com/s2_kimna_s2/223931179850",
-        "date": "2025-07-12",
+        "text": "전북대맛집 전주데이트 만만 전북대점 ✨ (전북대 술집거리 이색 요",
+        "url": "https://blog.naver.com/tkfwlsckato/224371538757",
+        "date": "2026-08-07",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "데이트하기 좋다는 글이 많아요",
+    "summary": "데이트하기 좋다는 글이 있어요",
     "score": {
-     "total": 53,
+     "total": 58,
      "parts": {
-      "pop": 16,
+      "pop": 18,
       "fit": 3,
       "student": 15,
-      "near": 9,
+      "near": 12,
       "fresh": 10
      }
     },
     "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p136izq4",
+    "name": "123룸포차",
+    "category": "음식점>술집",
+    "address": "전북특별자치도 전주시 덕진구 명륜3길 22 락엔락상가 4층 402호",
+    "tel": "",
+    "link": "",
+    "lat": 35.842438,
+    "lng": 127.128766,
+    "dist": 158,
+    "desc": "",
+    "reviews": {
+     "blog": 64,
+     "cafe": 1,
+     "latest": "2024-02-05"
+    },
+    "studentPosts": 31,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 31,
+      "q": [
+       {
+        "text": "가격이 착한 〃123룸포차〃",
+        "url": "https://blog.naver.com/nkh0112/221174788410",
+        "date": "2017-12-31",
+        "src": "블로그"
+       },
+       {
+        "text": "전북대닭볶음탕맛집 123룸포차",
+        "url": "https://blog.naver.com/dyduagus77/221521070785",
+        "date": "2019-04-23",
+        "src": "블로그"
+       },
+       {
+        "text": "닭볶음탕 지존 전북대 술집 123룸포차",
+        "url": "https://blog.naver.com/talktalk-oc/221563665058",
+        "date": "2019-06-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "안주가 저렴하고 맛있는 \"전북대123룸포차\" 전북대술집으",
+        "url": "https://blog.naver.com/wlsuddl6830/221182350936",
+        "date": "2018-01-10",
+        "src": "블로그"
+       },
+       {
+        "text": "먹으러 123룸포차로 향했어요 작년에도 방문해서 맛있게 먹고 재미있게 놀았던 #123룸포차 #전북대가성비좋은술집 답게 소주 / 맥주가 무조건 …",
+        "url": "https://blog.naver.com/kkoma_star/221518052924",
+        "date": "2019-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": "전북대술집 / 안주 저렴하고 맛있는 룸포차",
+        "url": "https://blog.naver.com/so3246/221164142099",
+        "date": "2017-12-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "위치한 123룸포차 방문했어요 건물4층입니다 엘레베이터를 타고 위로 슝슝 123룸포차 7가지 기본안주에 영업시간이 새벽까지하네요 와우",
+        "url": "https://blog.naver.com/yhelim/220382019645",
+        "date": "2015-06-07",
+        "src": "블로그"
+       },
+       {
+        "text": "하고 방문하게 되었습니다 전북대술집 123룸포차 운영시간 오후 5시 오픈 새벽 4시 마감 들어가자마자 존재하는 다양한 주류",
+        "url": "https://blog.naver.com/she_3_/221181676539",
+        "date": "2018-01-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "단체모임하기 좋은 전북대술집 123룸포차",
+        "url": "https://blog.naver.com/zzeom14/221174982493",
+        "date": "2017-12-31",
+        "src": "블로그"
+       },
+       {
+        "text": "동호회 등 단체모임도 123룸포차에서",
+        "url": "https://blog.naver.com/tpgml579/221533021145",
+        "date": "2019-05-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "123룸포차를 소개해 드리려고 합니다 전북대 삼성문화회관 건너편 골목으로 쭈욱~ 내려가다보면 왼쪽에 위치하고 있어요 ㅋ 영업시간은 오후 5시부…",
+        "url": "https://blog.naver.com/lo5ve7/221496229215",
+        "date": "2019-03-24",
+        "src": "블로그"
+       },
+       {
+        "text": "동아리",
+        "url": "https://blog.naver.com/tpgml579/221533021145",
+        "date": "2019-05-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 2,
+      "fit": 25,
+      "student": 15,
+      "near": 15,
+      "fresh": 1
+     }
+    },
+    "rank": 12,
     "top": false
    },
    {
@@ -4085,11 +4023,11 @@
     "link": "https://www.instagram.com/gorewa_jbnu",
     "lat": 35.843287,
     "lng": 127.125598,
-    "dist": 665,
+    "dist": 403,
     "desc": "",
     "reviews": {
-     "blog": 2827883,
-     "cafe": 2926022,
+     "blog": 2828202,
+     "cafe": 2926141,
      "latest": "2026-11-29"
     },
     "studentPosts": 0,
@@ -4097,16 +4035,16 @@
     "tags": [],
     "summary": "",
     "score": {
-     "total": 52,
+     "total": 55,
      "parts": {
       "pop": 33,
       "fit": 0,
       "student": 0,
-      "near": 9,
+      "near": 12,
       "fresh": 10
      }
     },
-    "rank": 12,
+    "rank": 13,
     "top": false
    },
    {
@@ -4118,21 +4056,27 @@
     "link": "",
     "lat": 35.842449,
     "lng": 127.128406,
-    "dist": 533,
+    "dist": 183,
     "desc": "",
     "reviews": {
-     "blog": 206,
+     "blog": 207,
      "cafe": 4,
      "latest": "2026-11-30"
     },
     "studentPosts": 34,
-    "zone": "etc",
+    "zone": "gate",
     "tags": [
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 13,
+      "n": 11,
       "q": [
+       {
+        "text": "전북대나 덕진공원 근처 나들이 후 전주회식이나 전주연말데이트 장소를 고민하고",
+        "url": "https://blog.naver.com/ceo_jjin/224498828202",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
        {
         "text": "다양한 이벤트도 하고 있고 직원분들도 정말 친절하고 에너지 넘치셔서 기분좋게 야식 먹고 온 만만 전북대 맛집 하나 발굴해서 기분이 조씁니다 데…",
         "url": "https://blog.naver.com/o9__1oo/224456738301",
@@ -4143,12 +4087,6 @@
         "text": "전북대맛집 전주데이트 추천 전주모임장소 추천 분위기 좋은 술집",
         "url": "https://blog.naver.com/hyegyo_910/224459370156",
         "date": "2026-10-30",
-        "src": "블로그"
-       },
-       {
-        "text": "전주 데이트&모임장소 추천",
-        "url": "https://blog.naver.com/govl1225/224448832206",
-        "date": "2026-10-21",
         "src": "블로그"
        }
       ]
@@ -4175,16 +4113,16 @@
     ],
     "summary": "데이트하기 좋고 대학생이 많이 간다는 글이 많아요",
     "score": {
-     "total": 50,
+     "total": 55,
      "parts": {
-      "pop": 7,
+      "pop": 9,
       "fit": 6,
       "student": 15,
-      "near": 12,
+      "near": 15,
       "fresh": 10
      }
     },
-    "rank": 13,
+    "rank": 14,
     "top": false
    },
    {
@@ -4196,20 +4134,20 @@
     "link": "https://www.instagram.com/otama_jeonbukuniversity",
     "lat": 35.844016,
     "lng": 127.125553,
-    "dist": 633,
+    "dist": 412,
     "desc": "",
     "reviews": {
      "blog": 603,
      "cafe": 2,
      "latest": "2026-11-27"
     },
-    "studentPosts": 30,
+    "studentPosts": 29,
     "zone": "etc",
     "tags": [
      {
       "id": "date",
       "t": "데이트하기 좋음",
-      "n": 11,
+      "n": 8,
       "q": [
        {
         "text": "오타마 전북대 술집｜전주 실내 데이트 코스 이자카야 맛집",
@@ -4234,16 +4172,16 @@
     ],
     "summary": "데이트하기 좋다는 글이 많아요",
     "score": {
-     "total": 49,
+     "total": 53,
      "parts": {
-      "pop": 12,
+      "pop": 13,
       "fit": 3,
       "student": 15,
-      "near": 9,
+      "near": 12,
       "fresh": 10
      }
     },
-    "rank": 14,
+    "rank": 15,
     "top": false
    },
    {
@@ -4255,7 +4193,7 @@
     "link": "",
     "lat": 35.84412,
     "lng": 127.125116,
-    "dist": 665,
+    "dist": 453,
     "desc": "",
     "reviews": {
      "blog": 69,
@@ -4293,46 +4231,13 @@
     ],
     "summary": "가성비가 좋다는 글이 많아요",
     "score": {
-     "total": 43,
+     "total": 48,
      "parts": {
-      "pop": 2,
+      "pop": 4,
       "fit": 7,
       "student": 15,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 15,
-    "top": false
-   },
-   {
-    "id": "p136izq4",
-    "name": "123룸포차",
-    "category": "음식점>술집",
-    "address": "전북특별자치도 전주시 덕진구 명륜3길 22 락엔락상가 4층 402호",
-    "tel": "",
-    "link": "",
-    "lat": 35.842438,
-    "lng": 127.128766,
-    "dist": 515,
-    "desc": "",
-    "reviews": {
-     "blog": 0,
-     "cafe": 0,
-     "latest": ""
-    },
-    "studentPosts": 0,
-    "zone": "dong:락엔락상가",
-    "tags": [],
-    "summary": "",
-    "score": {
-     "total": 15,
-     "parts": {
-      "pop": 0,
-      "fit": 0,
-      "student": 0,
       "near": 12,
-      "fresh": 3
+      "fresh": 10
      }
     },
     "rank": 16,

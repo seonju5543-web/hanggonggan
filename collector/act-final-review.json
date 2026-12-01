@@ -107,7 +107,400 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "act-0dggx8g": {
+   "name": "[차세대통신사업단] 차세대통신x제조 창의 아이디어 캠프 참가모집 안내",
+   "hash": "d116f3d0d02151d4",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "f38d0a9c08d0022f",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-19mr07f": {
+   "name": "2026 제5회 대국민 K-water AI 경진대회 안내",
+   "hash": "c34cf70c84b11857",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "cef0219493284a64",
+   "summary": "평가 비중 한 줄을 Public 리더보드·Private 데이터셋·정성 평가 세 줄로 나눠 한 줄에 사실 하나가 되게 했고, 나머지는 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 평가 비중 — Public 리더보드 점수(리더보드 순위에 따른 점수) 33.3%"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 평가 비중 — Private 데이터셋 점수(비공개 평가셋 정확도) 33.3%"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 평가 비중 — 정성 평가(AI심사·전문가 심사) 33.3%"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 평가는 Public 리더보드 점수, Private 데이터셋 점수, 정성 평가(AI심사·전문가 심사)를 각각 33.3% 비중으로 반영합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-b34ad052fdaa864a",
+     "attach": null,
+     "hash": "b34ad052fdaa864a",
+     "role": "content",
+     "formStart": "",
+     "why": "대회 과제·일정·참가 자격·시상·접수 방법이 담긴 대회 포스터로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0xbjnp3": {
+   "name": "[외부] [한국수자원공사] 2026 재 5회 대국민 K-water AI 경진대회 참가자 모집",
+   "hash": "611fddd2d6b0a4ce",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "e4fdb0b3d271f0cf",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1agptac": {
+   "name": "한국도로교통공단 대국민 친환경·탄소중립 아이디어 공모전 안내",
+   "hash": "6b9e0a977f389485",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "7cd6c0b42b3e32ff",
+   "summary": "상금과 이사장상을 한 줄에 하나씩 나누고, 홈페이지 주소를 별도 접수 안내 줄로 분리했으며 시상 규모 표현을 다듬었습니다. 그 밖의 내용은 원문과 일치해 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "상금 20만 원"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "이사장상 수여"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "상금 20만 원 및 이사장상 수여"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "공단 홈페이지에서 양식을 내려받아 작성합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "양식 내려받는 곳: www.koroad.or.kr"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "공단 홈페이지(www.koroad.or.kr)에서 양식을 내려받아 작성합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "선발 규모: 시상 1건"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발 규모: 1건"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-08840ae29430563c",
+     "attach": null,
+     "hash": "08840ae29430563c",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제·참가대상·시상·제출방법·기간·심사방법을 담은 공모전 포스터로 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0eakj3u": {
+   "name": "2026년 여성창업 멘토링 및 컨설팅 참여자 모집공고",
+   "hash": "7af331dbc26b3ebf",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "57478848341400d3",
+   "summary": "카드 내용은 대체로 원문과 맞아 유지했고, 접수기간 줄의 근거를 원문 그대로 맞추었으며, 제출 서류 반환 문의 관련 유의사항을 추가하고 문의처를 이름과 전화로 나누었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 접수기간 2026-11-27 ~ 2026-12-10 18:00"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 제출한 서류는 사업운영기관에서 관리되므로 서류 반환 등 문의는 해당 기관으로 해야 함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 달구벌여성인력개발센터 창업지원팀"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 전화 053-285-1366"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 신청기간 2026.11.27(금) 09:00 ~ 2026.12.10(목) 18:00"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "문의: 달구벌여성인력개발센터 창업지원팀 053-285-1366"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0np4eel": {
+   "name": "[외부] 2026 비 마이 에이전트(be my agent) 공모전",
+   "hash": "cbb679ef9c5fd8ef",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "636444f0248ecdbf",
+   "summary": "포스터에만 있는 주제 내용(새로운 가치 분야의 카카오 서비스와의 연계)과 빠져 있던 작품 제출 마감 일정을 notes 에 추가했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "주제: 새로운 가치 분야에는 카카오 서비스와의 연계도 포함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 작품 제출 마감 12월 11일(금) 15:00"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-061b213846a97455",
+     "attach": null,
+     "hash": "061b213846a97455",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제·접수 기간·참가 대상·상금·일정·주최를 담은 공모전 홍보 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0aon1wk": {
+   "name": "2026 비 마이 에이전트(Be My Agent) 공모전 안내",
+   "hash": "6a6e65b6317401f2",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "8e94738217386840",
+   "summary": "작품심사와 시상식이 한 줄에 섞여 있던 일정 줄을 두 줄로 나누었고, 나머지 내용은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 작품심사 12.15(화) – 12.18(금)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 시상식 12.23(수)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 작품심사 12.15(화) – 12.18(금), 시상식 12.23(수)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-f343706053bec182",
+     "attach": null,
+     "hash": "f343706053bec182",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전의 참가대상·접수기간·상금·주제·일정·주최가 담긴 홍보 포스터로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-18492l2": {
+   "name": "[일반] [교수학습센터] 2026 학생 AI 활용사례 공모전(~12. 27(일), 총상금180만원)",
+   "hash": "e93fde44fe9fff8b",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "9141c0c4d9d7fbcd",
+   "summary": "수상작 공개처를 원문대로 '광운대학교 대표 홈페이지'로 고치고 학업 윤리 위반(과제대필·대작)을 수상 취소 사유에 넣었으며, 선발 규모(총 8명)와 시상금 지급 기준 유의사항을 추가하고 모든 줄에 원문 근거를 달았습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "주제: 세 주제 중 하나를 선택(택 1)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "선발 규모: 최우수상·우수상 부문별 각 1명, 총 8명"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 과제대필·대작 등 학업 윤리 위반이나 타 공모전 수상작·타인 저작물 표절·도용이 확인될 경우 수상 취소 및 상금이 환수됩니다"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 수상작은 광운대학교 대표 홈페이지·교수학습센터 홈페이지·SNS·성과보고서·교육 자료 등 비영리·교육적 목적으로 공개·활용될 수 있습니다"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 시상금(문화상품권) 지급 기준은 본교 학칙 및 대학혁신지원사업 집행 지침에 따릅니다"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "주제: 아래 세 주제 중 하나를 선택"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 타 공모전 수상작·타인 저작물 표절·도용이 확인될 경우 수상 취소 및 상금이 환수됩니다"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 수상작은 대학 홈페이지·교수학습센터 홈페이지·SNS·성과보고서·교육 자료 등 비영리·교육적 목적으로 공개·활용될 수 있습니다"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-0f089f8351cd9990",
+     "attach": "Attachment [교수학습센터] (모집공고문) 2026_학생_AI_활용사례_공모전.pdf",
+     "hash": "0f089f8351cd9990",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 개요·주제·부문별 규격·접수 방법·심사 기준·시상·유의사항을 담은 모집 공고문이며 학생이 채우는 서식은 없습니다."
+    },
+    {
+     "file": "text-6a6ff678a66f5c55",
+     "attach": null,
+     "hash": "6a6ff678a66f5c55",
+     "role": "content",
+     "formStart": "",
+     "why": "접수 기간·시상 내역·참가 대상·출품 형식을 요약한 홍보 포스터입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1x6lkkh": {
+   "name": "[일반] [로봇특성화대학사업단][초청강연 안내] 광운대학교 로봇학부–SDU 세미나 개최 (12/3, 오후 3",
+   "hash": "e37ddda5c57f0eb3",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "b98ddbf52eb084c4",
+   "summary": "강연자 이름과 소속이 한 줄에 섞여 원문의 이어진 한 덩어리로 근거를 댈 수 없어 두 줄로 나누었고, 그 밖의 내용은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 초청 강연자는 김이택 교수입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 강연자 소속은 SDU Robotics, University of Southern Denmark (덴마크 남부대학교 로봇공학과)입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 초청 강연자는 SDU Robotics, University of Southern Denmark (덴마크 남부대학교 로봇공학과) 김이택 교수입니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-05e74713d6761c18",
+     "attach": null,
+     "hash": "05e74713d6761c18",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 일시·장소·발표자·주요 내용과 약력을 담은 안내 포스터로 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1edvtbb": {
+   "name": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
+   "hash": "7b86c43c5a3402dd",
+   "at": "2026-12-01",
+   "readAt": "2026-12-01",
+   "cardHash": "de79646380b36b41",
+   "summary": "고친 것 없음 (원문에 신청 마감일이 없어 deadline 은 비워 둠).",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-11-30"
+ "updatedAt": "2026-12-01"
 }

@@ -1,0 +1,3925 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "강원대학교",
+ "key": "nlzhvsh",
+ "updatedAt": "2026-12-01",
+ "gate": {
+  "name": "강원대학교 춘천캠퍼스",
+  "address": "강원특별자치도 춘천시 효자동 192-1",
+  "lat": 37.868442,
+  "lng": 127.743832
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 37.868442,
+   "lng": 127.743832,
+   "dist": 0
+  },
+  {
+   "id": "dong:유부라동",
+   "name": "유부라동 쪽"
+  },
+  {
+   "id": "dong:이서냉면",
+   "name": "이서냉면 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 16,
+  "food": 26,
+  "bar": 15
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "p16h987r",
+    "name": "위너스터디카페",
+    "category": "스터디카페",
+    "address": "강원특별자치도 춘천시 백령로 153 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.875421,
+    "lng": 127.743347,
+    "dist": 777,
+    "desc": "",
+    "reviews": {
+     "blog": 2594,
+     "cafe": 7051,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 6,
+      "q": [
+       {
+        "text": "#24시간 무인 스터디카페 오픈한지 얼마 되지 않아 깨끗하고 조용히 공부하기 좋은 거",
+        "url": "https://blog.naver.com/uny2219/221728181377",
+        "date": "2019-12-05",
+        "src": "블로그"
+       },
+       {
+        "text": "#스터디카페 #신도림 #구로 #독서실 #위너 #수능 #시디즈 #서울대의자 #전열교환기 #공기청정기 #24시카페 #카페 #커피 #공시 #학습 #…",
+        "url": "https://blog.naver.com/cgw08292/222280153011",
+        "date": "2021-03-19",
+        "src": "블로그"
+       },
+       {
+        "text": "위너스터디카페 주소 | 강원 춘천시 백령로 153 2층 시간 | 연중무휴 (24시간 영업) TEL | 033-257-3000 안녕하세요 :) …",
+        "url": "https://blog.naver.com/yunjs1285/223233293872",
+        "date": "2023-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 6,
+      "q": [
+       {
+        "text": "[대치동 관리형 독서실] 여학생 전용 룸으로 몰입도 UP",
+        "url": "https://blog.naver.com/zzippalee/224424958376",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "GX룸",
+        "url": "https://blog.naver.com/lsk032/224454180856",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "수업 장소 안내 부천역 하나은행 건물 2층 '더위너 스터디룸 카페'에서 진행됩니다",
+        "url": "https://blog.naver.com/jmaguire9034pdx/224344220829",
+        "date": "2026-07-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "[춘천/위너스터디] 조용히 공부하기 좋은 스터디카페 추천",
+        "url": "https://blog.naver.com/rewarding_0818/224216722589",
+        "date": "2026-03-15",
+        "src": "블로그"
+       },
+       {
+        "text": "#24시간 무인 스터디카페 오픈한지 얼마 되지 않아 깨끗하고 조용히 공부하기 좋은 거",
+        "url": "https://blog.naver.com/uny2219/221728181377",
+        "date": "2019-12-05",
+        "src": "블로그"
+       },
+       {
+        "text": "접근성 좋고 조용한 공간이라 수업에 집중하기 딱 좋아요",
+        "url": "https://blog.naver.com/jmaguire9034pdx/224344220829",
+        "date": "2026-07-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[춘천/위너스터디] 조용히 공부하기 좋은 스터디카페 추천",
+        "url": "https://blog.naver.com/rewarding_0818/224216722589",
+        "date": "2026-03-15",
+        "src": "블로그"
+       },
+       {
+        "text": "#24시간 무인 스터디카페 오픈한지 얼마 되지 않아 깨끗하고 조용히 공부하기 좋은 거",
+        "url": "https://blog.naver.com/uny2219/221728181377",
+        "date": "2019-12-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 86,
+     "parts": {
+      "pop": 28,
+      "fit": 24,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p36sl8b",
+    "name": "스타벅스 강원대점",
+    "category": "카페,디저트>카페",
+    "address": "강원특별자치도 춘천시 서부대성로 243-1 (효자동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 37.872749,
+    "lng": 127.745062,
+    "dist": 491,
+    "desc": "",
+    "reviews": {
+     "blog": 1019,
+     "cafe": 191,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 43,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "어쨋든 공부하기 좋은 카페 스타벅스 강원대점이네요",
+        "url": "https://blog.naver.com/jg_koo/100182084624",
+        "date": "2013-03-08",
+        "src": "블로그"
+       },
+       {
+        "text": "강원대 근처 공부하기 좋은 카페(feat",
+        "url": "https://blog.naver.com/yuniyeoni0308/223822910653",
+        "date": "2025-04-05",
+        "src": "블로그"
+       },
+       {
+        "text": "노트북을 들고 가까운 스타벅스나 캠퍼스등지에서 무선",
+        "url": "https://cafe.naver.com/sethgodin/1039",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[가성비 데이트] 뷰맛집 춘천 데이트 장소 추천_구봉산카페거리 (산",
+        "url": "https://blog.naver.com/wakeup_hess/224460379895",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "사실 또 후문에 가성비 맛집들이 많잖아용~~~~ 하지만 또 후배랑 밥약을",
+        "url": "https://cafe.naver.com/money1017/765",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "사실 워낙 유명한 곳인데 대학생이 먹기에는 비싼 곳인지라",
+        "url": "https://cafe.naver.com/money1017/765",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "대학생들의 젊은 활기가 가득 넘쳐났을 듯한데요",
+        "url": "https://cafe.naver.com/starbucksgossip/128410",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 24,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p11pvxj3",
+    "name": "빈티지다락방",
+    "category": "카페,디저트>카페",
+    "address": "강원특별자치도 춘천시 서부대성로 243 지하 빈티지다락방",
+    "tel": "",
+    "link": "",
+    "lat": 37.872777,
+    "lng": 127.745028,
+    "dist": 493,
+    "desc": "",
+    "reviews": {
+     "blog": 47022,
+     "cafe": 3167,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "전포 카페거리 쪽에서 데이트하다가 그냥 구경이나",
+        "url": "https://blog.naver.com/jung_seong/224408250563",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "기념일 데이트로 딱",
+        "url": "https://blog.naver.com/gusdmswn3100/224448923492",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "홍대 셀프사진관 이프유스튜디오｜빈티지 다락방 커플사진 후기",
+        "url": "https://blog.naver.com/jeeeeeum/224468397497",
+        "date": "2026-11-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "커튼룸 / 클래식룸 / 빈티지다락방 / 하이틴다락방 / 퓨어룸 총 다섯 가지 룸이 준비되어 있어 취향에 맞게 선택할 수 있어요",
+        "url": "https://blog.naver.com/gusdmswn3100/224448923492",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "빈티지다락방 + 크리스마스 시즌 한정 홀리데이룸",
+        "url": "https://blog.naver.com/youngees2/224494983007",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "안쪽에는 여럿이 앉을 수 있는 독립된 룸 공간도",
+        "url": "https://blog.naver.com/namuchoo/224472493230",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "다락방이라는 이름에 걸맞게 조용히 작업을 하거나 책을 읽을 수 있는 좌석들이 있었고",
+        "url": "https://blog.naver.com/im_namsori/224418452003",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "이런 분들께 추천해요 ✔ 해리단길에서 조용한 카페 찾는 분 ✔ 다락방",
+        "url": "https://cafe.naver.com/nemo88/1094",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 33,
+      "fit": 13,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pen5mxn",
+    "name": "코이부",
+    "category": "카페,디저트>베이커리",
+    "address": "강원특별자치도 춘천시 서부대성로 225-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/koivu__?igsh=NnlqaGR5bnV5ZDQ5",
+    "lat": 37.873403,
+    "lng": 127.743331,
+    "dist": 553,
+    "desc": "",
+    "reviews": {
+     "blog": 371,
+     "cafe": 92,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "춘천 코이부 KOIVU 카공하기 좋은 감성 카페",
+        "url": "https://blog.naver.com/ki2wl/224495338366",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 신상카페 강대후문카페 코이부 KOIVU 춘천 카공 추천",
+        "url": "https://blog.naver.com/mingorange/224405581909",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "카공하기 좋은 카",
+        "url": "https://blog.naver.com/rlaqudtn98765/224397708544",
+        "date": "2026-09-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "늦게까지 뭔가를 사부작사부작 하는 사람으로써",
+        "url": "https://blog.naver.com/vksl122/224405938913",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 2시까지 운",
+        "url": "https://blog.naver.com/duduzily/224405656259",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 코이부l 강대 늦게까지 하는데 분위기 좋은 카페",
+        "url": "https://blog.naver.com/csy9283/224405102676",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 20,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "ps9ftcd",
+    "name": "프롬마인드",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 백령로 105 프롬마인드",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_frommind",
+    "lat": 37.871752,
+    "lng": 127.740615,
+    "dist": 464,
+    "desc": "",
+    "reviews": {
+     "blog": 19492,
+     "cafe": 2876,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1ayziow",
+    "name": "포지티브즈",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 서부대성로205번길 10",
+    "tel": "",
+    "link": "http://instagram.com/positives_chuncheon",
+    "lat": 37.874836,
+    "lng": 127.741842,
+    "dist": 732,
+    "desc": "",
+    "reviews": {
+     "blog": 6393,
+     "cafe": 171,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "사진에서 보이는 따뜻함 데이트하기에도",
+        "url": "https://blog.naver.com/gaheepa/224442963362",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "레터스프롬포지티브즈입니다 :) 전주 객사 브런치 카페 레터스프롬포지티브즈 유럽 감성 데이트 후기 ️영업정보 영업시간 및 편의시설",
+        "url": "https://blog.naver.com/son9foryou/224308515991",
+        "date": "2026-06-07",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 토익데이트(카페 소셜하우스,포지티브즈/소품샵 나고미상점)",
+        "url": "https://blog.naver.com/apeach7777777/224396439481",
+        "date": "2026-08-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "친구가 전주에 놀러왔는데 어중간한 점심시간이라 식사로 브런치만한게 없을것 같더라구용 분위기도 조용하고",
+        "url": "https://blog.naver.com/naynay998/224494175261",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "얼마 전 다녀온 포지티브즈 분위기가 조용하고 아늑해서 좋네요",
+        "url": "https://cafe.naver.com/cnscjsakt/56220",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "조용한 카페",
+        "url": "https://cafe.naver.com/directwedding/6234451",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 26,
+      "fit": 10,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "paro18b",
+    "name": "MST",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 백령로 165 1층 MST",
+    "tel": "",
+    "link": "https://www.instagram.com/haveamst",
+    "lat": 37.875937,
+    "lng": 127.744548,
+    "dist": 836,
+    "desc": "",
+    "reviews": {
+     "blog": 97688,
+     "cafe": 76886,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1qs3052",
+    "name": "공본스터디카페 춘천강원대센터",
+    "category": "음식점>스터디카페",
+    "address": "강원특별자치도 춘천시 서부대성로 235 5층",
+    "tel": "",
+    "link": "",
+    "lat": 37.873037,
+    "lng": 127.744249,
+    "dist": 512,
+    "desc": "",
+    "reviews": {
+     "blog": 51,
+     "cafe": 2,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "[춘천스터디카페추천] 넓고 쾌적한 24시간 강원대스터디카페 추천",
+        "url": "https://blog.naver.com/cx3682/223118522411",
+        "date": "2023-06-03",
+        "src": "블로그"
+       },
+       {
+        "text": "#공본스터디카페 #강원대스터디카페 #춘천독서실 #춘천24시간스터디카페 #춘천공부하기좋은곳 #스터디카페추천#노트북사용가능스터디카페 안녕하세요",
+        "url": "https://blog.naver.com/ydmd2015-/224362018080",
+        "date": "2026-07-29",
+        "src": "블로그"
+       },
+       {
+        "text": "강원대 근처에 위치한 24시간 영업하는",
+        "url": "https://blog.naver.com/rhjlaaml/223283447549",
+        "date": "2023-12-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "공본스터디카페 춘천강원대센터 공부하기 좋은 곳",
+        "url": "https://blog.naver.com/cute8437/222986252063",
+        "date": "2023-01-16",
+        "src": "블로그"
+       },
+       {
+        "text": "“공부하러 온 분들이 조금이라도 더 편안하게",
+        "url": "https://blog.naver.com/ydmd2015-/224389789855",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "#공본스터디카페 #강원대스터디카페 #춘천독서실 #춘천24시간스터디카페 #춘천공부하기좋은곳 #스터디카페추천#노트북사용가능스터디카페 안녕하세요",
+        "url": "https://blog.naver.com/ydmd2015-/224362018080",
+        "date": "2026-07-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 7,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pf90b8t",
+    "name": "쉘터462",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 춘천로204번길 26 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.875656,
+    "lng": 127.738954,
+    "dist": 909,
+    "desc": "",
+    "reviews": {
+     "blog": 313,
+     "cafe": 202,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "[춘천 심야 카페] 효자동 '쉘터462' 새벽까지 영업하는 힙한 비밀 아",
+        "url": "https://blog.naver.com/ejl0304-/224264091731",
+        "date": "2026-04-24",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 효자동 강대 후문 늦게까지 하는 카페 [쉘터462]",
+        "url": "https://blog.naver.com/sde0223/224133064047",
+        "date": "2026-01-03",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 강대후문 밤늦게까지 하는 카페 추천",
+        "url": "https://blog.naver.com/handsome727/223768124006",
+        "date": "2025-02-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "보통 카페라고 하면 커피를 마시면서 조용히 앉아 있다가 나오는 곳이라는 생각이 먼저 드는데",
+        "url": "https://blog.naver.com/0ooo0ooo0ooo/224408928675",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[무주캠핑] 대전 근교 조용한 계곡캠핑장 “무주홀리데이파크” D1",
+        "url": "https://blog.naver.com/suk03243/224405605255",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 조용하다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 22,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pqa379p",
+    "name": "공차 강원대점",
+    "category": "카페,디저트>차",
+    "address": "강원특별자치도 춘천시 서부대성로 216",
+    "tel": "",
+    "link": "",
+    "lat": 37.873624,
+    "lng": 127.742083,
+    "dist": 596,
+    "desc": "",
+    "reviews": {
+     "blog": 386,
+     "cafe": 51,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 42,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "po5gqp",
+    "name": "우지커피 강원대점",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 서부대성로 235 1층 우지커피",
+    "tel": "",
+    "link": "http://www.oozycoffee.com",
+    "lat": 37.873037,
+    "lng": 127.744249,
+    "dist": 512,
+    "desc": "",
+    "reviews": {
+     "blog": 27,
+     "cafe": 7,
+     "latest": "2026-11-03"
+    },
+    "studentPosts": 24,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "강원대점도 방문해 보세요 :) --- 우지커피 강원대점 #춘천카페 #춘천카페추천 #강원대카페 #강원대학교카페 #우지커피 #우지커피강원대점 #춘…",
+        "url": "https://blog.naver.com/91s_min/224460368072",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "[춘천파스타/레고랜드맛집] 남편이랑 데이트 다녀온 분위기 맛집 ‘",
+        "url": "https://blog.naver.com/kmh8104/224450924115",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "딸과 즐긴 매콤한 파스타 데이트",
+        "url": "https://blog.naver.com/nestory_home/224447096652",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 대장 '우지커피 강원대점' 오픈 소식",
+        "url": "https://blog.naver.com/coffeeprincess1/224445459056",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "방어회 중 55,000원 포장 강원대 대학가 근처에 위치해 있어서 가성비가 좋은 것 같아요",
+        "url": "https://blog.naver.com/wizzip/223312527975",
+        "date": "2024-01-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 4,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p17yu7z",
+    "name": "배스킨라빈스 강원대점",
+    "category": "카페,디저트>아이스크림",
+    "address": "강원특별자치도 춘천시 서부대성로 239",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 37.872881,
+    "lng": 127.744504,
+    "dist": 497,
+    "desc": "",
+    "reviews": {
+     "blog": 95,
+     "cafe": 19,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 39,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1xgf6so",
+    "name": "뚜레쥬르 춘천효자점",
+    "category": "카페,디저트>베이커리",
+    "address": "강원특별자치도 춘천시 공지로 240 1층 뚜레쥬르",
+    "tel": "",
+    "link": "https://www.tlj.co.kr",
+    "lat": 37.863915,
+    "lng": 127.737464,
+    "dist": 752,
+    "desc": "",
+    "reviews": {
+     "blog": 244,
+     "cafe": 27,
+     "latest": "2026-10-18"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 15,
+      "fit": 0,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pif8ovl",
+    "name": "오브 에스프레소 바 & 레브 케이크",
+    "category": "카페,디저트>카페",
+    "address": "강원특별자치도 춘천시 애막골길16번길 19",
+    "tel": "",
+    "link": "https://www.instagram.com/aube_espresso/",
+    "lat": 37.863315,
+    "lng": 127.749584,
+    "dist": 762,
+    "desc": "",
+    "reviews": {
+     "blog": 262,
+     "cafe": 5,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "[춘천 카페] 분위기 좋은 디저트 맛집 오브 에스프레소 바 & 레브 케",
+        "url": "https://blog.naver.com/floe06/224439586552",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 #춘천빙수맛집 #춘천석사동카페 #석사동 #석사동카페 #춘천디저트맛집 #춘천커피 #춘천에스프레소바 #국립춘천박물관카페 #강원대근처카페 #춘…",
+        "url": "https://blog.naver.com/smmmr9251/224457788965",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[춘천/석사동] 엔타 근처 분위기 좋은 에스프레소 바 & 디저트 맛집",
+        "url": "https://blog.naver.com/pooh5300/224398302850",
+        "date": "2026-09-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1omxt4r",
+    "name": "24시무인카페레트로엣",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 백령로138번길 15 강대먹자골목 생포차4층",
+    "tel": "",
+    "link": "https://blog.naver.com/gajetpolice/223890772190",
+    "lat": 37.873923,
+    "lng": 127.743445,
+    "dist": 610,
+    "desc": "",
+    "reviews": {
+     "blog": 14,
+     "cafe": 4,
+     "latest": "2026-10-27"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "춘천 강원대 후문 카공하기 좋은 [24시무인카페레트로엣]",
+        "url": "https://blog.naver.com/sde0223/224162049485",
+        "date": "2026-01-27",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천늦게까지영업하는카페 24시간 영업카페(무인카페)",
+        "url": "https://blog.naver.com/ybest1041/224448261456",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "맛♡♡ 24시무인카페레트로엣 강원 춘천시 백령로138번길 15 강대먹자골목 생포차4층 https://naver",
+        "url": "https://blog.naver.com/gajetpolice/223890772190",
+        "date": "2025-06-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "춘천 강원대 후문 카공하기 좋은 [24시무인카페레트로엣]",
+        "url": "https://blog.naver.com/sde0223/224162049485",
+        "date": "2026-01-27",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 24시 카페-춘천 24시무인카페레트로엣 (시험공부하기 좋은 카페",
+        "url": "https://blog.naver.com/zbxl33/223502931972",
+        "date": "2024-07-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 2,
+      "fit": 14,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pzifdba",
+    "name": "이디야커피 춘천엔타점",
+    "category": "카페,디저트>카페",
+    "address": "강원특별자치도 춘천시 후석로 120 2층",
+    "tel": "",
+    "link": "https://blog.naver.com/ediya-coffee",
+    "lat": 37.86346,
+    "lng": 127.748366,
+    "dist": 682,
+    "desc": "",
+    "reviews": {
+     "blog": 107,
+     "cafe": 10,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내일 춘천으로 출장 갈 예정인데 점심시간에 충전을 하려고 합니다 enta 매장안이나 근처 식당에 맛집 추천부탁드립니다",
+        "url": "https://cafe.naver.com/noljatravel/1186706",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "대한민국 테슬라 슈퍼차저 충전소 위치",
+        "url": "https://cafe.naver.com/ssdwe23/2073",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "기본정보 (최근 업데이트 2026",
+        "url": "https://blog.naver.com/thechuncheon/224496694119",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트 시간 되세요",
+        "url": "https://blog.naver.com/wkrdmstjdrhd/222805405088",
+        "date": "2022-07-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "콘센트 자리가 있고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 11,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p13b654q",
+    "name": "유부라동",
+    "category": "분식>김밥",
+    "address": "강원특별자치도 춘천시 백령로138번길 49 유부라동",
+    "tel": "",
+    "link": "https://www.instagram.com/yubu_radong?igsh=ZGx2amVhYjZxMGxn",
+    "lat": 37.873124,
+    "lng": 127.745206,
+    "dist": 534,
+    "desc": "",
+    "reviews": {
+     "blog": 852888,
+     "cafe": 71482,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:유부라동",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "천안 맛집 : 청당동 우동 치볶동 혼밥 도시락 유부초밥 유부신조 청",
+        "url": "https://blog.naver.com/jeheo1225/224488876254",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘 소개해드릴 천안청당동맛집 유부신조는 제가 평소에 혼밥으로",
+        "url": "https://blog.naver.com/matchinja/224413829261",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "봉선동 혼밥하기 좋은 유부초밥집 정직유부 광주봉선점",
+        "url": "https://blog.naver.com/gksqms/224484492017",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "먹으려구 유부초밥 텍아웃했어요 명랑핫도그랑 고민하다가 가격대비 푸짐한 유부초밥으로 픽 명랑핫도그가 언제부터 4천원대였는지,,",
+        "url": "https://blog.naver.com/mycookis/224496503428",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "공릉동 맛집 모두의유부｜눈꽃치즈 치볶동과 푸짐한 유부초밥",
+        "url": "https://blog.naver.com/sbl0424/224455324215",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 32,
+      "fit": 14,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1xzk1hq",
+    "name": "정담은",
+    "category": "한식>백반,가정식",
+    "address": "강원특별자치도 춘천시 백령로165번길 2",
+    "tel": "",
+    "link": "",
+    "lat": 37.876007,
+    "lng": 127.744724,
+    "dist": 845,
+    "desc": "",
+    "reviews": {
+     "blog": 3748848,
+     "cafe": 1044010,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "청라24시 과일가게 시식해 보고 구매할 수 있는 / 정담은과일",
+        "url": "https://blog.naver.com/mintgo84/224488401913",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "청라 24시간 과일가게 추천",
+        "url": "https://blog.naver.com/rara_starting2023/224487882248",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 언제든 신선한 과일을 만날 수 있는 청라",
+        "url": "https://blog.naver.com/mndlovesky/224484687439",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "정담은 보쌈 신림역 모임 장소로 추천되는 정담은보쌈 신림점에 모임에서 단체로 다녀왔어요",
+        "url": "https://blog.naver.com/heesuniyo/224494253091",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 사당역 한정식 정담은 단체모임에 딱 좋은 콤비메뉴와 룸식당 방문시기 : '26",
+        "url": "https://blog.naver.com/mingminge02/224472499345",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "우리는 2명이 가서 2층에서 식사했는데 3층은 단체모임이 가능한 공간인",
+        "url": "https://blog.naver.com/ruirongruirong/224456669929",
+        "date": "2026-10-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "그런데 정담은보쌈 신림점에서는 무김치 리필이 유료로",
+        "url": "https://blog.naver.com/andy-writes/224496619880",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 오늘 정을담다에서 스페셜A 메뉴 먹고 왔어요 서면에 간다고 하니까 친구가 유명한 맛집이라고 알려줘서 가봤는데요 정말 완벽한 한정식이…",
+        "url": "https://cafe.naver.com/ilovejgmom/78151",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "신림 맛집 정담은보쌈 신림점 모임하기 좋은 곳은 항상 웨이팅이 있는 곳이라",
+        "url": "https://blog.naver.com/hassalj/224488019423",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "북촌 투어하면서 방문한 곳입니다] 북촌을 지날 때마다 늘 길게 늘어선 웨이팅에 발걸음을 돌려야 했던 정담은보쌈 북촌점",
+        "url": "https://blog.naver.com/budeuri/224414192341",
+        "date": "2026-09-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 열고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 35,
+      "fit": 13,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1ruzfv5",
+    "name": "반마리 닭국수",
+    "category": "한식>국수",
+    "address": "강원특별자치도 춘천시 애막골길7번길 26 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.866648,
+    "lng": 127.752262,
+    "dist": 766,
+    "desc": "",
+    "reviews": {
+     "blog": 144365,
+     "cafe": 12092,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 9,
+      "q": [
+       {
+        "text": "쌀국수 큼직한 닭 반 마리가 통째로 올라가 있어 나오자마자 일단 건져내야 쌀국수를 먹을 수 있어요 가격이 비해 생각보다 고기 양이 많아요 완전…",
+        "url": "https://blog.naver.com/dkeps26/224496269114",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "파주맛집 파주닭칼국수 파주본점 푸짐한 닭반마리가 들어간 매운",
+        "url": "https://blog.naver.com/dy6357/224492554458",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "그릇에 큼지막한 닭 반 마리가 푸짐하게 담겨 나온다",
+        "url": "https://blog.naver.com/worker_hoon/224484627570",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "잘 먹었습니다 #춘천맛집 #춘천후평동맛집 #반마리닭국수후평점 #후평동혼밥메뉴 #춘천국수맛집",
+        "url": "https://blog.naver.com/hshjyj-/224496641727",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "6,500원에 훈제 닭 반마리까지 들어 있어 혼자 먹기에 충분히 든든한 메뉴였어요",
+        "url": "https://blog.naver.com/zzaya52/224488113554",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 망포역혼밥 추천 언양닭칼국수 영통점",
+        "url": "https://blog.naver.com/boo_mjh/224486868653",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 짱이쥬",
+        "url": "https://blog.naver.com/qweqwe7377/224484607140",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "트레이더스에서 팔고있는 가성비 쌀국수인데 얼른 가서 주문했죠",
+        "url": "https://cafe.naver.com/frpolice/65839",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 27,
+      "fit": 21,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1y9ad9e",
+    "name": "행복반점",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 춘천시 백령로 63 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.869326,
+    "lng": 127.737248,
+    "dist": 586,
+    "desc": "",
+    "reviews": {
+     "blog": 268500,
+     "cafe": 39938,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "동탄 중식 맛집 행복한반점 고추짬뽕 공휴일 점심 웨이팅 솔직후기",
+        "url": "https://blog.naver.com/doyousoso/224475345774",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "동탄 짬뽕 맛집 행복한반점 내돈내산 솔직후기 일요일 웨이팅",
+        "url": "https://blog.naver.com/danji718/224470390935",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "오후 1시 좀 지나서 도착했는데 웨이팅 있었어요",
+        "url": "https://cafe.naver.com/suwongt/256200",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "작전동 맛집 행복반점 가성비 좋은 서운동 신상 중국집 가족 외식",
+        "url": "https://blog.naver.com/sweet-mellow/224430079584",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "논산에서 제일 좋아라 하는 짬뽕집은 두곳이 있습니다^^ 강짬뽕 = 가성비 + 수제멘보샤 아호리반점 = 모든음식",
+        "url": "https://cafe.naver.com/ohokorea/176796",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 30,
+      "fit": 7,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1dpjh07",
+    "name": "미미한식",
+    "category": "음식점>한식",
+    "address": "강원특별자치도 춘천시 애막골길3번길 10 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.865929,
+    "lng": 127.750758,
+    "dist": 669,
+    "desc": "",
+    "reviews": {
+     "blog": 39449,
+     "cafe": 2418,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 9,
+      "q": [
+       {
+        "text": "서면 24시간 밥집 미미순두부 한방보쌈",
+        "url": "https://blog.naver.com/yeon_e-mong_e/224491048389",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 서면 24시 순두부찌개 한식 뷔페 미미순두부 내돈내산 후기",
+        "url": "https://blog.naver.com/titi6823/224417562154",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "서면 분식 한식뷔페가 땡길땐 24시 영업하는 미미순두부",
+        "url": "https://blog.naver.com/tmfql7942/224412420317",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "무한리필 셀프바에 혼밥",
+        "url": "https://blog.naver.com/yekyu24/224492042021",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "저 자극적인 국물맛이 땡겨서 저는 또 먹으러 올 것 같습니다 #부산서면맛집 #순두부찌개 #한식무한리필 #서면한식뷔페 #서면미미순두부 #부산미미…",
+        "url": "https://blog.naver.com/titi6823/224417562154",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "노원역 맛집 미미스낵 제철모둠사시미부터 스지어묵탕까지 푸짐한",
+        "url": "https://blog.naver.com/blingblingtravel/224484869655",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산 서면 1번가 밥집 핫한 미미순두부 가성비 좋은 한식 맛집 점심",
+        "url": "https://blog.naver.com/dmsal587/224491986888",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "#극한직업부산한식뷔페 #부산6천원한식뷔페 #동래구참뷔페 #부산동래구맛집 #동래구청맛집 #수안역맛집 #부산가성비맛집 #부산한식뷔페 #극한직업초저…",
+        "url": "https://blog.naver.com/mimi-mumu/224486080441",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋고 든든한 서면 한식 밥집 추천 미미순두부 서면점 24시간",
+        "url": "https://blog.naver.com/youn9ga/224441897602",
+        "date": "2026-10-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "무한리필 셀프바에 혼밥",
+        "url": "https://blog.naver.com/yekyu24/224492042021",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "서면 혼밥 한식 미미순두부 1인 실속세트 직화제육&곱창순두부 야무",
+        "url": "https://blog.naver.com/didwltn26/224470593254",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "서면 한식 맛집 찾으시는 분들 서면 혼밥 장소 찾으시는 분들 미미순두부 서면점 추천드려요 >",
+        "url": "https://blog.naver.com/inb797/224455352009",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가보고 싶었음 내돈내산 광주 한식 맛집 미미원 후기 시작합니당 우리는 미미원 주말 방문을 했어용 도착 시간은 약 11시 30분 웨이팅 없이 바…",
+        "url": "https://blog.naver.com/nyamnyam_trip/224494314384",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "동래구 직장인들이 점심시간마다 줄 서는 이유",
+        "url": "https://blog.naver.com/mimi-mumu/224486080441",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "여기 식사시간에 가면 웨이팅 있을 만큼 요즘 진짜 핫한",
+        "url": "https://blog.naver.com/ymflyhigh/224465782711",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 열고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 22,
+      "fit": 24,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "ps2dgni",
+    "name": "외곽",
+    "category": "음식점>일식>일식당",
+    "address": "강원특별자치도 춘천시 후만로 11 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/waegwak/",
+    "lat": 37.873153,
+    "lng": 127.746691,
+    "dist": 581,
+    "desc": "",
+    "reviews": {
+     "blog": 3251568,
+     "cafe": 1173092,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "특히 강남의 가격이 눌리면 상대적으로 저렴한 서울 외곽 지역으로",
+        "url": "https://blog.naver.com/don_moang/224492758855",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "베트남에 시골이나 좀 외곽은 다낭이나 하노이 보다 물가 저렴한가요",
+        "url": "https://cafe.naver.com/happyibook/6348221",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 34,
+      "fit": 7,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1p0pr8w",
+    "name": "카페모락",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 춘천로204번길 56-1 1층 모락",
+    "tel": "",
+    "link": "",
+    "lat": 37.874296,
+    "lng": 127.742097,
+    "dist": 669,
+    "desc": "",
+    "reviews": {
+     "blog": 18969,
+     "cafe": 37855,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "9000원 가성비 야무진 밥집(카페모락)",
+        "url": "https://blog.naver.com/hongha0108/224446288766",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 강대 맛집 카페모락 ｜닭목살덮밥 맛있는 가성비 후평동 맛집",
+        "url": "https://blog.naver.com/kgmshd/224453305492",
+        "date": "2026-10-25",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 강대후문 맛집 추천 [카페모락] 솔직후기 : 춘천 가성비 맛집",
+        "url": "https://blog.naver.com/acc2ys/224445785568",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "연어 아보카도 덮밥 푸짐하고 다양하게 먹고~ 까페는 제주모락으로",
+        "url": "https://blog.naver.com/mailwatta/224487483233",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "배부르게 먹었으니 카페 가자☕️ 밥을 먹었으니 이제 커피 한잔하러 가기로",
+        "url": "https://blog.naver.com/jiwon1624/224413024252",
+        "date": "2026-09-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 24,
+      "fit": 14,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pkvk09v",
+    "name": "오돌이닭발",
+    "category": "음식점>한식",
+    "address": "강원특별자치도 춘천시 애막골길7번길 20 1층 오돌이닭발",
+    "tel": "",
+    "link": "",
+    "lat": 37.866258,
+    "lng": 127.751803,
+    "dist": 741,
+    "desc": "",
+    "reviews": {
+     "blog": 166514,
+     "cafe": 39378,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "가격 이날 둘이서 배부르게 먹고 35,000원 나왔어요",
+        "url": "https://blog.naver.com/mjh2891/224483281777",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 애막골 맛집 오돌이닭발｜통통한 닭발과 푸짐한 세트 구성",
+        "url": "https://blog.naver.com/hongyimini/224450533917",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "참고로 양이 많아서 성인 두명 먹다가 남겼어요",
+        "url": "https://blog.naver.com/raislove/224465330723",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[시흥 장현동]닭발 맛집 아리오돌뼈 무뼈닭발세트 가성비️",
+        "url": "https://blog.naver.com/ricecake_been/224488120874",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[전주맛집] 웅이네 오돌뼈 닭발 가성비와 맛 갑오브갑",
+        "url": "https://cafe.naver.com/cooklog/7327",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 28,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pwqg1qz",
+    "name": "이서냉면",
+    "category": "한식>냉면",
+    "address": "강원특별자치도 춘천시 우석로 14-1 1층 이서냉면",
+    "tel": "",
+    "link": "https://smartstore.naver.com/tokage",
+    "lat": 37.861939,
+    "lng": 127.747667,
+    "dist": 798,
+    "desc": "",
+    "reviews": {
+     "blog": 49202,
+     "cafe": 2242,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "dong:이서냉면",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비 대박입니다",
+        "url": "https://blog.naver.com/ckgb1130/224488479254",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "영등포 가성비 갈비 찾는다면",
+        "url": "https://blog.naver.com/2__seo/224401940835",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "완주 이서 미르마을 가성비 고깃집 둘",
+        "url": "https://blog.naver.com/messinger00/224417576098",
+        "date": "2026-09-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "마늘보쌈 2인이서 중으로만 먹어도 푸짐하게 먹을 수 있어요",
+        "url": "https://blog.naver.com/therice0504/224487775876",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "냉면은 곱빼기로도 주문 가능하고 만두도",
+        "url": "https://blog.naver.com/journey114/224469199977",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 23,
+      "fit": 14,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1gknli3",
+    "name": "브릭스피자",
+    "category": "음식점>피자",
+    "address": "강원특별자치도 춘천시 서부대성로 255 1,2,3F",
+    "tel": "",
+    "link": "http://www.instagram.com/brickspizzaclub",
+    "lat": 37.872404,
+    "lng": 127.746403,
+    "dist": 495,
+    "desc": "",
+    "reviews": {
+     "blog": 13401,
+     "cafe": 2247,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 9,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 4,
+      "q": [
+       {
+        "text": "지하 1층(피자브릭스) 1층(피자브릭스) 2층(피자브릭스) 지하 1층부터 2층까지 공간이 넉넉하고 단체테이블도 있어 근처 대학생 친구들 동아리…",
+        "url": "https://blog.naver.com/0-range/224437471483",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "안녕하세요 맛있는 하루를 기록하는 무지개몽입니다 대학생 첫째와 무지개몽의 최애 피자가게 [브릭스피자] 다녀왔어요♡ 브릭스피자는 무지개몽이의 또…",
+        "url": "https://blog.naver.com/rainbow_story123/224399434911",
+        "date": "2026-09-03",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 때 한 번 가보고 정말 오랜만에 방문하는 거라 가기 전부터 기대와 설렘 가득",
+        "url": "https://blog.naver.com/pi_log/224351066674",
+        "date": "2026-07-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pt8msno",
+    "name": "오믈하우스",
+    "category": "음식점>일식>오므라이스",
+    "address": "강원특별자치도 춘천시 서부대성로227번길 24 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/omlhouse",
+    "lat": 37.873372,
+    "lng": 127.74518,
+    "dist": 561,
+    "desc": "",
+    "reviews": {
+     "blog": 686,
+     "cafe": 176,
+     "latest": "2026-12-01"
+    },
+    "studentPosts": 10,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "착한 가격에 든든하게 즐기는",
+        "url": "https://blog.naver.com/ejl0304-/224452534561",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "[강원대 후문 맛집] 춘천 오믈하우스 내돈내산 가성비 맛집",
+        "url": "https://blog.naver.com/wldls510/224449436181",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[오믈하우스] 강원대 후문 가성비 맛집 추천",
+        "url": "https://blog.naver.com/suhyun-ing/224404009102",
+        "date": "2026-09-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "ps9ftcd",
+    "name": "프롬마인드",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 춘천시 백령로 105 프롬마인드",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_frommind",
+    "lat": 37.871752,
+    "lng": 127.740615,
+    "dist": 464,
+    "desc": "",
+    "reviews": {
+     "blog": 19492,
+     "cafe": 2876,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 20,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p47no8w",
+    "name": "닭장",
+    "category": "한식>닭요리",
+    "address": "강원특별자치도 춘천시 서부대성로 216 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.873652,
+    "lng": 127.742056,
+    "dist": 600,
+    "desc": "",
+    "reviews": {
+     "blog": 269394,
+     "cafe": 147603,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pthl5vc",
+    "name": "정성카츠 춘천효자점",
+    "category": "음식점>일식>돈가스",
+    "address": "강원특별자치도 춘천시 서부대성로 222 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/jungsung_katsu/",
+    "lat": 37.873324,
+    "lng": 127.742675,
+    "dist": 552,
+    "desc": "",
+    "reviews": {
+     "blog": 296,
+     "cafe": 29,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 25,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "찾기 매우 쉽답니당 ㅎㅎ 체적으로 깔끔하고 깨끗한 분위기였고 저희가 먹고 있는 동안 생각보다 혼밥하시는",
+        "url": "https://blog.naver.com/kdk2850/224423623753",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 효자동 맛집 점심 강원대 인근 혼밥 추천 퀄리티 좋은 카츠집",
+        "url": "https://blog.naver.com/jjangdx/224402138557",
+        "date": "2026-09-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1h8hxim",
+    "name": "드래곤웍스",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 춘천시 춘천로204번길 49 드래곤웍스",
+    "tel": "",
+    "link": "https://www.instagram.com/dragonwoks/",
+    "lat": 37.874747,
+    "lng": 127.741471,
+    "dist": 731,
+    "desc": "",
+    "reviews": {
+     "blog": 30811,
+     "cafe": 26039,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "드래곤볼 가성비 반프레스토 솔리드엣지웍스 출진9탄 초사이어인",
+        "url": "https://blog.naver.com/daejeon_son_goku/224452018270",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "구매가 35,100원 (18,800원 저렴하게 구매) 드길 1",
+        "url": "https://cafe.naver.com/howtotrainmydragon/48204",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1blw0ec",
+    "name": "샹츠마라 강원대점",
+    "category": "중식>마라탕",
+    "address": "강원특별자치도 춘천시 서부대성로239번길 3 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.873069,
+    "lng": 127.744704,
+    "dist": 520,
+    "desc": "",
+    "reviews": {
+     "blog": 34,
+     "cafe": 1,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 28,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "마라탕 가성비 찐맛집 샹츠마라",
+        "url": "https://blog.naver.com/madaily1123/223356835347",
+        "date": "2024-02-17",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 마라탕 마라샹궈가 일품 가성비 좋은 명동 맛집 샹츠마라",
+        "url": "https://blog.naver.com/chuncheonhannam/223355438715",
+        "date": "2024-02-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "혼자 먹으러간 강원대 후문 샹츠마라",
+        "url": "https://blog.naver.com/enjoydoing/223916696644",
+        "date": "2025-06-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[춘천 강대후문 맛집] ' 샹츠마라 강원대점 ' 에서 마라탕 혼밥",
+        "url": "https://blog.naver.com/ryugu000/223495040834",
+        "date": "2024-06-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 1,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pcaeubv",
+    "name": "단하비",
+    "category": "음식점>양식",
+    "address": "강원특별자치도 춘천시 서부대성로 235 . 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/https://www.instagram.com/sangwoo_park79",
+    "lat": 37.873037,
+    "lng": 127.744249,
+    "dist": 512,
+    "desc": "",
+    "reviews": {
+     "blog": 599,
+     "cafe": 117,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 15,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1jxu9ty",
+    "name": "마구로강",
+    "category": "음식점>일식>일식당",
+    "address": "강원특별자치도 춘천시 후석로 120 NH타운 ENTA 204호",
+    "tel": "",
+    "link": "",
+    "lat": 37.863302,
+    "lng": 127.74822,
+    "dist": 689,
+    "desc": "",
+    "reviews": {
+     "blog": 3956,
+     "cafe": 435,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "요즘 참치 무한리필집이 많이 보이던데 괴정동 참치맛집 마구로강은 무한리필 집이 아닌 숙성참치",
+        "url": "https://blog.naver.com/duswkei/224492126038",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 영도 남항시장] 대가 푸짐한 수육 쌈밥 맛집",
+        "url": "https://blog.naver.com/magurotable2017/224470131519",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "광안리 고기집 고하순 삼겹살 목살 맛집 마구로강프로 매장 정보 위치 : 부산 수영구 광안해변로279번길 2 2층 영업시간 : 일~목 11:30…",
+        "url": "https://blog.naver.com/magurotable2017/224496668309",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이 꽤 있는 편이고 오픈 시간도 11시부터라",
+        "url": "https://blog.naver.com/magurotable2017/224477684254",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 44,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p5ajncb",
+    "name": "수누리 감자탕 춘천점",
+    "category": "한식>감자탕",
+    "address": "강원특별자치도 춘천시 우석로 4",
+    "tel": "",
+    "link": "",
+    "lat": 37.862027,
+    "lng": 127.746364,
+    "dist": 747,
+    "desc": "",
+    "reviews": {
+     "blog": 267,
+     "cafe": 57,
+     "latest": "2026-12-01"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 23,
+      "q": [
+       {
+        "text": "수누리감자탕 춘천점 춘천 현지인 24시간 감자탕 맛집 소개 수누리감자탕 춘천점은 석사4거리 농협 엔타와 국립춘천박물관 인근에 있어 찾아가기 쉽다",
+        "url": "https://blog.naver.com/thechuncheon/224467575958",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천24시간식당 추천",
+        "url": "https://blog.naver.com/kmh8104/224424125400",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 애막골 24시간 영업하는 감자탕 맛집 뿌짐한 뼈해장국에 여름",
+        "url": "https://blog.naver.com/zcvscvx/224408699678",
+        "date": "2026-09-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#춘천24시맛집 #수누리감자탕 #수누리감자탕춘천점 #춘천감자탕 #춘천뼈해장국 #춘천해장국 #청국장뼈해장국 #우거지뼈해장국 #춘천혼밥 #춘천야식…",
+        "url": "https://blog.naver.com/kmh8104/224140066744",
+        "date": "2026-01-09",
+        "src": "블로그"
+       },
+       {
+        "text": "05:00 ~ 17:00 #춘천맛집 #춘천감자탕 #수누리감자탕 #수누리감자탕춘천점 #춘천국물맛집 #춘천해장국 #뼈해장국맛집 #춘천24시간맛집 …",
+        "url": "https://blog.naver.com/forifood/224161145777",
+        "date": "2026-01-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 8,
+      "fit": 10,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p6h358z",
+    "name": "롯데리아 강원대학점",
+    "category": "양식>햄버거",
+    "address": "강원특별자치도 춘천시 서부대성로 231 1층",
+    "tel": "",
+    "link": "https://www.lotteria.com/",
+    "lat": 37.873167,
+    "lng": 127.743862,
+    "dist": 525,
+    "desc": "",
+    "reviews": {
+     "blog": 47,
+     "cafe": 6,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 29,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "롯데리아 강원대학점 ☎ 033-257-2455 ☎ 강원 춘천시 서부대성로 243 ( 지번 : 효자동 632-2 롯데리아강대점 ) 24시간 영업…",
+        "url": "https://blog.naver.com/rmagh106/221017783325",
+        "date": "2017-05-31",
+        "src": "블로그"
+       },
+       {
+        "text": "홈서비스 배달 매장,강원도 24시간 영업하는 롯데리아 매장주소 : 강원 춘천시 서부대성로 243 매장전화 : 033-257-2455 영업시간 …",
+        "url": "https://37start.tistory.com/2609",
+        "date": "2016-12-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 3,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1hmj2l9",
+    "name": "온숯카츠",
+    "category": "음식점>일식>돈가스",
+    "address": "강원특별자치도 춘천시 백령로138번길 9 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.873966,
+    "lng": 127.743203,
+    "dist": 617,
+    "desc": "",
+    "reviews": {
+     "blog": 242,
+     "cafe": 1,
+     "latest": "2026-11-11"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "카츠보다 돈까스가 입에 챡 붙는 1인 강원대 후문에 웨이팅 맛집으로 유명해진 온숯카츠",
+        "url": "https://blog.naver.com/yphw/224420955207",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "뜻 온숯카츠는 웨이팅얘기를 하도 들어서 선발대로 일찍 가서 자리를 잡아놨어요 장소는 강대후문",
+        "url": "https://blog.naver.com/thdus9817/224093970522",
+        "date": "2025-12-01",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 7,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "pq7k5qt",
+    "name": "탕화쿵푸마라탕 강원대점",
+    "category": "음식점>마라탕",
+    "address": "강원특별자치도 춘천시 백령로138번길 49 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/tanghuokungfu_korea/",
+    "lat": 37.873151,
+    "lng": 127.745215,
+    "dist": 538,
+    "desc": "",
+    "reviews": {
+     "blog": 56,
+     "cafe": 1,
+     "latest": "2026-11-03"
+    },
+    "studentPosts": 23,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1kcoclp",
+    "name": "포랑 춘천점",
+    "category": "음식점>베트남음식",
+    "address": "강원특별자치도 춘천시 서부대성로205번길 8 1층 PHORANG",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop.porang",
+    "lat": 37.874679,
+    "lng": 127.741687,
+    "dist": 719,
+    "desc": "",
+    "reviews": {
+     "blog": 612,
+     "cafe": 11,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 12,
+      "fit": 0,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p18bwuv7",
+    "name": "춘향 본점",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 춘천시 서부대성로239번길 7 1층 춘향",
+    "tel": "",
+    "link": "https://www.instagram.com/chunhyang.cc",
+    "lat": 37.873317,
+    "lng": 127.744928,
+    "dist": 551,
+    "desc": "",
+    "reviews": {
+     "blog": 2551,
+     "cafe": 347,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "매장 정보 및 웨이팅 팁 위치 경기 가평군",
+        "url": "https://blog.naver.com/potato_sweetpotato_/224488412715",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "제주 민속오일장 맛집 춘향이네 후기｜도민 웨이팅 맛집 몸국",
+        "url": "https://blog.naver.com/jjekong/224380341223",
+        "date": "2026-08-16",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1536wkh",
+    "name": "도미노피자 춘천석사점",
+    "category": "음식점>피자",
+    "address": "강원특별자치도 춘천시 공지로 220",
+    "tel": "",
+    "link": "https://web.dominos.co.kr/main",
+    "lat": 37.863032,
+    "lng": 127.739384,
+    "dist": 717,
+    "desc": "",
+    "reviews": {
+     "blog": 322,
+     "cafe": 66,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1sarpua",
+    "name": "피자헛 춘천석사점",
+    "category": "음식점>피자",
+    "address": "강원특별자치도 춘천시 우석로 6-1 INTRO카페",
+    "tel": "",
+    "link": "http://www.pizzahut.co.kr/",
+    "lat": 37.861969,
+    "lng": 127.746653,
+    "dist": 761,
+    "desc": "",
+    "reviews": {
+     "blog": 151,
+     "cafe": 36,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "석사동 피자 맛집ㅣ피자헛 방문포장할인으로 왕 저렴하게 피자 먹",
+        "url": "https://blog.naver.com/ououou_9/223294826706",
+        "date": "2023-12-16",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 피자헛 오리진 하프앤하프 포장할인 받아 가성비있게 즐기기",
+        "url": "https://blog.naver.com/ssukiking/223288048259",
+        "date": "2023-12-10",
+        "src": "블로그"
+       },
+       {
+        "text": "피자헛 춘천 석사점:) 방문포장 할인으로 가성비 파티상 차리기",
+        "url": "https://blog.naver.com/dlgoa2002/223286691002",
+        "date": "2023-12-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 31,
+     "parts": {
+      "pop": 5,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p1esob9r",
+    "name": "심야",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 우석로67번길 19 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/symya_pub",
+    "lat": 37.865683,
+    "lng": 127.750786,
+    "dist": 683,
+    "desc": "",
+    "reviews": {
+     "blog": 1942834,
+     "cafe": 685509,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 9,
+      "q": [
+       {
+        "text": "CGV 심야: 자정(밤 12시) 이후 시작 회차",
+        "url": "https://blog.naver.com/jkd2782/224494196175",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "밤늦게 회식이나 약속이 끝나면",
+        "url": "https://blog.naver.com/hr-_-action/224495044265",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "인천공항에 밤늦게 도착했다면 심야버스를 이용할 수 있을까요",
+        "url": "https://blog.naver.com/dori1036/224485750560",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "game",
+      "t": "게임 거리 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[신촌 방탈출] 클레버타운 '심야성당' 후기",
+        "url": "https://blog.naver.com/sl_hamzzi/224493747480",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "건대 공포 방탈출 제로월드 다이브 타쿠의 심야괴담 후기 | '공테는",
+        "url": "https://blog.naver.com/chan1294/224483657753",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경화역 뿐만 아니라 여좌천에서도 차타고10분 내외고 창원에서도 차타고 15분이면 오는 거리라 심야에 데이트하거나",
+        "url": "https://blog.naver.com/q_q88/224489505266",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "오빠랑 다녀온 심야 라멘 데이트",
+        "url": "https://cafe.naver.com/directwedding/9582554",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "그때는 벚꽃시즌이라 웨이팅이 많을것",
+        "url": "https://blog.naver.com/q_q88/224489505266",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "서울의 주요 야간 거점 간 이동을 도와줄 서울 심야버스가 생깁니다",
+        "url": "https://blog.naver.com/haechiseoul/224493090298",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 열고 게임 거리가 있다는 글이 많아요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 33,
+      "fit": 13,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pad0r3m",
+    "name": "예술관",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 우석로79번길 16-15 예술관",
+    "tel": "",
+    "link": "https://www.instagram.com/yessul_gwan/?igshid=MzRlODBiNWFlZA==",
+    "lat": 37.866567,
+    "lng": 127.753034,
+    "dist": 834,
+    "desc": "",
+    "reviews": {
+     "blog": 5666939,
+     "cafe": 1322193,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "충주 호암예술관 대관 신청 절차와 시간대별 5만원 이용 요금 정보",
+        "url": "https://blog.naver.com/betweenmarks/224496236746",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "성신여대술집 연말 단체모임에 딱 좋은 성신여대 맛집 예술관",
+        "url": "https://blog.naver.com/soso_common_day/224483897676",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p15jylj8",
+    "name": "79대포 춘천강원대점",
+    "category": "술집>포장마차",
+    "address": "강원특별자치도 춘천시 서부대성로239번길 3",
+    "tel": "",
+    "link": "",
+    "lat": 37.873093,
+    "lng": 127.744759,
+    "dist": 524,
+    "desc": "",
+    "reviews": {
+     "blog": 103,
+     "cafe": 11,
+     "latest": "2026-11-07"
+    },
+    "studentPosts": 18,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "강대후문 술집추천 가성비 술집 79대포 후기",
+        "url": "https://blog.naver.com/youngpro_0/224384260899",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[강원/춘천] 79대포 춘천 강원대점 | 내돈내산 강대 후문 가성비 술집",
+        "url": "https://blog.naver.com/notebin/224136588960",
+        "date": "2026-01-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[강원/춘천] 79대포 춘천강원대점 : 강대후문 가성비 술집 추천",
+        "url": "https://blog.naver.com/moonhwadori/223468620908",
+        "date": "2024-06-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "강대79대포 #춘천79대포 #79대포강원대점리뷰 #범어동맛집 #수성못카페 #수성못맛집 #수성못데이트코스 #대구가볼만한곳 #라팍직관 #사직야구장…",
+        "url": "https://blog.naver.com/youngpro_0/224384260899",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "#강원도춘천여행 #춘천커플여행 #춘천맛집 #춘천맛집 #춘천데이트 #춘천79대포 #강대맛집 #효자동맛집 #강원대학교맛집 #강원대근처맛집 #강대술…",
+        "url": "https://blog.naver.com/hse001026/222989430775",
+        "date": "2023-01-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "딱 대학생때 많이 갔을 법한 가게 느낌이 낭낭하게 났다 옛날에 579라는",
+        "url": "https://blog.naver.com/hyeon7242/224150674028",
+        "date": "2026-01-18",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 강원대학생의 또간집",
+        "url": "https://blog.naver.com/newbbom/224230046802",
+        "date": "2026-03-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 13,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p310mme",
+    "name": "주현",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 애막골길3번길 30 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.867217,
+    "lng": 127.752237,
+    "dist": 750,
+    "desc": "",
+    "reviews": {
+     "blog": 256360,
+     "cafe": 207414,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "익산 주현동 원룸 월세｜보증금 300만원에 월 37만원",
+        "url": "https://blog.naver.com/pmh1014/224447636095",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "괘법동 대동레미안주현빌 원룸 월세 1000/35 주현빌",
+        "url": "https://cafe.naver.com/kig032/2709272",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "괘법동 대동레미안주현빌 원룸 월세 3000/26 제일큰호실",
+        "url": "https://cafe.naver.com/kig032/2708858",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "블로그 종로 금반지 후기 검색하다가 알게 된 주현골드 세공비 저렴하고 사장님도 친절하시다고 해서 바로 전화해봤어요 돌반지 한 돈 66만원이요 움",
+        "url": "https://blog.naver.com/redbeanx2/224471728162",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "열심히 찾아본 결과~ 가장 친절하구 가장 저렴하다는 리뷰가 많은 곳 주현골드로 정해서 갔답니다",
+        "url": "https://blog.naver.com/naeun9701/224436358891",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴한금액",
+        "url": "https://cafe.naver.com/kig032/2709272",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 30,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "ppb5whe",
+    "name": "바앤라운지",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 백령로138번길 38",
+    "tel": "",
+    "link": "https://blog.naver.com/barlounge",
+    "lat": 37.873173,
+    "lng": 127.744443,
+    "dist": 529,
+    "desc": "",
+    "reviews": {
+     "blog": 1133,
+     "cafe": 189,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "분위기와 가성비를 모두 잡은 명동 WXYZ바앤라운지",
+        "url": "https://blog.naver.com/alice-wonder/222716895774",
+        "date": "2022-05-01",
+        "src": "블로그"
+       },
+       {
+        "text": "5로 진짜 다양하게 맛 볼수있는 가성비 좋은 박람회네요 라운지 티켓으로 몇잔으로 마실수있어서 총합 8",
+        "url": "https://cafe.naver.com/kimdoe/61244",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "드로낙21 바이알로 사오는건 가성비로",
+        "url": "https://cafe.naver.com/whiskycognac/328557",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "그랜드 인터컨티넨탈 서울 파르나스 주니어 스위트룸 후기 | 클럽라",
+        "url": "https://blog.naver.com/hj160516/224418647336",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "알로프트 서울 명동 고층 브리지 스위트룸과 누크 뷔페 레스토랑 조식 포스팅에 이어 WXYZ바앤라운지 포스팅을 시작한다",
+        "url": "https://blog.naver.com/alice-wonder/222716895774",
+        "date": "2022-05-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "peol0z0",
+    "name": "와라쿠라멘 애막골점",
+    "category": "술집>이자카야",
+    "address": "강원특별자치도 춘천시 애막골길7번길 19 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/waracu__ramen/",
+    "lat": 37.866415,
+    "lng": 127.751613,
+    "dist": 719,
+    "desc": "",
+    "reviews": {
+     "blog": 93,
+     "cafe": 6,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "나만의 커스텀 메뉴 ✔️ 일본 소도시 맛집 분위기로 즐길 수 있음 ✔️ 셀프 밥 서비스로 푸짐하게 즐길 수 있음 가성비 좋은 점심 맛집 찾으신…",
+        "url": "https://blog.naver.com/cha___ming/224305403485",
+        "date": "2026-06-04",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 라멘 애막골 점심 가성비 좋은 와라쿠라멘 (구",
+        "url": "https://blog.naver.com/ddkk_hp182023/224271136692",
+        "date": "2026-05-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#춘천맛집 #춘천라멘맛집 #애막골맛집 #와라쿠라멘 #와라쿠라멘애막골점 #춘천점심맛집 #춘천혼밥 #춘천데이트 #춘천이자카야 #춘천사케동 #춘천돈…",
+        "url": "https://blog.naver.com/aspyn1223/224302540183",
+        "date": "2026-06-01",
+        "src": "블로그"
+       },
+       {
+        "text": "[애막골맛집/춘천이자카야] 늦은밤 데이트 춘천일식 와라쿠라멘(화",
+        "url": "https://blog.naver.com/haeeeun12/223501693880",
+        "date": "2024-07-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 10,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1e07vr8",
+    "name": "달동네",
+    "category": "음식점>술집",
+    "address": "강원특별자치도 춘천시 백령로138번길 32 1층 달동네",
+    "tel": "",
+    "link": "https://www.instagram.com/moon_place.2?igsh=ZDFvYjA0d3F6cmg5",
+    "lat": 37.873376,
+    "lng": 127.744171,
+    "dist": 549,
+    "desc": "",
+    "reviews": {
+     "blog": 180442,
+     "cafe": 157660,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pcd77jy",
+    "name": "달짠",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 백령로138번길 25",
+    "tel": "",
+    "link": "",
+    "lat": 37.873664,
+    "lng": 127.743949,
+    "dist": 581,
+    "desc": "",
+    "reviews": {
+     "blog": 6553,
+     "cafe": 634,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "서울/송파 내일도도부 일도불백 마천시장맛집 가성비 좋은 한식 백",
+        "url": "https://blog.naver.com/heen1015/224490918217",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 합성동 맛집 대도갈비",
+        "url": "https://blog.naver.com/luvvly1110s2/224483074764",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 20,
+      "fit": 7,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1gkxi5x",
+    "name": "치치 강원대점",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 백령로138번길 34",
+    "tel": "",
+    "link": "http://chichi2011.co.kr/",
+    "lat": 37.873277,
+    "lng": 127.744249,
+    "dist": 539,
+    "desc": "",
+    "reviews": {
+     "blog": 49,
+     "cafe": 17,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 39,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "한번 들려보세요 *위 포스팅은 내돈내고 사먹고 솔직후기 올렸씀 #내돈내산 #치치강원대점 #춘천치치 #강대술집 #춘천핫플 #춘천술집 #강대맛집 …",
+        "url": "https://blog.naver.com/donsooy/222975325293",
+        "date": "2023-01-05",
+        "src": "블로그"
+       },
+       {
+        "text": "많은 종류의 안주를 저렴하게 즐길 수 있고",
+        "url": "https://blog.naver.com/kimin0130/223194562296",
+        "date": "2023-08-27",
+        "src": "블로그"
+       },
+       {
+        "text": "강대후문 안주 가성비 맛집",
+        "url": "https://blog.naver.com/n1339411/222858843738",
+        "date": "2022-08-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 8,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pni1abz",
+    "name": "춘자",
+    "category": "술집>포장마차",
+    "address": "강원특별자치도 춘천시 백령로138번길 40",
+    "tel": "",
+    "link": "",
+    "lat": 37.873178,
+    "lng": 127.744593,
+    "dist": 531,
+    "desc": "",
+    "reviews": {
+     "blog": 81278,
+     "cafe": 139910,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "이상한나라의 춘자씨가 공연중이라는 소식에 평일에 퇴근 하고 용산 데이트로 다녀왔어요 치매를",
+        "url": "https://blog.naver.com/sabbeun/224454720735",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "나 같은 경우 처음 춘자방송 봤을 때가 카르시온 업데이트였는데",
+        "url": "https://cafe.naver.com/cnswk123/2726",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 25,
+      "fit": 3,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1uwnpa1",
+    "name": "뉴코 노래타운 춘천점",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 춘천로 187 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/newko_official/",
+    "lat": 37.876832,
+    "lng": 127.735014,
+    "dist": 1212,
+    "desc": "",
+    "reviews": {
+     "blog": 37,
+     "cafe": 0,
+     "latest": "2026-08-06"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 16,
+      "q": [
+       {
+        "text": "춘천 룸술집 \"뉴코노래타운 춘천점\"",
+        "url": "https://blog.naver.com/gangster260/223601074672",
+        "date": "2024-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "뉴코노래타운 #뉴코노래타운춘천 #팔호광장노래방 #강대술집 #한림대술집 #한림대노래방 #강대노래방추천 #춘천룸술집 #춘천회식장소 #춘천가성비맛집…",
+        "url": "https://blog.naver.com/youngpro_0/224350331995",
+        "date": "2026-07-18",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 노래타운 춘천 룸술집 뉴코노래타운 춘천점",
+        "url": "https://blog.naver.com/hufflepuff7/223445868525",
+        "date": "2024-05-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "가성비 좋은 노래타운식 춘천 룸술집 뉴코노래타운 춘천점 꼭 방문해 보세요",
+        "url": "https://blog.naver.com/gangster260/223601074672",
+        "date": "2024-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "진짜 가성비",
+        "url": "https://blog.naver.com/kmh8104/224078293142",
+        "date": "2025-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "뉴코노래타운 #뉴코노래타운춘천 #팔호광장노래방 #강대술집 #한림대술집 #한림대노래방 #강대노래방추천 #춘천룸술집 #춘천회식장소 #춘천가성비맛집…",
+        "url": "https://blog.naver.com/youngpro_0/224350331995",
+        "date": "2026-07-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#춘천노래타운 #춘천룸술집 #춘천노래방 #춘천술집 #춘천놀거리 #춘천노래 #춘천룸 #춘천단체모임",
+        "url": "https://blog.naver.com/hufflepuff7/223445868525",
+        "date": "2024-05-14",
+        "src": "블로그"
+       },
+       {
+        "text": "단체석",
+        "url": "https://blog.naver.com/zzshin0/223457506913",
+        "date": "2024-05-24",
+        "src": "블로그"
+       },
+       {
+        "text": "단체모임 등등",
+        "url": "https://blog.naver.com/parischuncheon/223525464481",
+        "date": "2024-07-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "뉴코노래타운 #뉴코노래타운춘천 #팔호광장노래방 #강대술집 #한림대술집 #한림대노래방 #강대노래방추천 #춘천룸술집 #춘천회식장소 #춘천가성비맛집…",
+        "url": "https://blog.naver.com/youngpro_0/224350331995",
+        "date": "2026-07-18",
+        "src": "블로그"
+       },
+       {
+        "text": "춘천 룸술집 뉴코 노래타운 춘천점 #춘천노래타운 #춘천룸술집 #춘천노래방 #춘천술집 #춘천놀거리 #춘천가볼만한곳 #춘천데이트 #춘천술래방 #춘…",
+        "url": "https://blog.naver.com/jjwi_noh/223452363816",
+        "date": "2024-05-21",
+        "src": "블로그"
+       },
+       {
+        "text": "206-3 ☎️:0507-1351-3343 #춘천핫플 #뉴코노래타운 #춘천노래방 #팔호광장핫플 #영포티모여라 #가성비노래방 #노래무제한 #춘천…",
+        "url": "https://blog.naver.com/lilyshop83/224076729515",
+        "date": "2025-11-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 5,
+      "fit": 20,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p33m09t",
+    "name": "철길부산집 춘천애막골점",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 애막골길7번길 20-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/busanjip_chuncheon",
+    "lat": 37.866375,
+    "lng": 127.751899,
+    "dist": 744,
+    "desc": "",
+    "reviews": {
+     "blog": 176,
+     "cafe": 8,
+     "latest": "2026-09-01"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "#춘천맛집#애막골맛집#철길부산집#오뎅바#얼그레이하이볼#술집#애막골술집#이자카야#춘천오뎅바#선술집#하이볼#춘천철길부산집#철길부산집애막골점#애막골…",
+        "url": "https://blog.naver.com/gami--215/222931747575",
+        "date": "2022-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 02:00 새벽",
+        "url": "https://blog.naver.com/happyejj_/222948127879",
+        "date": "2022-12-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "애막골 웨이팅이 엄청났던 핫한 이자카야",
+        "url": "https://blog.naver.com/kcd06085/223130131796",
+        "date": "2023-06-16",
+        "src": "블로그"
+       },
+       {
+        "text": "애막골에 즐비한 술집 중에서 무려 웨이팅리스트가 있는",
+        "url": "https://blog.naver.com/hrder1/223116336533",
+        "date": "2023-05-31",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1ucukh9",
+    "name": "포차1번지먹새통 강대후문점",
+    "category": "술집>포장마차",
+    "address": "강원특별자치도 춘천시 백령로 123 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.873302,
+    "lng": 127.741833,
+    "dist": 568,
+    "desc": "",
+    "reviews": {
+     "blog": 9,
+     "cafe": 0,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 8,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "가성비 좋기로 알려진 먹새통이 새로 오픈했더라고요",
+        "url": "https://blog.naver.com/chessss-/224467702353",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "강원대술집 포차1번지먹새통 강대후문점 가성비 좋은 포차",
+        "url": "https://blog.naver.com/jth3824/224421664212",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "강원대 술집 포차1번지먹새통｜안주 양 많고 맛있는 가성비 술집 추",
+        "url": "https://blog.naver.com/twinkle_dosi/224465536066",
+        "date": "2026-11-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 3,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pi3j06l",
+    "name": "문어랑",
+    "category": "술집>이자카야",
+    "address": "강원특별자치도 춘천시 애막골길7번길 25",
+    "tel": "",
+    "link": "",
+    "lat": 37.866782,
+    "lng": 127.75206,
+    "dist": 745,
+    "desc": "",
+    "reviews": {
+     "blog": 18731,
+     "cafe": 3918,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "별내에서 데이트로 갈 만한 한식",
+        "url": "https://blog.naver.com/dandanhan_haru/224407904155",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "스텔 커플링(~즈) 만들",
+        "url": "https://cafe.naver.com/tteokbokk1/1099735",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "데이트 질문잇어요ㅠㅠ",
+        "url": "https://cafe.naver.com/p1234/104125",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아이랑 남양주 별내 점심 맛집 고집통문어칼국수 웨이팅 시간대",
+        "url": "https://blog.naver.com/dandanhan_haru/224407904155",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[문어랑] 속초 문어 삼합 맛집 솔직후기_웨이팅",
+        "url": "https://blog.naver.com/metssa/224365285473",
+        "date": "2026-08-02",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 23,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p10urm3b",
+    "name": "와르르맨숀 춘천강원대점",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 춘천시 백령로138번길 29 2층 와르르맨숀 춘천강원대점",
+    "tel": "",
+    "link": "https://www.instagram.com/warr_chuncheon/",
+    "lat": 37.873597,
+    "lng": 127.744152,
+    "dist": 574,
+    "desc": "",
+    "reviews": {
+     "blog": 0,
+     "cafe": 0,
+     "latest": ""
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 15,
+     "parts": {
+      "pop": 0,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 3
+     }
+    },
+    "rank": 15,
+    "top": false
+   }
+  ]
+ }
+}

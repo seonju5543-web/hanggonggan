@@ -63,7 +63,7 @@
 
 ## 🔴 커뮤니티 · 팀 모집 · 과팅 · 토큰 (2026-11-28 지시 · 설계 `docs/designs/social.md`)
 
-- **꺼진 채다** — `social-config.js` 의 `endpoint` 가 비면 화면·탭·요청이 없다(탭은 `scEnsureNav` 가 켜졌을 때만 만든다). 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 토큰·티켓 값은 서버 표가 정본 · 켜는 날 약관도 같이(관문이 잰다).
+- **꺼진 채다** — `social-config.js` 의 `endpoint` 가 비면 화면·탭·요청이 없다. 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 토큰·티켓 값은 서버 표가 정본 · 켜는 날 약관도 같이(관문이 잰다).
 - 관문 「커뮤니티」 · `verify-social-sql.mjs`(진짜 Postgres) · `verify-social-server.mjs` · `verify-social.js` · `verify-admin-social.js`.
 
 ## 관리자 업무 = 노션 백로그 (정본은 노션 하나)
@@ -92,7 +92,7 @@
 3. **선조치후보고** — 방향 결정이 필요하면 최적안으로 먼저 조치하고 "어떤 상황에서 어떤 조치"를 보고.
 4. **양식 = 공고 첨부 신청서 원본 그대로**(2026-10-14 결정 6) — `collector/form-pdf.mjs` 가 PDF 사본을 `data/forms-pdf/` 에 두고 앱은 PDF 줄·「양식 채우기」(`formfill.js`). 앱이 양식을 다시 그리는 스키마화는 멈춤(`schematize-config.json` enabled:false · 있는 앱 양식은 그 공고가 닫힐 때까지).
    글꼴은 `collector/install-form-fonts.sh`(없으면 표가 깨진다). 관문 「신청서 원본 → PDF」.
-4-1. **공고문·안내문도 PDF**(2026-11-20 결정 · `docs/designs/all-docs-pdf.md`) — `collector/doc-pdf.mjs` 가 신청서 아닌 한글·워드(층2는 전부)를 바꾼다(원본 글자 98% 대조 · 못 미치면 원본만 · 글자가 빠지면 틀·줄 간격을 풀어 한 번 더 `sofficeToPdfRelaxed` · 왜 빠졌나는 짐작 말고 `doc-pdf-probe.yml` 진단으로). 첨부 목록은 PDF 줄 위·올린 목록 맨 밑 그대로(`attachPdfRowsHtml` 한 곳 · 이름 그대로 · 회색 글씨 없음). 관문 「공고문 PDF 사본」.
+4-1. **공고문·안내문도 PDF**(2026-11-20 결정 · `docs/designs/all-docs-pdf.md`) — `collector/doc-pdf.mjs` 가 신청서 아닌 한글·워드(층2는 전부)를 바꾸고 원래 PDF 는 그대로 복사한다(원본 글자 98% 대조 · 못 미치면 원본만 · 글자가 빠지면 틀·줄 간격을 풀어 한 번 더 `sofficeToPdfRelaxed` · 왜 빠졌나는 짐작 말고 `doc-pdf-probe.yml` 진단으로). 첨부 목록은 PDF 줄 위·올린 목록 맨 밑 그대로(`attachPdfRowsHtml` 한 곳 · 이름 그대로 · 회색 글씨 없음). 관문 「공고문 PDF 사본」.
 5. **정식 등록은 원본 첨부까지 한 세트** — ① 마감 전 등록 공고의 신청서 첨부는 로봇이 스스로 받는다(`pickFormBacklog` · 매일 · 못 받으면 사흘 쉼) ·
    그 밖은 `collector/run-deepfetch.txt` 에 `targets: 키워드` 적어 기본 브랜치 push(원본이 `collector/extracted/` 에 커밋되고 PDF 로봇이 잇는다) ② 새 `forms.json` 양식은 만들지 않는다(옛 `formId` 는 `verify/verify-registered.js`·
    `verify-forms-data.js` 로 검증) ③ 포털 입력형 등은 모든 수단(상세·첨부·재단 홈·정찰)을 쓴 뒤에만 묻는다. 채울 양식이 없으면 `noForm: "사유"`.

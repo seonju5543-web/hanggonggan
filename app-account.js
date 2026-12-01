@@ -90,6 +90,7 @@ function syncApplyRemote(remote, opts) {
     p.common = Object.assign({}, p.common || {});
     for (const k of ['rrn', 'account']) if (localCommon[k] && !p.common[k]) p.common[k] = localCommon[k];
     if (!p.flags) p.flags = localP.flags || [];
+    if (localP.lineAnswers && !p.lineAnswers) p.lineAnswers = localP.lineAnswers;   // 6-2 공고별 AI 질문 답은 서버에 안 올라간다(syncSafeProfile) — 받은 프로필로 갈아도 이 기기 것을 남긴다(리뷰 I2)
     migrateBranchCampus(p);
     migrateFitFields(p);
     state.profile = p;
