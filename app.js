@@ -178,6 +178,9 @@ function allScholarships() {
   return NATIONAL_SCHOLARSHIPS.concat(registeredFor(p), kosafAsScholarships());
 }
 function findSch(id) {
+  /* 활동 글(act:주소) — 6-2 자체 제작 문서(2026-12-01 승인 시안)부터 활동 글도 지원문서·신청 내역을 가진다. 양식 화면·이어 쓰기·신청 내역이
+     같은 길(findSch)로 찾게 장학 엔진 모양(activityAsSch · 문서가 있으면 prepFormId 까지)으로 돌려준다. 없는 글이면 null */
+  if (isActivityId(id)) return typeof activitySchFor === 'function' ? activitySchFor(id.slice(4)) : null;
   return allScholarships().find((s) => s.id === id) || null;
 }
 
@@ -290,7 +293,10 @@ function activityItem(url) {
   const live = findActivity(url);
   if (live) return live;
   const sv = state.saved.find((x) => x.id === `act:${url}`);
-  return (sv && sv.snap) || null;
+  if (sv && sv.snap) return sv.snap;
+  /* 신청 내역에 담은 활동 글 — 피드에서 내려간 뒤에도 그 줄을 누르면 열리게 사본 안의 원본(actFeed · activitySchFor)으로 */
+  const ap = (state.applications || []).find((a) => a.id === `act:${url}`);
+  return (ap && !ap.result && ap.snap && ap.snap.actFeed) || null;   // 결과를 적었으면 내려간 글의 줄은 빠진다(장학 appSch 와 같은 규칙)
 }
 /* 담아 둔 활동의 사본을 피드의 새 글로 갈아 둔다 — 피드에서 빠진 뒤에 쓰이는 사본이 담던 날의 옛 마감을 말하지 않게(2026-10-02 리뷰).
    기기 안 캐시라 saveState({ local: true }) — 학생이 고친 것으로 찍지 않는다(신청 내역 사본과 같은 규칙) */
@@ -1825,7 +1831,8 @@ function renderHome() {
   const acts = liveActivities ? activitiesForMe() : null;
   ['대외활동', '공모전'].forEach((k) => { tileN[k] = acts ? acts.filter((n) => (n.kind || '대외활동') === k).length : null; });
   /* 학교 바로가기 칸은 그 학교 주소를 확인한 것만 그린다(school-links.js · 지어낸 주소로 보내지 않는다) */
-  const heroTiles = HERO_TILES.filter((t) => !t.link || (typeof schoolLinkFor === 'function' && schoolLinkFor(state.profile, t.link)));
+  const heroTiles = HERO_TILES.filter((t) => !t.link || (typeof schoolLinkFor === 'function' && schoolLinkFor(state.profile, t.link)))
+    .filter((t) => !t.map || (typeof mapHomeReady === 'function' && mapHomeReady()));   // 학생지도 칸 — 스위치가 켜져 있고 그 학교 가게 파일이 있을 때만(campus-map.js)
   $('#hero-tiles').innerHTML = heroTiles.map((t) => `
     <button type="button" class="hero-tile" data-hero-go="${t.go}" aria-label="${t.name}${tileN[t.go] == null ? '' : ` ${tileN[t.go]}건`}">
       <span class="hero-ico ${t.tone}">${t.svg}${tileN[t.go] == null ? '' : `<span class="hero-badge${tileN[t.go] ? '' : ' zero'}">${tileN[t.go]}</span>`}</span>
@@ -1889,7 +1896,7 @@ function renderHome() {
   const newsHtml = homeNewsHtml();
   $('#home-news').innerHTML = newsHtml;
   $('#home-news').hidden = !newsHtml;
-  /* 학생지도 「우리 학교 주변」 (2026-11-29 · campus-map.js — app.js 뒤에 실려 처음 그릴 땐 아직 없을 수 있다) */
+  /* 학생지도 가게 파일 챙기기 (2026-11-29 · campus-map.js — app.js 뒤에 실려 처음 그릴 땐 아직 없을 수 있다 · 홈에는 그림 칸 「학교 주변」 하나만) */
   if (typeof renderHomeMap === 'function') renderHomeMap();
   /* 재단·지자체 새 공고 (2026-09-26 · 교외 확대) — 학교 게시판 구역 아래, 글이 있을 때만 */
   $('#external-notices').innerHTML = externalNoticesHtml();
@@ -2480,7 +2487,9 @@ function renderFormFill(restore) {
     $('#btn-ff-confirm').addEventListener('click', () => {
       const existing = state.applications.find((a) => a.id === sch.id);
       if (existing) { existing.pending = false; existing.formAns = formFill.ans; existing.appliedAt = nowStamp(); }
-      else state.applications.push({ id: sch.id, name: sch.name, appliedAt: nowStamp(), step: 0, formAns: formFill.ans, pending: false, prep: {} });
+      /* 활동 글(6-2 자체 제작 문서 · 2026-12-01)은 prep 칸을 안 적는다 — 활동 시트에는 「제출 전 준비」 체크(서류 확인·증명서·제출 방법)가 없어,
+         적으면 채울 길 없는 「준비 중 1/4」에 갇힌다(prepChecklist 는 prep 칸이 없으면 그 셋을 세지 않는다) */
+      else state.applications.push({ id: sch.id, name: sch.name, appliedAt: nowStamp(), step: 0, formAns: formFill.ans, pending: false, ...(isActivityId(sch.id) ? {} : { prep: {} }) });
     if (typeof trackUse === 'function') trackUse('prep', sch.id);
       saveState();
       const ch = officialChannel(sch);

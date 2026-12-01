@@ -322,6 +322,70 @@ async function seed(page) {
   });
   ok('가로 넘침 — 긴 주소·띄어쓰기 없는 파일 이름이 든 줄이 있어도 시트 폭이 화면 폭을 넘지 않는다', !!wide && wide.sw <= wide.cw, JSON.stringify(wide));
 
+  /* ⑫ AI 클릭 질문 (6-2 · 2026-11-30 · 설계 docs/designs/ai-click-questions.md) — 6번 AI 가 카드 자격 줄마다 낸 질문(cardRead.asks)이
+     엔진이 모름으로 두고 **엔진이 묻지 않는** 줄에만 같은 상자에 뜬다. 표본은 화면 안에서만 붙인다(실데이터에 안 기댄다) */
+  const AI_L1 = '본교 미래설계 프로그램 수료자', AI_L3 = '본교 행복관 입주 학생', AI_L2 = '평점 3.0 이상';
+  const aiOpen = async (traits) => {
+    await page.evaluate((prof) => {
+      localStorage.setItem('handaejang.v1', JSON.stringify({ profile: prof, consent: { sensitive: false }, applications: [], saved: [] }));
+      localStorage.removeItem('handaejang.resume');
+    }, Object.assign({}, PROFILE, { traits }));
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('#bottom-nav:not([hidden])');
+    await dismissNotify(page);
+    await page.evaluate(([l1, l2, l3]) => {
+      const opts = [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }, { label: '잘 모르겠어요', verdict: 'unknown' }];
+      const lines = [l1, l2, l3];
+      NATIONAL_SCHOLARSHIPS.push(Object.assign({}, NATIONAL_SCHOLARSHIPS[0], { id: 'zz-ai-ask', name: 'AI 질문 표본', program: false, eligibility: {}, eligibilityLines: lines,
+        cardRead: { eligibility: lines, asks: [
+          { line: l1, q: '미래설계 프로그램을 수료했나요?', options: opts, fact: null, quote: l1 },
+          { line: l2, q: '평점이 3.0 이상인가요?', options: opts, fact: null, quote: l2 },
+          { line: l3, q: '행복관에 사나요?', options: [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'unknown' }, { label: '잘 모르겠어요', verdict: 'unknown' }], fact: 'trait:dorm', quote: l3 }] } }));
+      openDetail('zz-ai-ask');
+    }, [AI_L1, AI_L2, AI_L3]);
+    await page.waitForSelector('#detail-sheet:not([hidden])');
+  };
+  const aiRow = (re) => page.evaluate((src) => [...document.querySelectorAll('#detail-sheet .r-elig')].filter((li) => new RegExp(src).test(li.textContent)).map((li) => li.className).join(' '), re);
+  await aiOpen({});
+  const aiN = await page.evaluate(() => (document.querySelector('[data-elig-open] b') || {}).textContent);
+  await page.click('#detail-sheet [data-elig-open]');
+  await page.waitForSelector('#detail-sheet .elig-ask-on');
+  const aiBox = await page.evaluate(() => {
+    const box = document.querySelector('#detail-sheet .elig-ask-on');
+    return { text: box.innerText, ai: [...box.querySelectorAll('[data-elig-ai]')].map((b) => b.textContent.trim()),
+      traitQ: [...box.querySelectorAll('.elig-ask-yn > span')].map((s) => s.textContent) };
+  });
+  ok('AI 질문 — 「맞춰 볼 자격 n」 이 AI 질문 줄까지 센다(평점 칸 1 + AI 질문 2 = 3)', aiN === '3', aiN);
+  ok('  펼치면 AI 질문 문구와 보기 셋(예·아니요·잘 모르겠어요)이 보인다', /미래설계 프로그램을 수료했나요\?/.test(aiBox.text) && JSON.stringify(aiBox.ai.slice(0, 3)) === JSON.stringify(['예', '아니요', '잘 모르겠어요']), JSON.stringify(aiBox));
+  ok('  엔진이 묻는 줄(평점 — 평점 칸이 뜬다)에는 AI 질문이 안 붙는다', !/평점이 3\.0 이상인가요/.test(aiBox.text), aiBox.text);
+  ok('  처지에 이은 질문은 AI 문구가 아니라 앱 표준 질문(처지 이름표)으로 묻는다', !/행복관에 사나요/.test(aiBox.text) && aiBox.traitQ.some((t) => /기숙사/.test(t)), JSON.stringify(aiBox.traitQ));
+  ok('  화면에 「모름」·「적용됨」 글자가 없다', !/모름|적용됨/.test(aiBox.text), aiBox.text);
+  await page.click('#detail-sheet [data-elig-ai][data-elig-opt="0"]');
+  await page.click('[data-elig-save]');
+  await page.waitForTimeout(400);
+  const aiAfter = { row: await aiRow('미래설계'), saved: await page.evaluate(() => JSON.parse(localStorage.getItem('handaejang.v1')).profile.lineAnswers) };
+  ok('  「예」를 누르고 저장하면 그 줄이 ✓ 가 되고 답은 공고별로 남는다', /r-ok/.test(aiAfter.row) && aiAfter.saved && aiAfter.saved['zz-ai-ask'] && aiAfter.saved['zz-ai-ask'][AI_L1] === '예', JSON.stringify(aiAfter));
+  await aiOpen({ dorm: true });
+  const dormDone = { row: await aiRow('행복관'), n: await page.evaluate(() => (document.querySelector('[data-elig-open] b') || {}).textContent) };
+  ok('  처지 답(기숙사 예)이 이미 있으면 묻지 않고 그 줄을 푼다(✓ · 남은 질문 2)', /r-ok/.test(dormDone.row) && dormDone.n === '2', JSON.stringify(dormDone));
+
+  /* ⑬ 목록에서 빠진 공고의 AI 질문 답은 앱을 열 때 지운다 (2026-12-01 개발자 지시 — 안 지우면 폰에 쌓인다). 목록에 있는 공고·담아 둔 공고의 답은 남는다.
+     공고 id 는 박지 않는다 — 지금 실린 등록 공고 하나를 화면에서 고른다 */
+  const liveId = await page.evaluate(() => (registeredList[0] || {}).id || '');
+  await page.evaluate(([prof, id]) => {
+    const la = { 'zz-gone-notice': { 줄: '예' }, 'zz-kept-saved': { 줄: '예' }, 'act:https://gone.example/1': { 줄: '예' } };
+    if (id) la[id] = { 줄: '아니요' };
+    localStorage.setItem('handaejang.v1', JSON.stringify({ profile: Object.assign({}, prof, { lineAnswers: la }), consent: { sensitive: false }, applications: [], saved: [{ id: 'zz-kept-saved', at: Date.now() }] }));
+    localStorage.removeItem('handaejang.resume');
+  }, [PROFILE, liveId]);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('#bottom-nav:not([hidden])');
+  await page.waitForFunction(() => typeof registeredList !== 'undefined' && registeredList.length > 0 && liveActivities && Array.isArray(liveActivities.items), null, { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  const pruned = await page.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('handaejang.v1')).profile.lineAnswers) || {}).sort());
+  ok('답 정리 — 목록에서 빠진 장학 공고·활동 글의 답은 지워지고 · 실려 있는 공고와 담아 둔 공고의 답은 남는다',
+    !!liveId && JSON.stringify(pruned) === JSON.stringify([liveId, 'zz-kept-saved'].sort()), JSON.stringify({ liveId, pruned }));
+
   console.log(`\n${fails.length ? `✕ 실패 ${fails.length}건` : `✓ 전부 통과 (${pass}항목)`}`);
   fails.forEach((f) => console.log(`   - ${f}`));
   await browser.close();

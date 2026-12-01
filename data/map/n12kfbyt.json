@@ -1,0 +1,5659 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "영남대학교",
+ "key": "n12kfbyt",
+ "updatedAt": "2026-12-01",
+ "gate": {
+  "name": "영남대학교 경산캠퍼스",
+  "address": "경상북도 경산시 대동 214-1",
+  "lat": 35.832535,
+  "lng": 128.757509
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 35.832535,
+   "lng": 128.757509,
+   "dist": 0
+  },
+  {
+   "id": "st:영남대역",
+   "name": "영남대역",
+   "lat": 35.836348,
+   "lng": 128.752962,
+   "dist": 590
+  },
+  {
+   "id": "dong:압량읍",
+   "name": "압량읍 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 23,
+  "food": 34,
+  "bar": 19
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "p1owx4ee",
+    "name": "비둘기는멍청해보여",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 대학로 271 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/9999999999999999999999999_9999?igsh=MXZmZHFydWNsc3gydg==",
+    "lat": 35.836222,
+    "lng": 128.75205,
+    "dist": 641,
+    "desc": "",
+    "reviews": {
+     "blog": 8494,
+     "cafe": 1650,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 8,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "카공하기 좋은 영남대 카페 추천 비둘기는 멍청해 보여 ⏰️ 매일 10:30~24:00 ✅️ 와이파이 O",
+        "url": "https://blog.naver.com/recording_nana/224187571233",
+        "date": "2026-02-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[고양이 있는경산 넓은 단체 카공카페] 비둘기는 멍청해보여",
+        "url": "https://blog.naver.com/apple1597/224334840318",
+        "date": "2026-07-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#경산카페추천 #경산카공카페 #영대카페 #영남대과제하기좋은카페 #경산보드게임카페 #경산데이트추천 #비둘기는멍청해보여 #비둘기는멍청해보여구구구구…",
+        "url": "https://blog.naver.com/apple1597/224334840318",
+        "date": "2026-07-06",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 데이트 코스로 좋은 비둘기는멍청해보여",
+        "url": "https://cafe.naver.com/dave711/180",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 27,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pys23dz",
+    "name": "파리바게뜨 경산영대점",
+    "category": "카페,디저트>베이커리",
+    "address": "경상북도 경산시 대학로 285",
+    "tel": "",
+    "link": "http://www.paris.co.kr/",
+    "lat": 35.836939,
+    "lng": 128.753599,
+    "dist": 603,
+    "desc": "",
+    "reviews": {
+     "blog": 172,
+     "cafe": 25,
+     "latest": "2026-09-21"
+    },
+    "studentPosts": 22,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 13,
+      "q": [
+       {
+        "text": "경산원룸 삼풍동원룸 영남대후문원룸 대구한의대원룸 경북테크노파크원룸",
+        "url": "https://cafe.naver.com/whitehorseestate/8",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "경산원룸 삼풍동원룸 영남대후문원룸 대구한의대원룸 경북테크노파크원룸",
+        "url": "https://cafe.naver.com/whitehorseestate/11",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "경산원룸 삼풍동원룸 영남대후문원룸 대구한의대원룸 경북테크노파크원룸",
+        "url": "https://cafe.naver.com/whitehorseestate/19",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 11,
+      "q": [
+       {
+        "text": "병의원 등 생활환경도 편리하고 쾌적하고 조용하게",
+        "url": "https://cafe.naver.com/whitehorseestate/8",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "병의원 등 생활환경도 편리하고 쾌적하고 조용하게 공부하기 좋은 동네입니다",
+        "url": "https://cafe.naver.com/whitehorseestate/11",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "병의원 등 생활환경도 편리하고 쾌적하고 조용하게",
+        "url": "https://cafe.naver.com/whitehorseestate/19",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "병의원 등 생활환경도 편리하고 쾌적하고 조용하게 공부하기 좋은 동네입니다",
+        "url": "https://cafe.naver.com/whitehorseestate/11",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "병의원 등 생활환경도 편리하고 쾌적하고 조용하게 공부하기 좋은 동네입니다",
+        "url": "https://cafe.naver.com/whitehorseestate/10",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "병의원 등 생활환경도 편리하고 쾌적하고 조용하게 공부하기 좋은 동네입니다",
+        "url": "https://cafe.naver.com/whitehorseestate/6",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "이용 가능 주차장 주소:경산시 압량읍 신대리 415 문의 알짐리커버리 053-802-6502 #영대헬스장 #근처헬스장 #경산다이어트 #경산24…",
+        "url": "https://blog.naver.com/rgymrecovery/224418897205",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "파리바게트 경산영대점 영업시간 매일 07시00분 ~ 24시00분 다행히 버스 정류장 바로 앞 지하철에서 20발자국 앞에 있습니다",
+        "url": "https://blog.naver.com/passionyw1109/223116835968",
+        "date": "2023-05-31",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎㅎㅎ 영업시간은 오전 11시부터 새벽 1시 40분까지고요",
+        "url": "https://blog.naver.com/birdie820/222228343653",
+        "date": "2021-02-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 조용하다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 12,
+      "fit": 24,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1o16wgq",
+    "name": "카페 월화수",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 화랑로8길 216 1, 2F",
+    "tel": "",
+    "link": "https://www.youtube.com/@%EC%9B%94%ED%99%94%EC%88%98_7",
+    "lat": 35.832981,
+    "lng": 128.771695,
+    "dist": 1280,
+    "desc": "",
+    "reviews": {
+     "blog": 31913,
+     "cafe": 38877,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경산 브런치카페 월화수 영남대 데이트",
+        "url": "https://blog.naver.com/dlthdud0123/224401679364",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "#경산카페 #경산카페추천 #경산브런치 #경산브런치카페 #경산대형카페 #경산연꽃카페 #경산연꽃뷰 #경산뷰맛집 #카페월화수 #경산키즈존카페 #경산…",
+        "url": "https://blog.naver.com/leeja3942/224413213292",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "#경산카페 #경산대형카페 #경산브런치카페 #경산연꽃카페 #카페월화수 #경산데이트 #경산키즈존카페 #감못카페 #경산가볼만한곳 #브런치맛집",
+        "url": "https://blog.naver.com/pianocook0777/224348777641",
+        "date": "2026-07-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "* 이 도서는 컬처블룸카페에서 도서를 지원받아 작성하는 주관적인 도서후기입니다",
+        "url": "https://cafe.naver.com/culturebloom/2109130",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "#컬처블룸 #컬처블룸서평단 #월화수쉬고목금토일만여는카페 =====[리뷰 약속]===== ▶공연/전시/영화----> 현장 인증+3일 내 리뷰 작…",
+        "url": "https://cafe.naver.com/culturebloom/2111216",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 32,
+      "fit": 6,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pe6o1x9",
+    "name": "마녀아지트",
+    "category": "카페,디저트>북카페",
+    "address": "경상북도 경산시 청운로 29 3층",
+    "tel": "",
+    "link": "https://www.instagram.com/witch_azit",
+    "lat": 35.838116,
+    "lng": 128.753964,
+    "dist": 698,
+    "desc": "",
+    "reviews": {
+     "blog": 7430,
+     "cafe": 3057,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 12,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "경산 영남대 아이랑 카페 마녀아지트 7살 조카랑 실내데이트 내돈내",
+        "url": "https://blog.naver.com/sunonelove88/224450507149",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "♀️ 저는 이날 처음 방문해 봤는데 생각했던 것보다 훨씬 편하고 깔끔해서 4시간 제대로 쉬다 왔어요ㅎㅎ 특히 영대 근처에서 놀거리나 실내데이트",
+        "url": "https://blog.naver.com/dayoi365/224373359098",
+        "date": "2026-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "바로 영훈 씨의 전 연인",
+        "url": "https://blog.naver.com/bizsavvy/224485227859",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "동생이랑 조카랑 영남대에서 맛있게 밥을 먹고 나서 편하게 쉬면서 같이 시간 보낼수있는 북카페 마녀아지트에서 놀고 왔어요 옛날에 동생이랑 둘이서…",
+        "url": "https://blog.naver.com/sunonelove88/224450507149",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "룸(",
+        "url": "https://blog.naver.com/tkdgml608/224333125932",
+        "date": "2026-07-01",
+        "src": "블로그"
+       },
+       {
+        "text": "곳은 마녀 아지트라고 요근래에 새로 생긴 곳임 근데 한 번 간 적이 있어서 여기는 패스하고 고양이들이 있다는 만화카페로 갔슴 만화카페 내부 만…",
+        "url": "https://blog.naver.com/ekdo0529/224458116021",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 29,
+      "fit": 6,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pubc8kt",
+    "name": "카페 브라우니",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 청운로 14-3",
+    "tel": "",
+    "link": "",
+    "lat": 35.837035,
+    "lng": 128.753301,
+    "dist": 628,
+    "desc": "",
+    "reviews": {
+     "blog": 915689,
+     "cafe": 180258,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "#카프온카우치 #한남동카페 #한남동카페거리 #한남동데이트 #브라우니맛집 #한남동맛집 #벱한남점 #파인애플볶음밥 #한강진역맛집 #ekisu연구소",
+        "url": "https://blog.naver.com/ekisu_lab/224498573100",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "혜화/대학로 카페 [칠린] 데이트로 딱인 힙한 감성 카페 꾸덕한 브라",
+        "url": "https://blog.naver.com/osoon_dosooni/224482751104",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "선물 포장하기 좋은 스콘 브라우니 카페 서촌 스코프 안녕하세요 여행 블로거 본오입니다 ◡̈ 걸어다니기 좋은 서촌에서 방문한 스코프 서촌 데이트…",
+        "url": "https://blog.naver.com/bono268/224490472555",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "그런데 브라우니70은 매장도 넓고 유모차를 끌고 들어갈 수 있어서",
+        "url": "https://blog.naver.com/jombi0127/224464993361",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "첫 손님이라 선택범위가 넓어서 좋았어요",
+        "url": "https://blog.naver.com/traumberuf/224480544430",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "#플레임커피바 #플레임커피바후기 #카페투어 #감성카페추천 #디저트맛집 #브라우니맛집 #말차브라우니 #초코브라우니 #리얼카카오 #부케커피 #카페…",
+        "url": "https://blog.naver.com/color1402/224492612598",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "반월당역 카페 동성로 케이크 맛집",
+        "url": "https://blog.naver.com/chlalqo12/224481918550",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 33,
+      "fit": 13,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "ps4avdw",
+    "name": "카페 트리즈",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 청운1로 14 카페트리즈",
+    "tel": "",
+    "link": "",
+    "lat": 35.837843,
+    "lng": 128.752302,
+    "dist": 754,
+    "desc": "",
+    "reviews": {
+     "blog": 2632,
+     "cafe": 5516,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "평일 오후 친구와 함께 여유롭게 커피 한 잔 마시면서 이야기하고 싶어 판교 카페를 찾아보다가 방문한 곳이 카페트리즈예요 분당 판교 카페 카페트…",
+        "url": "https://blog.naver.com/12130201/224404240769",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 여유로운 2층 공간 동굴 속에 들어온 듯한 독특한 인테리어 트리즈카페에서 가장 인상적이었던 건 바로 실내 분위기",
+        "url": "https://blog.naver.com/pk50935/224468401119",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "기본적으로 커피 마실만 하고 넓직하고 좌석간에 공간이 넓어 청음 환경이 나쁘지 않습니다",
+        "url": "https://cafe.naver.com/gizmo/12737",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "☕ 양주 트리스카페｜24시간 운영하는 동굴 감성 대형 베이커리 카",
+        "url": "https://blog.naver.com/pk50935/224468401119",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "얼마전 다른 카페를 통해 쿠디에어텐트를 사용하다가 새벽 2시경에 무너졌다는 글을 보게 되었는데요",
+        "url": "https://cafe.naver.com/recollector/629",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "금토동 트리즈 조용하고 산뷰가 이쁜 대형카페",
+        "url": "https://blog.naver.com/lbyks/224433900632",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "41km 이 숙소의 장점 트리플트리즈는 방콕에서도 정말 조용한 곳에 위치해 있어서",
+        "url": "https://cafe.naver.com/gbcointrader/22929",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "오늘도 설이와 저희의 기억엔 소중한 추억이 또 하나 생겼습니다 ㅎ #트리즈 #카페트리즈 #금토동카페 #판교카페 #성남카페 #판교카페추천 #판교…",
+        "url": "https://blog.naver.com/youseol_1225/224497125161",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "성남 판교 서울 근교 데이트 또또 간 숲뷰 힐링 카페 [트리즈] 추천",
+        "url": "https://blog.naver.com/redjen_/224440732983",
+        "date": "2026-10-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 26,
+      "fit": 20,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1rziiqf",
+    "name": "스타벅스 영남대중앙도서관점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 대학로 280 (조영동) 영남대학교",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.833328,
+    "lng": 128.757919,
+    "dist": 96,
+    "desc": "",
+    "reviews": {
+     "blog": 253,
+     "cafe": 59,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 45,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아침 9시반경 찍은 거구요 ㅎㅎ 에코백 걸려있었답니다^^ 영남대 근처엔 에코백이 하나씩 다있었나 보네요 ㅎㅎ 4차카드도 넉넉히 있어서 충전하고…",
+        "url": "https://cafe.naver.com/starbucksgossip/643227",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "제가 충전하고 두분인가 오셔서 충전해 가셨거든요~ 제가 세어볼때 7장정도였는데 두분이 충전하셨어요",
+        "url": "https://cafe.naver.com/starbucksgossip/645597",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "방학에 일요일이라 무지 조용한 학교 때마침 티웨이 비행기가 지나가고ㅎㅎ 영대입구에서 도서관까지는 거리가 조금 된다",
+        "url": "https://blog.naver.com/ktwhj2327/221063032922",
+        "date": "2017-07-30",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅎ 주말인데다 학교라 조용하더라구요 ~ ㅎ 그래서 쉽게 겟 하실수 있을 것 같아요 ㅎ 카드봉투는 민트로 주셨고",
+        "url": "https://cafe.naver.com/starbucksgossip/639978",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "콘센트 자리가 있고 조용하다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 14,
+      "fit": 14,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pps08ut",
+    "name": "구스켓인더크로플 영남대 본점",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 대학로53길 16 1층 구스켓 인 더 크로플 영남대 본점",
+    "tel": "",
+    "link": "https://100원커피이벤트-선착순주문하기.com",
+    "lat": 35.837318,
+    "lng": 128.751,
+    "dist": 792,
+    "desc": "",
+    "reviews": {
+     "blog": 130,
+     "cafe": 0,
+     "latest": "2026-11-14"
+    },
+    "studentPosts": 29,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "영남대 디저트 맛집 구스켓 인 더 크로플 영남대본",
+        "url": "https://blog.naver.com/heedologkr/224477288550",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 디저트 맛집 [구스켓인더크로플 영남대본점] 36가지 크로플",
+        "url": "https://blog.naver.com/moonjjini/224357279006",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "하지만 다른것도 맛있어서 >< 영남대 디저트 맛집 찾으시면 구스켓인더크로플 영남대본점 방문하셔서 크로플 맛집 제대로 즐겨보세요~~ #경산영남대…",
+        "url": "https://blog.naver.com/boyeongmin/224399574129",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "하지만 다른것도 맛있어서 >< 영남대 디저트 맛집 찾으시면 구스켓인더크로플 영남대본점 방문하셔서 크로플 맛집 제대로 즐겨보세요~~ #경산영남대…",
+        "url": "https://blog.naver.com/boyeongmin/224399574129",
+        "date": "2026-09-04",
+        "src": "블로그"
+       },
+       {
+        "text": "크로플 본연의 맛을 제대로 느낄 수 있었던 경산 영남대 카페 #구스켓인더크로플 #구스켓인더크로플영남대본점 #경산영남대카페 #경산영남대와플 #경…",
+        "url": "https://blog.naver.com/paris_jeeyea/224423399671",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "#경산영남대 #카페경산영남대 #와플경산 #영남대카공 #영남대맛집 #영남대카페 #영남대크로플 #영남대와플 #구스켓인더크로플영남대본점 #경산카페 …",
+        "url": "https://blog.naver.com/chsj0001/224364606555",
+        "date": "2026-08-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "경산 영남대 크로플 맛집 새벽 2시까지 영업하는 구스켓인더크로플",
+        "url": "https://blog.naver.com/mia922/224364330736",
+        "date": "2026-07-31",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽2시까지 매일 하는 카페랍니다",
+        "url": "https://blog.naver.com/buzz_03/223556609781",
+        "date": "2024-08-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "구스켓인더크로플 #구스켓인더크로플영남대본점 #황치즈크로플 #황치즈생크림크로플 #감자에그크로플 #오리지널크로플 #딸기라떼 #크로플맛집 #와플맛집…",
+        "url": "https://blog.naver.com/heedologkr/224477288550",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "#경산영남대 #카페경산영남대 #와플경산 #영남대카공 #영남대맛집 #영남대카페 #영남대크로플 #영남대와플 #구스켓인더크로플영남대본점 #경산카페 …",
+        "url": "https://blog.naver.com/chsj0001/224364606555",
+        "date": "2026-08-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 9,
+      "fit": 24,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "ppw73o8",
+    "name": "스타벅스 영남대아트센터점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 대학로 280 (대동) 영남대학교",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.831888,
+    "lng": 128.753337,
+    "dist": 383,
+    "desc": "",
+    "reviews": {
+     "blog": 421,
+     "cafe": 63,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 50,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "까페동이 천마아트점 내부 개별룸좌석도 2군대나 크게 있더라구요",
+        "url": "https://blog.naver.com/zicon48/224493394488",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "12/2(월) 나이키/아디다스/스타벅스/아크네스튜디오/블랭크룸/컨버스/아이앱",
+        "url": "https://cafe.naver.com/ofad/2804978",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "마카롱",
+        "url": "https://blog.naver.com/leemg0165/224485285834",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영대 디저트 맛집 크레페니아&와플 누텔라 딸기바나나 내돈내",
+        "url": "https://blog.naver.com/sarang7317/224496385097",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 65,
+     "parts": {
+      "pop": 18,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pou3j0w",
+    "name": "데일리레코드",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 대학로53길 8 1층 데일리레코드 카페",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_dailyrecord",
+    "lat": 35.836705,
+    "lng": 128.751484,
+    "dist": 714,
+    "desc": "",
+    "reviews": {
+     "blog": 36833,
+     "cafe": 4955,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 8,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pwii8p9",
+    "name": "그리다빵 영남대본점",
+    "category": "카페,디저트>베이커리",
+    "address": "경상북도 경산시 청운1로 26 그리다빵영남대본점",
+    "tel": "",
+    "link": "http://www.instagram.com/gridabread",
+    "lat": 35.838718,
+    "lng": 128.753317,
+    "dist": 785,
+    "desc": "",
+    "reviews": {
+     "blog": 838,
+     "cafe": 54,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 45,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "그리다빵 영남대본점_경산과일케이크_경산생크림케이크 맛집 추천",
+        "url": "https://blog.naver.com/wjdalss2/224444221063",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "^^ #경산동물성생크림케이크 #경산생크림케이크 #경산케이크 #경산케이크맛집 #경산케이크추천 #영남대케이크 #영남대맛집 #그리다빵 #그리다빵영남…",
+        "url": "https://blog.naver.com/sur0124/224400726627",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pbdp8ea",
+    "name": "카페솜",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 대학로59길 2 지하 1층",
+    "tel": "",
+    "link": "https://instagram.com/coffee.som?r=nametag",
+    "lat": 35.837624,
+    "lng": 128.754253,
+    "dist": 637,
+    "desc": "",
+    "reviews": {
+     "blog": 568489,
+     "cafe": 1194009,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "데이트 중 방문한 익선동디저트카페 몽블랑솜 익선동카페 후기를 포스팅 해볼게요",
+        "url": "https://blog.naver.com/dhtkdtns0329/224492193205",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "익선동 카페 한옥거리 데이트 가볼만한곳 디저트 예쁜 몽블랑솜",
+        "url": "https://blog.naver.com/qwer54041/224496230598",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "송사부입니다 :) 익선동 데이트로 분위기 좋은 카페 '몽블람솜' 다녀왔어요~ 한옥 감성이",
+        "url": "https://blog.naver.com/songsabu1008/224482394012",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p7jlwub",
+    "name": "카터디",
+    "category": "스터디카페",
+    "address": "경상북도 경산시 대학로 328 301호",
+    "tel": "",
+    "link": "http://pf.kakao.com/_vxmHnX",
+    "lat": 35.838927,
+    "lng": 128.757117,
+    "dist": 712,
+    "desc": "",
+    "reviews": {
+     "blog": 20,
+     "cafe": 11,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 11,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 8,
+      "q": [
+       {
+        "text": "영대 카공 카페 카터디 영남대 24시간 스터디카페",
+        "url": "https://blog.naver.com/zzzz_zz0/224424221195",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[경북 경산시] 영남대 근처 카페/공부하기 좋은 카터디 (5,900원 24시",
+        "url": "https://blog.naver.com/tmddlr111/224482490986",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 5,900원",
+        "url": "https://blog.naver.com/ordinary-_-moments/224423324275",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "영대 카공 카페 카터디 영남대 24시간 스터디카페",
+        "url": "https://blog.naver.com/zzzz_zz0/224424221195",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "[경북 경산시] 영남대 근처 카페/공부하기 좋은 카터디 (5,900원 24시",
+        "url": "https://blog.naver.com/tmddlr111/224482490986",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "공부하기 좋고 분위기 깔끔한",
+        "url": "https://blog.naver.com/nys3155/224444435709",
+        "date": "2026-10-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경산 영남대 저렴한 스터디카페 카터디",
+        "url": "https://blog.naver.com/ordinary-_-moments/224423324275",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 신상 스터디 카페 깔끔하고 가성비 좋은 은은한 분위기의 카",
+        "url": "https://blog.naver.com/ansangkool/224424007082",
+        "date": "2026-09-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 5,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "ptwxssp",
+    "name": "카페봄봄 영남대점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 대학로 291",
+    "tel": "",
+    "link": "http://www.cafebombom.co.kr",
+    "lat": 35.837095,
+    "lng": 128.753703,
+    "dist": 612,
+    "desc": "",
+    "reviews": {
+     "blog": 329,
+     "cafe": 18,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 32,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "토박이 카페봄봄 영남대점 커피야 송파점 엄마반찬 포항찜 커피야 송파점 유정하우스 유온(You-on) 저렴한12달반찬가게 화랑 후루온(FRU:O…",
+        "url": "https://blog.naver.com/hbs2002i/224140038762",
+        "date": "2026-01-09",
+        "src": "블로그"
+       },
+       {
+        "text": "양이많고 저렴한 테이크아웃 커피의 거의 원조라고 볼수있습니다",
+        "url": "https://blog.naver.com/hk383838/222895375596",
+        "date": "2022-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "일요일이지만 날도 좋고 저렴한 가격 덕분인지 정말 붐빈다",
+        "url": "https://blog.naver.com/whywouldntyouloveme/10164882367",
+        "date": "2013-03-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "ㄷㄷㄷㄷ 카페 봄봄 영남대점은 실제로 영남대 학생들이 엄청나게 많이 들린다고 한다 ㄷㄷ 내가 갔을 때만 해도 학생들이 많았음 안에 테이블도 많…",
+        "url": "https://blog.naver.com/memezoo/224412377357",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 때 남편이랑 자주 방문했던 카페",
+        "url": "https://blog.naver.com/bombome33/224457685225",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "대표적으로 카페봄봄이 있습니다 영남대에서 시작해 성장한 브랜드로 알려져 있으며 대용량과 합리적인 가격을 앞세운 커피가 대학생들의 소비 방식과 …",
+        "url": "https://blog.naver.com/hihjk21/224404593698",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 15,
+      "fit": 6,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1dqcbvm",
+    "name": "그랜드대디",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 압량읍 감못둑길 63-4 그랜드대디",
+    "tel": "",
+    "link": "https://www.instagram.com/granddaddy_coffee",
+    "lat": 35.834331,
+    "lng": 128.771395,
+    "dist": 1268,
+    "desc": "",
+    "reviews": {
+     "blog": 512,
+     "cafe": 6,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "dong:압량읍",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가을 데이트코스 좋은 야외 테라스 경산 브런치카페 그랜드대디",
+        "url": "https://blog.naver.com/dudtn138/224448056205",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[경산] 데이트와 힐링 카페 추천",
+        "url": "https://cafe.naver.com/coredenim/1671281",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 20,
+      "fit": 3,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pspi2nr",
+    "name": "파스쿠찌 영남대점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 대학로 327",
+    "tel": "",
+    "link": "http://www.caffe-pascucci.co.kr/",
+    "lat": 35.839323,
+    "lng": 128.756806,
+    "dist": 757,
+    "desc": "",
+    "reviews": {
+     "blog": 151,
+     "cafe": 16,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 33,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경산 초밥 푸짐한 가성비 초밥 세트 회덮밥 손시스시 영남대 본점",
+        "url": "https://blog.naver.com/jhlove320/224491392292",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "초밥 데이트 가성비세트 추천 :: 손시스시 본점",
+        "url": "https://blog.naver.com/mindoong_san/224341939185",
+        "date": "2026-07-09",
+        "src": "블로그"
+       },
+       {
+        "text": "그렇다고 파스쿠찌가 가성비가",
+        "url": "https://blog.naver.com/chesterlhy/223959653893",
+        "date": "2025-08-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "영남대맛집 손시스시 영남대 본점 오픈런 웨이팅도 아깝지 않았던",
+        "url": "https://blog.naver.com/2kimeun/224433472203",
+        "date": "2026-10-06",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 정문 맞은편 파스쿠찌 옆에 있어 찾기 쉬워요 경산 영남대 맛집으로 소문난 곳답게 평일 저녁 6시 30분쯤 방문했는데도 앞에 2팀 정도 …",
+        "url": "https://blog.naver.com/hyuna_0329/224463436416",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "후보지 중 하나였던 영남대 번호표 받았는데 대기시간 24시간이라 상당히 당황스러웠던 기억이 나네요",
+        "url": "https://blog.naver.com/smileumin/224416888714",
+        "date": "2026-09-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "두 번째 방문한 #파스쿠찌영남대점 처음 방문은 소개팅이었다",
+        "url": "https://blog.naver.com/twinklekbs/223930082068",
+        "date": "2025-07-11",
+        "src": "블로그"
+       },
+       {
+        "text": "초밥 데이트 가성비세트 추천 :: 손시스시 본점",
+        "url": "https://blog.naver.com/mindoong_san/224341939185",
+        "date": "2026-07-09",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 맛집 경산 데이트 손시스시 영남대 본점",
+        "url": "https://blog.naver.com/juhye0153/224260163911",
+        "date": "2026-04-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "복숭아 생크림 케이크 JMT 보빈이와 함께 청계천 놀러가는 길에 파스쿠찌 아이스크림 먹었습니다",
+        "url": "https://blog.naver.com/smileumin/224416888714",
+        "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[정모가 아닌 임시모임 공지] 10월달 MT전 미리모여 잠깐의 만남을 가질려합",
+        "url": "https://cafe.naver.com/stimpacks/160",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 11,
+      "fit": 9,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pv7kyzj",
+    "name": "플라플로",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 대학로 281-1 7층",
+    "tel": "",
+    "link": "https://blog.naver.com/placid_flow",
+    "lat": 35.836689,
+    "lng": 128.752976,
+    "dist": 617,
+    "desc": "",
+    "reviews": {
+     "blog": 4748,
+     "cafe": 893,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1blwiwy",
+    "name": "더웨이투커피",
+    "category": "음식점>카페,디저트",
+    "address": "경상북도 경산시 압량읍 압독1로 100-5 2, 3층",
+    "tel": "",
+    "link": "",
+    "lat": 35.840963,
+    "lng": 128.77408,
+    "dist": 1763,
+    "desc": "",
+    "reviews": {
+     "blog": 1239,
+     "cafe": 4,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 3,
+    "zone": "dong:압량읍",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 9,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pq47r7s",
+    "name": "메가MGC커피 영남대점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 대학로 323 1층 메가커피",
+    "tel": "",
+    "link": "https://100원커피이벤트-선착순주문하기.com",
+    "lat": 35.839108,
+    "lng": 128.756391,
+    "dist": 738,
+    "desc": "",
+    "reviews": {
+     "blog": 50,
+     "cafe": 0,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 14,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "오늘은 경산 압량읍 신대부적에 위치한 가성비 최고 카페",
+        "url": "https://blog.naver.com/pianocook0777/224295961747",
+        "date": "2026-05-25",
+        "src": "블로그"
+       },
+       {
+        "text": "몬스터커피 대구 메트로센터 지하 저렴이 커피 매장 두 곳 (메가MGC커피",
+        "url": "https://bwolf08.tistory.com/2636",
+        "date": "2026-04-09",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋고 맛까지 챙긴 ‘망빙 파르페’소문에 인근 메가 커피 찾아갔는데 동구 율하동",
+        "url": "https://blog.naver.com/ancefactory/223910164710",
+        "date": "2025-06-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 8,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p13uqpu7",
+    "name": "the공부스터디카페 영남대점",
+    "category": "스터디카페",
+    "address": "경상북도 경산시 둥지로 3 201호",
+    "tel": "",
+    "link": "https://www.instagram.com/thegongbustudycafe123",
+    "lat": 35.839234,
+    "lng": 128.755879,
+    "dist": 759,
+    "desc": "",
+    "reviews": {
+     "blog": 29,
+     "cafe": 10,
+     "latest": "2026-10-20"
+    },
+    "studentPosts": 19,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1ej03l6",
+    "name": "스타벅스 경산중방DT점",
+    "category": "카페,디저트>카페",
+    "address": "경상북도 경산시 경안로 222 (중방동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.827405,
+    "lng": 128.736778,
+    "dist": 1954,
+    "desc": "",
+    "reviews": {
+     "blog": 369,
+     "cafe": 60,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[경산정평역카페] 좌석넓고 조용한 카공족 추천 카페",
+        "url": "https://blog.naver.com/ju_yeons_22/224254462385",
+        "date": "2026-04-16",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 상공회의소 카페 공부하기 좋은 '스타벅스 경산중방DT점'",
+        "url": "https://blog.naver.com/jun_song_gg/223959557025",
+        "date": "2025-08-05",
+        "src": "블로그"
+       },
+       {
+        "text": "이제 비가 그쳤네요~ 어제 하루 종일 집에 있다가 저녁에 공부하러 나왔어요 위치는 경산 오거리",
+        "url": "https://blog.naver.com/km99067/221274598091",
+        "date": "2018-05-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 17,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "pdq2dnn",
+    "name": "배스킨라빈스 경산영대점",
+    "category": "카페,디저트>아이스크림",
+    "address": "경상북도 경산시 대학로 293 나동 101호",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 35.837239,
+    "lng": 128.753961,
+    "dist": 613,
+    "desc": "",
+    "reviews": {
+     "blog": 11,
+     "cafe": 0,
+     "latest": "2026-10-23"
+    },
+    "studentPosts": 0,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1vq01go",
+    "name": "베르나르스터디카페 영남대점",
+    "category": "스터디카페",
+    "address": "경상북도 경산시 청운로 13-3 가동 2층 베르나르스터디카페 영남대점",
+    "tel": "",
+    "link": "https://www.instagram.com/ybest_study/",
+    "lat": 35.837305,
+    "lng": 128.752447,
+    "dist": 700,
+    "desc": "",
+    "reviews": {
+     "blog": 2,
+     "cafe": 0,
+     "latest": "2024-04-18"
+    },
+    "studentPosts": 2,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 6,
+      "near": 9,
+      "fresh": 1
+     }
+    },
+    "rank": 23,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "p1k8yu6m",
+    "name": "면식당 영남대점",
+    "category": "음식점>일식>일식당",
+    "address": "경상북도 경산시 청운로 13-2",
+    "tel": "",
+    "link": "https://면식당.com/",
+    "lat": 35.8373,
+    "lng": 128.752674,
+    "dist": 686,
+    "desc": "",
+    "reviews": {
+     "blog": 9375,
+     "cafe": 302,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 48,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "가성비 좋은 영남대 정문 앞 면식당",
+        "url": "https://blog.naver.com/cherry_coup1207/224410987718",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 가성비 뛰어난 일본 현지 분위기 가득한 경산 영남대맛집 1058면 영대 2호점을 다녀왔어요",
+        "url": "https://blog.naver.com/lim2ssung/224479803735",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 점심 맛집으로 추천드리는 닭도리탕 전문점 :: 영남대 품닭 가성비 좋은 닭도리탕 세트 구성으로",
+        "url": "https://blog.naver.com/somack_79/224496799011",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "혼밥하기에도 좋아 보였고",
+        "url": "https://blog.naver.com/k_hye___s2/224475131280",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 혼밥",
+        "url": "https://cafe.naver.com/2matzip/2221",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "재료 무한리필에 육수까지",
+        "url": "https://blog.naver.com/rudflsaos/224490508122",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "양도 넉넉해서 배부르게 먹고 나왔어요",
+        "url": "https://blog.naver.com/ggangganreview/224486278572",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 24,
+      "fit": 21,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pgirr8h",
+    "name": "초원댁",
+    "category": "음식점>한식",
+    "address": "경상북도 경산시 청운1로 18 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/chowon_daek",
+    "lat": 35.838089,
+    "lng": 128.752584,
+    "dist": 761,
+    "desc": "",
+    "reviews": {
+     "blog": 16414,
+     "cafe": 3244,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 9,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "가성비까지 좋아서 배부르게 한 끼 잘 먹고",
+        "url": "https://blog.naver.com/danb110/224484325664",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 하양 맛집 ‘초원댁’ 영남대 근처 가성비 좋은 퓨전 한식 맛",
+        "url": "https://blog.naver.com/hyojung2531/224484989642",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[경산맛집] 경산 하양 가성비 좋은 한식 맛집ㅣ초원댁 하양점",
+        "url": "https://blog.naver.com/road_ssu/224483214153",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비까지 좋아서 배부르게 한 끼 잘 먹고",
+        "url": "https://blog.naver.com/danb110/224484325664",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 양과",
+        "url": "https://blog.naver.com/hyojung2531/224484989642",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 한식 2인 세트로 즐긴 든든한",
+        "url": "https://blog.naver.com/syosyo7065/224497800797",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 76,
+     "parts": {
+      "pop": 28,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1jhvmo4",
+    "name": "매울양양",
+    "category": "중식>양꼬치",
+    "address": "경상북도 경산시 둥지로 8 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.839583,
+    "lng": 128.755807,
+    "dist": 799,
+    "desc": "",
+    "reviews": {
+     "blog": 1359964,
+     "cafe": 63749,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "양이 많은 메뉴를 고르면 다 먹지 못할 것 같아 망설여질 때가 많았습니다",
+        "url": "https://blog.naver.com/choidh0725/224498260812",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 양의 소곱창 듬뿍 육곱탕면과 부드러운 수육 듬뿍 육개장칼",
+        "url": "https://blog.naver.com/reviewt_/224494625083",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "성남 태평동 양꼬치 맛집 :: 무한리필로 마음껏 먹고 싶을때",
+        "url": "https://blog.naver.com/happysmiles99/224485671006",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "평택 서정동 금성양꼬치 가성비 좋은 평택 양꼬치 맛집",
+        "url": "https://blog.naver.com/sssookky/224494709192",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 양꼬치맛집 매울양양 내돈내산 8개 10,900원 영대가성비술집",
+        "url": "https://blog.naver.com/sunonelove88/224347524902",
+        "date": "2026-07-15",
+        "src": "블로그"
+       },
+       {
+        "text": "가격이 생각보다 저렴합니다",
+        "url": "https://cafe.naver.com/bear07/69636",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "심양 정자점 웨이팅하는 양꼬치집 정자역 맛집 맛보다 돋보였던 이",
+        "url": "https://blog.naver.com/godmspb/224485488792",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "구C입니다 칭다오 맛집 3탄 칭다오에서 가장 유명한 한국인 맛집 메이다얼 후기 가져왔습니다 웨이팅부터 맛",
+        "url": "https://blog.naver.com/ho9camping/224494808894",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "매일매일 웨이팅 있는 중국집",
+        "url": "https://cafe.naver.com/mindy7857/5458372",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 74,
+     "parts": {
+      "pop": 35,
+      "fit": 14,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1jy4apg",
+    "name": "88식당",
+    "category": "음식점>일식>돈가스",
+    "address": "경상북도 경산시 대학로53길 12-3 1층 파란색 간판",
+    "tel": "",
+    "link": "",
+    "lat": 35.837095,
+    "lng": 128.751496,
+    "dist": 742,
+    "desc": "",
+    "reviews": {
+     "blog": 739310,
+     "cafe": 68013,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "수원 고색동 맛집 한우88도매장 고색역 가성비 소고기 삼겹살 맛집",
+        "url": "https://blog.naver.com/golden291055/224493761550",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 있는 구성이고 여행가서 먹는 맛이 일품 이에요",
+        "url": "https://blog.naver.com/oneelly/224485055212",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "대구대가성비식당 :: 고령88식당 한번쯤 가볼만한 곳 솔직리뷰",
+        "url": "https://blog.naver.com/bolppama/224401394265",
+        "date": "2026-09-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "배부르게 먹었어요 무제한 삼겹살",
+        "url": "https://blog.naver.com/daun-jin/224479140540",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "꽃등심부터 한돈목살까지 푸짐하게",
+        "url": "https://blog.naver.com/okioki365/224487312714",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "세부 막탄 삼겹살 무한리필 88식당 후기｜평일 점심 499페소부터",
+        "url": "https://blog.naver.com/under_0/224474380661",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅,메",
+        "url": "https://blog.naver.com/kate1790/224491562150",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "속초 맛집 88생선구이 웨이팅 맛집 모듬생선구이 내돈내산 솔직후기",
+        "url": "https://blog.naver.com/mysskkyy/224481938651",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 34,
+      "fit": 14,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1z0fe13",
+    "name": "샵샵 경산영대점",
+    "category": "음식점>일식>샤브샤브",
+    "address": "경상북도 경산시 청운로 13-2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/shapshap_gyeongsan/",
+    "lat": 35.837258,
+    "lng": 128.752697,
+    "dist": 681,
+    "desc": "",
+    "reviews": {
+     "blog": 9110,
+     "cafe": 750,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 27,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "추천드려요 #경산맛집 #경산영대맛집 #영남대맛집 #영남대역맛집 #경산샤브샤브 #영대샤브샤브 #샵샵영대점 #샵샵 #경산혼밥 #영남대혼밥 #경산혼…",
+        "url": "https://blog.naver.com/korongsaranghae/224489662003",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대 혼밥 영대맛집 샤브샤브맛집 샵샵",
+        "url": "https://blog.naver.com/wlgus13460/224431657578",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "눈치 안보는 혼밥 맛집 | 샵샵",
+        "url": "https://blog.naver.com/eunnnnida/224362203719",
+        "date": "2026-07-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "경산 영남대 맛집 비비비 영남대점｜가성비 미쳤다",
+        "url": "https://blog.naver.com/lej1559/224485823154",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 근처 가성비 좋은 빈티지샵 추천 | 남녀공용 옷가게 빈랩",
+        "url": "https://blog.naver.com/135psm/224489613068",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 네일 추천",
+        "url": "https://blog.naver.com/memezoo/224444240157",
+        "date": "2026-10-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 73,
+     "parts": {
+      "pop": 25,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1fnkh1g",
+    "name": "청춘양식당",
+    "category": "음식점>양식",
+    "address": "경상북도 경산시 청운로 25-1 1층 상가 101호",
+    "tel": "",
+    "link": "",
+    "lat": 35.837734,
+    "lng": 128.753506,
+    "dist": 681,
+    "desc": "",
+    "reviews": {
+     "blog": 8715,
+     "cafe": 401,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 17,
+      "q": [
+       {
+        "text": "동성로 양식 가성비 좋았던 '청춘양식당'",
+        "url": "https://blog.naver.com/kimk0601/224489530923",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "동성로 양식 청춘양식당 | 동성로 가성비 양식맛집 후기 | 반월당 동",
+        "url": "https://blog.naver.com/yeo_puth/224489095272",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "청춘양식당 동성로점 동성로양식 가성비 끝판왕 파스타 맛집 솔직",
+        "url": "https://blog.naver.com/kyeong0053/224498898826",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "양이 진짜 푸짐했던 가성비 양식집",
+        "url": "https://blog.naver.com/code5668/224416143320",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "1인분인데 2인분 같은 푸짐한 파스타",
+        "url": "https://blog.naver.com/bm010127/224441302673",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 구성의 포크플레이트부터 꾸덕한 불고기크림파스타까지",
+        "url": "https://blog.naver.com/suyen312/224449503684",
+        "date": "2026-10-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "학생 때 많이 갔었던 계대 앞 대학로 이제는 확 바뀌어서 예전에 갔던 식당들은 거의 없네요ㅎㅎㅎ 새로 생긴 식당들도 소문이 많이 났네요^^ 대…",
+        "url": "https://cafe.naver.com/shinevillage/3110",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "대학생들을 위해 저렴하게 책정하셨나 봅니다",
+        "url": "https://cafe.naver.com/shinevillage/6009",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "다른 맛집들보다 웨이팅도 짧은 편이라 메뉴와 함께",
+        "url": "https://blog.naver.com/kkkkim11_/224446898202",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "#당신의 오아시스 텍폴맘 ~♡ 딸이 먹고싶다는 파스타로 픽스해서 들렸었어요^^ 여기는 타이밍이 좋아야 웨이팅없이 먹을수있는데 딱 한자리가 남아…",
+        "url": "https://cafe.naver.com/tpmom/1236879",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 23,
+      "fit": 17,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1lbiodg",
+    "name": "한중양꼬치",
+    "category": "중식>양꼬치",
+    "address": "경상북도 경산시 대학로 321 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.839143,
+    "lng": 128.755993,
+    "dist": 747,
+    "desc": "",
+    "reviews": {
+     "blog": 4221,
+     "cafe": 469,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 8,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "음 색달라요 먹을만 한데 중국 향신료 맛 남 이게 그나마 저렴한 편이 였던걸로 기억함 갈 때 빼빼로도 주셨음 진짜 친절하고 맛도 굿인 가게였다…",
+        "url": "https://blog.naver.com/6841189/224482743747",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "꿔바로우 가성비",
+        "url": "https://blog.naver.com/tfa__/224474661129",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "한중양꼬치 정보 저희는 금요일 밤 10시쯤 예약하고 방문했습니다",
+        "url": "https://blog.naver.com/ranha-/224491540670",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "만족했음 #광주양꼬치 #광주양꼬치맛집 #월산동한중양꼬치 #한중양꼬치광주 #광주현지인맛집 #월산동맛집 #광주월산동맛집 ⏰영업시간 매일 17:00…",
+        "url": "https://blog.naver.com/flyhyhy/224423049951",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 예약이 된다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 22,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1shsn8f",
+    "name": "오동동식당",
+    "category": "음식점>한식",
+    "address": "경상북도 경산시 대학로 328",
+    "tel": "",
+    "link": "",
+    "lat": 35.838924,
+    "lng": 128.757088,
+    "dist": 711,
+    "desc": "",
+    "reviews": {
+     "blog": 51001,
+     "cafe": 4011,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋은 한우 스페셜모듬",
+        "url": "https://blog.naver.com/minnnsuew/224425067246",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "마산오동동맛집 최문정식육식당 골라먹는 가성비 1+ 한우 마산소고",
+        "url": "https://blog.naver.com/daun0612/224425344432",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "마산 오동동 최문정식육식당 가성비 좋은 한우 소고기 맛집 가족외",
+        "url": "https://blog.naver.com/nnaa_aann/224479400068",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[마산 오동동 맛집] 오동동 골목에서 만난 푸짐한 정(情) 한 상",
+        "url": "https://blog.naver.com/lookatme4488/224475987329",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "돼지갈비는 오동추야”라는 평을 들을 만큼 지역 대표 고깃집 4) 한정식 스타일의 푸짐한 한상차림",
+        "url": "https://cafe.naver.com/tflaboratory/754",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 30,
+      "fit": 14,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pafrqkw",
+    "name": "만두세끼 본점",
+    "category": "한식>칼국수,만두",
+    "address": "경상북도 경산시 대학로 334",
+    "tel": "",
+    "link": "",
+    "lat": 35.839184,
+    "lng": 128.757549,
+    "dist": 739,
+    "desc": "",
+    "reviews": {
+     "blog": 16502,
+     "cafe": 530,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[명동 맛집] 명동교자 본점 : 웨이팅",
+        "url": "https://blog.naver.com/aldusltkfkd/224488332118",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "수원 보영만두 본점 웨이팅,주차,가격 내돈내산 후기",
+        "url": "https://blog.naver.com/carolyjoo/224484615291",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "1913송정역시장 주차와 또아식빵 웨이팅",
+        "url": "https://blog.naver.com/shyuki52/224486328309",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비",
+        "url": "https://blog.naver.com/ntjdud0527/224494045690",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "안양 만안구 가성비 가심비 다 잡은 맛집 BEST 3 어디가 좋을까",
+        "url": "https://cafe.naver.com/1minnews/912",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "칼국수 리필",
+        "url": "https://blog.naver.com/aldusltkfkd/224488332118",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 육칼과 큼직한 손만두에 반한",
+        "url": "https://blog.naver.com/janus0618/224495904909",
+        "date": "2026-11-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 27,
+      "fit": 14,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p6kyoiu",
+    "name": "듀얼몬스터 본점",
+    "category": "음식점>패밀리레스토랑",
+    "address": "경상북도 경산시 대학로53길 8 1층 듀얼몬스터",
+    "tel": "",
+    "link": "https://dumon.co.kr/",
+    "lat": 35.836855,
+    "lng": 128.751389,
+    "dist": 732,
+    "desc": "",
+    "reviews": {
+     "blog": 745,
+     "cafe": 155,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 21,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "경산 영남대 맛집 듀얼몬스터 본점 가성비 좋은 경산 데이트 맛집",
+        "url": "https://blog.naver.com/imleeby/224408828655",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "[경산 영남대맛집] 듀얼몬스터 본점 가성비 좋은 경산파스타 맛집",
+        "url": "https://blog.naver.com/ddurri94/224420374318",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "가능 #경산맛집 #영남대맛집 #영남대역맛집 #경산파스타 #영남대파스타 #경산가성비맛집 #영남대가성비맛집 #듀얼몬스터 #듀얼몬스터본점 #경산듀얼…",
+        "url": "https://blog.naver.com/you00_00/224397365312",
+        "date": "2026-09-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내부가 넓고 분위기가 좋아서",
+        "url": "https://blog.naver.com/goeb4785/224317332576",
+        "date": "2026-06-16",
+        "src": "블로그"
+       },
+       {
+        "text": "대학교 근처 맛집이라 가격도 너무 비싸지 않고 좋았습니다 주차장도 넓어서",
+        "url": "https://blog.naver.com/aaa4419/224477240829",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 19,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1fdrdkb",
+    "name": "손시스시 영남대 본점",
+    "category": "음식점>일식>초밥,롤",
+    "address": "경상북도 경산시 대학로 325 손시스시",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/soncsushi?from=share&type=WAITING",
+    "lat": 35.839218,
+    "lng": 128.7566,
+    "dist": 748,
+    "desc": "",
+    "reviews": {
+     "blog": 815,
+     "cafe": 5,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 35,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 18,
+      "q": [
+       {
+        "text": "경산 영남대 맛집 손시스시 본점 가성비 세트와 두툼연어초밥 솔직",
+        "url": "https://blog.naver.com/love_baby_rabbit/224428162417",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 가성비세트 후기",
+        "url": "https://blog.naver.com/lifeflow12/224498653123",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "영대손시스시 #손시스시본점 #조영동맛집 #영남대오렌지거리 #영대오렌지거리 #영대핫플 #영남대핫플 #경산핫플 #영대가성비맛집 #영남대가성비맛집 …",
+        "url": "https://blog.naver.com/jhhorn0209/224415630908",
+        "date": "2026-09-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경산 맛집 손시스시 영남대 본점｜두툼한 연어초밥과 푸짐한 가성",
+        "url": "https://blog.naver.com/dlstn4227/224469657667",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 가성비세트 후기",
+        "url": "https://blog.naver.com/lifeflow12/224498653123",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 초밥 푸짐한 가성비 초밥 세트 회덮밥 손시스시 영남대 본점",
+        "url": "https://blog.naver.com/jhlove320/224491392292",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "여기가 본점이라고 해서 더 기대가 됩니다 하양에서도 항상 웨이팅 했었는데",
+        "url": "https://blog.naver.com/coco_1004_/224402678594",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "역대급 두꺼운 연어 초밥을 즐기고 싶으시다면 손시스시 영남대본점 강력히 추천드립니다 직원분들도 친절하시고 음식맛도 최고라 왜 이렇게 웨이팅 맛…",
+        "url": "https://blog.naver.com/naloxxxion/224465893963",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "저는 평일 오후 2시넘어서 가서 웨이팅은 안했지만 손님은 좀 계셨어요",
+        "url": "https://blog.naver.com/rngpdud77/224428869633",
+        "date": "2026-10-02",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 15,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p10d1vmf",
+    "name": "부대통령뚝배기 영남대점",
+    "category": "한식>찌개,전골",
+    "address": "경상북도 경산시 청운1로 12 부대통령뚝배기",
+    "tel": "",
+    "link": "https://www.instagram.com/minjin10004",
+    "lat": 35.837715,
+    "lng": 128.752106,
+    "dist": 754,
+    "desc": "",
+    "reviews": {
+     "blog": 93,
+     "cafe": 0,
+     "latest": "2026-11-10"
+    },
+    "studentPosts": 29,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 18,
+      "q": [
+       {
+        "text": "[경산 영남대] 혼밥하기 좋은 가성비 찌개 맛집 부대통령뚝배기 영",
+        "url": "https://blog.naver.com/serendipity48_/224458323133",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대 맛집 경산 영남대 밥집 저녁 메뉴로 혼밥 하기 좋은 밥",
+        "url": "https://blog.naver.com/king3583/224421838952",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대혼밥추천 #영남대근처맛집 #영남대학생맛집 #경산맛집 #경산밥집 #경산혼밥 #부대통령뚝배기 #부대통령뚝배기영남대점 #영남대부대찌개 #영남대…",
+        "url": "https://blog.naver.com/ksdrw9341/224417211962",
+        "date": "2026-09-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 14,
+      "q": [
+       {
+        "text": "[경산 영남대] 혼밥하기 좋은 가성비 찌개 맛집 부대통령뚝배기 영",
+        "url": "https://blog.naver.com/serendipity48_/224458323133",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "⭐️ 오늘은 영대에 가성비 맛집 한식이있다하여 방문한곳",
+        "url": "https://blog.naver.com/hyr_951031/224376756112",
+        "date": "2026-08-12",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 혼밥가능한 가성비 점심 밥집 부대통령뚝배기",
+        "url": "https://blog.naver.com/ugub0417/224323104006",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "그리고 밥이 무한리필이라 밥을 모지라면 더 먹을 수 있고 그 부분이 좋았던 거 같다 영남대 점심이나",
+        "url": "https://blog.naver.com/king3583/224421838952",
+        "date": "2026-09-24",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대 밥집 가성비 좋은 밥 무한리필 맛집 부대통령뚝배기 영",
+        "url": "https://blog.naver.com/yunijiyu/224388100596",
+        "date": "2026-08-24",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 밥집 [부대통령뚝배기 영남대점]가성비 좋은 푸짐한 저녁 뚝",
+        "url": "https://blog.naver.com/moonjjini/224289626308",
+        "date": "2026-05-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "영남대혼밥추천 #영남대근처맛집 #영남대학생맛집 #경산맛집 #경산밥집 #경산혼밥 #부대통령뚝배기 #부대통령뚝배기영남대점 #영남대부대찌개 #영남대…",
+        "url": "https://blog.naver.com/ksdrw9341/224417211962",
+        "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "영대 학생들이 많이 찾는다는 경산 밥집 영남대 맛집인 부대통령뚝배기에 다녀왔어요",
+        "url": "https://blog.naver.com/kimjihye98/224293683137",
+        "date": "2026-05-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 63,
+     "parts": {
+      "pop": 5,
+      "fit": 24,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1z0kgae",
+    "name": "해쉬",
+    "category": "음식점>양식",
+    "address": "경상북도 경산시 대동안길 19 1층 Hash",
+    "tel": "",
+    "link": "https://www.instagram.com/hash_with_yu",
+    "lat": 35.838433,
+    "lng": 128.752353,
+    "dist": 804,
+    "desc": "",
+    "reviews": {
+     "blog": 470680,
+     "cafe": 107030,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "남포동 해쉬 HASH 남포동 가성비 양식 맛집 남포동에서 스파게티 먹고 싶을 때 찾는 해쉬 부산 남포직영점",
+        "url": "https://blog.naver.com/joona_zooey/224491155743",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "남포 맛집 부산 데이트는 가성비 좋은 파스타 해쉬",
+        "url": "https://blog.naver.com/solvivi/224495142061",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "창원가로수길카페 가성비 딥바닐라 맛집 해쉬커피",
+        "url": "https://blog.naver.com/dbflclsrn7/224494720539",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 32,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pmnwsi1",
+    "name": "대구만두 경산영대점",
+    "category": "분식>만두",
+    "address": "경상북도 경산시 대학로 326",
+    "tel": "",
+    "link": "http://instagram.com/daegumandu",
+    "lat": 35.838871,
+    "lng": 128.756993,
+    "dist": 706,
+    "desc": "",
+    "reviews": {
+     "blog": 1354,
+     "cafe": 32,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 21,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경산영대점 구성도 푸짐하고 막창도 평타 이상이다",
+        "url": "https://blog.naver.com/twinklekbs/224467586721",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 김치찌개 맛집,천봉김치찌개김치찜,경산점심으로 푸짐하게",
+        "url": "https://blog.naver.com/ehrud33/224466086438",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 만두와 떡볶이 그리고 오뎅까지",
+        "url": "https://cafe.naver.com/yu12room/1518",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구의 유명한 만두집 #태산만두 줄서서 먹는 유명한 맛집이다",
+        "url": "https://blog.naver.com/twinklekbs/224467586721",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "경상북도 줄서는식당 맛집리스트100",
+        "url": "https://cafe.naver.com/01091688949/1432",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 20,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p14315jr",
+    "name": "오늘김해뒷고기 영남대점",
+    "category": "한식>육류,고기요리",
+    "address": "경상북도 경산시 청운1로 28-3 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/yu__okd",
+    "lat": 35.838628,
+    "lng": 128.753705,
+    "dist": 759,
+    "desc": "",
+    "reviews": {
+     "blog": 491,
+     "cafe": 9,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 36,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 15,
+      "q": [
+       {
+        "text": "가성비고기집 추천",
+        "url": "https://blog.naver.com/jane2521/224480928373",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대 고기집 맛집 삼겹살1인분 6천원 가성비 좋은 오늘 김해",
+        "url": "https://blog.naver.com/sunonelove88/224468585505",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "얼마 전에 오랜만에 뒷고기를 먹으러 오늘김해뒷고기 영남대점에 다녀왔습니다 가성비있는",
+        "url": "https://blog.naver.com/ghzzang67/224483719449",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "푸짐한 뒷고기에 된장찌개",
+        "url": "https://blog.naver.com/leeja3942/224446264425",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[영남대맛집] 푸짐한 영남대 고기집 \"오늘 김해 뒷고기\" 후기",
+        "url": "https://blog.naver.com/tkdwjd0460/224450068005",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "(리필도 되더라구요",
+        "url": "https://cafe.naver.com/yupsychology2015/724",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 13,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p2xvyrx",
+    "name": "분식포차",
+    "category": "음식점>한식",
+    "address": "경상북도 경산시 대학로 328 1층 102호",
+    "tel": "",
+    "link": "",
+    "lat": 35.838954,
+    "lng": 128.757176,
+    "dist": 714,
+    "desc": "",
+    "reviews": {
+     "blog": 104185,
+     "cafe": 40892,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "인천3대떡볶이 깨복이 연수동 본점 떡볶이 3,000원 가성비 분식포차",
+        "url": "https://blog.naver.com/blossom_camper/224488553072",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "장산역 맛집 '동그라미 분식포차' 가성비 좋은 분식에 소주한잔",
+        "url": "https://blog.naver.com/1000silverzero/224445981877",
+        "date": "2026-10-19",
+        "src": "블로그"
+       },
+       {
+        "text": "인천 연수동 맛집 깨복이 분식포차 내돈내산 후기｜가성비 좋은 2차",
+        "url": "https://blog.naver.com/camp_note/224453933090",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 4,
+      "q": [
+       {
+        "text": "해운대역 4번 출구 도보 8분 월~토 15:00 ~ 새벽 06:00",
+        "url": "https://blog.naver.com/chodonge/224489689860",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "구로디지털단지역 2번출구에서 188m 영업시간 16시~다음날7시 신장개업 구로디지털단지역맛집 구디룸술집으로 등극한 깨복이 구로디지털점은 특별한…",
+        "url": "https://blog.naver.com/jungi126/224406501886",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "어머니는 현재 분식과 백반을 겸하며 새벽 일찍이 출근하여 점심장사까지 하시고 힘에 부쳐 저녁에는 가게문을 닫았었는데요",
+        "url": "https://cafe.naver.com/dreamgreenkintex/12010",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 31,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p11tyx43",
+    "name": "연화반점",
+    "category": "중식>중식당",
+    "address": "경상북도 경산시 청운1로 12-2 1층, 연화반점",
+    "tel": "",
+    "link": "https://www.instagram.com/yeonhw_2020",
+    "lat": 35.837403,
+    "lng": 128.752222,
+    "dist": 721,
+    "desc": "",
+    "reviews": {
+     "blog": 10398,
+     "cafe": 1366,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 기장 연화리 현지인 중식당 연화반점 푸짐한 해물돌판짜장",
+        "url": "https://blog.naver.com/joyc1/224436154761",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "해산물이 푸짐하게 들어간 돌판해물짜장과 두툼한 고기가 인상적이었던 벌집탕수육",
+        "url": "https://blog.naver.com/allinmom_review/224447929927",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 기장 연화리에 유명한 돌짜장맛집 연화반점 다녀왔어요 연화반점은 현지인맛집으로 유명한데요 자글자글 끓는 돌판해물짜장으로 방송에도 나올만큼 …",
+        "url": "https://blog.naver.com/all_records_/224465543061",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "돌판짜장과 돌판짬뽕으로 기장에서 꽤나 유명한 웨이팅 맛집 중 한 곳인데요",
+        "url": "https://blog.naver.com/dhkdto63/224398719265",
+        "date": "2026-09-02",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1wjswji",
+    "name": "씨옌",
+    "category": "중식>중식당",
+    "address": "경상북도 경산시 청운로 13 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.837122,
+    "lng": 128.752637,
+    "dist": 673,
+    "desc": "",
+    "reviews": {
+     "blog": 599,
+     "cafe": 34,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 13,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[씨옌] 영남대 가성비 맛집 영남대 중국집 간짜장부터 중화비빔밥까",
+        "url": "https://blog.naver.com/bbolo9/224448159259",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영대 앞 오렌지 타운에 있는 현금 할인이 있는 가성비 중국집",
+        "url": "https://blog.naver.com/sybermir/224376051159",
+        "date": "2026-08-12",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 가성비 맛집 짜장면 짬뽕 중국집 씨옌",
+        "url": "https://blog.naver.com/wlgus13460/224219962136",
+        "date": "2026-03-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "이제 슬슬 종강할 때 되지 않았나요",
+        "url": "https://blog.naver.com/nolight519/224442236114",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 개강맞이 현실 명언",
+        "url": "https://blog.naver.com/hacchina/221349870437",
+        "date": "2018-08-31",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 14,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p14unphk",
+    "name": "카페동이 영남대아트센터점",
+    "category": "한식>백반,가정식",
+    "address": "경상북도 경산시 대학로 280 영남대학교 천마아트센터 대공연장 2층 카페동이",
+    "tel": "",
+    "link": "https://cafedongyi.com",
+    "lat": 35.832451,
+    "lng": 128.752981,
+    "dist": 408,
+    "desc": "",
+    "reviews": {
+     "blog": 266,
+     "cafe": 5,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 31,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경산 맛집 밥집 카페동이 영남대아트센터점 가성비 점심 추천",
+        "url": "https://blog.naver.com/lhi9296/224492647601",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대 맛집 카페동이 영남대아트센터점 가성비 맛집",
+        "url": "https://blog.naver.com/lamonyswhisper/224483928013",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 맛집 밥집 가성비 한식 카페동이 영남대아트센터점",
+        "url": "https://blog.naver.com/judy850507/224494078457",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "2026년인 올해에 영남대학교 천마아트센터에 8호점 카페동이 영남대아트센터점을 오픈하여 매장이 엄청 넓고 깔끔합니다",
+        "url": "https://blog.naver.com/seoyoon_dailylife/224490538917",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "내부는 넓고 쾌적하기까지 해요",
+        "url": "https://blog.naver.com/joytwinkle/224484401216",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 9,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p11u18z8",
+    "name": "롯데리아 영남대DT점",
+    "category": "양식>햄버거",
+    "address": "경상북도 경산시 대학로 316 롯데리아영남대DT점",
+    "tel": "",
+    "link": "",
+    "lat": 35.838001,
+    "lng": 128.756108,
+    "dist": 621,
+    "desc": "",
+    "reviews": {
+     "blog": 213,
+     "cafe": 21,
+     "latest": "2026-11-03"
+    },
+    "studentPosts": 48,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "롯데리아 영남대DT점 주소: 경북 경산시 대학로 316 구주소: 경북 경산시 조영동 321-4 연락처: 053-811-9266 영업시간: 24…",
+        "url": "https://blog.naver.com/sentimental_sj/224415640339",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 5,900원",
+        "url": "https://blog.naver.com/ordinary-_-moments/224423324275",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅠ #롯데리아영남대 #영대롯데리아 롯데리아 영남대DT점 경북 경산시 조영동 321-4 24시간영업 /연중무휴 ※새벽4시~5시는",
+        "url": "https://blog.naver.com/sunonelove/224192015422",
+        "date": "2026-02-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#롯데리아 #영남대 #DT 점 #영대 앞에 드라이브스루 롯데리아가 있어요 키오스크 많아요 넓고 깨끗한 내부 롯데리아에 런치말고도 #리아모닝 이…",
+        "url": "https://blog.naver.com/dkfma6314/224169932063",
+        "date": "2026-02-03",
+        "src": "블로그"
+       },
+       {
+        "text": "롯데리아 영남대DT점 롯데리아 영남대 DT점 이용하시면 2시간 무료 주차 가능하세요~ 주차장이 넓어서",
+        "url": "https://blog.naver.com/goodday02/223187871990",
+        "date": "2023-08-19",
+        "src": "블로그"
+       },
+       {
+        "text": "2시간의 무료 주차시간으로 편안한 식사를 할 수 있어요~~^^ ㅇ 내부도 넓고 깔끔한 분위기가 항상 기분좋게",
+        "url": "https://blog.naver.com/ship2323/224142454297",
+        "date": "2026-01-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경산 영남대 저렴한 스터디카페 카터디",
+        "url": "https://blog.naver.com/ordinary-_-moments/224423324275",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "단순히 “저렴한",
+        "url": "https://blog.naver.com/bizcom2024/224234283248",
+        "date": "2026-03-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 8,
+      "fit": 13,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1rvqw1s",
+    "name": "천봉김치찌개 김치찜",
+    "category": "음식점>한식",
+    "address": "경상북도 경산시 대학로61길 6-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/1000b_053",
+    "lat": 35.838544,
+    "lng": 128.755047,
+    "dist": 704,
+    "desc": "",
+    "reviews": {
+     "blog": 170,
+     "cafe": 12,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 30,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 7,
+      "q": [
+       {
+        "text": "경산 영남대 점심 메뉴 김치찌개 맛집 오징어볶음까지 푸짐한 인심",
+        "url": "https://blog.naver.com/red-choco/224420948825",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 김치찌개 맛집,천봉김치찌개김치찜,경산점심으로 푸짐하게",
+        "url": "https://blog.naver.com/ehrud33/224466086438",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "김치찌개 맛집 경산에서 푸짐하고 든든한 한끼 식사를 찾는 다면 천봉김치찌개김치찜을 눈여겨봐도",
+        "url": "https://blog.naver.com/fullitem/224357402266",
+        "date": "2026-07-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "영남대 김치찌개 맛집 경산 가성비 점심 밥집 천봉김치찌개 김치찜",
+        "url": "https://blog.naver.com/shhm11/224377854326",
+        "date": "2026-08-13",
+        "src": "블로그"
+       },
+       {
+        "text": "그치만 저렴하고 맛있는 복숭아로 준비했습니다~ 비교해보세요~ 천봉 복숭아 1박스(2",
+        "url": "https://cafe.naver.com/mohyunmom/67815",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 6,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p10oh7je",
+    "name": "나드리김밥 영남대점",
+    "category": "음식점>분식",
+    "address": "경상북도 경산시 대학로 325",
+    "tel": "",
+    "link": "http://나드리김밥.com/",
+    "lat": 35.8392,
+    "lng": 128.756564,
+    "dist": 746,
+    "desc": "",
+    "reviews": {
+     "blog": 58,
+     "cafe": 8,
+     "latest": "2026-08-26"
+    },
+    "studentPosts": 34,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "영남대 저렴한 김밥집 나드리김밥 | 다양한 반찬과 매콤참치김밥",
+        "url": "https://blog.naver.com/ordinary-_-moments/224283400547",
+        "date": "2026-05-12",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대 저렴한 가성비 좋은 분식맛집 나드리김밥",
+        "url": "https://blog.naver.com/camtono_/223619398479",
+        "date": "2024-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "초밥 데이트 가성비세트 추천 :: 손시스시 본점",
+        "url": "https://blog.naver.com/mindoong_san/224341939185",
+        "date": "2026-07-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "053-818-7787 포장 / 배달가능 / 24시간영업 사실 영남대 나드리김밥 바로 옆에 있는 #미세스김밥 을 더 자주 가는데 거기는 이제 …",
+        "url": "https://blog.naver.com/chipie_v/221272832521",
+        "date": "2018-05-10",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 나드리김밥 영업시간:24시간 전화번호:053-818-7787 이 곳에서 돈까스도 먹어보고 김밥도 먹어보고 뚝배기불고기도 먹어봤는데요",
+        "url": "https://blog.naver.com/daily_yi/221293014923",
+        "date": "2018-06-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "혼밥하기",
+        "url": "https://blog.naver.com/tkdlqjtmxj12/223174876811",
+        "date": "2023-08-04",
+        "src": "블로그"
+       },
+       {
+        "text": "밥집 ⬇️ #영대맛집 #영남대맛집 #영남대역맛집 #이로이스시 #이로이스시경산영남대본점 #경산맛집 #경산스시 #영대스시 #영남대스시 #영대회덮밥…",
+        "url": "https://blog.naver.com/ordinary-_-moments/224339076034",
+        "date": "2026-07-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 3,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1d4pywk",
+    "name": "김씨점빵",
+    "category": "음식점>한식",
+    "address": "경상북도 경산시 대학로 334-2 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.839074,
+    "lng": 128.75764,
+    "dist": 727,
+    "desc": "",
+    "reviews": {
+     "blog": 1211,
+     "cafe": 478,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#대구맛집 #서문시장맛집 #대구해산물맛집 #멍게네점빵 #금송수산 #큰장길맛집 #대구중구맛집 #매천수산시장 #대구가성비맛집 #서문시장술집 #대구…",
+        "url": "https://blog.naver.com/daelove79/224495007735",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "저희 김씨방앗간은 레스토랑에서 먹던 화덕피자를 저렴한 가격에 집에서도 즐길 수 있는 화덕피자 전문점입니다",
+        "url": "https://cafe.naver.com/sogam1111/178083",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "클수마스 이브 웨이팅 ㄷㄷ하다 첫 방어도 먹어쥼 다시는 은 구라고 잘 안 먹을득,",
+        "url": "https://blog.naver.com/umdbals123/224129243784",
+        "date": "2025-12-31",
+        "src": "블로그"
+       },
+       {
+        "text": "점빵 바로 옆에 소품샵이 있어서 구경때림 거기서 한라봉주스와 솜사탕 get 고사리 육개장 1시간 30분 웨이팅 후 들어옴 고사리가 부들부들하니…",
+        "url": "https://blog.naver.com/ttodim/224407716394",
+        "date": "2026-09-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 21,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p1nxbss2",
+    "name": "라쿵푸마라탕 영대점",
+    "category": "음식점>마라탕",
+    "address": "경상북도 경산시 대학로61길 12-3 상가 1층 라쿵푸마라탕",
+    "tel": "",
+    "link": "http://www.odr.kr/MP34Zp",
+    "lat": 35.839319,
+    "lng": 128.754208,
+    "dist": 811,
+    "desc": "",
+    "reviews": {
+     "blog": 422,
+     "cafe": 7,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 18,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "대구 교대역 맛집 깨끗하고 맛있는 가성비 무한리필훠궈 '푸푸훠궈'",
+        "url": "https://blog.naver.com/jsy1461/224417983024",
+        "date": "2026-09-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[라쿵푸마라탕 영대2호점] 영남대 마라탕 라쿵푸훠궈 무한리필",
+        "url": "https://blog.naver.com/5olog/222848322618",
+        "date": "2022-08-14",
+        "src": "블로그"
+       },
+       {
+        "text": "무한리필로 푸짐하게 먹었던 경산 영대 훠거 맛집 라쿵푸훠궈",
+        "url": "https://cafe.naver.com/hshclg/8257",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "라쿵푸마라탕마라샹궈 전경 예전엔 저녁되면 웨이팅해가면서 먹었는데 요즘은 그정돈 아닌듯 매장전경 라쿵푸마라탕 메뉴판",
+        "url": "https://blog.naver.com/ixxliiilxxi/221663169481",
+        "date": "2019-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "경상북도 줄서는식당 맛집리스트100",
+        "url": "https://cafe.naver.com/01091688949/1432",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1m5i450",
+    "name": "영풍",
+    "category": "중식>중식당",
+    "address": "경상북도 경산시 청운1로 28-2",
+    "tel": "",
+    "link": "",
+    "lat": 35.838552,
+    "lng": 128.753406,
+    "dist": 764,
+    "desc": "",
+    "reviews": {
+     "blog": 434041,
+     "cafe": 186948,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "pkomth8",
+    "name": "에이바이트키친 영남대점",
+    "category": "음식점>양식",
+    "address": "경상북도 경산시 청운로 1 1층 에이바이트키친",
+    "tel": "",
+    "link": "https://www.instagram.com/a.bite.kitchen",
+    "lat": 35.836594,
+    "lng": 128.751642,
+    "dist": 695,
+    "desc": "",
+    "reviews": {
+     "blog": 848,
+     "cafe": 17,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 44,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "pce8v82",
+    "name": "환도네 영남대점",
+    "category": "한식>육류,고기요리",
+    "address": "경상북도 경산시 청운로 38 1층 환도네",
+    "tel": "",
+    "link": "https://www.instagram.com/hwandone_yu",
+    "lat": 35.838309,
+    "lng": 128.754842,
+    "dist": 686,
+    "desc": "",
+    "reviews": {
+     "blog": 329,
+     "cafe": 4,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 29,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "구워서 나오는 고기가 먹고싶다 껍데기 맛집을 찾고있다 가성비있는 고기집을 찾는다",
+        "url": "https://blog.naver.com/dudtjs857/224458803364",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대맛집 환도네 영남대점 구워주는 가성비 경산고기집",
+        "url": "https://blog.naver.com/hyunee_o_o/224284969272",
+        "date": "2026-05-14",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 맛집 환도네 가성비 좋은 구워주는 경산 고기집 영남대 밥집",
+        "url": "https://blog.naver.com/smkdr5920/224367754000",
+        "date": "2026-08-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "pc35ifu",
+    "name": "북성로불고기",
+    "category": "한식>육류,고기요리",
+    "address": "경상북도 경산시 둥지로 4",
+    "tel": "",
+    "link": "",
+    "lat": 35.839448,
+    "lng": 128.75614,
+    "dist": 779,
+    "desc": "",
+    "reviews": {
+     "blog": 34324,
+     "cafe": 6347,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "그래서 골목에는 밤늦도록 사람들의 발길이",
+        "url": "https://blog.naver.com/xoxo_th_company/224489877711",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "정도만 있었어요 그래도 메뉴는 동일하게 파네요 연탄불고기랑 우동 딱 2가지ㅋㅋ 새벽에 방문했는데도 영업했었어요 비오니까 급 생각나서 올려봐요",
+        "url": "https://cafe.naver.com/zzop/4297281",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "이른 새벽",
+        "url": "https://cafe.naver.com/myfriendsorage/80871",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 29,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p1l3dva1",
+    "name": "돈빠 영남대본점",
+    "category": "음식점>일식>돈가스",
+    "address": "경상북도 경산시 청운로 13 1층",
+    "tel": "",
+    "link": "https://www.donbba.com",
+    "lat": 35.837093,
+    "lng": 128.752676,
+    "dist": 668,
+    "desc": "",
+    "reviews": {
+     "blog": 70,
+     "cafe": 0,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 29,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "경산 돈까스 맛집 가성비 대구 영남대역 맛집 돈빠 영남대본점",
+        "url": "https://blog.naver.com/judy850507/224184927888",
+        "date": "2026-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 근처에서 가성비 괜찮은 돈까스집 돈빠 다녀온 후기",
+        "url": "https://blog.naver.com/tuw34ijg/224221017202",
+        "date": "2026-03-18",
+        "src": "블로그"
+       },
+       {
+        "text": "이유 있는 맛집 1인 구성으로 9천원대 메뉴가 가득 가성비도 좋고 한끼 든든하게 먹기 좋은 영남대 밥집으로 추천 #영남대맛집 #영남대돈까스 #…",
+        "url": "https://blog.naver.com/jmajsm/224391594637",
+        "date": "2026-08-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "아무래도 모임으로 대학생들이 온다면 테이블을 옮기면 바로 많은 수를 수용할 수 있는",
+        "url": "https://blog.naver.com/333rp/224104494871",
+        "date": "2025-12-10",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비와 맛을 모두 잡아서 영대 학생들이 많이 찾는 곳인데요 착한",
+        "url": "https://blog.naver.com/archive_vibe/224173851676",
+        "date": "2026-02-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 많아요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 4,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "pcljrjj",
+    "name": "윤훈식농가쌈밥 경산임당점",
+    "category": "한식>쌈밥",
+    "address": "경상북도 경산시 남매공원로1길 14 101, 102, 103, 104, 201, 202, 203, 204호",
+    "tel": "",
+    "link": "https://www.instagram.com/farmhouserice?igsh=OWY5M3R0NG9pNTBu",
+    "lat": 35.833244,
+    "lng": 128.742584,
+    "dist": 1348,
+    "desc": "",
+    "reviews": {
+     "blog": 308,
+     "cafe": 1,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 8,
+      "q": [
+       {
+        "text": "다 맛있어서 든든히 먹은 한끼였어요 임당역 근처 신선한 쌈채소를 무한리필로 즐길수있는 윤훈식농가쌈밥 리뷰 여기서 마칠게요 ✨",
+        "url": "https://blog.naver.com/heeduqquya/224486122893",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 쌈채소 무한리필 쌈밥집 윤훈식농가쌈밥 경산임당점",
+        "url": "https://blog.naver.com/taksbloglife/224457679110",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "우렁강된장 등이 푸짐하게 차려졌습니다",
+        "url": "https://blog.naver.com/kwon-korea/224361993878",
+        "date": "2026-07-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "임당역 맛집 윤훈식농가쌈밥 경산임당점 오리쌈밥 가성비 점심 추천 오늘은 건강하면서도 든든하게 한 끼 즐기기 좋은 경산 임당역 맛집을 다녀왔어요…",
+        "url": "https://blog.naver.com/eunmom0412/224486004645",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 깔끔한 외관의 '윤훈식 농가쌈밥' 경산임당점입니다",
+        "url": "https://blog.naver.com/kwon-korea/224361993878",
+        "date": "2026-07-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "임당역 맛집 윤훈식농가쌈밥 경산임당점 오리쌈밥 가성비 점심 추",
+        "url": "https://blog.naver.com/eunmom0412/224486004645",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 남매공원 쌈밥 맛집 윤훈식 농가쌈밥 가성비 점심추천",
+        "url": "https://blog.naver.com/cap_hong/224415883287",
+        "date": "2026-09-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 10,
+      "fit": 17,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "pfkbtrs",
+    "name": "유비칼국수",
+    "category": "한식>칼국수,만두",
+    "address": "경상북도 경산시 압량읍 압독2로2길 23 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/p/CgYjR9SPly6/?igshid=YmMyMTA2M2Y=",
+    "lat": 35.840935,
+    "lng": 128.763028,
+    "dist": 1058,
+    "desc": "",
+    "reviews": {
+     "blog": 224,
+     "cafe": 2,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 5,
+    "zone": "dong:압량읍",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경산 영남대 맛집 시원하고 칼칼한 경산 칼국수 맛집 추천 가성비",
+        "url": "https://blog.naver.com/king3583/224336071626",
+        "date": "2026-07-04",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 맛집 영남대 가성비 맛집 웨이팅 유비칼국수 내돈내산 후기",
+        "url": "https://blog.naver.com/gotsangmando/224173256588",
+        "date": "2026-02-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "pwxo5cj",
+    "name": "구들마라탕 영남대점",
+    "category": "중식>중식당",
+    "address": "경상북도 경산시 대학로 281 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gudle_10",
+    "lat": 35.836711,
+    "lng": 128.752812,
+    "dist": 628,
+    "desc": "",
+    "reviews": {
+     "blog": 57,
+     "cafe": 2,
+     "latest": "2026-09-01"
+    },
+    "studentPosts": 27,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "아무래도 영남대 근처 다 보니 대학생분들이 많이 방문하시고 ,,",
+        "url": "https://blog.naver.com/jinlandd/224379503610",
+        "date": "2026-08-15",
+        "src": "블로그"
+       },
+       {
+        "text": "영어영문학과 학생의 대학생활일기✏️",
+        "url": "https://blog.naver.com/yvengers_mentor/223270027094",
+        "date": "2023-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "3~6(개강부터 종강까지)",
+        "url": "https://blog.naver.com/subin7165/224015690311",
+        "date": "2025-09-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 2,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "p1wauh0q",
+    "name": "수페부엌 사동본점",
+    "category": "음식점>패밀리레스토랑",
+    "address": "경상북도 경산시 백양로33길 4",
+    "tel": "",
+    "link": "http://sufeboouk.quv.kr/",
+    "lat": 35.811596,
+    "lng": 128.759237,
+    "dist": 2334,
+    "desc": "",
+    "reviews": {
+     "blog": 846,
+     "cafe": 6,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "스테이크 등 양식 메뉴가 다양하고 양도 넉넉한 편이라 여럿이 가서 이것저것",
+        "url": "https://blog.naver.com/ramenlab365/224395645067",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "실내 좌석도 여유가 있어 둘이 방문해도 좋고 여럿이 식사하기에도 편안해 보였어요",
+        "url": "https://cafe.naver.com/sdadaae/65262",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 16,
+      "fit": 3,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "p1a6i9lv",
+    "name": "육회바른연어 영남대점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 대학로 291 가동 105호",
+    "tel": "",
+    "link": "https://yby.co.kr/",
+    "lat": 35.837191,
+    "lng": 128.753886,
+    "dist": 612,
+    "desc": "",
+    "reviews": {
+     "blog": 8,
+     "cafe": 0,
+     "latest": "2025-06-21"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 1,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 34,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "pwu9pi3",
+    "name": "정든밤",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 청운로 33 1층",
+    "tel": "",
+    "link": "http://instagram.com/정든밤",
+    "lat": 35.838304,
+    "lng": 128.754336,
+    "dist": 702,
+    "desc": "",
+    "reviews": {
+     "blog": 150118,
+     "cafe": 36483,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 4,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "술집 정든밤 대구 중구 동성로4길 20-15 매일 5시 10분 ~ 새벽 3시 요즘",
+        "url": "https://blog.naver.com/jjeongni___/223146942868",
+        "date": "2023-07-04",
+        "src": "블로그"
+       },
+       {
+        "text": "17:40 ~ 새벽3:00 금,토",
+        "url": "https://blog.naver.com/dabokttopick/224329772612",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "신상 미리보기 오늘 밤 늦게 올라가용~",
+        "url": "https://cafe.naver.com/atelierjdeun/21552",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 좋은 경산영대술집 정든밤 내돈내산",
+        "url": "https://blog.naver.com/cjy9523/224130968847",
+        "date": "2026-01-02",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 가성비 좋은 영남대 술집 정든밤",
+        "url": "https://blog.naver.com/jadu116/224260039746",
+        "date": "2026-04-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "동성로술집 정든밤 본점 정보 #동성로술집 #반월당술집 #정든밤 #정든밤본점 #동성로맛집 #반월당맛집 #대구술집 #대구맛집 #대구데이트 #동성로…",
+        "url": "https://blog.naver.com/cjy9523/224328451767",
+        "date": "2026-06-26",
+        "src": "블로그"
+       },
+       {
+        "text": "대구클럽골목 술집핫플 동성로 데이트장소로 유명한 정든밤본점방",
+        "url": "https://blog.naver.com/lms3032/223234201672",
+        "date": "2023-10-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 31,
+      "fit": 17,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p6lhxgs",
+    "name": "치한당 영남대점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 청운1로 28-2 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/chihandang_ynu",
+    "lat": 35.838551,
+    "lng": 128.753428,
+    "dist": 763,
+    "desc": "",
+    "reviews": {
+     "blog": 85,
+     "cafe": 2,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 29,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "개강 시즌에 단체 모임이나 친구들과 한잔할 곳을 찾으신다면 치한당 영남대점 적극 추천드립니다",
+        "url": "https://blog.naver.com/benethoma/224402570801",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[영남대 맛집 / 단체로 놀기좋은 술집] 치한당 영남대점",
+        "url": "https://blog.naver.com/apple1597/224332235441",
+        "date": "2026-07-03",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 안주맛집 단체모임하기 좋은 영대술집 치한당",
+        "url": "https://blog.naver.com/sopiapark815/224364246802",
+        "date": "2026-07-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "천 드립니다‼️ #영남대술집 #영남대술집추천 #영대치한당 #영대맛집 #경산영대맛집 #경산술집 #경산술집맛집 #경산술집핫플 #영남대맛집 #영남대…",
+        "url": "https://blog.naver.com/today_010/224423185113",
+        "date": "2026-09-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[경산ㅣ조영동] 영남대 가성비와 맛 다 잡은 추천하는 신상 술집 맛",
+        "url": "https://blog.naver.com/m_eunaa/224339253462",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "이번 연휴 다들 행복하고 즐거운 시간만 되셨음 좋겠어요 #치한당 #치한당영남대점 #영남대술집 #영남대맛집 #영대술집 #영대맛집 #경산맛집 #경…",
+        "url": "https://blog.naver.com/kwonkant/224380483075",
+        "date": "2026-08-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "영남대 술집 치한당 영남대점 명란치킨누들그라탕이랑 들기름비빔면 냠냠 후기 경상북도 경산시 청운1로 28-2 1층 ⏰ 오후 5시 ~ 새벽 3시｜…",
+        "url": "https://blog.naver.com/cjy9523/224496865372",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "치한당 영남대점은 영남대 오렌지타운 골목에 고깃집들이 모여있는 거리 코너 쪽에 위치해 있어서 찾기 어렵지 않으실거에요 새벽3시까지 늦게까지도 …",
+        "url": "https://blog.naver.com/sunonelove88/224402078842",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 늦게까지하는 술집 불금 후기",
+        "url": "https://blog.naver.com/diaryy-/224330763290",
+        "date": "2026-06-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "치한당 영남대맛집 데이트부터 영남대단체술집",
+        "url": "https://blog.naver.com/pcfffxh590/224339684783",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "#영남대맛집 #영대술집 #치한당 #치한당영남대점 #영대단체모임 #영남대단체술집 #영대치한당 #영대데이트맛집 #영대하이볼맛집 #치한당하이볼 #치…",
+        "url": "https://blog.naver.com/sopiapark815/224364246802",
+        "date": "2026-07-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "#영남대학교 #영남대 #전공멘토단 #Y벤져스 #7기 #YU #대학교 #대학생활 #종강 #여름방학 #개강 #맛집",
+        "url": "https://blog.naver.com/yvengers_mentor/224414797707",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "☺️ 종강을 맞이한지 벌써 시간이 많이 흘렀는데요 요즘같이 종강 후 시원하게 술 한잔하기 좋은 시즌에 딱 어울리는 영남대 단체 술집이자 안주 …",
+        "url": "https://blog.naver.com/dachico_/224341775779",
+        "date": "2026-07-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 9,
+      "fit": 25,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p6n3s7k",
+    "name": "커스올라",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 청운로 20 1층 커스올라",
+    "tel": "",
+    "link": "https://www.instagram.com/cusallri/",
+    "lat": 35.837295,
+    "lng": 128.753365,
+    "dist": 648,
+    "desc": "",
+    "reviews": {
+     "blog": 133484,
+     "cafe": 42739,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 8,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[커스올라] 경산 영남대 느좋 술집 추천_연어 맛집/ 데이트 장소로",
+        "url": "https://blog.naver.com/garim_maria/224444213438",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 소개팅 장소 추천 \" 커스올라 \"",
+        "url": "https://cafe.naver.com/indotcom/28728",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 29,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p13kbeon",
+    "name": "좋은친구들",
+    "category": "술집>맥주,호프",
+    "address": "경상북도 경산시 청운로 48",
+    "tel": "",
+    "link": "",
+    "lat": 35.838881,
+    "lng": 128.755519,
+    "dist": 728,
+    "desc": "",
+    "reviews": {
+     "blog": 94640729,
+     "cafe": 24081784,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "친구들 중 한 명은 여럿이 있는데도 한두 사람에게만 시선을 주며 말하는 친구가 있다",
+        "url": "https://blog.naver.com/1027buja/224490947306",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "물론 친구들 모임이나 직장 회식장소로 강추해요 #오산단체모임 #오산회식장소 화려하지는 않지만 편안한",
+        "url": "https://blog.naver.com/zinsun_com/224469312745",
+        "date": "2026-11-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p4aqg97",
+    "name": "붉은기와 영남대점",
+    "category": "음식점>술집",
+    "address": "경상북도 경산시 둥지로 9 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.839578,
+    "lng": 128.755526,
+    "dist": 803,
+    "desc": "",
+    "reviews": {
+     "blog": 1424,
+     "cafe": 148,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 36,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "경산 영남대 술집 붉은기와 영남대점 가성비 좋은데 맛까지 있는 영",
+        "url": "https://blog.naver.com/wldbsdua213/224475427940",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대 초밥 맛집 손시스시 영대 가성비 판초밥 내돈내산",
+        "url": "https://blog.naver.com/misik_kim/224492172878",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영남대맛집 경산 스시1티어초밥퀄 대박인 가성비 맛집[손시스",
+        "url": "https://blog.naver.com/zarashi703/224425542871",
+        "date": "2026-09-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "영남대 분위기 좋은 술집 추천 '붉은기와' 데이트 장소로 제격",
+        "url": "https://blog.naver.com/tpgml5252/224479731667",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 보드게임카페 히어로보드게임카페 영남대점 | 실내데이트 후",
+        "url": "https://blog.naver.com/kny84537/224473326660",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "목수보다 키가 큰 목수의 연인은 붉은 노끈으로 묶인 릴케 전집을 양손에 들고 목수를 찾아갔다",
+        "url": "https://cafe.naver.com/poolbat1985/6559",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 20,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1nq8idc",
+    "name": "윤스을",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 청운로 21 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/yun_seuuul?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "lat": 35.837482,
+    "lng": 128.753199,
+    "dist": 673,
+    "desc": "",
+    "reviews": {
+     "blog": 347,
+     "cafe": 6,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 14,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비 좋기로 소문난 영대술집 입니다",
+        "url": "https://blog.naver.com/364_94/224419201218",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "닭볶음탕과 윤스을플레이트를 먹고 싶어요 친구들과 저렴하게 한잔 하고 싶다면 영대 분위기맛집 분위기술집 윤스을 추천합니다",
+        "url": "https://blog.naver.com/yejin0594/224481093808",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 세 마리의 토끼 모두 잡은 경산술집 윤스을",
+        "url": "https://blog.naver.com/yujin980122/224428736780",
+        "date": "2026-10-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pv2h30j",
+    "name": "정육회 경산영남대본점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 청운1로 28-1 1층 정육회",
+    "tel": "",
+    "link": "https://jungyukhoe.com/",
+    "lat": 35.838691,
+    "lng": 128.753596,
+    "dist": 770,
+    "desc": "",
+    "reviews": {
+     "blog": 158,
+     "cafe": 2,
+     "latest": "2026-10-29"
+    },
+    "studentPosts": 30,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "경산 영남대 가성비 술집 정육회",
+        "url": "https://blog.naver.com/lyl0870/224398775795",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 영대 가성비 좋은 술집 정육회 경산영남대본점",
+        "url": "https://blog.naver.com/jadu116/224329813784",
+        "date": "2026-06-28",
+        "src": "블로그"
+       },
+       {
+        "text": "차돌사시미와 육회로 변경해서 먹어봤어요 영남대 근처에서 가성비 좋은 경산생고기 맛집을 찾고 있다면 참고해 보세요 :-) 정육회 경산영남대본점은…",
+        "url": "https://blog.naver.com/wnwn1800/224381491422",
+        "date": "2026-08-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "#경산맛집 #경산술집 #영남대맛집 #영남대술집 #영남대육회 #경산육회 #정육회 #정육회경산영남대본점 #영남대역맛집 #경산데이트 #경산뭉티기 #…",
+        "url": "https://blog.naver.com/lyl0870/224450381717",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "구경하고 정육회에 방문하세요 #영남대맛집 #영남대술집 #경산술집 #경산데이트 #영대핫플 #영대육회 #영남대육회 #영남대핫플 #경산핫플",
+        "url": "https://blog.naver.com/twinklekbs/224238491719",
+        "date": "2026-04-02",
+        "src": "블로그"
+       },
+       {
+        "text": "재방문의사 100% 사실 지금도 군침 싹 도는 중ㅎ : #경산데이트 #영남대맛집 #영대맛집 #영대술집 #경산맛집 #경산술집 #정육회 #영대뭉티…",
+        "url": "https://blog.naver.com/sunmin6502/224308417398",
+        "date": "2026-06-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 15,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "payrqx4",
+    "name": "맛있는오칠구 영남대점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 둥지로 2",
+    "tel": "",
+    "link": "",
+    "lat": 35.839299,
+    "lng": 128.756185,
+    "dist": 762,
+    "desc": "",
+    "reviews": {
+     "blog": 107,
+     "cafe": 0,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 25,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "[경산] 내돈내산 졸업 후에도 다시 찾는 맛집 가성비 메뉴 추천 맛있",
+        "url": "https://blog.naver.com/ghdlr1848/224240206529",
+        "date": "2026-04-04",
+        "src": "블로그"
+       },
+       {
+        "text": "영남대 가성비 최고 맛집 ➰ 맛있는오칠구 사동점",
+        "url": "https://blog.naver.com/skaeh44/222273555418",
+        "date": "2021-03-12",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 야식메뉴 추천 ▶가성비 넘치는 가격 술안주 술집 ▶새벽6시까지 늦게까지 하는 영대술집 넘 맛있게 먹어서",
+        "url": "https://blog.naver.com/sunonelove88/224429772819",
+        "date": "2026-10-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "경산 야식메뉴 추천 ▶가성비 넘치는 가격 술안주 술집 ▶새벽6시까지 늦게까지 하는 영대술집 넘 맛있게 먹어서",
+        "url": "https://blog.naver.com/sunonelove88/224429772819",
+        "date": "2026-10-02",
+        "src": "블로그"
+       },
+       {
+        "text": "매일17:30- 새벽 3",
+        "url": "https://blog.naver.com/enwnsthdb/222825779079",
+        "date": "2022-07-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 11,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p15j054",
+    "name": "닭동가리 영남대점",
+    "category": "술집>포장마차",
+    "address": "경상북도 경산시 청운로 31 닭동가리 영남대점",
+    "tel": "",
+    "link": "https://www.instagram.com/dakdonggari_official?utm",
+    "lat": 35.838204,
+    "lng": 128.754219,
+    "dist": 697,
+    "desc": "",
+    "reviews": {
+     "blog": 196,
+     "cafe": 1,
+     "latest": "2026-11-01"
+    },
+    "studentPosts": 30,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "닭동가리 / 가성비 좋은 경산 치킨 / 치맥 맛집",
+        "url": "https://blog.naver.com/z1hyesz/223822550013",
+        "date": "2025-04-04",
+        "src": "블로그"
+       },
+       {
+        "text": "닭동가리 영남대점:: 포차감성 가성비 치킨맛",
+        "url": "https://blog.naver.com/seonyom_/223543263988",
+        "date": "2024-08-10",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비는 기본",
+        "url": "https://cafe.naver.com/dgmom365/6635416",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 17,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "psnrzmw",
+    "name": "찐호롱불",
+    "category": "술집>포장마차",
+    "address": "경상북도 경산시 청운로 49 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/firepocha",
+    "lat": 35.839229,
+    "lng": 128.75558,
+    "dist": 764,
+    "desc": "",
+    "reviews": {
+     "blog": 5870,
+     "cafe": 727,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 3,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "여행하는 정감자입니다 오늘은 경기광주 태전동에서 재방문만 10번 넘게한 가성비 고기 찐 맛집을",
+        "url": "https://blog.naver.com/tkisop/224483323248",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "가우스 신기한 생활탐구동화 70+부록2+추가본 11권 (총 81권)------8만원 저렴히",
+        "url": "https://cafe.naver.com/dbmommy/397234",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 22,
+      "fit": 7,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p108iv5x",
+    "name": "오호라",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 둥지로 9 1층 오호라",
+    "tel": "",
+    "link": "https://www.instagram.com/o___hora",
+    "lat": 35.839555,
+    "lng": 128.75555,
+    "dist": 800,
+    "desc": "",
+    "reviews": {
+     "blog": 400427,
+     "cafe": 132752,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p9av81x",
+    "name": "오덕후",
+    "category": "술집>맥주,호프",
+    "address": "경상북도 경산시 청운1로 27 지하1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ohduckhooo53",
+    "lat": 35.838811,
+    "lng": 128.753123,
+    "dist": 802,
+    "desc": "",
+    "reviews": {
+     "blog": 35814,
+     "cafe": 15369,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pdstt39",
+    "name": "나와바리",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 청운로 23-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/nawabarri_/",
+    "lat": 35.837706,
+    "lng": 128.753201,
+    "dist": 694,
+    "desc": "",
+    "reviews": {
+     "blog": 121330,
+     "cafe": 41205,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 2,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1pdjqc8",
+    "name": "357포차 영대점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 대학로59길 11-7 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/357pocha",
+    "lat": 35.837526,
+    "lng": 128.75287,
+    "dist": 695,
+    "desc": "",
+    "reviews": {
+     "blog": 30,
+     "cafe": 1,
+     "latest": "2026-10-23"
+    },
+    "studentPosts": 7,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "영대 357포차 경북 경산시 대동 154-12 16:00 ~ 04:00 010-****-**** #간단리뷰 #진량닭통령 #먹고자고싸는블로그 #…",
+        "url": "https://blog.naver.com/hm8130/221708138910",
+        "date": "2019-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 최고 단체모임 가능한 영대 357포차 내돈",
+        "url": "https://blog.naver.com/heesu2933/223926971635",
+        "date": "2025-07-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경산 영대 술집 맛집 최고의 서비스 술안주 가성비는 357포차",
+        "url": "https://blog.naver.com/wiking_/223561933215",
+        "date": "2024-08-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내 최애 오칠구가 만석이어서 가봐야지 가봐야지 말만 했던 357포차에 가봤다 가게 내부 진짜 단체로 술먹으러오기 딱좋은 술집이다 이날도 다 과…",
+        "url": "https://blog.naver.com/zhzh8227/222686289903",
+        "date": "2022-03-29",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 최고 단체모임 가능한 영대 357포차 내돈",
+        "url": "https://blog.naver.com/heesu2933/223926971635",
+        "date": "2025-07-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 4,
+      "fit": 14,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1uz1rvf",
+    "name": "그놈포차 경산사동점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 장산로 294 103호",
+    "tel": "",
+    "link": "https://youtube.com/@gnompocha",
+    "lat": 35.816026,
+    "lng": 128.755744,
+    "dist": 1843,
+    "desc": "",
+    "reviews": {
+     "blog": 135,
+     "cafe": 0,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 19,
+      "q": [
+       {
+        "text": "경산 야장 술집 사동 맛집 단체 룸 술집 그놈포차 사동점",
+        "url": "https://blog.naver.com/chltnwls0502/224488998490",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[경산/사동] 경산 야장 술집 사동 맛집 단체 룸 술집 그놈포차 경산",
+        "url": "https://blog.naver.com/yommyee/224487941795",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "단체 룸 술집 찾을 때 좋은 사동 맛집",
+        "url": "https://blog.naver.com/record-box/224481885944",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "경산 사동에서 늦게까지 분위기 좋게 술 한잔하기 좋은 곳 찾으신다면 추천드립니다",
+        "url": "https://blog.naver.com/rabbitism_93/224297874860",
+        "date": "2026-05-27",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 03:00 야외 자리도 있던데 저희는 날이 쌀쌀하기도 했어서 가게 안으로 들어갔습니다 날풀리면 야장 분위기 내기 좋을 것 같아요 저희는",
+        "url": "https://blog.naver.com/j202008/224230852537",
+        "date": "2026-03-26",
+        "src": "블로그"
+       },
+       {
+        "text": "곳이에요 그놈포차 경북 경산시 장산로 294 103호 010-****-**** ⏰5pm-3am 새벽까지 늦게하는 술집이라 다들",
+        "url": "https://blog.naver.com/countryside0721/224488262651",
+        "date": "2026-11-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "단체 모임까지",
+        "url": "https://blog.naver.com/edelweissjy/224478143827",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "#경산야장술집 #사동맛집 #단체룸술집 #그놈포차 #경산술집 #사동술집 #경산맛집 #야장감성 #닭목살소금구이 #순두부짬뽕탕 #회식장소 #단체모임…",
+        "url": "https://blog.naver.com/minmin5526/224355299498",
+        "date": "2026-07-23",
+        "src": "블로그"
+       },
+       {
+        "text": "딱다두빛랑입니다 요즘 경산 사동 술집 어디 갈지 검색만 며칠째 하는 분들 많으시죠 저도 단체 모임 장소 정하느라 한참 헤매다 그놈포차 사동점 …",
+        "url": "https://blog.naver.com/justdr_/224329915431",
+        "date": "2026-06-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "소주랑 같이 먹으면 시원하게 맛난 소주 먹을 수 있겠더라구요 분위기 안주 가성비까지 만족했던 그놈포차 경산 사동점",
+        "url": "https://blog.naver.com/rabbitism_93/224297874860",
+        "date": "2026-05-27",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴하게 배 터지기: 사동 맛집",
+        "url": "https://blog.naver.com/aoikumo-/224351391081",
+        "date": "2026-07-21",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비까지 고루 갖춘 감성술집을 찾고 계신다면 그놈포차 경산사동점 추천드려요",
+        "url": "https://blog.naver.com/chomijoa/224154889189",
+        "date": "2026-01-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "데이트는 물론 친구들과의 술자리",
+        "url": "https://blog.naver.com/edelweissjy/224478143827",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "추천드려요 #경산맛집 #경산술집 #경산사동맛집 #경산사동술집 #경산포차 #경산사동포차 #그놈포차 #그놈포차경산사동점 #경산안주맛집 #경산술집추…",
+        "url": "https://blog.naver.com/ranyomi/224388829561",
+        "date": "2026-08-24",
+        "src": "블로그"
+       },
+       {
+        "text": "그놈포차 경산 사동점 경북 경산시 장산로 294 103호 경북 경산시 사동 592-1 영업시간 17:00 ~ 03:00 예약문의 0507-13…",
+        "url": "https://blog.naver.com/neokill/224327733422",
+        "date": "2026-06-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 13,
+      "fit": 25,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p10541cp",
+    "name": "다이닝타몽 경산점",
+    "category": "술집>이자카야",
+    "address": "경상북도 경산시 압량읍 화랑로 288 1층 다이닝타몽 경산점",
+    "tel": "",
+    "link": "",
+    "lat": 35.84016,
+    "lng": 128.763286,
+    "dist": 995,
+    "desc": "",
+    "reviews": {
+     "blog": 76,
+     "cafe": 1,
+     "latest": "2026-11-12"
+    },
+    "studentPosts": 16,
+    "zone": "dong:압량읍",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 좋은 안주 경산 분위기 좋은 다이닝타몽 경산점",
+        "url": "https://blog.naver.com/cjy9523/224306335981",
+        "date": "2026-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "다이닝타몽 경산점 아늑한 분위기 다양한 안주 가성비 생맥주 경북 경산시 압량읍 화랑로 288 ⏰ 매일 17:00",
+        "url": "https://blog.naver.com/youanemone/224077802540",
+        "date": "2025-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "문어 요리와 사시미 등 탄탄한 안주 라인업과 생맥주 2500원으로 엄청난 가성비를 자랑하는 경산 이자카야 다이닝타몽을 소개해드겠습니다",
+        "url": "https://blog.naver.com/recording_nana/223980851419",
+        "date": "2025-08-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pohhzne",
+    "name": "낑깡",
+    "category": "술집>이자카야",
+    "address": "경상북도 경산시 청운1로 5 낑깡",
+    "tel": "",
+    "link": "https://www.instagram.com/kking_kkang_2yo",
+    "lat": 35.837681,
+    "lng": 128.751484,
+    "dist": 789,
+    "desc": "",
+    "reviews": {
+     "blog": 112721,
+     "cafe": 41218,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pcz1lqw",
+    "name": "수풀림 영대점",
+    "category": "술집>포장마차",
+    "address": "경상북도 경산시 대학로59길 7 2층 수풀림 영대점",
+    "tel": "",
+    "link": "",
+    "lat": 35.837832,
+    "lng": 128.753645,
+    "dist": 684,
+    "desc": "",
+    "reviews": {
+     "blog": 69,
+     "cafe": 5,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 7,
+    "zone": "st:영남대역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "2025년이 끝나기 전에 원화여고 친구들을 만나서 파티룸 잡고",
+        "url": "https://blog.naver.com/mjmjzer/224347936863",
+        "date": "2026-07-16",
+        "src": "블로그"
+       },
+       {
+        "text": "22 남 룸룸 (senseann) 2024",
+        "url": "https://cafe.naver.com/tourwisata/899",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1a6i9lv",
+    "name": "육회바른연어 영남대점",
+    "category": "술집>요리주점",
+    "address": "경상북도 경산시 대학로 291 가동 105호",
+    "tel": "",
+    "link": "https://yby.co.kr/",
+    "lat": 35.837191,
+    "lng": 128.753886,
+    "dist": 612,
+    "desc": "",
+    "reviews": {
+     "blog": 8,
+     "cafe": 0,
+     "latest": "2025-06-21"
+    },
+    "studentPosts": 1,
+    "zone": "st:영남대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 19,
+    "top": false
+   }
+  ]
+ }
+}

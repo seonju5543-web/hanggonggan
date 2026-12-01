@@ -242,6 +242,10 @@ const HERO_TILES = [
     svg: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h5l11-6.5v19L10 19H5a2 2 0 01-2-2v-2a2 2 0 012-2z" fill="#f08a3c"/><path d="M21 6.5v19" stroke="#c4651f" stroke-width="2.4" stroke-linecap="round"/><path d="M7.5 19l2 7.5h3.6L11.6 19z" fill="#8a4a1f"/><path d="M25 12.5c1.6.9 2.5 2.1 2.5 3.5s-.9 2.6-2.5 3.5" fill="none" stroke="#f1c56c" stroke-width="2" stroke-linecap="round"/><ellipse cx="8" cy="14.6" rx="2.2" ry="1" fill="#fff" opacity=".4"/></svg>' },
   { go: '공모전', name: '공모전', tone: 'violet', act: true,
     svg: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v7a7 7 0 01-14 0z" fill="#f1b03b"/><path d="M9 7.5H5.5a4 4 0 004 5M23 7.5h3.5a4 4 0 01-4 5" fill="none" stroke="#d9952a" stroke-width="2" stroke-linecap="round"/><rect x="14" y="18" width="4" height="5" fill="#d9952a"/><rect x="9.5" y="23" width="13" height="5" rx="1.5" fill="#7a5cc4"/><path d="M16 8.2l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg>' },
+  /* 학생지도 칸 (2026-11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고") — 누르면 지도 화면(campus-map.js openMapView).
+     🔴 스위치(map-config.js enabled)가 켜져 있고 그 학교 가게 파일이 있을 때만 그린다(renderHome · mapHomeReady) */
+  { go: 'map', name: '학교 주변', tone: 'green', map: true,
+    svg: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9l8-3 10 3 8-3v17l-8 3-10-3-8 3z" fill="#e3efd9"/><path d="M11 6v17M21 9v17" stroke="#b9d3a6" stroke-width="1.4"/><path d="M16 4.5c-3.6 0-6.3 2.7-6.3 6.2 0 4.4 6.3 11 6.3 11s6.3-6.6 6.3-11c0-3.5-2.7-6.2-6.3-6.2z" fill="#dd5d4b"/><circle cx="16" cy="10.6" r="2.5" fill="#fff"/></svg>' },
   { go: 'applications', name: '신청 내역', tone: 'gold',
     svg: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="19" height="25" rx="2.5" fill="#fff" stroke="#cfc6b6" stroke-width="1.2"/><path d="M9 9h11M9 13.5h11M9 18h7" stroke="#9db2d8" stroke-width="2" stroke-linecap="round"/><g transform="rotate(38 22 19)"><rect x="19.5" y="7" width="5" height="17" rx="1" fill="#f1b03b"/><rect x="19.5" y="7" width="5" height="3" fill="#e98c9b"/><path d="M19.5 24h5L22 28.5z" fill="#f2d7ae"/><path d="M21.3 27.1h1.4L22 28.5z" fill="#33231f"/></g></svg>' },
   /* 아래 칸들 (2026-11-21 개발자 지시 "게시요청 탭, 학교 홈 탭(학교 홈페이지 연결), 종정시 탭, e class 탭, 도서관 탭을 추가").
@@ -383,6 +387,18 @@ function attachPdfRowsHtml(sch, atts) {
   }).join('');
 }
 
+/* 6-2 — 목록에서 빠진 공고의 AI 질문 답(profile.lineAnswers)을 지운다(match-engine pruneLineAnswers · 2026-12-01). 담아 둔 공고·신청 내역의 공고는 남긴다.
+   기기 안 정리라 saveState({ local: true }) — 학생이 고친 것으로 찍지 않는다. 장학 목록(loadRegistered)과 활동 목록(loadActivities)이 제 몫만 부른다 */
+function pruneAiAnswers(liveIds, mine) {
+  if (typeof pruneLineAnswers !== 'function' || !state.profile || !state.profile.lineAnswers) return;
+  /* 남기는 공고 — 담아 둔 것 · 신청 내역 · 휴지통(30일 안에 되살리면 그 공고의 답도 그대로여야 한다) */
+  const keep = [...(state.saved || []).map((x) => x && x.id), ...(state.applications || []).map((a) => a && a.id), ...(state.trash || []).map((t) => t && t.app && t.app.id)];
+  const next = pruneLineAnswers(state.profile.lineAnswers, { live: liveIds, keep, mine });
+  if (next === state.profile.lineAnswers) return;
+  state.profile.lineAnswers = next;
+  saveState({ local: true });
+}
+
 function loadRegistered() {
   return Promise.all([
     fetch('data/registered.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
@@ -401,6 +417,7 @@ function loadRegistered() {
       registeredList = typeof publishedList === 'function' ? publishedList(d.items || [], cardRead, null, cardFixes) : (d.items || []).filter((s) => !s.paidGate);
       dataFetchedAt = new Date();
       attachPrepTemplates(registeredList);
+      pruneAiAnswers((d.items || []).map((s) => s && s.id), (id) => !String(id).startsWith('act:'));   // 목록에서 빠진 공고의 AI 질문 답 정리(거르기 전 원본 목록으로)
     })
     .catch(() => { if (appsData.registered !== 'ok') appsData.registered = 'fail'; /* 오프라인 등 — 신청 내역이 '못 받음'으로 말한다 */ })
     /* 🔴 **성공이든 실패든 여기를 지난다** — 못 받아 왔을 때도 화면을 한 번 다시 그려야

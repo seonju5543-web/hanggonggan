@@ -488,3 +488,11 @@ G-14 에서 숫자가 있는데 '모름'이던 자격 줄을 줄이고 남은 �
 
 관문: `test-collector.mjs` 「처지 요건」 절(국가장학금 6항목 · TRAIT_PAT 항목을 빼면 「예」·「아니요」 줄이, KOSAF_EXTRA 를 빼면 '승인 완료' 줄이 빨간불) ·
 정답표 P2(신청함)·P3(안 냄) · `verify-elig-ask.js` ⑧(항목이 뜨고 예/아니요가 위 자격 줄의 ✓·✕ 로 간다) · 화면 확인은 `what-shows.mjs --traits=kosafApplied:1`.
+
+## 14. AI 클릭 질문 — 엔진이 주제를 모르는 줄 (2026-11-30 개발자 지시 6-2)
+
+- 설계 `docs/designs/ai-click-questions.md` · 관문 `verify/ai-asks-gate.mjs`(test-collector 가 부른다) · 화면 `verify/verify-elig-ask.js` ⑫.
+- 6번 최종 검토 AI 가 카드 자격 줄마다 낸 질문(`cardRead.asks` · 받기 `collector/ai-asks.mjs`)을 **이 상자에** 함께 그린다(`app-sheet.js eligAiAsks`).
+  엔진이 판정한 줄·엔진이 묻는 줄(`askableFields`)에는 안 붙는다.
+- 판정은 공용 `lineVerdict` 한 곳(`match-engine.js aiAskVerdict`) — 엔진이 모름으로 둔 줄만 덮고, 제외 칸은 안 덮는다. 답은 `profile.lineAnswers[공고 id][aiLineKey(줄)]`(서버 사본에 안 실림).
+- 처지에 이은 질문(`fact: 'trait:<k>'`)은 따로 그리지 않는다 — 판정이 `lineVerdict` 를 거치므로 이 상자의 처지 예/아니요(탐침)가 앱 표준 문구로 묻는다. 엔진이 그 줄에서 처지를 알아봤으면(열린 목록 등) 처지 답으로 덮지 않는다.

@@ -1,7 +1,17 @@
 {
  "school": "연세대학교 미래캠퍼스",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "2026학년도 겨울 계절제 수업 등록 안내(학부/미래캠퍼스)",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944759/artclView.do",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-11-30"
+  },
   {
    "title": "일반공지 2026년 동계방학 교내/외 희망근로지 신청 안내(12/3~12/6) 신촌/국제",
    "url": "https://www.yonsei.ac.kr/bbs/wj/104/944745/artclView.do",
@@ -160,38 +170,6 @@
    "src": "83c7ba87",
    "foundAt": "2026-11-03",
    "desc": "안녕하세요 미래연구처 공동기기센터입니다 2026학년도 2학기 공동기기센터 새로운 신규장비가 도입되어 교내 학생(재학생 및 대학원생) 및 관련 연구자에게 기본 원리부터 운용에 대한 교육을 제공하여 연구와 교육의 질을…"
-  },
-  {
-   "title": "일반공지 2027-1학기 Residential Advisor(RA) 모집 안내(~11.15.) 신촌/국제",
-   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944527/artclView.do",
-   "postedAt": "2026-10-30",
-   "school": "연세대학교 미래캠퍼스",
-   "campus": "",
-   "src": "83c7ba87",
-   "foundAt": "2026-10-30",
-   "desc": "2027 학년도 1 학기 Residential College 의 핵심 역할을 수행할 영예로운 Residential Advisor (RA) 를 다음과 같이 모집합니다 ."
-  },
-  {
-   "title": "일반공지 2027-2 대비 해외 파견 프로그램 설명회 개최(~11/3) - 참여자 휘낭시에 증정 신촌/국제",
-   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944519/artclView.do",
-   "postedAt": "2026-10-30",
-   "kind": "행사",
-   "school": "연세대학교 미래캠퍼스",
-   "campus": "",
-   "src": "83c7ba87",
-   "foundAt": "2026-10-30",
-   "thumb": "data/news/img/7ed6cceaeefd8afd.webp",
-   "desc": "미래캠퍼스 국제교류원에서는 해외 파견 프로그램을 위한 별도의 브로셔가 마련되어 있지 않습니다 . 설명회에 참석이 어려운 학생은 , 국제교류원 홈페이지 ( 국제교류원 홈페이지 > 프로그램 > 해외 파견 프로그램 )…"
-  },
-  {
-   "title": "2027-1학기 행정 Residential Advisor(행정RA) 모집 안내(~11.22.) 모집",
-   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944528/artclView.do",
-   "postedAt": "2026-10-30",
-   "school": "연세대학교 미래캠퍼스",
-   "campus": "",
-   "src": "83c7ba87",
-   "foundAt": "2026-10-30",
-   "desc": "2027 학년도 1 학기 Residential College 의 핵심 역할을 수행할 영예로운 행정 Residential Advisor (행정RA) 를 다음과 같이 모집합니다 ."
   }
  ]
 }

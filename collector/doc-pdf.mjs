@@ -48,6 +48,11 @@ const FPG = await import('./form-pages.mjs');
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 export const OFFICE_DOC = /\.(hwp|hwpx|doc|docx)$/i;
+/* 원래 PDF — 층1·활동만(2026-11-30 개발자 제보 「공고 카드에서 pdf 파일 누르면 뒤로 안 가진다」). 학교 주소의 PDF 는 설치한 앱에서 폰의 바깥 창(왼쪽 위 X)으로 열려
+   돌아오지 못했다 — 우리 집 사본이면 앱 안 보기(pdf-view.js · 뒤로 단추)가 연다. 바꾸지도 자르지도 않고 받은 바이트 그대로 둔다(asIs · makeOne).
+   층2 PDF 는 이미 우리 집 사본(data/kosaf-files)이라 대상이 아니다.
+   ponytail: 5MB 넘는 PDF(form-pdf MAX_PDF_BYTES)는 「너무 큼」으로 사흘 쉬고 다시 받는다 — 지금 그런 첨부는 없다(최대 3.7MB · 11-30). 생기면 영구 건너뜀 표시를 단다 */
+export const ORIG_PDF = /\.pdf$/i;
 export const KEEP_MIN = 0.98;        // 원본 글자 중 PDF 에 남아야 하는 몫(개수 기준) — 신청서 사본 51개 실측은 전부 1(11-20)
 export const MIN_CHARS = 50;         // 이보다 원본 글자가 적으면 잴 수 없다(그림 문서) — 사본은 두고 리포트에 센다
 export const REST_DAYS = 3;          // 받기·변환에 실패한 첨부는 사흘 쉰다
@@ -67,19 +72,22 @@ export const RELAX_MAX_SEC = (2 * SOFFICE_TIMEOUT_MS + TEXT_TIMEOUT_MS) / 1000;
 export const BUDGET_SEC = Number(process.env.DOC_PDF_BUDGET_SEC || 240);
 const MAX_FETCH_BYTES = 15 * 1024 * 1024;
 
-/* 한 공고의 첨부 가운데 한글·워드인 것 — 본문 사진은 첨부가 아니다 · 아이콘 꼬리를 뗀 이름으로 한 번만 */
-function officeAtts(atts, { skipForm = false, isForm = () => false } = {}) {
+/* 한 공고의 첨부 가운데 한글·워드인 것(pdf: 원래 PDF 도) — 본문 사진은 첨부가 아니다 · 아이콘 꼬리를 뗀 이름으로 한 번만.
+   🔴 원래 PDF 는 한글·워드 **뒤에** 둔다(리뷰 2026-11-30) — 사본 파일 이름이 이 차례 번호(`<n>-…pdf`)라, 첨부 차례대로 끼우면 뒤의 한글 사본 번호가 밀려
+      멀쩡한 사본을 다시 받아 바꾸고(못 받으면 사라지고) 이름이 바뀐 사본 목록 때문에 6번(유료)이 그 공고를 다시 본다. 앱은 이름으로 짝지어 차례와 상관없다 */
+function officeAtts(atts, { skipForm = false, isForm = () => false, pdf = false } = {}) {
   const seen = new Set();
   const out = [];
+  const pdfs = [];
   for (const a of atts || []) {
     if (!a || a.bodyImage) continue;
     const nm = cleanAttachName(a.name);
-    if (!nm || seen.has(nm) || !OFFICE_DOC.test(nm)) continue;
+    if (!nm || seen.has(nm) || !(OFFICE_DOC.test(nm) || (pdf && ORIG_PDF.test(nm)))) continue;
     seen.add(nm);
     if (skipForm && isForm(a)) continue;   // 신청서는 form-pdf 몫 — 두 로봇이 같은 판정을 써야 한 파일에 주인이 하나다
-    out.push(a);
+    (OFFICE_DOC.test(nm) ? out : pdfs).push(a);
   }
-  return out;
+  return [...out, ...pdfs];
 }
 
 /** 바꿀 대상 — [{ id, pageUrl, files: [{ name, url } | { name, src }] }] (층1·활동은 받을 주소 · 층2는 저장소 사본).
@@ -92,7 +100,7 @@ export function pickDocTargets({ registered = [], activities = [], kosaf = [] } 
     if (!it || !it.id || it.program || it.hidden || !FP.isOpen(it, today)) continue;
     const r = roles[it.id] || {};
     const isForm = (a) => (r[a.name] ? r[a.name] === 'form' : !!isApplicationForm(a));
-    const files = officeAtts(it.attachments, { skipForm: true, isForm }).map((a) => ({ name: a.name, url: a.url || '' }));
+    const files = officeAtts(it.attachments, { skipForm: true, isForm, pdf: true }).map((a) => ({ name: a.name, url: a.url || '' }));
     if (files.length) out.push({ id: it.id, pageUrl: it.sourceUrl || it.url || '', files });
   }
   for (const k of kosaf) {
@@ -216,7 +224,7 @@ async function obtainSrc({ t, f, root, work, fetchImpl }) {
   if (buf.length < 1000 || buf.length > MAX_FETCH_BYTES) return { why: `크기 밖(${Math.round(buf.length / 1024)}KB)` };
   if (isHtmlPayload(buf)) return { why: '받은 것이 웹페이지(로그인·차단 화면일 수 있다)' };
   const ext = attachExt(f.name, buf);
-  if (!/^(hwp|hwpx|doc|docx)$/.test(ext)) return { why: `한글·워드가 아님(${ext})` };
+  if (!/^(hwp|hwpx|doc|docx|pdf)$/.test(ext)) return { why: `한글·워드·PDF 가 아님(${ext})` };
   const src = path.join(work, `src.${ext}`);
   fs.writeFileSync(src, buf);
   return { src };
@@ -267,7 +275,10 @@ async function makeOne({ t, f, file, root, outDir, today, fetchImpl, convert, re
     const ai = aiFor(srcHash);
     /* 🔴 받은 바이트에 AI 가 「통째로 신청 양식」이라 답했으면 바꾸지 않는다 — 받기 전에는 이름으로만 찾아서 놓친 답(자격 로봇이 받아 이름을 모르는 답) · 아래 runDocPdf 의 같은 줄 */
     if (ai && ai.role === 'form') return { ok: false, form: true, srcHash, why: 'AI: 통째로 신청 양식(신청서 칸의 사본이 맡는다)' };
-    const c = convertChecked({ src: got.src, work, name: f.name, convert, relax, origText, pdfText, mayRelax });
+    /* 원래 PDF(ORIG_PDF) — convertOne 은 PDF 를 확인(진짜 PDF · 크기)하고 복사만 한다 · 글자 대조·자르기는 없다(학생이 보던 그 파일 그대로) */
+    const asIs = /\.pdf$/i.test(got.src);
+    const c = asIs ? (() => { const out = path.join(work, 'out.pdf'); const r = convert(got.src, out, { name: f.name }); return r && r.ok ? { ok: true, pdf: out, r, ratio: null } : { ok: false, why: (r && r.why) || 'PDF 확인 실패' }; })()
+      : convertChecked({ src: got.src, work, name: f.name, convert, relax, origText, pdfText, mayRelax });
     if (!c.ok) return { ok: false, why: c.why };
     if (c.ratio != null && c.ratio < KEEP_MIN) return { ok: false, why: `글자 빠짐(${Math.floor(c.ratio * 100)}%)`, miss: missingLines(c.orig, c.text), later: !!c.later };
     const out = path.join(outDir, file);
@@ -277,13 +288,13 @@ async function makeOne({ t, f, file, root, outDir, today, fetchImpl, convert, re
     let cut = null;
     let range = null;
     let settled = false;   // AI 의 답대로 모양이 정해졌다 — 잘랐다 · 서식 쪽을 못 찾았다 · 첫 쪽부터 서식이다(자를 것이 없다)
-    try { range = cutRange(ai, cutSig(ai) ? startPage(c.pdf, ai.formStart) : null); cut = range ? cutPdf(c.pdf, range, out) : null; settled = !range || !!(cut && cut.ok); } catch { cut = null; }
+    if (!asIs) try { range = cutRange(ai, cutSig(ai) ? startPage(c.pdf, ai.formStart) : null); cut = range ? cutPdf(c.pdf, range, out) : null; settled = !range || !!(cut && cut.ok); } catch { cut = null; }
     if (!cut || !cut.ok) fs.copyFileSync(c.pdf, out);   // 임시 폴더와 저장소가 다른 디스크일 수 있어 옮기기(rename) 대신 복사
     const made = cut && cut.ok ? { pages: cut.pages, bytes: cut.bytes, cut: `1~${range[0][1]}쪽` } : { pages: c.r.pages, bytes: c.r.bytes };
     /* 판 번호(mk)는 이 판의 길을 끝까지 간 사본에만 — 예산이 모자라 다시 가지 못한 사본(later)은 안 적어 다음 실행이 다시 만든다.
        🔴 AI 의 답(ai)도 그 답대로 모양이 정해진 사본에만(settled · 리뷰 2026-11-23) — 쪽 도구가 없거나 넘어져 못 자른 통째 사본에 적으면 「그 답으로 만들었다」가 되어 영영 다시 자르지 않는다 */
     return { ok: true, entry: { file, name: f.name, ...made, fonts: FP.FONT_STAMP, kept: c.ratio == null ? null : Math.round(c.ratio * 1000) / 1000, ...(c.boxes ? { boxes: c.boxes } : {}), ...(c.later ? {} : { mk: MAKER }),
-      ...(cutSig(ai) && settled ? { ai: cutSig(ai) } : {}), ...(srcHash ? { srcHash } : {}), at: today } };
+      ...(cutSig(ai) && settled && !asIs ? { ai: cutSig(ai) } : {}), ...(asIs ? { asIs: true } : {}), ...(srcHash ? { srcHash } : {}), at: today } };
   } catch (e) {
     const why = [e && e.name, e && e.cause && (e.cause.code || e.cause.message), e && e.message].filter(Boolean).join(' · ').replace(/\s+/g, ' ').slice(0, 100);
     return { ok: false, why: `오류(${why || '알 수 없음'})` };
@@ -303,7 +314,7 @@ export function buildDocReport({ today, targets, done, failed, skipped, rested, 
   const L = [];
   const files = targets.reduce((n, t) => n + t.files.length, 0);
   L.push(`## 📄 공고문 → PDF 리포트 (${today})`, '');
-  L.push('마감 전 공고의 한글·워드 첨부(신청서 제외 · 층2 재단 공고문은 전부)를 글자 하나 안 바꾸고 PDF 로 바꿔 `data/docs-pdf/` 에 둡니다(마감 뒤 지움).');
+  L.push('마감 전 공고의 한글·워드 첨부(신청서 제외 · 층2 재단 공고문은 전부)를 글자 하나 안 바꾸고 PDF 로 바꿔(층1·활동의 원래 PDF 는 그대로 복사) `data/docs-pdf/` 에 둡니다(마감 뒤 지움).');
   L.push(`🔴 원본 한글·숫자의 ${Math.round(KEEP_MIN * 100)}% 이상이 PDF 에 남은 것만 둡니다(글자 대조) — 못 바꾸거나 빠진 것은 앱에 원본만 보입니다.`, '');
   L.push(`대상 공고 ${targets.length}건 · 파일 ${files}개 — 이번에 바꿈 ${done.length} · 이미 있어 건너뜀 ${skipped} · 못 바꿈 ${failed.length} · 쉬는 중 ${rested} · 대조 안 함 ${unchecked.length} · 마감 지나 지움 ${dropped.length}건${left.length ? ` · ⏰ 예산(${budgetSec}초)이 다 돼 남김 ${left.length}개(다음 실행이 잇는다)` : ''}`, '');
   /* 지금 앱에 나가는 사본 전체의 대조 분포 — 기준(KEEP_MIN)을 실데이터로 맞출 근거(설계 7절) */
@@ -390,7 +401,7 @@ export async function runDocPdf({ root, today, dry = false, budgetSec = BUDGET_S
       if ((aiFor(known) || {}).role === 'form') { asForm.push({ id: t.id, name: f.name }); continue; }
       /* 글자가 덜 남은 옛 사본(kept < 1)은 만드는 법이 바뀌면(MAKER) 한 번 다시 만든다 — 다 남은 사본·잴 수 없던 사본은 그대로.
          붙은 문서라는 AI 의 답이 새로 생기거나 바뀌면(서식이 시작되는 줄) 다시 만든다 — 읽는 글 쪽만 남기는 자리가 달라진다(cutSig) */
-      const same = have.find((h) => exists(h) && h.fonts === FP.FONT_STAMP && (h.kept == null || h.kept >= 1 || (h.mk || 1) === MAKER) && (h.ai || '') === cutSig(aiFor(h.srcHash)));
+      const same = have.find((h) => exists(h) && (h.asIs || h.fonts === FP.FONT_STAMP) && (h.kept == null || h.kept >= 1 || (h.mk || 1) === MAKER) && (h.asIs || (h.ai || '') === cutSig(aiFor(h.srcHash))));   // asIs(원래 PDF 그대로)는 자르지 않으니 AI 답과 상관없다 — 안 빼면 매일 다시 받는다
       if (same) { next.push(same); skipped += 1; continue; }
       const stale = have.find(exists);   // 글꼴 도장만 다르거나 글자가 덜 남은 옛 사본 — 새로 못 만들면 그대로 둔다(줄이 사라지지 않게)
       /* 🔴 최종 검토가 내린 사본의 표시(review)는 그 사본을 만든 AI 의 답(표시의 ai)이 그대로인 동안만 쉰다(리뷰 2026-11-23) — 6번이 갈라낸 자리가 틀렸다고 보고
@@ -408,7 +419,7 @@ export async function runDocPdf({ root, today, dry = false, budgetSec = BUDGET_S
         next.push(r.entry);
         delete index.tried[key];
         done.push({ id: t.id, name: f.name, boxes: r.entry.boxes || 0 });
-        if (r.entry.kept == null) unchecked.push({ id: t.id, name: f.name });
+        if (r.entry.kept == null && !r.entry.asIs) unchecked.push({ id: t.id, name: f.name });
       } else if (r.form) {
         index.tried[key] = { at: today, why: r.why, srcHash: r.srcHash, form: true };   // 받은 바이트로 안 답 — 다음 실행은 받지 않고 이 srcHash 로 알아본다(옛 사본은 싣지 않는다)
         asForm.push({ id: t.id, name: f.name });

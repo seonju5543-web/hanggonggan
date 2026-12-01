@@ -35,9 +35,11 @@ function loadActivities() {
   ])
     .then(([d, ar]) => {
       tidyData(d); tidyData(ar);   // 깨진 글자 씻기(2026-11-17) — 받는 순간 한 번
+      const rawActIds = d && Array.isArray(d.items) ? d.items.map((n) => n && `act:${n.url}`) : null;   // 거르기 전 목록 — AI 질문 답 정리에 쓴다(아래)
       if (d && Array.isArray(d.items)) d.items = typeof publishedActivities === 'function' ? publishedActivities(d.items, ar, undefined, { dropRe: SAYS_UNKNOWN, flat: noticeFlat, label: typeof nsLabel === 'function' ? nsLabel : undefined }) : d.items.filter((n) => !n.paidGate || n.paidOpen);
       liveActivities = d || liveActivities || { items: [], updatedAt: null };
       refreshActivitySnaps();
+      if (rawActIds && typeof pruneAiAnswers === 'function') pruneAiAnswers(rawActIds, (id) => String(id).startsWith('act:'));   // 목록에서 빠진 활동 글의 AI 질문 답 정리(app-live.js)
       fillInterestFields();   // 온보딩 관심 분야 칸 — 목록이 이제 왔다(고른 것은 지킨다)
       rerenderVisible();
     });
@@ -338,6 +340,64 @@ function activityLinkWhy(n, link) {
     : sourceLinkHintHtml(link);
 }
 /* 활동 시트의 검정 단추 하나 — 이름은 source-link.js 의 activityButton 자리(글 하나로 가는 주소만 「원문에서 신청하기 ↗」) · 안전하지 않은 주소면 안 그린다(href="" 는 앱 자신을 연다) */
+/* ── 대외활동 자체 제작 문서 (6-2 · 2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html) ──
+   6번 AI 가 짠 문서(cardRead.aiDoc)가 있고 **신청 양식 원본이 없는** 활동 글만 앱 지원문서를 가진다 — 그 글의 시트 맨 아래가 「신청 준비 시작」.
+   🔴 AI 문서가 없는 글은 지금 그대로(원문으로 가는 단추) — 장학금용 기본 문서를 활동 글에 붙이지 않는다(「이 장학금에 지원하는 동기」가 뜬다).
+   🔴 원본 양식이 있는 글은 「양식 채우기」 그대로(원칙 8-2) · 이미 쓴 문서가 있으면 원본이 나중에 생겨도 그 문서를 돌려준다(장학 formTplIdFor 의 written 과 같은 뜻) */
+function activityHasForm(n) {
+  if (!n || !n.id) return false;
+  const t = { id: n.id };   // 활동 글의 PDF 사본·빈칸 장부는 글 id(collector activityId)에 붙는다(activityFillTarget)
+  return !!((typeof formPdfsFor === 'function' && formPdfsFor(t).length) || (typeof formPagesFor === 'function' && formPagesFor(t).length)
+    || (n.attachments || []).some((a) => a && !a.bodyImage && typeof attIsForm === 'function' && attIsForm(t, a)));
+}
+/* 활동 글 → 장학 엔진 모양(문서가 있으면 prepFormId 까지) — findSch 가 act: id 를 이 함수로 찾는다. actFeed = 피드 모양 원본(신청 내역 사본에 같이 실려, 피드에서 내려간 뒤에도 시트가 열린다) */
+function activitySchFor(url) {
+  const n = activityItem(url);
+  if (!n) return null;
+  const sch = activityAsSch(n);
+  sch.actFeed = n;
+  /* 쓴 문서·쓰던 초안이 있으면 원본 양식이 나중에 생겨도(색인이 늦게 도착) 그 문서를 그대로 연다(리뷰 12-01 — 안 지키면 「이어서 쓰기」가 장학금용 「신청 준비」 시트로 샌다) */
+  const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
+  const written = (state.applications || []).some((a) => a.id === sch.id && a.formAns) || !!(draft && draft.form && draft.form.schId === sch.id);
+  if (sch.cardRead && sch.cardRead.aiDoc && (written || !activityHasForm(n)) && typeof attachPrepTemplate === 'function') attachPrepTemplate(sch);
+  return sch;
+}
+/* 시트 맨 아래 — 지원문서가 있으면 「신청 준비 시작」(시안 ①) · 다 썼으면 「작성한 양식 문서」 줄 + 원문으로 가는 단추(제출은 원문에서) · 그 밖에는 지금 그대로 */
+function activityApplyHtml(n) {
+  const sch = activitySchFor(n.url);
+  const tplId = sch && typeof formTplIdFor === 'function' ? formTplIdFor(sch, true) : null;
+  if (!tplId || !sch.prepFormId) return activityLinkHtml(n);
+  const app = (state.applications || []).find((a) => a.id === sch.id);
+  if (app && app.formAns && !app.pending) {
+    return `<div class="prep-file">
+        <span class="prep-file-name">작성한 양식 문서</span>
+        <span class="prep-file-acts">
+          <button class="link-btn" id="btn-form-print">PDF 저장</button>
+          <button class="link-btn" id="btn-form-edit">다시 작성</button>
+        </span>
+      </div>${activityLinkHtml(n)}`;
+  }
+  /* 마감이 지난 글은 새로 시작하지 않는다(장학 시트의 「마감된 장학금」 잠금과 같은 뜻) — 원문 단추로 물러선다 · 마감을 모르는 글은 연다 */
+  if (n.deadline && dday(n.deadline).days < 0) return activityLinkHtml(n);
+  return '<button class="btn btn-primary btn-lg" id="btn-act-apply">신청 준비 시작</button>';
+}
+function activityApplyWire(n) {
+  const sch = activitySchFor(n.url);
+  if (!sch) return;
+  const go = $('#detail-sheet #btn-act-apply');
+  if (go) go.addEventListener('click', () => applyTo(sch));
+  const app = (state.applications || []).find((a) => a.id === sch.id);
+  const tplId = typeof formTplIdFor === 'function' ? formTplIdFor(sch, true) : null;
+  const pr = $('#detail-sheet #btn-form-print'), ed = $('#detail-sheet #btn-form-edit');
+  if (!app || !app.formAns || !tplId) return;
+  if (pr) pr.addEventListener('click', () => printFormDoc(FORM_TEMPLATES[tplId], state.profile, app.formAns));
+  if (ed) ed.addEventListener('click', () => {
+    startFormFill(sch, { ans: app.formAns, quiet: true });
+    if (!formFill || formFill.schId !== sch.id) return;
+    formFill.ans = app.formAns; formFill.stage = 'preview'; renderFormFill();
+  });
+}
+
 function activityLinkHtml(n) {
   const link = sourceLink(n, 'activityButton');
   const href = safeUrl(link.href);
@@ -392,9 +452,10 @@ function openActivityDetail(url) {
       <h3 class="sheet-title">${esc(parts.title)}</h3>
       ${benefit && benefit.length <= 40 ? `<p class="sheet-amount">${esc(benefit)}</p>` : ''}
       ${sheetSectionsHtml({ sch, result, fit, fd, activity: n, noticeLines: activitySheetNotices(n) })}
-      ${activityLinkHtml(n)}
+      ${activityApplyHtml(n)}
     </div>`;
   openSheetShell();
+  activityApplyWire(n);   // 「신청 준비 시작」·「PDF 저장」·「다시 작성」(6-2 자체 제작 문서)
   /* 빈칸을 찾은 신청서 PDF 에만 「양식 채우기」(장학 시트와 같은 formfill.js · 2026-10-31 공동개발자 "공모전 신청 양식이 매우 미흡") */
   if (n.id && typeof attachFormFillButtons === 'function') attachFormFillButtons(activityFillTarget(n), $('#detail-sheet'));
   eligAskWire(sch, () => openActivityDetail(url));   // 묻기 상자 배선 — 다시 그릴 때 이 시트로 돌아온다

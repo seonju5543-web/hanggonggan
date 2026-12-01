@@ -862,6 +862,55 @@ function failInDoubt(text, c, p, ctx) {
 
 /* detail — 있으면 본 경로가 판정한 조건 수(total)와 맞은 조건 수(pass)를 적어 준다(적합도가 조건 단위로 세는 데 쓴다 · 2026-10-29).
    앞에서 돌아가는 갈래(표 칸·참고 줄·경우별·범위·묶음·묻지 않은 처지)는 적지 않는다 — 그때는 부르는 쪽이 줄 하나로 센다 */
+/* ── 6-2 AI 클릭 질문 (2026-11-30 개발자 지시 · 설계 docs/designs/ai-click-questions.md) ──
+   6번 최종 검토 AI 가 카드 자격 줄마다 낸 질문(cardRead.asks · collector/ai-asks.mjs 가 거른 것)에 학생이 답하면, **엔진이 「모름」으로 둔 줄만** 그 답으로 판정한다.
+   🔴 엔진이 ✓·✕ 를 낸 줄은 AI 답이 못 덮는다 · 제외 칸은 안 덮는다 · 「잘 모르겠어요」는 모름 — 틀린 미달은 못 받는 것보다 나쁘다(운영 원칙).
+   🔴 AI 답이 들어가는 자리는 **본 판정의 맨 끝 한 곳**이다(리뷰 2026-12-01 C1) — 조건을 다 보고도 모름에 그쳤고 어긋남(확신 낮은 것 포함)을 하나도 못 본 줄만.
+      그 위의 일부러 판정하지 않는 갈래(우대·이름 나열·참고 줄·남의 갈래 「신입생:」·「단, ○○은」 예외·묶음 공고·학년 갈래 의심·택1 묶음)는 AI 「아니요」로도 ✕ 가 되면 안 된다.
+   🔴 처지에 이은 질문(fact: 'trait:<k>')은 학생이 답한 처지 사실(p.traits[k])을 이 공고의 보기 표로 옮긴다 — 엔진이 그 줄에서 처지를 알아봤으면
+      (확신이 낮아 일부러 모름으로 둔 줄) 덮지 않는다. 답은 프로필에: 공고별 p.lineAnswers[공고 id][aiLineKey(줄)] = 보기 번호 · 처지는 p.traits.
+      🔴 답은 보기 **글자**로 둔다(보기 번호가 아니라 — 6번이 다시 돌아 보기 차례가 바뀌면 번호는 다른 뜻이 된다 · 글자가 없어지면 그 답은 안 쓴다).
+   관리자가 자격 줄을 고친 공고는 카드 자격이 화면에 안 쓰여(withCardRead · eligibility null) 질문도 안 쓴다. 관문 verify/ai-asks-gate.mjs */
+const aiLineKey = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();   // 로봇 collector/ai-asks.mjs normLine 과 같은 규칙(관문이 견준다)
+function aiAsksOf(cr) { return cr && Array.isArray(cr.eligibility) && Array.isArray(cr.asks) ? cr.asks : null; }
+function aiAskFor(sch, line) {
+  const asks = aiAsksOf(sch && sch.cardRead);
+  if (!asks) return null;
+  const k = aiLineKey(line);
+  return asks.find((a) => a && aiLineKey(a.line) === k) || null;
+}
+const AI_ASK_VERDICT = { yes: 'ok', no: 'no' };   // unknown·모르는 값은 모름(null)
+function aiAskVerdict(text, p, ctx, isExclude) {
+  if (isExclude || !p || !ctx || !ctx.asks) return null;
+  const k = aiLineKey(text);
+  const a = ctx.asks.find((x) => x && aiLineKey(x.line) === k);
+  if (!a || !Array.isArray(a.options)) return null;
+  let opt = null;
+  const m = /^trait:(.+)$/.exec(String(a.fact || ''));
+  if (m) {
+    if (PR.parseLine(PR.untag(text), false).conds.some((c) => c.kind === 'trait')) return null;
+    const v = (p.traits || {})[m[1]];
+    opt = v === true ? a.options.find((o) => o && o.label === '예') : v === false ? a.options.find((o) => o && o.label === '아니요') : null;
+  } else {
+    const lbl = ((p.lineAnswers || {})[ctx.id] || {})[k];
+    opt = typeof lbl === 'string' ? a.options.find((o) => o && o.label === lbl) || null : null;
+  }
+  return (opt && AI_ASK_VERDICT[opt.verdict]) || null;
+}
+/* 목록에서 빠진 공고(마감 지나 내려간 것)의 답을 지운다 — 안 지우면 기기에 끝없이 쌓인다(2026-12-01 개발자 지시).
+   live = 방금 받은 목록의 공고 id(🔴 거르기 전 원본 — 유료 결과 파일을 못 받은 날 숨겨진 공고의 답을 지우면 안 된다) · keep = 담아 둔 공고·신청 내역의 id ·
+   mine(id) = 이 목록이 맡는 id 인가(장학 목록은 act: 아닌 것 · 활동 목록은 act:). 지울 것이 없으면 **같은 물건**을 돌려준다(부르는 쪽이 저장하지 않게) */
+function pruneLineAnswers(answers, { live = [], keep = [], mine = () => true } = {}) {
+  if (!answers || typeof answers !== 'object') return answers;
+  /* 🔴 받은 목록이 비었으면 지우지 않는다(리뷰 2026-12-01) — 빈 파일·items 없는 응답을 「전부 내려갔다」로 읽으면 학생 답이 통째로 사라진다(기기에만 있어 되살릴 수 없다) */
+  if (!(live || []).filter(Boolean).length) return answers;
+  const stay = new Set([...live, ...keep]);
+  const drop = Object.keys(answers).filter((id) => mine(id) && !stay.has(id));
+  if (!drop.length) return answers;
+  const out = Object.assign({}, answers);
+  for (const id of drop) delete out[id];
+  return out;
+}
 function lineVerdict(text, p, isExclude, ctx, detail) {
   if (!p) return null;
   /* 🔴 **표의 한 칸만** 건너뛴다 (2026-09-12 · 노션 핵심-4). 예전에는 `gradOnly` 로
@@ -1001,7 +1050,9 @@ function lineVerdict(text, p, isExclude, ctx, detail) {
   }
   const use = dropUnchosenOrTraits(text, judged, isExclude);
   let passN = 0;
+  let anyFail = false;   // 어긋남을 하나라도 봤나(확신 낮은 것·의심으로 낮춘 것 포함) — 봤으면 AI 답으로 덮지 않는다(엔진이 일부러 모름으로 둔 줄)
   for (const [c, v0] of use) {
+    if (v0 === 'fail') anyFail = true;
     const v = v0 === 'fail' && failInDoubt(text, c, p, ctx) ? 'unknown' : v0;
     if (v === 'fail' && c.conf === PR.HIGH) return 'no';
     /* 🔴 확신이 낮은 미달은 **사라지는 게 아니라 '모른다'** 다 (2026-08-30 개발자 지적:
@@ -1013,9 +1064,10 @@ function lineVerdict(text, p, isExclude, ctx, detail) {
     else if (v === 'unknown') unknown = true;
   }
   /* 프로필에 칸이 없는 처지를 물은 줄이면 충족이라고 말하지 않는다 (parse-requirements 참조) — 맞은 조건도 점수에 넣지 않는다(틀린 안심) */
-  if (seen === 'ok' && PR.unaskedAttr(text, conds, p)) return null;
+  if (seen === 'ok' && PR.unaskedAttr(text, conds, p)) return anyFail ? null : aiAskVerdict(text, p, ctx, isExclude);
   if (detail) { detail.total = use.length; detail.pass = passN; }
-  return unknown ? null : seen;
+  if (!unknown && seen) return seen;
+  return anyFail ? null : aiAskVerdict(text, p, ctx, isExclude);   // 6-2 — 모름에 그친 줄만 학생의 AI 질문 답으로(없으면 null)
 }
 
 /* 공고 단위로만 알 수 있는 것 — 줄 하나만 봐서는 판단할 수 없다. 퍼센트와 ✓/✗가
@@ -1088,7 +1140,8 @@ function noticeCtx(sch) {
      성적 줄 미달은 다른 갈래(대회 입상)로 될 수 있어 모름이다(lineVerdict · 전엔 평점 2.9 학생 ✕). 성적 ✓ 는 그대로 */
   const whoLines = (sch && sch.kosafWhoLines) || [];
   const gradeAlt = [...lines, ...whoLines].some((l) => GRADE_ALT_MARK.test(PR.untag(String(l || ''))));
-  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt };
+  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt,
+    id: sch && sch.id, asks: aiAsksOf(sch && sch.cardRead) };   // 6-2 AI 클릭 질문(lineVerdict 가 모름 줄만 덮는다)
 }
 const GRADE_ALT_MARK = /성적\s?기준\s?(?:과|와)?\s?(?:[^.]{0,30}?\s)?중\s?택\s?(?:1|일|하나)|(?:또는|이거나)\s?(?:학업\s?)?성적/;
 
@@ -2631,7 +2684,7 @@ if (typeof module !== 'undefined' && module.exports) {
                      RESIDENCE_SPANS, residenceSpan,
                      joinSpacedSyllables, decodeEntities, looksFragment,
                      scopedToProfile, inSchoolsAny, notStale, STALE_DAYS, feedOnlyFormal, feedOnlyBoardRows,
-                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber,
+                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber, aiLineKey, aiAskFor, aiAskVerdict, pruneLineAnswers,
                      REQ_SIGNAL, NOT_A_REQUIREMENT, EXCLUDE_LINE, HARD_THRESHOLD,
                      noticeForProfile, activityForProfile, taggedSchool, SHARED_BOARD_BRANCH, SERVED_SCHOOLS,
                      noticeKind, NOTICE_CAMPUS_MARK, OWN_PROGRAMS,

@@ -1,7 +1,83 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "공과대학(산업공학과) 박사 후 연구원(연구원) 채용 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142489&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-01",
+   "desc": "시스템경영공학과_산업공학과 학과사무실 성균관대학교 산업공학과에서 아래와 같이 박사후연구원(Post-Doc), 또는 선임 연구원을 선발할 예정입니다. 관심 있는 분들의 많은 지원 바랍니다."
+  },
+  {
+   "title": "[인권센터] 2026 외국인 유학생 인권 실태조사(2026 Human Rights Survey for International Students)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142483&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-01",
+   "desc": "(※ 본 내용은 외국인 유학생을 대상으로 메일로 안내될 예정입니다.) 안녕하세요, 성균관대학교 인권센터입니다."
+  },
+  {
+   "title": "[바이오융합연계전공] 복수전공 학생 모집 (2026.12.21.(월) ~ 12.29.(화))",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142470&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-01",
+   "desc": "2027학년도 1학기 '바이오융합연계전공' 학생을 아래와 같이 모집하오니, 복수전공을 희망하는 학생들의 많은 신청 바랍니다."
+  },
+  {
+   "title": "[학생성공센터 대학원] Mental Care 프로그램(멘탈 오케스트라) 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142482&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/dad2739ae65bee8c.webp",
+   "desc": "안녕하세요. 학생성공센터에서 Mental Care 프로그램을 개최합니다. 자연과학캠퍼스에서 진행되오니 많은 참여 부탁드립니다."
+  },
+  {
+   "title": "[채용/모집] [기간 연장] [바이오특성화사업단] 산학교수 채용(~ 26.12.4)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142237&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-01",
+   "desc": "산학교수 채용 안내 성균관대학교 바이오특성화사업단(단장: 생명과학과 이상호 교수)은 정부의 바이오 분야 특성화대학재정지원사업의 지원으로 바이오융합연계전공을 개설하여 바이오로직스(단백질의약품)의 생산 및 제조 분야에…"
+  },
+  {
+   "title": "2027-1학기 인공지능학과 학부대학원연계과정 대상 진학설명회 개최 안내(12/2 수, 17:00 온라인 Zoom)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142462&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "kind": "행사",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/c9c6705a84256051.webp"
+  },
+  {
+   "title": "[선착순] 온라인 실험 모집 (보상 5,000원) | 생성형 AI와 상호작용 연구",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142461&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-30",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/3c3afb1d70e8b384.webp",
+   "desc": "안녕하세요, 생성형 AI와의 상호작용 과정에서 나타나는 사용자 경험과 공동 의사결정 과정을 알아보기 위한 온라인 실험 참가자를 모집합니다."
+  },
   {
    "title": "2026학년도 국제동계학기(WISE) 기숙사 조교(HA) 추가 모집 안내",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142441&article.offset=0&articleLimit=10",
@@ -359,83 +435,6 @@
    "foundAt": "2026-11-18",
    "thumb": "data/news/img/61c15d79e7b0afec.webp",
    "desc": "- 본채용은 마감되었습니다. 신청해 주셔서 감사합니다. 학부대학에서 주최하는 제16회 성균토론대회 진행요원을 모집합니다."
-  },
-  {
-   "title": "[기계기술연구소] 행정조교 채용 공고 (~11/25,목)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142095&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-18",
-   "desc": "성균관대학교 기계기술연구소 행정조교를 아래와 같이 모집하오니 많은 관심과 지원을 바랍니다."
-  },
-  {
-   "title": "카운슬링센터 촉탁직원(연구원) 채용",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142083&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-18",
-   "desc": "우리 대학 카운슬링센터에 근무할 촉탁직원(연구원)을 아래와 같이 채용합니다."
-  },
-  {
-   "title": "[마감] IBS 뇌과학이미징연구단 행정직원 채용 공고",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=141591&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-18",
-   "desc": "성균관대학교 뇌과학이미징연구단(IBS-CNIR)에서 연구단의 행정업무를 함께 수행할 성실하고 역량 있는 행정직원을 모집합니다. 관심 있는 분들의 많은 지원 바랍니다."
-  },
-  {
-   "title": "[대학원팀] 4단계 BK21 대학원혁신지원사업 사업추진관리 자체직원 채용 공고",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142085&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-18",
-   "desc": "안녕하세요. 성균관대학교 대학원팀입니다. 성균관대학교 대학원혁신사업을 함께 추진할 자체계약직원을 아래와 같이 모집하오니 많은 지원 바랍니다."
-  },
-  {
-   "title": "2027학년도 수강신청 일정 안내 *사전수강신청 첨부파일 필독*",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142080&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "kind": "학사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-18",
-   "desc": "선착순 수강신청 1일 2개 학년 병행 시행(시작 시간10시, 14시 분리 운영)"
-  },
-  {
-   "title": "2026학년도 겨울 계절수업 안내 (학부생)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142079&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "kind": "학사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-18"
-  },
-  {
-   "title": "★대한민국 행정·정책 전문가★ 국정전문대학원 2차 입학설명회 및 2027학년도 전기 수시전형 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142071&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-17",
-   "kind": "행사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-17",
-   "thumb": "data/news/img/c1f7aa63f2922965.webp",
-   "desc": "성균관대학교 국정전문대학원은 대한민국을 선도하는 정책 전문가와 공공 리더 양성 기관으로, 국내외 공공행정, 정책학 등 다양한 분야에서 이론과 실무를 아우르는 교육과정을 제공하고 있습니다."
   }
  ]
 }

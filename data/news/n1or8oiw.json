@@ -1,7 +1,29 @@
 {
  "school": "동국대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "2026학년도(제32회) 동대문학상 심사 결과 및 작품 공고",
+   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26767173",
+   "postedAt": "2026-11-30",
+   "postId": "26767173",
+   "school": "동국대학교",
+   "campus": "",
+   "src": "d521f12e",
+   "foundAt": "2026-12-01",
+   "desc": "2026학년도(제32회) 동대문학상에 보여주신 관심에 감사드리며 동대문학상 심사 결과와 작품을 공고합니다. * 심사위원회 특별언급 작품은 작품 보기에서 확인하실 수 있습니다."
+  },
+  {
+   "title": "주요 정보시스템 다중인증(MFA) 적용 확대 추진",
+   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26767161",
+   "postedAt": "2026-11-30",
+   "postId": "26767161",
+   "school": "동국대학교",
+   "campus": "",
+   "src": "d521f12e",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/ef036e1fcec142f2.webp"
+  },
   {
    "title": "법인수익사업체 회사분할에 따른 구주권 제출 공고",
    "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26767086",
@@ -324,19 +346,6 @@
    "src": "d521f12e",
    "foundAt": "2026-11-02",
    "desc": "* 참사람사회공헌센터 홈페이지 공지사항에 게시된 참여학생 후기 모음집을 참고하시어 많은 관심 바랍니다. 동국대학교 참사람사회공헌센터 > 게시판 > 공지사항"
-  },
-  {
-   "title": "AI 리터러시 공통교양 교과목 개발 교원 공모",
-   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766813",
-   "postedAt": "2026-10-30",
-   "postId": "26766813",
-   "kind": "학사",
-   "school": "동국대학교",
-   "campus": "",
-   "src": "d521f12e",
-   "foundAt": "2026-10-30",
-   "thumb": "data/news/img/260eb6f7cc533563.webp",
-   "desc": "동국대학교에서는 급변하는 인공지능(AI) 기술 환경과 고등교육 혁신 요구에 맞춰 2027학년도 신입생부터 적용되는 모든 재학생이 갖추어야 할 'AI 리터러시 공통교양 교육과정'을 개발하였습니다."
   }
  ]
 }

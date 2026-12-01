@@ -1,0 +1,2630 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "연세대학교 미래캠퍼스",
+ "key": "n1if6uwu",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "연세대학교 미래캠퍼스",
+  "address": "강원특별자치도 원주시 흥업면 연세대길 1",
+  "lat": 37.280875,
+  "lng": 127.901
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 37.280875,
+   "lng": 127.901,
+   "dist": 0
+  },
+  {
+   "id": "dong:흥업면",
+   "name": "흥업면 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 13,
+  "food": 29,
+  "bar": 11
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "pf8w7qf",
+    "name": "계절소리",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 원주시 흥업면 흥대길 76-5",
+    "tel": "",
+    "link": "https://www.instagram.com/gyejeol_.sori?igsh=aXM2Nzd6NnkyaTB5&utm_source=qr",
+    "lat": 37.296807,
+    "lng": 127.908099,
+    "dist": 1880,
+    "desc": "",
+    "reviews": {
+     "blog": 530,
+     "cafe": 57,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "원주 한라대 근처 조용한 카페 추천",
+        "url": "https://blog.naver.com/jona4018/224489480621",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "원주 흥업면 대안리 숲속에 조용히 둥지를 튼 ‘터득골북샵’은 책방",
+        "url": "https://blog.naver.com/ddangozip/224434321249",
+        "date": "2026-10-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "사계절을 한눈에 다 볼 수 있어요 옥상에도 이런 넓고 멋진 공간이~❤️ 봄 여름 가을에 오시면 따뜻한",
+        "url": "https://blog.naver.com/sasimiqoo/224495923399",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "계절소리 넓고 쾌적한 공간에서 여유롭게 즐기는 원주 카페 강원특별자치도 원주시 흥업면 흥대길 76-5 https://cafe",
+        "url": "https://cafe.naver.com/cafeflex/51867",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "넓은 실내와 단체석",
+        "url": "https://blog.naver.com/jye_0721/224357251011",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "이름도 예쁜 뷰좋은카페 이번엔 혼자 왔는 데 다음엔 남편이나 지인들과 오려고 한다 ㅎㅎ 단체로 오거나 날씨좋은 여름 힐링하러 오기 좋은 곳 계…",
+        "url": "https://blog.naver.com/fklir/224345051596",
+        "date": "2026-07-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 32,
+      "fit": 13,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "pq102r1",
+    "name": "카페투파인",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 원주시 흥업면 흥대길 66-35 카페투파인",
+    "tel": "",
+    "link": "https://www.instagram.com/bakerycafe_twopine",
+    "lat": 37.298682,
+    "lng": 127.908594,
+    "dist": 2091,
+    "desc": "",
+    "reviews": {
+     "blog": 144,
+     "cafe": 1,
+     "latest": "2026-11-09"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "드실거예요 카페투파인 강원 원주시 흥업면 흥대길 66-35 (강원 원주시 흥업면 흥업리 1020-10) 영업시간 10:00 ~ 21:00 20…",
+        "url": "https://blog.naver.com/34mango/224333137093",
+        "date": "2026-07-01",
+        "src": "블로그"
+       },
+       {
+        "text": "21:00 (라스트오더20:00) 격주 화요일 휴무 원주에서 조용하게 풍경을 바라보며",
+        "url": "https://blog.naver.com/hahahohoggadda/224332363165",
+        "date": "2026-06-30",
+        "src": "블로그"
+       },
+       {
+        "text": "근처 한라대 학생분들 한적하고 조용하게 자연을 즐기면서 공부 하실 수 있으니",
+        "url": "https://blog.naver.com/bagimoms/224218908955",
+        "date": "2026-03-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "원주 흥업 카페 투파인｜ 디저트가 맛있는 넓은 카페 추천",
+        "url": "https://blog.naver.com/unbound_bookclub/224275790803",
+        "date": "2026-05-05",
+        "src": "블로그"
+       },
+       {
+        "text": "커피 디저트 맛집",
+        "url": "https://blog.naver.com/gksrmf521/224268324998",
+        "date": "2026-04-28",
+        "src": "블로그"
+       },
+       {
+        "text": "커피 맛집 디저트 맛집 뷰 맛집 강원도 원주대형카페 ‘카페투파인",
+        "url": "https://blog.naver.com/pongpang_201/224329923638",
+        "date": "2026-06-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "완비 #원주대형카페 #원주디저트 #원주디저트카페 #한라대카페 #한라대예쁜카페 #카페투파인 #원주카페 #원주카페추천 #원주뷰카페 #원주감성카페 …",
+        "url": "https://blog.naver.com/again024/224355853072",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "원주 외곽에 있어서 주말 데이트 장소로",
+        "url": "https://blog.naver.com/rokafkshun/224302678425",
+        "date": "2026-06-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 22,
+      "fit": 17,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pmohc8f",
+    "name": "파인",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 원주시 흥업면 대안로 667-4",
+    "tel": "",
+    "link": "",
+    "lat": 37.280605,
+    "lng": 127.877068,
+    "dist": 2118,
+    "desc": "",
+    "reviews": {
+     "blog": 759,
+     "cafe": 108,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "완비 #원주대형카페 #원주디저트 #원주디저트카페 #한라대카페 #한라대예쁜카페 #카페투파인 #원주카페 #원주카페추천 #원주뷰카페 #원주감성카페 …",
+        "url": "https://blog.naver.com/again024/224355853072",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "[2026-09-09 9:28] [요약: 러시아-우크라이나 분쟁에 대한 최근 24시간 상황 업데이트 (9월 9일)] 갈등",
+        "url": "https://blog.naver.com/takechanceandfortune/224406893557",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "2017년 1월 정기 업데이트 시행안내",
+        "url": "https://cafe.naver.com/atlan3d/48480",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1c4mk6",
+    "name": "달항아리",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 원주시 흥업면 매지회촌길 102-1 달항아리",
+    "tel": "",
+    "link": "https://www.instagram.com/dalhangari_dessert",
+    "lat": 37.255264,
+    "lng": 127.909906,
+    "dist": 2955,
+    "desc": "",
+    "reviews": {
+     "blog": 273,
+     "cafe": 26,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "자연과 함께하는 아늑한 분위기의 카페인데 한적한 시골 마을에 위치해 있어서 조용하고 편안한 시간을 보낼 수 있었어요",
+        "url": "https://blog.naver.com/hooitt/223795602279",
+        "date": "2025-03-14",
+        "src": "블로그"
+       },
+       {
+        "text": "전통과 자연광을 품은 카페 달항아리는 여유로운 이동 동선과 조용한 분위기로 연인들의 발길을 모으고 있다",
+        "url": "https://cafe.naver.com/yeodampress/10677",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "원주 한옥 카페 :: 시골갬성 커피 디저트 맛집 달항아리",
+        "url": "https://blog.naver.com/xxeunbeexx/224405942725",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기좋은카페 #달항아리 #흥업면맛집 #흥업면 #흥업면카페 #드립커피맛집 #케이크맛집 #디저트맛집",
+        "url": "https://blog.naver.com/suluv_/224084595787",
+        "date": "2025-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "충주데이트 드라이브 원주 흥업 매지리 카페 달항아리",
+        "url": "https://blog.naver.com/ddochi087/223646983582",
+        "date": "2024-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "전통과 자연광을 품은 카페 달항아리는 여유로운 이동 동선과 조용한 분위기로 연인들의 발길을 모으고 있다",
+        "url": "https://cafe.naver.com/yeodampress/10677",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 24,
+      "fit": 17,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1wnve6m",
+    "name": "카페 고래호수",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 원주시 흥업면 대안로 678 카페고래호수",
+    "tel": "",
+    "link": "https://www.instagram.com/goraehosu",
+    "lat": 37.279952,
+    "lng": 127.878402,
+    "dist": 2002,
+    "desc": "",
+    "reviews": {
+     "blog": 439,
+     "cafe": 29,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "즐겨보세요~~ ☕️ #원주카페 #원주대형카페 #원주카페추천 #원주호수뷰카페 #원주베이커리카페 #원주드라이브카페 #원주데이트코스 #원주가볼만한곳…",
+        "url": "https://blog.naver.com/seowonyyy/224486278265",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "#해시태그 #원주카페 #원주대형카페 #원주고래호수 #카페고래호수 #원주호수뷰카페 #원주뷰맛집 #원주베이커리카페 #원주가볼만한곳 #원주데이트 #…",
+        "url": "https://blog.naver.com/lovefood23/224480787374",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트 가려구요",
+        "url": "https://cafe.naver.com/yeojumam/610943",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "강원도 원주 흥업면에 위치한 카페 고래호수는 흥업면 대안저수지 옆에 위치한 호숫가 카페인데 넓은 공간과 탁 트인 전망을 갖추고 있어서 야외 대…",
+        "url": "https://blog.naver.com/3_kim_3/224462328139",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "기타 사진 및 총평 : 친정갔다가 다녀왔어요 넓고 호수도 있어서 좋아여",
+        "url": "https://cafe.naver.com/momsuda/1296739",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 30,
+      "fit": 6,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "pfwsrgf",
+    "name": "터득골북샵",
+    "category": "카페,디저트>북카페",
+    "address": "강원특별자치도 원주시 흥업면 대안로 511-42 터득골북샵",
+    "tel": "",
+    "link": "https://www.instagram.com/tudeukgol_bookshop/",
+    "lat": 37.267934,
+    "lng": 127.872102,
+    "dist": 2934,
+    "desc": "",
+    "reviews": {
+     "blog": 324,
+     "cafe": 22,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 7,
+      "q": [
+       {
+        "text": "원주 흥업면 대안리 숲속에 조용히 둥지를 튼 ‘터득골북샵’은 책방 순례를 즐기는 이들 사이에서",
+        "url": "https://blog.naver.com/ddangozip/224434321249",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "원주 조용한 카페",
+        "url": "https://blog.naver.com/greenstar719/224463791101",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "조용한음악이 흐르는 터득골북샵 숲속에 감춰진 아늑한 공간 외진 산길을 따라",
+        "url": "https://blog.naver.com/alice-inwonder/224380379920",
+        "date": "2026-08-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "원주힐링카페 #원주가볼만한곳 #원주데이트 #원주숲카페 #흥업카페 #원주여행 #강원도카페 #북카페추천",
+        "url": "https://blog.naver.com/libeyoung1/224298091010",
+        "date": "2026-05-27",
+        "src": "블로그"
+       },
+       {
+        "text": "원주갈만한곳 #원주데이트 #원주데이트추천 #원주이색데이트 #원주흥업 #원주흥업맛집 #원주힐링",
+        "url": "https://blog.naver.com/littlehan84/224106516202",
+        "date": "2025-12-11",
+        "src": "블로그"
+       },
+       {
+        "text": "원주 카페 힐링 그자체 '터득골북샵' 탁트인 뷰와 힐링하기 좋은 북카페 데이트코스 추천 ⏰ 영업시간: 목-일 11시-18시 ※ 월-수 휴무 주…",
+        "url": "https://blog.naver.com/1988gk/224200906268",
+        "date": "2026-03-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "조용하고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 27,
+      "fit": 10,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1c2m69m",
+    "name": "뚜레쥬르 원주연세대점",
+    "category": "카페,디저트>베이커리",
+    "address": "강원특별자치도 원주시 흥업면 연세대길 1",
+    "tel": "",
+    "link": "https://www.tlj.co.kr",
+    "lat": 37.277143,
+    "lng": 127.90256,
+    "dist": 437,
+    "desc": "",
+    "reviews": {
+     "blog": 16,
+     "cafe": 4,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 5,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1t03ub4",
+    "name": "카페mani",
+    "category": "브런치카페",
+    "address": "강원특별자치도 원주시 흥업면 대안로 484",
+    "tel": "",
+    "link": "https://www.instagram.com/cafemani__/",
+    "lat": 37.264709,
+    "lng": 127.874975,
+    "dist": 2921,
+    "desc": "",
+    "reviews": {
+     "blog": 71,
+     "cafe": 0,
+     "latest": "2026-11-02"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "원주 브런치 카페｜넓고 분위기 좋은흥업 카페mani",
+        "url": "https://blog.naver.com/kim_naeun01/224462393960",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "주차장도 넓어서 좋았고 예쁜 소품들과 빈티지한 인테리어가 감성이 가득했던 곳이다",
+        "url": "https://blog.naver.com/jye_0721/224366326447",
+        "date": "2026-08-03",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 19,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1l9e0c",
+    "name": "이디야커피 원주흥업점",
+    "category": "카페,디저트>카페",
+    "address": "강원특별자치도 원주시 흥업면 남원로 85",
+    "tel": "",
+    "link": "https://blog.naver.com/ediya-coffee",
+    "lat": 37.303718,
+    "lng": 127.920055,
+    "dist": 3048,
+    "desc": "",
+    "reviews": {
+     "blog": 56,
+     "cafe": 10,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "원주 흥업 가성비 점심 맛집",
+        "url": "https://blog.naver.com/walk_in_nature/224107024220",
+        "date": "2025-12-18",
+        "src": "블로그"
+       },
+       {
+        "text": "여기는 근처에 대학교가 3개가 있어 많은 사람들이 저렴한 가격으로 맛있는 커피를 즐길 수 있는 곳입니다",
+        "url": "https://blog.naver.com/chopaul11/221000348779",
+        "date": "2017-05-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 16,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1tpsrxf",
+    "name": "카페딕셔너리 연세대 정의관점",
+    "category": "음식점>카페,디저트>카페",
+    "address": "강원특별자치도 원주시 흥업면 연세대길 1 정의관 2층 카페딕셔너리",
+    "tel": "",
+    "link": "",
+    "lat": 37.280457,
+    "lng": 127.900292,
+    "dist": 78,
+    "desc": "",
+    "reviews": {
+     "blog": 5,
+     "cafe": 1,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pipr6mg",
+    "name": "셀렉토커피 원주흥업점",
+    "category": "카페,디저트>카페",
+    "address": "강원특별자치도 원주시 흥업면 울업2길 1",
+    "tel": "",
+    "link": "http://www.selecto.co.kr",
+    "lat": 37.302008,
+    "lng": 127.920056,
+    "dist": 2892,
+    "desc": "",
+    "reviews": {
+     "blog": 16,
+     "cafe": 1,
+     "latest": "2026-09-09"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1jikz00",
+    "name": "두드림 스터디 카페 흥업점",
+    "category": "스터디카페",
+    "address": "강원특별자치도 원주시 흥업면 남원로 76",
+    "tel": "",
+    "link": "",
+    "lat": 37.302841,
+    "lng": 127.920317,
+    "dist": 2981,
+    "desc": "",
+    "reviews": {
+     "blog": 9,
+     "cafe": 5,
+     "latest": "2026-10-25"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 21,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p132h9g1",
+    "name": "메가MGC커피 원주흥업사거리점",
+    "category": "카페,디저트>카페",
+    "address": "강원특별자치도 원주시 흥업면 남원로 78",
+    "tel": "",
+    "link": "",
+    "lat": 37.302992,
+    "lng": 127.920282,
+    "dist": 2993,
+    "desc": "",
+    "reviews": {
+     "blog": 7,
+     "cafe": 1,
+     "latest": "2022-12-13"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 9,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 1
+     }
+    },
+    "rank": 13,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "pwlg3vm",
+    "name": "한밥",
+    "category": "한식>백반,가정식",
+    "address": "강원특별자치도 원주시 흥업면 한라대길 28",
+    "tel": "",
+    "link": "",
+    "lat": 37.302992,
+    "lng": 127.907488,
+    "dist": 2525,
+    "desc": "",
+    "reviews": {
+     "blog": 4685,
+     "cafe": 428,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "오늘은 원주 흥업에서 정겨운 노포 감성과 함께 건강하고 푸짐한 한 끼를 즐길 수 있는 '고향보리밥' 방문 후기를 가져왔습니다",
+        "url": "https://blog.naver.com/csh9137/224415372192",
+        "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 한 상을 받을 수 있을까 싶은 곳‼️ 흥업식당 위치 및 주차 위치: 강원 원주시 흥업면 남원로 20 흥업식당 주차: 별도 주차장은",
+        "url": "https://blog.naver.com/yjy917_/224426266135",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "엔흥업 하나로마트 주변좋 은 점푸짐하게 나오는 나물위 치흥업 하나로마트 주변 흥업에서 손 꼽히는",
+        "url": "https://cafe.naver.com/mjmjyogy/44638",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학생들이 감자탕에 소주한잔하면서 ai안경얘기많이하네요",
+        "url": "https://blog.naver.com/mandumukja3/224488863803",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생에게 수업도 중요하지만 밥 이 제일 중요하잖아요",
+        "url": "https://cafe.naver.com/mryonsei/2809",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 34,
+      "fit": 10,
+      "student": 9,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1ecae5m",
+    "name": "고향보리밥",
+    "category": "한식>보리밥",
+    "address": "강원특별자치도 원주시 흥업면 남원로 69-1",
+    "tel": "",
+    "link": "",
+    "lat": 37.302462,
+    "lng": 127.919675,
+    "dist": 2914,
+    "desc": "",
+    "reviews": {
+     "blog": 217,
+     "cafe": 32,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 2,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "원주 흥업면 부모님 모시고 가기 좋고 가성비 좋은 노포 맛집 ‘고",
+        "url": "https://blog.naver.com/meok_bong/224459458268",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#고향보리밥 #원주맛집 #흥업맛집 #쌈밥맛집 #삼겹살 #쌈밥집 #삼겹살쌈밥 #보리밥 #비빔밥 #강된장 #가성비 #한식맛집 #소주 #맥주 #막걸리",
+        "url": "https://blog.naver.com/hong_yon_super/224176069487",
+        "date": "2026-02-08",
+        "src": "블로그"
+       },
+       {
+        "text": "#원주맛집 #원주고향보리밥 #고향보리밥 #원주보리밥맛집 #원주점심맛집 #원주가성비 #원주가성비맛집 #흥업맛집 #원주흥업맛집",
+        "url": "https://blog.naver.com/ingyomi__/224143536939",
+        "date": "2026-01-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[원주] 고향보리밥_신선푸짐한 쌈채소와 6종 나물반찬에 삼겹살까지",
+        "url": "https://blog.naver.com/ingyomi__/224143536939",
+        "date": "2026-01-14",
+        "src": "블로그"
+       },
+       {
+        "text": "쌈밥 정식이 12,000원이고 아주 푸짐하게 쌈이 나와요^^ 삼겹살에 각종 쌈 아주 끝내줍니다☺️ 제가 알기로 백종원 선생님도 여기서 엄청 극…",
+        "url": "https://cafe.naver.com/cjyeonsu/405300",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 29,
+      "fit": 14,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pn6jg0d",
+    "name": "우리집돈까스",
+    "category": "음식점>일식>돈가스",
+    "address": "강원특별자치도 원주시 흥업면 사제로 74",
+    "tel": "",
+    "link": "",
+    "lat": 37.305221,
+    "lng": 127.912239,
+    "dist": 2884,
+    "desc": "",
+    "reviews": {
+     "blog": 190,
+     "cafe": 20,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "돈까스 김밥이 먹고 싶데서 새벽에 일어나 우당탕탕 도시락 싼 날",
+        "url": "https://blog.naver.com/5rangdal/224402689417",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "하다가 닭갈비 다시오니 더 괜찮아진듯한 기분 맛도 있고 문제는 우리가 너무 많이 먹는다는 것 새벽까지 위를 부여잡게 되었다 11",
+        "url": "https://blog.naver.com/vmfhsdi/224075974511",
+        "date": "2025-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "오늘은 우리 동네 원주에서 착한 가격과 훌륭한 서비스로 모범이 되고 있는 원주시 착한가격업소를",
+        "url": "https://blog.naver.com/yksoy/224438083368",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "원주 맛집 가성비 좋은 연세대 국수나무 밥집",
+        "url": "https://cafe.naver.com/gison7/611",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "푸짐한 돈까스카레덮밥 7,500원 우리들끼리 고급 정보 공유 우리동네 좋은방구하기 네이버 카페 무료회원",
+        "url": "https://cafe.naver.com/gison7/611",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "영월식당빈대떡 우리장터 원주김치만두 진미통닭 유남원조한방감자탕 향교막국수달인 흥업손칼국수단관 이가면옥 소불고기무한리필 산골손두부해물칼국수 백정…",
+        "url": "https://cafe.naver.com/mocarv/2710",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "줄서는 집 ( 투표결과 보기 링크 ) 7표 : 황해원",
+        "url": "https://cafe.naver.com/mcdaewoncantabile/67",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "줄서는 집 ( 투표결과 보기 링크 ) 7표 : 황해원",
+        "url": "https://cafe.naver.com/chum2426/38125",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 27,
+      "fit": 17,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p9eai9f",
+    "name": "흥업식당",
+    "category": "음식점>한식",
+    "address": "강원특별자치도 원주시 흥업면 남원로 20",
+    "tel": "",
+    "link": "",
+    "lat": 37.298031,
+    "lng": 127.918596,
+    "dist": 2462,
+    "desc": "",
+    "reviews": {
+     "blog": 7658,
+     "cafe": 724,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "현지인 웨이팅 중식당 금룡 간짜장 짬뽕 솔",
+        "url": "https://blog.naver.com/kmh852/224424496315",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "원주 흥업 맛집 금룡 현지인 중식당 맛집 짬뽕 탕수육 웨이팅 메뉴",
+        "url": "https://blog.naver.com/mjinchul1/224445275393",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 9,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pvdot6s",
+    "name": "흥업묵집",
+    "category": "음식점>한식",
+    "address": "강원특별자치도 원주시 흥업면 남원로 29-3",
+    "tel": "",
+    "link": "",
+    "lat": 37.299019,
+    "lng": 127.918247,
+    "dist": 2529,
+    "desc": "",
+    "reviews": {
+     "blog": 1421,
+     "cafe": 114,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 9,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1arc1x1",
+    "name": "행운식당",
+    "category": "한식>백반,가정식",
+    "address": "강원특별자치도 원주시 흥업면 남원로 76",
+    "tel": "",
+    "link": "",
+    "lat": 37.302841,
+    "lng": 127.920317,
+    "dist": 2981,
+    "desc": "",
+    "reviews": {
+     "blog": 130,
+     "cafe": 109,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "청춘무한리필조개구이",
+        "url": "https://blog.naver.com/sbiznews00/223079209441",
+        "date": "2023-04-28",
+        "src": "블로그"
+       },
+       {
+        "text": "향교막국수달인 흥업손칼국수단관 이가면옥 소불고기무한리필 산골손두부해물칼국수 백정무한리필",
+        "url": "https://cafe.naver.com/mocarv/2710",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "음식점 싱크대막힘은 더욱 세심한 관리가 필요합니다 일반 가정집과 달리 음식점이나 식당은 조리 과정에서 발생하는 기름과 음식물의 양이 많습니다",
+        "url": "https://cafe.naver.com/no1sejong/4286783",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[원주 가성비 맛집/업소] 원주시 착한가격업소 추천 TOP 6",
+        "url": "https://blog.naver.com/yksoy/224448612207",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "행운식당 원주 흥업면에 강릉원주대학교(원주캠퍼스) 후문에 위치한 가성비 백반 식당",
+        "url": "https://blog.naver.com/m840gun/224019623244",
+        "date": "2025-09-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 28,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p7zyt85",
+    "name": "제이스22",
+    "category": "음식점>양식",
+    "address": "강원특별자치도 원주시 흥업면 매남동길 2-8 제이스22",
+    "tel": "",
+    "link": "https://www.instagram.com/js22_official",
+    "lat": 37.274511,
+    "lng": 127.907095,
+    "dist": 890,
+    "desc": "",
+    "reviews": {
+     "blog": 180,
+     "cafe": 6,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 3,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "원주 흥업 카페&다이닝 펍으로 운영하는 J's 22(네이버 예약가능",
+        "url": "https://blog.naver.com/greeme952/224418676766",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "제이스22 강원 원주시 흥업면 매남동길 2-8 영업시간 : 11시~21시 *월요일 : 16시 30분 시작 브레이크타임 : 14시 30분 16시…",
+        "url": "https://blog.naver.com/nayac_rang/224217984919",
+        "date": "2026-03-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 된다는 글이 있어요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 23,
+      "fit": 3,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1wnve6m",
+    "name": "카페 고래호수",
+    "category": "음식점>카페,디저트",
+    "address": "강원특별자치도 원주시 흥업면 대안로 678 카페고래호수",
+    "tel": "",
+    "link": "https://www.instagram.com/goraehosu",
+    "lat": 37.279952,
+    "lng": 127.878402,
+    "dist": 2002,
+    "desc": "",
+    "reviews": {
+     "blog": 439,
+     "cafe": 29,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "강원도 원주 흥업면에 위치한 카페 고래호수는 흥업면 대안저수지 옆에 위치한 호숫가 카페인데 넓은 공간과 탁 트인 전망을 갖추고 있어서 야외 대…",
+        "url": "https://blog.naver.com/3_kim_3/224462328139",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "기타 사진 및 총평 : 친정갔다가 다녀왔어요 넓고 호수도 있어서 좋아여",
+        "url": "https://cafe.naver.com/momsuda/1296739",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pyks7ss",
+    "name": "금룡",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 원주시 흥업면 남원로 26",
+    "tel": "",
+    "link": "",
+    "lat": 37.298483,
+    "lng": 127.918888,
+    "dist": 2517,
+    "desc": "",
+    "reviews": {
+     "blog": 419,
+     "cafe": 31,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 2,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "원주 흥업 맛집 금룡 현지인 중식당 맛집 짬뽕 탕수육 웨이팅 메뉴",
+        "url": "https://blog.naver.com/mjinchul1/224445275393",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "현지인 웨이팅 중식당 금룡 간짜장 짬뽕 솔",
+        "url": "https://blog.naver.com/kmh852/224424496315",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이 있을수있어요",
+        "url": "https://blog.naver.com/0109817/224373280434",
+        "date": "2026-08-09",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p4jtyi2",
+    "name": "송학순대국",
+    "category": "한식>순대,순댓국",
+    "address": "강원특별자치도 원주시 흥업면 사제로 7-22 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.301114,
+    "lng": 127.918363,
+    "dist": 2725,
+    "desc": "",
+    "reviews": {
+     "blog": 88,
+     "cafe": 11,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "푸짐한 고기와 깔끔한 국물이 일품인 #원주맛집 송학순대국에 다녀왔어요",
+        "url": "https://blog.naver.com/eun__iiii/224394136000",
+        "date": "2026-08-29",
+        "src": "블로그"
+       },
+       {
+        "text": "원래 흥업면쪽에 있을 때 처음가보구 푸짐하니 맛있다했는데",
+        "url": "https://blog.naver.com/sojun0103/224401870137",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "정말 맛좋았음 양도 푸짐하고 깔끔하게 시원한 국물맛이 좋았음 가까우면 매일 가고싶은 곳 개인적으로 원주 일등 순대국인듯 맛: 4",
+        "url": "https://blog.naver.com/cruzekim-/223931457128",
+        "date": "2025-07-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가격이 저렴하며 해장으로 괜찮음 한식 흥업면 흥업동해막국수 막국수 C 물과 비빔을",
+        "url": "https://cafe.naver.com/mjmjyogy/49811",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "가격이 저렴하며 해장으로 괜찮음 한식 흥업면 흥업동해막국수 막국수 C 물과 비빔을",
+        "url": "https://cafe.naver.com/mjmjyogy/49407",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 18,
+      "fit": 14,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pqfdl0a",
+    "name": "르매지",
+    "category": "음식점>양식",
+    "address": "강원특별자치도 원주시 흥업면 북원로 1412-5",
+    "tel": "",
+    "link": "",
+    "lat": 37.276847,
+    "lng": 127.907962,
+    "dist": 762,
+    "desc": "",
+    "reviews": {
+     "blog": 91,
+     "cafe": 3,
+     "latest": "2026-07-24"
+    },
+    "studentPosts": 2,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 17,
+      "fit": 0,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p14y2wgs",
+    "name": "매지리 대추나무막국수",
+    "category": "한식>막국수",
+    "address": "강원특별자치도 원주시 흥업면 미촌길 7 도로 좌측 빨간지붕의 식당",
+    "tel": "",
+    "link": "",
+    "lat": 37.261333,
+    "lng": 127.903552,
+    "dist": 2185,
+    "desc": "",
+    "reviews": {
+     "blog": 187,
+     "cafe": 22,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "pjkmlp3",
+    "name": "롯데리아 원주흥업점",
+    "category": "양식>햄버거",
+    "address": "강원특별자치도 원주시 흥업면 남원로 52-5",
+    "tel": "",
+    "link": "https://www.lotteria.com/",
+    "lat": 37.300658,
+    "lng": 127.919901,
+    "dist": 2763,
+    "desc": "",
+    "reviews": {
+     "blog": 121,
+     "cafe": 11,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "무한리필로 배터지게 먹은 곳",
+        "url": "https://blog.naver.com/travelogzip/224373222235",
+        "date": "2026-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "원주무한리필 셀프바 잘나오는 흥업맛집 계부자 닭갈비집",
+        "url": "https://blog.naver.com/archive_yoonseul/224176654011",
+        "date": "2026-02-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pdq107z",
+    "name": "짬뽕타운본점",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 원주시 흥업면 흥업밤골길 4-4",
+    "tel": "",
+    "link": "",
+    "lat": 37.290481,
+    "lng": 127.91651,
+    "dist": 1739,
+    "desc": "",
+    "reviews": {
+     "blog": 182,
+     "cafe": 12,
+     "latest": "2026-10-25"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "강릉순두부 짬뽕순두부 내돈내산｜아침 웨이팅부",
+        "url": "https://blog.naver.com/iui_9/224395961451",
+        "date": "2026-08-31",
+        "src": "블로그"
+       },
+       {
+        "text": "미*손짜장 탕수육 찐맛집이었는데 오늘은 고기에서 냄새가 나더라구요ㅠ 항상 줄서서 먹었는데 오늘 일요일인데도 이상하게 한산하더라구요",
+        "url": "https://cafe.naver.com/bluegray28rsc/760574",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1az7jm8",
+    "name": "푸실",
+    "category": "음식점>양식",
+    "address": "강원특별자치도 원주시 흥업면 자재기길 46-2 1층 푸실",
+    "tel": "",
+    "link": "https://smartstore.naver.com/pucil_dak",
+    "lat": 37.297683,
+    "lng": 127.922506,
+    "dist": 2667,
+    "desc": "",
+    "reviews": {
+     "blog": 141,
+     "cafe": 7,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pmbgan6",
+    "name": "맘스터치 원주흥업점",
+    "category": "양식>맘스터치",
+    "address": "강원특별자치도 원주시 흥업면 남원로 85",
+    "tel": "",
+    "link": "https://momstouch.co.kr",
+    "lat": 37.303736,
+    "lng": 127.919909,
+    "dist": 3043,
+    "desc": "",
+    "reviews": {
+     "blog": 50,
+     "cafe": 5,
+     "latest": "2026-09-11"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "흥업24시빨래방 주소입니다",
+        "url": "https://blog.naver.com/newfollow/220827293408",
+        "date": "2016-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "업체정보 상호명: 맘스핸즈 원주 흥업점 주소: 강원특별자치도 원주시 흥업면 남원로 38 (흥업리) 1층 운영시간: 24시간 무인 운영 주차",
+        "url": "https://blog.naver.com/jinatn486/224121790228",
+        "date": "2025-12-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 16,
+      "fit": 3,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pk2qyxz",
+    "name": "바우식당",
+    "category": "음식점>한식",
+    "address": "강원특별자치도 원주시 흥업면 남원로 53 바우식당",
+    "tel": "",
+    "link": "",
+    "lat": 37.30105,
+    "lng": 127.919063,
+    "dist": 2754,
+    "desc": "",
+    "reviews": {
+     "blog": 125,
+     "cafe": 16,
+     "latest": "2026-11-08"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 21,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pw74mx6",
+    "name": "짬뽕마왕",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 원주시 흥업면 사제로 7-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.302662,
+    "lng": 127.918985,
+    "dist": 2898,
+    "desc": "",
+    "reviews": {
+     "blog": 29,
+     "cafe": 3,
+     "latest": "2026-10-26"
+    },
+    "studentPosts": 2,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "원주웨이팅맛집 #원주짬뽕 #흥업짬뽕 #원주짬뽕맛집 #흥업짬뽕맛집 #원주금룡 #흥업금룡 #금룡",
+        "url": "https://blog.naver.com/kdm7875/223462832434",
+        "date": "2024-05-29",
+        "src": "블로그"
+       },
+       {
+        "text": "원주짬뽕 원주줄서서먹는짬뽕집 강원도 원주시 흥업면 흥업리 여러",
+        "url": "https://blog.naver.com/leejihoon0712/221456216823",
+        "date": "2019-02-01",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 32,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1tpsrxf",
+    "name": "카페딕셔너리 연세대 정의관점",
+    "category": "음식점>카페,디저트>카페",
+    "address": "강원특별자치도 원주시 흥업면 연세대길 1 정의관 2층 카페딕셔너리",
+    "tel": "",
+    "link": "",
+    "lat": 37.280457,
+    "lng": 127.900292,
+    "dist": 78,
+    "desc": "",
+    "reviews": {
+     "blog": 5,
+     "cafe": 1,
+     "latest": "2026-11-04"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 4,
+      "fit": 0,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1ep5xjd",
+    "name": "동화밥집",
+    "category": "음식점>한식",
+    "address": "강원특별자치도 원주시 흥업면 사제로 369 1층 동화밥집",
+    "tel": "",
+    "link": "",
+    "lat": 37.323694,
+    "lng": 127.890457,
+    "dist": 4852,
+    "desc": "",
+    "reviews": {
+     "blog": 46,
+     "cafe": 7,
+     "latest": "2025-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 14,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1pki8sz",
+    "name": "마녀포차",
+    "category": "음식점>한식",
+    "address": "강원특별자치도 원주시 흥업면 세동길 9 1층 마녀포차",
+    "tel": "",
+    "link": "",
+    "lat": 37.28015,
+    "lng": 127.911056,
+    "dist": 893,
+    "desc": "",
+    "reviews": {
+     "blog": 19,
+     "cafe": 2,
+     "latest": "2025-09-18"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p5ingqm",
+    "name": "처갓집손짜장",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 원주시 흥업면 남원로 64",
+    "tel": "",
+    "link": "",
+    "lat": 37.301843,
+    "lng": 127.919887,
+    "dist": 2868,
+    "desc": "",
+    "reviews": {
+     "blog": 29,
+     "cafe": 3,
+     "latest": "2025-09-15"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 5
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "ppdcbrj",
+    "name": "모퉁이돌 막국수",
+    "category": "한식>막국수",
+    "address": "강원특별자치도 원주시 흥업면 북원로 1821 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.311565,
+    "lng": 127.915983,
+    "dist": 3661,
+    "desc": "",
+    "reviews": {
+     "blog": 20,
+     "cafe": 2,
+     "latest": "2026-07-21"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p560me1",
+    "name": "토스토",
+    "category": "음식점>일식>일식당",
+    "address": "강원특별자치도 원주시 흥업면 세동길 10-32 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.27841,
+    "lng": 127.909328,
+    "dist": 786,
+    "desc": "",
+    "reviews": {
+     "blog": 4,
+     "cafe": 0,
+     "latest": "2025-12-31"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p66w6op",
+    "name": "스스키노식당",
+    "category": "음식점>일식>돈가스",
+    "address": "강원특별자치도 원주시 흥업면 흥업밤골길 4-5 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.290213,
+    "lng": 127.916666,
+    "dist": 1732,
+    "desc": "",
+    "reviews": {
+     "blog": 11,
+     "cafe": 0,
+     "latest": "2025-02-14"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "원주 흥업맛집 혼밥하기 괜찮았던 스스키노식당",
+        "url": "https://blog.naver.com/goreview-/223283840356",
+        "date": "2023-12-05",
+        "src": "블로그"
+       },
+       {
+        "text": "스스키노 가서 혼밥했읍니다 혼밥력 +1 퇴근하고 간-단히 쇼핑하러 갔다가 또 이렇게 되버렸읍니다ㅇㅅㅇ 들고오느라 죽을뻔함 이마트에서 산 샐러드…",
+        "url": "https://blog.naver.com/harenism/223422827878",
+        "date": "2024-04-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 7,
+      "fit": 7,
+      "student": 0,
+      "near": 3,
+      "fresh": 5
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1doapnj",
+    "name": "엄니네 돼지국밥",
+    "category": "한식>국밥",
+    "address": "강원특별자치도 원주시 흥업면 북원로 1486 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.282931,
+    "lng": 127.911105,
+    "dist": 923,
+    "desc": "",
+    "reviews": {
+     "blog": 3,
+     "cafe": 4,
+     "latest": "2025-04-14"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 19,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p1brchty",
+    "name": "역전우동0410 원주흥업점",
+    "category": "음식점>일식>우동,소바",
+    "address": "강원특별자치도 원주시 흥업면 남원로 52-13 1층 101호",
+    "tel": "",
+    "link": "http://udon0410.com/",
+    "lat": 37.300967,
+    "lng": 127.920466,
+    "dist": 2821,
+    "desc": "",
+    "reviews": {
+     "blog": 17,
+     "cafe": 1,
+     "latest": "2025-10-17"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 16,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 5
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1fn0o1v",
+    "name": "마라순코우 마라탕 연세대점",
+    "category": "중식>중식당",
+    "address": "강원특별자치도 원주시 흥업면 세동길 10-15 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.278973,
+    "lng": 127.910396,
+    "dist": 858,
+    "desc": "",
+    "reviews": {
+     "blog": 9,
+     "cafe": 1,
+     "latest": "2024-08-15"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 16,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 1
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "p1nt3v3e",
+    "name": "둘로스돈까스",
+    "category": "음식점>일식>일식당",
+    "address": "강원특별자치도 원주시 흥업면 북원로 1412-12",
+    "tel": "",
+    "link": "",
+    "lat": 37.27736,
+    "lng": 127.908551,
+    "dist": 774,
+    "desc": "",
+    "reviews": {
+     "blog": 3,
+     "cafe": 1,
+     "latest": "2023-09-10"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 15,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 1
+     }
+    },
+    "rank": 29,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "pjowlby",
+    "name": "굿밤",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 원주시 흥업면 세동길 53 굿밤",
+    "tel": "",
+    "link": "",
+    "lat": 37.277907,
+    "lng": 127.909393,
+    "dist": 813,
+    "desc": "",
+    "reviews": {
+     "blog": 689,
+     "cafe": 43,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "ph0feby",
+    "name": "길목",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 원주시 흥업면 남원로 64",
+    "tel": "",
+    "link": "",
+    "lat": 37.301838,
+    "lng": 127.919933,
+    "dist": 2870,
+    "desc": "",
+    "reviews": {
+     "blog": 409,
+     "cafe": 117,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 4,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "봄이오는 길목에서 겨울의 추억을 상상하며 동해시원룸이사",
+        "url": "https://cafe.naver.com/samsungksk/83046",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "원룸변기막힘 자꾸 막히는 원룸 변기 물살과 건물 배관에서 원인 찾아 드려",
+        "url": "https://cafe.naver.com/msbabys/5067533",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "[흥업원룸] 강릉 원주대 후문 1분 거리 원룸 분리형 (1",
+        "url": "https://cafe.naver.com/kig/10245907",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 29,
+      "fit": 3,
+      "student": 12,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p2oajxz",
+    "name": "야생사과",
+    "category": "술집>맥주,호프",
+    "address": "강원특별자치도 원주시 흥업면 세동길 48",
+    "tel": "",
+    "link": "",
+    "lat": 37.278117,
+    "lng": 127.909531,
+    "dist": 815,
+    "desc": "",
+    "reviews": {
+     "blog": 62,
+     "cafe": 7,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 2,
+    "zone": "dong:흥업면",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "업데이트] 가보고 싶은 곳",
+        "url": "https://blog.naver.com/pilma54/222242888538",
+        "date": "2021-02-14",
+        "src": "블로그"
+       },
+       {
+        "text": "나는 솔로크리스마스 커플지옥 솔로천국",
+        "url": "https://blog.naver.com/julie_bin/221411844748",
+        "date": "2018-12-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 25,
+      "fit": 3,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "pcqbb53",
+    "name": "술선생",
+    "category": "음식점>술집",
+    "address": "강원특별자치도 원주시 흥업면 남원로 52-7 1층 105호",
+    "tel": "",
+    "link": "",
+    "lat": 37.300647,
+    "lng": 127.920251,
+    "dist": 2781,
+    "desc": "",
+    "reviews": {
+     "blog": 440,
+     "cafe": 88,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 2,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 6,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pxnc55q",
+    "name": "청년포차",
+    "category": "술집>포장마차",
+    "address": "강원특별자치도 원주시 흥업면 세동길 51-1 원주매지청솔아파트",
+    "tel": "",
+    "link": "",
+    "lat": 37.277792,
+    "lng": 127.910815,
+    "dist": 934,
+    "desc": "",
+    "reviews": {
+     "blog": 51,
+     "cafe": 6,
+     "latest": "2026-10-02"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 19,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "przlo7z",
+    "name": "공간포차",
+    "category": "술집>포장마차",
+    "address": "강원특별자치도 원주시 흥업면 남원로 90",
+    "tel": "",
+    "link": "",
+    "lat": 37.303979,
+    "lng": 127.920471,
+    "dist": 3093,
+    "desc": "",
+    "reviews": {
+     "blog": 56,
+     "cafe": 8,
+     "latest": "2026-11-02"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pxfhxq8",
+    "name": "털보네",
+    "category": "술집>포장마차",
+    "address": "강원특별자치도 원주시 흥업면 세동길 8",
+    "tel": "",
+    "link": "",
+    "lat": 37.279954,
+    "lng": 127.91068,
+    "dist": 863,
+    "desc": "",
+    "reviews": {
+     "blog": 23,
+     "cafe": 1,
+     "latest": "2025-03-14"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 13,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p13wzcnu",
+    "name": "한신포차 원주흥업점",
+    "category": "술집>포장마차",
+    "address": "강원특별자치도 원주시 흥업면 남원로 52-13 2층",
+    "tel": "",
+    "link": "",
+    "lat": 37.300967,
+    "lng": 127.920466,
+    "dist": 2821,
+    "desc": "",
+    "reviews": {
+     "blog": 26,
+     "cafe": 3,
+     "latest": "2026-02-26"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1mbj4cq",
+    "name": "해우소",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 원주시 흥업면 세동길 37",
+    "tel": "",
+    "link": "",
+    "lat": 37.27852,
+    "lng": 127.910345,
+    "dist": 867,
+    "desc": "",
+    "reviews": {
+     "blog": 12,
+     "cafe": 2,
+     "latest": "2026-03-23"
+    },
+    "studentPosts": 1,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 6,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p3c9jus",
+    "name": "주당천하",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 원주시 흥업면 남원로 76 지하1층 주당천하",
+    "tel": "",
+    "link": "",
+    "lat": 37.302841,
+    "lng": 127.920317,
+    "dist": 2981,
+    "desc": "",
+    "reviews": {
+     "blog": 11,
+     "cafe": 6,
+     "latest": "2026-05-31"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 23,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pnk35h0",
+    "name": "너구리키친",
+    "category": "술집>요리주점",
+    "address": "강원특별자치도 원주시 흥업면 세동길 11 1층",
+    "tel": "",
+    "link": "",
+    "lat": 37.280106,
+    "lng": 127.911305,
+    "dist": 916,
+    "desc": "",
+    "reviews": {
+     "blog": 3,
+     "cafe": 0,
+     "latest": "2025-05-02"
+    },
+    "studentPosts": 0,
+    "zone": "dong:흥업면",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 17,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 11,
+    "top": false
+   }
+  ]
+ }
+}

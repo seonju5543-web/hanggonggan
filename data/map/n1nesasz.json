@@ -1,0 +1,5526 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "부경대학교",
+ "key": "n1nesasz",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "부경대학교 교육대학원",
+  "address": "부산광역시 남구 대연동 430-1 부경대학교",
+  "lat": 35.135474,
+  "lng": 129.104565
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 35.135474,
+   "lng": 129.104565,
+   "dist": 0
+  },
+  {
+   "id": "st:경성대.부경대역",
+   "name": "경성대.부경대역",
+   "lat": 35.137583,
+   "lng": 129.100512,
+   "dist": 437
+  },
+  {
+   "id": "dong:B동",
+   "name": "B동 쪽"
+  },
+  {
+   "id": "dong:1동",
+   "name": "1동 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 22,
+  "food": 34,
+  "bar": 16
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "pzy9czt",
+    "name": "두잇 카페테리아",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 수영로298번길 14 2층 두잇 카페테리아",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_doeat_official?igsh=MTdqengyMGRieWIwZA==",
+    "lat": 35.136147,
+    "lng": 129.099037,
+    "dist": 508,
+    "desc": "",
+    "reviews": {
+     "blog": 1503,
+     "cafe": 147,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 8,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경성대 부경대 카공카페 두잇 카페테리아 내돈내산",
+        "url": "https://blog.naver.com/cho990625/224143477038",
+        "date": "2026-01-12",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 조용한카페 카공 추천 두잇 카페테리아",
+        "url": "https://blog.naver.com/dlsehf3693/223990897778",
+        "date": "2025-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "대화하기도 좋고 카공하기도 좋은 차분하고 아늑한 분위기 수영 카페",
+        "url": "https://blog.naver.com/dlsehf3693/224104738734",
+        "date": "2025-12-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "이곳은 안쪽 회의실과 독립된 공간으로 마련되어 있는 노트북존입니다",
+        "url": "https://cafe.naver.com/mkas1/127642",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "회의실은 프라이빗 룸 이용시 한달에",
+        "url": "https://cafe.naver.com/mkas1/121744",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "스터디룸",
+        "url": "https://cafe.naver.com/20thlindy/20693",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "오늘은 경성대•부경대역 근처에 가끔씩 늦게까지 작업을 해야할 때가 있는데 이 때 종종 가는 카페가 있어서 가볍게 소개해보려고 해요ㅎㅎ 두잇 카…",
+        "url": "https://blog.naver.com/berry3_/224180755109",
+        "date": "2026-02-12",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 청당동스터디카페 오른스터디카페 가격 총정리",
+        "url": "https://blog.naver.com/mind031/224494688318",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽까지 하는 카페 디저트 맛집 두잇커피 배달 내돈내산",
+        "url": "https://blog.naver.com/abcchoco123/224308007568",
+        "date": "2026-06-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대 조용한카페 카공 추천 두잇 카페테리아",
+        "url": "https://blog.naver.com/dlsehf3693/223990897778",
+        "date": "2025-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 수영 조용한 카페 카페리노",
+        "url": "https://blog.naver.com/dlsehf3693/224104738734",
+        "date": "2025-12-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[경성대•부경대 카페] 저렴한 가성비 과일주스가 맛있는 두잇 카페",
+        "url": "https://blog.naver.com/berry3_/224180755109",
+        "date": "2026-02-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 대연동] 대학가 앞 가성비 좋은 카페 분식 추천 ‘두잇 카페테",
+        "url": "https://blog.naver.com/bsnamgupb/224026680869",
+        "date": "2025-09-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽까지 하는 카페 디저트 맛집 두잇커피 배달 내돈내산",
+        "url": "https://blog.naver.com/abcchoco123/224308007568",
+        "date": "2026-06-06",
+        "src": "블로그"
+       },
+       {
+        "text": "그래도 잊지 않고 디저트 맛집을 들고 왔습니당ㅎ 저의 디저트 맛집 바로바로 '두잇 카페테리아' 입니당",
+        "url": "https://blog.naver.com/seobni1125/223632445399",
+        "date": "2024-10-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[멜번일상] 차량구입 + 11월초 일상 업데이트",
+        "url": "https://blog.naver.com/glightly/224472424457",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "음악회 데이트 상대는 든든한 아들이었기에",
+        "url": "https://cafe.naver.com/bookple/6295",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 84,
+     "parts": {
+      "pop": 22,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1pfrwjx",
+    "name": "스타벅스 경성대점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 남구 수영로 312 (대연동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.137346,
+    "lng": 129.100638,
+    "dist": 413,
+    "desc": "",
+    "reviews": {
+     "blog": 5206,
+     "cafe": 5062,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 24,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "카공자리(8인석 큰 자리)가 3테이블인가 있을 텐데 늘 어느 정도 차있는 편 특히 대학생들",
+        "url": "https://blog.naver.com/sosojin0/224077541099",
+        "date": "2025-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대 경성대 대학생",
+        "url": "https://blog.naver.com/xodms2404/224458260181",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "스터디를 하는 젊은 대학생 친구들의 열정으로 가득차 있답니다",
+        "url": "https://cafe.naver.com/1120powermom/14909",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "카공족의 부산 스타벅스 투어 후기",
+        "url": "https://blog.naver.com/sosojin0/224077541099",
+        "date": "2025-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "[대연동] 부산 경성대부경대역 근처 노트북하기 좋은 카페",
+        "url": "https://blog.naver.com/froglove3/223734875539",
+        "date": "2025-01-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "햇빛 들어오는 시간대엔 사진 찍기에도 좋고 유엔공원 쪽 거리 풍경이 내려다보여서 친구랑 이야기 나누면서 시간 보내기 좋은 곳이었어요 스타벅스 …",
+        "url": "https://blog.naver.com/jnote99/224095661996",
+        "date": "2025-12-23",
+        "src": "블로그"
+       },
+       {
+        "text": "이곳은 경성대점으로 부산지하철 2호선 역인 경성대부경대역 3번 출구에서 10m에 위치하여 접근성 좋고 분위기도 조용하고 디저트도 가득한 스타벅…",
+        "url": "https://blog.naver.com/lookup2017/223790108752",
+        "date": "2025-03-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "스타벅스 헬로키티 리유저블 컵 첫날 웨이팅 후기 및 성공 꿀팁 정",
+        "url": "https://blog.naver.com/yyj05076/224498395586",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "스벅 매장마다 다른 줄서기",
+        "url": "https://cafe.naver.com/plmoland/117651",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "대학생이 많이 가고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 83,
+     "parts": {
+      "pop": 29,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p3eg8r1",
+    "name": "파스쿠찌 부산경성대점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 남구 수영로 315 1~2층",
+    "tel": "",
+    "link": "https://www.instagram.com/pascucci_ksu",
+    "lat": 35.137708,
+    "lng": 129.100386,
+    "dist": 454,
+    "desc": "",
+    "reviews": {
+     "blog": 1004,
+     "cafe": 26,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 26,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "카공하기 좋은 스무디 맛집 파스",
+        "url": "https://blog.naver.com/food_algorithm/224484073545",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대부경대 카페 | 파스쿠찌 부산경성대점 | 카공족들이여 여기",
+        "url": "https://blog.naver.com/shoulder_lulu/224318744433",
+        "date": "2026-06-17",
+        "src": "블로그"
+       },
+       {
+        "text": "카공족의 성지",
+        "url": "https://blog.naver.com/tjswn8520/224181903428",
+        "date": "2026-02-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "콘센트 구비",
+        "url": "https://blog.naver.com/ilove683/224309743623",
+        "date": "2026-06-09",
+        "src": "블로그"
+       },
+       {
+        "text": "파스쿠찌 부산경성대점에서 당 충전 제대로 하고 온 후기 오빠랑",
+        "url": "https://blog.naver.com/kmyyyy1225/223627687285",
+        "date": "2024-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "위드 커피 (경성대부경대역 인근) 장점: 콘센트 구비",
+        "url": "https://cafe.naver.com/webnovelsky/356073",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "조용한",
+        "url": "https://blog.naver.com/dorandoran505/223741140041",
+        "date": "2025-01-28",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 조용한 디저트 대형 카페 파스쿠찌 오마이초코 조각케이크",
+        "url": "https://blog.naver.com/kmyyyy1225/223627687285",
+        "date": "2024-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "조용히 앉아 쉬고 싶으실 때는 카페",
+        "url": "https://cafe.naver.com/luminuslaai/1152",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[부산 경성대 두피 탈모 관리] 부산 경성대 프라이빗한 두피관리 '",
+        "url": "https://blog.naver.com/yeall95/224474008176",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "파티룸 강추 (보2000/월100",
+        "url": "https://cafe.naver.com/purpleyaa8g/328",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 경성대 부경대 주변 데이트",
+        "url": "https://blog.naver.com/food_algorithm/224484073545",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 서면 주변 데이트 혼밥 하기 좋은 가성비 회전초밥 맛집 \"용이",
+        "url": "https://blog.naver.com/food_algorithm/224485398698",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 콘센트 자리가 있다는 글이 많아요",
+    "score": {
+     "total": 81,
+     "parts": {
+      "pop": 19,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "psmb3do",
+    "name": "엔틱카페 카푸치노",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 남구 용소로28번길 3 카푸치노",
+    "tel": "",
+    "link": "https://blog.naver.com/cappuccinooo",
+    "lat": 35.134828,
+    "lng": 129.100497,
+    "dist": 377,
+    "desc": "",
+    "reviews": {
+     "blog": 5793,
+     "cafe": 445,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "[마포 대흥] 유어커피 : 엔틱한 감성 카페 / 새벽까지 하는 마포 카페",
+        "url": "https://blog.naver.com/choillenger/224271687552",
+        "date": "2026-05-02",
+        "src": "블로그"
+       },
+       {
+        "text": ") 영업시간이 오전 11시부터 새벽2시까지래요 들어가니 이유가 있었더라는ㅎㅎㅎㅎ 카페는",
+        "url": "https://cafe.naver.com/enterkey/598",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "레트로갬성의 엔틱한 카페인데 조용한 시간에 방문하게 되었고 다녀온 후기 공유해 볼게요",
+        "url": "https://blog.naver.com/jhl29166/224487145187",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "조용하고 엔틱한 분위기가 너무 좋았다:) 학원을 다니면서 점점 좋은커피숍을 찾아다니는것같아 기분이좋당",
+        "url": "https://cafe.naver.com/moderncoffee/1837",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 조용하다는 글이 있어요",
+    "score": {
+     "total": 75,
+     "parts": {
+      "pop": 27,
+      "fit": 14,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "plzr74y",
+    "name": "카페 그리다",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 유엔로 219-4",
+    "tel": "",
+    "link": "",
+    "lat": 35.130455,
+    "lng": 129.10036,
+    "dist": 677,
+    "desc": "",
+    "reviews": {
+     "blog": 3678017,
+     "cafe": 10249565,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 6,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 대연동 아이랑 연인과 데이트하기 좋은 카페 그리다",
+        "url": "https://blog.naver.com/zzanyou_1031/224460134359",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "포천 고모리저수지 한옥카페 그리네사바나 데이트코스",
+        "url": "https://blog.naver.com/yunhyefarm/224430927898",
+        "date": "2026-10-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p17rgjdo",
+    "name": "파리바게뜨 경성대점",
+    "category": "카페,디저트>베이커리",
+    "address": "부산광역시 남구 용소로 6",
+    "tel": "",
+    "link": "http://www.paris.co.kr/",
+    "lat": 35.136655,
+    "lng": 129.100175,
+    "dist": 420,
+    "desc": "",
+    "reviews": {
+     "blog": 1069,
+     "cafe": 71,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 22,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "6 ‣ 경성대부경대역 5번 출구 인근 영업시간 연중무휴 24시간 영업 ‣ 22",
+        "url": "https://blog.naver.com/aeoae0/224472625035",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "파리바게트 24시간하는거 처음알았어",
+        "url": "https://blog.naver.com/daily_bbovely/224386014399",
+        "date": "2026-08-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "이렇게 파리바게트 신메뉴 초코츄러스와 초코쫀득도넛을 먹어봤는데요 초콜릿도 저렴한 맛이 아니고",
+        "url": "https://blog.naver.com/youn9ga/224443090693",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "'민들레 영토'도 아니고 전주비빔밥처럼 유명하고 맛난 곳은 아니지만 저렴하고 깔끔하게",
+        "url": "https://cafe.naver.com/alcobu/2808",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대데이트 코스 오티티시네마",
+        "url": "https://blog.naver.com/2023jojo/224422683759",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대코인노래방 CCY코인노래연습장 경성대점 부경대코노데이트",
+        "url": "https://blog.naver.com/modan2/224433030271",
+        "date": "2026-10-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 21,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p3gte1z",
+    "name": "젊은이의양지 경성대점",
+    "category": "테마카페",
+    "address": "부산광역시 남구 용소로7번길 32 지하1층",
+    "tel": "",
+    "link": "https://www.instagram.com/yangji_ksu/",
+    "lat": 35.137354,
+    "lng": 129.102054,
+    "dist": 310,
+    "desc": "",
+    "reviews": {
+     "blog": 497,
+     "cafe": 10,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 23,
+      "q": [
+       {
+        "text": "부경대 테마카페 데이트 코스로 추천하는 곳",
+        "url": "https://blog.naver.com/simple95/224469283832",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "#경성대카페 #젊은이의양지경성대점 #대연동만화카페 #경성대콘솔게임 #경성대실내데이트",
+        "url": "https://blog.naver.com/yulvia-/224469209715",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "늦은 시간에도 문을 여는 부산 경성대 카페라서 실내 놀거리를 찾을 때 다시 들러보고 싶어요 ㅎㅎ #부산경성대카페 #젊은이의양지경성대점 #대연동…",
+        "url": "https://blog.naver.com/jjalmong1122/224476865624",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 14,
+      "q": [
+       {
+        "text": "부산 경성대 카페 | 24시 만화카페 젊은이의 양지",
+        "url": "https://blog.naver.com/iam_pig_cat/224490633007",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 카페 만화부터 게임까지 즐기는 24시 아지트",
+        "url": "https://blog.naver.com/yulvia-/224469209715",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대 카페 만화부터 게임까지 즐기는 24시 공간",
+        "url": "https://blog.naver.com/jjalmong1122/224476865624",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "나가기 전 챙긴 혜택들 양지멤버십 안내에는 5만원 이상 충전 시 10% 추가 적립이 적혀 있어 자주",
+        "url": "https://blog.naver.com/jisu7820/224401871831",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "비아이에스 비아이에스몰 빌트인콘센트 비아이에스콘센트 BIS BIS콘센트 #비아아에스#비아아에스몰#전동콘센트#빌트인콘센트#팝업콘센트#고속무선충전…",
+        "url": "https://cafe.naver.com/builtinsystem/515",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 16,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1dwe829",
+    "name": "할리스 부산경성대2호점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 남구 수영로 306",
+    "tel": "",
+    "link": "http://www.hollys.co.kr/",
+    "lat": 35.136935,
+    "lng": 129.099879,
+    "dist": 456,
+    "desc": "",
+    "reviews": {
+     "blog": 160,
+     "cafe": 24,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 15,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 9,
+      "q": [
+       {
+        "text": "경성대 노트북 카페 할리스 2호점",
+        "url": "https://blog.naver.com/quack-quack_9/224497061331",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 카공 카페 할리스 경성대2호점 스터디 후기",
+        "url": "https://blog.naver.com/chaeun8/224453605238",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대•부경대 주변 공부하기 좋은 카페 추천°◡̎°",
+        "url": "https://blog.naver.com/reveee_606/224446026432",
+        "date": "2026-10-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 3,
+      "q": [
+       {
+        "text": "웬만한 경성대 스터디카페만큼 조용하고 집중하기 좋은 분위는 물론 넓어서 이미 경성대 부경대 학생들에게 인기 많은듯ㅋㅋㅋ 할리스커피 부산경성대 …",
+        "url": "https://blog.naver.com/quack-quack_9/224497061331",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "소개해드리는 할리스는 대체로 조용하고 집중을 하기 좋은 분위기입니다 부산에 이런곳이 여기 말고",
+        "url": "https://blog.naver.com/baek_jak_/223322045150",
+        "date": "2024-01-15",
+        "src": "블로그"
+       },
+       {
+        "text": "할리스 부산경성대2호점 조용하게 시간 보내기 괜찮은 곳인가요",
+        "url": "https://cafe.naver.com/7dutyfree/52965",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "곳곳에 비치된 전기 콘센트",
+        "url": "https://blog.naver.com/bethewiser/223508775415",
+        "date": "2024-07-11",
+        "src": "블로그"
+       },
+       {
+        "text": "콘센트 있는 좌석이나 오래 앉기",
+        "url": "https://cafe.naver.com/7dutyfree/52965",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 10,
+      "fit": 21,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1ge7473",
+    "name": "카페로더",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 용소로21번길 21-2",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe__lodeur",
+    "lat": 35.13563,
+    "lng": 129.102083,
+    "dist": 226,
+    "desc": "",
+    "reviews": {
+     "blog": 38118,
+     "cafe": 1325025,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "고양시 분위기 좋은 대형카페 드라이브 데이트 코스 추천 | 로더우",
+        "url": "https://blog.naver.com/pjhhjp0619/224484831485",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "#로더우드 #로더우드카페 #카페추천 #정원카페 #야외정원카페 #베이커리카페 #대형카페 #카페투어 #아메리카노 #크렘브륄레브리오슈 #산딸기스콘 …",
+        "url": "https://blog.naver.com/sunkitty99/224438610657",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 33,
+      "fit": 3,
+      "student": 6,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pi9131w",
+    "name": "웨스트사이드",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 수영로322번길 49-5 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/westside_cafe_daeyeon",
+    "lat": 35.135948,
+    "lng": 129.102781,
+    "dist": 171,
+    "desc": "",
+    "reviews": {
+     "blog": 94680,
+     "cafe": 219628,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 3,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "커플로오셔서 웨스트사이드 리조트에서 약간의 지루함을",
+        "url": "https://blog.naver.com/westsideresort/224488342929",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "94세에 다시 만난 '웨스트 사이드 스토리' 연인",
+        "url": "https://blog.naver.com/rkwhr9027/224473190696",
+        "date": "2026-11-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 30,
+      "fit": 3,
+      "student": 9,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p1hx0c8o",
+    "name": "스타벅스 부산대연역점",
+    "category": "카페,디저트>카페",
+    "address": "부산광역시 남구 수영로 240-1 1층 (대연동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.135002,
+    "lng": 129.093041,
+    "dist": 1049,
+    "desc": "",
+    "reviews": {
+     "blog": 3208,
+     "cafe": 710,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 11,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대연동 원룸 전세 | 대경오피스텔 / 개인매물",
+        "url": "https://blog.naver.com/yubin_agent/224434491948",
+        "date": "2026-10-09",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 수영구 대연동 이든타워팰리스 오피스텔 월세] 뻥뷰 대연역 초역세권 베란다 보유 투룸 소개",
+        "url": "https://cafe.naver.com/zmffltldk/171852",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 24,
+      "fit": 3,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "ptq4qyy",
+    "name": "오디오디",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 용소로 34 2층 odod",
+    "tel": "",
+    "link": "http://www.instagram.com/ododcoffee",
+    "lat": 35.13434,
+    "lng": 129.100726,
+    "dist": 371,
+    "desc": "",
+    "reviews": {
+     "blog": 751215,
+     "cafe": 515091,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1so11ak",
+    "name": "보드게임카페 레드버튼 경성대점",
+    "category": "스포츠,오락>보드카페",
+    "address": "부산광역시 남구 용소로 8 3층",
+    "tel": "",
+    "link": "http://www.redbutton.co.kr",
+    "lat": 35.136375,
+    "lng": 129.100363,
+    "dist": 395,
+    "desc": "",
+    "reviews": {
+     "blog": 368,
+     "cafe": 23,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 9,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 18,
+      "q": [
+       {
+        "text": "경성대 보드게임카페 레드버튼 경성대점 실내데이트 추천",
+        "url": "https://blog.naver.com/free7love/224163862010",
+        "date": "2026-01-29",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 보드게임카페 레드버튼 10주년 이벤트 경성대 실내 데이트",
+        "url": "https://blog.naver.com/3347ari/224252436560",
+        "date": "2026-04-14",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 실내데이트 추천 경성대 보드게임카페 레드버튼 경성대",
+        "url": "https://blog.naver.com/bbnjj-/224162360987",
+        "date": "2026-01-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "룸에 비치된 태블릿으로 게임",
+        "url": "https://blog.naver.com/hana1036/224113993376",
+        "date": "2025-12-18",
+        "src": "블로그"
+       },
+       {
+        "text": "입식좌석으로 된 소파룸도 있고 다락방 감성의 좌식룸도 있어요",
+        "url": "https://blog.naver.com/alswjd2di/223637459638",
+        "date": "2024-10-28",
+        "src": "블로그"
+       },
+       {
+        "text": "(90분) 제로(120분) 도어이스케이프 신논현 레드점 럭키 (75분) 비 (77분) 유전 (75분) 룸즈에이 강남점 메가 게임 (90분) 비…",
+        "url": "https://cafe.naver.com/escaperoomcafe/251108",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 14,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1oealwj",
+    "name": "페이지커피 마일드 & 북카페 반월",
+    "category": "카페,디저트>북카페",
+    "address": "부산광역시 남구 용소로14번길 15 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/pagecoffee_mild",
+    "lat": 35.135676,
+    "lng": 129.1,
+    "dist": 416,
+    "desc": "",
+    "reviews": {
+     "blog": 44,
+     "cafe": 1,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 18,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "경성대역 근처에서 작업하기 좋은 카페이자 북카페인 반월을 소개해 드리려고",
+        "url": "https://blog.naver.com/glowchanyeon/224488517497",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대 부경대 카페 페이지커피 반월 카공하기 좋은 북카페 후",
+        "url": "https://blog.naver.com/a_lot_of_people/224489139317",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대 카페 크고 조용한 북카페 노트북하기 좋은곳 추천ㅣ페",
+        "url": "https://blog.naver.com/dksthal27/224483446891",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산 경성대 카페 크고 조용한 북카페 노트북하기 좋은곳 추천ㅣ페",
+        "url": "https://blog.naver.com/dksthal27/224483446891",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "[경성대카페] 페이지커피 마일드 & 북카페 반월 | 조용하게 작업하기",
+        "url": "https://blog.naver.com/eternity9077/224490265930",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "책 읽기 좋은 조용",
+        "url": "https://blog.naver.com/mmsj00/224475037739",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "단체석도 있어서",
+        "url": "https://blog.naver.com/dksthal27/224483446891",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "단체석까지 넓은 테이블 + 편안한 의자가",
+        "url": "https://blog.naver.com/young_creator/224491792089",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대 부경대 북카페 대관가능한곳 솔직후기ㅣ페이지커피 마",
+        "url": "https://blog.naver.com/sin_cere_ly/224496720817",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 2,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p193cl5",
+    "name": "배스킨라빈스 경성대",
+    "category": "카페,디저트>아이스크림",
+    "address": "부산광역시 남구 용소로 9",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 35.136554,
+    "lng": 129.100644,
+    "dist": 376,
+    "desc": "",
+    "reviews": {
+     "blog": 699,
+     "cafe": 136,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 7,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p6bkbrs",
+    "name": "몽벨쉘터 경성대부경대점",
+    "category": "카페,디저트>베이커리",
+    "address": "부산광역시 남구 용소로28번길 20 1, 2층",
+    "tel": "",
+    "link": "http://www.montbellshelter.co.kr",
+    "lat": 35.134918,
+    "lng": 129.09964,
+    "dist": 452,
+    "desc": "",
+    "reviews": {
+     "blog": 277,
+     "cafe": 0,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 29,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#경성대카페 #부경대카페 #경성대부경대카페 #대연동카페 #몽벨쉘터 #montbellshelter #부산브런치카페 #경성대브런치 #부경대브런치 …",
+        "url": "https://blog.naver.com/busansexy79/224491930502",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "#몽벨쉘터 #몽벨쉘터경성대부경대점 #대연동카페 #부경대카페 #경성대카페 #카페몽벨쉘터 #책읽기좋은카페 #노트북하기좋은카페 #노트북카페 #부산카…",
+        "url": "https://blog.naver.com/sayjune2005/224359326806",
+        "date": "2026-07-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 13,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p1fu819l",
+    "name": "화이트펜슬 스터디카페 대연점",
+    "category": "스터디카페",
+    "address": "부산광역시 남구 수영로 237 대연메디타워 1501호",
+    "tel": "",
+    "link": "http://www.instagram.com/whitepencil1253",
+    "lat": 35.135436,
+    "lng": 129.092642,
+    "dist": 1084,
+    "desc": "",
+    "reviews": {
+     "blog": 114,
+     "cafe": 8,
+     "latest": "2023-06-02"
+    },
+    "studentPosts": 5,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 5,
+      "q": [
+       {
+        "text": "화이트펜슬 스터디카페 대연점 위치 : 부산 남구 수영로 237 대연메디타워 1501호 영업시간 : 24시간 운영 대연동스터디카페 '화이트펜슬'…",
+        "url": "https://blog.naver.com/mhyun8/222458004932",
+        "date": "2021-08-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[대연동 24시간 스터디카페 화이트 펜슬] 공부 잘됨 진짜 좋아요ㅠㅠ",
+        "url": "https://blog.naver.com/hg_ggg/222044449728",
+        "date": "2020-07-28",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 남구 대연동 : 24시간 스터디카페 “화이트펜슬” 사용 후기",
+        "url": "https://blog.naver.com/ekf1098/222639994703",
+        "date": "2022-02-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "화이트펜슬 대연점 노트북 사용가능",
+        "url": "https://blog.naver.com/574826/222585072529",
+        "date": "2021-12-02",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동 공부하기 좋은곳-화이트펜슬 스터디카페(대연점)",
+        "url": "https://blog.naver.com/byrju/222228039783",
+        "date": "2021-02-01",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동 스터디카페 화이트펜슬 깔끔해서 공부하기 좋아",
+        "url": "https://blog.naver.com/dekilu/222504400372",
+        "date": "2021-09-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "스터디룸 요금이 상세히 나와있어요 제가 본 스터디카페중 제일 요금이 저렴했어요",
+        "url": "https://blog.naver.com/574826/222585072529",
+        "date": "2021-12-02",
+        "src": "블로그"
+       },
+       {
+        "text": "전화번호 : 010-****-**** 카카오톡채널 : 화이트펜슬 스터디카페 대연점 #대연동스터디카페 #대연동독서실 #대연동스터디룸 #못골스터디…",
+        "url": "https://blog.naver.com/thdgywjd987/222565874662",
+        "date": "2021-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "#화이트펜슬 #화이트펜슬대연점 #대연동스터디카페 #대연동독서실 #대연동스터디룸 #대연동공부하기좋은곳 #대연동스터디 #대연역스터디카페 #대연동카페",
+        "url": "https://blog.naver.com/seina0903/222478180623",
+        "date": "2021-08-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "조용하게 학습하려면 대연동독서실 [화이트펜슬스터디카페 대연점]",
+        "url": "https://blog.naver.com/kosu8877/221757821503",
+        "date": "2020-01-02",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동스터디카페 화이트펜슬스터디카페 대연점 조용한 대연동독",
+        "url": "https://blog.naver.com/havereview/222171566561",
+        "date": "2020-12-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "스터디룸 요금이 상세히 나와있어요 제가 본 스터디카페중 제일 요금이 저렴했어요",
+        "url": "https://blog.naver.com/574826/222585072529",
+        "date": "2021-12-02",
+        "src": "블로그"
+       },
+       {
+        "text": "12 화이트펜슬 스터디카페 대연점 부산 남구 수영로 237 대연메디타워 1501호 제일 저렴한 스터디 카페가 2시간에 3,000원인 곳이네요",
+        "url": "https://blog.naver.com/zzboi/223118745071",
+        "date": "2023-06-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 6,
+      "fit": 25,
+      "student": 15,
+      "near": 6,
+      "fresh": 1
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1wawy8j",
+    "name": "티앤북스 경성대점",
+    "category": "음식점>북카페",
+    "address": "부산광역시 남구 수영로 274-17 대박힐링오피스텔 3층",
+    "tel": "",
+    "link": "",
+    "lat": 35.135394,
+    "lng": 129.09727,
+    "dist": 663,
+    "desc": "",
+    "reviews": {
+     "blog": 132,
+     "cafe": 6,
+     "latest": "2026-09-29"
+    },
+    "studentPosts": 8,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "경성대부경대역 대연역 만화카페 '티앤북스' 경성대 실내데이트 놀",
+        "url": "https://blog.naver.com/miss_han95/224076968110",
+        "date": "2025-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산광역시] 조용하고 실내 데이트하기 좋은 장소 티앤북스 경성대",
+        "url": "https://blog.naver.com/aoxkwh/222935914896",
+        "date": "2022-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 데이트코스로 추천하는 티앤북스 경성대점",
+        "url": "https://blog.naver.com/ksihhh1004/221194855000",
+        "date": "2018-01-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "[부산광역시] 조용하고 실내 데이트하기 좋은 장소 티앤북스 경성대",
+        "url": "https://blog.naver.com/aoxkwh/222935914896",
+        "date": "2022-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대 근처의 감성 북카페 ‘티앤북스’를 소개드렸습니다 :) 따뜻한 조명 아래에서 조용히 책 한 권을 읽거나",
+        "url": "https://blog.naver.com/rmongxxi/224044992837",
+        "date": "2025-10-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 조용하다는 글이 많아요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 8,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pyrr3t8",
+    "name": "옵스 남천점",
+    "category": "카페,디저트>베이커리",
+    "address": "부산광역시 수영구 황령대로489번길 37",
+    "tel": "",
+    "link": "http://ops.co.kr",
+    "lat": 35.139606,
+    "lng": 129.108813,
+    "dist": 600,
+    "desc": "",
+    "reviews": {
+     "blog": 4322,
+     "cafe": 237,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "옵스 남천점 부산광역시 수영구 황령대로 489번길 37 ⏰영업시간 매일 08:00 ~ 22:00 전화번호 051-625-4300 #남천동옵스 …",
+        "url": "https://blog.naver.com/ks_foryou/224474421229",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "\"부산 빵천동 하루 데이트 코스 | 남천동 빵집부터 광안리 야경까지",
+        "url": "https://blog.naver.com/yenique_0212/224445925891",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 25,
+      "fit": 3,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1a8jzcf",
+    "name": "맥앤잭 로스터리",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 수영로325번길 171 맥앤잭 로스터리",
+    "tel": "",
+    "link": "https://www.youtube.com/@SIISTART",
+    "lat": 35.14481,
+    "lng": 129.096575,
+    "dist": 1267,
+    "desc": "",
+    "reviews": {
+     "blog": 235,
+     "cafe": 13,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 2,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "결론부터 말씀드리면 주차장이 넓고 오가며 들르기 좋아서 대연동 주차 편한 카페 찾는 분들께 추천하고 싶은 곳이에요",
+        "url": "https://blog.naver.com/suz22/224492877375",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 쾌적한 공간에 직접 로스팅하는 공간까지 갖추고 있어 커피를 좋아하신다면 더욱 만족하실것 같아요",
+        "url": "https://blog.naver.com/popo583/224464299815",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "주차장 넓고 빵 종류 많은 대",
+        "url": "https://blog.naver.com/viagem_/224402249795",
+        "date": "2026-09-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 11,
+      "fit": 3,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1iqge4z",
+    "name": "스터디카페 더딩글 대연",
+    "category": "스터디카페",
+    "address": "부산광역시 남구 진남로46번길 27 2층 스터디카페 더 딩글 대연",
+    "tel": "",
+    "link": "http://pf.kakao.com/_nxlDhG",
+    "lat": 35.139354,
+    "lng": 129.09017,
+    "dist": 1378,
+    "desc": "",
+    "reviews": {
+     "blog": 91,
+     "cafe": 2,
+     "latest": "2026-11-02"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "plfnrip",
+    "name": "지밀레니얼",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 진남로 135 B동 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/zmillennial_cafe_official?igsh=MWNod3FrdGhsZzB0bw==",
+    "lat": 35.138815,
+    "lng": 129.080096,
+    "dist": 2256,
+    "desc": "",
+    "reviews": {
+     "blog": 96,
+     "cafe": 1,
+     "latest": "2026-11-16"
+    },
+    "studentPosts": 0,
+    "zone": "dong:B동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 18,
+     "parts": {
+      "pop": 5,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "pdcxq7k",
+    "name": "면식당 부경대점",
+    "category": "음식점>일식>일식당",
+    "address": "부산광역시 남구 용소로21번길 66 1층",
+    "tel": "",
+    "link": "https://면식당.com/",
+    "lat": 35.136023,
+    "lng": 129.104037,
+    "dist": 78,
+    "desc": "",
+    "reviews": {
+     "blog": 17616,
+     "cafe": 356,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 49,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "대연동 맛집 쌀국수 양 많은 가성비 혼밥집 부경대 면식당",
+        "url": "https://blog.naver.com/hamchicol/224464642378",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대 앞 혼밥 맛집 5곳 정리 | 대연동 용소로 가성비 리스트",
+        "url": "https://blog.naver.com/foodtravelove/224485174299",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 맛집 돈까스 마제소바 가성비갑 면식당 부경대점",
+        "url": "https://blog.naver.com/gpfus66/224445956071",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "면식당 | 경성대부경대 혼밥 맛집 | 라멘 돈까스 찐맛집",
+        "url": "https://blog.naver.com/fullaylist/224489932442",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동 맛집 쌀국수 양 많은 가성비 혼밥집 부경대 면식당",
+        "url": "https://blog.naver.com/hamchicol/224464642378",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "#부경대맛집 #부경대맛집라멘 #면식당 #면식당부경대점 #부경대라멘 #부경대밥집 #대연동맛집 #경성대맛집 #마제소바 #돈코츠라멘 #히레카츠 #김…",
+        "url": "https://blog.naver.com/twobrain/224462486189",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비 좋고 양도 푸짐한 면식당 부경대점",
+        "url": "https://blog.naver.com/yoonsscom/224443320596",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대 부경대 무한리필 야키니쿠 맛집 c코스 ‘호르몬치치 대",
+        "url": "https://blog.naver.com/gurumiya_/224495131893",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "샐러드가 더 푸짐한 ㅋ 저 소스가 참 맛남~~ 소스가",
+        "url": "https://cafe.naver.com/withcatcafe/9466",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "가능 부경대학교 뒷문 바로 앞이라서 대학생들도 정말 많이 찾는 곳",
+        "url": "https://blog.naver.com/gpfus66/224445956071",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "하코네 라멘 하코네 라멘은 부산 부경대 및 경성대 인근에서 대학생과 주민들에게 깊고 진한 국물 맛으로",
+        "url": "https://cafe.naver.com/sangseekdotcom/1609",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "대학생들이 학교 생활 속에서",
+        "url": "https://cafe.naver.com/yeodampress/10202",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 98,
+     "parts": {
+      "pop": 34,
+      "fit": 24,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1wo92n5",
+    "name": "대봉찜닭 본점",
+    "category": "한식>찜닭",
+    "address": "부산광역시 남구 수영로334번길 5 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.138121,
+    "lng": 129.102468,
+    "dist": 351,
+    "desc": "",
+    "reviews": {
+     "blog": 2422,
+     "cafe": 43,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 17,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "#경성대맛집 #대연동맛집 #대봉찜닭 #대봉찜닭본점 #경성대찜닭 #부경대맛집 #부산찜닭 #경성대부경대역맛집 #묵은지찜닭 #닭도리탕 #순살찜닭 #…",
+        "url": "https://blog.naver.com/rlarkdrb123/224494747324",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "고기 한 점 다음에 양념 밴 감자를 먹으니 밥에 곁들일 맛이 여럿이었어요",
+        "url": "https://blog.naver.com/raniess/224494947232",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 경성대부경대 밥집 푸짐한 가성비 찜닭 맛집 대봉찜닭 경성대",
+        "url": "https://blog.naver.com/c63311/223771250886",
+        "date": "2025-02-24",
+        "src": "블로그"
+       },
+       {
+        "text": "올 때마다 너무너무 맛있게 잘 먹고 가는 대봉찜닭 맛도 좋고 가성비도 좋고 완전 강추입니당❤️ #부산맛집 #경성대맛집 #부경대맛집 #경성대부경…",
+        "url": "https://blog.naver.com/sally00419/224000249494",
+        "date": "2025-09-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산맛집 찜닭에 감자와 당면까지 푸짐한 대봉찜닭",
+        "url": "https://blog.naver.com/yespara/224490171641",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대부경대 밥집 푸짐한 가성비 찜닭 맛집 대봉찜닭 경성대",
+        "url": "https://blog.naver.com/c63311/223771250886",
+        "date": "2025-02-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 82,
+     "parts": {
+      "pop": 28,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pe82nli",
+    "name": "해금횟집",
+    "category": "한식>생선회",
+    "address": "부산광역시 남구 용소로13번길 13",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/HaeguemBusan?from=share&type=WAITING",
+    "lat": 35.136574,
+    "lng": 129.101295,
+    "dist": 322,
+    "desc": "",
+    "reviews": {
+     "blog": 1768,
+     "cafe": 194,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 9,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 10,
+      "q": [
+       {
+        "text": "모이세요 #부산대방어맛집 #대연동대방어 #대연동횟집 #경성대맛집 #대방어 #부경대횟집 #대방어맛집 #경성대횟집 #부경대가성비횟집 #경성대술집 …",
+        "url": "https://blog.naver.com/realsini/224455107059",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대 부경대 맛집 가성비 좋은 모듬회 한상 해금횟집",
+        "url": "https://blog.naver.com/klmhh96/224484982321",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 오면 종종 들리는 횟집이에요 여기 해금한상이 가성비가 좋아용 회뿐만",
+        "url": "https://blog.naver.com/bongj2841/224456033139",
+        "date": "2026-10-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부경대역 해금횟집｜푸짐한 대방어 한상차림 후기",
+        "url": "https://blog.naver.com/susuism_/224486495468",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 대방어 모듬회 한상",
+        "url": "https://blog.naver.com/realsini/224455107059",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "회도 양 절라 작음 ㅠ 이돈이면 진짜 다른데 가면 푸짐하게 먹을듯 #부산횟집 #부산대방어 #부산해금횟집",
+        "url": "https://blog.naver.com/ys37614/224498917111",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 화명동 해금포차 제철 해산물 맛집 늦게까지 하는 횟집 내돈내",
+        "url": "https://blog.naver.com/motionyellow/224405325784",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 해금횟집 회 추천 내돈내산 맛집 늦게까지 술집",
+        "url": "https://blog.naver.com/willis__/224354569989",
+        "date": "2026-07-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "차있었어요 웨이팅 했다고 주신 붕어 사시미 까지",
+        "url": "https://blog.naver.com/myb1ueisu/224488784401",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "여기는 웨이팅도 있는 곳이라 방문 전에 꼭 예약하는 걸 추천해요",
+        "url": "https://blog.naver.com/zoassook/224483242370",
+        "date": "2026-11-19",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 79,
+     "parts": {
+      "pop": 25,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p23fx62",
+    "name": "쿠우쿠우 골드 부산경성대점",
+    "category": "음식점>일식,초밥뷔페",
+    "address": "부산광역시 남구 수영로 305 3층 쿠우쿠우 골드 부산경성대점",
+    "tel": "",
+    "link": "https://booking.naver.com/",
+    "lat": 35.137339,
+    "lng": 129.099271,
+    "dist": 524,
+    "desc": "",
+    "reviews": {
+     "blog": 1341,
+     "cafe": 49,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 16,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "대연동쿠우쿠우골드 #부산뷔페 #부산뷔페추천 #부산초밥뷔페 #부산초밥무한리필 #쿠우쿠우경성대주차 #쿠우쿠우경성대점웨이팅",
+        "url": "https://blog.naver.com/danbi9279/224470739961",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 쿠우쿠우 골드 가격 주차 웨이팅｜셀프 그릴존 생기고 플레",
+        "url": "https://blog.naver.com/keksyh/224495586705",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 총정리 – 가기 전 필독",
+        "url": "https://blog.naver.com/mwo21/224445138905",
+        "date": "2026-10-18",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "평일 점심 27,900원이 가장 가성비가 좋아요",
+        "url": "https://blog.naver.com/mwo21/224445138905",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "인기가 너무 많아서 웨이팅이 엄청 길더라구요 ㅠㅠ 그래도 가성비 최고라고 생각할 정도로 메뉴가 너무 다양해서 만족스러웠어요",
+        "url": "https://cafe.naver.com/directwedding/7968512",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "가성비 뷔페 1등",
+        "url": "https://cafe.naver.com/directwedding/6438433",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대연동쿠우쿠우골드 #부산뷔페 #부산뷔페추천 #부산초밥뷔페 #부산초밥무한리필 #쿠우쿠우경성대주차 #쿠우쿠우경성대점웨이팅",
+        "url": "https://blog.naver.com/danbi9279/224470739961",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "쿠우쿠우 경성대점 총평 신선한 샐러드부터 푸짐한 메인 요리",
+        "url": "https://blog.naver.com/yuahav/224489537234",
+        "date": "2026-11-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 75,
+     "parts": {
+      "pop": 24,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1djdp3f",
+    "name": "맥도날드 경성대점",
+    "category": "양식>햄버거",
+    "address": "부산광역시 남구 수영로 304 대승타워",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 35.136855,
+    "lng": 129.099411,
+    "dist": 493,
+    "desc": "",
+    "reviews": {
+     "blog": 3919,
+     "cafe": 263,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 11,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "보통 DT는 24시간이지만",
+        "url": "https://blog.naver.com/ricebread_o1/224012503291",
+        "date": "2025-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "영업시간 : 매일 24시간",
+        "url": "https://blog.naver.com/rokujune/224481003387",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1xtkxjy",
+    "name": "해쉬",
+    "category": "음식점>양식",
+    "address": "부산광역시 남구 수영로334번길 24 1층 해쉬",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/hash_gyeongsungdae?from=share&type=WAITING",
+    "lat": 35.137376,
+    "lng": 129.102722,
+    "dist": 270,
+    "desc": "",
+    "reviews": {
+     "blog": 470671,
+     "cafe": 107030,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "남포동 해쉬 HASH 남포동 가성비 양식 맛집 남포동에서 스파게티 먹고 싶을 때 찾는 해쉬 부산 남포직영점",
+        "url": "https://blog.naver.com/joona_zooey/224491155743",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "남포 맛집 부산 데이트는 가성비 좋은 파스타 해쉬",
+        "url": "https://blog.naver.com/solvivi/224495142061",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "창원가로수길카페 가성비 딥바닐라 맛집 해쉬커피",
+        "url": "https://blog.naver.com/dbflclsrn7/224494720539",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 3,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1vj4z31",
+    "name": "다온스시&덮밥",
+    "category": "음식점>일식>초밥,롤",
+    "address": "부산광역시 남구 수영로334번길 6 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.138079,
+    "lng": 129.102352,
+    "dist": 353,
+    "desc": "",
+    "reviews": {
+     "blog": 2034,
+     "cafe": 79,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 14,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 15,
+      "q": [
+       {
+        "text": "[부산] 경성대초밥 맛집 : 밤 8시에도 사람 가득했던 가성비 스시 ‘",
+        "url": "https://blog.naver.com/curious_life0118/224407100384",
+        "date": "2026-09-10",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대초밥 경성대스시 가성비 좋고 분위기 좋은 다온스시&덮밥",
+        "url": "https://blog.naver.com/asolrasido/224430714652",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대초밥 맛집 다온스시&덮밥 | 가성비 좋은 경성대스시 연어구이",
+        "url": "https://blog.naver.com/byrin_/224429297613",
+        "date": "2026-10-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "ptrefwn",
+    "name": "금수돼지국밥 경성부경대점",
+    "category": "음식점>한식",
+    "address": "부산광역시 남구 수영로346번길 12 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.138235,
+    "lng": 129.103586,
+    "dist": 320,
+    "desc": "",
+    "reviews": {
+     "blog": 722,
+     "cafe": 3,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 33,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "요즘 국밥에 푹 빠져있어서 찾아간 경성대 맛집 '금수돼지국밥 경성부경대점' 푸짐한 고기양은 물론이고 소면이랑 공기밥 무한리필까지 정말 혜자스러…",
+        "url": "https://blog.naver.com/jiyeqll_/224488802307",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 대연동 맛집 금수돼지국밥 경성부경대점 섞어국밥 곱빼기와",
+        "url": "https://blog.naver.com/masining/224490899637",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대 맛집 소면과 밥 무한리필 금수돼지국밥 경성부경대점",
+        "url": "https://blog.naver.com/vershache/224491055711",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 대연동 경성대 부경대 주변 혼밥",
+        "url": "https://blog.naver.com/food_algorithm/224498956435",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대 근처에 있어서 그런지 경성대 학생분들도 혼밥을 많이 하러 오는 것 같았어요",
+        "url": "https://blog.naver.com/j_light30/224428209428",
+        "date": "2026-10-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 19,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pidcaye",
+    "name": "쌍둥이돼지국밥 본점",
+    "category": "한식>국밥",
+    "address": "부산광역시 남구 유엔평화로 35-1",
+    "tel": "",
+    "link": "https://www.instagram.com/twinsporksoup",
+    "lat": 35.131771,
+    "lng": 129.092234,
+    "dist": 1195,
+    "desc": "",
+    "reviews": {
+     "blog": 4901,
+     "cafe": 1277,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "(혼밥 가능)부산 남구 대연동 돼지국밥 맛집 쌍둥이돼지국밥 본점",
+        "url": "https://blog.naver.com/xx9076/224495573174",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "오랜만에 혼밥 한 쌍둥이돼지국밥 본점",
+        "url": "https://blog.naver.com/dailypace/224414269781",
+        "date": "2026-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "따뜻한 국물과 돼지고기가 함께 나와 혼자 먹기",
+        "url": "https://cafe.naver.com/junkfoodc/1488",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "메뉴 쌍둥이돼지국밥은 취향에 따라 고를 수 있는 국밥류와 푸짐한 수육",
+        "url": "https://blog.naver.com/rkdgml0000/224482692815",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "정말 야들야들하다 부드러워서 아이가 잘 먹는다 부경대가 근처라 대학생들도 많이 오는 듯 순대도 푸짐하게 들었다 돼지고기도 푸짐하고 인심도 좋은…",
+        "url": "https://blog.naver.com/jpapa52/224407978227",
+        "date": "2026-09-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "긴 줄 서는 수고 없이 연산동 한복판에서 익숙한 쌍둥이돼지국밥의",
+        "url": "https://blog.naver.com/bandlucy/224488701730",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 돼지국밥 2편ㅣ줄 서는 노포 5곳 끝장 정리",
+        "url": "https://blog.naver.com/hogoust/224447381330",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "혼자 먹기 좋고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 32,
+      "fit": 14,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p10lbtcv",
+    "name": "카레온 부산 경성대본점",
+    "category": "음식점>일식>카레",
+    "address": "부산광역시 남구 용소로7번길 80 1층 카레온",
+    "tel": "",
+    "link": "https://youtube.com/@karaeon_official",
+    "lat": 35.13839,
+    "lng": 129.104212,
+    "dist": 326,
+    "desc": "",
+    "reviews": {
+     "blog": 879,
+     "cafe": 1,
+     "latest": "2026-11-13"
+    },
+    "studentPosts": 19,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "가성비 좋은 경성대밥집 추천 경성대 야와라카이 2인세트 부타동 김",
+        "url": "https://blog.naver.com/dlsehf3693/224447045212",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대카레 돈까스 부산카레 가성비 맛집 카레온 부산 경성대본점",
+        "url": "https://blog.naver.com/cns0410/224244066557",
+        "date": "2026-04-07",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대점심맛집 카레온 경성대본점 가성비 좋고 다양한 메뉴를 즐",
+        "url": "https://blog.naver.com/hi_dokyung/224094998913",
+        "date": "2025-12-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대부경대역 근처 대학생과 직장인 모두가 좋아하는 카레온 부",
+        "url": "https://blog.naver.com/btobsubsub/223966982171",
+        "date": "2025-08-11",
+        "src": "블로그"
+       },
+       {
+        "text": "식사 후 계산할 때 주차 지원 여부 한 번 더 확인하시면 좋을 것 같아요 〰️ [가게 외부] 경성대부경대맛집 부산돈카츠맛집 카레온 부산 경성대…",
+        "url": "https://blog.naver.com/dongulll2/224165933264",
+        "date": "2026-01-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 21,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "ps20fq7",
+    "name": "개미집 경성대점",
+    "category": "한식>낙지요리",
+    "address": "부산광역시 남구 용소로7번길 45 1층",
+    "tel": "",
+    "link": "https://www.개미집.com/?adcode=mk_BK",
+    "lat": 35.137764,
+    "lng": 129.102514,
+    "dist": 316,
+    "desc": "",
+    "reviews": {
+     "blog": 3797,
+     "cafe": 84,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 15,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "진짜 잘 모르겟어요 웨이팅까지 해야 한다고 하더리구여 다른 지점 방문은 많이 안 해봤지만 경성대점은 정말 맛있더라구요 부산 여행오신 분들 부산…",
+        "url": "https://blog.naver.com/pigyo-/224293519595",
+        "date": "2026-05-22",
+        "src": "블로그"
+       },
+       {
+        "text": "개미집 경성대점 #개미집 #부산낙지볶음 #경성대맛집 오랜만에 낙지볶음 광안리 개미집 가려다가 줄 서고 밖에서 기다려야할거 같아서",
+        "url": "https://blog.naver.com/untilthelastminute/223533413056",
+        "date": "2024-08-10",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p3ecen",
+    "name": "KFC 경성대부경대",
+    "category": "양식>햄버거",
+    "address": "부산광역시 남구 수영로 324 리마크빌대연 주상복합 1층",
+    "tel": "",
+    "link": "https://www.kfckorea.com/",
+    "lat": 35.137816,
+    "lng": 129.10153,
+    "dist": 379,
+    "desc": "",
+    "reviews": {
+     "blog": 769,
+     "cafe": 55,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 49,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "그리고 양념치킨도 하나 추가했습니다 주문은 KFC 어플로 미리 했어요 밤 9시 맞춰 주문 완료 매장에 직접 찾으러 갔습니다 KFC 경성대부경대…",
+        "url": "https://blog.naver.com/ehehii/224460028923",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 영업하는 점포 음식 사진 소박한",
+        "url": "https://blog.naver.com/wilsonyummy/224411509909",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "지도 & 시간 KFC 메뉴 시그니처 징거버거 생일 쿠폰 에그타르트 가까운 KFC를 찾아가세요 24시간 KFC 경성대부경대 기준 시간입니다 5",
+        "url": "https://blog.naver.com/goku1994/224334968986",
+        "date": "2026-07-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비",
+        "url": "https://blog.naver.com/1125ojae/224226982310",
+        "date": "2026-03-23",
+        "src": "블로그"
+       },
+       {
+        "text": "곳은 KFC 경성대부경대 점입니다 입구에 있는 키오스크에도 광고가 한창이네요~ 처음에는 업사이드다운징거만 먹으려고 했는데 기묘한 2인 세트가 …",
+        "url": "https://blog.naver.com/yolikkeu/224103803339",
+        "date": "2025-12-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 20,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p18hrl12",
+    "name": "홍익돈까스 부산대연점",
+    "category": "음식점>일식>돈가스",
+    "address": "부산광역시 남구 용소로8번길 37 1층 홍익돈까스 부산대연점",
+    "tel": "",
+    "link": "https://www.instagram.com/hongikdonkatsu_official/",
+    "lat": 35.135727,
+    "lng": 129.098537,
+    "dist": 549,
+    "desc": "",
+    "reviews": {
+     "blog": 614,
+     "cafe": 34,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 15,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 ㅆㅅㅌㅊ 남은거 포장해와소 담날까지 먹었어요 가성비 개쩌는 돈까스 집입니다:) 방문해보세요",
+        "url": "https://blog.naver.com/miniee-/224402739812",
+        "date": "2026-09-06",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 끝판왕 경양식 돈까스 맛집 홍익돈까스 부산대연점",
+        "url": "https://cafe.naver.com/phoneused/8433",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대맛집 푸짐한 홍익돈까스 부산대연점",
+        "url": "https://blog.naver.com/marilov21/224437423555",
+        "date": "2026-10-10",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐해서 각각 돈까스 매력이 확실히 뚜렷해서 취형껏 즐기기에 너무 좋았어요",
+        "url": "https://blog.naver.com/rabbitsy/224436916649",
+        "date": "2026-10-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대 맛집 홍익돈까스 부산대연점 후기｜평일 점심에도 웨이팅이",
+        "url": "https://blog.naver.com/pistachhio/224439568217",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "차림표 돈까스 정식 (13,000) X3 웨이팅을 하는 동안 주문을 미리 해둬야하는데데 계산까지 다 미리",
+        "url": "https://blog.naver.com/parkhju0721/224142588637",
+        "date": "2026-01-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 16,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "puhuhac",
+    "name": "그집짬뽕0927 대연점",
+    "category": "음식점>중식당",
+    "address": "부산광역시 남구 용소로7번길 60 영광드림타워 1층 102호",
+    "tel": "",
+    "link": "https://www.instagram.com/guejib0927",
+    "lat": 35.13792,
+    "lng": 129.103302,
+    "dist": 295,
+    "desc": "",
+    "reviews": {
+     "blog": 479,
+     "cafe": 4,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 12,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "혼밥석과 아기의자☑️ 수용 좌석은 꽤 되는 편 2인 짬짜세트 찹쌀탕수육을 좋아하세요•••",
+        "url": "https://blog.naver.com/wjd2351/224495958598",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 부경대 먹자골목에 위치해있고 지하철역과도 가까워서 접근성이 너무 좋아요 넓고 쾌적한 내부에 셀프바도 구비되어 있어서 혼밥으로도 편하게 …",
+        "url": "https://blog.naver.com/review_panda/224370897176",
+        "date": "2026-08-07",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 경성대부경대역 주변 군침 도는 혼밥 맛집 그집짬뽕0927 대연점",
+        "url": "https://blog.naver.com/food_algorithm/224349041692",
+        "date": "2026-07-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대연동 경성대 맛집 그집짬뽕0927 대연점 아주아주 푸짐하고 맛있는",
+        "url": "https://blog.naver.com/truehlove/224450864008",
+        "date": "2026-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대맛집 대연동중국집 그집짬뽕0927 푸짐하게 즐기는 짬짜세트",
+        "url": "https://blog.naver.com/4__18k/224372888429",
+        "date": "2026-08-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 13,
+      "fit": 14,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pkhkki8",
+    "name": "샤브올데이 부산대연점",
+    "category": "음식점>일식>샤브샤브",
+    "address": "부산광역시 남구 못골로 87 대연스퀘어 4층",
+    "tel": "",
+    "link": "https://샤브올데이.com",
+    "lat": 35.136163,
+    "lng": 129.091907,
+    "dist": 1154,
+    "desc": "",
+    "reviews": {
+     "blog": 952,
+     "cafe": 73,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 7,
+      "q": [
+       {
+        "text": "맛있는 곳을 찾아다니는 식도리입니다 오늘은 부산 대연동에 무한리필 전문점 샤브올데이 부산대연점에 다녀왔어요",
+        "url": "https://blog.naver.com/sikdoripick/224478528140",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "주말 런치 소고기 무한리필 가",
+        "url": "https://blog.naver.com/sje4003/224481444074",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동무한리필 #대연동가족외식 #대연동모임장소 #샤브올데이 #부산데이트 #부산맛집추천",
+        "url": "https://blog.naver.com/post_0623/224431827762",
+        "date": "2026-10-05",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "용호점 첨 와봤는데 음식도 괜찮고 넓고 분위기도 좋네요",
+        "url": "https://cafe.naver.com/cafeadvertisement/271073",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "역시나 쾌적하고 넓고 주차하기좋은 용호점 ㅋ 야채가득담아오고~ 남편도 다이어트하느라 소식좌가 되어서 뷔페오면 항상 손해보는거 같은",
+        "url": "https://cafe.naver.com/cafeadvertisement/276850",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "아이들과 가기 좋은 대연동 가성비,디저",
+        "url": "https://blog.naver.com/post_0623/224431827762",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산 남구] 200% 만족했던 가성비 문현동 맛집",
+        "url": "https://blog.naver.com/nachosflavor/224496801888",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "혼자 샤브올데이 혼밥하고 온 후기 썰",
+        "url": "https://blog.naver.com/jangbo-go/224412418568",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥 가능 여",
+        "url": "https://blog.naver.com/jangbo-go/224309184097",
+        "date": "2026-06-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 23,
+      "fit": 24,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1r8qoqk",
+    "name": "근사한중화요리 중찬 경성대본점",
+    "category": "중식>중식당",
+    "address": "부산광역시 남구 수영로334번길 22",
+    "tel": "",
+    "link": "",
+    "lat": 35.137472,
+    "lng": 129.102724,
+    "dist": 278,
+    "desc": "",
+    "reviews": {
+     "blog": 344,
+     "cafe": 0,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 15,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산 대연동 경성대 부경대 주변 혼밥",
+        "url": "https://blog.naver.com/food_algorithm/224461030390",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 대연동 경성대 중국집 맛집 혼밥으로도 유명한 근사한중화요",
+        "url": "https://blog.naver.com/ejs4066/224424317100",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대중국집 '중찬' 경성대본점 혼밥후기",
+        "url": "https://blog.naver.com/smileatgod/224462869864",
+        "date": "2026-11-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[부산 남구] 경성대 중국집 경성대 근처 점심 맛집 가성비 점심추천",
+        "url": "https://blog.naver.com/ehdb77/224467487904",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "인근 유료 주차장 이용 특징 대학가 중식당 가성비 나쁘지 않음 깔끔하고",
+        "url": "https://blog.naver.com/cns0410/224467481375",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "[경성대 중식집ㅣ근사한중화요리 중찬 후기] 가성비 점심식사 혼밥",
+        "url": "https://blog.naver.com/hyemhost/224323427789",
+        "date": "2026-06-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 12,
+      "fit": 14,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "pq85am9",
+    "name": "완벌집 경성대본점",
+    "category": "한식>육류,고기요리",
+    "address": "부산광역시 남구 용소로13번길 36 2층",
+    "tel": "",
+    "link": "https://wanbeoljib.com",
+    "lat": 35.136953,
+    "lng": 129.102473,
+    "dist": 251,
+    "desc": "",
+    "reviews": {
+     "blog": 1008,
+     "cafe": 4,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 11,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "pdpure8",
+    "name": "1953형제돼지국밥 본점",
+    "category": "한식>국밥",
+    "address": "부산광역시 남구 용소로13번길 29-1",
+    "tel": "",
+    "link": "https://www.1953bros.com/",
+    "lat": 35.137075,
+    "lng": 129.102067,
+    "dist": 289,
+    "desc": "",
+    "reviews": {
+     "blog": 668,
+     "cafe": 33,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "뽀얀 국물에 푸짐한 돼지고기가 들어간",
+        "url": "https://blog.naver.com/bsnamgupb/224427198147",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "하나인 돼지국밥은 뽀얀 국물과 푸짐한 돼지고기가 어우러져 많은 이들의",
+        "url": "https://cafe.naver.com/busanzine/550",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 12,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "prn2eeg",
+    "name": "미슐당 대연본점",
+    "category": "음식점>일식>일식당",
+    "address": "부산광역시 남구 용소로13번길 80 1층 미슐당",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/misyuldang?from=share&type=WAITING",
+    "lat": 35.137905,
+    "lng": 129.10456,
+    "dist": 270,
+    "desc": "",
+    "reviews": {
+     "blog": 595,
+     "cafe": 9,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 13,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "부산 경성대 맛집 미슐당 대연본점 혼밥하기 좋은 규카츠 전문점 추",
+        "url": "https://blog.naver.com/postmealdiary/224498217380",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대점심혼밥",
+        "url": "https://blog.naver.com/cny08/224462424605",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "개인 화로에 굽는 부산 규카츠 맛집 미슐당 경성대밥집 #부산경대맛집 #미슐당대연본점 #경성대역점심밥집 #부산규카츠맛집 #부경대점심 #부산남구외…",
+        "url": "https://blog.naver.com/ndpsn/224474155553",
+        "date": "2026-11-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 대연동 맛집 미슐당 대연본점 | 경성대 웨이팅 맛집 규카츠",
+        "url": "https://blog.naver.com/bongbong00000/224420556184",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "평소에 가면 줄 서서 먹는 다했는데 오픈하자마자 가니 자리가 있었습니다",
+        "url": "https://cafe.naver.com/directwedding/7610727",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 15,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p188j5jy",
+    "name": "오일리 경성대본점",
+    "category": "음식점>양식",
+    "address": "부산광역시 남구 수영로322번길 49-3 1층 오일리 경성대본점",
+    "tel": "",
+    "link": "https://www.instagram.com/oilly.kr",
+    "lat": 35.13593,
+    "lng": 129.102663,
+    "dist": 180,
+    "desc": "",
+    "reviews": {
+     "blog": 488,
+     "cafe": 2,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 17,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "부경대 근처에서 가성비도 좋고 분위기도 너무 예뻐서 대학생들 사이에서도 인기가 많은 파스타 맛집 '오일리 경성대본점'에 다녀왔어요",
+        "url": "https://blog.naver.com/happy-nyoung/224496216727",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대부경대 가성비양식 오일리 경성대본점 솔직후기",
+        "url": "https://blog.naver.com/cns0410/224477053424",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "[오일리] 경성대본점•학생 가성비 양식 맛집",
+        "url": "https://blog.naver.com/seulbi0654/224401397918",
+        "date": "2026-09-05",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 14,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p1ju4fe7",
+    "name": "우에",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로13번길 16 B동 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/ue.busan",
+    "lat": 35.136506,
+    "lng": 129.101508,
+    "dist": 301,
+    "desc": "",
+    "reviews": {
+     "blog": 137,
+     "cafe": 14,
+     "latest": "2026-10-20"
+    },
+    "studentPosts": 21,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "가성비",
+        "url": "https://blog.naver.com/youn9ga/224422522440",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대술집 우에 1차 2차로 오기 좋은 가성비 좋은 안주맛집",
+        "url": "https://blog.naver.com/yme814/224418213248",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대부경대 가성비 모임 장소 우에 단체회식 저렴한 안주",
+        "url": "https://blog.naver.com/nunu_nana_12/224295400037",
+        "date": "2026-05-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산 남구 경성대부경대맛집 단체모임하기 좋은 경성대부경대술집",
+        "url": "https://blog.naver.com/cjsskdnjs0/224265514106",
+        "date": "2026-04-26",
+        "src": "블로그"
+       },
+       {
+        "text": "깔끔하고 단체 모임하기 좋은 안",
+        "url": "https://blog.naver.com/matmatmutmut/223884114177",
+        "date": "2025-05-31",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대부경대 회식 장소 추천 | 단체석",
+        "url": "https://blog.naver.com/ddua_g/224287643609",
+        "date": "2026-05-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "우에 ⬇️ 부산 남구 용소로13번길 16 B동 2층 / 경대부경대 3번 출구에서 226m 운영시간: 오후5시~새벽4시 / 0507-1398-6…",
+        "url": "https://blog.naver.com/dailyjoy_176/224440847345",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대역 3번 출구에서 나오면 222m 거리) 오후 5시 ~ 다음날 새벽 3시",
+        "url": "https://blog.naver.com/nunu_nana_12/224295400037",
+        "date": "2026-05-24",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대역 3번 출구 222m) 전화 : 0507-1398-6365 영업 : 오후 5시 ~ 다음날 새벽 3시",
+        "url": "https://blog.naver.com/ddua_g/224287643609",
+        "date": "2026-05-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "우에 Food 우에 주소: 부산 남구 용소로13번길 16 B동 2층 전화번호: 0507-1398-6365 영업시간: 매일 17-05시 (04시…",
+        "url": "https://blog.naver.com/green__0509/223888479815",
+        "date": "2025-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "예약 가능",
+        "url": "https://blog.naver.com/nanji_85/223755215203",
+        "date": "2025-02-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 6,
+      "fit": 16,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1huvu87",
+    "name": "삼굽살 경성대점",
+    "category": "한식>돼지고기구이",
+    "address": "부산광역시 남구 용소로13번길 26 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/samgupsal.ksu?igsh=cXBieXBtNWF6d3U5",
+    "lat": 35.136765,
+    "lng": 129.102079,
+    "dist": 268,
+    "desc": "",
+    "reviews": {
+     "blog": 261,
+     "cafe": 0,
+     "latest": "2026-09-28"
+    },
+    "studentPosts": 13,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "덕분에 너무 맛있게 잘 먹고 왔습니다 #경성대고기집 #부경대고기집 #경성대가성비맛집 #부경대저녁맛집 #경성대삼겹살 #경성대삼굽살 #삼굽살경성대점",
+        "url": "https://blog.naver.com/chfhd2283/224425198026",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "삼굽살 경성대점 주소: 부산 남구 용소로13번길 26 1층 전화: 0507-1371-6364 이용시간: 매일16:00~다음 날 01:00 00…",
+        "url": "https://blog.naver.com/sinbe0329/224365142420",
+        "date": "2026-08-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1qshlot",
+    "name": "맛나감자탕 대연점",
+    "category": "한식>감자탕",
+    "address": "부산광역시 남구 진남로 17",
+    "tel": "",
+    "link": "http://withmattna.com/bbs/board.php?bo_table=list&wr_id=166",
+    "lat": 35.136514,
+    "lng": 129.091423,
+    "dist": 1201,
+    "desc": "",
+    "reviews": {
+     "blog": 2698,
+     "cafe": 141,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 0,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "사리로 주문한 쫀득한 수제비까지 푸짐한 감자탕에는 야들야들한 감자뼈와 고기 육수 잘 베어든",
+        "url": "https://blog.naver.com/82bubu/224480837986",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "당면이 푸짐하게 나왔어요 깻잎 한가득 들어간",
+        "url": "https://blog.naver.com/yougo15/224357827314",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부산대연동맛집 편리한 주차와 푸짐한 맛나감자탕대연점",
+        "url": "https://blog.naver.com/love-06/223341886755",
+        "date": "2024-02-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 남구 대연동 맛집 단체 모임 장소로 딱인 주차 가능한 감자탕",
+        "url": "https://blog.naver.com/yougo15/224357827314",
+        "date": "2026-07-25",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동 단체모임 회식하기 좋은 맛나감자탕 대연점 후기",
+        "url": "https://blog.naver.com/skp319/224216279561",
+        "date": "2026-03-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 29,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p19wxuum",
+    "name": "호랑마라 부산 경성대 부경대본점",
+    "category": "중식>마라탕",
+    "address": "부산광역시 남구 용소로7번길 6 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.136759,
+    "lng": 129.100787,
+    "dist": 372,
+    "desc": "",
+    "reviews": {
+     "blog": 173,
+     "cafe": 0,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 30,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 17,
+      "q": [
+       {
+        "text": "경성대맛집 호랑마라 부산 경성대 부경대본점 새벽 공수 야채에 퇴근하고 혼밥한 마라탕 후기 방문자분들 혹시 마라탕 좋아하세요",
+        "url": "https://blog.naver.com/anheung74/224495372631",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대맛집 호랑마라 부산 경성대 부경대본점 새벽에 들여온 신선한 야채로 혼자 먹은 마라탕 후기",
+        "url": "https://blog.naver.com/anodong0319/224497584827",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥도 가능한 신선한 마라의",
+        "url": "https://blog.naver.com/borocafe2/224484206162",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "부경대맛집 호랑마라 부산 경성대 부경대본점 새벽 공수 채소 마라",
+        "url": "https://blog.naver.com/2tmf2di/224489331084",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대맛집 호랑마라 부산 경성대 부경대본점 새벽 공수 야채에 퇴",
+        "url": "https://blog.naver.com/anheung74/224495372631",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대맛집 호랑마라 부산 경성대 부경대본점 새벽에 들여온 신선",
+        "url": "https://blog.naver.com/anodong0319/224497584827",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 8,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1apzmhw",
+    "name": "참못골돼지국밥",
+    "category": "한식>국밥",
+    "address": "부산광역시 남구 못골로12번길 4 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.135234,
+    "lng": 129.084147,
+    "dist": 1857,
+    "desc": "",
+    "reviews": {
+     "blog": 2277,
+     "cafe": 121,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "국물이 진하고 푸짐하게 맛있는 곳이라 후기",
+        "url": "https://blog.naver.com/new_naeun/224486843428",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "한줄평 : 국밥 한 끼부터 푸짐한 수육에 술 한잔까지 즐기기 좋은 대연동밥집",
+        "url": "https://blog.naver.com/kospread17/224439088785",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "느낀 참못골돼지국밥의 특징 5가지를 꼽아보면 국밥뿐 아니라 다양한 돼지고기 요리가 있음 고기 양이 전체적으로 푸짐한 편 아이가 먹기 좋은 키즈…",
+        "url": "https://blog.naver.com/from-luna/224407237520",
+        "date": "2026-09-10",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대연동밥집 동파육 수육백반 부산 남구청 데이트 혼밥 점심식사 추",
+        "url": "https://blog.naver.com/changyuan2/224487598646",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 돼지국밥 참못골돼지국밥 혼밥 가능한 대연동 맛집",
+        "url": "https://blog.naver.com/yaeun32/224470366227",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동 맛집 참못골돼지국밥 내돈내산 남구청 근처 혼밥하기 좋은",
+        "url": "https://blog.naver.com/danida_ni_/224422213587",
+        "date": "2026-09-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 27,
+      "fit": 14,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p34uhb",
+    "name": "갱갱덮밥 경성대부경대점",
+    "category": "음식점>일식>덮밥",
+    "address": "부산광역시 남구 용소로 56 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gangdaeyeon_/",
+    "lat": 35.132358,
+    "lng": 129.101,
+    "dist": 474,
+    "desc": "",
+    "reviews": {
+     "blog": 83,
+     "cafe": 0,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 26,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경성대 부경대 맛집 혼밥추천 점심 가성비 갱갱덮밥",
+        "url": "https://blog.naver.com/heeya1303/224372070219",
+        "date": "2026-08-08",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대부경대 | 혼밥 맛집 ‘갱갱덮밥’ 내돈내산 후기",
+        "url": "https://blog.naver.com/zzzxxx0579/224351288989",
+        "date": "2026-07-19",
+        "src": "블로그"
+       },
+       {
+        "text": "사케동이 먹고 싶어서 찾아간 부경대 정문 혼밥",
+        "url": "https://blog.naver.com/hee930622/224394107830",
+        "date": "2026-08-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대 부경대 가성비 맛집 갱갱덮밥 종류",
+        "url": "https://blog.naver.com/pp104802/224189037067",
+        "date": "2026-02-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 부경대 맛집 혼밥추천 점심 가성비 갱갱덮밥",
+        "url": "https://blog.naver.com/heeya1303/224372070219",
+        "date": "2026-08-08",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 2,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p6vcn6x",
+    "name": "김유순대구뽈찜",
+    "category": "한식>아귀찜,해물찜",
+    "address": "부산광역시 남구 진남로 15 김유순 대구뽈찜",
+    "tel": "",
+    "link": "",
+    "lat": 35.136359,
+    "lng": 129.091517,
+    "dist": 1191,
+    "desc": "",
+    "reviews": {
+     "blog": 5533,
+     "cafe": 1025,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 11,
+      "q": [
+       {
+        "text": "양파 다대기가 산처럼 쌓인 김유순",
+        "url": "https://blog.naver.com/jhk2667/224489397940",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 대연동 김유순대구뽈찜 후기 (일요일 웨이팅 30분",
+        "url": "https://blog.naver.com/gyujin8804/224496913119",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산맛집 #부산대연동맛집 #부산남구맛집 #김유순대구뽈찜 #김유순대구뽈찜전문점 #대구뽈찜 #부산대구뽈찜 #대구뽈찜맛집 #충무식당 #부산로컬맛집…",
+        "url": "https://blog.naver.com/teranais/224457868430",
+        "date": "2026-10-29",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1qellvt",
+    "name": "츄러스1500 부산 부경대점",
+    "category": "음식점>카페,디저트",
+    "address": "부산광역시 남구 수영로346번길 11 1층 츄러스1500 부산 부경대점",
+    "tel": "",
+    "link": "https://www.instagram.com/churros1500_daeyeon/",
+    "lat": 35.138372,
+    "lng": 129.103868,
+    "dist": 328,
+    "desc": "",
+    "reviews": {
+     "blog": 119,
+     "cafe": 3,
+     "latest": "2026-11-05"
+    },
+    "studentPosts": 32,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "부산 대연카페 츄러스1500 부산 부경대점 가성비 디저트 추천",
+        "url": "https://blog.naver.com/baam_soo/223889374543",
+        "date": "2025-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 대연동 카페 : 츄러스1500 부경대점 | 가성비 디저트 맛집",
+        "url": "https://blog.naver.com/hyeon_460/223629612971",
+        "date": "2024-10-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[대연동카페] \"츄러스1500 부산부경대점\" 가성비 내리는 디저트맛",
+        "url": "https://blog.naver.com/wnwihihi/223545754248",
+        "date": "2024-08-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "⬇️ 츄러스1500 부산 부경대점 매일 점심 12시부터 새벽 3시까지 운영 경성대부경대역에서 도보로 7분 거리에 위치 태림주차장/부경주차장 유…",
+        "url": "https://blog.naver.com/abc12775/223747747417",
+        "date": "2025-02-04",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대 가성비 디저트 맛집 새벽까지 하는 츄러스1500(",
+        "url": "https://blog.naver.com/loiloi1982/223418482192",
+        "date": "2024-04-17",
+        "src": "블로그"
+       },
+       {
+        "text": "03 라스트오더02:30 점심부터 방문가능한데 새벽3시까지",
+        "url": "https://blog.naver.com/popo_o__/223536124618",
+        "date": "2024-08-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 4,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "pgkva89",
+    "name": "백소정 경성대부경대점",
+    "category": "음식점>일식>돈가스",
+    "address": "부산광역시 남구 용소로19번길 35",
+    "tel": "",
+    "link": "https://baeksojeong.com/",
+    "lat": 35.136499,
+    "lng": 129.102491,
+    "dist": 220,
+    "desc": "",
+    "reviews": {
+     "blog": 221,
+     "cafe": 7,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 31,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "최근 점심시간에 경성대부경대 학생들이 '항상 줄서서먹는 맛집' 한 군데가 눈에 띄었는데요",
+        "url": "https://blog.naver.com/mimininini/222909275219",
+        "date": "2022-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "무려 웨이팅까지 있었고요 ㅋㅋㅋ 부산맛집 백소정 경성대부경대점을 방문했는데요 여기는 주차가 조금 그래요",
+        "url": "https://cafe.naver.com/secretcontessa/159604",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "주변 줄서는 식당이 많아 유동인구가 매우 많은",
+        "url": "https://cafe.naver.com/sonchangup/109387",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 10,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "piqdle0",
+    "name": "춘리마라탕 경성대점",
+    "category": "중식>마라탕",
+    "address": "부산광역시 남구 용소로 11 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.136417,
+    "lng": 129.100807,
+    "dist": 357,
+    "desc": "",
+    "reviews": {
+     "blog": 145,
+     "cafe": 2,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 20,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대연동 마라탕 혼밥하기 좋은 춘리마라탕 경성대점 메뉴 추천 후기",
+        "url": "https://blog.naver.com/ton-ton-/224477324092",
+        "date": "2026-11-15",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대 마라탕맛집 경성대혼밥 춘리마라탕",
+        "url": "https://blog.naver.com/kdl0303/224405593502",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼밥하기 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 5,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p1xosaw7",
+    "name": "도련님숯불갈비 경성대본점",
+    "category": "한식>육류,고기요리",
+    "address": "부산광역시 남구 수영로322번길 32 1층",
+    "tel": "",
+    "link": "https://young-master.wywh.co.kr/",
+    "lat": 35.13641,
+    "lng": 129.10198,
+    "dist": 257,
+    "desc": "",
+    "reviews": {
+     "blog": 62,
+     "cafe": 0,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 16,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 경성대부경대 / 경성대맛집으로 찾기 좋은 가성비 좋은 경성대",
+        "url": "https://blog.naver.com/dianaih/224493462133",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "번에 도련님 유튜브 보고 한 번 갔다가 가성비도 좋고 맛있어서 다시 방문했습니다",
+        "url": "https://blog.naver.com/los0110/223934620459",
+        "date": "2025-07-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 48,
+     "parts": {
+      "pop": 1,
+      "fit": 7,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "p10zruhd",
+    "name": "마라섬 마라탕&딤섬 경성대부경대점",
+    "category": "음식점>마라탕",
+    "address": "부산광역시 남구 수영로322번길 8 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.137364,
+    "lng": 129.101331,
+    "dist": 361,
+    "desc": "",
+    "reviews": {
+     "blog": 103,
+     "cafe": 1,
+     "latest": "2026-10-29"
+    },
+    "studentPosts": 28,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   },
+   {
+    "id": "ppxagi4",
+    "name": "도야짬뽕 대연점",
+    "category": "음식점>중식당",
+    "address": "부산광역시 남구 유엔평화로 32 1동 1층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/doyajjamppong_daeyeon",
+    "lat": 35.132275,
+    "lng": 129.091843,
+    "dist": 1210,
+    "desc": "",
+    "reviews": {
+     "blog": 186,
+     "cafe": 15,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "dong:1동",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 21,
+      "q": [
+       {
+        "text": "대연동 맛집 도야짬뽕 위치 및 영업정보 대연동 맛집 도야짬뽕 대연점 위치는 지도 들어가서 확인해보시고요 인더짐 다닐 때 늘 지나가던 길에 있었…",
+        "url": "https://blog.naver.com/popsmommy/224491560333",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 대연동중국집 도야짬뽕 24시간 단체룸식당",
+        "url": "https://blog.naver.com/alice0837/224497883656",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산맛집 #부산여행 #대연동짬뽕24시 #도야짬뽕대연점",
+        "url": "https://blog.naver.com/o3764/224494963409",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "부산 24시간 식당 도야짬뽕 이 중국집이 있기때문이다 ㅋㅋ #도야짬뽕 #부산24시간식당 #부산밥무한리필 #부산주차장식당 도야짬뽕 대연점 부산광…",
+        "url": "https://blog.naver.com/silsil3496/224423505420",
+        "date": "2026-09-27",
+        "src": "블로그"
+       },
+       {
+        "text": "탕수육까지 푸짐하게",
+        "url": "https://blog.naver.com/9gureely/224448640599",
+        "date": "2026-10-21",
+        "src": "블로그"
+       },
+       {
+        "text": "아라신 대연 다래반점 선화의 삼겹살 무한리필 방배역점 오유니통닭 차돌풍(방배점) 골목집 일미칼국수",
+        "url": "https://cafe.naver.com/koda/11",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 양이 많다는 글이 많아요",
+    "score": {
+     "total": 38,
+     "parts": {
+      "pop": 9,
+      "fit": 10,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 33,
+    "top": false
+   },
+   {
+    "id": "pshvx60",
+    "name": "맥도날드 부산황령DT점",
+    "category": "양식>햄버거",
+    "address": "부산광역시 남구 황령대로 374",
+    "tel": "",
+    "link": "https://www.mcdonalds.co.kr/",
+    "lat": 35.144931,
+    "lng": 129.09776,
+    "dist": 1220,
+    "desc": "",
+    "reviews": {
+     "blog": 143,
+     "cafe": 14,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 9,
+      "q": [
+       {
+        "text": "⏰ 영업시간 24시간 영업",
+        "url": "https://blog.naver.com/zzeebu_aunt/224415932771",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "#내돈내산 맥도날드 부산황령DT점 부산 남구 황령대로 374 24시간 영업 연중무휴 051-911-4700 주차",
+        "url": "https://blog.naver.com/doyeoni0613/224243774469",
+        "date": "2026-04-07",
+        "src": "블로그"
+       },
+       {
+        "text": "다녀와봤습니다 맥도날드 부산황령DT점 부산 남구 황령대로 374 051-911-4700 ⏰ 24시간 연중무휴 ️ 주차가능 드라이브스루 평소엔 …",
+        "url": "https://blog.naver.com/johs1125/224349210706",
+        "date": "2026-07-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 7,
+      "fit": 3,
+      "student": 9,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 34,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p127e71a",
+    "name": "갓생맥주 본점",
+    "category": "술집>맥주,호프",
+    "address": "부산광역시 남구 용소로13번길 23 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/godsaengbeer?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "lat": 35.136799,
+    "lng": 129.101861,
+    "dist": 287,
+    "desc": "",
+    "reviews": {
+     "blog": 3156,
+     "cafe": 39,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 5,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "워낙 가성비도 좋고 분위기도 힙해서 경성대 부경대 술집이나 대연동",
+        "url": "https://blog.naver.com/zziony_s/224368806808",
+        "date": "2026-08-05",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 연남 맥주 가맥집",
+        "url": "https://blog.naver.com/jtm0815/224472911480",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "강서구청 야끼니꾸 가성비 끝판왕 '기춘",
+        "url": "https://blog.naver.com/iso-leucine/224493775198",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "경성대맛집 갓생맥주본점은 단체 예약 지하수용 가능 인원 5명~50명까지 가능하다고 해요 단체 모임 장소로 좋아요 화장실은 지하에 있어요 주문은…",
+        "url": "https://blog.naver.com/happy_0500/224293450941",
+        "date": "2026-05-22",
+        "src": "블로그"
+       },
+       {
+        "text": "그래서 단체로 이용도 가능합니다",
+        "url": "https://blog.naver.com/nolgo_mukja_/224330426290",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "단체로 회식하기에도 이보다 좋은 곳이 있을까 싶을 정도로 만족스러웠던 곳이에요",
+        "url": "https://blog.naver.com/worco/224187092912",
+        "date": "2026-02-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "동촌유원지 맛집 칠복 본점에서 즐긴 소고기 화로구이와 스키야끼 오랜만에 남편이랑 주말 데이트를",
+        "url": "https://blog.naver.com/crystal__1219/224487098726",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "com/bini9201/223843610295 가게 분위기도 좋고 피자가 맛있어요 데이트 하기 좋아요 이번엔 포장했지만 맥주 무제한 탐나더라구…",
+        "url": "https://cafe.naver.com/zzangbusan/21295",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "감성 넘치는 인테리어로 데이트하기에도 좋겠더라고요",
+        "url": "https://cafe.naver.com/zzangbusan/18797",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "그중에서 sns를 뜨겁게 달구며 대학생들은",
+        "url": "https://blog.naver.com/eatliny/224297218215",
+        "date": "2026-05-27",
+        "src": "블로그"
+       },
+       {
+        "text": "친구들과 모임하기에도",
+        "url": "https://blog.naver.com/worco/224187092912",
+        "date": "2026-02-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 82,
+     "parts": {
+      "pop": 22,
+      "fit": 20,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1ju4fe7",
+    "name": "우에",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로13번길 16 B동 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/ue.busan",
+    "lat": 35.136506,
+    "lng": 129.101508,
+    "dist": 301,
+    "desc": "",
+    "reviews": {
+     "blog": 137,
+     "cafe": 14,
+     "latest": "2026-10-20"
+    },
+    "studentPosts": 21,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "가성비",
+        "url": "https://blog.naver.com/youn9ga/224422522440",
+        "date": "2026-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대술집 우에 1차 2차로 오기 좋은 가성비 좋은 안주맛집",
+        "url": "https://blog.naver.com/yme814/224418213248",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대부경대 가성비 모임 장소 우에 단체회식 저렴한 안주",
+        "url": "https://blog.naver.com/nunu_nana_12/224295400037",
+        "date": "2026-05-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "부산 남구 경성대부경대맛집 단체모임하기 좋은 경성대부경대술집",
+        "url": "https://blog.naver.com/cjsskdnjs0/224265514106",
+        "date": "2026-04-26",
+        "src": "블로그"
+       },
+       {
+        "text": "깔끔하고 단체 모임하기 좋은 안",
+        "url": "https://blog.naver.com/matmatmutmut/223884114177",
+        "date": "2025-05-31",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대부경대 회식 장소 추천 | 단체석",
+        "url": "https://blog.naver.com/ddua_g/224287643609",
+        "date": "2026-05-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "우에 ⬇️ 부산 남구 용소로13번길 16 B동 2층 / 경대부경대 3번 출구에서 226m 운영시간: 오후5시~새벽4시 / 0507-1398-6…",
+        "url": "https://blog.naver.com/dailyjoy_176/224440847345",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대역 3번 출구에서 나오면 222m 거리) 오후 5시 ~ 다음날 새벽 3시",
+        "url": "https://blog.naver.com/nunu_nana_12/224295400037",
+        "date": "2026-05-24",
+        "src": "블로그"
+       },
+       {
+        "text": "부경대역 3번 출구 222m) 전화 : 0507-1398-6365 영업 : 오후 5시 ~ 다음날 새벽 3시",
+        "url": "https://blog.naver.com/ddua_g/224287643609",
+        "date": "2026-05-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "우에 Food 우에 주소: 부산 남구 용소로13번길 16 B동 2층 전화번호: 0507-1398-6365 영업시간: 매일 17-05시 (04시…",
+        "url": "https://blog.naver.com/green__0509/223888479815",
+        "date": "2025-06-05",
+        "src": "블로그"
+       },
+       {
+        "text": "예약 가능",
+        "url": "https://blog.naver.com/nanji_85/223755215203",
+        "date": "2025-02-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 72,
+     "parts": {
+      "pop": 11,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p1y5ccao",
+    "name": "골목",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로7번길 32-2 1층",
+    "tel": "",
+    "link": "http://골목.shop/",
+    "lat": 35.137192,
+    "lng": 129.102084,
+    "dist": 296,
+    "desc": "",
+    "reviews": {
+     "blog": 19563937,
+     "cafe": 2648075,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "너무 맛나게 잘 먹었어요^^ 가격도 저렴하구 우앙 진짜 맛나게 잘먹구왔어용ㅎ 또 가고싶네용^-^",
+        "url": "https://cafe.naver.com/minecraftpe/3992608",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "주 고객층이 젊은 학생들이어서인지 저렴하고 맛난 간식들이 많았던 다낭 경제대 먹자골목",
+        "url": "https://cafe.naver.com/tybwondergirl5/117809",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 70,
+     "parts": {
+      "pop": 35,
+      "fit": 7,
+      "student": 3,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p9qtbxx",
+    "name": "여담",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로13번길 32-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.136793,
+    "lng": 129.102446,
+    "dist": 242,
+    "desc": "",
+    "reviews": {
+     "blog": 1080352,
+     "cafe": 480005,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 3,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 3,
+      "q": [
+       {
+        "text": "청춘을 여행과 함께 사는 대학생이라면",
+        "url": "https://blog.naver.com/geographic01/224425192850",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[대외 활동 추천] 여행을 좋아하는 대학생 주목",
+        "url": "https://blog.naver.com/hdsgt_/224441915014",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "10월의 첫 소식으로 스마트관광신문 대학생 기자단 여담 11기 합격 및 발대식 후기를 가져왔습니다",
+        "url": "https://blog.naver.com/rjwww_05/224449433678",
+        "date": "2026-10-21",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "데이트로 [여담사주타로]에 다녀왔어요 행궁동 데이트도 슬슬",
+        "url": "https://blog.naver.com/greenstonebelt/224409519929",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "[행궁동 이색 데이트] 여담 사주&타로",
+        "url": "https://blog.naver.com/kmb9462/224494677217",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "대학생이 많이 가고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 28,
+      "fit": 6,
+      "student": 9,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pmhxfz2",
+    "name": "하단끝집 경성대부경대점",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로13번길 40 1층 하단끝집 경성대부경대점",
+    "tel": "",
+    "link": "",
+    "lat": 35.137037,
+    "lng": 129.102609,
+    "dist": 249,
+    "desc": "",
+    "reviews": {
+     "blog": 1033,
+     "cafe": 74,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 49,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "안농해요 #경성대술집 #부경대술집 #대연동술집 #대연동맛집 #부산경성대술집 #하단끝집경성대부경대점 #숯불닭발 #경성대가성비술집 #경성대데이트 …",
+        "url": "https://blog.naver.com/1000silverzero/224493738563",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 경성대 닭구이 맛집 하단끝집 솔직후기",
+        "url": "https://blog.naver.com/ipeachyu/224434514919",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "★ 닭요리 가성비 좋은 식당을 찾으신다면 추천",
+        "url": "https://blog.naver.com/sunlightng/224317691732",
+        "date": "2026-06-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "안농해요 #경성대술집 #부경대술집 #대연동술집 #대연동맛집 #부산경성대술집 #하단끝집경성대부경대점 #숯불닭발 #경성대가성비술집 #경성대데이트 …",
+        "url": "https://blog.naver.com/1000silverzero/224493738563",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트를 하면 주기적으로 찜닭을 먹으러 갔을 정도니까",
+        "url": "https://blog.naver.com/d_zeropaper/224486361973",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "[부산/남구] 대연동 데이트하기 좋은 경성대 술집 ‘청춘’",
+        "url": "https://blog.naver.com/lostmyfeet/224404280458",
+        "date": "2026-09-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "닭다리살 JMT 9",
+        "url": "https://blog.naver.com/yewon2333/224318432424",
+        "date": "2026-06-17",
+        "src": "블로그"
+       },
+       {
+        "text": "대학생 때부",
+        "url": "https://blog.naver.com/miss_potato_/224387827546",
+        "date": "2026-08-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 15,
+      "fit": 13,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1a4rh2m",
+    "name": "마노 경성대점",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로19번길 25 태양빌딩 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/mano_kyungsung?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "lat": 35.136288,
+    "lng": 129.101998,
+    "dist": 250,
+    "desc": "",
+    "reviews": {
+     "blog": 377,
+     "cafe": 61,
+     "latest": "2026-11-17"
+    },
+    "studentPosts": 8,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대술집 마노 경성대점 단체 모임하기 좋은 감각적인 공간",
+        "url": "https://blog.naver.com/byjr/224013954250",
+        "date": "2025-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "단체로 가기 좋움 마노: 안주로 닭칼국수가 아주 맛집 소랑: 스테이크",
+        "url": "https://cafe.naver.com/ethicseducationon/9",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부경대 인근은 늘 젊은 기운이 가득한 거리기도 하고 가성비가 좋아서 너무 좋아요",
+        "url": "https://blog.naver.com/byjr/224013954250",
+        "date": "2025-09-19",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 술집 추천 단체 가성비 요즘 자주 가는 마노 경성대점",
+        "url": "https://blog.naver.com/smilesb01/224276818107",
+        "date": "2026-05-06",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 13,
+      "fit": 14,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pljdxnt",
+    "name": "와뜨",
+    "category": "술집>바(BAR)",
+    "address": "부산광역시 남구 용소로21번길 5 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/watte.evenhath",
+    "lat": 35.135535,
+    "lng": 129.101207,
+    "dist": 305,
+    "desc": "",
+    "reviews": {
+     "blog": 826,
+     "cafe": 788,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 대연동 부경대,경성대 분위기좋은 와인,위스키바 데이트 장소",
+        "url": "https://blog.naver.com/honeypunch10/224377085454",
+        "date": "2026-08-13",
+        "src": "블로그"
+       },
+       {
+        "text": "(제발 점수 봐줘)) ❄️얼윤이 됨❄️ 근데 송이랑 떠드는 거 왤~~~~~~~케 웃기냐 떠뎡이랑 커플 책갈피 가지고 교양 쌓으러 옴(이토준지로…",
+        "url": "https://blog.naver.com/uroseprim/224459214425",
+        "date": "2026-10-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "6학기 대학생 일상 | 11주차 결국 계절학기에게 간택된 나",
+        "url": "https://blog.naver.com/taskking/224476704229",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "6학기 대학생 일상 | 12주차 템플스테이 과제하러 절 방문 자격증",
+        "url": "https://blog.naver.com/taskking/224486062276",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 18,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "psaz91",
+    "name": "애착",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로19번길 22 1층 101호",
+    "tel": "",
+    "link": "https://blog.naver.com/rbrnrbrn-",
+    "lat": 35.136131,
+    "lng": 129.101992,
+    "dist": 245,
+    "desc": "",
+    "reviews": {
+     "blog": 2458568,
+     "cafe": 963998,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 31,
+      "fit": 0,
+      "student": 3,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "pmi5p8a",
+    "name": "빈스다이닝",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로7번길 15 2층 빈스다이닝",
+    "tel": "",
+    "link": "http://instagram.com/beens_official",
+    "lat": 35.137111,
+    "lng": 129.101093,
+    "dist": 364,
+    "desc": "",
+    "reviews": {
+     "blog": 2917,
+     "cafe": 234,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "독특한 인테리어에 프라이빗 좌식룸까",
+        "url": "https://blog.naver.com/loveyuyu10/224467413868",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 기념일 식당 추천 파크하얏트 다이닝룸 오션뷰 디너 스테이크",
+        "url": "https://blog.naver.com/vivihanyxnx/224401947785",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "그리고 다이닝룸",
+        "url": "https://blog.naver.com/abundantias/224426385835",
+        "date": "2026-09-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 좋은 페스츄리피자 후기",
+        "url": "https://blog.naver.com/ds600/224320663505",
+        "date": "2026-06-19",
+        "src": "블로그"
+       },
+       {
+        "text": "계절을 담은 가성비 파인다이닝",
+        "url": "https://blog.naver.com/herba310/224478192909",
+        "date": "2026-11-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "부산 기념일 식당 추천 파크하얏트 다이닝룸 오션뷰 디너 스테이크",
+        "url": "https://blog.naver.com/vivihanyxnx/224401947785",
+        "date": "2026-09-05",
+        "src": "블로그"
+       },
+       {
+        "text": "특별한 데이트로 좋은 코리안 프렌치 파인다",
+        "url": "https://blog.naver.com/dldngudwhgdk/224402856283",
+        "date": "2026-09-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 20,
+      "fit": 13,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1bq3d75",
+    "name": "치한당 경성대부경대점",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로13번길 16 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/chihandang_pkun?igsh=eDFiNHprZ2Z0aDNy&utm_source=qr",
+    "lat": 35.136493,
+    "lng": 129.10147,
+    "dist": 303,
+    "desc": "",
+    "reviews": {
+     "blog": 84,
+     "cafe": 2,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 31,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경성대 술집 가성비 안주맛집 치한당 경성대부경대점 솔직후기",
+        "url": "https://blog.naver.com/tnsl8646/223975762547",
+        "date": "2025-08-19",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 술집 치한당 경성대부경대점은 안주가 저렴하고 맛있어서 인기가 많은 곳이더라구요",
+        "url": "https://blog.naver.com/twotwo22-/223966824552",
+        "date": "2025-08-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 9,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pir2h71",
+    "name": "온기한잔",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로8번길 50 1층 온기한잔",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/acupofwarmth",
+    "lat": 35.135549,
+    "lng": 129.097809,
+    "dist": 614,
+    "desc": "",
+    "reviews": {
+     "blog": 509963,
+     "cafe": 45750,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "새벽까지 한잔｜두보의 한시에서 태어난 노래",
+        "url": "https://blog.naver.com/park2614/224485115571",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "검은 밤을 한 스푼 덜어 그대 잔에 조용히 내려놓습니다 우리가 마주 앉은 새벽 창가부터 붉은 향이 번져오고",
+        "url": "https://cafe.naver.com/koreanpoetry/24522",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "pw1rzhf",
+    "name": "미효공방 경성대점",
+    "category": "음식점>술집",
+    "address": "부산광역시 남구 용소로19번길 41 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/mihyo_gb?igsh=ajk5a2Jkd213aWpq",
+    "lat": 35.136632,
+    "lng": 129.10271,
+    "dist": 212,
+    "desc": "",
+    "reviews": {
+     "blog": 57,
+     "cafe": 3,
+     "latest": "2026-11-21"
+    },
+    "studentPosts": 21,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 18,
+      "q": [
+       {
+        "text": "[부산 경성대 술집]조용한 분위기의 룸 술집 미효공방 경성대점 내",
+        "url": "https://blog.naver.com/tngus1528/224464245479",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "“룸술집 추천 – 미효공방 경성대점에서 힐링 한잔”",
+        "url": "https://blog.naver.com/syiskim369/224054429544",
+        "date": "2025-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[헤니가이드] 대연동 경성대부경대역 '미효공방 경성대점' 룸술집 |",
+        "url": "https://blog.naver.com/haeni_bear/223952736314",
+        "date": "2025-07-31",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "#대연동맛집 #경성대맛집 # 항정수육보쌈 #치즈반달감자전 #저녁메뉴 #술안주 #와인추천 #부산데이트",
+        "url": "https://blog.naver.com/barumpilates1/224461169100",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "분 #미효공방 #미효공방경성대점 #경성대술집 #경성대룸술집 #부산술집 #대연동술집 #항정수육 #안주맛집 #부산안주맛집 #술집추천 #부산룸술집 …",
+        "url": "https://blog.naver.com/syiskim369/224054429544",
+        "date": "2025-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 부경대 미효공방 분위기 좋은 룸 술집 데이트 장소 추천",
+        "url": "https://blog.naver.com/heestoryzip/223393620179",
+        "date": "2024-03-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 4,
+      "fit": 6,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1qfc36",
+    "name": "공백",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 못골로12번길 67 1층",
+    "tel": "",
+    "link": "http://instagram.com/o_100_0c",
+    "lat": 35.135526,
+    "lng": 129.087517,
+    "dist": 1550,
+    "desc": "",
+    "reviews": {
+     "blog": 3338674,
+     "cafe": 1861970,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p1k7y0us",
+    "name": "밀스",
+    "category": "술집>바(BAR)",
+    "address": "부산광역시 남구 수영로266번길 88 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/millsdrinks_bar?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw==",
+    "lat": 35.133218,
+    "lng": 129.099252,
+    "dist": 544,
+    "desc": "",
+    "reviews": {
+     "blog": 98845,
+     "cafe": 34507,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "st:경성대.부경대역",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1a69ybj",
+    "name": "미스타교자 부산대연점",
+    "category": "음식점>술집>이자카야",
+    "address": "부산광역시 남구 수영로 254",
+    "tel": "",
+    "link": "https://www.instagram.com/mistagyoza_daeyeon?igsh=MWZnMmY3ajN2cnVqeQ%3D%3D&utm_source=qr",
+    "lat": 35.135192,
+    "lng": 129.09445,
+    "dist": 920,
+    "desc": "",
+    "reviews": {
+     "blog": 72,
+     "cafe": 11,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 1,
+    "zone": "st:경성대.부경대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "미스타교자 메뉴 다양하고 가성비 좋은 일본식",
+        "url": "https://blog.naver.com/2nalog_/224485775126",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 갑 이자카",
+        "url": "https://blog.naver.com/jymant/224443863322",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "대연동/대연사거리 가성비 좋은 술집 (내돈내산) 미스타교자 부산 대연점 영업시간 : 17:00 -02:00 주소 : 부산 남구 수영로 254 …",
+        "url": "https://blog.naver.com/munhen1000/224231250492",
+        "date": "2026-03-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "블루썬입니다~ 오랜만에 친구 커플과 한잔하러 부산 대연역 가성비 이자카야를 방문했어요",
+        "url": "https://blog.naver.com/bluesun314/224044103708",
+        "date": "2025-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "부산 남구 대연동 술집 데이트 내돈내산 후기",
+        "url": "https://blog.naver.com/qkrwldud8092/224394575400",
+        "date": "2026-08-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#부산대연역맛집 #대연역가성비맛집 #대연역이자카야 #대연동혼술 #대연동간술 #미스타교자부산대연점 #미스타교자 #미스타교자또간집 #분위기좋은술집…",
+        "url": "https://blog.naver.com/hhoneytwist/224017268119",
+        "date": "2025-09-22",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 7,
+      "fit": 10,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "pt95crt",
+    "name": "사랑각 부산경성대점",
+    "category": "술집>요리주점",
+    "address": "부산광역시 남구 용소로13번길 10 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/saranggak_gyeongseong",
+    "lat": 35.13638,
+    "lng": 129.101226,
+    "dist": 320,
+    "desc": "",
+    "reviews": {
+     "blog": 9,
+     "cafe": 0,
+     "latest": "2026-10-14"
+    },
+    "studentPosts": 5,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 2,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   }
+  ]
+ }
+}

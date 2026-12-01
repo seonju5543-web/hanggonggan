@@ -1,12 +1,9 @@
 {
  "_common": [
-  "939935e1b1f9556d"
+  "939935e1b1f9556d",
+  "d54d7622bde44c4f"
  ],
  "_ocrV": "press-attach-2026-10-16",
- "https://www.pyeongtaek.go.kr/pyeongtaek/board/post/view.do?idx=344708&bcIdx=41&mid=0401010000": {
-  "at": "2026-11-06",
-  "tries": 2
- },
  "https://youth.seoul.go.kr/content.do?key=2310100012": {
   "at": "2026-10-31",
   "tries": 1,
@@ -37,14 +34,6 @@
   "tries": 2
  },
  "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10311": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://kau.ac.kr/kaulife/event.php?code=s1401&page=3&mode=read&seq=9729": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.hongik.ac.kr/kr/newscenter/event-contest.do?mode=view&articleNo=159226&article.offset=0&articleLimit=10&srCategoryId=85": {
   "at": "2026-11-23",
   "tries": 2
  },
@@ -106,8 +95,8 @@
   "tries": 2
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/272428/artclView.do": {
-  "at": "2026-11-23",
-  "tries": 1
+  "at": "2026-11-30",
+  "tries": 2
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142242&article.offset=0&articleLimit=10": {
   "at": "2026-11-23",
@@ -127,20 +116,20 @@
   "from": "브라우저 본문"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142240&article.offset=0&articleLimit=10": {
-  "at": "2026-11-23",
-  "tries": 1
+  "at": "2026-11-30",
+  "tries": 2
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12646/view.do?currentPageNo=1": {
   "at": "2026-11-23",
   "tries": 1
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171782&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "at": "2026-11-23",
-  "tries": 1
+  "at": "2026-11-30",
+  "tries": 2
  },
  "https://wise.dongguk.ac.kr/article/servicenotice/detail/521281": {
-  "at": "2026-11-23",
-  "tries": 1
+  "at": "2026-11-30",
+  "tries": 2
  },
  "https://www.inha.ac.kr/bbs/kr/8/46212/artclView.do": {
   "at": "2026-11-24",
@@ -176,6 +165,34 @@
  },
  "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791247&pWise=sub&pWiseSub=C2": {
   "at": "2026-11-28",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2436/275036/artclView.do": {
+  "at": "2026-11-30",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2436/275035/artclView.do": {
+  "at": "2026-11-30",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2436/275033/artclView.do": {
+  "at": "2026-11-30",
+  "tries": 1
+ },
+ "https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000274/articleView.do?commonMenuNo=180_191&searchSeq=17698": {
+  "at": "2026-11-30",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53764&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
+  "at": "2026-11-30",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53763&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
+  "at": "2026-11-30",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53762&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
+  "at": "2026-11-30",
   "tries": 1
  }
 }

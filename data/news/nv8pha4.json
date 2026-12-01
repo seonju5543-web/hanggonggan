@@ -1,7 +1,40 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "생성형 AI 플랫폼 「BAZE Enterprise」 서비스 개시 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160880&noCat=500",
+   "postedAt": "2026-11-27",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-01",
+   "desc": "본교에서는 학부 재학생들의 학습 및 연구 역량 강화를 위해 생성형 AI 통합 플랫폼 「BAZE Enterprise」를 도입하여 운영하오니 각 단과대학 및 학부에서는 학부 재학생에게 안내하여 주시기 바랍니다."
+  },
+  {
+   "title": "[세종앵커사업단] '박물관과 문화유산 그리고 디지털콘텐츠' 심포지엄 개최 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160914&noCat=32",
+   "postedAt": "2026-11-30",
+   "kind": "행사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/d1c17998bc4ee070.webp",
+   "desc": "│AI · XR 시대 새로운 문화유산 경험과 확산을 위한 기술과 활용에 관한 심포지엄 ■장소 : 홍익대학교 세종캠퍼스 세종관 M동 101호 세미나룸 (세종특별자치시 조치원읍 세종로 2639) ■주최 · 주관 :…"
+  },
+  {
+   "title": "2027학년도 전과 전형 시행 안내(~12.7(월) 16:00)",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160910&noCat=500",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-11-30",
+   "desc": "★ 교육부 2027학년도 편입학 전형 기본계획 통보지연으로 전과 시행 공지가 예년보다 늦어졌습니다."
+  },
   {
    "title": "2027학년도 1학기 학생설계전공 개설 신청 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160891&noCat=500",
@@ -379,28 +412,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-02",
    "thumb": "data/news/img/755de167cb75d069.webp"
-  },
-  {
-   "title": "[문정도서관] 교내 정전에 따른 도서관 임시 휴관 및 무인반납기 운영 중지 안내 (11/13~11/16)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159878&noCat=32",
-   "postedAt": "2026-10-30",
-   "kind": "생활",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-10-30",
-   "thumb": "data/news/img/872c9bcb53574b7e.webp"
-  },
-  {
-   "title": "2026학년도 동계계절학기 학점교류 신청 안내 (중앙대학교)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159872&noCat=500",
-   "postedAt": "2026-10-30",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-10-30",
-   "desc": "2026학년도 동계계절학기에 중앙대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
   }
  ]
 }

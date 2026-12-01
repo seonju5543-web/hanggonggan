@@ -1,7 +1,29 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "[일반] 기간제 계약직원 채용 공고(총무처 재무팀)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53759&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-11-30",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-11-30",
+   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 1. 대학혁신사업 입찰, 업체 선정 (물품, 용역, 시설공사 등)"
+  },
+  {
+   "title": "[일반] [신용보증기금] Sound+2026 참가 안내(12.8.(화)~12.9.(수))",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53757&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-11-30",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/b8d54affbcc9ce63.webp",
+   "desc": "Numerous Dots, One Sound, 수많은 점을 이어 하나의 큰 울림으로 다가오는 12월, 신용보증기금의 스타트업 성장지원 행사 「SOUND+ 2026」이 NEST 광진에서 개최됩니다."
+  },
   {
    "title": "[학생] 장소사용 신청 안내(2026년 12월)",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53754&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -400,28 +422,6 @@
    "src": "b09cb042",
    "foundAt": "2026-11-12",
    "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 지원 자격 1. 대학교(4년제) 졸업자 이상"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(학생군사교육단)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53669&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-11",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-11",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 학생군사교육단 행정업무 등 지원 자격"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(공과대학 환경공학과)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53667&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-11",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-11",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 환경공학과 행정사무업무 등 지원 자격"
   }
  ]
 }

@@ -1,7 +1,18 @@
 {
  "school": "숭실대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "학사 2026-겨울계절제 1차 폐강과목 안내",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2026-%EA%B2%A8%EC%9A%B8%EA%B3%84%EC%A0%88%EC%A0%9C-1%EC%B0%A8-%ED%8F%90%EA%B0%95%EA%B3%BC%EB%AA%A9-%EC%95%88%EB%82%B4&keyword",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-01",
+   "desc": "2026-겨울계절제 1차 폐강과목을 아래와 같이 안내하오니 수강신청에 참고하시기 바랍니다. 1차 폐강과목은 수강신청 내역에서 자동으로 삭제됩니다."
+  },
   {
    "title": "채용 2026학년도 숭실대학교 기획조정실 혁신전략팀 계약직 직원 모집",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2026%ED%95%99%EB%85%84%EB%8F%84-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EA%B8%B0%ED%9A%8D%EC%A1%B0%EC%A0%95%EC%8B%A4-%ED%98%81%EC%8B%A0%EC%A0%84%EB%9E%B5%ED%8C%80-%EA%B3%84%EC%95%BD%EC%A7%81-2&keyword",
@@ -416,16 +427,6 @@
    "src": "3b348584",
    "foundAt": "2026-11-03",
    "desc": "1.모집 요건 가. 지원자격 : 학사 학위 이상 소지자 나. 지원조건 : 조교 임용규정에 결격 사유가 없는 자"
-  },
-  {
-   "title": "기타 숭실가족수요예배 안내(11월 4일)",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%88%AD%EC%8B%A4%EA%B0%80%EC%A1%B1%EC%88%98%EC%9A%94%EC%98%88%EB%B0%B0-%EC%95%88%EB%82%B411%EC%9B%94-4%EC%9D%BC&keyword",
-   "postedAt": "2026-11-03",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-03",
-   "desc": "주님께서 주시는 평안의 자리로 숭실가족 여러분들을 초대합니다. 많은 관심과 기도, 그리고 참여를 부탁드립니다."
   }
  ]
 }

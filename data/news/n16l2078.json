@@ -1,7 +1,29 @@
 {
  "school": "충북대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "GTEP사업단 21기 신입기수 모집",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171989&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-11-30",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-01",
+   "desc": ": 산업통상부가 주관하고 한국무역협회가 위탁 운영하는 지역특화청년무역전문가 양성사업단으로 국내 중소기업의 수출 활성화를 돕고, 학생들의 수출실무능력 향상을 지원하는 국책사업단 * GTEP 활동내용 -1~2월 중…"
+  },
+  {
+   "title": "2026학년도 2학기 기말고사 열공야식 행사 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171982&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/b0128a36a437b6cd.webp",
+   "desc": "> 잇츠미 어플리케이션을 통해 사전 신청(600명 선착순) < 2. 장소: 제1학생회관 1층 한빛식당"
+  },
   {
    "title": "2027학년도 대학 편입학 모집요강 공지",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171959&pageUnit=10&searchCnd=all&pageIndex=1",
@@ -408,27 +430,6 @@
    "src": "76d254e7",
    "foundAt": "2026-11-11",
    "desc": "충북대학교 부트캠프사업단에서는 본 사업의 팀원급 임용 후보자를 다음과 같이 공개 모집하오니 많은 응모 바랍니다."
-  },
-  {
-   "title": "충북대학교 국가공무원(행정9급) 전입(지방공무원 경력경쟁채용) 시험 공고",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171517&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-10",
-   "kind": "채용",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-10",
-   "desc": "충북대학교 공고 제2026 - 451호 충북대학교 국가공무원 전입 충북대학교 국가공무원(행정)전입(지방직 경력경쟁채용)희망자를 다음과 같이 공개모집하오니 많은 응모 바랍니다. 충북대학교총장"
-  },
-  {
-   "title": "충북대학교 법학연구소 규정 일부개정규정(안) 행정예고 및 의견수렴",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171503&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-10",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-10",
-   "desc": "충북대학교 법학연구소 규정 일부개정규정(안)에 대하여 의견을 수렴하고자 하오니, 의견이 있는 경우 11. 20.(금)까지 제출하여 주시기 바랍니다."
   }
  ]
 }

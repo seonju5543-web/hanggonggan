@@ -1,0 +1,6498 @@
+{
+ "v": 1,
+ "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
+ "school": "경북대학교",
+ "key": "nf097dk",
+ "updatedAt": "2026-11-30",
+ "gate": {
+  "name": "경북대학교",
+  "address": "대구광역시 북구 산격동 1370-1 경북대학교",
+  "lat": 35.890649,
+  "lng": 128.612175
+ },
+ "zones": [
+  {
+   "id": "gate",
+   "name": "정문 앞",
+   "lat": 35.890649,
+   "lng": 128.612175,
+   "dist": 0
+  },
+  {
+   "id": "st:신천역",
+   "name": "신천역",
+   "lat": 35.874621,
+   "lng": 128.6176,
+   "dist": 1848
+  },
+  {
+   "id": "dong:102동",
+   "name": "102동 쪽"
+  },
+  {
+   "id": "dong:C동",
+   "name": "C동 쪽"
+  },
+  {
+   "id": "dong:301동",
+   "name": "301동 쪽"
+  },
+  {
+   "id": "dong:가동",
+   "name": "가동 쪽"
+  },
+  {
+   "id": "dong:교동",
+   "name": "교동 쪽"
+  }
+ ],
+ "counts": {
+  "cafe": 32,
+  "food": 28,
+  "bar": 27
+ },
+ "cats": {
+  "cafe": [
+   {
+    "id": "pb9jta1",
+    "name": "루트커피",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 대학로 107 2~3층",
+    "tel": "",
+    "link": "",
+    "lat": 35.89433,
+    "lng": 128.61102,
+    "dist": 422,
+    "desc": "",
+    "reviews": {
+     "blog": 375373,
+     "cafe": 45094,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 10,
+      "q": [
+       {
+        "text": "고소한 커피와 넓고 고급",
+        "url": "https://blog.naver.com/hjlskc/224435172815",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "24시간 운영하는 넓고 분위기 좋은 카페",
+        "url": "https://blog.naver.com/nyamlog_7/224461569429",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 분위기 좋은 루트커피 센트럴시티점",
+        "url": "https://cafe.naver.com/iphone4467/19397",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 8,
+      "q": [
+       {
+        "text": "영업 정보 ❤ 영업 시간 ❤ 매일 00:00 ~ 24:00 (24시간 연중무휴) ❤ 위치 ❤ 대전 동구 동서대로 1677 1층 루트커피 ❤ 연…",
+        "url": "https://blog.naver.com/oiuou/224496099095",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "카공하기 좋은 24시간 청주 터미널 카페",
+        "url": "https://blog.naver.com/soo_i_/224449694979",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "[청주 24시간 카페 추천] 루트커피",
+        "url": "https://blog.naver.com/jsh960603/224420619721",
+        "date": "2026-09-23",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "카공하기 좋은 24시간 청주 터미널 카페",
+        "url": "https://blog.naver.com/soo_i_/224449694979",
+        "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "대전 24시간 카페 루트커피 복합터미널점 노트북 하기 좋은 용전동",
+        "url": "https://blog.naver.com/toeka00/224460697747",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "청주 맛집 카페 강서동 터미널근처 24시 오아시스 카공 반려동물 동",
+        "url": "https://blog.naver.com/insh-js/224469355182",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "청주분위기좋은카페 찾는다면 여유롭게 머물기 좋은 루트커피 센트럴시티점 청주에서 커피 한잔하면서 조용히 쉬어갈 수 있는 공간을 찾다 보면 맛있는…",
+        "url": "https://cafe.naver.com/iphone4467/19150",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "복대동카페 추천 넓고 조용한 대형카페 루트커피 센트럴시티점",
+        "url": "https://cafe.naver.com/iphone4467/19339",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대전 주말데이트하러 디져트로 유명한 루트커피가요",
+        "url": "https://cafe.naver.com/jangsin1004/391628",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "청주데이트장소 추천",
+        "url": "https://cafe.naver.com/jangsin1004/614154",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 늦게까지 연다는 글이 많아요",
+    "score": {
+     "total": 84,
+     "parts": {
+      "pop": 34,
+      "fit": 25,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p12ibzl1",
+    "name": "커피와빵 경대북문본점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 대학로23길 23 1층 커피와빵",
+    "tel": "",
+    "link": "",
+    "lat": 35.89379,
+    "lng": 128.609674,
+    "dist": 416,
+    "desc": "",
+    "reviews": {
+     "blog": 397,
+     "cafe": 7,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경대북문 가성비 좋은 빵주는 카페",
+        "url": "https://blog.naver.com/bogfahter/224469014656",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "커피와 빵 경대북문 대구 가성비 카페",
+        "url": "https://blog.naver.com/extreme365/224462064339",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대 커피와빵 경대북문본점 : 커피마시면 빵주는 가성비카페",
+        "url": "https://blog.naver.com/rlaalswjd930/224303091200",
+        "date": "2026-06-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 4,
+      "q": [
+       {
+        "text": "Missing Papa 쪽문에 있는 분위기 맛집 커피 맛집 디저트 맛집",
+        "url": "https://blog.naver.com/ninaninyong/224473560412",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 경북대카페 24시간 영업 든든한 디저트 맛집 키윽피읖 본점솔",
+        "url": "https://blog.naver.com/skdiaqlcsk/224321626324",
+        "date": "2026-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "영진전문대 쪽에서 24시간 배달가능한 커피,디저트 맛집 찾는다면 키읔피읖 본점 추천",
+        "url": "https://blog.naver.com/24md24/224319527996",
+        "date": "2026-06-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 경북대카페 24시간 영업 든든한 디저트 맛집 키윽피읖 본점솔",
+        "url": "https://blog.naver.com/skdiaqlcsk/224321626324",
+        "date": "2026-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대카페/ 산격동 24시 배달가능한 커피디저트 테이크아웃전문점,",
+        "url": "https://blog.naver.com/24md24/224319527996",
+        "date": "2026-06-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 경대북문 카공카페 추천 커피와 빵",
+        "url": "https://blog.naver.com/hae_zzy/224412614517",
+        "date": "2026-09-15",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 경대북문 카공하기 좋은 가성비 카페 커피와빵",
+        "url": "https://blog.naver.com/pig_map/224204193768",
+        "date": "2026-03-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "근데 요기 매장도 넓고 커피가격도",
+        "url": "https://blog.naver.com/castleju_0115/224431012503",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "분들 경대북문 코펜하겐커피 추천ㅎㅎ 카페 들어오자마자 신기한 전시들을 볼 수 있다 내부 넓은 공간에 개방감까지 더해져 힐링할 수 있는 공간이다…",
+        "url": "https://blog.naver.com/jhj20071/224177628042",
+        "date": "2026-02-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 78,
+     "parts": {
+      "pop": 16,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p10l4mm1",
+    "name": "스타벅스 경북대점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 대학로 75 (산격동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.89232,
+    "lng": 128.608586,
+    "dist": 373,
+    "desc": "",
+    "reviews": {
+     "blog": 2919,
+     "cafe": 343,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 47,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 레이어 가나슈 케이크 맛집 스타벅스 경북대점 소개합니다 아메를 잘 안 즐기는데 케익이나 쿠키 있으면 꼭 아메 마시거든요 가나슈 케이크 달…",
+        "url": "https://cafe.naver.com/gkc2016/93273",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "오늘 카드도 충전하고 할겸 스타벅스에 왔는데 지갑을 안가지고 온거예요 ㅠㅠ 카드는 몇장안남았고 ㅋㅋ마음은 불안하고 그나마 카드사진 있어서 번호…",
+        "url": "https://cafe.naver.com/starbucksgossip/770694",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[스타벅스 경북대점] 작업/공부하기 좋은 자리가 많은 대구 경북대",
+        "url": "https://blog.naver.com/psujinq/224320273487",
+        "date": "2026-06-18",
+        "src": "블로그"
+       },
+       {
+        "text": "공부하기 좋은 경대북문 카페 스타벅스 경북대점",
+        "url": "https://blog.naver.com/mimsem0722/223544147973",
+        "date": "2024-09-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "콘센트 자리가 있고 공부하기 좋다는 글이 있어요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 26,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p4ztnd9",
+    "name": "블라인드멜론 북문점",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 대학로 111 1층, 2층 블라인드멜론 북문점",
+    "tel": "",
+    "link": "https://instagram.com/blindmelon_knu?igshid=ipvssp30j636",
+    "lat": 35.894618,
+    "lng": 128.611314,
+    "dist": 448,
+    "desc": "",
+    "reviews": {
+     "blog": 273,
+     "cafe": 7,
+     "latest": "2026-11-23"
+    },
+    "studentPosts": 20,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 16,
+      "q": [
+       {
+        "text": "경대북문 공부하기 좋은 카페 블라인드멜론 북문점 투박함과 편안",
+        "url": "https://blog.naver.com/tastedetective/224471164795",
+        "date": "2026-11-10",
+        "src": "블로그"
+       },
+       {
+        "text": "[경북대 북문 카페] '블라인드멜론' 내돈내산 솔직후기 | 카공",
+        "url": "https://blog.naver.com/yamiyami_i/224457526031",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "늦게까지 하는 카공하기 좋",
+        "url": "https://blog.naver.com/sabigot/224416601613",
+        "date": "2026-09-19",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경북대 북문 대형카페 블라인드 멜론 블라인드멜론은 1층과 2층 모두 넓은 공간을 갖춘 카페에요 1층에는 푹신한 소파석 부터 일반 테이블",
+        "url": "https://blog.naver.com/lady621/224466053119",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 경대북문 카페 넓고 쾌적한 블라인드멜론",
+        "url": "https://blog.naver.com/misik_kim/224077225473",
+        "date": "2025-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "2층 블라인드멜론 북문점 블라인드 멜론은 2층으로 되어 있고 카페 내부 공간이 넓어요",
+        "url": "https://blog.naver.com/on_your_side_07/224123238263",
+        "date": "2025-12-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "여기가 에그타르트 / 순수 우유타르트 디저트 맛집 경북대 북문쪽 대로변에 위치한 블라인드멜론 1,2층으로 나누어져있는데 1층 > 쇼파존 / 대…",
+        "url": "https://blog.naver.com/minbao_/224405223321",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대 북문 카공 카페 | 블라인드멜론 북문점 디저트 맛집 솔직후",
+        "url": "https://blog.naver.com/hotjamong_/224342380541",
+        "date": "2026-07-10",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 연휴 기간에 다녀왔던 밀크타르트 맛집을 소개해드릴 거예요 위치는 요기 ⬇️ 대구 북구 대학로에 위치해있는 오늘의 디저트 맛집 ‘‘블라인…",
+        "url": "https://blog.naver.com/min____zool/223858164076",
+        "date": "2025-05-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "▼ Related Posts #블라인드멜론 #블라인드멜론북문점 #경북대북문카페 #경북대카공카페 #대구산격동카페 #경북대대형카페 #내돈내산카페 …",
+        "url": "https://blog.naver.com/yamiyami_i/224457526031",
+        "date": "2026-10-29",
+        "src": "블로그"
+       },
+       {
+        "text": "너무너무너무너무 조용해서ㅠㅠ 친구랑 약간 대화해도 눈치 보이고 (눈치 주기도",
+        "url": "https://blog.naver.com/hcy1171/222523115598",
+        "date": "2021-10-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 76,
+     "parts": {
+      "pop": 15,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pfcaclh",
+    "name": "카지트",
+    "category": "스터디카페",
+    "address": "대구광역시 북구 대학로 117 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/cazit_/",
+    "lat": 35.894986,
+    "lng": 128.611674,
+    "dist": 484,
+    "desc": "",
+    "reviews": {
+     "blog": 5491,
+     "cafe": 658,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 7,
+      "q": [
+       {
+        "text": "Pocheon 포천 카지트 새벽 3시까지 하는 야간 자동차 카페 안녕하세요",
+        "url": "https://blog.naver.com/bsh_2310/224420038087",
+        "date": "2026-09-22",
+        "src": "블로그"
+       },
+       {
+        "text": "양주심야카페 카지트는 새벽까지 영업하는 심야카페예요 또한",
+        "url": "https://blog.naver.com/soomiyoun/224469206176",
+        "date": "2026-11-08",
+        "src": "블로그"
+       },
+       {
+        "text": "늦은 새벽에도 좋은 의정부 심야카페",
+        "url": "https://blog.naver.com/cutehhh/224461447121",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "노트북 사용이 가능하다 2",
+        "url": "https://blog.naver.com/4yzkx8xi/224496328555",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[북구/경대 스터디 카페] 카지트 | 경대 근처 공부하기 좋은 스카 추",
+        "url": "https://blog.naver.com/eternalflamee/224408233212",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 ⸝⋆ 24시간에 5,900원 가성비 대박인 대구 경대북문 카공",
+        "url": "https://blog.naver.com/sini____/224460615530",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경대 가성비 최고",
+        "url": "https://blog.naver.com/4yzkx8xi/224496328555",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "내돈내산 ⸝⋆ 24시간에 5,900원 가성비 대박인 대구 경대북문 카공",
+        "url": "https://blog.naver.com/sini____/224460615530",
+        "date": "2026-11-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 27,
+      "fit": 17,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1kxixx",
+    "name": "맘편한 플레이스",
+    "category": "키즈카페,실내놀이터",
+    "address": "대구광역시 북구 대현로 102 3층",
+    "tel": "",
+    "link": "https://www.instagram.com/momplace_kidscafe",
+    "lat": 35.882117,
+    "lng": 128.610024,
+    "dist": 968,
+    "desc": "",
+    "reviews": {
+     "blog": 200546,
+     "cafe": 111139,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "대구 북구 대현동 룸있는 키즈카페 맘편한 플레이스 조카랑 간 후기",
+        "url": "https://blog.naver.com/kaylee1216/224320156044",
+        "date": "2026-06-18",
+        "src": "블로그"
+       },
+       {
+        "text": "경주 아이랑 가볼만한 숙소 | 프라이빗 독채 키즈풀빌라 맘편한집",
+        "url": "https://blog.naver.com/aaadoden/224492586248",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 수성구 키즈카페 | 맘편한 플레이스 – 모래놀이 & 프라이빗 놀",
+        "url": "https://blog.naver.com/llllljhe/224209986778",
+        "date": "2026-03-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "신발장도 널찍하고 자리도 넓어서 원하는",
+        "url": "https://blog.naver.com/llllljhe/224209986778",
+        "date": "2026-03-09",
+        "src": "블로그"
+       },
+       {
+        "text": "주차공간이 매우 넓어서 오시는 분들이 모두",
+        "url": "https://cafe.naver.com/allgirl/442188",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 자리가 넓다는 글이 많아요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 33,
+      "fit": 6,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "pvv25ae",
+    "name": "코펜하겐커피 본점",
+    "category": "갤러리카페",
+    "address": "대구광역시 북구 대학로13길 13 2층 코펜하겐커피",
+    "tel": "",
+    "link": "http://instagram.com/copenhagen_coffee",
+    "lat": 35.892972,
+    "lng": 128.607598,
+    "dist": 487,
+    "desc": "",
+    "reviews": {
+     "blog": 2113,
+     "cafe": 355,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 19,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대구북구디저트 #대구휘낭시에 #경대북문휘낭시에 #경대북문예카 #경북대카페 #산격동데이트 #경대북문데이트 #경북대맛집 #경대북문맛집 #코펜하겐커…",
+        "url": "https://blog.naver.com/vosxlajrrh/224464046552",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "#경북대카페 #경대북문카페 #경북대맛집 #경대북문맛집 #코펜하겐커피 #코펜하겐커피본점 #대구카페 #대구북구카페 #북구카페 #산격동카페 #경북대…",
+        "url": "https://blog.naver.com/atelier_ilona/224430773555",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "#코펜하겐커피 #코펜하겐커피본점 #경북대카페 #경대카페 #대구북구카페 #대구휘낭시에 #휘낭시에맛집 #대구카페추천 #대구갤러리카페 #노스터디카페…",
+        "url": "https://blog.naver.com/picky-koala/224424736557",
+        "date": "2026-09-28",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 산격동 경대북문 카페 가성비 휘낭시에 맛집 코펜하겐커피 본",
+        "url": "https://blog.naver.com/vosxlajrrh/224464046552",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴히 파는데 나시는분 ㅋ",
+        "url": "https://cafe.naver.com/greutshop/14081",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 24,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "pzqr5mu",
+    "name": "스타벅스 대구복현DT점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 대학로 150 (복현동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.896764,
+    "lng": 128.614642,
+    "dist": 715,
+    "desc": "",
+    "reviews": {
+     "blog": 422,
+     "cafe": 49,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "[대구] 스타벅스 대구복현DT점 || 복현오거리 카공하기 좋은 카페 +메",
+        "url": "https://blog.naver.com/so_om_3020/224406472705",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "스타벅스 대구복현DT점 오픈시간 이용후기 경대북문 공부하기 좋은",
+        "url": "https://blog.naver.com/ice_americano/224322107050",
+        "date": "2026-06-20",
+        "src": "블로그"
+       },
+       {
+        "text": "스타벅스 대구 복현DT점 공부하기 좋은 카페 추천",
+        "url": "https://blog.naver.com/seven422/224142661306",
+        "date": "2026-01-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "outlet",
+      "t": "콘센트 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "콘센트",
+        "url": "https://blog.naver.com/numinji/224266863030",
+        "date": "2026-04-27",
+        "src": "블로그"
+       },
+       {
+        "text": "방문 목적: 귀성길 카페인 충전 ☕️ 방문 계기 명절 심부름으로 고향 집 향하던 중 타는 듯한 갈증과 운전 피로가",
+        "url": "https://blog.naver.com/guswlr7578/224185793131",
+        "date": "2026-02-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 콘센트 자리가 있다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 19,
+      "fit": 14,
+      "student": 12,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1tynjbe",
+    "name": "그린힐즈",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 대학로15길 16 1, 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.893506,
+    "lng": 128.608501,
+    "dist": 459,
+    "desc": "",
+    "reviews": {
+     "blog": 45328,
+     "cafe": 25294,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "대구셀프스튜디오 힐즈스튜디오 그린룸에서 셀프웨딩 촬영 후기",
+        "url": "https://blog.naver.com/hb__k/224465238745",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 교동셀프스튜디오 힐즈 웨스턴룸 카우걸 컨셉 사진",
+        "url": "https://blog.naver.com/taeco_-/224488693530",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "동성로사진관 / 교동셀프스튜디오 [힐즈 스튜디오] 그린룸 후기",
+        "url": "https://blog.naver.com/shine970512/224444857798",
+        "date": "2026-10-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "연말 데이트라면 여기",
+        "url": "https://blog.naver.com/8892z/224445719815",
+        "date": "2026-10-18",
+        "src": "블로그"
+       },
+       {
+        "text": "제대로된 사진관에서 커플사진 한번 찍어보고 싶어서 이번엔 교동에 위치한 힐즈 셀프스튜디오에",
+        "url": "https://blog.naver.com/drawingirls/224497306025",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "분위기 넘치는 그린룸에서 완벽한 커플사진을 건지고 온 셀프 사진관후기 입니다",
+        "url": "https://blog.naver.com/dailysta9ram/224439473457",
+        "date": "2026-10-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 31,
+      "fit": 6,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1tz7lpp",
+    "name": "타르트에반하다",
+    "category": "카페,디저트>베이커리",
+    "address": "대구광역시 북구 산격로6길 10-2",
+    "tel": "",
+    "link": "https://www.instagram.com/tart_banhada/",
+    "lat": 35.892518,
+    "lng": 128.60634,
+    "dist": 565,
+    "desc": "",
+    "reviews": {
+     "blog": 124624,
+     "cafe": 4827,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 8,
+      "q": [
+       {
+        "text": "홍천 디저트 맛집 도화안",
+        "url": "https://blog.naver.com/jycypll6199/224494462706",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "인천디저트맛집 팔레트디저트 아이들이 반한 에그타르트",
+        "url": "https://blog.naver.com/lmk2845/224467836892",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "제주 애월 디저트 맛집)한입 먹으면 반하는 애플시나몬,밤 에그타르",
+        "url": "https://blog.naver.com/qortmdtjr123/224484859255",
+        "date": "2026-11-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 32,
+      "fit": 7,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "pdik3f5",
+    "name": "디디씨돌담커피 경대북문점",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 산격로6길 18 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/doldam.ddc_knu",
+    "lat": 35.892424,
+    "lng": 128.607171,
+    "dist": 492,
+    "desc": "",
+    "reviews": {
+     "blog": 73,
+     "cafe": 1,
+     "latest": "2026-10-01"
+    },
+    "studentPosts": 13,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 14,
+      "q": [
+       {
+        "text": "[대구 북구 산격동 카페] 카공에 최적화된 경북대 북문 근처 카페 '",
+        "url": "https://blog.naver.com/eatsomehow/224426056673",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 경북대 북문에서 공부하기 좋은 디디씨돌담커피 경대북문점 후기를 적어볼까 해요 ✔️영업시간 월~토 10:00- 24:00 (23:00 라…",
+        "url": "https://blog.naver.com/blingbli-/224106364128",
+        "date": "2025-12-11",
+        "src": "블로그"
+       },
+       {
+        "text": "경대 북문 카페 디디씨돌담커피 시험기간 새벽까지 카공 가능한 숨",
+        "url": "https://blog.naver.com/luckyguy5778/224241271559",
+        "date": "2026-06-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "(잘생기셨어요ㅋㅅㅋ) 착한 가격과 맛에 한번 더 놀라실거예요",
+        "url": "https://blog.naver.com/fch_pub/224171911120",
+        "date": "2026-02-04",
+        "src": "블로그"
+       },
+       {
+        "text": "캐머마일 티는 큰 잔에 나와서 한 잔만 먹어도 배가 부르답니다 ㅎㅎ 제주감성을 느낄수 있는 경대북문카페 돌담커피에서 맛있는 커피와 디저트 드시…",
+        "url": "https://blog.naver.com/kcr28/224104029833",
+        "date": "2025-12-09",
+        "src": "블로그"
+       },
+       {
+        "text": "신상 경대 북문 카페 [디디씨] 늦게까지 하는 카공 카페 / 가성비 샐",
+        "url": "https://blog.naver.com/mcc07005/224140682245",
+        "date": "2026-01-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "경대 북문 카페 디디씨돌담커피 시험기간 새벽까지 카공 가능한 숨",
+        "url": "https://blog.naver.com/luckyguy5778/224241271559",
+        "date": "2026-06-26",
+        "src": "블로그"
+       },
+       {
+        "text": "신상 경대 북문 카페 [디디씨] 늦게까지 하는 카공 카페 / 가성비 샐",
+        "url": "https://blog.naver.com/mcc07005/224140682245",
+        "date": "2026-01-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "공부/스터디 공간으로 적합한 스터디룸도 있고 디저트와 식사 메뉴도 다양해서",
+        "url": "https://blog.naver.com/sw102222/224081646393",
+        "date": "2025-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "룸",
+        "url": "https://blog.naver.com/dlaudgus8112/224113890174",
+        "date": "2025-12-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 4,
+      "fit": 20,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "psoi9n",
+    "name": "반짝반짝 빛나는",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 대학로23길 12-1 1층 입니다",
+    "tel": "",
+    "link": "",
+    "lat": 35.894654,
+    "lng": 128.610466,
+    "dist": 471,
+    "desc": "",
+    "reviews": {
+     "blog": 2373903,
+     "cafe": 347322,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 35,
+      "fit": 0,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "plfox0z",
+    "name": "프레쉬스터디카페 경북대점",
+    "category": "스터디카페",
+    "address": "대구광역시 북구 대학로 85-1 4층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892959,
+    "lng": 128.609428,
+    "dist": 357,
+    "desc": "",
+    "reviews": {
+     "blog": 30,
+     "cafe": 1,
+     "latest": "2026-08-01"
+    },
+    "studentPosts": 24,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대구 복현동 경대북문 독서실 추천[스터디 카페] 공부하기 좋은 곳(",
+        "url": "https://blog.naver.com/kimseobu/224258303565",
+        "date": "2026-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대스터디카페 프레쉬스터디카페대구경북대점 공부하러가보장",
+        "url": "https://blog.naver.com/tip0142/222502340009",
+        "date": "2021-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋㅋㅋㅋ #경북대스터디카페 #프레쉬스터디카페대구경북대점 #경북대카공 #경북대스카 #대구스카 #대구공부 #경대스카 #경대북문스카 #경북대24시…",
+        "url": "https://blog.naver.com/salli420/222398961865",
+        "date": "2021-06-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 4,
+      "q": [
+       {
+        "text": "시간/시간권 이용 가능한 조용한 분위기의 독서실입니다",
+        "url": "https://blog.naver.com/kimseobu/224258303565",
+        "date": "2026-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": "복현동스터디카페 #산격동스터디카페 #복현동조용한스터디카페 #산격동조용한스터디카페 #프레쉬스터디카페 #프레시스터디카페 #경북대스카 #대구스터디카…",
+        "url": "https://blog.naver.com/w20004dkfma/222299682572",
+        "date": "2021-04-05",
+        "src": "블로그"
+       },
+       {
+        "text": "안쪽에는 너무 조용한 분위기라 저는 음악이 나오는 프레쉬존에서 열공",
+        "url": "https://blog.naver.com/dhroom5555/222456675432",
+        "date": "2021-08-04",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "요즘 많이 찾는 무인 스터디 카페 형태로 24시간 운영",
+        "url": "https://blog.naver.com/kimseobu/224258303565",
+        "date": "2026-04-20",
+        "src": "블로그"
+       },
+       {
+        "text": "ㅋㅋㅋㅋㅋ #경북대스터디카페 #프레쉬스터디카페대구경북대점 #경북대카공 #경북대스카 #대구스카 #대구공부 #경대스카 #경대북문스카 #경북대24시…",
+        "url": "https://blog.naver.com/salli420/222398961865",
+        "date": "2021-06-15",
+        "src": "블로그"
+       },
+       {
+        "text": "영업시간 24시간 영업 연중무휴 매일 00:00 － 24:00전화번호 010－****－****편의 무선 인터넷 대구 북구 경북대 프레쉬스터디카…",
+        "url": "https://blog.naver.com/curedlyy/223598065424",
+        "date": "2024-09-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 조용하다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 1,
+      "fit": 21,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p9e9w2l",
+    "name": "에이바우트커피 대구복현점",
+    "category": "음식점>카페,디저트>카페",
+    "address": "대구광역시 북구 동북로 288 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892569,
+    "lng": 128.621238,
+    "dist": 844,
+    "desc": "",
+    "reviews": {
+     "blog": 88,
+     "cafe": 6,
+     "latest": "2026-11-19"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 21,
+      "q": [
+       {
+        "text": "[에이바우트 커피] 복현점 | 24시간 카공하기 좋은 제주 감성 대구 대",
+        "url": "https://blog.naver.com/sea1121_171/224454600547",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "대구에는 북대구경찰서쪽에 하나 더 있고 거기도 24시에요",
+        "url": "https://blog.naver.com/tourist____/224428045141",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 24시간 카페 경북대 영진전문대 카공 노트북 작업 추자장 완비",
+        "url": "https://blog.naver.com/hhe9900/224312206983",
+        "date": "2026-06-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 8,
+      "q": [
+       {
+        "text": "[에이바우트 커피] 복현점 | 24시간 카공하기 좋은 제주 감성 대구 대",
+        "url": "https://blog.naver.com/sea1121_171/224454600547",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "카공할때 또 와도 좋을 것 같아요~ 그럼 이만입니다~",
+        "url": "https://blog.naver.com/gogosomi0406/224390234330",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 24시간 카페 경북대 영진전문대 카공 노트북 작업 추자장 완비",
+        "url": "https://blog.naver.com/hhe9900/224312206983",
+        "date": "2026-06-15",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "모두 좋은 하루 보내세요♥ #복현동카페추천 #복현동카페 #복현동24카페 #복현동데이트코스",
+        "url": "https://blog.naver.com/dohee_kim90/224169892297",
+        "date": "2026-02-03",
+        "src": "블로그"
+       },
+       {
+        "text": "#침산동맛집 #침산동으뜸스시 #으뜸스시 #침산동초밥 #침산동회전초밥 #대구초밥맛집 #대구회전초밥 #대구맛집 #대구북구맛집 #침산동데이트 #로비…",
+        "url": "https://blog.naver.com/lluuiuull/224447380883",
+        "date": "2026-10-20",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 공부하기 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 7,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p1f787w0",
+    "name": "어쓰커피 경대북문점",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 대학로23길 6 1층코너",
+    "tel": "",
+    "link": "https://www.instagram.com/earthcoffee_57",
+    "lat": 35.894904,
+    "lng": 128.611356,
+    "dist": 479,
+    "desc": "",
+    "reviews": {
+     "blog": 157,
+     "cafe": 1,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 17,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "study",
+      "t": "카공하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[대구] 경북대 북문 카공카 추천 모음",
+        "url": "https://blog.naver.com/cdheffect/224460850480",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "카공하러 오신 대학생분들도 많이 있었어요 대구 북구 경대북문 근처에서 새로운 두바이디저트를 찾으시는 분들께 어쓰커피 경대북문점을 추천합니다",
+        "url": "https://blog.naver.com/yoouout/224168351840",
+        "date": "2026-02-02",
+        "src": "블로그"
+       },
+       {
+        "text": "노트북하기 딱",
+        "url": "https://blog.naver.com/jun_song_gg/223920918071",
+        "date": "2025-07-03",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "경대 학생들이 많이 가는 곳은 1",
+        "url": "https://blog.naver.com/cdheffect/224460850480",
+        "date": "2026-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "카공하러 오신 대학생분들도 많이 있었어요 대구 북구 경대북문 근처에서 새로운 두바이디저트를 찾으시는 분들께 어쓰커피 경대북문점을 추천합니다",
+        "url": "https://blog.naver.com/yoouout/224168351840",
+        "date": "2026-02-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "공부하기 좋고 대학생이 많이 간다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 10,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "prn7ist",
+    "name": "커피셀러 경대정문점",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 대현로19길 78-5",
+    "tel": "",
+    "link": "http://www.커피셀러경대정문점.com",
+    "lat": 35.885353,
+    "lng": 128.613586,
+    "dist": 602,
+    "desc": "",
+    "reviews": {
+     "blog": 115,
+     "cafe": 10,
+     "latest": "2026-11-10"
+    },
+    "studentPosts": 20,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경북대 먹킷리스트: 북문부터 쪽문까지 가성비&분위기 맛집 20선",
+        "url": "https://blog.naver.com/ryurl72/224241805949",
+        "date": "2026-04-05",
+        "src": "블로그"
+       },
+       {
+        "text": "경대카페 여기는 맛도 좋지만 가격대가 워낙 저렴해서 학생분들께 인기가 많은 곳이라고 하는데요",
+        "url": "https://blog.naver.com/hojeong3369/222923482603",
+        "date": "2022-11-08",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "그날까지~~ #한국다문화재단중앙회 #pec김건엽대표 #ykk농구 #권성진전프로농구 #권지윤유소년국가대표 #미담장 #시사뉴스on #커피셀러경대정…",
+        "url": "https://cafe.naver.com/kmva00/1308",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "1004릴레이~~^^ #pec김건엽대표 #권성진전프로농구 #권지윤유소년국가대표 #미담장 #시사뉴스on #커피셀러경대정문점 #정영삼프로농구선수 …",
+        "url": "https://cafe.naver.com/kmva00/1526",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경대 정문 분위기 좋은 펍 카페 커피 셀러에서 맛있는 주말 데이트",
+        "url": "https://blog.naver.com/jhgoodmom/223006196118",
+        "date": "2023-02-05",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 남친이랑 오랜만에 학교근처에서 데이트하기로 했어요 경대정문에는 예쁜곳이 없을거라고",
+        "url": "https://blog.naver.com/hayjin2002/223014011836",
+        "date": "2023-02-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 9,
+      "fit": 13,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p19a0m2h",
+    "name": "커피장인 경대북문점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 대동로10길 17-2 커피장인 경대북문점",
+    "tel": "",
+    "link": "https://100원커피이벤트-선착순주문하기.com",
+    "lat": 35.895056,
+    "lng": 128.611314,
+    "dist": 496,
+    "desc": "",
+    "reviews": {
+     "blog": 435,
+     "cafe": 6,
+     "latest": "2026-10-25"
+    },
+    "studentPosts": 14,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 18,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1e94v4i",
+    "name": "배스킨라빈스 대구경대북문",
+    "category": "카페,디저트>아이스크림",
+    "address": "대구광역시 북구 대학로 83",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 35.892744,
+    "lng": 128.609266,
+    "dist": 351,
+    "desc": "",
+    "reviews": {
+     "blog": 157,
+     "cafe": 14,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 6,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "신랑이랑 오랜만에 경대북문으로 걸어서 베스킨 다녀왔어요^^~ 생일때 받은 깁콘이 어려개 있어 하프갤런 바꿔왔어요^^♡ 그린티 아몬드봉봉 엄마는…",
+        "url": "https://cafe.naver.com/dgmom365/3996072",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "베스킨데이트♡",
+        "url": "https://cafe.naver.com/dgmom365/3666400",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 12,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "pgl3igb",
+    "name": "빅핸즈 경북대점",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 대학로 80 경북대학교 중앙도서관 1층 신관",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe_bighands",
+    "lat": 35.891973,
+    "lng": 128.612648,
+    "dist": 153,
+    "desc": "",
+    "reviews": {
+     "blog": 71,
+     "cafe": 9,
+     "latest": "2026-11-06"
+    },
+    "studentPosts": 18,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "네이버 영수증 리뷰이벤트하면 괜찮은 가성비입니다ㅋㅋㅋ 두번째 추천 카페는 빅핸즈 커피 #경북대학",
+        "url": "https://blog.naver.com/katsuchu/224250534113",
+        "date": "2026-04-13",
+        "src": "블로그"
+       },
+       {
+        "text": "#빅핸즈 #빅핸즈경북대점 #경북대카페 #경북대맛집 #경대맛집 #경대커피맛집 #가성비커피맛집",
+        "url": "https://blog.naver.com/ssugidapgae/223198038631",
+        "date": "2023-08-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "블로그 업데이트는 뜨문 뜨문입니다",
+        "url": "https://blog.naver.com/thdtjsdn1/223391345884",
+        "date": "2024-03-22",
+        "src": "블로그"
+       },
+       {
+        "text": "블로그 업데이트는 뜨문 뜨문입니다",
+        "url": "https://blog.naver.com/thdtjsdn1/223327801552",
+        "date": "2024-01-19",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 5,
+      "fit": 6,
+      "student": 15,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1byik6",
+    "name": "모노리스",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 동구 평화로 45-12 카페 모노리스",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe.monolith",
+    "lat": 35.884649,
+    "lng": 128.619418,
+    "dist": 933,
+    "desc": "",
+    "reviews": {
+     "blog": 14388,
+     "cafe": 7889,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p19i9ltx",
+    "name": "한스브라운",
+    "category": "카페,디저트>베이커리",
+    "address": "대구광역시 북구 대현남로 41",
+    "tel": "",
+    "link": "",
+    "lat": 35.881733,
+    "lng": 128.607383,
+    "dist": 1081,
+    "desc": "",
+    "reviews": {
+     "blog": 15864,
+     "cafe": 9860,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1kuk8u2",
+    "name": "위트커피 유통단지점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 유통단지로 52-20 1층",
+    "tel": "",
+    "link": "https://100원커피이벤트-선착순주문하기.com",
+    "lat": 35.904832,
+    "lng": 128.609329,
+    "dist": 1598,
+    "desc": "",
+    "reviews": {
+     "blog": 494,
+     "cafe": 72,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 5,
+      "q": [
+       {
+        "text": "대구 북구 산격동 카페 대구 유통단지 카페를 찾으신다면 디저트가 맛있는 위트커피 유통단지점 어떤가요",
+        "url": "https://blog.naver.com/nyangteacher_/224454099911",
+        "date": "2026-10-26",
+        "src": "블로그"
+       },
+       {
+        "text": "위트커피 유통단지점 | 대구엑스코카페 북구 산격동 디저트맛집",
+        "url": "https://blog.naver.com/ssy308308/224413415991",
+        "date": "2026-09-16",
+        "src": "블로그"
+       },
+       {
+        "text": "#대구카페 #위트커피 #위트커피유통단지점 #대구빙수맛집 #옛날팥빙수 #대구디저트 #가성비카페",
+        "url": "https://blog.naver.com/extreme365/224410889940",
+        "date": "2026-09-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대구 산격동 유통단지 디저트 카페 엑스코 가성비 커피 위트커피 유",
+        "url": "https://blog.naver.com/younvely0607/224474915062",
+        "date": "2026-11-12",
+        "src": "블로그"
+       },
+       {
+        "text": "위트커피 유통단지점 대구 옛날팥빙수 9500원 가성비 최고 다이소",
+        "url": "https://blog.naver.com/extreme365/224410889940",
+        "date": "2026-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "저렴한 가격에 푸짐하고 든든한 한 끼",
+        "url": "https://blog.naver.com/supergalsz/224405634130",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 20,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1i8muhd",
+    "name": "카페디치엘로",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 유통단지로8길 46",
+    "tel": "",
+    "link": "",
+    "lat": 35.904016,
+    "lng": 128.610332,
+    "dist": 1496,
+    "desc": "",
+    "reviews": {
+     "blog": 489,
+     "cafe": 94,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "주차장도 넓고 도로 바로 잎이라 카페 디 치엘로 찾기도 쉬웠어요",
+        "url": "https://blog.naver.com/ssesi72/221096988065",
+        "date": "2017-09-14",
+        "src": "블로그"
+       },
+       {
+        "text": "까페디치엘로 일단 주차공간이 넓어서 정말 좋아요 마치",
+        "url": "https://blog.naver.com/morningyk/224339690635",
+        "date": "2026-07-07",
+        "src": "블로그"
+       },
+       {
+        "text": "넓고 편했던 디치엘로 후기",
+        "url": "https://blog.naver.com/archi-yev/224086475985",
+        "date": "2025-11-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 최고 여수 디아크 리조트",
+        "url": "https://blog.naver.com/jiy0_mond/224416150554",
+        "date": "2026-09-18",
+        "src": "블로그"
+       },
+       {
+        "text": "여수 디아크리조트 가족끼리 가성비 호캉스 즐기기 좋은 곳",
+        "url": "https://blog.naver.com/gh20002000/224352928202",
+        "date": "2026-07-21",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "자리가 넓고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 21,
+      "fit": 6,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "p7rgvye",
+    "name": "스타벅스 대구유통단지점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 유통단지로8길 78 106호 (산격동)",
+    "tel": "",
+    "link": "http://www.starbucks.co.kr/",
+    "lat": 35.90561,
+    "lng": 128.613091,
+    "dist": 1666,
+    "desc": "",
+    "reviews": {
+     "blog": 2319,
+     "cafe": 697,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "스타벅스 MD 구경 대기 시간이 좀 길어져서 스타벅스 MD상품을 구경했는데",
+        "url": "https://blog.naver.com/sskmthjh1309/224394989220",
+        "date": "2026-08-30",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 없이 바로 구매했어요 제가 도착했을 때 물량은 6개",
+        "url": "https://blog.naver.com/babybirdynana/224148984393",
+        "date": "2026-01-16",
+        "src": "블로그"
+       },
+       {
+        "text": "#스타벅스 스위트밀크커피 아들님친구랑 엑스코 일리스트아트 전시회보내고 우리부부 엑스코커피마시며 웨이팅 #스벅엑스코 #스타벅스대구유통단지점 #스…",
+        "url": "https://blog.naver.com/luck_na_yeon/224202224887",
+        "date": "2026-03-03",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 0,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1sg593u",
+    "name": "파리바게뜨 대구신암점",
+    "category": "카페,디저트>베이커리",
+    "address": "대구광역시 동구 아양로 29",
+    "tel": "",
+    "link": "",
+    "lat": 35.881895,
+    "lng": 128.617115,
+    "dist": 1070,
+    "desc": "",
+    "reviews": {
+     "blog": 146,
+     "cafe": 65,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "st:신천역",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 13,
+      "q": [
+       {
+        "text": "좋아요♡ #파리바게뜨 #파리바게뜨두쫀타르트 #두쫀타르트가격 #두쫀타르트파는곳 #두쫀타르트 #파리바게신상 #파리바게뜨두쫀쿠 ##파리바게뜨디저트 …",
+        "url": "https://blog.naver.com/likeyouloveyou0602/224187228621",
+        "date": "2026-02-19",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 꿀버터 식빵이 맛있는 파리바게트 신암점 소개합니다",
+        "url": "https://cafe.naver.com/gkc2016/99872",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "대구 콘소보루 크림빵이 맛있는 파리바게트 신암점 소개합니다",
+        "url": "https://cafe.naver.com/gkc2016/121172",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "하는 돈보단 훨씬 저렴하네용ㅎㅎㅎ #파리바게뜨 #파리바게뜨신암점 #신암동파리바게뜨",
+        "url": "https://blog.naver.com/sillimanite/222229793609",
+        "date": "2021-02-03",
+        "src": "블로그"
+       },
+       {
+        "text": "대구신암동맛집 스도리 대구파티마점 가성비 뛰어난 신암동밥집 동",
+        "url": "https://blog.naver.com/dreaming26_/224387708090",
+        "date": "2026-08-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 14,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1cui6zk",
+    "name": "대구 엑스코 상상체험 키즈월드",
+    "category": "키즈카페,실내놀이터",
+    "address": "대구광역시 북구 엑스코로 10 서관 1층 3홀",
+    "tel": "",
+    "link": "",
+    "lat": 35.907168,
+    "lng": 128.613095,
+    "dist": 1839,
+    "desc": "",
+    "reviews": {
+     "blog": 1632,
+     "cafe": 722,
+     "latest": "2026-11-20"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p15j95ri",
+    "name": "투썸플레이스 북대구IC주유소DT점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 동북로 113",
+    "tel": "",
+    "link": "",
+    "lat": 35.902246,
+    "lng": 128.606429,
+    "dist": 1390,
+    "desc": "",
+    "reviews": {
+     "blog": 175,
+     "cafe": 13,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 3,
+      "q": [
+       {
+        "text": "대구 산격동카페 투썸플레이스 북대구IC주유소DT점 디저트맛집",
+        "url": "https://blog.naver.com/kaaa100/224213160060",
+        "date": "2026-05-04",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 케이크 맛집 추천 스트로베리 레드 벨벳 투썸플레이스 북대구IC주유소",
+        "url": "https://cafe.naver.com/gkc2016/179496",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "대구 케이크 맛집 추천 아이스박스 투썸플레이스 북대구IC주유소 DT점 산격",
+        "url": "https://cafe.naver.com/gkc2016/179472",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 있어요",
+    "score": {
+     "total": 36,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1b5hn91",
+    "name": "던킨 대구NC아울렛점",
+    "category": "카페,디저트>도넛",
+    "address": "대구광역시 북구 유통단지로14길 22 (산격동)NC아울렛1층",
+    "tel": "",
+    "link": "https://100원커피이벤트-선착순주문하기.com",
+    "lat": 35.905784,
+    "lng": 128.610636,
+    "dist": 1689,
+    "desc": "",
+    "reviews": {
+     "blog": 193,
+     "cafe": 712,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 22,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 28,
+    "top": false
+   },
+   {
+    "id": "pkcp5k0",
+    "name": "믹쓰케이크 치즈케이크 주문제작",
+    "category": "카페,디저트>케이크전문",
+    "address": "대구광역시 동구 아양로9길 10 1층 믹쓰케이크",
+    "tel": "",
+    "link": "https://pf.kakao.com/_hxgxmCxj",
+    "lat": 35.883057,
+    "lng": 128.618917,
+    "dist": 1040,
+    "desc": "",
+    "reviews": {
+     "blog": 161,
+     "cafe": 2,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 12,
+      "q": [
+       {
+        "text": "위한 치즈케이크뿐만 아니라 대구 주문제작 케이크 맛집으로도",
+        "url": "https://blog.naver.com/dinggu0197/224430086657",
+        "date": "2026-10-03",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 동구 신암동 평화시장 똥집골목 디저트맛집 당뇨,저당 바스크",
+        "url": "https://blog.naver.com/mintholic22/224428262172",
+        "date": "2026-10-01",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 동구 케이크 맛집 저당 블루베리 케이크 믹쓰커피케이크",
+        "url": "https://blog.naver.com/416yellow/224311778648",
+        "date": "2026-06-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "디저트가 유명하다는 글이 많아요",
+    "score": {
+     "total": 34,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 29,
+    "top": false
+   },
+   {
+    "id": "p9tl5t2",
+    "name": "배스킨라빈스 대구산격",
+    "category": "카페,디저트>아이스크림",
+    "address": "대구광역시 북구 동북로 163 산격대우아파트 102동 109호",
+    "tel": "",
+    "link": "https://blog.naver.com/brgirl31/",
+    "lat": 35.899125,
+    "lng": 128.611966,
+    "dist": 943,
+    "desc": "",
+    "reviews": {
+     "blog": 42,
+     "cafe": 13,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "dong:102동",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 28일 전국 음식점 330곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224495331306",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 30일 전국 음식점 510곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224458618243",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[오늘의 신규 음식점] 2026년 10월 1일 전국 음식점 506곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 뉴…",
+        "url": "https://blog.naver.com/newtable77/224427839175",
+        "date": "2026-10-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 24,
+     "parts": {
+      "pop": 2,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 30,
+    "top": false
+   },
+   {
+    "id": "p18oc3k0",
+    "name": "메가MGC커피 대구대현점",
+    "category": "카페,디저트>카페",
+    "address": "대구광역시 북구 대현로20길 9 1, 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.881941,
+    "lng": 128.609607,
+    "dist": 996,
+    "desc": "",
+    "reviews": {
+     "blog": 61,
+     "cafe": 6,
+     "latest": "2026-01-12"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 22,
+     "parts": {
+      "pop": 3,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 31,
+    "top": false
+   },
+   {
+    "id": "pyt22vr",
+    "name": "애리스커피스탠드 펙스코",
+    "category": "음식점>카페,디저트",
+    "address": "대구광역시 북구 엑스코로 3 C동 1층",
+    "tel": "",
+    "link": "http://instagram.com/arris.coffee.stand",
+    "lat": 35.905853,
+    "lng": 128.612188,
+    "dist": 1691,
+    "desc": "",
+    "reviews": {
+     "blog": 123,
+     "cafe": 0,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 0,
+    "zone": "dong:C동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 21,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 32,
+    "top": false
+   }
+  ],
+  "food": [
+   {
+    "id": "py0ewe2",
+    "name": "한끼갈비",
+    "category": "음식점>한식",
+    "address": "대구광역시 북구 산격로8길 34 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.893535,
+    "lng": 128.608966,
+    "dist": 432,
+    "desc": "",
+    "reviews": {
+     "blog": 2038252,
+     "cafe": 146122,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 8,
+      "q": [
+       {
+        "text": "사이드까지 즐길 수 있는 세트 메뉴도 있지만 양이 많아서 저는 항상 갈비찜만 주문하는 편이에요",
+        "url": "https://blog.naver.com/welcometofood/224490035753",
+        "date": "2026-11-25",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 든든하고 푸짐한 한끼가 생각날 때 방문하기 좋은 산격동 맛집 한끼갈비에 다녀왔어요",
+        "url": "https://blog.naver.com/2kimeun/224495054799",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 건더기",
+        "url": "https://blog.naver.com/gaepomom_chapter2/224493786577",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "경대북문 가성비 맛집인 한끼갈비에 다녀왔어요",
+        "url": "https://blog.naver.com/slow_glow_/224487411381",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "경대북문 맛집 한끼갈비 ; 경대 가성비 식당 갈비찜 맛집 1인분 주문",
+        "url": "https://blog.naver.com/sara_00/224489070293",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "경대북문맛집 한끼갈비 가성비 좋은 대구 갈비찜 맛집 추천",
+        "url": "https://blog.naver.com/2kimeun/224495054799",
+        "date": "2026-11-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[부산 서면] 국밥 맛집 강갈비탕 | 혼밥하기 좋은 든든한 갈비탕 한",
+        "url": "https://blog.naver.com/onimomi/224494295905",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "한끼갈비 l 경북대맛집 혼밥부터 가족외식까지 1인갈비찜 대구맛집",
+        "url": "https://blog.naver.com/kimbob_road/224457677623",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 경북대북문 맛집 ㅣ셀프바 무한리필 혼밥 추천 양념",
+        "url": "https://blog.naver.com/iwtbeao/224436603281",
+        "date": "2026-10-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 93,
+     "parts": {
+      "pop": 35,
+      "fit": 21,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p16pllge",
+    "name": "면식당 경북대북문점",
+    "category": "음식점>일식>일식당",
+    "address": "대구광역시 북구 대학로23길 25 1층",
+    "tel": "",
+    "link": "https://면식당.com/",
+    "lat": 35.893672,
+    "lng": 128.609624,
+    "dist": 407,
+    "desc": "",
+    "reviews": {
+     "blog": 6227,
+     "cafe": 45,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 40,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 11,
+      "q": [
+       {
+        "text": "대학교 근처 밥집이라 가성비도 챙기고",
+        "url": "https://blog.naver.com/880yam/224464649442",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 북구 경북대 가성비 맛집 면식당 경북대북문점",
+        "url": "https://blog.naver.com/cneodwk/224410403482",
+        "date": "2026-09-13",
+        "src": "블로그"
+       },
+       {
+        "text": "같이 먹기 좋았어요 ㅎㅎ 마지막은 라멘에 들어있는 짭쪼롬한 계란으로 마무리 ~ 다양한 메뉴들이 있어서 여러개 시켜서 나눠먹기에도 좋은 경대북문…",
+        "url": "https://blog.naver.com/0_vely___/224405664675",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "찾다가 면식당 경북대북문점에 다녀왔어요 경북대 북문 쪽은 학생들이 많이 찾는 곳이라 그런지 혼밥하기 좋은 식당부터 친구들끼리 식사하기 좋은 곳…",
+        "url": "https://blog.naver.com/goood0914/224463394438",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대북문맛집 으로 이미 재학생들에겐 유명한 면맛집이죠 면식당경북대북문점 에 점심 먹으러 다녀왔어요 매장 내부는 혼밥을 위한",
+        "url": "https://blog.naver.com/happydpfla/224409331663",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "경대북문 혼밥 성지 면식당 솔직 방문기",
+        "url": "https://blog.naver.com/loronana/224438214749",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "면식당 경북대점의 라멘은 그릇이 꽤나 컸는데 면으로 가득할 정도로 면 양이 푸짐했어요~ 맛계란도",
+        "url": "https://blog.naver.com/yoooonjae_mommy_/224356910250",
+        "date": "2026-07-24",
+        "src": "블로그"
+       },
+       {
+        "text": "밤 등이 함께 들어가 푸짐한 구성이 강조되며",
+        "url": "https://cafe.naver.com/tflaboratory/950",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "최근 경대북문맛집 '육식소반'은 푸짐하고 정갈한 고기 한 상으로 대학가의",
+        "url": "https://cafe.naver.com/sellceo/3103",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "찾다가 면식당 경북대북문점에 다녀왔어요 경북대 북문 쪽은 학생들이 많이 찾는 곳이라 그런지 혼밥하기 좋은 식당부터 친구들끼리 식사하기 좋은 곳…",
+        "url": "https://blog.naver.com/goood0914/224463394438",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "경대북문맛집에서 체감한 가성비 대학생들이 바쁜 일상 속에서 건강한",
+        "url": "https://cafe.naver.com/sellceo/3103",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 혼밥하기 좋다는 글이 많아요",
+    "score": {
+     "total": 86,
+     "parts": {
+      "pop": 25,
+      "fit": 24,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "pi72xe0",
+    "name": "포크팬",
+    "category": "한식>육류,고기요리",
+    "address": "대구광역시 북구 동북로 219",
+    "tel": "",
+    "link": "https://daegu-store-guides.netlify.app/stores/porkpan-bokhyeon/",
+    "lat": 35.896958,
+    "lng": 128.616159,
+    "dist": 788,
+    "desc": "",
+    "reviews": {
+     "blog": 293438,
+     "cafe": 68527,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 10,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 23,
+      "q": [
+       {
+        "text": "대구 경대 북문 맛집 포크팬 복현동 고기뷔페 추천｜고기 무한리필",
+        "url": "https://blog.naver.com/cnstlrdl0216/224498697836",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "한곳에서 10년째 운영 중인 대구 고기 뷔페 맛집 복현동 포크팬 다녀왔어요 :) 포크팬 대구 북구 동북로 219 매일 11:00 ~ 23:30…",
+        "url": "https://blog.naver.com/hyunkong2/224455630832",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 뷔페 복현동 맛집 포크팬 삼겹살 무한리필 회식장소 추천",
+        "url": "https://blog.naver.com/lemon8363/224438289817",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "가성비 엄청난 고기집",
+        "url": "https://blog.naver.com/000piggy/224439909942",
+        "date": "2026-10-13",
+        "src": "블로그"
+       },
+       {
+        "text": "경대북문 맛집 포크팬 가성비 좋은 삼겹살 무한리필 대구 뷔페",
+        "url": "https://blog.naver.com/lstory_/224336024335",
+        "date": "2026-07-04",
+        "src": "블로그"
+       },
+       {
+        "text": "생삼겹살 생막창 맛집 가성비 고기뷔페 대구 복현동 \"포크팬\" (매일",
+        "url": "https://blog.naver.com/womynssi/224317488110",
+        "date": "2026-06-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "매장도 넓고 고기 질 좋고 고 퀄리티 무료",
+        "url": "https://blog.naver.com/vosxlajrrh/224444093207",
+        "date": "2026-10-16",
+        "src": "블로그"
+       },
+       {
+        "text": "유성보건소 근처 길 지나가다가 가오픈 중인 카페를 발견해서 들렀어요^^ 일단 정원이 너~~~무 넓고 트여서 좋았습니다",
+        "url": "https://cafe.naver.com/djnoen/1316280",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 82,
+     "parts": {
+      "pop": 31,
+      "fit": 17,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p7mrd4t",
+    "name": "구구포차 본점",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 산격로6길 26 1층",
+    "tel": "",
+    "link": "https://youtube.com/channel/UCXgHygLECr061PPci-bX_Aw?si=fnXSkCSnSTh7Ln6l",
+    "lat": 35.892441,
+    "lng": 128.607981,
+    "dist": 427,
+    "desc": "",
+    "reviews": {
+     "blog": 1318,
+     "cafe": 74,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 19,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "대구 연말 술집 구구포차 본점｜경대북문 단체 모임 룸 술집으로 추",
+        "url": "https://blog.naver.com/log_b_2/224497959392",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#구구포차 #구구포차본점 #대구맛집 #대구북구맛집 #산격동맛집 #경북대맛집 #경북대북문맛집 #경대북문맛집 #대구치킨맛집 #대구연말모임 #대구단…",
+        "url": "https://blog.naver.com/02_youngiee_soso/224493668080",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[대구 북구 맛집]구구포차 본점｜연말 단체 모임 장소 추천",
+        "url": "https://blog.naver.com/kimok3915/224487587831",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대구 가성비 단체회식 장소",
+        "url": "https://blog.naver.com/ekdud8025/224484026758",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "넓은 공간에 음식도 맛있고 가성비까지 괜찮았던",
+        "url": "https://blog.naver.com/kimok3915/224487587831",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "1년에 100팀이 넘는 피로연행사 / 청첩장 모임 행사를 진행하는 단체 행사 전문 술집 구구포차 경북대본점에서 안정적이고 저렴한 가격으로 단체…",
+        "url": "https://blog.naver.com/olll1029/224497294207",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가게 안이 생각보다 넓고 손님도 많더라고요",
+        "url": "https://blog.naver.com/ekdud8025/224484026758",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "넓은 공간에 음식도 맛있고 가성비까지 괜찮았던",
+        "url": "https://blog.naver.com/kimok3915/224487587831",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "영업일: 매일 16:30-다음날 05:00까지 ✅네이버 예약 가능 주차는 인근 무지개 주차장 이용 추천 매장은 1층과 2층이",
+        "url": "https://blog.naver.com/diverse0/224484536570",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 5시 ✔️ 예약가능 위치 : 대구 북구 산격로6길 26 1층 2026년 우승팀",
+        "url": "https://blog.naver.com/naraland_/224487537380",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "신년을 맞이하여 그리웠던 사람들과 모임 장소를 정해야 하는 분들을 위해 오늘 #대구북구술집 #경대북문술집 #산격동맛집 구구포차 본점을 소개해드…",
+        "url": "https://blog.naver.com/okidoki202/224497149089",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "제가 대학생 때 살다시피 했던 곳을 소개드립니다 ㅎㅎㅎ 대구 경북대 북문에 위치한 구구포차 입니다",
+        "url": "https://blog.naver.com/0nglog/224439909135",
+        "date": "2026-10-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 77,
+     "parts": {
+      "pop": 21,
+      "fit": 19,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "pfc6skf",
+    "name": "큰바우국밥 경북대 본점",
+    "category": "한식>국밥",
+    "address": "대구광역시 북구 대학로 107 1층",
+    "tel": "",
+    "link": "http://www.bigbawoo.co.kr",
+    "lat": 35.89434,
+    "lng": 128.611022,
+    "dist": 423,
+    "desc": "",
+    "reviews": {
+     "blog": 336,
+     "cafe": 0,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 6,
+      "q": [
+       {
+        "text": "보통 국밥집과 비교해도 확실히 푸짐했고",
+        "url": "https://blog.naver.com/krgudg9132da/224388200050",
+        "date": "2026-08-24",
+        "src": "블로그"
+       },
+       {
+        "text": "큰바우국밥 경북대 본점은 맛뿐만 아니라 양까지 푸짐해서 만족도가 높아요",
+        "url": "https://blog.naver.com/kwgmxfa2173yz/224383702463",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "돼지고기 양은 푸짐하고",
+        "url": "https://blog.naver.com/ksujt654e7/224388259022",
+        "date": "2026-08-25",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "대구 국밥집 가성비 지존",
+        "url": "https://blog.naver.com/yuhnhpa83/224487415122",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 국밥집 찾기 힘든 경북대 근처에서 큰바우국밥 경북대 본점은 확실히 맛잘알들만 아는",
+        "url": "https://blog.naver.com/kwgmxfa2173yz/224398685571",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "최근 가성비 좋은 식당 찾기가 쉽지 않은데",
+        "url": "https://blog.naver.com/kwgmxfa2173yz/224383702463",
+        "date": "2026-08-20",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "폰 거치대도 준비되어 있어 요즘 혼밥족에게 큰 장점이랍니다",
+        "url": "https://blog.naver.com/kwgmxfa2173yz/224383702463",
+        "date": "2026-08-20",
+        "src": "블로그"
+       },
+       {
+        "text": "카운터 옆에는 폰 거치대가 비치되어 있어 혼밥러에게 센스 있는 배려가 돋보였습니다 큰바우국밥 경북대 본점의 핵심 경험",
+        "url": "https://blog.naver.com/ksyikoxe9577tp/224388284009",
+        "date": "2026-08-25",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥하기 좋은 넓은 공간과 친절한 서비스 덕분에",
+        "url": "https://blog.naver.com/kgnnaxm267ap/224398618430",
+        "date": "2026-09-02",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 3,
+      "q": [
+       {
+        "text": "매장 넓고 깔끔하고 맛있고 뜨끈한 국밥 먹기 딱 좋다",
+        "url": "https://blog.naver.com/ninaninyong/224464134966",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥하기 좋은 넓은 공간과 친절한 서비스 덕분에",
+        "url": "https://blog.naver.com/kgnnaxm267ap/224398618430",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "날이라 국밥 먹기 딱 좋은 날씨였어요 홀은 넓어서 점심때 와도 좌석이 있을거 같고 단체로 와도 괜찮을듯",
+        "url": "https://blog.naver.com/scarlet_y2/224206478968",
+        "date": "2026-03-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "JMT 국밥 찾는다면 큰바우국밥 경북대 본점 직접 가봐야 인정할 수",
+        "url": "https://blog.naver.com/kakaeon1383fp/224388017643",
+        "date": "2026-08-24",
+        "src": "블로그"
+       },
+       {
+        "text": "요즘 대구 북구에서 국밥 맛집을 찾는다면 큰바우국밥 경북대 본점이 단연 JMT 중 하나로 손꼽히고",
+        "url": "https://blog.naver.com/kgnnaxm267ap/224388134038",
+        "date": "2026-08-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 76,
+     "parts": {
+      "pop": 14,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1pmaa8x",
+    "name": "깨꼬닭 본점",
+    "category": "한식>찜닭",
+    "address": "대구광역시 북구 산격로8길 35 1층(산격동)",
+    "tel": "",
+    "link": "",
+    "lat": 35.893676,
+    "lng": 128.60911,
+    "dist": 435,
+    "desc": "",
+    "reviews": {
+     "blog": 28396,
+     "cafe": 794,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "깨꼬닭 본점: 경북대 북문 찜닭 가성비 맛집",
+        "url": "https://blog.naver.com/jusa327/224479813098",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "4년전 가본 가성비 샥스핀집 찾아가기 * 딤섬 강자 중에 아직 못가본 번루(繁楼) 베이징루 웨이팅이 광저우주가 본점",
+        "url": "https://cafe.naver.com/zhcafe/851362",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": ") 오천집(가성비 맛집",
+        "url": "https://cafe.naver.com/javachobostudy/192281",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "주문했고 닭 한마리 반이라 엄청 푸짐한데 셀프볶음밥 / 주먹밥 / 라면사리 중에서 2가지 선택 할 수 있는",
+        "url": "https://blog.naver.com/dkdudrnttit/224498940318",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "[경남 김해] 무한리필 갈비 맛집",
+        "url": "https://blog.naver.com/heeeun1118_/224497827473",
+        "date": "2026-11-30",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[일산 맛집] \"일산칼국수 본점\" 평일웨이팅",
+        "url": "https://blog.naver.com/haeunoia-/224426391305",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "4년전 가본 가성비 샥스핀집 찾아가기 * 딤섬 강자 중에 아직 못가본 번루(繁楼) 베이징루 웨이팅이 광저우주가 본점",
+        "url": "https://cafe.naver.com/zhcafe/851362",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 29,
+      "fit": 14,
+      "student": 6,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1cv48hu",
+    "name": "호랑이쌀국수 대구본점",
+    "category": "음식점>베트남음식",
+    "address": "대구광역시 북구 대학로 103-2 1층 PHO HO",
+    "tel": "",
+    "link": "https://www.tigerpho.co.kr/",
+    "lat": 35.894179,
+    "lng": 128.610778,
+    "dist": 412,
+    "desc": "",
+    "reviews": {
+     "blog": 599,
+     "cafe": 40,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 17,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "내 첫 혼밥도 호랑이 쌀국수에서였다",
+        "url": "https://blog.naver.com/ninaninyong/224464165915",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "혼밥 수요에",
+        "url": "https://blog.naver.com/jenny4841/224439245304",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "#호랑이쌀국수 #쌀국수 #분짜 #베트남음식 #경북대 #경북대북문 #경북대맛집 #혼밥 #내돈내산",
+        "url": "https://blog.naver.com/jane980703/224179820367",
+        "date": "2026-02-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "--- #베트남음식 #베트남음식맛집 #베트남음식추천 #베트남음식점 #맛집방문후기 #주말점심맛집 #푸짐한맛집 #대학가맛집 #점심식사추천 #음식점…",
+        "url": "https://blog.naver.com/clean8506/224438332510",
+        "date": "2026-10-11",
+        "src": "블로그"
+       },
+       {
+        "text": "홍대함바그 경북대본점 가성비 있고 맛있는 홍대함바그",
+        "url": "https://blog.naver.com/ninaninyong/224464165915",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "한식집 -하노이무드: 쌀국수 맛집이지만 족발밥도 굿 -도리집: 가성비 좋고 혼밥도 가능한 밥집 •동대구역 -모루: 사케동이 맛있는 일식집",
+        "url": "https://cafe.naver.com/kiawin/881903",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "많았어요 호랑이쌀국수 대구본점 평소에는 웨이팅도 긴편인지 대기자 리스트도 있네요 주변 가게 중에 사람이 제일 많았어요 매장은 넓고 깔끔한 편이…",
+        "url": "https://blog.naver.com/dlsgud1216/224403510659",
+        "date": "2026-09-07",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 김)",
+        "url": "https://cafe.naver.com/baejaeil/7518",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 69,
+     "parts": {
+      "pop": 18,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1mjb7za",
+    "name": "고니식탁 경대북문 본점",
+    "category": "한식>백반,가정식",
+    "address": "대구광역시 북구 대학로 71 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892114,
+    "lng": 128.608286,
+    "dist": 386,
+    "desc": "",
+    "reviews": {
+     "blog": 552,
+     "cafe": 0,
+     "latest": "2026-11-25"
+    },
+    "studentPosts": 15,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 4,
+      "q": [
+       {
+        "text": "고니식탁 경대북문 본점 안녕하세요 여러분 지영이에요 오늘은 푸짐하고 가성비 좋은 경대북문 맛집 두루치기 김치찌개가 맛있는 고니식탁 경대북문 본…",
+        "url": "https://blog.naver.com/0_vely___/224431837689",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "한 때 진짜 자주 갔던곳이다 (나의 북문 첫 밥집이였음) 최근에는 일본 방송에도 나옴 암튼 밥이랑 반찬 무한리필이고",
+        "url": "https://blog.naver.com/kyuh0605/224462112426",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 가격에 푸짐한 한끼 해결할 수 있는 고니식탁 본점 다녀온 후기 시작해볼게요",
+        "url": "https://blog.naver.com/zzang03c/224477033079",
+        "date": "2026-11-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "고니식탁 경대북문 본점 안녕하세요 여러분 지영이에요 오늘은 푸짐하고 가성비 좋은 경대북문 맛집 두루치기 김치찌개가 맛있는 고니식탁 경대북문 본…",
+        "url": "https://blog.naver.com/0_vely___/224431837689",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 좋은 가격에 푸짐한 한끼 해결할 수 있는 고니식탁 본점 다녀온 후기 시작해볼게요",
+        "url": "https://blog.naver.com/zzang03c/224477033079",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "왔던 경대북문맛집 고니식탁 음식 자체가 정갈하고 기본 손맛이 좋아서인지 몰라도 점심에는 웨이팅도 있는 거 같았는데요 가성비 좋은 대구 밥집 찾…",
+        "url": "https://blog.naver.com/wptmdkf0304/224438126764",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "웨이팅이 있는 곳으로도 알려져 있었는데 저는 점심시간이 조금 지난 뒤 방문해서 다행히 기다림 없이 바로 식사할 수 있었네요",
+        "url": "https://blog.naver.com/hi1004__/224330956852",
+        "date": "2026-06-29",
+        "src": "블로그"
+       },
+       {
+        "text": "왔던 경대북문맛집 고니식탁 음식 자체가 정갈하고 기본 손맛이 좋아서인지 몰라도 점심에는 웨이팅도 있는 거 같았는데요 가성비 좋은 대구 밥집 찾…",
+        "url": "https://blog.naver.com/wptmdkf0304/224438126764",
+        "date": "2026-10-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 16,
+      "fit": 14,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p1eufr3c",
+    "name": "핵밥 경북대점",
+    "category": "음식점>일식>덮밥",
+    "address": "대구광역시 북구 대학로 79 2층",
+    "tel": "",
+    "link": "https://www.hecbob.com/",
+    "lat": 35.892546,
+    "lng": 128.609018,
+    "dist": 354,
+    "desc": "",
+    "reviews": {
+     "blog": 256,
+     "cafe": 2,
+     "latest": "2026-11-13"
+    },
+    "studentPosts": 30,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 12,
+      "q": [
+       {
+        "text": "경대북문 혼밥 홀1인석 식당 항정살덮밥 내돈내산 경북대 점심 핵밥",
+        "url": "https://blog.naver.com/hhe9900/224387551153",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "경대 북문 혼밥 맛집 핵밥 추천 마제소바 내돈내산 리뷰",
+        "url": "https://blog.naver.com/free_eunb/224426214028",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[경대북문맛집] 혼밥가능 가성비맛집 핵밥 경북대점/경대북문데이",
+        "url": "https://blog.naver.com/oyul0000/224314254706",
+        "date": "2026-06-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "홍대함바그 경북대본점 가성비 있고 맛있는 홍대함바그",
+        "url": "https://blog.naver.com/ninaninyong/224464165915",
+        "date": "2026-11-04",
+        "src": "블로그"
+       },
+       {
+        "text": "[경대북문맛집] 혼밥가능 가성비맛집 핵밥 경북대점/경대북문데이",
+        "url": "https://blog.naver.com/oyul0000/224314254706",
+        "date": "2026-06-12",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 경대북문 가성비 덮밥맛집 일본식 라멘맛집 추천 핵밥 경북대",
+        "url": "https://blog.naver.com/sky5love3/224191886850",
+        "date": "2026-02-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "대구 경북대 맛집 푸짐한 덮밥 일본라멘 조합 핵밥 경북대점",
+        "url": "https://blog.naver.com/miha424/224192420786",
+        "date": "2026-02-23",
+        "src": "블로그"
+       },
+       {
+        "text": "간단하지만 푸짐하다",
+        "url": "https://blog.naver.com/min____zool/224178942094",
+        "date": "2026-02-10",
+        "src": "블로그"
+       },
+       {
+        "text": "총평 경대북문에서 위치가 좋아 접근성도 좋고 간편하면서도 배부르게 먹을 수 있는 덮밥이라 추천드리고 싶어요",
+        "url": "https://blog.naver.com/zzang03c/224272784071",
+        "date": "2026-05-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "혼자 먹기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 67,
+     "parts": {
+      "pop": 9,
+      "fit": 21,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "pj7o431",
+    "name": "도톤",
+    "category": "음식점>일식>돈가스",
+    "address": "대구광역시 북구 대학로23길 18-3 도톤",
+    "tel": "",
+    "link": "https://www.instagram.com/doton.daegu",
+    "lat": 35.894288,
+    "lng": 128.609829,
+    "dist": 457,
+    "desc": "",
+    "reviews": {
+     "blog": 13053,
+     "cafe": 7713,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 4,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 28,
+      "fit": 0,
+      "student": 12,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p3qzvlg",
+    "name": "짬마담",
+    "category": "중식>중식당",
+    "address": "대구광역시 북구 경대로7길 2-1 1층",
+    "tel": "",
+    "link": "http://pf.kakao.com/_czJbj",
+    "lat": 35.884759,
+    "lng": 128.613513,
+    "dist": 666,
+    "desc": "",
+    "reviews": {
+     "blog": 985,
+     "cafe": 36,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 23,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "그리고 점심시간대에는 웨이팅도 있는 것 같아요 짬마담이 짬뽕 한",
+        "url": "https://blog.naver.com/dearfuturelucy/224443131695",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "대기가 꽤나 상당한 경대 맛집으로 소문난 짬마담",
+        "url": "https://blog.naver.com/operation-car/224309142118",
+        "date": "2026-06-08",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅이",
+        "url": "https://blog.naver.com/shana914/224312968915",
+        "date": "2026-06-11",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "짬뽕 한그릇에 마음을 담다 짬마담 이름그대로 재료 아낌없이 주시고 짬뽕 한그릇이 너무 푸짐 해요",
+        "url": "https://cafe.naver.com/gkc2016/92970",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "대구 로제 짬뽕 맛집 짬마담 대현점 소개합니다 동네에 이런 맛집이 있다니 짬뽕 좋아하는 큰애가 로제 덕후라 여기 로제 짬뽕 먹고 맛있다고ㅎ 전…",
+        "url": "https://cafe.naver.com/gkc2016/106239",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "고기도 많고 양도 푸짐한게 한그릇 먹고나니 속이 든든하더라구요~ 신랑이 먹은",
+        "url": "https://cafe.naver.com/hong0909/1262446",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 있어요",
+    "score": {
+     "total": 61,
+     "parts": {
+      "pop": 20,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1pefa0k",
+    "name": "마라용궁 경북대본점",
+    "category": "중식>마라탕",
+    "address": "대구광역시 북구 대학로23길 33 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.893114,
+    "lng": 128.609269,
+    "dist": 379,
+    "desc": "",
+    "reviews": {
+     "blog": 85,
+     "cafe": 1,
+     "latest": "2026-10-31"
+    },
+    "studentPosts": 28,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 경대북문마라탕 맛집 새벽 2시까지 영업하는 마라용궁",
+        "url": "https://blog.naver.com/hyuk_05_/224264289975",
+        "date": "2026-04-25",
+        "src": "블로그"
+       },
+       {
+        "text": "마라민족 경북대점 (마라용궁 경북대본점) 위치: 대구 북구 대학로23길 33 1층 영업시간: 매일 11:00~다음 날 02:00 (새벽 2시까…",
+        "url": "https://blog.naver.com/im_heejining/224176652996",
+        "date": "2026-02-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "(아 또먹고싶다) 와이파이 까쥐 ~~ 매일먹어도 안질리는 마라탕 마라용궁 경북대본점 마라용궁 장점은 모든재료 꼬치없이 무게로 판매한다는 점입니…",
+        "url": "https://blog.naver.com/tlsdbswl74/224356015778",
+        "date": "2026-07-24",
+        "src": "블로그"
+       },
+       {
+        "text": "소문난 ‘마라용궁 경북대본점’을 소개해 볼까 해요 이곳은 청결함은 기본이고 가성비 넘치는 메뉴와 혜택 가득한 이벤트까지 갖춘 대표적인 대구 마…",
+        "url": "https://blog.naver.com/whdfhgkrry/224359199081",
+        "date": "2026-07-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "solo",
+      "t": "혼밥하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "경북대맛집 #경북대마라탕 #경북대마라샹궈 #경북대점심 #경북대혼밥집 #복현오거리맛집 #복현오거리점심 #복현오거리마라샹궈 #복현오거리마라탕 #복…",
+        "url": "https://blog.naver.com/yseulseul/224366425672",
+        "date": "2026-08-03",
+        "src": "블로그"
+       },
+       {
+        "text": "마라샹궈 마라탕 혼밥집 점심",
+        "url": "https://blog.naver.com/yseulseul/224266523021",
+        "date": "2026-04-27",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 5,
+      "fit": 17,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p9n3zjb",
+    "name": "서브웨이 경북대북문점",
+    "category": "음식점>샌드위치",
+    "address": "대구광역시 북구 대학로 87",
+    "tel": "",
+    "link": "http://www.subway.co.kr/",
+    "lat": 35.893067,
+    "lng": 128.60945,
+    "dist": 364,
+    "desc": "",
+    "reviews": {
+     "blog": 307,
+     "cafe": 7,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 33,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가성비 정말",
+        "url": "https://blog.naver.com/sw102222/224081646393",
+        "date": "2025-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "굿 #대구맛집 #경대북문 #서브웨이 #간다하게 #맛집 #가성비 #애동제자 #애동제자일월아씨 #일일운세 #띠별 #원숭이띠 #일월아씨 #신점 #대…",
+        "url": "https://blog.naver.com/wldmsv1/223332222618",
+        "date": "2024-01-24",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 13,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pe7v86t",
+    "name": "화풍",
+    "category": "중식>중식당",
+    "address": "대구광역시 북구 대학로15길 11 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/hwapung3/",
+    "lat": 35.893012,
+    "lng": 128.608069,
+    "dist": 454,
+    "desc": "",
+    "reviews": {
+     "blog": 420057,
+     "cafe": 105669,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 56,
+     "parts": {
+      "pop": 34,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "pjy6022",
+    "name": "대동반점",
+    "category": "중식>중식당",
+    "address": "대구광역시 북구 대현남로 49",
+    "tel": "",
+    "link": "",
+    "lat": 35.882521,
+    "lng": 128.607835,
+    "dist": 985,
+    "desc": "",
+    "reviews": {
+     "blog": 9914,
+     "cafe": 3060,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 12,
+      "q": [
+       {
+        "text": "워낙 유명한 곳이라 방문할 때마다 항상 웨이팅이 있었는데요",
+        "url": "https://blog.naver.com/angelbmj3/224488472185",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "[대구 북구] 대현동 짬뽕 맛집 줄 서서 먹는 집 군만두 맛집 / 대동반",
+        "url": "https://blog.naver.com/yjjh6820/224494529007",
+        "date": "2026-11-28",
+        "src": "블로그"
+       },
+       {
+        "text": "[파주] 대동반점 • 광탄 옛날 탕수육 짜장면 짬뽕 맛집 • 웨이팅",
+        "url": "https://blog.naver.com/wwnn_ii/224485744699",
+        "date": "2026-11-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대동반점은 가성비도 좋고 짬뽕이 유명하다고 하더라고요",
+        "url": "https://blog.naver.com/dpsch22_/224490219880",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "파주 로컬 맛집 대동반점｜가성비 좋은 중국집 웨이팅 후기",
+        "url": "https://blog.naver.com/hereyeoseulgi/224486459986",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "파주 가성비 맛집 대동반점 내돈내산 후기｜둘이 배 터지게 먹고 콜",
+        "url": "https://blog.naver.com/lifezipnote/224464624388",
+        "date": "2026-11-04",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p19lovbl",
+    "name": "에이바이트키친 경북대점",
+    "category": "음식점>양식",
+    "address": "대구광역시 북구 산격로8길 35-1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/abk____official",
+    "lat": 35.893685,
+    "lng": 128.609247,
+    "dist": 428,
+    "desc": "",
+    "reviews": {
+     "blog": 366,
+     "cafe": 7,
+     "latest": "2026-11-22"
+    },
+    "studentPosts": 32,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 52,
+     "parts": {
+      "pop": 15,
+      "fit": 0,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "plyw1pl",
+    "name": "6밀리드 중화반점",
+    "category": "중식>중식당",
+    "address": "대구광역시 북구 대현로 67 1층 6밀리드 중화반점",
+    "tel": "",
+    "link": "https://www.instagram.com/6m_chinesefood?dlrf=Njg2bHNlbnhrc3g%3D&utm_source=qr",
+    "lat": 35.883899,
+    "lng": 128.606977,
+    "dist": 885,
+    "desc": "",
+    "reviews": {
+     "blog": 257,
+     "cafe": 6,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 5,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대구 대현동 가성비 맛집 6밀리드 중화반점｜유니짜장",
+        "url": "https://blog.naver.com/korbize/224420752446",
+        "date": "2026-09-23",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 중식 코스요리 6밀리드중화반점 가성비 굿",
+        "url": "https://blog.naver.com/kangjee323/224381017713",
+        "date": "2026-08-17",
+        "src": "블로그"
+       },
+       {
+        "text": "000원에 가성비 좋게 푸짐히 드실 수 있답니다",
+        "url": "https://blog.naver.com/ksjkyj66/224262034734",
+        "date": "2026-04-23",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 10,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p1lyu5j7",
+    "name": "고인돌",
+    "category": "음식점>치킨,닭강정",
+    "address": "대구광역시 동구 아양로9길 5 1층고인돌",
+    "tel": "",
+    "link": "",
+    "lat": 35.882682,
+    "lng": 128.618825,
+    "dist": 1069,
+    "desc": "",
+    "reviews": {
+     "blog": 364214,
+     "cafe": 103690,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 33,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p126z8op",
+    "name": "천안문",
+    "category": "중식>중식당",
+    "address": "대구광역시 북구 유통단지로8길 62",
+    "tel": "",
+    "link": "",
+    "lat": 35.904784,
+    "lng": 128.611617,
+    "dist": 1573,
+    "desc": "",
+    "reviews": {
+     "blog": 107008,
+     "cafe": 33838,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "천안문 광장 위쳇 예약 방법과 입장줄서기 필수 Tip",
+        "url": "https://blog.naver.com/alex_heeya/224424996879",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅",
+        "url": "https://blog.naver.com/limkshua/224483759406",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘의 메인 양주천안문 예상보다 일찍도착해서 웨이팅없이 바로들어갔어요",
+        "url": "https://cafe.naver.com/bmwsc/177796",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 30,
+      "fit": 0,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p1l1bmym",
+    "name": "가향미마라탕 본점",
+    "category": "중식>중식당",
+    "address": "대구광역시 북구 대학로23길 34 2층",
+    "tel": "",
+    "link": "https://가향미마라탕.com",
+    "lat": 35.893156,
+    "lng": 128.609003,
+    "dist": 399,
+    "desc": "",
+    "reviews": {
+     "blog": 27,
+     "cafe": 2,
+     "latest": "2026-10-30"
+    },
+    "studentPosts": 10,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "가성비 꿔바로우 ::",
+        "url": "https://blog.naver.com/solame23/223473743888",
+        "date": "2024-06-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대 북문 마라탕 맛집 가성비 가향미마라탕",
+        "url": "https://blog.naver.com/ionlyliveonce_l/223404752200",
+        "date": "2024-04-03",
+        "src": "블로그"
+       },
+       {
+        "text": "#경북대북문 #마라탕 #모임 #혼밥 #경대북문맛집 #맛집블로그 #북문맛집 #가성비맛집 #내돈내산 #가향미마라탕 경북대 북문 마라탕 맛집 추천",
+        "url": "https://blog.naver.com/coldinsight520/223690128010",
+        "date": "2024-12-11",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 47,
+     "parts": {
+      "pop": 3,
+      "fit": 7,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p54b2u7",
+    "name": "롯데리아 대구복현점",
+    "category": "양식>햄버거",
+    "address": "대구광역시 북구 검단로 8 롯데마트",
+    "tel": "",
+    "link": "https://www.lotteria.com/",
+    "lat": 35.898078,
+    "lng": 128.615355,
+    "dist": 874,
+    "desc": "",
+    "reviews": {
+     "blog": 544,
+     "cafe": 896,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 23,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "pwbrq2y",
+    "name": "출근길생고기&국밥 본점1호",
+    "category": "한식>육류,고기요리",
+    "address": "대구광역시 북구 경진로1길 13 출근길생고기&국밥 대구본점1호",
+    "tel": "",
+    "link": "http://www.instagram.com/guk.6391",
+    "lat": 35.896747,
+    "lng": 128.614986,
+    "dist": 724,
+    "desc": "",
+    "reviews": {
+     "blog": 295,
+     "cafe": 4,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "이번에는 생고기 반반과 얼큰 소고기 국밥을 주문해서 푸짐하게 즐기고 왔답니당 또 생고기 반반이",
+        "url": "https://blog.naver.com/98minji_/224490611131",
+        "date": "2026-11-24",
+        "src": "블로그"
+       },
+       {
+        "text": "출근길생고기에서 뭉티기 너무 맛있게 먹었네요 :) 복현동 출근길생고기&국밥 본점 1호점의 맑은국밥 양이 정말 푸짐하게 나왔는데요 맑은 국밥이라",
+        "url": "https://blog.naver.com/hyunkong2/224427227668",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "신선한 경상도식 뭉티기에 14가지 이상의 푸짐한 밑반찬과 얼큰한 소고기국밥까지 즐길 수 있는 대구",
+        "url": "https://blog.naver.com/rlalilly/224434309615",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많다는 글이 많아요",
+    "score": {
+     "total": 43,
+     "parts": {
+      "pop": 11,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p90h2c3",
+    "name": "참윤슬갈비 본점",
+    "category": "한식>돼지고기구이",
+    "address": "대구광역시 북구 대불서길 50 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/yunseul_galbi_official",
+    "lat": 35.90383,
+    "lng": 128.612696,
+    "dist": 1466,
+    "desc": "",
+    "reviews": {
+     "blog": 914,
+     "cafe": 18,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "요즘 주목받는 또 다른 맛집 #대구맛집 #대구북구맛집 #참윤슬갈비 #참윤슬갈비본점 #윤슬갈비 #대구숯불갈비 #대구돼지갈비 #대구가성비맛집 #대…",
+        "url": "https://blog.naver.com/cartier43/224483817260",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 갈비 맛집 추천 가성비 고기집 윤슬갈비 본점",
+        "url": "https://blog.naver.com/april27-/224424975408",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "참윤슬갈비 만촌점 가성비 돼지갈비",
+        "url": "https://blog.naver.com/wheretotravel/224454105345",
+        "date": "2026-10-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 19,
+      "fit": 7,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "pmwoiea",
+    "name": "뜨돈 복현점",
+    "category": "음식점>일식>돈가스",
+    "address": "대구광역시 북구 동북로 241 301동 108호",
+    "tel": "",
+    "link": "https://www.youtube.com/@%EB%9C%A8%EB%8F%88%EB%A7%9Beatday",
+    "lat": 35.895822,
+    "lng": 128.618066,
+    "dist": 783,
+    "desc": "",
+    "reviews": {
+     "blog": 55,
+     "cafe": 0,
+     "latest": "2026-06-24"
+    },
+    "studentPosts": 3,
+    "zone": "dong:301동",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 북구 복현동 가성비 돈가스 맛집 뜨돈복현점",
+        "url": "https://blog.naver.com/baba2831/223778233842",
+        "date": "2025-02-28",
+        "src": "블로그"
+       },
+       {
+        "text": "뜨돈 #뜨돈복현점 #대구복현동존맛 #복현돈밥집 #복현동단체모임 #대구가성비맛집 #대구돈까스 #대구뜨돈",
+        "url": "https://blog.naver.com/eu4852/223565494593",
+        "date": "2024-08-29",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 39,
+     "parts": {
+      "pop": 4,
+      "fit": 7,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "pwmgzsq",
+    "name": "인터불고 엑스코 라그라나",
+    "category": "음식점>뷔페",
+    "address": "대구광역시 북구 유통단지로 80 호텔인터불고엑스코 2층",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/interburgoexco",
+    "lat": 35.906971,
+    "lng": 128.611186,
+    "dist": 1817,
+    "desc": "",
+    "reviews": {
+     "blog": 1440,
+     "cafe": 138,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 24,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p1ler0r1",
+    "name": "버거킹 대구산격DT점",
+    "category": "양식>햄버거",
+    "address": "대구광역시 북구 검단로 29 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.900515,
+    "lng": 128.615247,
+    "dist": 1131,
+    "desc": "",
+    "reviews": {
+     "blog": 135,
+     "cafe": 37,
+     "latest": "2026-10-29"
+    },
+    "studentPosts": 2,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "산격동 가성비맛집 \"간바레마스터\" 맑",
+        "url": "https://blog.naver.com/ggu5983/224444280976",
+        "date": "2026-10-17",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 갑인 햄버거는 버거킹",
+        "url": "https://blog.naver.com/pego99/224026403417",
+        "date": "2025-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "전반적으로 버거킹 대비 저렴해서 많이 찾았는데 최근 가격 인상 후로는",
+        "url": "https://cafe.naver.com/dsmds/250381",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 35,
+     "parts": {
+      "pop": 6,
+      "fit": 7,
+      "student": 6,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p5zixq0",
+    "name": "연막창 복현오거리점",
+    "category": "한식>곱창,막창,양",
+    "address": "대구광역시 북구 경진로1길 16",
+    "tel": "",
+    "link": "",
+    "lat": 35.896453,
+    "lng": 128.615074,
+    "dist": 696,
+    "desc": "",
+    "reviews": {
+     "blog": 235,
+     "cafe": 9,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "저녁에는 캐치테이블 원격 웨이팅부터 걸어 두세요 연막창은 복현오거리 바로 근처라 경대 북문에서도",
+        "url": "https://blog.naver.com/welcometofood/224480849778",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "웨이팅 • 태봉막창",
+        "url": "https://blog.naver.com/gafa21/224409216276",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "#연막창#연막창복현오거리점#복현오거리먹자골목#내돈내산#솔직후기 방문 시간 & 웨이팅 저희는 저녁 6시에 방문했는데",
+        "url": "https://blog.naver.com/getbackmore/224150865688",
+        "date": "2026-01-18",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "",
+    "score": {
+     "total": 30,
+     "parts": {
+      "pop": 8,
+      "fit": 0,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   },
+   {
+    "id": "p1ovg488",
+    "name": "코레와카레 돈까스카레 경대복현본점",
+    "category": "음식점>일식>돈가스",
+    "address": "대구광역시 북구 대동로1길 34 가동 2층 청년몰",
+    "tel": "",
+    "link": "https://blog.naver.com/corewa_curry",
+    "lat": 35.898247,
+    "lng": 128.610706,
+    "dist": 855,
+    "desc": "",
+    "reviews": {
+     "blog": 22,
+     "cafe": 0,
+     "latest": "2025-04-14"
+    },
+    "studentPosts": 2,
+    "zone": "dong:가동",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "대구 산격동 맛집 가성비 좋은 밥집 코레와카레 경대복현본점",
+        "url": "https://blog.naver.com/416yellow/223793310577",
+        "date": "2025-03-12",
+        "src": "블로그"
+       },
+       {
+        "text": "코레와카레 들러 가성비 대비 퀄리티 좋은 카레와 돈까스 냉모밀",
+        "url": "https://blog.naver.com/ppkj523/223427180166",
+        "date": "2024-04-25",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 북구 산격동 맛과 가성비를 한 번에 다 잡은 산격시장 숨은 맛",
+        "url": "https://blog.naver.com/dj_iary/223832451308",
+        "date": "2025-04-14",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 28,
+     "parts": {
+      "pop": 1,
+      "fit": 7,
+      "student": 6,
+      "near": 9,
+      "fresh": 5
+     }
+    },
+    "rank": 28,
+    "top": false
+   }
+  ],
+  "bar": [
+   {
+    "id": "p7mrd4t",
+    "name": "구구포차 본점",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 산격로6길 26 1층",
+    "tel": "",
+    "link": "https://youtube.com/channel/UCXgHygLECr061PPci-bX_Aw?si=fnXSkCSnSTh7Ln6l",
+    "lat": 35.892441,
+    "lng": 128.607981,
+    "dist": 427,
+    "desc": "",
+    "reviews": {
+     "blog": 1318,
+     "cafe": 74,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 19,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 9,
+      "q": [
+       {
+        "text": "대구 연말 술집 구구포차 본점｜경대북문 단체 모임 룸 술집으로 추",
+        "url": "https://blog.naver.com/log_b_2/224497959392",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "단체룸 구구포차본점은 1층은 일반 포차형식 테이블",
+        "url": "https://blog.naver.com/gofl636/224497104418",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 낮시간 \"피로연 / 청첩장 모임\" 단체 행사 가능한 룸 술집 \"구구",
+        "url": "https://blog.naver.com/olll1029/224497294207",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "대구 연말 술집 구구포차 본점｜경대북문 단체 모임 룸 술집으로 추",
+        "url": "https://blog.naver.com/log_b_2/224497959392",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#구구포차 #구구포차본점 #대구맛집 #대구북구맛집 #산격동맛집 #경북대맛집 #경북대북문맛집 #경대북문맛집 #대구치킨맛집 #대구연말모임 #대구단…",
+        "url": "https://blog.naver.com/02_youngiee_soso/224493668080",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "[대구 북구 맛집]구구포차 본점｜연말 단체 모임 장소 추천",
+        "url": "https://blog.naver.com/kimok3915/224487587831",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "대구 가성비 단체회식 장소",
+        "url": "https://blog.naver.com/ekdud8025/224484026758",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "넓은 공간에 음식도 맛있고 가성비까지 괜찮았던",
+        "url": "https://blog.naver.com/kimok3915/224487587831",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "1년에 100팀이 넘는 피로연행사 / 청첩장 모임 행사를 진행하는 단체 행사 전문 술집 구구포차 경북대본점에서 안정적이고 저렴한 가격으로 단체…",
+        "url": "https://blog.naver.com/olll1029/224497294207",
+        "date": "2026-11-29",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가게 안이 생각보다 넓고 손님도 많더라고요",
+        "url": "https://blog.naver.com/ekdud8025/224484026758",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "넓은 공간에 음식도 맛있고 가성비까지 괜찮았던",
+        "url": "https://blog.naver.com/kimok3915/224487587831",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "영업일: 매일 16:30-다음날 05:00까지 ✅네이버 예약 가능 주차는 인근 무지개 주차장 이용 추천 매장은 1층과 2층이",
+        "url": "https://blog.naver.com/diverse0/224484536570",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽 5시 ✔️ 예약가능 위치 : 대구 북구 산격로6길 26 1층 2026년 우승팀",
+        "url": "https://blog.naver.com/naraland_/224487537380",
+        "date": "2026-11-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "신년을 맞이하여 그리웠던 사람들과 모임 장소를 정해야 하는 분들을 위해 오늘 #대구북구술집 #경대북문술집 #산격동맛집 구구포차 본점을 소개해드…",
+        "url": "https://blog.naver.com/okidoki202/224497149089",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "제가 대학생 때 살다시피 했던 곳을 소개드립니다 ㅎㅎㅎ 대구 경북대 북문에 위치한 구구포차 입니다",
+        "url": "https://blog.naver.com/0nglog/224439909135",
+        "date": "2026-10-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 84,
+     "parts": {
+      "pop": 22,
+      "fit": 25,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 1,
+    "top": true
+   },
+   {
+    "id": "p1dbcch4",
+    "name": "청춘사업",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 대학로15길 9",
+    "tel": "",
+    "link": "",
+    "lat": 35.892835,
+    "lng": 128.608117,
+    "dist": 439,
+    "desc": "",
+    "reviews": {
+     "blog": 317578,
+     "cafe": 58916,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 4,
+      "q": [
+       {
+        "text": "성서 계대 술집 | 청춘사업 개별룸에서 편안하게 대화하기 좋은 술",
+        "url": "https://blog.naver.com/supermoon555/224433775100",
+        "date": "2026-10-07",
+        "src": "블로그"
+       },
+       {
+        "text": "울산 삼산 룸 술집 청춘사업",
+        "url": "https://blog.naver.com/endless39/224435312237",
+        "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대 북문 술집 경대 술집 개별 룸술집 청춘사업",
+        "url": "https://blog.naver.com/yyk8646/224333254791",
+        "date": "2026-07-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "프라이빗한 공간이 있다는 글이 있어요",
+    "score": {
+     "total": 71,
+     "parts": {
+      "pop": 31,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
+    "id": "p3dkul9",
+    "name": "세미나",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 대학로13길 7 2층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892332,
+    "lng": 128.607557,
+    "dist": 456,
+    "desc": "",
+    "reviews": {
+     "blog": 4478917,
+     "cafe": 2672775,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "도유니버스스튜디오는 곤지암리조트 그랜드볼룸에서 열린 큐렉소의 기업 세미나 2026 MWUM의 발표",
+        "url": "https://blog.naver.com/douniverse_studio/224478935910",
+        "date": "2026-11-16",
+        "src": "블로그"
+       },
+       {
+        "text": "강남역 세미나룸 공간 이용후기",
+        "url": "https://cafe.naver.com/woowhat/22383",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가산디지털단지 세미나실 대관 기업 교육부터 워크숍까지 엠디호텔",
+        "url": "https://blog.naver.com/mdstay/224495098587",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "세미나를 개최하게 되어 대관료와 식비를 연구비로 사용하고자 합니다",
+        "url": "https://cafe.naver.com/aclove/677361",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 단체석이 있다는 글이 있어요",
+    "score": {
+     "total": 66,
+     "parts": {
+      "pop": 34,
+      "fit": 10,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1i1899j",
+    "name": "안",
+    "category": "술집>이자카야",
+    "address": "대구광역시 북구 대구체육관로 52-2 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892426,
+    "lng": 128.604853,
+    "dist": 689,
+    "desc": "",
+    "reviews": {
+     "blog": 376403362,
+     "cafe": 318122697,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "다낭 호이안 야경투어 바구니배 호텔 픽드랍 4만원대 가성비 일정",
+        "url": "https://blog.naver.com/eatgeorge/224486271393",
+        "date": "2026-11-21",
+        "src": "블로그"
+       },
+       {
+        "text": "한국인이 줄서는 논스파 호이안 가성비 마사지 1티어",
+        "url": "https://blog.naver.com/bsyun91/224492343086",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "1 업데이트 후기",
+        "url": "https://blog.naver.com/newtroblog/224484135525",
+        "date": "2026-11-20",
+        "src": "블로그"
+       },
+       {
+        "text": "업데이트 한 이후로 일부 어플의 알림이 안울리는데 혹시 해결되신분 계실까요",
+        "url": "https://cafe.naver.com/appleiphone/9166926",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "한국인이 줄서는 논스파 호이안 가성비 마사지 1티어",
+        "url": "https://blog.naver.com/bsyun91/224492343086",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "메뉴와 웨이팅",
+        "url": "https://blog.naver.com/xuxin0913/224491916666",
+        "date": "2026-11-25",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 35,
+      "fit": 10,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1u2wlfg",
+    "name": "구구 룸 별관",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 산격로6길 26 2층",
+    "tel": "",
+    "link": "https://www.instagram.com/99phocha",
+    "lat": 35.892455,
+    "lng": 128.607985,
+    "dist": 428,
+    "desc": "",
+    "reviews": {
+     "blog": 404,
+     "cafe": 25,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 14,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 29,
+      "q": [
+       {
+        "text": "대구 낮시간 \"피로연 / 청첩장 모임\" 단체 행사 가능한 룸 술집 \"구구",
+        "url": "https://blog.naver.com/olll1029/224497294207",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "구구 룸 별관으로 총 4개의 단체룸으로 되어 있어요",
+        "url": "https://blog.naver.com/ekdud8025/224484026758",
+        "date": "2026-11-19",
+        "src": "블로그"
+       },
+       {
+        "text": "프라이빗한 모임을 위한 구구포차 2층 룸 별관 구구포차의 또 다른 매력은 바로 2층에 마련된 룸 별관이에요",
+        "url": "https://blog.naver.com/youngsun453/224492359075",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 15,
+      "q": [
+       {
+        "text": "주말마다 단체 전용 대관 룸이 있는 구구본점에는 청첩장 모임과 피로연",
+        "url": "https://blog.naver.com/olll1029/224497294207",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "[대구 산격동] 구구포차 본점| 대구 피로연 술집 연말 단체모임술집",
+        "url": "https://blog.naver.com/gofl636/224497104418",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "여럿이 함께 앉는 모임 공간 별관으로 이어지는 계단 양옆에는 벽돌 벽이",
+        "url": "https://blog.naver.com/jhgoodmom/224454849970",
+        "date": "2026-10-27",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "넓은 공간과 프라이빗한 룸",
+        "url": "https://blog.naver.com/nan2_fg/224486947706",
+        "date": "2026-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "우포늪쪽에 드라이브 삼아 갔다가 들렀어요 작은 마을 안쪽에 위치해 있어서 카페라는 느낌보다는 잔디밭이 있는 별장 마당이 넓어서 별관에도 이렇게…",
+        "url": "https://cafe.naver.com/mom99mom/171",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 단체석이 있다는 글이 많아요",
+    "score": {
+     "total": 64,
+     "parts": {
+      "pop": 14,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
+    "top": true
+   },
+   {
+    "id": "p1bectc1",
+    "name": "구르메",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 대학로13길 6-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892191,
+    "lng": 128.607765,
+    "dist": 433,
+    "desc": "",
+    "reviews": {
+     "blog": 77122,
+     "cafe": 16023,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "대구 종로 맛집 구르메쇼쿠도 종로점 가성비 최고 샤브샤브",
+        "url": "https://blog.naver.com/dlcodus0408/224409580676",
+        "date": "2026-09-12",
+        "src": "블로그"
+       },
+       {
+        "text": "경성대 점심 맛집 혼밥하기 편안하고 가성비 좋은 돈까스",
+        "url": "https://blog.naver.com/flowerhyun-/224495130008",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "가장 저렴한 부 코스 (41,000원)을 이용했는데도 메뉴가 다양하게 잘 나왔어요",
+        "url": "https://cafe.naver.com/directwedding/9523425",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[서울시 마포구] 연남동돈까스 연남동데이트 맛집 구르메카츠",
+        "url": "https://blog.naver.com/eunji861/224493833118",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "꒰ 구르메카츠 ꒱ 데이트하기 너무 예쁘고 맛있는 연남동",
+        "url": "https://blog.naver.com/pp_i_n_g/224492971732",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 27,
+      "fit": 10,
+      "student": 3,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 6,
+    "top": true
+   },
+   {
+    "id": "p1t7y4hc",
+    "name": "마라민족펍",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 대학로 77 1층, 2층, 3층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892337,
+    "lng": 128.608671,
+    "dist": 367,
+    "desc": "",
+    "reviews": {
+     "blog": 823,
+     "cafe": 86,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 24,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "데이트",
+        "url": "https://blog.naver.com/seols_interlude/224408778937",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대 마라탕 맛집 마라민족펍 안녕하세요 ❤️ 오늘은 저희 양용커플이 경북대 마라탕 맛집으로 새롭게 떠오르고 있는 신상 맛집 마라민족펍에 다녀…",
+        "url": "https://blog.naver.com/ryuyou0003/224347889681",
+        "date": "2026-07-15",
+        "src": "블로그"
+       },
+       {
+        "text": "[배달음식 총정리]샌드위치/함박스테이크/파스타/샐러드(업데이트 中)",
+        "url": "https://cafe.naver.com/usem/392195",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "roomy",
+      "t": "자리가 넓음",
+      "n": 2,
+      "q": [
+       {
+        "text": "이번엔 3층으로 올라갈게요♂️ 넓고 힙한 공간입니다 중국 감성 펍 분위기 가득한 곳에서 혼밥",
+        "url": "https://blog.naver.com/seols_interlude/224408778937",
+        "date": "2026-09-11",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대 북문에서 마라탕 먹으러 마라민족펍에 다녀왔어요 재료도 다양하고 마라탕 양도 푸짐해서 친구랑 배부르게 먹고 왔어요 매장까지 넓고 쾌적해서…",
+        "url": "https://blog.naver.com/april27-/224374031496",
+        "date": "2026-08-10",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 자리가 넓다는 글이 있어요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 19,
+      "fit": 6,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p6jxvku",
+    "name": "닭동가리 경북대점",
+    "category": "술집>포장마차",
+    "address": "대구광역시 북구 대학로15길 9 닭동가리 경북대점",
+    "tel": "",
+    "link": "https://www.instagram.com/dakdonggari_official?utm",
+    "lat": 35.892835,
+    "lng": 128.608021,
+    "dist": 446,
+    "desc": "",
+    "reviews": {
+     "blog": 248,
+     "cafe": 4,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 32,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 7,
+      "q": [
+       {
+        "text": "닭동가리 경북대점은 술집이지만 꼭 술을 안먹어도 식사만 하기에도 좋고 단체 모임을 갖기에도",
+        "url": "https://blog.naver.com/moridaon/224481671199",
+        "date": "2026-11-18",
+        "src": "블로그"
+       },
+       {
+        "text": "닭이 크니까 여럿이 방문해 나눠",
+        "url": "https://blog.naver.com/jerrysong_1128/224441303847",
+        "date": "2026-10-14",
+        "src": "블로그"
+       },
+       {
+        "text": "단체 모임에 이용하기에도 편리해 보였어요",
+        "url": "https://blog.naver.com/steadygrowth_dd/224405115320",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "과거 과팅의 성지였던 룸식 술집 '청춘' 자리에 새롭게 자리 잡은 닭동가리 경북대점 리얼 방문 후기 정산 시작할게요",
+        "url": "https://blog.naver.com/bapoory/224486958513",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "내부에 룸 공간이 있어서 경북대 학생 행사",
+        "url": "https://blog.naver.com/steadygrowth_dd/224405115320",
+        "date": "2026-09-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "내부 내부에는 커플석",
+        "url": "https://blog.naver.com/steadygrowth_dd/224405115320",
+        "date": "2026-09-09",
+        "src": "블로그"
+       },
+       {
+        "text": "틀어놓고 닭 뜯는 데이트",
+        "url": "https://blog.naver.com/hogoust/224439102268",
+        "date": "2026-10-12",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "닭동가리는 경북대 북문 상권 중심가에 위치해 있어 대학생들은 물론 근처 주민들도 방문하기 좋아요",
+        "url": "https://blog.naver.com/ju_yeons_22/224470408616",
+        "date": "2026-11-09",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대치킨맛집 #경북대북문술집 #경북대학교치킨맛집 #경북대학교술집 #경대치킨집 #경대가성비맛집 #경대실내포차 #경대핫플 #경북대술집 #경북대단…",
+        "url": "https://blog.naver.com/osa2035/224416044136",
+        "date": "2026-09-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 62,
+     "parts": {
+      "pop": 9,
+      "fit": 16,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
+    "top": true
+   },
+   {
+    "id": "p31tkq5",
+    "name": "정육회 경북대점",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 산격로6길 22-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892469,
+    "lng": 128.607568,
+    "dist": 462,
+    "desc": "",
+    "reviews": {
+     "blog": 245,
+     "cafe": 5,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 29,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "대구 경북대 맛집 육회 뭉티기 저렴한 술집 정육회",
+        "url": "https://blog.naver.com/416yellow/224380929177",
+        "date": "2026-08-17",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 뭉티기 맛집 경북대 정육회 |미친가성비 육회",
+        "url": "https://blog.naver.com/1004joheejung/224375851651",
+        "date": "2026-08-12",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 경대북문 가성비 생고기 육회 맛집 정육회 경북대점 리뷰",
+        "url": "https://blog.naver.com/younvely0607/224381573820",
+        "date": "2026-08-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "가격대도 합리적이고 맛도 신선해서 알찬 데이트를 즐기고 왔답니다 #정육회 #정육회경북대점 대구",
+        "url": "https://blog.naver.com/h_silver_y/224188672081",
+        "date": "2026-02-19",
+        "src": "블로그"
+       },
+       {
+        "text": "주호네 자폐 회복 치료 식단 3년차 업데이트 (식단 기록",
+        "url": "https://cafe.naver.com/nemechek/3988",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "students",
+      "t": "대학생이 많이 감",
+      "n": 2,
+      "q": [
+       {
+        "text": "바로 잔 들게 되는 진짜 소주 부르는 육회였습니다 #정육회경북대점 #경북대술집 #경북대육회 #대구육회맛집 #경북대맛집 #대구북구술집 #대학생술…",
+        "url": "https://blog.naver.com/agale3517/224185020970",
+        "date": "2026-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "[동아리] 경북의대 농구 동아리 포물선입니다",
+        "url": "https://cafe.naver.com/knumed24/153",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 8,
+      "fit": 13,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "phgkhc4",
+    "name": "이야기요리주점",
+    "category": "술집>이자카야",
+    "address": "대구광역시 북구 경진로1길 8 이야기",
+    "tel": "",
+    "link": "",
+    "lat": 35.896243,
+    "lng": 128.61467,
+    "dist": 661,
+    "desc": "",
+    "reviews": {
+     "blog": 144254,
+     "cafe": 7405,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 3,
+      "q": [
+       {
+        "text": "일행끼리 조금 더 독립된 공간에서 이야기 나누며 술자리를 즐기기 좋은 구조라 인원이나 취향에 따라",
+        "url": "https://blog.naver.com/log__off/224494108434",
+        "date": "2026-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "산본역 룸 있는 술집 온정 요리주점 메뉴 추천 주말 방문 후기",
+        "url": "https://blog.naver.com/thebagle3/224497660802",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "프라이빗한 아지트",
+        "url": "https://cafe.naver.com/onetwo99/47743",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "연신내술집 추천 '온담' 데이트하기 좋은 요리주점",
+        "url": "https://blog.naver.com/oyuwol_/224488716870",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트",
+        "url": "https://blog.naver.com/neusoo/224481554534",
+        "date": "2026-11-18",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "따로 앉는 공간이 있고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 29,
+      "fit": 6,
+      "student": 3,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
+   },
+   {
+    "id": "p11momg5",
+    "name": "교동맥주 복현점",
+    "category": "술집>맥주,호프",
+    "address": "대구광역시 북구 동북로 222 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/gyodongbeer_dongdaegu?igsh=MWVhdnh1Y2NrMDEwZg==",
+    "lat": 35.896708,
+    "lng": 128.615691,
+    "dist": 744,
+    "desc": "",
+    "reviews": {
+     "blog": 374,
+     "cafe": 3,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "복현오거리에서 공항교로 가는 방향에 자리 잡고 있어 현재 대구지역에서 가성비 끝판왕 맛집으로",
+        "url": "https://blog.naver.com/tjdal0421/224424550237",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "복현오거리 경북대 술집 가성비 안주 교동맥주 복현점",
+        "url": "https://blog.naver.com/heeseo2497/223354943682",
+        "date": "2024-02-15",
+        "src": "블로그"
+       },
+       {
+        "text": "복현동술집 중에서 대학생들에게 핫한 가성비 교동맥주 복현점",
+        "url": "https://blog.naver.com/freedom_319/223512745048",
+        "date": "2024-07-14",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "[오늘의 신규 음식점] 2026년 11월 23일 전국 음식점 371곳 신규 등록 가게 상세 정보 자료 출처: 행정안전부 지방행정인허가 데이터 …",
+        "url": "https://blog.naver.com/newtable77/224487839679",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "오늘은 동대구맛집 동대구역술집 데이트하기 좋은 곳 교동맥주복현점 소개해드리려구 합니당^^",
+        "url": "https://blog.naver.com/0406ajin/223383336372",
+        "date": "2024-03-14",
+        "src": "블로그"
+       },
+       {
+        "text": "복현동술집 교동맥주에서 신랑이랑 데이트 잘했어요",
+        "url": "https://blog.naver.com/beuvelyna/223432346675",
+        "date": "2024-04-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 13,
+      "fit": 10,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 11,
+    "top": false
+   },
+   {
+    "id": "p1j4aksa",
+    "name": "작살",
+    "category": "술집>전통,민속주점",
+    "address": "대구광역시 북구 대동로10길 20 지하1층 작살",
+    "tel": "",
+    "link": "",
+    "lat": 35.894833,
+    "lng": 128.611124,
+    "dist": 475,
+    "desc": "",
+    "reviews": {
+     "blog": 442322,
+     "cafe": 370439,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 54,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 12,
+    "top": false
+   },
+   {
+    "id": "p1y9ahfl",
+    "name": "온달포장 복현점",
+    "category": "음식점>술집",
+    "address": "대구광역시 북구 경진로1길 7 1층 온달포장 복현점",
+    "tel": "",
+    "link": "https://www.instagram.com/ondal_bokhyun",
+    "lat": 35.896222,
+    "lng": 128.614263,
+    "dist": 648,
+    "desc": "",
+    "reviews": {
+     "blog": 345,
+     "cafe": 2,
+     "latest": "2026-11-18"
+    },
+    "studentPosts": 7,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 3,
+      "q": [
+       {
+        "text": "매일 새벽 3시까지 문을",
+        "url": "https://blog.naver.com/peerlessme/224476897353",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "03:00 (포차는 늦게까지 해야 그맛이 있죠",
+        "url": "https://blog.naver.com/extreme365/224452498545",
+        "date": "2026-10-24",
+        "src": "블로그"
+       },
+       {
+        "text": "온달포장 복현점 위치: 대구 북구 경진로1길 7 영업시간: 매일 오후 5시~새벽 3시 (마지막 주문 새벽 2시) 주차: 가게 앞 주차 1대 문…",
+        "url": "https://blog.naver.com/yyk8646/224381492694",
+        "date": "2026-08-17",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 53,
+     "parts": {
+      "pop": 12,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "p17bd48y",
+    "name": "육회바른연어 경북대점",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 대학로 89 육회바른연어 경북대점",
+    "tel": "",
+    "link": "https://yby.co.kr",
+    "lat": 35.893088,
+    "lng": 128.609616,
+    "dist": 356,
+    "desc": "",
+    "reviews": {
+     "blog": 76,
+     "cafe": 3,
+     "latest": "2026-11-11"
+    },
+    "studentPosts": 24,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "육회+연어 조합이 신선하고 가성비 최고였어요 ” #대구경북대맛집 #경북대점심 #대구덮밥맛집 #육회바른연어경북대점 #대구초밥맛집 #대구혼밥추천 …",
+        "url": "https://blog.naver.com/dwhs87/224020980519",
+        "date": "2025-09-25",
+        "src": "블로그"
+       },
+       {
+        "text": "아무래도 배달이 매장보다 가격은 좀 더 붙는거 같아요 경북대앞에 있어 점심 특선은 가성비 좋게 할인해서",
+        "url": "https://blog.naver.com/easy8588/223937974645",
+        "date": "2025-07-20",
+        "src": "블로그"
+       },
+       {
+        "text": "[대구 북구] 경북대 가성비 맛집 ‘육회바른연어’ ㅣ 메뉴",
+        "url": "https://blog.naver.com/selene138/223926799967",
+        "date": "2025-07-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "철길부산집경북대점 #경북대데이트술집 #경북대맛집 #경북대술집추천 #북문술집 #산격동이자카야",
+        "url": "https://blog.naver.com/dewfalls28/224202558717",
+        "date": "2026-03-03",
+        "src": "블로그"
+       },
+       {
+        "text": "주호네 자폐 회복 치료 식단 3년차 업데이트 (식단 기록",
+        "url": "https://cafe.naver.com/nemechek/3988",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 4,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 14,
+    "top": false
+   },
+   {
+    "id": "p3bipeg",
+    "name": "와비사비 경북대점",
+    "category": "술집>이자카야",
+    "address": "대구광역시 북구 산격로6길 16-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.892403,
+    "lng": 128.606993,
+    "dist": 506,
+    "desc": "",
+    "reviews": {
+     "blog": 53,
+     "cafe": 1,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 29,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대학교 앞은 가성비 술집이 많은게 국룰이잖아요 오랜만에 경북대술집 맛집으로 유명한 와비사비에 갔어요 와비사비는 전국에 매장이 있지만 경북대점만…",
+        "url": "https://blog.naver.com/haha9661/224153712245",
+        "date": "2026-01-20",
+        "src": "블로그"
+       },
+       {
+        "text": "산격동술집 경북대이자카야 가성비좋은 토모루",
+        "url": "https://blog.naver.com/seungho0926/224452265932",
+        "date": "2026-10-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "안녕하세요 꼬비와 민달이입니다 대구 경대북문에 위치한 와비사비 경북대점 후기입니다 ❣️ (최근 민달이랑 경대북문데이트를 하면서 와비사비가 뭐야",
+        "url": "https://blog.naver.com/sksms9801/224084193173",
+        "date": "2025-11-22",
+        "src": "블로그"
+       },
+       {
+        "text": "경북대술집 와비사비 경북대점 분위기 좋은 이자카야 데이트 추천",
+        "url": "https://blog.naver.com/yunakong_/224195460550",
+        "date": "2026-02-25",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 50,
+     "parts": {
+      "pop": 3,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p1ihpjul",
+    "name": "바드",
+    "category": "술집>바(BAR)",
+    "address": "대구광역시 동구 동부로22길 9 2층 206호, 바드",
+    "tel": "",
+    "link": "",
+    "lat": 35.876139,
+    "lng": 128.627718,
+    "dist": 2136,
+    "desc": "",
+    "reviews": {
+     "blog": 163817,
+     "cafe": 144622,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "제이슨 바드 야모스키 조그마한 보트를 타고 데이트를 즐기는 중입니다 세상 달달한 눈빛으로 남친을",
+        "url": "https://blog.naver.com/reviewrush/224405120753",
+        "date": "2026-09-08",
+        "src": "블로그"
+       },
+       {
+        "text": "연말 모임부터 소개팅",
+        "url": "https://blog.naver.com/yumslog/224462748772",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "동대구역 데이트 분위기 끝판왕 동대구위스키바 바드 테이스팅 코",
+        "url": "https://blog.naver.com/orosi_kitchen_/224428264327",
+        "date": "2026-10-01",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 30,
+      "fit": 3,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 16,
+    "top": false
+   },
+   {
+    "id": "p79orbz",
+    "name": "라스 노래방",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 유통단지로8길 21-15 라스베가스 가요방",
+    "tel": "",
+    "link": "",
+    "lat": 35.904413,
+    "lng": 128.608691,
+    "dist": 1562,
+    "desc": "",
+    "reviews": {
+     "blog": 7425,
+     "cafe": 1560,
+     "latest": "2026-11-28"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "올탁구나 무인탁구장(24시)",
+        "url": "https://blog.naver.com/sjeixn/224335484325",
+        "date": "2026-07-04",
+        "src": "블로그"
+       },
+       {
+        "text": "새벽부터 돌아다닌 동에 번쩍 서에 번쩍 제주도 여행 2탄",
+        "url": "https://blog.naver.com/yozzzm/224420325544",
+        "date": "2026-09-22",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "애프터 데이트예요",
+        "url": "https://blog.naver.com/imhkorea/224459845322",
+        "date": "2026-10-31",
+        "src": "블로그"
+       },
+       {
+        "text": "[가을 노래 추천]서로 사랑했던 연인과의 완전한 이별 Official髭男",
+        "url": "https://blog.naver.com/sharon115m/224470070977",
+        "date": "2026-11-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 열고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 49,
+     "parts": {
+      "pop": 23,
+      "fit": 10,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 17,
+    "top": false
+   },
+   {
+    "id": "p177lgr3",
+    "name": "철길부산집 경북대점",
+    "category": "술집>요리주점",
+    "address": "대구광역시 북구 대학로13길 1 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/ohio_sz",
+    "lat": 35.89197,
+    "lng": 128.607543,
+    "dist": 442,
+    "desc": "",
+    "reviews": {
+     "blog": 167,
+     "cafe": 8,
+     "latest": "2026-11-27"
+    },
+    "studentPosts": 30,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 4,
+      "q": [
+       {
+        "text": "#경대북문맛집 #경대북문술집 #경북대술집 #경대술집 #경대북문데이트",
+        "url": "https://blog.naver.com/tacododuk/224306155705",
+        "date": "2026-06-04",
+        "src": "블로그"
+       },
+       {
+        "text": "데이트부터 술모임까지 완벽한 경대북문술집 철길부산집 경북대점",
+        "url": "https://blog.naver.com/kimjojo724/224298128743",
+        "date": "2026-05-27",
+        "src": "블로그"
+       },
+       {
+        "text": "경대북문 데이트&회식하기 좋은 이자카야 술집 '철길 부산집'",
+        "url": "https://blog.naver.com/yeah_jja/224456819799",
+        "date": "2026-10-28",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 6,
+      "fit": 3,
+      "student": 15,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "psn09y0",
+    "name": "씨네마맥주 대구 산격점",
+    "category": "술집>맥주,호프",
+    "address": "대구광역시 북구 동북로 150 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cinema_sangyeok/",
+    "lat": 35.899838,
+    "lng": 128.609019,
+    "dist": 1061,
+    "desc": "",
+    "reviews": {
+     "blog": 50,
+     "cafe": 1,
+     "latest": "2026-11-24"
+    },
+    "studentPosts": 6,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 5,
+      "q": [
+       {
+        "text": "경대근처술집에 대형스크린 있는 단체모임",
+        "url": "https://blog.naver.com/ln092097ky/224273473487",
+        "date": "2026-05-03",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 산격동맥주집 씨네마맥주 새로 오픈한 단체 모임 술집",
+        "url": "https://blog.naver.com/jung_vely_/224090191074",
+        "date": "2025-11-27",
+        "src": "블로그"
+       },
+       {
+        "text": "씨네마맥주 대구산격점 #산격동술집 #대구북구술집 #경대근처술집 #산격동맥주집 # 단체모임술집",
+        "url": "https://blog.naver.com/freebee666/224276192062",
+        "date": "2026-05-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "가성비도 탁월하고 맛도 좋아 산격동 맛집으로 소개합니다",
+        "url": "https://blog.naver.com/mk661117/224195042933",
+        "date": "2026-02-25",
+        "src": "블로그"
+       },
+       {
+        "text": "가성비 넘치는 안주와 시원한 맥주",
+        "url": "https://blog.naver.com/taeseong98/224124492590",
+        "date": "2025-12-27",
+        "src": "블로그"
+       },
+       {
+        "text": "대구북구맥주집 가성비 좋은 단체 술집 씨네마맥주 대구 산격점",
+        "url": "https://blog.naver.com/ch__514/224207591863",
+        "date": "2026-03-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "단체로 앉기 좋고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 46,
+     "parts": {
+      "pop": 1,
+      "fit": 14,
+      "student": 15,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 19,
+    "top": false
+   },
+   {
+    "id": "p5ckez",
+    "name": "교동감나무집 복현점",
+    "category": "술집>포장마차",
+    "address": "대구광역시 북구 대학로 152-1 101호 교동감나무집 복현점",
+    "tel": "",
+    "link": "https://www.instagram.com/gamtreehouse_bokhyun?igsh=cWZxNmV4aGZrYjFm&utm_source=qr",
+    "lat": 35.896975,
+    "lng": 128.614926,
+    "dist": 746,
+    "desc": "",
+    "reviews": {
+     "blog": 245,
+     "cafe": 19,
+     "latest": "2026-10-01"
+    },
+    "studentPosts": 3,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "[대구술집]복현오거리 술집추천\"교동감나무집\" 가성비 포차감성술",
+        "url": "https://blog.naver.com/qoiumuiop/223642704763",
+        "date": "2024-11-01",
+        "src": "블로그"
+       },
+       {
+        "text": "프로 혼밥러의 대구 복현동 가성비 안주로 주당들의 마음을 사로잡",
+        "url": "https://blog.naver.com/develeunah79/223741315328",
+        "date": "2025-01-29",
+        "src": "블로그"
+       },
+       {
+        "text": "경대북문 실내포차 가성비 술",
+        "url": "https://blog.naver.com/s_haebang/223434591642",
+        "date": "2024-05-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 45,
+     "parts": {
+      "pop": 10,
+      "fit": 7,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 20,
+    "top": false
+   },
+   {
+    "id": "p7a0a5s",
+    "name": "평강공주와온달장군",
+    "category": "술집>요리주점",
+    "address": "대구광역시 동구 아양로9길 6-1 1층",
+    "tel": "",
+    "link": "",
+    "lat": 35.882832,
+    "lng": 128.6192,
+    "dist": 1075,
+    "desc": "",
+    "reviews": {
+     "blog": 12555,
+     "cafe": 2539,
+     "latest": "2026-11-29"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 42,
+     "parts": {
+      "pop": 26,
+      "fit": 0,
+      "student": 0,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 21,
+    "top": false
+   },
+   {
+    "id": "p1k1vnsj",
+    "name": "대화장",
+    "category": "술집>와인",
+    "address": "대구광역시 중구 북성로 104-15",
+    "tel": "",
+    "link": "https://www.instagram.com/daehwa.scene",
+    "lat": 35.873759,
+    "lng": 128.593977,
+    "dist": 2493,
+    "desc": "",
+    "reviews": {
+     "blog": 6031,
+     "cafe": 7538,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "대구 동성로 이색데이트코스 추천 독특한 분위기의 복합문화공간",
+        "url": "https://blog.naver.com/pj020207/224477146016",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 교동 데이트,모임장소 추천 분위기 좋은 술집 대화장",
+        "url": "https://blog.naver.com/daisysole/224398405309",
+        "date": "2026-09-02",
+        "src": "블로그"
+       },
+       {
+        "text": "[대구 향촌]대화장 : 분위기 좋은 데이트 맛집",
+        "url": "https://blog.naver.com/zofhakdltm/224461979516",
+        "date": "2026-11-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 41,
+     "parts": {
+      "pop": 25,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 22,
+    "top": false
+   },
+   {
+    "id": "p1angaem",
+    "name": "교동 와리",
+    "category": "술집>이자카야",
+    "address": "대구광역시 중구 국채보상로123길 18 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/wari.sushibar/profilecard/?igsh=MWNidXQyM2EyNnVobA==",
+    "lat": 35.871583,
+    "lng": 128.597537,
+    "dist": 2497,
+    "desc": "",
+    "reviews": {
+     "blog": 891,
+     "cafe": 133,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 7,
+      "q": [
+       {
+        "text": "대구 교동 데이트 코스 추천",
+        "url": "https://blog.naver.com/ldjscm5/224439316005",
+        "date": "2026-10-12",
+        "src": "블로그"
+       },
+       {
+        "text": "소개팅하기 좋은 분위기 좋은 이자카야 #대구맛집 #대구술집 #대구이자카야 #교동와리 #와리 #숙성회맛집 #대구숙성회 #대구소개팅맛집 #소개팅맛…",
+        "url": "https://blog.naver.com/pmina0610/224447945142",
+        "date": "2026-10-20",
+        "src": "블로그"
+       },
+       {
+        "text": "그래도 여전히 맛났습니다 혼밥이나 혼술 하기에도 좋고 분위기도 꽤나 괜찮아서 데이트 장소로도 좋을 교동 맛집 와리 였습니다 동성로나 교동 쪽에…",
+        "url": "https://blog.naver.com/lovelove1475/224469817985",
+        "date": "2026-11-09",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "저는 저녁 시간에 방문이라 안그래도 웨이팅 많은 곳이라 걱정했는데 다행이 앞에 한팀이라서 의자 앉아서 기다렸어요 네이버에서",
+        "url": "https://blog.naver.com/hoi3355/224462023190",
+        "date": "2026-11-02",
+        "src": "블로그"
+       },
+       {
+        "text": "커다랗게 교동와리 | 숙성회 | 초밥전문점이라고 적혀있다 약간 벽돌 스타일의 인테리어라 깔끔한 느낌이었다 원래 웨이팅이 많은 느낌인데 우리는 …",
+        "url": "https://blog.naver.com/y__sull/224423296191",
+        "date": "2026-09-26",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 21,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 23,
+    "top": false
+   },
+   {
+    "id": "ps8abw7",
+    "name": "대구 메리어트 라운지앤바",
+    "category": "술집>바(BAR)",
+    "address": "대구광역시 동구 동부로26길 6 3층 라운지앤바",
+    "tel": "",
+    "link": "https://www.marriott.com/ko/dining/restaurant-bar/taemc-daegu-marriott-hotel/6707113-.mi",
+    "lat": 35.875286,
+    "lng": 128.627647,
+    "dist": 2205,
+    "desc": "",
+    "reviews": {
+     "blog": 524,
+     "cafe": 71,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "reserve",
+      "t": "예약 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "하루 전에 예약하고 갔어요",
+        "url": "https://blog.naver.com/pinggpingg_/224363042285",
+        "date": "2026-07-30",
+        "src": "블로그"
+       },
+       {
+        "text": "3층 라운지&바 ✔ 전화번호 : 0507-1487-7020 ✔ 티세트 예약가능",
+        "url": "https://blog.naver.com/dkw03221/224370401806",
+        "date": "2026-08-06",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 데이트코스 메리어트호텔 애프터눈티 후기",
+        "url": "https://blog.naver.com/mintoffchoco/224459369252",
+        "date": "2026-10-30",
+        "src": "블로그"
+       },
+       {
+        "text": ")까지 보면 너무너무 좋은 곳 #대구메리어트호텔 #대구메리어트호텔라운지 #대구애프터눈티 #대구애프터눈티호텔 #대구기념일 #대구기념일맛집 #대구…",
+        "url": "https://blog.naver.com/mukbohankki/224373219111",
+        "date": "2026-08-09",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "예약이 되고 데이트하기 좋다는 글이 있어요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 18,
+      "fit": 6,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 24,
+    "top": false
+   },
+   {
+    "id": "p1dr1u3r",
+    "name": "와인바 긱",
+    "category": "술집>와인",
+    "address": "대구광역시 중구 교동4길 23 1층 긱(GEEK)",
+    "tel": "",
+    "link": "http://instagram.com/chang.el",
+    "lat": 35.87285,
+    "lng": 128.599423,
+    "dist": 2288,
+    "desc": "",
+    "reviews": {
+     "blog": 459,
+     "cafe": 2,
+     "latest": "2026-11-30"
+    },
+    "studentPosts": 0,
+    "zone": "dong:교동",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "대구 교동 위스키 술집 : 데이트 코스로 분위기 좋은 술집 와인바 긱",
+        "url": "https://blog.naver.com/ivizini/224480131341",
+        "date": "2026-11-17",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 동성로 술집 GEEK 교동 와인바 위스키 데이트",
+        "url": "https://blog.naver.com/hong_star222/224488709720",
+        "date": "2026-11-23",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 교동 위스키 와인바 긱 분위기 좋은 데이트 맛집",
+        "url": "https://blog.naver.com/kky1212x/224425627646",
+        "date": "2026-09-30",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋다는 글이 많아요",
+    "score": {
+     "total": 33,
+     "parts": {
+      "pop": 17,
+      "fit": 3,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 25,
+    "top": false
+   },
+   {
+    "id": "p15a5hfj",
+    "name": "블렌딩바 대구혼술바 교동점",
+    "category": "술집>바(BAR)",
+    "address": "대구광역시 중구 교동2길 37-8 블렌딩바 대구",
+    "tel": "",
+    "link": "https://www.instagram.com/blending_bar_daegu/",
+    "lat": 35.872566,
+    "lng": 128.598023,
+    "dist": 2381,
+    "desc": "",
+    "reviews": {
+     "blog": 423,
+     "cafe": 7,
+     "latest": "2026-11-26"
+    },
+    "studentPosts": 0,
+    "zone": "dong:교동",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 29,
+     "parts": {
+      "pop": 16,
+      "fit": 0,
+      "student": 0,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 26,
+    "top": false
+   },
+   {
+    "id": "p1ntqez9",
+    "name": "NaCl 위스키 와인",
+    "category": "술집>와인",
+    "address": "대구광역시 동구 동부로26길 6 대구메리어트 서비스드 레지던스 2층 212호",
+    "tel": "",
+    "link": "https://app.catchtable.co.kr/ct/shop/b00142",
+    "lat": 35.875321,
+    "lng": 128.627647,
+    "dist": 2202,
+    "desc": "",
+    "reviews": {
+     "blog": 114,
+     "cafe": 11,
+     "latest": "2026-11-15"
+    },
+    "studentPosts": 1,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "date",
+      "t": "데이트하기 좋음",
+      "n": 5,
+      "q": [
+       {
+        "text": "대구 와인바 추천 | NaCl 위스키 데이트코스",
+        "url": "https://blog.naver.com/mukloger/224466098744",
+        "date": "2026-11-05",
+        "src": "블로그"
+       },
+       {
+        "text": "수여이에오~ ෆ 이번에는 고모랑 데이트도 할 겸 조금 분위기 있는 곳에서 맛있는 것도 먹고 와인도 한잔하고 싶어서 “NaCl 위스키 와인” 에…",
+        "url": "https://blog.naver.com/soo__yeoi/224427468465",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#대구위스키바 #대구와인바 #동대구역술집 #동대구역맛집 #동대구역와인바 #동대구역위스키바 #대구메리어트호텔 #대구핫플 #대구데이트코스 #대구분…",
+        "url": "https://blog.naver.com/avecximin/224388982670",
+        "date": "2026-08-24",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "private",
+      "t": "프라이빗 공간 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "메리어트호텔 NaClㅣ프라이빗한 동대구역 술집 대구",
+        "url": "https://blog.naver.com/dailysta9ram/224474836092",
+        "date": "2026-11-13",
+        "src": "블로그"
+       },
+       {
+        "text": "대구 위스키바 추천 분위기 좋은 동대구역 술집 룸있는 와인바 NaCl",
+        "url": "https://blog.naver.com/hilee0103/224478365530",
+        "date": "2026-11-15",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "데이트하기 좋고 프라이빗한 공간이 있다는 글이 많아요",
+    "score": {
+     "total": 27,
+     "parts": {
+      "pop": 5,
+      "fit": 6,
+      "student": 3,
+      "near": 3,
+      "fresh": 10
+     }
+    },
+    "rank": 27,
+    "top": false
+   }
+  ]
+ }
+}

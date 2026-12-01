@@ -31,8 +31,12 @@ import { loadNoticeDocIndex } from './attachment-text.mjs';
 import { pdfPages } from './attach-role-read.mjs';
 import { ACT_FILES, ACT_SYSTEM, ACT_REVIEW_SYSTEM, actGateOn, actItems, makeActSources } from './act-card.mjs';
 import { applyPdfVerdicts, loadPdfVerdicts } from './pdf-verdicts.mjs';   // ok 가 아닌 사본을 앱에서 내린다(변환 로봇을 불러오지 않는 파일 — 그 셋은 불러오는 순간 본편이 돈다)
+import { asksOf, aiDocOf, askRules, PROFILE_KEYS } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서(2026-11-30 · 받는 정리 한 곳)
 
 const require = createRequire(import.meta.url);
+/* 앱의 처지 열쇠 — 지시문에 박고(askRules) 받은 답의 처지 연결을 거른다(asksOf). 앱 질문 이름표와 같은 표(elig-ask.js) */
+const TRAIT_LABEL = require('../elig-ask.js').TRAIT_LABEL;
+const TRAIT_KEYS = Object.keys(TRAIT_LABEL);
 const HERE = new URL('.', import.meta.url);
 /* 대외활동·공모전 목록(`--activities` · 2026-11-25) — 카드 쓰기(card-read)와 같은 방식: 파일 이름만 활동 것으로 바꿔 읽고 쓴다(act-card ACT_FILES).
    아래 본편에 적힌 파일 이름은 장학금 것 그대로다 — 장학금 실행은 한 글자도 달라지지 않고, 두 목록은 서로의 파일을 건드릴 수 없다(관문 「대외활동 유료 관문 ③ 최종 검토」) */
@@ -69,6 +73,7 @@ export const SYSTEM = `한국 대학 장학금 공고의 최종 검토자입니�
    - why: 그렇게 본 까닭을 한 문장으로(어느 쪽의 무엇이 문제인지).
    원본이 어느 첨부인지 적혀 있지 않은 사본은, 원문에서 내용이 같은 첨부를 찾아 그것과 대조합니다(없으면 사본 자체만 보고 판정). 파일로 오지 않은 사본은 내지 않습니다.
 4. summary — 무엇을 고쳤는지 한두 문장으로(고친 것이 없으면 「고친 것 없음」).
+${askRules(TRAIT_LABEL, '지원 자격')}
 
 카드와 첨부 구분의 규칙은 앞 단계와 같습니다.
 
@@ -77,9 +82,16 @@ const S = { type: 'string' };
 /* 응답 = 고친 카드(4번과 같은 꼴 · 첨부 구분 포함) + PDF 판정 + 한 줄 요약 */
 export const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: [...CARD_SCHEMA.required, 'pdfs', 'summary'],
+  required: [...CARD_SCHEMA.required, 'pdfs', 'summary', 'asks', 'aiDoc'],
   properties: {
     ...CARD_SCHEMA.properties,
+    /* 6-2 — 「없음」은 null 대신 빈 글자·빈 목록(카드 deadline 과 같은 꼴 · 받는 쪽 asksOf·aiDocOf 가 null 로) */
+    asks: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['line', 'q', 'options', 'fact', 'quote'], properties: {
+      line: S, q: S, fact: S, quote: S,
+      options: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'verdict'], properties: { label: S, verdict: { type: 'string', enum: ['yes', 'no', 'unknown'] } } } } } } },
+    aiDoc: { type: 'object', additionalProperties: false, required: ['sections'], properties: { sections: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['title', 'guide', 'quote', 'blanks'], properties: {
+      title: S, guide: S, quote: S,
+      blanks: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'fill'], properties: { label: S, fill: S } } } } } } } },
     pdfs: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['tag', 'verdict', 'why'], properties: { tag: S, verdict: { type: 'string', enum: PDF_VERDICTS }, why: S } } },
     summary: S,
   },
@@ -103,7 +115,8 @@ export function pdfsOf(it, { formsPdf = {}, formPages = {}, docsPdf = {}, parts 
   };
   for (const f of formsPdf[it.id] || []) add('form', 'forms-pdf', f, f && f.name);
   for (const f of formPages[it.id] || []) add('pages', 'form-pages', f, f && f.src);
-  for (const f of docsPdf[it.id] || []) add('doc', 'docs-pdf', f, f && f.name);
+  /* asIs — 원래 PDF 를 그대로 복사한 사본(doc-pdf ORIG_PDF · 2026-11-30)은 보내지 않는다: 원본과 같은 바이트라 볼 것이 없고, 보내면 「사본 목록이 바뀌었다」며 공고마다 돈 내고 다시 본다 */
+  for (const f of docsPdf[it.id] || []) if (!(f && f.asIs)) add('doc', 'docs-pdf', f, f && f.name);
   return out;
 }
 /* 모델에게 파일째 보낼 사본 고르기 — 차례대로(신청서 → 서식 쪽 → 공고문) 담되, 없는 파일·너무 큰 파일·쪽 수 합 상한을 넘는 것은 보내지 않는다(skip 에 까닭).
@@ -193,7 +206,13 @@ export function applyReview({ it, parts = [], entry, roles4 = [], prevRoles = []
   const changes = [], problems = [];
   const next = cardEntry(it, o, wonIn);
   let entryOut = entry;
-  if (next) { entryOut = { ...next, hash: entry.hash, readAt: entry.readAt, reviewedAt: today }; changes.push(...diffCard(entry, next)); }
+  if (next) {
+    /* 6-2 — 클릭 질문·자체 제작 문서는 완성본 카드의 자격 줄과 원문으로 거른다(asksOf·aiDocOf 한 곳) · 카드를 못 읽은 답(아래 else)은 옛 카드의 것 그대로 */
+    const source = sourceText(parts || []);
+    const asks = asksOf(o.asks, { lines: next.eligibility || [], source, traitKeys: TRAIT_KEYS });
+    entryOut = { ...next, asks, aiDoc: aiDocOf(o.aiDoc, { source, asks, profileKeys: PROFILE_KEYS }), hash: entry.hash, readAt: entry.readAt, reviewedAt: today };
+    changes.push(...diffCard(entry, next));
+  }
   else problems.push({ kind: 'unreadable', doc: '공고 카드', reason: '둘째 AI 가 이 공고의 원문에서 카드에 실을 내용을 찾지 못했습니다 — 카드는 앞 단계가 쓴 그대로 두었습니다.', check: '원문을 열어 공고 내용이 맞는지, 카드가 엉뚱한 글에서 나온 것이 아닌지 확인해 주세요.' });
   const byTag = new Map((pdfs || []).filter((p) => p && p.sent).map((p) => [p.tag, p]));
   const verdicts = [];

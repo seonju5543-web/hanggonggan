@@ -132,7 +132,7 @@ function snapApplications(resolve) {
 /* 공고 찾기를 **한 번에** — findSch 는 부를 때마다 목록 전체(층2 파싱 포함)를 다시 만든다. 신청이 n건이면 n번이라 지도로 한 번만 만든다 */
 function schResolver() {
   const byId = new Map(allScholarships().map((s) => [s.id, s]));
-  return (id) => byId.get(id) || null;
+  return (id) => byId.get(id) || (isActivityId(id) ? findSch(id) : null);   // 활동 글의 신청(6-2 자체 제작 문서 · 2026-12-01)도 줄로 보인다
 }
 /* 두 목록을 다 받았는가 — 하나라도 '받는 중'이면 아직 '내려갔다'고 말하지 않는다 */
 const appsDataState = () => (Object.values(appsData).includes('wait') ? 'wait' : Object.values(appsData).includes('fail') ? 'fail' : 'ok');
@@ -213,7 +213,7 @@ function renderApplications() {
   const totalExpected = apps.reduce((sum, a) => sum + amountOf(a), 0);
   const wonAmount = wonApps.reduce((sum, a) => sum + amountOf(a), 0);
   const counted = wonApps.length ? wonApps : apps;
-  const unknownAmount = counted.filter((a) => !amountOf(a)).length;
+  const unknownAmount = counted.filter((a) => !isActivityId(a.id) && !amountOf(a)).length;   // 활동 신청(6-2)은 금액을 「못 읽은」 것이 아니다 — 금액이 없는 갈래
   /* 🔴 **합이 0 이면 '0원'이라고 쓰지 않는다** — 그건 '한 푼도 못 받는다'로 읽힌다.
      금액을 못 읽은 공고가 많아서(실측 68건 중 41건) 그중 하나를 선정으로 기록하면
      화면이 '선정된 장학금 0원'이라고 말하고 있었다. 모르는 것은 모른다고 적는다

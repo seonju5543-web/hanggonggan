@@ -17,11 +17,14 @@
     .mk { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #191713; color: #fff; font-size: 12.5px; font-weight: 800; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); border: 2px solid #fff; box-sizing: border-box; }
     .mk.is-sel { width: 32px; height: 32px; background: #8a6a1f; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: #8b857b; border: 1.5px solid #fff; box-sizing: border-box; }
+    .clu { display: flex; align-items: center; justify-content: center; min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px; background: #27508f; color: #fff; font-size: 12.5px; font-weight: 800; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); border: 2px solid #fff; box-sizing: border-box; white-space: nowrap; }
+    .clu.is-sel { background: #191713; }
     .gate { padding: 3px 7px; border-radius: 999px; background: #fff; color: #191713; font-size: 11.5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); white-space: nowrap; }
   </style>
 </head>
 <body>
   <div id="map" role="application" aria-label="학교 주변 지도"></div>
+  <script src="map-places.js"></script>
   <script src="map-config.js"></script>
   <script src="map-frame.js"></script>
 </body>

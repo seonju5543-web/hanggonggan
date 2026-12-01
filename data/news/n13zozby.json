@@ -1,7 +1,62 @@
 {
  "school": "부산대학교",
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-12-01",
  "items": [
+  {
+   "title": "[도서관] 2026학년도 2학기 노션(Notion) 이용교육 안내 (12월)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512541",
+   "postedAt": "2026-11-30",
+   "kind": "생활",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-01",
+   "desc": "📚 도서관과 함께 노션 시작하기 Notion 은 학업의 효율을 높일 수 있는 생산성 향상 도구입니다!"
+  },
+  {
+   "title": "[학생성공개발원] 2026학년도 동계 글로벌 비즈니스 영어 역량강화 프로그램 참...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512540",
+   "postedAt": "2026-11-30",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/97439fa1779c4999.webp",
+   "desc": "부산대학교 학생성공개발원에서는 학생들의 실용 영어능력 향상 및 글로벌 취업경쟁력 강화를 위해 「2026학년도 동계 글로벌 비즈니스 영어 역량강화 프로그램」 참여학생을 모집합니다."
+  },
+  {
+   "title": "[교양교육원] 2026학년도 2학기 독서토론대회 결승전 개최 안내(12/4 기념...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512511",
+   "postedAt": "2026-11-30",
+   "kind": "행사",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-11-30",
+   "desc": "결승전 관람이 가능하오니 학생 여러분들의 많은 관심과 참석바랍니다 . ★ 결승전 참관 시 간식 및 기념품 제공 ( 선착순 ) ★"
+  },
+  {
+   "title": "[언어교육원] 겨울학기 대학원 학위청구 외국어시험(한국어) 대체강좌 수강생 모집...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512517",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/6a3c640334d91223.webp"
+  },
+  {
+   "title": "[언어교육원] 겨울학기 대학원 학위청구 외국어시험(영어) 대체강좌 수강생 모집 ...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512516",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/01729655be55fda3.webp"
+  },
   {
    "title": "[한국민족문화연구소] [학술심포지엄] 크리틱/방법으로서 부산",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512505",
@@ -172,7 +227,6 @@
    "campus": "",
    "src": "2d0d4013",
    "foundAt": "2026-11-25",
-   "thumb": "data/news/img/d822137a59b2c331.webp",
    "desc": "결승전 관림이 가능하오니 학생 여러분들의 많은 관심과 참석바랍니다 . ★ 결승전 참관 시 간식 및 기념품 제공 ( 선착순 ) ★"
   },
   {
@@ -205,8 +259,7 @@
    "school": "부산대학교",
    "campus": "",
    "src": "2d0d4013",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/b020035b999144d5.webp"
+   "foundAt": "2026-11-24"
   },
   {
    "title": "[언어교육원] 겨울학기 대학원 학위청구 외국어시험(영어) 대체강좌 수강생 모집 ...",
@@ -216,8 +269,7 @@
    "school": "부산대학교",
    "campus": "",
    "src": "2d0d4013",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/f49d7f6ca869da46.webp"
+   "foundAt": "2026-11-24"
   },
   {
    "title": "[성평등가족부] 2026년 여성청소년 생리용품 바우처 지원 안내",
@@ -379,57 +431,6 @@
    "src": "2d0d4013",
    "foundAt": "2026-11-20",
    "desc": "반갑습니다 . 마음이 쉬어가는 곳 , 효원상담원입니다 . 8 차 주제 내안의 긍정자원을 찾는 심리안정화 기술 익히기 8 차 일정 : 2026.12.23. ( 수 ) 10:30 &sim; 11:30 8 차 신청기한…"
-  },
-  {
-   "title": "[효원상담원] 손 끝으로 측정하는 나의 스트레스 지수! (오늘 참여 가능)",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512344",
-   "postedAt": "2026-11-20",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-20",
-   "desc": "혹시 요즘 밤에 잠이 들기 어려우신가요? 아니면 일상에서 작은일에도 쉽게 짜증이 느껴지나요? 효원상담원에서는 학생들의 몸과 마음에 누적된 스트레스를 확인 하기 위해 '유비오 맥파 검사' 검사를 실시하고 있습니다."
-  },
-  {
-   "title": "[학생성공개발원] 학생성공개발원 슬로건 공모전 2차 학생 투표 일정 변경 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512341",
-   "postedAt": "2026-11-20",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-20",
-   "desc": "학생성공개발원 슬로건 공모전에 보내 주신 많은 관심과 참여에 진심으로 감사드립니다. 이번 공모전에는 총 412건의 작품이 접수되었습니다."
-  },
-  {
-   "title": "[기술사업부] 2026년 하반기 지식재산권 교육 운영 및 신청 안내 (IT분야 ...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512339",
-   "postedAt": "2026-11-19",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-19",
-   "desc": "안녕하십니까 ! 부산대학교 산학협력단 기술사업부입니다 . 기술사업부에서 실시하는 저작권 교육 운영 및 신청 안내드립니다 ."
-  },
-  {
-   "title": "[한국민족문화연구소][학술행사 안내] 학술심포지엄 「크리틱/ 방법으로서 부산」",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512334",
-   "postedAt": "2026-11-19",
-   "kind": "행사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-19",
-   "thumb": "data/news/img/3395831fee72700d.webp"
-  },
-  {
-   "title": "[학생과] 2026학년도 동계 너의 재능이 보여 추가 모집 공고",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512318",
-   "postedAt": "2026-11-18",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-18",
-   "desc": "2026학년도 예술 분야 전공역량 강화를 위한 동계 부산대와 함께하는 너의 재능이 보여 프로그램 참여자를 다음과 같이 모집하오니 봉사활동에 관심있는 우리 대학 학부 재학생의 많은 지원을 바랍니다."
   }
  ]
 }
