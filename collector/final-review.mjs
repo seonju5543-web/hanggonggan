@@ -31,7 +31,7 @@ import { loadNoticeDocIndex } from './attachment-text.mjs';
 import { pdfPages } from './attach-role-read.mjs';
 import { ACT_FILES, ACT_SYSTEM, ACT_REVIEW_SYSTEM, actGateOn, actItems, makeActSources } from './act-card.mjs';
 import { applyPdfVerdicts, loadPdfVerdicts } from './pdf-verdicts.mjs';   // ok 가 아닌 사본을 앱에서 내린다(변환 로봇을 불러오지 않는 파일 — 그 셋은 불러오는 순간 본편이 돈다)
-import { asksOf, aiDocOf, askRules, PROFILE_KEYS, ASK_SCHEMA, unflattenAsks, unflattenDoc } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서(2026-11-30 · 받는 정리 한 곳)
+import { asksOf, aiDocOf, askRules, PROFILE_KEYS, ASK_SCHEMA, parseExtras } from './ai-asks.mjs';   // 6-2 클릭 질문·자체 제작 문서(2026-11-30 · 받는 정리 한 곳)
 
 const require = createRequire(import.meta.url);
 /* 앱의 처지 열쇠 — 지시문에 박고(askRules) 받은 답의 처지 연결을 거른다(asksOf). 앱 질문 이름표와 같은 표(elig-ask.js) */
@@ -80,7 +80,7 @@ ${askRules(TRAIT_LABEL, '지원 자격')}
 ${CARD_RULES}`;
 const S = { type: 'string' };
 /* 응답 = 고친 카드(4번과 같은 꼴 · 첨부 구분 포함) + PDF 판정 + 한 줄 요약 */
-/* 물러설 꼴 — 6-2 의 세 칸(질문·문서)을 뺀, 2026-11-30 까지 쓰던 꼴. 형식 검사기가 큰 꼴을 거절하면(askWithFallback) 이것으로 검토만이라도 한다 */
+/* 물러설 꼴 — 6-2 의 extras 칸을 뺀, 2026-11-30 까지 쓰던 꼴. 형식 검사기가 큰 꼴을 거절하면(askWithFallback) 이것으로 검토만이라도 한다 */
 export const BASE_SCHEMA = {
   type: 'object', additionalProperties: false,
   required: [...CARD_SCHEMA.required, 'pdfs', 'summary'],
@@ -90,10 +90,11 @@ export const BASE_SCHEMA = {
     summary: S,
   },
 };
-/* 6-2 — 질문·문서 칸은 **글자 칸만 든 납작한 목록 셋**(ai-asks ASK_SCHEMA). 🔴 겹친 배열·enum 을 여기에 더하지 말 것(2026-12-01 — 「compiled grammar is too large」로 요청이 전부 거절됐다) */
+/* 6-2 — 질문·문서는 **글자 목록 한 칸(extras)** 으로 받는다(ai-asks ASK_SCHEMA · 줄의 뜻은 parseExtras 가 푼다).
+   🔴 여기에 객체·배열·enum 을 더하지 말 것(2026-12-01 — 「compiled grammar is too large」로 요청이 전부 거절됐다 · 꼴의 크기는 API 가 받아 봐야 안다) */
 export const SCHEMA = {
   ...BASE_SCHEMA,
-  required: [...BASE_SCHEMA.required, 'asks', 'docSections', 'docBlanks'],
+  required: [...BASE_SCHEMA.required, 'extras'],
   properties: { ...BASE_SCHEMA.properties, ...ASK_SCHEMA },
 };
 
@@ -201,7 +202,7 @@ export function keepFormStart(roles, { roles4 = [], prevRoles = [], resplit = fa
     return earlier && earlier.role === 'mixed' && earlier.formStart ? { ...d, formStart: earlier.formStart } : d;
   });
 }
-export function applyReview({ it, parts = [], entry, roles4 = [], prevRoles = [], out, pdfs = [], wonIn, today }) {
+export function applyReview({ it, parts = [], entry, roles4 = [], prevRoles = [], out, pdfs = [], wonIn, today, keepAsks = false }) {
   const o = (out && typeof out === 'object') ? out : {};
   const changes = [], problems = [];
   const next = cardEntry(it, o, wonIn);
@@ -209,8 +210,12 @@ export function applyReview({ it, parts = [], entry, roles4 = [], prevRoles = []
   if (next) {
     /* 6-2 — 클릭 질문·자체 제작 문서는 완성본 카드의 자격 줄과 원문으로 거른다(asksOf·aiDocOf 한 곳) · 카드를 못 읽은 답(아래 else)은 옛 카드의 것 그대로 */
     const source = sourceText(parts || []);
-    const asks = asksOf(unflattenAsks(o.asks), { lines: next.eligibility || [], source, traitKeys: TRAIT_KEYS });
-    entryOut = { ...next, asks, aiDoc: aiDocOf(unflattenDoc(o.docSections, o.docBlanks), { source, asks, profileKeys: PROFILE_KEYS }), hash: entry.hash, readAt: entry.readAt, reviewedAt: today };
+    /* keepAsks — 물러선 꼴로 검토한 답(질문·문서 칸이 없다 · askWithFallback)은 카드에 있던 질문(그 줄이 완성본에 남은 것)과 문서를 지우지 않는다 */
+    const ex = parseExtras(o.extras);
+    const asks = keepAsks ? (entry.asks || []).filter((a) => a && (next.eligibility || []).includes(a.line))
+      : asksOf(ex.asks, { lines: next.eligibility || [], source, traitKeys: TRAIT_KEYS });
+    const aiDoc = keepAsks ? (entry.aiDoc || null) : aiDocOf(ex.doc, { source, asks, profileKeys: PROFILE_KEYS });
+    entryOut = { ...next, asks, aiDoc, hash: entry.hash, readAt: entry.readAt, reviewedAt: today };
     changes.push(...diffCard(entry, next));
   }
   else problems.push({ kind: 'unreadable', doc: '공고 카드', reason: '둘째 AI 가 이 공고의 원문에서 카드에 실을 내용을 찾지 못했습니다 — 카드는 앞 단계가 쓴 그대로 두었습니다.', check: '원문을 열어 공고 내용이 맞는지, 카드가 엉뚱한 글에서 나온 것이 아닌지 확인해 주세요.' });
@@ -270,11 +275,14 @@ export function reviewContent(it, { source, entry, roles4 = [], parts = [], pdfs
    한 번 더 물어 **검토 자체는 살린다**. 한 번 거절됐으면 그 실행의 나머지 공고는 처음부터 물러선 꼴로(state.baseOnly — 거절을 되풀이하지 않는다).
    askFn(schema) = 그 꼴로 한 번 묻는 함수 · 돌려주는 것에 noAsks(질문·문서 없이 검토했다)를 단다. 다른 오류는 그대로 던진다 */
 export const GRAMMAR_TOO_LARGE = /compiled grammar is too large/i;
-export async function askWithFallback(askFn, state = {}) {
+/* 🔴 allowBase: false — 이미 검토했던 공고는 물러선 꼴로 다시 묻지 않는다(리뷰 12-01). 그 꼴로는 질문을 못 받아 재검토에 돈만 나가고,
+   「다 봤다」로 적혀 형식을 고친 뒤에도 질문을 못 받는다. { skipped: true } 를 돌려주고 장부는 「아직 안 봄」으로 남긴다 */
+export async function askWithFallback(askFn, state = {}, { allowBase = true } = {}) {
   if (!state.baseOnly) {
     try { return { ...(await askFn(SCHEMA)), noAsks: false }; }
     catch (e) { if (!GRAMMAR_TOO_LARGE.test(String((e && e.message) || e))) throw e; state.baseOnly = true; }
   }
+  if (!allowBase) return { skipped: true, usd: 0, noAsks: true };
   return { ...(await askFn(BASE_SCHEMA)), noAsks: true };
 }
 export async function ask(client, content, effort, system = SYSTEM, schema = SCHEMA) {
@@ -368,7 +376,7 @@ if (process.argv[1] && ranDirectly()) {
   let client = null;
   if (!fake) { const { default: Anthropic } = await import('@anthropic-ai/sdk'); client = new Anthropic(); }
   const t0 = Date.now();
-  let usd = 0, done = 0, failed = 0, streak = 0, fixed = 0, stopped = '', noAsks = 0;
+  let usd = 0, done = 0, failed = 0, streak = 0, fixed = 0, stopped = '', noAsks = 0, skippedNoAsks = 0;
   const fallback = {};   // 형식 거절에 물러선 실행인가(askWithFallback)
   try {
     for (const t of targets) {
@@ -382,10 +390,11 @@ if (process.argv[1] && ranDirectly()) {
       try {
         const entry = cr.items[t.it.id];
         const content = fake ? null : reviewContent(t.it, { source: t.source, entry, roles4: t.r4, parts: t.parts, pdfs: t.pdfs });
-        const r = fake ? { out: fake[t.it.id], usd: 0 } : await askWithFallback((schema) => ask(client, content, cfg.effort, SYS, schema), fallback);
-        if (r.noAsks) noAsks += 1;
+        const r = fake ? { out: fake[t.it.id], usd: 0 } : await askWithFallback((schema) => ask(client, content, cfg.effort, SYS, schema), fallback, { allowBase: !led.at });   // led.at = 전에 검토를 마친 날(있으면 이미 본 공고)
+        if (r.skipped) { skippedNoAsks += 1; continue; }
+        if (r.noAsks) { noAsks += 1; led.noAsks = true; } else delete led.noAsks;
         usd += r.usd; led.usd = Math.round(((led.usd || 0) + r.usd) * 10000) / 10000;
-        const a = applyReview({ it: t.it, parts: t.parts, entry, roles4: t.r4, prevRoles: (result.items[t.it.id] || {}).roles, out: r.out, pdfs: t.pdfs, wonIn, today: TODAY });
+        const a = applyReview({ it: t.it, parts: t.parts, entry, roles4: t.r4, prevRoles: (result.items[t.it.id] || {}).roles, out: r.out, pdfs: t.pdfs, wonIn, today: TODAY, keepAsks: !!r.noAsks });
         if (a.entry !== entry) { cr.items[t.it.id] = a.entry; crDirty = true; }
         /* 🔴 ok 가 아닌 사본은 여기서 앱에서 내린다(2026-11-21 · pdf-verdicts) — 앱이 받는 색인에서 그 줄이 사라져 같은 커밋으로 학생 화면의 사본 줄이 없어지고 원본 파일만 남는다.
            🔴 색인만 고친다(deleteFiles: false · 2026-11-22) — 파일까지 지우면, 새벽 변환과 같은 때 저장해 색인 고침이 버려진 날(merge=ours) 「줄은 있는데 파일이 없는」 깨진 링크가 남는다.
@@ -420,6 +429,6 @@ if (process.argv[1] && ranDirectly()) {
       save();   // 건마다 저장 — 강제 종료돼도 돈을 쓴 결과를 잃지 않는다
     }
   } finally { save(); }
-  log(`끝 — 검토 ${done}건(고친 공고 ${fixed}) · 실패 ${failed}건 · 쓴 돈 $${usd.toFixed(4)}${stopped ? ` · 멈춘 까닭: ${stopped}` : ''}${noAsks ? ` · ⚠ 형식 거절(grammar too large)로 질문·문서 칸 없이 검토 ${noAsks}건 — ai-asks ASK_SCHEMA 를 더 줄여야 한다` : ''}`);
+  log(`끝 — 검토 ${done}건(고친 공고 ${fixed}) · 실패 ${failed}건 · 쓴 돈 $${usd.toFixed(4)}${stopped ? ` · 멈춘 까닭: ${stopped}` : ''}${noAsks || skippedNoAsks ? ` · ⚠ 형식 거절(grammar too large) — 질문·문서 칸 없이 검토 ${noAsks}건(처음 보는 공고) · 이미 본 공고 ${skippedNoAsks}건은 돈을 쓰지 않고 건너뜀 · ai-asks ASK_SCHEMA 를 손봐야 한다` : ''}`);
   if (failed) process.exit(1);
 }
