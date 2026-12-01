@@ -112,14 +112,14 @@
    "v": 2
   },
   "숭실대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
     "cafe": 51,
     "food": 80,
     "bar": 49
    },
    "zones": 5,
-   "why": "12-01 셋째 실행: 리뷰 글 검색이 한도(429)에 막혀 꼬리표 빈 파일 — 옛 파일로 되돌림"
+   "v": 2
   },
   "세종대학교": {
    "checkedAt": "2026-12-02",
@@ -240,31 +240,34 @@
    "v": 2
   },
   "영남대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 23,
-    "food": 34,
-    "bar": 19
+    "cafe": 40,
+    "food": 80,
+    "bar": 45
    },
-   "zones": 3
+   "zones": 4,
+   "v": 2
   },
   "충남대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 50,
-    "food": 50,
-    "bar": 47
+    "cafe": 80,
+    "food": 80,
+    "bar": 80
    },
-   "zones": 5
+   "zones": 5,
+   "v": 2
   },
   "전남대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 30,
-    "food": 33,
-    "bar": 37
+    "cafe": 56,
+    "food": 74,
+    "bar": 56
    },
-   "zones": 4
+   "zones": 5,
+   "v": 2
   },
   "조선대학교": {
    "checkedAt": "2026-12-02",
@@ -394,49 +397,54 @@
    "v": 2
   },
   "고려대학교 세종캠퍼스": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 18,
-    "food": 28,
-    "bar": 16
+    "cafe": 23,
+    "food": 56,
+    "bar": 23
    },
-   "zones": 2
+   "zones": 2,
+   "v": 2
   },
   "서강대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 50,
-    "food": 50,
-    "bar": 50
+    "cafe": 80,
+    "food": 80,
+    "bar": 80
    },
-   "zones": 4
+   "zones": 4,
+   "v": 2
   },
   "성균관대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 50,
-    "food": 50,
-    "bar": 50
+    "cafe": 80,
+    "food": 80,
+    "bar": 80
    },
-   "zones": 5
+   "zones": 5,
+   "v": 2
   },
   "한양대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 43,
-    "food": 50,
-    "bar": 32
+    "cafe": 78,
+    "food": 80,
+    "bar": 57
    },
-   "zones": 4
+   "zones": 4,
+   "v": 2
   },
   "중앙대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 50,
-    "food": 50,
-    "bar": 41
+    "cafe": 80,
+    "food": 80,
+    "bar": 55
    },
-   "zones": 5
+   "zones": 5,
+   "v": 2
   }
  }
 }
