@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "경남도, 청년 꿈 아카데미 ‘찾아가는 토크 콘서트’ 창원편 개최",
+   "url": "https://youth.gyeongnam.go.kr/youth/board.es?mid=a10501020000&bid=0006&list_no=7002&act=view",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "경남청년정보플랫폼",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-0cuqev2"
+  },
   {
    "title": "2023 개벽 꿈나무 가자 세계속으로!! 우리역사문화 탐방단 모집 안내",
    "url": "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=213",
@@ -888,12 +906,16 @@
   },
   {
    "title": "[학생성공센터] 2026 학생성공멘토링 참여사례 공모전 개최",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142521&article.offset=0&articleLimit=10",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142521&article.offset=0&articleLimit=10",
    "kind": "공모전",
    "attachments": [
     {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
      "name": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142521&attachNo=119604"
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142521&attachNo=119604"
     }
    ],
    "deadlineHint": "제출 기간: 2026. 12. 7.(월) ~ 12. 31.(목) 나. 제출 파일명: 2026 멘토링 공모전_학번_성명_멘토링 유형_공모형태 예시",
@@ -905,8 +927,8 @@
    "school": "성균관대학교",
    "campus": "",
    "foundAt": "2026-12-01",
-   "paidGate": "2026-12-01",
-   "id": "act-1431nzl",
+   "paidGate": "2026-12-02",
+   "id": "act-17tqmmg",
    "noticeLines": [
     "접수기간 : 2026.12.07.(월)~12.31.(목)"
    ],
@@ -917,6 +939,137 @@
    ],
    "eligibilityFrom": "공고문 첨부(OCR)",
    "docsV": 7
+  },
+  {
+   "title": "공모 [창조산업인재양성] 2026학년도 서울 앵커 창조산업인재양성 AI 콘텐츠 공모전 진행 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12680/view.do?currentPageNo=1",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-30",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.1.( 화 ) ~ 12.30.( 수 ) 23:59"
+    }
+   ],
+   "eligibilityLines": [
+    "1 명 ( 팀 )",
+    "2 명 ( 팀 )",
+    "1 인당 500,000 원",
+    "3 명 ( 팀 )",
+    "1 인당 200,000 원",
+    "※ 상금은 팀으로 지원한 경우 대표자에게 지급함 .",
+    "나 . 사용한 AI 툴의 약관을 준수하고 , 결과물의 공개 · 상영이 가능한 요금제로 제작",
+    "다 . 실존 인물의 얼굴 · 목소리 합성 , 기존 영화 · 캐릭터 패러디 , 미허가 음원 · 폰트 사용 금지",
+    "라 . 표절 , 대리 제작 , 타 공모전 수상작으로 확인될 경우 수상 취소 및 상금 환수"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-0z6hvjn"
+  },
+  {
+   "title": "[앵커사업단]초광역 대학 연합 공동 바이오 실무 부트캠프 참가자 모집",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172061&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "1. 초광역 대학 연합 공동 바이오 실무 부트캠프 모집 안내.hwpx",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365573"
+    },
+    {
+     "name": "2. 모집 안내 포스터.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365574"
+    }
+   ],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 1.(화) ~ 12. 4.(금) 17:00 마감"
+    },
+    {
+     "label": "일시",
+     "text": "2027. 1. 18.(월)~ 1. 29.(금) / 총80시간"
+    },
+    {
+     "label": "대상",
+     "text": "교육과정을 이해할 수 있는 바이오 분야 전공자 2~3학년 재학생"
+    },
+    {
+     "label": "모집인원",
+     "text": "10명 선착순 모집"
+    }
+   ],
+   "eligibilityLines": [
+    "□ 모집대상: 교육과정을 이해할 수 있는 바이오 분야 전공자 2~3학년 재학생",
+    "- 해당 단과대학: 자연과학대학, 농업생명환경대학, 창의융합대학"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-1c1sf7k",
+   "deadline": "2026-12-04",
+   "deadlineFrom": "원문 기간 · 모집기간: 2026. 12. 1.(화) ~ 12. 4.(금) 17:00 마감"
+  },
+  {
+   "title": "독서모임 ‘책으로 통(通)하다’ 62기 참여자 모집",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172034&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "독서모임_제62기_홍보물.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365544"
+    }
+   ],
+   "deadlineHint": "모집 기간: 2026년 11월 30일(월) ~ 12월 10일(목) 4. 운영 기간: 2026년 12월 14일(월) ~ 2027년 2월 5일(금)",
+   "deadline": "2026-12-10",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026년 11월 30일(월) ~ 12월 10일(목)"
+    },
+    {
+     "label": "활동기간",
+     "text": "2026년 12월 14일(월) ~ 2027년 2월 5일(금), 총 5회 모임"
+    },
+    {
+     "label": "대상",
+     "text": "충북대학교 학부 재학생"
+    },
+    {
+     "label": "모집인원",
+     "text": "팀별 9명 , 선착순"
+    }
+   ],
+   "eligibilityLines": [
+    "모집 대상: 충북대학교 학부 재학생"
+   ],
+   "noticeLines": [
+    "모집 기간: 2026년 11월 30일(월) ~ 12월 10일(목)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-1r5afva"
   },
   {
    "title": "[일반] [HUSS-글로벌공생] 2026학년도 동계 취업역량강화 캠프 참가자 모집 안내",
