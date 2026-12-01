@@ -19,13 +19,6 @@
    "none": "포스터로 쓸 그림 없음 (그림이 너무 작음(아이콘·버튼))",
    "v": 1
   },
-  "act-1431nzl": {
-   "at": "2026-12-02",
-   "school": "www.skku.edu",
-   "file": "data/act-posters/c151f2080265321d.webp",
-   "src": "https://www.skku.edu/_attach/image/2026/12/IFbtDLECqaGobVvmRhKv.jpg",
-   "v": 1
-  },
   "act-09wi03a": {
    "at": "2026-12-02",
    "school": "www.kw.ac.kr",
@@ -984,6 +977,40 @@
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
    "tries": 1,
    "v": 1
+  },
+  "act-17tqmmg": {
+   "at": "2026-12-02",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 1
+  },
+  "act-0cuqev2": {
+   "at": "2026-12-02",
+   "school": "youth.gyeongnam.go.kr",
+   "file": "data/act-posters/4f9a437948ada9ff.webp",
+   "src": "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179611159803417.jpg",
+   "v": 1,
+   "whole": true
+  },
+  "act-0z6hvjn": {
+   "at": "2026-12-02",
+   "school": "www.kookmin.ac.kr",
+   "file": "data/act-posters/cbc2de3338690311.webp",
+   "src": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=7bce1e828c8140f39b3bc45cc3cbf438",
+   "v": 1
+  },
+  "act-1c1sf7k": {
+   "at": "2026-12-02",
+   "school": "www.cbnu.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 1
+  },
+  "act-1r5afva": {
+   "at": "2026-12-02",
+   "school": "www.cbnu.ac.kr",
+   "file": "data/act-posters/bb2cf83291ed82f7.webp",
+   "src": "https://www.cbnu.ac.kr/DATA/bbs/104/20261201093239615_bhTq.png",
+   "v": 1
   }
  },
  "srcSeen": {
@@ -1013,7 +1040,8 @@
   },
   "www.skku.edu": {
    "https://www.skku.edu/_attach/image/2026/12/IFbtDLECqaGobVvmRhKv.jpg": [
-    "act-1431nzl"
+    "act-1431nzl",
+    "act-17tqmmg"
    ],
    "https://www.skku.edu/_res/skku/img/sub/seaBan_tail.png": [
     "act-1431nzl",
@@ -1219,6 +1247,9 @@
    ],
    "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=ddedaf7acfcb4c06aea79626695512f2": [
     "act-1s9iyf9"
+   ],
+   "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=7bce1e828c8140f39b3bc45cc3cbf438": [
+    "act-0z6hvjn"
    ]
   },
   "www.catholic.ac.kr": {
@@ -1278,6 +1309,9 @@
    ],
    "https://www.cbnu.ac.kr/DATA/bbs/104/20261118045108997_YoMj.jpg": [
     "act-0022s7x"
+   ],
+   "https://www.cbnu.ac.kr/DATA/bbs/104/20261201093239615_bhTq.png": [
+    "act-1r5afva"
    ]
   },
   "kangwon.ac.kr": {
@@ -1609,6 +1643,20 @@
    ],
    "https://dep.hufs.ac.kr/CrossEditor/binary/images/000585/MWC_2027_%ED%99%8D%EB%B3%B4_%EC%95%88%EB%82%B4%EB%AC%B8(%EB%8C%80%EC%99%B8)_page-0004.jpg": [
     "act-1hrudvx"
+   ]
+  },
+  "youth.gyeongnam.go.kr": {
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179611159803417.jpg": [
+    "act-0cuqev2"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179611159805621.jpg": [
+    "act-0cuqev2"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179611159806875.jpg": [
+    "act-0cuqev2"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179611159810227.jpg": [
+    "act-0cuqev2"
    ]
   }
  },
