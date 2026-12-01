@@ -1639,9 +1639,9 @@
  },
  "auto-ent2431273181artclviewdo": {
   "name": "[글로벌] 2026학년도 2학기(동계방학) 국가근로 장학생 모집 안내(교내/교외)",
-  "hash": "0d34509b45388e44",
-  "tries": 0,
-  "done": true,
+  "hash": "56705e37329bb762",
+  "tries": 1,
+  "done": false,
   "usd": 0.1334,
   "at": "2026-11-27",
   "raw": {
@@ -1712,7 +1712,9 @@
     }
    ],
    "summary": "고친 것 없음"
-  }
+  },
+  "failedAt": "2026-12-01",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of stric"
  },
  "auto-oarticleno160764nocat501": {
   "name": "[국제언어교육원] 2026년 겨울 학기 유학생활도우미 봉사장학생 모집",
@@ -2103,9 +2105,9 @@
  },
  "auto-0713no2516453sitedvscdkr": {
   "name": "「2026년 동기 국가근로장학금 취업연계 중점대학」 학생 추가모집 안내",
-  "hash": "5b9ad88ac13bc7cf",
-  "tries": 0,
-  "done": true,
+  "hash": "862cea1b7147c622",
+  "tries": 1,
+  "done": false,
   "usd": 0.5616,
   "at": "2026-11-28",
   "raw": {
@@ -2286,7 +2288,9 @@
     }
    ],
    "summary": "취업 연계형 대상 요건을 유의사항에 추가하고 오리엔테이션 미참여 문구를 다듬었으며, 나머지는 원문과 일치해 그대로 두었습니다; P1 사본은 자기소개서 문항 쪽이 빠져 wrong으로 판정했습니다."
-  }
+  },
+  "failedAt": "2026-12-01",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of stric"
  },
  "auto-15nttno171908searchctgry": {
   "name": "26학년도 동계 국가근로장학금 취업연계중점대학사업 장학생 모집",
@@ -2733,9 +2737,9 @@
  },
  "auto-zc3cnavcodeknu1619416593-0226qa1": {
   "name": "2026학년도 동계방학 중 교내 근로장학생 신청 및 선발 안내",
-  "hash": "0f93c9bb8af38c16",
-  "tries": 0,
-  "done": true,
+  "hash": "72668c17a9b588e5",
+  "tries": 1,
+  "done": false,
   "usd": 0.117,
   "at": "2026-11-27",
   "raw": {
@@ -2835,7 +2839,9 @@
     }
    ],
    "summary": "제외 대상 한 줄에 묶인 세 요건(수업연한 초과자·휴학생·학사학위취득유예자)을 한 줄씩 나누었습니다. 합격 확인 기간과 합격확인 버튼 클릭 의무를 원문에 맞게 두 줄로 갈랐고, 나머지는 원문과 일치합니다."
-  }
+  },
+  "failedAt": "2026-12-01",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of stric"
  },
  "auto-jukr145237540artclviewdo": {
   "name": "[자연캠퍼스-교내근로] 2026학년도 동계방학 국가근로장학생 선발 안내",

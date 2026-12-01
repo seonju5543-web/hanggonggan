@@ -48,9 +48,9 @@
  },
  "act-1eedsey": {
   "name": "[ 온라인 실험 참가자 모집 (보상 5,000원) ] 생성형 AI와 상호작용 연구",
-  "hash": "bfb6ae83a2f5e27a",
-  "tries": 0,
-  "done": true,
+  "hash": "217c050ff73ff842",
+  "tries": 1,
+  "done": false,
   "usd": 0.1486,
   "at": "2026-11-28",
   "raw": {
@@ -172,7 +172,9 @@
    ],
    "pdfs": [],
    "summary": "보상 발송 시기(실험 종료 후 4주 이내)는 혜택 자체가 아니므로 amount 에서 notes 의 일정으로 옮기고, 활동 내용을 원문 단위로 나눴으며, 연구설명문·동의 확인 후 참여 결정 가능하다는 유의사항을 보탰습니다."
-  }
+  },
+  "failedAt": "2026-12-01",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of stric"
  },
  "act-1lunqd1": {
   "name": "[우리금융그룹 지정기탁사업] 청년사업가 도약기반 지원사업 '우리새희망가게' 참여자 모집",
@@ -305,9 +307,9 @@
  },
  "act-0dggx8g": {
   "name": "[차세대통신사업단] 차세대통신x제조 창의 아이디어 캠프 참가모집 안내",
-  "hash": "d116f3d0d02151d4",
-  "tries": 0,
-  "done": true,
+  "hash": "7910e90fdcf2566c",
+  "tries": 1,
+  "done": false,
   "usd": 0.0611,
   "at": "2026-12-01",
   "raw": {
@@ -352,13 +354,15 @@
    "attachments": [],
    "pdfs": [],
    "summary": "고친 것 없음"
-  }
+  },
+  "failedAt": "2026-12-01",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of stric"
  },
  "act-19mr07f": {
   "name": "2026 제5회 대국민 K-water AI 경진대회 안내",
-  "hash": "c34cf70c84b11857",
-  "tries": 0,
-  "done": true,
+  "hash": "c2517a64aacb9c37",
+  "tries": 1,
+  "done": false,
   "usd": 0.1195,
   "at": "2026-12-01",
   "raw": {
@@ -496,7 +500,9 @@
    ],
    "pdfs": [],
    "summary": "평가 비중 한 줄을 Public 리더보드·Private 데이터셋·정성 평가 세 줄로 나눠 한 줄에 사실 하나가 되게 했고, 나머지는 원문과 맞아 그대로 두었습니다."
-  }
+  },
+  "failedAt": "2026-12-01",
+  "error": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of stric"
  },
  "act-0xbjnp3": {
   "name": "[외부] [한국수자원공사] 2026 재 5회 대국민 K-water AI 경진대회 참가자 모집",
