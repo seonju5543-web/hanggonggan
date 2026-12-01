@@ -716,31 +716,6 @@
   "round": "2026-12-04",
   "nextAt": "2026-11-22"
  },
- "kosaf|2000423012|https://www.jincheon.go.kr/jcjh/sub.do?menukey=3464&mode=view&no=1076147380": {
-  "ds": "kosaf",
-  "key": "2000423012",
-  "url": "https://www.jincheon.go.kr/jcjh/sub.do?menukey=3464&mode=view&no=1076147380",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "2026-10-01 (재)진천군장학회 2026년 하반기 장학생 모집 공고",
-  "firstAt": "2026-10-31",
-  "lastAt": "2026-10-31",
-  "tries": 1,
-  "status": "rejected",
-  "why": "마감이 다름(글 2026-10-23 · 이번 회차 2026-11-30)",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "fail",
-   "X": "ok",
-   "P": "weak"
-  },
-  "round": "2026-11-30",
-  "decidedAt": "2026-10-31",
-  "also": []
- },
  "kosaf|2000423012|https://www.jincheon.go.kr/jcjh/sub.do?menukey=3464&mode=view&no=974401097": {
   "ds": "kosaf",
   "key": "2000423012",
@@ -782,32 +757,6 @@
   "checks": {},
   "round": "2026-12-11",
   "nextAt": "2026-11-28"
- },
- "kosaf|2000429013|https://scholarship.eumseong.go.kr/www/selectBbsNttView.do?key=33&bbsNo=3&nttNo=792": {
-  "ds": "kosaf",
-  "key": "2000429013",
-  "url": "https://scholarship.eumseong.go.kr/www/selectBbsNttView.do?key=33&bbsNo=3&nttNo=792",
-  "source": "match",
-  "by": "로봇(재단 게시판 글과 짝 — 마감 같음 +2 · 공고문 파일 제목 +2 · 사업 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
-  "title": "2026년 전입장학금 지원 공고",
-  "firstAt": "2026-10-05",
-  "lastAt": "2026-10-06",
-  "tries": 2,
-  "status": "verified",
-  "why": "그 재단·그 사업·이번 회차 공고로 확인",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "ok",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-30",
-  "decidedAt": "2026-10-06",
-  "verifiedAt": "2026-10-06",
-  "also": []
  },
  "kosaf|2000438004|board:https://www.namwon.go.kr/board/post/list.do?boardUid=ff8080818ea1b850018ea1e3e9ad0081&menuUid=ff8080818e3beff0018e4075e410006e": {
   "ds": "kosaf",
@@ -862,6 +811,22 @@
   },
   "round": "2026-12-31",
   "decidedAt": "2026-11-21"
+ },
+ "kosaf|2000477008|board:https://www.asanfoundation.or.kr/af/library/bbs/afLibraryPhotoBbsList.do": {
+  "ds": "kosaf",
+  "key": "2000477008",
+  "url": "",
+  "board": "https://www.asanfoundation.or.kr/af/library/bbs/afLibraryPhotoBbsList.do",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-01",
+  "lastAt": "2026-12-01",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판 목록(12줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2026-12-23",
+  "nextAt": "2026-12-02"
  },
  "kosaf|2000480007|https://www.rhof.or.kr/sub/sub0401_view.jsp?headerId=B00001100": {
   "ds": "kosaf",
@@ -1497,6 +1462,31 @@
   "final": "https://cdn-botmanager.stclab.com/sample/deny/index.html",
   "round": "2026-11-20",
   "nextAt": "2026-11-27"
+ },
+ "kosaf|2703678001|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
+  "ds": "kosaf",
+  "key": "2703678001",
+  "url": "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "2026년 (사)개벽장학회 하반기 장학생 선발 안내",
+  "firstAt": "2026-12-01",
+  "lastAt": "2026-12-01",
+  "tries": 1,
+  "status": "suggest",
+  "why": "회차를 가릴 날짜가 안 보임",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "weak",
+   "X": "ok",
+   "P": "weak"
+  },
+  "round": "2026-12-02",
+  "decidedAt": "2026-12-01",
+  "also": []
  },
  "kosaf|2703679001|https://www.inha.ac.kr/bbs/kr/8/46061/artclView.do": {
   "ds": "kosaf",
