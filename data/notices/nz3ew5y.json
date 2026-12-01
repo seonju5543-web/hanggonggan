@@ -3,6 +3,41 @@
  "updatedAt": "2026-12-01",
  "items": [
   {
+   "title": "2027년 1학기 1차 국가근로장학금 학생 신청기간 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944772/artclView.do",
+   "attachments": [
+    {
+     "name": "붙임 2. 2027년 1학기 1차 국가근로장학금 학생신청 방법 (홈페이지).pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015785/download.do"
+    },
+    {
+     "name": "붙임 4. 국가근로장학금 알리미 홍보포스터.png",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015786/download.do"
+    },
+    {
+     "name": "붙임 3. 2027년 1학기 1차 국가근로장학금 학생신청 포스터.jpg",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015787/download.do"
+    },
+    {
+     "name": "붙임 1. 2027년 1학기 1차 국가근로장학금 학생신청 방법 (모바일앱).pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015788/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 안내 20 2026.12.01 2026.11.24 ~ 2027.01.07 2027 년 1 학기 국가근로장학금 사업의 1 차 학생신청기간",
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "[국가근로] 2026학년도 겨울학기 국가근로장학금 희망근로지 1차 신청 안내 (신촌캠퍼스)",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944768/artclView.do",
+   "attachments": [],
+   "deadlineHint": "신청기간 : 2026. 12. 2.( 수 ) 15:00 ~ 12. 3.( 목 ) 14:00 까지 3. 신청방법 : 학사포탈시스템 ( http:/",
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
    "title": "2027년도 제14기 운해장학생 선발 안내",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944761/artclView.do",
    "attachments": [
@@ -593,42 +628,6 @@
    "school": "연세대학교",
    "campus": "",
    "foundAt": "2026-10-06"
-  },
-  {
-   "title": "2027 해동과학문화재단 장학생 모집",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944258/artclView.do",
-   "attachments": [
-    {
-     "name": "2027 해동장학생 신규지원(ㅇㅇ대,ㅇ학년,이름).hwp",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1014873/download.do"
-    },
-    {
-     "name": "2027 해동장학생 모집요강.pdf",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1014874/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "연세대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
-  },
-  {
-   "title": "2026년도 하반기 송화재단 장학생 선발 안내(~10/16까지)",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944254/artclView.do",
-   "attachments": [
-    {
-     "name": "첨부3. 장학생 추천서 양식_송화재단.xlsx",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1014869/download.do"
-    },
-    {
-     "name": "첨부2. 장학생 신상카드 양식_송화재단.xls",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1014870/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "연세대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
   }
  ]
 }

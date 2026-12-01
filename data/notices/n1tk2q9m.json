@@ -3,6 +3,29 @@
  "updatedAt": "2026-12-01",
  "items": [
   {
+   "title": "[대학원] 2027-1학기 일반대학원 ‘우월김활란21세기 장학금’ 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368279&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": "신청기간 : 2027. 1. 4.( 월 ) ~ 1. 7.( 목 ) 오후 5 시까지 4. 신청 및 서류제출 방법 제출서류 유의사항 제출형태 장학금",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "[학부] 엔젤루트국제교류장학회 교육청 안내 사업 일본어학연수 장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368295&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368295&attachNo=354128"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
    "title": "[학부] 2027년 중국정부초청 장학생 어학연수과정 대상자 선발 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368211&article.offset=0&articleLimit=10",
    "attachments": [
@@ -711,20 +734,6 @@
    "school": "이화여자대학교",
    "campus": "",
    "foundAt": "2026-10-02"
-  },
-  {
-   "title": "[학부] [대전청년내일재단] 2026년 하반기 인재육성 성취(대) 장학생 선발 안내(기간 연장)",
-   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=367194&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "2026년 성취(대) 장학생 선발계획 연장 공고.hwpx",
-     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=367194&attachNo=353349"
-    }
-   ],
-   "deadlineHint": "신청기간 2026.10.01 ~ 2026.10.08 조회 6 2026년 성취(대) 장학생 선발계획 연장 공고.hwpx [대전청년내일재단] 202",
-   "school": "이화여자대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
   }
  ]
 }
