@@ -308,9 +308,9 @@
    "file": "data/map/ntxxf09.json",
    "updatedAt": "2026-12-02",
    "counts": {
-    "cafe": 40,
-    "food": 36,
-    "bar": 19
+    "cafe": 52,
+    "food": 80,
+    "bar": 40
    }
   },
   {
@@ -348,9 +348,9 @@
    "file": "data/map/n1uf7bji.json",
    "updatedAt": "2026-12-02",
    "counts": {
-    "cafe": 21,
-    "food": 55,
-    "bar": 26
+    "cafe": 24,
+    "food": 44,
+    "bar": 29
    }
   },
   {
@@ -428,19 +428,19 @@
    "file": "data/map/n1nesasz.json",
    "updatedAt": "2026-12-02",
    "counts": {
-    "cafe": 41,
+    "cafe": 42,
     "food": 73,
-    "bar": 29
+    "bar": 30
    }
   },
   {
    "school": "강원대학교",
    "file": "data/map/nlzhvsh.json",
-   "updatedAt": "2026-12-01",
+   "updatedAt": "2026-12-02",
    "counts": {
-    "cafe": 16,
-    "food": 26,
-    "bar": 15
+    "cafe": 24,
+    "food": 47,
+    "bar": 26
    }
   },
   {

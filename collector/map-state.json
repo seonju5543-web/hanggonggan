@@ -174,11 +174,12 @@
   "경기대학교": {
    "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 40,
-    "food": 36,
-    "bar": 19
+    "cafe": 52,
+    "food": 80,
+    "bar": 40
    },
-   "zones": 1
+   "zones": 3,
+   "v": 2
   },
   "계명대학교": {
    "checkedAt": "2026-12-02",
@@ -223,11 +224,12 @@
   "한국방송통신대학교": {
    "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 21,
-    "food": 55,
-    "bar": 26
+    "cafe": 24,
+    "food": 44,
+    "bar": 29
    },
-   "zones": 5
+   "zones": 4,
+   "v": 2
   },
   "경북대학교": {
    "checkedAt": "2026-12-02",
@@ -292,20 +294,22 @@
   "부경대학교": {
    "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 41,
+    "cafe": 42,
     "food": 73,
-    "bar": 29
+    "bar": 30
    },
-   "zones": 3
+   "zones": 4,
+   "v": 2
   },
   "강원대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-02",
    "counts": {
-    "cafe": 16,
-    "food": 26,
-    "bar": 15
+    "cafe": 24,
+    "food": 47,
+    "bar": 26
    },
-   "zones": 3
+   "zones": 3,
+   "v": 2
   },
   "성신여자대학교": {
    "checkedAt": "2026-12-02",
@@ -344,7 +348,9 @@
     "food": 47,
     "bar": 30
    },
-   "zones": 3
+   "zones": 3,
+   "triedAt": "2026-12-02",
+   "why": "줄어듦 112→16"
   },
   "경희대학교": {
    "checkedAt": "2026-12-02",
