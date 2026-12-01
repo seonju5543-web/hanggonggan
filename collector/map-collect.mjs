@@ -32,7 +32,8 @@ const GATE_NEAR_M = 400;      // 이 안이면 「정문 앞」
 const ZONE_NEAR_M = 900;      // 역에서 이 안이면 그 역 구역
 const PER_CAT_CANDIDATES = 80;   // KEEP(80)만큼 — 하위 칩으로 좁혀도 남게(11-30 · 12-01 「정보 더 수집」)
 const DONG_ANCHORS = 2;          // 첫 검색에서 가게가 많이 나온 동네 이름 몇 개로 한 번 더 찾는다(12-01)
-const BLOG_N = 50, CAFE_N = 30;  // 가게마다 읽는 리뷰 글 수(12-01 30·20 → 50·30 · 근거가 늘면 꼬리표도 는다)
+const BLOG_N = 50;               // 가게마다 읽는 블로그 글 수(12-01 30 → 50 · 근거가 늘면 꼬리표도 는다)
+const CAFE_N = 30;               // 가게마다 읽는 카페 글 수(12-01 20 → 30)
 /* 모으는 규칙의 판 — 바꾸면 날짜(refreshDays)를 기다리지 않고 판이 다른 학교부터 다시 모은다 */
 export const COLLECT_V = 2;
 const STATIONS_MAX = 6;
