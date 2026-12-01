@@ -30,9 +30,13 @@ export const SEARCH_BASE = process.env.MAP_SEARCH_BASE || 'https://naverapihub.a
 const NOTE = '학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.';
 const GATE_NEAR_M = 400;      // 이 안이면 「정문 앞」
 const ZONE_NEAR_M = 900;      // 역에서 이 안이면 그 역 구역
-const PER_CAT_CANDIDATES = 50;   // KEEP(50)만큼 — 하위 칩으로 좁혀도 남게(11-30)
+const PER_CAT_CANDIDATES = 80;   // KEEP(80)만큼 — 하위 칩으로 좁혀도 남게(11-30 · 12-01 「정보 더 수집」)
+const DONG_ANCHORS = 2;          // 첫 검색에서 가게가 많이 나온 동네 이름 몇 개로 한 번 더 찾는다(12-01)
+const BLOG_N = 50, CAFE_N = 30;  // 가게마다 읽는 리뷰 글 수(12-01 30·20 → 50·30 · 근거가 늘면 꼬리표도 는다)
+/* 모으는 규칙의 판 — 바꾸면 날짜(refreshDays)를 기다리지 않고 판이 다른 학교부터 다시 모은다 */
+export const COLLECT_V = 2;
 const STATIONS_MAX = 6;
-const ANCHORS_MAX = 3;        // 지역 검색에 붙이는 역 이름 수(학교 이름 + 역 셋)
+const ANCHORS_MAX = 4;        // 지역 검색에 붙이는 역 이름 수(학교 이름 + 역 넷 · 12-01 셋 → 넷)
 
 /* ── 순수 함수 ──────────────────────────────────────────────────────── */
 /** 지역 검색 좌표 — 지금 API 는 WGS84 × 1e7 정수 글자("1270621767"). 옛 카텍 좌표나 국내 밖이면 null(지어 붙이지 않는다) */
@@ -147,19 +151,32 @@ export function buildSchoolFile({ school, today, gate, zones, cats }) {
 }
 
 /* ── 검색 ──────────────────────────────────────────────────────────── */
+/* 여러 개를 n 개씩 나란히 — 검색 한 번이 0.85초 걸려(11-30 실행 기록 390번 5분 반) 차례로 하면 학교 하나에 10분이 넘는다(12-01).
+   시작 간격은 makeSearch 가 잡는다(초당 10번 아래) — 나란히 해도 네이버 한도를 넘지 않는다 */
+export const SEARCH_PARALLEL = 4;
+export async function inPool(items, n, fn) {
+  const out = new Array(items.length);
+  let i = 0;
+  const worker = async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); } };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(n, items.length)) }, worker));
+  return out;
+}
 function makeSearch({ keys, fetchImpl, stats, max, log, gapMs = 110 }) {
-  let last = 0;
+  let next = 0;   // 다음 검색을 시작해도 되는 때 — 나란히 부르는 쪽이 자리를 하나씩 예약한다(시작 간격 gapMs 이상)
   return async function search(kind, query, params = {}) {
     if (stats.calls >= max) throw new Error('검색 상한');
-    const gap = gapMs - (Date.now() - last);
-    if (gap > 0) await new Promise((r) => setTimeout(r, gap));
-    last = Date.now();
+    const at = Math.max(Date.now(), next);
+    next = at + gapMs;
+    if (at > Date.now()) await new Promise((r) => setTimeout(r, at - Date.now()));
     stats.calls += 1;
     stats.byKind[kind] = stats.byKind[kind] || { ok: 0, fail: 0, last: '' };
     const qs = new URLSearchParams({ query, ...params }).toString();
     try {
-      const res = await fetchImpl(`${SEARCH_BASE}${kind}?${qs}`, {
+      const ask = () => fetchImpl(`${SEARCH_BASE}${kind}?${qs}`, {
         headers: { 'X-NCP-APIGW-API-KEY-ID': keys.id, 'X-NCP-APIGW-API-KEY': keys.secret }, signal: AbortSignal.timeout(12000) });
+      let res = await ask();
+      /* 「너무 자주」(429)면 잠깐 쉬고 한 번만 다시 — 나란히 묻다 잠깐 몰릴 때 · 두 번째도 막히면 실패로 센다 */
+      if (res.status === 429) { await new Promise((r) => setTimeout(r, 1500)); res = await ask(); }
       if (!res.ok) throw new Error(`응답 ${res.status}`);
       const json = await res.json();
       stats.byKind[kind].ok += 1;
@@ -173,6 +190,14 @@ function makeSearch({ keys, fetchImpl, stats, max, log, gapMs = 110 }) {
   };
 }
 
+/** 새 결과가 지난 것의 60% 미만이면 덮지 않는다 */
+export function shrankTooMuch(oldTotal, newTotal) { return oldTotal > 0 && newTotal < oldTotal * 0.6; }
+/** 첫 검색 후보들의 주소에서 많이 나온 동 이름 n 개 — 이미 검색어로 쓴 이름은 뺀다 */
+export function extraDongs(cands, used = [], n = DONG_ANCHORS) {
+  const count = new Map();
+  for (const c of cands || []) { const d = dongOf(c.address); if (d && !used.includes(d)) count.set(d, (count.get(d) || 0) + 1); }
+  return [...count.entries()].filter(([, k]) => k >= 2).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, n).map(([d]) => d);
+}
 async function collectSchool(school, { search, cfg, today, log, can = { blog: true, cafe: true, web: false }, prevGate = null }) {
   const names = searchNames(school, cfg.alias || {});
   const head = names[0];
@@ -217,16 +242,21 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
   const candByCat = {};
   for (const c of MP.CATS) {
     const seen = new Map();
-    for (const a of anchors) for (const q of c.queries) {
-      const j = await search('local', `${a} ${q}`, { display: 5, sort: 'comment' });
-      for (const it of (j && j.items) || []) {
-        diag.raw += 1;
-        const cand = localToCandidate(it, gate, c.key, radius, diag);
-        if (!cand) continue;
-        const had = seen.get(cand.key);
-        if (had) had.hits += 1; else seen.set(cand.key, { ...cand, hits: 1 });
+    const take = async (a) => {
+      const got = await inPool(c.queries, SEARCH_PARALLEL, (q) => search('local', `${a} ${q}`, { display: 5, sort: 'comment' }));
+      for (const j of got) {   // 받은 차례는 검색어 차례 그대로(나란히 받아도 결과가 흔들리지 않게)
+        for (const it of (j && j.items) || []) {
+          diag.raw += 1;
+          const cand = localToCandidate(it, gate, c.key, radius, diag);
+          if (!cand) continue;
+          const had = seen.get(cand.key);
+          if (had) had.hits += 1; else seen.set(cand.key, { ...cand, hits: 1 });
+        }
       }
-    }
+    };
+    for (const a of anchors) await take(a);
+    /* 가게가 실제로 몰린 동네 — 첫 검색에서 나온 가게 주소의 동 이름 중 많은 것(검색어에 없던 것만) · 지역 검색이 5곳뿐이라 길을 하나 더 낸다(12-01) */
+    for (const d of extraDongs([...seen.values()], anchors, DONG_ANCHORS)) await take(d);
     candByCat[c.key] = [...seen.values()].sort((x, y) => y.hits - x.hits || x.dist - y.dist).slice(0, PER_CAT_CANDIDATES);
   }
   if (MP.CATS.every((c) => !candByCat[c.key].length)) {
@@ -239,14 +269,17 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
     if (revCache.has(cand.key)) return revCache.get(cand.key);
     const q = `${cand.name} ${dongOf(cand.address)}`.trim();
     /* 리뷰 글 — 블로그 검색이 막힌 열쇠면(NAVER API HUB 검색 목록에 블로그가 없다는 안내 · 11-30) 웹문서 검색으로 대신 받는다(블로그 글도 섞여 나온다) */
-    const b = can.blog ? await search('blog', q, { display: 30, sort: 'sim' }) : null;
-    const w = !can.blog && can.web ? await search('webkr', q, { display: 30 }) : null;
-    const cf = can.cafe ? await search('cafearticle', q, { display: 20, sort: 'sim' }) : null;
+    const b = can.blog ? await search('blog', q, { display: BLOG_N, sort: 'sim' }) : null;
+    const w = !can.blog && can.web ? await search('webkr', q, { display: BLOG_N }) : null;
+    const cf = can.cafe ? await search('cafearticle', q, { display: CAFE_N, sort: 'sim' }) : null;
     const rev = { blogTotal: (b && b.total) || (w && w.total) || 0, cafeTotal: (cf && cf.total) || 0,
       blogPosts: b ? toPosts(b, '블로그') : toPosts(w, '웹문서'), cafePosts: toPosts(cf, '카페') };
     revCache.set(cand.key, rev);
     return rev;
   };
+  /* 리뷰 글은 가게마다 나란히 먼저 받아 둔다(같은 가게는 한 번 — revCache) */
+  const uniq = [...new Map(MP.CATS.flatMap((c) => candByCat[c.key]).map((x) => [x.key, x])).values()];
+  await inPool(uniq, SEARCH_PARALLEL, reviewsOf);
   const cats = {};
   for (const c of MP.CATS) {
     const rows = [];
@@ -282,7 +315,8 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   const pool = [...first, ...base.filter((s) => !first.includes(s))];   // 먼저 볼 학교(시범교)부터 — 같은 날짜면 이 차례(정렬은 안정적)
   const daysAgo = (d) => (d ? Math.floor((Date.parse(today) - Date.parse(d)) / 86400000) : Infinity);
   const targets = only ? pool.filter((s) => s === only || s.includes(only))
-    : pool.filter((s) => all || daysAgo((state.schools[s] || {}).checkedAt) >= (cfg.refreshDays || 7))
+    : pool.filter((s) => all || ((state.schools[s] || {}).triedAt !== today   // 오늘 이미 해 보고 못 쓴 학교(0곳·줄어듦)는 다음 날에 — 같은 날 실행마다 다시 두드리지 않는다
+        && ((state.schools[s] || {}).v !== COLLECT_V || daysAgo((state.schools[s] || {}).checkedAt) >= (cfg.refreshDays || 7))))
       .sort((a, b) => daysAgo((state.schools[b] || {}).checkedAt) - daysAgo((state.schools[a] || {}).checkedAt));
   const stats = { calls: 0, byKind: {} };
   const search = makeSearch({ keys, fetchImpl, stats, max: cfg.searchMax || 6000, log, gapMs: env.MAP_SEARCH_GAP_MS != null ? Number(env.MAP_SEARCH_GAP_MS) : 110 });
@@ -318,9 +352,17 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
       continue;
     }
     const rel = mapFileFor(school);
+    /* 줄어든 결과로 덮지 않는다 — 지난 파일보다 가게가 40% 넘게 적으면(검색 상한·일시 실패) 옛 파일을 두고 다음에 다시(12-01 「정보 더 수집」) */
+    const old = readJ(rel, null);
+    const oldTotal = old && old.counts ? MP.CATS.reduce((sum, c) => sum + (old.counts[c.key] || 0), 0) : 0;
+    if (shrankTooMuch(oldTotal, total)) {
+      rows.push(`| ${school} | ⚠️ ${total}곳 — 지난 ${oldTotal}곳보다 많이 적어 옛 파일 그대로(다음 실행에 다시) |  |`);
+      state.schools[school] = { ...(state.schools[school] || {}), triedAt: today, why: `줄어듦 ${oldTotal}→${total}` };
+      continue;
+    }
     if (!dry) { fs.mkdirSync(path.dirname(P(rel)), { recursive: true }); fs.writeFileSync(P(rel), JSON.stringify(f, null, 1) + '\n'); }
     wrote.push(rel);
-    state.schools[school] = { checkedAt: today, counts: f.counts, zones: f.zones.length };
+    state.schools[school] = { checkedAt: today, counts: f.counts, zones: f.zones.length, v: COLLECT_V };
     const top = MP.CATS.map((c) => `${c.label} ${f.counts[c.key]}곳(꼬리표 있는 곳 ${(f.cats[c.key] || []).filter((p) => p.tags.some((t) => !t.note)).length})`).join(' · ');
     rows.push(`| ${school} | ✅ ${top} | 구역 ${f.zones.length} |`);
   }

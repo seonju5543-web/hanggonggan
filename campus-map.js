@@ -60,7 +60,7 @@ function renderHomeMap() { if (state.profile) loadMapIfSchoolChanged(); }
 /* 가게 카드 — 공고 카드와 한 벌(cardShellHtml). 윗줄: 갈래 칩 · 구역 · 순위(상위 10곳) / 이름 / 아랫줄: 특징 꼬리표 · 정문 거리 */
 function mapCardHtml(pl, cat, rank) {
   const label = (MapPlaces.CAT_BY_KEY[cat] || {}).label || '';
-  const tags = (pl.tags || []).filter((t) => !t.note).slice(0, 3).map((t) => t.t);
+  const tags = MapPlaces.cardTags(pl.tags).slice(0, 3).map((t) => t.t);   // 알림용 꼬리표(친절·주차·반려동물)는 뒤로
   return cardShellHtml({
     attrs: `type="button" data-map-place="${esc(pl.id)}"`,
     chip: `<span class="badge badge-kind">${esc(label)}</span>`,
@@ -274,7 +274,7 @@ function mapSendToFrame(focus) {
 
 /* 가게 시트 — 절 차례 고정: 재학생 의견 → 리뷰에서 모은 특징 → 기본 정보 */
 function mapPlaceSheetHtml(pl) {
-  const pros = (pl.tags || []).filter((t) => !t.note);
+  const pros = MapPlaces.cardTags(pl.tags);
   const notes = (pl.tags || []).filter((t) => t.note);
   const rc = MapPlaces.reviewCount(pl);
   const tagRow = (t) => {
@@ -286,6 +286,9 @@ function mapPlaceSheetHtml(pl) {
   const dong = (/\s(\S+?(?:동|\d+가|읍|면))(?:\s|\d|$)/.exec(' ' + (pl.address || '')) || [])[1] || '';
   const naver = `https://map.naver.com/p/search/${encodeURIComponent((pl.name + ' ' + dong).trim())}`;
   const tel = String(pl.tel || '').replace(/[^\d-]/g, '');
+  /* 가게가 네이버에 스스로 등록한 링크(홈페이지·인스타 등 · 지역 검색 link 칸 그대로) — 네이버 지도 주소면 아래 단추와 겹쳐 뺀다(12-01) */
+  const home0 = safeUrl(pl.link || '');
+  const home = home0 && !/^https?:\/\/(m\.)?(map|place|naver)\.(naver\.com|me)/.test(home0) ? home0 : '';
   return `
     <div class="sheet-handle"></div>
     <div class="sheet-body">
@@ -306,6 +309,7 @@ function mapPlaceSheetHtml(pl) {
         ${pl.address ? `<p class="map-info">${esc(pl.address)}</p>` : ''}
         ${pl.category ? `<p class="map-info">${esc(pl.category)}</p>` : ''}
         ${tel ? `<p class="map-info"><a href="tel:${esc(tel)}">${esc(pl.tel)}</a></p>` : ''}
+        ${home ? `<p class="map-info"><a href="${esc(home)}" target="_blank" rel="noopener">가게가 올린 링크 ↗</a></p>` : ''}
         <a class="btn btn-ghost map-naver" href="${esc(naver)}" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>
       </section>
     </div>`;

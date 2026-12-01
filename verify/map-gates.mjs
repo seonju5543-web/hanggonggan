@@ -181,7 +181,6 @@ export async function runMapGates(eq) {
   const noGate = async (url) => { const u = new URL(url); if (u.pathname.endsWith('/local') && u.searchParams.get('query') === '홍익대학교') return { ok: true, json: async () => ({ items: [] }) }; return fakeFetch(url); };
   const rg = await R.runMap({ root: tmp, today: '2026-12-20', all: true, fetchImpl: noGate, env, log: () => {} });
   eq('  정문 검색이 비어도 지난 파일의 정문으로 다시 모은다', [rg.wrote, JSON.parse(fs.readFileSync(path.join(tmp, rel), 'utf8')).gate.name], [[rel], '홍익대학교']);
-  fs.rmSync(tmp, { recursive: true, force: true });
 
   /* ⑧ 앱·지도 페이지 연결 */
   const html = read('index.html'), sw = read('sw.js'), cm = read('campus-map.js'), mh = read('map.html'), app = require('./app-source.cjs').appSource();
@@ -220,6 +219,51 @@ export async function runMapGates(eq) {
     eq('  지도를 못 띄우면(인증 실패·스크립트 못 받음) 빈 칸 대신 알리고 목록을 올린다', [/d\.type === 'error'\) mapFrameFailed\(true\)/.test(cm2), /mapSetSnap\('half'\)/.test(cm2.slice(cm2.indexOf('function mapFrameFailed'))), /type: 'error'/.test(mf)], [true, true, true]);
     eq('  이름표는 겹치지 않을 때만 붙인다', [/labeled\[c\.lead\.id\]/.test(mf), /taken\.some/.test(mf)], [true, true]);
     eq('  map.html 의 meta CSP 에 frame-ancestors 가 없다(meta 에선 무시되고 콘솔 오류만 낸다)', /frame-ancestors/.test(mh2.replace(/<!--[\s\S]*?-->/g, '')), false);
+  }
+  { /* 12-01 「정보 더 수집해서 더 많은 정보들이 뜨게」 — 가게 수·꼬리표를 늘리되 근거 규칙은 그대로 */
+    const t2 = (txt, cat) => MP.extractTags([{ url: 'a', title: '', text: txt }, { url: 'b', title: '', text: txt }], cat).map((x) => x.id);
+    eq('  새 꼬리표 — 친절·주차·반려동물·뷰·분위기 · 「불친절」「주차 불가」는 거꾸로 안 붙는다 · 「리뷰」는 뷰가 아니다',
+      [t2('사장님이 친절하세요', 'cafe'), t2('직원이 불친절했다', 'cafe'), t2('주차장이 있어 편했다', 'food'), t2('주차는 불가해요', 'food'), t2('애견 동반 가능해요', 'cafe'), t2('리뷰 보고 갔어요', 'bar'), t2('루프탑 야경', 'bar'), t2('분위기 좋은 술집', 'bar')],
+      [['kind'], [], ['parking'], [], ['pet'], [], ['view'], ['mood']]);
+    const one = MP.extractTags([{ url: 'a', title: '', text: '정말 친절해요' }], 'cafe');
+    eq('  새 꼬리표도 글 한 건으로는 안 붙는다', one, []);
+    const sc = (tags) => MP.scorePlace({ reviews: {}, tags, dist: 100 }, { cat: 'cafe', asOf: '2026-12-01', popRank: 0.5 }).parts.fit;
+    eq('  알림용(친절·주차·반려동물)은 순위 점수에 안 든다 · 카드·요약에선 뒤로', [sc([{ id: 'kind', n: 9 }, { id: 'parking', n: 5 }, { id: 'pet', n: 3 }]), sc([{ id: 'study', n: 2 }]) > 0,
+      MP.cardTags([{ id: 'kind', n: 9 }, { id: 'wait', n: 5, note: true }, { id: 'study', n: 2 }]).map((t) => t.id), /^공부하기 좋고/.test(MP.summarize([{ id: 'kind', n: 9 }, { id: 'study', n: 2 }]))],
+      [0, true, ['study', 'kind'], true]);
+    eq('  갈래마다 검색어 12개 이상(지역 검색은 한 번에 5곳뿐) · 파일에 남기는 수 80', [MP.CATS.every((c) => c.queries.length >= 12 && new Set(c.queries).size === c.queries.length), MP.KEEP], [true, 80]);
+    eq('  가게가 몰린 동네 이름으로 한 번 더 — 두 곳 이상 나온 동만 · 이미 쓴 이름은 빼고 많은 순',
+      R.extraDongs([{ address: '서울 마포구 서교동 1' }, { address: '서울 마포구 서교동 2' }, { address: '서울 마포구 동교동 3' }, { address: '서울 마포구 동교동 4' }, { address: '서울 마포구 동교동 5' }, { address: '서울 마포구 합정동 6' }], ['서교동']), ['동교동']);
+    eq('  줄어든 결과로 덮지 않는다(60% 미만) · 처음 파일은 그대로 쓴다', [R.shrankTooMuch(100, 59), R.shrankTooMuch(100, 60), R.shrankTooMuch(0, 3)], [true, false, false]);
+    /* 규칙 판(COLLECT_V)이 바뀌면 날짜를 기다리지 않고 다시 모은다 · 같은 판이면 이레 동안 쉰다 */
+    const stP = path.join(tmp, 'collector/map-state.json');
+    const st = JSON.parse(fs.readFileSync(stP, 'utf8'));
+    st.schools['홍익대학교'] = { ...st.schools['홍익대학교'], checkedAt: '2026-12-20', v: R.COLLECT_V - 1 };
+    fs.writeFileSync(stP, JSON.stringify(st));
+    const rv = await R.runMap({ root: tmp, today: '2026-12-21', fetchImpl: fakeFetch, env, log: () => {} });
+    const rv2 = await R.runMap({ root: tmp, today: '2026-12-22', fetchImpl: fakeFetch, env, log: () => {} });
+    eq('  규칙 판이 다르면 하루 만에도 다시 모으고 판을 적는다 · 같은 판이면 쉰다', [rv.wrote.length, JSON.parse(fs.readFileSync(stP, 'utf8')).schools['홍익대학교'].v, rv2.wrote.length], [1, R.COLLECT_V, 0]);
+    const keep = fs.readFileSync(path.join(tmp, rel), 'utf8');
+    const tiny = async (url) => { const u = new URL(url); const kind = u.pathname.split('/').pop(); const qy = u.searchParams.get('query');
+      if (kind === 'local' && qy !== '홍익대학교' && !/지하철/.test(qy)) return { ok: true, json: async () => ({ items: [shops[0]] }) };
+      return fakeFetch(url); };
+    const rs = await R.runMap({ root: tmp, today: '2026-12-30', all: true, fetchImpl: tiny, env, log: () => {} });
+    if (process.env.MAP_GATE_DEBUG) console.log(rs.report.join('\n'), keep.length);
+    eq('  다시 모았는데 크게 줄었으면 옛 파일 그대로 · 리포트에 적는다', [fs.readFileSync(path.join(tmp, rel), 'utf8') === keep, /옛 파일 그대로/.test(rs.report.join('\n'))], [true, true]);
+    const st3 = JSON.parse(fs.readFileSync(stP, 'utf8'));
+    st3.schools['홍익대학교'].v = R.COLLECT_V - 1; st3.schools['홍익대학교'].triedAt = '2027-01-05';
+    fs.writeFileSync(stP, JSON.stringify(st3));
+    let asked = 0;
+    const count = async (url) => { asked += 1; return fakeFetch(url); };
+    await R.runMap({ root: tmp, today: '2027-01-05', fetchImpl: count, env, log: () => {} });
+    const sameDay = asked;
+    await R.runMap({ root: tmp, today: '2027-01-06', fetchImpl: count, env, log: () => {} });
+    eq('  오늘 해 보고 못 쓴 학교는 같은 날 다시 두드리지 않는다 · 다음 날엔 다시', [sameDay <= 4, asked - sameDay > 4], [true, true]);
+    /* 나란히 묻기 — 결과 차례는 넣은 차례 그대로 · 동시에 n 개까지만 · 시작 간격은 makeSearch 가 지킨다 */
+    let live = 0, peak = 0;
+    const po = await R.inPool([5, 1, 3, 2, 4], 2, async (x) => { live += 1; peak = Math.max(peak, live); await new Promise((r) => setTimeout(r, x * 3)); live -= 1; return x * 10; });
+    eq('  나란히 묻기: 차례 그대로 · 동시에 n 개까지만 · 4개(초당 10번 아래 — 시작 간격 110ms)', [po, peak, R.SEARCH_PARALLEL], [[50, 10, 30, 20, 40], 2, 4]);
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
   eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /return mapEnabled\(\) && /.test(cm)], [true, true, true]);
