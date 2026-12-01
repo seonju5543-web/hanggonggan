@@ -210,7 +210,16 @@ export async function runMapGates(eq) {
   { /* 12-01 지시 — 지도 위엔 순위가 없다(네이버처럼 겹친 곳은 숫자만 · 한 곳은 같은 핀) · 순위는 목록·시트에만 */
     const mf = read('map-frame.js');
     const body = mf.slice(mf.indexOf('function render()'), mf.indexOf('function place('));
-    eq('  지도 표식에 순위 글자가 없다 · 묶음은 숫자만 · 한 곳은 같은 핀', [/lead\.rank|String\([^)]*rank/.test(body), /members\.length \+ '곳'\)|String\(n\) \+/.test(body), /el\('clu'[^;]*String\(n\)\)/.test(body), /lead\.top/.test(body), /el\('pin'/.test(body)], [false, false, true, false, true]);
+    eq('  지도 표식에 순위 글자가 없다 · 묶음은 숫자만 · 한 곳은 같은 핀', [/el\([^;]*rank|String\([^)]*rank|textContent[^;]*rank/.test(body), /members\.length \+ '곳'\)|String\(n\) \+/.test(body), /el\('clu'[^;]*String\(n\)\)/.test(body), /lead\.top/.test(body), /el\('pin'/.test(body)], [false, false, true, false, true]);
+  }
+  { /* 12-01 「저 기능에서 오류 나는 부분」 — 진짜 브라우저 + 가짜 네이버 스크립트로 눌러 보고 찾은 넷 */
+    const mf = read('map-frame.js'), cm2 = read('campus-map.js'), mh2 = read('map.html');
+    const opener = cm2.slice(cm2.indexOf('function openMapPlace('), cm2.indexOf('/* 누름'));
+    eq('  카드를 눌러도 확대해 둔 지도가 처음 자리로 튀지 않는다(keepView 를 먼저)', /keepView = true;[\s\S]*mapSendToFrame\(id\)/.test(opener), true);
+    eq('  지도 쪽은 keepView + 한 곳이면 화면 밖일 때만 옮긴다', /if \(d\.keepView\)[\s\S]*hasLatLng/.test(mf), true);
+    eq('  지도를 못 띄우면(인증 실패·스크립트 못 받음) 빈 칸 대신 알리고 목록을 올린다', [/d\.type === 'error'\) mapFrameFailed\(true\)/.test(cm2), /mapSetSnap\('half'\)/.test(cm2.slice(cm2.indexOf('function mapFrameFailed'))), /type: 'error'/.test(mf)], [true, true, true]);
+    eq('  이름표는 겹치지 않을 때만 붙인다', [/labeled\[c\.lead\.id\]/.test(mf), /taken\.some/.test(mf)], [true, true]);
+    eq('  map.html 의 meta CSP 에 frame-ancestors 가 없다(meta 에선 무시되고 콘솔 오류만 낸다)', /frame-ancestors/.test(mh2.replace(/<!--[\s\S]*?-->/g, '')), false);
   }
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
   eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /return mapEnabled\(\) && /.test(cm)], [true, true, true]);

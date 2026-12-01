@@ -317,7 +317,8 @@ function openMapPlace(id) {
   $('#detail-sheet').innerHTML = mapPlaceSheetHtml(pl);
   sheetBack = null;            // 내리면 닫힌다 — 지도 화면이 그대로 밑에 있다
   openSheetShell(0);
-  mapSendToFrame(id);          // 지도에서 그 핀을 크게
+  mapView.keepView = true;     // 확대해 둔 지도를 처음 자리로 되돌리지 않는다(12-01 고침 — 카드를 누르면 지도가 튀었다)
+  mapSendToFrame(id);          // 지도에서 그 핀을 빨갛게(화면 밖이면 그쪽으로 옮긴다)
 }
 
 /* 누름 — 지도 화면 안은 한 곳에서(판·칩은 다시 그려지므로 문서에 위임) */
@@ -360,13 +361,24 @@ document.addEventListener('change', (e) => {
   mapSendToFrame();
 });
 
+function mapFrameFailed(on) {
+  const stage = document.querySelector('#map-view .map-stage');
+  if (!stage) return;
+  let note = stage.querySelector('.map-fail');
+  if (!on) { if (note) note.remove(); return; }
+  if (!note) { note = document.createElement('p'); note.className = 'map-fail'; note.textContent = '지도를 불러오지 못했어요 · 가게 목록은 아래에서 볼 수 있어요'; stage.appendChild(note); }
+  if (mapView.snap === 'peek') mapSetSnap('half');
+}
+
 /* 지도에서 온 말 — 같은 출처(map.html)만 믿는다 */
 window.addEventListener('message', (e) => {
   if (e.origin !== MAP_FRAME_ORIGIN) return;
   const fr = document.getElementById('map-frame');
   if (!fr || e.source !== fr.contentWindow) return;
   const d = e.data || {};
-  if (d.type === 'ready') mapSendToFrame();
+  if (d.type === 'ready') { mapFrameFailed(false); mapSendToFrame(); }
+  /* 지도를 못 띄웠다(네이버 인증 실패·스크립트를 못 받음) — 빈 회색 칸으로 두지 않고 알리고 목록을 올린다(12-01 고침) */
+  else if (d.type === 'error') mapFrameFailed(true);
   /* 핀·묶음을 누르면 그 자리 가게 목록을 아래 판에(네이버 지도처럼 · 11-30 지시) — 시트를 바로 열지 않는다. 카드를 누르면 가게 시트 */
   else if (d.type === 'pick') {
     const known = new Set(mapPlaces(mapView.cat).map((p) => p.id));

@@ -33,6 +33,18 @@
       return { id: p.id, x: q.x, y: q.y, rank: p.rank, top: p.top, p: p };
     });
     var clusters = (window.MapPlaces && MapPlaces.clusterPoints) ? MapPlaces.clusterPoints(pts, CLUSTER_PX) : pts.map(function (q) { return { lead: q, members: [q] }; });
+    /* 이름표는 겹치지 않을 때만(네이버 지도처럼) — 순위 차례로 자리를 잡고, 앞서 잡은 이름표·다른 핀과 겹치면 그 핀은 이름 없이 */
+    var boxes = clusters.map(function (c) { var n = c.members.length, r = n > 1 ? 19 : 12; return { x: c.lead.x - r, y: c.lead.y - (n > 1 ? r : 30), w: r * 2, h: n > 1 ? r * 2 : 30 }; });
+    var hit = function (a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; };
+    var oneFocus = focus.length === 1 ? focus[0] : null, labeled = {}, taken = [];
+    clusters.map(function (c, i) { return { c: c, i: i }; })
+      .filter(function (o) { return o.c.members.length === 1 && (zoom >= LABEL_ZOOM || o.c.lead.id === oneFocus); })
+      .sort(function (a, b) { return (a.c.lead.id === oneFocus ? -1 : 0) - (b.c.lead.id === oneFocus ? -1 : 0) || (a.c.lead.rank || 1e9) - (b.c.lead.rank || 1e9); })
+      .forEach(function (o) {
+        var L = o.c.lead, box = { x: L.x + 13, y: L.y - 30, w: String(L.p.name || '').length * 12.5 + 6, h: 17 };
+        if (taken.some(function (t) { return hit(t, box); }) || boxes.some(function (b, j) { return j !== o.i && hit(b, box); })) return;
+        taken.push(box); labeled[L.id] = true;
+      });
     clusters.forEach(function (c) {
       var lead = c.lead.p, pos = new N.LatLng(lead.lat, lead.lng);
       var ids = c.members.map(function (m) { return m.id; });
@@ -46,7 +58,7 @@
       } else {
         node = el('pin' + (sel ? ' is-sel' : ''));
         node.appendChild(el('pin-head'));
-        if (zoom >= LABEL_ZOOM || sel) node.appendChild(el('pin-name', lead.name));
+        if (labeled[c.lead.id]) node.appendChild(el('pin-name', lead.name));
         w = 24; h = 30; ax = 12; ay = 30; z = sel ? 400 : 100;
       }
       node.style.width = w + 'px'; node.style.height = h + 'px';
@@ -73,7 +85,14 @@
       gateMarker = new N.Marker({ position: new N.LatLng(gate.lat, gate.lng), map: map, zIndex: 50,
         icon: { content: el('gate', '정문').outerHTML, anchor: new N.Point(18, 10) } });
     }
-    if (!d.keepView) {
+    if (d.keepView) {
+      /* 카드를 눌러 한 곳을 고르면 — 지도는 사용자가 맞춘 확대 그대로, 그 핀이 화면 밖일 때만 옮긴다 */
+      var one = (d.focus || []).length === 1 && (d.places || []).filter(function (p) { return p.id === d.focus[0] && p.lat != null; })[0];
+      if (one) {
+        var at = new N.LatLng(one.lat, one.lng), b = map.getBounds && map.getBounds();
+        if (!b || !b.hasLatLng || !b.hasLatLng(at)) { if (typeof map.panTo === 'function') map.panTo(at); else map.setCenter(at); }
+      }
+    } else {
       var bounds = null;
       (d.places || []).forEach(function (p) {
         if (!p.top || p.lat == null) return;

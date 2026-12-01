@@ -5561,6 +5561,7 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-chip.active { background: var(--text); color: var(--surface); }
 .map-chip.is-locked { color: var(--text-weak); }
 .map-stage { position: absolute; inset: 0; }
+.map-fail { position: absolute; left: var(--sp-4); right: var(--sp-4); top: calc(env(safe-area-inset-top, 0px) + 84px); margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius); background: var(--surface); color: var(--text-sub); font-size: var(--t-sm); box-shadow: var(--shadow-chip); text-align: center; }
 .map-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
 /* 아래 판 — 끌어 올리고 내리는 판(네이버 지도처럼 · 11-30 지시) · 높이는 위 칩 밑까지 고정, 단계는 translateY 로(campus-map.js mapSetSnap) · 목록은 높게(full)일 때만 굴러간다 */
 .map-panel { position: absolute; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top, 0px) + 72px); z-index: 2; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: 0 var(--sp-4); transform: translateY(100%); transition: transform 0.26s ease; will-change: transform; }
