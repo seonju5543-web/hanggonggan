@@ -39,7 +39,8 @@ export async function aiAsksGate(eq) {
   eq('  지시문이 긴 글 칸(write)을 말한다', /「write」/.test(A.askRules({ dorm: '기숙사 입사' })), true);
   /* 학생 화면에 '모름'류 글자가 없다(2026-11-02 개발자 결정 · 관문 「학생 화면에 '모름'류 글자가 없다」) — AI 가 쓴 질문·안내도 학생 화면에 그대로 나오므로 받는 쪽에서 거른다.
      낱말 표는 앱의 SAYS_UNKNOWN 과 같은 글자여야 한다(로봇은 app.js 를 못 불러와 사본을 둔다 — 여기서 견준다) */
-  const appSrcU = (await import('node:fs')).readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const { createRequire: crU } = await import('node:module');
+  const appSrcU = crU(import.meta.url)('./app-source.cjs').appSource(new URL('../', import.meta.url));   // app.js 는 떼어 낸 화면을 끼운 글자로 읽는다(appSource)
   const appPat = (appSrcU.match(/const SAYS_UNKNOWN = \/(.+)\/;/) || [])[1];
   eq('unknown-words — 낱말 표가 앱의 SAYS_UNKNOWN 과 글자까지 같다', A.SAYS_UNKNOWN && A.SAYS_UNKNOWN.source, appPat);
   eq('  질문 글에 그 낱말·「다른 공고에도」가 들면 그 질문은 버린다(멀쩡한 질문은 남는다)',
