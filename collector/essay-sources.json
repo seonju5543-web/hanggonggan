@@ -129,7 +129,7 @@
       "kind": "*",
       "note": "로봇이 스스로 찾음 — 지원서 자동 입력",
       "addedAt": "2026-09-05",
-      "strike": 6
+      "strike": 7
     },
     {
       "url": "https://brunch.co.kr/@icebergw/6",
@@ -241,6 +241,20 @@
       "kind": "*",
       "note": "로봇이 스스로 찾음 — 자기소개서 빌더",
       "addedAt": "2026-10-13",
+      "strike": 0
+    },
+    {
+      "url": "https://linkareer.com/activity/366330",
+      "kind": "*",
+      "note": "로봇이 스스로 찾음 — [협성문화재단] 2027 협성장학생 선발",
+      "addedAt": "2026-12-01",
+      "strike": 0
+    },
+    {
+      "url": "https://linkareer.com/stem-community/stem-career-mentor/6801510",
+      "kind": "*",
+      "note": "로봇이 스스로 찾음 — 01 자소서 글 완벽성 합격 ( 4 )",
+      "addedAt": "2026-12-01",
       "strike": 0
     }
   ],
@@ -364,12 +378,12 @@
     },
     {
       "url": "https://admit-lab.com/ko/%ED%95%84%EB%A6%BD-%EB%B0%94-%EB%B0%95%EC%82%AC-%28%EC%9E%85%ED%95%99-%EC%A0%84%EB%AC%B8%EA%B0%80%29/",
-      "seenAt": "2026-10-27",
+      "seenAt": "2026-12-01",
       "why": "규칙 0종"
     },
     {
       "url": "https://admit-lab.com/ko/%EB%B8%94%EB%A1%9C%EA%B7%B8/%EB%8C%80%ED%95%99%EC%9B%90-%EC%A7%84%ED%95%99-%EB%AA%A9%EC%A0%81%EC%84%9C/",
-      "seenAt": "2026-10-27",
+      "seenAt": "2026-12-01",
       "why": "규칙 0종"
     },
     {
