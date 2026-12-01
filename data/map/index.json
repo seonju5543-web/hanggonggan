@@ -226,21 +226,21 @@
   {
    "school": "국민대학교",
    "file": "data/map/n1tasrsl.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
-    "cafe": 24,
-    "food": 49,
-    "bar": 14
+    "cafe": 50,
+    "food": 80,
+    "bar": 37
    }
   },
   {
    "school": "숭실대학교",
    "file": "data/map/nmljo8t.json",
-   "updatedAt": "2026-11-30",
+   "updatedAt": "2026-12-01",
    "counts": {
-    "cafe": 19,
-    "food": 36,
-    "bar": 26
+    "cafe": 51,
+    "food": 80,
+    "bar": 49
    }
   },
   {
