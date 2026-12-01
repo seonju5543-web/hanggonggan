@@ -1,0 +1,41 @@
+/* 커뮤니티 눌러 보는 시안 — 맨 위 안내 띠 (앱의 style.css 뒤에 실린다 · 앱의 토큰을 쓴다)
+   띠 높이만큼 앱의 굴러가는 상자(.app)를 아래로 내린다. 시트·아래 탭은 앱 그대로다. */
+:root { --demo-bar-h: 36px; }
+
+#demo-bar {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; height: calc(var(--demo-bar-h) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--primary); color: #fff; z-index: 40;
+  font-size: var(--t-xs); letter-spacing: -0.01em;
+}
+.demo-bar-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.92; }
+.demo-bar-text b { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); font-weight: 700; }
+#demo-menu-btn {
+  flex: none; padding: 5px 11px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px;
+  background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+#demo-menu-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+#demo-menu {
+  position: fixed; top: calc(var(--demo-bar-h) + env(safe-area-inset-top, 0px) + 6px); left: 50%; transform: translateX(-50%);
+  width: calc(100% - 24px); max-width: 456px; z-index: 41;
+  display: flex; flex-direction: column; gap: 8px; padding: 14px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  box-shadow: 0 12px 32px rgba(18, 22, 31, 0.18);
+}
+#demo-menu[hidden] { display: none; }
+.demo-menu-title { margin: 0 0 2px; font-size: var(--t-sm); font-weight: 700; }
+#demo-menu button {
+  display: flex; flex-direction: column; gap: 2px; align-items: flex-start; width: 100%; padding: 11px 13px;
+  border: 1px solid var(--line); border-radius: var(--radius-xs); background: var(--bg); color: var(--text);
+  font: inherit; text-align: left; cursor: pointer;
+}
+#demo-menu button b { font-size: var(--t-sm); }
+#demo-menu button small { font-size: var(--t-xs); color: var(--text-sub); }
+#demo-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.demo-menu-note { margin: 2px 0 0; font-size: var(--t-xs); color: var(--text-weak); line-height: 1.5; }
+
+/* 앱 본문을 띠 아래로 — 위쪽 안전 영역은 시안 틀(:root 안쪽 여백)이 이미 내려 준다 */
+.app { margin-top: var(--demo-bar-h); height: calc(100vh - var(--demo-bar-h)); height: calc(100dvh - var(--demo-bar-h) - env(safe-area-inset-top, 0px)); }
