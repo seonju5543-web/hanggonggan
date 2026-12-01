@@ -236,11 +236,11 @@
   {
    "school": "숭실대학교",
    "file": "data/map/nmljo8t.json",
-   "updatedAt": "2026-12-01",
+   "updatedAt": "2026-11-30",
    "counts": {
-    "cafe": 51,
-    "food": 80,
-    "bar": 49
+    "cafe": 19,
+    "food": 36,
+    "bar": 26
    }
   },
   {

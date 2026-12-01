@@ -67,6 +67,8 @@ export function searchNames(school, alias = {}) {
   const a = alias[school];
   return [...new Set([a, short].filter(Boolean))];
 }
+/** 학교 안 건물·딸린 기관 이름인가 — 정문으로 쓰지 않는다(12-01 인하대·경기대·부경대 「교육대학원」 · 부산대 「법학전문대학원」 · 방송대 「별관」이 지난 정문으로 이어져 왔다) */
+export function isBuildingName(name) { return /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육|별관|분관/.test(String(name || '').replace(/\s+/g, '')); }
 /** 정문 고르기 — 지역 검색 「학교 이름」 결과 중 대학 분류 · 이름이 학교와 똑같은 곳이 먼저 ·
     「○○캠퍼스」는 학교 이름에 캠퍼스가 들어 있을 때만(11-30 상명대학교 → 천안캠퍼스를 집었다 · 본교는 서울) */
 export function pickGate(items, school, { allowCampus = false } = {}) {
@@ -75,7 +77,7 @@ export function pickGate(items, school, { allowCampus = false } = {}) {
   const want = String(school).replace(/\s+/g, '');
   const otherCampus = (it) => /캠퍼스/.test(title(it)) && !/캠퍼스/.test(want);
   /* 학교 안 건물·딸린 기관은 정문이 아니다(11-30 영남대 → 대구 시내 「영남대학교경영대학원」 · 계명대 → 대학원 건물) */
-  const building = (it) => /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육/.test(title(it));
+  const building = (it) => isBuildingName(title(it));
   return ok.find((it) => title(it) === want)
     || ok.find((it) => !otherCampus(it) && !building(it) && title(it).startsWith(want))
     || ok.find((it) => !otherCampus(it) && !building(it))
@@ -155,6 +157,9 @@ export function buildSchoolFile({ school, today, gate, zones, cats }) {
 /* 여러 개를 n 개씩 나란히 — 검색 한 번이 0.85초 걸려(11-30 실행 기록 390번 5분 반) 차례로 하면 학교 하나에 10분이 넘는다(12-01).
    시작 간격은 makeSearch 가 잡는다(초당 10번 아래) — 나란히 해도 네이버 한도를 넘지 않는다 */
 export const SEARCH_PARALLEL = 4;
+export const QUOTA_429_RUN = 12;   // 다시 물어도 429 가 이만큼 연달아면 하루 한도로 본다
+/** 한 학교에서 검색이 이만큼 실패했으면 그 학교 파일은 쓰지 않는다 — 리뷰 글을 못 받아 꼬리표가 빈 파일로 덮지 않게(12-01 숭실대: 맛집 80곳 중 꼬리표 1곳) */
+export function tooManyFails(calls, fails) { return fails > 5 && fails > calls * 0.02; }
 export async function inPool(items, n, fn) {
   const out = new Array(items.length);
   let i = 0;
@@ -163,9 +168,11 @@ export async function inPool(items, n, fn) {
   return out;
 }
 function makeSearch({ keys, fetchImpl, stats, max, log, gapMs = 110 }) {
+  let in429 = 0;  // 연달아 「너무 자주」(429) — 하루 무료 한도가 찬 것으로 보고 그 뒤로는 묻지 않는다(12-01 셋째 실행: 한도가 차서 1,140번이 헛걸음)
   let next = 0;   // 다음 검색을 시작해도 되는 때 — 나란히 부르는 쪽이 자리를 하나씩 예약한다(시작 간격 gapMs 이상)
   return async function search(kind, query, params = {}) {
     if (stats.calls >= max) throw new Error('검색 상한');
+    if (stats.blocked) return null;
     const at = Math.max(Date.now(), next);
     next = at + gapMs;
     if (at > Date.now()) await new Promise((r) => setTimeout(r, at - Date.now()));
@@ -178,6 +185,7 @@ function makeSearch({ keys, fetchImpl, stats, max, log, gapMs = 110 }) {
       let res = await ask();
       /* 「너무 자주」(429)면 잠깐 쉬고 한 번만 다시 — 나란히 묻다 잠깐 몰릴 때 · 두 번째도 막히면 실패로 센다 */
       if (res.status === 429) { await new Promise((r) => setTimeout(r, 1500)); res = await ask(); }
+      if (res.status === 429) { in429 += 1; if (in429 >= QUOTA_429_RUN) stats.blocked = true; } else in429 = 0;
       if (!res.ok) throw new Error(`응답 ${res.status}`);
       const json = await res.json();
       stats.byKind[kind].ok += 1;
@@ -212,7 +220,7 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
     /* 동네 이름은 지번 주소에서(도로명엔 동이 없을 때가 있다 · 11-30 동국대 경주) */
     if (hit) gate = { name: MP.clean(hit.title), address: MP.clean(hit.address || hit.roadAddress), ...toLatLng(hit.mapx, hit.mapy) };
     /* 못 찾으면 ① 지난번에 찾아 쓰던 정문 ② 그것도 없으면 건물 아닌 첫 캠퍼스 */
-    if (!gate && prevGate && prevGate.lat) gate = prevGate;
+    if (!gate && prevGate && prevGate.lat && !isBuildingName(prevGate.name)) gate = prevGate;   // 지난 정문이 건물이면 이어 쓰지 않는다
     if (!gate) {
       const hit2 = pickGate((j && j.items) || [], gq, { allowCampus: true });
       if (hit2) gate = { name: MP.clean(hit2.title), address: MP.clean(hit2.address || hit2.roadAddress), ...toLatLng(hit2.mapx, hit2.mapy) };
@@ -338,15 +346,24 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   for (const school of localOk ? targets : []) {
     /* 다음 학교를 시작해도 되나 — 앞 학교들에 실제로 걸린 시간의 1.3배가 남아 있어야(11-30 첫 실행: 학교당 약 3분 반 · 1분 반 여유로는 예산을 넘겼다) */
     const need = Math.max(90000, took.length ? 1.3 * took.reduce((a, b) => a + b, 0) / took.length : 0);
+    if (stats.blocked) { rows.push(`| ${school} | ⏭ 검색 하루 한도(429 연달아) — 다음 실행 |  |`); continue; }
     if (budget.expired() || !budget.hasRoom(need) || stats.calls >= (cfg.searchMax || 6000) - 300) { rows.push(`| ${school} | ⏭ 예산·상한 — 다음 실행 |  |`); continue; }
     log(`■ ${school}`);
     const t0 = Date.now();
+    const sumFail = () => Object.values(stats.byKind).reduce((a, v) => a + v.fail, 0);
+    const calls0 = stats.calls, fail0 = sumFail();
     let res;
     const prevGate = (readJ(mapFileFor(school), {}) || {}).gate || null;   // 지난 파일의 정문(이미 확인해 쓰던 것)
     try { res = await collectSchool(school, { search, cfg, today, log, can, prevGate }); } catch (e) { res = { why: String((e && e.message) || e).slice(0, 80) }; }
     took.push(Date.now() - t0);
     const f = res.file;
     const total = f ? MP.CATS.reduce((s, c) => s + f.counts[c.key], 0) : 0;
+    const failsHere = sumFail() - fail0;
+    if (f && total && tooManyFails(stats.calls - calls0, failsHere)) {
+      rows.push(`| ${school} | ⚠️ 검색 ${stats.calls - calls0}번 중 ${failsHere}번 실패 — 옛 파일 그대로(다음 실행에 다시) |  |`);
+      state.schools[school] = { ...(state.schools[school] || {}), triedAt: today, why: `검색 실패 ${failsHere}` };
+      continue;
+    }
     if (!f || !total) {
       rows.push(`| ${school} | ⚠️ 0곳 — ${res.why || '후보 없음'} (옛 파일 그대로) |  |`);
       state.schools[school] = { ...(state.schools[school] || {}), triedAt: today, why: res.why || '후보 없음' };
@@ -370,6 +387,7 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
   lines.push(`검색 ${stats.calls}번 · ${Object.entries(stats.byKind).map(([k, v]) => `${k} 성공 ${v.ok}/실패 ${v.fail}${v.fail ? ` (마지막: ${v.last})` : ''}`).join(' · ') || '없음'}`, '');
   lines.push(`대상 ${targets.length}개교 (${only ? '한 학교' : all ? '전부 다시' : `${cfg.refreshDays || 7}일 지난 것`}) · 쓴 파일 ${wrote.length}개`, '');
   if (rows.length) lines.push('| 학교 | 결과 | 구역 |', '|---|---|---|', ...rows, '');
+  if (stats.blocked) lines.push('⏸ 네이버가 「너무 자주」(429)를 연달아 돌려줘 남은 학교는 묻지 않았습니다 — 하루 무료 한도가 찬 것으로 보입니다(같은 열쇠를 쓰는 층2 사냥꾼 포함). 다음 날 실행이 잇습니다.', '');
   if (Object.values(stats.byKind).some((v) => v.ok === 0 && v.fail > 0)) lines.push('🙋 한 종류의 검색이 전부 실패했습니다 — NAVER API HUB 에서 그 검색(지역·블로그·카페글) 사용 신청이 되어 있는지 확인해 주세요.');
   /* 색인 — 사람·check-live 용(앱은 mapFileFor 로 자기 학교 파일을 바로 받는다) */
   if (!dry) {

@@ -263,6 +263,23 @@ export async function runMapGates(eq) {
     let live = 0, peak = 0;
     const po = await R.inPool([5, 1, 3, 2, 4], 2, async (x) => { live += 1; peak = Math.max(peak, live); await new Promise((r) => setTimeout(r, x * 3)); live -= 1; return x * 10; });
     eq('  나란히 묻기: 차례 그대로 · 동시에 n 개까지만 · 4개(초당 10번 아래 — 시작 간격 110ms)', [po, peak, R.SEARCH_PARALLEL], [[50, 10, 30, 20, 40], 2, 4]);
+    /* 12-01 셋째 실행 — 하루 한도(429)가 차서 숭실대가 꼬리표 빈 파일로 덮이고 1,140번이 헛걸음 · 지난 정문이 「교육대학원」·「별관」으로 이어져 옴 */
+    eq('  건물 이름은 정문이 아니다(교육대학원·법학전문대학원·별관) · 학교·캠퍼스 이름은 정문', ['인하대학교 교육대학원', '부산대학교 법학전문대학원', '한국방송통신대학교 별관', '인하대학교', '건국대학교 서울캠퍼스'].map(R.isBuildingName), [true, true, true, false, false]);
+    eq('  한 학교 검색이 2% 넘게(그리고 5번 넘게) 실패하면 그 파일은 안 쓴다', [R.tooManyFails(800, 5), R.tooManyFails(800, 17), R.tooManyFails(100, 6), R.tooManyFails(800, 16)], [false, true, true, false]);
+    const st4 = JSON.parse(fs.readFileSync(stP, 'utf8'));
+    st4.schools['홍익대학교'] = { checkedAt: '2027-01-01', v: R.COLLECT_V - 1 };
+    fs.writeFileSync(stP, JSON.stringify(st4));
+    const before4 = fs.readFileSync(path.join(tmp, rel), 'utf8');
+    let n429 = 0, okCalls = 0;
+    const quota = async (url) => { const kind = new URL(url).pathname.split('/').pop();
+      if (kind === 'blog' || kind === 'cafearticle') { if (okCalls++ < 6) return fakeFetch(url); n429 += 1; return { ok: false, status: 429, json: async () => ({}) }; }
+      return fakeFetch(url); };
+    const rq = await R.runMap({ root: tmp, today: '2027-01-10', fetchImpl: quota, env, log: () => {} });
+    const rep4 = rq.report.join('\n');
+    eq('  하루 한도(429 연달아)면 그 뒤로 묻지 않고 · 리뷰 글을 못 받은 학교는 옛 파일 그대로 · 리포트에 적는다',
+      [n429 <= 2 * (R.QUOTA_429_RUN + R.SEARCH_PARALLEL), fs.readFileSync(path.join(tmp, rel), 'utf8') === before4, /하루 무료 한도/.test(rep4), /옛 파일 그대로/.test(rep4)], [true, true, true, true]);
+    const sameGate = R.pickGate([{ title: '인하대학교 교육대학원', category: '대학교', mapx: '1266514060', mapy: '374513470' }], '인하대학교');
+    eq('  검색이 건물만 주면 정문을 고르지 않는다', sameGate, null);
     fs.rmSync(tmp, { recursive: true, force: true });
   }
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
