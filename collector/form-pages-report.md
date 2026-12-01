@@ -1,6 +1,6 @@
-# 공고문 서식 쪽 떼기 — 2026-11-30
+# 공고문 서식 쪽 떼기 — 2026-12-01
 
-대상 64건 · 서식 쪽 찾아 뗀 것 0건 · 서식 쪽 없음 51건 · 못 함 1건 · 그대로(바뀜 없음) 78건 · 예산에 남은 것 0건 · 마감 지나 지운 것 0건 (예산 240초)
+대상 58건 · 서식 쪽 찾아 뗀 것 0건 · 서식 쪽 없음 50건 · 못 함 1건 · 그대로(바뀜 없음) 68건 · 예산에 남은 것 0건 · 마감 지나 지운 것 7건 (예산 240초)
 
 ## 못 함
 - kosaf-2000189006 · 2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx — 변환기가 못 읽음(hwpx) · 종료 134 · 변환기 말: warning for callers in this module WARNING: Restricted methods will be blocked in a future release unless native access is enabled Unspecified Application Error
@@ -11,8 +11,6 @@
 - auto-sknou51815772artclviewdo · [장학] 2026. 2학기 한국방송통신대학교 교외(발전기금, 출판문화원,아시아발전재단)장학생 선발
 - auto-scho332282326artclviewdo · 2026학년도 교내특별 Pride CSU 백학 장학생 선발 공고
 - auto-scho332282297artclviewdo · 2026-2학기 교내 외국어 JUMP 장학생 선발 공고
-- auto-amepagescholarshipnotice-1p6dyle · [교내/국가] (내국인) 2027-1 교내장학금(다산,지도교수) 신청 안내(11/30 마감)
-- auto-skor478126688artclviewdo · [메디컬] (등록금 전액) 2027학년도 한독제석재단 장학생 후보 선발 안내
 - auto-2582viewdocurrentpageno1 · 제21회 차세대 여성리더 장학생 선발 안내
 - auto-amepagescholarshipnotice-1h5dt8m · [교외] 보림선원 서울선원 장학생 선발 안내(1/5 마감, 장학금 최대 800만원)
 - auto-oardid323545menuno200318 · 공통 2026학년도 2학기 문우림 제6기 장학생 선발 안내
@@ -32,6 +30,7 @@
 - auto-skor478127526artclviewdo · [글로벌] 2026-동계방학 일반 교내 및 교외 국가근로장학생 모집 안내
 - auto-15nttno171952searchctgry · 2027학년도 1학기 학부 교내장학금(복지·특별·법정) 신청 안내
 - auto-enoticedoarticleno770739 · [학생복지팀] 2026학년도 동계 교내 근로(행정부서) 장학생 신청 안내
+- auto-bbssc58944761artclviewdo · 2027년도 제14기 운해장학생 선발 안내
 - act-08sceq5 · [대학혁신(2026)] 2026 대학혁신지원사업 수기 공모전 개최
 - act-03xr7pr · [국사편찬위원회] 2027학년도 사료연수과정 신입생 모집
 - act-1354f33 · [한국연구재단] 대학혁신지원사업 수기공모전 모집
@@ -46,5 +45,6 @@
 - kosaf-2704173001 · 강남장학회 장학생
 - kosaf-0723001 · 재단법인 한독제석재단 대학장학생
 - kosaf-0723002 · 재단법인 한독제석재단 연구지원금
-- … 외 11건
+- kosaf-0758001 · 박신양FUN장학회 장학생
+- … 외 10건
 
