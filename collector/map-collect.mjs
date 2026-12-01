@@ -68,11 +68,13 @@ export function searchNames(school, alias = {}) {
   return [...new Set([a, short].filter(Boolean))];
 }
 /** 학교 안 건물·딸린 기관 이름인가 — 정문으로 쓰지 않는다(12-01 인하대·경기대·부경대 「교육대학원」 · 부산대 「법학전문대학원」 · 방송대 「별관」이 지난 정문으로 이어져 왔다) */
-export function isBuildingName(name) { return /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육|교육원|학습관|지역대학|간호대학|연수원|별관|분관|[관홀]$/.test(String(name || '').replace(/\s+/g, '')); }
+export function isBuildingName(name) { return /대학원|병원|연구소|연구원|센터|기숙사|생활관|도서관|평생교육|교육원|학습관|지역대학|간호대학|연수원|학생회|별관|분관|[관홀]$/.test(String(name || '').replace(/\s+/g, '')); }
 /** 정문 고르기 — 지역 검색 「학교 이름」 결과 중 대학 분류 · 이름이 학교와 똑같은 곳이 먼저 ·
     「○○캠퍼스」는 학교 이름에 캠퍼스가 들어 있을 때만(11-30 상명대학교 → 천안캠퍼스를 집었다 · 본교는 서울) */
-export function pickGate(items, school, { allowCampus = false } = {}) {
-  const ok = (items || []).filter((it) => /대학교|대학/.test(MP.clean(it.category)) && toLatLng(it.mapx, it.mapy));
+export function pickGate(items, school, { allowCampus = false, area = '' } = {}) {
+  /* 정문 동네(map-config.json gateArea) — 적은 학교는 주소에 그 동네가 든 곳만(12-02 방송대 → 평택 「학생회」) */
+  const inArea = (it) => !area || MP.clean(`${it.address || ''} ${it.roadAddress || ''}`).includes(area);
+  const ok = (items || []).filter((it) => /대학교|대학/.test(MP.clean(it.category)) && toLatLng(it.mapx, it.mapy) && inArea(it));
   const title = (it) => MP.clean(it.title).replace(/\s+/g, '');
   const want = String(school).replace(/\s+/g, '');
   const otherCampus = (it) => /캠퍼스/.test(title(it)) && !/캠퍼스/.test(want);
@@ -215,14 +217,15 @@ async function collectSchool(school, { search, cfg, today, log, can = { blog: tr
   if (!gate) {
     /* 본교 이름(map-config.json gateQuery) — 캠퍼스가 여럿인 학교는 본교 이름으로 찾는다(11-30 계명대 → 대학원 건물 · 상명대·가톨릭대 → 다른 캠퍼스) */
     const gq = (cfg.gateQuery || {})[school] || school;
+    const area = (cfg.gateArea || {})[school] || '';
     const j = await search('local', gq, { display: 5 });
-    const hit = pickGate((j && j.items) || [], gq);
+    const hit = pickGate((j && j.items) || [], gq, { area });
     /* 동네 이름은 지번 주소에서(도로명엔 동이 없을 때가 있다 · 11-30 동국대 경주) */
     if (hit) gate = { name: MP.clean(hit.title), address: MP.clean(hit.address || hit.roadAddress), ...toLatLng(hit.mapx, hit.mapy) };
     /* 못 찾으면 ① 지난번에 찾아 쓰던 정문 ② 그것도 없으면 건물 아닌 첫 캠퍼스 */
-    if (!gate && prevGate && prevGate.lat && !isBuildingName(prevGate.name)) gate = prevGate;   // 지난 정문이 건물이면 이어 쓰지 않는다
+    if (!gate && prevGate && prevGate.lat && !isBuildingName(prevGate.name) && (!area || String(prevGate.address || '').includes(area))) gate = prevGate;   // 지난 정문이 건물이면 이어 쓰지 않는다
     if (!gate) {
-      const hit2 = pickGate((j && j.items) || [], gq, { allowCampus: true });
+      const hit2 = pickGate((j && j.items) || [], gq, { allowCampus: true, area });
       if (hit2) gate = { name: MP.clean(hit2.title), address: MP.clean(hit2.address || hit2.roadAddress), ...toLatLng(hit2.mapx, hit2.mapy) };
     }
   }
@@ -374,7 +377,7 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
     const old = readJ(rel, null);
     const oldTotal = old && old.counts ? MP.CATS.reduce((sum, c) => sum + (old.counts[c.key] || 0), 0) : 0;
     if (shrankTooMuch(oldTotal, total)) {
-      rows.push(`| ${school} | ⚠️ ${total}곳 — 지난 ${oldTotal}곳보다 많이 적어 옛 파일 그대로(다음 실행에 다시) |  |`);
+      rows.push(`| ${school} | ⚠️ ${total}곳 — 지난 ${oldTotal}곳보다 많이 적어 옛 파일 그대로(다음 실행에 다시) · 이번 정문 「${f.gate.name || '?'}」 |  |`);
       state.schools[school] = { ...(state.schools[school] || {}), triedAt: today, why: `줄어듦 ${oldTotal}→${total}` };
       continue;
     }
@@ -382,7 +385,7 @@ export async function runMap({ root, today, only = '', all = false, dry = false,
     wrote.push(rel);
     state.schools[school] = { checkedAt: today, counts: f.counts, zones: f.zones.length, v: COLLECT_V };
     const top = MP.CATS.map((c) => `${c.label} ${f.counts[c.key]}곳(꼬리표 있는 곳 ${(f.cats[c.key] || []).filter((p) => p.tags.some((t) => !t.note)).length})`).join(' · ');
-    rows.push(`| ${school} | ✅ ${top} | 구역 ${f.zones.length} |`);
+    rows.push(`| ${school} | ✅ ${top} · 정문 「${f.gate.name || '?'}」 | 구역 ${f.zones.length} |`);
   }
   lines.push(`검색 ${stats.calls}번 · ${Object.entries(stats.byKind).map(([k, v]) => `${k} 성공 ${v.ok}/실패 ${v.fail}${v.fail ? ` (마지막: ${v.last})` : ''}`).join(' · ') || '없음'}`, '');
   lines.push(`대상 ${targets.length}개교 (${only ? '한 학교' : all ? '전부 다시' : `${cfg.refreshDays || 7}일 지난 것`}) · 쓴 파일 ${wrote.length}개`, '');

@@ -88,6 +88,14 @@ export async function runMapGates(eq) {
   eq('  캠퍼스 이름뿐이면 기본은 안 고르고(지난 정문을 먼저 쓴다) · 그것도 없을 때만 건물 아닌 첫 캠퍼스(12-01 홍대·서울대 등)',
     [R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교'), R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교', { allowCampus: true }).title],
     [null, '서울대학교 관악캠퍼스']);
+  /* 12-02 넷째 실행: 방송대 → 「평택학생회」(경기 평택) · 정문이 있을 동네(map-config.json gateArea)를 적은 학교는 그 주소만 정문 */
+  const ga = (t, addr) => ({ ...gi(t, 37.5), address: addr });
+  eq('  정문 동네(gateArea): 주소에 그 동네가 없으면 정문이 아니다 · 있으면 고른다 · 학생회도 건물 · 로봇은 동네를 설정에서 읽고 리포트에 정문 이름을 적는다',
+    [R.pickGate([ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동 38-1')], '한국방송통신대학교', { allowCampus: true, area: '종로구' }),
+     R.pickGate([ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동'), ga('한국방송통신대학교 서울캠퍼스', '서울특별시 종로구 동숭동 169')], '한국방송통신대학교', { allowCampus: true, area: '종로구' }).title,
+     R.isBuildingName('한국방송통신대학교 평택학생회'),
+     /gateArea/.test(read("collector/map-collect.mjs")) && /정문 「\$\{f\.gate\.name/.test(read("collector/map-collect.mjs"))],
+    [null, '한국방송통신대학교 서울캠퍼스', true, true]);
   eq('  역 이름 · 동 이름', [R.stationName('<b>공릉역</b> 7호선'), R.dongOf('서울특별시 노원구 공릉동 172')], ['공릉역', '공릉동']);
   const gate = { lat: 37.6323, lng: 127.0772 };
   const zones = [{ id: 'gate', ...gate }, { id: 'st:공릉역', name: '공릉역', lat: 37.6255, lng: 127.0729 }];
