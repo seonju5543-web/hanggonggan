@@ -1366,6 +1366,19 @@ console.log('\n■ 나중에 신청서가 붙은 공고도 양식 대기줄에 �
   eq('  한 번 들어갔던 것(retired)은 다시 넣지 않는다', q.filter((x) => x.id === 'e5').length, 1);
 }
 
+console.log('\n■ 신청 준비 글칸 — 추천 문구가 없으면 「위 추천 문구를 눌러」라 하지 않는다 (2026-12-02 화면 점검)');
+{
+  /* 동국대 「(안성)칠장사 지역미래불자육성장학」 자기소개서 칸 — 위에 추천 문구가 하나도 없는데 칸 안 글이 「위 추천 문구를 눌러 채우세요」였다. forms.js 진짜 함수를 떼어 돌린다. */
+  const fsrc = readText(new URL('../forms.js', import.meta.url));
+  const s0 = fsrc.indexOf('function formFieldHtml('); let d = 0, seen = false, body = '';
+  for (let i = fsrc.indexOf('{', s0); i < fsrc.length; i++) { if (fsrc[i] === '{') { d++; seen = true; } else if (fsrc[i] === '}') { d--; if (seen && !d) { body = fsrc.slice(s0, i + 1); break; } } }
+  const ffh = new Function('esc', `${body}\nreturn formFieldHtml;`)((x) => String(x));
+  const ph = (f) => (ffh(f).match(/<textarea[^>]*placeholder="([^"]*)"/) || [])[1];
+  eq('  추천 문구 없는 서술 칸 → 「직접 입력하세요」 · 있으면 「위 추천 문구」 안내 그대로',
+    [ph({ id: 'ai1_1', type: 'textarea', q: '자기소개서' }), ph({ id: 'x', type: 'textarea', q: '활동', sugg: ['전공 학회에서 꾸준히 활동했습니다'] })],
+    ['직접 입력하세요', '직접 입력하거나 위 추천 문구를 눌러 채우세요']);
+}
+
 console.log('\n■ 신청 준비 시작 버튼 — 양식이 없어도 곧장 \'준비 완료\'로 새지 않는다 (2026-09-23)');
 {
   /* app.js 의 **진짜 함수**를 이름으로 떼어 가짜 이웃과 함께 돌린다(사본을 재면 원본이 바뀌어도 초록이다). */

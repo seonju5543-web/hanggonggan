@@ -245,7 +245,7 @@ function formFieldHtml(f) {
       ? (typeof essayOn === 'function' && essayOn()
         ? '위 키워드를 고른 뒤 아래 버튼을 누르면 이 칸이 채워집니다 — 직접 써도 됩니다'
         : '위 키워드를 고른 뒤 아래 버튼을 누르면 이 칸으로 옮겨집니다 — 직접 써도 됩니다')
-      : '직접 입력하거나 위 추천 문구를 눌러 채우세요';
+      : (f.sugg || []).length ? '직접 입력하거나 위 추천 문구를 눌러 채우세요' : '직접 입력하세요';   // 추천 문구가 없는데 「위 추천 문구」라 하지 않는다(12-02 화면 점검 · 칠장사 자기소개서)
     html += `<textarea id="${fid}" rows="${isStory ? 5 : 3}" placeholder="${esc(ph)}"></textarea>`;
   }
   if (f.type === 'group') {
