@@ -1,7 +1,11 @@
 {
- "updatedAt": "2026-12-02T06:00:17.428Z",
+ "updatedAt": "2026-12-02T07:37:19.132Z",
  "v": 1,
  "bad": {
+  "https://arko.or.kr/board/view/4053?cid=1811182": {
+   "v": "other",
+   "at": "2026-12-02"
+  },
   "https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01": {
    "v": "other",
    "at": "2026-12-01"
@@ -61,6 +65,10 @@
   "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU3OTMwMCUyRmFydGNsVmlldy5kbyUzRg%3D%3D": {
    "v": "other",
    "at": "2026-12-01"
+  },
+  "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=view&articleNo=895641&article.offset=0&articleLimit=10": {
+   "v": "gone",
+   "at": "2026-12-02"
   },
   "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898171&qidx=4691&cate=10&allboard=false&nowpage=1": {
    "v": "other",
