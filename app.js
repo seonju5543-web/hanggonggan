@@ -2602,7 +2602,10 @@ let externalShown = HOME_DEADLINE_TOP;
    🔴 판정·차례를 새로 만들지 않는다 — 글 고르기는 대외활동 탭과 같은 activitiesForMe · activityFit,
       차례는 장학 홈과 같은 fitRank(미달·미확인은 아래) → homeScore(적합도 − 남은 날). 미달은 아예 싣지 않는다(장학 홈과 같다).
    관심(프로필 interestKinds·interestFields · 같은 날 추가)은 **같은 판정 단계 안에서만** 앞으로 — 관심이 자격을 이기지 않는다. */
-const HOME_ACT_TOP = 3;
+/* 🔴 2026-12-02 개발자 결정 — 이 구역은 **포스터 띠만** 그린다("홈 화면엔 띠만 두고 공고 리스트 들은 빼버려"). 카드 석 장(#home-activity-list)을 되살리지 말 것.
+   띠의 차례는 예전 카드와 같다(적합 → 관심 → 홈 점수 → 마감) · 그 가운데 포스터 사본이 있는 글만(activityPoster) · 하나도 없으면 구역을 안 그린다.
+   시안 docs/designs/mockups/activity-posters/home.jpg · 관문 「활동 포스터 사본」 */
+const HOME_ACT_POSTERS = 8;
 function homeActivitiesHtml() {
   if (!liveActivities || !state.profile) return '';   // 아직 오는 중 — '없다'고 말하지 않는다
   const p = state.profile;
@@ -2617,10 +2620,11 @@ function homeActivitiesHtml() {
     .map((n) => ({ ...activityFit(n), n }))
     .filter((m) => fitVerdict(m.fit, m.fd) !== 'no')
     .sort((a, b) => fitRank(a) - fitRank(b) || likes(b.n) - likes(a.n) || homeScore(b) - homeScore(a) || byDeadline(a, b))
-    .slice(0, HOME_ACT_TOP);
+    .filter((m) => activityPoster(m.n))
+    .slice(0, HOME_ACT_POSTERS);
   if (!ms.length) return '';
   return `<div class="section-head"><h3>나에게 맞는 대외활동·공모전</h3><button type="button" class="link-btn" data-go="activities">전체 보기</button></div>`
-    + `<div class="card-list" id="home-activity-list">${ms.map((m) => activityCardHtml(m.n)).join('')}</div>`;
+    + `<div class="news-strip act-poster-strip" id="home-activity-posters">${ms.map((m) => activityPosterTileHtml(m.n)).join('')}</div>`;
 }
 
 function externalNoticesHtml() {

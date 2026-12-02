@@ -1,7 +1,27 @@
 {
  "school": "충북대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "2027학년도 제1학기 대학 재입학 시행 계획 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172045&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-01",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-01",
+   "desc": "1. 목적 - 중도 탈락한 학생들에게 교육 기회를 부여하여 수요자 중심의 열린 교육체제 구현"
+  },
+  {
+   "title": "2027학년도 1학기(제91회) 전임교원 초빙 공개강의 및 단대 면접심사 대상자 발표",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172029&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "GTEP사업단 21기 신입기수 모집",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171989&pageUnit=10&searchCnd=all&pageIndex=1",
@@ -409,27 +429,6 @@
    "src": "76d254e7",
    "foundAt": "2026-11-12",
    "desc": "국내 대학간 학술교류 협정에 따라 2026학년도 동기 계절수업 국립경국대 학점 교류 수학에 대하여 다음과 같이 안내하오니 수학을 희망하는 학생들은 기한 내 신청하여 주시기 바랍니다."
-  },
-  {
-   "title": "[박물관] 청주 근대 선교기지 역사문화적 의미와 세계유산가치",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171549&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-11",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-11",
-   "desc": "4. 주최: 청주시 5. 주관 : 충북대학교박물관 6. 후원 : 선교기지 세계유산등재 지방정부협의회"
-  },
-  {
-   "title": "충북대학교 AI부트캠프사업단 팀원급 직원 채용 공고",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171548&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-11",
-   "kind": "채용",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-11",
-   "desc": "충북대학교 부트캠프사업단에서는 본 사업의 팀원급 임용 후보자를 다음과 같이 공개 모집하오니 많은 응모 바랍니다."
   }
  ]
 }

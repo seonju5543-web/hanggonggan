@@ -1,24 +1,11 @@
 {
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-01",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
     "src": "elig-10ypl0-1.pdf",
     "srcBytes": 185670,
     "none": true,
-    "at": "2026-10-23"
-   }
-  ],
-  "kosaf-2000429013": [
-   {
-    "file": "kosaf-2000429013/1-_공고문_2026년_전입장학금_지원_공고_p5-6.pdf",
-    "name": "공고문 안 신청서 서식 (5~6쪽)",
-    "pages": 2,
-    "bytes": 212023,
-    "src": "[공고문] 2026년 전입장학금 지원 공고.pdf",
-    "srcBytes": 193335,
-    "srcPages": "5~6",
-    "from": "공고문 서식 쪽 떼기",
     "at": "2026-10-23"
    }
   ],
@@ -130,46 +117,12 @@
     "at": "2026-10-28"
    }
   ],
-  "kosaf-2000423012": [
-   {
-    "file": "kosaf-2000423012/1-2026년_워킹홀리데이_지원사업_신청자_모집_공고문_신청서식_p8-11.pdf",
-    "name": "공고문 안 신청서 서식 (8~11쪽)",
-    "pages": 4,
-    "bytes": 688225,
-    "src": "2026년 워킹홀리데이 지원사업 신청자 모집 공고문, 신청서식.hwpx",
-    "srcBytes": 84890,
-    "srcPages": "8~11",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-10-31"
-   }
-  ],
-  "kosaf-3098537003": [
-   {
-    "file": "kosaf-3098537003/1-공고문_및_신청서_p4-5.pdf",
-    "name": "공고문 안 신청서 서식 (4~5쪽)",
-    "pages": 2,
-    "bytes": 324145,
-    "src": "공고문 및 신청서.hwpx",
-    "srcBytes": 88436,
-    "srcPages": "4~5",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-10-31"
-   }
-  ],
   "kosaf-0731002": [
    {
     "src": "(제210호) 2026년도 통일간호리더장학금 신청 안내 및 협조 요청.pdf",
     "srcBytes": 85351,
     "none": true,
     "at": "2026-10-31"
-   }
-  ],
-  "auto-skor478126688artclviewdo": [
-   {
-    "src": "elig-3xuqnv-1.pdf",
-    "srcBytes": 180337,
-    "none": true,
-    "at": "2026-11-04"
    }
   ],
   "kosaf-0723001": [
@@ -292,20 +245,6 @@
     "at": "2026-11-18"
    }
   ],
-  "auto-amepagescholarshipnotice-1p6dyle": [
-   {
-    "src": "elig-z60c3i-1.pdf",
-    "srcBytes": 677233,
-    "none": true,
-    "at": "2026-11-18"
-   },
-   {
-    "src": "elig-z60c3i-2.pdf",
-    "srcBytes": 252375,
-    "none": true,
-    "at": "2026-11-18"
-   }
-  ],
   "auto-2582viewdocurrentpageno1": [
    {
     "src": "elig-2jx4th-1.hwp",
@@ -341,19 +280,6 @@
     "srcBytes": 66048,
     "none": true,
     "at": "2026-11-18"
-   }
-  ],
-  "auto-0713no2516266sitedvscdkr": [
-   {
-    "file": "auto-0713no2516266sitedvscdkr/1-form-1n9svq-2_p4-6.pdf",
-    "name": "공고문 안 신청서 서식 (4~6쪽)",
-    "pages": 3,
-    "bytes": 276818,
-    "src": "form-1n9svq-2.pdf",
-    "srcBytes": 172908,
-    "srcPages": "4~6",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-11-20"
    }
   ],
   "auto-krbbskr846184artclviewdo": [
@@ -671,32 +597,12 @@
     "at": "2026-11-28"
    }
   ],
-  "auto-363detailviewdocategory6": [
+  "auto-bbssc58944761artclviewdo": [
    {
-    "file": "auto-363detailviewdocategory6/1-elig-1mq447-1_p2-7.pdf",
-    "name": "공고문 안 신청서 서식 (2~7쪽)",
-    "pages": 6,
-    "bytes": 829692,
-    "src": "elig-1mq447-1.hwp",
-    "srcBytes": 90624,
-    "srcPages": "2~7",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-11-29",
-    "ai": "mixed|근로장학생지원서(학부생)"
-   },
-   {
-    "src": "elig-1mq447-2.hwp",
-    "srcBytes": 97792,
+    "src": "elig-1189eg-1.hwp",
+    "srcBytes": 50176,
     "none": true,
-    "at": "2026-11-29",
-    "verdict": "wrong",
-    "ai": "mixed|근로장학생지원서(대학원생)"
-   },
-   {
-    "src": "form-1mq447-1.hwp",
-    "srcBytes": 101376,
-    "none": true,
-    "at": "2026-11-29",
+    "at": "2026-12-01",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
    }

@@ -1,7 +1,18 @@
 {
  "school": "동국대학교 WISE캠퍼스",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "nDRIMS, 포탈 등 주요 정보시스템 다중인증(2단계 인증) 시행 안내[2026.12.21(월)부터]",
+   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521413",
+   "postedAt": "2026-12-01",
+   "postId": "521413",
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "src": "b8e598c1",
+   "foundAt": "2026-12-01",
+   "desc": "이에 주요 정보시스템에 대한사이버 공격을 예방하고, 학생 및 교직원의 개인정보와 학사정보를 안전하게 보호하기 위해 2단계 인증을 시행하오니 양지하시기 바랍니다."
+  },
   {
    "title": "교내 공사(급수배관 및 도로포장) 관련 교통 통제 계획 안내",
    "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521399",

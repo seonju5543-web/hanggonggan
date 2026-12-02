@@ -1,7 +1,39 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "2027년도 운해장학재단 제14기 장학생 선발 안내(~12.14(월) 09:00까지)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142523&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "운해장학금 신청지원서 (수정).hwp",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142523&attachNo=119605"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "2026학년도 2학기 3차 연구우수장학생 선발 결과 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142492&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "2027년 협성문화재단 신규 협성장학생 선발 안내(① 부산․울산․경남지역 고교출신 전형 / ② 건설근로자 자녀 전형)",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142485&article.offset=0&articleLimit=10",
@@ -623,48 +655,6 @@
    "school": "성균관대학교",
    "campus": "",
    "foundAt": "2026-10-02"
-  },
-  {
-   "title": "2026년 우양재단 동행 장학생 선발안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=140281&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "[붙임2] 2026년 우양재단 동행장학 신청서 서식.hwp",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=140281&attachNo=118001"
-    }
-   ],
-   "deadlineHint": "신청기간 : ~ 10월 18일 (일) 까지 □ 지원인원 및 금액 : 가족 돌봄 청년 11명 / 인당 100만원 □ 지원기간 : 2026년 1회성",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
-  },
-  {
-   "title": "2026년 2학기 송화재단 장학생 선발 안내(~2026.10.07 오후 1시까지)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=140265&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "첨부2. 장학생 신상카드 양식_송화재단.xls",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=140265&attachNo=117992"
-    },
-    {
-     "name": "첨부3. 장학생 추천서 양식_송화재단.xlsx",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=140265&attachNo=117993"
-    }
-   ],
-   "deadlineHint": "지원기간: 2026년 10월 2일 ~ 10월 7일 오후 1시까지 아. 접수방법 : GLS-[장학영역]-[장학금보기]-[장학금모아보기]에서 장학금",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-10-01",
-   "boardTitle": "2026년 2학기 송화재단 장학생 선발 안내(~2026.10.07 오후 1시까지)"
-  },
-  {
-   "title": "[한국장학재단] 2026학년도 2학기 중소기업 취업연계(희망사다리1유형) 신규장학생 선발기준 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=140261&article.offset=0&articleLimit=10",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
   }
  ]
 }

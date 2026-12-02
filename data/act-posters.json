@@ -1,0 +1,147 @@
+{
+ "note": "활동 포스터 사본 색인 — collector/act-posters.mjs 가 쓴다 · { 글 id: { f: 그림, whole: 통째로 보일 그림(정사각·가로) } } · 앱 홈의 포스터 띠가 읽는다",
+ "posters": {
+  "act-0022s7x": {
+   "f": "data/act-posters/cba43dd53ce51737.webp"
+  },
+  "act-0063hhc": {
+   "f": "data/act-posters/b0be9825c47b5170.webp"
+  },
+  "act-01r3sqc": {
+   "f": "data/act-posters/e6f371548b47006a.webp"
+  },
+  "act-01tctjl": {
+   "f": "data/act-posters/eaf86d6e424b78f7.webp"
+  },
+  "act-040qihz": {
+   "f": "data/act-posters/0abcea8e23ad7de6.webp"
+  },
+  "act-08immqs": {
+   "f": "data/act-posters/47ff086fba007ff8.webp"
+  },
+  "act-08sceq5": {
+   "f": "data/act-posters/8c828be6d1ed8c77.webp"
+  },
+  "act-097r9ga": {
+   "f": "data/act-posters/74ae1ebe9ee8b453.webp"
+  },
+  "act-09wi03a": {
+   "f": "data/act-posters/eb11333fe8218891.webp"
+  },
+  "act-0dggx8g": {
+   "f": "data/act-posters/846c0d5b0dc1dc89.webp"
+  },
+  "act-0gx79pb": {
+   "f": "data/act-posters/859ed4f9b02545e9.webp"
+  },
+  "act-0h10d3e": {
+   "f": "data/act-posters/6bfa550fdfd90ce8.webp"
+  },
+  "act-0j54zox": {
+   "f": "data/act-posters/90b4bb59af549ebc.webp"
+  },
+  "act-0kude8d": {
+   "f": "data/act-posters/5ac6b73e20fe124e.webp"
+  },
+  "act-0np4eel": {
+   "f": "data/act-posters/a522b617322c370d.webp"
+  },
+  "act-0nzmzmd": {
+   "f": "data/act-posters/cebb4aba50bda117.webp"
+  },
+  "act-0r96zru": {
+   "f": "data/act-posters/d1d8b77856218ab0.webp"
+  },
+  "act-0ugmzxk": {
+   "f": "data/act-posters/f7ee7e91efde5260.webp"
+  },
+  "act-0vvaio4": {
+   "f": "data/act-posters/538e04d8a9489d72.webp"
+  },
+  "act-0xbjnp3": {
+   "f": "data/act-posters/cfa5b44e022e4fdb.webp"
+  },
+  "act-0xphzps": {
+   "f": "data/act-posters/fcd9365b759571f9.webp"
+  },
+  "act-0z6hvjn": {
+   "f": "data/act-posters/cbc2de3338690311.webp"
+  },
+  "act-107eeyj": {
+   "f": "data/act-posters/6edd33f16ddc9389.webp"
+  },
+  "act-15u24ms": {
+   "f": "data/act-posters/b0cca340165e0c86.webp"
+  },
+  "act-17tqmmg": {
+   "f": "data/act-posters/c151f2080265321d.webp"
+  },
+  "act-18492l2": {
+   "f": "data/act-posters/cde477c74c1a7cda.webp"
+  },
+  "act-197ek89": {
+   "f": "data/act-posters/2fe03749cfec3bc8.webp"
+  },
+  "act-1aeywgd": {
+   "f": "data/act-posters/8338305879bece2c.webp"
+  },
+  "act-1avvq3z": {
+   "f": "data/act-posters/8c0f1ca7d4ab0278.webp"
+  },
+  "act-1c9tqku": {
+   "f": "data/act-posters/c5227b0b7303eac1.webp"
+  },
+  "act-1dklabz": {
+   "f": "data/act-posters/b076f9e4a62e8b7a.webp"
+  },
+  "act-1evwcfu": {
+   "f": "data/act-posters/73a39b0d37f88001.webp"
+  },
+  "act-1lcfrxl": {
+   "f": "data/act-posters/38cee5c0a881d25d.webp"
+  },
+  "act-1oczwon": {
+   "f": "data/act-posters/f21e38be9f7c2217.webp"
+  },
+  "act-1pk75lo": {
+   "f": "data/act-posters/5f0a45ef75552983.webp"
+  },
+  "act-1ppgxbz": {
+   "f": "data/act-posters/190c6c1840d15246.webp"
+  },
+  "act-1qvysv5": {
+   "f": "data/act-posters/89252fbbbc2d2a6d.webp"
+  },
+  "act-1r5afva": {
+   "f": "data/act-posters/bb2cf83291ed82f7.webp"
+  },
+  "act-1s9iyf9": {
+   "f": "data/act-posters/96315e67a90cc650.webp"
+  },
+  "act-1swq1aj": {
+   "f": "data/act-posters/d97b112629c21802.webp"
+  },
+  "act-1uhkosc": {
+   "f": "data/act-posters/b1037f51e42b257c.webp"
+  },
+  "act-1wiwa89": {
+   "f": "data/act-posters/866dc0a3d0297af5.webp"
+  },
+  "act-1x6lkkh": {
+   "f": "data/act-posters/81f9503330ecea94.webp",
+   "whole": true
+  },
+  "act-1xulynl": {
+   "f": "data/act-posters/a2ba980d91725bda.webp"
+  },
+  "act-1y86d3w": {
+   "f": "data/act-posters/738fcc82206daa28.webp"
+  },
+  "act-1ylbzvu": {
+   "f": "data/act-posters/6c338dfe524ca565.webp"
+  },
+  "api-vol1365-3524669": {
+   "f": "data/act-posters/f5d0bec27aea4c7d.webp"
+  }
+ }
+}

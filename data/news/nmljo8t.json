@@ -1,7 +1,61 @@
 {
  "school": "숭실대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "채용 2027-1학기 자유전공학부 교육연구조교 모집(~12/9까지)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1%ED%95%99%EA%B8%B0-%EC%9E%90%EC%9C%A0%EC%A0%84%EA%B3%B5%ED%95%99%EB%B6%80-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%9112-9%EA%B9%8C%EC%A7%80&keyword",
+   "postedAt": "2026-12-01",
+   "kind": "채용",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-01",
+   "desc": "베어드학부대학 자유전공학부에서 2027 학년도 1 학기 교육연구조교를 다음과 같이 모집하니 관심있는 분들의 많은 지원 바랍니다 ."
+  },
+  {
+   "title": "비교과·행사 [숭실대학교 캠퍼스타운 ] 2026 숭실대학교 캠퍼스타운 AI 성과공유회 「Connect Tomorrow with AI」개최 안내",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EC%BA%A0%ED%8D%BC%EC%8A%A4%ED%83%80%EC%9A%B4-2026-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EC%BA%A0%ED%8D%BC%EC%8A%A4%ED%83%80%EC%9A%B4-ai&keyword",
+   "postedAt": "2026-12-01",
+   "kind": "행사",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/9be99c5d0d0a3819.webp",
+   "desc": "치열했던 2026년의 여정, 숭실대학교 캠퍼스타운 AI성과공유회에 여러분을 초대합니다."
+  },
+  {
+   "title": "채용 2027-1학기 베어드학부대학 교양교육운영팀 교육연구조교 모집(~12/9까지)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1%ED%95%99%EA%B8%B0-%EB%B2%A0%EC%96%B4%EB%93%9C%ED%95%99%EB%B6%80%EB%8C%80%ED%95%99-%EA%B5%90%EC%96%91%EA%B5%90%EC%9C%A1%EC%9A%B4%EC%98%81%ED%8C%80-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0&keyword",
+   "postedAt": "2026-12-01",
+   "kind": "채용",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-01",
+   "desc": "1. 모집 요건 가. 지원 자격 : 현재 본교 대학원 석·박사과정 재학생(입학예정자 가능)"
+  },
+  {
+   "title": "비교과·행사 [한국기독교문화연구원] 2026학년도 「서울숭실 불휘총서」 편찬사업 출범식 및 출범 기념 학술대회(한국기독교문화연구원 제21차 정기학술대회)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%ED%95%9C%EA%B5%AD%EA%B8%B0%EB%8F%85%EA%B5%90%EB%AC%B8%ED%99%94%EC%97%B0%EA%B5%AC%EC%9B%90-2026%ED%95%99%EB%85%84%EB%8F%84-%E3%80%8C%EC%84%9C%EC%9A%B8%EC%88%AD%EC%8B%A4-%EB%B6%88%ED%9C%98%EC%B4%9D&keyword",
+   "postedAt": "2026-12-01",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-01",
+   "desc": "숭실대학교 한국기독교문화연구원(원장 박삼열)은 오는 12월 3일(목) 개최되는 「서울숭실 불휘총서」 편찬사업 출범식 및 출범 기념 학술대회를 안내드립니다."
+  },
+  {
+   "title": "교직 [한국기독교문화연구원] 2026학년도 「서울숭실 불휘총서」 편찬사업 출범식 및 출범 기념 학술대회(한국기독교문화연구원 제21차 정기학술대회)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%ED%95%9C%EA%B5%AD%EA%B8%B0%EB%8F%85%EA%B5%90%EB%AC%B8%ED%99%94%EC%97%B0%EA%B5%AC%EC%9B%90-2026%ED%95%99%EB%85%84%EB%8F%84&keyword",
+   "postedAt": "2026-12-01",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-01",
+   "desc": "숭실대학교 한국기독교문화연구원(원장 박삼열)은 오는 12월 3일(목) 개최되는 「서울숭실 불휘총서」 편찬사업 출범식 및 출범 기념 학술대회를 안내드립니다."
+  },
   {
    "title": "학사 2026-겨울계절제 1차 폐강과목 안내",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2026-%EA%B2%A8%EC%9A%B8%EA%B3%84%EC%A0%88%EC%A0%9C-1%EC%B0%A8-%ED%8F%90%EA%B0%95%EA%B3%BC%EB%AA%A9-%EC%95%88%EB%82%B4&keyword",
@@ -371,62 +425,6 @@
    "src": "3b348584",
    "foundAt": "2026-11-08",
    "desc": "주님께서 주시는 평안의 자리로 숭실가족 여러분들을 초대합니다. 많은 관심과 기도, 그리고 참여를 부탁드립니다."
-  },
-  {
-   "title": "채용 2026년 숭실대학교 기초교양교육연구센터 기초교양교육연구팀 계약직 직원 모집",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2026%EB%85%84-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EA%B8%B0%EC%B4%88%EA%B5%90%EC%96%91%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%84%BC%ED%84%B0-%EA%B8%B0%EC%B4%88%EA%B5%90%EC%96%91%EA%B5%90&keyword",
-   "postedAt": "2026-11-06",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-08",
-   "desc": "모집 관련 자세한 사항은 아래의 모집공고를 참고하여 주시기 바랍니다. 1. 모집 관련 사항"
-  },
-  {
-   "title": "채용 자연과학대학 학사조교 모집 공고(물리학과)",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%9E%90%EC%97%B0%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99-%ED%95%99%EC%82%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91-%EA%B3%B5%EA%B3%A0%EB%AC%BC%EB%A6%AC%ED%95%99%EA%B3%BC&keyword",
-   "postedAt": "2026-11-06",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-08",
-   "desc": "모집 요건 가. 지원자격 : 학사 학위 이상 소지자 나. 지원조건 : 조교 임용규정에 결격 사유가 없는 자"
-  },
-  {
-   "title": "채용 [교수학습혁신센터] 2026학년도 2학기 XR 콘텐츠 활용 실감형 수업 운영 보조 인력 추가 모집",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EA%B5%90%EC%88%98%ED%95%99%EC%8A%B5%ED%98%81%EC%8B%A0%EC%84%BC%ED%84%B0-2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-xr-%EC%BD%98%ED%85%90%EC%B8%A0-%ED%99%9C%EC%9A%A9-%EC%8B%A4%EA%B0%90-2&keyword",
-   "postedAt": "2026-11-05",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/ffe76964c78e7adb.webp",
-   "desc": "대학교육혁신원 교수학습혁신센터에서는 XR 콘텐츠를 활용한 실감형 수업 운영을 지원할 보조 인력을 다음과 같이 모집하니, 관심 있는 학생들의 많은 지원 바랍니다."
-  },
-  {
-   "title": "외국인유학생 [캠퍼스타운사업단] 외국인 유학생 대상 취업역량·직무역량 강화 교육 시행",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EC%BA%A0%ED%8D%BC%EC%8A%A4%ED%83%80%EC%9A%B4-%EC%99%B8%EA%B5%AD%EC%9D%B8-%EC%9C%A0%ED%95%99%EC%83%9D-%EB%8C%80%EC%83%81-%EC%B7%A8%EC%97%85%EC%97%AD&keyword",
-   "postedAt": "2026-11-03",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-03",
-   "thumb": "data/news/img/2705541e2ec6a64f.webp",
-   "desc": "숭실대학교 캠퍼스타운 사업단에서 외국인 유학생의 국내 취업 및 직무 역량을 높이기 위한 취업역량/직무역량 강화 교육 을 진행합니다. 본교 외국인 유학생의 많은 관심과 신청 바랍니다."
-  },
-  {
-   "title": "채용 숭실대학교 공과대학 학사조교 (산업정보시스템공학과) 채용 공고",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EA%B3%B5%EA%B3%BC%EB%8C%80%ED%95%99-%ED%95%99%EC%82%AC%EC%A1%B0%EA%B5%90-%EC%82%B0%EC%97%85%EC%A0%95%EB%B3%B4%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%B5-2&keyword",
-   "postedAt": "2026-11-03",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-03",
-   "desc": "1.모집 요건 가. 지원자격 : 학사 학위 이상 소지자 나. 지원조건 : 조교 임용규정에 결격 사유가 없는 자"
   }
  ]
 }

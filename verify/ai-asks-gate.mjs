@@ -37,6 +37,16 @@ export async function aiAsksGate(eq) {
   eq('aiDoc — 긴 글 칸(fill 「write」)은 그대로 남긴다(앱이 글 칸으로 그린다 · 2026-12-01 승인 시안 「지원 동기」)',
     A.aiDocOf({ sections: [{ title: '지원 동기', guide: '500자 이내', quote: '직전 학기 12학점 이상', blanks: [{ label: '지원 동기', fill: 'write' }] }] }, { source: src }).sections[0].blanks, [{ label: '지원 동기', fill: 'write' }]);
   eq('  지시문이 긴 글 칸(write)을 말한다', /「write」/.test(A.askRules({ dorm: '기숙사 입사' })), true);
+  /* 학생 화면에 '모름'류 글자가 없다(2026-11-02 개발자 결정 · 관문 「학생 화면에 '모름'류 글자가 없다」) — AI 가 쓴 질문·안내도 학생 화면에 그대로 나오므로 받는 쪽에서 거른다.
+     낱말 표는 앱의 SAYS_UNKNOWN 과 같은 글자여야 한다(로봇은 app.js 를 못 불러와 사본을 둔다 — 여기서 견준다) */
+  const { createRequire: crU } = await import('node:module');
+  const appSrcU = crU(import.meta.url)('./app-source.cjs').appSource(new URL('../', import.meta.url));   // app.js 는 떼어 낸 화면을 끼운 글자로 읽는다(appSource)
+  const appPat = (appSrcU.match(/const SAYS_UNKNOWN = \/(.+)\/;/) || [])[1];
+  eq('unknown-words — 낱말 표가 앱의 SAYS_UNKNOWN 과 글자까지 같다', A.SAYS_UNKNOWN && A.SAYS_UNKNOWN.source, appPat);
+  eq('  질문 글에 그 낱말·「다른 공고에도」가 들면 그 질문은 버린다(멀쩡한 질문은 남는다)',
+    [{ ...raw[0], q: '자격은 원문에서 확인 필요한가요?' }, { ...raw[0], q: '답하면 다른 공고에도 적용되는 수료 여부인가요?' }, raw[0]].map((x) => A.asksOf([x], { lines, source: src, traitKeys: [] }).length), [0, 0, 1]);
+  const dw = A.aiDocOf({ sections: [{ title: '수학 계획', guide: '분량은 원문에서 확인', quote: '직전 학기 12학점 이상', blanks: [{ label: '미확인 항목', fill: '' }, { label: '학번', fill: 'profile:studentId' }] }] }, { source: src });
+  eq('  문서 — 그 낱말이 든 안내는 비우고(절은 남긴다) · 그 낱말이 든 칸은 버린다', [dw.sections[0].guide, dw.sections[0].blanks.map((b) => b.label)], ['', ['학번']]);
   eq('  normLine — 공백만 접는다', A.normLine('  가 \n 나\t다 '), '가 나 다');
 
   /* applyReview 배선 — 카드 항목에 asks·aiDoc 이 실린다 */
@@ -46,16 +56,63 @@ export async function aiAsksGate(eq) {
   const entry = { title: '시험 장학금', host: '재단', eligibility: lines, excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, head: 0, deadline: null, hash: 'h4', readAt: '2026-11-20', asks: [{ line: 'x' }], aiDoc: { sections: [] } };
   const out = { title: '시험 장학금', host: '재단', eligibility: lines, excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, unreadable: false,
     deadline: { date: '', quote: '' }, attachments: [], pdfs: [], summary: '고친 것 없음' };
-  const withAsks = FR.applyReview({ it, parts, entry, out: { ...out, asks: [raw[0]], aiDoc: { sections: [{ title: '수학 계획', guide: '쓸 것', quote: '직전 학기 12학점 이상', blanks: [] }] } }, today: '2026-11-30' }).entry;
+  /* 🔴 6번 답에 더하는 것은 **글자 목록 한 칸(extras)** 뿐이다 (2026-12-01 사고 · 리뷰).
+     겹친 배열을 더했더니 형식 검사기가 「The compiled grammar is too large」로 검토 요청을 전부 거절했다(돈은 안 나갔지만 6번이 18시간 멈췄다).
+     객체 목록 셋으로 편 꼴도 규칙 수가 거의 같아 통과를 장담할 수 없다 — 그래서 잘 돌던 꼴(BASE_SCHEMA)에 글자 목록 하나만 더하고, 줄의 뜻은 받는 쪽(parseExtras)이 푼다:
+       Q || 자격 줄 || 질문 || 예이면 || 아니요이면 || 처지 || 근거      S || 절 이름 || 안내 || 근거      B || 칸 이름 || 채울 곳   (B 는 바로 앞 S 절의 칸) */
+  const EX = [
+    `Q || ${raw[0].line} || ${raw[0].q} || yes || no || - || ${raw[0].quote}`,
+    'S || 수학 계획 || 쓸 것 || 직전 학기 12학점 이상',
+    'B || 학번 || profile:studentId',
+    'B || 수료 여부 || ask:0',
+  ];
+  const withAsks = FR.applyReview({ it, parts, entry, out: { ...out, extras: EX }, today: '2026-11-30' }).entry;
+  eq('  글자 줄 → 앱이 쓰는 꼴: 질문의 보기는 예·아니요·잘 모르겠어요 · 빈칸은 바로 앞 절에(절 번호를 세지 않는다)',
+    [((withAsks.asks || [])[0] || {}).options, withAsks.aiDoc && withAsks.aiDoc.sections.map((s) => s.blanks)],
+    [[{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }, { label: '잘 모르겠어요', verdict: 'unknown' }], [[{ label: '학번', fill: 'profile:studentId' }, { label: '수료 여부', fill: 'ask:0' }]]]);
+  const px = A.parseExtras ? A.parseExtras([
+    'q || 줄1 || 질문1 || Yes(충족) || NO || trait:dorm || 근거 || 안에 || 가 있어도 한 덩어리',
+    'Q || 줄2 || 질문2 || 글쎄 || 몰라 || - || 근거2',
+    'Q || 줄3 || 질문3 || unknown || yes || || 근거3',
+    'B || 절보다 앞선 칸 || write', 'S || 절1 || 안내1 || 근거s', 'B || 칸1 || -', '모르는 줄', 42, 'S || 절2 || || 근거t',
+  ]) : { asks: [], doc: null };
+  eq('  parseExtras — 판정 글자는 대소문자·괄호 꼬리를 봐준다 · 알아볼 수 없는 판정은 unknown(틀린 미달을 만들지 않는다) · 둘 다 unknown 인 질문은 버린다 · 근거 안의 || 는 한 덩어리',
+    px.asks.map((a) => [a.line, a.options.map((o) => o.verdict), a.fact, a.quote]),
+    [['줄1', ['yes', 'no'], 'trait:dorm', '근거 || 안에 || 가 있어도 한 덩어리'], ['줄3', ['unknown', 'yes'], '', '근거3']]);
+  eq('  절보다 앞선 칸·모르는 줄·글자가 아닌 것은 버린다 · 「-」 는 빈 채울 곳 · 질문 번호(ask:n)는 Q 줄의 차례 그대로(버린 Q 도 센다 — asksOf 가 src 로 잇는다)',
+    [px.doc && px.doc.sections.map((s) => [s.title, s.blanks]), px.asks.map((a) => a.src)], [[['절1', [{ label: '칸1', fill: '' }]], ['절2', []]], [0, 2]]);
+  eq('  🔴 꼴에 더한 것은 글자 목록 한 칸(extras)뿐 — 겹친 배열·객체 목록을 더하지 않는다 · 물러설 꼴(BASE_SCHEMA)과 그 한 칸만 다르다',
+    [JSON.stringify((FR.SCHEMA.properties || {}).extras), FR.SCHEMA.required.includes('extras'), !!FR.BASE_SCHEMA && Object.keys(FR.SCHEMA.properties).filter((k) => !(k in FR.BASE_SCHEMA.properties)),
+      ['asks', 'aiDoc', 'docSections', 'docBlanks'].some((k) => k in (FR.SCHEMA.properties || {}))],
+    ['{"type":"array","items":{"type":"string"}}', true, ['extras'], false]);
+  if (typeof FR.askWithFallback === 'function') {
+    const calls = [];
+    const tooLarge = Object.assign(new Error('400 {"type":"error","error":{"type":"invalid_request_error","message":"The compiled grammar is too large, which would cause performance issues."}}'), { status: 400 });
+    const fakeAsk = async (schema) => { calls.push(schema === FR.SCHEMA ? 'full' : schema === FR.BASE_SCHEMA ? 'base' : '?'); if (schema === FR.SCHEMA) throw tooLarge; return { out: { ok: 1 }, usd: 0.1 }; };
+    const st = {};
+    const r1 = await FR.askWithFallback(fakeAsk, st), r2 = await FR.askWithFallback(fakeAsk, st);
+    const other = await FR.askWithFallback(async () => { throw new Error('529 overloaded'); }, {}).catch((e) => String(e.message));
+    eq('  형식 거절(grammar too large)이면 물러선 꼴로 다시 묻고 · 그 실행의 다음 공고는 처음부터 물러선 꼴로 · 다른 오류는 그대로 던진다',
+      [calls, r1.out, r1.noAsks, r2.noAsks, st.baseOnly, other], [['full', 'base', 'base'], { ok: 1 }, true, true, true, '529 overloaded']);
+    /* 🔴 물러선 꼴로는 질문을 못 받는다 — 이미 검토했던 공고를 그 꼴로 다시 보면 돈만 나간다(리뷰 12-01). 그런 공고는 묻지 않고 건너뛴다(allowBase: false) */
+    const calls2 = [], st2 = {};
+    const ask2 = async (schema) => { calls2.push(schema === FR.SCHEMA ? 'full' : 'base'); if (schema === FR.SCHEMA) throw tooLarge; return { out: {}, usd: 0.1 }; };
+    const s1 = await FR.askWithFallback(ask2, st2, { allowBase: false }), s2 = await FR.askWithFallback(ask2, st2, { allowBase: false }), s3 = await FR.askWithFallback(ask2, st2, { allowBase: true });
+    eq('  🔴 이미 검토했던 공고(allowBase: false)는 형식이 거절되면 물러선 꼴로 묻지 않고 건너뛴다(돈 0) · 처음 보는 공고는 물러선 꼴로 검토',
+      [calls2, s1.skipped, s2.skipped, !!s3.skipped, s3.noAsks], [['full', 'base'], true, true, false, true]);
+  } else eq('  askWithFallback 이 있다', false, true);
+  /* 물러선 꼴로 검토한 답(질문·문서 칸 없음)이 카드에 있던 질문·문서를 지우지 않는다 — 줄이 그대로인 질문과 문서는 남긴다 */
+  const had = { ...entry, asks: [{ line: lines[0], q: '있던 질문', options: [], fact: null, quote: lines[0], src: 0 }, { line: '사라진 줄', q: 'x', options: [], fact: null, quote: 'x', src: 1 }], aiDoc: { sections: [{ title: '있던 절', guide: '', quote: 'q', blanks: [] }] } };
+  const kept = FR.applyReview({ it, parts, entry: had, out, today: '2026-11-30', keepAsks: true }).entry;
+  eq('  🔴 물러선 검토(keepAsks)는 카드에 있던 질문(줄이 남은 것)과 문서를 지우지 않는다', [(kept.asks || []).map((a) => a.q), kept.aiDoc && kept.aiDoc.sections[0].title], [['있던 질문'], '있던 절']);
   const none = FR.applyReview({ it, parts, entry, out, today: '2026-11-30' }).entry;
   const unread = FR.applyReview({ it, parts, entry, out: { ...out, unreadable: true }, today: '2026-11-30' }).entry;
   eq('applyReview — 6번 답의 asks·aiDoc 이 카드에 실린다 · 답에 없으면 빈 목록·null · 카드를 못 읽었으면(unreadable) 옛 카드의 것 그대로',
     [(withAsks.asks || []).map((a) => a.line), (withAsks.aiDoc && withAsks.aiDoc.sections.map((s) => s.title)), none.asks, none.aiDoc, unread.asks],
     [['직전 학기 12학점 이상 이수한 자'], ['수학 계획'], [], null, [{ line: 'x' }]]);
-  eq('  응답 꼴(SCHEMA)에 asks·aiDoc 이 필수 칸이다', ['asks', 'aiDoc'].map((k) => FR.SCHEMA.required.includes(k) && !!(FR.SCHEMA.properties || {})[k]), [true, true]);
-  eq('  지시문(SYSTEM)이 질문·문서를 시키고 처지 열쇠 목록을 박아 준다(dorm)', [/asks/.test(FR.SYSTEM), /aiDoc/.test(FR.SYSTEM), /\bdorm\b/.test(FR.SYSTEM)], [true, true, true]);
+  eq('  지시문(SYSTEM)이 extras 줄 셋(Q·S·B)을 시키고 처지 열쇠 목록을 박아 준다(dorm)', [/extras/.test(FR.SYSTEM), /Q \|\| /.test(FR.SYSTEM) && /S \|\| /.test(FR.SYSTEM) && /B \|\| /.test(FR.SYSTEM), /\bdorm\b/.test(FR.SYSTEM)], [true, true, true]);
   const AC = await import('../collector/act-card.mjs');
-  eq('  활동 지시문(ACT_REVIEW_SYSTEM)도 같다', [/asks/.test(AC.ACT_REVIEW_SYSTEM), /aiDoc/.test(AC.ACT_REVIEW_SYSTEM)], [true, true]);
+  eq('  활동 지시문(ACT_REVIEW_SYSTEM)도 같다', [/extras/.test(AC.ACT_REVIEW_SYSTEM), /Q \|\| /.test(AC.ACT_REVIEW_SYSTEM)], [true, true]);
 }
 
 /* 판정 — 공용 lineVerdict 한 곳이 엔진이 「모름」으로 둔 줄만 AI 답으로 덮는다(match-engine · 화면·알림·적합도가 같은 판정) */

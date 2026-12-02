@@ -1,22 +1,25 @@
-## 📄 신청서 원본 → PDF 리포트 (2026-11-30)
+## 📄 신청서 원본 → PDF 리포트 (2026-12-01)
 
 공고 첨부의 신청서 원본(HWP·HWPX·DOC·DOCX·PDF)을 글자 하나 안 바꾸고 PDF 로 바꿔 `data/forms-pdf/` 에 둡니다(마감 전 공고만 · 마감 뒤 지움).
 🔴 양식을 만들어 내지 않습니다 — 못 바꾼 것은 아래에 이유와 함께 남깁니다.
 
-대상 공고 41건 · 파일 54개 — 이번에 바꿈 0 · 이미 있어 건너뜀 53 · 못 바꿈 0 · 원본을 아직 못 받음 0 · 마감 지나 지움 2건
+대상 공고 41건 · 파일 55개 — 이번에 바꿈 9 · 이미 있어 건너뜀 45 · 못 바꿈 0 · 원본을 아직 못 받음 0 · 마감 지나 지움 6건
 
-### 마감이 지나 지운 공고 — 2건
-- act-1nx44jd
-- act-0mgjdhu
+### 마감이 지나 지운 공고 — 6건
+- auto-otice06doarticleno140764
+- auto-orykeywordpaged1slug2026-0ezoyxo
+- auto-skor478126688artclviewdo
+- auto-amepagescholarshipnotice-1p6dyle
+- auto-0713no2516266sitedvscdkr
+- auto-q1brddate20261105brdseq1
 
 ### 최종 검토가 내린 사본 — 1개 (다시 만들지 않는다 · 원본이나 글꼴 표가 바뀌면 다시 만든다 · 그때까지 앱에는 원본 파일만)
 - auto-tegory1moddocumentuid431 · 3-2-2027학년도-1학기-장학선정신청서.doc
 
-### 원본 내용을 읽고 이름과 다르게 가른 첨부 — 10개
+### 원본 내용을 읽고 이름과 다르게 가른 첨부 — 9개
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-sknou51815772artclviewdo · ★붙임2_공적활동확인서(활동사진 포함)_신규서식_2026-2학기.hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-2570viewdocurrentpageno1 · [서식]글로벌여성리더장학금.hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-2582viewdocurrentpageno1 · [서식]차세대여성리더장학금.hwp
-- ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-0713no2516266sitedvscdkr · [서식] 1~3.hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-amepagescholarshipnotice-0ywblu5 · [붙임2] 27년도_제출서류양식.hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-tegory1moddocumentuid432 · 선발자-제출서류서약서-및-수혜-후기-보고서.hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-amepagescholarshipnotice-0k6yc5n · 3-(서식) 포토에세이.docx

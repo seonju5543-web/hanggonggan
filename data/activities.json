@@ -1,362 +1,208 @@
 {
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
   {
-   "title": "[한양대학교] AI 창업 인사이트 특강 참가자 모집(12/2(수) 18:00)",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899",
+   "title": "경남도, 청년 꿈 아카데미 ‘찾아가는 토크 콘서트’ 창원편 개최",
+   "url": "https://youth.gyeongnam.go.kr/youth/board.es?mid=a10501020000&bid=0006&list_no=7002&act=view",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "경남청년정보플랫폼",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-0cuqev2"
+  },
+  {
+   "title": "2023 개벽 꿈나무 가자 세계속으로!! 우리역사문화 탐방단 모집 안내",
+   "url": "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=213",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp",
+     "url": "javascript:fn_fileDownload(90)"
+    },
+    {
+     "name": "개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp",
+     "url": "javascript:fn_fileDownload(91)"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "해외·교류",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "(사)개벽장학회",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-01",
+   "id": "act-0kzq27b"
+  },
+  {
+   "title": "문화예술 연수단원 지원사업",
+   "url": "https://arko.or.kr/board/view/4053?cid=1811182",
+   "kind": "대외활동",
+   "deadline": "2027-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2027-01-01 ~ 2027-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "민간 예술단체 및 공립기관에 청년 신규인력 채용 인건비(10개월분)를 지원하여, 문화예술관련 전공 청년에게 창작실연 프로젝트 실무 참여 기회를 제공하고 현장형 전문인력을 육성하는 지원사업"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "한국문화예술위원회",
+   "api": "youthPolicy",
+   "apiId": "20260928005400113612",
+   "id": "api-youthPolicy-20260928005400113612",
+   "eligibilityLines": [
+    "34세 이하(1992.1.1. 이후 출생자) 문화예술분야 전공 졸업자 또는 ’27.2월 졸업예정자",
+    "*제대군인 의무복무기간에 따른 지원할수 있는 기간 연장시",
+    "(복무기간 2년 이상) 1989.1.1. 이후",
+    "/ (1~2년 미만) 1990.1.1. 이후",
+    "/ (1년 미만) 1991.1.1. 이후 출생자"
+   ],
+   "eligibilityExcludes": [
+    "기존 단체 근무자 채용불가",
+    "직접일자리사업 20개월 및 2회 초과 참여자 채용불가",
+    "대학교 재학생 및 휴학생, 졸업유예자 채용불가",
+    "참여단체 대표자와 이해관계자(배우자, 직계가족, 4촌 이내 친인척) 채용불가"
+   ],
+   "noticeLines": [
+    "문화예술분야 전공자 신규채용 시 인건비 일부 지원",
+    "신청 방법 : 홈페이지 참조 (https://www.arko.or.kr/main/arko)",
+    "심사 방법 : 홈페이지 참조 (https://www.arko.or.kr/main/arko)",
+    "제출 서류 : (필수) 2027년도 문예진흥기금 지원신청서 (필수) 4대 사회보험 사업장 가입자 명부 (필수) 고용보험 사업장 자격취득자 명부"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "(필수) 2027년도 문예진흥기금 지원신청서",
+    "(선택) 4대 사회보험 완납증명서",
+    "(선택) 정규직 고용 계약서(계약기간 없음)"
+   ],
+   "foundAt": "2026-12-01",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "청년도약 인재양성 부트캠프",
+   "url": "https://blog.naver.com/we_are_youth/224324345256",
    "kind": "대외활동",
    "field": "교육·캠프",
-   "deadline": "2026-12-01",
+   "deadline": "2028-02-29",
    "deadlineHint": null,
    "excerpts": [
     {
      "label": "모집기간",
-     "text": "2026-11-26 ~ 2026-12-01"
+     "text": "2026-07-07 ~ 2028-02-29"
     },
     {
-     "label": "대상",
-     "text": "수도권 내 (예비)창업자 누구나"
+     "label": "혜택",
+     "text": "청년도약 인재양성 부트캠프는 대학의 우수한 교육 체계와 교내 기반 시설(인프라)을 활용하여 청년들에게 재도약 기회를 제공하는 프로그램이며, <첨단인재형> 은 AI, 반도체, 이차전지, 항공우주 등 첨단분야 중심의 교육을, <실전인재형> 은 인문,사회,예슬, 서비스 등의 분야에서 직무 …"
     },
     {
-     "label": "활동지역",
-     "text": "서울"
+     "label": "주최",
+     "text": "한국산업기술진흥원"
     }
    ],
    "attachments": [],
    "school": "",
    "campus": "",
-   "host": "한양대학교 창업지원단",
-   "api": "kstartup",
-   "apiId": "179899",
-   "id": "api-kstartup-179899",
+   "host": "교육부",
+   "api": "youthPolicy",
+   "apiId": "20260714005400113259",
+   "id": "api-youthPolicy-20260714005400113259",
    "eligibilityLines": [
-    "수도권 내 (예비)창업자 누구나"
+    "첨단산업 분야 취·창업을 희망하는 청년(만19세 ~ 34세 이하 청년)"
    ],
    "noticeLines": [
-    "다양한 산업 분야의 AI 활용 사례를 살펴보고, 그 안에서 발견할 수 있는 새로운 비즈니스 기회와 현실에 대해 이야기 나누고자 합니다.",
-    "AI 기업을 직접 운영하며 경험한 사례를 바탕으로, 창업을 준비하거나 AI 비즈니스에 관심 있는 분들과 유익한 시간을 함께할 예정입니다.",
-    "관심 있는 분들의 많은 참여 바랍니다.",
-    "온라인 접수 : https://forms.gle/2TpLW1W7JRFPecYKA"
+    "청년(비재학생) 대상으로 대학-기업이 함께 수준별 단기 집중교육을 제공하여 역량 제고 및 사회참여 기회 제공",
+    "신청 방법 : (온라인신청)https://www.nais.or.kr/ 청년도약 부트캠프 ->교육프로그램 신청 -> 회원가입 및 로그인 -> 대학별 교육프로그램 확인 및 하단의 신청하기 버튼 클릭 -> 정보 입력 후 제출 * 신청기간은 각 대학별로 상이함.",
+    "기타 : 첨단산업 분야 취·창업을 희망하는 청년(만19세 ~ 34세 이하) 청년"
    ],
    "detailsV": 7,
-   "foundAt": "2026-11-27",
+   "foundAt": "2026-12-01",
    "seenAt": "2026-12-01",
    "excerptsAt": "2026-12-01"
   },
   {
-   "title": "[ART-AI ACADEMY] AI 숏폼 워크숍",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179849",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-01",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-19 ~ 2026-12-01"
-    },
-    {
-     "label": "대상",
-     "text": "AI 영상 제작 및 콘텐츠에 관심 있는 청년 30명 (개인 참가)"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "마포청년창업취업지원센터 나루",
-   "api": "kstartup",
-   "apiId": "179849",
-   "id": "api-kstartup-179849",
-   "eligibilityLines": [
-    "AI 영상 제작 및 콘텐츠에 관심 있는 청년 30명 (개인 참가)",
-    "대상 연령 : 만 20세 이상 ~ 만 39세 이하"
-   ],
-   "noticeLines": [
-    "[ART-AI ACADEMY] AI 숏폼 워크숍 교육을 진행하오니, 많은 관심과 지원 부탁드립니다.",
-    "온라인 접수 : https://www.naroo.or.kr/bbs/content.php?co_id=program_view&np_seq=1317"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-24",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "[창업행사] IR 피칭·피치덱 완성, 1:1 피치덱 밀착 멘토링까지 한 번에!!!",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179871",
-   "kind": "대외활동",
-   "field": "멘토링",
-   "deadline": "2026-12-03",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-23 ~ 2026-12-03"
-    },
-    {
-     "label": "대상",
-     "text": "예비 및 초기 청년(만 19세~39세) 창업가"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "마포청년창업취업지원센터 나루",
-   "api": "kstartup",
-   "apiId": "179871",
-   "id": "api-kstartup-179871",
-   "eligibilityLines": [
-    "예비 및 초기 청년(만 19세~39세) 창업가",
-    "대상 연령 : 만 20세 이상 ~ 만 39세 이하"
-   ],
-   "noticeLines": [
-    "[창업행사] IR 피칭·피치덱 완성, 1:1 피치덱 밀착 멘토링까지 한 번에!!! 창업행사를 진행하오니, 많은 관심과 지원 부탁드립니다.",
-    "온라인 접수 : https://www.naroo.or.kr/bbs/content.php?co_id=program_view&np_seq=1319"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-25",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 여성창업 change-up 피칭 대회 참가자 모집",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179862",
-   "kind": "대외활동",
-   "deadline": "2026-12-04",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-20 ~ 2026-12-04"
-    },
-    {
-     "label": "대상",
-     "text": "-(예비창업자) 우수 창업 아이디어를 가진 예비창업자 (대구시 거주자) -(창업자) 공고일 기준 3년 이내 창업자 (대구사업장소재지)"
-    },
-    {
-     "label": "활동지역",
-     "text": "대구"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "달구벌여성인력개발센터",
-   "api": "kstartup",
-   "apiId": "179862",
-   "id": "api-kstartup-179862",
-   "eligibilityLines": [
-    "(예비창업자) 우수 창업 아이디어를 가진 예비창업자 (대구시 거주자)",
-    "(창업자) 공고일 기준 3년 이내 창업자 (대구사업장소재지)"
-   ],
-   "noticeLines": [
-    "잠재력 있는 예비창업자 및 혁신 소상공인을 대상으로 보유 또는 출시 예정인 제품을 발표하고 평가하여 우수 창업 아이디어 발굴을 통한 여성창업 활성화를 도모하고자 2026년 『여성창업 change-up 피칭 대회』를 다음과 같이 개최하오니 많은 관심과 참여 바랍니다.",
-    "온라인 접수 : https://w-startup.daegu.go.kr/business/343"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-25",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 초기창업패키지 로켓십 IR 경진대회 참가기업 모집 (4회차: 자율 분야)",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179841",
+   "title": "글로벌 AI로봇 해커톤 개최 지원",
+   "url": "https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do",
    "kind": "공모전",
-   "field": "창업",
-   "deadline": "2026-12-04",
+   "field": "IT·소프트웨어",
    "deadlineHint": null,
    "excerpts": [
     {
      "label": "모집기간",
-     "text": "2026-11-20 ~ 2026-12-04"
+     "text": "상시"
     },
     {
-     "label": "대상",
-     "text": "'23년~'26년 초기창업패키지 선정·졸업기업"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
+     "label": "혜택",
+     "text": "ㆍ(일반주제) 지역산업 현장에서의 문제 탐색 및 인지, 해결 방안 모색 ㆍ(제조현장) AI로봇 기술의 융합 가능성을 실험하는 플랫폼 구축"
     }
    ],
    "attachments": [],
    "school": "",
    "campus": "",
-   "host": "씨엔티테크(주)",
-   "api": "kstartup",
-   "apiId": "179841",
-   "id": "api-kstartup-179841",
-   "eligibilityLines": [
-    "'23년~'26년 초기창업패키지 선정·졸업기업"
-   ],
+   "host": "대구광역시 인공지능혁신성장실 기계로봇과",
+   "api": "youthPolicy",
+   "apiId": "20261101005400214673",
+   "id": "api-youthPolicy-20261101005400214673",
    "noticeLines": [
-    "씨엔티테크 초기창업패키지 운영사무국은 스타트업의 투자유치와 네트워크 확장을 지원하기 위해, 산업별 특화 투자사를 초청한 IR 경진대회를 개최합니다. 투자유치를 희망하는 전(全)분야 초기창업패키지 선정기업 및 졸업기업 여러분의 많은 관심과 적극적인 참여를 바랍니다."
+    "지역 미래 AI로 산업을 주도할 전문 기술개발 육성에 기여하고 성장가능한 AI로봇 융합 생태계 조성"
    ],
    "detailsV": 7,
-   "documents": [
-    "참가신청서",
-    "사업계획서",
-    "신청자격증빙 등",
-    "개인정보 수집 및 이용 동의서",
-    "참가기업 의무사항 확인서",
-    "사업계획서 (IR Deck)",
-    "PPT 형식의 투자유치 사업계획서"
-   ],
-   "documentsV": 1,
-   "foundAt": "2026-11-24",
+   "foundAt": "2026-12-01",
    "seenAt": "2026-12-01",
    "excerptsAt": "2026-12-01"
   },
   {
-   "title": "<2026년 제조공정 마스터 클래스> 프로그램 참여자 모집",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806",
+   "title": "경기북부 청년 서포터즈 운영",
+   "url": "https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81",
    "kind": "대외활동",
-   "deadline": "2026-12-09",
+   "field": "서포터즈·기자단",
    "deadlineHint": null,
    "excerpts": [
     {
      "label": "모집기간",
-     "text": "2026-11-13 ~ 2026-12-09"
+     "text": "상시"
     },
     {
-     "label": "대상",
-     "text": "- 제조·설계·메이커 분야에 관심 있는 (예비)창업자 및 대학(원)생, 일반인 - 시제품 제작 및 제조 기술 역량 강화를 희망하는 (예비)창업자 및 대학(원)생, 일반인 등"
-    },
-    {
-     "label": "활동지역",
-     "text": "충북"
+     "label": "혜택",
+     "text": "경기북부발전 홍보 온·오프라인 활동 - (온라인) 경기북부대개발 등 경기북부 주요 정책 소개 콘텐츠 제작 및 SNS·공식 채널을 통한 공유 - (오프라인) 북부발전 관련 토론회, 포럼 등 참여"
     }
    ],
    "attachments": [],
    "school": "",
    "campus": "",
-   "host": "충북Pro메이커센터",
-   "api": "kstartup",
-   "apiId": "179806",
-   "id": "api-kstartup-179806",
+   "host": "경기도 경기북부특별자치도추진단 특례정책과",
+   "api": "youthPolicy",
+   "apiId": "20261031005400214665",
+   "id": "api-youthPolicy-20261031005400214665",
    "eligibilityLines": [
-    "제조·설계·메이커 분야에 관심 있는 (예비)창업자 및 대학(원)생, 일반인",
-    "시제품 제작 및 제조 기술 역량 강화를 희망하는 (예비)창업자 및 대학(원)생, 일반인 등"
+    "개인 소셜미디어(SNS) 활발히 운영하는 자, 디자인 및 영상 편집 우수자"
    ],
    "noticeLines": [
-    "충북Pro메이커센터에서는 디지털 제조 및 제조 공정 역량 강화를 위한 프로그램을 진행합니다.",
-    "제조 창업 및 제조 기술에 대해 관심 있는 분들의 많은 참여 신청 바랍니다.",
-    "온라인 접수 : https://forms.gle/aMqJP4KX59a3geh38"
+    "경기북부 청년 서포터즈를 활용한 홍보 활동으로 경기북부 대개발 등",
+    "경기북부 발전 필요성에 대한 도민 공감대 형성 추진 기회 부여",
+    "기타 : 위 내용은 사업 안내를 위함으로, 사업 기간 및 제출 서류 등은 반드시 사업 추진 기관의 상세 공고를 확인하시길 바랍니다."
    ],
    "detailsV": 7,
-   "foundAt": "2026-11-16",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2027년 상반기「IBK창공(創工) UNIST캠프」모집 공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179834",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-10",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-16 ~ 2026-12-10"
-    },
-    {
-     "label": "대상",
-     "text": "- 공고 마감일 기준 (예비)창업팀, 업종 제한 없음 - (학생창업) 업력 7년 이내 경상권* 소재 대학(원)생 창업기업 - (예비창업) 대표자 소재지가 경상권*인 만 39세 이하 청년 *경상권 : 부산/대구/울산/경상남북도 ※ 학생창업 : 사업자등록 완료 기업을 뜻함. 즉, 사업자가…"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "IBK기업은행",
-   "api": "kstartup",
-   "apiId": "179834",
-   "id": "api-kstartup-179834",
-   "eligibilityLines": [
-    "공고 마감일 기준 (예비)창업팀, 업종 제한 없음",
-    "(학생창업) 업력 7년 이내 경상권* 소재 대학(원)생 창업기업",
-    "(예비창업) 대표자 소재지가 경상권*인 만 39세 이하 청년",
-    "*경상권 : 부산/대구/울산/경상남북도",
-    "※ 학생창업 : 사업자등록 완료 기업을 뜻함. 즉, 사업자가 존재할 경우 학생 창업 자격에 부합해야 하며, 학생 신분의 기준은 각 학교별 발급서류에 표기된 사항에 따름",
-    "※ 예비창업자는 선정 후 3개월이내 사업자등록 필수",
-    "대상 연령 : 만 20세 이상 ~ 만 39세 이하"
-   ],
-   "noticeLines": [
-    "IBK기업은행은 축적된 중소기업금융 노하우, 컨설팅 역량, 네트워크 등을 적극 활용하여 학생·예비창업기업들의 혁신 성장을 위해 2027년 상반기「IBK창공(創工) UNIST캠프」혁신창업기업을 모집합니다.",
-    "온라인 접수 : https://www.ibkchanggong.com/scr/appl/applRecrtVw001.do"
-   ],
-   "detailsV": 7,
-   "documents": [
-    "사업계획서 (홈페이지 內 양식 또는 자유양식)",
-    "법인등기부등본 (개인사업자 제외)"
-   ],
-   "documentsV": 1,
-   "foundAt": "2026-11-18",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2027년 상반기 「IBK창공(創工) 서울대캠프」 모집 공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179814",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-10",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-16 ~ 2026-12-10"
-    },
-    {
-     "label": "대상",
-     "text": "서울대학교 대학(원)생*으로 구성된 (예비)창업자 (업종 제한 없음) - 학생창업: 서울대학교 대학(원)생*이 설립한 창업 3년 이내 기업 - 예비창업: 서울대학교 대학(원)생*으로 구성된 예비창업자** * 공고일 기준 서울대학교 재학 또는 졸업·수료 3년 이내 대학(원)생 ** 예비…"
-    },
-    {
-     "label": "활동지역",
-     "text": "서울"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "IBK기업은행 IBK창공(創工) 서울대캠프",
-   "api": "kstartup",
-   "apiId": "179814",
-   "id": "api-kstartup-179814",
-   "eligibilityLines": [
-    "서울대학교 대학(원)생*으로 구성된 (예비)창업자 (업종 제한 없음)",
-    "학생창업: 서울대학교 대학(원)생*이 설립한 창업 3년 이내 기업",
-    "예비창업: 서울대학교 대학(원)생*으로 구성된 예비창업자**",
-    "* 공고일 기준 서울대학교 재학 또는 졸업·수료 3년 이내 대학(원)생",
-    "** 예비창업자는 선정 후 3개월 이내 사업자등록 필수",
-    "※ 선발 시 서울대캠프 사무공간 필수 입주 (4인실 1실, 2인실 1실 / 최종 선발 순위에 따라 희망 공간 우선 배정)"
-   ],
-   "noticeLines": [
-    "IBK기업은행은 중소기업금융 노하우, 컨설팅 역량, 네트워크를 활용해 서울대 학생·예비창업기업의 혁신 성장을 위한 2027년 상반기「IBK창공(創工) 서울대캠프」를 모집합니다.",
-    "온라인 접수 : http://www.ibkchanggong.com"
-   ],
-   "detailsV": 7,
-   "documents": [
-    "사업계획서 (홈페이지 내 양식 또는 자유양식)",
-    "법인등기부등본 (개인사업자, 예비창업자 제외)",
-    "최근 3개년 표준 재무제표 (2023~2025년, 표준 재무제표증명 포함)",
-    "부가세 과세표준 확인원 (2026년 매출액 확인용) (예비창업자 제외)",
-    "서울대학교 대학(원) 재학 및 졸업",
-    "수료 증명서"
-   ],
-   "documentsV": 1,
-   "foundAt": "2026-11-16",
+   "foundAt": "2026-12-01",
    "seenAt": "2026-12-01",
    "excerptsAt": "2026-12-01"
   },
@@ -395,250 +241,6 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-12-01",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 3차 포텐셜씨드(Potential Seed) 경작형 프로그램 참여기업 모집 공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860",
-   "kind": "대외활동",
-   "deadline": "2026-12-11",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-23 ~ 2026-12-11"
-    },
-    {
-     "label": "대상",
-     "text": "투자유치를 희망하는 5년 이내 법인 및 개인사업자 (지역 무관) - 최초 공고일 기준 ｢중소기업창업 지원법｣제2조 제1호, 2호에 따른 창업기업으로 ‘사업 개시한 날’ 로부터 5년이 지나지 않은 기업 (2021년 11월 23일 이후 창업한 기업, 법인기업일 경우 등기부등본상의 설립연월…"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "(재)울산창조경제혁신센터",
-   "api": "kstartup",
-   "apiId": "179860",
-   "id": "api-kstartup-179860",
-   "eligibilityLines": [
-    "투자유치를 희망하는 5년 이내 법인 및 개인사업자 (지역 무관)",
-    "최초 공고일 기준 ｢중소기업창업 지원법｣제2조 제1호, 2호에 따른 창업기업으로 ‘사업 개시한 날’ 로부터 5년이 지나지 않은 기업 (2021년 11월 23일 이후 창업한 기업, 법인기업일 경우 등기부등본상의 설립연월일 기준)",
-    "업력 3~5년 기업일 경우, 국내·외 투자 유치 이력이 없는 기업",
-    "사업 공고일 기준 회사설립이 완료된 기업(사업자등록증 보유)",
-    "창업기업 확인서 발급이 가능한 기업"
-   ],
-   "noticeLines": [
-    "울산창조경제혁신센터에서는 『2026년 3차 포텐셜 씨드(Potential Seed) 경작형 프로그램』의 참여기업 모집을 다음과 같이 공고하오니 전국 유망 스타트업의 많은 참여 바랍니다.",
-    "* 2026 포텐셜 씨드(Potential Seed) 경작형 프로그램 : 투자 유치를 희망하는 잠재력 높은 씨앗(기업)을 발견하여 첫 투자부터 마지막 EXIT까지 전주기 밀착 액셀러레이팅하는 경작형 발굴 프로그램",
-    "온라인 접수 : https://ulsanstartuphub.kr/program?category=apply&mod=view&class=%EC%A0%84%EC%B2%B4&page=0&key=&idx=139&set=&sort=reg"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-27",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년도 스타트업 및 중소기업 성장전략 세미나 참가기업 모집",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179684",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-15",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-01 ~ 2026-12-15"
-    },
-    {
-     "label": "대상",
-     "text": "스타트업 및 중소기업 대표자, 임원"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "사단법인 한국스타트업육성협회",
-   "api": "kstartup",
-   "apiId": "179684",
-   "id": "api-kstartup-179684",
-   "eligibilityLines": [
-    "스타트업 및 중소기업 대표자, 임원"
-   ],
-   "noticeLines": [
-    "스타트업 및 중소기업이 경영역량을 강화하고 지속가능한 성장기반을 마련할 수 있도록 특허·기업인증·세무·노무·법무·법률 등 6개 분야 전문가의 실무 중심 교육과 맞춤형 상담을 지원하는 세미나를 다음과 같이 안내드립니다. 참여를 희망하시는 스타트업 및 중소기업 대표님께서는 아래 내용을 확인하신 후, 기한 내 신청해 주시기 바랍니다.",
-    "온라인 접수 : https://forms.gle/ASU4BHV52mtiE3Xc9"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-23",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참가자 모집 공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853",
-   "kind": "대외활동",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-20 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "예비창업자, 기창업자"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "강동구 청년해냄센터",
-   "api": "kstartup",
-   "apiId": "179853",
-   "id": "api-kstartup-179853",
-   "eligibilityLines": [
-    "예비창업자, 기창업자"
-   ],
-   "noticeLines": [
-    "강동구 청년해냄센터에서 12월 취약 분야 상시 컨설팅 계획을 다음과 같이 공고하니 참여 희망자는 안내에 따라 신청하시기 바랍니다.",
-    "온라인 접수 : http://www.gdhaenaem.com/?c=169"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-28",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
-   "kind": "대외활동",
-   "field": "멘토링",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-07-07 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "서울시 소재 녹색분야 중소기업 및 예비창업자 ① 「중소기업기본법」 제2조의 중소기업으로서, 본사 또는 지사 (예비창업자의 경우 주소지) 의 서울시 소재 ② 기업 보유 기술 혹은 아이디어가 기후기술 38 대 분류체계에 포함되어야 하며, 기획 (개발)/ 판매 중인 제품(기술)의 에너지 절…"
-    },
-    {
-     "label": "활동지역",
-     "text": "서울"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "서울기후테크산업지원센터장",
-   "api": "kstartup",
-   "apiId": "178445",
-   "id": "api-kstartup-178445",
-   "eligibilityLines": [
-    "서울시 소재 녹색분야 중소기업 및 예비창업자",
-    "① 「중소기업기본법」 제2조의 중소기업으로서, 본사 또는 지사 (예비창업자의 경우 주소지) 의 서울시 소재",
-    "② 기업 보유 기술 혹은 아이디어가 기후기술 38 대 분류체계에 포함되어야 하며, 기획 (개발)/ 판매 중인 제품(기술)의 에너지 절감, 온실가스 저감 등 환경 관련성 필요"
-   ],
-   "noticeLines": [
-    "국가녹색기술연구소 서울기후테크산업지원센터는 서울시 내 중소기업 및 예비창업자를 위하여 다음과 같이 다양한 전문가 풀을 활용한 맞춤형 멘토링을 무료로 진행하고자 합니다. 많은 참여 부탁드립니다."
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-30",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 노동아카데미(무료교육) 모집",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-04-03 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "1. 대구시 단일 사업장 소속 노동자 및 사업주(4인 이상) 2. 대구시 여러 사업장 노동자, 예비노동자, 대구시민 등(10인 이상)"
-    },
-    {
-     "label": "활동지역",
-     "text": "대구"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "대구노동권익센터",
-   "api": "kstartup",
-   "apiId": "177060",
-   "id": "api-kstartup-177060",
-   "eligibilityLines": [
-    "대구시 단일 사업장 소속 노동자 및 사업주(4인 이상)",
-    "대구시 여러 사업장 노동자, 예비노동자, 대구시민 등(10인 이상)"
-   ],
-   "noticeLines": [
-    "노동자 권익 증진 및 역량강화를 위한 노동아카데미(무료교육) 신청 기업을 모집하오니 많은 관심과 신청 바랍니다."
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-30",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 『창창 창업 멘토단 운영사업』 참여 창업가 모집(상시멘토링 모집) 공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978",
-   "kind": "대외활동",
-   "field": "멘토링",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-03-18 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
-    },
-    {
-     "label": "활동지역",
-     "text": "경남"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "(재)창원산업진흥원",
-   "api": "kstartup",
-   "apiId": "176978",
-   "id": "api-kstartup-176978",
-   "eligibilityLines": [
-    "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
-   ],
-   "noticeLines": [
-    "혁신적인 기술창업 아이디어를 보유한 (예비)창업가를 대상으로 창업 전문 분야별 실시간 멘토-멘티 매칭을 통해 애로사항을 신속히 해결하고자 「2026년 창창 창업 멘토단 운영사업」 참여 창업가를 다음과 같이 모집 공고하오니, (예비)창업자 또는 창업기업의 많은 참여 바랍니다.",
-    "방문 접수 : 창원산업진흥원 창업인재양성팀 (경남 창원시 의창구 소계로 13 창원반계 LH아파트 101동 2층 창업지원센터)"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-30",
    "seenAt": "2026-12-01",
    "excerptsAt": "2026-12-01"
   },
@@ -891,7 +493,7 @@
     "일시 : 2026.12.5.(토) 08:30~12:30 (※ 자원봉사 활동시간 4시간 인정)",
     "장소 : 달서구 성서체육공원 축구장 (성서공단로22길 25)",
     "(※ 활동 당일 : 8:20분까지 활동장소로 집결 후 조별로 이동 예정)",
-    "내용 : 1) 출석확인, 참여자 안내 및 물품배부, 주차안내"
+    "내용 : 출석확인, 참여자 안내 및 물품배부, 주차안내"
    ],
    "foundAt": "2026-12-01",
    "seenAt": "2026-12-01",
@@ -1012,7 +614,7 @@
    "id": "api-vol1365-3556675",
    "detailsV": 7,
    "eligibilityLines": [
-    "1. 모집대상: 자원봉사활동에 관심있는 초등학교 4학년 ~ 중.고.대학생"
+    "모집대상: 자원봉사활동에 관심있는 초등학교 4학년 ~ 중.고.대학생"
    ],
    "noticeLines": [
     "※ 1365자원봉사포털 신청/ 방이1동 주민센터 방문접수 가능※",
@@ -1148,10 +750,10 @@
    "id": "api-vol1365-3555717",
    "detailsV": 7,
    "eligibilityLines": [
-    "1) 봉사 시작 시점 연령이 만 19세 이상 ~ 60세 이하이신 분 (국제진료소의 경우 대학생 봉사자만 가능)",
-    "2) 주 1회 3시간 이상, 최소 3개월 이상 봉사 가능하신 분",
-    "3) 봉사활동을 수행하기에 충분한 신체적, 정신적 건강을 갖춘 분",
-    "4) 자원봉사의 이념과 철학을 이해하고, 우리 병원 규정 안에서 자신의 시간과 능력을 자원하여 제공하길 원하시는 분"
+    "봉사 시작 시점 연령이 만 19세 이상 ~ 60세 이하이신 분 (국제진료소의 경우 대학생 봉사자만 가능)",
+    "주 1회 3시간 이상, 최소 3개월 이상 봉사 가능하신 분",
+    "봉사활동을 수행하기에 충분한 신체적, 정신적 건강을 갖춘 분",
+    "자원봉사의 이념과 철학을 이해하고, 우리 병원 규정 안에서 자신의 시간과 능력을 자원하여 제공하길 원하시는 분"
    ],
    "noticeLines": [
     "★ 매주 오전(09:00-12:00) 3개월 이상 봉사 가능한 분만 신청 부탁드립니다.",
@@ -1195,10 +797,10 @@
    "id": "api-vol1365-3555720",
    "detailsV": 7,
    "eligibilityLines": [
-    "1) 봉사 시작 시점 연령이 만 19세 이상 ~ 60세 이하이신 분 (국제진료소의 경우 대학생 봉사자만 가능)",
-    "2) 주 1회 3시간 이상, 최소 3개월 이상 봉사 가능하신 분",
-    "3) 봉사활동을 수행하기에 충분한 신체적, 정신적 건강을 갖춘 분",
-    "4) 자원봉사의 이념과 철학을 이해하고, 우리 병원 규정 안에서 자신의 시간과 능력을 자원하여 제공하길 원하시는 분"
+    "봉사 시작 시점 연령이 만 19세 이상 ~ 60세 이하이신 분 (국제진료소의 경우 대학생 봉사자만 가능)",
+    "주 1회 3시간 이상, 최소 3개월 이상 봉사 가능하신 분",
+    "봉사활동을 수행하기에 충분한 신체적, 정신적 건강을 갖춘 분",
+    "자원봉사의 이념과 철학을 이해하고, 우리 병원 규정 안에서 자신의 시간과 능력을 자원하여 제공하길 원하시는 분"
    ],
    "noticeLines": [
     "★ 매주 오후(13:30-16:30)3개월 이상 봉사 가능한 분만 신청 부탁드립니다.",
@@ -1303,337 +905,334 @@
    "excerptsAt": "2026-12-01"
   },
   {
-   "title": "평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타",
-   "url": "https://www.youthcenter.go.kr/bbs03View/48/10890",
-   "kind": "대외활동",
-   "deadlineHint": null,
-   "excerpts": [],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "온통청년 대외활동",
-   "api": "youthContent",
-   "apiId": "10890",
-   "id": "api-youthContent-10890",
-   "detailsV": 7,
-   "eligibilityLines": [
-    "대상 : 진로·취업을 고민하는 청년 누구나",
-    "주요 프로그램",
-    "• 청춘 탑승수속 : 스탬프 투어 접수(리플렛 수령)",
-    "사회초년생이 알아야할 돈 관리 첫 걸음"
+   "title": "[학생성공센터] 2026 학생성공멘토링 참여사례 공모전 개최",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142521&article.offset=0&articleLimit=10",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142521&attachNo=119604"
+    }
    ],
-   "foundAt": "2026-11-17",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
+   "deadlineHint": "제출 기간: 2026. 12. 7.(월) ~ 12. 31.(목) 나. 제출 파일명: 2026 멘토링 공모전_학번_성명_멘토링 유형_공모형태 예시",
+   "deadline": "2026-12-31",
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-17tqmmg",
+   "noticeLines": [
+    "접수기간 : 2026.12.07.(월)~12.31.(목)"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "참여대상 : 2026 학생성공멘토링 참여 학부 재학생",
+    "*2026-2학기 휴학생, 수료생 제외"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
   },
   {
-   "title": "국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신청 안내",
-   "url": "https://www.youthcenter.go.kr/bbs03View/48/10889",
+   "title": "공모 [창조산업인재양성] 2026학년도 서울 앵커 창조산업인재양성 AI 콘텐츠 공모전 진행 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12680/view.do?currentPageNo=1",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-30",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.1.( 화 ) ~ 12.30.( 수 ) 23:59"
+    }
+   ],
+   "eligibilityLines": [
+    "1 명 ( 팀 )",
+    "2 명 ( 팀 )",
+    "1 인당 500,000 원",
+    "3 명 ( 팀 )",
+    "1 인당 200,000 원",
+    "※ 상금은 팀으로 지원한 경우 대표자에게 지급함 .",
+    "나 . 사용한 AI 툴의 약관을 준수하고 , 결과물의 공개 · 상영이 가능한 요금제로 제작",
+    "다 . 실존 인물의 얼굴 · 목소리 합성 , 기존 영화 · 캐릭터 패러디 , 미허가 음원 · 폰트 사용 금지",
+    "라 . 표절 , 대리 제작 , 타 공모전 수상작으로 확인될 경우 수상 취소 및 상금 환수"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-0z6hvjn"
+  },
+  {
+   "title": "[앵커사업단]초광역 대학 연합 공동 바이오 실무 부트캠프 참가자 모집",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172061&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "1. 초광역 대학 연합 공동 바이오 실무 부트캠프 모집 안내.hwpx",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365573"
+    },
+    {
+     "name": "2. 모집 안내 포스터.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365574"
+    }
+   ],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 1.(화) ~ 12. 4.(금) 17:00 마감"
+    },
+    {
+     "label": "일시",
+     "text": "2027. 1. 18.(월)~ 1. 29.(금) / 총80시간"
+    },
+    {
+     "label": "대상",
+     "text": "교육과정을 이해할 수 있는 바이오 분야 전공자 2~3학년 재학생"
+    },
+    {
+     "label": "모집인원",
+     "text": "10명 선착순 모집"
+    }
+   ],
+   "eligibilityLines": [
+    "□ 모집대상: 교육과정을 이해할 수 있는 바이오 분야 전공자 2~3학년 재학생",
+    "- 해당 단과대학: 자연과학대학, 농업생명환경대학, 창의융합대학"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-1c1sf7k",
+   "deadline": "2026-12-04",
+   "deadlineFrom": "원문 기간 · 모집기간: 2026. 12. 1.(화) ~ 12. 4.(금) 17:00 마감"
+  },
+  {
+   "title": "독서모임 ‘책으로 통(通)하다’ 62기 참여자 모집",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172034&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "독서모임_제62기_홍보물.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365544"
+    }
+   ],
+   "deadlineHint": "모집 기간: 2026년 11월 30일(월) ~ 12월 10일(목) 4. 운영 기간: 2026년 12월 14일(월) ~ 2027년 2월 5일(금)",
+   "deadline": "2026-12-10",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026년 11월 30일(월) ~ 12월 10일(목)"
+    },
+    {
+     "label": "활동기간",
+     "text": "2026년 12월 14일(월) ~ 2027년 2월 5일(금), 총 5회 모임"
+    },
+    {
+     "label": "대상",
+     "text": "충북대학교 학부 재학생"
+    },
+    {
+     "label": "모집인원",
+     "text": "팀별 9명 , 선착순"
+    }
+   ],
+   "eligibilityLines": [
+    "모집 대상: 충북대학교 학부 재학생"
+   ],
+   "noticeLines": [
+    "모집 기간: 2026년 11월 30일(월) ~ 12월 10일(목)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-02",
+   "id": "act-1r5afva"
+  },
+  {
+   "title": "[일반] [HUSS-글로벌공생] 2026학년도 동계 취업역량강화 캠프 참가자 모집 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53765&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "부설기관",
+     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
+    },
+    {
+     "name": "부설연구기관",
+     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
+    },
+    {
+     "name": "연구지원팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
+    },
+    {
+     "name": "연구진흥팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
+    },
+    {
+     "name": "경영관리팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
+    },
+    {
+     "name": "기술지주회사",
+     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
+    },
+    {
+     "name": "광운미디어",
+     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
+    }
+   ],
+   "deadlineHint": "신청기간: ~2026년 12월 9일(수)까지 모집인원: 3명 신청대상: 광운대학교 글로벌 공생 HUSS 참여학과 재학생 중 고학년 및 졸업예정자",
+   "deadline": "2026-12-09",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "~2026년 12월 9일(수)까지"
+    },
+    {
+     "label": "대상",
+     "text": "광운대학교 글로벌 공생 HUSS 참여학과 재학생 중 고학년 및 졸업예정자"
+    },
+    {
+     "label": "모집인원",
+     "text": "3명"
+    }
+   ],
+   "eligibilityLines": [
+    "신청대상: 광운대학교 글로벌 공생 HUSS 참여학과 재학생 중 고학년 및 졸업예정자",
+    "(* 인원 미충족 시 저학년 및 비참여학과 재학생도 참여 가능)"
+   ],
+   "noticeLines": [
+    "신청기간: ~2026년 12월 9일(수)까지"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "해외·교류",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-01",
+   "id": "act-09wi03a"
+  },
+  {
+   "title": "2026학년도 겨울학기 교내 외국어특강 모집 안내",
+   "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162263/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "성신여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-01",
+   "id": "act-0h10d3e"
+  },
+  {
+   "title": "[현장실습운영팀] 2026학년도 현장실습운영 프로그램 인식조사",
+   "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162267/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "인턴·일경험",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "성신여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-01",
+   "id": "act-1h4bdta"
+  },
+  {
+   "title": "2026학년도 동계방학 <HUFS 사회봉사단> 참가자 모집",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275147/artclView.do",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "[양식] 2026학년도 동계방학 HUFS 사회봉사단 프로그램 계획서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155384/download.do"
+    },
+    {
+     "name": "[양식] 개인정보 수집·이용 동의서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2436/155385/download.do"
+    }
+   ],
+   "deadlineHint": "접수 기간 : 2026. 12. 1.( 화 )~2026. 12. 17.( 목 ) 13:00 * 최종합격자 발표일 : 2026. 12. 18.(",
+   "deadline": "2026-12-17",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 1.( 화 )~2026. 12. 17.( 목 ) 13:00"
+    },
+    {
+     "label": "활동기간",
+     "text": "2026. 12. 22.( 화 )~2027. 2. 5.( 금 ) 기간 내 최소 5 주 이상 활동하며 , 총 봉사시간 30 시간 이상 이수"
+    },
+    {
+     "label": "모집인원",
+     "text": "50 명"
+    }
+   ],
+   "eligibilityLines": [
+    "- 2026 학년도 2 학기 현재 서울캠퍼스 학부 8 학기 이내 재학생 (9 학기 이상 및 휴학생 지원 불가 )",
+    "- 한국인 및 외국인 재학생 모두 지원 가능",
+    "- 단 , 외국대학 방문 · 교환학생은 지원 불가",
+    "- 지원 현황에 따라 서류 심사를 실시하며 , 필요시 면접을 통해 최종 참가자를 선발할 수 있음"
+   ],
+   "noticeLines": [
+    "접수 기간 : 2026. 12. 1.( 화 )~2026. 12. 17.( 목 ) 13:00"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "사회봉사단 프로그램 계획서 1부 .",
+    "개인정보 수집 · 이용 동의서 1부 .",
+    "재학증명서 1부 (2026 학년도 2 학기 (2026. 9.~12.) 발급 기준)."
+   ],
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-01",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-01",
+   "paidGate": "2026-12-01",
+   "id": "act-0n8w45a"
+  },
+  {
+   "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
    "kind": "대외활동",
    "field": "멘토링",
-   "deadlineHint": null,
-   "excerpts": [],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "온통청년 취업지원",
-   "api": "youthContent",
-   "apiId": "10889",
-   "id": "api-youthContent-10889",
-   "detailsV": 7,
-   "foundAt": "2026-11-17",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "(주)데이톤 - 프로젝트 기반 UXUI 디자인 실전 캠프 과정 7기",
-   "url": "https://www.youthcenter.go.kr/bbs03View/48/10885",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadlineHint": null,
-   "excerpts": [],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "온통청년 직업훈련",
-   "api": "youthContent",
-   "apiId": "10885",
-   "id": "api-youthContent-10885",
-   "detailsV": 7,
-   "eligibilityLines": [
-    "지원자격 : 국민내일배움카드 소지자",
-    "교육비 : 국비지원(KDT) · 자부담금 40만원",
-    "• 글로벌 실무 경험",
-    "• 현직자 1:1 멘토링",
-    "한경닷컴 멘토 3명이상 참여",
-    "Figma Pro · Claude Pro · 노트북 지원",
-    "• 1:1 취업지원",
-    "이력서, 포트폴리오 컨설팅"
-   ],
-   "foundAt": "2026-11-14",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "HD현대삼호- [K-뉴딜 아카데미] HD현대 선박건조 필드테크니션 교육생 모집",
-   "url": "https://www.youthcenter.go.kr/bbs03View/48/10865",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadlineHint": null,
-   "excerpts": [],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "온통청년 직업훈련",
-   "api": "youthContent",
-   "apiId": "10865",
-   "id": "api-youthContent-10865",
-   "detailsV": 7,
-   "eligibilityLines": [
-    "• 만 15세 이상 ~ 만 34세 이하 미취업 청년",
-    "*군필자는 의무복무기간만큼 연령 상한 적용(최대 만 39세)",
-    "• 성별·병역·학력·전공 제한 없음",
-    "• 재직자 및 타 직업능력개발교육 참여자 불가",
-    "- 교육비 전액 무료",
-    "- 수료 후 조선업 분야 우수기업 취업 지원",
-    "- 훈련수당 지급 (약 100만원/월)",
-    "- HD현대삼호 야드 투어",
-    "- 현직자 강의",
-    "- 국제 선급자격 취득 지원",
-    "- 기숙사 무료 제공 (조/중/석식 포함)"
-   ],
-   "foundAt": "2026-11-04",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "게임아카데미 운영",
-   "url": "https://dcoe.or.kr/main",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-05-01 ~ 2026-12-31"
-    },
-    {
-     "label": "혜택",
-     "text": "ㆍ(교육지원) 게임개발 및 그래픽 분야 중급 이상 정규교육 운영 -기획 : 게임기획 및 분석, 스토리텔링, 시스템 기획 -프로그래밍 : 유니티 실전, AI 활용 코드 및 데이터 관리 -그래픽 : 3D Z-Brush 모델링, 유니티 UI, 컨셉아트 - AI : AI 툴깃, 생성형 AI …"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "대구광역시 문화체육관광국 콘텐츠산업과",
-   "api": "youthPolicy",
-   "apiId": "20261102005400214695",
-   "id": "api-youthPolicy-20261102005400214695",
-   "eligibilityLines": [
-    "지역 게임기업 재직자 및 업계 종사자 등"
-   ],
-   "noticeLines": [
-    "지역 게임분야 종사자 전문성 향상을 위한 역량 맞춤별 실무 교육 지원",
-    "신청 방법 : 대구콘텐츠밸리 통합누리집(dcoe.or.kr) 공고문 확인 후 온라인 신청"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-06",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "청년 취업 아카데미",
-   "url": "https://www.saha.go.kr/startup/program/list.do?mId=0302000000",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-03-01 ~ 2026-12-31"
-    },
-    {
-     "label": "혜택",
-     "text": "❍ 기 간: 연 8회(스피치 3회, 퍼스널브랜딩 3회, 지역향토기업탐방 2회) ❍ 대 상: 18~39세 사하구 거주‧활동 청년 80명 ▸ 클래스별 10명 ❍ 내 용: 스피치‧퍼스널브랜딩 교육 및 지역 우수기업 탐방 프로그램 - 성공 면접을 위한 스피치 컨설팅 & 커리어 코칭 - 인사담…"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "부산광역시 사하구 경제환경국",
-   "api": "youthPolicy",
-   "apiId": "20261030005400214639",
-   "id": "api-youthPolicy-20261030005400214639",
-   "noticeLines": [
-    "❍ 청년의 노동시장 조기 진입을 위한 취업역량 강화 및 능력 개발 지원",
-    "❍ 면접, 채용 트렌드를 반영한 참여자별 맞춤 컨설팅 진행"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-06",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026 서울형 청년인턴 직무캠프",
-   "url": "https://youth.seoul.go.kr/content.do?key=2310100012",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-03-01 ~ 2026-12-31"
-    },
-    {
-     "label": "혜택",
-     "text": "실무중심 직무교육과 인턴십 과정의 접목으로 청년 구직자에게 일경험 및 취업역량 강화 지원"
-    },
-    {
-     "label": "주최",
-     "text": "재단법인서울경제진흥원"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "서울특별시 미래청년기획관 청년정책담당관",
-   "api": "youthPolicy",
-   "apiId": "20261018005400213991",
-   "id": "api-youthPolicy-20261018005400213991",
-   "noticeLines": [
-    "사전직무교육 ✚ 인턴십(4개월) 및 직장적응교육 ➔ 취업연계",
-    "신청 방법 : 참여기업 모집·선정 후 참여자 모집·선발"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-10-20",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026 서울영커리언스 캠프",
-   "url": "https://youth.seoul.go.kr/youthConts.do?key=2602120001&sc_pbancSeCd=030&sc_bbsStngSn=2212200001&sc_bbsCtgrySn=2602120020&sc_faqCtgryCd=027",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-03-01 ~ 2026-12-31"
-    },
-    {
-     "label": "혜택",
-     "text": "AI역량검사, 직무과제 수행 등을 통한 ‘커리어 로드맵’ 작성"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "서울특별시 미래청년기획관 청년정책담당관",
-   "api": "youthPolicy",
-   "apiId": "20261018005400213983",
-   "id": "api-youthPolicy-20261018005400213983",
-   "eligibilityLines": [
-    "비진학 청년 포함"
-   ],
-   "noticeLines": [
-    "나를 찾는 진로·직무 탐색 부트캠프",
-    "신청 방법 : ‘서울영커리언스 대학협의체’를 통한 참여 학생 모집"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-10-20",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 청년정책 종합상담 참여자 모집(기존 전라남도 22개 시·군 대상)",
-   "url": "https://nysc.or.kr/nysc/",
-   "kind": "대외활동",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-06-29 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "만 18~45세"
-    },
-    {
-     "label": "혜택",
-     "text": "맞춤형 정책상담 · 일자리, 주거, 교육, 문화·복지, 금융, 참여·권리 등 1시간 내외의 맞춤형 청년정책 상담 제공 참여혜택 · 대면 상담 참여자 선착순 50명 대상 소정의 기념품 제공"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "전남광주통합특별시",
-   "api": "youthPolicy",
-   "apiId": "20260812005400213331",
-   "id": "api-youthPolicy-20260812005400213331",
-   "eligibilityLines": [
-    "만 18세 ~ 만 45세"
-   ],
-   "noticeLines": [
-    "청년 개인 상황에 맞는 맞춤형 1:1 정책 상담 진행",
-    "신청 방법 : 중앙청년지원센터 홈페이지 상단 메뉴에서 「청년정책종합상담」 메뉴 선택 상담 신청 페이지에서 신청서를 작성"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-10-02",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "2026년 찬찬히 청년 사회생활(정서·심리)지원 캠퍼스 참여자 모집",
-   "url": "https://form.naver.com/response/2RU8EfZleUt",
-   "kind": "대외활동",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-07-20 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "만 18~34세"
-    },
-    {
-     "label": "혜택",
-     "text": "그룹형 교육과정 운영 및 통합 힐링 워크샵 병행 · 자아존중감 향상 · 정서 및 스트레스 조절 · 의사소통 · 대인관계 · 문제해결 역량 강화 필요시 개인의 성향·특성에 맞는 개별 개입 병행"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "전남광주통합특별시",
-   "api": "youthPolicy",
-   "apiId": "20260728005400213309",
-   "id": "api-youthPolicy-20260728005400213309",
-   "eligibilityLines": [
-    "만 18세 ~ 만 34세"
-   ],
-   "noticeLines": [
-    "찬찬히 청년을 위한 맞춤형 평생학습 프로그램",
-    "또래 친구들과 소그룹으로 함께하며 자기 이해 및 사회생활에 필요한 소통법 학습",
-    "정서조절, 대인관계, 문제해결 등 사회생활 역량 강화",
-    "신청 방법 : 네이버폼을 통한 온라인 접수 https://naver.me/x3cfS0qQ",
-    "심사 방법 : ☞ 자세한 내용은 붙임파일을 확인해주시기 바랍니다"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-10-02",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "k-뉴딜 아카데미",
-   "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&systId=SI00000512&systClId=SC00000391",
-   "kind": "대외활동",
-   "field": "교육·캠프",
    "deadline": "2026-12-31",
    "deadlineHint": null,
    "excerpts": [
@@ -1642,43 +1241,37 @@
      "text": "2026-07-07 ~ 2026-12-31"
     },
     {
-     "label": "혜택",
-     "text": "ㅇ 참여 청년에게는 참여수당(최대 월 50만원까지)과 훈련비 전액 지원(자부담 없음) - 수료 후에는 고용센터를 통해 취업지원 등 고용서비스 연계 가능 ⁎︎ 아카데미 개시일 기준 연도에 최대 2회까지 참여 가능하며, 동시에 여러 아카데미에 참여하거나, 동일한 아카데미에 재참여할 수 없…"
+     "label": "대상",
+     "text": "서울시 소재 녹색분야 중소기업 및 예비창업자 ① 「중소기업기본법」 제2조의 중소기업으로서, 본사 또는 지사 (예비창업자의 경우 주소지) 의 서울시 소재 ② 기업 보유 기술 혹은 아이디어가 기후기술 38 대 분류체계에 포함되어야 하며, 기획 (개발)/ 판매 중인 제품(기술)의 에너지 절…"
+    },
+    {
+     "label": "활동지역",
+     "text": "서울"
     }
    ],
    "attachments": [],
    "school": "",
    "campus": "",
-   "host": "고용노동부",
-   "api": "youthPolicy",
-   "apiId": "20260714005400113258",
-   "id": "api-youthPolicy-20260714005400113258",
+   "host": "서울기후테크산업지원센터장",
+   "api": "kstartup",
+   "apiId": "178445",
+   "id": "api-kstartup-178445",
    "eligibilityLines": [
-    "ㅇ미취업 청년(만 15세 이상~만 34세 이하)",
-    "* 참여 신청일 현재 고용보험에 가입되어 있지 않은 사람"
-   ],
-   "eligibilityExcludes": [
-    "ㅇ(참여제한) 아래 기준 중 하나에 해당하는 경우, 아카데미 참여가 제한됩니다.",
-    "① 취업 중이거나 사업자등록 중인 사람",
-    "* 아카데미 개시 전까지 참여 제한 사유가 해소되는 경우 참여 가능(증빙서류 제출 필요)",
-    "② 「초·중등교육법」에 다른 고등학교 및 「고등교육법」에 따른 대학(원) 재학생",
-    "⁎︎ 대학(원) 졸업예정자(4학년 2학기 이상 또는 마지막 학기 등록자)이거나 졸업예정자가 아니더라도 신청일 현재 휴학 중으로 및 장기 휴학생(연속 1년 이상 또는 통산 2년 이상 휴학 중인 자)임을 증명한 경우에는 참여 가능",
-    "③ 「직업안정법」에 다른 직업안정기관에 구직등록을 하지 않은 사람",
-    "④ 국가 또는 지방자치단체가 실시하거나 비용을 지원하는 직업능력개발훈련을 수강하고 있는 사람",
-    "⑤ 대한민국 국적을 보유하지 않은 사람"
+    "서울시 소재 녹색분야 중소기업 및 예비창업자",
+    "① 「중소기업기본법」 제2조의 중소기업으로서, 본사 또는 지사 (예비창업자의 경우 주소지) 의 서울시 소재",
+    "② 기업 보유 기술 혹은 아이디어가 기후기술 38 대 분류체계에 포함되어야 하며, 기획 (개발)/ 판매 중인 제품(기술)의 에너지 절감, 온실가스 저감 등 환경 관련성 필요"
    ],
    "noticeLines": [
-    "청년이 선호하는 대기업 등이 주도로 청년이 선호하는 분야의 프로그램을 설계·운영하여 직무역량 향상과 사회·직장 적응 지원 등을 통해 자신감 회복과 새로운 도약을 지원",
-    "신청 방법 : ㅇ 고용24(www.work24.go.kr)에서 'K-뉴딜 아카데미' 검색 후 아카데미 정보 확인 → 연계된 개별 기업 모집 페이지에서 수강 신청 * 아카데미는 2026년 6월말부터 순차개설 예정"
+    "국가녹색기술연구소 서울기후테크산업지원센터는 서울시 내 중소기업 및 예비창업자를 위하여 다음과 같이 다양한 전문가 풀을 활용한 맞춤형 멘토링을 무료로 진행하고자 합니다. 많은 참여 부탁드립니다."
    ],
    "detailsV": 7,
-   "foundAt": "2026-10-02",
+   "foundAt": "2026-11-30",
    "seenAt": "2026-12-01",
    "excerptsAt": "2026-12-01"
   },
   {
-   "title": "첨단산업 인재양성 부트캠프",
-   "url": "https://youth.chungnam.go.kr/web/main/customSupp/M030-02/view?bizId=A20260309CT000000000003021",
+   "title": "2026년 노동아카데미(무료교육) 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060",
    "kind": "대외활동",
    "field": "교육·캠프",
    "deadline": "2026-12-31",
@@ -1686,307 +1279,73 @@
    "excerpts": [
     {
      "label": "모집기간",
-     "text": "2026-01-01 ~ 2026-12-31"
-    },
-    {
-     "label": "혜택",
-     "text": "ㅇ 반도체 패키징 소재‧공정 중심으로 특화된 교육과정 및 인프라 확보 ㅇ 디스플레이 소재․부품, 공정․장비 분야 핵심 인재 양성을 위한 전공심화 교육 및 실습 프로그램 운영 ㅇ 산업체 연계 현장실습, 산학프로젝트실습, 기업특강 등을 통한 실무역량 강화 ㅇ 채용박람회 및 전시회 참관 지…"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "고등교육정책담당관",
-   "api": "youthPolicy",
-   "apiId": "20260504005400113095",
-   "id": "api-youthPolicy-20260504005400113095",
-   "eligibilityLines": [
-    "반도체·디스플레이 관련 공과계열 대학생 2~4학년",
-    "선문대(반도체) : 전자공학, 반도체소재공학, 스마트정보통신공학",
-    "순천향대(디스플레이) : 디스플레이신소재공학, 전자정보공학, 나노화학공학, 기계공학"
-   ],
-   "eligibilityExcludes": [
-    "반도체·디스플레이 관련 공과계열 대학생 2~4학년",
-    "선문대(반도체) : 전자공학, 반도체소재공학, 스마트정보통신공학",
-    "순천향대(디스플레이) : 디스플레이신소재공학, 전자정보공학, 나노화학공학, 기계공학"
-   ],
-   "noticeLines": [
-    "반도체·디스플레이 산업수요 맞춤형 전문인력 양성",
-    "신청 방법 : 별도 문의",
-    "심사 방법 : 별도 문의",
-    "제출 서류 : 별도 문의"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-10-02",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "청년정책 서포터즈",
-   "url": "https://youth.chungnam.go.kr/web/main/customSupp/M060-10/view?bizId=A20260406LC000000000003191",
-   "kind": "대외활동",
-   "field": "서포터즈·기자단",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-01-01 ~ 2026-12-31"
+     "text": "2026-04-03 ~ 2026-12-31"
     },
     {
      "label": "대상",
-     "text": "만 15~39세"
+     "text": "1. 대구시 단일 사업장 소속 노동자 및 사업주(4인 이상) 2. 대구시 여러 사업장 노동자, 예비노동자, 대구시민 등(10인 이상)"
+    },
+    {
+     "label": "활동지역",
+     "text": "대구"
     }
    ],
    "attachments": [],
    "school": "",
    "campus": "",
-   "host": "지역경제과",
-   "api": "youthPolicy",
-   "apiId": "20260430005400212994",
-   "id": "api-youthPolicy-20260430005400212994",
+   "host": "대구노동권익센터",
+   "api": "kstartup",
+   "apiId": "177060",
+   "id": "api-kstartup-177060",
    "eligibilityLines": [
-    "만 15세 ~ 만 39세"
+    "대구시 단일 사업장 소속 노동자 및 사업주(4인 이상)",
+    "대구시 여러 사업장 노동자, 예비노동자, 대구시민 등(10인 이상)"
    ],
    "noticeLines": [
-    "청년정책에 대한 의견 및 방안 제시 등 시정에 참여",
-    "신청 방법 : 이메일 및 현장 접수",
-    "심사 방법 : 공고문에 따라",
-    "제출 서류 : 공고문에 따라"
+    "노동자 권익 증진 및 역량강화를 위한 노동아카데미(무료교육) 신청 기업을 모집하오니 많은 관심과 신청 바랍니다."
    ],
    "detailsV": 7,
-   "foundAt": "2026-10-02",
+   "foundAt": "2026-11-30",
    "seenAt": "2026-12-01",
    "excerptsAt": "2026-12-01"
   },
   {
-   "title": "대학생 봉사활동 활성화",
-   "url": "https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56236",
+   "title": "2026년 『창창 창업 멘토단 운영사업』 참여 창업가 모집(상시멘토링 모집) 공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978",
    "kind": "대외활동",
-   "field": "봉사",
+   "field": "멘토링",
    "deadline": "2026-12-31",
    "deadlineHint": null,
    "excerpts": [
     {
      "label": "모집기간",
-     "text": "2026-01-01 ~ 2026-12-31"
+     "text": "2026-03-18 ~ 2026-12-31"
     },
     {
-     "label": "주최",
-     "text": "사단법인울산광역시자원봉사센터"
+     "label": "대상",
+     "text": "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
+    },
+    {
+     "label": "활동지역",
+     "text": "경남"
     }
    ],
    "attachments": [],
    "school": "",
    "campus": "",
-   "host": "울산광역시",
-   "api": "youthPolicy",
-   "apiId": "20260413005400212702",
-   "id": "api-youthPolicy-20260413005400212702",
+   "host": "(재)창원산업진흥원",
+   "api": "kstartup",
+   "apiId": "176978",
+   "id": "api-kstartup-176978",
    "eligibilityLines": [
-    "지원대상 : 대학생봉사단(`26년 21기 봉사단)",
-    "청년들을 대상으로 자원봉사활동을 지원하여 이타심과 공동체성을 배양하고 더불어 사는 지역사회 조성에 기여"
+    "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
    ],
    "noticeLines": [
-    "청년들을 대상으로 자원봉사활동을 지원하여 이타심과 공동체성을 배양하고 더불어 사는 지역사회 조성에 기여"
+    "혁신적인 기술창업 아이디어를 보유한 (예비)창업가를 대상으로 창업 전문 분야별 실시간 멘토-멘티 매칭을 통해 애로사항을 신속히 해결하고자 「2026년 창창 창업 멘토단 운영사업」 참여 창업가를 다음과 같이 모집 공고하오니, (예비)창업자 또는 창업기업의 많은 참여 바랍니다.",
+    "방문 접수 : 창원산업진흥원 창업인재양성팀 (경남 창원시 의창구 소계로 13 창원반계 LH아파트 101동 2층 창업지원센터)"
    ],
    "detailsV": 7,
-   "foundAt": "2026-11-12",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "이전공공기관 취업아카데미 운영",
-   "url": "https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56147",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-01-01 ~ 2026-12-31"
-    },
-    {
-     "label": "혜택",
-     "text": "국가기술자격증 ‘컨벤션기획사 2급’ 필기·실기 취득 교육 - 컨벤션 기획, 운영 및 현장 연출, 해외연사 초청 영문서신 작성방법 등 -「2025년 제3회 지속가능한 마이스·관광 울산포럼」참석 등"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "울산광역시",
-   "api": "youthPolicy",
-   "apiId": "20260407005400212532",
-   "id": "api-youthPolicy-20260407005400212532",
-   "eligibilityLines": [
-    "지원대상 : MICE산업에 관심 있는 청년, 공기관 담당자, 시민 등 50명"
-   ],
-   "noticeLines": [
-    "MICE산업 전문 교육 기회제공을 통해 MICE 인재 양성과 울산 MICE산업의 인적 경쟁력 강화"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-23",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "문화예술 연수단원 지원사업",
-   "url": "https://arko.or.kr/board/view/4053?cid=1811182",
-   "kind": "대외활동",
-   "deadline": "2027-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2027-01-01 ~ 2027-12-31"
-    },
-    {
-     "label": "혜택",
-     "text": "민간 예술단체 및 공립기관에 청년 신규인력 채용 인건비(10개월분)를 지원하여, 문화예술관련 전공 청년에게 창작실연 프로젝트 실무 참여 기회를 제공하고 현장형 전문인력을 육성하는 지원사업"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "한국문화예술위원회",
-   "api": "youthPolicy",
-   "apiId": "20260928005400113612",
-   "id": "api-youthPolicy-20260928005400113612",
-   "eligibilityLines": [
-    "34세 이하(1992.1.1. 이후 출생자) 문화예술분야 전공 졸업자 또는 ’27.2월 졸업예정자",
-    "*제대군인 의무복무기간에 따른 지원할수 있는 기간 연장시",
-    "(복무기간 2년 이상) 1989.1.1. 이후",
-    "/ (1~2년 미만) 1990.1.1. 이후",
-    "/ (1년 미만) 1991.1.1. 이후 출생자"
-   ],
-   "eligibilityExcludes": [
-    "기존 단체 근무자 채용불가",
-    "직접일자리사업 20개월 및 2회 초과 참여자 채용불가",
-    "대학교 재학생 및 휴학생, 졸업유예자 채용불가",
-    "참여단체 대표자와 이해관계자(배우자, 직계가족, 4촌 이내 친인척) 채용불가"
-   ],
-   "noticeLines": [
-    "문화예술분야 전공자 신규채용 시 인건비 일부 지원",
-    "신청 방법 : 홈페이지 참조 (https://www.arko.or.kr/main/arko)",
-    "심사 방법 : 홈페이지 참조 (https://www.arko.or.kr/main/arko)",
-    "제출 서류 : (필수) 2027년도 문예진흥기금 지원신청서 (필수) 4대 사회보험 사업장 가입자 명부 (필수) 고용보험 사업장 자격취득자 명부"
-   ],
-   "detailsV": 7,
-   "documents": [
-    "(필수) 2027년도 문예진흥기금 지원신청서",
-    "(선택) 4대 사회보험 완납증명서",
-    "(선택) 정규직 고용 계약서(계약기간 없음)"
-   ],
-   "foundAt": "2026-12-01",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "청년도약 인재양성 부트캠프",
-   "url": "https://blog.naver.com/we_are_youth/224324345256",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2028-02-29",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-07-07 ~ 2028-02-29"
-    },
-    {
-     "label": "혜택",
-     "text": "청년도약 인재양성 부트캠프는 대학의 우수한 교육 체계와 교내 기반 시설(인프라)을 활용하여 청년들에게 재도약 기회를 제공하는 프로그램이며, <첨단인재형> 은 AI, 반도체, 이차전지, 항공우주 등 첨단분야 중심의 교육을, <실전인재형> 은 인문,사회,예슬, 서비스 등의 분야에서 직무 …"
-    },
-    {
-     "label": "주최",
-     "text": "한국산업기술진흥원"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "교육부",
-   "api": "youthPolicy",
-   "apiId": "20260714005400113259",
-   "id": "api-youthPolicy-20260714005400113259",
-   "eligibilityLines": [
-    "첨단산업 분야 취·창업을 희망하는 청년(만19세 ~ 34세 이하 청년)"
-   ],
-   "noticeLines": [
-    "청년(비재학생) 대상으로 대학-기업이 함께 수준별 단기 집중교육을 제공하여 역량 제고 및 사회참여 기회 제공",
-    "신청 방법 : (온라인신청)https://www.nais.or.kr/ 청년도약 부트캠프 ->교육프로그램 신청 -> 회원가입 및 로그인 -> 대학별 교육프로그램 확인 및 하단의 신청하기 버튼 클릭 -> 정보 입력 후 제출 * 신청기간은 각 대학별로 상이함.",
-    "기타 : 첨단산업 분야 취·창업을 희망하는 청년(만19세 ~ 34세 이하) 청년"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-12-01",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "글로벌 AI로봇 해커톤 개최 지원",
-   "url": "https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do",
-   "kind": "공모전",
-   "field": "IT·소프트웨어",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "상시"
-    },
-    {
-     "label": "혜택",
-     "text": "ㆍ(일반주제) 지역산업 현장에서의 문제 탐색 및 인지, 해결 방안 모색 ㆍ(제조현장) AI로봇 기술의 융합 가능성을 실험하는 플랫폼 구축"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "대구광역시 인공지능혁신성장실 기계로봇과",
-   "api": "youthPolicy",
-   "apiId": "20261101005400214673",
-   "id": "api-youthPolicy-20261101005400214673",
-   "noticeLines": [
-    "지역 미래 AI로 산업을 주도할 전문 기술개발 육성에 기여하고 성장가능한 AI로봇 융합 생태계 조성"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-12-01",
-   "seenAt": "2026-12-01",
-   "excerptsAt": "2026-12-01"
-  },
-  {
-   "title": "경기북부 청년 서포터즈 운영",
-   "url": "https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81",
-   "kind": "대외활동",
-   "field": "서포터즈·기자단",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "상시"
-    },
-    {
-     "label": "혜택",
-     "text": "경기북부발전 홍보 온·오프라인 활동 - (온라인) 경기북부대개발 등 경기북부 주요 정책 소개 콘텐츠 제작 및 SNS·공식 채널을 통한 공유 - (오프라인) 북부발전 관련 토론회, 포럼 등 참여"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "경기도 경기북부특별자치도추진단 특례정책과",
-   "api": "youthPolicy",
-   "apiId": "20261031005400214665",
-   "id": "api-youthPolicy-20261031005400214665",
-   "eligibilityLines": [
-    "개인 소셜미디어(SNS) 활발히 운영하는 자, 디자인 및 영상 편집 우수자"
-   ],
-   "noticeLines": [
-    "경기북부 청년 서포터즈를 활용한 홍보 활동으로 경기북부 대개발 등",
-    "경기북부 발전 필요성에 대한 도민 공감대 형성 추진 기회 부여",
-    "기타 : 위 내용은 사업 안내를 위함으로, 사업 기간 및 제출 서류 등은 반드시 사업 추진 기관의 상세 공고를 확인하시길 바랍니다."
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-12-01",
+   "foundAt": "2026-11-30",
    "seenAt": "2026-12-01",
    "excerptsAt": "2026-12-01"
   },
@@ -2471,12 +1830,7 @@
    "title": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142465&article.offset=0&articleLimit=10",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부속기관",
-     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": null,
    "excerpts": [
     {
@@ -2693,6 +2047,131 @@
    "id": "act-0smro3b"
   },
   {
+   "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참가자 모집 공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853",
+   "kind": "대외활동",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-20 ~ 2026-12-31"
+    },
+    {
+     "label": "대상",
+     "text": "예비창업자, 기창업자"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "강동구 청년해냄센터",
+   "api": "kstartup",
+   "apiId": "179853",
+   "id": "api-kstartup-179853",
+   "eligibilityLines": [
+    "예비창업자, 기창업자"
+   ],
+   "noticeLines": [
+    "강동구 청년해냄센터에서 12월 취약 분야 상시 컨설팅 계획을 다음과 같이 공고하니 참여 희망자는 안내에 따라 신청하시기 바랍니다.",
+    "온라인 접수 : http://www.gdhaenaem.com/?c=169"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-28",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "[한양대학교] AI 창업 인사이트 특강 참가자 모집(12/2(수) 18:00)",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179899",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-01",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-26 ~ 2026-12-01"
+    },
+    {
+     "label": "대상",
+     "text": "수도권 내 (예비)창업자 누구나"
+    },
+    {
+     "label": "활동지역",
+     "text": "서울"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "한양대학교 창업지원단",
+   "api": "kstartup",
+   "apiId": "179899",
+   "id": "api-kstartup-179899",
+   "eligibilityLines": [
+    "수도권 내 (예비)창업자 누구나"
+   ],
+   "noticeLines": [
+    "다양한 산업 분야의 AI 활용 사례를 살펴보고, 그 안에서 발견할 수 있는 새로운 비즈니스 기회와 현실에 대해 이야기 나누고자 합니다.",
+    "AI 기업을 직접 운영하며 경험한 사례를 바탕으로, 창업을 준비하거나 AI 비즈니스에 관심 있는 분들과 유익한 시간을 함께할 예정입니다.",
+    "관심 있는 분들의 많은 참여 바랍니다.",
+    "온라인 접수 : https://forms.gle/2TpLW1W7JRFPecYKA"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-27",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2026년 3차 포텐셜씨드(Potential Seed) 경작형 프로그램 참여기업 모집 공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860",
+   "kind": "대외활동",
+   "deadline": "2026-12-11",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-23 ~ 2026-12-11"
+    },
+    {
+     "label": "대상",
+     "text": "투자유치를 희망하는 5년 이내 법인 및 개인사업자 (지역 무관) - 최초 공고일 기준 ｢중소기업창업 지원법｣제2조 제1호, 2호에 따른 창업기업으로 ‘사업 개시한 날’ 로부터 5년이 지나지 않은 기업 (2021년 11월 23일 이후 창업한 기업, 법인기업일 경우 등기부등본상의 설립연월…"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "(재)울산창조경제혁신센터",
+   "api": "kstartup",
+   "apiId": "179860",
+   "id": "api-kstartup-179860",
+   "eligibilityLines": [
+    "투자유치를 희망하는 5년 이내 법인 및 개인사업자 (지역 무관)",
+    "최초 공고일 기준 ｢중소기업창업 지원법｣제2조 제1호, 2호에 따른 창업기업으로 ‘사업 개시한 날’ 로부터 5년이 지나지 않은 기업 (2021년 11월 23일 이후 창업한 기업, 법인기업일 경우 등기부등본상의 설립연월일 기준)",
+    "업력 3~5년 기업일 경우, 국내·외 투자 유치 이력이 없는 기업",
+    "사업 공고일 기준 회사설립이 완료된 기업(사업자등록증 보유)",
+    "창업기업 확인서 발급이 가능한 기업"
+   ],
+   "noticeLines": [
+    "울산창조경제혁신센터에서는 『2026년 3차 포텐셜 씨드(Potential Seed) 경작형 프로그램』의 참여기업 모집을 다음과 같이 공고하오니 전국 유망 스타트업의 많은 참여 바랍니다.",
+    "* 2026 포텐셜 씨드(Potential Seed) 경작형 프로그램 : 투자 유치를 희망하는 잠재력 높은 씨앗(기업)을 발견하여 첫 투자부터 마지막 EXIT까지 전주기 밀착 액셀러레이팅하는 경작형 발굴 프로그램",
+    "온라인 접수 : https://ulsanstartuphub.kr/program?category=apply&mod=view&class=%EC%A0%84%EC%B2%B4&page=0&key=&idx=139&set=&sort=reg"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-27",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
    "title": "대학(원)생이 설계한 반도체, 실제 칩으로 선보여 - 과기정통부, 「제2회 내 칩 경진대회」 개최",
    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791247&pWise=sub&pWiseSub=C2",
    "kind": "공모전",
@@ -2832,12 +2311,7 @@
    "title": "[ 온라인 실험 참가자 모집 (보상 5,000원) ] 생성형 AI와 상호작용 연구",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142439&article.offset=0&articleLimit=10",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부속기관",
-     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": null,
    "eligibilityLines": [
     "- 만 19세 이상 성인",
@@ -3153,6 +2627,87 @@
    "campus": "",
    "foundAt": "2026-11-26",
    "id": "act-1ppgxbz"
+  },
+  {
+   "title": "[창업행사] IR 피칭·피치덱 완성, 1:1 피치덱 밀착 멘토링까지 한 번에!!!",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179871",
+   "kind": "대외활동",
+   "field": "멘토링",
+   "deadline": "2026-12-03",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-23 ~ 2026-12-03"
+    },
+    {
+     "label": "대상",
+     "text": "예비 및 초기 청년(만 19세~39세) 창업가"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "마포청년창업취업지원센터 나루",
+   "api": "kstartup",
+   "apiId": "179871",
+   "id": "api-kstartup-179871",
+   "eligibilityLines": [
+    "예비 및 초기 청년(만 19세~39세) 창업가",
+    "대상 연령 : 만 20세 이상 ~ 만 39세 이하"
+   ],
+   "noticeLines": [
+    "[창업행사] IR 피칭·피치덱 완성, 1:1 피치덱 밀착 멘토링까지 한 번에!!! 창업행사를 진행하오니, 많은 관심과 지원 부탁드립니다.",
+    "온라인 접수 : https://www.naroo.or.kr/bbs/content.php?co_id=program_view&np_seq=1319"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-25",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2026년 여성창업 change-up 피칭 대회 참가자 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179862",
+   "kind": "대외활동",
+   "deadline": "2026-12-04",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-20 ~ 2026-12-04"
+    },
+    {
+     "label": "대상",
+     "text": "-(예비창업자) 우수 창업 아이디어를 가진 예비창업자 (대구시 거주자) -(창업자) 공고일 기준 3년 이내 창업자 (대구사업장소재지)"
+    },
+    {
+     "label": "활동지역",
+     "text": "대구"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "달구벌여성인력개발센터",
+   "api": "kstartup",
+   "apiId": "179862",
+   "id": "api-kstartup-179862",
+   "eligibilityLines": [
+    "(예비창업자) 우수 창업 아이디어를 가진 예비창업자 (대구시 거주자)",
+    "(창업자) 공고일 기준 3년 이내 창업자 (대구사업장소재지)"
+   ],
+   "noticeLines": [
+    "잠재력 있는 예비창업자 및 혁신 소상공인을 대상으로 보유 또는 출시 예정인 제품을 발표하고 평가하여 우수 창업 아이디어 발굴을 통한 여성창업 활성화를 도모하고자 2026년 『여성창업 change-up 피칭 대회』를 다음과 같이 개최하오니 많은 관심과 참여 바랍니다.",
+    "온라인 접수 : https://w-startup.daegu.go.kr/business/343"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-25",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
   },
   {
    "title": "김진아 외교부 제2차관, 한국국제교류재단 제주 본부 방문",
@@ -3497,6 +3052,96 @@
    "attachV": 1
   },
   {
+   "title": "[ART-AI ACADEMY] AI 숏폼 워크숍",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179849",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-01",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-19 ~ 2026-12-01"
+    },
+    {
+     "label": "대상",
+     "text": "AI 영상 제작 및 콘텐츠에 관심 있는 청년 30명 (개인 참가)"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "마포청년창업취업지원센터 나루",
+   "api": "kstartup",
+   "apiId": "179849",
+   "id": "api-kstartup-179849",
+   "eligibilityLines": [
+    "AI 영상 제작 및 콘텐츠에 관심 있는 청년 30명 (개인 참가)",
+    "대상 연령 : 만 20세 이상 ~ 만 39세 이하"
+   ],
+   "noticeLines": [
+    "[ART-AI ACADEMY] AI 숏폼 워크숍 교육을 진행하오니, 많은 관심과 지원 부탁드립니다.",
+    "온라인 접수 : https://www.naroo.or.kr/bbs/content.php?co_id=program_view&np_seq=1317"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-24",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2026년 초기창업패키지 로켓십 IR 경진대회 참가기업 모집 (4회차: 자율 분야)",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179841",
+   "kind": "공모전",
+   "field": "창업",
+   "deadline": "2026-12-04",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-20 ~ 2026-12-04"
+    },
+    {
+     "label": "대상",
+     "text": "'23년~'26년 초기창업패키지 선정·졸업기업"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "씨엔티테크(주)",
+   "api": "kstartup",
+   "apiId": "179841",
+   "id": "api-kstartup-179841",
+   "eligibilityLines": [
+    "'23년~'26년 초기창업패키지 선정·졸업기업"
+   ],
+   "noticeLines": [
+    "씨엔티테크 초기창업패키지 운영사무국은 스타트업의 투자유치와 네트워크 확장을 지원하기 위해, 산업별 특화 투자사를 초청한 IR 경진대회를 개최합니다. 투자유치를 희망하는 전(全)분야 초기창업패키지 선정기업 및 졸업기업 여러분의 많은 관심과 적극적인 참여를 바랍니다."
+   ],
+   "detailsV": 7,
+   "documents": [
+    "참가신청서",
+    "사업계획서",
+    "신청자격증빙 등",
+    "개인정보 수집 및 이용 동의서",
+    "참가기업 의무사항 확인서",
+    "사업계획서 (IR Deck)",
+    "PPT 형식의 투자유치 사업계획서"
+   ],
+   "documentsV": 1,
+   "foundAt": "2026-11-24",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
    "title": "2026년 여성창업기업 네트워킹 DAY 참여자 모집",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179870",
    "kind": "대외활동",
@@ -3748,6 +3393,81 @@
    "foundAt": "2026-11-24",
    "id": "act-1uhkosc",
    "detailsTriedAt": "2026-11-27"
+  },
+  {
+   "title": "이전공공기관 취업아카데미 운영",
+   "url": "https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56147",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-01-01 ~ 2026-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "국가기술자격증 ‘컨벤션기획사 2급’ 필기·실기 취득 교육 - 컨벤션 기획, 운영 및 현장 연출, 해외연사 초청 영문서신 작성방법 등 -「2025년 제3회 지속가능한 마이스·관광 울산포럼」참석 등"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "울산광역시",
+   "api": "youthPolicy",
+   "apiId": "20260407005400212532",
+   "id": "api-youthPolicy-20260407005400212532",
+   "eligibilityLines": [
+    "지원대상 : MICE산업에 관심 있는 청년, 공기관 담당자, 시민 등 50명"
+   ],
+   "noticeLines": [
+    "MICE산업 전문 교육 기회제공을 통해 MICE 인재 양성과 울산 MICE산업의 인적 경쟁력 강화"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-23",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2026년도 스타트업 및 중소기업 성장전략 세미나 참가기업 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179684",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-15",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-01 ~ 2026-12-15"
+    },
+    {
+     "label": "대상",
+     "text": "스타트업 및 중소기업 대표자, 임원"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "사단법인 한국스타트업육성협회",
+   "api": "kstartup",
+   "apiId": "179684",
+   "id": "api-kstartup-179684",
+   "eligibilityLines": [
+    "스타트업 및 중소기업 대표자, 임원"
+   ],
+   "noticeLines": [
+    "스타트업 및 중소기업이 경영역량을 강화하고 지속가능한 성장기반을 마련할 수 있도록 특허·기업인증·세무·노무·법무·법률 등 6개 분야 전문가의 실무 중심 교육과 맞춤형 상담을 지원하는 세미나를 다음과 같이 안내드립니다. 참여를 희망하시는 스타트업 및 중소기업 대표님께서는 아래 내용을 확인하신 후, 기한 내 신청해 주시기 바랍니다.",
+    "온라인 접수 : https://forms.gle/ASU4BHV52mtiE3Xc9"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-23",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
   },
   {
    "title": "경기대학교 2026년 예비창업패키지 KGU 창업준비 아카데미 모집 신청 공고",
@@ -5267,6 +4987,57 @@
    "deadlineFrom": "원문 기간 · 모집기간 및 서류 접수 방법 ▶ 지원서접수 : ~11.20.(금) 08:59까지 ▶ 인하대학교 현장실습지원시스템 https://internshi"
   },
   {
+   "title": "2027년 상반기「IBK창공(創工) UNIST캠프」모집 공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179834",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-10",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-16 ~ 2026-12-10"
+    },
+    {
+     "label": "대상",
+     "text": "- 공고 마감일 기준 (예비)창업팀, 업종 제한 없음 - (학생창업) 업력 7년 이내 경상권* 소재 대학(원)생 창업기업 - (예비창업) 대표자 소재지가 경상권*인 만 39세 이하 청년 *경상권 : 부산/대구/울산/경상남북도 ※ 학생창업 : 사업자등록 완료 기업을 뜻함. 즉, 사업자가…"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "IBK기업은행",
+   "api": "kstartup",
+   "apiId": "179834",
+   "id": "api-kstartup-179834",
+   "eligibilityLines": [
+    "공고 마감일 기준 (예비)창업팀, 업종 제한 없음",
+    "(학생창업) 업력 7년 이내 경상권* 소재 대학(원)생 창업기업",
+    "(예비창업) 대표자 소재지가 경상권*인 만 39세 이하 청년",
+    "*경상권 : 부산/대구/울산/경상남북도",
+    "※ 학생창업 : 사업자등록 완료 기업을 뜻함. 즉, 사업자가 존재할 경우 학생 창업 자격에 부합해야 하며, 학생 신분의 기준은 각 학교별 발급서류에 표기된 사항에 따름",
+    "※ 예비창업자는 선정 후 3개월이내 사업자등록 필수",
+    "대상 연령 : 만 20세 이상 ~ 만 39세 이하"
+   ],
+   "noticeLines": [
+    "IBK기업은행은 축적된 중소기업금융 노하우, 컨설팅 역량, 네트워크 등을 적극 활용하여 학생·예비창업기업들의 혁신 성장을 위해 2027년 상반기「IBK창공(創工) UNIST캠프」혁신창업기업을 모집합니다.",
+    "온라인 접수 : https://www.ibkchanggong.com/scr/appl/applRecrtVw001.do"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "사업계획서 (홈페이지 內 양식 또는 자유양식)",
+    "법인등기부등본 (개인사업자 제외)"
+   ],
+   "documentsV": 1,
+   "foundAt": "2026-11-18",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
    "title": "[봉사] [(사)코드클럽한국위원회] 현대오토에버 스마트 모빌리티 공학 체험캠프 대학생 교육기부자 모집",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53706&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "kind": "대외활동",
@@ -5416,6 +5187,49 @@
    "deadline": "2026-12-23",
    "deadlineFrom": "원문 기간 · - 지원마감: ~12월 23일(수) 23시 59분까지",
    "attachV": 1
+  },
+  {
+   "title": "평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타",
+   "url": "https://www.youthcenter.go.kr/bbs03View/48/10890",
+   "kind": "대외활동",
+   "deadlineHint": null,
+   "excerpts": [],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "온통청년 대외활동",
+   "api": "youthContent",
+   "apiId": "10890",
+   "id": "api-youthContent-10890",
+   "detailsV": 7,
+   "eligibilityLines": [
+    "대상 : 진로·취업을 고민하는 청년 누구나",
+    "주요 프로그램",
+    "• 청춘 탑승수속 : 스탬프 투어 접수(리플렛 수령)",
+    "사회초년생이 알아야할 돈 관리 첫 걸음"
+   ],
+   "foundAt": "2026-11-17",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신청 안내",
+   "url": "https://www.youthcenter.go.kr/bbs03View/48/10889",
+   "kind": "대외활동",
+   "field": "멘토링",
+   "deadlineHint": null,
+   "excerpts": [],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "온통청년 취업지원",
+   "api": "youthContent",
+   "apiId": "10889",
+   "id": "api-youthContent-10889",
+   "detailsV": 7,
+   "foundAt": "2026-11-17",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
   },
   {
    "title": "접수전 SNS 콘텐츠 제작 및 홍보 역량 강화 교육 프로그램 참여자 모집",
@@ -5821,7 +5635,8 @@
    "campus": "",
    "foundAt": "2026-11-17",
    "id": "act-1pmlxjl",
-   "documentsV": 1
+   "documentsV": 2,
+   "attachV": 1
   },
   {
    "title": "(재공고)2026학년도 지역문제 기반 프로젝트 공모전 안내",
@@ -5937,7 +5752,8 @@
     "∎ 진료정보교류서비스의 활용 경험 및 효과를 담은 영상 콘텐츠"
    ],
    "documentsFrom": "공고문 첨부",
-   "documentsV": 1
+   "documentsV": 1,
+   "attachV": 1
   },
   {
    "title": "2026학년도 지역문제 기반 프로젝트 공모전 안내",
@@ -6016,7 +5832,8 @@
     "개인정보 수집·이용동의서 각 1부"
    ],
    "documentsFrom": "공고문 첨부",
-   "documentsV": 1
+   "documentsV": 1,
+   "attachV": 1
   },
   {
    "title": "2026년 재난안전 AI 데이터 활용 해커톤",
@@ -6110,6 +5927,101 @@
    "documentsV": 1
   },
   {
+   "title": "<2026년 제조공정 마스터 클래스> 프로그램 참여자 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806",
+   "kind": "대외활동",
+   "deadline": "2026-12-09",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-13 ~ 2026-12-09"
+    },
+    {
+     "label": "대상",
+     "text": "- 제조·설계·메이커 분야에 관심 있는 (예비)창업자 및 대학(원)생, 일반인 - 시제품 제작 및 제조 기술 역량 강화를 희망하는 (예비)창업자 및 대학(원)생, 일반인 등"
+    },
+    {
+     "label": "활동지역",
+     "text": "충북"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "충북Pro메이커센터",
+   "api": "kstartup",
+   "apiId": "179806",
+   "id": "api-kstartup-179806",
+   "eligibilityLines": [
+    "제조·설계·메이커 분야에 관심 있는 (예비)창업자 및 대학(원)생, 일반인",
+    "시제품 제작 및 제조 기술 역량 강화를 희망하는 (예비)창업자 및 대학(원)생, 일반인 등"
+   ],
+   "noticeLines": [
+    "충북Pro메이커센터에서는 디지털 제조 및 제조 공정 역량 강화를 위한 프로그램을 진행합니다.",
+    "제조 창업 및 제조 기술에 대해 관심 있는 분들의 많은 참여 신청 바랍니다.",
+    "온라인 접수 : https://forms.gle/aMqJP4KX59a3geh38"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-16",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2027년 상반기 「IBK창공(創工) 서울대캠프」 모집 공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179814",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-10",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-16 ~ 2026-12-10"
+    },
+    {
+     "label": "대상",
+     "text": "서울대학교 대학(원)생*으로 구성된 (예비)창업자 (업종 제한 없음) - 학생창업: 서울대학교 대학(원)생*이 설립한 창업 3년 이내 기업 - 예비창업: 서울대학교 대학(원)생*으로 구성된 예비창업자** * 공고일 기준 서울대학교 재학 또는 졸업·수료 3년 이내 대학(원)생 ** 예비…"
+    },
+    {
+     "label": "활동지역",
+     "text": "서울"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "IBK기업은행 IBK창공(創工) 서울대캠프",
+   "api": "kstartup",
+   "apiId": "179814",
+   "id": "api-kstartup-179814",
+   "eligibilityLines": [
+    "서울대학교 대학(원)생*으로 구성된 (예비)창업자 (업종 제한 없음)",
+    "학생창업: 서울대학교 대학(원)생*이 설립한 창업 3년 이내 기업",
+    "예비창업: 서울대학교 대학(원)생*으로 구성된 예비창업자**",
+    "* 공고일 기준 서울대학교 재학 또는 졸업·수료 3년 이내 대학(원)생",
+    "** 예비창업자는 선정 후 3개월 이내 사업자등록 필수",
+    "※ 선발 시 서울대캠프 사무공간 필수 입주 (4인실 1실, 2인실 1실 / 최종 선발 순위에 따라 희망 공간 우선 배정)"
+   ],
+   "noticeLines": [
+    "IBK기업은행은 중소기업금융 노하우, 컨설팅 역량, 네트워크를 활용해 서울대 학생·예비창업기업의 혁신 성장을 위한 2027년 상반기「IBK창공(創工) 서울대캠프」를 모집합니다.",
+    "온라인 접수 : http://www.ibkchanggong.com"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "사업계획서 (홈페이지 내 양식 또는 자유양식)",
+    "법인등기부등본 (개인사업자, 예비창업자 제외)",
+    "최근 3개년 표준 재무제표 (2023~2025년, 표준 재무제표증명 포함)",
+    "부가세 과세표준 확인원 (2026년 매출액 확인용) (예비창업자 제외)",
+    "서울대학교 대학(원) 재학 및 졸업",
+    "수료 증명서"
+   ],
+   "documentsV": 1,
+   "foundAt": "2026-11-16",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
    "title": "제79회 단디벤처포럼 [2026 단디벤처 투자로드쇼] 일반참가자 모집",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179811",
    "kind": "대외활동",
@@ -6167,7 +6079,8 @@
    ],
    "eligibilityFrom": "공고문 첨부",
    "docsV": 7,
-   "documentsV": 1
+   "documentsV": 1,
+   "attachV": 1
   },
   {
    "title": "[도봉서원종합사회복지관] 디지털멘토링 봉사단 모집",
@@ -7356,71 +7269,452 @@
    "documentsV": 1
   },
   {
-   "title": "2026년 Airbus 101 공모전 Staff 모집 안내",
-   "url": "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10338",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "2026학년도 Airbus 101 행사 Staff 지원서 _ v2.hwp",
-     "url": "https://kau.ac.kr/upfile/2026/03/12/20260312221850-5004.hwp"
-    }
-   ],
-   "deadlineHint": "모집 기간 : 2026. 3. 12( 목 ) ~ 3. 19( 목 ) 15 시 ○ 면접 일정 : 3. 19( 금 ) ~ 3. 25( 수 ) 중 대",
-   "deadline": "2026-03-19",
-   "excerpts": [
-    {
-     "label": "활동기간",
-     "text": "2026. 3 월 ~ 2026. 6 월 중 (6 월 본행사 )"
-    },
-    {
-     "label": "대상",
-     "text": "[ 모집 안내 공고일 (2026. 3. 11) 기준 ]"
-    }
-   ],
-   "eligibilityLines": [
-    "○ 지원 대상 : [ 모집 안내 공고일 (2026. 3. 11) 기준 ]",
-    "- 우리 대학 학부생 ( 휴학생 지원 가능 , 수료자 및 대학원생 지원 불가 )",
-    "- 팀장 지원 대상 : 2026. 1 학기 현재 재학생만 지원 가능 (2026. 1 학기 졸업 예정자 지원 불가 )",
-    "이상 11 명 내외 ( 모집 인원은 상황에 따라 변경될 수 있음 )",
-    "○ 모집 분야의 경력 , 자격증 보유 및 에어버스 101, 보잉데이 , 록히드마틴 팰콘챌린저 등의 비교과 프로그램 참여 경험자 우대",
-    "○ “ 영어사회 ” 분야 지원자는 반드시 “ 영문 “ 으로 지원서 작성 , 제출",
-    "※ 면접 결과에 따라 지원자와의 합의 하에 타 모집 분야로 선발 가능",
-    "※ Staff 선발 확정 후 공모전 참가팀 ( 원 ) 접수 불가"
-   ],
-   "detailsV": 7,
-   "field": "IT·소프트웨어",
-   "excerptsAt": "2026-11-16",
-   "school": "한국항공대학교",
+   "title": "(주)데이톤 - 프로젝트 기반 UXUI 디자인 실전 캠프 과정 7기",
+   "url": "https://www.youthcenter.go.kr/bbs03View/48/10885",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadlineHint": null,
+   "excerpts": [],
+   "attachments": [],
+   "school": "",
    "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0iohxdq",
-   "documentsV": 1
+   "host": "온통청년 직업훈련",
+   "api": "youthContent",
+   "apiId": "10885",
+   "id": "api-youthContent-10885",
+   "detailsV": 7,
+   "eligibilityLines": [
+    "지원자격 : 국민내일배움카드 소지자",
+    "교육비 : 국비지원(KDT) · 자부담금 40만원",
+    "• 글로벌 실무 경험",
+    "• 현직자 1:1 멘토링",
+    "한경닷컴 멘토 3명이상 참여",
+    "Figma Pro · Claude Pro · 노트북 지원",
+    "• 1:1 취업지원",
+    "이력서, 포트폴리오 컨설팅"
+   ],
+   "foundAt": "2026-11-14",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
   },
   {
-   "title": "2026년 (주)한진&항공대 아이디어 허브 공모전 설명회 안내",
-   "url": "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10311",
-   "kind": "공모전",
-   "attachments": [],
-   "deadlineHint": "신청 기간 : 2026. 03. 09.(월) 10:00 ~ 03. 11.(수) 14:00 ※현장 신청도 가능 ■ 참여 혜택 : 마일리지 적립 ■",
-   "deadline": "2026-03-11",
+   "title": "대학생 봉사활동 활성화",
+   "url": "https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56236",
+   "kind": "대외활동",
+   "field": "봉사",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
    "excerpts": [
     {
      "label": "모집기간",
-     "text": "2026. 03. 09.(월) 10:00 ~ 03. 11.(수) 14:00"
+     "text": "2026-01-01 ~ 2026-12-31"
     },
     {
-     "label": "일시",
-     "text": "2026. 03. 11.(수) 14:00 ~15:00 (1시간)"
+     "label": "주최",
+     "text": "사단법인울산광역시자원봉사센터"
     }
    ],
-   "detailsV": 7,
-   "field": "기획·아이디어",
-   "excerptsAt": "2026-11-16",
-   "school": "한국항공대학교",
+   "attachments": [],
+   "school": "",
    "campus": "",
-   "foundAt": "2026-11-16",
-   "id": "act-0ma6gef",
-   "documentsV": 1
+   "host": "울산광역시",
+   "api": "youthPolicy",
+   "apiId": "20260413005400212702",
+   "id": "api-youthPolicy-20260413005400212702",
+   "eligibilityLines": [
+    "지원대상 : 대학생봉사단(`26년 21기 봉사단)",
+    "청년들을 대상으로 자원봉사활동을 지원하여 이타심과 공동체성을 배양하고 더불어 사는 지역사회 조성에 기여"
+   ],
+   "noticeLines": [
+    "청년들을 대상으로 자원봉사활동을 지원하여 이타심과 공동체성을 배양하고 더불어 사는 지역사회 조성에 기여"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-12",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "게임아카데미 운영",
+   "url": "https://dcoe.or.kr/main",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-05-01 ~ 2026-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "ㆍ(교육지원) 게임개발 및 그래픽 분야 중급 이상 정규교육 운영 -기획 : 게임기획 및 분석, 스토리텔링, 시스템 기획 -프로그래밍 : 유니티 실전, AI 활용 코드 및 데이터 관리 -그래픽 : 3D Z-Brush 모델링, 유니티 UI, 컨셉아트 - AI : AI 툴깃, 생성형 AI …"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "대구광역시 문화체육관광국 콘텐츠산업과",
+   "api": "youthPolicy",
+   "apiId": "20261102005400214695",
+   "id": "api-youthPolicy-20261102005400214695",
+   "eligibilityLines": [
+    "지역 게임기업 재직자 및 업계 종사자 등"
+   ],
+   "noticeLines": [
+    "지역 게임분야 종사자 전문성 향상을 위한 역량 맞춤별 실무 교육 지원",
+    "신청 방법 : 대구콘텐츠밸리 통합누리집(dcoe.or.kr) 공고문 확인 후 온라인 신청"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-06",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "청년 취업 아카데미",
+   "url": "https://www.saha.go.kr/startup/program/list.do?mId=0302000000",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-03-01 ~ 2026-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "❍ 기 간: 연 8회(스피치 3회, 퍼스널브랜딩 3회, 지역향토기업탐방 2회) ❍ 대 상: 18~39세 사하구 거주‧활동 청년 80명 ▸ 클래스별 10명 ❍ 내 용: 스피치‧퍼스널브랜딩 교육 및 지역 우수기업 탐방 프로그램 - 성공 면접을 위한 스피치 컨설팅 & 커리어 코칭 - 인사담…"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "부산광역시 사하구 경제환경국",
+   "api": "youthPolicy",
+   "apiId": "20261030005400214639",
+   "id": "api-youthPolicy-20261030005400214639",
+   "noticeLines": [
+    "❍ 청년의 노동시장 조기 진입을 위한 취업역량 강화 및 능력 개발 지원",
+    "❍ 면접, 채용 트렌드를 반영한 참여자별 맞춤 컨설팅 진행"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-11-06",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "HD현대삼호- [K-뉴딜 아카데미] HD현대 선박건조 필드테크니션 교육생 모집",
+   "url": "https://www.youthcenter.go.kr/bbs03View/48/10865",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadlineHint": null,
+   "excerpts": [],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "온통청년 직업훈련",
+   "api": "youthContent",
+   "apiId": "10865",
+   "id": "api-youthContent-10865",
+   "detailsV": 7,
+   "eligibilityLines": [
+    "• 만 15세 이상 ~ 만 34세 이하 미취업 청년",
+    "*군필자는 의무복무기간만큼 연령 상한 적용(최대 만 39세)",
+    "• 성별·병역·학력·전공 제한 없음",
+    "• 재직자 및 타 직업능력개발교육 참여자 불가",
+    "- 교육비 전액 무료",
+    "- 수료 후 조선업 분야 우수기업 취업 지원",
+    "- 훈련수당 지급 (약 100만원/월)",
+    "- HD현대삼호 야드 투어",
+    "- 현직자 강의",
+    "- 국제 선급자격 취득 지원",
+    "- 기숙사 무료 제공 (조/중/석식 포함)"
+   ],
+   "foundAt": "2026-11-04",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2026 서울형 청년인턴 직무캠프",
+   "url": "https://youth.seoul.go.kr/content.do?key=2310100012",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-03-01 ~ 2026-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "실무중심 직무교육과 인턴십 과정의 접목으로 청년 구직자에게 일경험 및 취업역량 강화 지원"
+    },
+    {
+     "label": "주최",
+     "text": "재단법인서울경제진흥원"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "서울특별시 미래청년기획관 청년정책담당관",
+   "api": "youthPolicy",
+   "apiId": "20261018005400213991",
+   "id": "api-youthPolicy-20261018005400213991",
+   "noticeLines": [
+    "사전직무교육 ✚ 인턴십(4개월) 및 직장적응교육 ➔ 취업연계",
+    "신청 방법 : 참여기업 모집·선정 후 참여자 모집·선발"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-10-20",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01",
+   "eligibilityLines": [
+    "지원대상 : 18 ~ 34세 서울시 거주 청년 270명"
+   ],
+   "eligibilityFrom": "브라우저 본문"
+  },
+  {
+   "title": "2026 서울영커리언스 캠프",
+   "url": "https://youth.seoul.go.kr/youthConts.do?key=2602120001&sc_pbancSeCd=030&sc_bbsStngSn=2212200001&sc_bbsCtgrySn=2602120020&sc_faqCtgryCd=027",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-03-01 ~ 2026-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "AI역량검사, 직무과제 수행 등을 통한 ‘커리어 로드맵’ 작성"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "서울특별시 미래청년기획관 청년정책담당관",
+   "api": "youthPolicy",
+   "apiId": "20261018005400213983",
+   "id": "api-youthPolicy-20261018005400213983",
+   "eligibilityLines": [
+    "비진학 청년 포함"
+   ],
+   "noticeLines": [
+    "나를 찾는 진로·직무 탐색 부트캠프",
+    "신청 방법 : ‘서울영커리언스 대학협의체’를 통한 참여 학생 모집"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-10-20",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2026년 청년정책 종합상담 참여자 모집(기존 전라남도 22개 시·군 대상)",
+   "url": "https://nysc.or.kr/nysc/",
+   "kind": "대외활동",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-06-29 ~ 2026-12-31"
+    },
+    {
+     "label": "대상",
+     "text": "만 18~45세"
+    },
+    {
+     "label": "혜택",
+     "text": "맞춤형 정책상담 · 일자리, 주거, 교육, 문화·복지, 금융, 참여·권리 등 1시간 내외의 맞춤형 청년정책 상담 제공 참여혜택 · 대면 상담 참여자 선착순 50명 대상 소정의 기념품 제공"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "전남광주통합특별시",
+   "api": "youthPolicy",
+   "apiId": "20260812005400213331",
+   "id": "api-youthPolicy-20260812005400213331",
+   "eligibilityLines": [
+    "만 18세 ~ 만 45세"
+   ],
+   "noticeLines": [
+    "청년 개인 상황에 맞는 맞춤형 1:1 정책 상담 진행",
+    "신청 방법 : 중앙청년지원센터 홈페이지 상단 메뉴에서 「청년정책종합상담」 메뉴 선택 상담 신청 페이지에서 신청서를 작성"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-10-02",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "2026년 찬찬히 청년 사회생활(정서·심리)지원 캠퍼스 참여자 모집",
+   "url": "https://form.naver.com/response/2RU8EfZleUt",
+   "kind": "대외활동",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-07-20 ~ 2026-12-31"
+    },
+    {
+     "label": "대상",
+     "text": "만 18~34세"
+    },
+    {
+     "label": "혜택",
+     "text": "그룹형 교육과정 운영 및 통합 힐링 워크샵 병행 · 자아존중감 향상 · 정서 및 스트레스 조절 · 의사소통 · 대인관계 · 문제해결 역량 강화 필요시 개인의 성향·특성에 맞는 개별 개입 병행"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "전남광주통합특별시",
+   "api": "youthPolicy",
+   "apiId": "20260728005400213309",
+   "id": "api-youthPolicy-20260728005400213309",
+   "eligibilityLines": [
+    "만 18세 ~ 만 34세"
+   ],
+   "noticeLines": [
+    "찬찬히 청년을 위한 맞춤형 평생학습 프로그램",
+    "또래 친구들과 소그룹으로 함께하며 자기 이해 및 사회생활에 필요한 소통법 학습",
+    "정서조절, 대인관계, 문제해결 등 사회생활 역량 강화",
+    "신청 방법 : 네이버폼을 통한 온라인 접수 https://naver.me/x3cfS0qQ",
+    "심사 방법 : ☞ 자세한 내용은 붙임파일을 확인해주시기 바랍니다"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-10-02",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "k-뉴딜 아카데미",
+   "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&systId=SI00000512&systClId=SC00000391",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-07-07 ~ 2026-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "ㅇ 참여 청년에게는 참여수당(최대 월 50만원까지)과 훈련비 전액 지원(자부담 없음) - 수료 후에는 고용센터를 통해 취업지원 등 고용서비스 연계 가능 ⁎︎ 아카데미 개시일 기준 연도에 최대 2회까지 참여 가능하며, 동시에 여러 아카데미에 참여하거나, 동일한 아카데미에 재참여할 수 없…"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "고용노동부",
+   "api": "youthPolicy",
+   "apiId": "20260714005400113258",
+   "id": "api-youthPolicy-20260714005400113258",
+   "eligibilityLines": [
+    "ㅇ미취업 청년(만 15세 이상~만 34세 이하)",
+    "* 참여 신청일 현재 고용보험에 가입되어 있지 않은 사람"
+   ],
+   "eligibilityExcludes": [
+    "① 취업 중이거나 사업자등록 중인 사람",
+    "* 아카데미 개시 전까지 참여 제한 사유가 해소되는 경우 참여 가능(증빙서류 제출 필요)",
+    "② 「초·중등교육법」에 다른 고등학교 및 「고등교육법」에 따른 대학(원) 재학생",
+    "⁎︎ 대학(원) 졸업예정자(4학년 2학기 이상 또는 마지막 학기 등록자)이거나 졸업예정자가 아니더라도 신청일 현재 휴학 중으로 및 장기 휴학생(연속 1년 이상 또는 통산 2년 이상 휴학 중인 자)임을 증명한 경우에는 참여 가능",
+    "③ 「직업안정법」에 다른 직업안정기관에 구직등록을 하지 않은 사람",
+    "④ 국가 또는 지방자치단체가 실시하거나 비용을 지원하는 직업능력개발훈련을 수강하고 있는 사람",
+    "⑤ 대한민국 국적을 보유하지 않은 사람"
+   ],
+   "noticeLines": [
+    "청년이 선호하는 대기업 등이 주도로 청년이 선호하는 분야의 프로그램을 설계·운영하여 직무역량 향상과 사회·직장 적응 지원 등을 통해 자신감 회복과 새로운 도약을 지원",
+    "신청 방법 : ㅇ 고용24(www.work24.go.kr)에서 'K-뉴딜 아카데미' 검색 후 아카데미 정보 확인 → 연계된 개별 기업 모집 페이지에서 수강 신청 * 아카데미는 2026년 6월말부터 순차개설 예정"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-10-02",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "첨단산업 인재양성 부트캠프",
+   "url": "https://youth.chungnam.go.kr/web/main/customSupp/M030-02/view?bizId=A20260309CT000000000003021",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-01-01 ~ 2026-12-31"
+    },
+    {
+     "label": "혜택",
+     "text": "ㅇ 반도체 패키징 소재‧공정 중심으로 특화된 교육과정 및 인프라 확보 ㅇ 디스플레이 소재․부품, 공정․장비 분야 핵심 인재 양성을 위한 전공심화 교육 및 실습 프로그램 운영 ㅇ 산업체 연계 현장실습, 산학프로젝트실습, 기업특강 등을 통한 실무역량 강화 ㅇ 채용박람회 및 전시회 참관 지…"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "고등교육정책담당관",
+   "api": "youthPolicy",
+   "apiId": "20260504005400113095",
+   "id": "api-youthPolicy-20260504005400113095",
+   "eligibilityExcludes": [
+    "반도체·디스플레이 관련 공과계열 대학생 2~4학년",
+    "선문대(반도체) : 전자공학, 반도체소재공학, 스마트정보통신공학",
+    "순천향대(디스플레이) : 디스플레이신소재공학, 전자정보공학, 나노화학공학, 기계공학"
+   ],
+   "noticeLines": [
+    "반도체·디스플레이 산업수요 맞춤형 전문인력 양성",
+    "신청 방법 : 별도 문의",
+    "심사 방법 : 별도 문의",
+    "제출 서류 : 별도 문의"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-10-02",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
+  },
+  {
+   "title": "청년정책 서포터즈",
+   "url": "https://youth.chungnam.go.kr/web/main/customSupp/M060-10/view?bizId=A20260406LC000000000003191",
+   "kind": "대외활동",
+   "field": "서포터즈·기자단",
+   "deadline": "2026-12-31",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-01-01 ~ 2026-12-31"
+    },
+    {
+     "label": "대상",
+     "text": "만 15~39세"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "지역경제과",
+   "api": "youthPolicy",
+   "apiId": "20260430005400212994",
+   "id": "api-youthPolicy-20260430005400212994",
+   "eligibilityLines": [
+    "만 15세 ~ 만 39세"
+   ],
+   "noticeLines": [
+    "청년정책에 대한 의견 및 방안 제시 등 시정에 참여",
+    "신청 방법 : 이메일 및 현장 접수",
+    "심사 방법 : 공고문에 따라",
+    "제출 서류 : 공고문에 따라"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-10-02",
+   "seenAt": "2026-12-01",
+   "excerptsAt": "2026-12-01"
   }
  ],
  "fields": {

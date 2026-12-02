@@ -1,7 +1,63 @@
 {
  "school": "계명대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "2027년도 제주특별자치도 여약사장학회 장학생 선발 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272222&pageOrder=0&cmd=2&parm_bod_uid=272222&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "2027년도 제주특별자치도 여약사장학회 장학생 선발요강1.jpg",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130216"
+    },
+    {
+     "name": "2027년도 제주특별자치도 여약사장학회 장학생 선발요강2.jpg",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130215"
+    },
+    {
+     "name": "2027년도 제주특별자치도 여약사장학회 장학생 신청서 및 개인정보동의서.pdf",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130214"
+    },
+    {
+     "name": "AI 활용 가이드라인",
+     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "2026학년도 2학기 주거안정장학금 11월분 지급요청서 제출 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272222&pageOrder=0&cmd=2&parm_bod_uid=272219&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "2026년 장학생 지급요청서 작성 매뉴얼.pdf",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130206"
+    },
+    {
+     "name": "2026년 장학생 포기 및 반환 매뉴얼.pdf",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130205"
+    },
+    {
+     "name": "AI 활용 가이드라인",
+     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
+    }
+   ],
+   "deadlineHint": "제출기간: 2026. 12. 1.(화) ~ 13.(일)까지 제출 (기간 내 미제출 시 지급 불가) 2. 제출방법: 한국장학재단 홈페이지 > 장학",
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "[교외]2027학년도 1학기 한국농어촌희망재단 농림축산식품부 청년창업농장학생 모집",
    "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272134&pageOrder=0&cmd=2&parm_bod_uid=272134&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",

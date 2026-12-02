@@ -36,16 +36,25 @@ const FIXTURE = {
       /* 제출 서류·신청서 원본 PDF (2026-10-30) — 로봇이 원문 「제출서류」 절에서 적은 목록 · forms-pdf 색인은 아래 가짜 응답(FORMS_PDF_FIXTURE)이 준다 */
       documents: ['참가신청서 1부', '개인정보 수집·이용 동의서 1부'] },
     /* 마감이 지난 글 — 파일에는 있지만 화면에는 없어야 한다 (2026-09-29) */
-    { title: '지난 공모전 — 보이면 안 된다', url: 'https://dep.hufs.ac.kr/bbs/x/6', kind: '공모전', school: '한국외국어대학교', campus: '', foundAt: '2026-09-26', attachments: [], deadline: iso(-3) },
+    { id: 'act-fx6', title: '지난 공모전 — 보이면 안 된다', url: 'https://dep.hufs.ac.kr/bbs/x/6', kind: '공모전', school: '한국외국어대학교', campus: '', foundAt: '2026-09-26', attachments: [], deadline: iso(-3) },
     /* 나이가 확실히 안 맞는 글 — 23살 학생에게 '지원 자격 미달' (적합도순에서 맨 아래).
        ⚠️ 지역 줄(`부산 거주`)로 만들지 말 것 — 엔진은 부모 거주지도 보므로 본인 지역만 달라서는 '모름'이다(틀린 미달 금지) */
-    { title: '제3회 장학수기 공모전 공고', url: 'https://dep.hufs.ac.kr/bbs/x/2', kind: '공모전', school: '한국외국어대학교', campus: '', foundAt: '2026-09-24', attachments: [],
+    { id: 'act-fx2', title: '제3회 장학수기 공모전 공고', url: 'https://dep.hufs.ac.kr/bbs/x/2', kind: '공모전', school: '한국외국어대학교', campus: '', foundAt: '2026-09-24', attachments: [],
       eligibilityLines: ['참가자격 : 만 15세 ~ 만 19세'] },   // ⚠️ '청소년'·'아동' 을 붙이지 말 것 — 도움 받는 사람의 나이로 읽혀 판정하지 않는다(parseAge AGE_OF_OTHERS)
     { title: '경희 아이디어 경진대회', url: 'https://news.khu.ac.kr/x/3', kind: '공모전', school: '경희대학교', campus: '', foundAt: '2026-09-25', attachments: [] },
-    { title: '전국 청년 서포터즈 모집', url: 'https://example.org/x/4', kind: '대외활동', school: '', host: '청년재단', foundAt: '2026-09-23', attachments: [] },
+    { id: 'act-fx4', title: '전국 청년 서포터즈 모집', url: 'https://example.org/x/4', kind: '대외활동', school: '', host: '청년재단', foundAt: '2026-09-23', attachments: [] },
     /* 관리자가 숨긴 글 — 파일에는 있지만 화면에는 없어야 한다 (2026-09-29) */
-    { title: '숨긴 글 — 보이면 안 된다', url: 'https://dep.hufs.ac.kr/bbs/x/5', kind: '대외활동', school: '한국외국어대학교', campus: '', foundAt: '2026-09-27', attachments: [], hidden: true },
+    { id: 'act-fx5', title: '숨긴 글 — 보이면 안 된다', url: 'https://dep.hufs.ac.kr/bbs/x/5', kind: '대외활동', school: '한국외국어대학교', campus: '', foundAt: '2026-09-27', attachments: [], hidden: true },
   ],
+};
+
+/* 포스터 사본 색인(data/act-posters.json · 2026-12-02 홈 포스터 띠) — 로봇 collector/act-posters.mjs 가 쓰는 꼴. 미달·마감·숨긴 글에도 일부러 포스터를 걸어 둔다(띠에 나오면 안 된다) */
+const PX = (k) => `data/act-posters/${k.repeat(16)}.webp`;
+const POSTERS_FIXTURE = { posters: { 'act-fixture1': { f: PX('a') }, 'act-fx4': { f: PX('b'), whole: true }, 'act-fx2': { f: PX('c') }, 'act-fx6': { f: PX('d') }, 'act-fx5': { f: PX('e') } } };
+const TINY_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+const routePosters = async (page, fixture) => {
+  await page.route('**/data/act-posters.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
+  await page.route('**/data/act-posters/*.webp', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: TINY_PNG }));
 };
 
 /* 신청서 원본 PDF 색인(data/forms-pdf/index.json) — 활동 글의 열쇠는 글 id · 장학 등록분과 같은 로봇·같은 색인 */
@@ -91,6 +100,7 @@ async function fresh(browser, mode, ext = EXT_FIXTURE, profile = PROFILE) {
     : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(ext) })));
   await page.route('**/data/forms-pdf/index.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FORMS_PDF_FIXTURE) }));
   await page.route('**/data/forms-pdf/act-fixture1/fields.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(FIELDS_FIXTURE) }));
+  await routePosters(page, POSTERS_FIXTURE);
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1200);
   await dismissNotify(page);
@@ -127,9 +137,35 @@ const cards = (page) => page.$$eval('#activities-list [data-activity]', (els) =>
     eq('홈 — 「나에게 맞는 대외활동·공모전」 이 「나에게 맞는 장학금」 바로 밑에 있다',
       await page.evaluate(() => { const a = document.getElementById('home-activities'); let e = document.getElementById('home-deadline-more').nextElementSibling; return [a && a.querySelector('h3') && a.querySelector('h3').textContent.trim(), e === a]; }),
       ['나에게 맞는 대외활동·공모전', true]);
-    eq('  대외활동 탭과 같은 판정으로 고른 글이고 미달은 없다',
-      await page.evaluate(() => { const mine = new Set(activitiesForMe().map((n) => n.url)); const cs = [...document.querySelectorAll('#home-activity-list [data-activity]')]; return [cs.length > 0, cs.every((c) => mine.has(c.dataset.activity)), cs.some((c) => /지원 자격 미달/.test(c.textContent))]; }),
-      [true, true, false]);
+    /* 🔴 2026-12-02 개발자 결정 — 이 구역은 포스터 띠만 그린다("홈 화면엔 띠만 두고 공고 리스트 들은 빼버려") · 시안 docs/designs/mockups/activity-posters/home.jpg */
+    eq('  포스터 띠 — 포스터가 있는 글만, 대외활동 탭과 같은 판정으로(미달·마감·숨긴 글은 포스터가 있어도 없다)',
+      await page.evaluate(() => [...document.querySelectorAll('#home-activity-posters [data-activity]')].map((c) => c.dataset.activity).sort()),
+      ['https://dep.hufs.ac.kr/bbs/x/1', 'https://example.org/x/4']);
+    eq('  🔴 카드 석 장은 없다(#home-activity-list · 구역 안에 카드 0장) · 띠의 칸은 단추',
+      await page.evaluate(() => [!!document.querySelector('#home-activity-list'), document.querySelectorAll('#home-activities .sch-card').length, [...document.querySelectorAll('#home-activity-posters > *')].every((e) => e.tagName === 'BUTTON' && e.type === 'button')]),
+      [false, 0, true]);
+    eq('  칸의 글자는 카드가 쓰는 것 — 마감(D-5 · 이레 안이면 빨강) · 갈래 · 제목 / 그림은 색인의 사본 / 통째로 보일 그림은 is-whole',
+      await page.evaluate(() => { const t = document.querySelector('#home-activity-posters [data-activity="https://dep.hufs.ac.kr/bbs/x/1"]'); const w = document.querySelector('#home-activity-posters [data-activity="https://example.org/x/4"]');
+        return [t.querySelector('.sch-due').textContent.trim(), t.querySelector('.sch-due').classList.contains('urgent'), t.querySelector('.act-poster-kind').textContent.trim(), t.querySelector('.news-tile-title').textContent.trim(), t.querySelector('img').getAttribute('src'),
+          t.querySelector('.act-poster-photo').classList.contains('is-whole'), w.querySelector('.act-poster-photo').classList.contains('is-whole'), !!w.querySelector('.sch-due')]; }),
+      ['D-5', true, '봉사', '2026 대학생 해외봉사단 모집', PX('a'), false, true, false]);
+    eq('  칸의 크기는 124×174 · 띠는 옆으로 넘긴다(화면 밖으로 삐져나가도 문서는 안 넓어진다)',
+      await page.evaluate(() => { const ph = document.querySelector('#home-activity-posters .act-poster-photo').getBoundingClientRect(); return [Math.round(ph.width), Math.round(ph.height), getComputedStyle(document.getElementById('home-activity-posters')).overflowX, document.documentElement.scrollWidth <= window.innerWidth]; }),
+      [124, 174, 'auto', true]);
+    await page.click('#home-activity-posters [data-activity="https://dep.hufs.ac.kr/bbs/x/1"]');
+    await page.waitForTimeout(500);
+    eq('  칸을 누르면 카드와 같은 시트가 열린다', await page.evaluate(() => [!document.getElementById('detail-sheet').hidden, (document.querySelector('#detail-sheet .sheet-title') || {}).textContent]), [true, '2026 대학생 해외봉사단 모집']);
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
+    eq('  🔴 로봇 꼴이 아닌 그림 값(바깥 주소)은 안 그린다 · 포스터가 하나도 없으면 구역을 안 그린다(빈 띠·빈 문구 없음)',
+      await page.evaluate(() => { actPosters.__t = { f: 'https://evil.example/x.webp' }; const bad = activityPoster({ id: '__t' }); delete actPosters.__t;
+        const keep = actPosters; actPosters = {}; renderHome(); const empty = document.getElementById('home-activities').innerHTML.trim(); actPosters = keep; renderHome();
+        return [bad, empty, !!document.querySelector('#home-activity-posters')]; }),
+      [null, '', true]);
+    eq('  포스터 그림을 못 받으면 그 칸을 뺀다 · 마지막 칸이면 구역도 비운다(빈 회색 칸 없음) · 다시 그리면 돌아온다',
+      await page.evaluate(() => { const fire = () => document.querySelector('#home-activity-posters .news-tile-img').dispatchEvent(new Event('error')); fire(); const one = document.querySelectorAll('#home-activity-posters [data-activity]').length; fire();
+        const box = document.getElementById('home-activities').innerHTML.trim(); renderHome(); return [one, box, document.querySelectorAll('#home-activity-posters [data-activity]').length]; }),
+      [1, '', 2]);
     /* 프로필 관심 분야 칸 — 목록은 data/activities.json fields(수집기 ACTIVITY_FIELDS 원본)에서 · 고른 것은 다시 그려도 지킨다 */
     eq('온보딩 관심 분야 칸은 데이터의 분야 목록으로 그리고 고른 것을 지킨다',
       await page.evaluate(() => { const bak = liveActivities.fields; liveActivities.fields = { 공모전: ['영상·사진'], 대외활동: ['봉사'] }; fillInterestFields(['봉사']); fillInterestFields(); const r = [...document.querySelectorAll('#in-act-fields input')].map((c) => `${c.value}${c.checked ? '✓' : ''}`); liveActivities.fields = bak; return r; }),
@@ -448,7 +484,7 @@ const cards = (page) => page.$$eval('#activities-list [data-activity]', (els) =>
   /* ⑦ 관심 관문 (2026-10-24 개발자 지시 4) — 관심 종류를 안 고른 학생은 탭·홈 추천이 닫혀 있고, 고르면 열린다 */
   {
     const { page, errors } = await fresh(browser, 'ok', EXT_FIXTURE, { ...PROFILE, interestKinds: null, interestFields: null });
-    eq('⑦ 홈 — 관문 전에는 추천 목록 대신 관문으로 가는 단추', await page.evaluate(() => [!!document.querySelector('#home-activity-list'), !!document.querySelector('.act-gate-cta[data-go="activities"]')]), [false, true]);
+    eq('⑦ 홈 — 관문 전에는 추천 목록 대신 관문으로 가는 단추', await page.evaluate(() => [!!document.querySelector('#home-activity-posters'), !!document.querySelector('.act-gate-cta[data-go="activities"]')]), [false, true]);
     await page.click('.act-gate-cta');
     await page.waitForTimeout(400);
     eq('⑦ 단추가 대외활동 탭을 연다', await page.isVisible('#screen-activities'), true);
@@ -509,7 +545,7 @@ const cards = (page) => page.$$eval('#activities-list [data-activity]', (els) =>
     eq('⑦ 취소하면 목록으로 돌아온다', await page.evaluate(() => document.querySelector('#activities-gate').hidden && !document.querySelector('#activities-list').hidden), true);
     await page.click('.nav-item[data-nav="home"]');
     await page.waitForTimeout(400);
-    eq('⑦ 홈 추천이 열렸다', await page.evaluate(() => !!document.querySelector('#home-activity-list') && !document.querySelector('.act-gate-cta')), true);
+    eq('⑦ 홈 추천(포스터 띠)이 열렸다', await page.evaluate(() => !!document.querySelector('#home-activity-posters [data-activity]') && !document.querySelector('.act-gate-cta')), true);
     eq('⑦ 페이지 오류 없음', errors, []);
     await page.context().close();
   }
@@ -541,6 +577,7 @@ const cards = (page) => page.$$eval('#activities-list [data-activity]', (els) =>
           : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(GATE_READ) })));
       await page.route('**/data/external.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(EXT_FIXTURE) }));
       await page.route('**/data/forms-pdf/index.json*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ updatedAt: iso(0), items: {} }) }));
+      await routePosters(page, { posters: { 'g-wait': { f: PX('1') }, 'g-held': { f: PX('2') }, 'g-card': { f: PX('3') } } });   // 숨긴 두 글에도 포스터를 걸어 둔다
       await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1200);
       await dismissNotify(page);
@@ -551,9 +588,10 @@ const cards = (page) => page.$$eval('#activities-list [data-activity]', (els) =>
       const { page, errors } = await gate('ok');
       const hiddenTitles = ['카드를 기다리는 글 — 보이면 안 된다', '사람에게 넘긴 글 — 보이면 안 된다'];
       eq('⑧ 홈 「나에게 맞는 대외활동·공모전」·앱이 든 목록(저장·달력·도우미가 보는 것)에도 숨긴 글이 없다',
-        await page.evaluate((hid) => [[...document.querySelectorAll('#home-activity-list [data-activity] .sch-name')].some((e) => hid.includes(e.textContent.trim())),
-          liveActivities.items.map((n) => n.id).sort(), activitiesForMe().some((n) => hid.includes(n.title))], hiddenTitles),
-        [false, ['g-card', 'g-old', 'g-open', 'g-plain'], false]);
+        await page.evaluate((hid) => [[...document.querySelectorAll('#home-activity-posters [data-activity] .news-tile-title')].some((e) => hid.includes(e.textContent.trim())),
+          liveActivities.items.map((n) => n.id).sort(), activitiesForMe().some((n) => hid.includes(n.title)),
+          [...document.querySelectorAll('#home-activity-posters [data-activity]')].map((e) => e.dataset.activity)], hiddenTitles),
+        [false, ['g-card', 'g-old', 'g-open', 'g-plain'], false, ['https://dep.hufs.ac.kr/bbs/g/g-card']]);   // 띠에는 포스터가 있는 열린 글 하나(조용한 통과가 아니다)
       await page.click('.nav-item[data-nav="activities"]'); await page.waitForTimeout(400);
       eq('⑧ 유료 관문 — 탭: 카드가 실린 글·사흘이 지난 글·관리자가 올린 글·표시 없는 글만 뜬다(카드를 기다리는 글·사람에게 넘긴 글은 없다)',
         await names(page, '#activities-list'), ['2026 캠퍼스 창업 해커톤 참가자 모집', '관리자가 올린 글', '사흘이 지나 무료 값으로 오른 글', '표시가 없는 글'].sort());

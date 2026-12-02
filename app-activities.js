@@ -22,6 +22,23 @@ const ACT_FIELD_ETC = '기타';
 const ACT_FIELD_FOLD = 6;          // 접었을 때 보이는 분야 수(분야 전체 · +n 제외) — 375px 에서 「+n」 까지 두 줄 · ponytail: 글자 폭을 안 재는 어림이라 분야 이름이 길어지면 셋째 줄로 샐 수 있다
 let activitiesFieldOpen = false;   // 「+n」 으로 펼쳤는가 — 종류 칩과 같이 저장하지 않는다
 let activitiesQuery = '';
+/* 포스터 사본 색인 (2026-12-02 · 홈 포스터 띠) — { 글 id: { f: 그림, whole: 통째로 보일 그림 } } · 로봇 collector/act-posters.mjs 가 쓴다.
+   🔴 로봇이 만든 해시 이름(ACT_POSTER_RE)만 그린다 · 없는 글은 null(띠에 안 나온다 — 빈 칸을 만들지 않는다) */
+let actPosters = {};
+function activityPoster(n) {
+  const p = n && n.id ? actPosters[n.id] : null;
+  return p && ACT_POSTER_RE.test(String(p.f || '')) ? p : null;
+}
+/* 홈 포스터 띠의 칸 — 누르면 카드와 같은 시트(data-activity → openActivityDetail). 글자는 카드가 쓰는 것 그대로(마감 ddayWords · 갈래 kindChip · 제목 splitTitleWho) */
+function activityPosterTileHtml(n) {
+  const p = activityPoster(n);
+  const d = n.deadline ? dday(n.deadline) : null;
+  return `<button type="button" class="news-tile act-poster-tile" data-activity="${esc(n.url)}">`
+    + `<span class="news-tile-photo act-poster-photo${p.whole ? ' is-whole' : ''}"><img class="news-tile-img" src="${esc(p.f)}" alt="" loading="lazy" decoding="async" width="124" height="174"></span>`
+    + `<span class="news-tile-meta act-poster-meta">${d ? `<span class="sch-due${d.days >= 0 && d.days <= 7 ? ' urgent' : ''}">${esc(ddayWords(d))}</span>` : ''}<span class="act-poster-kind">${esc(kindChip(n).label)}</span></span>`
+    + `<span class="news-tile-title">${esc(splitTitleWho(activityTitle(n)).title)}</span></button>`;
+}
+
 /* 정렬 둘 — 등록 최신순(기본) · 마감 임박순(마감을 읽은 글이 앞, 못 읽은 글은 뒤에 최근순) (2026-09-29 · 4차 리서치: 경쟁 앱의 기본 축) */
 let activitiesSort = 'recent';
 
@@ -32,8 +49,10 @@ function loadActivities() {
   return Promise.all([
     fetch('data/activities.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     fetch('data/act-read.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(ACT_POSTERS_FILE, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ])
-    .then(([d, ar]) => {
+    .then(([d, ar, ap]) => {
+      if (ap && ap.posters && typeof ap.posters === 'object') actPosters = ap.posters;   // 못 받으면 지난 것 그대로(처음이면 빈 채 — 띠를 안 그린다)
       tidyData(d); tidyData(ar);   // 깨진 글자 씻기(2026-11-17) — 받는 순간 한 번
       const rawActIds = d && Array.isArray(d.items) ? d.items.map((n) => n && `act:${n.url}`) : null;   // 거르기 전 목록 — AI 질문 답 정리에 쓴다(아래)
       if (d && Array.isArray(d.items)) d.items = typeof publishedActivities === 'function' ? publishedActivities(d.items, ar, undefined, { dropRe: SAYS_UNKNOWN, flat: noticeFlat, label: typeof nsLabel === 'function' ? nsLabel : undefined }) : d.items.filter((n) => !n.paidGate || n.paidOpen);

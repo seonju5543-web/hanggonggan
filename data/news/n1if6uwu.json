@@ -1,7 +1,19 @@
 {
  "school": "연세대학교 미래캠퍼스",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "일반공지 2026년 대학혁신지원사업 성과 포럼 「NEXT IS NOW」 개최 안내 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944765/artclView.do",
+   "postedAt": "2026-12-01",
+   "kind": "행사",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/d3ddec476c6f9dcd.webp",
+   "desc": "대학혁신지원사업의 다양한 우수사례를 살펴보고, 스탬프 투어와 경품추첨 이벤트에도 참여할 수 있으니 학생 여러분의 많은 관심과 참여 바랍니다. 세부 일정 및 학생 참여 프로그램은 아래 포스터를 참고해주시기 바랍니다."
+  },
   {
    "title": "2026학년도 겨울 계절제 수업 등록 안내(학부/미래캠퍼스)",
    "url": "https://www.yonsei.ac.kr/bbs/wj/104/944759/artclView.do",

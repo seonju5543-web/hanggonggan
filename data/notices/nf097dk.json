@@ -1,6 +1,6 @@
 {
  "school": "경북대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
   {
    "title": "2027년 (재)협성문화재단 협성장학생 선발 안내",
@@ -504,20 +504,6 @@
    "school": "경북대학교",
    "campus": "",
    "foundAt": "2026-10-02"
-  },
-  {
-   "title": "2027년 (재)대산농촌재단 장학생 선발 안내",
-   "url": "https://home.knu.ac.kr/HOME/knussw/sub.htm?nav_code=knu1619416593&mode=view&mv_data=aWR4PTIxNDkmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=",
-   "attachments": [
-    {
-     "name": "2027 대산장학생 선발요강.pdf",
-     "url": "https://home.knu.ac.kr/HOME/bbs/bbs_download.php?mv_data=aWR4PTIxNDkmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZuYXZfY29kZT1rbnUxNjE5NDE2NTkzJnNpdGVfY29kZT1rbnVzc3cmY29kZT1NdTZTeG42UDFJUWMmc2VhcmNoX2l0ZW09JnNlYXJjaF9vcmRlcj0mb3JkZXJfbGlzdD0mbGlzdF9zY2FsZT0=&download=h&seq=0"
-    }
-   ],
-   "deadlineHint": "신청 기간: ~ 2026. 11. 11.(수) 2. 지원 자격: 국내 4년제 대학 2학년 2학기 이상 재학생, 직전학기까지 평균평점 3.5/4.",
-   "school": "경북대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
   }
  ]
 }

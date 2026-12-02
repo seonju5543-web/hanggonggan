@@ -1,7 +1,17 @@
 {
  "school": "영남대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "2026학년도 2학기 성적처리 일정 및 성적평가 기준 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232755899&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "2026학년도 2학기 기말시험 실시 및 부정행위자 처리 기준 안내",
    "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232557602&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",

@@ -1,7 +1,36 @@
 {
  "school": "연세대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "2026학년도 겨울 계절제 등록 안내(학부)",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944764/artclView.do",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "크리스마스 트리 점등식",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944763/artclView.do",
+   "postedAt": "2026-12-01",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/4f60b97f5711fd68.webp"
+  },
+  {
+   "title": "[Recruitment] Incheon Citizen Volunteers for the Island Life Academy 모집",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944767/artclView.do",
+   "postedAt": "2026-12-01",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "Treasure Island Ideathon & Demo Day Application 모집",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944744/artclView.do",

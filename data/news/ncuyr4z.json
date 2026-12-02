@@ -1,7 +1,87 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "items": [
+  {
+   "title": "[언어교육부] 12월 외국어 강좌 안내/토익,토익스피킹 시험 할인 안내 (강의계획서 붙임 참조)",
+   "url": "https://www.jbnu.ac.kr/web/Board/220551/detailView.do",
+   "postedAt": "2026-12-01",
+   "postId": "220551",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/011d936e2d5116f4.webp"
+  },
+  {
+   "title": "[언어교육부] 12월 19일(토) 모의토익 실시 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/220550/detailView.do",
+   "postedAt": "2026-12-01",
+   "postId": "220550",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-01",
+   "desc": "언어교육부 언어교육부에서 아래와 같이 모의토익을 실시하오니, 많은 관심 부탁드립니다."
+  },
+  {
+   "title": "[중앙도서관] 12월 학술정보 이용교육 안내(도서관 마일리지 적립)",
+   "url": "https://www.jbnu.ac.kr/web/Board/220548/detailView.do",
+   "postedAt": "2026-12-01",
+   "postId": "220548",
+   "kind": "생활",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/aeffb244d8a1dede.webp",
+   "desc": "대학 구성원의 학술 연구·학습 활동을 적극적으로 지원하고자 도서관 구독 전자정보원을 활용한 학술정보 이용교육을 실시하오니 많은 관심과 참여 부탁드립니다."
+  },
+  {
+   "title": "독립/단편영화 상영회 \"우리의 시퀀스\"",
+   "url": "https://www.jbnu.ac.kr/web/Board/220542/detailView.do",
+   "postedAt": "2026-12-01",
+   "postId": "220542",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "[재안내/ 법정의무교육] 2026 장애 인식개선 캠페인 참여 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/220535/detailView.do",
+   "postedAt": "2026-12-01",
+   "postId": "220535",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-01",
+   "desc": "- 함께하는 우리, 하나 되는 캠퍼스- 1. 행사일시: 2026. 12. 2.(수) 11:00~14:00 / 행사 운영 상황에 따라 종료시간 변경 가능"
+  },
+  {
+   "title": "2026학년도 2학기 졸업대상자 중 복수/연계/융합전공 중도포기자의 부전공 신청 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/220534/detailView.do",
+   "postedAt": "2026-12-01",
+   "postId": "220534",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-01",
+   "desc": "2026학년도 2학기 졸업대상자 중 복수/연계/융합전공 중도포기자의 부전공 신청을 아래와 같이 안내하오니 참고하여 신청하시기 바랍니다."
+  },
+  {
+   "title": "[RED/ORANGE BELT] 큰사람프로젝트 'AI 면접' 항목 이수 방법 안내(12월16일 마감)",
+   "url": "https://www.jbnu.ac.kr/web/Board/220528/detailView.do",
+   "postedAt": "2026-12-01",
+   "postId": "220528",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-01",
+   "desc": "12월 16일(수)까지 AI면접 항목을 이수한 경우, 2026학년도 2학기 큰사람프로젝트 포인트 마감일 이전에 포인트 부여 예정 ※12월 16일 이후 이수한 경우, 익월(27년 1월)에 포인트 부여 예정"
+  },
   {
    "title": "[방위산업] 前 미 공군성 획득 차관보 Andrew Philip Hunter 석좌교수 특별강연 안내",
    "url": "https://www.jbnu.ac.kr/web/Board/220490/detailView.do",
@@ -95,7 +175,6 @@
    "campus": "",
    "src": "e41d3fac",
    "foundAt": "2026-11-27",
-   "thumb": "data/news/img/b15a7c9ca7cfaadd.webp",
    "desc": "- 함께하는 우리, 하나 되는 캠퍼스- 1. 행사일시: 2026. 12. 2.(수) 11:00~14:00 / 행사 운영 상황에 따라 종료시간 변경 가능"
   },
   {
@@ -382,84 +461,6 @@
    "src": "e41d3fac",
    "foundAt": "2026-11-23",
    "desc": "총학생회 안녕하십니까. 전북대학교 제58대 전심 총학생회입니다. 제20대 총장선거를 앞두고, 2만 전대학우의 목소리를 하나로 모으고 학생의 권리를 실현하기 위한 학생총회를 개최합니다."
-  },
-  {
-   "title": "[SW중심대학사업단] 2026 AI·SW 평생교육 선착순 모집(단기 4회 교육, ~11. 24.(화)까지 신청가능)",
-   "url": "https://www.jbnu.ac.kr/web/Board/220166/detailView.do",
-   "postedAt": "2026-11-23",
-   "postId": "220166",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-23"
-  },
-  {
-   "title": "[해외파견] 2026-동계 JBNU English & AI 글로벌 챌린지 파견 프로그렘 선발 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220157/detailView.do",
-   "postedAt": "2026-11-23",
-   "postId": "220157",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-23",
-   "desc": "(어학연수 + AI 기업탐방 + AI 특강 + 문화체험) 관심있는 학우분들의 많은 지원 바랍니다."
-  },
-  {
-   "title": "[언어교육부] 12월 19일(토) 모의토익 실시 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220155/detailView.do",
-   "postedAt": "2026-11-23",
-   "postId": "220155",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-23",
-   "desc": "언어교육부 언어교육부에서 아래와 같이 모의토익을 실시하오니, 많은 관심 부탁드립니다."
-  },
-  {
-   "title": "[취업진로지원과]건지포럼 6차(12.02.(수) 16:00-17:30)//큰사람포인트 20점, 통합전공탐색 1시간 인정",
-   "url": "https://www.jbnu.ac.kr/web/Board/220151/detailView.do",
-   "postedAt": "2026-11-23",
-   "postId": "220151",
-   "kind": "행사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/6b20278d3f259dba.webp"
-  },
-  {
-   "title": "2026학년도 전기 졸업자격인증 신청 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220148/detailView.do",
-   "postedAt": "2026-11-23",
-   "postId": "220148",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-23",
-   "desc": "1. 신청대상자 : 졸업자격인증 요건을 충족한 학생 및 조기졸업희망자 , 수료자"
-  },
-  {
-   "title": "[해외파견] 2026-동계 JBNU English & AI 글로벌 챌린지 파견 프로그렘 선발 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220105/detailView.do",
-   "postedAt": "2026-11-20",
-   "postId": "220105",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-20",
-   "desc": "(어학연수 + AI 기업탐방 + AI 특강 + 문화체험) 관심있는 학우분들의 많은 지원 바랍니다."
-  },
-  {
-   "title": "제20대 총장임용후보자 공개토론회 온라인 중계 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220083/detailView.do",
-   "postedAt": "2026-11-20",
-   "postId": "220083",
-   "kind": "채용",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-20",
-   "desc": "장소: 학생타운 4층 민주강당( 전 회차 장소 동일) 세부내용: 붙임 안내 참조"
   }
  ]
 }
