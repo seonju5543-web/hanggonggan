@@ -11,7 +11,10 @@
         받아서 포스터 꼴(posterPlan — 세로이거나 정사각에 가까운 것만 · 가로 그림은 사이트 바탕 그림·보도 사진이라 안 받는다)·크기·QR·글자뿐인 문서 그림을 본다.
         글 화면에 그 글 제목이 없거나(오류 화면) 다른 화면으로 넘어갔으면(목록·로그인) 받지 않는다.
      ③ 세로 포스터는 372×522(5:7 · 위쪽부터)로, 정사각·가로 그림은 통째로 372px 폭 WebP 로 줄인다(sharp — 워크플로가 이 단계에서만 설치).
-     ※ 글 화면도 그림도 그 사이트의 robots.txt 가 허락할 때만 연다(collector/robots.mjs — 활동 출처는 학교 사이트의 게시판이어도 묻는다 · 수집 로봇과 같은 규칙).
+     ※ robots.txt (collector/robots.mjs) — 공공·재단 사이트의 글 화면·그림은 허락할 때만 연다. **학교 게시판 글의 그 학교 사이트 주소**(글 화면·같은 주소의 그림 ·
+        그 사이트가 수집 설정에 그 학교 게시판으로 적혀 있을 때만 — schoolSitesFrom)는 학교 장학·소식 게시판과 같이 묻지 않는다 —
+        2026-12-02 개발자 결정("로봇 접근을 막은 학교들 다 해결" · "그냥 해" · 한국외대·가톨릭대·강원대 25건이 막혀 있었다). 다른 사이트로 넘어가면 그 사이트에 묻는다.
+        되돌리기: collector/activity-config.json 에 "posterRobots": "all" — 모든 주소에서 묻고, 묻지 않고 받았던 포스터(noRobots)는 그 실행에서 내리고 다시 본다.
      ④ 같은 사이트의 두 글에서 본 같은 그림은 공통 그림이라 막는다(news-thumb 의 srcSeen·commonFiles 규칙 그대로 — 틀린 포스터는 없는 것보다 나쁘다).
         그림 주소는 세션 꼬리(;jsessionid)를 떼고 세고(srcKey), 마감된 글이 본 그림도 장부에 남은 동안(60일) 같이 센다(prunePosterLedger).
         ⚠️ 그래서 같은 사이트의 「모집 연장」 재공지가 같은 포스터를 쓰면 두 글 모두 포스터가 빠진다(안전한 쪽).
@@ -45,7 +48,7 @@ export const POSTER_H = 522;
 export const POSTER_MAX_BYTES = 90 * 1024;
 export const MIN_IMG_BYTES = 40 * 1024; // 이보다 작은 그림은 아이콘·버튼이다(activity-docs 와 같은 선)
 export const TALL_RATIO = 1.2;          // 세로 ÷ 가로가 이 이상이면 세로 포스터(위쪽부터 5:7 로) · 아니면 통째로(whole)
-export const RULES_V = 1;               // 고르는 규칙이 바뀌면 올린다 — 옛 규칙의 결과는 버리고 다시 찾는다(소급)
+export const RULES_V = 2;               // 고르는 규칙이 바뀌면 올린다 — 옛 판 결과는 지우지 않고 다시 볼 차례에 넣는다(다시 볼 때까지 받아 둔 포스터는 그대로 나간다 · 리뷰 12-02) · v2(12-02): 학교 사이트 주소는 robots.txt 를 묻지 않는다
 export const MAX_CANDS = 3;             // 글 하나에서 줄여 볼 그림 수(크기가 되는 것만 센다)
 export const MAX_FETCH = 8;             // 글 하나에서 받아 볼 그림 수(작은 아이콘 포함)
 const IMG_EXT = /\.(png|jpe?g|webp)(?:[?#]|$)/i;
@@ -80,7 +83,10 @@ export function fileVerdict(ledger, host, id, rel) {
 /** 글 하나의 결과를 장부에 적는다 — 이 글로 공통 그림이 드러났으면 그 그림을 포스터로 받은 다른 글의 장부를 지운다(되돌린 글 id 목록 · 다음 실행이 다시 찾는다) */
 export function recordResult(ledger, n, out, today) {
   const host = hostOf(n.url); const prev = (ledger.posts || {})[n.id];
-  ledger.posts[n.id] = out.file ? { at: today, school: host, file: out.file, src: out.src, v: RULES_V, ...(out.whole ? { whole: true } : {}) }
+  /* 🔴 받아 둔 포스터의 다시 보기(규칙 판이 올랐거나 파일이 사라졌을 때)가 잠깐 실패하면 포스터를 지우지 않는다 — 하루 쉬고 세 번까지 다시(planQueue) ·
+     다시 본 결과가 「없음」이면 그때 내린다(리뷰 12-02 — 판을 올린 날 그림 받기가 한 번 시간 초과해 성균관대 포스터가 빠졌다) */
+  if (out.err && prev && prev.file) { ledger.posts[n.id] = { ...prev, recheckAt: today, recheckTries: (prev.recheckTries || 0) + 1, recheckErr: String(out.err).slice(0, 160) }; return T.revokeRepeated(ledger, host); }
+  ledger.posts[n.id] = out.file ? { at: today, school: host, file: out.file, src: out.src, v: RULES_V, ...(out.whole ? { whole: true } : {}), ...(out.noRobots ? { noRobots: true } : {}) }
     : out.none ? { at: today, school: host, none: out.none, v: RULES_V }
     : { at: today, school: host, err: out.err, tries: ((prev && prev.err && prev.tries) || 0) + 1, v: RULES_V };
   return T.revokeRepeated(ledger, host);
@@ -91,6 +97,36 @@ export function recordResult(ledger, n, out, today) {
 export function prunePosterLedger(ledger, openIds, today) {
   for (const [k, e] of Object.entries(ledger.posts || {})) if (!openIds.has(k) && dayDiff(e.at, today) > T.LEDGER_KEEP_DAYS) delete ledger.posts[k];
   T.pruneLedger(ledger, new Set(Object.keys(ledger.posts || {})), today);
+}
+
+/** 사이트(등록 도메인) — dep.hufs.ac.kr → hufs.ac.kr · www.skku.edu → skku.edu (ac.kr·go.kr 같은 두 단계 꼬리는 셋째 칸까지) */
+const KR2 = /\.(?:ac|co|go|or|ne|re|pe|es|ms|hs|sc|kg|mil)\.kr$/;
+export function siteOf(host) {
+  const h = String(host || '').toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '');
+  return h ? h.split('.').slice(KR2.test(h) ? -3 : -2).join('.') : '';
+}
+
+/** 학교마다 그 학교 게시판이 있는 사이트 — 수집 설정 셋(장학 게시판 schools.json · 활동 출처 activity-sources.json · 브라우저 게시판 browser-targets.json · 쉬는 게시판 parked 포함) */
+export function schoolSitesFrom({ schools = {}, sources = {}, targets = {} } = {}) {
+  const map = new Map();
+  const add = (school, url) => { const s = siteOf(hostOf(url)); if (!school || !s) return; if (!map.has(school)) map.set(school, new Set()); map.get(school).add(s); };
+  for (const r of [...(schools.schools || []), ...(schools.parked || [])]) if (r) add(r.school, r.boardUrl);
+  for (const r of [...(sources.sources || []), ...(sources.parked || [])]) if (r) add(r.school, r.boardUrl);
+  for (const r of [...(targets.targets || []), ...(targets.parked || [])]) if (r) for (const u of r.candidates || []) add(r.school, u);
+  return map;
+}
+
+/** 되돌리기 스위치 — activity-config 의 posterRobots 가 없거나 'school-own' 이면 학교 사이트 규칙 · 그 밖의 값('all' · 잘못 적은 값)은 전부 묻는다(안전한 쪽) */
+export const robotsMode = (cfg) => (cfg && cfg.posterRobots !== undefined && cfg.posterRobots !== 'school-own' ? 'all' : 'school-own');
+
+/** 이 주소를 열기 전에 robots.txt 를 묻는가 — 학교 게시판 글(n.school)의 **그 글과 같은 주소(host)** 이고, 그 사이트가 수집 설정에 **그 학교 게시판**으로 적혀 있을 때만
+    묻지 않는다(학교 게시판 규칙). 다른 주소(공공·재단·학교 글에 붙은 바깥 그림·같은 학교의 다른 하위 주소)·학교 사이트 표(schoolSites)가 없을 때·스위치가 school-own 이 아닐 때는 묻는다 */
+export function askRobots(n, url, mode = 'school-own', schoolSites = null) {
+  if (mode !== 'school-own' || !n || !n.school) return true;
+  const h = hostOf(url);
+  if (!h || h !== hostOf(n.url)) return true;
+  const sites = schoolSites && schoolSites.get(n.school);
+  return !(sites && sites.has(siteOf(h)));
 }
 
 /** 글 화면이 다른 곳으로 넘어갔는가 — 길(pathname)이 달라졌으면 목록·로그인·오류 화면일 수 있다(http→https·주소 꼬리만 바뀐 것은 같은 화면) */
@@ -104,10 +140,13 @@ export function planQueue(items, ledger, { today, max = 60, noPoster = new Set()
   for (const n of items || []) {
     if (!isOpen(n, today) || !n.id || noPoster.has(n.id)) continue;
     const e = (ledger.posts || {})[n.id];
-    if (e && (e.v ?? 1) >= RULES_V) {
-      if (e.file && fileExists(e.file)) continue;
-      if (e.none) continue;
-      if (e.err && ((e.tries || 1) >= T.MAX_TRIES || dayDiff(e.at, today) < T.RETRY_DAYS)) continue;
+    if (e) {
+      const current = (e.v ?? 1) >= RULES_V;   // 옛 판 결과(받은 것·없음·실패)는 다시 볼 차례에 넣는다 — 받아 둔 포스터는 다시 볼 때까지 그대로 나간다(buildIndex)
+      if (current && e.file && fileExists(e.file)) continue;
+      if (current && e.none) continue;
+      if (current && e.err && ((e.tries || 1) >= T.MAX_TRIES || dayDiff(e.at, today) < T.RETRY_DAYS)) continue;
+      /* 받아 둔 포스터의 다시 보기가 잠깐 실패했으면 — 하루 쉬고 세 번까지(그동안 받아 둔 포스터는 그대로 나간다) */
+      if (e.file && e.recheckAt && ((e.recheckTries || 0) >= T.MAX_TRIES || dayDiff(e.recheckAt, today) < T.RETRY_DAYS)) continue;
     }
     out.push(n);
   }
@@ -152,9 +191,16 @@ async function main() {
   const cfg = readJson(path.join(ROOT, 'collector/activity-config.json'), {});
   const noPoster = new Set(Array.isArray(cfg.noPoster) ? cfg.noPoster : []);
   const OFF = cfg.posters === 'off';
+  const ROBOTS_MODE = robotsMode(cfg);
+  const SCHOOL_SITES = schoolSitesFrom({ schools: readJson(path.join(ROOT, 'collector/schools.json'), {}), sources: readJson(path.join(ROOT, 'collector/activity-sources.json'), {}), targets: readJson(path.join(ROOT, 'collector/browser-targets.json'), {}) });
   const ledger = Object.assign(T.emptyLedger(), readJson(LEDGER_PATH, {}));
   ledger.posts ||= {}; ledger.srcSeen ||= {}; ledger.commonFiles ||= {};
-  for (const [k, e] of Object.entries(ledger.posts)) if ((e.v ?? 1) < RULES_V) delete ledger.posts[k];
+  /* 🔴 옛 판(RULES_V) 결과를 여기서 지우지 않는다 — 지우면 한 실행 상한(60건)에 못 든 글의 포스터가 그날 색인에서 빠지고 그림도 지워진다(리뷰 12-02 · 65장 중 45장).
+     planQueue 가 다시 볼 차례에 넣고, 다시 볼 때까지 받아 둔 포스터는 그대로 나간다. 마감된 글의 결과도 남아 60일 동안 공통 그림 셈에 든다 */
+  /* 되돌리기(posterRobots 가 school-own 이 아님) — robots.txt 를 묻지 않고 받았던 포스터는 그 실행에서 내리고, 묻는 규칙으로 다시 본다 */
+  let unexempted = 0;
+  if (ROBOTS_MODE !== 'school-own') for (const [k, e] of Object.entries(ledger.posts)) if (e && e.noRobots) { delete ledger.posts[k]; unexempted += 1; }
+  T.retryTitleMisses(ledger);   // 제목 대조 판이 오르면 「제목이 없음」으로 멈춘 글을 한 번 다시(news-thumb TITLE_CHECK_V)
 
   let sharp = null; let sharpErr = '';
   if (process.env.ACT_POSTER_OFFLINE) sharpErr = '관문 실행 (ACT_POSTER_OFFLINE) — 받지 않음';
@@ -181,7 +227,7 @@ async function main() {
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > T.IMG_MAX_BYTES) return { problem: '그림이 너무 큼' };
     if (buf.length < MIN_IMG_BYTES) return { problem: '그림이 너무 작음(아이콘·버튼)' };
-    return { buf };
+    return { buf, landed: res.url || src };
   }
   async function shrink(buf) {
     const base = () => sharp(buf, { animated: false, limitInputPixels: 80e6 }).rotate();
@@ -202,10 +248,13 @@ async function main() {
     return { buf: out, whole: plan.whole, size: `${w}×${h}` };
   }
   async function posterFor(n, ctx) {
-    if (!(await robotsAllows(n.url))) return { none: 'robots.txt 가 막은 주소' };
+    const pageExempt = !askRobots(n, n.url, ROBOTS_MODE, SCHOOL_SITES);
+    if (!pageExempt && !(await robotsAllows(n.url))) return { none: 'robots.txt 가 막은 주소' };
     let page;
     try { page = await pageText(n.url); } catch (e) { return { err: `글 열기 실패 (${netReason(e)})` }; }
     if (page.err || page.none) return page;
+    /* 다른 사이트로 넘어갔으면 그 사이트의 robots.txt 를 묻는다(학교 사이트 규칙은 그 글의 주소에만) — 막힌 곳이면 받은 화면을 쓰지 않는다 */
+    if (hostOf(page.url) !== hostOf(n.url) && !(await robotsAllows(page.url))) return { none: 'robots.txt 가 막은 주소(넘어간 곳)' };
     if (!T.pageHasTitle(page.html, n.title)) return { err: '글 화면에 그 글의 제목이 없음 — 다음에 다시' };
     const host = hostOf(n.url);
     const cands = posterCandidates(n, page.html, page.url).map((c) => ({ ...c, key: srcKey(c.url, page.url) }));
@@ -215,11 +264,16 @@ async function main() {
     for (const c of cands) {
       if (blocked.has(c.key)) { notes.push('여러 글에 같은 그림(공통 그림)'); continue; }
       if (tried >= MAX_CANDS || fetched >= MAX_FETCH || ctx.dead) break;
-      if (!(await robotsAllows(c.url))) { notes.push('robots.txt 가 막은 그림'); continue; }
+      const imgExempt = !askRobots(n, c.url, ROBOTS_MODE, SCHOOL_SITES);
+      if (!imgExempt && !(await robotsAllows(c.url))) { notes.push('robots.txt 가 막은 그림'); continue; }
       fetched += 1;
       let got;
       try { got = await getImage(c.url, page.url); } catch (e) { transient = true; notes.push(`받기 실패 (${netReason(e)})`); continue; }
       if (got.problem) { if (got.transient) transient = true; notes.push(got.problem); continue; }
+      /* 그림 주소가 다른 사이트로 넘어갔으면 그 사이트에도 묻는다(쓰기 전에) */
+      const landedOther = hostOf(got.landed) !== hostOf(c.url);
+      const landedExempt = landedOther && !askRobots(n, got.landed, ROBOTS_MODE, SCHOOL_SITES);
+      if (landedOther && !landedExempt && !(await robotsAllows(got.landed))) { notes.push('robots.txt 가 막은 그림(넘어간 곳)'); continue; }
       tried += 1;   // 크기가 되는 그림만 센다 — 앞에 작은 아이콘 셋이 있다고 포스터를 못 보면 안 된다
       let out;
       try { out = await shrink(got.buf); } catch (e) { notes.push(`줄이기 실패 (${String(e.message).slice(0, 60)})`); continue; }
@@ -229,7 +283,7 @@ async function main() {
       if (ctx.dead) return { err: '시한 넘김' };
       fs.mkdirSync(IMG_DIR, { recursive: true });
       if (!fileExists(rel)) fs.writeFileSync(path.join(ROOT, rel), out.buf);
-      return { file: rel, src: c.key, whole: out.whole, note: `${out.size} → ${Math.round(out.buf.length / 1024)}KB` };
+      return { file: rel, src: c.key, whole: out.whole, noRobots: pageExempt || imgExempt || landedExempt, note: `${out.size} → ${Math.round(out.buf.length / 1024)}KB` };
     }
     const why = [...new Set(notes)].slice(0, 3).join(' · ');
     if (transient) return { err: `잠깐의 실패로 못 받음 (${why})` };
@@ -285,6 +339,7 @@ async function main() {
   for (const n of open) { const e = ledger.posts[n.id]; if (posters[n.id]) st.poster += 1; else if (e && e.none) st.none += 1; else if (e && e.err) st.err += 1; else st.wait += 1; }
   const lines = [
     `## 🖼 활동 포스터 사본 리포트 (${today})`, '',
+    `robots.txt: ${ROBOTS_MODE === 'school-own' ? '학교 게시판 글의 그 학교 사이트는 묻지 않음(학교 게시판 규칙) · 그 밖은 묻는다' : '모든 주소에서 묻는다(posterRobots 스위치)'}${unexempted ? ` · 묻지 않고 받았던 포스터 ${unexempted}건을 내리고 다시 봄` : ''}`,
     OFF ? '🔧 스위치 posters: off (collector/activity-config.json) — 받지 않고 색인을 비웠습니다.' : sharp ? `이번 실행: 글 ${done}건을 열어 봤습니다 (${Math.round((Date.now() - t0) / 1000)}초 · 예산 ${Math.round(BUDGET_MS / 1000)}초)` : `⚠️ 그림 도구(sharp)를 못 불러 이번엔 받지 않았습니다 — ${sharpErr}`,
     '',
     `**마감 전 글 ${open.length}건 중 포스터 ${st.poster}건** · 포스터 없음 ${st.none}건 · 실패(다시 시도) ${st.err}건 · 아직 안 봄 ${st.wait}건 · 지운 그림 ${removed}개`,

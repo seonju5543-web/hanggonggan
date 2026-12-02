@@ -3398,8 +3398,21 @@ console.log('\n■ 교내 소식 썸네일 (2026-10-03 개발자 지시 "실제 
     eq('  잠깐의 실패(받기 실패·5xx·429)와 후보를 다 못 연 것은 \'없음\'으로 굳히지 않고 다시 본다 · QR·같은 파일은 건너뛴다', /if \(transient\) return \{ err:/.test(rr) && /if \(leftOver\) return \{ err:/.test(rr) && /transient: res\.status >= 500 \|\| res\.status === 429/.test(rr) && /catch \(e\) \{ transient = true;/.test(rr) && /if \(out\.qr\)/.test(rr) && /if \(out\.textPage\)/.test(rr) && /if \(!T\.pageHasTitle\(text, n\.title\)\) \{[\s\S]{0,700}?return \{ err: `글 화면에 그 글의 제목이 없음/.test(rr) && /if \(e\.file && \(e\.v \|\| 1\) < RULES_V\) delete ledger\.posts\[k\];/.test(rr) && /T\.isCommonFile\(ledger, n\.school, rel\)/.test(rr) && /const twins = T\.fileTwins\(/.test(rr), true);
   }
   eq('  글 화면에 그 글의 제목이 있어야 한다 (서버 오류 화면 그림이 썸네일이 됐다) · 앞 번호·꼬리표 차이는 견딘다 · 짧은 제목은 대조하지 않는다',
-    [TH.pageHasTitle('<h3>2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내</h3>', '9 2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내'), TH.pageHasTitle('<body><img src="/error_kor.png"><p>서버 에러 발생</p></body>', '2026 공릉동 소상공인 스탬프 투어 안내'), TH.pageHasTitle(JSON.stringify({ title: '기숙사 입사 안내 모집', body: '<p>본문</p>' }), '기숙사 입사 안내 모집'), TH.pageHasTitle('', '휴강'), TH.pageHasTitle('<td>기숙사 입사 안내</td>', '12 기숙사 입사 안내')],
-    [true, false, true, true, true]);
+    [TH.pageHasTitle('<h3>2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내</h3>', '9 2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내'), TH.pageHasTitle('<body><img src="/error_kor.png"><p>서버 에러 발생</p></body>', '2026 공릉동 소상공인 스탬프 투어 안내'), TH.pageHasTitle(JSON.stringify({ title: '기숙사 입사 안내 모집', body: '<p>본문</p>' }), '기숙사 입사 안내 모집'), TH.pageHasTitle('', '휴강'), TH.pageHasTitle('<td>기숙사 입사 안내</td>', '12 기숙사 입사 안내'),
+      /* 🔴 제목 속 꺾쇠(「<HUFS 사회봉사단>」)는 글자다 — 꼬리표로 보고 지우면 화면의 제목(&lt;HUFS 사회봉사단&gt;)과 어긋나 진짜 글 화면을 오류 화면으로 봤다(2026-12-02 한국외대 실측) */
+      TH.pageHasTitle('<h2 class="view-title">2026학년도 동계방학 &lt;HUFS 사회봉사단&gt; 참가자 모집</h2>', '2026학년도 동계방학 <HUFS 사회봉사단> 참가자 모집'),
+      /* 예전 판 대조도 남긴다(리뷰 12-02) — JSON 글 화면은 꺾쇠를 그대로 두어 화면 쪽에서도 걷히고 · 「<공지>」 같은 목록 머리는 글 화면에 없다 */
+      TH.pageHasTitle(JSON.stringify({ title: '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내', body: '<p>본문</p>' }), '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내'),
+      TH.pageHasTitle('<h3>2026학년도 겨울 계절학기 수강 신청 안내</h3>', '<공지> 2026학년도 겨울 계절학기 수강 신청 안내')],
+    [true, false, true, true, true, true, true, true]);
+  {
+    const L = { posts: { a: { at: '2026-11-20', err: '글 화면에 그 글의 제목이 없음', tries: 3 }, b: { at: '2026-11-20', err: '글 HTTP 503', tries: 3 }, c: { at: '2026-11-20', file: 'x' } } };
+    const n1 = TH.retryTitleMisses(L); const n2 = TH.retryTitleMisses(L);
+    eq('  제목 대조 판이 오르면 「제목이 없음」으로 멈춘 글만 한 번 다시 본다(장부 맨 위 titleCheckV · 두 번째 부르면 아무것도 안 한다) · 다른 실패·받은 글은 그대로',
+      [n1, n2, L.posts.a.tries, L.posts.b.tries, L.titleCheckV === TH.TITLE_CHECK_V], [1, 0, 0, 3, true]);
+    eq('    소식 사진·요약 로봇이 장부를 읽은 뒤 부른다(안 부르면 고친 대조가 세 번 실패로 멈춘 글에 닿지 않는다 — 리뷰 12-02)',
+      [/T\.retryTitleMisses\(ledger\);/.test(readText(new URL('collector/collect-news-thumbs.mjs', root))), /T\.retryTitleMisses\(ledger\);/.test(readText(new URL('collector/collect-news-desc.mjs', root)))], [true, true]);
+  }
   /* ④ 이번에 열어 볼 글 — 숨김·사진 뺌·이미 받음·없음은 건너뛰고 · 실패는 하루 뒤 · 파일이 사라진 것은 다시 · 새 글부터 학교마다 돌아가며 · 학교당 상한 */
   {
     const it = (school, id, f, x = {}) => ({ title: `${school} 글 ${id}`, url: `https://${id}.ac.kr/v`, school, postId: String(id), foundAt: f, ...x });
