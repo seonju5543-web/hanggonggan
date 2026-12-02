@@ -1,7 +1,29 @@
 {
  "school": "한국외국어대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "[글로벌] 보건실 - 12월 심폐소생술 교육일정 안내(2026.12.10.(목) -백년관 207호 강의실)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275272/artclView.do",
+   "postedAt": "2026-11-02",
+   "kind": "생활",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-03",
+   "desc": "글로벌 캠퍼스 보건실에서는 학생들의 응급처치 능력을 향상하고자 응급처치 및 심폐소생술 교육을 진행할 예정으로 많은 관심과 참여 부탁드립니다."
+  },
+  {
+   "title": "대학원 진로취업 컨설팅 (Job-Searching Talk Show)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275227/artclView.do",
+   "postedAt": "2026-12-01",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/6578d37e5efe3101.webp",
+   "desc": "JOB-SEARCHING TALK SHOW , 'AX 시대, 변화하는 세상에서 나의 미래를 설계하다' 안내입니다."
+  },
   {
    "title": "[글로벌] 보건실 - 사랑의 헌혈 운동 안내(26.12.8(화)-학생회관 앞 주차장)",
    "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275114/artclView.do",
@@ -82,7 +104,9 @@
    "school": "한국외국어대학교",
    "campus": "",
    "src": "54a450a4",
-   "foundAt": "2026-11-24"
+   "foundAt": "2026-11-24",
+   "thumb": "data/news/img/e4b21ef629672d44.webp",
+   "desc": "한국외대 세미오시스 연구센터(센터장 홍재웅)에서 2026년 12월 18일(금)에 2026년 <문화 세미오시스 비평교실>의 여섯 번째 시리즈를 개최합니다."
   },
   {
    "title": "2026학년도 교육만족도 조사 참여 안내 (기프티콘 추첨 증정)",
@@ -264,7 +288,9 @@
    "school": "한국외국어대학교",
    "campus": "",
    "src": "54a450a4",
-   "foundAt": "2026-11-09"
+   "foundAt": "2026-11-09",
+   "thumb": "data/news/img/932cb36d44c5cc12.webp",
+   "desc": "한국외대 세미오시스 연구센터(센터장 홍재웅)는 일반대학원 영어학과와 공동으로 12월 11일(금)에 해외학자 초청강연(SRC Invited Lecture Series)을 개최합니다."
   },
   {
    "title": "[서울]보건실 - 찾아가는 금연상담 안내",

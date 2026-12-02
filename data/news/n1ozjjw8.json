@@ -1,7 +1,18 @@
 {
  "school": "상명대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "우리 대학서 '한국일어교육학회 제50회 국제학술대회' 개최... AI 시대 일본어 교육 미래 모색",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770842&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-02",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/d775f69407048682.webp",
+   "desc": "우리 대학 서울캠퍼스 미래백년관에서 오는 5일 ‘한국일어교육학회(회장 성윤아 한일문화콘텐츠전공 교수) 제50회 국제학술대회’가 개최된다."
+  },
   {
    "title": "연천군과 교류협력협약 체결... ‘2029 연천 세계구석기 엑스포’ 위한 문화예술 분야 협력",
    "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770817&article.offset=0&articleLimit=10",
