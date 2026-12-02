@@ -1,31 +1,57 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "[등록/장학] 2027년 청년역량개발 장학지원사업 일본어학연수 장학생 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53779&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "attachments": [
+    {
+     "name": "Attachment 20261202 [일본어학연수]_[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35714&ano=53779"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "[학생] 2027년도 농협장학관 기숙사 생활생 모집 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53778&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "attachments": [
+    {
+     "name": "Attachment 20261203 2027년도 농협장학관 생활생 모집 공고.pdf",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35713&ano=53778"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "[등록/장학] 2027년 협성장학생 선발계획 알림",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53777&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "attachments": [
+    {
+     "name": "Attachment (붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35711&ano=53777"
+    },
+    {
+     "name": "Attachment (붙임1-1)2027 건설노동자 자녀 협성장학생 선발계획안.pdf",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35712&ano=53777"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2026 년 12 월 14 일 ( 월 ) ~ 2027 년 1 월 4 일 ( 월 ) 나 . 접 수 처 : 협성문화재단 / * 등기우편",
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
   {
    "title": "[국제교류] 2027-2028 중국 정부초청 장학생 선발 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53751&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "attachments": [
-    {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
     {
      "name": "Attachment (붙임 1) 2027-2028 중국 정부초청 장학생 모집요강.pdf",
      "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35688&ano=53751"
@@ -44,26 +70,6 @@
    "title": "[등록/장학] 2027년 1학기 한국농어촌희망재단 「청년창업농장학금」장학생 선발 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53748&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "attachments": [
-    {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
     {
      "name": "Attachment [붙임]2._2027년_1학기_농림축산식품부(청년창업농장학금)_장학생_선발공고.hwp",
      "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35682&ano=53748"
