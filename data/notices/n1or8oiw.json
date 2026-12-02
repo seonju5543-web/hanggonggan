@@ -3,6 +3,24 @@
  "updatedAt": "2026-12-03",
  "items": [
   {
+   "title": "[홍보] 재일한국인본국투자협회 2027년도 재일동포 장학생 모집 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767201",
+   "attachments": [
+    {
+     "name": "2027년도 장학생모집안내(한국어).pdf",
+     "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2027%25EB%2585%2584%25EB%258F%2584%20%25EC%259E%25A5%25ED%2595%2599%25EC%2583%259D%25EB%25AA%25A8%25EC%25A7%2591%25EC%2595%2588%25EB%2582%25B4(%25ED%2595%259C%25EA%25B5%25AD%25EC%2596%25B4).pdf&filepath=/files/article/JANGHAKNOTICE/26767201/&filerealname=C43889ACEF3340C3B1D71A6AE0226BBD.pdf"
+    },
+    {
+     "name": "2027년도 장학생모집안내(한국어).pdf",
+     "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767201#n-2027%EB%85%84%EB%8F%84%20%EC%9E%A5%ED%95%99%EC%83%9D%EB%AA%A8%EC%A7%91%EC%95%88%EB%82%B4(%ED%95%9C%EA%B5%AD%EC%96%B4).pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
    "title": "(안성)칠장사 지역미래불자육성장학 장학생 선발 안내",
    "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767191",
    "attachments": [],
@@ -874,20 +892,6 @@
    "school": "동국대학교",
    "campus": "",
    "foundAt": "2026-10-14"
-  },
-  {
-   "title": "[홍보] 2026 하반기 은평구민장학재단 장학생 선발",
-   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26766524",
-   "attachments": [
-    {
-     "name": "2026. 하반기 은평구민 장학생 선발 공고.pdf",
-     "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2026.%20%25ED%2595%2598%25EB%25B0%2598%25EA%25B8%25B0%20%25EC%259D%2580%25ED%258F%2589%25EA%25B5%25AC%25EB%25AF%25BC%20%25EC%259E%25A5%25ED%2595%2599%25EC%2583%259D%20%25EC%2584%25A0%25EB%25B0%259C%20%25EA%25B3%25B5%25EA%25B3%25A0.pdf&filepath=/files/article/JANGHAKNOTICE/26766524/&filerealname=E62326A28F65493983A98AB1C218DF70.pdf"
-    }
-   ],
-   "deadlineHint": "신청 기간: 2026.10.12.(월) ~ 10.28.(수) 18:00까지 - 주말, 공휴일 및 점심시간 12:00 ~13:00 제외 4. 공통",
-   "school": "동국대학교",
-   "campus": "",
-   "foundAt": "2026-10-08"
   }
  ]
 }
