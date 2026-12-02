@@ -26,8 +26,8 @@ jobs:
   posters:
     runs-on: ubuntu-latest
     if: github.ref_name == 'claude/nice-heisenberg-WESq5'
-    # 상한 > 단계 합: 준비 ~1 + 받기 5(예산 2.5 + 글 하나 시한 0.5 + 설치·정리) + 관문 5 + 저장·경보 ~3 = 14 → 18
-    timeout-minutes: 18
+    # 상한 > 단계 합: 준비 ~2 + 받기 5(예산 2.5 + 글 하나 시한 0.5 + 설치·정리) + 관문 5 + 저장 2 + 리포트 1 + 경보 넷 4 = 19 → 23
+    timeout-minutes: 23
     steps:
       - uses: actions/checkout@v7
         with:

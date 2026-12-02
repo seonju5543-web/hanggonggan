@@ -162,6 +162,10 @@ const cards = (page) => page.$$eval('#activities-list [data-activity]', (els) =>
         const keep = actPosters; actPosters = {}; renderHome(); const empty = document.getElementById('home-activities').innerHTML.trim(); actPosters = keep; renderHome();
         return [bad, empty, !!document.querySelector('#home-activity-posters')]; }),
       [null, '', true]);
+    eq('  포스터 그림을 못 받으면 그 칸을 뺀다 · 마지막 칸이면 구역도 비운다(빈 회색 칸 없음) · 다시 그리면 돌아온다',
+      await page.evaluate(() => { const fire = () => document.querySelector('#home-activity-posters .news-tile-img').dispatchEvent(new Event('error')); fire(); const one = document.querySelectorAll('#home-activity-posters [data-activity]').length; fire();
+        const box = document.getElementById('home-activities').innerHTML.trim(); renderHome(); return [one, box, document.querySelectorAll('#home-activity-posters [data-activity]').length]; }),
+      [1, '', 2]);
     /* 프로필 관심 분야 칸 — 목록은 data/activities.json fields(수집기 ACTIVITY_FIELDS 원본)에서 · 고른 것은 다시 그려도 지킨다 */
     eq('온보딩 관심 분야 칸은 데이터의 분야 목록으로 그리고 고른 것을 지킨다',
       await page.evaluate(() => { const bak = liveActivities.fields; liveActivities.fields = { 공모전: ['영상·사진'], 대외활동: ['봉사'] }; fillInterestFields(['봉사']); fillInterestFields(); const r = [...document.querySelectorAll('#in-act-fields input')].map((c) => `${c.value}${c.checked ? '✓' : ''}`); liveActivities.fields = bak; return r; }),

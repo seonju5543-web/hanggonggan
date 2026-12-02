@@ -8,10 +8,13 @@
    하는 일:
      ① 마감 전 글 가운데 아직 포스터를 안 찾아본 글을 연다(같은 사이트는 하나씩 틈을 두고 · 사이트끼리는 LANES 줄) — 장부 collector/act-posters.json
      ② 후보는 자격을 읽는 로봇과 같은 눈(activity-docs.mjs candidateFiles — 제목 뒤 본문 그림·그림 첨부 · 꾸밈 그림 제외)으로 고르고,
-        받아서 포스터 꼴(posterShaped)·크기·QR 을 본다. 글 화면에 그 글 제목이 없으면(오류 화면) 받지 않는다(news-thumb pageHasTitle).
+        받아서 포스터 꼴(posterPlan — 세로이거나 정사각에 가까운 것만 · 가로 그림은 사이트 바탕 그림·보도 사진이라 안 받는다)·크기·QR·글자뿐인 문서 그림을 본다.
+        글 화면에 그 글 제목이 없거나(오류 화면) 다른 화면으로 넘어갔으면(목록·로그인) 받지 않는다.
      ③ 세로 포스터는 372×522(5:7 · 위쪽부터)로, 정사각·가로 그림은 통째로 372px 폭 WebP 로 줄인다(sharp — 워크플로가 이 단계에서만 설치).
-     ※ 학교 게시판이 아닌 글(공공·재단 사이트)은 그 사이트의 robots.txt 가 허락할 때만 연다(collector/robots.mjs — 수집 로봇과 같은 규칙).
+     ※ 글 화면도 그림도 그 사이트의 robots.txt 가 허락할 때만 연다(collector/robots.mjs — 활동 출처는 학교 사이트의 게시판이어도 묻는다 · 수집 로봇과 같은 규칙).
      ④ 같은 사이트의 두 글에서 본 같은 그림은 공통 그림이라 막는다(news-thumb 의 srcSeen·commonFiles 규칙 그대로 — 틀린 포스터는 없는 것보다 나쁘다).
+        그림 주소는 세션 꼬리(;jsessionid)를 떼고 세고(srcKey), 마감된 글이 본 그림도 장부에 남은 동안(60일) 같이 센다(prunePosterLedger).
+        ⚠️ 그래서 같은 사이트의 「모집 연장」 재공지가 같은 포스터를 쓰면 두 글 모두 포스터가 빠진다(안전한 쪽).
      ⑤ 색인을 다시 쓰고(마감 전·안 숨긴 글만) 아무 글도 안 쓰는 그림 파일은 지운다.
    🔴 포스터의 저작권은 주최 측에 있다 — 작게 줄인 사본만 두고, 띠의 칸은 그 글의 시트(원문 링크)로 이어지며, 글이 마감되면 파일도 지운다(⑤).
       빼 달라는 요청이 오면 collector/activity-config.json 의 noPoster 에 글 id 를 적는다(전체 끄기는 posters: "off").
@@ -43,14 +46,13 @@ export const POSTER_MAX_BYTES = 90 * 1024;
 export const MIN_IMG_BYTES = 40 * 1024; // 이보다 작은 그림은 아이콘·버튼이다(activity-docs 와 같은 선)
 export const TALL_RATIO = 1.2;          // 세로 ÷ 가로가 이 이상이면 세로 포스터(위쪽부터 5:7 로) · 아니면 통째로(whole)
 export const RULES_V = 1;               // 고르는 규칙이 바뀌면 올린다 — 옛 규칙의 결과는 버리고 다시 찾는다(소급)
+export const MAX_CANDS = 3;             // 글 하나에서 줄여 볼 그림 수(크기가 되는 것만 센다)
+export const MAX_FETCH = 8;             // 글 하나에서 받아 볼 그림 수(작은 아이콘 포함)
 const IMG_EXT = /\.(png|jpe?g|webp)(?:[?#]|$)/i;
 
 export const hostOf = (url) => { try { return new URL(url).host; } catch { return ''; } };
 export const isOpen = (n, today) => !!n && !n.hidden && /^https?:/i.test(String(n.url || '')) && (!n.deadline || n.deadline >= today);
 const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
-
-/** 학교 게시판 글이 아니면 robots.txt 를 묻는다(공공·재단 사이트 · CLAUDE.md 「대외활동·공모전 탭」 — 학교 게시판은 묻지 않는다) */
-export const needsRobots = (n) => !(n && n.school);
 
 /** 포스터 후보 — 자격 로봇과 같은 고르기에서 그림만(주소가 http 인 것 · javascript: 첨부·data: 그림은 건너뛴다) */
 export function posterCandidates(n, html, pageUrl) {
@@ -59,8 +61,41 @@ export function posterCandidates(n, html, pageUrl) {
 
 /** 줄일 꼴 — 진짜 가로·세로(sharp 가 잰 값)로 정한다. null = 포스터가 아니다(작은 배너·치우친 띠) */
 export function posterPlan(w, h) {
-  if (!(w > 0 && h > 0) || !posterShaped({ w, h }) || w < 300 || h < 200 || w / h > T.MAX_RATIO) return null;
+  /* 🔴 가로 그림은 받지 않는다(세로 ≥ 가로의 0.9) — 자격 로봇의 posterShaped 는 큰 가로 그림(카드뉴스 슬라이드)도 **읽으려고** 받지만,
+     포스터로 쓰면 글이 하나뿐인 사이트의 바탕 그림·보도 사진이 붙는다(첫 수확: smartcity-ai.kr 의 머리 바탕 3840px · 정책브리핑 보도 사진 — 리뷰 12-02) */
+  if (!(w > 0 && h > 0) || h < w * 0.9 || !posterShaped({ w, h }) || w < 300 || h < 200) return null;
   return h / w >= TALL_RATIO ? { whole: false } : { whole: true };
+}
+
+/** 그림 주소를 세는 열쇠 — 세션 꼬리(;jsessionid)를 뗀다(news-thumb absImg). 1365 처럼 요청마다 꼬리가 바뀌는 사이트에서 같은 그림이 다른 주소로 세어졌다(리뷰 12-02) */
+export const srcKey = (url, base) => T.absImg(url, base) || String(url || '');
+
+/** 받은 그림 파일을 이 글의 포스터로 써도 되는가 — 같은 사이트의 다른 글이 **같은 파일**을 쓰고 있으면 공통 그림으로 적고 막는다('ok' | 'common') */
+export function fileVerdict(ledger, host, id, rel) {
+  if (T.isCommonFile(ledger, host, rel)) return 'common';
+  if (T.fileTwins(ledger, host, rel, id).length) { T.markCommonFile(ledger, host, rel); return 'common'; }
+  return 'ok';
+}
+
+/** 글 하나의 결과를 장부에 적는다 — 이 글로 공통 그림이 드러났으면 그 그림을 포스터로 받은 다른 글의 장부를 지운다(되돌린 글 id 목록 · 다음 실행이 다시 찾는다) */
+export function recordResult(ledger, n, out, today) {
+  const host = hostOf(n.url); const prev = (ledger.posts || {})[n.id];
+  ledger.posts[n.id] = out.file ? { at: today, school: host, file: out.file, src: out.src, v: RULES_V, ...(out.whole ? { whole: true } : {}) }
+    : out.none ? { at: today, school: host, none: out.none, v: RULES_V }
+    : { at: today, school: host, err: out.err, tries: ((prev && prev.err && prev.tries) || 0) + 1, v: RULES_V };
+  return T.revokeRepeated(ledger, host);
+}
+
+/** 장부 다듬기 — 마감된 글의 장부는 60일 뒤 지우고, 그림 주소 셈(srcSeen)은 **장부에 남은 글 전부**(마감된 글 포함)를 기준으로 남긴다.
+    🔴 마감 전 글만 기준으로 다듬으면, 글이 한 번에 하나씩만 열리는 사이트는 사이트 공통 그림을 두 번 볼 기회가 없다(리뷰 12-02) */
+export function prunePosterLedger(ledger, openIds, today) {
+  for (const [k, e] of Object.entries(ledger.posts || {})) if (!openIds.has(k) && dayDiff(e.at, today) > T.LEDGER_KEEP_DAYS) delete ledger.posts[k];
+  T.pruneLedger(ledger, new Set(Object.keys(ledger.posts || {})), today);
+}
+
+/** 글 화면이 다른 곳으로 넘어갔는가 — 길(pathname)이 달라졌으면 목록·로그인·오류 화면일 수 있다(http→https·주소 꼬리만 바뀐 것은 같은 화면) */
+export function wentElsewhere(asked, landed) {
+  try { return new URL(asked).pathname.replace(/\/+$/, '') !== new URL(landed).pathname.replace(/\/+$/, ''); } catch { return false; }
 }
 
 /** 이번 실행에 열어 볼 글 — 마감 전·안 숨김·뺀 글 아님 · 받은 것(파일이 있다)·없음은 건너뛰고 · 실패는 하루 뒤 다시(세 번까지) · 새 글부터 */
@@ -92,7 +127,7 @@ export function buildIndex(items, ledger, { today, noPoster = new Set(), fileExi
 }
 
 /* ── 여기부터는 직접 실행할 때만 (관문은 위 함수만 불러 쓴다) ── */
-const isMain = !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+const isMain = (() => { try { return !!process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href; } catch { return false; } })();
 if (isMain) await main();
 
 async function main() {
@@ -105,13 +140,15 @@ async function main() {
   const ITEM_HARD_MS = 30000;
   const GAP_MS = 400;        // 같은 사이트에 잇달아 두드리지 않게
   const LANES = 4;
-  const MAX_CANDS = 3;
   const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const t0 = Date.now();
   const readJson = (p, fb) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fb; } };
   const fileExists = (rel) => fs.existsSync(path.join(ROOT, rel));
 
-  const items = (readJson(path.join(ROOT, 'data/activities.json'), {}).items || []);
+  /* 🔴 활동 파일을 못 읽었거나 글이 하나도 없으면 **아무것도 건드리지 않고** 끝낸다 — 빈 목록으로 이어 가면 색인이 비고 그림이 전부 지워진다(리뷰 12-02) */
+  const actDoc = readJson(path.join(ROOT, 'data/activities.json'), null);
+  if (!actDoc || !Array.isArray(actDoc.items) || !actDoc.items.length) { console.log('[act-posters] data/activities.json 을 못 읽었거나 글이 없습니다 — 색인·그림·장부를 그대로 둡니다'); process.exitCode = 1; return; }
+  const items = actDoc.items;
   const cfg = readJson(path.join(ROOT, 'collector/activity-config.json'), {});
   const noPoster = new Set(Array.isArray(cfg.noPoster) ? cfg.noPoster : []);
   const OFF = cfg.posters === 'off';
@@ -127,6 +164,7 @@ async function main() {
   async function pageText(url) {
     const res = await fetchBoard(url, { tries: 1, firstMs: 12000 });
     if (!res.ok) return { err: `글 HTTP ${res.status}` };
+    if (wentElsewhere(url, res.url || url)) return { err: '글 주소가 다른 화면으로 넘어감 — 다음에 다시' };
     const ct = res.headers.get('content-type') || '';
     if (/pdf|image\/|octet-stream|zip|hwp/i.test(ct)) return { none: '글 화면이 아니라 파일' };
     const buf = Buffer.from(await res.arrayBuffer());
@@ -158,37 +196,40 @@ async function main() {
     if (out.length > POSTER_MAX_BYTES) out = await make(32);
     if (out.length > POSTER_MAX_BYTES) return { problem: '줄여도 너무 큼' };
     const rgb = await base().resize(160, 160, { fit: 'inside', kernel: 'nearest' }).removeAlpha().toColourspace('srgb').raw().toBuffer();
-    if (T.looksLikeQr(T.monoParts(rgb))) return { problem: 'QR 코드로 보임' };
+    const mono = T.monoParts(rgb);
+    if (T.looksLikeQr(mono)) return { problem: 'QR 코드로 보임' };
+    if (T.looksLikeTextPage(mono)) return { problem: '글자뿐인 문서 그림' };   // 공문·표를 그림으로 붙인 것 — 포스터가 아니다(소식 사진과 같은 선)
     return { buf: out, whole: plan.whole, size: `${w}×${h}` };
   }
   async function posterFor(n, ctx) {
-    if (needsRobots(n) && !(await robotsAllows(n.url))) return { none: 'robots.txt 가 막은 주소' };
+    if (!(await robotsAllows(n.url))) return { none: 'robots.txt 가 막은 주소' };
     let page;
     try { page = await pageText(n.url); } catch (e) { return { err: `글 열기 실패 (${netReason(e)})` }; }
     if (page.err || page.none) return page;
     if (!T.pageHasTitle(page.html, n.title)) return { err: '글 화면에 그 글의 제목이 없음 — 다음에 다시' };
-    const cands = posterCandidates(n, page.html, page.url);
     const host = hostOf(n.url);
-    T.recordPage(ledger, host, n.id, cands.map((c) => c.url));
+    const cands = posterCandidates(n, page.html, page.url).map((c) => ({ ...c, key: srcKey(c.url, page.url) }));
+    T.recordPage(ledger, host, n.id, cands.map((c) => c.key));
     const blocked = T.blockedFor(ledger, host);
-    const notes = []; let tried = 0; let transient = false;
+    const notes = []; let tried = 0; let fetched = 0; let transient = false;
     for (const c of cands) {
-      if (blocked.has(c.url)) { notes.push('여러 글에 같은 그림(공통 그림)'); continue; }
-      if (tried >= MAX_CANDS || ctx.dead) break;
-      tried += 1;
+      if (blocked.has(c.key)) { notes.push('여러 글에 같은 그림(공통 그림)'); continue; }
+      if (tried >= MAX_CANDS || fetched >= MAX_FETCH || ctx.dead) break;
+      if (!(await robotsAllows(c.url))) { notes.push('robots.txt 가 막은 그림'); continue; }
+      fetched += 1;
       let got;
       try { got = await getImage(c.url, page.url); } catch (e) { transient = true; notes.push(`받기 실패 (${netReason(e)})`); continue; }
       if (got.problem) { if (got.transient) transient = true; notes.push(got.problem); continue; }
+      tried += 1;   // 크기가 되는 그림만 센다 — 앞에 작은 아이콘 셋이 있다고 포스터를 못 보면 안 된다
       let out;
       try { out = await shrink(got.buf); } catch (e) { notes.push(`줄이기 실패 (${String(e.message).slice(0, 60)})`); continue; }
       if (out.problem) { notes.push(out.problem); continue; }
       const rel = posterName(out.buf);
-      if (T.isCommonFile(ledger, host, rel)) { notes.push('여러 글에 같은 그림(같은 파일)'); continue; }
-      if (T.fileTwins(ledger, host, rel, n.id).length) { T.markCommonFile(ledger, host, rel); notes.push('여러 글에 같은 그림(같은 파일)'); continue; }
+      if (fileVerdict(ledger, host, n.id, rel) !== 'ok') { notes.push('여러 글에 같은 그림(같은 파일)'); continue; }
       if (ctx.dead) return { err: '시한 넘김' };
       fs.mkdirSync(IMG_DIR, { recursive: true });
       if (!fileExists(rel)) fs.writeFileSync(path.join(ROOT, rel), out.buf);
-      return { file: rel, src: c.url, whole: out.whole, note: `${out.size} → ${Math.round(out.buf.length / 1024)}KB` };
+      return { file: rel, src: c.key, whole: out.whole, note: `${out.size} → ${Math.round(out.buf.length / 1024)}KB` };
     }
     const why = [...new Set(notes)].slice(0, 3).join(' · ');
     if (transient) return { err: `잠깐의 실패로 못 받음 (${why})` };
@@ -203,17 +244,15 @@ async function main() {
     let budgetNoted = false;
     const one = async (n) => {
       const ctx = { dead: false };
-      const r = await withDeadline(posterFor(n, ctx).catch((e) => ({ err: `오류 (${String((e && e.message) || e).slice(0, 80)})` })), ITEM_HARD_MS);
-      if (r === TIMED_OUT) ctx.dead = true;
+      const work = posterFor(n, ctx).catch((e) => ({ err: `오류 (${String((e && e.message) || e).slice(0, 80)})` }));
+      const r = await withDeadline(work, ITEM_HARD_MS);
+      /* 시한을 넘긴 글은 하던 받기가 끝날 때까지 기다린다(받기마다 제 시한 15초 · 그 뒤 ctx.dead 로 멈춘다) — 안 기다리면 같은 사이트에 두 요청이 겹친다 */
+      if (r === TIMED_OUT) { ctx.dead = true; await work; }
       const out = r === TIMED_OUT ? { err: `${ITEM_HARD_MS / 1000}초 안에 못 끝냄` } : r;
-      const prev = ledger.posts[n.id]; const host = hostOf(n.url);
-      ledger.posts[n.id] = out.file ? { at: today, school: host, file: out.file, src: out.src, v: RULES_V, ...(out.whole ? { whole: true } : {}) }
-        : out.none ? { at: today, school: host, none: out.none, v: RULES_V }
-        : { at: today, school: host, err: out.err, tries: ((prev && prev.err && prev.tries) || 0) + 1, v: RULES_V };
-      runLog.push(`- ${n.school || n.host || host} · ${String(n.title).slice(0, 40)} — ${out.file ? `✅ ${out.note} · ${out.file}` : out.none ? `— ${out.none}` : `⚠️ ${out.err}`}`);
+      const revoked = recordResult(ledger, n, out, today);
+      runLog.push(`- ${n.school || n.host || hostOf(n.url)} · ${String(n.title).slice(0, 40)} — ${out.file ? `✅ ${out.note} · ${out.file}` : out.none ? `— ${out.none}` : `⚠️ ${out.err}`}`);
       done += 1;
-      /* 이 글로 공통 그림이 드러났으면 그 그림을 포스터로 받은 다른 글을 되돌린다(다음 실행이 다시 찾는다) */
-      for (const k of T.revokeRepeated(ledger, host)) runLog.push(`- ↩️ ${k} — 포스터가 여러 글의 공통 그림이었음`);
+      for (const k of revoked) runLog.push(`- ↩️ ${k} — 포스터가 여러 글의 공통 그림이었음`);
     };
     const worker = async () => {
       for (;;) {
@@ -238,7 +277,7 @@ async function main() {
   const used = new Set(Object.values(posters).map((p) => p.f));
   let removed = 0;
   for (const f of (fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR) : [])) if (!used.has(`${POSTER_DIR}/${f}`)) { fs.unlinkSync(path.join(IMG_DIR, f)); removed += 1; }
-  T.pruneLedger(ledger, new Set(items.filter((n) => isOpen(n, today)).map((n) => n.id)), today);
+  prunePosterLedger(ledger, new Set(items.filter((n) => isOpen(n, today)).map((n) => n.id)), today);
   fs.writeFileSync(LEDGER_PATH, JSON.stringify({ note: '활동 포스터 사본 장부 — collector/act-posters.mjs 가 쓴다. posts: 글 id 별 결과(file·none·err · school 칸은 그 글의 사이트) · srcSeen: 사이트별 그림 주소를 본 글(두 글 이상 = 공통 그림) · commonFiles: 사이트별 공통 그림 파일', ...ledger }, null, 1) + '\n');
 
   const open = items.filter((n) => isOpen(n, today));

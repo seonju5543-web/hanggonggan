@@ -88,8 +88,8 @@ jobs:
             } catch {}
             // 활동 포스터 사본 (2026-12-02): 홈 포스터 띠가 받는 색인 + 그 첫 그림 하나(바이트로 비교) — 안 나가면 띠가 조용히 안 그려진다
             try {
-              out.push(M.ACT_POSTERS_FILE);
               const first = Object.values(JSON.parse(fs.readFileSync(M.ACT_POSTERS_FILE, 'utf8')).posters || {})[0];
+              out.push(M.ACT_POSTERS_FILE);
               if (first && M.ACT_POSTER_RE.test(first.f)) out.push(first.f);
             } catch {}
             // 원문 링크 확인 (2026-10-03): 로봇이 확정한 문제 링크 — 앱이 이것을 받아 링크 이름을 정직하게 바꾼다.

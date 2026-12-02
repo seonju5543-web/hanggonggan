@@ -24,10 +24,10 @@ export async function actPostersGate(eq) {
     [P.POSTER_RE.test(P.posterName(Buffer.from('a'))), P.posterName(Buffer.from('a')) === P.posterName(Buffer.from('a')), P.posterName(Buffer.from('a')) === P.posterName(Buffer.from('b'))], [true, true, false]);
 
   /* 포스터 꼴 — 세로는 5:7 로 자르고(whole 아님), 정사각·큰 가로 그림은 통째로(whole), 작은 배너·띠는 버린다 */
-  eq('세로 포스터(891×1260)는 위쪽부터 자른다 · 정사각(1080×1080)·큰 가로(1920×1080)는 통째로',
-    [P.posterPlan(891, 1260), P.posterPlan(1080, 1080), P.posterPlan(1920, 1080)], [{ whole: false }, { whole: true }, { whole: true }]);
-  eq('🔴 작은 가로 배너(846×510)·가로 띠(2154×340)·작은 그림(200×280)·크기 모름은 포스터가 아니다',
-    [P.posterPlan(846, 510), P.posterPlan(2154, 340), P.posterPlan(200, 280), P.posterPlan(0, 0), P.posterPlan(undefined, 5)], [null, null, null, null, null]);
+  eq('세로 포스터(891×1260)는 위쪽부터 자른다 · 정사각에 가까운 것(1080×1080 · 1000×950)은 통째로',
+    [P.posterPlan(891, 1260), P.posterPlan(1080, 1080), P.posterPlan(1000, 950)], [{ whole: false }, { whole: true }, { whole: true }]);
+  eq('🔴 가로 그림은 크더라도 포스터가 아니다(사이트 머리 바탕 3840×2160 · 보도 사진 1202×780 · 슬라이드 1920×1080 — 첫 수확에서 실제로 붙었다) · 작은 배너·띠·작은 그림·크기 모름도',
+    [P.posterPlan(3840, 2160), P.posterPlan(1202, 780), P.posterPlan(1920, 1080), P.posterPlan(846, 510), P.posterPlan(2154, 340), P.posterPlan(200, 280), P.posterPlan(0, 0), P.posterPlan(undefined, 5)], [null, null, null, null, null, null, null, null]);
 
   /* 후보 — 제목 뒤 본문 그림과 그림 첨부만 · 꾸밈 그림·서식·javascript: 첨부는 뺀다(고르는 눈은 activity-docs candidateFiles) */
   const n1 = { id: 'act-a', title: '2026 겨울 해커톤 참가자 모집', url: 'https://x.ac.kr/b/1', attachments: [{ name: '포스터.png', url: 'javascript:down(1)' }, { name: '참가신청서.hwp', url: 'https://x.ac.kr/f/2' }, { name: '행사 포스터.jpg', url: 'https://x.ac.kr/f/3.jpg' }] };
@@ -35,8 +35,38 @@ export async function actPostersGate(eq) {
   eq('후보는 그림 첨부(http)와 제목 뒤 본문 그림 — 사이트 머리 그림·단추·서식·javascript: 첨부는 없다',
     P.posterCandidates(n1, html, 'https://x.ac.kr/b/1').map((c) => c.url), ['https://x.ac.kr/f/3.jpg', 'https://x.ac.kr/up/poster1.png']);
 
-  eq('학교 게시판이 아닌 글(공공·재단 사이트)은 robots.txt 를 묻고 연다 · 학교 게시판 글은 묻지 않는다 · 묻는 자리는 글을 열기 앞',
-    [P.needsRobots({ school: '' }), P.needsRobots({ host: '청년재단' }), P.needsRobots({ school: '성균관대학교' }), /if \(needsRobots\(n\) && !\(await robotsAllows\(n\.url\)\)\) return \{ none: [^}]+\};\s+let page;\s+try \{ page = await pageText\(n\.url\)/.test(fs.readFileSync(new URL('../collector/act-posters.mjs', import.meta.url), 'utf8'))], [true, true, false, true]);
+  const robotSrc = fs.readFileSync(new URL('../collector/act-posters.mjs', import.meta.url), 'utf8');
+  eq('robots.txt — 글 화면은 열기 앞에, 그림은 받기 앞에 묻는다(학교 사이트의 글도 — 활동 출처는 어디서나 묻는다 · collector/robots.mjs)',
+    [/if \(!\(await robotsAllows\(n\.url\)\)\) return \{ none: [^}]+\};\s+let page;\s+try \{ page = await pageText\(n\.url\)/.test(robotSrc), /if \(!\(await robotsAllows\(c\.url\)\)\) \{[^}]+continue; \}\s+fetched \+= 1;\s+let got;\s+try \{ got = await getImage\(c\.url/.test(robotSrc), /needsRobots/.test(robotSrc)], [true, true, false]);
+
+  /* 틀린 포스터를 막는 세 겹 — 주소(세션 꼬리 떼고) · 같은 파일 · 드러난 뒤 되돌리기 */
+  const T = await import('../collector/news-thumb.mjs');
+  eq('그림 주소 열쇠는 세션 꼬리(;jsessionid)를 뗀다 — 요청마다 꼬리가 바뀌어도 같은 그림은 같은 열쇠 · 상대 주소는 글 화면 기준으로 편다',
+    [P.srcKey('https://1365.go.kr/img/a.png;jsessionid=AAA?sn=1', 'https://1365.go.kr/x') === P.srcKey('https://1365.go.kr/img/a.png;jsessionid=BBB?sn=1', 'https://1365.go.kr/x'), P.srcKey('/up/p.png', 'https://x.ac.kr/b/1')], [true, 'https://x.ac.kr/up/p.png']);
+  {
+    const L = T.emptyLedger(); const A = { id: 'pa', url: 'https://x.ac.kr/1', title: 'a' }; const B = { id: 'pb', url: 'https://x.ac.kr/2', title: 'b' }; const O = { id: 'po', url: 'https://y.or.kr/9', title: 'o' };
+    const file = `data/act-posters/${'9'.repeat(16)}.webp`;
+    T.recordPage(L, 'x.ac.kr', 'pa', [P.srcKey('https://x.ac.kr/common/big.png;jsessionid=A1', A.url)]);
+    eq('한 글만 본 그림은 아직 막지 않는다 · 그 글이 그 그림을 포스터로 받는다', [T.blockedFor(L, 'x.ac.kr').size, P.recordResult(L, A, { file, src: 'https://x.ac.kr/common/big.png' }, '2026-12-02'), !!L.posts.pa.file], [0, [], true]);
+    T.recordPage(L, 'x.ac.kr', 'pb', [P.srcKey('https://x.ac.kr/common/big.png;jsessionid=B2', B.url)]);
+    eq('🔴 같은 사이트의 둘째 글이 같은 그림(꼬리만 다른 주소)을 보면 공통 그림 — 둘째 글은 못 받고, 첫 글이 받아 둔 포스터도 되돌린다(장부에서 지운다)',
+      [T.blockedFor(L, 'x.ac.kr').has('https://x.ac.kr/common/big.png'), P.recordResult(L, B, { none: '공통 그림' }, '2026-12-02'), 'pa' in L.posts, P.buildIndex([A, B], L, { today: '2026-12-02' })], [true, ['pa'], false, {}]);
+    const L2 = T.emptyLedger(); P.recordResult(L2, A, { file, src: 'https://cdn1.example/a.png' }, '2026-12-02');
+    eq('🔴 주소가 달라도 줄인 파일이 같으면 공통 그림으로 적고 막는다(같은 사이트) · 다른 사이트의 같은 포스터는 괜찮다(같은 공모전을 여러 학교가 올린다)',
+      [P.fileVerdict(L2, 'x.ac.kr', 'pb', file), T.isCommonFile(L2, 'x.ac.kr', file), P.fileVerdict(L2, 'x.ac.kr', 'pc', file), P.fileVerdict(L2, 'y.or.kr', 'po', file), P.fileVerdict(L2, 'x.ac.kr', 'pa', `data/act-posters/${'8'.repeat(16)}.webp`)], ['common', true, 'common', 'ok', 'ok']);
+    eq('  실패는 횟수를 센다(세 번까지 다시) · 통째로 보일 그림은 whole', [(P.recordResult(L2, O, { err: 'x' }, '2026-12-02'), P.recordResult(L2, O, { err: 'x' }, '2026-12-03'), L2.posts.po.tries), (P.recordResult(L2, O, { file, src: 's', whole: true }, '2026-12-04'), L2.posts.po.whole)], [2, true]);
+    /* 장부 다듬기 — 마감된 글이 본 그림도 장부에 남은 동안(60일)은 센다 */
+    const L3 = T.emptyLedger(); L3.posts = { old: { at: '2026-11-20', school: 'x.ac.kr', none: '없음' }, gone: { at: '2026-09-01', school: 'x.ac.kr', none: '없음' }, now: { at: '2026-12-02', school: 'x.ac.kr', none: '없음' } };
+    L3.srcSeen = { 'x.ac.kr': { 'https://x.ac.kr/common/big.png': ['old'], 'https://x.ac.kr/gone.png': ['gone'], 'https://x.ac.kr/now.png': ['now'] } };
+    P.prunePosterLedger(L3, new Set(['now']), '2026-12-02');
+    eq('🔴 마감된 글이 본 그림 주소도 그 글의 장부가 남은 동안(60일)은 센다 — 한 번에 글 하나만 여는 사이트의 공통 그림을 다음 글이 드러낼 수 있다 · 60일 넘은 마감 글은 장부·셈 모두 지운다',
+      [Object.keys(L3.posts).sort(), Object.keys(L3.srcSeen['x.ac.kr']).sort()], [['now', 'old'], ['https://x.ac.kr/common/big.png', 'https://x.ac.kr/now.png']]);
+  }
+  eq('글 주소가 다른 화면으로 넘어갔나 — 길(pathname)이 달라졌을 때만(http→https·끝 빗금·주소 꼬리는 같은 화면)',
+    [P.wentElsewhere('http://x.ac.kr/b/view.do?no=1', 'https://x.ac.kr/b/view.do?no=1&page=2'), P.wentElsewhere('https://x.ac.kr/b/1', 'https://x.ac.kr/b/1/'), P.wentElsewhere('https://x.ac.kr/b/view.do?no=1', 'https://x.ac.kr/login.do'), P.wentElsewhere('https://x.ac.kr/b/view.do?no=1', 'https://x.ac.kr/b/list.do')], [false, false, true, true]);
+  eq('  로봇이 그 판정들을 실제로 쓴다 — 넘어간 화면은 실패(다음에 다시) · 글자뿐인 문서 그림·QR 은 포스터가 아니다 · 크기가 되는 그림만 센다(MAX_CANDS) · 받는 수 상한(MAX_FETCH)',
+    [/if \(wentElsewhere\(url, res\.url \|\| url\)\) return \{ err:/.test(robotSrc), /T\.looksLikeTextPage\(mono\)/.test(robotSrc) && /T\.looksLikeQr\(mono\)/.test(robotSrc), /if \(got\.problem\) \{[^\n]+continue; \}\s+tried \+= 1;/.test(robotSrc), /tried >= MAX_CANDS \|\| fetched >= MAX_FETCH \|\| ctx\.dead/.test(robotSrc), /fileVerdict\(ledger, host, n\.id, rel\) !== 'ok'/.test(robotSrc), /const revoked = recordResult\(ledger, n, out, today\);/.test(robotSrc), /prunePosterLedger\(ledger, new Set\(items\.filter/.test(robotSrc)],
+    [true, true, true, true, true, true, true]);
 
   /* 열어 볼 글 */
   const today = '2026-12-02';
@@ -100,6 +130,15 @@ export async function actPostersGate(eq) {
     const before = snap();
     run();
     eq('  바뀐 것이 없으면 색인·리포트를 다시 쓰지 않고 장부도 글자 그대로다(날마다 빈 커밋을 만들지 않는다)', JSON.stringify(snap()) === JSON.stringify(before), true);
+    /* 🔴 활동 파일을 못 읽거나 글이 없으면 아무것도 건드리지 않는다(빈 목록으로 이어 가면 색인이 비고 그림이 전부 지워진다) */
+    const keepIdx = fs.readFileSync(path.join(dir, 'data/act-posters.json'), 'utf8');
+    fs.writeFileSync(path.join(dir, 'data/activities.json'), '{"items": [');
+    const codeBroken = run();
+    fs.writeFileSync(path.join(dir, 'data/activities.json'), JSON.stringify({ items: [] }));
+    const codeEmpty = run();
+    eq('  🔴 활동 파일이 깨졌거나 비었으면 빨갛게 끝나고(경보) 색인·그림은 그대로다',
+      [codeBroken, codeEmpty, fs.readFileSync(path.join(dir, 'data/act-posters.json'), 'utf8') === keepIdx, fs.readdirSync(path.join(dir, 'data/act-posters'))], [1, 1, true, [path.basename(F('a'))]]);
+    fs.writeFileSync(path.join(dir, 'data/activities.json'), actRaw);
     fs.writeFileSync(path.join(dir, 'collector/activity-config.json'), JSON.stringify({ posters: 'off' }));
     run();
     eq('  전체 끄기(activity-config posters: "off") — 색인을 비우고 그림을 전부 지운다',
@@ -123,6 +162,8 @@ export async function actPostersGate(eq) {
   eq('  🔴 그림은 로봇이 만든 해시 이름일 때만 그린다(ACT_POSTER_RE) · 색인은 엔진이 정한 파일(ACT_POSTERS_FILE)에서 받는다',
     [/ACT_POSTER_RE\.test\(String\(p\.f \|\| ''\)\)/.test(pick), /fetch\(ACT_POSTERS_FILE, \{ cache: 'no-store' \}\)/.test(app)], [true, true]);
   const css = text('style.css');
+  eq('  포스터 그림을 못 받으면 그 칸을 뺀다(빈 회색 칸을 두지 않는다) — 소식 띠의 그림 갈아 끼우기보다 먼저 본다',
+    /const posterTile = img && img\.closest \? img\.closest\('\.act-poster-tile'\) : null;\s+if \(posterTile\) \{[\s\S]{0,260}posterTile\.remove\(\);[\s\S]{0,220}return;\s+\}\s+if \(img && img\.classList && img\.classList\.contains\('news-tile-img'\)\)/.test(app), true);
   eq('  칸 치수는 124×174(5:7) · 통째로 보일 그림(is-whole)은 자르지 않는다',
     [/\.act-poster-photo \{ width: 124px; height: 174px; \}/.test(css), /\.act-poster-photo\.is-whole \.news-tile-img \{ object-fit: contain;/.test(css)], [true, true]);
 
@@ -130,10 +171,10 @@ export async function actPostersGate(eq) {
   const wf = text('.github/workflows/act-posters.yml');
   const robot = text('collector/act-posters.mjs');
   eq('워크플로가 제 파일 넷(그림 폴더·색인·장부·리포트)만 저장한다 — 활동 파일은 git add 하지 않는다',
-    [['data/act-posters', 'data/act-posters.json', 'collector/act-posters.json', 'collector/act-posters-report.md'].map((f) => wf.includes(`git add ${f}`)), /git add[^\n]*activities\.json/.test(wf)], [[true, true, true, true], false]);
+    [[/git add data\/act-posters$/m, /git add data\/act-posters\.json$/m, /git add collector\/act-posters\.json$/m, /git add collector\/act-posters-report\.md$/m].map((re) => re.test(wf)), /git add[^\n]*activities\.json/.test(wf)], [[true, true, true, true], false]);
   eq('  단계 상한 > 로봇 예산(2.5분) · 작업 상한 > 단계 합 · 그림 도구는 판을 고정해 이 단계에서만 설치 · 저장은 관문이 초록일 때만',
     [Number((wf.match(/name: 포스터 받기\n\s+timeout-minutes: (\d+)/) || [])[1]) * 60000 > Number((wf.match(/ACT_POSTER_BUDGET_MS: '(\d+)'/) || [])[1]),
-      Number((wf.match(/\n    timeout-minutes: (\d+)/) || [])[1]) > [...wf.matchAll(/\n        timeout-minutes: (\d+)/g)].slice(0, 3).reduce((a, m) => a + Number(m[1]), 0),
+      Number((wf.match(/\n    timeout-minutes: (\d+)/) || [])[1]) > [...wf.matchAll(/\n        timeout-minutes: (\d+)/g)].reduce((a, m) => a + Number(m[1]), 0) + 2,   // 단계 상한 전부(경보 넷 포함) + 준비 2
       /npm i sharp@0\.35 /.test(wf), /id: save\n\s+if: always\(\) && steps\.audit\.outcome == 'success'/.test(wf)], [true, true, true, true]);
   eq('  기본 브랜치에서만 돈다 · 다시 얹기 충돌 때 rebase --abort(없으면 다음 push 가 「보낼 것 없음」으로 성공해 결과가 사라진다)',
     [/if: github\.ref_name == 'claude\/nice-heisenberg-WESq5'/.test(wf), /git pull --rebase --autostash origin "\$\{\{ github\.ref_name \}\}" \|\| git rebase --abort \|\| true/.test(wf)], [true, true]);
@@ -142,6 +183,12 @@ export async function actPostersGate(eq) {
   eq('  배포 감시 목록(deploy-sync)에 이 로봇 이름이 있다(없으면 포스터가 최대 12시간 앱에 안 나간다)', [/^name: 활동 포스터 사본$/m.test(wf), text('.github/workflows/deploy-sync.yml').includes("'활동 포스터 사본'")], [true, true]);
   const live = text('.github/workflows/check-live.yml');
   eq('  라이브 점검이 색인과 그림 하나를 본다 — 이름은 엔진에서(ACT_POSTERS_FILE · 박아 두지 않는다)', [/out\.push\(M\.ACT_POSTERS_FILE\)/.test(live), /M\.ACT_POSTER_RE\.test\(first\.f\)/.test(live)], [true, true]);
+  const attrs = text('.gitattributes');
+  eq('  병합 설정(.gitattributes) — 리포트·색인·장부는 내 쪽을 남기고(다음 실행이 다시 맞춘다) 그림은 이진(없으면 로컬 수확과 예약 실행이 엇갈릴 때 배포 동기화가 충돌로 멈춘다)',
+    [/^collector\/act-posters-report\.md\s+merge=ours$/m, /^data\/act-posters\.json\s+merge=ours$/m, /^collector\/act-posters\.json\s+merge=ours$/m, /^data\/act-posters\/\*\*\s+-diff$/m].map((re) => re.test(attrs)), [true, true, true, true]);
+  const audit = text('verify/audit-data.js');
+  eq('  데이터 감사 — 포스터 절은 제 try 안에서 돈다 · 파일이 없는 포스터는 경고(warns)다(오류면 그 사이 로봇 저장이 전부 막힌다)',
+    [/\ntry \{\n  \/\* 활동 포스터 사본/.test(audit), /if \(miss\) warns\.push\(`act-posters/.test(audit), /warnings\.push/.test(audit)], [true, true, false]);
   eq('  로봇은 활동 파일에 쓰지 않는다(쓰는 곳은 색인·그림·장부·리포트 넷뿐)',
     [(robot.match(/writeFileSync\(/g) || []).length, [...robot.matchAll(/writeFileSync\((LEDGER_PATH|REPORT_PATH|indexPath|path\.join\(ROOT, rel\)),/g)].map((m) => m[1]).sort()], [4, ['LEDGER_PATH', 'REPORT_PATH', 'indexPath', 'path.join(ROOT, rel)']]);
 }
