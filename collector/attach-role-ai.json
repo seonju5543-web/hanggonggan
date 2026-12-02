@@ -511,6 +511,51 @@
      "why": "지원자가 서명해 내는 개인정보 수집·이용 및 제공·조회 동의서 서식만 들어 있습니다."
     }
    ]
+  },
+  "auto-krbbskr846310artclviewdo": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "form-srwuk8-2.docx",
+     "attach": "2. (워드) 서부공감 위피스쿨 18기 멘토 모집 지원서.docx",
+     "hash": "d94eacc82676020f",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 내는 멘토 모집 지원서(워드) 서식입니다."
+    },
+    {
+     "file": "form-srwuk8-3.hwp",
+     "attach": "2. (한글) 서부공감 위피스쿨 18기 멘토 모집 지원서.hwp",
+     "hash": "8f7076fe9af610ae",
+     "role": "form",
+     "formStart": "",
+     "why": "A1과 같은 멘토 모집 지원서의 한글 파일 서식입니다."
+    },
+    {
+     "file": "form-srwuk8-4.docx",
+     "attach": "3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx",
+     "hash": "1a3c92fb5f5b2c1c",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 내는 개인정보 수집·이용·제공·조회 동의서(워드)입니다."
+    },
+    {
+     "file": "form-srwuk8-5.hwp",
+     "attach": "3. (한글) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.hwp",
+     "hash": "ded25742ea46d33d",
+     "role": "form",
+     "formStart": "",
+     "why": "A3과 같은 개인정보 동의서의 한글 파일 서식입니다."
+    },
+    {
+     "file": "elig-srwuk8-1.pdf",
+     "attach": null,
+     "hash": "87064e0205a92880",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 요강과 FAQ로 자격·제한사항·일정·혜택 등을 안내하는 읽는 글입니다."
+    }
+   ]
   }
  }
 }

@@ -348,6 +348,53 @@
      "why": "참가신청서·개인정보 수집·이용 동의서·제안서 양식으로 학생이 직접 채워 내는 서식만 들어 있습니다."
     }
    ]
+  },
+  "act-09pc0wl": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "text-162e5f533359522f",
+     "attach": "사회적배려 대상자 범위.png",
+     "hash": "162e5f533359522f",
+     "role": "content",
+     "formStart": "",
+     "why": "사회적배려층 범주와 범주별 제출 증빙서류를 안내하는 읽는 글입니다."
+    },
+    {
+     "file": "text-9bd62c75ebad2f0a",
+     "attach": null,
+     "hash": "9bd62c75ebad2f0a",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 인원·파견 기간·활동·참가비·일정을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-02o0xdy": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "text-44236f5529fb1e99",
+     "attach": "[포스터] 2027년 삼성드림클래스 대학생멘토 선발공고.png",
+     "hash": "44236f5529fb1e99",
+     "role": "content",
+     "formStart": "",
+     "why": "선발 개요·지원자격·혜택·일정·지원방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0h10d3e": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "text-f46f3f484778ce58",
+     "attach": null,
+     "hash": "f46f3f484778ce58",
+     "role": "content",
+     "formStart": "",
+     "why": "외국어특강 과목·일정·수강료·신청 방법을 안내하는 포스터 그림입니다."
+    }
+   ]
   }
  },
  "updatedAt": "2026-12-02"
