@@ -609,16 +609,6 @@
     "at": "2026-12-03"
    },
    {
-    "file": "auto-krbbskr846310artclviewdo/3-3._워드_개인_정보_수집_이용_제공_조회_동의서.pdf",
-    "name": "3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx",
-    "pages": 4,
-    "bytes": 278579,
-    "srcBytes": 152182,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-03"
-   },
-   {
     "file": "auto-krbbskr846310artclviewdo/4-3._한글_개인_정보_수집_이용_제공_조회_동의서.pdf",
     "name": "3. (한글) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.hwp",
     "pages": 3,
@@ -719,6 +709,12 @@
    "fonts": "ko-nanum-1",
    "verdict": "broken",
    "at": "2026-12-02"
+  },
+  "auto-krbbskr846310artclviewdo|3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx": {
+   "srcBytes": 152182,
+   "fonts": "ko-nanum-1",
+   "verdict": "broken",
+   "at": "2026-12-03"
   }
  }
 }
