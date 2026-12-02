@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-03",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -39,14 +39,6 @@
     "srcBytes": 191928,
     "none": true,
     "at": "2026-10-23"
-   }
-  ],
-  "auto-scho332282326artclviewdo": [
-   {
-    "src": "elig-1guecu-1.pdf",
-    "srcBytes": 142432,
-    "none": true,
-    "at": "2026-10-27"
    }
   ],
   "auto-scho332282297artclviewdo": [
@@ -486,26 +478,6 @@
     "at": "2026-11-27"
    }
   ],
-  "auto-0713no2516453sitedvscdkr": [
-   {
-    "src": "elig-8y5ppz-1.hwpx",
-    "srcBytes": 116561,
-    "none": true,
-    "at": "2026-11-28",
-    "verdict": "wrong",
-    "ai": "mixed|[서식1]이력서및자기소개서※유의사항:기재사항이많을경우글자크기,장평등을조절하여1장으로작성"
-   }
-  ],
-  "auto-zc3cnavcodeknu1619416593-0226qa1": [
-   {
-    "src": "form-lvlfo4-1.hwp",
-    "srcBytes": 372224,
-    "none": true,
-    "at": "2026-11-28",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "auto-skor478127526artclviewdo": [
    {
     "src": "form-akfwnw-2.hwp",
@@ -605,6 +577,93 @@
     "at": "2026-12-01",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
+   }
+  ],
+  "auto-oardid323695menuno200318": [
+   {
+    "src": "elig-142su5-1.pdf",
+    "srcBytes": 185212,
+    "none": true,
+    "at": "2026-12-03",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-krbbskr846310artclviewdo": [
+   {
+    "src": "elig-srwuk8-1.pdf",
+    "srcBytes": 243544,
+    "none": true,
+    "at": "2026-12-03",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-1c1sf7k": [
+   {
+    "file": "act-1c1sf7k/1-form-3wh5ll-1_p4-10.pdf",
+    "name": "공고문 안 신청서 서식 (4~10쪽)",
+    "pages": 7,
+    "bytes": 1261109,
+    "src": "form-3wh5ll-1.hwpx",
+    "srcBytes": 301698,
+    "srcPages": "4~10",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-03",
+    "ai": "mixed|[서식]"
+   }
+  ],
+  "act-1r5afva": [
+   {
+    "src": "form-1vkuef-1.pdf",
+    "srcBytes": 2768681,
+    "none": true,
+    "at": "2026-12-03",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-0vvaio4": [
+   {
+    "file": "act-0vvaio4/1-form-5dam3p-1_p4-7.pdf",
+    "name": "공고문 안 신청서 서식 (4~7쪽)",
+    "pages": 4,
+    "bytes": 538734,
+    "src": "form-5dam3p-1.hwp",
+    "srcBytes": 54784,
+    "srcPages": "4~7",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-03",
+    "ai": "mixed|[별첨1]개인정보및저작권동의서"
+   }
+  ],
+  "kosaf-2704393001": [
+   {
+    "file": "kosaf-2704393001/1-2026년_공주시산림조합_조합원_자녀_장학생_선발_및_안내문_게시용__p2-3.pdf",
+    "name": "공고문 안 신청서 서식 (2~3쪽)",
+    "pages": 2,
+    "bytes": 181742,
+    "src": "2026년 공주시산림조합 조합원 자녀 장학생 선발 및 안내문(게시용).hwp",
+    "srcBytes": 133632,
+    "srcPages": "2~3",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-03"
+   }
+  ],
+  "kosaf-2704391001": [
+   {
+    "src": "「TGL 장학금」 선발 안내 공문.pdf",
+    "srcBytes": 183149,
+    "none": true,
+    "at": "2026-12-03"
+   }
+  ],
+  "kosaf-2000477008": [
+   {
+    "src": "27년도 MIU장학생 선발계획.hwp",
+    "srcBytes": 83456,
+    "none": true,
+    "at": "2026-12-03"
    }
   ]
  }
