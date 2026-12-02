@@ -198,5 +198,27 @@
  "https://www.sungshin.ac.kr/bbs/main_kor/3181/162267/artclView.do": {
   "at": "2026-12-02",
   "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3538410": {
+  "at": "2026-12-02",
+  "tries": 1,
+  "lines": [
+   "봉사자유형 : 성인",
+   "제25회 전국장애인탁구대회 및 2027년 장애인 탁구 국가대표 선발 순위결정전 자원봉사자 모집"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3553515": {
+  "at": "2026-12-02",
+  "tries": 1,
+  "lines": [
+   "아동·청소년",
+   "활동구분",
+   "오프라인",
+   "* 대학생 청소년 자원봉사자 모집 *"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
  }
 }
