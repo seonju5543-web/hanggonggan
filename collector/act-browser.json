@@ -21,22 +21,6 @@
   "at": "2026-11-23",
   "tries": 2
  },
- "https://wise.dongguk.ac.kr/article/servicenotice/detail/521193": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://kau.ac.kr/kaulife/event.php?code=s1401&page=&mode=read&seq=11441": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10392": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://kau.ac.kr/kaulife/event.php?code=s1401&page=2&mode=read&seq=10311": {
-  "at": "2026-11-23",
-  "tries": 2
- },
  "https://www.youthcenter.go.kr/bbs03View/48/10889": {
   "at": "2026-11-24",
   "tries": 2
@@ -140,12 +124,12 @@
   "tries": 2
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12652/view.do?currentPageNo=1": {
-  "at": "2026-11-24",
-  "tries": 1
+  "at": "2026-12-02",
+  "tries": 2
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142357&article.offset=0&articleLimit=10": {
-  "at": "2026-11-25",
-  "tries": 1
+  "at": "2026-12-02",
+  "tries": 2
  },
  "https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?searchSeq=17596&commonMenuNo=180_35": {
   "at": "2026-11-26",
@@ -193,6 +177,26 @@
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53762&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-11-30",
+  "tries": 1
+ },
+ "https://www.sungshin.ac.kr/bbs/main_kor/3181/162263/artclView.do": {
+  "at": "2026-12-02",
+  "tries": 1
+ },
+ "https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do": {
+  "at": "2026-12-02",
+  "tries": 1
+ },
+ "https://youth.gyeongnam.go.kr/youth/board.es?mid=a10501020000&bid=0006&list_no=7002&act=view": {
+  "at": "2026-12-02",
+  "tries": 1
+ },
+ "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=213": {
+  "at": "2026-12-02",
+  "tries": 1
+ },
+ "https://www.sungshin.ac.kr/bbs/main_kor/3181/162267/artclView.do": {
+  "at": "2026-12-02",
   "tries": 1
  }
 }

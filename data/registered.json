@@ -27666,7 +27666,12 @@
    "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "(붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/551970_1.pdf?sg=(%EB%B6%99%EC%9E%841)2027%20%EB%B6%80%EC%82%B0%EC%9A%B8%EC%82%B0%EA%B2%BD%EB%82%A8%EC%A7%80%EC%97%AD%20%EA%B3%A0%EA%B5%90%20%EC%B6%9C%EC%8B%A0%20%ED%98%91%EC%84%B1%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%EA%B3%84%ED%9A%8D%EC%95%88.pdf"
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/551970?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto",
    "openDate": "2026-12-14",
@@ -27728,7 +27733,16 @@
    "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2027년 서울카리타스장학회 장학생 선발 안내.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/551963_1.pdf?sg=2027%EB%85%84%20%EC%84%9C%EC%9A%B8%EC%B9%B4%EB%A6%AC%ED%83%80%EC%8A%A4%EC%9E%A5%ED%95%99%ED%9A%8C%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EC%95%88%EB%82%B4.pdf"
+    },
+    {
+     "name": "[장학회 양식 3] 장학생추천서 외.hwp",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/551963_2.hwp?sg=[%EC%9E%A5%ED%95%99%ED%9A%8C%20%EC%96%91%EC%8B%9D%203]%20%EC%9E%A5%ED%95%99%EC%83%9D%EC%B6%94%EC%B2%9C%EC%84%9C%20%EC%99%B8.hwp"
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/551963?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto",
    "documentsFrom": "공고 원문",
@@ -27790,7 +27804,16 @@
    "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2027년 국민대학교 동문교수회 생활비 지원 장학금 예상 문의사항_공지.hwpx",
+     "url": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/fileDefaultDownload.do?fileNo=162911b69342462583edadc2db70f57a&seq=1"
+    },
+    {
+     "name": "동문교수회 장학생 선발 공고-2026.hwp",
+     "url": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/fileDefaultDownload.do?fileNo=162911b69342462583edadc2db70f57a&seq=2"
+    }
+   ],
    "sourceUrl": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12675/view.do?currentPageNo=1",
    "sourceKind": "auto",
    "openDate": "2026-12-22",
@@ -28035,7 +28058,16 @@
    "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2026-2학기 스타트업 장학 안내.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=8503cfe932c54931a9f971422a549670&fileSn=1&bbsId=BMSR00040"
+    },
+    {
+     "name": "2026-2학기 스타트업 장학 신청서.hwp",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=8503cfe932c54931a9f971422a549670&fileSn=2&bbsId=BMSR00040"
+    }
+   ],
    "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323693",
    "sourceKind": "auto",
    "openDate": "2026-12-01",
@@ -28085,7 +28117,34 @@
    "noForm": "자동 등록(검수 전) 2026-12-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2026-2학기_융합인재장학_신청안내_및_지급기준_통합본 FV.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=a505ffe0cdaa42c0ac67f6f11de702b3&fileSn=1&bbsId=BMSR00040"
+    },
+    {
+     "name": "학번_김쿠옹(이름)_융합인재장학신청서_FV.xlsx",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=a505ffe0cdaa42c0ac67f6f11de702b3&fileSn=2&bbsId=BMSR00040"
+    },
+    {
+     "name": "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=a505ffe0cdaa42c0ac67f6f11de702b3&fileSn=3&bbsId=BMSR00040"
+    },
+    {
+     "name": "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=a505ffe0cdaa42c0ac67f6f11de702b3&fileSn=4&bbsId=BMSR00040"
+    },
+    {
+     "name": "본문이미지-1024x1024.png",
+     "url": "https://www.khu.ac.kr/upload/cross/images/000072/2026-2%ED%95%99%EA%B8%B0_%EC%9C%B5%ED%95%A9%EC%9D%B8%EC%9E%AC_%EC%9E%90%EA%B0%80%EC%A7%84%EB%8B%A8_QR_FV.png",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-1563x2555.png",
+     "url": "https://www.khu.ac.kr/upload/cross/images/000072/2026-2%ED%95%99%EA%B8%B0_%EC%9C%B5%ED%95%A9%EC%9D%B8%EC%9E%AC_%EA%B3%B5%EC%A7%80%EB%AC%B8_%EC%9D%B4%EB%AF%B8%EC%A7%80_FV.png",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323691",
    "sourceKind": "auto"
   },
