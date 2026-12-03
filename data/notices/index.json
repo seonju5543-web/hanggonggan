@@ -1,8 +1,36 @@
 {
  "note": "학교별 실시간 공고 파일 색인. 앱은 noticeFileKey 로 자기 파일을 바로 찾아가고, 그 파일이 없을 때 옛 data/notices.json 을 받을지 말지를 이 색인으로 판단한다(match-engine.js noticeFallbackNeeded). 사람이 어느 파일이 어느 학교인지 보는 데도 쓴다.",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "schools": 44,
  "files": {
+  "이화여자대학교": {
+   "file": "n1tk2q9m.json",
+   "count": 49
+  },
+  "인하대학교": {
+   "file": "nkeh7pq.json",
+   "count": 48
+  },
+  "한국항공대학교": {
+   "file": "n1as48ix.json",
+   "count": 20
+  },
+  "서울과학기술대학교": {
+   "file": "n14kv35j.json",
+   "count": 60
+  },
+  "경북대학교": {
+   "file": "nf097dk.json",
+   "count": 26
+  },
+  "충남대학교": {
+   "file": "nl1xm19.json",
+   "count": 23
+  },
+  "전남대학교": {
+   "file": "nwqmwga.json",
+   "count": 40
+  },
   "한국외국어대학교": {
    "file": "n19cz03g.json",
    "count": 47
@@ -30,10 +58,6 @@
   "숭실대학교": {
    "file": "nmljo8t.json",
    "count": 34
-  },
-  "전남대학교": {
-   "file": "nwqmwga.json",
-   "count": 37
   },
   "연세대학교": {
    "file": "nz3ew5y.json",
@@ -67,21 +91,9 @@
    "file": "n1tasrsl.json",
    "count": 39
   },
-  "인하대학교": {
-   "file": "nkeh7pq.json",
-   "count": 46
-  },
   "강원대학교": {
    "file": "nlzhvsh.json",
    "count": 38
-  },
-  "한국항공대학교": {
-   "file": "n1as48ix.json",
-   "count": 18
-  },
-  "경북대학교": {
-   "file": "nf097dk.json",
-   "count": 25
   },
   "영남대학교": {
    "file": "n12kfbyt.json",
@@ -95,10 +107,6 @@
    "file": "n1ch7t87.json",
    "count": 34
   },
-  "이화여자대학교": {
-   "file": "n1tk2q9m.json",
-   "count": 48
-  },
   "한국방송통신대학교": {
    "file": "n1uf7bji.json",
    "count": 9
@@ -110,10 +118,6 @@
   "전북대학교": {
    "file": "ncuyr4z.json",
    "count": 22
-  },
-  "서울과학기술대학교": {
-   "file": "n14kv35j.json",
-   "count": 60
   },
   "서울교육대학교": {
    "file": "n18ebv4b.json",
@@ -146,10 +150,6 @@
   "동국대학교 WISE캠퍼스": {
    "file": "n2we95k.json",
    "count": 32
-  },
-  "충남대학교": {
-   "file": "nl1xm19.json",
-   "count": 22
   },
   "조선대학교": {
    "file": "n1qr99q6.json",

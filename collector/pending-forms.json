@@ -1459,9 +1459,8 @@
    "name": "공통 2026-2학기 융합인재장학 신청 안내",
    "target": "공통 2026-2학기 융합인재장학 신청 안내",
    "added": "2026-12-03",
-   "fetched": false,
+   "fetched": true,
    "schematized": false,
-   "tries": 1,
    "lastTryAt": "2026-12-03"
   }
  ]

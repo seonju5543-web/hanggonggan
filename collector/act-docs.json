@@ -27,38 +27,6 @@
   "at": "2026-11-23",
   "tries": 2
  },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=888112&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=887927&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=887926&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=887903&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=887860&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=887462&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=887461&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=6302&bidx=893642&qidx=6302&cate=10&allboard=false&nowpage=3": {
-  "at": "2026-11-23",
-  "tries": 2
- },
  "https://www.youthcenter.go.kr/bbs03View/48/10890": {
   "at": "2026-11-17",
   "tries": 1
@@ -281,13 +249,9 @@
  },
  "https://www.sungshin.ac.kr/bbs/main_kor/3181/162263/artclView.do": {
   "at": "2026-12-03",
-  "tries": 3
+  "tries": 4
  },
  "https://www.sungshin.ac.kr/bbs/main_kor/3181/162267/artclView.do": {
-  "at": "2026-12-01",
-  "tries": 1
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3553515": {
   "at": "2026-12-01",
   "tries": 1
  },
@@ -311,13 +275,9 @@
   "at": "2026-12-02",
   "tries": 1
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3538410": {
-  "at": "2026-12-02",
-  "tries": 1
- },
  "https://blog.naver.com/pro_to_u/224484500968": {
-  "at": "2026-12-02",
-  "tries": 1
+  "at": "2026-12-03",
+  "tries": 2
  },
  "https://xn--289a74g35ad77bgsep7dntbbx5b.com/": {
   "at": "2026-12-02",
@@ -341,7 +301,7 @@
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275054/artclView.do": {
   "at": "2026-12-03",
-  "tries": 1
+  "tries": 2
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53784&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-03",
@@ -364,6 +324,34 @@
   "tries": 1
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161118&noCat=501": {
+  "at": "2026-12-03",
+  "tries": 1
+ },
+ "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792289&pWise=sub&pWiseSub=C1": {
+  "at": "2026-12-03",
+  "tries": 1
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12690/view.do?currentPageNo=1": {
+  "at": "2026-12-03",
+  "tries": 1
+ },
+ "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232784293&article.offset=0&articleLimit=10": {
+  "at": "2026-12-03",
+  "tries": 1
+ },
+ "https://www.jbnu.ac.kr/web/Board/220621/detailView.do?category=6": {
+  "at": "2026-12-03",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555615": {
+  "at": "2026-12-03",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556666": {
+  "at": "2026-12-03",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3542539": {
   "at": "2026-12-03",
   "tries": 1
  }

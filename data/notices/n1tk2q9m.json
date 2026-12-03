@@ -1,7 +1,16 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "[학부] 2027 협성장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368351&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-03"
+  },
   {
    "title": "[대학원] 2027-1학기 일반대학원 ‘우월김활란21세기 장학금’ 신청 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368279&article.offset=0&articleLimit=10",
