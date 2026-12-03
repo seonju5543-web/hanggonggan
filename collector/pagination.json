@@ -474,7 +474,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-02"
+  "checkedAt": "2026-12-03"
  },
  "https://www.seoultech.ac.kr/service/board/rec": {
   "ok": true,
@@ -482,7 +482,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-02"
+  "checkedAt": "2026-12-03"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do": {
   "ok": false,
@@ -498,7 +498,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-02"
+  "checkedAt": "2026-12-03"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do": {
   "ok": false,

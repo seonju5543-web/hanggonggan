@@ -2,6 +2,106 @@
  "updatedAt": "2026-12-03",
  "items": [
   {
+   "title": "[공통] 2026학년도 2학기(동계방학) 국가근로 장학생 모집 안내(교외 대사관)(기간연장",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/275482/artclView.do",
+   "attachments": [
+    {
+     "name": "(서울캠퍼스) 2026학년도 2학기(동계방학) 국가근로장학생 지원서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155535/download.do"
+    },
+    {
+     "name": "(글로벌캠퍼스) 2026학년도 2학기(동계방학) 국가근로장학생 지원서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155536/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : ~ 2026. 12. 7(월 ) 15:00 ※ 선발 완료시 마감 4. 선발기준 : 소득구간 , 성적 등 고려 5. 선발 기관 연번",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-03",
+   "bodyDeadline": "2026-12-07",
+   "bodyDeadlineText": "- 방문제출 : 학생회관 108 호 학생지원 . 장학팀 3. 신청기간 : ~ 2026. 12. 7(월 ) 15:00 ※ 선발 완료시 마감"
+  },
+  {
+   "title": "[서울] 2026학년도 2학기(동계방학) 국가근로 장학생 모집 안내(교내/교외)(기간연장)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/275479/artclView.do",
+   "attachments": [
+    {
+     "name": "(서식)2026학년도 2학기(동계방학) 국가근로장학생 지원서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155533/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : ~ 2026. 12. 7.(월 ) 15:00 ※ 선발 완료시 마감 4. 선발기준 : 소득구간 , 성적 등 고려 5. 선발 부서 및",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-03",
+   "bodyDeadline": "2026-12-07",
+   "bodyDeadlineText": "- 방문제출 : 국제학사 121 호 장학팀 3. 신청기간 : ~ 2026. 12. 7.(월 ) 15:00 ※ 선발 완료시 마감"
+  },
+  {
+   "title": "[글로벌][교외] 2027학년도 운해장학재단 장학생 모집(~12/18)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/275462/artclView.do",
+   "attachments": [
+    {
+     "name": "2027 운해장학금 신청지원서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155522/download.do"
+    },
+    {
+     "name": "개인정보_이용_및_수집_동의서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155523/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026. 12. 4( 금 ) ~ 12. 18( 금 ) 13:00 6. 신청방법 : 방문접수 및 등기우편 송부 경기도 용인시 처인구",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-03",
+   "bodyDeadline": "2026-12-18",
+   "bodyDeadlineText": "[글로벌][교외] 2027학년도 운해장학재단 장학생 모집(~12/18)"
+  },
+  {
+   "title": "2027년 청년역량개발 장학지원사업 일본어학연수 장학생 모집 안내",
+   "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/944788/artclView.do",
+   "attachments": [
+    {
+     "name": "[붙임2]_장학생 모집 안내 포스터(팸플릿).pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015809/download.do"
+    },
+    {
+     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015810/download.do"
+    },
+    {
+     "name": "[공문]_2027년 일본어학연수 학비지원 장학생 선발 모집 협조공문.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015811/download.do"
+    }
+   ],
+   "deadlineHint": "신청 기간 2026. 12. 1.(화) ~ 2027. 2. 26.(금) 5. 신청 방법 엔젤루트국제교류장학회 홈페이지를 통한 온라인 신청 홈페이",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-03",
+   "bodyDeadline": "2027-02-26",
+   "bodyDeadlineText": "4. 신청 기간 2026. 12. 1.(화) ~ 2027. 2. 26.(금)"
+  },
+  {
+   "title": "[교외] 아이들과미래재단 그루터기 학습멘토링 대학생 멘토 모집 안내(12/28 마감, 장학금 200만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552010?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[교외] 재일한국인본국투자협회 장학생 선발 안내(2/3 마감, 생활비 연 500만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552009?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": "신청기간: 2027년 1월 4일(월) ~ 2월 3일(수) *서류 도착 기준 4. 신청방법: 서류는 우편(등기)로만 제출 가능 주소: 04513",
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-03",
+   "bodyDeadline": "2027-02-03",
+   "bodyDeadlineText": "[교외] 재일한국인본국투자협회 장학생 선발 안내(2/3 마감, 생활비 연 500만원)"
+  },
+  {
    "title": "공통 2027-1학기 한국장학재단 학자금대출 사전신청 안내(2026.11.24.(화) 9시 ~ 본신청 ...",
    "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323711",
    "attachments": [],
@@ -6528,20 +6628,6 @@
    "bodyDeadlineText": "조회수 234 ㅇ 학생지원팀 신청마감: 2026년 11월 17일(22:59까지)"
   },
   {
-   "title": "[공통][교외]2027년도 전기공사공제조합장학회 제22기 장학생 선발(~11/13)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/271416/artclView.do",
-   "attachments": [
-    {
-     "name": "붙임.장학생 선발 공고문.pdf",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/153165/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-11-11"
-  },
-  {
    "title": "2026학년도 2학기 국가장학금(Ⅰ유형) 및 중앙사랑 장학금 지급기준 안내",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30330&pageNo=1",
    "attachments": [],
@@ -6679,44 +6765,6 @@
    "bodyDeadlineText": "2026.11.12 ~ 2026.11.18"
   },
   {
-   "title": "(글로벌)(교외)2026-2학기 영어통번역학부 TESOL영어학 제자사랑 장학생 모집",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/271374/artclView.do",
-   "attachments": [
-    {
-     "name": "TESOL+영어학+장학금+신청서(자기소개서포함) (1).hwp",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/153141/download.do"
-    },
-    {
-     "name": "개인정보수집이용동의서 (3).hwp",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/153142/download.do"
-    }
-   ],
-   "deadlineHint": "신청기한 : 2026. 11. 11( 수 ) ~ 11. 20( 금 ) 15:00 까지 9. 문의처 : 글로벌캠퍼스 학생지원장학팀 (031-330",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-11-11",
-   "bodyDeadline": "2026-11-20",
-   "bodyDeadlineText": "7. 신청방법 : 온라인 신청 (HUFS Ability- 학생핵심역량통합시스템 ) → 로그인 ( 학번 / 비번 ) → 교과 / 비교과 → 장학신청 목록 → 해당 장학금 ) 8. 신청기한 : 2026. 11. 11( 수 ) ~ 11. 20( 금 ) 15:00 까지"
-  },
-  {
-   "title": "[공통][교외]한국고등교육재단 문우림 제6기 장학생 선발(~12/11)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/271345/artclView.do",
-   "attachments": [
-    {
-     "name": "문우림 제6기 장학생 선발 공고문.hwp",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/153118/download.do"
-    },
-    {
-     "name": "문우림 제6기 장학생 선발 모집요강.pdf",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/153119/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-11-11"
-  },
-  {
    "title": "[교외] 2027학년도 한국고등교육재단 문우림 제6기 장학생 선발 안내(11. 9. ~ 12. 11.)",
    "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1211805/artclView.do",
    "attachments": [],
@@ -6793,15 +6841,6 @@
    "foundAt": "2026-11-10",
    "bodyDeadline": "2026-12-11",
    "bodyDeadlineText": "2026.11.09 ~ 2026.12.11"
-  },
-  {
-   "title": "[교외] 한국고등교육재단 문우림 장학생 선발 안내(12/11 마감, 장학금 연 800만원)",
-   "url": "https://www.sogang.ac.kr/ko/detail/551805?bbsConfigFk=141&namepage=ScholarshipNotice",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "서강대학교",
-   "campus": "",
-   "foundAt": "2026-11-10"
   },
   {
    "title": "[한국고등교육재단] 문우림 제6기 장학생 선발",
@@ -6937,15 +6976,6 @@
    "attachments": [],
    "deadlineHint": null,
    "school": "서울시립대학교",
-   "campus": "",
-   "foundAt": "2026-11-09"
-  },
-  {
-   "title": "[동문회] 2027-1 서강동문장학회 장학금 신청 안내(11/26 마감, 구글폼 응답 필수)",
-   "url": "https://www.sogang.ac.kr/ko/detail/551764?bbsConfigFk=141&namepage=ScholarshipNotice",
-   "attachments": [],
-   "deadlineHint": "제출 기한 : 11월 5일(목) ~ 11월 26일(목) 24:00 전 제출처 : sgalumnischolarship@naver.com 가산점 서",
-   "school": "서강대학교",
    "campus": "",
    "foundAt": "2026-11-09"
   },
@@ -8388,26 +8418,6 @@
    "foundAt": "2026-10-26",
    "bodyDeadline": "2026-11-18",
    "bodyDeadlineText": "[교내] 2027학년도 1학기 어학우수장학금 신청 안내(~11/18)"
-  },
-  {
-   "title": "2026년 2학기 선원가족 장학생 모집 접수기간 연장 안내(~10/30)",
-   "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/944462/artclView.do",
-   "attachments": [
-    {
-     "name": "2026년 2학기 선원가족장학사업 선발 모집 요강(변경).hwp",
-     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015256/download.do"
-    },
-    {
-     "name": "2026년 2학기 선원가족장학사업 장학생 모집 접수기간 연장 안내.hwp",
-     "url": "https://mirae.yonsei.ac.kr/bbs/wj/104/1015257/download.do"
-    }
-   ],
-   "deadlineHint": "접수기간 연장 안내(~10/30) 9 2026.10.26 2026.09.01 ~ 2026.10.30 미래학생복지처 학생지원팀 2026년 2학기",
-   "school": "연세대학교 미래캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-26",
-   "bodyDeadline": "2026-10-30",
-   "bodyDeadlineText": "2026년 2학기 선원가족 장학생 모집 접수기간 연장 안내(~10/30)"
   },
   {
    "title": "2026학년도 SNUE Brand Up 장학생 선발 공고",

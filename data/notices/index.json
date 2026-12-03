@@ -3,13 +3,21 @@
  "updatedAt": "2026-12-03",
  "schools": 44,
  "files": {
+  "한국외국어대학교": {
+   "file": "n19cz03g.json",
+   "count": 47
+  },
+  "연세대학교 미래캠퍼스": {
+   "file": "n1if6uwu.json",
+   "count": 53
+  },
+  "서강대학교": {
+   "file": "n14n199r.json",
+   "count": 41
+  },
   "경희대학교": {
    "file": "n1w4hprp.json",
    "count": 37
-  },
-  "한국외국어대학교": {
-   "file": "n19cz03g.json",
-   "count": 44
   },
   "서울대학교": {
    "file": "nsgh1oi.json",
@@ -87,10 +95,6 @@
    "file": "n1ch7t87.json",
    "count": 34
   },
-  "서강대학교": {
-   "file": "n14n199r.json",
-   "count": 39
-  },
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
    "count": 48
@@ -118,10 +122,6 @@
   "충북대학교": {
    "file": "n16l2078.json",
    "count": 22
-  },
-  "연세대학교 미래캠퍼스": {
-   "file": "n1if6uwu.json",
-   "count": 52
   },
   "명지대학교": {
    "file": "ntyl0r5.json",
