@@ -889,31 +889,6 @@
   "round": "2026-11-27",
   "decidedAt": "2026-11-18"
  },
- "kosaf|2518026001|https://gjmed.or.kr/bbs/board.php?bo_table=notice3&wr_id=516": {
-  "ds": "kosaf",
-  "key": "2518026001",
-  "url": "https://gjmed.or.kr/bbs/board.php?bo_table=notice3&wr_id=516",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "채용공고 [공고 제2026-28호] 전남 공공취약지 간호사 장학생 선발 공고 자세히 보기 →",
-  "firstAt": "2026-11-02",
-  "lastAt": "2026-11-02",
-  "tries": 1,
-  "status": "suggest",
-  "why": "제목이 제목 자리가 아니라 본문에만 보임",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-06",
-  "decidedAt": "2026-11-02",
-  "also": []
- },
  "kosaf|2700003009|board:https://apply.kfas.or.kr/": {
   "ds": "kosaf",
   "key": "2700003009",
@@ -1479,6 +1454,31 @@
   },
   "round": "2026-12-02",
   "decidedAt": "2026-12-02",
+  "also": []
+ },
+ "kosaf|2703678003|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
+  "ds": "kosaf",
+  "key": "2703678003",
+  "url": "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343",
+  "source": "match",
+  "by": "로봇(재단 게시판 글과 짝 — 공고문 파일 제목 +2 · 재단 이름 +1 · 마감 해 +1 · 학기·반기 +1 · 장학 낱말 +1)",
+  "title": "2026년 (사)개벽장학회 하반기 장학생 선발 안내",
+  "firstAt": "2026-12-03",
+  "lastAt": "2026-12-03",
+  "tries": 1,
+  "status": "suggest",
+  "why": "회차를 가릴 날짜가 안 보임",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "weak",
+   "X": "ok",
+   "P": "weak"
+  },
+  "round": "2026-12-02",
+  "decidedAt": "2026-12-03",
   "also": []
  },
  "kosaf|2703679001|https://www.inha.ac.kr/bbs/kr/8/46061/artclView.do": {
