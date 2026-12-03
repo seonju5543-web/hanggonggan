@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -554,6 +554,95 @@
      "role": "content",
      "formStart": "",
      "why": "모집 요강과 FAQ로 자격·제한사항·일정·혜택 등을 안내하는 읽는 글입니다."
+    }
+   ]
+  },
+  "auto-oardid323691menuno200318": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "elig-b7qsgt-1.pdf",
+     "attach": null,
+     "hash": "349f8fabba957ddf",
+     "role": "content",
+     "formStart": "",
+     "why": "융합인재장학 신청 자격·기간·제출 규칙·심사 일정을 담은 공고 안내문으로 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-1909isv": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "form-vbzp37-1.hwp",
+     "attach": "[장학회 양식 3] 장학생추천서 외.hwp",
+     "hash": "0961052be0d406c8",
+     "role": "form",
+     "formStart": "",
+     "why": "추천서·자기소개서·개인정보 동의서·중간보고서 양식만 들어 있고 공고 안내문은 없습니다."
+    },
+    {
+     "file": "elig-vbzp37-1.pdf",
+     "attach": null,
+     "hash": "81ea24ce83dd1ff7",
+     "role": "content",
+     "formStart": "",
+     "why": "서울가톨릭사회복지회의 2027년 장학생 선발 안내문으로 자격·일정·서류·의무사항을 담은 읽는 글입니다."
+    }
+   ]
+  },
+  "auto-2675viewdocurrentpageno1": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "form-111lve-1.hwpx",
+     "attach": "2027년 국민대학교 동문교수회 생활비 지원 장학금 예상 문의사항_공지.hwpx",
+     "hash": "c207e1366f2ef34e",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·교환학생 관련 질의응답을 담은 예상 문의사항(FAQ) 안내문이다."
+    },
+    {
+     "file": "elig-111lve-1.hwp",
+     "attach": null,
+     "hash": "6d6032a1dcc16d00",
+     "role": "mixed",
+     "formStart": "붙임2) 장학금신청서",
+     "why": "앞부분은 선발 안내 공고문이고 뒤에 학생이 작성하는 장학금 지원 신청서 서식이 붙어 있다."
+    }
+   ]
+  },
+  "auto-oardid323693menuno200318": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "form-tgmi6y-1.hwp",
+     "attach": "2026-2학기 스타트업 장학 신청서.hwp",
+     "hash": "bf63824581e2912f",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 스타트업 장학 신청서와 개인정보 수집·이용 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-tgmi6y-1.pdf",
+     "attach": null,
+     "hash": "2a0b92dcfcaec48d",
+     "role": "content",
+     "formStart": "",
+     "why": "지원대상·신청기간·제출서류·제출방법·지급기준이 담긴 공고 안내문입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-1km4vbn": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "elig-4ke61a-1.pdf",
+     "attach": null,
+     "hash": "6b859d8f7f2feff2",
+     "role": "content",
+     "formStart": "",
+     "why": "지원대상·자격·지원내용·제출서류·심사일정·유지심사를 담은 협성문화재단 선발계획 안내문으로, 학생이 채우는 서식은 들어 있지 않습니다."
     }
    ]
   }
