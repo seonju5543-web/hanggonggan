@@ -3,6 +3,56 @@
  "updatedAt": "2026-12-03",
  "items": [
   {
+   "title": "[대학생활] 정보마루 휴관 및 서비스(대출·반납) 일시 중단 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71203",
+   "postedAt": "2026-12-03",
+   "kind": "생활",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/05d56f9fb59e6217.webp"
+  },
+  {
+   "title": "[취업정보] [YC-EXICON-SEMCNS GROUP]2026년 하반기 ...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71202",
+   "postedAt": "2026-12-03",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/d778bef8deedc50b.webp"
+  },
+  {
+   "title": "[취업정보] [NH선물]2026 신입사원(글로벌상품영업, 해외영업, 리테일...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71201",
+   "postedAt": "2026-12-03",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/71a7434f158a7d92.webp"
+  },
+  {
+   "title": "[취업정보] [HL Klemove] 2026년 12월 신입/경력(R&D, ...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71200",
+   "postedAt": "2026-12-03",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[취업정보] [서스틴베스트]2027 의안분석 인턴 채용(~12.7.(월)~...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71199",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-03"
+  },
+  {
    "title": "[학사안내] AI·첨단 전자기기 시험 부정행위 유의사항 안내",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71194",
    "postedAt": "2026-12-02",
@@ -353,55 +403,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-11-25"
-  },
-  {
-   "title": "[채용공고] 전남대학교 특용작물학실험실 행정지원인력(행정원) 채용 공고",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71116",
-   "postedAt": "2026-11-25",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-25"
-  },
-  {
-   "title": "[취업정보] [추가모집_57명] 2026학년도 공무원 온라인 솔루션 수강생...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71115",
-   "postedAt": "2026-11-25",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/153553a30a8e0334.webp"
-  },
-  {
-   "title": "[모집공고] 2026 Tech-Bridge 사업화 프로그램 호남·제주권 ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71114",
-   "postedAt": "2026-11-25",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-25"
-  },
-  {
-   "title": "[학사안내] 2026학년도 동계 계절학기 타 대학교(한국과학기술원) 교류수...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71113",
-   "postedAt": "2026-11-25",
-   "kind": "학사",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-25"
-  },
-  {
-   "title": "[채용공고] 2026년 제7회 국제협력과 기간제 계약직 직원 공개채용시험 ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71108",
-   "postedAt": "2026-11-24",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-24"
   }
  ]
 }

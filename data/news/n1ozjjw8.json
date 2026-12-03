@@ -3,6 +3,26 @@
  "updatedAt": "2026-12-03",
  "items": [
   {
+   "title": "상명대 한국언어문화전공, 한·베 청년 국제학술대회서 우수논문상 수상",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770897&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-03",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/3465434d23a816ef.webp",
+   "desc": "상명대학교(총장 김종희) 한국언어문화전공 재학생과 졸업생 3팀이 지난 11월 27일 베트남 하노이 탕롱대학교에서 열린 '제6회 KF-TLU 한·베 청년 국제학술대회'에서 연구 성과를 발표했으며, 이 중 졸업생…"
+  },
+  {
+   "title": "강상욱 교수 연구팀, 친환경 셀룰로오스 활용해 고기능성 미백·보습 크림 개발",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770896&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-03",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-03"
+  },
+  {
    "title": "우리 대학서 '한국일어교육학회 제50회 국제학술대회' 개최... AI 시대 일본어 교육 미래 모색",
    "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770842&article.offset=0&articleLimit=10",
    "postedAt": "2026-12-02",
@@ -199,18 +219,6 @@
    "foundAt": "2026-11-03",
    "thumb": "data/news/img/bf12f5ab335abe51.webp",
    "desc": "우리 대학은 지난 2일 서울캠퍼스에서 2026학년도 2학기 소동제 ‘VOYAGE: GAMEMODE’를 개최했다."
-  },
-  {
-   "title": "2026 바이오헬스 혁신융합대학 직무박람회 개최",
-   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=769885&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-02",
-   "kind": "행사",
-   "school": "상명대학교",
-   "campus": "",
-   "src": "f8a29ec6",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/284157a79b595d65.webp",
-   "desc": "바이오헬스 혁신융합대학 사업단은 10월 27일 천안캠퍼스에서 '2026 바이오헬스 혁신융합대학 직무박람회'를 개최했다."
   }
  ]
 }

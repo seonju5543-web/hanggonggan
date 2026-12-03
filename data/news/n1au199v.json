@@ -3,6 +3,30 @@
  "updatedAt": "2026-12-03",
  "items": [
   {
+   "title": "MATLAB Fundamentals 교육 신청 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31957&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-02",
+   "postId": "31957",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-03",
+   "desc": "전자전기컴퓨터공학부에서는 대학혁신지원사업의 일환으로 하기와 같이 프로그램을 진행하고자 하오니 , 관심있는 서울시립대학교 학부 및 대학원 재학생들 ( 졸업생 , 휴학생 지원 불가 ) 은 기한 내에 지원 신청 바랍니다…"
+  },
+  {
+   "title": "[인재개발실] 🔔 지역인재 7급 수습직원 최종 합격자 멘토링(온라인) 참여자 모집",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31960&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-03",
+   "postId": "31960",
+   "kind": "채용",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/b2135306db890f1b.webp",
+   "desc": "2026년·2025년 지역인재 7급 최종 합격 선배와 함께하는 멘토링! 시험 준비 과정부터 합격 노하우까지, 선배들의 생생한 경험을 직접 들어보세요. 공직 진출에 관심 있는 학생 여러분의 많은 참여 바랍니다."
+  },
+  {
    "title": "[UOS커리어디자인] 만족도 조사 참여시 편의점 기프티콘 1만원권 증정! (수강생 대상)",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31948&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
    "postedAt": "2026-12-01",
@@ -438,31 +462,6 @@
    "src": "80d7d3bc",
    "foundAt": "2026-11-23",
    "desc": "2027년 1월 우리 대학에서 개최 예정인 하버드 모의 국회 (Harvard Model Congress in Asia, HMCA)를 지원하는 학생 도우미를 선발하여 재학생의 국제 교류 기회를 확대하고자 합니다."
-  },
-  {
-   "title": "[도서관] 📚 2027년 도서관학생위원회 신입 위원 모집(11.19.~11.27.) 📚",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31892&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-23",
-   "postId": "31892",
-   "kind": "생활",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/1702edb0b2b07ffa.webp",
-   "desc": "🚨안녕하세요, 서울시립대학교 제5대 도서관학생위원회입니다.🚨 도서관학생위원회에 관심을 가져주셔서 감사합니다. 2027년, 서울시립대학교 도서관학생위원회를 함께 만들어갈 위원들을 모집합니다!"
-  },
-  {
-   "title": "📌[대일플] 공대생을 위한 면접 컨설팅 안내",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31889&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-23",
-   "postId": "31889",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/612d15b156d6d4b7.webp",
-   "desc": "서울시립대 재학생 및 졸업생(공대생)을 대상으로 면접 컨설팅을 운영합니다 . 면접 준비가 필요한 학생들의 많은 신청 바랍니다."
   }
  ]
 }
