@@ -513,7 +513,72 @@
      "why": "같은 페스타의 섀도우버스 대회 일정·방식·상금을 안내하는 포스터입니다."
     }
    ]
+  },
+  "act-1m26kqc": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-9aa2e766c2928e53",
+     "attach": null,
+     "hash": "9aa2e766c2928e53",
+     "role": "content",
+     "formStart": "",
+     "why": "프로그램 모집 대상·기간·일정·장소·신청 방법을 담은 홍보 포스터입니다."
+    }
+   ]
+  },
+  "act-19i9ddw": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-ddc2033f4374c467",
+     "attach": null,
+     "hash": "ddc2033f4374c467",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 분야·일정·지원대상·혜택·지원방법을 안내하는 홍보 포스터입니다."
+    }
+   ]
+  },
+  "act-19s8z2v": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-77f47f641de73215",
+     "attach": null,
+     "hash": "77f47f641de73215",
+     "role": "content",
+     "formStart": "",
+     "why": "홍보 기자단 2기 모집기간·대상·활동내용·혜택을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-1ravtv8": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-a632d3324defbaf2",
+     "attach": null,
+     "hash": "a632d3324defbaf2",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전 지원 분야·자격·수상 특전·문의처를 담은 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-11hx7gg": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-e92d77972baa1167",
+     "attach": null,
+     "hash": "e92d77972baa1167",
+     "role": "content",
+     "formStart": "",
+     "why": "활동유형·선발 개요·선발 일정·지원 방법을 담은 선발 공고 포스터입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-03"
+ "updatedAt": "2026-12-04"
 }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -643,6 +643,19 @@
      "role": "content",
      "formStart": "",
      "why": "지원대상·자격·지원내용·제출서류·심사일정·유지심사를 담은 협성문화재단 선발계획 안내문으로, 학생이 채우는 서식은 들어 있지 않습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0bdzryv": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "elig-15xjha-1.pdf",
+     "attach": null,
+     "hash": "de0fb08d4c84ebdd",
+     "role": "content",
+     "formStart": "",
+     "why": "협회가 각 대학에 보낸 공문과 2027년도 장학생 모집 공고로, 학생이 채우는 서식은 들어 있지 않은 읽는 글입니다."
     }
    ]
   }
