@@ -1196,19 +1196,6 @@
     "at": "2026-12-03"
    }
   ],
-  "auto-2686viewdocurrentpageno1": [
-   {
-    "file": "auto-2686viewdocurrentpageno1/1-2026년_재단법인_국민대학교_해공장학회_특별장학금_선발_공고_학생용.pdf",
-    "name": "2026년 재단법인 국민대학교 해공장학회 특별장학금 선발 공고_학생용.hwp",
-    "pages": 3,
-    "bytes": 175916,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "13916543dc1cdd0b",
-    "at": "2026-12-04"
-   }
-  ],
   "auto-amepagescholarshipnotice-0bdzryv": [
    {
     "file": "auto-amepagescholarshipnotice-0bdzryv/1-공문_재일한국인본국투자협회_2027년도_장학생_모집_공고.pdf",
@@ -1367,6 +1354,13 @@
    "mk": 4,
    "ai": "mixed|붙임2)장학금신청서",
    "srcHash": "6d6032a1dcc16d00",
+   "review": true
+  },
+  "auto-2686viewdocurrentpageno1|2026년 재단법인 국민대학교 해공장학회 특별장학금 선발 공고_학생용.hwp": {
+   "at": "2026-12-04",
+   "verdict": "broken",
+   "mk": 4,
+   "srcHash": "13916543dc1cdd0b",
    "review": true
   }
  }

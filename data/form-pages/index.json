@@ -722,15 +722,11 @@
   ],
   "act-17tqmmg": [
    {
-    "file": "act-17tqmmg/1-form-1y4cmt-1_p2-2.pdf",
-    "name": "공고문 안 신청서 서식 (2쪽)",
-    "pages": 1,
-    "bytes": 113197,
     "src": "form-1y4cmt-1.docx",
     "srcBytes": 33404,
-    "srcPages": "2",
-    "from": "공고문 서식 쪽 떼기",
+    "none": true,
     "at": "2026-12-04",
+    "verdict": "wrong",
     "ai": "mixed|2026학생성공멘토링참여사례공모전참가신청서"
    }
   ]
