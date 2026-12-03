@@ -3106,7 +3106,81 @@
      "at": "2026-12-03"
     }
    ]
+  },
+  "auto-krbbskr846315artclviewdo": {
+   "name": "[학부-교외장학] 2026학년도 2학기 인천상공회의소 CEO아카데미 총동문회 장학생 선발 안내",
+   "hash": "90b2f67277f69cdf",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "e4b5d96c5d587422",
+   "summary": "고친 것 없음",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "인당 50만원 (생활비성 장학금)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "1인당 50만원 (생활비성 장학금)"
+    }
+   ],
+   "roles": [],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-krbbskr846315artclviewdo/1-개인정보_수집.이용_및_제3자_제공_동의서.pdf",
+     "name": "개인정보 수집.이용 및 제3자 제공 동의서.pdf",
+     "bytes": 97693,
+     "verdict": "ok",
+     "why": "1~2쪽에 인천상공회의소 CEO아카데미 총동문회 회장 앞으로 된 개인정보 수집·이용 및 제3자 제공 동의서 서식이 표와 동의 체크란·서명란까지 온전히 읽을 수 있게 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-zc3cnavcodeknu1619416593-0ohvfwq": {
+   "name": "2026학년도 2학기 동계방학 국가근로장학금(교내) 근로지 신청 안내..",
+   "hash": "22dc4288ee4eb7f6",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "75b36b005b272d83",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0bdzryv": {
+   "name": "[교외] 재일한국인본국투자협회 장학생 선발 안내(2/3 마감, 생활비 연 500만원)",
+   "hash": "2166d45d2c17b312",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "cc5ef782e90f4e85",
+   "summary": "(재)OK 배·정 장학재단 합격 장학생의 해당 재단 장학증서 수여식 필수 참석 유의사항을 추가하고, 모든 줄에 원문 근거를 붙였습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "(재)OK 배·정 장학재단에 합격한 장학생은 그 재단 장학회의 장학증서 수여식에도 반드시 참석해야 합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-15xjha-1.pdf",
+     "attach": null,
+     "hash": "de0fb08d4c84ebdd",
+     "role": "content",
+     "formStart": "",
+     "why": "협회가 각 대학에 보낸 공문과 2027년도 장학생 모집 공고로, 학생이 채우는 서식은 들어 있지 않은 읽는 글입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-03"
+ "updatedAt": "2026-12-04"
 }

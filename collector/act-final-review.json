@@ -2385,7 +2385,274 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "act-1ia4lzc": {
+   "name": "[공소청] 2027 공소청 국민기자단 대모집",
+   "hash": "a1173a62e449d352",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "f89a3ef7b7c9f4e9",
+   "summary": "마감 시각(23:59 도착분까지 유효)·접수 기간 이후 지원 불가·세부일정 변동 가능 유의사항을 notes 에 보태고, 범죄경력조회 줄을 원문대로 '진행할 예정'으로 바로잡았습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 12월 7일(월) 23:59까지 도착한 메일까지 유효합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 접수 기간 이후에는 지원이 불가합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 세부일정은 변동될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 최종 합격자에 한해 동의를 받아 범죄경력조회를 진행할 예정입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 최종 합격자에 한해 동의를 받아 범죄경력조회를 진행합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1m26kqc": {
+   "name": "<페르소나 게임> ‘에피소드 1: 니체편’ 참여자 모집",
+   "hash": "5283171fae67e430",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "8c923fec2732f225",
+   "summary": "원문에 있는 모집 기간(2026년 11월 30일~12월 10일)을 일정 줄로 추가했고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "비교과통합관리시스템 씨앗(CIEAT)에 로그인한 뒤 학습관리 - 비교과 신청 - 의사소통에서 <페르소나 게임>을 클릭해 신청"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "비교과통합관리시스템 씨앗(CIEAT) 로그인 후 학습관리 - 비교과 신청 - 의사소통에서 <페르소나 게임>을 클릭해 신청"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 모집 기간 2026년 11월 30일(월) ~ 12월 10일(목)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-9aa2e766c2928e53",
+     "attach": null,
+     "hash": "9aa2e766c2928e53",
+     "role": "content",
+     "formStart": "",
+     "why": "프로그램 모집 대상·인원·기간·일정·장소·신청 방법을 담은 홍보 포스터로 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-11hx7gg": {
+   "name": "2027년 삼성드림클래스 대학생멘토 선발 공고",
+   "hash": "cb8388796667f4ad",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "d0b00b7abdb3a871",
+   "summary": "각 줄에 원문 근거를 달고, 유형1·유형2 활동 내용을 두 줄로 나눴으며, 빠져 있던 면접 발표(2027.2.3 14:00)·온라인 사전연수 기간·1박2일 정기연수 일정을 notes 에 채웠습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 유형1은 방문+온라인 멘토링입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 유형2는 온라인 멘토링입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 면접 발표 2027.2.3(수) 14:00"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 온라인 사전연수 2027.2.3(수) ~ 2.12(금)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 1박2일 정기연수 2027.2.17(수) 11:00 ~ 2.18(목) 17:00"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장소: 1박2일 정기연수 장소는 성균관대학교 자연과학캠퍼스입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 유형1은 방문+온라인, 유형2는 온라인 멘토링입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 1박2일 정기연수 장소는 성균관대학교 자연과학캠퍼스입니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-e92d77972baa1167",
+     "attach": null,
+     "hash": "e92d77972baa1167",
+     "role": "content",
+     "formStart": "",
+     "why": "활동유형·선발 개요·선발 일정·지원 방법을 담은 선발 공고 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1h8newh": {
+   "name": "2027년 제18기 사회리더 대학생 멘토링 멘토 신청(예정) 안내",
+   "hash": "936353bf4ef92dd1",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "2148d6dde930efe8",
+   "summary": "「12월 둘째주 정식 공고 확인」 줄은 자세한 사항을 다른 공고로 미루는 안내라 notes 에서 뺐고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 정식 멘토 신청 공고는 12월 둘째주 게시 예정"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-19i9ddw": {
+   "name": "2027. 천천청소년청년센터 자치기구 및 동아리 모집 안내",
+   "hash": "34d2c9fae19f0485",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "12ae7087b34bf3e1",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-ddc2033f4374c467",
+     "attach": null,
+     "hash": "ddc2033f4374c467",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 분야·일정·지원대상·혜택·지원방법을 안내하는 홍보 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-19s8z2v": {
+   "name": "2027. 수원시청소년청년재단 '홍보 기자단' 모집 안내",
+   "hash": "869cedb30fe0068a",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "eaad1dbc82a66567",
+   "summary": "고친 것 없음 — 카드의 모든 줄이 원문과 일치해 근거 문구만 붙여 그대로 냈습니다.",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-77f47f641de73215",
+     "attach": null,
+     "hash": "77f47f641de73215",
+     "role": "content",
+     "formStart": "",
+     "why": "홍보 기자단 2기의 모집기간·대상·활동내용·혜택을 담은 모집 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-173y2f7": {
+   "name": "[삼성드림클래스] 2027년 대학생멘토 선발 공고",
+   "hash": "e1465e58876caa7b",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "20b2fce68789cf03",
+   "summary": "고친 것 없음. 첨부 포스터(PNG)는 글자가 추출되지 않아 자격·마감 등은 원문에 없어 비워 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "선발공고 링크(https://www.dreamclass.org/app/selection/noticeList.do)에서 공고를 확인한 뒤 지원"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "선발공고 링크(https://www.dreamclass.org/app/selection/noticeList.do)에서 확인 후 지원"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1ravtv8": {
+   "name": "[DB김준기문화재단] 제17회 DB보험금융공모전(IFC) 안내",
+   "hash": "4fadac2026ab2307",
+   "at": "2026-12-04",
+   "readAt": "2026-12-04",
+   "cardHash": "2d66827032ae2f03",
+   "summary": "포스터에 적힌 누리집 주소(www.dbifc.co.kr)를 문의 줄로 더했고, 나머지 줄은 원문과 맞아 그대로 두었습니다(포스터의 날짜는 무엇의 날짜인지 적혀 있지 않아 마감은 비워 두었습니다).",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: www.dbifc.co.kr"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-a632d3324defbaf2",
+     "attach": null,
+     "hash": "a632d3324defbaf2",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전 지원 분야·자격·수상 특전·문의처를 담은 포스터 그림으로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-03"
+ "updatedAt": "2026-12-04"
 }
