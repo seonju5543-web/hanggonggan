@@ -965,17 +965,6 @@
     "mk": 4,
     "srcHash": "c207e1366f2ef34e",
     "at": "2026-12-03"
-   },
-   {
-    "file": "auto-2675viewdocurrentpageno1/2-동문교수회_장학생_선발_공고-2026.pdf",
-    "name": "동문교수회 장학생 선발 공고-2026.hwp",
-    "pages": 3,
-    "bytes": 172214,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "6d6032a1dcc16d00",
-    "at": "2026-12-03"
    }
   ],
   "auto-oardid323695menuno200318": [
@@ -1016,17 +1005,6 @@
     "kept": 1,
     "mk": 4,
     "srcHash": "31ad7f6ad7fc6595",
-    "at": "2026-12-03"
-   },
-   {
-    "file": "auto-oardid323691menuno200318/2-_양식_융합인재장학_특성화_항목_연구_프로젝트_결과보고서.pdf",
-    "name": "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx",
-    "pages": 4,
-    "bytes": 53998,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "1fbe674d64fab61b",
     "at": "2026-12-03"
    },
    {
@@ -1354,6 +1332,20 @@
    "at": "2026-12-03",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
+  },
+  "auto-oardid323691menuno200318|(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx": {
+   "at": "2026-12-03",
+   "verdict": "broken",
+   "mk": 4,
+   "srcHash": "1fbe674d64fab61b",
+   "review": true
+  },
+  "auto-2675viewdocurrentpageno1|동문교수회 장학생 선발 공고-2026.hwp": {
+   "at": "2026-12-03",
+   "verdict": "broken",
+   "mk": 4,
+   "srcHash": "6d6032a1dcc16d00",
+   "review": true
   }
  }
 }
