@@ -25583,7 +25583,13 @@
    "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
    "noForm": "자동 등록(검수 전) 2026-11-19 — 양식 스키마화는 검수 후 진행",
    "auto": true,
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "본문이미지-645x919.png",
+     "url": "https://www.inha.ac.kr/CrossEditor/binary/images/000610/20261119150235331_W517J8SP.png",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.inha.ac.kr/bbs/kr/8/46193/artclView.do",
    "sourceKind": "auto",
    "openDate": "2026-11-16",
@@ -28457,7 +28463,17 @@
    "noForm": "자동 등록(검수 전) 2026-12-03 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-03",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2026년 재단법인 국민대학교 해공장학회 특별장학금 선발 공고_학생용.hwp",
+     "url": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/fileDefaultDownload.do?fileNo=78414a371e9540b2941f1867c6f4772b&seq=1"
+    },
+    {
+     "name": "본문이미지-1638x1163.gif",
+     "url": "https://www.kookmin.ac.kr/content/05sub/style0005/images/common/webacc.gif",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12686/view.do?currentPageNo=1",
    "sourceKind": "auto",
    "openDate": "2026-12-02",
@@ -28513,7 +28529,13 @@
    "noForm": "자동 등록(검수 전) 2026-12-03 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-03",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "본문이미지-2425x7680.jpg",
+     "url": "https://www.sogang.ac.kr/dataview/board/141/3fd10b60-68ef-4920-89a0-abeee525dece.jpg",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552010?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto"
   },
