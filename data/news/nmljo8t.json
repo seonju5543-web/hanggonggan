@@ -1,7 +1,29 @@
 {
  "school": "숭실대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "채용 2027-1 교육연구조교 모집공고(생활관 관리운영팀)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%EC%83%9D%ED%99%9C%EA%B4%80-%EA%B4%80%EB%A6%AC%EC%9A%B4%EC%98%81%ED%8C%80&keyword",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-04",
+   "desc": "2027-1학기 생활관 관리운영팀 교육연구조교B를 아래와 같이 모집하오니 많은 지원 바랍니다."
+  },
+  {
+   "title": "채용 숭실대학교 경영학부 학사조교 채용 안내",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EA%B2%BD%EC%98%81%ED%95%99%EB%B6%80-%ED%95%99%EC%82%AC%EC%A1%B0%EA%B5%90-%EC%B1%84%EC%9A%A9-%EC%95%88%EB%82%B4&keyword",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-04",
+   "desc": "숭실대학교 경영대학 경영학부에서 아래와 같이 학사조교를 모집합니다. 1. 모집요건"
+  },
   {
    "title": "채용 2027-1학기 법학과 교육연구조교 모집 안내",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1%ED%95%99%EA%B8%B0-%EB%B2%95%ED%95%99%EA%B3%BC-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B4&keyword",
@@ -405,27 +427,6 @@
    "src": "3b348584",
    "foundAt": "2026-11-09",
    "desc": "변리사시험 준비를 위한 「변리사반」에서 입실 희망자를 아래와 같이 모집합니다."
-  },
-  {
-   "title": "외국인유학생 [나의 대학생활 적응 상태는?] 온라인 검사 참여 안내",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EB%82%98%EC%9D%98-%EB%8C%80%ED%95%99%EC%83%9D%ED%99%9C-%EC%A0%81%EC%9D%91-%EC%83%81%ED%83%9C%EB%8A%94-%EC%98%A8%EB%9D%BC%EC%9D%B8-%EA%B2%80%EC%82%AC-%EC%B0%B8%EC%97%AC-%EC%95%88%EB%82%B4&keyword",
-   "postedAt": "2026-11-09",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-09",
-   "desc": "대학생활을 하면서 학업, 친구 관계, 한국 생활 등으로 스트레스를 받거나 어려움을 느낀 적이 있나요?"
-  },
-  {
-   "title": "채용 [IBK기업은행] 2026년 하반기 2차 시간선택제 준정규직(장애·보훈) 채용",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=ibk%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89-2026%EB%85%84-%ED%95%98%EB%B0%98%EA%B8%B0-2%EC%B0%A8-%EC%8B%9C%EA%B0%84%EC%84%A0%ED%83%9D%EC%A0%9C-%EC%A4%80%EC%A0%95%EA%B7%9C%EC%A7%81%EC%9E%A5%EC%95%A0&keyword",
-   "postedAt": "2026-11-09",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-09",
-   "desc": "고객과 함께 하는 IBK기업은행에서 끊임없이 성장하며 가치금융을 이룰 인재들의 많은 관심과 지원 부탁드립니다."
   }
  ]
 }

@@ -1,7 +1,28 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "시험 중 부정행위 제재 규정 안내(학생용)",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161148&noCat=500",
+   "postedAt": "2026-12-03",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-04",
+   "desc": "공정성과 신뢰는 우리 홍익대학교가 지켜나가야 할 가장 소중한 가치입니다. 정직하고 성실하게 노력하는 대다수 홍익인들의 권익을 보호하고 건전한 학사 질서를 유지하고자, 교내 규정에 근거한 시험 중 부정행위 제재…"
+  },
+  {
+   "title": "[서울] 온라인커뮤니케이션실 - 사진기자 근로 학생 모집 공고",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161134&noCat=501",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-04",
+   "desc": "홍익대학교 기획처 온라인커뮤니케이션실에서 학교 홈페이지 홍보 업무를 함께할 사진기자 근로 학생을 모집합니다."
+  },
   {
    "title": "[세종앵커사업단][평생교육원] (교육생 모집) 세종평생교육대학협의체와 함께하는 대학별 AI 실무 교육",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161098&noCat=32",
@@ -411,28 +432,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-08",
    "desc": "2026학년도 동계계절학기에 가톨릭대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
-  },
-  {
-   "title": "[학생상담센터] 2·3학년 생애진로설계를 위한 학년별 맞춤형 심리검사 안내 📢",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159992&noCat=32",
-   "postedAt": "2026-11-03",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-03",
-   "thumb": "data/news/img/520e186f9cc2efef.webp",
-   "desc": "나의 성격, 흥미, 강점을 이해하고 앞으로의 진로와 삶의 방향을 설계해 보세요. 세종캠퍼스 2·3학년 학생을 대상으로 학년별 심리검사를 실시합니다. 많은 관심과 참여를 바랍니다."
-  },
-  {
-   "title": "2026학년도 동계계절학기 학점교류 신청 안내 (삼육대학교)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159979&noCat=500",
-   "postedAt": "2026-11-03",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-03",
-   "desc": "2026학년도 동계계절학기에 삼육대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
   }
  ]
 }

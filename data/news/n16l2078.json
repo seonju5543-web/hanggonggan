@@ -1,7 +1,38 @@
 {
  "school": "충북대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "공정한 평가 환경 조성을 위한 '스마트기기 소지 금지' 등 시험 응시 수칙 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172220&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-03",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-04",
+   "desc": "<최근 생성형AI 및 스마트기기를 이용한 시험 부정행위 사례가 늘고 있습니다. 공정한 평가 환경을 위해 2026학년도 2학기 기말시험부터 교내에서 시행하는 모든 시험에 다음 사항을 적용하오니, 학생 여러분의 협조를…"
+  },
+  {
+   "title": "충북대학교 대학회계 공무직(사무원) 공개경쟁채용시험 필기시험 합격자 및 면접시험 일정 공고",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172215&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-04"
+  },
+  {
+   "title": "충북대학교 입학처 대학 수시모집 업무 보조(단기 아르바이트) 모집 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172209&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-04",
+   "desc": "대학 수시모집 업무 보조(아르바이트)를 아래와 같이 모집합니다. 1.업무내용:대학 수시모집 입학전형업무 보조 등"
+  },
   {
    "title": "2026-2학기 인재양성원 정기 입실시험 공고",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172152&pageUnit=10&searchCnd=all&pageIndex=1",
@@ -395,38 +426,6 @@
    "foundAt": "2026-11-17",
    "thumb": "data/news/img/2e1f21355df97bb3.webp",
    "desc": "\"탄소중립과 에너지 전환에 쓰이는 '기체분리막' 기술을 보유한 코스닥 상장기업, 에어레인! 제품과 기술을 살펴보고 실제 기업 현장을 경험해 보세요.\""
-  },
-  {
-   "title": "「교양영어 선택이수제」 11월 신청 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171627&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-13",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-16",
-   "desc": "학생들의 자율적인 영어 학습을 장려하기 위한 「교양영어 선택이수제」 운영하오니 희망하는 학생들은 ′26. 11. 20.(금) 까지 학과사무실을 통해 신청하여 주시기 바랍니다."
-  },
-  {
-   "title": "2026학년도 동기 계절수업 2차 폐강 과목 및 2차(최종) 수강신청 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171624&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-13",
-   "kind": "학사",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-16",
-   "desc": "2026학년도 동기 계절수업 1차 등록금 납부 결과에 따른 2차 폐강 과목 및 2차(최종) 수강신청에 대하여 아래와 같이 알려드립니다."
-  },
-  {
-   "title": "2026학년도 동기 계절수업 다른 대학교 수학 안내(서원대)",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171623&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-13",
-   "kind": "학사",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-16",
-   "desc": "국내 대학간 학술교류 협정에 따라 2026학년도 동기 계절수업 서원 학점 교류 수학에 대하여 다음과 같이 안내하오니 수학을 희망하는 학생들은 기한 내 신청하여 주시기 바랍니다."
   }
  ]
 }

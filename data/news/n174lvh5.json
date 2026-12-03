@@ -1,7 +1,30 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "[예술미디어융합학과] 제3회 Art & Media Festival 개최 안내 (12.7.~12.8.)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278481&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-03",
+   "kind": "행사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/01b0ba8f8164a0d5.webp",
+   "desc": "예술미디어융합학과에서는 학부·대학원생들의 수업 성과를 전시하고 공유하는 「제3회 Art & Media Festival」을 개최합니다."
+  },
+  {
+   "title": "[안내] 간식행사 사전 접수자 수령 마감 및 현장 배부 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278488&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-03",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/0b8b573b5b14a8c2.webp",
+   "desc": "간식행사 사전 접수자 중 아직 간식을 수령하지 않은 학생은 금일 오후 4시까지 HALL 1855에 방문하여 수령해 주시기 바랍니다."
+  },
   {
    "title": "[교무처] 2026-2학기 기말고사 생성형 AI 윤리적 활용 및 부정행위 예방 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278452&article.offset=0&articleLimit=10",
@@ -402,27 +425,6 @@
    "src": "5d85d287",
    "foundAt": "2026-11-11",
    "desc": "2026학년도 동계 계절학기 사랑나누기는 본교연계 봉사활동과 자율선택 봉사활동으로 정상 운영됩니다."
-  },
-  {
-   "title": "[입학처] 재학생(학부) 설문조사 안내(스타벅스 기프티콘 제공)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277586&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-09",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-09",
-   "desc": "안녕하십니까. 가톨릭대학교 입학팀입니다. 우리 대학은 우수 학생의 선발과 인재 양성을 위하여 지속적인 노력을 기울이고 있습니다."
-  },
-  {
-   "title": "[교수학습개발원] '신임교원 리서치 콜로키엄' 6차, 7차 신청 안내(교원 대상)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277455&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-05",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/1c72b81b00f4fe3b.webp",
-   "desc": "안녕하세요 . 교수학습개발원에서 신임 교수님들의 연구 비전을 공유하며 학문적 교류를 나누고 소통하는 자리를 마련하였습니다 . 자유로운 분위기 속에서 연구 방향을 나누는 유익한 시간이 될 것입니다 . 많은 관심과…"
   }
  ]
 }

@@ -1,7 +1,38 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "[취업정보] [BGF리테일]2027 동계 채용연계형 인턴(~12.15.(화...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71209",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-04"
+  },
+  {
+   "title": "[취업정보] [경보제약] 신입/경력 수시 채용(~12.9.(수)까지)",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71208",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-04"
+  },
+  {
+   "title": "[취업정보] [중원엔지니어링㈜]본사 및 국내외 현장별 채용(~12.11.(...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71207",
+   "postedAt": "2026-12-03",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/29ca07de891956f1.webp"
+  },
   {
    "title": "[대학생활] 정보마루 휴관 및 서비스(대출·반납) 일시 중단 안내",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71203",
@@ -128,7 +159,8 @@
    "school": "전남대학교",
    "campus": "",
    "src": "b7347301",
-   "foundAt": "2026-12-03"
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/a40a608987269dff.webp"
   },
   {
    "title": "[취업정보] [대한적십자사]2027년도 제1차 혈액관리본부 전문직 등(간호...",
@@ -373,36 +405,6 @@
    "src": "b7347301",
    "foundAt": "2026-11-26",
    "thumb": "data/news/img/ab32fadb4e0766e5.webp"
-  },
-  {
-   "title": "[모집공고] [(사)한국메타교육협회] 2027년도 서부공감 위피스쿨 18기...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71120",
-   "postedAt": "2026-11-25",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/5811401927895edf.webp"
-  },
-  {
-   "title": "[학사안내] [Hyundai Digitech Inc.] 미국 인턴십 채용 공고",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71119",
-   "postedAt": "2026-11-25",
-   "kind": "학사",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-25"
-  },
-  {
-   "title": "[취업정보] [서연이화(Seoyon E-Hwa)] 미국 인턴십 채용 공고",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71118",
-   "postedAt": "2026-11-25",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-25"
   }
  ]
 }
