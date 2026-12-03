@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "학생지도 학교별 파일 색인 — 앱은 match-engine.js mapFileFor 로 자기 학교 파일을 바로 받는다. check-live.yml 이 이 색인의 파일을 확인한다.",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "schools": [
   {
    "school": "경희대학교",
