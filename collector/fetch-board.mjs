@@ -37,7 +37,7 @@ export async function fetchBoard(url, opts = {}) {
     if (ms < MIN_TRY_MS) { lastErr = lastErr || outOfTime(); break; }
     try {
       /* POST 목록 API(중앙대 BBSViewList2.do · 2026-10-01 정찰) — 본문이 있으면 폼 전송으로 보낸다. 머리말은 같다(학생 브라우저와 같은 UA). */
-      const init = { method: opts.method || (opts.body ? 'POST' : 'GET'), redirect: 'follow', headers: opts.body ? { ...headers, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' } : headers, signal: AbortSignal.timeout(ms) };
+      const init = { method: opts.method || (opts.body ? 'POST' : 'GET'), redirect: opts.redirect || 'follow', headers: opts.body ? { ...headers, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' } : headers, signal: AbortSignal.timeout(ms) };
       if (opts.body) init.body = opts.body;
       return await fetch(url, init);
     } catch (e) {
