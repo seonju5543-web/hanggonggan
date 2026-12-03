@@ -5184,7 +5184,7 @@
    "expiredAt": "2026-11-19"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2704378001",
    "org": "청로장학재단",
    "name": "장학생",
@@ -5194,7 +5194,9 @@
    "cards": 4,
    "dir": "insta/pub/2704378001",
    "at": "2026-11-17",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-04"
   },
   {
    "status": "expired",
