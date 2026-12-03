@@ -1,7 +1,58 @@
 {
  "school": "충남대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "충남대-국립공주대 통합신청서(안) 제출 관련 2차 의견수렴 결과 안내",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516569&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "postedAt": "2026-12-03",
+   "school": "충남대학교",
+   "campus": "",
+   "src": "fb93d66a",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "2026학년도 제3회 CTL 전참시(전지적 참여자 시점) 개최 안내",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516555&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "postedAt": "2026-12-02",
+   "kind": "행사",
+   "school": "충남대학교",
+   "campus": "",
+   "src": "fb93d66a",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/78bd0e92dab63d64.webp",
+   "desc": "1. 참여대상: 충남대학교 학부 재학생(개인 혹은 4인 이하로 구성된 팀)"
+  },
+  {
+   "title": "2026학년도 동계방학 중 국립공주대학교 공주캠퍼스 학생생활관 입실신청 안내",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516553&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "postedAt": "2026-12-02",
+   "kind": "생활",
+   "school": "충남대학교",
+   "campus": "",
+   "src": "fb93d66a",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[기간 연장] 2026년 충남대학교 진로취업 서비스 향상을 위한 실태조사 안내",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516548&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "postedAt": "2026-12-02",
+   "school": "충남대학교",
+   "campus": "",
+   "src": "fb93d66a",
+   "foundAt": "2026-12-03",
+   "desc": "1. 기간: ~ 2026.12. 6.(일) 까지 2. 대상: 본교 재학생 및 졸업생"
+  },
+  {
+   "title": "공공연대노동조합 교섭요구 사실의 공고",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516546&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "postedAt": "2026-12-02",
+   "kind": "행사",
+   "school": "충남대학교",
+   "campus": "",
+   "src": "fb93d66a",
+   "foundAt": "2026-12-03"
+  },
   {
    "title": "2026년 112월 인재개발원 진로·취업 프로그램 안내",
    "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516499&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
@@ -90,8 +141,7 @@
    "campus": "",
    "src": "fb93d66a",
    "foundAt": "2026-11-09",
-   "desc": "1. 기간: 2026. 11. 9.(월)~11. 29.(일) 2. 대상: 본교 재학생 및 졸업생",
-   "thumb": "data/news/img/1dc78e8eede56b68.webp"
+   "desc": "1. 기간: 2026. 11. 9.(월)~11. 29.(일) 2. 대상: 본교 재학생 및 졸업생"
   },
   {
    "title": "「찾아가는 외투기업 권역별 채용상담회·설명회(충북권)」안내",
@@ -156,27 +206,6 @@
    "src": "fb93d66a",
    "foundAt": "2026-11-03",
    "thumb": "data/news/img/01076c1840d45c68.webp"
-  },
-  {
-   "title": "2026년 DSC공유대학 글로벌 PBL 프로그램 안내",
-   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516069&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
-   "postedAt": "2026-11-02",
-   "school": "충남대학교",
-   "campus": "",
-   "src": "fb93d66a",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/c88eb0b6a4eb5e57.webp",
-   "desc": "2. 목 적: 글로벌 미래모빌리티 분야 및 바이오헬스 분야의 선진기술 견학을 통한 문제해결역량 향상"
-  },
-  {
-   "title": "[육성] 2026학년도 CRC(CNU Readers Club) 프로그램 3기 안내",
-   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516061&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
-   "postedAt": "2026-11-02",
-   "school": "충남대학교",
-   "campus": "",
-   "src": "fb93d66a",
-   "foundAt": "2026-11-02",
-   "desc": "1. 주요내용: 독서모임 활동 수행 프로그램 2. 참여대상: 충남대학교 학부 재학생 3~6명으로 구성된 팀 ※충남대학교 장학금 지급 기준에 맞지 않는 학생은 참여 불가(휴학생, 졸업유예생, 수업연한 초과자)"
   }
  ]
 }

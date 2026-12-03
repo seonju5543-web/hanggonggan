@@ -1,7 +1,39 @@
 {
  "school": "부산대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "[한국원자력연구원] 2027년도 중성자 산란/영상 기초 이러닝 교육 과정 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512621",
+   "postedAt": "2026-12-03",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-03",
+   "desc": "한국원자력연구원 원자력교육센터에서는 '2027년도 중성자 산란/영상 기초 이러닝 교육 과정'을 진행하오니 학생 분들의 많은 관심과 참여 바랍니다. 자세한 내용은 첨부 파일을 참고하시기 바랍니다."
+  },
+  {
+   "title": "2027학년도 국제학부 복수전공(GSP) 모집(12/11일까지) 2027 Glo...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512617",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/b58c07d0765ae8fa.webp"
+  },
+  {
+   "title": "2027학년도 편입학 전형 아르바이트생 모집 공고",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512608",
+   "postedAt": "2026-12-02",
+   "kind": "채용",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-03",
+   "desc": "부산대학교 입학처에서 2027 학년도 편입학 전형 업무를 지원할 아르바이트생을 모집하고자 합니다 . 아래 내용을 참고하여 많은 지원 바랍니다 ."
+  },
   {
    "title": "[부산대소식 12월호] 동남권 산업혁신 이끌 「전략산업AX융합연구원」 출범…조주...",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512599",
@@ -400,38 +432,6 @@
    "campus": "",
    "src": "2d0d4013",
    "foundAt": "2026-11-23"
-  },
-  {
-   "title": "[언어교육원] 2026학년도 겨울학기 대학원 학위청구 외국어시험 (영어) 대체강...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512377",
-   "postedAt": "2026-11-23",
-   "kind": "학사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-23"
-  },
-  {
-   "title": "[빛의위원회] 「빛의 혁명 2주년 기념행사」 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512372",
-   "postedAt": "2026-11-23",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-23",
-   "desc": "빛의 혁명의 역사적·민주적 가치를 국민과 함께 기리고 국민 화합의 계기를 마련하기 위하여 「빛의 혁명 2주년 기념행사」를 2026.12.3. (목) 17:00에 서울 국회 앞(국해대로 일원)에서 개최할 예정이니…",
-   "thumb": "data/news/img/61983243d69b4cad.webp"
-  },
-  {
-   "title": "[2027 충청권 하계세계대학경기대회 조직위원회] 「2027 충청 유니버시아드대...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512369",
-   "postedAt": "2026-11-23",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/f4a651c1efedb889.webp",
-   "desc": "전 세계 대학생들의 스포츠 축제인 「2027 충청 유니버시아드 대회」의 성공적인 개최를 위해 대회의 상징인 성화를 국민과 함께 나누는 의미 있는 성화봉송 행사를 기획하고 있으니 학생 분들의 많은 관심과 참여…"
   }
  ]
 }

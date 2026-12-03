@@ -36,8 +36,34 @@ export async function actPostersGate(eq) {
     P.posterCandidates(n1, html, 'https://x.ac.kr/b/1').map((c) => c.url), ['https://x.ac.kr/f/3.jpg', 'https://x.ac.kr/up/poster1.png']);
 
   const robotSrc = fs.readFileSync(new URL('../collector/act-posters.mjs', import.meta.url), 'utf8');
-  eq('robots.txt — 글 화면은 열기 앞에, 그림은 받기 앞에 묻는다(학교 사이트의 글도 — 활동 출처는 어디서나 묻는다 · collector/robots.mjs)',
-    [/if \(!\(await robotsAllows\(n\.url\)\)\) return \{ none: [^}]+\};\s+let page;\s+try \{ page = await pageText\(n\.url\)/.test(robotSrc), /if \(!\(await robotsAllows\(c\.url\)\)\) \{[^}]+continue; \}\s+fetched \+= 1;\s+let got;\s+try \{ got = await getImage\(c\.url/.test(robotSrc), /needsRobots/.test(robotSrc)], [true, true, false]);
+  /* robots.txt (2026-12-02 개발자 결정) — 학교 게시판 글의 그 학교 사이트 주소는 학교 게시판 규칙(묻지 않는다) · 그 밖은 묻는다 · 스위치가 school-own 이 아니면 다 묻는다 */
+  eq('사이트(등록 도메인) — 학교 하위 주소는 한 사이트 · ac.kr·go.kr 은 셋째 칸까지 · .edu 는 둘째 칸까지 · 포트·대문자는 맞춘다',
+    [P.siteOf('dep.hufs.ac.kr'), P.siteOf('www.hufs.ac.kr'), P.siteOf('www.skku.edu'), P.siteOf('youth.gg.go.kr'), P.siteOf('Kangwon.ac.kr:443'), P.siteOf('')], ['hufs.ac.kr', 'hufs.ac.kr', 'skku.edu', 'gg.go.kr', 'kangwon.ac.kr', '']);
+  const SITES = P.schoolSitesFrom({ schools: { schools: [{ school: '성균관대학교', boardUrl: 'https://www.skku.edu/skku/n.do' }], parked: [] },
+    sources: { sources: [{ school: '한국외국어대학교', boardUrl: 'https://dep.hufs.ac.kr/student/12767/subview.do' }, { school: '', boardUrl: 'https://youth.gg.go.kr/x' }] },
+    targets: { targets: [{ school: '가톨릭대학교', candidates: ['https://www.catholic.ac.kr/ko/campuslife/notice_outside.do'] }], parked: [{ school: '강원대학교', candidates: ['https://kangwon.ac.kr/ko/bbs/719/list.do'] }] } });
+  eq('학교마다 그 학교 게시판이 있는 사이트 — 수집 설정 셋(쉬는 게시판 포함)에서 · 학교 없는 출처는 넣지 않는다',
+    [[...SITES.keys()].sort(), [...(SITES.get('한국외국어대학교') || [])]], [['가톨릭대학교', '강원대학교', '성균관대학교', '한국외국어대학교'], ['hufs.ac.kr']]);
+  const SK = { school: '한국외국어대학교', url: 'https://dep.hufs.ac.kr/bbs/student/2436/1/artclView.do' };
+  const ask = (n, u, mode = 'school-own', sites = SITES) => P.askRobots(n, u, mode, sites);
+  eq('robots.txt 를 묻는가 — 학교 글의 같은 주소(글 화면·본문 그림)는 안 묻는다 · 학교 글에 붙은 바깥 그림·같은 학교의 다른 하위 주소·공공·재단 글·이상한 주소는 묻는다',
+    [ask(SK, SK.url), ask(SK, 'https://dep.hufs.ac.kr/_attach/a.png'), ask(SK, 'https://cdn.example.com/a.png'), ask(SK, 'https://www.hufs.ac.kr/a.png'),
+      ask({ school: '', url: 'https://youth.gg.go.kr/x' }, 'https://youth.gg.go.kr/x'), ask({ host: '청년재단', url: 'https://a.or.kr/1' }, 'https://a.or.kr/1'), ask(SK, 'javascript:x')],
+    [false, false, true, true, true, true, true]);
+  eq('  🔴 학교 글이어도 그 학교 게시판 사이트가 아닌 곳(학교 게시판에 걸린 바깥 공모전 주소 · 다른 학교 사이트)은 묻는다 · 학교 사이트 표가 없으면 묻는다',
+    [ask({ school: '한국외국어대학교', url: 'https://contest.or.kr/a' }, 'https://contest.or.kr/a'), ask({ school: '한국외국어대학교', url: 'https://www.skku.edu/x' }, 'https://www.skku.edu/x'), ask({ school: '모르는대학교', url: 'https://x.ac.kr/1' }, 'https://x.ac.kr/1'), P.askRobots(SK, SK.url)],
+    [true, true, true, true]);
+  eq('  되돌리기 스위치 — posterRobots 가 없거나 school-own 이면 학교 규칙 · all 은 물론 잘못 적은 값(ALL·true)도 모두 묻는다(안전한 쪽)',
+    [P.robotsMode({}), P.robotsMode({ posterRobots: 'school-own' }), P.robotsMode({ posterRobots: 'all' }), P.robotsMode({ posterRobots: 'ALL' }), P.robotsMode({ posterRobots: true }), ask(SK, SK.url, 'all'), ask(SK, SK.url, 'ALL')],
+    ['school-own', 'school-own', 'all', 'all', 'all', true, true]);
+  eq('  로봇이 그 판정을 네 자리에서 쓴다 — 글 화면을 열기 앞 · 넘어간 다른 사이트(글 화면) · 그림을 받기 앞 · 넘어간 다른 사이트(그림) · 묻지 않고 받은 포스터는 noRobots 로 적는다 · 스위치·학교 사이트 표는 설정에서',
+    [/const pageExempt = !askRobots\(n, n\.url, ROBOTS_MODE, SCHOOL_SITES\);\s+if \(!pageExempt && !\(await robotsAllows\(n\.url\)\)\) return \{ none: [^}]+\};\s+let page;\s+try \{ page = await pageText\(n\.url\)/.test(robotSrc),
+      /if \(hostOf\(page\.url\) !== hostOf\(n\.url\) && !\(await robotsAllows\(page\.url\)\)\) return \{ none:/.test(robotSrc),
+      /const imgExempt = !askRobots\(n, c\.url, ROBOTS_MODE, SCHOOL_SITES\);\s+if \(!imgExempt && !\(await robotsAllows\(c\.url\)\)\) \{[^}]+continue; \}\s+fetched \+= 1;\s+let got;\s+try \{ got = await getImage\(c\.url/.test(robotSrc),
+      /const landedOther = hostOf\(got\.landed\) !== hostOf\(c\.url\);\s+const landedExempt = landedOther && !askRobots\(n, got\.landed, ROBOTS_MODE, SCHOOL_SITES\);\s+if \(landedOther && !landedExempt && !\(await robotsAllows\(got\.landed\)\)\)/.test(robotSrc),
+      /noRobots: pageExempt \|\| imgExempt \|\| landedExempt/.test(robotSrc),
+      /const ROBOTS_MODE = robotsMode\(cfg\);\s+const SCHOOL_SITES = schoolSitesFrom\(/.test(robotSrc), /T\.retryTitleMisses\(ledger\);/.test(robotSrc)],
+    [true, true, true, true, true, true, true]);
 
   /* 틀린 포스터를 막는 세 겹 — 주소(세션 꼬리 떼고) · 같은 파일 · 드러난 뒤 되돌리기 */
   const T = await import('../collector/news-thumb.mjs');
@@ -55,6 +81,13 @@ export async function actPostersGate(eq) {
     eq('🔴 주소가 달라도 줄인 파일이 같으면 공통 그림으로 적고 막는다(같은 사이트) · 다른 사이트의 같은 포스터는 괜찮다(같은 공모전을 여러 학교가 올린다)',
       [P.fileVerdict(L2, 'x.ac.kr', 'pb', file), T.isCommonFile(L2, 'x.ac.kr', file), P.fileVerdict(L2, 'x.ac.kr', 'pc', file), P.fileVerdict(L2, 'y.or.kr', 'po', file), P.fileVerdict(L2, 'x.ac.kr', 'pa', `data/act-posters/${'8'.repeat(16)}.webp`)], ['common', true, 'common', 'ok', 'ok']);
     eq('  실패는 횟수를 센다(세 번까지 다시) · 통째로 보일 그림은 whole', [(P.recordResult(L2, O, { err: 'x' }, '2026-12-02'), P.recordResult(L2, O, { err: 'x' }, '2026-12-03'), L2.posts.po.tries), (P.recordResult(L2, O, { file, src: 's', whole: true }, '2026-12-04'), L2.posts.po.whole)], [2, true]);
+    const L4 = T.emptyLedger(); P.recordResult(L4, A, { file, src: 's', noRobots: true }, '2026-12-01');
+    P.recordResult(L4, A, { err: '받기 실패 (TimeoutError)' }, '2026-12-02');
+    const kept = { ...L4.posts.pa };
+    P.recordResult(L4, A, { none: '포스터로 쓸 그림 없음' }, '2026-12-03');
+    eq('🔴 받아 둔 포스터의 다시 보기가 잠깐 실패하면 포스터를 지우지 않는다(다시 보기 날·횟수만 적는다) · 다시 본 결과가 「없음」이면 그때 내린다 · 묻지 않고 받은 포스터는 noRobots',
+      [kept.file, kept.noRobots, kept.recheckAt, kept.recheckTries, P.buildIndex([A], { posts: { pa: kept }, srcSeen: {}, commonFiles: {} }, { today: '2026-12-02' }), L4.posts.pa.file, L4.posts.pa.none],
+      [file, true, '2026-12-02', 1, { pa: { f: file } }, undefined, '포스터로 쓸 그림 없음']);
     /* 장부 다듬기 — 마감된 글이 본 그림도 장부에 남은 동안(60일)은 센다 */
     const L3 = T.emptyLedger(); L3.posts = { old: { at: '2026-11-20', school: 'x.ac.kr', none: '없음' }, gone: { at: '2026-09-01', school: 'x.ac.kr', none: '없음' }, now: { at: '2026-12-02', school: 'x.ac.kr', none: '없음' } };
     L3.srcSeen = { 'x.ac.kr': { 'https://x.ac.kr/common/big.png': ['old'], 'https://x.ac.kr/gone.png': ['gone'], 'https://x.ac.kr/now.png': ['now'] } };
@@ -65,7 +98,7 @@ export async function actPostersGate(eq) {
   eq('글 주소가 다른 화면으로 넘어갔나 — 길(pathname)이 달라졌을 때만(http→https·끝 빗금·주소 꼬리는 같은 화면)',
     [P.wentElsewhere('http://x.ac.kr/b/view.do?no=1', 'https://x.ac.kr/b/view.do?no=1&page=2'), P.wentElsewhere('https://x.ac.kr/b/1', 'https://x.ac.kr/b/1/'), P.wentElsewhere('https://x.ac.kr/b/view.do?no=1', 'https://x.ac.kr/login.do'), P.wentElsewhere('https://x.ac.kr/b/view.do?no=1', 'https://x.ac.kr/b/list.do')], [false, false, true, true]);
   eq('  로봇이 그 판정들을 실제로 쓴다 — 넘어간 화면은 실패(다음에 다시) · 글자뿐인 문서 그림·QR 은 포스터가 아니다 · 크기가 되는 그림만 센다(MAX_CANDS) · 받는 수 상한(MAX_FETCH)',
-    [/if \(wentElsewhere\(url, res\.url \|\| url\)\) return \{ err:/.test(robotSrc), /T\.looksLikeTextPage\(mono\)/.test(robotSrc) && /T\.looksLikeQr\(mono\)/.test(robotSrc), /if \(got\.problem\) \{[^\n]+continue; \}\s+tried \+= 1;/.test(robotSrc), /tried >= MAX_CANDS \|\| fetched >= MAX_FETCH \|\| ctx\.dead/.test(robotSrc), /fileVerdict\(ledger, host, n\.id, rel\) !== 'ok'/.test(robotSrc), /const revoked = recordResult\(ledger, n, out, today\);/.test(robotSrc), /prunePosterLedger\(ledger, new Set\(items\.filter/.test(robotSrc)],
+    [/if \(wentElsewhere\(url, res\.url \|\| url\)\) return \{ err:/.test(robotSrc), /T\.looksLikeTextPage\(mono\)/.test(robotSrc) && /T\.looksLikeQr\(mono\)/.test(robotSrc), /if \(got\.problem\) \{[^\n]+continue; \}\s+(?:\/\*[^\n]*\*\/\s+)?const landedOther[\s\S]{0,400}?continue; \}\s+tried \+= 1;/.test(robotSrc), /tried >= MAX_CANDS \|\| fetched >= MAX_FETCH \|\| ctx\.dead/.test(robotSrc), /fileVerdict\(ledger, host, n\.id, rel\) !== 'ok'/.test(robotSrc), /const revoked = recordResult\(ledger, n, out, today\);/.test(robotSrc), /prunePosterLedger\(ledger, new Set\(items\.filter/.test(robotSrc)],
     [true, true, true, true, true, true, true]);
 
   /* 열어 볼 글 */
@@ -96,16 +129,24 @@ export async function actPostersGate(eq) {
   eq('  빼 달라는 글(noPoster)은 열지 않는다 · 한 실행의 상한(max)', [q({ noPoster: new Set(['d']) }), q({ max: 1 })], [['a', 'j'], ['d']]);
   eq('  🔴 고르는 규칙 판(RULES_V)이 옛것인 결과는 다시 찾는다(소급)',
     P.planQueue(items, { posts: { f: { ...led.posts.f, v: P.RULES_V - 1 } } }, { today }).some((n) => n.id === 'f'), true);
+  eq('  🔴 옛 판의 받은 포스터도 다시 볼 차례에 넣되 지우지 않는다 — 다시 볼 때까지 색인에 그대로 나간다(한 실행 상한에 못 든 글의 포스터가 빠지지 않게 · 리뷰 12-02)',
+    [P.planQueue(items, { posts: { e: { ...led.posts.e, v: P.RULES_V - 1 } } }, { today }).some((n) => n.id === 'e'),
+      P.buildIndex(items, { posts: { e: { ...led.posts.e, v: P.RULES_V - 1 } }, srcSeen: {}, commonFiles: {} }, { today }), /if \(\(e\.v \?\? 1\) < RULES_V\) delete/.test(robotSrc)],
+    [true, { e: { f: F('e') } }, false]);
+  eq('  받아 둔 포스터의 다시 보기가 실패했으면 하루 쉬고 · 세 번 실패하면 더 안 본다(받아 둔 포스터는 그대로)',
+    ['2026-12-02', '2026-11-30'].map((at) => P.planQueue(items, { posts: { e: { ...led.posts.e, v: P.RULES_V - 1, recheckAt: at, recheckTries: 1 } } }, { today }).some((n) => n.id === 'e'))
+      .concat(P.planQueue(items, { posts: { e: { ...led.posts.e, v: P.RULES_V - 1, recheckAt: '2026-11-20', recheckTries: 3 } } }, { today }).some((n) => n.id === 'e')),
+    [false, true, false]);
 
   /* 앱이 받는 색인 */
   const led2 = { posts: {
-    a: { at: today, school: 'x.ac.kr', file: F('a'), v: 1 },
-    b: { at: today, school: 'x.ac.kr', file: F('b'), v: 1 },                    // 마감 지난 글
-    c: { at: today, school: 'x.ac.kr', file: F('c'), v: 1 },                    // 숨긴 글
-    d: { at: today, school: 'x.ac.kr', file: F('d'), whole: true, v: 1 },
-    e: { at: today, school: 'x.ac.kr', file: 'https://evil.example/x.webp', v: 1 },   // 로봇 꼴이 아닌 값
-    f: { at: today, school: 'x.ac.kr', file: F('f'), v: 1 },                    // 공통 그림으로 드러난 파일
-    g: { at: today, school: 'x.ac.kr', none: '없음', v: 1 },
+    a: { at: today, school: 'x.ac.kr', file: F('a'), v: P.RULES_V },
+    b: { at: today, school: 'x.ac.kr', file: F('b'), v: P.RULES_V },                    // 마감 지난 글
+    c: { at: today, school: 'x.ac.kr', file: F('c'), v: P.RULES_V },                    // 숨긴 글
+    d: { at: today, school: 'x.ac.kr', file: F('d'), whole: true, v: P.RULES_V },
+    e: { at: today, school: 'x.ac.kr', file: 'https://evil.example/x.webp', v: P.RULES_V },   // 로봇 꼴이 아닌 값
+    f: { at: today, school: 'x.ac.kr', file: F('f'), v: P.RULES_V },                    // 공통 그림으로 드러난 파일
+    g: { at: today, school: 'x.ac.kr', none: '없음', v: P.RULES_V },
   }, srcSeen: {}, commonFiles: { 'x.ac.kr': [F('f')] } };
   eq('색인 — 마감 전·안 숨긴 글의 로봇 그림만 · 통째로 보일 그림은 whole · 공통 그림·바깥 주소·없는 글은 없다',
     P.buildIndex(items, led2, { today }), { a: { f: F('a') }, d: { f: F('d'), whole: true } });
@@ -139,6 +180,18 @@ export async function actPostersGate(eq) {
     eq('  🔴 활동 파일이 깨졌거나 비었으면 빨갛게 끝나고(경보) 색인·그림은 그대로다',
       [codeBroken, codeEmpty, fs.readFileSync(path.join(dir, 'data/act-posters.json'), 'utf8') === keepIdx, fs.readdirSync(path.join(dir, 'data/act-posters'))], [1, 1, true, [path.basename(F('a'))]]);
     fs.writeFileSync(path.join(dir, 'data/activities.json'), actRaw);
+    /* 되돌리기 스위치 — posterRobots 가 school-own 이 아니면(all · 잘못 적은 값) robots.txt 를 묻지 않고 받았던 포스터(noRobots)는 그 실행에서 내린다 · 리포트에 스위치 상태 */
+    const ledNow = JSON.parse(fs.readFileSync(path.join(dir, 'collector/act-posters.json'), 'utf8'));
+    ledNow.posts.a = { ...ledNow.posts.a, noRobots: true };
+    fs.writeFileSync(path.join(dir, 'collector/act-posters.json'), JSON.stringify(ledNow));
+    const reportNow = () => fs.readFileSync(path.join(dir, 'collector/act-posters-report.md'), 'utf8');
+    run();
+    const keptSchool = [JSON.parse(fs.readFileSync(path.join(dir, 'data/act-posters.json'), 'utf8')).posters, /robots\.txt: 학교 게시판 글의 그 학교 사이트는 묻지 않음/.test(reportNow())];
+    fs.writeFileSync(path.join(dir, 'collector/activity-config.json'), JSON.stringify({ posterRobots: 'ALL' }));
+    run();
+    eq('  되돌리기 스위치 — 학교 규칙(기본)에선 묻지 않고 받은 포스터도 그대로 · posterRobots 를 잘못 적은 값(ALL)이라도 「모두 묻기」로 보고 그 포스터를 그 실행에서 내린다 · 리포트에 스위치 상태',
+      [keptSchool, JSON.parse(fs.readFileSync(path.join(dir, 'data/act-posters.json'), 'utf8')).posters, 'a' in JSON.parse(fs.readFileSync(path.join(dir, 'collector/act-posters.json'), 'utf8')).posts, /robots\.txt: 모든 주소에서 묻는다/.test(reportNow()), /묻지 않고 받았던 포스터 1건을 내리고 다시 봄/.test(reportNow())],
+      [[{ a: { f: F('a') } }, true], {}, false, true, true]);
     fs.writeFileSync(path.join(dir, 'collector/activity-config.json'), JSON.stringify({ posters: 'off' }));
     run();
     eq('  전체 끄기(activity-config posters: "off") — 색인을 비우고 그림을 전부 지운다',

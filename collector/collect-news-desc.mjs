@@ -52,6 +52,7 @@ const titlesOf = new Map();
 for (const d of docs) { const ts = d.doc.items.map((n) => n && n.title).filter(Boolean); for (const n of d.doc.items) titlesOf.set(n, ts); }
 const ledger = Object.assign({ posts: {} }, readJson(LEDGER_PATH, {}));
 ledger.posts ||= {};
+T.retryTitleMisses(ledger);   // 제목 대조 판이 오르면 「제목이 없음」으로 멈춘 글을 한 번 다시(news-thumb TITLE_CHECK_V · 2026-12-02 꺾쇠 제목)
 
 /* ① 볼 글 — 장부에 없거나, 옛 판 규칙으로 뜬 것(한 번), 잠깐 실패해 하루 지난 것(세 번까지) */
 const want = items.filter((n) => {

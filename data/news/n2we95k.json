@@ -1,7 +1,32 @@
 {
  "school": "동국대학교 WISE캠퍼스",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "2026년 대학도서관 이용자 만족도 조사 참여 안내(~12/27)",
+   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521440",
+   "postedAt": "2026-12-03",
+   "postId": "521440",
+   "kind": "생활",
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "src": "b8e598c1",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/0b7cec81698db918.webp",
+   "desc": "※ 이미지를 클릭하시면 만족도조사에 참여하실 수 있습니다. 많은 참여와 관심 부탁드립니다."
+  },
+  {
+   "title": "[정각원] 전 동국인 *종강 아침예불* 봉행 안내",
+   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521439",
+   "postedAt": "2026-12-02",
+   "postId": "521439",
+   "kind": "학사",
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "src": "b8e598c1",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/f3a6f91faada8f0e.webp"
+  },
   {
    "title": "nDRIMS, 포탈 등 주요 정보시스템 다중인증(2단계 인증) 시행 안내[2026.12.21(월)부터]",
    "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521413",
@@ -281,29 +306,6 @@
    "src": "b8e598c1",
    "foundAt": "2026-11-08",
    "desc": "이에 학사행정정보시스템(nDRIMS)에 대한 비정상적인 해외 접근 및 사이버 공격을 예방하고, 학생 및 교직원의 개인정보와 학사정보를 안전하게 보호하기 위해 해외 IP 접속 차단 정책을 시행합니다."
-  },
-  {
-   "title": "[혁신] 2026-2학기 마음건강교육 수강생 모집",
-   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521051",
-   "postedAt": "2026-11-02",
-   "postId": "521051",
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "src": "b8e598c1",
-   "foundAt": "2026-11-02",
-   "desc": "학생상담센터에서 마음건강교육 수강생을 모집합니다. 공감부터 연애, 불안과 ADHD, 사랑까지! 나를 이해하고 건강한 관계를 만들어 가는 데 도움이 되는 네 가지 강의를 준비했습니다."
-  },
-  {
-   "title": "[혁신] 대학혁신지원사업 홍보부스 만족도조사 이벤트 11/10-11/11 '빼빼로 받아가세요'",
-   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521048",
-   "postedAt": "2026-11-02",
-   "postId": "521048",
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "src": "b8e598c1",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/adda6c950ce328ac.webp",
-   "desc": "대학혁신지원사업 만족도 조사 이벤트를 진행합니다 현장에서 구글폼 만족도조사 이벤트 참여하시면 빼빼로를 드립니다 -참여기간: 11/10(화) ~ 11/11(수) -참여장소: 원효관 블루포트 앞 -운영시간:…"
   }
  ]
 }

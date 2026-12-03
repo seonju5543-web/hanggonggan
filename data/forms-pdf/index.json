@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-03",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -47,18 +47,6 @@
     "at": "2026-11-19"
    }
   ],
-  "auto-oarticleno160317nocat501": [
-   {
-    "file": "auto-oarticleno160317nocat501/1-신용카드수수료장학금_신청서_및_사유서_양식_.pdf",
-    "name": "신용카드수수료장학금 신청서 및 사유서(양식).hwp",
-    "pages": 2,
-    "bytes": 100521,
-    "srcBytes": 87552,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-14"
-   }
-  ],
   "auto-skor478126731artclviewdo": [
    {
     "file": "auto-skor478126731artclviewdo/1-사회봉사활동_자기소개서-이오순장학재단_2027-1_.pdf",
@@ -102,18 +90,6 @@
     "pages": 7,
     "bytes": 288494,
     "srcBytes": 59392,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-17"
-   }
-  ],
-  "act-0i53ule": [
-   {
-    "file": "act-0i53ule/1-2026학년도_Airbus_101_참가_지원서.pdf",
-    "name": "2026학년도 Airbus 101 참가 지원서.hwp",
-    "pages": 1,
-    "bytes": 102585,
-    "srcBytes": 107008,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-17"
@@ -437,18 +413,6 @@
     "at": "2026-11-26"
    }
   ],
-  "auto-ent2431273181artclviewdo": [
-   {
-    "file": "auto-ent2431273181artclviewdo/1-_서식_2026학년도_2학기_동계방학_국가근로장학생_지원서.pdf",
-    "name": "(서식)2026학년도 2학기(동계방학) 국가근로장학생 지원서.hwp",
-    "pages": 1,
-    "bytes": 48842,
-    "srcBytes": 28672,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-27"
-   }
-  ],
   "auto-jong659274854artclviewdo": [
    {
     "file": "auto-jong659274854artclviewdo/1-2026년_2학기_학생복지처_특별장학금_학업계획서.pdf",
@@ -483,18 +447,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-27"
-   }
-  ],
-  "auto-jukr145237540artclviewdo": [
-   {
-    "file": "auto-jukr145237540artclviewdo/1-2026-동계방학_교내근로_지원서.pdf",
-    "name": "2026-동계방학 교내근로 지원서.hwp",
-    "pages": 2,
-    "bytes": 97018,
-    "srcBytes": 60928,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-28"
    }
   ],
   "auto-15nttno171952searchctgry": [
@@ -588,6 +540,118 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-01"
    }
+  ],
+  "auto-sknou51823883artclviewdo": [
+   {
+    "file": "auto-sknou51823883artclviewdo/1-붙임1_국가근로장학생_지원서_지원자_성명_.pdf",
+    "name": "붙임1 국가근로장학생 지원서(지원자 성명).hwp",
+    "pages": 2,
+    "bytes": 103839,
+    "srcBytes": 115200,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   },
+   {
+    "file": "auto-sknou51823883artclviewdo/2-붙임2_개인정보_수집_이용_및_제공_조회_동의서_지원자_성명_.pdf",
+    "name": "붙임2 개인정보 수집·이용 및 제공·조회 동의서(지원자 성명).hwp",
+    "pages": 1,
+    "bytes": 85294,
+    "srcBytes": 53760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-oardid323693menuno200318": [
+   {
+    "file": "auto-oardid323693menuno200318/1-2026-2학기_스타트업_장학_신청서.pdf",
+    "name": "2026-2학기 스타트업 장학 신청서.hwp",
+    "pages": 2,
+    "bytes": 152818,
+    "srcBytes": 61952,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-krbbskr846315artclviewdo": [
+   {
+    "file": "auto-krbbskr846315artclviewdo/1-개인정보_수집.이용_및_제3자_제공_동의서.pdf",
+    "name": "개인정보 수집.이용 및 제3자 제공 동의서.pdf",
+    "pages": 2,
+    "bytes": 97693,
+    "srcBytes": 97693,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-krbbskr846310artclviewdo": [
+   {
+    "file": "auto-krbbskr846310artclviewdo/1-2._워드_서부공감_위피스쿨_18기_멘토_모집_지원서.pdf",
+    "name": "2. (워드) 서부공감 위피스쿨 18기 멘토 모집 지원서.docx",
+    "pages": 4,
+    "bytes": 310819,
+    "srcBytes": 55009,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   },
+   {
+    "file": "auto-krbbskr846310artclviewdo/2-2._한글_서부공감_위피스쿨_18기_멘토_모집_지원서.pdf",
+    "name": "2. (한글) 서부공감 위피스쿨 18기 멘토 모집 지원서.hwp",
+    "pages": 5,
+    "bytes": 309117,
+    "srcBytes": 108032,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   },
+   {
+    "file": "auto-krbbskr846310artclviewdo/4-3._한글_개인_정보_수집_이용_제공_조회_동의서.pdf",
+    "name": "3. (한글) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.hwp",
+    "pages": 3,
+    "bytes": 263330,
+    "srcBytes": 114688,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-17tqmmg": [
+   {
+    "file": "act-17tqmmg/1-2026_학생성공멘토링_참여사례_공모전_참가신청서_안내자료포함_.pdf",
+    "name": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
+    "pages": 3,
+    "bytes": 173124,
+    "srcBytes": 33404,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-0n8w45a": [
+   {
+    "file": "act-0n8w45a/1-_양식_2026학년도_동계방학_HUFS_사회봉사단_프로그램_계획서.pdf",
+    "name": "[양식] 2026학년도 동계방학 HUFS 사회봉사단 프로그램 계획서.hwp",
+    "pages": 1,
+    "bytes": 77158,
+    "srcBytes": 47616,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   },
+   {
+    "file": "act-0n8w45a/2-_양식_개인정보_수집_이용_동의서.pdf",
+    "name": "[양식] 개인정보 수집·이용 동의서.hwp",
+    "pages": 1,
+    "bytes": 69433,
+    "srcBytes": 48640,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-03"
+   }
   ]
  },
  "roles": {
@@ -645,6 +709,12 @@
    "fonts": "ko-nanum-1",
    "verdict": "broken",
    "at": "2026-12-02"
+  },
+  "auto-krbbskr846310artclviewdo|3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx": {
+   "srcBytes": 152182,
+   "fonts": "ko-nanum-1",
+   "verdict": "broken",
+   "at": "2026-12-03"
   }
  }
 }

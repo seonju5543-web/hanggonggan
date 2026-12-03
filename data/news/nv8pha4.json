@@ -1,7 +1,49 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "[세종앵커사업단][평생교육원] (교육생 모집) 세종평생교육대학협의체와 함께하는 대학별 AI 실무 교육",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161098&noCat=32",
+   "postedAt": "2026-12-02",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/f9ad97d4bcf89357.webp",
+   "desc": "홍익대학교 세종캠퍼스 · 고려대학교 세종캠퍼스 · 한국영상대학교 3개 대학이 공동으로 기획한 미래전략산업(AI) 교육을 시민 여러분께 특강 형태로 제공합니다."
+  },
+  {
+   "title": "2026학년도 동계계절학기 학점교류 학생 학번조회 안내(안)",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161084&noCat=500",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-03",
+   "desc": "2026학년도 동계계절학기에 홍익대학교 학점교류를 신청한 교류대학 소속 학생의 학번조회 방법을 아래와 같이 안내합니다."
+  },
+  {
+   "title": "홍익대학교 영자신문사 Tidings에서 신입기자를 모집합니다!",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161072&noCat=514",
+   "postedAt": "2026-12-02",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-03",
+   "desc": "학생활동 영자신문사 📝모집 인원 : 0명 📝모집 부문 : 취재기자 0명 📝주요 업무"
+  },
+  {
+   "title": "[대학혁신지원사업] 2026 상담 및 프로그램, SDP 참여수기 공모전 심사결과 발표",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161068&noCat=512",
+   "postedAt": "2026-12-02",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-03",
+   "desc": "학생상담 참여해주신 학생여러분들 모두 수고 많으셨습니다. 수상하지 못한 참여자분들께는 추첨을 통한 기념품 제공이 있을 예정이며, 추후 별도 안내해드리도록 하겠습니다."
+  },
   {
    "title": "생성형 AI 플랫폼 「BAZE Enterprise」 서비스 개시 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160880&noCat=500",
@@ -391,27 +433,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-03",
    "desc": "2026학년도 동계계절학기에 삼육대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
-  },
-  {
-   "title": "(세종) 심폐소생술 교육 실시 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159966&noCat=32",
-   "postedAt": "2026-11-03",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-03",
-   "thumb": "data/news/img/b2f75ce241bcecf1.webp",
-   "desc": "세종캠퍼스 건강진료센터에서 교내 및 일상 생활에서 발생하는 심정지 환자에 대하여 즉각적으로 대처 할 수 있기 위한 응급 처지의 일환으로 심폐소생술 교육을 아래와 같이 실시하고자 하오니 많은 관심과 참여를…"
-  },
-  {
-   "title": "[건강진료센터] 11월 사랑의 헌혈 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159926&noCat=514",
-   "postedAt": "2026-11-02",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/755de167cb75d069.webp"
   }
  ]
 }

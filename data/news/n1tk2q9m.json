@@ -1,26 +1,116 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
   {
-   "title": "2027학년도 전기 2차 일반대학원 입학전형 원서접수 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368251&article.offset=0&articleLimit=10&no=326",
+   "title": "[행사] Tech-Biz EWHA 2026 행사 신청 안내(~12/15)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368253&article.offset=0&articleLimit=10&no=336",
    "postedAt": "2026-11-30",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-02",
+   "foundAt": "2026-12-03",
+   "desc": "이화여자대학교 기술사업화센터에서는 본교의 우수 연구성과와 기술사업화 유망기술을 소개하고, 대학·기업·지역사회 간 협력을 기반으로 기술이전 및 기술사업화를 활성화하고자 「Tech-Biz EWHA 2026」 을…"
+  },
+  {
+   "title": "[용역/일반경쟁]정보인프라팀/다기능 카드 시스템 고도화",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368333&article.offset=0&articleLimit=10&no=333",
+   "postedAt": "2026-12-02",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[직장보육센터] 2027학년도 이화오뚜기어린이집 모집 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368331&article.offset=0&articleLimit=10&no=331",
+   "postedAt": "2026-12-02",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03",
+   "desc": "첨부 1. 2027_입학원서 1부. 2. 개인정보수집 및 이용동의서 1부. 끝. 페이스북"
+  },
+  {
+   "title": "[총무처] 교섭 요구 사실의 공고",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368327&article.offset=0&articleLimit=10&no=329",
+   "postedAt": "2026-12-02",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[총무팀] 공대식당 비건 메뉴 시범운영 안내 (12/4(금))",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368319&article.offset=0&articleLimit=10&no=328",
+   "postedAt": "2026-12-02",
+   "kind": "생활",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03",
+   "desc": "공대식당에서는 아래와 같이 비건 메뉴 시범운영을 실시하오니, 학생 여러분의 많은 관심과 이용 바랍니다."
+  },
+  {
+   "title": "[인재개발원] 국가고시준비반 겨울 교육(Winter Program) 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368318&article.offset=0&articleLimit=10&no=327",
+   "postedAt": "2026-12-02",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[기술지주] 제22회 연말 특별 이화 스타트업 살롱 (12/22, 화) 개최 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368317&article.offset=0&articleLimit=10&no=326",
+   "postedAt": "2026-12-02",
+   "kind": "행사",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03",
+   "desc": "매달 마지막 주 화요일 '이화 스타트업 살롱'은 정책, 투자, 로컬, 임팩트, AI까지 다양한 주제로 창업 생태계의 이야기를 나눠 왔습니다."
+  },
+  {
+   "title": "2027학년도 전기 2차 일반대학원 입학전형 원서접수 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368251&article.offset=0&articleLimit=10&no=336",
+   "postedAt": "2026-11-30",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03",
    "desc": "자세한 내용은 대학원 홈페이지에서 확인하여 주시기 바랍니다. 1. 원서접수 일시: 2026. 11. 30.(월) 13:00 ~ 12. 10.(목) 17:00"
   },
   {
    "title": "[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=326",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=336",
    "postedAt": "2026-11-27",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-02",
-   "desc": "2026 학년도 전기 (2027 년 2월) 졸업생 대상으로 배부될 영문 졸업증서의 영문성명은 학적상 영문성명과 동일하게 반영되므로, 졸업예정자는 아래와 같이 기간 내 반드시 영문성명 확인 및 변경을 완료해 주시기…"
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[입학팀] 2027학년도 정시모집 대비 전화상담 입학상담조교 모집 (~12/11(금), 조기 마감 가능)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368313&article.offset=0&articleLimit=10&no=327",
+   "postedAt": "2026-12-02",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03",
+   "desc": "이화여자대학교 입학처에서 2027학년도 정시모집 대비 전화상담 확대 운영 기간 중 상담 업무를 함께 할 입학상담조교를 모집합니다."
+  },
+  {
+   "title": "[채용] 의과대학 병리학교실 계약직원 채용 공고",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368312&article.offset=0&articleLimit=10&no=326",
+   "postedAt": "2026-12-02",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-03",
+   "desc": "병리학교실에서 성실하고 책임감 있는 자세로 함께 근무할 계약직원을 모집합니다."
   },
   {
    "title": "[창업지원단] 2026 이화 창업 페스타 모집: 이화에 찾아온 크리스마스 (~12/7)",
@@ -212,16 +302,6 @@
    "foundAt": "2026-12-01"
   },
   {
-   "title": "[행사] Tech-Biz EWHA 2026 행사 신청 안내(~12/15)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368253&article.offset=0&articleLimit=10&no=316",
-   "postedAt": "2026-11-30",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-01",
-   "desc": "이화여자대학교 기술사업화센터에서는 본교의 우수 연구성과와 기술사업화 유망기술을 소개하고, 대학·기업·지역사회 간 협력을 기반으로 기술이전 및 기술사업화를 활성화하고자 「Tech-Biz EWHA 2026」 을…"
-  },
-  {
    "title": "[기계/일반경쟁]김동일 교수/서버 1식 구입",
    "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368250&article.offset=0&articleLimit=10&no=315",
    "postedAt": "2026-11-30",
@@ -322,86 +402,6 @@
    "src": "ec6597da",
    "foundAt": "2026-11-29",
    "desc": "나 . 입찰서류제출 마감일시 및 장소 : 2026. 12 3.( 목 ) 11:00, 이비즈포유 (http://www.ebiz4u.co.kr)"
-  },
-  {
-   "title": "[글로벌소통교육실] 2026 겨울 고급영어글쓰기, 스피킹 마스터 프로그램 신청 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367779&article.offset=0&articleLimit=10&no=351",
-   "postedAt": "2026-11-04",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "[창업지원단]2026 이화 창업페스타 사전신청 안내(~12/7)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368137&article.offset=0&articleLimit=10&no=350",
-   "postedAt": "2026-11-24",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "2026 이화 창업 페스타: 이화에 찾아온 크리스마스",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368200&article.offset=0&articleLimit=10&no=347",
-   "postedAt": "2026-11-26",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-27",
-   "desc": "이화에 크리스마스가 찾아왔다?! 사전신청 링크: 2026 이화 창업 페스타 안녕하세요, 이화 창업지원단입니다. 올겨울, 이화에서 가장 따뜻하고 설레는 창업 축제가 열립니다!"
-  },
-  {
-   "title": "[채용] 『의무교육단계 미취학·학업중단학생 학습지원 사업』 연구교수·연구원 채용",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368178&article.offset=0&articleLimit=10&no=340",
-   "postedAt": "2026-11-25",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-27",
-   "desc": "연구교수 · 연구원 채용공고 이화여자대학교 꿈이음 센터에서는 『 의무교육단계 미취학 · 학업중단학생 학습지원 사업 ( 이하 ‘ 꿈이음 ’) 』 을 수행할 수 있는 우수한 연구교수 및 연구원을 채용하고자 하오니 ,…"
-  },
-  {
-   "title": "[채용] 이화여자대학교 인권센터 상담연구원 채용공고 (~12/6 마감)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368177&article.offset=0&articleLimit=10&no=344",
-   "postedAt": "2026-11-25",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-26",
-   "desc": "1. 지원자격 및 인원 담당 업무 지원자격 및 우대사항 - 인권침해(성희롱·성폭력 등) 사안에 대한 조사 및 상담 업무"
-  },
-  {
-   "title": "[인재개발원] 26-겨울 [취업마스터/ESSENTIAL] 바이오 제약 GMP (QC집중과정) (12/1(화)부터 신청!)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368174&article.offset=0&articleLimit=10&no=342",
-   "postedAt": "2026-11-25",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-26",
-   "desc": "* 교육신청 E-벗( efriends.ewha.ac.kr) > 미래설계 > 비교과활동 > 대내비교과 > 키워드 검색 (*키워드: GMP ) 페이스북"
-  },
-  {
-   "title": "[이화상점 기념품] 럭키박스 이벤트",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368165&article.offset=0&articleLimit=10&no=339",
-   "postedAt": "2026-11-25",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-26"
-  },
-  {
-   "title": "[행사]「2026 Medi-Healthcare Cluster R&BD Fair」개최(사전등록: ~11. 27.(금))",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368149&article.offset=0&articleLimit=10&no=344",
-   "postedAt": "2026-11-25",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/a71583f21567b07f.webp",
-   "desc": "2026년 12월 4일(금) 이대서울병원 컨벤션센터 에서 의료·산업·연구가 함께 진행하는 산학연병 협력 네트워크의 장으로 「2026 Medi-Healthcare Cluster R&BD Fair」 행사가 개최됩니다."
   }
  ]
 }

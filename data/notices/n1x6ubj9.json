@@ -1,15 +1,53 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
   {
-   "title": "2027년도 운해장학재단 제14기 장학생 선발 안내(~12.14(월) 09:00까지)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142523&article.offset=0&articleLimit=10",
+   "title": "2027학년도 재일한국인본국투자협회 재일동포장학생 모집 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142592&article.offset=0&articleLimit=10",
    "attachments": [
     {
      "name": "부속기관",
      "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
-    },
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "2027년도 엔젤루트장학회 일본 어학연수 장학생 모집 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142574&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142574&attachNo=119653"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "2027년 중국정부초청 장학생 어학연수과정 선발 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142550&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년 중국정부초청 장학생 어학연수과정 선발 요강.zip",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142550&attachNo=119628"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "2027년도 운해장학재단 제14기 장학생 선발 안내(~12.14(월) 09:00까지)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142523&article.offset=0&articleLimit=10",
+   "attachments": [
     {
      "name": "운해장학금 신청지원서 (수정).hwp",
      "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142523&attachNo=119605"
@@ -23,12 +61,7 @@
   {
    "title": "2026학년도 2학기 3차 연구우수장학생 선발 결과 안내",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142492&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "부속기관",
-     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": null,
    "school": "성균관대학교",
    "campus": "",
@@ -633,28 +666,6 @@
    "school": "성균관대학교",
    "campus": "",
    "foundAt": "2026-10-06"
-  },
-  {
-   "title": "2026학년도 하나금융나눔재단 국내 하나장학생 모집 안내( ~2026년 10월 06일 (화) 오전 9시 까지)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=140331&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "1. 2026년 국내 하나장학생 선발요강(공지용).docx",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=140331&attachNo=118082"
-    },
-    {
-     "name": "2. 하나장학생 신청서(대학생용)_공지용.docx",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=140331&attachNo=118083"
-    },
-    {
-     "name": "3. 개인정보 수집이용 및 제공 동의서.pdf",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=140331&attachNo=118084"
-    }
-   ],
-   "deadlineHint": "제출기한 및 접수방법 1) 접수기한: 2026년 10월 06일(화) 오전 9시 까지 2) 접수방법: GLS-[장학영역]-[장학금보기]-[장학금모",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-10-02"
   }
  ]
 }

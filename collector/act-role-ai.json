@@ -348,7 +348,172 @@
      "why": "참가신청서·개인정보 수집·이용 동의서·제안서 양식으로 학생이 직접 채워 내는 서식만 들어 있습니다."
     }
    ]
+  },
+  "act-09pc0wl": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "text-162e5f533359522f",
+     "attach": "사회적배려 대상자 범위.png",
+     "hash": "162e5f533359522f",
+     "role": "content",
+     "formStart": "",
+     "why": "사회적배려층 범주와 범주별 제출 증빙서류를 안내하는 읽는 글입니다."
+    },
+    {
+     "file": "text-9bd62c75ebad2f0a",
+     "attach": null,
+     "hash": "9bd62c75ebad2f0a",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 인원·파견 기간·활동·참가비·일정을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-02o0xdy": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "text-44236f5529fb1e99",
+     "attach": "[포스터] 2027년 삼성드림클래스 대학생멘토 선발공고.png",
+     "hash": "44236f5529fb1e99",
+     "role": "content",
+     "formStart": "",
+     "why": "선발 개요·지원자격·혜택·일정·지원방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0h10d3e": {
+   "at": "2026-12-02",
+   "docs": [
+    {
+     "file": "text-f46f3f484778ce58",
+     "attach": null,
+     "hash": "f46f3f484778ce58",
+     "role": "content",
+     "formStart": "",
+     "why": "외국어특강 과목·일정·수강료·신청 방법을 안내하는 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-0n8w45a": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "form-fwj676-1.hwp",
+     "attach": "[양식] 2026학년도 동계방학 HUFS 사회봉사단 프로그램 계획서.hwp",
+     "hash": "8bae145c40480024",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 인적사항과 봉사 계획을 직접 채워 내는 프로그램 계획서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-fwj676-2.hwp",
+     "attach": "[양식] 개인정보 수집·이용 동의서.hwp",
+     "hash": "0e3a1cc11131d600",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성·서명하여 제출하는 개인정보 수집·이용 동의서 서식입니다."
+    }
+   ]
+  },
+  "act-1b7l4v2": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "text-62dc6e1ea08a7024",
+     "attach": null,
+     "hash": "62dc6e1ea08a7024",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전 포스터 그림으로 공모 주제를 안내하는 읽는 글입니다."
+    }
+   ]
+  },
+  "act-17tqmmg": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "text-51237e6ec321f02c",
+     "attach": null,
+     "hash": "51237e6ec321f02c",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 내용·시상·참여 대상·접수 방법을 담은 공모전 포스터입니다."
+    },
+    {
+     "file": "form-1y4cmt-1.docx",
+     "attach": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
+     "hash": "569f15056d3abfae",
+     "role": "mixed",
+     "formStart": "2026 학생성공멘토링참여사례 공모전 참가 신청서",
+     "why": "학생이 작성하는 참가 신청서 서식과 제작 규격·제출 방법·기타 사항 등 읽는 안내가 함께 들어 있습니다."
+    }
+   ]
+  },
+  "act-07b33wu": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "text-T-18e31c49253ab94f",
+     "attach": null,
+     "hash": "T-18e31c49253ab94f",
+     "role": "content",
+     "formStart": "",
+     "why": "경진대회 안내 페이지(상금·평가·가점·접수 기간)를 담은 읽는 글로, 학생이 채우는 서식이 없습니다."
+    }
+   ]
+  },
+  "act-0ojntaz": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "text-a35d96cacdf85d4e",
+     "attach": null,
+     "hash": "a35d96cacdf85d4e",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍의 주제·일시·진행 방식·주최 기관을 알리는 포스터입니다."
+    },
+    {
+     "file": "text-0958ea9b1b51e1b3",
+     "attach": null,
+     "hash": "0958ea9b1b51e1b3",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 취지와 연사를 소개하는 초대의 글입니다."
+    },
+    {
+     "file": "text-9ab618e8d5786759",
+     "attach": null,
+     "hash": "9ab618e8d5786759",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 당일 시간별 강연 프로그램을 안내하는 일정표입니다."
+    }
+   ]
+  },
+  "act-1p6dnv9": {
+   "at": "2026-12-03",
+   "docs": [
+    {
+     "file": "text-a889e838906ed8bc",
+     "attach": null,
+     "hash": "a889e838906ed8bc",
+     "role": "content",
+     "formStart": "",
+     "why": "2026 오산 e스포츠 페스타 전체 일정·장소·프로그램·신청 기간을 담은 행사 포스터입니다."
+    },
+    {
+     "file": "text-d3f521c5551a19b6",
+     "attach": null,
+     "hash": "d3f521c5551a19b6",
+     "role": "content",
+     "formStart": "",
+     "why": "같은 페스타의 섀도우버스 대회 일정·방식·상금을 안내하는 포스터입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-02"
+ "updatedAt": "2026-12-03"
 }

@@ -1,24 +1,6 @@
 {
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": {
-  "auto-scho332282326artclviewdo|전체성적 캡쳐본 예시.pdf": {
-   "id": "auto-scho332282326artclviewdo",
-   "name": "전체성적 캡쳐본 예시.pdf",
-   "hash": "df9f65de25adca26",
-   "file": "form-1guecu-1.pdf",
-   "tries": 0,
-   "done": true,
-   "usd": 0.0172,
-   "at": "2026-11-20",
-   "a": {
-    "role": "notice",
-    "evidence": "「전체 성적이 나오도록 본 화면을 캡쳐 후 증빙자료로 제출」 — 학생이 채워 내는 빈칸·서명란 없이 증빙자료 제출 방법을 보여 주는 안내용 예시 화면"
-   },
-   "b": {
-    "role": "unknown",
-    "evidence": "「전체 성적이 나오도록 본 화면을 캡쳐 후 증빙자료로 제출」 — 토익 성적확인/성적표발급 화면 캡처 예시일 뿐, 학생이 채우는 신청 서식도 아니고 지원자격·신청기간 등을 안내하는 공고문도 아님"
-   }
-  },
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
    "name": "(첨부1) DAC List of Aid Recipients - 2025 flows.pdf",

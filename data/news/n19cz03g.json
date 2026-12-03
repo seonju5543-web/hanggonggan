@@ -1,7 +1,29 @@
 {
  "school": "한국외국어대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "[글로벌] 보건실 - 12월 심폐소생술 교육일정 안내(2026.12.10.(목) -백년관 207호 강의실)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275272/artclView.do",
+   "postedAt": "2026-11-02",
+   "kind": "생활",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-03",
+   "desc": "글로벌 캠퍼스 보건실에서는 학생들의 응급처치 능력을 향상하고자 응급처치 및 심폐소생술 교육을 진행할 예정으로 많은 관심과 참여 부탁드립니다."
+  },
+  {
+   "title": "대학원 진로취업 컨설팅 (Job-Searching Talk Show)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275227/artclView.do",
+   "postedAt": "2026-12-01",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/6578d37e5efe3101.webp",
+   "desc": "JOB-SEARCHING TALK SHOW , 'AX 시대, 변화하는 세상에서 나의 미래를 설계하다' 안내입니다."
+  },
   {
    "title": "[글로벌] 보건실 - 사랑의 헌혈 운동 안내(26.12.8(화)-학생회관 앞 주차장)",
    "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275114/artclView.do",
@@ -82,7 +104,9 @@
    "school": "한국외국어대학교",
    "campus": "",
    "src": "54a450a4",
-   "foundAt": "2026-11-24"
+   "foundAt": "2026-11-24",
+   "thumb": "data/news/img/e4b21ef629672d44.webp",
+   "desc": "한국외대 세미오시스 연구센터(센터장 홍재웅)에서 2026년 12월 18일(금)에 2026년 <문화 세미오시스 비평교실>의 여섯 번째 시리즈를 개최합니다."
   },
   {
    "title": "2026학년도 교육만족도 조사 참여 안내 (기프티콘 추첨 증정)",
@@ -264,7 +288,9 @@
    "school": "한국외국어대학교",
    "campus": "",
    "src": "54a450a4",
-   "foundAt": "2026-11-09"
+   "foundAt": "2026-11-09",
+   "thumb": "data/news/img/932cb36d44c5cc12.webp",
+   "desc": "한국외대 세미오시스 연구센터(센터장 홍재웅)는 일반대학원 영어학과와 공동으로 12월 11일(금)에 해외학자 초청강연(SRC Invited Lecture Series)을 개최합니다."
   },
   {
    "title": "[서울]보건실 - 찾아가는 금연상담 안내",
@@ -318,27 +344,6 @@
    "src": "54a450a4",
    "foundAt": "2026-11-03",
    "desc": "서울캠퍼스 보건실에서는 교내 구성원의 응급처치 능력을 향상시키고자 심폐소생술 교육을 실시하오니 많은 관심 및 참여 부탁드립니다."
-  },
-  {
-   "title": "(긴급) Synology NAS 랜섬웨어 감염 주의 및 DSM 보안 업데이트 권고",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270590/artclView.do",
-   "postedAt": "2026-11-02",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-11-02",
-   "desc": "최근 Synology NAS의 운영체제(DSM) 보안 취약점을 악용한 랜섬웨어 감염 피해가 급증하고 있습니다."
-  },
-  {
-   "title": "[IR센터] HUFS Voice 설문조사 참여 안내 (기프티콘 추첨 지급)",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270518/artclView.do",
-   "postedAt": "2026-11-02",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/423abdf8d18a1c6c.webp",
-   "desc": "한국외국어대학교는 「2027년 대학혁신지원사업 계획 수립을 위한 수요조사」 와 「AI 리터러시·HUFS 스마트플랫폼 만족도 조사」 를 통합 시행합니다. 재학생 및 교직원 여러분의 많은 관심과 참여 바랍니다."
   }
  ]
 }

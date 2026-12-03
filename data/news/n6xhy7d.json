@@ -1,7 +1,38 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-03",
  "items": [
+  {
+   "title": "[국제학생] [글로벌전략팀] 중화권 유학생 마케터 및 인플루언서 마케터 채용 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53772&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-02",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[일반] [외부] 2026 오산 e스포츠 페스타",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53783&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-03",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/ec431ac34e11717a.webp"
+  },
+  {
+   "title": "[일반] 2026학년도 동계방학 중 셔틀버스 운행일정 공지",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53782&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-02",
+   "kind": "생활",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/b9035bd78958ecfd.webp"
+  },
   {
    "title": "[일반] 2026학년도 2학기 기말 강의평가 공지",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53771&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -393,37 +424,6 @@
    "src": "b09cb042",
    "foundAt": "2026-11-16",
    "desc": "사이버 보안 침해 사고의 교내 발생을 예방하기 위하여 PC보안 점검사항을 안내하오니 적극 동참하여 주시기 바랍니다. 요청사항 업무용 PC에는 반드시 ‘내PC 지키미’ 를 설치하여 주시기 바랍니다."
-  },
-  {
-   "title": "[일반] 불법 소프트웨어, 이미지, 폰트 사용 및 배포 방지를 위한 협조 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53686&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-16",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-16",
-   "desc": "최근 S/W업체들이 경영여건 변화와 실적개선 필요성 등으로 인해 라이선스 준수 여부 점검을 강화하고 있으며, 관련 법무법인을 통한 저작권 침해 경고 및 내용증명 발송 사례도 발생하고 있사오니 각 부서 및 학과에서는…"
-  },
-  {
-   "title": "[일반] [학생상담실] 내 멘탈 점검, 지금은 몇%? -우울 불안 온라인검사 / 뇌파맥파 스트레스 오프라인검사",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53681&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-13",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-13",
-   "thumb": "data/news/img/8a14b1af95835e47.webp"
-  },
-  {
-   "title": "[학사] 2026학년도 학부제 입학생 세부전공 1차 선택 결과 공고",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53680&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-13",
-   "kind": "학사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-13",
-   "desc": "학부제 입학생 아래와 같이 공고합니다. 세부전공 변경 희망자 및 1차 기간 내 미선택 학생은 후속 일정에 따라 기간 내에 신청하시기 바랍니다."
   }
  ]
 }
