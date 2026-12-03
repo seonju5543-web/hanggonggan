@@ -976,6 +976,19 @@ function lineVerdict(text, p, isExclude, ctx, detail) {
     for (const c of sc) if (judgeCond(c, p, ctx) !== 'pass') return null;
     return lineVerdict(scoped[2], p, isExclude, ctx);
   }
+  /* 무리 이름표 줄 — 「의·약학계열은 직전학기 15학점 이상」·「의약학계열(6년제 학과): 15학점 이상」 은 그 무리만의 기준이다 (2026-12-03 화면 점검 · 경희대 융합인재·스타트업장학:
+     인문계 학생 ✕). 이름표가 학과·계열 조건으로만 읽힐 때만 범위로 본다 — 맞으면 뒤를 판정, 아니거나 모르면 모름 (「대상 학과: 경영학과」 처럼 이름표가 무리가 아니면 그대로 읽는다) */
+  const grp = !cases && PR.untag(text).match(/^([^,.:：]{2,30}?(?:계열|학과|학부|전공)(?:\s*[(（][^()（）]*(?:[(（][^()（）]*[)）][^()（）]*)*[)）])?)\s*(?:[:：]|[은는]\s)\s*(\S[\s\S]*)$/);
+  if (grp) {
+    const { conds: gc } = PR.parseLine(grp[1], false);
+    const { conds: rc } = PR.parseLine(grp[2], false);
+    /* 「지원학과: 간호학과」 처럼 뒤도 학과뿐이면 이름표: 값 이지 무리 기준이 아니다(리뷰) — 그대로 읽는다.
+       「경영학과는 12학점 이상」 처럼 학과 하나뿐인 줄이 ✕ 대신 모름이 되는 것은 일부러다(그 학과만의 기준일 수 있다 · 틀린 ✕ 보다 모름) */
+    if (gc.length && gc.every((c) => c.kind === 'major') && !(rc.length && rc.every((c) => c.kind === 'major'))) {
+      for (const c of gc) if (judgeCond(c, p, ctx) !== 'pass') return null;
+      return lineVerdict(grp[2], p, isExclude, ctx);
+    }
+  }
   /* 🔴 아래 둘은 **미달이라고 말하면 안 되는 자리**다 (2026-08-24 전수 대조에서 발견).
      퍼센트는 이미 맞게 처리하고 있었는데 화면 표시만 ✕가 떠서 서로 어긋났다. */
   if (ctx && ctx.multi) return null;                        // 장학금이 여럿 묶인 공고

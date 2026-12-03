@@ -1535,6 +1535,17 @@ function fillApplyEmail(it, body) {
     if (!WRITE) return;
     delete it.applyEmail; delete it.applyEmailSource; delete it.applyEmailFrom;
   }
+  /* 🔴 게시 글 본문이 접수 메일을 말하면 첨부에서 읽은 주소보다 이긴다 — 학생은 게시 글을 따른다 (2026-12-03 화면 점검 · 서강대 서울카리타스장학회:
+     본문 「학생지원팀 이메일로 제출 · 이메일: sgs8730@…」 대신 첨부(재단 안내문)의 재단 주소가 들어가 있었다). 로봇이 첨부에서 넣은 값만 · 사람 값은 손대지 않는다 */
+  if (it.applyEmail && body && /^공고문 첨부/.test(it.applyEmailFrom || '')) {
+    const own = findApplyEmail(body);
+    if (own && own.email !== it.applyEmail) {
+      gotApplyEmail += 1;
+      console.log(`   [접수메일 본문 우선] ${it.id} — ${it.applyEmail} → ${own.email} (공고 원문) — 「${own.source}」`);
+      if (WRITE) { it.applyEmail = own.email; it.applyEmailSource = decodeEntities(own.source); it.applyEmailFrom = '공고 원문'; }
+      return;
+    }
+  }
   /* OCR 첨부에서 읽어 둔 접수 메일은 글자층과 맞춰 본 첨부(crossCheckOcr)로 다시 읽는다 — 다른 주소가 나오면 그것이 원문이다(연세 미래 브랜드장학금 `Gnjael.gwd` → `injae1.gwd`) */
   if (it.applyEmail && /^공고문 첨부\(OCR\)/.test(it.applyEmailFrom || '')) {
     const again = applyEmailFromDocs(it);
@@ -1552,7 +1563,7 @@ function fillApplyEmail(it, body) {
   if (!mail) return;
   gotApplyEmail += 1;
   if (WRITE) { it.applyEmail = mail.email; it.applyEmailSource = decodeEntities(mail.source); it.applyEmailFrom = from; }
-  else console.log(`   [접수메일] ${it.id} → ${mail.email} (${from})`);
+  else console.log(`   [접수메일] ${it.id} → ${mail.email} (${from}) — 「${mail.source}」`);
 }
 
 /* 포털 시스템을 채우는 자리 **한 곳** — 접수 메일과 똑같이 두 경로가 공용한다.

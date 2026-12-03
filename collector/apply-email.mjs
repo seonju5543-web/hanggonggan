@@ -127,7 +127,18 @@ export function findApplyEmail(text) {
   const lines = String(text || '').split('\n');
   let best = null;
   for (let i = 0; i < lines.length; i += 1) {
-    const v = judgeLine(lines[i], lines.slice(Math.max(0, i - 2), i).join(' '));
+    let v = judgeLine(lines[i], lines.slice(Math.max(0, i - 2), i).join(' '));
+    /* 🔴 주소만 따로 적은 줄 — 「5. 신청방법: … 학생지원팀 이메일로 제출」 ↵ 「메일 및 파일제목: …」 ↵ 「이메일: sgs8730@…」 (2026-12-03 화면 점검 · 서강대 서울카리타스장학회).
+       줄 하나로는 동사가 없어 버렸고, 그래서 첨부(재단 안내문)의 재단 주소가 들어가 학생이 학교 대신 재단 메일함으로 냈다.
+       가장 가까운 앞 신청방법 줄이 **메일로 낸다**고 말하고, 그 사이가 글 있는 줄 둘 이하이며 새 번호 절·문의 줄이 끼지 않았을 때만 받는다 */
+    if (v && !v.ok && v.why === '내는 행위가 없음' && /^\s*[-·•▪ㅇ○*]?\s*(?:이\s?메일|e-?mail|메일|전자\s?우편)\s*(?:주소)?\s*[:：]/i.test(lines[i])) {
+      const m = nearestMethodAt(lines, i);
+      const gap = m ? lines.slice(m.at + 1, i).filter((l) => l.trim()) : null;
+      if (m && !m.other && MAIL_WORD.test(methodValue(lines[m.at])) && SUBMIT_VERB.test(methodValue(lines[m.at]))
+          && gap.length <= 2 && !gap.some((l) => /^\s*\d{1,2}\s*[.)]/.test(l) || INQUIRY.test(l))) {
+        v = { ...v, ok: true, explicit: true, line: `${lines[m.at].replace(/\s+/g, ' ').trim()} … ${v.line}` };   // 근거 문장은 신청방법 줄까지 — 주소 줄만으로는 문의 줄과 못 가른다
+      }
+    }
     if (!v || !v.ok) continue;
     /* 이 메일 줄의 절에서 신청은 다른 길 + 메일 줄은 선발 뒤 단계(위 METHOD_LABEL 머리말) — 접수처가 아니다 */
     const method = nearestMethodAt(lines, i);

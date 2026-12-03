@@ -2488,7 +2488,10 @@
     "제목의 바깥 기관 낱말 「국가근로」"
    ],
    "kindConfidence": "high",
-   "kindFrom": "로봇(원문) 2026-10-01"
+   "kindFrom": "로봇(원문) 2026-10-01",
+   "applyEmail": "scholarship@hufs.ac.kr",
+   "applyEmailSource": "2. 신청방법 : 첨부된 지원서 작성 후 이메일로 제출 … - 이메일 : scholarship@hufs.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-ent2431264146artclviewdo",
@@ -12234,7 +12237,10 @@
     "scope": "external",
     "raw": "타 장학금 중복수혜 가능"
    },
-   "exclusivityFrom": "공고 원문"
+   "exclusivityFrom": "공고 원문",
+   "applyEmail": "sgs8730@sogang.ac.kr",
+   "applyEmailSource": "5. 지원방법: 장학금 신청서(첨부)를 작성하여 학생지원팀 이메일로 제출 … 이메일주소: sgs8730@sogang.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-amepagescholarshipnotice-0eqesl0",
@@ -12688,7 +12694,10 @@
     "raw": "타 외부재단 학업장려금성 장학금 중복수혜 불가(국가장학금 및 교내장학금은 가능)"
    },
    "exclusivityFrom": "공고 원문",
-   "documentsFrom": "공고 원문"
+   "documentsFrom": "공고 원문",
+   "applyEmail": "sgs8730@sogang.ac.kr",
+   "applyEmailSource": "5. 신청방법: 모든 서류를 하나의 PDF 파일로 만들어 학생지원팀 이메일로 제출 … 이메일: sgs8730@sogang.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-hkrwdsfpnos1073sfpnos888-04cu2lt",
@@ -15581,7 +15590,10 @@
     "raw": "3. 장학금액 : 1 인당 30 만원(생활비 지원 장학으로 등록금초과 수혜가능)"
    },
    "amountFrom": "공고 원문",
-   "documentsFrom": "공고 원문"
+   "documentsFrom": "공고 원문",
+   "applyEmail": "demian@dongguk.ac.kr",
+   "applyEmailSource": "7. 신청방법 : 장학금 신청서와 기타 제출서류를 준비하여 방문 또는 메일 제출 … - 메일: demian@dongguk.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-ervicenoticedetail520869",
@@ -21391,7 +21403,10 @@
     "raw": "A형: 등록금 전액(타 재단 장학금 중복수혜 불가)"
    },
    "exclusivityFrom": "공고 원문",
-   "documentsFrom": "공고 원문"
+   "documentsFrom": "공고 원문",
+   "applyEmail": "sgs8730@sogang.ac.kr",
+   "applyEmailSource": "5. 신청방법: 직접 또 는 우편 제출하거나 모든 서류를 하나의 PDF 파일로 묶어 학생지원팀 이메일로 제출 … 이메일: sgs8730@sogang.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-skor478126688artclviewdo",
@@ -25993,7 +26008,10 @@
     "scope": "external",
     "raw": "2년 간 4개 학기 계속 지원, 중복 수혜 가능"
    },
-   "exclusivityFrom": "공고 원문"
+   "exclusivityFrom": "공고 원문",
+   "applyEmail": "sgs8730@sogang.ac.kr",
+   "applyEmailSource": "5. 신청방법: 모든 서류를 하나의 PDF 파일로 만들어 학생지원팀 이메일로 제출 … 이메일: sgs8730@sogang.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-enoticedoarticleno770566",
@@ -26575,7 +26593,10 @@
     "3. 신청기간 : 2026. 11. 26( 목 ) ~ 2026. 12. 2( 수 ) 15:00 ※ 선발 완료시 마감",
     "7. 문의처 : 031-330-4034( 학생지원 ."
    ],
-   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "applyEmail": "studenty@hufs.ac.kr",
+   "applyEmailSource": "2. 신청방법 : 첨부된 지원서 작성후 이메일 혹은 방문 제출 … - 이메일 : studenty@hufs.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-jong659274854artclviewdo",
@@ -27750,9 +27771,9 @@
     "raw": "타 장학금과 중복수혜 가능"
    },
    "exclusivityFrom": "공고 원문",
-   "applyEmail": "caritas0927@hanmail.net",
-   "applyEmailSource": "제출방법 Ol메일 : caritas0927@hanmail.net",
-   "applyEmailFrom": "공고문 첨부(OCR)"
+   "applyEmail": "sgs8730@sogang.ac.kr",
+   "applyEmailSource": "5. 신청방법: 모든 서류를 하나의 PDF 파일로 만들어 학생지원팀 이메일로 제출 … 이메일: sgs8730@sogang.ac.kr",
+   "applyEmailFrom": "공고 원문"
   },
   {
    "id": "auto-2675viewdocurrentpageno1",
@@ -28009,12 +28030,11 @@
    "id": "auto-oardid323693menuno200318",
    "name": "공통 [창업교육센터] 2026-2학기 스타트업(StartUp)장학 신청 안내(~12/31)",
    "boardTitle": "공통 [창업교육센터] 2026-2학기 스타트업(StartUp)장학 신청 안내(~12/31)",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "본문 「본교 장학」"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-01",
+   "kindFrom": "관리자 2026-12-03",
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
@@ -28072,12 +28092,11 @@
    "id": "auto-oardid323691menuno200318",
    "name": "공통 2026-2학기 융합인재장학 신청 안내",
    "boardTitle": "공통 2026-2학기 융합인재장학 신청 안내",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "교내 증거 없음 — 기본값"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-01",
+   "kindFrom": "관리자 2026-12-03",
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
