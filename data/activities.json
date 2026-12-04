@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
   {
    "title": "고신역사기념관 방문 소감문 · 영상 공모전 신청 안내",
@@ -341,6 +341,142 @@
    "foundAt": "2026-12-04",
    "seenAt": "2026-12-04",
    "excerptsAt": "2026-12-04"
+  },
+  {
+   "title": "2027년 AI중심대학사업단 가치확산서포터즈(근로학생) 모집 ~12월 11일(금)까지",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142644&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "가치확산서포터즈(근로학생)_지원서(양식).docx",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142644&attachNo=119729"
+    }
+   ],
+   "deadlineHint": "제출기한: 2026. 12. 11.(금) 13:00까지 - 제출서류: 가치확산서포터즈 지원서 1부(첨부 양식 참조) - 제출방법: 이메일 접수(",
+   "deadline": "2026-12-11",
+   "excerpts": [
+    {
+     "label": "활동지역",
+     "text": "삼성학술정보관 2층 HQ(480210호)"
+    }
+   ],
+   "eligibilityLines": [
+    "- 성균관대학교 2~4학년 재학생(전공 무관)",
+    "- 지원 시점 및 근무기간 중 재학 상태를 유지할 수 있는 학생",
+    "※ 휴학생, 휴학 예정자 및 수료생은 지원 불가"
+   ],
+   "noticeLines": [
+    "- 제출기한: 2026. 12. 11.(금) 13:00까지"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "가치확산서포터즈 지원서 1부(첨부 양식 참조)"
+   ],
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-05",
+   "id": "act-0kluk68"
+  },
+  {
+   "title": "[공모/안내] DBEW Award 2027 국제 디자인 공모전 접수 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12699/view.do?currentPageNo=1",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": "접수 기간 2026 년 12 월 1 일 ( 화 ) 00:00 ~ 2027 년 2 월 14 일 ( 일 ) 23:59 출품료 작품당 USD 30 출",
+   "deadline": "2027-02-14",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026 년 12 월 1 일 ( 화 ) 00:00 ~ 2027 년 2 월 14 일 ( 일 ) 23:59"
+    }
+   ],
+   "eligibilityLines": [
+    "재학생 : 2026 년 12 월 1 일 기준 국내외 디자인 관련 전공 대학생 , 대학원생 ( 휴학생포함 )",
+    "졸업생 : 2024 년 12 월 1 일 이후 졸업자 ( 당일 포함 , 공고일 기준 졸업 후 2 년 이내 )",
+    "비전공자 : 디자인 관련 교과목 또는 워크숍을 통해 제작한 작품에 한하여 출품 가능",
+    "개인 또는 팀 단위 출품 가능",
+    "팀 출품의 경우 학생 최대 4 인으로 구성",
+    "개인 및 팀 출품을 포함한 모든 출품작에 최소 1 인의 지도교수 또는 강사 정보 필수 기재",
+    "지도교수 및 강사는 대학 , 대학원 또는 기타 정규 교육기관의 정규 교육과정에서 해당",
+    "작품을 지도한 교수 또는 강사에 한함",
+    "레지던시 프로그램 운영자 및 기업 멘토는 지도자로 인정하지 않음",
+    "교수 및 강사는 지도자의 자격으로만 참여할 수 있으며 , 단독 출품 불가"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "디자인·미술",
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-05",
+   "id": "act-1yspnnh"
+  },
+  {
+   "title": "「2026 KAU AI Builders Challenge」 공모전 개최 안내",
+   "url": "https://kau.ac.kr/kaulife/event.php?code=s1401&page=&mode=read&seq=11576",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "2026 KAU AI Builders Challenge 제출서류 양식.hwp",
+     "url": "https://kau.ac.kr/upfile/2026/12/04/20261204153015-3e51.hwp"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026. 12. 18.( 금 ) 23:59 까지 • 제출서류 : 공모전 지원서 ( 첨부 양식 내 [ 첨부 1]) • 신청방법 :",
+   "deadline": "2026-12-18",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 18.( 금 ) 23:59 까지"
+    },
+    {
+     "label": "대상",
+     "text": "본교 학부 및 대학원 재학생 · 휴학생"
+    },
+    {
+     "label": "주최",
+     "text": "한국항공대학교 AI 교육 혁신 TF"
+    }
+   ],
+   "eligibilityLines": [
+    "각 100만원",
+    "총 5팀",
+    "총 500만원",
+    "• 팀당 30 만원 이내의",
+    "※ AI 토큰 사용료 또는 월 구독료 실비 지원 ( 세부 지급방식 및",
+    "증빙자료 제출 별도 안내 )",
+    "• 수상작의 실제 대학 AI 챗봇 서비스 도입 검토",
+    "※ 참가팀 수 및 출품작의 완성도에 따라 시상 규모는 변경될 수 있음 .",
+    "본교 학부 및 대학원 재학생 · 휴학생"
+   ],
+   "noticeLines": [
+    "• 신청기간 : 2026. 12. 18.( 금 ) 23:59 까지",
+    "• 제출기한 : 2027. 1. 10.( 일 ) 23:59 까지",
+    "• 제출기한 : 2027. 1. 31.( 일 ) 23:59 까지"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "공모전 지원서 (첨부 양식 내 [첨부 1])"
+   ],
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "한국항공대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-05",
+   "id": "act-1w6a7lb"
   },
   {
    "title": "[교외][수상] 2027학년도 1학기 DB김준기문화재단 제17회 DB보험금융공모전(IFC) 안내(2026. 12. 1. ~ 2027. 2. 28.)",
