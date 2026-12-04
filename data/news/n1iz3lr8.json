@@ -1,6 +1,6 @@
 {
  "school": "중앙대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
   {
    "title": "[모집] 2026년 CAU ICAN-LABs (Mini TeX-Corps) 예비창업탐색팀 모집 안내(~12/9(수))",
@@ -43,7 +43,8 @@
    "school": "중앙대학교",
    "campus": "",
    "src": "f4f8bc8f",
-   "foundAt": "2026-12-03"
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/710e36ac5e482971.webp"
   },
   {
    "title": "[중앙대학교 서울병원] 2027년 중앙대학교 재학생 건강검진 동절기 할인행사 안내",

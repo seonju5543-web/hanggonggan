@@ -1,7 +1,18 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2027학년도 1학기 전부, 전과 시행 안내문",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12639/view.do?currentPageNo=1",
+   "postedAt": "2026-11-27",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/c8f850a1a4ace698.webp"
+  },
   {
    "title": "2027학년도 1학기 전부, 전과 접수 일자 변경 안내",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12668/view.do?currentPageNo=1",

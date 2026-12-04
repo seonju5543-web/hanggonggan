@@ -11,10 +11,13 @@
         받아서 포스터 꼴(posterPlan — 세로이거나 정사각에 가까운 것만 · 가로 그림은 사이트 바탕 그림·보도 사진이라 안 받는다)·크기·QR·글자뿐인 문서 그림을 본다.
         글 화면에 그 글 제목이 없거나(오류 화면) 다른 화면으로 넘어갔으면(목록·로그인) 받지 않는다.
      ③ 세로 포스터는 372×522(5:7 · 위쪽부터)로, 정사각·가로 그림은 통째로 372px 폭 WebP 로 줄인다(sharp — 워크플로가 이 단계에서만 설치).
-     ※ robots.txt (collector/robots.mjs) — 공공·재단 사이트의 글 화면·그림은 허락할 때만 연다. **학교 게시판 글의 그 학교 사이트 주소**(글 화면·같은 주소의 그림 ·
-        그 사이트가 수집 설정에 그 학교 게시판으로 적혀 있을 때만 — schoolSitesFrom)는 학교 장학·소식 게시판과 같이 묻지 않는다 —
-        2026-12-02 개발자 결정("로봇 접근을 막은 학교들 다 해결" · "그냥 해" · 한국외대·가톨릭대·강원대 25건이 막혀 있었다). 다른 사이트로 넘어가면 그 사이트에 묻는다.
-        되돌리기: collector/activity-config.json 에 "posterRobots": "all" — 모든 주소에서 묻고, 묻지 않고 받았던 포스터(noRobots)는 그 실행에서 내리고 다시 본다.
+     ※ robots.txt (collector/robots.mjs) — **어느 글이든 그 글의 주소**(그 글 화면·같은 주소의 그림)는 묻지 않는다(스위치 기본 own-host).
+        2026-12-02 학교 사이트("로봇 접근을 막은 학교들 다 해결" · "그냥 해" · 한국외대·가톨릭대·강원대 25건) → 12-03 공공·재단 사이트까지("얘네도 똑같은 워크플로를 가지길 원해"
+        · 청년 포털·K-Startup·네이버 폼 7건) — 둘 다 개발자 결정. 다른 주소(바깥 사이트 그림·넘어간 다른 사이트)는 묻는다 — 넘어가기(리다이렉트)는 한 칸씩 직접 따라가며
+        **넘어가기 전에** 묻는다(followRedirects · 받은 뒤에 버리는 것이 아니다).
+        스위치 collector/activity-config.json 의 "posterRobots": "school-own"(학교 게시판 글만 · 그 사이트가 수집 설정에 그 학교 게시판으로 적혀 있을 때만 — schoolSitesFrom) ·
+        "all"(모두 묻기 · 잘못 적은 값도). 지금 규칙으로는 물어야 하는 주소에서 묻지 않고 받았던 포스터(noRobots)는 그 실행에서 내리고 다시 보고,
+        스위치가 바뀌면 robots.txt 로 막혔던 글도 한 번 다시 본다(retryRobotsBlocked).
      ④ 같은 사이트의 두 글에서 본 같은 그림은 공통 그림이라 막는다(news-thumb 의 srcSeen·commonFiles 규칙 그대로 — 틀린 포스터는 없는 것보다 나쁘다).
         그림 주소는 세션 꼬리(;jsessionid)를 떼고 세고(srcKey), 마감된 글이 본 그림도 장부에 남은 동안(60일) 같이 센다(prunePosterLedger).
         ⚠️ 그래서 같은 사이트의 「모집 연장」 재공지가 같은 포스터를 쓰면 두 글 모두 포스터가 빠진다(안전한 쪽).
@@ -87,8 +90,8 @@ export function recordResult(ledger, n, out, today) {
      다시 본 결과가 「없음」이면 그때 내린다(리뷰 12-02 — 판을 올린 날 그림 받기가 한 번 시간 초과해 성균관대 포스터가 빠졌다) */
   if (out.err && prev && prev.file) { ledger.posts[n.id] = { ...prev, recheckAt: today, recheckTries: (prev.recheckTries || 0) + 1, recheckErr: String(out.err).slice(0, 160) }; return T.revokeRepeated(ledger, host); }
   ledger.posts[n.id] = out.file ? { at: today, school: host, file: out.file, src: out.src, v: RULES_V, ...(out.whole ? { whole: true } : {}), ...(out.noRobots ? { noRobots: true } : {}) }
-    : out.none ? { at: today, school: host, none: out.none, v: RULES_V }
-    : { at: today, school: host, err: out.err, tries: ((prev && prev.err && prev.tries) || 0) + 1, v: RULES_V };
+    : out.none ? { at: today, school: host, none: out.none, v: RULES_V, ...(out.robots ? { robots: true } : {}) }
+    : { at: today, school: host, err: out.err, tries: ((prev && prev.err && prev.tries) || 0) + 1, v: RULES_V, ...(out.robots ? { robots: true } : {}) };
   return T.revokeRepeated(ledger, host);
 }
 
@@ -116,15 +119,49 @@ export function schoolSitesFrom({ schools = {}, sources = {}, targets = {} } = {
   return map;
 }
 
-/** 되돌리기 스위치 — activity-config 의 posterRobots 가 없거나 'school-own' 이면 학교 사이트 규칙 · 그 밖의 값('all' · 잘못 적은 값)은 전부 묻는다(안전한 쪽) */
-export const robotsMode = (cfg) => (cfg && cfg.posterRobots !== undefined && cfg.posterRobots !== 'school-own' ? 'all' : 'school-own');
+/** 스위치 — activity-config 의 posterRobots: 없거나 'own-host' 면 어느 글이든 그 글의 주소는 묻지 않음(기본 · 12-03) · 'school-own' 이면 학교 게시판 글만 ·
+    그 밖의 값('all' · 잘못 적은 값)은 전부 묻는다(안전한 쪽) */
+export const robotsMode = (cfg) => {
+  const v = cfg ? cfg.posterRobots : undefined;
+  return v === undefined || v === 'own-host' ? 'own-host' : v === 'school-own' ? 'school-own' : 'all';
+};
 
-/** 이 주소를 열기 전에 robots.txt 를 묻는가 — 학교 게시판 글(n.school)의 **그 글과 같은 주소(host)** 이고, 그 사이트가 수집 설정에 **그 학교 게시판**으로 적혀 있을 때만
-    묻지 않는다(학교 게시판 규칙). 다른 주소(공공·재단·학교 글에 붙은 바깥 그림·같은 학교의 다른 하위 주소)·학교 사이트 표(schoolSites)가 없을 때·스위치가 school-own 이 아닐 때는 묻는다 */
-export function askRobots(n, url, mode = 'school-own', schoolSites = null) {
-  if (mode !== 'school-own' || !n || !n.school) return true;
+/** 스위치가 바뀌면 robots.txt 로 막혔던 글(없음·실패)을 한 번 다시 본다 — 장부 맨 위 robotsMode 로 한 번만(같은 스위치로는 다시 안 본다 · 처음 도는 장부도 한 번).
+    🔴 지우지 않고 옛 판(v 0)으로 적는다 — planQueue 가 마감 전 글만 다시 볼 차례에 넣고, 마감된 글의 결과는 남아 60일 동안 공통 그림 셈에 든다(리뷰 12-03).
+    막힌 까닭은 robots 표시(잘린 글자에 안 기댄다)와 예전 장부의 글자 둘 다로 찾는다 · 포스터를 받은 글은 건드리지 않는다 */
+export function retryRobotsBlocked(ledger, mode) {
+  if (!ledger || ledger.robotsMode === mode) return 0;
+  let n = 0;
+  for (const e of Object.values(ledger.posts || {})) if (e && !e.file && (e.robots || /robots\.txt/.test(String(e.none || e.err || '')))) { e.v = 0; n += 1; }
+  ledger.robotsMode = mode;
+  return n;
+}
+
+/** 넘어가기(리다이렉트)를 **한 칸씩 직접** 따라간다 — 넘어가기 전에 mayGo(다음 주소)에 묻고, 안 된다고 하면 그 주소는 받지 않는다(받은 뒤에 버리는 것이 아니다 · 리뷰 12-03).
+    fetchOnce(주소) = 넘어가지 않고 한 번 받는 함수(redirect: 'manual') · 돌려주는 것: { res, url: 마지막 주소 } · { blocked: 막힌 주소 } · { tooMany: true } */
+export async function followRedirects(url, fetchOnce, mayGo, maxHops = 4) {
+  let cur = url;
+  for (let hop = 0; hop <= maxHops; hop += 1) {
+    const res = await fetchOnce(cur);
+    const loc = res && res.status >= 300 && res.status < 400 && res.headers && res.headers.get('location');
+    if (!loc) return { res, url: cur };
+    let next;
+    try { next = new URL(loc, cur).href; } catch { return { res, url: cur }; }
+    if (!(await mayGo(next))) return { blocked: next };
+    cur = next;
+  }
+  return { tooMany: true };
+}
+
+/** 이 주소를 열기 전에 robots.txt 를 묻는가 — **그 글과 같은 주소(host)** 만 묻지 않을 수 있다. 다른 주소(바깥 사이트 그림·넘어간 곳·같은 학교의 다른 하위 주소)·이상한 주소는 늘 묻는다.
+    own-host(기본): 어느 글이든 그 글의 주소는 묻지 않는다 · school-own: 학교 게시판 글이고 그 사이트가 수집 설정에 그 학교 게시판으로 적혀 있을 때만(schoolSites) ·
+    all 이나 모르는 값·모드를 안 준 호출은 묻는다 */
+export function askRobots(n, url, mode = 'all', schoolSites = null) {
+  if (mode === 'all' || !n) return true;
   const h = hostOf(url);
   if (!h || h !== hostOf(n.url)) return true;
+  if (mode === 'own-host') return false;
+  if (mode !== 'school-own' || !n.school) return true;
   const sites = schoolSites && schoolSites.get(n.school);
   return !(sites && sites.has(siteOf(h)));
 }
@@ -188,7 +225,10 @@ async function main() {
   const actDoc = readJson(path.join(ROOT, 'data/activities.json'), null);
   if (!actDoc || !Array.isArray(actDoc.items) || !actDoc.items.length) { console.log('[act-posters] data/activities.json 을 못 읽었거나 글이 없습니다 — 색인·그림·장부를 그대로 둡니다'); process.exitCode = 1; return; }
   const items = actDoc.items;
-  const cfg = readJson(path.join(ROOT, 'collector/activity-config.json'), {});
+  /* 🔴 설정 파일이 **있는데 못 읽으면** 아무것도 건드리지 않고 끝낸다 — 빈 설정으로 이어 가면 스위치(posterRobots)·빼 달라는 목록(noPoster)·전체 끄기(posters)를 모르고 넓은 쪽으로 돈다(리뷰 12-03). 없으면 기본값 */
+  const CFG_PATH = path.join(ROOT, 'collector/activity-config.json');
+  let cfg = {};
+  if (fs.existsSync(CFG_PATH)) { try { cfg = JSON.parse(fs.readFileSync(CFG_PATH, 'utf8')) || {}; } catch { console.log('[act-posters] collector/activity-config.json 을 못 읽었습니다 — 스위치·빼 달라는 목록을 몰라 색인·그림·장부를 그대로 둡니다'); process.exitCode = 1; return; } }
   const noPoster = new Set(Array.isArray(cfg.noPoster) ? cfg.noPoster : []);
   const OFF = cfg.posters === 'off';
   const ROBOTS_MODE = robotsMode(cfg);
@@ -197,9 +237,12 @@ async function main() {
   ledger.posts ||= {}; ledger.srcSeen ||= {}; ledger.commonFiles ||= {};
   /* 🔴 옛 판(RULES_V) 결과를 여기서 지우지 않는다 — 지우면 한 실행 상한(60건)에 못 든 글의 포스터가 그날 색인에서 빠지고 그림도 지워진다(리뷰 12-02 · 65장 중 45장).
      planQueue 가 다시 볼 차례에 넣고, 다시 볼 때까지 받아 둔 포스터는 그대로 나간다. 마감된 글의 결과도 남아 60일 동안 공통 그림 셈에 든다 */
-  /* 되돌리기(posterRobots 가 school-own 이 아님) — robots.txt 를 묻지 않고 받았던 포스터는 그 실행에서 내리고, 묻는 규칙으로 다시 본다 */
+  /* 스위치가 바뀌어 지금은 물어야 하는 주소에서 robots.txt 를 묻지 않고 받았던 포스터(noRobots)는 그 실행에서 내리고 다시 본다.
+     묻지 않는 것은 늘 그 글의 주소(host)뿐이라 그 글의 주소 하나로 가른다(바깥 그림 주소로 가르면 실행마다 내렸다 받기를 되풀이한다) */
+  const byId = new Map(items.filter(Boolean).map((n) => [n.id, n]));
   let unexempted = 0;
-  if (ROBOTS_MODE !== 'school-own') for (const [k, e] of Object.entries(ledger.posts)) if (e && e.noRobots) { delete ledger.posts[k]; unexempted += 1; }
+  for (const [k, e] of Object.entries(ledger.posts)) { const n = byId.get(k); if (e && e.noRobots && n && askRobots(n, n.url, ROBOTS_MODE, SCHOOL_SITES)) { delete ledger.posts[k]; unexempted += 1; } }
+  const reblocked = retryRobotsBlocked(ledger, ROBOTS_MODE);   // 스위치가 바뀌면 robots.txt 로 막혔던 글을 한 번 다시 본다
   T.retryTitleMisses(ledger);   // 제목 대조 판이 오르면 「제목이 없음」으로 멈춘 글을 한 번 다시(news-thumb TITLE_CHECK_V)
 
   let sharp = null; let sharpErr = '';
@@ -207,19 +250,25 @@ async function main() {
   else try { sharp = (await import('sharp')).default; } catch (e) { sharpErr = String((e && e.message) || e).slice(0, 120); }
 
   const runLog = [];
-  async function pageText(url) {
-    const res = await fetchBoard(url, { tries: 1, firstMs: 12000 });
+  async function pageText(url, mayGo) {
+    const hop = await followRedirects(url, (u) => fetchBoard(u, { tries: 1, firstMs: 12000, redirect: 'manual' }), mayGo);
+    if (hop.blocked) return { none: 'robots.txt 가 막은 주소(넘어간 곳)', robots: true };
+    if (hop.tooMany) return { err: '글 주소가 너무 여러 번 넘어감 — 다음에 다시' };
+    const res = hop.res;
     if (!res.ok) return { err: `글 HTTP ${res.status}` };
-    if (wentElsewhere(url, res.url || url)) return { err: '글 주소가 다른 화면으로 넘어감 — 다음에 다시' };
+    if (wentElsewhere(url, hop.url)) return { err: '글 주소가 다른 화면으로 넘어감 — 다음에 다시' };
     const ct = res.headers.get('content-type') || '';
     if (/pdf|image\/|octet-stream|zip|hwp/i.test(ct)) return { none: '글 화면이 아니라 파일' };
     const buf = Buffer.from(await res.arrayBuffer());
     let html = buf.toString('utf8');
     if (/euc-kr|ks_c_5601|cp949/i.test(ct) || /charset=["']?(?:euc-kr|ks_c_5601|cp949)/i.test(html.slice(0, 3000))) html = new TextDecoder('euc-kr').decode(buf);
-    return { html, url: res.url || url };
+    return { html, url: hop.url };
   }
-  async function getImage(src, referer) {
-    const res = await fetch(src, { redirect: 'follow', headers: { ...FETCH_HEADERS, Referer: referer, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' }, signal: AbortSignal.timeout(15000) });
+  async function getImage(src, referer, mayGo) {
+    const hop = await followRedirects(src, (u) => fetch(u, { redirect: 'manual', headers: { ...FETCH_HEADERS, Referer: referer, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' }, signal: AbortSignal.timeout(15000) }), mayGo);
+    if (hop.blocked) return { problem: 'robots.txt 가 막은 그림(넘어간 곳)', robots: true };
+    if (hop.tooMany) return { problem: '그림 주소가 너무 여러 번 넘어감' };
+    const res = hop.res;
     if (!res.ok) return { problem: `그림 HTTP ${res.status}`, transient: res.status >= 500 || res.status === 429 || res.status === 408 };
     const ct = res.headers.get('content-type') || '';
     if (/text\/html|json|xml/i.test(ct)) return { problem: `그림이 아니라 ${ct.split(';')[0]}` };
@@ -227,7 +276,7 @@ async function main() {
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > T.IMG_MAX_BYTES) return { problem: '그림이 너무 큼' };
     if (buf.length < MIN_IMG_BYTES) return { problem: '그림이 너무 작음(아이콘·버튼)' };
-    return { buf, landed: res.url || src };
+    return { buf, landed: hop.url };
   }
   async function shrink(buf) {
     const base = () => sharp(buf, { animated: false, limitInputPixels: 80e6 }).rotate();
@@ -248,32 +297,42 @@ async function main() {
     return { buf: out, whole: plan.whole, size: `${w}×${h}` };
   }
   async function posterFor(n, ctx) {
+    let robotsHit = false;   // 이 글에서 robots.txt 에 막힌 것이 있었나 — 장부에 표시해 스위치가 바뀌면 다시 본다(잘린 글자에 안 기댄다)
+    let hopExempt = false;   // 넘어간 주소를 묻지 않고 따라갔나(그 글의 주소로 넘어간 경우뿐)
+    /* 넘어가기 전에 묻는다 — 다음 주소가 지금 규칙으로 묻지 않는 곳(그 글의 주소)이 아니면 robots.txt 에 먼저 묻고, 막히면 넘어가지 않는다 */
+    const mayGo = async (next) => {
+      if (!askRobots(n, next, ROBOTS_MODE, SCHOOL_SITES)) { hopExempt = true; return true; }
+      const ok = await robotsAllows(next);
+      if (!ok) robotsHit = true;
+      return ok;
+    };
     const pageExempt = !askRobots(n, n.url, ROBOTS_MODE, SCHOOL_SITES);
-    if (!pageExempt && !(await robotsAllows(n.url))) return { none: 'robots.txt 가 막은 주소' };
+    if (!pageExempt && !(await robotsAllows(n.url))) return { none: 'robots.txt 가 막은 주소', robots: true };
     let page;
-    try { page = await pageText(n.url); } catch (e) { return { err: `글 열기 실패 (${netReason(e)})` }; }
-    if (page.err || page.none) return page;
-    /* 다른 사이트로 넘어갔으면 그 사이트의 robots.txt 를 묻는다(학교 사이트 규칙은 그 글의 주소에만) — 막힌 곳이면 받은 화면을 쓰지 않는다 */
-    if (hostOf(page.url) !== hostOf(n.url) && !(await robotsAllows(page.url))) return { none: 'robots.txt 가 막은 주소(넘어간 곳)' };
+    try { page = await pageText(n.url, mayGo); } catch (e) { return { err: `글 열기 실패 (${netReason(e)})`, robots: robotsHit }; }
+    if (page.err || page.none) return { ...page, robots: robotsHit || !!page.robots };
+    const pageNoRobots = pageExempt || hopExempt;
     if (!T.pageHasTitle(page.html, n.title)) return { err: '글 화면에 그 글의 제목이 없음 — 다음에 다시' };
     const host = hostOf(n.url);
     const cands = posterCandidates(n, page.html, page.url).map((c) => ({ ...c, key: srcKey(c.url, page.url) }));
     T.recordPage(ledger, host, n.id, cands.map((c) => c.key));
     const blocked = T.blockedFor(ledger, host);
     const notes = []; let tried = 0; let fetched = 0; let transient = false;
+    /* 🔴 앞 그림을 잠깐 못 받았으면(시간 초과·5xx) 뒤 그림으로 대신하지 않는다 — 다음 실행에 다시 본다. 첫 그림이 대개 메인 포스터라,
+       대신하면 둘째 장(일정 안내)이 포스터가 됐다(2026-12-03 한국외대 위피스쿨 실측). 마지막 기회(세 번째)에서만 뒤 그림을 쓴다 */
+    const prevE = ledger.posts[n.id];
+    const lastTry = !!(prevE && prevE.err && (prevE.tries || 0) >= T.MAX_TRIES - 1);
+    const holdBack = (why) => (lastTry ? null : { err: `앞 그림을 잠깐 못 받음 — 뒤 그림으로 대신하지 않고 다음에 다시 (${why})`, robots: robotsHit });
     for (const c of cands) {
       if (blocked.has(c.key)) { notes.push('여러 글에 같은 그림(공통 그림)'); continue; }
       if (tried >= MAX_CANDS || fetched >= MAX_FETCH || ctx.dead) break;
       const imgExempt = !askRobots(n, c.url, ROBOTS_MODE, SCHOOL_SITES);
-      if (!imgExempt && !(await robotsAllows(c.url))) { notes.push('robots.txt 가 막은 그림'); continue; }
+      if (!imgExempt && !(await robotsAllows(c.url))) { robotsHit = true; notes.push('robots.txt 가 막은 그림'); continue; }
       fetched += 1;
+      hopExempt = false;   // 이 그림의 넘어가기에서만 센다
       let got;
-      try { got = await getImage(c.url, page.url); } catch (e) { transient = true; notes.push(`받기 실패 (${netReason(e)})`); continue; }
-      if (got.problem) { if (got.transient) transient = true; notes.push(got.problem); continue; }
-      /* 그림 주소가 다른 사이트로 넘어갔으면 그 사이트에도 묻는다(쓰기 전에) */
-      const landedOther = hostOf(got.landed) !== hostOf(c.url);
-      const landedExempt = landedOther && !askRobots(n, got.landed, ROBOTS_MODE, SCHOOL_SITES);
-      if (landedOther && !landedExempt && !(await robotsAllows(got.landed))) { notes.push('robots.txt 가 막은 그림(넘어간 곳)'); continue; }
+      try { got = await getImage(c.url, page.url, mayGo); } catch (e) { transient = true; notes.push(`받기 실패 (${netReason(e)})`); const h = holdBack(notes[notes.length - 1]); if (h) return h; continue; }
+      if (got.problem) { if (got.transient) { transient = true; const h = holdBack(got.problem); if (h) return h; } notes.push(got.problem); continue; }
       tried += 1;   // 크기가 되는 그림만 센다 — 앞에 작은 아이콘 셋이 있다고 포스터를 못 보면 안 된다
       let out;
       try { out = await shrink(got.buf); } catch (e) { notes.push(`줄이기 실패 (${String(e.message).slice(0, 60)})`); continue; }
@@ -283,11 +342,11 @@ async function main() {
       if (ctx.dead) return { err: '시한 넘김' };
       fs.mkdirSync(IMG_DIR, { recursive: true });
       if (!fileExists(rel)) fs.writeFileSync(path.join(ROOT, rel), out.buf);
-      return { file: rel, src: c.key, whole: out.whole, noRobots: pageExempt || imgExempt || landedExempt, note: `${out.size} → ${Math.round(out.buf.length / 1024)}KB` };
+      return { file: rel, src: c.key, whole: out.whole, noRobots: pageNoRobots || imgExempt || hopExempt, note: `${out.size} → ${Math.round(out.buf.length / 1024)}KB` };
     }
     const why = [...new Set(notes)].slice(0, 3).join(' · ');
-    if (transient) return { err: `잠깐의 실패로 못 받음 (${why})` };
-    return { none: cands.length ? `포스터로 쓸 그림 없음 (${why})` : '글에 그림이 없음' };
+    if (transient) return { err: `잠깐의 실패로 못 받음 (${why})`, robots: robotsHit };
+    return { none: cands.length ? `포스터로 쓸 그림 없음 (${why})` : '글에 그림이 없음', robots: robotsHit };
   }
 
   let done = 0;
@@ -339,7 +398,7 @@ async function main() {
   for (const n of open) { const e = ledger.posts[n.id]; if (posters[n.id]) st.poster += 1; else if (e && e.none) st.none += 1; else if (e && e.err) st.err += 1; else st.wait += 1; }
   const lines = [
     `## 🖼 활동 포스터 사본 리포트 (${today})`, '',
-    `robots.txt: ${ROBOTS_MODE === 'school-own' ? '학교 게시판 글의 그 학교 사이트는 묻지 않음(학교 게시판 규칙) · 그 밖은 묻는다' : '모든 주소에서 묻는다(posterRobots 스위치)'}${unexempted ? ` · 묻지 않고 받았던 포스터 ${unexempted}건을 내리고 다시 봄` : ''}`,
+    `robots.txt: ${ROBOTS_MODE === 'own-host' ? '글 하나의 그 주소(글 화면·같은 주소 그림)는 묻지 않음 · 다른 주소는 묻는다' : ROBOTS_MODE === 'school-own' ? '학교 게시판 글의 그 학교 사이트만 묻지 않음 · 그 밖은 묻는다(posterRobots 스위치)' : '모든 주소에서 묻는다(posterRobots 스위치)'}${unexempted ? ` · 묻지 않고 받았던 포스터 ${unexempted}건을 내리고 다시 봄` : ''}${reblocked ? ` · robots.txt 로 막혔던 글 ${reblocked}건을 다시 봄` : ''}`,
     OFF ? '🔧 스위치 posters: off (collector/activity-config.json) — 받지 않고 색인을 비웠습니다.' : sharp ? `이번 실행: 글 ${done}건을 열어 봤습니다 (${Math.round((Date.now() - t0) / 1000)}초 · 예산 ${Math.round(BUDGET_MS / 1000)}초)` : `⚠️ 그림 도구(sharp)를 못 불러 이번엔 받지 않았습니다 — ${sharpErr}`,
     '',
     `**마감 전 글 ${open.length}건 중 포스터 ${st.poster}건** · 포스터 없음 ${st.none}건 · 실패(다시 시도) ${st.err}건 · 아직 안 봄 ${st.wait}건 · 지운 그림 ${removed}개`,

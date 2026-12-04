@@ -1,9 +1,9 @@
 {
  "auto-scho332282297artclviewdo|(예시) 전체성적 캡쳐본.pdf": {
-  "at": "2026-12-01",
+  "at": "2026-12-04",
   "why": "TypeError · fetch failed · ECONNRESET",
   "url": "https://www3.chosun.ac.kr/bbs/scho/332/379628/download.do",
-  "n": 5
+  "n": 6
  },
  "act-1flnnjr|해커톤 홍보물.pdf": {
   "at": "2026-11-22",
@@ -24,10 +24,10 @@
   "n": 1
  },
  "act-0dtydwi|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
-  "at": "2026-12-01",
+  "at": "2026-12-04",
   "why": "스크립트 주소를 못 풀었음",
   "url": "javascript:fileDown('HP.BRD.UPLOAD', '21505', '2'); return false;",
-  "n": 2
+  "n": 3
  },
  "auto-skor478127526artclviewdo|(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 모집 현황.pdf": {
   "at": "2026-12-03",

@@ -1,7 +1,29 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "[보건] 2026-2학기 기말고사 대비 건강관리 물품 지급 알림",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11722&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/c0bf71bf228919f7.webp"
+  },
+  {
+   "title": "[현장체험오픈센터] 도심지 오픈캠퍼스 교육 프로그램 1차 수강생 모집",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11721&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-03",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/c739a11cde46e8fe.webp",
+   "desc": "강원대학교 원주캠퍼스 현장체험오픈센터에서 「2026 도심지 오픈캠퍼스 교육 프로그램」 1차 강좌 수강생을 모집합니다."
+  },
   {
    "title": "강릉·원주캠퍼스 전공역량진단 실시 안내",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11720&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -398,25 +420,6 @@
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11655&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
    "postedAt": "2026-11-16",
    "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[도서관] 'SAC on MIRAE' - 뮤지컬 「프리다」 영상 상영 안내 (2026년 6회차)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11653&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-13",
-   "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[일반대학원 입학_2027 전기 추가] 춘천캠퍼스 일반대학원 신입생 모집",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11651&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-12",
    "school": "강원대학교",
    "campus": "",
    "src": "784a7e0d",

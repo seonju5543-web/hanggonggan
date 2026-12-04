@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": {
   "auto-sknou51815772artclviewdo": [
    {
@@ -194,17 +194,6 @@
     "at": "2026-11-20"
    }
   ],
-  "auto-krbbskr846184artclviewdo": [
-   {
-    "file": "auto-krbbskr846184artclviewdo/1-2026년_재_청로장학재단_제7기_장학생_선발_안내.pdf",
-    "name": "2026년 (재)청로장학재단 제7기 장학생 선발 안내.hwp",
-    "pages": 10,
-    "bytes": 301867,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
   "act-014n73m": [
    {
     "file": "act-014n73m/1-제2회_성신_SNS_홍보_영상_공모전_지정양식_3종_각_1부.pdf",
@@ -255,26 +244,6 @@
     "name": "★제18회 강릉관광기념품공모전 개최 공고문.hwp",
     "pages": 6,
     "bytes": 308669,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-097r9ga": [
-   {
-    "file": "act-097r9ga/1-2026년_전국과학경진대회_설명회_개최_안내.pdf",
-    "name": "2026년 전국과학경진대회 설명회 개최 안내.hwpx",
-    "pages": 2,
-    "bytes": 84336,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   },
-   {
-    "file": "act-097r9ga/2-2026년_전국과학경진대회_개요.pdf",
-    "name": "2026년 전국과학경진대회 개요.hwpx",
-    "pages": 4,
-    "bytes": 182269,
     "fonts": "ko-nanum-1",
     "kept": 1,
     "at": "2026-11-20"
@@ -432,6 +401,18 @@
     "mk": 4,
     "srcHash": "1cab24e2b7257f92",
     "at": "2026-11-26"
+   },
+   {
+    "file": "act-1cyhkb9/2-_26-977_보도자료_김진아_외교부_제2차관_한국국제교류재단_제주_본부_방문.pdf",
+    "name": "[26-977](보도자료) 김진아 외교부 제2차관, 한국국제교류재단 제주 본부 방문.pdf",
+    "pages": 2,
+    "bytes": 130616,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e018ce589a12610c",
+    "at": "2026-12-04"
    }
   ],
   "act-1avvq3z": [
@@ -931,18 +912,7 @@
   ],
   "auto-amepagescholarshipnotice-1909isv": [
    {
-    "file": "auto-amepagescholarshipnotice-1909isv/1-_장학회_양식_3_장학생추천서_외.pdf",
-    "name": "[장학회 양식 3] 장학생추천서 외.hwp",
-    "pages": 6,
-    "bytes": 226195,
-    "fonts": "ko-nanum-1",
-    "kept": 0.993,
-    "mk": 4,
-    "srcHash": "0961052be0d406c8",
-    "at": "2026-12-03"
-   },
-   {
-    "file": "auto-amepagescholarshipnotice-1909isv/2-2027년_서울카리타스장학회_장학생_선발_안내.pdf",
+    "file": "auto-amepagescholarshipnotice-1909isv/1-2027년_서울카리타스장학회_장학생_선발_안내.pdf",
     "name": "2027년 서울카리타스장학회 장학생 선발 안내.pdf",
     "pages": 1,
     "bytes": 541342,
@@ -951,7 +921,7 @@
     "mk": 4,
     "asIs": true,
     "srcHash": "81ea24ce83dd1ff7",
-    "at": "2026-12-03"
+    "at": "2026-12-04"
    }
   ],
   "auto-2675viewdocurrentpageno1": [
@@ -997,18 +967,7 @@
   ],
   "auto-oardid323691menuno200318": [
    {
-    "file": "auto-oardid323691menuno200318/1-_양식_융합인재장학_연구_프로젝트_지도교수_평가서.pdf",
-    "name": "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx",
-    "pages": 1,
-    "bytes": 67842,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "31ad7f6ad7fc6595",
-    "at": "2026-12-03"
-   },
-   {
-    "file": "auto-oardid323691menuno200318/3-2026-2학기_융합인재장학_신청안내_및_지급기준_통합본_FV.pdf",
+    "file": "auto-oardid323691menuno200318/2-2026-2학기_융합인재장학_신청안내_및_지급기준_통합본_FV.pdf",
     "name": "2026-2학기_융합인재장학_신청안내_및_지급기준_통합본 FV.pdf",
     "pages": 25,
     "bytes": 865595,
@@ -1017,7 +976,7 @@
     "mk": 4,
     "asIs": true,
     "srcHash": "349f8fabba957ddf",
-    "at": "2026-12-03"
+    "at": "2026-12-04"
    }
   ],
   "auto-krbbskr846310artclviewdo": [
@@ -1211,20 +1170,6 @@
     "at": "2026-12-03"
    }
   ],
-  "act-1y86d3w": [
-   {
-    "file": "act-1y86d3w/1-붙임2._제10회_소비자지향성_개선과제_공모전_모집요강.pdf",
-    "name": "붙임2. 제10회 소비자지향성 개선과제 공모전_모집요강.pdf",
-    "pages": 2,
-    "bytes": 170550,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "d1131c6139a81494",
-    "at": "2026-12-03"
-   }
-  ],
   "kosaf-2704393001": [
    {
     "file": "kosaf-2704393001/1-2026년_공주시산림조합_조합원_자녀_장학생_선발_및_안내문_게시용_.pdf",
@@ -1250,6 +1195,74 @@
     "srcHash": "540d95077376c230",
     "at": "2026-12-03"
    }
+  ],
+  "auto-amepagescholarshipnotice-0bdzryv": [
+   {
+    "file": "auto-amepagescholarshipnotice-0bdzryv/1-공문_재일한국인본국투자협회_2027년도_장학생_모집_공고.pdf",
+    "name": "공문) 재일한국인본국투자협회 2027년도 장학생 모집 공고.pdf",
+    "pages": 3,
+    "bytes": 125995,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "de0fb08d4c84ebdd",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-0wxlizv": [
+   {
+    "file": "act-0wxlizv/1-_JUIC_Triangle_활성화를_위한_제12회_부강포럼_및_K-방산_항공우주연구소_개소_기념_세미나.pdf",
+    "name": "_JUIC Triangle 활성화를 위한 제12회 부강포럼 및 K-방산 항공우주연구소 개소 기념 세미나.pdf",
+    "pages": 0,
+    "bytes": 1333947,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "1dac9785b10a8992",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-1mjc9u3": [
+   {
+    "file": "act-1mjc9u3/1-제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+    "name": "제17회 DB보험금융공모전 공모요강(텍스트).docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-1pd0il0": [
+   {
+    "file": "act-1pd0il0/1-02_제17회_DB보험금융공모전_공모요강.pdf",
+    "name": "02 제17회 DB보험금융공모전 공모요강.docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-0o8uhqr": [
+   {
+    "file": "act-0o8uhqr/1-Attachment_Cohort2027_Text.pdf",
+    "name": "Attachment Cohort2027_Text.pdf",
+    "pages": 1,
+    "bytes": 71493,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "7734583418383fdb",
+    "at": "2026-12-04"
+   }
   ]
  },
  "tried": {
@@ -1274,12 +1287,12 @@
    "mk": 4
   },
   "auto-skor478127526artclviewdo|(붙임2) 2026-2학기 국가근로장학금 운영계획서 및 자체선발기준.hwp": {
-   "at": "2026-12-01",
+   "at": "2026-12-04",
    "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   },
   "act-1eifjdd|261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).hwpx": {
-   "at": "2026-12-01",
+   "at": "2026-12-04",
    "why": "크기 밖(43965KB)",
    "mk": 4
   },
@@ -1294,28 +1307,23 @@
    "mk": 4
   },
   "auto-amepagescholarshipnotice-0k6yc5n|5-(서식) 공식 프로그램 참석 확약서.pdf": {
-   "at": "2026-12-01",
+   "at": "2026-12-04",
    "why": "HTTP 503",
    "mk": 4
   },
   "auto-bbssc58944731artclviewdo|5-(서식) 공식 프로그램 참석 확약서.pdf": {
-   "at": "2026-12-01",
+   "at": "2026-12-04",
    "why": "크기 밖(0KB)",
    "mk": 4
   },
   "auto-skor478127526artclviewdo|(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 모집 현황.pdf": {
-   "at": "2026-12-01",
+   "at": "2026-12-04",
    "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-   "at": "2026-12-01",
+   "at": "2026-12-04",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
-   "mk": 4
-  },
-  "act-1cyhkb9|[26-977](보도자료) 김진아 외교부 제2차관, 한국국제교류재단 제주 본부 방문.pdf": {
-   "at": "2026-12-01",
-   "why": "오류(TypeError · UND_ERR_SOCKET · fetch failed)",
    "mk": 4
   },
   "act-0kzq27b|참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp": {
@@ -1341,10 +1349,18 @@
    "review": true
   },
   "auto-2675viewdocurrentpageno1|동문교수회 장학생 선발 공고-2026.hwp": {
-   "at": "2026-12-03",
+   "at": "2026-12-04",
    "verdict": "broken",
    "mk": 4,
+   "ai": "mixed|붙임2)장학금신청서",
    "srcHash": "6d6032a1dcc16d00",
+   "review": true
+  },
+  "auto-2686viewdocurrentpageno1|2026년 재단법인 국민대학교 해공장학회 특별장학금 선발 공고_학생용.hwp": {
+   "at": "2026-12-04",
+   "verdict": "broken",
+   "mk": 4,
+   "srcHash": "13916543dc1cdd0b",
    "review": true
   }
  }

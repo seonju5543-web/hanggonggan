@@ -1,7 +1,25 @@
 {
  "school": "상명대학교",
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2027년 협성장학생 선발 계획 알림",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=770909&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=770909&attachNo=564783"
+    },
+    {
+     "name": "(붙임1-1)2027 건설노동자 자녀 협성장학생 선발계획안.pdf",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=770909&attachNo=564784"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-03"
+  },
   {
    "title": "[SAF Korea] 온라인 설명회 안내 (교내 SSAP 장학교환 프로그램 해당)",
    "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=770867&article.offset=0&articleLimit=10",

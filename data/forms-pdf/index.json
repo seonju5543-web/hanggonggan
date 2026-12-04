@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03",
+ "updatedAt": "2026-12-04",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -138,18 +138,6 @@
     "pages": 2,
     "bytes": 140353,
     "srcBytes": 55296,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-19"
-   }
-  ],
-  "act-1t6tf7v": [
-   {
-    "file": "act-1t6tf7v/1-_AIxSeoul_지원신청서_작품명_지원자_팀_명.pdf",
-    "name": "[AIxSeoul]지원신청서_작품명_지원자(팀)명.hwp",
-    "pages": 3,
-    "bytes": 205807,
-    "srcBytes": 243712,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-19"
@@ -652,6 +640,30 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-03"
    }
+  ],
+  "auto-amepagescholarshipnotice-1909isv": [
+   {
+    "file": "auto-amepagescholarshipnotice-1909isv/1-_장학회_양식_3_장학생추천서_외.pdf",
+    "name": "[장학회 양식 3] 장학생추천서 외.hwp",
+    "pages": 6,
+    "bytes": 226195,
+    "srcBytes": 92160,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-04"
+   }
+  ],
+  "auto-oardid323691menuno200318": [
+   {
+    "file": "auto-oardid323691menuno200318/1-_양식_융합인재장학_연구_프로젝트_지도교수_평가서.pdf",
+    "name": "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx",
+    "pages": 1,
+    "bytes": 67842,
+    "srcBytes": 37939,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-04"
+   }
   ]
  },
  "roles": {
@@ -677,6 +689,12 @@
   "auto-bbssc58944731artclviewdo": {
    "3-(서식) 포토에세이.docx": "form",
    "4-(서식) 과학탐구활동 실행 이력서.docx": "form"
+  },
+  "auto-amepagescholarshipnotice-1909isv": {
+   "[장학회 양식 3] 장학생추천서 외.hwp": "form"
+  },
+  "auto-oardid323691menuno200318": {
+   "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx": "form"
   }
  },
  "rejected": {

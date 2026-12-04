@@ -943,7 +943,11 @@
   "attGap": 0
  },
  "https://www.inha.ac.kr/bbs/kr/8/46193/artclView.do": {
-  "att": "2026-11-20",
+  "ok": "2026-12-03",
+  "at": "2026-12-03",
+  "tries": 0,
+  "name": "[학부-교외장학] 2027학년도 SK행복나눔재단 Sunny Scholar 6기 모집 안내",
+  "att": "2026-12-03",
   "attSeen": 0,
   "attGap": 0
  },
@@ -1179,7 +1183,11 @@
   "attGap": 0
  },
  "https://www.inha.ac.kr/bbs/kr/8/46315/artclView.do": {
-  "att": "2026-12-02",
+  "ok": "2026-12-03",
+  "at": "2026-12-03",
+  "tries": 0,
+  "name": "[학부-교외장학] 2026학년도 2학기 인천상공회의소 CEO아카데미 총동문회 장학생 선발 안내",
+  "att": "2026-12-03",
   "attSeen": 1,
   "attGap": 0
  },
@@ -1191,6 +1199,29 @@
  "https://home.knu.ac.kr/HOME/knussw/sub.htm?mv_data=aWR4PTIxODAmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=&nav_code=knu1619416593": {
   "att": "2026-12-02",
   "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12686/view.do?currentpageno=1": {
+  "ok": "2026-12-03",
+  "at": "2026-12-03",
+  "tries": 0,
+  "name": "2026년 재단법인 국민대학교 해공장학회 생활비지원 특별장학생 선발 안내(~12/6까지)",
+  "att": "2026-12-03",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552010?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "tries": 1,
+  "at": "2026-12-03",
+  "minBody": 100,
+  "name": "[교외] 아이들과미래재단 그루터기 학습멘토링 대학생 멘토 모집 안내(12/28 마감, 장학금 200만원)",
+  "att": "2026-12-03",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552009?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-03",
+  "attSeen": 0,
   "attGap": 0
  }
 }
