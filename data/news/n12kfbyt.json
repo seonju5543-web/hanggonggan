@@ -3,6 +3,16 @@
  "updatedAt": "2026-12-04",
  "items": [
   {
+   "title": "시험 부정행위 예방 및 처리 기준 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232798481&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
+   "postedAt": "2026-12-04",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2026-12-04",
+   "desc": "1. 시험 응시자 준수사항 - 필기구, 신분증 및 담당 교원이 허용한 물품을 제외한 모든 소지품은 가방 또는 감독관이 지정한 장소에 보관하여야 함"
+  },
+  {
    "title": "2026학년도 2학기 성적처리 일정 및 성적평가 기준 안내",
    "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232755899&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
    "postedAt": "2026-12-01",
@@ -151,17 +161,6 @@
    "src": "f3850bcd",
    "foundAt": "2026-11-08",
    "desc": "1. 신청기간 : 2026.11.11.(수) 17:00 까지 ※ 수업학적팀 신청서 제출 기준"
-  },
-  {
-   "title": "[대구한의대학교] 2026학년도 겨울 계절학기 학점교류 안내(2026.11.09.(월) 17:00)",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232359798&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar",
-   "postedAt": "2026-11-03",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-11-03",
-   "desc": "1. 신청기간 : 2026.11.09.(월) 17:00 까지 ※ 수업학적팀 신청서 제출 기준"
   }
  ]
 }

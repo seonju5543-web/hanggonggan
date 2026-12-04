@@ -3,6 +3,16 @@
  "updatedAt": "2026-12-04",
  "items": [
   {
+   "title": "공통 취약점 조치 작업에 따른 정보서비스 중지 안내(12.12(토) 19시 ~ 13(일) 6시)",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323725",
+   "postedAt": "2026-12-04",
+   "postId": "323725",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-04"
+  },
+  {
    "title": "공통 [추천채용] [(주)이데아코즈] 면세사업부문 어시스턴트 브랜드 매니저 정규직 전환형 인턴 추천채용",
    "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323701",
    "postedAt": "2026-12-01",
@@ -366,41 +376,6 @@
    "foundAt": "2026-11-08",
    "thumb": "data/news/img/900598c5a3402b44.webp",
    "desc": "서울캠퍼스 재학생의 건강한 대학생활과 중독 문제 예방을 위해 심리상담센터에서 온라인 예방 교육을 운영합니다 ."
-  },
-  {
-   "title": "공통 [추천채용] [현대백화점] 경영지원(회계/재무)부문 정규직 추천채용",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323491",
-   "postedAt": "2026-11-03",
-   "postId": "323491",
-   "kind": "채용",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-03",
-   "desc": "1. 모집 분야 1) 채용 직무 2. 지원자격 1) 모집전공 - 경영 , 경제 , 회계 , 세무"
-  },
-  {
-   "title": "공통 [추천채용] [마카롱팩토리] 채용·인사 운영 담당자(전환형 인턴) 추천채용",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323475",
-   "postedAt": "2026-11-03",
-   "postId": "323475",
-   "kind": "채용",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-03"
-  },
-  {
-   "title": "공통 [연구처] 경희대학교 연구처 연구진흥팀(국제) 계약직 채용 공고",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323467",
-   "postedAt": "2026-11-02",
-   "postId": "323467",
-   "kind": "채용",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-03",
-   "desc": "경희대학교 국제캠퍼스 연구처 연구진흥팀에서 함께 근무할 직원을 아래와 같이 모집합니다 ."
   }
  ]
 }

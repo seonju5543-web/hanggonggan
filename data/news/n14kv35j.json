@@ -3,6 +3,39 @@
  "updatedAt": "2026-12-04",
  "items": [
   {
+   "title": "MSDE학과 권혁동 교수 연구실 근로학생 모집",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898472&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/7d7234d4b406d45f.webp"
+  },
+  {
+   "title": "중앙도서관 리모델링 공사에 따른 일부 자료실 휴실 안내 (12/22~ 3층 휴실)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898466&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-04",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/3d9a40a889c5f3c0.webp"
+  },
+  {
+   "title": "중앙도서관 주제별 자료실 개편 예정 안내 (2027. 2.)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898465&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-04",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/a21bc126ffb63474.webp"
+  },
+  {
    "title": "[기획조정과] (재학생) 2026학년도 교육수요자만족도조사 실시 안내(~'26.12.11. 마감)",
    "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898448&qidx=4691&cate=10&allboard=false&nowpage=1",
    "postedAt": "2026-12-03",
@@ -395,37 +428,6 @@
    "foundAt": "2026-11-12",
    "thumb": "data/news/img/330eae2cabee866a.webp",
    "desc": "안녕하세요? 글로벌자유전공학부에서는 외국인 재학생과 함께 한국의 대표 도시를 찾아가는 K-로컬 문화 기행 <팔도유람> 프로그램을 새롭게 운영하고 있습니다."
-  },
-  {
-   "title": "[메이커] 3D프린터 장비교육",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897636&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-10",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/c22fa018ecc1a612.webp",
-   "desc": "서류 내용 미흡시 후순위로 선발 됨 ( 서명 누락, 작성 누락 등 )"
-  },
-  {
-   "title": "[대외협력처] 공릉동 소상공인 스탬프 투어 이벤트 경품 추첨 당첨자 발표",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897596&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-09",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-09",
-   "desc": "안녕하세요, 대외협력처입니다. 공릉동 소상공인 상생 스탬프 이벤트에 참여해주신 모든 분께 감사드립니다. 에어팟 경품 당첨자를 다음과 같이 안내드립니다."
-  },
-  {
-   "title": "[학생상담센터] 2026학년도 2학기 마음나눔 카페 '오늘, 커피한잔' 3차 사전 예약 중! (국립대학육성사업)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897594&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-09",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-09",
-   "desc": "★ 빼빼로 데이! 빼빼로와 함께 이야기할 곳이 필요하다면 마음나눔카페로 오세요. 바쁜 일상속에서 다과를 먹으며, 다양한 주제(수다, 게임 등)로 이야기를 나누는 시간이에요!"
   }
  ]
 }

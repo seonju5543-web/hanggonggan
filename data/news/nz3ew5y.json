@@ -3,6 +3,26 @@
  "updatedAt": "2026-12-04",
  "items": [
   {
+   "title": "일반공지 연세대학교 멀티LLM 서비스 오픈 안내 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944793/artclView.do",
+   "postedAt": "2026-12-04",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/529cf3fde9b0e392.webp",
+   "desc": "다양한 생성형 AI 모델을 한 곳에서 비교·활용 여러 LLM을 하나의 플랫폼에서 편리하게 이용하고, 업무·연구·학습 등 다양한 목적에 맞게 활용할 수 있는 서비스입니다."
+  },
+  {
+   "title": "일반공지 로그인 2단계 인증 시행 안내( Guide to Two-Step Authentication for Login) 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944796/artclView.do",
+   "postedAt": "2026-12-04",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-04"
+  },
+  {
    "title": "2026학년도 겨울 계절제 등록 안내(학부)",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944764/artclView.do",
    "postedAt": "2026-12-01",
@@ -144,16 +164,6 @@
    "campus": "",
    "src": "d66b0482",
    "foundAt": "2026-11-08"
-  },
-  {
-   "title": "제26회 윤동주 시문학상 모집",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944542/artclView.do",
-   "postedAt": "2026-11-03",
-   "school": "연세대학교",
-   "campus": "",
-   "src": "d66b0482",
-   "foundAt": "2026-11-03",
-   "desc": "연세대학교 윤동주기념사업회는 연세의 시인 윤동주의 시 정신을 기리고 그 뜻을 널리 전파하기 위해 전국의 대학(원)생을 대상으로 윤동주 시문학상을 개최합니다."
   }
  ]
 }
