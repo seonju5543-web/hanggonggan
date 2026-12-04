@@ -1,7 +1,17 @@
 {
  "school": "영남대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2026학년도 2학기 성적처리 일정 및 성적평가 기준 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232755899&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "2026학년도 2학기 기말시험 실시 및 부정행위자 처리 기준 안내",
    "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232557602&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
@@ -152,50 +162,6 @@
    "src": "f3850bcd",
    "foundAt": "2026-11-03",
    "desc": "1. 신청기간 : 2026.11.09.(월) 17:00 까지 ※ 수업학적팀 신청서 제출 기준"
-  },
-  {
-   "title": "[경북대학교] 2026학년도 겨울 계절학기 학점교류 안내(2026.11.04.(수) 17:00)",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232289183&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar",
-   "postedAt": "2026-10-29",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-11-01",
-   "desc": "1. 신청기간 : 2026.11.04.(수) 17:00 까지 ※ 수업학적팀 신청서 제출 기준"
-  },
-  {
-   "title": "[제주대학교] 2026학년도 겨울 계절학기 학점교류 안내(2026.11.05.(목) 17:00)",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232289223&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar",
-   "postedAt": "2026-10-29",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-11-01",
-   "desc": "1. 신청기간 : 2026.11.05.(목) 17:00 까지 ※ 수업학적팀 신청서 제출 기준"
-  },
-  {
-   "title": "[숙명여자대학교] 2026학년도 겨울 계절학기 학점교류 안내(2026.11.02.(월) 17:00)",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232204486&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar",
-   "postedAt": "2026-10-23",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-11-01",
-   "desc": "1. 신청기간 : 2026.11.02.(월) 17:00 까지 ※ 수업학적팀 신청서 제출 기준"
-  },
-  {
-   "title": "[부산대학교] 2026학년도 겨울 계절학기 학점교류 안내(2026.11.03.(화) 17:00)",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232204487&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar",
-   "postedAt": "2026-10-23",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-11-01",
-   "desc": "1. 신청기간 : 2026.11.03.(화) 17:00 까지 ※ 수업학적팀 신청서 제출 기준"
   }
  ]
 }

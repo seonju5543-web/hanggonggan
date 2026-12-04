@@ -1,7 +1,30 @@
 {
  "school": "영남대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2026-2학기 국가근로장학생 근로관련 유의사항 안내 [공휴일수업대체지정일 / 기말시험기간 / 방학기간 / 방학 중 근로제한시간 변경]",
+   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232755944&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "영남대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "2027년 재단법인 협성문화재단 신규장학생 선발 안내",
+   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232755839&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년 신규 협성장학생 선발계획안.pdf",
+     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=232755839&attachNo=382661"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2026년 12월 14일(월) ~ 2027년 1월 4일(월) - 협성문화재단으로 우편 접수(*등기우편/접수마감일 도착 분까지 인정)",
+   "school": "영남대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "2027년 1학기 농림축산식품부 청년창업농 장학금 신청 안내",
    "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232685050&article.offset=0&articleLimit=10",
@@ -378,20 +401,6 @@
    "school": "영남대학교",
    "campus": "",
    "foundAt": "2026-10-06"
-  },
-  {
-   "title": "2027년 대산농촌재단 장학생 선발 안내",
-   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=231907513&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "[붙임2] 2027 대산장학생 선발요강.pdf",
-     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=231907513&attachNo=378580"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "영남대학교",
-   "campus": "",
-   "foundAt": "2026-10-02"
   }
  ]
 }

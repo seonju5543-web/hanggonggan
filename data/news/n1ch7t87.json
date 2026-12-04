@@ -1,7 +1,28 @@
 {
  "school": "고려대학교 세종캠퍼스",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2026 겨울계절수업 폐강과목 목록 및 폐강과목신청자 수강신청 관련 안내",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/656/275075/artclView.do",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "board": "학사공지",
+   "src": "6d929437",
+   "foundAt": "2026-12-04",
+   "desc": "2026학년도 겨울계절수업 폐강과목 및 폐강과목 수강신청자를 대상으로 한 추가 수강신청 일정을 아래와 같이 안내합니다."
+  },
+  {
+   "title": "[세종] 휘트니스센터 동계학기 방학 종일/아침 회원권 온라인 접수 안내",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/664/275021/artclView.do",
+   "postedAt": "2026-12-02",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "src": "9d83aebf",
+   "foundAt": "2026-12-03"
+  },
   {
    "title": "[교양교육원] 제22회 세종캠퍼스 학부생 교양 교과목 신설 제안서 경진대회 심사 결과 안내",
    "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/656/274818/artclView.do",
@@ -155,18 +176,6 @@
    "src": "6d929437",
    "foundAt": "2026-11-03",
    "desc": "「 고려대학교 학칙 」 제 35 조 제 2 항 제 1 호 ( 이중전공 ), 「 학사운영규정 」 제 6 장 제 2 절 제 1 관 ( 이중전공 )"
-  },
-  {
-   "title": "2026년 ISIC 국제학생증 인증비 지원행사 안내 (무료발급)",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/664/274153/artclView.do",
-   "postedAt": "2026-11-02",
-   "kind": "학사",
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "src": "9d83aebf",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/a5dbdf1aa711bbfd.webp",
-   "desc": "해외여행, 어학연수, 교환학생, 배낭여행 필수템! ISIC 국제학생증 으로 전 세계 15만여 개 학생 할인 혜택 을 누려보세요. 행사 기간 동안 인증비 19,000원을 전액 지원하여 무료로 발급받을 수 있습니다."
   }
  ]
 }

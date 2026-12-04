@@ -60,7 +60,7 @@ function renderHomeMap() { if (state.profile) loadMapIfSchoolChanged(); }
 /* 가게 카드 — 공고 카드와 한 벌(cardShellHtml). 윗줄: 갈래 칩 · 구역 · 순위(상위 10곳) / 이름 / 아랫줄: 특징 꼬리표 · 정문 거리 */
 function mapCardHtml(pl, cat, rank) {
   const label = (MapPlaces.CAT_BY_KEY[cat] || {}).label || '';
-  const tags = (pl.tags || []).filter((t) => !t.note).slice(0, 3).map((t) => t.t);
+  const tags = MapPlaces.cardTags(pl.tags).slice(0, 3).map((t) => t.t);   // 알림용 꼬리표(친절·주차·반려동물)는 뒤로
   return cardShellHtml({
     attrs: `type="button" data-map-place="${esc(pl.id)}"`,
     chip: `<span class="badge badge-kind">${esc(label)}</span>`,
@@ -274,7 +274,7 @@ function mapSendToFrame(focus) {
 
 /* 가게 시트 — 절 차례 고정: 재학생 의견 → 리뷰에서 모은 특징 → 기본 정보 */
 function mapPlaceSheetHtml(pl) {
-  const pros = (pl.tags || []).filter((t) => !t.note);
+  const pros = MapPlaces.cardTags(pl.tags);
   const notes = (pl.tags || []).filter((t) => t.note);
   const rc = MapPlaces.reviewCount(pl);
   const tagRow = (t) => {
@@ -286,6 +286,9 @@ function mapPlaceSheetHtml(pl) {
   const dong = (/\s(\S+?(?:동|\d+가|읍|면))(?:\s|\d|$)/.exec(' ' + (pl.address || '')) || [])[1] || '';
   const naver = `https://map.naver.com/p/search/${encodeURIComponent((pl.name + ' ' + dong).trim())}`;
   const tel = String(pl.tel || '').replace(/[^\d-]/g, '');
+  /* 가게가 네이버에 스스로 등록한 링크(홈페이지·인스타 등 · 지역 검색 link 칸 그대로) — 네이버 지도 주소면 아래 단추와 겹쳐 뺀다(12-01) */
+  const home0 = safeUrl(pl.link || '');
+  const home = home0 && !/^https?:\/\/(m\.)?(map|place|naver)\.(naver\.com|me)/.test(home0) ? home0 : '';
   return `
     <div class="sheet-handle"></div>
     <div class="sheet-body">
@@ -306,6 +309,7 @@ function mapPlaceSheetHtml(pl) {
         ${pl.address ? `<p class="map-info">${esc(pl.address)}</p>` : ''}
         ${pl.category ? `<p class="map-info">${esc(pl.category)}</p>` : ''}
         ${tel ? `<p class="map-info"><a href="tel:${esc(tel)}">${esc(pl.tel)}</a></p>` : ''}
+        ${home ? `<p class="map-info"><a href="${esc(home)}" target="_blank" rel="noopener">가게가 올린 링크 ↗</a></p>` : ''}
         <a class="btn btn-ghost map-naver" href="${esc(naver)}" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>
       </section>
     </div>`;
@@ -317,7 +321,8 @@ function openMapPlace(id) {
   $('#detail-sheet').innerHTML = mapPlaceSheetHtml(pl);
   sheetBack = null;            // 내리면 닫힌다 — 지도 화면이 그대로 밑에 있다
   openSheetShell(0);
-  mapSendToFrame(id);          // 지도에서 그 핀을 크게
+  mapView.keepView = true;     // 확대해 둔 지도를 처음 자리로 되돌리지 않는다(12-01 고침 — 카드를 누르면 지도가 튀었다)
+  mapSendToFrame(id);          // 지도에서 그 핀을 빨갛게(화면 밖이면 그쪽으로 옮긴다)
 }
 
 /* 누름 — 지도 화면 안은 한 곳에서(판·칩은 다시 그려지므로 문서에 위임) */
@@ -360,13 +365,24 @@ document.addEventListener('change', (e) => {
   mapSendToFrame();
 });
 
+function mapFrameFailed(on) {
+  const stage = document.querySelector('#map-view .map-stage');
+  if (!stage) return;
+  let note = stage.querySelector('.map-fail');
+  if (!on) { if (note) note.remove(); return; }
+  if (!note) { note = document.createElement('p'); note.className = 'map-fail'; note.textContent = '지도를 불러오지 못했어요 · 가게 목록은 아래에서 볼 수 있어요'; stage.appendChild(note); }
+  if (mapView.snap === 'peek') mapSetSnap('half');
+}
+
 /* 지도에서 온 말 — 같은 출처(map.html)만 믿는다 */
 window.addEventListener('message', (e) => {
   if (e.origin !== MAP_FRAME_ORIGIN) return;
   const fr = document.getElementById('map-frame');
   if (!fr || e.source !== fr.contentWindow) return;
   const d = e.data || {};
-  if (d.type === 'ready') mapSendToFrame();
+  if (d.type === 'ready') { mapFrameFailed(false); mapSendToFrame(); }
+  /* 지도를 못 띄웠다(네이버 인증 실패·스크립트를 못 받음) — 빈 회색 칸으로 두지 않고 알리고 목록을 올린다(12-01 고침) */
+  else if (d.type === 'error') mapFrameFailed(true);
   /* 핀·묶음을 누르면 그 자리 가게 목록을 아래 판에(네이버 지도처럼 · 11-30 지시) — 시트를 바로 열지 않는다. 카드를 누르면 가게 시트 */
   else if (d.type === 'pick') {
     const known = new Set(mapPlaces(mapView.cat).map((p) => p.id));

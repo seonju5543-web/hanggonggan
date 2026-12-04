@@ -88,6 +88,29 @@ export async function runMapGates(eq) {
   eq('  캠퍼스 이름뿐이면 기본은 안 고르고(지난 정문을 먼저 쓴다) · 그것도 없을 때만 건물 아닌 첫 캠퍼스(12-01 홍대·서울대 등)',
     [R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교'), R.pickGate([gi('서울대학교병원', 37.58), gi('서울대학교 관악캠퍼스', 37.46)], '서울대학교', { allowCampus: true }).title],
     [null, '서울대학교 관악캠퍼스']);
+  /* 12-02 넷째 실행: 방송대 → 「평택학생회」(경기 평택) · 정문이 있을 동네(map-config.json gateArea)를 적은 학교는 그 주소만 정문 */
+  const ga = (t, addr) => ({ ...gi(t, 37.5), address: addr });
+  eq('  정문 동네(gateArea): 주소에 그 동네가 없으면 정문이 아니다 · 있으면 고른다 · 학생회도 건물 · 로봇은 동네를 설정에서 읽고 리포트에 정문 이름을 적는다',
+    [R.pickGate([ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동 38-1')], '한국방송통신대학교', { allowCampus: true, area: '종로구' }),
+     R.pickGate([ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동'), ga('한국방송통신대학교 서울캠퍼스', '서울특별시 종로구 동숭동 169')], '한국방송통신대학교', { allowCampus: true, area: '종로구' }).title,
+     R.isBuildingName('한국방송통신대학교 평택학생회'),
+     /gateArea/.test(read("collector/map-collect.mjs")) && /정문 「\$\{f\.gate\.name/.test(read("collector/map-collect.mjs"))],
+    [null, '한국방송통신대학교 서울캠퍼스', true, true]);
+  /* 12-02 다섯째 실행: 방송대가 종로구 안에서 정문을 못 찾았는데 무엇을 받았는지 몰랐다 — 검색어를 차례로 · 받은 결과를 남긴다 */
+  if (typeof R.findGate === 'function') {
+    const fake = (tbl) => async (_k, q) => ({ items: tbl[q] || [] });
+    const f1 = await R.findGate(fake({ A: [ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동')], B: [ga('한국방송통신대학교', '서울특별시 종로구 동숭동 169')] }), ['A', 'B'], { area: '종로구' });
+    const f2 = await R.findGate(fake({ A: [ga('한국방송통신대학교 평택캠퍼스', '경기도 평택시 통복동')] }), ['A'], { area: '종로구', prevGate: { name: '한국방송통신대학교 평택학생회', address: '경기도 평택시', lat: 37, lng: 127 } });
+    eq('  정문 찾기: 첫 검색어에서 동네 밖이면 다음 검색어 · 못 찾으면 받은 결과(이름·주소)를 남기고 동네 밖 지난 정문은 안 쓴다 · 리포트에 받은 결과',
+      [f1.gate && f1.gate.name, f2.gate, f2.seen, /받은 결과: \$\{seenGate/.test(read('collector/map-collect.mjs'))],
+      ['한국방송통신대학교', null, ['한국방송통신대학교 평택캠퍼스(경기도 평택시 통복동)'], true]);
+    /* 12-02 여섯째 실행 실측: 본부가 「국립 한국방송통신대학교」 — 앞의 「국립」을 떼면 학교 이름과 같다 · 분류가 대학이 아니어도 이름이 같으면 정문 · 주차장은 아니다 */
+    const real = [{ title: '국립 한국방송통신대학교주차장', category: '주차장', address: '서울특별시 종로구 동숭동 1', mapx: '1270020000', mapy: '375790000' },
+      { title: '한국방송통신대학교 별관', category: '대학교', address: '서울특별시 종로구 이화동 1', mapx: '1270030000', mapy: '375780000' },
+      { title: '국립 한국방송통신대학교', category: '교육,학문>교육기관', address: '서울특별시 종로구 동숭동 169', mapx: '1270028000', mapy: '375791000' }];
+    const f3 = await R.findGate(fake({ Q: real }), ['Q'], { area: '종로구', school: '한국방송통신대학교' });
+    eq('  정문 찾기: 「국립 ○○대학교」는 ○○대학교와 같은 이름 · 분류가 달라도 이름이 같으면 정문 · 주차장·별관은 아니다(방송대 실측)', f3.gate && f3.gate.name, '국립 한국방송통신대학교');
+  } else eq('  정문 찾기 함수(findGate)가 있다', false, true);
   eq('  역 이름 · 동 이름', [R.stationName('<b>공릉역</b> 7호선'), R.dongOf('서울특별시 노원구 공릉동 172')], ['공릉역', '공릉동']);
   const gate = { lat: 37.6323, lng: 127.0772 };
   const zones = [{ id: 'gate', ...gate }, { id: 'st:공릉역', name: '공릉역', lat: 37.6255, lng: 127.0729 }];
@@ -181,7 +204,6 @@ export async function runMapGates(eq) {
   const noGate = async (url) => { const u = new URL(url); if (u.pathname.endsWith('/local') && u.searchParams.get('query') === '홍익대학교') return { ok: true, json: async () => ({ items: [] }) }; return fakeFetch(url); };
   const rg = await R.runMap({ root: tmp, today: '2026-12-20', all: true, fetchImpl: noGate, env, log: () => {} });
   eq('  정문 검색이 비어도 지난 파일의 정문으로 다시 모은다', [rg.wrote, JSON.parse(fs.readFileSync(path.join(tmp, rel), 'utf8')).gate.name], [[rel], '홍익대학교']);
-  fs.rmSync(tmp, { recursive: true, force: true });
 
   /* ⑧ 앱·지도 페이지 연결 */
   const html = read('index.html'), sw = read('sw.js'), cm = read('campus-map.js'), mh = read('map.html'), app = require('./app-source.cjs').appSource();
@@ -207,6 +229,86 @@ export async function runMapGates(eq) {
   eq('  지도 페이지는 Referer 를 끄지 않는다(네이버가 서비스 URL 을 Referer 로 확인)', /name="referrer" content="no-referrer"/.test(mh), false);
   eq('  🔴 화면이 로봇 특징을 「학생 리뷰」·「후기」라 부르지 않는다 · 「리뷰 n건에서 모은 특징」', [/학생 ?리뷰|재학생 리뷰|후기/.test(cm), /에서 모은 특징/.test(cm)], [false, true]);
   eq('  홈을 그릴 때 부른다 · 지도는 같은 출처의 말만 듣는다', [/renderHomeMap\(\)/.test(app), /e\.origin !== MAP_FRAME_ORIGIN/.test(cm), /e\.origin !== ORIGIN/.test(read('map-frame.js'))], [true, true, true]);
+  { /* 12-01 지시 — 지도 위엔 순위가 없다(네이버처럼 겹친 곳은 숫자만 · 한 곳은 같은 핀) · 순위는 목록·시트에만 */
+    const mf = read('map-frame.js');
+    const body = mf.slice(mf.indexOf('function render()'), mf.indexOf('function place('));
+    eq('  지도 표식에 순위 글자가 없다 · 묶음은 숫자만 · 한 곳은 같은 핀', [/el\([^;]*rank|String\([^)]*rank|textContent[^;]*rank/.test(body), /members\.length \+ '곳'\)|String\(n\) \+/.test(body), /el\('clu'[^;]*String\(n\)\)/.test(body), /lead\.top/.test(body), /el\('pin'/.test(body)], [false, false, true, false, true]);
+  }
+  { /* 12-01 「저 기능에서 오류 나는 부분」 — 진짜 브라우저 + 가짜 네이버 스크립트로 눌러 보고 찾은 넷 */
+    const mf = read('map-frame.js'), cm2 = read('campus-map.js'), mh2 = read('map.html');
+    const opener = cm2.slice(cm2.indexOf('function openMapPlace('), cm2.indexOf('/* 누름'));
+    eq('  카드를 눌러도 확대해 둔 지도가 처음 자리로 튀지 않는다(keepView 를 먼저)', /keepView = true;[\s\S]*mapSendToFrame\(id\)/.test(opener), true);
+    eq('  지도 쪽은 keepView + 한 곳이면 화면 밖일 때만 옮긴다', /if \(d\.keepView\)[\s\S]*hasLatLng/.test(mf), true);
+    eq('  지도를 못 띄우면(인증 실패·스크립트 못 받음) 빈 칸 대신 알리고 목록을 올린다', [/d\.type === 'error'\) mapFrameFailed\(true\)/.test(cm2), /mapSetSnap\('half'\)/.test(cm2.slice(cm2.indexOf('function mapFrameFailed'))), /type: 'error'/.test(mf)], [true, true, true]);
+    eq('  이름표는 겹치지 않을 때만 붙인다', [/labeled\[c\.lead\.id\]/.test(mf), /taken\.some/.test(mf)], [true, true]);
+    eq('  map.html 의 meta CSP 에 frame-ancestors 가 없다(meta 에선 무시되고 콘솔 오류만 낸다)', /frame-ancestors/.test(mh2.replace(/<!--[\s\S]*?-->/g, '')), false);
+  }
+  { /* 12-01 「정보 더 수집해서 더 많은 정보들이 뜨게」 — 가게 수·꼬리표를 늘리되 근거 규칙은 그대로 */
+    const t2 = (txt, cat) => MP.extractTags([{ url: 'a', title: '', text: txt }, { url: 'b', title: '', text: txt }], cat).map((x) => x.id);
+    eq('  새 꼬리표 — 친절·주차·반려동물·뷰·분위기 · 「불친절」「주차 불가」는 거꾸로 안 붙는다 · 「리뷰」는 뷰가 아니다',
+      [t2('사장님이 친절하세요', 'cafe'), t2('직원이 불친절했다', 'cafe'), t2('주차장이 있어 편했다', 'food'), t2('주차는 불가해요', 'food'), t2('애견 동반 가능해요', 'cafe'), t2('리뷰 보고 갔어요', 'bar'), t2('루프탑 야경', 'bar'), t2('분위기 좋은 술집', 'bar')],
+      [['kind'], [], ['parking'], [], ['pet'], [], ['view'], ['mood']]);
+    const one = MP.extractTags([{ url: 'a', title: '', text: '정말 친절해요' }], 'cafe');
+    eq('  새 꼬리표도 글 한 건으로는 안 붙는다', one, []);
+    const sc = (tags) => MP.scorePlace({ reviews: {}, tags, dist: 100 }, { cat: 'cafe', asOf: '2026-12-01', popRank: 0.5 }).parts.fit;
+    eq('  알림용(친절·주차·반려동물)은 순위 점수에 안 든다 · 카드·요약에선 뒤로', [sc([{ id: 'kind', n: 9 }, { id: 'parking', n: 5 }, { id: 'pet', n: 3 }]), sc([{ id: 'study', n: 2 }]) > 0,
+      MP.cardTags([{ id: 'kind', n: 9 }, { id: 'wait', n: 5, note: true }, { id: 'study', n: 2 }]).map((t) => t.id), /^공부하기 좋고/.test(MP.summarize([{ id: 'kind', n: 9 }, { id: 'study', n: 2 }]))],
+      [0, true, ['study', 'kind'], true]);
+    eq('  갈래마다 검색어 12개 이상(지역 검색은 한 번에 5곳뿐) · 파일에 남기는 수 80', [MP.CATS.every((c) => c.queries.length >= 12 && new Set(c.queries).size === c.queries.length), MP.KEEP], [true, 80]);
+    eq('  가게가 몰린 동네 이름으로 한 번 더 — 두 곳 이상 나온 동만 · 이미 쓴 이름은 빼고 많은 순',
+      R.extraDongs([{ address: '서울 마포구 서교동 1' }, { address: '서울 마포구 서교동 2' }, { address: '서울 마포구 동교동 3' }, { address: '서울 마포구 동교동 4' }, { address: '서울 마포구 동교동 5' }, { address: '서울 마포구 합정동 6' }], ['서교동']), ['동교동']);
+    eq('  줄어든 결과로 덮지 않는다(60% 미만) · 처음 파일은 그대로 쓴다', [R.shrankTooMuch(100, 59), R.shrankTooMuch(100, 60), R.shrankTooMuch(0, 3)], [true, false, false]);
+    /* 규칙 판(COLLECT_V)이 바뀌면 날짜를 기다리지 않고 다시 모은다 · 같은 판이면 이레 동안 쉰다 */
+    const stP = path.join(tmp, 'collector/map-state.json');
+    const st = JSON.parse(fs.readFileSync(stP, 'utf8'));
+    st.schools['홍익대학교'] = { ...st.schools['홍익대학교'], checkedAt: '2026-12-20', v: R.COLLECT_V - 1 };
+    fs.writeFileSync(stP, JSON.stringify(st));
+    const rv = await R.runMap({ root: tmp, today: '2026-12-21', fetchImpl: fakeFetch, env, log: () => {} });
+    const rv2 = await R.runMap({ root: tmp, today: '2026-12-22', fetchImpl: fakeFetch, env, log: () => {} });
+    eq('  규칙 판이 다르면 하루 만에도 다시 모으고 판을 적는다 · 같은 판이면 쉰다', [rv.wrote.length, JSON.parse(fs.readFileSync(stP, 'utf8')).schools['홍익대학교'].v, rv2.wrote.length], [1, R.COLLECT_V, 0]);
+    const keep = fs.readFileSync(path.join(tmp, rel), 'utf8');
+    const tiny = async (url) => { const u = new URL(url); const kind = u.pathname.split('/').pop(); const qy = u.searchParams.get('query');
+      if (kind === 'local' && qy !== '홍익대학교' && !/지하철/.test(qy)) return { ok: true, json: async () => ({ items: [shops[0]] }) };
+      return fakeFetch(url); };
+    const rs = await R.runMap({ root: tmp, today: '2026-12-30', all: true, fetchImpl: tiny, env, log: () => {} });
+    if (process.env.MAP_GATE_DEBUG) console.log(rs.report.join('\n'), keep.length);
+    eq('  다시 모았는데 크게 줄었으면 옛 파일 그대로 · 리포트에 적는다', [fs.readFileSync(path.join(tmp, rel), 'utf8') === keep, /옛 파일 그대로/.test(rs.report.join('\n'))], [true, true]);
+    const st3 = JSON.parse(fs.readFileSync(stP, 'utf8'));
+    st3.schools['홍익대학교'].v = R.COLLECT_V - 1; st3.schools['홍익대학교'].triedAt = '2027-01-05';
+    fs.writeFileSync(stP, JSON.stringify(st3));
+    let asked = 0;
+    const count = async (url) => { asked += 1; return fakeFetch(url); };
+    await R.runMap({ root: tmp, today: '2027-01-05', fetchImpl: count, env, log: () => {} });
+    const sameDay = asked;
+    await R.runMap({ root: tmp, today: '2027-01-06', fetchImpl: count, env, log: () => {} });
+    eq('  오늘 해 보고 못 쓴 학교는 같은 날 다시 두드리지 않는다 · 다음 날엔 다시', [sameDay <= 4, asked - sameDay > 4], [true, true]);
+    /* 나란히 묻기 — 결과 차례는 넣은 차례 그대로 · 동시에 n 개까지만 · 시작 간격은 makeSearch 가 지킨다 */
+    let live = 0, peak = 0;
+    const po = await R.inPool([5, 1, 3, 2, 4], 2, async (x) => { live += 1; peak = Math.max(peak, live); await new Promise((r) => setTimeout(r, x * 3)); live -= 1; return x * 10; });
+    eq('  나란히 묻기: 차례 그대로 · 동시에 n 개까지만 · 4개(초당 10번 아래 — 시작 간격 110ms)', [po, peak, R.SEARCH_PARALLEL], [[50, 10, 30, 20, 40], 2, 4]);
+    /* 12-01 셋째 실행 — 하루 한도(429)가 차서 숭실대가 꼬리표 빈 파일로 덮이고 1,140번이 헛걸음 · 지난 정문이 「교육대학원」·「별관」으로 이어져 옴 */
+    eq('  건물 이름은 정문이 아니다(교육대학원·법학전문대학원·별관) · 학교·캠퍼스 이름은 정문', ['인하대학교 교육대학원', '부산대학교 법학전문대학원', '한국방송통신대학교 별관', '인하대학교', '건국대학교 서울캠퍼스'].map(R.isBuildingName), [true, true, true, false, false]);
+    /* 12-02 실행: 경기대 → 서울 「사회교육원」 · 방송대 → 「안양시학습관」 · 중앙대 → 「적십자간호대학」이 정문으로 뽑혔다 */
+    eq('  딸린 기관(사회교육원·학습관·지역대학·간호대학)도 정문이 아니다 · 지역 이름이 든 학교·캠퍼스는 정문', ['경기대학교 사회교육원', '한국방송통신대학교 안양시학습관', '한국방송통신대학교 서울지역대학', '중앙대학교 적십자간호대학', '서울교육대학교', '경기대학교 수원캠퍼스'].map(R.isBuildingName), [true, true, true, true, false, false]);
+    /* 12-02 둘째 실행: 부경대 → 「창의관」 — ○○관·○○홀로 끝나면 건물 */
+    eq('  ○○관·○○홀로 끝나는 이름은 건물 · 캠퍼스·교정은 정문', ['부경대학교 창의관', '연세대학교 백주년기념관', '고려대학교 인촌기념홀', '부경대학교 대연캠퍼스', '가톨릭대학교 성심교정'].map(R.isBuildingName), [true, true, true, false, false]);
+    eq('  한 학교 검색이 2% 넘게(그리고 5번 넘게) 실패하면 그 파일은 안 쓴다', [R.tooManyFails(800, 5), R.tooManyFails(800, 17), R.tooManyFails(100, 6), R.tooManyFails(800, 16)], [false, true, true, false]);
+    const st4 = JSON.parse(fs.readFileSync(stP, 'utf8'));
+    st4.schools['홍익대학교'] = { checkedAt: '2027-01-01', v: R.COLLECT_V - 1 };
+    fs.writeFileSync(stP, JSON.stringify(st4));
+    const before4 = fs.readFileSync(path.join(tmp, rel), 'utf8');
+    let n429 = 0, okCalls = 0;
+    const quota = async (url) => { const kind = new URL(url).pathname.split('/').pop();
+      if (kind === 'blog' || kind === 'cafearticle') { if (okCalls++ < 6) return fakeFetch(url); n429 += 1; return { ok: false, status: 429, json: async () => ({}) }; }
+      return fakeFetch(url); };
+    const rq = await R.runMap({ root: tmp, today: '2027-01-10', fetchImpl: quota, env, log: () => {} });
+    const rep4 = rq.report.join('\n');
+    eq('  하루 한도(429 연달아)면 그 뒤로 묻지 않고 · 리뷰 글을 못 받은 학교는 옛 파일 그대로 · 리포트에 적는다',
+      [n429 <= 2 * (R.QUOTA_429_RUN + R.SEARCH_PARALLEL), fs.readFileSync(path.join(tmp, rel), 'utf8') === before4, /하루 무료 한도/.test(rep4), /옛 파일 그대로/.test(rep4)], [true, true, true, true]);
+    const sameGate = R.pickGate([{ title: '인하대학교 교육대학원', category: '대학교', mapx: '1266514060', mapy: '374513470' }], '인하대학교');
+    eq('  검색이 건물만 주면 정문을 고르지 않는다', sameGate, null);
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
   eq('  서비스워커가 다섯 파일을 담는다', ['map-places.js', 'map-config.js', 'campus-map.js', 'map.html', 'map-frame.js'].every((f) => sw.includes(`'${f}'`)), true);
   eq('  학생 화면 스위치(enabled)가 있고 화면이 그것을 본다 — 개발자 승인 전엔 false', [/enabled:/.test(read('map-config.js')), /if \(!mapEnabled\(\)\) return;/.test(cm), /return mapEnabled\(\) && /.test(cm)], [true, true, true]);
   eq('  지도 Client ID 자리가 있다(비면 지도 칸 없이 목록만 · Secret 은 두지 않는다)', [/naverClientId/.test(read('map-config.js')), /secret/i.test(read('map-config.js').replace(/Client Secret 은 여기 넣지 않는다/, ''))], [true, false]);

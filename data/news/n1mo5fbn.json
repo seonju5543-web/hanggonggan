@@ -1,7 +1,18 @@
 {
  "school": "세종대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "「제3회 IoT & AI Open Platform Challenge(동계 개발자 챌린지)」 참가 학생 모집 안내",
+   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897498&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-03",
+   "kind": "행사",
+   "school": "세종대학교",
+   "campus": "",
+   "src": "8a741b47",
+   "foundAt": "2026-12-04",
+   "desc": "사물인터넷 혁신융합대학사업단 학부생 여러분의 많은 관심과 참여 바랍니다. ◦ 대회 주제 : IoT 국제표준(oneM2M) 기반 사물인터넷 플랫폼을 활용한 AIoT 서비스 개발 ◦ TRACK 1 : 학부 2학년(학부…"
+  },
   {
    "title": "2027년도 세종아트갤러리 상반기 (27년 3월 1일 ~ 27년 8월 31일) 대관 신청 안내",
    "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897088&article.offset=0&articleLimit=10",

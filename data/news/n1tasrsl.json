@@ -1,7 +1,28 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2027학년도 1학기 전부, 전과 시행 안내문",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12639/view.do?currentPageNo=1",
+   "postedAt": "2026-11-27",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/c8f850a1a4ace698.webp"
+  },
+  {
+   "title": "2027학년도 1학기 전부, 전과 접수 일자 변경 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12668/view.do?currentPageNo=1",
+   "postedAt": "2026-11-27",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-02"
+  },
   {
    "title": "2026-2학기 Customized전공 인정 신청 안내(학부) (~11/30(월)까지)",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12631/view.do?currentPageNo=1",
@@ -162,27 +183,6 @@
    "src": "78d70305",
    "foundAt": "2026-11-08",
    "thumb": "data/news/img/6777cd971c4934b1.webp"
-  },
-  {
-   "title": "학사 수료예정증명서 발급 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12577/view.do?currentPageNo=1",
-   "postedAt": "2026-10-27",
-   "kind": "학사",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/46649198969ba71f.webp"
-  },
-  {
-   "title": "2026학년도 2학기 중간 수업평가 시행 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12491/view.do?currentPageNo=1",
-   "postedAt": "2026-10-14",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-11-01",
-   "thumb": "data/news/img/888125654a8e6c20.webp"
   }
  ]
 }

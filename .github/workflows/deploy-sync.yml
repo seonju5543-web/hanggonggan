@@ -34,7 +34,8 @@ on:
       '원문 링크 확인 로봇',                  # data/link-check.json — 확정된 문제 링크(앱이 링크 이름을 정직하게 바꾼다 · 2026-10-03 신설)
       '유료 카드 읽기',                       # data/card-read.json — 유료로 읽은 카드 칸 (2026-11-15 신설 · 빠지면 최대 12시간 앱에 안 나간다)
       '유료 최종 검토',                       # data/card-read.json — 카드에 빠진 내용을 자동으로 넣는다 (2026-11-21)
-      '학생지도 가게 수집']                   # data/map/ — 홈 「우리 학교 주변」 학생지도 (2026-11-29 신설 · 학교별 파일)
+      '학생지도 가게 수집',                   # data/map/ — 홈 「우리 학교 주변」 학생지도 (2026-11-29 신설 · 학교별 파일)
+      '활동 포스터 사본']                     # data/act-posters.json·data/act-posters/ — 홈 대외활동 포스터 띠 (2026-12-02 신설)
     types: [completed]
   push:
     branches: ['claude/nice-heisenberg-WESq5']

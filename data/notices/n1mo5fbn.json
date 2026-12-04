@@ -1,6 +1,6 @@
 {
  "school": "세종대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
   {
    "title": "2027-1학기 국가근로 장학생 신청 안내",
@@ -106,15 +106,6 @@
    "school": "세종대학교",
    "campus": "",
    "foundAt": "2026-10-15"
-  },
-  {
-   "title": "2026-2 학업수석총장장학금 선발 안내",
-   "url": "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=view&articleNo=894170&article.offset=0&articleLimit=10",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "세종대학교",
-   "campus": "",
-   "foundAt": "2026-10-02"
   }
  ]
 }

@@ -1413,6 +1413,55 @@
    "added": "2026-11-30",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-sknou51823883artclviewdo",
+   "name": "[장학] 2026학년도 2학기 KAI사업본부 AX·XR콘텐츠혁신센터 국가근로장학생 모집 공고",
+   "target": "2026학년도 2학기 KAI사업본부 AX·XR콘텐츠혁신",
+   "added": "2026-12-01",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-krbbskr846315artclviewdo",
+   "name": "[학부-교외장학] 2026학년도 2학기 인천상공회의소 CEO아카데미 총동문회 장학생 선발 안내",
+   "target": "2026학년도 2학기 인천상공회의소 CEO아카데미 총동",
+   "added": "2026-12-02",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-krbbskr846310artclviewdo",
+   "name": "[학부-교외장학] 2027년도 서부공감 위피스쿨 18기 멘토 모집 안내",
+   "target": "2027년도 서부공감 위피스쿨 18기 멘토 모집 안내",
+   "added": "2026-12-02",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-1909isv",
+   "name": "[교외] 서울카리타스장학회 장학생 선발 안내(12/30 마감, 생활비 연 300만원)",
+   "target": "서울카리타스장학회 장학생 선발 안내(12/30 마감, ",
+   "added": "2026-12-03",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-oardid323693menuno200318",
+   "name": "공통 [창업교육센터] 2026-2학기 스타트업(StartUp)장학 신청 안내(~12/31)",
+   "target": "공통 [창업교육센터] 2026-2학기 스타트업(Star",
+   "added": "2026-12-03",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-oardid323691menuno200318",
+   "name": "공통 2026-2학기 융합인재장학 신청 안내",
+   "target": "공통 2026-2학기 융합인재장학 신청 안내",
+   "added": "2026-12-03",
+   "fetched": true,
+   "schematized": false,
+   "lastTryAt": "2026-12-03"
   }
  ]
 }

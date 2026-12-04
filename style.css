@@ -5193,6 +5193,16 @@ input:focus-visible:not(:user-invalid), select:focus-visible:not(:user-invalid),
 .news-tile.is-skel .news-tile-title { background: var(--surface-2); border-radius: var(--radius-hair); color: transparent; }
 .news-tile.is-skel .news-tile-meta { width: 40%; }
 
+/* 홈 포스터 띠 (2026-12-02 · 「나에게 맞는 대외활동·공모전」) — 소식 띠와 같은 뼈대에 세로 포스터 칸(124×174 = 5:7).
+   칸은 단추다(누르면 그 글의 시트) — 단추 기본 모양을 걷는다. 정사각·가로 그림(is-whole)은 자르지 않고 통째로. */
+.act-poster-tile { width: 124px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.act-poster-photo { width: 124px; height: 174px; }
+.act-poster-photo .news-tile-img { object-position: top; }
+.act-poster-photo.is-whole .news-tile-img { object-fit: contain; object-position: center; }
+.act-poster-meta { display: flex; align-items: center; gap: var(--space-6); }
+.act-poster-kind { font-weight: 500; color: var(--text-weak); }
+.act-poster-strip { margin-bottom: var(--space-6); }
+
 /* 온보딩 「관심 대외활동·공모전」 (2026-10-04) — 분야가 열여섯이라 한 줄에 둘씩 작게 놓는다.
    보통 체크 칸(.check-item)의 모양·선택 색은 그대로 두고 크기만 이 묶음 안에서 줄인다. */
 .check-list.check-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
@@ -5561,6 +5571,7 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-chip.active { background: var(--text); color: var(--surface); }
 .map-chip.is-locked { color: var(--text-weak); }
 .map-stage { position: absolute; inset: 0; }
+.map-fail { position: absolute; left: var(--sp-4); right: var(--sp-4); top: calc(env(safe-area-inset-top, 0px) + 84px); margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius); background: var(--surface); color: var(--text-sub); font-size: var(--t-sm); box-shadow: var(--shadow-chip); text-align: center; }
 .map-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
 /* 아래 판 — 끌어 올리고 내리는 판(네이버 지도처럼 · 11-30 지시) · 높이는 위 칩 밑까지 고정, 단계는 translateY 로(campus-map.js mapSetSnap) · 목록은 높게(full)일 때만 굴러간다 */
 .map-panel { position: absolute; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top, 0px) + 72px); z-index: 2; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: 0 var(--sp-4); transform: translateY(100%); transition: transform 0.26s ease; will-change: transform; }

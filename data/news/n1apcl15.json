@@ -1,7 +1,29 @@
 {
  "school": "성신여자대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2027학년도 1학기 재입학 선발 안내",
+   "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162370/artclView.do",
+   "postedAt": "2026-12-03",
+   "school": "성신여자대학교",
+   "campus": "",
+   "src": "941f3c93",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/2ca6ca0a72e87a19.webp",
+   "desc": "신청기간, 제출 서류 및 유의사항을 반드시 확인하고 기간 내 신청하기 바랍니다."
+  },
+  {
+   "title": "[성신건강관리팀] 12월 간이검사 행사 안내",
+   "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162253/artclView.do",
+   "postedAt": "2026-12-01",
+   "kind": "행사",
+   "school": "성신여자대학교",
+   "campus": "",
+   "src": "941f3c93",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/f105032cb6e2f6e6.webp"
+  },
   {
    "title": "[학생지원팀] 2026학년도 겨울학기 봉사교과목 수강신청 안내 (사회봉사,교육봉사)",
    "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162168/artclView.do",

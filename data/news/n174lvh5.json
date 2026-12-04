@@ -1,7 +1,104 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "[예술미디어융합학과] 제3회 Art & Media Festival 개최 안내 (12.7.~12.8.)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278481&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-03",
+   "kind": "행사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/01b0ba8f8164a0d5.webp",
+   "desc": "예술미디어융합학과에서는 학부·대학원생들의 수업 성과를 전시하고 공유하는 「제3회 Art & Media Festival」을 개최합니다."
+  },
+  {
+   "title": "[안내] 간식행사 사전 접수자 수령 마감 및 현장 배부 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278488&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-03",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/0b8b573b5b14a8c2.webp",
+   "desc": "간식행사 사전 접수자 중 아직 간식을 수령하지 않은 학생은 금일 오후 4시까지 HALL 1855에 방문하여 수령해 주시기 바랍니다."
+  },
+  {
+   "title": "[교무처] 2026-2학기 기말고사 생성형 AI 윤리적 활용 및 부정행위 예방 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278452&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-03",
+   "desc": "01 과목별 시험 안내와 생성형 AI 사용 01 시험 일시·장소·방식, 전자기기 사용 가능 여부 및 허용 범위는 교과목별 담당 교수자 공지사항 등을 통해 반드시 확인하시기 바랍니다."
+  },
+  {
+   "title": "[입학처] 2027학년도 정시 박람회 STAFF 모집",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278416&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-02",
+   "kind": "행사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-03",
+   "desc": "입학처에서는 아래와 같이 박람회 진행요원을 모집하오니 관심 있는 분들의 지원 바랍니다. ㅁ 모집인원 ㅁ 지원 자격"
+  },
+  {
+   "title": "[DDP 내일을 여는 디자인전: DDP NEXT DESIGN]_가톨릭대 공간디자인 소비자학과 출품",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278451&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-02",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/ffe7524d50017964.webp",
+   "desc": "이번 전시는 전국 디자인 관련 대학의 졸업작품을 한자리에서 만나볼 수 있는 연합 전시로, 50개 대학 64개 학과가 참여하여 다양한 디자인 분야의 작품과 새로운 아이디어를 선보입니다."
+  },
+  {
+   "title": "[학부대학운영팀] 2026학년도 2학기 Trinity DESIGNer 오픈배지 신청 안내 (~2026.12.10.)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278446&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-02",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-03",
+   "desc": "우리 대학 학생들이 자신의 역량을 인증하고 다양한 배지를 가질 수 있는 기회를 제공합니다."
+  },
+  {
+   "title": "[중앙도서관] 2027년도 1차 1인 연구 캐럴 이용자 모집",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278428&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-02",
+   "kind": "생활",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/ae9e76874d12d08e.webp"
+  },
+  {
+   "title": "[인권센터] 2026학년도 2학기 기말고사 성적확인 필수교육 '재학생 폭력예방교육' 재안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278398&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "[시설건축팀] 김수환관 3층 긴급 방역 실시에 따른 협조요청",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278400&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-01",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-01",
+   "desc": "김수환관 3층 긴급 방역 관련 안내 1. 최근 김수환관 1층과 3층에서 보행해충(바퀴벌레)가 자주 발견되어 아래의 내용으로 긴급 방역을 진행하고자 하오니 구성원 여러분들의 협조를 부탁드립니다."
+  },
   {
    "title": "[대외협력팀] 2026-2학기 기말고사 간식행사(~12/2 선착순 접수)",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278359&article.offset=0&articleLimit=10",
@@ -328,105 +425,6 @@
    "src": "5d85d287",
    "foundAt": "2026-11-11",
    "desc": "2026학년도 동계 계절학기 사랑나누기는 본교연계 봉사활동과 자율선택 봉사활동으로 정상 운영됩니다."
-  },
-  {
-   "title": "[입학처] 재학생(학부) 설문조사 안내(스타벅스 기프티콘 제공)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277586&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-09",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-09",
-   "desc": "안녕하십니까. 가톨릭대학교 입학팀입니다. 우리 대학은 우수 학생의 선발과 인재 양성을 위하여 지속적인 노력을 기울이고 있습니다."
-  },
-  {
-   "title": "[교수학습개발원] '신임교원 리서치 콜로키엄' 6차, 7차 신청 안내(교원 대상)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277455&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-05",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/1c72b81b00f4fe3b.webp",
-   "desc": "안녕하세요 . 교수학습개발원에서 신임 교수님들의 연구 비전을 공유하며 학문적 교류를 나누고 소통하는 자리를 마련하였습니다 . 자유로운 분위기 속에서 연구 방향을 나누는 유익한 시간이 될 것입니다 . 많은 관심과…"
-  },
-  {
-   "title": "[가톨릭공유대학(CU12)] 2026학년도 겨울 계절학기 수강신청 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277473&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-05",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/e63225deadcaa9b3.webp",
-   "desc": "2026학년도 겨울 계절학기 공유대학(CU12) 교과목 수강을 희망하는 학생은 아래 내용 및 첨부파일을 반드시 확인하시기 바랍니다."
-  },
-  {
-   "title": "[기숙사운영센터] 2026학년도 동계방학 프란치스코관 모집공고 2026学年度 寒假 方济各馆 招生公告",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277444&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-04",
-   "kind": "생활",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-08"
-  },
-  {
-   "title": "[학사행정팀] 2027-1학기 예비 수강신청 안내 (교과목 선호도 조사)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277453&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-04",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-08",
-   "desc": "우리 대학은 학생 수요 중심의 교육과정을 수립하기 위해 매 학기 예비 수강신청을 통해 편제 교과목에 대한 선호도 조사를 실시하고 있습니다."
-  },
-  {
-   "title": "[학사행정팀] 2026-겨울계학기 성공회대학교 학점교류 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277528&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-06",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-08",
-   "desc": "※ 가톨릭대학교와 성공회대학교는 양교 학점교류 협정에 따라 학점교류 제도를 운영하고 있습니다. 이에 학점교류 제도 및 신청과 관련된 사항을 안내드립니다."
-  },
-  {
-   "title": "[학사행정팀] 2026학년도 겨울계절학기 타대학 소속 학점교류생 안내사항",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277389&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-05",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-08",
-   "desc": "※ 본 안내문은 타대학에서 가톨릭대학교로 학점교류를 희망하는 학생들을 위해 게시한 것으로 본교생은 해당 없음"
-  },
-  {
-   "title": "[대학일자리플러스센터] 인천글로벌캠퍼스운영재단 미래내일 일경험(공공행정 인턴형) 지원자 모집 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277422&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-03",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-03",
-   "thumb": "data/news/img/9cbb9499ec9bd6d7.webp",
-   "desc": "안녕하세요, 대학일자리플러스센터입니다. 자세한 내용은 아래와 첨부파일을 참고해주시기 바랍니다. 감사합니다."
-  },
-  {
-   "title": "[학생지원팀] 부천시장님과 가톨릭대 청년이 함께하는 '영톡스클럽' 행사 개최 안내(사전신청링크)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277377&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-02",
-   "kind": "행사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/576f257757e812af.webp",
-   "desc": "가톨릭대학교 청춘이 전하는 요즘 트렌드, 요즘 고민을 시장님과 함께 대화하며 나누고 청년들이 꿈꾸는 미래와 지역사회가 함께 만드는 부천시를 그리며, 특별한 대화의 장을 개최합니다!"
   }
  ]
 }

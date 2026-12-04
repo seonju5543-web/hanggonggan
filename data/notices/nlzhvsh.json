@@ -1,7 +1,56 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "2026학년도 2학기 주거안정장학금(11월분) 지급요청서 제출 안내",
+   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2562&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "'2026.2학기 주거안정장학금' 지급요청서(11월분) 제출 안내",
+   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2561&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "attachments": [
+    {
+     "name": "(한국장학재단)장학생 지급요청서 작성 매뉴얼.pdf",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261202101733746.pdf&path=/bbs/34&fn=(%ED%95%9C%EA%B5%AD%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8)%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%A7%80%EA%B8%89%EC%9A%94%EC%B2%AD%EC%84%9C%20%EC%9E%91%EC%84%B1%20%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
+    },
+    {
+     "name": "[주거안정장학금 지급요청서]지원범위 및 기준.hwp",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261202101734721.hwp&path=/bbs/34&fn=[%EC%A3%BC%EA%B1%B0%EC%95%88%EC%A0%95%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%A7%80%EA%B8%89%EC%9A%94%EC%B2%AD%EC%84%9C]%EC%A7%80%EC%9B%90%EB%B2%94%EC%9C%84%20%EB%B0%8F%20%EA%B8%B0%EC%A4%80.hwp"
+    },
+    {
+     "name": "(학생) 포기 및 반환 매뉴얼.pdf",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261202101739739.pdf&path=/bbs/34&fn=(%ED%95%99%EC%83%9D)%20%ED%8F%AC%EA%B8%B0%20%EB%B0%8F%20%EB%B0%98%ED%99%98%20%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "교육청 안내 사업 일본어학연수 장학생 선발 공고",
+   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2559&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "attachments": [
+    {
+     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261201034229927.pdf&path=/bbs/34&fn=[%EB%B6%99%EC%9E%841]_2027%EB%85%84%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EC%9A%B4%EC%98%81%20%EA%B3%84%ED%9A%8D%EC%84%9C.pdf"
+    },
+    {
+     "name": "[붙임2]_장학생 모집 안내 포스터(팸플릿).pdf",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261201034231809.pdf&path=/bbs/34&fn=[%EB%B6%99%EC%9E%842]_%EC%9E%A5%ED%95%99%EC%83%9D%20%EB%AA%A8%EC%A7%91%20%EC%95%88%EB%82%B4%20%ED%8F%AC%EC%8A%A4%ED%84%B0(%ED%8C%B8%ED%94%8C%EB%A6%BF).pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "2027년 협성장학생 선발 안내",
    "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2558&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -601,74 +650,6 @@
    "school": "강원대학교",
    "campus": "",
    "foundAt": "2026-10-06"
-  },
-  {
-   "title": "2026학년도 2학기 중소기업 취업연계 장학금 선발계획 알림 및 심사서류 제출 요청",
-   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2510&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "attachments": [
-    {
-     "name": "붙임 1 - 2026학년도 2학기 중소기업취업연계장학사업 신규장학생 선발 계획(안).hwp chevron_forward",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261002101840868.hwp&path=/bbs/34&fn=%EB%B6%99%EC%9E%84%201%20-%202026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%EC%A4%91%EC%86%8C%EA%B8%B0%EC%97%85%EC%B7%A8%EC%97%85%EC%97%B0%EA%B3%84%EC%9E%A5%ED%95%99%EC%82%AC%EC%97%85%20%EC%8B%A0%EA%B7%9C%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%84%ED%9A%8D(%EC%95%88).hwp"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "강원대학교",
-   "campus": "",
-   "foundAt": "2026-10-02"
-  },
-  {
-   "title": "2026년 우양재단 동행 장학생 모집 안내",
-   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2509&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "attachments": [
-    {
-     "name": "[붙임1] 2026년 동행장학 홍보 포스터.jpg chevron_forward",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261001034659260.jpg&path=/bbs/34&fn=[%EB%B6%99%EC%9E%841]%202026%EB%85%84%20%EB%8F%99%ED%96%89%EC%9E%A5%ED%95%99%20%ED%99%8D%EB%B3%B4%20%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
-    },
-    {
-     "name": "[붙임2] 2026년 우양재단 동행장학 신청서 서식.hwp chevron_forward",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261001034659335.hwp&path=/bbs/34&fn=[%EB%B6%99%EC%9E%842]%202026%EB%85%84%20%EC%9A%B0%EC%96%91%EC%9E%AC%EB%8B%A8%20%EB%8F%99%ED%96%89%EC%9E%A5%ED%95%99%20%EC%8B%A0%EC%B2%AD%EC%84%9C%20%EC%84%9C%EC%8B%9D.hwp"
-    }
-   ],
-   "deadlineHint": "신청기간 ~ 10월 18일 (일) 까지 ▣ 지원인원 및 금액 가족 돌봄 청년 11명 / 인당 100만원 ▣ 지원기간 2026년 1회성 지원 ▣",
-   "school": "강원대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
-  },
-  {
-   "title": "2027년도 대산농촌재단 장학생 선발 안내",
-   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2508&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "attachments": [
-    {
-     "name": "[붙임1] 2027 대산장학생 선발 공지.jpg chevron_forward",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261001034457063.jpg&path=/bbs/34&fn=[%EB%B6%99%EC%9E%841]%202027%20%EB%8C%80%EC%82%B0%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EC%A7%80.jpg"
-    },
-    {
-     "name": "[붙임2] 2027 대산장학생 선발요강.pdf chevron_forward",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261001034459136.pdf&path=/bbs/34&fn=[%EB%B6%99%EC%9E%842]%202027%20%EB%8C%80%EC%82%B0%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%EC%9A%94%EA%B0%95.pdf"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "강원대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
-  },
-  {
-   "title": "2026년 우양재단 동행 장학생 모집",
-   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2507&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "attachments": [
-    {
-     "name": "[붙임1] 2026년 동행장학 홍보 포스터.jpg chevron_forward",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261001023912783.jpg&path=/bbs/34&fn=[%EB%B6%99%EC%9E%841]%202026%EB%85%84%20%EB%8F%99%ED%96%89%EC%9E%A5%ED%95%99%20%ED%99%8D%EB%B3%B4%20%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
-    },
-    {
-     "name": "[붙임2] 2026년 우양재단 동행장학 신청서 서식.hwp chevron_forward",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261001023912884.hwp&path=/bbs/34&fn=[%EB%B6%99%EC%9E%842]%202026%EB%85%84%20%EC%9A%B0%EC%96%91%EC%9E%AC%EB%8B%A8%20%EB%8F%99%ED%96%89%EC%9E%A5%ED%95%99%20%EC%8B%A0%EC%B2%AD%EC%84%9C%20%EC%84%9C%EC%8B%9D.hwp"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "강원대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
   }
  ]
 }

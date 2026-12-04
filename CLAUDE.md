@@ -63,8 +63,8 @@
 
 ## 🔴 커뮤니티 · 팀 모집 · 과팅 · 토큰 (2026-11-28 지시 · 설계 `docs/designs/social.md`)
 
-- **꺼진 채다** — `social-config.js` 의 `endpoint` 가 비면 화면·탭·요청이 없다. 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 토큰·티켓 값은 서버 표가 정본 · 켜는 날 약관도 같이(관문이 잰다).
-- 관문 「커뮤니티」 · `verify-social-sql.mjs`(진짜 Postgres) · `verify-social-server.mjs` · `verify-social.js` · `verify-admin-social.js`.
+- **꺼진 채다** — `social-config.js` 의 `endpoint` 가 비면 아무것도 없다. 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 켜는 날 약관도 같이.
+- 관문 「커뮤니티」 · `verify-social-sql.mjs` · `verify-social-server.mjs` · `verify-social.js` · `verify-admin-social.js`.
 
 ## 관리자 업무 = 노션 백로그 (정본은 노션 하나)
 
@@ -271,10 +271,11 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
   버튼은 `mailto:` 라 서버가 필요 없다. 관문 「메일 접수 주소」.
 - **포털 신청**(`findApplyPortal`): 한 학교가 시스템을 둘 쓴다 · 양식 받는 곳·결과 보는 곳·계좌 등록은 접수처가 아니다 · 길은 원문 그대로 인용 ·
   주소를 짐작해 채우지 말 것 · 열쇠 글자는 `PORTAL_SYSTEMS`↔`PORTAL_SYSTEM_INFO` 같게. 관문 「포털 신청 시스템」.
-- **대외활동·공모전 탭** (2026-09-25 · 노션 UI-34 · 세부는 `docs/designs/activities-tab.md` 「CLAUDE.md 에서 옮긴 규칙」): 판정은 `collector/activity-kind.mjs` `activityKind` 한 곳 ·
-  파일·장부는 장학 피드와 **따로**(`data/activities.json` · 섞으면 알림이 활동 글로 운다) · 학교 범위 `activityForProfile` · 카드는 장학 카드와 한 벌(`cardShellHtml` · `activityCardHtml`) · 마감·발췌는 `collector/activity-excerpts.mjs` 한 곳(장학과 같은 규칙) ·
+- **대외활동·공모전 탭** (노션 UI-34 · 세부 `docs/designs/activities-tab.md`): 판정은 `collector/activity-kind.mjs` `activityKind` 한 곳 ·
+  파일·장부는 장학 피드와 **따로**(`data/activities.json` · 섞으면 알림이 활동 글로 운다) · 학교 범위 `activityForProfile` · 카드는 장학 카드와 한 벌(`cardShellHtml` · `activityCardHtml`) · 마감·발췌는 `collector/activity-excerpts.mjs` 한 곳 ·
   출처는 주소마다 `evidence`(집계 사이트는 출처가 아니다) · 공공·재단 게시판은 `collector/robots.mjs` 로 robots.txt 를 묻는다 · 공공 API 로봇 `collector/open-api.mjs`(🔴 온통청년 열쇠는 포털 열쇠로 안 열린다). 관문 「대외활동·공모전」 · 「공공 API 로봇」 · `verify-activities.js`.
   🔴 발췌기에 넘기는 상세 글자는 **줄을 살린 것**(`htmlToLines`) — 뭉개면 **전부 0건**.
+  홈은 **포스터 띠만**(12-02 · 카드·탭 포스터안 기각 — 같은 문서) · 사본 로봇 `collector/act-posters.mjs` · 관문 「활동 포스터 사본」.
 - **재단·지자체 게시판(교외 확대)** (노션 F-13): 링커리어류는 긁지 않는다 — 주최의 제 게시판을 읽는다 · 글은 `data/external.json`(학교 피드와 따로 · 등록된 주소는 `registeredUrlMatcher` 로 뺀다) · 링크 읽는 눈은 `collector/board-links.mjs` 한 곳. 세부 문서 · 관문 「재단·지자체 게시판」.
 - **교내 소식** (2026-09-30 개발자 지시 · 세부는 `docs/designs/news-feed.md` 「CLAUDE.md 에서 옮긴 규칙」): 학교 **공지** 게시판의 제목+링크+수집일 → `data/news/<학교키>.json`(`newsFileFor`) →
   홈 사진 카드 띠(`homeNewsHtml`) + 「전체 보기」(`schoolNewsHtml`). 로봇은 **따로**(`collect-news.mjs`) · 판정은 `news-kind.mjs` 한 곳 · 학교 범위 `noticeForProfile` · 알림 없음 · 학교 게시판은 robots.txt 를 묻지 않는다. 관문 「교내 소식」 · `verify-news.js`.

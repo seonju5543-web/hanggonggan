@@ -1,7 +1,71 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "공통 2027-1학기 한국장학재단 학자금대출 사전신청 안내(2026.11.24.(화) 9시 ~ 본신청 ...",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323711",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "공통 2027년도 19기 에몬스 장학생 모집 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323708",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "공통 엔젤루트국제교류장학회 2027년 청년역량개발지원사업 일본 어학연수 학비지원 장학생 선발 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323707",
+   "attachments": [
+    {
+     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=36629976b8cb49e193212c6f53b9d0f4&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "서울 국가근로장학 2026-2 동계방학 중 충원인원 모집 안내(~12/8(화)까지)",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323695",
+   "attachments": [
+    {
+     "name": "2026-2학기_동계방학_국가근로장학_근로지_안내.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=6503d741005a4d7aad6396516cc62b90&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "공통 [창업교육센터] 2026-2학기 스타트업(StartUp)장학 신청 안내(~12/31)",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323693",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "공통 2026-2학기 융합인재장학 신청 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323691",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-01"
+  },
   {
    "title": "공통 2027년 1학기 농림축산식품부 청년창업농장학금 장학생 선발 안내",
    "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323662",
@@ -372,36 +436,6 @@
    "school": "경희대학교",
    "campus": "",
    "foundAt": "2026-10-06"
-  },
-  {
-   "title": "공통 「2027년도 대산장학생」 선발 안내",
-   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323231",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "경희대학교",
-   "campus": "",
-   "foundAt": "2026-10-02",
-   "boardTitle": "공통 「2027년도 대산장학생」 선발 안내"
-  },
-  {
-   "title": "공통 [공통] 2026학년도 2학기 경희목련장학 신청 안내_10.02(금)~10.25(일)",
-   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323225",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "경희대학교",
-   "campus": "",
-   "foundAt": "2026-10-01",
-   "boardTitle": "공통 [공통] 2026학년도 2학기 경희목련장학 신청 안내_10.02(금"
-  },
-  {
-   "title": "공통 제36기 미래에셋 해외교환 장학생 선발",
-   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=322953",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "경희대학교",
-   "campus": "",
-   "foundAt": "2026-10-01",
-   "boardTitle": "공통 제36기 미래에셋 해외교환 장학생 선발"
   }
  ]
 }

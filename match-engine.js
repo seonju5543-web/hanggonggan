@@ -2432,6 +2432,10 @@ function newsFileFor(school) {
 function mapFileFor(school) {
   return `data/map/${noticeFileKey(school)}.json`;
 }
+/* 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠) — 로봇(collector/act-posters.mjs)이 쓰는 색인과 그림 이름 꼴. 앱(app-activities.js)·라이브 점검(check-live.yml)이 여기서 읽는다.
+   🔴 그림은 로봇이 만든 해시 이름만 그린다(그 밖의 값은 안 그린다) */
+const ACT_POSTERS_FILE = 'data/act-posters.json';
+const ACT_POSTER_RE = /^data\/act-posters\/[0-9a-f]{16}\.webp$/;
 function newsFilesForProfile(p) {
   if (!p || !p.school) return [];
   const list = [newsFileFor(p.school)];
@@ -2689,7 +2693,7 @@ if (typeof module !== 'undefined' && module.exports) {
                      noticeForProfile, activityForProfile, taggedSchool, SHARED_BOARD_BRANCH, SERVED_SCHOOLS,
                      noticeKind, NOTICE_CAMPUS_MARK, OWN_PROGRAMS,
                      noticeFileKey, noticeFileFor, noticeFilesForProfile,
-                     noticeFallbackNeeded, majorsFileFor, newsFileFor, newsFilesForProfile, mapFileFor, BRANCH_LABEL,
+                     noticeFallbackNeeded, majorsFileFor, newsFileFor, newsFilesForProfile, mapFileFor, ACT_POSTERS_FILE, ACT_POSTER_RE, BRANCH_LABEL,
                      applyCardRead, withCardRead, PAID_GATE_WAIT_DAYS, paidGateOpen, publishedList, mergeCardFixes,
                      withActRead, publishedActivities };
 }

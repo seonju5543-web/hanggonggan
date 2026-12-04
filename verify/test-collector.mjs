@@ -3398,8 +3398,21 @@ console.log('\n■ 교내 소식 썸네일 (2026-10-03 개발자 지시 "실제 
     eq('  잠깐의 실패(받기 실패·5xx·429)와 후보를 다 못 연 것은 \'없음\'으로 굳히지 않고 다시 본다 · QR·같은 파일은 건너뛴다', /if \(transient\) return \{ err:/.test(rr) && /if \(leftOver\) return \{ err:/.test(rr) && /transient: res\.status >= 500 \|\| res\.status === 429/.test(rr) && /catch \(e\) \{ transient = true;/.test(rr) && /if \(out\.qr\)/.test(rr) && /if \(out\.textPage\)/.test(rr) && /if \(!T\.pageHasTitle\(text, n\.title\)\) \{[\s\S]{0,700}?return \{ err: `글 화면에 그 글의 제목이 없음/.test(rr) && /if \(e\.file && \(e\.v \|\| 1\) < RULES_V\) delete ledger\.posts\[k\];/.test(rr) && /T\.isCommonFile\(ledger, n\.school, rel\)/.test(rr) && /const twins = T\.fileTwins\(/.test(rr), true);
   }
   eq('  글 화면에 그 글의 제목이 있어야 한다 (서버 오류 화면 그림이 썸네일이 됐다) · 앞 번호·꼬리표 차이는 견딘다 · 짧은 제목은 대조하지 않는다',
-    [TH.pageHasTitle('<h3>2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내</h3>', '9 2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내'), TH.pageHasTitle('<body><img src="/error_kor.png"><p>서버 에러 발생</p></body>', '2026 공릉동 소상공인 스탬프 투어 안내'), TH.pageHasTitle(JSON.stringify({ title: '기숙사 입사 안내 모집', body: '<p>본문</p>' }), '기숙사 입사 안내 모집'), TH.pageHasTitle('', '휴강'), TH.pageHasTitle('<td>기숙사 입사 안내</td>', '12 기숙사 입사 안내')],
-    [true, false, true, true, true]);
+    [TH.pageHasTitle('<h3>2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내</h3>', '9 2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내'), TH.pageHasTitle('<body><img src="/error_kor.png"><p>서버 에러 발생</p></body>', '2026 공릉동 소상공인 스탬프 투어 안내'), TH.pageHasTitle(JSON.stringify({ title: '기숙사 입사 안내 모집', body: '<p>본문</p>' }), '기숙사 입사 안내 모집'), TH.pageHasTitle('', '휴강'), TH.pageHasTitle('<td>기숙사 입사 안내</td>', '12 기숙사 입사 안내'),
+      /* 🔴 제목 속 꺾쇠(「<HUFS 사회봉사단>」)는 글자다 — 꼬리표로 보고 지우면 화면의 제목(&lt;HUFS 사회봉사단&gt;)과 어긋나 진짜 글 화면을 오류 화면으로 봤다(2026-12-02 한국외대 실측) */
+      TH.pageHasTitle('<h2 class="view-title">2026학년도 동계방학 &lt;HUFS 사회봉사단&gt; 참가자 모집</h2>', '2026학년도 동계방학 <HUFS 사회봉사단> 참가자 모집'),
+      /* 예전 판 대조도 남긴다(리뷰 12-02) — JSON 글 화면은 꺾쇠를 그대로 두어 화면 쪽에서도 걷히고 · 「<공지>」 같은 목록 머리는 글 화면에 없다 */
+      TH.pageHasTitle(JSON.stringify({ title: '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내', body: '<p>본문</p>' }), '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내'),
+      TH.pageHasTitle('<h3>2026학년도 겨울 계절학기 수강 신청 안내</h3>', '<공지> 2026학년도 겨울 계절학기 수강 신청 안내')],
+    [true, false, true, true, true, true, true, true]);
+  {
+    const L = { posts: { a: { at: '2026-11-20', err: '글 화면에 그 글의 제목이 없음', tries: 3 }, b: { at: '2026-11-20', err: '글 HTTP 503', tries: 3 }, c: { at: '2026-11-20', file: 'x' } } };
+    const n1 = TH.retryTitleMisses(L); const n2 = TH.retryTitleMisses(L);
+    eq('  제목 대조 판이 오르면 「제목이 없음」으로 멈춘 글만 한 번 다시 본다(장부 맨 위 titleCheckV · 두 번째 부르면 아무것도 안 한다) · 다른 실패·받은 글은 그대로',
+      [n1, n2, L.posts.a.tries, L.posts.b.tries, L.titleCheckV === TH.TITLE_CHECK_V], [1, 0, 0, 3, true]);
+    eq('    소식 사진·요약 로봇이 장부를 읽은 뒤 부른다(안 부르면 고친 대조가 세 번 실패로 멈춘 글에 닿지 않는다 — 리뷰 12-02)',
+      [/T\.retryTitleMisses\(ledger\);/.test(readText(new URL('collector/collect-news-thumbs.mjs', root))), /T\.retryTitleMisses\(ledger\);/.test(readText(new URL('collector/collect-news-desc.mjs', root)))], [true, true]);
+  }
   /* ④ 이번에 열어 볼 글 — 숨김·사진 뺌·이미 받음·없음은 건너뛰고 · 실패는 하루 뒤 · 파일이 사라진 것은 다시 · 새 글부터 학교마다 돌아가며 · 학교당 상한 */
   {
     const it = (school, id, f, x = {}) => ({ title: `${school} 글 ${id}`, url: `https://${id}.ac.kr/v`, school, postId: String(id), foundAt: f, ...x });
@@ -3454,7 +3467,8 @@ console.log('\n■ 교내 소식 썸네일 (2026-10-03 개발자 지시 "실제 
   eq('  썸네일 이름은 줄인 그림 바이트의 해시 (같은 이름에 다른 그림을 쓰지 않는다 — 서비스워커가 그림을 캐시 우선으로 영영 든다)', [TH.thumbName(Buffer.from('a')) === TH.thumbName(Buffer.from('a')), TH.thumbName(Buffer.from('a')) !== TH.thumbName(Buffer.from('b')), TH.isThumbPath(TH.thumbName(Buffer.from('a')))], [true, true, true]);
   /* ⑧ 카드 — 소식만 opts.thumb 로 · 다른 카드(실시간 공고·재단)는 그림을 안 넘긴다 · 못 받으면 그림을 빼는 error 잡이(CSP 가 onerror= 를 막는다) */
   eq('  카드 — 로봇 꼴일 때만 그림 · 소식 카드만 넘긴다 · 못 받은 그림은 빼고 글자 카드로', /const thumb = o\.thumb && NEWS_THUMB_RE\.test\(o\.thumb\) \? o\.thumb : '';/.test(app) && (app.match(/thumb: n\.thumb/g) || []).length === 1
-    && /document\.addEventListener\('error', \(e\) => \{[\s\S]{0,1200}?notice-thumb[\s\S]{0,600}?\}, true\);/.test(app) && /class="notice-thumb" src="\$\{esc\(thumb\)\}" alt="" loading="lazy"/.test(app), true);
+    && /document\.addEventListener\('error', \(e\) => \{[\s\S]{0,2000}?notice-thumb[\s\S]{0,600}?\}, true\);/.test(app)   /* 창 1200 → 2000 (2026-12-02): 같은 잡이 앞머리에 홈 포스터 칸 빼기 가지가 들어왔다 — 재는 것은 그대로(이 잡이가 notice-thumb 을 다룬다) */
+    && /class="notice-thumb" src="\$\{esc\(thumb\)\}" alt="" loading="lazy"/.test(app), true);
   eq('    브라우저 드라이버가 썸네일을 잰다 (띠 사진·학교 사진으로 갈아 끼움·시트 72px·바깥 주소 안 부름)', /⑥ 사진 — 글의 사진/.test(readText(new URL('verify/verify-news.js', root))) && /⑦ 시트 카드 사진/.test(readText(new URL('verify/verify-news.js', root))) && /⑥ 바깥 주소로 그림을 부르지 않았다/.test(readText(new URL('verify/verify-news.js', root))), true);
   /* ⑨ 워크플로 — 수집 다음·감사 앞 보강 단계 · sharp 설치를 삼키지 않는다 · 장부 되돌리기를 따로 · 저장 */
   const wf = readText(new URL('.github/workflows/collect-news.yml', root));
@@ -17968,10 +17982,10 @@ module.exports = class Anthropic {
     const h16 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
     eq('⓪ 4번 지시문(SYSTEM)과 카드 규칙(CARD_RULES)이 바이트까지 그대로다', [h16(CR.SYSTEM), h16(CR.CARD_RULES)], ['8f0be3fb63149028', 'ecc5622301936bfa']);
     /* 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(할 일 5·6 · collector/ai-asks.mjs askRules · 설계 docs/designs/ai-click-questions.md). 검토한 공고를 한 번씩 돈 내고 다시 본다 — 개발자 「켜」 뒤에만 기본 브랜치에 */
-    eq('  6번 지시문(SYSTEM)이 바이트까지 그대로다', h16(FR.SYSTEM), '87f56c8df1218a04');
+    eq('  6번 지시문(SYSTEM)이 바이트까지 그대로다', h16(FR.SYSTEM), '07110c80e214f525');
     eq('  원문 해시(sourceHash) — 인자를 하나만 주면 장학금 지시문으로 센다(조회수 숫자는 뗀다)', CR.sourceHash('고정 원문 — 활동 관문 0\n조회수 12'), '27f7d5167dc8c975');
     eq('  검토 해시(reviewHash) — 인자 넷이면 장학금 지시문으로 센다',
-      FR.reviewHash('고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]), '4647220c991f7eda');   // 6-2 지시문이 바뀌어 같이 바뀜(2026-11-30)
+      FR.reviewHash('고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]), 'dbcd2ed3054caebf');   // 6-2 지시문이 바뀌어 같이 바뀜(2026-11-30)
   }
 
   /* ── 대외활동 유료 관문 ① 원문 글자 저장 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-2) ──
@@ -18360,7 +18374,7 @@ module.exports = class Anthropic {
     const SCH_FR = ['data/card-read.json', 'collector/final-review.json', 'collector/final-review-ledger.json'];
     eq('① 검토 지시문은 활동용이 따로다(ACT_REVIEW_SYSTEM) — 활동 카드 규칙 한 벌을 담는다(4번과 6번이 같은 말) · 장학금 검토 지시문과 다른 글자 · 🔴 바꾸면 열려 있는 활동 글을 전부 돈 내고 다시 본다(아래 값은 일부러 고칠 때만 바꾼다)',
       [String(AC.ACT_REVIEW_SYSTEM || '').includes(AC.ACT_CARD_RULES), AC.ACT_REVIEW_SYSTEM !== FR.SYSTEM, /장학금 공고의 최종 검토자/.test(String(AC.ACT_REVIEW_SYSTEM)), /대외활동·공모전/.test(String(AC.ACT_REVIEW_SYSTEM)), h16(AC.ACT_REVIEW_SYSTEM)],
-      [true, true, false, true, 'a4f8b5c20e0c1575']);   // 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(askRules · 「켜」 뒤에만 기본 브랜치에)
+      [true, true, false, true, 'ca739f04432051be']);   // 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(askRules · 「켜」 뒤에만 기본 브랜치에)
     const rhArgs = ['고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]];
     eq('  검토 해시는 지시문 둘(검토 지시문 · 카드 지시문)을 인자로 받는다 — 안 주면 장학금 것(위 ⓪ 의 값) · 활동 것은 장학금 지시문 어느 쪽에도 기대지 않는다(장학금 지시문을 고쳐도 활동 글을 다시 사지 않는다)',
       [FR.reviewHash(...rhArgs) === FR.reviewHash(...rhArgs, FR.SYSTEM, CR.SYSTEM), FR.reviewHash(...rhArgs, AC.ACT_REVIEW_SYSTEM, AC.ACT_SYSTEM) === FR.reviewHash(...rhArgs),
@@ -19293,7 +19307,7 @@ module.exports = class Anthropic {
       [JSON.stringify(CR.SCHEMA.properties.eligibility.items.required), CR.SCHEMA.properties.attachments.items.properties.role.enum, CR.SYSTEM.includes(CR.CARD_RULES) && FR.SYSTEM.includes(CR.CARD_RULES), CR.CARD_RULES.includes(CR.ATTACH_RULES),
         FR.SCHEMA.required.filter((k) => !CR.SCHEMA.required.includes(k)), FR.SCHEMA.properties.pdfs.items.properties.verdict.enum,
         [CR.SCHEMA, FR.SCHEMA].flatMap((s) => objs(s)).every((o) => o.additionalProperties === false && o.required.every((k) => k in o.properties))],
-      ['["text","quote"]', ['content', 'form', 'mixed', 'other'], true, true, ['pdfs', 'summary', 'asks', 'aiDoc'], ['ok', 'broken', 'wrong', 'empty'], true]);   // asks·aiDoc — 6-2(2026-11-30)
+      ['["text","quote"]', ['content', 'form', 'mixed', 'other'], true, true, ['pdfs', 'summary', 'extras'], ['ok', 'broken', 'wrong', 'empty'], true]);   // asks·aiDoc — 6-2(2026-11-30)
 
     /* ③ 사람에게 넘길 숨김분(gateHeldOf) · 유료가 멈춘 숨김분(gateStalled) — 표본 */
     {
@@ -19609,7 +19623,7 @@ module.exports = class Anthropic {
     /* ⑧ 로봇·워크플로의 글자 */
     eq('⑧ 최종 검토 로봇 — 스위치 둘(설정 파일 enabled 는 참·거짓 하나 — 켜고 끄는 것은 개발자 지시) · registered.json 에 쓰지 않는다(data/ 에서 쓰는 것은 카드 파일 하나) · 유료 호출은 한 공고에 한 번 · 건마다 저장 · 연달아 실패하면 멈춘다 · 워크플로가 유료 단계에 스위치를 준다(pipefail)',
       [/cfg\.enabled === true && process\.env\.FINAL_REVIEW_ENABLE === '1'/.test(frSrc), typeof JSON.parse(src('collector/final-review-config.json')).enabled,
-        /writeFileSync\([^)]*registered/.test(frSrc) || /writeAtomic\('\.\.\/data\/(?!card-read\.json)/.test(frSrc), (frSrc.match(/await ask\(/g) || []).length, /save\(\);   \/\/ 건마다 저장/.test(frSrc), /if \(streak >= 3\)/.test(frSrc),
+        /writeFileSync\([^)]*registered/.test(frSrc) || /writeAtomic\('\.\.\/data\/(?!card-read\.json)/.test(frSrc), /* 유료 호출 자리는 하나 — askWithFallback 안의 ask(client, …) (2026-12-01: 형식 거절(400 · 돈 안 나감) 때만 물러선 꼴로 한 번 더 묻는다) */ /* 🔴 유료 호출 자리를 글자 수로 못 박는다(리뷰 12-01) — `ask(client` 는 정의 1 + 호출 1 = 2 · 물러서기 안의 `askFn(` 은 주석 1 + 큰 꼴 1 + 물러선 꼴 1 = 3 · 새 호출 자리를 더하면 여기서 걸린다 */ ((frSrc.match(/ask\(client/g) || []).length === 2 && (frSrc.match(/askFn\(/g) || []).length === 3 && (frSrc.match(/await ask\(/g) || []).length === 0 ? 1 : 0), /save\(\);   \/\/ 건마다 저장/.test(frSrc), /if \(streak >= 3\)/.test(frSrc),
         /FINAL_REVIEW_ENABLE: '1'/.test(wff) && /set -o pipefail\n\s+node collector\/final-review\.mjs --write/.test(wff)], [true, 'boolean', false, 1, true, true, true]);
     const nameOf = (f) => (src(`.github/workflows/${f}`).match(/^name: (.+)$/m) || [])[1];
     const after2 = [...(((wff.match(/workflow_run:\n\s+workflows: \[([^\]]+)\]/) || [])[1]) || '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
@@ -21444,6 +21458,13 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
   await aiAsksGate(eq);
   await aiVerdictGate(eq);
   await aiDocGate(eq);
+}
+
+/* 홈 포스터 띠(2026-12-02) — 절의 본문은 verify/act-posters-gate.mjs 에(따로도 돈다). 아래 머리줄은 문서 관문이 절 이름으로 읽는다 */
+console.log('\n■ 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠)');
+{
+  const { actPostersGate } = await import('./act-posters-gate.mjs');
+  await actPostersGate(eq);
 }
 
 console.log(fail ? `\n✕ 실패 ${fail}건 — 수집기 중복 제거 규칙이 깨졌습니다` : '\n✓ 수집기 규칙 전부 통과');

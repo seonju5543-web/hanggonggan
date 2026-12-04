@@ -1,7 +1,103 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
+  {
+   "title": "[보건] 2026-2학기 기말고사 대비 건강관리 물품 지급 알림",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11722&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/c0bf71bf228919f7.webp"
+  },
+  {
+   "title": "[현장체험오픈센터] 도심지 오픈캠퍼스 교육 프로그램 1차 수강생 모집",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11721&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-03",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/c739a11cde46e8fe.webp",
+   "desc": "강원대학교 원주캠퍼스 현장체험오픈센터에서 「2026 도심지 오픈캠퍼스 교육 프로그램」 1차 강좌 수강생을 모집합니다."
+  },
+  {
+   "title": "강릉·원주캠퍼스 전공역량진단 실시 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11720&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-02",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/87216df6554a60e8.webp",
+   "desc": "강릉·원주캠퍼스는 대내외 환경변화에 대응하여 사회맞춤형 인재 양성을 위해 전공역량기반의 체계적이고 고도화된 전공 교육과정을 구축 및 운영 중에 있으며, 전공교육과정의 효과성을 높이고 지속적인 개선을 이루기 위해…"
+  },
+  {
+   "title": "2027년 상반기 전기설비 안전진단 등에 따른 정전안내 및 협조요청",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11717&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-02",
+   "kind": "생활",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "천원의 아침밥 종료 알림(2026.12.11.까지)",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11719&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-02",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-03",
+   "desc": "1. 종료일 : 2026. 12. 11.( 금 ) 까지 운영 2. 사 유 : 5공학관식당 공사로 인해 조기 종료 아침밥을 이용하는 재학생 여러분의 양해 부탁드립니다."
+  },
+  {
+   "title": "후원의집 「태능감자탕 춘천석사점」 신규 오픈 기념 할인 이벤트 알림",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11716&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-02",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-03",
+   "desc": "강원대학교 춘천캠퍼스 후원의 집인 「태능감자탕 춘천석사점」에서 강원대학교 임직원 및 학생을 대상으로 할인 이벤트를 진행하오니, 많은 관심과 이용 바랍니다."
+  },
+  {
+   "title": "[백령스포츠센터] 1월 단체 강습 회원 모집 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11714&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-02",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/d9295318a6b7e45f.webp",
+   "desc": "안녕하세요! 백령스포츠센터 1월 단체 강습 모집 안내 드립니다! 아래 일정을 참고해 주세요."
+  },
+  {
+   "title": "강원대학교 평생교육원 2026학년도 동계 계절학기 수강생 모집",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11711&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/e2d6b7c346d98cd5.webp",
+   "desc": "강원대학교 평생교육원은 지역주민의 평생학습기회 확대와 활성화를 위해 다양한 평생교육 프로그램을 개설 운영하고 있습니다."
+  },
+  {
+   "title": "제8회 강원교양인 토론대회 본선 심사 결과 및 결선 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11710&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-01",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-01",
+   "desc": "제8회 강원교양인 토론대회 본선 심사 결과에 따른 결선 진출팀 및 우수상, 장려상 수상 팀 을 아래와 같이 안내해 드립니다."
+  },
   {
    "title": "[창업지원본부 창업교육센터] 2026 Startup Approach Week 운영(강릉앵커사업단 및 창업교육센 홍보 캠페인)",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11705&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -328,95 +424,6 @@
    "campus": "",
    "src": "784a7e0d",
    "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[도서관] 'SAC on MIRAE' - 뮤지컬 「프리다」 영상 상영 안내 (2026년 6회차)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11653&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-13",
-   "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[일반대학원 입학_2027 전기 추가] 춘천캠퍼스 일반대학원 신입생 모집",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11651&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-12",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "2026학년도 2학기 춘천ㆍ삼척캠퍼스 재학생 등록금 분할납부 4차(최종) 납부기간 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11648&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-12",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "2027학년도 강원대학교 강릉캠퍼스 직장어린이집 신입원아 모집 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11647&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-11",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[도서관] 「생성형 AI 활용 가이드」 개설 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11644&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-11",
-   "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17",
-   "thumb": "data/news/img/562252bf9141bd02.webp"
-  },
-  {
-   "title": "해외 협정대학과의 국제 공동연구 및 학생교류 확대 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11643&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-11",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17",
-   "thumb": "data/news/img/1b023f193ea18863.webp"
-  },
-  {
-   "title": "[도서관] 11월 도서관 이용자 교육 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11640&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-10",
-   "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[유니세프] 2026 더아동페스타: Unseen is Urgent 사전등록(~11/19)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11621&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-05",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17",
-   "desc": "더아동페스타는 유니세프 한국위원회가 매년 주요 아동 이슈를 선정해 정부·기업·학계·시민사회·아동·청소년 등 다양한 주체와 함께 이야기하고 해법을 모색하는 대표 아동권리 포럼입니다.",
-   "thumb": "data/news/img/dd519cc0cc6b0ec0.webp"
-  },
-  {
-   "title": "강원대학교 캠퍼스 혁신파크 산학연혁신허브 입주기업 모집 공고(3차)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11619&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-05",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17",
-   "desc": "강원대학교는 한국토지주택공사(LH)와 함께 대학 내 우수한 산학협력 인프라를 바탕으로 유망기업을 발굴 및 육성하고자 「강원대학교 캠퍼스 혁신파크 도시첨단산업단지 산학연혁신허브」를 조성하여 신규 입주기업을 모집하고…"
   }
  ]
 }

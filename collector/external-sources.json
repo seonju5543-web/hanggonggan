@@ -1145,6 +1145,22 @@
      "2026년도 제 9기 신규장학생 선발 최종결과 조회 안…"
     ]
    }
+  },
+  {
+   "host": "(사)개벽장학회",
+   "home": "http://www.kaebyok.co.kr",
+   "boardUrl": "http://www.kaebyok.co.kr/board/pick/list?page=1",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-01",
+    "signals": 14,
+    "menu": "층2 글 사냥꾼 · 층2 공고 글을 고른 쪽 · 장학선발공고",
+    "sample": [
+     "2026년 (사)개벽장학회 하반기 장학생 선발 안내",
+     "2026년도 (사)개벽장학회 상반기 장학생 최종선발 공고",
+     "2026년 (사)개벽장학회 상반기 장학생 선발 안내"
+    ]
+   }
   }
  ],
  "_parked": "쓰지 않게 된 곳은 지우지 말고 여기로 옮긴다(schools.json 의 parked 와 같은 규칙). 되돌리려면 항목을 위 sources 로 옮기면 된다.",

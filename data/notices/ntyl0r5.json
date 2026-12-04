@@ -1,6 +1,6 @@
 {
  "school": "명지대학교",
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-04",
  "items": [
   {
    "title": "[인문캠퍼스-교내근로] 2026학년도 동계방학 인문캠퍼스 국가근로장학생 모집",
@@ -272,15 +272,6 @@
    "school": "명지대학교",
    "campus": "",
    "foundAt": "2026-10-06"
-  },
-  {
-   "title": "[한국장학재단] 희망사다리 장학생 대상 대전 일자리 박람회 개최",
-   "url": "https://www.mju.ac.kr/bbs/mjukr/145/235926/artclView.do",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "명지대학교",
-   "campus": "",
-   "foundAt": "2026-10-01"
   }
  ]
 }

@@ -10,6 +10,14 @@ function bindEvents() {
   document.addEventListener('error', (e) => {
     const img = e.target;
     /* 홈 띠 카드(2026-10-04): 글의 사진을 못 받으면 학교 사진으로 한 번 갈아 끼우고, 그것도 못 받으면 사진만 빼고 바탕색 칸으로 */
+    /* 홈 포스터 띠(2026-12-02): 포스터를 못 받으면(배포 전·지워짐) 그 칸을 통째로 뺀다 — 이 띠는 포스터가 있는 글만 싣는다(빈 회색 칸을 두지 않는다). 마지막 칸이면 구역도 비운다 */
+    const posterTile = img && img.closest ? img.closest('.act-poster-tile') : null;
+    if (posterTile) {
+      const strip = posterTile.parentElement;
+      posterTile.remove();
+      if (strip && !strip.children.length) { const box = document.getElementById('home-activities'); if (box) box.innerHTML = ''; }
+      return;
+    }
     if (img && img.classList && img.classList.contains('news-tile-img')) {
       const fb = img.getAttribute('data-fallback');
       const ff = img.getAttribute('data-fallback-focus');

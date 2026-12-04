@@ -1,6 +1,6 @@
-# 작성 규칙 학습 — 2026-11-24
+# 작성 규칙 학습 — 2026-12-01
 
-읽은 곳 21곳 · 못 읽은 곳 0곳 · 규칙에 붙은 출처 0건
+읽은 곳 23곳 · 못 읽은 곳 1곳 · 규칙에 붙은 출처 2건
 
 ## 읽은 곳
   ✓ https://community.linkareer.com/employment_data/4250237
@@ -30,7 +30,7 @@
       줄 269 · 규칙을 뒷받침한 것 2종 (know-the-foundation, character-evidence)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://linkareer.com/activity/277626
-      줄 218 · 규칙을 뒷받침한 것 3종 (know-the-foundation, concrete-scene, direction)
+      줄 211 · 규칙을 뒷받침한 것 2종 (know-the-foundation, concrete-scene)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://linkareer.com/activity/284206
       줄 202 · 규칙을 뒷받침한 것 1종 (know-the-foundation)
@@ -62,9 +62,17 @@
   ✓ https://owlapply.com/ko/ai-dogu/ibwon-jadong-ipryeog
       줄 177 · 규칙을 뒷받침한 것 0종
       🆕 어느 규칙에도 안 붙은 문장 1개 — 컨펌 대기
-  ✓ https://admit-lab.com/ko/%EB%8C%80%ED%95%99%EC%9B%90-%EC%9E%85%ED%95%99%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C-%EC%98%88%EC%8B%9C/
-      줄 172 · 규칙을 뒷받침한 것 0종
-      🆕 어느 규칙에도 안 붙은 문장 2개 — 컨펌 대기
+  ✓ https://linkareer.com/activity/366330
+      줄 196 · 규칙을 뒷받침한 것 1종 (know-the-foundation)
+      🆕 어느 규칙에도 안 붙은 문장 4개 — 컨펌 대기
+  ✓ https://linkareer.com/stem-community/stem-career-mentor/6801510
+      줄 240 · 규칙을 뒷받침한 것 1종 (know-the-foundation)
+      🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
+  ✓ https://admit-lab.com/ko/%ED%95%84%EB%A6%BD-%EB%B0%94-%EB%B0%95%EC%82%AC-%28%EC%9E%85%ED%95%99-%EC%A0%84%EB%AC%B8%EA%B0%80%29/
+      줄 149 · 규칙을 뒷받침한 것 0종
+      🆕 어느 규칙에도 안 붙은 문장 1개 — 컨펌 대기
+  ✗ https://admit-lab.com/ko/%EB%B8%94%EB%A1%9C%EA%B7%B8/%EB%8C%80%ED%95%99%EC%9B%90-%EC%A7%84%ED%95%99-%EB%AA%A9%EC%A0%81%EC%84%9C/
+      못 읽음: HTTP 404
 
 ## 🆕 어느 규칙에도 안 붙은 문장 — 개발자 컨펌 대기
 아래는 **규칙 후보**입니다. 규칙집에 넣을지는 사람이 정합니다(운영 원칙 2).
@@ -151,16 +159,22 @@
   <sub>https://community.linkareer.com/employment_data/5118788</sub>
 
 ## 스스로 넓히기 — 로봇이 읽은 글에서 다음에 읽을 곳을 주웠습니다
-주운 곳 1곳 · 이번에 읽은 곳 1곳 · robots.txt 가 막아 건너뛴 곳 0곳
+주운 곳 4곳 · 이번에 읽은 곳 4곳 · robots.txt 가 막아 건너뛴 곳 0곳
 
-- · 규칙 0종 — 30일 뒤 다시 시도 https://admit-lab.com/ko/%EB%8C%80%ED%95%99%EC%9B%90-%EC%9E%85%ED%95%99%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C-%EC%98%88%EC%8B%9C/
-  <sub>학업계획서 예시</sub>
+- ⬆️ seeds 로 승격 https://linkareer.com/activity/366330
+  <sub>[협성문화재단] 2027 협성장학생 선발</sub>
+- ⬆️ seeds 로 승격 https://linkareer.com/stem-community/stem-career-mentor/6801510
+  <sub>01 자소서 글 완벽성 합격 ( 4 )</sub>
+- · 규칙 0종 — 30일 뒤 다시 시도 https://admit-lab.com/ko/%ED%95%84%EB%A6%BD-%EB%B0%94-%EB%B0%95%EC%82%AC-%28%EC%9E%85%ED%95%99-%EC%A0%84%EB%AC%B8%EA%B0%80%29/
+  <sub>필립 바 박사의 박사 과정 입학 전형 방식과 지원서 평가 방법에 대해 알아보세요 →</sub>
+- · 규칙 0종 — 30일 뒤 다시 시도 https://admit-lab.com/ko/%EB%B8%94%EB%A1%9C%EA%B7%B8/%EB%8C%80%ED%95%99%EC%9B%90-%EC%A7%84%ED%95%99-%EB%AA%A9%EC%A0%81%EC%84%9C/
+  <sub>대학원 진학 목적서 작성법 | 꿀팁</sub>
 
 ## 🩺 seed 건강 (지속가능성)
-살아 있는 seed 36개 (상한 60) · 이번 실행에서 규칙을 준 곳 19개
+살아 있는 seed 38개 (상한 60) · 이번 실행에서 규칙을 준 곳 21개
 
 **시든 seed — 3회 연속 규칙 0종.** 사람이 확인해 지워 주세요(자동 삭제 안 함):
-- (6회) https://owlapply.com/ko/ai-dogu/ibwon-jadong-ipryeog
+- (7회) https://owlapply.com/ko/ai-dogu/ibwon-jadong-ipryeog
 
 
 ## 📌 다음에 크롤링할 출처 — 개발자 확인용 (정직 보고)
