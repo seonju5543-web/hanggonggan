@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": {
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
@@ -53,6 +53,25 @@
    "b": {
     "role": "notice",
     "evidence": "포스터 형태의 안내문: 「Eligibility International undergraduates at Korean universities」, 「Recipients 10 students」, 「Application Period 2026. 11. 25. (Wed) ~ 12. 13. (Sun)」. 신청서 빈칸이나 서명란은 없고 제출서류로 「Application form」이 언급될 뿐입니다."
+   },
+   "role": "notice"
+  },
+  "auto-ent2431275715artclviewdo|1. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 포스터_최종.pdf": {
+   "id": "auto-ent2431275715artclviewdo",
+   "name": "1. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 포스터_최종.pdf",
+   "hash": "77d30c126d37a1af",
+   "file": "form-189b5v-1.pdf",
+   "tries": 0,
+   "done": true,
+   "usd": 0.0172,
+   "at": "2026-12-05",
+   "a": {
+    "role": "notice",
+    "evidence": "「지원자격」, 「제출 서류」, 「진행 일정 · 서류 접수 : 2026.12.09 (수) ~ 12.12 (토)」 — 모집 포스터 형태의 안내문이며 빈칸·서명란 같은 서식 부분이 없음"
+   },
+   "b": {
+    "role": "notice",
+    "evidence": "포스터 형태의 안내문으로 「지원자격」, 「진행 일정」, 「제출 서류」, 「제출 방법」 항목이 중심이며, 신청서 빈칸이나 서명란은 없음"
    },
    "role": "notice"
   }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -724,6 +724,85 @@
      "role": "content",
      "formStart": "",
      "why": "2026년도 하반기 공로장학금의 지원기준·자격·신청기간·제출서류를 담은 안내 공고문이며 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "auto-ent2431275715artclviewdo": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-189b5v-2.docx",
+     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 공고문입니다."
+    },
+    {
+     "file": "form-189b5v-3.docx",
+     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-189b5v-4.docx",
+     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 내는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+    },
+    {
+     "file": "elig-189b5v-1.pdf",
+     "attach": null,
+     "hash": "77d30c126d37a1af",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용을 요약한 홍보 포스터입니다."
+    }
+   ]
+  },
+  "auto-kuk2351213877artclviewdo": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-1ovcyw-1.docx",
+     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 자기소개서 서식입니다."
+    },
+    {
+     "file": "form-1ovcyw-2.docx",
+     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 제출하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+    },
+    {
+     "file": "form-1ovcyw-3.docx",
+     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 모집 공고문입니다."
+    }
+   ]
+  },
+  "auto-2bnum57138cate0qidx57138": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-z6it1u-1.hwp",
+     "attach": "서식1. 국가근로장학생 지원서(학생).hwp",
+     "hash": "9ea40837a17ea787",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 국가근로장학생 지원서 서식만 들어 있는 파일입니다."
     }
    ]
   }
