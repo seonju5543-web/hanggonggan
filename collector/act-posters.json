@@ -1350,6 +1350,48 @@
    "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
    "tries": 1,
    "v": 2
+  },
+  "act-1aykaws": {
+   "at": "2026-12-04",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1a0qh29": {
+   "at": "2026-12-04",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0e039f9": {
+   "at": "2026-12-04",
+   "school": "student.snu.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-11w67h3": {
+   "at": "2026-12-04",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/e4a7a764725f0577.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_03_190350.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1fixowq": {
+   "at": "2026-12-04",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/4eba3f78702eb0a9.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_04_094538.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1e7hsre": {
+   "at": "2026-12-04",
+   "school": "www.cbnu.ac.kr",
+   "file": "data/act-posters/e1485fa65d991655.webp",
+   "src": "https://www.cbnu.ac.kr/DATA/bbs/104/20261204083723936_bFok.png",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -1454,6 +1496,9 @@
    ],
    "https://www.cbnu.ac.kr/DATA/bbs/104/20261118045108997_YoMj.jpg": [
     "act-0022s7x"
+   ],
+   "https://www.cbnu.ac.kr/DATA/bbs/104/20261204083723936_bFok.png": [
+    "act-1e7hsre"
    ]
   },
   "www.hongik.ac.kr": {
@@ -1536,6 +1581,12 @@
    ],
    "https://www.kw.ac.kr/KWData/webeditor/2026/2026_11_18_152538.png": [
     "act-1xulynl"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_03_190350.jpg": [
+    "act-11w67h3"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_04_094538.jpg": [
+    "act-1fixowq"
    ]
   },
   "www.k-startup.go.kr": {
