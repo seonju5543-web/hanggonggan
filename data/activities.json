@@ -2,6 +2,65 @@
  "updatedAt": "2026-12-04",
  "items": [
   {
+   "title": "2027년 서울영커리언스 인턴십 참여기업 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179952",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "접수기간 2026-11-30 ~ 2026-12-18 15:00 주관기관명 서울창조경제혁신센터 대상 대학생, 일반기업 창업업력 전체 연락처 02-",
+   "deadline": "2026-12-18",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-11-30 ~ 2026-12-18 15:00"
+    },
+    {
+     "label": "대상",
+     "text": "서울영커리언스 인턴십 사업 취지에 공감하여 서울시와 협약을 체결하고, 협약 내용을 충실히 이행할 의지가 있는 기업(단체)"
+    },
+    {
+     "label": "혜택",
+     "text": "인턴십 운영에 필요한 실습지원금 및 기업운영지원금 지원"
+    },
+    {
+     "label": "모집인원",
+     "text": "300개사 내외 기업(단체) (일자리 1,000개 목표)"
+    }
+   ],
+   "eligibilityLines": [
+    "대상 : 대학생, 일반기업",
+    "공고 제 2026-3312호",
+    "대상연령 : 만 20세 이상 ~ 만 39세 이하",
+    "신청대상 : 5인이상 기업",
+    "서울영커리언스 인턴십 사업 취지에 공감하여 서울시와 협약을 체결하고, 협약 내용을 충실히 이행할 의지가 있는 기업(단체)"
+   ],
+   "eligibilityExcludes": [
+    "① 해당 사업장의 근로자이거나, 그러한 사실이 있는 자를 선발하려는 사업장",
+    "※공고일로부터 과거 6개월 이내의 당해 사업장 상시근로자는 참여학생으로 참여 불가",
+    "※참여학생 선정 이후 고용보험 가입 상세 내역 확인 후 해당 사실이 확인될 경우 사업장 선정이 취소될 수 있음",
+    "② 사업 취지에 적합하지 않다고 판단되는 업종 및 직무(소비 향락업, 외근직 보험영업, 다단계 판매업, 단순 인력용역업 등) 참여 불가",
+    "③ 참여학생의 근로환경(사무공간 및 사무집기 등)준비 및 전담인력 배치가 적합하지 않은 사업장",
+    "④ 인턴 근무자의 4촌 이내 혈족·인척관계에 있는 자가 경영하는 사업장"
+   ],
+   "noticeLines": [
+    "□ 모집기간 : 2026. 11. 30.(월) 15:00 ~ 12. 18.(금) 15:00",
+    "서류접수 -> 서류심사 -> 결과발표 -> 참여자 모집(1월 초)"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "신청서(공고문의 양식), 사업자등록증, 4대 사회보험 가입장 가입자 명부"
+   ],
+   "documentsV": 2,
+   "field": "인턴·일경험",
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-04",
+   "id": "act-1a0qh29"
+  },
+  {
    "title": "청년 프로그램 운영보조",
    "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559599",
    "kind": "대외활동",
@@ -209,6 +268,155 @@
    "foundAt": "2026-12-04",
    "seenAt": "2026-12-04",
    "excerptsAt": "2026-12-04"
+  },
+  {
+   "title": "[공통][교외]제17회 DB김준기문화재단 DB보험금융공모전(IFC)(~2/28)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/275530/artclView.do",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "붙임.제17회 DB보험금융공모전 공모요강(텍스트).docx",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155559/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-04",
+   "id": "act-07kffv1",
+   "deadline": "2026-02-28",
+   "deadlineFrom": "제목 · [공통][교외]제17회 DB김준기문화재단 DB보험금융공모전(IFC)(~2/28)"
+  },
+  {
+   "title": "2027년 삼성드림클래스 대학생멘토 선발 공고",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=438",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-21",
+   "eligibilityLines": [
+    "- 2027년 1학기 기준, 국내 대학교(원) 소속 재/휴학생(2027년 1학기 기준)",
+    "- 입학예정자 지원 가능",
+    "- 초과학기자, 수료생 지원 가능",
+    "- 2027년 8월 졸업예정자 지원 불가"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-04",
+   "id": "act-0e039f9"
+  },
+  {
+   "title": "[외부] [DB김준기문화재단] 제17회 DB보험금융공모전(IFC)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53788&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "Attachment 20261203 02_제17회_DB보험금융공모전_공모요강(텍스트).docx",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35720&ano=53788"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-04",
+   "id": "act-11w67h3"
+  },
+  {
+   "title": "[외부] 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53790&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-04",
+   "id": "act-1fixowq",
+   "noticeLines": [
+    "모집 기간 : 2026년 12월 3일(목) ~2026년 12월 28일(월) 14시까지",
+    "신청방법 : 온라인 신청:https://www,withedumentor.or.kr/",
+    "•서류심사결과발표ㅣ2027년1월6일(수)"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집 대상 : 전국 4년제 이상 대학 재학생,휴학생및대학원생000명",
+    "※2027년 졸업 예정자 불가, 공식 활동 기간(27년2월~12월) 내 대학(원)생 학적 유지 필수",
+    "※취약계층 대학생 우대(기초생활수급자/차상위/기타 저소득)"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[모집] 바이노럴 사운드 실험 참여자 모집",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=137103&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "- 만 19세 이상 45세 미만 성인 남녀",
+    "- 일반적인 청력을 가진 분",
+    "- 시력 또는 교정시력 0.6 이상인 분",
+    "- 오른손잡이",
+    "- 본인 또는 가족 중 심장 질환이나 정신건강 관련 질환 진단 이력이 없는 분"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-04",
+   "id": "act-1aykaws"
+  },
+  {
+   "title": "12월16일\"2026 FTA 수출특강 및 기업 맞춤형 무료상담회\" 행사안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172236&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "일시",
+     "text": "2026년 12월 16일(수) 10:00~"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-04",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-04",
+   "paidGate": "2026-12-04",
+   "id": "act-1e7hsre"
   },
   {
    "title": "상지대학교 창업보육센터 12월 스타트업 역량강화 창업교육 참가자 모집",
@@ -480,8 +688,8 @@
     "활동구분",
     "오프라인",
     "★ 대학생 자원봉사자 모집 ★",
-    "1. 과학관의 크리스마스 운영 지원(만족도조사 및 사진인화)",
-    "2. 과학체험관 방문 체험객의 체험활동에 대한 안전지도 및 안내",
+    "과학관의 크리스마스 운영 지원(만족도조사 및 사진인화)",
+    "과학체험관 방문 체험객의 체험활동에 대한 안전지도 및 안내",
     "[봉사장소 지도] 지도 건너뛰기",
     "봉사활동 장소[1] 주소 : 충청북도 청주시 상당구 대성로 150 (수동, 충청북도자연과학교육원) 과학체험관",
     "봉사자유형 : 성인"
@@ -910,36 +1118,8 @@
    "kind": "대외활동",
    "attachments": [
     {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "부설연구기관",
-     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
-    {
      "name": "Attachment Cohort2027_Text.pdf",
      "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35718&ano=53784"
-    },
-    {
-     "name": "광운미디어",
-     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
     }
    ],
    "deadlineHint": null,
@@ -2219,36 +2399,7 @@
    "title": "[일반] [HUSS-글로벌공생] 2026학년도 동계 취업역량강화 캠프 참가자 모집 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53765&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "부설연구기관",
-     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
-    {
-     "name": "광운미디어",
-     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": "신청기간: ~2026년 12월 9일(수)까지 모집인원: 3명 신청대상: 광운대학교 글로벌 공생 HUSS 참여학과 재학생 중 고학년 및 졸업예정자",
    "deadline": "2026-12-09",
    "excerpts": [
@@ -3531,7 +3682,7 @@
    ],
    "deadlineHint": null,
    "detailsV": 7,
-   "documentsV": 1,
+   "documentsV": 2,
    "field": "글쓰기·논문",
    "excerptsAt": "2026-11-27",
    "attachV": 1,
@@ -5144,8 +5295,8 @@
     "참여대상 : 대한민국 국민 누구나"
    ],
    "eligibilityFrom": "공고문 첨부(OCR)",
-   "detailsTriedAt": "2026-11-27",
-   "rereadMiss": 1,
+   "detailsTriedAt": "2026-12-04",
+   "rereadMiss": 2,
    "rereadMissV": 7
   },
   {

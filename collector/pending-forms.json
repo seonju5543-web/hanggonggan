@@ -1462,6 +1462,14 @@
    "fetched": true,
    "schematized": false,
    "lastTryAt": "2026-12-03"
+  },
+  {
+   "id": "auto-ervicenoticedetail521462",
+   "name": "2026-2학기 미래인재장학 신청안내",
+   "target": "2026-2학기 미래인재장학 신청안내",
+   "added": "2026-12-04",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }
