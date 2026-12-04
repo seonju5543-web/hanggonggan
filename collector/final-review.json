@@ -3302,7 +3302,172 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "auto-ent2431275715artclviewdo": {
+   "name": "[공통][교외]2026년 하반기 사랑나눔장학생 모집 안내(~12/12)",
+   "hash": "e5397dceb1ca9508",
+   "at": "2026-12-05",
+   "readAt": "2026-12-05",
+   "cardHash": "3b9b16ece66ca66f",
+   "summary": "접수 방법에서 중복된 이메일 줄을 정리해 두 담당자 이메일을 각각 적고 파일명 번호 규칙을 더했으며, 성적 기준 줄을 4.5점·4.3점 만점 기준 두 줄로 나눴습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "26-1학기 성적 평균이 3.8/4.5점 이상인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "만점이 4.3점인 경우 3.6/4.3점 이상인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "26-1학기 성적 평균이 3.8/4.5점 이상인 학생 (만점이 4.3점인 경우 3.6/4.3점 이상)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "각 파일명은 번호를 붙여 작성 (예: 1_자기소개서)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "제출 이메일 2곳 모두에 제출해야 합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "바로크레디트대부 담당자: barosf@barocredit.com"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "서울 사랑의열매 담당자(jiwon.kim716@chest.or.kr)와 바로크레디트대부 담당자(barosf@barocredit.com) 2곳 모두에 제출"
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-189b5v-2.docx",
+     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 공고문입니다."
+    },
+    {
+     "file": "form-189b5v-3.docx",
+     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-189b5v-4.docx",
+     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 동의·서명해 내는 개인정보 수집·이용·제공·조회 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-189b5v-1.pdf",
+     "attach": null,
+     "hash": "77d30c126d37a1af",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·일정·제출 방법을 요약한 홍보 포스터입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-kuk2351213877artclviewdo": {
+   "name": "[교외][생활비] 2026학년도 하반기 사랑의열매-바로바로론 바로바로론 사랑나눔장학생 선발 안내(12. 9.",
+   "hash": "1f87ad2e939c376f",
+   "at": "2026-12-05",
+   "readAt": "2026-12-05",
+   "cardHash": "9a783f9b5dd84ab0",
+   "summary": "제외 대상 줄 「대학원생, 사이버대학교 재학생」을 한 줄에 하나씩 두 줄로 나눴고, 나머지는 원문과 일치해 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "대학원생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "사이버대학교 재학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "대학원생, 사이버대학교 재학생"
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1ovcyw-1.docx",
+     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1ovcyw-2.docx",
+     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 동의 여부를 표시하고 서명해 제출하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+    },
+    {
+     "file": "form-1ovcyw-3.docx",
+     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·지원 자격·제출 서류·접수 방법·유의사항이 담긴 모집 공고문입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-2bnum57138cate0qidx57138": {
+   "name": "2026-2학기 국가근로장학생 모집(교체)_(주)서울과학기술대학교기술지주",
+   "hash": "aa6226db5afe4259",
+   "at": "2026-12-05",
+   "readAt": "2026-12-05",
+   "cardHash": "55fea01904e1f135",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "form-z6it1u-1.hwp",
+     "attach": "서식1. 국가근로장학생 지원서(학생).hwp",
+     "hash": "9ea40837a17ea787",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 채워 내는 국가근로장학생 지원서 서식(추천란 포함)만 든 파일로, 읽는 공고문 내용은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-04"
+ "updatedAt": "2026-12-05"
 }
