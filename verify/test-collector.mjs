@@ -15250,6 +15250,15 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
         (appX.match(/splitTitleDates\(stripBoardHead\(unent\(n\.title\), n\.url\)\)/g) || []).length, /news-tile-title">\$\{esc\(stripBoardHead\(unent\(n\.title\), n\.url\)\)\}/.test(appX),
         new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${appX.match(/function cleanCardTitle\(name\) \{[\s\S]*?\n\}\n/)[0]}; return cleanCardTitle;`)()('[국가/신청] ★2026 국가우수장학금(이공계) 일시지원')],
       [true, true, 2, true, '2026 국가우수장학금(이공계) 일시지원']);
+    /* 2026-12-04 화면 점검 — 게시판 목록이 자른 제목의 말줄임 꼬리가 카드에 「안내.」·「선발 ..」 로 남았다(cardTitleParts 가 끝 마침표 하나만 떼서) · 원문 글 제목엔 점이 없다 */
+    {
+      const CCT = new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${appX.match(/function cleanCardTitle\(name\) \{[\s\S]*?\n\}\n/)[0]}; return cleanCardTitle;`)();
+      eq('  게시판이 자른 제목의 말줄임 꼬리(.. · ... · …)는 뗀다 — 실제 제목 셋 · 말줄임 아닌 소수점·괄호는 그대로',
+        ['2026학년도 2학기 동계방학 국가근로장학금(교내) 근로지 신청 안내..', '[장학안내] [한국농수산식품유통공사] 「aT 꿈씨앗 장학금」 장학생 선발 ...',
+          '공통 [학부전용][국가우수]2026년 국가우수장학금(이공계) 일시지원(한 학기 지원) 유형 장학생 선발...', '장학생 선발 안내…', '평점 3.5 이상 장학생 선발'].map(CCT),
+        ['2026학년도 2학기 동계방학 국가근로장학금(교내) 근로지 신청 안내', '「aT 꿈씨앗 장학금」 장학생 선발',
+          '공통 [학부전용][국가우수]2026년 국가우수장학금(이공계) 일시지원(한 학기 지원) 유형 장학생 선발', '장학생 선발 안내', '평점 3.5 이상 장학생 선발']);
+    }
     eq('  뗀 마감은 버리지 않고 돌려준다(D-day 없는 카드의 회색 줄) · 세 갈래 카드가 이 함수를 부른다',
       [TD('장학생 선발 안내(~8/3)').dates, /splitTitleDates\(t\)\.title/.test(appX.slice(appX.indexOf('function cleanCardTitle'))), /t = splitTitleDates\(t\)\.title;/.test(appX.slice(appX.indexOf('function activityTitle'))), /const tSplit = splitTitleDates\(stripBoardHead\(unent\(n\.title\), n\.url\)\)/.test(appX)],
       [['~8/3'], true, true, true]);
@@ -17190,6 +17199,10 @@ console.log('\n■ 못 읽던 자격 줄 — 2단계 (2026-10-31 · 적합도 �
     [rmx('대한민국 국민으로서 해외 거주 중인 자', kr6), rmx('한국 국적을 가진 해외 거주 동포', kr6), rmx('대한민국 국적을 가진 재외동포', kr6), rmx('대한민국 국민인 자의 자녀', kr6),
       rmx('대한민국 국민으로 국내에 거주 중인 만 18세 이상', kr6)],
     [null, null, null, null, 'ok']);
+  /* 2026-12-04 화면 점검 — 재일한국인본국투자협회(서강대 게시판) 자격 줄 그대로: 「대한민국 국적」 하나만 맞아 국내 학생에게 ✓ 였다(틀린 안심 — 요건은 재일한국인) */
+  eq('🔴 재일한국인·재일교포 줄은 국적 하나만 맞는 국내 학생에게 ✓ 가 아니다 — 모름',
+    [rmx('대한민국 국적을 보유했었거나 현재 보유한 재일한국인(또는 그 자녀)으로 본국에서 수학하고 있는 학생 또는 수학 예정자', kr6), rmx('대한민국 국적을 가진 재일교포 대학생', kr6)],
+    [null, null]);
   /* ── Q. 거주 기간 · 등록금 전액 장학·면제 (2026-11-13 · 선조치 후 보고 — 결정을 요청해 둔 질문 둘) ──
      ① 「지금 주소에 산 지」(residenceMonths = 칸의 하한 개월): 본인 시·군이 맞은 `n년 이상 계속 거주` 줄만 — 칸 전체가 기간 이상이면 ✓ · 그 밖은 모름 · 🔴 **✕ 는 내지 않는다**(같은 날 리뷰 — 주소 기간 ≤ 그 시·군에 산 기간 · 칩 경계 · 꼬리표 갈래 · 기간 여럿 · 「단,」 예외)
      ② fullTuition: 늘 결격(TRAIT_DISQUALIFY) — 「예」 ✕ · 「아니요」 통과 · 뜻이 반대거나 한 칸으로 못 가르는 꼴은 안 읽는다 */
