@@ -314,7 +314,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-03"
+  "checkedAt": "2026-12-04"
  },
  "https://www.ikef.or.kr/page.php?id=%2Fkj%2Fscholar_schedule": {
   "ok": true,
@@ -322,7 +322,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-03"
+  "checkedAt": "2026-12-04"
  },
  "https://foundation.miraeasset.com/ko/news/notice/list.do": {
   "ok": false,
@@ -350,7 +350,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-03"
+  "checkedAt": "2026-12-04"
  },
  "https://paan.or.kr/": {
   "ok": false,
@@ -394,7 +394,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-03"
+  "checkedAt": "2026-12-04"
  },
  "https://www.iljufoundation.org/homepage/index.do": {
   "ok": false,
@@ -402,7 +402,7 @@
  },
  "http://www.hjsfoundation.or.kr/": {
   "ok": false,
-  "checkedAt": "2026-11-20"
+  "checkedAt": "2026-12-04"
  },
  "https://mirae.yonsei.ac.kr/bbs/wj/104/artclList.do?findClSeq=100": {
   "ok": true,
@@ -462,7 +462,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-03"
+  "checkedAt": "2026-12-04"
  },
  "https://www.sookmyung.ac.kr/kr/news/event.do": {
   "ok": false,
@@ -555,5 +555,21 @@
  "http://www.kaebyok.co.kr/board/pick/list?page=1": {
   "ok": false,
   "checkedAt": "2026-12-01"
+ },
+ "https://www.kts.ac.kr/home/gonji/1954": {
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "page"
+  },
+  "checkedAt": "2026-12-04"
+ },
+ "https://parkseoboscholarship.org/26": {
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "page"
+  },
+  "checkedAt": "2026-12-04"
  }
 }

@@ -24,10 +24,6 @@
   "at": "2026-11-14",
   "tries": 1
  },
- "https://www.seoultech.ac.kr/service/board/rec?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=6302&bidx=888344&qidx=6302&cate=10&allboard=false&nowpage=2": {
-  "at": "2026-11-23",
-  "tries": 2
- },
  "https://www.youthcenter.go.kr/bbs03View/48/10890": {
   "at": "2026-11-17",
   "tries": 1
@@ -61,18 +57,6 @@
   "tries": 2
  },
  "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4280&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "at": "2026-11-24",
-  "tries": 2
- },
- "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4279&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "at": "2026-11-24",
-  "tries": 2
- },
- "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4274&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "at": "2026-11-24",
-  "tries": 2
- },
- "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4273&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
   "at": "2026-11-24",
   "tries": 2
  },
@@ -369,6 +353,14 @@
   "tries": 1
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172236&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
+  "at": "2026-12-04",
+  "tries": 1
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1213872/artclView.do": {
+  "at": "2026-12-04",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53796&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-04",
   "tries": 1
  }
