@@ -53,17 +53,17 @@ const COMMENTS = [
   { id: 22, post_id: 11, parent_id: 21, body: '감사합니다!', name: '글쓴이', by_author: true, status: 'open', created_at: ago(28), mine: false, accepted: false },
   { id: 23, post_id: 11, parent_id: null, body: '4열람실은 아침 9시 전에 가야 창가 자리가 있어요.', name: '익명2', by_author: false, status: 'open', created_at: ago(12), mine: false, accepted: false },
 ];
-const team = (o) => Object.assign({ school: '한국외국어대학교', same_school: false, status: 'open', expires_at: later(240), mine: false, my_offer: null, room_id: null, waiting: 0, joined: 0 }, o);
+const team = (o) => Object.assign({ school: '한국외국어대학교', same_school: false, price: 2, status: 'open', expires_at: later(240), mine: false, my_offer: null, room_id: null, waiting: 0, joined: 0 }, o);
 const TEAMS = () => [
-  team({ id: 31, nickname: '나래', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '편집'], need: 1, created_at: ago(50) }),
-  team({ id: 32, nickname: '다온', school: '경희대학교', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료 조사'], need: 2, joined: 1, created_at: ago(300) }),
-  team({ id: 33, nickname: '하늘', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, created_at: ago(900) }),
+  team({ id: 31, nickname: '나래', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '편집'], need: 1, price: 3, created_at: ago(50) }),
+  team({ id: 32, nickname: '다온', school: '경희대학교', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료 조사'], need: 2, joined: 1, price: 5, created_at: ago(300) }),
+  team({ id: 33, nickname: '하늘', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, price: 0, created_at: ago(900) }),
 ];
-const gpost = (o) => Object.assign({ open_mates: false, status: 'open', expires_at: later(60), mine: false, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 }, o);
+const gpost = (o) => Object.assign({ open_mates: false, price: 5, status: 'open', expires_at: later(60), mine: false, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 }, o);
 const GPOSTS = [
-  gpost({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요. 보드게임 좋아하시는 분들이면 좋겠어요.', host_joined: 3, created_at: ago(40) }),
+  gpost({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요. 보드게임 좋아하시는 분들이면 좋겠어요.', price: 3, host_joined: 3, created_at: ago(40) }),
   gpost({ id: 62, nickname: '서윤', school: '한국외국어대학교', dept: '경영학부', gender: '여', mode: 'gwating', size: 4, when_pref: 'weekday_eve', area: '회기', open_mates: true, body: '4:4 과팅 주선합니다. 저희 쪽 한 자리 비었어요.', host_joined: 3, guest_joined: 2, created_at: ago(180) }),
-  gpost({ id: 63, nickname: '지우', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, when_pref: 'weekend_day', area: '성수', body: '2:2 가볍게 카페에서 만나요.', host_joined: 2, created_at: ago(700) }),
+  gpost({ id: 63, nickname: '지우', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, when_pref: 'weekend_day', area: '성수', body: '2:2 가볍게 카페에서 만나요.', price: 0, host_joined: 2, created_at: ago(700) }),
 ];
 const SEATS = [
   { id: 71, post_id: 61, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: true, intro: '보드게임이랑 전시 보러 다니는 걸 좋아해요.', tags: ['보드게임', '전시', '러닝'], photo_path: 'gating/sample/1.jpg', has_photo: true, photo_id: 7 },
@@ -113,6 +113,7 @@ const VIEWS = {
   gating_seats_v: (q) => SEATS.filter((s) => String(s.post_id) === (eqOf(q, 'post_id') || '61')),
   gating_requests_v: () => [], my_blocks_v: () => [],
   token_ledger: () => [
+    { id: 5, d_paid: 0, d_free: -3, reason: 'hold:team_apply', created_at: ago(20) },
     { id: 4, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', created_at: ago(40) },
     { id: 3, d_paid: 0, d_free: 10, reason: 'earn:post.best', created_at: ago(600) },
     { id: 2, d_paid: 0, d_free: -1, reason: 'spend:apply.prep', created_at: ago(3000) },
@@ -122,10 +123,11 @@ const VIEWS = {
 };
 const RPC = {
   member_me: () => ({ member: st.member, doc: null }),
-  wallet_me: () => ({ paid: 0, free: 37, tickets: { team_apply: 2, team_scout: 1, gating_open: 1, gating_join: 1 }, held: 0, weekly_claimed: false, badges: 1, packs: [],
-    kinds: [{ kind: 'gating_join', label: '과팅 참가권', weekly_free: 1, price: 5 }, { kind: 'gating_open', label: '과팅 개설권', weekly_free: 1, price: 5 },
-      { kind: 'team_apply', label: '팀 지원권', weekly_free: 2, price: 2 }, { kind: 'team_scout', label: '팀 영입권', weekly_free: 1, price: 3 }],
-    prices: { 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
+  wallet_me: () => ({ paid: 0, free: 37, held: 1, held_tokens: 3, badges: 1, packs: [],
+    /* 값은 글마다 올린 사람이 정한다(2026-12-04) — 종류마다 이번 주 무료 횟수 · 처음 골라 둘 값만 서버가 준다 */
+    kinds: [['gating_join', '과팅 참가 신청', 1, 5, 1], ['gating_open', '과팅 글 열기', 1, 5, 1], ['team_apply', '팀 지원', 2, 2, 0], ['team_scout', '팀 영입 제안', 1, 3, 1]]
+      .map(([kind, label, weekly_free, default_price, free_left]) => ({ kind, label, weekly_free, default_price, free_left })),
+    prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
     earn: [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' },
       { key: 'review.write', tokens: 15, per_day: 0, label: '합격 후기 쓰기' }, { key: 'post.best', tokens: 10, per_day: 0, label: '베스트 글' },
       { key: 'invite', tokens: 10, per_day: 0, label: '친구 초대' }, { key: 'answer.accepted', tokens: 3, per_day: 0, label: '답변 채택' }] }),

@@ -43,7 +43,8 @@
       seq: 500,
       member: verified ? Object.assign({ via: 'mail', verified_at: ago(9000), verify_until: '2027-03-31', expired: false, adult: adult, suspended: false }, ME) : null,
       doc: null,
-      wallet: { paid: 0, free: verified ? 37 : 5, tickets: { team_apply: 2, team_scout: 1, gating_open: 1, gating_join: 1 }, held: 0, weekly_claimed: false, badges: 1 },
+      wallet: { paid: 0, free: verified ? 37 : 5, freeUsed: { team_apply: 1, team_scout: 0, gating_open: 0, gating_join: 1 }, badges: 1 },   // 이번 주 무료를 일부 써 둔 상태(토큰 길도 눌러 볼 수 있게)
+      holds: [],
       ledger: verified ? [
         { id: 4, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', created_at: ago(40) },
         { id: 3, d_paid: 0, d_free: 10, reason: 'earn:post.best', created_at: ago(600) },
@@ -87,23 +88,23 @@
       C({ id: 25, post_id: 14, body: '덮밥집 저도 좋아해요.', name: '서윤', created_at: ago(500) }),
       C({ id: 26, post_id: 12, body: '조별 과제 한 번 있고 나머지는 짧은 글쓰기예요.', name: '익명1', created_at: ago(100) }),
     ];
-    var T = function (o) { return Object.assign({ school: ME.school, same_school: false, status: 'open', expires_at: later(240), mine: false, my_offer: null, room_id: null, joined: 0, activity_id: null, activity_title: null }, o); };
+    var T = function (o) { return Object.assign({ school: ME.school, same_school: false, price: 2, status: 'open', expires_at: later(240), mine: false, my_offer: null, room_id: null, joined: 0, activity_id: null, activity_title: null }, o); };
     s.teams = [
-      T({ id: 31, nickname: '나래', act: 0, title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '디자인'], need: 1, created_at: ago(50) }),
-      T({ id: 32, nickname: '다온', school: '경희대학교', act: 0, title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료조사'], need: 2, joined: 1, created_at: ago(300) }),
-      T({ id: 33, nickname: '하늘', act: 1, title: '서포터즈 같이 지원해요', body: '카드뉴스 만들 줄 아시는 분이면 좋아요.', roles: ['디자인', '글쓰기'], need: 2, created_at: ago(700) }),
+      T({ id: 31, nickname: '나래', act: 0, title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '디자인'], need: 1, price: 3, created_at: ago(50) }),
+      T({ id: 32, nickname: '다온', school: '경희대학교', act: 0, title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료조사'], need: 2, joined: 1, price: 5, created_at: ago(300) }),
+      T({ id: 33, nickname: '하늘', act: 1, title: '서포터즈 같이 지원해요', body: '카드뉴스 만들 줄 아시는 분이면 좋아요.', roles: ['디자인', '글쓰기'], need: 2, price: 0, created_at: ago(700) }),
       T({ id: 34, nickname: '서윤', title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, created_at: ago(900) }),
     ];
     s.cards = [
-      { id: 41, nickname: '지우', school: '고려대학교', dept: '미디어학부', roles: ['영상', '발표'], skills: '프리미어 · 애프터이펙트', intro: '영상 공모전 두 번 나가 봤어요.', open: true, mine: false, wins: 1, win_titles: ['본보기 영상 공모전 우수상'], updated_at: ago(200) },
-      { id: 42, nickname: '유나', school: '한국외국어대학교', dept: '경영학부', roles: ['기획', '마케팅'], skills: '설문 설계 · 발표 자료', intro: '기획서 쓰는 걸 좋아합니다.', open: true, mine: false, wins: 0, win_titles: [], updated_at: ago(1400) },
+      { id: 41, nickname: '지우', school: '고려대학교', dept: '미디어학부', roles: ['영상', '발표'], skills: '프리미어 · 애프터이펙트', intro: '영상 공모전 두 번 나가 봤어요.', open: true, price: 5, mine: false, wins: 1, win_titles: ['본보기 영상 공모전 우수상'], updated_at: ago(200) },
+      { id: 42, nickname: '유나', school: '한국외국어대학교', dept: '경영학부', roles: ['기획', '마케팅'], skills: '설문 설계 · 발표 자료', intro: '기획서 쓰는 걸 좋아합니다.', open: true, price: 0, mine: false, wins: 0, win_titles: [], updated_at: ago(1400) },
     ];
     s.offers = [];
-    var G = function (o) { return Object.assign({ open_mates: false, status: 'open', expires_at: later(60), mine: false, room_id: null }, o); };
+    var G = function (o) { return Object.assign({ open_mates: false, price: 5, status: 'open', expires_at: later(60), mine: false, room_id: null }, o); };
     s.gposts = [
-      G({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요. 보드게임 좋아하시는 분들이면 좋겠어요.', created_at: ago(40) }),
-      G({ id: 62, nickname: '서윤', school: '한국외국어대학교', dept: '경영학부', gender: '여', mode: 'gwating', size: 4, when_pref: 'weekday_eve', area: '회기', body: '4:4 과팅 주선합니다.', created_at: ago(180) }),
-      G({ id: 63, nickname: '지우', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, when_pref: 'weekend_day', area: '성수', body: '2:2 가볍게 카페에서 만나요.', created_at: ago(700) }),
+      G({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요. 보드게임 좋아하시는 분들이면 좋겠어요.', price: 3, created_at: ago(40) }),
+      G({ id: 62, nickname: '서윤', school: '한국외국어대학교', dept: '경영학부', gender: '여', mode: 'gwating', size: 4, when_pref: 'weekday_eve', area: '회기', body: '4:4 과팅 주선합니다.', price: 10, created_at: ago(180) }),
+      G({ id: 63, nickname: '지우', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, when_pref: 'weekend_day', area: '성수', body: '2:2 가볍게 카페에서 만나요.', price: 0, created_at: ago(700) }),
       G({ id: 60, nickname: '민재', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, when_pref: 'any', area: '이문동', open_mates: true, body: '우리 과 3:3 과팅 열어요. 같은 과 두 자리 비었어요.', created_at: ago(1000) }),
     ];
     var seat = function (id, post, side, nick, school, dept, year, extra) {
@@ -142,9 +143,10 @@
   var need = function (cond, code) { if (!cond) throw fail(code); };
   var member = function () { need(S.member && S.member.nickname, 'not_member'); return S.member; };
   var tokens = function () { return S.wallet.paid + S.wallet.free; };
-  var PRICES = { 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 };
-  var KINDS = [{ kind: 'gating_join', label: '과팅 참가권', weekly_free: 1, price: 5 }, { kind: 'gating_open', label: '과팅 개설권', weekly_free: 1, price: 5 },
-    { kind: 'team_apply', label: '팀 지원권', weekly_free: 2, price: 2 }, { kind: 'team_scout', label: '팀 영입권', weekly_free: 1, price: 3 }];
+  var PRICES = { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 };
+  var KINDS = [{ kind: 'gating_join', label: '과팅 참가 신청', weekly_free: 1, default_price: 5 }, { kind: 'gating_open', label: '과팅 글 열기', weekly_free: 1, default_price: 5 },
+    { kind: 'team_apply', label: '팀 지원', weekly_free: 2, default_price: 2 }, { kind: 'team_scout', label: '팀 영입 제안', weekly_free: 1, default_price: 3 }];
+  var kindOf = function (k) { return KINDS.filter(function (x) { return x.kind === k; })[0]; };
   var EARN = [{ key: 'verify.done', tokens: 30, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, label: '합격 인증' }, { key: 'review.write', tokens: 15, label: '합격 후기 쓰기' },
     { key: 'post.best', tokens: 10, label: '베스트 글' }, { key: 'invite', tokens: 10, label: '친구 초대' }, { key: 'link.tip', tokens: 10, label: '장학 정보 제보' },
     { key: 'map.review_visit', tokens: 5, label: '가게 리뷰(영수증 확인)' }, { key: 'answer.accepted', tokens: 3, label: '답변 채택' }].map(function (e) { return Object.assign({ per_day: 0 }, e); });
@@ -156,8 +158,22 @@
     ledger(-n, reason);
   }
   function earn(n, key) { S.wallet.free += n; ledger(n, 'earn:' + key); }
-  function hold(kind) { need((S.wallet.tickets[kind] || 0) > 0, 'no_ticket'); S.wallet.tickets[kind] -= 1; S.wallet.held += 1; }
-  function settle(kind, back) { S.wallet.held = Math.max(0, S.wallet.held - 1); if (back) S.wallet.tickets[kind] = (S.wallet.tickets[kind] || 0) + 1; }
+  /* 값 맡기기 · 정산 — 서버(0010 ticket_hold · ticket_settle)와 같은 차례: 값 0 이면 맡길 것 없음 → 이번 주 무료 → 토큰 */
+  function priceOk(v) { var n = Number(v); need(Number.isInteger(n) && n >= 0 && n <= PRICES['price.max'], 'bad_price'); return n; }
+  function hold(kind, price) {
+    var p = Number(price) || 0; if (!p) return null;
+    var h = { id: id(), kind: kind, price: p, tokens: 0, free: false, status: 'held' };
+    if ((S.wallet.freeUsed[kind] || 0) < kindOf(kind).weekly_free) { S.wallet.freeUsed[kind] = (S.wallet.freeUsed[kind] || 0) + 1; h.free = true; }
+    else { need(tokens() >= p, 'no_tokens'); var f = Math.min(S.wallet.free, p); S.wallet.free -= f; S.wallet.paid -= p - f; h.tokens = p; h.dFree = f; h.dPaid = p - f; ledger(-p, 'hold:' + kind); }
+    S.holds.push(h); return h.id;
+  }
+  function settle(holdId, back) {
+    var h = byId(S.holds, holdId); if (!h || h.status !== 'held') return;
+    h.status = back ? 'returned' : 'consumed';
+    if (!back) return;
+    if (h.free) S.wallet.freeUsed[h.kind] = Math.max(0, (S.wallet.freeUsed[h.kind] || 0) - 1);
+    else { S.wallet.free += h.dFree; S.wallet.paid += h.dPaid; ledger(h.tokens, 'release:' + h.kind); }
+  }
   var CONTACT = /(01[016789][-.\s]?\d{3,4}[-.\s]?\d{4})|open\.kakao|https?:\/\/|카톡\s*아이디|kakao\s*id/i;
   var clean = function (text, min) { var v = String(text || '').trim(); need(v.length >= (min || 1), 'too_short'); need(!CONTACT.test(v), 'no_contact'); return v; };
   var byId = function (list, v) { return list.filter(function (x) { return x.id === Number(v); })[0]; };
@@ -178,8 +194,10 @@
   var RPC = {
     member_me: function () { return { member: S.member, doc: S.doc }; },
     wallet_me: function () {
-      return { paid: S.wallet.paid, free: S.wallet.free, tickets: S.wallet.tickets, held: S.wallet.held, weekly_claimed: S.wallet.weekly_claimed, badges: S.wallet.badges,
-        packs: [], kinds: KINDS, prices: PRICES, earn: EARN };
+      var held = S.holds.filter(function (h) { return h.status === 'held'; });
+      return { paid: S.wallet.paid, free: S.wallet.free, held: held.length, held_tokens: held.reduce(function (n, h) { return n + h.tokens; }, 0), badges: S.wallet.badges,
+        packs: [], prices: PRICES, earn: EARN,
+        kinds: KINDS.map(function (k) { return Object.assign({ free_left: Math.max(0, k.weekly_free - (S.wallet.freeUsed[k.kind] || 0)) }, k); }) };
     },
     member_set_profile: function (a) {
       need(S.member, 'not_member');
@@ -190,17 +208,6 @@
       return null;
     },
     verify_doc_submit: function (a) { S.doc = { status: 'pending', school: a.p_school, created_at: new Date().toISOString(), reason: null }; return id(); },
-    wallet_claim_weekly: function () {
-      member(); need(!S.wallet.weekly_claimed, 'already_claimed');
-      KINDS.forEach(function (k) { S.wallet.tickets[k.kind] = (S.wallet.tickets[k.kind] || 0) + k.weekly_free; });
-      S.wallet.weekly_claimed = true; return null;
-    },
-    ticket_buy: function (a) {
-      member();
-      var k = KINDS.filter(function (x) { return x.kind === a.p_kind; })[0]; need(k, 'bad_kind');
-      spend(k.price * (a.p_qty || 1), 'spend:ticket.' + k.kind);
-      S.wallet.tickets[k.kind] = (S.wallet.tickets[k.kind] || 0) + (a.p_qty || 1); return null;
-    },
     token_unlock: function (a) {
       var has = S.unlocks.some(function (u) { return u.key === a.p_key && u.ref === a.p_ref; });
       if (has) return true;
@@ -277,7 +284,7 @@
     team_post_create: function (a) {
       var m = member(); var title = clean(a.p_title, 2), body = clean(a.p_body, 2), tid = id();
       S.teams.push({ id: tid, nickname: m.nickname, school: m.school, activity_id: a.p_activity_id || null, activity_title: a.p_activity_title || null, title: title, body: body,
-        roles: a.p_roles || [], need: a.p_need || 1, joined: 0, same_school: !!a.p_same_school, status: 'open', created_at: new Date().toISOString(), expires_at: later(720), mine: true, my_offer: null, room_id: null });
+        roles: a.p_roles || [], need: a.p_need || 1, joined: 0, same_school: !!a.p_same_school, price: priceOk(a.p_price), status: 'open', created_at: new Date().toISOString(), expires_at: later(720), mine: true, my_offer: null, room_id: null });
       /* 잠시 뒤 누가 지원해 온다 — 「받은·보낸 신청」에서 받기·거절을 눌러 볼 수 있게 */
       soon(function () {
         S.offers.push({ id: id(), kind: 'apply', post_id: tid, message: '영상 편집 맡을 수 있어요. 포트폴리오는 팀 방에서 보여 드릴게요.', status: 'waiting', created_at: new Date().toISOString(), expires_at: later(72),
@@ -290,19 +297,19 @@
     team_card_save: function (a) {
       var m = member(); var mine = S.cards.filter(function (c) { return c.mine; })[0];
       if (!mine) { mine = { id: id(), nickname: m.nickname, school: m.school, dept: m.dept, mine: true, wins: S.wallet.badges, win_titles: [] }; S.cards.push(mine); }
-      Object.assign(mine, { roles: a.p_roles || [], skills: a.p_skills || '', intro: a.p_intro || '', open: !!a.p_open, updated_at: new Date().toISOString() });
+      Object.assign(mine, { roles: a.p_roles || [], skills: a.p_skills || '', intro: a.p_intro || '', open: !!a.p_open, price: priceOk(a.p_price), updated_at: new Date().toISOString() });
       return null;
     },
     team_apply: function (a) {
       member(); var t = byId(S.teams, a.p_post); need(t && t.status === 'open' && !t.mine, 'not_found'); need(!t.my_offer, 'offer_exists');
-      hold('team_apply'); t.my_offer = 'waiting';
+      var hid = hold('team_apply', t.price); t.my_offer = 'waiting';
       var oid = id();
-      S.offers.push({ id: oid, kind: 'apply', post_id: t.id, message: a.p_message || '', status: 'waiting', created_at: new Date().toISOString(), expires_at: later(72), incoming: false,
+      S.offers.push({ id: oid, hold: hid, kind: 'apply', post_id: t.id, message: a.p_message || '', status: 'waiting', created_at: new Date().toISOString(), expires_at: later(72), incoming: false,
         other_nickname: t.nickname, other_school: t.school, other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0 });
       /* 잠시 뒤 팀장이 받아 준다 — 티켓이 쓰이고 팀 방이 열린다 */
       soon(function () {
         var o = byId(S.offers, oid); if (!o || o.status !== 'waiting') return;
-        o.status = 'accepted'; settle('team_apply', false); t.my_offer = 'accepted'; t.joined += 1;
+        o.status = 'accepted'; settle(o.hold, false); t.my_offer = 'accepted'; t.joined += 1;
         t.room_id = openRoom('team', t.id, t.title, [{ nickname: t.nickname, school: t.school }]);
         notify('「' + t.title + '」 팀장이 받아 줬어요 · 대화 탭에 팀 방이 열렸어요');
       }, 6000);
@@ -310,8 +317,8 @@
     },
     team_scout: function (a) {
       member(); var t = byId(S.teams, a.p_post), c = byId(S.cards, a.p_card); need(t && t.mine && c, 'not_found');
-      hold('team_scout'); var oid = id();
-      S.offers.push({ id: oid, kind: 'scout', post_id: t.id, message: a.p_message || '', status: 'waiting', created_at: new Date().toISOString(), expires_at: later(72), incoming: false,
+      var hid = hold('team_scout', c.price); var oid = id();
+      S.offers.push({ id: oid, hold: hid, kind: 'scout', post_id: t.id, message: a.p_message || '', status: 'waiting', created_at: new Date().toISOString(), expires_at: later(72), incoming: false,
         other_nickname: c.nickname, other_school: c.school, other_dept: c.dept, other_roles: c.roles, other_skills: c.skills, other_intro: c.intro, other_wins: c.wins });
       return oid;
     },
@@ -325,7 +332,7 @@
     },
     team_offer_cancel: function (a) {
       var o = byId(S.offers, a.p_offer); need(o && !o.incoming && o.status === 'waiting', 'not_found');
-      o.status = 'cancelled'; settle(o.kind === 'apply' ? 'team_apply' : 'team_scout', true);
+      o.status = 'cancelled'; settle(o.hold, true);
       var t = byId(S.teams, o.post_id); if (t && o.kind === 'apply') t.my_offer = null;
       return null;
     },
@@ -341,8 +348,8 @@
     },
     gating_post_create: function (a) {
       var m = member(); need(S.gating, 'need_profile'); var body = clean(a.p_body, 2);
-      hold('gating_open'); var gid = id();
-      S.gposts.push({ id: gid, nickname: m.nickname, school: m.school, dept: m.dept, gender: S.gating.gender, mode: a.p_mode, size: a.p_size, open_mates: !!a.p_open_mates,
+      var price = priceOk(a.p_price), hid = hold('gating_open', kindOf('gating_open').default_price), gid = id();
+      S.gposts.push({ id: gid, hold: hid, price: price, nickname: m.nickname, school: m.school, dept: m.dept, gender: S.gating.gender, mode: a.p_mode, size: a.p_size, open_mates: !!a.p_open_mates,
         when_pref: a.p_when, area: a.p_area || null, body: body, status: 'open', created_at: new Date().toISOString(), expires_at: later(168), mine: true, room_id: null });
       S.seats.push(mySeat(gid, 'host', 'joined'));
       /* 잠시 뒤 상대 팀에서 한 명이 신청해 온다 — 받기·거절을 눌러 볼 수 있게 */
@@ -355,7 +362,7 @@
     },
     gating_post_close: function (a) {
       var g = byId(S.gposts, a.p_id); need(g && g.mine && g.status === 'open', 'not_yours');
-      g.status = 'closed'; settle('gating_open', true); return null;
+      g.status = 'closed'; settle(g.hold, true); return null;
     },
     gating_apply: function (a) {
       member(); need(S.gating, 'need_profile');
@@ -363,8 +370,8 @@
       need(!S.seats.some(function (s) { return s.post_id === g.id && s.mine && s.status !== 'left' && s.status !== 'declined'; }), 'seat_exists');
       if (a.p_side === 'guest') need(g.gender !== S.gating.gender, 'same_gender');
       else need(g.open_mates && g.gender === S.gating.gender && g.school === S.member.school, 'cannot_join');
-      hold('gating_join');
-      var st = mySeat(g.id, a.p_side, 'applied'); S.seats.push(st);
+      var hid = hold('gating_join', g.price);
+      var st = mySeat(g.id, a.p_side, 'applied'); st.hold = hid; S.seats.push(st);
       /* 잠시 뒤 주선자가 받아 준다 */
       soon(function () {
         if (st.status !== 'applied') return;
@@ -388,7 +395,7 @@
           n += 1;
         }
       });
-      g.status = 'matched'; settle('gating_open', false);
+      g.status = 'matched'; settle(g.hold, false);
       g.room_id = openRoom('gating', g.id, (g.mode === 'hakting' ? '학팅 ' : '과팅 ') + g.size + ':' + g.size + (g.area ? ' · ' + g.area : ''), [{ nickname: st.nickname, school: st.school, side: 'guest' }]);
       return g.room_id;
     },
@@ -396,7 +403,7 @@
     gating_invite_answer: function () { return null; },
     gating_seat_leave: function (a) {
       var st = byId(S.seats, a.p_seat); need(st && st.mine, 'not_yours');
-      st.status = 'left'; settle('gating_join', true); return null;
+      st.status = 'left'; settle(st.hold, true); return null;
     },
     gating_peek: function (a) {
       member(); var st = byId(S.seats, a.p_seat); need(st, 'not_found');
@@ -459,7 +466,10 @@
     },
     team_cards_v: function () { return S.cards.filter(function (c) { return c.open || c.mine; }); },
     team_offers_v: function () {
-      return S.offers.map(function (o) { var t = byId(S.teams, o.post_id) || {}; return Object.assign({ post_title: t.title, activity_title: t.activity_title }, o); });
+      return S.offers.map(function (o) {
+        var t = byId(S.teams, o.post_id) || {}, h = o.incoming ? null : byId(S.holds, o.hold);
+        return Object.assign({ post_title: t.title, activity_title: t.activity_title, held_tokens: o.incoming ? null : (h ? h.tokens : 0), held_free: o.incoming ? null : !!(h && h.free) }, o);
+      });
     },
     gating_posts_v: function () {
       return S.gposts.filter(function (g) { return g.status === 'open' || g.mine || S.seats.some(function (s) { return s.post_id === g.id && s.mine; }); }).map(function (g) {

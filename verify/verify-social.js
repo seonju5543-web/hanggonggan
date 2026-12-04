@@ -50,7 +50,7 @@ const SEED = {
 
 /* ───────── 가짜 Supabase + 가짜 커뮤니티 서버 (한 주소) ───────── */
 const received = [];          // { method, path, query, body, type, size }
-const st = { member: null, gating: null, tickets: { team_apply: 2, team_scout: 1, gating_open: 1, gating_join: 1 }, free: 30, unlocked: false };
+const st = { member: null, gating: null, freeLeft: { team_apply: 0, team_scout: 1, gating_open: 1, gating_join: 1 }, free: 30, unlocked: false };   // 팀 지원은 이번 주 무료를 다 쓴 것으로(토큰 길을 본다)
 const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
@@ -70,7 +70,7 @@ const VIEWS = {
   cm_ref_counts_v: () => [],
   team_posts_v: () => [
     { id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: '기획 둘이 있어요', roles: ['디자인'], need: 2, joined: 0,
-      same_school: false, status: 'open', created_at: now, expires_at: now, mine: false, my_offer: null, room_id: null, waiting: 0 },
+      same_school: false, price: 3, status: 'open', created_at: now, expires_at: now, mine: false, my_offer: null, room_id: null, waiting: 0 },
   ],
   team_post_counts_v: () => [{ activity_id: 'act-1', posts: 2 }],
   team_cards_v: () => [],
@@ -85,7 +85,7 @@ const VIEWS = {
     return all.filter((m) => m.id > after);
   },
   gating_posts_v: () => [
-    { id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', status: 'open',
+    { id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'open',
       created_at: now, expires_at: now, mine: false, host_joined: 2, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 },
   ],
   gating_seats_v: () => [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 }],
@@ -97,16 +97,16 @@ const VIEWS = {
 };
 const RPC = {
   member_me: () => ({ member: st.member, doc: null }),
-  wallet_me: () => ({ paid: 0, free: st.free, tickets: st.tickets, held: 0, weekly_claimed: false, badges: 0, packs: [],
-    kinds: [{ kind: 'gating_join', label: '과팅 참가권', weekly_free: 1, price: 5 }, { kind: 'gating_open', label: '과팅 개설권', weekly_free: 1, price: 5 },
-      { kind: 'team_apply', label: '팀 지원권', weekly_free: 2, price: 2 }, { kind: 'team_scout', label: '팀 영입권', weekly_free: 1, price: 3 }],
-    prices: { 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
+  wallet_me: () => ({ paid: 0, free: st.free, held: 0, held_tokens: 0, badges: 0, packs: [],
+    kinds: [['gating_join', '과팅 참가 신청', 1, 5], ['gating_open', '과팅 글 열기', 1, 5], ['team_apply', '팀 지원', 2, 2], ['team_scout', '팀 영입 제안', 1, 3]]
+      .map(([kind, label, weekly_free, default_price]) => ({ kind, label, weekly_free, default_price, free_left: st.freeLeft[kind] })),
+    prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
     earn: [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' }] }),
   member_set_profile: (b) => { st.member = Object.assign({}, st.member, { nickname: b.p_nickname, dept: b.p_dept }); return null; },
   gating_me: () => st.gating,
   gating_profile_save: (b) => { st.gating = { gender: b.p_gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none' }; return null; },
   post_create: () => 12, team_apply: () => 81, claim_submit: () => 91, room_send: (b) => { st.sent = b.p_body; return 52; }, token_unlock: () => { st.unlocked = true; return true; },
-  gating_peek: () => true, ticket_buy: () => null,
+  gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
 };
 function startFake() {
   return new Promise((resolve) => {
@@ -317,11 +317,24 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     ok(/표본 공모전/.test(await page.innerText('#tm-body')), '붙은 공고 이름이 함께 보인다');
     await page.click('[data-tm="apply"]');
     await page.waitForTimeout(300);
-    ok(/팀 지원권 1장을 맡겨요\(지금 2장\)/.test(await sheetText(page)), '지원 시트가 맡길 티켓과 지금 장수를 말한다');
+    ok(/지원 값 토큰 3/.test(await page.innerText('#tm-body')), '🔴 모집 글마다 그 글의 지원 값(올린 사람이 정한 것)이 보인다');
+    ok(/올린 사람이 정한 값은 토큰 3개예요\. 신청하면 맡겨 둬요\(지금 30개\)/.test(await sheetText(page)), '🔴 지원 시트가 그 글의 값과 내 잔액을 말한다(이번 주 무료를 다 쓴 학생 — 토큰을 맡긴다)');
     await page.fill('#tm-msg', '디자인 가능해요');
     await page.click('[data-tm="apply-send"]');
     await page.waitForTimeout(500);
-    eq(lastRpc('team_apply') && lastRpc('team_apply').body, { p_post: 31, p_message: '디자인 가능해요' }, '지원 — 보내는 칸은 글 번호·한마디');
+    eq(lastRpc('team_apply') && lastRpc('team_apply').body, { p_post: 31, p_message: '디자인 가능해요' }, '지원 — 보내는 칸은 글 번호·한마디(값은 보내지 않는다 — 서버가 그 글의 값을 쓴다)');
+    /* 모집 글 쓰기 — 지원 값을 올리는 사람이 정한다 */
+    await page.click('[data-tm="compose"]');
+    await page.waitForTimeout(300);
+    eq(await page.$$eval('#tm-price .chip', (c) => c.map((x) => x.textContent.trim() + (x.classList.contains('active') ? '*' : ''))),
+      ['값 없음', '토큰 1', '토큰 2*', '토큰 3', '토큰 5', '토큰 10', '토큰 15', '토큰 20'], '🔴 값 고르기 — 0 부터 서버가 준 위(20)까지 · 처음 골라 둔 값도 서버 표의 것(2)');
+    await page.fill('#tm-title', '기획자 구해요');
+    await page.fill('#tm-body-in', '개발 둘이 있어요');
+    await page.click('#tm-price .chip[data-v="5"]');
+    await page.click('[data-tm="post-send"]');
+    await page.waitForTimeout(500);
+    eq(lastRpc('team_post_create') && [lastRpc('team_post_create').body.p_price, Object.keys(lastRpc('team_post_create').body).sort()],
+      [5, ['p_activity_id', 'p_activity_title', 'p_body', 'p_days', 'p_need', 'p_price', 'p_roles', 'p_same_school', 'p_title']], '🔴 모집 글 쓰기가 내가 고른 값(5)을 보낸다 · 보내는 칸은 정해진 것뿐');
     eq(await page.evaluate(async () => { tmCardFoot({ id: 'act-1' }); await new Promise((r) => setTimeout(r, 400)); return tmCardFoot({ id: 'act-1' }); }), '팀원 모집 2', '공고 카드 아랫줄 — 그 공고의 모집 글 수');
     /* 공고 시트에 붙는 줄 — 실제 장학 시트를 열어 본다 */
     const schId = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); if (s) openDetail(s.id); return s ? s.id : null; });
@@ -365,11 +378,25 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     const gsheet = await sheetText(page);
     ok(/프로필 더 보기 · 사진 있음 · 토큰 2/.test(gsheet) && !/영화/.test(gsheet), '🔴 값을 내기 전 자리에는 소개·사진이 없고 「프로필 더 보기」만 있다');
     ok(/상대 팀으로 신청/.test(gsheet) && !/같은 팀으로 합류/.test(gsheet), '같은 팀 자리를 안 연 글에는 「상대 팀으로 신청」만 있다');
+    ok(/참가 값 토큰 4/.test(await page.innerText('#gt-body')) && /올린 사람이 정한 값은 토큰 4개예요\. 이번 주 무료 1번이 남아 그것부터 써요/.test(gsheet),
+      '🔴 과팅 글의 참가 값(주선자가 정한 것)이 목록과 시트에 보인다 · 이번 주 무료가 남았으면 그것부터 쓴다고 말한다');
     eq(await page.$$eval('#detail-sheet .sc-seat [data-sc="report"]', (b) => b.map((x) => [x.dataset.type, x.dataset.id])), [['photo', '7']], '🔴 자리의 「신고·차단」은 그 자리의 사람(프로필 번호)을 가리킨다 — 글 번호로 보내면 주선자가 신고됐다(리뷰 13번)');
     await shot(page, 'gating-sheet');
     await page.click('[data-gt="peek"]');
     await page.waitForTimeout(500);
     eq(lastRpc('gating_peek') && lastRpc('gating_peek').body, { p_seat: 71 }, '프로필 더 보기 — 자리 번호만 보낸다');
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
+
+    /* 과팅 글 열기 — 참가 값을 주선자가 정한다 */
+    await page.click('[data-gt="compose"]');
+    await page.waitForTimeout(300);
+    ok(/글을 여는 값은 토큰 5개예요/.test(await sheetText(page)), '글을 여는 값은 서버 표의 것이라고 말한다');
+    await page.fill('#gt-body-in', '3:3 과팅 해요');
+    await page.click('#gt-price .chip[data-v="10"]');
+    await page.click('[data-gt="post-send"]');
+    await page.waitForTimeout(600);
+    eq(lastRpc('gating_post_create') && lastRpc('gating_post_create').body.p_price, 10, '🔴 과팅 글 열기가 내가 고른 참가 값(10)을 보낸다');
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
 
@@ -405,13 +432,11 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await tab(page, '지갑');
     await page.waitForTimeout(500);
     const wtext = await page.innerText('#sc-pane');
-    ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /팀 지원권/.test(wtext) && /매주 2장 무료/.test(wtext), '잔액·티켓·매주 무료 장수가 보인다(값은 서버가 준 것)');
+    ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /이번 주 무료 신청/.test(wtext) && /팀 지원\s*매주 2번\s*0번 남음/.test(wtext.replace(/\n+/g, ' ')), '잔액과 이번 주 무료 횟수(종류마다 · 남은 횟수)가 보인다', wtext.slice(0, 300));
     ok(/학교 확인 완료/.test(wtext) && /\+30/.test(wtext), '토큰 받는 방법과 최근 내역이 보인다');
     ok(!/토큰 구매|원\b/.test(wtext) || !/pack/.test(wtext), '묶음이 꺼져 있으면 사는 단추가 없다');
     eq(await page.innerText('#sc-purse'), '토큰 30', '머리줄에 토큰 수가 보인다');
-    await page.click('[data-sc="buy-ticket"][data-kind="team_apply"]');
-    await page.waitForTimeout(400);
-    eq(lastRpc('ticket_buy') && lastRpc('ticket_buy').body, { p_kind: 'team_apply', p_qty: 1 }, '티켓 사기 — 종류와 장수만 보낸다(값은 서버가 정한다)');
+    ok(!(await page.$('[data-sc="buy-ticket"]')) && !(await page.$('[data-sc="weekly"]')) && !/티켓/.test(wtext), '🔴 지갑에 티켓을 사거나 받아 두는 단추가 없다(값은 글마다 올린 사람이 정한다 — 2026-12-04)');
     await page.click('[data-sc="claim-open"]');
     await page.waitForTimeout(300);
     await page.fill('#sc-ctitle', '표본 공모전 대상');

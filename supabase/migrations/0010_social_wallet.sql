@@ -5,8 +5,11 @@
 --
 -- 토큰 = 앱 안의 돈 한 종류. 장부에서는 **산 것(paid)** 과 **받은 것(free)** 을 따로 적는다
 --   (환불은 산 것만 · 쓸 때는 받은 것부터 나간다).
--- 티켓 = 토큰으로 사는 이용권(팀 지원권 · 영입권 · 과팅 개설권 · 참가권).
---   신청할 때 **맡겨 두고**(hold) 상대가 받아 주면 쓰이고, 거절·무응답이면 돌아온다.
+-- 티켓 = **그 글에 지원·신청하는 값**. 🔴 값은 **올리는 사람이 정한다**(2026-12-04 개발자 지시 「티켓 가격은 올리는 사람이 정하는 걸로」
+--   · 팀원 모집 글 · 과팅·학팅 글 · 「팀 구해요」 카드 — 0 ~ token_prices 'price.max'). 지갑에 쌓아 두는 티켓·'토큰으로 티켓 사기'는 없다.
+--   신청할 때 그 값만큼 토큰을 **맡겨 두고**(hold) 상대가 받아 주면 쓰이고, 거절·무응답이면 돌아온다.
+--   쓰인 토큰은 **사라진다** — 올린 사람에게 가지 않는다(⑤ · 같은 날 개발자 결정 「사라진다」).
+--   종류마다 **매주 무료 횟수**가 있다(ticket_kinds.weekly_free) — 남아 있으면 값이 얼마든 토큰 대신 그것부터 쓴다. 쌓이지 않고 주마다 새로 센다.
 --
 -- 🔴 되돌리지 말 것
 --   ① 장부(token_ledger)는 **덧붙이기만** 한다. 고치거나 지우는 길이 없다 — 접수 증빙 표(0003)와 같은 원칙.
@@ -58,9 +61,10 @@ create table if not exists public.earn_rules (
   label    text not null
 );
 create table if not exists public.ticket_kinds (
-  kind         text primary key,
-  label        text not null,
-  weekly_free  integer not null default 0   -- 매주 그냥 주는 장수
+  kind           text primary key,
+  label          text not null,
+  weekly_free    integer not null default 0 check (weekly_free >= 0),     -- 매주 토큰 없이 쓸 수 있는 횟수(쌓이지 않는다)
+  default_price  integer not null default 0 check (default_price >= 0)    -- 글 쓰는 화면이 처음 골라 두는 값 · 'gating_open' 은 이 값이 곧 여는 값(서버가 정한다)
 );
 create table if not exists public.token_packs (
   key        text primary key,
@@ -70,27 +74,30 @@ create table if not exists public.token_packs (
   active     boolean not null default false   -- 🔴 값이 정해지고 결제가 열리기 전에는 꺼 둔다
 );
 
-create table if not exists public.tickets (
-  user_id  uuid not null references auth.users on delete cascade,
-  kind     text not null references public.ticket_kinds,
-  count    integer not null default 0 check (count >= 0),
-  primary key (user_id, kind)
-);
+-- 맡겨 둔 값 한 건 — 토큰(d_paid + d_free = price) 이거나 이번 주 무료 한 번(free_week). 돌려줄 때 **맡길 때 나간 그대로**(산 것·받은 것) 돌아간다.
 create table if not exists public.ticket_holds (
   id          bigint generated always as identity primary key,
   user_id     uuid not null references auth.users on delete cascade,
   kind        text not null references public.ticket_kinds,
   ref_type    text not null,
   ref_id      bigint not null,
+  price       integer not null check (price > 0),                 -- 신청한 순간 그 글의 값(뒤에 글의 값이 바뀌어도 이 줄은 그대로)
+  d_paid      integer not null default 0 check (d_paid >= 0),
+  d_free      integer not null default 0 check (d_free >= 0),
+  free_week   text,                                                -- 무료 횟수로 냈으면 그 주('IYYY-IW')
   status      text not null default 'held' check (status in ('held', 'consumed', 'returned')),
   created_at  timestamptz not null default now(),
-  settled_at  timestamptz
+  settled_at  timestamptz,
+  check ((free_week is not null and d_paid + d_free = 0) or (free_week is null and d_paid + d_free = price))
 );
 create index if not exists ticket_holds_user on public.ticket_holds (user_id, status);
-create table if not exists public.ticket_weeks (
+-- 이번 주에 무료로 쓴 횟수(종류마다) — 주가 바뀌면 새 줄이라 저절로 0 부터다
+create table if not exists public.ticket_free_uses (
   user_id  uuid not null references auth.users on delete cascade,
   week     text not null,
-  primary key (user_id, week)
+  kind     text not null references public.ticket_kinds,
+  used     integer not null default 0 check (used >= 0),
+  primary key (user_id, week, kind)
 );
 
 -- 한 번 값을 낸 것(후기 열람 · 프로필 보기 · 신청 준비 …) — 같은 것에 두 번 받지 않는다
@@ -157,10 +164,7 @@ create table if not exists public.member_invites (
 -- 2. 값 — 🔴 전부 **가정값**이다. 켜기 전에 개발자가 대시보드에서 고친다(docs/designs/social.md 「값」).
 -- ------------------------------------------------------------
 insert into public.token_prices (key, tokens, label) values
-  ('ticket.team_apply',  2, '팀 지원권'),
-  ('ticket.team_scout',  3, '팀 영입권'),
-  ('ticket.gating_open', 5, '과팅 개설권'),
-  ('ticket.gating_join', 5, '과팅 참가권'),
+  ('price.max',         20, '올리는 사람이 정할 수 있는 가장 큰 값'),
   ('apply.prep',         1, '공고 신청 준비'),
   ('essay.draft',        6, 'AI 지원서 초안'),
   ('review.read',        3, '합격 후기 열람'),
@@ -187,11 +191,11 @@ insert into public.earn_rules (key, tokens, per_day, label) values
   ('team.done',          5, 0, '팀 활동 완료')
 on conflict (key) do nothing;
 
-insert into public.ticket_kinds (kind, label, weekly_free) values
-  ('team_apply',  '팀 지원권', 2),
-  ('team_scout',  '팀 영입권', 1),
-  ('gating_open', '과팅 개설권', 1),
-  ('gating_join', '과팅 참가권', 1)
+insert into public.ticket_kinds (kind, label, weekly_free, default_price) values
+  ('team_apply',  '팀 지원', 2, 2),
+  ('team_scout',  '팀 영입 제안', 1, 3),
+  ('gating_open', '과팅 글 열기', 1, 5),
+  ('gating_join', '과팅 참가 신청', 1, 5)
 on conflict (kind) do nothing;
 
 -- 묶음 — 꺼 둔 채로 넣는다(active=false). 값·이름은 개발자가 정해 켠다.
@@ -298,19 +302,62 @@ begin
 end;
 $$;
 
--- 티켓 맡기기 · 정산
-create or replace function public.ticket_hold(p_uid uuid, p_kind text, p_ref_type text, p_ref_id bigint) returns bigint
-  language plpgsql security definer set search_path = public as $$
-declare hid bigint;
+-- 올리는 사람이 정한 값이 받아들일 수 있는 값인가 — 0(값 없음) ~ 'price.max'. 정리한 값을 돌려준다.
+create or replace function public.ticket_price_ok(p_price integer) returns integer
+  language plpgsql stable security definer set search_path = public as $$
 begin
-  update public.tickets set count = count - 1 where user_id = p_uid and kind = p_kind and count > 0;
-  if not found then raise exception 'no_ticket:%', p_kind; end if;
-  insert into public.ticket_holds (user_id, kind, ref_type, ref_id) values (p_uid, p_kind, p_ref_type, p_ref_id)
-    returning id into hid;
+  if p_price is null or p_price < 0 or p_price > public.token_price('price.max') then raise exception 'bad_price'; end if;
+  return p_price;
+end;
+$$;
+
+-- 종류의 기본값('gating_open' 은 이 값이 곧 글 여는 값이다)
+create or replace function public.ticket_default_price(p_kind text) returns integer
+  language plpgsql stable security definer set search_path = public as $$
+declare n integer;
+begin
+  select default_price into n from public.ticket_kinds where kind = p_kind;
+  if not found then raise exception 'bad_kind'; end if;
+  return n;
+end;
+$$;
+
+-- 값 맡기기 — 값이 0 이면 맡길 것이 없다(null). 이번 주 무료 횟수가 남았으면 그것부터, 아니면 토큰(받은 것부터).
+-- 모자라면 'no_tokens'. 맡긴 토큰은 이 순간 잔액에서 빠진다(장부 'hold:종류') — 같은 토큰으로 두 군데에 신청할 수 없다.
+create or replace function public.ticket_hold(p_uid uuid, p_kind text, p_price integer, p_ref_type text, p_ref_id bigint) returns bigint
+  language plpgsql security definer set search_path = public as $$
+declare hid bigint; k public.ticket_kinds; w public.wallets; use_free integer; use_paid integer; wk text := to_char(now(), 'IYYY-IW');
+begin
+  select * into k from public.ticket_kinds where kind = p_kind;
+  if not found then raise exception 'bad_kind'; end if;
+  if p_price is null or p_price < 0 then raise exception 'bad_price'; end if;
+  if p_price = 0 then return null; end if;
+  if k.weekly_free > 0 then
+    insert into public.ticket_free_uses (user_id, week, kind, used) values (p_uid, wk, p_kind, 1)
+      on conflict (user_id, week, kind) do update set used = public.ticket_free_uses.used + 1
+      where public.ticket_free_uses.used < k.weekly_free;
+    if found then
+      insert into public.ticket_holds (user_id, kind, ref_type, ref_id, price, free_week)
+        values (p_uid, p_kind, p_ref_type, p_ref_id, p_price, wk) returning id into hid;
+      return hid;
+    end if;
+  end if;
+  insert into public.wallets (user_id) values (p_uid) on conflict (user_id) do nothing;
+  select * into w from public.wallets where user_id = p_uid for update;
+  if w.paid + w.free < p_price then raise exception 'no_tokens'; end if;
+  use_free := least(w.free, p_price);
+  use_paid := p_price - use_free;
+  insert into public.ticket_holds (user_id, kind, ref_type, ref_id, price, d_paid, d_free)
+    values (p_uid, p_kind, p_ref_type, p_ref_id, p_price, use_paid, use_free) returning id into hid;
+  insert into public.token_ledger (user_id, d_paid, d_free, reason, ref, idem)
+    values (p_uid, -use_paid, -use_free, 'hold:' || p_kind, p_ref_type || ':' || p_ref_id::text, 'hold:' || hid::text);
+  update public.wallets set paid = paid - use_paid, free = free - use_free, updated_at = now() where user_id = p_uid;
   return hid;
 end;
 $$;
 
+-- 정산 — consumed: 맡긴 값이 쓰인다(사라진다 · 누구에게도 가지 않는다 ⑤). returned: 맡길 때 나간 그대로 돌아온다.
+-- 무료 횟수로 낸 것은 같은 주 안에 돌아올 때만 횟수를 되살린다(주가 지났으면 이미 새 주다).
 create or replace function public.ticket_settle(p_hold bigint, p_outcome text) returns void
   language plpgsql security definer set search_path = public as $$
 declare h public.ticket_holds;
@@ -320,10 +367,16 @@ begin
   select * into h from public.ticket_holds where id = p_hold for update;
   if not found or h.status <> 'held' then return; end if;
   update public.ticket_holds set status = p_outcome, settled_at = now() where id = p_hold;
-  if p_outcome = 'returned' then
-    insert into public.tickets (user_id, kind, count) values (h.user_id, h.kind, 1)
-      on conflict (user_id, kind) do update set count = public.tickets.count + 1;
+  if p_outcome <> 'returned' then return; end if;
+  if h.free_week is not null then
+    update public.ticket_free_uses set used = greatest(used - 1, 0)
+      where user_id = h.user_id and kind = h.kind and week = h.free_week and h.free_week = to_char(now(), 'IYYY-IW');
+    return;
   end if;
+  insert into public.token_ledger (user_id, d_paid, d_free, reason, ref, idem)
+    values (h.user_id, h.d_paid, h.d_free, 'release:' || h.kind, h.ref_type || ':' || h.ref_id::text, 'release:' || h.id::text);
+  insert into public.wallets (user_id, paid, free) values (h.user_id, h.d_paid, h.d_free)
+    on conflict (user_id) do update set paid = public.wallets.paid + excluded.paid, free = public.wallets.free + excluded.free, updated_at = now();
 end;
 $$;
 
@@ -331,7 +384,7 @@ $$;
 -- 4. 학생이 부르는 함수
 -- ------------------------------------------------------------
 
--- 지갑 한 번에 — 잔액 · 티켓 · 값표 · 묶음 · 이번 주 무료 티켓을 받았는가
+-- 지갑 한 번에 — 잔액 · 맡겨 둔 값 · 종류마다 이번 주 무료 횟수가 몇 번 남았나 · 값표 · 묶음
 create or replace function public.wallet_me() returns json
   language plpgsql stable security definer set search_path = public as $$
 declare uid uuid := public.social_uid(); w public.wallets;
@@ -339,13 +392,13 @@ begin
   select * into w from public.wallets where user_id = uid;
   return json_build_object(
     'paid', coalesce(w.paid, 0), 'free', coalesce(w.free, 0),
-    'tickets', (select coalesce(json_object_agg(k.kind, coalesce(t.count, 0)), '{}'::json)
-                from public.ticket_kinds k left join public.tickets t on t.kind = k.kind and t.user_id = uid),
     'held', (select count(*) from public.ticket_holds where user_id = uid and status = 'held'),
-    'weekly_claimed', exists (select 1 from public.ticket_weeks where user_id = uid and week = to_char(now(), 'IYYY-IW')),
-    'kinds', (select coalesce(json_agg(json_build_object('kind', kind, 'label', label, 'weekly_free', weekly_free,
-                'price', (select tokens from public.token_prices where key = 'ticket.' || kind)) order by kind), '[]'::json)
-              from public.ticket_kinds),
+    'held_tokens', (select coalesce(sum(d_paid + d_free), 0) from public.ticket_holds where user_id = uid and status = 'held'),
+    'kinds', (select coalesce(json_agg(json_build_object('kind', k.kind, 'label', k.label, 'weekly_free', k.weekly_free,
+                'default_price', k.default_price,
+                'free_left', greatest(k.weekly_free - coalesce((select u.used from public.ticket_free_uses u
+                   where u.user_id = uid and u.kind = k.kind and u.week = to_char(now(), 'IYYY-IW')), 0), 0)) order by k.kind), '[]'::json)
+              from public.ticket_kinds k),
     'prices', (select coalesce(json_object_agg(key, tokens), '{}'::json) from public.token_prices),
     'earn', (select coalesce(json_agg(json_build_object('key', key, 'tokens', tokens, 'per_day', per_day, 'label', label) order by tokens desc, key), '[]'::json)
              from public.earn_rules where tokens > 0),
@@ -353,35 +406,6 @@ begin
               from public.token_packs where active),
     'badges', (select count(*) from public.member_badges where user_id = uid)
   );
-end;
-$$;
-
--- 이번 주 무료 티켓 받기 — 한 주에 한 번
-create or replace function public.wallet_claim_weekly() returns void
-  language plpgsql security definer set search_path = public as $$
-declare m public.members := public.member_need(); wk text := to_char(now(), 'IYYY-IW');
-begin
-  begin
-    insert into public.ticket_weeks (user_id, week) values (m.user_id, wk);
-  exception when unique_violation then
-    raise exception 'already_claimed';
-  end;
-  insert into public.tickets (user_id, kind, count)
-    select m.user_id, k.kind, k.weekly_free from public.ticket_kinds k where k.weekly_free > 0
-  on conflict (user_id, kind) do update set count = public.tickets.count + excluded.count;
-end;
-$$;
-
--- 티켓 사기 — 토큰 → 티켓
-create or replace function public.ticket_buy(p_kind text, p_qty integer) returns void
-  language plpgsql security definer set search_path = public as $$
-declare m public.members := public.member_need(); q integer := coalesce(p_qty, 1);
-begin
-  if q < 1 or q > 20 then raise exception 'bad_qty'; end if;
-  if not exists (select 1 from public.ticket_kinds where kind = p_kind) then raise exception 'bad_kind'; end if;
-  perform public.wallet_spend(m.user_id, public.token_price('ticket.' || p_kind) * q, 'ticket.' || p_kind, q::text, null);
-  insert into public.tickets (user_id, kind, count) values (m.user_id, p_kind, q)
-    on conflict (user_id, kind) do update set count = public.tickets.count + excluded.count;
 end;
 $$;
 
@@ -545,9 +569,8 @@ alter table public.token_prices enable row level security;
 alter table public.earn_rules enable row level security;
 alter table public.ticket_kinds enable row level security;
 alter table public.token_packs enable row level security;
-alter table public.tickets enable row level security;
 alter table public.ticket_holds enable row level security;
-alter table public.ticket_weeks enable row level security;
+alter table public.ticket_free_uses enable row level security;
 alter table public.unlocks enable row level security;
 alter table public.token_orders enable row level security;
 alter table public.earn_claims enable row level security;
@@ -555,21 +578,19 @@ alter table public.member_badges enable row level security;
 alter table public.member_invites enable row level security;
 
 revoke all on table public.wallets, public.token_ledger, public.token_prices, public.earn_rules, public.ticket_kinds,
-  public.token_packs, public.tickets, public.ticket_holds, public.ticket_weeks, public.unlocks, public.token_orders,
+  public.token_packs, public.ticket_holds, public.ticket_free_uses, public.unlocks, public.token_orders,
   public.earn_claims, public.member_badges, public.member_invites
   from public, anon, authenticated;
 
 -- 자기 행 읽기만 (① 넣기·고치기·지우기 정책은 만들지 않는다)
-grant select on table public.wallets, public.token_ledger, public.tickets, public.ticket_holds, public.unlocks,
+grant select on table public.wallets, public.token_ledger, public.ticket_holds, public.unlocks,
   public.token_orders, public.earn_claims, public.member_badges to authenticated;
 drop policy if exists "지갑 자기 행 읽기" on public.wallets;
 create policy "지갑 자기 행 읽기" on public.wallets for select to authenticated using (auth.uid() = user_id);
 drop policy if exists "장부 자기 줄 읽기" on public.token_ledger;
 create policy "장부 자기 줄 읽기" on public.token_ledger for select to authenticated using (auth.uid() = user_id);
-drop policy if exists "티켓 자기 행 읽기" on public.tickets;
-create policy "티켓 자기 행 읽기" on public.tickets for select to authenticated using (auth.uid() = user_id);
-drop policy if exists "맡긴 티켓 자기 행 읽기" on public.ticket_holds;
-create policy "맡긴 티켓 자기 행 읽기" on public.ticket_holds for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "맡긴 값 자기 행 읽기" on public.ticket_holds;
+create policy "맡긴 값 자기 행 읽기" on public.ticket_holds for select to authenticated using (auth.uid() = user_id);
 drop policy if exists "값 낸 것 자기 행 읽기" on public.unlocks;
 create policy "값 낸 것 자기 행 읽기" on public.unlocks for select to authenticated using (auth.uid() = user_id);
 drop policy if exists "주문 자기 행 읽기" on public.token_orders;
@@ -581,11 +602,11 @@ create policy "배지 자기 행 읽기" on public.member_badges for select to a
 
 do $$
 declare
-  client_fns text[] := array['wallet_me', 'wallet_claim_weekly', 'ticket_buy', 'token_unlock', 'order_create',
+  client_fns text[] := array['wallet_me', 'token_unlock', 'order_create',
     'claim_submit', 'invite_use'];
   view_fns text[] := array[]::text[];
   server_fns text[] := array['token_price', 'wallet_add', 'wallet_spend', 'earn_grant', 'earn_revoke', 'unlock_pay',
-    'ticket_hold', 'ticket_settle', 'order_paid', 'order_refund', 'claim_review', 'earn_grant_server'];
+    'ticket_price_ok', 'ticket_default_price', 'ticket_hold', 'ticket_settle', 'order_paid', 'order_refund', 'claim_review', 'earn_grant_server'];
   f record;
 begin
   for f in select p.oid::regprocedure as sig, p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace

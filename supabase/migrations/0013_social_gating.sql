@@ -4,11 +4,12 @@
 -- 0009 · 0010 을 먼저 넣는다. 접근 규칙은 0009 머리말 그대로.
 --
 -- 과팅 = 학과 단위 미팅 · 학팅 = 학교 대 학교 미팅. 한 글이 **n:n 자리**를 가진다(3:3 이면 양쪽 세 자리씩).
---   · 글을 여는 사람(주선자)은 **개설권** 1장을 맡긴다.
+--   · 글을 여는 사람(주선자)은 **여는 값**을 맡긴다 — 이 값만 서버가 정한다(ticket_kinds 'gating_open' 의 default_price).
 --   · 같은 팀 친구는 닉네임으로 **초대**한다(받은 사람이 자기 계정으로 수락 — 남의 정보를 대신 적지 않는다).
---   · 모르는 사람은 **참가권** 1장을 맡기고 자리를 신청한다 — 상대 팀 자리, 또는 (글이 열어 두었으면) 같은 팀 자리.
+--   · 모르는 사람은 **그 글의 참가 값**을 맡기고 자리를 신청한다 — 상대 팀 자리, 또는 (글이 열어 두었으면) 같은 팀 자리.
+--     🔴 참가 값은 **주선자가 정한다**(gating_posts.price · 0 ~ 'price.max' · 2026-12-04 개발자 지시 「티켓 가격은 올리는 사람이 정하는 걸로」).
 --     주선자가 받아 줘야 앉는다. 🔴 이것이 팀 빌딩과 같은 「영입 · 합류 + 티켓」 흐름이다(개발자 지시).
---   · 양쪽 자리가 다 차면 **성사** — 단체 대화방이 열리고 맡긴 티켓이 쓰인다. 성사 전에 닫히거나 기한이 지나면 전부 돌아온다.
+--   · 양쪽 자리가 다 차면 **성사** — 단체 대화방이 열리고 맡긴 값이 쓰인다(사라진다 — 주선자에게 가지 않는다). 성사 전에 닫히거나 기한이 지나면 전부 돌아온다.
 -- 자동 매칭(매주 화·금 밤 9시 · 2026-09-21 결정)은 그대로 — 팀 대표끼리 1:1 방이 열린다.
 --
 -- 문턱: 학교 확인 + **휴대폰 본인확인으로 성인 확인** + 과팅 프로필(성별). 셋 다 서버가 확인한 값이다.
@@ -55,6 +56,7 @@ create table if not exists public.gating_posts (
   when_pref     text not null default 'any' check (when_pref in ('weekday_eve', 'weekend_day', 'weekend_eve', 'any')),
   area          text check (area is null or char_length(area) <= 20),
   body          text not null check (char_length(body) between 1 and 300),
+  price         integer not null default 0 check (price >= 0),   -- 이 글에 참가 신청하는 값(토큰) — 주선자가 정한다
   status        text not null default 'open' check (status in ('open', 'matched', 'closed', 'hidden')),
   report_count  integer not null default 0,
   hold_id       bigint references public.ticket_holds,
@@ -248,20 +250,21 @@ begin
 end;
 $$;
 
--- 글 열기 — 개설권 1장을 맡긴다. 주선자가 첫 자리에 앉는다.
-create or replace function public.gating_post_create(p_mode text, p_size integer, p_open_mates boolean, p_when text, p_area text, p_body text) returns bigint
+-- 글 열기 — 여는 값(서버가 정한 것)을 맡긴다. 참가 값(p_price)은 주선자가 정한다. 주선자가 첫 자리에 앉는다.
+create or replace function public.gating_post_create(p_mode text, p_size integer, p_open_mates boolean, p_when text, p_area text, p_body text, p_price integer) returns bigint
   language plpgsql security definer set search_path = public as $$
 declare g public.gating_profiles := public.gating_need(); m public.members; pid bigint; hid bigint;
   v_body text := btrim(coalesce(p_body, '')); v_area text := nullif(btrim(coalesce(p_area, '')), '');
+  v_price integer := public.ticket_price_ok(p_price);
 begin
   select * into m from public.members where user_id = g.user_id;
   if public.social_has_contact(v_body || ' ' || coalesce(v_area, ''), true) then raise exception 'contact'; end if;   -- ④
   if exists (select 1 from public.gating_posts where author = g.user_id and status = 'open') then raise exception 'rate:gating_posts'; end if;
-  insert into public.gating_posts (author, nickname, school, dept, gender, mode, size, open_mates, when_pref, area, body)
+  insert into public.gating_posts (author, nickname, school, dept, gender, mode, size, open_mates, when_pref, area, body, price)
     values (g.user_id, m.nickname, m.school, m.dept, g.gender, p_mode, p_size, coalesce(p_open_mates, false),
-            coalesce(p_when, 'any'), v_area, v_body)
+            coalesce(p_when, 'any'), v_area, v_body, v_price)
     returning id into pid;
-  hid := public.ticket_hold(g.user_id, 'gating_open', 'gating_post', pid);
+  hid := public.ticket_hold(g.user_id, 'gating_open', public.ticket_default_price('gating_open'), 'gating_post', pid);
   update public.gating_posts set hold_id = hid where id = pid;
   insert into public.gating_seats (post_id, side, user_id, status) values (pid, 'host', g.user_id, 'joined');
   return pid;
@@ -354,7 +357,7 @@ begin
 end;
 $$;
 
--- 자리 신청 — 참가권 1장을 맡긴다. 주선자가 받아 줘야 앉는다.
+-- 자리 신청 — 그 글의 참가 값(주선자가 정한 것)을 맡긴다. 주선자가 받아 줘야 앉는다.
 create or replace function public.gating_apply(p_post bigint, p_side text) returns bigint
   language plpgsql security definer set search_path = public as $$
 declare g public.gating_profiles := public.gating_need(); p public.gating_posts; sid bigint; hid bigint;
@@ -369,7 +372,7 @@ begin
   if exists (select 1 from public.gating_seats where post_id = p_post and user_id = g.user_id and status in ('joined', 'applied', 'invited')) then
     raise exception 'seat_exists';
   end if;
-  hid := public.ticket_hold(g.user_id, 'gating_join', 'gating_post', p_post);
+  hid := public.ticket_hold(g.user_id, 'gating_join', p.price, 'gating_post', p_post);
   insert into public.gating_seats (post_id, side, user_id, status, hold_id) values (p_post, p_side, g.user_id, 'applied', hid)
     on conflict (post_id, user_id) do update set side = excluded.side, status = 'applied', hold_id = excluded.hold_id, invited_by = null
     returning id into sid;
@@ -537,7 +540,7 @@ $$;
 -- 창
 -- ------------------------------------------------------------
 create or replace view public.gating_posts_v with (security_barrier = true) as
-  select p.id, p.nickname, p.school, p.dept, p.gender, p.mode, p.size, p.open_mates, p.when_pref, p.area, p.body,
+  select p.id, p.nickname, p.school, p.dept, p.gender, p.mode, p.size, p.open_mates, p.when_pref, p.area, p.body, p.price,
     p.status, p.created_at, p.expires_at, (p.author = auth.uid()) as mine,
     (select count(*)::integer from public.gating_seats s where s.post_id = p.id and s.side = 'host' and s.status = 'joined') as host_joined,
     (select count(*)::integer from public.gating_seats s where s.post_id = p.id and s.side = 'guest' and s.status = 'joined') as guest_joined,

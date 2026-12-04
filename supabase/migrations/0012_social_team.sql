@@ -4,15 +4,17 @@
 -- 0009 · 0010 을 먼저 넣는다. 접근 규칙은 0009 머리말 그대로.
 --
 -- 공모전·대외활동 중 팀으로 나가는 공고에서
---   ① **이미 만든 팀이 팀원을 데려온다(영입)** — 팀장이 「팀 구해요」 카드를 보고 영입권 1장으로 제안
---   ② **이미 만든 팀에 들어간다(지원)** — 학생이 모집 글에 지원권 1장으로 지원
--- 둘 다 상대가 **받아 주면** 팀 방(대화방)에 들어가고 티켓이 쓰인다. 거절·72시간 무응답이면 티켓이 돌아온다.
+--   ① **이미 만든 팀이 팀원을 데려온다(영입)** — 팀장이 「팀 구해요」 카드를 보고 제안한다. 값은 **카드를 올린 학생이 정한다**(team_cards.price).
+--   ② **이미 만든 팀에 들어간다(지원)** — 학생이 모집 글에 지원한다. 값은 **글을 올린 팀장이 정한다**(team_posts.price).
+--   (2026-12-04 개발자 지시 「티켓 가격은 올리는 사람이 정하는 걸로」 — 0 = 값 없음 · 위는 token_prices 'price.max' · 정산은 0010 ticket_hold)
+-- 둘 다 상대가 **받아 주면** 팀 방(대화방)에 들어가고 맡긴 값이 쓰인다(사라진다). 거절·72시간 무응답이면 돌아온다.
 --
 -- 모집 글은 공고(data/activities.json 의 id)에 붙을 수 있다 — 그 공고 카드 안과 커뮤니티 「팀 모집」 양쪽에 보인다
 -- (2026-11-28 개발자 지시 「각 공고별로 카드 안에 팀원 모집 글 표시시키고 커뮤니티에도 표시」).
 --
 -- 🔴 되돌리지 말 것
---   ① 티켓은 신청할 때 **맡기고**(hold) 답이 났을 때 정산한다 — 신청과 동시에 써 버리지 말 것(무응답 팀장에게 티켓만 잃는다).
+--   ① 값은 신청할 때 **맡기고**(hold) 답이 났을 때 정산한다 — 신청과 동시에 써 버리지 말 것(무응답 팀장에게 토큰만 잃는다).
+--      🔴 쓰인 값은 올린 사람에게 주지 않는다(학생끼리 토큰이 오가면 가짜 글로 모으는 길이 생기고 선불 수단 문제가 된다 — 0010 ⑤).
 --   ② 모집 글·카드에는 연락처·링크를 못 적는다(DB 가 막는다). 연락은 팀 방 안에서.
 --   ③ 지원한 사람의 카드는 팀장만, 영입 제안은 받은 사람만 본다(창 team_offers_v).
 -- ============================================================
@@ -30,6 +32,7 @@ create table if not exists public.team_posts (
   need            smallint not null check (need between 1 and 10),
   joined          smallint not null default 0,
   same_school     boolean not null default false,   -- 우리 학교만
+  price           integer not null default 0 check (price >= 0),   -- 이 글에 지원하는 값(토큰) — 팀장이 정한다
   status          text not null default 'open' check (status in ('open', 'closed', 'hidden')),
   report_count    integer not null default 0,
   created_at      timestamptz not null default now(),
@@ -46,6 +49,7 @@ create table if not exists public.team_cards (
   skills      text check (skills is null or char_length(skills) <= 200),
   intro       text check (intro is null or char_length(intro) <= 300),
   open        boolean not null default true,
+  price       integer not null default 0 check (price >= 0),   -- 나에게 영입 제안을 보내는 값(토큰) — 카드 주인이 정한다
   updated_at  timestamptz not null default now()
 );
 
@@ -88,25 +92,26 @@ $$;
 -- ------------------------------------------------------------
 create or replace function public.team_post_create(
   p_activity_id text, p_activity_title text, p_title text, p_body text,
-  p_roles text[], p_need integer, p_same_school boolean, p_days integer
+  p_roles text[], p_need integer, p_same_school boolean, p_days integer, p_price integer
 ) returns bigint
   language plpgsql security definer set search_path = public as $$
 declare m public.members := public.member_need(); pid bigint;
   v_title text := btrim(coalesce(p_title, '')); v_body text := btrim(coalesce(p_body, ''));
+  v_price integer := public.ticket_price_ok(p_price);
 begin
   if not public.team_roles_ok(p_roles) then raise exception 'bad_roles'; end if;
   if public.social_has_contact(v_title || ' ' || v_body || ' ' || array_to_string(coalesce(p_roles, '{}'), ' '), true) then raise exception 'contact'; end if;   -- ②
   perform public.social_rate('public.team_posts', 'author', m.user_id, 5, 'team_posts');
-  insert into public.team_posts (author, nickname, school, activity_id, activity_title, title, body, roles, need, same_school, expires_at)
+  insert into public.team_posts (author, nickname, school, activity_id, activity_title, title, body, roles, need, same_school, price, expires_at)
     values (m.user_id, m.nickname, m.school, nullif(btrim(coalesce(p_activity_id, '')), ''), nullif(btrim(coalesce(p_activity_title, '')), ''),
-            v_title, v_body, coalesce(p_roles, '{}'), p_need, coalesce(p_same_school, false),
+            v_title, v_body, coalesce(p_roles, '{}'), p_need, coalesce(p_same_school, false), v_price,
             now() + make_interval(days => least(greatest(coalesce(p_days, 30), 1), 60)))
     returning id into pid;
   return pid;
 end;
 $$;
 
--- 마감 — 기다리던 지원·제안은 티켓을 돌려준다
+-- 마감 — 기다리던 지원·제안은 맡긴 값을 돌려준다
 create or replace function public.team_post_close(p_id bigint) returns void
   language plpgsql security definer set search_path = public as $$
 declare uid uuid := public.social_uid(); o record;
@@ -120,20 +125,21 @@ begin
 end;
 $$;
 
-create or replace function public.team_card_save(p_roles text[], p_skills text, p_intro text, p_open boolean) returns void
+-- 값을 바꿔도 이미 와 있는 제안은 그때 맡긴 값 그대로다(ticket_holds.price)
+create or replace function public.team_card_save(p_roles text[], p_skills text, p_intro text, p_open boolean, p_price integer) returns void
   language plpgsql security definer set search_path = public as $$
-declare m public.members := public.member_need();
+declare m public.members := public.member_need(); v_price integer := public.ticket_price_ok(p_price);
 begin
   if not public.team_roles_ok(p_roles) then raise exception 'bad_roles'; end if;
   if public.social_has_contact(coalesce(p_skills, '') || ' ' || coalesce(p_intro, ''), true) then raise exception 'contact'; end if;   -- ②
-  insert into public.team_cards (user_id, roles, skills, intro, open)
-    values (m.user_id, coalesce(p_roles, '{}'), nullif(btrim(coalesce(p_skills, '')), ''), nullif(btrim(coalesce(p_intro, '')), ''), coalesce(p_open, true))
+  insert into public.team_cards (user_id, roles, skills, intro, open, price)
+    values (m.user_id, coalesce(p_roles, '{}'), nullif(btrim(coalesce(p_skills, '')), ''), nullif(btrim(coalesce(p_intro, '')), ''), coalesce(p_open, true), v_price)
   on conflict (user_id) do update set roles = excluded.roles, skills = excluded.skills, intro = excluded.intro,
-    open = excluded.open, updated_at = now();
+    open = excluded.open, price = excluded.price, updated_at = now();
 end;
 $$;
 
--- 지원 — 지원권 1장을 맡긴다 ①
+-- 지원 — 그 글의 값(팀장이 정한 것)을 맡긴다 ①
 create or replace function public.team_apply(p_post bigint, p_message text) returns bigint
   language plpgsql security definer set search_path = public as $$
 declare m public.members := public.member_need(); p public.team_posts; oid bigint; hid bigint;
@@ -148,14 +154,14 @@ begin
     raise exception 'offer_exists';
   end if;
   if public.social_has_contact(coalesce(p_message, ''), true) then raise exception 'contact'; end if;
-  hid := public.ticket_hold(m.user_id, 'team_apply', 'team_post', p_post);
+  hid := public.ticket_hold(m.user_id, 'team_apply', p.price, 'team_post', p_post);
   insert into public.team_offers (kind, post_id, from_user, to_user, message, hold_id)
     values ('apply', p_post, m.user_id, p.author, nullif(btrim(coalesce(p_message, '')), ''), hid) returning id into oid;
   return oid;
 end;
 $$;
 
--- 영입 — 내 모집 글로, 「팀 구해요」 카드의 주인에게. 영입권 1장을 맡긴다 ①
+-- 영입 — 내 모집 글로, 「팀 구해요」 카드의 주인에게. 그 카드의 값(카드 주인이 정한 것)을 맡긴다 ①
 create or replace function public.team_scout(p_post bigint, p_card bigint, p_message text) returns bigint
   language plpgsql security definer set search_path = public as $$
 declare m public.members := public.member_need(); p public.team_posts; c public.team_cards; oid bigint; hid bigint;
@@ -172,14 +178,14 @@ begin
     raise exception 'offer_exists';
   end if;
   if public.social_has_contact(coalesce(p_message, ''), true) then raise exception 'contact'; end if;
-  hid := public.ticket_hold(m.user_id, 'team_scout', 'team_post', p_post);
+  hid := public.ticket_hold(m.user_id, 'team_scout', c.price, 'team_post', p_post);
   insert into public.team_offers (kind, post_id, from_user, to_user, message, hold_id)
     values ('scout', p_post, m.user_id, c.user_id, nullif(btrim(coalesce(p_message, '')), ''), hid) returning id into oid;
   return oid;
 end;
 $$;
 
--- 답하기 — 받은 사람만. 받아 주면 팀 방이 열리고(이미 있으면 들어가고) 티켓이 쓰인다. 방 번호를 돌려준다.
+-- 답하기 — 받은 사람만. 받아 주면 팀 방이 열리고(이미 있으면 들어가고) 맡긴 값이 쓰인다. 방 번호를 돌려준다.
 create or replace function public.team_offer_answer(p_offer bigint, p_accept boolean) returns bigint
   language plpgsql security definer set search_path = public as $$
 declare m public.members := public.member_need(); o public.team_offers; p public.team_posts; rid bigint; newbie uuid; pid bigint;
@@ -243,7 +249,7 @@ $$;
 insert into public.social_forget_hooks (fn) values ('public.team_forget'::regproc) on conflict do nothing;
 
 -- ------------------------------------------------------------
--- 서버만 — 만료 정리(무응답 72시간 → 티켓 반환 · 기한 지난 글 마감)
+-- 서버만 — 만료 정리(무응답 72시간 → 맡긴 값 반환 · 기한 지난 글 마감)
 -- ------------------------------------------------------------
 create or replace function public.team_run_expiry() returns integer
   language plpgsql security definer set search_path = public as $$
@@ -265,7 +271,7 @@ $$;
 -- ------------------------------------------------------------
 create or replace view public.team_posts_v with (security_barrier = true) as
   select p.id, p.nickname, p.school, p.activity_id, p.activity_title, p.title, p.body, p.roles, p.need, p.joined,
-    p.same_school, p.status, p.created_at, p.expires_at, (p.author = auth.uid()) as mine,
+    p.same_school, p.price, p.status, p.created_at, p.expires_at, (p.author = auth.uid()) as mine,
     (select o.status from public.team_offers o
        where o.post_id = p.id and auth.uid() in (o.from_user, o.to_user) and p.author <> auth.uid()
        order by o.id desc limit 1) as my_offer,
@@ -284,7 +290,7 @@ create or replace view public.team_post_counts_v with (security_barrier = true) 
   group by p.activity_id;
 
 create or replace view public.team_cards_v with (security_barrier = true) as
-  select c.id, m.nickname, m.school, m.dept, c.roles, c.skills, c.intro, c.open, c.updated_at, (c.user_id = auth.uid()) as mine,
+  select c.id, m.nickname, m.school, m.dept, c.roles, c.skills, c.intro, c.open, c.price, c.updated_at, (c.user_id = auth.uid()) as mine,
     (select count(*) from public.member_badges b where b.user_id = c.user_id and b.kind = 'win') as wins,
     (select coalesce(array_agg(t.title), '{}') from (
        select b.title from public.member_badges b where b.user_id = c.user_id and b.kind = 'win' and b.title is not null
@@ -299,6 +305,9 @@ create or replace view public.team_cards_v with (security_barrier = true) as
 create or replace view public.team_offers_v with (security_barrier = true) as
   select o.id, o.kind, o.post_id, p.title as post_title, p.activity_title, o.message, o.status, o.created_at, o.expires_at,
     (o.to_user = auth.uid()) as incoming,
+    -- 내가 보낸 것에만: 무엇을 맡겼나(토큰 몇 개 · 또는 이번 주 무료 한 번). 받은 쪽에는 상대의 지갑 사정을 알리지 않는다.
+    case when o.from_user = auth.uid() then (select h.d_paid + h.d_free from public.ticket_holds h where h.id = o.hold_id) end as held_tokens,
+    case when o.from_user = auth.uid() then (select h.free_week is not null from public.ticket_holds h where h.id = o.hold_id) end as held_free,
     om.nickname as other_nickname, om.school as other_school, om.dept as other_dept,
     oc.roles as other_roles, oc.skills as other_skills, oc.intro as other_intro,
     (select count(*) from public.member_badges b where b.user_id = om.user_id and b.kind = 'win') as other_wins

@@ -13,7 +13,8 @@
         익명 글쓴이·남의 지갑은 안 열린다. 그래서 여기서는 서버가 준 것을 그리기만 한다.
      ③ 앱이 보내는 것은 **닉네임·학과·글·말·사진**뿐이다. 장학금 프로필(성적·소득구간·특별자격·
         주민번호·계좌)은 이 파일들이 읽지도 보내지도 않는다 — 관문 verify/verify-social.js 가 요청 본문을 센다.
-     ④ 토큰·티켓 값은 서버 표가 정본이다(wallet_me 가 준 값표를 보여 줄 뿐 · 숫자를 여기 박지 않는다).
+     ④ 토큰 값은 서버 표가 정본이다(wallet_me 가 준 값표를 보여 줄 뿐 · 숫자를 여기 박지 않는다).
+        지원·신청 값(티켓)은 **글을 올린 사람이 정한다**(2026-12-04 개발자 지시) — 고를 수 있는 위와 처음 골라 둘 값만 서버가 준다.
 
    되돌리지 말 것
    · 글·모집 글에 닉네임·학교·학과를 **보내지 않는다** — 서버가 회원 행에서 적는다(사칭 경로).
@@ -97,12 +98,8 @@ const SC_ERR = [
   [/suspended/, '이용이 잠시 멈춘 계정이에요'],
   [/need_adult/, '성인 확인을 먼저 마쳐 주세요'],
   [/need_gating_profile|not_ready/, '과팅 프로필을 먼저 만들어 주세요'],
-  [/no_ticket:team_apply/, '팀 지원권이 없어요. 지갑에서 받을 수 있어요'],
-  [/no_ticket:team_scout/, '팀 영입권이 없어요. 지갑에서 받을 수 있어요'],
-  [/no_ticket:gating_open/, '과팅 개설권이 없어요. 지갑에서 받을 수 있어요'],
-  [/no_ticket:gating_join/, '과팅 참가권이 없어요. 지갑에서 받을 수 있어요'],
   [/no_tokens/, '토큰이 모자라요'],
-  [/already_claimed/, '이번 주 무료 티켓은 이미 받았어요'],
+  [/bad_price/, '값을 다시 골라 주세요'],
   [/bad_nickname/, '닉네임은 2~10자의 한글·영문·숫자로 정해 주세요'],
   [/nickname_taken/, '이미 쓰는 닉네임이에요'],
   [/not_school/, '학교 이메일(ac.kr)만 인증할 수 있어요'],
@@ -167,13 +164,13 @@ function scErrText(res) {
   for (const [re, text] of SC_ERR) if (re.test(code)) return text;
   return '문제가 생겼어요. 잠시 후 다시 시도해 주세요';
 }
-/* 까닭에 맞는 다음 걸음 — 학교 확인이 필요하면 확인 시트로, 티켓·토큰이 모자라면 지갑으로 */
+/* 까닭에 맞는 다음 걸음 — 학교 확인이 필요하면 확인 시트로, 토큰이 모자라면 지갑으로 */
 function scFail(res) {
   const code = scErrCode(res);
   const text = scErrText(res);
   if (/not_verified|reverify|need_nickname/.test(code)) { toast(text); scVerifyOpen(); return; }
   if (/need_adult/.test(code)) { toast(text); scAdultOpen(); return; }
-  if (/no_ticket|no_tokens/.test(code)) { toast(text, { label: '지갑', run: () => scGoTab('wallet') }); return; }
+  if (/no_tokens/.test(code)) { toast(text, { label: '지갑', run: () => scGoTab('wallet') }); return; }
   toast(text);
 }
 
@@ -193,7 +190,30 @@ async function scLoadWallet() {
 }
 function scTokens() { return sc.wallet ? (sc.wallet.paid || 0) + (sc.wallet.free || 0) : 0; }
 function scPrice(key) { return sc.wallet && sc.wallet.prices && sc.wallet.prices[key] != null ? Number(sc.wallet.prices[key]) : null; }
-function scTicket(kind) { return sc.wallet && sc.wallet.tickets ? Number(sc.wallet.tickets[kind] || 0) : 0; }
+/* 지원·신청 값 — 올리는 사람이 정한다. 종류(팀 지원 · 영입 제안 · 과팅 열기 · 참가 신청)마다 이번 주 무료 횟수가 있고, 남아 있으면 값 대신 그것부터 쓴다 */
+function scKind(kind) { return (sc.wallet && (sc.wallet.kinds || []).find((k) => k.kind === kind)) || null; }
+function scFreeLeft(kind) { const k = scKind(kind); return k ? Number(k.free_left || 0) : 0; }
+function scDefaultPrice(kind) { const k = scKind(kind); return k ? Number(k.default_price || 0) : 0; }
+function scPriceMax() { const n = scPrice('price.max'); return n == null ? 0 : n; }
+const SC_PRICE_STEPS = [0, 1, 2, 3, 5, 10, 15, 20];   // 고르기 쉬운 칸 — 위(price.max)는 서버가 정한다
+/* 값을 고르는 칩 — 0(값 없음)부터 서버가 허락한 위까지. 처음 골라 둘 값도 서버 표에서 온다 */
+function scPriceChips(group, kind, picked) {
+  const max = scPriceMax();
+  const first = Math.min(picked != null ? Number(picked) : scDefaultPrice(kind), max);
+  const steps = SC_PRICE_STEPS.filter((n) => n <= max);
+  if (!steps.includes(first)) { steps.push(first); steps.sort((a, b) => a - b); }
+  return scChips(group, steps.map((n) => [n, n ? `토큰 ${n}` : '값 없음']), first);
+}
+function scPriceTag(price) { const p = Number(price) || 0; return `<span class="sc-tag">${p ? `토큰 ${p}` : '값 없음'}</span>`; }
+/* 이 값을 낼 때 무엇이 나가는가 — 한 줄 */
+function scCostLine(kind, price) {
+  if (price == null) return '값은 글을 올린 사람이 정해요. 이번 주 무료 횟수가 남아 있으면 그것부터 써요.';
+  const p = Number(price) || 0;
+  if (!p) return '값이 없는 글이에요. 맡기는 것 없이 신청해요.';
+  const left = scFreeLeft(kind);
+  if (left > 0) return `올린 사람이 정한 값은 토큰 ${p}개예요. 이번 주 무료 ${left}번이 남아 그것부터 써요.`;
+  return `올린 사람이 정한 값은 토큰 ${p}개예요. 신청하면 맡겨 둬요(지금 ${scTokens()}개).`;
+}
 
 /* ---------------- 작은 부품 ---------------- */
 function scWhen(iso) {
@@ -543,21 +563,20 @@ function scRenderWallet(pane) {
     return;
   }
   const w = sc.wallet;
-  const canWeekly = scVerified() && !w.weekly_claimed && (w.kinds || []).some((k) => k.weekly_free > 0);
   const canPay = typeof socialPayConfigured === 'function' && socialPayConfigured() && (w.packs || []).length;
   pane.innerHTML = `
     <div class="sc-card sc-balance">
       <p class="sc-balance-num">${scTokens()}<small>토큰</small></p>
-      <p class="sc-lead">산 것 ${w.paid || 0} · 받은 것 ${w.free || 0}${w.held ? ` · 맡겨 둔 티켓 ${w.held}장` : ''}</p>
+      <p class="sc-lead">산 것 ${w.paid || 0} · 받은 것 ${w.free || 0}${w.held_tokens ? ` · 맡겨 둔 토큰 ${w.held_tokens}` : ''}${w.held ? ` · 답을 기다리는 신청 ${w.held}건` : ''}</p>
       ${canPay ? `<div class="sc-packs">${w.packs.map((p) =>
         `<button type="button" class="btn btn-outline" data-sc="buy-pack" data-key="${esc(p.key)}">${esc(p.label)} · ${Number(p.price_krw).toLocaleString('ko-KR')}원</button>`).join('')}</div>` : ''}
     </div>
-    <h3 class="sc-h">티켓</h3>
-    ${canWeekly ? '<button class="btn btn-primary sc-wide" data-sc="weekly">이번 주 무료 티켓 받기</button>' : ''}
-    <div class="sc-rows">${(w.kinds || []).map((k) => `
+    <h3 class="sc-h">이번 주 무료 신청</h3>
+    <p class="sc-lead">지원·신청 값은 글을 올린 사람이 정해요. 무료 횟수가 남아 있으면 값이 얼마든 토큰 대신 그것부터 쓰고, 주마다 새로 채워져요.</p>
+    <div class="sc-rows">${(w.kinds || []).filter((k) => k.weekly_free > 0).map((k) => `
       <div class="sc-row">
-        <span class="sc-row-main"><b>${esc(k.label)}</b><small>${scTicket(k.kind)}장${k.weekly_free ? ` · 매주 ${k.weekly_free}장 무료` : ''}</small></span>
-        ${k.price != null ? `<button type="button" class="btn btn-outline" data-sc="buy-ticket" data-kind="${esc(k.kind)}">토큰 ${k.price}개로 사기</button>` : ''}
+        <span class="sc-row-main"><b>${esc(k.label)}</b><small>매주 ${k.weekly_free}번</small></span>
+        <span class="sc-row-num">${Number(k.free_left || 0)}번 남음</span>
       </div>`).join('')}</div>
     <h3 class="sc-h">토큰 받는 방법</h3>
     <div class="sc-rows">${(w.earn || []).filter((e) => e.key !== 'welcome').map((e) => `
@@ -575,25 +594,11 @@ function scRenderWallet(pane) {
     el.innerHTML = rows.length ? rows.map((r) => {
       const n = (r.d_paid || 0) + (r.d_free || 0);
       const label = SC_LEDGER_LABEL[r.reason] || earnLabel[r.reason]
-        || (/^spend:ticket\./.test(r.reason) ? '티켓 사기' : /^earn:/.test(r.reason) ? '적립' : '내역');
+        || (/^hold:/.test(r.reason) ? '신청 값 맡김' : /^release:/.test(r.reason) ? '맡긴 값 돌려받음' : /^earn:/.test(r.reason) ? '적립' : '내역');
       return `<div class="sc-row"><span class="sc-row-main"><b>${esc(label)}</b><small>${esc(scWhen(r.created_at))}</small></span>
         <span class="sc-row-num ${n < 0 ? 'minus' : ''}">${n > 0 ? '+' : ''}${n}</span></div>`;
     }).join('') : '<div class="empty">아직 내역이 없어요</div>';
   });
-}
-async function scWeekly() {
-  const res = await scRpc('wallet_claim_weekly');
-  if (!res.ok) { scFail(res); return; }
-  await scLoadWallet();
-  toast('이번 주 티켓을 받았어요');
-  if (sc.tab === 'wallet') scRenderTab();
-}
-async function scBuyTicket(kind) {
-  const res = await scRpc('ticket_buy', { p_kind: kind, p_qty: 1 });
-  if (!res.ok) { scFail(res); return; }
-  await scLoadWallet();
-  toast('티켓을 샀어요');
-  if (sc.tab === 'wallet') scRenderTab();
 }
 /* 토큰 사기 — 주문은 서버가 만들고(금액도 서버 표), 결제 창은 따로 둔 쪽(social-pay.html)에서 뜬다 */
 async function scBuyPack(key) {
@@ -950,8 +955,6 @@ function scClick(b) {
   else if (k === 'profile-save') scProfileSave();
   else if (k === 'adult') scAdultOpen();
   else if (k === 'idv-go') { location.href = 'social-pay.html?mode=idv'; }
-  else if (k === 'weekly') scWeekly();
-  else if (k === 'buy-ticket') scBuyTicket(b.dataset.kind);
   else if (k === 'buy-pack') { if (sc.me && !sc.me.adult) scAdultOpen(); else scBuyPack(b.dataset.key); }
   else if (k === 'claim-open') { if (!scVerified()) scVerifyOpen(); else scClaimOpen(); }
   else if (k === 'claim-send') scClaimSend();

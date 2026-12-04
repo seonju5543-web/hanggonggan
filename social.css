@@ -30,6 +30,8 @@
 .sc-scroll::-webkit-scrollbar { display: none; }
 .sc-scroll .chip { white-space: nowrap; flex: none; }
 .sc-chip-add { color: var(--accent); }
+/* 신청할 때 무엇이 나가는지 한 줄(올린 사람이 정한 값 · 이번 주 무료) — 안내 글보다 한 단계 도드라지게 */
+.sc-cost { margin: 0 0 var(--space-8); padding: var(--space-12); border-radius: var(--radius-xs); background: var(--accent-soft); color: var(--text); font-size: var(--t-sm); font-weight: 600; line-height: 1.5; }
 .sc-check { display: flex; align-items: center; gap: var(--space-8); font-size: var(--t-sm); color: var(--text-sub); margin: var(--space-8) 0 var(--sp-2); cursor: pointer; }
 /* 체크 상자 — 앱의 입력칸 공통 규칙(너비 100%·모양 없음)을 그대로 받으면 **빈 글상자**로 보인다(2026-11-30 시안 사진으로 확인).
    로그인 화면의 「아이디 저장」(.auth-remember)과 같은 모양으로 맞춘다. */

@@ -2,9 +2,9 @@
    한대장 — 과팅 · 학팅 (2026-11-28 개발자 지시 · 2026-09-21 과팅 탭 설계를 잇는다)
    ------------------------------------------------------------
    과팅 = 학과 단위 미팅 · 학팅 = 학교 대 학교 미팅. 한 글이 n:n 자리를 가진다.
-     · 글을 여는 사람(주선자)은 개설권을 맡긴다 · 같은 팀 친구는 닉네임으로 초대한다(친구가 자기 계정으로 수락)
-     · 모르는 사람은 참가권을 맡기고 자리를 신청한다 — 상대 팀, 또는 글이 열어 둔 같은 팀 자리
-     · 양쪽이 다 차면 성사 — 단체 대화방이 열리고 맡긴 티켓이 쓰인다. 그 전에 닫히면 전부 돌아온다
+     · 글을 여는 사람(주선자)은 여는 값을 맡긴다(이 값만 서버가 정한다) · 같은 팀 친구는 닉네임으로 초대한다(친구가 자기 계정으로 수락)
+     · 모르는 사람은 그 글의 참가 값을 맡기고 자리를 신청한다 — 🔴 참가 값은 주선자가 정한다(2026-12-04 개발자 지시)
+     · 양쪽이 다 차면 성사 — 단체 대화방이 열리고 맡긴 값이 쓰인다(사라진다). 그 전에 닫히면 전부 돌아온다
    자동 매칭(매주 화·금 밤 9시)은 2026-09-21 결정 그대로다 — 팀 대표끼리 1:1 방.
 
    문턱 셋(전부 서버가 확인한 값): 학교 확인 · 휴대폰 본인확인으로 성인 확인 · 과팅 프로필.
@@ -62,7 +62,7 @@ async function gtLoadMe() {
   return gt.me;
 }
 async function gtLoadPosts() {
-  const res = await scList('gating_posts_v', 'select=id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting&order=id.desc&limit=60');
+  const res = await scList('gating_posts_v', 'select=id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting&order=id.desc&limit=60');
   gt.posts = res.ok && Array.isArray(res.json) ? res.json : [];
   return gt.posts;
 }
@@ -163,7 +163,7 @@ function gtPostHtml(p) {
       <span class="sc-post-title"><span class="sc-tag">${GT_MODE[p.mode] || ''} ${p.size}:${p.size}</span>${p.status === 'matched' ? '<span class="sc-tag ok">성사</span>' : ''}${mine}${esc(p.school)}${p.dept ? ' ' + esc(p.dept) : ''} · ${esc(p.gender)} 팀</span>
       <span class="sc-post-body">${esc(p.body)}</span>
       <span class="sc-post-meta">${esc(p.nickname)} · ${esc(gtWhenLabel(p.when_pref))}${p.area ? ' · ' + esc(p.area) : ''} · ${esc(scWhen(p.created_at))}
-        <span class="sc-post-nums">주선 팀 ${p.host_joined}/${p.size} · 상대 팀 ${p.guest_joined}/${p.size}${p.waiting ? ` · 신청 ${p.waiting}` : ''}</span></span>
+        <span class="sc-post-nums">주선 팀 ${p.host_joined}/${p.size} · 상대 팀 ${p.guest_joined}/${p.size}${p.waiting ? ` · 신청 ${p.waiting}` : ''} · 참가 값 ${Number(p.price) ? `토큰 ${Number(p.price)}` : '없음'}</span></span>
     </button>`;
 }
 async function gtDrawPosts() {
@@ -171,8 +171,8 @@ async function gtDrawPosts() {
   const el = document.getElementById('gt-body');
   if (!el || sc.tab !== 'gating' || gt.sub !== 'posts') return;
   el.innerHTML = `
-    <p class="sc-lead">글을 열면 개설권 1장을, 자리를 신청하면 참가권 1장을 맡겨요. 양쪽 자리가 다 차서 성사되면 쓰이고, 그 전에 닫히면 돌아와요.
-      지금 개설권 ${scTicket('gating_open')}장 · 참가권 ${scTicket('gating_join')}장.</p>
+    <p class="sc-lead">참가 값은 글마다 주선자가 정해요. 신청하면 그 값을 맡겨 두고, 양쪽 자리가 다 차서 성사되면 쓰이고 그 전에 닫히면 돌아와요.
+      이번 주 무료 — 글 열기 ${scFreeLeft('gating_open')}번 · 참가 신청 ${scFreeLeft('gating_join')}번 남음.</p>
     <button class="btn btn-primary sc-wide" data-gt="compose">과팅·학팅 글 열기</button>
     ${posts.length ? posts.map(gtPostHtml).join('') : '<div class="empty">아직 열린 글이 없어요</div>'}`;
 }
@@ -180,7 +180,7 @@ async function gtDrawPosts() {
 /* ---------------- 글 하나 — 자리 ---------------- */
 async function gtOpenPost(id) {
   const [pr, sr] = await Promise.all([
-    scList('gating_posts_v', `id=eq.${Number(id)}&select=id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting`),
+    scList('gating_posts_v', `id=eq.${Number(id)}&select=id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting`),
     scList('gating_seats_v', `post_id=eq.${Number(id)}&select=id,side,status,nickname,school,dept,class_year,mine,opened,intro,tags,photo_path,has_photo,photo_id&order=id.asc`),
   ]);
   const p = pr.ok && Array.isArray(pr.json) ? pr.json[0] : null;
@@ -225,25 +225,28 @@ async function gtOpenPost(id) {
     ${canGuest || canMate ? `<div class="sc-acts">
       ${canGuest ? `<button class="btn btn-primary" data-gt="apply" data-id="${p.id}" data-side="guest">상대 팀으로 신청</button>` : ''}
       ${canMate ? `<button class="btn btn-outline" data-gt="apply" data-id="${p.id}" data-side="host">같은 팀으로 합류 신청</button>` : ''}
-    </div><p class="sc-lead">신청하면 참가권 1장을 맡겨요(지금 ${scTicket('gating_join')}장). 주선자가 받아 주면 앉아요.</p>` : ''}
+    </div><p class="sc-cost">${esc(scCostLine('gating_join', p.price))}</p><p class="sc-lead">주선자가 받아 주면 앉아요. 성사 전에 글이 닫히거나 자리를 물리면 맡긴 것이 돌아와요.</p>` : ''}
     ${seated && p.status === 'open' ? `
       <div class="field"><span class="field-label">같은 팀 친구 초대 (닉네임)</span>
         <div class="sc-room-input"><input type="text" id="gt-inv" maxlength="10" autocomplete="off" />
           <button type="button" class="btn btn-outline" data-gt="invite" data-id="${p.id}">초대</button></div>
-        <span class="field-hint">친구도 학교 확인·성인 확인·과팅 프로필을 마쳐야 해요. 초대에는 티켓이 들지 않아요.</span></div>` : ''}
-    ${p.mine && p.status === 'open' ? `<button class="btn btn-outline sc-wide" data-gt="close" data-id="${p.id}">글 닫기 (맡긴 티켓이 모두 돌아와요)</button>` : ''}`);
+        <span class="field-hint">친구도 학교 확인·성인 확인·과팅 프로필을 마쳐야 해요. 초대에는 값이 들지 않아요.</span></div>` : ''}
+    ${p.mine && p.status === 'open' ? `<button class="btn btn-outline sc-wide" data-gt="close" data-id="${p.id}">글 닫기 (맡긴 값이 모두 돌아와요)</button>` : ''}`);
   scFillPhotos($('#detail-sheet'));
 }
 function gtCompose() {
   scSheet(`
     <h3 class="sheet-title">과팅·학팅 글 열기</h3>
-    <p class="sc-lead">개설권 1장을 맡겨요(지금 ${scTicket('gating_open')}장). 학교·학과·성별은 내 프로필에서 적혀요.</p>
+    <p class="sc-cost">${esc(scCostLine('gating_open', scDefaultPrice('gating_open')).replace('올린 사람이 정한 값은', '글을 여는 값은'))}</p>
+    <p class="sc-lead">성사되면 쓰이고, 그 전에 닫으면 돌아와요. 학교·학과·성별은 내 프로필에서 적혀요.</p>
     <div class="field"><span class="field-label">어떤 만남</span>${scChips('gt-mode', [['gwating', '과팅 (학과끼리)'], ['hakting', '학팅 (학교끼리)']], 'gwating')}</div>
     <div class="field"><span class="field-label">몇 대 몇</span>${scChips('gt-size', GT_SIZES.map((n) => [n, `${n}:${n}`]), 3)}</div>
     <div class="field"><span class="field-label">언제가 좋나요</span>${scChips('gt-when', GT_WHEN, 'any')}</div>
     <label class="field"><span class="field-label">어디서 (선택 · 20자)</span><input type="text" id="gt-area" maxlength="20" placeholder="예: 홍대 · 신촌" /></label>
     <label class="field"><span class="field-label">한마디</span><textarea id="gt-body-in" rows="4" maxlength="300"></textarea>
       <span class="field-hint">연락처·링크는 적을 수 없어요. 연락은 성사된 뒤 대화방에서 나눠요.</span></label>
+    <div class="field"><span class="field-label">참가 값 (내가 정해요)</span>${scPriceChips('gt-price', 'gating_join')}
+      <span class="field-hint">자리를 신청하는 사람이 맡기는 토큰이에요. 성사되면 쓰이고(나에게 오지는 않아요), 그 전에 닫히면 돌아가요.</span></div>
     <label class="sc-check"><input type="checkbox" id="gt-mates" /> 우리 팀 빈자리도 신청받기 (같은 학교 · 같은 성별)</label>
     <p class="auth-err" id="gt-cerr" hidden></p>
     <button class="btn btn-primary btn-lg" data-gt="post-send">글 열기</button>`);
@@ -253,8 +256,8 @@ async function gtPostSend() {
   if (!body) { scErrShow('gt-cerr', '한마디를 적어 주세요'); return; }
   const mates = document.getElementById('gt-mates');
   const res = await scRpc('gating_post_create', { p_mode: scPicked('gt-mode') || 'gwating', p_size: Number(scPicked('gt-size') || 3),
-    p_open_mates: !!(mates && mates.checked), p_when: scPicked('gt-when') || 'any', p_area: scVal('gt-area'), p_body: body });
-  if (!res.ok) { if (/no_ticket/.test(scErrCode(res))) { closeSheet(); scFail(res); } else scErrShow('gt-cerr', scErrText(res)); return; }
+    p_open_mates: !!(mates && mates.checked), p_when: scPicked('gt-when') || 'any', p_area: scVal('gt-area'), p_body: body, p_price: Number(scPicked('gt-price') || 0) });
+  if (!res.ok) { if (/no_tokens/.test(scErrCode(res))) { closeSheet(); scFail(res); } else scErrShow('gt-cerr', scErrText(res)); return; }
   toast('글을 열었어요 · 친구를 초대해 팀을 채워 보세요');
   scLoadWallet();
   gt.posts = null;
@@ -313,12 +316,12 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     else if (k === 'apply') gtSeatCall('gating_apply', { p_post: Number(b.dataset.id), p_side: b.dataset.side }, '신청했어요 · 주선자가 받아 주면 앉아요');
     else if (k === 'seat-answer') gtSeatCall('gating_seat_answer', { p_seat: Number(b.dataset.seat), p_accept: b.dataset.ok === '1' }, b.dataset.ok === '1' ? '받았어요' : '거절했어요');
     else if (k === 'invite-answer') gtSeatCall('gating_invite_answer', { p_seat: Number(b.dataset.seat), p_accept: b.dataset.ok === '1' }, b.dataset.ok === '1' ? '자리에 앉았어요' : '거절했어요');
-    else if (k === 'seat-leave') gtSeatCall('gating_seat_leave', { p_seat: Number(b.dataset.seat) }, '자리를 물렸어요 · 티켓이 돌아왔어요');
+    else if (k === 'seat-leave') gtSeatCall('gating_seat_leave', { p_seat: Number(b.dataset.seat) }, '자리를 물렸어요 · 맡긴 것이 돌아왔어요');
     else if (k === 'invite') { const nick = scVal('gt-inv'); if (nick) gtSeatCall('gating_invite', { p_post: Number(b.dataset.id), p_nickname: nick }, '초대했어요'); }
     else if (k === 'peek') gtSeatCall('gating_peek', { p_seat: Number(b.dataset.seat) }, '');
     else if (k === 'close') scRpc('gating_post_close', { p_id: Number(b.dataset.id) }).then((res) => {
       if (!res.ok) { toast(scErrText(res)); return; }
-      closeSheet(); toast('글을 닫았어요 · 맡긴 티켓이 돌아왔어요'); scLoadWallet(); gt.posts = null; if (sc.tab === 'gating') gtRender();
+      closeSheet(); toast('글을 닫았어요 · 맡긴 값이 돌아왔어요'); scLoadWallet(); gt.posts = null; if (sc.tab === 'gating') gtRender();
     });
     else if (k === 'req-send') scRpc('gating_request_create', { p_headcount: Number(scPicked('gt-rhc') || 3), p_want_school: scPicked('gt-rws') || 'any', p_when: scPicked('gt-rwhen') || 'any' }).then((res) => {
       if (!res.ok) { scFail(res); return; }

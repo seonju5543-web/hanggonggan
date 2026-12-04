@@ -96,6 +96,15 @@ const as = (uid, sql) => psql(DB, wrap('authenticated', { sub: uid, role: 'authe
 const anon = (sql) => psql(DB, wrap('anon', { role: 'anon' }, sql));
 const good = (res, label) => ok(res.ok, label, res.err);
 const bad = (res, re, label) => ok(!res.ok && re.test(res.err), label, res.ok ? '(막히지 않았다) ' + res.out : res.err);
+const eq = (got, want, label) => ok(JSON.stringify(got) === JSON.stringify(want), label, got);
+/* 지갑을 바깥에서 재는 도우미(운영자 눈) — 토큰 잔액 · 이번 주 무료 횟수가 몇 번 남았나 */
+const tok = (uid) => Number(su(`select coalesce((select paid + free from public.wallets where user_id = '${uid}'), 0)`).out);
+const freeLeft = (uid, kind) => Number(su(`select greatest((select weekly_free from public.ticket_kinds where kind = '${kind}')
+  - coalesce((select used from public.ticket_free_uses where user_id = '${uid}' and kind = '${kind}' and week = to_char(now(), 'IYYY-IW')), 0), 0)`).out);
+const useUpFree = (uid, kind) => su(`insert into public.ticket_free_uses (user_id, week, kind, used)
+  values ('${uid}', to_char(now(), 'IYYY-IW'), '${kind}', (select weekly_free from public.ticket_kinds where kind = '${kind}'))
+  on conflict (user_id, week, kind) do update set used = excluded.used`);
+const resetFree = (uid, kind) => su(`delete from public.ticket_free_uses where user_id = '${uid}'${kind ? ` and kind = '${kind}'` : ''}`);
 const val = (res, want, label) => ok(res.ok && res.out === String(want), label, res.ok ? res.out : res.err);
 
 const U = {};
@@ -215,7 +224,7 @@ console.log('\n[2] 회원 확인 — 학교 메일 · 서류 · 성인 확인 ·
 }
 
 /* ============================================================ */
-console.log('\n[3] 지갑 — 장부 · 티켓 · 결제 · 적립 심사');
+console.log('\n[3] 지갑 — 장부 · 값 맡기기(올리는 사람이 정한 값) · 결제 · 적립 심사');
 {
   bad(as(U.a, `update public.wallets set free = 9999`), /permission denied/, '🔴 학생이 자기 잔액을 못 고친다');
   bad(as(U.a, `insert into public.token_ledger (user_id, d_free, reason) values ('${U.a}', 100, 'earn:x')`), /permission denied/, '🔴 학생이 장부에 못 적는다');
@@ -224,22 +233,43 @@ console.log('\n[3] 지갑 — 장부 · 티켓 · 결제 · 적립 심사');
   val(as(U.a, `select count(*) from public.token_ledger`), 2, '장부 — 내 줄만(확인 적립 · 닉네임)');
   val(as(U.b, `select count(*) from public.token_ledger`), 1, '… 남의 줄은 안 보인다');
   val(as(U.a, `select (public.wallet_me() ->> 'free')::int`), 20, 'wallet_me 잔액');
-  val(as(U.a, `select public.wallet_me() -> 'prices' ->> 'ticket.team_apply'`), 2, 'wallet_me 값표');
+  val(as(U.a, `select public.wallet_me() -> 'prices' ->> 'price.max'`), 20, 'wallet_me 값표 — 올리는 사람이 정할 수 있는 가장 큰 값');
   val(as(U.a, `select json_array_length(public.wallet_me() -> 'packs')`), 0, '묶음은 꺼 둔 채라 안 보인다');
-  good(as(U.a, `select public.ticket_buy('team_apply', 2)`), '티켓을 산다(2장 × 2토큰)');
-  val(as(U.a, `select free || '/' || (select count from public.tickets where kind = 'team_apply') from public.wallets`), '16/2', '… 토큰이 줄고 티켓이 생긴다');
-  bad(as(U.a, `select public.ticket_buy('gating_open', 10)`), /no_tokens/, '모자라면 no_tokens');
+  /* 값 맡기기 — 값은 글을 올린 사람이 정한다(2026-12-04). 맡기기·정산 함수는 서버 안에서만 돈다 */
+  bad(as(U.a, `select public.ticket_hold('${U.a}', 'team_apply', 1, 'x', 1)`), /permission denied/, '🔴 학생이 맡기기 함수를 못 부른다');
+  bad(as(U.a, `select public.ticket_settle(1, 'returned')`), /permission denied/, '🔴 … 정산 함수도');
+  bad(as(U.a, `insert into public.ticket_free_uses (user_id, week, kind, used) values ('${U.a}', 'x', 'team_apply', 0)`), /permission denied/, '🔴 학생이 무료 횟수 표를 못 건드린다');
+  bad(as(U.a, `select count(*) from public.ticket_free_uses`), /permission denied/, '… 읽지도 못한다(남은 횟수는 wallet_me 가 준다)');
+  val(as(U.a, `select k ->> 'free_left' from json_array_elements(public.wallet_me() -> 'kinds') k where k ->> 'kind' = 'team_apply'`), 2, '이번 주 무료 횟수가 종류마다 보인다(팀 지원 2번)');
+  val(su(`select coalesce(public.ticket_hold('${U.a}', 'team_apply', 0, 't', 1)::text, 'null')`), 'null', '값이 0 인 글 — 맡기는 것이 없다');
+  const h1 = su(`select public.ticket_hold('${U.a}', 'team_apply', 3, 't', 1)`).out;
+  val(su(`select (free_week is not null)::text || '/' || (d_paid + d_free)::text || '/' || price::text from public.ticket_holds where id = ${h1}`), 'true/0/3', '무료 횟수가 남았으면 값이 얼마든 그것부터 쓴다');
+  eq([tok(U.a), freeLeft(U.a, 'team_apply')], [20, 1], '… 토큰은 그대로이고 무료 횟수가 하나 준다');
+  su(`select public.ticket_settle(${h1}, 'returned')`);
+  eq(freeLeft(U.a, 'team_apply'), 2, '🔴 돌아오면 무료 횟수가 되살아난다');
+  su(`select public.ticket_settle(${h1}, 'returned')`);
+  eq(freeLeft(U.a, 'team_apply'), 2, '… 두 번 정산해도 한 번만');
+  for (let i = 0; i < 2; i++) su(`select public.ticket_settle(public.ticket_hold('${U.a}', 'team_apply', 3, 't', 1), 'consumed')`);
+  eq(freeLeft(U.a, 'team_apply'), 0, '무료 두 번을 다 썼다(쓰인 것은 되살아나지 않는다)');
+  const h4 = su(`select public.ticket_hold('${U.a}', 'team_apply', 4, 't', 1)`).out;
+  val(su(`select (free_week is null)::text || '/' || d_free::text || '/' || d_paid::text from public.ticket_holds where id = ${h4}`), 'true/4/0', '무료 횟수가 없으면 토큰을 맡긴다 — 받은 것부터');
+  val(as(U.a, `select free::text || '/' || (public.wallet_me() ->> 'held_tokens') from public.wallets`), '16/4', '… 맡긴 만큼 잔액에서 빠지고 지갑에 「맡겨 둔 토큰」으로 보인다');
+  bad(su(`select public.ticket_hold('${U.a}', 'team_apply', 99, 't', 2)`), /no_tokens/, '모자라면 no_tokens');
   val(as(U.a, `select free from public.wallets`), 16, '… 실패하면 아무것도 안 나간다');
-  bad(as(U.a, `select public.ticket_buy('없는것', 1)`), /bad_kind/, '없는 티켓');
-  good(as(U.a, `select public.wallet_claim_weekly()`), '이번 주 무료 티켓');
-  bad(as(U.a, `select public.wallet_claim_weekly()`), /already_claimed/, '… 한 주에 한 번');
-  val(as(U.a, `select string_agg(kind || '=' || count, ',' order by kind) from public.tickets`), 'gating_join=1,gating_open=1,team_apply=4,team_scout=1', '… 종류마다 정해진 장수');
+  bad(su(`select public.ticket_hold('${U.a}', '없는것', 1, 't', 2)`), /bad_kind/, '없는 종류');
+  su(`select public.ticket_settle(${h4}, 'returned')`);
+  val(as(U.a, `select free from public.wallets`), 20, '🔴 돌아오면 맡길 때 나간 그대로 돌아온다');
+  val(as(U.a, `select string_agg(reason || ':' || (d_paid + d_free)::text, ',' order by id) from public.token_ledger where reason like 'hold:%' or reason like 'release:%'`),
+    'hold:team_apply:-4,release:team_apply:4', '… 장부에 맡김·돌아옴이 한 줄씩 남는다');
+  su(`select public.ticket_settle(${h4}, 'returned')`);
+  val(as(U.a, `select free from public.wallets`), 20, '… 두 번 돌려주지 않는다');
+  su(`select public.ticket_settle(public.ticket_hold('${U.a}', 'team_apply', 4, 't', 1), 'consumed')`);
+  val(as(U.a, `select free from public.wallets`), 16, '쓰인 값은 돌아오지 않는다(사라진다)');
   /* 로그인만 한 계정(E) — 첫 로그인 적립으로 신청 준비를 몇 번 쓴다 */
   val(as(U.e, `select public.token_unlock('apply.prep', 'sch-9')`), 't', '🔴 학교 확인 전 계정도 첫 로그인 적립으로 공고 신청 준비 값을 낸다');
   val(as(U.e, `select free from public.wallets`), 4, '… 5 를 받고 1 을 썼다');
   bad(as(U.e, `select public.token_unlock('essay.draft', 'sch-9')`), /no_tokens/, '🔴 … 그 적립으로는 AI 초안(돈 드는 기능)을 못 쓴다');
   val(su(`select (select tokens from public.earn_rules where key = 'welcome') < (select tokens from public.token_prices where key = 'essay.draft')`), 't', '🔴 첫 로그인 적립 < AI 초안 값');
-  bad(as(U.e, `select public.ticket_buy('team_apply', 1)`), /not_verified/, '… 티켓은 학교 확인 뒤에만 산다');
   su(`insert into public.token_ledger (user_id, d_free, reason, idem) values ('${U.a}', 0, 'earn:welcome', 'earn:welcome:${U.a}:once')`);   // A 는 이미 받은 것으로 둔다(아래 숫자를 단순하게)
   good(as(U.a, `select public.token_unlock('apply.prep', 'sch-1')`), '공고 신청 준비 값을 낸다');
   val(as(U.a, `select public.token_unlock('apply.prep', 'sch-1')`), 'f', '… 같은 공고에 두 번 받지 않는다');
@@ -258,13 +288,17 @@ console.log('\n[3] 지갑 — 장부 · 티켓 · 결제 · 적립 심사');
   val(svc(`select public.order_paid('${oid}', 'pay-1', 3000)`), 'paid', '서버가 결제를 확정한다');
   val(svc(`select public.order_paid('${oid}', 'pay-1', 3000)`), 'already', '… 두 번 와도');
   val(as(U.a, `select paid || '/' || free from public.wallets`), '30/15', '… 한 번만 적립된다(산 것 30)');
-  good(as(U.a, `select public.ticket_buy('gating_join', 4)`), '티켓 4장(20토큰) — 받은 것 15 를 먼저 쓰고 산 것 5');
+  const h6 = su(`select public.ticket_hold('${U.a}', 'team_apply', 20, 't', 3)`).out;
+  val(su(`select d_free::text || '/' || d_paid::text from public.ticket_holds where id = ${h6}`), '15/5', '값 20 을 맡긴다 — 받은 것 15 를 먼저 쓰고 산 것 5');
+  val(svc(`select public.order_refund('${oid}')`), 'used', '🔴 산 토큰이 맡겨져 있는 동안에는 환불되지 않는다(맡긴 채 환불받고 돌려받는 길이 없다)');
+  su(`select public.ticket_settle(${h6}, 'consumed')`);
   val(as(U.a, `select paid || '/' || free from public.wallets`), '25/0', '… 받은 것부터 나간다');
   val(svc(`select public.order_refund('${oid}')`), 'used', '쓴 뒤에는 환불되지 않는다');
   const oid3 = as(U.a, `select public.order_create('pack_s') ->> 'order_id'`).out;
   svc(`select public.order_paid('${oid3}', 'pay-3', 3000)`);
   val(svc(`select public.order_refund('${oid3}')`), 'refunded', '그대로 남아 있으면 환불된다');
   val(as(U.a, `select paid from public.wallets`), 25, '… 산 것이 그만큼 줄었다');
+  resetFree(U.a);   // 아래 절들이 A 의 이번 주 무료 횟수를 처음부터 쓴다
   /* 적립 심사 */
   bad(as(U.b, `select public.claim_submit('win_proof', 'act-1', '공모전 대상', null, null)`), /need_file/, '합격 증빙은 사진이 있어야 한다');
   good(as(U.b, `select public.claim_submit('win_proof', 'act-1', '공모전 대상', '수상했어요', 'claims/${U.b}/w.jpg')`), '합격 증빙을 낸다');
@@ -443,28 +477,35 @@ console.log('\n[4] 커뮤니티 — 게시판 · 글 · 댓글');
 /* ============================================================ */
 console.log('\n[5] 팀 빌딩 — 모집 · 지원 · 영입 · 팀 방');
 {
-  bad(as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '팀원', '카톡 open.kakao.com/x', '{기획}', 2, false, 30)`), /contact/, '모집 글에 오픈채팅 주소는 못 적는다');
-  bad(as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '팀원', '자료 https://x.y', '{기획}', 2, false, 30)`), /contact/, '… 링크도 못 적는다');
-  const tp = as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '디자이너 구해요', '기획 둘이 있어요', '{디자인,개발}', 2, false, 30)`).out;
-  ok(/^\d+$/.test(tp), '모집 글을 쓴다', tp);
+  bad(as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '팀원', '카톡 open.kakao.com/x', '{기획}', 2, false, 30, 2)`), /contact/, '모집 글에 오픈채팅 주소는 못 적는다');
+  bad(as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '팀원', '자료 https://x.y', '{기획}', 2, false, 30, 2)`), /contact/, '… 링크도 못 적는다');
+  bad(as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '팀원', '기획 둘', '{기획}', 2, false, 30, 21)`), /bad_price/, '🔴 지원 값은 정해진 위(price.max)를 넘지 못한다');
+  bad(as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '팀원', '기획 둘', '{기획}', 2, false, 30, -1)`), /bad_price/, '… 0 아래도 안 된다');
+  bad(as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '팀원', '기획 둘', '{기획}', 2, false, 30, null)`), /bad_price/, '… 값을 안 정하고는 못 올린다');
+  const tp = as(U.b, `select public.team_post_create('act-9', '○○ 공모전', '디자이너 구해요', '기획 둘이 있어요', '{디자인,개발}', 2, false, 30, 3)`).out;
+  ok(/^\d+$/.test(tp), '모집 글을 쓴다(지원 값 3 — 팀장이 정했다)', tp);
+  val(as(U.c, `select price from public.team_posts_v where id = ${tp}`), 3, '🔴 그 글의 값이 올린 사람이 정한 그대로 보인다');
   val(as(U.c, `select posts from public.team_post_counts_v where activity_id = 'act-9'`), 1, '🔴 공고마다 모집 글 수가 나온다(공고 카드에 쓴다)');
   val(as(U.e, `select title from public.team_posts_v where id = ${tp}`), '디자이너 구해요', '로그인만 한 계정도 모집 글은 읽는다');
   bad(as(U.e, `select public.team_apply(${tp}, '저요')`), /not_verified/, '… 지원은 학교 확인 뒤');
   bad(as(U.b, `select public.team_apply(${tp}, '내 글')`), /own_target/, '내 글에는 지원 못 한다');
-  bad(as(U.c, `select public.team_apply(${tp}, '디자인 가능해요')`), /no_ticket/, '🔴 지원권이 없으면 지원 못 한다');
-  good(as(U.c, `select public.ticket_buy('team_apply', 2)`), 'C 가 지원권 2장을 산다');
+  resetFree(U.c, 'team_apply');
+  const c0 = tok(U.c);
   const of1 = as(U.c, `select public.team_apply(${tp}, '디자인 가능해요')`).out;
-  val(as(U.c, `select count || '/' || (select count(*) from public.ticket_holds where status = 'held') from public.tickets where kind = 'team_apply'`), '1/1', '지원하면 티켓 한 장이 맡겨진다');
+  eq([freeLeft(U.c, 'team_apply'), tok(U.c), su(`select count(*) from public.ticket_holds where user_id = '${U.c}' and status = 'held'`).out], [1, c0, '1'],
+    '지원하면 이번 주 무료 한 번이 맡겨진다(토큰은 그대로)');
+  val(as(U.c, `select held_tokens::text || '/' || held_free::text from public.team_offers_v where id = ${of1}`), '0/true', '보낸 사람에게 무엇을 맡겼는지 보인다');
+  val(as(U.b, `select coalesce(held_tokens::text, '-') || '/' || coalesce(held_free::text, '-') from public.team_offers_v where id = ${of1}`), '-/-', '🔴 받은 쪽에는 상대가 무엇을 맡겼는지 나가지 않는다');
   bad(as(U.c, `select public.team_apply(${tp}, '또')`), /offer_exists/, '같은 글에 두 번 못 낸다');
   val(as(U.b, `select incoming || '/' || other_nickname || '/' || other_school from public.team_offers_v where id = ${of1}`), 'true/다온/서울대학교', '팀장에게 지원자가 보인다');
   val(as(U.a, `select count(*) from public.team_offers_v`), 0, '🔴 남의 지원은 안 보인다');
   bad(as(U.c, `select public.team_offer_answer(${of1}, true)`), /not_found/, '보낸 사람이 스스로 수락 못 한다');
   good(as(U.b, `select public.team_offer_answer(${of1}, false)`), '팀장이 거절한다');
-  val(as(U.c, `select count || '/' || (select count(*) from public.ticket_holds where status = 'returned') from public.tickets where kind = 'team_apply'`), '2/1', '🔴 거절되면 티켓이 돌아온다');
+  eq([freeLeft(U.c, 'team_apply'), su(`select count(*) from public.ticket_holds where user_id = '${U.c}' and status = 'returned'`).out], [2, '1'], '🔴 거절되면 맡긴 것이 돌아온다');
   const of2 = as(U.c, `select public.team_apply(${tp}, '다시 지원합니다')`).out;
   const room = as(U.b, `select public.team_offer_answer(${of2}, true)`).out;
   ok(/^\d+$/.test(room), '수락하면 팀 방 번호가 나온다', room);
-  val(as(U.c, `select count || '/' || (select count(*) from public.ticket_holds where status = 'consumed') from public.tickets where kind = 'team_apply'`), '1/1', '🔴 수락되면 티켓이 쓰인다');
+  eq([freeLeft(U.c, 'team_apply'), su(`select count(*) from public.ticket_holds where user_id = '${U.c}' and status = 'consumed'`).out], [1, '1'], '🔴 수락되면 맡긴 것이 쓰인다');
   val(as(U.c, `select room_id || '/' || my_offer || '/' || joined from public.team_posts_v where id = ${tp}`), `${room}/accepted/1`, '지원자에게 방이 열린다');
   /* 팀 방 */
   good(as(U.c, `select public.room_send(${room}, '안녕하세요')`), '방에서 말한다');
@@ -478,38 +519,57 @@ console.log('\n[5] 팀 빌딩 — 모집 · 지원 · 영입 · 팀 방');
   bad(as(U.a, `select count(*) from public.room_messages`), /permission denied/, '대화 표는 학생이 직접 못 읽는다');
   val(as(U.c, `select string_agg(nickname || ':' || me, ',' order by no) from public.room_members_v where room_id = ${room}`), '나래:false,다온:true', '구성원은 자리 번호·닉네임으로만 보인다');
   /* 영입 */
-  good(as(U.a, `select public.team_card_save('{개발}', 'React · Figma', '프론트 개발 2년', true)`), '「팀 구해요」 카드를 연다');
-  bad(as(U.a, `select public.team_card_save('{개발}', '카톡 kakao.com/x', null, true)`), /contact/, '카드에 연락처는 못 적는다');
-  val(as(U.b, `select nickname || '/' || wins from public.team_cards_v where not mine`), '가람이/0', '팀장이 카드를 본다');
+  good(as(U.a, `select public.team_card_save('{개발}', 'React · Figma', '프론트 개발 2년', true, 3)`), '「팀 구해요」 카드를 연다(나에게 영입 제안을 보내는 값 3 — 카드 주인이 정한다)');
+  bad(as(U.a, `select public.team_card_save('{개발}', 'React', null, true, 21)`), /bad_price/, '카드의 값도 정해진 위를 넘지 못한다');
+  bad(as(U.a, `select public.team_card_save('{개발}', '카톡 kakao.com/x', null, true, 3)`), /contact/, '카드에 연락처는 못 적는다');
+  val(as(U.b, `select nickname || '/' || wins || '/' || price from public.team_cards_v where not mine`), '가람이/0/3', '팀장이 카드와 그 값을 본다');
   val(as(U.e, `select count(*) from public.team_cards_v`), 0, '학교 확인 전 계정은 카드를 못 본다');
   const cardA = as(U.b, `select id from public.team_cards_v where nickname = '가람이'`).out;
   bad(as(U.c, `select public.team_scout(${tp}, ${cardA}, '같이 해요')`), /post_closed/, '남의 모집 글로는 영입 못 한다');
-  bad(as(U.b, `select public.team_scout(${tp}, ${cardA}, '개발 맡아 주세요')`), /no_ticket/, '🔴 영입권이 없으면 영입 못 한다');
-  good(as(U.b, `select public.wallet_claim_weekly()`), 'B 가 이번 주 무료 티켓을 받는다');
+  /* 무료 횟수도 토큰도 없으면 못 보낸다 → 토큰이 있으면 카드 주인이 정한 값만큼 맡긴다 */
+  useUpFree(U.b, 'team_scout');
+  const bKeep = su(`select paid::text || ',' || free::text from public.wallets where user_id = '${U.b}'`).out.split(',').map(Number);
+  su(`update public.wallets set paid = 0, free = 2 where user_id = '${U.b}'`);
+  bad(as(U.b, `select public.team_scout(${tp}, ${cardA}, '개발 맡아 주세요')`), /no_tokens/, '🔴 값(3)만큼 토큰이 없으면 영입 제안을 못 보낸다');
+  val(su(`select count(*) from public.team_offers where kind = 'scout'`), 0, '… 실패하면 제안도 안 남는다');
+  su(`update public.wallets set paid = ${bKeep[0]}, free = ${bKeep[1]} where user_id = '${U.b}'`);
+  const b0 = tok(U.b), a0 = tok(U.a);
   const of3 = as(U.b, `select public.team_scout(${tp}, ${cardA}, '개발 맡아 주세요')`).out;
-  val(as(U.b, `select count from public.tickets where kind = 'team_scout'`), 0, '영입권 한 장이 맡겨진다(무료로 받은 1장)');
+  eq([tok(U.b), as(U.b, `select held_tokens::text || '/' || held_free::text from public.team_offers_v where id = ${of3}`).out], [b0 - 3, '3/false'], '🔴 카드 주인이 정한 값(3)만큼 토큰이 맡겨진다');
   val(as(U.a, `select kind || '/' || incoming || '/' || other_nickname from public.team_offers_v where id = ${of3}`), 'scout/true/나래', '받은 사람에게 제안이 보인다');
   good(as(U.a, `select public.team_offer_answer(${of3}, true)`), '받은 사람이 수락한다');
+  eq([tok(U.b), tok(U.a)], [b0 - 3, a0], '🔴 쓰인 값은 사라진다 — 값을 정한 사람(카드 주인)에게 가지 않는다');
   val(as(U.a, `select count(*) from public.room_messages_v where room_id = ${room}`), 2, '… 이제 팀 방을 읽는다');
   val(as(U.b, `select status || '/' || joined from public.team_posts_v where id = ${tp}`), 'closed/2', '🔴 정원이 차면 글이 마감된다');
   /* 무응답 → 반환 */
-  const tp2 = as(U.b, `select public.team_post_create(null, null, '스터디 팀', '같이 준비해요', '{}', 3, true, 30)`).out;
+  const tp2 = as(U.b, `select public.team_post_create(null, null, '스터디 팀', '같이 준비해요', '{}', 3, true, 30, 2)`).out;
   val(as(U.c, `select count(*) from public.team_posts_v where id = ${tp2}`), 0, "'우리 학교만' 모집 글은 다른 학교에 안 보인다");
   bad(as(U.c, `select public.team_apply(${tp2}, '저요')`), /other_school/, '… 지원도 안 된다');
   good(as(U.a, `select public.team_apply(${tp2}, '저요')`), 'A 가 지원한다');
   su(`update public.team_offers set expires_at = now() - interval '1 hour' where post_id = ${tp2}`);
   bad(as(U.a, `select public.team_run_expiry()`), /permission denied/, '만료 정리는 서버만');
   val(svc(`select public.team_run_expiry()`), 1, '72시간 무응답이면 만료된다');
-  val(as(U.a, `select count from public.tickets where kind = 'team_apply'`), 4, '🔴 … 티켓이 돌아온다');
+  eq(freeLeft(U.a, 'team_apply'), 2, '🔴 … 맡긴 것이 돌아온다');
   good(as(U.a, `select public.team_apply(${tp2}, '다시')`), '다시 지원');
   su(`update public.team_offers set expires_at = now() - interval '1 hour' where post_id = ${tp2} and status = 'waiting'`);
   const lateOffer = su(`select id from public.team_offers where post_id = ${tp2} and status = 'waiting'`).out;
   val(as(U.b, `select public.team_offer_answer(${lateOffer}, true)`), -1, '기한이 지난 신청에 답하면 오류 대신 -1 이 온다');
-  val(su(`select (select status from public.team_offers where post_id = ${tp2} order by id desc limit 1) || '/' || (select count from public.tickets where user_id = '${U.a}' and kind = 'team_apply')`),
-    'expired/4', '🔴 … 그 자리에서 만료로 적히고 티켓이 돌아온다(오류를 내면 그 처리가 함께 되돌려졌다 — 리뷰 15번)');
+  eq([su(`select status from public.team_offers where post_id = ${tp2} order by id desc limit 1`).out, freeLeft(U.a, 'team_apply')],
+    ['expired', 2], '🔴 … 그 자리에서 만료로 적히고 맡긴 것이 돌아온다(오류를 내면 그 처리가 함께 되돌려졌다 — 리뷰 15번)');
   good(as(U.a, `select public.team_apply(${tp2}, '세 번째')`), '또 지원');
+  /* 토큰으로 낸 지원도 글이 닫히면 돌아온다 · 값이 0 인 글은 맡기는 것 없이 지원한다 */
+  useUpFree(U.a, 'team_apply');
+  good(as(U.a, `select public.team_offer_cancel((select id from public.team_offers_v where post_id = ${tp2} and status = 'waiting'))`), '(무료로 낸 지원을 거두고)');
+  useUpFree(U.a, 'team_apply');
+  const a1 = tok(U.a);
+  good(as(U.a, `select public.team_apply(${tp2}, '토큰으로')`), '무료 횟수가 없을 때 지원한다');
+  eq(tok(U.a), a1 - 2, '… 그 글의 값(2)만큼 토큰이 맡겨진다');
   good(as(U.b, `select public.team_post_close(${tp2})`), '팀장이 글을 닫으면');
-  val(as(U.a, `select count from public.tickets where kind = 'team_apply'`), 4, '… 기다리던 지원의 티켓이 돌아온다');
+  eq(tok(U.a), a1, '🔴 … 기다리던 지원의 토큰이 돌아온다');
+  const tp0 = as(U.b, `select public.team_post_create(null, null, '값 없는 팀', '누구나', '{}', 2, false, 30, 0)`).out;
+  good(as(U.c, `select public.team_apply(${tp0}, '저요')`), '값이 0 인 글에 지원한다');
+  val(su(`select coalesce(hold_id::text, 'null') from public.team_offers where post_id = ${tp0}`), 'null', '… 맡기는 것이 없다(무료 횟수도 줄지 않는다)');
+  resetFree(U.a);
   good(as(U.c, `select public.room_leave(${room})`), '방에서 나간다');
   val(as(U.c, `select count(*) from public.rooms_v`), 0, '… 목록에서 사라진다');
   good(as(U.a, `select public.report_create('message', (select min(id) from public.room_messages_v where room_id = ${room} and not mine), '욕설·비방', null)`), '대화도 신고할 수 있다');
@@ -537,15 +597,18 @@ console.log('\n[6] 과팅 · 학팅');
   good(as(U.e, `select public.gating_profile_save('여', 24, null, '{}', null)`), 'E 프로필');
   good(as(U.f, `select public.gating_profile_save('여', 25, null, '{}', null)`), 'F 프로필');
   val(as(U.a, `select public.gating_me() ->> 'photo_status'`), 'pending', '사진은 운영자 확인을 기다린다');
-  /* 글 열기 — 개설권 */
-  su(`update public.tickets set count = 0 where user_id = '${U.g}'`);
-  bad(as(U.g, `select public.gating_post_create('hakting', 2, false, 'any', null, '2:2 학팅 해요')`), /no_ticket/, '🔴 개설권이 없으면 글을 못 연다');
+  /* 글 열기 — 여는 값은 서버가 정한다(5) · 참가 값은 주선자가 정한다 */
+  useUpFree(U.g, 'gating_open');
+  su(`update public.wallets set paid = 0, free = 4 where user_id = '${U.g}'`);
+  bad(as(U.g, `select public.gating_post_create('hakting', 2, false, 'any', null, '2:2 학팅 해요', 3)`), /no_tokens/, '🔴 무료 횟수도 여는 값(5)만큼의 토큰도 없으면 글을 못 연다');
   val(su(`select count(*) from public.gating_posts`), 0, '… 실패하면 글도 안 남는다');
-  bad(as(U.a, `select public.gating_post_create('hakting', 2, true, 'weekend_eve', '홍대', '카톡 open.kakao.com/x')`), /contact/, '글에 오픈채팅 주소는 못 적는다');
-  const gp = as(U.a, `select public.gating_post_create('hakting', 2, true, 'weekend_eve', '홍대', '2:2 학팅 구해요')`).out;
-  ok(/^\d+$/.test(gp), 'A 가 2:2 학팅 글을 연다', gp);
-  val(as(U.a, `select count from public.tickets where kind = 'gating_open'`), 0, '… 개설권이 맡겨진다');
-  bad(as(U.a, `select public.gating_post_create('gwating', 3, false, 'any', null, '또')`), /rate:gating_posts/, '열린 글은 하나만');
+  bad(as(U.a, `select public.gating_post_create('hakting', 2, true, 'weekend_eve', '홍대', '2:2 학팅 구해요', 21)`), /bad_price/, '🔴 참가 값은 정해진 위를 넘지 못한다');
+  bad(as(U.a, `select public.gating_post_create('hakting', 2, true, 'weekend_eve', '홍대', '카톡 open.kakao.com/x', 4)`), /contact/, '글에 오픈채팅 주소는 못 적는다');
+  const gp = as(U.a, `select public.gating_post_create('hakting', 2, true, 'weekend_eve', '홍대', '2:2 학팅 구해요', 4)`).out;
+  ok(/^\d+$/.test(gp), 'A 가 2:2 학팅 글을 연다(참가 값 4 — 주선자가 정했다)', gp);
+  eq(freeLeft(U.a, 'gating_open'), 0, '… 여는 값이 맡겨진다(이번 주 무료 한 번)');
+  val(as(U.c, `select price from public.gating_posts_v where id = ${gp}`), 4, '🔴 참가 값이 주선자가 정한 그대로 보인다');
+  bad(as(U.a, `select public.gating_post_create('gwating', 3, false, 'any', null, '또', 0)`), /rate:gating_posts/, '열린 글은 하나만');
   val(as(U.c, `select host_joined || ':' || guest_joined || '/' || size from public.gating_posts_v where id = ${gp}`), '1:0/2', '상대에게 자리 현황이 보인다');
   val(as(U.d, `select count(*) from public.gating_posts_v`), 0, '🔴 성인 확인·과팅 프로필이 없는 회원에게는 안 보인다');
   /* 초대 — 같은 팀 친구 */
@@ -561,14 +624,22 @@ console.log('\n[6] 과팅 · 학팅');
   /* 신청 — 참가권 */
   bad(as(U.b, `select public.gating_apply(${gp}, 'guest')`), /same_school/, '학팅 — 같은 학교는 상대 팀에 못 앉는다');
   bad(as(U.h, `select public.gating_apply(${gp}, 'guest')`), /side_gender/, '같은 성별은 상대 팀에 못 앉는다');
-  su(`update public.tickets set count = 0 where user_id = '${U.c}' and kind = 'gating_join'`);
-  bad(as(U.c, `select public.gating_apply(${gp}, 'guest')`), /no_ticket/, '🔴 참가권이 없으면 신청 못 한다');
-  for (const k of ['c', 'e', 'f', 'h']) su(`insert into public.tickets (user_id, kind, count) values ('${U[k]}', 'gating_join', 1) on conflict (user_id, kind) do update set count = 1`);
+  useUpFree(U.c, 'gating_join');
+  const cKeep = su(`select paid::text || ',' || free::text from public.wallets where user_id = '${U.c}'`).out.split(',').map(Number);
+  su(`update public.wallets set paid = 0, free = 3 where user_id = '${U.c}'`);
+  bad(as(U.c, `select public.gating_apply(${gp}, 'guest')`), /no_tokens/, '🔴 무료 횟수도 참가 값(4)만큼의 토큰도 없으면 신청 못 한다');
+  su(`update public.wallets set paid = ${cKeep[0]}, free = ${cKeep[1]} where user_id = '${U.c}'`);
+  for (const k of ['c', 'f', 'h']) resetFree(U[k], 'gating_join');
+  /* E 는 무료 횟수가 없어 토큰(4)으로 낸다 — 못 앉으면 그대로 돌아와야 한다 */
+  useUpFree(U.e, 'gating_join');
+  su(`insert into public.wallets (user_id, free) values ('${U.e}', 10) on conflict (user_id) do update set free = greatest(public.wallets.free, 10)`);
+  const e0 = tok(U.e), aTok = tok(U.a);
   const sC = as(U.c, `select public.gating_apply(${gp}, 'guest')`).out;
   const sE = as(U.e, `select public.gating_apply(${gp}, 'guest')`).out;
   const sF = as(U.f, `select public.gating_apply(${gp}, 'guest')`).out;
   const sH = as(U.h, `select public.gating_apply(${gp}, 'host')`).out;
-  ok([sC, sE, sF, sH].every((x) => /^\d+$/.test(x)), '상대 팀 셋 · 같은 팀 하나가 신청한다(참가권을 맡긴다)', [sC, sE, sF, sH]);
+  ok([sC, sE, sF, sH].every((x) => /^\d+$/.test(x)), '상대 팀 셋 · 같은 팀 하나가 신청한다(참가 값을 맡긴다)', [sC, sE, sF, sH]);
+  eq([tok(U.e), freeLeft(U.c, 'gating_join')], [e0 - 4, 0], '… E 는 토큰 4 를, C 는 이번 주 무료 한 번을 맡겼다');
   val(as(U.a, `select waiting from public.gating_posts_v where id = ${gp}`), 4, '주선자에게 기다리는 신청 수가 보인다');
   val(as(U.e, `select count(*) from public.gating_seats_v where post_id = ${gp} and status = 'applied'`), 1, '🔴 신청은 주선자와 본인에게만 보인다');
   bad(as(U.c, `select public.gating_seat_answer(${sC}, true)`), /not_author/, '신청한 사람이 스스로 못 앉는다');
@@ -600,51 +671,51 @@ console.log('\n[6] 과팅 · 학팅');
   val(as(U.c, `select string_agg(nickname || ':' || side, ',' order by no) from public.room_members_v where room_id = ${groom}`),
     '가람이:host,사랑:host,다온:guest,바다:guest', '… 어느 팀인지 함께 보인다');
   val(su(`select string_agg(status, ',' order by id) from public.ticket_holds where ref_type = 'gating_post' and ref_id = ${gp}`),
-    'consumed,consumed,returned,consumed,returned', '🔴 앉은 사람의 티켓은 쓰이고(개설 1 · 참가 2) 못 앉은 신청은 돌아온다');
-  val(as(U.e, `select count from public.tickets where kind = 'gating_join'`), 1, '… 못 앉은 E 의 참가권이 돌아왔다');
+    'consumed,consumed,returned,consumed,returned', '🔴 앉은 사람이 맡긴 값은 쓰이고(열기 1 · 참가 2) 못 앉은 신청은 돌아온다');
+  eq([tok(U.e), tok(U.a)], [e0, aTok], '🔴 … 못 앉은 E 의 토큰이 그대로 돌아왔고 · 쓰인 값은 주선자(A)에게 가지 않았다');
   val(as(U.e, `select count(*) from public.gating_posts_v where id = ${gp}`), 0, '성사된 글은 앉지 않은 사람에게 더 안 보인다');
   val(as(U.f, `select opened || '/' || intro from public.gating_seats_v where post_id = ${gp} and nickname = '사랑'`), 'true/운동 좋아해요', '함께 앉은 사람끼리는 소개가 그냥 보인다');
   good(as(U.f, `select public.room_send(${groom}, '안녕하세요')`), '방에서 말한다');
   bad(as(U.e, `select public.room_send(${groom}, '끼어들기')`), /not_member/, '못 앉은 사람은 방에 못 들어온다');
   bad(as(U.c, `select public.gating_seat_leave(${sC})`), /post_closed/, '성사된 뒤에는 자리를 못 물린다');
   /* 과팅(학과 단위) — 같은 학교 다른 학과는 된다 · 닫으면 전부 돌아온다 */
-  su(`insert into public.tickets (user_id, kind, count) values ('${U.h}', 'gating_open', 1) on conflict (user_id, kind) do update set count = 1`);
-  const gp2 = as(U.h, `select public.gating_post_create('gwating', 3, false, 'any', null, '3:3 과팅')`).out;
+  resetFree(U.h, 'gating_open');
+  const gp2 = as(U.h, `select public.gating_post_create('gwating', 3, false, 'any', null, '3:3 과팅', 5)`).out;
   bad(as(U.b, `select public.gating_apply(${gp2}, 'host')`), /mates_closed/, '같은 팀 자리를 안 연 글에는 팀원으로 신청 못 한다');
-  su(`update public.tickets set count = 1 where user_id = '${U.b}' and kind = 'gating_join'`);
+  resetFree(U.b, 'gating_join');
   const rB = as(U.b, `select public.gating_apply(${gp2}, 'guest')`);
   const sB = rB.out;
   ok(/^\d+$/.test(sB), '과팅 — 같은 학교라도 학과가 다르면 상대 팀에 신청된다', rB.err || sB);
   good(as(U.b, `select public.gating_seat_leave(${sB})`), '성사 전에는 자리를 물릴 수 있다');
-  val(as(U.b, `select count from public.tickets where kind = 'gating_join'`), 1, '… 참가권이 돌아온다');
+  eq(freeLeft(U.b, 'gating_join'), 1, '… 맡긴 것이 돌아온다');
   good(as(U.b, `select public.gating_apply(${gp2}, 'guest')`), '다시 신청');
   bad(as(U.b, `select public.gating_post_close(${gp2})`), /not_found/, '남의 글은 못 닫는다');
   good(as(U.h, `select public.gating_post_close(${gp2})`), '주선자가 글을 닫으면');
-  val(as(U.h, `select count from public.tickets where kind = 'gating_open'`), 1, '🔴 … 개설권이 돌아온다');
-  val(as(U.b, `select count from public.tickets where kind = 'gating_join'`), 1, '🔴 … 기다리던 참가권도 돌아온다');
+  eq(freeLeft(U.h, 'gating_open'), 1, '🔴 … 여는 값이 돌아온다');
+  eq(freeLeft(U.b, 'gating_join'), 1, '🔴 … 기다리던 참가 값도 돌아온다');
   /* 기한 만료 */
-  const gp3 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅')`).out;
+  const gp3 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅', 5)`).out;
   su(`update public.gating_posts set expires_at = now() - interval '1 hour' where id = ${gp3}`);
   good(svc(`select public.gating_run_expiry()`), '만료 정리(서버)');
-  val(as(U.h, `select count from public.tickets where kind = 'gating_open'`), 1, '… 기한이 지난 글의 개설권이 돌아온다');
+  eq(freeLeft(U.h, 'gating_open'), 1, '… 기한이 지난 글의 여는 값이 돌아온다');
   /* 리뷰 3번 — 신고로 내려간 글에 맡긴 티켓이 묶이지 않는다 */
   {
     const hide = (post) => ['e', 'f', 'g'].map((k) => as(U[k], `select public.report_create('gating_post', ${post}, '기타', null)`).ok);
-    const g4 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅 다시')`).out;
+    const g4 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅 다시', 5)`).out;
     const s4 = as(U.b, `select public.gating_apply(${g4}, 'guest')`).out;
     { const did = hide(g4); ok(did.every(Boolean), '세 사람이 과팅 글을 신고한다', did); }
     val(su(`select status from public.gating_posts where id = ${g4}`), 'hidden', '… 글이 내려간다');
     good(as(U.b, `select public.gating_seat_leave(${s4})`), '🔴 내려간 글에서도 자리를 물릴 수 있다');
-    val(as(U.b, `select count from public.tickets where kind = 'gating_join'`), 1, '… 참가권이 돌아온다');
+    eq(freeLeft(U.b, 'gating_join'), 1, '… 참가 값이 돌아온다');
     good(as(U.h, `select public.gating_post_close(${g4})`), '🔴 주선자는 내려간 글을 닫을 수 있다');
-    val(as(U.h, `select count from public.tickets where kind = 'gating_open'`), 1, '… 개설권이 돌아온다');
-    const g5 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅 또')`).out;
+    eq(freeLeft(U.h, 'gating_open'), 1, '… 여는 값이 돌아온다');
+    const g5 = as(U.h, `select public.gating_post_create('gwating', 2, false, 'any', null, '2:2 과팅 또', 5)`).out;
     as(U.b, `select public.gating_apply(${g5}, 'guest')`);
     hide(g5);
     good(svc(`select public.mod_resolve((select min(id) from public.member_reports where target_type = 'gating_post' and target_id = ${g5}), 'hide')`), '운영자가 그 글을 내린 채로 처리하면');
-    val(su(`select (select count from public.tickets where user_id = '${U.h}' and kind = 'gating_open') || '/' || (select count from public.tickets where user_id = '${U.b}' and kind = 'gating_join')
-      || '/' || (select count(*) from public.ticket_holds where ref_type = 'gating_post' and ref_id = ${g5} and status = 'held')
-      || '/' || (select count(*) from public.gating_seats where post_id = ${g5} and status in ('joined', 'applied', 'invited'))`), '1/1/0/0',
+    eq([freeLeft(U.h, 'gating_open'), freeLeft(U.b, 'gating_join'),
+      su(`select count(*) from public.ticket_holds where ref_type = 'gating_post' and ref_id = ${g5} and status = 'held'`).out,
+      su(`select count(*) from public.gating_seats where post_id = ${g5} and status in ('joined', 'applied', 'invited')`).out], [1, 1, '0', '0'],
       '🔴 … 맡긴 티켓이 전부 돌아오고 자리도 비워진다(전에는 영영 묶였다 — 리뷰 3번)');
   }
   /* 자동 매칭 */
