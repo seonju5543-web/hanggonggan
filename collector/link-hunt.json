@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": {
   "r:auto-082f26ec8898eab98ceca780": {
    "attempts": 0,
@@ -369,14 +369,13 @@
    "resolvedUrl": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MDElMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D"
   },
   "n:https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1&pageIndex=2#n-%5B%EA%B5%AD%EA%B0%80%2F%EC%8B%A0%EC%B2%AD%5D%20%E2%98%852027-1%ED%95%99%EA%B8%B0%20%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88%201%EC%B0%A8%20..": {
-   "attempts": 4,
+   "attempts": 0,
    "title": "[국가/신청] ★2027-1학기 국가장학금 1차 ..",
-   "lastTried": "2026-11-28",
-   "lastWhy": "목록에서 못 찾음",
+   "lastTried": "2026-12-05",
+   "lastWhy": "",
    "nextTryAt": "2026-12-05",
-   "status": "",
-   "likelyGone": true,
-   "escalated": true
+   "status": "resolved",
+   "resolvedUrl": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261118&brdSeq=2&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&"
   },
   "n:https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5#n-KC%EB%AF%B8%EB%9E%98%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8%20%EC%A0%9C10%EA%B8%B0(2027%ED%95%99%EB%85%84%EB%8F%84)%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EB%AA%A8%EC%A7%91%20%EC%95%88%EB%82%B4": {
    "attempts": 0,
@@ -397,9 +396,9 @@
   "n:https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5#n-%EC%82%AC%EB%9E%91%EC%9D%98%EC%97%B4%EB%A7%A4%202026%20%ED%95%98%EB%B0%98%EA%B8%B0%20%EC%82%AC%EB%9E%91%EB%82%98%EB%88%94%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0": {
    "attempts": 0,
    "title": "사랑의열매 2026 하반기 사랑나눔장학생 선발 공고",
-   "lastTried": "2026-12-04",
+   "lastTried": "2026-12-05",
    "lastWhy": "열기 실패: page.goto: Timeout 20000ms exceeded.",
-   "nextTryAt": "2026-12-05"
+   "nextTryAt": "2026-12-06"
   }
  }
 }
