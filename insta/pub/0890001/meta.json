@@ -1,0 +1,15 @@
+{
+ "code": "0890001",
+ "org": "백곡장학회",
+ "name": "장학생",
+ "due": "2026-12-11",
+ "school": null,
+ "tpl": "photo",
+ "tplNo": 1,
+ "seed": 1275917096,
+ "skin": "blue",
+ "font": null,
+ "cards": 5,
+ "at": "2026-12-05",
+ "dates": "absolute"
+}

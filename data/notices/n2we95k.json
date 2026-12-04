@@ -1,7 +1,21 @@
 {
  "school": "동국대학교 WISE캠퍼스",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "2026-2학기 미래인재장학 신청안내",
+   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/521462",
+   "attachments": [
+    {
+     "name": "미래인재장학+신청서 (1).hwp",
+     "url": "https://wise.dongguk.ac.kr/cmmn/fileDown.do?filename=%EB%AF%B8%EB%9E%98%EC%9D%B8%EC%9E%AC%EC%9E%A5%ED%95%99%2B%EC%8B%A0%EC%B2%AD%EC%84%9C%20(1).hwp&filepath=/files/article/servicenotice/521462/&filerealname=DBE4D0AFCE534CD2912CA1B938E98869.hwp"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026.12.04.(금 )~12.18.(금 ) 23:59 시 까지 나 . 경로 : ndrims [ 학생신청 ] 신청함 - [ 장학",
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-04"
+  },
   {
    "title": "2026-2학기 사회봉사활동 세부일정 안내 [졸업, 장학, 학점]",
    "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/521346",

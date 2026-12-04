@@ -1161,6 +1161,38 @@
      "2026년 (사)개벽장학회 상반기 장학생 선발 안내"
     ]
    }
+  },
+  {
+   "host": "재단법인 목양장학회",
+   "home": "http://kts.ac.kr",
+   "boardUrl": "https://www.kts.ac.kr/home/gonji/1954",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-04",
+    "signals": 6,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 02 — HOMEPAGE 고려신학대학원 홈페이지 Korea Theological Seminary 학교 소개 · 학사 안내 · 공지사항 대학원 홈페이지로 이동합니다. 홈페이지 바로가기 → › 행정 2027학년도 목양장학생 모집 안내 11.25 14",
+    "sample": [
+     "목양장학생모집공고_2027.pdf (65.0K)",
+     "2027학년도 목양장학생 모집 안내",
+     "2026학년도 2학기 재학생 한국장학재단 학자금 대출신청 안내"
+    ]
+   }
+  },
+  {
+   "host": "재단법인 박서보장학재단",
+   "home": "https://parkseoboscholarship.org",
+   "boardUrl": "https://parkseoboscholarship.org/26",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-04",
+    "signals": 8,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 모집요강 보러가기",
+    "sample": [
+     "2027년 1학기 장학생 선발 안내",
+     "2026년도 2학기 장학생 선발 결과 - 개별 메일로 안내",
+     "2026년 2학기 장학생 모집 공고"
+    ]
+   }
   }
  ],
  "_parked": "쓰지 않게 된 곳은 지우지 말고 여기로 옮긴다(schools.json 의 parked 와 같은 규칙). 되돌리려면 항목을 위 sources 로 옮기면 된다.",

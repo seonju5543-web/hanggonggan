@@ -578,6 +578,58 @@
      "why": "활동유형·선발 개요·선발 일정·지원 방법을 담은 선발 공고 포스터입니다."
     }
    ]
+  },
+  "act-07e2ffz": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-b42c7a58c02341ee",
+     "attach": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
+     "hash": "b42c7a58c02341ee",
+     "role": "content",
+     "formStart": "",
+     "why": "제17회 DB보험금융공모전의 응모대상·주제·일정·시상·접수방법을 담은 공모요강으로, 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "act-1fixowq": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-a2bbbc2200abacf9",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ]
+  },
+  "act-1e7hsre": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "text-36f010cf7120098d",
+     "attach": null,
+     "hash": "36f010cf7120098d",
+     "role": "content",
+     "formStart": "",
+     "why": "행사 일시·장소·세부 일정·참여 전문가·신청 방법을 담은 안내 포스터입니다."
+    }
+   ]
+  },
+  "act-0wxlizv": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "form-1b6abs-1.pdf",
+     "attach": "_JUIC Triangle 활성화를 위한 제12회 부강포럼 및 K-방산 항공우주연구소 개소 기념 세미나.pdf",
+     "hash": "1dac9785b10a8992",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나의 일시·주최·모시는 글·프로그램을 담은 행사 안내 자료로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ]
   }
  },
  "updatedAt": "2026-12-04"

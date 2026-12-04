@@ -1462,6 +1462,38 @@
    "fetched": true,
    "schematized": false,
    "lastTryAt": "2026-12-03"
+  },
+  {
+   "id": "auto-ervicenoticedetail521462",
+   "name": "2026-2학기 미래인재장학 신청안내",
+   "target": "2026-2학기 미래인재장학 신청안내",
+   "added": "2026-12-04",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-ent2431275715artclviewdo",
+   "name": "[공통][교외]2026년 하반기 사랑나눔장학생 모집 안내(~12/12)",
+   "target": "2026년 하반기 사랑나눔장학생 모집 안내(~12/12",
+   "added": "2026-12-04",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-kuk2351213877artclviewdo",
+   "name": "[교외][생활비] 2026학년도 하반기 사랑의열매-바로바로론 바로바로론 사랑나눔장학생 선발 안내(12. 9. ~ 12. 12.",
+   "target": "2026학년도 하반기 사랑의열매-바로바로론 바로바로론 ",
+   "added": "2026-12-04",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-2bnum57138cate0qidx57138",
+   "name": "2026-2학기 국가근로장학생 모집(교체)_(주)서울과학기술대학교기술지주",
+   "target": "2026-2학기 국가근로장학생 모집(교체)_(주)서울과",
+   "added": "2026-12-04",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }

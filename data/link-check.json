@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-03T12:23:17.756Z",
+ "updatedAt": "2026-12-04T10:52:23.722Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -81,13 +81,44 @@
   "https://www.sogang.ac.kr/ko/detail/551597?bbsConfigFk=141&namepage=ScholarshipNotice": {
    "v": "other",
    "at": "2026-11-30"
-  },
-  "https://www.yonsei.ac.kr/bbs/sc/58/944542/artclView.do": {
-   "v": "other",
-   "at": "2026-12-01"
   }
  },
  "fix": {
+  "id:kosaf-0715001": {
+   "url": "https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년 대한국토·도시계획학회 장학생 선발 안내(12/7(월)~27/1/22(금) 17:00)",
+   "round": "2027-01-22"
+  },
+  "id:kosaf-0715002": {
+   "url": "https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년 대한국토·도시계획학회 장학생 선발 안내(12/7(월)~27/1/22(금) 17:00)",
+   "round": "2027-01-22"
+  },
+  "id:kosaf-0715003": {
+   "url": "https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년 대한국토·도시계획학회 장학생 선발 안내(12/7(월)~27/1/22(금) 17:00)",
+   "round": "2027-01-22"
+  },
+  "id:kosaf-0715004": {
+   "url": "https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년 대한국토·도시계획학회 장학생 선발 안내(12/7(월)~27/1/22(금) 17:00)",
+   "round": "2027-01-22"
+  },
+  "id:kosaf-0884001": {
+   "url": "https://cba.snu.ac.kr/newsroom/notice?md=v&bbsidx=26730",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "[대학원](재)우산육영회 2027년 제59기 대학원 장학생 선발 안내(~2027.01.15.)",
+   "round": "2027-01-15"
+  },
   "id:kosaf-2000204008": {
    "url": "https://www.wonju.go.kr/www/selectBbsNttView.do?key=211&bbsNo=1&nttNo=478878",
    "at": "2026-11-27",
@@ -101,6 +132,41 @@
    "src": "robot",
    "title": "경상북도 영주시청 귀농인 대학생 자녀 장학금",
    "round": "2026-12-31"
+  },
+  "id:kosaf-2700317001": {
+   "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년도 전반기 감리회 장학생 모집 안내",
+   "round": "2027-01-29"
+  },
+  "id:kosaf-2700317002": {
+   "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년도 전반기 감리회 장학생 모집 안내",
+   "round": "2027-01-29"
+  },
+  "id:kosaf-2700317006": {
+   "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년도 전반기 감리회 장학생 모집 안내",
+   "round": "2027-01-29"
+  },
+  "id:kosaf-2700317007": {
+   "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년도 전반기 감리회 장학생 모집 안내",
+   "round": "2027-01-29"
+  },
+  "id:kosaf-2700317008": {
+   "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
+   "at": "2026-12-04",
+   "src": "robot",
+   "title": "2027년도 전반기 감리회 장학생 모집 안내",
+   "round": "2027-01-29"
   },
   "id:kosaf-2703434001": {
    "url": "https://www.kcffd.org/bbs/board.php?bo_table=notice&wr_id=34",
@@ -136,13 +202,6 @@
    "src": "robot",
    "title": "★2026년 평내장학회 장학생 모집★",
    "round": "2026-12-10"
-  },
-  "id:kosaf-2704378001": {
-   "url": "https://www.cheongro.org/bbs/board.php?tbl=bbs41&mode=VIEW&num=30&",
-   "at": "2026-11-18",
-   "src": "robot",
-   "title": "2026년 (재)청로장학재단 제7기 장학생 선발 안내문",
-   "round": "2026-12-03"
   }
  }
 }

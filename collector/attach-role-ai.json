@@ -558,15 +558,31 @@
    ]
   },
   "auto-oardid323691menuno200318": {
-   "at": "2026-12-03",
+   "at": "2026-12-04",
    "docs": [
+    {
+     "file": "form-b7qsgt-1.hwpx",
+     "attach": "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx",
+     "hash": "31ad7f6ad7fc6595",
+     "role": "content",
+     "formStart": "",
+     "why": "지도교수가 작성하는 평가서 양식만 들어 있어 학생이 채우는 서식이 아닙니다."
+    },
+    {
+     "file": "form-b7qsgt-2.hwpx",
+     "attach": "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx",
+     "hash": "1fbe674d64fab61b",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 연구 내용을 직접 작성해 내는 결과보고서 서식만 들어 있습니다."
+    },
     {
      "file": "elig-b7qsgt-1.pdf",
      "attach": null,
      "hash": "349f8fabba957ddf",
      "role": "content",
      "formStart": "",
-     "why": "융합인재장학 신청 자격·기간·제출 규칙·심사 일정을 담은 공고 안내문으로 학생이 채우는 서식은 없습니다."
+     "why": "융합인재장학 신청 자격·기간·제출 규칙·사정 일정을 담은 공고 안내문입니다."
     }
    ]
   },
@@ -656,6 +672,58 @@
      "role": "content",
      "formStart": "",
      "why": "협회가 각 대학에 보낸 공문과 2027년도 장학생 모집 공고로, 학생이 채우는 서식은 들어 있지 않은 읽는 글입니다."
+    }
+   ]
+  },
+  "auto-2686viewdocurrentpageno1": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "elig-1qifrj-1.hwp",
+     "attach": null,
+     "hash": "13916543dc1cdd0b",
+     "role": "mixed",
+     "formStart": "붙임2) 장학금신청서",
+     "why": "앞부분은 선발 안내 공고문이고, 뒷부분에 학생이 작성해 내는 장학금 지원 신청서 서식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "auto-ervicenoticedetail521462": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "form-55fwof-1.hwp",
+     "attach": "미래인재장학+신청서 (1).hwp",
+     "hash": "40dcd9757e54c2a6",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 인적사항·계좌·서약 동의를 직접 채워 내는 미래인재장학 신청서 양식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-1gyzwdx": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "elig-1r3wus-1.jpg",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·자격·활동 내용·혜택·신청 방법을 안내하는 포스터 이미지로, 학생이 채우는 서식이 없습니다."
+    }
+   ]
+  },
+  "auto-451bnum5233cate0qidx5233": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "elig-xntq5-1.hwp",
+     "attach": null,
+     "hash": "071b6d9d341c98d0",
+     "role": "content",
+     "formStart": "",
+     "why": "2026년도 하반기 공로장학금의 지원기준·자격·신청기간·제출서류를 담은 안내 공고문이며 학생이 채우는 서식은 없습니다."
     }
    ]
   }

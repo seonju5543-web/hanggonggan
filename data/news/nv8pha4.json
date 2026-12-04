@@ -3,6 +3,37 @@
  "updatedAt": "2026-12-04",
  "items": [
   {
+   "title": "2026학년도 2학기 성적조회 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161220&noCat=500",
+   "postedAt": "2026-12-04",
+   "kind": "학사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-04"
+  },
+  {
+   "title": "2026학년도 2학기 핵심역량진단검사 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161219&noCat=500",
+   "postedAt": "2026-12-04",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/ab61bd08110fa735.webp",
+   "desc": "재학생의 진로 개발 및 역량 강화를 지원하기 위하여 학생 스스로 자신의 핵심역량을 진단하는 2026학년도 2학기 대학생 핵심역량진단검사를 실시하오니 많은 참여 부탁드립니다."
+  },
+  {
+   "title": "2027학년도 1학기 Inbound 교류학생 버디 모집(서울캠퍼스)",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161199&noCat=500",
+   "postedAt": "2026-12-04",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-04",
+   "desc": "국제협력본부 국제교류실에서는 2027 학년도 1 학기에 본교에서 수학할 Inbound 교류학생의 버디 ( 도우미 ) 를 다음과 같이 모집합니다 . 관심 있는 학생들의 많은 지원 바랍니다 ."
+  },
+  {
    "title": "시험 중 부정행위 제재 규정 안내(학생용)",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161148&noCat=500",
    "postedAt": "2026-12-03",
@@ -397,41 +428,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-09",
    "desc": "2026학년도 동계계절학기에 숭실대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
-  },
-  {
-   "title": "[산학협력팀(세종) 융합인재센터] 2026년 기회발전특구 수요맞춤형 지원사업 채용 연계 핏칭데이 참가자 모집(~11/11)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160110&noCat=32",
-   "postedAt": "2026-11-06",
-   "kind": "채용",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/31e68e78259d42c9.webp",
-   "desc": "나의 직무역량을 기업에 알리고, 취업 기회를 넓히는 특별한 만남! (재)세종테크노파크가 주관하고 홍익대학교 세종캠퍼스 산학협력단과 (재)세종지역산업진흥원이 참여하는 「2026년 기회발전특구 수요맞춤형 지원사업」 의…"
-  },
-  {
-   "title": "[대학혁신지원사업] AI 맞춤형 학습 솔루션(수학) 프로그램 활용 설명회 11월 24일 14시~15시(선착순 20명 경품 제공)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160092&noCat=511",
-   "postedAt": "2026-11-06",
-   "kind": "행사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/95220ed6e88bb702.webp",
-   "desc": "교수학습지원 홍익대학교 서울캠퍼스 교수학습지원센터에서는 서울캠퍼스 전체 재학생 을 대상으로 AI 맞춤형 학습 솔루션(수학) [풀리캠퍼스]을 진행합니다."
-  },
-  {
-   "title": "2026학년도 동계계절학기 학점교류 신청 안내 (가톨릭대학교)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160053&noCat=500",
-   "postedAt": "2026-11-05",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-08",
-   "desc": "2026학년도 동계계절학기에 가톨릭대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
   }
  ]
 }
