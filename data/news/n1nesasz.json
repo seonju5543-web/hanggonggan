@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-04",
  "items": [
   {
+   "title": "★글로벌커넥트카페(GCC) 12월 행사- Hot Chocolate Day 안내★",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727226",
+   "postedAt": "2026-12-04",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/3fb70f2e7b1e7345.webp"
+  },
+  {
    "title": "[채용공고] 국립부경대학교 산학협력단 기간제계약직원(육아휴직대체인력) 채용 공고",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727223",
    "postedAt": "2026-12-04",
@@ -418,15 +429,6 @@
    "src": "53a197d6",
    "foundAt": "2026-11-19",
    "thumb": "data/news/img/eb2aa210bb4334d0.webp"
-  },
-  {
-   "title": "2026년 하반기 대학회계직원 퇴직포상 추천 대상자 공개검증",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727058",
-   "postedAt": "2026-11-18",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-18"
   }
  ]
 }
