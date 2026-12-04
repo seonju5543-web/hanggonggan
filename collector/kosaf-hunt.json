@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "층2 재단 장학금의 개별 공고 후보 — 로봇(collector/kosaf-hunt.mjs)이 재단 홈페이지를 뒤져 적는다. 사람 후보 파일(link-candidates.json)과 같은 줄 꼴. 원문 링크 확인 로봇이 학생처럼 열어 확인한 것만 앱(data/link-check.json fix)에 실린다. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
   {
    "target": {
@@ -17,40 +17,6 @@
   {
    "target": {
     "ds": "kosaf",
-    "key": "2700317001"
-   },
-   "board": "https://kmc.or.kr/hq-system/seongyogug/%ec%84%a0%ea%b5%90%ea%b5%ad-%ea%b2%8c%ec%8b%9c%ed%8c%90",
-   "source": "board",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-04",
-   "note": "게시판처럼 보이는 쪽(공고 2건 · 글 줄 29) — 확인 로봇이 목록을 다시 읽어 고른다",
-   "also": [
-    "2700317002",
-    "2700317006",
-    "2700317007",
-    "2700317008"
-   ]
-  },
-  {
-   "target": {
-    "ds": "kosaf",
-    "key": "0715001"
-   },
-   "url": "https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view",
-   "title": "2027년 대한국토·도시계획학회 장학생 선발 안내(12/7(월)~27/1/22(금) 17:00)",
-   "source": "board",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-04",
-   "note": "https://kpa1959.or.kr/?menuno=1 목록에서 고름 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1 · 게시일 +1",
-   "also": [
-    "0715002",
-    "0715003",
-    "0715004"
-   ]
-  },
-  {
-   "target": {
-    "ds": "kosaf",
     "key": "2000477008"
    },
    "board": "https://www.asanfoundation.or.kr/af/library/bbs/afLibraryPhotoBbsList.do",
@@ -58,18 +24,6 @@
    "by": "로봇(층2 글 사냥꾼)",
    "addedAt": "2026-12-01",
    "note": "게시판처럼 보이는 쪽(공고 3건 · 글 줄 12) — 확인 로봇이 목록을 다시 읽어 고른다"
-  },
-  {
-   "target": {
-    "ds": "kosaf",
-    "key": "0884001"
-   },
-   "url": "https://cba.snu.ac.kr/newsroom/notice?md=v&bbsidx=26730",
-   "title": "[대학원](재)우산육영회 2027년 제59기 대학원 장학생 선발 안내(~2027.01.15.)",
-   "source": "board",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-04",
-   "note": "https://cba.snu.ac.kr/ 목록에서 고름 — 사업 이름 +1 · 재단 이름 +1 · 마감 해 +1 · 접수일 +1 · 장학 낱말 +1 · 게시일 +1"
   },
   {
    "target": {
@@ -114,25 +68,6 @@
    "by": "로봇(층2 글 사냥꾼)",
    "addedAt": "2026-12-04",
    "note": "게시판처럼 보이는 쪽(공고 0건 · 글 줄 9) — 확인 로봇이 목록을 다시 읽어 고른다"
-  },
-  {
-   "target": {
-    "ds": "kosaf",
-    "key": "2700317001"
-   },
-   "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
-   "title": "[장학] 2027년도 전반기 감리회 장학생 모집 안내",
-   "source": "search",
-   "query": "2027년도 전반기 감리회 장학생 모집 안내",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-04",
-   "note": "네이버 검색에서 고름 — 공고문 파일 제목 +2 · 마감 해 +1 · 장학 낱말 +1",
-   "also": [
-    "2700317002",
-    "2700317006",
-    "2700317007",
-    "2700317008"
-   ]
   },
   {
    "target": {
