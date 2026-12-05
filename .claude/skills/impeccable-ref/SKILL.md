@@ -17,7 +17,7 @@ description: 화면을 만들거나 다듬을 때 읽는 디자인 참고 문서
   - 화면을 그려 보는 일(`shot`)은 이 저장소의 방식으로 한다 — `tools/social-shots.js` 처럼 Playwright 로 찍거나 `verify/verify-*.js` 드라이버.
   - `context`·`pin`·`hooks`·`doctor`·`foundations`·`live` 는 쓰지 않는다.
 - 원본의 `PRODUCT.md`·`DESIGN.md` 를 새로 쓰라는 지시는 따르지 않는다 — 이 저장소의 `DESIGN.md` 는 `style.css` 의 사람용 사본이고 관문(`verify/ui-tone.mjs`)이 잰다.
-- 원본 전체가 필요하면 개발자가 자기 컴퓨터에서 `/plugin marketplace add pbakaus/impeccable` 로 설치한다(끄기: `npx impeccable telemetry off`).
+- 원본 플러그인은 2026-12-05 개발자 지시 「impeccable 설치해」로 **클라우드 환경(Default)의 준비 스크립트**에 들어갔다 — 그 환경의 세션에는 스킬 `impeccable:impeccable` 이 따로 실린다(사용 기록 전송은 `DO_NOT_TRACK=1` 로 끔). 이 폴더는 그 환경을 안 쓰는 세션을 위한 문서 사본이다. 둘이 부딪히면 아래 「이 저장소에서 먼저 지킬 것」이 이긴다.
 
 ## 이 저장소에서 먼저 지킬 것 (참고 문서보다 앞선다)
 
