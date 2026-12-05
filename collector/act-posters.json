@@ -58,10 +58,10 @@
    "v": 2
   },
   "act-1ia4lzc": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "blog.naver.com",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-1cwrq8m": {
@@ -79,10 +79,10 @@
    "noRobots": true
   },
   "act-1nap1qc": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.sogang.ac.kr",
    "err": "글 열기 실패 (TypeError: UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-1moz6t0": {
@@ -136,10 +136,10 @@
    "noRobots": true
   },
   "api-youthPolicy-20260928005400113612": {
-   "at": "2026-12-04",
-   "school": "www.arko.or.kr",
+   "at": "2026-12-05",
+   "school": "arko.or.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-02o0xdy": {
@@ -170,10 +170,10 @@
    "v": 2
   },
   "api-youthPolicy-20261101005400214673": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.daegu.go.kr",
    "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-0h10d3e": {
@@ -205,10 +205,10 @@
    "v": 2
   },
   "act-1ab5bzy": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "form.naver.com",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-05qwozc": {
@@ -238,10 +238,10 @@
    "v": 2
   },
   "api-youthContent-10890": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.youthcenter.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-0rzc44x": {
@@ -251,10 +251,10 @@
    "v": 2
   },
   "api-youthPolicy-20261102005400214695": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "dcoe.or.kr",
    "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-0gx79pb": {
@@ -266,17 +266,17 @@
    "noRobots": true
   },
   "act-1nf7uh4": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.mafra.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "api-youthPolicy-20260812005400213331": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "nysc.or.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "api-youthPolicy-20261018005400213991": {
@@ -286,10 +286,10 @@
    "v": 2
   },
   "api-youthPolicy-20260714005400113258": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.work24.go.kr",
-   "err": "글 주소가 다른 화면으로 넘어감 — 다음에 다시",
-   "tries": 2,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 3,
    "v": 2
   },
   "api-youthPolicy-20260504005400113095": {
@@ -341,10 +341,10 @@
    "noRobots": true
   },
   "api-youthPolicy-20260714005400113259": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "blog.naver.com",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-1y0mmlx": {
@@ -399,10 +399,10 @@
    "noRobots": true
   },
   "api-youthPolicy-20260728005400213309": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "form.naver.com",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-0dggx8g": {
@@ -434,10 +434,10 @@
    "noRobots": true
   },
   "api-youthContent-10889": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.youthcenter.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "api-youthPolicy-20260430005400212994": {
@@ -546,10 +546,10 @@
    "noRobots": true
   },
   "api-youthContent-10885": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.youthcenter.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "api-youthPolicy-20260413005400212702": {
@@ -625,10 +625,10 @@
    "v": 2
   },
   "api-youthContent-10865": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.youthcenter.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-04zlxm1": {
@@ -812,10 +812,10 @@
    "v": 2
   },
   "act-1eedsey": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.skku.edu",
    "err": "글 HTTP 503",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-0j54zox": {
@@ -1294,10 +1294,10 @@
    "noRobots": true
   },
   "act-07e2ffz": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "www.jnu.ac.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1,
+   "err": "글 HTTP 500",
+   "tries": 2,
    "v": 2
   },
   "act-1sktk2t": {
@@ -1319,10 +1319,10 @@
    "v": 2
   },
   "api-vol1365-3554752": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "1365.go.kr",
    "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3555615": {
@@ -1338,10 +1338,10 @@
    "v": 2
   },
   "api-vol1365-3559919": {
-   "at": "2026-12-04",
+   "at": "2026-12-05",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3542539": {
@@ -1349,6 +1349,176 @@
    "school": "1365.go.kr",
    "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
    "tries": 1,
+   "v": 2
+  },
+  "act-1aykaws": {
+   "at": "2026-12-04",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1a0qh29": {
+   "at": "2026-12-04",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0e039f9": {
+   "at": "2026-12-04",
+   "school": "student.snu.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-11w67h3": {
+   "at": "2026-12-04",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/e4a7a764725f0577.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_03_190350.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1fixowq": {
+   "at": "2026-12-04",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/4eba3f78702eb0a9.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_04_094538.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1e7hsre": {
+   "at": "2026-12-04",
+   "school": "www.cbnu.ac.kr",
+   "file": "data/act-posters/e1485fa65d991655.webp",
+   "src": "https://www.cbnu.ac.kr/DATA/bbs/104/20261204083723936_bFok.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-12no15t": {
+   "at": "2026-12-04",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0vup5ej": {
+   "at": "2026-12-04",
+   "school": "wise.dongguk.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-0vb1r3t": {
+   "at": "2026-12-04",
+   "school": "www.kts.ac.kr",
+   "file": "data/act-posters/38d81d9a6a9f7aeb.webp",
+   "src": "https://www.kts.ac.kr/home/data/editor/2604/20260415163231_45094fdc7bd6d6d323b5db2a5dfa058e_05zl.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1vljaar": {
+   "at": "2026-12-04",
+   "school": "www.kw.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1t4jbyq": {
+   "at": "2026-12-04",
+   "school": "www.konkuk.ac.kr",
+   "file": "data/act-posters/e4a7a764725f0577.webp",
+   "src": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232094/download.do",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0jru7cg": {
+   "at": "2026-12-04",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/812768e4345f0077.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_04_145109.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1w4agxi": {
+   "at": "2026-12-04",
+   "school": "www.inha.ac.kr",
+   "file": "data/act-posters/e4a7a764725f0577.webp",
+   "src": "https://www.inha.ac.kr/bbs/kr/8/41958/download.do",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0kluk68": {
+   "at": "2026-12-05",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-kstartup-179952": {
+   "at": "2026-12-05",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-youthPolicy-20261031005400214665": {
+   "at": "2026-12-05",
+   "school": "youth.gg.go.kr",
+   "none": "포스터로 쓸 그림 없음 (그림이 너무 작음(아이콘·버튼) · 그림이 아니라 image/svg+xml)",
+   "v": 2
+  },
+  "act-1w6a7lb": {
+   "at": "2026-12-05",
+   "school": "kau.ac.kr",
+   "file": "data/act-posters/5e91b688077f9bf2.webp",
+   "src": "https://kau.ac.kr/upfile/2026/12/04/20261204143757-7410.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "api-vol1365-3557297": {
+   "at": "2026-12-05",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1yspnnh": {
+   "at": "2026-12-05",
+   "school": "www.kookmin.ac.kr",
+   "file": "data/act-posters/c7dd13b327cb14a0.webp",
+   "src": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=a66d66dd015f43c0b4bca1a9d49f41ae",
+   "v": 2,
+   "noRobots": true
+  },
+  "api-kstartup-179893": {
+   "at": "2026-12-05",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-kstartup-179928": {
+   "at": "2026-12-05",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-vol1365-3560304": {
+   "at": "2026-12-05",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3508441": {
+   "at": "2026-12-05",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3556634": {
+   "at": "2026-12-05",
+   "school": "1365.go.kr",
+   "err": "앞 그림을 잠깐 못 받음 — 뒤 그림으로 대신하지 않고 다음에 다시 (받기 실패 (TypeError: UND_ERR_SOCKET))",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3546749": {
+   "at": "2026-12-05",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
    "v": 2
   }
  },
@@ -1358,7 +1528,11 @@
     "act-0wxlizv"
    ],
    "https://kau.ac.kr/images/main/go_top.png": [
-    "act-0wxlizv"
+    "act-0wxlizv",
+    "act-1w6a7lb"
+   ],
+   "https://kau.ac.kr/upfile/2026/12/04/20261204143757-7410.png": [
+    "act-1w6a7lb"
    ]
   },
   "www.skku.edu": {
@@ -1454,6 +1628,9 @@
    ],
    "https://www.cbnu.ac.kr/DATA/bbs/104/20261118045108997_YoMj.jpg": [
     "act-0022s7x"
+   ],
+   "https://www.cbnu.ac.kr/DATA/bbs/104/20261204083723936_bFok.png": [
+    "act-1e7hsre"
    ]
   },
   "www.hongik.ac.kr": {
@@ -1487,6 +1664,12 @@
    ],
    "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3518976&sn=1": [
     "api-vol1365-3518976"
+   ],
+   "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3556634&sn=1": [
+    "api-vol1365-3556634"
+   ],
+   "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3556634&sn=2": [
+    "api-vol1365-3556634"
    ]
   },
   "sejong.korea.ac.kr": {
@@ -1536,6 +1719,15 @@
    ],
    "https://www.kw.ac.kr/KWData/webeditor/2026/2026_11_18_152538.png": [
     "act-1xulynl"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_03_190350.jpg": [
+    "act-11w67h3"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_04_094538.jpg": [
+    "act-1fixowq"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_04_145109.png": [
+    "act-0jru7cg"
    ]
   },
   "www.k-startup.go.kr": {
@@ -1927,6 +2119,9 @@
    ],
    "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=c3acd23c316f4a1f9200a28f09a5bdd0": [
     "act-0zr4qe4"
+   ],
+   "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=a66d66dd015f43c0b4bca1a9d49f41ae": [
+    "act-1yspnnh"
    ]
   },
   "www.knou.ac.kr": {
@@ -2171,6 +2366,47 @@
   "www.saha.go.kr": {
    "https://www.saha.go.kr/startup/images/layout/menu_more.png": [
     "api-youthPolicy-20261030005400214639"
+   ]
+  },
+  "www.kts.ac.kr": {
+   "https://www.kts.ac.kr/home/img/no_profile.gif": [
+    "act-0vb1r3t"
+   ],
+   "https://www.kts.ac.kr/home/data/editor/2604/20260415163231_45094fdc7bd6d6d323b5db2a5dfa058e_05zl.jpg": [
+    "act-0vb1r3t"
+   ]
+  },
+  "www.konkuk.ac.kr": {
+   "https://www.konkuk.ac.kr/bbs/konkuk/235/1232094/download.do": [
+    "act-1t4jbyq"
+   ],
+   "http://www.konkuk.ac.kr/CrossEditor/binary/images/000421/20261204160356187_F9Z99O3X.jpg": [
+    "act-1t4jbyq"
+   ]
+  },
+  "www.inha.ac.kr": {
+   "https://www.inha.ac.kr/bbs/kr/8/41958/download.do": [
+    "act-1w4agxi"
+   ],
+   "https://www.inha.ac.kr/CrossEditor/binary/images/000613/20261204153831428_SKTSVDXO.jpg": [
+    "act-1w4agxi"
+   ],
+   "https://www.inha.ac.kr/CrossEditor/binary/images/000480/%EC%9E%A5%EB%B3%B5%EC%9D%B4_%EC%9D%B8%EC%8A%A4%ED%83%80_(1)_1.jpg": [
+    "act-1w4agxi"
+   ]
+  },
+  "youth.gg.go.kr": {
+   "https://youth.gg.go.kr/_res/gg/gg/img/new/ft_slogan_2025.png": [
+    "api-youthPolicy-20261031005400214665"
+   ],
+   "https://youth.gg.go.kr/_res/gg/gg/img/new/qk_calendar.png": [
+    "api-youthPolicy-20261031005400214665"
+   ],
+   "https://youth.gg.go.kr/_res/gg/gg/img/new/qk_space.png": [
+    "api-youthPolicy-20261031005400214665"
+   ],
+   "https://youth.gg.go.kr/_res/gg/gg/etc/chatja2.svg": [
+    "api-youthPolicy-20261031005400214665"
    ]
   }
  },

@@ -1,7 +1,25 @@
 {
  "school": "한국방송통신대학교",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[장학] 2026학년도 2학기 (교외장학) 학업지속장학생 선발 안내",
+   "url": "https://www.knou.ac.kr/bbs/knou/51/824263/artclView.do",
+   "attachments": [
+    {
+     "name": "(붙임1) 2026. 2학기_교외장학(학업지속장학) 신청방법(PC).pdf",
+     "url": "https://www.knou.ac.kr/bbs/knou/51/284356/download.do"
+    },
+    {
+     "name": "(붙임2) 2026. 2학기_교외장학(학업지속장학) 신청방법(모바일).pdf",
+     "url": "https://www.knou.ac.kr/bbs/knou/51/284357/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026. 12. 14.( 월 ) 09:00 ~ 12. 21.( 월 ) 18:00 ※ 대상자에게 이메일 및 문자 메시지 개별통보 4",
+   "school": "한국방송통신대학교",
+   "campus": "",
+   "foundAt": "2026-12-04"
+  },
   {
    "title": "[장학] 2027. 1학기 후생복지장학[곰두리(장애), 아동시설퇴소, 실버, 청년, 글로벌] 신청",
    "url": "https://www.knou.ac.kr/bbs/knou/51/823901/artclView.do",

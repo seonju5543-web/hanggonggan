@@ -76,6 +76,52 @@
   "round": "2026-11-11",
   "decidedAt": "2026-11-09"
  },
+ "kosaf|0698001|board:http://kjdream.org/news/notice.asp": {
+  "ds": "kosaf",
+  "key": "0698001",
+  "url": "",
+  "board": "http://kjdream.org/news/notice.asp",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-05",
+  "tries": 2,
+  "status": "pending",
+  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2027-02-03",
+  "nextAt": "2026-12-08"
+ },
+ "kosaf|0715001|https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view": {
+  "ds": "kosaf",
+  "key": "0715001",
+  "url": "https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "2027년 대한국토·도시계획학회 장학생 선발 안내(12/7(월)~27/1/22(금) 17:00)",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-04",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-22",
+  "decidedAt": "2026-12-04",
+  "verifiedAt": "2026-12-04",
+  "also": [
+   "0715002",
+   "0715003",
+   "0715004"
+  ]
+ },
  "kosaf|0723001|https://med.hallym.ac.kr/bbs/med/1274/392278/artclView.do": {
   "ds": "kosaf",
   "key": "0723001",
@@ -127,13 +173,13 @@
   "source": "board",
   "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
   "firstAt": "2026-11-16",
-  "lastAt": "2026-11-27",
-  "tries": 4,
-  "status": "pending",
-  "why": "게시판 목록(5줄)에서 그 글을 하나로 못 고름",
+  "lastAt": "2026-12-04",
+  "tries": 5,
+  "status": "rejected",
+  "why": "게시판 목록(6줄)에서 그 글을 하나로 못 고름 — 5번째라 그만 봅니다",
   "checks": {},
   "round": "2026-12-04",
-  "nextAt": "2026-12-04"
+  "decidedAt": "2026-12-04"
  },
  "kosaf|0774003|board:https://www.kspo.or.kr/kspo/bbs/B0000056/list.do?menuNo=200047": {
   "ds": "kosaf",
@@ -170,21 +216,31 @@
   "round": "2026-11-23",
   "decidedAt": "2026-11-17"
  },
- "kosaf|1814024001|board:https://www.redcross.or.kr/main/pp/prcplView/selectPrcplView.do?mi=2590": {
+ "kosaf|0884001|https://cba.snu.ac.kr/newsroom/notice?md=v&bbsidx=26730": {
   "ds": "kosaf",
-  "key": "1814024001",
-  "url": "",
-  "board": "https://www.redcross.or.kr/main/pp/prcplView/selectPrcplView.do?mi=2590",
+  "key": "0884001",
+  "url": "https://cba.snu.ac.kr/newsroom/notice?md=v&bbsidx=26730",
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-10-31",
-  "lastAt": "2026-11-04",
-  "tries": 3,
-  "status": "pending",
-  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
-  "checks": {},
-  "round": "2026-11-08",
-  "nextAt": "2026-11-11"
+  "title": "[대학원](재)우산육영회 2027년 제59기 대학원 장학생 선발 안내(~2027.01.15.)",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-04",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-15",
+  "decidedAt": "2026-12-04",
+  "verifiedAt": "2026-12-04",
+  "also": []
  },
  "kosaf|2000001126|https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21507": {
   "ds": "kosaf",
@@ -375,16 +431,16 @@
   "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
   "title": "2026년 다자녀가정 특별지원(대학등록금 지원) 사업안내",
   "firstAt": "2026-11-16",
-  "lastAt": "2026-11-27",
-  "tries": 4,
-  "status": "pending",
-  "why": "못 엶(본문이 안 그려짐(59자 — 판정 불가)) — 다시 봅니다",
+  "lastAt": "2026-12-04",
+  "tries": 5,
+  "status": "suggest",
+  "why": "로봇이 5번 못 엶(본문이 안 그려짐(59자 — 판정 불가)) — 사람이 열어 봐 주세요",
   "checks": {
    "C": "ok",
    "L": "unread"
   },
   "round": "2026-12-31",
-  "nextAt": "2026-12-04"
+  "decidedAt": "2026-12-04"
  },
  "kosaf|2000204008|board:https://council.wonju.go.kr/content/news/photoGallery.html": {
   "ds": "kosaf",
@@ -804,13 +860,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-01",
-  "lastAt": "2026-12-02",
-  "tries": 2,
+  "lastAt": "2026-12-05",
+  "tries": 3,
   "status": "pending",
   "why": "게시판 목록(12줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2026-12-23",
-  "nextAt": "2026-12-05"
+  "nextAt": "2026-12-12"
  },
  "kosaf|2000480007|https://www.rhof.or.kr/sub/sub0401_view.jsp?headerId=B00001100": {
   "ds": "kosaf",
@@ -993,6 +1049,25 @@
   "decidedAt": "2026-11-16",
   "also": []
  },
+ "kosaf|2700029006|https://www.wando.go.kr/wando/sub.cs?m=509": {
+  "ds": "kosaf",
+  "key": "2700029006",
+  "url": "https://www.wando.go.kr/wando/sub.cs?m=509",
+  "source": "search",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "공지사항<장보고장학회<교육문화<생활복지<완도대표홈페이지",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-05",
+  "tries": 2,
+  "status": "pending",
+  "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2026-12-17",
+  "nextAt": "2026-12-08"
+ },
  "kosaf|2700058001|board:http://www.songwon.or.kr/pc/news/gallery": {
   "ds": "kosaf",
   "key": "2700058001",
@@ -1043,6 +1118,53 @@
   },
   "round": "2026-12-31",
   "nextAt": "2026-11-22"
+ },
+ "kosaf|2700317001|board:https://kmc.or.kr/hq-system/seongyogug/%ec%84%a0%ea%b5%90%ea%b5%ad-%ea%b2%8c%ec%8b%9c%ed%8c%90": {
+  "ds": "kosaf",
+  "key": "2700317001",
+  "url": "",
+  "board": "https://kmc.or.kr/hq-system/seongyogug/%ec%84%a0%ea%b5%90%ea%b5%ad-%ea%b2%8c%ec%8b%9c%ed%8c%90",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-04",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판 목록(29줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2027-01-29",
+  "nextAt": "2026-12-05"
+ },
+ "kosaf|2700317001|https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808": {
+  "ds": "kosaf",
+  "key": "2700317001",
+  "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
+  "source": "search",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "[장학] 2027년도 전반기 감리회 장학생 모집 안내",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-04",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-29",
+  "decidedAt": "2026-12-04",
+  "verifiedAt": "2026-12-04",
+  "also": [
+   "2700317002",
+   "2700317006",
+   "2700317007",
+   "2700317008"
+  ]
  },
  "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
   "ds": "kosaf",
@@ -1527,6 +1649,25 @@
    "2703692004"
   ]
  },
+ "kosaf|2704000001|board:https://www.kts.ac.kr/home/gonji/1954": {
+  "ds": "kosaf",
+  "key": "2704000001",
+  "url": "https://www.kts.ac.kr/home/bbs/download.php?bo_table=gonji&wr_id=1954&no=0",
+  "board": "https://www.kts.ac.kr/home/gonji/1954",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-05",
+  "tries": 2,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: Download is starting) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2026-12-17",
+  "nextAt": "2026-12-08"
+ },
  "kosaf|2704065001|board:https://www.emons.co.kr/company/notice/notice_list.php": {
   "ds": "kosaf",
   "key": "2704065001",
@@ -1535,13 +1676,71 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-11-24",
-  "lastAt": "2026-11-28",
-  "tries": 3,
+  "lastAt": "2026-12-05",
+  "tries": 4,
   "status": "pending",
   "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2027-01-08",
-  "nextAt": "2026-12-05"
+  "nextAt": "2026-12-12"
+ },
+ "kosaf|2704105001|board:http://www.samsungwelfare.org/html/news/notice.asp": {
+  "ds": "kosaf",
+  "key": "2704105001",
+  "url": "",
+  "board": "http://www.samsungwelfare.org/html/news/notice.asp",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-04",
+  "tries": 1,
+  "status": "rejected",
+  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
+  "checks": {},
+  "round": "2026-12-21",
+  "decidedAt": "2026-12-04"
+ },
+ "kosaf|2704141001|board:https://parkseoboscholarship.org/26": {
+  "ds": "kosaf",
+  "key": "2704141001",
+  "url": "",
+  "board": "https://parkseoboscholarship.org/26",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-04",
+  "lastAt": "2026-12-05",
+  "tries": 2,
+  "status": "pending",
+  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2026-12-16",
+  "nextAt": "2026-12-08"
+ },
+ "kosaf|2704141001|https://parkseoboscholarship.org/26/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175729239&t=board": {
+  "ds": "kosaf",
+  "key": "2704141001",
+  "url": "https://parkseoboscholarship.org/26/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175729239&t=board",
+  "source": "match",
+  "by": "로봇(재단 게시판 글과 짝 — 마감 같음 +2 · 장학 낱말 +1)",
+  "title": "2027년 1학기 장학생 선발 안내",
+  "firstAt": "2026-12-05",
+  "lastAt": "2026-12-05",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2026-12-16",
+  "decidedAt": "2026-12-05",
+  "verifiedAt": "2026-12-05",
+  "also": []
  },
  "kosaf|2704215001|http://www.pyeongnae.co.kr/bbs/board.php?bo_table=notice&wr_id=206": {
   "ds": "kosaf",

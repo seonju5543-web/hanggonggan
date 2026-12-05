@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -558,15 +558,31 @@
    ]
   },
   "auto-oardid323691menuno200318": {
-   "at": "2026-12-03",
+   "at": "2026-12-04",
    "docs": [
+    {
+     "file": "form-b7qsgt-1.hwpx",
+     "attach": "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx",
+     "hash": "31ad7f6ad7fc6595",
+     "role": "content",
+     "formStart": "",
+     "why": "지도교수가 작성하는 평가서 양식만 들어 있어 학생이 채우는 서식이 아닙니다."
+    },
+    {
+     "file": "form-b7qsgt-2.hwpx",
+     "attach": "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx",
+     "hash": "1fbe674d64fab61b",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 연구 내용을 직접 작성해 내는 결과보고서 서식만 들어 있습니다."
+    },
     {
      "file": "elig-b7qsgt-1.pdf",
      "attach": null,
      "hash": "349f8fabba957ddf",
      "role": "content",
      "formStart": "",
-     "why": "융합인재장학 신청 자격·기간·제출 규칙·심사 일정을 담은 공고 안내문으로 학생이 채우는 서식은 없습니다."
+     "why": "융합인재장학 신청 자격·기간·제출 규칙·사정 일정을 담은 공고 안내문입니다."
     }
    ]
   },
@@ -656,6 +672,137 @@
      "role": "content",
      "formStart": "",
      "why": "협회가 각 대학에 보낸 공문과 2027년도 장학생 모집 공고로, 학생이 채우는 서식은 들어 있지 않은 읽는 글입니다."
+    }
+   ]
+  },
+  "auto-2686viewdocurrentpageno1": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "elig-1qifrj-1.hwp",
+     "attach": null,
+     "hash": "13916543dc1cdd0b",
+     "role": "mixed",
+     "formStart": "붙임2) 장학금신청서",
+     "why": "앞부분은 선발 안내 공고문이고, 뒷부분에 학생이 작성해 내는 장학금 지원 신청서 서식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "auto-ervicenoticedetail521462": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "form-55fwof-1.hwp",
+     "attach": "미래인재장학+신청서 (1).hwp",
+     "hash": "40dcd9757e54c2a6",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 인적사항·계좌·서약 동의를 직접 채워 내는 미래인재장학 신청서 양식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-1gyzwdx": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "elig-1r3wus-1.jpg",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·자격·활동 내용·혜택·신청 방법을 안내하는 포스터 이미지로, 학생이 채우는 서식이 없습니다."
+    }
+   ]
+  },
+  "auto-451bnum5233cate0qidx5233": {
+   "at": "2026-12-04",
+   "docs": [
+    {
+     "file": "elig-xntq5-1.hwp",
+     "attach": null,
+     "hash": "071b6d9d341c98d0",
+     "role": "content",
+     "formStart": "",
+     "why": "2026년도 하반기 공로장학금의 지원기준·자격·신청기간·제출서류를 담은 안내 공고문이며 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "auto-ent2431275715artclviewdo": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-189b5v-2.docx",
+     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 공고문입니다."
+    },
+    {
+     "file": "form-189b5v-3.docx",
+     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-189b5v-4.docx",
+     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 내는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+    },
+    {
+     "file": "elig-189b5v-1.pdf",
+     "attach": null,
+     "hash": "77d30c126d37a1af",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용을 요약한 홍보 포스터입니다."
+    }
+   ]
+  },
+  "auto-kuk2351213877artclviewdo": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-1ovcyw-1.docx",
+     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 자기소개서 서식입니다."
+    },
+    {
+     "file": "form-1ovcyw-2.docx",
+     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 제출하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+    },
+    {
+     "file": "form-1ovcyw-3.docx",
+     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 모집 공고문입니다."
+    }
+   ]
+  },
+  "auto-2bnum57138cate0qidx57138": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-z6it1u-1.hwp",
+     "attach": "서식1. 국가근로장학생 지원서(학생).hwp",
+     "hash": "9ea40837a17ea787",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 국가근로장학생 지원서 서식만 들어 있는 파일입니다."
     }
    ]
   }

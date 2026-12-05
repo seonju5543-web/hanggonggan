@@ -1,7 +1,40 @@
 {
  "school": "부경대학교",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "★글로벌커넥트카페(GCC) 12월 행사- Hot Chocolate Day 안내★",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727226",
+   "postedAt": "2026-12-04",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/3fb70f2e7b1e7345.webp"
+  },
+  {
+   "title": "[채용공고] 국립부경대학교 산학협력단 기간제계약직원(육아휴직대체인력) 채용 공고",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727223",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-04",
+   "desc": "국립부경대학교 산학협력단 기간제계약직원(육아휴직대체인력) 의 채용 계획을 다음과 같이 공고하오니, 국립부경대학교 산학협력단 발전에 유능한 인재의 많은 지원 바랍니다."
+  },
+  {
+   "title": "2026년 제5회 국립부경대학교 한시임기제 공무원(6호, 전산) 경력경쟁채용 공고",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727220",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-04",
+   "desc": "국립부경대학교에서는 우수 인재의 공직 유치를 위한 한시임기제 공무원 경력경쟁채용시험을 다음과 같이 공고하여 시행하오니 많은 응시 바랍니다."
+  },
   {
    "title": "[채용공고] 부경대학교 인문사회과학연구원 글로벌지역학연구소 전임연구원 채용 공고",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727216",
@@ -396,36 +429,6 @@
    "src": "53a197d6",
    "foundAt": "2026-11-19",
    "thumb": "data/news/img/eb2aa210bb4334d0.webp"
-  },
-  {
-   "title": "2026년 하반기 대학회계직원 퇴직포상 추천 대상자 공개검증",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727058",
-   "postedAt": "2026-11-18",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-18"
-  },
-  {
-   "title": "2026학년도 2학기 모의토익 경시대회 고사장 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727056",
-   "postedAt": "2026-11-18",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-18",
-   "desc": "* 시험 일자 : 2026년 11 월 19일 ( 목 ) * 시험 장소: 미래관(A21) 2층 소민홀 ( 첨부파일 참조) * 입실 시간 : 1 8:20 입실 시작 , 18:40 이후 절대 입실 금지 * 시험준비물"
-  },
-  {
-   "title": "2027학년도 대학수학능력시험 시행일 관련 11.19.(목) 상상옷장 운영시간 조정 안내 알림",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727055",
-   "postedAt": "2026-11-18",
-   "kind": "생활",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-18",
-   "desc": "학생성공지원과 안녕하세요 국립부경대학교 상상옷장입니다 : ) 2027학년도 대학수학능력시험이 시행됨에 따라 2026. 11. 19.(목) 은 상상옷장을 10:00부터 운영 하오니 이용에 참고하시기 바랍니다."
   }
  ]
 }

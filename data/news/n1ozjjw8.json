@@ -1,6 +1,6 @@
 {
  "school": "상명대학교",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
   {
    "title": "상명대 한국언어문화전공, 한·베 청년 국제학술대회서 우수논문상 수상",
@@ -209,17 +209,6 @@
    "foundAt": "2026-11-08",
    "thumb": "data/news/img/4f3f8d863ee5a492.webp",
    "desc": "우리 대학은 지난 3일 이탈리아 단눈치오 키에티-페스카라대학교(이하 단눈치오 대학교)와 간담회를 갖고 양 대학 간 교류협력 강화 방안을 논의했다."
-  },
-  {
-   "title": "2026학년도 2학기 소동제 ‘VOYAGE: GAMEMODE’ 성료",
-   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=769917&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-03",
-   "school": "상명대학교",
-   "campus": "",
-   "src": "f8a29ec6",
-   "foundAt": "2026-11-03",
-   "thumb": "data/news/img/bf12f5ab335abe51.webp",
-   "desc": "우리 대학은 지난 2일 서울캠퍼스에서 2026학년도 2학기 소동제 ‘VOYAGE: GAMEMODE’를 개최했다."
   }
  ]
 }
