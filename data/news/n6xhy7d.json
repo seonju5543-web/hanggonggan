@@ -1,7 +1,16 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[일반] 네트워크, 정보시스템 및 대표 홈페이지 복구 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53799&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-05",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-05"
+  },
   {
    "title": "[국제학생] 2027학년도 1학기 학부 외국인 학생 복학신청(1차) 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53798&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -412,17 +421,6 @@
    "src": "b09cb042",
    "foundAt": "2026-11-17",
    "desc": "교내 승강기 정기점검을 아래와 같이 실시하오니 참고하여 주시기 바랍니다."
-  },
-  {
-   "title": "[국제학생] 2026-2학기 졸업예정자 한국어능력평가 시험(2차) 신청 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53695&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-16",
-   "kind": "학사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-16",
-   "desc": "2026-2 학기 졸업예정자 2026 학년도 2 학기 졸업 예정인 외국인 유학생을 대상으로 아래와 같이 한국어능력평가시험을 시행하오니 , 해당 학생들은 기간 내 반드시 신청해 주시기 바랍니다 ."
   }
  ]
 }
