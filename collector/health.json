@@ -160,9 +160,9 @@
   "browserFails": 0
  },
  "계명대학교": {
-  "fails": 6,
+  "fails": 7,
   "lastOk": "2026-12-02",
-  "browserFails": 6,
+  "browserFails": 7,
   "browserWhy": "열렸지만 장학 공고 0건"
  },
  "부산대학교": {

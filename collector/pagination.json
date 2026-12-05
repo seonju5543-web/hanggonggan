@@ -213,11 +213,7 @@
   "checkedAt": "2026-11-20"
  },
  "https://onestop.pusan.ac.kr/page?menuCD=000000000000062": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "pageNo"
-  },
+  "ok": false,
   "checkedAt": "2026-12-05"
  },
  "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083": {

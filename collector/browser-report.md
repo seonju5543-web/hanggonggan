@@ -1,6 +1,6 @@
-## 🖥 브라우저형 수집 리포트 (2026-12-05 13:14 KST)
+## 🖥 브라우저형 수집 리포트 (2026-12-05 20:44 KST)
 
-🚨 **여러 번 연속 공고를 못 읽은 학교**: 계명대학교(6회 연속 · 열렸지만 장학 공고 0건) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
+🚨 **여러 번 연속 공고를 못 읽은 학교**: 계명대학교(7회 연속 · 열렸지만 장학 공고 0건) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
 
 ### 한국외국어대학교
 - ✅ 링크 81 · 장학 공고 12 · https://dep.hufs.ac.kr/student/12767/subview.do
@@ -20,8 +20,8 @@
   - ⏭ 남은 후보 1곳은 열지 않음(앞 주소에서 읽었다)
 
 ### 동국대학교
-  - 📄 2페이지에서 장학 공고 19건 더 읽음
-- ✅ 링크 1235 · 장학 공고 3 · 이미 아는 공고 18건은 다시 열지 않음 · https://www.dongguk.edu/article/JANGHAKNOTICE/list
+  - 📄 2페이지에서 장학 공고 18건 더 읽음
+- ✅ 링크 1234 · 장학 공고 2 · 이미 아는 공고 18건은 다시 열지 않음 · https://www.dongguk.edu/article/JANGHAKNOTICE/list
 
 ### 상명대학교
 - ✅ 링크 584 · 장학 공고 9 · https://www.smu.ac.kr/kor/life/notice.do
@@ -30,13 +30,12 @@
 ### 고려대학교
   - 📄 2페이지에서 장학 공고 6건 더 읽음
 - ✅ 링크 767 · 장학 공고 3 · 이미 아는 공고 5건은 다시 열지 않음 · https://www.korea.ac.kr/ko/568/subview.do
-  - [수집] [교외-12/12]2026학년도 하반기 서울 사랑의열매 바로바로론 사랑나눔장학생 모집 안내(재단지원)
 
 ### 계명대학교
 - ⚪ 링크 0 · 장학 공고 0 · https://www.kmu.ac.kr/uni/main/page.jsp?mnu_uid=145&
 
 ### 부산대학교
-- ❌ 오류(page.goto: Target page, context or browser has been closed) · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
+- ✅ 링크 45 · 장학 공고 1 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
 
 ### 서울교육대학교
 - ⚪ 링크 372 · 장학 공고 0 · 이미 아는 공고 13건은 다시 열지 않음 · https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083
@@ -51,14 +50,9 @@
 ### 명지대학교
 - ✅ 링크 414 · 장학 공고 11 · https://www.mju.ac.kr/mjukr/259/subview.do
 
-### 🔁 실패 학교 재시도 (몇 분 뒤 재접속)
-**부산대학교**
-  - 📄 2페이지에서 장학 공고 10건 더 읽음
-- ✅ 링크 90 · 장학 공고 2 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
-
 ---
-이번 실행 신규 수집: **1건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
-⏱ 소요 3분 / 예산 22분 · 학교 14/14곳 처리
+이번 실행 신규 수집: **0건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
+⏱ 소요 1분 / 예산 22분 · 학교 14/14곳 처리
 ⚪ **열렸지만 장학 공고를 하나도 못 알아본 학교 1곳**: 계명대학교 — 게시판 화면은 열렸는데 장학 공고로 보이는 줄이 없었어요(무엇을 봤는지는 위 학교 줄의 '본 링크'·'본 글자').
 **⏳ 스키마화 대기 중 152건** (원본 확보됨 — collector/pending-forms.json)
 
