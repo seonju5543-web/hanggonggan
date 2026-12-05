@@ -5564,6 +5564,16 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 /* 하위 칩 — 아래 목록 판 맨 위의 작은 테두리 칩(구글 지도 결과 판 안 거르기 · Mobbin 칩 정리) · 고르면 남색 테두리 + 남색 글자 + 옅은 남색 바탕 + 굵게
    (색만으로 상태를 전하지 않게 굵기도 바꾼다) · 판을 접어 둬도 보인다 */
 .map-subs { display: flex; gap: var(--space-6); overflow-x: auto; scrollbar-width: none; margin: var(--space-2) 0 var(--sp-1); }
+/* 🔴 칩 줄은 가로로만 움직인다(12-05 신고 「옆으로 넘기면 그 카테고리 표 전체가 움직인다」) —
+   ① overflow-x:auto 면 세로도 auto 가 되어 줄이 위아래로도 밀린다 → 세로는 숨긴다
+   ② 줄 끝에서 더 밀면 손짓이 바깥(목록 판)으로 넘어간다 → overscroll-behavior-x: contain
+   ③ 목록 판 안 카드 목록은 판 너비 그대로(아래 .map-panel-body .card-list) — 넘치면 판째 옆으로 밀린다 */
+.map-subs, .map-cats { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x; }
+/* 다른 화면의 카드 목록은 .screen 여백(20px)을 상쇄해 지면 끝까지 펼친다(margin-inline:-20px) — 지도 판은 그 여백이 없어
+   목록이 판보다 40px 넓어졌다(재 보니 판 322 · 목록 362). 판 안에서는 펼치지 않고 카드 안쪽 좌우 여백도 뺀다(글자 자리는 그대로) */
+.map-panel-body { overflow-x: hidden; }
+.map-panel-body .card-list { margin-inline: 0; }
+.map-panel-body .sch-card { padding-left: 0; padding-right: 0; }
 .map-sub { flex: none; padding: var(--space-6) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
 .map-sub.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
 .map-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: var(--space-8) calc(var(--space-8) + var(--space-6)) var(--space-8) 11px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); cursor: pointer; }
