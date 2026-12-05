@@ -805,6 +805,80 @@
      "why": "학생이 작성해 제출하는 국가근로장학생 지원서 서식만 들어 있는 파일입니다."
     }
    ]
+  },
+  "auto-amepagescholarshipnotice-0uludy9": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-128k09-1.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-128k09-2.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+    },
+    {
+     "file": "elig-128k09-1.docx",
+     "attach": null,
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 공고문입니다."
+    },
+    {
+     "file": "elig-128k09-2.png",
+     "attach": null,
+     "hash": "d2f2c52f7dfbd7d8",
+     "role": "content",
+     "formStart": "",
+     "why": "공고 내용을 요약한 포스터 이미지입니다."
+    }
+   ]
+  },
+  "auto-2700viewdocurrentpageno1": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-1w5cxd-1.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 제출하는 개인정보 수집·이용·제공·조회 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1w5cxd-2.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1w5cxd-1.docx",
+     "attach": null,
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법을 담은 모집 안내문입니다."
+    },
+    {
+     "file": "elig-1w5cxd-2.jpg",
+     "attach": null,
+     "hash": "aee4aaa567591937",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용을 요약한 홍보 포스터입니다."
+    }
+   ]
   }
  }
 }

@@ -656,6 +656,111 @@
      "why": "공모전 수상 특전·지원자격·주최·문의처를 담은 홍보 포스터 그림입니다."
     }
    ]
+  },
+  "act-0kluk68": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-yk9m1d-1.docx",
+     "attach": "가치확산서포터즈(근로학생)_지원서(양식).docx",
+     "hash": "8765578f2f76a4c6",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 기본사항·경력·역량 등을 채워 내는 근로학생 지원서 양식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-1w6a7lb": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "text-63922e37721ea5ba",
+     "attach": null,
+     "hash": "63922e37721ea5ba",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전 주제·시상·참가대상·일정을 담은 포스터 그림입니다."
+    },
+    {
+     "file": "form-1eigdm-1.hwp",
+     "attach": "2026 KAU AI Builders Challenge 제출서류 양식.hwp",
+     "hash": "008939ec32c71a21",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 내는 공모전 지원서·예선 중간보고서·참가서약서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-0vb1r3t": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "text-685fc5a09815937d",
+     "attach": "고신역사기념관 방문 소감문·영상 공모전 공고문.pdf",
+     "hash": "685fc5a09815937d",
+     "role": "mixed",
+     "formStart": "[서식1-1]",
+     "why": "공고문 본문 뒤에 학생이 작성하는 참가신청서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "text-30c51f1f5309241a",
+     "attach": "고신역사기념관 방문 소감문·영상 공모전 공고문.hwp",
+     "hash": "30c51f1f5309241a",
+     "role": "mixed",
+     "formStart": "[ 서식 1-1 ]",
+     "why": "공고문과 참가신청서·소감문 양식·개인정보 동의서 서식이 한 파일에 함께 있습니다."
+    },
+    {
+     "file": "text-T-6c95bd5c65c18b48",
+     "attach": null,
+     "hash": "T-6c95bd5c65c18b48",
+     "role": "other",
+     "formStart": "",
+     "why": "사이트 메뉴와 바닥글뿐이고 공모전 내용이 없습니다."
+    },
+    {
+     "file": "form-1jsjn6-1.hwpx",
+     "attach": "고신역사기념관 방문 소감문 · 영상 공모전 양식.hwpx",
+     "hash": "739647ad97c9816d",
+     "role": "form",
+     "formStart": "",
+     "why": "참가신청서·소감문 양식·개인정보 동의서 등 학생이 채워 내는 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-0jru7cg": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "text-0675971b97c2cfbb",
+     "attach": null,
+     "hash": "0675971b97c2cfbb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·기간·혜택·신청방법을 담은 특강 안내 포스터입니다."
+    },
+    {
+     "file": "form-ktovg1-1.hwp",
+     "attach": "Attachment ABAP특강_참가_지원서_양식 (1).hwp",
+     "hash": "4d62107efe292b47",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 채워 제출하는 특강 참가 지원서 양식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-0nvy6k9": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-k9mdu9-1.hwpx",
+     "attach": "[교육부 12-04(금) 석간 보도참고자료] (국립특수교육원) 국립특수교육원-네이버 커넥트재단 &#039;모두를 위한 인공지능&#039; 특수교육 발표회(세니마) 개최.hwpx",
+     "hash": "899e8a3a06dc4b50",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 개최를 알리는 보도참고자료와 세미나 개요로, 학생이 채워 내는 서식이 없는 읽는 글입니다."
+    }
+   ]
   }
  },
  "updatedAt": "2026-12-05"
