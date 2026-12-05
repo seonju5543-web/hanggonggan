@@ -911,6 +911,12 @@
    "by": "Claude 정기 세션",
    "action": "linkFix",
    "detail": "원문 주소 1건 — 넣음 장학생 → https://pharm.cau.ac.kr/fm/fm-2-1.php?p_idx=5584&p_mode=view"
+  },
+  {
+   "at": "2026-12-05 16:00 KST",
+   "by": "조세현",
+   "action": "edit",
+   "detail": "3건 — auto-451bnum5233cate0qidx5233 — type, applyEmail / auto-notiphpcodes1301seq11560 — type / auto-ervicenoticedetail521462 — type"
   }
  ]
 }

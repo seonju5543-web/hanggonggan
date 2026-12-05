@@ -28655,12 +28655,11 @@
    "id": "auto-notiphpcodes1301seq11560",
    "name": "2026 특별장학생(KAU프런티어 장학) 선발 안내 공지",
    "boardTitle": "2026 특별장학생(KAU프런티어 장학) 선발 안내 공지",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "본문 「학생지원팀에서 심사」"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-04",
+   "kindFrom": "관리자 2026-12-05",
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
@@ -28702,12 +28701,11 @@
    "id": "auto-451bnum5233cate0qidx5233",
    "name": "2026년 하반기「공로장학금」 세부사항 및 신청 안내",
    "boardTitle": "2026년 하반기「공로장학금」 세부사항 및 신청 안내",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "접수 이메일 도메인 seoultech.ac.kr (학교)"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-04",
+   "kindFrom": "관리자 2026-12-05",
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
@@ -28740,9 +28738,7 @@
    ],
    "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898451&qidx=5233&cate=0&allboard=true&nowpage=1",
    "sourceKind": "auto",
-   "applyEmail": "janghak@seoultech.ac.kr",
-   "applyEmailSource": "* 추가 서류 제출처: 메일( janghak@seoultech.ac.kr ) 발송 후 전 화 ( 02-970-6054 ) 요망",
-   "applyEmailFrom": "공고 원문",
+   "applyEmailFrom": "관리자 2026-12-05 · 비움",
    "openDate": "2026-12-14",
    "documentsFrom": "공고 원문",
    "eligibilityLines": [
@@ -28761,12 +28757,11 @@
    "id": "auto-ervicenoticedetail521462",
    "name": "2026-2학기 미래인재장학 신청안내",
    "boardTitle": "2026-2학기 미래인재장학 신청안내",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "본문 「교내장학」"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-04",
+   "kindFrom": "관리자 2026-12-05",
    "provider": "주관 기관 원문 확인",
    "amount": "200만원",
    "amountValue": 2000000,

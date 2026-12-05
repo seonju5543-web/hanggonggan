@@ -87,6 +87,8 @@ const METHOD_LABEL = /(?:신청|접수|지원|응모)\s?방법\s*[:：]\s*(.+)$/
 const OTHER_CHANNEL = /(시스템|포털|포탈|홈페이지|사이트|방문|우편|등기|온라인)/;
 const MAIL_WORD = /(이\s?메일|e-?mail|메일|전자\s?우편|@)/i;
 const AFTER_SELECTION = /((선발|선정|합격)\s?(자|결과)\s?(안내|발표|통보|공지|확인)|(선발|선정|합격)\s?(완료\s?)?(후|이후)(?![가-힣])|(선발|선정|합격)(된|되신)\s?(학생|자|분|경우))/;
+/* 장학팀이 **요청할 때만** 내는 추가 서류 — 「* 추가 서류 제출처: 메일(janghak@…)」 (2026-12-05 화면 점검 · 서울과기대 공로장학금: 신청은 통합정보시스템). 선발 뒤 단계와 같은 자리에서만 센다(신청방법이 메일 아닌 길일 때) */
+const ON_REQUEST = /추가\s?(서류|자료)/;
 const methodValue = (line) => (String(line || '').replace(/\s+/g, ' ').trim().match(METHOD_LABEL) || [])[1];
 /** i 번째 메일 줄에서 가장 가까운 **앞** 신청방법 줄 — { at, other } (없으면 null).
  *  other = 그 값이 메일이 아닌 길(시스템·포털·방문·우편…)이고 메일 낱말이 없다.
@@ -142,7 +144,7 @@ export function findApplyEmail(text) {
     if (!v || !v.ok) continue;
     /* 이 메일 줄의 절에서 신청은 다른 길 + 메일 줄은 선발 뒤 단계(위 METHOD_LABEL 머리말) — 접수처가 아니다 */
     const method = nearestMethodAt(lines, i);
-    if (method && method.other && lines.slice(method.at + 1, i + 1).some((l) => AFTER_SELECTION.test(l))) continue;
+    if (method && method.other && lines.slice(method.at + 1, i + 1).some((l) => AFTER_SELECTION.test(l) || ON_REQUEST.test(l))) continue;
     /* 이름표가 있는 줄이 이긴다. 같은 급이면 **먼저 나온 줄**을 쓴다 —
        공고는 접수 방법을 앞에 적고 뒤에 부연을 단다. */
     if (!best || (v.explicit && !best.explicit)) best = v;
