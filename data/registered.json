@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -13900,11 +13900,6 @@
     {
      "name": "붙임1. 2026년 2학기 국가근로장학금 일반유형(추가) 학생신청 매뉴얼.pdf",
      "url": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/fileDefaultDownload.do?fileNo=845feccc15904c8eab3ec5720b1f524d&seq=1"
-    },
-    {
-     "name": "본문이미지-1638x1163.gif",
-     "url": "https://www.kookmin.ac.kr/content/05sub/style0005/images/common/webacc.gif",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12488/view.do?currentPageNo=1",
@@ -28477,11 +28472,6 @@
     {
      "name": "2026년 재단법인 국민대학교 해공장학회 특별장학금 선발 공고_학생용.hwp",
      "url": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/fileDefaultDownload.do?fileNo=78414a371e9540b2941f1867c6f4772b&seq=1"
-    },
-    {
-     "name": "본문이미지-1638x1163.gif",
-     "url": "https://www.kookmin.ac.kr/content/05sub/style0005/images/common/webacc.gif",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12686/view.do?currentPageNo=1",
@@ -28958,7 +28948,13 @@
     "selective": true
    },
    "documents": [
-    "지원 자격·제출 서류는 원문 공고에서 확인"
+    "국민기초생활보장수급자 증명서",
+    "한부모가족 증명서",
+    "자활근로자 확인서",
+    "장애수당 대상자 확인서",
+    "장애인연금 대상자 확인서",
+    "차상위계층 확인서",
+    "차상위 본인부담경감대상자 증명서"
    ],
    "duplicable": true,
    "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
@@ -28993,7 +28989,22 @@
      "id": "notice:https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTAlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg=="
     }
    ],
-   "scopeFrom": "같은 사업이 고려대학교 게시판에도 올라옴(자동) — 고려대학교 게시판 https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTAlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D"
+   "scopeFrom": "같은 사업이 고려대학교 게시판에도 올라옴(자동) — 고려대학교 게시판 https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTAlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "eligibilityLines": [
+    "■ 지원 자격",
+    "아래 두 가지 자격을 모두 충족하는 자",
+    "1) 학업 성적 기준",
+    "- 국내 4년제 대학교 재학생으로서, 26-1학기 성적의 평균이 3.8/4.5점 이상",
+    "- 만점이 4.3점인 경우, 3.6/4.3점 이상",
+    "- 복학생인 경우, 휴학 직전학기 성적 기준",
+    "※ 정규학기 내 재학생만 지원 가능 (건축학과 등 예외 인정 / 초과학기생 제외)",
+    "2) 경제적 기준",
+    "- 기초생활수급자/ 차상위복지급여수급자 (※ 관련 증빙서류 제출 필수)"
+   ],
+   "eligibilityFrom": "공고문 첨부",
+   "openDate": "2026-12-09",
+   "announceDate": "2026-12-24",
+   "documentsFrom": "공고문 첨부"
   },
   {
    "id": "auto-kuk2351213877artclviewdo",
@@ -29084,16 +29095,22 @@
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
-   "deadline": null,
+   "deadline": "2026-12-12",
    "listedAt": "2026-12-04",
-   "period": "접수 기간 원문 확인",
+   "period": "접수 기간 ~2026-12-12",
    "summary": "국민대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
     "selective": true,
     "schoolOnly": "국민대학교"
    },
    "documents": [
-    "지원 자격·제출 서류는 원문 공고에서 확인"
+    "국민기초생활보장수급자 증명서",
+    "한부모가족 증명서",
+    "자활근로자 확인서",
+    "장애수당 대상자 확인서",
+    "장애인연금 대상자 확인서",
+    "차상위계층 확인서",
+    "차상위 본인부담경감대상자 증명서"
    ],
    "duplicable": true,
    "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
@@ -29117,15 +29134,26 @@
      "name": "본문이미지-716x1332.jpg",
      "url": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=2fb572cd79c748bfae8fda0d9c1030ac",
      "bodyImage": true
-    },
-    {
-     "name": "본문이미지-1638x1163.gif",
-     "url": "https://www.kookmin.ac.kr/content/05sub/style0005/images/common/webacc.gif",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12700/view.do?currentPageNo=1",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "deadlineFrom": "공고문 첨부",
+   "openDate": "2026-12-09",
+   "announceDate": "2026-12-24",
+   "documentsFrom": "공고문 첨부",
+   "eligibilityFrom": "공고문 첨부",
+   "eligibilityLines": [
+    "■ 지원 자격",
+    "아래 두 가지 자격을 모두 충족하는 자",
+    "1) 학업 성적 기준",
+    "- 국내 4년제 대학교 재학생으로서, 26-1학기 성적의 평균이 3.8/4.5점 이상",
+    "- 만점이 4.3점인 경우, 3.6/4.3점 이상",
+    "- 복학생인 경우, 휴학 직전학기 성적 기준",
+    "※ 정규학기 내 재학생만 지원 가능 (건축학과 등 예외 인정 / 초과학기생 제외)",
+    "2) 경제적 기준",
+    "- 기초생활수급자/ 차상위복지급여수급자 (※ 관련 증빙서류 제출 필수)"
+   ]
   },
   {
    "id": "auto-2bnum57138cate0qidx57138",
