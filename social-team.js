@@ -29,23 +29,27 @@ const tm = {
   counts: null,        // { 공고 id: 글 수 }
   countsAt: 0,
   countsBusy: false,
+  err: {},             // { posts · cards · offers } — 못 받아 왔을 때의 답(없는 것과 못 받은 것을 가른다)
 };
-function tmReset() { tm.posts = null; tm.cards = null; tm.offers = null; tm.counts = null; tm.countsAt = 0; }
+function tmReset() { tm.posts = null; tm.cards = null; tm.offers = null; tm.counts = null; tm.countsAt = 0; tm.err = {}; }
 
 async function tmLoadPosts() {
   let q = 'select=id,nickname,school,activity_id,activity_title,title,body,roles,need,joined,same_school,price,status,created_at,expires_at,mine,my_offer,room_id,waiting&order=id.desc&limit=60';
   if (tm.filter) q += `&activity_id=eq.${encodeURIComponent(tm.filter.id)}`;
   const res = await scList('team_posts_v', q);
+  tm.err.posts = res.ok ? null : res;
   tm.posts = res.ok && Array.isArray(res.json) ? res.json : [];
   return tm.posts;
 }
 async function tmLoadCards() {
   const res = await scList('team_cards_v', 'select=id,nickname,school,dept,roles,skills,intro,open,price,mine,wins,win_titles,updated_at&order=updated_at.desc&limit=60');
+  tm.err.cards = res.ok ? null : res;
   tm.cards = res.ok && Array.isArray(res.json) ? res.json : [];
   return tm.cards;
 }
 async function tmLoadOffers() {
   const res = await scList('team_offers_v', 'select=id,kind,post_id,post_title,activity_title,message,status,created_at,expires_at,incoming,held_tokens,held_free,other_nickname,other_school,other_dept,other_roles,other_skills,other_intro,other_wins&order=id.desc&limit=60');
+  tm.err.offers = res.ok ? null : res;
   tm.offers = res.ok && Array.isArray(res.json) ? res.json : [];
   return tm.offers;
 }
@@ -65,7 +69,7 @@ function tmPostHtml(p) {
       <div class="sc-ticket-main">
         ${p.activity_title ? `<p class="sc-post-ref">${esc(p.activity_title)}</p>` : ''}
         <p class="sc-item-title">${esc(p.title)}${p.status !== 'open' ? '<span class="sc-tag">마감</span>' : ''}</p>
-        <p class="sc-body">${esc(p.body)}</p>
+        <p class="sc-post-body">${esc(p.body)}</p>
         <span class="sc-roles"><span class="sc-tag need">${left ? `${left}명 찾는 중` : '정원이 찼어요'}</span>${p.same_school ? '<span class="sc-tag">우리 학교만</span>' : ''}${(p.roles || []).map((r) => `<span class="sc-tag">${esc(r)}</span>`).join('')}</span>
         <p class="sc-post-meta"><span>${esc(p.nickname)} · ${esc(p.school)}</span><span class="sc-post-nums">${esc(scWhen(p.created_at))}</span></p>
       </div>
@@ -85,7 +89,7 @@ function tmRender(pane) {
   box.innerHTML = `
     <div class="chip-group sc-sub">
       ${[['posts', '모집 글'], ['cards', '팀 구해요'], ['offers', `받은·보낸 신청${incoming ? ' ' + incoming : ''}`]].map(([k, l]) =>
-        `<button type="button" class="chip ${tm.sub === k ? 'active' : ''}" data-tm="sub" data-v="${k}">${esc(l)}</button>`).join('')}
+        `<button type="button" class="chip ${tm.sub === k ? 'active' : ''}" aria-pressed="${tm.sub === k}" data-tm="sub" data-v="${k}">${esc(l)}</button>`).join('')}
     </div>
     <div id="tm-body">${scSkel(3)}</div>`;
   if (tm.offers === null) tmLoadOffers().then(() => { if (sc.tab === 'team' && tm.sub !== 'offers') tmRender(); });
@@ -104,7 +108,8 @@ async function tmDrawPosts() {
       <button class="btn btn-primary" data-tm="compose">모집 글 쓰기</button>
     </div>
     ${scHow('지원 값은 어떻게 되나요', '지원 값은 글마다 팀장이 정해요. 지원하면 그 값을 맡겨 두고, 팀장이 받아 주면 쓰이고 거절하거나 사흘 동안 답이 없으면 돌아와요. 이번 주 무료 횟수가 남아 있으면 토큰 대신 그것부터 써요.')}
-    ${posts.length ? posts.map(tmPostHtml).join('') : '<div class="empty">아직 모집 글이 없어요</div>'}`;
+    ${tm.err.posts ? scLoadFail(tm.err.posts) : posts.length ? posts.map(tmPostHtml).join('')
+      : '<div class="empty">아직 모집 글이 없어요<span class="empty-sub">공모전·대외활동을 함께할 사람을 먼저 찾아 보세요</span><button type="button" class="btn btn-outline btn-empty" data-tm="compose">모집 글 쓰기</button></div>'}`;
 }
 async function tmDrawCards() {
   const cards = await tmLoadCards();
@@ -117,25 +122,25 @@ async function tmDrawCards() {
       <span class="sc-bar-free">카드를 열어 두면 팀장이 영입을 제안해요</span>
       <button class="btn btn-outline" data-tm="card-edit">${mine ? `내 카드 고치기${mine.open ? '' : ' (닫아 둠)'}` : '내 카드 만들기'}</button>
     </div>
-    ${others.length ? others.map((c) => `
+    ${tm.err.cards ? scLoadFail(tm.err.cards) : others.length ? others.map((c) => `
       <div class="sc-item sc-ticket">
         <div class="sc-ticket-main">
           <p class="sc-item-title">${esc(c.nickname)}${c.wins ? `<span class="sc-tag ok">합격 인증 ${c.wins}</span>` : ''}</p>
           <p class="sc-post-meta">${esc(c.school)}${c.dept ? ' · ' + esc(c.dept) : ''}</p>
           ${tmRolesHtml(c.roles)}
-          ${c.skills ? `<p class="sc-body">${esc(c.skills)}</p>` : ''}
-          ${c.intro ? `<p class="sc-body">${esc(c.intro)}</p>` : ''}
+          ${c.skills ? `<p class="sc-post-body">${esc(c.skills)}</p>` : ''}
+          ${c.intro ? `<p class="sc-post-body">${esc(c.intro)}</p>` : ''}
           ${(c.win_titles || []).length ? `<p class="sc-post-meta">${c.win_titles.map((t) => esc(t)).join(' · ')}</p>` : ''}
         </div>
         ${scStub('제안 값', c.price)}
         <div class="sc-item-acts"><button type="button" class="btn btn-primary" data-tm="scout" data-card="${c.id}" data-name="${esc(c.nickname)}" data-price="${Number(c.price) || 0}">영입 제안</button></div>
-      </div>`).join('') : '<div class="empty">아직 열어 둔 카드가 없어요</div>'}`;
+      </div>`).join('') : `<div class="empty">아직 열어 둔 카드가 없어요${mine ? '' : '<span class="empty-sub">내 카드를 만들어 두면 팀장이 먼저 제안해요</span><button type="button" class="btn btn-outline btn-empty" data-tm="card-edit">내 카드 만들기</button>'}</div>`}`;
 }
 async function tmDrawOffers() {
   const offers = await tmLoadOffers();
   const el = document.getElementById('tm-body');
   if (!el || sc.tab !== 'team' || tm.sub !== 'offers') return;
-  el.innerHTML = offers.length ? offers.map((o) => `
+  el.innerHTML = tm.err.offers ? scLoadFail(tm.err.offers) : offers.length ? offers.map((o) => `
     <div class="sc-item">
       <p class="sc-post-ref">${esc(o.post_title)}${o.activity_title ? ' · ' + esc(o.activity_title) : ''}</p>
       <p class="sc-item-title">${o.incoming ? (o.kind === 'apply' ? `${esc(o.other_nickname)} 님이 지원했어요` : `${esc(o.other_nickname)} 팀장이 영입을 제안했어요`)
@@ -149,7 +154,7 @@ async function tmDrawOffers() {
                           <button type="button" class="btn btn-primary" data-tm="answer" data-id="${o.id}" data-ok="1">받기</button>`
           : `<span class="sc-post-meta">답을 기다리는 중 · ${o.held_free ? '무료 1번 맡김' : Number(o.held_tokens) ? `토큰 ${Number(o.held_tokens)} 맡김` : '맡긴 것 없음'}</span><button type="button" class="btn-link" data-tm="cancel" data-id="${o.id}">거두기</button>`}
       </div>
-    </div>`).join('') : '<div class="empty">받거나 보낸 신청이 없어요</div>';
+    </div>`).join('') : '<div class="empty">받거나 보낸 신청이 없어요<span class="empty-sub">모집 글에 지원하거나 지원을 받으면 여기에 모여요</span></div>';
 }
 
 /* ---------------- 쓰기 ---------------- */
@@ -159,12 +164,12 @@ function tmCompose(ref) {
   scSheet(`
     <h3 class="sheet-title">팀원 모집</h3>
     ${r ? `<p class="sc-post-ref">${esc(r.title || '')}</p>` : '<p class="sc-lead">공고에 붙이려면 그 공고 화면 아래의 「팀원 모집 글 쓰기」에서 시작해요.</p>'}
-    <label class="field"><span class="field-label">제목</span><input type="text" id="tm-title" maxlength="60" placeholder="예: 디자이너 한 분 구해요" /></label>
+    <label class="field"><span class="field-label">제목</span><input type="text" id="tm-title" maxlength="60" placeholder="예: 디자이너 한 분 구해요" data-keep="tm:new:title" value="${esc(scDraft('tm:new:title'))}" /></label>
     <label class="field"><span class="field-label">팀 소개 · 찾는 사람</span>
-      <textarea id="tm-body-in" rows="6" maxlength="1500"></textarea>
+      <textarea id="tm-body-in" rows="6" maxlength="1500" data-keep="tm:new:body">${esc(scDraft('tm:new:body'))}</textarea>
       <span class="field-hint">연락처·링크는 적을 수 없어요. 연락은 팀 방에서 나눠요.</span></label>
     <div class="field"><span class="field-label">찾는 역할 (여러 개)</span>
-      <div class="chip-group" id="tm-roles">${TM_ROLES.map((x) => `<button type="button" class="chip" data-sc="multi" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+      <div class="chip-group" id="tm-roles">${TM_ROLES.map((x) => `<button type="button" class="chip" aria-pressed="false" data-sc="multi" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
     <div class="field"><span class="field-label">몇 명</span>${scChips('tm-need', TM_NEEDS.map((n) => [n, `${n}명`]), 1)}</div>
     <div class="field"><span class="field-label">지원 값 (내가 정해요)</span>${scPriceChips('tm-price', 'team_apply')}
       <span class="field-hint">지원하는 사람이 맡기는 토큰이에요. 받아 주면 쓰이고(나에게 오지는 않아요), 거절하면 돌아가요. 값을 두면 진지한 지원만 와요.</span></div>
@@ -185,6 +190,7 @@ async function tmPostSend(btn) {
     p_same_school: !!(same && same.checked), p_days: 30, p_price: Number(scPicked('tm-price') || 0),
   });
   if (!res.ok) { scErrShow('tm-err', scErrText(res)); return; }
+  scDraftClear('tm:new:');
   closeSheet();
   toast('모집 글을 올렸어요');
   tmReset();
@@ -200,14 +206,14 @@ function tmApplyOpen(id) {
       「팀 구해요」 카드를 만들어 두면 팀장이 내 역할·소개를 함께 봐요.</p>
     <label class="field"><span class="field-label">한마디</span><input type="text" id="tm-msg" maxlength="300" placeholder="맡을 수 있는 일을 적어 주세요" /></label>
     <p class="auth-err" id="tm-aerr" hidden></p>
-    <button class="btn btn-primary btn-lg" data-tm="apply-send" data-id="${esc(id)}">지원하기</button>`);
+    <button class="btn btn-primary btn-lg" data-tm="apply-send" data-id="${esc(id)}">${esc(scCommitLabel('team_apply', post ? post.price : null, '지원'))}</button>`);
 }
 async function tmApplySend(id) {
+  const was = scSnap();
   const res = await scRpc('team_apply', { p_post: Number(id), p_message: scVal('tm-msg') });
   if (!res.ok) { if (/no_tokens|not_verified/.test(scErrCode(res))) { closeSheet(); scFail(res); } else scErrShow('tm-aerr', scErrText(res)); return; }
   closeSheet();
-  toast('지원했어요 · 팀장이 받아 주면 팀 방이 열려요');
-  scLoadWallet();
+  toast('지원했어요' + (await scSpentNote(was, '맡겼어요') || ' · 팀장이 받아 주면 팀 방이 열려요'));
   tmReset();
   if (sc.tab === 'team') tmRender();
 }
@@ -223,14 +229,14 @@ async function tmScoutOpen(cardId, name, price) {
     <div class="field"><span class="field-label">어느 팀으로</span>${scChips('tm-spost', mine.map((p) => [p.id, p.title]), mine[0].id)}</div>
     <label class="field"><span class="field-label">한마디</span><input type="text" id="tm-smsg" maxlength="300" /></label>
     <p class="auth-err" id="tm-serr" hidden></p>
-    <button class="btn btn-primary btn-lg" data-tm="scout-send" data-card="${esc(cardId)}">제안 보내기</button>`);
+    <button class="btn btn-primary btn-lg" data-tm="scout-send" data-card="${esc(cardId)}">${esc(scCommitLabel('team_scout', price, '제안'))}</button>`);
 }
 async function tmScoutSend(cardId) {
+  const was = scSnap();
   const res = await scRpc('team_scout', { p_post: Number(scPicked('tm-spost')), p_card: Number(cardId), p_message: scVal('tm-smsg') });
   if (!res.ok) { if (/no_tokens/.test(scErrCode(res))) { closeSheet(); scFail(res); } else scErrShow('tm-serr', scErrText(res)); return; }
   closeSheet();
-  toast('제안을 보냈어요');
-  scLoadWallet();
+  toast('제안을 보냈어요' + await scSpentNote(was, '맡겼어요'));
   tm.offers = null;
 }
 async function tmAnswer(id, ok) {
@@ -251,7 +257,7 @@ async function tmCardEdit() {
     <h3 class="sheet-title">팀 구해요 카드</h3>
     <p class="sc-lead">닉네임·학교·학과와 함께 보여요. 합격 인증을 받았으면 그 수도 함께 보여요.</p>
     <div class="field"><span class="field-label">할 수 있는 역할 (여러 개)</span>
-      <div class="chip-group" id="tm-croles">${TM_ROLES.map((x) => `<button type="button" class="chip ${(c.roles || []).includes(x) ? 'active' : ''}" data-sc="multi" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+      <div class="chip-group" id="tm-croles">${TM_ROLES.map((x) => `<button type="button" class="chip ${(c.roles || []).includes(x) ? 'active' : ''}" aria-pressed="${(c.roles || []).includes(x)}" data-sc="multi" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
     <label class="field"><span class="field-label">쓸 줄 아는 것</span><input type="text" id="tm-cskills" maxlength="200" value="${esc(c.skills || '')}" placeholder="예: 피그마 · 파이썬 · 영상 편집" /></label>
     <label class="field"><span class="field-label">소개</span><textarea id="tm-cintro" rows="4" maxlength="300">${esc(c.intro || '')}</textarea>
       <span class="field-hint">연락처·링크는 적을 수 없어요.</span></label>
@@ -322,16 +328,17 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     const k = b.dataset.tm;
     if (k === 'sub') { tm.sub = b.dataset.v; tmRender(); }
     else if (k === 'compose') tmCompose();
-    else if (k === 'post-send') tmPostSend(b);
+    else if (k === 'post-send') scRun(b, () => tmPostSend(b), '올리는 중…');
     else if (k === 'apply') tmApplyOpen(b.dataset.id);
-    else if (k === 'apply-send') tmApplySend(b.dataset.id);
-    else if (k === 'scout') tmScoutOpen(b.dataset.card, b.dataset.name, b.dataset.price);
-    else if (k === 'scout-send') tmScoutSend(b.dataset.card);
-    else if (k === 'answer') tmAnswer(b.dataset.id, b.dataset.ok === '1');
-    else if (k === 'cancel') scRpc('team_offer_cancel', { p_offer: Number(b.dataset.id) }).then((res) => { if (!res.ok) toast(scErrText(res)); else { toast('신청을 거뒀어요 · 맡긴 것이 돌아왔어요'); scLoadWallet(); } tm.offers = null; tmRender(); });
-    else if (k === 'close') scRpc('team_post_close', { p_id: Number(b.dataset.id) }).then((res) => { if (!res.ok) toast(scErrText(res)); else toast('글을 마감했어요'); tmReset(); tmRender(); });
-    else if (k === 'card-edit') tmCardEdit();
-    else if (k === 'card-save') tmCardSave();
+    else if (k === 'apply-send') scRun(b, () => tmApplySend(b.dataset.id), '보내는 중…');
+    else if (k === 'scout') scRun(b, () => tmScoutOpen(b.dataset.card, b.dataset.name, b.dataset.price));
+    else if (k === 'scout-send') scRun(b, () => tmScoutSend(b.dataset.card), '보내는 중…');
+    else if (k === 'answer') scRun(b, () => tmAnswer(b.dataset.id, b.dataset.ok === '1'));
+    /* 거두기·마감은 되돌릴 수 없다 — 두 번 눌러야 한다(F11) */
+    else if (k === 'cancel') { if (scArm(b, '한 번 더 누르면 거둬요')) scRun(b, () => scRpc('team_offer_cancel', { p_offer: Number(b.dataset.id) }).then((res) => { if (!res.ok) toast(scErrText(res)); else { toast('신청을 거뒀어요 · 맡긴 것이 돌아왔어요'); scLoadWallet(); } tm.offers = null; tmRender(); })); }
+    else if (k === 'close') { if (scArm(b, '한 번 더 누르면 마감해요')) scRun(b, () => scRpc('team_post_close', { p_id: Number(b.dataset.id) }).then((res) => { if (!res.ok) toast(scErrText(res)); else toast('글을 마감했어요'); tmReset(); tmRender(); })); }
+    else if (k === 'card-edit') scRun(b, tmCardEdit);
+    else if (k === 'card-save') scRun(b, tmCardSave, '저장하는 중…');
     else if (k === 'filter-off') { tm.filter = null; tm.posts = null; tmRender(); }
     else if (k === 'ref-compose') { const ref = tmRefOf(b); if (ref) tmCompose(ref); }
     else if (k === 'ref-all') { const ref = tmRefOf(b); if (ref) { tm.filter = ref; tm.sub = 'posts'; tm.posts = null; scGoTab('team'); } }

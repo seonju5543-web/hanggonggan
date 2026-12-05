@@ -18,32 +18,40 @@
 .sc-note .btn { flex: none; padding: var(--space-8) var(--space-12); font-size: var(--t-sm); }
 .sc-me { font-size: var(--t-sm); color: var(--text-sub); margin-bottom: var(--sp-2); display: flex; gap: var(--space-8); align-items: center; }
 .sc-me .btn-link, .sc-blocks-link { font-size: var(--t-xs); background: none; border: 0; padding: 0; cursor: pointer; }
-.sc-blocks-link { display: block; margin: var(--sp-3) auto 0; color: var(--text-weak); }
+.sc-blocks-link { display: block; margin: var(--sp-3) auto 0; color: var(--text-sub); }
 .sc-lead { font-size: var(--t-sm); color: var(--text-sub); line-height: 1.7; margin-bottom: var(--sp-2); }
 .sc-h { font-size: var(--t-md); font-weight: 800; color: var(--text); margin: var(--sp-3) 0 var(--sp-1); }
+/* 시트 안의 작은 제목(「댓글 3」·「주선 팀 2/3」) — 앱 공통의 옅은 회색은 읽어야 하는 글자에는 흐리다 */
+.sc-sheet h4.sc-h { color: var(--text-sub); }
 .sc-wide { width: 100%; margin-bottom: var(--sp-2); padding-top: var(--space-12); padding-bottom: var(--space-12); }
 .sc-sub { margin-bottom: var(--sp-2); }
 /* 위쪽 탭 다섯 — **글자 탭 + 밑줄**(2026-12-05 디자인 개선 ①). 전에는 탭도 아래 칩도 같은 알약이라 두 줄의 위계가 없었다.
    모양은 앱에 이미 있는 탭(.inq-tabs — 게시 요청·광고 문의)과 같다: 한 줄에 똑같은 너비 · 아래 가는 선 · 고른 칸만 진한 밑줄. */
 .sc-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); margin-bottom: var(--sp-2); }
-.sc-tab { border: 0; background: none; font: inherit; font-size: var(--t-md); font-weight: 700; color: var(--text-weak); padding: var(--space-12) 0 var(--space-8);
+.sc-tab { border: 0; background: none; font: inherit; font-size: var(--t-md); font-weight: 700; color: var(--text-sub); padding: var(--space-12) 0;
   border-bottom: var(--space-2) solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .sc-tab.active { color: var(--text); border-bottom-color: var(--text); }
-.sc-tab:active { color: var(--accent); }
+/* 누르는 순간의 색은 기다리지 않고 바로 — 뗄 때만 부드럽게 돌아간다 */
+.sc-tab:active { color: var(--accent); transition-duration: 0s; }
+/* 「대화」 탭의 새 말 점 — 아래 탭의 점만으로는 커뮤니티 안 어디인지 몰랐다 */
+.sc-tab.has-new::after { content: ''; display: inline-block; width: var(--space-6); height: var(--space-6); margin-left: var(--space-4); border-radius: var(--radius-pill); background: var(--red); vertical-align: top; }
 
 /* 탭 맨 위 한 줄 — 왼쪽에 지금 상태(이번 주 무료 · 게시판 설명), 오른쪽에 쓰기 단추.
    전에는 탭마다 화면 너비를 다 쓰는 남색 단추가 똑같이 깔려 있었다(개선 ④ — 가장 큰 것이 가장 중요한 것이 아니었다). */
 .sc-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--sp-1); min-height: var(--space-40); }
 .sc-bar-free { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4) var(--space-8); min-width: 0; font-size: var(--t-sm); color: var(--text-sub); }
-.sc-bar-free small, .sc-free small { font-size: var(--t-xs); color: var(--text-weak); font-variant-numeric: tabular-nums; }
-.sc-bar .btn { flex: none; width: auto; white-space: nowrap; padding: var(--space-8) var(--space-16); font-size: var(--t-sm); }
+.sc-bar-free small, .sc-free small { font-size: var(--t-xs); color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.sc-bar .btn { flex: none; width: auto; white-space: nowrap; padding: var(--space-12) var(--space-16); font-size: var(--t-sm); }
 .sc-free { display: flex; align-items: center; gap: var(--space-8); flex: none; }
 
 /* 접어 둔 설명 — 눌러야 펴진다 */
 .sc-how { margin-bottom: var(--sp-2); font-size: var(--t-sm); color: var(--text-sub); }
-.sc-how summary { display: inline-block; cursor: pointer; font-size: var(--t-xs); color: var(--text-weak); text-decoration: underline; text-underline-offset: var(--space-2); list-style: none; }
+/* 밑줄 친 회색 글씨는 '다른 데로 가는 링크'로 읽혔다 — 펴는 것이라는 표시(▾)를 달고, 읽히는 색으로(2026-12-05 디자인 검토 F41·F23) */
+.sc-how summary { display: inline-flex; align-items: center; min-height: var(--space-32); cursor: pointer; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); list-style: none; }
 .sc-how summary::-webkit-details-marker { display: none; }
-.sc-how[open] summary { color: var(--text-sub); }
+.sc-how summary::after { content: '▾'; margin-left: var(--space-4); }
+.sc-how[open] summary::after { content: '▴'; }
+.sc-how[open] summary { color: var(--text); }
 .sc-how p { margin-top: var(--space-6); line-height: 1.7; }
 
 /* 점 — 몇 중 몇(과팅 자리 · 이번 주 무료 횟수). 찬 것은 진하게, 빈 것은 테두리만 */
@@ -52,7 +60,7 @@
 .sc-pips i.on { background: var(--text); border-color: var(--text); }
 .sc-seats { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-6) var(--space-16); margin: var(--space-2) 0; }
 .sc-seats-side { display: inline-flex; align-items: center; gap: var(--space-6); }
-.sc-seats-side small { font-size: var(--t-xs); color: var(--text-weak); }
+.sc-seats-side small { font-size: var(--t-xs); color: var(--text-sub); }
 
 /* 값 꼬리표 — 글 줄 오른쪽의 **티켓 반쪽**(개선 ②). 왼쪽 점선은 뜯는 선이다 — 이 글에 지원하면 이만큼을 맡긴다는 뜻.
    그 글에서 가장 먼저 봐야 할 숫자인데 회색 줄글 끝에 묻혀 있었다. 화면에서 도드라지는 것은 이것 하나로 둔다. */
@@ -61,10 +69,11 @@
 .sc-ticket > .sc-item-acts { grid-column: 1 / -1; }
 .sc-stub { display: grid; justify-items: center; align-content: center; gap: 0; min-width: var(--space-40); padding: var(--space-6) 0 var(--space-6) var(--space-12);
   border-left: 1px dashed var(--text-weak); color: var(--text); text-align: center; }
-.sc-stub small { font-size: var(--t-2xs); font-weight: 600; color: var(--text-weak); white-space: nowrap; }
+.sc-stub small { font-size: var(--t-2xs); font-weight: 600; color: var(--text-sub); white-space: nowrap; }
 .sc-stub b { font-size: var(--t-2xl); font-weight: 800; line-height: 1.2; letter-spacing: var(--track-display); font-variant-numeric: tabular-nums; }
 .sc-stub i { font-size: var(--t-2xs); font-style: normal; font-weight: 600; color: var(--text-sub); }
-.sc-stub.free b { font-size: var(--t-md); color: var(--green); letter-spacing: var(--track-text); }
+/* 값이 0 인 글 — 어디서나 「값 없음」으로 부른다(전에는 꼬리표만 초록 「무료」였다 · 이번 주 '무료 횟수'와 헷갈렸다) */
+.sc-stub.free b { font-size: var(--t-md); color: var(--text-sub); letter-spacing: var(--track-text); }
 .sc-tag.need { color: var(--accent); background: var(--accent-soft); }
 
 /* 내가 한 일의 답 — 숫자가 바뀐 자리가 한 번 톡(추천 · 토큰). 목록이 그려질 때는 움직이지 않는다.
@@ -75,13 +84,18 @@
 .sc-purse.sc-bump.down { color: var(--text-sub); }
 .sc-purse.sc-bump.up { color: var(--green); }
 .sc-purse { transition: color var(--dur) var(--ease); }
+/* 두 번 눌러야 하는 일(지우기·나가기·토큰 쓰기) — 한 번 누른 동안은 빨간 글씨로 무슨 일이 일어나는지 말한다 */
+.sc-armed, .chip.sc-armed, .btn.sc-armed, .btn-link.sc-armed { color: var(--red); border-color: var(--red); }
+/* 서버에 다녀오는 동안 */
+.sc-sheet [aria-busy="true"], #community-body [aria-busy="true"] { opacity: 0.6; cursor: progress; }
 .sc-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-2); margin-bottom: var(--sp-2); scrollbar-width: none; }
 .sc-scroll::-webkit-scrollbar { display: none; }
 .sc-scroll .chip { white-space: nowrap; flex: none; }
 .sc-chip-add { color: var(--accent); }
 /* 신청할 때 무엇이 나가는지 한 줄(올린 사람이 정한 값 · 이번 주 무료) — 안내 글보다 한 단계 도드라지게 */
 .sc-cost { margin: 0 0 var(--space-8); padding: var(--space-12); border-radius: var(--radius-xs); background: var(--accent-soft); color: var(--text); font-size: var(--t-sm); font-weight: 600; line-height: 1.5; }
-.sc-check { display: flex; align-items: center; gap: var(--space-8); font-size: var(--t-sm); color: var(--text-sub); margin: var(--space-8) 0 var(--sp-2); cursor: pointer; }
+.sc-check { display: flex; align-items: center; gap: var(--space-8); min-height: var(--space-40); font-size: var(--t-sm); color: var(--text-sub); margin: var(--space-8) 0 var(--sp-2); cursor: pointer; }
+.sc-check small { font-size: var(--t-xs); color: var(--text-sub); }
 /* 체크 상자 — 앱의 입력칸 공통 규칙(너비 100%·모양 없음)을 그대로 받으면 **빈 글상자**로 보인다(2026-11-30 시안 사진으로 확인).
    로그인 화면의 「아이디 저장」(.auth-remember)과 같은 모양으로 맞춘다. */
 .sc-check input { width: var(--space-20); height: var(--space-20); padding: 0; flex: none; border-radius: var(--radius-xs);
@@ -105,11 +119,11 @@
 .sc-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--line); }
 .sc-row-main { display: grid; gap: var(--space-2); min-width: 0; flex: 1; }
 .sc-row-main b { font-size: var(--t-md); font-weight: 700; color: var(--text); }
-.sc-row-main small { font-size: var(--t-xs); color: var(--text-weak); }
+.sc-row-main small { font-size: var(--t-xs); color: var(--text-sub); }
 .sc-row-num { font-size: var(--t-md); font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; flex: none; }
 .sc-row-num.minus { color: var(--text-sub); }
 /* 앱의 .btn 은 너비를 다 쓴다 — 줄 안에서는 글자만큼만(안 그러면 왼쪽 이름을 덮는다 · 사진으로 확인) */
-.sc-row .btn, .sc-note .btn, .sc-item-acts .btn, .sc-acts .btn, .sc-attach-acts .btn, .sc-room-input .btn { flex: none; width: auto; white-space: nowrap; }
+.sc-row .btn, .sc-note .btn, .sc-item-acts .btn, .sc-acts .btn, .sc-attach-acts .btn, .sc-room-input .btn, .sc-seat .btn { flex: none; width: auto; white-space: nowrap; }
 .sc-row .btn { padding: var(--space-8) var(--space-12); font-size: var(--t-sm); }
 
 /* 꼬리표 */
@@ -127,6 +141,8 @@
 .sc-post-title, .sc-item-title { font-size: var(--t-md); font-weight: 700; color: var(--text); line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; }
 .sc-post-body { font-size: var(--t-sm); color: var(--text-sub); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sc-post-ref, .sc-post-board { font-size: var(--t-xs); font-weight: 600; color: var(--accent); margin-bottom: var(--space-4); }
+/* 목록에서는 한 줄로 — 긴 공고 이름이 제목보다 먼저 두세 줄을 차지했다 */
+.sc-post .sc-post-ref, .sc-ticket-main > .sc-post-ref { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 0; }
 .sc-post-meta { font-size: var(--t-xs); color: var(--text-weak); display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); align-items: center; }
 .sc-post.sc-ticket { gap: 0 var(--space-12); }
 .sc-post-nums { margin-left: auto; font-variant-numeric: tabular-nums; }
@@ -134,10 +150,21 @@
 .sc-item { padding: var(--space-16) 0; border-bottom: 1px solid var(--line); }
 .sc-item-acts, .sc-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-8) var(--space-12); margin-top: var(--space-8); }
 .sc-acts { justify-content: flex-start; margin: var(--sp-2) 0; }
-.sc-item-acts .btn, .sc-acts .btn { padding: var(--space-8) var(--space-16); font-size: var(--t-sm); }
-.sc-item-acts .btn-link, .sc-cmt-acts .btn-link, .sc-msg-foot .btn-link, .sc-room-actions .btn-link, .sc-seat .btn-link, .sc-attach-acts .btn-link, .sc-note .btn-link {
-  font-size: var(--t-xs); color: var(--text-weak); background: none; border: 0; padding: 0; cursor: pointer; }
-.sc-seat > .btn-link { color: var(--accent); }
+.sc-item-acts .btn, .sc-acts .btn { padding: var(--space-12) var(--space-16); font-size: var(--t-sm); }
+/* 작은 글자 단추 — 글자는 작아도 **누르는 자리는 손가락만큼**(보이지 않는 덧판 ::after · 모양은 그대로다).
+   색은 하는 일로 가른다(F42): 이어 가는 일(답글·채택)은 파랑, 물리는 일(신고·지우기·나가기)은 회색. 전에는 「답글」과 「신고」가 같은 회색 밑줄이었다 */
+.sc-item-acts .btn-link, .sc-cmt-acts .btn-link, .sc-msg-foot .btn-link, .sc-room-actions .btn-link, .sc-seat .btn-link, .sc-attach-acts .btn-link, .sc-note .btn-link, .sc-reply-to .btn-link, .sc-bar .btn-link {
+  font-size: var(--t-xs); color: var(--text-sub); background: none; border: 0; padding: 0; min-height: 0; cursor: pointer; }
+.sc-sheet .btn-link, #community-body .btn-link, .sc-attach .btn-link, .sc-purse { position: relative; }
+.sc-sheet .btn-link::after, #community-body .btn-link::after, .sc-attach .btn-link::after, .sc-purse::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1) calc(var(--space-8) * -1); }
+.sc-sheet .btn-link:active, #community-body .btn-link:active, .sc-attach .btn-link:active { color: var(--accent); }
+.btn-link.sc-link-go { color: var(--accent); font-weight: 600; text-decoration: none; }
+.sc-bar .btn-link { font-size: var(--t-sm); }
+.sc-seat .sc-peek { margin-top: var(--space-8); padding: var(--space-12) var(--space-16); font-size: var(--t-sm); }
+/* 휴대폰 브라우저가 누른 자리에 칠하는 파란 사각형을 끈다 — 누름 표시는 글자색으로 한다(앱 공통 규칙) */
+.sc-post, .sc-tab, .sc-room-row, .sc-attach-row, .sc-how summary, .sc-check, .sc-purse, .sc-sheet .btn-link, #community-body .btn-link, .sc-attach .btn-link, .sc-msg { -webkit-tap-highlight-color: transparent; }
+/* 시트 제목 바로 아래 — 상자·입력칸이 제목에 붙지 않게 */
+.sc-sheet .sheet-title + .sc-cost, .sc-sheet .sheet-title + .field, .sc-sheet .sheet-title + .sc-lead, .sc-sheet .sheet-title + .sc-post-ref, .sc-sheet .sheet-title + .sc-post-meta { margin-top: var(--sp-2); }
 .sc-body { font-size: var(--t-md); color: var(--text); line-height: 1.7; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; margin: var(--space-6) 0; }
 
 /* 댓글 */
@@ -147,9 +174,14 @@
 .sc-cmt-head { display: flex; align-items: center; gap: var(--space-8); font-size: var(--t-sm); color: var(--text); }
 .sc-cmt-head small { font-size: var(--t-2xs); color: var(--text-weak); }
 .sc-cmt-body { font-size: var(--t-md); line-height: 1.65; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; margin: var(--space-4) 0; }
-.sc-cmt-acts { display: flex; gap: var(--space-12); }
-.sc-cmt-form { position: sticky; bottom: 0; background: var(--surface); padding-top: var(--space-8); }
-.sc-reply-to { font-size: var(--t-xs); color: var(--accent); margin-bottom: var(--space-4); }
+.sc-cmt-acts { display: flex; gap: var(--space-16); }
+/* 아래에 붙는 입력줄 — 아이폰의 홈 막대에 가리지 않게 그만큼 띄운다 */
+.sc-cmt-form { position: sticky; bottom: 0; background: var(--surface); padding-top: var(--space-4); padding-bottom: env(safe-area-inset-bottom); }
+.sc-cmt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-12); }
+.sc-cmt-top .sc-check { margin: 0; }
+.sc-cmt-form .sc-room-input { margin-top: 0; }
+.sc-reply-to { display: inline-flex; align-items: center; gap: var(--space-8); min-height: var(--space-40); font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
+.sc-reply-to[hidden] { display: none; }
 
 /* 대화 목록 · 대화방 */
 .sc-rooms { display: grid; }
@@ -157,26 +189,32 @@
   border-bottom: 1px solid var(--line); cursor: pointer; color: inherit; font: inherit; }
 .sc-room-name { font-size: var(--t-md); font-weight: 700; color: var(--text); }
 .sc-room-name small { font-size: var(--t-xs); font-weight: 500; color: var(--text-weak); }
-.sc-room-last { grid-column: 1; font-size: var(--t-sm); color: var(--text-weak); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: var(--space-2); }
+.sc-room-last { grid-column: 1; font-size: var(--t-sm); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: var(--space-2); }
+.sc-room-unread { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; margin-right: 0; font-variant-numeric: tabular-nums; }
+.sc-room-row:active .sc-room-name, .sc-attach-row:active span { color: var(--accent); }
 .sc-room-when { grid-column: 2; grid-row: 1; font-size: var(--t-xs); color: var(--text-weak); }
 .sc-room-row.unread .sc-room-last { color: var(--text); font-weight: 600; }
-.sc-room { display: flex; flex-direction: column; min-height: 60vh; }
+.sc-room { display: flex; flex-direction: column; min-height: 60vh; min-height: 60dvh; }
 .sc-room-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); }
 .sc-room-head .sheet-title { margin-top: 0; }
-.sc-room-who { font-size: var(--t-xs); color: var(--text-weak); margin: var(--space-4) 0 var(--sp-1); }
+.sc-room-who { font-size: var(--t-xs); color: var(--text-sub); margin: var(--space-4) 0 var(--sp-1); }
 .sc-safety { margin-bottom: var(--sp-1); font-size: var(--t-sm); color: var(--text-sub); }
 .sc-safety summary { cursor: pointer; font-weight: 700; color: var(--text); padding: var(--space-8) 0; }
 .sc-safety ul { padding-left: var(--space-16); line-height: 1.6; }
-.sc-msgs { flex: 1; display: flex; flex-direction: column; gap: var(--space-8); overflow-y: auto; max-height: 50vh; padding: var(--space-8) 0; }
+.sc-msgs { flex: 1; display: flex; flex-direction: column; gap: var(--space-8); overflow-y: auto; max-height: 50vh; max-height: 50dvh; padding: var(--space-8) 0; }
 .sc-msg { max-width: 82%; align-self: flex-start; background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-8) var(--space-12); }
 .sc-msg.me { align-self: flex-end; background: var(--primary); color: var(--surface); }
 .sc-msg.pending { opacity: 0.6; }
+/* 같은 사람이 이어서 한 말은 한 묶음 — 사이를 좁히고, 시각·신고는 묶음의 마지막 말에만(가운데 말은 누르면 펴진다) */
+.sc-msg:not(.head) { margin-top: calc(var(--space-4) * -1); }
+.sc-msg:not(.tail):not(.open) .sc-msg-foot { display: none; }
+.sc-msg[data-sc="msg"] { cursor: pointer; }
 .sc-msg-who { display: block; font-size: var(--t-2xs); font-weight: 700; color: var(--text-sub); margin-bottom: var(--space-2); }
 .sc-msg-body { display: block; font-size: var(--t-md); line-height: 1.55; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
-.sc-msg-foot { display: flex; justify-content: flex-end; gap: var(--space-8); margin-top: var(--space-2); }
+.sc-msg-foot { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-12); margin-top: var(--space-2); }
 .sc-msg-when { font-size: var(--t-2xs); opacity: 0.65; }
 .sc-room-input { display: flex; gap: var(--space-8); margin-top: var(--space-8); }
-.sc-room .sc-room-input { position: sticky; bottom: 0; background: var(--surface); padding-top: var(--space-8); }
+.sc-room .sc-room-input { position: sticky; bottom: 0; background: var(--surface); padding-top: var(--space-8); padding-bottom: env(safe-area-inset-bottom); }
 .sc-room-input input { flex: 1; min-width: 0; }
 .sc-room-input .btn { flex: none; padding: var(--space-12) var(--space-16); }
 
@@ -184,7 +222,7 @@
 .sc-seat { padding: var(--space-12) 0; border-bottom: 1px solid var(--line); }
 .sc-seat.applied, .sc-seat.invited { background: var(--surface-2); border-radius: var(--radius-sm); padding-left: var(--space-12); padding-right: var(--space-12); margin-bottom: var(--space-4); }
 .sc-seat-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); font-size: var(--t-md); color: var(--text); }
-.sc-seat-head small { font-size: var(--t-xs); color: var(--text-weak); }
+.sc-seat-head small { font-size: var(--t-xs); color: var(--text-sub); }
 .sc-seat-head .sc-tag { margin-right: 0; }
 .sc-photo { display: block; width: 100%; max-width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-sm); margin: var(--space-8) 0; background: var(--surface-2); }
 .sc-photo[hidden] { display: none; }

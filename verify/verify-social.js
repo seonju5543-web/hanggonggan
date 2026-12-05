@@ -80,7 +80,7 @@ const VIEWS = {
   /* 진짜 서버처럼 '이 번호보다 뒤의 말'만 준다 — 내가 보낸 말도 다음 확인 때 진짜 번호로 돌아온다(보낸 말이 두 번 보이던 결함을 잡는 자리) */
   room_messages_v: (q) => {
     const after = Number((q.match(/id=gt\.(\d+)/) || [])[1] || 0);
-    const all = [{ id: 51, sender_no: 1, body: `안녕하세요 ${HOSTILE}`, created_at: now, mine: false }];
+    const all = [{ id: 50, sender_no: 1, body: '계세요?', created_at: now, mine: false }, { id: 51, sender_no: 1, body: `안녕하세요 ${HOSTILE}`, created_at: now, mine: false }];
     if (st.sent) all.push({ id: 52, sender_no: 2, body: st.sent, created_at: now, mine: true });
     return all.filter((m) => m.id > after);
   },
@@ -134,6 +134,7 @@ function startFake() {
         if (m && st.fail === m[1]) { st.fail = null; return send(400, { code: 'P0001', message: 'claim_exists', details: `Failing row contains (${RRN})` }); }
         if (m) return send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null);
         const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
+        if (v && st.failView === v[1]) { st.failView = null; return send(500, { message: 'boom' }); }   // 표 하나를 한 번 못 받게 한다(못 받은 것과 없는 것을 가르는지 본다)
         if (v && VIEWS[v[1]] && req.method === 'GET') return send(200, VIEWS[v[1]](decodeURIComponent(query)));
         if (v && req.method === 'GET') return send(200, []);
         return send(200, []);
@@ -292,7 +293,20 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.waitForTimeout(500);
     ok(await page.isVisible('#cm-boards'), '게시판 칩이 보인다');
     ok(/동아리 홍보.*승인을 기다리고/.test((await page.innerText('#community-body')).replace(/\n/g, ' ')), '내가 신청한 게시판은 「승인을 기다리고 있어요」로 보인다(게시판 칩에는 없다)');
-    eq(await page.$$eval('#cm-boards .chip', (c) => c.map((x) => x.textContent.trim())), ['인기', '자유게시판', '질문게시판', '공고 이야기', '내 글', '저장한 글', '+ 게시판 만들기'], '게시판 칩 — 열린 게시판만');
+    eq(await page.$$eval('#cm-boards .chip', (c) => c.map((x) => x.textContent.trim() + (x.getAttribute('aria-pressed') === 'true' ? '*' : ''))), ['인기*', '내 글', '저장한 글', '자유게시판', '질문게시판', '공고 이야기'],
+      '게시판 칩 — 열린 게시판만 · 「내 글」·「저장한 글」은 게시판 이름들 앞에(끝까지 밀지 않아도 보인다) · 고른 칩은 낭독기에도 읽힌다');
+    ok(await page.isVisible('.sc-bar [data-cm="compose"]') && await page.isVisible('.sc-bar [data-cm="board-new"]'), '🔴 처음 뜨는 「인기」에서도 글쓰기가 보인다 · 「게시판 만들기」는 칩 줄이 아니라 그 옆 한 줄에');
+    /* 못 받아 온 것을 「글이 없어요」라고 하지 않는다 — 까닭과 「다시 불러오기」 */
+    st.failView = 'cm_posts_v';
+    await page.click('#cm-boards .chip:has-text("자유게시판")');
+    await page.waitForTimeout(600);
+    {
+      const t = await page.innerText('#cm-list');
+      ok(/문제가 생겼어요/.test(t) && /다시 불러오기/.test(t) && !/첫 글을 남겨 보세요|글이 아직 없어요/.test(t), '🔴 글 목록을 못 받아 왔으면 「없어요」가 아니라 까닭과 「다시 불러오기」가 보인다', t);
+      await page.click('#cm-list [data-sc="retry"]');
+      await page.waitForTimeout(700);
+      ok(await page.isVisible('#cm-list .sc-post[data-cm="open"]'), '… 「다시 불러오기」를 누르면 글이 보인다');
+    }
     await page.click('#cm-boards .chip:has-text("자유게시판")');
     await page.waitForTimeout(500);
     ok(await page.evaluate(() => !window.__xss && document.querySelectorAll('#community-body img').length === 0), '🔴 남이 쓴 제목·닉네임의 태그가 요소가 되지 않는다(목록)');
@@ -308,10 +322,28 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       eq([await page.$eval('#detail-sheet [data-cm="vote"]', (b) => b.textContent.trim() + '/' + b.classList.contains('active')), received.filter((r) => r.path === '/rest/v1/cm_posts_v').length - before, lastRpc('post_vote') && lastRpc('post_vote').body],
         ['추천 4/true', 0, { p_id: 11 }], '🔴 추천은 누른 자리에서 바로 바뀐다 — 글을 통째로 다시 받아 그리지 않는다(전에는 화면이 한 번 깜박였다)');
     }
+    {
+      /* 댓글 — 익명 여부는 입력칸 **위**에 · 단 뒤에도 시트가 다시 열리지 않는다(보던 자리 그대로) */
+      const [anonTop, inTop] = await page.evaluate(() => [document.getElementById('cm-cmt-anon').getBoundingClientRect().top, document.getElementById('cm-cmt-in').getBoundingClientRect().top]);
+      ok(anonTop < inTop && /끄면 닉네임이 보여요/.test(await sheetText(page)), '🔴 댓글의 「익명으로」가 입력칸 위에 있고, 끄면 어떻게 되는지 적혀 있다(전에는 입력칸 아래 — 자판에 가렸다)', [anonTop, inTop]);
+      const seqBefore = await page.$eval('#detail-sheet .sc-sheet', (el) => el.dataset.seq);
+      await page.fill('#cm-cmt-in', '저도 궁금해요');
+      await page.click('#cm-cmt-form button[type="submit"]');
+      await page.waitForTimeout(600);
+      eq([lastRpc('comment_create') && lastRpc('comment_create').body, await page.$eval('#detail-sheet .sc-sheet', (el) => el.dataset.seq), await page.inputValue('#cm-cmt-in')],
+        [{ p_post: 11, p_body: '저도 궁금해요', p_anon: true, p_parent: null }, seqBefore, ''], '🔴 댓글을 달아도 시트를 통째로 다시 열지 않는다(같은 시트의 속만 바뀐다) · 입력칸은 비워진다');
+    }
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
     await page.click('[data-cm="compose"]');
     await page.waitForTimeout(300);
+    /* 쓰다 만 글 — 시트를 실수로 내려도 다시 열면 그대로다 */
+    await page.fill('#cm-title', '쓰다 만 제목');
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
+    await page.click('[data-cm="compose"]');
+    await page.waitForTimeout(300);
+    eq(await page.inputValue('#cm-title'), '쓰다 만 제목', '🔴 쓰다가 시트를 내려도 다시 열면 쓰던 글이 그대로 있다(전에는 사라졌다)');
     /* 체크 상자가 앱의 입력칸 공통 규칙(너비 100%)을 그대로 받아 **빈 글상자**로 보였다 — 2026-11-30 시안 사진으로 확인 */
     const box = await page.$eval('#cm-anon', (el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
     ok(box[0] > 0 && box[0] <= 24 && box[0] === box[1], '「익명으로」 체크 상자가 작은 네모다(글상자처럼 길게 늘어나지 않는다)', box);
@@ -322,6 +354,11 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     const pc = lastRpc('post_create');
     eq(pc && Object.keys(pc.body).sort(), ['p_anon', 'p_board', 'p_body', 'p_bounty', 'p_ref_id', 'p_ref_kind', 'p_ref_title', 'p_title'], '🔴 글쓰기가 보내는 칸 — 게시판·제목·본문·익명·붙은 공고·현상금뿐(닉네임·학교·학과 없음)');
     eq(pc && [pc.body.p_board, pc.body.p_anon, pc.body.p_bounty], [1, true, 0], '… 익명이 기본으로 켜져 있다');
+    await page.click('[data-cm="compose"]');
+    await page.waitForTimeout(300);
+    eq(await page.inputValue('#cm-title'), '', '… 올린 뒤에는 쓰던 글을 지운다(다음 글에 딸려 오지 않는다)');
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
 
     console.log('\n[5] 팀 모집');
     await tab(page, '팀 모집');
@@ -334,6 +371,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     ok(await page.evaluate(() => { const s = document.querySelector('#tm-body .sc-stub b'), m = document.querySelector('#tm-body .sc-post-meta'); return parseFloat(getComputedStyle(s).fontSize) > parseFloat(getComputedStyle(m).fontSize) * 1.5; }),
       '… 값이 줄글(회색 작은 글씨)보다 뚜렷이 크다 — 전에는 그 줄글 끝에 묻혀 있었다');
     ok(/올린 사람이 정한 값은 토큰 3개예요\. 신청하면 맡겨 둬요\(지금 30개\)/.test(await sheetText(page)), '🔴 지원 시트가 그 글의 값과 내 잔액을 말한다(이번 주 무료를 다 쓴 학생 — 토큰을 맡긴다)');
+    eq(await page.$eval('[data-tm="apply-send"]', (b) => b.textContent.trim()), '토큰 3개 맡기고 지원', '🔴 보내는 단추가 무엇이 나가는지 말한다(여는 단추와 같은 「지원하기」가 아니다)');
+    ok(await page.evaluate(() => /없음/.test(scStub('지원 값', 0)) && !/무료/.test(scStub('지원 값', 0))), '값이 0 인 글의 꼬리표도 「값 없음」이다(칩·안내와 같은 말 — 「무료」는 이번 주 무료 횟수에만 쓴다)');
     await page.fill('#tm-msg', '디자인 가능해요');
     await page.click('[data-tm="apply-send"]');
     await page.waitForTimeout(500);
@@ -399,6 +438,19 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       '🔴 과팅 글의 참가 값(주선자가 정한 것)이 목록과 시트에 보인다 · 이번 주 무료가 남았으면 그것부터 쓴다고 말한다');
     eq(await page.$$eval('#detail-sheet .sc-seat [data-sc="report"]', (b) => b.map((x) => [x.dataset.type, x.dataset.id])), [['photo', '7']], '🔴 자리의 「신고·차단」은 그 자리의 사람(프로필 번호)을 가리킨다 — 글 번호로 보내면 주선자가 신고됐다(리뷰 13번)');
     await shot(page, 'gating-sheet');
+    ok(await page.evaluate(() => { const c = document.querySelector('#detail-sheet .sc-cost'), a = document.querySelector('#detail-sheet [data-gt="apply"]'), s = document.querySelector('#detail-sheet .sc-seat'); return !!(c && a && s) && c.getBoundingClientRect().top < a.getBoundingClientRect().top && a.getBoundingClientRect().top < s.getBoundingClientRect().top; }),
+      '🔴 신청 단추와 그 값이 자리 목록 **위**에 있다 · 값 안내가 단추보다 먼저다(전에는 맨 아래까지 내려야 나왔다)');
+    /* 자리 신청 — 한 번 묻는다(값을 맡기는 일) */
+    await page.click('#detail-sheet [data-gt="apply"]');
+    await page.waitForTimeout(300);
+    eq([rpcs('gating_apply').length, await page.$eval('[data-gt="apply-send"]', (b) => b.textContent.trim())], [0, '무료 1번 쓰고 신청'], '🔴 「상대 팀으로 신청」을 눌러도 바로 나가지 않는다 — 무엇이 나가는지 적힌 단추를 한 번 더 눌러야 한다');
+    await page.click('[data-sc="back"]');
+    await page.waitForTimeout(600);
+    ok(/프로필 더 보기/.test(await sheetText(page)), '… 「돌아가기」를 누르면 보던 글로 돌아간다');
+    /* 프로필 더 보기 — 토큰이 나가는 일이라 두 번 눌러야 한다 */
+    await page.click('[data-gt="peek"]');
+    await page.waitForTimeout(300);
+    eq([rpcs('gating_peek').length, await page.$eval('[data-gt="peek"]', (b) => b.textContent.trim())], [0, '한 번 더 누르면 토큰 2개를 써요'], '🔴 「프로필 더 보기」는 한 번 눌러서는 토큰이 안 나간다(단추가 무슨 일이 일어나는지 말한다)');
     await page.click('[data-gt="peek"]');
     await page.waitForTimeout(500);
     eq(lastRpc('gating_peek') && lastRpc('gating_peek').body, { p_seat: 71 }, '프로필 더 보기 — 자리 번호만 보낸다');
@@ -421,11 +473,19 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await tab(page, '대화');
     ok(/디자이너 구해요/.test(await page.innerText('#sc-pane')), '대화 목록에 방이 보인다');
     ok(await page.isVisible('.nav-item[data-nav="community"] .nav-dot'), '안 읽은 말이 있으면 아래 탭에 점이 뜬다');
+    eq([await page.$eval('.sc-room-row .sc-room-unread', (e) => e.textContent.replace(/\s+/g, ' ').trim()), await page.$eval('.sc-tab[data-v="chat"]', (t) => t.classList.contains('has-new') && t.getAttribute('aria-label'))],
+      ['안 읽은 말 1', '대화 · 새 말 있음'], '🔴 안 읽은 말이 **몇 개인지** 방 줄에 적히고 「대화」 탭에도 표시가 뜬다(전에는 글자가 조금 진해질 뿐이었다)');
     await page.click('.sc-room-row');
     await page.waitForTimeout(800);
     ok((await page.innerText('#sc-msgs')).includes(HOSTILE) && await page.evaluate(() => !window.__xss && document.querySelectorAll('#sc-msgs img').length === 0), '🔴 남이 보낸 말의 태그가 요소가 되지 않는다');
     ok(/나래 · 가람\(나\)/.test(await page.innerText('#sc-room-who')), '방에 누가 있는지 닉네임으로 보인다');
     await shot(page, 'room');
+    eq(await page.evaluate(() => { const vis = (e) => !!e.offsetParent; return [document.querySelectorAll('#sc-msgs .sc-msg').length, document.querySelectorAll('#sc-msgs .sc-msg-who').length, [...document.querySelectorAll('#sc-msgs [data-sc="report"]')].filter(vis).length]; }),
+      [2, 1, 1], '🔴 같은 사람이 이어서 한 말은 한 묶음 — 이름은 맨 위에 한 번, 「신고」는 맨 아래에 한 번(전에는 말풍선마다 다 붙었다)');
+    ok(await page.$eval('#sc-msg-go', (b) => b.disabled), '빈 말은 못 보낸다는 것이 단추에 보인다');
+    await page.click('[data-sc="room-leave"]');
+    await page.waitForTimeout(300);
+    eq([rpcs('room_leave').length, await page.$eval('[data-sc="room-leave"]', (b) => b.textContent.trim())], [0, '한 번 더 누르면 나가요'], '🔴 「나가기」는 한 번 눌러서는 나가지 않는다(되돌릴 수 없는 일 — 두 번 눌러야 한다)');
     await page.fill('#sc-msg-in', '010-1111-2222 로 연락 주세요');
     await page.click('#sc-room-form button[type="submit"]');
     await page.waitForTimeout(300);
