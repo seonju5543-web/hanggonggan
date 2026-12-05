@@ -1,7 +1,18 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[인사캠] 경영관 체력증진센터 근로학생 모집(~12/9)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142651&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-05",
+   "desc": "성균관대학교 인문사회과학캠퍼스 체력증진센터에서 근로학생을 모집합니다. 관심 있는 학생들의 많은 지원 바랍니다."
+  },
   {
    "title": "[입학처] 2027학년도 수험생 대상 정시 전화상담 단기근로 모집",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142637&article.offset=0&articleLimit=10",
@@ -423,17 +434,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-11-25",
    "desc": "성균경영인포럼에서 아래와 같이 근로학생을 모집합니다. 1. 모집인원 : 1명"
-  },
-  {
-   "title": "[포럼 안내] AI 대전환과 일의 미래 ― 기업, 노동시장, 그리고 불평등의 재편",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142363&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-25",
-   "kind": "행사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-25",
-   "desc": "성균관대학교 경영대학 BK21 교육연구단과 인천대학교 경제정책연구소가 공동으로 각 분야 전문가들을 모시고 송도에서 본 포럼을 개최합니다. 학계와 현업에서 관심있는 분들의 많은 참여를 기다립니다."
   }
  ]
 }

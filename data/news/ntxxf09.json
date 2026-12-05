@@ -1,7 +1,29 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-12-04",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[수강에서 성적까지] 산업경영공학과 공학인증 트랙 및 소단위 전공과정 트랙 안내 (~23학번까지만)",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627542&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-04",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-05",
+   "desc": "시스템분석/경영공학 트랙 품질/정보 트랙 생산/물류/인간공학 트랙 위 세 트랙은 별도의 이수증 없이 졸업요건인 공학인증을 채우는 용도입니다."
+  },
+  {
+   "title": "[수강에서 성적까지] 2026학년도 경기대학교 재학생 만족도 및 요구조사 참여 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627536&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-04",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-05",
+   "desc": "재학생들의 대학생활 전반에 대한 만족도와 다양한 요구사항을 파악하고, 이를 바탕으로 보다 나은 교육환경과 학생 지원 서비스를 제공하고자 「2026학년도 경기대학교 재학생 만족도 및 요구조사」를 실시합니다."
+  },
   {
    "title": "[입학에서 취업까지] [경제학전공] 2027학년도 1학기 재입학 시행 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627533&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
@@ -396,26 +418,6 @@
    "campus": "",
    "src": "bf927d3e",
    "foundAt": "2026-11-23"
-  },
-  {
-   "title": "[일반] 2026학년도 2학기 졸업시험 관련 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627328&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-23",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-23"
-  },
-  {
-   "title": "[일반] [지재] 특허법인 YNP 채용 공고 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627327&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-23",
-   "kind": "채용",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-23",
-   "desc": "특허법인 YNP는 국내외 유명 IT기업, 스타트업, 유니콘, 상장사를 대상으로 폭넓은 IP서비스를 제공하며 빠르게 성장하고 있는 특허법인입니다."
   }
  ]
 }
