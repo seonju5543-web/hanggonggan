@@ -137,7 +137,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-04"
+  "checkedAt": "2026-12-05"
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttList.do?bbsNo=8&key=815&searchCtgry=%ED%95%99%EC%82%AC/%EC%9E%A5%ED%95%99": {
   "ok": false,
@@ -314,7 +314,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-04"
+  "checkedAt": "2026-12-05"
  },
  "https://www.ikef.or.kr/page.php?id=%2Fkj%2Fscholar_schedule": {
   "ok": true,
@@ -426,15 +426,15 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-04"
+  "checkedAt": "2026-12-05"
  },
  "https://www.hufs.ac.kr/hufs/11302/subview.do": {
   "ok": false,
-  "checkedAt": "2026-11-21"
+  "checkedAt": "2026-12-05"
  },
  "https://youth.incheon.go.kr/bbs/bbsMsgList.do?bcd=notice": {
   "ok": false,
-  "checkedAt": "2026-11-21"
+  "checkedAt": "2026-12-05"
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1": {
   "ok": false,
@@ -478,7 +478,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-04"
+  "checkedAt": "2026-12-05"
  },
  "https://www.seoultech.ac.kr/service/board/rec": {
   "ok": true,
@@ -486,7 +486,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-04"
+  "checkedAt": "2026-12-05"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do": {
   "ok": false,
@@ -502,7 +502,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-04"
+  "checkedAt": "2026-12-05"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do": {
   "ok": false,
