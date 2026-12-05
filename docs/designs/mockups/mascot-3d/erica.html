@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>하냥이 시안 — 한양대학교 ERICA캠퍼스</title>
+<!--
+  시안 (2026-12-05 · 승인 전) — 앱 코드는 한 줄도 바뀌지 않았다. 캐릭터는 이 폴더의 erica.js 에만 있고 앱(app-mascot.js)은 싣지 않는다.
+  개발자 지시 "ERICA에 하냥이 시안 만들어줘" — 앱에서 ERICA(한양대학교 ERICA캠퍼스)는 서울 한양대와 별개 학교라, 지금은 캐릭터가 없어 대장님이 선다.
+  공식 그림: ERICA 공식 블로그 「냥비비 사용법」(2024-04) · 캐릭터 매뉴얼 표지 · 뉴스H 「ERICA 캐릭터 활용 가이드」(2023-03-24). 학교 그림은 저장소에 싣지 않는다.
+  승인되면 erica.js 의 본문을 mascot/part-6.js 로 옮긴다(관문 「3D 마스코트」가 mascot/ 의 파일 = 앱이 싣는 파일을 잰다).
+-->
+<style>
+  :root {
+    --bg: #fdfcfa; --ink: #191713; --sub: #57524a; --weak: #8b857b;
+    --line: rgba(25, 23, 19, 0.10); --page: #ece8e1; --ok: #2f6b3a;
+    --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    --spring: cubic-bezier(0.34, 1.4, 0.44, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 22px 16px 60px; }
+  .intro h1 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.03em; }
+  .intro p { margin: 0 0 4px; color: var(--sub); font-size: 14px; line-height: 1.55; }
+  h2 { font-size: 16px; margin: 28px 0 4px; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 12px; font-size: 13.5px; color: var(--sub); line-height: 1.55; }
+  .card { background: var(--bg); border-radius: 24px; box-shadow: 0 1px 2px rgba(58,48,28,.05), 0 14px 36px rgba(58,48,28,.12); overflow: hidden; }
+  .stage { position: relative; display: block; width: 100%; border: 0; padding: 0; background: none; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; outline: none; }
+  .stage:active { cursor: grabbing; }
+  .stage:focus-visible { box-shadow: inset 0 0 0 3px rgba(37,98,161,.3); border-radius: 20px; }
+  .stage canvas { width: 100%; height: 100%; display: block; }
+  .hero .stage { height: 380px; background: radial-gradient(60% 34% at 50% 84%, rgba(157,211,242,.30), transparent 70%); }
+  .who { text-align: center; font-size: 13px; color: var(--weak); margin: 0; padding: 0 0 6px; }
+  .hint { text-align: center; font-size: 12.5px; color: var(--weak); margin: 0; padding: 0 0 18px; }
+  .views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .views .card .stage { height: 250px; }
+  .cap { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--sub); margin: 0; padding: 2px 0 12px; }
+  .check { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; font-size: 13.5px; }
+  .check th, .check td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+  .check th { font-size: 12.5px; color: var(--weak); font-weight: 700; background: #faf8f4; }
+  .check td:first-child { font-weight: 700; white-space: nowrap; }
+  .check tr:last-child td { border-bottom: 0; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+  .m { border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 6px 6px 9px; text-align: center; }
+  .m.me { border-color: #2562a1; box-shadow: 0 0 0 1px #2562a1; }
+  .m img { width: 100%; aspect-ratio: 1; display: block; } .m b { display: block; font-size: 12.5px; } .m span { display: block; font-size: 11px; color: var(--weak); }
+  .notes { margin-top: 26px; background: #fff; border-radius: 18px; padding: 16px 18px; font-size: 13.5px; line-height: 1.6; color: var(--sub); }
+  .notes h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .notes a { color: #2562a1; }
+  .nogl { display: none; font-size: 13px; color: #8f3a2e; margin-top: 8px; }
+  @media (max-width: 520px) { .views { grid-template-columns: 1fr 1fr; } .views .card .stage { height: 210px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <h1>하냥이 시안 — 한양대학교 ERICA캠퍼스</h1>
+    <p>ERICA 학생의 홈 화면에 설 캐릭터예요. 서울캠퍼스(한양대학교)는 지금처럼 하이리온이 섭니다.</p>
+    <p>캐릭터를 <strong>옆으로 끌면</strong> 돌아가고, <strong>누르면</strong> 뛰어올라요.</p>
+    <p class="nogl" id="nogl">이 화면에서는 3D(WebGL)가 켜지지 않았어요. 다른 브라우저에서 열어 주세요.</p>
+  </header>
+
+  <h2>① 앱 홈에 섰을 때</h2>
+  <p class="lead">과잠은 다른 학교 캐릭터와 똑같이 입혔어요. 과잠 앞섶이 열려 있어서 <strong>배꼽의 H</strong>가 그대로 보여요.</p>
+  <div class="card hero">
+    <button class="stage" id="stage-hero" aria-label="하냥이 — 끌면 돌아가고 누르면 뛰어요"><canvas></canvas></button>
+    <p class="who" id="who"></p>
+    <p class="hint">끌어서 돌려 보세요</p>
+  </div>
+
+  <h2>② 세 방향</h2>
+  <div class="views">
+    <div class="card"><button class="stage" data-view="front" aria-label="정면"><canvas></canvas></button><p class="cap">정면</p></div>
+    <div class="card"><button class="stage" data-view="angle" aria-label="비스듬히"><canvas></canvas></button><p class="cap">비스듬히</p></div>
+    <div class="card"><button class="stage" data-view="back" aria-label="뒤"><canvas></canvas></button><p class="cap">뒤</p></div>
+  </div>
+
+  <h2>③ 과잠을 벗으면 — 공식 그림 그대로</h2>
+  <p class="lead">화가 나서 과잠을 벗어 던지는 반응 연출 때 이 모습이 돼요.</p>
+  <div class="views">
+    <div class="card"><button class="stage" data-view="bare-front" aria-label="과잠 벗은 정면"><canvas></canvas></button><p class="cap">정면</p></div>
+    <div class="card"><button class="stage" data-view="bare-angle" aria-label="과잠 벗은 비스듬히"><canvas></canvas></button><p class="cap">비스듬히</p></div>
+    <div class="card"><button class="stage" data-view="bare-back" aria-label="과잠 벗은 뒤"><canvas></canvas></button><p class="cap">뒤</p></div>
+  </div>
+
+  <h2>④ 공식 그림과 맞춘 점</h2>
+  <p class="lead">학교가 「틀린 예」로 든 세 가지(갈기 색 바꾸기 · 배꼽 H 빠뜨리기 · 송곳니 반대쪽)를 모두 피했어요.</p>
+  <table class="check">
+    <thead><tr><th>공식 그림</th><th>시안</th></tr></thead>
+    <tbody>
+      <tr><td>파란 갈기</td><td><span class="ok">지킴</span> · 공식 그림의 파랑 그대로, 머리를 크게 두르는 뭉게구름 모양</td></tr>
+      <tr><td>앞머리 한 가닥</td><td><span class="ok">지킴</span> · 정수리에서 이마로 내려오고, 끝이 보는 쪽 오른쪽으로 살짝 휨</td></tr>
+      <tr><td>귀</td><td><span class="ok">지킴</span> · 둥근 흰 귀, 안쪽 살구색</td></tr>
+      <tr><td>눈 · 눈썹 · 볼</td><td><span class="ok">지킴</span> · 작은 세로 눈(반짝이 없음), 안쪽이 내려간 짧은 눈썹, 분홍 볼</td></tr>
+      <tr><td>코 · 입 · 송곳니</td><td><span class="ok">지킴</span> · 코 막대와 ω 입, 아래로 뾰족하게 벌린 입, 송곳니 하나(보는 쪽 오른쪽)</td></tr>
+      <tr><td>배꼽 H</td><td><span class="ok">지킴</span> · 남색 H, 과잠을 입고도 보임</td></tr>
+      <tr><td>꼬리</td><td><span class="ok">지킴</span> · 가는 흰 꼬리 끝에 파란 술</td></tr>
+      <tr><td>과잠</td><td>공식 그림엔 없는 소품이에요. 학교 안내에 "아이덴티티를 훼손하지 않는 선에서 소품 추가 가능"이라고 되어 있어요. 학과마다 과잠 색이 달라서, 하이리온과 같은 학교 지정색(한양 블루)에 가슴 H를 넣었어요.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>⑤ 다른 학교 캐릭터와 나란히</h2>
+  <div class="grid" id="grid"></div>
+
+  <div class="notes">
+    <h3>정한 것 · 아직 안 정한 것</h3>
+    <ul>
+      <li>아직 <strong>앱에는 안 실렸어요</strong>. 승인하시면 ERICA 학생 홈에 하냥이가 섭니다. 지금은 대장님이 서 있어요.</li>
+      <li>반응 연출(화남·선글라스·이럴 수는 없어·졸기 등)은 <a href="mood.html">반응 시안</a>의 학교 칸에서 「한양대학교 ERICA캠퍼스 — 하냥이」를 고르면 볼 수 있어요.</li>
+      <li>사용 허락 창구는 ERICA 대외협력팀(hyerica@hanyang.ac.kr)이에요. 직접 그리거나 변형한 캐릭터는 시안과 사용 신청서를 먼저 내고 승인을 받아야 해요. 개인의 상업적 활용은 금지라서, 요청서에 앱의 유료 기능을 숨기지 않고 적어요(<a href="../../mascot-permissions.md">허락 문서</a>).</li>
+      <li>지금 모양은 코드로 빚은 조형이에요. 최종 품질은 3D 모델 파일로 바꿔 끼우면 돼요.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../../../../mascot/three.min.js"></script>
+<script src="../../../../mascot/kit.js"></script>
+<script src="../../../../mascot/part-0.js"></script><script src="../../../../mascot/part-1.js"></script>
+<script src="../../../../mascot/part-2.js"></script>
+<script src="../../../../mascot/part-3.js"></script>
+<script src="../../../../mascot/part-4.js"></script>
+<script src="../../../../mascot/part-5.js"></script><script src="../../../../mascot/part-6.js"></script>
+<script src="erica.js"></script>
+<script src="erica-page.js"></script>
+</body>
+</html>
