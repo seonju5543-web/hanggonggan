@@ -21152,6 +21152,16 @@ console.log('\n■ 3D 마스코트 (2026-11-19 개발자 결정 — 홈·신청 
   const reg = readText(new URL('../mascot/kit.js', import.meta.url)) + parts.map((f) => readText(new URL('../mascot/' + f, import.meta.url))).join('\n');
   const served = createRequire(import.meta.url)('../match-engine.js').SERVED_SCHOOLS;
   eq('서비스 학교마다 등록된 캐릭터가 있다', served.filter((n) => !reg.includes(`school: '${n}'`)), []);
+  /* 거꾸로 — 등록한 학교 이름이 앱의 학교 이름과 한 글자라도 다르면 그 학교 학생은 캐릭터를 영영 못 본다(keyOf 가 이름으로만 찾는다 · 조용히 대장님).
+     2026-12-05 하냥이(한양대학교 ERICA캠퍼스 · 서비스 학교 밖의 분교)를 더하며 세웠다 — 분교는 UNIVERSITIES 의 별개 이름이다 */
+  {
+    const dataSrc = readText(new URL('../data.js', import.meta.url));
+    const uniSrc = dataSrc.slice(dataSrc.indexOf('const UNIVERSITIES = [')).split(/\n\];/)[0].replace(/\/\*[\s\S]*?\*\//g, '');
+    const unis = new Set([...uniSrc.matchAll(/'([^']+)'/g)].map((m) => m[1]));
+    const regSchools = [...reg.matchAll(/register\('[^']+', \{ school: '([^']+)'/g)].map((m) => m[1]);
+    eq('  등록한 캐릭터의 학교 이름이 전부 앱의 학교 목록(data.js UNIVERSITIES)에 있다 — 다르면 그 학교 학생은 못 본다',
+      [unis.size > 100, regSchools.length >= served.length, regSchools.filter((s) => !unis.has(s))], [true, true, []]);
+  }
   eq('  앱이 싣는 캐릭터 파일 목록 = mascot/ 폴더의 파일', parts.filter((f) => !am.includes(`'mascot/${f}'`)).concat((am.match(/'mascot\/part-\d+\.js'/g) || []).map((x) => x.slice(8, -1)).filter((f) => !parts.includes(f))), []);
   eq('  연결 코드는 app.js 보다 먼저 실리고 서비스워커가 담는다 · 엔진은 index.html 이 직접 싣지 않는다(늦게 싣는다)',
     [html.indexOf('src="app-mascot.js"') > 0 && html.indexOf('src="app-mascot.js"') < html.indexOf('src="app.js"'), readText(new URL('../sw.js', import.meta.url)).includes("'app-mascot.js'"), /src="mascot\//.test(html)], [true, true, false]);

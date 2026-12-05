@@ -14,5 +14,5 @@
 # 배포되는 경로: 작업 브랜치 → 기본 브랜치(claude/nice-heisenberg-WESq5) → main → 앱
 # 데이터 관문(node verify/audit-data.js)을 통과하지 못하면 배포하지 않고 🚨 이슈를 남긴다.
 
-branch: david/friendly-euler-w6o3wu
-메모: 2026-12-05 재단 장학금 원문 연결 12건 — 장보고장학회 2·목양·삼성드림클래스·교보 희망다솜·청년창업농·서울카리타스·선광 드림·고려대 교우회·MBK·재일한국인본국투자협회·제주 여약사장학회 · 대사습·철원군·운해·수영구는 사이트가 막혀 로봇 후보로 · 정기 세션
+branch: david/elegant-cannon-2vtxj3
+메모: 2026-12-05 한양대 ERICA 학생 홈에 하냥이(mascot/part-6.js · 디자이너 셋·심사 셋·검증 두 번) · 수집 글 &prime; 기호 — 개발자 지시 "끝나면 바로 배포해도 돼"
