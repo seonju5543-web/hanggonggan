@@ -1642,6 +1642,7 @@ const MAJOR_FUZZY = /관련|유관|계통|분야|우대|우선|권장|등\s|예�
    🔴 꼬리말 **뒤도** 봐야 한다 — `한국가스안전공사장학금` 의 `전공`(안'전공'사)을 집어
    학과명 `한국가스안` 을 만들고 있었다. 조사(에·의·만…)나 한글이 아닌 것만 뒤에 온다. */
 const MAJOR_NAME = /((?:[가-힣A-Za-z]{2,12}\s*(?:또는|및|,|·|\/)\s*)*[가-힣A-Za-z]{2,12})(?:학과|학부|전공)(?=$|[^가-힣]|[에의를을은는이가와과로만도])/g;
+const GROUP_TOPIC_ALT = /(?:학과|학부|전공|계열|대학)\s*(?:은|는|의\s?경우)\s*\d{1,3}\s*(?:~\s*\d{1,3}\s*)?(학점|학기)/;   // parseMajor alt2
 const GROUP_ALT_PAREN = /(?:학과|학부|전공|계열|대학)\s*(?:[(（][^()（）]*[)）]\s*)?(?:은|는|의\s?경우)?\s*\d{1,3}\s*(?:학점|학기)/;
 const EXAMPLE_PAREN = /^\s*(?:ex\s*[.:)]|e\.g\.?|예\s*[:：)]|예시|예를\s?들)/i;
 function topParens(t) {   // 맨 바깥 괄호의 [여는 자리, 닫는 자리 다음] — 겹친 괄호를 한 덩어리로
@@ -1669,8 +1670,22 @@ function parseMajor(t) {
     const inner = t.slice(a + 1, b - 1);
     /* 다른 기준 괄호는 **같은 단위 숫자 바로 뒤**(`12학점(`·`8학기(`·`15학점 (`·`12학점 이상(`)에 붙은 것만 — `재학생 (간호학과 4학기 이상 이수자)` 는 그 학과가 요건이다(리뷰 반례 · 걷으면 아무 학과나 ✓).
        예시 괄호는 `등` 으로 끝나는 것만 — `(ex. 컴퓨터공학과 3학년)` 은 예시가 곧 조건이다 */
-    const alt = GROUP_ALT_PAREN.test(inner) && /\d{1,3}\s*(?:학점|학기)(?:\s*이상)?\s*$/.test(t.slice(0, a));
-    if (alt || (EXAMPLE_PAREN.test(inner) && /등\s*$/.test(inner))) t = t.slice(0, a) + ' ' + t.slice(b);
+    /* 🔴 괄호 안이 그 무리로 **좁히는** 말(「…에 한함」·「… 이수자」·「…만 해당」)이면 다른 기준이 아니라 요건이다 — 걷으면 아무 학과나 ✓ (리뷰 2026-11-25) */
+    const narrows = /한함|한하여|한정|이수자|취득자|만\s*(?:해당|신청|가능)/.test(inner);
+    const alt = !narrows && GROUP_ALT_PAREN.test(inner) && /\d{1,3}\s*(?:학점|학기)(?:\s*(?:이상|이내|이하))?\s*$/.test(t.slice(0, a));   // `8학기 이내(6년제 의약학계열 12학기 이내)` 도(2026-11-25 실화면 · 경희대 Cheer-up — 의약학이 아닌 학생 전원이 ✕ 였다)
+    /* 괄호가 숫자 바로 뒤가 아니어도 — 무리 이름에 **주제 조사**(은·는·의 경우)가 붙고 제 숫자가 따르며, 같은 단위(학기·학점) 숫자가 괄호 밖에도 있으면 그 무리만의 다른 기준이다
+       (2026-11-25 실화면 · 숭실대 윤준성교수님장학금 「2학기~8학기 이내 재학생(건축학부 건축학전공은 2~9학기 이내)」 — 건축이 아닌 학생 전원이 ✕ 였다) */
+    const topic = !narrows && inner.match(GROUP_TOPIC_ALT);
+    const alt2 = !!topic && new RegExp(`\\d\\s*${topic[1]}`).test(t.slice(0, a));
+    if (alt || alt2 || (EXAMPLE_PAREN.test(inner) && /등\s*$/.test(inner))) t = t.slice(0, a) + ' ' + t.slice(b);
+  }
+  /* 같은 뜻의 **쉼표 꼴** — 「일반 8학기 이내, 6년제 의약학계열 12학기 이내인 학생」(2026-11-26 실화면 · 경희대 Cheer-up 카드가 괄호를 쉼표로 다시 썼다 — 의약학이 아닌 학생 전원 ✕).
+     무리 이름 바로 뒤에 제 숫자가 붙고, 같은 단위의 **다른** 숫자가 쉼표 앞에 있을 때만 그 조각을 걷는다 — 같은 숫자면(「2학기 이상 재학, 컴퓨터공학과 2학기 이상 재학생」) 학과 요건을 되풀이한 것이다(리뷰 2026-11-26).
+     좁히는 말이면 요건이라 둔다 · 쉼표가 여럿이면(「…, 의약학계열 12학기 이내, 건축학과 10학기 이내」) 바뀌지 않을 때까지 */
+  for (let prev = ''; prev !== t;) {
+    prev = t;
+    t = t.replace(/((\d{1,3})\s*(학점|학기)[^,，]*)[,，]\s*([^,，]*?(?:학과|학부|전공|계열|대학)\s*(?:은|는|의\s?경우)?\s*(\d{1,3})\s*(학점|학기)[^,，]*)/,
+      (m, head, n1, u1, seg, n2, u2) => (u1 === u2 && n1 !== n2 && !/한함|한하여|한정|이수자|취득자|만\s*(?:해당|신청|가능)/.test(seg)) ? head + ' ' : m);
   }
   /* ① 「학과명 포함 단어: 물리, 천문」 — 재단이 직접 적어 준 목록이라 가장 확실하다 */
   const w = t.match(MAJOR_WORDS);
@@ -1798,6 +1813,16 @@ const UNASKED_ATTR = /(개발\s?도상국|영주\s?(?:권|자격)|특별\s?영�
    ⚠️ 푸는 조건은 **그 줄의 미확인 낱말이 전부 답한 처지로 덮일 때만**이다. `추천을 받`·
       `형제·자매 동시 재학` 처럼 물을 칸이 없는 낱말이 하나라도 남으면 빗장은 그대로다
       (`장애학생 중 … 수상 실적` 의 교훈 — 딸린 조건 하나가 맞았다고 ✓ 가 되면 안 된다). */
+/* 🔴 **이미 해 온 활동으로 정한 무리** (2026-11-23 · 층2 서울미래인재재단 「서울선순환인재 장학금」 — 선조치 후 보고).
+   특정자격 칸 `2025년 11월 ~ 2026년 10월까지 8개월 이상 활동한 서울런 멘토`(공고문 「① 필수 지원자격」)는 「그 사업에서 그만큼 활동한 사람」만 받는다는 말이다 —
+   프로필 어느 칸으로도 모르고, 처지 질문(TRAIT_PAT)으로도 못 묻는다(사업 이름·기간이 공고마다 달라 예/아니요 한 칸에 담기지 않는다).
+   꼴: 활동·참여·참가·봉사·수료·이수 + 한·했던·해 온·하고 있는·중인 … 멘토·멘티·서포터즈·기자단·단원·활동가·수료생 으로 **줄이 끝난다**(끝이 그 무리 이름).
+   ⚠️ `회원` 은 넣지 않는다 — 단체 회원은 처지 질문(member:<단체>)이 있어, 넣으면 「예」라고 답해도 ✓ 가 영영 막힌다(2026-11-23 리뷰).
+   쓰는 곳 셋 — ① 화면 자격 줄(match-engine REQ_SIGNAL · 끝말 「멘토」를 사람으로 못 봐 이 줄이 화면·분모에서 통째로 빠졌다 → 서울 학생 누구에게나 95%)
+   ② 아래 ACHIEVE_PARTS(딸린 조건 — 서울 소재·재학 — 하나가 맞았다고 ✓ 를 주지 않는다) ③ match-engine fitDetail(판정 못 하면 적합도를 단정하지 않는다).
+   ⚠️ 넓히지 말 것 — 혜택 줄(`현직 전문가 멘토`·`1:1 멘토 매칭`)은 활동 낱말이 없고, 우대 줄(`… 멘토 우대`)은 끝이 무리 이름이 아니라 안 걸린다(관문 「못 읽던 자격 줄」 · 이미 해 온 활동으로 정한 무리).
+   실측(2026-11-23 · 정식 등록 360 · 층2 66 · 대외활동 200 전수): 새로 걸리는 줄은 서울선순환인재 한 줄뿐이다 */
+const ACTIVITY_GROUP = /(?:활동|참여|참가|봉사|수료|이수)\s?(?:한|했던|하였던|해\s?온|하고\s?있는|중인)\s?[^.]{0,30}?(?:멘토|멘티|서포터즈|기자단|단원|활동가|수료생)\s*[)）]?\s*$/;
 const ACHIEVE_PARTS = [
   [/입상|수상/, 'award'], [/학자금\s?대출/, 'loan'], [/자격증/, 'cert'],
   [/봉사\s?(실적|시간)/, 'volunteer'],
@@ -1813,6 +1838,8 @@ const ACHIEVE_PARTS = [
      ⚠️ `미취업`·`구직` 은 넣지 않는다 — 대학생은 대개 미취업이고, `① 재학생 또는 ② 졸업 후 미취업자` 처럼 갈래 줄에서 맞는 갈래까지 '모름'으로 만들었다(실측). */
   /* ⚠️ 맨 `학생` 은 넣지 않는다 — `징계 처분을 받은 학생은 제외` 는 학생이 아니라 징계자를 뺀다(관문 「징계」가 잡았다) */
   [/(예비\s?)?창업자|예술인|센터\s?회원|(?<![가-힣])(대학생|대학원생|재학생)\s?(은|는)?\s?제외/, null],
+  /* 이미 해 온 활동으로 정한 무리(`… 8개월 이상 활동한 서울런 멘토`) — 위 ACTIVITY_GROUP 한 곳 · 물을 칸이 없다(null) */
+  [ACTIVITY_GROUP, null],
 ];
 const ACHIEVE_ATTR = new RegExp(ACHIEVE_PARTS.map(([re]) => re.source).join('|'));
 /* 🔴 국가장학금 '신청'은 묻지만(TRAIT_PAT kosafApplied) 그 **뒤**는 모른다 — 심사 승인·수혜·국가근로장학금을 따로 신청했는지
@@ -2025,7 +2052,7 @@ function shortRegion(x) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { schoolKindAlt, parseLine, shortRegion, REGION_CITIES, provincesOfCity, parseDegree, TRAIT_PAT, TRAIT_DISQUALIFY, gradOnly, gradTarget, mentionsUndergrad, GRADE_SCALE, STATUSES, HIGH, LOW, MULTI_PROGRAM, HAS_EXCEPTION, caseBranch, unaskedAttr, hasTopLevelOr, orBranches, REGIONS, untag, BRANCH_TAG, yearBranchLabels, yearBranchDoubt, memberOrgOf};
+  module.exports = { schoolKindAlt, parseLine, shortRegion, REGION_CITIES, provincesOfCity, parseDegree, TRAIT_PAT, TRAIT_DISQUALIFY, gradOnly, gradTarget, mentionsUndergrad, GRADE_SCALE, STATUSES, HIGH, LOW, MULTI_PROGRAM, HAS_EXCEPTION, caseBranch, unaskedAttr, hasTopLevelOr, orBranches, REGIONS, untag, BRANCH_TAG, yearBranchLabels, yearBranchDoubt, memberOrgOf, ACTIVITY_GROUP};
 }
 
 /* ── 경우별 분기 (2026-08-24 개발자 지적) ─────────────────────────────────

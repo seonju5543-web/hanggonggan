@@ -1,7 +1,167 @@
 {
  "school": "한국외국어대학교",
- "updatedAt": "2026-11-23",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[서울] 교육지원팀 촬영 장비 대여 겨울방학 일시 중지 안내",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275677/artclView.do",
+   "postedAt": "2026-12-04",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/24eebe55172f0f96.webp",
+   "desc": "장비대여 겨울방학 동안 일시 중지 안내 (내용 펼쳐보기) 장비 파손 및 잦은 고장으로 인해 장비 대여를 다음과 같이 일시 중지합니다."
+  },
+  {
+   "title": "[한국외대 역사문화연구소] 역사문화연구소 제193회 콜로키움 안내",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275510/artclView.do",
+   "postedAt": "2026-12-04",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/64cc7ed86a1a3a68.webp",
+   "desc": "안녕하세요. 한국외국어대학교 역사문화연구소입니다. 지난 2026년 9월 14일 월요일에 192회 콜로키움을 성황리에 마쳤습니다."
+  },
+  {
+   "title": "[글로벌] 보건실 - 12월 심폐소생술 교육일정 안내(2026.12.10.(목) -백년관 207호 강의실)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275272/artclView.do",
+   "postedAt": "2026-11-02",
+   "kind": "생활",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-03",
+   "desc": "글로벌 캠퍼스 보건실에서는 학생들의 응급처치 능력을 향상하고자 응급처치 및 심폐소생술 교육을 진행할 예정으로 많은 관심과 참여 부탁드립니다."
+  },
+  {
+   "title": "대학원 진로취업 컨설팅 (Job-Searching Talk Show)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275227/artclView.do",
+   "postedAt": "2026-12-01",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/6578d37e5efe3101.webp",
+   "desc": "JOB-SEARCHING TALK SHOW , 'AX 시대, 변화하는 세상에서 나의 미래를 설계하다' 안내입니다."
+  },
+  {
+   "title": "[글로벌] 보건실 - 사랑의 헌혈 운동 안내(26.12.8(화)-학생회관 앞 주차장)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275114/artclView.do",
+   "postedAt": "2026-11-02",
+   "kind": "생활",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-01",
+   "desc": "글로벌캠퍼스 보건실에서는 대한적십자사 주관으로 [사랑의 헌혈 운동]을 실시할 예정입니다. 학생 및 교직원분들의 많은 참여 바랍니다."
+  },
+  {
+   "title": "2026학년도 동계방학 HUFS Dorm 사생 모집",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275085/artclView.do",
+   "postedAt": "2026-11-12",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-01",
+   "desc": "1. 신청대상 : 2026 학년도 동계방학 중 기숙사에 거주하고자 하는 한국외대 재학생"
+  },
+  {
+   "title": "서울캠퍼스 교수회관식당 동계방학기간 운영중지 안내",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275056/artclView.do",
+   "postedAt": "2026-12-01",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "2027학년도 1학기 국제학사 GlobeeDorm 기숙사 입사생 모집(학부 재학생)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/274939/artclView.do",
+   "postedAt": "2026-11-02",
+   "kind": "생활",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-01",
+   "desc": "1. 신청대상 : 서울캠퍼스 재학 중인 학부생 (2027학년도 1학기 복학 예정자 포함)"
+  },
+  {
+   "title": "한국외대 교내 최대 코딩대회, [HUFS CODEFESTIVAL 8] 참가 안내",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/275040/artclView.do",
+   "postedAt": "2026-11-30",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-01",
+   "desc": "- 11 월 30 일 ( 월 ) 오늘 신청 마감 - HUFS CODEFESTIVAL 은 한국외국어대학교 학생이라면 누구나 참여할 수 있는 교내 최대 규모의 코딩 대회입니다 . 8 회째를 맞는 이번 대회는 생성형…"
+  },
+  {
+   "title": "[서울]보건실-11월 심폐소생술 교육일정 안내",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/274988/artclView.do",
+   "postedAt": "2026-11-30",
+   "kind": "생활",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-12-01",
+   "desc": "서울캠퍼스 보건실에서는 교내 구성원의 응급처치 능력을 향상시키고자 심폐소생술 교육을 실시하오니 많은 관심 및 참여 부탁드립니다."
+  },
+  {
+   "title": "세계문화예술경영연구소『글로벌문화예술』 제2권 제1호 논문 투고",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/272582/artclView.do",
+   "postedAt": "2026-11-24",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-11-24",
+   "desc": "안녕하십니까? 한국외국어대학교 세계문화예술경영연구소에서 발간하는 학술지 『글로벌문화예술』 제2권 제1호의 논문 투고에 대해 안내해 드리고자 합니다."
+  },
+  {
+   "title": "세미오시스 연구센터, <2026 제6회 문화 세미오시스 비평교실> 개최 안내",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/272557/artclView.do",
+   "postedAt": "2026-11-24",
+   "kind": "행사",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-11-24",
+   "thumb": "data/news/img/e4b21ef629672d44.webp",
+   "desc": "한국외대 세미오시스 연구센터(센터장 홍재웅)에서 2026년 12월 18일(금)에 2026년 <문화 세미오시스 비평교실>의 여섯 번째 시리즈를 개최합니다."
+  },
+  {
+   "title": "2026학년도 교육만족도 조사 참여 안내 (기프티콘 추첨 증정)",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/272496/artclView.do",
+   "postedAt": "2026-11-24",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-11-24",
+   "thumb": "data/news/img/4190eaa330511e89.webp",
+   "desc": "한국외국어대학교는 \"2025학년도 교육만족도 조사\" 를 실시합니다. 우리대학 재학생, 학부모, 동문 및 산업체(기업) 인사 여러분을 대상으로 사회 수요와 대학 발전 방향에 대한 의견을 조사하고 더 나은 대학 운영과…"
+  },
+  {
+   "title": "[글로벌] 금연클리닉 운영 안내",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/272471/artclView.do",
+   "postedAt": "2026-11-23",
+   "kind": "생활",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-11-23",
+   "desc": "2026년도 금연문화 바로 세우기의 일환으로 글로벌캠퍼스 보건실에서는 [금연 클리닉]을 운영하고자 하오니 많은 관심 및 참여 부탁드립니다."
+  },
+  {
+   "title": "법조인 양성을 위한 “HUFS Pre-Law School” 실원 모집",
+   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/272466/artclView.do",
+   "postedAt": "2026-11-23",
+   "school": "한국외국어대학교",
+   "campus": "",
+   "src": "54a450a4",
+   "foundAt": "2026-11-23",
+   "desc": "2028학년도 법학전문대학원(로스쿨) 진학을 희망하는 외대생을 지원하는 “Hufs Pre-Law School”에서 실원을 선발하기 위한 시험을 다음과 같이 시행하오니 관심있는 학생들의 많은 참여바랍니다."
+  },
   {
    "title": "제10회 노벨평화상 기념 EU Youth Forum 개최 안내",
    "url": "https://www.hufs.ac.kr/bbs/hufs/2180/272391/artclView.do",
@@ -87,7 +247,8 @@
    "school": "한국외국어대학교",
    "campus": "",
    "src": "54a450a4",
-   "foundAt": "2026-11-16"
+   "foundAt": "2026-11-16",
+   "desc": "2026학년도 동계방학기간 한국외국어대학교 글로벌홀 기숙사(서울 캠퍼스) 남, 여 사생을 아래와 같이 모집하오니 기간 내 신청하시기 바랍니다."
   },
   {
    "title": "[서울] 한국외대 국제학생회 ISO 48기 신입스태프 모집",
@@ -99,16 +260,6 @@
    "foundAt": "2026-11-16",
    "thumb": "data/news/img/61493d69d9ff1b65.webp",
    "desc": "안녕하세요, 한국외국어대학교 서울캠퍼스 국제학생회 ISO입니다. ISO(International Student Organization)는 한국외대 국제교류처 소속 자치기구 로서, 2003년 설립 이후 꾸준히…"
-  },
-  {
-   "title": "2026학년도 동계방학 HUFS Dorm 사생 모집",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/271685/artclView.do",
-   "postedAt": "2026-11-12",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-11-16",
-   "desc": "1. 신청대상 : 2026 학년도 동계방학 중 기숙사에 거주하고자 하는 한국외대 재학생"
   },
   {
    "title": "[HUFStory]2026년 도서관 북토크 '이야기는 세상을 구할 수 있을까? ' 안내",
@@ -139,7 +290,7 @@
    "campus": "",
    "src": "54a450a4",
    "foundAt": "2026-11-11",
-   "desc": "가동 시간 난방 가동 요일 (가동:○ / 정지:&times;) 사이버관 교수회관 열람실 제외 사회과학관 동아리실(자치공간 ) 국제학사, 지하복합시설 학 생회관 및 동아리실(자치공간) 교수학습개발원 동아리실(자치공간)"
+   "desc": "1. 난방 가동 기준 외기온도 5 ℃ 이하 (기상청 자동예보 응답기 예상 외기온도를 기준으로 난방 가동 / ☎ 131)"
   },
   {
    "title": "(서울) 2026년도 후반기 학생예비군 기본 3차훈련(안내)",
@@ -159,7 +310,9 @@
    "school": "한국외국어대학교",
    "campus": "",
    "src": "54a450a4",
-   "foundAt": "2026-11-09"
+   "foundAt": "2026-11-09",
+   "thumb": "data/news/img/932cb36d44c5cc12.webp",
+   "desc": "한국외대 세미오시스 연구센터(센터장 홍재웅)는 일반대학원 영어학과와 공동으로 12월 11일(금)에 해외학자 초청강연(SRC Invited Lecture Series)을 개최합니다."
   },
   {
    "title": "[서울]보건실 - 찾아가는 금연상담 안내",
@@ -202,156 +355,6 @@
    "src": "54a450a4",
    "foundAt": "2026-11-08",
    "desc": "가. 감염병의 예방 및 관리에 관한 법률 제51조(소독의무) 나. 동법 시행령 제24조(소독을 하여야하는 시설)"
-  },
-  {
-   "title": "[서울]보건실-11월 심폐소생술 교육일정 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270669/artclView.do",
-   "postedAt": "2026-11-03",
-   "kind": "생활",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-11-03",
-   "desc": "서울캠퍼스 보건실에서는 교내 구성원의 응급처치 능력을 향상시키고자 심폐소생술 교육을 실시하오니 많은 관심 및 참여 부탁드립니다."
-  },
-  {
-   "title": "(긴급) Synology NAS 랜섬웨어 감염 주의 및 DSM 보안 업데이트 권고",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270590/artclView.do",
-   "postedAt": "2026-11-02",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-11-02",
-   "desc": "최근 Synology NAS의 운영체제(DSM) 보안 취약점을 악용한 랜섬웨어 감염 피해가 급증하고 있습니다."
-  },
-  {
-   "title": "[IR센터] HUFS Voice 설문조사 참여 안내 (기프티콘 추첨 지급)",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270518/artclView.do",
-   "postedAt": "2026-11-02",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/423abdf8d18a1c6c.webp",
-   "desc": "한국외국어대학교는 「2027년 대학혁신지원사업 계획 수립을 위한 수요조사」 와 「AI 리터러시·HUFS 스마트플랫폼 만족도 조사」 를 통합 시행합니다. 재학생 및 교직원 여러분의 많은 관심과 참여 바랍니다."
-  },
-  {
-   "title": "한국외대 아프리카연구소, 11월 4~6일 HK3.0 컨소시엄 국제학술대회 개최",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270407/artclView.do",
-   "postedAt": "2026-10-30",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-30",
-   "thumb": "data/news/img/2dac1d41f60a876a.webp",
-   "desc": "- 후원: 한국연구재단 - 진행 언어: 영어 (관심 있는 학생 및 연구자 누구나 참석 가능)"
-  },
-  {
-   "title": "[(서울)학생상담센터] 자살예방교육(Y-생명지기) 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270400/artclView.do",
-   "postedAt": "2026-10-30",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-30",
-   "thumb": "data/news/img/f328b4acceeb364d.webp",
-   "desc": "안녕하세요 :) 한국외국어대학교 ( 서울 ) 학생상담센터입니다 . 본 기관에서는 서울시자살예방센터의 Y- 생명지기 프로그램을 통해 자살예방교육을 실시할 예정입니다 . 많은 관심과 참여 부탁드립니다 . 감사합니다 ."
-  },
-  {
-   "title": "KOCW(대학공개강의) 서비스 종료 및 수강확인증 발급 기한 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270392/artclView.do",
-   "postedAt": "2026-10-28",
-   "kind": "학사",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-30",
-   "desc": "한국교육학술정보원에서 운영하는 KOCW( 대학공개강의 ) 서비스 종료 예정에 따라 다음과 같이 안내드리오니 이용에 참고하시기 바랍니다 ."
-  },
-  {
-   "title": "김애란 소설가 북토크 '적는 마음, 잇는 마음' 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270254/artclView.do",
-   "postedAt": "2026-10-29",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-29",
-   "thumb": "data/news/img/e5bd4442c86e287c.webp"
-  },
-  {
-   "title": "[글로벌]보건실-사랑의 헌혈 운동 안내(2026. 10. 28.(수)- 학생회관앞 주차장)",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/269634/artclView.do",
-   "postedAt": "2026-09-28",
-   "kind": "생활",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-28",
-   "desc": "글로벌캠퍼스 보건실에서는 대한적십자사 주관으로 [사랑의 헌혈 운동]을 실시할 예정입니다. 학생 및 교직원분들의 많은 참여 바랍니다."
-  },
-  {
-   "title": "서울캠퍼스 냉방종료 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/270102/artclView.do",
-   "postedAt": "2026-10-28",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-28",
-   "desc": "서울캠퍼스 각 건물의 하절기 냉방공급을 아래와 같이 종료 하고자 하오니 구성원 여러분께서는 참고하여 주시기 바랍니다."
-  },
-  {
-   "title": "2026 로컬 크리에이터 양성 교육 수강생 모집",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/269907/artclView.do",
-   "postedAt": "2026-10-26",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-26",
-   "desc": "[모집] 2026 한국외대 서울앵커사업단 「로컬 크리에이터 양성 교육」 참가자 모집 지역의 발견이 창업의 시작이 되다!"
-  },
-  {
-   "title": "2027-1학기 국제지역대학원 국제지역전략학과 신입생 모집 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/269827/artclView.do",
-   "postedAt": "2026-10-26",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-26",
-   "thumb": "data/news/img/f9b43f261f5fbf48.webp",
-   "desc": "입학설명회 신청 링크: https://forms.gle/ ojbFJnd2Tuai29xh9 학과 홈페이지 주소: https://gsiasmajor.hufs. ac.kr/gsiasmajor/kiass"
-  },
-  {
-   "title": "[(서울) 학생상담센터] 2026년 마약예방캠페인 진행 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/269817/artclView.do",
-   "postedAt": "2026-10-26",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-26",
-   "thumb": "data/news/img/9da6f2a1112aebfa.webp",
-   "desc": "안녕하세요. 학생상담센터에서 마약예방캠페인을 진행합니다. 일시: 2026년 10월 27일 (화) 오후 1시~ 장소: 국제학사 앞 오셔서 참여하시고 상품 받아가세요~"
-  },
-  {
-   "title": "[(서울)학생상담센터] 2026년 또래상담캠페인 진행 안내",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/269818/artclView.do",
-   "postedAt": "2026-10-26",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-26",
-   "thumb": "data/news/img/e9b76c45a064300d.webp",
-   "desc": "안녕하세요(●'◡'●) (서울)학생상담센터에서 ‘또래상담 홍보캠페인’ 부스를 운영합니다. 또래상담자들과 함께 나의 고민을 살펴보고 해결 방법을 찾아보아요! 고민을 먹어치우는 배고픈 공룡도 여러분을 기다리고 있답니다."
-  },
-  {
-   "title": "2026학년도 동계방학 국제학사 GlobeeDorm 기숙사 입사생 모집",
-   "url": "https://www.hufs.ac.kr/bbs/hufs/2180/269811/artclView.do",
-   "postedAt": "2026-10-26",
-   "kind": "생활",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "src": "54a450a4",
-   "foundAt": "2026-10-26",
-   "desc": "2026학년도 동계방학기간 국제학사 GlobeeDorm 기숙사 입사생(남·여)을 아래와 같이 모집하오니 기간 내에 신청하시기 바랍니다."
   }
  ]
 }

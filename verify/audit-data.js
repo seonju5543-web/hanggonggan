@@ -158,9 +158,33 @@ try {
   if (badKind) errors.push(`activities — kind 가 '공모전'·'대외활동' 이 아닌 글 ${badKind}건 (판정은 collector/activity-kind.mjs 한 곳)`);
   if (badSchool) errors.push(`activities — 서비스하지 않는 학교의 글 ${badSchool}건 (서비스 학교는 match-engine.js SERVED_SCHOOLS — CLAUDE.md 「수집망 44개교 복원」)`);
   if (noHost) warns.push(`activities — 학교도 주최(host)도 없는 전국 글 ${noHost}건 (activity-sources.json 의 host 를 적어 주세요)`);
+  /* 유료 관문의 숨김 표시 꼴(2026-11-25) — 경고만(오류면 수집 로봇의 저장이 되돌려진다) */
+  warns.push(...require('./act-gate-audit.cjs').actGateWarnings(acts.items || []));
   const badUrl = (acts.items || []).filter((n) => /mode=download|attachNo=|fileDown/i.test(n.url || ''));
   if (badUrl.length) warns.push(`activities — 첨부 내려받기 주소가 글로 들어온 것 ${badUrl.length}건`);
 } catch { /* 파일이 없으면 건너뜀 */ }
+
+/* 활동 포스터 사본 감사 (2026-12-02 · 홈 포스터 띠) — 제 try 를 쓴다(소식 감사 안에 두면 여기서 난 오류가 소식 오류로 적히고 소식 검사가 건너뛰어진다 · 리뷰 12-02) */
+try {
+  /* 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠) — 색인의 그림은 로봇이 만든 해시 이름만(match-engine ACT_POSTER_RE) · 크기 상한(collector/act-posters.mjs POSTER_MAX_BYTES 와 같게).
+     파일이 없는 것은 경고다(소식 사진과 같은 까닭 — 앱은 못 받은 그림의 칸을 회색으로 두고, 다음 실행이 색인을 다시 맞춘다) */
+  {
+    const ME = require('../match-engine.js');
+    const ip = path.join(ROOT, ME.ACT_POSTERS_FILE);
+    if (fs.existsSync(ip)) {
+      let posters = null;
+      try { posters = JSON.parse(fs.readFileSync(ip, 'utf8')).posters; } catch { errors.push('act-posters — 색인(data/act-posters.json)을 못 읽는다'); }
+      const vals = posters && typeof posters === 'object' ? Object.values(posters) : [];
+      const bad = vals.filter((p) => !p || !ME.ACT_POSTER_RE.test(String(p.f || ''))).length;
+      const ok = vals.filter((p) => p && ME.ACT_POSTER_RE.test(String(p.f || '')));
+      const miss = ok.filter((p) => !fs.existsSync(path.join(ROOT, p.f))).length;
+      const big = ok.filter((p) => fs.existsSync(path.join(ROOT, p.f)) && fs.statSync(path.join(ROOT, p.f)).size > 90 * 1024).length;
+      if (bad) errors.push(`act-posters — 그림 값이 로봇 꼴(data/act-posters/<해시>.webp)이 아닌 글 ${bad}건 (바깥 주소는 앱이 안 그린다 · collector/act-posters.mjs)`);
+      if (big) errors.push(`act-posters — 90KB 를 넘는 포스터 사본 ${big}건 (372px WebP 로 줄인 것만 싣는다)`);
+      if (miss) warns.push(`act-posters — 색인에 있는데 파일이 없는 포스터 ${miss}건 (다음 포스터 실행이 색인을 다시 맞춘다)`);
+    }
+  }
+} catch (e) { errors.push(`act-posters — 포스터 감사가 넘어졌습니다: ${e.message}`); }
 
 /* 교내 소식 감사 (2026-09-30) — 학교별 파일(data/news/*.json)마다: 중복 없음 · 갈래는 news-kind.mjs 의 넷 또는 없음 ·
    글의 학교 = 파일의 학교 = 서비스 학교 · 첨부 주소 아님 · 수집일 형식. 어기면 로봇이 저장 전에 되돌린다(활동 피드와 같은 규칙). */

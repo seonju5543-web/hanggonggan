@@ -401,7 +401,7 @@ export default async function qfeeds(eq, ctx) {
     eq('  actKeepDate — API 글은 seenAt · 게시판 글은 foundAt · 상한보다 적으면 그대로',
       [actKeepDate(items[2]), actKeepDate(items[0]), capActivities(items, 5).length], ['2026-10-04', '2026-10-03', 4]);
     eq('  수집 로봇의 60일 거름과 상한이 같은 날짜(actKeepDate)를 쓴다',
-      [/acts\.items = acts\.items\.filter\(\(n\) => \(actKeepDate\(n\) \|\| '9999'\) >= cutoff\)/.test(collectSrc), /acts\.items = capActivities\(acts\.items, ACT_CAP\)/.test(collectSrc), /acts\.items\.slice\(0, ACT_CAP\)/.test(collectSrc)],
+      [/acts\.items = acts\.items\.filter\(\(n\) => \(actKeepDate\(n\) \|\| '9999'\) >= cutoff\)/.test(collectSrc), /acts\.items = capActivities\(acts\.items, ACT_CAP, /.test(collectSrc), /acts\.items\.slice\(0, ACT_CAP\)/.test(collectSrc)],   // 2026-11-25 — 상한에 「보이는가」 판정이 붙었다(숨김 글은 상한 밖 · 대외활동 유료 관문)
       [true, true, false]);
   }
 
@@ -453,6 +453,10 @@ export default async function qfeeds(eq, ctx) {
       [/대외활동·재단 출처는 학교 사이트에 있어도/.test(head), /장학 게시판/.test(head) && /소식 게시판/.test(head) && /묻지 않는다/.test(head)], [true, true]);
     eq('  배선이 정책과 같다 — 장학 수집기는 활동·재단 출처만 묻고(역할로 가른다) · 소식 로봇은 묻지 않는다',
       [/if \(\(isAct \|\| isExt\) && !\(await robotsAllows\(s\.boardUrl\)\)\)/.test(collectSrc), /robotsAllows|robots\.mjs/.test(newsSrc)], [true, false]);
+    /* 활동 포스터 사본(2026-12-02 학교 · 12-03 공공·재단 개발자 결정) — 글 하나의 그 주소는 안 묻고 다른 주소는 묻는다. 머리말에 적혀 있고 로봇이 그 판정 함수(askRobots)로 가른다 */
+    const posterSrc = fs.readFileSync(new URL('collector/act-posters.mjs', root), 'utf8');
+    eq('  ⑫ 활동 포스터 사본은 머리말에 적힌 대로 — 글 하나의 그 주소(학교·공공·재단)는 안 묻는다(askRobots) · 다른 주소는 묻는다 · 스위치(posterRobots)',
+      [/활동 포스터 사본[\s\S]{0,120}글 하나의 \*\*그 주소[\s\S]{0,200}공공·재단 사이트도/.test(head), /const pageExempt = !askRobots\(n, n\.url, ROBOTS_MODE, SCHOOL_SITES\);\s+if \(!pageExempt && !\(await robotsAllows\(n\.url\)\)\)/.test(posterSrc), /posterRobots/.test(head)], [true, true, true]);
   }
 
   /* ── ⑬ 같은 이름으로 되풀이되는 소식은 다른 글이다 (feeds-R1) ── */

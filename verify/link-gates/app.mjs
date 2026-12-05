@@ -159,7 +159,8 @@ export default async function gate(eq, ctx) {
       /* 갈래(cls)와 주소(href) 둘 다 sourceLink 에서 — 바로잡은 원문(⑥)을 제출처도 쓴다(2026-10-04) */
       return /const sl = typeof sourceLink === 'function' \? sourceLink\(sch, 'detail'\)/.test(oc) && /sl\.href/.test(oc) && /sl\.cls/.test(oc) && !/url: sch\.sourceUrl/.test(oc); })()], [true, true]);
   eq('  상세 시트·활동 시트·금액·신청 내역·첨부가 그 함수들을 실제로 쓴다',
-    [/sourceLinkHtml\(sch\)/.test(stripComments(T.fn('sheetSectionsHtml'))), /activityLinkHtml\(n\)/.test(stripComments(T.fn('openActivityDetail'))),   // 상세 시트의 「원문」 절은 sheetSectionsHtml 한 곳(2026-11-02)
+    [/sourceLinkHtml\(sch\)/.test(stripComments(T.fn('sheetSectionsHtml'))), /activityApplyHtml\(n\)/.test(stripComments(T.fn('openActivityDetail'))) && /activityLinkHtml\(n\)/.test(stripComments(T.fn('activityApplyHtml'))),   // 활동 시트 맨 아래는 activityApplyHtml — 지원문서가 없으면 원문 단추(activityLinkHtml)로 물러선다(2026-12-01 승인 시안)
+        // 상세 시트의 「원문」 절은 sheetSectionsHtml 한 곳(2026-11-02)
       /amountSourceLinkHtml\(sch\)/.test(stripComments(T.fn('amountDetailRow'))), /appLogLinkHtml\(sch\)/.test(code['app.js']),
       (code['app.js'].match(/attachmentLinkHtml\(a/g) || []).length >= 3], [true, true, true, true, true]);
   eq('  첨부를 `<a href="${esc(safeUrl(a.url))}"` 로 직접 그리는 자리가 남지 않았다 (빈 href 는 앱 자신을 연다)',
@@ -196,7 +197,7 @@ export default async function gate(eq, ctx) {
   /* app.js 발췌 — 링크를 그리는 자리 + 층2를 학생 화면 모양으로 바꾸는 함수(kosafAsScholarships) 그대로 */
   vm.runInContext([
     T.one('ENTITIES'), T.one('ENTITY_RE'), T.one('PARTIAL_ENTITY_END'), T.one('hintText'), T.one('NEWS_THUMB_RE'), T.one('SCHOOL_PHOTO_RE'), T.one('PHOTO_FOCUS_RE'), T.one('CLOSED_KEEP_DAYS'),
-    T.one('KOSAF_ELIG'), T.one('KOSAF_CORE'), T.one('kosafClean'), T.one('KOSAF_NOISE'), T.one('SAYS_UNKNOWN'), T.one('kosafSplit'), T.one('KOSAF_AMOUNT_UNKNOWN'), T.one('TD_DAY'), T.one('TD_DAY_RE'), T.one('TD_DAY_G'), T.fn('isDateBit'), T.fn('splitTitleDates'),
+    T.one('KOSAF_ELIG'), T.one('KOSAF_CORE'), T.one('kosafClean'), T.one('KOSAF_NOISE'), T.one('SAYS_UNKNOWN'), T.one('kosafSplit'), T.one('KOSAF_AMOUNT_UNKNOWN'), T.one('TD_DAY'), T.one('TD_DAY_RE'), T.one('TD_DAY_G'), T.one('BOARD_HEAD_ANY'), T.one('BOARD_HEAD_BY_HOST'), T.fn('isDateBit'), T.fn('splitTitleDates'), T.fn('trimStars'), T.fn('stripBoardHead'),
     ...['esc', 'unent', 'safeUrl', 'won', 'todayStart', 'dday', 'kosafAmountLabel', 'knownValue', 'kosafNoticeValue', 'attachPrepTemplate', 'kosafAsScholarships',   // knownValue: 층2 공고 안내 칸 값(kosafNoticeValue)이 부른다 · attachPrepTemplate: 층2 지원문서(2026-10-13 ①) — FORM_TEMPLATES 가 없는 자리에선 그대로 돌려준다
       'sourceLinkHintHtml', 'attachmentLinkHtml', 'sourceLinkHtml', 'sourceNoteHtml', 'amountSourceLinkHtml',
       'appLogLinkHtml', 'hintShort', 'shortDay', 'noticeCardHtml', 'activityLinkHtml'].map(T.fn),   // shortDay — 카드 수집 날짜를 「10.08」로 (2026-10-10)   // hintShort — 카드 회색 기간 줄(2026-10-04)

@@ -246,7 +246,7 @@ async function readText(path) {
 async function loadAll() {
   D.failed = [];        // 매번 새로 센다 — 지난번 실패가 남아 있으면 안 된다
   reportCache = {};     // 로봇을 돌린 뒤 옛 리포트가 보이던 문제(A5)
-  const [reg, notices, forms, health, schools, targets, linkHunt, pending, autoCfg, log, acts, actSrc, actCfg, newsSrc, newsCfg, newsIdx, linkCheck, linkFixes, formsPdf, formPages, paidReview, cardFixes, cardRead, finalReview] =
+  const [reg, notices, forms, health, schools, targets, linkHunt, pending, autoCfg, log, acts, actSrc, actCfg, newsSrc, newsCfg, newsIdx, linkCheck, linkFixes, formsPdf, formPages, paidReview, cardFixes, cardRead, finalReview, actReview, actFinal, actDone, actRead] =
     await Promise.all([
       readJson('data/registered.json', { items: [] }),
       readJson('data/notices.json', { items: [] }),
@@ -273,11 +273,21 @@ async function loadAll() {
       readJson('data/card-read-fixes.json', { v: 1, items: {} }),
       readJson('data/card-read.json', { items: {} }),
       readJson('collector/final-review.json', { items: {} }),
+      /* 대외활동·공모전 유료 확인(2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-7) — 사람에게 넘긴 숨김 글 · 둘째 AI 의 기록 · 「확인했어요」 기록 */
+      readJson('collector/act-read-review.json', { items: {}, gateHeld: {} }),
+      readJson('collector/act-final-review.json', { items: {} }),
+      readJson('collector/act-read-done.json', { v: 1, items: {} }),
+      readJson('data/act-read.json', { items: {}, gateHeld: {} }),   // 활동 글의 AI 카드(마감) · 사람에게 넘긴 글 — 「할 일」의 마감 · 보이는 글 수가 앱과 같은 판정을 쓴다(2026-11-26)
     ]);
   D.paidReview = { items: (paidReview && paidReview.items) || {}, gateHeld: (paidReview && paidReview.gateHeld) || {} };
   D.cardFixes = (cardFixes && cardFixes.items) || {};
   D.cardRead = (cardRead && cardRead.items) || {};
   D.finalReview = (finalReview && finalReview.items) || {};
+  D.actReview = { gateHeld: (actReview && actReview.gateHeld) || {} };
+  D.actFinal = (actFinal && actFinal.items) || {};
+  D.actDone = (actDone && actDone.items) || {};
+  D.actRead = (actRead && actRead.items) || {};
+  D.actHeld = (actRead && actRead.gateHeld) || {};
 
   D.reg = reg.items || [];
   D.formsPdf = (formsPdf && formsPdf.items) || {};
@@ -840,7 +850,7 @@ function renderCounts() {
   const rb = byId('n-robots');
   if (rb && !rb.dataset.filled) { rb.textContent = '—'; rb.className = 'tab-n'; }
   set('n-insta', instaGroups().prepared.length + instaNewComments().length, true);   // 눌러야 할 것 = 게시 대기 + 답 안 한 댓글
-  set('n-activities', D.activities.filter((n) => n && n.url && !n.hidden).length);   // 앱에 보이는 글 수
+  set('n-activities', D.activities.filter((n) => n && n.url && actVisible(n)).length);   // 앱에 보이는 글 수 — 유료 확인을 기다리는 숨김 글은 빼고(앱과 같은 판정 · 2026-11-26)
   set('n-news', D.newsSources.sources.filter((s) => !s.boardUrl).length, true);   // 사람 손이 필요한 것 = 게시판 주소가 없는 학교 수
 }
 
@@ -903,17 +913,67 @@ function gateHeldTodo() {
   return Object.entries((D.paidReview && D.paidReview.gateHeld) || {}).map(([id, why]) => ({ it: live.get(id), why }))
     .filter((x) => x.it && x.it.paidGate && openForStudents(x.it));
 }
+/* ── 대외활동·공모전 유료 확인 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-7) — 글은 정식 등록 목록이 아니라 활동 목록(D.activities)에서 찾는다 ──
+   ① 사람에게 넘긴 숨김 글(collector/act-read-review.json 의 gateHeld) — 아직 학생 화면에 없다 → 올리기(무료 값으로 · activityGate) · 숨기기(activityHide)
+   ② 둘째 AI 가 스스로 못 고쳐 넘긴 것(collector/act-final-review.json 의 problems) → 확인했어요(activityReviewDone → collector/act-read-done.json)
+   ③ 둘째 AI 가 고친 기록(actChangesList) — 접어서 보인다 · 할 일이 아니다 */
+/* 학생 화면에 보이는가 — 앱의 판정(match-engine paidGateOpen + 관리자가 올린 paidOpen · 숨긴 글은 아니다). 관리자 화면에는 엔진이 실리지 않아 **사본**이다 —
+   관문 「대외활동 유료 관문 ⑥」이 표본마다 엔진과 견준다(엔진을 바꾸면 여기도) */
+function actVisible(n) {
+  if (!n || n.hidden) return false;
+  if (!n.paidGate || n.paidOpen) return true;
+  if ((D.actRead || {})[n.id]) return true;
+  if ((D.actHeld || {})[n.id]) return false;
+  const waited = (Date.parse(`${today()}T00:00:00Z`) - Date.parse(`${String(n.paidGate).slice(0, 10)}T00:00:00Z`)) / 86400000;
+  return Number.isFinite(waited) && waited > 3;
+}
+/* 「할 일」이 여닫는 마감 — 카드가 읽은 마감이 있으면 그것(학생 화면이 쓰는 마감 · 2026-11-26) */
+function actOpenNow(it) {
+  const d = ((((D.actRead || {})[it && it.id]) || {}).deadline || {}).date;
+  return openForStudents(/^\d{4}-\d{2}-\d{2}$/.test(String(d || '')) ? { ...it, deadline: d } : it);
+}
+function actHeldTodo() {
+  const live = new Map((D.activities || []).filter((n) => n && n.id).map((n) => [n.id, n]));
+  return Object.entries((D.actReview && D.actReview.gateHeld) || {}).map(([id, why]) => ({ it: live.get(id), why }))
+    .filter((x) => x.it && x.it.paidGate && !x.it.paidOpen && !x.it.hidden && actOpenNow(x.it));
+}
+function actFinalTodo() {
+  const live = new Map((D.activities || []).filter((n) => n && n.id).map((n) => [n.id, n]));
+  const out = [];
+  for (const [id, r] of Object.entries(D.actFinal || {})) {
+    const it = live.get(id);
+    if (!it || it.hidden || !actOpenNow(it)) continue;
+    const done = new Set(((D.actDone || {})[id] || {}).done || []);
+    const ps = ((r && r.problems) || []).filter((p) => !done.has(finalKey(p)));
+    if (ps.length) out.push({ it, problems: ps });
+  }
+  return out;
+}
+function actChangesList() {
+  const live = new Map((D.activities || []).filter((n) => n && n.id).map((n) => [n.id, n]));
+  const dropOf = (d) => ({ kind: 'drop', label: PDF_KIND_KO[d.kind] || 'PDF 사본', text: d.name || '', why: [PDF_VERDICT_KO[d.verdict], d.why].filter(Boolean).join(' — ') });
+  return Object.entries(D.actFinal || {}).map(([id, r]) => ({ it: live.get(id), summary: (r && r.summary) || '', changes: [...((r && r.changes) || []), ...((r && r.dropped) || []).map(dropOf)] }))
+    .filter((x) => x.it && !x.it.hidden && actOpenNow(x.it) && x.changes.length);
+}
+/* 사람에게 넘어온 까닭 — 로봇 말(no-source 등)을 그대로 보이지 않는다 */
+const ACT_GATE_WHY = {
+  'no-source': '숨겨 둔 지 사흘째인데 이 글의 원문(본문·첨부)을 받지 못해 유료 확인을 못 했습니다.',
+  'grad-only': '유료가 읽어 보니 대학원생만 받는 글입니다 — 학부생 앱이라 학생 화면에 올리지 않았습니다. 원문을 보고 대학원생 전용이 맞으면 「숨기기」, 학부생도 받으면 「올리기」를 눌러 주세요.',
+  unreadable: '유료가 원문을 읽었지만 카드에 실을 내용을 찾지 못했습니다(메뉴뿐인 화면·오류 화면·로그인 화면일 수 있습니다).',
+};
 /* 옛 방식(두 번 읽기 · 11-20 전에 읽은 공고)에서 한쪽만 낸 줄은 기계 검사가 잡은 것이 아니다 — 따로 접어 두고 할 일 숫자에 안 센다(그 공고들이 마감되면 사라진다) */
 const isLegacyLine = (l) => l.kind === 'agree';
 function paidReviewCard() {
   const n = paidReviewTodo().reduce((a, x) => a + x.lines.filter((l) => !isLegacyLine(l)).length, 0) + gateHeldTodo().length
-    + finalReviewTodo().reduce((a, x) => a + x.problems.length, 0);
+    + finalReviewTodo().reduce((a, x) => a + x.problems.length, 0)
+    + actHeldTodo().length + actFinalTodo().reduce((a, x) => a + x.problems.length, 0);   // 대외활동·공모전의 넘어온 글 · 둘째 AI 가 넘긴 문제도 같은 묶음에 센다(2026-11-25)
   return { n, tone: 'is-warn', k: '유료 확인에서 사람이 볼 것',
     d: '유료 확인을 못 해 아직 학생 화면에 없는 공고와, 최종 검토(둘째 AI)가 스스로 고치지 못해 넘긴 것입니다. 무엇을 확인하면 되는지 적혀 있습니다.',
     btn: '<button class="btn btn-sm" data-paid-card>아래에서 보기</button>', okD: '유료 확인이 사람에게 넘긴 것이 없습니다' };
 }
 const GATE_WHY = {
   'no-source': '등록한 지 사흘이 지나도 공고 원문(본문·첨부)을 받지 못해 유료 확인을 못 했습니다.',
+  'grad-only': '유료가 읽어 보니 대학원생만 받는 공고입니다 — 학부생 앱이라 학생 화면에 올리지 않았습니다. 원문을 보고 대학원생 전용이 맞으면 「빼기」, 학부생도 받으면 「올리기」를 눌러 주세요.',
   unreadable: '유료가 원문을 읽었지만 카드에 실을 내용을 찾지 못했습니다(메뉴뿐인 화면·오류 화면·로그인 화면일 수 있습니다).',
 };
 function paidLineHtml(it, l, key = `${l.field}|${l.text}`) {
@@ -945,15 +1005,18 @@ function finalProblemHtml(it, p) {
 }
 function paidReviewHtml() {
   const all = paidReviewTodo(), held = gateHeldTodo(), fin = finalReviewTodo(), fixed = finalChangesList();
+  const aHeld = actHeldTodo(), aFin = actFinalTodo(), aFixed = actChangesList();   // 대외활동·공모전(2026-11-25)
+  const aFinN = aFin.reduce((a, x) => a + x.problems.length, 0);
+  const alink = (n) => { const u = safeUrl(n.url); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">원문 열기 ↗</a>` : ''; };   // 바깥 게시판·API 에서 온 주소 — javascript: 같은 것을 거른다(2026-11-26)
   const pick = (legacy) => all.map(({ it, lines: ls }) => ({ it, lines: ls.filter((l) => isLegacyLine(l) === legacy) })).filter((x) => x.lines.length);
   const lines = pick(false), legacy = pick(true);
-  if (!all.length && !held.length && !fin.length && !fixed.length) return '';
+  if (!all.length && !held.length && !fin.length && !fixed.length && !aHeld.length && !aFin.length && !aFixed.length) return '';
   const group = ({ it, lines: ls }) => `<div class="pgroup"><h3>${esc(it.name)} ${link(it)} <span class="pill">${ls.length}줄</span></h3>
         <div>${ls.map((l) => paidLineHtml(it, l)).join('')}</div></div>`;
   const link = (it) => (it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">원문 열기 ↗</a>` : '');
   return `
     <details id="todo-paid" data-paid-section>
-      <summary>유료 확인에서 사람이 볼 것 — 유료 확인을 못 한 공고 ${held.length}건 · 최종 검토가 넘긴 것 ${fin.reduce((a, x) => a + x.problems.length, 0)}건 · 옛 방식에서 빠진 줄 ${lines.reduce((a, x) => a + x.lines.length, 0)}줄(${lines.length}건)</summary>
+      <summary>유료 확인에서 사람이 볼 것 — 유료 확인을 못 한 공고 ${held.length}건 · 최종 검토가 넘긴 것 ${fin.reduce((a, x) => a + x.problems.length, 0)}건 · 옛 방식에서 빠진 줄 ${lines.reduce((a, x) => a + x.lines.length, 0)}줄(${lines.length}건)${aHeld.length + aFinN ? ` · 대외활동·공모전 ${aHeld.length + aFinN}건` : ''}</summary>
       <p class="muted">새 공고는 AI 가 카드를 쓰고 둘째 AI(최종 검토)가 원문과 대조해 스스로 고칩니다 — 여기에는 스스로 못 고친 것만 옵니다. 「옛 방식에서 빠진 줄」은 11월 20일 전에 읽은 공고의 것으로, 학생 화면에는 그 줄이 빠진 채 올라가 있습니다(원문을 확인한 뒤 살리기·고쳐서 싣기·버리기).</p>
       ${held.length ? `<div class="pgroup"><h3>유료 확인을 못 해 아직 학생 화면에 없는 공고</h3><div>${held.map(({ it, why }) => `
         <div class="paid-line" style="padding:var(--space-12) 0;border-top:1px solid var(--line)" data-gate-row="${esc(it.id)}"><div>
@@ -965,11 +1028,28 @@ function paidReviewHtml() {
         </div></div>`).join('')}</div></div>` : ''}
       ${fin.length ? `<div class="pgroup"><h3>최종 검토 — 둘째 AI 가 스스로 고치지 못해 넘긴 것</h3>${fin.map(({ it, problems }) => `<div class="pgroup"><h3>${esc(it.name)} ${link(it)} <span class="pill">${problems.length}건</span></h3>
         <div>${problems.map((p) => finalProblemHtml(it, p)).join('')}</div></div>`).join('')}</div>` : ''}
+      ${aHeld.length ? `<div class="pgroup" data-act-held><h3>유료 확인을 못 해 아직 학생 화면에 없는 대외활동·공모전 글</h3><div>${aHeld.map(({ it, why }) => `
+        <div class="paid-line" style="padding:var(--space-12) 0;border-top:1px solid var(--line)" data-act-gate-row="${esc(it.url)}"><div>
+          <div><b>${esc(it.title)}</b> ${alink(it)}</div>
+          <div>${esc(ACT_GATE_WHY[why] || '유료 확인을 못 했습니다.')}</div>
+          <div><b>확인할 것</b> 원문을 열어 진짜 모집 글인지 보고, 올릴지 숨길지 정해 주세요.</div>
+          <div class="btn-row"><button class="btn btn-sm" data-act-gate-op="open">올리기(무료 값으로)</button>
+            <button class="btn btn-sm" data-act-gate-op="hide">숨기기</button></div>
+        </div></div>`).join('')}</div></div>` : ''}
+      ${aFin.length ? `<div class="pgroup" data-act-final><h3>대외활동·공모전 최종 검토 — 둘째 AI 가 스스로 고치지 못해 넘긴 것</h3>${aFin.map(({ it, problems }) => `<div class="pgroup"><h3>${esc(it.title)} ${alink(it)} <span class="pill">${problems.length}건</span></h3>
+        <div>${problems.map((p) => `<div class="paid-line" style="padding:var(--space-12) 0;border-top:1px solid var(--line)" data-act-done-row="${esc(it.id)}" data-act-done-key="${esc(finalKey(p))}">
+          <div><div><span class="pill">문서</span> <b>${esc(p.doc || '')}</b></div>
+            <div><b>무엇이 걸렸나</b> ${esc(p.reason || '')}</div>
+            <div><b>확인할 것</b> ${esc(p.check || '')}</div>
+            <div class="btn-row"><button class="btn btn-sm" data-act-done-op>확인했어요(목록에서 내리기)</button></div></div></div>`).join('')}</div></div>`).join('')}</div>` : ''}
       ${lines.map(group).join('')}
       ${legacy.length ? `<details><summary>옛 방식(두 번 읽기)에서 한쪽만 낸 줄 ${legacy.reduce((a, x) => a + x.lines.length, 0)}줄(${legacy.length}건) — 11월 20일 전에 읽은 공고라 마감되면 저절로 사라집니다</summary>
         ${legacy.map(group).join('')}</details>` : ''}
       ${fixed.length ? `<details data-final-changes><summary>둘째 AI(최종 검토)가 스스로 고친 것 ${fixed.reduce((a, x) => a + x.changes.length, 0)}건(공고 ${fixed.length}건) — 확인할 일이 아니라 기록입니다</summary>
         ${fixed.map(({ it, summary, changes }) => `<div class="pgroup"><h3>${esc(it.name)} ${link(it)} <span class="pill">${changes.length}건</span></h3>
+          ${summary ? `<p class="muted">${esc(summary)}</p>` : ''}<div>${changes.map(finalChangeHtml).join('')}</div></div>`).join('')}</details>` : ''}
+      ${aFixed.length ? `<details data-act-final-changes><summary>둘째 AI(최종 검토)가 대외활동·공모전 글에서 스스로 고친 것 ${aFixed.reduce((a, x) => a + x.changes.length, 0)}건(글 ${aFixed.length}건) — 확인할 일이 아니라 기록입니다</summary>
+        ${aFixed.map(({ it, summary, changes }) => `<div class="pgroup"><h3>${esc(it.title)} ${alink(it)} <span class="pill">${changes.length}건</span></h3>
           ${summary ? `<p class="muted">${esc(summary)}</p>` : ''}<div>${changes.map(finalChangeHtml).join('')}</div></div>`).join('')}</details>` : ''}
     </details>`;
 }
@@ -1002,6 +1082,22 @@ function bindPaidReview(root = byId('screen-todo')) {
     } else {
       await applyAction('revert', { ids: [id] }, '빼기(재등록 차단)');
     }
+  }));
+  /* 대외활동·공모전(2026-11-25) — 넘어온 숨김 글: 올리기(무료 값으로 · 표시는 그대로 두고 paidOpen 을 적는다) · 숨기기(있던 동작) / 둘째 AI 가 넘긴 문제: 확인했어요 */
+  $$('[data-act-gate-op]', root).forEach((b) => b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const url = (b.closest('[data-act-gate-row]') || { dataset: {} }).dataset.actGateRow;
+    if (!url) return;
+    /* 한 번 묻고 돈다 — 「활동」 탭의 숨기기와 같은 창(askSheet · 2026-11-26) · 올린 글은 「활동」 탭에서 「올리기 취소」로 되돌린다 */
+    const it = (D.activities || []).find((n) => n && n.url === url); const lines = [{ t: it ? it.title : url, m: url }];
+    if (b.dataset.actGateOp === 'open') askSheet({ title: '이 글을 학생 화면에 올립니다(무료 값으로)', note: '유료 확인(AI 카드) 없이 무료 길 값으로 보입니다. 되돌리려면 「활동」 탭의 그 글에서 「올리기 취소」.', lines, goLabel: '올리기', run: () => applyAction('activityGate', { urls: [url], op: 'open' }, '올리기(무료 값으로)') });
+    else askSheet({ title: '이 글을 앱에서 숨깁니다', note: '지우지 않습니다 — 표식만 붙어 「활동」 탭의 「숨긴 글」에서 되살릴 수 있습니다.', lines, goLabel: '숨기기', danger: true, run: () => applyAction('activityHide', { urls: [url] }, '숨기기') });
+  }));
+  $$('[data-act-done-op]', root).forEach((b) => b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const row = b.closest('[data-act-done-row]');
+    if (!row) return;
+    await applyAction('activityReviewDone', { items: [{ id: row.dataset.actDoneRow, key: row.dataset.actDoneKey }] }, '확인했어요');
   }));
 }
 
@@ -2909,7 +3005,7 @@ const ROBOTS = [
   { f: 'refresh-majors.yml', n: '학과 목록 갱신', d: '커리어넷에서 학교별 개설 학과를 다시 받습니다', when: '2·8월 20일 06:29' },
   { f: 'deploy-sync.yml', n: '배포 동기화', d: '지금 내용을 학생 앱으로 내보냅니다', when: '수집 후 자동' },
   { f: 'check-live.yml', n: '실제 앱 반영 확인', d: '학생 앱이 저장소와 같은지 대조합니다', when: '매일 13:11' },
-  { f: 'verify-ui.yml', n: '앱 화면 검사', d: '학생 앱과 이 관리자 화면을 브라우저로 열어 검사합니다 (25분쯤)', when: '수동' },
+  { f: 'verify-ui.yml', n: '앱 화면 검사', d: '학생 앱과 이 관리자 화면을 브라우저로 열어 검사합니다 (두 묶음 동시 · 17분쯤)', when: '수동' },
   { f: 'push-check.yml', n: '푸시 알림 검사', d: '등록된 모든 폰에 시험 알림을 보냅니다', when: '수동' },
   { f: 'push-health.yml', n: '푸시 서버 상태 확인', d: '발송하지 않고 서버가 살아 있는지 · 예약 회차가 돌았는지 봅니다', when: '매일 06:17' },
   { f: 'supabase-health.yml', n: '로그인 서버 상태 확인', d: '로그인·이어쓰기 서버(Supabase)가 응답하는지만 봅니다', when: '매일 06:41' },
@@ -2917,6 +3013,8 @@ const ROBOTS = [
   { f: 'admin-lock-check.yml', n: '관리자 화면 잠금 확인', d: '이 화면이 정말 잠겨 있는지 밖에서 열어 봅니다', when: '매일 14:23' },
   { f: 'close-old-reports.yml', n: '오래된 리포트 닫기', d: '지난 수집 리포트를 닫아 경보가 묻히지 않게 합니다', when: '매주 월' },
   { f: 'probe-links.yml', n: '링크 정찰', d: '이 주소가 학생 눈에 어떻게 보이는지 확인합니다', when: '수동' },
+  { f: 'map-collect.yml', n: '학생지도 가게 수집', d: '등록 학교 전체의 대학가 카페·맛집·술집을 정식 검색 API(네이버 지역·카페글·블로그 또는 웹문서)로 모아 꼬리표·하위 칩·순위를 매깁니다 (7일 지난 학교부터 · 한 번에 10여 곳)', when: '매일 00:43·12:43' },
+  { f: 'act-posters.yml', n: '활동 포스터 사본', d: '마감 전 대외활동·공모전 글의 포스터를 작게 줄여 홈 포스터 띠에 싣습니다 (무료)', when: '매일 08:11·12:51' },
   { f: 'kosaf-hunt.yml', n: '층2 재단 글 사냥꾼', d: '한국장학재단이 아는 재단 장학금을 그 재단 홈페이지의 개별 공고 글로 — 재단 홈페이지를 뒤져 후보를 적고 확인 로봇을 깨웁니다', when: '매일 17:23' },
   { f: 'insta-token-check.yml', n: '인스타 토큰 수명 확인', d: '인스타 열쇠가 며칠 남았는지 봅니다', when: '매일 03:17' },
   { f: 'insta-samples.yml', n: '인스타 판형 견본', d: '판형별 견본 그림을 다시 그립니다', when: '수동' },
@@ -3295,6 +3393,7 @@ function actItemRowHtml(n, hiddenRow) {
         ${hiddenRow
           ? `<button class="btn btn-sm" data-act-unhide="${esc(n.url)}">되살리기</button>`
           : `<button class="btn btn-sm" data-act-kind="${esc(n.url)}" data-kind="${esc(other)}">${esc(other)}(으)로</button>
+             ${n.paidGate && /^관리자/.test(String(n.paidOpen || '')) ? `<button class="btn btn-sm" data-act-gate-undo="${esc(n.url)}">올리기 취소</button>` : ''}
              <button class="btn btn-sm danger" data-act-hide="${esc(n.url)}">숨기기</button>`}
       </div>
       <div></div>
@@ -3329,7 +3428,7 @@ function renderActivities() {
          숨기기는 지우는 것이 아니라 표식이라 되살릴 수 있습니다. 출처를 더하면 다음 수집(07:41·11:41)부터 읽습니다.</p>
     </div>
     <div class="cards">
-      <div class="card ${shownItems.length ? 'is-ok' : 'is-warn'}" data-stat><div class="v">${shownItems.length}</div><div class="k">게재 중</div><div class="d">앱에 보이는 글 · 데이터 기준일 ${esc(D.actUpdatedAt || '아직 수집 전')}</div></div>
+      <div class="card ${shownItems.filter(actVisible).length ? 'is-ok' : 'is-warn'}" data-stat><div class="v">${shownItems.filter(actVisible).length}</div><div class="k">게재 중</div><div class="d">앱에 보이는 글 · 데이터 기준일 ${esc(D.actUpdatedAt || '아직 수집 전')}</div></div>
       <div class="card" data-stat><div class="v">${hidden.length}</div><div class="k">숨긴 글</div><div class="d">파일에는 남고 앱에는 안 보입니다</div></div>
       <div class="card ${noUrl ? 'is-warn' : 'is-ok'}" data-stat><div class="v">${src.length}</div><div class="k">출처 게시판</div><div class="d">${noUrl ? `주소 미설정 ${noUrl}곳` : '전부 주소가 있습니다'} · 보관 ${parked.length}곳</div></div>
     </div>
@@ -3393,6 +3492,13 @@ async function handleActivityClick(e) {
     askSheet({ title: '이 글을 앱에서 숨깁니다', note: '지우지 않습니다 — 표식만 붙어 「숨긴 글」에서 되살릴 수 있습니다. 로봇이 다시 발행해도 숨김이 유지됩니다.',
       lines: [{ t: titleOf(url), m: url }], goLabel: '숨기기', danger: true,
       run: () => applyAction('activityHide', { urls: [url] }, '숨기기') });
+    return true;
+  }
+  if ((el = q('data-act-gate-undo'))) {   // 관리자가 올린 글을 되돌린다(2026-11-26) — 다시 유료 확인을 기다린다
+    const url = el.dataset.actGateUndo;
+    askSheet({ title: '올리기를 취소합니다', note: '이 글은 다시 유료 확인(AI 카드)을 기다립니다 — 사흘이 지났으면 무료 값 그대로 보이고, 사람에게 넘어온 글이면 「할 일」로 돌아갑니다.',
+      lines: [{ t: titleOf(url), m: url }], goLabel: '올리기 취소',
+      run: () => applyAction('activityGate', { urls: [url], op: 'undo' }, '올리기 취소') });
     return true;
   }
   if ((el = q('data-act-unhide'))) {

@@ -1211,6 +1211,7 @@ textarea:focus {
 .fd-close .fd-when { margin: 12px 0 10px; }
 .fd-close .fd-org { font-size: var(--t-lg); margin: 0; }
 .fd-foot { font-size: var(--t-2xs); color: #555; margin: 10px 0 0; }
+.fd-guide td { background: #f3f5fa; font-size: var(--t-xs); }
 
 /* 추천 문구 · 작은 칩 */
 .fq-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
@@ -5209,6 +5210,16 @@ input:focus-visible:not(:user-invalid), select:focus-visible:not(:user-invalid),
 .news-tile.is-skel .news-tile-title { background: var(--surface-2); border-radius: var(--radius-hair); color: transparent; }
 .news-tile.is-skel .news-tile-meta { width: 40%; }
 
+/* 홈 포스터 띠 (2026-12-02 · 「나에게 맞는 대외활동·공모전」) — 소식 띠와 같은 뼈대에 세로 포스터 칸(124×174 = 5:7).
+   칸은 단추다(누르면 그 글의 시트) — 단추 기본 모양을 걷는다. 정사각·가로 그림(is-whole)은 자르지 않고 통째로. */
+.act-poster-tile { width: 124px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.act-poster-photo { width: 124px; height: 174px; }
+.act-poster-photo .news-tile-img { object-position: top; }
+.act-poster-photo.is-whole .news-tile-img { object-fit: contain; object-position: center; }
+.act-poster-meta { display: flex; align-items: center; gap: var(--space-6); }
+.act-poster-kind { font-weight: 500; color: var(--text-weak); }
+.act-poster-strip { margin-bottom: var(--space-6); }
+
 /* 온보딩 「관심 대외활동·공모전」 (2026-10-04) — 분야가 열여섯이라 한 줄에 둘씩 작게 놓는다.
    보통 체크 칸(.check-item)의 모양·선택 색은 그대로 두고 크기만 이 묶음 안에서 줄인다. */
 .check-list.check-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
@@ -5269,6 +5280,10 @@ input:focus-visible:not(:user-invalid), select:focus-visible:not(:user-invalid),
 .att-row { display: flex; align-items: center; gap: var(--sp-1); padding: var(--space-8) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-sm);
            background: var(--surface-2); margin-bottom: var(--space-8); }
 .att-row::before { display: none; }
+/* 줄 전체가 그 링크다 — 「열기 ›」·아이콘을 눌러도 열린다(2026-11-27 · 개발자 「첨부의 PDF 가 열기를 눌러도 안 열린다」 — 이름 글자만 링크였다) · 꼴은 그대로(링크의 보이지 않는 덮개만 줄 크기로)
+   🔴 덮개의 기준(position: relative)은 .att·.doc-list li 에도 있지만 **일부러 이 줄에 한 번 더** 둔다 — 그쪽이 바뀌는 날 덮개가 시트 전체로 번져 시트 어디를 눌러도 PDF 가 열린다(리뷰 2026-11-27 「겹친다」 지적에 남긴 까닭) */
+.att-row { position: relative; }
+.att-row .att-t a::after { content: ''; position: absolute; inset: 0; }
 .att-row-new { background: var(--surface); border-color: var(--accent-line); }
 .att-ic { flex: none; width: 34px; height: 36px; border-radius: var(--radius-hair); background: var(--surface); border: 1px solid var(--rule);
           display: flex; align-items: center; justify-content: center; font-size: var(--t-2xs); font-weight: 700; color: var(--text-sub); letter-spacing: 0; }
@@ -5490,7 +5505,7 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 }
 .prep-toggle.is-undo { border-color: transparent; color: var(--text-weak); font-weight: 600; padding-right: 0; }
 /* 줄 밑 내용 — 표식(22px) + 틈(12px) 만큼 들여서 줄 이름 아래에 선다 */
-.prep-detail { margin: var(--space-8) 0 0 34px; }
+.prep-detail { margin: var(--space-8) 0 0 calc(var(--space-20) + var(--space-2) + var(--space-12)); }   /* 34px = 표시 22 + 틈 12 — 세로 리듬 토큰(--sp-4)에 얹지 않는다(그 척도가 바뀌면 표시에서 어긋난다) */
 .prep-detail .doc-list.doc-check li { padding: var(--space-4) 0; font-size: var(--t-sm); color: var(--text-sub); }
 .prep-detail .dp-note { text-align: left; margin-top: var(--space-6); }
 .prep-detail .guide-list { margin: var(--space-6) 0 0 var(--space-16); font-size: var(--t-sm); gap: var(--space-4); }
@@ -5552,3 +5567,63 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .inq-tab { border: 0; background: none; font: inherit; font-size: var(--t-md); font-weight: 700; color: var(--text-weak); padding: var(--space-12) 0 var(--space-8); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
 .inq-tab.active { color: var(--text); border-bottom-color: var(--text); }
 #adinq-body { padding: 0 var(--sp-4) var(--sp-4); }
+
+/* ── 학생지도 (2026-11-29 · campus-map.js · 계획서 docs/designs/student-map-plan.md) ──
+   홈은 그림 칸 「학교 주변」 하나(HERO_TILES) · 누르면 지도 화면(#map-view)이 가득 뜬다 — 위 갈래 칩 · 가운데 지도(map.html iframe) · 아래 접히는 목록 판.
+   카드는 공고 카드 한 벌(.sch-card) 그대로 · 가게 시트는 #detail-sheet(z 100)가 지도 화면(z 60) 위에 뜬다 */
+.map-view { position: fixed; inset: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 60; background: var(--bg); }
+/* 위 — 갈래 칩만 지도 위에 띄운다(흰 알약 + 그림자 · 구글 지도의 떠 있는 갈래 칩) · 하위 칩은 아래 목록 판 맨 위(11-30 다른 앱 조사 반영) */
+.map-view-top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; gap: var(--sp-2); padding: calc(env(safe-area-inset-top, 0px) + var(--sp-2)) var(--sp-3) var(--sp-2); pointer-events: none; }
+.map-view-top > * { pointer-events: auto; }
+.map-back { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); color: var(--text); cursor: pointer; }
+.map-back svg { width: 22px; height: 22px; }
+.map-cats { display: flex; gap: var(--space-6); overflow-x: auto; scrollbar-width: none; padding: var(--space-6) var(--space-16) var(--space-20) var(--space-4); margin: calc(var(--space-6) * -1) calc(var(--space-16) * -1) calc(var(--space-20) * -1) calc(var(--space-4) * -1); }   /* 그림자(--shadow-chip)가 스크롤 칸에 잘리지 않게 안쪽 여백을 주고 바깥 여백으로 되돌린다 */
+/* 하위 칩 — 아래 목록 판 맨 위의 작은 테두리 칩(구글 지도 결과 판 안 거르기 · Mobbin 칩 정리) · 고르면 남색 테두리 + 남색 글자 + 옅은 남색 바탕 + 굵게
+   (색만으로 상태를 전하지 않게 굵기도 바꾼다) · 판을 접어 둬도 보인다 */
+.map-subs { display: flex; gap: var(--space-6); overflow-x: auto; scrollbar-width: none; margin: var(--space-2) 0 var(--sp-1); }
+/* 🔴 칩 줄은 가로로만 움직인다(12-05 신고 「옆으로 넘기면 그 카테고리 표 전체가 움직인다」) —
+   ① overflow-x:auto 면 세로도 auto 가 되어 줄이 위아래로도 밀린다 → 세로는 숨긴다
+   ② 줄 끝에서 더 밀면 손짓이 바깥(목록 판)으로 넘어간다 → overscroll-behavior-x: contain
+   ③ 목록 판 안 카드 목록은 판 너비 그대로(아래 .map-panel-body .card-list) — 넘치면 판째 옆으로 밀린다 */
+.map-subs, .map-cats { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x; }
+/* 다른 화면의 카드 목록은 .screen 여백(20px)을 상쇄해 지면 끝까지 펼친다(margin-inline:-20px) — 지도 판은 그 여백이 없어
+   목록이 판보다 40px 넓어졌다(재 보니 판 322 · 목록 362). 판 안에서는 펼치지 않고 카드 안쪽 좌우 여백도 뺀다(글자 자리는 그대로) */
+.map-panel-body { overflow-x: hidden; }
+.map-panel-body .card-list { margin-inline: 0; }
+.map-panel-body .sch-card { padding-left: 0; padding-right: 0; }
+.map-sub { flex: none; padding: var(--space-6) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); cursor: pointer; }
+.map-sub.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+.map-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: var(--space-8) calc(var(--space-8) + var(--space-6)) var(--space-8) 11px; border: 0; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-chip); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); cursor: pointer; }
+.map-chip svg { width: 18px; height: 18px; flex: none; }
+.map-chip.active { background: var(--text); color: var(--surface); }
+.map-chip.is-locked { color: var(--text-weak); }
+.map-stage { position: absolute; inset: 0; }
+.map-fail { position: absolute; left: var(--sp-4); right: var(--sp-4); top: calc(env(safe-area-inset-top, 0px) + 84px); margin: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius); background: var(--surface); color: var(--text-sub); font-size: var(--t-sm); box-shadow: var(--shadow-chip); text-align: center; }
+.map-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+/* 아래 판 — 끌어 올리고 내리는 판(네이버 지도처럼 · 11-30 지시) · 높이는 위 칩 밑까지 고정, 단계는 translateY 로(campus-map.js mapSetSnap) · 목록은 높게(full)일 때만 굴러간다 */
+.map-panel { position: absolute; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top, 0px) + 72px); z-index: 2; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); padding: 0 var(--sp-4); transform: translateY(100%); transition: transform 0.26s ease; will-change: transform; }
+.map-panel.is-dragging { transition: none; }
+.map-panel-body { flex: 1; min-height: 0; overflow: hidden; overscroll-behavior: contain; padding-bottom: max(var(--sp-3), env(safe-area-inset-bottom)); }
+.map-panel[data-snap="full"] .map-panel-body { overflow-y: auto; }
+.map-panel-head { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 0 0 var(--space-4); color: var(--text); }
+.map-grip { display: flex; justify-content: center; flex-basis: 100%; padding: var(--space-8) 0 calc(var(--space-6) + var(--space-4)); border: 0; background: none; cursor: pointer; }
+.map-grip .sheet-handle { margin: 0; }
+.map-panel-title { font-size: var(--t-md); font-weight: 700; }
+.map-unpick { padding: var(--space-4) calc(var(--space-6) + var(--space-4)); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 600; color: var(--accent); cursor: pointer; }
+.map-zone-pick { position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--space-2); margin-left: auto; padding: var(--space-6) var(--space-8) var(--space-6) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
+.map-zone-pick svg { width: 14px; height: 14px; }
+.map-zone-pick.active { border-color: var(--accent); color: var(--accent); font-weight: 800; }
+.map-zone-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: var(--t-input); cursor: pointer; }
+.map-note { margin-top: var(--sp-2); font-size: var(--t-xs); color: var(--text-weak); }
+.badge-map-rank { background: var(--primary-weak); color: var(--text); font-weight: 700; }
+.map-summary { margin-top: var(--sp-2); font-size: var(--t-md); color: var(--text-sub); }
+.map-tags { list-style: none; margin: 0; padding: 0; }
+.map-tag-row { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+.map-tag-row:last-child { border-bottom: 0; }
+.map-tag { font-size: var(--t-md); font-weight: 700; color: var(--text); }
+.map-tag-n { margin-left: var(--space-6); font-size: var(--t-xs); color: var(--text-weak); }
+.map-quote { margin-top: var(--space-4); font-size: var(--t-sm); color: var(--text-sub); }
+.map-quote a { color: var(--text-weak); white-space: nowrap; }
+.map-notes-head { margin-top: var(--sp-2); font-size: var(--t-xs); font-weight: 700; color: var(--text-weak); }
+.map-info { margin-top: var(--space-4); font-size: var(--t-sm); color: var(--text-sub); }
+.map-naver { display: inline-block; margin-top: var(--sp-2); }

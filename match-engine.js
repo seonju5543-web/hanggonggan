@@ -19,7 +19,9 @@ const PR = (typeof module !== 'undefined' && module.exports)
   /* 🔴 브라우저에서는 **전역 함수**로 쓴다 — 여기에 이름을 빠뜨리면 Node 검사는 전부
      통과하는데 앱은 첫 카드에서 죽는다. `headRest`(section-head)에 이어 `caseBranch`도
      같은 실수를 했다(2026-08-24). 아래 회귀가 브라우저 순서로 실어 실제로 불러 본다. */
-  : { parseLine, parseDegree, gradOnly, gradTarget, mentionsUndergrad, caseBranch, unaskedAttr, hasTopLevelOr, orBranches, untag, REGIONS, GRADE_SCALE, HIGH, LOW, MULTI_PROGRAM, TRAIT_PAT, provincesOfCity, shortRegion, schoolKindAlt, yearBranchLabels, yearBranchDoubt };
+  : { parseLine, parseDegree, gradOnly, gradTarget, mentionsUndergrad, caseBranch, unaskedAttr, hasTopLevelOr, orBranches, untag, REGIONS, GRADE_SCALE, HIGH, LOW, MULTI_PROGRAM, TRAIT_PAT, provincesOfCity, shortRegion, schoolKindAlt, yearBranchLabels, yearBranchDoubt,
+      /* 옛 캐시의 parse-requirements 와 섞여 실려도(서비스워커 3.5초 폴백) 엔진 전체가 죽지 않게 — 없으면 아무 줄에도 안 걸리는 꼴(2026-11-23 리뷰) */
+      ACTIVITY_GROUP: typeof ACTIVITY_GROUP !== 'undefined' ? ACTIVITY_GROUP : /(?!)/ };
 const PR2 = PR;   // requirementLines가 쓰는 별칭 (선언 순서 때문에 이름만 따로 둔다)
 /* 시·도 이름은 parse-requirements 가 갖고 있다 — 여기 베끼면 두 벌이 된다 */
 const PR_REGIONS = PR.REGIONS || [];
@@ -860,6 +862,55 @@ function failInDoubt(text, c, p, ctx) {
 
 /* detail — 있으면 본 경로가 판정한 조건 수(total)와 맞은 조건 수(pass)를 적어 준다(적합도가 조건 단위로 세는 데 쓴다 · 2026-10-29).
    앞에서 돌아가는 갈래(표 칸·참고 줄·경우별·범위·묶음·묻지 않은 처지)는 적지 않는다 — 그때는 부르는 쪽이 줄 하나로 센다 */
+/* ── 6-2 AI 클릭 질문 (2026-11-30 개발자 지시 · 설계 docs/designs/ai-click-questions.md) ──
+   6번 최종 검토 AI 가 카드 자격 줄마다 낸 질문(cardRead.asks · collector/ai-asks.mjs 가 거른 것)에 학생이 답하면, **엔진이 「모름」으로 둔 줄만** 그 답으로 판정한다.
+   🔴 엔진이 ✓·✕ 를 낸 줄은 AI 답이 못 덮는다 · 제외 칸은 안 덮는다 · 「잘 모르겠어요」는 모름 — 틀린 미달은 못 받는 것보다 나쁘다(운영 원칙).
+   🔴 AI 답이 들어가는 자리는 **본 판정의 맨 끝 한 곳**이다(리뷰 2026-12-01 C1) — 조건을 다 보고도 모름에 그쳤고 어긋남(확신 낮은 것 포함)을 하나도 못 본 줄만.
+      그 위의 일부러 판정하지 않는 갈래(우대·이름 나열·참고 줄·남의 갈래 「신입생:」·「단, ○○은」 예외·묶음 공고·학년 갈래 의심·택1 묶음)는 AI 「아니요」로도 ✕ 가 되면 안 된다.
+   🔴 처지에 이은 질문(fact: 'trait:<k>')은 학생이 답한 처지 사실(p.traits[k])을 이 공고의 보기 표로 옮긴다 — 엔진이 그 줄에서 처지를 알아봤으면
+      (확신이 낮아 일부러 모름으로 둔 줄) 덮지 않는다. 답은 프로필에: 공고별 p.lineAnswers[공고 id][aiLineKey(줄)] = 보기 번호 · 처지는 p.traits.
+      🔴 답은 보기 **글자**로 둔다(보기 번호가 아니라 — 6번이 다시 돌아 보기 차례가 바뀌면 번호는 다른 뜻이 된다 · 글자가 없어지면 그 답은 안 쓴다).
+   관리자가 자격 줄을 고친 공고는 카드 자격이 화면에 안 쓰여(withCardRead · eligibility null) 질문도 안 쓴다. 관문 verify/ai-asks-gate.mjs */
+const aiLineKey = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();   // 로봇 collector/ai-asks.mjs normLine 과 같은 규칙(관문이 견준다)
+function aiAsksOf(cr) { return cr && Array.isArray(cr.eligibility) && Array.isArray(cr.asks) ? cr.asks : null; }
+function aiAskFor(sch, line) {
+  const asks = aiAsksOf(sch && sch.cardRead);
+  if (!asks) return null;
+  const k = aiLineKey(line);
+  return asks.find((a) => a && aiLineKey(a.line) === k) || null;
+}
+const AI_ASK_VERDICT = { yes: 'ok', no: 'no' };   // unknown·모르는 값은 모름(null)
+function aiAskVerdict(text, p, ctx, isExclude) {
+  if (isExclude || !p || !ctx || !ctx.asks) return null;
+  const k = aiLineKey(text);
+  const a = ctx.asks.find((x) => x && aiLineKey(x.line) === k);
+  if (!a || !Array.isArray(a.options)) return null;
+  let opt = null;
+  const m = /^trait:(.+)$/.exec(String(a.fact || ''));
+  if (m) {
+    if (PR.parseLine(PR.untag(text), false).conds.some((c) => c.kind === 'trait')) return null;
+    const v = (p.traits || {})[m[1]];
+    opt = v === true ? a.options.find((o) => o && o.label === '예') : v === false ? a.options.find((o) => o && o.label === '아니요') : null;
+  } else {
+    const lbl = ((p.lineAnswers || {})[ctx.id] || {})[k];
+    opt = typeof lbl === 'string' ? a.options.find((o) => o && o.label === lbl) || null : null;
+  }
+  return (opt && AI_ASK_VERDICT[opt.verdict]) || null;
+}
+/* 목록에서 빠진 공고(마감 지나 내려간 것)의 답을 지운다 — 안 지우면 기기에 끝없이 쌓인다(2026-12-01 개발자 지시).
+   live = 방금 받은 목록의 공고 id(🔴 거르기 전 원본 — 유료 결과 파일을 못 받은 날 숨겨진 공고의 답을 지우면 안 된다) · keep = 담아 둔 공고·신청 내역의 id ·
+   mine(id) = 이 목록이 맡는 id 인가(장학 목록은 act: 아닌 것 · 활동 목록은 act:). 지울 것이 없으면 **같은 물건**을 돌려준다(부르는 쪽이 저장하지 않게) */
+function pruneLineAnswers(answers, { live = [], keep = [], mine = () => true } = {}) {
+  if (!answers || typeof answers !== 'object') return answers;
+  /* 🔴 받은 목록이 비었으면 지우지 않는다(리뷰 2026-12-01) — 빈 파일·items 없는 응답을 「전부 내려갔다」로 읽으면 학생 답이 통째로 사라진다(기기에만 있어 되살릴 수 없다) */
+  if (!(live || []).filter(Boolean).length) return answers;
+  const stay = new Set([...live, ...keep]);
+  const drop = Object.keys(answers).filter((id) => mine(id) && !stay.has(id));
+  if (!drop.length) return answers;
+  const out = Object.assign({}, answers);
+  for (const id of drop) delete out[id];
+  return out;
+}
 function lineVerdict(text, p, isExclude, ctx, detail) {
   if (!p) return null;
   /* 🔴 **표의 한 칸만** 건너뛴다 (2026-09-12 · 노션 핵심-4). 예전에는 `gradOnly` 로
@@ -999,7 +1050,9 @@ function lineVerdict(text, p, isExclude, ctx, detail) {
   }
   const use = dropUnchosenOrTraits(text, judged, isExclude);
   let passN = 0;
+  let anyFail = false;   // 어긋남을 하나라도 봤나(확신 낮은 것·의심으로 낮춘 것 포함) — 봤으면 AI 답으로 덮지 않는다(엔진이 일부러 모름으로 둔 줄)
   for (const [c, v0] of use) {
+    if (v0 === 'fail') anyFail = true;
     const v = v0 === 'fail' && failInDoubt(text, c, p, ctx) ? 'unknown' : v0;
     if (v === 'fail' && c.conf === PR.HIGH) return 'no';
     /* 🔴 확신이 낮은 미달은 **사라지는 게 아니라 '모른다'** 다 (2026-08-30 개발자 지적:
@@ -1011,9 +1064,10 @@ function lineVerdict(text, p, isExclude, ctx, detail) {
     else if (v === 'unknown') unknown = true;
   }
   /* 프로필에 칸이 없는 처지를 물은 줄이면 충족이라고 말하지 않는다 (parse-requirements 참조) — 맞은 조건도 점수에 넣지 않는다(틀린 안심) */
-  if (seen === 'ok' && PR.unaskedAttr(text, conds, p)) return null;
+  if (seen === 'ok' && PR.unaskedAttr(text, conds, p)) return anyFail ? null : aiAskVerdict(text, p, ctx, isExclude);
   if (detail) { detail.total = use.length; detail.pass = passN; }
-  return unknown ? null : seen;
+  if (!unknown && seen) return seen;
+  return anyFail ? null : aiAskVerdict(text, p, ctx, isExclude);   // 6-2 — 모름에 그친 줄만 학생의 AI 질문 답으로(없으면 null)
 }
 
 /* 공고 단위로만 알 수 있는 것 — 줄 하나만 봐서는 판단할 수 없다. 퍼센트와 ✓/✗가
@@ -1086,7 +1140,8 @@ function noticeCtx(sch) {
      성적 줄 미달은 다른 갈래(대회 입상)로 될 수 있어 모름이다(lineVerdict · 전엔 평점 2.9 학생 ✕). 성적 ✓ 는 그대로 */
   const whoLines = (sch && sch.kosafWhoLines) || [];
   const gradeAlt = [...lines, ...whoLines].some((l) => GRADE_ALT_MARK.test(PR.untag(String(l || ''))));
-  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt };
+  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt,
+    id: sch && sch.id, asks: aiAsksOf(sch && sch.cardRead) };   // 6-2 AI 클릭 질문(lineVerdict 가 모름 줄만 덮는다)
 }
 const GRADE_ALT_MARK = /성적\s?기준\s?(?:과|와)?\s?(?:[^.]{0,30}?\s)?중\s?택\s?(?:1|일|하나)|(?:또는|이거나)\s?(?:학업\s?)?성적/;
 
@@ -1152,6 +1207,7 @@ function fitDetail(sch, p) {
 
   const fails = [];
   let met = 0, unknown = 0, total = 0, metMain = 0;   // metMain — 제외 조항 통과를 뺀, 자격 줄에서 맞힌 수(아래 '모른다' 판정용)
+  let groupUnknown = false;          // 반드시 충족할 줄 가운데 '이미 해 온 활동으로 정한 무리'(parse-requirements ACTIVITY_GROUP)를 판정 못 했나 — 아래 '모른다' 판정용
   const groups = new Map();          // 선택지 묶음 → 그 안에서 하나라도 충족했나
   /* 🔴 줄이 아니라 **조건**을 센다 (2026-10-29 개발자 "적합도는 퍼센트로 — 나름의 세세한 기준이 있으면").
      한 줄에 조건이 여럿이면(`직전학기 12학점 이상 이수 및 평점 3.0 이상인 재학생` = 학점·성적·재학 셋) 그 수만큼 무게를 준다 —
@@ -1164,6 +1220,7 @@ function fitDetail(sch, p) {
     const d = {};
     const lv = lineVerdict(it.text, p, false, ctx, d);
     const verdict = lv === 'no' ? 'fail' : lv === 'ok' ? 'pass' : 'unknown';
+    if (verdict === 'unknown' && !(it.group > 0) && PR.ACTIVITY_GROUP.test(PR.untag(it.text))) groupUnknown = true;   // 택1 갈래 안의 줄은 다른 갈래가 맞으면 된다 — 세지 않는다
     if (it.group > 0) {
       const g = groups.get(it.group) || { any: false };
       if (verdict === 'pass') g.any = true;
@@ -1219,6 +1276,13 @@ function fitDetail(sch, p) {
      누가 받는지를 적은 칸을 하나도 못 읽었으면 그 공고의 대상을 모른다 — ✕ 는 위에서 이미 냈다 · 여기는 ✓ 를 '모름'으로 낮추기만 한다 */
   const who = (sch && sch.sourceKind === 'kosaf' && sch.kosafWhoLines) || [];
   if (who.length && !requirementLines(sch, who, { all: true }).length) return { pct: FIT_UNREAD, unread: true, met, total, unknown, fails: [] };
+  /* 🔴 **이미 해 온 활동으로 정한 무리를 판정 못 했으면 '모른다'** (2026-11-23 · 층2 서울미래인재재단 「서울선순환인재 장학금」 — 선조치 후 보고).
+     특정자격 칸이 `2025년 11월 ~ 2026년 10월까지 8개월 이상 활동한 서울런 멘토`(공고문 「① 필수 지원자격」 · 「①~② 항목 모두 충족하는 자」)와
+     `서울 소재 대학교 재학 학부생 …` 둘인데, 앞 줄이 화면에서 빠져(REQ_SIGNAL) 뒷줄 ✓ 와 제외 칸 통과만으로 서울 학생 누구에게나 「적합도 95%」였다 —
+     「누가」 칸 줄이 하나 살아 있어 위 규칙이 쉬었다. 줄을 살려도 모름 1 이라 75% 다 — 그 무리가 아닌 학생(거의 모두)에게 높은 숫자는 틀린 안심이다.
+     무리에 드는지는 프로필로도 처지 질문으로도 모른다(parse-requirements ACTIVITY_GROUP · ACHIEVE_PARTS 가 딸린 조건의 ✓ 도 막는다).
+     ✕ 는 위에서 이미 냈다 · 여기는 ✓ 를 '모름'으로 낮추기만 한다 · 택1 갈래 안의 무리 줄(groupUnknown 이 안 센다)·여러 장학금 묶음(multi — 그 무리는 한 종의 대상일 수 있다)은 쉰다 · 층1·활동 공고도 같다 */
+  if (groupUnknown && !multi) return { pct: FIT_UNREAD, unread: true, met, total, unknown, fails: [] };
   /* 🔴 **하나도 판정하지 못했으면 '적합'이 아니라 '모른다'** (2026-09-21).
      예전에는 `fails` 가 비면 곧바로 적합이라, 요건을 **0개 판정**하고도 카드가 '적합'이라고
      말했다. 실측으로 걸린 것: 울산 남구 장학금(`남구에 주민등록`)과 전남 장학금
@@ -1393,8 +1457,11 @@ const SERVED_SCHOOLS = ['경희대학교', '한국외국어대학교', '서울�
    제목에 `교내` 가 든 31건 중 **12건만** 잡히고, `[교내근로-인문캠퍼스] … 국가근로장학생`,
    `대학원 교내 특별 장학금`, `[입학처] … 교내 근로장학생 모집` 19건이 '교외'로 떨어졌다.
    그래서 **넓히되 `외` 가 붙는 꼴만 뺀다.** ⚠️ `교내 및 교외 …` 처럼 사이에 낱말이 있으면
-   교내로 본다 — 둘 다인 공고이고, 게시판이 앞세운 말이 교내다. */
-const NOTICE_CAMPUS_MARK = /교내(?![·•‧・\s]*외)/;
+   교내로 본다 — 둘 다인 공고이고, 게시판이 앞세운 말이 교내다.
+   2026-11-26 — `교내/교외`·`교내·교외`·`교내 / 교외` 도 둘 다라는 뜻이라 뺀다(한국외대 글로벌캠퍼스 「… 국가근로 장학생 모집 안내(교내/교외)」 가 교내 칸에 떴다 — verify-explore-sort 가 잡았다).
+   리뷰 3차(M1) — 쉼표로 늘어놓은 `(교내, 교외)` 도 둘 다다(가천대 「일반(교내, 교외) 국가근로장학생」). 쉼표는 **`교외` 앞에서만** 둘 다로 읽는다.
+   리뷰 4차(M2) — `외` 뒤에 `국` 이 오면 `외국어·외국인` 이라는 딴 낱말이라 교내 그대로(조선대 「교내 외국어 JUMP 장학생」이 교외로 보였다) · `교내/외`·`교내 / 외부` 는 둘 다 · 한글 가운뎃점 `ㆍ`(U+318D)도 구분 기호 */
+const NOTICE_CAMPUS_MARK = /교내(?![·•‧・ㆍ\s\/]*외(?!국)|[·•‧・ㆍ\s\/,]*교외)/;
 
 /* 🔴 **학교가 스스로 운영하는 장학 제도 이름** (2026-09-20 개발자 지시 —
    *"그 셋이 대체 왜 교외에 있었는지 모르겠으며 교내로 바꾸고 재발하지 않도록 해줘"*).
@@ -1514,6 +1581,9 @@ const REQ_SIGNAL = new RegExp([
      `사업자등록을 완료한 개인 또는 단체` · `(예비)창업자`. 🔴 줄 **끝**에서만 — 줄 가운데의 `전문가 멘토링` 같은 혜택 말은 아니다 */
   '(?:전문가|경험자|(?:예비\\s?)?창업자|개인\\s?(?:및|또는|·)\\s?(?:단체|기업|팀))\\s*[)）]?\\s*$',                    // …할 수 있는 학생 / …할 수 있는 분
   '(마친|가진|이수한|합격한|해당하는|갖춘)\\s?자',
+  /* 이미 해 온 활동으로 정한 무리 — `2025년 11월 ~ 2026년 10월까지 8개월 이상 활동한 서울런 멘토` (2026-11-23 · 층2 서울선순환인재 장학금의 「① 필수 지원자격」).
+     끝말 「멘토」를 사람으로 못 봐 이 줄이 화면·분모에서 통째로 빠지고, 남은 서울 소재 줄 ✓ 로 서울 학생 누구에게나 95% 였다. 꼴은 parse-requirements ACTIVITY_GROUP 한 곳(fitDetail 이 같은 것을 본다) */
+  PR.ACTIVITY_GROUP.source,
   '이상인?\\s?자|이하의?\\s?(해당\\s?)?학생',
   '결격\\s?사유|결격사유|합격자|재직|파견|추천\\s?(가능|대상)자?|이수(한|자)',
   /* `국가근로장학생 대상자 명단 에 있어야 함` (2026-11-12 · 시립대 경영경제도서관 국가근로 — 「2. 자격사항」 의 유일한 요건이 이 꼴이라 통째로 버려졌다).
@@ -1695,11 +1765,12 @@ const NON_ELIG_SECTION = /^(필수|공통|추가|기타|구비|첨부|제출)?\s
 const ELIG_SECTION = /(신청|지원|응모|선발|모집|추천)?\s*(자격|대상|요건)\s*[:：]?\s*$/;
 
 /* HTML 엔터티가 글자로 남은 줄 — `형제 &middot; 자매` (2026-10-15 카드 전수). 브라우저 없이도 돌아야 해서(서비스워커·Node) 표로 푼다 */
-const ENTITY_MAP = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', bull: '•', hellip: '…', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”' };
+const ENTITY_MAP = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', bull: '•', hellip: '…', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', emsp: ' ', ensp: ' ', sim: '∼', rarr: '→', rArr: '⇒', ge: '≥', le: '≤', times: '×', egrave: 'è' };   // 앱 ENTITIES 가 아는 이름은 다 안다(2026-11-26 리뷰 5차 — 대조 관문 test-collector 「앱이 아는 이름 기호를 …도 다 푼다」 · 엔진만 쓰는 감사·채점기가 앱과 다른 글자를 보지 않게)
 function decodeEntities(s) {
   return String(s || '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k) => {
     if (k[0] === '#') { const n = /^#x/i.test(k) ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10); return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : m; }
-    return Object.prototype.hasOwnProperty.call(ENTITY_MAP, k.toLowerCase()) ? ENTITY_MAP[k.toLowerCase()] : m;
+    const key = Object.prototype.hasOwnProperty.call(ENTITY_MAP, k) ? k : k.toLowerCase();   // 🔴 대소문자를 먼저 가린다 — &rArr;(⇒) 와 &rarr;(→) 는 다른 글자다(접어 찾으면 이름을 더하는 순간 ⇒ 가 → 로 풀린다 · 접수 기간 한 줄 풀이 deadline-hint 가 실제로 그랬다 · 엔진엔 예전에 두 이름이 다 없어 아예 안 풀렸다)
+    return Object.prototype.hasOwnProperty.call(ENTITY_MAP, key) ? ENTITY_MAP[key] : m;
   });
 }
 /* 자간이 벌어진 낱말 — 한글 문서(HWP·PDF)에서 글자를 뽑으면 `타 생 활 비성`·`가 계 곤란자` 처럼 음절마다 띄어 온다.
@@ -2356,6 +2427,15 @@ function majorsFileFor(schoolKey) {
 function newsFileFor(school) {
   return `data/news/${noticeFileKey(school)}.json`;
 }
+/* 학교별 **학생지도** 파일 (2026-11-29 · 계획서 docs/designs/student-map-plan.md 4절) — 같은 이름 규칙(`noticeFileKey`)을 **불러 쓴다**.
+   로봇(collector/map-collect.mjs)이 쓰고 앱(campus-map.js)이 받는다. 분교도 자기 캠퍼스 주변만 — 본교 파일로 물러나지 않는다(다른 동네다). */
+function mapFileFor(school) {
+  return `data/map/${noticeFileKey(school)}.json`;
+}
+/* 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠) — 로봇(collector/act-posters.mjs)이 쓰는 색인과 그림 이름 꼴. 앱(app-activities.js)·라이브 점검(check-live.yml)이 여기서 읽는다.
+   🔴 그림은 로봇이 만든 해시 이름만 그린다(그 밖의 값은 안 그린다) */
+const ACT_POSTERS_FILE = 'data/act-posters.json';
+const ACT_POSTER_RE = /^data\/act-posters\/[0-9a-f]{16}\.webp$/;
 function newsFilesForProfile(p) {
   if (!p || !p.school) return [];
   const list = [newsFileFor(p.school)];
@@ -2521,17 +2601,99 @@ function publishedList(list, doc, today, fixes) {
   return applyCardRead((list || []).filter((s) => paidGateOpen(s, d, t)), d);
 }
 
+/* ---------------- 대외활동·공모전 유료 관문 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-4 · 승인 시안 docs/designs/mockups/paid-gate-activities) ----------------
+   활동 글의 AI 카드(data/act-read.json — collector/card-read.mjs --activities 가 쓰고 final-review.mjs --activities 가 고친다)를 글에 얹는다.
+   장학금(withCardRead)과 같은 뜻이다: 칸이 **글자 배열일 때만** 덮는다(빈 배열 = AI 가 그 칸에 실을 것이 없다고 봤다 · null·꼴이 틀린 값은 무료 값을 그대로 둔다) ·
+   카드가 얹힌 글은 무료 규칙이 뽑은 발췌·안내 줄을 싣지 않는다(남기면 무료 길의 틀린 값이 그대로 보인다). 예외 둘 — 문의처·담당 줄은 남긴다(AI 가 안 읽는 칸) ·
+   카드에 마감이 없으면 무료 마감과 「모집기간」 발췌를 남긴다(AI 가 못 읽었다고 비우지 않는다).
+     자격·제외·우선 → eligibilityLines·Excludes·Priority   · 혜택 첫 줄 → 발췌 「혜택」(40자 이하면 제목 아래 큰 글씨) · 둘째 줄부터 → 「공고 안내」의 `혜택: …` 한 줄
+     마감 → deadline   · 접수 방법 → 카드 그대로(cardRead.apply — 시트 「접수」의 방법 줄)   · 서류 → documents   · 안내 줄 → noticeLines
+   🔴 안내 줄은 **같은 이름표끼리 한 줄로 묶는다**(「일정: a · b · c」) — 「공고 안내」는 여덟 줄까지만 보여 준다(app-sheet noticeSummaryRows). AI 가 쓴 줄을 그대로 넣으면 뒤쪽 줄이 잘린다.
+      글자는 그대로 두고 잇기만 한다 · 한 줄이 170자를 넘으면 같은 이름표로 줄을 나눈다(그 함수가 180자에서 자른다).
+   opts — 시트(app-sheet 「공고 안내」)의 규칙 셋을 앱·what-shows 가 넘긴다(베끼지 않는다 · 넘기지 않으면 Node 의 다른 쓰임이라 거르지 않고 글자 그대로의 이름표로 묶는다):
+     dropRe — 시트가 통째로 빼는 '모름'류 낱말(app.js SAYS_UNKNOWN) · flat — '같은 문장인가' 비교 열쇠(noticeFlat) · label — 시트가 보이는 이름표(nsLabel — 같은 뜻은 한 이름)
+   🔴 거르기는 전부 묶기 **전에** 줄마다 한다 — 묶은 뒤에 빼면 한 줄의 낱말·되풀이 조각이 같은 이름표의 다른 사실까지 데려가 지원을 막는 유의사항이 사라진다
+      (최종 리뷰 2026-11-26 dropRe · 리뷰 3차 I3 — 위 칸(자격 줄·혜택 첫 줄·남긴 모집기간)에 이미 나온 문장을 품은 줄. 시트가 묶인 줄을 통째로 빼던 것을 이리로 옮겼다 · noticeChecked 표식)
+   🔴 묶는 열쇠는 시트가 보이는 이름표다(리뷰 3차 I4) — 글자 그대로 묶으면 AI 「문의」와 무료 「문의처」가 시트에서 「문의」 두 줄이 됐다 · 줄에 적는 이름표는 처음 나온 것 그대로
+   ⚠️ 원본 글 객체를 고치지 않는다(새 객체) · 제목·주최는 얹지 않는다 · 제목의 괄호 대상을 자격 줄에 더하는 규칙(app-activities activityAsSch)은 그대로다 */
+/* 「위 칸과 겹친 안내 줄」에서 겹친 글자를 걷고 남아도 되는 말 — 맺음말(「만 응모할 수 있습니다」·「이라면 누구나 참가 가능」·「지급」)을 이루는 조각.
+   긴 조각을 앞에 둔다(「이라면」 → 「이」 차례). 이것만 남은 줄은 되풀이라 뺀다 · 다른 말(재학생·아니면·동의서·필수 …)이 하나라도 남으면 남긴다(withActRead repeatsOnly) */
+const ACT_CLOSING_BITS = /누구나|모두|이라면|라면|이면|에게|으로|에한해|에한함|해당|대상|응모|참가|참여|지원|신청|접수|지급|수여|시상|제공|할수있습니다|할수있음|할수있다|가능합니다|가능함|가능|합니다|입니다|됩니다|드립니다|예정|만|은|는|을|를|이|가|의|에|로|및|함|임|됨|[.,。!~]/g;
+function withActRead(n, cr, opts) {
+  const o = opts && typeof opts === 'object' ? opts : {};
+  /* 🔴 `instanceof RegExp` 로 묻지 않는다 — what-shows 는 앱 코드를 칸막이(vm) 안에서 돌려 그 안에서 만든 정규식을 넘기는데, 칸막이가 다르면 답이 '아니오'라 도구에서만 거르기가 꺼졌다(리뷰 4차 I1) */
+  const dropRe = o.dropRe && typeof o.dropRe.test === 'function' ? o.dropRe : null;
+  const flat = typeof o.flat === 'function' ? o.flat : null;
+  const labelOf = typeof o.label === 'function' ? o.label : (x) => x;
+  const arr = (x) => (Array.isArray(x) ? x.filter((l) => typeof l === 'string' && l.trim()) : null);
+  const out = Object.assign({}, n, { cardRead: cr });
+  const E = arr(cr.eligibility), X = arr(cr.excludes), Pr = arr(cr.priority), D = arr(cr.documents), Am = arr(cr.amount), N = arr(cr.notes);
+  if (E) { out.eligibilityLines = E; if (X) out.eligibilityExcludes = X; if (Pr) out.eligibilityPriority = Pr; delete out.eligibilityFrom; }
+  else out.cardRead = Object.assign({}, cr, { eligibility: null });   // 자격을 안 덮었으면 엔진도 무료 길로 판정한다(requirementLines 의 own 판정)
+  if (D) out.documents = D;
+  const dl = cr.deadline && typeof cr.deadline === 'object' ? String(cr.deadline.date || '') : '';
+  const hasDl = /^\d{4}-\d{2}-\d{2}$/.test(dl);
+  if (hasDl) { out.deadline = dl; delete out.deadlineHint; }
+  if (Am || N) {
+    const keepPeriod = hasDl ? [] : (n.excerpts || []).filter((x) => x && x.label === '모집기간');
+    out.excerpts = [...(Am && Am.length ? [{ label: '혜택', text: Am[0] }] : []), ...keepPeriod];
+    const contact = (n.noticeLines || []).filter((l) => /^\s*(?:문의처?|담당)\s*[:：]/.test(String(l)));
+    const rows = []; const at = new Map();
+    const put = (label, body) => {
+      const key = labelOf(label);
+      const i = at.get(key);
+      if (key && i != null && rows[i].body.includes(body)) return;
+      if (key && i != null && (rows[i].body + ' · ' + body).length <= 170) { rows[i].body += ' · ' + body; return; }
+      rows.push({ label, body }); if (key) at.set(key, rows.length - 1);
+    };
+    const seen = flat ? [...(out.eligibilityLines || []), ...out.excerpts.map((x) => x.text)].map((x) => flat(x)).filter((x) => x.length >= 6) : [];   // 시트의 옛 거름과 같은 대상 · 같은 길이 바닥
+    /* 되풀이뿐인 줄만 뺀다 — 겹친 글자와 이름표를 걷고 남은 말이 **맺음말뿐**(ACT_CLOSING_BITS 를 걷으면 아무것도 안 남는다)일 때만.
+       🔴 길이로 가르지 않는다 — 20자로 갈랐더니 짧은 막는 조건(「…이라도 재학생이 아니면 참가할 수 없습니다」·「…미성년자는 동의서 필수」)이 빠졌다(리뷰 4차 M5 → 5차 I1 · 틀린 안심).
+       맺음말이 아닌 말이 조금이라도 남으면 남긴다 — 겹쳐 보이는 편이 조건이 사라지는 편보다 낫다 */
+    const repeatsOnly = (l) => {
+      if (!seen.some((e) => flat(l).includes(e))) return false;
+      let rest = flat(String(l).replace(/^[가-힣A-Za-z0-9\s·()]{1,16}?\s*[:：](?!\d|\/\/)\s*/, ''));
+      for (const e of seen) rest = rest.split(e).join('');
+      return !rest.replace(ACT_CLOSING_BITS, '');
+    };
+    const keep = (l) => !(dropRe && dropRe.test(String(l))) && !repeatsOnly(l);
+    for (const x of (Am || []).slice(1).filter(keep)) put('혜택', x);
+    for (const l of [...(N || []), ...contact].filter(keep)) {
+      /* 이름표: 내용 — 이름표가 글자뿐이면 콜론 뒤가 숫자여도 이름표다(「일정:12.5.」) · 숫자가 든 이름표 자리(「09:00」·「1:1 매칭」)와 주소의 콜론은 아니다(최종 리뷰 2026-11-26) */
+      const m = String(l).match(/^([가-힣A-Za-z\s·]{1,14}?)\s*[:：](?!\/\/)\s*(.+)$/) || String(l).match(/^([가-힣A-Za-z0-9\s·]{1,14}?)\s*[:：](?!\d|\/\/)\s*(.+)$/);
+      /* 이름표 없는 AI 줄은 「안내」 한 줄로 — 시트는 이름표 없는 줄이 문장 꼴이 아니면 뺀다(「팀 단위 참가 가능」 · 2026-11-26) · 무료 문의처 줄은 늘 이름표가 있다 */
+      if (m) put(m[1].trim(), m[2].trim()); else put('안내', String(l).trim());
+    }
+    out.noticeLines = rows.map((r) => (r.label ? r.label + ': ' + r.body : r.body));
+    if (flat) out.noticeChecked = true;   // 위 칸과 겹치는 줄을 이미 걸렀다 — 시트(activitySheetNotices)가 묶인 줄을 다시 통째로 빼지 않는다
+  }
+  return out;
+}
+/* 활동 목록을 거르고(보이는가 — 장학금과 같은 paidGateOpen 하나 · 관리자가 올린 글 paidOpen 은 늘 보인다) AI 카드를 얹는다.
+   🔴 결과 파일을 못 받으면(doc null) 숨김 표시가 달린 글만 안 보이고 나머지는 그대로다 · 그 목록을 보는 곳은 전부 이 함수로(앱 loadActivities · verify/what-shows.mjs).
+   🔴 한 글의 값이 깨져 얹다가 넘어져도 그 글만 무료 값으로 낸다 — 탭이 통째로 비지 않는다 */
+function publishedActivities(list, doc, today, opts) {
+  const t = today || kstToday();
+  const items = doc && typeof doc === 'object' && doc.items && typeof doc.items === 'object' ? doc.items : null;
+  return (list || []).filter((n) => !!(n && n.paidOpen) || paidGateOpen(n, doc, t)).map((n) => {
+    const cr = n && n.id && items ? items[n.id] : null;
+    if (!cr || typeof cr !== 'object') return n;
+    try { return withActRead(n, cr, opts); } catch (e) { return n; }
+  });
+}
+
 /* Node(검증 스크립트)에서도 같은 엔진을 불러 쓸 수 있게 — 브라우저·서비스워커에는 영향 없음 */
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { evaluate, fitScore, fitDetail, judgeCond, holdsExternalScholarship, FIT_UNREAD, FIT_FLOOR, FIT_MAX, FIT_MIN,
                      RESIDENCE_SPANS, residenceSpan,
                      joinSpacedSyllables, decodeEntities, looksFragment,
                      scopedToProfile, inSchoolsAny, notStale, STALE_DAYS, feedOnlyFormal, feedOnlyBoardRows,
-                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber,
+                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber, aiLineKey, aiAskFor, aiAskVerdict, pruneLineAnswers,
                      REQ_SIGNAL, NOT_A_REQUIREMENT, EXCLUDE_LINE, HARD_THRESHOLD,
                      noticeForProfile, activityForProfile, taggedSchool, SHARED_BOARD_BRANCH, SERVED_SCHOOLS,
                      noticeKind, NOTICE_CAMPUS_MARK, OWN_PROGRAMS,
                      noticeFileKey, noticeFileFor, noticeFilesForProfile,
-                     noticeFallbackNeeded, majorsFileFor, newsFileFor, newsFilesForProfile, BRANCH_LABEL,
-                     applyCardRead, withCardRead, PAID_GATE_WAIT_DAYS, paidGateOpen, publishedList, mergeCardFixes };
+                     noticeFallbackNeeded, majorsFileFor, newsFileFor, newsFilesForProfile, mapFileFor, ACT_POSTERS_FILE, ACT_POSTER_RE, BRANCH_LABEL,
+                     applyCardRead, withCardRead, PAID_GATE_WAIT_DAYS, paidGateOpen, publishedList, mergeCardFixes,
+                     withActRead, publishedActivities };
 }

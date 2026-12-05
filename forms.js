@@ -532,6 +532,11 @@ function renderPrepDoc(tpl, p, ans, { editable = false } = {}) {
   };
   let foot = '';
   (tpl.sections || []).forEach((sec) => {
+    /* 칸이 있는 절에 안내(note)가 붙은 것은 AI 가 그 공고를 읽고 짠 절이다(aiDocSections · 6-2) — 절 이름과 안내를 틀 안 한 줄로 먼저 */
+    if ((sec.fields || []).length && sec.note) {
+      flush();
+      rows += `<tr class="fd-guide"><td colspan="4"><b>${esc(sec.heading || '')}</b>${sec.heading ? ' — ' : ''}${esc(sec.note)}</td></tr>`;
+    }
     (sec.fields || []).forEach((f) => {
       if (f.type === 'text' && !f.wide) { pend.push(f); return; }
       flush();
@@ -547,7 +552,9 @@ function renderPrepDoc(tpl, p, ans, { editable = false } = {}) {
       flush();
       rows += `<tr><th>${esc(sec.docsLabel || '제출 서류')}</th><td colspan="3"${ed}>${sec.docs.map((d) => `□ ${esc(d)}`).join('<br />')}</td></tr>`;
     } else if (!(sec.fields || []).length && sec.note) {
-      foot += `<p class="fd-foot">${esc(sec.note)}</p>`;
+      /* 제출 안내(맨 끝)는 틀 아래 작은 줄 · AI 문서의 안내 절(칸 없는 절)은 틀 안 한 줄로 — 아래로 밀어 두면 그 절이 어느 자리였는지 사라진다 */
+      if (sec.heading === '제출 안내') foot += `<p class="fd-foot">${esc(sec.note)}</p>`;
+      else { flush(); rows += `<tr><th>${esc(sec.heading || '')}</th><td colspan="3">${cell(sec.note)}</td></tr>`; }
     }
   });
   flush();
@@ -588,6 +595,7 @@ const FORM_DOC_CSS = `
   .fd-close .fd-when { margin:14px 0 12px; }
   .fd-close .fd-org { font-size:17px; margin:0; }
   .fd-foot { font-size:11px; color:#555; margin:10px 0 0; }
+  .fd-guide td { background:#f3f5fa; font-size:12px; }
 `;
 
 /* ---------- 문서 내보내기 ---------- */
@@ -660,7 +668,7 @@ function prepWriteDocs(sch) {
   const out = [];
   for (const d of prepRealDocs(sch)) {
     const def = PREP_WRITE_DOCS.find((w) => w.match.test(d));
-    if (def && !out.some((o) => o.label === def.label)) out.push({ ...def, doc: d.replace(/\s*\(.*\)$/, '') });
+    if (def && !out.some((o) => o.label === def.label)) out.push({ ...def, doc: docShortName(d) });   // 끝 괄호만 뗀다 — data.js 한 곳(리뷰 10·11차 · data.js 가 forms.js 보다 먼저 실린다)
   }
   return out;
 }
@@ -695,6 +703,7 @@ const PREP_LEADS = {
   unknown: '공고에 낼 내용을 정리합니다 — 제출은 공고가 정한 방법으로',
   kosaf: '재단 접수 공고 — 선발 공고문의 서식·방법에 맞춰 옮겨 적을 내용을 정리합니다',
 };
+const PREP_LEAD_ACTIVITY = '활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로';   // 대외활동·공모전 지원문서의 둘째 줄(2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html)
 /* 지원 자격 줄 → 학생이 스스로 확인하는 체크 항목(판정이 아니다 · 너무 긴 줄·조각 줄은 뺀다 · 여섯 줄까지) */
 function prepEligOptions(sch) {
   const lines = (sch.eligibilityLines || []).map((l) => String(l || '').replace(/\s+/g, ' ').trim());
@@ -750,19 +759,70 @@ function prepInfoFields(sch) {
   return base.concat(extra);
 }
 
-function buildPrepTemplate(sch) {
+/* 6-2 자체 제작 문서 (2026-11-30 개발자 지시 · 설계 docs/designs/ai-click-questions.md 5-4) — 6번 AI 가 그 공고를 읽고 짠 절(cardRead.aiDoc · collector/ai-asks.mjs aiDocOf 가 거른 것).
+   「신청 개요」 다음에 끼우고 지금 절(작성형 서류·자격 확인·서류·제출 안내)은 그대로 둔다 · 문서 왼쪽 위 머리말은 없다(2026-11-23) — 「그대로 제출」은 prepDoc: true 만.
+   🔴 쓰던 문서는 바꾸지 않는다 — 그 공고에 다 쓴 답(applications 의 formAns)이나 쓰던 신청서(이어서 쓰기 장부)의 답을 본다:
+      AI 절 칸(ai…)이 든 답이면 AI 절로 쓰던 문서라 그대로 두고(리뷰 I3 — 목록을 다시 받을 때마다 문서를 다시 짓는다), 답은 있는데 AI 칸이 없으면 AI 절 전에 시작한 문서라 AI 절 없이.
+      채울 칸이 하나도 없는 AI 문서(안내 절뿐)는 늘 그대로 — 답이 안 바뀌고, 빼면 쓰던 학생의 문서에서 안내가 사라진다(2026-12-01 개발자 지시).
+   원본 신청서가 있는 공고는 이 문서를 새로 시작하지 않는다(app-live formTplIdFor · hasOriginalForm) — 여기서 따로 보지 않는다. */
+/* 그 공고에 학생이 이미 쓴 답들 — 다 쓴 문서(applications 의 formAns)와 쓰던 신청서(이어서 쓰기 장부). 빈 칸도 열쇠로 남는다(collectFormAnswers) */
+function prepPriorAnswers(sch, apps) {
+  const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
+  return (apps || []).filter((a) => a && a.id === sch.id && a.formAns).map((a) => a.formAns)
+    .concat(draft && draft.form && draft.form.schId === sch.id && draft.form.ans ? [draft.form.ans] : []);
+}
+const PREP_GENERIC_KEYS = ['reason', 'study', 'activity', 'plan'];   // 장학금용 기본 절 셋의 칸(buildPrepTemplate)
+function aiDocFor(sch, apps) {
+  const d = sch && sch.cardRead && sch.cardRead.aiDoc;
+  if (!d || !Array.isArray(d.sections) || !d.sections.length) return null;
+  if (sch.activity) return d;   // 활동 글의 지원문서는 AI 문서뿐이다(장학금용 기본 문서로 물러서지 않는다 — activitySchFor)
+  if (!d.sections.some((x) => x && (x.blanks || []).length)) return d;
+  const answers = prepPriorAnswers(sch, apps);
+  if (answers.some((a) => Object.keys(a).some((k) => /^ai\d+_/.test(k)))) return d;
+  return answers.length ? null : d;
+}
+/* AI 절 → 문서 절 — 빈칸: 학적정보(profile:<칸>)는 자동 채움(auto) · 질문 답(ask:<n>)은 그 질문의 보기 고르기(잘 모르겠어요 빼고) · 긴 글(write)은 글 칸 · 나머지는 학생이 쓰는 한 줄 칸.
+   🔴 긴 글 칸에 kind:'story' 를 달지 않는다(2026-12-01 승인 시안) — 그 갈래는 장학금용 키워드 칩(「장학금이 필요한 사정 · 등록금 부담」)을 붙인다 */
+function aiDocSections(sch, d) {
+  const asks = (sch.cardRead && sch.cardRead.asks) || [];
+  return d.sections.map((sec, si) => ({
+    heading: sec.title,
+    note: sec.guide || '',
+    fields: (sec.blanks || []).map((b, bi) => {
+      const id = `ai${si + 1}_${bi + 1}`;
+      if (b.fill === 'write') return { id, label: b.label, type: 'textarea', q: sec.guide || b.label };
+      const pk = /^profile:(\w+)$/.exec(b.fill || '');
+      if (pk) return { id, label: b.label, type: 'text', q: b.label, auto: pk[1] };
+      const qa = /^ask:(\d+)$/.exec(b.fill || '');
+      const a = qa && asks[Number(qa[1])];
+      const opts = a ? (a.options || []).filter((o) => o && o.verdict !== 'unknown').map((o) => o.label) : [];
+      if (opts.length >= 2) return { id, label: b.label, type: 'choice', q: a.q, options: opts };
+      return { id, label: b.label, type: 'text', q: b.label };
+    }),
+  }));
+}
+
+function buildPrepTemplate(sch, apps) {
   const kind = prepKindFor(sch);
   const writeDocs = prepWriteDocs(sch);
   const sections = [
     { heading: '신청 개요', fields: prepInfoFields(sch) },
   ];
+  const appsNow = apps || (typeof state !== 'undefined' && state && state.applications) || [];
+  const ad = aiDocFor(sch, appsNow);   // 6-2 AI 절(쓰던 문서면 null)
+  /* 🔴 기본 절에 이미 쓴 답이 있으면 그 절을 남긴다(리뷰 2026-12-01 C1) — AI 문서가 나중에 붙었다고 빼면 「작성한 양식 문서」·PDF 에서 그 글이 빠지고,
+     다시 작성·자동 저장이 답을 다시 모으며 영영 지운다. 활동 글에는 어떤 경우에도 장학금용 기본 절을 붙이지 않는다 */
+  const wroteGeneric = !sch.activity && prepPriorAnswers(sch, appsNow).some((a) => PREP_GENERIC_KEYS.some((k) => k in a));
+  if (ad) sections.push(...aiDocSections(sch, ad));
+  /* 🔴 AI 문서가 있으면 장학금용 기본 절 셋(지원 동기 및 신청 사유 · 학업 및 활동 요약 · 향후 계획)을 넣지 않는다(2026-12-01 승인 시안 · 장학·활동 둘 다) —
+     AI 가 그 공고를 읽고 짠 절(「지원 동기」 등)과 겹치고, 활동 글에 「이 장학금에 지원하는 동기」가 붙는다. 공고가 이름 붙여 요구한 작성형 서류 절은 그대로 */
   if (writeDocs.length) {
     /* 공고가 이름 붙여 요구한 작성형 서류마다 절 하나 — 절 이름은 원문 서류 이름 그대로 */
     writeDocs.forEach((w, i) => sections.push({
       heading: w.doc,
       fields: [{ id: `write${i + 1}`, label: w.doc, type: 'textarea', kind: 'story', q: w.q }],
     }));
-  } else {
+  } else if ((!ad && !sch.activity) || wroteGeneric) {
     sections.push(
       {
         heading: '지원 동기 및 신청 사유',
@@ -811,13 +871,13 @@ function buildPrepTemplate(sch) {
   if (docs.length) sections.push({ heading: '제출 서류 확인', note: docs.join(' · '), docs, fields: [] });
   sections.push({ heading: '제출 안내', note: prepSubmitNote(sch), fields: [] });
   return {
-    title: `${sch.name} — 지원문서`,
-    layout: 'frame',          // 한 틀 문서(renderPrepDoc)
+    title: `${typeof cardTitleParts === 'function' ? cardTitleParts(sch).title : sch.name} — 지원문서`,   // 화면은 카드와 같은 제목(게시판 머리말·마감 조각 뗌 · 2026-11-26 화면 점검)
+    layout: 'frame',          // 한 틀 문서(renderPrepDoc · 2026-11-23)
     docTitle: '지원문서',
-    docSub: sch.name || '',
+    docSub: (typeof cardTitleParts === 'function' ? cardTitleParts(sch).title : sch.name) || '',
     docName: `지원문서_${(sch.name || '').replace(/[^가-힣a-zA-Z0-9]/g, '').slice(0, 24) || '장학금'}`,
     org: sch.provider || '',
-    lead: PREP_LEADS[kind],
+    lead: sch.activity && kind === 'unknown' ? PREP_LEAD_ACTIVITY : PREP_LEADS[kind],   // 활동 글은 활동 말투(시안 ③) — 접수 방법을 읽은 갈래(메일·포털 등)는 그 문장 그대로
     prepKind: kind,
     unofficial: true,
     pledge: '위 내용은 사실과 다름이 없습니다.',

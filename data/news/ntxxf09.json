@@ -1,7 +1,415 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-11-23",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[수강에서 성적까지] 산업경영공학과 공학인증 트랙 및 소단위 전공과정 트랙 안내 (~23학번까지만)",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627542&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-04",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-05",
+   "desc": "시스템분석/경영공학 트랙 품질/정보 트랙 생산/물류/인간공학 트랙 위 세 트랙은 별도의 이수증 없이 졸업요건인 공학인증을 채우는 용도입니다."
+  },
+  {
+   "title": "[수강에서 성적까지] 2026학년도 경기대학교 재학생 만족도 및 요구조사 참여 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627536&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-04",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-05",
+   "desc": "재학생들의 대학생활 전반에 대한 만족도와 다양한 요구사항을 파악하고, 이를 바탕으로 보다 나은 교육환경과 학생 지원 서비스를 제공하고자 「2026학년도 경기대학교 재학생 만족도 및 요구조사」를 실시합니다."
+  },
+  {
+   "title": "[입학에서 취업까지] [경제학전공] 2027학년도 1학기 재입학 시행 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627533&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-04",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "1. 모집인원: 총 59명 (수원캠퍼스: 50명, 서울캠퍼스: 9명) 2. 접수기간: 2027.01.04.(월) ~ 01.20.(수) * 방중 근무시간 : 09:00 ~ 15:00 [중식 12:00 ~ 13:00]…"
+  },
+  {
+   "title": "[대학생활/업무안내] 예술체육대학 26-2 방중 체육시설 사용 신청 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627532&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-04",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "안녕하세요. 예술체육대학 교학팀입니다. 2026-2학기 방중 (26.12.15.~27.03.01.) 체육시설 이용 관련하여 공지합니다."
+  },
+  {
+   "title": "[입학에서 취업까지] [법학과] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627523&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "안녕하세요. 법학과입니다. 1. 신청 기간 1) 복학 : 2027.01.04.(월) ~ 2027.02.26.(금)"
+  },
+  {
+   "title": "[입학에서 취업까지] [법학과] 2027학년도 1학기 재입학 시행 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627522&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "안녕하세요. 법학과입니다. 재입학을 희망하는 학생은 다음 안내사항을 참고하여 신청 바랍니다."
+  },
+  {
+   "title": "[일반] 2026학년도 2학기 졸업시험 재시험 응시 결과 발표 관련 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627521&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "안녕하세요. 생명과학전공 학과사무실입니다. 2026학년도 2학기 졸업시험 재시험이 마무리 됨에 따라 현재 교수님들께서 졸업사정회를 진행 중이십니다."
+  },
+  {
+   "title": "[일반] 2027학년도 1학기 재입학 시행 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627520&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "가. 접수기간: 2027.01.04.(월) ~ 01.20.(수) 나. 지원자격: 자원퇴학 또는 제적된 자 ※2020학년도 이후 입학자(편입학자 포함)부터는 1학기 이상 이수하지 않은 경우 재입학 불허 ※학칙…"
+  },
+  {
+   "title": "[일반] [국어국문] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627517&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04"
+  },
+  {
+   "title": "[입학에서 취업까지] 2027학년도 1학기 재입학 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627516&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "☎ 교육혁신처 학사혁신팀 031-249-9099 [수원캠퍼스 진리관(1강의동) 1층 1101호]"
+  },
+  {
+   "title": "[일반] 2027학년도 전기(정시) 합격자 등록 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627512&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04",
+   "desc": "※유의사항 1. 등록 기간 내 등록금 미 납부시, 등록포기로 간주하여 합격을 취소함."
+  },
+  {
+   "title": "[일반] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627507&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-04"
+  },
+  {
+   "title": "[일반] [고양국제박람회재단] 2027년도 기간제 근로자 채용 공고",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627506&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "행사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03",
+   "desc": "고양국제박람회재단입니다. 재단에서는 MICE 산업의 발전과 경쟁력 강화에 기여할 기간제 근로자를 모집하고 있습니다."
+  },
+  {
+   "title": "[입학에서 취업까지] [러시아어문전공] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627504&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03",
+   "desc": "2027학년도 1학기 복학 및 휴학 일정을 다음과 같이 안내하오니 참고하시기 바랍니다."
+  },
+  {
+   "title": "[일반] [중어중문전공] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627502&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[일반] [일어일문] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627500&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03",
+   "desc": "휴복학 일정 안내드립니다. 휴복학 예정이신 분들께서는 기간 내에 신청하시기 바랍니다."
+  },
+  {
+   "title": "[입학에서 취업까지] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627484&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[일반] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627483&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[입학에서 취업까지] [경제학전공] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627482&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03"
+  },
+  {
+   "title": "[일반] 2026학년도 전기(2027년 2월 졸업예정자) 학위논문 인쇄본 제출 및 온라인 조사 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627478&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/0ad7fe28b5909101.webp",
+   "desc": "※ 공지사항 확인 후 문의 시 ☎ 031.249.9063 ※ 문의 시 학번 및 성명을 확인하고 있습니다. 최근 학생 사칭으로 인해 확인하오니, 불편하시더라도 협조 부탁드립니다."
+  },
+  {
+   "title": "[입학에서 취업까지] [정치외교학전공] KOICA 체험형 청년인턴 홍보분야",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627450&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-01",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/15d2745d2ecd8a95.webp",
+   "desc": "경기대학교 정치외교학전공에서는 KOICA 체험형 청년인턴 홍보분야와 관련하여 다음과 같이 안내드립니다."
+  },
+  {
+   "title": "[일반] 2026 외국인 창업대전 Global Startup Challenge 초대",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627447&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-01",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/8797c8adcea32ac1.webp",
+   "desc": "안녕하세요, KMAC 글로벌창업이민센터입니다. 국내 외국인 (예비)기술창업자의 우수 아이템을 발굴하고 투자 연계와 판로 개척을 지원하는 행사로, 서류평가를 통과한 20개 팀이 IR 피칭으로 최종 순위를 가립니다."
+  },
+  {
+   "title": "[일반] 2026-2학기 동계 방학 근무시간 조정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627445&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-01",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-01",
+   "desc": "교학팀 근무시간이 위와 같이 변경되오니 참고하여 주시기 바랍니다."
+  },
+  {
+   "title": "[일반] 업무협약에 따른 강릉 세인트존스호텔 제휴 안내 (27년 1분기)",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627430&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-01",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-01",
+   "desc": "주소 강원특별자치도 강릉시 창해로 307 예약문의 T 033. 660. 9000 F 033. 660. 9500"
+  },
+  {
+   "title": "[입학에서 취업까지] [행정학전공] 2026학년도 2학기 2차 졸업시험 신청 접수 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627429&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-30",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-01",
+   "desc": "행정학전공에서 2026학년도 2학기 2차 학과 졸업 시험 관련하여 아래와 같이 공지드립니다. * 1차 불합격자 및 미신청자 학생 분들은 기간 내에 졸업시험을 신청해 주시기 바랍니다."
+  },
+  {
+   "title": "[수강에서 성적까지] [경제학전공] 2027학년도 전공선택유연화 시행 안내(재공지)",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627421&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-01",
+   "desc": "기존 전공선택유연화 신청기간은 11.27(금)까지였으나 학생들의 추가 신청 문의 등을 고려하여 12.4(금)까지 신청기간을 연장하였습니다."
+  },
+  {
+   "title": "[입학에서 취업까지] 2027학년도 전공선택유연화 추가 시행 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627411&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-30",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-01",
+   "desc": "2027학년도 전공선택유연화 신청기간을 다음과 같이 연장하오니 신청을 희망하는 학생은 신청기간 내 신청을 완료하시기 바랍니다."
+  },
+  {
+   "title": "[입학에서 취업까지] ※막학기 학생 필독!!※[졸업요건 인권과성평등교육] 이수 확인 및 외부이수증 제출 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627410&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-30",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/c45cca2b75b479d9.webp",
+   "desc": "대상: 2020학년도 입학생부터(편입생은 2018학번부터)"
+  },
+  {
+   "title": "[대학생활/업무안내] 경기대학교 실용음악학과 알콩달콩수햄이밴드, 무안 YD페스티벌 YDF 전국대학가요제 인기상 수상",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627405&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-30",
+   "kind": "행사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-30",
+   "thumb": "data/news/img/525d752215ad0b82.webp",
+   "desc": "2026년 11월 22일 전남 무안군 삼향읍 남악중앙공원에서 열린 제6회 무안 YD 페스티벌 전국대학가요제는 전국 대학생들이 음악적 재능을 겨루는 경연의 장이었다."
+  },
+  {
+   "title": "[일반] [경제학전공] 26년 12월 재정데이터 분석·활용교육 신청 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627400&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-26",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-26",
+   "desc": "데이터 분석 과제의 기획부터, 분석 도구인 파이썬(Python)등을 활용한 데이터 분석실습, 분석보고서 작성 과정 등 참여자의 데이터 분석역량을 체계적으로 강화하는 과정입니다. 관심있는 학생들의 많은 참여바랍니다."
+  },
+  {
+   "title": "[대학생활/업무안내] [경제학전공] 2026년 12월 국가데이터인재개발원 이러닝 운영 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627399&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-26",
+   "kind": "생활",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-26",
+   "desc": "국가데이터인재개발원에서 이러닝 교육을 운영하오니 관심 있는 학생들은 홈페이지에서 신청하여 수강하시기 바랍니다."
+  },
+  {
+   "title": "[일반] 2027학년도 전기 정시 대학원 신(편)입생 면접 고사장 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627378&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-25",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-25",
+   "desc": "1. 면접 일시 : 2026. 11. 28. (토) 오전 10시 (대기실 입실 가능 시간 : 9:30~9:50)"
+  },
+  {
+   "title": "[입학에서 취업까지] 2027학년도 학부제 전공배정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627372&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-24",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-24"
+  },
+  {
+   "title": "[입학에서 취업까지] 부전공 추가 신청 및 취소 기간 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627370&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-24",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-24"
+  },
+  {
+   "title": "[수강에서 성적까지] [수학과] 2026학년도 동계 계절수업 폐강과목 및 정정안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627368&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-24",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-24",
+   "desc": "2026학년도 동계 계절수업[계절학기] 폐강과목을 공지하오니 아래 일정 및 첨부파일을 참조하시기 바랍니다."
+  },
+  {
+   "title": "[수강에서 성적까지] 2026 동계 계절수업[계절학기] 1차 폐강과목 공지",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627363&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-24",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-24"
+  },
+  {
+   "title": "[일반] 부전공 추가 신청 및 취소 기간 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627360&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-24",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-24",
+   "desc": "추가 신청 및 취소 기간 : 2027년 1/11(월)~ 2027년 1/12(화) 대상자 : 졸업대상자 *쿠티스로 신청"
+  },
+  {
+   "title": "[일반] 2027년 제42대 경기대학교 일반대학원 원우회장 선출결과",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627336&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-23",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-24",
+   "desc": "2027년 제42대 원우회장 선출 결과, 양태원 후보가 당선되었습니다. 학교가 요구한 58개 학과 운영위 중 34명의 참석으로 찬반투표가 진행되었습니다."
+  },
+  {
+   "title": "[일반] 2026학년도 2학기 생화학 과목 졸업시험 재시험 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627332&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-11-23",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-11-24",
+   "desc": "O 생화학 졸업시험 재시험 - 본 시험과 동일한 문제(1문항; 최대 2문항) 및 다른 문제(2 문항; 최소 1문항) 혼합형 출제 예정"
+  },
   {
    "title": "[일반] 2027학년도 학부제 전공배정 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627329&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
@@ -10,409 +418,6 @@
    "campus": "",
    "src": "bf927d3e",
    "foundAt": "2026-11-23"
-  },
-  {
-   "title": "[일반] 2026학년도 2학기 졸업시험 관련 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627328&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-23",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-23",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[일반] [지재] 특허법인 YNP 채용 공고 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627327&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-23",
-   "kind": "채용",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-23",
-   "desc": "특허법인 YNP는 국내외 유명 IT기업, 스타트업, 유니콘, 상장사를 대상으로 폭넓은 IP서비스를 제공하며 빠르게 성장하고 있는 특허법인입니다."
-  },
-  {
-   "title": "[일반] 전공선택유연화신청 관련 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627316&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-23",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-23",
-   "desc": "11/16부터 11/27까지 전공선택유연화 신청 기간입니다. 이번 신청부터 방문 제출 절차가 생략되고 온라인 신청 및 제출로 변경되었으니 혼동하여 방문하는 일이 없도록 변경된 신청 방법을 숙지 바랍니다."
-  },
-  {
-   "title": "[입학에서 취업까지] 2027학년도 학부제 전공배정 신청 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627315&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-23",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-23",
-   "desc": "2027학년도 학부제 전공배정 신청 안내 드립니다. 신입생 및 전공배정 미신청자 분들은 기간 내에 신청해주셔야 합니다. 제출기간부터 신청서 출력이 가능합니다. 신청 후 실물 출력 제출까지 하셔야 신청이 완료됩니다."
-  },
-  {
-   "title": "[일반] 철원 웰니스힐링여행 모집",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627314&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-23",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/ee059715b2851039.webp"
-  },
-  {
-   "title": "[입학에서 취업까지] 2027학년도 학부제 전공배정 신청 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627309&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-20",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-20",
-   "desc": "2027학년도 학부제 전공배정 신청 안내 드립니다. 신입생 및 전공배정 미신청자 분들은 기간 내에 신청해주셔야 합니다. 제출기간부터 신청서 출력이 가능합니다. 신청 후 실물 출력 제출까지 하셔야 신청이 완료됩니다."
-  },
-  {
-   "title": "[입학에서 취업까지] [수학과] 2027학년도 전공배정신청 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627308&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-20",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-20",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[일반] 2026-2학기 학위논문 본심사 기간 및 결과보고서 제출 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627289&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-19",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-19",
-   "desc": "※ 공지사항 확인 후 문의 시 ☎ 031.249.9063 ※ 문의 시 학번 및 성명을 확인하고 있습니다. 최근 학생 사칭으로 인해 확인하오니, 불편하시더라도 협조 부탁드립니다."
-  },
-  {
-   "title": "[일반] [독어독문전공] 2026학년도 전기(2027년 2월) 졸업사정 관련 일정 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627288&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-19",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-19",
-   "desc": "2026학년도 전기 졸업사정관련 일정을 다음과 같이 안내하오니 졸업 해당 학생들은 참고해주시길 바랍니다."
-  },
-  {
-   "title": "[일반] [이즈피엠피] 2027년 상반기 채용공고",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627286&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-19",
-   "kind": "채용",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-19",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[일반] 2026학년도 전기(2027년 2월) 졸업사정 관련 일정 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627285&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-19",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-19",
-   "desc": "1. 단과대학 및 학과(전공) 졸업사정 기간 : 2027. 1. 20(수) ~ 7. 26(화)"
-  },
-  {
-   "title": "[일반] 생명과학전공 2026학년도 2학기 1차 졸업시험 결과 및 2차 졸업시험 일정 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627270&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-18",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-18",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[수강에서 성적까지] [수학과] 2026학년도 동계 계절학기 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627268&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-18",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-18"
-  },
-  {
-   "title": "[일반] 2027학년도 전기(정시) 신(편)입학 대면 면접 일정 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627267&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-18",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-18",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[입학에서 취업까지] 전공유연화 신청 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627263&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-18",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-18",
-   "desc": "11월 27일 금요일까지 신청기한입니다. 자세한 내용은 아래 링크를 참조해 주시기 바랍니다."
-  },
-  {
-   "title": "[입학에서 취업까지] 2027학년도 전공선택유연화 시행 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627253&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-17",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[입학에서 취업까지] 2026학년도 2학기「인권과 성평등교육」 이수 안내 (졸업예정자 추가공지)",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627241&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-17",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[입학에서 취업까지] 2027학년도 1학기 국회도서관 실습생 모집",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627233&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-16",
-   "kind": "생활",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-16",
-   "desc": "공지 내 일정 및 안내사항 필수로 확인 후 신청 바랍니다. 2027-1 도서관 실습 강의 수강 예정인 4학년 학생 (도서관 실습 강의 수강하지 않을 시 신청불가) 모집인원: 2명 (선착순 모집) 실습장소: 국회도서관"
-  },
-  {
-   "title": "[대학생활/업무안내] [수학과] 2027학년도 전공선택유연화 신청안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627231&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-16",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-16",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[입학에서 취업까지] 2026-동계 미시간 주립대학교 프로그램(2주) 온라인 설명회",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627230&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-16",
-   "kind": "행사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-16",
-   "desc": "-날짜및 시간:2026.11.16, 저녁 5시 예정 -참여방법: https://msu.zoom.us/j/91405650058로 들어가시면 됩니다."
-  },
-  {
-   "title": "[대학생활/업무안내] 2025학년도 인권성평등 온라인 영화제 수상자 발표",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627229&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-16",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-16",
-   "thumb": "data/news/img/da8b4d1b720aec47.webp",
-   "desc": "이미지 확대보기 인권성평등센터입니다. 인권성평등센터에서 진행한 2026학년도 온라인 인권 영화상영회에 참여한 모든 분들 감사합니다. 심사가 마무리 되어 수상 작품을 알립니다."
-  },
-  {
-   "title": "[일반] [사학] 2026학년도 2학기 추계학술답사 객실 배정 관련 사실관계 조사 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627216&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-16",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-16",
-   "desc": "이번 추계학술답사에서 객실 배정과 관련하여 규정 위반이 의심되는 정황이 확인되었습니다. 이에 부득이하게 사실관계 조사를 실시하고자 합니다."
-  },
-  {
-   "title": "[입학에서 취업까지] <2026-2 무역학과 1차 졸업시험 결과 관련 공지 +2차 시험 관련 공지>",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627207&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-13",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-13",
-   "desc": "2026-2 무역학과 1차 졸업시험과 관련하여 불합격자 대상으로 push와 문자를 발송하였습니다. 불합격 문자를 받은 학생분들은 2차 시험에 응시하여주시기 바랍니다."
-  },
-  {
-   "title": "[일반] 2026년 국제교육원 프랑스어 DELF 소수 정예반 겨울 학기 모집(현재 접수 중)",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627205&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-13",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-13",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[입학에서 취업까지] 2026-동계 미시간 주립대학교 프로그램(2주) 참가자 추가 모집",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627203&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-13",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-13",
-   "desc": "이미지 확대보기 Michigan State University에서 주관하는 Global Academic/Professional Immersion Program(GAPI) 참가자를 모집하오니 관심 있는 학생들은 아래…"
-  },
-  {
-   "title": "[일반] 학부생 대상「인권과 성평등교육」실시 안내 및 미이수자 이수독려",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627201&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-13",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-13",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[일반] [경제학전공] 2026학년도 제1회 사회과학대학 학술제 최우수상 수상",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627200&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-13",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-13",
-   "thumb": "data/news/img/abb87a299e32be62.webp",
-   "desc": "안녕하세요. 경제학과사무실입니다. 올해 처음 개최된 사회과학대학 학술제에서 경제학전공 학생들이 논문발표분야(총 12개팀), 포스터분야(총 12개팀)에서 각각 \"최우수상\"을 수상했다는 기쁜 소식을 전달해드립니다…"
-  },
-  {
-   "title": "[일반] 2027년학년도 국립중앙도서관 실습생 모집",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627180&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-12",
-   "kind": "생활",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-12",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[입학에서 취업까지] 학부생 대상「인권과 성평등교육」실시 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627178&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-12",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-12",
-   "desc": "안녕하세요~! 인권과 성평등 교육 안내입니다. 인권과 성평등 교육 미이수로 인해 졸업사정에 불이익이 발생하지 않도록 학생분들은 확인 부탁드립니다."
-  },
-  {
-   "title": "[입학에서 취업까지] (※중요)< 학부생 대상「인권과 성평등교육」실시 안내 및 미이수자 이수독려(2차) 공지 >",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627172&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-12",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-12",
-   "desc": "인권과 성평등 교육 미이수로 인해 졸업사정에 불이익이 발생하지 않도록 학생분들은 확인 부탁드립니다."
-  },
-  {
-   "title": "[입학에서 취업까지] [국가근로] 2026학년도 2학기 방학 중 일반교내외 선발 일정 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627148&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-11",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-11",
-   "desc": "（26-2 방중） 방중 선발 및 절차 안내（1）.bmp （26-2 방중） 방중 선발 및 절차 안내（2）.bmp"
-  },
-  {
-   "title": "[일반] 제42대 경기대학교 일반대학원 원우회장 후보자 약력 및 소견서",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627127&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-10",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-10"
-  },
-  {
-   "title": "[일반] [유아교육]현대모비스의왕연구소직장어린이집 2027년 보육교직원 채용 공고 및 보육실습 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627124&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-10",
-   "kind": "채용",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/90c60bb4377d7f29.webp",
-   "desc": "자세한 내용은 다음과 같습니다. 1. 보육교직원 채용 공고 안내 - 모집 부문: 출산 및 육아휴직 대체교사, 보조 및 연장전담교사, 연장전담교사"
-  },
-  {
-   "title": "[수강에서 성적까지] 2026학년도 동계 계절수업[계절학기] 일정 및 개설예정과목 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627121&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-10",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-10"
-  },
-  {
-   "title": "[입학에서 취업까지] 「인권과 성평등교육」 이수 공지",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627116&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-10",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-10",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[일반] 2026 「인권과 성평등교육」실시 및 미이수자 이수독려 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627101&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-09",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-09",
-   "desc": "가. 교육대상 : 20학번 신입생 및 18학번 편입생부터, 학년별 1회 수강 필수"
-  },
-  {
-   "title": "[일반] [모집] 한국청소년재단 \"사랑의 몰래산타 대작전 21기 모집\"",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627088&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-09",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-09",
-   "thumb": "data/news/img/53ee46e27f989b68.webp",
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  {
-   "title": "[일반] [국어국문] 2026학년도 전기(2027년 2월) 학위수여식 및 졸업사정 관련 일정 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627083&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-09",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-09",
-   "desc": "1. 졸업사정 결과 확인(KUTIS) : 2027. 1. 27(수) 2. 졸업사정 결과 열람 및 이의신청 기간"
-  },
-  {
-   "title": "[일반] [조선호텔앤리조트] 26년도 동계 산학실습",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627079&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-09",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-09",
-   "desc": "- 실습일정: 12/21~ 2/21 * 사업부별 일정 상이 - 모집기간: 11/6 (금) ~ 11/15 (일)"
   }
  ]
 }

@@ -22,17 +22,43 @@ const ACT_FIELD_ETC = '기타';
 const ACT_FIELD_FOLD = 6;          // 접었을 때 보이는 분야 수(분야 전체 · +n 제외) — 375px 에서 「+n」 까지 두 줄 · ponytail: 글자 폭을 안 재는 어림이라 분야 이름이 길어지면 셋째 줄로 샐 수 있다
 let activitiesFieldOpen = false;   // 「+n」 으로 펼쳤는가 — 종류 칩과 같이 저장하지 않는다
 let activitiesQuery = '';
+/* 포스터 사본 색인 (2026-12-02 · 홈 포스터 띠) — { 글 id: { f: 그림, whole: 통째로 보일 그림 } } · 로봇 collector/act-posters.mjs 가 쓴다.
+   🔴 로봇이 만든 해시 이름(ACT_POSTER_RE)만 그린다 · 없는 글은 null(띠에 안 나온다 — 빈 칸을 만들지 않는다) */
+let actPosters = {};
+function activityPoster(n) {
+  const p = n && n.id ? actPosters[n.id] : null;
+  return p && ACT_POSTER_RE.test(String(p.f || '')) ? p : null;
+}
+/* 홈 포스터 띠의 칸 — 누르면 카드와 같은 시트(data-activity → openActivityDetail). 글자는 카드가 쓰는 것 그대로(마감 ddayWords · 갈래 kindChip · 제목 splitTitleWho) */
+function activityPosterTileHtml(n) {
+  const p = activityPoster(n);
+  const d = n.deadline ? dday(n.deadline) : null;
+  return `<button type="button" class="news-tile act-poster-tile" data-activity="${esc(n.url)}">`
+    + `<span class="news-tile-photo act-poster-photo${p.whole ? ' is-whole' : ''}"><img class="news-tile-img" src="${esc(p.f)}" alt="" loading="lazy" decoding="async" width="124" height="174"></span>`
+    + `<span class="news-tile-meta act-poster-meta">${d ? `<span class="sch-due${d.days >= 0 && d.days <= 7 ? ' urgent' : ''}">${esc(ddayWords(d))}</span>` : ''}<span class="act-poster-kind">${esc(kindChip(n).label)}</span></span>`
+    + `<span class="news-tile-title">${esc(splitTitleWho(activityTitle(n)).title)}</span></button>`;
+}
+
 /* 정렬 둘 — 등록 최신순(기본) · 마감 임박순(마감을 읽은 글이 앞, 못 읽은 글은 뒤에 최근순) (2026-09-29 · 4차 리서치: 경쟁 앱의 기본 축) */
 let activitiesSort = 'recent';
 
+/* 유료 관문(2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-4) — 활동 파일과 AI 카드 결과(data/act-read.json)를 같이 받아 **거르고 얹은 목록**을 둔다
+   (match-engine publishedActivities — verify/what-shows.mjs 와 같은 함수). 탭·홈·도우미·저장·달력·양식 채우기·온보딩 분야 목록이 전부 이 목록을 본다.
+   결과 파일을 못 받으면(404·깨진 JSON → null) 숨김 표시가 달린 글만 안 보이고 나머지는 그대로다(장학금과 같다) · 옛 엔진이 캐시에서 오면 숨김 글을 통째로 감춘다(안전한 쪽) */
 function loadActivities() {
-  return fetch('data/activities.json', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null)
-    .then((d) => {
-      tidyData(d);   // 깨진 글자 씻기(2026-11-17)
+  return Promise.all([
+    fetch('data/activities.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('data/act-read.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch(ACT_POSTERS_FILE, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ])
+    .then(([d, ar, ap]) => {
+      if (ap && ap.posters && typeof ap.posters === 'object') actPosters = ap.posters;   // 못 받으면 지난 것 그대로(처음이면 빈 채 — 띠를 안 그린다)
+      tidyData(d); tidyData(ar);   // 깨진 글자 씻기(2026-11-17) — 받는 순간 한 번
+      const rawActIds = d && Array.isArray(d.items) ? d.items.map((n) => n && `act:${n.url}`) : null;   // 거르기 전 목록 — AI 질문 답 정리에 쓴다(아래)
+      if (d && Array.isArray(d.items)) d.items = typeof publishedActivities === 'function' ? publishedActivities(d.items, ar, undefined, { dropRe: SAYS_UNKNOWN, flat: noticeFlat, label: typeof nsLabel === 'function' ? nsLabel : undefined }) : d.items.filter((n) => !n.paidGate || n.paidOpen);
       liveActivities = d || liveActivities || { items: [], updatedAt: null };
       refreshActivitySnaps();
+      if (rawActIds && typeof pruneAiAnswers === 'function') pruneAiAnswers(rawActIds, (id) => String(id).startsWith('act:'));   // 목록에서 빠진 활동 글의 AI 질문 답 정리(app-live.js)
       fillInterestFields();   // 온보딩 관심 분야 칸 — 목록이 이제 왔다(고른 것은 지킨다)
       rerenderVisible();
     });
@@ -273,6 +299,7 @@ function activityAsSch(n) {
     id: `act:${n.url}`, name: activityTitle(n), type: n.kind || '대외활동', eligibility: {},
     eligibilityLines: [...(n.eligibilityLines || []), ...titleTargetLines(n.title).filter((l) => !(n.eligibilityLines || []).some((x) => String(x).includes(l)))], eligibilityExcludes: n.eligibilityExcludes || [], eligibilityPriority: n.eligibilityPriority || [],
     excerpts: n.noticeLines || [], documents: [], deadline: n.deadline || null,
+    ...(n.cardRead ? { cardRead: n.cardRead } : {}),   // AI 카드(유료 관문 · 2026-11-25) — 엔진이 AI 가 쓴 자격 줄을 다시 거르지 않고, 시트 「접수」가 방법 줄을 읽는다
     activity: true, amount: [n.kind || '대외활동', activityHostLine(n)].filter(Boolean).join(' · '),   // 학교 게시판 글자는 어디에도 안 그린다(2026-11-02 개발자 결정)   // 시트·금액 줄이 읽는 값 — 달력·보관함 줄은 이것을 안 쓴다(갈래는 칩 · 둘째 줄은 주최만 — calRowHtml · 2026-11-21) — 지어낸 값이 아니라 종류·주최
   };
 }
@@ -332,12 +359,95 @@ function activityLinkWhy(n, link) {
     : sourceLinkHintHtml(link);
 }
 /* 활동 시트의 검정 단추 하나 — 이름은 source-link.js 의 activityButton 자리(글 하나로 가는 주소만 「원문에서 신청하기 ↗」) · 안전하지 않은 주소면 안 그린다(href="" 는 앱 자신을 연다) */
+/* ── 대외활동 자체 제작 문서 (6-2 · 2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html) ──
+   6번 AI 가 짠 문서(cardRead.aiDoc)가 있고 **신청 양식 원본이 없는** 활동 글만 앱 지원문서를 가진다 — 그 글의 시트 맨 아래가 「신청 준비 시작」.
+   🔴 AI 문서가 없는 글은 지금 그대로(원문으로 가는 단추) — 장학금용 기본 문서를 활동 글에 붙이지 않는다(「이 장학금에 지원하는 동기」가 뜬다).
+   🔴 원본 양식이 있는 글은 「양식 채우기」 그대로(원칙 8-2) · 이미 쓴 문서가 있으면 원본이 나중에 생겨도 그 문서를 돌려준다(장학 formTplIdFor 의 written 과 같은 뜻) */
+function activityHasForm(n) {
+  if (!n || !n.id) return false;
+  const t = { id: n.id };   // 활동 글의 PDF 사본·빈칸 장부는 글 id(collector activityId)에 붙는다(activityFillTarget)
+  return !!((typeof formPdfsFor === 'function' && formPdfsFor(t).length) || (typeof formPagesFor === 'function' && formPagesFor(t).length)
+    || (n.attachments || []).some((a) => a && !a.bodyImage && typeof attIsForm === 'function' && attIsForm(t, a)));
+}
+/* 활동 글 → 장학 엔진 모양(문서가 있으면 prepFormId 까지) — findSch 가 act: id 를 이 함수로 찾는다. actFeed = 피드 모양 원본(신청 내역 사본에 같이 실려, 피드에서 내려간 뒤에도 시트가 열린다) */
+function activitySchFor(url) {
+  const n = activityItem(url);
+  if (!n) return null;
+  const sch = activityAsSch(n);
+  sch.actFeed = n;
+  /* 쓴 문서·쓰던 초안이 있으면 원본 양식이 나중에 생겨도(색인이 늦게 도착) 그 문서를 그대로 연다(리뷰 12-01 — 안 지키면 「이어서 쓰기」가 장학금용 「신청 준비」 시트로 샌다) */
+  const draft = typeof resumeLoad === 'function' ? resumeLoad() : null;
+  const written = (state.applications || []).some((a) => a.id === sch.id && a.formAns) || !!(draft && draft.form && draft.form.schId === sch.id);
+  if (sch.cardRead && sch.cardRead.aiDoc && (written || !activityHasForm(n)) && typeof attachPrepTemplate === 'function') attachPrepTemplate(sch);
+  return sch;
+}
+/* 시트 맨 아래 — 지원문서가 있으면 「신청 준비 시작」(시안 ①) · 다 썼으면 「작성한 양식 문서」 줄 + 원문으로 가는 단추(제출은 원문에서) · 그 밖에는 지금 그대로 */
+function activityApplyHtml(n) {
+  const sch = activitySchFor(n.url);
+  const tplId = sch && typeof formTplIdFor === 'function' ? formTplIdFor(sch, true) : null;
+  if (!tplId || !sch.prepFormId) return activityLinkHtml(n);
+  const app = (state.applications || []).find((a) => a.id === sch.id);
+  if (app && app.formAns && !app.pending) {
+    return `<div class="prep-file">
+        <span class="prep-file-name">작성한 양식 문서</span>
+        <span class="prep-file-acts">
+          <button class="link-btn" id="btn-form-print">PDF 저장</button>
+          <button class="link-btn" id="btn-form-edit">다시 작성</button>
+        </span>
+      </div>${activityLinkHtml(n)}`;
+  }
+  /* 마감이 지난 글은 새로 시작하지 않는다(장학 시트의 「마감된 장학금」 잠금과 같은 뜻) — 원문 단추로 물러선다 · 마감을 모르는 글은 연다 */
+  if (n.deadline && dday(n.deadline).days < 0) return activityLinkHtml(n);
+  return '<button class="btn btn-primary btn-lg" id="btn-act-apply">신청 준비 시작</button>';
+}
+function activityApplyWire(n) {
+  const sch = activitySchFor(n.url);
+  if (!sch) return;
+  const go = $('#detail-sheet #btn-act-apply');
+  if (go) go.addEventListener('click', () => applyTo(sch));
+  const app = (state.applications || []).find((a) => a.id === sch.id);
+  const tplId = typeof formTplIdFor === 'function' ? formTplIdFor(sch, true) : null;
+  const pr = $('#detail-sheet #btn-form-print'), ed = $('#detail-sheet #btn-form-edit');
+  if (!app || !app.formAns || !tplId) return;
+  if (pr) pr.addEventListener('click', () => printFormDoc(FORM_TEMPLATES[tplId], state.profile, app.formAns));
+  if (ed) ed.addEventListener('click', () => {
+    startFormFill(sch, { ans: app.formAns, quiet: true });
+    if (!formFill || formFill.schId !== sch.id) return;
+    formFill.ans = app.formAns; formFill.stage = 'preview'; renderFormFill();
+  });
+}
+
 function activityLinkHtml(n) {
   const link = sourceLink(n, 'activityButton');
   const href = safeUrl(link.href);
   return href ? `<a class="btn btn-primary btn-lg" href="${esc(href)}" target="_blank" rel="noopener">${esc(link.label)}</a>` : '';
 }
 
+/* 활동 시트 「공고 안내」에 넘기는 줄 — 시트(openActivityDetail)와 verify/what-shows.mjs 가 이 함수 하나를 쓴다(최종 리뷰 2026-11-26 · 도구가 시트와 다른 줄을 말하지 않게).
+   차례: 긴 혜택(40자 넘음 — 짧으면 제목 아래 큰 글씨) → 제목에서 뗀 괄호 대상 → 발췌(혜택·모집기간은 다른 자리 · 자격 줄이 있으면 대상도) → 원문 안내(위 칸에 이미 나온 문장은 뺀다) */
+function activitySheetNotices(n) {
+  const benefit = unent(activityBenefit(n));
+  /* 「대상」 발췌는 자격 줄이 있으면 위 「지원 자격」이 이미 보여 준다 — 같은 A·B·C 조건이 「모집 안내」에 한 번 더 떴다(쇼미더임팩트 · 2026-10-16 개발자 지적) */
+  const rows = (n.excerpts || []).filter((x) => x.label !== '혜택' && x.label !== '모집기간' && !(x.label === '대상' && (n.eligibilityLines || []).length));   // 모집기간은 「접수 · 기간」 줄이 말한다(승인 시안 2026-11-02)
+  const parts = splitTitleWho(activityTitle(n));
+  /* 제목에서 뗀 괄호 대상 — 카드에 대상 줄이 없어(2026-11-15) 여기가 그 글자가 남는 유일한 자리다. 자격 줄이 이미 같은 말을 하면 한 번만 */
+  const titleWho = parts.who.filter((w) => !(n.eligibilityLines || []).some((l) => String(l).replace(/\s/g, '').includes(w.replace(/\s/g, ''))));
+  /* 원문 안내 — 위 '모집 안내'에 이미 나온 문장은 다시 적지 않는다(같은 접수기간이 두 칸에 떴다 · 2026-10-01).
+     🔴 AI 카드를 얹은 줄(noticeChecked)은 얹기가 묶기 전에 이미 걸렀다 — 여기서 다시 거르면 묶인 줄이 통째로 빠져 같은 이름표의 다른 사실까지 사라진다(리뷰 3차 I3 · match-engine withActRead) */
+  const seenText = [...(n.excerpts || []).map((x) => noticeFlat(x.text)), ...(n.eligibilityLines || []).map(noticeFlat)].filter((x) => x.length >= 6);
+  const notice = n.noticeChecked ? (n.noticeLines || []) : (n.noticeLines || []).filter((l) => !seenText.some((e) => noticeFlat(l).includes(e)));
+  /* 긴 혜택 첫 줄(40자 넘음)은 카드의 「혜택:」 줄 앞에 붙여 한 줄로 — 「혜택」 두 줄이 되지 않게(합쳐 170자를 넘으면 두 줄 그대로 — 시트가 180자에서 자른다 · 최종 리뷰 2026-11-26) */
+  const bi = benefit && benefit.length > 40 ? notice.findIndex((l) => /^혜택\s*[:：]/.test(l)) : -1;
+  const merged = bi >= 0 ? `혜택: ${benefit} · ${notice[bi].replace(/^혜택\s*[:：]\s*/, '')}` : '';
+  const one = !!merged && merged.length <= 174;
+  return [
+    ...(benefit && benefit.length > 40 ? [one ? merged : `혜택: ${benefit}`] : []),
+    /* 제목에서 뗀 대상 괄호 — 「제목 대상」 이름표로 넘긴다(시트가 「대상」 으로 보인다 · 「대상」 그대로면 시트의 NS_SKIP 이 빼서 화면 어디에도 안 남았다 · 2026-11-26) */
+    ...(titleWho.length ? [`제목 대상: ${titleWho.join(' · ')}`] : []),   // 제목에서 뗀 조각만 — 발췌 「대상」은 아래 rows 가 적는다(리뷰 2026-11-02)
+    ...rows.map((x) => `${x.label}: ${unent(x.text)}`),
+    ...(one ? notice.filter((_, i) => i !== bi) : notice),
+  ];
+}
 function openActivityDetail(url) {
   if (typeof trackUse === 'function') trackUse('detail', url);   // 이용 횟수 — 주소는 보내지 않고 지문으로(usage-report.js)
   { const dsh = document.getElementById('detail-sheet'); if (dsh) dsh.dataset.useItem = url; }
@@ -346,17 +456,10 @@ function openActivityDetail(url) {
   const { sch, result, fit, fd } = activityFit(n);
   const d = n.deadline ? dday(n.deadline) : null;
   const benefit = unent(activityBenefit(n));
-  /* 「대상」 발췌는 자격 줄이 있으면 위 「지원 자격」이 이미 보여 준다 — 같은 A·B·C 조건이 「모집 안내」에 한 번 더 떴다(쇼미더임팩트 · 2026-10-16 개발자 지적) */
-  const rows = (n.excerpts || []).filter((x) => x.label !== '혜택' && x.label !== '모집기간' && !(x.label === '대상' && (n.eligibilityLines || []).length));   // 모집기간은 「접수 · 기간」 줄이 말한다(승인 시안 2026-11-02)
   const parts = splitTitleWho(activityTitle(n));
-  /* 제목에서 뗀 괄호 대상 — 카드에 대상 줄이 없어(2026-11-15) 여기가 그 글자가 남는 유일한 자리다. 자격 줄이 이미 같은 말을 하면 한 번만 */
-  const titleWho = parts.who.filter((w) => !(n.eligibilityLines || []).some((l) => String(l).replace(/\s/g, '').includes(w.replace(/\s/g, ''))));
   /* 「접수 · 기간」 — 발췌 모집기간(없으면 기간 토막 deadlineHint)을 그대로 넘긴다 · 날짜만 있는 글은 applySectionHtml 이 마감으로 말한다(리뷰 2026-11-02 · 9건이 「원문 확인」으로 떴다) */
   const recruit = ((n.excerpts || []).find((x) => x.label === '모집기간') || {}).text || (n.deadlineHint && !/window\.|dataLayer|function|\)\s*\)/.test(n.deadlineHint) ? hintText(n.deadlineHint) : '');
   if (recruit) sch.period = unent(recruit);
-  /* 원문 안내 — 위 '모집 안내'에 이미 나온 문장은 다시 적지 않는다(같은 접수기간이 두 칸에 떴다 · 2026-10-01) */
-  const seenText = [...(n.excerpts || []).map((x) => noticeFlat(x.text)), ...(n.eligibilityLines || []).map(noticeFlat)].filter((x) => x.length >= 6);
-  const notice = (n.noticeLines || []).filter((l) => !seenText.some((e) => noticeFlat(l).includes(e)));
   sheetBack = null;   // 이 시트에는 돌아갈 곳이 없다 — 내리면 닫힌다
   $('#detail-sheet').innerHTML = `
     <div class="sheet-handle"></div>
@@ -367,15 +470,11 @@ function openActivityDetail(url) {
       ${sheetHeadHtml({ x: n, d, save: saveBtnHtml(`act:${n.url}`) })}
       <h3 class="sheet-title">${esc(parts.title)}</h3>
       ${benefit && benefit.length <= 40 ? `<p class="sheet-amount">${esc(benefit)}</p>` : ''}
-      ${sheetSectionsHtml({ sch, result, fit, fd, activity: n, noticeLines: [
-        ...(benefit && benefit.length > 40 ? [`혜택: ${benefit}`] : []),
-        ...(titleWho.length ? [`대상: ${titleWho.join(' · ')}`] : []),   // 제목에서 뗀 조각만 — 발췌 「대상」은 아래 rows 가 적는다(리뷰 2026-11-02)
-        ...rows.map((x) => `${x.label}: ${unent(x.text)}`),
-        ...notice,
-      ] })}
-      ${activityLinkHtml(n)}
+      ${sheetSectionsHtml({ sch, result, fit, fd, activity: n, noticeLines: activitySheetNotices(n) })}
+      ${activityApplyHtml(n)}
     </div>`;
   openSheetShell();
+  activityApplyWire(n);   // 「신청 준비 시작」·「PDF 저장」·「다시 작성」(6-2 자체 제작 문서)
   /* 빈칸을 찾은 신청서 PDF 에만 「양식 채우기」(장학 시트와 같은 formfill.js · 2026-10-31 공동개발자 "공모전 신청 양식이 매우 미흡") */
   if (n.id && typeof attachFormFillButtons === 'function') attachFormFillButtons(activityFillTarget(n), $('#detail-sheet'));
   eligAskWire(sch, () => openActivityDetail(url));   // 묻기 상자 배선 — 다시 그릴 때 이 시트로 돌아온다

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-23",
+ "updatedAt": "2026-12-05",
  "items": {
   "auto-sknou51815772artclviewdo": [
    {
@@ -10,70 +10,30 @@
     "fonts": "ko-nanum-1",
     "kept": 1,
     "at": "2026-11-20"
-   }
-  ],
-  "auto-ent2431269128artclviewdo": [
-   {
-    "file": "auto-ent2431269128artclviewdo/1-창업장학금_공고문.pdf",
-    "name": "창업장학금 공고문.hwp",
-    "pages": 8,
-    "bytes": 498019,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "auto-dmodeviewduid53536tpage1": [
-   {
-    "file": "auto-dmodeviewduid53536tpage1/1-20261021_인석장학금_유형_온라인접수_체크리스트1.pdf",
-    "name": "20261021 인석장학금 유형Ⅰ 온라인접수 체크리스트1.hwp",
-    "pages": 3,
-    "bytes": 208096,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "at": "2026-11-21"
    },
    {
-    "file": "auto-dmodeviewduid53536tpage1/2-20261021_인석장학금_유형_온라인접수_체크리스트1.pdf",
-    "name": "20261021 인석장학금 유형Ⅱ 온라인접수 체크리스트1.hwp",
-    "pages": 2,
-    "bytes": 189525,
+    "file": "auto-sknou51815772artclviewdo/2-_붙임3-1_교외장학_발전기금_출판문화원_아시아발전재단_신청_매뉴얼_PC.pdf",
+    "name": "★붙임3-1_교외장학(발전기금,출판문화원,아시아발전재단) 신청 매뉴얼_PC.pdf",
+    "pages": 25,
+    "bytes": 668369,
     "fonts": "ko-nanum-1",
-    "kept": 1,
+    "kept": null,
     "mk": 4,
-    "at": "2026-11-21"
-   }
-  ],
-  "auto-2582viewdocurrentpageno1": [
-   {
-    "file": "auto-2582viewdocurrentpageno1/1-2026_차세대여성리더장학생_선발모집공고문_21회__최종.pdf",
-    "name": "2026 차세대여성리더장학생_선발모집공고문 (21회)_최종.hwp",
-    "pages": 2,
-    "bytes": 106080,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "auto-qlmjzmaw5kv29yzcuzrcuyng-07fiyle": [
-   {
-    "file": "auto-qlmjzmaw5kv29yzcuzrcuyng-07fiyle/1-붙임_1._제_44기_송원김영환장학재단_장학생_선발_안내.pdf",
-    "name": "붙임_1._제_44기_송원김영환장학재단_장학생_선발_안내.docx",
-    "pages": 1,
-    "bytes": 139628,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
+    "asIs": true,
+    "srcHash": "d510574c76593fd8",
+    "at": "2026-12-01"
    },
    {
-    "file": "auto-qlmjzmaw5kv29yzcuzrcuyng-07fiyle/2-붙임_4._게시용_안내문.pdf",
-    "name": "붙임_4._게시용_안내문.docx",
-    "pages": 1,
-    "bytes": 97703,
+    "file": "auto-sknou51815772artclviewdo/3-_붙임3-2_교외장학_발전기금_출판문화원_아시아발전재단_신청_매뉴얼_모바일.pdf",
+    "name": "★붙임3-2_교외장학(발전기금,출판문화원,아시아발전재단) 신청 매뉴얼_모바일.pdf",
+    "pages": 41,
+    "bytes": 2171271,
     "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "b2c065676d161b15",
+    "at": "2026-12-01"
    }
   ],
   "auto-amepagescholarshipnotice-1h5dt8m": [
@@ -96,6 +56,18 @@
     "fonts": "ko-nanum-1",
     "kept": 1,
     "at": "2026-11-20"
+   },
+   {
+    "file": "auto-oardid323545menuno200318/2-문우림_제6기_장학생_선발_모집요강.pdf",
+    "name": "문우림 제6기 장학생 선발 모집요강.pdf",
+    "pages": 7,
+    "bytes": 2764328,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "66e405f3e3ada03f",
+    "at": "2026-12-01"
    }
   ],
   "auto-bbssc58944606artclviewdo": [
@@ -107,6 +79,18 @@
     "fonts": "ko-nanum-1",
     "kept": 1,
     "at": "2026-11-20"
+   },
+   {
+    "file": "auto-bbssc58944606artclviewdo/2-문우림_제6기_장학생_선발_모집요강.pdf",
+    "name": "문우림 제6기 장학생 선발 모집요강.pdf",
+    "pages": 7,
+    "bytes": 2764328,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "66e405f3e3ada03f",
+    "at": "2026-12-01"
    }
   ],
   "auto-amepagescholarshipnotice-0d1tyil": [
@@ -127,6 +111,42 @@
     "fonts": "ko-nanum-1",
     "kept": null,
     "at": "2026-11-20"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0d1tyil/3-_첨부1_DAC_List_of_Aid_Recipients_-_2025_flows.pdf",
+    "name": "(첨부1) DAC List of Aid Recipients - 2025 flows.pdf",
+    "pages": 1,
+    "bytes": 364781,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "a89df16d37946936",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0d1tyil/4-_첨부3_삼성꿈장학재단_글로벌_희망장학_홍보_포스터_게재용_.pdf",
+    "name": "(첨부3) 삼성꿈장학재단 글로벌 희망장학 홍보 포스터(게재용).pdf",
+    "pages": 2,
+    "bytes": 910295,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "25cdcbbc589ec224",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0d1tyil/5-첨부1._DAC_List_of_Aid_Recipients_-_2025_flows.pdf",
+    "name": "첨부1. DAC List of Aid Recipients - 2025 flows.pdf",
+    "pages": 1,
+    "bytes": 364781,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "a89df16d37946936",
+    "at": "2026-12-01"
    }
   ],
   "auto-hkrwdsfpnos1073sfpnos888-0hnkqu3": [
@@ -138,17 +158,18 @@
     "fonts": "ko-nanum-1",
     "kept": 1,
     "at": "2026-11-20"
-   }
-  ],
-  "auto-698detailviewdocategory6": [
+   },
    {
-    "file": "auto-698detailviewdocategory6/1-2026년_문화예술_장학금_선발_요강_261109.pdf",
-    "name": "2026년 문화예술 장학금 선발 요강_261109.hwp",
-    "pages": 6,
-    "bytes": 239291,
+    "file": "auto-hkrwdsfpnos1073sfpnos888-0hnkqu3/2-문우림_제6기_장학생_선발_모집요강.pdf",
+    "name": "문우림 제6기 장학생 선발 모집요강.pdf",
+    "pages": 7,
+    "bytes": 2764328,
     "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "66e405f3e3ada03f",
+    "at": "2026-12-01"
    }
   ],
   "auto-skor478127125artclviewdo": [
@@ -162,264 +183,12 @@
     "at": "2026-11-20"
    }
   ],
-  "auto-qlmjzmaw5kv29yzcuzrcuyng-0d8bhds": [
-   {
-    "file": "auto-qlmjzmaw5kv29yzcuzrcuyng-0d8bhds/1-추천서__학과장_또는_지도교수___미래로재심_2026__2R.pdf",
-    "name": "추천서_(학과장_또는_지도교수)_(미래로재심_2026)_2R.hwp",
-    "pages": 1,
-    "bytes": 55708,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "auto-krbbskr846184artclviewdo": [
-   {
-    "file": "auto-krbbskr846184artclviewdo/1-2026년_재_청로장학재단_제7기_장학생_선발_안내.pdf",
-    "name": "2026년 (재)청로장학재단 제7기 장학생 선발 안내.hwp",
-    "pages": 10,
-    "bytes": 301867,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-014n73m": [
-   {
-    "file": "act-014n73m/1-제2회_성신_SNS_홍보_영상_공모전_지정양식_3종_각_1부.pdf",
-    "name": "제2회 성신 SNS 홍보 영상 공모전 지정양식 3종 각 1부.hwp",
-    "pages": 4,
-    "bytes": 267912,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
   "act-1wiwa89": [
    {
     "file": "act-1wiwa89/1-붙임1._현장실습_네트워크_소모임_참여_학생_사전_질문지.pdf",
     "name": "붙임1. 현장실습 네트워크 소모임 참여 학생 사전 질문지.hwp",
     "pages": 2,
     "bytes": 156444,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-1od884k": [
-   {
-    "file": "act-1od884k/1-붙임1._2026년_충청북도_탄소중립_창작_그림책_공모전_모집요강.pdf",
-    "name": "붙임1. 2026년 충청북도 탄소중립 창작 그림책 공모전 모집요강.hwp",
-    "pages": 9,
-    "bytes": 335067,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-18ckb2s": [
-   {
-    "file": "act-18ckb2s/1-_붙임1_접수안내문_2026년_제6회_진료정보교류_사업_우수사례_공모전.pdf",
-    "name": "[붙임1] (접수안내문) 2026년 제6회 진료정보교류 사업 우수사례 공모전.hwpx",
-    "pages": 20,
-    "bytes": 677697,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-0xc6443": [
-   {
-    "file": "act-0xc6443/1-공공데이터_활용_사례_공모전_안내문_.pdf",
-    "name": "공공데이터 활용 사례 공모전(안내문).hwp",
-    "pages": 5,
-    "bytes": 275127,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-02ihmx2": [
-   {
-    "file": "act-02ihmx2/1-1._첨단_바이오_인재양성_부트캠프_참가자_모집_안내.pdf",
-    "name": "1. 첨단 바이오 인재양성 부트캠프 참가자 모집 안내.hwp",
-    "pages": 7,
-    "bytes": 237044,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-0gx79pb": [
-   {
-    "file": "act-0gx79pb/1-2026_KT랜선야학_멘토_선발_안내문.pdf",
-    "name": "2026 KT랜선야학_멘토 선발 안내문.hwpx",
-    "pages": 3,
-    "bytes": 179953,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-1qvysv5": [
-   {
-    "file": "act-1qvysv5/1-_제18회_강릉관광기념품공모전_개최_공고문.pdf",
-    "name": "★제18회 강릉관광기념품공모전 개최 공고문.hwp",
-    "pages": 6,
-    "bytes": 308669,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-097r9ga": [
-   {
-    "file": "act-097r9ga/1-2026년_전국과학경진대회_설명회_개최_안내.pdf",
-    "name": "2026년 전국과학경진대회 설명회 개최 안내.hwpx",
-    "pages": 2,
-    "bytes": 84336,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   },
-   {
-    "file": "act-097r9ga/2-2026년_전국과학경진대회_개요.pdf",
-    "name": "2026년 전국과학경진대회 개요.hwpx",
-    "pages": 4,
-    "bytes": 182269,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "act-0soneuq": [
-   {
-    "file": "act-0soneuq/1-2026_KAU_리빙랩_제출양식.pdf",
-    "name": "2026 KAU_리빙랩_제출양식.hwp",
-    "pages": 1,
-    "bytes": 62556,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2000356004": [
-   {
-    "file": "kosaf-2000356004/1-2026년도_통영시_지역대학생_장학금_지원대상자_선발_공고.pdf",
-    "name": "2026년도 통영시 지역대학생 장학금 지원대상자 선발 공고.hwpx",
-    "pages": 5,
-    "bytes": 198061,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2000483023": [
-   {
-    "file": "kosaf-2000483023/1-붙임_1._2026년_서울선순환인재_장학금_선발_공고문.pdf",
-    "name": "붙임 1. 2026년 서울선순환인재 장학금_선발 공고문.hwp",
-    "pages": 10,
-    "bytes": 545981,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2000446027": [
-   {
-    "file": "kosaf-2000446027/1-2026년_영호남_상생_장학생_모집_공고문.pdf",
-    "name": "2026년_영호남_상생_장학생_모집_공고문.hwp",
-    "pages": 7,
-    "bytes": 266657,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2701180001": [
-   {
-    "file": "kosaf-2701180001/1-_공고_2026년장학회선발계획_공고_대학생_.pdf",
-    "name": "(공고)2026년장학회선발계획 공고(대학생).hwp",
-    "pages": 8,
-    "bytes": 367316,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2701277003": [
-   {
-    "file": "kosaf-2701277003/1-1.배재장학재단_선발_요강_15_.pdf",
-    "name": "1.배재장학재단 선발 요강 (15).hwp",
-    "pages": 2,
-    "bytes": 121837,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2701277006": [
-   {
-    "file": "kosaf-2701277006/1-1.배재장학재단_선발_요강_15_.pdf",
-    "name": "1.배재장학재단 선발 요강 (15).hwp",
-    "pages": 2,
-    "bytes": 121837,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2701277007": [
-   {
-    "file": "kosaf-2701277007/1-1.배재장학재단_선발_요강_15_.pdf",
-    "name": "1.배재장학재단 선발 요강 (15).hwp",
-    "pages": 2,
-    "bytes": 121837,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2704219001": [
-   {
-    "file": "kosaf-2704219001/1-2026년_2학기_영광군_대학생등록금_지원사업_공고_안_.pdf",
-    "name": "2026년_2학기_영광군_대학생등록금_지원사업_공고(안).hwpx",
-    "pages": 8,
-    "bytes": 300261,
-    "fonts": "ko-nanum-1",
-    "kept": 0.995,
-    "mk": 4,
-    "at": "2026-11-21"
-   }
-  ],
-  "kosaf-2704364001": [
-   {
-    "file": "kosaf-2704364001/1-제15기_재능장학생_선발_공고문.pdf",
-    "name": "제15기 재능장학생 선발 공고문.hwp",
-    "pages": 5,
-    "bytes": 359576,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-2000423012": [
-   {
-    "file": "kosaf-2000423012/1-2026년_워킹홀리데이_지원사업_신청자_모집_공고문_신청서식.pdf",
-    "name": "2026년 워킹홀리데이 지원사업 신청자 모집 공고문, 신청서식.hwpx",
-    "pages": 11,
-    "bytes": 405219,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "at": "2026-11-20"
-   }
-  ],
-  "kosaf-3098537003": [
-   {
-    "file": "kosaf-3098537003/1-공고문_및_신청서.pdf",
-    "name": "공고문 및 신청서.hwpx",
-    "pages": 5,
-    "bytes": 333698,
     "fonts": "ko-nanum-1",
     "kept": 1,
     "at": "2026-11-20"
@@ -505,32 +274,6 @@
     "at": "2026-11-20"
    }
   ],
-  "auto-bbssc58944506artclviewdo": [
-   {
-    "file": "auto-bbssc58944506artclviewdo/1-2026년_통영시_저소득_대학생_장학금_지원대상자_선발_공고.pdf",
-    "name": "2026년 통영시 저소득 대학생 장학금 지원대상자 선발 공고.hwp",
-    "pages": 7,
-    "bytes": 233332,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "boxes": 7,
-    "mk": 4,
-    "at": "2026-11-21"
-   }
-  ],
-  "auto-345bnum5233cate0qidx5233": [
-   {
-    "file": "auto-345bnum5233cate0qidx5233/1-2026년_통영시_저소득_대학생_장학금_지원대상자_선발_공고.pdf",
-    "name": "2026년 통영시 저소득 대학생 장학금 지원대상자 선발 공고.hwpx",
-    "pages": 7,
-    "bytes": 234021,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "boxes": 7,
-    "mk": 4,
-    "at": "2026-11-21"
-   }
-  ],
   "act-03xr7pr": [
    {
     "file": "act-03xr7pr/1-_서식2_이력서_PDF로_제출_불가_본_위원회_소정양식_.pdf",
@@ -553,33 +296,1348 @@
     "kept": 1,
     "mk": 4,
     "at": "2026-11-21"
+   },
+   {
+    "file": "act-134rbo8/2-_붙임1_2026학년도_2학기_학생_자기설계_연수_1차_서류_심사_합격팀_발표.pdf",
+    "name": "(붙임1) 2026학년도 2학기 학생 자기설계 연수 1차(서류)심사 합격팀 발표.pdf",
+    "pages": 1,
+    "bytes": 86983,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e264cb715e8f7529",
+    "at": "2026-12-03"
    }
   ],
-  "act-1sm7h2v": [
+  "auto-amepagescholarshipnotice-1tlg7ak": [
    {
-    "file": "act-1sm7h2v/1-지원자용_2025-2027_KOICA-청년중기봉사단아프리카중남미_2차_파견_단원_모집선발_안내서.pdf",
-    "name": "지원자용 2025-2027 KOICA-청년중기봉사단아프리카중남미 2차 파견 단원 모집선발 안내서.hwp",
-    "pages": 17,
-    "bytes": 860455,
+    "file": "auto-amepagescholarshipnotice-1tlg7ak/1-_붙임_2._2027년_1학기_농림축산식품부_청년창업농장학금_장학생_선발공고.pdf",
+    "name": "[붙임]2. 2027년 1학기 농림축산식품부(청년창업농장학금) 장학생 선발공고.hwp",
+    "pages": 3,
+    "bytes": 123279,
     "fonts": "ko-nanum-1",
     "kept": 1,
     "mk": 4,
-    "at": "2026-11-21"
+    "srcHash": "6f7dac3a6e519797",
+    "at": "2026-11-25"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-1tlg7ak/2-_붙임_3._2027년_1학기_청년창업농장학금_선발안내.pdf",
+    "name": "[붙임]3. 2027년 1학기 청년창업농장학금 선발안내.pdf",
+    "pages": 0,
+    "bytes": 1792070,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "c6e33e909a20637e",
+    "at": "2026-12-01"
    }
   ],
-  "kosaf-2000356002": [
+  "act-1cyhkb9": [
    {
-    "file": "kosaf-2000356002/1-2026년_통영시_저소득_대학생_장학금_지원대상자_선발_공고.pdf",
-    "name": "2026년 통영시 저소득 대학생 장학금 지원대상자 선발 공고.hwpx",
+    "file": "act-1cyhkb9/1-_26-977_보도자료_김진아_외교부_제2차관_한국국제교류재단_제주_본부_방문.pdf",
+    "name": "[26-977](보도자료) 김진아 외교부 제2차관, 한국국제교류재단 제주 본부 방문.hwp",
+    "pages": 2,
+    "bytes": 164789,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "1cab24e2b7257f92",
+    "at": "2026-11-26"
+   },
+   {
+    "file": "act-1cyhkb9/2-_26-977_보도자료_김진아_외교부_제2차관_한국국제교류재단_제주_본부_방문.pdf",
+    "name": "[26-977](보도자료) 김진아 외교부 제2차관, 한국국제교류재단 제주 본부 방문.pdf",
+    "pages": 2,
+    "bytes": 130616,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e018ce589a12610c",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-1avvq3z": [
+   {
+    "file": "act-1avvq3z/1-트랜스-논문투고양식.pdf",
+    "name": "트랜스-논문투고양식.hwp",
     "pages": 7,
-    "bytes": 234021,
+    "bytes": 281447,
     "fonts": "ko-nanum-1",
     "kept": 1,
-    "boxes": 7,
     "mk": 4,
-    "at": "2026-11-21"
+    "srcHash": "fcd5cbef3183d825",
+    "at": "2026-11-26"
+   }
+  ],
+  "act-1nf7uh4": [
+   {
+    "file": "act-1nf7uh4/1-_농촌정책국-농촌사회서비스과_기본소득_사회연대경제_농촌형_순환경제의_답을_찾는다._9._30._06시부터_.pdf",
+    "name": "(농촌정책국-농촌사회서비스과) 기본소득+사회연대경제 농촌형 순환경제의 답을 찾는다. (9. 30. 06시부터).hwp",
+    "pages": 7,
+    "bytes": 1112435,
+    "fonts": "ko-nanum-1",
+    "kept": 0.998,
+    "mk": 4,
+    "srcHash": "0be6a6480b6a320d",
+    "at": "2026-11-26"
+   },
+   {
+    "file": "act-1nf7uh4/2-_농촌정책국-농촌사회서비스과_기본소득_사회연대경제_농촌형_순환경제의_답을_찾는다._9._30._06시부터_.pdf",
+    "name": "(농촌정책국-농촌사회서비스과) 기본소득+사회연대경제 농촌형 순환경제의 답을 찾는다. (9. 30. 06시부터).hwpx",
+    "pages": 7,
+    "bytes": 1112483,
+    "fonts": "ko-nanum-1",
+    "kept": 0.998,
+    "mk": 4,
+    "srcHash": "5fa0db2ee5ac2fac",
+    "at": "2026-11-26"
+   },
+   {
+    "file": "act-1nf7uh4/3-_농촌정책국-농촌사회서비스과_기본소득_사회연대경제_농촌형_순환경제의_답을_찾는다._9._30._06시부터_.pdf",
+    "name": "(농촌정책국-농촌사회서비스과) 기본소득+사회연대경제 농촌형 순환경제의 답을 찾는다. (9. 30. 06시부터).pdf",
+    "pages": 6,
+    "bytes": 646425,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "56dd1aef70d70070",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-enoticedoarticleno770709": [
+   {
+    "file": "auto-enoticedoarticleno770709/1-_TGL_장학금__추천서_양식.pdf",
+    "name": "「TGL_장학금」_추천서_양식.docx",
+    "pages": 2,
+    "bytes": 166596,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "e8d70fd5de1f509d",
+    "at": "2026-11-27"
+   },
+   {
+    "file": "auto-enoticedoarticleno770709/2-_TGL_장학금__모집_포스터__국문_.pdf",
+    "name": "「TGL_장학금」_모집_포스터_(국문).pdf",
+    "pages": 1,
+    "bytes": 470160,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "00a4b9117883fb2c",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-enoticedoarticleno770709/3-_TGL_장학금__모집_포스터__영문_.pdf",
+    "name": "「TGL_장학금」_모집_포스터_(영문).pdf",
+    "pages": 1,
+    "bytes": 444000,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "d708a4ce05c0d417",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-archgbn0searchordersort0-0ty595g": [
+   {
+    "file": "auto-archgbn0searchordersort0-0ty595g/1-2026학년도_공로장학금_선발_계획_및_신청.접수_안내.pdf",
+    "name": "2026학년도 공로장학금 선발 계획 및 신청.접수 안내.hwp",
+    "pages": 2,
+    "bytes": 173126,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "srcHash": "4506e6a3b921928b",
+    "at": "2026-11-27"
+   },
+   {
+    "file": "auto-archgbn0searchordersort0-0ty595g/2-2026학년도_공로장학금_선발_계획_안_.pdf",
+    "name": "2026학년도 공로장학금 선발 계획(안).hwpx",
+    "pages": 3,
+    "bytes": 231486,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "0569e678dcbd25ba",
+    "at": "2026-11-27"
+   }
+  ],
+  "auto-15nttno171952searchctgry": [
+   {
+    "file": "auto-15nttno171952searchctgry/1-2027-1학기_교내_복지_특별_법정_장학금_신청_안내문.pdf",
+    "name": "2027-1학기 교내(복지·특별·법정)장학금 신청 안내문.hwp",
+    "pages": 4,
+    "bytes": 271314,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "8a5efe2f5a9844e8",
+    "at": "2026-11-28"
+   }
+  ],
+  "auto-enoticedoarticleno770739": [
+   {
+    "file": "auto-enoticedoarticleno770739/1-2._홈페이지_게시글_2026학년도_동계_근로_행정부서_장학생_신청_안내.pdf",
+    "name": "2. (홈페이지 게시글) 2026학년도 동계 근로(행정부서) 장학생 신청 안내.hwp",
+    "pages": 2,
+    "bytes": 95431,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "e8d6c761db0e17ae",
+    "at": "2026-11-28"
+   }
+  ],
+  "kosaf-2704215001": [
+   {
+    "file": "kosaf-2704215001/1-장학생선발계획_공고문2026.pdf",
+    "name": "장학생선발계획 공고문2026.hwp",
+    "pages": 5,
+    "bytes": 194278,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "1803b1e1412fcdc7",
+    "at": "2026-11-28"
+   }
+  ],
+  "kosaf-2703436001": [
+   {
+    "file": "kosaf-2703436001/1-2027년제14회_재_중구장학회장학생선발공고.pdf",
+    "name": "2027년제14회(재)중구장학회장학생선발공고.hwpx",
+    "pages": 7,
+    "bytes": 290863,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "e39ecc8ff33c8ab0",
+    "at": "2026-11-28"
+   }
+  ],
+  "kosaf-2703436002": [
+   {
+    "file": "kosaf-2703436002/1-2027년제14회_재_중구장학회장학생선발공고.pdf",
+    "name": "2027년제14회(재)중구장학회장학생선발공고.hwpx",
+    "pages": 7,
+    "bytes": 290863,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "e39ecc8ff33c8ab0",
+    "at": "2026-11-28"
+   }
+  ],
+  "kosaf-2703436003": [
+   {
+    "file": "kosaf-2703436003/1-2027년제14회_재_중구장학회장학생선발공고.pdf",
+    "name": "2027년제14회(재)중구장학회장학생선발공고.hwpx",
+    "pages": 7,
+    "bytes": 290863,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "e39ecc8ff33c8ab0",
+    "at": "2026-11-28"
+   }
+  ],
+  "auto-o2432actionviewno9994682": [
+   {
+    "file": "auto-o2432actionviewno9994682/1-2026학년도_공과대학생_어학_전공_자격증_취득_장학금_신청_안내.pdf",
+    "name": "2026학년도 공과대학생 어학_전공 자격증 취득 장학금 신청 안내.pdf",
+    "pages": 0,
+    "bytes": 185670,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "ab5dc14ca00c4ff0",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-0005009002000000seq31571": [
+   {
+    "file": "auto-0005009002000000seq31571/1-빅데이터_마이크로디그리_및_2026학년도_2학기_개설교과목_안내_최종_.pdf",
+    "name": "빅데이터 마이크로디그리 및 2026학년도 2학기 개설교과목 안내(최종).pdf",
+    "pages": 32,
+    "bytes": 839486,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "b4789d192cb2c071",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-0005009002000000seq31571/2-26-2_성과형장학금_자격증_목록.pdf",
+    "name": "26-2 성과형장학금_자격증 목록.pdf",
+    "pages": 1,
+    "bytes": 175117,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "0ac82b2feb98c2f2",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-0005009002000000seq31571/3-성과형_장학금_안내_카드뉴스.pdf",
+    "name": "성과형 장학금 안내_카드뉴스.pdf",
+    "pages": 0,
+    "bytes": 3506494,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "31caa97679666ab2",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-scho332282297artclviewdo": [
+   {
+    "file": "auto-scho332282297artclviewdo/1-_예시_전체성적_캡쳐본.pdf",
+    "name": "(예시) 전체성적 캡쳐본.pdf",
+    "pages": 1,
+    "bytes": 113860,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "df9f65de25adca26",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-scho332282297artclviewdo/2-2026학년도_2학기_외국어JUMP장학생_선발계획_안_.pdf",
+    "name": "2026학년도 2학기 외국어JUMP장학생 선발계획(안).pdf",
+    "pages": 4,
+    "bytes": 147403,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "ff20c239e2e1fef6",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-scho332282297artclviewdo/3-공인_TOEIC_대비_외국어_환산성적_기준표_장학규정_별표_1_.pdf",
+    "name": "공인 TOEIC 대비 외국어 환산성적 기준표(장학규정_별표 1).pdf",
+    "pages": 6,
+    "bytes": 133446,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "244c76638a43bb41",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0ywblu5": [
+   {
+    "file": "auto-amepagescholarshipnotice-0ywblu5/1-_붙임1_KC_미래장학금_제10기_장학생_모집안내_상세안내.pdf",
+    "name": "[붙임1] 「KC 미래장학금」 제10기 장학생 모집안내 상세안내.pdf",
+    "pages": 0,
+    "bytes": 119243,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "94030233f2172fc1",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0ywblu5/2-_붙임3_27년도_제10기_케이씨미래장학재단_장학생_선발_포스터.pdf",
+    "name": "[붙임3] 27년도_제10기_케이씨미래장학재단_장학생_선발_포스터.pdf",
+    "pages": 1,
+    "bytes": 1906185,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e92bb5761bc82814",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-oardid323654menuno200318": [
+   {
+    "file": "auto-oardid323654menuno200318/2-2026학년도_2학기_CHEER_UP_교외주거비_장학_시행_계획_안__FV_20261124.pdf",
+    "name": "2026학년도 2학기 CHEER UP(교외주거비)장학 시행 계획(안)_FV_20261124.pdf",
+    "pages": 0,
+    "bytes": 147118,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e49da1b459d4abf8",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "auto-oardid323654menuno200318/3-2026-2학기_Cheer-Up장학_신청전_체크리스트_FV_20261124.pdf",
+    "name": "2026-2학기_Cheer-Up장학_신청전_체크리스트_FV_20261124.pdf",
+    "pages": 5,
+    "bytes": 269347,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "bce056bcbb176dca",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-leno278243srcategoryid22": [
+   {
+    "file": "auto-leno278243srcategoryid22/1-붙임._Trinity_DESIGNer_배지_리스트_2025.11.20._.pdf",
+    "name": "붙임. Trinity DESIGNer 배지 리스트(2025.11.20.).pdf",
+    "pages": 3,
+    "bytes": 71413,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "cb348ccac2316bb4",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-15nttno171908searchctgry": [
+   {
+    "file": "auto-15nttno171908searchctgry/1-2026_국가근로장학금_취업연계중점대학_모집_안내_학생용_.pdf",
+    "name": "2026 국가근로장학금 취업연계중점대학 모집 안내(학생용).pdf",
+    "pages": 2,
+    "bytes": 213631,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "4714f334150bc621",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-bbssc58944761artclviewdo": [
+   {
+    "file": "auto-bbssc58944761artclviewdo/1-2027년도_제14기_운해장학생_선발요강_및_신청안내문_1_.pdf",
+    "name": "2027년도 제14기 운해장학생 선발요강 및 신청안내문 (1).hwp",
+    "pages": 2,
+    "bytes": 141866,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "31edf08a26cdb33b",
+    "at": "2026-12-01"
+   }
+  ],
+  "act-0qfezqt": [
+   {
+    "file": "act-0qfezqt/1-1._서부공감_위피스쿨_18기_멘토_모집_요강.pdf",
+    "name": "1. 「서부공감 위피스쿨 18기」 멘토 모집 요강.pdf",
+    "pages": 8,
+    "bytes": 243399,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "726c44b191338c90",
+    "at": "2026-12-01"
+   },
+   {
+    "file": "act-0qfezqt/2-_참고자료__사회적_배려_대상_제출서류.pdf",
+    "name": "(참고자료)_사회적_배려_대상_제출서류.pdf",
+    "pages": 4,
+    "bytes": 128586,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "b190e1236ab6e53e",
+    "at": "2026-12-01"
+   }
+  ],
+  "act-0vvaio4": [
+   {
+    "file": "act-0vvaio4/1-Attachment_1-2월_외부교육_지원_안내_및_신청서_보고서_양식.pdf",
+    "name": "Attachment 1-2월 외부교육 지원 안내 및 신청서_보고서 양식.hwp",
+    "pages": 3,
+    "bytes": 414393,
+    "cut": "1~3쪽",
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "ai": "mixed|[별첨1]개인정보및저작권동의서",
+    "srcHash": "f4955fd8614b8257",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-14ugwqq": [
+   {
+    "file": "act-14ugwqq/1-Attachment_아이디어_공모전_공고문.pdf",
+    "name": "Attachment 아이디어 공모전 공고문.hwp",
+    "pages": 2,
+    "bytes": 128501,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "8e435a390515e761",
+    "at": "2026-12-01"
+   }
+  ],
+  "act-18492l2": [
+   {
+    "file": "act-18492l2/1-Attachment_교수학습센터_모집공고문_2026_학생_AI_활용사례_공모전.pdf",
+    "name": "Attachment [교수학습센터] (모집공고문) 2026_학생_AI_활용사례_공모전.pdf",
+    "pages": 4,
+    "bytes": 239217,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "0f089f8351cd9990",
+    "at": "2026-12-01"
+   }
+  ],
+  "act-1eifjdd": [
+   {
+    "file": "act-1eifjdd/2-261127_즉시_배포_대학_원_생이_설계한_반도체_실제_칩으로_선보여-_과기정통부_제2회_내_칩_My_Ch.pdf",
+    "name": "261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).pdf",
+    "pages": 5,
+    "bytes": 989527,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "5847d2aa1eeea80f",
+    "at": "2026-12-01"
+   }
+  ],
+  "act-0ugmzxk": [
+   {
+    "file": "act-0ugmzxk/1-통합인문학연구소_33차.pdf",
+    "name": "통합인문학연구소 33차.pdf",
+    "pages": 1,
+    "bytes": 1184482,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "4b6bc106de1e9ee3",
+    "at": "2026-12-01"
+   }
+  ],
+  "act-08sceq5": [
+   {
+    "file": "act-08sceq5/1-_붙임2_수기공모전_관련_유의사항.pdf",
+    "name": "[붙임2] 수기공모전 관련 유의사항.pdf",
+    "pages": 0,
+    "bytes": 80687,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "2ee5861d0cffbe5b",
+    "at": "2026-12-01"
+   }
+  ],
+  "auto-amepagescholarshipnotice-1km4vbn": [
+   {
+    "file": "auto-amepagescholarshipnotice-1km4vbn/1-_붙임1_2027_부산울산경남지역_고교_출신_협성장학생_선발계획안.pdf",
+    "name": "(붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+    "pages": 4,
+    "bytes": 148084,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "6b859d8f7f2feff2",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-amepagescholarshipnotice-1909isv": [
+   {
+    "file": "auto-amepagescholarshipnotice-1909isv/1-2027년_서울카리타스장학회_장학생_선발_안내.pdf",
+    "name": "2027년 서울카리타스장학회 장학생 선발 안내.pdf",
+    "pages": 1,
+    "bytes": 541342,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "81ea24ce83dd1ff7",
+    "at": "2026-12-04"
+   }
+  ],
+  "auto-2675viewdocurrentpageno1": [
+   {
+    "file": "auto-2675viewdocurrentpageno1/1-2027년_국민대학교_동문교수회_생활비_지원_장학금_예상_문의사항_공지.pdf",
+    "name": "2027년 국민대학교 동문교수회 생활비 지원 장학금 예상 문의사항_공지.hwpx",
+    "pages": 1,
+    "bytes": 63402,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "c207e1366f2ef34e",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-oardid323695menuno200318": [
+   {
+    "file": "auto-oardid323695menuno200318/1-2026-2학기_동계방학_국가근로장학_근로지_안내.pdf",
+    "name": "2026-2학기_동계방학_국가근로장학_근로지_안내.pdf",
+    "pages": 5,
+    "bytes": 185212,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "8edbf8ab3c2bd8df",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-oardid323693menuno200318": [
+   {
+    "file": "auto-oardid323693menuno200318/1-2026-2학기_스타트업_장학_안내.pdf",
+    "name": "2026-2학기 스타트업 장학 안내.pdf",
+    "pages": 0,
+    "bytes": 127783,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "2a0b92dcfcaec48d",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-oardid323691menuno200318": [
+   {
+    "file": "auto-oardid323691menuno200318/1-_양식_융합인재장학_연구_프로젝트_지도교수_평가서.pdf",
+    "name": "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx",
+    "pages": 1,
+    "bytes": 67842,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "31ad7f6ad7fc6595",
+    "at": "2026-12-05"
+   },
+   {
+    "file": "auto-oardid323691menuno200318/2-2026-2학기_융합인재장학_신청안내_및_지급기준_통합본_FV.pdf",
+    "name": "2026-2학기_융합인재장학_신청안내_및_지급기준_통합본 FV.pdf",
+    "pages": 25,
+    "bytes": 865595,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "349f8fabba957ddf",
+    "at": "2026-12-04"
+   }
+  ],
+  "auto-krbbskr846310artclviewdo": [
+   {
+    "file": "auto-krbbskr846310artclviewdo/1-1._서부공감_위피스쿨_18기_멘토_모집_요강.pdf",
+    "name": "1. 「서부공감 위피스쿨 18기」 멘토 모집 요강.pdf",
+    "pages": 8,
+    "bytes": 243544,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "87064e0205a92880",
+    "at": "2026-12-03"
+   },
+   {
+    "file": "auto-krbbskr846310artclviewdo/2-_참고자료__사회적_배려_대상_제출서류.pdf",
+    "name": "(참고자료)_사회적_배려_대상_제출서류.pdf",
+    "pages": 4,
+    "bytes": 128586,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "b190e1236ab6e53e",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-1r5afva": [
+   {
+    "file": "act-1r5afva/1-독서모임_제62기_홍보물.pdf",
+    "name": "독서모임_제62기_홍보물.pdf",
+    "pages": 0,
+    "bytes": 2768681,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "70798fea7f06dcde",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-01tctjl": [
+   {
+    "file": "act-01tctjl/1-1._2026_서울과학기술대학교_동계_인공지능_SCI_부트캠프_개최_계획_안_.pdf",
+    "name": "1. 2026 서울과학기술대학교 동계 인공지능 SCI 부트캠프 개최 계획(안).pdf",
+    "pages": 0,
+    "bytes": 112945,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "9a17a473abbbb757",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-040qihz": [
+   {
+    "file": "act-040qihz/1-Attachment_2026학년도_동계_노원_대학_연합_창업캠프_운영공고.pdf",
+    "name": "Attachment 2026학년도 동계 노원 대학 연합 창업캠프 운영공고.pdf",
+    "pages": 4,
+    "bytes": 142969,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "0f31c99d802695df",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-1swq1aj": [
+   {
+    "file": "act-1swq1aj/1-Attachment_붙임_1._2026_대학혁신지원사업_참여학생_사례영상_경진대회_공고문1.pdf",
+    "name": "Attachment 붙임 1. 2026 대학혁신지원사업 참여학생 사례영상 경진대회 공고문1.pdf",
+    "pages": 0,
+    "bytes": 219178,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "cef034f4ab7136d2",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-0j54zox": [
+   {
+    "file": "act-0j54zox/1-2026-동계_현장실습학기제_Co-op_참여학생_모집_안내_안_.pdf",
+    "name": "2026-동계 현장실습학기제(Co-op) 참여학생 모집 안내(안).pdf",
+    "pages": 0,
+    "bytes": 385428,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "1294bea00d7ad061",
+    "at": "2026-12-03"
+   },
+   {
+    "file": "act-0j54zox/2-대학생_첫경력_프로젝트_안내_리플렛.pdf",
+    "name": "대학생 첫경력 프로젝트 안내 리플렛.pdf",
+    "pages": 2,
+    "bytes": 3920378,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e7a6cfca48bc0112",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-0wtzr8a": [
+   {
+    "file": "act-0wtzr8a/1-붙임._2026학년도_대학생_재능봉사_동계_캠프_대학생_멘토_모집_공고문.pdf",
+    "name": "붙임. 2026학년도 대학생 재능봉사 동계 캠프 대학생 멘토 모집 공고문.pdf",
+    "pages": 3,
+    "bytes": 263168,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "c6f2cf7ba1c8d4ce",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-1354f33": [
+   {
+    "file": "act-1354f33/1-_붙임2_수기공모전_관련_유의사항.pdf",
+    "name": "[붙임2] 수기공모전 관련 유의사항.pdf",
+    "pages": 0,
+    "bytes": 80687,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "2ee5861d0cffbe5b",
+    "at": "2026-12-03"
+   }
+  ],
+  "act-0slj2js": [
+   {
+    "file": "act-0slj2js/1-2._제29기_예비언론인캠프_프로그램_및_강사약력_최종_.pdf",
+    "name": "2. 제29기 예비언론인캠프 프로그램 및 강사약력(최종).pdf",
+    "pages": 2,
+    "bytes": 101494,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "0569e30e5089d974",
+    "at": "2026-12-03"
+   }
+  ],
+  "kosaf-2000477008": [
+   {
+    "file": "kosaf-2000477008/1-27년도_MIU장학생_선발계획.pdf",
+    "name": "27년도 MIU장학생 선발계획.hwp",
+    "pages": 4,
+    "bytes": 220660,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "srcHash": "540d95077376c230",
+    "at": "2026-12-03"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0bdzryv": [
+   {
+    "file": "auto-amepagescholarshipnotice-0bdzryv/1-공문_재일한국인본국투자협회_2027년도_장학생_모집_공고.pdf",
+    "name": "공문) 재일한국인본국투자협회 2027년도 장학생 모집 공고.pdf",
+    "pages": 3,
+    "bytes": 125995,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "de0fb08d4c84ebdd",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-0wxlizv": [
+   {
+    "file": "act-0wxlizv/1-_JUIC_Triangle_활성화를_위한_제12회_부강포럼_및_K-방산_항공우주연구소_개소_기념_세미나.pdf",
+    "name": "_JUIC Triangle 활성화를 위한 제12회 부강포럼 및 K-방산 항공우주연구소 개소 기념 세미나.pdf",
+    "pages": 0,
+    "bytes": 1333947,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "1dac9785b10a8992",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-1mjc9u3": [
+   {
+    "file": "act-1mjc9u3/1-제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+    "name": "제17회 DB보험금융공모전 공모요강(텍스트).docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-1pd0il0": [
+   {
+    "file": "act-1pd0il0/1-02_제17회_DB보험금융공모전_공모요강.pdf",
+    "name": "02 제17회 DB보험금융공모전 공모요강.docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-04"
+   }
+  ],
+  "act-0o8uhqr": [
+   {
+    "file": "act-0o8uhqr/1-Attachment_Cohort2027_Text.pdf",
+    "name": "Attachment Cohort2027_Text.pdf",
+    "pages": 1,
+    "bytes": 71493,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "7734583418383fdb",
+    "at": "2026-12-04"
+   }
+  ],
+  "auto-2686viewdocurrentpageno1": [
+   {
+    "file": "auto-2686viewdocurrentpageno1/1-2026년_재단법인_국민대학교_해공장학회_특별장학금_선발_공고_학생용.pdf",
+    "name": "2026년 재단법인 국민대학교 해공장학회 특별장학금 선발 공고_학생용.hwp",
+    "pages": 3,
+    "bytes": 175916,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "ai": "mixed|붙임2)장학금신청서",
+    "srcHash": "13916543dc1cdd0b",
+    "at": "2026-12-05"
+   }
+  ],
+  "auto-451bnum5233cate0qidx5233": [
+   {
+    "file": "auto-451bnum5233cate0qidx5233/1-_붙임_2026학년도_하반기_공로장학금_신청_안내.pdf",
+    "name": "(붙임) 2026학년도 하반기 공로장학금 신청 안내.hwp",
+    "pages": 3,
+    "bytes": 195708,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "071b6d9d341c98d0",
+    "at": "2026-12-05"
+   }
+  ],
+  "auto-ent2431275715artclviewdo": [
+   {
+    "file": "auto-ent2431275715artclviewdo/1-2._2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
+    "name": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+    "pages": 3,
+    "bytes": 128165,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "3cffa1dc57ca06eb",
+    "at": "2026-12-05"
+   },
+   {
+    "file": "auto-ent2431275715artclviewdo/2-1._2026년_하반기_바로바로론_사랑나눔_장학생_모집_포스터_최종.pdf",
+    "name": "1. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 포스터_최종.pdf",
+    "pages": 1,
+    "bytes": 1236249,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "77d30c126d37a1af",
+    "at": "2026-12-05"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0uludy9": [
+   {
+    "file": "auto-amepagescholarshipnotice-0uludy9/1-2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
+    "name": "2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+    "pages": 3,
+    "bytes": 128165,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "3cffa1dc57ca06eb",
+    "at": "2026-12-05"
+   }
+  ],
+  "auto-kuk2351213877artclviewdo": [
+   {
+    "file": "auto-kuk2351213877artclviewdo/1-2._2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
+    "name": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+    "pages": 3,
+    "bytes": 128165,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "3cffa1dc57ca06eb",
+    "at": "2026-12-05"
+   }
+  ],
+  "auto-2700viewdocurrentpageno1": [
+   {
+    "file": "auto-2700viewdocurrentpageno1/1-2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
+    "name": "2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+    "pages": 3,
+    "bytes": 128165,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "3cffa1dc57ca06eb",
+    "at": "2026-12-05"
+   }
+  ],
+  "auto-sknou51824263artclviewdo": [
+   {
+    "file": "auto-sknou51824263artclviewdo/1-_붙임1_2026._2학기_교외장학_학업지속장학_신청방법_PC_.pdf",
+    "name": "(붙임1) 2026. 2학기_교외장학(학업지속장학) 신청방법(PC).pdf",
+    "pages": 5,
+    "bytes": 264283,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "4d6e105f48cb0a5e",
+    "at": "2026-12-05"
+   },
+   {
+    "file": "auto-sknou51824263artclviewdo/2-_붙임2_2026._2학기_교외장학_학업지속장학_신청방법_모바일_.pdf",
+    "name": "(붙임2) 2026. 2학기_교외장학(학업지속장학) 신청방법(모바일).pdf",
+    "pages": 48,
+    "bytes": 2478418,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "63c08f0d5add1f19",
+    "at": "2026-12-05"
+   }
+  ],
+  "act-0vb1r3t": [
+   {
+    "file": "act-0vb1r3t/1-고신역사기념관_방문_소감문_영상_공모전_공고문.pdf",
+    "name": "고신역사기념관 방문 소감문·영상 공모전 공고문.hwp",
+    "pages": 8,
+    "bytes": 276192,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "30c51f1f5309241a",
+    "at": "2026-12-05"
+   },
+   {
+    "file": "act-0vb1r3t/2-고신역사기념관_방문_소감문_영상_공모전_공고문.pdf",
+    "name": "고신역사기념관 방문 소감문·영상 공모전 공고문.pdf",
+    "pages": 0,
+    "bytes": 222191,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "685fc5a09815937d",
+    "at": "2026-12-05"
+   }
+  ],
+  "act-1t4jbyq": [
+   {
+    "file": "act-1t4jbyq/1-공문_붙임_02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+    "name": "공문_붙임) 02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-05"
+   }
+  ],
+  "act-1w4agxi": [
+   {
+    "file": "act-1w4agxi/1-02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+    "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-05"
+   }
+  ],
+  "act-11w67h3": [
+   {
+    "file": "act-11w67h3/1-Attachment_20261203_02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+    "name": "Attachment 20261203 02_제17회_DB보험금융공모전_공모요강(텍스트).docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-05"
+   }
+  ],
+  "act-0nvy6k9": [
+   {
+    "file": "act-0nvy6k9/1-_교육부_12-04_금_석간_보도참고자료_국립특수교육원_국립특수교육원-네이버_커넥트재단_039_모두를_위한_.pdf",
+    "name": "[교육부 12-04(금) 석간 보도참고자료] (국립특수교육원) 국립특수교육원-네이버 커넥트재단 &#039;모두를 위한 인공지능&#039; 특수교육 발표회(세니마) 개최.hwpx",
+    "pages": 4,
+    "bytes": 349988,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "899e8a3a06dc4b50",
+    "at": "2026-12-05"
+   }
+  ],
+  "act-0vkythp": [
+   {
+    "file": "act-0vkythp/1-02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+    "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2701279001": [
+   {
+    "file": "kosaf-2701279001/1-2026년_대사습기능후원회_장학생선발_공고문.pdf",
+    "name": "2026년 대사습기능후원회 장학생선발 공고문.hwp",
+    "pages": 4,
+    "bytes": 125594,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "694e576036c258d5",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-0890001": [
+   {
+    "file": "kosaf-0890001/1-2026년_재_백곡장학회_장학생_선발_공고.pdf",
+    "name": "2026년 (재)백곡장학회 장학생 선발 공고.hwpx",
+    "pages": 9,
+    "bytes": 293501,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "7b2ed74c19a9c52e",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700029005": [
+   {
+    "file": "kosaf-2700029005/1-공고문.pdf",
+    "name": "공고문.hwp",
+    "pages": 5,
+    "bytes": 200093,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "3080f99814fdaa95",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700029006": [
+   {
+    "file": "kosaf-2700029006/1-공고문_1_.pdf",
+    "name": "공고문 (1).hwp",
+    "pages": 4,
+    "bytes": 162226,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "fb1b96145ece3b94",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-0713001": [
+   {
+    "file": "kosaf-0713001/1-장학생신청안내및신청서.pdf",
+    "name": "장학생신청안내및신청서.hwp",
+    "pages": 2,
+    "bytes": 131422,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "24f42f6ee992bdbd",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2000480005": [
+   {
+    "file": "kosaf-2000480005/1-_붙임_1._2027년_1학기_농림축산식품부_청년창업농장학금_장학생_선발공고.pdf",
+    "name": "[붙임]1. 2027년 1학기 농림축산식품부(청년창업농장학금) 장학생 선발공고.hwp",
+    "pages": 3,
+    "bytes": 123279,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "6f7dac3a6e519797",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-0884001": [
+   {
+    "file": "kosaf-0884001/1-우산육영회_장학생_선발_안내.pdf",
+    "name": "우산육영회 장학생 선발 안내.hwp",
+    "pages": 7,
+    "bytes": 206427,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "e05109294a3d5122",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700605003": [
+   {
+    "file": "kosaf-2700605003/1-2026년도_수영구장학재단_장학생_선발_계획_공고문_1_.pdf",
+    "name": "2026년도 수영구장학재단 장학생 선발 계획 공고문 (1).hwp",
+    "pages": 5,
+    "bytes": 279097,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "0f94cf265363d18f",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700317001": [
+   {
+    "file": "kosaf-2700317001/1-2027년도_전반기_감리회_장학생_모집_안내.pdf",
+    "name": "2027년도_전반기_감리회_장학생_모집_안내.hwp",
+    "pages": 3,
+    "bytes": 206029,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "85b2c028bfeb2ef8",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700317002": [
+   {
+    "file": "kosaf-2700317002/1-2027년도_전반기_감리회_장학생_모집_안내.pdf",
+    "name": "2027년도_전반기_감리회_장학생_모집_안내.hwp",
+    "pages": 3,
+    "bytes": 206029,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "85b2c028bfeb2ef8",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700317006": [
+   {
+    "file": "kosaf-2700317006/1-2027년도_전반기_감리회_장학생_모집_안내.pdf",
+    "name": "2027년도_전반기_감리회_장학생_모집_안내.hwp",
+    "pages": 3,
+    "bytes": 206029,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "85b2c028bfeb2ef8",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700317007": [
+   {
+    "file": "kosaf-2700317007/1-2027년도_전반기_감리회_장학생_모집_안내.pdf",
+    "name": "2027년도_전반기_감리회_장학생_모집_안내.hwp",
+    "pages": 3,
+    "bytes": 206029,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "85b2c028bfeb2ef8",
+    "at": "2026-12-05"
+   }
+  ],
+  "kosaf-2700317008": [
+   {
+    "file": "kosaf-2700317008/1-2027년도_전반기_감리회_장학생_모집_안내.pdf",
+    "name": "2027년도_전반기_감리회_장학생_모집_안내.hwp",
+    "pages": 3,
+    "bytes": 206029,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "85b2c028bfeb2ef8",
+    "at": "2026-12-05"
    }
   ]
  },
- "tried": {}
+ "tried": {
+  "auto-tegory1moddocumentuid432|★-2027학년도-1학기-해외수학장학생-신청안내.hwp": {
+   "at": "2026-12-03",
+   "why": "HTTP 500",
+   "mk": 4
+  },
+  "auto-tegory1moddocumentuid431|1.-2027학년도-1학기-학부생-교내장학금-신청-안내.hwp": {
+   "at": "2026-12-03",
+   "why": "HTTP 500",
+   "mk": 4
+  },
+  "auto-tegory1moddocumentuid431|2.-2027학년도-1학기-대학원생-교내장학금-신청-안내.hwp": {
+   "at": "2026-12-03",
+   "why": "HTTP 500",
+   "mk": 4
+  },
+  "auto-oardid323654menuno200318|임대차계약 사실 확인서.hwp": {
+   "at": "2026-12-03",
+   "why": "글자 빠짐(65%)",
+   "mk": 4
+  },
+  "auto-skor478127526artclviewdo|(붙임2) 2026-2학기 국가근로장학금 운영계획서 및 자체선발기준.hwp": {
+   "at": "2026-12-04",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "mk": 4
+  },
+  "act-1eifjdd|261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).hwpx": {
+   "at": "2026-12-04",
+   "why": "크기 밖(43965KB)",
+   "mk": 4
+  },
+  "kosaf-2000189006|2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx": {
+   "at": "2026-12-03",
+   "why": "변환기가 못 읽음(hwpx) · 종료 134 · 변환기 말: warning for callers in this module WARNING: Restricted methods will be blocked in a future release unless native access is enabled Unspecified Application Error",
+   "mk": 4
+  },
+  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
+   "at": "2026-12-03",
+   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
+   "mk": 4
+  },
+  "auto-amepagescholarshipnotice-0k6yc5n|5-(서식) 공식 프로그램 참석 확약서.pdf": {
+   "at": "2026-12-04",
+   "why": "HTTP 503",
+   "mk": 4
+  },
+  "auto-bbssc58944731artclviewdo|5-(서식) 공식 프로그램 참석 확약서.pdf": {
+   "at": "2026-12-04",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-skor478127526artclviewdo|(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 모집 현황.pdf": {
+   "at": "2026-12-04",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "mk": 4
+  },
+  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
+   "at": "2026-12-04",
+   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
+   "mk": 4
+  },
+  "act-0kzq27b|참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp": {
+   "at": "2026-12-03",
+   "why": "주소 없음(모르는 내려받기 스크립트)",
+   "mk": 4
+  },
+  "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
+   "at": "2026-12-03",
+   "why": "주소 없음(모르는 내려받기 스크립트)",
+   "mk": 4
+  },
+  "act-0dtydwi|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
+   "at": "2026-12-03",
+   "why": "주소 없음(모르는 내려받기 스크립트)",
+   "mk": 4
+  },
+  "auto-oardid323691menuno200318|(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx": {
+   "at": "2026-12-03",
+   "verdict": "broken",
+   "mk": 4,
+   "srcHash": "1fbe674d64fab61b",
+   "review": true
+  },
+  "auto-2675viewdocurrentpageno1|동문교수회 장학생 선발 공고-2026.hwp": {
+   "at": "2026-12-04",
+   "verdict": "broken",
+   "mk": 4,
+   "ai": "mixed|붙임2)장학금신청서",
+   "srcHash": "6d6032a1dcc16d00",
+   "review": true
+  },
+  "act-07e2ffz|02 제17회 DB보험금융공모전 공모요강(텍스트).docx": {
+   "at": "2026-12-05",
+   "why": "오류(TypeError · EAI_AGAIN · fetch failed)",
+   "mk": 4
+  }
+ }
 }

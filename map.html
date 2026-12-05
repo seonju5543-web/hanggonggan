@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 학생지도 — 지도만 그리는 페이지 (2026-11-29 · 결정 2 추천안 A). 앱 시트(campus-map.js)가 iframe 으로 띄운다.
+       🔴 네이버 지도 스크립트를 허용하는 곳은 **이 페이지 하나**다 — 앱 본체(index.html)는 script-src 'self' 그대로.
+       이 페이지는 공고 글을 그리지 않는다(가게 이름·좌표만 · 글자는 textContent 로만). 앱과는 postMessage(같은 출처)로만.
+       🔴 referrer: 네이버 Web Dynamic Map 은 요청한 페이지 주소(Referer)로 등록한 서비스 URL 을 확인한다 —
+          앱 본체처럼 no-referrer 로 두면 인증이 실패한다. 출처(origin)만 보내는 기본값을 적어 둔다. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://oapi.map.naver.com https://*.pstatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.pstatic.net https://*.naver.com https://*.naver.net; connect-src 'self' https://*.naver.com https://*.pstatic.net https://*.naver.net; object-src 'none'; base-uri 'self'" />
+  <title>학교 주변 지도</title>
+  <style>
+    html, body, #map { margin: 0; width: 100%; height: 100%; }
+    body { background: #f6f4f0; font-family: Pretendard, -apple-system, system-ui, sans-serif; }
+    .clu { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #27508f; color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); border: 2px solid #fff; box-sizing: border-box; }
+    .clu.is-sel { background: #1b3a6b; box-shadow: 0 0 0 3px rgba(39, 80, 143, 0.35); }
+    .pin { position: relative; box-sizing: border-box; }
+    .pin-head { position: absolute; left: 2px; top: 0; width: 20px; height: 20px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #27508f; border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+    .pin-head::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; }
+    .pin.is-sel .pin-head { background: #e8483b; }
+    .pin-name { position: absolute; left: 26px; top: 1px; white-space: nowrap; font-size: 12px; font-weight: 700; color: #191713; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 2px #fff; }
+    .gate { padding: 3px 7px; border-radius: 999px; background: #fff; color: #191713; font-size: 11.5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div id="map" role="application" aria-label="학교 주변 지도"></div>
+  <script src="map-places.js"></script>
+  <script src="map-config.js"></script>
+  <script src="map-frame.js"></script>
+</body>
+</html>

@@ -1,7 +1,99 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-11-23",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[미래자동차사업단] 2026학년도 동계 계절학기 미래자동차전공 [대림대학교] 학점교류 신청 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12698/view.do?currentPageNo=1",
+   "postedAt": "2026-11-27",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/35903469e490bb47.webp"
+  },
+  {
+   "title": "2027학년도 1학기 전부, 전과 시행 안내문",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12639/view.do?currentPageNo=1",
+   "postedAt": "2026-11-27",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/c8f850a1a4ace698.webp"
+  },
+  {
+   "title": "2027학년도 1학기 전부, 전과 접수 일자 변경 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12668/view.do?currentPageNo=1",
+   "postedAt": "2026-11-27",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-02"
+  },
+  {
+   "title": "2026-2학기 Customized전공 인정 신청 안내(학부) (~11/30(월)까지)",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12631/view.do?currentPageNo=1",
+   "postedAt": "2026-11-17",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-01"
+  },
+  {
+   "title": "2026학년도 2학기 기말시험 시행 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12611/view.do?currentPageNo=1",
+   "postedAt": "2026-11-20",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/0802ea3c0d6bc4cf.webp"
+  },
+  {
+   "title": "2026학년도 동계 계절학기 수강신청 안내 (개설예정 교과목 포함 / 파이썬프로그래밍 추가 개설)",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12620/view.do?currentPageNo=1",
+   "postedAt": "2026-11-12",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-11-27"
+  },
+  {
+   "title": "2026학년도 전기(2027년 2월 졸업) 예비졸업사정 결과 확인 및 이의신청 공고",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12618/view.do?currentPageNo=1",
+   "postedAt": "2026-11-12",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-11-26"
+  },
+  {
+   "title": "2026학년도 2학기 학부 기말시험 보조감독 모집 연장(~11/25(수)까지)",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12641/view.do?currentPageNo=1",
+   "postedAt": "2026-11-13",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-11-25"
+  },
+  {
+   "title": "2026학년도 동계 계절학기 안내 (학부) / 파이썬프로그래밍 추가 개설",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12519/view.do?currentPageNo=1",
+   "postedAt": "2026-11-20",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-11-25"
+  },
   {
    "title": "[기후변화대응사업단] 2026-동계 계절학기 개설 교과목 안내",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12602/view.do?currentPageNo=1",
@@ -102,56 +194,6 @@
    "src": "78d70305",
    "foundAt": "2026-11-08",
    "thumb": "data/news/img/6777cd971c4934b1.webp"
-  },
-  {
-   "title": "학사 수료예정증명서 발급 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12577/view.do?currentPageNo=1",
-   "postedAt": "2026-10-27",
-   "kind": "학사",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-11-02",
-   "thumb": "data/news/img/46649198969ba71f.webp"
-  },
-  {
-   "title": "2026학년도 2학기 중간 수업평가 시행 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12491/view.do?currentPageNo=1",
-   "postedAt": "2026-10-14",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-11-01",
-   "thumb": "data/news/img/888125654a8e6c20.webp"
-  },
-  {
-   "title": "[교양대학]2026학년도 동계 계절학기 개설 희망 교양 교과목 수요조사 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12521/view.do?currentPageNo=1",
-   "postedAt": "2026-10-21",
-   "kind": "학사",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-10-28"
-  },
-  {
-   "title": "[기후변화대응사업단] 2026학년도 동계계절학기 환경컨소시엄 타대학(덕성여대) 학점교류 수강신청 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12553/view.do?currentPageNo=1",
-   "postedAt": "2026-10-27",
-   "kind": "학사",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-10-27"
-  },
-  {
-   "title": "2026학년도 2학기 조기졸업 승인 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12447/view.do?currentPageNo=1",
-   "postedAt": "2026-10-02",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-10-24"
   }
  ]
 }
