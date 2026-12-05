@@ -1435,9 +1435,10 @@ console.log('\n■ 신청 준비 시작 버튼 — 양식이 없어도 곧장 \'
       { 'prep:n1': {} }, { items: { n1: [{ file: 'n1/1.pdf', name: 'a.hwp' }] } }, {}, () => false);
     eq('  formTplIdFor: 원본이 있는 공고 — 새로 고르면 null, 쓴 글이 있다고 하면(written) 그 지원문서',
       [mk2({ id: 'n1', prepFormId: 'prep:n1' }), mk2({ id: 'n1', prepFormId: 'prep:n1' }, true)], [null, 'prep:n1']);
-    const sheetSrc = appSrc.slice(appSrc.indexOf("$('#btn-form-edit')") - 900, appSrc.indexOf("$('#btn-form-edit')") + 500);
-    eq('  다 쓴 문서(작성한 양식 문서 — 저장·인쇄·공유·다시 작성)는 원본이 생긴 뒤에도 열린다 · 그리는 도중 문서를 다시 고르지 않는다(색인이 늦게 와도 화면이 멈추지 않는다)',
-      [/app\.formAns && formTplIdFor\(sch, true\)/.test(appSrc), /if \(app && app\.formAns && formTplIdFor\(sch, true\)\)/.test(sheetSrc), /startFormFill\(sch, \{ ans: app\.formAns, quiet: true \}\)/.test(sheetSrc),
+    /* 2026-11-22 개발자 지시로 단추는 「PDF 저장」(#btn-form-print) 하나 — .doc 저장·공유·다시 작성은 뺐다. 지키는 규칙(쓴 문서를 원본이 생긴 뒤에도 받는다)은 그대로다 */
+    const sheetSrc = appSrc.slice(appSrc.indexOf("$('#btn-form-print')") - 900, appSrc.indexOf("$('#btn-form-print')") + 500);
+    eq('  다 쓴 문서(작성한 양식 문서 — PDF 저장 · 다시 작성)는 원본이 생긴 뒤에도 받고 다시 연다 · 그리는 도중 문서를 다시 고르지 않는다(색인이 늦게 와도 화면이 멈추지 않는다)',
+      [/app\.formAns && formTplIdFor\(sch, true\)/.test(appSrc), /if \(app && app\.formAns && formTplIdFor\(sch, true\)\)/.test(sheetSrc), /\$\('#btn-form-print'\)\.addEventListener\('click', \(\) => printFormDoc\(tpl, state\.profile, app\.formAns\)\)/.test(sheetSrc) && /startFormFill\(sch, \{ ans: app\.formAns, quiet: true \}\)/.test(sheetSrc),
         /const tpl = FORM_TEMPLATES\[formFill\.tplId\];/.test(take('renderFormFill')), /formTplIdFor/.test(take('renderFormFill'))], [true, true, true, true, false]);
   }
   eq('  준비 시트는 공고문에서 뗀 서식 쪽도 그린다(원본이 있는 공고가 이제 이 시트로 온다 — PDF 줄 → 서식 쪽 → 올린 원본)',
@@ -1461,20 +1462,60 @@ console.log('\n■ 신청 준비 시작 버튼 — 양식이 없어도 곧장 \'
 
   /* 체크리스트에 '원문에서 확인하라'는 안내 줄이 **서류처럼** 올라가지 않는다 */
   const ph = new RegExp(appSrc.match(/const DOC_PLACEHOLDER = \/(.*)\/;/)[1]);
-  const cert = new Function('ESSAY_DEFS', 'DOC_PLACEHOLDER', 'docWalletStatus', 'esc',
-    `${take('certStatusListHtml')}\nreturn certStatusListHtml;`)([], ph, () => null, (s) => s);
+  /* 서류 이름 짧게는 data.js docShortName 한 곳(리뷰 11차) — 떼어 온 화면 함수에 진짜 함수를 넘긴다 */
+  const dataJs = readText(new URL('../data.js', import.meta.url));
+  const docShortOf = new Function(`${dataJs}\nreturn typeof docShortName === 'function' ? docShortName : null;`)();
+  const shortFn = docShortOf || ((d) => String(d));
+  const cert = new Function('ESSAY_DEFS', 'DOC_PLACEHOLDER', 'docWalletStatus', 'esc', 'docShortName',
+    `${take('certStatusListHtml')}\nreturn certStatusListHtml;`)([], ph, () => null, (s) => s, shortFn);
   eq('  자동 등록분의 안내 줄 하나뿐이면 체크리스트를 만들지 않는다',
     cert({ documents: ['지원 자격·제출 서류는 원문 공고에서 확인'] }), '');
   const mixed = cert({ documents: ['재학증명서', '재단 공고문에서 확인', '신청 서류·접수 방법은 원문 공고 확인'] });
   eq('  진짜 서류는 남기고 안내 줄만 뺀다', [/재학증명서/.test(mixed), /확인 —/.test(mixed.replace(/재학증명서[^<]*/, ''))], [true, false]);
   /* 🔴 서류 이름은 수집한 외부 글이다 — 모든 갈래가 esc 를 거친다 (2026-09-23 리뷰: ✓·□·△ 세 갈래가 날것이었다) */
   const escReal = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const certE = (st) => new Function('ESSAY_DEFS', 'DOC_PLACEHOLDER', 'docWalletStatus', 'esc',
-    `${take('certStatusListHtml')}\nreturn certStatusListHtml;`)([], ph, () => st, escReal);
+  const certE = (st) => new Function('ESSAY_DEFS', 'DOC_PLACEHOLDER', 'docWalletStatus', 'esc', 'docShortName',
+    `${take('certStatusListHtml')}\nreturn certStatusListHtml;`)([], ph, () => st, escReal, shortFn);
   const evil = ['재학증명서 <a href="https://evil.example/">여기서 발급</a>', '<i>x</i> 자동 제출'];
   eq('🔴 보관함 상태가 있는 갈래도 서류 이름의 태그를 그리지 않는다',
     /<a |<i>/.test(certE({ ok: true, text: '<b>파일</b>' })({ documents: evil })), false);
   eq('  보관함 상태가 없는 갈래(△ 자동)도 그리지 않는다', /<a |<i>/.test(certE(null)({ documents: evil })), false);
+  /* 리뷰 10차 — 보관함 칸이 있는 줄의 이름은 **끝 괄호만** 뗀다: 처음 「(」 부터 끝까지 지워 「(서식3) 추천서(선택)」·「(선택) 학과(부)장 또는 교수 추천서(해당자만 제출)」
+     (지금 실린 정식 등록 둘)가 빈 이름이 됐다 · 괄호 하나로 된 조건 줄(doc-list 의 조건 괄호 줄)처럼 다 지워지면 원래 글자 — 두 체크리스트(증명서류 · 제출 서류)가 같은 규칙 */
+  const stMiss = { ok: false, slot: { issue: '발급처' }, text: '아직 안 올렸어요' };
+  const trimDocs = ['(서식3) 추천서(선택)', '(선택) 학과(부)장 또는 교수 추천서(해당자만 제출)', '성적증명서 1부(원본)', '주민등록등본(세대원 전원)(원본)', '(휴학생의 경우 재학증명서 대신 아래 대체 서류 제출)'];
+  const trimWant = ['(서식3) 추천서', '(선택) 학과(부)장 또는 교수 추천서', '성적증명서 1부', '주민등록등본', '(휴학생의 경우 재학증명서 대신 아래 대체 서류 제출)'];
+  const dcList = new Function('ESSAY_DEFS', 'docWalletStatus', 'esc', 'docShortName', `${take('isUnknownDoc')}\n${take('docChecklistHtml')}\nreturn docChecklistHtml;`)([], () => stMiss, escReal, shortFn);
+  eq('  체크리스트 이름은 끝 괄호만 뗀다 · 다 지워지면 원래 글자(증명서류 체크리스트 · 신청 내역 제출 서류)',
+    [[...certE(stMiss)({ documents: trimDocs }).matchAll(/□ ([^<]*?) — /g)].map((m) => m[1]), [...dcList({ documents: trimDocs }).matchAll(/<li class="dc-miss">([^<]*)<em>/g)].map((m) => m[1])],
+    [trimWant, trimWant]);
+  /* 같은 뿌리(전부터 있던 것 · 리뷰 10차가 찾은 자리의 이웃) — 서류 이름을 줄이는 자리가 다섯 더 있었고 모두 처음 「(」 부터 지웠다: 서류 도우미(essayDefsFor)·도우미 답 셋(chat.js)·
+     신청 준비 작성 서류(forms.js prepWriteDocs) — 실린 정식 등록 「(양식) 자기소개서(졸업 후 진로계획 포함/ …)」 의 도우미 이름이 비었다 */
+  const essayFn = new Function('ESSAY_DEFS', 'docShortName', `${take('essayDefsFor')}\nreturn essayDefsFor;`)([{ key: 'intro', match: /자기소개서/ }], shortFn);
+  eq('  서류 도우미 이름도 끝 괄호만 뗀다(「(양식) 자기소개서(…)」 → 「(양식) 자기소개서」)',
+    essayFn({ documents: ['(양식) 자기소개서(졸업 후 진로계획 포함/ A4용지 2장, 글자 10point, 행간 160)', '자기소개서 1부(자유 양식)'] }).map((d) => d.doc), ['(양식) 자기소개서', '자기소개서 1부']);
+  /* 리뷰 11차 — 끝 괄호만 떼는 규칙이 일곱 자리에 글자 그대로 베껴져 있었다(한 곳만 고치면 화면끼리 말이 갈린다 · 「베끼지 말고 불러 쓴다」) → data.js docShortName 하나를 부른다 ·
+     끝에 남은 마침표도 뗀다(「주임(지도)교수 추천서 1부 .(첨부파일 참조 …)」 → 「… 1부 .」 이 남았다 · 실린 정식 등록) · 서류 칸 원문은 그대로 — 화면의 짧은 이름만 */
+  eq('  서류 이름 짧게(data.js docShortName) — 끝 괄호와 끝에 남은 마침표만 뗀다 · 가운데 괄호는 둔다 · 다 지워지면 원래 글자',
+    docShortOf ? ['(서식3) 추천서(선택)', '주임(지도)교수 추천서 1부 .(첨부파일 참조 : 추천교수 서명 필수)', '재학증명서 1부.', '(휴학생의 경우 재학증명서 대신 아래 대체 서류 제출)', '학(과)장 추천서', null, '서약서 1부(붙임양식).', '(해당자에 한함).'].map(docShortOf) : '(함수 없음)',
+    ['(서식3) 추천서', '주임(지도)교수 추천서 1부', '재학증명서 1부', '(휴학생의 경우 재학증명서 대신 아래 대체 서류 제출)', '학(과)장 추천서', '', '서약서 1부', '(해당자에 한함)']);   // 괄호뿐인 줄은 마침표만 뗀다(리뷰 13차)   // 끝 괄호 뒤 마침표(「(붙임양식).」)도 — 리뷰 12차 · 같은 서류가 공고마다 다른 이름이었다
+  {
+    /* 관문은 앱이 싣는 화면 파일 전부(index.html 의 스크립트 + 도우미·양식 엔진)를 본다 — 그 함수 말고 서류 이름 끝 괄호를 지우는 줄(옛 꼴 「\(.*\)$」 · 새 꼴의 사본)이 없어야 한다 · 일곱 자리가 그 함수를 부른다 */
+    const html = readText(new URL('../index.html', import.meta.url));
+    const screenFiles = [...new Set([...html.matchAll(/<script src="([^"]+\.js)"/g)].map((m) => m[1]).filter((f) => !/^https?:|\//.test(f)).concat(['chat.js', 'forms.js']))];
+    const trims = /\\\(\.\*\\\)\$\/|\[\(（\]\[\^\(\)（）\]\*\[\)）\]\)\+\\s\*\$\//;
+    const offenders = screenFiles.filter((f) => f !== 'data.js').filter((f) => { try { return trims.test(readText(new URL(`../${f}`, import.meta.url))); } catch { return false; } });
+    const callers = { 'app.js': 2, 'app-applications.js': 1, 'chat.js': 3, 'forms.js': 1 };
+    eq('  서류 이름 줄이기는 data.js docShortName 한 곳 — 화면 파일 어디에도 제 줄이기가 없다 · 일곱 자리가 그 함수를 부른다 · 화면 파일을 실제로 셌다',
+      [offenders, Object.entries(callers).filter(([f, n]) => (readText(new URL(`../${f}`, import.meta.url)).match(/docShortName\(/g) || []).length < n).map(([f]) => f), /^function docShortName\(/m.test(dataJs), screenFiles.length > 20],
+      [[], [], true, true]);
+  }
+  /* 리뷰 10차 — 조건 괄호 줄(「(휴학생의 경우 재학증명서 대신 아래 대체 서류 제출)」)은 서류가 아니라 아래 서류가 **언제** 필요한지 말하는 줄이다 — 보관함 칸을 붙이면
+     그 줄에 「아직 안 올렸어요」 가 붙고 「n개 준비 안 됨」 에도 센다 → 괄호 하나로 된 줄은 보관함 칸이 없다(보관함 짝 찾기 slotForDoc 한 곳 — 체크리스트·공유·도우미가 같이 쓴다) */
+  const slotOf = new Function(`${readText(new URL('../data.js', import.meta.url))}\nreturn slotForDoc;`)();
+  eq('  괄호 하나로 된 조건 줄은 보관함 칸이 없다 · 보통 서류 · 앞에 괄호가 붙은 서류는 그대로 칸이 있다',
+    [slotOf('(휴학생의 경우 재학증명서 대신 아래 대체 서류 제출)'), (slotOf('재학증명서 1부') || {}).slot, (slotOf('(서식3) 추천서(선택)') || {}).slot, slotOf('(휴학생의 경우 재학증명서 대신 아래 대체 서류 제출).')],
+    [null, 'enrollCert', 'recommend', null]);   // 끝 마침표가 붙어도 조건 줄(리뷰 14차 — 짧은 이름과 같은 판단)
   /* 상세 시트의 '제출 서류' 목록도 안내 줄에 '직접' 배지를 달지 않는다 */
   const detailSrc = take('applySectionHtml').replace(/\/\*[\s\S]*?\*\//g, '');   // 2026-11-02 승인 시안 — 서류는 「접수」 절의 한 줄(applySectionHtml)
   eq('  상세 시트의 제출 서류 줄(「접수 · 서류」)도 안내 줄을 거른다', /documents \|\| \[\]\)\.filter\(\(doc\) => !DOC_PLACEHOLDER\.test\(doc\)\)/.test(detailSrc), true);
@@ -1521,14 +1562,15 @@ console.log('\n■ 공고별 지원문서 — 앱 양식이 없는 등록 공고
   const heads = (t) => t.sections.map((s) => s.heading);
   const t0 = eng.buildPrepTemplate(base);
   /* 2026-11-15 개발자 결정 11-02 — 머리말은 참인 말만(「양식을 찾지 못했다 · 제출 전 원문에서 확인」 → 「정리한 문서이고 이 문서 자체를 내는 것은 아니다」) */
-  /* 2026-11-17 개발자 지시 — 머리말은 「※ 앱 자체 제작 문서입니다」 한 줄뿐(갈래별 제출 안내는 둘째 줄 lead 와 제출 안내 절이 맡는다) */
-  const ONLY_TAG = '※ 앱 자체 제작 문서입니다';
-  eq('🔴 서류를 모르는 공고 — 머리말은 「※ 앱 자체 제작 문서입니다」 한 줄뿐 · 둘째 줄도 그대로 제출 가능이라 말하지 않고 \'모름\'류 글자 없음',
-    [t0.prepKind, t0.tag, /그대로 제출/.test(t0.lead), /찾지 못했|원문에서 확인|원문 확인|확인 필요/.test(t0.tag + t0.lead), t0.unofficial], ['unknown', ONLY_TAG, false, false, true]);
-  eq('🔴 여섯 갈래 모두 머리말이 정확히 「※ 앱 자체 제작 문서입니다」 (2026-11-17 — 뒤 문장 전부 삭제)',
-    [eng.buildPrepTemplate({ ...base, prepDoc: true }), eng.buildPrepTemplate({ ...base, applyEmail: 'a@b.kr' }), eng.buildPrepTemplate({ ...base, applyPortal: 'x' }),
-      eng.buildPrepTemplate({ ...base, attachments: [{ name: '붙임1 장학생 신청서.hwp', url: 'https://e.ac.kr/f.hwp' }] }), eng.buildPrepTemplate({ ...base, sourceKind: 'kosaf' }), t0].map((t) => t.tag),
-    [ONLY_TAG, ONLY_TAG, ONLY_TAG, ONLY_TAG, ONLY_TAG, ONLY_TAG]);
+  /* 2026-11-23 개발자 지시 — 문서 왼쪽 위 「※ 앱 자체 제작 문서입니다」 줄을 지웠다(11-17 에는 그 한 줄만 남겼었다). 갈래별 제출 안내는 둘째 줄 lead 와 제출 안내 절이 맡는다 */
+  const sixKinds = [eng.buildPrepTemplate({ ...base, prepDoc: true }), eng.buildPrepTemplate({ ...base, applyEmail: 'a@b.kr' }), eng.buildPrepTemplate({ ...base, applyPortal: 'x' }),
+    eng.buildPrepTemplate({ ...base, attachments: [{ name: '붙임1 장학생 신청서.hwp', url: 'https://e.ac.kr/f.hwp' }] }), eng.buildPrepTemplate({ ...base, sourceKind: 'kosaf' }), t0];
+  eq('🔴 서류를 모르는 공고 — 둘째 줄이 그대로 제출 가능이라 말하지 않고 \'모름\'류 글자 없음 · 한 틀 문서(layout frame)',
+    [t0.prepKind, /그대로 제출/.test(t0.lead), /찾지 못했|원문에서 확인|원문 확인|확인 필요/.test(t0.lead), t0.unofficial, t0.layout], ['unknown', false, false, true, 'frame']);
+  eq('🔴 여섯 갈래 모두 머리말(tag)이 없고 그린 문서에 「앱 자체 제작 문서」 글자가 없다 (2026-11-23 지시로 삭제 — 되살리지 말 것)',
+    sixKinds.map((t) => [t.tag === undefined, /앱 자체 제작 문서|fd-tag|별첨/.test(eng.renderFormDoc(t, FORM_SAMPLE_PROFILE, {}))]).flat().every((v, k) => v === (k % 2 === 0)), true);
+  eq('  머리말을 지워도 여섯 갈래 모두 문서 아래 줄이 「실제로 접수되는 것은 아니」라고 말한다 (정직한 신청 상태 · 원칙 1)',
+    sixKinds.every((t) => /class="fd-foot">[^<]*실제로 접수되는 것은 아니/.test(eng.renderFormDoc(t, FORM_SAMPLE_PROFILE, {}))), true);
   eq('  자리표시 안내 줄은 제출 서류 절에 서류로 올라가지 않는다 — 서류를 못 읽었으면 절 자체가 없다(「원문 공고에서 확인하세요」 줄 없음)', t0.sections.some((s) => s.heading === '제출 서류 확인'), false);
   eq('  작성형 서류 이름이 없으면 기본 세 절(지원 동기·학업/활동·계획) — 자격 줄이 없으면 자격 절도 없다',
     heads(t0), ['신청 개요', '지원 동기 및 신청 사유', '학업 및 활동 요약', '향후 계획', '제출 안내']);
@@ -1561,6 +1603,8 @@ console.log('\n■ 공고별 지원문서 — 앱 양식이 없는 등록 공고
   const ec = t4.sections.find((s) => s.heading === '지원 자격 확인');
   eq('  자격 줄은 학생이 스스로 확인하는 체크(판정이 아니다) · 조각·너무 긴 줄·중복은 뺀다',
     ec && ec.fields[0].type === 'checks' && ec.fields[0].options, ['재학생 중 직전 학기 12학점 이상 이수', '평점 3.0 이상']);
+  eq('🔴 자격 줄이 둘뿐이어도 하나만 고르는 칸으로 바뀌지 않는다 (multi — 둘 다 해당할 수 있다 · 2026-11-23 실측: 두 줄 공고에서 체크가 문서에 안 실렸다)',
+    [ec.fields[0].multi, (await import('node:module')).createRequire(import.meta.url)('../form-plan.js').formIsSingleChoice(ec.fields[0])], [true, false]);
   eq('  제출 안내 절은 마감과 "실제 접수 아님"을 말한다',
     /2099-01-01/.test(t4.sections.at(-1).note) && /실제로 접수되는 것은 아니/.test(t4.sections.at(-1).note), true);
   eq('  마감을 모르면 지어내지 않고 말하지도 않는다 (예전 "마감은 원문 확인" · 2026-11-15)', (() => { const n = eng.buildPrepTemplate({ ...base, deadline: '' }).sections.at(-1).note; return [/마감/.test(n), /원문 확인/.test(n), /실제로 접수되는 것은 아니/.test(n)]; })(), [false, false, true]);
@@ -1568,9 +1612,29 @@ console.log('\n■ 공고별 지원문서 — 앱 양식이 없는 등록 공고
   const ans = {};
   t4.sections.forEach((s) => (s.fields || []).forEach((f) => { ans[f.id] = f.type === 'checks' ? { checks: [f.options[0]], text: '' } : '«답»'; }));
   const html = eng.renderFormDoc(t4, FORM_SAMPLE_PROFILE, ans);
-  eq('  문서에 공고 이름 · 머리말 · 자격 체크(☑) · 서약이 들어간다',
-    [/테스트장학 2026-2 — 지원문서/.test(html), /※ 앱 자체 제작 문서입니다/.test(html), /☑ 재학생 중 직전 학기 12학점 이상 이수/.test(html), /사실과 다름이 없습니다/.test(html)],
-    [true, true, true, true]);
+  eq('  문서에 제목 「지원문서」 · 공고 이름 · 자격 체크(☑) · 서약 · 기관명이 들어간다 (한 틀 문서)',
+    [/class="fd-title">지원문서</.test(html), /class="fd-name">테스트장학 2026-2</.test(html), /☑ 재학생 중 직전 학기 12학점 이상 이수/.test(html), /사실과 다름이 없습니다/.test(html), /class="fd-org">테스트재단</.test(html), /<table class="fd-frame">/.test(html)],
+    [true, true, true, true, true, true]);
+  /* ── 공고에 맞춰 칸을 고른다 (2026-11-23 개발자 결정 — "공고의 내용에 맞춰 칸의 필아웃 내용을 조정하는 구조") ── */
+  const infoIds = (t) => t.sections[0].fields.map((f) => f.id);
+  const BASE_IDS = ['i_name', 'i_school', 'i_major', 'grade', 'i_sid', 'i_phone', 'i_email'];
+  eq('🔴 공고가 아무것도 말하지 않으면 늘 있는 일곱 칸뿐이다 — 공고에 없는 것을 묻지 않는다(원칙 8-1)', infoIds(t0), BASE_IDS);
+  eq('  성적을 말한 공고(자격 줄 「평점 3.0 이상」)에는 성적 칸이 붙는다', infoIds(t4), [...BASE_IDS, 'i_gpa']);
+  const t5 = eng.buildPrepTemplate({ ...base, eligibilityLines: ['공고일 현재 강서구에 1년 이상 계속 거주'], eligibilityExcludes: ['타 장학금과 이중 수혜 불가'],
+    documents: ['주민등록초본 1부', '통장 사본 1부', '국가장학금 소득분위 확인서', '가족관계증명서'] });
+  eq('  거주·등본·통장·소득·가족관계·이중수혜를 말한 공고 — 그 칸들만 붙고(성적·어학 없음) 긴 칸은 한 줄 통째(wide)',
+    [infoIds(t5).slice(BASE_IDS.length), t5.sections[0].fields.filter((f) => f.wide).map((f) => f.id)],
+    [['i_birth', 'i_bracket', 'i_bank', 'i_account', 'i_guardian', 'i_guardianPhone', 'i_addr', 'i_others'], ['i_addr', 'i_others']]);
+  eq('🔴 공고 이름·요약의 낱말로는 칸을 붙이지 않는다 (장학회 이름 「구민한마음」에 속아 주소 칸이 붙으면 안 된다)',
+    infoIds(eng.buildPrepTemplate({ ...base, name: '구민한마음 성적우수 장학금', summary: '통장 사본 · 소득분위' })), BASE_IDS);
+  eq('  고른 칸은 전부 프로필에서 배우는 한 줄 칸이고(auto) 템플릿에 정규식이 실리지 않는다',
+    t5.sections[0].fields.filter((f) => f.id !== 'grade').every((f) => f.type === 'text' && !!f.auto === !['i_others', 'i_cert'].includes(f.id) && f.match === undefined), true);
+  eq('  봉사를 말한 공고에만 봉사활동 절이 붙는다 (작성형 서류 이름이 없을 때)',
+    [heads(eng.buildPrepTemplate({ ...base, eligibilityLines: ['최근 1년 봉사활동 20시간 이상인 자'] })).includes('봉사활동 내역'), heads(t0).includes('봉사활동 내역')], [true, false]);
+  const html5 = eng.renderFormDoc(t5, FORM_SAMPLE_PROFILE, {});
+  eq('  그린 문서 — 짧은 칸은 두 개씩 한 줄 · 긴 칸은 colspan 3 · 제출 서류는 줄마다 □ · 답이 없는 옛 신청은 프로필 값으로 채운다',
+    [/<th>성 명<\/th><td>[^<]+<\/td><th>학 교 명<\/th>/.test(html5), /<th>주 소<\/th><td colspan="3">/.test(html5), /□ 주민등록초본 1부<br \/>□ 통장 사본 1부/.test(html5),
+      html5.includes(`<th>성 명</th><td>${FORM_SAMPLE_PROFILE.name}</td>`)], [true, true, true, true]);
   /* 앱 연결 — 글자가 아니라 실제 모양을 본다 */
   const appSrc = appSource();
   const attach = appSrc.slice(appSrc.indexOf('function attachPrepTemplate('), appSrc.indexOf('/* 원본 신청서 —'));
@@ -1619,6 +1683,9 @@ console.log('\n■ 제출 서류 목록 — 원문의 「제출서류」 절을 
   eq('  머리줄에 바로 붙은 목록(「제출서류 : A, B」)도 읽는다', DL.extractDocumentList('제출서류 : 신청서 1부, 성적증명서 1부, 통장사본 1부\n신청기간 : 10.1~10.20'), ['신청서 1부', '성적증명서 1부', '통장사본 1부']);
   eq('  절이 없으면 빈 배열 — 지어내지 않는다', DL.extractDocumentList('지원자격 : 재학생\n문의 : 장학팀'), []);
   eq('  자유 양식 낱말만 있고 작성형 서류가 없으면 근거가 아니다', DL.freeFormBasis('제출서류\n- 재학증명서 (양식 자유)\n'), null);
+  eq('🔴 조건이 붙은 사유서(「미기재 시 자유양식 사유서」)는 지원 문서의 근거가 아니다 (2026-11-25 실화면 · 경희대 Cheer-up — 포털 신청 공고에 「그대로 제출」이 떴다) · 조건 없는 사유서·자기소개서가 같이 있는 줄은 그대로 근거',
+    [DL.freeFormBasis('시되어 있으면 인정/미기재 시 자유양식 사유서(월세+'), DL.freeFormBasis('- 해당자는 사유서(자유 양식) 제출'), !!DL.freeFormBasis('- 신청 사유서(자유 양식) 1부'), !!DL.freeFormBasis('- 자기소개서(자유양식), 해당자는 사유서 추가 제출')],
+    [null, null, true, true]);
   eq('🔴 다른 서류(추천서)가 자유 양식이거나 자기소개서가 소정 양식이면 근거가 아니다 (리뷰 — 자기소개서를 그대로 내라고 말할 뻔했다)',
     [DL.freeFormBasis('- 자기소개서 (소정 양식) 1부\n- 추천서 1부\n※ 추천서는 자유 양식으로 작성'), DL.freeFormBasis('- 자기소개서(소정 양식) · 학업계획서는 자유 양식')], [null, null]);
   eq('  괄호 안의 쉼표는 가르지 않는다 · 「①」 기호를 뗀다 · 「신청서」 같은 짧은 이름은 남긴다',
@@ -1656,7 +1723,7 @@ console.log('\n■ 제출 서류 목록 — 원문의 「제출서류」 절을 
   eq('  게시판 아래 맨 「다음」·「목록보기」 줄에서 멈춘다 — 그 아래 이웃 글 제목(서류 낱말이 든)이 서류로 붙지 않는다',
     [X('제출서류', '- 신청서 1부', '다음', '2026 학자금 신청서 제출 안내'), X('제출서류', '- 신청서 1부', '목록보기', '[장학] 성적증명서 발급 안내')], [['신청서 1부'], ['신청서 1부']]);
   eq('  서류 뒤 곁말(→ · ※)의 쉼표로 서류를 가르지 않는다 (통장사본 → 「입,출금이 가능한」)',
-    X('제출서류', '◽ 통장사본 1부 → 장학금 수령 통장으로 입,출금이 가능한 본인 명의의 통장', '◽ 재학증명서 1부'), ['◽ 통장사본 1부 → 장학금 수령 통장으로 입,출금이 가능한 본인 명의의 통장', '◽ 재학증명서 1부']);
+    X('제출서류', '◽ 통장사본 1부 → 장학금 수령 통장으로 입,출금이 가능한 본인 명의의 통장', '◽ 재학증명서 1부'), ['통장사본 1부 → 장학금 수령 통장으로 입,출금이 가능한 본인 명의의 통장', '재학증명서 1부']);   // 앞의 「◽」 글머리는 리뷰 14차부터 뗀다(전엔 못 떼서 기대 값에 남아 있었다) — 이 검사가 보는 것은 곁말 안 쉼표로 가르지 않는 것
   eq('  앞 서류에 붙은 긴 곁말 줄(&bull; 인정 불가: … 120자 넘음)은 건너뛰고 다음 서류를 읽는다',
     X('제출서류', '가) 신청서 1부', '&bull; 인정 불가: ' + '가'.repeat(130), '다) 한국장학재단 학자금 지원구간(소득분위) 통지서 1부', '5. 문의'), ['신청서 1부', '한국장학재단 학자금 지원구간(소득분위) 통지서 1부']);
   eq('  가름표(-)로 시작하는 머리 곁말은 머리를 막지 않는다 (「7. 제출서류 ( … ) - 하나의 압축 파일로 제출」)',
@@ -1865,7 +1932,7 @@ console.log('\n■ 신청서 쪽 그림 · 빈칸 자리 — 이름표 옆·표 
   eq('  빈칸을 찾은 파일에만 단추 — 없으면 자리를 숨긴다(칸을 지어내지 않는다)', /if \(!e\) \{ slot\.hidden = true; continue; \}/.test(ff), true);
   eq('  학적정보 자동 채움은 프로필 칸에서만 · 없는 key 는 빈 글자', /case 'studentId': return c\.studentId \|\| '';/.test(ff) && /default: return '';/.test(ff), true);
   eq('  칸은 쪽 크기에 대한 % 로 놓인다 · 글자 크기는 --ffpt(쪽마다 계산)', /ffPct\(f\.x, pg\.w\)/.test(ff) && /setProperty\('--ffpt'/.test(ff) && /--ffpt: 1px;/.test(css) && /calc\(var\(--ffpt\) \* 9\.5\)/.test(css), true);
-  eq('  화면이 showScreen 목록·안쪽 화면 목록에 있고 아래 탭을 숨긴다', /'perms', 'formfill'\]\.forEach/.test(app) && /'perms', 'formfill'\];/.test(app) && /name === 'onboarding' \|\| name === 'formfill'/.test(app), true);
+  eq('  화면이 showScreen 목록·안쪽 화면 목록에 있고 아래 탭을 숨긴다', /'perms', 'formfill'(, 'postreq')?(, 'adinq')?\]\.forEach/.test(app) && /'perms', 'formfill'(, 'postreq')?(, 'adinq')?\];/.test(app) && /name === 'onboarding' \|\| name === 'formfill'/.test(app), true);
   eq('  index.html 에 화면 틀이 있고 formfill.js 를 app.js 뒤에 싣는다 · 서비스워커가 미리 담는다',
     [/id="screen-formfill"/.test(html), html.indexOf('src="app.js"') < html.indexOf('src="formfill.js"'), /'formfill\.js'/.test(sw)], [true, true, true]);
   eq('  인쇄 CSS 는 쪽 그림만 남기고 쪽마다 넘긴다 (결정 4) · 화면 글자에 「신청 완료」가 없다(주석은 뺀다)',
@@ -1945,11 +2012,65 @@ console.log('\n■ 신청 준비 체크리스트 — 준비 완료는 네 항목
   eq('  상태 낱말 — 작성 남음 > 준비 중 n/4 > 단계 이름 · 제출을 적은 건은 체크리스트와 상관없이 단계 이름',
     [P.prepStateLabel({ pending: true, prep: {} }, sch, '신청 준비 완료'), P.prepStateLabel({ pending: false, prep: {} }, sch, '신청 준비 완료'), P.prepStateLabel({ pending: false, prep: {}, submittedAt: '2026-10-01' }, sch, '공식 제출'), P.prepStateLabel({ pending: false, formAns: {}, prep: { docs: true, submit: true } }, sch, '신청 준비 완료')],
     ['서류 작성 필요', '준비 중 2/4', '공식 제출', '신청 준비 완료']);
-  eq('  새로 담는 자리 둘(양식 확인 · 준비 시트 확인)이 모두 prep: {} 을 적는다 (일괄 신청 준비는 2026-11-19 에 없앴다)', (app.match(/pending: false, prep: \{\}/g) || []).length, 2);
+  eq('  새로 담는 자리 둘(양식 확인 · 준비 시트 확인)이 모두 prep: {} 을 적는다 (일괄 신청 준비는 2026-11-19 에 없앴다)', (app.match(/pending: false, (?:prep: \{\}|\.\.\.\(isActivityId\(sch\.id\) \? \{\} : \{ prep: \{\} \}\))/g) || []).length, 2);   // 양식 확인 자리는 활동 글만 prep 을 안 적는다(활동 시트엔 「제출 전 준비」 체크가 없다 · 2026-12-01 6-2)
   /* 화면 셋이 같은 함수를 쓴다 — 카드 배지 · 신청내역 막대 · 상세 버튼/체크리스트 · 요약 */
   eq('  카드 배지 · 신청내역 막대 · 상세 버튼 · 요약이 모두 prepStateLabel/prepChecklist 를 쓴다',
     [/prepStateLabel\(myApp, sch/.test(take('cardBadgeHtml')), /prepStateLabel\(app, sch, stepLabel\)/.test(take('appCard')), /prepStateLabel\(app, sch, '신청 준비 완료됨'\)/.test(take('openDetail')), /data-prep-toggle/.test(take('openDetail')), /inPrep/.test(take('renderApplications'))], [true, true, true, true, true]);
   eq('  낱말 「서류 작성 필요」 는 그대로 pending 이 말한다 (옛 관문과 같은 모양)', /app\.pending \? '서류 작성 필요'/.test(app), true);
+}
+
+/* 2026-11-21 개발자 지시 — 신청 내역 진행 화면이 *"불필요한 버튼이나 내용들이 너무 많아서 가독성을 떨어뜨리고 전문성이 낮아보이게"* 했다.
+   같은 말이 세 번(체크리스트·증명서류 체크리스트·최종 제출 방법) · 제출처 이름 세 번 · 큰 단추 아홉 · 「공식 제출 완료로 기록」이 제출 방법보다 먼저 · 늘 잠긴 회색 단추.
+   이제 한 흐름: 단계 막대 → 「제출 전 준비」 네 줄(줄 밑에 그 내용) → 제출 단추 하나 → 다 냈으면 기록. 되돌아가면 여기서 빨간불. */
+console.log('\n■ 신청 내역 진행 화면 — 한 흐름 (2026-11-21)');
+{
+  const app = appSource();
+  const take = (name) => { const s0 = app.indexOf(`function ${name}(`); let d = 0, seen = false; for (let i = app.indexOf('{', s0); i < app.length; i += 1) { if (app[i] === '{') { d += 1; seen = true; } else if (app[i] === '}') { d -= 1; if (seen && !d) return app.slice(s0, i + 1); } } throw new Error(name); };
+  const od = take('openDetail').replace(/\/\*[\s\S]*?\*\//g, '');
+  const from = od.indexOf('${app && !app.pending ? (() => {');
+  const block = from >= 0 ? od.slice(from, od.indexOf("})() : ''}", from)) : '';
+  eq('  진행 화면 자리를 찾았다', block.length > 0, true);
+  const step0 = block.slice(block.indexOf('const pc = prepChecklist('));
+  /* 순서는 **그리는 글자**(마지막 return 의 틀)에서 잰다 — 제출 단추는 그 위에서 primary 로 미리 만든다 */
+  const tpl = step0.slice(step0.lastIndexOf('return `${head}'));
+  const at = (s) => tpl.indexOf(s);
+  eq('🔴 순서가 「제출 전 준비」 → 제출 단추 → 「공식 제출 완료로 기록」이다 (기록 단추가 제출 방법보다 먼저 나오지 않는다)',
+    [at('class="prep-check"') > 0, at('class="prep-check"') < at('${primary}'), at('${primary}') < at('id="btn-mark-submitted"'), at('class="prep-submit"') < at('class="prep-record"'), /id="btn-go-submit"/.test(step0.slice(step0.indexOf('const primary'), step0.lastIndexOf('return `${head}')))], [true, true, true, true, true]);
+  eq('🔴 같은 내용을 따로 된 절로 되풀이하지 않는다 — 「증명서류 체크리스트」·「최종 제출 방법」 머리가 없고, 서류 목록·제출 방법은 준비 줄 밑에 붙는다',
+    /* 머리 「증명서류 체크리스트」는 certStatusListHtml 안에 있다 — 그래서 머리 있는 부름(bare 없는 certStatusListHtml(sch))이 없는지를 본다(리뷰 2026-11-22: 글자로만 찾으면 늘 false) */
+    [/certStatusListHtml\(sch\)/.test(block), />최종 제출 방법/.test(block), /certStatusListHtml\(sch, \{ bare: true \}\)/.test(step0), /key === 'submit' \?[\s\S]*?ch\.guide\.map/.test(step0)], [false, false, true, true]);
+  eq('  제출처 이름은 한 번만(「제출 방법 확인」 줄 밑) — 담김 줄과 기록 단추 밑에서 다시 말하지 않는다',
+    [(step0.match(/\$\{chLink\}/g) || []).length, (step0.match(/esc\(ch\.label\)/g) || []).length, /class="applied-at">\$\{app\.appliedAt\} \$\{prepChecklist\(app, sch\)\.complete \|\| step > 0 \? '준비 완료' : '준비 중'\}<\/p>/.test(block), /신청내역에 담김/.test(block)], [1, 0, true, false]);
+  eq('🔴 큰 단추는 제출 하나(메일 접수면 메일, 아니면 제출처 열기 — 둘 중 하나)와 기록 하나뿐 · 복사·공유·문서 저장은 글자 단추',
+    [(step0.match(/class="btn /g) || []).length, /sch\.applyEmail\s*\?\s*`<button class="btn btn-primary btn-lg" id="btn-mail-apply">[\s\S]*?:\s*\(ch\.url \|\| sch\.sourceUrl\) \? `<button class="btn btn-primary btn-lg" id="btn-go-submit">/.test(step0),
+      ['btn-copy-docs', 'btn-share-docs', 'btn-form-print'].filter((id) => !new RegExp(`class="link-btn" id="${id}"`).test(block))],
+    [3, true, []]);
+  /* 2026-11-22 개발자 지시 「작성한 양식 문서에 대해서는 pdf 저장 칸만 남겨줘」 — 문서 줄의 단추는 PDF 저장 하나 */
+  /* 11-22 「pdf 저장 칸만 남겨줘」 → 11-23 「다시 작성 기능까지 추가해줘」 — 문서 줄 단추는 PDF 저장 · 다시 작성 둘 */
+  eq('🔴 작성한 양식 문서 줄에는 「PDF 저장」·「다시 작성」 둘뿐이다 — .doc 저장·공유가 되살아나지 않는다 (2026-11-22 · 11-23)',
+    /* 문서 줄 전체(docsHtml 정의 — 「작성한 서류 보기」 펼침 앞까지)의 단추를 센다 — span 안만 세면 그 밖에 붙은 단추를 놓친다(리뷰 2026-11-22) */
+    [((block.slice(block.indexOf('const docsHtml'), block.indexOf('dp-saved', block.indexOf('const docsHtml')))).match(/<button/g) || []).length, /id="btn-form-print">PDF 저장</.test(block), /id="btn-form-edit">다시 작성</.test(block), ['btn-form-save', 'btn-form-share'].filter((id) => od.includes(id))],
+    [2, true, true, []]);
+  /* 「다시 작성」으로 보기만 하고 닫아도 이어보기 장부(form)가 적힌다 — 다 쓴 신청(pending 없음)은 홈 「쓰던 신청서」가 아니다(리뷰 2026-11-23 · 실제 눌러 보는 건 verify-apply-prep) */
+  eq('🔴 다 쓴 신청은 「쓰던 신청서」로 불리지 않는다 — resumeDraft 가 pending 없이 담긴 공고의 양식 장부를 건너뛴다 · 되살린 화면은 조용히 연다',
+    [/const formDone = \(id\) => \(state\.applications \|\| \[\]\)\.some\(\(a\) => a\.id === id && !a\.pending\);/.test(take('resumeDraft')), /&& !formDone\(saved\.form\.schId\)/.test(take('resumeDraft')), /done \? \{ \.\.\.resumePlan\.form, quiet: true \} : resumePlan\.form/.test(app)],
+    [true, true, true]);
+  /* 2026-11-23 개발자 지적 「확인했어요 버튼을 누르면 공고의 맨 마지막으로 이동돼」 — 다시 그릴 때 보던 자리를 넘기고, 누른 줄을 제자리로 맞춘다(실제 눌러 보는 건 verify-apply-prep) */
+  const toggleSrc = od.slice(od.indexOf("[data-prep-toggle]').forEach"), od.indexOf("$('#btn-mark-submitted')"));
+  eq('🔴 「확인했어요」로 다시 그려도 시트가 맨 위로 튀지 않는다 — 보던 자리(keepScroll)로 그리고 누른 줄을 제자리에 맞춘다',
+    [/openSheetShell\(opts && opts\.keepScroll\)/.test(od), /openDetail\(sch\.id, \{ keepScroll: sheetEl\.scrollTop \}\)/.test(toggleSrc), /sheetEl\.scrollTop \+= again\.getBoundingClientRect\(\)\.top - y0/.test(toggleSrc), /openDetail\(sch\.id\);/.test(toggleSrc)],
+    [true, true, true, false]);
+  eq('🔴 담아 둔 공고(app && !app.pending)에선 늘 잠긴 신청 단추를 숨긴다(요소는 남는다 — 도구가 잠금을 읽는다)',
+    /id="btn-apply-one" \$\{canApply \? '' : 'disabled'\}\$\{app && !app\.pending \? ' hidden' : ''\}/.test(od), true);
+  eq('  준비 네 줄은 여전히 prepChecklist 한 곳 · 학생이 누르는 줄은 data-prep-toggle', [/pc\.items\.map/.test(step0), /data-prep-toggle="\$\{it\.key\}"/.test(step0)], [true, true]);
+  /* 서류 목록(bare) — 머리 없이 · 줄마다 되풀이되던 꼬리말 없이. 머리 있는 목록(신청 준비 시트)은 그대로 */
+  const ph = new RegExp(app.match(/const DOC_PLACEHOLDER = \/(.*)\/;/)[1]);
+  const shortName2 = new Function(`${readText(new URL('../data.js', import.meta.url))}\nreturn typeof docShortName === 'function' ? docShortName : (d) => String(d);`)();   // 서류 이름 짧게 — data.js 한 곳(리뷰 11차)
+  const cert = new Function('ESSAY_DEFS', 'DOC_PLACEHOLDER', 'docWalletStatus', 'esc', 'docShortName', `${take('certStatusListHtml')}\nreturn certStatusListHtml;`)([], ph, () => null, (s) => s, shortName2);
+  const sch = { documents: ['학업지원 신청서', '재학증명서'] };
+  /* 줄 꼬리말(「공식 제출 시 함께 준비하세요」)은 2026-11-21 개발자 지시로 두 목록 모두에서 지웠다 — bare 는 머리만 더 뺀다 */
+  eq('  준비 줄 밑 서류 목록은 머리가 없고, 신청 준비 시트의 목록은 머리가 있다 · 둘 다 서류 이름이 그대로 보인다',
+    [/<h4>/.test(cert(sch, { bare: true })), /<h4>증명서류 체크리스트<\/h4>/.test(cert(sch)), ['학업지원 신청서', '재학증명서'].every((d) => cert(sch, { bare: true }).includes(d) && cert(sch).includes(d))], [false, true, true]);
 }
 
 /* 2026-08-20 — 자격 절을 어디서 끊나. 개발자가 "본문에 다 써 있는데 못 읽는 것 같다"고
@@ -2191,7 +2312,9 @@ console.log('\n■ 장학금 판정 자동화 · 범위 승격 (2026-09-30)');
   const rmSrc = readText(new URL('collector/registered-merge.mjs', root));
   eq('  승격은 로봇 등록·교외·사람 미지정·마감 전 등록분만 (아니면 hold)', /const promotable = promotableOn\(twin, TODAY\)/.test(ar) && /it\.auto && it\.type === '교외' && !\/\^관리자\/\.test\(it\.scopeFrom/.test(rmSrc) && /openOn\(it, today\)/.test(rmSrc), true);
   const sp = readText(new URL('collector/scope-promote.mjs', root));
-  eq('  범위 승격 로봇도 전국 등록분이 흡수한다(isNationalAbsorber) · 여러 학교만 받는 공고는 그 학교가 목록에 있을 때만', /export function isNationalAbsorber\(it, school\)/.test(sp) && /absorbsOn\(it, school, TODAY\)/.test(sp) && /absorbed/.test(sp) && /domainMatches\(/.test(sp) && /schoolsAny\.some/.test(rmSrc) && /schoolsAny/.test(ar) && /split\('\|'\)\[0\] === n\.school/.test(ar), true);
+  /* 2026-11-23 — 짝짓기(흡수)는 registered-merge.mjs mergeSamePrograms, 학교 창구 판정(학교 이메일 포함)은 kind-evidence.mjs schoolWindowEvidence 로 옮겼다 — 표본은 아래 「범위 승격 — 학교 창구 …」 절 */
+  const keSrc = readText(new URL('collector/kind-evidence.mjs', root));
+  eq('  범위 승격 로봇도 전국 등록분이 흡수한다(isNationalAbsorber) · 여러 학교만 받는 공고는 그 학교가 목록에 있을 때만', /export function isNationalAbsorber\(it, school\)/.test(sp) && /absorbsOn\(it, school, TODAY\)/.test(sp) && /mergeSamePrograms\(items, TODAY, sameProgram/.test(sp) && /r\.absorbed/.test(rmSrc) && /schoolWindowEvidence\(\{/.test(sp) && /domainMatches\(ed, x\.domain\)/.test(keSrc) && /schoolsAny\.some/.test(rmSrc) && /schoolsAny/.test(ar) && /split\('\|'\)\[0\] === n\.school/.test(ar), true);
   /* 리뷰 3차 — 리포트 파일은 부르는 쪽이 준다(브라우저 수집은 browser-report.md 만 커밋한다) */
   for (const f of ['collector/scope-promote.mjs', 'collector/kind-classify.mjs', 'collector/portal-candidates.mjs']) {
     eq(`  ${f} 가 리포트 파일 이름을 인자로 받는다`, /process\.argv\.slice\(2\)\.find/.test(readText(new URL(f, root))), true);
@@ -2225,6 +2348,159 @@ console.log('\n■ 장학금 판정 자동화 · 범위 승격 (2026-09-30)');
   eq('학교 씨앗은 근거(evidence)와 함께 적혀 있고 find-boards 가 읽는다', seeds.seeds.every((x) => x.home && x.evidence) && /school-board-seeds\.json/.test(readText(new URL('collector/find-boards.mjs', root))), true);
   eq('  씨앗은 schools.json 에 자동으로 넣지 않는다', /schoolsCfg\.schools[^\n]*boardUrl\s*=/.test(readText(new URL('collector/find-boards.mjs', root))), false);
   eq('정문 사진 도구가 서비스 학교 전부를 이름 규칙(noticeFileKey)으로 만든다', /ME\.SERVED_SCHOOLS/.test(readText(new URL('tools/fetch-gate-photos.mjs', root))) && /ME\.noticeFileKey\(name\)/.test(readText(new URL('tools/fetch-gate-photos.mjs', root))), true);
+}
+
+console.log('\n■ 범위 승격 — 학교 창구 · 겹친 괄호 · 국가근로 · 소급 (2026-11-23)');
+{
+  /* 왜 있나 — 2026-11-22 지도 시안 작업 중 검토에서 드러난 셋(원문을 열어 확인):
+     ① 홍익 「신용카드수수료장학금」 이 전국이 됐다 — 맨 「등기우편」 을 '재단에 직접 제출'로 셌는데, 받는 곳은 「* 우편제출 : … 홍익대학교 학생회관 2층 학생처 장학팀」.
+        같은 꼴: 외대 송화재단(「5. 제출처 및 문의처」 ↵ 학교 주소 · 장학팀) · 학교 추천 — 세종대 국가이공계(「추천대상자」 · 열린 채 44개교에 보였다) · 성균관대 성암육영회
+     ② 과기대 「국가근로장학생 교체 선발모집_(주)아이티희망나눔」 — 회사 메일(naver.com)이라 '학교 밖 접수'로 전국. 국가근로는 소속 대학이 뽑는다
+     ③ 통영시 저소득 대학생 장학금이 둘 — 과기대 제목의 겹친 괄호 `(~11/23(월)까지)` 를 사업 열쇠가 `…까지)` 로 남겨 연세대 전국 등록분과 갈라졌다
+     그리고 예전 규칙으로 풀린 것은 그대로 남는다(승격 로봇은 풀기만 했다) → 매 실행 지금 규칙으로 다시 본다(⓪ 소급 · revertTarget).
+     🔴 표본만 잰다(실데이터 단정 금지) — 본문은 실제 원문을 줄인 것. 끝에서 진짜 scope-promote.mjs 를 사본 저장소에서 돌린다(불러오는 순간 실행되는 파일). */
+  const root = new URL('../', import.meta.url);
+  const KE = await import(new URL('collector/kind-evidence.mjs', root));
+  const RM = await import(new URL('collector/registered-merge.mjs', root));
+  const ER = createRequire(import.meta.url)('../verify/entry-rules.cjs');
+  const hongik = ['2026-2학기 신용카드수수료장학금 신청 안내',
+    '3. 장학금액 : 수업료 60% 이내 차등지급 (단, 수업료 범위 내에서 교내장학금 간 이중수혜 허용)',
+    '5. 접수방법 : 방문 또는 등기우편 제출',
+    '* 우편제출 : 04066 서울 마포구 와우산로 94(상수동) 홍익대학교 학생회관 2층 학생처 장학팀',
+    '6. 수혜자 선정 및 발표 : 소정의 절차에 의한 심사 후, 개별 통지'].join('\n');
+  const songhwa = ['4. 제출기한 : 2026. 10. 2( 금 ) ~ 2026. 10. 13( 화 ) 15:00', '5. 제출처 및 문의처',
+    '경기도 용인시 처인구 모현읍 외대로 81 한국외국어대학교 학생회관 108 호 학생지원 . 장학팀', '- 031-330-4034', '- 등기우편 접수 및 방문접수'].join('\n');
+  const tongyeong = ['5. 신청방법: 방문 또는 우편 신청', '2) 우편: 등기우편을 원칙으로 하며, 신청 마감일 소인 분까지 인정',
+    '※ 방문 및 우편물 제출처: 통영시 평생교육과 평생학습팀', '[경남 통영시 무전3길 29(무전동), 평생교육과(통영시립도서관 4층) 우편번호 53035]'].join('\n');
+  const geochang = '5) 접수처: 거창군 읍면행정복지센터 방문(가족 또는 학생) 또는 우편접수(등기우편 원칙)';
+  const seonwon = ['4. 접수방법 : 방문 및 우편 접수 (전화: 051-996-3636, 팩스: 051-463-8124)', '- 부산광역시 중구 충장대로9번길66(한국선원복지고용센터 복지지원팀)'].join('\n');
+  const eunpyeong = ['2. 신청방법: 등기우편, 방문접수', '3. 신청서식: www.epjh.or.kr 재단 홈페이지 참조'].join('\n');
+  const sejong = ['■ 신청방법', '① 학생지원과 성적증명서 제출 : 2026. 11. 25 일 ( 수 ) 오후 5 시까지 기한엄수',
+    '② 학생지원과 추천대상자 확정 후 , 개별 연락 : 2026. 11. 26 일 (목 ) 오후중 개별 연락예정',
+    '③ 추천대상자 한국장학재단 온라인 신청 : 2026. 11. 27 일 ( 금 ) 오후 6 시까지 기한엄수'].join('\n');
+  const k = (title, text, school = '홍익대학교') => KE.classifyKind({ title, school, text, tokens: [], domain: 'hongik.ac.kr', own: [] });
+  /* ① 받는 곳 */
+  eq('① 우편·방문으로 받는 곳이 학교 창구(학생처 장학팀)면 맨 「등기우편」 은 재단 쪽 증거가 아니다 — 홍익 신용카드수수료장학 (national 거짓)',
+    [k('[장학팀] 2026학년도 2학기 신용카드수수료장학금 신청 안내', hongik).national, !!KE.schoolMailDest(hongik, '홍익대학교')], [false, true]);
+  eq('  받는 곳 표식만 있는 줄이면 다음 줄을 읽는다 — 외대 송화재단 「5. 제출처 및 문의처」 ↵ 학교 주소 · 장학팀',
+    [!!KE.schoolMailDest(songhwa, '한국외국어대학교'), k('(글로벌)(교외) 2026-2학기 송화재단 장학생 모집 공고(~10/13)', songhwa, '한국외국어대학교').national], [true, false]);
+  eq('  받는 곳이 시·군·센터면 그대로 재단 쪽 증거다 — 통영시 평생교육과 · 거창군 읍면행정복지센터 · 선원복지고용센터 · 받는 곳 없는 은평구(재단 홈페이지)',
+    [tongyeong, geochang, seonwon, eunpyeong].map((t) => [KE.schoolMailDest(t, '연세대학교'), k('2026 표본 장학생 선발 안내', t, '연세대학교').national]),
+    [[null, true], [null, true], [null, true], [null, true]]);
+  eq('  「문의」 뒤는 받는 곳이 아니고 · 받는 곳에 바깥 기관 낱말이 있으면 학교 창구가 아니다',
+    [KE.schoolMailDest('제출처: 표본장학재단 사무국 (문의: 학생처 장학팀 02-000-0000)', '가대학교'), KE.schoolMailDest('접수처: 표본재단 장학팀', '가대학교'),
+      KE.schoolMailDest('제출처: 서울 표본로 12 행복빌딩 3층 (문의: 학생처 장학팀 02-000-0000)', '가대학교')], [null, null, null]);
+  /* ② 학교 창구 증거 한 곳 */
+  const win = (title, text, x = {}) => KE.schoolWindowEvidence({ title, text, school: '가대학교', domain: 'ga.ac.kr', ...x });
+  eq('② 학교 창구 증거(schoolWindowEvidence) — 받는 곳 · 학교 추천(세종대 「추천대상자」 · 성암 「학교 추천자로」) · 국가근로 · 「장학팀에 제출」 · 포털 · 학교 메일',
+    [win('표본 장학', hongik, { school: '홍익대학교' }), win('2026-2 국가이공계 일시지원 장학생 선발 안내', sejong), win('2026년 성암육영회 장학생 선발안내', '※ 학교 추천자로 선발되었어도 최종 장학생으로 선정되지 않을 수 있음'),
+      win('2026-2학기 국가근로장학생 교체 선발모집_(주)아이티희망나눔', '7. 지원서 제출처 : rakimi718@naver.com (지원서 및 근로가능시간표 이메일로 제출)'),
+      win('표본 장학', '신청서는 장학팀에 제출'), win('표본 장학', '', { applyPortal: 'KLAS' }), win('표본 장학', '', { applyEmail: 'jang@ga.ac.kr' })].map((r) => (r || '').split(' ')[0]),
+    ['받는', '학교', '학교', '제목', '접수처', '포털', '접수']);
+  eq('  아니다 — 지도교수 추천서 · 「대학 추천 없이」 · 고등학교 추천 · 국세청 근로장려 · 재단 메일 · 통영시 받는 곳',
+    [win('2026년도 동진장학연구재단 장학생 선발 안내', '서식3 지도교수 추천서.hwp\n* 신청방법: 이메일 접수(admin@djfoundation.or.kr)'),
+      win('표본재단 장학생', '※ 대학 추천 없이 개인이 재단 홈페이지에서 직접 신청'), win('표본재단 장학생', '고등학교 추천을 받은 신입생'),
+      win('2026 국세청 근로 · 자녀 장려 장학생 선발 안내', ''), win('표본 장학', '', { applyEmail: 'a@foundation.or.kr' }), win('2026년도 통영시 저소득 대학생 장학금 지원 대상자 선발 안내', tongyeong)],
+    [null, null, null, null, null, null]);
+  /* 리뷰 2026-11-23 — 본문에 딸려 온 남의 글 제목(건국대 「[학교추천][교외]…」 꼴)은 학교 추천 증거가 아니다 · 부정은 몇 낱말 뒤에 와도 부정 · 「접수 처리」 는 받는 곳이 아니다 */
+  eq('  아니다 — 본문 끝 남의 글 제목 「[학교추천][교외]…」 · 「학교 추천을 받을 필요 없이」 · 「접수 처리 결과는 학생처 장학팀에서 안내」',
+    [win('2026년도 표본재단 장학생 선발 안내', '신청: 재단 홈페이지에서 신청\n[학교추천][교외][등록금] 2026학년도 2학기 송화재단 장학생 추천 선발 안내\n2026 표본 장학생 추천 선발 안내'),
+      win('표본재단 장학생', '※ 학교 추천을 받을 필요 없이 개인이 신청'), KE.schoolMailDest('접수 처리 결과는 학생처 장학팀에서 안내', '가대학교')],
+    [null, null, null]);
+  /* 2026-11-24 — [교외] 제목도 전국 근거를 담는다(예전엔 표식 하나로 돌아가 승격이 영영 안 됐다) · 자격이 「우리대학 … 재학생」 이면 메일이 학교 밖이어도 그 학교 것 */
+  {
+    const off = k('[학부-교외장학] 2026학년도 (재)청로장학재단 제7기 장학생 선발 안내', '8. 접수처 : 이메일 접수', '인하대학교');
+    const offMail = KE.classifyKind({ title: '[교외] 보림선원 서울선원 장학생 선발 안내', school: '서강대학교', applyEmail: 'borimseon@gmail.com', domain: 'sogang.ac.kr', tokens: [], own: [] });
+    eq('  [교외] 표식 공고도 학교 밖 접수 메일을 근거에 담는다 (청로장학재단·보림선원 · 범위 승격이 읽는 「학교 밖」 근거)',
+      [offMail.kind, offMail.evidence.some((e) => /학교 밖/.test(e)), offMail.national, off.kind], ['교외', true, true, '교외']);
+    eq('  이 학교 학생만 받는 공고 — 「우리대학 3·4 학년 학부 재학생」(시립대 언론인회) · 「본교 재학생」 · 「본교생」 · 아니다: 「대한민국 소재 학교에 재학 중인 학생」 · 「본교 장학금 규정」',
+      [win('[교외] 제9기 서울시립대 언론인회 장학생 선발', '마 . 신청자격 : 우리대학 3·4 학년 학부 재학생 ( 졸업예정자 가능 )', { applyEmail: 'chil8811@naver.com' }), win('표본 장학', '지원자격: 본교 재학생 중 성적 우수자'), win('표본 장학', '본교생에 한함'),
+        win('표본재단 장학', '4) 국내 학교 재학 : 대한민국 소재 학교에 재학 중인 학생'), win('표본재단 장학', '본교 장학금 지급 규정에 따른다'), win('표본재단 일본교환학생 장학', '일본교환학생 선발')].map((r) => (r || '').split(' 「')[0]),
+      ['이 학교 학생만', '이 학교 학생만', '이 학교 학생만', '', '', '']);
+  }
+  eq('  이 공고 제목의 「[학교추천]」 은 그대로 학교 추천이다', !!win('[학교추천][교외][등록금] 2026학년도 2학기 송화재단 장학생 추천 선발 안내', ''), true);
+  eq('  세종대 국가이공계는 「재단 온라인 신청」 으로 national 이지만 학교 추천이라 풀지 않는다 (판정기 national 은 그대로 · 거부는 창구 증거가 한다)',
+    [k('2026-2 국가이공계 일시지원 장학생 선발 안내', sejong, '세종대학교').national, !!win('2026-2 국가이공계 일시지원 장학생 선발 안내', sejong)], [true, true]);
+  /* ③ 겹친 괄호 */
+  eq('③ 사업 열쇠가 겹친 괄호를 안쪽부터 벗긴다 — 과기대 「(홍보) …선발 안내(~11/23(월)까지)」 = 연세대 「2026년도 … 선발 안내」',
+    [ER.sameProgram('(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(~11/23(월)까지)', '2026년도 통영시 저소득 대학생 장학금 지원 대상자 선발 안내'),
+      ER.programKey('(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(~11/23(월)까지)')], [true, '통영시저소득대학생장학금']);
+  eq('  닫히지 않은 꼬리(70자에서 잘린 이름)는 끝까지 뗀다 · 남기는 괄호(이름의 일부)를 감싼 바깥 괄호는 바깥 글자로 판정',
+    [ER.programKey('[교외][등록금] 2026학년도 2학기 표본재단 인재장학생 선발 안내(10. 1.(목) 09:00 ~ 10. 20.(화) 23:59') === ER.programKey('2026학년도 2학기 표본재단 인재장학생 선발 안내'),
+      ER.dropParens('우정장학(가계곤란) 신청(~9/17(수))', (i) => /\d|접수/.test(i))], [true, '우정장학(가계곤란) 신청']);
+  /* ④ 짝짓기 — 전국 등록분이 뒤에 있어도 */
+  const T = '2026-11-23';
+  const cand = (id, school, name, extra = {}) => ({ id, name, auto: true, type: '교외', eligibility: { selective: true, schoolOnly: school }, deadline: '2026-11-30', sourceUrl: `https://${id}.example.ac.kr/1`, ...extra });
+  const nat = (id, name, extra = {}) => ({ id, name, auto: true, type: '교외', eligibility: { selective: true }, deadline: '2026-11-30', sourceUrl: `https://${id}.example.ac.kr/1`, ...extra });
+  const X = '(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(~11/23(월)까지)';
+  const N = '2026년도 통영시 저소득 대학생 장학금 지원 대상자 선발 안내';
+  const run = (items) => { const out = RM.mergeSamePrograms(items, T, ER.sameProgram); return [items.map((i) => i.id), out.map((o) => (o.promoted ? 'promoted' : 'absorbed')), (items[0].alsoPostedAt || []).map((a) => a.id)]; };
+  eq('④ 짝짓기(mergeSamePrograms) — 🔴 학교 한정이 앞·전국이 뒤여도 흡수한다(예전 고리는 건너뛰었다) · 전국이 앞이어도 · 둘 다 학교 한정이면 승격',
+    [run([cand('a', '서울과학기술대학교', X), nat('n', N)]), run([nat('n', N), cand('a', '서울과학기술대학교', X)]), run([cand('a', '가대학교', X), cand('b', '나대학교', N)])],
+    [[['n'], ['absorbed'], ['a']], [['n'], ['absorbed'], ['a']], [['a'], ['promoted'], ['b']]]);
+  eq('  합치지 않는다 — 같은 학교끼리 · 마감 지난 학교 한정 · 사람이 범위를 정한 전국 · 다른 사업',
+    [run([cand('a', '가대학교', X), cand('b', '가대학교', N)])[0], run([cand('a', '가대학교', X, { deadline: '2026-11-01' }), nat('n', N)])[0],
+      run([cand('a', '가대학교', X), nat('n', N, { scopeFrom: '관리자 2026-11-20' })])[0], run([cand('a', '가대학교', X), nat('n', '2026년도 거창군 지역출신 대학생 등록금 지원 신청 안내')])[0]],
+    [['a', 'b'], ['a', 'n'], ['a', 'n'], ['a', 'n']]);
+  eq('  🔴 ⓪ 이 학교 창구로 되돌린 것은 합치기로도 다시 넓히지 않는다(promotableOn 거짓 · 리뷰)',
+    [RM.promotableOn(cand('a', '가대학교', X, { scopeFrom: '로봇 2026-11-23 · 원문 재판정으로 학교 한정 — 학교 추천 「추천대상자」 (전국으로 풀었던 근거: x)' }), T),
+      run([cand('a', '가대학교', X, { scopeFrom: '로봇 2026-11-23 · 원문 재판정으로 학교 한정 — x' }), cand('b', '나대학교', N)])[0]], [false, ['a', 'b']]);
+  /* ⑤ 소급 대상 */
+  const ev = (extra = {}) => ({ auto: true, eligibility: { selective: true }, scopeFrom: '로봇 2026-11-13 · 원문 증거로 전국 — 본문 「등기우편」 (게시: 홍익대학교)', ...extra });
+  eq('⑤ 소급 대상(revertTarget) — 원문 증거로 푼 로봇 등록분의 게시 학교(·캠퍼스) · 흡수했거나 학교 한정이거나 사람이 정했거나 합쳐서 푼 것은 아니다',
+    [RM.revertTarget(ev()), RM.revertTarget(ev({ scopeFrom: '로봇 2026-11-08 · 원문 증거로 전국 — 접수 이메일 도메인 naver.com (학교 밖) (게시: 가대학교 · 서울캠퍼스)' })),
+      RM.revertTarget(ev({ alsoPostedAt: [{ school: '나대학교' }] })), RM.revertTarget(ev({ eligibility: { schoolOnly: '홍익대학교' } })), RM.revertTarget(ev({ scopeFrom: '관리자 2026-11-20' })),
+      RM.revertTarget(ev({ scopeFrom: '다른 학교 게시판에도 같은 사업(자동 승격) — 나대학교 게시판 https://x' })), RM.revertTarget(ev({ auto: false }))],
+    [{ school: '홍익대학교', campus: null }, { school: '가대학교', campus: '서울캠퍼스' }, null, null, null, null, null]);
+  /* ⑥ 진짜 승격 로봇 — 사본 저장소에서(불러오는 순간 실행되는 파일이라 import 하지 않는다) */
+  const { sandbox } = await import(new URL('./health-gates/bodies.mjs', import.meta.url));
+  const sb = sandbox(root, 'hdj-scope-promote-');
+  try {
+    sb.write('verify/entry-rules.cjs', readText(new URL('verify/entry-rules.cjs', root)));
+    sb.write('collector/schools.json', { schools: ['가대학교', '나대학교', '다대학교'].map((s, i) => ({ school: s, boardUrl: `https://${['ga', 'na', 'da'][i]}.example.ac.kr/bbs/list.do` })) });
+    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const shift = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
+    const U = (h, n) => `https://${h}.example.ac.kr/bbs/view.do?seq=${n}`;
+    const it = (id, h, n, name, extra = {}) => ({ id, name, type: '교외', auto: true, deadline: shift(10), sourceUrl: U(h, n), eligibility: { selective: true }, ...extra });
+    const items = [
+      it('rev', 'ga', 1, '[장학팀] 2026학년도 2학기 표본수수료장학금 신청 안내', { scopeFrom: '로봇 2026-11-13 · 원문 증거로 전국 — 본문 「등기우편」 (게시: 가대학교)' }),
+      it('rev-closed', 'ga', 9, '(글로벌)(교외) 2026-2학기 표본재단 장학생 모집 공고', { deadline: shift(-20), scopeFrom: '로봇 2026-10-02 · 원문 증거로 전국 — 본문 「등기우편」 (게시: 가대학교)' }),
+      it('keepnat', 'na', 2, '2026년도 표본시 저소득 대학생 장학금 선발 안내', { scopeFrom: '로봇 2026-10-28 · 원문 증거로 전국 — 본문 「등기우편」 (게시: 나대학교)' }),
+      it('cand-mail', 'da', 3, '2026학년도 2학기 표본가계곤란장학금 신청 안내', { eligibility: { selective: true, schoolOnly: '다대학교' } }),
+      it('cand-work', 'da', 4, '2026-2학기 국가근로장학생 교체 선발모집_(주)표본나눔', { eligibility: { selective: true, schoolOnly: '다대학교' }, applyEmail: 'sample@naver.com', applyEmailSource: '7. 지원서 제출처 : sample@naver.com' }),
+      it('cand-rec', 'da', 10, '2026-2 표본이공계 일시지원 장학생 선발 안내', { eligibility: { selective: true, schoolOnly: '다대학교' } }),
+      it('cand-out', 'da', 5, '2026년도 표본군장학회 지역출신 대학생 등록금 지원 신청 안내', { eligibility: { selective: true, schoolOnly: '다대학교' } }),
+      it('twin-a', 'ga', 6, '(홍보) 표본구 저소득 대학생 장학금 지원대상자 선발 안내(~11/30(월)까지)', { eligibility: { selective: true, schoolOnly: '가대학교' } }),
+      it('twin-n', 'ra', 7, '2026년도 표본구 저소득 대학생 장학금 지원 대상자 선발 안내', { scopeFrom: '같은 사업이 나대학교 게시판에도 올라옴(자동) — 나대학교 게시판 https://na.example.ac.kr/x', alsoPostedAt: [{ school: '나대학교', url: U('na', 70), id: 'x' }] }),
+      it('human', 'ga', 8, '[장학팀] 2026학년도 2학기 표본사람장학금 신청 안내', { scopeFrom: '관리자 2026-11-20' }),
+      it('off-out', 'da', 11, '[학부-교외장학] 2026학년도 (재)표본장학재단 제7기 장학생 선발 안내', { eligibility: { selective: true, schoolOnly: '다대학교' }, applyEmail: 'apply@pyobon.org', applyEmailSource: '8. 접수처 : 이메일 접수 (apply@pyobon.org)' }),
+      it('off-own', 'da', 12, '[교외] 제9기 다대학교 언론인회 장학생 선발', { eligibility: { selective: true, schoolOnly: '다대학교' }, applyEmail: 'chief@naver.com', applyEmailSource: '* 제출처 이메일 주소 : chief@naver.com' }),
+    ];
+    sb.write('data/registered.json', { updatedAt: today, items });
+    const schoolMail = (s) => ['5. 접수방법 : 방문 또는 등기우편 제출', `* 우편제출 : 04066 서울 표본구 표본로 94 ${s} 학생회관 2층 학생처 장학팀`].join('\n');
+    sb.write('collector/extracted/notices-text.json', [
+      [U('ga', 1), schoolMail('가대학교')], [U('ga', 9), ['5. 제출처 및 문의처', '경기도 표본시 표본로 81 가대학교 학생회관 108 호 학생지원 . 장학팀', '- 등기우편 접수 및 방문접수'].join('\n')],
+      [U('na', 2), tongyeong.replace(/통영시/g, '표본시')], [U('da', 3), schoolMail('다대학교')], [U('da', 4), '7. 지원서 제출처 : sample@naver.com (지원서 및 근로가능시간표 이메일로 제출)'],
+      [U('da', 10), sejong], [U('da', 11), '4) 국내 학교 재학 : 대한민국 소재 학교에 재학 중인 학생\n8. 접수처 : 이메일 접수 (apply@pyobon.org)'],
+      [U('da', 12), '마 . 신청자격 : 우리대학 3·4 학년 학부 재학생\n* 제출처 이메일 주소 : chief@naver.com'], [U('da', 5), '5) 접수처: 표본군 읍면행정복지센터 방문(가족 또는 학생) 또는 우편접수(등기우편 원칙)'], [U('ga', 8), schoolMail('가대학교')],
+    ].map(([url, text]) => ({ url, title: '', school: '', text })));
+    const r = sb.run('collector/scope-promote.mjs', [], {}, 60000);
+    const reg = sb.json('data/registered.json') || { items: [] };
+    const at = (id) => reg.items.find((x) => x.id === id);
+    const sc = (id) => (at(id) ? ((at(id).eligibility || {}).schoolOnly || '전국') : '없음');
+    eq('⑥ [승격 로봇 실행] 끝까지 돈다', [r.status, r.status ? r.out.slice(-400) : ''], [0, '']);
+    eq('  [승격 로봇 실행] 🔴 ⓪ 소급 — 학교 창구로 받는데 전국으로 풀렸던 것은 게시 학교로 되돌린다(마감 지난 것도 · 좁히는 쪽) · 재단 쪽 받는 곳은 전국 그대로 · 사람이 정한 것은 그대로',
+      [sc('rev'), /^로봇 \S+ · 원문 재판정으로 학교 한정 — 받는 곳 「/.test((at('rev') || {}).scopeFrom || ''), sc('rev-closed'), sc('keepnat'), sc('human'), (at('human') || {}).scopeFrom],
+      ['가대학교', true, '가대학교', '전국', '전국', '관리자 2026-11-20']);
+    eq('  [승격 로봇 실행] 🔴 ①② 학교 창구(받는 곳 장학팀 · 국가근로 · 학교 추천)는 풀지 않는다 · 시·군 받는 곳은 풀고 게시 학교를 표식에 남긴다',
+      [sc('cand-mail'), sc('cand-work'), sc('cand-rec'), sc('cand-out'), /원문 증거로 전국 — 본문 「우편접수」 \(게시: 다대학교\)$/.test((at('cand-out') || {}).scopeFrom || '')],
+      ['다대학교', '다대학교', '다대학교', '전국', true]);
+    eq('  [승격 로봇 실행] 🔴 [교외] 제목도 학교 밖 메일이면 풀고 · 자격이 「우리대학 … 재학생」 이면 메일이 학교 밖이어도 그대로 (2026-11-24)',
+      [sc('off-out'), /접수 이메일 도메인 pyobon\.org \(학교 밖\) \(게시: 다대학교\)$/.test((at('off-out') || {}).scopeFrom || ''), sc('off-own')], ['전국', true, '다대학교']);
+    eq('  [승격 로봇 실행] 🔴 ③ 겹친 괄호 제목의 학교 한정 글이 뒤에 있는 전국 등록분에 흡수된다',
+      [sc('twin-a'), ((at('twin-n') || {}).alsoPostedAt || []).map((a) => a.id)], ['없음', ['x', 'twin-a']]);
+    eq('  [승격 로봇 실행] 로그에 되돌린 숫자', /scope-promote: \d+ promoted, 1 absorbed, 2 reverted/.test(r.out), true);
+  } finally { sb.done(); }
 }
 
 console.log('\n■ 대외활동·공모전 (2026-09-25 · 노션 UI-34)');
@@ -2263,9 +2539,10 @@ console.log('\n■ 대외활동·공모전 (2026-09-25 · 노션 UI-34)');
     /* 2026-10-01 — 공공 API 글만 seenAt(API 가 마지막으로 준 날)으로 잰다 · 게시판 글은 그대로 foundAt (「공공 API 로봇」 I3) */
     /* 2026-10-05 — 그 날짜(seenAt || foundAt)는 open-api-map.mjs actKeepDate 한 곳 · 상한도 같은 날짜로 고른다(capActivities · 점검 api-11) */
     /acts\.items = acts\.items\.filter\(\(n\) => \(actKeepDate\(n\) \|\| '9999'\) >= cutoff\)/.test(cm)
-    && /acts\.items = dedupeNotices\(acts\.items\)/.test(cm)
+    /* 2026-11-25 — 중복 정리는 같은 함수(dedupeNotices)를 숨김 표시 지키기로 감싸 부르고(act-card dedupeActivities), 상한은 「학생에게 보이는 글만」 세도록 판정을 함께 넘긴다(대외활동 유료 관문 ⑤ 절이 잰다) */
+    && /acts\.items = dedupeActivities\(acts\.items, dedupeNotices, /.test(cm)   // 2026-11-26 — 「보이는가」 판정도 함께 넘긴다(⑤ 절이 잰다)
     && /dropUnserved\(acts\.items\.filter\(\(n\) => n\.school\)\)/.test(cm)
-    && /acts\.items = capActivities\(acts\.items, ACT_CAP\)/.test(cm), true);
+    && /acts\.items = capActivities\(acts\.items, ACT_CAP, /.test(cm), true);
   /* 🔴 블록 안에서 끝나야 한다 — 예전 [\s\S]*?continue; 는 파일 어디의 continue 에나 맞아 관문이 빈 채였다(2026-10-01 수리 · 코드는 return 으로 게시판을 마친다) */
   eq('전용 게시판은 장학 피드에 담지 않는다 (actResults 에 담고 return)', /if \(isAct\) \{\s*actResults\.push\(\{\s*name,[\s\S]{0,400}?items: freshA,\s*\}\);\s*return;/.test(cm), true);
   const strip = (t) => t.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
@@ -3144,8 +3421,21 @@ console.log('\n■ 교내 소식 썸네일 (2026-10-03 개발자 지시 "실제 
     eq('  잠깐의 실패(받기 실패·5xx·429)와 후보를 다 못 연 것은 \'없음\'으로 굳히지 않고 다시 본다 · QR·같은 파일은 건너뛴다', /if \(transient\) return \{ err:/.test(rr) && /if \(leftOver\) return \{ err:/.test(rr) && /transient: res\.status >= 500 \|\| res\.status === 429/.test(rr) && /catch \(e\) \{ transient = true;/.test(rr) && /if \(out\.qr\)/.test(rr) && /if \(out\.textPage\)/.test(rr) && /if \(!T\.pageHasTitle\(text, n\.title\)\) \{[\s\S]{0,700}?return \{ err: `글 화면에 그 글의 제목이 없음/.test(rr) && /if \(e\.file && \(e\.v \|\| 1\) < RULES_V\) delete ledger\.posts\[k\];/.test(rr) && /T\.isCommonFile\(ledger, n\.school, rel\)/.test(rr) && /const twins = T\.fileTwins\(/.test(rr), true);
   }
   eq('  글 화면에 그 글의 제목이 있어야 한다 (서버 오류 화면 그림이 썸네일이 됐다) · 앞 번호·꼬리표 차이는 견딘다 · 짧은 제목은 대조하지 않는다',
-    [TH.pageHasTitle('<h3>2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내</h3>', '9 2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내'), TH.pageHasTitle('<body><img src="/error_kor.png"><p>서버 에러 발생</p></body>', '2026 공릉동 소상공인 스탬프 투어 안내'), TH.pageHasTitle(JSON.stringify({ title: '기숙사 입사 안내 모집', body: '<p>본문</p>' }), '기숙사 입사 안내 모집'), TH.pageHasTitle('', '휴강'), TH.pageHasTitle('<td>기숙사 입사 안내</td>', '12 기숙사 입사 안내')],
-    [true, false, true, true, true]);
+    [TH.pageHasTitle('<h3>2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내</h3>', '9 2026학년도 2학기 중간시험 실시 및 부정행위자 처리 기준 안내'), TH.pageHasTitle('<body><img src="/error_kor.png"><p>서버 에러 발생</p></body>', '2026 공릉동 소상공인 스탬프 투어 안내'), TH.pageHasTitle(JSON.stringify({ title: '기숙사 입사 안내 모집', body: '<p>본문</p>' }), '기숙사 입사 안내 모집'), TH.pageHasTitle('', '휴강'), TH.pageHasTitle('<td>기숙사 입사 안내</td>', '12 기숙사 입사 안내'),
+      /* 🔴 제목 속 꺾쇠(「<HUFS 사회봉사단>」)는 글자다 — 꼬리표로 보고 지우면 화면의 제목(&lt;HUFS 사회봉사단&gt;)과 어긋나 진짜 글 화면을 오류 화면으로 봤다(2026-12-02 한국외대 실측) */
+      TH.pageHasTitle('<h2 class="view-title">2026학년도 동계방학 &lt;HUFS 사회봉사단&gt; 참가자 모집</h2>', '2026학년도 동계방학 <HUFS 사회봉사단> 참가자 모집'),
+      /* 예전 판 대조도 남긴다(리뷰 12-02) — JSON 글 화면은 꺾쇠를 그대로 두어 화면 쪽에서도 걷히고 · 「<공지>」 같은 목록 머리는 글 화면에 없다 */
+      TH.pageHasTitle(JSON.stringify({ title: '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내', body: '<p>본문</p>' }), '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내'),
+      TH.pageHasTitle('<h3>2026학년도 겨울 계절학기 수강 신청 안내</h3>', '<공지> 2026학년도 겨울 계절학기 수강 신청 안내')],
+    [true, false, true, true, true, true, true, true]);
+  {
+    const L = { posts: { a: { at: '2026-11-20', err: '글 화면에 그 글의 제목이 없음', tries: 3 }, b: { at: '2026-11-20', err: '글 HTTP 503', tries: 3 }, c: { at: '2026-11-20', file: 'x' } } };
+    const n1 = TH.retryTitleMisses(L); const n2 = TH.retryTitleMisses(L);
+    eq('  제목 대조 판이 오르면 「제목이 없음」으로 멈춘 글만 한 번 다시 본다(장부 맨 위 titleCheckV · 두 번째 부르면 아무것도 안 한다) · 다른 실패·받은 글은 그대로',
+      [n1, n2, L.posts.a.tries, L.posts.b.tries, L.titleCheckV === TH.TITLE_CHECK_V], [1, 0, 0, 3, true]);
+    eq('    소식 사진·요약 로봇이 장부를 읽은 뒤 부른다(안 부르면 고친 대조가 세 번 실패로 멈춘 글에 닿지 않는다 — 리뷰 12-02)',
+      [/T\.retryTitleMisses\(ledger\);/.test(readText(new URL('collector/collect-news-thumbs.mjs', root))), /T\.retryTitleMisses\(ledger\);/.test(readText(new URL('collector/collect-news-desc.mjs', root)))], [true, true]);
+  }
   /* ④ 이번에 열어 볼 글 — 숨김·사진 뺌·이미 받음·없음은 건너뛰고 · 실패는 하루 뒤 · 파일이 사라진 것은 다시 · 새 글부터 학교마다 돌아가며 · 학교당 상한 */
   {
     const it = (school, id, f, x = {}) => ({ title: `${school} 글 ${id}`, url: `https://${id}.ac.kr/v`, school, postId: String(id), foundAt: f, ...x });
@@ -3200,7 +3490,8 @@ console.log('\n■ 교내 소식 썸네일 (2026-10-03 개발자 지시 "실제 
   eq('  썸네일 이름은 줄인 그림 바이트의 해시 (같은 이름에 다른 그림을 쓰지 않는다 — 서비스워커가 그림을 캐시 우선으로 영영 든다)', [TH.thumbName(Buffer.from('a')) === TH.thumbName(Buffer.from('a')), TH.thumbName(Buffer.from('a')) !== TH.thumbName(Buffer.from('b')), TH.isThumbPath(TH.thumbName(Buffer.from('a')))], [true, true, true]);
   /* ⑧ 카드 — 소식만 opts.thumb 로 · 다른 카드(실시간 공고·재단)는 그림을 안 넘긴다 · 못 받으면 그림을 빼는 error 잡이(CSP 가 onerror= 를 막는다) */
   eq('  카드 — 로봇 꼴일 때만 그림 · 소식 카드만 넘긴다 · 못 받은 그림은 빼고 글자 카드로', /const thumb = o\.thumb && NEWS_THUMB_RE\.test\(o\.thumb\) \? o\.thumb : '';/.test(app) && (app.match(/thumb: n\.thumb/g) || []).length === 1
-    && /document\.addEventListener\('error', \(e\) => \{[\s\S]{0,1200}?notice-thumb[\s\S]{0,600}?\}, true\);/.test(app) && /class="notice-thumb" src="\$\{esc\(thumb\)\}" alt="" loading="lazy"/.test(app), true);
+    && /document\.addEventListener\('error', \(e\) => \{[\s\S]{0,2000}?notice-thumb[\s\S]{0,600}?\}, true\);/.test(app)   /* 창 1200 → 2000 (2026-12-02): 같은 잡이 앞머리에 홈 포스터 칸 빼기 가지가 들어왔다 — 재는 것은 그대로(이 잡이가 notice-thumb 을 다룬다) */
+    && /class="notice-thumb" src="\$\{esc\(thumb\)\}" alt="" loading="lazy"/.test(app), true);
   eq('    브라우저 드라이버가 썸네일을 잰다 (띠 사진·학교 사진으로 갈아 끼움·시트 72px·바깥 주소 안 부름)', /⑥ 사진 — 글의 사진/.test(readText(new URL('verify/verify-news.js', root))) && /⑦ 시트 카드 사진/.test(readText(new URL('verify/verify-news.js', root))) && /⑥ 바깥 주소로 그림을 부르지 않았다/.test(readText(new URL('verify/verify-news.js', root))), true);
   /* ⑨ 워크플로 — 수집 다음·감사 앞 보강 단계 · sharp 설치를 삼키지 않는다 · 장부 되돌리기를 따로 · 저장 */
   const wf = readText(new URL('.github/workflows/collect-news.yml', root));
@@ -3545,6 +3836,20 @@ console.log('\n■ 교내·교외 분류와 주관 기관 (2026-09-18 개발자 
        '(서울)2026학년도 2학기 서울캠퍼스 학기중 일반 교내·외 국가근로장학생 선발 안내',
        '(다빈치) 2026학년도 다빈치캠퍼스 2학기 학기 중 교내•외근로 국가근로장학생 선발 안내'].map(typeOf),
       ['교외', '교외', '교외']);
+    /* 2026-11-26 — 「교내/교외」·「교내·교외」 도 둘 다라는 뜻이다(한국외대 글로벌캠퍼스 실제 제목 · 교내 칸에 떴다 — verify-explore-sort 가 잡았다).
+       「교내 및 교외 …」 처럼 사이에 낱말이 있으면 그대로 교내(게시판이 앞세운 말 — 아래 줄) */
+    eq('  "교내/교외"·"교내·교외" 도 교내가 아니다',
+      ['[글로벌] 2026학년도 2학기(동계방학) 국가근로 장학생 모집 안내(교내/교외)', '2026 교내·교외 장학금 통합 안내', '교내 / 교외 근로장학생 모집'].map(typeOf),
+      ['교외', '교외', '교외']);
+    /* 리뷰 3차(M1 · 2026-11-26) — 쉼표로 늘어놓은 「(교내, 교외)」 도 둘 다다(가천대 실제 제목 · 실시간 2건 + 정식 등록 1건이 교내였다).
+       반대로 「/」 뒤에 「외」로 시작하는 딴 낱말(「교내/외국인 …」)은 교외라는 뜻이 아니다 — 「/」 는 「교외」 앞에서만 둘 다로 읽는다 */
+    eq('  "(교내, 교외)" 도 교내가 아니다 · "교내/외국인 …" 은 그대로 교내다(「/」 뒤가 「교외」 일 때만 둘 다)',
+      ['[메디컬] 2026-2학기 일반(교내, 교외) 국가근로장학생 2차 추가모집', '2026-2학기 교내/외국인 유학생 장학금 신청 안내'].map(typeOf), ['교외', '교내']);
+    /* 리뷰 4차(M2) — 「외」 뒤에 「국」이 오면 「외국어·외국인」이라는 딴 낱말이다(조선대 정식 등록 「교내 외국어 JUMP 장학생」이 교외로 보였다 · 학교 자체 장학금) ·
+       「교내/외」·「교내 / 외부」 는 둘 다(교외) · 한글 가운뎃점 「ㆍ」(U+318D)도 구분 기호다(「교내ㆍ외」·「교내ㆍ교외」) */
+    eq('  "교내 외국어 …" 는 교내다(「외국」 은 딴 낱말) · "교내/외"·"교내 / 외부"·"교내ㆍ외"·"교내ㆍ교외" 는 둘 다(교외)',
+      ['2026-2학기 교내 외국어 JUMP 장학생 선발 공고', '2026 교내/외 장학금 안내', '교내 / 외부 장학금 안내', '교내ㆍ외 근로장학생 모집', '2026 교내ㆍ교외 장학금 통합 안내'].map(typeOf),
+      ['교내', '교외', '교외', '교외', '교외']);
     /* 🔴 반대쪽 함정 — 대괄호 표식만 보면 게시판이 대괄호 없이 쓰는 **진짜 교내 공고**를 놓친다.
        실측(notices.json 120판): 제목에 `교내` 가 든 31건 중 12건만 잡히고 19건이 교외로 떨어졌다. */
     eq('  대괄호가 없어도 제목이 "교내" 라고 하면 교내다',
@@ -3789,6 +4094,234 @@ console.log('\n■ 접수 기간 한 줄 (2026-09-12)');
     const appNames = Object.keys(new Function(`${(appSrc.match(/const ENTITIES = \{[^\n]+\};/) || ['const ENTITIES = {};'])[0]} return ENTITIES;`)()).filter((k) => !k.startsWith('#'));
     const { HINT_ENT } = await import('../collector/deadline-hint.mjs');
     eq('    앱이 아는 이름 기호를 로봇도 다 푼다', appNames.filter((k) => !(k in HINT_ENT)), []);
+    /* 리뷰 5차(M2·M3) — 로봇의 다른 두 풀이(제목·본문 clean-title decodeEntities · 발췌 extract-excerpts)와 엔진(match-engine decodeEntities)은 앱 표와 대조하는 관문이 없었다 —
+       &emsp; 가 새 본문에 남아 그 뒤 목록 번호를 못 뗐고(「&emsp;1) (필수) …」), 엔진 표에는 앱이 아는 이름 일곱이 빠져 있어 &rArr;·&rarr; 가 아예 안 풀렸다 */
+    const { decodeEntities: ctDecode } = await import('../collector/clean-title.mjs');
+    const { decodeExcerptEntities } = await import('../collector/extract-excerpts.mjs');
+    const ME = createRequire(import.meta.url)('../match-engine.js');   // 이 절 범위에는 엔진이 없다 — 여기서 싣는다
+    /* 「푼다」 = 기호 글자(&이름;)가 남지 않는다 — 제목 풀이는 둥근 따옴표를 곧은 따옴표로 일부러 바꾼다(2026-10-27 · 글자가 앱과 꼭 같을 필요는 없다).
+       교내 소식 설명 풀이(news-desc)도 같이 잰다(리뷰 6차 — 표가 하나 더 있었다) */
+    const { decodeNewsEntities } = await import('../collector/news-desc.mjs');
+    const undecoded = (fn) => (typeof fn === 'function' ? appNames.filter((k) => fn(`가&${k};나`).includes(`&${k};`)) : ['(풀이 함수 없음)']);
+    eq('    앱이 아는 이름 기호를 로봇의 제목·본문 풀이(clean-title) · 발췌 풀이(extract-excerpts) · 소식 설명 풀이(news-desc) · 엔진(decodeEntities)도 다 푼다',
+      [undecoded(ctDecode), undecoded(decodeExcerptEntities), undecoded(decodeNewsEntities), undecoded(ME.decodeEntities)], [[], [], [], []]);
+    /* 🔴 대소문자를 접어 찾으면 이름을 더하는 순간 &rArr;(⇒)가 &rarr;(→)로 풀린다 — 접수 기간 한 줄 풀이(deadline-hint)는 실제로 그랬다(리뷰 6차) · 풀이마다 정확한 이름을 먼저 찾는다 */
+    /* 리뷰 7차 — 소식 설명 풀이는 기호 표의 또 한 벌이었고 범위 밖 숫자 기호(&#99999999;)에서 넘어졌다 → 엔진의 decodeEntities 를 불러 쓴다(베끼지 않는다) */
+    /* 🔴 파일 글자 모양이 아니라 **답**으로 잰다(리뷰 8차 — 낱말 검사는 주석에도 걸려 늘 참이었다) · 앞의 둘은 옛 표가 엔진과 다르게 풀던 글자다(&#0; → 빈 글자 · &#38;lt; → <) */
+    const safeBig = (() => { try { return decodeNewsEntities('가&#99999999;나'); } catch (e) { return `넘어짐: ${e.message}`; } })();
+    eq('    교내 소식 설명 풀이는 엔진의 decodeEntities 와 같은 답을 낸다(제 표를 두지 않는다) · 범위 밖 숫자 기호에서 넘어지지 않는다',
+      [['&#0;', '&#38;lt;', '&#99999999;', '&rArr;&rarr;', '가&nbsp;나&amp;다'].every((x) => decodeNewsEntities(x) === ME.decodeEntities(x)), safeBig], [true, '가&#99999999;나']);
+    const caseOf = (fn) => (typeof fn === 'function' ? fn('&rArr;&rarr;') : '(풀이 함수 없음)');
+    eq('    풀이마다 대소문자를 가린다(&rArr; ⇒ · &rarr; →) — 엔진 · 제목·본문 · 발췌 · 소식 설명 · 접수 기간 한 줄',
+      [caseOf(ME.decodeEntities), caseOf(ctDecode), caseOf(decodeExcerptEntities), caseOf(decodeNewsEntities), H('접수기간: 2026. 9. 1. ~ 9. 30. 포털 &rArr; 신청')],
+      ['⇒→', '⇒→', '⇒→', '⇒→', '접수기간: 2026. 9. 1. ~ 9. 30. 포털 ⇒ 신청']);
+    /* 🔴 학생이 보는 서류 목록을 만드는 함수(doc-list readDocuments — 발췌 로봇·docs-fill·활동 발췌가 쓴다)로 잰다. 리뷰 5차 수리는 아무도 안 쓰는 옛 사본(extractDocuments)을 쟀고,
+       진짜 함수는 줄 앞뒤 빈칸을 **기호를 풀기 전에** 깎아 「&emsp;1) …」 이 「1) …」 로 남았다(저장된 원문엔 &emsp; 가 날것으로 남아 있다 · 고려대 세종 학생복지처 특별장학금 · 리뷰 6차) */
+    const { readDocuments } = await import('../collector/doc-list.mjs');
+    eq('    &emsp; 로 들여 쓴 서류 목록도 번호를 떼고 읽는다(학생이 보는 서류 목록 함수 readDocuments)',
+      readDocuments('3. 제출서류\n&emsp;1) (필수) 학생복지처 특별장학금 학업계획서\n&emsp;2) (해당자) 가계실업자 본인 및 자녀: 고용보험수급자격인정명세서\n4. 문의: 학생복지처').docs,
+      ['(필수) 학생복지처 특별장학금 학업계획서', '(해당자) 가계실업자 본인 및 자녀: 고용보험수급자격인정명세서']);
+    /* 리뷰 7차 — 같은 뿌리: 줄 맨 앞 글자를 보는 판정(※ 곁말 · 긴 • 곁말 · 서류 낱말 없는 - 줄 건너뛰기)이 기호만 풀고 빈칸을 안 깎은 줄을 봐서,
+       「&emsp;&emsp;※ …」 꼴 곁말(고려대 세종 게시판의 실제 꼴)이 서류 한 줄로 떴다 */
+    /* 리뷰 7차 — 글머리 지우개가 번호를 한 겹만 뗐다(「라 . 4. …」·「• 1. …」·「5.1. …」 → 「4.」·「1.」 이 남음 · 한국외대·고려대 세종·동국대 실제 줄) ·
+       여는 괄호 뒤 동그라미 번호는 닫는 괄호가 없어도 떼어 「(②초본이 부·모일 경우) …」 가 「초본이 부·모일 경우) …」 로 괄호가 깨졌다 */
+    eq('    번호는 두 겹까지 뗀다(번호 뒤에 빈칸이 올 때만) · 괄호 안에서 이어지는 동그라미 번호는 떼지 않는다(괄호가 깨지지 않게)',
+      readDocuments('마. 제출서류\n라 . 4. 지원자격의 다 ~ 마항 관련 각종 증빙서류\n• 1. 재학증명서 1부\n(②초본이 부·모일 경우) 가족관계 증명서\n5.1. (재단 양식) 추천서 1부\n바. 문의: 장학팀').docs,
+      ['지원자격의 다 ~ 마항 관련 각종 증빙서류', '재학증명서 1부', '(②초본이 부·모일 경우) 가족관계 증명서', '(재단 양식) 추천서 1부']);
+    /* 리뷰 8차 — 둘째 겹 지우개가 글머리 뒤의 **날짜·범위·참조**까지 지웠다: 「○ 10. 1. 이후 발급분 …」 → 「1. 이후 발급분 …」(10월이 사라져 옛 등본을 낼 수 있다) ·
+       「- ① 또는 ② 해당자 …」 → 「또는 ② …」 · 「• 1) ~ 3) 중 …」 → 「~ 3) 중 …」 — 원문 글자 그대로(원칙 8-1) · 글머리 없이 날짜로 시작하는 줄(「10. 1. 이후 …」)도 날짜를 떼지 않는다 */
+    eq('    글머리 뒤의 날짜·범위·참조 번호는 떼지 않는다(원문 그대로)',
+      readDocuments('마. 제출서류\n○ 10. 1. 이후 발급분 주민등록등본 1부\n- ① 또는 ② 해당자: 가족관계증명서 1부\n• 1) ~ 3) 중 해당 증빙서류 1부\n10. 1. 이후 발급분 재학증명서 1부\n바. 문의: 장학팀').docs,
+      ['10. 1. 이후 발급분 주민등록등본 1부', '① 또는 ② 해당자: 가족관계증명서 1부', '1) ~ 3) 중 해당 증빙서류 1부', '10. 1. 이후 발급분 재학증명서 1부']);
+    /* 리뷰 8차(전부터 있던 것) — 소제목 판정이 끝 괄호를 떼고 「…서류」 로 끝나는지만 봐서, 괄호 안에 진짜 서류 이름이 있는 줄(「소득분위서류(… 지원구간 통지서)」)이 소제목으로 빠졌다
+       (저장 원문에서 되살아나는 서류 줄 8 — 가계곤란 입증서류(… 확인서 …) · 관계 서류(가족관계증명서 등) 등 · 지원에 필요한 서류가 학생 목록에서 사라져 있었다) */
+    eq('    괄호 안에 서류 이름이 있으면 소제목이 아니라 서류다 · 괄호에 서류 이름이 없는 소제목(「추가 제출 가능 서류 (해당자만)」)은 그대로 뺀다',
+      readDocuments('5. 제출서류\n5.1. (재단 양식) 추천서 1부\n추가 제출 가능 서류 (해당자만)\n5.5. 소득분위서류(2026년 2학기 한국장학재단 학자금 지원구간 통지서)\n6. 문의: 장학팀').docs,
+      ['(재단 양식) 추천서 1부', '소득분위서류(2026년 2학기 한국장학재단 학자금 지원구간 통지서)']);
+    /* 리뷰 9차 — 날짜·참조 막음이 반쪽이었다: 줄이 번호로 **바로** 시작하는 꼴(「① 또는 ② …」·「①~③ 중 …」·「1)~3) …」·「가) 의 경우 …」)과 붙여 쓴 날짜(「10.1. 이후 …」·「12.31. 기준 …」)는
+       여전히 지워졌다 → 두 겹이 같은 막음(NOT_MARK) 하나를 쓴다 · 날짜는 「숫자.」 꼴뿐이다(「1. 1) 신청서」 는 두 겹 다 뗀다) · 「의 」·소수점 막음도 잠근다 */
+    eq('    줄이 번호로 바로 시작해도 · 붙여 쓴 날짜도 떼지 않는다 · 「의 」·소수점 막음 · 「1. 1)」 은 두 겹 다 · 「5.1.」 절 번호는 뗀다',
+      readDocuments('마. 제출서류\n① 또는 ② 해당자: 가족관계증명서 1부\n①~③ 중 택1 증빙서류 1부\n1)~3) 해당자 증빙서류 1부\n10.1. 이후 발급분 재학증명서 1부\n12.31. 기준 주민등록등본 1부\n- ③ 의 경우 주민등록초본 1부\n• 1. 3.0 이상 성적증명서 1부\n1. 1) 장학금 신청서 1부\n5.1. (재단 양식) 추천서 1부\n바. 문의: 장학팀').docs,
+      ['① 또는 ② 해당자: 가족관계증명서 1부', '①~③ 중 택1 증빙서류 1부', '1)~3) 해당자 증빙서류 1부', '10.1. 이후 발급분 재학증명서 1부', '12.31. 기준 주민등록등본 1부', '③ 의 경우 주민등록초본 1부', '3.0 이상 성적증명서 1부', '장학금 신청서 1부', '(재단 양식) 추천서 1부']);
+    /* 리뷰 9차 — 소제목 판정이 괄호 안의 **안내 말**(※ … 증명서는 … 인정 · 아래 증명서 중 …)까지 서류 이름으로 쳐서 소제목이 서류로 떴고, 괄호에 든 서류가 바로 아래 줄에 또 나오면 두 번 떴다 ·
+       80자 넘는 줄은 괄호 앞에서 먼저 잘려 소제목 판정이 괄호를 못 봤다(「일시적 가계곤란 입증서류(… 확인서 …)」 가 통째로 빠짐 — 187행 주석의 바로 그 예) */
+    eq('    ※·「아래 … 중」 안내 괄호는 서류 이름으로 치지 않는다 · 괄호의 서류가 아래 줄에 또 나오면 그 괄호 줄은 소제목 · 80자 넘는 줄도 괄호를 보고 판정한다(이름은 괄호 앞까지)',
+      [readDocuments('5. 제출서류\n자격 확인 서류 (※ 모든 증명서는 공고일 이후 발급분만 인정)\n1) 재학증명서 1부\n소득 관련 서류(아래 증명서 중 해당 서류 1부)\n2) 소득금액증명원 1부\n선택 제출 자료 (포트폴리오 등)\n3) 포트폴리오 1부\n6. 문의: 장학팀').docs,
+        readDocuments('5. 제출서류\n라. 일시적 가계곤란 입증서류(채무변제 상환내역 확인서, 법원판결/결정문 사본, 부도사실 확인원, 실직 확인서, 폐업 사실 증명원, 중증진료 등록확인증 등)\n6. 문의: 장학팀').docs],
+      [['재학증명서 1부', '소득금액증명원 1부', '포트폴리오 1부'], ['일시적 가계곤란 입증서류']]);
+    /* 전부터 있던 것(리뷰 9차가 원문에서 찾음) — 첫 거름에 영수증·등록증 낱말이 없어 열린 공고(서강대 삼성꿈)의 필수 서류 「외국인등록증 스캔본」이 빠졌다(「스캔본」 낱말은 일부러 안 넣었다 — 앞 줄에서 이어진 조각까지 서류가 됐다) ·
+       「(… 소득분위가 없을 경우 아래 대체 서류 제출)」 조건 줄이 빠져 대체 서류 1)~4) 가 모두 필수로 보였다(두산연강 · 고려대 세종) → 조건 괄호 줄은 남긴다(원문 글자 그대로) */
+    eq('    영수증·등록증으로 끝나는 서류 이름도 서류다(「외국인등록증 스캔본」) · 「… 경우 아래 대체 서류 제출」 조건 괄호 줄은 남긴다(아래 서류가 언제 필요한지)',
+      [readDocuments('5. 제출서류\n① 여권 사본\n② 외국인등록증 스캔본\n③ 2026학년도 2학기 등록금 납입영수증\n6. 문의: 장학팀').docs,
+        readDocuments('5. 제출서류\n5.5. 소득분위서류(2026년 2학기 한국장학재단 학자금 지원구간 통지서)\n(군 복무, 휴학 등으로 2026년 2학기 소득분위가 없을 경우 아래 대체 서류 제출) * 대체 서류(1, 2, 3, 4 모두 하나의 PDF파일로 스캔하여 제출)\n1) 부모님 건강보험료 납부 확인서\n2) 부모님 지방세 과세증명서\n6. 문의: 장학팀').docs],
+      [['여권 사본', '외국인등록증 스캔본', '2026학년도 2학기 등록금 납입영수증'],
+        ['소득분위서류(2026년 2학기 한국장학재단 학자금 지원구간 통지서)', '(군 복무, 휴학 등으로 2026년 2학기 소득분위가 없을 경우 아래 대체 서류 제출)', '부모님 건강보험료 납부 확인서', '부모님 지방세 과세증명서']]);
+    /* 리뷰 10차 — ① 소제목의 안내 괄호 낱말이 넓어(중 택1·중 1부·중 하나·발급분·가능·인정) 「…서류(서류 이름 … 중 1부)」 같은 **필수 서류 한 줄**이 소제목으로 빠졌다(8차에 고친 사고와 같은 꼴 ·
+       지금 원문엔 0건이라 측정에 안 잡혔다) → 안내 괄호는 ※ 로 시작하거나 「아래」 를 가리킬 때만 · 지금까지 관문은 지우는 쪽만 봤다 — 남기는 쪽도 잠근다 */
+    eq('    안내 말 없는 괄호의 「…서류(서류 이름 … 중 1부·택1·하나·발급분·가능·인정)」 는 필수 서류다(소제목으로 빼지 않는다)',
+      readDocuments('5. 제출서류\n학적 서류(재학증명서 또는 휴학증명서 중 1부)\n신분 확인 서류(주민등록증, 운전면허증 중 택1 사본)\n소득 관련 서류(건강보험료 납부확인서 또는 소득금액증명원 중 하나)\n가족 관련 서류(가족관계증명서, 공고일 이후 발급분)\n경력 서류(재직증명서 제출 가능)\n어학 서류(TOEIC 성적표 등 공인 성적 인정)\n6. 문의: 장학팀').docs,
+      ['학적 서류(재학증명서 또는 휴학증명서 중 1부)', '신분 확인 서류(주민등록증, 운전면허증 중 택1 사본)', '소득 관련 서류(건강보험료 납부확인서 또는 소득금액증명원 중 하나)', '가족 관련 서류(가족관계증명서, 공고일 이후 발급분)', '경력 서류(재직증명서 제출 가능)', '어학 서류(TOEIC 성적표 등 공인 성적 인정)']);
+    /* 리뷰 10차 — ② 때 말(이후·기준…) 막음이 동그라미·가.·(1) 번호에도 걸려 번호가 남았다(「가. 10. 1. 이후 …」) → 때 말 막음은 숫자 번호에만(숫자 번호는 날짜의 앞 숫자일 수 있다) ·
+       ③ 붙여 쓴 기간(「10.1.~10.31.」 · 실제 원문 「8.6.~8.12.」)을 지키는 조각(범위 앞의 「숫자.」 되풀이)이 검사로 잠기지 않았다 */
+    eq('    동그라미·가.·(1) 번호 뒤의 띄어 쓴 날짜는 번호만 뗀다 · 붙여 쓴 기간(10.1.~10.31.)의 앞 숫자는 번호가 아니다',
+      readDocuments('마. 제출서류\n가. 10. 1. 이후 발급분 재학증명서 1부\n① 9. 1. 기준 주민등록등본 1부\n(1) 10. 1. 이후 발급분 가족관계증명서 1부\n10.1.~10.31. 발급분 성적증명서 1부\n바. 문의: 장학팀').docs,
+      ['10. 1. 이후 발급분 재학증명서 1부', '9. 1. 기준 주민등록등본 1부', '10. 1. 이후 발급분 가족관계증명서 1부', '10.1.~10.31. 발급분 성적증명서 1부']);
+    /* 리뷰 10차 — ④ 30자 넘는 줄에서 목록을 끊을지는 옛 낱말 목록만 봐서 「② … 등록금 납입영수증(학교 포털 출력본, 직인 날인)」 에서 끊기고 뒤의 「통장 사본 1부」 까지 사라졌다 ·
+       ⑤ 영수증·등록증 낱말은 줄이 **그 서류 이름으로 끝날 때만**(뒤에 사본·원본·스캔본·출력본·「n부」·괄호 하나는 붙어도 된다) — 「기부금 영수증 발행」 은 안내 문장이다 · 「스캔본」 조각만으로는 서류가 아니다 */
+    eq('    30자 넘는 영수증 줄에서 목록을 끊지 않는다 · 영수증·등록증은 그 이름으로 끝나는 줄만 서류다',
+      [readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 2026학년도 2학기 등록금 납입영수증(학교 포털 출력본, 직인 날인)\n③ 통장 사본 1부\n6. 문의: 장학팀').docs,
+        readDocuments('5. 제출서류\n① 장학금 신청서 1부\no 연말정산 시 기부금 영수증 발행\n페이지(특약사항 포함) 스캔본\n② 외국인등록증 스캔본\n③ 원천징수영수증 1부\n6. 문의: 장학팀').docs],
+      [['장학금 신청서 1부', '2026학년도 2학기 등록금 납입영수증(학교 포털 출력본, 직인 날인)', '통장 사본 1부'], ['장학금 신청서 1부', '외국인등록증 스캔본', '원천징수영수증 1부']]);
+    /* 리뷰 11차 — 10차가 영수증·등록증을 「그 이름으로 끝나는 줄」만으로 좁혀 「또는」 으로 두 서류를 묶은 진짜 서류 줄이 빠졌다(「외국인등록증 또는 영주증」·「사업자등록증 또는 고유번호증」 —
+       저장 첨부에 있다 · 지금은 서류 절 밖이라 측정에 안 잡혔다) → 끝에 「또는·혹은·및 + 서류 이름 하나」·「앞·뒷면」·「출력물」·끝의 「등」 도 붙어도 된다 · 안내 문장(「… 영수증 및 감사장 발송」)은 그대로 막는다 */
+    eq('    영수증·등록증 + 「또는」 으로 묶은 서류 · 앞·뒷면 · 출력물 · 끝의 「등」 도 서류다(안내 문장은 아니다)',
+      readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 외국인등록증 또는 영주증\n③ 사업자등록증 또는 고유번호증\n④ 장애인등록증 또는 복지카드\n⑤ 외국인등록증(앞·뒤) 또는 여권\n⑥ 외국인등록증 앞·뒷면\n⑦ 원천징수영수증 등\n⑧ 등록금 납입영수증 출력물\n기부금 영수증 및 감사장 발송\n⑨ 통장 사본 1부\n6. 문의: 장학팀').docs,
+      ['장학금 신청서 1부', '외국인등록증 또는 영주증', '사업자등록증 또는 고유번호증', '장애인등록증 또는 복지카드', '외국인등록증(앞·뒤) 또는 여권', '외국인등록증 앞·뒷면', '원천징수영수증 등', '등록금 납입영수증 출력물', '통장 사본 1부']);
+    /* 리뷰 11차 — 10차 ② 와 같은 뿌리: 「1)」·「3]」 번호 뒤의 띄어 쓴 날짜에도 때 말 막음이 걸려 번호가 남았다 → 닫는 괄호 번호는 날짜일 수 없어 범위·참조 막음만(「1.」 은 날짜의 앞 숫자일 수 있어 그대로) */
+    eq('    「1)」·「3]」 번호 뒤의 날짜도 번호만 뗀다 · 범위(「1)~3)」)는 그대로',
+      readDocuments('마. 제출서류\n1) 10. 1. 이후 발급분 재학증명서 1부\n2) 12.31. 기준 가족관계증명서 1부\n3] 9. 1. 이후 발급분 주민등록등본 1부\n1)~3) 해당자 증빙서류 1부\n바. 문의: 장학팀').docs,
+      ['10. 1. 이후 발급분 재학증명서 1부', '12.31. 기준 가족관계증명서 1부', '9. 1. 이후 발급분 주민등록등본 1부', '1)~3) 해당자 증빙서류 1부']);
+    /* 전부터 있던 것(리뷰 11차가 찾음) — 번호를 뗀 줄이 「이전 」·「다음 」 으로 시작하면 게시판 아래 「이전 글·다음 글」 로 보고 목록을 끊어 「나. 이전 학기 성적증명서 1부」 와 뒤 서류가 모두 사라졌다 →
+       「학기·학년」 이 이어지면 끊지 않는다 · 이웃 글 제목(「이전글 [장학] …」)에서는 그대로 끊는다(서류 낱말로 넓히면 이웃 글 제목이 서류로 들어온다 — 리뷰어 시험) */
+    eq('    「이전 학기·다음 학기·이전 학년」 서류 줄에서 목록을 끊지 않는다 · 「이전글 …」 이웃 글 제목에서는 끊는다',
+      [readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n나. 이전 학기 성적증명서 1부\n2) 다음 학기 복학 예정 확인서 1부\n- 이전 학년 성적증명서 1부\n다. 통장 사본 1부\n바. 문의: 장학팀').docs,
+        readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n이전글 [장학] 추천서 제출 안내\n다음글 [장학] 국가근로 모집').docs],
+      [['장학금 신청서 1부', '이전 학기 성적증명서 1부', '다음 학기 복학 예정 확인서 1부', '이전 학년 성적증명서 1부', '통장 사본 1부'], ['장학금 신청서 1부']]);
+    /* 리뷰 12차 — ① 30자 넘는 줄에서 끊을지를 받는 규칙(좁은 꼴)으로 정해, 꼴에 딱 맞지 않는 긴 영수증·등록증 줄에서 목록이 끊겨 뒤 서류가 모두 사라졌다 → 끊기는 「영수증·등록증이 들어 있는가」 로만(받는 판단은 그대로) */
+    eq('    긴 영수증·등록증 줄에서 목록이 끊기지 않는다(뒤 서류까지 읽는다)',
+      readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 외국인등록증 앞·뒤 (외국인 유학생 및 재외국민 해당자에 한함)\n③ 통장 사본 1부\n④ 재학증명서 1부\n6. 문의: 장학팀').docs,
+      ['장학금 신청서 1부', '외국인등록증 앞·뒤 (외국인 유학생 및 재외국민 해당자에 한함)', '통장 사본 1부', '재학증명서 1부']);
+    /* 리뷰 12차 — ② 「이전·다음·처음」 으로 시작하는 서류 줄(「나. 이전 학교 성적증명서 1부(편입생에 한함)」)에서도 목록이 끊겼다(11차는 학기·학년만 살렸다) →
+       서류 이름이 있으면 끊지 않는다(리뷰 13차가 「줄 앞에 목록 번호·글머리가 있을 때만」 으로 좁혔다 — 아래 13차 검사) */
+    eq('    「이전·다음·처음」 으로 시작해도 서류 이름이 있는 줄에서 목록을 끊지 않는다 · 꼬리표·가름표가 있는 이웃 글 줄에서는 끊는다',
+      [readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n나. 이전 학교 성적증명서 1부(편입생에 한함)\n다. 이전 대학 재학증명서 1부\n라. 이전 연도 소득금액증명원 1부\n마. 이전 소속 기관 경력증명서 1부\n바. 처음 신청하는 경우 자기소개서 1부\n사. 통장 사본 1부\n아. 문의: 장학팀').docs,
+        readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n다음 : 2026 국가근로 모집 추천서\n나. 통장 사본 1부').docs,
+        readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n이전 | 2026 장학생 추천서 제출 안내\n나. 통장 사본 1부').docs],
+      [['장학금 신청서 1부', '이전 학교 성적증명서 1부(편입생에 한함)', '이전 대학 재학증명서 1부', '이전 연도 소득금액증명원 1부', '이전 소속 기관 경력증명서 1부', '처음 신청하는 경우 자기소개서 1부', '통장 사본 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부']]);
+    /* 리뷰 12차 — ③ 「또는·혹은·및」 뒤 둘째 이름은 아무 낱말이나 받아 「기부금 영수증 및 감사장」 같은 안내 조각이 서류가 됐고, 두 낱말 이름(「장애인 복지카드」·「국내 거소신고증」)·양면·앞/뒷면 꼬리는 빠졌다 →
+       둘째 이름은 서류 끝말(증·카드·여권·서·본·원·전표·증빙)로 끝날 때만(낱말 둘까지) · 꼬리에 양면·앞·뒤(앞·뒤 · 앞/뒷면 · 앞, 뒷면) · 둘째 이름 뒤에도 같은 꼬리 */
+    eq('    영수증·등록증 「또는」 뒤 둘째 이름은 서류 끝말일 때만 · 양면·앞·뒤 꼬리 · 둘째 이름 뒤 꼬리(「… 및 감사장」·「… 및 환불」 은 안내 조각)',
+      readDocuments('5. 제출서류\n① 장애인등록증 또는 장애인 복지카드\n② 외국인등록증 또는 국내 거소신고증\n③ 외국인등록증 양면\n④ 외국인등록증 앞·뒤\n⑤ 외국인등록증 앞/뒷면\n⑥ 외국인등록증 앞, 뒷면\n⑦ 외국인등록증 또는 영주증 앞·뒷면\n⑧ 사업자등록증 또는 고유번호증 출력물\n기부금 영수증 및 감사장\n참가비 영수증 및 환불\n활동비 영수증 및 정산\n간이영수증 불인정\n⑨ 통장 사본 1부\n6. 문의: 장학팀').docs,
+      ['장애인등록증 또는 장애인 복지카드', '외국인등록증 또는 국내 거소신고증', '외국인등록증 양면', '외국인등록증 앞·뒤', '외국인등록증 앞/뒷면', '외국인등록증 앞, 뒷면', '외국인등록증 또는 영주증 앞·뒷면', '사업자등록증 또는 고유번호증 출력물', '통장 사본 1부']);
+    /* 리뷰 12차 — ⑦(전부터 있던 것) 「1)」 뒤 참조 말이 모자라 「1) 부터 3) 까지 서류」 → 「부터 3) 까지 서류」(뜻이 바뀐다) → 부터·까지·과·와·및 · 쉼표·가운뎃점·빗금도 막는다 · 「1) 과제 계획서」 는 번호만 뗀다 */
+    eq('    「1) 부터 3) 까지」·「1)과 2) 중」·「1), 2)」·「1)·2)」·「1)/2)」 참조 번호는 떼지 않는다 · 「1) 과제 계획서」 는 번호만 뗀다',
+      readDocuments('마. 제출서류\n1) 부터 3) 까지 해당 증빙서류 1부\n1)과 2) 중 하나의 증빙서류 1부\n1), 2) 해당자 증빙서류 1부\n1)·2) 해당자 확인서 1부\n1)/2) 해당자 확인서 1부\n1) 과제 계획서 1부\n바. 문의: 장학팀').docs,
+      ['1) 부터 3) 까지 해당 증빙서류 1부', '1)과 2) 중 하나의 증빙서류 1부', '1), 2) 해당자 증빙서류 1부', '1)·2) 해당자 확인서 1부', '1)/2) 해당자 확인서 1부', '과제 계획서 1부']);
+    /* 리뷰 12차 — ⑤ 둘째 겹 번호(BULLET2)만 옛것으로 되돌려도 초록이었다(표본이 모두 줄 맨 앞 번호뿐) → 글머리 뒤 「1)」·「3)」 + 날짜 표본 */
+    eq('    둘째 겹 번호도 — 「나. 1) 10. 1. 이후 …」·「○ 3) 12.31. 기준 …」 은 번호 둘을 다 떼고 날짜를 지킨다',
+      readDocuments('마. 제출서류\n나. 1) 10. 1. 이후 발급분 재학증명서 1부\n○ 3) 12.31. 기준 가족관계증명서 1부\n바. 문의: 장학팀').docs,
+      ['10. 1. 이후 발급분 재학증명서 1부', '12.31. 기준 가족관계증명서 1부']);
+    /* 리뷰 13차 — ① 위 「긴 영수증 줄」 표본은 ③ 이 「앞·뒤」 꼬리를 더한 뒤로 좁은 꼴에도 맞아, 끊기를 옛 꼴로 되돌려도 초록이었다 → 좁은 꼴에 안 맞고 흔한 서류 낱말도 없는 긴 영수증 줄로 잰다 ·
+       끊기를 넓힌 맞바꿈도 막는다: 영수증 낱말이 든 **안내 문장**(「… 현금영수증 발급을 원하시는 분은 … 연락 바랍니다」)에서는 그대로 끝난다(뒤의 「준비물: 신분증, 필기도구」 가 서류로 들어왔다) */
+    eq('    좁은 꼴에 안 맞는 긴 영수증 줄에서도 목록이 안 끊긴다 · 영수증 낱말이 든 안내 문장에서는 목록이 끝난다',
+      [readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 2026학년도 2학기 등록금 납입영수증 및 환불 내역 (학교 포털 출력, 직인 날인)\n③ 통장 사본 1부\n6. 문의: 장학팀').docs,
+        readDocuments('3. 제출서류: 참가신청서, 개인정보동의서\n참가비 영수증(현금영수증) 발급을 원하시는 분은 담당자에게 따로 연락 바랍니다\n행사 당일 준비물: 신분증, 필기도구').docs],
+      [['장학금 신청서 1부', '통장 사본 1부'], ['참가신청서', '개인정보동의서']]);
+    /* 리뷰 13차 — ② 「이전·다음·처음」 줄: 가름표를 줄 어디에서나 찾아 ⓐ 조건을 콜론·대괄호로 단 서류 줄(「나. 처음 신청자 : 자기소개서 1부」)에서 여전히 끊겼고 ⓑ 띄어 쓴 「이전 글 …」·괄호 꼬리표 이웃 글이 서류로 들어왔다 →
+       줄 앞에 목록 번호·글머리가 있을 때만 서류 줄로 본다(이웃 글 줄에는 번호가 없다) · 「이전·다음 + 글·게시」 는 늘 끊는다 · 12차가 알린 위험(꼬리표 없는 이웃 글 제목)도 이것으로 닫힌다 */
+    eq('    번호가 붙은 「이전·처음」 서류 줄은 콜론·대괄호 조건이 있어도 이어 읽는다 · 번호 없는 이웃 글 줄(「이전 글 …」·괄호 꼬리표·꼬리표 없는 제목·「이전 게시물」)에서는 끊는다',
+      [readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n나. 처음 신청자 : 자기소개서 1부\n다. 이전 학교 성적증명서 1부 (평점 : 3.0 이상)\n라. 이전 학교 재학증명서 [편입생만]\n사. 통장 사본 1부\n아. 문의: 장학팀').docs,
+        ...['이전 글 2026학년도 2학기 장학생 추천서 제출 안내', '다음 (장학) 2026 추천서 제출 안내', '이전 2026 장학생 추천서 제출 안내', '이전 게시물 2026 추천서 제출 안내'].map((nav) => readDocuments(`마. 제출서류\n가. 장학금 신청서 1부\n${nav}\n나. 통장 사본 1부`).docs)],
+      [['장학금 신청서 1부', '처음 신청자 : 자기소개서 1부', '이전 학교 성적증명서 1부 (평점 : 3.0 이상)', '이전 학교 재학증명서 [편입생만]', '통장 사본 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부']]);
+    /* 리뷰 13차 — ③ 꼬리를 새로 쓰며 「앞면」 하나만 쓴 꼴(「외국인등록증 앞면」)·「앞면 및 뒷면」 이 빠졌고, 끝말에 「권」 이 없어 「또는 영주권」 이 빠졌다 ·
+       끝말 「원」 은 돈 금액(「및 월 5만원」)만 들여보냈다(「…증명원」 은 「증명」 낱말로 이미 통과한다) */
+    eq('    「앞면」·「앞면 및 뒷면」·「또는 영주권」 도 서류다 · 「… 영수증 및 월 5만원」 은 아니다',
+      readDocuments('5. 제출서류\n① 외국인등록증 앞면\n② 장애인등록증 앞면\n③ 외국인등록증 앞면 및 뒷면\n④ 외국인등록증 앞면 (외국인 유학생 및 재외국민 해당자에 한함)\n⑤ 외국인등록증 또는 영주권\n활동비 영수증 및 월 5만원\n⑥ 통장 사본 1부\n6. 문의: 장학팀').docs,
+      ['외국인등록증 앞면', '장애인등록증 앞면', '외국인등록증 앞면 및 뒷면', '외국인등록증 앞면 (외국인 유학생 및 재외국민 해당자에 한함)', '외국인등록증 또는 영주권', '통장 사본 1부']);
+    /* 리뷰 13차 — ⑦ 「1.」 번호 쪽 막음(NOT_MARK)만 되돌려도 초록이었다(표본이 「1)」 뿐) · 「과·와·및」 은 뒤에 번호가 또 올 때만 참조다(「1) 과 사무실 확인서 1부」 의 번호가 남았다 — 띄어 쓴 학과 「과」) */
+    eq('    「1. 부터 3. 까지」·「1., 2.」 참조 번호도 둔다 · 「1) 과 사무실 …」·「① 과 대표 …」·「(1) 과 학생회 …」 는 번호만 뗀다',
+      readDocuments('마. 제출서류\n1. 부터 3. 까지 해당 증빙서류 1부\n1., 2. 해당자 증빙서류 1부\n1) 과 사무실 확인서 1부\n① 과 대표 추천서 1부\n(1) 과 학생회 추천서 1부\n바. 문의: 장학팀').docs,
+      ['1. 부터 3. 까지 해당 증빙서류 1부', '1., 2. 해당자 증빙서류 1부', '과 사무실 확인서 1부', '과 대표 추천서 1부', '과 학생회 추천서 1부']);
+    /* 리뷰 14차 — 중요 ① 13차의 끊기 판단이 줄 끝 글자(한함·해당됨·경우…)만 봐서, 서류 이름 뒤에 줄표·콜론으로 조건을 단 영수증·등록증 줄(「② 외국인등록증 앞·뒤 - … 해당자에 한함」)에서 목록이 끝나 뒤 서류가 모두 사라졌다 →
+       가름표 앞 조각이 서류 이름이면 안내 문장이 아니다(「봉사활동 확인서 - 해당자에 한함」 과 같은 약속) · 그 줄도 서류로 받는다(전부터 빠지던 것) */
+    eq('    줄표·콜론으로 조건을 단 영수증·등록증 줄도 서류이고 목록이 이어진다 · 영수증 안내 문장에서는 여전히 끝난다',
+      ['② 외국인등록증 앞·뒤 - 외국인 유학생 및 재외국민 해당자에 한함', '② 2026학년도 1학기 등록금 납입영수증 - 등록금 전액 납부자에 한함', '② 외국인등록증 앞·뒤 : 외국인 유학생 해당됨']
+        .map((x) => readDocuments(`5. 제출서류\n① 장학금 신청서 1부\n${x}\n③ 통장 사본 1부\n④ 재학증명서 1부\n6. 문의: 장학팀`).docs),
+      [['장학금 신청서 1부', '외국인등록증 앞·뒤 - 외국인 유학생 및 재외국민 해당자에 한함', '통장 사본 1부', '재학증명서 1부'],
+        ['장학금 신청서 1부', '2026학년도 1학기 등록금 납입영수증 - 등록금 전액 납부자에 한함', '통장 사본 1부', '재학증명서 1부'],
+        ['장학금 신청서 1부', '외국인등록증 앞·뒤 : 외국인 유학생 해당됨', '통장 사본 1부', '재학증명서 1부']]);
+    /* 리뷰 14차 — 중요 ② 「목록 번호·글머리가 붙었을 때만」 의 번호 판정(leadMark)이 글머리 일부만 알아 「· 이전 학교 성적증명서 …」(·–◦❍★√ 글머리)·번호 없는 서류 줄에서 목록이 끊겼다 →
+       글머리는 서류 이름에서 떼는 목록(BULLET)과 같은 것으로 · 번호 없는 줄도 「n부」 처럼 수가 있으면 서류 줄 · 이전·다음·처음 바로 뒤가 글·게시·가름표(「:」·「|」·「[」…)면 늘 끊는다(「• 다음 : …」·「• 이전 글 …」) */
+    eq('    「·–◦❍★√」 글머리·번호 없는 「이전·다음·처음」 서류 줄(수가 있는 줄)에서 목록이 이어진다 · 이웃 글 줄(「• 다음 : …」·「• 이전 글 …」)에서는 끊는다',
+      [...['· ', '– ', '◦ ', '❍ ', '★ ', '√ ', ''].map((b) => readDocuments(`마. 제출서류\n${b}장학금 신청서 1부\n${b}이전 학교 성적증명서 1부 (편입생에 한함)\n${b}통장 사본 1부\n바. 문의: 장학팀`).docs.length),
+        readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n다음 서류 중 1부 (가족관계증명서 또는 주민등록등본)\n나. 통장 사본 1부\n바. 문의: 장학팀').docs,
+        ...['• 다음 : 2026 장학생 추천서 제출 안내', '• 이전 글 2026 장학생 추천서 제출 안내', '- 이전 | 2026 추천서 제출 안내'].map((nav) => readDocuments(`마. 제출서류\n가. 장학금 신청서 1부\n${nav}\n나. 통장 사본 1부`).docs)],
+      [3, 3, 3, 3, 3, 3, 3, ['장학금 신청서 1부', '다음 서류 중 1부 (가족관계증명서 또는 주민등록등본)', '통장 사본 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부']]);
+    /* 리뷰 14차 — ③ 번호에 바로 붙은 「과·와」 참조(「①과 같은 양식의 추천서 1부」)가 번호를 잃었다 → 번호 바로 뒤 「과·와·및 + 빈칸」 은 참조 · ④ 「1.」 쪽 「과」(NOT_MARK) 표본 */
+    eq('    「①과 같은 …」·「1)과 동일한 …」·「가.와 같은 …」 은 번호를 둔다 · 「1. 과 사무실 …」 은 번호만 뗀다',
+      readDocuments('마. 제출서류\n①과 같은 양식의 추천서 1부\n1)과 동일한 내용의 영문 확인서 1부\n가.와 같은 양식의 확인서 1부\n1. 과 사무실 확인서 1부\n바. 문의: 장학팀').docs,
+      ['①과 같은 양식의 추천서 1부', '1)과 동일한 내용의 영문 확인서 1부', '가.와 같은 양식의 확인서 1부', '과 사무실 확인서 1부']);
+    /* 리뷰 14차 — ⑤ 「앞면·뒷면」·「앞면/뒷면」·「앞면 뒷면」·「1장」 · ⑥ 끝에 마침표가 붙은 영수증·등록증 줄 · (리뷰어가 범위 밖으로 둔 것) ◽·‣·▸·‒ 글머리를 떼지 못해 이름 앞에 기호가 남았다 */
+    eq('    「앞면·뒷면」 꼴·장 수 · 끝 마침표가 붙은 영수증·등록증 줄도 서류다 · ◽‣▸‒ 글머리도 뗀다',
+      readDocuments('5. 제출서류\n① 외국인등록증 앞면·뒷면\n② 외국인등록증 앞면/뒷면\n③ 외국인등록증 앞면 뒷면\n④ 외국인등록증 앞·뒷면 1장\n⑤ 외국인등록증 앞·뒤.\n⑥ 2026학년도 1학기 등록금 납입영수증.\n⑦ 원천징수영수증 .\n◽ 재학증명서 1부\n‣ 성적증명서 1부\n▸ 가족관계증명서 1부\n‒ 주민등록등본 1부\n6. 문의: 장학팀').docs,
+      ['외국인등록증 앞면·뒷면', '외국인등록증 앞면/뒷면', '외국인등록증 앞면 뒷면', '외국인등록증 앞·뒷면 1장', '외국인등록증 앞·뒤.', '2026학년도 1학기 등록금 납입영수증.', '원천징수영수증 .', '재학증명서 1부', '성적증명서 1부', '가족관계증명서 1부', '주민등록등본 1부']);
+    /* 리뷰 15차 — 중요 ① 14차의 「바로 뒤 가름표면 늘 이웃 글」 이 번호 붙은 서류 줄(「라. 다음 [별표 1]의 증빙서류 중 …」)에도 걸려 목록이 끝났다 → 번호(가.·1.·①·(1)) 줄은 서류 줄 · 가름표·이웃 글 끝말 막음은 글머리·수만 있는 줄에만 */
+    eq('    번호가 붙은 「다음 [별표 1]의 …」·「다음 <표>의 …」·「이전 [소속] …」 서류 줄에서 목록이 이어진다',
+      readDocuments('5. 제출서류\n가. 장학금 신청서 1부\n나. 다음 [별표 1]의 증빙서류 중 해당 서류 1부\n다. 다음 <표>의 증빙서류 중 해당 서류 1부\n라. 다음 〈표 2〉의 확인서 1부\n마. 이전 [소속] 학교 성적증명서 1부\n바. 통장 사본 1부\n6. 문의: 장학팀').docs,
+      ['장학금 신청서 1부', '다음 [별표 1]의 증빙서류 중 해당 서류 1부', '다음 <표>의 증빙서류 중 해당 서류 1부', '다음 〈표 2〉의 확인서 1부', '이전 [소속] 학교 성적증명서 1부', '통장 사본 1부']);
+    /* 리뷰 15차 — 중요 ② 13차가 막은 「영수증 안내 문장에서 끝난다」 가 가름표 꼴(「현금영수증 : … 연락 바랍니다」)에서 다시 열렸다(14차 docWithNote 가 「서류 이름 + 조건」 으로 봄) → 받는 쪽이 안내로 버리는 줄(DOC_JUNK)은 끊기 예외가 아니다 */
+    eq('    가름표 꼴 영수증 안내 문장(「현금영수증 : …」·「참가비 영수증: …」·「참가비 영수증 - …」)에서도 목록이 끝난다',
+      ['현금영수증 : 발급을 원하시는 분은 담당자에게 따로 연락 바랍니다', '참가비 영수증: 발급을 원하시는 분은 담당자에게 따로 연락 바랍니다', '참가비 영수증 - 발급을 원하시는 분은 담당자에게 따로 연락 바랍니다']
+        .map((x) => readDocuments(`3. 제출서류: 참가신청서, 개인정보동의서\n${x}\n행사 당일 준비물: 신분증, 필기도구`).docs),
+      [['참가신청서', '개인정보동의서'], ['참가신청서', '개인정보동의서'], ['참가신청서', '개인정보동의서']]);
+    /* 리뷰 15차 — 중요 ③(전부터 있던 것 · 실제 효과가 가장 크다) 첫 거름 낱말에 초본·기록부·증빙이 없어 「⑥ 주민등록초본」·「⑤ 생활기록부」·「… 증빙 (해당자)」 줄이 버려졌다
+       (통영시 저소득 대학생 장학금 — 학생 화면에 「주민등록초본」 은 없고 그 아래 설명 줄이 서류로 떴다 · 저장 원문에서 진짜 서류를 되찾는 목록 31개) → 첫 거름에만 더한다(DOC_WORD 에 넣으면 한 줄 가르기가 조각난다) */
+    eq('    「주민등록초본」·「생활기록부」·「… 증빙 (해당자)」 만 든 번호 줄도 서류다(통영시 장학금 꼴)',
+      readDocuments('5. 제출서류\n④ 성적증명서\n⑤ 생활기록부\n⑥ 주민등록초본\n⑦ 경제적 여건 증빙 (해당자)\n⑧ 통장사본\n6. 문의: 장학팀').docs,
+      ['성적증명서', '생활기록부', '주민등록초본', '경제적 여건 증빙 (해당자)', '통장사본']);
+    /* 리뷰 15차 — 작은 것 ① 목록 끝을 다듬는 판단(isNoun)이 등록증 이름을 몰라 맨 끝의 등록증 줄이 잘렸다 · ② 붙여 쓴 콜론·세로줄 조건의 등록증 줄은 첫 거름이 못 갈랐다(docWithNote 와 같은 가름표로) */
+    eq('    목록 맨 끝의 등록증 줄도 자르지 않는다 · 붙여 쓴 콜론·세로줄 조건의 등록증 줄도 서류다',
+      [readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 외국인등록증 앞·뒤').docs,
+        readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 외국인등록증 앞·뒤 - 외국인 유학생 및 재외국민 해당자에 한함').docs,
+        ...['② 외국인등록증 앞·뒤: 외국인 유학생 해당자에 한함', '② 외국인등록증 앞·뒤 | 외국인 유학생 해당자에 한함'].map((x) => readDocuments(`5. 제출서류\n① 장학금 신청서 1부\n${x}\n③ 통장 사본 1부\n6. 문의: 장학팀`).docs)],
+      [['장학금 신청서 1부', '외국인등록증 앞·뒤'], ['장학금 신청서 1부', '외국인등록증 앞·뒤 - 외국인 유학생 및 재외국민 해당자에 한함'],
+        ['장학금 신청서 1부', '외국인등록증 앞·뒤: 외국인 유학생 해당자에 한함', '통장 사본 1부'], ['장학금 신청서 1부', '외국인등록증 앞·뒤 | 외국인 유학생 해당자에 한함', '통장 사본 1부']]);
+    /* 리뷰 15차 — 작은 것 ③ 글머리·수만 있는 이웃 글 줄(「· 이전 2026 … 제출 안내」·「이전 … 신청서 1부 제출 안내」)이 14차에 서류로 들어왔다 → 이웃 글 제목 끝말(안내·모집·결과·공고·선발·발표·공지)로 끝나면 탐색 줄 ·
+       ④ 되돌려도 초록이던 표본 셋(줄표 앞 등록증 이름 · 수 없는 글머리 줄 · 「1.과 같은 …」) */
+    eq('    글머리·수만 있는 이웃 글 줄에서는 끊는다 · 줄표 앞 등록증 이름·수 없는 글머리 서류 줄·「1.과 같은 …」 은 그대로',
+      [...['· 이전 2026학년도 2학기 장학생 추천서 제출 안내', '– 이전 2026 장학금 신청서 제출 안내', '◦ 다음 2026 장학생 서류 제출 결과', '이전 2026학년도 장학금 신청서 1부 제출 안내']
+        .map((nav) => readDocuments(`마. 제출서류\n가. 장학금 신청서 1부\n${nav}\n나. 통장 사본 1부`).docs),
+        readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 외국인등록증 앞·뒤 - 외국인 유학생만 제출\n③ 통장 사본 1부\n6. 문의: 장학팀').docs,
+        readDocuments('마. 제출서류\n· 장학금 신청서 1부\n· 이전 학교 성적증명서 (편입생에 한함)\n· 통장 사본 1부\n바. 문의: 장학팀').docs,
+        readDocuments('마. 제출서류\n1.과 같은 양식의 확인서 1부\n바. 문의: 장학팀').docs],
+      [['장학금 신청서 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부'], ['장학금 신청서 1부'],
+        ['장학금 신청서 1부', '외국인등록증 앞·뒤 - 외국인 유학생만 제출', '통장 사본 1부'], ['장학금 신청서 1부', '이전 학교 성적증명서 (편입생에 한함)', '통장 사본 1부'], ['1.과 같은 양식의 확인서 1부']]);
+    /* 리뷰 16차 — 15차가 만든 회귀 셋 · ① ※·◈·◤ 로 시작하는 「처음·다음·이전 …」 곁말 줄을 탐색 줄로 읽어 목록이 끝났다(글머리 판정이 leadMark 의 기호를 놓침) */
+    eq('    ※·◈ 로 시작하는 「처음·다음 …」 곁말 줄에서 목록이 끝나지 않는다',
+      ['※ 처음 신청하는 학생은 자기소개서를 함께 제출', '※ 다음 증빙서류 중 해당하는 것 1부만 제출', '◈ 이전 학교 성적증명서'].map((x) => readDocuments(`5. 제출서류\n① 장학금 신청서 1부\n${x}\n② 성적증명서 1부\n③ 통장 사본 1부\n6. 문의: 장학팀`).docs.slice(-2)),
+      [['성적증명서 1부', '통장 사본 1부'], ['성적증명서 1부', '통장 사본 1부'], ['성적증명서 1부', '통장 사본 1부']]);
+    /* 리뷰 16차 — ② 앞쪽 「제출서류: 증빙자료 일체(아래 표 참조)」 같은 요약 줄이 새 낱말(초본·기록부·증빙)이나 등록증 이름으로 서류가 되어 아래 진짜 목록을 가렸다 →
+       머리줄에 붙은 글자에는 새 낱말을 쓰지 않는다 · 머리 하나가 목록인지는 옛 판단(서류 명사·작성형·제출물·n부·…서류)으로 정하고 등록증 이름은 끝을 자를 자리에만 쓴다 */
+    eq('    앞쪽 요약 줄(「제출서류: 증빙자료 일체(아래 표 참조)」·「제출서류: 외국인등록증 앞·뒤」)이 아래 진짜 목록을 가리지 않는다',
+      ['2. 제출서류: 증빙자료 일체(아래 표 참조)', '○ 제출서류 : 생활기록부 등 (아래 참조)', '□ 제출서류: 외국인등록증 앞·뒤'].map((x) => readDocuments(`${x}\n3. 신청방법: 이메일 접수\n\n[제출서류 상세]\n① 장학금 신청서 1부\n② 성적증명서 1부\n③ 통장 사본 1부\n4. 문의: 장학팀`).docs),
+      [['장학금 신청서 1부', '성적증명서 1부', '통장 사본 1부'], ['장학금 신청서 1부', '성적증명서 1부', '통장 사본 1부'], ['장학금 신청서 1부', '성적증명서 1부', '통장 사본 1부']]);
+    /* 리뷰 16차 — ③ 영수증·등록증 줄에 「… 제외·불가」 조건을 달면 목록이 끝났다(15차 DOC_JUNK 끊기가 「서류 이름 + 조건」 꼴을 못 가림) · 「현금영수증 : … 연락 바랍니다」 에서는 그대로 끝난다 */
+    eq('    「… 납입영수증 - … 수혜자는 제외」·「… 내국인 학생은 제외」 줄에서 목록이 끝나지 않는다 · 「현금영수증 : … 연락 바랍니다」 에서는 끝난다',
+      [...['② 2026학년도 2학기 등록금 납입영수증 - 국가장학금 전액 수혜자는 제외', '② 외국인등록증 앞·뒤 – 외국인 유학생만 해당, 내국인 학생은 제외'].map((x) => readDocuments(`5. 제출서류\n① 장학금 신청서 1부\n${x}\n③ 통장 사본 1부\n6. 문의: 장학팀`).docs.slice(-1)),
+        readDocuments('3. 제출서류: 참가신청서, 개인정보동의서\n현금영수증 : 발급을 원하시는 분은 담당자에게 따로 연락 바랍니다\n행사 당일 준비물: 신분증, 필기도구').docs],
+      [['통장 사본 1부'], ['통장 사본 1부'], ['참가신청서', '개인정보동의서']]);
+    /* 리뷰 16차 — ④ 「이전·다음·처음 바로 뒤 가름표」 규칙을 지워도 초록이었다(표본 끝이 「안내」 라 다른 규칙이 막았다) · ⑥ 15차가 넓힌 새 낱말로만 들어온 줄 중 「… 시 …」 설명 줄은 서류가 아니다 */
+    eq('    「• 다음 : 2026 국가근로 추천서」 이웃 글 줄에서 끊는다 · 「주민등록초본 발급 시 …」·「증빙 미제출 시 …」 설명 줄은 서류가 아니다',
+      [readDocuments('마. 제출서류\n가. 장학금 신청서 1부\n• 다음 : 2026 국가근로 추천서\n나. 통장 사본 1부').docs,
+        readDocuments('5. 제출서류\n① 주민등록초본\n주민등록초본 발급 시 세대주와의 관계 표기\n증빙 미제출 시 해당 항목 0점 처리\n② 통장 사본 1부\n6. 문의: 장학팀').docs],
+      [['장학금 신청서 1부'], ['주민등록초본', '통장 사본 1부']]);
+    /* 리뷰 16차 확인(좁힌 회귀 점검)이 찾은 것 — 16차 수리의 곁가지 셋 · ⓐ 머리 하나가 목록인지 옛 판단으로 정하자 등록증 이름 한 줄뿐인 목록이 통째로 사라졌다 → 옛 판단을 못 넘은 목록은 맡겨 두었다가 뒤에 진짜 목록이 없으면 그것을 낸다 ·
+       ⓑ 「서류 이름 – 조건」 의 조건에 「 시 」 가 있으면(「주민등록초본 - 세대 분리 시 제출」) 빠졌다 → 서류 이름 + 조건 꼴은 「 시 」 거름을 받지 않는다 ·
+       ⓒ 「… 제외·불가」 끊기 예외가 번호 없는 영수증 안내 줄(「현금영수증 : … 발급 불가」)까지 열었다 → 예외는 번호 붙은 줄에만 · ⓓ ◈ 를 이름에서 떼는 것도 잰다(끝 두 줄만 보던 표본) */
+    eq('    등록증 이름 한 줄뿐인 목록도 낸다 · 「주민등록초본 - 세대 분리 시 제출」 은 서류 · 「현금영수증 : … 발급 불가」 에서는 끝난다 · ◈ 글머리를 뗀다',
+      [readDocuments('□ 제출서류: 외국인등록증 앞·뒤').docs, readDocuments('5. 제출서류\n① 외국인등록증 앞·뒤 (외국인 유학생에 한함)\n6. 문의: 장학팀').docs,
+        readDocuments('5. 제출서류\n① 장학금 신청서 1부\n② 주민등록초본 - 세대 분리 시 제출\n③ 통장 사본 1부\n6. 문의: 장학팀').docs,
+        readDocuments('3. 제출서류: 참가신청서, 개인정보동의서\n현금영수증 : 참가비 계좌 입금 건은 현금영수증 발급 불가\n행사 당일 준비물: 신분증, 필기도구').docs,
+        readDocuments('5. 제출서류\n① 장학금 신청서 1부\n◈ 이전 학교 성적증명서\n② 성적증명서 1부\n6. 문의: 장학팀').docs],
+      [['외국인등록증 앞·뒤'], ['외국인등록증 앞·뒤 (외국인 유학생에 한함)'], ['장학금 신청서 1부', '주민등록초본 - 세대 분리 시 제출', '통장 사본 1부'], ['참가신청서', '개인정보동의서'], ['장학금 신청서 1부', '이전 학교 성적증명서', '성적증명서 1부']]);
+    /* 리뷰 12차 — ⑥(전부터 있던 것) 안내 문장 거름(DOC_JUNK)이 마침표 앞 빈칸을 몰라 「… 유의해 주세요 .」 가 서류가 됐다(한글·PDF 글자는 「1부 .」 처럼 빈칸이 흔하다 · 실린 활동 글 하나) */
+    eq('    마침표 앞에 빈칸이 있는 안내 문장(「… 주세요 .」)도 서류가 아니다 · 실린 칸을 걷는 거름도 같은 판단',
+      [readDocuments('5. 제출서류\n① 작품 설명서 1부\n접수된 작품은 반환하지 않으니 유의해 주세요 .\n② 참가신청서 1부\n6. 문의').docs,
+        (await import('../collector/doc-list.mjs')).DOC_JUNK.test('본 게시물에 첨부된 참가서식을 작성하여 제출해 주세요 .')],
+      [['작품 설명서 1부', '참가신청서 1부'], true]);
+    eq('    &emsp; 로 들여 쓴 ※ 곁말 줄은 서류가 아니다(줄 맨 앞을 보는 판정도 기호를 풀고 빈칸을 깎은 줄로)',
+      readDocuments('나. 제출서류\n&emsp;1) (필수) 장학금 신청서\n&emsp;&emsp;※ 가족관계증명서는 부모 기준 상세로 발급\n&emsp;2) (필수) 가족관계증명서 1부\n4. 장학금액').docs,
+      ['(필수) 장학금 신청서', '(필수) 가족관계증명서 1부']);
     eq('    &middot;·&#183; 은 글자로 풀고 자른다', [H('신청기간: 2026. 10. 1.(목) 10:00 ~ 2026. 10. 30.(금) 16:00 제출처 장학팀 방문 접수 및 이메일 접&middot; 다음 문장').endsWith('접· 다음 문'), H('접수기간: 2026. 9. 1. ~ 9. 30. 가&#183;나 제출')], [true, '접수기간: 2026. 9. 1. ~ 9. 30. 가·나 제출']);
   }
 
@@ -5187,7 +5720,7 @@ console.log('\n■ 첨부를 내용으로 가르기 — 신청서 칸인가 카�
     eq('  배선 — 유료 카드 읽기 워크플로가 같은 스위치로 돌리고(시한·실패해도 저장) 답 파일을 저장·보관하고 실패를 알린다 · 양식 PDF 로봇이 답 파일을 읽는다',
       [/id: role[\s\S]{0,200}timeout-minutes: 6[\s\S]{0,60}continue-on-error: true[\s\S]{0,200}CARD_READ_ENABLE: '1'[\s\S]{0,120}attach-role-read\.mjs --write/.test(crSrc),
         /git add collector\/attach-role-paid\.json/.test(crSrc), /steps\.role\.outcome == 'failure'/.test(crSrc),
-        /attach-role-paid\.json[\s\S]{0,300}contentDecide\(path\.join\(root, 'collector', 'extracted'\), paid\)/.test(fpSrc2)],
+        /attach-role-paid\.json[\s\S]{0,300}contentDecide\(path\.join\(root, 'collector', 'extracted'\), paid, aiRoles\)/.test(fpSrc2)],   // 2026-11-21 — 셋째 인자: AI 가 정한 갈래의 표(「5번 연결」 절이 잰다)
       [true, true, true, true]);
   }
 }
@@ -6510,6 +7043,28 @@ console.log('\n■ 공고문 첨부에서 자격 읽기 (2026-08-20)');
         <a href="/files/form.pdf">신청 양식.pdf</a>`, st).map((a) => a.url),
       ['https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=A_.hwp&ogrfname=%EA%B3%B5%EA%B3%A0%EB%AC%B8.hwp',
        'https://www.seoultech.ac.kr/files/form.pdf']);
+    /* 리뷰 3차에서 드러남(2026-11-26) — 링크 글자가 그림·압축 파일 이름(「…포스터.png」·「…신청서류.zip」)이면 문서 확장자가 아니라고 단추로 보고 바로 앞 줄 —
+       **앞 첨부의 이름**을 가져왔다(서울과기대 활동 글 3 · 장학 공고 3). 학생은 서식 이름을 누르고 포스터를 받았고, 첨부 구분은 포스터를 서식으로 알았다 */
+    eq('  🔴 링크 글자가 파일 이름이면(그림·압축 파일 포함) 그 이름 그대로 — 앞 첨부의 이름을 빌리지 않는다',
+      AL.detailAttachments(`<li><a href="javascript:downloadfile('/storage/www/bbs/6302','A_.hwp','멘토링 계획서(양식).hwp' );">멘토링 계획서(양식).hwp</a></li>
+        <li><a href="javascript:downloadfile('/storage/www/bbs/6302','B_.png','대학생멘토 모집 포스터.png' );">대학생멘토 모집 포스터.png</a></li>
+        <li><a href="javascript:downloadfile('/storage/www/bbs/6302','C_.zip','3. (양식) 신청서류.zip' );">3. (양식) 신청서류.zip</a></li>`, st).map((a) => a.name),
+      ['멘토링 계획서(양식).hwp', '대학생멘토 모집 포스터.png', '3. (양식) 신청서류.zip']);
+    /* 이미 실린 빌린 이름은 저장 때 다듬기(stripSiteChrome)가 되돌린다 — 받는 주소에 원래 이름이 실린 규칙(서울과기대 ogrfname — 우리가 호출의 셋째 인자로 지은 주소)만 ·
+       같은 글의 다른 줄과 이름이 겹칠 때만(빌린 이름) · 보이는 이름이 원래 이름과 띄어쓰기만 다른 줄은 사이트가 보인 이름 그대로 */
+    const ST_DL = (f, og) => `https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?${new URLSearchParams({ fpath: '/storage/www/bbs/6302', fname: f, ogrfname: og })}`;
+    const borrowed = [{ url: 'https://www.seoultech.ac.kr/service/board/rec?do=commonview&bidx=872856', attachments: [
+      { name: '멘토링 계획서(양식).hwp', url: ST_DL('A_.hwp', '멘토링 계획서(양식).hwp') }, { name: '멘토링 계획서(양식).hwp', url: ST_DL('B_.png', '대학생멘토 모집 포스터.png') },
+      { name: '붙임2. 동의 매뉴얼(홈페이지 모바일앱).pdf', url: ST_DL('C_.pdf', '붙임2. 동의 매뉴얼(홈페이지  모바일앱).pdf') }] }];
+    eq('  🔴 이미 실린 빌린 이름은 다듬기가 받는 주소의 원래 이름으로 되돌린다(원칙 7 소급) · 같은 글의 다른 줄과 겹치는 이름만 · 띄어쓰기만 다른 이름은 그대로 · 한 번 더 불러도 0',
+      [AL.stripSiteChrome([borrowed]), borrowed[0].attachments.map((a) => a.name), AL.stripSiteChrome([borrowed])],
+      [1, ['멘토링 계획서(양식).hwp', '대학생멘토 모집 포스터.png', '붙임2. 동의 매뉴얼(홈페이지 모바일앱).pdf'], 0]);
+    /* 리뷰 4차(M4) — 빌린 쪽이 아니라 **주인 줄**의 원래 이름이 띄어쓰기만 다르면(「(홈페이지  모바일앱)」) 두 줄이 다 바뀌어 그 이름이 목록에서 사라졌다 —
+       앱은 PDF 사본 줄을 이름으로 짝지어(attachPdfRowsHtml) 신청서 사본·「양식 채우기」 줄이 사라진다 → 띄어쓰기를 하나로 맞춰 견준다 */
+    const owner = [{ url: 'https://www.seoultech.ac.kr/service/board/rec?do=commonview&bidx=900001', attachments: [
+      { name: '붙임2. 신청서(홈페이지 모바일앱).hwp', url: ST_DL('D_.hwp', '붙임2. 신청서(홈페이지  모바일앱).hwp') }, { name: '붙임2. 신청서(홈페이지 모바일앱).hwp', url: ST_DL('E_.jpg', '홍보 포스터.jpg') }] }];
+    eq('  🔴 주인 줄의 원래 이름이 띄어쓰기만 다르면 주인 줄은 그대로 — 빌린 줄만 제 이름으로(그 이름의 PDF 사본 줄이 사라지지 않게)',
+      [AL.stripSiteChrome([owner]), owner[0].attachments.map((a) => a.name)], [1, ['붙임2. 신청서(홈페이지 모바일앱).hwp', '홍보 포스터.jpg']]);
   }
   {
     const AL = await import(new URL('../collector/attachment-link.mjs', import.meta.url));
@@ -6535,6 +7090,52 @@ console.log('\n■ 공고문 첨부에서 자격 읽기 (2026-08-20)');
         AL.detailAttachments('<span>A요강.hwp</span><a href="./downloadBbsFile.do?atchmnflNo=1">다운로드</a> <a href="./previewBbsFile.do?atchmnflNo=1">미리보기</a> <span>포스터.jpg</span><a href="./downloadBbsFile.do?atchmnflNo=2">다운로드</a>', kgu).map((a) => `${a.name}|${a.url.slice(-12)}`),
         AL.detailAttachments('<a href="/ko/downloads/">양식 다운로드</a>', kgu)],
       [[], ['A요강.hwp|atchmnflNo=1'], []]);
+    /* 사이트가 파일 이름 뒤에 붙인 꼬리 — 용량·내려받은 횟수·미리보기 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 6절 ②③).
+       꼬리 때문에 이름이 확장자로 끝나지 않아 ① 동아대 국어문화원 글은 첨부 둘이 아예 안 잡혔고(주소는 `downloadRun.do?qcode=…` 보통 링크 · 2026-11-25 페이지를 받아 확인)
+       ② 농림축산식품부 글은 잡히고도 문서로 읽히지 않았다(`….hwp &nbsp;&nbsp;&nbsp;(파일 용량 : 1449 KB`). 받을 때 떼고(detailAttachments), 실린 활동 글은 소급한다 */
+    eq('사이트 꼬리 떼기(trimSiteTail) — 용량·내려받은 횟수·미리보기 꼬리만 뗀다 · 닫는 괄호가 없어도 · 본문 문장과 이름 속 괄호·다른 괄호 꼬리는 그대로',
+      ['제안서.hwp &nbsp;&nbsp;&nbsp;(파일 용량 : 1449 KB', '신청서.hwp (다운로드 : 12회)', '신청서.hwp (71KB)', '요강.pdf [123 KB]', '요강.pdf 미리보기',
+        '공고문.hwp', '2026 안내(최종).pdf', '참가 안내', '신청서.hwp 작성 방법 안내', '공고문.hwp (최종)', ''].map((n) => (AL.trimSiteTail || (() => undefined))(n)),
+      ['제안서.hwp', '신청서.hwp', '신청서.hwp', '요강.pdf', '요강.pdf', '공고문.hwp', '2026 안내(최종).pdf', '참가 안내', '신청서.hwp 작성 방법 안내', '공고문.hwp (최종)', '']);
+    const donga = 'https://korea.donga.ac.kr/korea/CMS/Board/Board.do?mCode=MN032&mode=view&mgr_seq=1002&board_seq=8520208';
+    /* 리뷰 2026-11-25 — 위 표본은 100자에서 잘린 뒤의 글자였다. 페이지가 실제로 주는 글자는 꼬리가 둘이고(용량 + 바로보기) &nbsp; 가 확장자에 바로 붙기도 한다 */
+    eq('  실제 글자 — 꼬리가 여럿 이어져도(용량 괄호 + 바로보기) · &nbsp; 가 확장자에 바로 붙어도 · K 한 글자 단위도 뗀다',
+      ['공고문.hwp &nbsp;&nbsp;&nbsp;(파일 용량 : 1449 KB) 바로보기', '2027학년도 모집요강.pdf&nbsp; &nbsp;(다운로드 : 4회) 바로보기', '신청서.hwp (71.5K)', '신청서.hwp\u00a0(12KB)', '요강.pdf (1.2MB, 45회)', '요강.pdf 미리보기 (83KB)'].map((n) => AL.trimSiteTail(n)),
+      ['공고문.hwp', '2027학년도 모집요강.pdf', '신청서.hwp', '신청서.hwp', '요강.pdf', '요강.pdf']);
+    eq('  🔴 뜻이 있는 괄호는 꼬리가 아니다 — 회차·건수 뒤에 글자가 이어지는 괄호 · 숫자 없는 「다운로드 …」 안내는 그대로 둔다(이름이 다른 두 파일이 같은 이름이 되지 않는다)',
+      ['신청서.hwp (1회차)', '신청서.hwp (2회차)', '서류.hwp (3건 이상 제출)', '신청서.hwp (다운로드 후 작성)', '요강.pdf (12회 모집)'].map((n) => AL.trimSiteTail(n)),
+      ['신청서.hwp (1회차)', '신청서.hwp (2회차)', '서류.hwp (3건 이상 제출)', '신청서.hwp (다운로드 후 작성)', '요강.pdf (12회 모집)']);
+    /* 최종 리뷰(로봇 A M3 · 2026-11-26) — 이름표(다운로드·크기·size…)로 시작하는 괄호는 **숫자만 있으면** 꼬리로 봤다 → 「(다운로드 후 2부 작성)」·「(크기 1년 보관)」·「(size: 2 pages)」의 뜻이 잘렸다(장학금 첨부 이름에도 쓰는 함수).
+       이름표 괄호는 「이름표 + 숫자(+ 단위)」만 있을 때만 꼬리다 */
+    eq('  🔴 이름표로 시작해도 숫자 뒤에 글자가 이어지는 괄호는 뜻이다 — 「이름표 + 숫자(+ 단위)」만 꼬리 · 이름표 둘(용량 · 다운로드)도 꼬리',
+      ['신청서.hwp (다운로드 후 2부 작성)', '양식.docx (크기 1년 보관)', '안내.pdf (size: 2 pages)', '요강.pdf (다운로드 2회 이상 금지)', '신청서.hwp (다운로드 12)', '신청서.hwp (Download: 34)', '요강.pdf (파일 크기 : 2.5 MB · 다운로드 : 7회)', '요강.pdf (용량 120KB'].map((n) => AL.trimSiteTail(n)),
+      ['신청서.hwp (다운로드 후 2부 작성)', '양식.docx (크기 1년 보관)', '안내.pdf (size: 2 pages)', '요강.pdf (다운로드 2회 이상 금지)', '신청서.hwp', '신청서.hwp', '요강.pdf', '요강.pdf']);
+    /* 리뷰 3차(M7) — 이름표 괄호를 「이름표 + 숫자」로 좁힌 뒤 못 떼는 꼬리가 생겼다: 「다운로드 횟수」·「다운로드수」·「Downloads」 이름표 · 이름표 쌍 뒤에 단위 붙은 수만 이어지는 꼴(「12회, 1.2MB」) */
+    eq('  이름표 뒤 「횟수」·「수」·영문 복수도 이름표 · 이름표 쌍 뒤에 용량만 이어져도 꼬리 — 뜻이 있는 괄호(「다운로드 수량 2부」)는 그대로',
+      ['신청서.hwp (다운로드 횟수 : 5회)', '신청서.hwp (다운로드수 : 12)', '신청서.hwp (Downloads: 12)', '신청서.hwp (다운로드 : 12회, 1.2MB)', '신청서.hwp (다운로드 12 · 1.2MB)', '신청서.hwp (다운로드 수량 2부)'].map((n) => AL.trimSiteTail(n)),
+      ['신청서.hwp', '신청서.hwp', '신청서.hwp', '신청서.hwp', '신청서.hwp', '신청서.hwp (다운로드 수량 2부)']);
+    eq('  🔴 뷰어 링크는 파일이 아니다 — 「이름 + 미리보기」뿐인 링크는 받는 주소가 분명할 때만 첨부로 센다(뷰어 주소가 같은 이름의 둘째 줄이 되지 않는다) · 용량 꼬리가 붙은 이름은 주소와 상관없이 파일',
+      [AL.detailAttachments('<a href="/synap/doc.html?fn=1">공고문.hwp 미리보기</a>', donga), AL.detailAttachments('<a href="/bbs/1/download.do?f=9">공고문.hwp 미리보기</a>', donga).map((a) => a.name),
+        AL.detailAttachments('<a href="/korea/ajx_json/UploadMgr/downloadRun.do?qcode=Q1">신청서.hwp (71KB) 바로보기</a>', donga).map((a) => a.name),
+        AL.trimSiteTail('공고문.hwp 미리보기', { lonePreview: false }), AL.trimSiteTail('공고문.hwp (71KB) 미리보기', { lonePreview: false })],
+      [[], ['공고문.hwp'], ['신청서.hwp'], '공고문.hwp 미리보기', '공고문.hwp']);
+    eq('  받을 때부터 뗀다 — 동아대 국어문화원 꼴(`<span>신청서.hwp (71KB)</span>` · 주소에 확장자도 내려받기 낱말도 없다): 두 파일이 제 이름과 제 주소로 잡힌다',
+      AL.detailAttachments('<ul class="fileList"><li><a href="/korea/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsMTIyNjA1LFk=" title="새창내려받기"><img src="/resources/_Img/Board/default/ico_hwp.gif" alt="hwp 첨부 파일"> <span> 웹툰 공모전 신청서.hwp (71KB) </span></a></li>'
+        + '<li><a href="/korea/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsMTIyNjA2LFk=" title="새창내려받기"><span> 웹툰 공모전 신청서.pdf (83KB) </span></a></li></ul>', donga),
+      [{ name: '웹툰 공모전 신청서.hwp', url: 'https://korea.donga.ac.kr/korea/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsMTIyNjA1LFk=' },
+        { name: '웹툰 공모전 신청서.pdf', url: 'https://korea.donga.ac.kr/korea/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsMTIyNjA2LFk=' }]);
+    eq('  🔴 파일 이름이 없는 링크는 꼬리가 있어도 첨부가 되지 않는다(「공지사항 (12)」·「자료실 [3건]」) · 내려받기 주소의 꼬리 붙은 이름은 다듬은 이름으로 실린다',
+      [AL.detailAttachments('<a href="/bbs/list.do?id=1">공지사항 (12)</a> <a href="/data/list.do">자료실 [3건]</a>', donga),
+        AL.detailAttachments('<a href="/bbs/1/download.do?f=9">장학금 신청서.hwp (다운로드 : 12회)</a>', donga).map((a) => a.name)], [[], ['장학금 신청서.hwp']]);
+    {
+      const tails = [{ id: 'act-a', attachments: [{ name: '제안서.hwp &nbsp;&nbsp;&nbsp;(파일 용량 : 1449 KB', url: 'https://m.kr/f/1' }, { name: '공고문.hwp', url: 'https://m.kr/f/2' }] },
+        { id: 'act-b', attachments: [{ name: '신청서.hwp (다운로드 : 12회)', url: 'https://m.kr/f/3' }] }, { id: 'act-c' }];
+      const nTrim = (AL.trimActivityTails || (() => undefined))(tails, new Map([['act-b', new Set(['신청서.hwp (다운로드 : 12회)'])]]));
+      eq('  실린 활동 글 소급(trimActivityTails) — 꼬리 붙은 이름만 다듬는다 · 그 이름으로 이미 사본·색인이 있는 줄은 그대로 · 바꾼 수를 돌려준다 · 첨부 없는 글도 지나간다',
+        [nTrim, tails[0].attachments.map((a) => a.name), tails[1].attachments[0].name], [1, ['제안서.hwp', '공고문.hwp'], '신청서.hwp (다운로드 : 12회)']);
+      eq('  수집 로봇이 활동 글을 발행할 때 꼬리를 먼저 다듬고 그다음 같은 파일을 한 줄로 만든다(stripSiteChrome 바로 앞)',
+        /trimActivityTails\(acts\.items, usedAttachNames\(\)\);[^\n]*\nstripSiteChrome\(\[acts\.items\]\);/.test(readText(new URL('../collector/collect.mjs', import.meta.url))), true);
+    }
     /* 🔴 본문이 그림 한 장인 게시판 (2026-11-02 · 홍익대 성취장학·선원가족: `<div class="b-content-box"><img src="/cms/plugin/editorImage.do?$cms$…" data-width="1080" data-height="1920">` —
        헤드리스 브라우저는 봇 차단에 걸려 그림을 못 적고 일반 fetch 물러서기는 글자만 받아 자격이 영영 비었다). 되돌리면 함수가 없다 */
     const hongik = 'https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=158449&noCat=501';
@@ -7274,7 +7875,7 @@ console.log('\n■ 적합도 — 0%를 내는 조건 (2026-08-24)');
   {
     const V = AX.ACT_DETAILS_V, D = AX.ACT_DOCS_V;
     eq('  다시 읽기 판단 한 곳(actRereadNeed) — 옛 자격 판 → details · 자격 판은 같고 서류 판만 옛것 → docs · 둘 다 최신 → 안 읽음 · API 글(자격 있음)은 안 읽고 서류 판으로는 안 읽는다',
-      [AX.actRereadNeed({ excerptsAt: 'x', detailsV: V - 1 }), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V }), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V, documentsV: D }),
+      [AX.actRereadNeed({ excerptsAt: 'x', detailsV: V - 1 }), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V }), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V, documentsV: D, attachV: AX.ACT_ATTACH_V }),
         AX.actRereadNeed({ api: 'k', eligibilityLines: ['a'], excerptsAt: 'x', detailsV: V }), AX.actRereadNeed({ api: 'k', excerptsAt: 'x', detailsV: V }), AX.actRereadNeed({})],
       ['details', 'docs', null, null, null, 'details']);
     const kept = AX.putActivityDocuments({ documents: ['참가신청서'], documentsFrom: '브라우저 본문' }, []);
@@ -7283,20 +7884,97 @@ console.log('\n■ 적합도 — 0%를 내는 조건 (2026-08-24)');
     eq('  서류 칸 쓰기 — 첨부·브라우저에서 읽어 둔 목록(documentsFrom)은 빈 본문이 지우지 않는다 · 본문 목록은 비면 지운다 · 본문이 목록을 주면 본문이 이긴다(출처 표식도 뗀다) · 늘 판을 적는다',
       [kept.documents, kept.documentsV === D, wiped.documents, wiped.documentsV === D, kept.docsV === undefined, put.documents, put.documentsFrom], [['참가신청서'], true, undefined, true, true, ['작품 설명서'], undefined]);
     eq('  서류 칸만 다시 읽는 갈래는 자격·발췌를 건드리지 않고 넘어간다(같은 판으로 이미 읽었다) · 못 받으면 이레 뒤에 다시 · 리포트의 「남은」 수도 같은 판단',
-      [/if \(need === 'docs'\) \{\s*\/\*[^*]*\*\/\s*if \(detail\.text\) \{ putActivityDocuments\(it, activityDocuments\(detail\.text\), null, \{ thin: thinText\(detail\.text\) \}\); delete it\.detailsTriedAt; \} else it\.detailsTriedAt = todayIso;\s*actBackfilled \+= 1; actDocsBackfilled \+= 1;\s*continue;/.test(cm),
-        /남은 \$\{acts\.items\.filter\(\(n\) => actRereadNeed\(n\)\)\.length\}건/.test(cm)], [true, true]);
+      [/if \(need === 'docs'\) \{\s*\/\*[^*]*\*\/\s*if \(detail\.text\) \{ (?:const docsBefore = \(it\.documents \|\| \[\]\)\.length; )?putActivityDocuments\(it, activityDocuments\(detail\.text\), null, \{ thin: thinText\(detail\.text\) \}\);(?: actAttachAdded \+= mergeActAttachments\(it, detail\.attachments\);)? delete it\.detailsTriedAt;(?: if \(\(it\.documents \|\| \[\]\)\.length < docsBefore\) actDocsShrunk\.push\(`[^`\n]*`\);)? \} else it\.detailsTriedAt = todayIso;\s*actBackfilled \+= 1; actDocsBackfilled \+= 1;\s*continue;/.test(cm),   // 2026-11-26 — 받은 김에 첨부도 합친다(아래 줄이 잰다) · 자격·발췌는 그대로 · 리뷰 10차 — 서류 줄이 준 글 세기(앞뒤 두 문장)만 더 들어갈 수 있다 · 리뷰 11차 — 그 push 는 템플릿 글자 하나로 못 박는다(같은 줄 뒤에 자격 다시 읽기를 붙여도 통과하던 구멍)
+        /남은 \$\{left\.fill\}건/.test(cm)], [true, true]);   // 「남은」 은 같은 판단(actRereadNeed)으로 세되 첨부만 다시 살필 글은 따로 적는다(actRereadLeft · 리뷰 2026-11-25)
   }
+  /* 다시 읽을 때 첨부를 합친다 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 6절 ①) — 수집 로봇의 다시 읽기가 상세가 준 첨부를 버려,
+     강원대 재능봉사 캠프 글은 지금 파일 둘이 보이는데 실린 첨부가 없었다. 있던 줄은 지우지 않고 새 파일만 더한다(같은 파일은 한 줄 — rescue-plan newAttachments).
+     열려 있는 게시판 글은 첨부 판(attachV)으로 한 번 소급해 다시 읽는다 */
+  {
+    const V = AX.ACT_DETAILS_V, D = AX.ACT_DOCS_V, A = AX.ACT_ATTACH_V, T = '2026-11-25';
+    const it = { attachments: [{ name: '공고문.hwp', url: 'https://x.kr/d/1' }, { name: '포스터.png', url: 'https://x.kr/d/2' }] };
+    const added = AX.mergeActAttachments(it, [{ name: '공고문.hwp', url: 'https://x.kr/d/1' }, { name: '신청서.hwp', url: 'https://x.kr/d/3' }, { name: '신청서.hwp (다운로드 : 3회)', url: 'https://x.kr/d/3' }]);
+    eq('다시 읽은 첨부 합치기 — 있던 줄은 그대로(차례도) · 새 파일만 더한다 · 같은 파일은 한 줄 · 읽은 판을 적는다',
+      [added, it.attachments.map((a) => a.name), it.attachV === A], [1, ['공고문.hwp', '포스터.png', '신청서.hwp'], true]);
+    const none = {};
+    eq('  찾은 것이 없어도 판은 적는다(다시 열지 않는다) · 있던 줄을 지우지 않는다',
+      [AX.mergeActAttachments(none, []), none.attachments, none.attachV === A, AX.mergeActAttachments(it, []), it.attachments.length], [0, [], true, 0, 3]);
+    /* 🔴 다시 읽은 글에는 **믿는 첨부만** 더한다 (리뷰 2026-11-25) — 상세가 준 첨부에는 주소에 file·attach 가 든 사이트 메뉴 링크가 섞인다(광운대 글마다 7개 · 성균관대 「부속기관」).
+       새 글은 같은 주소가 세 글 이상이면 걷히지만(stripSiteChrome), 이미 걷혀 깨끗한 글을 한 건씩 다시 읽으면 그 링크가 그 글에만 돌아와 남는다.
+       장학금의 첨부 살피기가 11-17 에 같은 일을 겪어 세운 선(rescue-plan trustedAttachment — 이름이 파일 이름이거나 주소가 분명한 내려받기 꼴)을 그대로 쓴다 */
+    const clean = { attachments: [{ name: '요강.hwp', url: 'https://kw.kr/down?no=1' }] };
+    const addedTrusted = AX.mergeActAttachments(clean, [{ name: '부설연구기관', url: 'https://kw.kr/research_attach.jsp' }, { name: '대학정보공시', url: 'https://kw.kr/info/list.do?filePath=/a/b' },
+      { name: '첨부파일 다운로드', url: 'https://kw.kr/bbs/fileDown.do?fileNo=9' }, { name: '한글뷰어 다운로드', url: 'https://kw.kr/viewer/down.do?fileNo=1' }, { name: '본문이미지-1.jpg', url: 'https://kw.kr/img/1.jpg', bodyImage: true },
+      { name: '신청서.hwp', url: 'https://kw.kr/down?no=2' }, { name: '참가 신청 양식', url: 'https://kw.kr/bbs/fileDown.do?fileNo=3' }]);
+    eq('  🔴 다시 읽은 글에는 믿는 첨부만 더한다 — 사이트 메뉴 링크·단추 글자·뷰어 안내·본문 그림은 적지 않는다 · 이름이 파일 이름이거나 주소가 분명한 내려받기 꼴인 것만',
+      [addedTrusted, clean.attachments.map((a) => a.name)], [2, ['요강.hwp', '신청서.hwp', '참가 신청 양식']]);
+    /* 최종 리뷰(2026-11-26 · 첨부 수리 리뷰에서 미뤘던 셋) — ① 다시 읽은 페이지가 아직 **그 글**인지 본다(주소가 다른 글·목록으로 바뀌면 남의 첨부·서류가 붙는다 — 장학금의 fallbackIsThisNotice 와 같은 확인 ·
+       제목 낱말이 그 페이지에 하나라도 있어야 한다 · 제목이 흔한 말뿐이면 가릴 수 없어 받는다) ② 서류 칸만 다시 읽는 갈래도 첨부를 합친다(안 합치면 다음 실행에 첨부 갈래로 한 번 더 받는다)
+       ③ 꼬리를 떼지 않을 이름(그 이름으로 받은 원본·사본이 있는 첨부)은 순수 함수가 고른다(수집 로봇은 불러오면 돌아 관문이 못 쟀다) */
+    eq('다시 읽은 페이지가 그 글인가(rereadIsThisPost) — 제목 낱말이 페이지에 있다 · 다른 글 페이지는 아니다 · 제목이 흔한 말뿐이면 받는다 · 수집 로봇은 아닌 페이지면 이레 뒤에 다시 연다(남의 첨부·서류를 안 붙인다)',
+      [(AX.rereadIsThisPost || (() => null))('제10회 농촌 아이디어 공모전\n참가 대상 전국 대학생', '제10회 농촌 아이디어 공모전'), (AX.rereadIsThisPost || (() => null))('도시 재생 해커톤 참가자 모집\n참가 대상 전국 대학생', '제10회 농촌 아이디어 공모전'),
+        (AX.rereadIsThisPost || (() => null))('아무 글자', '참가자 모집 안내'), /const detail = await fetchDetail\(it\);\s*\n\s*if \(detail\.text && !rereadIsThisPost\(detail\.text, it\.title\)\) \{ it\.detailsTriedAt = todayIso; it\.rereadMiss = [^\n]*?actBackfilled \+= 1; continue; \}/.test(cm)],
+      [true, false, true, true]);
+    /* 리뷰 3차(M6) — 제목 낱말 하나만 있으면 통과해, 「2026년」 같은 흔한 낱말 하나로 거의 모든 페이지가 그 글이 됐다 → 숫자가 없는 제목 낱말 둘(그런 낱말이 하나뿐이면 하나) ·
+       진짜 글인데 제목 낱말이 페이지에 없으면(스크립트로 그리는 글) 이레마다 영영 다시 열었다 → 두 번 아니면 그만 연다(rereadMiss) */
+    const RP = AX.rereadIsThisPost || (() => null);
+    const T2 = '청년 체인지메이커 아카데미 2026년 참가자 모집';
+    eq('  🔴 그 글인가는 숫자 없는 제목 낱말 둘로 본다(그런 낱말이 하나뿐이면 하나) — 「2026년」 하나·「아카데미」 하나만 든 페이지는 아니다 · 둘 다 있으면 그 글 · 숫자 낱말뿐인 제목은 그 낱말들로(둘까지) · 흔한 말뿐이면 받는다',
+      [RP('2026년 공지 목록', T2), RP('평생교육 아카데미 안내', T2), RP('체인지메이커 아카데미 참가 안내', T2), RP('2026년 제5기 서포터즈 활동 안내', '2026년 제5기 청년 서포터즈 모집'),
+        RP('2026년 행사', '2026년 제5기'), RP('2026년 제5기 안내', '2026년 제5기'), RP('아무 글자', '참가자 모집 안내')],
+      [false, false, true, true, false, true, true]);
+    /* 리뷰 4차(M6) — 「그만」 이 영구였다: 자격 규칙 판(ACT_DETAILS_V)이 올라가도 그 글은 다시 안 읽어 소급(원칙 7)에서 빠졌고, 리포트의 「남은」 수에서도 소리 없이 빠졌다 */
+    const DV = AX.ACT_DETAILS_V;
+    eq('  🔴 다시 읽은 페이지가 두 번 그 글이 아니면 그만 연다(rereadMiss — 스크립트로 그리는 글은 다시 열어도 같다) · 🔴 자격 규칙 판이 바뀌면 다시 연다(센 판 rereadMissV) · 맞으면 센 것을 지운다 · 수집 로봇이 판과 함께 센다',
+      [AX.actRereadNeed({ rereadMiss: 2, rereadMissV: DV }), AX.actRereadNeed({ rereadMiss: 2, rereadMissV: DV - 1 }), AX.actRereadNeed({ rereadMiss: 2 }), AX.actRereadNeed({ rereadMiss: 1, rereadMissV: DV }),
+        /it\.rereadMiss = it\.rereadMissV === ACT_DETAILS_V \? \(it\.rereadMiss \|\| 0\) \+ 1 : 1; it\.rereadMissV = ACT_DETAILS_V;/.test(cm), /if \(detail\.text && it\.rereadMiss\) \{ delete it\.rereadMiss; delete it\.rereadMissV; \}/.test(cm)],
+      [null, 'details', 'details', 'details', true, true]);
+    eq('  서류 칸만 다시 읽는 갈래도 새 첨부를 합친다(믿는 첨부만 · 있던 줄 그대로)', /if \(need === 'docs'\) \{[\s\S]{0,400}?actAttachAdded \+= mergeActAttachments\(it, detail\.attachments\)[\s\S]{0,400}?continue;/.test(cm), true);   // 뒤 창 200→400 — 리뷰 10차가 그 사이에 줄 준 글 세기를 넣었다
+    /* 리뷰 10차 — 서류 판을 올려 열린 글의 서류 칸만 다시 읽을 때 껍데기가 아닌 본문이 빈 목록·짧은 목록을 내면 서류 줄이 준다 — 활동 본문은 저장소에 없어 미리 잴 수 없다 →
+       줄이 준 글은 수집 리포트에 이름과 줄 수를 남긴다(첫 실행 리포트로 본다) */
+    eq('  서류 칸만 다시 읽어 서류 줄이 준 글은 리포트에 이름과 줄 수를 남긴다',
+      [/const docsBefore = \(it\.documents \|\| \[\]\)\.length;/.test(cm), /if \(\(it\.documents \|\| \[\]\)\.length < docsBefore\) actDocsShrunk\.push\(/.test(cm),
+        /서류 칸만 다시 읽어 서류 줄이 준 글 \$\{actDocsShrunk\.length\}건/.test(cm)], [true, true, true]);
+    {
+      const AL0 = await import('../collector/attachment-link.mjs');
+      const used = (AL0.usedAttachNamesFrom || (() => new Map()))({ formsIndex: ['x\ty\t신청서.hwp (71KB)\tz\tact-1', 'x\ty\t\tz\tact-2', '', 'x\ty\t요강.pdf\tz\t'].join('\n'),
+        pdfIndexes: [{ items: { 'act-1': [{ name: '공고문.hwp 미리보기' }], 'act-3': [{ name: '양식.hwp' }, null] } }, null, { items: { 'act-3': [{ name: '양식.hwp' }] } }] });
+      eq('  꼬리를 떼지 않을 이름(usedAttachNamesFrom) — 신청서 색인 줄(다섯째 칸 = 글 id · 셋째 칸 = 이름) · 두 PDF 색인의 줄 이름 · 빈 칸·빈 줄·깨진 색인은 건너뛴다 · 수집 로봇이 이 함수를 쓴다',
+        [[...used.entries()].map(([k, v]) => [k, [...v].sort()]), /usedAttachNamesFrom\(\{/.test(cm)],
+        [[['act-1', ['공고문.hwp 미리보기', '신청서.hwp (71KB)']], ['act-3', ['양식.hwp']]], true]);
+    }
+    const cur = { excerptsAt: 'x', detailsV: V, documentsV: D };
+    eq('  리포트의 「남은」 수 — 마감·발췌를 채울 글과 첨부만 다시 살필 글을 따로 센다(첨부만 살핀 글을 「마감·발췌를 채웠다」고 적지 않는다)',
+      [(AX.actRereadLeft || (() => undefined))([cur, { ...cur, attachV: A }, { excerptsAt: 'x', detailsV: V - 1 }, { ...cur, documentsV: D - 1 }, { ...cur, deadline: '2026-11-24' }, null, { rereadMiss: 2, rereadMissV: V }], T),
+        /const left = actRereadLeft\(acts\.items\);/.test(cm), /남은 \$\{left\.fill\}건은 다음 실행에/.test(cm), /첨부를 다시 살폈습니다 \(새로 찾은 파일 \$\{actAttachAdded\}개 · 남은 \$\{left\.attach\}건은 다음 실행에\)/.test(cm),
+        /전에 실린 글 \$\{actBackfilled - actAttachBackfilled\}건의 원문을 다시 읽어 마감·발췌를 채웠습니다/.test(cm), /그만 연 글 \$\{left\.gaveUp\}건/.test(cm)],
+      [{ fill: 2, attach: 1, gaveUp: 1 }, true, true, true, true, true]);   // 그만 연 글도 센다 — 소리 없이 빠지지 않게(리뷰 4차 M6)
+    eq('  다시 읽기 판단 — 다른 까닭이 없고 첨부 판이 옛것인 열린 게시판 글만 attach · 적은 뒤에는 안 읽는다 · 마감 당일은 열린 글 · 마감 지난 글·API 글·관리자 숨김 글은 아니다 · 자격 판이 옛것이면 그쪽이 먼저',
+      [AX.actRereadNeed(cur, T), AX.actRereadNeed({ ...cur, attachV: A }, T), AX.actRereadNeed({ ...cur, deadline: T }, T), AX.actRereadNeed({ ...cur, deadline: '2026-11-24' }, T),
+        AX.actRereadNeed({ ...cur, api: 'k', eligibilityLines: ['a'] }, T), AX.actRereadNeed({ ...cur, hidden: true }, T), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V - 1 }, T)],
+      ['attach', null, 'attach', null, null, null, 'details']);
+    /* 리뷰 10차 — 서류 판(ACT_DOCS_V)을 올리면 마감 지난 글까지 다시 열었다(첨부만 다시 읽는 갈래는 이미 건너뛴다) · 서류 칸만 고치는 갈래라 마감이 지나면 학생이 쓸 일이 없다 ·
+       자격 판이 옛것인 글(details)은 마감 지난 글도 연다 — 그 갈래는 마감일까지 다시 읽는다(잘못 읽은 마감이 고쳐질 수 있다) */
+    eq('  서류 판만 옛것인 글 — 열린 글·마감 당일은 docs · 마감 지난 글은 서류 판으로는 열지 않는다 · 자격 판이 옛것이면 마감 지난 글도 details',
+      [AX.actRereadNeed({ ...cur, documentsV: D - 1, attachV: A }, T), AX.actRereadNeed({ ...cur, documentsV: D - 1, attachV: A, deadline: T }, T),
+        AX.actRereadNeed({ ...cur, documentsV: D - 1, attachV: A, deadline: '2026-11-24' }, T), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V - 1, deadline: '2026-11-24' }, T)],
+      ['docs', 'docs', null, 'details']);
+    eq('  수집 로봇 — 첨부만 다시 읽는 갈래는 첨부만 합치고 넘어간다(자격·발췌·마감은 그대로 · 못 받으면 이레 뒤에) · 자격까지 다시 읽는 갈래도 첨부를 합친다 · 새 글은 읽은 판을 적는다',
+      [/if \(need === 'attach'\) \{[^}]*?if \(detail\.text\) \{ actAttachAdded \+= mergeActAttachments\(it, detail\.attachments\); delete it\.detailsTriedAt; \} else it\.detailsTriedAt = todayIso;\s*actBackfilled \+= 1; actAttachBackfilled \+= 1;\s*continue;\s*\}/.test(cm),
+        /if \(detail\.text\) mergeActAttachments\(it, detail\.attachments\);/.test(cm), /if \(detail\.text\) it\.attachV = ACT_ATTACH_V;/.test(cm)], [true, true, true]);
+  }
+
   /* 리뷰 확정 셋(2026-11-15 #7·#8·#9) — 첨부·브라우저 자격 글은 본문 재읽기를 안 한다 · 껍데기 본문이 읽어 둔 서류를 안 지운다 · API 재구성이 서류를 이어받는다 */
   {
     const V = AX.ACT_DETAILS_V, D = AX.ACT_DOCS_V;
     const shell = '메뉴 홈 로그인'.repeat(3);
     const kept = AX.putActivityDocuments({ documents: ['참가신청서 1부'] }, [], null, { thin: AX.thinText(shell) });
     eq('  #7 자격을 첨부·요강·브라우저에서 읽은 글은 본문 서류 재읽기 대상이 아니다(첨부 로봇이 그 글자에서 읽는다) · #9 껍데기 본문은 읽어 둔 서류를 안 지운다(판만 적는다)',
-      [AX.actRereadNeed({ excerptsAt: 'x', detailsV: V, eligibilityFrom: '공고문 첨부(OCR)' }), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V }), kept.documents, kept.documentsV === D, AX.thinText(shell), AX.thinText('가'.repeat(400))],
+      [AX.actRereadNeed({ excerptsAt: 'x', detailsV: V, eligibilityFrom: '공고문 첨부(OCR)', attachV: AX.ACT_ATTACH_V }), AX.actRereadNeed({ excerptsAt: 'x', detailsV: V }), kept.documents, kept.documentsV === D, AX.thinText(shell), AX.thinText('가'.repeat(400))],
       [null, 'docs', ['참가신청서 1부'], true, true, false]);
     const adocs = readText(new URL('../collector/activity-docs.mjs', import.meta.url));
     eq('  #7 첨부 로봇 staleDocs 가 서류 판(documentsV)이 옛것인 첨부 자격 글도 한 번 다시 열고 · 읽은 뒤 판을 적는다',
-      [/staleDocs = \(n\) => [^\n]*n\.documentsV !== ACT_DOCS_V/.test(adocs), /n\.documentsV = ACT_DOCS_V;/.test(adocs)], [true, true]);
+      [/staleDocs = \(n, today = kstToday\(\)\) => [^\n]*n\.documentsV !== ACT_DOCS_V/.test(adocs), /n\.documentsV = ACT_DOCS_V;/.test(adocs)], [true, true]);   // 오늘 인자는 리뷰 10차(마감 지난 글은 서류 판으로 안 연다)
     const OM = await import('../collector/open-api-map.mjs');
     const om = readText(new URL('../collector/open-api-map.mjs', import.meta.url));
     eq('  #8 API 로봇이 글을 다시 만들 때 오늘 서류가 없으면 어제 서류(출처·판 포함)를 이어받는다',
@@ -7492,8 +8170,9 @@ console.log('■ 마감 판정이 앱을 켠 시각에 굳지 않는다 (2026-08
   }
   eq('  사본으로 연 시트에서는 신청을 시작·이어가지 않는다(양식 흐름이 넘어진다)', /const gone = !findSch\(id\);\s*const canApply = lock\.canApply && !gone;/.test(allApp), true);
   eq('  사본은 공고 목록을 다 받았을 때만 뜨고, 바뀌었을 때만 적는다', /function snapApplications\(resolve\) \{\s*if \(appsDataState\(\) !== 'ok'\) return false;/.test(allApp) && /if \(a\.snap && JSON\.stringify\(a\.snap\) === json\) continue;/.test(allApp), true);
+  /* 2026-11-23 — openDetail 에 둘째 인자(opts.keepScroll · 「확인했어요」 뒤 보던 자리)가 붙어 머리 모양만 넓힌다 · 하는 일(머리에서 사본으로 찾는다)은 그대로 */
   /* 창 200 → 600자 (2026-11-15) — 이용 횟수 세기(b8c227c5 · trackUse 두 줄)가 함수 머리에 들어와 appSch 가 200자 밖으로 밀렸다. 하는 일은 그대로(머리에서 사본으로 찾는다)라 창만 넓힌다 */
-  eq('  상세 시트·패널의 제출/결과 단추가 사본으로도 찾는다(appSch)', /function openDetail\(id\) \{[\s\S]{0,600}?const sch = appSch\(id\);/.test(allApp) && /const sch = appSch\(id\);   \/\/ 사본으로 보이는 줄의 단추도/.test(allApp), true);
+  eq('  상세 시트·패널의 제출/결과 단추가 사본으로도 찾는다(appSch)', /function openDetail\(id(, opts)?\) \{[\s\S]{0,600}?const sch = appSch\(id\);/.test(allApp) && /const sch = appSch\(id\);   \/\/ 사본으로 보이는 줄의 단추도/.test(allApp), true);
   eq('  내려간 공고에 결과를 적으면 줄이 사라지므로 실행 취소를 준다', /if \(!findSch\(sch\.id\)\) toast\([^\n]*\{ label: '실행 취소', run: \(\) => undoProgress\(sch\.id\) \}\)/.test(allApp), true);
   eq("  '목록에서 내려감' 카드는 없다", /appCardGone|badge-gone/.test(appSource()), false);
   /* 되돌리기는 공고를 요구하면 안 된다 — 요구하면 사라진 공고의 기록이 영영 안 지워진다
@@ -8792,6 +9471,21 @@ console.log('\n■ 분교 이름이 로봇과 앱에서 같은가 (갈라지면 
   });
   eq('  서버를 안 쓴다고 적은 드라이버가 정말 주소를 안 연다', fakeNoServer, []);
 
+  /* 🔴 ②-4 **숨은 요소를 「보일 때까지」 기다리면 시한을 다 쓴다** (2026-11-26 · 화면 검사가 26분 예산을 넘겨 main 이 빨갛게 끝났다).
+     `waitForSelector` 의 기본은 state:'visible' 이다 — `#notify-sheet[hidden]` 은 hidden 칸이 달린 요소라 **끝내 보이지 않는다**.
+     그래서 알림 동의 시트를 닫은 뒤 「닫혔나」 기다림이 시트가 이미 닫혔는데도 매번 시한(4초)을 다 채웠다
+     (onboard-helper 의 dismissNotify 와 그 몸을 베낀 드라이버 다섯 · 활동 드라이버 한 번에 7번 = 28초).
+     hidden 칸으로 고르는 기다림은 state 를 적는다('attached' = 그 칸이 붙으면 · 'hidden' = 안 보이면). `:not([hidden])` 은 보일 때까지가 맞다 */
+  const hiddenWaits = [];
+  for (const f of names) {
+    readText(new URL(f, dir)).split('\n').forEach((l, i) => {
+      for (const m of l.matchAll(/waitForSelector\(\s*(['`"])([^'`"]*)\1\s*(?:,\s*\{([^}]*)\})?/g)) {
+        if (/\[hidden\]/.test(m[2].replace(/:not\([^)]*\)/g, '')) && !/state\s*:/.test(m[3] || '')) hiddenWaits.push(`${f}:${i + 1} ${m[2]}`);
+      }
+    });
+  }
+  eq('숨은 요소(hidden 칸)를 기다리는 드라이버는 state 를 적는다 — 기본(보일 때까지)이면 끝내 안 돌아와 시한을 다 쓴다', hiddenWaits, []);
+
   /* 🔴 **화면이 숨기는 학교와 로봇이 수집하는 학교가 갈라지면 안 된다** (2026-09-02 코드 리뷰).
      `match-engine.js` 의 `SERVED_SCHOOLS` 는 `collector/schools.json` 의 활성 학교를
      그대로 옮겨 적은 것이다. 같은 사실이 두 곳에 있으면 반드시 갈라진다 — 학교를 다시
@@ -8878,6 +9572,8 @@ console.log('\n■ 분교 이름이 로봇과 앱에서 같은가 (갈라지면 
     { ...wsBase, id: 'sample-closed', name: '표본 장학금 (마감 지남)', deadline: '2020-01-31', eligibilityLines: ['직전학기 평점 2.5 이상인 자'] },
     /* 기한도 자격도 못 읽은 정식 공고(2026-11-16) — 앱은 카드로 안 그리고 게시판 새 공고 한 줄로 싣는다(match-engine feedOnlyFormal) */
     { ...wsBase, id: 'sample-feed-only', name: '표본 장학금 (기한·자격 못 읽음)', listedAt: new Date().toISOString().slice(0, 10), sourceUrl: 'https://example.ac.kr/notice/feed-only-1', eligibilityLines: [] },
+    /* 작성형 서류가 있는 공고(리뷰 12차) — 신청 버튼 칸막이가 서류 이름 짧게(data.js docShortName)를 싣지 않아도 표본 셋엔 작성형 서류가 없어 초록이었다(실제 열린 공고에선 도구가 멈췄다) */
+    { ...wsBase, id: 'sample-essay', name: '표본 장학금 (자기소개서)', deadline: '2099-12-31', eligibilityLines: ['학부 재학생'], documents: ['자기소개서 1부(자유 양식)', '재학증명서 1부'] },
   ] }));
   const run = (args) => {
     try {
@@ -8887,6 +9583,11 @@ console.log('\n■ 분교 이름이 로봇과 앱에서 같은가 (갈라지면 
   };
 
   /* 🔴 **실제로 돌려서** 앱과 같은 답을 내는지 본다 — 글자만 훑으면 빈 파일도 통과한다 */
+  {
+    const outEssay = run(['sample-essay']);
+    eq('작성형 서류가 있는 공고에서도 도구가 끝까지 돈다 — 신청 버튼이 앱 지원문서로 가고 넘어지지 않는다(서류 이름 짧게가 칸막이에 실린다 · 리뷰 12차)',
+      [/누르면 → 양식 작성 화면 \(prep:sample-essay/.test(outEssay), /ReferenceError|is not defined/.test(outEssay)], [true, false]);
+  }
   const reg2 = JSON.parse(readText(wsReg));
   const ME4 = createRequire(import.meta.url)('../match-engine.js');
   /* 목록(상한 5)과 상세(전부)의 줄 수가 **다른** 공고를 골라야 그날의 실수를 재현 검사할 수 있다 */
@@ -10788,6 +11489,10 @@ console.log('\n■ 못 읽은 금액 어림잡기 (2026-09-17 개발자 지시)'
       [/btn-apply-all/.test(h2), /function (?:renderBulkPrep|applyAll|bulkStart|bulkTargets)\(/.test(appSource()), /btn-apply-all|\.bulk-row|\.bulk-reqs/.test(css)], [false, false, false]);
     eq('  .hero-tiles 가 세로 여백을 갖는다 (파일 끝 블록에서)',
       /\.hero-tiles \{[^}]*margin: var\(--sp-3\)/.test(tail), true);
+    /* 2026-11-22 개발자 지시 "탭은 한 줄로 표시되는데, 옆으로 넘길 수 있게" — 칸이 열둘이라도 한 줄 · 옆으로 구른다 · 칸이 줄어들지 않는다 */
+    eq('  그림 칸은 한 줄로 옆으로 넘긴다 (flex · 가로 스크롤 · 칸 폭 고정 · 줄바꿈 없음)',
+      /\.hero-tiles \{[^}]*display: flex;[^}]*overflow-x: auto;/.test(tail) && !/\.hero-tiles \{[^}]*flex-wrap: wrap/.test(tail)
+      && /\.hero-tiles > \.hero-tile \{ flex: 0 0 /.test(tail), true);
     eq('  그림 칸 위아래에 구분선이 없다 (2026-10-01 CTO 지시)',
       /\.hero-tiles \{[^}]*border/.test(tail), false);
   }
@@ -10858,6 +11563,105 @@ console.log('\n■ 못 읽은 금액 어림잡기 (2026-09-17 개발자 지시)'
       ND.newsDesc('<h3>2026학년도 2학기 학습법 특강 안내</h3><p>작성일 2026.10.02</p><p><img src="poster.jpg"></p><div>이전글 [학사] 2025학년도 겨울 계절학기 수강신청 일정 안내</div><div>다음글 [취업] 2025 하반기 공기업 채용설명회 참가 신청 안내</div>', '2026학년도 2학기 학습법 특강 안내'), '');
     eq('  🔴 서울대 꼴 — 「목록보기 다음글이 없습니다.」 뒤 남의 제목·주소 → 빈 값',
       ND.newsDesc('<h3>2026학년도 2학기 리포트 집중지도(1차) 참가자 발표</h3><p><img src="a.png"></p><a>목록보기</a><div>다음글이 없습니다.</div><div>2026년 우양재단「동행 장학」장학생 모집</div><div>서울특별시 관악구 관악로 1, 서울대학교 61동 201호(우편번호 08826)</div>', '2026학년도 2학기 리포트 집중지도(1차) 참가자 발표'), '');
+    /* 🔴 본문 밖 글자를 요약으로 싣지 않는다 2차 (2026-11-23 — 지도 시안 작업 중 서울과기대 「도서관 첫 대출자」 요약이 다른 글 제목으로 이어진 것을 발견 ·
+       요약이 보이는 821건의 글 화면을 다시 받아 전수: 실린 요약 중 본문 밖 글자가 든 것 50건 · 6개교). 원인은 두 갈래 —
+       ① 제목 자리를 잘못 고른다: 「이전글 …」·「… 다음글」 줄, 홀로 선 「이전글·다음글」 바로 아래 줄(비슷한 제목의 이웃 글), 제목과 닮은 첨부 파일 이름 줄
+       ② 본문 밖 글자를 못 알아본다: 그림 단추의 alt 뿐인 「이전·다음·목록」, 표 설명 <caption>, 「카카오톡으로 공유하기」, 「(다운로드 : 4284)」, 글 머리(<header>)째 지워진 제목.
+       이웃 글은 같은 학교 소식 파일에 없는 글이라 형제 제목(셋째 인자)으로는 못 막는다. 표본은 그 화면들의 꼴을 본떴다 — 실데이터를 읽지 않는다. */
+    const stT = '🎁 도서관 첫 대출자를 찾습니다~ 이벤트 안내 (50명에게 문화상품권 2만원권 추첨 증정, ~11/30)';
+    const stPage = ['<table class="tbl_view"><caption class="screen_hide">대학공지사항 게시글 확인</caption><tbody><tr>', '<th scope="row">제목</th>', `<td colspan="5">${stT}</td>`, '</tr><tr>',
+      '<th scope="row">작성자</th>', '<td>도서관</td>', '<th scope="row">조회수</th>', '<td>11069</td>', '<th scope="row">날짜</th>', '<td>2026-11-02</td>', '</tr><tr>',
+      '<th scope="row">첨부파일</th>', '<td colspan="5"><ul class="list_attach"></ul></td>', '</tr><tr>', '<td class="cont" colspan="6"><div>',
+      '<p><img alt="" src="poster.png" /></p>', '<p>&nbsp;</p>', '<p>※ 당첨자 발표 : 12월 중 도서관 홈페이지</p>', '<p>※ 문의 : 도서관&nbsp;970-9041</p>', '</div></td></tr></tbody></table>',
+      '<ul class="wrap_order"><li class="prev">', '<strong><img src="/common/images/board/th_prev.png" alt="이전" /></strong>',
+      '<p><a href="?do=commonview&bnum=4691&bidx=897360">[국제교류처] 2026학년도 하반기 무료 영어 클리닉(English Clinic) 참여자 모집(재학생/교직원, 그룹상담 가능)</a></p></li>',
+      '<li class="next">', '<strong><img src="/common/images/board/th_next.png" alt="다음" /></strong>',
+      '<p><a href="?do=commonview&bnum=4691&bidx=897321">[산학협력단] 2026년 하반기 산학협력단 연구자 워크숍 온라인 실시 안내</a></p></li></ul>',
+      '<div class="wrap_btn"><a href="?do=list&bnum=4691"><img src="/common/images/board/btn_list_ko.gif" alt="목록" /></a></div>'].join('\n');
+    eq('  🔴 서울과기대 꼴 — 「이전·다음·목록」이 그림 단추의 alt 뿐이고 아래 두 글이 소식 파일에 없어도 → 본문 두 줄까지만 (남의 제목이 붙었다)',
+      ND.newsDesc(stPage, stT, [stT]), '※ 당첨자 발표 : 12월 중 도서관 홈페이지 ※ 문의 : 도서관 970-9041');
+    const ssT = '봉사 해외선교봉사 (IMPACT 41기) 추가 모집';
+    const ssT2 = ssT.slice(3);   // 게시판 화면의 제목 — 소식 파일은 분류 낱말(「봉사 」)을 앞에 붙여 둔다
+    const ssBody = '교목실 학원선교팀에서 겨울방학 해외선교봉사(IMPACT 41기)에 함께할 학생을 아래와 같이 추가로 모집합니다.';
+    const ssHot = '<h5>HOT 공지사항</h5><ul class="best_post"><li><a href="/공지사항/?slug=a">★ 2026학년도 2학기 특별장학금(주거비, 교통비, 근면숭실, 공인어학시험) 신청 안내</a></li><li><a href="/공지사항/?slug=b">2026-2차 숭실대학교 신입직원 채용공고</a></li></ul>';
+    const ssPage = (prev, next) => [`<title>${ssT2} – 숭실대학교</title>`, `<h2>${ssT2}</h2>`, `<p>${ssBody}</p>`, '<a href="https://scatch.ssu.ac.kr/공지사항/?paged=1">목록</a>',
+      `<a href="/공지사항/?slug=p"><small><i class="ion"></i><br />이전글</small>${prev}</a>`, '<hr />', `<a href="/공지사항/?slug=n">${next} <small>다음글<br /><i class="ion"></i></small></a>`, ssHot].join('\n');
+    eq('  🔴 숭실 꼴 — 「목록」 아래 「이전글 <다시 올린 같은 제목>」·「<같은 제목> 다음글」 줄을 제목 자리로 고르지 않는다 (그 아래 「HOT 공지사항」 옆 칸이 요약이 됐다)',
+      [ND.newsDesc(ssPage(ssT2, '★ 2027학년도 1학기 주한미군상공회의소 미래의동반자재단 장학생 선발 공고 (~11/25 수 15시)'), ssT, [ssT]), ND.newsDesc(ssPage('2026-2차 숭실대학교 신입직원 채용공고', ssT2), ssT, [ssT])],
+      [ssBody, ssBody]);
+    const kgT = '[일반] 2026학년도 2학기 졸업시험 관련 안내';
+    const kgPage = ['<title>대학공지사항 | 경기대학교</title>', '<span class="cate">[일반]</span>', `<h4>${kgT.slice(5)}</h4>`, '<dl><dt>작성자</dt>', '<dd>일반대학원</dd>', '<dt>작성일</dt>', '<dd>2026년 11월 23일 11시 31분 01초</dd></dl>',
+      `<div class="view_cont"><p><img src="exam01.png" alt="${kgT.slice(5)}"></p></div>`, '<div class="attach"><span>졸업시험 관련 안내01.png</span> <a href="./download.do?no=1">다운로드</a></div>', '<a href="./list.do">목록</a>',
+      '<div class="move_item prev"><div class="move_title"><em>이전글</em></div>', '<div class="move_text"><a href="./selectBbsNttView.do?bbsNo=1073&nttNo=600110">관광전문대학원 학비감면 대상자 서류 제출 안내(입학 시 적용 대상자)</a></div>', '<div class="move_date">2021-05-26</div></div>',
+      '<div class="move_item next"><div class="move_title"><em>다음글</em></div>', '<div class="move_text"><a href="./selectBbsNttView.do?bbsNo=1073&nttNo=627332">2026학년도 2학기 생화학 과목 졸업시험 재시험 안내</a></div>', '<div class="move_date">2026-11-23</div></div>',
+      '<div class="custom"><p>HOME</p><p>대학소개</p><p>대학·조직</p><p>대학생활</p><p>맞춤정보</p><p>어떤 정보 를</p><p>찾고계시나요?</p><p>맞춤설정 저장하기</p><p>(언제든 변경 가능합니다)</p><p>맞춤설정 이란?</p><p>소속, 내용, 기간별로</p><p>나만의 맞춤 콘텐츠를 찾아보세요.</p></div>'].join('\n');
+    eq('  🔴 경기 꼴 — 그림뿐인 본문 뒤 홀로 선 「다음글」 바로 아래 비슷한 제목의 이웃 글(소식 파일에 없음)을 제목 자리로 고르지 않는다 → 빈 값 (그 아래 맞춤설정 상자가 요약이 됐다)',
+      ND.newsDesc(kgPage, kgT, [kgT]), '');
+    const cbT = '「충북대학교 교원임용규정」 및 「충북대학교 정년보장교원임용심사기준」 일부개정(안) (재)행정예고';
+    const cbBody = '「충북대학교 교원임용규정」 일부개정규정(안) 재행정예고와 「충북대학교 정년보장교원임용심사기준」 일부개정지침(안) 행정예고 에 의견이 있는 경우 2026. 11. 30.(월) 10:00까지 제출하여 주시기 바랍니다.';
+    const cbCaption = '<caption>대학생활-공지사항 상세보기 - 제목, 부서, 카테고리, 내용, 파일 정보 제공</caption>';
+    const cbPage = [`<h3 class="title">${cbT}</h3>`, `<div class="viewcontent"><p>${cbBody}</p><p>1. 주요내용</p></div>`, '<div class="attachedfile"><div class="attach_item">',
+      '<span class="text">충북대학교 교원임용규정 일부개정규정(안) 재행정예고.hwp</span>', '<a href="./downloadBbsFile.do?atchmnflNo=365280"><span>다운로드</span></a>', '</div><div class="attach_item">',
+      '<span class="text">충북대학교 정년보장교원임용 심사기준 일부개정지침(안) 행정예고.hwp</span>', '<a href="./downloadBbsFile.do?atchmnflNo=365281"><span>다운로드</span></a>', '</div></div>',
+      `<table class="p-table">${cbCaption}`, '<tbody><tr><th scope="row">부서</th>', '<td>교무과</td></tr></tbody></table>', '<a href="./list.do">목록</a>'].join('\n');
+    eq('  🔴 충북 꼴 — 제목과 닮은 첨부 파일 이름 줄을 제목 자리로 고르지 않는다 → 본문 첫 문장 (표 설명 글자가 요약이 됐다)', ND.newsDesc(cbPage, cbT, [cbT]), ND.clip(cbBody));
+    eq('  🔴 충북 꼴 — 짧은 본문 뒤 표 설명(<caption>)을 이어 붙이지 않는다 (화면에 안 보이는 접근성 글자)',
+      ND.newsDesc(`<h3>${cbT}</h3>\n<p>${shortBody}</p>\n<table>${cbCaption}\n<tr><th scope="row">부서</th>\n<td>교무과</td></tr></table>`, cbT), shortBody);
+    const snT = '2027학년도 관악학생생활관 대학원생 및 연구생 신청 선발 안내';
+    const snBody = '2027학년도 관악학생생활관 대학원생 및 연구생 입사 신청을 아래와 같이 받으니 기간 내에 신청하시기 바랍니다.';
+    const snPage = [`<html><head><title>${snT} - 일반공지 - 공지사항 - 서울대 소식 - 서울대학교</title></head><body>`, '<a href="#content">본문 영역 바로가기</a>',
+      '<div class="location"><h2>페이지 안내</h2><ol><li>서울대 소식</li><li>공지사항</li><li>일반공지</li></ol></div>',
+      `<article><header class="header"><h3 class="title">${snT}</h3><p class="date">2026. 11. 18.</p></header>`,
+      '<div class="content-wrap"><div class="share"><a href="#">카카오톡으로 공유하기</a>', '<a href="#">페이스북으로 공유하기</a>', '<a href="#">URL복사하기</a></div>',
+      `<div class="content"><p>${snBody}</p></div></div></article></body></html>`].join('\n');
+    eq('  🔴 서울대 꼴 — 글 머리(<header>) 안의 제목 칸은 지우지 않는다 · 「카카오톡으로 공유하기」「URL복사하기」는 본문이 아니다 (이동 경로·공유 단추가 요약이 됐다)',
+      ND.newsDesc(snPage, snT), snBody);
+    const ynT = '[인천대학교] 2026학년도 겨울 계절학기 학점교류 안내(2026.11.18.(수) 17:00)';
+    const ynBody = '2026학년도 겨울 계절학기 인천대학교 학점교류 신청을 아래와 같이 안내하오니 희망하는 학생은 기한 내에 신청하시기 바랍니다.';
+    const ynPage = [`<h3>${ynT}</h3>`, '<ul><li><span>작성자</span>', '<span>수업학적팀</span></li></ul>', '<div class="b-file-box"><ul><li><a class="b-file-dwn hwp" href="?mode=fileDownload&articleNo=232486860&attachNo=381443">',
+      '붙임1. [필독] 2026학년도 국내대학 학점교류 안내문(전출).hwp', '</a>', '<span>(다운로드 : 4284)</span></li></ul></div>', `<div class="b-content"><p>${ynBody}</p></div>`,
+      '<ul class="b-prev-next"><li><span>이전글</span></li>', '<li><a href="?mode=view&articleNo=232486000">[국민대학교] 2026학년도 겨울 계절학기 학점교류 안내(2026.11.13.(금) 17:00)</a></li>',
+      '<li><span>다음글</span></li>', '<li><a href="?mode=view&articleNo=232487000">2026학년도 2학기 강의평가 실시 안내</a></li></ul>'].join('\n');
+    eq('  🔴 영남 꼴 — 「(다운로드 : 4284)」 줄은 본문이 아니다 · 홀로 선 「이전글」 바로 아래 비슷한 제목의 이웃 글을 제목 자리로 고르지 않는다 → 본문 첫 문장',
+      ND.newsDesc(ynPage, ynT, [ynT]), ynBody);
+    /* 위 수정으로 제목 자리가 바로잡히자 드러난 것 셋 (같은 전수 — 사본 761건을 옛·새 규칙으로 견줘 하나씩 읽음) */
+    const abT = '충북대학교 AI부트캠프사업단 팀원급 직원 채용 공고';
+    const abBody = '충북대학교 부트캠프사업단에서는 본 사업의 팀원급 임용 후보자를 다음과 같이 공개 모집하오니 많은 응모 바랍니다.';
+    const abPage = [`<h3 class="title">${abT}</h3>`, `<div class="viewcontent"><p>${abBody}</p>`, '<p>1. 채용인원 및 분야</p>', '<p>가. 채용인원:1명</p>', '<p>2026년 11월 11일</p>',
+      '<p>충북대학교 AI부트캠프 사업단장</p></div>', '<div class="attach_item"><span class="text">충북대학교 AI부트캠프사업단 채용 공고 20261111.pdf</span></div>', '<a href="./list.do">목록</a>'].join('\n');
+    eq('  🔴 충북 꼴 — 본문 끝 맺음말(「충북대학교 AI부트캠프 사업단장」)이 제목과 두 글자씩 닮아도, 글자가 거의 같은 제목 칸이 있으면 그 칸이 제목 자리 → 본문 첫 문장 (맺음말부터 읽어 본문을 통째로 건너뛰었다)',
+      ND.newsDesc(abPage, abT, [abT]), abBody);
+    const ssT3 = '채용 2026-2차 숭실대학교 신입직원 채용공고';
+    const ssBody3 = '2026-2차 숭실대학교 신입직원을 아래와 같이 공개 채용하오니 많은 지원 바랍니다.';
+    const ssPage3 = [`<title>${ssT3.slice(3)} – 숭실대학교</title>`, `<h2>${ssT3.slice(3)}</h2>`, `<p>${ssBody3}</p>`, '<a href="https://scatch.ssu.ac.kr/공지사항/?paged=1">목록</a>',
+      '<h5>HOT 공지사항</h5><ul class="best_post"><li><a href="/공지사항/?slug=a">★ 2026학년도 2학기 특별장학금(주거비, 교통비, 근면숭실, 공인어학시험) 신청 안내</a></li>',
+      `<li><a href="/공지사항/?slug=self">${ssT3.slice(3)}</a></li>`, '<li><a href="/공지사항/?slug=c">■ 2026-2학기 비전채플 설문조사 참여 안내</a></li>',
+      '<li><a href="/공지사항/?slug=d">2026년 기본 훈련 3차(당해년도 / 이월) 및 후반기 작계 훈련 편성 계획</a></li></ul>'].join('\n');
+    eq('  🔴 숭실 꼴 — 옆 칸 「HOT 공지사항」에 이 글 자신이 올라 있어도 그 목록 속 제 제목 줄을 제목 자리로 고르지 않는다 (본문 뒤 「목록」에서 잠근다)',
+      ND.newsDesc(ssPage3, ssT3, [ssT3]), ssBody3);
+    eq('  위쪽 단추 줄의 「목록」(본문 전)에서는 잠그지 않는다 — 그 아래 제 제목 칸을 그대로 고른다',
+      ND.newsDesc([`<title>${ssT3.slice(3)} – 숭실대학교</title>`, '<a href="./list">목록</a>', `<h2>${ssT3.slice(3)}</h2>`, `<p>${ssBody3}</p>`].join('\n'), ssT3), ssBody3);
+    const hgT = '2026학년도 동계계절학기 학점교류 신청 안내 (강서대학교)';
+    const hgBody = '2026학년도 동계계절학기에 강서대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다.';
+    const hgPage = (cate, writer) => [`<p class="b-title-box"><span class="b-title">${hgT}</span></p>`, `<ul><li class="b-cate-box"><span>${cate}</span></li>`,
+      `<li class="b-writer-date-box"><span>${writer}</span>`, '<span>2026.11.18</span></li>', '<li class="b-hit-box"><span>조회수 848</span></li></ul>',
+      '<div class="b-sns-box"><a class="kakao" href="#">카카오 공유하기</a> <a class="url" href="#">URL 공유하기</a></div>', `<div class="b-content-box"><p>${hgBody}</p></div>`].join('\n');
+    eq('  🔴 홍익·전북 꼴 — 이름표 없이 선 작성 부서 줄(「학사지원팀」「세종캠퍼스」「앵커사업단(세종)」「국제처 국제협력과」)은 본문이 아니다',
+      [ND.newsDesc(hgPage('학사', '학사지원팀'), hgT), ND.newsDesc(hgPage('세종캠퍼스', '앵커사업단(세종)'), hgT), ND.newsDesc(hgPage('학사', '국제처 국제협력과'), hgT)],
+      [hgBody, hgBody, hgBody]);
+    eq('  🔴 경기·충북 꼴 — 그림 확대 단추 글자(<a>이미지 확대보기</a>)는 본문이 아니다',
+      ND.newsDesc(`<h4>${kgT.slice(5)}</h4>\n<div class="inner"><img src="exam.png" alt="${kgT.slice(5)} 이미지 1"> <span class="img_zoom"> <a href="exam.png" target="_blank">이미지 확대보기</a> </span></div>\n<p>${shortBody}</p>`, kgT), shortBody);
+    /* 글자가 거의 같은 줄을 먼저 쓰기 때문에, 그 줄이 **제목과 똑같은 첨부 이름**·**같은 제목으로 다시 올린 이웃 글**이면 오히려 그 줄을 고른다 — 아래 셋이 그 자리를 막는다 */
+    eq('  🔴 제목과 똑같은 첨부 이름(「<제목>.hwp」)이 본문 뒤에 있어도 그 줄을 제목 자리로 고르지 않는다 → 본문 첫 문장',
+      ND.newsDesc([`<h3>${kgT.slice(5)}</h3>`, `<p>${shortBody}</p>`, `<div class="attach"><span>${kgT.slice(5)}.hwp</span> <a href="./download.do?no=1">다운로드</a></div>`, '<a href="./list.do">목록</a>'].join('\n'), kgT), shortBody);
+    eq('  🔴 그림뿐인 본문 뒤 홀로 선 「다음글」 아래 **같은 제목으로 다시 올린** 이웃 글을 제목 자리로 고르지 않는다 → 빈 값 (본문 글이 없어 잠금이 안 걸리는 꼴)',
+      ND.newsDesc([`<h4>${kgT.slice(5)}</h4>`, '<div class="view_cont"><p><img src="exam01.png"></p></div>', '<div class="move_title"><em>이전글</em></div>',
+        '<div class="move_text"><a href="./view.do?nttNo=600110">관광전문대학원 학비감면 대상자 서류 제출 안내(입학 시 적용 대상자)</a></div>', '<div class="move_title"><em>다음글</em></div>',
+        `<div class="move_text"><a href="./view.do?nttNo=627332">${kgT.slice(5)}</a></div>`,
+        '<div class="custom"><p>맞춤설정 저장하기</p><p>(언제든 변경 가능합니다)</p><p>소속, 내용, 기간별로</p><p>나만의 맞춤 콘텐츠를 찾아보세요.</p></div>'].join('\n'), kgT, [kgT]), '');
+    eq('  🔴 그림뿐인 본문 뒤 「<같은 제목> 다음글」 줄을 제목 자리로 고르지 않는다 → 빈 값 (그 아래 「HOT 공지사항」이 요약이 된다)',
+      ND.newsDesc([`<h2>${ssT2}</h2>`, '<p><img src="poster.jpg"></p>', '<a href="/공지사항/?slug=p"><small><br />이전글</small>2026-2차 숭실대학교 신입직원 채용공고</a>', '<hr />',
+        `<a href="/공지사항/?slug=n">${ssT2} <small>다음글<br /></small></a>`, ssHot].join('\n'), ssT2, [ssT2]), '');
     const hySent = '2026 애스크톤 예선 결과를 아래와 같이 발표합니다. 본선 진출 팀은 10월 20일까지 발표 자료를 제출해 주시기 바랍니다.';
     eq('  🔴 한양 꼴 — 「작성자 IC-PBL교수학습센터」 처럼 이름표와 값이 한 줄이어도 줄째 뺀다 (한글 이름표가 실제로 걸린다)',
       ND.newsDesc(`<h2>[IC-PBL교수학습센터] 2026 애스크톤 예선 결과 발표</h2><div>작성자 IC-PBL교수학습센터</div><div>공지분류</div><div>일반</div><div><p>${hySent}</p></div><div>댓글달기 (0개)</div>`, '[IC-PBL교수학습센터] 2026 애스크톤 예선 결과 발표'), hySent);
@@ -10947,9 +11751,35 @@ console.log('\n■ 못 읽은 금액 어림잡기 (2026-09-17 개발자 지시)'
     const tiles = appSrc2.slice(appSrc2.indexOf('const HERO_TILES = ['), appSrc2.indexOf('];', appSrc2.indexOf('const HERO_TILES = [')));
     const gos = [...tiles.matchAll(/go: '([^']+)'/g)].map((m) => m[1]);
     /* 2026-10-10 팀 업무 분장 4번(은서) — 대외활동·공모전 칸을 더해 여섯 칸 · 칸은 작게 */
-    eq('히어로 그림 칸은 여섯 — 마감 임박 · 교내 · 교외 · 대외활동 · 공모전 · 신청 내역', gos, ['deadline', '교내', '교외', '대외활동', '공모전', 'applications']);
+    /* 2026-11-21 개발자 지시 — 게시 요청 · 학교 홈 · 종정시 · e-class · 도서관 다섯 칸을 더했다(학교 바로가기 넷은 주소를 확인한 학교만 그린다 · school-links.js) */
+    /* 같은 날 「광고 문의」 칸을 더했다가 2026-11-22 개발자 지시 "게시요청과 광고문의를 하나로 합치고"로 「게시·광고」 한 칸 — 화면 안 위 칸 둘(post-request.js renderInquiry) */
+    /* 2026-11-29 개발자 지시 "우리학교 주변 누르면 지도가 딱 뜨고" — 「학교 주변」 칸(학생지도 · 스위치가 켜지고 그 학교 가게 파일이 있을 때만 그린다) */
+    eq('히어로 그림 칸은 열둘 — 마감 임박 · 교내 · 교외 · 대외활동 · 공모전 · 학교 주변 · 신청 내역 · 게시·광고 · 학교 홈 · 종정시 · e-class · 도서관', gos,
+      ['deadline', '교내', '교외', '대외활동', '공모전', 'map', 'applications', 'postreq', 'link:home', 'link:portal', 'link:eclass', 'link:library']);
     eq('  그림은 SVG 다 (이모지 아님 — 폰마다 그림이 달라지지 않게)',
-      (tiles.match(/svg: '<svg /g) || []).length, 6);
+      (tiles.match(/svg: '<svg /g) || []).length, 12);
+    {
+      const ix = readText(new URL('../index.html', import.meta.url));
+      const scr = ix.slice(ix.indexOf('<section id="screen-postreq"'), ix.indexOf('</section>', ix.indexOf('<section id="screen-postreq"')));
+      eq('  게시 요청 · 광고 문의는 한 화면이다 — 위 칸 둘([게시 요청] [광고 문의]) · 두 몸통이 한 화면 안 · 광고 문의 화면은 따로 없다',
+        [/data-inq="post"[^>]*>게시 요청</.test(scr), /data-inq="ad"[^>]*>광고 문의</.test(scr), /id="postreq-body"/.test(scr), /id="adinq-body"/.test(scr),
+          /id="screen-adinq"/.test(ix), /function openAdInquiry\(\) \{ inqTab = 'ad'; showScreen\('postreq'\); \}/.test(readText(new URL('../ad-inquiry.js', import.meta.url)))],
+        [true, true, true, true, false, true]);
+    }
+    /* 광고 문의는 메일 앱을 열 뿐 — 앱이 '보냈다'고 말하지 않는다(운영 원칙 1) · 받는 주소는 support-config.js 하나 */
+    {
+      const adq = readText(new URL('../ad-inquiry.js', import.meta.url));
+      const AQ = createRequire(import.meta.url)('../ad-inquiry.js');
+      const m = AQ.adinqMail({ org: '가나재단', name: '홍길동', contact: '02-000-0000', kind: '', period: '', body: '배너 문의' });
+      eq('  광고 문의: 메일 앱을 열고(mailto · SUPPORT_CONFIG.email) 화면 글자에 「보냈어요·전송 완료」가 없다 · 빈 칸은 메일에 줄째 안 담는다',
+        [/const url = adinqMailto\(d\);[\s\S]{0,1800}if \(url\.length > ADINQ_MAILTO_MAX\)[\s\S]{0,1800}location\.href = url;/.test(adq), /mailto:\$\{encodeURIComponent\(SUPPORT_CONFIG\.email\)\}/.test(adq),
+          /보냈어요|전송 완료|접수 완료|접수되었/.test(adq.replace(/\/\*[\s\S]*?\*\//g, '')), /광고 종류|희망 기간/.test(m.body), /가나재단/.test(m.subject),
+          AQ.adinqMissing({ org: '가나재단', name: '홍길동', contact: '02', body: 'x' }) !== ''],
+        [true, true, false, false, true, true]);
+    }
+    eq('  학교 바로가기 칸은 주소가 있는 학교만 그린다 (지어낸 주소로 보내지 않는다) · 새 탭으로 연다',
+      /HERO_TILES\.filter\(\(t\) => !t\.link \|\| \(typeof schoolLinkFor === 'function' && schoolLinkFor\(state\.profile, t\.link\)\)\)/.test(appSrc2)
+      && /go\.startsWith\('link:'\)[\s\S]{0,300}window\.open\(url, '_blank', 'noopener'\)/.test(appSrc2), true);
     eq('  대외활동·공모전 칸은 그 종류 칩을 켠 채 대외활동 화면을 연다',
       /go === '대외활동' \|\| go === '공모전'[\s\S]{0,400}activitiesFilter = go;[\s\S]{0,300}showScreen\('activities'\)/.test(appSrc2), true);
     eq('  활동 목록이 아직 안 왔으면 0 이 아니라 배지를 숨긴다 (모름 ≠ 없음)',
@@ -10964,6 +11794,31 @@ console.log('\n■ 못 읽은 금액 어림잡기 (2026-09-17 개발자 지시)'
       && /const soon = applyable\.filter/.test(home), true);
     eq('  칸을 누르면 간다 (장식으로 두지 않는다)',
       /\$\('#hero-tiles'\)\.addEventListener\('click'/.test(appSrc2), true);
+
+    /* 🔴 학교 바로가기 주소는 확인한 것만 (2026-11-21) — 표의 주소마다 확인 기록(docs/designs/school-links-evidence.json 의 같은 주소 + 확인 방법)이 있어야 한다.
+       확인 없이 한 줄 더 넣으면 여기서 막힌다(UI-20 SCHOOL_PORTALS 의 verifiedTitle 과 같은 뜻 · 흔히 떠올리는 주소가 없는 주소였던 적이 있다). */
+    const SL = createRequire(import.meta.url)('../school-links.js');
+    const EV = JSON.parse(readText(new URL('../docs/designs/school-links-evidence.json', import.meta.url)));
+    const servedNow = createRequire(import.meta.url)('../match-engine.js').SERVED_SCHOOLS;
+    eq('학교 바로가기 표의 학교는 앱이 보여 주는 학교(SERVED_SCHOOLS)뿐이다',
+      Object.keys(SL.SCHOOL_LINKS).filter((s) => !servedNow.includes(s)), []);
+    const noProof = [];
+    for (const [s, row] of Object.entries(SL.SCHOOL_LINKS)) {
+      for (const [k, url] of Object.entries(row)) {
+        if (k === 'campus') continue;   // 캠퍼스 제한 칸(주소 아님) — 아래에서 따로 잰다
+        const ev = EV[s] || {};
+        if (!SL.SCHOOL_LINK_KINDS.includes(k) || !/^https:\/\//.test(url) || ev[k] !== url || !String((ev.evidence || {})[k] || '').trim()) noProof.push(`${s}.${k}`);
+      }
+    }
+    eq('  🔴 표의 주소마다 확인 기록이 있다 (같은 주소 · 확인 방법 · https · 아는 칸 넷뿐)', noProof, []);
+    eq('  캠퍼스마다 다른 칸은 그 캠퍼스 학생에게만 — 외대 도서관은 서울캠퍼스만(글로벌·캠퍼스 모름은 안 뜬다) · 제한 칸 이름은 그 학교 캠퍼스 목록에 있다',
+      [SL.schoolLinkFor({ school: '한국외국어대학교', campus: '서울캠퍼스' }, 'library') !== '', SL.schoolLinkFor({ school: '한국외국어대학교', campus: '글로벌캠퍼스(용인)' }, 'library'),
+        SL.schoolLinkFor({ school: '한국외국어대학교', campus: '' }, 'library'), SL.schoolLinkFor({ school: '한국외국어대학교', campus: '글로벌캠퍼스(용인)' }, 'home') !== '',
+        (() => { const dj = readText(new URL('../data.js', import.meta.url)); const cbs = dj.slice(dj.indexOf('const CAMPUSES_BY_SCHOOL = {'), dj.indexOf('};', dj.indexOf('const CAMPUSES_BY_SCHOOL = {')));
+          return Object.entries(SL.SCHOOL_LINKS).filter(([, r]) => r.campus).every(([sc, r]) => Object.values(r.campus).every((c) => cbs.split('\n').some((ln) => ln.includes(`'${sc}':`) && ln.includes(`'${c}'`)))); })()],
+      [true, '', '', true, true]);
+    eq('  표에 없는 학교·칸은 빈 주소 — 그 칸은 홈에 안 뜬다',
+      [SL.schoolLinkFor({ school: '없는대학교' }, 'home'), SL.schoolLinkFor({ school: '경희대학교' }, 'cafe'), SL.schoolLinkFor(null, 'home')], ['', '', '']);
   }
 
   /* 🔴 장학금 상세 시트 — 마감일·중복 수혜 · 문의 · 원문 링크는 맨 아래 한 묶음 (2026-10-02 CTO 지시).
@@ -11739,7 +12594,7 @@ console.log('\n■ 관리자 화면 로봇 목록 — 화면이 부를 수 있�
     .replace(/const ROBOT_NOT_LISTED = \[[^\]]*\]/, '');
   const unreachable = all.filter((f) => !calls.includes(f));
   eq(`화면이 못 부르는 워크플로 (지금 ${unreachable.length}개: ${unreachable.join(' · ')})`,
-    unreachable.sort(), ['card-read.yml', 'codeql-triage.yml', 'codeql.yml', 'device-deploy.yml', 'doc-pdf-probe.yml', 'error-watch.yml', 'final-review.yml', 'key-expiry.yml', 'push-deploy.yml', 'push-limit-check.yml', 'rollback.yml', 'two-school-scan.yml']);   // rollback: 11-11 · Actions 탭에서만(관리자 화면 버튼은 나중에) · doc-pdf-probe: 11-20 변환 진단 도구(저장 안 함 · 세션이 부른다) · final-review: 11-20 유료 최종 검토(돈이 나가 버튼을 두지 않는다)
+    unreachable.sort(), ['act-paid-probe.yml', 'card-read.yml', 'codeql-triage.yml', 'codeql.yml', 'device-deploy.yml', 'doc-pdf-probe.yml', 'error-watch.yml', 'final-review.yml', 'key-expiry.yml', 'push-deploy.yml', 'push-limit-check.yml', 'rollback.yml', 'two-school-scan.yml']);   // rollback: 11-11 · Actions 탭에서만(관리자 화면 버튼은 나중에) · doc-pdf-probe: 11-20 변환 진단 도구(저장 안 함 · 세션이 부른다) · final-review: 11-20 유료 최종 검토(돈이 나가 버튼을 두지 않는다) · act-paid-probe: 11-25 대외활동 유료 시험(돈이 나간다 — 개발자가 지시할 때만 · 저장 안 함)
 }
 
 console.log('\n■ 안내문이 사람을 화면으로 부른다 (채팅으로 되돌아가면 실패)');
@@ -12006,7 +12861,7 @@ console.log('\n■ 관리자 쓰기 — 되돌릴 수 없는 일 앞의 안전�
      목록이 바뀌면 사람이 '이 동작도 공고 목록을 고치는가'를 한 번 본다. */
   eq('공고 목록을 안 고치는 동작 목록이 그대로다',
     cases.filter((c) => !writes.includes(c)).sort(),
-    ['activityHide', 'activityKind', 'activitySource', 'activityUnhide', 'addBoard', 'autoRegister', 'cardLine', 'fieldFix', 'formQueue', 'linkFix', 'linkUnfix', 'newsHide', 'newsKind', 'newsSource', 'newsThumbOff', 'newsThumbOn', 'newsUnhide', 'unblock']);
+    ['activityGate', 'activityHide', 'activityKind', 'activityReviewDone', 'activitySource', 'activityUnhide', 'addBoard', 'autoRegister', 'cardLine', 'fieldFix', 'formQueue', 'linkFix', 'linkUnfix', 'newsHide', 'newsKind', 'newsSource', 'newsThumbOff', 'newsThumbOn', 'newsUnhide', 'unblock']);
 }
 
 console.log('\n■ 발췌 주인 표식 · 바닥글 — 사람이 쓴 발췌는 로봇이 안 덮고 · 원문 근거로 안 쓴다 (2026-11-17)');
@@ -12809,7 +13664,15 @@ console.log('\n■ 자격 판정 전수 대조 — 틀린 ✓·틀린 ✗ (2026-
   eq('괄호 속 다른 무리의 기준은 학과 요건이 아니다 — 의약학계열 15학점 · 건축학과 10학기 · 대상학부 (과) 는 14학점',
     [mark('직전학기 원성적 기준 12학점(의약학계열 15학점) 이상 취득 및 평균평점 2.0 이상인 자'),
       mark('2026학년도 2학기 기준 8학기(건축학과 10학기, 약학부(제약학과, 약학과) 12학기) 이내 재학생'),
-      mark('직전학기 취득학점 (계절학기 제외) 이 15학점 (졸업이수학점이 120인 대상학부 (과) 는 14학점 / 최종직전학기는 9학점) 이상')].map((v) => v !== 'no'), [true, true, true]);
+      mark('직전학기 취득학점 (계절학기 제외) 이 15학점 (졸업이수학점이 120인 대상학부 (과) 는 14학점 / 최종직전학기는 9학점) 이상'),
+      mark('일반 8학기 이내(6년제 의약학계열 12학기 이내)인 학생'),
+      mark('2026학년도 2학기 기준 정규학기 2학기~8학기 이내 재학생(건축학부 건축학전공은 2~9학기 이내)')].map((v) => v !== 'no'), [true, true, true, true, true]);   // 넷째 — 2026-11-25 실화면(경희대 Cheer-up · `이내(` 뒤 괄호)
+  eq('  같은 뜻의 쉼표 꼴도 — 「일반 8학기 이내, 6년제 의약학계열 12학기 이내인 학생」(2026-11-26 실화면 · 경희대 Cheer-up 카드가 괄호를 쉼표로 다시 씀)',
+    [mark('일반 8학기 이내, 6년제 의약학계열 12학기 이내인 학생'), mark('8학기 이내, 의약학계열 12학기 이내, 건축학과 10학기 이내 재학생'), mark('8학기 이내, 간호학과 재학생')], ['ok', 'ok', 'no']);   // 셋째는 대조군 — 쉼표 뒤가 제 숫자 없는 학과면 요건
+  eq('  🔴 대조군: 쉼표 앞뒤 숫자가 같으면 학과 요건을 되풀이한 것이다 — 걷으면 아무 학과나 ✓ (리뷰 2026-11-26)',
+    [mark('2학기 이상 재학, 컴퓨터공학과 2학기 이상 재학생'), mark('직전학기 12학점 이상, 체육학과 12학점 이상 재학생')], ['no', 'no']);
+  eq('  🔴 대조군: 그 무리로 좁히는 괄호(「…에 한함」·「… 이수자」)는 요건이다 — 걷으면 아무 학과나 ✓ (리뷰 2026-11-25)',
+    [mark('정규학기 8학기 이내(간호학과 4학기 이상 이수자에 한함) 재학생'), mark('정규학기 8학기 이내 재학생(간호학과는 4학기 이상 이수자에 한함)')], ['no', 'no']);
   eq('  대조군: 괄호 밖 학과 이름은 여전히 요건이다 · 숫자가 이름에 안 붙은 괄호의 학과도 읽는다',
     [mark('건축학과 재학생 (직전학기 12학점 이상)'), ((PRq.parseLine('건축학과 재학생 (건축공학과 포함, 12학점 이상)', false).conds.find((c) => c.kind === 'major') || {}).names || []).length], ['no', 2]);
   eq('예시 괄호 `(ex. 건축학과 / 한의예과 등)` 은 학과 요건이 아니고, 「학제가 5·6년인 전공에 한하여」 줄은 그 학제가 아니면 모름(휴학생도)',
@@ -13362,13 +14225,17 @@ console.log('\n■ 실시간 공고 → 장학금 탭 (자동 등록 판정 · 2
     /isDuplicatePair[^}]*\} = createRequire/.test(src) && /isDuplicatePair\(\{ name: bare\(title\)/.test(src), true);
   eq('  제 사본(titleSim)을 다시 들이지 않는다', /function titleSim/.test(src), false);
   {
-    const { isDuplicatePair } = createRequire(import.meta.url)('./entry-rules.cjs');
-    /* 🔴 꼬리표 떼는 규칙은 **로봇 소스에서 떼어 온다** — 여기에 베끼면 로봇만 바뀌어도 관문이 모른다 */
-    const mBare = src.match(/const bare = \(s\) => \(s \|\| ''\)\.replace\((\/.*?\/g), ''\);/);
+    const { isDuplicatePair, dropParens } = createRequire(import.meta.url)('./entry-rules.cjs');
+    /* 🔴 꼬리표 떼는 규칙은 **로봇 소스에서 떼어 온다** — 여기에 베끼면 로봇만 바뀌어도 관문이 모른다.
+       2026-11-23 부터 괄호 벗기기는 entry-rules.cjs dropParens 한 곳(겹친 괄호 `(~11/23(월)까지)` 를 안쪽부터) — 로봇은 「무엇을 떼나」(안쪽 글자 규칙)만 넘긴다 */
+    const mBare = src.match(/const bare = \(s\) => dropParens\(s, \(inner\) => (\/[^/\n]+\/)\.test\(inner\)\);/);
     eq('로봇에서 꼬리표 떼는 규칙을 찾았다', !!mBare, true);
     const TAG = mBare ? eval(mBare[1]) : /$^/;
-    const bare = (s) => (s || '').replace(TAG, '');
+    const bare = (s) => dropParens(s, (inner) => TAG.test(inner));
     const dup = (a, b) => isDuplicatePair({ name: bare(a), eligibility: {} }, { name: bare(b), eligibility: {} });
+    eq('  겹친 괄호 꼬리표도 통째로 뗀다 — 옛 규칙은 `(~11/23(월)` 만 떼고 `까지)` 를 남겼다 (과기대 통영시 · 2026-11-23)',
+      [bare('(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(~11/23(월)까지)'), bare('우정장학(학업장려금(2026))')],
+      ['(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내', '우정장학(학업장려금)']);
 
     /* 🔴 떼는 것은 **꼬리표뿐**이다 — 괄호 안이 이름의 일부면 남겨야 한다.
        통째로 떼자 경희대의 서로 다른 두 장학금이 한 장학금이 됐다(실측으로 하나가 사라졌다). */
@@ -13509,6 +14376,18 @@ console.log('\n■ 학교가 스스로 운영하는 장학 제도 (2026-09-20)')
     eq('  경고다 (오류로 두면 사람이 고친 값이 파이프라인을 잠근다)',
       hits({ ...base, type: '교외' }, { noticeKind })[0].level, 'warn');
     eq('  교내면 조용하다', hits({ ...base, type: '교내' }, { noticeKind }).length, 0);
+    /* 리뷰 5차(M4) — 제목의 「교내」 표식 때문인데도 경고가 OWN_PROGRAMS 만 가리켜, 읽는 사람이 표에 없는 이름을 찾았다(조선대 「교내 외국어 JUMP」 · 다음 수집의 원문 판정이 고친다) */
+    const jump = { ...base, type: '교외', name: '2026-2학기 교내 외국어 JUMP 장학생 선발 공고', eligibility: { schoolOnly: '조선대학교' } };
+    const msgOf = (it) => ((hits(it, { noticeKind })[0]) || {}).msg || '';
+    const markMsg = msgOf({ ...jump, auto: true });
+    /* 리뷰 6차 — 원문 판정 로봇은 사람이 등록한 공고·관리자가 정한 구분은 건너뛴다(kind-classify) → 그런 공고에는 「다음 수집이 고친다」 를 말하지 않는다(기다려도 안 고쳐진다) */
+    eq('  경고가 까닭 둘(제목의 「교내」 표식 · 학교 제도 이름 OWN_PROGRAMS)을 다 말하고, 로봇이 등록한 공고에만 「다음 수집의 원문 판정이 고친다」 를 말한다(사람 등록·관리자 구분은 아니다)',
+      [/제목의 「교내」 표식/.test(markMsg), /OWN_PROGRAMS/.test(markMsg), /kind-classify/.test(markMsg), /kind-classify/.test(msgOf(jump)), /kind-classify/.test(msgOf({ ...jump, auto: true, kindFrom: '관리자 2026-11-20' }))],
+      [true, true, true, false, false]);
+    /* 리뷰 7차 — 관리자가 '교외'로 정한 공고에도 「교내로 고치세요」 라고 했다(사람 판단을 거스르는 안내) → 그 공고에는 표식·제도 이름 쪽 안내만 */
+    const adminMsg = msgOf({ ...jump, auto: true, kindFrom: '관리자 2026-11-20' });
+    eq('  관리자가 정한 구분이면 「교내로 고치세요」 를 말하지 않는다 — 표식·제도 이름이 틀렸으면 고치라는 안내만',
+      [/교내로 고치세요/.test(adminMsg), /관리자가 정한 구분/.test(adminMsg), /NOTICE_CAMPUS_MARK/.test(adminMsg), /교내로 고치세요/.test(markMsg)], [false, true, true, true]);
     eq('  이름이 70자에서 잘려도 게시판 원제목으로 잡는다',
       hits({ ...base, type: '교외', name: '공통 [공통] 2026학년도 2학기', boardTitle: base.name }, { noticeKind }).length, 1);
     eq('  이어붙인 자리를 넘어 오탐하지 않는다',
@@ -13590,6 +14469,17 @@ return { submitChannelKind, submitChannelLabel, hasPortalName };`)();
   /* 상단 메뉴의 '포털' 글자로 되살아나지 않는가 (apply-channel.js 첫머리의 오탐 ②) */
   eq('메뉴 글자만으로는 포털이 아니다',
     kind({ excerpts: ['학사행정 포털 장학 로그인 사이트맵'] }), 'unknown');
+  /* 🔴 앱이 포털 접수라고 읽는 방법 줄은 데이터 검사도 근거로 친다 (2026-11-25) — 두 낱말 목록이 갈라지면 아래 실데이터 검사가 멀쩡한 공고를 「근거 없는 포털 단정」으로 세고,
+     데이터 관문이 그 실행의 새 자동 등록을 통째로 되돌린다(이화여대 「유레카 시스템 … 학사행정 …」 한 건 때문에 그 실행의 새 등록이 네 번 · 11-17~23 · 그중 둘은 마감이 지났다).
+     표본은 앱의 목록(apply-channel WEAK)에 있는 이름마다 한 줄 — 이름이 늘면 여기 표본도 늘린다 */
+  const portalLines = ['5. 신청방법 : 유레카 시스템 신청 ( 유레카통합행정 > 학사행정 > 장학 > 장학금신청 )', '신청방법 : 통합정보시스템 장학 메뉴에서 신청', '신청방법 : 학생지원시스템에서 신청',
+    '신청방법 : 학교 포털 로그인 후 장학 신청', '신청방법 : 인포21 장학신청 메뉴로 신청', '신청방법 : 종합정보시스템(포털)에서 온라인 신청', '신청 방법 : HUFS Ability 에서 신청', '신청방법 : INFO21 장학신청 메뉴로 신청'];
+  eq('🔴 앱이 포털 접수라고 읽는 방법 줄은 데이터 검사도 근거로 친다 — 낱말 목록이 둘로 갈라지지 않았다(hasPortalName 이 앱의 정규식을 그대로 본다)',
+    portalLines.map((l) => [kind({ excerpts: [l] }), built.hasPortalName(l)]), portalLines.map(() => ['portal', true]));
+  eq('  이름이 없는 줄은 여전히 근거가 아니다(검사의 이빨은 그대로)', ['신청방법 : 방문 접수', '장학금 신청서 1부', '문의 : 장학팀'].map((l) => built.hasPortalName(l)), [false, false, false]);
+  eq('🔴 부서 이름 「학사행정실·학사행정팀」은 학교 시스템이 아니다 — 방문 제출을 포털 접수라고 부르지 않는다',
+    ['접수처 : 소속 단과대학 학사행정실 방문 제출', '제출처 : 학사행정팀'].map((l) => kind({ excerpts: [l] })), ['unknown', 'unknown']);
+
   /* 앞선 갈래는 그대로여야 한다 */
   eq('이메일 접수는 그대로', kind({ applyEmail: 'a@hufs.ac.kr' }), 'email');
   eq('양식 연결분은 그대로', kind({ formId: 'x' }), 'form');
@@ -13612,7 +14502,8 @@ return { submitChannelKind, submitChannelLabel, hasPortalName };`)();
     if (hasPortalName(t)) return false;
     return !(it.applyPortalSource && hasPortalName(it.applyPortalSource));
   });
-  eq('등록 데이터에 근거 없는 포털 단정이 없다', baseless.length, 0);
+  /* 어느 공고인지 값에 싣는다(2026-11-25 리뷰) — 건수만 찍혀서 한 건이 네 번 되돌려지는 동안 로그에서 범인을 못 찾았다 */
+  eq('등록 데이터에 근거 없는 포털 단정이 없다', baseless.map((it) => it.id), []);
 }
 
 /* ── 🔴 노션 「작업 현황」이 낡은 것을 오늘 일이라고 말하지 않는다 (2026-09-22 신설) ──
@@ -14294,8 +15185,34 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
     eq('  🔴 날짜가 아닌 것은 남긴다 — 학년도·「10월 프로그램」·회차·분수·캠퍼스 괄호·문장 속 행사 날짜',
       ['2026학년도 2학기 장학금 신청 안내', '청춘두두두 10월 프로그램 참가자 모집', '제13회 수림재단 동교인재상 선발 안내', '故장영희교수 장학금(영문 및 인문사회계열, 등록금 2/3)', '국가근로장학생 모집(서울캠퍼스)', '10월 6일(화)과 10월 8일(목) 헌혈 버스 시행 안내'].map(T),
       ['2026학년도 2학기 장학금 신청 안내', '청춘두두두 10월 프로그램 참가자 모집', '제13회 수림재단 동교인재상 선발 안내', '故장영희교수 장학금(영문 및 인문사회계열, 등록금 2/3)', '국가근로장학생 모집(서울캠퍼스)', '10월 6일(화)과 10월 8일(목) 헌혈 버스 시행 안내']);
+    eq('  게시판이 자른 제목의 날짜 꼬리(`(2026.11.25...`)를 뗀다 (2026-11-25 실화면 · 경희대 Cheer-up) · 날짜인지 모르는 꼬리(`(2...`)·다른 말이 섞인 꼬리는 그대로',
+      ["교외 주거비 지원장학 'Cheer-up 장학' 신청 안내(2026.11.25...", '장학생 선발 안내(11/2(월)~11…', '장학생 선발 안내(2...', '장학생 선발 안내(서울캠퍼스 11.25...', '장학생 선발 안내(3~4...', 'TOEIC 장학(900~990...'].map(T),
+      ["교외 주거비 지원장학 'Cheer-up 장학' 신청 안내", '장학생 선발 안내', '장학생 선발 안내(2...', '장학생 선발 안내(서울캠퍼스 11.25...', '장학생 선발 안내(3~4...', 'TOEIC 장학(900~990...']);
+    eq('  띄어 쓴 맨 요일 + 시각(`(~12/7 월 15시)`)도 기간이다 (2026-11-25 실화면 · 숭실대) · 뗀 조각은 원문 글자 그대로 · `10월 15일 프로그램` 은 그대로',
+      [T('윤준성교수님장학금 장학생 모집 공고(~12/7 월 15시)'), TD('윤준성교수님장학금 장학생 모집 공고(~12/7 월 15시)').dates, T('관정재단 장학생 선발 공고(~11/24 화 15시)'), T('청춘두두두(10월 15일 프로그램)')],
+      ['윤준성교수님장학금 장학생 모집 공고', ['~12/7 월 15시'], '관정재단 장학생 선발 공고', '청춘두두두(10월 15일 프로그램)']);
+    /* 게시판 분류 머리말 (2026-11-25 개발자 결정 · 화면 점검 — 숭실대 「장학 ★ …」 · 전수: 경희 「공통」 · 연세 「일반공지」 · 숭실 「장학」) */
+    const SBH = new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; return stripBoardHead;`)();
+    eq('  게시판 분류 머리말을 뗀다 — 숭실 「장학」(+강조 별표) · 경희 「공통」 · 연세 「일반공지」 · 앞뒤 별표',
+      [SBH('장학 ★ 2026학년도 2학기 윤준성교수님장학금 장학생 모집 공고', 'https://scatch.ssu.ac.kr/공지사항/?slug=x'), SBH('장학 한국고등교육재단 인재림 제7기 장학생 선발 안내', 'https://scatch.ssu.ac.kr/a'),
+        SBH('공통 제36기 미레에셋 해외교환 장학생 선발', 'https://news.khu.ac.kr/a'), SBH('일반공지 2026년도 2학기 노수석 추모사업회 장학금 선발 안내', 'https://www.yonsei.ac.kr/a'),
+        SBH('장학 ★★★ 2027학년도 1학기 한국장학재단 국가장학금 1차 신청 안내 ★★★', 'https://scatch.ssu.ac.kr/a'), SBH('공통 2026년도 익산사랑 장학생 선발 안내', '')],
+      ['2026학년도 2학기 윤준성교수님장학금 장학생 모집 공고', '한국고등교육재단 인재림 제7기 장학생 선발 안내', '제36기 미레에셋 해외교환 장학생 선발', '2026년도 2학기 노수석 추모사업회 장학금 선발 안내',
+        '2027학년도 1학기 한국장학재단 국가장학금 1차 신청 안내', '2026년도 익산사랑 장학생 선발 안내']);
+    eq('  🔴 별표는 앞뒤를 같이 떼고, 떼고도 별이 남는 제목(가운데 별)은 그대로 둔다 — 한쪽만 깎지 않는다(리뷰 · 실제 제목)',
+      [SBH('★필독★ 2027학년도 1학기 국가장학금 1차 신청 안내', 'https://www.seoultech.ac.kr/a'), SBH('☆★KU SEJONG 장학 포탈 OPEN 안내☆★', ''), SBH('[재학생 필수] ★ 2027-1학기 등록금 납부 안내 ★', ''), SBH('★ 2027-1학기 등록금 납부 안내 ★', '')],
+      ['★필독★ 2027학년도 1학기 국가장학금 1차 신청 안내', '☆★KU SEJONG 장학 포탈 OPEN 안내☆★', '[재학생 필수] ★ 2027-1학기 등록금 납부 안내 ★', '2027-1학기 등록금 납부 안내']);
+    eq('  🔴 대조군: 다른 게시판의 「장학 …」 제목(주소 끝만 닮은 것 포함)·캠퍼스 머리말(서울·국제)·붙여 쓴 낱말은 그대로 · 남는 글자가 4자 미만이면 그대로',
+      [SBH('장학 담당자 변경 안내', 'https://www.hufs.ac.kr/a'), SBH('장학 담당자 변경 안내', 'https://fakessu.ac.kr/a'), SBH('장학 담당자 변경 안내', 'https://ssu.ac.kr.example.com/a'),
+        SBH('서울 2026학년도 2학기 교외 주거비 지원장학', 'https://news.khu.ac.kr/a'), SBH('공통교양 장학생 선발 안내', 'https://news.khu.ac.kr/a'), SBH('공통 안내', 'https://news.khu.ac.kr/a')],
+      ['장학 담당자 변경 안내', '장학 담당자 변경 안내', '장학 담당자 변경 안내', '서울 2026학년도 2학기 교외 주거비 지원장학', '공통교양 장학생 선발 안내', '공통 안내']);
+    eq('  정식 등록 카드(cardTitle·cardTitleParts)와 게시판 카드(noticeCardHtml·시트)·홈 소식 띠가 그 한 곳을 부른다 · 대괄호 표식 뒤 별표도 뗀다',
+      [/return cleanCardTitle\(stripBoardHead\(sch\.name, sch\.sourceUrl\)\)/.test(appX), /const raw = stripBoardHead\(String\(sch\.name \|\| ''\)\.trim\(\)\.replace\([^\n]*, sch\.sourceUrl\);/.test(appX),
+        (appX.match(/splitTitleDates\(stripBoardHead\(unent\(n\.title\), n\.url\)\)/g) || []).length, /news-tile-title">\$\{esc\(stripBoardHead\(unent\(n\.title\), n\.url\)\)\}/.test(appX),
+        new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${appX.match(/function cleanCardTitle\(name\) \{[\s\S]*?\n\}\n/)[0]}; return cleanCardTitle;`)()('[국가/신청] ★2026 국가우수장학금(이공계) 일시지원')],
+      [true, true, 2, true, '2026 국가우수장학금(이공계) 일시지원']);
     eq('  뗀 마감은 버리지 않고 돌려준다(D-day 없는 카드의 회색 줄) · 세 갈래 카드가 이 함수를 부른다',
-      [TD('장학생 선발 안내(~8/3)').dates, /splitTitleDates\(t\)\.title/.test(appX.slice(appX.indexOf('function cleanCardTitle'))), /t = splitTitleDates\(t\)\.title;/.test(appX.slice(appX.indexOf('function activityTitle'))), /const tSplit = splitTitleDates\(unent\(n\.title\)\)/.test(appX)],
+      [TD('장학생 선발 안내(~8/3)').dates, /splitTitleDates\(t\)\.title/.test(appX.slice(appX.indexOf('function cleanCardTitle'))), /t = splitTitleDates\(t\)\.title;/.test(appX.slice(appX.indexOf('function activityTitle'))), /const tSplit = splitTitleDates\(stripBoardHead\(unent\(n\.title\), n\.url\)\)/.test(appX)],
       [['~8/3'], true, true, true]);
     eq('  제목 — 정책브리핑 `기간 : …` 꼬리 · 꼬리 날짜 · 이모티콘 · `[일반]` 분류표 · `(~10/22)` · `마감` 머리를 뗀다 · 주최 대괄호는 남긴다',
       ['[감사원] 2026년 국민제안 감사 아이디어 공모 기간 : 2026.10.01 ~ 2026.10.31', '[공고] 2026년 청춘두두두 10월 프로그램 참가자 모집 공고 2026.09 . 28', '📢 「2026 보성 두드림 스테이」 추가 모집 🌿',
@@ -14415,7 +15332,9 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
   /* 2026-11-15 개발자 지시 — 아랫줄 왼쪽의 회색 「금액 · …」 줄을 뺐다(활동 카드의 「대상 · …」 줄과 한 짝 · 금액은 시트 머리가 말한다). 되돌리면 빨갛다 */
   eq('장학 카드 — 칩 · 주최 · 알약 · 제목 나누기 · 아랫줄 왼쪽은 빈칸(금액 줄 없음 · 2026-11-15)', [/chip: kindChipHtml\(sch\)/.test(sc), /org: cardProviderLine\(sch\)/.test(sc), /badge,/.test(sc), /name: cardTitleParts\(sch\)\.title/.test(sc), /foot: '',/.test(sc), /amountLine\(sch\)/.test(sc), /const amt = amountLine\(sch\)/.test(fnOf('openDetail'))], [true, true, true, true, true, false, true]);
   eq('활동 카드 — 칩 · 주최(호스트만 · 학교 게시판 글은 빈 글자 — 2026-11-02 개발자 결정) · 제목 나누기 · 대상 줄 없음(2026-11-15 개발자 결정) · 혜택·분야 줄 없음', [/chip: kindChipHtml\(n\)/.test(ac), /org: activityHostLine\(n\)/.test(ac) && /const activityHostLine = \(n\) => \(n\.school \? '' : /.test(appV), /name: parts\.title/.test(ac), /foot: '',/.test(ac), /benefitShort|n\.field|대상/.test(ac)], [true, true, true, true, false]);
-  eq('  제목에서 뗀 괄호 대상은 시트 「공고 안내」에 남는다 — 카드에 대상 줄이 없어 여기가 유일한 자리', /const titleWho = parts\.who\.filter/.test(fnOf('openActivityDetail')) && /titleWho\.length \? \[`대상: \$\{titleWho\.join\(' · '\)\}`\]/.test(fnOf('openActivityDetail')), true);
+  /* 2026-11-26 — 시트가 「공고 안내」에 넘기는 줄은 activitySheetNotices 한 곳(what-shows 가 같은 함수를 부른다 · 최종 리뷰 화면 I2).
+     ⚠️ 같은 날 확인 — 시트의 이름표 거름(app-sheet NS_SKIP · `^대상$`)이 「대상: …」 줄을 빼서, 짧은 대상 괄호(「(여성)」처럼 4글자 미만 — 자격 줄로 더하는 titleTargetLines 도 안 잡는다)는 화면 어디에도 안 남는다. 후속 일(개발자 판단) */
+  eq('  제목에서 뗀 괄호 대상은 시트 「공고 안내」에 넘긴다 — 카드에 대상 줄이 없어 여기가 유일한 자리 · 시트는 그 줄을 activitySheetNotices 한 곳에서 받는다', /const titleWho = parts\.who\.filter/.test(fnOf('activitySheetNotices')) && /titleWho\.length \? \[`제목 대상: \$\{titleWho\.join\(' · '\)\}`\]/.test(fnOf('activitySheetNotices')) && /\[\/\^제목\\s\?대상\$\/, '대상'\]/.test(appV) && /noticeLines: activitySheetNotices\(n\)/.test(fnOf('openActivityDetail')), true);
   eq('  그릇 윗줄 = 칩 + 주최(있을 때만) + 알약 · 마감은 아랫줄(.sch-foot)', [/<div class="sch-top">\s*\$\{chip\}\$\{org \? `<span class="sch-org">/.test(shell), /class="sch-foot">[\s\S]*?sch-due/.test(shell)], [true, true]);
   /* 시트 한 벌 — 절 다섯의 순서 · 알약 없음 · 머리줄 같음 · 단추 한 벌 */
   const sec = fnOf('sheetSectionsHtml'), od = fnOf('openDetail'), oa = fnOf('openActivityDetail');
@@ -14432,7 +15351,7 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
   eq('  「공고 안내」 는 다섯 줄 뒤 「더 보기」(줄 수 없이) · 층2 재단 칸(선발방법·선발인원·추천필요여부)도 같은 줄로', [/NS_SHOWN/.test(fnOf('noticeSummaryHtml')), /<summary>더 보기<\/summary>/.test(fnOf('noticeSummaryHtml')) && !/더 보기 \(/.test(fnOf('noticeSummaryHtml')), /\['선발방법', '선발인원', '추천필요여부'\]/.test(fnOf('kosafAsScholarships'))], [true, true, true]);
   eq('  「첨부」 — 층2는 꼬리표 「재단 선발 공고문」 · 「공고 원본 첨부 양식」 이름은 없다', [/<h4>첨부\$\{sch\.sourceKind === 'kosaf' \? ' <span class="channel-tag">재단 선발 공고문<\/span>' : ''\}<\/h4>/.test(sec), /공고 원본 첨부 양식|공고 원본 첨부</.test(appV)], [true, false]);
   eq('  없앤 것 — 「일정」 줄(scheduleRowHtml) · 「마감일 …」 줄(sheet-deadline) · 「이런 경우는 제외돼요」 · 「모집 안내」 · 「혜택」 절 · 「제출 서류」 절', [/function scheduleRowHtml|scheduleRowHtml\(/.test(appV), /class="sheet-deadline"/.test(appV), /<h4>모집 안내<\/h4>|<h4>혜택<\/h4>|<h4>제출 서류<\/h4>/.test(appV)], [false, false, false]);
-  eq('  단추 한 벌 — 신청 준비 시작 / 원문에서 신청하기 ↗(source-link activityButton · 글 하나로 가는 주소일 때만) / 별도 신청 없음', [/'신청 준비 시작'/.test(od), /sourceLink\(n, 'activityButton'\)/.test(fnOf('activityLinkHtml')) && /\$\{activityLinkHtml\(n\)\}/.test(oa) && /activityButton: \{ page: '원문에서 신청하기 ↗'/.test(readText(new URL('../source-link.js', import.meta.url))), /별도 신청 없음 — 학교가 선발/.test(od)], [true, true, true]);
+  eq('  단추 한 벌 — 신청 준비 시작 / 원문에서 신청하기 ↗(source-link activityButton · 글 하나로 가는 주소일 때만) / 별도 신청 없음', [/'신청 준비 시작'/.test(od), /sourceLink\(n, 'activityButton'\)/.test(fnOf('activityLinkHtml')) && /\$\{activityApplyHtml\(n\)\}/.test(oa) && /return activityLinkHtml\(n\);/.test(fnOf('activityApplyHtml'))   /* 2026-12-01 승인 시안 — AI 문서가 있는 글만 「신청 준비 시작」, 그 밖에는 이 원문 단추 그대로(activityApplyHtml 이 물러선다) */ && /activityButton: \{ page: '원문에서 신청하기 ↗'/.test(readText(new URL('../source-link.js', import.meta.url))), /별도 신청 없음 — 학교가 선발/.test(od)], [true, true, true]);
   /* red-green: 옛 머리줄(D-day 배지가 맨 앞 · 구분 배지)로 되돌리면 빨갛다 */
   eq('  시트 머리줄은 칩 + 주최 + D-day + 저장 (옛 「D-day · 구분 배지」 머리줄이 아니다)', [/kindChipHtml\(x\)/.test(fnOf('sheetHeadHtml')), /<span class="badge badge-kind">\$\{esc\(sch\.type \|\| '장학금'\)\}/.test(od), /<span class="badge badge-kind">\$\{esc\(n\.kind \|\| '대외활동'\)\}/.test(oa)], [true, false, false]);
 }
@@ -14894,8 +15813,14 @@ console.log('\n■ 원문 받기 로봇 (진짜 브라우저) — 장학·대외
   }
   /* 워크플로 */
   const wf = readText(new URL('../.github/workflows/rescue-bodies.yml', import.meta.url));
-  /* 🔴 PaddleOCR 판 고정 — 판을 안 적으면 그날 최신(3.3.x)이 깔려 x86 클라우드에서 모든 그림이 오류(2026-10-04 · 맥은 ARM 이라 멀쩡했다) */
-  for (const f of ['rescue-bodies.yml', 'collect-scholarships.yml']) {
+  /* 🔴 PaddleOCR 판 고정 — 판을 안 적으면 그날 최신(3.3.x)이 깔려 x86 클라우드에서 모든 그림이 오류(2026-10-04 · 맥은 ARM 이라 멀쩡했다)
+     🔴 잴 워크플로는 손으로 적지 않는다 — PaddleOCR 을 까는 워크플로를 **전부** 찾는다(2026-11-27 · 11-26 에 새로 만든 대외활동 유료 시험 act-paid-probe.yml 이
+        손 목록에 없어 파이썬 고정 없이 깔다가 `from versions: none` 으로 실패했고, 포스터 글 셋이 글자 없이 시험됐다) */
+  const paddleWfs = fs.readdirSync(new URL('../.github/workflows/', import.meta.url)).filter((f) => /\.ya?ml$/.test(f))
+    .filter((f) => /pip install[^\n]*paddlepaddle/.test(readText(new URL('../.github/workflows/' + f, import.meta.url))));
+  eq('  PaddleOCR 을 까는 워크플로를 전부 찾았다(손 목록이 아니라 — 수집·원문 받기 둘은 반드시 든다)',
+    [paddleWfs.length >= 2, ['rescue-bodies.yml', 'collect-scholarships.yml'].every((f) => paddleWfs.includes(f))], [true, true]);
+  for (const f of paddleWfs) {
     const y = readText(new URL('../.github/workflows/' + f, import.meta.url));
     eq(`  🔴 ${f} — PaddleOCR 은 판을 고정해 깐다`, ((ms) => ms.length > 0 && ms.every((m) => /paddlepaddle==[\d.]+ paddleocr==[\d.]+/.test(m[0])))([...y.matchAll(/pip install[^\n]*paddle[^\n]*/g)]), true);   // 설치 줄이 여럿이어도(장학
     /* 🔴 파이썬 판도 고정한다 (2026-10-28) — PaddleOCR 바퀴는 cp39~cp313 뿐이라 러너 기본 파이썬이 그 밖이면 `from versions: none` 으로 설치가 조용히 실패한다
@@ -15070,7 +15995,7 @@ console.log('\n■ 자격을 찾는 곳 넓히기 — 「대상 :」 · 제목 �
     const dfSrc = readText(new URL('../collector/deepfetch.mjs', import.meta.url));
     const body = dfSrc.slice(dfSrc.indexOf('async function downloadForms()'), dfSrc.indexOf('async function downloadEligDocs()'));
     eq('  받는 로봇(deepfetch downloadForms)이 이 목록을 표적 뒤 남는 자리에 넣고(MAX_NOTICES - 표적) · 쉼 장부 forms-tried.json 을 읽고 쓴다 · 등록분 제목(boardTitle 또는 name)으로 색인에 적어 PDF 로봇이 찾는다',
-      [/FP\.pickFormBacklog\(\[\.\.\.\(reg\.items \|\| \[\]\), \.\.\.FP\.loadActivities\(root\)\], rows, \{ today, isApplicationForm, tried, max: Math\.max\(0, MAX_NOTICES - capped\.length\) \}\)/.test(body),
+      [/FP\.pickFormBacklog\(\[\.\.\.\(reg\.items \|\| \[\]\), \.\.\.FP\.loadActivities\(root\)\], rows, \{ today, isApplicationForm, tried, max: Math\.max\(0, MAX_NOTICES - capped\.length\), aiWants: aiWantsOriginal\(loadAiRoles\(fileURLToPath\(HERE\)\), actIds\) \}\)/.test(body),
         /forms-tried\.json/.test(body), /title: it\.boardTitle \|\| it\.name \|\| it\.title, url: it\.sourceUrl \|\| it\.url \|\| '', atts, regId: it\.id/.test(body),
         /if \(n\.regId\) \{ if \(fi > before\) delete tried\[n\.regId\]; else if \(attempted && !budgetHit\) tried\[n\.regId\] = today; \}/.test(body)],
       [true, true, true, true]);
@@ -15594,17 +16519,28 @@ console.log('\n■ 공고 카드 품질 — 틀린 미달 · 못 읽는 줄 · �
   eq('  배점표 행(「3자녀 : 5점, 4자녀 : 7점 …」·「점수 차등 부여」)은 자격 줄이 아니다 · 「성적 기준을 적용하지 않음」은 참고(aside)', ME3.requirementLines({ eligibilityLines: ['3자녀 : 5점, 4자녀 : 7점, 5자녀 이상 : 10점', '대학생: 학자금지원구간(10구간)에 따라 점수 차등 부여(20점~50점)', '직전학기 평점 3.0 이상', '1학년 재학생은 성적 기준을 적용하지 않음'] }, null, { all: true, withMeta: true }).map((it) => [it.text, it.aside]), [['직전학기 평점 3.0 이상', false], ['1학년 재학생은 성적 기준을 적용하지 않음', true]]);
   /* ⑮ 제출 서류 (2026-10-17 개발자 "원문에서 확인 이렇게 뜨는 게 하나도 없어야") — 자리표시뿐인 등록분 220건 중 원문 156건의 「제출서류」 절을 읽어 채운다 */
   {
-    const X5 = await import('../collector/extract-excerpts.mjs');
+    /* 리뷰 8차 — extract-excerpts.mjs 는 불러오는 순간 발췌 로봇 본편이 도는 파일이다(EXCERPTS_AS_LIB=1 이면 건너뛴다). docs-fill 이 정적으로 불러와 돌 때마다 본편이 한 번 더 돌았다
+       (네 로봇이 함께 쓰는 단계 시한 안에서) → 수집 모듈은 표시를 켠 뒤 동적으로 불러온다(activity-excerpts 와 같은 길) */
+    /* export … from · 부수 효과만 있는 import · 큰따옴표도 정적 불러오기다(리뷰 9차 — 셋 다 불러오는 순간 본편이 돈다) · 동적 await import 는 아니다 */
+    const STATIC_EX = /^\s*(?:import|export)\b[^;]*?['"]\.\/extract-excerpts\.mjs['"]/m;
+    eq('  정적 불러오기 찾기가 export … from · 부수 효과 import · 큰따옴표도 잡는다(동적 await import 는 아니다)',
+      ["export { unent } from './extract-excerpts.mjs';", "import './extract-excerpts.mjs';", 'import { x } from "./extract-excerpts.mjs";', "const { x } = await import('./extract-excerpts.mjs');"].map((s) => STATIC_EX.test(s)), [true, true, true, false]);
+    const staticEx = fs.readdirSync(new URL('../collector/', import.meta.url)).filter((f) => /\.mjs$/.test(f) && f !== 'extract-excerpts.mjs')
+      .filter((f) => STATIC_EX.test(readText(new URL(`../collector/${f}`, import.meta.url))));
+    eq('  🔴 발췌 로봇(extract-excerpts)을 정적으로 불러오는 수집 모듈이 없다 — 불러오는 순간 본편이 돈다(EXCERPTS_AS_LIB 를 켠 뒤 동적으로)', staticEx, []);
+    /* 학생이 보는 서류 목록 함수(doc-list readDocuments)로 잰다 — 옛 사본 extractDocuments 는 지웠다(리뷰 7차) */
+    const { readDocuments: RD } = await import('../collector/doc-list.mjs');
+    const RD5 = (t) => RD(t).docs;
     process.env.DOCS_FILL_AS_LIB = '1';
     const DF = await import('../collector/docs-fill.mjs');
     eq('⑮ 「4. 제출서류」 절 — `가.` 항목만 · 다음 절(5. 제출기한)에서 끝 · `1 부` 는 `1부`',
-      X5.extractDocuments(['4. 제출서류', '가. 장학생 추천서 1부 (붙임 양식)', '나. 재학증명서 1 부', '다. 성적증명서 1부 (2026-1학기 성적 포함)', '5. 제출기한: 2026. 8. 10.(월) 오후 1시까지', '6. 문의 : 장학팀'].join('\n')),
+      RD5(['4. 제출서류', '가. 장학생 추천서 1부 (붙임 양식)', '나. 재학증명서 1 부', '다. 성적증명서 1부 (2026-1학기 성적 포함)', '5. 제출기한: 2026. 8. 10.(월) 오후 1시까지', '6. 문의 : 장학팀'].join('\n')),
       ['장학생 추천서 1부 (붙임 양식)', '재학증명서 1부', '성적증명서 1부 (2026-1학기 성적 포함)']);
     eq('  곁말(※)·제출 방법 문장(`반드시 PDF 1개 파일로 … 제출`)·표 머리(구분·필수)는 서류가 아니다 · ① 번호와 HTML 기호(&#9312;)도 뗀다',
-      X5.extractDocuments(['2) 필수제출서류', '구분', '필수', '&#9312; 짧은 에세이 1 부 ( Hufs Ability 다운로드 )', '※ 다른 학기의 확인서는 인정하지 않음', '&#9313; 성적증명서 1 부', '반드시 PDF 1 개 파일로 제출 (파일명 : 지원서 (학번).pdf)', '3) 지원방법 : 온라인 신청'].join('\n')),
+      RD5(['2) 필수제출서류', '구분', '필수', '&#9312; 짧은 에세이 1 부 ( Hufs Ability 다운로드 )', '※ 다른 학기의 확인서는 인정하지 않음', '&#9313; 성적증명서 1 부', '반드시 PDF 1 개 파일로 제출 (파일명 : 지원서 (학번).pdf)', '3) 지원방법 : 온라인 신청'].join('\n')),
       ['짧은 에세이 1부 (Hufs Ability 다운로드)', '성적증명서 1부']);
     eq('  한 줄에 값(`제출서류 : 신청서 1부, 성적증명서 1부`) · 절이 없으면 빈 배열(지어내지 않는다) · 설명 문장만 있으면 빈 배열',
-      [X5.extractDocuments('○ 제출서류 : 신청서 1부, 성적증명서 1부, 통장 사본'), X5.extractDocuments('장학금 안내\n신청은 포털에서 합니다.'), X5.extractDocuments('3. 제출서류\n서류는 장학팀에 제출하시기 바랍니다.\n4. 문의')], [['신청서 1부', '성적증명서 1부', '통장 사본'], [], []]);
+      [RD5('○ 제출서류 : 신청서 1부, 성적증명서 1부, 통장 사본'), RD5('장학금 안내\n신청은 포털에서 합니다.'), RD5('3. 제출서류\n서류는 장학팀에 제출하시기 바랍니다.\n4. 문의')], [['신청서 1부', '성적증명서 1부', '통장 사본'], [], []]);
     const items = [{ id: 'a', documents: ['지원 자격·제출 서류는 원문 공고에서 확인'], sourceUrl: 'https://x.kr/1' }, { id: 'b', documents: ['재학증명서'], sourceUrl: 'https://x.kr/2' }, { id: 'c', documents: ['구비서류는 재공고 원문 확인'], documentsFrom: '관리자 2026-10-01', sourceUrl: 'https://x.kr/3' }, { id: 'd', documents: ['신청 방법·서류는 원문 공고 확인'], sourceUrl: 'https://x.kr/4' }];
     const NS = await import('../collector/notice-source.mjs');
     const PAD = '\n이 장학금은 학업에 뜻을 둔 학생을 돕기 위해 마련되었습니다. 신청 전 안내문을 꼼꼼히 읽어 주시기 바랍니다. 문의 사항은 장학팀으로 연락해 주세요. 많은 관심과 참여를 바랍니다. 선발된 학생에게는 개별로 연락을 드리며, 지급 시기는 학기 중 공지합니다.';   // 본문으로 치려면 MIN_BODY(100자) 넘어야 한다(notice-source hasText)
@@ -15614,8 +16550,8 @@ console.log('\n■ 공고 카드 품질 — 틀린 미달 · 못 읽는 줄 · �
     eq('  채우기 로봇 — 자리표시뿐인 글만(사람이 적은 서류·관리자 표식·원문 없음은 그대로) · 근거 표식을 남긴다',
       [r5.filled, items[0].documents, items[0].documentsFrom, items[1].documents, items[2].documents, items[3].documents], [1, ['재학증명서 1부', '성적증명서 1부'], '로봇 2026-10-17 · 원문 「제출서류」 절', ['재학증명서'], ['구비서류는 재공고 원문 확인'], ['신청 방법·서류는 원문 공고 확인']]);
     const appD = appSource();
-    eq('  자리표시 판정은 앱(DOC_PLACEHOLDER)과 로봇(isDocPlaceholder)이 같은 글자 · 앱은 서류가 없으면 칸을 접는다(문구 없음) · 관리자가 서류를 고치면 documentsFrom 표식',
-      [(appD.match(/const DOC_PLACEHOLDER = (\/.*?\/);/) || [])[1], (readText(new URL('../collector/extract-excerpts.mjs', import.meta.url)).match(/const DOC_PLACEHOLDER = (\/.*?\/);/) || [])[1], /제출 서류는 공고 원문에서 확인해 주세요\.<\/p>/.test(appD.slice(appD.indexOf('<h4>지원 자격</h4>'))), /docText \? row\('서류', docText\) : ''/.test(appD) && /const docs = \(act \? act\.documents \|\| \[\] : sch\.documents \|\| \[\]\)\.filter\(\(doc\) => !DOC_PLACEHOLDER\.test\(doc\)\);/.test(appD), /if \(changed\.includes\('documents'\)\) it\.documentsFrom = OWNER;/.test(readText(new URL('../tools/admin-apply.mjs', import.meta.url)))],
+    eq('  자리표시 판정은 앱(DOC_PLACEHOLDER)과 로봇(doc-list 한 곳 — 채우기·발췌 로봇이 같이 쓴다)이 같은 글자 · 앱은 서류가 없으면 칸을 접는다(문구 없음) · 관리자가 서류를 고치면 documentsFrom 표식',
+      [(appD.match(/const DOC_PLACEHOLDER = (\/.*?\/);/) || [])[1], (readText(new URL('../collector/doc-list.mjs', import.meta.url)).match(/export const DOC_PLACEHOLDER = (\/.*?\/);/) || [])[1], /제출 서류는 공고 원문에서 확인해 주세요\.<\/p>/.test(appD.slice(appD.indexOf('<h4>지원 자격</h4>'))), /docText \? row\('서류', docText\) : ''/.test(appD) && /const docs = \(act \? act\.documents \|\| \[\] : sch\.documents \|\| \[\]\)\.filter\(\(doc\) => !DOC_PLACEHOLDER\.test\(doc\)\);/.test(appD), /if \(changed\.includes\('documents'\)\) it\.documentsFrom = OWNER;/.test(readText(new URL('../tools/admin-apply.mjs', import.meta.url)))],
       ['/(원문\\s*공고|공고문|재?공고\\s*원문)(에서)?\\s*확인/', '/(원문\\s*공고|공고문|재?공고\\s*원문)(에서)?\\s*확인/', false, true, true]);
     eq('  두 수집 워크플로가 데이터 관문 앞에서 돌린다', ['collect-scholarships.yml', 'browser-collect.yml'].map((f) => /node collector\/docs-fill\.mjs/.test(readText(new URL(`../.github/workflows/${f}`, import.meta.url)))), [true, true]);
   }
@@ -16929,6 +17865,34 @@ console.log('\n■ 못 읽던 자격 줄 — 2단계 (2026-10-31 · 적합도 �
   eq('  리뷰 — `졸업학년도` 는 연도라 학년 조건이 아니다 · 이중수혜 판정은 evaluate 와 같은 함수(holdsExternalScholarship)', [one('2027 졸업학년도 기준 등록자', 'year'), typeof MEx.holdsExternalScholarship === 'function' ? [MEx.holdsExternalScholarship({ scholarships: ['external'] }), MEx.holdsExternalScholarship({}), MEx.holdsExternalScholarship({ scholarships: ['kosaf'] })] : null], [null, [true, null, false]]);
   eq('    제외 줄 `타 민간재단 장학금 수혜자` 도 같은 종류(exclude) · 국가장학금·교내는 막지 않는다', [(condsEx6('타 민간재단 장학금 수혜자').find((c) => c.kind === 'scholarship') || {}).exclude, MEx.judgeCond(condsEx6('타 민간재단 장학금 수혜자').find((c) => c.kind === 'scholarship'), stu6({ scholarships: ['kosaf', 'internal'] }), {})], [true, 'pass']);
 
+  /* ── 이미 해 온 활동으로 정한 무리 (2026-11-23 · 층2 서울미래인재재단 「서울선순환인재 장학금」 — 지도 시안 작업 중 발견 · match-engine ACTIVITY_GROUP) ──
+     특정자격 칸 첫 줄 `2025년 11월 ~ 2026년 10월까지 8개월 이상 활동한 서울런 멘토`(공고문 「① 필수 지원자격」 · 「①~② 항목 모두 충족하는 자」)가
+     요건 신호(REQ_SIGNAL)에 안 걸려 화면·분모에서 통째로 빠졌고, 남은 `서울 소재 대학교 재학 학부생 …` ✓ 와 제외 칸 통과로 서울 학생 누구에게나 「적합도 95%」였다
+     (틀린 안심 · 「누가」 칸 줄이 하나 살아 있어 11-13 규칙이 쉬었다). 줄만 살리면 75%(3/4 · 모름 1) — 그것도 서울런 멘토가 아닌 학생에게 높은 숫자다.
+     줄은 원문 꼴을 그대로 박는다(실데이터를 읽지 않는다) */
+  {
+    const mentorG = '2025년 11월 ~ 2026년 10월까지 8개월 이상 활동한 서울런 멘토';
+    const seoulG = '서울 소재 대학교 재학 학부생 또는 서울 시민(의 자녀)으로서 비서울 소재 대학교 재학 학부생';
+    const exG = ['2026년 2학기 기준 휴학생/대학원생 등', '서울런 멘토 중 해당 기간(25년 11월 ~ 26년 10월) 내 활동 포기(영구 중단) 및 해촉된 멘토'];
+    const kG = (lines) => ({ id: 'kosaf-g', name: '서울미래인재재단 서울선순환인재 장학금', provider: '서울미래인재재단', sourceKind: 'kosaf', eligibility: { selective: true },
+      eligibilityLines: lines, kosafCoreLines: lines, kosafWhoLines: lines, eligibilityExcludes: exG });
+    const pG = (o) => ({ ...stu, school: '서울과학기술대학교', year: 1, region: '서울', parentRegion: '서울', ...o });
+    const keptG = (l) => MEx.requirementLines({ id: 'g', name: 'g' }, [l], { all: true }).length;
+    const fG = (s, p) => { const d = MEx.fitDetail(s, p); return [d.unread, d.fails.length]; };
+    eq('🔴 「…활동한 … 멘토」 꼴은 요건 줄이다 — 서울런 멘토 두 꼴(재단 칸 · 공고문 `‘25년 11월 ~ ’26년 10월까지`)·`… 활동한 학습 멘토`·`… 참여한 멘티` 는 화면에 남는다(전엔 0줄 — 공고의 필수 자격이 화면에서 사라졌다) · 반대 사례: 혜택 `현직 전문가 멘토`·`1:1 멘토 매칭` 은 그대로 안 남는다',
+      [keptG(mentorG), keptG('‘25년 11월 ~ ’26년 10월까지 8개월 이상 활동한 서울런 멘토'), keptG('2025년도에 6개월 이상 활동한 학습 멘토'), keptG('멘토링 프로그램에 참여한 멘티'), keptG('현직 전문가 멘토'), keptG('1:1 멘토 매칭')],
+      [1, 1, 1, 1, 0, 0]);
+    eq('🔴 「누가」 줄이 이미 해 온 활동으로 정한 무리(서울런 멘토 8개월)인데 판정을 못 하면 다른 줄이 ✓ 여도 적합도를 주지 않는다 — 서울 학생 자격 미확인(전엔 95%) · 반대 사례: 휴학생 ✕ 는 그대로 · 무리 줄이 없는 공고는 그대로(미확인 아님) · 택1 갈래 안의 무리 줄은 다른 갈래가 맞으면 쉰다 · 층1 공고도 같다',
+      [fG(kG([mentorG, seoulG]), pG({})), fG(kG([mentorG, seoulG]), pG({ status: '휴학' })), fG(kG([seoulG]), pG({})),
+        fG(kG(['아래 ①·② 중 하나에 해당하는 자', `① ${mentorG}`, `② ${seoulG}`]), pG({})), fG({ ...kG([mentorG, seoulG]), sourceKind: undefined }, pG({}))],
+      [[true, 0], [false, 2], [false, 0], [false, 0], [true, 0]]);
+    const both = '대학교 재학생 중 2025년 11월 ~ 2026년 10월까지 8개월 이상 활동한 서울런 멘토';
+    eq('🔴 딸린 조건(재학)이 같은 줄에 붙어도 무리에 드는지는 모른다 — 재학생에게 그 줄은 ✓ 가 아니라 모름(전엔 재학 하나로 ✓) · 적합도 자격 미확인(✓ 를 주면 95% 그대로) · 반대 사례: 휴학생은 그 줄에서 ✕ 그대로',
+      [rmx(both, pG({})), fG(kG([both]), pG({})), rmx(both, pG({ status: '휴학' }))], [null, [true, 0], 'no']);
+    eq('  무리 꼴은 한 곳(parse-requirements ACTIVITY_GROUP)이다 — 요건 신호(REQ_SIGNAL)가 같은 꼴을 그대로 쓴다(두 벌로 적으면 화면엔 남는데 적합도는 쉬는 식으로 갈라진다)',
+      [PRx.ACTIVITY_GROUP instanceof RegExp, !!PRx.ACTIVITY_GROUP && MEx.REQ_SIGNAL.source.includes(PRx.ACTIVITY_GROUP.source)], [true, true]);
+  }
+
 }
 
 console.log('\n■ 자격 줄 전수 집계가 운영에 심겨 있다 (2026-10-31 · 5단계 — 숫자는 도구가 세고 질문 목록은 사람이 고친다)');
@@ -17017,7 +17981,7 @@ console.log('\n■ 자격 줄 전수 집계가 운영에 심겨 있다 (2026-10-
   const FAKE_SDK = `const fs = require('fs'), path = require('path');
 const note = (m) => fs.appendFileSync(path.join(__dirname, '..', '..', '..', 'sdk-called.txt'), m + '\\n');
 module.exports = class Anthropic {
-  constructor() { note('new'); this.beta = { messages: { stream: () => { note('stream'); return { finalMessage: async () => { throw new Error('가짜 SDK — 관문은 유료 API 를 부르지 않는다'); } }; } } }; }
+  constructor() { note('new'); this.beta = { messages: { stream: (req) => { note('stream ' + String((req && req.system) || '').slice(0, 12)); const c0 = (((req && req.messages) || [])[0] || {}).content; note('user ' + String(typeof c0 === 'string' ? c0 : ((c0 || [])[0] || {}).text || '').split('\\n').slice(0, 2).join(' / ')); return { finalMessage: async () => { throw new Error('가짜 SDK — 관문은 유료 API 를 부르지 않는다'); } }; } } }; }
 };`;
   const paidBox = (prefix) => {
     const sb = paidSandbox(new URL('../', import.meta.url), prefix);
@@ -17029,6 +17993,1074 @@ module.exports = class Anthropic {
   /* 로봇이 쓰는 파일(저장소 기준) · 워크플로가 저장하는 파일 — 「로봇이 고친 파일은 전부 git add 에」를 두 원본에서 뽑아 견준다 */
   const robotWrites = (robot) => [...new Set([...robot.matchAll(/writeAtomic\('([^']+)'/g)].map((m) => (m[1].startsWith('../') ? m[1].slice(3) : `collector/${m[1]}`)))];
   const gitAdds = (wf) => [...wf.matchAll(/\[ -f (\S+) \] && git add \1(?!\S)/g)].map((m) => m[1]);
+
+  /* ── 대외활동 유료 관문 ⓪ (2026-11-25 · 설계 docs/designs/paid-gate-activities.md) — 활동 목록을 붙이는 동안 장학금 쪽은 한 글자도 달라지지 않는다.
+     🔴 장학금 지시문(SYSTEM·CARD_RULES)이나 해시 셈이 바뀌면 열려 있는 숨김 등록분을 전부 돈 내고 다시 읽는다(card-read sourceHash 가 지시문을 함께 해시한다).
+     아래 값은 활동 목록을 붙이기 **전** 코드에서 뽑았다(2026-11-25) — 장학금 지시문을 일부러 고칠 때만 그 까닭과 함께 새 값으로 바꾼다 */
+  console.log('\n■ 대외활동 유료 관문 ⓪ 장학금은 그대로다 — 지시문·해시 고정');
+  {
+    const { createHash } = await import('node:crypto');
+    const h16 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 16);
+    eq('⓪ 4번 지시문(SYSTEM)과 카드 규칙(CARD_RULES)이 바이트까지 그대로다', [h16(CR.SYSTEM), h16(CR.CARD_RULES)], ['8f0be3fb63149028', 'ecc5622301936bfa']);
+    /* 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(할 일 5·6 · collector/ai-asks.mjs askRules · 설계 docs/designs/ai-click-questions.md). 검토한 공고를 한 번씩 돈 내고 다시 본다 — 개발자 「켜」 뒤에만 기본 브랜치에 */
+    eq('  6번 지시문(SYSTEM)이 바이트까지 그대로다', h16(FR.SYSTEM), '07110c80e214f525');
+    eq('  원문 해시(sourceHash) — 인자를 하나만 주면 장학금 지시문으로 센다(조회수 숫자는 뗀다)', CR.sourceHash('고정 원문 — 활동 관문 0\n조회수 12'), '27f7d5167dc8c975');
+    eq('  검토 해시(reviewHash) — 인자 넷이면 장학금 지시문으로 센다',
+      FR.reviewHash('고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]), 'dbcd2ed3054caebf');   // 6-2 지시문이 바뀌어 같이 바뀜(2026-11-30)
+  }
+
+  /* ── 대외활동 유료 관문 ① 원문 글자 저장 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-2) ──
+     활동 글은 본문·첨부 원본을 저장소에 두지 않는다(공고문 원본만 공고당 650KB — 하루 10~15건이면 한 달에 수십 MB). 뽑은 **글자만** 글마다 작은 파일로 둔다.
+     🔴 한 번 쓴 본문은 다시 받아 덮지 않는다 — 본문은 받을 때마다 조회수·옆 목록이 달라져 원문 해시가 바뀌고, 같은 글을 돈 내고 다시 읽게 된다 */
+  console.log('\n■ 대외활동 유료 관문 ① 원문 글자 저장 — 글자만 · 한 번 쓴 본문은 덮지 않는다 · 모드마다 제 파일');
+  {
+    const AT = await import(new URL('../collector/act-text.mjs', import.meta.url));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-act-text-'));
+    try {
+      const doc = (hash, text, over = {}) => ({ name: `${hash}.hwp`, hash, from: 'attach', ocr: false, text, ...over });
+      const rawOf = (id, mode) => readText(AT.storeFile(dir, id, mode));
+      const w1 = AT.writeStore(dir, 'act-a', 'plain', { url: 'https://x.kr/1', body: '처음 본문 글자', bodyFrom: 'plain', docs: [doc('h1', '공고문 글자')] }, '2026-11-26');
+      const w2 = AT.writeStore(dir, 'act-a', 'plain', { url: 'https://x.kr/1', body: '다시 받은 본문(조회수 13)', bodyFrom: 'plain', docs: [doc('h1', '달라진 글자'), doc('h2', '새 첨부 글자'), doc('h3', '   ')] }, '2026-11-27');
+      const s = AT.readStore(dir, 'act-a');
+      eq('① 🔴 한 번 쓴 본문은 다시 받아 덮지 않는다 · 첨부는 지문이 새것만 더한다(같은 지문의 글자도 처음 것 그대로) · 글자 없는 줄은 안 싣는다',
+        [w1, w2, s.body, s.docs.map((d) => [d.hash, d.text])], [true, true, '처음 본문 글자', [['h1', '공고문 글자'], ['h2', '새 첨부 글자']]]);
+      eq('  바뀐 것이 없으면 다시 쓰지 않는다(빈 커밋이 생기지 않는다) · 파일은 로봇 형식(한 칸 들여쓰기 + 끝 개행)',
+        [AT.writeStore(dir, 'act-a', 'plain', { url: 'https://x.kr/1', body: '또 다른 본문', docs: [doc('h1', 'x')] }, '2026-11-28'), sameFormat(rawOf('act-a', 'plain')), JSON.parse(rawOf('act-a', 'plain')).at], [false, true, '2026-11-27']);
+      AT.writeStore(dir, 'act-b', 'plain', { url: 'https://x.kr/2', body: '', docs: [] }, '2026-11-26');
+      const emptyFirst = AT.readStore(dir, 'act-b');
+      const due = (id, mode, day) => AT.textDue(dir, id, mode, day);
+      const dueBefore = [due('act-b', 'plain', '2026-11-26'), due('act-b', 'plain', '2026-11-27'), due('act-b', 'browser', '2026-11-26'), due('act-a', 'plain', '2026-11-28'), due('act-a', 'browser', '2026-11-28'), due('act-new', 'plain', '2026-11-26'), due('act-new', 'browser', '2026-11-26')];
+      AT.writeStore(dir, 'act-b', 'browser', { url: 'https://x.kr/2', body: '브라우저로 그린 본문', bodyFrom: 'browser', docs: [doc('h9', '그림에서 읽은 글자', { from: 'img', ocr: true, name: '' })] }, '2026-11-26');
+      const sb2 = AT.readStore(dir, 'act-b');
+      eq('② 본문이 비어도 기록은 남긴다(무료 받기를 해 봤다) · 브라우저 모드는 제 파일(<id>.browser.json)에만 쓴다 · 읽을 때 무료 받기 본문이 비었으면 브라우저 본문',
+        [emptyFirst && emptyFirst.body, /act-b\.browser\.json$/.test(AT.storeFile(dir, 'act-b', 'browser')), fs.existsSync(AT.storeFile(dir, 'act-b', 'browser')), JSON.parse(rawOf('act-b', 'plain')).body, sb2.body, sb2.bodyFrom, sb2.docs.map((d) => d.hash)],
+        ['', true, true, '', '브라우저로 그린 본문', 'browser', ['h9']]);
+      eq('  받을 차례(textDue) — 무료 받기: 기록이 없거나 본문이 빈 채 날이 바뀌었을 때(같은 날 다시 두드리지 않는다) · 본문이 있으면 다시 안 받는다 / 브라우저: 무료 받기 본문이 빈 글만 · 이미 받았으면 안 받는다',
+        [...dueBefore, due('act-b', 'browser', '2026-11-27')], [false, true, true, false, false, true, false, false]);
+      AT.writeStore(dir, 'act-a', 'browser', { url: 'https://x.kr/1', body: '브라우저 본문', bodyFrom: 'browser', docs: [doc('h1', '같은 지문'), doc('h4', '브라우저만 본 첨부')] }, '2026-11-27');
+      const s3 = AT.readStore(dir, 'act-a');
+      eq('  두 기록이 다 있으면 — 본문은 무료 받기 것 · 첨부는 지문으로 한 번씩(무료 받기 것이 먼저 · 차례가 늘 같다) · 기록이 없는 글은 null',
+        [s3.body, s3.bodyFrom, s3.docs.map((d) => d.hash), AT.readStore(dir, 'act-none')], ['처음 본문 글자', 'plain', ['h1', 'h2', 'h4'], null]);
+      const T = '2026-11-26';
+      eq('③ 글자를 받을 글(wantsText) — 표시가 달린 글만 사흘 동안 · 올린 글(paidOpen)·관리자 숨김·id 없는 글은 아니다 · 시험 워크플로가 지정한 id 는 표시가 없어도',
+        [{ id: 'a', paidGate: T }, { id: 'a', paidGate: '2026-11-23' }, { id: 'a', paidGate: '2026-11-22' }, { id: 'a' }, { id: 'a', paidGate: T, paidOpen: '관리자 2026-11-26' }, { id: 'a', paidGate: T, hidden: true }, { paidGate: T }, { id: 'z' }]
+          .map((n) => AT.wantsText(n, T, new Set(['z']))), [true, true, false, false, false, false, false, true]);
+      const gone = AT.pruneStore(dir, new Set(['act-a']), 'plain');
+      eq('④ 목록에서 빠진 글의 기록은 제 모드 것만 지운다', [gone, fs.existsSync(AT.storeFile(dir, 'act-b', 'plain')), fs.existsSync(AT.storeFile(dir, 'act-b', 'browser')), fs.existsSync(AT.storeFile(dir, 'act-a', 'plain'))], [1, false, true, true]);
+      const big = 'ㄱ'.repeat(900000);
+      AT.writeStore(dir, 'act-big', 'plain', { url: 'u', body: '본문', docs: [doc('b1', big, { name: '큰 요강.pdf' }), doc('b2', '작은 글자'), doc('b3', big.slice(0, 500000), { name: '중간.pdf' })] }, T);
+      eq('⑤ 한 글의 기록은 2MB 를 넘지 않는다 — 큰 첨부부터 빼고 무엇을 뺐는지 적는다',
+        [fs.statSync(AT.storeFile(dir, 'act-big', 'plain')).size <= AT.MAX_STORE_BYTES, AT.readStore(dir, 'act-big').docs.map((d) => d.hash), JSON.parse(rawOf('act-big', 'plain')).dropped], [true, ['b2', 'b3'], ['큰 요강.pdf']]);
+      eq('  🔴 id 에 경로 글자가 섞였거나 비었으면 쓰지 않는다(폴더 밖에 파일을 만들지 않는다)',
+        [AT.writeStore(dir, '../evil', 'plain', { body: 'x', docs: [] }, T), AT.writeStore(dir, '', 'plain', { body: 'x', docs: [] }, T), fs.readdirSync(path.dirname(dir)).includes('evil.json')], [false, false, false]);
+      /* 최종 리뷰(로봇 I2 · 2026-11-26) — 바뀐 것 없이 다시 받은 날에도 「오늘 받아 봤다」를 남긴다. 안 남기면 textDue 가 그날 수집할 때마다(하루 세 번) 본문이 빈 글을 다시 받았다
+         (학교 사이트를 하루에 여러 번 두드리지 말 것 · Task 4 「하루 한 번」이 첫날만 지켜졌다) */
+      AT.writeStore(dir, 'act-c', 'plain', { url: 'https://x.kr/3', body: '', docs: [] }, '2026-11-26');
+      const triedNext = due('act-c', 'plain', '2026-11-27');
+      const wroteAgain = AT.writeStore(dir, 'act-c', 'plain', { url: 'https://x.kr/3', body: '', docs: [] }, '2026-11-27');
+      /* 최종 리뷰(로봇 A M7 · 2026-11-26) — 받을 때마다 워터마크·날짜를 박아 바이트가 바뀌는 사이트는 같은 첨부가 지문마다 한 번씩 실려 원문이 바뀌고 같은 글을 다시 샀다 → 이름이 있는 첨부는 이름으로도 한 번 */
+      AT.writeStore(dir, 'act-w', 'plain', { url: 'https://x.kr/w', body: '', docs: [doc('w1', '처음 받은 신청서 글자', { name: '신청서.hwp' })] }, '2026-11-26');
+      AT.writeStore(dir, 'act-w', 'plain', { url: 'https://x.kr/w', body: '', docs: [doc('w2', '워터마크가 바뀐 같은 신청서 글자', { name: '신청서.hwp' }), doc('w3', '진짜 새 첨부', { name: '요강.pdf' }), doc('w4', '그림 글자', { name: '', from: 'img', ocr: true })] }, '2026-11-27');
+      eq('  🔴 이름이 있는 첨부는 이름으로도 한 번만 싣는다(바이트가 바뀐 같은 첨부 — 처음 것 그대로) · 다른 이름·이름 없는 그림 글자는 지문으로 더한다',
+        AT.readStore(dir, 'act-w').docs.map((d) => [d.name, d.text]), [['신청서.hwp', '처음 받은 신청서 글자'], ['요강.pdf', '진짜 새 첨부'], ['', '그림 글자']]);
+      /* 리뷰 3차(I2 · 2026-11-26) — 이름 거름이 한 번 받기 안에서도 걸려, 이름만 같은 **다른 파일**의 뒤엣것을 버렸다(서울과기대 act-0dyt0rm — 「멘토링 계획서(양식).hwp」 두 줄 중 하나는 포스터 그림 ·
+         서식이 먼저면 포스터의 자격·혜택 글자가 AI 에 안 갔다). 이름은 이미 저장된 첨부(다른 날)와 다른 모드의 기록에만 견준다 */
+      const PLAN = '멘토링 계획서(양식).hwp';
+      AT.writeStore(dir, 'act-n', 'plain', { url: 'https://x.kr/n', body: '', docs: [doc('n1', '계획서 서식 글자', { name: PLAN }), doc('n2', '포스터 글자 — 자격·혜택', { name: PLAN })] }, '2026-11-26');
+      const sameBatch = AT.readStore(dir, 'act-n').docs.map((d) => d.hash);
+      AT.writeStore(dir, 'act-n', 'plain', { url: 'https://x.kr/n', body: '', docs: [doc('n3', '워터마크가 바뀐 계획서', { name: PLAN }), doc('n4', '워터마크가 바뀐 포스터', { name: PLAN })] }, '2026-11-27');
+      AT.writeStore(dir, 'act-n', 'browser', { url: 'https://x.kr/n', body: '', docs: [doc('n5', '브라우저로 다시 받은 계획서', { name: PLAN }), doc('n6', '브라우저만 본 안내문 1', { name: '안내문.pdf' }), doc('n7', '브라우저만 본 안내문 2', { name: '안내문.pdf' })] }, '2026-11-27');
+      eq('  🔴 이름 거름은 이미 저장된 첨부(다른 날)와 다른 모드의 기록에만 — 한 번 받기 안에서 이름만 같은 두 파일은 둘 다 싣는다(뒤엣것이 포스터일 수 있다) · 다음 날 다시 받은 같은 이름은 안 싣는다 · 브라우저 기록의 같은 이름은 무료 받기에 있으면 빼고, 없으면 둘 다',
+        [sameBatch, AT.readStore(dir, 'act-n').docs.map((d) => d.hash)], [['n1', 'n2'], ['n1', 'n2', 'n6', 'n7']]);
+      eq('  🔴 바뀐 것 없이 다시 받은 날도 「오늘 받아 봤다」를 남긴다 — 본문이 빈 글을 같은 날 수집할 때마다 다시 받지 않는다(하루 한 번) · 다음 날은 다시 차례 · 바뀐 것이 없으니 쓴 글로 세지 않고 내용이 바뀐 날(at)도 그대로',
+        [triedNext, wroteAgain, due('act-c', 'plain', '2026-11-27'), due('act-c', 'plain', '2026-11-28'), JSON.parse(rawOf('act-c', 'plain')).at, sameFormat(rawOf('act-c', 'plain'))], [true, false, false, true, '2026-11-26', true]);
+      /* 2026-11-27 유료 시험(개발자 「5건 시험해」) — 그림 글자 엔진이 고장 난 실행에서 포스터 글자가 **조용히 빠진 채** 기록돼, 해커톤은 「원문 없음」·캠프는 서식만 읽혀 「읽을 내용 없음」이 됐다
+         (운영이었으면 둘 다 사람에게 넘겨져 학생 화면에서 숨었다 · 본문이 있는 글이면 포스터가 빠진 카드를 샀다). 개발자 「재발하지 않도록 순서도에 확실하게 각인」 —
+         글자를 못 읽은 그림은 「그림 글자 대기」(ocrPending)로 기록에 남는다 · 본문이 있어도 다음 날 다시 받는다(같은 날은 안 받는다) · 두 모드의 표시를 합쳐 읽는다(글자가 온 그림은 뺀다).
+         🔴 표시 하나 = {원래 주소(src), 원본 바이트 지문(hash)} · 고칠 때는 **더하고 빼기**다(리뷰 2026-11-28) — 파일 이름은 받은 차례라 앞 그림을 못 받으면 바뀌고, 바이트는 워터마크로 바뀐다.
+            그래서 같은 그림은 주소나 지문 어느 하나로 알아보고, 이번에 다시 받아 읽은 그림(ocrDone)·글자가 온 그림·학교 공통 그림(ocrCommon)만 지운다 — 못 받은 그림의 표시는 남긴다 */
+      const E = (src, hash) => ({ src, hash });
+      const BODY_OK = '본문이 있는 글입니다 — 참가 대상과 접수 방법은 포스터에 있습니다';
+      const pendH = (id) => (AT.readStore(dir, id).ocrPending || []).map((e) => e.hash);
+      AT.writeStore(dir, 'act-o', 'plain', { url: 'https://x.kr/o', body: BODY_OK, bodyFrom: 'plain', docs: [], ocrPending: [E('https://x.kr/o/p1.jpg', 'p1')] }, '2026-11-26');
+      const o1 = [pendH('act-o'), due('act-o', 'plain', '2026-11-26'), due('act-o', 'plain', '2026-11-27')];
+      const keptO = AT.writeStore(dir, 'act-o', 'plain', { url: 'https://x.kr/o', body: BODY_OK, docs: [] }, '2026-11-27');   // 이 글의 그림을 안 다룬 실행
+      const o2 = [keptO, pendH('act-o'), due('act-o', 'plain', '2026-11-27'), due('act-o', 'plain', '2026-11-28')];
+      /* 워터마크 — 같은 주소의 그림을 다시 받았는데 바이트가 다르다(p1b) · 이번에 읽었고 글자가 왔다 → 지운다 */
+      AT.writeStore(dir, 'act-o', 'plain', { url: 'https://x.kr/o', body: BODY_OK, docs: [doc('p1b', '포스터 글자 — 참가 대상 대학생', { from: 'img', ocr: true, name: '', src: 'https://x.kr/o/p1.jpg' })], ocrPending: [], ocrDone: [E('https://x.kr/o/p1.jpg', 'p1b')] }, '2026-11-28');
+      const o3 = [AT.readStore(dir, 'act-o').ocrPending, AT.readStore(dir, 'act-o').docs.map((d) => [d.hash, d.src]), due('act-o', 'plain', '2026-11-29'), JSON.parse(rawOf('act-o', 'plain')).ocrPending];
+      /* 다시 받다가 그림 하나를 못 받았다(리뷰 중요 2) — 받아 읽은 그림만 지우고 못 받은 그림의 표시는 남긴다 · 그 그림이 학교 공통 그림으로 드러나면 지운다(리뷰 작은 것 9) */
+      AT.writeStore(dir, 'act-r', 'plain', { url: 'https://x.kr/r', body: '', docs: [], ocrPending: [E('https://x.kr/r/a.jpg', 'ra'), E('https://x.kr/r/b.jpg', 'rb')] }, '2026-11-26');
+      AT.writeStore(dir, 'act-r', 'plain', { url: 'https://x.kr/r', body: '', docs: [doc('ra2', '첫째 포스터 글자', { from: 'img', ocr: true, name: '', src: 'https://x.kr/r/a.jpg' })], ocrPending: [], ocrDone: [E('https://x.kr/r/a.jpg', 'ra2')] }, '2026-11-27');
+      const r1 = (AT.readStore(dir, 'act-r').ocrPending || []).map((e) => e.src);
+      AT.writeStore(dir, 'act-r', 'plain', { url: 'https://x.kr/r', body: '', docs: [], ocrCommon: ['rb'] }, '2026-11-28');
+      const r2 = AT.readStore(dir, 'act-r').ocrPending;
+      /* 이름이 같은 다른 그림(리뷰 작은 것 2) — 기다리던 그림의 글자는 「이름으로 한 번」 거름을 받지 않는다(받으면 글자는 버려지고 표시만 지워졌다) */
+      AT.writeStore(dir, 'act-s', 'plain', { url: 'https://x.kr/s', body: '', docs: [doc('s1', '첫 포스터 글자', { name: '포스터.jpg', from: 'attach', src: 'https://x.kr/s/1' })], ocrPending: [E('https://x.kr/s/2', 's2')] }, '2026-11-26');
+      AT.writeStore(dir, 'act-s', 'plain', { url: 'https://x.kr/s', body: '', docs: [doc('s2b', '둘째 포스터 글자', { name: '포스터.jpg', from: 'attach', src: 'https://x.kr/s/2' })], ocrPending: [], ocrDone: [E('https://x.kr/s/2', 's2b')] }, '2026-11-27');
+      const sCase = [AT.readStore(dir, 'act-s').docs.map((d) => d.text), AT.readStore(dir, 'act-s').ocrPending];
+      /* 두 모드 합치기 — 어느 쪽에서든 글자가 온 그림은 뺀다 · 브라우저 기록의 표시도 다음 날 다시 받는다 */
+      AT.writeStore(dir, 'act-q', 'plain', { url: 'https://x.kr/q', body: '', docs: [], ocrPending: [E('u1', 'q1'), E('u2', 'q2')] }, '2026-11-26');
+      AT.writeStore(dir, 'act-q', 'browser', { url: 'https://x.kr/q', body: '', docs: [doc('q1', '브라우저 실행이 읽은 포스터 글자', { from: 'img', ocr: true, name: '', src: 'u1' })], ocrPending: [E('u3', 'q3')] }, '2026-11-26');
+      /* 페이지를 못 받은 날도 「받아 봤다」(리뷰 작은 것 8) — 기록이 있을 때만(첫 받기 실패는 기록을 만들지 않는다 · 다음 실행에 다시) */
+      const mt = [AT.markTried(dir, 'act-o', 'plain', '2026-11-30'), JSON.parse(rawOf('act-o', 'plain')).tried, AT.markTried(dir, 'act-o', 'plain', '2026-11-30'), AT.markTried(dir, 'act-none2', 'plain', '2026-11-30'), fs.existsSync(AT.storeFile(dir, 'act-none2', 'plain'))];
+      eq('⑧ 🔴 그림 글자 대기(ocrPending) — 못 읽은 그림은 기록에 남는다 · 본문이 있어도 다음 날 다시 받는다(같은 날은 안 받는다) · 그림을 안 다룬 실행은 표시를 그대로 두되 「받아 봤다」는 적는다 · 같은 주소의 그림을 다시 읽으면(워터마크로 바이트가 달라도) 지운다 · 못 받은 그림의 표시는 남기고 공통 그림이 되면 지운다 · 기다리던 그림의 글자는 이름 거름을 받지 않는다 · 두 모드를 합친다 · 페이지를 못 받은 날도 「받아 봤다」',
+        [o1, o2, o3, r1, r2, sCase, pendH('act-q'), due('act-q', 'browser', '2026-11-26'), due('act-q', 'browser', '2026-11-27'), mt],
+        [[['p1'], false, true], [false, ['p1'], false, true], [undefined, [['p1b', 'https://x.kr/o/p1.jpg']], false, undefined], ['https://x.kr/r/b.jpg'], undefined,
+          [['첫 포스터 글자', '둘째 포스터 글자'], undefined], ['q2', 'q3'], false, true, [true, '2026-11-30', false, false, false]]);
+
+      /* 받은 파일(act-files) → 기록 한 건 — 첨부 로봇(activity-docs)의 두 모드가 같은 함수를 쓴다 */
+      process.env.ACTIVITY_DOCS_AS_LIB = '1';
+      const AD = await import('../collector/activity-docs.mjs');
+      const LONG_BODY = '농촌 지역의 문제를 해결할 아이디어를 모집합니다. 참가 대상은 전국 대학생과 청년이며 개인 또는 세 명 이내의 팀으로 참가할 수 있습니다. 접수는 누리집에서 받으며 우수작에는 상금과 상장을 드립니다. 자세한 내용은 첨부한 공고문을 확인하시고 문의는 주최 측 사무국으로 연락해 주십시오.';
+      const BROWSER_BODY = '브라우저가 그린 농촌 아이디어 공모전 본문\n참가 대상은 전국 대학생이며 접수는 누리집에서 받고 우수작에는 상금을 드립니다';
+      const texts = { 'k-P.txt': `농촌 아이디어 공모전 안내\n접수 기간 11.20 ~ 12.07\n${LONG_BODY}`, 'k-B.txt': BROWSER_BODY, 'k-0.hwp': '공모전 요강 글자', 'k-1i.png': '농촌 아이디어 공모전 포스터 글자', 'k-2i.png': '다른 행사 홍보물',
+        'k-L0.txt': '농촌 아이디어 공모전 대회 요강\n참가 자격 대학생', 'k-L1.txt': '재단 소개 페이지', 'k-3.pdf': '' };
+      const io = { key: 'k', readText: (p) => texts[path.basename(p)] ?? '', isOcr: (p) => /\.(png|pdf)$/.test(p), hashOf: (p) => `H-${path.basename(p)}` };
+      const post = { url: 'https://x.kr/9', title: '제10회 농촌 아이디어 공모전' };
+      const rec = AD.storeFromFiles(post, ['k-0.hwp', 'k-1i.png', 'k-2i.png', 'k-L0.txt', 'k-L1.txt', 'k-3.pdf'], { 'k-0.hwp': '요강.hwp', 'k-3.pdf': '스캔.pdf' }, { ...io, mode: 'plain' });
+      eq('⑥ 받은 파일 → 기록 — 본문은 페이지 글자 · 첨부는 이름·지문과 함께 · 페이지에서 주운 그림과 요강 페이지는 그 글의 것만(제목 낱말) · 글자를 못 뽑은 파일은 안 싣는다',
+        [rec.body.split('\n')[0], rec.bodyFrom, rec.docs.map((d) => [d.name, d.from, d.ocr, d.hash.slice(0, 2)])], ['농촌 아이디어 공모전 안내', 'plain', [['요강.hwp', 'attach', false, 'H-'], ['', 'img', true, 'H-'], ['', 'guide', false, 'T-']]]);
+      /* 최종 리뷰(로봇 I2 · 2026-11-26) — 따라간 요강 페이지의 지문이 **글자**의 해시라, 방문자 수만 바뀐 페이지를 다시 받을 때마다 새 덩어리가 붙어 원문 지문이 바뀌고 같은 글을 다시 샀다 */
+      const guideAt = (visits) => AD.storeFromFiles(post, ['k-L0.txt'], {}, { ...io, readText: () => `농촌 아이디어 공모전 대회 요강\n참가 자격 대학생\n오늘 방문자 ${visits}`, mode: 'plain' });
+      const gA = guideAt('1,234'), gB = guideAt('1,301');
+      AT.writeStore(dir, 'act-g', 'plain', { url: post.url, ...gA }, '2026-11-26'); AT.writeStore(dir, 'act-g', 'plain', { url: post.url, ...gB }, '2026-11-27');
+      eq('  🔴 따라간 요강 페이지의 지문은 글자가 아니라 그 자리(글 주소 · 몇째 링크)다 — 방문자 수만 바뀐 페이지를 다시 받아도 덩어리가 늘지 않고(처음 글자 그대로) 원문 지문이 그대로다 · 첨부는 그대로 원본 바이트 지문',
+        [gA.docs[0].hash === gB.docs[0].hash, /^T-/.test(gA.docs[0].hash), AT.readStore(dir, 'act-g').docs.map((d) => d.text.split('\n').pop()), rec.docs.filter((d) => d.from !== 'guide').map((d) => d.hash)],
+        [true, true, ['오늘 방문자 1,234'], ['H-k-0.hwp', 'H-k-1i.png']]);
+      const recB = AD.storeFromFiles(post, ['k-B.txt', 'k-0.hwp'], { 'k-0.hwp': '요강.hwp' }, { ...io, mode: 'browser' });
+      const shell = AD.storeFromFiles(post, [], {}, { ...io, key: 'k2', readText: () => '로그인 메뉴 사이트맵 개인정보처리방침', mode: 'plain' });
+      const genericText = `서포터즈를 모집합니다 활동 기간 3개월 ${LONG_BODY}`;
+      const generic = AD.storeFromFiles({ url: 'u', title: '참가자 모집 안내' }, [], {}, { ...io, key: 'k3', readText: () => genericText, mode: 'plain' });
+      eq('  브라우저 모드의 본문은 브라우저가 그린 글자 · 본문에 글 제목의 낱말이 없으면 그 글의 페이지가 아니다(빈 본문 — 브라우저가 이어받는다) · 제목이 흔한 말뿐이면 가릴 수 없어 본문을 받는다',
+        [recB.body, recB.bodyFrom, recB.docs.map((d) => d.name), shell.body, shell.docs, generic.body], [BROWSER_BODY, 'browser', ['요강.hwp'], '', [], genericText]);
+      /* 최종 리뷰(로봇 A M5 · 2026-11-26) — 머리 <title> 만 있는 페이지(스크립트로 그리는 글)도 제목 글자가 「본문」이 되어, 진짜 브라우저가 받을 차례가 오지 않았다.
+         본문은 **제목 낱말을 뺀 한글 분량**으로 잰다 — 무료 받기는 MIN_BODY(100자 · notice-source 한 곳 — 모자라면 브라우저가 이어받는다) · 브라우저는 40자(유료가 읽는 원문의 바닥 · 마지막 길이라 짧은 진짜 본문을 버리지 않는다) */
+      const thin = (txt, mode) => AD.storeFromFiles(post, [], {}, { ...io, key: 'k5', readText: () => txt, mode }).body;
+      const SHORT = '제10회 농촌 아이디어 공모전\n참가 대상은 전국 대학생이며 개인 또는 팀으로 참가할 수 있고 접수는 누리집에서 받으며 우수작에는 상금을 드립니다';
+      eq('  🔴 본문은 제목 낱말을 뺀 실제 분량으로 잰다 — 제목뿐인 페이지는 본문이 아니다(브라우저가 이어받는다) · 무료 받기는 100자 · 브라우저는 40자(짧은 진짜 본문은 브라우저 기록으로 남는다)',
+        [thin('제10회 농촌 아이디어 공모전', 'plain'), thin('제10회 농촌 아이디어 공모전', 'browser'), thin(SHORT, 'plain'), thin(SHORT, 'browser') === SHORT, thin(`${SHORT}\n${LONG_BODY}`, 'plain').length > 0],
+        ['', '', '', true, true]);
+      /* 리뷰 3차(M5) — 제목 낱말에서 숫자를 떼면 한 글자가 남는 것(「2026년」→「년」)을 본문 전체에서 지워, 경계에 있는 진짜 본문이 100자 아래로 떨어져 브라우저를 기다렸다(활동 제목 200건 중 57건이 그런 낱말) */
+      const yearPost = { url: 'https://x.kr/y', title: '2026년 제5기 청년 서포터즈 모집' };
+      const yearBody = `제5기 청년 서포터즈 안내\n${'가'.repeat(85)}\n${'년'.repeat(8)}${'기'.repeat(7)}`;
+      eq('  🔴 본문 분량을 잴 때 두 글자 미만의 제목 조각(「2026년」→「년」)은 빼지 않는다 — 그 글자가 본문 어디에 있든 지워 진짜 본문을 버렸다',
+        AD.storeFromFiles(yearPost, [], {}, { ...io, key: 'k6', readText: () => yearBody, mode: 'plain' }).body, yearBody);
+      eq('  본문 분량의 문턱은 notice-source MIN_BODY 한 곳을 불러 쓴다(장학금 원문 받기와 같은 100자 — 숫자를 베껴 적지 않는다)', /import \{ MIN_BODY \} from '\.\/notice-source\.mjs'/.test(readText(new URL('../collector/activity-docs.mjs', import.meta.url))), true);
+      /* ⑧ 이어서 — 받기 로봇이 그 글의 「그림 글자 대기」를 정한다(ocrPendingOf 한 곳 · 2026-11-27).
+         🔴 디스크로 정한다(리뷰 2026-11-28 꼭 고칠 것) — 그림 글자 읽기의 결과 파일(paddle-status.json)은 끝까지 돌아야 생긴다: 메모리 부족으로 죽거나 앞 단계가 넘어지면 없다.
+            결과 파일로 정하면 그날 표시가 안 붙어 11-27 사고가 그대로 난다 → 그림·PDF 마다 글자 파일(.ocr.txt)이 있는지로 정하고, 결과 파일은 「그림 자체를 못 연다(bad)」만 알려 준다 */
+      const disk = new Set(['k-1i.png', 'k-2i.png', 'k-2i.png.ocr.txt', 'k-3.pdf', 'k-0.hwp', 'k-4i.jpg']);
+      const ioO = { exists: (f) => disk.has(f), hashOf: (f) => `H-${f}`, srcOf: (f) => `S-${f}` };
+      const pk = (r) => (r ? { pending: r.pending.map((e) => e.hash), done: r.done.map((e) => e.hash) } : r);
+      eq('  그림 글자 대기를 정하는 곳(ocrPendingOf) — 결과 파일이 없어도 디스크로 정한다: 글자 파일이 없는 그림·PDF 는 기다린다 · 있으면 끝 · 그림 자체를 못 여는 것(bad)은 기다려도 안 오니 끝 · 한글·워드·본문 글자는 상관없다 · 디스크에 없는 파일은 안 다룬다 · 이 글의 그림이 하나도 없으면 undefined(표시 그대로) · 표시는 {원래 주소, 바이트 지문}',
+        [pk(AD.ocrPendingOf(['k-1i.png', 'k-2i.png', 'k-0.hwp', 'k-P.txt'], null, ioO)), pk(AD.ocrPendingOf(['k-1i.png', 'k-3.pdf'], { bad: ['k-3.pdf'], engineFailed: false }, ioO)),
+          pk(AD.ocrPendingOf(['k-0.hwp', 'k-9i.png'], { engineFailed: true, failed: ['k-9i.png'] }, ioO)), AD.ocrPendingOf(['k-1i.png'], null, ioO).pending[0]],
+        [{ pending: ['H-k-1i.png'], done: ['H-k-2i.png'] }, { pending: ['H-k-1i.png'], done: ['H-k-3.pdf'] }, undefined, { src: 'S-k-1i.png', hash: 'H-k-1i.png' }]);
+      const pyExt = ((readText(new URL('../collector/paddle-ocr.py', import.meta.url)).match(/^IMAGE_EXT = \(([^)]*)\)/m) || [, ''])[1].match(/'\.(\w+)'/g) || []).map((e) => e.slice(2, -1));
+      eq('  기다릴 파일 종류(OCR_FILE)는 그림 글자 읽기(paddle-ocr.py IMAGE_EXT + .pdf)와 같은 묶음이다 — 어긋나면 읽지도 않을 파일을 기다리거나 읽어야 할 파일을 안 기다린다',
+        [pyExt.length >= 3, [...pyExt, 'pdf'].every((x) => AD.OCR_FILE.test(`a.${x}`)), ['hwp', 'gif', 'txt', 'zip'].some((x) => AD.OCR_FILE.test(`a.${x}`))], [true, true, false]);
+      eq('  받는 차례(textFetchOrder) — 글자 기록이 아직 없는 글(첫 받기)이 먼저 · 다시 받는 글(그림 글자 대기·빈 본문)은 그 뒤 · 그 밖의 글은 맨 뒤(리뷰 작은 것 7 — 그림 글자 엔진이 며칠 고장 나도 새 글의 첫 받기가 밀리지 않게)',
+        AD.textFetchOrder([{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }], (n) => n.id !== 'd', (n) => n.id === 'a').map((n) => n.id), ['b', 'c', 'a', 'd']);
+      const adSrc = readText(new URL('../collector/activity-docs.mjs', import.meta.url));
+      eq('⑦ 첨부 로봇 — 글자를 받을 글을 지금 대상보다 먼저 돈다 · 🔴 활동 목록 파일을 쓰는 곳은 무료 모드 한 곳뿐(브라우저 모드는 안 쓴다) · 끝에 제 모드 기록만 가지치기 · 시험 워크플로의 id 목록(ACT_TEXT_IDS)',
+        [/const order = textFetchOrder\(acts\.items, isTextTarget, /.test(adSrc), (adSrc.match(/writeFileSync\(ACTS/g) || []).length, /if \(changed && !BROWSER\) fs\.writeFileSync\(ACTS/.test(adSrc),
+          /pruneStore\(STORE_DIR, [^)]*, BROWSER \? 'browser' : 'plain'\)/.test(adSrc), /process\.env\.ACT_TEXT_IDS/.test(adSrc)], [true, 1, true, true, true]);
+      eq('  두 워크플로가 글자 기록 폴더를 저장한다(로봇이 고친 파일은 전부 git add 에)',
+        [/\[ -d collector\/act-text \] && git add -A collector\/act-text/.test(readText(new URL('../.github/workflows/collect-scholarships.yml', import.meta.url))),
+          /\[ -d collector\/act-text \] && git add -A collector\/act-text/.test(readText(new URL('../.github/workflows/rescue-bodies.yml', import.meta.url)))], [true, true]);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }
+
+  /* ── 대외활동 유료 관문 ② 카드 쓰기 — 같은 로봇(card-read.mjs)이 활동 목록을 돈다 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-3) ──
+     로봇을 베끼지 않는다: `--activities` 는 **파일 이름만 활동 것으로 바꿔 읽고 쓰고**(act-card ACT_FILES) 목록 모양·원문·지시문·기다리기·넘기는 날만 활동 것을 쓴다.
+     상한·건마다 저장·같은 원문 다시 안 읽기·실패한 호출의 돈·한 번 올린 글 안 내리기는 장학금과 같은 코드다(아래 「유료 카드 읽기」·「유료 관문」 절이 잰다) */
+  console.log('\n■ 대외활동 유료 관문 ② 카드 쓰기 — 같은 로봇이 활동 목록을 돈다 · 스위치 셋 · 보였다가 사라지지 않는다');
+  {
+    const AC = await import(new URL('../collector/act-card.mjs', import.meta.url));
+    const { createHash } = await import('node:crypto');
+    const ACT_OUT = ['data/act-read.json', 'collector/act-read-ledger.json', 'collector/act-read-review.json', 'collector/act-role-ai.json'];
+    const SCH_OUT = ['data/card-read.json', 'collector/card-read-ledger.json', 'collector/card-read-review.json', 'collector/attach-role-ai.json'];
+    const repoPath = (rel) => (rel.startsWith('../') ? rel.slice(3) : `collector/${rel}`);
+    const txt = (id) => `${id} 서포터즈 모집 안내 본문입니다 `.repeat(6);
+    const A = (id, over = {}) => ({ id, title: `${id} 서포터즈 모집`, url: `https://act.kr/${id}`, kind: '대외활동', school: '시험대학교', foundAt: plus(0), paidGate: plus(0), attachments: [], ...over });
+    const card = (name) => ({ ...base, title: name, host: '시험재단', eligibility: [L('대학 재학생')], amount: [L('활동비 월 10만원')], deadline: { date: plus(20), quote: `마감 ${plus(20)}` }, notes: [L('일정: 발대식 12월')] });
+    const F = AC.ACT_FILES || {};
+    eq('① 파일 이름 바꾸기(ACT_FILES) — 활동 목록은 활동 파일만 읽고 쓴다: 로봇이 쓰는 파일 넷이 전부 활동 이름으로 바뀐다 · 엄격히 읽는 파일(목록·결과·장부)도 · 설정 파일은 같이 쓴다',
+      [F['../data/registered.json'], [...crSrc.matchAll(/writeAtomic\('([^']+)'/g)].map((m) => repoPath(F[m[1]] || m[1])), [...crSrc.matchAll(/strictJson\('([^']+)'/g)].map((m) => m[1]).filter((rel) => !F[rel]),
+        F['final-review.json'], F['final-review-ledger.json'], F['card-read-config.json'], Object.values(F).filter((v) => Object.keys(F).includes(v))],
+      ['../data/activities.json', ACT_OUT, [], 'act-final-review.json', 'act-final-review-ledger.json', undefined, []]);
+    eq('  지시문은 활동용이 따로다(장학금 지시문과 다른 글자 · 응답 꼴은 같다) — 자격 칸에는 사람의 조건만 · 안내 줄 이름표 열 가지 · 🔴 바꾸면 열려 있는 활동 글을 전부 돈 내고 다시 읽는다(아래 값은 일부러 고칠 때만 바꾼다)',
+      [AC.ACT_SYSTEM !== CR.SYSTEM && AC.ACT_SYSTEM.includes(AC.ACT_CARD_RULES), /대외활동·공모전/.test(AC.ACT_SYSTEM), /장학금을 주는 곳|장학팀 직원/.test(AC.ACT_SYSTEM), /사람의 조건만/.test(AC.ACT_CARD_RULES),
+        ['주제', '규격', '참가 형태', '일정', '장소', '선발 규모', '활동 내용', '후속 지원', '유의사항', '문의'].filter((w) => !AC.ACT_CARD_RULES.includes(w)),
+        createHash('sha256').update(String(AC.ACT_SYSTEM)).digest('hex').slice(0, 16)],
+      [true, true, false, true, [], '914bbcc586f2ecdd']);
+    eq('  원문 해시는 지시문을 함께 센다 — 같은 원문도 활동 지시문이면 다른 해시 · 지시문을 안 주면 장학금 지시문(위 ⓪ 의 값 그대로)',
+      [CR.sourceHash('같은 글', AC.ACT_SYSTEM) === CR.sourceHash('같은 글'), CR.sourceHash('같은 글', CR.SYSTEM) === CR.sourceHash('같은 글'), CR.sourceHash('같은 글', AC.ACT_SYSTEM) === CR.sourceHash('같은 글', AC.ACT_SYSTEM)], [false, true, true]);
+    eq('  스위치 판정 한 곳(actGateOn) — 설정의 enabled 와 activities.enabled 가 **둘 다** true 일 때만 · 수집 로봇의 표시 달기와 유료 로봇이 같은 함수를 쓴다',
+      [{ enabled: true, activities: { enabled: true } }, { enabled: true }, { enabled: false, activities: { enabled: true } }, { enabled: true, activities: { enabled: false } }, { enabled: true, activities: { enabled: 'true' } }, {}, null].map((c) => AC.actGateOn(c)),
+      [true, false, false, false, false, false, false]);
+    eq('  로봇이 읽는 모양(actView) — 제목을 name 으로 · 「게시한 곳」은 학교, 없으면 주최, 둘 다 없으면 빈 글자(지시문이 「여러 곳」으로 적는다) · 관리자가 숨겼거나 올린 글은 표시를 떼어 대상에서 뺀다(원본은 안 고친다) · id 없는 글은 뺀다',
+      [AC.actView(A('v1')).name, AC.actView(A('v1')).eligibility.schoolOnly, AC.actView(A('v2', { school: '', host: '시험재단' })).eligibility.schoolOnly, AC.actView(A('v3', { school: '', host: '' })).eligibility.schoolOnly,
+        AC.actView(A('v4', { hidden: true })).paidGate, AC.actView(A('v5', { paidOpen: '관리자 2026-11-26' })).paidGate, AC.actView(A('v6')).paidGate === plus(0),
+        (() => { const raw = A('v8', { hidden: true }); AC.actView(raw); return raw.paidGate === plus(0); })(), AC.actItems([A('v7'), { title: 'id 없는 글', url: 'u', paidGate: plus(0) }, null]).map((x) => x.id)],
+      ['v1 서포터즈 모집', '시험대학교', '시험재단', '', undefined, undefined, true, true, ['v7']]);
+    const wait = (atts, parts, gate) => AC.actAwaits({ paidGate: gate, attachments: atts }, parts, plus(0));
+    eq('② 첨부 기다리기(actAwaits) — 한글·워드·PDF 첨부 가운데 글자가 안 온 것이 **하나라도** 있으면 표시 뒤 이틀까지 · 그림·zip·본문 그림은 안 기다린다 · 꼬리 달린 이름도 같은 파일 · 표시 없는 글(시험)은 안 기다린다',
+      [wait([{ name: '공고문.hwp' }, { name: '신청서.hwp' }], [{ tag: 'A1', attach: '공고문.hwp' }], plus(-1)), wait([{ name: '공고문.hwp' }, { name: '신청서.hwp' }], [{ tag: 'A1', attach: '공고문.hwp' }], plus(-2)),
+        wait([{ name: '공고문.hwp' }, { name: '신청서.hwp' }], [{ tag: 'A1', attach: '공고문.hwp' }, { tag: 'A2', attach: '신청서.hwp' }], plus(0)), wait([{ name: '포스터.png' }, { name: '자료.zip' }, { name: '본문이미지-1.jpg', bodyImage: true }], [], plus(0)),
+        wait([{ name: '신청서.hwp (71KB)' }], [{ tag: 'A1', attach: '신청서.hwp' }], plus(0)), wait([{ name: '신청서.hwp' }], [], undefined), wait([{ name: '신청서.pdf' }], [], plus(0)), wait([{ name: '요강.docx' }], [{ label: '게시판 본문', text: '요강.docx' }], plus(0))],
+      [true, false, false, false, false, false, true, true]);
+    /* 최종 리뷰(로봇 I3 · 2026-11-26) — 무료 받기의 본문이 비었고 진짜 브라우저가 아직 안 돌았으면 **본문도** 기다린다(이틀 상한 안). 첨부 글자만 보고 먼저 읽으면
+       몇 시간 뒤 브라우저 본문이 와 원문이 바뀌고 같은 글을 다시 산다(4번 + 6번 — 첨부 기다리기를 만든 까닭과 같은 이중 결제) */
+    {
+      const ATb = await import(new URL('../collector/act-text.mjs', import.meta.url));
+      const bdir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-act-bodywait-'));
+      try {
+        const docA = { name: '공고문.hwp', hash: 'hb1', from: 'attach', ocr: false, text: '공고문 글자 참가 대상은 전국 대학생입니다 접수는 전자우편으로 받습니다 마감은 이달 말일입니다' };
+        ATb.writeStore(bdir, 'b1', 'plain', { url: 'u1', body: '', docs: [docA] }, plus(0));
+        ATb.writeStore(bdir, 'b2', 'plain', { url: 'u2', body: '', docs: [docA] }, plus(0)); ATb.writeStore(bdir, 'b2', 'browser', { url: 'u2', body: '', docs: [] }, plus(0));
+        ATb.writeStore(bdir, 'b3', 'plain', { url: 'u3', body: '무료로 받은 본문 글자입니다', docs: [docA] }, plus(0));
+        const srcB = AC.makeActSources({ storeDir: bdir, formRows: [], extractedDir: bdir });
+        const w2 = (id, gate) => AC.actAwaits({ id, paidGate: gate, attachments: [{ name: '공고문.hwp' }] }, srcB({ id }), plus(0));
+        eq('  🔴 무료 받기의 본문이 비었고 진짜 브라우저가 아직 안 돌았으면 본문도 기다린다(이틀까지) — 브라우저가 한 번 돌았으면(못 받았어도) · 무료 본문이 있으면 · 이틀이 지나면 · 표시 없는 글(시험)은 안 기다린다',
+          [w2('b1', plus(0)), w2('b1', plus(-1)), w2('b1', plus(-2)), w2('b2', plus(0)), w2('b3', plus(0)), w2('b1', undefined)], [true, true, false, false, false, false]);
+        ATb.writeStore(bdir, 'b4', 'plain', { url: 'u4', body: '무료로 받은 본문 글자입니다', docs: [docA], ocrPending: [{ src: 'https://act.kr/b4/poster.jpg', hash: 'poster1' }] }, plus(0));
+        eq('  원문을 모으는 곳(makeActSources)이 그 글의 「그림 글자 대기」를 함께 넘긴다(원문 덩어리가 아니라 목록에 붙은 표식 — 원문 지문에 안 든다) · 표시가 없으면 거짓',
+          [srcB({ id: 'b4' }).ocrPending, srcB({ id: 'b3' }).ocrPending, CR.sourceHash(CR.sourceText(srcB({ id: 'b4' }))) === CR.sourceHash(CR.sourceText(srcB({ id: 'b3' })))], [true, false, true]);
+        /* 리뷰 작은 것 4 — 본문 기다리기(bodyPending)는 옛 뜻 그대로: 무료 본문이 비었고 브라우저가 아직 안 돈 글만. 브라우저 기록에 그림 글자 대기가 있다고 본문까지 기다리지 않는다(그건 ocrPending 이 본다) */
+        ATb.writeStore(bdir, 'b5', 'plain', { url: 'u5', body: '', docs: [docA] }, plus(0)); ATb.writeStore(bdir, 'b5', 'browser', { url: 'u5', body: '', docs: [], ocrPending: [{ src: 'https://act.kr/b5/p.jpg', hash: 'h5' }] }, plus(0));
+        eq('  본문 기다리기(bodyPending)는 옛 뜻 그대로 — 브라우저 기록에 그림 글자 대기가 있어도 본문을 기다린다고 하지 않는다 · 그림 글자 대기는 따로 넘긴다 · 브라우저가 아직 안 돈 빈 본문 글은 그대로 기다린다',
+          [srcB({ id: 'b5' }).bodyPending, srcB({ id: 'b5' }).ocrPending, srcB({ id: 'b1' }).bodyPending], [false, true, true]);
+        /* 리뷰 작은 것 6 — 셀 때는 지금 기다리는 글만: 카드가 없고 · 마감이 지나지 않았고(앱이 보이는 마감 다음 날까지) · 표시 뒤 사흘 안(그 뒤로는 다시 받지 않는다 — 멈춤 경보 몫) */
+        eq('  그림 글자를 기다리는 글 세기(actOcrWaiting) — 카드가 없고 · 마감 전이고 · 표시 뒤 사흘 안인 글만(지난 글이 몇 주씩 숫자를 부풀리지 않게) · 시험이면 지정한 id 그대로 · 카드 쓰기 실행 기록과 요약 칸(--stats)이 이 한 곳으로 센다',
+          [AC.actOcrWaiting([{ id: 'b4', paidGate: plus(0) }, { id: 'b3', paidGate: plus(0) }, { id: 'b4x', paidGate: plus(0) }], bdir, { today: plus(0) }).map((x) => x.id),
+            AC.actOcrWaiting([{ id: 'b4', paidGate: plus(0) }], bdir, { today: plus(0), paid: { b4: {} } }).length, AC.actOcrWaiting([{ id: 'b4', paidGate: plus(-4) }], bdir, { today: plus(0) }).length,
+            AC.actOcrWaiting([{ id: 'b4', paidGate: plus(0), deadline: plus(-2) }], bdir, { today: plus(0) }).length, AC.actOcrWaiting([{ id: 'b4', paidGate: plus(0), deadline: plus(-1) }], bdir, { today: plus(0) }).length,
+            AC.actOcrWaiting([{ id: 'b4' }, { id: 'b3' }], bdir, { only: ['b4'], today: plus(0) }).map((x) => x.id), AC.actOcrWaiting([{ id: 'b4' }], bdir, { today: plus(0) }).length,
+            (crSrc.match(/actOcrWaiting\(reg\.items, P\('act-text'\)/g) || []).length],
+          [['b4'], 0, 0, 0, 1, ['b4'], 0, 2]);
+        /* 리뷰 작은 것 3 — 읽고 「읽을 내용 없음」(장부 done)이었던 글이 그 뒤 그림 글자 대기가 되면, 넘기지도 않으니(actGateHeldOf) 「멈춘 글」로 세어 경보가 있어야 한다 */
+        eq('  🔴 「읽을 내용 없음」이었다가 그림 글자 대기가 된 글은 「멈춘 글」로 센다(경보 없이 무료 값으로만 남지 않게) · 기다림 판정은 기록을 읽는 한 곳(actOcrPendingIn) · 요약 칸과 경보 세기가 그 판정을 넘긴다',
+          [CR.actGateStalled([AC.actView({ id: 'b4', title: 'b4', url: 'u4', paidGate: plus(-4), deadline: plus(30) })], { items: {}, gateHeld: {} }, { b4: { done: true } }, plus(0), AC.actOcrPendingIn(bdir)).map((x) => x.id),
+            CR.actGateStalled([AC.actView({ id: 'b3', title: 'b3', url: 'u3', paidGate: plus(-4), deadline: plus(30) })], { items: {}, gateHeld: {} }, { b3: { done: true } }, plus(0), AC.actOcrPendingIn(bdir)).map((x) => x.id),
+            (crSrc.match(/actGateStalled\(reg\.items, data, .{1,60}?, TODAY, actOcrPendingIn\(P\('act-text'\)\)\)/g) || []).length],
+          [['b4'], [], 2]);
+      } finally { fs.rmSync(bdir, { recursive: true, force: true }); }
+    }
+    const held = (gateDay, { led, prev = {}, text = '', over = {} } = {}) => CR.actGateHeldOf([{ id: 'n', paidGate: gateDay, deadline: plus(30), ...over }], () => (text ? [{ label: '게시판 본문', text }] : []), led ? { n: led } : {}, {}, plus(0), prev);
+    /* 최종 리뷰(로봇 A M6 · 2026-11-26) — 앱은 마감 다음 날까지 글을 보인다(app-activities CLOSED_KEEP_DAYS 1). 로봇이 마감 당일이 지나자마자 넘김을 풀면 그 하루 무료 값으로 보였다 */
+    eq('  🔴 넘긴 글은 앱이 그 글을 보이는 마지막 날(마감 다음 날)까지 넘긴 채로 둔다 — 마감 이틀 뒤에는 앱도 안 보이니 푼다',
+      [held(plus(-6), { prev: { n: 'no-source' }, over: { deadline: plus(-1) } }), held(plus(-6), { prev: { n: 'no-source' }, over: { deadline: plus(-2) } }), held(plus(-3), { over: { deadline: plus(-1) } })],
+      [{ n: 'no-source' }, {}, { n: 'no-source' }]);
+    eq('  그 하루는 앱의 CLOSED_KEEP_DAYS(1)와 같다 — 앱이 바뀌면 여기도', [/^const CLOSED_KEEP_DAYS = 1;/m.test(appSource()), /const ACT_KEEP_DAYS = 1;/.test(readText(new URL('../collector/card-read.mjs', import.meta.url)))], [true, true]);
+    eq('③ 🔴 보였다가 사라지지 않는다 — 원문 없는 글은 사흘째에 넘긴다(앱은 나흘째 0시에 무료 값으로 연다) · 사흘째 실행이 없었으면 나흘째에 새로 넘기지 않는다 · 넘긴 글은 넘긴 채로 · 원문이 오면 풀린다',
+      [held(plus(-2)), held(plus(-3)), held(plus(-4)), held(plus(-4), { prev: { n: 'no-source' } }), held(plus(-6), { prev: { n: 'no-source' }, text: txt('n') })],
+      [{}, { n: 'no-source' }, {}, { n: 'no-source' }, {}]);
+    eq('  「읽을 내용 없음」도 같다 — 아직 안 보인 글만 넘긴다 · 이미 무료 값으로 오른 글(나흘째)은 넘기지 않는다 · 올린 글(paidOpen)·마감 지난 글·카드가 실린 글은 넘기지 않는다 / 예외: 대학원생 전용은 이미 보였어도 내린다(장학금 11-25 결정)',
+      [held(plus(-1), { led: { done: true }, text: txt('n') }), held(plus(-4), { led: { done: true }, text: txt('n') }), held(plus(-5), { led: { done: true }, text: txt('n'), prev: { n: 'unreadable' } }),
+        held(plus(-1), { led: { done: true }, text: txt('n'), over: { paidOpen: '관리자' } }), held(plus(-3), { over: { deadline: plus(-2) } }), held(plus(-5), { led: { gradOnly: plus(0) }, text: txt('n') }),   /* 마감 지난 글 = 앱도 안 보이는 날(마감 이틀 뒤 — 마감 다음 날까지는 앱이 보인다 · 2026-11-26) */
+        CR.actGateHeldOf([{ id: 'n', paidGate: plus(-3), deadline: plus(30) }], () => [], {}, { n: {} }, plus(0), {})],
+      [{ n: 'unreadable' }, {}, { n: 'unreadable' }, {}, {}, { n: 'grad-only' }, {}]);
+    const stall = CR.actGateStalled([A('s1', { paidGate: plus(-4) }), A('s2', { paidGate: plus(-4) }), A('s3', { paidGate: plus(-4), paidOpen: '관리자' }), A('s4', { paidGate: plus(-4) }), A('s5', { paidGate: plus(-3) }), A('s6', { paidGate: plus(-4) }), A('s7', { paidGate: plus(-4), deadline: plus(-2) })].map(AC.actView),   // 마감 지난 글 = 앱도 안 보이는 날(마감 다음 날까지는 앱이 보인다 · 2026-11-26)
+      { items: { s6: {} }, gateHeld: { s4: 'no-source' } }, { s2: { done: true } }, plus(0));
+    eq('  유료가 멈춘 글(actGateStalled) — 사흘 넘게 카드도 사람 몫도 아닌 글만 · 🔴 읽고도 실을 것이 없어 무료 값으로 남은 글(장부 done)은 세지 않는다(세면 경보가 꺼지지 않는다) · 올린 글·넘긴 글·카드 있는 글·사흘째·마감 지난 글은 아니다',
+      stall.map((it) => it.id), ['s1']);
+    /* 2026-11-27 유료 시험(개발자 「재발하지 않도록 순서도에 확실하게 각인」) — 그림 글자 대기(ocrPending)인 글은 원문이 덜 왔다:
+       읽지 않는다(돈 0 · 시험 실행의 지정 id 도) · 사람에게 넘기지 않는다(「원문 없음」·「읽을 내용 없음」 둘 다 — 엔진 고장은 우리 쪽 고장이다) ·
+       사흘이 넘으면 「멈춘 글」로 세어 경보가 운다(앱은 그 글을 무료 값으로 올린다 · 비상망). 그림 글자가 오면 표시가 지워져 다시 대상이 된다 */
+    const pendParts = (text) => Object.assign(text ? [{ label: '게시판 본문', text }] : [], { ocrPending: true });
+    const pickP = (o = {}) => CR.pickTargets([{ id: 'p', paidGate: plus(0), deadline: plus(9) }], () => pendParts(txt('p')), {}, { today: plus(0), system: AC.ACT_SYSTEM, awaits: AC.actAwaits, ...o }).map((t) => t.it.id);
+    const heldP = (gateDay, led) => CR.actGateHeldOf([{ id: 'p', paidGate: gateDay, deadline: plus(30) }], () => pendParts(''), led ? { p: led } : {}, {}, plus(0), {});
+    eq('④ 🔴 그림 글자 대기인 글은 읽지 않는다(시험 실행의 지정 id 도 — 돈 0) · 사람에게 넘기지 않는다(원문 없음·읽을 내용 없음 둘 다) · 사흘이 넘으면 「멈춘 글」로 세어 경보가 운다(앱은 무료 값으로 올린다) · 표시가 없으면 전처럼 읽는다',
+      [pickP(), pickP({ only: ['p'] }), heldP(plus(-3)), heldP(plus(-1), { done: true }),
+        CR.actGateStalled([AC.actView(A('p', { paidGate: plus(-4) }))], { items: {}, gateHeld: {} }, {}, plus(0)).map((x) => x.id),
+        CR.pickTargets([{ id: 'p', paidGate: plus(0), deadline: plus(9) }], () => [{ label: '게시판 본문', text: txt('p') }], {}, { today: plus(0), system: AC.ACT_SYSTEM, awaits: AC.actAwaits }).map((t) => t.it.id)],
+      [[], [], {}, {}, ['p'], ['p']]);
+
+    const sb = paidBox('hdj-act-read-');
+    try {
+      const out = (list) => list.filter((f) => sb.exists(f));
+      const run = (args, env = {}) => sb.run('collector/card-read.mjs', ['--activities', ...args], { ...NOENV, ...env }, 30000);
+      const fakeRun = (args = ['--write']) => run(args, { CARD_READ_FAKE: sb.abs('fake.json') });
+      const cards = () => (sb.json('data/act-read.json') || {}).items || {};
+      const store = (id, body, docs = []) => sb.write(`collector/act-text/${id}.json`, { url: `https://act.kr/${id}`, at: plus(0), body, bodyFrom: 'plain', docs });
+      const acts = [A('a1', { deadline: plus(5) }), A('a2', { paidGate: undefined }), A('a3', { hidden: true }), A('a4', { deadline: plus(-2) }), A('a5', { paidOpen: '관리자 2026-11-26' }), A('a6', { deadline: plus(9) }), A('a7'), A('a9', { deadline: plus(3), attachments: [{ name: '요강.hwp' }, { name: '신청서.hwp' }] })];
+      sb.write('data/activities.json', { updatedAt: plus(0), items: [...acts, { title: 'id 없는 글', url: 'https://act.kr/x', paidGate: plus(0) }] });
+      for (const id of ['a1', 'a2', 'a3', 'a4', 'a5', 'a6']) store(id, txt(id));
+      store('a9', txt('a9'), [{ name: '요강.hwp', hash: 'h9', from: 'attach', ocr: false, text: 'a9 요강 글자 참가 대상은 전국 대학생입니다 접수는 전자우편으로 받습니다' }]);   // 공고문 글자는 왔고 신청서는 아직 — 장학금 규칙(awaitsAttach)이면 읽고, 활동 규칙(actAwaits)이면 기다린다
+      sb.write('fake.json', Object.fromEntries(['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a9'].map((id) => [id, card(`${id} 서포터즈 모집`)])));
+      const off = run(['--write']);
+      sb.write('collector/card-read-config.json', { enabled: true });
+      const only1 = run(['--write'], { CARD_READ_ENABLE: '1' });
+      sb.write('collector/card-read-config.json', { enabled: false, activities: { enabled: true } });
+      const only2 = run(['--write'], { CARD_READ_ENABLE: '1' });
+      sb.write('collector/card-read-config.json', { enabled: true, activities: { enabled: true } });
+      const noEnv = run(['--write']);
+      eq('④ 🔴 스위치 셋 — 설정의 enabled · activities.enabled · 환경 변수가 **다** 맞아야 부른다: 하나라도 빠지면 유료 SDK 가 한 번도 안 불리고 활동 결과 파일도 안 생긴다',
+        [[off, only1, only2, noEnv].map((r) => [r.status, /부르지 않았습니다/.test(r.out)]), sb.exists('sdk-called.txt'), out(ACT_OUT)], [[[0, true], [0, true], [0, true], [0, true]], false, []]);
+      const allOn = run(['--write'], { CARD_READ_ENABLE: '1' });
+      const called = sb.read('sdk-called.txt') || '';
+      eq('  셋이 다 맞으면 그때는 부른다(가짜 SDK 가 불렸다 — 관문은 진짜 API 에 닿지 않는다) · 🔴 물을 때 보내는 지시문이 활동용이다(장학금 지시문으로 묻지 않는다) · 실패한 실행은 빨갛게 끝난다',
+        [sb.exists('sdk-called.txt'), /부르지 않았습니다/.test(allOn.out), allOn.status, /^stream 대학생이 참가할/m.test(called), /^stream 한국 대학 장학금/m.test(called),
+          /^user 공고 제목: a1 서포터즈 모집 \/ 게시한 곳: 시험대학교$/m.test(called)], [true, false, 1, true, false, true]);   // 제목·게시한 곳이 활동 글의 것(title · school)으로 넘어간다
+      sb.write('collector/card-read-config.json', { enabled: false, maxPerRun: 20, activities: { maxPerRun: 1 } });
+      const r1 = fakeRun();
+      eq('⑤ 대상 — 표시가 달리고 원문이 있는 열린 글만, 마감이 가까운 것부터: 표시 없는 글·관리자가 숨긴 글·마감 지난 글·올린 글(paidOpen)·원문 없는 글·id 없는 글은 안 읽는다 · 첨부가 하나라도 덜 온 글은 마감이 더 가까워도 기다린다 · 상한은 활동 칸의 값(목록마다 따로 — 장학금 상한 20 이 아니라 1) · 결과는 활동 파일에만 · 장부의 해시는 활동 지시문으로 센 값',
+        [r1.status, /상한 1건에 닿아 멈춥니다/.test(r1.out), Object.keys(cards()), out(ACT_OUT), out(SCH_OUT), sameFormat(sb.read('data/act-read.json')), cards().a1 && cards().a1.eligibility,
+          ((sb.json('collector/act-read-ledger.json') || {}).a1 || {}).hash === CR.sourceHash(CR.sourceText(AC.makeActSources({ storeDir: sb.abs('collector/act-text'), formRows: [], extractedDir: sb.abs('collector/extracted') })(AC.actView(acts[0]))), AC.ACT_SYSTEM)],
+        [0, true, ['a1'], ACT_OUT, [], true, ['대학 재학생'], true]);
+      if (r1.status !== 0) console.log(r1.out.slice(-800));
+      sb.write('collector/card-read-config.json', { enabled: false });
+      const r1b = fakeRun(), r2 = fakeRun();
+      eq('  남은 글은 다음 실행이 읽는다 · 같은 원문은 다시 읽지 않는다(해시 장부 — 장학금과 같은 코드)', [Object.keys(cards()).sort(), /대상 0건/.test(r1b.out), /대상 0건/.test(r2.out), /첨부를 기다리는 것 1건/.test(r2.out)], [['a1', 'a6'], false, true, true]);
+      const lost = sb.json('data/act-read.json'); delete lost.items.a1; sb.write('data/act-read.json', lost);
+      const re = fakeRun(['--recheck', '--write']);
+      eq('  잃은 카드는 장부에 남긴 응답으로 다시 만든다(--recheck · 돈 0 · 활동 지시문의 해시로 견준다)', [re.status, Object.keys(cards()).sort(), /1건으로 결과를 다시 만들었습니다/.test(re.out)], [0, ['a1', 'a6'], true]);
+      /* 같은 바이트의 첨부가 나중에 extracted 에 들어와도 원문이 그대로다 */
+      sb.write('collector/extracted/form-a8-1.hwp', 'same-bytes-notice'); sb.write('collector/extracted/form-a8-1.hwp.body.txt', `a8 공모전 요강\n${'참가 자격은 전국 대학생입니다 '.repeat(4)}`);
+      sb.write('collector/extracted/form-a8-2.hwp', 'form-bytes'); sb.write('collector/extracted/form-a8-2.hwp.body.txt', `참가 신청서\n${'성명 학번 학과 연락처 전자우편 주소 '.repeat(3)}`);
+      const h8 = AR.fileHash16(sb.abs('collector/extracted/form-a8-1.hwp'));
+      store('a8', txt('a8'), [{ name: '요강.hwp', hash: h8, from: 'attach', ocr: false, text: `a8 공모전 요강\n${'참가 자격은 전국 대학생입니다 '.repeat(4)}` },
+        { name: '', hash: 'i1', from: 'img', ocr: true, text: '포스터에서 읽은 글자 접수 마감 십이월 칠일' }, { name: '', hash: 'T-g1', from: 'guide', ocr: false, text: '요강 페이지의 글자 참가 대상 전국 대학생' }]);
+      const partsOf = (rows) => AC.makeActSources({ storeDir: sb.abs('collector/act-text'), formRows: rows, extractedDir: sb.abs('collector/extracted') })(AC.actView(A('a8')));
+      const sameRow = { file: 'form-a8-1.hwp', title: 'T', attach: '요강.hwp', id: 'a8' };
+      const before = partsOf([]), same = partsOf([sameRow]);
+      const after = partsOf([sameRow, { file: 'form-a8-2.hwp', title: 'T', attach: '참가 신청서.hwp', id: 'a8' }, { file: 'form-a8-2.hwp', title: 'T', attach: '남의 글 신청서.hwp', id: 'other' }, { file: 'form-없는파일.hwp', title: 'T', attach: '없는 파일.hwp', id: 'a8' }]);
+      const key = (x) => [x.tag || '', x.file || '', x.attach || '', x.hash || ''];
+      eq('⑥ 원문 덩어리 — 본문 + 글자 기록의 첨부(열쇠는 바이트 지문으로 만든 고정 이름 text-<지문> · 본문 그림·요강 페이지는 이름표에 무엇인지 적는다) + 받아 둔 신청서 원본(그 글 id 의 줄만 · 글자가 있는 것만) · 차례는 실행마다 같다',
+        [before.map(key), before.map((x) => x.label), after.slice(4).map(key), JSON.stringify(partsOf([])) === JSON.stringify(before)],
+        [[['', '', '', ''], ['A1', `text-${h8}`, '요강.hwp', h8], ['A2', 'text-i1', '', 'i1'], ['A3', 'text-T-g1', '', 'T-g1']],
+          ['게시판 본문', '첨부 [A1] 요강.hwp', '첨부 [A2] (본문 그림 — 기계가 읽은 글자)', '첨부 [A3] (요강 페이지)'], [['A4', 'form-a8-2.hwp', '참가 신청서.hwp', AR.fileHash16(sb.abs('collector/extracted/form-a8-2.hwp'))]], true]);
+      eq('  🔴 같은 바이트가 나중에 신청서 받기로 extracted 에 들어와도 먼저 저장된 덩어리와 고정 이름 그대로다 — 덩어리도 원문 해시도 안 바뀐다(같은 글을 돈 내고 다시 읽지 않는다)',
+        [JSON.stringify(same) === JSON.stringify(before), CR.sourceHash(CR.sourceText(same), AC.ACT_SYSTEM) === CR.sourceHash(CR.sourceText(before), AC.ACT_SYSTEM), JSON.stringify(after.slice(0, 4)) === JSON.stringify(before)], [true, true, true]);
+      /* 장학금 실행과 서로의 파일을 건드리지 않는다 */
+      const schBody = ['표본재단 장학생 선발 안내', '가. 지원 자격: 2학년 이상 재학생', '나. 지원 금액: 1인당 100만 원', '장학생을 뽑는 까닭과 절차를 적은 본문입니다 '.repeat(12)].join('\n');   // 제목의 낱말을 되풀이하면 본문 분량 재기(notice-source bodyChars)가 그 줄을 제목 줄로 보고 뺀다
+      sb.write('data/registered.json', { items: [{ id: 'x-1', name: '표본재단 장학생 선발 안내', type: '교외', sourceUrl: 'https://s1.example.ac.kr/notice?no=1', deadline: plus(20), listedAt: plus(-1), paidGate: plus(0), amountValue: 0, attachments: [], eligibility: {} }] });
+      sb.write('collector/extracted/notices-text.json', [{ title: '표본재단 장학생 선발 안내', school: '시험대학교', url: 'https://s1.example.ac.kr/notice?no=1', text: schBody }]);
+      sb.write('fake.json', { 'x-1': card('표본재단 장학생 선발 안내'), a1: card('a1 서포터즈 모집'), a6: card('a6 서포터즈 모집') });
+      const actBefore = ACT_OUT.map((f) => sb.read(f));
+      const sch = sb.run('collector/card-read.mjs', ['--write'], { ...NOENV, CARD_READ_FAKE: sb.abs('fake.json') }, 30000);
+      const schAfter = SCH_OUT.map((f) => sb.read(f));
+      const act2 = fakeRun();
+      eq('⑦ 🔴 서로의 파일을 건드리지 않는다 — 장학금 실행 뒤 활동 파일 넷이 바이트 그대로(활동 글의 카드를 「목록에 없는 공고」로 지우지 않는다) · 활동 실행 뒤 장학금 파일 넷이 바이트 그대로',
+        [sch.status, Object.keys((sb.json('data/card-read.json') || {}).items || {}), ACT_OUT.map((f, i) => sb.read(f) === actBefore[i]), act2.status, SCH_OUT.map((f, i) => !!schAfter[i] && sb.read(f) === schAfter[i])],
+        [0, ['x-1'], [true, true, true, true], 0, [true, true, true, true]]);
+      if (sch.status !== 0) console.log(sch.out.slice(-800));
+      /* 시험 워크플로 — 표시가 없어도 id 로 지정한 글을 읽는다(여러 건) */
+      sb.write('fake.json', { a2: card('a2 서포터즈 모집'), a5: card('a5 서포터즈 모집'), a3: card('a3 서포터즈 모집') });
+      const onlyRun = fakeRun(['--only=a2,a5,없는글', '--write']);
+      const stats = run(['--stats']).out, alarm = run(['--gate-alarm']).out;
+      eq('⑧ 시험 — `--only=a,b` 는 표시가 없는 글도 읽는다(여러 건 · 지정한 글만 — 가짜 응답에 있어도 지정 안 한 글은 안 읽는다) · 꼴 검사·기록·경보 세기도 활동 파일로 돈다(기록의 제목이 활동 것 · 장학금 전용 줄은 없다)',
+        [onlyRun.status, Object.keys(cards()).sort(), run(['--check']).status, /^### 대외활동·공모전 유료 관문 기록/m.test(stats), /관리자가 직접 등록한 공고/.test(stats), /읽은 글 4건/.test(stats), /^count=0$/m.test(alarm)],
+        [0, ['a1', 'a2', 'a5', 'a6'], 0, true, false, true, true]);
+      /* 대학원생만 받는 글 — 같은 코드로 내려가 사람에게 넘어간다 */
+      sb.write('data/activities.json', { items: [A('g1')] }); store('g1', txt('g1'));
+      sb.write('fake.json', { g1: { ...card('g1 연구 공모전'), eligibility: [L('대학원 석사과정 재학생')] } });
+      const gradRun = fakeRun();
+      eq('⑨ 대학원생만 받는 카드는 활동 목록에서도 싣지 않고 사람에게 넘긴다(grad-only · 같은 코드) · 목록에서 빠진 글의 카드·장부는 치운다',
+        [gradRun.status, Object.keys(cards()), (sb.json('data/act-read.json') || {}).gateHeld, Object.keys(sb.json('collector/act-read-ledger.json') || {}), ((sb.json('collector/act-read-review.json') || {}).gateHeld || {}).g1],
+        [0, [], { g1: 'grad-only' }, ['g1'], 'grad-only']);
+      /* 최종 리뷰(로봇 A M1·M2 · 2026-11-26) — 스위치를 끈 동안: 표시가 달린 글은 사흘 뒤 무료 값으로 오르는 것이 정한 동작이라 「멈춤」 경보 거리가 아니다(문구도 「켜져 있는데…」라 사실과 다르다) ·
+         원문 없는 글을 새로 사람에게 넘기지 않는다(넘기면 끈 뒤에도 숨는다 — 그날 지운 것이 있었는지에 따라 갈리던 것) · 켜 있을 때 넘긴 글은 그대로 둔다 */
+      sb.write('data/activities.json', { updatedAt: plus(0), items: [A('s1', { paidGate: plus(-5) }), A('h1', { paidGate: plus(-3) }), A('k1', { paidGate: plus(-6) })] });
+      sb.write('data/act-read.json', { updatedAt: plus(-1), items: { gone: card('목록에서 빠진 글') }, gateHeld: { k1: 'no-source' } });   // 목록에 없는 글의 카드 — 치울 것이 있어 저장이 돈다
+      sb.write('collector/card-read-config.json', { enabled: true, activities: { enabled: false } });
+      const alarmOff = run(['--gate-alarm']).out, offRun = run(['--write'], { CARD_READ_ENABLE: '1' });
+      const heldOff = (sb.json('data/act-read.json') || {}).gateHeld;
+      sb.write('collector/card-read-config.json', { enabled: true, activities: { enabled: true } });
+      const alarmOn = run(['--gate-alarm']).out;
+      eq('⑪ 🔴 스위치를 끈 동안 — 「멈춤」 경보를 세지 않는다(켜면 센다) · 원문 없는 글을 새로 사람에게 넘기지 않는다(그 글은 사흘 뒤 무료 값으로 오른다) · 켜 있을 때 넘긴 글은 그대로 · 유료는 안 부른다',
+        [/^count=0$/m.test(alarmOff), /^count=1$/m.test(alarmOn), offRun.status, heldOff, cards().gone],
+        [true, true, 0, { k1: 'no-source' }, undefined]);
+    } finally { sb.done(); }
+    const cfgReal = JSON.parse(readText(new URL('../collector/card-read-config.json', import.meta.url)));
+    /* 결과 파일(data/act-read.json)의 꼴은 여기서 재지 않는다 — 실데이터 읽기는 톱니(REAL_READ_ALLOW)가 막는다. 그 파일은 워크플로가 저장 전에 `--activities --check` 로 잰다 */
+    eq('⑩ 저장소의 활동 스위치 칸이 있다 — 상한(20건 · 3달러)이 적혀 있고 enabled 는 참/거짓 값이다(켜는 것은 개발자가 「켜」라고 할 때만 — 값 자체는 여기서 재지 않는다)',
+      [typeof (cfgReal.activities || {}).enabled, (cfgReal.activities || {}).maxPerRun, (cfgReal.activities || {}).maxUsdPerRun], ['boolean', 20, 3]);
+  }
+
+  /* ── 대외활동 유료 관문 ③ 최종 검토 — 같은 로봇(final-review.mjs)이 활동 목록을 돈다 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-5·5-6) ──
+     카드 쓰기와 같은 방식이다: `--activities` 는 파일 이름만 활동 것으로 바꿔 읽고 쓰고(act-card ACT_FILES), 지시문만 활동용(ACT_REVIEW_SYSTEM)이다.
+     고친 카드는 `data/act-read.json` 의 그 칸에 통째로 들어가고, 첨부 구분·사본 판정은 `collector/act-final-review.json` 에 적힌다 — 그 답을 5번 변환 로봇이 읽는다(loadAiRoles · loadPdfVerdicts) */
+  console.log('\n■ 대외활동 유료 관문 ③ 최종 검토 — 같은 로봇이 활동 목록을 돈다 · 첨부 구분과 사본 판정을 변환 로봇이 읽는다');
+  {
+    const AC = await import(new URL('../collector/act-card.mjs', import.meta.url));
+    const PV = await import(new URL('../collector/pdf-verdicts.mjs', import.meta.url));
+    const { createHash } = await import('node:crypto');
+    const h16 = (s) => createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
+    const F = AC.ACT_FILES || {};
+    const repoPath = (rel) => (rel.startsWith('../') ? rel.slice(3) : `collector/${rel}`);
+    const ACT_FR = ['data/act-read.json', 'collector/act-final-review.json', 'collector/act-final-review-ledger.json'];
+    const SCH_FR = ['data/card-read.json', 'collector/final-review.json', 'collector/final-review-ledger.json'];
+    eq('① 검토 지시문은 활동용이 따로다(ACT_REVIEW_SYSTEM) — 활동 카드 규칙 한 벌을 담는다(4번과 6번이 같은 말) · 장학금 검토 지시문과 다른 글자 · 🔴 바꾸면 열려 있는 활동 글을 전부 돈 내고 다시 본다(아래 값은 일부러 고칠 때만 바꾼다)',
+      [String(AC.ACT_REVIEW_SYSTEM || '').includes(AC.ACT_CARD_RULES), AC.ACT_REVIEW_SYSTEM !== FR.SYSTEM, /장학금 공고의 최종 검토자/.test(String(AC.ACT_REVIEW_SYSTEM)), /대외활동·공모전/.test(String(AC.ACT_REVIEW_SYSTEM)), h16(AC.ACT_REVIEW_SYSTEM)],
+      [true, true, false, true, 'ca739f04432051be']);   // 2026-11-30 일부러 바꿈 — 6-2 클릭 질문·자체 제작 문서(askRules · 「켜」 뒤에만 기본 브랜치에)
+    const rhArgs = ['고정 원문', { eligibility: ['a'], hash: 'h' }, [{ file: 'f', hash: 'x', role: 'form', formStart: '' }], [{ kind: 'form', file: 'p.pdf', bytes: 10 }]];
+    eq('  검토 해시는 지시문 둘(검토 지시문 · 카드 지시문)을 인자로 받는다 — 안 주면 장학금 것(위 ⓪ 의 값) · 활동 것은 장학금 지시문 어느 쪽에도 기대지 않는다(장학금 지시문을 고쳐도 활동 글을 다시 사지 않는다)',
+      [FR.reviewHash(...rhArgs) === FR.reviewHash(...rhArgs, FR.SYSTEM, CR.SYSTEM), FR.reviewHash(...rhArgs, AC.ACT_REVIEW_SYSTEM, AC.ACT_SYSTEM) === FR.reviewHash(...rhArgs),
+        FR.reviewHash(...rhArgs, AC.ACT_REVIEW_SYSTEM, AC.ACT_SYSTEM) === FR.reviewHash(...rhArgs, AC.ACT_REVIEW_SYSTEM), FR.reviewHash(...rhArgs, AC.ACT_REVIEW_SYSTEM, AC.ACT_SYSTEM) === FR.reviewHash(...rhArgs, FR.SYSTEM, AC.ACT_SYSTEM)],
+      [true, false, false, false]);
+    eq('  「4번이 이 원문을 읽고 쓴 카드인가」도 카드 지시문을 받는다 — 활동 카드의 해시는 활동 지시문으로 센 값이다',
+      [FR.readThisSource({ hash: CR.sourceHash('원문', AC.ACT_SYSTEM) }, '원문', AC.ACT_SYSTEM), FR.readThisSource({ hash: CR.sourceHash('원문', AC.ACT_SYSTEM) }, '원문'), FR.readThisSource({ hash: CR.sourceHash('원문') }, '원문')], [true, false, true]);
+    eq('  파일 이름 바꾸기 — 최종 검토가 쓰는 파일 셋이 전부 활동 이름으로 바뀐다 · 엄격히 읽는 파일도 · 변환 로봇이 읽는 두 곳(첨부 구분 · 사본 판정)에 적힌 활동 파일 이름이 그 표와 같다',
+      [[...frSrc.matchAll(/writeAtomic\('([^']+)'/g)].map((m) => repoPath(F[m[1]] || m[1])), [...frSrc.matchAll(/strictJson\('([^']+)'/g)].map((m) => m[1]).filter((rel) => !F[rel]),
+        [F['attach-role-ai.json'], F['final-review.json']].filter((n) => !src('collector/attach-role-ai.mjs').includes(`'${n}'`)), src('collector/pdf-verdicts.mjs').includes(`'${F['final-review.json']}'`)],
+      [ACT_FR, [], [], true]);
+
+    const txt = (id) => `${id} 공모전 모집 안내 본문입니다 `.repeat(6);
+    const A = (id, over = {}) => ({ id, title: `${id} 공모전 모집`, url: `https://act.kr/${id}`, kind: '공모전', school: '시험대학교', foundAt: plus(-1), paidGate: plus(-1), deadline: plus(10), attachments: [{ name: '요강.hwp' }], ...over });
+    const cardOf = (over) => ({ title: '', host: '', eligibility: [], excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, head: 0, deadline: null, hash: 'h4', readAt: plus(-1), ...over });
+    const fixed = { ...base, host: '시험재단', eligibility: [L('전국 대학 재학생')], amount: [L('대상 1팀 300만원')], documents: [L('참가신청서')], notes: [L('일정: 발표 12월 20일')], deadline: { date: plus(10), quote: `접수 마감 ${plus(10)}` },
+      attachments: [{ tag: 'A1', role: 'mixed', formStart: '참가신청서', why: '요강 뒤에 참가신청서가 붙어 있다' }], pdfs: [{ tag: 'P1', verdict: 'broken', why: '2쪽의 표가 무너졌다' }], summary: '자격을 고치고 혜택·서류·일정을 채웠습니다.' };
+    const sb = paidBox('hdj-act-review-');
+    try {
+      const run = (args, env = {}) => sb.run('collector/final-review.mjs', ['--activities', ...args], { ...NOENV, ...env }, 30000);
+      const fakeRun = (args = ['--write']) => run(args, { FINAL_REVIEW_FAKE: sb.abs('fake.json') });
+      const acts = [A('b1'), A('b2', { paidGate: undefined, attachments: [] }), A('b3', { attachments: [] }), A('b4', { hidden: true, attachments: [] })];
+      sb.write('data/activities.json', { updatedAt: plus(0), items: acts });
+      /* 요강.hwp 의 글자는 글자 기록에 있다(원본은 저장소에 없다) — 같은 바이트의 원본은 아래에서 나중에 extracted 에 넣는다 */
+      const bytes = '요강과 참가신청서가 붙은 한글 문서의 바이트';
+      const h1 = createHash('sha1').update(Buffer.from(bytes)).digest('hex').slice(0, 16);
+      const docText = `b1 공모전 요강\n${'참가 자격은 전국 대학 재학생입니다 '.repeat(4)}\n참가신청서\n성명 학교 학과 연락처`;
+      const store = (id, docs = []) => sb.write(`collector/act-text/${id}.json`, { url: `https://act.kr/${id}`, at: plus(-1), body: txt(id), bodyFrom: 'plain', docs });
+      store('b1', [{ name: '요강.hwp', hash: h1, from: 'attach', ocr: false, text: docText }]); store('b2'); store('b3'); store('b4');
+      const partsOf = (id, rows = []) => AC.makeActSources({ storeDir: sb.abs('collector/act-text'), formRows: rows, extractedDir: sb.abs('collector/extracted') })(AC.actView(acts.find((x) => x.id === id)));
+      const srcHash = (id) => CR.sourceHash(CR.sourceText(partsOf(id)), AC.ACT_SYSTEM);
+      const cards = { updatedAt: plus(-1), items: { b1: cardOf({ eligibility: ['전국 대학원생'], hash: srcHash('b1') }), b2: cardOf({ eligibility: ['시험으로 읽은 글'], hash: srcHash('b2') }), b3: cardOf({ eligibility: ['옛 원문으로 쓴 카드'], hash: 'old-source' }), b4: cardOf({ eligibility: ['관리자가 숨긴 글'], hash: srcHash('b4') }) }, gateHeld: {} };
+      const cardText = `${JSON.stringify(cards, null, 1)}\n`;
+      sb.write('data/act-read.json', cardText);
+      sb.write('collector/act-read-ledger.json', { b1: { mode: 'ai', done: true }, b2: { mode: 'ai', done: true }, b3: { mode: 'ai', done: true }, b4: { mode: 'ai', done: true } });
+      const role4 = [{ file: `text-${h1}`, attach: '요강.hwp', hash: h1, role: 'content', formStart: '', why: '요강' }];
+      sb.write('collector/act-role-ai.json', { items: { b1: { at: plus(-1), docs: role4 } } });
+      const pdfBody = '%PDF-1.4 요강 사본';   // 색인 줄의 bytes 가 그 파일의 크기와 같아야 「이 판정이 본 그 사본」으로 내린다(pdf-verdicts applyPdfVerdicts)
+      sb.write('data/docs-pdf/index.json', { items: { b1: [{ file: 'b1/1-요강.pdf', name: '요강.hwp', pages: 2, bytes: Buffer.byteLength(pdfBody) }] } }); sb.write('data/docs-pdf/b1/1-요강.pdf', pdfBody);
+      /* 장학금 파일 — 활동 실행이 건드리면 안 된다(목록에 없는 공고라며 지우지도 않는다) */
+      const schSeed = { 'data/card-read.json': { updatedAt: plus(-1), items: { 'r-1': cardOf({ eligibility: ['장학금 카드'] }) }, gateHeld: {} }, 'collector/final-review.json': { updatedAt: plus(-1), items: { 'r-1': { name: '장학금 공고', roles: [], pdfs: [] } } }, 'collector/final-review-ledger.json': { 'r-1': { hash: 'x', done: true } } };
+      for (const [f, v] of Object.entries(schSeed)) sb.write(f, v);
+      const schBefore = SCH_FR.map((f) => sb.read(f));
+      sb.write('fake.json', { b1: fixed, b2: { ...fixed, attachments: [], pdfs: [], summary: '시험 글' }, b3: fixed, b4: fixed });
+      const off = run(['--write']);
+      sb.write('collector/final-review-config.json', { enabled: true });
+      const only1 = run(['--write'], { FINAL_REVIEW_ENABLE: '1' });
+      sb.write('collector/final-review-config.json', { enabled: false, activities: { enabled: true } });
+      const only2 = run(['--write'], { FINAL_REVIEW_ENABLE: '1' });
+      sb.write('collector/final-review-config.json', { enabled: true, activities: { enabled: true } });
+      const noEnv = run(['--write']);
+      eq('② 🔴 스위치 셋 — 설정의 enabled · activities.enabled · 환경 변수가 **다** 맞아야 부른다: 하나라도 빠지면 유료 SDK 가 한 번도 안 불리고 활동 카드 파일은 한 글자도 안 바뀐다 · 대상은 표시가 달렸거나 4번이 읽은 글 가운데 4번이 이 원문으로 쓴 카드(b1·b2 — 옛 원문의 카드 b3 과 관리자가 숨긴 글 b4 는 안 본다)',
+        [[off, only1, only2, noEnv].map((r) => [r.status, /부르지 않았습니다/.test(r.out)]), sb.exists('sdk-called.txt'), sb.read('data/act-read.json') === cardText, /대상 2건/.test(off.out), /4번이 다시 읽기를 기다리는 것 1건/.test(off.out)],
+        [[[0, true], [0, true], [0, true], [0, true]], false, true, true, true]);
+      const allOn = run(['--write', '--only=b1'], { FINAL_REVIEW_ENABLE: '1' });
+      const called = sb.read('sdk-called.txt') || '';
+      eq('  셋이 다 맞으면 그때는 부른다(가짜 SDK) · 🔴 물을 때 보내는 지시문이 활동 검토용이다 · 실패한 실행은 빨갛게 끝난다',
+        [sb.exists('sdk-called.txt'), allOn.status, /^stream 대학생 대외활동·공모/m.test(called), /^stream 한국 대학 장학금/m.test(called), /^user 공고 제목: b1 공모전 모집 \/ 게시한 곳: 시험대학교$/m.test(called)], [true, 1, true, false, true]);
+      sb.write('collector/final-review-config.json', { enabled: false, maxPerRun: 15, activities: { maxPerRun: 1 } });
+      const r1 = fakeRun();
+      const cr2 = sb.json('data/act-read.json') || { items: {} }, res = (sb.json('collector/act-final-review.json') || {}).items || {}, led = sb.json('collector/act-final-review-ledger.json') || {};
+      const c1 = cr2.items.b1 || {}, v1 = res.b1 || {};
+      if (r1.status !== 0) console.log(r1.out.slice(-800));
+      eq('③ 가짜 응답으로 — 둘째 AI 가 고친 완성본이 활동 카드 파일(data/act-read.json)의 그 칸에 통째로 들어간다 · 4번의 해시·읽은 날은 그대로 · 검토한 날이 찍힌다 · 로봇 형식 · 꼴 검사 통과 · 상한은 활동 칸의 값(목록마다 따로 — 장학금 상한 15 가 아니라 1 · b2 는 다음 실행에)',
+        [r1.status, /멈춘 까닭: 한 실행 상한 1건/.test(r1.out), c1.eligibility, c1.amount, c1.notes, c1.hash === srcHash('b1'), !!c1.reviewedAt, sameFormat(sb.read('data/act-read.json')), CR.checkData(cr2), JSON.stringify(cr2.items.b2) === JSON.stringify(cards.items.b2), Object.keys(res), Object.keys(led)],
+        [0, true, ['전국 대학 재학생'], ['대상 1팀 300만원'], ['일정: 발표 12월 20일'], true, true, true, [], true, ['b1'], ['b1']]);
+      eq('  기록은 활동 파일에만 — 첨부 구분(글자 기록의 고정 이름 text-<지문> 으로 적힌다 · 4번이 「내용 문서」로 본 것을 6번이 「붙은 문서」로 고쳤다) · 사본 판정 · 사람이 볼 것 / 🔴 장학금 파일 셋은 바이트 그대로(목록에 없는 공고라며 지우지 않는다) · 장부의 해시는 활동 지시문으로 센 값',
+        [v1.name, (v1.roles || []).map((d) => [d.file, d.role, d.formStart, d.hash]), (v1.pdfs || []).map((p) => [p.file, p.verdict]), (v1.changes || []).some((c) => c.field === 'attachments' && c.kind === 'role'), (v1.problems || []).map((p) => p.kind), SCH_FR.map((f, i) => sb.read(f) === schBefore[i]),
+          /* 장부의 해시는 활동 지시문 둘(검토 · 카드)로 센 값이다 — 고친 뒤의 카드 · 내린 뒤의 사본 목록(빈 목록)으로 */
+          (led.b1 || {}).hash === FR.reviewHash(CR.sourceText(partsOf('b1')), cr2.items.b1, role4, [], AC.ACT_REVIEW_SYSTEM, AC.ACT_SYSTEM)],
+        ['b1 공모전 모집', [[`text-${h1}`, 'mixed', '참가신청서', h1]], [['docs-pdf/b1/1-요강.pdf', 'broken']], true, ['pdf-broken'], [true, true, true], true]);
+      sb.write('collector/final-review-config.json', { enabled: false });
+      const onlyNone = fakeRun(['--only=b3,없는글', '--write']);
+      eq('  `--only` 는 지정한 글만 본다(유료 시험) — 지정한 글이 대상이 아니면(옛 원문의 카드 · 없는 글) 아무것도 보지 않는다 · 지정하지 않은 남은 대상(b2)도 건드리지 않는다',
+        [onlyNone.status, /대상 0건/.test(onlyNone.out), JSON.stringify(((sb.json('data/act-read.json') || { items: {} }).items || {}).b2) === JSON.stringify(cards.items.b2)], [0, true, true]);
+      /* ④ ok 가 아닌 사본은 앱에서 내리고, 변환 로봇이 그 판정을 다시 읽는다 */
+      const verdicts = PV.loadPdfVerdicts(sb.dir);
+      eq('④ ok 가 아닌 활동 사본은 그 자리에서 앱이 받는 색인에서 내려간다 · 🔴 변환 로봇이 읽는 사본 판정(loadPdfVerdicts)이 활동 쪽 기록도 낸다(안 내면 다음 변환이 그 사본을 다시 올린다) · 장학금 쪽 판정도 그대로 낸다',
+        [(((sb.json('data/docs-pdf/index.json') || {}).items || {}).b1 || []).some((x) => x.file === 'b1/1-요강.pdf'), verdicts.filter((v) => v.id === 'b1').map((v) => [v.file, v.verdict]), (v1.dropped || []).map((d) => [d.kind, d.name, d.verdict])],
+        [false, [['docs-pdf/b1/1-요강.pdf', 'broken']], [['doc', '요강.hwp', 'broken']]]);
+      /* ⑤ 변환 로봇이 읽는 첨부 구분 — 글자 기록의 열쇠로 적힌 답을 받아 둔 원본(같은 바이트)과 첨부 이름으로 찾는다 */
+      sb.write('collector/extracted/form-b1-1.hwp', Buffer.from(bytes)); sb.write('collector/extracted/form-b1-1.hwp.body.txt', docText);
+      const roles = AR.loadAiRoles(sb.abs('collector'));
+      const byFile = AR.aiRoleFor(roles, 'b1', 'form-b1-1.hwp', sb.abs('collector/extracted/form-b1-1.hwp')), byName = AR.aiRoleByName(roles, 'b1', '요강.hwp', h1);
+      eq('⑤ 변환 로봇이 읽는 첨부 구분(loadAiRoles)이 활동 쪽 두 파일도 한 표에 싣는다 — 6번의 답이 4번의 답 앞에 · 🔴 답은 글자 기록의 고정 이름(text-<지문>)에 적혀 있어도 받아 둔 원본(바이트가 같다)과 첨부 이름으로 찾는다 · 바이트가 다른 파일에는 안 쓴다',
+        [AR.fileHash16(sb.abs('collector/extracted/form-b1-1.hwp')) === h1, [byFile && byFile.role, byFile && byFile.by, byFile && byFile.formStart], [byName && byName.role, byName && byName.by], ((roles.b1 || {})[`text-${h1}`] || {}).read && roles.b1[`text-${h1}`].read.role,
+          AR.aiRoleByName(roles, 'b1', '요강.hwp', 'ffffffffffffffff')],
+        [true, ['mixed', 'review', '참가신청서'], ['mixed', 'review'], 'content', null]);
+      sb.write('collector/extracted/forms-index.txt', 'form-b1-1.hwp\tT\t요강.hwp\t10\tb1\n');
+      sb.write('collector/final-review-config.json', { enabled: false });
+      const again = fakeRun(['--only=b1', '--write']);
+      eq('  🔴 같은 바이트의 원본이 나중에 extracted 에 들어와도 다시 보지 않는다 — 원문 덩어리와 열쇠가 그대로라 검토 해시가 같다(같은 글을 돈 내고 또 보지 않는다) · 제 손으로 고친 카드·내린 사본 때문에도 다시 보지 않는다',
+        [again.status, /대상 0건/.test(again.out), JSON.stringify(partsOf('b1', AT.loadNoticeDocIndex(sb.abs('collector/extracted')).forms)) === JSON.stringify(partsOf('b1'))], [0, true, true]);
+      const rest = fakeRun();
+      const cr3 = sb.json('data/act-read.json') || { items: {} };
+      eq('⑥ 지정하지 않으면 남은 대상을 본다 — 표시가 없어도 4번이 읽은 글(시험으로 읽은 b2)은 본다 · 옛 원문의 카드(b3)는 4번이 다시 쓸 때까지 · 관리자가 숨긴 글(b4)은 안 본다',
+        [rest.status, (cr3.items.b2 || {}).eligibility, (cr3.items.b3 || {}).eligibility, (cr3.items.b4 || {}).eligibility, Object.keys((sb.json('collector/act-final-review.json') || {}).items || {}).sort()],
+        [0, ['전국 대학 재학생'], ['옛 원문으로 쓴 카드'], ['관리자가 숨긴 글'], ['b1', 'b2']]);
+      eq('  유료 관문 기록(card-read --activities --stats)이 활동 쪽 6번 기록을 센다 — 본 글 2건 · 사람이 볼 것 1건(파일 이름이 갈리면 조용히 0 이 된다)',
+        /6번 최종 검토\(둘째 AI\): 본 글 2건 · 건당 평균 \$0\.000 · 고친 것 \d+건 · 사람이 볼 것 1건/.test(sb.run('collector/card-read.mjs', ['--activities', '--stats'], NOENV, 30000).out), true);
+    } finally { sb.done(); }
+    const cfgReal = JSON.parse(readText(new URL('../collector/final-review-config.json', import.meta.url)));
+    eq('⑦ 저장소의 활동 스위치 칸이 있다(최종 검토) — 상한(15건 · 3달러)이 적혀 있고 enabled 는 참/거짓 값이다(켜는 것은 개발자가 「켜」라고 할 때만)',
+      [typeof (cfgReal.activities || {}).enabled, (cfgReal.activities || {}).maxPerRun, (cfgReal.activities || {}).maxUsdPerRun], ['boolean', 15, 3]);
+  }
+
+  /* ── 대외활동 유료 관문 ④ 학생 화면 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-4 · 승인 시안 docs/designs/mockups/paid-gate-activities) ──
+     보이는가는 장학금과 같은 함수(match-engine paidGateOpen) 하나다 — 활동 목록은 publishedActivities 가 거르고 AI 카드를 얹는다(withActRead).
+     부르는 곳은 둘: 앱(app-activities loadActivities — 탭·홈·도우미·저장·달력·양식 채우기가 그 목록을 본다)과 verify/what-shows.mjs */
+  console.log('\n■ 대외활동 유료 관문 ④ 학생 화면 — 숨긴 글은 카드가 생겨야 보인다 · AI 카드를 얹는다(승인 시안 그대로)');
+  {
+    const N = (id, over = {}) => ({ id, title: `${id} 공모전`, url: `https://act.kr/${id}`, kind: '공모전', school: '', host: '표본재단', foundAt: plus(-1), attachments: [], ...over });
+    const cardMin = { title: '', host: '', eligibility: ['대학 재학생'], excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, head: 0, deadline: null, hash: 'h', readAt: plus(0) };
+    const list = [N('p1'), N('p2', { paidGate: plus(-1) }), N('p3', { paidGate: plus(-1) }), N('p4', { paidGate: plus(-4) }), N('p5', { paidGate: plus(-1), paidOpen: '관리자 2026-11-26' }), N('p6', { paidGate: plus(-4) }), { title: 'id 없는 글', url: 'https://act.kr/x' }];
+    const ids = (xs) => xs.map((n) => (n && n.id) || '(id 없음)');
+    const PA = ME.publishedActivities || (() => []), WA = ME.withActRead || (() => ({}));
+    eq('① 결과 파일을 못 받으면(null · 꼴이 틀림) 숨김 표시가 달린 글만 안 보인다 — 표시 없는 글·관리자가 올린 글(paidOpen)·id 없는 글은 그대로 · 목록이 없으면 빈 목록',
+      [ids(PA(list, null, plus(0))), ids(PA(list, 'x', plus(0))), PA(null, null, plus(0))], [['p1', 'p5', '(id 없음)'], ['p1', 'p5', '(id 없음)'], []]);
+    const shown = PA(list, { items: { p2: cardMin }, gateHeld: { p6: 'no-source' } }, plus(0));
+    eq('② 결과 파일이 있으면 — 카드가 실린 글은 카드를 얹어 보인다 · 사람에게 넘긴 글은 안 보인다 · 카드도 사람 몫도 아닌 글은 표시 뒤 사흘까지 숨고 나흘째부터 무료 값으로 보인다(장학금과 같은 paidGateOpen) · 올린 글은 보인다',
+      [ids(shown), shown.map((n) => !!(n && n.cardRead)), ids(PA([N('d3', { paidGate: plus(-3) }), N('d4', { paidGate: plus(-4) })], { items: {} }, plus(0)))],
+      [['p1', 'p2', 'p4', 'p5', '(id 없음)'], [false, true, false, false, false], ['d4']]);
+    /* ③ 얹기 — 설계 5-4 의 표 */
+    const n0 = { id: 'q1', title: '제1회 표본 공모전', url: 'https://act.kr/q1', kind: '공모전', school: '', host: '표본재단', paidGate: plus(-1), deadline: plus(3), deadlineHint: '접수 ~ 옛 마감',
+      excerpts: [{ label: '모집기간', text: '11. 1. ~ 11. 30.' }, { label: '대상', text: '무료 규칙이 뽑은 대상' }], eligibilityLines: ['무료 규칙의 자격 줄'], eligibilityFrom: 'ocr',
+      noticeLines: ['무료 규칙의 안내 줄', '문의처: 표본재단 사무국 02-000-0000'], documents: ['무료 규칙의 서류'] };
+    const cr0 = { ...cardMin, eligibility: ['전국 대학 재학생', '만 19세 이상인 사람'], excludes: ['휴학생'], priority: ['관련 전공자'], amount: ['대상 1팀 300만원', '최우수상 2팀 각 100만원', '참가자 전원 수료증'],
+      apply: ['전자우편 접수(sample@example.org)'], documents: ['참가신청서', '작품 파일'],
+      notes: ['일정: 접수 11.18. – 12.7.', '주제: 지역과 청년', '일정: 발표 12.20.', '유의사항: 타 공모전 수상작은 출품 불가', '일정: 발표 12.20.', '이름표 없는 줄'], deadline: { date: plus(12), quote: '12. 7.까지' } };
+    const before = JSON.stringify([n0, cr0]);
+    const w = WA(n0, cr0);
+    eq('③ 얹기 — 자격·제외·우선은 AI 가 쓴 줄 그대로 · 혜택 첫 줄은 발췌 「혜택」(제목 아래 큰 글씨 자리) · 둘째 줄부터는 「혜택:」 한 줄로 · 마감·서류는 카드 것 · 무료 규칙의 발췌·안내 줄은 싣지 않는다(문의처 줄만 남긴다)',
+      [w.eligibilityLines, w.eligibilityExcludes, w.eligibilityPriority, 'eligibilityFrom' in w, w.documents, w.deadline, 'deadlineHint' in w, w.excerpts, w.cardRead === cr0],
+      [['전국 대학 재학생', '만 19세 이상인 사람'], ['휴학생'], ['관련 전공자'], false, ['참가신청서', '작품 파일'], plus(12), false, [{ label: '혜택', text: '대상 1팀 300만원' }], true]);
+    eq('  안내 줄 — 같은 이름표의 줄은 한 줄로 묶는다(「일정: a · b」 · 처음 나온 차례 · 같은 말은 한 번) · 이름표 없는 줄은 그대로 · 문의처는 맨 뒤',
+      w.noticeLines, ['혜택: 최우수상 2팀 각 100만원 · 참가자 전원 수료증', '일정: 접수 11.18. – 12.7. · 발표 12.20.', '주제: 지역과 청년', '유의사항: 타 공모전 수상작은 출품 불가', '안내: 이름표 없는 줄', '문의처: 표본재단 사무국 02-000-0000']);   // 이름표 없는 줄은 「안내」(2026-11-26 — 아래 줄)
+    /* 최종 리뷰(화면 I1 · 2026-11-26) — 시트 「공고 안내」는 '모름'류 낱말(app.js SAYS_UNKNOWN — 「확인 필요」·「미확인」·「원문 확인」 …)이 든 줄을 **통째로** 뺀다(app-sheet noticeSummaryRows).
+       같은 이름표로 묶은 **뒤에** 빼면 한 줄의 낱말이 형제 줄까지 데려가 지원을 막는 유의사항이 조용히 사라진다 → 묶기 **전에** 줄마다 같은 낱말로 거른다(낱말은 앱의 그 한 곳을 넘겨받는다) */
+    const SAYS = new Function(`${(appSource().match(/^const SAYS_UNKNOWN = .*;$/m) || ['const SAYS_UNKNOWN = null;'])[0]}\nreturn SAYS_UNKNOWN;`)();
+    /* 시트의 「공고 안내」 구간(NS_LABELS … sourceNoteHtml)을 앱 글자 그대로 싣는다 — 얹기가 시트의 비교 열쇠(noticeFlat)·이름표(nsLabel)를 넘겨받는 것을 앱 함수 그대로 잰다 */
+    const vmx = await import('node:vm');
+    const sheetSrc = appSource(); const sline = (re) => (sheetSrc.match(re) || [''])[0];
+    const sfn = (n) => { const a = sheetSrc.indexOf(`function ${n}(`); return a < 0 ? '' : sheetSrc.slice(a, sheetSrc.indexOf('\n}\n', a) + 2); };
+    const ctxN = vmx.createContext({ joinSpacedSyllables: ME.joinSpacedSyllables, stripListNumber: ME.stripListNumber });
+    vmx.runInContext([sline(/^const ENTITIES = .*$/m), sline(/^const ENTITY_RE = .*$/m), sline(/^const PARTIAL_ENTITY_END = .*$/m), sfn('unent'), sfn('esc'), sline(/^const SAYS_UNKNOWN = .*$/m),
+      sheetSrc.slice(sheetSrc.indexOf('const NS_LABELS = ['), sheetSrc.indexOf('\nfunction sourceNoteHtml('))].join('\n\n'), ctxN);
+    const SHEET = (name) => vmx.runInContext(`typeof ${name} === 'undefined' ? undefined : ${name}`, ctxN);
+    /* 🔴 낱말도 칸막이(vm) 안에서 만든 것을 넘긴다 — what-shows 가 그렇게 넘긴다. 칸막이 밖의 정규식만 넘기면 `instanceof RegExp` 가 통과해, 도구에서만 거르기가 꺼지는 것을 못 본다(리뷰 4차 I1) */
+    const OPTS = { dropRe: SHEET('SAYS_UNKNOWN'), flat: SHEET('noticeFlat'), label: SHEET('nsLabel') };
+    const rowsOf = (ls) => (SHEET('noticeSummaryRows') || (() => []))(ls).map((r) => r.label);
+    const notesU = ['일정: 접수 11.18. – 12.7.', '유의사항: 타 공모전 수상작은 출품 불가', '유의사항: 수상 후 표절이 확인되면 수상 취소', '유의사항: 참가비는 입금 후 확인 필요'];
+    const wu = WA(n0, { ...cr0, notes: notesU, amount: ['대상 1팀 300만원', '부상은 추후 확인 필요', '참가자 전원 수료증'] }, { dropRe: SAYS });
+    const pu = (PA([{ ...n0, id: 'q2' }], { items: { q2: { ...cr0, notes: notesU } } }, plus(0), { dropRe: SAYS })[0] || {});
+    eq('  🔴 「모름」류 낱말이 든 줄은 묶기 전에 그 줄만 뺀다 — 같은 이름표의 다른 사실(형제 줄)은 남는다 · 혜택 둘째 줄부터도 같다 · 목록 얹기(publishedActivities)도 같은 낱말을 넘겨받는다 · 앱·도구가 그 낱말(app.js SAYS_UNKNOWN 한 곳)과 시트의 비교 열쇠·이름표를 넘긴다',
+      [SAYS instanceof RegExp, (wu.noticeLines || []).filter((l) => /^(?:유의사항|혜택):/.test(l)), (pu.noticeLines || []).filter((l) => /^유의사항:/.test(l)),
+        /publishedActivities\(d\.items, ar, undefined, \{ dropRe: SAYS_UNKNOWN, flat: noticeFlat, label: typeof nsLabel === 'function' \? nsLabel : undefined \}\)/.test(src('app-activities.js')),
+        /ME\.publishedActivities\(actRaw, actDoc, undefined, \{ dropRe: linkFn\('SAYS_UNKNOWN'\), flat: linkFn\('noticeFlat'\), label: linkFn\('nsLabel'\) \}\)/.test(src('verify/what-shows.mjs'))],
+      [true, ['혜택: 참가자 전원 수료증', '유의사항: 타 공모전 수상작은 출품 불가 · 수상 후 표절이 확인되면 수상 취소'], ['유의사항: 타 공모전 수상작은 출품 불가 · 수상 후 표절이 확인되면 수상 취소'], true, true]);
+    /* 리뷰 3차(I3 · 2026-11-26) — 시트(activitySheetNotices)는 위 칸에 이미 나온 문장(자격 줄·발췌)을 품은 안내 줄을 통째로 뺐다. 그런데 얹기가 이미 같은 이름표끼리 묶은 뒤라
+       한 조각이 자격 줄을 되풀이하면 같은 줄의 다른 사실(「타 공모전 수상작은 출품 불가」·「팀 단위 참가도 가능」)까지 사라졌다 → 얹기가 묶기 **전에** 줄마다 거른다 · 시트는 얹은 줄을 다시 거르지 않는다 */
+    const ws1 = WA(n0, { ...cr0, eligibility: ['대한민국 대학생'], amount: [], notes: ['대한민국 대학생이라면 누구나 참가할 수 있습니다.', '팀 단위 참가도 가능합니다.'] }, OPTS);
+    const ws2 = WA(n0, { ...cr0, eligibility: ['만 19세 이상인 사람'], amount: ['상금 100만원'], notes: ['유의사항: 만 19세 이상인 사람만 응모할 수 있습니다', '유의사항: 타 공모전 수상작은 출품 불가', '혜택: 상금 100만원 지급'] }, OPTS);
+    eq('  🔴 위 칸(자격 줄 · 혜택 첫 줄 · 남긴 모집기간)에 이미 나온 문장을 품은 줄은 묶기 전에 그 줄만 뺀다 — 같은 이름표의 다른 사실은 남는다(시트의 비교 열쇠 noticeFlat 을 넘겨받는다)',
+      [ws1.noticeLines, ws2.noticeLines, WA(n0, { ...cr0, eligibility: ['대한민국 대학생'], amount: [], notes: ['대한민국 대학생이라면 누구나 참가할 수 있습니다.'] }).noticeLines],
+      [['안내: 팀 단위 참가도 가능합니다.', '문의처: 표본재단 사무국 02-000-0000'], ['유의사항: 타 공모전 수상작은 출품 불가', '문의처: 표본재단 사무국 02-000-0000'],
+        ['안내: 대한민국 대학생이라면 누구나 참가할 수 있습니다.', '문의처: 표본재단 사무국 02-000-0000']]);   // 열쇠를 안 넘기면(Node 의 다른 쓰임) 거르지 않는다
+    /* 리뷰 4차(M5) — 겹친 문장 뒤에 다른 조건이 이어지는 줄(「…만 응모할 수 있으며, 미성년자는 보호자 동의서를 함께 내야 합니다」)도 통째로 빠져 그 조건이 화면 어디에도 안 남았다
+       → 겹친 글자를 빼고도 이름표 뒤에 남는 말이 길면(20자 이상) 남긴다 · 되풀이뿐인 줄(「…만 응모할 수 있습니다」)은 그대로 뺀다 · AI 길에만(무료 길은 실데이터에서 바뀌는 줄이 홍보 문장 하나뿐이라 그대로) */
+    const ws3 = WA(n0, { ...cr0, eligibility: ['만 19세 이상인 사람'], amount: [], notes: ['유의사항: 만 19세 이상인 사람만 응모할 수 있으며, 미성년자는 보호자 동의서를 함께 내야 합니다', '유의사항: 만 19세 이상인 사람만 응모할 수 있습니다'] }, OPTS);
+    eq('  🔴 겹친 문장 뒤에 다른 조건이 이어지는 줄은 남긴다(그 조건이 사라지지 않게) — 되풀이뿐인 줄만 뺀다',
+      ws3.noticeLines, ['유의사항: 만 19세 이상인 사람만 응모할 수 있으며, 미성년자는 보호자 동의서를 함께 내야 합니다', '문의처: 표본재단 사무국 02-000-0000']);
+    /* 리뷰 5차(I1) — 길이(20자)로 가르면 짧은 막는 조건이 여전히 빠졌다(「…이라도 재학생이 아니면 참가할 수 없습니다」 남는 말 18자 · 「…미성년자는 동의서 필수」 19자 — 틀린 안심) →
+       남은 말이 맺음말(「만 응모할 수 있습니다」·「이라면 누구나 참가 가능」·「지급」)뿐일 때만 뺀다 · 그 밖에는 남긴다(겹쳐 보이는 편이 조건이 사라지는 편보다 낫다) */
+    const ws4 = WA(n0, { ...cr0, eligibility: ['만 19세 이상인 사람'], amount: [], notes: ['유의사항: 만 19세 이상인 사람이라도 재학생이 아니면 참가할 수 없습니다', '참고: 만 19세 이상인 사람만 응모할 수 있으며, 미성년자는 동의서 필수'] }, OPTS);
+    eq('  🔴 남은 말이 맺음말뿐일 때만 뺀다 — 짧아도 다른 조건(재학생이 아니면 · 동의서 필수)이 있으면 남긴다',
+      ws4.noticeLines, ['유의사항: 만 19세 이상인 사람이라도 재학생이 아니면 참가할 수 없습니다 · 만 19세 이상인 사람만 응모할 수 있으며, 미성년자는 동의서 필수', '문의처: 표본재단 사무국 02-000-0000']);
+    /* 리뷰 3차(I4 · 2026-11-26) — 시트는 같은 뜻의 이름표를 한 이름으로 보인다(NS_LABELS — 문의·문의처·연락처·전화 → 「문의」 · 유의사항·참고·기타사항 → 「참고」).
+       얹기가 글자 그대로의 이름표로 묶으면 AI 의 「문의」와 무료 「문의처」가 「문의」 두 줄이 됐다 → 묶는 열쇠는 시트의 이름표(nsLabel) · 줄에 적는 이름표는 처음 나온 것 그대로 */
+    const wm = WA(n0, { ...cr0, amount: [], notes: ['문의: 사무국 02-111-1111', '유의사항: 전 일정 참석', '참고: 참가비 없음', '기타사항: 숙소 제공', '참고: 세부 일정은 확인 필요'] }, OPTS);
+    eq('  🔴 시트가 한 이름으로 보이는 이름표는 한 줄로 묶는다 — AI 「문의」 + 무료 「문의처」 = 문의 한 줄 · 유의사항·참고·기타사항 = 한 줄 · 시트에서도 「문의」 한 줄',
+      [wm.noticeLines, rowsOf(wm.noticeLines)], [['문의: 사무국 02-111-1111 · 표본재단 사무국 02-000-0000', '유의사항: 전 일정 참석 · 참가비 없음 · 숙소 제공'], ['문의', '참고']]);
+    /* 최종 리뷰(화면 B M2 · 2026-11-26) — ① 콜론 바로 뒤가 숫자인 「일정:12.5.」 를 이름표로 못 읽어 따로 한 줄이 됐다(이름표가 글자뿐이면 숫자가 뒤따라도 이름표다 · 「09:00」·「1:1」 처럼 이름표 자리가 숫자면 아니다)
+       ② 이름표 없는 AI 줄은 시트가 문장 꼴이 아니면 뺀다(「팀 단위 참가 가능」) — 「안내」 이름표로 한 줄에 묶는다 */
+    const wd = WA(n0, { ...cr0, amount: [], notes: ['일정:12.5. 예선', '일정: 12.12. 본선', '09:00 집결', '1:1 멘토링 제공', '팀 단위 참가 가능', '외국인 참가 가능'] });
+    eq('  「일정:12.5.」 도 이름표다(이름표가 글자뿐이면) · 시각·「1:1」 은 이름표가 아니다 · 이름표 없는 줄은 「안내」 한 줄로 묶는다(시트가 문장 꼴이 아닌 줄을 빼지 않게)',
+      wd.noticeLines, ['일정: 12.5. 예선 · 12.12. 본선', '안내: 09:00 집결 · 1:1 멘토링 제공 · 팀 단위 참가 가능 · 외국인 참가 가능', '문의처: 표본재단 사무국 02-000-0000']);
+    /* 「공고 안내」는 여덟 줄까지 — 규칙은 그대로다(설계 5-4 「여덟 줄 규칙 자체는 바꾸지 않는다」).
+       리뷰 3차(I4 · 2026-11-26) — 한때 여덟째 뒤의 「문의」를 여덟째 자리로 끌어왔는데, 앞 여덟 줄에 문의가 이미 있어도 끌어와 문의가 두 줄이 되고 「제출 서류」 같은 다른 줄이 사라졌다.
+       같은 뜻의 이름표를 한 줄로 묶는 것(위 nsLabel 묶음)이 설계의 길이다 */
+    const many = ['혜택: 상금 100만원', '주제: 지역과 청년', '참가 형태: 2~4인 팀', '일정: 예선 12.5.', '장소: 서울 시민청', '선발 규모: 본선 20팀', '유의사항: 전 일정 참석', '심사: 서류와 발표', '시상: 12월 20일', '문의: 사무국 02-000-0000'];
+    eq('  「공고 안내」는 여덟 줄까지 — 차례 그대로 앞 여덟 줄(규칙은 바꾸지 않는다) · 뒤의 「문의」를 끌어와 문의가 두 줄이 되거나 다른 줄이 사라지지 않는다 · 문의처·전화도 「문의」 이름',
+      [rowsOf(many), rowsOf(['혜택: 상금', '주제: 청년', '문의처: 사무국', '일정: 12.5.', '장소: 서울', '선발 규모: 20팀', '유의사항: 참석', '제출 서류: 신청서', '심사: 발표', '전화: 02-000-0000'])],
+      [['혜택', '주제', '참가 형태', '일정', '장소', '선발 규모', '참고', '심사'], ['혜택', '주제', '문의', '일정', '장소', '선발 규모', '참고', '제출 서류']]);
+    const long = Array.from({ length: 6 }, (_, i) => `${String(i + 1).repeat(2)}일차 일정을 마흔 글자가 되도록 길게 적은 줄입니다 가나다라마바사아`.slice(0, 40));
+    const wl = WA(n0, { ...cr0, notes: long.map((b) => `일정: ${b}`), amount: [] });
+    eq('  한 줄이 170자를 넘으면 같은 이름표로 줄을 나눈다(「공고 안내」 가 180자에서 자른다 — 글자가 잘려 사라지지 않게) · 혜택이 없으면 발췌 「혜택」도 없다',
+      [wl.noticeLines.slice(0, 2).map((l) => [l.startsWith('일정: '), l.length <= 174]), wl.noticeLines[0], wl.noticeLines[1], wl.excerpts],
+      [[[true, true], [true, true]], `일정: ${long.slice(0, 4).join(' · ')}`, `일정: ${long.slice(4).join(' · ')}`, []]);
+    const noDl = WA(n0, { ...cr0, deadline: null });
+    eq('  카드에 마감이 없으면 무료 마감과 「모집기간」 발췌를 남긴다(AI 가 못 읽었다고 비우지 않는다) · 마감 꼴이 날짜가 아니어도 같다',
+      [noDl.deadline, noDl.deadlineHint, noDl.excerpts, WA(n0, { ...cr0, deadline: { date: '12월 7일', quote: '' } }).deadline],
+      [plus(3), '접수 ~ 옛 마감', [{ label: '혜택', text: '대상 1팀 300만원' }, { label: '모집기간', text: '11. 1. ~ 11. 30.' }], plus(3)]);
+    /* ④ 칸의 꼴 — 장학금(withCardRead)과 같은 뜻: 글자 배열일 때만 덮는다 · 빈 배열은 「AI 가 그 칸에 실을 것이 없다고 봤다」 · null·글자가 아닌 값은 무료 값을 그대로 둔다 */
+    const odd = WA(n0, { eligibility: null, excludes: 'x', priority: [1, null, ' '], amount: 'x', documents: 7, notes: null, deadline: { date: 20261207 } });
+    const empty = WA(n0, { ...cardMin, eligibility: [], documents: [], amount: [], notes: [] });
+    eq('④ 칸의 꼴이 틀려도 던지지 않는다 — null·글자가 아닌 값은 그 칸의 무료 값을 그대로 둔다(자격을 안 덮었으면 엔진도 무료 길로 판정한다) · 빈 배열은 「실을 것 없음」이라 그 칸을 비운다 · 글자가 아닌 줄은 걸러 낸다',
+      [odd.eligibilityLines, odd.cardRead.eligibility, odd.documents, odd.deadline, odd.excerpts === n0.excerpts, odd.noticeLines === n0.noticeLines,
+        [empty.eligibilityLines, empty.documents, empty.excerpts, empty.noticeLines], WA(n0, { ...cardMin, eligibility: ['맞는 줄', 3, '', null] }).eligibilityLines, Object.keys(WA(n0, {})).includes('cardRead')],
+      [['무료 규칙의 자격 줄'], null, ['무료 규칙의 서류'], plus(3), true, true, [[], [], [{ label: '모집기간', text: '11. 1. ~ 11. 30.' }], ['문의처: 표본재단 사무국 02-000-0000']], ['맞는 줄'], true]);   // 빈 카드에는 마감도 없다 — 「모집기간」 발췌는 남는다(위 규칙)
+    const broken = PA([N('z1', { paidGate: plus(-1), excerpts: 'not-a-list' }), N('z2', { paidGate: plus(-1) })], { items: { z1: { ...cr0, deadline: null }, z2: 'not-a-card' } }, plus(0));   // z1 — 발췌 칸이 목록이 아니라 얹다가 넘어진다(마감이 없어 「모집기간」을 찾으러 간다)
+    eq('  🔴 한 글의 값이 깨져 있어도 목록 전체가 죽지 않는다 — 얹다가 넘어진 글·카드 꼴이 틀린 글은 무료 값 그대로 보인다(탭이 통째로 비지 않는다)',
+      [ids(broken), broken.map((n) => !!n.cardRead)], [['z1', 'z2'], [false, false]]);
+    eq('⑤ 원본 글 객체와 카드를 고치지 않는다(새 객체를 낸다) — 저장해 둔 글·다른 화면이 같은 객체를 본다', JSON.stringify([n0, cr0]) === before && w !== n0, true);
+    /* ⑥ 부르는 곳 */
+    const aa = src('app-activities.js'), ws = src('verify/what-shows.mjs');
+    eq('⑥ 부르는 곳 — 앱은 활동 파일과 결과 파일을 같이 받아 거르고 얹은 목록을 둔다(결과 파일이 404·깨진 JSON 이어도 null 로 받아 목록을 세운다 · 옛 엔진이 캐시에서 오면 숨김 글을 통째로 감춘다) · what-shows 가 같은 함수를 부른다',
+      [/fetch\('data\/act-read\.json', \{ cache: 'no-store' \}\)\.then\(\(r\) => \(r\.ok \? r\.json\(\) : null\)\)\.catch\(\(\) => null\)/.test(aa), /fetch\('data\/activities\.json', \{ cache: 'no-store' \}\)\.then\(\(r\) => \(r\.ok \? r\.json\(\) : null\)\)\.catch\(\(\) => null\)/.test(aa),
+        /typeof publishedActivities === 'function' \? publishedActivities\(d\.items, ar, undefined, \{ dropRe: SAYS_UNKNOWN, flat: noticeFlat, label: typeof nsLabel === 'function' \? nsLabel : undefined \}\) : d\.items\.filter\(\(n\) => !n\.paidGate \|\| n\.paidOpen\)/.test(aa), /publishedActivities\(/.test(ws)],   // 🔴 새 이름 nsLabel 은 있는지 묻고 쓴다 — 서비스워커가 옛 app-sheet.js 를 내주면 활동 탭이 비었다(리뷰 4차 M3)
+      [true, true, true, true]);
+    /* 최종 리뷰(화면 I2 · 2026-11-26) — 화면 이야기는 what-shows 로만 한다(CLAUDE.md 「매 세션」 1). 카드가 얹힌 활동 글에서 도구가 시트와 다른 줄을 말했다:
+       제외 줄 ✗ 를 자격 줄에서만 셌고(카드는 제외·우대를 따로 낸다 → 늘 0줄) · 「우선 선발 기준」을 안 말했고 · 「방법」 줄을 '모름'류 낱말로 거르지 않았고 · 「공고 안내」를 저장된 줄로만 만들었다(시트는 긴 혜택·제목 괄호 대상·발췌를 앞에 둔다).
+       표본 파일로 도구를 **실제로 돌려** 시트(같은 앱 함수)와 같은 줄을 말하는지 본다 */
+    {
+      const wsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-ws-act-'));
+      try {
+        const longB = '대상 1팀 상금 300만원과 함께 후속 창업 지원 프로그램 참여 기회를 드립니다';
+        const post = { id: 'ws-act-fixture-1', title: '(대학생) 표본 창업 공모전 참가자 모집', url: 'https://act.kr/ws-act-fixture-1', kind: '공모전', school: '', host: '표본재단', foundAt: plus(-1), paidGate: plus(-1), attachments: [],
+          noticeLines: ['문의처: 표본재단 사무국 02-000-0000'] };
+        const card = { ...cardMin, eligibility: ['만 19세 이상인 사람'], excludes: ['휴학생'], priority: ['관련 전공자'], amount: [longB, '참가자 전원 수료증'], apply: ['온라인 접수(구글 폼)', '접수 방법은 원문에서 확인 필요'],
+          documents: ['참가신청서'], notes: ['일정: 예선 12.5.', '유의사항: 만 19세 이상인 사람만 응모할 수 있습니다', '유의사항: 전 일정 참석 필수', '유의사항: 참가비는 입금 후 확인 필요', '문의: 사무국 02-111-1111'], deadline: { date: plus(12), quote: '12. 7.까지' } };
+        const wf = (n, o) => { const p = path.join(wsDir, n); fs.writeFileSync(p, JSON.stringify(o)); return p; };
+        const robotOpened = { ...post, id: 'ws-act-fixture-2', url: 'https://act.kr/ws-act-fixture-2', title: '표본 로봇이 연 공모전', paidGate: plus(-1), paidOpen: `로봇 ${plus(0)} · 보이던 글과 같은 글` };
+        const env = { ...process.env, WHAT_SHOWS_REGISTERED: wf('reg.json', { items: [] }), WHAT_SHOWS_ACTIVITIES: wf('acts.json', { updatedAt: plus(0), items: [post, robotOpened] }), WHAT_SHOWS_ACT_READ: wf('read.json', { updatedAt: plus(0), items: { [post.id]: card }, gateHeld: {} }) };
+        const r = spawnSync(process.execPath, ['verify/what-shows.mjs', post.id], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 60000, env });
+        const out = String(r.stdout || '') + String(r.stderr || '');
+        const r2 = spawnSync(process.execPath, ['verify/what-shows.mjs', robotOpened.id], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8', timeout: 60000, env });
+        eq('  ⑧ what-shows 는 로봇이 연 글(paidOpen 「로봇 …」)을 「관리자가 올렸다」고 말하지 않는다 — 누가 열었는지 그대로(최종 리뷰 A M4 · 표식)',
+          [r2.status, /수집 로봇이 열어 두었다\(로봇 /.test(String(r2.stdout || '')), /관리자가 올렸다/.test(String(r2.stdout || ''))], [0, true, false]);
+        const sec = (head) => { const a = out.indexOf(head); if (a < 0) return []; const rest = out.slice(a).split('\n').slice(1); const end = rest.findIndex((l) => /^\s{3}─ /.test(l)); return (end < 0 ? rest : rest.slice(0, end)).map((l) => l.trim()).filter(Boolean); };
+        eq('  ⑦ what-shows 가 카드 얹힌 활동 글을 시트와 같이 말한다 — ✗ 제외 줄(카드의 제외 칸) · 우선 선발 기준 · 「방법」 줄은 \'모름\'류 낱말을 거른다 · 「공고 안내」는 시트와 같은 줄(긴 혜택이 맨 앞 · 같은 앱 함수 activitySheetNotices · noticeSummaryHtml)',
+          [r.status, sec('─ 제외 줄 ✗'), sec('─ 우선 선발 기준'), out.split('\n').filter((l) => /접수 · 방법/.test(l)).map((l) => l.trim()), sec('─ 공고 안내').slice(0, 2), /function activitySheetNotices\(n\)/.test(appSource()) && /noticeLines: activitySheetNotices\(n\)/.test(appSource())],
+          [0, ['✗ 휴학생'], ['· 관련 전공자'], ['접수 · 방법 온라인 접수(구글 폼)'], [`· 혜택 · ${longB} · 참가자 전원 수료증`, '· 대상 · 대학생'], true]);
+        /* 최종 리뷰(화면 B M2 · 2026-11-26) — 긴 혜택 첫 줄(40자 넘음)과 카드의 「혜택:」 줄이 「혜택」 두 줄로 떴다 → 한 줄로(합쳐 170자를 넘으면 두 줄 그대로) ·
+           제목에서 뗀 짧은 대상 괄호(「(대학생)」)가 시트 이름표 거름(NS_SKIP 「대상」)에 걸려 화면 어디에도 안 남았다 → 「제목 대상」 이름표로 넘겨 「대상」 으로 보인다 */
+        eq('  ⑨ 「혜택」은 한 줄(긴 첫 줄 + 카드의 혜택 줄) · 제목에서 뗀 대상 괄호는 「대상」 줄로 보인다(시트 이름표 거름에 안 걸린다)',
+          [sec('─ 공고 안내').filter((l) => /^· 혜택 · /.test(l)).length, sec('─ 공고 안내').filter((l) => /^· 대상 · /.test(l))], [1, ['· 대상 · 대학생']]);
+        /* 리뷰 3차(I3·I4 · 2026-11-26) — 시트가 자격 줄을 되풀이한 조각 때문에 같은 이름표의 다른 사실(「전 일정 참석 필수」)까지 지웠고 · AI 「문의」와 무료 「문의처」가 「문의」 두 줄이었다 */
+        eq('  ⑩ 자격 줄을 되풀이한 안내 조각만 빠지고 같은 이름표의 다른 사실은 보인다 · 문의는 한 줄(AI 「문의」 + 무료 「문의처」)',
+          sec('─ 공고 안내').filter((l) => /^· (?:참고|문의) · /.test(l)), ['· 참고 · 전 일정 참석 필수', '· 문의 · 사무국 02-111-1111 · 표본재단 사무국 02-000-0000']);
+      } finally { fs.rmSync(wsDir, { recursive: true, force: true }); }
+    }
+    eq('  활동 글을 엔진에 넘길 때 카드도 넘긴다(AI 가 쓴 자격 줄을 엔진이 다시 거르지 않는다 · 부문이 여럿인 글의 판정) · 🔴 구조화 조건(eligibility)은 지금처럼 비워 둔다 · 시트 「접수」 의 「방법」 줄이 활동 글에도 나온다(시안에서 새로 보이는 것 하나)',
+      [/\.\.\.\(n\.cardRead \? \{ cardRead: n\.cardRead \} : \{\}\)/.test(aa), /id: `act:\$\{n\.url\}`, name: activityTitle\(n\), type: n\.kind \|\| '대외활동', eligibility: \{\},/.test(aa),
+        /!act && sch\.cardRead/.test(src('app-sheet.js')), /const paidApply = \(sch\.cardRead && Array\.isArray\(sch\.cardRead\.apply\)\)/.test(src('app-sheet.js'))],
+      [true, true, false, true]);
+  }
+
+  /* ── 대외활동 유료 관문 ⑤ 숨김 표시 · 상한 · 변환 로봇 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-1 · 5-5) ──
+     표시(paidGate)는 수집 로봇이 **처음 본 게시판 글**에만, 활동 스위치가 켜져 있을 때만 단다. 한 번 보인 글은 숨기지 않는다.
+     피드 상한 200건은 학생에게 보이는 글만 센다(숨김 글이 보이던 글을 밀어내지 않게). 변환 로봇 셋의 대상에 활동 글을 더한다 */
+  console.log('\n■ 대외활동 유료 관문 ⑤ 숨김 표시 · 상한 · 변환 로봇 — 처음 본 글에만 표시 · 한 번 보인 글은 숨기지 않는다 · 상한은 보이는 글만 센다');
+  {
+    process.env.FORM_PDF_AS_LIB = '1'; process.env.FORM_PAGES_AS_LIB = '1';
+    const AC = await import(new URL('../collector/act-card.mjs', import.meta.url));
+    const OM = await import(new URL('../collector/open-api-map.mjs', import.meta.url));
+    const UK = await import(new URL('../collector/url-key.mjs', import.meta.url));
+    const CT = await import(new URL('../collector/clean-title.mjs', import.meta.url));
+    const FPD = await import(new URL('../collector/form-pdf.mjs', import.meta.url));
+    const FPG = await import(new URL('../collector/form-pages.mjs', import.meta.url));
+    const ARR = await import(new URL('../collector/attach-role-read.mjs', import.meta.url));
+    const cm = src('collector/collect.mjs');
+    const ON = { enabled: true, activities: { enabled: true } };
+    const mk = (id, over = {}) => ({ id, title: `${id} 서포터즈 모집`, url: `https://act.kr/${id}`, kind: '대외활동', school: '시험대학교', foundAt: plus(0), attachments: [], ...over });
+    const stamp = AC.stampNewActivity || ((it) => it);
+    eq('① 숨김 표시(stampNewActivity) — 스위치 둘이 켜졌을 때 처음 본 게시판 글에만 한국 날짜로 단다 · 하나라도 꺼져 있으면 안 단다 · 공공 API 글에는 안 단다 · 날짜 꼴이 아니면 안 단다',
+      [stamp(mk('n1'), ON, plus(0)).paidGate, stamp(mk('n2'), { enabled: true }, plus(0)).paidGate, stamp(mk('n3'), { enabled: false, activities: { enabled: true } }, plus(0)).paidGate,
+        stamp(mk('n4', { api: 'youth' }), ON, plus(0)).paidGate, stamp(mk('n5'), ON, '오늘').paidGate, stamp(mk('n6'), null, plus(0)).paidGate],
+      [plus(0), undefined, undefined, undefined, undefined, undefined]);
+    eq('  수집 로봇 — 표시는 처음 본 글을 만드는 자리 **하나**에서만 단다(이미 실린 글·장부에 있던 글에는 달지 않는다) · 스위치는 유료 로봇과 같은 설정 파일·같은 함수 · 날짜는 한국 날짜 · 표시를 제 손으로 적는 줄이 없다',
+      [(cm.match(/stampNewActivity\(/g) || []).length,
+        /it\.foundAt = new Date\(\)\.toISOString\(\)\.slice\(0, 10\);\s*\n\s*stampNewActivity\(it, CARD_CFG, kstDay\(\)\);[^\n]*\n\s*seenAct\[urlKey\(it\.url\)\] = it\.foundAt;\s*\n\s*freshActs\.push\(it\);/.test(cm),
+        /const CARD_CFG = [^\n]*card-read-config\.json/.test(cm), /const kstDay = \(\) => new Date\(Date\.now\(\) \+ 9 \* 3600 \* 1000\)\.toISOString\(\)\.slice\(0, 10\);/.test(cm), /\.paidGate\s*=[^=]/.test(cm)],
+      [1, true, true, true, false]);
+    /* ② 표시가 살아남는 길 */
+    const st = () => mk('s1', { paidGate: plus(0) });
+    const apiNew = { youth: { ok: true, items: [{ title: 'API 로 온 다른 글', url: 'https://api.kr/1', kind: '대외활동', api: 'youth', id: 'api-youth-1', school: '', host: '기관' }] } };
+    const gateOf = (list) => ((list || []).find((x) => x && x.id === 's1') || {}).paidGate;
+    eq('② 표시는 그 뒤의 길에서 살아남는다 — 제목 청소 · 중복 정리 · 상한 · 공공 API 로봇이 게시판 글을 그대로 남기는 길',
+      [gateOf(CT.retitleItems([{ ...st(), title: '공지 s1 서포터즈 모집' }])), gateOf(UK.dedupeNotices([st(), mk('s2')])), gateOf(OM.capActivities([st(), mk('s2')], 5)), gateOf(OM.mergeApi([st()], apiNew, { today: plus(0) }))],
+      [plus(0), plus(0), plus(0), plus(0)]);
+    {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-act-gate-merge-'));
+      try {
+        const w = (n, items) => { fs.writeFileSync(path.join(dir, n), JSON.stringify({ updatedAt: plus(0), items }, null, 1)); return path.join(dir, n); };
+        const row = (over = {}) => ({ url: 'https://act.kr/m1', title: '합치는 글', kind: '대외활동', ...over });
+        const merge = (base, ours, theirs) => { const o = w('o.json', ours); const r = spawnSync(process.execPath, [fileURLToPath(new URL('../tools/merge-json-union.mjs', import.meta.url)), w('b.json', base), o, w('t.json', theirs), 'data/activities.json'], { encoding: 'utf8' }); return [r.status, JSON.parse(readText(o)).items[0]]; };
+        const [s1, m1] = merge([row({ paidGate: plus(0) })], [row({ paidGate: plus(0), paidOpen: '관리자 2026-11-26' })], [row({ paidGate: plus(0), deadline: plus(9) })]);
+        const [s2, m2] = merge([row({ paidGate: plus(0) })], [row()], [row({ paidGate: plus(0), deadline: plus(9) })]);
+        eq('  병합 도구(merge-json-union)도 표시를 지킨다 — 관리자가 올린 표식(paidOpen)과 로봇이 고친 칸이 함께 남는다 · 🔴 한쪽에서 표시를 **지워도** 다른 쪽에 남아 되살아난다(그래서 「올리기」는 표시를 지우지 않고 paidOpen 을 적는다)',
+          [s1, m1.paidGate, m1.paidOpen, m1.deadline, s2, m2.paidGate], [0, plus(0), '관리자 2026-11-26', plus(9), 0, plus(0)]);
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
+    const dedupeAct = AC.dedupeActivities || ((items) => items);
+    const dd = dedupeAct([mk('k2', { title: '같은 제목의 글', url: 'https://act.kr/k2-new', paidGate: plus(0) }), mk('k1', { title: '같은 제목의 글', foundAt: plus(-10) }),
+      mk('k3', { title: '둘 다 새 글', paidGate: plus(0) }), mk('k4', { title: '둘 다 새 글', url: 'https://act.kr/k4-new', paidGate: plus(0) }), mk('k5', { paidGate: plus(0) })], UK.dedupeNotices);
+    eq('  🔴 한 번 보인 글을 숨기지 않는다 — 처음 본 글이 이미 실려 있던 글과 같은 글이면(학교+제목·주소) 합친 뒤에 표시를 뗀다 · 둘 다 새 글이면 표시가 남는다 · 겹치지 않는 새 글은 그대로 · 수집 로봇의 활동 글 중복 정리가 이 함수를 쓴다',
+      [dd.length, dd.map((n) => !!n.paidGate && !n.paidOpen), /acts\.items = dedupeActivities\(acts\.items, dedupeNotices, /.test(cm)], [3, [false, true, true], true]);   // 숨는가 = 표시가 있고 표식이 없다(2026-11-26 — 지우지 않고 표식을 더한다)
+    /* 최종 리뷰(로봇 A M4 · 2026-11-26) — 로봇이 표시를 **지우면** 병합 도구(merge-json-union — 같은 글은 칸을 합치고 한쪽에만 있는 칸은 살린다)가 다른 쪽 판에서 되살려 보이던 글이 다시 숨는다.
+       그래서 지우지 않고 **표식을 더한다**(paidOpen — 관리자 「올리기」와 같은 칸 · 값이 「로봇 …」이면 로봇이 연 것) */
+    {
+      const mm = dedupeAct([mk('m2', { title: '보이던 글과 같은 새 글', url: 'https://act.kr/m2-new', paidGate: plus(0) }), mk('m1', { title: '보이던 글과 같은 새 글', foundAt: plus(-10) })], UK.dedupeNotices, undefined, plus(0));
+      eq('  🔴 보이던 글과 합쳐진 새 글은 표시를 지우지 않고 「로봇이 열었다」 표식(paidOpen)을 더한다 — 병합 때 되살아나 다시 숨지 않는다 · 수집 로봇이 오늘 날짜를 넘긴다',
+        [mm.length, mm[0].id, mm[0].paidGate, String(mm[0].paidOpen || ''), /dedupeActivities\(acts\.items, dedupeNotices, [^\n]*todayIsoAct\)\), todayIsoAct\);/.test(cm)],
+        [1, 'm2', plus(0), `로봇 ${plus(0)} · 보이던 글과 같은 글`, true]);
+      /* 리뷰 3차(M4) — 판정을 넘기지 않을 때의 기본(`!paidGate && !paidOpen`)이 관리자가 **연** 글을 「안 보이던 글」로 봐서, 새 주소의 같은 글과 합치면 남은 글이 숨었다 */
+      const mo = dedupeAct([mk('o2', { title: '관리자가 연 글', url: 'https://act.kr/o2-new', paidGate: plus(0) }), mk('o1', { title: '관리자가 연 글', foundAt: plus(-3), paidGate: plus(-3), paidOpen: `관리자 ${plus(-1)}` })], UK.dedupeNotices, undefined, plus(0));
+      eq('  🔴 판정을 넘기지 않아도(기본) 관리자가 연 글(표시 + paidOpen)은 보이던 글이다 — 새 주소의 같은 글과 합쳐도 남은 글이 보인다',
+        [mo.length, mo.map((n) => !n.paidGate || !!n.paidOpen)], [1, [true]]);
+    }
+    /* 🔴 최종 리뷰(로봇 C1 · 2026-11-26) — 「보이던 글」은 표시가 **없는** 글만이 아니다. 표시는 한 번 달면 지워지지 않으므로(카드가 실려도 · 사흘이 지나도 · 관리자가 올려도 그대로)
+       켠 뒤 주운 글은 보이든 안 보이든 표시를 단다 → 표시만 보면 보이던 글 A 와 새로 주운 같은 글 B 가 둘 다 「새 글」이 되어, B 가 남으면 A 가 학생 화면에서 사라지고 B 를 다시 돈 내고 읽었다.
+       그래서 수집 로봇이 「보이는가」 판정(앱과 같은 paidGateOpen · 관리자가 올린 paidOpen)을 넘긴다 · 셋이 이어 합쳐져도(A~B~C) 전해진다 · 보이던 글이 남으면 그 글의 표시는 그대로 둔다(카드·검토가 이어진다) */
+    {
+      const MEg = createRequire(import.meta.url)('../match-engine.js');
+      const doc = { updatedAt: plus(0), items: { 'v-card': { eligibility: ['만 19세 이상인 사람'] } }, gateHeld: {} };
+      const seen = (n) => !!n && (!!n.paidOpen || MEg.paidGateOpen(n, doc, plus(0)));
+      const olds = [mk('v-card', { title: '카드가 실린 글', paidGate: plus(-2), foundAt: plus(-2) }), mk('v-open', { title: '관리자가 올린 글', paidGate: plus(-1), paidOpen: `관리자 ${plus(0)}`, foundAt: plus(-1) }),
+        mk('v-old', { title: '사흘이 지나 오른 글', paidGate: plus(-5), foundAt: plus(-5) })];
+      const again = (a, tag) => mk(`${a.id}-${tag}`, { title: a.title, url: `${a.url}-${tag}`, paidGate: plus(0) });
+      const runs = olds.map((a) => dedupeAct([again(a, 'b'), { ...a }], UK.dedupeNotices, seen));
+      const chain = dedupeAct([again(olds[0], 'b'), again(olds[0], 'c'), { ...olds[0] }], UK.dedupeNotices, seen);
+      const keep = dedupeAct([{ ...olds[0] }, again(olds[0], 'b')], UK.dedupeNotices, seen);
+      eq('  🔴 보이던 글(카드가 실림 · 관리자가 올림 · 사흘이 지나 오름)이 새 주소로 다시 올라와도 합친 글은 보인다 — 셋이 이어 합쳐져도 · 보이던 글이 남으면 그 표시는 그대로(카드가 이어진다) · 수집 로봇이 앱과 같은 판정을 넘긴다',
+        [runs.map((o) => [o.length, seen(o[0])]), [chain.length, seen(chain[0])], [keep.length, keep[0].id, keep[0].paidGate],
+          /acts\.items = dedupeActivities\(acts\.items, dedupeNotices, \(n\) => !!n && \(!!n\.paidOpen \|\| paidGateOpen\(n, ACT_READ, todayIsoAct\)\), todayIsoAct\);/.test(cm)],
+        [[[1, true], [1, true], [1, true]], [1, true], [1, 'v-card', plus(-2)], true]);
+    }
+    /* ③ id 없는 글 */
+    const AG0 = (() => { try { return createRequire(import.meta.url)('./act-gate-audit.cjs'); } catch { return { actGateWarnings: () => null }; } })();
+    const noId = [mk('i1', { paidGate: plus(0) }), { title: 'id 없는 글', url: 'https://act.kr/x', paidGate: plus(0) }, { title: '표시도 id 도 없는 글', url: 'https://act.kr/y' }, null];
+    eq('③ id 를 받지 못한 글은 표시를 뗀다(AI 카드와 id 로 만난다 — 그 글은 지금처럼 바로 보인다) · 뗀 수를 돌려준다 · 수집 로봇은 id 를 준 뒤 · 상한을 걸기 전에 부른다',
+      [(AC.dropStampWithoutId || (() => -1))(noId), noId.filter(Boolean).map((n) => [n.paidGate || null, n.paidOpen || null]),
+        cm.indexOf('dropStampWithoutId(acts.items);') > cm.indexOf('n.id = activityId(n.url)') && cm.indexOf('dropStampWithoutId(acts.items);') < cm.indexOf('capActivities(acts.items, ACT_CAP')],
+      [1, [[plus(0), null], [plus(0), '로봇 · id 없는 글'], [null, null]], true]);   // 지우지 않고 표식을 더한다(최종 리뷰 A M4)
+    eq('  다시 불러도 표식을 또 달지 않는다(이미 연 글) · 감사는 표식이 있는 id 없는 글에 경고하지 않는다', [AC.dropStampWithoutId(noId), (AG0.actGateWarnings(noId.filter(Boolean)) || []).length], [0, 0]);
+    /* ④ 상한 */
+    const vis = (n) => !n.paidGate;   // 표본의 「보이는가」 — 표시가 달린 글은 아직 안 보인다
+    const many = (nVis, nHid) => [...Array.from({ length: nHid }, (_, i) => mk(`h${i}`, { paidGate: plus(0) })), ...Array.from({ length: nVis }, (_, i) => mk(`v${i}`, { foundAt: plus(-1 - i) }))];
+    const c1 = OM.capActivities(many(200, 30), 200, vis), c2 = OM.capActivities(many(205, 30), 200, vis);
+    eq('④ 🔴 상한 200건은 학생에게 보이는 글만 센다 — 보이는 글 200 + 숨김 글 30 은 230건이 다 남는다(숨김 글이 보이던 글을 밀어내지 않는다) · 보이는 글 205 + 숨김 30 은 보이는 글 가운데 가장 오래된 5건만 빠진다 · 차례는 넘겨받은 그대로 · 판정을 안 주면 예전처럼 전부 센다',
+      [c1.length, c2.length, c2.filter((n) => n.paidGate).length, many(205, 30).filter((n) => !c2.includes(n) && !c2.some((x) => x.id === n.id)).map((n) => n.id), JSON.stringify(c1.map((n) => n.id)) === JSON.stringify(many(200, 30).map((n) => n.id)), OM.capActivities(many(205, 30), 200).length],
+      [230, 230, 30, ['v200', 'v201', 'v202', 'v203', 'v204'], true, 200]);
+    eq('  수집 로봇 — 보이는가는 앱과 같은 함수(match-engine paidGateOpen)와 결과 파일로 가린다(관리자가 올린 글은 보이는 글) · 결과 파일은 읽기만 한다',
+      [/capActivities\(acts\.items, ACT_CAP, \(n\) => !!n\.paidOpen \|\| paidGateOpen\(n, ACT_READ, todayIsoAct\)\)/.test(cm), /const \{ paidGateOpen \} = createRequire\(import\.meta\.url\)\('\.\.\/match-engine\.js'\);/.test(cm),
+        /const ACT_READ = [^\n]*act-read\.json/.test(cm), /writeFileSync\([^)]*act-read/.test(cm)],
+      [true, true, true, false]);
+    /* ⑤ 감사 */
+    const AG = (() => { try { return createRequire(import.meta.url)('./act-gate-audit.cjs'); } catch { return { actGateWarnings: () => null }; } })();
+    const au = src('verify/audit-data.js');
+    eq('  수집 리포트의 「숨겨 둔 글」 수는 관리자가 숨긴 글을 세지 않는다(그 글은 유료 확인을 기다리는 글이 아니다 · 최종 리뷰 A M9)',
+      /gatedAll = acts\.items\.filter\(\(n\) => n\.paidGate && !n\.paidOpen && !n\.hidden && !paidGateOpen\(n, ACT_READ, todayIsoAct\)\)\.length/.test(cm), true);
+    eq('⑤ 감사 — 표시가 날짜 꼴이 아니거나 id 없는 글에 달려 있으면 **경고**한다(오류가 아니다 — 오류면 수집 로봇의 저장이 통째로 되돌려진다) · 멀쩡한 표시·표시 없는 글에는 말이 없다',
+      [((w) => [w.length, /날짜 꼴\(YYYY-MM-DD\)이 아닌 글 2건/.test(w[0] || ''), /id 가 없는 글 1건/.test(w[1] || '')])(AG.actGateWarnings([mk('g1', { paidGate: '11월 26일' }), mk('g2', { paidGate: true }), { title: 'id 없는 글', url: 'u', paidGate: plus(0) }]) || []),
+        AG.actGateWarnings([mk('g3', { paidGate: plus(0) }), mk('g4'), null]), /warns\.push\(\.\.\.require\('\.\/act-gate-audit\.cjs'\)\.actGateWarnings\(acts\.items \|\| \[\]\)\);/.test(au), /errors\.push\([^\n]*actGateWarnings/.test(au)],
+      [[2, true, true], [], true, false]);
+    /* ⑥ 서식 쪽 떼기 */
+    const tp = FPG.pickPageTargets({ registered: [], activities: [mk('pa', { deadline: plus(5) }), mk('ph', { hidden: true }), mk('pz', { deadline: plus(-1) }), { title: 'id 없는 글', url: 'u' }], kosaf: [], today: plus(0), extractedDir: '/x', kosafDir: '/k',
+      filesFor: (it) => ({ pa: ['form-pa-1.hwp', 'form-pa-2.png'], ph: ['form-ph-1.hwp'], pz: ['form-pz-1.hwp'] }[it.id] || []), exists: (p) => /form-p[ahz]-\d\.(?:hwp|png)$/.test(p), readdir: () => [] });
+    const fpgSrc5 = src('collector/form-pages.mjs');
+    eq('⑥ 서식 쪽 떼기의 대상(pickPageTargets)에 활동 글도 — 받아 둔 원본이 있는 열린 글만 · 관리자가 숨긴 글·마감 지난 글·id 없는 글은 아니다 · 이름은 글 제목 · 본편이 활동 피드를 읽어 넘기고 그 글의 색인 줄도 활동 글에서 찾는다',
+      [tp.map((t) => [t.id, t.name, t.files.map((f) => f.name)]), /pickPageTargets\(\{ registered: reg, activities: acts, kosaf,/.test(fpgSrc5), /const regById = new Map\(\[\.\.\.reg, \.\.\.acts\]\.map\(/.test(fpgSrc5)],
+      [[['pa', 'pa 서포터즈 모집', ['form-pa-1.hwp']]], true, true]);
+    /* ⑦ 신청서 받기 */
+    const isApp5 = (a) => /신청서|지원서/.test(String(a && a.name));
+    const items7 = [mk('fa', { attachments: [{ name: '모집 공고문.hwp', url: 'https://act.kr/f/1' }, { name: '포스터.png', url: 'https://act.kr/f/2' }] }),
+      { id: 'reg-1', name: '표본 장학금 공고', deadline: plus(9), attachments: [{ name: '선발 공고문.hwp', url: 'https://s.kr/f/1' }] }];
+    const roles7 = { fa: { 'text-h1': { file: 'text-h1', attach: '모집 공고문.hwp', hash: 'h1', role: 'mixed', by: 'review' } }, fb: { 'text-h2': { file: 'text-h2', attach: '안내문.hwp', hash: 'h2', role: 'content', by: 'read' } },
+      'reg-1': { 'elig-1.hwp': { file: 'elig-1.hwp', attach: '선발 공고문.hwp', hash: 'h3', role: 'mixed', by: 'review' } } };
+    const wants = (AR.aiWantsOriginal || (() => () => false))(roles7, new Set(['fa', 'fb']));
+    const names7 = (o) => FPD.pickFormBacklog(items7, [], { today: plus(0), isApplicationForm: isApp5, ...o }).map(({ it, atts }) => [it.id, atts.map((a) => a.name)]);
+    eq('⑦ 신청서 받기(pickFormBacklog) — 이름이 공고문인 첨부는 원래 안 받는다 · AI 가 서식·붙은 문서라고 한 **활동 글의** 첨부는 받는다(붙은 문서에서 서식 쪽을 떼려면 원본이 저장소에 있어야 한다) · 장학금 공고의 공고문은 AI 가 붙은 문서라 해도 지금처럼 안 받는다(그 원본은 자격 로봇이 이미 받는다)',
+      [names7({}), names7({ aiWants: wants }), [wants(items7[0], items7[0].attachments[0]), wants(items7[0], items7[0].attachments[1]), wants({ id: 'fb' }, { name: '안내문.hwp' }), wants(items7[1], items7[1].attachments[0]), wants(null, null)]],
+      [[], [['fa', ['모집 공고문.hwp']]], [true, false, false, false, false]]);
+    eq('  받는 로봇(deepfetch) — 밀린 목록을 고를 때 AI 의 답(첨부 구분 표)과 활동 글 id 로 만든 판정을 넘긴다',
+      [/aiWants: aiWantsOriginal\(loadAiRoles\(fileURLToPath\(HERE\)\), actIds\) \}\)/.test(src('collector/deepfetch.mjs')), /const actIds = new Set\(FP\.loadActivities\(root\)\.map\(\(n\) => n\.id\)\);/.test(src('collector/deepfetch.mjs')),
+        /import \{ loadAiRoles, aiWantsOriginal \} from '\.\/attach-role-ai\.mjs';/.test(src('collector/deepfetch.mjs'))], [true, true, true]);
+    /* ⑧ 유료 첨부 판정 */
+    const roleItems = ARR.roleItems || (() => []);
+    eq('⑧ 유료 첨부 판정의 대상(roleItems) — 활동 스위치가 켜져 있을 때만 표시가 달린 활동 글을 더한다(관리자가 올린 글·숨긴 글은 아니다) · 🔴 꺼져 있으면 장학금 공고만(활동 글에 돈을 쓰지 않는다)',
+      [roleItems([{ id: 'r1' }], [mk('ra', { paidGate: plus(0) }), mk('rb'), mk('rc', { paidGate: plus(0), paidOpen: '관리자' }), mk('rd', { paidGate: plus(0), hidden: true })], ON).map((x) => x.id),
+        roleItems([{ id: 'r1' }], [mk('ra', { paidGate: plus(0) })], { enabled: true }).map((x) => x.id), roleItems([{ id: 'r1' }], [mk('ra', { paidGate: plus(0) })], {}).map((x) => x.id)],
+      [['r1', 'ra'], ['r1'], ['r1']]);
+    {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-act-role-'));
+      try {
+        fs.writeFileSync(path.join(dir, 'form-ra-1.pdf'), '%PDF-1.4\n1 0 obj << /Type /Page >> endobj\n%%EOF');   // 글자 없는(스캔) PDF 한 쪽
+        const act = mk('ra', { paidGate: plus(0), attachments: [{ name: '포스터 겸 요강.pdf', url: 'https://act.kr/f/9' }] });
+        const t = ARR.pickRoleTargets(roleItems([], [act], ON), [{ file: 'form-ra-1.pdf', title: act.title, attach: '포스터 겸 요강.pdf', bytes: 40, id: 'ra' }], { today: plus(0), extractedDir: dir, ledger: {}, findRow: FPD.findRow, isOpen: FPD.isOpen });
+        eq('  그 대상에서 글자 없는 원본(스캔 PDF)이 물을 파일로 뽑힌다(고르는 함수는 장학금과 같은 것) · 본편이 그 목록을 쓴다',
+          [t.map((x) => [x.it.id, x.row.file, x.media]), /const items = roleItems\(reg, acts, cfg\);/.test(src('collector/attach-role-read.mjs')), /const targets = pickRoleTargets\(items, rows, \{/.test(src('collector/attach-role-read.mjs'))],
+          [[['ra', 'form-ra-1.pdf', 'application/pdf']], true, true]);
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
+  }
+
+  /* ── 대외활동 유료 관문 ⑥ 관리자 「할 일」 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-7) ──
+     사람에게 넘어온 숨김 글 → 「올리기」(무료 값으로 · paidOpen) · 「숨기기」(있던 activityHide) / 둘째 AI 가 못 고쳐 넘긴 문제 → 「확인했어요」(활동용 기록 파일)
+     🔴 「올리기」는 표시(paidGate)를 지우지 않는다 — 병합 도구가 같은 글의 칸을 두 쪽에서 합쳐 지운 칸이 되살아난다(위 ⑤ ②). 「보이는가」는 paidOpen 을 먼저 본다 */
+  console.log('\n■ 대외활동 유료 관문 ⑥ 관리자 「할 일」 — 넘어온 숨김 글을 올리거나 숨긴다 · 둘째 AI 가 넘긴 문제는 「확인했어요」로 내린다');
+  {
+    const script = fileURLToPath(new URL('../tools/admin-apply.mjs', import.meta.url));
+    const U = (id) => `https://ex.ac.kr/act/${id}`;
+    const seedActs = () => [
+      { id: 'g1', title: '사람에게 넘어온 글', url: U('g1'), kind: '공모전', school: '한국외국어대학교', campus: '', foundAt: plus(-3), paidGate: plus(-3) },
+      { id: 'g2', title: '표시가 없는 글', url: U('g2'), kind: '대외활동', school: '경희대학교', campus: '', foundAt: plus(-3) },
+    ];
+    const runAct = (action, payload, extra = {}) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-act-admin-'));
+      try {
+        fs.mkdirSync(path.join(dir, 'data'), { recursive: true }); fs.mkdirSync(path.join(dir, 'collector'), { recursive: true });
+        const w = (rel, obj) => fs.writeFileSync(path.join(dir, rel), `${JSON.stringify(obj, null, 1)}\n`);
+        w('data/registered.json', { items: [] }); w('data/forms.json', { forms: {}, templates: {} });
+        w('data/activities.json', { updatedAt: plus(0), items: seedActs() });
+        w('collector/activity-config.json', { hideUrls: [] }); w('collector/activity-sources.json', { sources: [], parked: [] });
+        for (const [rel, obj] of Object.entries(extra)) w(rel, obj);
+        const before = readText(path.join(dir, 'data/activities.json'));
+        const r = spawnSync(process.execPath, [script], { cwd: dir, encoding: 'utf8', env: { ...process.env, ACTION: action, ACTOR: 'gate', PAYLOAD: JSON.stringify(payload) } });
+        const read = (rel) => { try { return JSON.parse(readText(path.join(dir, rel))); } catch { return null; } };
+        const rawActs = readText(path.join(dir, 'data/activities.json'));
+        return { status: r.status, out: `${r.stdout || ''}${r.stderr || ''}`, acts: JSON.parse(rawActs).items, rawActs, same: rawActs === before, done: read('collector/act-read-done.json'), fixes: fs.existsSync(path.join(dir, 'data/card-read-fixes.json')),
+          cfg: read('collector/activity-config.json'), rawCfg: readText(path.join(dir, 'collector/activity-config.json')) };
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    };
+    const op = runAct('activityGate', { urls: [U('g1')], op: 'open' });
+    if (op.status !== 0) console.log(op.out.slice(-400));
+    eq('① 올리기(activityGate) — 그 글에 paidOpen(관리자 · 날짜)을 적는다 · 🔴 표시(paidGate)는 지우지 않는다 · 다른 글은 그대로 · 로봇 형식 · 올린 글은 엔진이 바로 보인다(결과 파일이 없어도 · 무료 값으로)',
+      [op.status, /^관리자 \d{4}-\d{2}-\d{2}$/.test((op.acts[0] || {}).paidOpen || ''), (op.acts[0] || {}).paidGate, 'paidOpen' in (op.acts[1] || {}), sameFormat(op.rawActs), ME.publishedActivities(op.acts, null, plus(0)).map((n) => n.id)],
+      [0, true, plus(-3), false, true, ['g1', 'g2']]);
+    eq('  막는 것 — 목록에 없는 주소 · 표시가 없는(이미 보이는) 글 · 모르는 처리 · 빈 주소: 멈추고 활동 파일을 건드리지 않는다',
+      [runAct('activityGate', { urls: ['https://ex.ac.kr/none'], op: 'open' }), runAct('activityGate', { urls: [U('g2')], op: 'open' }), runAct('activityGate', { urls: [U('g1')], op: 'close' }), runAct('activityGate', { urls: [], op: 'open' })].map((r) => [r.status !== 0, r.same]),
+      [[true, true], [true, true], [true, true], [true, true]]);
+    /* 최종 리뷰(화면 B M4 · M3 · 2026-11-26) — ① 주소 여럿 가운데 일부만 맞으면 맞는 것만 올리고 나머지를 조용히 넘겼다 → 하나라도 아니면 아무것도 안 하고 까닭을 말한다
+       ② 「올리기」는 되돌릴 길이 없었다 → 「올리기 취소」(op undo): 관리자가 올린 표식만 비운다(지우지 않고 빈 글자 — 병합 때 되살아나지 않게) · 로봇이 연 글·올리지 않은 글은 멈춘다 */
+    const two = runAct('activityGate', { urls: [U('g1'), 'https://ex.ac.kr/none'], op: 'open' });
+    eq('  🔴 주소 여럿 가운데 하나라도 목록에 없거나 기다리는 글이 아니면 아무것도 올리지 않는다(까닭에 그 주소를 적는다)', [two.status !== 0, /https:\/\/ex\.ac\.kr\/none/.test(two.out), two.same], [true, true, true]);
+    const opened = { 'data/activities.json': { updatedAt: plus(0), items: [...seedActs(), { id: 'g3', title: '관리자가 올린 글', url: U('g3'), kind: '공모전', school: '', campus: '', foundAt: plus(-3), paidGate: plus(-3), paidOpen: `관리자 ${plus(-1)}` },
+      { id: 'g4', title: '로봇이 연 글', url: U('g4'), kind: '공모전', school: '', campus: '', foundAt: plus(-3), paidGate: plus(-3), paidOpen: '로봇 · id 없는 글' }] } };
+    const un = runAct('activityGate', { urls: [U('g3')], op: 'undo' }, opened);
+    if (un.status !== 0) console.log(un.out.slice(-300));
+    eq('  올리기 취소(op undo) — 관리자가 올린 표식만 빈 글자로(표시는 그대로 → 다시 유료 확인을 기다린다) · 로봇이 연 글·올리지 않은 글은 멈춘다 · 로봇 형식',
+      [un.status, (un.acts.find((n) => n.id === 'g3') || {}).paidOpen, (un.acts.find((n) => n.id === 'g3') || {}).paidGate, sameFormat(un.rawActs),
+        ((r) => r.status !== 0 && /로봇이 연 글/.test(r.out) && r.same)(runAct('activityGate', { urls: [U('g4')], op: 'undo' }, opened)), ((r) => r.status !== 0 && r.same)(runAct('activityGate', { urls: [U('g1')], op: 'undo' }, opened))],
+      [0, '', plus(-3), true, true, true]);
+    /* 리뷰 3차(M2) — 「올리기」가 이미 열린 글도 받아, 로봇이 연 글도 올리기 → 올리기 취소를 거치면 숨겨졌다(「로봇이 연 글은 되돌리지 않는다」를 돌아가는 길) */
+    eq('  🔴 이미 열린 글(관리자·로봇 어느 쪽이든)은 다시 올리지 않는다 — 로봇이 연 글이 올리기 → 취소로 숨겨지는 길을 막는다 · 활동 파일은 그대로',
+      [runAct('activityGate', { urls: [U('g4')], op: 'open' }, opened), runAct('activityGate', { urls: [U('g3')], op: 'open' }, opened)].map((r) => [r.status !== 0, /이미 열린 글/.test(r.out), r.same]),
+      [[true, true, true], [true, true, true]]);
+    /* 리뷰 3차(M3) — 로봇은 `git pull --rebase` 로 저장해 다시 얹는 로봇 판이 나중 쪽이 되고, 병합 도구(merge-json-union)는 같은 칸이면 나중 쪽 값을 쓴다.
+       그래서 취소 전에 시작한 수집이 취소 뒤에 저장하면 로봇 판의 옛 「관리자 …」가 이겨 취소가 조용히 사라졌다(취소 뒤 다시 올린 것도 같다).
+       → 숨기기(hideUrls)와 같은 길: 관리자의 결정은 collector/activity-config.json 의 paidOpenUrls 에도 적고, 수집 로봇이 실행마다 다시 건다(collect.mjs applyAdminOpen) */
+    const ocfg = op.cfg || {}, ucfg = runAct('activityGate', { urls: [U('g3')], op: 'undo' }, { ...opened, 'collector/activity-config.json': { hideUrls: [], paidOpenUrls: { [U('g3')]: `관리자 ${plus(-1)}`, 'https://ex.ac.kr/act/gone': `관리자 ${plus(-9)}` } } });
+    eq('  🔴 올리기·취소는 설정 파일(paidOpenUrls)에도 적는다 — 올리면 그 주소에 「관리자 날짜」 · 취소하면 그 주소를 뺀다 · 목록에서 빠진 글의 줄은 이때 치운다 · 숨긴 주소 목록은 그대로 · 로봇 형식',
+      [Object.keys(ocfg.paidOpenUrls || {}), /^관리자 \d{4}-\d{2}-\d{2}$/.test((ocfg.paidOpenUrls || {})[U('g1')] || ''), (ucfg.cfg || {}).paidOpenUrls, (ucfg.cfg || {}).hideUrls, sameFormat(op.rawCfg)],
+      [[U('g1')], true, {}, [], true]);
+    {
+      const AC6 = await import(new URL('../collector/act-card.mjs', import.meta.url));
+      const { canonUrl: cu } = await import(new URL('../collector/canon-url.mjs', import.meta.url));
+      const V = (seq, page) => `https://ex.ac.kr/view.do?seq=${seq}&page=${page}`;
+      const drift = [
+        { id: 'a', url: V(1, 1), paidGate: plus(-3), paidOpen: `관리자 ${plus(-2)}` },   // 취소했는데 로봇 판이 이겨 되살아난 표식
+        { id: 'b', url: V(2, 1), paidGate: plus(-3), paidOpen: '' },                      // 올렸는데 로봇 판(옛 취소)이 이겨 비워진 표식
+        { id: 'c', url: V(3, 1), paidGate: plus(-3), paidOpen: '로봇 · id 없는 글' },    // 로봇 표식 — 설정에 있어도 건드리지 않는다
+        { id: 'd', url: V(4, 1), paidGate: plus(-3) },                                    // 아무 결정도 없는 글 — 칸을 만들지 않는다
+        { id: 'e', url: V(5, 2), paidGate: plus(-3), paidOpen: `관리자 ${plus(-1)}` },   // 설정과 같은 글(쪽 번호만 다른 주소) — 그대로
+      ];
+      const map = new Map([[cu(V(2, 9)), `관리자 ${plus(-1)}`], [cu(V(3, 9)), `관리자 ${plus(-1)}`], [cu(V(5, 9)), `관리자 ${plus(-1)}`]]);
+      const fixedN = AC6.applyAdminOpen(drift, map, cu);
+      eq('  🔴 수집 로봇은 실행마다 설정(paidOpenUrls)대로 관리자 표식을 다시 건다 — 설정에 없는 「관리자 …」 는 빈 글자로(취소) · 설정에 있는데 비었으면 다시 「관리자 …」 · 로봇 표식·결정 없는 글은 그대로 · 설정을 못 읽으면(null) 아무것도 안 한다',
+        [fixedN, drift.map((n) => ('paidOpen' in n ? n.paidOpen : '(칸 없음)')), AC6.applyAdminOpen([{ url: V(9, 1), paidOpen: `관리자 ${plus(-1)}` }], null, cu)],
+        [2, ['', `관리자 ${plus(-1)}`, '로봇 · id 없는 글', '(칸 없음)', `관리자 ${plus(-1)}`], 0]);
+      const cm6 = src('collector/collect.mjs');
+      eq('  수집 로봇이 설정의 paidOpenUrls 를 읽고, 숨긴 주소를 다시 거는 자리에서 applyAdminOpen 을 부른다(설정을 못 읽으면 null — 아무것도 안 한다)',
+        [/paidOpenUrls/.test(cm6), /applyAdminOpen\(acts\.items, actOpen, canonUrl\)/.test(cm6), /let actOpen = null;/.test(cm6)], [true, true, true]);
+    }
+    const dn = runAct('activityReviewDone', { items: [{ id: 'g1', key: 'final|pdf-broken|요강.hwp' }, { id: 'g1', key: 'final|unreadable|공고 카드' }] }, { 'collector/act-read-done.json': { v: 1, items: { gone: { done: ['x'], by: 'a', at: plus(-9) } } } });
+    if (dn.status !== 0) console.log(dn.out.slice(-400));
+    eq('② 확인했어요(activityReviewDone) — 활동용 기록(collector/act-read-done.json)에만 적는다: 그 글의 내린 줄 · 누가 · 언제 · 목록에서 빠진 글의 기록은 치운다 / 🔴 장학금의 기록(data/card-read-fixes.json — 앱이 받는 파일)은 만들지도 않는다 · 활동 목록도 그대로',
+      [dn.status, (dn.done || {}).v, Object.keys((dn.done || {}).items || {}), (((dn.done || {}).items || {}).g1 || {}).done, [(((dn.done || {}).items || {}).g1 || {}).by, (((dn.done || {}).items || {}).g1 || {}).at], dn.fixes, dn.same],
+      [0, 1, ['g1'], ['final|pdf-broken|요강.hwp', 'final|unreadable|공고 카드'], ['gate', plus(0)], false, true]);
+    eq('  막는 것 — 활동 목록에 없는 글 · 줄 열쇠 없음 · 빈 요청',
+      [((r) => r.status !== 0 && /활동 목록에 그 글이 없습니다/.test(r.out))(runAct('activityReviewDone', { items: [{ id: 'none', key: 'k' }] })), ((r) => r.status !== 0 && /어느 줄인지/.test(r.out))(runAct('activityReviewDone', { items: [{ id: 'g1', key: '' }] })),
+        ((r) => r.status !== 0 && /내릴 줄이 없습니다/.test(r.out))(runAct('activityReviewDone', { items: [] }))], [true, true, true]);   // 넘어져서가 아니라 까닭을 말하고 멈춘다
+    /* ③ 관리자 화면의 묶음 — admin.js 의 함수를 글자 그대로 떼어 표본 데이터로 돌린다(베끼지 않는다) */
+    const adminJs = src('_admin/admin.js');
+    const takeFn = (name) => { const m = adminJs.match(new RegExp(`^function ${name}\\([\\s\\S]*?^\\}`, 'm')); return m ? m[0] : `function ${name}() { return []; }`; };
+    const takeConst = (name) => (adminJs.match(new RegExp(`^const ${name} = .*$`, 'm')) || [''])[0];
+    const mkAdmin = (D) => new Function('D', 'dday', `${['openForStudents', 'finalKey', 'isLegacyLine', 'PDF_KIND_KO', 'PDF_VERDICT_KO'].map(takeConst).join('\n')}
+      ${['paidReviewTodo', 'finalReviewTodo', 'gateHeldTodo', 'actOpenNow', 'actHeldTodo', 'actFinalTodo', 'actChangesList', 'paidReviewCard'].map(takeFn).join('\n')}
+      return { actHeldTodo, actFinalTodo, actChangesList, paidReviewCard };`)(D, (d) => (d ? Math.round((Date.parse(d) - Date.parse(plus(0))) / 86400000) : null));
+    const act = (id, over = {}) => ({ id, title: `${id} 글`, url: U(id), kind: '공모전', paidGate: plus(-3), deadline: plus(9), ...over });
+    const D9 = { reg: [], paidReview: { items: {}, gateHeld: {} }, cardFixes: {}, finalReview: {},
+      activities: [act('h1'), act('h2', { paidOpen: `관리자 ${plus(0)}` }), act('h3', { hidden: true }), act('h4', { deadline: plus(-1) }), act('f1'), act('f2', { hidden: true }), { title: 'id 없는 글', url: U('x') }],
+      actReview: { gateHeld: { h1: 'no-source', h2: 'no-source', h3: 'unreadable', h4: 'no-source', gone: 'no-source' } },
+      actFinal: { f1: { summary: '자격을 고쳤습니다', changes: [{ field: 'eligibility', label: '지원 자격', kind: 'add', text: '대학 재학생' }], dropped: [{ kind: 'doc', name: '요강.hwp', verdict: 'broken', why: '표가 무너짐' }],
+        problems: [{ kind: 'pdf-broken', doc: '요강.hwp', reason: 'r', check: 'c' }, { kind: 'unreadable', doc: '공고 카드', reason: 'r2', check: 'c2' }] },
+        f2: { problems: [{ kind: 'pdf-empty', doc: 'x', reason: 'r', check: 'c' }] }, gone: { problems: [{ kind: 'pdf-empty', doc: 'x', reason: 'r', check: 'c' }] } },
+      actDone: { f1: { done: ['final|unreadable|공고 카드'] } } };
+    const AD9 = mkAdmin(D9);
+    /* 최종 리뷰(화면 B M6 · 2026-11-26) — 「할 일」이 카드의 마감을 몰라, 무료 마감은 지났지만 카드 마감은 남은 글(학생에게 보인다)의 문제를 안 띄우고 · 거꾸로인 글은 띄웠다 */
+    const D10 = { ...D9, activities: [act('k1', { deadline: plus(-2) }), act('k2', { deadline: plus(9) })], actRead: { k1: { deadline: { date: plus(5) } }, k2: { deadline: { date: plus(-2) } } },
+      actFinal: { k1: { problems: [{ kind: 'pdf-empty', doc: 'a', reason: 'r', check: 'c' }] }, k2: { problems: [{ kind: 'pdf-empty', doc: 'b', reason: 'r', check: 'c' }] } }, actDone: {} };
+    eq('  🔴 「할 일」은 카드가 읽은 마감으로 연다·닫는다 — 무료 마감이 지나도 카드 마감이 남은 글은 띄우고, 카드 마감이 지난 글은 안 띄운다 · 화면이 결과 파일(data/act-read.json)을 읽는다(미리보기도)',
+      [mkAdmin(D10).actFinalTodo().map((x) => x.it.id), adminJs.includes("readJson('data/act-read.json'"), src('tools/build-admin-preview.mjs').includes("'data/act-read.json': readJson('data/act-read.json')")], [['k1'], true, true]);
+    /* 최종 리뷰(Task 9 미룬 것 · 2026-11-26) — 「활동」 탭의 「앱에 보이는 글」 수가 유료 확인을 기다리는 숨김 글까지 셌다 → 앱과 같은 판정(match-engine paidGateOpen · 관리자에는 엔진이 안 실려 사본 — 여기서 표본으로 견준다) */
+    const visSrc = takeFn('actVisible');
+    const vis = new Function('D', 'today', `${visSrc}\nreturn actVisible;`)({ actRead: { c1: {} }, actHeld: { h1: 'no-source' } }, () => plus(0));
+    const samples = [act('c1'), act('h1'), act('w1', { paidGate: plus(-2) }), act('o1', { paidGate: plus(-5) }), act('p1', { paidOpen: `관리자 ${plus(0)}` }), act('n1', { paidGate: undefined }), act('x1', { paidGate: undefined, hidden: true })];
+    const doc10 = { items: { c1: {} }, gateHeld: { h1: 'no-source' } };
+    eq('  「활동」 탭의 보이는 글 수 — 앱과 같은 판정(카드가 실린 글 · 사흘 지난 글 · 올린 글 · 표시 없는 글은 보이고, 기다리는 글 · 사람에게 넘긴 글 · 숨긴 글은 안 보인다 · 표본마다 엔진과 같다) · 배지와 「게재 중」이 이 판정으로 센다',
+      [samples.map((n) => !!vis(n)), samples.map((n) => !!vis(n) === (!n.hidden && (!!n.paidOpen || ME.paidGateOpen(n, doc10, plus(0))))).every(Boolean),
+        /set\('n-activities', D\.activities\.filter\(\(n\) => n && n\.url && actVisible\(n\)\)\.length\)/.test(adminJs), /const shownItems = all\.filter\(\(n\) => !n\.hidden\);/.test(adminJs) && /<div class="v">\$\{shownItems\.filter\(actVisible\)\.length\}<\/div><div class="k">게재 중<\/div>/.test(adminJs)],   // 목록은 숨김 글도 보인다(올리기 취소·숨기기) · 수는 앱 판정
+      [[true, false, false, true, true, true, false], true, true, true]);
+    /* 최종 리뷰(화면 B M3 · M5 · 2026-11-26) — 「할 일」의 올리기·숨기기가 묻지 않고 바로 돌았다(「활동」 탭의 숨기기는 묻는다) · 원문 링크가 safeUrl 을 거치지 않았다 · 「활동」 탭에 「올리기 취소」 */
+    const gateHandler = (adminJs.match(/\$\$\('\[data-act-gate-op\]', root\)\.forEach[\s\S]*?\n {2}\}\)\);/) || [''])[0];
+    eq('  🔴 「할 일」의 올리기·숨기기는 한 번 묻고 돈다(askSheet · 숨기기는 위험 표시) · 원문 링크는 safeUrl 을 거친다 · 「활동」 탭의 관리자가 올린 숨김 글 줄에 「올리기 취소」(묻고 op undo)',
+      [/askSheet\(\{ title: '이 글을 학생 화면에 올립니다/.test(gateHandler) && /applyAction\('activityGate', \{ urls: \[url\], op: 'open' \}/.test(gateHandler), /askSheet\(\{ title: '이 글을 앱에서 숨깁니다'[^\n]*danger: true/.test(gateHandler),
+        /const alink = \(n\) => \{ const u = safeUrl\(n\.url\);/.test(adminJs), /data-act-gate-undo="\$\{esc\(n\.url\)\}"/.test(takeFn('actItemRowHtml')) && /\/\^관리자\/\.test\(String\(n\.paidOpen \|\| ''\)\)/.test(takeFn('actItemRowHtml')),
+        /q\('data-act-gate-undo'\)[\s\S]{0,400}askSheet\([\s\S]{0,400}applyAction\('activityGate', \{ urls: \[url\], op: 'undo' \}/.test(adminJs)],
+      [true, true, true, true, true]);
+    eq('③ 「할 일」 묶음 — 사람에게 넘긴 활동 글은 아직 학생 화면에 없는 열린 글만(올린 글·숨긴 글·마감 지난 글·목록에서 빠진 글은 아니다) · 둘째 AI 가 넘긴 문제는 「확인했어요」 한 줄을 뺀 나머지 · 묶음의 숫자가 둘을 센다 · 고친 기록(내린 사본 포함)은 따로 — 할 일이 아니다',
+      [AD9.actHeldTodo().map((x) => [x.it.id, x.why]), AD9.actFinalTodo().map((x) => [x.it.id, x.problems.map((p) => p.kind)]), AD9.paidReviewCard().n, AD9.actChangesList().map((x) => [x.it.id, x.changes.length])],
+      [[['h1', 'no-source']], [['f1', ['pdf-broken']]], 2, [['f1', 2]]]);
+    /* ④ 배선 */
+    const ay = src('.github/workflows/admin-apply.yml'), pv = src('tools/build-admin-preview.mjs');
+    eq('④ 배선 — 화면이 활동 쪽 세 파일을 읽는다(미리보기도) · 단추 셋이 제 동작을 보낸다(올리기 activityGate · 숨기기 activityHide · 확인했어요 activityReviewDone) · 워크플로의 작업 목록에 두 동작이 있고 새 기록 파일을 저장한다',
+      [['collector/act-read-review.json', 'collector/act-final-review.json', 'collector/act-read-done.json'].filter((f) => !adminJs.includes(`readJson('${f}'`) || !pv.includes(`'${f}': readJson('${f}')`)),
+        /applyAction\('activityGate', \{ urls: \[url\], op: 'open' \}/.test(adminJs), /applyAction\('activityHide', \{ urls: \[url\] \}/.test(adminJs), /applyAction\('activityReviewDone', \{ items: \[\{ id: [^}]*key: [^}]*\}\] \}/.test(adminJs),
+        ['activityGate', 'activityReviewDone'].filter((a) => !new RegExp(`description: '작업 \\([^)]*\\b${a}\\b`).test(ay)), /\[ -f collector\/act-read-done\.json \] && git add collector\/act-read-done\.json/.test(ay)],
+      [[], true, true, true, [], true]);
+    eq('  화면의 말 — 로봇 말(gateHeld·no-source·unreadable·paidGate)을 그대로 보이지 않는다: 넘어온 까닭 셋을 사람 말로 적어 둔다',
+      [['no-source', 'grad-only', 'unreadable'].filter((k) => !new RegExp(`^const ACT_GATE_WHY = \\{[\\s\\S]*?'?${k}'?: '[^']{12,}'`, 'm').test(adminJs)), /data-act-gate-op="open">올리기\(무료 값으로\)<\/button>/.test(adminJs), /data-act-gate-op="hide">숨기기<\/button>/.test(adminJs)],
+      [[], true, true]);
+  }
+
+  /* ── 대외활동 유료 관문 ⑦ 워크플로 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 5-8) ──
+     두 유료 워크플로(card-read.yml · final-review.yml)에 활동 단계를 장학금 단계 뒤에 넣는다 — 단계마다 제 시한 · 로봇이 쓰는 활동 파일은 전부 저장 목록에 ·
+     활동 쪽 「유료 확인이 멈췄어요」 경보는 따로(여는 것·닫는 것 한 짝). 「유료 시험」(act-paid-probe.yml)은 사람이 눌러야만 돌고 저장하지 않는다 */
+  console.log('\n■ 대외활동 유료 관문 ⑦ 워크플로 — 활동 단계 · 저장 목록 · 멈춤 경보 짝 · 저장하지 않는 「유료 시험」');
+  {
+    const AC = await import(new URL('../collector/act-card.mjs', import.meta.url));
+    const F = AC.ACT_FILES || {};
+    const repoPath = (rel) => (rel.startsWith('../') ? rel.slice(3) : `collector/${rel}`);
+    const noComment = (wf) => wf.split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+    const wc = noComment(wfc), wr = noComment(wff);
+    /* 전부터 있던 것(리뷰 10차 둘레 · 11-26 로봇 커밋 「유료 최종 검토: 검토 6건 · 활동 글」 에서 찾음) — 두 로봇의 저장 커밋 글이 `grep … | tail -1 || echo '없음'` 꼴이라
+       대신 말(결과 갱신·없음)이 한 번도 안 나왔다(관 끝의 tail 이 늘 성공해 || 뒤가 안 돈다) · 활동 글이 없던 날 커밋 글이 「· 활동 글」 로 끊겼다 → 결과 파일이 없는 빈 폴더에서 그 줄을 셸로 실제로 돌려 잰다 */
+    {
+      const tmpd = fs.mkdtempSync(path.join(os.tmpdir(), 'cm-msg-'));
+      const msgOf = (wf) => {
+        const line = (wf.split('\n').find((l) => /^\s*git commit -m "유료/.test(l)) || '').trim();
+        return line ? spawnSync('bash', ['-c', line.replace(/^git commit -m /, 'printf %s ').replace(/\/tmp\//g, `${tmpd}/`)], { encoding: 'utf8' }).stdout : '(커밋 줄 없음)';
+      };
+      eq('⓪ 두 유료 로봇의 저장 커밋 글 — 결과 파일이 없으면 대신 말을 적는다(「· 활동 글」 로 끊기지 않는다 · 셸로 실제로 돌림)',
+        [msgOf(wfc), msgOf(wff)], ['유료 카드 읽기: 결과 갱신 · 첨부 판정 없음 · 활동 글 없음', '유료 최종 검토: 결과 갱신 · 활동 글 없음']);
+      fs.rmSync(tmpd, { recursive: true, force: true });
+    }
+    const probe = (() => { try { return noComment(src('.github/workflows/act-paid-probe.yml')); } catch { return ''; } })();
+    const actWrites = (robot) => [...robot.matchAll(/writeAtomic\('([^']+)'/g)].map((m) => repoPath(F[m[1]] || m[1]));
+    eq('① 로봇이 활동 목록에서 쓰는 파일은 전부 그 워크플로의 저장 목록(git add)에 있다 — 빠지면 돈 주고 쓴 카드·검토가 그 실행과 함께 사라진다 · 저장 못 한 날 남기는 장부 묶음에도 있다',
+      [actWrites(crSrc), actWrites(crSrc).filter((f) => !gitAdds(wc).includes(f)), actWrites(frSrc), actWrites(frSrc).filter((f) => !gitAdds(wr).includes(f)),
+        ['data/act-read.json', 'collector/act-read-ledger.json'].filter((f) => !new RegExp(`name: card-read-ledger[\\s\\S]*?\\n\\s+${f.replace(/[.\/]/g, '\\$&')}\\n`).test(wc)),
+        ['data/act-read.json', 'collector/act-final-review-ledger.json'].filter((f) => !new RegExp(`name: final-review-ledger[\\s\\S]*?\\n\\s+${f.replace(/[.\/]/g, '\\$&')}\\n`).test(wr))],
+      [['data/act-read.json', 'collector/act-read-ledger.json', 'collector/act-read-review.json', 'collector/act-role-ai.json'], [], ['data/act-read.json', 'collector/act-final-review.json', 'collector/act-final-review-ledger.json'], [], [], []]);
+    const stepById = (wf, id) => (wf.match(new RegExp(`\\n {6}- id: ${id}\\n[\\s\\S]*?(?=\\n {6}- |\\n*$)`)) || [''])[0];
+    const actC = stepById(wc, 'act'), actR = stepById(wr, 'act');
+    eq('② 활동 글 카드 쓰기 — 장학금 읽기 뒤 · 꼴 검사와 저장 앞에 돈다 · 제 시한(12분) · 일부 실패해도 읽은 것은 저장한다(continue-on-error) · 유료 스위치 환경 변수 · 장학금 한 건만 다시 읽는 실행(only)에서는 돌지 않는다',
+      [wc.indexOf('node collector/card-read.mjs --write') > 0 && wc.indexOf('node collector/card-read.mjs --activities --write') > wc.indexOf('node collector/card-read.mjs --write'),
+        wc.indexOf('node collector/card-read.mjs --activities --write') < wc.lastIndexOf('node collector/card-read.mjs --activities --check') && wc.lastIndexOf('node collector/card-read.mjs --activities --check') < wc.indexOf('git add data/card-read.json'),
+        /timeout-minutes: 12\n/.test(actC), /continue-on-error: true\n/.test(actC), /CARD_READ_ENABLE: '1'/.test(actC) && /ANTHROPIC_API_KEY: \$\{\{ secrets\.ANTHROPIC_API_KEY \}\}/.test(actC),
+        /if: \$\{\{ !inputs\.only \}\}\n/.test(actC), /set -o pipefail\n\s+node collector\/card-read\.mjs --activities --write \| tee \/tmp\/act-read\.txt/.test(actC)],
+      [true, true, true, true, true, true, true]);
+    eq('  활동 글 최종 검토 — 장학금 검토 뒤 · 꼴 검사와 저장 앞에 · 제 시한 · continue-on-error · 유료 스위치 환경 변수',
+      [wr.indexOf('node collector/final-review.mjs --activities --write') > wr.indexOf('node collector/final-review.mjs --write'), wr.indexOf('node collector/final-review.mjs --activities --write') < wr.lastIndexOf('node collector/card-read.mjs --activities --check')
+        && wr.lastIndexOf('node collector/card-read.mjs --activities --check') < wr.indexOf('git add data/card-read.json'),
+        /timeout-minutes: 12\n/.test(actR), /continue-on-error: true\n/.test(actR), /FINAL_REVIEW_ENABLE: '1'/.test(actR), /set -o pipefail\n\s+node collector\/final-review\.mjs --activities --write \| tee \/tmp\/act-final-review\.txt/.test(actR)],
+      [true, true, true, true, true, true]);
+    const stepSum = (wf) => [...wf.matchAll(/^ {8}timeout-minutes: (\d+)/gm)].reduce((a, m) => a + Number(m[1]), 0);
+    const jobLimit = (wf) => Number((wf.match(/^ {4}timeout-minutes: (\d+)/m) || [])[1] || 0);
+    eq('  작업 시한이 단계 시한의 합보다 길다(세 워크플로) — 활동 단계가 늘어난 만큼 작업 시한도 늘렸다',
+      [jobLimit(wc) > stepSum(wc), jobLimit(wr) > stepSum(wr), jobLimit(probe) > stepSum(probe), stepSum(wc) >= 70, stepSum(wr) >= 58], [true, true, true, true, true]);
+    eq('③ 활동 쪽 멈춤 경보는 장학금 것과 **다른 제목**으로 여는 것·닫는 것 한 짝이다(제목이 같아야 닫힌다 · 제목에 날짜 없음) · 세기는 `--activities --gate-alarm` · 장학금 경보 짝은 그대로 둘',
+      [(wc.match(/--title '🧾 대외활동 유료 확인이 멈췄어요'/g) || []).length, /--mode open --match exact --title '🧾 대외활동 유료 확인이 멈췄어요'/.test(wc), /--mode resolve --match exact --title '🧾 대외활동 유료 확인이 멈췄어요'/.test(wc),
+        /- id: actstall\n[\s\S]{0,220}run: node collector\/card-read\.mjs --activities --gate-alarm >> "\$GITHUB_OUTPUT"/.test(wc),
+        /if: always\(\) && steps\.actstall\.outputs\.count != '' && steps\.actstall\.outputs\.count != '0'/.test(wc), /if: always\(\) && steps\.actstall\.outputs\.count == '0'/.test(wc), (wc.match(/--title '🧾 유료 확인이 멈췄어요'/g) || []).length],
+      [2, true, true, true, true, true, 2]);
+    eq('④ 활동 단계의 실패도 알린다(실패 알림의 조건에 든다) · 실패가 남아 있으면 알림을 닫지 않는다 · 실행 요약에 활동 기록도 적는다(두 워크플로)',
+      [/if: failure\(\) \|\| cancelled\(\) \|\| steps\.read\.outcome == 'failure' \|\| steps\.role\.outcome == 'failure' \|\| steps\.act\.outcome == 'failure'/.test(wc), /if: success\(\) && steps\.read\.outcome == 'success' && steps\.role\.outcome == 'success' && steps\.act\.outcome != 'failure'/.test(wc),
+        /if: failure\(\) \|\| cancelled\(\) \|\| steps\.read\.outcome == 'failure' \|\| steps\.act\.outcome == 'failure'/.test(wr), /if: success\(\) && steps\.read\.outcome == 'success' && steps\.act\.outcome != 'failure'/.test(wr),
+        [wc, wr].map((w) => (w.match(/card-read\.mjs --activities --stats >> "\$GITHUB_STEP_SUMMARY"/g) || []).length)],
+      [true, true, true, true, [1, 1]]);
+    /* 최종 리뷰(로봇 I1 · 2026-11-26) — 결과 파일이 깨져 있으면 저장 앞 꼴 검사가 빨개 읽은 것을 저장하지 못하고, 다음 실행이 같은 글을 **또 산다**(사람이 고칠 때까지 하루 두세 번).
+       그래서 두 꼴 검사(장학금 · 활동)를 돈을 쓰기 **전** 사전 관문에도 둔다(한쪽 파일이 깨져도 저장이 통째로 막히므로 둘 다) — 뒤쪽 검사는 로봇이 쓴 결과를 재는 그대로 */
+    const preGate = (wf) => (wf.match(/- name: 사전 관문 \(가짜 응답 — 돈 0\)\n[\s\S]*?(?=\n {6}- )/) || [''])[0];
+    eq('⑥ 결과 파일 꼴 검사(장학금 · 활동)를 돈을 쓰기 전 사전 관문에서도 돈다 — 깨진 결과 파일이면 유료 단계 앞에서 멈춘다 · 뒤쪽 꼴 검사도 그대로(두 워크플로)',
+      [wc, wr].map((w) => [/\n\s+node collector\/card-read\.mjs --check\n/.test(preGate(w)), /\n\s+node collector\/card-read\.mjs --activities --check\n/.test(preGate(w)),
+        w.indexOf('- name: 사전 관문') > 0 && w.indexOf('- name: 사전 관문') < w.indexOf('- id: read'), (w.match(/node collector\/card-read\.mjs --activities --check/g) || []).length]),
+      [[true, true, true, 2], [true, true, true, 2]]);
+    /* ⑤ 유료 시험 */
+    eq('⑤ 「유료 시험」(act-paid-probe.yml) — 🔴 사람이 눌러야만 돈다(예약·push 없음) · 읽기 권한만 · 저장하지 않는다(git add·commit·push 없음) · 기본 브랜치에서만 · 작업 시한 · 입력은 env 로만 · 결과는 묶음으로(항상 올린다)',
+      [/^on:\n {2}workflow_dispatch:/m.test(probe) && !/^ {2}(?:push|schedule|workflow_run):/m.test(probe), /^permissions:\n {2}contents: read$/m.test(probe), /git (?:add|commit|push)/.test(probe),
+        /if: github\.ref_name == 'claude\/nice-heisenberg-WESq5'/.test(probe), /^ {4}timeout-minutes:\s*\d+/m.test(probe), /PROBE_IDS: \$\{\{ inputs\.ids \}\}/.test(probe) && !/run:[^\n]*\$\{\{\s*inputs\./.test(probe) && !/^\s{10,}.*\$\{\{\s*inputs\./m.test(probe),
+        /if: always\(\)\n\s+uses: actions\/upload-artifact@v\d+\n\s+with:\n\s+name: act-paid-probe/.test(probe), ['data/act-read.json', 'collector/act-read-ledger.json', 'collector/act-role-ai.json', 'collector/act-final-review.json', 'collector/act-text'].filter((f) => !probe.includes(`            ${f}\n`))],
+      [true, true, false, true, true, true, true, []]);
+    eq('  차례 — id 확인 → 스위치(이 실행 안에서만) → 글자 받기(지정한 글만) → 카드 쓰기 → 최종 검토 · 유료 열쇠는 유료 두 단계에만 · 두 로봇에 지정한 글만 넘긴다(--only) · 유료 단계가 실패하면 빨갛게 끝낸다',
+      [['IDS=$ids', 'activities.enabled', 'export ACT_TEXT_IDS="$IDS"', 'node collector/card-read.mjs --activities "--only=$IDS" --write', 'node collector/final-review.mjs --activities "--only=$IDS" --write'].map((x) => probe.indexOf(x)).every((v, i, a) => v > 0 && (i === 0 || v > a[i - 1])),
+        (probe.match(/ANTHROPIC_API_KEY: \$\{\{ secrets\.ANTHROPIC_API_KEY \}\}/g) || []).length, /CARD_READ_ENABLE: '1'/.test(stepById(probe, 'card')), /FINAL_REVIEW_ENABLE: '1'/.test(stepById(probe, 'review')),
+        /if: steps\.card\.outcome == 'failure' \|\| steps\.review\.outcome == 'failure'\n[\s\S]{0,80}run: exit 1/.test(probe)],
+      [true, 2, true, true, true]);
+    /* 최종 리뷰(로봇 I4 · 2026-11-26) — 글자 받기에 한 실행의 글 수·시간을 주지 않으면 받기 로봇의 기본값(글 15건 · 80초)에서 멈춰, 설계 8절의 시험(20건쯤)에서 상당수가 「원문 없음」으로 나온다.
+       또 시험은 장부를 저장하지 않아 같은 id 로 다시 돌리면 그 글을 다시 산다 — 입력 안내가 그 둘(한 번에 몇 건 · 되풀이 금지)을 말한다 */
+    {
+      const txtStep = (probe.match(/- name: 원문 글자 받기 \(무료\)\n[\s\S]*?(?=\n {6}- )/) || [''])[0];
+      const num = (k) => Number((txtStep.match(new RegExp(`${k}: '(\\d+)'`)) || [])[1] || 0);
+      const stepMin = Number((txtStep.match(/timeout-minutes: (\d+)/) || [])[1] || 0);
+      const ocrSec = Number((txtStep.match(/paddle-ocr\.py collector\/act-files --budget-sec=(\d+)/) || [])[1] || 0);
+      const desc = ((src('.github/workflows/act-paid-probe.yml').match(/ids:\n\s+description: '([^']*)'/) || [])[1]) || '';
+      eq('  ⑦ 시험의 글자 받기는 한 실행의 글 수·시간을 준다(받기 로봇의 기본값 15건·80초에서 멈추지 않게) · 받기 시간 + 그림 글자 읽기 시간이 그 단계 시한 안이다 · 입력 안내가 한 번에 몇 건인지와 「같은 id 를 다시 돌리면 다시 산다」를 말한다',
+        [num('ACT_DOCS_POSTS') >= 20, num('ACT_DOCS_BUDGET_MS') > 80000, num('ACT_DOCS_BUDGET_MS') / 1000 + ocrSec + 120 <= stepMin * 60, /한 번에 \d+건/.test(desc), /다시 산다/.test(desc)],
+        [true, true, true, true, true]);
+    }
+    /* 최종 리뷰(로봇 A M8 · 2026-11-26) — 예약 워크플로는 돈을 쓰기 전에 가짜 응답으로 관문을 돈다. 시험은 그 단계 없이 바로 돈을 썼다(스위치·상한·같은 원문 다시 안 읽기가 무력해져도 모른다) */
+    {
+      const preP = (probe.match(/- name: 사전 관문 \(가짜 응답 — 돈 0\)\n[\s\S]*?(?=\n {6}- )/) || [''])[0];
+      /* 리뷰 3차 — 사전 관문이 「원문 글자 받기」 뒤에 있어, 관문이 빨개도 지정한 글의 사이트는 이미 두드린 뒤였다 → 스위치를 켠 바로 뒤(스위치가 켜진 상태로 잰다) · 받기 앞 */
+      const at = (s) => probe.indexOf(s);
+      eq('  ⑧ 시험도 돈을 쓰기 전에 사전 관문(가짜 응답 — 돈 0)을 돈다 — 규칙 관문 · 데이터 감사 · 결과 파일 꼴 둘 · pipefail · 🔴 스위치를 켠 뒤·사이트를 두드리기(글자 받기) 전 · 첫 유료 단계 앞 · 제 시한',
+        [/set -o pipefail\n\s+node verify\/test-collector\.mjs \| tail -40/.test(preP), /node verify\/audit-data\.js/.test(preP), /node collector\/card-read\.mjs --check\n/.test(preP), /node collector\/card-read\.mjs --activities --check/.test(preP),
+          at('- name: 활동 스위치 켜기') > 0 && at('- name: 활동 스위치 켜기') < at('- name: 사전 관문') && at('- name: 사전 관문') < at('- name: 원문 글자 받기') && at('- name: 사전 관문') < at('- id: card'), /timeout-minutes: \d+/.test(preP)],
+        [true, true, true, true, true, true]);
+    }
+    /* 셸을 실제로 돌려 본다 — id 확인과 스위치 켜기(가짜 저장소 폴더에서) */
+    {
+      const runOf = (name) => { const m = probe.match(new RegExp(`- name: ${name}\\n(?:\\s+[a-z-]+: .*\\n)*\\s+run: \\|\\n((?: {10}.*\\n?|\\n)+)`)); return m ? m[1].split('\n').map((l) => l.replace(/^ {10}/, '')).join('\n') : 'exit 97'; };
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-act-probe-'));
+      try {
+        fs.mkdirSync(path.join(dir, 'collector'), { recursive: true });
+        const sh = (script, env = {}) => { const envFile = path.join(dir, 'gh-env.txt'); fs.writeFileSync(envFile, ''); const r = spawnSync('bash', ['-e', '-c', script], { cwd: dir, encoding: 'utf8', env: { PATH: process.env.PATH, HOME: process.env.HOME || '', GITHUB_ENV: envFile, ...env } }); return { status: r.status, out: `${r.stdout || ''}${r.stderr || ''}`, env: readText(envFile) }; };
+        const idStep = runOf('시험할 글 id 확인');
+        eq('  셸 — id 가 비었거나(빈칸뿐이어도) 꼴이 틀리면(명령 글자·빈 조각) 멈추고 아무것도 넘기지 않는다 · 맞으면 빈칸을 뗀 id 목록을 다음 단계로 넘긴다',
+          [sh(idStep, { PROBE_IDS: '' }), sh(idStep, { PROBE_IDS: '   ' }), sh(idStep, { PROBE_IDS: 'act-1;rm -rf /' }), sh(idStep, { PROBE_IDS: 'act-1,,act-2' }), sh(idStep, { PROBE_IDS: '$(whoami)' })].map((r) => [r.status !== 0, r.env])
+            .concat([sh(idStep, { PROBE_IDS: ' act-15a4xen, api-youth-12 ' })].map((r) => [r.status, r.env.trim()]))
+            .concat([[/시험할 활동 글 id 가 없습니다/.test(sh(idStep, { PROBE_IDS: '' }).out), /id 꼴이 아닙니다/.test(sh(idStep, { PROBE_IDS: 'a;b' }).out)]]),   // 까닭을 말하고 멈춘다
+          [[true, ''], [true, ''], [true, ''], [true, ''], [true, ''], [0, 'IDS=act-15a4xen,api-youth-12'], [true, true]]);
+        const cfgC = { enabled: true, maxPerRun: 20, activities: { enabled: false, maxPerRun: 20, maxUsdPerRun: 3 }, _무엇인가: '표본' }, cfgF = { enabled: false, maxPerRun: 15 };
+        fs.writeFileSync(path.join(dir, 'collector/card-read-config.json'), `${JSON.stringify(cfgC, null, 1)}\n`); fs.writeFileSync(path.join(dir, 'collector/final-review-config.json'), `${JSON.stringify(cfgF, null, 1)}\n`);
+        const sw = sh(runOf('활동 스위치 켜기 \\(이 실행 안에서만\\)'));
+        const c2 = JSON.parse(readText(path.join(dir, 'collector/card-read-config.json'))), f2 = JSON.parse(readText(path.join(dir, 'collector/final-review-config.json')));
+        eq('  셸 — 스위치 켜기는 두 설정 파일의 activities.enabled 만 켠다: 위쪽 enabled(유료 전체 스위치)는 그대로(꺼져 있으면 시험도 부르지 않는다) · 상한·다른 칸도 그대로 · 활동 칸이 없던 파일에는 칸을 만든다',
+          [sw.status, c2.activities, c2.enabled, c2.maxPerRun, c2._무엇인가, f2.enabled, f2.activities, AC.actGateOn(c2), AC.actGateOn(f2)],
+          [0, { enabled: true, maxPerRun: 20, maxUsdPerRun: 3 }, true, 20, '표본', false, { enabled: true }, true, false]);
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
+    eq('  글자 받기 — 시험이 글을 지정하면(ACT_TEXT_IDS) **그 글만** 받는다(다른 글의 사이트를 두드리지 않는다) · 있던 받기 조건 줄은 그대로',
+      [/if \(!forText\) \{\s*\n\s*if \(TEXT_IDS\.size\) continue;/.test(src('collector/activity-docs.mjs')), /if \(!\(needsElig\(n\) \|\| \(!BROWSER && staleDocs\(n\)\)\) \|\| !dueFree\(ledger\[n\.url\], today\)\) continue;/.test(src('collector/activity-docs.mjs'))], [true, true]);
+  }
 
   /* ── 유료 카드 읽기 (4번 · 2026-11-15 개발자 지시 · 11-21 개정) — AI 하나가 공고를 통째로 읽어 카드 칸을 쓰고 첨부를 가른다. 로봇은 꼴만 다듬어 그대로 싣는다 ── */
   console.log('\n■ 유료 카드 읽기 — AI 하나가 쓴 카드를 그대로 싣는다 · 첨부 구분 · 스위치 (2026-11-15 · 11-21 기계 검사 없음)');
@@ -17071,7 +19103,9 @@ module.exports = class Anthropic {
     eq('  🔴 조회수만 바뀐 원문은 같은 원문이다(다시 읽히지 않는다 — 본문을 다시 받을 때마다 숫자만 바뀐다 · 나흘에 839건 중 27건) · 내용의 숫자가 바뀌면 다른 원문',
       [CR.sourceHash('작성일\n2026.10.26\n조회수\n235\n평점 3.0 이상') === CR.sourceHash('작성일\n2026.10.26\n조회수\n236\n평점 3.0 이상'), CR.sourceHash('2026-09-07 조회수 307\n작성자') === CR.sourceHash('2026-09-07 조회수 1,312\n작성자'),
         CR.sourceHash('조회수\n235\n평점 3.0 이상') === CR.sourceHash('조회수\n235\n평점 3.5 이상'), CR.sourceHash('조회수\n235\n2026.11.23') === CR.sourceHash('조회수\n235\n2026.11.30')], [true, true, false, false]);
-    eq('  지시문이 바뀌면 원문이 같아도 해시가 달라진다(다시 읽는다) · 같은 원문은 같은 해시', [CR.sourceHash('가') === CR.sourceHash('가'), CR.sourceHash('가') === CR.sourceHash('나'), /update\(SYSTEM\)/.test(crSrc)], [true, false, true]);
+    eq('  지시문이 바뀌면 원문이 같아도 해시가 달라진다(다시 읽는다) · 같은 원문은 같은 해시', [CR.sourceHash('가') === CR.sourceHash('가'), CR.sourceHash('가') === CR.sourceHash('나'),
+      /* 지시문을 인자로 받는다(2026-11-25 · 활동 목록은 제 지시문으로 센다) — 안 주면 장학금 지시문 · 지시문이 한 글자만 달라도 다른 해시(글자 맞추기가 아니라 실제 값으로 잰다) */
+      CR.sourceHash('가') === CR.sourceHash('가', CR.SYSTEM) && CR.sourceHash('가', `${CR.SYSTEM} `) !== CR.sourceHash('가') && /update\(system\)/.test(crSrc) && /sourceHash = \(text, system = SYSTEM\)/.test(crSrc)], [true, false, true]);
     eq('  🔴 내려갔는지는 유료가 읽은 마감으로 잰다 — 무료 길 마감(접수 시작일)이 지났어도 바로잡은 마감 전이면 내려간 것이 아니다',
       [CR.closedNow({ id: 'q', deadline: '2026-11-18', listedAt: '2026-11-10' }, { deadline: { date: '2026-11-26', quote: 'x' } }, '2026-11-19'), CR.closedNow({ id: 'q', deadline: '2026-11-18', listedAt: '2026-11-10' }, null, '2026-11-19')], [false, true]);
     eq('  결과 파일 꼴 검사 — 줄 칸은 글자 배열 또는 null(옛 두 읽기에서 갈려 안 실은 칸) · 마감은 날짜 · 금액은 0 이상의 정수',
@@ -17294,7 +19328,7 @@ module.exports = class Anthropic {
       [JSON.stringify(CR.SCHEMA.properties.eligibility.items.required), CR.SCHEMA.properties.attachments.items.properties.role.enum, CR.SYSTEM.includes(CR.CARD_RULES) && FR.SYSTEM.includes(CR.CARD_RULES), CR.CARD_RULES.includes(CR.ATTACH_RULES),
         FR.SCHEMA.required.filter((k) => !CR.SCHEMA.required.includes(k)), FR.SCHEMA.properties.pdfs.items.properties.verdict.enum,
         [CR.SCHEMA, FR.SCHEMA].flatMap((s) => objs(s)).every((o) => o.additionalProperties === false && o.required.every((k) => k in o.properties))],
-      ['["text","quote"]', ['content', 'form', 'mixed', 'other'], true, true, ['pdfs', 'summary'], ['ok', 'broken', 'wrong', 'empty'], true]);
+      ['["text","quote"]', ['content', 'form', 'mixed', 'other'], true, true, ['pdfs', 'summary', 'extras'], ['ok', 'broken', 'wrong', 'empty'], true]);   // asks·aiDoc — 6-2(2026-11-30)
 
     /* ③ 사람에게 넘길 숨김분(gateHeldOf) · 유료가 멈춘 숨김분(gateStalled) — 표본 */
     {
@@ -17373,6 +19407,46 @@ module.exports = class Anthropic {
         [0, true, true, true, true, true, true]);
       eq('  유료 SDK 는 끝까지 한 번도 불리지 않았다', sb.exists('sdk-called.txt'), false);
     } finally { sb.done(); }
+    /* ⑤ 대학원생만 받는 숨김 등록분 (2026-11-25 개발자 결정 · 화면 점검 — 상명대 「두레장학생 모집(학술정보관)」: 제목에 '대학원'이 없어 자동 등록을 지나갔고 카드를 읽고서야 드러났다).
+       학생 화면에 올리지 않고 사람에게 넘긴다(gateHeld 'grad-only') · 이미 올라간 것도 내린다(소급) · 관리자가 직접 등록한 공고(paidRead)·학부를 함께 받는 공고는 그대로 */
+    {
+      const PRg = createRequire(import.meta.url)('../parse-requirements.js');
+      const G = (e) => CR.gradOnlyCard(e, PRg);
+      eq('⑤ 대학원생 전용 판정 — 자격 줄이 대학원생을 대상으로 말하고 학부를 말하는 줄이 없을 때만 · 학부와 나란히 받는 공고 · 대학원이 안내 줄에만 나오는 공고 · 제목이 학부생 대상인 공고 · 자격 줄이 빈 카드는 아니다',
+        [G({ title: '두레장학생 모집(학술정보관)', eligibility: ['본교 대학원 재학생(27. 2월 및 2027-1학기 기준)'] }), G({ eligibility: ['학부 및 대학원 재학생'] }),
+          G({ eligibility: ['2027학년도 1학기 교내장학금을 받고자 하는 등록대상자'], apply: ['대학원 신입생은 장학선정신청서를 작성해 학과(부) 사무실로 제출합니다'] }),
+          G({ title: '해외수학장학금 신청 안내(학부생 대상)', eligibility: ['대학원 재학생'] }), G({ eligibility: [] }), G(null)],
+        [true, false, false, false, false, false]);
+      eq('  🔴 대조군(리뷰): 반대말(「대학원 재학생은 지원 불가」) · 학부·대학원을 줄을 나눠 함께 받는 공고는 대학원생 전용이 아니다 — 앱의 학위 판정(parseDegree)과 같은 잣대',
+        [G({ eligibility: ['본교 재학생 중 직전학기 평점 3.0 이상인 자', '대학원 재학생은 지원 불가'] }), G({ eligibility: ['재학생은 직전학기 12학점 이상 이수', '대학원 재학생은 직전학기 6학점 이상 이수'] }),
+          G({ eligibility: ['2~4학년 재학생', '석사과정 1~2학기 재학생'] }), G({ eligibility: ['본교 대학원 석사과정 재학생', '직전학기 평점 3.5 이상'] })],
+        [false, false, false, true]);
+      const gradCard = { ...good, eligibility: [L('본교 대학원 재학생', '가. 직전학기 평점평균 3.0 이상인 자로,')] };
+      const reg5 = [mk('q-grad', 1, { paidGate: plus(-1) }), mk('q-man', 2, { paidRead: plus(-1) }), mk('q-ok', 4, { paidGate: plus(-1) }), mk('q-was', 5, { paidGate: plus(-2) })];
+      const sb5 = paidBox('hdj-paid-grad-');
+      try {
+        sb5.write('data/registered.json', { items: reg5 });
+        sb5.write('collector/extracted/notices-text.json', [1, 2, 4, 5].map((n, i) => ({ title: reg5[i].name, school: '시험대학교', url: reg5[i].sourceUrl, text: body(n) })));
+        sb5.write('fake.json', { 'q-grad': gradCard, 'q-man': gradCard, 'q-ok': good, 'q-was': good });
+        const r5 = sb5.run('collector/card-read.mjs', ['--write'], { ...NOENV, CARD_READ_FAKE: sb5.abs('fake.json') }, 30000), d5 = sb5.json('data/card-read.json') || {}, l5 = sb5.json('collector/card-read-ledger.json') || {};
+        eq('  🔴 진짜 로봇 — 대학원생 전용 숨김분(q-grad)은 결과에 싣지 않고 사람에게 넘긴다(grad-only · 관리자용 파일에도) · 직접 등록분(q-man)과 학부 공고(q-ok·q-was)는 실린다',
+          [r5.status, Object.keys(d5.items || {}).sort(), d5.gateHeld, !!(l5['q-grad'] || {}).gradOnly, (l5['q-grad'] || {}).done, (sb5.json('collector/card-read-review.json') || {}).gateHeld],
+          [0, ['q-man', 'q-ok', 'q-was'], { 'q-grad': 'grad-only' }, true, true, { 'q-grad': 'grad-only' }]);
+        if (r5.status !== 0) console.log(r5.out.slice(-600));
+        /* 소급 — 이미 올라가 있던 카드가 대학원생 전용으로 고쳐졌다(6번이 고친 경우와 같은 꼴) · 유료 스위치가 꺼진 실행에서도 내린다 */
+        sb5.write('data/card-read.json', { ...d5, items: { ...d5.items, 'q-was': { ...d5.items['q-was'], eligibility: ['본교 대학원 재학생'] } } });
+        const r6 = sb5.run('collector/card-read.mjs', ['--write'], NOENV, 30000), d6 = sb5.json('data/card-read.json') || {};
+        eq('  🔴 소급 — 이미 올라간 공고의 카드가 대학원생 전용이면 내리고 사람에게 넘긴다(스위치가 꺼진 실행에서도 · 돈 0) · 앱은 넘긴 숨김분을 안 보인다(paidGateOpen)',
+          [r6.status, Object.keys(d6.items || {}).sort(), d6.gateHeld, ME.paidGateOpen(reg5[3], d6, plus(30)), ME.paidGateOpen(reg5[2], d6, plus(0))],
+          [0, ['q-man', 'q-ok'], { 'q-grad': 'grad-only', 'q-was': 'grad-only' }, false, true]);
+        const r7 = sb5.run('collector/card-read.mjs', ['--write'], { ...NOENV, CARD_READ_FAKE: sb5.abs('fake.json') }, 30000);
+        const rc7 = sb5.run('collector/card-read.mjs', ['--recheck', '--write'], NOENV, 30000), d7 = sb5.json('data/card-read.json') || {};
+        eq('  🔴 내린 공고를 다시 사지 않는다(다음 실행의 대상이 아니다 — 같은 원문) · --recheck 도 되살리지 않는다(표시가 그대로)',
+          [r7.status, /✓ q-grad|✓ q-was/.test(r7.out), rc7.status, Object.keys(d7.items || {}).sort(), d7.gateHeld],
+          [0, false, 0, ['q-man', 'q-ok'], { 'q-grad': 'grad-only', 'q-was': 'grad-only' }]);
+      } finally { sb5.done(); }
+      eq('  관리자 화면이 그 까닭을 사람 말로 적는다(GATE_WHY grad-only)', /'grad-only': '[^']*대학원생만 받는 공고/.test(readText(new URL('../_admin/admin.js', import.meta.url))), true);
+    }
 
     /* ④-2 관리자 cardLine 을 진짜 자식 프로세스로 — 살리기·고쳐서 싣기·버리기 · 막는 것들 (옛 두 읽기의 잡힌 줄을 사람이 정한다 · 리뷰 11-20: 시험이 없었다) */
     {
@@ -17464,7 +19538,10 @@ module.exports = class Anthropic {
     const H = (o = {}) => FR.reviewHash(o.source ?? '원문', o.entry ?? entry, o.roles4 ?? roles4, o.pdfs ?? copies);
     eq('③ 다시 보지 않게(reviewHash) — 같은 원문·카드·4번의 구분·사본이면 같은 해시 · 검토 도장(reviewedAt)만 다르면 같다 · 카드 줄 · 원문 · 4번이 정한 갈래(나 그 파일의 바이트) · 사본의 크기(다시 변환됨) · 사본이 새로 생김 — 어느 하나라도 바뀌면 다시 본다 · 지시문이 바뀌어도',
       [H() === H(), H({ entry: { ...entry, reviewedAt: '2026-11-21' } }) === H(), H({ entry: { ...entry, eligibility: ['다문화가정의 자녀인 학부 재학생'] } }) === H(), H({ source: '바뀐 원문' }) === H(),
-        H({ roles4: [roles4[0], { ...roles4[1], role: 'form' }] }) === H(), H({ roles4: [roles4[0], { ...roles4[1], hash: 'b9' }] }) === H(), H({ pdfs: copies.map((p, i) => (i ? p : { ...p, bytes: 1001 })) }) === H(), H({ pdfs: copies.slice(1) }) === H(), /update\(SYSTEM\)/.test(frSrc)],
+        H({ roles4: [roles4[0], { ...roles4[1], role: 'form' }] }) === H(), H({ roles4: [roles4[0], { ...roles4[1], hash: 'b9' }] }) === H(), H({ pdfs: copies.map((p, i) => (i ? p : { ...p, bytes: 1001 })) }) === H(), H({ pdfs: copies.slice(1) }) === H(),
+        /* 지시문을 인자로 받는다(활동 목록은 제 지시문으로 센다) — 안 주면 장학금 지시문 · 한 글자만 달라도 다른 해시 */
+        /update\(system\)/.test(frSrc) && /export function reviewHash\(source, entry, roles4, pdfs, system = SYSTEM, cardSystem\)/.test(frSrc)
+          && FR.reviewHash('원문', { hash: 'h' }, [], []) === FR.reviewHash('원문', { hash: 'h' }, [], [], FR.SYSTEM) && FR.reviewHash('원문', { hash: 'h' }, [], [], `${FR.SYSTEM} `) !== FR.reviewHash('원문', { hash: 'h' }, [], [])],
       [true, true, false, false, false, false, false, false, true]);
     const before = { title: '옛 제목', host: '재단', eligibility: ['가  나', '다'], excludes: null, priority: [], amount: [], apply: [], documents: ['신청서 1부'], notes: [], deadline: { date: '2026-11-10', quote: 'x' } };
     const after = { title: '옛  제목', host: '시험재단', eligibility: ['가 나', '라'], excludes: ['휴학생'], priority: [], amount: [], apply: [], documents: ['신청서 1부'], notes: [], deadline: { date: '2026-11-26', quote: 'y' } };
@@ -17567,7 +19644,7 @@ module.exports = class Anthropic {
     /* ⑧ 로봇·워크플로의 글자 */
     eq('⑧ 최종 검토 로봇 — 스위치 둘(설정 파일 enabled 는 참·거짓 하나 — 켜고 끄는 것은 개발자 지시) · registered.json 에 쓰지 않는다(data/ 에서 쓰는 것은 카드 파일 하나) · 유료 호출은 한 공고에 한 번 · 건마다 저장 · 연달아 실패하면 멈춘다 · 워크플로가 유료 단계에 스위치를 준다(pipefail)',
       [/cfg\.enabled === true && process\.env\.FINAL_REVIEW_ENABLE === '1'/.test(frSrc), typeof JSON.parse(src('collector/final-review-config.json')).enabled,
-        /writeFileSync\([^)]*registered/.test(frSrc) || /writeAtomic\('\.\.\/data\/(?!card-read\.json)/.test(frSrc), (frSrc.match(/await ask\(/g) || []).length, /save\(\);   \/\/ 건마다 저장/.test(frSrc), /if \(streak >= 3\)/.test(frSrc),
+        /writeFileSync\([^)]*registered/.test(frSrc) || /writeAtomic\('\.\.\/data\/(?!card-read\.json)/.test(frSrc), /* 유료 호출 자리는 하나 — askWithFallback 안의 ask(client, …) (2026-12-01: 형식 거절(400 · 돈 안 나감) 때만 물러선 꼴로 한 번 더 묻는다) */ /* 🔴 유료 호출 자리를 글자 수로 못 박는다(리뷰 12-01) — `ask(client` 는 정의 1 + 호출 1 = 2 · 물러서기 안의 `askFn(` 은 주석 1 + 큰 꼴 1 + 물러선 꼴 1 = 3 · 새 호출 자리를 더하면 여기서 걸린다 */ ((frSrc.match(/ask\(client/g) || []).length === 2 && (frSrc.match(/askFn\(/g) || []).length === 3 && (frSrc.match(/await ask\(/g) || []).length === 0 ? 1 : 0), /save\(\);   \/\/ 건마다 저장/.test(frSrc), /if \(streak >= 3\)/.test(frSrc),
         /FINAL_REVIEW_ENABLE: '1'/.test(wff) && /set -o pipefail\n\s+node collector\/final-review\.mjs --write/.test(wff)], [true, 'boolean', false, 1, true, true, true]);
     const nameOf = (f) => (src(`.github/workflows/${f}`).match(/^name: (.+)$/m) || [])[1];
     const after2 = [...(((wff.match(/workflow_run:\n\s+workflows: \[([^\]]+)\]/) || [])[1]) || '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
@@ -17653,6 +19730,599 @@ module.exports = class Anthropic {
     } finally { sb.done(); }
   }
 
+  /* ── 5번 연결 (2026-11-21 개발자 지시) — 변환 로봇 셋(양식 PDF · 공고문 PDF · 서식 쪽 떼기)이 AI 의 첨부 구분과 사본 판정을 쓴다 ──
+     *"3번에서 받은 첨부파일 중에서 내용 문서랑 신청 양식을 미리 1차로 구분해놓고(지능이 있는 ai 가) if 한 문서에 신청양식이랑 내용문서가 동시에 들어있는 경우 -> 분리해서 2개의 pdf 로"* ·
+     *"(첨부 구분은) 기계검사가 아니라 지능이 있는 ai 가 해야해"* · *"문서 문제도 그냥 너가 잡아서 올바른 버전으로 수정해서 푸쉬하면 안되나 앱에"*
+     재는 것 셋: ① AI 의 답이 있는 첨부는 그 답이 갈래다(답이 없는 옛 공고는 예전 그대로) ② 6번이 ok 가 아니라고 본 사본은 앱에서 내려가고 다시 올라오지 않는다
+                ③ 한 파일에 공고문과 신청 양식이 함께 든 문서는 PDF 둘(서식 쪽 · 읽는 글 쪽)이 된다.
+     🔴 변환기(LibreOffice)·쪽 도구(poppler)가 없는 곳에서도 돈다 — 순수 함수 · 가짜 변환기 · 넘겨주는 가짜 쪽 찾기로 잰다 · 돈 0(가짜 응답 · 가짜 유료 SDK) */
+  console.log('\n■ 5번 연결 — 변환 로봇이 AI 의 구분·판정을 쓴다 (2026-11-21)');
+  {
+    process.env.FORM_PDF_AS_LIB = '1'; process.env.DOC_PDF_AS_LIB = '1'; process.env.FORM_PAGES_AS_LIB = '1';   // 세 로봇은 이 표시가 없으면 불러오는 순간 본편이 돈다
+    const FPD = await import(new URL('../collector/form-pdf.mjs', import.meta.url));
+    const DPD = await import(new URL('../collector/doc-pdf.mjs', import.meta.url));
+    const FPG = await import(new URL('../collector/form-pages.mjs', import.meta.url));
+    const PV = await import(new URL('../collector/pdf-verdicts.mjs', import.meta.url));
+    const fpdSrc = src('collector/form-pdf.mjs'), dpdSrc = src('collector/doc-pdf.mjs'), fpgSrc = src('collector/form-pages.mjs'), pvSrc = src('collector/pdf-verdicts.mjs');
+    const T = plus(0), LATER = plus(30), DAY = plus(-1), quiet = () => {};
+    /* 글자 표식(docRole)으로는 서식인 글 · 공고문인 글 — AI 의 답이 그것과 다를 때 누가 이기는지를 잰다 */
+    const FORM_T = '장학금 신청서\n성 명\n학 번\n학 과\n연락처\n위와 같이 장학금을 신청합니다.\n2026년   월   일\n신청인            (서명 또는 인)\n○○장학재단 이사장 귀하';
+    const NOTE_T = '2026학년도 2학기 장학생 선발 안내\n다음과 같이 선발하오니 많은 신청 바랍니다.\n1. 신청자격 : 2026학년도 2학기 재학생\n2. 신청기간 : 2026. 11. 23. ~ 2026. 12. 4.\n3. 제출서류 : 신청서 1부\n4. 선발인원 : 10명\n5. 문의 : 장학팀';
+    /* 가짜 변환기 — soffice 처럼 --outdir 에 <이름>.pdf 를 둔다(진짜 LibreOffice 없이 변환 길을 잰다 · 「신청서 원본 → PDF」 절과 같은 꼴) */
+    const fakeSoffice = (box) => {
+      box.write('fake-soffice.sh', '#!/bin/sh\nout=""; while [ $# -gt 1 ]; do [ "$1" = "--outdir" ] && out="$2"; shift; done\nsrc="$1"; base=$(basename "$src"); '
+        + 'printf \'%s\' \'%PDF-1.4 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj 2 0 obj << /Type /Pages /Count 1 /Kids [3 0 R] >> endobj 3 0 obj << /Type /Page >> endobj %%EOF\' > "$out/${base%.*}.pdf"\n');
+      fs.chmodSync(box.abs('fake-soffice.sh'), 0o755);
+      return box.abs('fake-soffice.sh');
+    };
+
+    /* ① 판정기(attachment-text attachDecision) — AI 의 답이 갈래다 */
+    const dec = (...a) => { const d = AT.attachDecision(...a); return [d.form, d.notice, d.role, d.by]; };
+    eq('① 🔴 AI 가 답한 첨부는 그 답이 갈래다(attachDecision 다섯째 인자) — 글자 표식·유료 첨부 판정·이름 규칙이 뒤집지 않는다: 이름도 글자도 신청서인 파일을 AI 가 내용 문서라 하면 신청서가 아니고 · 이름도 글자도 공고문인 파일을 AI 가 신청 양식이라 하면 신청서다 · 이름이 신청서가 아닌 파일의 이 공고 문서 아님(other)은 어느 쪽도 아니다(글자 표식이 서식이어도) · 유료 첨부 판정이 신청서라 해도 AI 의 답이 이긴다',
+      [[AT.docRole(FORM_T), AT.docRole(NOTE_T)], dec('2026 특별장학금 신청서.hwp', FORM_T, true, null, 'notice'), dec('2026 장학생 선발 공고.hwp', NOTE_T, false, null, 'form'),
+        dec('붙임1.hwp', FORM_T, false, null, 'other'), dec('붙임1.pdf', '', false, 'form', 'notice')],
+      [['form', 'notice'], [false, true, 'notice', 'ai'], [true, false, 'form', 'ai'], [false, false, 'other', 'ai'], [false, true, 'notice', 'ai']]);
+    eq('  🔴 이름이 신청서인 파일의 other 는 답이 없는 것으로 본다(리뷰 2026-11-23) — other 는 「뽑은 글자가 깨졌거나 비었다」는 말이기도 하다(글자에 대한 말이지 파일에 대한 말이 아니다): 신청서 칸을 빼앗지 않고 예전 길이 정한다 — 글자 표식이 서식이면 서식 · 글자가 없으면 이름 규칙 · 글자로 못 가르면 유료 첨부 판정 · 그 셋의 결과가 AI 의 답이 없을 때와 한 글자도 같다',
+      [dec('2026 특별장학금 신청서.hwp', FORM_T, true, null, 'other'), dec('2026 장학금 신청서.hwp', '', true, null, 'other'), dec('장학금 신청서.pdf', '', true, 'notice', 'other'),
+        [['2026 특별장학금 신청서.hwp', FORM_T, true, null], ['2026 장학금 신청서.hwp', '', true, null], ['장학금 신청서.pdf', '', true, 'notice']].every((a) => JSON.stringify(AT.attachDecision(...a, 'other')) === JSON.stringify(AT.attachDecision(...a)))],
+      [[true, false, 'form', 'content'], [true, false, null, 'name'], [false, true, 'notice', 'paid'], true]);
+    eq('  🔴 붙은 문서(AI: mixed)의 행선지는 글자 표식으로 가른 붙은 문서와 같다 — 카드는 늘 읽고 · 신청서 칸에는 **이름이 신청서일 때** 통째로 선다(쪽을 못 떼거나 뗀 사본이 내려가도 신청서 칸을 잃지 않는다) · 이름이 신청서가 아니면 서지 않는다(읽는 글 쪽·서식 쪽을 따로 낸다) · 이름이 남이 쓰는 서식(추천서)이면 서지 않는다',
+      [dec('2026 특별장학금 신청서.hwp', FORM_T, true, null, 'mixed'), dec('2026 특별장학금 신청서.hwp', `${NOTE_T}\n${FORM_T}`, true).slice(0, 3), dec('2026 장학생 선발 공고.hwp', NOTE_T, false, null, 'mixed'), dec('붙임1.hwp', FORM_T, false, null, 'mixed'),
+        dec('장학생 추천서 양식.hwp', FORM_T, true, null, 'mixed')],
+      [[true, true, 'mixed', 'ai'], [true, true, 'mixed'], [false, true, 'mixed', 'ai'], [false, true, 'mixed', 'ai'], [false, true, 'mixed', 'ai']]);
+    eq('  이름으로 갈래를 바꾸던 두 줄도 AI 의 답에는 안 걸린다 — 이름이 공고문인 서식(글자 표식만이면 「붙은 문서」로 바뀐다)을 AI 가 신청 양식이라 하면 신청서 · 이름이 신청서인 공고문(글자 표식만이면 「붙은 문서」)을 AI 가 내용 문서라 하면 내용 문서 · 남이 쓰는 서식(추천서)을 이름으로 거르던 것도 AI 의 몫이다 — 지시문이 그런 파일을 content 로 답하게 한다(form 은 학생이 직접 채워 내는 서식만)',
+      [dec('2026 장학생 선발 공고문(발췌본).hwpx', FORM_T, false), dec('2026 장학생 선발 공고문(발췌본).hwpx', FORM_T, false, null, 'form'),
+        dec('장학금 신청서.hwp', `${NOTE_T}\n귀하`, true), dec('장학금 신청서.hwp', `${NOTE_T}\n귀하`, true, null, 'notice'),
+        dec('교수 추천서.hwp', FORM_T, false), dec('교수 추천서.hwp', FORM_T, false, null, 'form'),
+        CR.ATTACH_RULES.includes('form — 학생이 직접 채워서 내는 서식만 든 파일(신청서·지원서·자기소개서·학업계획서·서약서·개인정보 동의서).'),
+        CR.ATTACH_RULES.includes('교수·기관이 써 주는 서식(추천서·확인서)만 든 파일은 form 이 아니라 content 입니다(학생이 채우는 것이 아닙니다).'),
+        CR.ATTACH_RULES.includes('mixed — 한 파일 안에 읽는 글(공고문)과 학생이 채워 내는 서식이 **둘 다** 있다.'), /추천서 양식\)/.test(CR.ATTACH_RULES)],
+      [[false, true, 'mixed', 'content'], [true, false, 'form', 'ai'], [true, true, 'mixed', 'content'], [false, true, 'notice', 'ai'], [false, false, 'form', 'content'], [true, false, 'form', 'ai'], true, true, true, false]);
+    const OLD = [['[서식] 1~3.hwp', FORM_T, false], ['2026 특별장학금 신청서.hwp', NOTE_T, true], ['2026 장학금 신청서.hwp', '', true], ['2026 장학생 선발 공고.hwp', '', false], ['붙임1.pdf', '', false, 'form'],
+      ['2026 장학생 선발 공고문(발췌본).hwpx', FORM_T, false], ['교수 추천서.pdf', '', false, 'form']];
+    const whole = (...a) => JSON.stringify(AT.attachDecision(...a));
+    eq('🔴 AI 의 답이 없는 첨부(옛 공고 전부)는 예전 그대로다 — 내용 판정·유료 첨부 판정·이름 규칙의 결과가 바뀌지 않는다(「첨부를 내용으로 가르기」 절의 기대 그대로) · 다섯째 인자가 없어도 · null 이어도 · 판정기의 말이 아닌 값이어도(AI 의 말 content 를 toDecisionRole 없이 넘긴 것) 같다',
+      [OLD.map((a) => dec(...a)), OLD.every((a) => [null, undefined, '', 'content', '모르는 값'].every((x) => whole(a[0], a[1], a[2], a[3] ?? null, x) === whole(...a)))],
+      [[[true, false, 'form', 'content'], [false, true, 'notice', 'content'], [true, false, null, 'name'], [false, true, null, 'name'], [true, false, 'form', 'paid'], [false, true, 'mixed', 'content'], [false, false, 'form', 'paid']], true]);
+
+    /* ② AI 의 답을 읽는 한 곳(attach-role-ai.mjs) — 4번·6번의 답을 둘 다 들고 그 파일의 바이트와 맞는 쪽을 쓴다 · 같은 바이트의 다른 이름 · 첨부 이름으로 찾기 */
+    {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-ai-pick-'));
+      try {
+        const put = (f, body) => fs.writeFileSync(path.join(dir, f), body);
+        const at = (f) => path.join(dir, f), h = (f) => AR.fileHash16(at(f));
+        put('form-n-1.hwp', '붙은 문서의 바이트'); put('elig-n-1.hwp', '붙은 문서의 바이트');   // 같은 바이트의 두 이름 — 신청서 로봇이 받은 것 · 자격 로봇이 받은 사본
+        put('form-n-2.hwp', '옛 바이트'); const OLD_H = h('form-n-2.hwp');
+        put('form-n-2.hwp', '다시 받은 새 바이트'); const NEW_H = h('form-n-2.hwp');
+        put('elig-n-3.hwp', '아무도 안 읽은 바이트');
+        put('attach-role-ai.json', JSON.stringify({ items: { n: { docs: [
+          { file: 'form-n-1.hwp', attach: '선발 공고 및 신청서.hwp', hash: h('form-n-1.hwp'), role: 'mixed', formStart: '[별지 1] 장학금 신청서', why: '4번' },
+          { file: 'form-n-2.hwp', attach: '안내.hwp', hash: NEW_H, role: 'form', formStart: '', why: '4번이 새 바이트를 다시 읽었다' },
+          { file: 'elig-n-9.pdf', attach: null, hash: 'feedfeedfeedfeed', role: 'content', formStart: '', why: '이름을 모르는 공고문류' }] } } }));
+        put('final-review.json', JSON.stringify({ items: { n: { roles: [{ file: 'form-n-2.hwp', attach: '안내.hwp', hash: OLD_H, role: 'content', formStart: '', why: '6번은 옛 바이트를 봤다' }] } } }));
+        const roles = AR.loadAiRoles(dir);
+        const pick = (d) => (d ? [d.role, d.by] : null);
+        eq('② 같은 바이트의 다른 이름(aiRoleFor) — 카드 읽기는 바이트가 같은 사본을 한 번만 읽힌다: 답이 `form-…` 이름에 적혀 있어도 자격 색인의 `elig-…` 사본으로 물으면 그 답을 준다(바이트로 찾는다) · 실제 파일을 안 주면 못 찾는다 · 아무도 안 읽은 바이트·모르는 공고는 답이 없다',
+          [pick(AR.aiRoleFor(roles, 'n', 'elig-n-1.hwp', at('elig-n-1.hwp'))), AR.aiRoleFor(roles, 'n', 'elig-n-1.hwp'), AR.aiRoleFor(roles, 'n', 'elig-n-3.hwp', at('elig-n-3.hwp')), AR.aiRoleFor(roles, 'zz', 'elig-n-1.hwp', at('elig-n-1.hwp'))],
+          [['mixed', 'read'], null, null, null]);
+        const fresh = pick(AR.aiRoleFor(roles, 'n', 'form-n-2.hwp', at('form-n-2.hwp')));
+        put('form-n-2.hwp', '옛 바이트'); const old = pick(AR.aiRoleFor(roles, 'n', 'form-n-2.hwp', at('form-n-2.hwp')));
+        put('form-n-2.hwp', '또 다른 바이트'); const none = AR.aiRoleFor(roles, 'n', 'form-n-2.hwp', at('form-n-2.hwp'));
+        eq('  4번과 6번의 답을 둘 다 들고 있다(loadAiRoles) — 파일을 다시 받아 4번만 새 바이트를 읽었으면, 옛 바이트를 본 6번의 답이 새 답을 가리지 않는다(4번 답을 쓴다) · 바이트가 6번이 본 것이면 6번 답 · 어느 쪽도 아니면 답 없음 · 실제 파일을 안 주면 6번 답 먼저',
+          [fresh, old, none, pick(AR.aiRoleFor(roles, 'n', 'form-n-2.hwp')), [roles.n['form-n-2.hwp'].by, (roles.n['form-n-2.hwp'].read || {}).by, 'read' in roles.n['form-n-1.hwp']]],
+          [['form', 'read'], ['content', 'review'], null, ['content', 'review'], ['review', 'read', false]]);
+        eq('  첨부 이름으로 찾기(aiRoleByName · 공고문 PDF 로봇) — 이름만 주면 그 이름의 답(6번 먼저) · 받은 원본의 바이트 해시를 주면 그 바이트의 답만(새 바이트 = 4번 답 · 옛 바이트 = 6번 답 · 모르는 바이트 = 없음) · 이름을 모르는 답(자격 로봇이 받은 공고문류)은 바이트로 찾는다 · 모르는 이름·모르는 공고는 없음',
+          [pick(AR.aiRoleByName(roles, 'n', '선발 공고 및 신청서.hwp')), pick(AR.aiRoleByName(roles, 'n', '안내.hwp')), pick(AR.aiRoleByName(roles, 'n', '안내.hwp', NEW_H)), pick(AR.aiRoleByName(roles, 'n', '안내.hwp', OLD_H)),
+            AR.aiRoleByName(roles, 'n', '안내.hwp', 'ffffffffffffffff'), pick(AR.aiRoleByName(roles, 'n', '올린 이름을 모르는 첨부.hwp', 'feedfeedfeedfeed')), AR.aiRoleByName(roles, 'n', '올린 이름을 모르는 첨부.hwp'), AR.aiRoleByName(roles, 'zz', '안내.hwp'), AR.aiRoleByName(null, 'n', '안내.hwp')],
+          [['mixed', 'read'], ['content', 'review'], ['form', 'read'], ['content', 'review'], null, ['content', 'read'], null, null, null]);
+        eq('  색인 줄에 적는 「이 답으로 만들었다」 표시(aiSig) — 갈래 + 서식이 시작되는 줄(빈칸을 전부 걷고 — 같은 줄을 띄어쓰기만 달리 적은 답은 같은 표시다) · 답이 없으면 빈 글자(AI 답 없이 만든 예전 줄과 같다)',
+          [AR.aiSig({ role: 'mixed', formStart: '[별지 1] 장학금 신청서' }), AR.aiSig({ role: 'mixed', formStart: ' [별지1]  장학금\n신청서 ' }), AR.aiSig({ role: 'content', formStart: '' }), AR.aiSig({ role: 'form' }), AR.aiSig(null), AR.aiSig({})],
+          ['mixed|[별지1]장학금신청서', 'mixed|[별지1]장학금신청서', 'content|', 'form|', '', '']);
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
+
+    /* ③ 양식 PDF 로봇(form-pdf) — AI 의 답으로 대상을 고른다 · 앱 신청서 칸이 보는 roles · 신청서가 아니게 된 첨부의 옛 사본 */
+    {
+      const sb = paidBox('hdj-ai-form-');
+      try {
+        const { isApplicationForm } = (await import(new URL('../collector/form-rules.mjs', import.meta.url))).loadFormRules(sb.dir);
+        /* D 의 첨부 다섯 — 붙은 문서 둘(이름이 신청서인 것 · 아닌 것) · AI 가 내용 문서라 한 신청서 이름 · AI 가 신청 양식이라 한 공고문 이름 · 이 공고 문서가 아닌 신청서 이름 */
+        const MIXED = '선발 공고 및 신청서.hwp', NAMED = '2026 특별장학금 신청서.hwp', PLAIN = '붙임1.hwp', NOTICE = '2026 장학생 선발 공고.hwp', STRAY = '옛 신청서.hwp';
+        const texts = { 'form-d-0.hwp': `${NOTE_T}\n${FORM_T}`, 'form-d-1.hwp': FORM_T, 'form-d-2.hwp': FORM_T, 'form-d-3.hwp': NOTE_T, 'form-d-4.hwp': FORM_T, 'form-e-1.hwp': FORM_T };
+        for (const [f, t] of Object.entries(texts)) { sb.write(`collector/extracted/${f}`, `원본 바이트 ${f}`); sb.write(`collector/extracted/${f}.body.txt`, t); }
+        const h = (f) => AR.fileHash16(sb.abs(`collector/extracted/${f}`));
+        const D = { id: 'D', name: '가 장학생 선발', deadline: LATER, attachments: [MIXED, NAMED, PLAIN, NOTICE, STRAY].map((name, i) => ({ name, url: `u${i}` })) };
+        const E = { id: 'E', name: '나 장학생 선발', deadline: LATER, attachments: [{ name: '붙임2.hwp', url: 'u5' }] };
+        const rows = [['form-d-0.hwp', D, 0, 10], ['form-d-1.hwp', D, 1, 11], ['form-d-2.hwp', D, 2, 12], ['form-d-3.hwp', D, 3, 13], ['form-d-4.hwp', D, 4, 14], ['form-e-1.hwp', E, 0, 15]]
+          .map(([file, it, i, bytes]) => ({ file, title: it.name, attach: it.attachments[i].name, bytes, id: it.id }));
+        const ai = (role, f, attach, formStart = '') => ({ file: f, attach, hash: h(f), role, formStart, why: '표본' });
+        const answers = { D: { at: T, docs: [ai('mixed', 'form-d-0.hwp', MIXED, '장학금 신청서'), ai('content', 'form-d-1.hwp', NAMED), ai('mixed', 'form-d-2.hwp', PLAIN, '장학금 신청서'), ai('form', 'form-d-3.hwp', NOTICE), ai('other', 'form-d-4.hwp', STRAY)] },
+          E: { at: T, docs: [ai('content', 'form-e-1.hwp', '붙임2.hwp')] } };
+        const stale = { ...answers, D: { at: T, docs: answers.D.docs.map((d) => (d.attach === NAMED ? { ...d, hash: 'deadbeefdeadbeef' } : d)) } };   // 「특별장학금 신청서」의 답이 다른 바이트에 대한 것
+        const tableOf = (items) => { sb.write('collector/attach-role-ai.json', { items }); return AR.loadAiRoles(sb.abs('collector')); };
+        const pk = (table) => FPD.pickFormTargets([D, E], rows, { today: T, isApplicationForm, decide: FPD.contentDecide(sb.abs('collector/extracted'), {}, table) });
+        const names = (r) => r.targets.map((t) => [t.id, t.files.map((f) => f.name)]);
+        const noAi = pk({}), withAi = pk(tableOf(answers));
+        eq('③ 양식 PDF 로봇(contentDecide 셋째 인자 = AI 가 정한 갈래의 표) — 답이 없으면 예전처럼 글자 표식·이름으로 고른다 · 답이 있으면 그 답으로: 신청서가 아니라 한 것(내용 문서 · 이름이 신청서가 아닌 붙은 문서)은 대상에서 빠지고 · 신청 양식이라 한 공고문 이름의 파일이 대상이 된다 · 🔴 이름이 신청서인 붙은 문서는 그대로 대상이다(통째로 신청서 — 신청서 칸을 잃지 않는다) · 🔴 이름이 신청서인 파일의 이 공고 문서 아님(other)도 그대로 대상이다(other 는 글자가 깨졌다는 말이기도 하다 — 예전 길이 정한다 · 리뷰 2026-11-23) · 다른 바이트에 대한 답(같은 이름에 새 파일이 덮였다)은 안 쓴다',
+          [names(noAi), names(withAi), names(pk(tableOf(stale)))],
+          [[['D', [MIXED, NAMED, PLAIN, STRAY]], ['E', ['붙임2.hwp']]], [['D', [MIXED, NOTICE, STRAY]]], [['D', [MIXED, NAMED, NOTICE, STRAY]]]]);
+        eq('  앱 신청서 칸이 보는 roles(이름 규칙과 다른 답만 · form / notice 둘뿐) — 이름이 신청서인데 AI 가 내용 문서라 한 것은 notice · 이름이 공고문인데 신청 양식이라 한 것은 form · 붙은 문서는 적지 않는다(이름 규칙과 같은 답 — 🔴 이름이 신청서인 붙은 문서를 notice 로 덮지 않는다) · 이름이 신청서인 파일의 other 도 적지 않는다(예전 길도 신청서) · notForm 에는 AI 가 신청서가 아니라 한 첨부(옛 사본을 지울 목록) · 공고문 PDF 로봇은 그 roles 로 신청서가 아닌 것만 맡는다(이름이 신청서인 붙은 문서는 안 맡는다 — 자른 사본이 안 생긴다)',
+          [noAi.roles, noAi.notForm, withAi.roles, withAi.notForm,
+            DPD.pickDocTargets({ registered: [D] }, { today: T, isApplicationForm, roles: withAi.roles }).map((t) => t.files.map((f) => f.name))],
+          [{ D: { [PLAIN]: 'form' }, E: { '붙임2.hwp': 'form' } }, {}, { D: { [NAMED]: 'notice', [NOTICE]: 'form' } },
+            { D: [NAMED, PLAIN], E: ['붙임2.hwp'] }, [[NAMED, PLAIN]]]);
+        /* 본편 — 어제까지 글자 표식·이름으로 신청서였던 사본 다섯(D 넷 · E 하나)이 앱에 실려 있다 */
+        const pdfOld = '%PDF-1.4 어제 만든 사본';
+        const oldRow = (id, n, name, srcBytes) => ({ file: `${id}/${n}-${FPD.safeName(name)}.pdf`, name, pages: 1, bytes: Buffer.byteLength(pdfOld), srcBytes, from: '원본 그대로 변환', fonts: FPD.FONT_STAMP, at: DAY });
+        const before = { D: [oldRow('D', 1, MIXED, 10), oldRow('D', 2, NAMED, 11), oldRow('D', 3, PLAIN, 12), oldRow('D', 4, STRAY, 14)], E: [oldRow('E', 1, '붙임2.hwp', 15)] };
+        for (const r of Object.values(before).flat()) sb.write(`data/forms-pdf/${r.file}`, pdfOld);
+        sb.write('data/forms-pdf/index.json', { updatedAt: DAY, items: before, roles: {} });
+        sb.write('data/registered.json', { items: [D, E] });
+        sb.write('collector/extracted/forms-index.txt', rows.map((r) => [r.file, r.title, r.attach, r.bytes, r.id].join('\t')).join('\n'));
+        const soffice = fakeSoffice(sb);
+        const listed = () => { const j = sb.json('data/forms-pdf/index.json') || { items: {} }; return [Object.fromEntries(Object.entries(j.items).map(([id, rs]) => [id, rs.map((r) => r.file)])), j.roles]; };
+        sb.write('collector/attach-role-ai.json', { items: {} });
+        const run0 = FPD.runFormPdf({ root: sb.dir, today: T, soffice, log: quiet }), idx0 = listed();
+        sb.write('collector/attach-role-ai.json', { items: answers });
+        const run1 = FPD.runFormPdf({ root: sb.dir, today: T, soffice, log: quiet }), idx1 = listed();
+        eq('  본편 — AI 의 답이 없는 동안은 실려 있던 사본 다섯이 그대로다(다시 바꾸지도 지우지도 않는다) · 답이 오면: 🔴 이름이 신청서인 붙은 문서의 사본은 그대로 남는다(다시 바꾸지도 않는다 — 2단계 전과 같다) · 신청 양식이라 한 공고문 이름의 파일을 바꿔 싣고, 신청서가 아니라 한 첨부의 옛 사본은 색인·파일에서 지운다 — 🔴 그 공고에 신청서가 하나도 안 남아도(E — 이름도 신청서가 아니라 roles 에 안 적히는 첨부) · 🔴 이름이 신청서인 파일의 other(옛 신청서)는 신청서 칸에 그대로 선다(앞 줄들이 빠져 자리 번호가 바뀌어 새 자리로 다시 바꾼다) · roles 도 그 답대로',
+          [run0.done.length, idx0, run1.done.map((d) => d.name), idx1, Object.values(before).flat().filter((r) => sb.exists(`data/forms-pdf/${r.file}`)).map((r) => r.name), sb.exists('data/forms-pdf/E'), sb.exists('data/forms-pdf/D/2-2026_장학생_선발_공고.pdf')],
+          [0, [{ D: before.D.map((r) => r.file), E: before.E.map((r) => r.file) }, { D: { [PLAIN]: 'form' }, E: { '붙임2.hwp': 'form' } }],
+            [NOTICE, STRAY], [{ D: ['D/1-선발_공고_및_신청서.pdf', 'D/2-2026_장학생_선발_공고.pdf', 'D/3-옛_신청서.pdf'] }, { D: { [NAMED]: 'notice', [NOTICE]: 'form' } }], [MIXED], false, true]);
+      } finally { sb.done(); }
+    }
+
+    /* ④ 공고문 고르기(attachment-text noticeDocFiles · aiRoles) — 서식 쪽 떼기 로봇이 볼 파일 */
+    {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-ai-notice-'));
+      try {
+        const put = (f, body) => fs.writeFileSync(path.join(dir, f), body);
+        const set = [['form-r-1.hwp', '(서식) 장학생 선발 지원서.hwp', `${NOTE_T}\n${FORM_T}`, 'mixed'], ['form-r-2.hwp', '2026 장학생 선발 공고.hwp', NOTE_T, 'form'],
+          ['form-r-3.hwp', '선발 요강.hwp', NOTE_T, 'other'], ['form-r-4.hwp', '붙임1.hwp', NOTE_T, null], ['form-r-5.hwp', '2026 특별장학금 신청서.hwp', FORM_T, 'content']];
+        for (const [f, , t] of set) { put(f, `원본 바이트 ${f}`); put(`${f}.body.txt`, t); }
+        put('elig-docs.json', '{}');
+        put('forms-index.txt', set.map(([f, attach]) => `${f}\tT\t${attach}\t10\tR`).join('\n'));
+        put('attach-role-ai.json', JSON.stringify({ items: { R: { docs: set.filter((x) => x[3]).map(([f, attach, , role]) => ({ file: f, attach, hash: AR.fileHash16(path.join(dir, f)), role, formStart: role === 'mixed' ? '장학금 신청서' : '', why: '표본' })) } } }));
+        const table = AR.loadAiRoles(dir), index = AT.loadNoticeDocIndex(dir);
+        const aiRoles = (id, file, abs) => AR.toDecisionRole((AR.aiRoleFor(table, id, file, abs) || {}).role);   // 서식 쪽 떼기(form-pages)가 넘기는 꼴 그대로
+        eq('④ 공고문 고르기(noticeDocFiles · aiRoles) — 안 넘기면 예전 그대로(이름이 공고문이면 읽고 · 이름이 서식 꼴이고 속에 서식이 있으면 안 읽는다) · 넘기면 AI 의 답대로: 이름이 서식 꼴이어도 붙은 문서(mixed)·내용 문서면 넣고 · 이름이 공고문이어도 신청 양식(form)·이 공고 문서 아님(other)이면 뺀다 · 답이 없는 파일은 예전 그대로 · 서식 쪽 떼기 로봇이 그렇게 넘긴다(이 파일은 답을 읽는 파일을 불러오지 않는다 — 부르는 쪽이 넘긴다)',
+          [AT.noticeDocFiles({ id: 'R' }, { index }), AT.noticeDocFiles({ id: 'R' }, { index, aiRoles }),
+            /noticeDocFiles\(it, \{ index: noticeIndex, sameTitle, aiRoles: \(id, file, abs\) => toDecisionRole\(\(aiRoleFor\(aiRoles, id, file, abs\) \|\| \{\}\)\.role\) \}\)/.test(fpgSrc)],
+          [['form-r-2.hwp', 'form-r-3.hwp', 'form-r-4.hwp'], ['form-r-1.hwp', 'form-r-4.hwp', 'form-r-5.hwp'], true]);
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
+
+    /* ⑤ 사본 내리기(pdf-verdicts applyPdfVerdicts) · ⑥ 세 로봇이 그 표시를 지킨다 */
+    {
+      const vb = paidBox('hdj-pdf-verdict-');
+      try {
+        const size = (rel) => fs.statSync(vb.abs(rel)).size;
+        const FILES = { a: 'data/forms-pdf/n1/1-a.pdf', b: 'data/forms-pdf/n1/2-b.pdf', g: 'data/forms-pdf/n2/1-g.pdf', c: 'data/docs-pdf/n1/1-c.pdf', d: 'data/docs-pdf/n1/2-d.pdf', h: 'data/docs-pdf/n1/3-h.pdf', e: 'data/form-pages/n1/1-e_p3-4.pdf' };
+        for (const [k, rel] of Object.entries(FILES)) vb.write(rel, `%PDF-1.4 표본 사본 ${k.repeat(k.charCodeAt(0) - 96)}`);   // 크기가 서로 다르게
+        vb.write('data/forms-pdf/n1/1-a-pages/1.webp', '쪽 그림');
+        const FONT = FPD.FONT_STAMP;
+        const IDX = { form: 'data/forms-pdf/index.json', doc: 'data/docs-pdf/index.json', pages: 'data/form-pages/index.json' };
+        vb.write(IDX.form, { updatedAt: DAY, items: {
+          n1: [{ file: 'n1/1-a.pdf', name: '가 신청서.hwp', pages: 1, bytes: size(FILES.a), srcBytes: 10, from: '원본 그대로 변환', fonts: FONT, at: DAY }, { file: 'n1/2-b.pdf', name: '나 신청서.hwp', pages: 1, bytes: size(FILES.b), srcBytes: 20, from: '원본 그대로 변환', fonts: FONT, at: DAY }],
+          n2: [{ file: 'n2/1-g.pdf', name: '사 신청서.hwp', pages: 1, bytes: size(FILES.g), srcBytes: 70, from: '원본 그대로 변환', fonts: FONT, at: DAY }] }, roles: {} });
+        vb.write(IDX.doc, { updatedAt: DAY, items: { n1: [{ file: 'n1/1-c.pdf', name: '다 공고문.hwp', pages: 2, bytes: size(FILES.c), fonts: FONT, kept: 1, at: DAY },   // 판 번호(mk)를 적기 전에 만든 줄
+          { file: 'n1/2-d.pdf', name: '라 안내.hwp', pages: 2, bytes: size(FILES.d), fonts: FONT, kept: 1, mk: DPD.MAKER, at: DAY }, { file: 'n1/3-h.pdf', name: '아 안내.hwp', pages: 1, fonts: FONT, kept: 1, at: DAY }] }, tried: {} });   // 끝 줄 — 크기(bytes)가 안 적힌 줄
+        vb.write(IDX.pages, { updatedAt: DAY, items: { n1: [{ file: 'n1/1-e_p3-4.pdf', name: '공고문 안 신청서 서식 (3~4쪽)', pages: 2, bytes: size(FILES.e), src: 'elig-n1-1.hwp', srcBytes: 30, srcPages: '3~4', from: '공고문 서식 쪽 떼기', at: DAY, ai: 'mixed|[별지1]' }] } });
+        const V = (kind, k, verdict, why, over = {}) => ({ id: 'n1', kind, file: FILES[k].slice('data/'.length), bytes: size(FILES[k]), verdict, why, ...over });
+        const still = [V('form', 'b', 'ok', '원본과 같다'), V('doc', 'd', 'broken', '그사이 다시 만든 사본', { bytes: size(FILES.d) + 1 }), V('form', 'a', 'broken', '색인에 없는 줄', { file: 'forms-pdf/n1/9-z.pdf' }),
+          V('form', 'a', 'broken', '다른 공고', { id: 'zz' }), V('poster', 'a', 'broken', '모르는 갈래'), V('doc', 'a', 'broken', '갈래와 폴더가 안 맞는다'), V('form', 'a', '이상함', '모르는 판정'), V('form', 'a', 'broken', '크기를 모르는 판정', { bytes: undefined }),
+          V('doc', 'h', 'broken', '줄에도 판정에도 크기가 없다(없는 것끼리 같다고 내리지 않는다)', { bytes: undefined }), null];
+        const drops = [V('form', 'a', 'broken', '2쪽의 표가 무너졌다'), V('doc', 'c', 'wrong', '2025학년도 공고문이다'), V('pages', 'e', 'empty', '빈 쪽뿐이다'), V('form', 'g', 'empty', '그림 하나뿐이다', { id: 'n2' })];
+        const texts = () => Object.values(IDX).map((rel) => vb.read(rel));
+        const before = texts();
+        const r0 = PV.applyPdfVerdicts({ root: vb.dir, verdicts: still, today: T });
+        eq('⑤ 🔴 사본 내리기(applyPdfVerdicts)가 건드리지 않는 것 — ok 판정 · 크기가 다른 사본(그사이 다시 만들었다 — 이 판정이 본 사본이 아니다) · 색인에 없는 줄 · 다른 공고 · 모르는 갈래 · 갈래와 폴더가 안 맞는 판정 · 모르는 판정 · 크기를 모르는 판정: 색인 셋이 한 글자도 안 바뀌고 파일도 그대로다',
+          [r0.dropped, JSON.stringify(texts()) === JSON.stringify(before), Object.values(FILES).every((rel) => vb.exists(rel))], [[], true, true]);
+        /* 색인 쓰기가 넘어지면(디스크·권한) — 던지되 파일은 하나도 안 지운다(줄은 있는데 파일이 없는 상태를 만들지 않는다) */
+        let threw = '';
+        try { PV.applyPdfVerdicts({ root: vb.dir, verdicts: drops, today: T, write: () => { throw new Error('ENOSPC: 디스크가 찼다'); } }); } catch (e) { threw = e.message; }
+        eq('  색인을 먼저 쓰고 파일은 그 뒤에 지운다 — 색인 쓰기가 넘어지면 던지고(부른 쪽이 안다) 파일도 색인도 그대로다(줄은 있는데 파일이 없어 학생이 깨진 링크를 누르는 일이 없다)',
+          [threw, JSON.stringify(texts()) === JSON.stringify(before), Object.values(FILES).every((rel) => vb.exists(rel)), vb.exists('data/forms-pdf/n1/1-a-pages/1.webp')], ['ENOSPC: 디스크가 찼다', true, true, true]);
+        /* 최종 검토가 부르는 꼴(deleteFiles: false) — 색인만 고치고 파일은 둔다(n2 의 하나뿐인 사본) */
+        const soft = PV.applyPdfVerdicts({ root: vb.dir, verdicts: drops.filter((v) => v.id === 'n2'), today: T, deleteFiles: false });
+        const fiSoft = { items: {}, ...(vb.json(IDX.form) || {}) };
+        eq('  🔴 색인만 고치는 꼴(deleteFiles: false · 최종 검토가 이렇게 부른다) — 줄이 사라지고 표시가 남지만 **파일은 그대로 둔다**: 최종 검토와 새벽 변환이 같은 때 저장해 색인 고침이 버려져도(세 색인은 병합 때 「내 것」) 「줄은 있는데 파일이 없는」 깨진 링크가 생기지 않는다 · 색인에서 빠진 파일은 변환 로봇이 제 실행에서 지운다',
+          [soft.dropped.map((d) => [d.id, d.kind, d.name, d.verdict]), 'n2' in fiSoft.items, Object.keys(fiSoft.rejected || {}), vb.exists(FILES.g)], [[['n2', 'form', '사 신청서.hwp', 'empty']], false, ['n2|사 신청서.hwp'], true]);
+        const r1 = PV.applyPdfVerdicts({ root: vb.dir, verdicts: [...still, ...drops], today: T });
+        const [fi, di, pi] = Object.values(IDX).map((rel) => ({ items: {}, ...(vb.json(rel) || {}) }));
+        eq('  ok 가 아닌 판정이고 색인 줄이 그대로(같은 크기)면 내린다(변환 로봇이 시작할 때 부르는 꼴 — 파일도 지운다) — 신청서 사본: 줄·파일·쪽 그림 폴더가 사라지고 색인 rejected 에 「다시 만들지 말 것」(그 줄의 원본 크기·글꼴 표 · 판정 · 날짜 — 🔴 AI 가 쓴 까닭은 앱이 받는 색인에 옮기지 않는다) · 마지막 줄이 빠진 공고는 칸째 사라진다 · 다른 줄·다른 파일은 그대로 · 이미 색인에서 빠진 사본(n2)은 다시 건드리지 않는다',
+          [r1.dropped.map((d) => [d.id, d.kind, d.file, d.name, d.verdict]), (fi.items.n1 || []).map((r) => r.name), 'n2' in fi.items, fi.rejected, [FILES.a, 'data/forms-pdf/n1/1-a-pages', FILES.g, FILES.b].map((rel) => vb.exists(rel))],
+          [[['n1', 'form', 'forms-pdf/n1/1-a.pdf', '가 신청서.hwp', 'broken'], ['n1', 'doc', 'docs-pdf/n1/1-c.pdf', '다 공고문.hwp', 'wrong'], ['n1', 'pages', 'form-pages/n1/1-e_p3-4.pdf', '공고문 안 신청서 서식 (3~4쪽)', 'empty']],
+            ['나 신청서.hwp'], false, { 'n2|사 신청서.hwp': { srcBytes: 70, fonts: FONT, verdict: 'empty', at: T }, 'n1|가 신청서.hwp': { srcBytes: 10, fonts: FONT, verdict: 'broken', at: T } },
+            [false, false, true, true]]);
+        eq('  공고문 사본: 줄·파일이 사라지고 실패 장부(tried)에 review 표시(판정 · 날짜 · 판 번호 — 그 줄의 것, 없으면(판 번호를 적기 전에 만든 줄) 색인에 적힌 가장 큰 번호) · 서식 쪽: 줄을 지우지 않고 「서식 쪽 없음」 줄로 바꾼다(원본 이름·크기 · 판정 · 그 줄을 만든 AI 답을 그대로 들고) · 세 표시 어디에도 AI 가 쓴 까닭이 없다',
+          [(di.items.n1 || []).map((r) => r.name), di.tried, vb.exists(FILES.c), vb.exists(FILES.d), pi.items.n1, vb.exists(FILES.e), /무너졌다|공고문이다|빈 쪽뿐이다|그림 하나뿐이다/.test(texts().join('\n'))],
+          [['라 안내.hwp', '아 안내.hwp'], { 'n1|다 공고문.hwp': { at: T, verdict: 'wrong', mk: DPD.MAKER, review: true } }, false, true,
+            [{ src: 'elig-n1-1.hwp', srcBytes: 30, none: true, at: T, verdict: 'empty', ai: 'mixed|[별지1]' }], false, false]);
+        const robotFormat = texts().map(sameFormat);
+        for (const rel of Object.values(IDX)) vb.write(rel, JSON.stringify(vb.json(rel)));   // 내용은 같고 꼴만 다른 글로 바꿔 둔다 — 다시 쓰면 로봇 형식으로 돌아와 들킨다
+        const squeezed = texts();
+        const r2 = PV.applyPdfVerdicts({ root: vb.dir, verdicts: [...still, ...drops], today: plus(1) });
+        eq('  바뀐 색인은 로봇 형식(JSON.stringify(x, null, 1) + 개행)으로 쓴다 · 두 번 불러도 같다 — 내릴 것이 없으면 색인 파일을 다시 쓰지 않는다',
+          [robotFormat, r2.dropped, JSON.stringify(texts()) === JSON.stringify(squeezed)], [[true, true, true], [], true]);
+
+        /* ⑥ 세 로봇이 그 표시를 지킨다 — 안 지키면 새벽마다 같은 사본을 다시 만들고 6번이 돈을 내고 다시 내린다 */
+        eq('⑥ 🔴 양식 PDF 로봇(isRejected) — 내린 사본은 같은 원본 크기·같은 글꼴 표인 동안 「내린 사본」이다 · 원본이 바뀌었거나(크기) 글꼴 표가 바뀌었으면 아니다(다시 만든다) · 표시가 없는 첨부는 아니다',
+          [FPD.isRejected(fi, 'n1|가 신청서.hwp', 10), FPD.isRejected(fi, 'n1|가 신청서.hwp', 11), FPD.isRejected({ rejected: { k: { srcBytes: 10, fonts: '옛 글꼴 표' } } }, 'k', 10),
+            FPD.isRejected(fi, 'n1|나 신청서.hwp', 20), FPD.isRejected({}, 'k', 10), FPD.isRejected(null, 'k', 10)], [true, false, false, false, false, false]);
+        eq('  🔴 공고문 PDF 로봇(resting) — 최종 검토가 내린 사본의 표시(review)는 날수와 상관없이 쉰다(석 달 뒤에도) · 만드는 법(MAKER)이 바뀌면 풀린다(표시의 판 번호가 지금 판과 다르다) · 보통 실패는 예전처럼 사흘만 쉰다',
+          [DPD.resting(di.tried, 'n1|다 공고문.hwp', plus(90)), DPD.resting({ k: { at: T, why: 'x', mk: DPD.MAKER - 1, review: true } }, 'k', T), DPD.resting({ k: { at: T, why: 'x', mk: DPD.MAKER + 1, review: true } }, 'k', T),
+            DPD.resting({ k: { at: plus(-2), mk: DPD.MAKER } }, 'k', T), DPD.resting({ k: { at: plus(-3), mk: DPD.MAKER } }, 'k', T), DPD.resting({ k: { at: plus(-90), mk: DPD.MAKER } }, 'k', T)],
+          [true, false, false, true, false, false]);
+        const noneRow = (pi.items.n1 || [])[0] || {};
+        eq('  🔴 서식 쪽 떼기 로봇(sameSource) — 내린 서식 쪽은 「서식 쪽 없음」 줄로 남아 같은 원본·같은 AI 답인 동안 다시 떼지 않는다 · 원본이 바뀌면(크기) 다시 · AI 의 답이 바뀌면(서식이 시작되는 줄) 다시 · AI 답 없이 만든 예전 줄은 예전 그대로(답이 생기면 다시) · 본편이 none 줄을 이 셈으로 건너뛴다',
+          [FPG.sameSource(noneRow, 'elig-n1-1.hwp', 30, 'mixed|[별지1]'), FPG.sameSource(noneRow, 'elig-n1-1.hwp', 31, 'mixed|[별지1]'), FPG.sameSource(noneRow, 'elig-n1-1.hwp', 30, 'mixed|[별지2]'), FPG.sameSource(noneRow, 'elig-n1-2.hwp', 30, 'mixed|[별지1]'),
+            FPG.sameSource({ src: 'a.pdf', srcBytes: 5, none: true, at: DAY }, 'a.pdf', 5), FPG.sameSource({ src: 'a.pdf', srcBytes: 5, none: true, at: DAY }, 'a.pdf', 5, 'content|'), FPG.sameSource(null, 'a.pdf', 5),
+            /const prevNone = have\.find\(\(h\) => h\.none && sameSource\(h, f\.name, srcBytes, sig\)\);\s*\n\s*if \(prevNone\) \{ next\.push\(prevNone\); skipped \+= 1; return; \}/.test(fpgSrc)],
+          [true, false, false, false, true, false, false, true]);
+      } finally { vb.done(); }
+    }
+    /* 본편에서(양식 PDF 로봇) — 내린 사본은 만들지도 싣지도 않고 · 원본이 바뀌면 표시를 지우고 다시 만든다 */
+    {
+      const fb = paidBox('hdj-rejected-');
+      try {
+        fb.write('data/registered.json', { items: [{ id: 'F1', name: '우양재단 동행 장학생 모집', deadline: LATER, attachments: [{ name: '지원서.docx' }] }] });
+        const indexRow = (bytes) => fb.write('collector/extracted/forms-index.txt', `form-f1-1.docx\t우양재단 동행 장학생 모집\t지원서.docx\t${bytes}\tF1\n`);
+        indexRow(100); fb.write('collector/extracted/form-f1-1.docx', 'docx-bytes');
+        fb.write('data/forms-pdf/index.json', { updatedAt: DAY, items: {}, rejected: { 'F1|지원서.docx': { srcBytes: 100, fonts: FPD.FONT_STAMP, verdict: 'broken', why: '표가 무너졌다', at: DAY },
+          '없는공고|옛 신청서.hwp': { srcBytes: 1, fonts: FPD.FONT_STAMP, verdict: 'empty', why: '', at: DAY } } });
+        const soffice = fakeSoffice(fb);
+        const held = FPD.runFormPdf({ root: fb.dir, today: T, soffice, log: quiet });
+        const i1 = fb.json('data/forms-pdf/index.json') || {}, rep1 = fb.read('collector/form-pdf-report.md') || '', dir1 = fb.exists('data/forms-pdf/F1');
+        indexRow(101);   // 학교가 같은 이름으로 다시 올렸다(원본 크기가 다르다)
+        const lifted = FPD.runFormPdf({ root: fb.dir, today: T, soffice, log: quiet });
+        const i2 = fb.json('data/forms-pdf/index.json') || {};
+        eq('  🔴 본편(양식 PDF 로봇) — 최종 검토가 내린 사본은 만들지도 싣지도 않는다(바꾼 것 0 · 색인에 줄이 없다 · 폴더도 안 생긴다 · 리포트에 「최종 검토가 내린 사본 — 1개」) · 목록에서 빠진 공고의 표시는 지운다 · 원본이 바뀌면(크기) 표시를 지우고 다시 만들어 싣는다',
+          [held.done.length, held.rejected, 'F1' in (i1.items || {}), Object.keys(i1.rejected || {}), dir1, /### 최종 검토가 내린 사본 — 1개/.test(rep1),
+            lifted.done.map((d) => d.name), ((i2.items || {}).F1 || []).map((r) => [r.name, r.srcBytes]), 'rejected' in i2, fb.exists('data/forms-pdf/F1/1-지원서.pdf')],
+          [0, [{ id: 'F1', name: '지원서.docx' }], false, ['F1|지원서.docx'], false, true, ['지원서.docx'], [['지원서.docx', 101]], false, true]);
+      } finally { fb.done(); }
+    }
+
+    /* ⑦ 붙은 문서 → PDF 둘: 서식이 시작되는 쪽부터 끝까지(서식 쪽 떼기) · 그 앞쪽까지(공고문 PDF) — 같은 쪽 찾기로 */
+    const PAGES = ['2026 장학생 선발 공고\n3. 제출서류: 장학금 신청서 1부, 재학증명서 1부\n4. 문의: 장학팀', '5. 유의사항\n선발 결과는 개별 통보합니다', '[별지 제1호 서식]\n장 학 금   신 청 서\n성 명            학 번',
+      '개인정보 수집·이용 동의서\n□ 동의함   □ 동의하지 않음\n2026년   월   일\n신청인 :            (서명)'];
+    const page = (line, pages = PAGES.length) => FPG.formStartPage('/없는/사본.pdf', line, { pageText: (pdf, n) => PAGES[n - 1], pages });
+    eq('⑦ 서식이 시작되는 쪽 찾기(formStartPage) — 빈칸을 전부 걷고 견준다(쪽 글자는 글자 사이를 벌려 놓는다) · 줄 머리에서만 찾는다: 서식의 제목 줄(3쪽)은 찾고 · 본문 줄 가운데 든 「제출서류: 장학금 신청서」(1쪽)는 어느 길로도 안 잡힌다(그 앞 두 쪽에서만 찾아도 null) · 한 줄로 없으면 이어지는 줄들이 덮는 쪽(줄이 다른 자리에서 꺾여도) · 그것도 없으면 앞 12자로 · 4자 못 되는 줄·빈 줄·어디에도 없는 줄은 null · 쪽 글자는 넘겨받은 함수로 읽는다(쪽 도구 없이 잰다)',
+      [page('장학금 신청서'), page('[별지  제1호 서식]'), page('제출서류: 장학금 신청서'), page('장학금 신청서 성 명 학 번'), page('[별지 제1호 서식] 장학금 신청서 (앞면)'), page('개인정보 수집·이용 동의서'),
+        page('신청서'), page(''), page(null), page('어디에도 없는 서식의 첫 줄입니다'), page('장학금 신청서', 2), page('장학금 신청서', 0)],
+      [3, 3, null, 3, 3, 4, null, null, null, null, null, null]);
+    {
+      /* 리뷰 2026-11-23 의 두 재현 — 공고 본문은 제출 서류 목록에서 그 서식을 이름으로 부른다 · 진짜 서식 쪽의 머리 줄에는 오른쪽 「(앞쪽)」 칸이 붙고 제목은 다음 줄로 꺾인다 */
+      const FORM_BOX = '[별지 제1호 서식]                                        (앞쪽)\n장 학 금   신 청 서\n접수번호 |        | 접수일 |        |\n성 명 |        | 학 번 |        |\n위와 같이 장학금을 신청합니다.\n2026년   월   일\n신청인            (서명 또는 인)\n○○장학재단 이사장 귀하';
+      const COVER = '2026학년도 ○○장학재단 장학생 선발 공고\n1. 지원자격 : 학부 재학생\n2. 선발인원 : 10명';
+      const A4 = [COVER, '3. 제출서류\n 가. 장학금 신청서 1부([별지 제1호 서식])\n 나. 재학증명서 1부\n4. 신청기간 : 2026. 12. 1. ~ 12. 10.', '5. 접수 방법 : 장학팀 방문 제출\n6. 선발 결과 발표 : 2026. 12. 20.', FORM_BOX];
+      const B5 = [COVER, '3. 제출서류\n 가. [별지 제1호 서식] 장학금 신청서 1부\n 나. 재학증명서 1부', '4. 신청기간 : 2026. 12. 1. ~ 12. 10.\n5. 접수 방법 : 장학팀 방문 제출', '6. 유의사항\n 가. 선발 결과는 개별 통보합니다', FORM_BOX];
+      const LIST = [COVER, '[붙임]\n[별지 제1호 서식] 장학금 신청서 1부\n[별지 제2호 서식] 개인정보 수집·이용 동의서 1부', '4. 신청기간 : 2026. 12. 1. ~ 12. 10.', FORM_BOX];   // 목록 줄이 줄 머리에서 그 서식 이름으로 시작한다
+      const CONSENT = '개인정보 수집·이용 동의서\n□ 동의함   □ 동의하지 않음\n2026년   월   일\n신청인 :            (서명)';
+      const MULTI = [COVER, `${FORM_BOX}\n※ 붙임: 개인정보 수집·이용 동의서 1부`, CONSENT];   // 앞 서식(신청서) 쪽 본문 가운데에 뒤 서식(동의서)의 이름이 나온다 — 두 쪽 다 서식 쪽이다
+      const at = (P, line) => FPG.formStartPage('/없는/사본.pdf', line, { pageText: (pdf, n) => P[n - 1], pages: P.length });
+      let threw = '';
+      try { FPG.formStartPage('/없는/사본.pdf', '장학금 신청서', { pageText: () => FORM_BOX }); } catch (e) { threw = e.message ? '던짐' : ''; }
+      eq('  🔴 공고 본문이 제출 서류 목록에서 부른 서식 이름(앞쪽)에서 자르지 않는다(리뷰 2026-11-23) — 4쪽 공고(2쪽 「가. 장학금 신청서 1부([별지 제1호 서식])」 · 4쪽 서식 머리 줄 끝에 「(앞쪽)」 칸)는 4쪽 · 5쪽 공고(2쪽 「가. [별지 제1호 서식] 장학금 신청서 1부」 · 머리글과 제목을 한 줄로 적은 답 — PDF 는 「(앞쪽)」 칸을 붙이고 두 줄로 꺾는다)는 5쪽 · 제목만 적은 답도 5쪽 · 🔴 목록 줄이 줄 머리에서 그 이름으로 시작해도 그 쪽이 서식 쪽(classifyPage)이 아니면 그 쪽에서 자르지 않고, 그 줄이 걸린 뒤쪽의 진짜 서식 쪽(4쪽)을 고른다(2026-11-23 — 첫 번째로 걸린 쪽만 보고 포기하면 AI 의 답을 버린다) · 🔴 앞 서식 쪽 본문 가운데 든 뒤 서식의 이름(「※ 붙임: 개인정보 수집·이용 동의서 1부」)에서 그 서식을 시작하지 않는다 — 줄 머리에서만 찾는다(3쪽) · 쪽 수를 못 읽으면(쪽 도구 없음) 던진다(「서식 쪽 없음」으로 적지 않게)',
+        [at(A4, '[별지 제1호 서식]'), at(B5, '[별지 제1호 서식] 장학금 신청서'), at(B5, '장학금 신청서'), at(LIST, '[별지 제1호 서식]'), at(MULTI, '개인정보 수집·이용 동의서'),
+          [A4, B5, LIST, MULTI].map((P) => P.map((t, i) => FPG.classifyPage(t, i + 1)).join('')), threw],
+        [4, 5, 5, 4, 3, ['noticenoticenoticeform', 'noticenoticenoticenoticeform', 'noticenoticenoticeform', 'noticeformform'], '던짐']);
+    }
+    const asked = [];
+    eq('  서식 쪽 구간(form-pages aiFormRange) — 붙은 문서(mixed)이고 그 줄을 찾았으면 그 쪽부터 끝까지 한 구간(찾기에는 AI 가 짚은 줄을 넘긴다) · 못 찾았으면 null(쪽 글자 표식으로 고르는 예전 길) · AI 의 답이 없어도 null(예전 길) · 내용 문서·통째로 신청 양식·이 공고 문서 아님은 none(그 파일에서는 떼지 않는다) · 통째로 신청 양식은 양식 PDF 로봇이 맡는 파일이면 none, 그 로봇이 못 보는 파일이면 전부가 서식 쪽(2026-11-22) · 본편이 이 셈으로 떼고, none 이면 바꾸지도 않고 그렇게 적는다',
+      [FPG.aiFormRange({ role: 'mixed', formStart: '[별지 1]' }, 7, (line) => { asked.push(line); return 5; }), asked, FPG.aiFormRange({ role: 'mixed', formStart: '[별지 1]' }, 7, () => 1), FPG.aiFormRange({ role: 'mixed', formStart: '[별지 1]' }, 7, () => null),
+        FPG.aiFormRange(null, 7, () => 5), ['content', 'form', 'other'].map((role) => FPG.aiFormRange({ role, formStart: '' }, 7, () => 5)), FPG.aiFormRange({ role: 'form', formStart: '' }, 7, () => 5, false),
+        /let ranges = aiFormRange\(ai, pc\.pages, \(line\) => formStartPage\(conv\.pdf, line, \{ pages: pc\.pages \}\), handled\);\s*\n\s*if \(!Array\.isArray\(ranges\)\) \{/.test(fpgSrc),
+        /if \(aiFormRange\(ai, 0, \(\) => null, handled\) === 'none'\) \{ next\.push\(\{ src: f\.name, srcBytes, none: true, at: today, why: AI_NONE\[ai\.role\], ai: sig \}\); return; \}/.test(fpgSrc)],
+      [[[5, 7]], ['[별지 1]'], [[1, 7]], null, null, ['none', 'none', 'none'], [[1, 7]], true, true]);
+    {
+      /* 통째로 신청 양식(AI: form)을 누가 PDF 로 올리나 — 양식 PDF 로봇은 신청서 로봇이 받은 원본(forms-index · 이 공고의 줄)만 본다 */
+      const hashOf = (f) => ({ 'form-x-1.hwp': 'hA', 'form-x-2.hwp': 'hB' }[f] || '');
+      eq('  🔴 통째로 신청 양식(AI: form)은 양식 PDF 로봇이 맡는 파일이면(이 공고의 신청서 원본 목록에 그 파일 — 이름이 같거나 바이트가 같다) 서식 쪽 떼기가 안 뗀다 · 그 목록에 없는 파일(「붙임2.hwp」처럼 이름에 신청서 티가 없어 자격 색인에만 있는 것)은 서식 쪽 떼기가 통째로 올린다 — 안 그러면 그 신청서는 앱 어디에도 안 선다(formPdfHandles · 본편이 이 셈을 쓴다)',
+        [FPG.formPdfHandles([{ file: 'form-x-1.hwp' }], 'form-x-1.hwp', 'hZ', hashOf), FPG.formPdfHandles([{ file: 'form-x-1.hwp' }], 'elig-x-1.hwp', 'hA', hashOf),
+          FPG.formPdfHandles([{ file: 'form-x-2.hwp' }], 'elig-x-1.hwp', 'hA', hashOf), FPG.formPdfHandles([], 'elig-x-1.hwp', 'hA', hashOf), FPG.formPdfHandles([{ file: 'form-x-1.hwp' }], 'elig-x-1.hwp', '', hashOf),
+          /const handled = !!ai && ai\.role === 'form' && formPdfHandles\(formRows, f\.name, fileHash16\(f\.src\), \(file\) => fileHash16\(path\.join\(extractedDir, file\)\)\);/.test(fpgSrc),
+          /const formRows = noticeFormRows\(regById\.get\(t\.id\), noticeIndex, sameTitle\);/.test(fpgSrc)],
+        [true, true, false, false, false, true, true]);
+    }
+    eq('  읽는 글 쪽 구간(doc-pdf cutRange) — 붙은 문서이고 서식이 2쪽 이후에 시작할 때만 그 앞쪽까지 · 첫 쪽부터 서식이거나 그 줄을 못 찾았으면 자르지 않는다(통째로 둔다) · 붙은 문서가 아니면 자르지 않는다',
+      [DPD.cutRange({ role: 'mixed' }, 5), DPD.cutRange({ role: 'mixed' }, 2), DPD.cutRange({ role: 'mixed' }, 1), DPD.cutRange({ role: 'mixed' }, null), DPD.cutRange({ role: 'content' }, 5), DPD.cutRange(null, 5)],
+      [[[1, 4]], [[1, 1]], null, null, null, null]);
+    {
+      const db = paidBox('hdj-doc-cut-');
+      try {
+        const NOTICE = '2026 장학생 선발 공고.hwp', GUIDE = '선발 안내.hwp', KEY = `m1|${GUIDE}`;
+        db.write('data/registered.json', { items: [{ id: 'm1', name: '붙은 문서가 달린 공고', deadline: LATER, sourceUrl: 'https://x.ac.kr/v?id=1', attachments: [{ name: NOTICE, url: 'https://x.ac.kr/f/1' }, { name: GUIDE, url: 'https://x.ac.kr/f/2' }] }] });
+        db.write('data/activities.json', { items: [] }); db.write('data/kosaf-open.json', { items: [] });
+        const BYTES = { '/f/1': Buffer.alloc(2000, 0x41), '/f/2': Buffer.alloc(2000, 0x42) };
+        db.write('src-1.bin', BYTES['/f/1']); db.write('src-2.bin', BYTES['/f/2']);
+        const H1 = AR.fileHash16(db.abs('src-1.bin')), H2 = AR.fileHash16(db.abs('src-2.bin'));
+        /* AI 의 답 — 공고문은 자격 로봇이 받아 올린 이름을 모르는 답(attach 없음 — 받은 원본의 바이트로 찾는다) · 안내문은 이름을 아는 답(내용 문서) */
+        const table = (formStart) => ({ m1: { 'elig-m1-1.hwp': { file: 'elig-m1-1.hwp', attach: null, hash: H1, role: 'mixed', formStart, why: '표본', by: 'read' },
+          'form-m1-2.hwp': { file: 'form-m1-2.hwp', attach: GUIDE, hash: H2, role: 'content', formStart: '', why: '표본', by: 'read' } } });
+        const calls = [], lines = [], cuts = [];
+        const TXT = '가나다라마바사아자차카타파하'.repeat(5);
+        const opts = { root: db.dir, today: T, isApplicationForm: () => false, log: quiet, relax: () => ({ ok: false, why: '시험 — 다시 가지 않음' }), origText: () => TXT, pdfText: () => TXT,
+          fetchImpl: async (url) => { const p = new URL(url).pathname; calls.push(p); return { ok: true, status: 200, arrayBuffer: async () => BYTES[p] }; },
+          convert: (from, out) => { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, '%PDF-1.4 통째 사본'); return { ok: true, out, pages: 5, bytes: 22 }; },
+          cutPdf: (from, ranges, out) => { cuts.push(ranges); fs.writeFileSync(out, '%PDF 읽는 글 쪽'); return { ok: true, pages: ranges[0][1], bytes: 15 }; } };
+        const run = async (over) => {
+          calls.length = 0;
+          const r = await DPD.runDocPdf({ ...opts, ...over });
+          const idx = db.json('data/docs-pdf/index.json') || { items: {}, tried: {} };
+          const rows = Object.fromEntries((idx.items.m1 || []).map((x) => [x.name, x]));
+          return { r, calls: [...calls], rows, tried: idx.tried || {}, text: Object.fromEntries(Object.values(rows).map((x) => [x.name, db.read(`data/docs-pdf/${x.file}`)])), report: db.read('collector/doc-pdf-report.md') || '' };
+        };
+        const first = await run({ aiRoles: table('[별지 1] 장학금 신청서'), startPage: (pdf, line) => { lines.push(line); return 4; } }), firstCuts = cuts.slice();
+        const again = await run({ aiRoles: table('[별지 1] 장학금 신청서'), startPage: () => 4 });
+        const moved = await run({ aiRoles: table('장학금 신청서'), startPage: () => 1 });
+        const steady = await run({ aiRoles: table('장학금 신청서'), startPage: () => 1 });
+        const noTool = await run({ aiRoles: table('[서식 1]'), startPage: () => 4, cutPdf: () => ({ ok: false, why: '쪽 도구 없음' }) });
+        const retry = await run({ aiRoles: table('[서식 1]'), startPage: () => 4 });   // 같은 답 · 쪽 도구가 돌아왔다
+        const gone = await run({ aiRoles: {}, startPage: () => 4 });
+        const none = await run({ aiRoles: table('[서식 3]'), startPage: () => null }), noneAgain = await run({ aiRoles: table('[서식 3]'), startPage: () => null });
+        const crash = await run({ aiRoles: table('[서식 2]'), startPage: () => 4, cutPdf: () => { throw new Error('ENOSPC: no space left on device'); } });
+        const lost = await run({ aiRoles: table('[서식 2]'), startPage: () => { throw new Error('도구 없음(pdfinfo)'); } });   // 쪽 수를 못 읽어 쪽 찾기가 던진다(formStartPage)
+        const n1 = first.rows[NOTICE] || {}, g1 = first.rows[GUIDE] || {};
+        eq('  본편(공고문 PDF 로봇) — 붙은 문서는 읽는 글 쪽만 남긴다: 서식이 4쪽에서 시작하면 1~3쪽만(cut · 쪽 수·크기는 자른 사본의 것 · 글자 대조는 자르기 전 사본 전체로 잰 값 그대로) · 이름을 모르는 답은 받은 원본의 바이트로 찾는다 · 쪽 찾기에는 AI 가 짚은 줄을 넘긴다 · 줄에 그 답(ai)과 원본의 바이트 해시(srcHash)를 적는다 · 내용 문서는 통째로(자르지 않는다 · ai 칸도 없다) · 리포트에 한 줄',
+          [first.calls, [n1.cut, n1.pages, n1.bytes, n1.kept, n1.ai, n1.srcHash === H1], first.text[NOTICE], ['cut' in g1, 'ai' in g1, g1.pages, g1.bytes, g1.srcHash === H2], first.text[GUIDE], lines, firstCuts,
+            /읽는 글 쪽만 남긴 사본 1개/.test(first.report)],
+          [['/f/1', '/f/2'], ['1~3쪽', 3, 15, 1, 'mixed|[별지1]장학금신청서', true], '%PDF 읽는 글 쪽', [false, false, 5, 22, true], '%PDF-1.4 통째 사본', ['[별지 1] 장학금 신청서'], [[[1, 3]]], true]);
+        const m = moved.rows[NOTICE] || {}, t = noTool.rows[NOTICE] || {}, c = crash.rows[NOTICE] || {}, z = gone.rows[NOTICE] || {};
+        eq('  같은 답이면 다시 받지 않는다(받기 0번 — 줄의 srcHash 로 같은 답을 찾는다) · AI 가 짚은 줄이 바뀌면 그 첨부만 다시 만든다: 서식이 첫 쪽부터면 통째로(자르지 않고 그 답만 적어 둔다 — 날마다 다시 받지 않게) · 쪽을 못 떼어도(도구가 못 한다고 하든 · 던지든) 사본을 버리지 않는다(통째로 싣는다 · 실패 0) · AI 의 답이 사라지면 자른 사본을 통째 사본으로 되돌린다',
+          [again.calls, again.r.skipped, moved.calls, ['cut' in m, m.pages, m.ai, moved.text[NOTICE]], steady.calls, noTool.calls, ['cut' in t, noTool.text[NOTICE]],
+            [crash.r.failed.length, 'cut' in c, crash.text[NOTICE]], [(retry.rows[NOTICE] || {}).cut, gone.calls, 'cut' in z, 'ai' in z, gone.text[NOTICE]]],
+          [[], 2, ['/f/1'], [false, 5, 'mixed|장학금신청서', '%PDF-1.4 통째 사본'], [], ['/f/1'], [false, '%PDF-1.4 통째 사본'], [0, false, '%PDF-1.4 통째 사본'], ['1~3쪽', ['/f/1'], false, false, '%PDF-1.4 통째 사본']]);
+        const rt = retry.rows[NOTICE] || {}, nn = none.rows[NOTICE] || {}, ls = lost.rows[NOTICE] || {};
+        eq('  🔴 쪽을 못 뗐으면(쪽 도구가 못 한다고 하든 · 던지든 · 쪽 수를 못 읽어 쪽 찾기가 던지든) 그 답(ai)을 줄에 적지 않는다(리뷰 2026-11-23) — 다음 실행이 다시 받아 자른다(한 번 못 뗀 통째 사본이 「그 답으로 만들었다」로 끝까지 남지 않게 · 실패 0) · 서식 쪽을 못 찾았거나 첫 쪽부터 서식이면 그 답을 적는다(자를 것이 없다 — 날마다 다시 받지 않게)',
+          [['ai' in t, retry.calls, rt.cut, rt.ai], ['ai' in c, lost.calls, 'ai' in ls, lost.r.failed.length, lost.text[NOTICE]], [nn.ai, 'cut' in nn, noneAgain.calls], m.ai],
+          [[false, ['/f/1'], '1~3쪽', 'mixed|[서식1]'], [false, ['/f/1'], false, 0, '%PDF-1.4 통째 사본'], ['mixed|[서식3]', false, []], 'mixed|장학금신청서']);
+        /* 최종 검토가 안내문 사본을 내렸다 — 줄이 없고 실패 장부에 review 표시(한 달 전) */
+        const idx = db.json('data/docs-pdf/index.json');
+        const mark = (mk) => db.write('data/docs-pdf/index.json', { ...idx, items: { m1: idx.items.m1.filter((x) => x.name !== GUIDE) }, tried: { [KEY]: { at: plus(-30), verdict: 'broken', mk, review: true } } });
+        const guideFile = `data/docs-pdf/${(idx.items.m1.find((x) => x.name === GUIDE) || {}).file}`, guideBefore = db.exists(guideFile);   // 최종 검토는 색인만 고친다 — 그 사본 파일은 남아 있다
+        mark(DPD.MAKER);
+        const rest = await run({ aiRoles: {} });
+        const guideAfter = db.exists(guideFile);
+        mark(DPD.MAKER - 1);
+        const lift = await run({ aiRoles: {} });
+        eq('  🔴 본편(공고문 PDF 로봇) — 최종 검토가 내린 사본은 한 달이 지나도 다시 받지도 만들지도 않는다(받기 0번 · 쉬는 중 1 · 줄 없음 · 표시 그대로 · 최종 검토가 색인만 고치고 남긴 그 사본 파일은 공고 폴더 정리가 지운다) · 만드는 법의 판 번호가 바뀌면 다시 만들고 표시를 지운다',
+          [rest.calls, rest.r.rested, GUIDE in rest.rows, Object.keys(rest.tried), [guideBefore, guideAfter], lift.calls, GUIDE in lift.rows, Object.keys(lift.tried)],
+          [[], 1, false, [KEY], [true, false], ['/f/2'], true, []]);
+        /* 6번이 자른 공고문 사본을 「읽는 글 쪽이 빠졌다」고 내렸다(최종 검토와 같은 꼴 — 색인만) · 그 검토가 서식이 시작되는 줄을 새로 냈다(resplit) */
+        const cutRun = await run({ aiRoles: table('[별지 1] 장학금 신청서'), startPage: () => 4 });
+        const cutRow = cutRun.rows[NOTICE] || {};
+        PV.applyPdfVerdicts({ root: db.dir, verdicts: [{ id: 'm1', kind: 'doc', file: `docs-pdf/${cutRow.file}`, bytes: cutRow.bytes, verdict: 'broken', why: '제출 서류 쪽이 빠졌다' }], today: T, deleteFiles: false });
+        const markNow = ((db.json('data/docs-pdf/index.json') || {}).tried || {})[`m1|${NOTICE}`] || {};
+        const held = await run({ aiRoles: table('[별지 1] 장학금 신청서'), startPage: () => 4 });
+        const resplit = await run({ aiRoles: table('[별지 제1호 서식]'), startPage: () => 3 });
+        const re = resplit.rows[NOTICE] || {};
+        eq('  🔴 본편(공고문 PDF 로봇) — 최종 검토가 내린 자른 사본의 표시에는 그 사본을 만든 AI 의 답(ai)과 원본 바이트(srcHash)가 남는다 · 그 답이 그대로인 동안은 쉰다(받기 0번 · 줄 없음) · 6번이 갈라낸 자리를 고쳐 서식이 시작되는 줄이 바뀌면(resplit) 표시를 풀고 새 자리로 다시 만든다(리뷰 2026-11-23 — 안 그러면 서식 쪽 떼기만 새 줄로 다시 떼고 그 공고는 공고문 사본이 끝까지 없다)',
+          [[cutRow.cut, markNow.review, markNow.ai, markNow.srcHash === H1, markNow.verdict], [held.calls, NOTICE in held.rows, held.r.rested], [resplit.calls, re.cut, re.ai, `m1|${NOTICE}` in resplit.tried]],
+          [['1~3쪽', true, 'mixed|[별지1]장학금신청서', true, 'broken'], [[], false, 1], [['/f/1'], '1~2쪽', 'mixed|[별지제1호서식]', false]]);
+      } finally { db.done(); }
+    }
+    {
+      /* AI 가 통째로 신청 양식이라 한, 이름이 공고문인 첨부 — 그 파일의 사본은 신청서 칸이 맡는다(양식 PDF · 자격 색인에만 있으면 서식 쪽 떼기가 통째로) */
+      const qb = paidBox('hdj-doc-asform-');
+      try {
+        const NAMED = '2026 장학생 선발 공고.hwp', BYHASH = '선발 안내.hwp', OLD = 'data/docs-pdf/q1/1-2026_장학생_선발_공고.pdf';
+        qb.write('data/registered.json', { items: [{ id: 'q1', name: '서식만 든 공고문 이름의 첨부', deadline: LATER, sourceUrl: 'https://x.ac.kr/v?id=3', attachments: [{ name: NAMED, url: 'https://x.ac.kr/f/a' }, { name: BYHASH, url: 'https://x.ac.kr/f/b' }] }] });
+        qb.write('data/activities.json', { items: [] }); qb.write('data/kosaf-open.json', { items: [] });
+        const BYTES = { '/f/a': Buffer.alloc(2000, 0x51), '/f/b': Buffer.alloc(2000, 0x52) };
+        qb.write('b.bin', BYTES['/f/b']);
+        const HB = AR.fileHash16(qb.abs('b.bin'));
+        qb.write(OLD, '%PDF-1.4 답이 오기 전에 바꿔 둔 사본');   // AI 의 답이 오기 전에 실린 공고문 사본
+        qb.write('data/docs-pdf/index.json', { updatedAt: DAY, items: { q1: [{ file: 'q1/1-2026_장학생_선발_공고.pdf', name: NAMED, pages: 1, bytes: 30, fonts: FPD.FONT_STAMP, kept: 1, mk: DPD.MAKER, at: DAY }] }, tried: {} });
+        /* 하나는 이름을 아는 답(신청서 로봇이 받은 것) · 하나는 이름을 모르는 답(자격 로봇이 받은 것 — 받은 바이트로만 찾는다) */
+        const table = (roleB) => ({ q1: { 'form-q1-1.hwp': { file: 'form-q1-1.hwp', attach: NAMED, hash: 'ffffffffffffffff', role: 'form', formStart: '', why: '표본', by: 'read' },
+          'elig-q1-2.hwp': { file: 'elig-q1-2.hwp', attach: null, hash: HB, role: roleB, formStart: '', why: '표본', by: 'read' } } });
+        const calls = [], TXT = '가나다라마바사아자차카타파하'.repeat(5);
+        const run = async (aiRoles) => {
+          calls.length = 0;
+          const r = await DPD.runDocPdf({ root: qb.dir, today: T, isApplicationForm: () => false, log: quiet, relax: () => ({ ok: false, why: '시험' }), origText: () => TXT, pdfText: () => TXT, aiRoles,
+            fetchImpl: async (url) => { const p = new URL(url).pathname; calls.push(p); return { ok: true, status: 200, arrayBuffer: async () => BYTES[p] }; },
+            convert: (from, out) => { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, '%PDF-1.4 통째 사본'); return { ok: true, out, pages: 2, bytes: 22 }; } });
+          const idx = qb.json('data/docs-pdf/index.json') || { items: {}, tried: {} };
+          return { r, calls: [...calls], rows: ((idx.items || {}).q1 || []).map((x) => x.name), tried: idx.tried || {}, report: qb.read('collector/doc-pdf-report.md') || '' };
+        };
+        const asForm = await run(table('form')), still = await run(table('form')), flipped = await run(table('content'));
+        const tb = asForm.tried[`q1|${BYHASH}`] || {};
+        eq('  🔴 본편(공고문 PDF 로봇) — AI 가 통째로 신청 양식이라 한 첨부는 바꾸지 않는다(리뷰 2026-11-23 — 바꾸면 같은 파일의 사본이 둘이 되고 6번이 둘 다 돈 내고 본다): 이름을 아는 답이면 받지도 않고 · 이름을 모르는 답은 받은 바이트로 알아보고 안 바꾸며 그 바이트를 장부에 적어 다음 실행은 받지 않는다 · 답이 오기 전에 실린 사본은 내린다(줄·파일) · 실패로 세지 않고 리포트에 한 줄 · AI 의 답이 바뀌면(내용 문서) 사흘 쉬지 않고 바로 바꾼다',
+          [[asForm.calls, asForm.rows, qb.exists(OLD), asForm.r.asForm.map((x) => x.name), asForm.r.failed.length, [tb.form, tb.srcHash === HB], /AI 가 통째로 신청 양식이라 한 첨부 2개/.test(asForm.report)],
+            [still.calls, still.rows, still.r.asForm.length], [flipped.calls, flipped.rows, `q1|${BYHASH}` in flipped.tried]],
+          [[['/f/b'], [], false, [NAMED, BYHASH], 0, [true, true], true], [[], [], 2], [['/f/b'], [BYHASH], false]]);
+      } finally { qb.done(); }
+    }
+
+    /* 본편에서(서식 쪽 떼기 로봇 · 두 로봇의 같은 쪽 찾기) — 쪽 도구(poppler) 넷을 가짜로 세워 진짜 본편을 돌린다(이 컴퓨터에도 로봇 러너에도 진짜 도구가 있든 없든 같은 결과):
+       쪽 글자는 그 PDF 곁의 표본 글(<파일>.p<쪽>.txt)에서 읽고 · 쪽 수는 그 표본 글의 개수 · 뗀 쪽은 「<파일> n쪽」 한 줄짜리 파일로 낸다 */
+    {
+      const pb = paidBox('hdj-form-pages-run-');
+      const PATH0 = process.env.PATH;
+      try {
+        const tool = (name, body) => { pb.write(`bin/${name}`, `#!/bin/sh\n${body}\n`); fs.chmodSync(pb.abs(`bin/${name}`), 0o755); };
+        tool('pdfinfo', '[ "$1" = "-v" ] && { echo "pdfinfo version 0"; exit 0; }\necho "Pages:          $(ls "$1".p*.txt 2>/dev/null | wc -l | tr -d " ")"');
+        tool('pdftotext', 'cat "$6.p$3.txt" 2>/dev/null\nexit 0');
+        tool('pdfseparate', 'p="$2"; while [ "$p" -le "$4" ]; do printf \'%%PDF-1.4 %s %s쪽\\n\' "$(basename "$5")" "$p" > "$(printf "$6" "$p")"; p=$((p+1)); done');
+        tool('pdfunite', 'for last; do :; done\n: > "$last"\nwhile [ $# -gt 1 ]; do cat "$1" >> "$last"; shift; done');
+        process.env.PATH = `${pb.abs('bin')}${path.delimiter}${PATH0}`;
+        const NOTICE_P = '2026년 ○○장학회 장학생 선발 공고\n1. 지원자격 : 재학생\n2. 제출서류: [별지 1호 서식] 1부, 재학증명서 1부\n3. 신청기간 : 10.1~10.20';
+        const FORM_P = '[별지 1호 서식]\n장학생 신청서\n성   명 |          | 생년월일 |        |\n학   과 |          | 학   번  |        |\n위와 같이 신청합니다.\n2026년   월   일\n신청인 :            (서명 또는 인)\n○○장학회 귀하';
+        const GUIDE_P = '작성 요령\n1. 정자로 기재합니다\n2. 증빙 서류를 뒤에 붙입니다';
+        const doc = (f, pages) => { pb.write(`collector/extracted/${f}`, `%PDF-1.4 표본 원본 ${f}`); pages.forEach((text, i) => pb.write(`collector/extracted/${f}.p${i + 1}.txt`, text)); };
+        doc('elig-p1-1.pdf', [NOTICE_P, GUIDE_P, FORM_P, GUIDE_P]);   // 붙은 문서 — 서식은 3쪽에서 시작한다(1쪽 본문에 그 서식 이름이 한 번 나오고 · 4쪽은 쪽 글자 표식으로는 서식이 아니다)
+        doc('elig-p1-2.pdf', [NOTICE_P, FORM_P]);                     // AI 는 내용 문서라 한다(쪽 글자 표식으로는 2쪽이 서식)
+        doc('elig-p1-3.pdf', [NOTICE_P, FORM_P]);                     // AI 의 답이 없다
+        pb.write('collector/extracted/elig-docs.json', { P1: { files: ['elig-p1-1.pdf', 'elig-p1-2.pdf', 'elig-p1-3.pdf'] } });
+        pb.write('data/registered.json', { items: [{ id: 'P1', name: '붙은 문서가 달린 공고', deadline: LATER, attachments: [] }] });
+        const h = (f) => AR.fileHash16(pb.abs(`collector/extracted/${f}`));
+        const answers = (formStart) => pb.write('collector/attach-role-ai.json', { items: { P1: { at: T, docs: [
+          { file: 'elig-p1-1.pdf', attach: null, hash: h('elig-p1-1.pdf'), role: 'mixed', formStart, why: '표본' }, { file: 'elig-p1-2.pdf', attach: null, hash: h('elig-p1-2.pdf'), role: 'content', formStart: '', why: '표본' }] } } });
+        const listed = () => ((pb.json('data/form-pages/index.json') || { items: {} }).items.P1 || []);
+        const run = () => { const r = FPG.runFormPages({ root: pb.dir, today: T, log: quiet }); return { done: r.done.length, failed: r.failed.map((f) => f.why), rows: listed().map((x) => [x.src, x.file || null, x.srcPages || null, x.none ? x.why || x.verdict || '' : null, x.ai || null]) }; };
+        const machine = run();
+        answers('[별지 1호 서식]');
+        const guided = run(), text1 = pb.read('data/form-pages/P1/1-elig-p1-1_p3-4.pdf'), olds = ['P1/1-elig-p1-1_p3-3.pdf', 'P1/2-elig-p1-2_p2-2.pdf'].map((f) => pb.exists(`data/form-pages/${f}`));
+        const kept = run();
+        const row = listed()[0] || {};
+        PV.applyPdfVerdicts({ root: pb.dir, verdicts: [{ id: 'P1', kind: 'pages', file: `form-pages/${row.file}`, bytes: row.bytes, verdict: 'wrong', why: '읽는 글이 들었다' }], today: T, deleteFiles: false });   // 최종 검토와 같은 꼴 — 색인만 고친다(파일은 남는다)
+        const downed = run(), downFile = pb.exists('data/form-pages/P1/1-elig-p1-1_p3-4.pdf');
+        answers('장학생 신청서');
+        const reAsked = run();
+        const SIG = 'mixed|[별지1호서식]', OTHER = ['elig-p1-3.pdf', 'P1/3-elig-p1-3_p2-2.pdf', '2', null, null];
+        eq('  본편(서식 쪽 떼기 로봇 · 가짜 쪽 도구) — AI 의 답이 없으면 예전처럼 쪽 글자 표식으로 고른다(3쪽만) · 붙은 문서라는 답이 오면 AI 가 짚은 줄이 **한 줄로 통째** 있는 쪽(3쪽 — 본문에 그 이름이 나오는 1쪽이 아니다)부터 끝까지(3~4쪽)를 다시 떼고 옛 사본은 지운다 · 내용 문서라 한 파일은 떼지 않고 그렇게 적는다(옛 사본을 지운다) · 답이 없는 파일은 그대로 · 같은 답이면 다시 안 한다',
+          [machine, [guided.done, guided.failed, guided.rows], text1, olds, [kept.done, JSON.stringify(kept.rows) === JSON.stringify(guided.rows)]],
+          [{ done: 3, failed: [], rows: [['elig-p1-1.pdf', 'P1/1-elig-p1-1_p3-3.pdf', '3', null, null], ['elig-p1-2.pdf', 'P1/2-elig-p1-2_p2-2.pdf', '2', null, null], OTHER] },
+            [1, [], [['elig-p1-1.pdf', 'P1/1-elig-p1-1_p3-4.pdf', '3~4', null, SIG], ['elig-p1-2.pdf', null, null, 'AI: 서식 없는 내용 문서', 'content|'], OTHER]],
+            '%PDF-1.4 elig-p1-1.pdf 3쪽\n%PDF-1.4 elig-p1-1.pdf 4쪽\n', [false, false], [0, true]]);
+        eq('  🔴 본편(서식 쪽 떼기 로봇) — 최종 검토가 내린 서식 쪽은 다시 떼지 않는다(뗀 것 0 · 줄은 「서식 쪽 없음」 그대로 · 줄에는 판정만 — AI 의 까닭은 앱이 받는 색인에 안 옮긴다) · 🔴 최종 검토가 색인만 고치고 남긴 그 파일은 이 로봇이 공고 폴더 정리에서 지운다(파일 없음) · AI 가 짚은 줄이 바뀌면 그때 다시 뗀다',
+          [downed.done, downed.rows[0], downFile, reAsked.done, reAsked.rows[0], pb.exists('data/form-pages/P1/1-elig-p1-1_p3-4.pdf')],
+          [0, ['elig-p1-1.pdf', null, null, 'wrong', SIG], false, 1, ['elig-p1-1.pdf', 'P1/1-elig-p1-1_p3-4.pdf', '3~4', null, 'mixed|장학생신청서'], true]);
+        /* 공고문 PDF 로봇도 같은 쪽 찾기·쪽 떼기를 쓴다(넘겨주지 않은 기본값 — form-pages 의 formStartPage · extractRanges) — 가짜 변환이 4쪽짜리 사본과 그 쪽 글을 낸다 */
+        pb.write('data/registered.json', { items: [{ id: 'P2', name: '붙은 문서가 달린 공고 둘', deadline: LATER, sourceUrl: 'https://x.ac.kr/v?id=2', attachments: [{ name: '2026 장학생 선발 공고.hwp', url: 'https://x.ac.kr/f/9' }] }] });
+        pb.write('data/activities.json', { items: [] }); pb.write('data/kosaf-open.json', { items: [] });
+        const BYTES = Buffer.alloc(2000, 0x43); pb.write('src-9.bin', BYTES);
+        const TXT = '가나다라마바사아자차카타파하'.repeat(5);
+        const dr = await DPD.runDocPdf({ root: pb.dir, today: T, isApplicationForm: () => false, log: quiet, relax: () => ({ ok: false, why: '시험 — 다시 가지 않음' }), origText: () => TXT, pdfText: () => TXT,
+          fetchImpl: async () => ({ ok: true, status: 200, arrayBuffer: async () => BYTES }),
+          convert: (from, out) => { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, '%PDF-1.4 통째 사본'); [NOTICE_P, GUIDE_P, FORM_P, GUIDE_P].forEach((text, i) => fs.writeFileSync(`${out}.p${i + 1}.txt`, text)); return { ok: true, out, pages: 4, bytes: 22 }; },
+          aiRoles: { P2: { 'elig-p2-1.hwp': { file: 'elig-p2-1.hwp', attach: null, hash: AR.fileHash16(pb.abs('src-9.bin')), role: 'mixed', formStart: '[별지 1호 서식]', why: '표본', by: 'read' } } } });
+        const made = ((pb.json('data/docs-pdf/index.json') || { items: {} }).items.P2 || [])[0] || {};
+        eq('  본편(공고문 PDF 로봇 · 같은 가짜 쪽 도구 · 쪽 찾기와 쪽 떼기는 넘겨주지 않은 기본값) — 서식 쪽 떼기 로봇과 **같은 쪽**(3쪽)에서 가른다: 읽는 글 쪽은 1~2쪽 · 사본 파일에는 그 두 쪽만',
+          [dr.done.length, dr.failed.map((f) => f.why), made.cut, made.pages, pb.read(`data/docs-pdf/${made.file}`)], [1, [], '1~2쪽', 2, '%PDF-1.4 out.pdf 1쪽\n%PDF-1.4 out.pdf 2쪽\n']);
+      } finally { process.env.PATH = PATH0; pb.done(); }
+    }
+
+    /* ⑦-2 서식이 시작되는 줄은 한 번 정해지면 그대로 둔다(final-review keepFormStart · 2026-11-22) — 둘째 AI 가 같은 줄을 말만 바꿔 적을 때마다
+       변환 로봇이 다시 떼고 다시 받으면, 그렇게 새로 생긴 사본을 6번이 돈 내고 또 본다 */
+    {
+      const parts = [{ tag: 'A1', file: 'form-k1-1.hwp', attach: '붙임1.hwp', hash: 'hk', label: '첨부 [A1] 붙임1.hwp', text: '장학생 선발 공고와 신청서' }];
+      const roles4 = [{ file: 'form-k1-1.hwp', attach: '붙임1.hwp', hash: 'hk', role: 'mixed', formStart: '[별지 제1호 서식] 장학금 신청서', why: '공고문 뒤에 신청서' }];
+      const entry0 = { title: '', host: '', eligibility: ['다문화가정의 자녀인 학부 재학생'], excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, head: 0, deadline: null, hash: 'h', readAt: plus(-1) };
+      const answer = (pdfs) => ({ ...base, eligibility: [L('다문화가정의 자녀인 학부 재학생')], attachments: [{ tag: 'A1', role: 'mixed', formStart: '장학금 신청서 (별지 제1호 서식)', why: '공고문 뒤에 신청서' }], pdfs, summary: '고친 것 없음' });
+      const sent = [{ tag: 'P1', kind: 'pages', file: 'form-pages/k1/1-x_p4-5.pdf', name: '공고문 안 신청서 서식 (4~5쪽)', bytes: 10, pages: 2, sent: true }];
+      const review = (verdict) => FR.applyReview({ it: { id: 'k1', name: '장학생 선발 공고' }, parts, entry: entry0, roles4, out: answer([{ tag: 'P1', verdict, why: '' }]), pdfs: sent, wonIn, today: plus(0) });
+      const same = review('ok'), resplit = review('wrong');
+      eq('⑦-2 🔴 서식이 시작되는 줄은 한 번 정해지면 그대로 둔다(keepFormStart) — 둘째 AI 가 같은 줄을 말만 바꿔 적어도 앞선 줄(4번의 답)을 싣는다 · 변환 로봇의 「같은 답인가」(aiSig)도 같다 → 다시 떼지도 다시 받지도 않는다 · 구분이 바뀐 것으로 적지 않는다 · 🔴 그 공고의 갈라낸 사본(서식 쪽)을 잘못됐다고 본 검토면 새 줄을 싣는다(그 줄로 가른 자리가 틀렸다는 뜻)',
+        [same.roles.map((d) => d.formStart), AR.aiSig(same.roles[0]) === AR.aiSig(roles4[0]), same.changes.filter((c) => c.field === 'attachments').length, resplit.roles.map((d) => d.formStart)],
+        [['[별지 제1호 서식] 장학금 신청서'], true, 0, ['장학금 신청서 (별지 제1호 서식)']]);
+      const R = (role, formStart, hash = 'hk') => ({ file: 'form-k1-1.hwp', attach: '붙임1.hwp', hash, role, formStart, why: '' });
+      const ks = (roles, opt) => FR.keepFormStart(roles, opt).map((d) => [d.role, d.formStart]);
+      eq('  앞선 줄을 고르는 차례 — 지난 검토의 답(그 파일의 바이트가 그대로일 때) → 4번의 답 · 지난 검토가 다른 바이트를 봤으면 4번의 답 · 앞선 답에 줄이 없거나 붙은 문서가 아니었으면 새 줄 · 이번 답이 붙은 문서가 아니면 그 답 그대로',
+        [ks([R('mixed', '새 줄')], { prevRoles: [R('mixed', '지난 검토의 줄')], roles4: [R('mixed', '4번의 줄')] }), ks([R('mixed', '새 줄')], { prevRoles: [R('mixed', '지난 검토의 줄', 'old')], roles4: [R('mixed', '4번의 줄')] }),
+          ks([R('mixed', '새 줄')], { roles4: [R('mixed', '')] }), ks([R('mixed', '새 줄')], { roles4: [R('content', '')] }), ks([R('content', '')], { roles4: [R('mixed', '4번의 줄')] })],
+        [[['mixed', '지난 검토의 줄']], [['mixed', '4번의 줄']], [['mixed', '새 줄']], [['mixed', '새 줄']], [['content', '']]]);
+    }
+    /* ⑧ 최종 검토가 그 자리에서 내린다 — 진짜 로봇을 임시 폴더에서(가짜 응답 · 돈 0) */
+    {
+      const sb = paidBox('hdj-final-drop-');
+      try {
+        const soon = plus(20), FORM = '장학금 신청서.hwp', COPY = 'data/forms-pdf/v-1/1-장학금_신청서.pdf', DOCCOPY = 'data/docs-pdf/v-1/1-안내문.pdf';
+        const it = { id: 'v-1', name: '다문화9 가정 장학금 신청 안내', type: '교외', sourceUrl: 'https://v9.example.ac.kr/v?no=9', deadline: plus(10), listedAt: plus(-5), paidGate: plus(-2), amountValue: 0, attachments: [{ name: FORM, url: 'u' }], eligibility: {} };
+        sb.write('data/registered.json', { items: [it] });
+        sb.write('collector/extracted/notices-text.json', [{ title: it.name, school: '시험대학교', url: it.sourceUrl, text: [it.name, '지원자격: 다문화가정의 자녀인 학부 재학생', `접수기간: ${soon} 까지`, '장학생 선발 안내 본문입니다 '.repeat(12)].join('\n') }]);
+        sb.write('collector/extracted/form-v1-1.hwp', 'hwp-form'); sb.write('collector/extracted/form-v1-1.hwp.body.txt', '장학금 신청서\n성명 학번 학과 연락처 주소 은행 계좌번호 보호자 성명\n본인은 위 내용이 사실임을 확인하며 장학금을 신청합니다');
+        sb.write('collector/extracted/forms-index.txt', `form-v1-1.hwp\tT\t${FORM}\t10\tv-1`);
+        const partsIn = CR.makeSources({ texts: sb.json('collector/extracted/notices-text.json'), browserBodies: {}, eligDocs: {}, formRows: AT.loadNoticeDocIndex(sb.abs('collector/extracted')).forms, extractedDir: sb.abs('collector/extracted') });
+        const card = { title: '', host: '', eligibility: ['다문화가정의 자녀인 학부 재학생'], excludes: [], priority: [], amount: [], apply: [], documents: [], notes: [], multi: false, head: 0, deadline: null, hash: CR.sourceHash(CR.sourceText(partsIn(it))), readAt: DAY };
+        sb.write('data/card-read.json', { items: { 'v-1': card }, updatedAt: DAY, gateHeld: {} });
+        sb.write('collector/attach-role-ai.json', { items: { 'v-1': { at: DAY, docs: [{ file: 'form-v1-1.hwp', attach: FORM, hash: AR.fileHash16(sb.abs('collector/extracted/form-v1-1.hwp')), role: 'form', formStart: '', why: '학생이 채워 내는 신청서' }] } } });
+        const pdf = (label) => `%PDF-1.4 ${label}\n1 0 obj << /Type /Page >> endobj\n2 0 obj << /Type /Page >> endobj\n`;   // 작은 표본 사본(2쪽)
+        sb.write(COPY, pdf('깨진 신청서 사본')); sb.write(DOCCOPY, pdf('멀쩡한 공고문 사본'));
+        const bytes = (rel) => fs.statSync(sb.abs(rel)).size;
+        sb.write('data/forms-pdf/index.json', { updatedAt: DAY, items: { 'v-1': [{ file: 'v-1/1-장학금_신청서.pdf', name: FORM, pages: 2, bytes: bytes(COPY), srcBytes: 10, from: '원본 그대로 변환', fonts: FPD.FONT_STAMP, at: DAY }] }, roles: {} });
+        sb.write('data/docs-pdf/index.json', { updatedAt: DAY, items: { 'v-1': [{ file: 'v-1/1-안내문.pdf', name: '안내문.hwp', pages: 2, bytes: bytes(DOCCOPY), fonts: FPD.FONT_STAMP, kept: 1, mk: DPD.MAKER, at: DAY }] }, tried: {} });
+        const formsBefore = sb.read('data/forms-pdf/index.json'), docsBefore = sb.read('data/docs-pdf/index.json');
+        const WHY = '2쪽의 표가 무너져 칸을 알아볼 수 없다';
+        const answer = { ...base, eligibility: [L('다문화가정의 자녀인 학부 재학생')], attachments: [{ tag: 'A1', role: 'form', formStart: '', why: '학생이 채워 내는 신청서' }],
+          pdfs: [{ tag: 'P1', verdict: 'broken', why: WHY }, { tag: 'P2', verdict: 'ok', why: '원본과 같다' }], summary: '고친 것 없음' };
+        sb.write('fake.json', { 'v-1': answer });
+        const fakeRun = () => sb.run('collector/final-review.mjs', ['--write'], { ...NOENV, FINAL_REVIEW_FAKE: sb.abs('fake.json') }, 30000);
+        const result = () => ((sb.json('collector/final-review.json') || {}).items || {})['v-1'] || {};
+        const run1 = fakeRun();
+        if (run1.status !== 0) console.log(run1.out.slice(-600));
+        const fidx = sb.json('data/forms-pdf/index.json') || {}, res = result(), led = (sb.json('collector/final-review-ledger.json') || {})['v-1'] || {};
+        const rej = (fidx.rejected || {})[`v-1|${FORM}`] || {};
+        eq('⑧ 최종 검토가 그 자리에서 내린다(가짜 응답 · 돈 0) — 둘째 AI 가 「변환이 잘못됐다」고 본 신청서 사본: 앱이 받는 색인에서 줄이 사라지고 · 색인에 「다시 만들지 말 것」 표시가 남는다(판정·날짜만 — AI 의 까닭은 앱이 받는 색인에 안 옮긴다 · 로봇 형식) · 🔴 파일은 그대로 둔다(최종 검토는 색인만 고친다 — 두 워크플로가 같은 때 저장해 한쪽 색인 고침이 버려져도 「줄은 있는데 파일이 없는」 깨진 링크가 안 생긴다) · ok 사본의 색인과 파일은 한 글자도 안 바뀐다',
+          [run1.status, 'v-1' in (fidx.items || {}), sb.exists(COPY), [rej.srcBytes, rej.fonts === FPD.FONT_STAMP, rej.verdict, 'why' in rej, !!rej.at && rej.at === led.at], sameFormat(sb.read('data/forms-pdf/index.json')), sb.read('data/docs-pdf/index.json') === docsBefore, sb.exists(DOCCOPY)],
+          [0, false, true, [10, true, 'broken', false, true], true, true, true]);
+        const p0 = (res.problems || [])[0] || {};
+        eq('  검토 결과에 남는다 — 사본 판정(pdfs)은 그대로 · 내린 기록(dropped: 갈래·이름·판정·까닭·날짜) · 사람이 볼 것의 그 줄은 「앱에 올렸던 … 이 사본은 앱에서 내렸습니다 — 학생에게는 올린 원본 파일만 보입니다」(확인할 것 한 문장 · 🔴 로봇 말이 섞이지 않는다)',
+          [(res.pdfs || []).map((p) => [p.file, p.verdict]), (res.dropped || []).map((d) => [d.kind, d.name, d.verdict, d.why, !!d.at && d.at === led.at]), [p0.kind, p0.doc],
+            p0.reason === `앱에 올렸던 신청서 사본 「${FORM}」의 변환이 잘못됐습니다 — ${WHY}. 이 사본은 앱에서 내렸습니다 — 학생에게는 올린 원본 파일만 보입니다.`, /확인해 주세요/.test(p0.check || ''),
+            /verdict|broken|wrong|empty|hash|null|undefined|kind|sent|skip|formStart|pdfs?\b/i.test(`${p0.reason}${p0.check}`)],
+          [[['forms-pdf/v-1/1-장학금_신청서.pdf', 'broken'], ['docs-pdf/v-1/1-안내문.pdf', 'ok']], [['form', FORM, 'broken', WHY, true]], ['pdf-broken', FORM], true, true, false]);
+        const run2 = fakeRun();
+        eq('  🔴 바로 다시 돌려도 대상 0건 — 장부의 해시를 **내린 뒤의 사본 목록**으로 잡는다(내리기 전 목록으로 잡으면 제가 내린 사본 때문에 「사본 목록이 바뀌었다」며 같은 공고를 돈 내고 또 본다) · 장부의 해시 = 결과의 해시',
+          [/대상 0건/.test(run2.out), /검토 0건/.test(run2.out), !!led.hash && led.hash === res.hash], [true, true, true]);
+        /* 내린 것이 병합에서 버려졌다 — 새벽 변환이 먼저 저장해 이 로봇의 색인 고침이 「내 것」(merge=ours)에 밀렸다: 줄이 되살아나고(같은 크기) 표시가 없다 · 파일은 원래 그대로다 */
+        const kept = sb.read('data/forms-pdf/index.json');
+        sb.write('data/forms-pdf/index.json', formsBefore);
+        const run2b = fakeRun(), fidxB = sb.json('data/forms-pdf/index.json') || {};
+        eq('  🔴 내린 것이 병합에서 버려져 그 줄이 되살아나도(리뷰 2026-11-23) 같은 공고를 다시 사지 않는다(대상 0건 — 앞서 ok 가 아니라고 본 그 파일·그 크기의 사본은 사본 목록에서 뺀다 withoutJudged · 해시가 같다) · 🔴 반영 길에서 앞선 판정을 다시 적용해 그 줄을 다시 내린다(표시도 다시 · 색인만 — 파일은 그대로) · 다시 내린 색인은 버려지기 전과 같다',
+          [/대상 0건/.test(run2b.out), /검토 0건/.test(run2b.out), 'v-1' in (fidxB.items || {}), Object.keys(fidxB.rejected || {}), sb.exists(COPY), sb.read('data/forms-pdf/index.json') === kept,
+            /const pdfs = pickPdfs\(withoutJudged\(pdfsOf\(it, \{ \.\.\.pdfCtx, parts \}\), \(result\.items\[it\.id\] \|\| \{\}\)\.pdfs\), \{ maxPages: cfg\.maxPdfPages \}\);/.test(frSrc),
+            /const pdfsNow = withoutJudged\(down\.length \? [^\n]* : t\.pdfs, a\.pdfs\);/.test(frSrc),
+            FR.withoutJudged([{ file: 'f/a.pdf', bytes: 9 }, { file: 'f/a.pdf', bytes: 10 }, { file: 'f/b.pdf', bytes: 9 }], [{ file: 'f/a.pdf', bytes: 9, verdict: 'broken' }, { file: 'f/b.pdf', bytes: 9, verdict: 'ok' }]).map((p) => `${p.file}|${p.bytes}`)],
+          [true, true, false, [`v-1|${FORM}`], true, true, true, true, ['f/a.pdf|10', 'f/b.pdf|9']]);
+        /* 🔴 최종 검토는 색인만 고쳤다 — 색인에서 빠진 그 사본 파일은 양식 PDF 로봇이 다음 실행에서 지운다(공고 폴더 정리) */
+        const swept = FPD.runFormPdf({ root: sb.dir, today: T, soffice: fakeSoffice(sb), log: quiet });
+        const fidxS = sb.json('data/forms-pdf/index.json') || {};
+        eq('  🔴 최종 검토가 남겨 둔 사본 파일(색인에서는 빠졌다)은 다음 변환 실행이 지운다 — 그 사본을 다시 만들지도 않는다(바꾼 것 0 · 줄 없음 · 표시 그대로)',
+          [sb.exists(COPY), swept.done.length, swept.rejected, 'v-1' in (fidxS.items || {}), Object.keys(fidxS.rejected || {})], [false, 0, [{ id: 'v-1', name: FORM }], false, [`v-1|${FORM}`]]);
+        /* 색인이 옛 판으로 되돌려졌다(부딪힌 저장 · 관문 되돌리기) — 줄과 파일이 돌아오고 표시는 없다. 판정은 검토 결과 파일에 아직 있다 */
+        sb.write('data/forms-pdf/index.json', formsBefore); sb.write(COPY, pdf('깨진 신청서 사본'));
+        const back = FPD.runFormPdf({ root: sb.dir, today: T, soffice: fakeSoffice(sb), log: quiet });
+        const fidx2 = sb.json('data/forms-pdf/index.json') || {};
+        eq('  🔴 색인이 옛 판으로 되돌려져도(줄·파일이 돌아오고 표시가 없다) 변환 로봇이 시작할 때 그 판정을 다시 적용한다 — 줄·파일이 다시 사라지고 표시가 다시 남고 · 그 사본을 다시 만들지 않는다',
+          [back.done.length, back.rejected, 'v-1' in (fidx2.items || {}), Object.keys(fidx2.rejected || {}), sb.exists(COPY)], [0, [{ id: 'v-1', name: FORM }], false, [`v-1|${FORM}`], false]);
+        /* 4번이 그 공고를 다시 읽었다(카드가 바뀌었다) — 다시 보는 검토의 사본 목록에는 내린 사본이 없다 */
+        sb.write('data/card-read.json', { items: { 'v-1': { ...card, eligibility: [...card.eligibility, '직전 학기 평점 3.0 이상인 학생'], readAt: T } }, updatedAt: T, gateHeld: {} });
+        sb.write('fake.json', { 'v-1': { ...answer, eligibility: [L('다문화가정의 자녀인 학부 재학생'), L('직전 학기 평점 3.0 이상인 학생')], pdfs: [{ tag: 'P1', verdict: 'ok', why: '원본과 같다' }] } });
+        const run3 = fakeRun(), res3 = result();
+        eq('  내린 기록은 다음 검토에도 남는다 — 내린 사본은 다음 검토의 사본 목록에 없어 pdfs·problems 에서 사라지지만 dropped 는 이어 붙는다(내린 사실이 남는 곳은 여기뿐이다) · 색인의 표시도 그대로',
+          [/✓ v-1/.test(run3.out), (res3.pdfs || []).map((p) => [p.file, p.verdict]), (res3.problems || []).length, (res3.dropped || []).map((d) => [d.kind, d.name, d.verdict]), Object.keys((sb.json('data/forms-pdf/index.json') || {}).rejected || {})],
+          [true, [['docs-pdf/v-1/1-안내문.pdf', 'ok']], 0, [['form', FORM, 'broken']], [`v-1|${FORM}`]]);
+        eq('  유료 SDK 는 끝까지 한 번도 불리지 않았다', sb.exists('sdk-called.txt'), false);
+      } finally { sb.done(); }
+    }
+    /* 내린 사본을 검토 결과에 적는 셈(withDropped · 순수 함수) · 읽는 글 쪽만 남긴 사본을 둘째 AI 에게 일러 주기 */
+    {
+      const judged = { pdfs: [{ kind: 'form', file: 'forms-pdf/a/1.pdf', name: '가 신청서.hwp', bytes: 9, verdict: 'broken', why: '표가 무너졌다' }, { kind: 'doc', file: 'docs-pdf/a/1.pdf', name: '나 공고문.hwp', bytes: 9, verdict: 'wrong', why: '다른 공고다' },
+        { kind: 'pages', file: 'form-pages/a/p3.pdf', name: '공고문 안 신청서 서식 (3쪽)', bytes: 9, verdict: 'ok', why: '' }],
+      problems: [{ kind: 'unreadable', doc: '공고 카드', reason: '까닭', check: '원문을 확인해 주세요.' }, { kind: 'pdf-broken', doc: '가 신청서.hwp', reason: '내리기 전의 말', check: '내리기 전의 말' }, { kind: 'pdf-wrong', doc: '나 공고문.hwp', reason: '내리기 전의 말', check: '내리기 전의 말' }] };
+      const past = [{ kind: 'doc', name: '옛 공고문.hwp', verdict: 'empty', why: '빈 쪽뿐이다', at: '2026-11-01' }, { kind: 'pages', name: '공고문 안 신청서 서식 (3쪽)', verdict: 'wrong', why: '읽는 글이 들었다', at: '2026-11-01' }];
+      const wd = FR.withDropped(judged, [{ id: 'a', kind: 'form', file: 'forms-pdf/a/1.pdf', name: '가 신청서.hwp', verdict: 'broken' }], past, T);
+      eq('  내린 사본을 검토 결과에 적는 셈(withDropped) — 사람이 볼 것: 카드 줄은 맨 앞 그대로 · 내린 사본의 줄은 「앱에 올렸던 … 이 사본은 앱에서 내렸습니다 — 학생에게는 올린 원본 파일만 보입니다」 · 못 내린 사본(그사이 다시 만들어졌다)의 줄은 「앱이 보여 주는 …」 그대로 · 내린 기록: 지난 기록에 이어 붙이되 이번에 다시 판정한 사본의 옛 줄은 뺀다(다시 만들어져 ok 가 된 서식 쪽) · 내린 것이 없으면 빈 기록',
+        [wd.problems.map((p) => [p.kind, p.doc]), wd.problems[1].reason, wd.problems[2].reason, wd.problems.every((p) => /확인해 주세요/.test(p.check)), wd.dropped, FR.withDropped(judged, [], undefined, T).dropped],
+        [[['unreadable', '공고 카드'], ['pdf-broken', '가 신청서.hwp'], ['pdf-wrong', '나 공고문.hwp']], '앱에 올렸던 신청서 사본 「가 신청서.hwp」의 변환이 잘못됐습니다 — 표가 무너졌다. 이 사본은 앱에서 내렸습니다 — 학생에게는 올린 원본 파일만 보입니다.',
+          '앱이 보여 주는 공고문·안내문 사본 「나 공고문.hwp」이 이 공고의 문서(서식)가 아닙니다 — 다른 공고다.', true,
+          [past[0], { kind: 'form', name: '가 신청서.hwp', verdict: 'broken', why: '표가 무너졌다', at: T }], []]);
+      const cutCopy = FR.pdfsOf({ id: 'a' }, { dataDir: '/D', size: () => 100, pages: () => 3, docsPdf: { a: [{ file: 'a/1.pdf', name: '선발 공고.hwp', pages: 3, cut: '1~3쪽' }, { file: 'a/2.pdf', name: '안내.hwp', pages: 2 }] } });
+      const told = FR.reviewContent({ id: 'a', name: '공고' }, { source: '원문', entry: { title: '' }, pdfs: FR.pickPdfs(cutCopy), read: () => 'B64' })[0].text;
+      eq('  붙은 문서의 공고문 사본은 「읽는 글 쪽만 남긴 사본」이라고 둘째 AI 에게 일러 준다(안 일러 주면 원본의 서식 쪽이 빠졌다며 멀쩡한 사본을 변환 잘못으로 보고 내린다) · 🔴 그래도 서식 앞의 읽는 글 쪽이 하나라도 빠졌으면 broken 이라고 일러 준다(리뷰 2026-11-23 — 자른 자리가 틀린 사본을 「짧은 것이 당연하다」며 넘기지 않게) · 자르지 않은 사본의 줄에는 그 말이 없다',
+        [cutCopy.map((p) => p.cut || null), /\[P1\] 공고문·안내문 사본 「선발 공고\.hwp」 · [^\n]* · 원본의 1~3쪽\(읽는 글\)만 남긴 사본입니다 — 뒤의 신청 양식 쪽은 따로 떼어 냈으니 서식 쪽이 없는 것은 문제가 아닙니다/.test(told),
+          /\[P1\][^\n]*다만 서식이 시작되기 전의 읽는 글 쪽\(제출 서류·일정·접수 방법 같은 공고 쪽\)이 하나라도 빠졌으면 broken 입니다/.test(told), /\[P2\][^\n]*읽는 글/.test(told)],
+        [['1~3쪽', null], true, true, false]);
+    }
+
+    /* ⑨ 배선 — 세 로봇의 시작 · 사본 내리기 파일의 홀로서기 · 최종 검토 워크플로의 저장 */
+    const startCall = /if \(!dry\) applyPdfVerdicts\(\{ root, verdicts: loadPdfVerdicts\(root\), today \}\);/;
+    const readsIndex = [/JSON\.parse\(fs\.readFileSync\(indexPath, 'utf8'\)\)/, /const prev = readJson\('data\/docs-pdf\/index\.json', null\);/, /JSON\.parse\(fs\.readFileSync\(indexPath, 'utf8'\)\)/];
+    eq('⑨ 배선 — 변환 로봇 셋이 시작할 때 사본 판정을 다시 적용한다(제 색인을 읽기 전에 · 미리보기 --dry 에서는 안 한다) · 사본 내리기 파일은 변환 로봇을 불러오지 않는다(그 셋은 불러오는 순간 본편이 돈다 — 최종 검토가 이 파일을 불러 쓴다) · 최종 검토는 반영(--write) 길에서만 내리고, 내리다 넘어져도 그 검토를 실패로 치지 않는다(돈을 쓴 결과 — 판정은 결과 파일에 남아 변환 로봇이 다시 내린다)',
+      [[fpdSrc, dpdSrc, fpgSrc].map((s, i) => { const at = s.search(startCall); return at > 0 && at < s.search(readsIndex[i]); }), [...pvSrc.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1]), /\bimport\(/.test(pvSrc),
+        /import \{ applyPdfVerdicts, loadPdfVerdicts \} from '\.\/pdf-verdicts\.mjs'/.test(frSrc), frSrc.indexOf('if (!WRITE) {') > 0 && frSrc.indexOf('if (!WRITE) {') < frSrc.indexOf('applyPdfVerdicts({ root: P('),
+        /let down = \[\];\s*\n\s*try \{ down = applyPdfVerdicts\(\{ root: P\('\.\.'\), [^\n]*\}\)\.dropped; \}\s*\n\s*catch \(e\) \{ log\(/.test(frSrc)],
+      [[true, true, true], ['node:fs', 'node:path'], false, true, true, true]);
+    const saveStep = wff.slice(wff.indexOf('- name: 결과 저장'), wff.indexOf('- name: 유료 관문 기록'));
+    eq('  최종 검토 워크플로의 저장 — 사본을 내린 세 폴더(data/forms-pdf · data/docs-pdf · data/form-pages)를 함께 싣는다(-A 라야 지운 파일이 실린다 · 폴더가 없으면 건너뛴다) · 커밋 앞에 · 배포 감시(deploy-sync)가 이 워크플로의 이름을 안다',
+      [['forms-pdf', 'docs-pdf', 'form-pages'].map((d) => saveStep.includes(`\n          [ -d data/${d} ] && git add -A data/${d}\n`)), saveStep.indexOf('git add -A data/form-pages') > 0 && saveStep.indexOf('git add -A data/form-pages') < saveStep.indexOf('git diff --cached --quiet'),
+        src('.github/workflows/deploy-sync.yml').includes(`'${(wff.match(/^name: (.+)$/m) || [])[1]}'`)],
+      [[true, true, true], true, true]);
+  }
+
   /* ── 리뷰 2026-11-22 — 기계 검사가 없어진 뒤 남은 구멍: 같은 공고를 두 번 사는 길 · 실패한 호출의 돈 · 부딪힌 저장 ── */
   console.log('\n■ 유료 관문 — 리뷰 2026-11-22: 같은 공고를 두 번 사지 않는다 · 실패한 호출의 돈도 센다 · 부딪힌 저장은 조용히 넘어가지 않는다');
   {
@@ -17676,7 +20346,7 @@ module.exports = class Anthropic {
       [FR.reviewHash(srcA, ent, [], []) === FR.reviewHash(srcB, ent, [], []), FR.reviewHash(srcA, ent, [], []) === FR.reviewHash(`${srcA}\n평점 3.0 이상`, ent, [], [])], [true, false]);
     eq('🔴 6번은 4번이 **지금 원문을** 읽고 쓴 카드만 본다 — 첨부가 새로 도착해 원문이 바뀌었으면 4번이 다시 쓴 뒤에 본다(곧 덮일 카드를 돈 내고 보지 않는다) · 조회수만 바뀐 것은 같은 원문',
       [FR.readThisSource(ent, srcA), FR.readThisSource(ent, srcB), FR.readThisSource(ent, `${srcA}\n===== 첨부 [A1] 신청서.hwp =====\n장학금 신청서`), FR.readThisSource(null, srcA),
-        /if \(!readThisSource\(cr\.items\[it\.id\], source\)\) \{ stale \+= 1; continue; \}/.test(frSrc)], [true, true, false, false, true]);
+        /if \(!readThisSource\(cr\.items\[it\.id\], source, CARD_SYS\)\) \{ stale \+= 1; continue; \}/.test(frSrc)], [true, true, false, false, true]);
 
     const gave = { hash: 'h', tries: 3, failedAt: plus(-1) };
     eq('🔴 6번의 포기는 그날 하루만 — 어제 세 번 실패한 공고는 오늘 다시 해 본다(영영 안 보면 아무 검토 없는 카드가 남는다) · 오늘 이미 세 번 실패했으면 쉰다 · 끝난 것·다른 원문은 해당 없음',
@@ -17698,6 +20368,46 @@ module.exports = class Anthropic {
 
     eq('🔴 두 유료 워크플로의 저장: 다시 얹기가 충돌하면 그만둔다(abort) — 안 그러면 다음 push 가 「보낼 것 없음」으로 성공해, 돈 주고 읽은 결과가 초록불로 사라진다',
       [wfc, wff].map((w) => /git pull --rebase --autostash origin "\$\{\{ github\.ref_name \}\}" \|\| git rebase --abort/.test(w)), [true, true]);
+    {
+      /* 심층 수집의 저장 고리 (리뷰 2026-11-23) — 사본 색인 셋은 병합 때 「내 것」(merge=ours)이다. 다시 얹을 때 「내 것」은 저쪽(먼저 올린 최종 검토)이라
+         늦게 올린 이 실행의 색인 줄은 버려지고 파일 지우기·새로 만들기만 실려, 색인 줄이 지운 파일을 가리켰다(학생이 깨진 링크를 누른다) */
+      const dfy = readText(new URL('../.github/workflows/deep-fetch.yml', import.meta.url));
+      const from = dfy.indexOf('      - name: 저장\n');
+      const code = dfy.slice(from, dfy.indexOf('\n      - name: ', from + 1)).split('\n').filter((l) => !/^\s*#/.test(l)).join('\n');
+      const loop = code.slice(code.indexOf('for i in 1 2 3; do'), code.indexOf('\n            done', code.indexOf('for i in 1 2 3; do')));
+      const at = (re) => { const m = re.exec(loop); return m ? m.index : -1; };
+      const order = [at(/if git push; then pushed=1; break; fi/),
+        at(/keep=\$\(mktemp -d\)\n\s*for d in forms-pdf docs-pdf form-pages; do \[ -f "data\/\$d\/index\.json" \] && cp "data\/\$d\/index\.json" "\$keep\/\$d\.json"; done/),
+        at(/git pull --rebase --autostash origin "\$\{GITHUB_REF_NAME\}" \|\| git rebase --abort \|\| true/),
+        at(/for d in forms-pdf docs-pdf form-pages; do \[ -f "\$keep\/\$d\.json" \] && cp "\$keep\/\$d\.json" "data\/\$d\/index\.json"; done/),
+        at(/node -e "import\('\.\/collector\/pdf-verdicts\.mjs'\)\.then\(\(m\) => m\.applyPdfVerdicts\(\{ root: '\.', verdicts: m\.loadPdfVerdicts\('\.'\), today: [^"]*, deleteFiles: false \}\)\)"/),
+        at(/\[ -f data\/forms-pdf\/index\.json \] && git add data\/forms-pdf\/index\.json\n\s*\[ -f data\/docs-pdf\/index\.json \] && git add data\/docs-pdf\/index\.json\n\s*\[ -f data\/form-pages\/index\.json \] && git add data\/form-pages\/index\.json\n\s*git diff --cached --quiet \|\| git commit -m "[^"]+"/)];
+      eq('🔴 심층 수집의 저장 고리 — 다시 얹기(pull --rebase) 전에 이 실행의 사본 색인 셋을 따로 두고 · 충돌하면 그만두고(abort) · 얹은 뒤 되돌려 놓고(이 실행의 변환 결과가 가장 새것) · 최종 검토의 사본 판정을 다시 적용하고(색인만 — deleteFiles: false) · 바뀌었으면 담아 커밋한 뒤 다음 바퀴에 올린다 · 차례 그대로 · 맨몸 pull 없음',
+        [order.map((x) => x >= 0), order.every((x, i) => !i || x > order[i - 1]), /git pull --rebase(?! --autostash)/.test(code)], [[true, true, true, true, true, true], true, false]);
+    }
+    /* 같은 구멍이 다른 저장 로봇에도 있었다(2026-11-22 · 인스타 다섯 · 층2 사냥꾼 · 원문 링크 확인 · 두 학교 조사) — `git push origin HEAD:<브랜치>` 로 올리는 워크플로 전부를 본다.
+       HEAD 를 올리므로, 다시 얹다(rebase) 충돌로 멈춘 자리(HEAD = 저쪽 끝)에서도 그 push 는 「보낼 것 없음」으로 성공한다. 안전한 꼴은 셋:
+         ① 그 줄에서 그만둔다 — `git pull --rebase … || git rebase --abort || true`
+         ② 충돌한 pull 이 push 에 닿지 않는다 — `git pull --rebase … && git push origin HEAD:… && exit 0`(다음 바퀴의 pull 도 실패해 고리는 exit 1 로 끝난다)
+         ③ `if ! git pull --rebase …; then` 묶음 안(fi 까지)에서 그만둔다(rollback.yml — abort 뒤 break) */
+    const wfDir = new URL('../.github/workflows/', import.meta.url);
+    const rebaseSafe = (lines, i) => /rebase --abort/.test(lines[i]) || /git pull --rebase[^\n]*&&\s*git push origin "?HEAD:[^\n]*&&\s*exit 0/.test(lines[i])
+      || (/^\s*if ! git pull --rebase[^\n]*;\s*then\s*$/.test(lines[i]) && lines.slice(i + 1, Math.max(i + 1, lines.findIndex((l, k) => k > i && /^\s*fi\b/.test(l)))).some((l) => /git rebase --abort/.test(l)));
+    const looseRebase = (files) => Object.entries(files).sort(([a], [b]) => (a < b ? -1 : 1)).flatMap(([f, text]) => {
+      const lines = text.split('\n').map((l) => (/^\s*#/.test(l) ? '' : l));   // 주석 줄은 안 본다
+      if (!lines.some((l) => /git pull --rebase/.test(l)) || !lines.some((l) => /git push origin "?HEAD:/.test(l))) return [];
+      return lines.map((l, i) => (/git pull --rebase/.test(l) && !rebaseSafe(lines, i) ? `${f}:${i + 1}` : null)).filter(Boolean);
+    });
+    const workflows = Object.fromEntries(fs.readdirSync(wfDir).filter((f) => /\.ya?ml$/.test(f)).map((f) => [f, readText(new URL(f, wfDir))]));
+    const loop = (pull) => `      - run: |\n          for i in 1 2 3; do\n            git push origin "HEAD:$BASE" && break\n            ${pull}\n          done\n`;
+    eq('🔴 HEAD 를 올리는 저장 로봇 전부(`git push origin HEAD:<브랜치>`): 다시 얹기(git pull --rebase)가 충돌하면 그만두거나(rebase --abort) 그 push 에 닿지 않는다 — 어긴 자리(파일:줄)가 없다 · 표본: 그만두지 않는 줄은 잡고 · 안전한 꼴 셋과 HEAD 를 안 올리는 워크플로·주석 줄은 안 잡는다',
+      [looseRebase(workflows), Object.keys(workflows).length > 20,
+        looseRebase({ 'bad.yml': loop('git pull --rebase origin "$BASE"'), 'abort.yml': loop('git pull --rebase origin "$BASE" || git rebase --abort || true'),
+          'chain.yml': '          git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0\n',
+          'block.yml': loop('if ! git pull --rebase origin "$BASE"; then\n              git rebase --abort || true\n              break\n            fi'),
+          'block-bad.yml': loop('if ! git pull --rebase origin "$BASE"; then\n              echo 충돌\n            fi'),
+          'plain.yml': '          git pull --rebase origin main\n          git push\n', 'note.yml': loop('# git pull --rebase 는 여기서 안 쓴다\n            git fetch origin') })],
+      [[], true, ['bad.yml:4', 'block-bad.yml:4']]);
     eq('  등록 목록이 깨져 있으면 두 로봇 모두 멈춘다(빈 목록으로 읽으면 결과·장부가 「목록에서 빠진 공고」로 전부 지워진다)',
       [crSrc, frSrc].map((x) => /const reg = strictJson\('\.\.\/data\/registered\.json'/.test(x) && /if \(!Array\.isArray\(reg\.items\)\) \{ console\.error\(/.test(x)), [true, true]);
 
@@ -17791,6 +20501,29 @@ module.exports = class Anthropic {
   const docsSrc = readText(new URL('../collector/activity-docs.mjs', import.meta.url));
   eq('  무료 모드만 다시 읽는다(브라우저 모드는 자격 0줄인 글만) · 읽은 판을 docsV 에 적는다 · 다시 읽은 글은 옛 제외 줄을 남기지 않는다',
     [/needsElig\(n\) \|\| \(!BROWSER && staleDocs\(n\)\)\) \|\| !dueFree/.test(docsSrc), /n\.docsV = ACT_DETAILS_V;/.test(docsSrc), /else delete n\.eligibilityExcludes;/.test(docsSrc)], [true, true, true]);
+  /* 리뷰 10차 — 서류 판(documentsV)만 옛것인 첨부 자격 글은 마감이 지났으면 다시 열지 않는다(그 글의 무료 기회 두 번을 아낀다 · 수집 로봇 docs 갈래와 같은 선 · 마감 당일은 연다) ·
+     자격 판(docsV)이 옛것이면 마감 지난 글도 그대로 연다 */
+  eq('첨부 자격 글의 서류 판 소급 — 열린 글·마감 당일만 · 마감 지난 글은 서류 판으로는 안 연다(자격 판이 옛것이면 연다)',
+    [AD.staleDocs({ eligibilityLines: ['x'], eligibilityFrom: '공고문 첨부', docsV: AX.ACT_DETAILS_V, documentsV: AX.ACT_DOCS_V - 1 }, '2026-11-26'),
+      AD.staleDocs({ eligibilityLines: ['x'], eligibilityFrom: '공고문 첨부', docsV: AX.ACT_DETAILS_V, documentsV: AX.ACT_DOCS_V - 1, deadline: '2026-11-26' }, '2026-11-26'),
+      AD.staleDocs({ eligibilityLines: ['x'], eligibilityFrom: '공고문 첨부', docsV: AX.ACT_DETAILS_V, documentsV: AX.ACT_DOCS_V - 1, deadline: '2026-11-25' }, '2026-11-26'),
+      AD.staleDocs({ eligibilityLines: ['x'], eligibilityFrom: '공고문 첨부', docsV: AX.ACT_DETAILS_V - 1, documentsV: AX.ACT_DOCS_V, deadline: '2026-11-25' }, '2026-11-26')],
+    [true, true, false, true]);
+  /* 리뷰 10차 — 첨부 로봇은 글에 서류가 **없을 때만** 채워서, 서류 판을 올려 다시 연 글 중 이미 첨부에서 읽은 목록이 있는 글은 판 번호만 바뀌고 새 규칙이 닿지 않았다 →
+     이 로봇이 첨부·요강에서 읽어 둔 목록(documentsFrom 「공고문 첨부…」·「요강 페이지…」)은 새로 읽은 목록으로 바꾼다 · 본문이 준 목록(표식 없음 — 본문이 이긴다)·브라우저 장부 목록·관리자 목록은 그대로 */
+  const win = AD.fileDocsWin || (() => '없음');
+  eq('첨부 로봇이 새로 읽은 서류 목록으로 바꾸는 글 — 빈 글 · 첨부·요강에서 읽어 둔 글 / 안 바꾸는 글 — 본문 목록 · 브라우저 장부 목록 · 관리자 목록 · 읽기 단계가 이 판단을 쓴다',
+    [win({}), win({ documents: ['옛'], documentsFrom: '공고문 첨부(OCR)' }), win({ documents: ['옛'], documentsFrom: '요강 페이지' }), win({ documents: ['옛'] }), win({ documents: ['옛'], documentsFrom: '브라우저 본문' }),
+      win({ documents: ['옛'], documentsFrom: '관리자 2026-11-26' })],
+    [true, true, true, false, false, false]);
+  /* 리뷰 11차 — 첨부 로봇이 제 목록을 새로 읽은 목록으로 바꿀 때 서류 줄이 줄어도 아무 데도 남지 않았다(수집 로봇은 리포트에 적는데) — 첨부 원문은 저장소에 없어 미리 잴 수 없다 →
+     얹기는 takeFileDocs 한 곳(바꿀 글인지 fileDocsWin · 준 줄 수를 돌려준다) · 준 글은 수집 리포트 끝에 적는다(docs-fill 과 같은 자리 · 브라우저 모드는 목록을 안 바꾼다) */
+  const takeDocs = AD.takeFileDocs || (() => '없음');
+  const own = { title: '공모전', documents: ['가', '나', '다'], documentsFrom: '공고문 첨부' }, body = { documents: ['본문 목록'] }, empty = {};
+  eq('첨부 로봇 서류 얹기(takeFileDocs) — 제 목록은 새 목록으로 바꾸고 준 줄 수를 돌려준다 · 본문 목록은 안 바꾼다(0) · 빈 글은 채운다(0) · 새 목록이 비면 안 바꾼다 · 읽기 단계가 이 함수를 쓰고 준 글을 리포트에 적는다',
+    [takeDocs(own, ['가'], '공고문 첨부'), own.documents, takeDocs(body, ['새'], '공고문 첨부'), body.documents, takeDocs(empty, ['새', '둘'], '요강 페이지'), empty.documents, takeDocs({ documents: ['가'], documentsFrom: '공고문 첨부' }, [], '공고문 첨부'),
+      /const lost = takeFileDocs\(n, d\.documents, d\.from\);/.test(docsSrc), /첨부에서 다시 읽어 서류 줄이 준 글 \$\{shrunk\.length\}건/.test(docsSrc), /if \(shrunk\.length && !BROWSER && fs\.existsSync\(REPORT\)\) fs\.appendFileSync\(REPORT,/.test(docsSrc)],
+    [2, ['가'], 0, ['본문 목록'], 0, ['새', '둘'], 0, true, true, true]);
 }
 
 console.log('■ 입력 안전장치 (2026-11-17 · HDJ-요청-2026-001 후속) — 있을 수 없는 값은 칠 때부터 막는다');
@@ -17965,12 +20698,14 @@ console.log('■ 공고문 PDF 사본 — 고르기 · 글자 대조 · 쉼 (202
       { code: '789', due: '', files: [{ name: '공고.docx', path: 'data/kosaf-files/789/공고.docx' }] },
     ];
     const got = DP.pickDocTargets({ registered: reg, activities: act, kosaf: ko }, { today, isApplicationForm });
-    eq('① 대상 — 마감 전·상시 아님·숨김 아님 공고의 한글·워드 첨부 중 신청서가 아닌 것 · 같은 이름은 한 번 · 본문 사진 아님 · 층2 는 신청서 이름이어도 전부 · 마감 모르는 재단은 둔다',
+    /* 🔴 층1·활동의 원래 PDF 도 대상이다(2026-11-30 개발자 제보 「공고 카드에서 pdf 파일 누르면 뒤로 안 가진다」) — 학교 주소의 PDF 는 설치한 앱에서
+          폰의 바깥 창(왼쪽 위 X)으로 열려 돌아오지 못했다. 우리 집 사본이면 앱 안 보기(pdf-view.js · 뒤로 단추)가 연다. 층2 PDF 는 이미 우리 집 사본(kosaf-files)이라 뺀다 */
+    eq('① 대상 — 마감 전·상시 아님·숨김 아님 공고의 한글·워드·PDF 첨부 중 신청서가 아닌 것 · 같은 이름은 한 번 · 본문 사진 아님 · 층2 는 한글·워드만(신청서 이름이어도 전부) · 마감 모르는 재단은 둔다',
       got.map((t) => [t.id, t.files.map((f) => f.name)]),
-      [['r1', ['공고문.hwp chevron_forward']], ['act-1', ['모집 요강.hwpx']], ['kosaf-123', ['선발 공고.hwpx', '장학생 신청서.hwp']], ['kosaf-789', ['공고.docx']]]);
+      [['r1', ['공고문.hwp chevron_forward', '모집요강.pdf']], ['act-1', ['모집 요강.hwpx']], ['kosaf-123', ['선발 공고.hwpx', '장학생 신청서.hwp']], ['kosaf-789', ['공고.docx']]]);
     const withRoles = DP.pickDocTargets({ registered: reg }, { today, isApplicationForm, roles: { r1: { '장학생 신청서.hwp': 'notice', '공고문.hwp chevron_forward': 'form' } } });
     eq('  신청서 판정은 form-pdf·앱(attIsForm)과 같은 기준 — 로봇이 원본 내용으로 가른 roles 가 먼저(속이 안내문인 「…신청서」는 여기서 바꾸고 · 진짜 서식은 건너뛴다)',
-      withRoles.map((t) => [t.id, t.files.map((f) => f.name)]), [['r1', ['장학생 신청서.hwp']]]);
+      withRoles.map((t) => [t.id, t.files.map((f) => f.name)]), [['r1', ['장학생 신청서.hwp', '모집요강.pdf']]]);
     eq('  층1·활동은 첨부 주소(url)와 원문 주소(pageUrl)로 받고 · 층2 는 저장소 사본(src)에서 바꾼다',
       [got[0].files[0].url, got[0].pageUrl, got[1].pageUrl, got[2].files[0].src], ['https://x.ac.kr/f/1', 'https://x.ac.kr/v?id=1', 'https://y.or.kr/1', 'data/kosaf-files/123/선발 공고.hwpx']);
     const T = '가나다라마바사아자차카타파하'.repeat(5) + '2026';
@@ -18201,6 +20936,51 @@ console.log('■ 공고문 PDF 사본 — 고르기 · 글자 대조 · 쉼 (202
       [big.ok, /^중간 꼴이 너무 큼\(\d+MB\)$/.test(big.why || ''), SO.MAX_FLAT_BYTES], [false, true, 64 * 1024 * 1024]);
     fs.rmSync(box, { recursive: true, force: true });
   }
+  /* ⑲ 원래 PDF 는 그대로 복사한다(2026-11-30 · 「공고 카드에서 pdf 파일 누르면 뒤로 안 가진다」) — 바꾸지도 자르지도 않는다(지금 학생이 보던 그 파일 그대로) ·
+        색인 줄에 asIs 표식 · 🔴 최종 검토(6번 · 유료)는 asIs 사본을 보내지 않는다 — 원본과 같은 바이트라 볼 것이 없고, 보내면 「사본 목록이 바뀌었다」며 공고마다 돈 내고 다시 본다 */
+  {
+    process.env.DOC_PDF_AS_LIB = '1';
+    process.env.FORM_PDF_AS_LIB = '1';
+    const DPq = await import('../collector/doc-pdf.mjs');
+    const FPq = await import('../collector/form-pdf.mjs');
+    const FRq = await import('../collector/final-review.mjs');
+    const box = fs.mkdtempSync(path.join(os.tmpdir(), 'docpdf-orig-'));
+    const put = (rel, body) => { fs.mkdirSync(path.dirname(path.join(box, rel)), { recursive: true }); fs.writeFileSync(path.join(box, rel), body); };
+    const NAME = '2026 장학생 모집요강.pdf';
+    const PDF = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(3000, 0x20), Buffer.from('\n%%EOF')]);
+    put('data/registered.json', JSON.stringify({ items: [{ id: 'p1', name: '원래 PDF', deadline: '2026-12-31', sourceUrl: 'https://x.ac.kr/v?id=7', attachments: [{ name: NAME, url: 'https://x.ac.kr/download.do?f=7' }] },
+      /* p2 — PDF 가 한글 문서보다 **앞에** 붙은 공고 · 한글 사본(1-y.pdf)은 이 변경 전에 이미 있었다 */
+      { id: 'p2', name: '앞에 PDF', deadline: '2026-12-31', sourceUrl: 'https://x.ac.kr/v?id=8', attachments: [{ name: 'x.pdf', url: 'https://x.ac.kr/download.do?f=8' }, { name: 'y.hwp', url: 'https://x.ac.kr/download.do?f=9' }] }] }));
+    put('data/docs-pdf/p2/1-y.pdf', '%PDF-1.4 옛 한글 사본');
+    put('data/docs-pdf/index.json', JSON.stringify({ items: { p2: [{ file: 'p2/1-y.pdf', name: 'y.hwp', pages: 1, bytes: 20, fonts: FPq.FONT_STAMP, kept: 1, mk: DPq.MAKER, at: '2026-11-29' }] }, tried: {} }));
+    put('data/activities.json', JSON.stringify({ items: [] }));
+    put('data/kosaf-open.json', JSON.stringify({ items: [] }));
+    const aiRoles = { p1: { 'elig-p1-1.pdf': { file: 'elig-p1-1.pdf', attach: NAME, hash: '', role: 'mixed', formStart: '신 청 서', why: '표본', by: 'read' } } };
+    let cutCalls = 0, fetches = 0;
+    const runQ = (today) => DPq.runDocPdf({ root: box, today, isApplicationForm: () => false, log: () => {}, aiRoles,
+      fetchImpl: async () => { fetches += 1; return { ok: true, status: 200, arrayBuffer: async () => PDF }; }, convert: FPq.convertOne,
+      relax: () => ({ ok: false, why: '시험' }), origText: () => '', pdfText: () => '',
+      startPage: () => 2, cutPdf: () => { cutCalls += 1; return { ok: false }; } });
+    const first = await runQ('2026-11-30');
+    const items1 = JSON.parse(readText(path.join(box, 'data/docs-pdf/index.json'))).items || {};
+    const row = (items1.p1 || [])[0] || {};
+    /* 🔴 리뷰 11-30 — PDF 를 첨부 차례대로 끼우면 뒤의 한글 사본 번호가 1- → 2- 로 밀려, 멀쩡한 사본을 다시 받아 바꾸고 옛 파일을 지우며
+          파일 이름이 바뀐 사본 목록 때문에 6번(유료)이 그 공고를 다시 본다. PDF 는 한글·워드 뒤에 둔다(앱은 이름으로 짝지어 차례와 상관없다) */
+    eq('  PDF 가 한글 문서보다 앞에 붙어도 이미 있던 한글 사본의 번호는 그대로(받지 않고 건너뜀) · PDF 사본은 그 뒤 번호',
+      [(items1.p2 || []).map((e) => [e.name, e.file]), first.skipped, fs.existsSync(path.join(box, 'data/docs-pdf/p2/1-y.pdf'))],
+      [[['y.hwp', 'p2/1-y.pdf'], ['x.pdf', 'p2/2-x.pdf']], 1, true]);
+    const out = row.file ? path.join(box, 'data/docs-pdf', row.file) : '';
+    eq('⑲ 원래 PDF 는 받은 바이트 그대로 사본이 된다 — 붙은 문서라는 AI 답이 있어도 자르지 않는다 · 색인 줄에 asIs',
+      [row.name, !!out && fs.existsSync(out) && readText(out) === PDF.toString('latin1'), cutCalls, row.asIs, 'ai' in row], [NAME, true, 0, true, false]);
+    const sent = FRq.pdfsOf({ id: 'p1' }, { dataDir: '/D', size: () => 100, pages: () => 1,
+      docsPdf: { p1: [{ file: 'p1/1-a.pdf', name: NAME, pages: 1, asIs: true }, { file: 'p1/2-b.pdf', name: '안내.hwp', pages: 1 }] } });
+    fetches = 0;
+    const again = await runQ('2026-12-01');
+    eq('  이튿날은 받지 않고 건너뛴다(AI 답이 붙은 문서여도 — 자르지 않는 사본이라 「답이 바뀌었다」가 아니다) · 「대조 안 함」으로 세지 않는다',
+      [fetches, again.skipped, first.unchecked.length], [0, 3, 0]);
+    eq('  최종 검토(6번)는 asIs 사본을 보내지 않는다 — 바꾼 사본(한글·워드)만', sent.map((p) => p.name), ['안내.hwp']);
+    fs.rmSync(box, { recursive: true, force: true });
+  }
   /* ⑱ 배포용 문서(잠긴 한글) — 본문 뽑기가 읽는 것은 안내 문구 한 줄이다. 그것과 대조하면 틀린 「글자 빠짐」(이공계 환수 업무처리기준.hwp 90% · PDF 30쪽은 멀쩡했다) → 잴 수 없음으로 */
   {
     process.env.DOC_PDF_AS_LIB = '1';
@@ -18330,6 +21110,13 @@ console.log('■ app.js 나누기 — 떼어 낸 화면이 제자리에 실린�
   eq('  로봇·도구(collector·tools·server·insta)도 app.js 를 원본 그대로 읽지 않는다', robotRaw, []);
 }
 
+console.log('\n■ 학생지도 — 가게 꼬리표·차례·성인 잠금·지도 페이지 (2026-11-29 · 계획서 docs/designs/student-map-plan.md)');
+/* 규칙 map-places.js 한 곳 · 로봇 collector/map-collect.mjs · 앱 campus-map.js · 지도 map.html — 검사는 verify/map-gates.mjs */
+{
+  const { runMapGates } = await import('./map-gates.mjs');
+  await runMapGates(eq);
+}
+
 console.log('\n■ 지난 해 글 · 링크 안의 부서 줄 (2026-11-19 성신여대)');
 {
   /* 게시판을 처음 읽으면 몇 해 전 글도 '오늘 발견'으로 실린다(성신여대 「장학생 모집공고」 2023~2025학년도) · 링크 안에 부서·조회수 목록이
@@ -18427,7 +21214,7 @@ console.log('\n■ PDF 보기 — 설치한 앱에서 돌아올 길 (2026-11-21 
     [true, true, true, true, false]);
   eq('  엔진 주소가 실제 파일 이름과 같다 (틀리면 판이 「열지 못했어요」만 띄운다)',
     [pv.includes("const PDFV_LIB = 'pdfjs/pdf.min.mjs'"), pv.includes("const PDFV_WORKER = 'pdfjs/pdf.worker.min.mjs'")], [true, true]);
-  eq('  가로채는 조건 = 설치한 앱 + 같은 집 .pdf — 브라우저는 새 탭 그대로 · 바깥 PDF 는 폰이 「완료」 있는 창으로 연다',
+  eq('  가로채는 조건 = 설치한 앱 + 같은 집 .pdf — 브라우저는 새 탭 그대로 · 바깥 PDF 는 못 가로챈다(그래서 로봇이 우리 집 사본을 둔다 — 「공고문 PDF 사본」 ⑲)',
     [/!pdfvStandalone\(\) \|\| !pdfvOwnPdf\(/.test(pv), /navigator\.standalone === true/.test(pv), /display-mode: standalone/.test(pv), /u\.origin === location\.origin && \/\\\.pdf\$\/i\.test\(u\.pathname\)/.test(pv)],
     [true, true, true, true]);
   eq('  판에 뒤로(닫기) 단추가 있고 닫기가 판을 감춘다', [/class="sub-back pdfv-close" aria-label="닫기"/.test(pv), /querySelector\('\.pdfv-close'\)\.addEventListener\('click', closePdfView\)/.test(pv), /el\.hidden = true/.test(pv)], [true, true, true]);
@@ -18537,6 +21324,21 @@ console.log('■ 로그인 판 — 소셜 로그인도 로그인 상태로 보�
       [c2.authUser(), !!sent && /\/auth\/v1\/logout$/.test(sent.url), sent && sent.auth], [null, true, 'Bearer ' + tok]);
     eq('  카드의 로그아웃 단추는 기다리지 않고 바로 다시 그린다(await 없음)', /btnOut\.addEventListener\('click', \(\) => \{\s*authSignOut\(\);[\s\S]{0,120}?renderMy\(\);/.test(cardFn), true);
   }
+}
+
+/* ■ AI 클릭 질문 (6-2 · 2026-11-30 · 설계 docs/designs/ai-click-questions.md) — 절은 verify/ai-asks-gate.mjs 에(따로도 돈다) */
+{
+  const { aiAsksGate, aiVerdictGate, aiDocGate } = await import('./ai-asks-gate.mjs');
+  await aiAsksGate(eq);
+  await aiVerdictGate(eq);
+  await aiDocGate(eq);
+}
+
+/* 홈 포스터 띠(2026-12-02) — 절의 본문은 verify/act-posters-gate.mjs 에(따로도 돈다). 아래 머리줄은 문서 관문이 절 이름으로 읽는다 */
+console.log('\n■ 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠)');
+{
+  const { actPostersGate } = await import('./act-posters-gate.mjs');
+  await actPostersGate(eq);
 }
 
 console.log(fail ? `\n✕ 실패 ${fail}건 — 수집기 중복 제거 규칙이 깨졌습니다` : '\n✓ 수집기 규칙 전부 통과');

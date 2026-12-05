@@ -1,7 +1,8 @@
 /* PDF 보기 — 홈 화면에 설치한 앱에서 앱 안 PDF 를 열면 **돌아올 길이 없던** 사고를 막는다 (2026-11-21 개발자 제보 · 아이폰 화면 사진).
    🔴 왜: 설치한 앱(standalone)에는 주소창·뒤로 버튼이 없다. 같은 집 주소(data/forms-pdf · docs-pdf · form-pages · kosaf-files)의 PDF 는
       `target=_blank` 여도 앱 창 그대로 PDF 로 넘어가 버려서, 학생이 앱을 껐다 켜야 나올 수 있었다.
-      (바깥 주소의 원래 PDF 는 아이폰이 「완료」 단추가 있는 따로 창으로 열어 문제가 없다 — 그래서 그대로 둔다.)
+      🔴 바깥 주소(학교)의 원래 PDF 는 폰의 바깥 창(왼쪽 위 X)으로 열려 돌아오지 못했다(2026-11-30 개발자 제보) — 그래서 로봇이 그 PDF 도
+      우리 집 사본(data/docs-pdf · collector/doc-pdf.mjs ORIG_PDF)으로 두고, PDF 줄은 사본이 있으면 사본을 건다(app-live attachPdfRowsHtml).
    🔴 왜 앱 안 그리기인가: 아이폰은 <iframe>·<embed> 에 넣은 PDF 를 **첫 쪽만** 그림처럼 보여 준다(오래된 WebKit 버릇).
       그래서 pdf.js(Mozilla · Apache-2.0 · pdfjs/LICENSE)를 저장소에 두고(CSP script-src 'self' 그대로) 쪽마다 그린다.
    브라우저에서 연 앱은 그대로 새 탭이다(2026-11-20 결정 (가) 「폰의 PDF 보기로 연다」 — 새 탭은 돌아올 길이 있다).

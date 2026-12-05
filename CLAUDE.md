@@ -18,7 +18,7 @@
 6. **개발 업무 질문에는 답 끝에 `node tools/link-wanted.mjs` 결과를 붙여 링크를 요청한다**
    (학습 로봇은 검색을 못 해 사람이 새 링크를 줘야 넓어진다. 주소는 추천하지 않는다).
 7. **로봇 운영 수리(저장 전 관문·되돌리기·경보 짝 빠짐)는 묻지 않고 즉시 한다**. 규칙 파일(`collector/*.json`)을 쓰는 로봇은 저장 앞에 `test-collector` 를 거친다 — 없는 로봇이 보이면 그 자리에서 붙인다(관문 「층2 재단 글 사냥꾼」 ⑦-1).
-8. 🔴 **돈이 나가는 호출은 개발자가 채팅에서 그 실행을 지시했을 때만.** 유료 워크플로(`eligibility-fill.yml`·`essay-smoke.yml`)를 세션이 돌리거나 `apiEnabled`·`ELIG_AI_ENABLE` 을 켜지 않는다(`card-read.yml` 도 같다 — 켜고 끄는 곳은 `card-read-config.json` `enabled` 하나 · 지금 상태는 그 파일을 본다). 비용 질문은 `gh run list` 기록으로 답한다.
+8. 🔴 **돈이 나가는 호출은 개발자가 채팅에서 그 실행을 지시했을 때만.** 유료 워크플로(`eligibility-fill.yml`·`essay-smoke.yml`)를 세션이 돌리거나 `apiEnabled`·`ELIG_AI_ENABLE` 을 켜지 않는다(`card-read.yml` 도 같다 — 켜고 끄는 곳은 `card-read-config.json` `enabled` 하나 · 지금 상태는 그 파일을 본다 · 대외활동 스위치 `activities.enabled`·시험 `act-paid-probe.yml` 도 같다). 비용 질문은 `gh run list` 기록으로 답한다.
 
 ## 🔴 수집망 44개교 복원 (2026-09-29 지시)
 
@@ -46,13 +46,14 @@
 - **원문 바로잡기**(`source-link.js` ⑥ · 로봇 데이터에 고쳐 쓰면 사라진다): 사람 `data/link-fixes.json`(관리자 「원문 링크 손볼 것」 → `tools/admin-apply.mjs` `linkFix` · 늘 이긴다) ·
   로봇 `data/link-check.json` `fix`(후보 `collector/link-candidates.json` 을 학생처럼 열어 `acceptCandidate` 통과분만). 열쇠 `id:`·`u:` · 회차(`round`)는 층2만. 관문 같은 절 fixes·candidates·admin.
 
-## 🔴 유료 관문 (2026-11-20 지시 · 설계 `docs/designs/paid-gate-pipeline.md` · 앞선 설계 `docs/designs/paid-card-reading.md`)
+## 🔴 유료 관문 (2026-11-20 지시 · 설계 `docs/designs/paid-gate-pipeline.md`)
 
-- 흐름(11-21 · 🔴 **기계 검사 없음**): 수집 → 숨김 등록(`auto-register.mjs` 가 `paidGate` 를 단다) → 원문 받기(`rescue-bodies.mjs` 「원문 받기 로봇」) → 💰 4번 카드 쓰기 → 학생 화면 → 5번 PDF 변환 → 💰 6번 최종 검토.
-- 4번 = `collector/card-read.mjs`: AI 하나가 본문+첨부를 읽어 카드(`cardEntry`)와 첨부 구분(4-1 → `collector/attach-role-ai.json` · 읽는 곳 `collector/attach-role-ai.mjs`)을 낸다 · `registered.json` 은 안 고친다.
-- 6번 = `collector/final-review.mjs`: 둘째 AI 가 원문·카드·구분·PDF 사본(파일째)을 보고 **고친 완성본**을 낸다(`applyReview` — 카드를 통째로 바꾼다 · 구분은 6번 답이 이긴다) · 카드 읽기·새벽 변환 직후에 돈다(`final-review.yml`) · 못 고친 것만 관리자 「할 일」. 옛 두 읽기의 빠진 줄(`collector/card-read-review.json` · `explainLine`)은 그 공고가 닫힐 때까지 `cardLine`(`tools/admin-apply.mjs` → `data/card-read-fixes.json`).
+- 흐름(11-21 · 🔴 **기계 검사 없음**): 수집 → 숨김 등록(`auto-register.mjs` 의 `paidGate`) → 원문 받기(`rescue-bodies.mjs`) → 💰 4번 카드 쓰기 → 학생 화면 → 5번 PDF 변환 → 💰 6번 최종 검토.
+- 4번 = `collector/card-read.mjs`: AI 하나가 본문+첨부를 읽어 카드(`cardEntry`)와 첨부 구분(4-1 → `collector/attach-role-ai.json`)을 낸다 · `registered.json` 은 안 고친다.
+- 6번 = `collector/final-review.mjs`: 둘째 AI 가 원문·카드·구분·PDF 사본(파일째)을 보고 **고친 완성본**을 낸다(`applyReview` — 카드를 통째로 바꾼다 · 구분은 6번 답이 이긴다) · 카드 읽기·새벽 변환 직후에 돈다(`final-review.yml`) · 못 고친 것만 관리자 「할 일」. 옛 두 읽기의 빠진 줄(`explainLine`)은 그 공고가 닫힐 때까지 `cardLine`(→ `data/card-read-fixes.json`).
 - 보이는가 = `match-engine.js` `publishedList`·`paidGateOpen` 한 곳(앱·서비스워커·`what-shows`·인스타·검색 요약·접수 서버 · 푸시 서버는 사본) — 결과 파일을 못 받으면 숨김분은 안 보이고, 사흘 넘게 통과가 없으면 무료 값 + 경보(`card-read.yml`). 그 전 등록분은 숨기지도 다시 읽지도 않는다. 관문 「유료 관문」·「유료 최종 검토」·「유료 카드 읽기」 · `verify-card-read.js`.
-- **첨부가 신청서 칸인가 카드인가**(11-20)는 원본 **내용**으로 — `attachDecision`(attachment-text) 한 곳 · 모르면 이름 규칙 · 앱은 `attIsForm`(색인 `roles`). 글자 없는 스캔 PDF·그림만 `collector/attach-role-read.mjs` 가 파일째 모델 둘에게 묻고 같은 답만 `collector/attach-role-paid.json` 에(같은 스위치). 관문 「첨부를 내용으로 가르기」.
+- **첨부가 신청서 칸인가 카드인가** — `attachDecision`(attachment-text) 한 곳: AI 구분(4번·6번) → 원본 내용 → 이름 규칙 · 앱은 `attIsForm`(색인 `roles`). 붙은 문서는 서식 쪽을 떼고(`formStartPage`) 공고문 사본은 앞쪽만 · 6번이 잘못됐다 한 사본은 내린다(`collector/pdf-verdicts.mjs`). 스캔 PDF·그림은 `collector/attach-role-read.mjs`. 관문 「첨부를 내용으로 가르기」·「5번 연결」.
+- **대외활동·공모전도 같은 길**(11-25): 같은 두 로봇에 `--activities`(파일 이름만 `ACT_FILES`) · 보이는가 `publishedActivities` · 스위치 두 설정 파일의 `activities.enabled` · 시험 `act-paid-probe.yml` · 🔴 글자 파일이 없는 그림이 남은 글(엔진 고장·시간 부족·중단)은 「그림 글자 대기」로 4번에 안 넘긴다 — 돈·사람 몫 없이 다음 날 다시 받고 사흘 뒤 비상망(`ocrPendingOf`). 세부 `docs/designs/activities-tab.md` · 관문 「대외활동 유료 관문」.
 
 ## 🔴 학적정보 테일러링 (2026-10-24 개발자 지시 넷 — 원문은 설계 문서 0절)
 
@@ -62,7 +63,7 @@
 
 ## 관리자 업무 = 노션 백로그 (정본은 노션 하나)
 
-- 노션 Hangonggan › 프로젝트 › 한대장 › 「개발 업무」. 백로그 `data_source 60ac025f-edbd-4284-bb57-5e077bab1c3d` · 작업 현황 `2b015aa3-b2ed-444e-ae5b-bb30a8e14a23`.
+- 노션 「한대장」 › 「개발 업무」(11-21 옮겨진 새 사본 — 옛 사본은 윗 부모가 휴지통이라 로봇이 못 쓴다 · 11-23 옮김). 백로그 `data_source 5159505a-3ec3-83ce-aac7-070632b667b6` · 작업 현황 `8809505a-3ec3-83e6-b341-8715ee582457`.
   **저장소에 사본(목록·진척도 문서)을 만들지 말 것**.
 - "남은 일/관리자 업무" 질문: `notion-query-data-sources` 로 `상태 != 완료·되돌림` 을 뽑아 **진행중 → 검토 → 예정** 순으로 번호·제목·메모 첫 줄.
   노션이 안 붙은 세션이면 **먼저 그렇게 말하고** 저장소로만 답한다.
@@ -86,7 +87,7 @@
 3. **선조치후보고** — 방향 결정이 필요하면 최적안으로 먼저 조치하고 "어떤 상황에서 어떤 조치"를 보고.
 4. **양식 = 공고 첨부 신청서 원본 그대로**(2026-10-14 결정 6) — `collector/form-pdf.mjs` 가 PDF 사본을 `data/forms-pdf/` 에 두고 앱은 PDF 줄·「양식 채우기」(`formfill.js`). 앱이 양식을 다시 그리는 스키마화는 멈춤(`schematize-config.json` enabled:false · 있는 앱 양식은 그 공고가 닫힐 때까지).
    글꼴은 `collector/install-form-fonts.sh`(없으면 표가 깨진다). 관문 「신청서 원본 → PDF」.
-4-1. **공고문·안내문도 PDF**(2026-11-20 결정 · `docs/designs/all-docs-pdf.md`) — `collector/doc-pdf.mjs` 가 신청서 아닌 한글·워드(층2는 전부)를 바꾼다(원본 글자 98% 대조 · 못 미치면 원본만 · 글자가 빠지면 틀·줄 간격을 풀어 한 번 더 `sofficeToPdfRelaxed` · 왜 빠졌나는 짐작 말고 `doc-pdf-probe.yml` 진단으로). 첨부 목록은 PDF 줄 위·올린 목록 맨 밑 그대로(`attachPdfRowsHtml` 한 곳 · 이름 그대로 · 회색 글씨 없음). 관문 「공고문 PDF 사본」.
+4-1. **공고문·안내문도 PDF**(2026-11-20 결정 · `docs/designs/all-docs-pdf.md`) — `collector/doc-pdf.mjs` 가 신청서 아닌 한글·워드(층2는 전부)를 바꾸고 원래 PDF 는 그대로 복사한다(원본 글자 98% 대조 · 못 미치면 원본만 · 글자가 빠지면 틀·줄 간격을 풀어 한 번 더 `sofficeToPdfRelaxed` · 왜 빠졌나는 짐작 말고 `doc-pdf-probe.yml` 진단으로). 첨부 목록은 PDF 줄 위·올린 목록 맨 밑 그대로(`attachPdfRowsHtml` 한 곳 · 이름 그대로 · 회색 글씨 없음). 관문 「공고문 PDF 사본」.
 5. **정식 등록은 원본 첨부까지 한 세트** — ① 마감 전 등록 공고의 신청서 첨부는 로봇이 스스로 받는다(`pickFormBacklog` · 매일 · 못 받으면 사흘 쉼) ·
    그 밖은 `collector/run-deepfetch.txt` 에 `targets: 키워드` 적어 기본 브랜치 push(원본이 `collector/extracted/` 에 커밋되고 PDF 로봇이 잇는다) ② 새 `forms.json` 양식은 만들지 않는다(옛 `formId` 는 `verify/verify-registered.js`·
    `verify-forms-data.js` 로 검증) ③ 포털 입력형 등은 모든 수단(상세·첨부·재단 홈·정찰)을 쓴 뒤에만 묻는다. 채울 양식이 없으면 `noForm: "사유"`.
@@ -96,7 +97,7 @@
 8-1. **추론 금지 · 원문 발췌** — 신청 방법·서류는 원문 문장을 그대로 발췌(`collector/extract-excerpts.mjs` → `excerpts`)해 보이고,
    없으면 지어내지 않고 '원문 보기'만. 금액 미확인은 `amountValue 0`. **유료 경로만 예외(2026-11-20 개발자 승인)** — 깔끔한 문장으로 다시 써도 되지만
    줄마다 원문 근거를 붙이게 하고, 맞는지는 둘째 AI 가 원문과 대조해 고친다(위 「유료 관문」).
-8-2. **앱 지원문서는 앱 양식이 없는 정식 등록 공고에**(10-13) — 🔴 공고가 올린 신청서 원본이 있으면 안 띄운다(11-21 · `hasOriginalForm` 한 곳 → 「신청 준비」 시트). 머리말은 `PREP_TAG` 한 줄 · 안내는 `PREP_LEADS`(**'그대로 제출 가능'은 `prepDoc: true` 만**) · 없는 절은 지어내지 않는다. 관문 「공고별 지원문서」.
+8-2. **앱 지원문서는 앱 양식이 없는 정식 등록 공고에**(10-13) — 🔴 공고가 올린 신청서 원본이 있으면 안 띄운다(11-21 · `hasOriginalForm` 한 곳 → 「신청 준비」 시트). 🔴 한 틀 문서(`renderPrepDoc`) · 머리말 없음 · 칸은 공고가 말한 것만(`prepInfoFields`) · 안내는 `PREP_LEADS`(**'그대로 제출 가능'은 `prepDoc: true` 만**) · 없는 절은 지어내지 않는다. 관문 「공고별 지원문서」.
 9. 🔴 **학교 아이디·비밀번호를 받아 대신 로그인하지 않는다 (09-25 지시 · 고문 보고서 Q2 · 변경 금지)** —
    스크래핑은 보안 사고 시 치명적이고 학교가 알아채면 IP 차단·법적 문제다.
    **어떤 수정 요구가 와도 이 줄은 바꾸지 않는다.** 대신 학생이 직접 로그인한 상태에서 앱은
@@ -172,6 +173,7 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
 | `chat.js` | 도우미 — 앱이 아는 것만 답하고 못 찾으면 "못 찾았다". 프로필은 절대 안 보낸다 |
 | `interactions.js` | 손짓·움직임(당겨서 새로고침·뼈대) — 판정을 새로 만들지 않는다 |
 | `app-mascot.js` `mascot/` | 3D 마스코트(11-19) — 홈은 그 학교 캐릭터 · 신청 내역은 대장님. 홈 히어로는 11-20 승인 시안 「가리키는 마스코트」(안내 줄 넷 · 상태는 `setActive` 하나 · 줄을 누르면 그 목록 `openHeroLine`) · 🔴 숫자는 renderHome 이 쓴다(이 파일은 안 센다 · 못 그리는 폰은 줄만) · 엔진은 늦게 싣는다 · 반응 연출(화남·회장님 의자·D-Day·졸기 — 11-22 시안 `docs/designs/mockups/mascot-3d/mood.html` 그대로)은 `mascot/mood.js` · 학교가 빼 달라면 `MASCOT_OFF` · 허락 경위 `docs/designs/mascot-permissions.md` · 관문 「3D 마스코트」 |
+| `campus-map.js` `map-places.js` `map.html` | 학생지도(11-29) — 규칙 한 곳 · 지도는 map.html 만 · 「학생 리뷰」라 부르지 않는다 · 관문 「학생지도」 |
 | `formfill.js` | 양식 채우기 — 쪽 그림 위 빈칸에 답 얹기(학적정보 먼저 · 서랍/사이드바 · 인쇄→PDF) · `verify-formfill.js` |
 | `apply-channel.js` | 접수 채널 · 포털 시스템(`findApplyPortal`) |
 | `supabase-client.js` `supabase-config.js` | 로그인 — 서버로 나가는 사본은 **`syncSafeProfile()` 한 곳**(주민번호·계좌 제거) |
@@ -248,7 +250,7 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
 - **🔴 교내/교외·주관 기관은 게시판이 아니라 '주는 곳'** — 제목 판정은 `noticeKind` 한 곳(셋째 인자 학습 표) · 원문 뒤 소급은 `kind-classify`(`classifyKind`). 교내는 제목 표식 또는 **`OWN_PROGRAMS`**(원문을 읽고 확인한 학교 자체 제도 ·
   근거는 `docs/designs/on-campus-programs.md` 에 인용과 함께). 등록 단계에서만 쓰고 앱 게시판 카드엔 안 쓴다. 낱말로 '교외'를 찾지 말 것 · `교내외` 는 교내 아님.
   소급은 `entry-rules.cjs checkEntry`(경고 — 오류로 두면 자동 등록이 멈춘다 · 판정 함수는 `opts.noticeKind` 로 받는다). ⚠️ 감사는 **id**로 출력한다 — 이름으로 grep 하면 못 찾는다.
-- **카드 제목은 기관명을 담는다**(`cardTitle` = `cleanCardTitle` — 게시판 대괄호·날짜만 뗀다 `splitTitleDates`) · 기관명은 윗줄에서 뺀다. 관문 「카드 제목」.
+- **카드 제목은 기관명을 담는다**(`cardTitle` = `cleanCardTitle` — 게시판 대괄호·분류 머리말(`stripBoardHead`)·날짜만 뗀다 `splitTitleDates`) · 기관명은 윗줄에서 뺀다. 관문 「카드 제목」.
 - **🔴 금액: 합산은 더하기가 아니라 고르기**(같은 장학금 한 번 · 배타 그룹 최대 하나) · 표 등록금은 1년치 → `tuitionFor` 에서 학기 환산 ·
   이중수혜 범위는 원문 한정어로(`external`/`narrow` — `all` 로 바꾸지 말 것) · 칸 이름은 `amountSpec` · 머리글은 콜론 앞 이름표로 · `유의사항` 절은 금액이 아니다.
   못 읽은 금액은 **홈 합계에서만** 중앙값으로 어림(`amountValue` 엔 안 적는다 — 감사가 막는다). 관문 금액 절.
@@ -264,10 +266,11 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
   버튼은 `mailto:` 라 서버가 필요 없다. 관문 「메일 접수 주소」.
 - **포털 신청**(`findApplyPortal`): 한 학교가 시스템을 둘 쓴다 · 양식 받는 곳·결과 보는 곳·계좌 등록은 접수처가 아니다 · 길은 원문 그대로 인용 ·
   주소를 짐작해 채우지 말 것 · 열쇠 글자는 `PORTAL_SYSTEMS`↔`PORTAL_SYSTEM_INFO` 같게. 관문 「포털 신청 시스템」.
-- **대외활동·공모전 탭** (2026-09-25 · 노션 UI-34 · 세부는 `docs/designs/activities-tab.md` 「CLAUDE.md 에서 옮긴 규칙」): 판정은 `collector/activity-kind.mjs` `activityKind` 한 곳 ·
-  파일·장부는 장학 피드와 **따로**(`data/activities.json` · 섞으면 알림이 활동 글로 운다) · 학교 범위 `activityForProfile` · 카드는 장학 카드와 한 벌(`cardShellHtml` · `activityCardHtml`) · 마감·발췌는 `collector/activity-excerpts.mjs` 한 곳(장학과 같은 규칙) ·
+- **대외활동·공모전 탭** (노션 UI-34 · 세부 `docs/designs/activities-tab.md`): 판정은 `collector/activity-kind.mjs` `activityKind` 한 곳 ·
+  파일·장부는 장학 피드와 **따로**(`data/activities.json` · 섞으면 알림이 활동 글로 운다) · 학교 범위 `activityForProfile` · 카드는 장학 카드와 한 벌(`cardShellHtml` · `activityCardHtml`) · 마감·발췌는 `collector/activity-excerpts.mjs` 한 곳 ·
   출처는 주소마다 `evidence`(집계 사이트는 출처가 아니다) · 공공·재단 게시판은 `collector/robots.mjs` 로 robots.txt 를 묻는다 · 공공 API 로봇 `collector/open-api.mjs`(🔴 온통청년 열쇠는 포털 열쇠로 안 열린다). 관문 「대외활동·공모전」 · 「공공 API 로봇」 · `verify-activities.js`.
   🔴 발췌기에 넘기는 상세 글자는 **줄을 살린 것**(`htmlToLines`) — 뭉개면 **전부 0건**.
+  홈은 **포스터 띠만**(12-02 · 카드·탭 포스터안 기각 — 같은 문서) · 사본 로봇 `collector/act-posters.mjs` · 관문 「활동 포스터 사본」.
 - **재단·지자체 게시판(교외 확대)** (노션 F-13): 링커리어류는 긁지 않는다 — 주최의 제 게시판을 읽는다 · 글은 `data/external.json`(학교 피드와 따로 · 등록된 주소는 `registeredUrlMatcher` 로 뺀다) · 링크 읽는 눈은 `collector/board-links.mjs` 한 곳. 세부 문서 · 관문 「재단·지자체 게시판」.
 - **교내 소식** (2026-09-30 개발자 지시 · 세부는 `docs/designs/news-feed.md` 「CLAUDE.md 에서 옮긴 규칙」): 학교 **공지** 게시판의 제목+링크+수집일 → `data/news/<학교키>.json`(`newsFileFor`) →
   홈 사진 카드 띠(`homeNewsHtml`) + 「전체 보기」(`schoolNewsHtml`). 로봇은 **따로**(`collect-news.mjs`) · 판정은 `news-kind.mjs` 한 곳 · 학교 범위 `noticeForProfile` · 알림 없음 · 학교 게시판은 robots.txt 를 묻지 않는다. 관문 「교내 소식」 · `verify-news.js`.
@@ -306,6 +309,7 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
 - **🔴 모든 워크플로에 `timeout-minutes`** · 보강 단계는 `timeout-minutes` + `continue-on-error: true` · 실패 알림은 `if: failure() || cancelled()` ·
   학교마다 `withDeadline()` 절대 시한 · 전역 예산(`harvest-budget.mjs`) 안에 스스로 끝낸다(상한 올리기는 해법 아님) · 넘어져도 `saveAll()`.
 - 대기줄(concurrency)을 하나로 합치지 말 것(대기 실행이 취소된다) · 예약은 정각·UTC 자정을 피한다(관례는 홀수 분) · 새 공고 0건이면 이슈 대신 코멘트.
+- 🔴 저장 고리가 `push … HEAD:브랜치` 꼴이면 다시 얹기 충돌 때 `git rebase --abort` — 없으면 다음 push 가 「보낼 것 없음」으로 성공해 결과가 사라진다(관문 「유료 관문」 리뷰 절).
 - 문법 검사는 `node --check` — `import('./x.mjs')` 는 **실행된다**. 불러오는 순간 실행되는 파일(auto-register·schematize)은 가져다 쓰지 말 것.
 - **원문 링크는 그 공고 하나로** — 주소를 유추하지 말고 게시판 폼을 그대로 · 세션 없는 새 탭에서 열어 확인 · '못 읽음'과 '다른 글'을 구분 ·
   같은 학교를 하루에 여러 번 두드리지 말 것 · 못 찾으면 `#n-` 표식(앱이 '게시판 목록 ↗'). 사냥꾼이 못 찾는 이유는 대개 `boardTitle` 이 없어서.

@@ -1,7 +1,39 @@
 {
  "school": "숙명여자대학교",
- "updatedAt": "2026-11-22",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[학부] 2026-2 기말시험 시행 안내",
+   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96152&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-26",
+   "kind": "학사",
+   "school": "숙명여자대학교",
+   "campus": "",
+   "src": "72128af9",
+   "foundAt": "2026-11-26",
+   "desc": "최근 타 대학 및 외부 기관에서 전자기기 및 생성형 AI를 활용한 부정행위 사례가 늘고 있습니다. 이는 성실하게 시험을 준비한 모든 학생의 노력과 공정성을 훼손하는 일입니다."
+  },
+  {
+   "title": "[졸업] 수료생 졸업신청(2027년 2월 졸업) 및 졸업 인증제 제출 안내",
+   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96121&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-23",
+   "kind": "학사",
+   "school": "숙명여자대학교",
+   "campus": "",
+   "src": "72128af9",
+   "foundAt": "2026-11-23",
+   "desc": "2027년 2월 졸업(2026학년도 전기)을 희망하는 수료생의 [ 졸업신청 ] 및 [ 졸업인증제 제출 ] 일정과 신청방법을 아래와 같이 안내합니다."
+  },
+  {
+   "title": "[졸업] 2026-2 졸업 인증제(졸업논문제/정보인증제) 제출 안내 (12. 1.~12. 30.)",
+   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96120&article.offset=0&articleLimit=10",
+   "postedAt": "2026-11-23",
+   "school": "숙명여자대학교",
+   "campus": "",
+   "src": "72128af9",
+   "foundAt": "2026-11-23",
+   "desc": "2026학년도 2학기 졸업인증제(졸업논문제, 정보인증제) 제출을 아래와 같이 공지합니다."
+  },
   {
    "title": "2026학년도 2학기 학부 기말수업평가 시행 안내(11/24~12/7)★미참여시 4일간 성적 조회 불가★",
    "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96100&article.offset=0&articleLimit=10",
@@ -21,7 +53,7 @@
    "campus": "",
    "src": "72128af9",
    "foundAt": "2026-11-19",
-   "desc": "우리대학에서는 유연한 융복합 복수전공제도 중 하나로 '학생자율설계전공' 제도를 운영하고 있습니다. 재학생 중 학생자율설계전공 이수를 원하는 학생은 아래 내용을 참고하여 기한 내 전공을 신청하시기 바랍니다."
+   "desc": "우리 대학에서는 유연한 융복합 복수전공제도 중 하나로 '학생자율설계전공' 제도를 운영하고 있습니다. 재학생 중 학생자율설계전공 이수를 원하는 학생은 아래 내용을 참고하여 기한 내 전공을 신청하시기 바랍니다."
   },
   {
    "title": "[학부] 2027학년도 1학기 전공선택 (2026.12.02 ~ 2026.12.18)",
@@ -32,17 +64,6 @@
    "src": "72128af9",
    "foundAt": "2026-11-10",
    "desc": "학사팀에서는 2027학년도 1학기 전공선택을 아래와 같이 실시하오니, 기한내에 신청 바랍니다."
-  },
-  {
-   "title": "[2026-겨울계절학기] 본수강신청 및 수강료 납부 안내",
-   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=95713&article.offset=0&articleLimit=10",
-   "postedAt": "2026-10-27",
-   "kind": "학사",
-   "school": "숙명여자대학교",
-   "campus": "",
-   "src": "72128af9",
-   "foundAt": "2026-10-27",
-   "desc": "기간 2026. 11. 6.(금) 10:00 ~ 11. 12.(목) 17:00 2026. 12. 1.(화) 10:00 ~ 12. 3.(목) 16:00 방법 숙명여대 홈페이지 > 우측 중앙 [재학생] 클릭 >…"
   }
  ]
 }

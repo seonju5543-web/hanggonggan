@@ -56,6 +56,12 @@ auth.users (Supabase 가 관리)
             device text  ← '아이폰 · Safari' 정도의 거친 이름 (원문 UA 아님)
             client text  ← 이 설치본을 가리키는 **뜻 없는 난수**(기기 지문 아님)
           index (user_id, at desc)
+   └─1:1─ post_staff          ← 기관 담당자 표시(0008 · 2026-11-21 · 앱 post-request.js · 학생 로그인과 다른 세션)
+            user_id uuid PK · org · name · contact text · verified boolean(운영자만 · 스스로 고치면 꺼짐)
+            ⚠️ 스스로 적는 표 — 학생 계정도 적으면 요청을 낼 수 있다(기관 확인은 운영자 verified)
+   └─1:N─ post_requests       ← 게시 요청(자기 것만 읽고 · 게시 전만 고치고 · 상태는 운영자만 — 트리거)
+            id bigint PK · kind · org · title · url · deadline · target · amount · memo · status
+            └─1:N─ post_comments  ← 댓글(지우기·고치기 없음 · author staff|admin · 운영자 댓글은 대시보드로)
 ```
 
 ### 어느 마이그레이션이 **실제 DB에 들어가 있는가**
@@ -69,6 +75,7 @@ auth.users (Supabase 가 관리)
 | `0002_login_events.sql` | ❓ **확인한 적 없다** | 확인 안 한 것을 들어갔다고 적지 않는다. 필요하면 대시보드에서 표가 있는지 본다 |
 | `0003_apply_sends.sql` | ⛔ 아직 | 접수 대행 발송을 켤 때 한다(`server/apply/README.md` ③-1) |
 | `0004_profile_columns.sql` | ✅ **2026-09-26 개발자가 붙여넣고 확인** | 칸 열하나 · 검사 제약 여섯을 대시보드에서 눈으로 확인 |
+| `0008_post_requests.sql` | ⛔ **아직** | 2026-11-21 게시 요청(담당자 로그인·게시물 관리). 붙여넣기 전에는 담당자 화면이 '불러오지 못했어요'에서 멈춘다 |
 
 ⚠️ 새 마이그레이션을 만들면 이 표에 줄을 더한다. ⚠️ 그래도 **서버는 이 표를 전제하지 않는다** —
 `server/apply/apply-guard.mjs` 가 같은 범위를 한 번 더 보는 이유가 그것이다(붙여넣기 전에도 막혀야 한다).
@@ -133,6 +140,12 @@ auth.users (Supabase 가 관리)
 | `data/tuition.json` | 등록금(학교·계열) — 비율형 금액 환산에 쓴다 | — |
 
 🔴 **층1과 층2를 섞지 않는다.** 층2는 자격 진단도 양식도 붙이지 않는다.
+
+**대외활동 유료 관문의 파일 (2026-11-25 · `docs/designs/paid-gate-activities.md`)** — 활동 글(`data/activities.json`)에 붙는 칸은 둘이다: `paidGate`(처음 본 날 — 유료 확인을 기다리는 숨김 표시)와 `paidOpen`(관리자가 「올리기」를 누른 기록 — 표시를 지우지 않고 **더한다** · 지우면 기록장 병합기가 되살린다).
+앱이 받는 것은 `data/act-read.json` 하나(글 id → AI 가 쓴 카드 · `gateHeld` 는 사람에게 넘긴 글 · 스위치가 꺼져 있으면 빈 채).
+나머지는 로봇 기록장이다 — 원문 글자(collector 의 act-text 폴더 · 글마다 한 파일 · 뽑은 글자만), 사람 몫과 검토 기록(`collector/act-read-review.json` · `collector/act-final-review.json`), 관리자가 「확인했어요」를 누른 기록(`collector/act-read-done.json`), 돈을 쓴 응답의 장부와 첨부 구분(로봇이 처음 쓸 때 생긴다).
+장학금 쪽 파일과 이름만 다르고 꼴은 같다 — 짝은 `collector/act-card.mjs` `ACT_FILES` 한 곳에 적혀 있다.
+
 🔴 폰은 `notices.json` 을 **통째로** 받는다 — 학교가 40곳쯤 넘으면 학교별 파일로 나눈다(미리 하지 말 것).
 
 ## 5. 같은 것을 가리키는 열쇠

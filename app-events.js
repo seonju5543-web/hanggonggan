@@ -10,6 +10,14 @@ function bindEvents() {
   document.addEventListener('error', (e) => {
     const img = e.target;
     /* 홈 띠 카드(2026-10-04): 글의 사진을 못 받으면 학교 사진으로 한 번 갈아 끼우고, 그것도 못 받으면 사진만 빼고 바탕색 칸으로 */
+    /* 홈 포스터 띠(2026-12-02): 포스터를 못 받으면(배포 전·지워짐) 그 칸을 통째로 뺀다 — 이 띠는 포스터가 있는 글만 싣는다(빈 회색 칸을 두지 않는다). 마지막 칸이면 구역도 비운다 */
+    const posterTile = img && img.closest ? img.closest('.act-poster-tile') : null;
+    if (posterTile) {
+      const strip = posterTile.parentElement;
+      posterTile.remove();
+      if (strip && !strip.children.length) { const box = document.getElementById('home-activities'); if (box) box.innerHTML = ''; }
+      return;
+    }
     if (img && img.classList && img.classList.contains('news-tile-img')) {
       const fb = img.getAttribute('data-fallback');
       const ff = img.getAttribute('data-fallback-focus');
@@ -193,6 +201,14 @@ function bindEvents() {
     if (!t) return;
     const go = t.dataset.heroGo;
     if (go === 'applications') { showScreen('applications'); return; }
+    if (go === 'postreq') { if (typeof openPostReq === 'function') openPostReq(); return; }
+    if (go === 'map') { if (typeof openMapView === 'function') openMapView(); return; }   // 학생지도 — 지도 화면이 가득 뜬다(campus-map.js)
+    if (go.startsWith('link:')) {
+      /* 학교 사이트는 새 탭으로 — 로그인은 학생이 그 사이트에서 직접 한다(운영 원칙 9 · 우리는 주소만 넘긴다) */
+      const url = typeof schoolLinkFor === 'function' && schoolLinkFor(state.profile, go.slice(5));
+      if (url) window.open(url, '_blank', 'noopener');
+      return;
+    }
     if (go === '대외활동' || go === '공모전') {
       /* 종류 칩을 켠 채로 연다 — 칩을 직접 누른 것과 같은 상태(분야는 푼다 · 칩 배선 주석과 같은 이유) */
       activitiesFilter = go;

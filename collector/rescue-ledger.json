@@ -551,15 +551,6 @@
   "tries": 0,
   "name": "2026년도 2학기 국가근로장학금 동계방학 집중근로(교외) 신청 안내"
  },
- "https://www.seoultech.ac.kr/service/info/janghak/?bidx=897345&bnum=5233&cate=0&qidx=5233": {
-  "tries": 3,
-  "at": "2026-11-08",
-  "minBody": 100,
-  "name": "(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(~11/23(월)까지)",
-  "att": "2026-11-18",
-  "attSeen": 1,
-  "attGap": 0
- },
  "https://www.sogang.ac.kr/ko/detail/551577?bbsconfigfk=141&namepage=ScholarshipNotice": {
   "ok": "2026-11-08",
   "at": "2026-11-08",
@@ -600,11 +591,11 @@
   "attGap": 0
  },
  "https://www.jbnu.ac.kr/web/Board/219698/detailView.do?category=6": {
-  "tries": 4,
-  "at": "2026-11-20",
+  "tries": 5,
+  "at": "2026-11-27",
   "minBody": 100,
   "name": "2026년 전북대동창회장학재단 문화예술장학생 선발 안내",
-  "att": "2026-11-20",
+  "att": "2026-11-27",
   "attSeen": 1,
   "attGap": 0
  },
@@ -636,20 +627,21 @@
   "attGap": 0
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127125/artclView.do": {
-  "ok": "2026-11-17",
-  "at": "2026-11-17",
-  "tries": 0,
+  "tries": 3,
+  "at": "2026-12-02",
+  "minBody": 100,
   "name": "2026-2학기 장학사정관(릴레이쉽) 장학금 신청 안내",
-  "att": "2026-11-18",
+  "ok": "2026-11-24",
+  "att": "2026-11-24",
   "attSeen": 2,
   "attGap": 0
  },
  "https://wise.dongguk.ac.kr/article/servicenotice/detail/521206": {
-  "ok": "2026-11-17",
-  "at": "2026-11-17",
+  "ok": "2026-11-24",
+  "at": "2026-11-24",
   "tries": 0,
   "name": "2026학년도 교촌장학생 선발 안내(장학금액: 100만원/생활비지원)",
-  "att": "2026-11-18",
+  "att": "2026-11-24",
   "attSeen": 2,
   "attGap": 0
  },
@@ -951,13 +943,351 @@
   "attGap": 0
  },
  "https://www.inha.ac.kr/bbs/kr/8/46193/artclView.do": {
-  "att": "2026-11-20",
+  "ok": "2026-12-03",
+  "at": "2026-12-03",
+  "tries": 0,
+  "name": "[학부-교외장학] 2027학년도 SK행복나눔재단 Sunny Scholar 6기 모집 안내",
+  "att": "2026-12-03",
   "attSeen": 0,
   "attGap": 0
  },
  "https://www.sejong.ac.kr/kor/intro/notice7.do?articleno=896512": {
   "att": "2026-11-21",
   "attSeen": 1,
+  "attGap": 0
+ },
+ "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category=장학&keyword=장학&paged=1&slug=★-2026학년도-2학기-윤준성교수님장학금-장학생-모집-공": {
+  "att": "2026-11-24",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=432": {
+  "att": "2026-12-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=431": {
+  "att": "2026-12-02",
+  "attSeen": 4,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/551909?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-11-24",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.smu.ac.kr/kor/life/notice.do?articleno=770566": {
+  "att": "2026-11-24",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/551923?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "tries": 2,
+  "at": "2026-11-25",
+  "minBody": 100,
+  "name": "[교외] 에몬스 장학생 선발 안내(1/8 마감, 생활비 500만원)",
+  "att": "2026-11-25",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/551919?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "tries": 4,
+  "at": "2026-12-03",
+  "minBody": 100,
+  "name": "[교외] 농림축산식품부 농어촌희망재단 청년창업농장학생 선발 안내(1/5 마감, 등록금 전액 및 학업장려금 2",
+  "att": "2026-12-03",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323654&menuno=200318": {
+  "att": "2026-11-25",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://www.hongik.ac.kr/kr/newscenter/notice.do?articleno=160764&nocat=501": {
+  "ok": "2026-11-26",
+  "at": "2026-11-26",
+  "tries": 0,
+  "name": "[국제언어교육원] 2026년 겨울 학기 유학생활도우미 봉사장학생 모집",
+  "att": "2026-11-26",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767096": {
+  "att": "2026-11-26",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.yonsei.ac.kr/bbs/sc/58/944731/artclView.do": {
+  "att": "2026-11-26",
+  "attSeen": 5,
+  "attGap": 0
+ },
+ "https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0713&menu_dvs_cd=0713&no=2516453&site_dvs_cd=kr": {
+  "att": "2026-11-26",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71122": {
+  "ok": "2026-12-05",
+  "at": "2026-12-05",
+  "tries": 0,
+  "name": "[장학안내] [한국농수산식품유통공사] 「aT 꿈씨앗 장학금」 장학생 선발 ...",
+  "att": "2026-12-05",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.catholic.ac.kr/ko/campuslife/notice.do?articleno=278243&srcategoryid=22": {
+  "ok": "2026-11-27",
+  "at": "2026-11-27",
+  "tries": 0,
+  "name": "[학부대학운영팀] 2026학년도 2학기 Trinity DESIGNer 오픈배지 장학금 신청 안내 (~2026",
+  "att": "2026-11-27",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsno=8&key=815&nttno=171908&searchctgry=학사/장학": {
+  "ok": "2026-12-05",
+  "at": "2026-12-05",
+  "tries": 0,
+  "name": "26학년도 동계 국가근로장학금 취업연계중점대학사업 장학생 모집",
+  "att": "2026-12-05",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://kangwon.ac.kr/ko/bbs/750/detail.do?pageitm=10&pstsn=2557&searchgbn=0&searchordersort=0": {
+  "tries": 4,
+  "at": "2026-12-05",
+  "minBody": 100,
+  "name": "2026학년도 강릉.원주캠퍼스 공로장학금 신청 안내",
+  "att": "2026-12-05",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2431/273181/artclView.do": {
+  "att": "2026-11-27",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://sejong.korea.ac.kr/bbs/koreaSejong/659/274854/artclView.do": {
+  "att": "2026-11-27",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=898178&bnum=57138&cate=0&qidx=57138": {
+  "att": "2026-11-27",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://home.knu.ac.kr/HOME/knussw/sub.htm?mv_data=aWR4PTIxNzgmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=&nav_code=knu1619416593": {
+  "att": "2026-11-27",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.smu.ac.kr/kor/life/notice.do?articleno=770709": {
+  "att": "2026-11-27",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://www.mju.ac.kr/bbs/mjukr/145/237540/artclView.do": {
+  "ok": "2026-11-28",
+  "at": "2026-11-28",
+  "tries": 0,
+  "name": "[자연캠퍼스-교내근로] 2026학년도 동계방학 국가근로장학생 선발 안내",
+  "att": "2026-11-28",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.jbnu.ac.kr/web/Board/220363/detailView.do?category=6": {
+  "att": "2026-11-28",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://www.gachon.ac.kr/bbs/kor/478/127526/artclView.do": {
+  "att": "2026-11-28",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsno=8&key=815&nttno=171952&searchctgry=학사/장학": {
+  "att": "2026-11-28",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.smu.ac.kr/kor/life/notice.do?articleno=770739": {
+  "att": "2026-11-28",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.yonsei.ac.kr/bbs/sc/58/944761/artclView.do": {
+  "att": "2026-12-01",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.mju.ac.kr/bbs/mjukr/145/237588/artclView.do": {
+  "att": "2026-12-01",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323691&menuno=200318": {
+  "ok": "2026-12-02",
+  "at": "2026-12-02",
+  "tries": 0,
+  "name": "공통 2026-2학기 융합인재장학 신청 안내",
+  "att": "2026-12-02",
+  "attSeen": 4,
+  "attGap": 0
+ },
+ "https://sejong.korea.ac.kr/bbs/koreaSejong/659/274994/artclView.do": {
+  "att": "2026-12-02",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/551970?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-02",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/551963?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12675/view.do?currentpageno=1": {
+  "att": "2026-12-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category=장학&keyword=장학&paged=1&slug=★-2026학년도-2학기-성적향상장학금-신청-안내": {
+  "att": "2026-12-02",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.knou.ac.kr/bbs/knou/51/823883/artclView.do": {
+  "att": "2026-12-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323695&menuno=200318": {
+  "att": "2026-12-02",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323693&menuno=200318": {
+  "att": "2026-12-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767191": {
+  "att": "2026-12-02",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.inha.ac.kr/bbs/kr/8/46315/artclView.do": {
+  "ok": "2026-12-03",
+  "at": "2026-12-03",
+  "tries": 0,
+  "name": "[학부-교외장학] 2026학년도 2학기 인천상공회의소 CEO아카데미 총동문회 장학생 선발 안내",
+  "att": "2026-12-03",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.inha.ac.kr/bbs/kr/8/46310/artclView.do": {
+  "att": "2026-12-02",
+  "attSeen": 11,
+  "attGap": 0
+ },
+ "https://home.knu.ac.kr/HOME/knussw/sub.htm?mv_data=aWR4PTIxODAmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=&nav_code=knu1619416593": {
+  "att": "2026-12-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12686/view.do?currentpageno=1": {
+  "ok": "2026-12-03",
+  "at": "2026-12-03",
+  "tries": 0,
+  "name": "2026년 재단법인 국민대학교 해공장학회 생활비지원 특별장학생 선발 안내(~12/6까지)",
+  "att": "2026-12-03",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552010?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "tries": 3,
+  "at": "2026-12-05",
+  "minBody": 100,
+  "name": "[교외] 아이들과미래재단 그루터기 학습멘토링 대학생 멘토 모집 안내(12/28 마감, 장학금 200만원)",
+  "att": "2026-12-05",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552009?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-03",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2431/275715/artclView.do": {
+  "tries": 2,
+  "at": "2026-12-05",
+  "minBody": 100,
+  "name": "[공통][교외]2026년 하반기 사랑나눔장학생 모집 안내(~12/12)",
+  "att": "2026-12-05",
+  "attSeen": 8,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552025?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "tries": 2,
+  "at": "2026-12-05",
+  "minBody": 100,
+  "name": "[교외] 사랑의열매 바로바로론 사랑나눔 장학생 모집 안내(12/12 마감, 학업장려금 100만원)",
+  "att": "2026-12-05",
+  "attSeen": 6,
+  "attGap": 0
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1213877/artclView.do": {
+  "ok": "2026-12-05",
+  "at": "2026-12-05",
+  "tries": 0,
+  "name": "[교외][생활비] 2026학년도 하반기 사랑의열매-바로바로론 바로바로론 사랑나눔장학생 선발 안내(12. 9.",
+  "att": "2026-12-05",
+  "attSeen": 6,
+  "attGap": 0
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12700/view.do?currentpageno=1": {
+  "ok": "2026-12-05",
+  "at": "2026-12-05",
+  "tries": 0,
+  "name": "2026년 하반기 바로크레디트대부(바로바로론) 사랑나눔장학금 장학생 모집 공고",
+  "att": "2026-12-05",
+  "attSeen": 6,
+  "attGap": 0
+ },
+ "https://kau.ac.kr/kaulife/scholnoti.php?code=s1301&seq=11560": {
+  "att": "2026-12-05",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=898451&bnum=5233&cate=0&qidx=5233": {
+  "att": "2026-12-05",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://wise.dongguk.ac.kr/article/servicenotice/detail/521462": {
+  "att": "2026-12-05",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275105/artclView.do": {
+  "att": "2026-12-05",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=898482&bnum=57138&cate=0&qidx=57138": {
+  "att": "2026-12-05",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.knou.ac.kr/bbs/knou/51/824263/artclView.do": {
+  "att": "2026-12-05",
+  "attSeen": 2,
   "attGap": 0
  }
 }

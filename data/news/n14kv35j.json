@@ -1,7 +1,252 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-11-22",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[천원의 아침밥] 2026년 천원의 아침밥 사업 조기 종료 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898484&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-04",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-05",
+   "desc": "학생 여러분의 건강한 식생활을 위해 운영해 온 「2026년 천원의 아침밥」 사업이 예산 소진으로 인해 당초 계획보다 일찍 종료됨을 안내드립니다."
+  },
+  {
+   "title": "MSDE학과 권혁동 교수 연구실 근로학생 모집",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898472&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/7d7234d4b406d45f.webp"
+  },
+  {
+   "title": "중앙도서관 리모델링 공사에 따른 일부 자료실 휴실 안내 (12/22~ 3층 휴실)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898466&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-04",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/3d9a40a889c5f3c0.webp"
+  },
+  {
+   "title": "중앙도서관 주제별 자료실 개편 예정 안내 (2027. 2.)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898465&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-04",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/a21bc126ffb63474.webp"
+  },
+  {
+   "title": "[기획조정과] (재학생) 2026학년도 교육수요자만족도조사 실시 안내(~'26.12.11. 마감)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898448&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-03",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/606ceddcf9cf3f22.webp",
+   "desc": "설문조사기간: 2026년 11월 16일(월) ~ 2026년 12월 11일(금) (재학생)"
+  },
+  {
+   "title": "[연계융합전공] 활성화 및 제도개선을 위한 설문조사 연장(~12/4)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898434&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-04",
+   "thumb": "data/news/img/9f10e1760969e072.webp",
+   "desc": "설문참여인원 적어 내일(12/4)까지 2026학년도 설문조사가 기간이 연장되었습니다. *이후 추가연장없음 참여학생에게는 디저트 쿠폰이 발송되오니 많은 참여 부탁드립니다. (현재 참여인원 144명)"
+  },
+  {
+   "title": "[교양대학] 제18회 융합교양 콜로키움 개최 및 참가 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898419&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-03",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-03",
+   "desc": "서울과기대 교양대학 융합교양학부 정기 콜로키엄 참가 안내 2026년 제18회 서울과기대 융합교양학부 정기 콜로키엄은 \"빛으로 조종하는 뇌: 광유전학을 이용한 뇌과학 연구\" 을 주제로 진행합니다."
+  },
+  {
+   "title": "[재난안전관리본부] 2026학년도 [법정교육] 2학기 재학생 및 대학(원)생 안전교육 미이수 시 성적열람 제한 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898377&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-02",
+   "kind": "학사",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-03",
+   "thumb": "data/news/img/35169ecc2e580db0.webp",
+   "desc": "「연구실 안전환경 조성에 관한 법률」제 20조(교육·훈련)에 근거하여 2026 학년도 2 학기 연구활동종사자 안전교육 미이수 시 성적 열람제한을 추진하고 있습니다."
+  },
+  {
+   "title": "2026년 대한적십자사 \"사랑의 헌혈운동\" 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898359&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-01",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/1054680594d30789.webp",
+   "desc": "가. 헌혈 일자: 2026.9.28.(월) 09:40~17:00 나. 헌혈 방법: 헌혈버스(45인승) 내 전혈 헌혈"
+  },
+  {
+   "title": "[시설과] \"시설관리원스톱\" 신규시스템 오픈 및 일시중지 안내(12.3.목~12.6.일)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898343&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-01",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-01",
+   "desc": "1. 시설과에서는 시설 관련 보수신청 및 민원에 대한 신청자 편의향상 및 체계적이고 신속한 처리를 위해 운영중이던 「시설관리원스톱」의 노후에 따라, 최신 규격에 맞춘 「시설관리원스톱」을 새롭게 개발하여 다음과 같이…"
+  },
+  {
+   "title": "정서순환 집단상담 EPIC 졸업인정 250점(6,7집단)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898306&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-01",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-01",
+   "thumb": "data/news/img/fcbf7f5708a1c566.webp",
+   "desc": "안녕하세요! 마음이 쉬어 가는 곳, 학생상담센터입니다. 2026년 2학기 정서 순환 집단상담 운영기간: 2026년 12월 15일~2027년 1월 12일 장 소: 제2학생회관 305호 신청기간: 2026년 12월…"
+  },
+  {
+   "title": "(서비스 중단 안내) 통합정보시스템, 스마트캠퍼스앱, 홈페이지",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898238&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-27",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-27",
+   "desc": "보안 취약점 개선을 위한 클라우드 서비스 플랫폼 업그레이드로 인해 다음과 같이 정보시스템 서비스가 중단됩니다."
+  },
+  {
+   "title": "[생활협동조합] '테크뇽 텀블러' 출시 안내(구매 시 커피 쿠폰 증정)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898236&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-27",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-27",
+   "thumb": "data/news/img/82e0ba2c8d2031b5.webp"
+  },
+  {
+   "title": "[도서관] 신축도서관(가칭: 중앙도서관 신관) 건립을 위한 기금모금 [네이밍 캠페인] 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898213&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-26",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-26",
+   "thumb": "data/news/img/554113448590fa4a.webp"
+  },
+  {
+   "title": "2026년 ST창업오디션(패자부활전) 모집",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898188&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-26",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-26",
+   "thumb": "data/news/img/b25aaba79a5eee65.webp",
+   "desc": "창업지원단에서는 ST창업오디션 참가자들의 도전을 응원하고자 서류 및 발표에 미선정된 팀을 대상으로 패자부활전을 개최합니다."
+  },
+  {
+   "title": "2026년 \"상상톡톡\" SeoulTech 제안제도 심사결과 알림",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898186&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-26",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-26",
+   "desc": "1. 심사결과: 접수된 8건의 제안 중 2건 선정(은상1, 장려상1) 포상등급 저학년(1, 2학년) AI·창업 ‘3주 완주 트랙’ 신설 제안 (총장표창) 학내 자원 예약 시스템 일원화 (총장표창) ※수상자 개별…"
+  },
+  {
+   "title": "인공지능혁신융합대학사업단 RE:Local 참가 수요조사 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898171&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-26",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-26",
+   "desc": "인공지능혁신융합대학사업단에서 2026 AICOSS 제주 Re:Local 참가 수요조사를 아래와 같이 시행하오니, 관심있는 학생들은 참여하여 주시기 바랍니다."
+  },
+  {
+   "title": "[교육혁신원] 생성형 AI 활용 교수전략 개발을 위한 학생 요구 설문조사 안내 (100명 경품 증정)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898176&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-26",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-26",
+   "thumb": "data/news/img/2cd0ce8b83d8df1c.webp",
+   "desc": "안녕하세요. 서울과학기술대학교 교육혁신원입니다. 교육혁신원에서는 학생들의 생성형 AI 활용 경험과 요구를 파악하여 보다 효과적인 교수방법을 개발하고자 설문조사를 실시합니다."
+  },
+  {
+   "title": "[앵커사업단] 카카오톡 채널 추가 이벤트(2026년 12월 11까지, 테크뇽 텀블러 추첨 증정)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898101&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-24",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-24",
+   "thumb": "data/news/img/279d7675842f8cb1.webp",
+   "desc": "카톡 친구가 되면 앵커사업단 소식을 전해준다뇽! � ANCHOR사업단 카카오톡 채널에서 공동 마이크로디그리, 확장형 캡스톤디자인, AI 반도체 부트캠프 등 학생 프로그램의 운영성과와 모집 소식을 만나보세요."
+  },
+  {
+   "title": "2026년 하반기 국립대학 대학회계직원 퇴직포상 후보자 공개검증",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898109&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-24",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-24"
+  },
+  {
+   "title": "[국립대학육성사업] AI로 더 잘 배우는 법 온라인 강의 수강 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898098&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-24",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-24",
+   "thumb": "data/news/img/19994daaa01a629c.webp",
+   "desc": "한국방송통신대학교에서 대학생을 위한 학습전략 'AI로 더 잘 배우는 법' 온라인 강의를 개최하오니 관심있는 학생들의 많은 참여 바랍니다."
+  },
+  {
+   "title": "[도서관] 2026 도서관 만족도 조사 (추첨: 100명 편의점 상품권 증정)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898097&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-24",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-24",
+   "thumb": "data/news/img/a160e4730e009705.webp"
+  },
+  {
+   "title": "[교무과] 2026년 SEOULTECH 교육상 추천 후보자 공개검증",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898084&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-11-23",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-11-23"
+  },
   {
    "title": "[마지막 기회] Microsoft AI-901 자격증 과정 특별 추가 모집",
    "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898049&qidx=4691&cate=10&allboard=false&nowpage=1",
@@ -22,7 +267,7 @@
    "src": "4da0b96f",
    "foundAt": "2026-11-20",
    "thumb": "data/news/img/c1f2de6ab074ef05.webp",
-   "desc": "2026학년도 동계방학 생활관생 모집을 안내하오니, 자세한 내용은 [생활관 홈페이지-공지사항] 을 참고하시기 바랍니다. ☞ 생활관 홈페이지 공지사항: https://tinyurl.com/4m8x4z37"
+   "desc": "2026학년도 동계방학 생활관생 모집을 안내하오니, 자세한 내용은 [생활관 홈페이지-공지사항] 을 참고하시기 바랍니다. ☞ 생활관 홈페이지 공지사항 보기: https://tinyurl.com/4m8x4z37"
   },
   {
    "title": "[서울지방병무청] 각 군 현역병 모집일정('26년 12월) 안내",
@@ -52,8 +297,7 @@
    "school": "서울과학기술대학교",
    "campus": "",
    "src": "4da0b96f",
-   "foundAt": "2026-11-19",
-   "desc": "2026 동계 인공지능 SCI 부트캠프 참가자 모집 안내"
+   "foundAt": "2026-11-19"
   },
   {
    "title": "또래상담사와 함께하는 2026년 마음건증진콘텐츠 '미리 메리 크리스마스' 안내",
@@ -106,7 +350,8 @@
    "campus": "",
    "src": "4da0b96f",
    "foundAt": "2026-11-17",
-   "thumb": "data/news/img/14e9c99cac3d6dd1.webp"
+   "thumb": "data/news/img/14e9c99cac3d6dd1.webp",
+   "desc": "1. 투표 링크 학우 여러분의 소중한 한 표를 행사해 주시기 바랍니다. 2. 투표 기간"
   },
   {
    "title": "IXLab 학부 연구인턴 모집",
@@ -127,7 +372,7 @@
    "campus": "",
    "src": "4da0b96f",
    "foundAt": "2026-11-16",
-   "desc": "- 선정 결과: 붙임파일 참조 - 선정 대상: PRE, MINI, IC-JOINT, Global-JOINT 신청팀"
+   "desc": "안녕하세요. 서울과학기술대학교 앵커사업단입니다. 먼저, 2026학년도 확장형 캡스톤디자인 지원사업 추가모집에 관심을 가지고 신청해 주신 모든 학생 여러분께 감사드립니다."
   },
   {
    "title": "2026 동계 비교과 자격증 취득 프로그램 수요조사 안내",
@@ -182,251 +427,6 @@
    "src": "4da0b96f",
    "foundAt": "2026-11-13",
    "desc": "ㅇGoogle Chrome에서 원격 코드 실행, 인증 우회를 유발할 수 있는 보안 취약점에 대해서 업데이트 권고 ㅇGoogle Chrome의 처리 과정에서 이미 해제된 메모리를 다시 사용하는…"
-  },
-  {
-   "title": "[국제대학] K-로컬 문화 기행 〈팔도유람:부산편〉 로컬 메이트 모집 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897750&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-12",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-12",
-   "thumb": "data/news/img/330eae2cabee866a.webp",
-   "desc": "안녕하세요? 글로벌자유전공학부에서는 외국인 재학생과 함께 한국의 대표 도시를 찾아가는 K-로컬 문화 기행 <팔도유람> 프로그램을 새롭게 운영하고 있습니다."
-  },
-  {
-   "title": "[메이커] 3D프린터 장비교육",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897636&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-10",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/c22fa018ecc1a612.webp",
-   "desc": "서류 내용 미흡시 후순위로 선발 됨 ( 서명 누락, 작성 누락 등 ) 이전 내용이 없습니다."
-  },
-  {
-   "title": "[대외협력처] 공릉동 소상공인 스탬프 투어 이벤트 경품 추첨 당첨자 발표",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897596&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-09",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-09",
-   "desc": "안녕하세요, 대외협력처입니다. 공릉동 소상공인 상생 스탬프 이벤트에 참여해주신 모든 분께 감사드립니다. 에어팟 경품 당첨자를 다음과 같이 안내드립니다."
-  },
-  {
-   "title": "[학생상담센터] 2026학년도 2학기 마음나눔 카페 '오늘, 커피한잔' 3차 사전 예약 중! (국립대학육성사업)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897594&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-09",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-09",
-   "desc": "★ 빼빼로 데이! 빼빼로와 함께 이야기할 곳이 필요하다면 마음나눔카페로 오세요. 바쁜 일상속에서 다과를 먹으며, 다양한 주제(수다, 게임 등)로 이야기를 나누는 시간이에요!"
-  },
-  {
-   "title": "첨단연구동(가칭) 건물 명칭 공모",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897592&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-09",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-09",
-   "thumb": "data/news/img/274d2b9c932c4608.webp",
-   "desc": "&bull; 본 공모는 교직원과 학생 여러분의 소중한 의견을 모아, 2027년 1월 개관 예정인 「첨단연구동(가칭)」의 이름을 새로 짓기 위해 마련되었습니다. &bull; 우리 대학은 “우리의 상상이 미래를 만든다."
-  },
-  {
-   "title": "2027학년도 직장어린이집(SeoulTech어린이집) 수요조사 실시 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897589&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-09",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-09",
-   "desc": "입소를 희망하시는 분들은 ‘우리대학 홈페이지>대학생활>시설이용>SeouTech어린이집 홈페이지>커뮤니티’에서입소신청서를 제출하여 주시기 바랍니다."
-  },
-  {
-   "title": "[에너지바이오대학] 2026학년도 에너지바이오대학 학술제 개최 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897586&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-09",
-   "kind": "행사",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-09",
-   "thumb": "data/news/img/3f6ea77d3608a65a.webp",
-   "desc": "안녕하세요. 에너지바이오대학에서는 2026학년도 학과별 학술 성과를 공유하고 학생들의 학문적 역량을 발표하는 「 2026학년도 에너지바이오대학 학술제 」를 개최합니다."
-  },
-  {
-   "title": "[예비군연대] 2026년 예비군 기본훈련 3차 편성입니다.(개별입소)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897520&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-06",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "desc": "* 2026년 학생예비군 3차 훈련공고 - 훈련일 / 장소 : 12.7(월) / 금곡 예비군 훈련장"
-  },
-  {
-   "title": "[앵커사업단] 2026 랜선으로 만나는 릴레이 글로벌 취·창업 톡톡톡(talk) 신청 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897479&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-04",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "desc": "글로벌 취업·창업·인턴십을 꿈꾸는 재학생을 위한 「2026 랜선으로 만나는 릴레이 글로벌 취·창업 톡톡톡(talk)」을 진행합니다."
-  },
-  {
-   "title": "[공과대학] 2026학년도 공과대학 학부 연구생 학술대회 개최",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897451&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-03",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/af086ca5acd235ba.webp",
-   "desc": "공과대학에서는 매년 각 학과(전공)별로 학부 연구생들의 연구 성과를 공유하는 학술대회를 개최하고 있습니다."
-  },
-  {
-   "title": "[예비군연대] 동원훈련II형(이월자) 3차 훈련 편성입니다.(개별입소)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897522&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-06",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "desc": "- 훈련기간 : 12.7(월)~10(목) - 대상 : 동원훈련II형(이월자) 중 무단불참 및 미참석 대상자"
-  },
-  {
-   "title": "기술사업화 수요발굴 트랙(ST-STARTLINE) 참여연구자 모집",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897475&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-04",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/20279e779953a270.webp",
-   "desc": "※ 기술의 사업화 트랙, 「ST-STARTLINE」에서 출발하여 「ST-GRANT(Pre-Track, Fast-Track)」로 연계하여 지원합니다."
-  },
-  {
-   "title": "서울과학기술대학교 학칙 일부개정학칙안 공고",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897462&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-03",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08"
-  },
-  {
-   "title": "[앵커사업단] 2026학년도 확장형 캡스톤디자인(MINI, PRE, JOINT) 지원사업 추가모집 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897452&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-03",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "desc": "□ 사업기간: 2026. 11. ~ 2027. 2. □ 지원대상: 서울과학기술대학교 1~4학년 재학생으로 구성된 2명 이상의 팀",
-   "thumb": "data/news/img/70bd65be6f38a791.webp"
-  },
-  {
-   "title": "[학생상담센터] 2026학년도 2학기 대학원생들을 위한 마음나눔 카페 '오늘, 커피한잔' 사전예약 중! (국립대학육성사업)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897428&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-03",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "desc": "· 그냥 누군가와 소소한 일상을 공유하고 싶을 때 · 따뜻한 차 한잔과 고급 디저트가 필요할 때 · 바쁜 대학원 생활 중 가볍게 들러서 에너지를 채우고 싶을 때 · 마음 맞는 친구들과 편하게 수다 떨면서 힐링하고…",
-   "thumb": "data/news/img/cbc5a4fde5d3b187.webp"
-  },
-  {
-   "title": "🎁 도서관 첫 대출자를 찾습니다~ 이벤트 안내 (50명에게 문화상품권 2만원권 추첨 증정, ~11/30)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897342&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-02",
-   "kind": "생활",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/9c94d481caa41a63.webp",
-   "desc": "※ 당첨자 발표 : 12월 중 도서관 홈페이지 ※ 문의 : 도서관 970-9041 [국제교류처] 2026학년도 하반기 무료 영어 클리닉(English Clinic) 참여자 모집(재학생/교직원, 그룹상담 가능)…"
-  },
-  {
-   "title": "[학생상담센터] 2026학년도 2학기 마음나눔 카페 '오늘, 커피한잔' 사전 모집 중!",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897275&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-10-30",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-08",
-   "desc": "\"오늘 공강인데 누구랑 가볍게 수다 떨 사람~?“ \"집단상담? 심리치료? 너무 무겁고 내 깊은 이야기 하기 부담스러웠다면?\" 마음나눔카페로 오세요!"
-  },
-  {
-   "title": "[홍보실] 가을愛 문을 열다 - SeoulTech Autumn Music Night",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897059&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-10-26",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-10-26",
-   "thumb": "data/news/img/06d528e92b9b9c31.webp",
-   "desc": "깊어가는 가을, 서울과기대에서 펼쳐지는 특별한 음악 쉼표, 서울과학기술대학교 모든 구성원과 함께 하는 가을 미니콘서트에 초대합니다."
-  },
-  {
-   "title": "부출입구(서문) 진출입 통제 알림(창업보육센터 서측) [10.28.(수)~11.15.(일)]",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897055&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-10-26",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-10-26",
-   "desc": "1. 정문 및 주변 환경개선공사 시행에 따른 학내 모든 구성원의 협조에 감사드립니다 ."
-  },
-  {
-   "title": "[학생상담센터] 2026학년도 맞춤형 온라인 심리검사 10월 오프라인 행사 '이달의 검사' 안내(국립대학육성사업)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897042&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-10-26",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-10-26",
-   "thumb": "data/news/img/6eb6b3a92d24b618.webp",
-   "desc": "10월에는 이달의 검사 중 호응이 좋았던 ' BCT 인아웃 밸런스 역량 검사 '를 재공개합니다! ✔ 행사 내용"
-  },
-  {
-   "title": "2026학년도 공과대학 학부 연구생 학술대회 개최",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897018&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-10-24",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-10-24",
-   "thumb": "data/news/img/c8e7fb2c72c1facc.webp",
-   "desc": "공과대학에서는 매년 각 학과(전공)별로 학부 연구생들의 연구 성과를 공유하는 학술대회를 개최하고 있습니다."
-  },
-  {
-   "title": "[생활협동조합] 도서관 카페 '핸드 드립 커피' 출시 및 할인 이벤트 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897004&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-10-23",
-   "kind": "생활",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-10-23",
-   "thumb": "data/news/img/d8938ff98601d5af.webp",
-   "desc": "도서관 카페를 이용해 주시는 학내 구성원 여러분께 감사의 말씀을 드립니다. 이용자분들의 다양한 취향과 기호를 반영하여 도서관 카페에서 정성스럽게 내린 '핸드드립 커피'를 새롭게 선보입니다."
-  },
-  {
-   "title": "Microsoft AI-901 교육과정 교육생 추가 모집 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=896943&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-10-22",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-10-23",
-   "desc": "보다 많은 재학생들에게 교육 참여 기회를 제공하고자 마련된 특별 과정으로, AI 기초 역량을 쌓고 국제공인 자격 취득에 도전하려는 학생들의 많은 신청 바랍니다."
   }
  ]
 }

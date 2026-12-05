@@ -60,6 +60,7 @@ for (const k of Object.keys(ledger.posts)) {
   delete ledger.posts[k];
 }
 for (const m of Object.values(ledger.srcSeen)) for (const [src, keys] of Object.entries(m || {})) m[src] = [...new Set((keys || []).map(rekeyKey))];
+T.retryTitleMisses(ledger);   // 제목 대조 판이 오르면 「제목이 없음」으로 멈춘 글을 한 번 다시(news-thumb TITLE_CHECK_V · 2026-12-02 꺾쇠 제목)
 const cfg = readJson(CFG_PATH, {});
 const noThumb = new Set((Array.isArray(cfg.noThumb) ? cfg.noThumb : []).map(rekeyKey));   // 관리자 「사진 빼기」 열쇠도 같은 규칙으로 (옛 'url:' 열쇠가 새 글 열쇠와 어긋나지 않게)
 /* 전체 스위치 news-config.json "thumbs" — on(기본) · dry(받아서 장부·그림만 두고 **카드에는 안 붙인다** — 처음 켤 때 사람이 그림을 먼저 본다) ·

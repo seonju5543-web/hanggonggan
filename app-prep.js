@@ -74,7 +74,7 @@ function renderApplyPrep(sch) {
     <div class="sheet-handle"></div>
     <div class="sheet-body" id="apply-prep">
       <h3 class="sheet-title">신청 준비</h3>
-      <p class="sheet-provider">${esc(sch.name)}${/* 2026-11-21 개발자 지시로 줄임(학생이 읽지 않는 안내 — 맨 아래 「담기」 단추가 같은 말) */ ''}</p>
+      <p class="sheet-provider">${esc(cardTitleParts(sch).title)}${/* 상세 시트와 같은 제목(게시판 머리말·마감 조각을 뗀 것 · 2026-11-26 화면 점검) · 2026-11-21 개발자 지시로 줄임(학생이 읽지 않는 안내 — 맨 아래 「담기」 단추가 같은 말) */ ''}</p>
       ${(formAtts.length || (!kosaf && pageRows)) ? `
       <h4>신청서 양식 <span class="channel-tag">공고 원본</span></h4>
       ${listOf(formAtts, kosaf ? '' : pageRows)}` : ''}
@@ -272,7 +272,12 @@ function renderDraftSheet() {
     </div>`;
   openSheetShell();
   sheetListRender = null;
-  $('#btn-hero-draft').addEventListener('click', () => { sheetBack = null; startFormFill(dr.sch, dr.prog); });
+  $('#btn-hero-draft').addEventListener('click', () => {
+    sheetBack = null;
+    /* 원본 양식 채우기 — 쪽 그림 위 칸 값은 그 양식을 열면 state.formFills 에서 그대로 되살아난다(formfill.js openFormFill) */
+    if (dr.kind === 'fill') { if (typeof resumeOpenFill === 'function') resumeOpenFill(dr.prog); return; }
+    startFormFill(dr.sch, dr.prog);
+  });
   return true;
 }
 

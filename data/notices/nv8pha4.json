@@ -1,7 +1,57 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-11-22",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "[협성문화재단] 2027년 협성장학생 선발",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160933&noCat=501",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "홍익대학교",
+   "campus": "",
+   "foundAt": "2026-11-30"
+  },
+  {
+   "title": "[국제언어교육원] 2026년 겨울 학기 유학생활도우미 봉사장학생 모집",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160764&noCat=501",
+   "attachments": [],
+   "deadlineHint": "신청기간 안내 2026.11.25 [모집] 2026 AI 실무 트렌드 마스터 : 차세대 Web App 빌드업 챌린지 교육 (~12.14) 202",
+   "school": "홍익대학교",
+   "campus": "",
+   "foundAt": "2026-11-25"
+  },
+  {
+   "title": "[장학팀] 2026학년도 2학기 신용카드수수료장학금 신청 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160765&noCat=501",
+   "attachments": [
+    {
+     "name": "신용카드수수료장학금 신청서 및 사유서(양식).hwp",
+     "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=download&articleNo=160765&attachNo=94278"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2026. 11. 16(월) ~ 12. 1(월) 5. 접수방법 : 방문 또는 등기우편 제출 * 우편제출 : 04066 서울 마포구",
+   "school": "홍익대학교",
+   "campus": "",
+   "foundAt": "2026-11-25"
+  },
+  {
+   "title": "[농어촌희망재단] 2027년 1학기 농림축산식품부 청년창업농장학금 신청",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160709&noCat=501",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "홍익대학교",
+   "campus": "",
+   "foundAt": "2026-11-24"
+  },
+  {
+   "title": "2027년 1학기 교내장학금 신청 안내",
+   "url": "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=view&articleNo=160665&article.offset=0&articleLimit=10&srCategoryId=24&srSearchKey=article_title&noCat=24",
+   "attachments": [],
+   "deadlineHint": "신청 기간 : 2026.11.24( 화 ) 9 시 ∼ 2027.1.7( 목 ) 18 시 까지 - 서류제출 및 가구원동의 : 2026.11.24(",
+   "school": "홍익대학교",
+   "campus": "",
+   "foundAt": "2026-11-23"
+  },
   {
    "title": "[서울캠퍼스] 2027년 1학기 국가근로장학금 1차 신청 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160609&noCat=501",
@@ -29,20 +79,6 @@
    "school": "홍익대학교",
    "campus": "",
    "foundAt": "2026-11-18"
-  },
-  {
-   "title": "[장학팀] 2026학년도 2학기 신용카드수수료장학금 신청 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160317&noCat=501",
-   "attachments": [
-    {
-     "name": "신용카드수수료장학금 신청서 및 사유서(양식).hwp",
-     "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=download&articleNo=160317&attachNo=93962"
-    }
-   ],
-   "deadlineHint": "접수기간 : 2026. 11. 16(월) ~ 12. 1(월) 5. 접수방법 : 방문 또는 등기우편 제출 * 우편제출 : 04066 서울 마포구",
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-11-13"
   },
   {
    "title": "[유하푸른재단] 2027년도 제 10기 유하푸른재단 장학생 선발",
@@ -248,79 +284,6 @@
    "school": "홍익대학교",
    "campus": "",
    "foundAt": "2026-10-06"
-  },
-  {
-   "title": "[우양재단] 2026년 우양재단 동행장학생 모집",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=158704&noCat=501",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-05"
-  },
-  {
-   "title": "[대전광역시] 2026년 하반기 성취장학생 선발 연장",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=158449&noCat=501",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-05"
-  },
-  {
-   "title": "[논산시] 2026년도 하반기 (재)논산시장학회 학업장려 장학생 선발",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=158448&noCat=501",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-05"
-  },
-  {
-   "title": "[춘천시] 2026년도 하반기 봄내장학생 선발공고",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=158446&noCat=501",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-05"
-  },
-  {
-   "title": "[서초구] 2026년 하반기 문주장학재단 AI·ICT 분야 인재 장학생 선발계획 공고",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=158439&noCat=501",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-05"
-  },
-  {
-   "title": "2026년 하반기 익산시 대학생 학자금 대출이자 지원 신청",
-   "url": "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=view&articleNo=157133&article.offset=0&articleLimit=10&srCategoryId=24&srSearchKey=article_title&noCat=24",
-   "attachments": [
-    {
-     "name": "2026년 하반기 익산시 대학생 학자금 대출이자 지원 신청.zip",
-     "url": "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=download&articleNo=157133&attachNo=91675"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-05"
-  },
-  {
-   "title": "2026년 상반기분 통영시 대학생 학자금 이자 지원 공고",
-   "url": "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=view&articleNo=157131&article.offset=0&articleLimit=10&srCategoryId=24&srSearchKey=article_title&noCat=24",
-   "attachments": [
-    {
-     "name": "통영시대학생학자금이자지원공고(안).zip",
-     "url": "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=download&articleNo=157131&attachNo=91674"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-05"
   }
  ]
 }

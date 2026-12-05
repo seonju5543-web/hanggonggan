@@ -178,6 +178,9 @@ function allScholarships() {
   return NATIONAL_SCHOLARSHIPS.concat(registeredFor(p), kosafAsScholarships());
 }
 function findSch(id) {
+  /* 활동 글(act:주소) — 6-2 자체 제작 문서(2026-12-01 승인 시안)부터 활동 글도 지원문서·신청 내역을 가진다. 양식 화면·이어 쓰기·신청 내역이
+     같은 길(findSch)로 찾게 장학 엔진 모양(activityAsSch · 문서가 있으면 prepFormId 까지)으로 돌려준다. 없는 글이면 null */
+  if (isActivityId(id)) return typeof activitySchFor === 'function' ? activitySchFor(id.slice(4)) : null;
   return allScholarships().find((s) => s.id === id) || null;
 }
 
@@ -290,7 +293,10 @@ function activityItem(url) {
   const live = findActivity(url);
   if (live) return live;
   const sv = state.saved.find((x) => x.id === `act:${url}`);
-  return (sv && sv.snap) || null;
+  if (sv && sv.snap) return sv.snap;
+  /* 신청 내역에 담은 활동 글 — 피드에서 내려간 뒤에도 그 줄을 누르면 열리게 사본 안의 원본(actFeed · activitySchFor)으로 */
+  const ap = (state.applications || []).find((a) => a.id === `act:${url}`);
+  return (ap && !ap.result && ap.snap && ap.snap.actFeed) || null;   // 결과를 적었으면 내려간 글의 줄은 빠진다(장학 appSch 와 같은 규칙)
 }
 /* 담아 둔 활동의 사본을 피드의 새 글로 갈아 둔다 — 피드에서 빠진 뒤에 쓰이는 사본이 담던 날의 옛 마감을 말하지 않게(2026-10-02 리뷰).
    기기 안 캐시라 saveState({ local: true }) — 학생이 고친 것으로 찍지 않는다(신청 내역 사본과 같은 규칙) */
@@ -406,7 +412,7 @@ function ddayWords(d) {
    ⚠️ 상세 시트 제목도 이 함수를 쓴다(2026-10-06 사장님 지시 · 개선안 E). 원문과 대조할 글자는
       '공고 원문 안내' 발췌와 원문 링크가 그대로 준다. */
 function cardTitle(sch) {
-  return cleanCardTitle(String(sch.name || '').trim());
+  return cleanCardTitle(stripBoardHead(sch.name, sch.sourceUrl));   // 게시판 분류 머리말(공통·일반공지·장학 별표)부터 뗀다(2026-11-25)
 }
 
 /* 카드 맨 윗줄의 `교외 · 기관명`. 🔴 **제목이 이미 기관명을 담고 있으면 기관명을 뺀다** —
@@ -496,7 +502,7 @@ function splitTitleWho(title) {
 }
 /* 정식 등록 공고 — 게시판 머리말이 대괄호와 같은 낱말이면(「공통 [공통] 2026…」) 그 머리말도 뗀다(지우기만) */
 function cardTitleParts(sch) {
-  const raw = String(sch.name || '').trim().replace(/^\s*(\S{2,8})\s+(?=[[【]\s*\1\s*[\]】])/, '').replace(/^공통\s+(?=\d)/, '');   // 「공통 2026-2학기 …」 — 게시판 분류(공통/학부/대학원) 머리말 · 해 앞에 선 것만(실측 경희대)
+  const raw = stripBoardHead(String(sch.name || '').trim().replace(/^\s*(\S{2,8})\s+(?=[[【]\s*\1\s*[\]】])/, ''), sch.sourceUrl);   // 게시판 분류 머리말(공통·일반공지·장학 별표) — stripBoardHead 한 곳(2026-11-25 · 전엔 해 앞의 「공통」만 뗐다)
   /* 🔴 장학 제목의 괄호는 떼지 않는다 — 장학 카드엔 「대상 · …」 줄이 없어 뗀 글자가 갈 자리가 없다(지우기가 된다 · 리뷰 2026-11-02). 끝 마침표만 */
   return { title: cleanCardTitle(raw).replace(/\.\s*$/, '').trim(), who: [] };
 }
@@ -524,6 +530,7 @@ function cleanCardTitle(name) {
   /* 🔴 앞 표식은 **대괄호만** 뗀다 — 소괄호를 넣으면 '(재)무안군승달장학회'의 법인 표기와
      '(서울캠퍼스)' 같은 구분자가 사라진다(실측으로 확인하고 좁혔다). */
   t = t.replace(/^(?:[[【]\s*[^\]】]{1,12}\s*[\]】]\s*)+/, '').trim();
+  t = trimStars(t);   // 대괄호 표식 뒤의 강조 별표(`[국가/신청] 별표2026 …` · 2026-11-25)
   t = splitTitleDates(t).title;   // 날짜·기간은 한 곳에서(2026-10-05)
   t = t.replace(/[\s·\-–—:,]+$/, '').trim();
   return t.length >= 4 ? t : before;
@@ -542,7 +549,9 @@ const TD_DAY = '(?:(?:20)?\\d{2}\\s?[.\\-/년]\\s?)?\\d{1,2}\\s?(?:[./]|월\\s?)
 const TD_DAY_RE = new RegExp(TD_DAY);
 const TD_DAY_G = new RegExp(TD_DAY, 'g');
 function isDateBit(seg) {
-  const x = String(seg || '');
+  /* 띄어 쓴 맨 요일 + 시각(`~12/7 월 15시`)은 괄호 요일로 읽는다 (2026-11-25 실화면 · 숭실대 윤준성교수님장학금) — 그대로 두면 `12/7 월 15` 가 「12년 7월 15일」로 읽혀 `시` 가 남는다.
+     🔴 요일 한 글자 뒤에 시각이 바로 올 때만 — `10월 프로그램` 은 건드리지 않는다 */
+  const x = String(seg || '').replace(/(\d)\s+([월화수목금토일])(?=\s+\d{1,2}\s?(?:시|:\d))/g, '$1($2)');
   if (!TD_DAY_RE.test(x)) return false;
   const rest = x.replace(TD_DAY_G, '')
     .replace(/(?:오전|오후)?\s?\d{1,2}\s?(?::\d{2}|시)(?:\s?\d{1,2}분)?/g, '')
@@ -567,11 +576,35 @@ function splitTitleDates(title) {
     if (!hit) return m;
     return keep.filter((x) => x.trim()).length ? `${open}${keep.join(', ')}${close}` : ' ';
   });
+  /* 게시판이 자른 제목의 꼬리 — `…신청 안내(2026.11.25...` (2026-11-25 실화면 · 경희대 Cheer-up 장학): 닫히지 않은 괄호 안이 날짜 글자뿐이고 말줄임으로 끝날 때만 뗀다.
+     🔴 `(2...` 처럼 날짜인지 알 수 없는 꼬리(「2차」일 수 있다)·다른 말이 섞인 꼬리는 그대로 둔다 */
+  t = t.replace(/\s*[(（]([\d.\s~\-–/()（）월화수목금토일년]*?)\s*(?:\.{2,}|…)\s*$/, (m, inner) => (TD_DAY_RE.test(inner) ? ' ' : m));   // 날(월·일)이 있어야 날짜다 — `(3~4...`(학년)·`(900~990...` 같은 범위는 그대로(리뷰 2026-11-25) · 잘린 꼬리라 dates 에는 안 넣는다(`~12.1...` 은 12.1x 일 수 있다)
   /* 붙여 쓴 기간 꼬리 — `…신청 안내_09.22(화)~10.9(금)` · `…프로그램:10/1(목)~10/6(화)` · `… 안내 2026.09.01.(화)~2026.10.06.(화)` */
   t = t.replace(/(?:\s*[_:：]\s*|\s+)([~\d][\d.\s~\-–/()（）월화수목금토일년시:까지마감부터]{3,40})$/, (m, tail) => (isDateBit(tail) && /[~\-–]|까지|마감/.test(m + tail) || /[_:：]/.test(m) && isDateBit(tail) ? (dates.push(tail.trim()), ' ') : m));
   t = t.replace(/\s+(20\d{2}\s?\.\s?\d{1,2}(?:\s?\.\s?\d{1,2})?\.?|20\d{2}-\d{1,2}-\d{1,2})\s*$/, ' ');   // 꼬리 게시일 — 마감이 아니라 dates 에 안 넣는다
   t = t.replace(/\s{2,}/g, ' ').replace(/[\s·\-–—:,]+$/, '').trim();
   return t.replace(/\s/g, '').length >= 4 ? { title: t, dates } : { title: before, dates: [] };
+}
+
+/* ── 게시판 분류 머리말 (2026-11-25 개발자 결정 · 화면 점검 — 숭실대 「장학 ★ 2026학년도 …」) ──
+   몇 학교 게시판은 **분류 칸**(공통·일반공지·장학)이 제목 앞에 붙어 수집된다(전수 2026-11-25: 경희 「공통」 · 연세 「일반공지」 · 숭실 「장학」).
+   그 게시판 안에서만 뜻이 있는 표식이라 카드 제목에서 뗀다 — 정식 등록(cardTitle·cardTitleParts)과 게시판 카드(noticeCardHtml)가 이 한 곳을 부른다.
+   🔴 「장학」 은 제목의 첫 낱말일 수 있다(「장학 담당자 변경 안내」) — 그 분류를 쓰는 게시판 주소(숭실)에서 온 글만 뗀다. 「공통」·「일반공지」 는 어디서나.
+   🔴 경희 「서울」·「국제」 는 캠퍼스라 떼지 않는다. 지우기만 한다(강조 별표 ★ 포함) · 남는 글자가 4자 미만이면 그대로 */
+/* 강조 별표 — 앞뒤 것을 같이 떼고, 떼고도 별이 남으면(「★필독★ 2027학년도 …」 처럼 제목 가운데에 별이 있다) 아무것도 안 뗀다 — 한쪽만 깎인 제목이 더 나쁘다(리뷰 2026-11-25 · 실제 제목 7건) */
+function trimStars(t) {
+  const x = String(t || '').replace(/^\u2605+\s*/, '').replace(/\s*\u2605+$/, '').trim();   // \u2605 = 검은 별 · \u2606 = 흰 별 — 그림 기호는 \u 로 적는다(화면 말투 관문 ui-tone 이 Node 판에 따라 이모지로 센다 · app-sheet 와 같은 관례)
+  return /[\u2605\u2606]/.test(x) ? String(t || '') : x;
+}
+const BOARD_HEAD_ANY = /^(?:공통|일반공지)\s+(?=\S)/;
+const BOARD_HEAD_BY_HOST = [[/(?:^|\.)ssu\.ac\.kr$/, /^장학\s+(?=\S)/]];
+function stripBoardHead(title, url) {
+  const before = String(title || '').trim();
+  const host = (String(url || '').match(/^https?:\/\/([^/:?#]+)/) || [])[1] || '';
+  let t = before.replace(BOARD_HEAD_ANY, '');
+  for (const [h, re] of BOARD_HEAD_BY_HOST) if (h.test(host)) t = t.replace(re, '');
+  t = trimStars(t);
+  return t.replace(/\s/g, '').length >= 4 ? t : before;
 }
 
 /* notStale(오래된 공고 숨김)은 match-engine.js에 있다 — 화면에서 숨긴 공고를
@@ -798,7 +831,7 @@ function esc(s) {
    **데이터에 나오는 기호를 전부 아는지** 세므로, 새 기호가 들어오면 그때 빨간불이 된다.
    2026-09-30 에 여덟 개를 더했다 — 44개교 복원으로 들어온 게시판들이 `&lsquo;`·`&#40;` 등을
    담아 왔다(관문이 잡았다). 숫자 기호도 **보이는 글자인 것만** 이름을 대고 넣는다(위 🔴 그대로). */
-const ENTITIES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", '#160': ' ', middot: '·', '#038': '&', '#039': "'", '#40': '(', '#41': ')', lsquo: '‘', rsquo: '’', bull: '•', sim: '∼', rarr: '→', rArr: '⇒', ge: '≥', le: '≤', ldquo: '“', rdquo: '”', times: '×', egrave: 'è' };   // rArr·ge — 수집 글에 나온 겹화살표·부등호(2026-10-12 ui-tone) · ldquo·rdquo — 큰따옴표(2026-10-24 ui-tone) · times·egrave — 소식 글(「센터 &times; Google」·「Herm&egrave;s」 2026-11-17)
+const ENTITIES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", '#160': ' ', middot: '·', '#038': '&', '#039': "'", '#40': '(', '#41': ')', lsquo: '‘', rsquo: '’', bull: '•', sim: '∼', rarr: '→', rArr: '⇒', ge: '≥', le: '≤', ldquo: '“', rdquo: '”', times: '×', egrave: 'è', emsp: ' ', ensp: ' ' };   // rArr·ge — 수집 글에 나온 겹화살표·부등호(2026-10-12 ui-tone) · ldquo·rdquo — 큰따옴표(2026-10-24 ui-tone) · times·egrave — 소식 글(「센터 &times; Google」·「Herm&egrave;s」 2026-11-17) · emsp·ensp — 서류 목록 들여쓰기(「&emsp;1) (필수) 학업계획서」 2026-11-26 ui-tone · 빈칸 하나로 · 로봇 셋·엔진도 같이 — test-collector 「앱이 아는 이름 기호를 …도 다 푼다」)
 /* 🔴 **목록을 두 벌 두지 않는다** (2026-09-13). 예전에는 정규식에 이름이 한 벌 더 박혀 있어서,
    ENTITIES 에 `middot` 를 더해도 정규식이 그걸 몰라 **아무 일도 안 일어났다**(실측).
    이 저장소가 여러 번 데인 자리다 — 목록에서 정규식을 만든다. */
@@ -1357,13 +1390,13 @@ function showScreen(name, opts) {
   if (typeof resumeSaveScroll === 'function' && currentScreen && currentScreen !== name) {
     resumeSaveScroll(currentScreen, appScroller().scrollTop);
   }
-  ['onboarding', 'home', 'explore', 'activities', 'applications', 'my', 'myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill'].forEach((n) => {
+  ['onboarding', 'home', 'explore', 'activities', 'applications', 'my', 'myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'].forEach((n) => {
     $(`#screen-${n}`).hidden = n !== name;
   });
   $('#bottom-nav').hidden = name === 'onboarding' || name === 'formfill';   // 양식 채우기는 쪽 그림이 화면을 다 써야 한다(formfill.js)
   /* 설정·휴지통은 MY 안쪽 화면이라 아래 탭에서 **MY 가 켜진 채**로 둔다 —
      아무 탭도 안 켜져 있으면 학생이 지금 어디에 있는지 알 수 없다. */
-  const navOn = ['myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms'].includes(name) ? 'my' : (name === 'formfill' ? 'applications' : name);
+  const navOn = ['myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms'].includes(name) ? 'my' : (name === 'formfill' ? 'applications' : name === 'postreq' ? 'home' : name);
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.nav === navOn));
 
   /* 🔴 안쪽 화면(설정·휴지통)은 **방향이 있는** 움직임으로 들어온다 (2026-09-11 개발자 지시).
@@ -1372,7 +1405,7 @@ function showScreen(name, opts) {
         style.css 에서 **이 규칙이 뒤에 와야** 이긴다(같은 굵기면 나중 것이 이긴다).
      ⚠️ 클래스를 떼었다 붙이는 것만으로는 다시 안 돈다 — 브라우저가 '바뀐 게 없다'고 본다.
         중간에 offsetWidth 를 한 번 읽어 강제로 끊어 준다. */
-  const SUB = ['myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill'];
+  const SUB = ['myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'];
   /* 🔴 안쪽 화면에서는 **가로 손짓이 우리 것**이라고 앱 전체에 표시해 둔다 (2026-09-12).
      짧은 화면 아래 빈 자리는 화면이 아니라 `#app` 이라, 화면에만 주면 거기서 시작한
      손짓을 브라우저가 세로 스크롤로 가져간다. 안쪽 화면일 때만 켜는 이유는 style.css 에. */
@@ -1400,6 +1433,7 @@ function showScreen(name, opts) {
   if (name === 'faq') renderFaq();
   if (name === 'support') renderSupport();
   if (name === 'perms') renderPerms();
+  if (name === 'postreq' && typeof renderInquiry === 'function') renderInquiry();   // 게시 요청 · 광고 문의 한 화면(post-request.js)
 
   /* 🔴 스크롤은 **그린 뒤에** 옮긴다 — 먼저 옮기면 아직 짧은 화면이라 그 자리가 없다.
      `opts.scroll` 은 이어보기가 되살릴 때만 온다(보통은 늘 맨 위로). */
@@ -1637,12 +1671,22 @@ function saveBtnHtml(id) {
 /* 쓰던 신청서 — 창(4시간)을 넘겨 들어와도 진행분은 안 버린다(docs/designs/first-run-and-resume.md).
    예전엔 홈의 「쓰던 신청서」 띠(#home-resume)였는데 2026-11-20 승인 시안으로 히어로의 「이어서 쓰기」 줄이 그 일을 맡았다.
    여기서는 **있는지와 무엇인지**만 돌려준다 — 줄을 그리는 것은 renderHome, 여는 것은 renderDraftSheet(app-prep.js). */
+/* 🔴 쓰던 것은 둘이다 (2026-11-21 개발자 지시 "이어서 쓰기 클릭 시 전의 작성 내용이"): 앱 신청서(`form` · 답째 장부에) · 원본 양식 채우기(`fill` · 답은 state.formFills, 장부엔 어느 공고·파일인가만).
+   둘 다 살아 있으면 **나중에 쓴 것** 하나를 돌려준다. kind 로 여는 길을 가른다(renderDraftSheet). */
 function resumeDraft() {
   const saved = typeof resumeLoad === 'function' ? resumeLoad() : null;
-  const prog = saved && saved.form;
-  const alive = typeof resumeProgressAlive === 'function' && resumeProgressAlive(prog, Date.now());
-  const sch = alive && findSch(prog.schId);
-  return sch ? { sch, prog } : null;
+  const now = Date.now();
+  const alive = (p) => typeof resumeProgressAlive === 'function' && resumeProgressAlive(p, now);
+  /* 🔴 이미 다 쓴 신청(신청내역에 pending 없이 담김)은 '쓰던 신청서'가 아니다 (리뷰 2026-11-23) — 신청 내역 「다시 작성」으로 열어 보기만 하고 닫아도
+     양식 화면이 이어보기 장부(form)를 적어, 홈 히어로가 끝난 신청을 「쓰던 신청서 1건」으로 불렀다 */
+  const formDone = (id) => (state.applications || []).some((a) => a.id === id && !a.pending);
+  const form = saved && alive(saved.form) && findSch(saved.form.schId) && !formDone(saved.form.schId) ? { kind: 'form', sch: findSch(saved.form.schId), prog: saved.form } : null;
+  const fillSch = saved && alive(saved.fill) && (typeof fillTargetFor === 'function' ? fillTargetFor(saved.fill.schId) : findSch(saved.fill.schId));
+  /* 🔴 그 양식(PDF 사본·서식 쪽)이 아직 실려 있을 때만 — 마감 뒤 로봇이 사본을 지우면 열 수 없는 줄이 7일 남고, 더 늦게 쓴 그것이 열리는 앱 신청서를 가린다(리뷰 2026-11-21) */
+  const fillOpenable = fillSch && ((typeof formPdfsFor === 'function' && formPdfsFor(fillSch).length) || (typeof formPagesFor === 'function' && formPagesFor(fillSch).length));
+  const fill = fillOpenable ? { kind: 'fill', sch: fillSch, prog: saved.fill } : null;
+  if (form && fill) return fill.prog.at > form.prog.at ? fill : form;
+  return form || fill;
 }
 /* 히어로 줄 숫자 한 칸 — 그 줄로 넘어올 때 app-mascot.js 가 같은 값·같은 모양으로 다시 올린다(dataset 두 칸) */
 const HERO_FMT = new Map();
@@ -1786,7 +1830,10 @@ function renderHome() {
   /* 대외활동·공모전 칸 — 목록이 아직 안 왔으면 0 이 아니라 '모름'이라 배지를 숨긴다(없다고 말하지 않는다) */
   const acts = liveActivities ? activitiesForMe() : null;
   ['대외활동', '공모전'].forEach((k) => { tileN[k] = acts ? acts.filter((n) => (n.kind || '대외활동') === k).length : null; });
-  $('#hero-tiles').innerHTML = HERO_TILES.map((t) => `
+  /* 학교 바로가기 칸은 그 학교 주소를 확인한 것만 그린다(school-links.js · 지어낸 주소로 보내지 않는다) */
+  const heroTiles = HERO_TILES.filter((t) => !t.link || (typeof schoolLinkFor === 'function' && schoolLinkFor(state.profile, t.link)))
+    .filter((t) => !t.map || (typeof mapHomeReady === 'function' && mapHomeReady()));   // 학생지도 칸 — 스위치가 켜져 있고 그 학교 가게 파일이 있을 때만(campus-map.js)
+  $('#hero-tiles').innerHTML = heroTiles.map((t) => `
     <button type="button" class="hero-tile" data-hero-go="${t.go}" aria-label="${t.name}${tileN[t.go] == null ? '' : ` ${tileN[t.go]}건`}">
       <span class="hero-ico ${t.tone}">${t.svg}${tileN[t.go] == null ? '' : `<span class="hero-badge${tileN[t.go] ? '' : ' zero'}">${tileN[t.go]}</span>`}</span>
       <span class="hero-tile-name">${t.name}</span>
@@ -1849,6 +1896,8 @@ function renderHome() {
   const newsHtml = homeNewsHtml();
   $('#home-news').innerHTML = newsHtml;
   $('#home-news').hidden = !newsHtml;
+  /* 학생지도 가게 파일 챙기기 (2026-11-29 · campus-map.js — app.js 뒤에 실려 처음 그릴 땐 아직 없을 수 있다 · 홈에는 그림 칸 「학교 주변」 하나만) */
+  if (typeof renderHomeMap === 'function') renderHomeMap();
   /* 재단·지자체 새 공고 (2026-09-26 · 교외 확대) — 학교 게시판 구역 아래, 글이 있을 때만 */
   $('#external-notices').innerHTML = externalNoticesHtml();
 
@@ -2101,7 +2150,7 @@ function essayDefsFor(sch) {
     .filter((doc) => !/자동/.test(doc))
     .map((doc) => {
       const def = ESSAY_DEFS.find((e) => e.match.test(doc));
-      return def ? { doc: doc.replace(/\s*\(.*\)$/, ''), ...def } : null;
+      return def ? { doc: docShortName(doc), ...def } : null;   // 이름 짧게는 data.js 한 곳(리뷰 10·11차 — 「(양식) 자기소개서(…)」 의 도우미 이름이 비었다)
     })
     .filter(Boolean);
 }
@@ -2145,8 +2194,9 @@ function prepStateLabel(app, sch, stepLabel) {
   return !pc.complete && !app.submittedAt && !app.result ? `준비 중 ${pc.done}/${pc.total}` : stepLabel;
 }
 
-/* 증명서류(작성형 제외)의 보관함 상태 목록 HTML */
-function certStatusListHtml(sch) {
+/* 증명서류(작성형 제외)의 보관함 상태 목록 HTML
+   opts.bare — 머리글 없이 목록과 보관함 한 줄만(신청 내역 「제출 전 준비」의 「제출 서류 확인」 줄 밑에 붙는다 · 2026-11-21) */
+function certStatusListHtml(sch, opts) {
   const certDocs = sch.documents.filter((doc) => !ESSAY_DEFS.some((e) => e.match.test(doc)) && !DOC_PLACEHOLDER.test(doc));
   if (!certDocs.length) return '';
   const rows = certDocs.map((doc) => {
@@ -2154,7 +2204,8 @@ function certStatusListHtml(sch) {
     /* 🔴 서류 이름은 **수집한 외부 글**이다(층1 documents · 층2 재단 칸) — 전부 esc 를 거친다 (2026-09-23 리뷰).
        예전엔 마지막 갈래만 거쳐서, 이름에 든 태그가 그대로 그려졌다(가짜 '발급처' 링크를 심을 수 있었다).
        이 목록이 이제 확인 전 신청 준비 시트에도 뜨므로 더는 미룰 수 없다. st.text 에도 파일 이름이 든다. */
-    const name = esc(doc.replace(/\s*\(.*\)$/, ''));
+    /* 이름은 **끝 괄호만** 뗀다 — 처음 「(」 부터 지워 「(서식3) 추천서(선택)」 이 빈 이름이 됐다 · 규칙은 data.js docShortName 한 곳(리뷰 10·11차 · 신청 내역 체크리스트와 같은 함수) */
+    const name = esc(docShortName(doc));
     if (st && st.ok) return `<li class="doc-ok">✓ ${name} — ${esc(st.text)}</li>`;
     if (st) return `<li class="doc-miss">□ ${name} — ${esc(st.text)}</li>`;
     /* △ · □ 줄 꼬리 안내(「연동 후 자동 첨부」·「공식 제출 시 함께 준비하세요」)는 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) — 원문 서류 이름만 보인다 */
@@ -2163,7 +2214,8 @@ function certStatusListHtml(sch) {
   }).join('');
   /* doc-check — 줄마다 ✓·□·△ 표식이 있어 목록 점은 뺀다(표식이 두 겹이던 자리 · 2026-10-15 · style.css) */
   /* 목록 밑 「보관함(MY 탭) 서류는 다음 신청부터 자동 첨부.」는 2026-11-21 개발자 지시로 지웠다(학생이 읽지 않는 안내 · 서류함 상태는 각 줄이 말한다) */
-  return `<h4>증명서류 체크리스트</h4><ul class="doc-list doc-check">${rows}</ul>`;
+  const list = `<ul class="doc-list doc-check">${rows}</ul>`;
+  return opts && opts.bare ? list : `<h4>증명서류 체크리스트</h4>${list}`;
 }
 
 function personLine(p) {
@@ -2232,7 +2284,7 @@ function renderDocPrep() {
       <div class="sheet-handle"></div>
       <div class="sheet-body">
         <h3 class="sheet-title">서류 작성</h3>
-        <p class="sheet-provider">${esc(sch.name)}${/* 「고른 답으로 초안 문장을 엮습니다」는 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</p>
+        <p class="sheet-provider">${esc(cardTitleParts(sch).title)}${/* 「고른 답으로 초안 문장을 엮습니다」는 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</p>
         ${docPrep.defs.map((def, di) => `
           <div class="dp-block">
             <h4>${esc(def.doc)}</h4>
@@ -2270,7 +2322,7 @@ function renderDocPrep() {
       <div class="sheet-handle"></div>
       <div class="sheet-body">
         <h3 class="sheet-title">작성 내용 확인</h3>
-        <p class="sheet-provider">${esc(sch.name)} · 내용을 직접 수정할 수 있습니다</p>
+        <p class="sheet-provider">${esc(cardTitleParts(sch).title)} · 내용을 직접 수정할 수 있습니다</p>
         ${docPrep.texts.map((t, i) => `
           <div class="dp-block">
             <h4>${esc(t.doc)}</h4>
@@ -2435,7 +2487,9 @@ function renderFormFill(restore) {
     $('#btn-ff-confirm').addEventListener('click', () => {
       const existing = state.applications.find((a) => a.id === sch.id);
       if (existing) { existing.pending = false; existing.formAns = formFill.ans; existing.appliedAt = nowStamp(); }
-      else state.applications.push({ id: sch.id, name: sch.name, appliedAt: nowStamp(), step: 0, formAns: formFill.ans, pending: false, prep: {} });
+      /* 활동 글(6-2 자체 제작 문서 · 2026-12-01)은 prep 칸을 안 적는다 — 활동 시트에는 「제출 전 준비」 체크(서류 확인·증명서·제출 방법)가 없어,
+         적으면 채울 길 없는 「준비 중 1/4」에 갇힌다(prepChecklist 는 prep 칸이 없으면 그 셋을 세지 않는다) */
+      else state.applications.push({ id: sch.id, name: sch.name, appliedAt: nowStamp(), step: 0, formAns: formFill.ans, pending: false, ...(isActivityId(sch.id) ? {} : { prep: {} }) });
     if (typeof trackUse === 'function') trackUse('prep', sch.id);
       saveState();
       const ch = officialChannel(sch);
@@ -2548,7 +2602,10 @@ let externalShown = HOME_DEADLINE_TOP;
    🔴 판정·차례를 새로 만들지 않는다 — 글 고르기는 대외활동 탭과 같은 activitiesForMe · activityFit,
       차례는 장학 홈과 같은 fitRank(미달·미확인은 아래) → homeScore(적합도 − 남은 날). 미달은 아예 싣지 않는다(장학 홈과 같다).
    관심(프로필 interestKinds·interestFields · 같은 날 추가)은 **같은 판정 단계 안에서만** 앞으로 — 관심이 자격을 이기지 않는다. */
-const HOME_ACT_TOP = 3;
+/* 🔴 2026-12-02 개발자 결정 — 이 구역은 **포스터 띠만** 그린다("홈 화면엔 띠만 두고 공고 리스트 들은 빼버려"). 카드 석 장(#home-activity-list)을 되살리지 말 것.
+   띠의 차례는 예전 카드와 같다(적합 → 관심 → 홈 점수 → 마감) · 그 가운데 포스터 사본이 있는 글만(activityPoster) · 하나도 없으면 구역을 안 그린다.
+   시안 docs/designs/mockups/activity-posters/home.jpg · 관문 「활동 포스터 사본」 */
+const HOME_ACT_POSTERS = 8;
 function homeActivitiesHtml() {
   if (!liveActivities || !state.profile) return '';   // 아직 오는 중 — '없다'고 말하지 않는다
   const p = state.profile;
@@ -2563,10 +2620,11 @@ function homeActivitiesHtml() {
     .map((n) => ({ ...activityFit(n), n }))
     .filter((m) => fitVerdict(m.fit, m.fd) !== 'no')
     .sort((a, b) => fitRank(a) - fitRank(b) || likes(b.n) - likes(a.n) || homeScore(b) - homeScore(a) || byDeadline(a, b))
-    .slice(0, HOME_ACT_TOP);
+    .filter((m) => activityPoster(m.n))
+    .slice(0, HOME_ACT_POSTERS);
   if (!ms.length) return '';
   return `<div class="section-head"><h3>나에게 맞는 대외활동·공모전</h3><button type="button" class="link-btn" data-go="activities">전체 보기</button></div>`
-    + `<div class="card-list" id="home-activity-list">${ms.map((m) => activityCardHtml(m.n)).join('')}</div>`;
+    + `<div class="news-strip act-poster-strip" id="home-activity-posters">${ms.map((m) => activityPosterTileHtml(m.n)).join('')}</div>`;
 }
 
 function externalNoticesHtml() {
@@ -2678,7 +2736,7 @@ function homeNewsHtml() {
     return `<a class="news-tile"${href ? ` href="${esc(href)}" target="_blank" rel="noopener"` : ''}>
       <span class="news-tile-photo">${src ? `<img class="news-tile-img" src="${esc(src)}" alt="" loading="lazy" decoding="async" width="148" height="104"${focus ? ` style="object-position:${esc(focus)}"` : ''}${fallback ? ` data-fallback="${esc(fallback)}"${spFocus ? ` data-fallback-focus="${esc(spFocus)}"` : ''}` : ''} />` : ''}</span>
       <span class="news-tile-meta">${esc(meta)}</span>
-      <span class="news-tile-title">${esc(unent(n.title))}</span>
+      <span class="news-tile-title">${esc(stripBoardHead(unent(n.title), n.url))}</span>
       ${/* 요약 — 로봇이 원문 첫 문장을 떠 둔 글만(collector/collect-news-desc.mjs · 2026-10-10 업무 분장 8번). 없으면 줄을 안 그린다 */ ''}
       ${n.desc ? `<span class="news-tile-desc">${esc(unent(n.desc))}</span>` : ''}
     </a>`;
@@ -3005,13 +3063,17 @@ else if (resumePlan.screen === 'onboarding') {
   showScreen(resumePlan.screen, { scroll: resumePlan.scroll });
   /* 보던 시트·쓰던 신청서는 화면이 그려진 **뒤에** 올린다. 공고·양식 데이터가 아직 오는
      중일 수 있어 조금 기다린다 — 못 찾으면 조용히 넘어간다(홈은 이미 떠 있다). */
-  if (resumePlan.form || resumePlan.sheet) {
+  if (resumePlan.form || resumePlan.sheet || resumePlan.fill) {
     setTimeout(() => {
+      /* 원본 양식 채우기 화면에 있다가 나갔다 돌아왔다 — 그 양식을 다시 연다(칸 값은 state.formFills 에서 · formfill.js) */
+      if (resumePlan.fill && typeof resumeOpenFill === 'function' && resumeOpenFill(resumePlan.fill)) return;
       if (resumePlan.form) {
         const sch = findSch(resumePlan.form.schId);
         /* 🔴 마감·자격은 여기서 다시 보지 않는다 — 이미 쓴 글을 뺏지 않는다.
            마감된 공고는 시트 안의 판정이 제 손으로 말한다. */
-        if (sch) { openSheetShell(); startFormFill(sch, resumePlan.form); return; }
+        /* 다 쓴 신청을 「다시 작성」으로 보던 중이었다면 「쓰던 신청서를 그대로 불러왔어요」 알림은 맞지 않다 — 조용히 연다(리뷰 2026-11-23) */
+        const done = (state.applications || []).some((a) => a.id === resumePlan.form.schId && !a.pending);
+        if (sch) { openSheetShell(); startFormFill(sch, done ? { ...resumePlan.form, quiet: true } : resumePlan.form); return; }
       }
       /* 🔴 공고 상세는 저장해 둔 판정을 쓰지 않고 `openDetail` 이 처음부터 다시 판정한다 */
       if (resumePlan.sheet && findSch(resumePlan.sheet)) openDetail(resumePlan.sheet);
@@ -3027,9 +3089,9 @@ else bootHoldRelease();
 
 /* 앱이 숨는 순간에 본 시각·스크롤을 확실히 적어 둔다 (formProgressSave 머리말 참조) */
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') { resumeMark(); formProgressSave(true); }
+  if (document.visibilityState === 'hidden') { resumeMark(); formProgressSave(true); if (typeof ffFlush === 'function') ffFlush(); }
 });
-window.addEventListener('pagehide', () => { resumeMark(); formProgressSave(true); });
+window.addEventListener('pagehide', () => { resumeMark(); formProgressSave(true); if (typeof ffFlush === 'function') ffFlush(); });
 /* 🔴 소셜 로그인·비밀번호 재설정 메일은 **주소 뒤에 토큰을 붙여** 이 앱으로 돌아온다.
    그걸 먼저 주워 담아야(그리고 주소창에서 지워야) 로그인 상태로 이어진다.
    그 뒤에 서버와 맞춘다 — 기기 우선이라 여기서 기다리지 않는다. 인터넷이 없으면

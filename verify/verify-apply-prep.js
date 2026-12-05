@@ -224,27 +224,47 @@ const PLACEHOLDER_RE = /(원문\s*공고에서\s*확인|공고문에서\s*확인
       if (prev) {
         const doc = await page.evaluate(() => {
           const d = document.querySelector('#ff-doc');
-          return { title: d && d.querySelector('.fd-title') && d.querySelector('.fd-title').textContent, tag: d && d.querySelector('.fd-tag') && d.querySelector('.fd-tag').textContent,
+          return { title: d && d.querySelector('.fd-title') && d.querySelector('.fd-title').textContent, name: d && d.querySelector('.fd-name') && d.querySelector('.fd-name').textContent, tag: !!(d && d.querySelector('.fd-tag')), text: d ? d.textContent : '', frame: !!(d && d.querySelector('table.fd-frame')),
             boxedPh: [...(d ? d.querySelectorAll('td') : [])].map((t) => t.textContent).filter((t) => /^☐|^□/.test(t.trim()) && /원문 공고에서 확인/.test(t)).length };
         });
-        eq('  문서 제목이 그 공고 이름을 담고 머리말이 문서의 성격을 밝힌다', [!!doc.title && doc.title.includes('지원문서'), !!doc.tag && /^※/.test(doc.tag.trim())], [true, true]);
+        /* 2026-11-23 개발자 결정 — 한 틀 문서(시안 2) · 제목 「지원문서」 밑에 공고 이름 · 왼쪽 위 「※ 앱 자체 제작 문서입니다」 줄은 지웠다 */
+        eq('  문서는 한 틀(table.fd-frame)이고 제목 「지원문서」 밑에 그 공고 이름이 있다', [doc.frame, (doc.title || '').trim(), !!doc.name && doc.name.trim().length > 0], [true, '지원문서', true]);
+        eq('🔴 문서에 「앱 자체 제작 문서」 머리말이 없다 (2026-11-23 지시로 삭제 — 되살리지 말 것)', [doc.tag, /앱 자체 제작 문서/.test(doc.text)], [false, false]);
+        eq('  「실제 접수가 아니다」는 문서 아래 제출 안내 줄이 말한다 (머리말을 지워도 정직한 신청 상태는 남는다)', /실제로 접수되는 것은 아니/.test(doc.text), true);
         eq('  문서 안에도 안내 줄이 체크 항목으로 들어가지 않는다', doc.boxedPh, 0);
         await page.click('#btn-ff-confirm', { timeout: 4000 });
         eq('  확인을 누르면 신청내역에 pending:false 로 담긴다', await appsOf(pick.A.id),
           { mem: [{ pending: false }], disk: [{ pending: false }] });
         await closedAfter(500);
         await open(pick.A.id);
-        eq('  다시 열면 버튼이 「신청 준비 완료됨」 으로 잠긴다', await page.evaluate(() => {
+        /* 2026-11-21 개발자 지시(가독성) — 담아 둔 공고에선 늘 잠긴 회색 단추(「준비 중 1/4 — 아래 체크리스트」)를 숨기고,
+           준비 정도는 「제출 전 준비」 머리의 n/4 가 말한다. 잠금 자체(disabled)는 그대로다 */
+        eq('  다시 열면 신청 단추는 잠긴 채 숨고, 「제출 전 준비」 머리가 1/4 를 말한다', await page.evaluate(() => {
           const b = document.querySelector('#btn-apply-one');
-          return b && { label: b.textContent.trim(), disabled: b.disabled };
-        }), { label: '준비 중 1/4 — 아래 체크리스트', disabled: true });   /* 문서는 썼고(1/4) 서류·증명서·제출 방법 확인이 남았다 (2026-10-13 ③ 체크리스트) */
-        eq('  준비 체크리스트가 보이고, 「확인했어요」를 누르면 2/4 가 된다', await page.evaluate(async () => {
-          const li = document.querySelectorAll('#detail-sheet .prep-check li').length;
+          const h = document.querySelector('#detail-sheet .prep-head');
+          return b && { disabled: b.disabled, shown: !!b.offsetParent, head: h && h.textContent.replace(/\s+/g, '') };
+        }), { disabled: true, shown: false, head: '제출전준비1/4' });   /* 문서는 썼고(1/4) 서류·증명서·제출 방법 확인이 남았다 (2026-10-13 ③ 체크리스트) */
+        eq('  준비 네 줄이 보이고, 「확인했어요」를 누르면 2/4 가 되며 그 줄에 ✓ 가 선다', await page.evaluate(async () => {
+          const li = document.querySelectorAll('#detail-sheet .prep-check > li').length;
           const b = document.querySelector('#detail-sheet [data-prep-toggle="docs"]');
-          if (!b) return { li, btn: 'no-toggle' };
+          if (!b) return { li, head: 'no-toggle' };
           b.click(); await new Promise((r) => setTimeout(r, 300));
-          return { li, btn: document.querySelector('#btn-apply-one').textContent.trim() };
-        }), { li: 4, btn: '준비 중 2/4 — 아래 체크리스트' });
+          const first = document.querySelector('#detail-sheet .prep-check > li');
+          return { li, head: document.querySelector('#detail-sheet .prep-head').textContent.replace(/\s+/g, ''), done: first.classList.contains('is-done') };
+        }), { li: 4, head: '제출전준비2/4', done: true });
+        /* 2026-11-23 개발자 지적 「확인했어요 버튼을 누르면 공고의 맨 마지막으로 이동돼」 — 누른 줄이 화면에서 제자리에 있어야 한다(옛 코드: 시트가 0 으로 튀어 줄이 화면 밖) */
+        eq('🔴 「확인했어요」를 눌러도 화면이 튀지 않는다 — 시트를 내려 둔 채 누른 줄이 같은 높이에 남는다(되돌리기도)', await page.evaluate(async () => {
+          const sh = document.querySelector('#detail-sheet');
+          const press = async (k) => {
+            const b = sh.querySelector(`[data-prep-toggle="${k}"]`);
+            b.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 100));
+            const y0 = b.getBoundingClientRect().top; const top0 = sh.scrollTop;
+            b.click(); await new Promise((r) => setTimeout(r, 300));
+            const b2 = sh.querySelector(`[data-prep-toggle="${k}"]`);
+            return { scrolled: top0 > 50, still: !!b2 && Math.abs(b2.getBoundingClientRect().top - y0) < 3 };
+          };
+          return [await press('submit'), await press('submit')];
+        }), [{ scrolled: true, still: true }, { scrolled: true, still: true }]);
         await page.keyboard.press('Escape');
         await closedAfter(500);
       }
@@ -344,17 +364,30 @@ const PLACEHOLDER_RE = /(원문\s*공고에서\s*확인|공고문에서\s*확인
       let threw = '';
       try { openDetail(id); } catch (e) { threw = String(e && e.message); }
       await new Promise((r) => setTimeout(r, 500));
-      const has = ['#btn-form-save', '#btn-form-print', '#btn-form-edit'].map((q) => !!document.querySelector(q));
-      const b = document.querySelector('#btn-form-edit');
+      /* 2026-11-22 「pdf 저장 칸만」 → 11-23 「다시 작성 기능까지」 — 문서 줄엔 「PDF 저장」·「다시 작성」(.doc 저장·공유 없음) */
+      const has = ['#btn-form-print', '#btn-form-edit', '#btn-form-save', '#btn-form-share'].map((q) => !!document.querySelector(q));
+      const b = document.querySelector('#btn-form-print');
+      const label = [b, document.querySelector('#btn-form-edit')].map((x) => x && x.textContent.trim());
+      /* 진짜 인쇄 창은 띄우지 않고, 누르면 그 문서(쓴 답)로 printFormDoc 을 부르는지만 본다 */
+      const real = window.printFormDoc; let called = null;
+      window.printFormDoc = (tpl, p, ans) => { called = { tpl: tpl === FORM_TEMPLATES['prep:' + id], ans: ans === state.applications.find((a) => a.id === id).formAns }; };
       if (b) b.click();
+      window.printFormDoc = real;
+      /* 「다시 작성」 — 그 문서를 미리보기로 연다(쓴 답 그대로) */
+      const e = document.querySelector('#btn-form-edit');
+      if (e) e.click();
       await new Promise((r) => setTimeout(r, 400));
       const edit = { stage: formFill && formFill.stage, tpl: formFill && formFill.tplId, sch: formFill && formFill.schId === id };
+      /* 보기만 하고 닫았다 — 다 쓴 신청이 홈에서 「쓰던 신청서」로 불리면 안 된다(리뷰 2026-11-23: 닫을 때 이어보기 장부가 적힌다) */
+      closeSheet(); await new Promise((r) => setTimeout(r, 300));
+      const d = resumeDraft();
+      const draftAfterLook = !!(d && d.sch && d.sch.id === id);
       state.applications = state.applications.filter((a) => a.id !== id);
       resumeSave({ form: null, sheet: null });
-      return { threw, has, edit };
+      return { threw, has, label, called, edit, draftAfterLook };
     }, pick.P.id);
-    eq('  다 쓴 문서(작성한 양식 문서)는 원본이 생긴 뒤에도 저장·인쇄·다시 작성 단추가 있고, 「다시 작성」이 그 문서를 미리보기로 연다',
-      r3, { threw: '', has: [true, true, true], edit: { stage: 'preview', tpl: 'prep:' + pick.P.id, sch: true } });
+    eq('  다 쓴 문서(작성한 양식 문서)는 원본이 생긴 뒤에도 「PDF 저장」(그 문서·쓴 답으로 인쇄)·「다시 작성」(그 문서를 미리보기로)이 있고 .doc 저장·공유는 없다',
+      r3, { threw: '', has: [true, true, false, false], label: ['PDF 저장', '다시 작성'], called: { tpl: true, ans: true }, edit: { stage: 'preview', tpl: 'prep:' + pick.P.id, sch: true }, draftAfterLook: false });
     await page.keyboard.press('Escape');
     await closedAfter(600);
   }
@@ -413,6 +446,114 @@ const PLACEHOLDER_RE = /(원문\s*공고에서\s*확인|공고문에서\s*확인
       await page.keyboard.press('Escape');
       await closedAfter(500);
     }
+  }
+
+  /* ⑨ 대외활동 자체 제작 문서 (6-2 · 2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html · 개발자 「ㅇㅇ」).
+     AI 문서(cardRead.aiDoc)가 있고 신청 양식 원본이 없는 활동 글은 시트 맨 아래가 「신청 준비 시작」 → 지원문서 작성 → 문서 → 신청 내역.
+     표본 글은 화면 안에서만 붙인다(실데이터에 안 기댄다) */
+  console.log('\n■ 대외활동 자체 제작 문서 (승인 시안 그대로)');
+  {
+    await page.keyboard.press('Escape');
+    const U = 'https://example.org/sample-esg', U2 = 'https://example.org/sample-plain';
+    await page.evaluate(([u, u2]) => {
+      const L = ['대학생(휴학생 포함)', '교내외 봉사활동 경험이 있는 자', 'SNS(인스타그램·블로그) 계정을 운영 중인 자'];
+      const opts = [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }, { label: '잘 모르겠어요', verdict: 'unknown' }];
+      const n = { url: u, title: '[샘플] 2026 청년 ESG 서포터즈 3기 모집', kind: '대외활동', host: 'OO재단', deadline: '2099-12-20', eligibilityLines: L,
+        excerpts: [{ label: '혜택', text: '활동비 월 10만원 · 수료증' }, { label: '모집기간', text: '2099.12.01 ~ 2099.12.20' }], attachments: [],
+        cardRead: { eligibility: L, asks: [{ line: L[1], q: '봉사활동을 해 본 적이 있나요?', options: opts, fact: null, quote: L[1], src: 0 }],
+          aiDoc: { sections: [
+            { title: '지원 동기', guide: 'ESG 서포터즈에 지원하는 이유를 500자 이내로 씁니다.', quote: '지원동기(500자 이내)', blanks: [{ label: '지원 동기', fill: 'write' }] },
+            { title: '활동 경험', guide: '봉사활동 경험과 운영 중인 SNS 를 적습니다.', quote: '봉사활동 경험 및 SNS 운영 현황', blanks: [{ label: '봉사활동 경험', fill: 'ask:0' }, { label: '운영 중인 SNS 주소', fill: null }] }] } } };
+      liveActivities.items.unshift(n, { url: u2, title: '[샘플] AI 문서 없는 공모전', kind: '공모전', host: 'OO재단', deadline: '2099-12-20', eligibilityLines: L, excerpts: [], attachments: [] });
+      openActivityDetail(u2);
+    }, [U, U2]);
+    await page.waitForSelector('#detail-sheet:not([hidden])');
+    const plainSheet = await page.evaluate(() => ({ apply: !!document.querySelector('#detail-sheet #btn-act-apply'), link: [...document.querySelectorAll('#detail-sheet a.btn.btn-primary.btn-lg')].map((x) => x.textContent.trim()) }));
+    eq('AI 문서가 없는 활동 글은 지금 그대로 — 맨 아래는 원문으로 가는 단추(「신청 준비 시작」 없음)', [plainSheet.apply, plainSheet.link.length], [false, 1]);
+    await page.evaluate((u) => openActivityDetail(u), U);
+    const sheet1 = await page.evaluate(() => {
+      const sh = document.querySelector('#detail-sheet');
+      const b = sh.querySelector('#btn-act-apply');
+      return { label: b ? b.textContent.trim() : null, cls: b ? b.className : '', primaryLinks: sh.querySelectorAll('a.btn.btn-primary.btn-lg').length, source: /원문 공고/.test(sh.innerText) };
+    });
+    eq('시안 ① — 맨 아래 단추가 「신청 준비 시작」(장학 시트와 같은 단추) · 원문으로 가는 큰 단추는 없고 · 「원문」 절의 원문 줄은 그대로',
+      sheet1, { label: '신청 준비 시작', cls: 'btn btn-primary btn-lg', primaryLinks: 0, source: true });
+    await page.click('#detail-sheet #btn-act-apply');
+    await page.waitForSelector('#btn-ff-generate');
+    const form = await page.evaluate(() => {
+      const sh = document.querySelector('#detail-sheet');
+      return { title: sh.querySelector('.sheet-title').textContent.trim(), lead: sh.querySelector('.sheet-provider').textContent.trim(),
+        text: sh.innerText, areas: sh.querySelectorAll('textarea').length };
+    });
+    eq('시안 ③ — 「지원문서 작성」 · 둘째 줄은 활동 말투', [form.title, form.lead],
+      ['지원문서 작성', '2026 청년 ESG 서포터즈 3기 모집 — 지원문서 · 활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로']);
+    eq('  절 차례 — 신청 개요 → 지원 동기(안내가 묻는 말) → 활동 경험(질문 답 고르기 · 빈칸) → 지원 자격 확인',
+      ['신청 개요', '지원 동기', 'ESG 서포터즈에 지원하는 이유를 500자 이내로 씁니다.', '활동 경험', '봉사활동을 해 본 적이 있나요?', '운영 중인 SNS 주소', '지원 자격 확인'].map((t) => form.text.indexOf(t)).every((x, i, arr) => x >= 0 && (i === 0 || x > arr[i - 1])), true);
+    eq('  🔴 장학금용 기본 절·키워드 칩이 없다(이 장학금에 지원하는 동기 · 등록금 부담 · 학업 및 활동 요약 · 향후 계획) · 글 칸은 하나',
+      [/이 장학금에 지원하는 동기|등록금 부담|키워드만 골라|학업 및 활동 요약|향후 계획/.test(form.text), form.areas], [false, 1]);
+    await page.fill('#detail-sheet textarea', '환경 동아리에서 2년간 플로깅 활동을 이끌었습니다.');
+    /* 🔴 리뷰 12-01 I1 — 쓰던 초안이 있으면, 그 사이 신청 양식 원본이 생겨도(색인이 늦게 도착) 그 문서를 그대로 연다. 초안 없는 글은 원본이 있으면 지원문서가 없다 */
+    await page.waitForTimeout(1100);   // 쓰던 것 자동 저장(700ms)
+    const draftKept = await page.evaluate((u) => {
+      const n = findActivity(u); n.id = 'act-zz-sample';
+      formsPdfIndex.items = Object.assign({}, formsPdfIndex.items, { 'act-zz-sample': [{ file: 'act-zz-sample/1-x.pdf', name: '신청서.hwp', pages: 1 }] });
+      const withDraft = !!(findSch('act:' + u) || {}).prepFormId;
+      const saved = localStorage.getItem('handaejang.resume'); localStorage.removeItem('handaejang.resume');
+      const noDraft = !!(findSch('act:' + u) || {}).prepFormId;
+      if (saved) localStorage.setItem('handaejang.resume', saved);
+      delete formsPdfIndex.items['act-zz-sample']; delete n.id;
+      return [withDraft, noDraft];
+    }, U);
+    eq('  쓰던 초안이 있으면 원본 양식이 나중에 생겨도 그 문서가 열린다 · 초안이 없으면 원본이 있는 글엔 지원문서가 없다', draftKept, [true, false]);
+    await page.click('#btn-ff-generate');
+    await page.waitForSelector('#btn-ff-confirm');
+    const doc = await page.evaluate(() => document.querySelector('#ff-doc').innerText);
+    /* 2026-11-23 개발자 지시 — 문서 왼쪽 위 머리말 「※ 앱 자체 제작 문서입니다」 삭제 · 한 틀 문서는 제목 「지원문서」 밑에 글 이름 한 줄 */
+    eq('시안 ④ — 만든 문서: 머리말 없음 · 제목 「지원문서」와 글 이름 · 학적정보(성명·학교) · 쓴 글',
+      [!/앱 자체 제작 문서/.test(doc), /지원문서\s*\n\s*2026 청년 ESG 서포터즈 3기 모집/.test(doc), /김한장/.test(doc) && /한국외국어대학교/.test(doc), /플로깅 활동을 이끌었습니다/.test(doc)], [true, true, true, true]);
+    await page.click('#btn-ff-confirm');
+    await page.waitForTimeout(500);
+    const saved = await page.evaluate((u) => { const a = JSON.parse(localStorage.getItem('handaejang.v1')).applications.find((x) => x.id === 'act:' + u); return a ? { has: true, ans: !!a.formAns, pending: !!a.pending } : { has: false }; }, U);
+    eq('  「이대로 신청 준비 완료」 — 신청 내역에 활동 글 id(act:주소)로 담긴다(쓴 답과 함께)', saved, { has: true, ans: true, pending: false });
+    await page.evaluate(() => showScreen('applications'));
+    await page.waitForTimeout(400);
+    const row = await page.evaluate((u) => { const r = document.querySelector(`#screen-applications [data-detail="act:${u}"]`); return r ? r.innerText : null; }, U);
+    eq('  신청 내역 화면에 그 활동 줄이 보인다(활동 칩과 제목)', [!!row, /ESG 서포터즈/.test(row || '')], [true, true]);
+    /* 활동 시트에는 장학 시트의 「제출 전 준비」 체크(서류 확인·증명서·제출 방법)가 없다 — 그 체크를 세면 「준비 중 1/4」에서 영영 못 벗어난다 */
+    const appsText = await page.evaluate((u) => { const r = document.querySelector(`#screen-applications [data-detail="act:${u}"]`); return r && r.parentElement ? r.parentElement.innerText : ''; }, U);
+    eq('  활동 줄은 채울 길 없는 체크를 세지 않는다(그 줄에 「준비 중 n/4」 없음 · 줄은 찾았다)', [/ESG 서포터즈/.test(appsText), /준비 중 \d\/4/.test(appsText)], [true, false]);
+    await page.evaluate((u) => openActivityDetail(u), U);
+    await page.waitForSelector('#detail-sheet:not([hidden])');
+    const after = await page.evaluate(() => {
+      const sh = document.querySelector('#detail-sheet');
+      return { doc: /작성한 양식 문서/.test(sh.innerText), print: !!sh.querySelector('#btn-form-print'), edit: !!sh.querySelector('#btn-form-edit'),
+        apply: !!sh.querySelector('#btn-act-apply'), link: sh.querySelectorAll('a.btn.btn-primary.btn-lg').length };
+    });
+    eq('  다 쓴 뒤의 시트 — 「작성한 양식 문서」 줄(PDF 저장 · 다시 작성)과 원문으로 가는 단추(제출은 원문에서) · 「신청 준비 시작」은 없다',
+      after, { doc: true, print: true, edit: true, apply: false, link: 1 });
+    /* 리뷰 12-01 I2·M2·M3 — 활동 신청은 장학금 금액 셈에 「금액 못 읽은 1건」으로 끼지 않는다 · 마감 지난 활동 글은 새로 시작하지 않는다 */
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => {
+      /* 금액을 아는 장학 신청 하나(표본)와 활동 신청만 남긴다 — 다른 줄의 「못 읽은 금액」이 섞이지 않게 */
+      NATIONAL_SCHOLARSHIPS.push(Object.assign({}, NATIONAL_SCHOLARSHIPS[0], { id: 'zz-amt', name: '금액 표본', program: false, amountValue: 1000000, amount: '100만원', eligibility: {}, eligibilityLines: [] }));
+      state.applications = state.applications.filter((a) => String(a.id).startsWith('act:'));
+      state.applications.push({ id: 'zz-amt', name: '금액 표본', appliedAt: Date.now(), step: 0, pending: false, prep: {} });
+      showScreen('applications');
+    });
+    await page.waitForTimeout(300);
+    const sumText = await page.evaluate(() => document.querySelector('#apps-summary').innerText);
+    eq('  신청 내역 요약 — 금액 합은 장학금 것 그대로(100만원) · 활동 신청을 「금액을 못 읽은 n건」으로 세지 않는다', [/100만원/.test(sumText), /금액을 못 읽은/.test(sumText)], [true, false]);
+    const closed = await page.evaluate((u2) => {
+      const n = findActivity(u2);
+      n.cardRead = { eligibility: n.eligibilityLines, asks: [], aiDoc: { sections: [{ title: '지원 동기', guide: '쓴다', quote: 'q', blanks: [{ label: '지원 동기', fill: 'write' }] }] } };
+      openActivityDetail(u2);
+      const open = !!document.querySelector('#detail-sheet #btn-act-apply');
+      n.deadline = '2020-01-01';
+      openActivityDetail(u2);
+      return [open, !!document.querySelector('#detail-sheet #btn-act-apply')];
+    }, U2);
+    eq('  마감 전에는 「신청 준비 시작」 · 마감이 지난 활동 글은 새로 시작하는 단추가 없다', closed, [true, false]);
+    await page.keyboard.press('Escape');
   }
 
   console.log('\n■ 오류');

@@ -47,7 +47,7 @@ function appCard(app, sch) {
     <div class="swipe-row${appsLogOpen.has(app.id) ? ' log-open' : ''}" data-row="${esc(app.id)}">
       ${appsSelectMode ? `<input type="checkbox" class="row-check" data-pick="${esc(app.id)}" ${checked}
          aria-label="${esc(sch.name)} 선택" />` : ''}
-      <button class="sch-card" data-detail="${sch.id}" tabindex="-1">
+      <button class="sch-card" data-detail="${esc(sch.id)}" tabindex="-1">
         <div class="sch-top">
           ${kindChipHtml(sch)}${closedBadge}${/* 갈래 칩 — 카드·시트·보관함 줄과 같은 「장학 · 교내」 · 활동이면 공모전·대외활동(2026-11-21) */ ''}
         </div>
@@ -134,7 +134,7 @@ function docChecklistHtml(sch) {
   const tracked = marks.filter((m) => m.st);
   const missing = tracked.filter((m) => !m.st.ok);
   const rows = marks.map(({ doc, st }) => {
-    const name = esc(doc.replace(/\s*\(.*\)$/, ''));
+    const name = esc(docShortName(doc));   // 끝 괄호만 뗀다 — data.js 한 곳(리뷰 10·11차 · 증명서류 체크리스트와 같은 함수)
     if (st && st.ok) return `<li class="dc-ok">${name}</li>`;
     if (st) return `<li class="dc-miss">${name}<em>${esc(st.slot.issue)}</em></li>`;
     /* 보관함에 칸이 없는 서류 — 앱이 있는지 모르므로 빈 네모만 둔다(「보관함에서 확인할 수 없는 서류」 글자는 2026-11-21 개발자 지시로 지움) */

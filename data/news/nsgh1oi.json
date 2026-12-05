@@ -1,7 +1,64 @@
 {
  "school": "서울대학교",
- "updatedAt": "2026-11-22",
+ "updatedAt": "2026-12-05",
  "items": [
+  {
+   "title": "2027학년도 1학기 학부대학 교육펠로우(Teaching Fellow) 채용 공고(2차)(~12.22.(화))",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=974",
+   "postedAt": "2026-12-02",
+   "kind": "채용",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-12-04",
+   "desc": "서울대학교 학부대학은 다학제적·융합적 지식 탐구와 학생 참여형 토론을 중심으로 하는 베리타스 강좌를 운영하고 있습니다."
+  },
+  {
+   "title": "제8회 학부생 기초과학 첨단실험기자재 체험 학생연구 프로그램 ~(12/21)",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=972",
+   "postedAt": "2026-11-30",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-11-30",
+   "desc": "서울대학교 학부대학에서는 학생자율교육프로그램의 일환으로 기초과학공동기기원과 협력하여 학부생들에게 다양한 첨단실험장비를 직접 체험하고 이를 활용한 연구를 수행하는 기회를 제공하고자 합니다."
+  },
+  {
+   "title": "2027학년도 자유전공학부 수시모집 지역균형전형, 기회균형특별전형(사회통합) 면접 안내(수험생 유의사항, 입실 안내 등)",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=971",
+   "postedAt": "2026-11-27",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-11-27",
+   "thumb": "data/news/img/b93719bc96b86abf.webp",
+   "desc": "첨부파일의 내용을 모두 확인하여 주시기 바랍니다. 1. 수시모집 면접 유의사항"
+  },
+  {
+   "title": "★ 2027학년도 학부 신입생 특별시험 시행 안내",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=970",
+   "postedAt": "2026-11-26",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-11-26",
+   "desc": "학부대학에서는 2027학년도 학사과정 신입생을 대상으로 신입생 특별시험을 시행하고 있습니다. 모든 신입생들은 아래 내용 및 첨부파일(안내자료)을 필히 확인 해주시기 바랍니다."
+  },
+  {
+   "title": "2026년 12월 각 군 현역병 모집일정 안내",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=965",
+   "postedAt": "2026-11-23",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-11-23",
+   "desc": "병무청에서 2026년 12월 회차로 모집하여 2027년 3월부터 입영하는 각 군 현역병 을 모집합니다."
+  },
   {
    "title": "2027학년도 학부대학(자유전공학부) 수시모집 일반전형 면접 및 구술고사 안내(수험생 유의사항, 입실 안내 등)",
    "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=964",
@@ -11,7 +68,8 @@
    "board": "학부대학 공지",
    "src": "efac1856",
    "foundAt": "2026-11-20",
-   "thumb": "data/news/img/723ecabf12b9ceb3.webp"
+   "thumb": "data/news/img/723ecabf12b9ceb3.webp",
+   "desc": "첨부파일의 내용을 모두 확인하여 주시기 바랍니다. 1. 수시모집 면접 및 구술고사(일반전형) 유의사항"
   },
   {
    "title": "2027학년도 관악학생생활관 대학원생 및 연구생 신청 선발 안내",
@@ -21,8 +79,7 @@
    "school": "서울대학교",
    "campus": "",
    "src": "72747282",
-   "foundAt": "2026-11-19",
-   "desc": "페이지 안내 서울대 소식 공지사항 일반공지 공지사항 일반공지 카카오톡으로 공유하기 페이스북으로 공유하기 URL복사하기"
+   "foundAt": "2026-11-19"
   },
   {
    "title": "2027. 3. 1.자 학부대학 비전임(강의)교원 채용 공고(~11/30)",
@@ -33,7 +90,8 @@
    "campus": "",
    "board": "학부대학 공지",
    "src": "efac1856",
-   "foundAt": "2026-11-18"
+   "foundAt": "2026-11-18",
+   "desc": "ㅁ 채용분야 및 인원 - 학부대학 교육운영개발센터 강의교원(응용학문(컴퓨팅)) 1명 ㅁ 지원자격"
   },
   {
    "title": "2027학년도 관악학생생활관 학부재학생 신청 및 선발 안내",
@@ -43,8 +101,7 @@
    "school": "서울대학교",
    "campus": "",
    "src": "72747282",
-   "foundAt": "2026-11-17",
-   "desc": "페이지 안내 서울대 소식 공지사항 일반공지 공지사항 일반공지 카카오톡으로 공유하기 페이스북으로 공유하기 URL복사하기"
+   "foundAt": "2026-11-17"
   },
   {
    "title": "[학부대학 소속 학생 대상] 언어교육원 외국어 교육비 지원 안내(2026. 9. 1. ~ 2027. 2. 28. 수강 강좌)",
@@ -87,126 +144,8 @@
    "campus": "",
    "board": "학부대학 공지",
    "src": "efac1856",
-   "foundAt": "2026-11-09"
-  },
-  {
-   "title": "(기한연장-학사) 2026년 태재연구재단 연구지원금 대상자 선발 안내",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=934",
-   "postedAt": "2026-11-03",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-11-03",
-   "thumb": "data/news/img/dbe65a3a3713cf05.webp",
-   "desc": "태재연구재단에서 2026학년도 연구지원금 대상자를아래와 같이 선발하오니,관심있는 학생들의 많은 지원바랍니다."
-  },
-  {
-   "title": "2027. 2. 1.자 학부대학 비전임(객원)교원 채용 공고(~11/10)",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=932",
-   "postedAt": "2026-11-03",
-   "kind": "채용",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-11-03"
-  },
-  {
-   "title": "한국대학비교과교육협의회 제8회 심포지엄 주제발표 공모",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=929",
-   "postedAt": "2026-10-29",
-   "kind": "행사",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-29"
-  },
-  {
-   "title": "10월 29일(목)~10월 30일(금) 학사과_학사 관련 제증명 발급 중단 안내",
-   "url": "https://www.snu.ac.kr/snunow/notice/genernal?md=v&bbsidx=178199",
-   "postedAt": "2026-10-28",
-   "school": "서울대학교",
-   "campus": "",
-   "src": "72747282",
-   "foundAt": "2026-10-28",
-   "desc": "페이지 안내 서울대 소식 공지사항 일반공지 공지사항 일반공지 카카오톡으로 공유하기 페이스북으로 공유하기 URL복사하기 학사과 직원 워크숍으로 인하여 아래와 같이 학사 관련 제증명 발급이 불가함을 안내드리오니…"
-  },
-  {
-   "title": "2027학년도 1학기 학부대학 교육펠로우(Teaching Fellow) 채용 공고(~11.20.(금))",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=927",
-   "postedAt": "2026-10-28",
-   "kind": "채용",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-28"
-  },
-  {
-   "title": "학부대학 2026학년도 제2차 강사 채용 공고",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=928",
-   "postedAt": "2026-10-28",
-   "kind": "채용",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-28"
-  },
-  {
-   "title": "2027학년도 수시모집 입학 전형에 따른 건물 통제 안내(61동)",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=926",
-   "postedAt": "2026-10-27",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-27"
-  },
-  {
-   "title": "학부대학 직원(서무팀_기간제) 채용 공고",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=924",
-   "postedAt": "2026-10-27",
-   "kind": "채용",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-27",
-   "desc": "서울대학교 학부대학 직원(기간제)을 채용하고자 아래와 같이 공고하오니 많은 지원 바랍니다."
-  },
-  {
-   "title": "2026학년도 2학기 리포트 집중지도(2차) 참가자 발표(*첨부파일 필독)",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=923",
-   "postedAt": "2026-10-23",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-23",
-   "desc": "안녕하세요, 글쓰기지원센터입니다. 리포트 집중지도 참가자 명단 및 담당 튜터는 안내드립니다. 프로그램은 다음과 같이 진행됩니다."
-  },
-  {
-   "title": "2026년 11월 각 군 현역병 모집일정 안내",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=919",
-   "postedAt": "2026-10-23",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2027년 제8기 관악 청년네트워크 신규위원 모집",
-   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=918",
-   "postedAt": "2026-10-23",
-   "school": "서울대학교",
-   "campus": "",
-   "board": "학부대학 공지",
-   "src": "efac1856",
-   "foundAt": "2026-10-23"
+   "foundAt": "2026-11-09",
+   "desc": "○ 예비대학이란? 서울대학교 신입생으로 입학하신 여러분을 환영합니다. 예비대학 은 신입생 여러분들이 합격 후 입학전 시기를 활용하여 기초교과를 미리 학습하도록 하여, 대학공부를 성공적으로 수행하도록 돕는…"
   }
  ]
 }
