@@ -86,7 +86,7 @@ function gtRender(pane) {
     return;
   }
   if (!gt.meLoaded) {
-    box.innerHTML = '<div class="empty">불러오는 중</div>';
+    box.innerHTML = scSkel(3);
     gtLoadMe().then(() => { if (sc.tab === 'gating') gtRender(); });
     return;
   }
@@ -96,7 +96,7 @@ function gtRender(pane) {
       ${[['posts', '과팅·학팅 글'], ['match', '자동 매칭'], ['profile', '내 프로필']].map(([k, l]) =>
         `<button type="button" class="chip ${gt.sub === k ? 'active' : ''}" data-gt="sub" data-v="${k}">${l}</button>`).join('')}
     </div>
-    <div id="gt-body"><div class="empty">불러오는 중</div></div>`;
+    <div id="gt-body">${scSkel(3)}</div>`;
   if (gt.sub === 'posts') gtDrawPosts();
   else if (gt.sub === 'match') gtDrawMatch();
   else { const el = document.getElementById('gt-body'); el.innerHTML = gtProfileHtml(); scFillPhotos(el); }
@@ -158,12 +158,20 @@ async function gtProfileSave() {
 function gtPostHtml(p) {
   const mine = p.mine ? '<span class="sc-tag ok">내 글</span>' : p.my_status === 'joined' ? '<span class="sc-tag ok">앉아 있어요</span>'
     : p.my_status === 'applied' ? '<span class="sc-tag">신청함</span>' : p.my_status === 'invited' ? '<span class="sc-tag best">초대받음</span>' : '';
+  /* 자리는 점으로(●●● ○○○) — 글자 「주선 팀 3/3 · 상대 팀 0/3」은 읽어야 알았다. 낭독기에는 글로 읽힌다 */
   return `
-    <button type="button" class="sc-post" data-gt="open" data-id="${p.id}">
-      <span class="sc-post-title"><span class="sc-tag">${GT_MODE[p.mode] || ''} ${p.size}:${p.size}</span>${p.status === 'matched' ? '<span class="sc-tag ok">성사</span>' : ''}${mine}${esc(p.school)}${p.dept ? ' ' + esc(p.dept) : ''} · ${esc(p.gender)} 팀</span>
-      <span class="sc-post-body">${esc(p.body)}</span>
-      <span class="sc-post-meta">${esc(p.nickname)} · ${esc(gtWhenLabel(p.when_pref))}${p.area ? ' · ' + esc(p.area) : ''} · ${esc(scWhen(p.created_at))}
-        <span class="sc-post-nums">주선 팀 ${p.host_joined}/${p.size} · 상대 팀 ${p.guest_joined}/${p.size}${p.waiting ? ` · 신청 ${p.waiting}` : ''} · 참가 값 ${Number(p.price) ? `토큰 ${Number(p.price)}` : '없음'}</span></span>
+    <button type="button" class="sc-post sc-ticket" data-gt="open" data-id="${p.id}">
+      <span class="sc-ticket-main">
+        <span class="sc-post-title"><span class="sc-tag">${GT_MODE[p.mode] || ''} ${p.size}:${p.size}</span>${p.status === 'matched' ? '<span class="sc-tag ok">성사</span>' : ''}${mine}${esc(p.school)}${p.dept ? ' ' + esc(p.dept) : ''} · ${esc(p.gender)} 팀</span>
+        <span class="sc-post-body">${esc(p.body)}</span>
+        <span class="sc-seats">
+          <span class="sc-seats-side"><small>주선</small>${scPips(p.size, p.host_joined, `주선 팀 ${p.host_joined}/${p.size}`)}</span>
+          <span class="sc-seats-side"><small>상대</small>${scPips(p.size, p.guest_joined, `상대 팀 ${p.guest_joined}/${p.size}`)}</span>
+          ${p.waiting ? `<span class="sc-tag best">신청 ${p.waiting}</span>` : ''}
+        </span>
+        <span class="sc-post-meta"><span>${esc(p.nickname)} · ${esc(gtWhenLabel(p.when_pref))}${p.area ? ' · ' + esc(p.area) : ''}</span><span class="sc-post-nums">${esc(scWhen(p.created_at))}</span></span>
+      </span>
+      ${scStub('참가 값', p.price)}
     </button>`;
 }
 async function gtDrawPosts() {
@@ -171,9 +179,11 @@ async function gtDrawPosts() {
   const el = document.getElementById('gt-body');
   if (!el || sc.tab !== 'gating' || gt.sub !== 'posts') return;
   el.innerHTML = `
-    <p class="sc-lead">참가 값은 글마다 주선자가 정해요. 신청하면 그 값을 맡겨 두고, 양쪽 자리가 다 차서 성사되면 쓰이고 그 전에 닫히면 돌아와요.
-      이번 주 무료 — 글 열기 ${scFreeLeft('gating_open')}번 · 참가 신청 ${scFreeLeft('gating_join')}번 남음.</p>
-    <button class="btn btn-primary sc-wide" data-gt="compose">과팅·학팅 글 열기</button>
+    <div class="sc-bar">
+      <span class="sc-bar-free">이번 주 무료 참가 ${scPips((scKind('gating_join') || {}).weekly_free, scFreeLeft('gating_join'), `이번 주 무료 참가 신청 ${scFreeLeft('gating_join')}번 남음`)}<small>${scFreeLeft('gating_join')}번 남음</small></span>
+      <button class="btn btn-primary" data-gt="compose">글 열기</button>
+    </div>
+    ${scHow('참가 값은 어떻게 되나요', '참가 값은 글마다 주선자가 정해요. 신청하면 그 값을 맡겨 두고, 양쪽 자리가 다 차서 성사되면 쓰이고 그 전에 닫히면 돌아와요. 이번 주 무료 횟수가 남아 있으면 토큰 대신 그것부터 써요.')}
     ${posts.length ? posts.map(gtPostHtml).join('') : '<div class="empty">아직 열린 글이 없어요</div>'}`;
 }
 

@@ -225,7 +225,7 @@ function serve(dir) {
     } catch (e) { failed.push(name + ' — ' + String(e && e.message || e).split('\n')[0]); }
   };
   const closeSheets = (page) => page.evaluate(() => { if (typeof closeSheet === 'function') closeSheet(); }).then(() => page.waitForTimeout(400));
-  const tab = (page, label) => page.click(`.sc-tabs .chip:has-text("${label}")`);
+  const tab = (page, label) => page.click(`.sc-tabs .sc-tab:has-text("${label}")`);
   const nav = (page, name) => page.click(`.nav-item[data-nav="${name}"]`);
 
   try {

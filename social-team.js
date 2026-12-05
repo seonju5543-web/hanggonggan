@@ -61,12 +61,15 @@ function tmPostHtml(p) {
     : p.room_id ? '' : p.my_offer === 'waiting' ? '<span class="sc-post-meta">답을 기다리는 중</span>'
     : p.status === 'open' ? `<button type="button" class="btn btn-primary" data-tm="apply" data-id="${p.id}">지원하기</button>` : '';
   return `
-    <div class="sc-item">
-      ${p.activity_title ? `<p class="sc-post-ref">${esc(p.activity_title)}</p>` : ''}
-      <p class="sc-item-title">${esc(p.title)}${p.status !== 'open' ? '<span class="sc-tag">마감</span>' : ''}</p>
-      <p class="sc-body">${esc(p.body)}</p>
-      ${tmRolesHtml(p.roles)}
-      <p class="sc-post-meta">${esc(p.nickname)} · ${esc(p.school)}${p.same_school ? ' · 우리 학교만' : ''} · ${esc(scWhen(p.created_at))} · ${left ? `${left}명 찾는 중` : '정원이 찼어요'} · 지원 값 ${Number(p.price) ? `토큰 ${Number(p.price)}` : '없음'}</p>
+    <div class="sc-item sc-ticket">
+      <div class="sc-ticket-main">
+        ${p.activity_title ? `<p class="sc-post-ref">${esc(p.activity_title)}</p>` : ''}
+        <p class="sc-item-title">${esc(p.title)}${p.status !== 'open' ? '<span class="sc-tag">마감</span>' : ''}</p>
+        <p class="sc-body">${esc(p.body)}</p>
+        <span class="sc-roles"><span class="sc-tag need">${left ? `${left}명 찾는 중` : '정원이 찼어요'}</span>${p.same_school ? '<span class="sc-tag">우리 학교만</span>' : ''}${(p.roles || []).map((r) => `<span class="sc-tag">${esc(r)}</span>`).join('')}</span>
+        <p class="sc-post-meta"><span>${esc(p.nickname)} · ${esc(p.school)}</span><span class="sc-post-nums">${esc(scWhen(p.created_at))}</span></p>
+      </div>
+      ${scStub('지원 값', p.price)}
       <div class="sc-item-acts">
         ${p.mine ? '' : `<button type="button" class="btn-link" data-sc="report" data-type="team_post" data-id="${p.id}">신고·차단</button>`}
         ${p.room_id ? `<button type="button" class="btn btn-primary" data-sc="room" data-room="${p.room_id}">팀 방 열기</button>` : ''}
@@ -84,7 +87,7 @@ function tmRender(pane) {
       ${[['posts', '모집 글'], ['cards', '팀 구해요'], ['offers', `받은·보낸 신청${incoming ? ' ' + incoming : ''}`]].map(([k, l]) =>
         `<button type="button" class="chip ${tm.sub === k ? 'active' : ''}" data-tm="sub" data-v="${k}">${esc(l)}</button>`).join('')}
     </div>
-    <div id="tm-body"><div class="empty">불러오는 중</div></div>`;
+    <div id="tm-body">${scSkel(3)}</div>`;
   if (tm.offers === null) tmLoadOffers().then(() => { if (sc.tab === 'team' && tm.sub !== 'offers') tmRender(); });
   if (tm.sub === 'posts') tmDrawPosts();
   else if (tm.sub === 'cards') tmDrawCards();
@@ -96,9 +99,11 @@ async function tmDrawPosts() {
   if (!el || sc.tab !== 'team' || tm.sub !== 'posts') return;
   el.innerHTML = `
     ${tm.filter ? `<div class="sc-note"><span>「${esc(tm.filter.title || '이 공고')}」의 모집 글만 보고 있어요</span><button type="button" class="btn-link" data-tm="filter-off">전체 보기</button></div>` : ''}
-    <p class="sc-lead">지원 값은 글마다 팀장이 정해요. 지원하면 그 값을 맡겨 두고, 팀장이 받아 주면 쓰이고 거절하거나 사흘 동안 답이 없으면 돌아와요.
-      이번 주 무료 지원 ${scFreeLeft('team_apply')}번 남음.</p>
-    <button class="btn btn-primary sc-wide" data-tm="compose">팀원 모집 글 쓰기</button>
+    <div class="sc-bar">
+      <span class="sc-bar-free">이번 주 무료 지원 ${scPips((scKind('team_apply') || {}).weekly_free, scFreeLeft('team_apply'), `이번 주 무료 지원 ${scFreeLeft('team_apply')}번 남음`)}<small>${scFreeLeft('team_apply')}번 남음</small></span>
+      <button class="btn btn-primary" data-tm="compose">모집 글 쓰기</button>
+    </div>
+    ${scHow('지원 값은 어떻게 되나요', '지원 값은 글마다 팀장이 정해요. 지원하면 그 값을 맡겨 두고, 팀장이 받아 주면 쓰이고 거절하거나 사흘 동안 답이 없으면 돌아와요. 이번 주 무료 횟수가 남아 있으면 토큰 대신 그것부터 써요.')}
     ${posts.length ? posts.map(tmPostHtml).join('') : '<div class="empty">아직 모집 글이 없어요</div>'}`;
 }
 async function tmDrawCards() {
@@ -108,16 +113,21 @@ async function tmDrawCards() {
   const mine = cards.find((c) => c.mine);
   const others = cards.filter((c) => !c.mine);
   el.innerHTML = `
-    <p class="sc-lead">「팀 구해요」 카드를 열어 두면 팀장이 영입 제안을 보낼 수 있어요. 제안을 보내는 값은 카드를 올린 사람이 정해요.</p>
-    <button class="btn btn-outline sc-wide" data-tm="card-edit">${mine ? `내 카드 고치기${mine.open ? '' : ' (닫아 둠)'}` : '내 카드 만들기'}</button>
+    <div class="sc-bar">
+      <span class="sc-bar-free">카드를 열어 두면 팀장이 영입을 제안해요</span>
+      <button class="btn btn-outline" data-tm="card-edit">${mine ? `내 카드 고치기${mine.open ? '' : ' (닫아 둠)'}` : '내 카드 만들기'}</button>
+    </div>
     ${others.length ? others.map((c) => `
-      <div class="sc-item">
-        <p class="sc-item-title">${esc(c.nickname)}${c.wins ? `<span class="sc-tag ok">합격 인증 ${c.wins}</span>` : ''}</p>
-        <p class="sc-post-meta">${esc(c.school)}${c.dept ? ' · ' + esc(c.dept) : ''} · 제안 값 ${Number(c.price) ? `토큰 ${Number(c.price)}` : '없음'}</p>
-        ${tmRolesHtml(c.roles)}
-        ${c.skills ? `<p class="sc-body">${esc(c.skills)}</p>` : ''}
-        ${c.intro ? `<p class="sc-body">${esc(c.intro)}</p>` : ''}
-        ${(c.win_titles || []).length ? `<p class="sc-post-meta">${c.win_titles.map((t) => esc(t)).join(' · ')}</p>` : ''}
+      <div class="sc-item sc-ticket">
+        <div class="sc-ticket-main">
+          <p class="sc-item-title">${esc(c.nickname)}${c.wins ? `<span class="sc-tag ok">합격 인증 ${c.wins}</span>` : ''}</p>
+          <p class="sc-post-meta">${esc(c.school)}${c.dept ? ' · ' + esc(c.dept) : ''}</p>
+          ${tmRolesHtml(c.roles)}
+          ${c.skills ? `<p class="sc-body">${esc(c.skills)}</p>` : ''}
+          ${c.intro ? `<p class="sc-body">${esc(c.intro)}</p>` : ''}
+          ${(c.win_titles || []).length ? `<p class="sc-post-meta">${c.win_titles.map((t) => esc(t)).join(' · ')}</p>` : ''}
+        </div>
+        ${scStub('제안 값', c.price)}
         <div class="sc-item-acts"><button type="button" class="btn btn-primary" data-tm="scout" data-card="${c.id}" data-name="${esc(c.nickname)}" data-price="${Number(c.price) || 0}">영입 제안</button></div>
       </div>`).join('') : '<div class="empty">아직 열어 둔 카드가 없어요</div>'}`;
 }
@@ -286,7 +296,7 @@ function tmCountsWanted() {
 async function tmAttach(wrap, ref) {
   const sec = document.createElement('section');
   sec.className = 'sc-attach-sec';
-  sec.innerHTML = '<h4 class="sc-h">팀원 모집</h4><div class="sc-attach-list"><div class="empty">불러오는 중</div></div>';
+  sec.innerHTML = `<h4 class="sc-h">팀원 모집</h4><div class="sc-attach-list">${scSkel(2)}</div>`;
   wrap.appendChild(sec);
   const res = await scList('team_posts_v', `status=eq.open&activity_id=eq.${encodeURIComponent(ref.id)}&select=id,title,nickname,school,need,joined,created_at&order=id.desc&limit=3`);
   if (!sec.isConnected) return;

@@ -215,7 +215,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     }
   };
   const shot = async (page, name) => { if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, name + '.png') }).catch(() => {}); };
-  const tab = async (page, label) => { await page.click(`.sc-tabs .chip:has-text("${label}")`); await page.waitForTimeout(500); await shot(page, 'tab-' + label.replace(/\s/g, '')); };
+  const tab = async (page, label) => { await page.click(`.sc-tabs .sc-tab:has-text("${label}")`); await page.waitForTimeout(500); await shot(page, 'tab-' + label.replace(/\s/g, '')); };
   const sheetText = (page) => page.evaluate(() => document.querySelector('#detail-sheet').innerText);
 
   try {
@@ -283,6 +283,11 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     eq(lastRpc('member_set_profile') && lastRpc('member_set_profile').body, { p_nickname: '가람', p_dept: '영어통번역학과' }, '닉네임 저장 — 보내는 칸은 닉네임·학과 둘뿐');
     ok(/가람 · 한국외국어대학교/.test(await page.innerText('#community-body')), '화면에 내 닉네임·학교가 보인다');
 
+    eq(await page.$$eval('.sc-tabs [role="tab"]', (t) => t.map((x) => x.textContent.trim() + (x.getAttribute('aria-selected') === 'true' ? '*' : ''))), ['게시판*', '팀 모집', '과팅', '대화', '지갑'],
+      '위 탭 — 글자 탭 다섯(알약이 아니다) · 고른 칸 하나에만 표시');
+    ok(await page.evaluate(() => !document.querySelector('.sc-tabs .chip') && getComputedStyle(document.querySelector('.sc-tab.active')).borderBottomColor !== getComputedStyle(document.querySelector('.sc-tab:not(.active)')).borderBottomColor),
+      '… 고른 탭에만 밑줄이 그어진다(아래 칩 줄과 모양이 다르다 — 두 줄의 위계)');
+
     console.log('\n[4] 게시판');
     await page.waitForTimeout(500);
     ok(await page.isVisible('#cm-boards'), '게시판 칩이 보인다');
@@ -296,6 +301,13 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.waitForTimeout(500);
     ok(await page.evaluate(() => !window.__xss && document.querySelectorAll('#detail-sheet img').length === 0) && (await sheetText(page)).includes(HOSTILE), '🔴 글·댓글 본문도 글자 그대로 보인다(시트)');
     await shot(page, 'post-sheet');
+    {
+      const before = received.filter((r) => r.path === '/rest/v1/cm_posts_v').length;
+      await page.click('#detail-sheet [data-cm="vote"]');
+      await page.waitForTimeout(350);
+      eq([await page.$eval('#detail-sheet [data-cm="vote"]', (b) => b.textContent.trim() + '/' + b.classList.contains('active')), received.filter((r) => r.path === '/rest/v1/cm_posts_v').length - before, lastRpc('post_vote') && lastRpc('post_vote').body],
+        ['추천 4/true', 0, { p_id: 11 }], '🔴 추천은 누른 자리에서 바로 바뀐다 — 글을 통째로 다시 받아 그리지 않는다(전에는 화면이 한 번 깜박였다)');
+    }
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
     await page.click('[data-cm="compose"]');
@@ -317,7 +329,10 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     ok(/표본 공모전/.test(await page.innerText('#tm-body')), '붙은 공고 이름이 함께 보인다');
     await page.click('[data-tm="apply"]');
     await page.waitForTimeout(300);
-    ok(/지원 값 토큰 3/.test(await page.innerText('#tm-body')), '🔴 모집 글마다 그 글의 지원 값(올린 사람이 정한 것)이 보인다');
+    eq(await page.$$eval('#tm-body .sc-item .sc-stub', (els) => els.map((e) => [e.getAttribute('aria-label'), e.querySelector('b').textContent])), [['지원 값 토큰 3', '3']],
+      '🔴 모집 글마다 그 글의 지원 값(올린 사람이 정한 것)이 값 꼬리표로 보인다 — 눈에는 숫자, 낭독기에는 한 문장');
+    ok(await page.evaluate(() => { const s = document.querySelector('#tm-body .sc-stub b'), m = document.querySelector('#tm-body .sc-post-meta'); return parseFloat(getComputedStyle(s).fontSize) > parseFloat(getComputedStyle(m).fontSize) * 1.5; }),
+      '… 값이 줄글(회색 작은 글씨)보다 뚜렷이 크다 — 전에는 그 줄글 끝에 묻혀 있었다');
     ok(/올린 사람이 정한 값은 토큰 3개예요\. 신청하면 맡겨 둬요\(지금 30개\)/.test(await sheetText(page)), '🔴 지원 시트가 그 글의 값과 내 잔액을 말한다(이번 주 무료를 다 쓴 학생 — 토큰을 맡긴다)');
     await page.fill('#tm-msg', '디자인 가능해요');
     await page.click('[data-tm="apply-send"]');
@@ -372,13 +387,15 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.click('[data-gt="profile-save"]');
     await page.waitForTimeout(700);
     eq(lastRpc('gating_profile_save') && lastRpc('gating_profile_save').body, { p_gender: '남', p_class_year: 22, p_intro: '영화 좋아해요', p_tags: ['영화', '러닝'], p_photo_path: null }, '과팅 프로필 — 보내는 칸은 성별·학번·소개·관심사·사진 주소');
-    ok(/학팅 3:3/.test(await page.innerText('#gt-body')) && /주선 팀 2\/3 · 상대 팀 0\/3/.test(await page.innerText('#gt-body')), '글 목록에 n:n 과 자리 현황이 보인다');
+    ok(/학팅 3:3/.test(await page.innerText('#gt-body')), '글 목록에 n:n 이 보인다');
+    eq(await page.$$eval('#gt-body .sc-post .sc-pips', (els) => els.map((e) => [e.getAttribute('aria-label'), e.querySelectorAll('i.on').length, e.querySelectorAll('i').length])),
+      [['주선 팀 2/3', 2, 3], ['상대 팀 0/3', 0, 3]], '🔴 자리 현황이 점으로 보인다(찬 자리만 진하게) · 낭독기에는 「주선 팀 2/3」로 읽힌다');
     await page.click('.sc-post[data-gt="open"]');
     await page.waitForTimeout(600);
     const gsheet = await sheetText(page);
     ok(/프로필 더 보기 · 사진 있음 · 토큰 2/.test(gsheet) && !/영화/.test(gsheet), '🔴 값을 내기 전 자리에는 소개·사진이 없고 「프로필 더 보기」만 있다');
     ok(/상대 팀으로 신청/.test(gsheet) && !/같은 팀으로 합류/.test(gsheet), '같은 팀 자리를 안 연 글에는 「상대 팀으로 신청」만 있다');
-    ok(/참가 값 토큰 4/.test(await page.innerText('#gt-body')) && /올린 사람이 정한 값은 토큰 4개예요\. 이번 주 무료 1번이 남아 그것부터 써요/.test(gsheet),
+    ok((await page.$eval('#gt-body .sc-post .sc-stub', (e) => e.getAttribute('aria-label'))) === '참가 값 토큰 4' && /올린 사람이 정한 값은 토큰 4개예요\. 이번 주 무료 1번이 남아 그것부터 써요/.test(gsheet),
       '🔴 과팅 글의 참가 값(주선자가 정한 것)이 목록과 시트에 보인다 · 이번 주 무료가 남았으면 그것부터 쓴다고 말한다');
     eq(await page.$$eval('#detail-sheet .sc-seat [data-sc="report"]', (b) => b.map((x) => [x.dataset.type, x.dataset.id])), [['photo', '7']], '🔴 자리의 「신고·차단」은 그 자리의 사람(프로필 번호)을 가리킨다 — 글 번호로 보내면 주선자가 신고됐다(리뷰 13번)');
     await shot(page, 'gating-sheet');
@@ -433,6 +450,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.waitForTimeout(500);
     const wtext = await page.innerText('#sc-pane');
     ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /이번 주 무료 신청/.test(wtext) && /팀 지원\s*매주 2번\s*0번 남음/.test(wtext.replace(/\n+/g, ' ')), '잔액과 이번 주 무료 횟수(종류마다 · 남은 횟수)가 보인다', wtext.slice(0, 300));
+    eq(await page.$$eval('#sc-pane .sc-free .sc-pips', (els) => els.map((e) => e.querySelectorAll('i.on').length + '/' + e.querySelectorAll('i').length)), ['1/1', '1/1', '0/2', '1/1'], '… 무료 횟수가 점으로도 보인다(남은 만큼만 진하게)');
     ok(/학교 확인 완료/.test(wtext) && /\+30/.test(wtext), '토큰 받는 방법과 최근 내역이 보인다');
     ok(!/토큰 구매|원\b/.test(wtext) || !/pack/.test(wtext), '묶음이 꺼져 있으면 사는 단추가 없다');
     eq(await page.innerText('#sc-purse'), '토큰 30', '머리줄에 토큰 수가 보인다');

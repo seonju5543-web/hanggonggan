@@ -58,7 +58,7 @@ function cmRender(pane) {
   const box = pane || $('#sc-pane');
   if (!box) return;
   if (cm.boards === null) {
-    box.innerHTML = '<div class="empty">불러오는 중</div>';
+    box.innerHTML = scSkel(4);
     cmLoadBoards().then(() => { if (sc.tab === 'board') cmRender(); });
     return;
   }
@@ -74,9 +74,11 @@ function cmRender(pane) {
       <button type="button" class="chip sc-chip-add" data-cm="board-new">+ 게시판 만들기</button>
     </div>
     ${mineWaiting.map((x) => `<div class="sc-note"><span>「${esc(x.name)}」 ${x.status === 'pending' ? '게시판은 운영자 승인을 기다리고 있어요' : '게시판 신청이 받아들여지지 않았어요' + (x.reject_reason ? ' — ' + esc(x.reject_reason) : '')}</span></div>`).join('')}
-    ${b && b.description ? `<p class="sc-lead">${esc(b.description)}${b.school_only ? ' · 우리 학교만' : ''}</p>` : ''}
-    ${b || cm.pick === 'ref' ? `<button class="btn btn-primary sc-wide" data-cm="compose">${b && b.review ? '합격 후기 쓰기' : '글쓰기'}</button>` : ''}
-    <div id="cm-list"><div class="empty">불러오는 중</div></div>`;
+    ${b || cm.pick === 'ref' ? `<div class="sc-bar">
+      <span class="sc-bar-free">${b && b.description ? esc(b.description) + (b.school_only ? ' · 우리 학교만' : '') : ''}</span>
+      <button class="btn btn-primary" data-cm="compose">${b && b.review ? '후기 쓰기' : '글쓰기'}</button>
+    </div>` : ''}
+    <div id="cm-list">${scSkel(4)}</div>`;
   cmLoadPosts().then((posts) => {
     const el = document.getElementById('cm-list');
     if (!el || sc.tab !== 'board') return;
@@ -160,10 +162,22 @@ async function cmCommentSend() {
   if (!res.ok) { scFail(res); return; }
   cmOpenPost(p.id);
 }
+/* 추천 — 누른 자리에서 바로 바뀐다(먼저 화면을 바꾸고 서버 답이 틀리면 되돌린다). 전에는 시트를 통째로 다시 받아 그려 화면이 한 번 깜박였다 */
 async function cmVote(id) {
+  const btn = document.querySelector(`#detail-sheet [data-cm="vote"][data-id="${Number(id)}"]`);
+  const p = cm.post && String(cm.post.id) === String(id) ? cm.post : null;
+  const was = p ? { liked: !!p.liked, n: Number(p.like_count) || 0 } : null;
+  const paint = (liked, n) => {
+    if (p) { p.liked = liked; p.like_count = n; }
+    if (btn) { btn.classList.toggle('active', liked); btn.setAttribute('aria-pressed', String(liked)); btn.textContent = `추천 ${n}`; scBump(btn, liked ? 'up' : 'down'); }
+  };
+  if (was) paint(!was.liked, Math.max(0, was.n + (was.liked ? -1 : 1)));
+  if (typeof haptic === 'function') haptic(10);
   const res = await scRpc('post_vote', { p_id: Number(id) });
-  if (!res.ok) { scFail(res); return; }
-  cmOpenPost(id);
+  if (!res.ok) { if (was) paint(was.liked, was.n); scFail(res); return; }
+  if (typeof res.json === 'number' && p) paint(p.liked, res.json);
+  else if (typeof res.json === 'boolean' && p && was && res.json !== p.liked) paint(res.json, Math.max(0, was.n + (res.json ? 1 : 0) - (was.liked ? 1 : 0)));   // 서버가 말한 상태가 다르면 그쪽이 맞다
+  cm.posts = null;   // 목록의 추천 수는 다음에 열 때 새로 받는다
 }
 async function cmSave(id) {
   const res = await scRpc('bookmark_toggle', { p_post: Number(id) });
@@ -304,7 +318,7 @@ async function cmBoardSend() {
 async function cmAttach(wrap, ref) {
   const sec = document.createElement('section');
   sec.className = 'sc-attach-sec';
-  sec.innerHTML = `<h4 class="sc-h">이야기</h4><div class="sc-attach-list"><div class="empty">불러오는 중</div></div>`;
+  sec.innerHTML = `<h4 class="sc-h">이야기</h4><div class="sc-attach-list">${scSkel(2)}</div>`;
   wrap.appendChild(sec);
   const res = await scList('cm_posts_v', `status=eq.open&ref_kind=eq.${encodeURIComponent(ref.kind)}&ref_id=eq.${encodeURIComponent(ref.id)}&select=id,title,comment_count,nickname,created_at&order=id.desc&limit=3`);
   if (!sec.isConnected) return;
