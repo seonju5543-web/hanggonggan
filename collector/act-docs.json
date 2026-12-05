@@ -36,22 +36,6 @@
   "at": "2026-11-24",
   "tries": 2
  },
- "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2546&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
-  "at": "2026-11-24",
-  "tries": 2
- },
- "https://dep.hufs.ac.kr/bbs/student/2436/271858/artclView.do": {
-  "at": "2026-11-24",
-  "tries": 2
- },
- "https://dep.hufs.ac.kr/bbs/student/2436/271857/artclView.do": {
-  "at": "2026-11-24",
-  "tries": 2
- },
- "https://dep.hufs.ac.kr/bbs/student/2436/271854/artclView.do": {
-  "at": "2026-11-24",
-  "tries": 2
- },
  "https://youth.chungnam.go.kr/web/main/customSupp/M030-02/view?bizId=A20260309CT000000000003021": {
   "at": "2026-11-25",
   "tries": 2
@@ -277,8 +261,8 @@
   "tries": 1
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275054/artclView.do": {
-  "at": "2026-12-04",
-  "tries": 3
+  "at": "2026-12-05",
+  "tries": 4
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53784&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-03",
@@ -329,8 +313,8 @@
   "tries": 1
  },
  "https://dep.hufs.ac.kr/bbs/student/2431/275530/artclView.do": {
-  "at": "2026-12-04",
-  "tries": 2
+  "at": "2026-12-05",
+  "tries": 3
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53788&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-04",
@@ -345,8 +329,8 @@
   "tries": 1
  },
  "https://www.konkuk.ac.kr/bbs/konkuk/235/1213872/artclView.do": {
-  "at": "2026-12-04",
-  "tries": 2
+  "at": "2026-12-05",
+  "tries": 3
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53796&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-04",
