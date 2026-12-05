@@ -63,8 +63,7 @@
 
 ## 🔴 커뮤니티 · 팀 모집 · 과팅 · 토큰 (2026-11-28 지시 · 설계 `docs/designs/social.md`)
 
-- **꺼진 채다** — `social-config.js` 의 `endpoint` 가 비면 아무것도 없다. 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 켜는 날 약관도 같이.
-- 관문 「커뮤니티」 · `verify-social-sql.mjs` · `verify-social-server.mjs` · `verify-social.js` · `verify-admin-social.js`.
+- **꺼진 채다**(`social-config.js` `endpoint` 빈칸) · 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 켜는 날 약관도 같이 · 관문 「커뮤니티」·`verify-social-sql.mjs`·`verify-social.js`.
 
 ## 관리자 업무 = 노션 백로그 (정본은 노션 하나)
 
