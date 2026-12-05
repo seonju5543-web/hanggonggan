@@ -1,8 +1,17 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-05",
- "count": 1589,
+ "count": 1590,
  "items": [
+  {
+   "title": "[교외-12/12]2026학년도 하반기 서울 사랑의열매 바로바로론 사랑나눔장학생 모집 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?article.offset=10#n-%5B%EA%B5%90%EC%99%B8-12%2F12%5D2026%ED%95%99%EB%85%84%EB%8F%84%20%ED%95%98%EB%B0%98%EA%B8%B0%20%EC%84%9C%EC%9A%B8%20%EC%82%AC%EB%9E%91%EC%9D%98%EC%97%B4%EB%A7%A4%20%EB%B0%94%EB%A1%9C%EB%B0%94%EB%A1%9C%EB%A1%A0%20%EC%82%AC%EB%9E%91%EB%82%98",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-05"
+  },
   {
    "title": "(글로벌_국가근로 추가) 2026학년도 2학기(동계방학) 국가근로 장학생 모집 안내(교내/",
    "url": "https://dep.hufs.ac.kr/bbs/student/2431/275676/artclView.do",
