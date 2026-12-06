@@ -1,19 +1,14 @@
-## 📄 신청서 원본 → PDF 리포트 (2026-12-05)
+## 📄 신청서 원본 → PDF 리포트 (2026-12-06)
 
 공고 첨부의 신청서 원본(HWP·HWPX·DOC·DOCX·PDF)을 글자 하나 안 바꾸고 PDF 로 바꿔 `data/forms-pdf/` 에 둡니다(마감 전 공고만 · 마감 뒤 지움).
 🔴 양식을 만들어 내지 않습니다 — 못 바꾼 것은 아래에 이유와 함께 남깁니다.
 
-대상 공고 46건 · 파일 69개 — 이번에 바꿈 15 · 이미 있어 건너뜀 49 · 못 바꿈 0 · 원본을 아직 못 받음 0 · 마감 지나 지움 8건
+대상 공고 43건 · 파일 66개 — 이번에 바꿈 0 · 이미 있어 건너뜀 61 · 못 바꿈 0 · 원본을 아직 못 받음 0 · 마감 지나 지움 3건
 
-### 마감이 지나 지운 공고 — 8건
-- auto-skor478126731artclviewdo
-- act-0gx79pb
-- act-0r96zru
-- auto-ent2431272166artclviewdo
-- auto-2570viewdocurrentpageno1
-- auto-2582viewdocurrentpageno1
-- act-0empyzd
-- auto-krbbskr846315artclviewdo
+### 마감이 지나 지운 공고 — 3건
+- act-1354f33
+- act-0slj2js
+- act-0wtzr8a
 
 ### 최종 검토가 내린 사본 — 5개 (다시 만들지 않는다 · 원본이나 글꼴 표가 바뀌면 다시 만든다 · 그때까지 앱에는 원본 파일만)
 - auto-tegory1moddocumentuid431 · 3-2-2027학년도-1학기-장학선정신청서.doc

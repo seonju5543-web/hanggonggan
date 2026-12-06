@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-06",
  "items": {
   "auto-sknou51815772artclviewdo": [
    {
@@ -1043,48 +1043,6 @@
     "at": "2026-12-03"
    }
   ],
-  "act-0wtzr8a": [
-   {
-    "file": "act-0wtzr8a/1-붙임._2026학년도_대학생_재능봉사_동계_캠프_대학생_멘토_모집_공고문.pdf",
-    "name": "붙임. 2026학년도 대학생 재능봉사 동계 캠프 대학생 멘토 모집 공고문.pdf",
-    "pages": 3,
-    "bytes": 263168,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "c6f2cf7ba1c8d4ce",
-    "at": "2026-12-03"
-   }
-  ],
-  "act-1354f33": [
-   {
-    "file": "act-1354f33/1-_붙임2_수기공모전_관련_유의사항.pdf",
-    "name": "[붙임2] 수기공모전 관련 유의사항.pdf",
-    "pages": 0,
-    "bytes": 80687,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "2ee5861d0cffbe5b",
-    "at": "2026-12-03"
-   }
-  ],
-  "act-0slj2js": [
-   {
-    "file": "act-0slj2js/1-2._제29기_예비언론인캠프_프로그램_및_강사약력_최종_.pdf",
-    "name": "2. 제29기 예비언론인캠프 프로그램 및 강사약력(최종).pdf",
-    "pages": 2,
-    "bytes": 101494,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "0569e30e5089d974",
-    "at": "2026-12-03"
-   }
-  ],
   "kosaf-2000477008": [
    {
     "file": "kosaf-2000477008/1-27년도_MIU장학생_선발계획.pdf",
@@ -1292,8 +1250,9 @@
     "fonts": "ko-nanum-1",
     "kept": 1,
     "mk": 4,
+    "ai": "mixed|[서식1-1]",
     "srcHash": "30c51f1f5309241a",
-    "at": "2026-12-05"
+    "at": "2026-12-06"
    },
    {
     "file": "act-0vb1r3t/2-고신역사기념관_방문_소감문_영상_공모전_공고문.pdf",
@@ -1545,22 +1504,22 @@
  },
  "tried": {
   "auto-tegory1moddocumentuid432|★-2027학년도-1학기-해외수학장학생-신청안내.hwp": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "HTTP 500",
    "mk": 4
   },
   "auto-tegory1moddocumentuid431|1.-2027학년도-1학기-학부생-교내장학금-신청-안내.hwp": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "HTTP 500",
    "mk": 4
   },
   "auto-tegory1moddocumentuid431|2.-2027학년도-1학기-대학원생-교내장학금-신청-안내.hwp": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "HTTP 500",
    "mk": 4
   },
   "auto-oardid323654menuno200318|임대차계약 사실 확인서.hwp": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "글자 빠짐(65%)",
    "mk": 4
   },
@@ -1575,12 +1534,12 @@
    "mk": 4
   },
   "kosaf-2000189006|2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "변환기가 못 읽음(hwpx) · 종료 134 · 변환기 말: warning for callers in this module WARNING: Restricted methods will be blocked in a future release unless native access is enabled Unspecified Application Error",
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
@@ -1605,17 +1564,17 @@
    "mk": 4
   },
   "act-0kzq27b|참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
   "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
   "act-0dtydwi|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
-   "at": "2026-12-03",
+   "at": "2026-12-06",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
