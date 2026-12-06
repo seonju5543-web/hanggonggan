@@ -80,12 +80,12 @@ function gtRender(pane) {
   const box = pane || $('#sc-pane');
   if (!box) return;
   if (!scVerified()) {
-    box.innerHTML = '<div class="sc-card"><p class="sc-card-title">학교를 확인한 학생만 과팅을 볼 수 있어요</p><button class="btn btn-primary sc-wide" data-sc="verify">학교 확인</button></div>';
+    box.innerHTML = '<div class="sc-card"><p class="sc-card-title">학교를 확인해야 볼 수 있어요</p><button class="btn btn-primary sc-wide" data-sc="verify">학교 확인</button></div>';
     return;
   }
   if (!sc.me.adult) {
     box.innerHTML = `<div class="sc-card"><p class="sc-card-title">성인 확인이 필요해요</p>
-      <p class="sc-lead">과팅은 휴대폰 본인확인으로 성인임을 확인한 학생끼리만 써요.</p>
+      <p class="sc-lead">휴대폰 본인확인을 마친 성인만 써요.</p>
       <button class="btn btn-primary sc-wide" data-sc="adult">성인 확인</button></div>`;
     return;
   }
@@ -109,12 +109,12 @@ function gtRender(pane) {
 /* ---------------- 과팅 프로필 ---------------- */
 function gtProfileHtml() {
   const g = gt.me || {};
-  const photoNote = { pending: '사진을 확인하고 있어요. 확인 전에는 다른 학생에게 보이지 않아요.', approved: '확인된 사진이에요.', rejected: '사진이 확인되지 않았어요. 다른 사진을 올려 주세요.' }[g.photo_status] || '';
+  const photoNote = { pending: '사진 확인 중이에요. 확인 전에는 다른 학생에게 안 보여요.', approved: '확인된 사진이에요.', rejected: '사진이 거절됐어요. 다른 사진을 올려 주세요.' }[g.photo_status] || '';
   return `
     <div class="sc-form">
       <p class="sc-card-title">과팅 프로필</p>
-      <p class="sc-lead">닉네임·학교·학과·학번은 글에 보여요. 소개와 사진은 함께 앉게 된 사람과, 프로필 보기에 토큰을 쓴 사람에게만 보여요.</p>
-      <div class="field"><span class="field-label">성별${g.gender ? '' : ' (한 번 정하면 바꿀 수 없어요)'}</span>
+      <p class="sc-lead">닉네임·학교·학과·학번은 글에 보여요. 소개·사진은 함께 앉게 된 사람과 프로필 보기에 토큰을 쓴 사람만 봐요.</p>
+      <div class="field"><span class="field-label">성별${g.gender ? '' : ' (정하면 바꿀 수 없어요)'}</span>
         ${g.gender ? `<p class="sc-body">${esc(g.gender)}</p>` : scChips('gt-gender', [['남', '남'], ['여', '여']], '')}</div>
       <label class="field"><span class="field-label">학번 (두 자리)</span>
         <input type="text" id="gt-year" inputmode="numeric" maxlength="2" value="${g.class_year != null ? esc(g.class_year) : ''}" placeholder="예: 24" /></label>
@@ -126,7 +126,7 @@ function gtProfileHtml() {
       <div class="field"><span class="field-label">사진 (선택)</span>
         ${g.photo_path ? `<img class="sc-photo" data-sc-photo="${esc(g.photo_path)}" alt="내 사진" hidden />` : ''}
         <input type="file" id="gt-photo" accept="image/*" />
-        <span class="field-hint">${esc(photoNote || '본인 얼굴이 나온 사진만 올려 주세요. 운영자가 확인한 뒤에 보여요.')}</span>
+        <span class="field-hint">${esc(photoNote || '본인 얼굴 사진만 올려 주세요. 운영자 확인 뒤에 보여요.')}</span>
         ${g.photo_path ? '<label class="sc-check"><input type="checkbox" id="gt-photo-del" /> 사진 내리기</label>' : ''}</div>
       <p class="auth-err" id="gt-perr" hidden></p>
       <button class="btn btn-primary btn-lg" data-gt="profile-save">${gt.me ? '저장' : '저장하고 시작'}</button>
@@ -160,7 +160,7 @@ async function gtProfileSave() {
 
 /* ---------------- 글 목록 ---------------- */
 function gtPostHtml(p) {
-  const mine = p.mine ? '<span class="sc-tag ok">내 글</span>' : p.my_status === 'joined' ? '<span class="sc-tag ok">앉아 있어요</span>'
+  const mine = p.mine ? '<span class="sc-tag ok">내 글</span>' : p.my_status === 'joined' ? '<span class="sc-tag ok">참가 중</span>'
     : p.my_status === 'applied' ? '<span class="sc-tag">신청함</span>' : p.my_status === 'invited' ? '<span class="sc-tag best">초대받음</span>' : '';
   /* 자리는 점으로(●●● ○○○) — 글자 「주선 팀 3/3 · 상대 팀 0/3」은 읽어야 알았다. 낭독기에는 글로 읽힌다 */
   return `
@@ -187,9 +187,8 @@ async function gtDrawPosts() {
       <span class="sc-bar-free">이번 주 무료 참가 ${scPips((scKind('gating_join') || {}).weekly_free, scFreeLeft('gating_join'), `이번 주 무료 참가 신청 ${scFreeLeft('gating_join')}번 남음`)}<small>${scFreeLeft('gating_join')}번 남음</small></span>
       <button class="btn btn-primary" data-gt="compose">글 열기</button>
     </div>
-    ${scHow('참가 값은 어떻게 되나요', '참가 값은 글마다 주선자가 정해요. 신청하면 그 값을 맡겨 두고, 양쪽 자리가 다 차서 성사되면 쓰이고 그 전에 닫히면 돌아와요. 이번 주 무료 횟수가 남아 있으면 토큰 대신 그것부터 써요.')}
     ${gt.err.posts ? scLoadFail(gt.err.posts) : posts.length ? posts.map(gtPostHtml).join('')
-      : '<div class="empty">아직 열린 글이 없어요<span class="empty-sub">먼저 글을 열고 친구를 초대해 팀을 채워 보세요</span><button type="button" class="btn btn-outline btn-empty" data-gt="compose">글 열기</button></div>'}`;
+      : '<div class="empty">아직 열린 글이 없어요<button type="button" class="btn btn-outline btn-empty" data-gt="compose">글 열기</button></div>'}`;
 }
 
 /* ---------------- 글 하나 — 자리 ---------------- */
@@ -229,7 +228,7 @@ function gtPostSheetHtml(p, seats) {
   const side = (key, label) => {
     const list = seats.filter((s) => s.side === key);
     const joined = key === 'host' ? p.host_joined : p.guest_joined;
-    return `<h4 class="sc-h">${label} ${joined}/${p.size}</h4>${list.length ? list.map(seatHtml).join('') : '<div class="empty">아직 앉은 사람이 없어요</div>'}`;
+    return `<h4 class="sc-h">${label} ${joined}/${p.size}</h4>${list.length ? list.map(seatHtml).join('') : ''}`;
   };
   const seated = p.my_status === 'joined';
   const canGuest = p.status === 'open' && !p.my_status && p.guest_joined < p.size;
@@ -251,7 +250,7 @@ function gtPostSheetHtml(p, seats) {
       <div class="field"><span class="field-label">같은 팀 친구 초대 (닉네임)</span>
         <div class="sc-room-input"><input type="text" id="gt-inv" maxlength="10" autocomplete="off" />
           <button type="button" class="btn btn-outline" data-gt="invite" data-id="${p.id}">초대</button></div>
-        <span class="field-hint">친구도 학교 확인·성인 확인·과팅 프로필을 마쳐야 해요. 초대에는 값이 들지 않아요.</span></div>` : ''}
+        <span class="field-hint">친구도 학교·성인 확인과 과팅 프로필이 필요해요. 초대에는 값이 들지 않아요.</span></div>` : ''}
     ${p.mine && p.status === 'open' ? `<button class="btn btn-outline sc-wide" data-gt="close" data-id="${p.id}">글 닫기 (맡긴 값이 모두 돌아와요)</button>` : ''}`;
 }
 /* 글을 연다 — 누르자마자 시트가 뜨고(뼈대) 받아 오는 대로 채운다(F3) */
@@ -286,7 +285,7 @@ function gtApplyOpen(id, sideKey) {
     <h3 class="sheet-title">${sideKey === 'host' ? '같은 팀으로 합류 신청' : '상대 팀으로 신청'}</h3>
     ${p ? `<p class="sc-post-ref">${esc(p.school)}${p.dept ? ' ' + esc(p.dept) : ''} · ${GT_MODE[p.mode] || ''} ${p.size}:${p.size}</p>` : ''}
     <p class="sc-cost">${esc(scCostLine('gating_join', p ? p.price : null))}</p>
-    <p class="sc-lead">주선자가 받아 주면 앉아요. 성사 전에 글이 닫히거나 자리를 물리면 맡긴 것이 돌아와요.</p>
+    <p class="sc-lead">주선자가 받아 주면 앉아요. 맡긴 것은 성사되면 쓰이고, 성사되지 않으면 돌아와요.</p>
     <p class="auth-err" id="gt-aerr" hidden></p>
     <button class="btn btn-primary btn-lg" data-gt="apply-send" data-id="${esc(id)}" data-side="${esc(sideKey)}">${esc(scCommitLabel('gating_join', p ? p.price : null, '신청'))}</button>
     <button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>`);
@@ -296,7 +295,7 @@ async function gtApplySend(id, sideKey) {
   const was = scSnap();
   const res = await scRpc('gating_apply', { p_post: Number(id), p_side: sideKey });
   if (!res.ok) { if (/no_tokens|not_verified|need_adult/.test(scErrCode(res))) { closeSheet(); scFail(res); } else scErrShow('gt-aerr', scErrText(res)); return; }
-  toast('신청했어요' + (await scSpentNote(was, '맡겼어요') || ' · 주선자가 받아 주면 앉아요'));
+  toast('신청했어요' + await scSpentNote(was, '맡겼어요'));
   gt.posts = null;
   sc.back = null;
   gtOpenPost(id);
@@ -306,8 +305,8 @@ async function gtApplySend(id, sideKey) {
 function gtOpenCostLine() {
   const p = scDefaultPrice('gating_open');
   if (!p) return '글을 여는 데는 값이 들지 않아요.';
-  if (scFreeLeft('gating_open') > 0) return `글을 여는 값은 토큰 ${p}개예요. 이번 주 무료 ${scFreeLeft('gating_open')}번이 남아 그것부터 써요.`;
-  return `글을 여는 값은 토큰 ${p}개예요. 글을 열면 맡겨 둬요(지금 ${scTokens()}개).`;
+  if (scFreeLeft('gating_open') > 0) return `글을 열면 토큰 ${p}개 대신 이번 주 무료 1번을 써요(지금 ${scFreeLeft('gating_open')}번 남음).`;
+  return `글을 열면 토큰 ${p}개를 맡겨요(지금 ${scTokens()}개).`;
 }
 function gtCompose() {
   scSheet(`
@@ -319,9 +318,9 @@ function gtCompose() {
     <div class="field"><span class="field-label">언제가 좋나요</span>${scChips('gt-when', GT_WHEN, 'any')}</div>
     <label class="field"><span class="field-label">어디서 (선택 · 20자)</span><input type="text" id="gt-area" maxlength="20" placeholder="예: 홍대 · 신촌" data-keep="gt:new:area" value="${esc(scDraft('gt:new:area'))}" /></label>
     <label class="field"><span class="field-label">한마디</span><textarea id="gt-body-in" rows="4" maxlength="300" data-keep="gt:new:body">${esc(scDraft('gt:new:body'))}</textarea>
-      <span class="field-hint">연락처·링크는 적을 수 없어요. 연락은 성사된 뒤 대화방에서 나눠요.</span></label>
-    <div class="field"><span class="field-label">참가 값 (내가 정해요)</span>${scPriceChips('gt-price', 'gating_join')}
-      <span class="field-hint">자리를 신청하는 사람이 맡기는 토큰이에요. 성사되면 쓰이고(나에게 오지는 않아요), 그 전에 닫히면 돌아가요.</span></div>
+      <span class="field-hint">연락처·링크는 적을 수 없어요.</span></label>
+    <div class="field"><span class="field-label">참가 값</span>${scPriceChips('gt-price', 'gating_join')}
+      <span class="field-hint">신청자가 맡기는 토큰이에요. 성사되면 쓰이고(나에게 안 와요), 그 전에 닫히면 돌아가요.</span></div>
     <label class="sc-check"><input type="checkbox" id="gt-mates" /> 우리 팀 빈자리도 신청받기 (같은 학교 · 같은 성별)</label>
     <p class="auth-err" id="gt-cerr" hidden></p>
     <button class="btn btn-primary btn-lg" data-gt="post-send">글 열기</button>`);
@@ -334,7 +333,7 @@ async function gtPostSend() {
     p_open_mates: !!(mates && mates.checked), p_when: scPicked('gt-when') || 'any', p_area: scVal('gt-area'), p_body: body, p_price: Number(scPicked('gt-price') || 0) });
   if (!res.ok) { if (/no_tokens/.test(scErrCode(res))) { closeSheet(); scFail(res); } else scErrShow('gt-cerr', scErrText(res)); return; }
   scDraftClear('gt:new:');
-  toast('글을 열었어요 · 친구를 초대해 팀을 채워 보세요');
+  toast('글을 열었어요');
   scLoadWallet();
   gt.posts = null;
   if (res.json) gtOpenPost(res.json); else closeSheet();
@@ -348,7 +347,7 @@ async function gtSeatCall(fn, args, doneText) {
   const note = await scSpentNote(was);
   gt.posts = null;
   sc.rooms = null;
-  if (typeof res.json === 'number' && /answer/.test(fn)) { toast('성사됐어요 · 대화방이 열렸어요'); if (sc.tab === 'gating') gtRender(); scOpenRoom(res.json); return; }
+  if (typeof res.json === 'number' && /answer/.test(fn)) { toast('성사됐어요'); if (sc.tab === 'gating') gtRender(); scOpenRoom(res.json); return; }
   if (doneText || note) toast((doneText || '프로필을 열었어요') + (doneText && / · /.test(doneText) ? '' : note));
   await gtRefreshPost();
   if (sc.tab === 'gating') gtRender();
@@ -364,7 +363,7 @@ async function gtDrawMatch() {
   const matched = reqs.filter((r) => r.status === 'matched' && r.room_id);
   const extra = scPrice('match.extra');
   el.innerHTML = `
-    <p class="sc-lead">조건이 맞는 다른 팀과 매주 화·금 밤 9시에 한 번 짝을 맺어요. 짝이 맺어지면 팀 대표끼리 대화방이 열려요.
+    <p class="sc-lead">조건이 맞는 팀과 짝을 맺어요. 팀 대표끼리 대화방이 열려요.
       <span class="sc-next-drop">다음 공개: ${esc(gtNextDropLabel())}</span></p>
     ${matched.map((r) => `<div class="sc-card"><p class="sc-card-title">짝이 맺어졌어요</p>
       <button class="btn btn-primary sc-wide" data-sc="room" data-room="${r.room_id}">대화방 열기</button></div>`).join('')}
@@ -375,7 +374,7 @@ async function gtDrawMatch() {
         <div class="field"><span class="field-label">우리 팀 인원</span>${scChips('gt-rhc', GT_SIZES.map((n) => [n, `${n}명`]), 3)}</div>
         <div class="field"><span class="field-label">상대 학교</span>${scChips('gt-rws', [['any', '학교 무관'], ['same', '같은 학교만']], 'any')}</div>
         <div class="field"><span class="field-label">언제가 좋나요</span>${scChips('gt-rwhen', GT_WHEN, 'any')}</div>
-        ${reqs.length && extra ? `<p class="sc-lead">이레 안에 다시 신청하면 토큰 ${extra}개를 써요.</p>` : ''}
+        ${reqs.length && extra ? `<p class="sc-lead">7일 안에 다시 신청하면 토큰 ${extra}개를 써요.</p>` : ''}
         <button class="btn btn-primary btn-lg" data-gt="req-send">짝 찾기 신청</button>
       </div>`}`;
 }
@@ -405,7 +404,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     })); }
     else if (k === 'req-send') scRun(b, () => scRpc('gating_request_create', { p_headcount: Number(scPicked('gt-rhc') || 3), p_want_school: scPicked('gt-rws') || 'any', p_when: scPicked('gt-rwhen') || 'any' }).then((res) => {
       if (!res.ok) { scFail(res); return; }
-      toast('신청했어요 · 짝이 맺어지면 대화 탭에 방이 열려요'); scLoadWallet(); gtRender();
+      toast('신청했어요'); scLoadWallet(); gtRender();
     }), '신청하는 중…');
     else if (k === 'req-cancel') { if (scArm(b, '한 번 더 누르면 취소해요')) scRun(b, () => scRpc('gating_request_cancel', { p_id: Number(b.dataset.id) }).then((res) => {
       if (!res.ok) { toast(scErrText(res)); return; }

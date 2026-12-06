@@ -7,11 +7,11 @@
    보는 것
      [1] 꺼져 있으면(저장소 그대로) 탭 다섯 칸 그대로 · 커뮤니티 요청 0건
      [2] 켜져 있어도 화면을 열기 전에는 요청 0건 · 로그인 전에는 문턱만
-     [3] 학교 확인(메일) → 닉네임 — 보내는 칸이 정해진 것뿐
+     [3] 학교 확인(메일) → 닉네임 — 보내는 칸이 정해진 것뿐 · 저장하지 않는 것·가릴 것을 말한다
      [4] 게시판 — 글쓰기가 닉네임·학교를 보내지 않는다 · 남이 쓴 글자의 태그가 요소가 되지 않는다
      [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄
      [6] 과팅 — 문턱(성인 확인) · 글 · 자리
-     [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다
+     [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다 · 과팅 방의 안전 세 줄 · 신고 시트
      [8] 지갑 — 티켓 · 사진은 다시 그려 내 폴더로만
      [9] 「신청 준비」 앞의 문 — 토큰을 쓴 뒤에 이어진다
      [10] 🔴 어떤 요청에도 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다
@@ -75,7 +75,8 @@ const VIEWS = {
   team_post_counts_v: () => [{ activity_id: 'act-1', posts: 2 }],
   team_cards_v: () => [],
   team_offers_v: () => [],
-  rooms_v: () => [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: 1, closed_at: null }],
+  rooms_v: () => [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: 1, closed_at: null },
+    { id: 42, kind: 'gating', ref_id: 61, title: '3:3 학팅', people: 6, last_body: null, last_at: null, last_mine: false, unread: 0, closed_at: null }],   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다
   room_members_v: () => [{ no: 1, nickname: '나래', school: '한국대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
   /* 진짜 서버처럼 '이 번호보다 뒤의 말'만 준다 — 내가 보낸 말도 다음 확인 때 진짜 번호로 돌아온다(보낸 말이 두 번 보이던 결함을 잡는 자리) */
   room_messages_v: (q) => {
@@ -263,10 +264,20 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.click('.nav-item[data-nav="community"]');
     await page.waitForTimeout(700);
     ok(rpcs('member_me').length === 1 && rpcs('wallet_me').length >= 1, '화면을 열면 내 확인 상태와 지갑을 한 번 묻는다', [rpcs('member_me').length, rpcs('wallet_me').length]);
-    ok(/학교를 확인하면 글을 쓰고 팀에 지원할 수 있어요/.test(await page.innerText('#community-body')), '확인 전에는 안내 줄과 「학교 확인」 단추가 보인다');
+    ok(/글쓰기·팀 지원은 학교 확인 뒤에 돼요/.test(await page.innerText('#community-body')), '확인 전에는 안내 줄과 「학교 확인」 단추가 보인다');
     await page.click('[data-sc="verify"]');
     await page.waitForTimeout(300);
     await shot(page, 'verify');
+    /* 말을 줄이는 회차가 지우면 안 되는 말 — 무엇을 저장하지 않고 무엇을 지우는가(개인정보 · 2026-12-06 말 다듬기 리뷰) */
+    ok(/이메일 주소는 저장하지 않아요/.test(await sheetText(page)), '🔴 학교 메일 확인 시트가 이메일 주소를 저장하지 않는다고 말한다');
+    await page.click('#sc-vmode .chip[data-v="doc"]');
+    await page.waitForTimeout(300);
+    {
+      const t = await sheetText(page);
+      ok(/주민등록번호·학번은 가리고/.test(t) && /사진은 바로 지워요/.test(t), '🔴 학생증·재학증명서로 바꾸면 주민등록번호·학번을 가리라는 말과 사진을 바로 지운다는 말이 있다', t);
+    }
+    await page.click('#sc-vmode .chip[data-v="mail"]');
+    await page.waitForTimeout(300);
     await page.fill('#sc-email', 'Me@Hufs.ac.kr');
     await page.click('[data-sc="mail-send"]');
     await page.waitForTimeout(400);
@@ -364,13 +375,23 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await tab(page, '팀 모집');
     ok(/디자이너 구해요/.test(await page.innerText('#tm-body')) && await page.evaluate(() => document.querySelectorAll('#tm-body img').length === 0), '모집 글이 보인다 · 태그는 글자로');
     ok(/표본 공모전/.test(await page.innerText('#tm-body')), '붙은 공고 이름이 함께 보인다');
+    /* 「n명 찾는 중」은 열린 글에만 — 일찍 마감한 글에 「2명 찾는 중」과 「마감」이 같이 뜨던 어긋남(2026-12-06 말 다듬기 리뷰) */
+    eq(await page.evaluate(() => {
+      const txt = (p) => {
+        const d = document.createElement('div');
+        d.innerHTML = tmPostHtml(Object.assign({ id: 9, title: '모집', body: '본문', nickname: '나래', school: '한국대학교', created_at: new Date().toISOString(), roles: [], price: 0, mine: false }, p));
+        return d.textContent.replace(/\s+/g, ' ');
+      };
+      const closed = txt({ status: 'closed', need: 3, joined: 1 }), open = txt({ status: 'open', need: 3, joined: 1 });
+      return [/찾는 중/.test(closed), /마감/.test(closed), /2명 찾는 중/.test(open), /마감/.test(open)];
+    }), [false, true, true, false], '🔴 「n명 찾는 중」은 열린 글에만 보인다 — 일찍 마감한 글에는 「마감」 하나만');
     await page.click('[data-tm="apply"]');
     await page.waitForTimeout(300);
     eq(await page.$$eval('#tm-body .sc-item .sc-stub', (els) => els.map((e) => [e.getAttribute('aria-label'), e.querySelector('b').textContent])), [['지원 값 토큰 3', '3']],
       '🔴 모집 글마다 그 글의 지원 값(올린 사람이 정한 것)이 값 꼬리표로 보인다 — 눈에는 숫자, 낭독기에는 한 문장');
     ok(await page.evaluate(() => { const s = document.querySelector('#tm-body .sc-stub b'), m = document.querySelector('#tm-body .sc-post-meta'); return parseFloat(getComputedStyle(s).fontSize) > parseFloat(getComputedStyle(m).fontSize) * 1.5; }),
       '… 값이 줄글(회색 작은 글씨)보다 뚜렷이 크다 — 전에는 그 줄글 끝에 묻혀 있었다');
-    ok(/올린 사람이 정한 값은 토큰 3개예요\. 신청하면 맡겨 둬요\(지금 30개\)/.test(await sheetText(page)), '🔴 지원 시트가 그 글의 값과 내 잔액을 말한다(이번 주 무료를 다 쓴 학생 — 토큰을 맡긴다)');
+    ok(/토큰 3개를 맡겨요\(지금 30개\)/.test(await sheetText(page)), '🔴 지원 시트가 그 글의 값과 내 잔액을 말한다(이번 주 무료를 다 쓴 학생 — 토큰을 맡긴다)');
     eq(await page.$eval('[data-tm="apply-send"]', (b) => b.textContent.trim()), '토큰 3개 맡기고 지원', '🔴 보내는 단추가 무엇이 나가는지 말한다(여는 단추와 같은 「지원하기」가 아니다)');
     ok(await page.evaluate(() => /없음/.test(scStub('지원 값', 0)) && !/무료/.test(scStub('지원 값', 0))), '값이 0 인 글의 꼬리표도 「값 없음」이다(칩·안내와 같은 말 — 「무료」는 이번 주 무료 횟수에만 쓴다)');
     await page.fill('#tm-msg', '디자인 가능해요');
@@ -434,7 +455,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     const gsheet = await sheetText(page);
     ok(/프로필 더 보기 · 사진 있음 · 토큰 2/.test(gsheet) && !/영화/.test(gsheet), '🔴 값을 내기 전 자리에는 소개·사진이 없고 「프로필 더 보기」만 있다');
     ok(/상대 팀으로 신청/.test(gsheet) && !/같은 팀으로 합류/.test(gsheet), '같은 팀 자리를 안 연 글에는 「상대 팀으로 신청」만 있다');
-    ok((await page.$eval('#gt-body .sc-post .sc-stub', (e) => e.getAttribute('aria-label'))) === '참가 값 토큰 4' && /올린 사람이 정한 값은 토큰 4개예요\. 이번 주 무료 1번이 남아 그것부터 써요/.test(gsheet),
+    ok((await page.$eval('#gt-body .sc-post .sc-stub', (e) => e.getAttribute('aria-label'))) === '참가 값 토큰 4' && /토큰 4개 대신 이번 주 무료 1번을 써요\(지금 1번 남음\)/.test(gsheet),
       '🔴 과팅 글의 참가 값(주선자가 정한 것)이 목록과 시트에 보인다 · 이번 주 무료가 남았으면 그것부터 쓴다고 말한다');
     eq(await page.$$eval('#detail-sheet .sc-seat [data-sc="report"]', (b) => b.map((x) => [x.dataset.type, x.dataset.id])), [['photo', '7']], '🔴 자리의 「신고·차단」은 그 자리의 사람(프로필 번호)을 가리킨다 — 글 번호로 보내면 주선자가 신고됐다(리뷰 13번)');
     await shot(page, 'gating-sheet');
@@ -460,7 +481,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     /* 과팅 글 열기 — 참가 값을 주선자가 정한다 */
     await page.click('[data-gt="compose"]');
     await page.waitForTimeout(300);
-    ok(/글을 여는 값은 토큰 5개예요/.test(await sheetText(page)), '글을 여는 값은 서버 표의 것이라고 말한다');
+    ok(/글을 열면 토큰 5개 대신 이번 주 무료 1번을 써요\(지금 1번 남음\)/.test(await sheetText(page)), '글을 여는 값(서버 표의 것)과 이번 주 무료부터 쓴다는 것을 지원·신청 시트와 같은 꼴로 말한다');
     await page.fill('#gt-body-in', '3:3 과팅 해요');
     await page.click('#gt-price .chip[data-v="10"]');
     await page.click('[data-gt="post-send"]');
@@ -504,6 +525,22 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     const pollsClosed = received.filter((r) => r.path === '/rest/v1/room_messages_v').length;
     await page.waitForTimeout(5000);
     eq(received.filter((r) => r.path === '/rest/v1/room_messages_v').length, pollsClosed, '🔴 방을 닫으면 더 묻지 않는다');
+    /* 말을 줄이는 회차가 지우면 안 되는 말 — 만남 안전 · 신고(2026-12-06 말 다듬기 리뷰). 펼치기 전 글이라 textContent 로 잰다 */
+    await page.click('.sc-room-row[data-room="42"]');
+    await page.waitForTimeout(800);
+    {
+      const lines = await page.$$eval('#detail-sheet .sc-safety li', (li) => li.map((x) => x.textContent.trim()));
+      ok(lines.length === 3 && /사람 많은 곳/.test(lines[0]) && /친구 한 명에게 미리 알려요/.test(lines[1]) && /학교·성인 여부만 확인해요/.test(lines[2]) && /보증하지 않아요/.test(lines[2]),
+        '🔴 과팅 대화방에는 「만나기 전에 확인할 것」 세 줄이 있다(만날 곳 · 친구에게 알리기 · 앱이 확인하는 것의 끝)', lines);
+    }
+    await page.click('#sc-msgs [data-sc="report"]:visible');
+    await page.waitForTimeout(300);
+    {
+      const t = await sheetText(page);
+      ok(/세 명이 신고하면/.test(t) && /차단/.test(t), '🔴 신고 시트가 「세 명이 신고하면」 먼저 내려간다는 것과 차단 단추를 보인다', t);
+    }
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
 
     console.log('\n[8] 지갑');
     await tab(page, '지갑');

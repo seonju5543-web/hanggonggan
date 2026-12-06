@@ -39,7 +39,9 @@ const stripComments = (t) => t
 
 /* 화면 코드 — 🔴 chat.js 는 넣지 않는다 (위 지시) */
 const UI_FILES = ['index.html', 'app.js', 'app-account.js', 'app-activities.js', 'app-prep.js', 'app-events.js', 'app-mascot.js', 'app-live.js', 'app-sheet.js', 'app-my.js', 'app-applications.js', 'app-onboarding.js', 'campus-map.js', 'essay.js', 'notify.js', 'notify-rules.js',
-  'forms.js', 'form-plan.js', 'essay-ask.js', 'essay-submit-check.js', 'essay-quality.js'];
+  'forms.js', 'form-plan.js', 'essay-ask.js', 'essay-submit-check.js', 'essay-quality.js',
+  /* 커뮤니티(2026-12-06 · 해피토크 정리 리뷰 — 이 목록에 없어 「토큰을 드려요」 같은 1인칭이 관문을 지나갔다 · 새 화면 파일은 두 목록에: 여기와 no-unknown-scan) */
+  'social.js', 'social-community.js', 'social-team.js', 'social-gating.js', 'social-pay.js', 'social-pay.html'];
 
 /* ── ① 이모지 ───────────────────────────────────────────────────────────────
    ⚠️ `✓ ✕ □ △ ← ↑ ● ■ ※` 같은 것은 이모지가 아니라 **활자**다. 이 앱은 그것들을

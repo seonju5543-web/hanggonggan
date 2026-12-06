@@ -97,7 +97,7 @@ async function scWorker(path, body) {
 
 /* 서버가 말한 까닭(영문 낱말)을 학생이 읽을 말로. 🔴 서버 응답의 details 는 화면에 옮기지 않는다(운영 원칙 10). */
 const SC_ERR = [
-  [/login/, '로그인이 풀렸어요. 다시 로그인해 주세요'],
+  [/login/, '다시 로그인해 주세요'],
   [/not_verified/, '학교 확인을 먼저 마쳐 주세요'],
   [/reverify/, '학교 확인 기간이 지났어요. 다시 확인해 주세요'],
   [/need_nickname/, '닉네임을 먼저 정해 주세요'],
@@ -108,7 +108,7 @@ const SC_ERR = [
   [/bad_price/, '값을 다시 골라 주세요'],
   [/bad_nickname/, '닉네임은 2~10자의 한글·영문·숫자로 정해 주세요'],
   [/nickname_taken/, '이미 쓰는 닉네임이에요'],
-  [/not_school/, '학교 이메일(ac.kr)만 인증할 수 있어요'],
+  [/not_school/, '학교 메일(ac.kr)이 아니에요'],
   [/bad_email/, '이메일 주소를 다시 확인해 주세요'],
   [/wrong_code/, '번호가 맞지 않아요'],
   [/expired/, '기한이 지났어요. 다시 시도해 주세요'],
@@ -121,15 +121,15 @@ const SC_ERR = [
   [/doc_pending/, '확인을 기다리는 서류가 있어요'],
   [/claim_exists/, '이미 낸 인증이에요'],
   [/need_file/, '사진을 함께 올려 주세요'],
-  [/contact/, '연락처·링크는 여기에 적을 수 없어요. 대화방에서 나눠 주세요'],
+  [/contact/, '연락처·링크는 대화방에서만 적을 수 있어요'],
   [/board_pending/, '승인을 기다리는 게시판 신청이 있어요'],
   [/board_exists/, '같은 이름의 게시판이 이미 있어요'],
-  [/bad_name/, '게시판 이름은 2~20자로, 운영자·공지 같은 낱말 없이 정해 주세요'],
+  [/bad_name/, '이름은 2~20자, 운영자·공지 같은 낱말 없이 정해 주세요'],   // 서버(board_request)는 글자 수와 예약 낱말 둘 다에 이 까닭을 낸다
   [/board_closed/, '글을 쓸 수 없는 게시판이에요'],
   [/anon_off/, '이 게시판은 익명으로 쓸 수 없어요'],
-  [/need_badge/, '이 공고의 합격 인증을 받은 뒤에 후기를 쓸 수 있어요'],
+  [/need_badge/, '이 공고 합격 인증 뒤에 후기를 쓸 수 있어요'],
   [/review_exists/, '이 공고에는 이미 후기를 썼어요'],
-  [/bounty_off/, '이 게시판에서는 채택·현상금을 쓸 수 없어요'],
+  [/bounty_off/, '채택·현상금이 없는 게시판이에요'],
   [/has_comments/, '답이 달린 현상금 글은 지울 수 없어요'],
   [/accepted/, '채택된 답은 지울 수 없어요'],
   [/already_answered/, '이미 답한 것이에요'],
@@ -141,17 +141,17 @@ const SC_ERR = [
   [/blocked/, '차단한 사이라 할 수 없어요'],
   [/room_closed|not_member/, '닫힌 대화방이에요'],
   [/side_full/, '자리가 다 찼어요'],
-  [/side_gender/, '이 자리에는 앉을 수 없어요(팀 성별이 달라요)'],
+  [/side_gender/, '팀 성별이 달라 앉을 수 없어요'],
   [/side_school/, '같은 팀은 같은 학교여야 해요'],
   [/same_school/, '학팅은 다른 학교끼리 만나요'],
   [/same_dept/, '과팅은 다른 학과끼리 만나요'],
-  [/mates_closed/, '이 글은 같은 팀 자리를 열어 두지 않았어요'],
+  [/mates_closed/, '같은 팀 합류를 받지 않는 글이에요'],
   [/cannot_invite/, '이 닉네임은 초대할 수 없어요'],
   [/has_readers/, '읽은 사람이 있는 후기는 지울 수 없어요'],
   [/host_cannot_leave/, '주선자는 글을 닫아 주세요'],
   [/gender_fixed/, '성별은 바꿀 수 없어요'],
   [/bad_pack|no_price/, '지금은 살 수 없어요'],
-  [/invite_late/, '초대 적립은 학교 확인 뒤 14일 안에만 할 수 있어요'],
+  [/invite_late/, '학교 확인 뒤 14일이 지났어요'],
   [/invite_used/, '초대한 사람은 한 번만 적을 수 있어요'],
   [/not_found/, '찾지 못했어요'],
   [/rate:requests/, '이미 짝을 찾는 중인 요청이 있어요'],
@@ -232,8 +232,6 @@ function scSkel(n) {
   if (typeof skeletonRows !== 'function') return '<div class="empty">불러오는 중</div>';
   return skeletonRows(n || 3).replace('공고를 불러오는 중이에요', '불러오는 중이에요');   // 낭독기 글 — 여기는 공고가 아니라 글·대화다
 }
-/* 긴 설명은 접어 둔다 — 탭마다 맨 위에 회색 글 석 줄이 깔려 정작 글이 안 보였다 */
-function scHow(summary, text) { return `<details class="sc-how"><summary>${esc(summary)}</summary><p>${esc(text)}</p></details>`; }
 /* 숫자가 바뀐 자리를 한 번 톡 — 내가 한 일의 답으로만 쓴다(목록이 그려질 때마다 움직이지 않는다) */
 function scBump(el, dir) {
   if (!el || !el.classList) return;
@@ -246,12 +244,12 @@ function scBump(el, dir) {
 }
 /* 이 값을 낼 때 무엇이 나가는가 — 한 줄 */
 function scCostLine(kind, price) {
-  if (price == null) return '값은 글을 올린 사람이 정해요. 이번 주 무료 횟수가 남아 있으면 그것부터 써요.';
+  if (price == null) return '값은 올린 사람이 정해요. 이번 주 무료 횟수부터 써요.';
   const p = Number(price) || 0;
-  if (!p) return '값이 없는 글이에요. 맡기는 것 없이 신청해요.';
+  if (!p) return '값이 없어 맡기는 것이 없어요.';
   const left = scFreeLeft(kind);
-  if (left > 0) return `올린 사람이 정한 값은 토큰 ${p}개예요. 이번 주 무료 ${left}번이 남아 그것부터 써요.`;
-  return `올린 사람이 정한 값은 토큰 ${p}개예요. 신청하면 맡겨 둬요(지금 ${scTokens()}개).`;
+  if (left > 0) return `토큰 ${p}개 대신 이번 주 무료 1번을 써요(지금 ${left}번 남음).`;
+  return `토큰 ${p}개를 맡겨요(지금 ${scTokens()}개).`;
 }
 /* 보내는 단추가 **무엇이 나가는지** 말한다 — 여는 단추(「지원하기」)와 보내는 단추가 같은 글자면 어느 쪽에서 값이 나가는지 알 수 없었다(2026-12-05 디자인 검토 F20) */
 function scCommitLabel(kind, price, verb) {
@@ -309,7 +307,7 @@ async function scSpentNote(was, verb) {
   await scLoadWallet();
   const now = scSnap();
   if (now.t < was.t) return ` · 토큰 ${was.t - now.t}개를 ${verb || '썼어요'}(남은 ${now.t}개)`;
-  if (now.f < was.f) return ' · 이번 주 무료 1번을 썼어요';
+  if (now.f < was.f) return ' · 무료 1번을 썼어요';
   return '';
 }
 
@@ -398,7 +396,7 @@ async function scUpload(area, file) {
   const blob = await scShrinkImage(file);
   if (!blob) return { ok: false, error: '사진 파일을 읽을 수 없어요' };
   const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
-  if (!token) return { ok: false, error: '로그인이 풀렸어요. 다시 로그인해 주세요' };
+  if (!token) return { ok: false, error: '다시 로그인해 주세요' };
   const path = `${area}/${scMyId()}/${Date.now()}.jpg`;
   try {
     const res = await fetch(sbUrl('/storage/v1/object/social-private/' + path), {
@@ -528,7 +526,6 @@ function renderCommunity() {
     box.innerHTML = `
       <div class="sc-gate empty">
         <p class="sc-gate-title">로그인하면 커뮤니티를 볼 수 있어요</p>
-        <p class="sc-gate-text">학교를 확인한 학생끼리 글을 쓰고 팀을 구해요.</p>
         <button class="btn btn-primary" data-sc="login">로그인</button>
       </div>`;
     scDrawPurse();
@@ -540,9 +537,9 @@ function renderCommunity() {
     return;
   }
   const m = sc.me;
-  const note = !m ? ['학교를 확인하면 글을 쓰고 팀에 지원할 수 있어요', '학교 확인']
+  const note = !m ? ['글쓰기·팀 지원은 학교 확인 뒤에 돼요', '학교 확인']
     : m.expired ? ['학교 확인 기간이 지났어요', '다시 확인']
-    : !m.nickname ? ['닉네임을 정하면 시작할 수 있어요', '닉네임 정하기'] : null;
+    : !m.nickname ? ['닉네임이 아직 없어요', '닉네임 정하기'] : null;
   box.innerHTML = `
     ${note ? `<div class="sc-note"><span>${esc(note[0])}</span><button type="button" class="btn btn-primary" data-sc="verify">${esc(note[1])}</button></div>` : ''}
     ${m && m.nickname ? `<p class="sc-me">${esc(m.nickname)} · ${esc(m.school)}${m.dept ? ' · ' + esc(m.dept) : ''}
@@ -577,7 +574,7 @@ function scVerifyOpen() {
   const mySchool = (typeof state !== 'undefined' && state.profile && state.profile.school) || '';
   scSheet(`
     <h3 class="sheet-title">학교 확인</h3>
-    <p class="sc-lead">재학생끼리만 글을 쓰고 팀을 구하도록 한 번만 확인해요. 매년 3월에 다시 확인합니다.</p>
+    <p class="sc-lead">매년 3월에 다시 확인해요.</p>
     ${scChips('sc-vmode', [['mail', '학교 메일'], ['doc', '학생증·재학증명서']], v.mode)}
     <div id="sc-vbody">
     ${v.mode === 'mail' ? `
@@ -585,13 +582,13 @@ function scVerifyOpen() {
         <span class="field-label">학교 이메일</span>
         <input type="email" id="sc-email" placeholder="name@school.ac.kr" value="${esc(v.sent || '')}"
           autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" ${v.sent ? 'readonly' : ''} />
-        <span class="field-hint">6자리 번호를 보내요. 이메일 주소는 저장하지 않아요.</span>
+        <span class="field-hint">이메일 주소는 저장하지 않아요.</span>
       </label>
       ${v.sent ? `
       <label class="field">
         <span class="field-label">인증 번호 6자리</span>
         <input type="text" id="sc-code" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
-        <span class="field-hint">메일이 안 오면 스팸함을 확인해 주세요. 번호는 10분 동안 쓸 수 있어요.</span>
+        <span class="field-hint">메일이 안 오면 스팸함을 봐 주세요. 번호는 10분간 유효해요.</span>
       </label>` : ''}
       <p class="auth-err" id="sc-verr" ${v.err ? '' : 'hidden'}>${esc(v.err)}</p>
       ${v.sent
@@ -600,11 +597,10 @@ function scVerifyOpen() {
         : '<button class="btn btn-primary btn-lg" data-sc="mail-send">인증 번호 받기</button>'}
     ` : waiting ? `
       <div class="sc-card"><p class="sc-card-title">서류를 확인하고 있어요</p>
-        <p class="sc-lead">${esc(sc.doc.school)} · ${esc(scWhen(sc.doc.created_at))}에 냈어요. 확인이 끝나면 여기에서 바로 시작할 수 있어요.</p></div>
+        <p class="sc-lead">${esc(sc.doc.school)} · ${esc(scWhen(sc.doc.created_at))} 제출</p></div>
     ` : `
       ${rejected ? `<div class="sc-card"><p class="sc-card-title">지난 서류는 확인되지 않았어요</p>${sc.doc.reason ? `<p class="sc-lead">${esc(sc.doc.reason)}</p>` : ''}</div>` : ''}
-      <p class="sc-lead">학교 메일이 없으면 학생증이나 재학증명서 사진으로 확인해요. 운영자가 본 뒤 사진은 바로 지워요.
-        주민등록번호·학번은 가리고 찍어 주세요.</p>
+      <p class="sc-lead">주민등록번호·학번은 가리고 찍어 주세요. 운영자 확인 뒤 사진은 바로 지워요.</p>
       <div class="field"><span class="field-label">서류</span>
         ${scChips('sc-dkind', [['student_id', '학생증'], ['enrollment', '재학증명서']], 'student_id')}</div>
       <label class="field"><span class="field-label">학교</span>
@@ -651,7 +647,6 @@ async function scDocSend() {
   const res = await scRpc('verify_doc_submit', { p_kind: kind, p_school: school, p_dept: dept, p_path: up.path });
   if (!res.ok) { scDeleteFile(up.path); scErrShow('sc-verr', scErrText(res)); return; }   // 신청이 안 됐으면 올린 사진을 남기지 않는다
   await scLoadMe();
-  toast('확인을 요청했어요');
   scVerifyOpen();
 }
 /* 닉네임·학과 — 첫 닉네임은 그냥 정하고, 바꾸는 것은 토큰을 쓴다(값은 서버 표) */
@@ -661,7 +656,7 @@ function scProfileOpen() {
   const price = scPrice('nick.change');
   scSheet(`
     <h3 class="sheet-title">${m.nickname ? '내 이름 바꾸기' : '닉네임 정하기'}</h3>
-    <p class="sc-lead">확인한 학교: <strong>${esc(m.school || '')}</strong>. 닉네임과 학과는 글과 대화방에서 다른 학생에게 보여요. 실명·학번은 쓰지 않아요.</p>
+    <p class="sc-lead">확인한 학교: <strong>${esc(m.school || '')}</strong>. 학교·닉네임·학과는 다른 학생에게 보여요. 실명·학번은 쓰지 않아요.</p>
     <label class="field"><span class="field-label">닉네임 (2~10자 · 한글·영문·숫자)</span>
       <input type="text" id="sc-nick" maxlength="10" value="${esc(m.nickname || '')}" autocomplete="off" />
       ${m.nickname && price ? `<span class="field-hint">닉네임을 바꾸면 토큰 ${price}개를 써요.</span>` : ''}</label>
@@ -687,8 +682,7 @@ function scAdultOpen() {
   const can = typeof socialIdvConfigured === 'function' && socialIdvConfigured();
   scSheet(`
     <h3 class="sheet-title">성인 확인</h3>
-    <p class="sc-lead">과팅과 토큰 구매는 휴대폰 본인확인으로 성인임을 확인한 뒤에 쓸 수 있어요.
-      이름·생년월일·전화번호는 저장하지 않고, 성인인지와 한 사람이 계정 하나만 쓰는지만 확인해요.</p>
+    <p class="sc-lead">과팅·토큰 구매에는 휴대폰 본인확인이 필요해요. 이름·생년월일·전화번호는 저장하지 않고, 성인 여부와 1인 1계정만 확인해요.</p>
     ${can ? '<button class="btn btn-primary btn-lg" data-sc="idv-go">본인확인 하러 가기</button>'
           : '<div class="sc-card"><p class="sc-card-title">본인확인은 준비 중이에요</p></div>'}`);
 }
@@ -711,7 +705,6 @@ function scRenderWallet(pane) {
         `<button type="button" class="btn btn-outline" data-sc="buy-pack" data-key="${esc(p.key)}">${esc(p.label)} · ${Number(p.price_krw).toLocaleString('ko-KR')}원</button>`).join('')}</div>` : ''}
     </div>
     <h3 class="sc-h">이번 주 무료 신청</h3>
-    ${scHow('값은 누가 정하나요', '지원·신청 값은 글을 올린 사람이 정해요. 무료 횟수가 남아 있으면 값이 얼마든 토큰 대신 그것부터 쓰고, 주마다 새로 채워져요.')}
     <div class="sc-rows">${(w.kinds || []).filter((k) => k.weekly_free > 0).map((k) => `
       <div class="sc-row">
         <span class="sc-row-main"><b>${esc(k.label)}</b><small>매주 ${k.weekly_free}번</small></span>
@@ -751,7 +744,7 @@ function scClaimOpen(preset) {
   const p = preset || {};
   scSheet(`
     <h3 class="sheet-title">인증·제보 올리기</h3>
-    <p class="sc-lead">운영자가 확인한 뒤 토큰을 드려요. 올린 사진은 확인이 끝나면 바로 지워요.</p>
+    <p class="sc-lead">운영자 확인 뒤 토큰이 들어오고, 사진은 바로 지워요.</p>
     <div class="field"><span class="field-label">무엇을 올리나요</span>
       ${scChips('sc-ckind', SC_CLAIM_KINDS.map((k) => [k[0], k[1]]), p.kind || 'win_proof')}</div>
     <label class="field"><span class="field-label">공고 이름 · 가게 이름 · 주소</span>
@@ -779,12 +772,12 @@ async function scClaimSend() {
   const res = await scRpc('claim_submit', { p_kind: kind, p_ref: ref, p_title: title, p_note: note, p_path: path });
   if (!res.ok) { if (path) scDeleteFile(path); scErrShow('sc-cerr', scErrText(res)); return; }   // 신청이 안 됐으면 올린 사진을 남기지 않는다
   closeSheet();
-  toast('올렸어요 · 확인이 끝나면 지갑에 들어와요');
+  toast('올렸어요');
 }
 function scInviteOpen() {
   scSheet(`
     <h3 class="sheet-title">나를 초대한 친구</h3>
-    <p class="sc-lead">나를 초대한 친구의 닉네임을 적으면 그 친구가 토큰을 받아요. 학교 확인 뒤 14일 안에 한 번만 적을 수 있어요.</p>
+    <p class="sc-lead">초대한 친구가 토큰을 받아요. 학교 확인 뒤 14일 안에 한 번만 돼요.</p>
     <label class="field"><span class="field-label">친구 닉네임</span><input type="text" id="sc-inick" maxlength="10" autocomplete="off" /></label>
     <p class="auth-err" id="sc-ierr" hidden></p>
     <button class="btn btn-primary btn-lg" data-sc="invite-send">적기</button>`);
@@ -801,7 +794,7 @@ function scReportOpen(type, id) {
   const back = scSheetLive(sc.seq) ? sc.reopen : null;   // 글·방 안에서 눌렀으면 보낸 뒤 그리로 돌아간다(F17) — 목록에서 눌렀으면 그냥 닫는다
   scSheet(`
     <h3 class="sheet-title">신고</h3>
-    <p class="sc-lead">운영자가 확인합니다. 서로 다른 세 사람이 신고하면 확인 전에도 먼저 내려가요.</p>
+    <p class="sc-lead">운영자가 확인해요. 세 명이 신고하면 그 전에 내려가요.</p>
     <div class="field"><span class="field-label">까닭</span>${scChips('sc-rreason', SC_REPORT_REASONS.map((r) => [r, r]), SC_REPORT_REASONS[0])}</div>
     <label class="field"><span class="field-label">덧붙일 말 (선택)</span><input type="text" id="sc-rdetail" maxlength="200" /></label>
     <button class="btn btn-primary btn-lg" data-sc="report-send" data-type="${esc(type)}" data-id="${esc(id)}">신고 보내기</button>
@@ -824,7 +817,7 @@ async function scBlock(type, id) {
   const res = await scRpc('block_by_target', { p_type: type, p_id: Number(id) });
   if (!res.ok) { toast(scErrText(res)); return; }
   closeSheet();
-  toast('차단했어요 · 이 사람의 글과 말이 보이지 않아요');
+  toast('차단했어요');
   sc.rooms = null;
   if (typeof cmReset === 'function') cmReset();
   if (typeof tmReset === 'function') tmReset();
@@ -866,7 +859,7 @@ function scRenderInbox(pane) {
       <span class="sc-room-when">${esc(r.last_at ? scWhen(r.last_at) : '')}</span>
       <span class="sc-room-last">${r.last_body ? esc(r.last_body) : '아직 나눈 말이 없어요'}</span>
       ${r.unread > 0 ? `<span class="sc-room-unread sc-tag best"><span class="sr-only">안 읽은 말 </span>${r.unread > 99 ? '99+' : Number(r.unread)}</span>` : ''}
-    </button>`).join('')}</div>` : '<div class="empty">아직 열린 대화방이 없어요<span class="empty-sub">팀 지원이 받아들여지거나 과팅이 성사되면 여기에 방이 열려요</span></div>';
+    </button>`).join('')}</div>` : '<div class="empty">팀 지원이 수락되거나 과팅이 성사되면 대화방이 열려요</div>';
   scSetDot(sc.rooms.some((r) => r.unread > 0));
 }
 
@@ -884,9 +877,9 @@ async function scOpenRoom(roomId) {
       ${info.kind !== 'team' ? `<details class="sc-safety">
         <summary>만나기 전에 확인할 것</summary>
         <ul>
-          <li>첫 만남은 사람이 많은 공개된 장소에서, 낮이나 이른 저녁에 잡아요.</li>
+          <li>첫 만남은 낮·이른 저녁, 사람 많은 곳에서 잡아요.</li>
           <li>약속(누구와·언제·어디서)을 친구 한 명에게 미리 알려요.</li>
-          <li>이 앱은 학교와 성인 여부만 확인해요. 그 밖에 상대가 적은 것은 보증하지 않아요.</li>
+          <li>앱은 학교·성인 여부만 확인해요. 나머지는 보증하지 않아요.</li>
         </ul>
       </details>` : ''}
       <div class="sc-msgs" id="sc-msgs" aria-live="polite">${scSkel(2)}</div>
@@ -979,7 +972,7 @@ function scRenderMsgs(toEnd) {
       <span class="sc-msg-foot"><span class="sc-msg-when">${esc(m.pending ? '보내는 중' : scClock(m.created_at))}</span>${canReport
         ? `<button type="button" class="btn-link" data-sc="report" data-type="message" data-id="${m.id}">신고</button>` : ''}</span>
     </div>`;
-  }).join('') : '<div class="empty">첫 인사를 건네 보세요</div>';
+  }).join('') : '';
   r.drawn = true;
   if (stick) box.scrollTop = box.scrollHeight;
 }
@@ -990,7 +983,7 @@ async function scSend() {
   if (!body) return;
   if (SC_CONTACT_RE.test(body) && !sc.room.warned) {
     sc.room.warned = true;
-    toast('연락처를 나누기 전에 상대를 충분히 알아보세요 · 한 번 더 누르면 보내요');
+    toast('연락처는 신중히 나눠요 · 한 번 더 누르면 보내요');
     return;
   }
   const r = sc.room;
@@ -1064,7 +1057,7 @@ function socialSheetAttach(ref) {
 async function socialApplyGate(sch, proceed) {
   if (typeof socialConfigured !== 'function' || !socialConfigured() || !SOCIAL_CONFIG.chargeApply || !sch || !sch.id) { proceed(); return; }
   if (!signedIn()) {
-    toast('로그인하면 신청 준비를 시작할 수 있어요', { label: '로그인', run: () => openAuthSheet('in') });
+    toast('로그인이 필요해요', { label: '로그인', run: () => openAuthSheet('in') });
     return;
   }
   if (!sc.wallet) await scLoadWallet();
@@ -1075,8 +1068,7 @@ async function socialApplyGate(sch, proceed) {
   if (done.ok && Array.isArray(done.json) && done.json.length) { proceed(); return; }
   scSheet(`
     <h3 class="sheet-title">신청 준비 시작</h3>
-    <p class="sc-lead">이 공고의 신청 준비를 여는 데 토큰 ${price}개를 써요. 한 번 열면 이 공고는 다시 내지 않아요.</p>
-    <p class="sc-lead">지금 토큰 ${scTokens()}개 · 리뷰·후기·학교 확인으로 받을 수 있어요.</p>
+    <p class="sc-lead">토큰 ${price}개를 써요(지금 ${scTokens()}개). 같은 공고는 다시 쓰지 않아요.</p>
     <p class="auth-err" id="sc-aerr" hidden></p>
     ${/* 모자라면 막다른 길이 아니라 받는 곳으로(F21) */ ''}
     ${scTokens() < price ? '<button class="btn btn-primary btn-lg" data-sc="go-tab" data-v="wallet">토큰 받는 방법 보기</button>'

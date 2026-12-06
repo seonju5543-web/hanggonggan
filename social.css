@@ -11,8 +11,8 @@
 .sc-gate { padding: var(--space-24) var(--space-20); }
 .sc-gate.empty { text-align: center; }
 .sc-gate-title { font-size: var(--t-xl); font-weight: 800; color: var(--text); margin-bottom: var(--sp-1); letter-spacing: var(--track-text); }
-.sc-gate-text { font-size: var(--t-sm); color: var(--text-sub); line-height: 1.7; margin-bottom: var(--sp-3); }
-.sc-gate .btn { width: 100%; max-width: 240px; margin: var(--sp-1) auto 0; }
+/* 제목 바로 아래 단추 — 소개 한 줄을 지운 자리(2026-12-05)의 간격을 단추가 가져간다 */
+.sc-gate .btn { width: 100%; max-width: 240px; margin: var(--sp-3) auto 0; }
 .sc-note { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16);
   background: var(--accent-soft); border-radius: var(--radius-sm); margin-bottom: var(--sp-2); font-size: var(--t-sm); color: var(--text); }
 .sc-note .btn { flex: none; padding: var(--space-8) var(--space-12); font-size: var(--t-sm); }
@@ -43,16 +43,6 @@
 .sc-bar-free small, .sc-free small { font-size: var(--t-xs); color: var(--text-sub); font-variant-numeric: tabular-nums; }
 .sc-bar .btn { flex: none; width: auto; white-space: nowrap; padding: var(--space-12) var(--space-16); font-size: var(--t-sm); }
 .sc-free { display: flex; align-items: center; gap: var(--space-8); flex: none; }
-
-/* 접어 둔 설명 — 눌러야 펴진다 */
-.sc-how { margin-bottom: var(--sp-2); font-size: var(--t-sm); color: var(--text-sub); }
-/* 밑줄 친 회색 글씨는 '다른 데로 가는 링크'로 읽혔다 — 펴는 것이라는 표시(▾)를 달고, 읽히는 색으로(2026-12-05 디자인 검토 F41·F23) */
-.sc-how summary { display: inline-flex; align-items: center; min-height: var(--space-32); cursor: pointer; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); list-style: none; }
-.sc-how summary::-webkit-details-marker { display: none; }
-.sc-how summary::after { content: '▾'; margin-left: var(--space-4); }
-.sc-how[open] summary::after { content: '▴'; }
-.sc-how[open] summary { color: var(--text); }
-.sc-how p { margin-top: var(--space-6); line-height: 1.7; }
 
 /* 점 — 몇 중 몇(과팅 자리 · 이번 주 무료 횟수). 찬 것은 진하게, 빈 것은 테두리만 */
 .sc-pips { display: inline-flex; align-items: center; gap: var(--space-4); vertical-align: middle; }
@@ -162,7 +152,7 @@
 .sc-bar .btn-link { font-size: var(--t-sm); }
 .sc-seat .sc-peek { margin-top: var(--space-8); padding: var(--space-12) var(--space-16); font-size: var(--t-sm); }
 /* 휴대폰 브라우저가 누른 자리에 칠하는 파란 사각형을 끈다 — 누름 표시는 글자색으로 한다(앱 공통 규칙) */
-.sc-post, .sc-tab, .sc-room-row, .sc-attach-row, .sc-how summary, .sc-check, .sc-purse, .sc-sheet .btn-link, #community-body .btn-link, .sc-attach .btn-link, .sc-msg { -webkit-tap-highlight-color: transparent; }
+.sc-post, .sc-tab, .sc-room-row, .sc-attach-row, .sc-check, .sc-purse, .sc-sheet .btn-link, #community-body .btn-link, .sc-attach .btn-link, .sc-msg { -webkit-tap-highlight-color: transparent; }
 /* 시트 제목 바로 아래 — 상자·입력칸이 제목에 붙지 않게 */
 .sc-sheet .sheet-title + .sc-cost, .sc-sheet .sheet-title + .field, .sc-sheet .sheet-title + .sc-lead, .sc-sheet .sheet-title + .sc-post-ref, .sc-sheet .sheet-title + .sc-post-meta { margin-top: var(--sp-2); }
 .sc-body { font-size: var(--t-md); color: var(--text); line-height: 1.7; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; margin: var(--space-6) 0; }

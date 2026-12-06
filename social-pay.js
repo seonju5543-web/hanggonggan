@@ -30,13 +30,15 @@
     crypto.getRandomValues(a);
     return prefix + Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');   // 영문·숫자만(그것만 받는 결제사가 있다)
   };
+  /* 돈 문제의 다음 걸음 — 이 창은 문의처 설정(support-config.js)을 싣지 않아 주소를 못 보인다. 앱 안의 길을 적는다 */
+  const ASK = '앱의 MY › 설정 › 고객센터로 문의해 주세요.';
   const FAIL = {
     login: '로그인이 풀렸어요. 앱에서 다시 로그인해 주세요.',
     not_verified: '학교 확인을 먼저 마쳐 주세요.',
     idv_taken: '이미 다른 계정에서 확인한 사람이에요.',
     idv_failed: '본인확인을 마치지 못했어요. 다시 시도해 주세요.',
     not_paid: '결제가 끝나지 않았어요.',
-    order_mismatch: '주문과 결제가 맞지 않아요. 결제는 취소돼요.',
+    order_mismatch: '주문과 결제가 맞지 않아요. ' + ASK,
     not_found: '주문을 찾지 못했어요.',
     network: '인터넷 연결을 확인해 주세요.',
   };
@@ -55,11 +57,11 @@
 
   /* ---------------- 결제 ---------------- */
   async function payConfirm(paymentId, orderId) {
-    say('결제를 확인하고 있어요', '창을 닫지 말고 잠시만 기다려 주세요.');
+    say('결제를 확인하고 있어요', '창을 닫지 마세요.');
     const res = await worker('/pay/confirm', { paymentId, orderId });
     const st = res.json && res.json.status;
-    if (res.ok && (st === 'paid' || st === 'already')) { say('토큰이 들어왔어요', '앱으로 돌아가면 지갑에서 볼 수 있어요.'); return; }
-    if (res.ok && st) { say('결제를 끝내지 못했어요', res.json.cancelled === false ? '결제가 취소되지 않았을 수 있어요. 문의해 주시면 바로 확인할게요.' : '결제는 취소됐어요. 다시 시도해 주세요.'); return; }
+    if (res.ok && (st === 'paid' || st === 'already')) { say('토큰이 들어왔어요', '지갑에서 볼 수 있어요.'); return; }
+    if (res.ok && st) { say('결제를 끝내지 못했어요', res.json.cancelled === false ? '결제가 취소되지 않았을 수 있어요. ' + ASK : '결제는 취소됐어요. 다시 시도해 주세요.'); return; }
     say('결제를 확인하지 못했어요', failText(res.json && res.json.error));
   }
   async function payStart(orderId) {
@@ -67,7 +69,7 @@
     const o = rows.ok && Array.isArray(rows.json) ? rows.json[0] : null;
     if (!o) { say('주문을 찾지 못했어요', '앱의 지갑에서 다시 시작해 주세요.'); return; }
     if (o.status !== 'ready') { say('이미 끝난 주문이에요', '앱의 지갑에서 확인해 주세요.'); return; }
-    say(`토큰 ${o.tokens}개`, `${Number(o.amount_krw).toLocaleString('ko-KR')}원을 결제해요. 쓰지 않고 남아 있는 토큰은 환불을 요청할 수 있어요.`);
+    say(`토큰 ${o.tokens}개`, `${Number(o.amount_krw).toLocaleString('ko-KR')}원을 결제해요. 산 토큰이 그대로 남아 있으면 환불을 요청할 수 있어요.`);
     const go = $id('sp-go');
     go.textContent = '결제하기';
     go.hidden = false;
@@ -83,21 +85,21 @@
           redirectUrl: `${here}?mode=pay&order=${encodeURIComponent(o.id)}`,
         });
       } catch (e) { r = { code: 'sdk', message: '' }; }
-      if (!r || r.code) { say('결제를 마치지 못했어요', '결제창을 닫았거나 결제사에서 받아들이지 않았어요.'); go.hidden = false; return; }
+      if (!r || r.code) { say('결제를 마치지 못했어요', '결제창을 닫았거나 결제가 거절됐어요.'); go.hidden = false; return; }
       payConfirm(r.paymentId || paymentId, o.id);
     });
   }
 
   /* ---------------- 본인확인 ---------------- */
   async function idvConfirm(identityVerificationId) {
-    say('확인하고 있어요', '창을 닫지 말고 잠시만 기다려 주세요.');
+    say('확인하고 있어요', '창을 닫지 마세요.');
     const res = await worker('/idv/confirm', { identityVerificationId });
-    if (res.ok && res.json && res.json.adult === true) { say('성인 확인이 끝났어요', '앱으로 돌아가면 과팅과 토큰 구매를 쓸 수 있어요.'); return; }
+    if (res.ok && res.json && res.json.adult === true) { say('성인 확인이 끝났어요', '과팅과 토큰 구매를 쓸 수 있어요.'); return; }
     if (res.ok && res.json && res.json.adult === false) { say('아직 쓸 수 없어요', '과팅과 토큰 구매는 성인만 쓸 수 있어요.'); return; }
     say('확인하지 못했어요', failText(res.json && res.json.error));
   }
   function idvStart() {
-    say('성인 확인', '휴대폰 본인확인으로 성인인지 확인해요. 이름·생년월일·전화번호는 저장하지 않아요.');
+    say('성인 확인', '휴대폰으로 본인확인을 해요. 이름·생년월일·전화번호는 저장하지 않아요.');
     const go = $id('sp-go');
     go.textContent = '본인확인 시작';
     go.hidden = false;
@@ -110,7 +112,7 @@
           storeId: po.storeId, channelKey: po.idvChannelKey, identityVerificationId, redirectUrl: `${here}?mode=idv`,
         });
       } catch (e) { r = { code: 'sdk', message: '' }; }
-      if (!r || r.code) { say('본인확인을 마치지 못했어요', '창을 닫았거나 확인이 받아들여지지 않았어요.'); go.hidden = false; return; }
+      if (!r || r.code) { say('본인확인을 마치지 못했어요', '창을 닫았거나 확인에 실패했어요.'); go.hidden = false; return; }
       idvConfirm(r.identityVerificationId || identityVerificationId);
     });
   }
@@ -118,19 +120,19 @@
   /* ---------------- 시작 ---------------- */
   const configured = typeof socialConfigured === 'function' && socialConfigured() && po.storeId
     && (mode === 'pay' ? po.payChannelKey : mode === 'idv' ? po.idvChannelKey : false);
-  if (!configured) { say('준비 중이에요', '아직 쓸 수 없는 기능이에요.'); return; }
+  if (!configured) { say('준비 중이에요'); return; }
   if (typeof signedIn !== 'function' || !signedIn()) { say('로그인이 필요해요', '앱에서 로그인한 뒤 다시 시작해 주세요.'); return; }
-  if (typeof PortOne === 'undefined') { say('결제 창을 불러오지 못했어요', '인터넷 연결을 확인하고 다시 시도해 주세요.'); return; }
+  if (typeof PortOne === 'undefined') { say('창을 불러오지 못했어요', '인터넷 연결을 확인하고 다시 시도해 주세요.'); return; }
   /* 휴대폰에서 결제창·본인확인 창을 거쳐 되돌아온 경우 — 주소에 번호가 붙어 온다. 주소에서 지워 새로고침으로 두 번 묻지 않게 한다 */
   const back = { paymentId: q.get('paymentId'), idv: q.get('identityVerificationId'), code: q.get('code') };
   if (back.paymentId || back.idv || back.code) history.replaceState(null, '', mode === 'pay' ? `${here}?mode=pay&order=${encodeURIComponent(q.get('order') || '')}` : `${here}?mode=idv`);
   if (mode === 'pay') {
     const order = q.get('order') || '';
-    if (back.code) say('결제를 마치지 못했어요', '결제창을 닫았거나 결제사에서 받아들이지 않았어요.');
+    if (back.code) say('결제를 마치지 못했어요', '결제창을 닫았거나 결제가 거절됐어요.');
     else if (back.paymentId) payConfirm(back.paymentId, order);
     else payStart(order);
   } else {
-    if (back.code) say('본인확인을 마치지 못했어요', '창을 닫았거나 확인이 받아들여지지 않았어요.');
+    if (back.code) say('본인확인을 마치지 못했어요', '창을 닫았거나 확인에 실패했어요.');
     else if (back.idv) idvConfirm(back.idv);
     else idvStart();
   }

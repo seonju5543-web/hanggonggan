@@ -77,7 +77,7 @@ function cmRender(pane) {
       ${cm.pick === 'ref' && cm.ref ? `<button type="button" class="chip active" aria-pressed="true" data-cm="board" data-v="ref">${esc(cm.ref.title || '공고 이야기')}</button>` : ''}
       ${chips.map(([v, l]) => `<button type="button" class="chip ${String(cm.pick) === v ? 'active' : ''}" aria-pressed="${String(cm.pick) === v}" data-cm="board" data-v="${esc(v)}">${esc(l)}</button>`).join('')}
     </div>
-    ${mineWaiting.map((x) => `<div class="sc-note"><span>「${esc(x.name)}」 ${x.status === 'pending' ? '게시판은 운영자 승인을 기다리고 있어요' : '게시판 신청이 받아들여지지 않았어요' + (x.reject_reason ? ' — ' + esc(x.reject_reason) : '')}</span></div>`).join('')}
+    ${mineWaiting.map((x) => `<div class="sc-note"><span>「${esc(x.name)}」 ${x.status === 'pending' ? '게시판 승인을 기다리고 있어요' : '게시판 신청이 거절됐어요' + (x.reject_reason ? ' — ' + esc(x.reject_reason) : '')}</span></div>`).join('')}
     ${/* 글쓰기는 어느 칩에서나 보인다(F45) — 전에는 처음 뜨는 「인기」에 쓰는 단추가 없었다. 게시판을 안 골랐으면 쓰는 시트에서 고른다 */ ''}
     <div class="sc-bar">
       <span class="sc-bar-free">${b ? (b.description ? esc(b.description) + (b.school_only ? ' · 우리 학교만' : '') : b.school_only ? '우리 학교만' : '')
@@ -90,8 +90,8 @@ function cmRender(pane) {
     if (!el || sc.tab !== 'board') return;
     if (cm.postsErr) { el.innerHTML = scLoadFail(cm.postsErr); return; }
     el.innerHTML = posts.length ? posts.map(cmPostRowHtml).join('')
-      : `<div class="empty">${cm.pick === 'hot' ? '이번 주에 올라온 글이 아직 없어요<span class="empty-sub">게시판을 골라 첫 글을 남겨 보세요</span>'
-        : cm.pick === 'mine' ? '아직 쓴 글이 없어요' : cm.pick === 'saved' ? '저장한 글이 없어요<span class="empty-sub">글을 열어 「저장」을 누르면 여기에 모여요</span>' : '첫 글을 남겨 보세요'}</div>`;
+      : `<div class="empty">${cm.pick === 'hot' ? '이번 주 글이 아직 없어요'
+        : cm.pick === 'mine' ? '아직 쓴 글이 없어요' : cm.pick === 'saved' ? '글을 열어 「저장」하면 여기에 모여요' : '글이 아직 없어요'}</div>`;
   });
 }
 
@@ -160,8 +160,7 @@ function cmDrawPost() {
     <p class="sc-post-meta">${esc(p.nickname)}${p.school ? ' · ' + esc(p.school) : ''} · ${esc(scWhen(p.created_at))}
       ${p.review ? '<span class="sc-tag ok">합격 인증</span>' : ''}${p.bounty ? `<span class="sc-tag">현상금 ${p.bounty}</span>` : ''}</p>
     <p class="sc-body">${esc(p.body)}${p.locked ? '…' : ''}</p>
-    ${p.locked ? `<div class="sc-card"><p class="sc-card-title">합격을 인증한 학생의 후기예요</p>
-      <p class="sc-lead">전체를 보려면 토큰 ${price != null ? price : ''}개를 써요. 글쓴이에게 열람 몫이 돌아가요.</p>
+    ${p.locked ? `<div class="sc-card"><p class="sc-lead">글쓴이에게 열람 몫이 돌아가요.</p>
       <button class="btn btn-primary sc-wide" data-cm="unlock" data-id="${p.id}">토큰 ${price != null ? price : ''}개로 전체 보기</button></div>` : ''}
     <div class="sc-acts">
       ${p.mine ? '' : `<button type="button" class="chip ${p.liked ? 'active' : ''}" aria-pressed="${!!p.liked}" data-cm="vote" data-id="${p.id}">추천 ${p.like_count}</button>`}
@@ -173,7 +172,7 @@ function cmDrawPost() {
     </div>
     <h4 class="sc-h">댓글 ${cm.comments.filter((c) => c.status === 'open').length}</h4>
     <div id="cm-cmts">${tops.length ? tops.map((c) => cmCommentHtml(c, p, b) + kids(c.id).map((k) => cmCommentHtml(k, p, b)).join('')).join('')
-      : '<div class="empty">첫 댓글을 남겨 보세요</div>'}</div>
+      : ''}</div>
     ${p.status === 'open' && !p.locked ? `
     ${/* 익명 여부는 **입력칸 위에**(F22) — 아래에 있으면 자판에 가려 무엇으로 나가는지 모르고 등록했다. 끄면 어떻게 되는지도 적는다 */ ''}
     <form class="sc-cmt-form" id="cm-cmt-form" autocomplete="off">
@@ -280,7 +279,7 @@ async function cmCompose(opts) {
   const b = fixed || cmBoard(o.board) || writable[0] || null;
   if (!b) { toast('글을 쓸 게시판을 골라 주세요'); return; }
   const ref = o.ref || (cm.pick === 'ref' ? cm.ref : null);
-  if (b.ref_board && !ref && !edit) { toast('공고 이야기는 공고 화면 아래의 「이야기 쓰기」에서 시작해요'); return; }
+  if (b.ref_board && !ref && !edit) { toast('공고 화면 아래 「이야기 쓰기」에서 써요'); return; }
   /* 합격 후기 — 합격 인증(배지)을 받은 공고 중에 고른다 */
   let badges = [];
   if (b.review && !edit) {
@@ -288,7 +287,7 @@ async function cmCompose(opts) {
     badges = br.ok && Array.isArray(br.json) ? br.json : [];
     if (!badges.length) {
       scSheet(`<h3 class="sheet-title">합격 후기</h3>
-        <p class="sc-lead">합격 후기는 합격을 인증한 공고에만 쓸 수 있어요. 지갑의 「인증·제보 올리기」에서 합격 화면 사진을 올리면 운영자가 확인해요.</p>
+        <p class="sc-lead">합격을 인증한 공고에만 쓸 수 있어요.</p>
         <button class="btn btn-primary btn-lg" data-sc="claim-open">합격 인증 올리기</button>`);
       return;
     }
@@ -306,7 +305,7 @@ async function cmCompose(opts) {
       <textarea id="cm-body" rows="8" maxlength="4000" ${edit ? '' : 'data-keep="cm:new:body"'}>${esc(edit ? edit.body : scDraft('cm:new:body'))}</textarea>
       <span class="field-hint">전화번호·오픈채팅 주소는 적을 수 없어요.</span></label>
     ${!edit && b.anon_ok ? '<label class="sc-check"><input type="checkbox" id="cm-anon" checked /> 익명으로 <small>(끄면 닉네임이 보여요)</small></label>' : ''}
-    ${!edit && b.qna && !b.ref_board ? `<div class="field"><span class="field-label">현상금 (채택한 답에 드려요)</span>
+    ${!edit && b.qna && !b.ref_board ? `<div class="field"><span class="field-label">현상금 (올릴 때 나가고, 채택한 답에 가요)</span>
       ${scChips('cm-bounty', CM_BOUNTIES.map((n) => [n, n ? `토큰 ${n}` : '없음']), 0)}</div>` : ''}
     <p class="auth-err" id="cm-err" hidden></p>
     <button class="btn btn-primary btn-lg" data-cm="${edit ? 'edit-send' : 'post-send'}" data-board="${b.id}" data-id="${edit ? edit.id : ''}"
@@ -351,7 +350,7 @@ function cmBoardNew() {
   if (!scVerified()) { scVerifyOpen(); return; }
   scSheet(`
     <h3 class="sheet-title">게시판 만들기</h3>
-    <p class="sc-lead">신청하면 운영자가 확인한 뒤 열려요. 한 번에 하나만 신청할 수 있어요.</p>
+    <p class="sc-lead">운영자 승인 뒤에 열려요.</p>
     <label class="field"><span class="field-label">게시판 이름 (2~20자)</span><input type="text" id="cm-bname" maxlength="20" /></label>
     <label class="field"><span class="field-label">어떤 곳인가요</span><input type="text" id="cm-bdesc" maxlength="100" /></label>
     <div class="field"><span class="field-label">누가 보나요</span>
@@ -365,7 +364,7 @@ async function cmBoardSend() {
   const res = await scRpc('board_request', { p_name: name, p_description: scVal('cm-bdesc'), p_scope: scPicked('cm-bscope') || 'school' });
   if (!res.ok) { scErrShow('cm-berr', scErrText(res)); return; }
   closeSheet();
-  toast('신청했어요 · 승인되면 게시판 목록에 열려요');
+  toast('신청했어요');
   cm.boards = null;
   if (sc.tab === 'board') cmRender();
 }
