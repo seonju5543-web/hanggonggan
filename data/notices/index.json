@@ -3,6 +3,10 @@
  "updatedAt": "2026-12-06",
  "schools": 44,
  "files": {
+  "광운대학교": {
+   "file": "n6xhy7d.json",
+   "count": 29
+  },
   "고려대학교": {
    "file": "n1lw6ycq.json",
    "count": 27
@@ -106,10 +110,6 @@
   "서울대학교": {
    "file": "nsgh1oi.json",
    "count": 21
-  },
-  "광운대학교": {
-   "file": "n6xhy7d.json",
-   "count": 28
   },
   "강원대학교": {
    "file": "nlzhvsh.json",
