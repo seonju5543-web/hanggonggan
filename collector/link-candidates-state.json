@@ -1199,13 +1199,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-05)",
   "firstAt": "2026-12-06",
-  "lastAt": "2026-12-06",
-  "tries": 1,
+  "lastAt": "2026-12-07",
+  "tries": 2,
   "status": "pending",
   "why": "게시판 목록(12줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2026-12-28",
-  "nextAt": "2026-12-07"
+  "nextAt": "2026-12-10"
  },
  "kosaf|2700605001|board:http://www.suyeong.go.kr/janghak/index.suyeong": {
   "ds": "kosaf",
@@ -1215,13 +1215,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-05)",
   "firstAt": "2026-12-06",
-  "lastAt": "2026-12-06",
-  "tries": 1,
+  "lastAt": "2026-12-07",
+  "tries": 2,
   "status": "pending",
   "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
   "checks": {},
   "round": "2027-01-15",
-  "nextAt": "2026-12-07"
+  "nextAt": "2026-12-10"
  },
  "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
   "ds": "kosaf",
