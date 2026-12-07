@@ -41,7 +41,7 @@ const eq = (label, got, want) => {
 
   console.log('■ ① 칠 때 막는다');
   eq('평점 999 를 치면 한 글자도 안 들어간다', await typeInto('#in-gpa', '999'), '');
-  eq('  막을 때 이유를 알린다', /평점은\(는\) 0~4\.5 사이만/.test(await toastText()), true);
+  eq('  막을 때 이유를 알린다', /평점 0~4\.5 사이로/.test(await toastText()), true);
   eq('  4.6 을 치면 4. 까지만', await typeInto('#in-gpa', '4.6'), '4.');
   eq('  3.855 를 치면 3.85 까지만', await typeInto('#in-gpa', '3.855'), '3.85');
   eq('  글자 e 는 안 들어간다', await typeInto('#in-gpa', '3e'), '3');

@@ -3075,7 +3075,8 @@ body::after { opacity: 0.26; }
 /* 부제 없이 제목 바로 밑에 내용이 오는 단계 — 제목과 첫 칸 사이도 절 사이만큼 (2026-11-21 부제를 지우며 · 어느 단계든 부제가 없으면 같은 여백) */
 .onboard-body h2 + :not(.onboard-sub) { margin-top: calc(var(--sp-4) - var(--sp-1)); }
 /* 부제를 지운 시트(우리 학교 소식 전체 보기 · 2026-11-21) — 제목과 목록 사이 여백은 목록이 갖는다(.sheet-provider 가 맡던 자리) */
-.sheet-title + .card-list, .sheet-title + .empty { margin-top: var(--sp-3); }
+.sheet-title + .card-list, .sheet-title + .empty,
+.sheet-title + .hero-due-row, .sheet-title + .hero-draft-card { margin-top: var(--sp-3); }   /* 히어로 줄 목록의 부제도 12-07 지움 */
 .field { margin-bottom: var(--sp-3); }
 .field-label { margin-bottom: var(--sp-1); }
 .chip-group { gap: 7px; }
@@ -3615,7 +3616,7 @@ button, input, select, textarea { letter-spacing: inherit; }
 .cal { margin-top: 4px; }
 .cal-head {
   display: flex; align-items: center; justify-content: center; gap: 6px;
-  margin-bottom: 2px;
+  margin-bottom: 14px;   /* 이 달 숫자 줄(.cal-sum)을 지운 자리(12-07) — 그 줄의 아래 여백을 머리줄이 갖는다 */
 }
 .cal-month { font-size: var(--t-lg); font-weight: 800; letter-spacing: -0.01em; min-width: 8.5em; text-align: center; }
 .cal-nav {
@@ -3625,7 +3626,6 @@ button, input, select, textarea { letter-spacing: inherit; }
   border-radius: var(--radius-xs);
 }
 .cal-nav:hover { background: var(--surface-2); color: var(--text); }
-.cal-sum { text-align: center; font-size: var(--t-sm); color: var(--text-sub); margin: 0 0 14px; }
 
 .cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .cal-dow span {
@@ -3701,7 +3701,6 @@ button, input, select, textarea { letter-spacing: inherit; }
 .cal-row-name { font-size: var(--t-md); font-weight: 700; line-height: 1.4; }
 .cal-row-sub { font-size: var(--t-sm); color: var(--text-sub); }
 
-.badge-form { background: var(--accent-soft); color: var(--accent); }
 
 /* 접어 두는 묶음 — 층2(재단 목록)와 마감된 저장 공고가 같은 모양을 쓴다 */
 .cal-kosaf { margin-top: 14px; }
@@ -4474,8 +4473,6 @@ input:focus-visible:not(:user-invalid), select:focus-visible:not(:user-invalid),
   font-size: var(--t-lg); font-weight: 800; color: var(--text);
   letter-spacing: -0.02em; margin-bottom: var(--space-12);
 }
-/* 절을 이끄는 글 — 제목 바로 밑이라 제목과 한 덩이로 읽히게 조금만 띄운다 */
-.perm-lead { font-size: var(--t-sm); color: var(--text-sub); line-height: 1.7; margin-bottom: var(--space-16); }
 /* 항목 한 줄(이름 + 상태) — 선 없이 **면과 여백**으로만 구분한다 */
 .perm-state {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-12);
@@ -4668,13 +4665,7 @@ input:focus-visible:not(:user-invalid), select:focus-visible:not(:user-invalid),
   margin-bottom: var(--space-16);
 }
 .faq-empty-title { font-size: var(--t-lg); font-weight: 800; letter-spacing: -0.02em; }
-.faq-empty-sub {
-  font-size: var(--t-sm);
-  color: var(--text-weak);
-  line-height: 1.7;
-  margin: var(--space-8) 0 var(--space-20);
-}
-.faq-empty .btn { max-width: 220px; margin: 0 auto; }
+.faq-empty .btn { max-width: 220px; margin: var(--space-20) auto 0; }   /* 설명 줄을 지운 자리(12-07) — 그 줄이 주던 아래 여백을 단추가 갖는다 */
 
 /* ---------------- 고객센터 ---------------- */
 .sup-desc {
@@ -5611,7 +5602,6 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .map-zone-pick select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: var(--t-input); cursor: pointer; }
 .map-note { margin-top: var(--sp-2); font-size: var(--t-xs); color: var(--text-weak); }
 .badge-map-rank { background: var(--primary-weak); color: var(--text); font-weight: 700; }
-.map-summary { margin-top: var(--sp-2); font-size: var(--t-md); color: var(--text-sub); }
 .map-tags { list-style: none; margin: 0; padding: 0; }
 .map-tag-row { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
 .map-tag-row:last-child { border-bottom: 0; }

@@ -5,7 +5,7 @@
      ② 지도 화면 — 누르면 화면 가득 · 위에 뒤로 + 갈래 칩 · 지도(열쇠가 있으면 map.html) · 아래 판은 낮게 시작해 손가락으로 끌어 올린다(11-30 · 「목록 보기」 단추 없음)
         · 지도 핀·묶음을 누르면 그 자리 가게만 아래 판에 · 「전체 보기」로 되돌린다
      ③ 성인 잠금(결정 3) — 출생 연도가 없거나 미성년이면 술집 칩이 잠겨 눌러도 목록이 안 바뀐다
-     ④ 가게 시트 — 절 차례: 재학생 의견(비어 있으면 비었다고만) → 리뷰에서 모은 특징(근거 수 · 발췌 · 원글 링크) → 기본 정보(네이버 지도 링크)
+     ④ 가게 시트 — 절 차례: 리뷰에서 모은 특징(근거 수 · 발췌 · 원글 링크) → 기본 정보(네이버 지도 링크) · 재학생 의견 절은 의견 기능 전엔 없다 · 요약 한 줄 없음(12-07)
         🔴 「학생 리뷰」·「후기」라고 부르지 않는다(결정 1) · 내리면 지도 화면이 그대로 · 뒤로를 누르면 홈
      ⑤ 지도 열쇠가 비면 지도 칸이 비고 목록이 펼쳐진 채 · 페이지 오류 없음
      ⑥ 스위치(map-config.js enabled:false · 승인 전)면 칸도 없고 파일도 안 받는다
@@ -158,9 +158,9 @@ const sheetText = (page) => page.$eval('#detail-sheet', (e) => e.innerText);
     await page.waitForTimeout(500);
     eq('  카드를 누르면 지도가 그 가게로 확대한다(12-05 지시) — 지도에 그 한 곳 + 확대 신호', await page.$eval('#map-frame', (f) => f.contentDocument.body.dataset.zoom), await page.$eval('#map-view .map-panel [data-map-place]', (e) => e.getAttribute('data-map-place')));
     const t = await sheetText(page);
-    const order = ['재학생 의견', '에서 모은 특징', '기본 정보'].map((h) => t.indexOf(h));
-    eq('④ 가게 시트 절 차례 — 재학생 의견 → 리뷰에서 모은 특징 → 기본 정보', order.every((x, i) => x >= 0 && (i === 0 || x > order[i - 1])), true);
-    eq('  재학생 의견이 없으면 비었다고만 · 특징마다 근거 글 수 · 알아 둘 것', [/아직 남긴 의견이 없어요/.test(t), /리뷰 글 104건에서 모은 특징/.test(t), /글 5건/.test(t), /알아 둘 것/.test(t)], [true, true, true, true]);
+    const order = ['에서 모은 특징', '기본 정보'].map((h) => t.indexOf(h));
+    eq('④ 가게 시트 — 재학생 의견 절이 없다(의견 기능 전엔 빈 절을 그리지 않는다 · 12-07) · 절 차례 리뷰에서 모은 특징 → 기본 정보', [/재학생 의견/.test(t), order.every((x, i) => x >= 0 && (i === 0 || x > order[i - 1]))], [false, true]);
+    eq('  특징마다 근거 글 수 · 알아 둘 것 · 요약 한 줄은 그리지 않는다(12-07 — 같은 꼬리표가 목록에 있다)', [/리뷰 글 104건에서 모은 특징/.test(t), /글 5건/.test(t), /알아 둘 것/.test(t), /콘센트 자리가 있다는 글이 많아요/.test(t), await page.$('#detail-sheet .map-summary') === null], [true, true, true, false, true]);   // 표본 summary 가 이 글자다 — 옛 코드에선 true(빨강)
     eq('  🔴 「학생 리뷰」·「후기」라고 부르지 않는다', /학생 ?리뷰|후기/.test(t), false);
     const links = await page.$$eval('#detail-sheet a', (as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('target')]));
     eq('  원글 링크·네이버 지도 링크는 새 탭', [links.some(([h, tg]) => h === 'https://blog.example/late' && tg === '_blank'), links.some(([h, tg]) => /^https:\/\/map\.naver\.com\/p\/search\//.test(h) && tg === '_blank')], [true, true]);

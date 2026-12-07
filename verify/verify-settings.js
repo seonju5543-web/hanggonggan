@@ -514,7 +514,7 @@ const eq = (label, got, want) => {
     await page.fill('#faq-search', '기초생활수급');
     await page.waitForTimeout(300);
     eq('답에만 있는 낱말도 찾는다', await page.$$eval('.faq-item', (e) => e.length) > 0, true);
-    eq('  몇 건인지 말해 준다', /결과가 \d+개입니다/.test(await page.textContent('#faq-result')), true);
+    eq('  몇 건인지 말해 준다', /결과 \d+개/.test(await page.textContent('#faq-result')), true);
 
     /* 찾은 낱말에 표시가 남는가 — 질문과 답 둘 다 */
     await page.fill('#faq-search', '알림');
@@ -535,7 +535,7 @@ const eq = (label, got, want) => {
     await page.fill('#faq-search', '없는낱말zzz');
     await page.waitForTimeout(300);
     eq('결과가 없으면 그렇게 말한다',
-      (await page.textContent('.faq-empty-title')).trim(), '검색결과가 없습니다');
+      (await page.textContent('.faq-empty-title')).trim(), '검색 결과가 없어요');
     eq('  고객센터로 가는 길을 준다 (막다른 길이 아니다)',
       !!(await page.$('#btn-faq-to-support')), true);
     await page.click('#btn-faq-to-support');

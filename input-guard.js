@@ -72,7 +72,7 @@ function checkNumber(text, lim) {
   }
   const n = Number(t);
   if (!(n >= lim.min && n <= lim.max)) {
-    return { ok: false, msg: lim.label + '은(는) ' + range + ' 사이만 적을 수 있어요' };
+    return { ok: false, msg: lim.label + ' ' + range + ' 사이로 적어 주세요' };
   }
   return { ok: true, value: n };
 }

@@ -2858,7 +2858,7 @@ function guardHint(el) {
   if (now - guardHintAt < 1500) return;   // 연달아 친 글자마다 알림을 띄우지 않는다
   guardHintAt = now;
   const lim = guardLimitOf(el);
-  toast(lim ? `${lim.label}은(는) ${lim.min}~${lim.max}${lim.unit || ''} 사이만 적을 수 있어요`
+  toast(lim ? `${lim.label} ${lim.min}~${lim.max}${lim.unit || ''} 사이로 적어 주세요`
     : (GUARD_KIND_MSG[el.dataset.guardKind] || '적을 수 없는 글자예요'));
 }
 function bindInputGuards() {
