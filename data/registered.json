@@ -29320,7 +29320,12 @@
    "noForm": "자동 등록(검수 전) 2026-12-07 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-07",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "[OK배정장학재단 18기 장학생 모집].png",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015840/download.do"
+    }
+   ],
    "sourceUrl": "https://www.yonsei.ac.kr/bbs/sc/58/944809/artclView.do",
    "sourceKind": "auto",
    "openDate": "2026-12-07",

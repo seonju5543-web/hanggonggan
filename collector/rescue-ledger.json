@@ -1289,5 +1289,18 @@
   "att": "2026-12-05",
   "attSeen": 2,
   "attGap": 0
+ },
+ "https://www.yonsei.ac.kr/bbs/sc/58/944809/artclView.do": {
+  "att": "2026-12-08",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71224": {
+  "attTries": 1,
+  "attAt": "2026-12-08"
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=440": {
+  "attTries": 1,
+  "attAt": "2026-12-08"
  }
 }
