@@ -1,9 +1,9 @@
 {
  "auto-scho332282297artclviewdo|(예시) 전체성적 캡쳐본.pdf": {
-  "at": "2026-12-04",
+  "at": "2026-12-07",
   "why": "TypeError · fetch failed · ECONNRESET",
   "url": "https://www3.chosun.ac.kr/bbs/scho/332/379628/download.do",
-  "n": 6
+  "n": 7
  },
  "act-1flnnjr|해커톤 홍보물.pdf": {
   "at": "2026-11-22",
@@ -24,10 +24,10 @@
   "n": 1
  },
  "act-0dtydwi|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
-  "at": "2026-12-04",
+  "at": "2026-12-07",
   "why": "스크립트 주소를 못 풀었음",
   "url": "javascript:fileDown('HP.BRD.UPLOAD', '21505', '2'); return false;",
-  "n": 3
+  "n": 4
  },
  "auto-skor478127526artclviewdo|(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 모집 현황.pdf": {
   "at": "2026-12-06",
@@ -36,21 +36,21 @@
   "n": 3
  },
  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-  "at": "2026-12-03",
+  "at": "2026-12-06",
   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
   "url": "https://www.korea.kr/common/download.do?fileId=198598711&tblKey=GMN",
-  "n": 2
+  "n": 3
  },
  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-  "at": "2026-12-03",
+  "at": "2026-12-06",
   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
   "url": "https://www.korea.kr/common/download.do?fileId=198598712&tblKey=GMN",
-  "n": 2
+  "n": 3
  },
  "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
-  "at": "2026-12-03",
+  "at": "2026-12-06",
   "why": "스크립트 주소를 못 풀었음",
   "url": "javascript:fn_fileDownload(91)",
-  "n": 1
+  "n": 2
  }
 }

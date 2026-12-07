@@ -1515,7 +1515,7 @@
    "elig-1g99jp-1.hwp",
    "elig-1g99jp-2.pdf"
   ],
-  "at": "2026-12-04"
+  "at": "2026-12-07"
  },
  "auto-0713no2516453sitedvscdkr": {
   "slug": "8y5ppz",
@@ -1681,14 +1681,14 @@
   "files": [
    "elig-1r3wus-1.jpg"
   ],
-  "at": "2026-12-04"
+  "at": "2026-12-07"
  },
  "auto-451bnum5233cate0qidx5233": {
   "slug": "xntq5",
   "files": [
    "elig-xntq5-1.hwp"
   ],
-  "at": "2026-12-04"
+  "at": "2026-12-07"
  },
  "auto-ent2431275715artclviewdo": {
   "slug": "189b5v",
@@ -1696,14 +1696,15 @@
    "elig-189b5v-1.pdf",
    "elig-189b5v-2.docx"
   ],
-  "at": "2026-12-04"
+  "at": "2026-12-07"
  },
  "auto-kuk2351213877artclviewdo": {
   "slug": "1rtunq",
   "files": [
-   "elig-1rtunq-1.docx"
+   "elig-1rtunq-1.docx",
+   "elig-1rtunq-2.png"
   ],
-  "at": "2026-12-04"
+  "at": "2026-12-07"
  },
  "auto-amepagescholarshipnotice-0uludy9": {
   "slug": "128k09",
@@ -1720,5 +1721,12 @@
    "elig-1w5cxd-2.jpg"
   ],
   "at": "2026-12-05"
+ },
+ "auto-spxboardid5cate8key71224": {
+  "slug": "1zwvkx",
+  "files": [
+   "elig-1zwvkx-1.pdf"
+  ],
+  "at": "2026-12-07"
  }
 }
