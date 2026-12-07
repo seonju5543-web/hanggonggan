@@ -6,7 +6,7 @@
      홈에는 그림 칸 하나(HERO_TILES 의 go:'map')만 — 갈래·목록을 홈에 펼쳐 두지 않는다.
      누르면 지도 화면이 가득 뜬다 — 위: 뒤로 + 갈래 칩(카페·맛집·술집 — 11-29 「과팅 장소」를 빼고 「맛집」) + 하위 칩(11-30) · 가운데: 지도(상위 10곳 번호 핀) ·
      아래: 접힌 목록 판(머리 + 1위 카드 하나) → 머리를 누르면 펼쳐져 구역 칩 + 가게 카드 전부.
-     카드·핀을 누르면 가게 시트(재학생 의견 → 리뷰에서 모은 특징 → 기본 정보) — 내리면 지도 화면으로 돌아온다.
+     카드·핀을 누르면 가게 시트(리뷰에서 모은 특징 → 기본 정보) — 내리면 지도 화면으로 돌아온다.
    데이터 — data/map/<학교키>.json (로봇 collector/map-collect.mjs · 이름은 match-engine mapFileFor) · 규칙은 map-places.js 한 곳.
 
    🔴 네이버 지도 스크립트는 이 화면(앱 본체)에 싣지 않는다 — 앱은 script-src 'self' 로 수집한 글에 섞인 코드를 막는다(결정 2).
@@ -14,7 +14,8 @@
       열쇠(map-config.js naverClientId)가 비면 지도 칸이 비고 목록 판이 펼쳐진 채로 뜬다.
    🔴 학생 화면 스위치(map-config.js enabled) — 개발자 승인 전까지 false: 그림 칸도 없고 파일도 받지 않는다.
    🔴 술집은 성인 프로필만(결정 3 · MapPlaces.isAdult — 출생 연도를 모르면 안 보인다).
-   🔴 로봇이 모은 특징을 학생이 쓴 글처럼 부르지 않는다(결정 1) — 「리뷰 n건에서 모은 특징」. 재학생 의견 칸은 비어 있으면 비어 있다고만.
+   🔴 로봇이 모은 특징을 학생이 쓴 글처럼 부르지 않는다(결정 1) — 「리뷰 n건에서 모은 특징」 · 목록 판 「공개 리뷰 글로 매긴 순서예요」(재학생 평가가 아니라는 한 줄 · 계획서 5·7절).
+      재학생 의견 절은 의견 기능이 생기면 시트 맨 앞에 그린다 — 그 전엔 칸 없음(12-07 안내 글 정리 · 11-07 「칸 자체를 없애기」 · 빈 절을 되살리지 말 것).
    의존 — app.js($·esc·toast·state·cardShellHtml·safeUrl·openSheetShell·sheetBack·rerenderVisible) · map-places.js · map-config.js · match-engine.js(mapFileFor).
    ============================================================ */
 let mapDoc = null;            // 받은 학교 파일 (못 받았으면 null)
@@ -138,8 +139,8 @@ function mapPanelHtml() {
     </div>
     <div class="map-panel-body">
       ${!picked && (subChips || zoneChips) ? `<div class="map-subs" role="group" aria-label="${esc(label)} 나눠 보기">${subChips}${zoneChips}</div>` : ''}
-      ${picked ? '' : '<p class="map-note">리뷰 글로 매긴 순서예요 · 재학생 의견이 쌓이면 의견이 먼저예요</p>'}
-      <div class="card-list">${cards || '<p class="empty">이 구역엔 아직 모은 곳이 없어요</p>'}</div>
+      ${picked ? '' : '<p class="map-note">공개 리뷰 글로 매긴 순서예요</p>'}
+      <div class="card-list">${cards || '<p class="empty">아직 모은 곳이 없어요</p>'}</div>
     </div>`;
 }
 function renderMapView() {
@@ -256,7 +257,8 @@ function openMapView(cat) {
 }
 function closeMapView() { mapViewEl().hidden = true; }
 function mapLockedToast() {
-  toast(state.profile && state.profile.birthYear ? '만 19세 이상 프로필에서 보여요' : 'MY › 프로필에 출생 연도를 넣으면 보여요');
+  /* 이름은 화면 그대로 — MY 의 줄 「내 정보」 · 칸 「태어난 해」 · 나이는 연 나이(MapPlaces.isAdult — 그래서 「만」을 붙이지 않는다 · 12-07) */
+  toast(state.profile && state.profile.birthYear ? '19세 이상 프로필에서 보여요' : 'MY › 내 정보에 태어난 해를 넣으면 보여요');
 }
 
 /* 지도(iframe)에 지금 보이는 가게를 보낸다 — 상위 10곳은 번호 핀, 나머지는 작은 점(map-frame.js) */
@@ -271,7 +273,8 @@ function mapSendToFrame(focus, { zoomTo = false } = {}) {
   mapView.keepView = false;
 }
 
-/* 가게 시트 — 절 차례 고정: 재학생 의견 → 리뷰에서 모은 특징 → 기본 정보 */
+/* 가게 시트 — 절 차례 고정: 리뷰에서 모은 특징 → 기본 정보 (재학생 의견 절은 의견 기능이 생기면 맨 앞 — 그 전엔 칸 없음 · 12-07).
+   가게 파일의 요약 한 줄은 그리지 않는다(12-07) — 같은 꼬리표가 바로 아래 목록에 글 수·발췌·원글과 함께 있고, 「많아요」가 첫 꼬리표 글 수만 보고 붙어 사실보다 커질 때가 있다 */
 function mapPlaceSheetHtml(pl) {
   const pros = MapPlaces.cardTags(pl.tags);
   const notes = (pl.tags || []).filter((t) => t.note);
@@ -293,11 +296,6 @@ function mapPlaceSheetHtml(pl) {
     <div class="sheet-body">
       <h3 class="sheet-title">${esc(pl.name)}</h3>
       <p class="sheet-provider">${esc([mapZoneName(pl.zone), pl.dist != null ? '정문 ' + MapPlaces.meters(pl.dist) : ''].filter(Boolean).join(' · '))}</p>
-      ${pl.summary ? `<p class="map-summary">${esc(pl.summary)}</p>` : ''}
-      <section class="sheet-sec">
-        <h4>재학생 의견</h4>
-        <p class="empty">아직 남긴 의견이 없어요</p>
-      </section>
       ${pros.length || notes.length ? `<section class="sheet-sec">
         <h4>리뷰${rc ? ` 글 ${esc(String(rc))}건` : ''}에서 모은 특징</h4>
         <ul class="map-tags">${pros.map(tagRow).join('')}</ul>
@@ -369,7 +367,7 @@ function mapFrameFailed(on) {
   if (!stage) return;
   let note = stage.querySelector('.map-fail');
   if (!on) { if (note) note.remove(); return; }
-  if (!note) { note = document.createElement('p'); note.className = 'map-fail'; note.textContent = '지도를 불러오지 못했어요 · 가게 목록은 아래에서 볼 수 있어요'; stage.appendChild(note); }
+  if (!note) { note = document.createElement('p'); note.className = 'map-fail'; note.textContent = '지도를 불러오지 못했어요'; stage.appendChild(note); }   // 목록은 아래 줄이 판을 중간으로 올려 보여 준다
   if (mapView.snap === 'peek') mapSetSnap('half');
 }
 

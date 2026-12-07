@@ -352,13 +352,10 @@ function activityCardLinkHtml(n) { return cardSrcLinkHtml(n, 'activity'); }
       열리는 화면과 다른 말을 한다.
    찾기(data-activity)는 저장된 n.url 그대로 · 안전하지 않은 주소면 단추를 안 그린다(href="" 는 앱 자신을 연다) */
 function activityLinkWhy(n, link) {
-  /* 목록 표식(#n-)의 안내 문장은 예전 그대로(승인된 글자) — 「원문」 절의 안내 줄로 쓴다(승인 시안 2026-11-02 · 단추는 검정 하나) */
-  return link.cls === 'list'
-    ? (linkShape(n.url) === 'marker'
-      ? '이 게시판은 목록에서 글을 눌러야 열리는 방식이라 글 하나로 바로 가는 주소를 확인하지 못했습니다. 열리는 '
-      : '이 주소를 열면 게시판 목록이 떠요. ') + sourceLinkHintHtml(link)
-    : link.cls === 'home' ? '주최 측 홈페이지 첫 화면이 열려요 — 이 글은 그 사이트에서 제목으로 찾아 주세요.'
-    : sourceLinkHintHtml(link);
+  /* 「원문」 절의 안내 줄(승인 시안 2026-11-02 · 단추는 검정 하나). 목록은 장학 시트와 같은 찾기 한 줄(sourceLinkHintHtml) — 목록이라는 말은 링크 이름이 한다.
+     옛 목록 앞머리(표식 주소의 긴 해명 문장 · 목록이 열린다는 문장)는 2026-12-07 안내 글 정리에서 걷었다(장학 시트에선 10-02 에 걷혔다) — 되살리지 말 것.
+     첫 화면(home)은 그 글이 아니라 첫 화면이 열린다는 사실 + 찾을 길 한 줄. n 은 부르는 쪽(app-sheet.js · verify/what-shows.mjs)과 모양을 맞추는 자리 */
+  return link.cls === 'home' ? '첫 화면이 열려요 — 제목으로 찾아 주세요.' : sourceLinkHintHtml(link);
 }
 /* 활동 시트의 검정 단추 하나 — 이름은 source-link.js 의 activityButton 자리(글 하나로 가는 주소만 「원문에서 신청하기 ↗」) · 안전하지 않은 주소면 안 그린다(href="" 는 앱 자신을 연다) */
 /* ── 대외활동 자체 제작 문서 (6-2 · 2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html) ──

@@ -248,7 +248,8 @@ function openNotifyInbox() {
         <span class="nf-time">${notifyTimeText(it.ts)}</span>
       </span>
     </button>`).join('')
-    : `<p class="empty">받은 알림이 없어요<br /><span class="empty-sub">새 공고가 등록되거나 마감이 다가오면 여기에 쌓여요</span></p>`;
+    /* 빈 알림함 밑줄 「새 공고가 등록되거나 마감이 다가오면 여기에 쌓여요」는 2026-12-07 지웠다(작동 설명 — 다음 행동은 아래 「알림 설정」 단추) */
+    : `<p class="empty">받은 알림이 없어요</p>`;
 
   openNotifyPanel(`
     <div class="nf-head">
@@ -257,7 +258,7 @@ function openNotifyInbox() {
     </div>
     ${/* 「읽지 않은 알림 n건 · 최근 n건 보관」 줄은 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}
     <div class="nf-list">${rows}</div>
-    <button class="btn btn-outline" id="btn-nf-settings" style="margin-top:16px">알림 설정 열기</button>
+    <button class="btn btn-outline" id="btn-nf-settings" style="margin-top:16px">알림 설정</button>
   `);
 
   const readAll = $('#btn-nf-readall');
@@ -300,11 +301,14 @@ function notifyConsentSheet() {
     </div>
     <ul class="nf-type-list">${typeRows}</ul>
     <p class="sheet-note">${pushConfigured()
-      ? '알림은 <strong>앱을 켜지 않아도</strong> 도착. 내용은 기기 안에서 생성 · 서버 저장은 폰 주소·학교만.'
-      : '발송 서버 미연결. 알림은 <strong>앱을 열 때</strong>·<strong>열어 둔 동안</strong>, 지원 기기는 백그라운드 확인 시점에 전달.'} 끄기는 MY에서.${/* 「켜기·끄기」를 줄였다(2026-11-21) — 동의하는 자리에서 되돌릴 길(끄기)은 남긴다 */ ''}</p>
-    ${sup.iosNeedsInstall ? '<p class="sheet-note">iPhone은 사파리 공유 → <strong>홈 화면에 추가</strong>로 앱을 설치하면 수신 가능.</p>' : ''}
+      ? '알림은 <strong>앱을 켜지 않아도</strong> 도착. 서버 저장은 폰 주소·학교만.'
+      : '발송 서버 미연결. 알림은 <strong>앱을 열 때</strong>·<strong>열어 둔 동안</strong> 도착.'} 끄기는 MY에서.${/* 「켜기·끄기」를 줄였다(2026-11-21) — 동의하는 자리에서 되돌릴 길(끄기)은 남긴다 */ ''}${
+      /* 2026-12-07 「내용은 기기 안에서 생성」(안심 말)을 지웠다 — 서버에 무엇이 남는지는 「서버 저장은 폰 주소·학교만」이 말한다.
+         🔴 「서버 저장은」을 「서버로 가는 건」으로 넓히지 말 것 — 요청의 IP 는 서버에 닿으므로 '저장' 쪽이 정확하다.
+         발송 서버 없는 판의 「지원 기기는 백그라운드 확인 시점에 전달」도 지웠다(덜 약속하는 쪽 · 「만」을 붙이지 않아 거짓이 아니다) */ ''}</p>
+    ${sup.iosNeedsInstall ? '<p class="sheet-note">iPhone은 사파리 공유 → <strong>홈 화면에 추가</strong> 후 수신 가능.</p>' : ''}
     <button class="btn btn-primary btn-lg" id="btn-nf-allow" style="margin-top:16px">알림 받기</button>
-    <button class="btn btn-outline" id="btn-nf-later" style="margin-top:8px">나중에 할게요</button>
+    <button class="btn btn-outline" id="btn-nf-later" style="margin-top:8px">나중에</button>
   `);
 
   const finish = async () => { notifyLedger.askedAt = Date.now(); await notifySaveLedger(); };
@@ -329,9 +333,13 @@ function notifyConsentSheet() {
       // 장부의 켜짐만 보면 안 된다 — 더 늦은 누름이 아직 서버를 기다리는 동안 잠깐 켜짐일 뿐일 수 있다
       if (seq === nfPressSeq && notifyLedger.enabled && !nfRegisterFailed(p)) toast('알림을 켰어요'); // 2026-11-21 개발자 지시로 줄임(뒷말은 동의 시트가 방금 한 말)
     } else if (perm === 'denied') {
-      toast('브라우저에서 알림이 막혀 있어요 · 앱 안 알림함으로 계속 알려요');
-    } else {
-      toast('앱 안 알림함으로 알려요 · MY에서 언제든 켤 수 있어요');
+      toast('브라우저에서 알림이 막혀 있어요'); // 뒷말 「앱 안 알림함으로 계속 알려요」는 2026-12-07 지웠다(안심 말 — 쌓이면 종 배지가 알린다)
+    } else if (perm !== 'unsupported') {
+      /* 「앱 안 알림함으로 알려요 · MY에서 언제든 켤 수 있어요」를 줄였다(2026-12-07) — 켜는 곳만 남긴다.
+         🔴 'unsupported'(알림 미지원 브라우저 · 홈 화면에 안 넣은 iPhone)는 건너뛴다 — 예전엔 이 토스트가 notifyRequestPermission 이 방금 띄운
+            「iPhone은 홈 화면에 앱 추가 후 수신 가능」/「이 브라우저는 알림 미지원」을 덮었고, 그 기기는 MY 에서도 못 켠다
+            (MY 스위치도 'unsupported' 에는 따로 말하지 않는다 — bindNotifySettings) */
+      toast('알림은 MY에서 켤 수 있어요');
     }
     if (!$('#screen-my').hidden) renderMy();
     notifyRedrawSettings();
@@ -342,7 +350,7 @@ function notifyConsentSheet() {
     notifyLedger.enabled = false;
     await finish();
     closeNotifyPanel();
-    toast('알림은 MY에서 언제든 켤 수 있어요');
+    toast('알림은 MY에서 켤 수 있어요');
     if (!$('#screen-my').hidden) renderMy();
     notifyRedrawSettings();
   });
