@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-08",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -765,7 +765,7 @@
    ]
   },
   "auto-kuk2351213877artclviewdo": {
-   "at": "2026-12-05",
+   "at": "2026-12-08",
    "docs": [
     {
      "file": "form-1ovcyw-1.docx",
@@ -773,7 +773,7 @@
      "hash": "d275b1a8349e1ba5",
      "role": "form",
      "formStart": "",
-     "why": "학생이 직접 작성해 제출하는 자기소개서 서식입니다."
+     "why": "학생이 직접 채워 내는 자기소개서 서식만 들어 있습니다."
     },
     {
      "file": "form-1ovcyw-2.docx",
@@ -781,7 +781,7 @@
      "hash": "4ac6b27770a02abd",
      "role": "form",
      "formStart": "",
-     "why": "학생이 서명해 제출하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+     "why": "학생이 서명해 내는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
     },
     {
      "file": "form-1ovcyw-3.docx",
@@ -789,7 +789,15 @@
      "hash": "3cffa1dc57ca06eb",
      "role": "content",
      "formStart": "",
-     "why": "모집 내용·자격·서류·접수 방법이 담긴 모집 공고문입니다."
+     "why": "모집 내용·자격·서류·접수 방법을 담은 공고문입니다."
+    },
+    {
+     "file": "elig-1rtunq-2.png",
+     "attach": null,
+     "hash": "d2f2c52f7dfbd7d8",
+     "role": "content",
+     "formStart": "",
+     "why": "공고 내용을 요약한 모집 포스터입니다."
     }
    ]
   },
@@ -877,6 +885,19 @@
      "role": "content",
      "formStart": "",
      "why": "모집 내용을 요약한 홍보 포스터입니다."
+    }
+   ]
+  },
+  "auto-spxboardid5cate8key71224": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "elig-1zwvkx-1.pdf",
+     "attach": null,
+     "hash": "1eef057c32514c5f",
+     "role": "content",
+     "formStart": "",
+     "why": "응원장학생 선발 목적·지원 대상·제외 대상·제출 서류·일정을 담은 선발 공고문입니다."
     }
    ]
   }
