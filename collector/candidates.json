@@ -1,14 +1,99 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
- "updatedAt": "2026-12-07",
- "count": 1444,
+ "updatedAt": "2026-12-08",
+ "count": 1457,
  "items": [
+  {
+   "title": "[글로벌][교내] 2026-2학기 글로벌캠퍼스 면학장학금 지급 안내(신청자)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/275862/artclView.do",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-07"
+  },
+  {
+   "title": "(~2027.02.26.)2027년 엔젤루트국제교류장학회 청년역량개발 장학지원사업 일본어학연수 학비지원 장학생 선발",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=439",
+   "attachments": [
+    {
+     "name": "붙임1_2027년-장학생-선발-운영-계획서.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=439&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file1"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-07"
+  },
+  {
+   "title": "(~2026.12.15.)DB김준기문화재단 x IDH 「제 4차 북한배경 대학생 어학교육지원사업」 장학생 선발",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=440",
+   "attachments": [],
+   "deadlineHint": "모집기간: 12월 1일(월) ~ 12월 15일(화) 모집인원: 40명 내외 활동 안내 약 1년간 파고다어학원 정규 강의 수강을 통한 영어 실력",
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-07"
+  },
+  {
+   "title": "(~2026.12.12.)2026년 하반기 바로바로론 사랑나눔장학생 모집 안내",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=441",
+   "attachments": [
+    {
+     "name": "2.-2026년-하반기-바로바로론-사랑나눔-장학생-모집-공고.docx",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=441&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file1"
+    },
+    {
+     "name": "3.-2026년-하반기-바로바로론-사랑나눔-장학생-자기소개서.docx",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=441&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file2"
+    },
+    {
+     "name": "4.-2026년-하반기-바로바로론-사랑나눔-장학생-개인정보-수집·이용·제공·조회-동의서.docx",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=441&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file3"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "bodyDeadline": "2026-12-12",
+   "bodyDeadlineText": "(~2026.12.12.)2026년 하반기 바로바로론 사랑나눔장학생 모집 안내 – 서울대학교 학생처"
+  },
+  {
+   "title": "2027년도 협성문화재단 장학생 모집 안내",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=442",
+   "attachments": [
+    {
+     "name": "붙임12027-부산울산경남지역-고교-출신-협성장학생-선발계획안.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=442&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file1"
+    },
+    {
+     "name": "붙임1-12027-건설노동자-자녀-협성장학생-선발계획안.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=442&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file2"
+    }
+   ],
+   "deadlineHint": "접수 기간: 2026년 12월 14일(월) ~ 2027년 1월 4일(월) ▶ 서류합격자 발표 - 2027년 1월 25일(월) ▸재단 홈페이지 게",
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "bodyDeadline": "2027-01-04",
+   "bodyDeadlineText": "3. 지원 내용: 등록금 및 매 학기 학습보조금(생활비) 50만원 4. 접수 기간: 2026년 12월 14일(월) ~ 2027년 1월 4일(월)"
+  },
   {
    "title": "[학부] [삼성드림클래스] 2027년 대학생멘토 장학금 선발 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368390&article.offset=0&articleLimit=10",
    "attachments": [],
    "deadlineHint": null,
    "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-07"
+  },
+  {
+   "title": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161305&noCat=501",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "홍익대학교",
    "campus": "",
    "foundAt": "2026-12-07"
   },
@@ -51,6 +136,44 @@
    "foundAt": "2026-12-07"
   },
   {
+   "title": "[교외][생활비] 2027학년도 인슐레이션코리아 드림재단 장학생 선발 안내(2026. 12. 28. ~ 2027. 1. 4.)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1214030/artclView.do",
+   "attachments": [
+    {
+     "name": "공고문) 2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232205/download.do"
+    },
+    {
+     "name": "공문_영문) 2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232206/download.do"
+    }
+   ],
+   "deadlineHint": "신청 기간: 2026. 12. 28.(월) ~ 2027. 1. 4.(월) 15:00 가 . 신청 서류 작성 미 구비 후 메일 접수 ( dream",
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "bodyDeadline": "2027-01-04",
+   "bodyDeadlineText": "[교외][생활비] 2027학년도 인슐레이션코리아 드림재단 장학생 선발 안내(2026. 12. 28. ~ 2027. 1. 4.)"
+  },
+  {
+   "title": "[교외][생활비] 2026학년도 2학기 OK배정장학재단 (2026. 12. 7. ~ 2027. 1. 11.)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1214043/artclView.do",
+   "attachments": [
+    {
+     "name": "공문) [OK배정장학재단]제18기 OK배정장학생 선발 안내.pdf",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232213/download.do"
+    },
+    {
+     "name": "공문_붙임)) [OK배정장학재단 18기 장학생 모집].png",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232214/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-12-07"
+  },
+  {
    "title": "[자연캠퍼스] 2026-동계방학 국가근로장학생 교내근로 선발 결과 안내",
    "url": "https://www.mju.ac.kr/bbs/mjukr/145/237805/artclView.do",
    "attachments": [
@@ -67,6 +190,56 @@
    "school": "명지대학교",
    "campus": "",
    "foundAt": "2026-12-07"
+  },
+  {
+   "title": "[자연캠퍼스-교외근로] 2026학년도 동계방학 국가근로장학생 선발 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/237817/artclView.do",
+   "attachments": [
+    {
+     "name": "2026-동계방학 교외근로 지원서.hwp",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182286/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026. 12. 7. (월) ~ 2026. 12. 9. (수) 오후 15:00까지 다. 선발 인원: 00명 다. 선발 기준: 한국장",
+   "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "bodyDeadline": "2026-12-09",
+   "bodyDeadlineText": "1. 모집 개요 가. 신청기간: 2026. 12. 7. (월) ~ 2026. 12. 9. (수) 오후 15:00까지"
+  },
+  {
+   "title": "[인문캠퍼스] 2026-동계방학 국가근로장학생 교내근로 선발 결과 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/237828/artclView.do",
+   "attachments": [
+    {
+     "name": "국가근로 성실근무이행점검표 (1).hwp",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182299/download.do"
+    },
+    {
+     "name": "2026년 2학기 국가근로장학금 사전교육 자료.pdf",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182300/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-12-07"
+  },
+  {
+   "title": "[인문캠퍼스-교외근로] 2026학년도 동계방학 국가근로장학생 선발 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/237832/artclView.do",
+   "attachments": [
+    {
+     "name": "2026-동계방학 교외근로 지원서.hwp",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182303/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026. 12. 7. (월) ~ 2026. 12. 9. (수) 오후 15:00까지 다. 선발 인원: 00명 다. 선발 기준: 한국장",
+   "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "bodyDeadline": "2026-12-09",
+   "bodyDeadlineText": "1. 모집 개요 가. 신청기간: 2026. 12. 7. (월) ~ 2026. 12. 9. (수) 오후 15:00까지"
   },
   {
    "title": "(홍보) 2026년 2학기 선원가족장학사업 선발 안내(마감)",
@@ -137,6 +310,30 @@
    "bodyDeadlineText": "가. 지원서 접수 : 26.12.07(월) ~ 27.01.11(월) 14:00까지"
   },
   {
+   "title": "2027학년도 인슐레이션 코리아 드림재단 장학생 선발공고(Korean student & Foreign student)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142674&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142674&attachNo=119747"
+    },
+    {
+     "name": "2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142674&attachNo=119748"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026년 12월 28일(월) ~ 2027 년 1월 4일(월) 오후 3시까지 (이후 접수 불가) 8.선발발표 : 2027년 2월 1",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "bodyDeadline": "2027-01-04",
+   "bodyDeadlineText": "6. 국내선발인원 및 장학금: 60 명, 1 인당 100 만원 (1 회) 7. 신청기간 : 2026년 12월 28일(월) ~ 2027 년 1월 4일(월) 오후 3시까지 (이후 접수 불가)"
+  },
+  {
    "title": "[교외] OK배정장학재단 장학생 선발 안내(1/11 마감, 생활비 월 최대 200만원)",
    "url": "https://www.sogang.ac.kr/ko/detail/552030?bbsConfigFk=141&namepage=ScholarshipNotice",
    "attachments": [],
@@ -160,6 +357,26 @@
    "foundAt": "2026-12-07",
    "bodyDeadline": "2027-01-11",
    "bodyDeadlineText": "2026.12.07 ~ 2027.01.11"
+  },
+  {
+   "title": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944813/artclView.do",
+   "attachments": [
+    {
+     "name": "2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015847/download.do"
+    },
+    {
+     "name": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015848/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026. 12. 28.(월)~2027. 01. 04.(월) 15:00까지 5. 신청방법: 신청 서류 작성 및 구비 후 메일 접수(d",
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "bodyDeadline": "2027-01-04",
+   "bodyDeadlineText": "2026.12.28 ~ 2027.01.04"
   },
   {
    "title": "(가칭)우수 인재 양성을 위한 「집중 케어 프로그램」 장학금 명칭 공모",
