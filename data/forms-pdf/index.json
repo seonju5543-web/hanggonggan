@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-07",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -249,48 +249,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-24"
-   }
-  ],
-  "auto-bbssc58944731artclviewdo": [
-   {
-    "file": "auto-bbssc58944731artclviewdo/1-2-_서식_자기소개서.pdf",
-    "name": "2-(서식) 자기소개서.docx",
-    "pages": 2,
-    "bytes": 52405,
-    "srcBytes": 28958,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-26"
-   },
-   {
-    "file": "auto-bbssc58944731artclviewdo/2-3-_서식_포토에세이.pdf",
-    "name": "3-(서식) 포토에세이.docx",
-    "pages": 1,
-    "bytes": 43130,
-    "srcBytes": 28661,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-26"
-   },
-   {
-    "file": "auto-bbssc58944731artclviewdo/3-4-_서식_과학탐구활동_실행_이력서.pdf",
-    "name": "4-(서식) 과학탐구활동 실행 이력서.docx",
-    "pages": 4,
-    "bytes": 106832,
-    "srcBytes": 32025,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-26"
-   },
-   {
-    "file": "auto-bbssc58944731artclviewdo/4-6-_서식_개인정보_제공_및_사용_동의서_학교_추천_지원자.pdf",
-    "name": "6-(서식) 개인정보 제공 및 사용 동의서_학교 추천 지원자.pdf",
-    "pages": 1,
-    "bytes": 94932,
-    "srcBytes": 94932,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-26"
    }
   ],
   "auto-jong659274854artclviewdo": [
@@ -705,10 +663,6 @@
    "선발자-제출서류서약서-및-수혜-후기-보고서.hwp": "form"
   },
   "auto-amepagescholarshipnotice-0k6yc5n": {
-   "3-(서식) 포토에세이.docx": "form",
-   "4-(서식) 과학탐구활동 실행 이력서.docx": "form"
-  },
-  "auto-bbssc58944731artclviewdo": {
    "3-(서식) 포토에세이.docx": "form",
    "4-(서식) 과학탐구활동 실행 이력서.docx": "form"
   },

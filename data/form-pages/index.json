@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-07",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -425,24 +425,6 @@
     "at": "2026-11-27"
    }
   ],
-  "auto-skor478127526artclviewdo": [
-   {
-    "src": "form-akfwnw-2.hwp",
-    "srcBytes": 150016,
-    "none": true,
-    "at": "2026-11-28",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-akfwnw-1.pdf",
-    "srcBytes": 413093,
-    "none": true,
-    "at": "2026-11-28",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "auto-15nttno171952searchctgry": [
    {
     "src": "elig-264c1l-1.hwp",
@@ -669,15 +651,6 @@
     "at": "2026-12-04",
     "verdict": "wrong",
     "ai": "mixed|2026학생성공멘토링참여사례공모전참가신청서"
-   }
-  ],
-  "auto-2686viewdocurrentpageno1": [
-   {
-    "src": "elig-1qifrj-1.hwp",
-    "srcBytes": 67072,
-    "none": true,
-    "at": "2026-12-05",
-    "ai": "mixed|붙임2)장학금신청서"
    }
   ],
   "auto-451bnum5233cate0qidx5233": [
@@ -1010,6 +983,19 @@
     "at": "2026-12-06",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
+   }
+  ],
+  "kosaf-2000189006": [
+   {
+    "file": "kosaf-2000189006/1-2026년_다자녀가정_특별지원_대학등록금_사업_공고_2차__p7-7.pdf",
+    "name": "공고문 안 신청서 서식 (7쪽)",
+    "pages": 1,
+    "bytes": 155675,
+    "src": "2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx",
+    "srcBytes": 106353,
+    "srcPages": "7",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-07"
    }
   ]
  }
