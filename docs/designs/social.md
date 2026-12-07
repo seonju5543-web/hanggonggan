@@ -281,5 +281,7 @@
 |---|---|---|---|
 | `emil-design-eng` `animate` `review-animations` `find-animation-opportunities` `remove-animations` `choreograph` `animation-performance` `animation-vocabulary` `apple-design` `gestures` `mobile-native` `break-ui` | github.com/emilkowalski/skills · `f2a50de` | MIT(폴더마다 `LICENSE`) | 문서뿐 · 그대로 |
 | `impeccable-ref` | github.com/pbakaus/impeccable · `fd00b34` | Apache-2.0(`LICENSE`·`NOTICE.md`) | 🔴 **참고 문서만** — 원본의 자동 검사 훅·내려받는 엔진 실행 파일·사용 기록 전송은 넣지 않았다(머리말에 이유) |
+| `web-interface-guidelines` | github.com/vercel-labs/web-interface-guidelines · `434b7f9` | MIT(`LICENSE`) | 규칙 17갈래 고정본 — 재설계 전후를 같은 잣대로 잰다(2026-12-06 조사 추천 ① · 설치 스크립트 제외 · 우리 화면 결정이 이긴다) |
+| `interface-design` | github.com/Dammyjay93/interface-design · `2f9be32` | MIT(`LICENSE`) | 앱 화면 설계 절차(조사 추천 ② · 결정 기록은 style.css·DESIGN.md 로 · 새 토큰 이름 짓기 건너뜀 · githooks·website 제외) |
 
 새 판으로 바꿀 때: 두 저장소를 받아 같은 폴더를 덮어쓰고 위 표의 판을 고친다. 넣기 전에 실행·내려받기 지시가 새로 생겼는지 훑는다(이번에는 `curl|npx|wget|\.sh` 로 훑었다).
