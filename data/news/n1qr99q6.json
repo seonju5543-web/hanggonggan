@@ -1,7 +1,18 @@
 {
  "school": "조선대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[THE조아] 2026년 12월 비교과 프로그램 안내",
+   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283291/artclView.do",
+   "postedAt": "2026-12-07",
+   "school": "조선대학교",
+   "campus": "",
+   "src": "c6a7801d",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/fdda2d81a3e7b2b7.webp",
+   "desc": "프로그램에 대한 자세한 내용 확인 및 프로그램 신청은 THE조아시스템에서 가능합니다!"
+  },
   {
    "title": "[취업전략팀] 광주은행 26년도 동계인턴 추천 채용 모집",
    "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283232/artclView.do",

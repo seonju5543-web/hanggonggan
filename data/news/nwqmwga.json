@@ -1,7 +1,57 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[학사안내] 2026학년도 동계 계절학기 수강취소 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71234",
+   "postedAt": "2026-12-07",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[채용공고] 전남대학교 응용식물학과 특용작물학실험실 행정지원인력(행정원) ...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71242",
+   "postedAt": "2026-12-07",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[취업정보] [freewheelin]세일즈팀 세일즈 담당자 채용(~12...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71241",
+   "postedAt": "2026-12-07",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[채용공고] 전남대학교 『에너지융복합전문핵심연구지원센터』 비전임교원(학술연...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71238",
+   "postedAt": "2026-12-07",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[채용공고] 2026년도 제2회 전남대학교 대학회계9급(사무실무원) 채용시...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71237",
+   "postedAt": "2026-12-07",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-08"
+  },
   {
    "title": "[취업정보] [미원상사] 공정연구, 생산기술 담당자 채용(~12.13.(일...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71220",
@@ -357,55 +407,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-11-30"
-  },
-  {
-   "title": "[채용공고] 제12회 앵커사업단 직원 채용 서류전형 합격자 및 면접 공고",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71131",
-   "postedAt": "2026-11-27",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "[취업정보] [주식회사 식스파이버시스템즈]광섬유레이저 및 광학센서 시스템 ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71130",
-   "postedAt": "2026-11-27",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "[채용공고] 전남대학교 생물재료공학연구실 박사급연구원 상시 채용 공고",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71129",
-   "postedAt": "2026-11-27",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "[채용공고] 2026년도 제2회 전남대학교 대학회계직원(공보전문) 경력경쟁...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71127",
-   "postedAt": "2026-11-27",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "[채용공고] 2026년 제7회 국제협력과 기간제 계약직 직원 공개채용시험 ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71126",
-   "postedAt": "2026-11-26",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-26"
   }
  ]
 }

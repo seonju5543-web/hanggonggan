@@ -1,7 +1,101 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[국제학생] [Alumni Interview Relay12] From International Student to Software Developer in Korea: Universe",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53802&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/a35c0ac3b0a7e017.webp"
+  },
+  {
+   "title": "[일반] [산학협력단] DDM 청년창업센터 유니콘 2026년도 신규 입주기업 모집 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53815&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/6eab82deccb20bca.webp",
+   "desc": "당신의 가능성을 현실로, 함께 성장할 NEXT UNICORN을 찾습니다! 광운대학교 산학협력단이 운영하는 「DDM 청년창업센터 유니콘」과 「DDM 청년창업센터 유니콘Ⅱ」에서 2027년을 함께할 신규 입주기업을…"
+  },
+  {
+   "title": "[일반] [로봇특성화대학사업단] 2026 첨단산업 로봇 특성화대학사업 양성과정 지원 안내(5차 모집)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53814&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "desc": "우리 대학의 2026년도 첨단산업 로봇 특성화대학사업 양성과정 참여 학생을 아래와 같이 모집하오니, 2026년 본 교육에 참여를 희망하는 학부생의 많은 지원바랍니다."
+  },
+  {
+   "title": "[일반] [채용공고]광운대학교 산학협력단 「강북청년창업마루」 직원 채용 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53813&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/630af2937de14725.webp",
+   "desc": "광운대학교 산학협력단 [강북청년창업마루] 직원 채용 공고 광운대학교 산학협력단 「강북청년창업마루」에서 유능하고 역량 있는 인재를 다음과 같이 공개 채용합니다. 광운대학교 산학협력단장"
+  },
+  {
+   "title": "[일반] [공학교육혁신센터] 바이브 코딩 엔지니어링 마스터 클래스(~12/22)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53812&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/a0dd7154f6a182c9.webp"
+  },
+  {
+   "title": "[일반] 기간제 계약직원 채용 공고(교육혁신원 성과관리팀)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53811&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 1. 대학혁신지원사업운영(참빛설계학기 등)"
+  },
+  {
+   "title": "[일반] [공학교육혁신센터]AI 실무 트렌드 마스터: Web app 빌드업 챌린지(~12/29)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53809&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "desc": "교육 세부 내용 학습주제 학습내용 - 현업에서의 실제 프로젝트로 보는 개발 방식의 변화"
+  },
+  {
+   "title": "[외부] [식품의약품안전처]제14기 의약품안전지킴이 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53808&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "desc": "가 . 모집대상 : 의약품 안전 정책에 관심 있는 만 18 세 이상 누리소통망 (sns) 사용자"
+  },
+  {
+   "title": "[외부] 2026 과학기술문화 컨퍼런스(STCC 2026) 행사 개최 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53806&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-07",
+   "kind": "행사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08"
+  },
   {
    "title": "[일반] 네트워크, 정보시스템 및 대표 홈페이지 복구 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53799&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -324,103 +418,6 @@
    "campus": "",
    "src": "b09cb042",
    "foundAt": "2026-11-20"
-  },
-  {
-   "title": "[학사] 2026학년도 동계 계절수업 서울권역e-러닝 학사일정 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53719&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-20",
-   "kind": "학사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-20",
-   "desc": "2026학년도 동계계절수업 서울권역e-러닝 개설교과목 및 학사일정을 다음과 같이 알려드리오니 수업에 참고하시기 바랍니다."
-  },
-  {
-   "title": "[일반] [광운대학교 창업보육센터] 광운창업지원센터 신규 입주기업 모집(~12.07(월))",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53715&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-19",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-19",
-   "thumb": "data/news/img/6db465b5162afb1a.webp",
-   "desc": "광운창업지원센터에서는 신규 입주기업을 모집하고 있으니 , 기술기반의 경쟁력 있는 사업아이템을 가진 예비창업자 및 창업 5 년 이내의 우수 기업의 많은 관심과 지원 바랍니다 ."
-  },
-  {
-   "title": "[국제학생] 2026 제15회 유러피언 크리스마스 마켓 축제",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53711&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-19",
-   "kind": "행사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-19",
-   "thumb": "data/news/img/eec6760fa4424c2d.webp"
-  },
-  {
-   "title": "[일반] [로봇특성화대학사업단] 청년 뉴턴(NEW:TURN) 2026' 행사 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53710&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-18",
-   "kind": "행사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/73a785e4be00628b.webp",
-   "desc": "산업의 미래를 이끌어갈 혁신인재(학·석·박사)와 산업계가 함께하는 통합 교류 및 우수성과 공유의 장을 마련하고자 2026 청년 뉴턴[NEW:TURN] 개최합니다."
-  },
-  {
-   "title": "[일반] [채용공고]광운대학교 산학협력단 [도봉구 청년창업센터] 직원 채용 공고",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53708&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-18",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-18",
-   "desc": "직원 채용 공고 광운대학교 산학협력단「도봉구 청년창업센터」 에서 유능하고 역량 있는 인재를 다음과 같이 공개 채용합니다."
-  },
-  {
-   "title": "[외부] [외교부] 정년 해외안전여행 안내 \" 영사안전 콜센터와 함께하는 안전한 해외여행\"",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53707&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-18",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/0947eb701f285943.webp"
-  },
-  {
-   "title": "[일반] [채용공고]광운대학교 산학협력단 「로봇특성화대학사업단」 직원 채용 공고",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53700&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-17",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-17",
-   "desc": "광운대학교 「로봇특성화대학사업단」에서 유능하고 역량 있는 인재를 다음과 같이 공개 채용합니다. 광운대학교 산학협력단장"
-  },
-  {
-   "title": "[일반] 외부 미승인 AI 서비스(GPAI)의 학교 계정 연동 금지 및 보안 유의 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53699&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-17",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-17",
-   "desc": "최근 외부 AI 서비스인 GPAI(gpai.app) 에서 우리 대학 KLAS 와의 연동 기능을 홍보하는 사례가 확인되었습니다 ."
-  },
-  {
-   "title": "[시설] 2026년 11월 교내 승강기 정기 점검 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53696&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-17",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-17",
-   "desc": "교내 승강기 정기점검을 아래와 같이 실시하오니 참고하여 주시기 바랍니다."
   }
  ]
 }

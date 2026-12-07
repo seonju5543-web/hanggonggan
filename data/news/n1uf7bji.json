@@ -1,7 +1,27 @@
 {
  "school": "한국방송통신대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[일반] [방송대 학보] KNOU위클리 310호(2026년 12월 7일 발행) 지면안내",
+   "url": "https://www.knou.ac.kr/bbs/knou/51/824412/artclView.do",
+   "postedAt": "2026-12-06",
+   "school": "한국방송통신대학교",
+   "campus": "",
+   "src": "6cb89020",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/dac41c2838f3098b.webp"
+  },
+  {
+   "title": "[일반] [수도권공동교육혁신센터] 「대학생을 위한 AI 학습전략」 온라인 강의 수강 안내 (기프티콘",
+   "url": "https://www.knou.ac.kr/bbs/knou/51/824463/artclView.do",
+   "postedAt": "2026-12-07",
+   "school": "한국방송통신대학교",
+   "campus": "",
+   "src": "6cb89020",
+   "foundAt": "2026-12-08",
+   "desc": "생성형 AI로 공부하는 법, 차시당 25분이면 배울 수 있어요! ■ 교육 개요 신청·수강기간"
+  },
   {
    "title": "[졸업] 27년도(27년도 2월) 전기 졸업예정자의 졸업유보, 기승인자의 단축 신청 안내",
    "url": "https://www.knou.ac.kr/bbs/knou/51/824303/artclView.do",
@@ -396,26 +416,6 @@
    "src": "6cb89020",
    "foundAt": "2026-11-10",
    "desc": "방송대 &times; 세이브더칠드런 이 함께하는 새로운 기부 플랫폼 ‘ 내일 On ’을 소개합니다. 🛍 온라인 쇼핑 전, ‘ 내일 On ’부터 열어 주세요!"
-  },
-  {
-   "title": "[일반] 증명서비스 시스템 부분 오픈 안내 (전체 오픈 : 11.10 9시까지)",
-   "url": "https://www.knou.ac.kr/bbs/knou/51/821758/artclView.do",
-   "postedAt": "2026-11-09",
-   "school": "한국방송통신대학교",
-   "campus": "",
-   "src": "6cb89020",
-   "foundAt": "2026-11-09",
-   "desc": "개편된 증명서 서비스를 아래와 같이 부분 오픈하오니 양해 바랍니다. 빠른 시간 내 조치하도록 하겠습니다."
-  },
-  {
-   "title": "[일반] (11~12월) 재학생 대사증후군 검사 실시 안내",
-   "url": "https://www.knou.ac.kr/bbs/knou/51/821699/artclView.do",
-   "postedAt": "2026-11-09",
-   "school": "한국방송통신대학교",
-   "campus": "",
-   "src": "6cb89020",
-   "foundAt": "2026-11-09",
-   "desc": "건강상담실에서는 재학생 개개인의 건강관리를 독려하기 위하여 아래와 같이 대사증후군 검사를 실시하오니 희망자께서는 신청하여 주시기 바랍니다."
   }
  ]
 }

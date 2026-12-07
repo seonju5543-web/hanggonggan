@@ -1,7 +1,90 @@
 {
  "school": "서울시립대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[차세대통신혁신융합대학사업단] 글로벌 역량 강화 프로그램 서류전형 결과 및 면접 일정 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31986&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-07",
+   "postId": "31986",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-08",
+   "desc": "안녕하세요, 차세대통신혁신융합대학사업단입니다. 「UOS*KAU 우주-위성통신 현장 아카데미(미국)」 서류전형 결과를 지원자분들께 개별 문자로 보내드렸습니다. 확인 부탁드립니다."
+  },
+  {
+   "title": "💡2026년도 제26회 UOS 연구 콜로키움 개최 안내 (2026.12.10.(목) 11:00, 창의혁신관 SI 아레나)💡",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31984&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-07",
+   "postId": "31984",
+   "kind": "행사",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/9868e600a3ab4322.webp",
+   "desc": "발표 내용이나 대학원 진학에 관심 있는 학부생·대학원생 등 교내 구성원 누구나 참석하실 수 있습니다. 📌 발표주제 및 발표자"
+  },
+  {
+   "title": "📌[대학일자리플러스센터] 2026 하반기 취업동아리 프로그램 운영 안내(~12.17.목)",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31975&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-07",
+   "postId": "31975",
+   "kind": "생활",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/412f0fe308b1bb2d.webp",
+   "desc": "\"함께 교류하고, 개인별 맞춤지원으로 완성하는 취업 준비\" 취업 준비, 혼자 하면 막막하고 같이 하면 방향이 보입니다."
+  },
+  {
+   "title": "[고시반] 2026년 겨울방학 고시반 추가 입반 신청 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31980&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-07",
+   "postId": "31980",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-08",
+   "desc": "학생처 고시반에서 2026년 겨울방학 추가 입반 학생을 다음과 같이 모집합니다."
+  },
+  {
+   "title": "2026학년도 겨울방학 매장 운영시간 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31983&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-07",
+   "postId": "31983",
+   "kind": "생활",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/b06d427697a8aa3b.webp"
+  },
+  {
+   "title": "서울시립대학교 교내 대형버스 주차 관련 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31982&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-07",
+   "postId": "31982",
+   "kind": "생활",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-08",
+   "desc": "최근 대강당과 21세기관 건물 사이 대형버스 주차 및 차량 공회전과 관련하여 통행 불편 및 안전사고 우려가 커지고 있사오니, 대형버스 주차 및 차량 공회전으로 인한 불편과 민원을 최소화하여 쾌적하고 안전한 캠퍼스…"
+  },
+  {
+   "title": "2027년 성북청소년센터 청소년운영위원회‘마중물’ 위원 모집",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31981&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-07",
+   "postId": "31981",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-08",
+   "desc": "#시립성북청소년센터 #사단법인 청소년과 미래활동"
+  },
   {
    "title": "서울시립대학교 제11대 총장후보대상자 확정 및 기호 공고",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31974&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
@@ -380,87 +463,6 @@
    "src": "80d7d3bc",
    "foundAt": "2026-11-25",
    "desc": "어학프로그램운영실에서는 12 월 교내모의테스트를 실시합니다 . 1. 시험일시 및 접수 기간"
-  },
-  {
-   "title": "총장후보자 기호추첨 및 선거운동 관련 안내",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31909&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-24",
-   "postId": "31909",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-25",
-   "desc": "총장후보자 선거운동은 후보자 등록 마감 이후인 2026. 12. 3.( 목 ) 18:00 부터 가능하며 , 마감 직후 진행될 후보자 의견수렴 회의 ( 후보자간 룰미팅 ) 에서 후보자 기호추첨을 실시할 예정이오니,…"
-  },
-  {
-   "title": "서울시립대학교 제11대 총장후보자 선거 공고",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31907&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-24",
-   "postId": "31907",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-25",
-   "desc": "서울시립대학교 총장후보자추천위원회공고 제 2026-01 호 총장후보자 선거 공고 서울시립대학교 총장후보자 추천에 관한 규정 제 17 조에 의거 서울시립대학교 총장후보자추천위원회위원장 #총장선거"
-  },
-  {
-   "title": "서울시립대 생활관 사계절 이불세트 공동구매 안내",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31908&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-24",
-   "postId": "31908",
-   "kind": "생활",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/badcfcd262a53bf3.webp",
-   "desc": "서울시립대 학생 및 교직원 여러분께 가볍고 따뜻한 호텔식 사계절 이불세트를 소개합니다. 실크처럼 부드러운 렌징사 텐셀모달과 60수 순면 소재로 제작된 고품질 이불세트를 공동구매 특별 할인가로 만나보세요."
-  },
-  {
-   "title": "🎁[추첨/설문조사]대학일자리플러스센터 뉴스레터 설문조사🎁",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31903&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-24",
-   "postId": "31903",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/47142aedbdc4a99b.webp",
-   "desc": "향후 대학일자리플러스센터 뉴스레터 개선을 위해 여러분의 의견을 조사하고 있습니다. 수집된 결과는 대학일자리플러스센터 뉴스레터 개선을 위한 기초 자료로 활용될 예정입니다."
-  },
-  {
-   "title": "[전공설계융합지원센터] 2026학년도 2학기 2차 전체학생대상 전공설계상담 프로그램 운영 안내",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31899&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-24",
-   "postId": "31899",
-   "kind": "생활",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/aa8c86e340469b59.webp",
-   "desc": "교육혁신원 안녕하세요, 전공설계융합지원센터입니다. 2026학년도 2학기 2차 상담이 시작되었습니다~! 서울시립대학교에서 운영하는 소단위교육과정 및 다전공제도와 더불어 학업설계, 전공설계 앞으로 졸업 후 전공활용,…"
-  },
-  {
-   "title": "[제71호] 학생처 대학일자리플러스센터 뉴스레터",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31902&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-24",
-   "postId": "31902",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-24",
-   "desc": "<자세히보기는 블로그를 참고해주세요> #뉴스레터"
-  },
-  {
-   "title": "[제70호] 학생처 대학일자리플러스센터 뉴스레터",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31901&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-24",
-   "postId": "31901",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-24"
   }
  ]
 }

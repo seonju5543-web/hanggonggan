@@ -1,7 +1,18 @@
 {
  "school": "부경대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[보건진료소] 추위에 호호 핫팩 증정행사( 선착순 200명)",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727228",
+   "postedAt": "2026-12-07",
+   "kind": "생활",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-08",
+   "desc": "** 기말고사 응원전/ 선착순 200명 **** 1. 장소 및 일시 : 미래관 1층 보건진료소 12월7일 13:00~ 선착순 200명"
+  },
   {
    "title": "★글로벌커넥트카페(GCC) 12월 행사- Hot Chocolate Day 안내★",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727226",
@@ -419,16 +430,6 @@
    "src": "53a197d6",
    "foundAt": "2026-11-20",
    "desc": "2026학년도 학생생활관 동계특별개관 입실생을 아래와 같이 모집하오니, 관심있는 학생들의 많은 신청 바랍니다."
-  },
-  {
-   "title": "[4단계BK21대학원혁신지원사업] 2026-2학기 대학원생 취업 및 면접 교육 프로그램 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727062",
-   "postedAt": "2026-11-18",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-19",
-   "thumb": "data/news/img/eb2aa210bb4334d0.webp"
   }
  ]
 }

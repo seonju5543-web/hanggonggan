@@ -1,7 +1,32 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "전북대-호원대 연합 창업 페스티벌 및 콘서트 안내 (12.11. 금)",
+   "url": "https://www.jbnu.ac.kr/web/Board/220794/detailView.do",
+   "postedAt": "2026-12-07",
+   "postId": "220794",
+   "kind": "행사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/c568f452ce713aae.webp",
+   "desc": "여러분의 한해는 어떤 색인가요? 누구에게나 마음속에 있는 하얀 캔버스. 치열했던 한 해를 묵묵히 걸어온 청춘들을 위해 소중한 하루를 선물합니다🎁 일시 - 12월 11일 금요일 1시 ~ 9시 장소 - 전북대학교…"
+  },
+  {
+   "title": "[앵커사업단]2026학년도 동계 비교과 프로그램 운영 수요조사",
+   "url": "https://www.jbnu.ac.kr/web/Board/220761/detailView.do",
+   "postedAt": "2026-12-07",
+   "postId": "220761",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/07d579b0d342b8ed.webp",
+   "desc": "전북대학교 앵커사업단에서 2026학년도 동계 방학 중 진행할 비교과교육 수요조사를 진행합니다. 관심있는 학생들의 많은 관심 바랍니다. 문의사항: 063)219-5817 수요조사 링크"
+  },
   {
    "title": "2027학년도 전기(2차) 공공정책대학원 석사학위과정 신입생 모집 알림",
    "url": "https://www.jbnu.ac.kr/web/Board/220716/detailView.do",
@@ -447,28 +472,6 @@
    "src": "e41d3fac",
    "foundAt": "2026-11-26",
    "desc": "방산AI부트캠프사업단 글로컬대학사업의 일환으로 국내 주요 방산기업과 함께하는 기업 사전면접(2차)을 진행하오니 많은 관심과 참여 바랍니다."
-  },
-  {
-   "title": "신종사기 근절을 위한 예방 및 홍보 영상 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220344/detailView.do",
-   "postedAt": "2026-11-26",
-   "postId": "220344",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/40eed6e2023b080a.webp",
-   "desc": "사무국 총무과 신종사기 근절을 위한 예방 및 홍보 영상을 아래와 같이 공유하오니 참고하여 주시기 바랍니다."
-  },
-  {
-   "title": "직무자격증 과정 추가모집(※6시그마GB/엑셀데이터분석※)-오늘 23시까지",
-   "url": "https://www.jbnu.ac.kr/web/Board/220343/detailView.do",
-   "postedAt": "2026-11-26",
-   "postId": "220343",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-26"
   }
  ]
 }

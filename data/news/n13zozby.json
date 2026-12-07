@@ -1,7 +1,80 @@
 {
  "school": "부산대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[대학생활원] 2027학년도 대학생활원 양산캠퍼스 재학생 원생 모집 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512677",
+   "postedAt": "2026-12-07",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-08",
+   "desc": "모집일정 및 지원방법 등이 상세히 안내되어 있는 원생모집요강을 첨부해두었으니 , 입사지원 시 참고하시기 바랍니다 . 대학생활원에 많은 지원 바랍니다 . 감사합니다 ."
+  },
+  {
+   "title": "[시설과] 2026년 하반기 저수조(물탱크) 청소에 따른 급수 공급 중단 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512673",
+   "postedAt": "2026-12-07",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/606f3660f283d983.webp",
+   "desc": "1. 「수도법」 제33조(위생 상의 조치)에 의하여 「2024년도 하반기 부산대학교 저수조 청소용역」을 실시함에 따라, 아래와 같이 급수 중단 일정을 알려드립니다."
+  },
+  {
+   "title": "부산대학교 학칙 개정 의견조회",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512667",
+   "postedAt": "2026-12-07",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[서울대학교 법학전문대학원] 서울대학교 법학전문대학원 공익법률센터 2027 공익...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512664",
+   "postedAt": "2026-12-07",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-08",
+   "desc": "서울대학교 법학전문대학원 공익법률센터에서는 대학(원)생들이 공익 · 인권에 관한 법적 쟁점을 탐구하고, 법을 통한 권리구제와 사회적 문제 해결의 가능성을 모색하기 위해 「2027 공익 · 인권 모의재판 경연대회」를…"
+  },
+  {
+   "title": "[클립서비스 주식회사] 뮤지컬 내한공연 프로모션 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512658",
+   "postedAt": "2026-12-07",
+   "kind": "행사",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/3623cad144b46d74.webp",
+   "desc": "클립서비스 제휴사 특별할인 혜택으로 뮤지컬 <해밀턴> 내한공연 프로모션을 진행하고 있으니 학생분들의 많은 관심과 참여 바랍니다. 자세한 내용은 포스터를 참고하시기 바랍니다."
+  },
+  {
+   "title": "[부산 경찰청] 2027년 부산경찰 치안정책설문조사 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512657",
+   "postedAt": "2026-12-07",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/f7035694374b759a.webp",
+   "desc": "부산경찰청에서 2027년 부산경찰 치안정책설문조사를 시행하니 학생 분들의 많은 관심과 참여 바랍니다. 자세한 내용은 포스터를 참고하시기 바랍니다."
+  },
+  {
+   "title": "[효원상담원] 올 한해도 수고한 나를 위한 심리기술훈련 8차 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512653",
+   "postedAt": "2026-12-07",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-08",
+   "desc": "반갑습니다 . 마음이 쉬어가는 곳 , 효원상담원입니다 . 올해도 수고한, 나 자신을 돌보는 시간, 심리기술훈련으로 초대합니다 8 차 주제 내안의 긍정자원을 찾는 심리안정화 기술 익히기 8 차 일정 :…"
+  },
   {
    "title": "[대학원혁신실] 「학문후속세대 맞춤형 실전 스피치 역량강화 프로그램」 운영 안내",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512650",
@@ -357,82 +430,6 @@
    "src": "2d0d4013",
    "foundAt": "2026-11-25",
    "desc": "2026학년도 겨울계절수업 서울과학기술대학교 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
-  },
-  {
-   "title": "[학사과] 2026학년도 겨울계절수업 교류 수학 안내(한국과학기술원)",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512442",
-   "postedAt": "2026-11-25",
-   "kind": "학사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-25",
-   "desc": "2026학년도 겨울계절수업 한국과학기술원 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
-  },
-  {
-   "title": "[부산기술창업투자원] 「미래산업 혁신포럼 BUSAN NEXT: AI」 개최 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512433",
-   "postedAt": "2026-11-25",
-   "kind": "행사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/2305a48c661f07a5.webp",
-   "desc": "본원에서는 ai의 가능성 및 한계를 이해하고, agi 시대에 대비하는 리터러시와 리더십 역량을 확대하기 위한 「미래산업 혁신포럼 busan next : ai」 포럼을 개최하오니, 부산대학교 학생들의 많은 참여…"
-  },
-  {
-   "title": "[교양교육원] 2026학년도 2학기 독서토론대회 결승전 개최 안내(12/4 기념...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512419",
-   "postedAt": "2026-11-24",
-   "kind": "행사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-25",
-   "desc": "결승전 관림이 가능하오니 학생 여러분들의 많은 관심과 참석바랍니다 . ★ 결승전 참관 시 간식 및 기념품 제공 ( 선착순 ) ★"
-  },
-  {
-   "title": "부산AX협의체 제2회 AX 확산 포럼 'Ready for QX'",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512416",
-   "postedAt": "2026-11-24",
-   "kind": "행사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/66e7599b64f46b46.webp"
-  },
-  {
-   "title": "[도서관] 2026학년도 2학기 노션(Notion) 이용교육 안내 (12월)",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512414",
-   "postedAt": "2026-11-24",
-   "kind": "생활",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-24",
-   "desc": "📚 도서관과 함께 노션 시작하기 Notion 은 학업의 효율을 높일 수 있는 생산성 향상 도구입니다!"
-  },
-  {
-   "title": "[언어교육원] 겨울학기 대학원 학위청구 외국어시험(한국어) 대체강좌 수강생 모집...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512411",
-   "postedAt": "2026-11-24",
-   "kind": "학사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-24"
-  },
-  {
-   "title": "[언어교육원] 겨울학기 대학원 학위청구 외국어시험(영어) 대체강좌 수강생 모집 ...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512409",
-   "postedAt": "2026-11-24",
-   "kind": "학사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-24"
   }
  ]
 }
