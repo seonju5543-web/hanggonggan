@@ -34,7 +34,7 @@ function renderSaved() {
   { const sub = $('#my-sub-saved'); if (sub) { const n = all.filter((s) => s.deadline && dday(s.deadline).days >= 0 && dday(s.deadline).days <= CAL_SOON_DAYS).length; sub.textContent = all.length ? `${all.length}개${n ? ` · 이번 주 마감 ${n}개` : ''}` : '비어 있음'; } }
   if (!list.length) {
     el.innerHTML = (`
-      <p class="empty">저장한 공고가 없어요<br /><span class="empty-sub">공고에서 북마크를 누르면 여기 모여요</span></p><button class="btn btn-ghost btn-empty" data-go="explore">장학금 둘러보기</button>`);
+      <p class="empty">북마크한 공고가 없어요</p><button class="btn btn-ghost btn-empty" data-go="explore">장학금 둘러보기</button>`);
     return;
   }
   const open = list.filter((s) => s.deadline && dday(s.deadline).days >= 0)
@@ -50,11 +50,12 @@ function renderSaved() {
          사라지면 학생은 그 공고가 없는 줄 안다. 여기가 그 자리다. */ ''}
     ${/* 🔴 '날짜를 아직 읽지 못한' → '기한은 원문에서 확인' (2026-09-17 개발자 지시).
          앞은 우리가 못 한 일이고 뒤는 학생이 할 일이다. 건수는 관리자 '마감일 없음'이 센다. */ ''}
-    ${/* 이름 '마감일 확인 필요' → '날짜 없는 저장 공고' (2026-11-15 · 개발자 결정 11-02) — 달력에 못 찍는 저장 공고라는 사실만 말한다 */ ''}
-    ${undated.length ? `<h5 class="cal-sec">날짜 없는 저장 공고 ${undated.length}개</h5>
+    ${/* 이름 '마감일 확인 필요' → '날짜 없는 저장 공고' (2026-11-15 · 개발자 결정 11-02) — 달력에 못 찍는 저장 공고라는 사실만 말한다
+         → '날짜 없는 공고' (2026-12-07 해피토크 정리 — 보관함 화면 안이라 '저장'은 화면 제목 되풀이) */ ''}
+    ${undated.length ? `<h5 class="cal-sec">날짜 없는 공고 ${undated.length}개</h5>
       ${undated.map((s) => calRowHtml(s, { save: true })).join('')}` : ''}
     ${closed.length ? `<details class="cal-kosaf">
-        <summary>이미 마감된 저장 공고 ${closed.length}건</summary>
+        <summary>마감된 공고 ${closed.length}건</summary>
         ${closed.map((s) => calRowHtml(s, { badge: false, save: true })).join('')}
       </details>` : ''}`);
 }
@@ -183,7 +184,7 @@ function renderApplications() {
     if (window.Mascot) Mascot.syncApps(false);
     $('#apps-list').innerHTML = dataState === 'wait'
       ? (typeof skeletonRows === 'function' ? skeletonRows(3) : '')
-      : '<p class="empty">공고 목록을 받아오지 못했어요<br /><span class="empty-sub">연결되면 신청 내역이 다시 보여요 · 기록은 그대로 있어요</span></p>';
+      : '<p class="empty">공고 목록을 받아오지 못했어요<br /><span class="empty-sub">당겨서 새로고침하면 다시 보여요</span></p>';
     $('#apps-select-toggle').hidden = true;
     return;
   }
@@ -241,7 +242,7 @@ function renderApplications() {
   list.classList.toggle('selecting', appsSelectMode);
   list.innerHTML = apps.length
     ? rows.map((r) => appCard(r.app, r.sch)).join('')
-    : '<p class="empty">아직 준비한 장학금이 없어요<br /><span class="empty-sub">공고를 고르면 서류 준비가 여기에 쌓여요</span></p><button class="btn btn-ghost btn-empty" data-go="explore">장학금 둘러보기</button>';
+    : '<p class="empty">아직 준비한 장학금이 없어요</p><button class="btn btn-ghost btn-empty" data-go="explore">장학금 둘러보기</button>';
 
   /* 항목이 없으면 관리 장치를 통째로 숨긴다 — 빈 화면에 쓸 수 없는 버튼을 두지 않는다 */
   $('#apps-select-toggle').hidden = !apps.length;
@@ -358,7 +359,7 @@ function forgetLearned(key) {
   saveState();
   if (typeof formInvalidatePlan === 'function') formInvalidatePlan();
   renderMy();
-  toast('삭제 완료 · 다음 신청서에서 다시 질문');
+  toast('지웠어요');
 }
 
 function renderMy() {
@@ -464,7 +465,7 @@ async function renderLogins() {
   if (typeof authUser !== 'function' || !authUser()) {
     el.innerHTML = `<div class="my-card trash-empty">
         <p class="trash-empty-title">로그인한 계정이 없어요</p>
-        <p class="legal-loading">로그인하면 이 계정에 언제 어느 기기로 접속했는지 여기에 쌓여요.</p>
+        <p class="legal-loading">로그인하면 접속 기록이 보여요.</p>
       </div>`;
     return;
   }
@@ -474,14 +475,13 @@ async function renderLogins() {
     /* 🔴 못 읽은 것을 '없다'로 말하지 않는다 */
     el.innerHTML = `<div class="my-card trash-empty">
         <p class="trash-empty-title">기록을 불러오지 못했어요</p>
-        <p class="legal-loading">인터넷이 끊겼거나 서버 준비가 아직 안 됐어요. 잠시 뒤 다시 열어 주세요.</p>
+        <p class="legal-loading">잠시 뒤 다시 열어 주세요.</p>
       </div>`;
     return;
   }
   if (!r.items.length) {
     el.innerHTML = `<div class="my-card trash-empty">
         <p class="trash-empty-title">아직 기록이 없어요</p>
-        <p class="legal-loading">다음 로그인부터 여기에 쌓여요.</p>
       </div>`;
     return;
   }
@@ -509,46 +509,46 @@ async function renderLogins() {
       제각기 목록을 들고 있으면 한쪽만 고쳐져 갈라진다(이 저장소가 반복해 겪은 사고다). */
 const FAQ_ITEMS = [
   ['신청', '이 앱에서 신청까지 끝나나요?',
-    '아니요. 한대장은 <strong>신청 준비까지</strong> 도와줍니다. 최종 신청·접수는 한국장학재단, 각 대학, 각 재단 같은 공식 접수처에서 직접 하셔야 해요. 그래서 앱은 "신청 완료"라고 쓰지 않고 "신청 준비 완료"라고 적습니다.'],
+    '아니요. <strong>신청 준비까지</strong>만 해요. 최종 접수는 한국장학재단·학교·재단 같은 공식 접수처에서 직접 해요. 그래서 "신청 완료" 대신 "신청 준비 완료"라고 적어요.'],
   ['신청', '신청 준비를 끝내면 그다음은 어떻게 되나요?',
-    '신청내역에 <strong>신청 준비 완료 → 공식 제출 → 심사 → 선정 발표</strong> 네 단계로 남습니다. 앱은 학교·재단 전산을 볼 수 없어서 <strong>제출과 결과는 학생이 직접 기록</strong>합니다("제출했어요", "선정·미선정" 버튼). 심사 단계만 제출 기록과 마감 경과로 앱이 표시해요.'],
+    '신청내역에 <strong>신청 준비 완료 → 공식 제출 → 심사 → 선정 발표</strong> 순서로 남아요. <strong>제출과 결과는 직접 기록</strong>해요. 심사는 제출을 기록하고 마감이 지나면 표시돼요.'],
   ['신청', '대장님(도우미)은 무엇을 답해 주나요?',
-    '앱이 <strong>이미 알고 있는 것</strong>만 답합니다 — 등록된 공고, 필요한 서류, 내 신청 현황, 공고 원문에서 뽑아 둔 문장이에요. 모르는 것은 지어내지 않고 "못 찾았다"고 말합니다.'], // 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내)
+    '<strong>앱에 있는 것</strong>만 답해요 — 등록된 공고·필요한 서류·내 신청 현황·공고 원문에서 뽑은 문장. 없으면 "못 찾았다"고 해요.'], // 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내)
 
   ['공고·매칭', '우리 학교 공고가 안 보여요.',
-    '지금 공고 원문을 모으고 있는 학교가 정해져 있어요. 그 밖의 학교라도 <strong>전국 대상 공고</strong>와 <strong>한국장학재단이 아는 재단 장학금</strong>은 그대로 보입니다.'],
+    '공고를 모으는 학교가 정해져 있어요. 다른 학교라도 <strong>전국 대상 공고</strong>와 <strong>한국장학재단이 아는 재단 장학금</strong>은 보여요.'],
   ['공고·매칭', '자격 요건이 안 적힌 공고가 있어요.',
-    '그 공고에서는 자격 요건을 <strong>공고 원문에서 직접 확인</strong>해 주세요. 앱이 짐작해서 채우지 않습니다.'], // 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내)
+    '<strong>공고 원문에서 직접 확인</strong>해 주세요.'], // 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내)
   ['공고·매칭', '금액이 안 보이는 공고가 있어요.',
-    '공고 원문에 금액이 적혀 있지 않거나 첨부파일에만 있는 경우예요. 그 공고의 카드에는 지어낸 숫자를 적지 않고 <strong>금액 줄을 비워</strong> 둡니다. 홈의 합계에는 <strong>금액을 확인한 공고들의 중앙값</strong>으로 어림잡아 더하고 숫자 앞에 "약"을 붙여요. 홈의 금액을 누르면 <strong>금액 상세</strong>에서 내역을 볼 수 있어요.'], // 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내)
+    '원문에 금액이 없거나 첨부파일에만 있는 공고예요. 카드에는 <strong>금액을 비워</strong> 두고, 홈 합계에는 <strong>금액을 확인한 공고들의 중앙값</strong>으로 어림해 더해요. 홈의 금액을 누르면 <strong>금액 상세</strong>에서 내역이 보여요.'], // 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내)
   ['공고·매칭', '저장(북마크)한 공고는 어디에 남나요?',
-    '<strong>이 기기에만</strong> 남습니다. 로그인해도 저장 목록은 서버로 올라가지 않아서, 기기를 바꾸면 다시 저장하셔야 해요.'],
+    '<strong>이 기기에만</strong> 남아요. 로그인해도 저장 목록은 서버로 가지 않아 기기를 바꾸면 다시 저장해야 해요.'],
   ['공고·매칭', '달력에 왜 몇 개만 표시되나요?',
-    '상시로 찍는 것은 <strong>신청하거나 저장한 공고</strong>의 마감일(파랑)과 발표일(빨강)뿐입니다. 전부 찍으면 하루에 스무 건이 넘는 날이 있어 달력이 읽히지 않아요. 나머지는 <strong>날짜를 누르면</strong> 그날 것만 펼쳐집니다.'],
+    '<strong>신청하거나 저장한 공고</strong>의 마감일(파랑)과 발표일(빨강)만 찍혀요. 나머지는 <strong>날짜를 누르면</strong> 그날 것만 보여요.'],
 
   ['알림', '알림이 안 와요.',
-    '설정 → 알림에서 켜 주세요. <strong>아이폰은 홈 화면에 앱을 추가해야만</strong> 알림이 옵니다(사파리 탭에서는 안 옵니다). 폰에서 알림을 차단해 두었다면 설정 → 앱 권한에 바꾸는 방법이 적혀 있어요.'],
+    '설정 → 알림에서 켜 주세요. <strong>아이폰은 홈 화면에 앱을 추가해야</strong> 알림이 와요. 폰에서 차단했다면 설정 → 앱 권한을 보세요.'],
   ['알림', '어떤 알림이 오나요?',
-    '다섯 가지입니다 — <strong>내 조건에 맞는 새 공고</strong>, <strong>마감 하루 전·당일</strong>, <strong>제출 기록을 안 한 공고</strong>, <strong>우리 학교 게시판 새 공고</strong>, <strong>마감 지난 공고의 결과 기록</strong>. 설정 → 알림에서 항목마다 따로 끄고 켤 수 있어요.'],
+    '<strong>내 조건에 맞는 새 공고</strong>, <strong>마감 하루 전·당일</strong>, <strong>제출 기록을 안 한 공고</strong>, <strong>우리 학교 게시판 새 공고</strong>, <strong>마감 지난 공고의 결과 기록</strong> 다섯 가지예요.'],
 
   ['계정·기기', '내 정보는 어디에 저장되나요?',
-    '기본은 <strong>이 기기 안</strong>입니다. 로그인하면 기기를 바꿔도 이어 쓸 수 있도록 프로필과 신청내역이 서버에 저장되고, 낯선 기기를 알아차릴 수 있게 <strong>로그인한 시각과 기기 종류</strong>도 함께 남습니다(설정 → 로그인 활동에서 볼 수 있어요).'],
+    '기본은 <strong>이 기기 안</strong>이에요. 로그인하면 프로필·신청내역과 <strong>로그인한 시각·기기 종류</strong>가 서버에 저장돼요. 로그인 기록은 설정 → 로그인 활동에서 보여요.'],
   ['계정·기기', '기기를 바꾸면 이어서 쓸 수 있나요?',
-    '로그인하면 새 기기에서 프로필과 신청내역을 받아옵니다. 로그인하지 않으면 정보가 그 기기에만 남습니다.'],
+    '로그인하면 새 기기에서 프로필과 신청내역을 받아와요. 로그인하지 않으면 그 기기에만 남아요.'],
   ['계정·기기', '로그인하지 않아도 쓸 수 있나요?',
-    '네. 공고 검색·추천·알림·서류 보관함까지 <strong>로그인 없이 그대로</strong> 됩니다. 로그인은 기기를 바꿀 때 이어 쓰기 위한 것이에요.'],
+    '네. 공고 검색·추천·알림·서류함 모두 <strong>로그인 없이</strong> 돼요. 로그인은 기기를 바꿀 때 이어 쓰기용이에요.'],
 
   ['개인정보', '주민등록번호·계좌번호·증명서류도 서버에 올라가나요?',
-    '아니요. 이 셋은 <strong>서버로 보내지 않습니다</strong>. 기기 안에만 저장되고, 서버로 나가는 사본에서 떼어냅니다.'],
+    '아니요. 셋 다 <strong>이 기기에만</strong> 저장되고 서버로 보내지 않아요.'],
   ['개인정보', '기초생활수급·장애 같은 정보는요?',
-    '민감정보라 <strong>따로 동의하셨을 때만</strong> 서버에 올라갑니다. 동의하지 않으셔도 기기 안에는 그대로 남아 <strong>매칭은 똑같이</strong> 됩니다.'],
+    '민감정보라 <strong>따로 동의했을 때만</strong> 서버에 올라가요. 동의하지 않아도 <strong>매칭은 똑같이</strong> 돼요.'],
 
   ['요금·기타', '유료인가요?',
-    '공고 검색·추천·알림은 무료입니다. 앞으로 유료 기능이 생기면 쓰기 전에 분명히 안내하고 동의를 받습니다.'],
+    '공고 검색·추천·알림은 무료예요. 유료 기능이 생기면 쓰기 전에 안내하고 동의를 받아요.'],
   ['요금·기타', '잘못 지웠어요. 되살릴 수 있나요?',
-    '설정 → 휴지통에서 되살릴 수 있어요. 지운 신청내역과 서류는 <strong>30일 동안</strong> 남습니다.'],
+    '설정 → 휴지통에서 되살릴 수 있어요. 지운 신청내역·서류는 <strong>30일 동안</strong> 남아요.'],
   ['요금·기타', '인터넷이 없어도 열리나요?',
-    '한 번 열어 본 뒤로는 <strong>비행기 모드에서도</strong> 앱이 열리고 저장해 둔 공고·서류를 볼 수 있어요. 다만 새 공고를 받아오는 것은 연결됐을 때만 됩니다.'],
+    '한 번 열어 본 뒤로는 <strong>비행기 모드에서도</strong> 열리고 저장한 공고·서류를 볼 수 있어요. 새 공고는 연결됐을 때만 받아요.'],
 ];
 
 /* 고객센터의 '자주 찾는 질문 TOP 5' — 질문 글자로 가리킨다(번호로 가리키면 목록 순서가
@@ -621,16 +621,16 @@ function faqMarkHtml(html, q) {
 function faqListHtml() {
   const items = FAQ_ITEMS.filter((it) => (faqCat === '전체' || it[0] === faqCat) && faqHit(it, faqQuery));
 
-  /* 🔴 결과가 없을 때 — 아파트너 참고안 그대로 '검색결과가 없습니다' + 고객센터로 보내는 길.
-     여기서 막다른 길로 두면 학생이 앱을 닫는다. */
+  /* 🔴 결과가 없을 때 — 아파트너 참고안의 빈 화면 + 고객센터로 보내는 길.
+     여기서 막다른 길로 두면 학생이 앱을 닫는다.
+     (2026-12-07 해피토크 정리 — 제목은 앱 빈 상태 말투 '없어요'로 맞추고, 단추를 풀어 쓴 안내 문장은 지웠다) */
   if (!items.length) {
     return `<div class="faq-empty">
       <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="28" cy="28" r="17"/><path d="M40.5 40.5L54 54"/>
         <path d="M22.5 25.5h.02M33.5 25.5h.02"/><path d="M22 34c3.6-2.6 8.4-2.6 12 0"/>
       </svg>
-      <p class="faq-empty-title">검색결과가 없습니다</p>
-      <p class="faq-empty-sub">찾으시는 답이 없다면 고객센터에서<br />도우미에게 물어보거나 문의를 남기실 수 있어요.</p>
+      <p class="faq-empty-title">검색 결과가 없어요</p>
       <button type="button" class="btn btn-outline" id="btn-faq-to-support">고객센터 가기</button>
     </div>`;
   }
@@ -651,11 +651,12 @@ function faqRefresh() {
   if (!list) return;
   list.innerHTML = faqListHtml();
 
-  /* 검색 중일 때만 몇 건인지 말한다(아파트너 참고안의 파란 ⓘ 줄) */
+  /* 검색 중일 때만 몇 건인지 말한다(아파트너 참고안의 파란 ⓘ 줄).
+     0건이면 숨긴다(2026-12-07) — 빈 화면 제목 「검색 결과가 없어요」와 같은 말을 두 번 하게 된다 */
   if (banner) {
     const n = list.querySelectorAll('.faq-item').length;
-    banner.hidden = !faqQuery;
-    if (faqQuery) banner.innerHTML = `<strong>"${esc(faqQuery)}"</strong>에 대한 결과가 ${n}개입니다.`;
+    banner.hidden = !faqQuery || !n;
+    if (faqQuery && n) banner.innerHTML = `<strong>"${esc(faqQuery)}"</strong> 결과 ${n}개`;
   }
 
   const go = $('#btn-faq-to-support');
@@ -694,7 +695,7 @@ function renderFaq() {
   el.innerHTML = `
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input type="search" id="faq-search" placeholder="질문을 입력해주세요" maxlength="40" autocomplete="off" aria-label="자주 묻는 질문 검색" />
+      <input type="search" id="faq-search" placeholder="질문 검색" maxlength="40" autocomplete="off" aria-label="자주 묻는 질문 검색" />
       <button type="button" id="faq-search-clear" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <div class="faq-cats" id="faq-cats">${chips}</div>
@@ -796,11 +797,8 @@ function renderSupport() {
   const 문의 = supportConfigured()
     ? `${/* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}${SUPPORT_CONFIG.hours ? `<p class="sup-desc">응대 시간은 ${esc(SUPPORT_CONFIG.hours)}입니다.</p>` : ''}
        <button type="button" class="btn btn-outline" id="btn-support-mail">문의 메일 쓰기</button>`
-    : `<p class="sup-desc">한대장은 아직 시범 개발 중이라 <strong>따로 받아 볼 문의처를 두지 않았어요.</strong>
-         정해지면 이 자리에 적고 그때부터 받습니다(이용약관 9번과 같은 내용이에요).</p>
-       <p class="sup-desc">그때까지는 위의 <strong>대장님</strong>에게 물어봐 주세요.
-         내 정보를 지우는 것은 문의 없이 바로 하실 수 있어요 — 설정의 <strong>탈퇴</strong>(서버 정보),
-         MY 의 <strong>데이터 초기화</strong>(이 기기 정보)입니다.</p>`;
+    : `<p class="sup-desc"><strong>아직 문의처를 두지 않았어요.</strong></p>
+       <p class="sup-desc">내 정보 삭제는 설정의 <strong>탈퇴</strong>(서버 정보) · MY의 <strong>데이터 초기화</strong>(이 기기 정보)로 해요.</p>`;
 
   el.innerHTML = `
     <div class="my-card">
@@ -821,8 +819,8 @@ function renderSupport() {
 
     <div class="my-card">
       <p class="wallet-title">진단 정보</p>
-      <p class="sup-desc">문의할 때 아래 정보를 함께 보내 주세요.${/* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) — 권유 꾸밈 */ ''}
-        <strong>이름·학교·성적 같은 개인정보는 들어 있지 않아요.</strong></p>
+      <p class="sup-desc">문의할 때 함께 보내 주세요.${/* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) — 권유 꾸밈 */ ''}
+        <strong>개인정보는 들어 있지 않아요.</strong></p>
       <div class="sup-diag">${supportDiagnostics()
         .map(([k, v]) => `<div class="sup-diag-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
       <button type="button" class="btn btn-outline" id="btn-support-copy">진단 정보 복사</button>
@@ -843,7 +841,7 @@ function renderSupport() {
     mail.addEventListener('click', () => {
       /* 🔴 메일 앱을 여는 것뿐이다 — 앱이 대신 보내지 않는다. 학생이 내용을 보고 직접 보낸다.
          진단 정보를 본문에 미리 넣어 두되, 보내기 전에 눈으로 볼 수 있는 자리에 둔다. */
-      const body = `\n\n\n--- 아래는 문제를 찾는 데 쓰는 정보입니다 (개인정보 없음) ---\n${supportDiagText()}\n`;
+      const body = `\n\n\n--- 진단 정보 (개인정보 없음) ---\n${supportDiagText()}\n`;
       location.href = `mailto:${encodeURIComponent(SUPPORT_CONFIG.email)}`
         + `?subject=${encodeURIComponent('[한대장] 문의')}&body=${encodeURIComponent(body)}`;
     });
@@ -855,8 +853,9 @@ function renderSupport() {
       앱만 된다). 그래서 '눌러서 폰 설정으로 이동'은 만들 수 없고, 대신 **지금 권한 상태를
       보여 주고 어디로 가야 하는지 글로 안내**한다. 있지도 않은 버튼을 만들어 두면
       눌러도 아무 일이 없어 더 나쁘다.
-   🔴 라이선스 목록은 **실제로 싣는 것만** 적는다. 이 앱은 CSP 가 바깥 스크립트를 막아
-      자바스크립트 라이브러리를 하나도 싣지 않고, 바깥에서 받는 것은 글꼴 하나뿐이다. */
+   🔴 라이선스 목록은 **실제로 싣는 것만** 적는다. CSP 가 바깥 스크립트를 막아 바깥에서 받는 것은 글꼴 하나뿐이다.
+      ⚠️ 저장소에 둔 남의 라이브러리 둘(three.js mascot/three.min.js · pdf.js pdfjs/)은 아직 이 목록에 없다 — 별건.
+         화면의 「바깥 자바스크립트 라이브러리를 하나도 싣지 않습니다」는 사실이 아니라 2026-12-07 해피토크 정리 때 지웠다. */
 const OSS_LICENSES = [
   ['Pretendard', 'SIL Open Font License 1.1', 'https://github.com/orioncactus/pretendard'],
 ];
@@ -885,19 +884,14 @@ function renderPerms() {
         <p class="perm-name">알림</p>
         <p class="perm-value nf-status-${p.cls}">${esc(p.text)}</p>
       </div>
-      ${blocked ? `<p class="perm-how"><strong>폰에서 차단해 두셨어요.</strong> 앱에서는 다시 물을 수 없고,
-        폰 설정에서 직접 바꿔야 합니다.</p>
+      ${blocked ? `<p class="perm-how">폰 설정에서 바꿔 주세요.</p>
       <p class="perm-how perm-steps">아이폰: 설정 → 알림 → 한대장 → 알림 허용<br />
         안드로이드: 설정 → 앱 → 한대장 → 알림</p>`
-      : `<p class="perm-how">알림을 켜고 끄는 것은 <strong>설정 → 알림</strong>에서 합니다.
-        폰 설정에서 아예 차단해 두면 앱에서는 되돌릴 수 없어요.</p>`}
-      <p class="perm-how">한대장은 <strong>웹앱</strong>이라 사진·카메라·연락처 권한을 쓰지 않습니다.
-        서류 보관함에 파일을 올릴 때만 그때그때 파일을 고르게 되어 있고, 앱이 폰 안을 뒤지지 않습니다.</p>
+      : `<p class="perm-how">켜고 끄기는 <strong>설정 → 알림</strong>에서 해요.</p>`}
+      <p class="perm-how">사진·카메라·연락처 권한은 쓰지 않아요. 서류함에는 직접 고른 파일만 들어가요.</p>
     </section>
     <section class="perm-sec">
       <p class="perm-title">오픈소스 라이선스</p>
-      <p class="perm-lead">이 앱은 바깥 자바스크립트 라이브러리를 하나도 싣지 않습니다(보안 설정이 막습니다).
-        바깥에서 받아 쓰는 것은 아래 글꼴 하나뿐이에요.</p>
       ${OSS_LICENSES.map(([name, lic, url]) => `
         <div class="perm-state">
           <div>
@@ -970,7 +964,7 @@ async function renderTerms() {
       말과 다르게 굴면 안 되므로 묻는 문장에도 그렇게 적는다. */
 async function withdrawAccount() {
   if (typeof authUser !== 'function' || !authUser()) {
-    toast('로그인한 계정이 없어요 — 지울 서버 정보가 없습니다');
+    toast('로그인한 계정이 없어요');
     return;
   }
   if (!confirm('서버에 저장된 프로필·신청내역을 지울까요?\n이 기기의 정보는 그대로 남습니다.')) return;
@@ -1091,14 +1085,14 @@ async function trashRestore(key) {
     renderApplications();
     renderHome();
     /* 내려간 공고의 기록은 되살려도 신청 내역에 안 보인다(2026-10-02) — 보인다고 말하지 않는다 */
-    toast(findSch(t.app.id) ? '신청내역으로 되살렸어요' : '되살렸어요 · 공고가 목록에 다시 올라오면 신청내역에 보여요');
+    toast(findSch(t.app.id) ? '신청내역으로 되살렸어요' : '되살렸어요 · 공고가 다시 올라오면 신청내역에 보여요');
   } else {
     let rec;
     try { rec = await trashTx('readonly', (st) => st.get(rest)); } catch (e) { rec = null; }
     if (!rec) { toast('그 파일을 찾지 못했어요'); return; }
     /* 🔴 그 자리에 다른 파일이 있으면 **덮어쓰지 않는다** — 되살리려다 멀쩡한 서류를
        잃는 것은 휴지통이 막으려던 바로 그 일이다. */
-    if (walletCache[rec.slot]) { toast('그 칸에 이미 다른 서류가 있어요 · 먼저 지우거나 교체해 주세요'); return; }
+    if (walletCache[rec.slot]) { toast('그 칸에 이미 다른 서류가 있어요 · 먼저 지워 주세요'); return; }
     await walletTx('readwrite', (st) => st.put({
       slot: rec.slot, name: rec.name, type: rec.type, blob: rec.blob, savedAt: rec.savedAt,
       ...(rec.dataUrl ? { dataUrl: rec.dataUrl } : {}),
@@ -1107,7 +1101,7 @@ async function trashRestore(key) {
     await walletRefresh();
     /* 프로필 사진을 되살렸으면 MY·홈·양식 문서가 바로 알아야 한다 — 안 그러면 다시 켤 때까지 첫 글자만 보인다 */
     if (rec.slot === PHOTO_SLOT) { await photoRefresh(); if (!$('#screen-home').hidden) renderHome(); }
-    toast(rec.slot === PHOTO_SLOT ? '프로필 사진을 되살렸어요' : '서류 보관함으로 되살렸어요');
+    toast(rec.slot === PHOTO_SLOT ? '프로필 사진을 되살렸어요' : '서류함으로 되살렸어요');
   }
   renderTrash();
 }
@@ -1200,7 +1194,7 @@ function renderWallet() {
       if (!file) return;
       if (file.size > 10 * 1024 * 1024) { toast('10MB 이하 파일만 가능'); return; }
       await walletPut(inp.dataset.slot, file);
-      toast('보관함 저장 완료');
+      toast('저장했어요');
       renderWallet();
     })
   );
@@ -1212,7 +1206,7 @@ function renderWallet() {
   );
   $$('#my-wallet [data-del]').forEach((btn) =>
     btn.addEventListener('click', async () => {
-      if (!confirm('이 서류를 보관함에서 삭제할까요?')) return;
+      if (!confirm('이 서류를 삭제할까요?')) return;
       await walletDeleteSlot(btn.dataset.del);
       renderWallet();
     })

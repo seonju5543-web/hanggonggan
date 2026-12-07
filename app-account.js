@@ -178,7 +178,7 @@ function renderAccountCard() {
        <p class="acc-mail">${esc(u.email || '로그인됨')}</p>
        <button type="button" class="acc-out" id="btn-acc-out">로그아웃</button>`
     : `<p class="acc-head">로그인</p>
-       <p class="acc-note">다른 폰에서도 내 정보와 신청 내역을 그대로 볼 수 있어요.</p>
+       <p class="acc-note">다른 폰에서도 내 정보·신청 내역이 이어져요.</p>
        <div class="acc-actions">
          <button class="btn btn-primary" id="btn-acc-in">로그인</button>
          <button class="btn btn-outline" id="btn-acc-up">회원가입</button>
@@ -190,7 +190,7 @@ function renderAccountCard() {
   /* 🔴 서버 답을 기다리지 않고 바로 다시 그린다 — authSignOut 은 부르는 순간 이 기기 로그인을 지운다(서버 알림은 뒤에서) */
   if (btnOut) btnOut.addEventListener('click', () => {
     authSignOut();
-    toast('로그아웃 · 이 기기의 정보는 그대로 유지');
+    toast('로그아웃 · 이 기기 정보는 남아요');
     renderMy();
   });
 }
@@ -222,7 +222,7 @@ function authProvidersHtml() {
   const list = (typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.providers) || [];
   const known = list.filter((p) => AUTH_PROVIDERS[p]);
   if (!known.length) return '';
-  return `<div class="auth-or"><span>또는 간편하게</span></div>
+  return `<div class="auth-or"><span>또는</span></div>
     <div class="auth-social">${known.map((p) => {
       const m = AUTH_PROVIDERS[p];
       return `<button type="button" class="auth-social-btn auth-${esc(p)}" data-oauth="${esc(p)}"
@@ -245,7 +245,7 @@ function renderAuthSheet(errText, okText) {
   const pwField = (label, auto) => `
       <label class="field">
         <span class="field-label">${label}</span>
-        <input type="password" id="in-auth-pw" placeholder="비밀번호" autocomplete="${auto}" />
+        <input type="password" id="in-auth-pw" autocomplete="${auto}" />
       </label>`;
 
   let mid = '';
@@ -262,11 +262,10 @@ function renderAuthSheet(errText, okText) {
         <span>(필수) <a href="terms.html" target="_blank" rel="noopener">이용약관 · 개인정보처리방침</a>에 동의합니다</span>
       </label>`;
   } else if (mode === 'reset') {
-    mid = `<p class="auth-lead">가입할 때 쓴 이메일로 비밀번호 재설정 링크를 보냅니다.</p>`
+    mid = `<p class="auth-lead">가입한 이메일을 적어 주세요.</p>`
       + emailField;
   } else {
-    mid = `<p class="auth-lead">새로 쓸 비밀번호를 정해 주세요.</p>`
-      + pwField('새 비밀번호 (6자 이상)', 'new-password');
+    mid = pwField('새 비밀번호 (6자 이상)', 'new-password');
   }
 
   const goLabel = { in: '로그인', up: '가입하기', reset: '재설정 메일 보내기', newpw: '비밀번호 바꾸기' }[mode];
@@ -359,7 +358,7 @@ async function authSubmit() {
     return;
   }
   if (r.needsEmailConfirm) {
-    renderAuthSheet(null, '가입 확인 메일 발송 — 메일의 링크를 누른 뒤 로그인해 주세요.');
+    renderAuthSheet(null, '가입 확인 메일의 링크를 누른 뒤 로그인해 주세요.');
     return;
   }
 

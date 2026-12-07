@@ -68,7 +68,7 @@ function checkNumber(text, lim) {
   if (t === '') return { ok: true, value: null };
   const range = lim.min + '~' + lim.max + (lim.unit || '');
   if (!numberShapeOk(t, lim.decimals) || t === '.' || /\.$/.test(t)) {
-    return { ok: false, msg: lim.label + '은(는) ' + range + ' 사이 숫자로 적어 주세요' };
+    return { ok: false, msg: lim.label + ' ' + range + ' 사이 숫자로 적어 주세요' };
   }
   const n = Number(t);
   if (!(n >= lim.min && n <= lim.max)) {
@@ -121,7 +121,7 @@ function checkBirthDate(text) {
   const lim = PROFILE_LIMITS.birthYear;
   const last = new Date(Date.UTC(y, m, 0)).getUTCDate();   // 그 달의 마지막 날(윤년 포함)
   if (y < lim.min || y > lim.max || m < 1 || m > 12 || day < 1 || day > last) {
-    return { ok: false, msg: '있을 수 없는 생년월일이에요 — 다시 확인해 주세요' };
+    return { ok: false, msg: '있을 수 없는 생년월일이에요' };
   }
   return { ok: true };
 }

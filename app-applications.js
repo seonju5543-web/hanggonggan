@@ -80,23 +80,23 @@ function appCard(app, sch) {
       앱이 모르는 것은 여기 올리지 않는다(원칙 8-1).
    🔴 무거운 동작(양식 작성·제출처 열기)은 **상세 시트로 보낸다.** 여기에 같은 버튼을
       한 벌 더 만들면 제출 흐름이 두 곳으로 갈라진다. */
-function nextAction(app, sch, step, d, closed) {
+/* 2026-12-07 해피토크 정리 — 카드가 이미 말하는 것(「서류 작성 필요」·「준비 중 n/4」·「마감」 배지·단계 이름)과
+   펼침 목록의 「접수 마감」 줄이 말하는 마감은 여기서 되풀이하지 않는다. 글이 빈 갈래는 단추만, 둘 다 비면 줄이 없다(appLogHtml) */
+function nextAction(app, sch, step, closed) {
   const go = (label) => `<button class="app-next-btn" data-detail="${esc(sch.id)}">${label}</button>`;
-  if (app.pending) return { text: '신청서 작성이 남았어요', btn: go('이어서 작성') };
+  if (app.pending) return { text: '', btn: go('이어서 작성') };
   if (step === 0 && !closed) {
     /* 준비 체크리스트가 남았으면 그것이 다음 할 일이다 (2026-10-13 ③) — 체크는 상세 시트에서 */
     const pc = prepChecklist(app, sch);
-    if (!pc.complete) return { text: `준비 중 ${pc.done}/${pc.total} · 남은 것: ${pc.items.filter((i) => !i.done).map((i) => i.label).join(' · ')}`, btn: go('준비 이어서') };
+    if (!pc.complete) return { text: `남은 것: ${pc.items.filter((i) => !i.done).map((i) => i.label).join(' · ')}`, btn: go('준비 이어서') };
   }
   if (step === 0) {
     return closed
-      ? { text: '접수가 마감됐어요. 제출하셨나요?',
+      ? { text: '제출하셨나요?',
           btn: `<button class="app-next-btn" data-mark-submit="${esc(app.id)}">제출했다고 기록</button>` }
-      : { text: `아직 제출 기록이 없어요${sch.deadline ? ' · 마감 ' + esc(d.label) : ''}`,   // 마감을 모르면 말하지 않는다(2026-11-15)
-          btn: go('제출하러 가기') };
+      : { text: '아직 제출 기록이 없어요', btn: go('제출하러 가기') };   // 카드의 「신청 준비 완료」를 '이미 냈다'로 읽지 않게(원칙 1)
   }
-  if (step === 1) return { text: '결과가 나오면 아래에 기록해 주세요', btn: '' };   // 2026-11-21 개발자 지시로 줄임(학생이 읽지 않는 안내)
-  if (step === 2) return { text: '결과가 나오면 아래에 기록해 주세요', btn: '' };
+  if (step === 1 || step === 2) return { text: '', btn: '' };   // 결과 기록은 아래 「선정」·「미선정」 단추가 말한다
   return { text: app.result === 'won' ? '선정으로 기록됨' : '미선정으로 기록됨', btn: '' };
 }
 
@@ -161,7 +161,7 @@ function appLogHtml(app, sch, step) {
     return `
       <div class="app-log"${appsLogOpen.has(app.id) ? '' : ' hidden'}>
         <div class="app-done${app.result === 'won' ? ' app-done-won' : ''}">
-          <p>${app.result === 'won' ? '선정으로 기록되었어요' : '미선정으로 기록되었어요'}${
+          <p>${app.result === 'won' ? '선정' : '미선정'}${
             app.resultAt ? ' · ' + esc(app.resultAt) : ''}</p>
           ${/* 🔴 잘못 눌렀을 때 되돌아갈 길 — 없으면 오누름이 영영 남는다 */ ''}
           <button class="app-log-btn" data-undo-result="${esc(app.id)}">기록 취소</button>
@@ -172,13 +172,14 @@ function appLogHtml(app, sch, step) {
   const row = (done, label, value) =>
     `<li class="${done ? 'done' : ''}"><b>${esc(label)}</b>${value ? `<span>${value}</span>` : ''}</li>`;
   const closed = sch.deadline && d.days < 0;
-  const next = nextAction(app, sch, step, d, closed);
+  const next = nextAction(app, sch, step, closed);
+  /* 글이 없으면 <p> 를 안 그린다(flex:1 인 빈 칸이 남는다) · 글도 단추도 없으면 줄을 통째로 안 그린다(빈 밑줄 줄이 남는다) */
   return `
     <div class="app-log"${appsLogOpen.has(app.id) ? '' : ' hidden'}>
-      <div class="app-next">
-        <p>${esc(next.text)}</p>
+      ${next.text || next.btn ? `<div class="app-next">
+        ${next.text ? `<p>${esc(next.text)}</p>` : ''}
         ${next.btn}
-      </div>
+      </div>` : ''}
       ${docChecklistHtml(sch)}
       <ul class="app-log-list">
         ${sch.deadline ? row(!!closed, '접수 마감', esc(sch.deadline) + (closed ? ' 지남' : ' · ' + esc(d.label))) : ''}
@@ -366,9 +367,8 @@ const CAL_KIND_ORDER = { wait: 0, mine: 1 };
 const CAL_DOTS_MAX = 3;
 
 /* 달력 장학금 · 대외활동 칩 (2026-11-21 개발자 「신청내역에서 대외활동과 장학금이 구분되게」) — 보관함과 같은 kindFilter ·
-   점·이 달 숫자·날짜 목록이 고른 쪽만 · 대외활동만 볼 때는 「이날 마감되는 공고」(장학)도 뺀다 · 고른 칩은 앱을 닫을 때까지(기기에 저장하지 않는다 — 보관함 칩과 같다) */
+   점·날짜 목록이 고른 쪽만 · 대외활동만 볼 때는 「이날 마감되는 공고」(장학)도 뺀다 · 고른 칩은 앱을 닫을 때까지(기기에 저장하지 않는다 — 보관함 칩과 같다) */
 let calKind = 'all';
-const CAL_KIND_NOUN = { all: '공고', sch: '장학금', act: '대외활동' };   // 「이 달에는 내 ○○이 없어요」 — 셋 다 받침이 있어 「이」
 function calMineKind(ctx) {
   const kf = kindFilter(ctx.mine, calKind, 'cal-kind', { counts: false });
   calKind = kf.kind;
@@ -384,13 +384,6 @@ function renderCalendar() {
   const today = isoOf(todayStart());
   const days = new Date(ms.getFullYear(), ms.getMonth() + 1, 0).getDate();
   const lead = new Date(ms.getFullYear(), ms.getMonth(), 1).getDay();
-
-  /* 🔴 **점이 아니라 공고를 센다** (2026-09-07 코드 리뷰). 한 공고가 마감일과 발표일에
-     각각 점을 가지면 '내 공고 2건'이 된다 — 학생은 하나만 담았는데 둘이라고 말하는 셈이다. */
-  const idsOf = (pick) => new Set(Object.values(marks)
-    .flatMap((list) => list.filter(pick).map((m) => m.id)));
-  const mineCount = idsOf(() => true).size;
-  const waitCount = idsOf((m) => m.kind === 'wait').size;
 
   let cells = '';
   for (let i = 0; i < lead; i++) cells += '<div class="cal-cell cal-pad" aria-hidden="true"></div>';
@@ -416,8 +409,8 @@ function renderCalendar() {
       <span class="cal-month">${ms.getFullYear()}년 ${ms.getMonth() + 1}월</span>
       <button class="cal-nav" data-cal-move="1" aria-label="다음 달">›</button>
     </div>
-    ${/* 칩으로 거른 때는 이름도 그쪽으로 — 「이 달에는 내 공고가 없어요」는 거른 다른 쪽이 있으면 틀린 말이 된다(리뷰 2026-11-21) */ ''}
-    <p class="cal-sum">${mineCount ? `내 ${CAL_KIND_NOUN[kf.kind]} ${mineCount}건${waitCount ? ` · 발표 ${waitCount}건` : ''}` : `이 달에는 내 ${CAL_KIND_NOUN[kf.kind]}이 없어요`}</p>
+    ${/* 이 달 숫자 줄(「내 공고 n건 · 발표 n건」 · 「이 달에는 내 공고가 없어요」)은 지웠다(2026-12-07 해피토크 정리) — 격자의 점을 숫자로 다시 읽는 줄이다.
+         색으로만 갈리는 점(마감·발표)을 메우는 자리는 범례와 날짜를 연 줄(calDayHtml)이고, 칸마다 낭독기 이름이 「내 공고 n건」을 읽는다 */ ''}
     <div class="cal-dow">${CAL_DOW.map((w) => `<span>${w}</span>`).join('')}</div>
     <div class="cal-grid">${cells}</div>
     ${/* 🔴 범례는 **두 종류**다 (2026-09-07 개발자 지시: "간단하고 명확히").
@@ -447,7 +440,7 @@ function calRowHtml(sch, { badge = true, save = false } = {}) {
   const sub = isActivityId(sch.id) ? (act ? activityHostLine(act) : '')
     : [amountLine(sch).text.replace(/^금액 · /, ''), knownValue(sch.headcount)].filter(Boolean).join(' · ');
   const row = `<button class="cal-row" data-detail="${esc(sch.id)}">
-      <span class="cal-row-top">${kindChipHtml(act ? { ...act, activity: true } : sch)}${mark}${d ? `<span class="badge badge-dday ${d.cls}">${d.label}</span>` : ''}${sch.formId ? '<span class="badge badge-form">앱에서 작성</span>' : ''}</span>
+      <span class="cal-row-top">${kindChipHtml(act ? { ...act, activity: true } : sch)}${mark}${d ? `<span class="badge badge-dday ${d.cls}">${d.label}</span>` : ''}</span>
       <span class="cal-row-name">${esc(sch.name)}</span>
       ${sub ? `<span class="cal-row-sub">${esc(sub)}</span>` : ''}
     </button>`;

@@ -21,7 +21,7 @@ function finalizeApply(sch, docs) {
   }
   saveState();
   const ch = officialChannel(sch);
-  toast(`'${sch.name}' 신청 준비 완료 · 최종 제출은 ${ch.label}`);
+  toast(`신청 준비 완료 · 최종 제출은 ${ch.label}`);   // 공고 이름은 넣지 않는다 — 방금 그 공고에서 누른 직후라 같은 말이고, 긴 이름이면 머리·설명이 안 갈린다(toastParts · 2026-12-07)
   const current = $$('.screen').find((s) => !s.hidden);
   if (current) showScreen(current.id.replace('screen-', ''));
 }
@@ -93,9 +93,9 @@ function renderApplyPrep(sch) {
       ${sourceNoteHtml(sch)}
       ${/* 🔴 '완료'라는 말을 학생이 아무것도 안 한 시점에 쓰지 않는다 (2026-10-13 개발자 결정). 이 시트가 뜨는 곳 —
            공고가 올린 신청서 원본이 있는 공고(2026-11-21 · 6-1) · 앱 지원문서가 없는 상시 제도. 그 밖은 앱 지원문서 작성 화면이 먼저다 */ ''}
-      <button class="btn btn-primary btn-lg" id="btn-prep-confirm">확인했어요 — 신청내역에 담기</button>
-      ${/* 정직한 신청 상태(원칙 1)는 한 마디로 — 긴 설명은 뺐다(2026-10-15) */ ''}
-      <p class="dp-note">신청내역에 담길 뿐, 학교·재단에 접수되지는 않아요.</p>
+      <button class="btn btn-primary btn-lg" id="btn-prep-confirm">신청내역에 담기</button>
+      ${/* 정직한 신청 상태(원칙 1)는 한 마디로 — 긴 설명은 뺐다(2026-10-15) · 「신청내역에 담길 뿐」은 바로 위 단추와 같은 말이라 뗐다(2026-12-07) */ ''}
+      <p class="dp-note">학교·재단에 접수되지는 않아요.</p>
     </div>`;
   /* 확인하면 **닫지 않고 그 공고의 '준비 완료' 화면을 연다** (2026-09-23 리뷰) — 다음 할 일
      (메일 접수 버튼·제출처 열기·'공식 제출 완료로 기록')이 거기 있다. 닫아 버리면 메일 접수
@@ -156,7 +156,7 @@ function amountDetailRow(m, opt) {
       ${val || o.check ? `<p class="ad-val ${o.tone || ''}">${o.check ? '<span class="ad-chk">✓</span>' : ''}${esc(val)}</p>` : ''}</div>
     ${o.note ? `<p class="ad-note">${esc(o.note)}</p>` : ''}
     ${merged ? `<details><summary>${esc(schoolOfNotice(m.mergedFrom[0]) || '다른 학교')} 외 ${merged}건</summary>
-      <div class="ad-list"><span>${/* 2026-11-21 개발자 지시로 해요체 한 줄로 줄임 */ ''}같은 공고라 금액은 한 번만 셌어요</span>
+      <div class="ad-list"><span>${/* 2026-11-21 개발자 지시로 해요체 한 줄로 줄임 · 2026-12-07 합산 방식 설명(「금액은 한 번만 셌어요」)을 뗐다 — 금액 하나와 머리줄 합계가 이미 보여 준다 */ ''}모두 같은 공고예요</span>
       ${[sch, ...m.mergedFrom].map((x) => `<span>${esc(providerUnknown(x.provider) ? (x.name || '') : x.provider)}</span>`).join('')}</div></details>` : ''}
     ${/* 층2는 우리가 읽은 공고 원문이 아니라 재단이 한국장학재단에 적어 둔 칸이다 — '원문'이라 부르지 않는다 (2026-10-03) */ ''}
     ${raw || exRaw ? `<details><summary>${sch.sourceKind === 'kosaf' ? '재단이 적어 둔 글' : '원문 보기'}</summary>
@@ -251,7 +251,7 @@ function renderDueList(keepScroll) {
     <div class="sheet-handle"></div>
     <div class="sheet-body">
       <h3 class="sheet-title">마감 ${dd} · ${lastHero.dueList.length}건</h3>
-      <p class="sheet-provider">${d === 0 ? '오늘' : `${d}일 뒤`} 마감인 매칭 공고</p>
+      ${/* 부제(「n일 뒤 마감인 매칭 공고」)는 지웠다(2026-12-07) — 제목과 줄마다의 D-n 이 같은 말을 한다 */ ''}
       ${rows}
     </div>`;
   openSheetShell(keepScroll);
@@ -266,7 +266,7 @@ function renderDraftSheet() {
     <div class="sheet-handle"></div>
     <div class="sheet-body">
       <h3 class="sheet-title">이어서 쓰기</h3>
-      <p class="sheet-provider">쓰다 만 신청서</p>
+      ${/* 부제(「쓰다 만 신청서」)는 지웠다(2026-12-07) — 제목과 아래 카드(공고 이름 · 「n분 전에 쓰던 것」)가 같은 말을 한다 */ ''}
       <div class="hero-draft-card">
         <p class="hero-draft-t">${esc(dr.sch.name || dr.sch.title || '')}</p>
         <p class="hero-draft-m">${esc(agoLabel(dr.prog.at))}에 쓰던 것</p>

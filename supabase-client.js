@@ -626,8 +626,8 @@ function syncRejectText(res) {
   const m = /constraint "([a-z0-9_]+)"/i.exec(String(j.message || ''));
   const field = (m && SYNC_REJECT_FIELD[m[1]]) || '';
   return field
-    ? `${field} 값이 올바르지 않아 서버에 저장하지 못했어요. 프로필에서 다시 확인해 주세요`
-    : '프로필에 저장할 수 없는 값이 있어 서버에 올리지 못했어요';
+    ? `서버에 저장하지 못했어요 · ${field} 값을 내 정보에서 고쳐 주세요`
+    : '서버에 저장하지 못했어요 · 내 정보의 값을 확인해 주세요';
 }
 /** 실패 한 가지 모양으로 — 거절이면 `rejected: true` 와 한국어 문장을 함께 준다. */
 function syncFail(res) {
