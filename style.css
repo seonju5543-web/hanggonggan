@@ -323,7 +323,6 @@ a.btn { text-decoration: none; }
    정문 투어링으로 바뀌었다(파일 끝 '시작 화면' 절 · 노션 UI-3). 되살리지 말 것. */
 .onboard-note { text-align: center; font-size: var(--t-sm); color: var(--text-weak); margin-top: 14px; }
 .onboard-body h2 { font-size: var(--t-3xl); font-weight: 800; letter-spacing: -0.025em; }
-.onboard-sub { color: var(--text-weak); font-size: var(--t-md); margin: 6px 0 26px; }
 
 .field { display: block; margin-bottom: 22px; }
 .field-label {
@@ -3073,7 +3072,6 @@ body::after { opacity: 0.26; }
 
 /* 온보딩 — 칸 사이를 하나로 */
 .onboard-body h2 { margin-bottom: var(--sp-1); }
-.onboard-sub { margin: 0 0 var(--sp-4); }
 /* 부제 없이 제목 바로 밑에 내용이 오는 단계 — 제목과 첫 칸 사이도 절 사이만큼 (2026-11-21 부제를 지우며 · 어느 단계든 부제가 없으면 같은 여백) */
 .onboard-body h2 + :not(.onboard-sub) { margin-top: calc(var(--sp-4) - var(--sp-1)); }
 /* 부제를 지운 시트(우리 학교 소식 전체 보기 · 2026-11-21) — 제목과 목록 사이 여백은 목록이 갖는다(.sheet-provider 가 맡던 자리) */
@@ -4226,7 +4224,6 @@ button, input, select, textarea { letter-spacing: inherit; }
    ⚠️ 인쇄 문서(.fd-)와 원문 발췌는 원본 줄바꿈이 뜻을 가지므로 건드리지 않는다. */
 body,
 .onboard-body h2,
-.onboard-sub,
 .page-header h2,
 .section-head h3,
 .sheet-title,
@@ -5498,7 +5495,6 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 .prep-item.is-done .prep-mark { background: var(--primary); border-color: var(--primary); }
 .prep-label { flex: 1; min-width: 0; font-size: var(--t-md); font-weight: 700; color: var(--text); }
 .prep-item.is-done .prep-label { color: var(--text-sub); font-weight: 600; }
-.prep-label .doc-legend { margin-left: var(--space-4); }
 .prep-toggle {
   flex: none; font-size: var(--t-xs); font-weight: 700; color: var(--text);
   border: 1px solid var(--rule); border-radius: var(--radius-pill); padding: var(--space-6) var(--space-12); background: var(--surface);
@@ -5525,7 +5521,6 @@ input.guard-bad { border-color: var(--red) !important; background: var(--red-wea
 /* 다 냈으면 기록 — 맨 끝, 선 하나 위 */
 .prep-record { border-top: 1px solid var(--line); padding-top: var(--sp-2); margin-bottom: var(--sp-2); }
 .prep-record .btn { width: 100%; }
-.prep-record .dp-note { margin-top: var(--space-8); }
 
 /* ── 게시 요청 — 기관 담당자 화면 (2026-11-21 · post-request.js) ── */
 #postreq-body { padding: 0 var(--sp-4) var(--sp-4); }

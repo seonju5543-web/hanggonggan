@@ -577,7 +577,7 @@ function kosafAsScholarships() {
         deadline: i.due || null,
         listedAt: (kosafUpdatedAt || '').slice(0, 10) || null,   // 마감 미상일 때 60일 규칙이 걸리게
         period: i.due ? `접수 ~${i.due}` : (kosafClean(f['신청기간']) || ''),   // 모르면 비운다(2026-11-15 · 예전 '접수 기간 원문 확인' — 「접수」 절이 기간 줄을 안 그린다)
-        summary: `${i.org} — 한국장학재단 등록 장학금.`,
+        summary: '한국장학재단 등록 장학금이에요.',   /* 도우미 「한눈에」 답만 쓴다 — 재단 이름은 같은 답의 카드·「주관」 줄이 말한다(2026-12-07) */
         eligibility: { selective: true },     // 구조화된 조건이 없으니 판정하지 않는다(=unknown)
         ...(lines.length ? { eligibilityLines: lines } : {}),
         /* 「누가」·「성적」 칸(특정자격·성적기준)의 줄 — 이 칸의 줄이 **전부** 요건으로 못 읽혀 버려지고 거주 줄만 남으면 적합도는 「자격 미확인」이다
@@ -695,7 +695,7 @@ function liveNoticesHtml() {
   const mine = boardNoticesForMe();
   const head = liveNoticesHead();
   if (!mine.length) {
-    return head + `<p class="empty" style="margin-bottom:16px">아직 ${esc(p.school)} 게시판 연결 전이거나 새 공고가 없어요${/* 2026-11-21 개발자 지시로 둘째 줄 지움(학생이 읽지 않는 안내) */ ''}</p>`;
+    return head + `<p class="empty" style="margin-bottom:16px">게시판 연결 전이거나 새 공고가 없어요${/* 2026-11-21 개발자 지시로 둘째 줄 지움(학생이 읽지 않는 안내) · 12-07 「아직 ○○대학교」도 뗌(제목이 이미 학교를 말한다) — 「게시판 연결 전」은 수집 안 하는 학교의 정직한 빈 화면이라 남긴다 */ ''}</p>`;
   }
   /* 🔴 (2026-10-10 팀 업무 분장 11번 · 은서 — 「우리학교 게시판 공고 · 재단 지자체 새 공고 인터페이스 개선」)
      ① 카드마다 같은 「○○대학교 게시판」 윗줄이 반복됐다 — 구역 제목이 이미 그 말을 한다. 윗줄에는 **언제 올라왔나**를 적는다.
@@ -704,7 +704,7 @@ function liveNoticesHtml() {
   const cards = mine.map((n, i) => noticeCardHtml(n, { org: noticeDayLine(n), dateTop: true })
     .replace('class="sch-card notice-card', `class="sch-card notice-card${i >= HOME_DEADLINE_TOP ? ' home-extra' : ''}`)).join('');
   const more = mine.length > HOME_DEADLINE_TOP
-    ? `<button type="button" class="link-btn home-more" id="live-more" data-live-more aria-controls="live-list" aria-expanded="${liveOpen ? 'true' : 'false'}">${liveOpen ? '접기' : `더보기 (${mine.length - HOME_DEADLINE_TOP}건)`}</button>`
+    ? `<button type="button" class="link-btn home-more" id="live-more" data-live-more aria-controls="live-list" aria-expanded="${liveOpen ? 'true' : 'false'}">${liveOpen ? '접기' : '더보기'}</button>`
     : '';
   return head + `<div class="card-list${liveOpen ? ' more-open' : ''}" id="live-list">` + cards + `</div>${more}<div style="margin-bottom:18px"></div>`;
 }

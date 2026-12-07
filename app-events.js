@@ -109,7 +109,7 @@ function bindEvents() {
        이미 만든 프로필을 두고 또 온보딩 진행분을 들고 있게 된다 */
     clearTimeout(onboardSaveTimer);
     if (typeof resumeSave === 'function') resumeSave({ onboard: null });
-    toast('프로필을 저장했습니다');
+    toast('프로필을 저장했어요');
     showScreen('home');
     // 프로필을 처음 만든 직후에 알림 동의를 딱 한 번 묻는다 (이후에는 MY 화면에서만)
     // 저장 완료 토스트가 사라진 뒤에 물어본다 (문구가 겹치지 않게)
@@ -509,7 +509,7 @@ function bindEvents() {
     const list = $('#live-list');
     if (list) list.classList.toggle('more-open', liveOpen);
     b.setAttribute('aria-expanded', liveOpen ? 'true' : 'false');
-    b.textContent = liveOpen ? '접기' : `더보기 (${list ? list.querySelectorAll('.home-extra').length : 0}건)`;
+    b.textContent = liveOpen ? '접기' : '더보기';   /* 처음 그린 글자(liveNoticesHtml)와 같게 · 홈의 다른 더보기처럼 숫자 없이(2026-12-07) */
   });
 
   /* 재단·지자체 새 공고 더보기 (2026-10-01) — 이 구역만 다시 그린다. 다 폈으면 '접기'로 석 장에 돌아간다. */
@@ -632,7 +632,7 @@ function bindEvents() {
         Promise.all([walletTx('readwrite', (st) => st.clear()), trashTx('readwrite', (st) => st.clear())])
           .then(() => walletRefresh())
           .then(() => toast('서류 보관함과 휴지통도 지웠어요'))
-          .catch(() => toast('서류를 지우지 못했어요 · 서류 보관함에서 직접 지워 주세요'));
+          .catch(() => toast('서류는 못 지웠어요 · 서류함에서 지워 주세요'));
       }
       [STORAGE_KEY, ...LEGACY_KEYS].forEach((k) => localStorage.removeItem(k));
       /* 🔴 **이어보기 장부도 함께 지운다** (2026-09-09 코드 리뷰 — 안 지우면 초기화가 거짓말이 된다).

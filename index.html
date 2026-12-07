@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
   <title>한대장 — 한국 대학교 장학금, 한 번에</title>
-  <meta name="description" content="전국 대학생을 위한 맞춤 장학금 매칭 · 원클릭 신청 서비스" />
+  <meta name="description" content="전국 대학생 맞춤 장학금 매칭" />
   <!-- 보안: 외부 스크립트·임의 접속 차단(수집 데이터가 오염돼도 코드 실행 불가) + 학교 사이트로 리퍼러 미전송 -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://*.supabase.co; object-src 'none'; base-uri 'self'" />
   <meta name="referrer" content="no-referrer" />
@@ -48,7 +48,7 @@
             막아 **눌러도 아무 일도 안 일어난다**(2026-09-09 브라우저로 확인: "Refused to
             execute inline event handler"). 배선은 boot.js 가 한다. -->
     <div id="boot-fail" class="boot-fail" hidden>
-      <p>앱을 불러오지 못했어요.<br />인터넷 연결을 확인하고 다시 시도해 주세요.</p>
+      <p>앱을 불러오지 못했어요.<br />인터넷 연결을 확인해 주세요.</p>
       <button type="button" id="boot-retry" class="btn btn-primary">다시 시도</button>
     </div>
   </div>
@@ -105,7 +105,7 @@
                    ⚠️ '홈에 카드 3장'을 근거로 쓰지 말 것 — 그 석 장은 학교를 안 본다(외대·경희대·
                       포항공대가 전부 같은 전국 재단 셋). 학교로 갈리는 것은 히어로 건수(11·13·5).
                    관문: test-collector '환영 화면 문구'. -->
-              <p class="onboard-note">학교와 학년만 정하면 바로 볼 수 있어요</p>
+              <p class="onboard-note">학교·학년만 정하면 돼요</p>
             </div>
           </div>
         </div>
@@ -119,7 +119,7 @@
                2026-11-21 개발자 지시로 지웠다(읽지 않는 설명 · 학교 칸이 바로 아래에 있다). -->
           <label class="field ac-wrap">
             <span class="field-label">학교</span>
-            <input type="text" id="in-school" placeholder="학교명을 검색하세요 (예: 외대, 서울)" maxlength="30" autocomplete="off" />
+            <input type="text" id="in-school" placeholder="학교 검색 (예: 외대, 서울)" maxlength="30" autocomplete="off" />
             <div class="ac-list" hidden></div>
           </label>
           <div class="field" id="campus-field" hidden>
@@ -181,7 +181,7 @@
             <input type="text" id="in-credits" placeholder="예: 15" min="0" max="30" step="1" inputmode="numeric" data-guard="credits" autocomplete="off" />
           </label>
           <label class="field">
-            <span class="field-label">학자금 지원구간 (모르면 비워 두기)</span>
+            <span class="field-label">학자금 지원구간</span>
             <select id="in-bracket">
               <option value="">모르겠어요 / 미산정</option>
               <option value="1">1구간</option><option value="2">2구간</option>
@@ -299,8 +299,8 @@
           <!-- 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) -->
           <div class="check-list" id="in-scholarships">
             <label class="check-item"><input type="checkbox" value="kosaf" /><span>국가장학금<em>한국장학재단 I·II유형, 다자녀 등</em></span></label>
-            <label class="check-item"><input type="checkbox" value="internal" /><span>교내 장학금<em>우리 학교에서 주는 성적·복지 장학금</em></span></label>
-            <label class="check-item"><input type="checkbox" value="external" /><span>교외 장학금 (외부 재단)<em>재단·기업·지자체에서 주는 장학금</em></span></label>
+            <label class="check-item"><input type="checkbox" value="internal" /><span>교내 장학금<em>성적·복지 장학금 등</em></span></label>
+            <label class="check-item"><input type="checkbox" value="external" /><span>교외 장학금<em>재단·기업·지자체 장학금</em></span></label>
             <label class="check-item"><input type="checkbox" value="work" /><span>근로장학금<em>국가근로·교내근로</em></span></label>
           </div>
           <div class="check-list" id="in-scholarships-none">
@@ -321,7 +321,7 @@
       <div class="onboard-step" data-step="5" hidden>
         <div class="onboard-body">
           <h2>해당하는 것이 있으면<br />눌러 주세요</h2>
-          <p class="onboard-sub">모두 선택 사항이에요</p>
+          <!-- 부제 「모두 선택 사항이에요」는 2026-12-07 지움(제목과 같은 말 · 이 단계는 앞을 막지 않는다) — 제목 밑 여백은 부제 없는 다른 단계와 같은 규칙 -->
           <div class="elig-ask-fields" id="in-traits"></div>
           <!-- 출신 고교 소재지 — `○○시 소재 고등학교 졸업자` 줄(공고 9곳 · 실측)을 판정한다. 시·도를 고르면 app.js 가 REGION_CITIES 로 시·군을 채운다 -->
           <label class="field">
@@ -348,7 +348,7 @@
       <!-- Step 6: 공통 서류 정보 -->
       <div class="onboard-step" data-step="6" hidden>
         <div class="onboard-body">
-          <h2>서류에 자동으로 채울<br />기본 정보를 알려주세요</h2>
+          <h2>서류에 채울<br />기본 정보를 알려주세요</h2>
           <!-- 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) -->
           <label class="field">
             <span class="field-label">학번 (선택)</span>
@@ -390,7 +390,8 @@
         <div class="home-id tappable" id="btn-home-profile" role="button" tabindex="0" aria-label="내 정보 보기">
           <div class="avatar" id="home-avatar">학</div>
           <div>
-            <p class="home-greet" id="home-greet">안녕하세요</p>
+            <!-- 비워 둔다(2026-12-07 「안녕하세요」 지움 — showScreen 이 홈을 펴자마자 renderHome 이 덮어써 화면에 안 나오던 글자) · renderHome 이 「○○님」·「이름 설정」으로 채운다. 요소째 지우면 renderHome 이 멈춘다 -->
+            <p class="home-greet" id="home-greet"></p>
             <p class="home-school" id="home-school">대학 미설정</p>
           </div>
         </div>
@@ -669,7 +670,7 @@
         </button>
         <h2>서류함</h2>
       </header>
-      <p class="set-note">신청할 때 자동으로 첨부돼요.</p>
+      <!-- 「신청할 때 자동으로 첨부돼요」는 2026-12-07 지움 — 앱이 서류를 스스로 붙이는 길은 없다(메일은 본문에 첨부 안내 · 파일은 신청 준비 「파일과 함께 공유」를 눌러야 따라간다). 되살리지 말 것 -->
       <div id="my-wallet" class="my-card"></div>
     </section>
     <section id="screen-mysaved" class="screen" hidden>
@@ -821,7 +822,7 @@
         </button>
         <h2>휴지통</h2>
       </header>
-      <p class="set-note">지운 지 30일이 지나면 자동으로 완전히 사라져요.</p>
+      <p class="set-note">지운 지 30일 뒤 완전히 사라져요.</p>
       <div id="trash-body"></div>
     </section>
 
@@ -874,14 +875,14 @@
         <h2>양식 채우기</h2>
       </header>
       <p class="fill-head"><strong id="fill-title"></strong><span id="fill-file" class="fill-file"></span></p>
-      <p class="set-note">학적정보에서 가져온 값이 틀리면 여기서 고치세요. 서명·날인 칸은 비워 두고 인쇄한 뒤 직접 써요.</p>
+      <p class="set-note">서명·날인은 인쇄한 뒤 직접 해요.</p>
       <div class="fill-wrap">
         <div id="fill-pages" class="fill-pages"></div>
         <aside id="fill-panel" class="fill-panel">
           <button type="button" class="fill-handle" id="fill-handle" aria-label="칸 목록 펼치기"><span class="fill-handle-bar"></span><span id="fill-handle-n"></span></button>
           <div class="fill-panel-head"><span id="fill-left" class="fill-left"></span><button type="button" class="btn btn-primary fill-print" id="btn-fill-print">인쇄 · PDF 저장</button></div>
           <ul id="fill-list" class="fill-list"></ul>
-          <p class="dp-note">신청내역에 담길 뿐 학교·재단에 접수되지는 않아요.</p>
+          <p class="dp-note">학교·재단에 접수되지는 않아요.</p>
         </aside>
       </div>
     </section>
@@ -914,7 +915,7 @@
     </svg>
 
     <!-- 끌어서 옮길 수 있어서 위치를 코드가 아니라 chat.js가 정한다 (숨은 동작이라 첫 1회 안내도 붙는다) -->
-    <button class="chat-fab" id="btn-chat-fab" hidden aria-label="대장님 열기 — 장학금 도우미 (끌어서 위치 이동)">
+    <button class="chat-fab" id="btn-chat-fab" hidden aria-label="대장님 열기 — 장학금 도우미">
       <svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><use href="#mascot"/></svg>
     </button>
     <div class="chat-hint" id="chat-hint" hidden role="status">끌어서 옮길 수 있어요</div>

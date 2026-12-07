@@ -69,7 +69,7 @@ export function runNoUnknownGate(eq, readText) {
   eq('  학생 정보가 없어 못 맞춘 구조화 조건은 「?」 줄이 아니라 그 요건 한 줄(공고의 값 그대로)', [/<li class="r-req">직전학기 평점 3 이상<\/li>/.test(A.sheetHtml('g-miss')), /\? /.test(screenText(A.sheetHtml('g-miss')))], [true, false]);
   A.setProfile(P);
   eq('  🔴 미달 안내 문장은 **그대로** — 틀릴 수 있음을 말하는 그 한 문장(지우면 틀린 미달을 단정하는 셈)',
-    A.sheetHtml('g-fail').includes('입력한 정보로는 요건이 맞지 않아 보입니다. 판정이 틀릴 수 있으니 원문을 확인한 뒤 신청하세요.'), true);
+    A.sheetHtml('g-fail').includes('입력한 정보로는 요건이 안 맞아 보여요. 틀릴 수 있으니 원문을 확인하세요.'), true);   // 2026-12-06 간결화 지시로 줄임 — '틀릴 수 있다'·'원문 확인' 두 뜻은 그대로
   eq('  미달은 미달 그대로(판정 코드 무변경) — 카드 「지원 자격 미달」', /지원 자격 미달/.test(card('g-fail')), true);
 
   eq('  다 판정한 공고(모르는 줄 0)는 「맞는 요건 M개 · 어긋난 요건 없음」 그대로 · 모르는 줄만 있으면 퍼센트만(빈 「맞는 요건 0개」 없음)',

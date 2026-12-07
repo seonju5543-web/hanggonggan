@@ -34,14 +34,14 @@ function schoolPortalNote(sch) {
        ⚠️ 블록 스타일(padding-left·border-left)이라 `<span>` 이 아니라 `<p>` 여야 먹는다. */
     const path = sch.applyPortalSource
       ? `<p class="r-quote">「${esc(sch.applyPortalSource)}」</p>` : '';
-    return `<p class="dp-note">${where}에서 신청합니다.</p>${path}`;
+    return `<p class="dp-note">${where}에서 신청해요.</p>${path}`;
   }
   const p = schoolPortal(sch);
   if (!p) return '';
-  return `<p class="dp-note">교내 장학금은 <a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.label)} ↗</a>에서 신청합니다. 이 공고의 접수 방법은 위 안내와 공고 원문을 따라 주세요.</p>`;
+  return `<p class="dp-note">교내 장학금은 <a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.label)} ↗</a>에서 신청해요. 이 공고의 접수 방법은 원문을 따르세요.</p>`;
 }
 
-/* '자세한 내용은 ○○ ↗에서 확인' 한 줄 — 공고 상세와 신청 준비 시트가 같이 쓴다.
+/* 원문 링크 한 줄(sourceNoteHtml — 2026-12-07 「자세한 내용은 … 에서 확인」 감싸기를 빼고 링크만) — 공고 상세와 신청 준비 시트가 같이 쓴다.
    🔴 링크 이름은 그 주소가 **실제로 여는 화면**을 말한다(아래 openDetail 의 두 문단 참조).
       시트마다 따로 적으면 한쪽만 '원문 공고'라고 거짓말하게 된다. */
 /* ── 「공고 안내」 — 원문 발췌를 **읽을 수 있는 몇 줄**로 (2026-10-15 개발자 지시 ⑤ "원문 글을 그대로 긁어 … 원문 그대로 원칙을 바꿔라").
@@ -252,10 +252,10 @@ function sourceNoteHtml(sch) {
   const a = sourceLinkHtml(sch);
   /* 목록이면 찾을 제목, 로봇이 문제를 확정한 주소면 본 것 한 줄 — 상세 시트 맨 아래와 같은 안내(2026-10-03) */
   const hint = sourceLinkHintHtml(sourceLink(sch, 'detail'));
-  if (/<a /.test(a)) return `<p class="doc-legend">자세한 내용은 ${a}에서 확인${hint ? `<br />${hint}` : ''}</p>`;
+  if (/<a /.test(a)) return `<p class="doc-legend">${a}${hint ? `<br />${hint}` : ''}</p>`;
   return sch.sourceKind === 'kosaf'   // 층2는 우리가 읽은 원문이 없다 — 주소가 없으면 재단을 가리킨다
-    ? '<p class="doc-legend">자세한 내용은 재단에 확인해 주세요</p>'
-    : '<p class="doc-legend">자세한 내용은 원문 공고에서 확인</p>';
+    ? '<p class="doc-legend">재단에 확인하세요</p>'
+    : '<p class="doc-legend">원문 공고에서 확인하세요</p>';
 }
 
 /* 원문 링크 하나 — **이름은 source-link.js 의 sourceLink(sch, 'detail') 한 곳**이다 (2026-10-03).
@@ -364,8 +364,8 @@ function eligibilityRowsHtml(sch, result) {
   const reqStruct = requirementStruct(sch);
   if (reqStruct) {
     const must = [...reqStruct.common, ...reqStruct.grade];
-    if (must.length) reasonRows += `<li class="r-head">공통 요건 <em>모두 해당해야 합니다</em></li>` + must.map((e) => reqRow(e)).join('');
-    reasonRows += `<li class="r-head">다음 ${reqStruct.either.length === 2 ? '둘' : reqStruct.either.length + '가지'} 중 <em>하나만 해당하면 됩니다</em></li>`;
+    if (must.length) reasonRows += `<li class="r-head">공통 요건 <em>모두 필요</em></li>` + must.map((e) => reqRow(e)).join('');
+    reasonRows += `<li class="r-head">다음 ${reqStruct.either.length === 2 ? '둘' : reqStruct.either.length + '가지'} 중 <em>하나만 필요</em></li>`;
     reqStruct.either.forEach((b, i) => {
       /* 이름을 못 읽었으면 지어내지 않고 순서로만 가른다 (원칙 8-1) */
       /* 갈래 이름이 첫 줄과 같은 글자면(`취업지원형 : …` 가 이름이자 줄) 줄을 한 번만 — 같은 문장이 두 번 보였다(2026-10-15) */
@@ -404,7 +404,7 @@ function eligibilityRowsHtml(sch, result) {
     /* 자격 칸이 비지 않게 되돌린 줄은 여기 또 쓰지 않는다 — 같은 문장이 두 블록에 뜬다 */
   ])].filter((t) => !reqLines.includes(t));
   if (priLines.length) {
-    reasonRows += `<li class="r-head">우선 선발 기준 <em>자격을 갖춘 사람 중 먼저 뽑는 기준</em></li>`
+    reasonRows += `<li class="r-head">우선 선발 기준 <em>자격 요건 아님</em></li>`
       + priLines.map((e) => `<li class="r-req">${esc(e)}</li>`).join('');
   }
 
@@ -448,7 +448,7 @@ function eligibilityRowsHtml(sch, result) {
        🔴 못 읽었으면 **아무 줄도 없다** (2026-11-15 · 개발자 결정 11-02 — 예전 「? 지원 자격은 아래 링크에서 확인해 주세요 (지원자 중 선발 심사로 결정됩니다)」).
        줄이 없으면 「지원 자격」 칸 자체가 안 그려진다(sheetSectionsHtml · 2026-11-07 지시) */
     reasonRows = sch.eligibilityVerified
-      ? `<li class="r-ok">✓ 별도 자격 제한이 없는 공고입니다${result.status === 'selective' ? ' — 지원자 중 선발 심사로 결정됩니다' : ''}</li>`
+      ? `<li class="r-ok">✓ 별도 자격 제한 없음${result.status === 'selective' ? ' · 선발 심사로 결정' : ''}</li>`
       : '';
   }
   return reasonRows;
@@ -544,10 +544,10 @@ function openDetail(id, opts) {
           <p class="progress-note">${app.submittedAt} 제출${/* 「마감 뒤 자동으로 심사 단계」 설명 — 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</p>
           <button class="link-btn" id="btn-undo-progress" style="margin-bottom:10px">제출 기록 취소</button>` : ''}
         ${step === 2 ? `
-          <p class="progress-note">발표는 ${esc(ch.label)}${/* '원문 공고'는 그 공고로 가는 주소(post)일 때만 — 재단 홈페이지·목록을 원문이라 부르지 않는다 (2026-10-03) */ ''}${sch.sourceUrl && sourceLink(sch, 'detail').cls === 'post' ? ' 또는 원문 공고' : ''}에서 확인하고, 결과를 아래에 기록해 주세요.</p>
+          <p class="progress-note">발표는 ${esc(ch.label)}${/* '원문 공고'는 그 공고로 가는 주소(post)일 때만 — 재단 홈페이지·목록을 원문이라 부르지 않는다 (2026-10-03) */ ''}${sch.sourceUrl && sourceLink(sch, 'detail').cls === 'post' ? ' 또는 원문 공고' : ''}에서 확인하세요.</p>
           <div class="submit-actions" style="margin-bottom:12px">
             <button class="btn btn-outline" id="btn-result-won">선정됨</button>
-            <button class="btn btn-outline" id="btn-result-lost">아쉽게 미선정</button>
+            <button class="btn btn-outline" id="btn-result-lost">미선정</button>
           </div>` : ''}
         ${step === 3 ? `
           <p class="progress-note ${app.result === 'won' ? 'progress-won' : ''}">${app.result === 'won'
@@ -571,19 +571,20 @@ function openDetail(id, opts) {
         const items = pc.items.map((it) => {
           const toggle = it.manual && !(it.auto && it.done)
             ? `<button class="prep-toggle${it.done ? ' is-undo' : ''}" data-prep-toggle="${it.key}">${it.done ? '되돌리기' : '확인했어요'}</button>` : '';
-          /* 「자동 확인」 꼬리표 — 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */
-          const legend = it.key === 'write' && !it.done ? '<span class="doc-legend">「서류 작성 이어서 하기」로</span>' : '';
+          /* 「자동 확인」 꼬리표 — 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내)
+             「서류 작성 이어서 하기」로 꼬리표도 지웠다(2026-12-07) — 이 화면(pending 아님)에선 '작성' 줄이 늘 ✓ 라 한 번도 그려지지 않았다 */
           const detail = detailOf(it.key);
           return `
             <li class="prep-item${it.done ? ' is-done' : ''}">
-              <div class="prep-row"><span class="prep-mark" aria-hidden="true">${it.done ? '✓' : ''}</span><span class="prep-label">${esc(it.label)} ${legend}</span>${toggle}</div>
+              <div class="prep-row"><span class="prep-mark" aria-hidden="true">${it.done ? '✓' : ''}</span><span class="prep-label">${esc(it.label)}</span>${toggle}</div>
               ${detail ? `<div class="prep-detail">${detail}</div>` : ''}
             </li>`;
         }).join('');
         /* 제출 단추는 하나만 크게 — 메일로 받는 공고는 메일이 곧 제출이다 */
         const primary = sch.applyEmail
-          ? `<button class="btn btn-primary btn-lg" id="btn-mail-apply">접수 메일 열기 (내용 자동 완성)</button>`
+          ? `<button class="btn btn-primary btn-lg" id="btn-mail-apply">접수 메일 열기</button>`
           : (ch.url || sch.sourceUrl) ? `<button class="btn btn-primary btn-lg" id="btn-go-submit">내용 복사하고 제출처 열기 ↗</button>` : '';
+        /* 기록 단추 밑 「제출을 마친 뒤 눌러 주세요」는 2026-12-07 지웠다 — 단추 이름과 누를 때 뜨는 확인 창(recordSubmitted)이 같은 말을 한다 */
         return `${head}
         <div class="prep-head"><h4>제출 전 준비</h4><span class="channel-tag">${pc.done}/${pc.total}</span></div>
         <ol class="prep-check">${items}
@@ -597,7 +598,6 @@ function openDetail(id, opts) {
         </div>
         <div class="prep-record">
           <button class="btn btn-outline" id="btn-mark-submitted">공식 제출 완료로 기록</button>
-          <p class="dp-note">제출을 마친 뒤 눌러 주세요.</p>
         </div>`;
       })() : ''}
 
@@ -614,7 +614,7 @@ function openDetail(id, opts) {
            🔴 몇 건이 그런 상태인지는 관리자 화면 '지원 자격 미확보'가 센다. */ ''}
       ${applyCaution ? `<p class="dp-note dp-caution">${applyCaution === 'unknown'
         ? '신청 전에 공고 원문에서 지원 자격을 확인하세요.'
-        : '입력한 정보로는 요건이 맞지 않아 보입니다. 판정이 틀릴 수 있으니 원문을 확인한 뒤 신청하세요.'}</p>` : ''}
+        : '입력한 정보로는 요건이 안 맞아 보여요. 틀릴 수 있으니 원문을 확인하세요.'}</p>` : ''}
       ${/* noApply 원문 줄(「접수」 절 방법 줄과 같은 문장) — 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}
       <button class="btn btn-primary btn-lg" id="btn-apply-one" ${canApply ? '' : 'disabled'}${app && !app.pending ? ' hidden' : ''}>${btnLabel}</button>
       ${/* 🔴 담아 둔 공고(app && !app.pending)에선 이 단추를 **숨긴다** (2026-11-21) — 늘 잠긴 회색 단추로 「준비 중 1/4 — 아래 체크리스트」만 되풀이했다
@@ -688,7 +688,7 @@ function openDetail(id, opts) {
   if (mailBtn) mailBtn.addEventListener('click', () => {
     const p = state.profile;
     const subject = `[장학금 신청] ${sch.name} - ${p.school} ${p.name || ''}`;
-    const body = buildSubmissionText(sch, app) + '\n\n(첨부: 앱 보관함의 증명서류와 작성한 양식 문서를 함께 첨부해 주세요)';
+    const body = buildSubmissionText(sch, app) + '\n\n(증명서류와 작성한 양식 문서를 첨부하세요)';
     location.href = `mailto:${sch.applyEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }

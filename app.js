@@ -658,8 +658,8 @@ function recordResult(sch, won) {
   app.resultAt = nowStamp();
   saveState();
   /* 데이터에서 내려간 공고는 결과를 적는 순간 신청 내역에서 빠진다(shownAppRows) — 잘못 누른 것이면 줄째 사라지므로 되돌리기를 준다 */
-  if (!findSch(sch.id)) toast(`${won ? '선정을' : '결과를'} 기록했어요 · 내려간 공고라 신청 내역에서 정리했어요`, { label: '실행 취소', run: () => undoProgress(sch.id) });
-  else toast(won ? '선정 결과를 기록했습니다' : '결과를 기록했습니다');
+  if (!findSch(sch.id)) toast(`${won ? '선정을' : '결과를'} 기록했어요 · 신청 내역에서 빠져요`, { label: '실행 취소', run: () => undoProgress(sch.id) });
+  else toast(won ? '선정을 기록했어요' : '결과를 기록했어요');
   refreshProgressViews(sch.id);
 }
 
@@ -1170,8 +1170,8 @@ function docWalletStatus(doc) {
   if (!s) return null;
   const rec = walletCache[s.slot];
   return rec
-    ? { ok: true, slot: s, text: `보관함에 있어요 · ${rec.name}` }
-    : { ok: false, slot: s, text: `아직 안 올렸어요 · 발급처: ${s.issue}` };
+    ? { ok: true, slot: s, text: `서류함 · ${rec.name}` }
+    : { ok: false, slot: s, text: s.issue };
 }
 
 /* ---------------- 자동추천 (autocomplete) ---------------- */
@@ -2070,7 +2070,7 @@ function renderExplore() {
   const emptyMsg = q
     ? `'${esc(exploreQuery.trim())}'와 맞는 장학금이 없어요`
     : (inSchoolTab
-      ? '확인된 교내 장학금이 아직 없어요<br /><span class="empty-sub">학교 게시판 새 공고는 홈에서 볼 수 있어요</span>'
+      ? '확인된 교내 장학금이 아직 없어요<br /><span class="empty-sub">학교 게시판 공고는 홈에 있어요</span>'
       : '조건에 맞는 장학금이 없어요');
   /* 🔴 **학교가 `[교내]` 라고 적어 둔 게시판 글은 이 칸에도 온다** (2026-09-18 개발자 지적:
      *"실시간 공고 보니까 교내에서 진행되는 거 있는데 교내탭에는 안 들어가져 있어"*).
@@ -2299,7 +2299,7 @@ function renderDocPrep() {
               </div>`).join('')}
             <label class="field">
               <span class="field-label">직접 추가할 내용 (선택)</span>
-              <textarea class="dp-extra" data-def="${di}" rows="2" placeholder="추가할 문장을 직접 적을 수 있습니다"></textarea>
+              <textarea class="dp-extra" data-def="${di}" rows="2"></textarea>
             </label>
           </div>`).join('')}
         <button class="btn btn-primary btn-lg" id="btn-dp-generate">초안 문장 만들기</button>
@@ -2324,7 +2324,7 @@ function renderDocPrep() {
       <div class="sheet-handle"></div>
       <div class="sheet-body">
         <h3 class="sheet-title">작성 내용 확인</h3>
-        <p class="sheet-provider">${esc(cardTitleParts(sch).title)} · 내용을 직접 수정할 수 있습니다</p>
+        <p class="sheet-provider">${esc(cardTitleParts(sch).title)}</p>
         ${docPrep.texts.map((t, i) => `
           <div class="dp-block">
             <h4>${esc(t.doc)}</h4>
@@ -2423,7 +2423,7 @@ function renderFormFill(restore) {
       const n = fillFormAnswers(tpl, restore.ans);
       /* 되살렸다고 말하는 것은 **앱을 다시 열었을 때뿐**이다. '질문 다시 보기'로 돌아온
          학생에게는 당연한 일이라 알릴 것이 없다(quiet). */
-      if (n && !restore.quiet) toast('쓰던 신청서를 그대로 불러왔어요');
+      if (n && !restore.quiet) toast('쓰던 답을 불러왔어요');
     }
     /* AI 초안 버튼 — essay-config.js 의 endpoint 가 비어 있으면 버튼 자체가 없다 */
     if (typeof essayBind === 'function') essayBind(tpl, sch);
@@ -2449,7 +2449,7 @@ function renderFormFill(restore) {
           if (typeof essayRenderSubmitCheck === 'function') essayRenderSubmitCheck(tpl, sch);
           const panel = $('#essay-submit-check');
           if (panel) panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          toast('먼저 고칠 곳이 있습니다 — 위 점검표를 확인해 주세요 (다시 누르면 그대로 진행됩니다)');
+          toast('먼저 고칠 곳이 있어요 · 다시 누르면 그대로 진행돼요');
           return;
         }
       }
@@ -2470,7 +2470,7 @@ function renderFormFill(restore) {
       <div class="sheet-handle"></div>
       <div class="sheet-body">
         <h3 class="sheet-title">작성 내용 확인</h3>
-        <p class="sheet-provider">칸을 눌러 직접 고칠 수 있어요${tpl.unofficial ? ' · ' + esc(tpl.lead || '이 공고에 맞춘 지원문서') : ''}${/* 「실제 공고 양식과 동일한 구조」는 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</p>
+        <p class="sheet-provider">칸을 눌러 고칠 수 있어요${tpl.unofficial ? ' · ' + esc(tpl.lead || '이 공고에 맞춘 지원문서') : ''}${/* 「실제 공고 양식과 동일한 구조」는 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</p>
         <div class="fd-wrap" id="ff-doc">${renderFormDoc(tpl, state.profile, formFill.ans, { editable: true })}</div>
         <button class="btn btn-primary btn-lg" id="btn-ff-confirm">이대로 신청 준비 완료</button>
         <div class="submit-actions" style="margin-top:8px">
@@ -2495,12 +2495,12 @@ function renderFormFill(restore) {
     if (typeof trackUse === 'function') trackUse('prep', sch.id);
       saveState();
       const ch = officialChannel(sch);
-      /* 문서의 성격대로 말한다 (리뷰 2026-10-13) — 모르는 공고에 '양식·입력 칸이 있다'고 단정하지 않는다 */
+      /* 작성만 끝났고 최종 제출은 따로다(원칙 1 · finalizeApply 와 같은 꼴 · 2026-12-07 줄임).
+         지원문서를 옮겨 내는 법은 질문·미리보기 화면 둘째 줄(tpl.lead — forms.js PREP_LEADS)이 말하므로 되풀이하지 않는다 —
+         옛 갈래(「내용을 ○○의 양식·입력 칸에 옮겨 제출하세요」 등)는 하나로 합쳤다(모르는 공고에 '입력 칸이 있다'고 단정하지 않는 것도 그대로) */
       toast(!tpl.unofficial || tpl.prepKind === 'free'
-        ? `양식 작성 완료 · 문서를 저장해 ${ch.label}에 제출하세요`
-        : tpl.prepKind === 'unknown'
-          ? `지원문서 작성 완료 · 내용을 ${ch.label}의 접수 방법에 맞춰 옮겨 제출하세요`
-          : `지원문서 작성 완료 · 내용을 ${ch.label}의 양식·입력 칸에 옮겨 제출하세요`);
+        ? `양식 작성 완료 · 최종 제출은 ${ch.label}`
+        : `지원문서 작성 완료 · 최종 제출은 ${ch.label}`);
       formFill = null;
       formProgressClear();   /* 신청내역에 정식으로 들어갔으니 '쓰던 것' 표시를 지운다 */
       closeSheet();
@@ -2614,7 +2614,7 @@ function homeActivitiesHtml() {
   /* 관문을 안 지났으면 추천 대신 관문으로 가는 단추 하나 (2026-10-24 지시 4 — 관련 기능 전부가 관문 뒤에 있다) */
   if (!activityGateDone(p)) {
     return `<div class="section-head"><h3>나에게 맞는 대외활동·공모전</h3></div>`
-      + `<button type="button" class="btn btn-ghost btn-empty act-gate-cta" data-go="activities">관심 종류를 고르면 추천이 시작돼요</button>`;
+      + `<button type="button" class="btn btn-ghost btn-empty act-gate-cta" data-go="activities">관심 종류 고르기</button>`;
   }
   const likes = (n) => ((p.interestFields || []).includes(n.field) ? 2 : 0) + ((p.interestKinds || []).includes(n.kind) ? 1 : 0);
   const ms = activitiesForMe()
@@ -2770,7 +2770,7 @@ function buildSubmissionText(sch, app) {
 }
 
 function copyText(text, okMsg) {
-  const done = () => toast(okMsg || '복사했어요 · 신청 페이지에 붙여 넣으세요');
+  const done = () => toast(okMsg || '복사했어요');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
   } else fallbackCopy(text, done);
@@ -2802,7 +2802,7 @@ async function shareApplication(sch, app) {
     }
     if (navigator.share) {
       await navigator.share({ title: `${sch.name} 신청 서류`, text });
-      toast('내용을 공유했어요 · 파일은 보관함에서 따로 첨부해 주세요');
+      toast('내용만 공유했어요 · 파일은 따로 첨부해 주세요');
       return;
     }
   } catch (e) { /* 사용자가 공유를 취소한 경우 */ return; }
@@ -2847,7 +2847,7 @@ function guardTextOk(el, text) {
 const GUARD_KIND_MSG = {
   studentId: '학번은 숫자·영문만 적을 수 있어요',
   phone: '휴대폰 번호는 숫자와 - 만 적을 수 있어요',
-  date: '생년월일은 숫자로 적어 주세요 (예: 2005.03.14)',
+  date: '생년월일은 2005.03.14 처럼 적어 주세요',
   account: '계좌번호는 숫자와 - 만 적을 수 있어요',
 };
 function guardHint(el) {
@@ -2990,7 +2990,7 @@ loadState();
 bindEvents();
 bindInputGuards();
 initOnboarding();
-if (scrubbedOnLoad.length) setTimeout(() => toast(`저장돼 있던 ${scrubbedOnLoad.join('·')} 값이 범위를 벗어나 비웠어요 — 내 정보에서 다시 적어 주세요`), 1500);
+if (scrubbedOnLoad.length) setTimeout(() => toast(`${scrubbedOnLoad.join('·')} 값이 범위를 벗어나 비웠어요 · 내 정보에서 다시 적어 주세요`), 1500);
 loadLinkChecks();   // 원문 링크 확인 장부 — 링크를 그리는 목록들보다 먼저 띄운다(작다 · 없어도 조용하다)
 /* 처음 받는 데이터 — 다 도착하면(`bootJobs`) 홈을 한 번 그리고 인트로를 돌린다(위 `bootHold` 머리말) */
 const bootJobs = [loadNotices(), loadNews(), loadActivities(), loadExternal(), loadRegistered(), loadKosaf()];
@@ -3059,7 +3059,7 @@ if (resumePlan.skip && state.profile && (backToScreen === 'settings' || backToSc
 else if (resumePlan.skip) showScreen(state.profile ? 'home' : 'onboarding');
 else if (resumePlan.screen === 'onboarding') {
   /* 쓰다 만 온보딩을 되살린다(창과 무관 — 학교·학년을 다시 치게 하지 않는다) */
-  if (resumePlan.onboard && onboardRestore(resumePlan.onboard)) toast('쓰다 만 곳부터 이어서 할게요');
+  if (resumePlan.onboard && onboardRestore(resumePlan.onboard)) toast('쓰던 곳부터 이어서 해요');
   showScreen('onboarding');
 } else {
   showScreen(resumePlan.screen, { scroll: resumePlan.scroll });
@@ -3073,7 +3073,7 @@ else if (resumePlan.screen === 'onboarding') {
         const sch = findSch(resumePlan.form.schId);
         /* 🔴 마감·자격은 여기서 다시 보지 않는다 — 이미 쓴 글을 뺏지 않는다.
            마감된 공고는 시트 안의 판정이 제 손으로 말한다. */
-        /* 다 쓴 신청을 「다시 작성」으로 보던 중이었다면 「쓰던 신청서를 그대로 불러왔어요」 알림은 맞지 않다 — 조용히 연다(리뷰 2026-11-23) */
+        /* 다 쓴 신청을 「다시 작성」으로 보던 중이었다면 「쓰던 답을 불러왔어요」 알림은 맞지 않다 — 조용히 연다(리뷰 2026-11-23) */
         const done = (state.applications || []).some((a) => a.id === resumePlan.form.schId && !a.pending);
         if (sch) { openSheetShell(); startFormFill(sch, done ? { ...resumePlan.form, quiet: true } : resumePlan.form); return; }
       }
