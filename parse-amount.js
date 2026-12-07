@@ -152,8 +152,14 @@ function perPersonWon(blockLines) {
        `1인당 최대 1` / `000` / `000원` 이 돼 1인당 줄의 금액을 못 읽고 뒷줄로 넘어간다(세종이도 실측). */
     var segs = String(arr[i]).split(/;|,(?!\d{3})|·|▷|&middot;/);
     for (var j = 0; j < segs.length; j++) {
-      if (!PERSON_RE.test(segs[j])) continue;
-      var v = wonIn(segs[j]);
+      var pm = segs[j].match(PERSON_RE);
+      if (!pm) continue;
+      /* 괄호라 조각이 안 갈린 `총 50,000,000원(1인당 500,000원씩 …)` 은 총액이 잡혔다(2026-12-07 화면 점검 · 숭실 성적향상).
+         표시 앞이 총액이면 표시 뒤(다음 `총` 앞까지)를 · 아니면 앞 금액이 먼저다 — `100만원(1인 1회 연간 최대 300만원)` 이 연간 합계로 부풀면 안 된다(리뷰) */
+      var before = segs[j].slice(0, pm.index);
+      var after = segs[j].slice(pm.index).split(/[(（]?\s*총/)[0];
+      var v = (/총/.test(before) || TOTAL_RE.test(before)) ? (wonIn(after) || wonIn(segs[j]))
+        : (wonIn(before) || wonIn(after) || wonIn(segs[j]));
       if (v) return v;
     }
   }

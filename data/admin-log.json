@@ -929,6 +929,18 @@
    "by": "조세현",
    "action": "merge",
    "detail": "auto-2700viewdocurrentpageno1 → auto-amepagescholarshipnotice-0uludy9 로 합침"
+  },
+  {
+   "at": "2026-12-07 10:35 KST",
+   "by": "조세현",
+   "action": "edit",
+   "detail": "auto-rykeywordpaged1slug20262-0rnq8t6 — type, amount, amountValue, excerpts, amountSpec"
+  },
+  {
+   "at": "2026-12-07 10:38 KST",
+   "by": "조세현",
+   "action": "edit",
+   "detail": "auto-bswj104944451artclviewdo — amount, amountValue, amountSpec"
   }
  ]
 }
