@@ -321,13 +321,15 @@ function chatAnswerApplyable() {
   if (!list.length) {
     return {
       text: '지금 조건에 맞는 공고를 찾지 못했어요.',
-      note: '프로필(성적·소득구간·특별자격)을 채우면 판정할 수 있는 공고가 늘어나요. 장학금 탭에서 전체 목록도 볼 수 있어요.',
+      note: '성적·소득구간·특별자격을 채우면 판정되는 공고가 늘어요.',
+      /* 도우미 시트가 하단 탭을 덮고 있어 빈 답의 다음 행동은 단추로 준다(2026-12-07 해피토크 정리 — 문장 대신 단추) */
+      actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }],
     };
   }
   const now = list.filter((m) => m.result.status === 'eligible').length;
   const sel = list.filter((m) => m.result.status === 'selective').length;
   return {
-    text: `지금 지원할 수 있는 공고가 ${list.length}건 있어요. 바로 신청 ${now}건 · 선발 심사형 ${sel}건이에요.`,
+    text: `지원할 수 있는 공고 ${list.length}건(바로 신청 ${now} · 선발 심사형 ${sel})이에요.`,
     cards: list.slice(0, 4),
     actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }],
     /* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */
@@ -345,17 +347,19 @@ function chatAnswerDeadline() {
       text: '마감일이 확인된 공고가 지금은 없어요.',
       note: noDate
         /* 링크 이름은 공고마다 다르다(원문 공고·게시판 목록·재단 홈페이지 — source-link.js · 2026-10-03) — 한 이름으로 부르지 않는다 */
-        ? `지원할 수 있는 공고 ${noDate}건의 마감일은 각 공고를 열어 맨 아래 링크에서 확인해 주세요.`
+        ? `지원할 수 있는 ${noDate}건의 마감일은 공고 맨 아래 링크에서 보세요.`
         : '',
     };
   }
   const soon = withDate[0];
   const d = chatSafe(() => dday(soon.sch.deadline), { label: '' });
   return {
-    text: `가장 급한 건 '${soon.sch.name}'이고 ${d.label}이에요. 마감이 확인된 공고 ${withDate.length}건을 가까운 순서로 보여 드릴게요.`,
+    /* dday 가 넘어져 label 이 비면 괄호째 뺀다(chatFieldRegistered 와 같은 꼴) */
+    text: `마감이 확인된 ${withDate.length}건 중 가장 급한 건 '${soon.sch.name}'${d.label ? `(${d.label})` : ''}이에요.`,
     cards: withDate.slice(0, 4),
     actions: [{ act: 'notify', label: '마감 알림 켜기' }],
-    note: noDate ? `이 밖에 ${noDate}건은 공고를 열어 맨 아래 링크에서 마감일을 봐 주세요.` : '',
+    /* 앞 문장의 '나머지'가 아니라 마감일이 없는 다른 공고다 — 앱이 같은 대상을 부르는 말 「날짜 없는 공고」(공고 보관함) */
+    note: noDate ? `날짜 없는 ${noDate}건은 공고 맨 아래 링크에서 마감일을 보세요.` : '',
   };
 }
 
@@ -368,14 +372,15 @@ function chatAnswerAmount() {
   if (!known.length) {
     return {
       text: '금액을 숫자로 확인한 공고가 아직 없어요.',
-      note: `지원할 수 있는 공고 ${list.length}건의 금액은 각 공고를 열어 맨 아래 링크에서 확인해 주세요.`,
+      /* 지원할 수 있는 공고가 0건이면 「0건의 금액은…」이 되므로 그때는 비운다 */
+      note: list.length ? `지원할 수 있는 ${list.length}건의 금액은 공고 맨 아래 링크에서 보세요.` : '',
     };
   }
   return {
     text: `금액이 확인된 ${known.length}건을 더하면 최대 ${chatSafe(() => won(total), total + '원')}이에요.`,
     cards: known.sort((a, b) => (b.sch.amountValue || 0) - (a.sch.amountValue || 0)).slice(0, 4),
     actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }],
-    note: unknown ? `나머지 ${unknown}건의 금액은 각 공고를 열어 맨 아래 링크에서 봐 주세요.` : '',
+    note: unknown ? `금액이 안 적힌 ${unknown}건은 공고 맨 아래 링크에서 보세요.` : '',
   };
 }
 
@@ -410,8 +415,9 @@ function chatAnswerDocuments(q) {
   const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 6);
   if (!top.length) {
     return {
-      text: '지금 지원 가능한 공고에서 필요한 서류 정보를 찾지 못했어요.',
-      note: '공고마다 요구 서류가 달라요. 공고를 하나 열어 보시면 서류 목록과 발급처를 안내해 드려요.',
+      text: '지원 가능한 공고에서 서류 정보를 찾지 못했어요.',
+      /* 이 갈래는 서류 목록(documents)이 어디에도 없을 때만 온다 — 열어도 목록이 없으니 서류가 실제로 있는 자리를 가리킨다 */
+      note: '서류는 공고 상세의 첨부·원문에서 보세요.',
     };
   }
   const rows = top.map(([name, n]) => {
@@ -451,16 +457,17 @@ function chatAnswerHowTo(q) {
   return {
     text: '접수 방법은 공고마다 달라요.',
     list: kinds,
-    note: '공고 이름을 함께 물어보시면 그 공고가 어디에 해당하는지 알려 드릴게요. (예: "○○장학금 어떻게 신청해?")',
+    note: '공고 이름과 함께 물어보세요. 예: "○○장학금 어떻게 신청해?"',
   };
 }
 
 function chatAnswerMyApps() {
   const apps = chatSafe(() => state.applications, []) || [];
   if (!apps.length) {
+    /* 신청내역 화면의 같은 빈 화면(app-my.js renderApplications)과 한 모양 — 한 줄 + 단추 하나(2026-12-07 해피토크 정리) */
     return {
       text: '아직 준비한 장학금이 없어요.',
-      note: '공고를 열고 "신청 준비하기"를 누르면 서류와 신청서를 앱에서 만들 수 있어요.',
+      actions: [{ act: 'explore', label: '장학금 둘러보기' }],
     };
   }
   const rows = apps.map((a) => {
@@ -474,22 +481,23 @@ function chatAnswerMyApps() {
     text: `준비한 장학금이 ${rows.length}건 있어요.`,
     list: rows,
     actions: [{ act: 'applications', label: '신청내역 열기' }],
-    note: '제출·발표 결과는 신청내역 탭에서 직접 기록해 주세요.',
+    note: '제출·결과는 신청내역에서 직접 기록해요.',
   };
 }
 
 function chatAnswerHelp() {
   return {
     text: '이렇게 물어보세요.',
+    /* 예시 질문만 — 꼬리 설명은 답을 미리 읽어 주는 말이라 뗐다(2026-12-07 해피토크 정리) */
     list: [
-      '"○○장학금 지원 자격 알려줘" — 그 공고의 자격 요건(내 정보로 ✓·✕)',
-      '"○○장학금 원문 링크" · "마감 언제야" · "서류" · "신청 방법" · "문의처" — 공고 한 건의 칸',
-      '"지금 뭐 신청할 수 있어?" — 내 조건에 맞는 공고',
-      '"마감 임박한 거 알려줘" — 마감이 확인된 순서대로',
-      '"서류 뭐 준비해?" — 자주 요구하는 서류와 발급처',
-      '"기숙사" 처럼 낱말만 — 그 낱말이 든 공고 찾기',
-      '"내 신청 현황" — 준비한 장학금의 진행 단계',
-      '"서류함 어떻게 써?" · "알림 끄는 법" — 앱 사용법',
+      '"○○장학금 지원 자격 알려줘"',
+      '"○○장학금 원문 링크" · "마감 언제야" · "서류" · "신청 방법" · "문의처"',
+      '"지금 뭐 신청할 수 있어?"',
+      '"마감 임박한 거 알려줘"',
+      '"서류 뭐 준비해?"',
+      '"기숙사"처럼 낱말로 찾기',
+      '"내 신청 현황"',
+      '"서류함 어떻게 써?" · "알림 끄는 법"',
     ],
     /* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */
   };
@@ -607,7 +615,8 @@ function chatAnswerField(q) {
   if (!pick) return null;
   if (pick.ambiguous) {
     return {
-      text: `이름이 비슷한 공고가 ${pick.ambiguous.length}건 있어요. 어느 것의 ${chatEul(CHAT_FIELD_WORD[field])} 알려 드릴까요?`,
+      /* 무엇을 물었는지는 아래 칩마다 '이름 + 칸'으로 다시 적힌다 */
+      text: `이름이 비슷한 공고가 ${pick.ambiguous.length}건 있어요. 어느 것인가요?`,
       asks: pick.ambiguous.slice(0, 4).map((e) => `${chatEntryName(e)} ${CHAT_FIELD_WORD[field]}`),
       ambiguous: true,
     };
@@ -633,7 +642,8 @@ function chatFieldRegistered(m, field) {
   const lead = (txt) => ({ text: txt, ...card });
   const noneSay = (what) => ({
     text: `'${name}' 공고에서 ${chatEul(what)} 따로 정리해 두지 못했어요.`,
-    note: link ? `아래 "${link.label}" 링크로 공고 글을 열어 보세요.` : '공고 상세를 열어 첨부·안내를 봐 주세요.',
+    /* 링크 줄이 바로 위에 그려지므로 이름을 다시 읽어 주지 않는다 — 게시판 목록(hint)이면 찾을 제목만 남긴다(링크 칸 답·상세 시트와 같은 할 일) */
+    note: link ? (link.hint ? `목록에서 "${link.hint}" 제목을 찾아 주세요.` : '') : '공고 상세의 첨부·안내를 보세요.',
     ...linkActs, ...card,
   });
 

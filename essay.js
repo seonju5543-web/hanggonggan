@@ -116,7 +116,7 @@ function essayTipsHtml(warnings) {
     return `<li><span class="essay-tip-msg">${esc(w.msg)}</span>` +
       (why ? `<span class="essay-tip-why">${esc(why)}</span>` : '') + `</li>`;
   }).join('');
-  return `<div class="essay-tips"><b>이렇게 하면 더 좋아집니다</b><ul>${items}</ul>` +
+  return `<div class="essay-tips"><b>다듬을 곳</b><ul>${items}</ul>` +
     `${/* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</div>`;
 }
 
@@ -176,7 +176,7 @@ function essayRenderAids(field, sch) {
     const c = document.createElement('div');
     c.className = 'essay-controls'; c.dataset.for = field.id;
     c.innerHTML =
-      (hasPrev ? `<button type="button" class="btn btn-outline btn-sm essay-undo">↶ 이전 판으로 되돌리기</button>` : '') +
+      (hasPrev ? `<button type="button" class="btn btn-outline btn-sm essay-undo">↶ 이전 판으로</button>` : '') +
       (chg ? `<button type="button" class="btn btn-ghost btn-sm essay-diff-toggle">바뀐 곳 보기</button>` : '');
     after(c);
     const undo = c.querySelector('.essay-undo');
@@ -192,8 +192,7 @@ function essayRenderAids(field, sch) {
   if (chg) {
     const d = document.createElement('div');
     d.className = 'essay-diff'; d.dataset.for = field.id; d.hidden = true;
-    d.innerHTML = `<p class="essay-fine">초록색 표시가 이번에 새로 들어온 부분입니다</p>` +
-      `<div class="essay-diff-body">${essayWordDiffHtml(chg.before, chg.after)}</div>`;
+    d.innerHTML = `<div class="essay-diff-body">${essayWordDiffHtml(chg.before, chg.after)}</div>`;
     after(d);
   }
 
@@ -225,7 +224,7 @@ function essayUndo(field, sch) {
     el.parentElement.querySelectorAll('.essay-flag, .essay-urge').forEach((x) => x.remove());
   }
   essayRenderAids(field, sch);
-  if (typeof toast === 'function') toast('이전 판으로 되돌렸어요');
+  if (typeof toast === 'function') toast('되돌렸어요');
 }
 
 /* ── 지금 열려 있는 양식 (2026-08-29) ──
@@ -263,15 +262,15 @@ function essayMaterialLevel(fieldId, target) {
 }
 
 const ESSAY_GAUGE_TEXT = {
-  low:  { word: '부족', msg: '재료가 아직 적어요 — 위에서 키워드를 고르고, 보기를 누르면 열리는 칸에 <b>한 줄만</b> 적어 보세요.' },
-  some: { word: '조금 더', msg: '조금만 더 있으면 좋아요 — 직접 겪은 이야기 <b>한 줄</b>이 글을 살아 있게 만들어요.' },
-  full: { word: '충분', msg: '재료가 충분해요.' },
+  low:  { word: '부족', msg: '키워드를 누르면 열리는 칸에 <b>한 줄</b> 적어 주세요.' },
+  some: { word: '조금 더', msg: '직접 겪은 이야기를 <b>한 줄</b> 더 적어 주세요.' },
+  full: { word: '충분', msg: '' },
 };
 function essayGaugeHtml(m) {
   const t = ESSAY_GAUGE_TEXT[m.level] || ESSAY_GAUGE_TEXT.some;
   return `<div class="essay-gauge-bar esg-${m.level}"><span style="width:${m.pct}%"></span></div>` +
     `<p class="essay-gauge-lead"><b>재료 충분도 — ${t.word}</b></p>` +
-    `<p class="essay-gauge-msg">${t.msg}</p>`;
+    (t.msg ? `<p class="essay-gauge-msg">${t.msg}</p>` : '');
 }
 /* 이 칸의 게이지를 다시 그린다. 없으면 조용히 지나간다. */
 function essayRenderGauge(fieldId, target) {
@@ -352,11 +351,11 @@ function essaySubmitCheckHtml(result) {
   const rows = result.items.map((i) =>
     `<li class="esc-${i.status}"><span class="esc-mark">${icon[i.status]}</span>` +
     `<span class="esc-body"><b>${esc(i.label)}</b>` +
-    `<span class="esc-detail">${esc(i.detail)}</span></span></li>`).join('');
+    (i.detail ? `<span class="esc-detail">${esc(i.detail)}</span>` : '') + `</span></li>`).join('');
   const badge = result.allPass
     ? `<span class="esc-badge esc-ok">제출 가능</span>`
     : (result.submittable
-      ? `<span class="esc-badge esc-soft">조금 더 다듬으면 좋아요</span>`
+      ? `<span class="esc-badge esc-soft">확인할 곳이 있어요</span>`
       : `<span class="esc-badge esc-block">먼저 고칠 곳이 있어요</span>`);
   return `<div class="essay-submit-check" id="essay-submit-check">` +
     `<div class="esc-head"><b>제출 전 점검</b>${badge}</div>` +
@@ -418,10 +417,10 @@ function essayAskHtml(field, ctx) {
       `</div>`;
   }).join('');
 
-  /* 켜져 있을 때만 '앱이 씁니다'라고 말한다 — 못 하는 일을 한다고 하면 안 된다(원칙 1) */
+  /* 켜져 있을 때만 '앱이 써요'라고 말한다 — 못 하는 일을 한다고 하면 안 된다(원칙 1) */
   const lead = essayOn()
-    ? '<b>키워드만 골라 주세요</b> — 긴 글은 앱이 씁니다'
-    : '<b>키워드만 골라 주세요</b> — 아래 버튼으로 이 칸에 옮깁니다';
+    ? '<b>키워드만 골라 주세요</b> — 글은 앱이 써요'
+    : '<b>키워드만 골라 주세요</b>';
   /* 재료 충분도 게이지 — 초안을 만들기 전에 잰다(설계 갈래② · 2순위).
      처음엔 비어 있고 essayBind 가 첫 값을 채운다. 칩·입력마다 다시 그린다. */
   return `<div class="essay-ask" data-for="${field.id}" data-target="${plan.target}">
