@@ -24,14 +24,6 @@
   "at": "2026-11-24",
   "tries": 2
  },
- "https://dep.hufs.ac.kr/bbs/student/2436/271857/artclView.do": {
-  "at": "2026-11-24",
-  "tries": 2
- },
- "https://dep.hufs.ac.kr/bbs/student/2436/271852/artclView.do": {
-  "at": "2026-11-24",
-  "tries": 2
- },
  "https://wise.dongguk.ac.kr/article/servicenotice/detail/521208": {
   "at": "2026-11-24",
   "tries": 2
@@ -216,15 +208,6 @@
    "형식은 카드뉴스, 영상 등 자유"
   ]
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554715": {
-  "at": "2026-12-03",
-  "tries": 1,
-  "lines": [
-   "봉사자유형 : 성인"
-  ],
-  "excludes": [],
-  "from": "브라우저 본문"
- },
  "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554139": {
   "at": "2026-12-03",
   "tries": 1,
@@ -344,5 +327,23 @@
  "https://www.jbnu.ac.kr/web/Board/220621/detailView.do?category=6": {
   "at": "2026-12-04",
   "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3508441": {
+  "at": "2026-12-06",
+  "tries": 1,
+  "lines": [
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3546749": {
+  "at": "2026-12-06",
+  "tries": 1,
+  "lines": [
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
  }
 }

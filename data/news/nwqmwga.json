@@ -1,7 +1,49 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-06",
  "items": [
+  {
+   "title": "[취업정보] [미원상사] 공정연구, 생산기술 담당자 채용(~12.13.(일...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71220",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-06"
+  },
+  {
+   "title": "[취업정보] [IGE] Unlockt Brands 미국 인턴십 채용 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71218",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-06",
+   "thumb": "data/news/img/73c10042ec1f3f1a.webp"
+  },
+  {
+   "title": "[채용공고] 2026년 제2회 전남대학교 산학협력단 정규직(신규) 채용 서...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71217",
+   "postedAt": "2026-12-04",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-06",
+   "thumb": "data/news/img/f95f11316b67d338.webp"
+  },
+  {
+   "title": "[취업정보] [클로드&힉스필드] 2026년 글로컬대학사업 「AI 크리에이티...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71214",
+   "postedAt": "2026-12-04",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-06",
+   "thumb": "data/news/img/7d1e0ee189120d18.webp"
+  },
   {
    "title": "[취업정보] [BGF리테일]2027 동계 채용연계형 인턴(~12.15.(화...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71209",
@@ -364,47 +406,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-11-26"
-  },
-  {
-   "title": "[학사안내] [SMART영농창업특성화사업단] 교직원 대상 배추 나눔 행사",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71125",
-   "postedAt": "2026-11-26",
-   "kind": "학사",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/ee8aeb0429636117.webp"
-  },
-  {
-   "title": "[취업정보] [동원금속(Dongwon Autopart Technology ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71124",
-   "postedAt": "2026-11-26",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/8e3e41dc174bb27f.webp"
-  },
-  {
-   "title": "[학사안내] 북문 주변 정비공사 착공 및 차량 통제 협조 요청",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71123",
-   "postedAt": "2026-11-26",
-   "kind": "학사",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-26"
-  },
-  {
-   "title": "[대학생활] [광주국제개발협력센터] 2026년 하반기 국제개발협력 집체교육...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71121",
-   "postedAt": "2026-11-26",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/ab32fadb4e0766e5.webp"
   }
  ]
 }

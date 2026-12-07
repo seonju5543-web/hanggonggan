@@ -1,7 +1,29 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-06",
  "items": [
+  {
+   "title": "[생활협동조합] 2학기 기말고사 야식마차 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11727&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-06",
+   "kind": "학사",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-06",
+   "thumb": "data/news/img/68031d52761eed58.webp"
+  },
+  {
+   "title": "[생활협동조합] 12/10 백록관식당 석식 운영 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11726&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-06",
+   "kind": "생활",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-06",
+   "thumb": "data/news/img/7468e3976f4a939b.webp"
+  },
   {
    "title": "[보건] 2026-2학기 기말고사 대비 건강관리 물품 지급 알림",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11722&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -404,26 +426,6 @@
    "src": "784a7e0d",
    "foundAt": "2026-11-17",
    "desc": "사업 추진일정 조정에 따라 「2026년 제2차 G-Bridge Internship」 참여기업 모집기간이 아래와 같이 변경되었음을 안내드립니다."
-  },
-  {
-   "title": "[강원대학교 산학협력단] 개인정보 유출 사실 안내 및 사과문",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11656&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-16",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17",
-   "desc": "강원대학교 산학협력단장 이동하입니다. 2026년 11월 14일(토)에 산학협력단의 연구통합관리시스템에 대한 외부 불법접근(해킹)으로 여러분의 개인정보 일부가 유출된 사실을 확인하였습니다."
-  },
-  {
-   "title": "[목요도서관] 제10강(나 회의 좋아했네: 즐겁게 함께 일하는 조직문화 만들기(2)) 추가 사전신청자 모집(50명)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11655&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-16",
-   "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-17"
   }
  ]
 }

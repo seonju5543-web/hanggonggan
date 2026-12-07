@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-07",
  "items": {
   "auto-sknou51815772artclviewdo": [
    {
@@ -1124,20 +1124,6 @@
     "at": "2026-12-04"
    }
   ],
-  "auto-2686viewdocurrentpageno1": [
-   {
-    "file": "auto-2686viewdocurrentpageno1/1-2026년_재단법인_국민대학교_해공장학회_특별장학금_선발_공고_학생용.pdf",
-    "name": "2026년 재단법인 국민대학교 해공장학회 특별장학금 선발 공고_학생용.hwp",
-    "pages": 3,
-    "bytes": 175916,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "ai": "mixed|붙임2)장학금신청서",
-    "srcHash": "13916543dc1cdd0b",
-    "at": "2026-12-05"
-   }
-  ],
   "auto-451bnum5233cate0qidx5233": [
    {
     "file": "auto-451bnum5233cate0qidx5233/1-_붙임_2026학년도_하반기_공로장학금_신청_안내.pdf",
@@ -1523,13 +1509,8 @@
    "why": "글자 빠짐(65%)",
    "mk": 4
   },
-  "auto-skor478127526artclviewdo|(붙임2) 2026-2학기 국가근로장학금 운영계획서 및 자체선발기준.hwp": {
-   "at": "2026-12-04",
-   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
-   "mk": 4
-  },
   "act-1eifjdd|261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).hwpx": {
-   "at": "2026-12-04",
+   "at": "2026-12-07",
    "why": "크기 밖(43965KB)",
    "mk": 4
   },
@@ -1544,22 +1525,12 @@
    "mk": 4
   },
   "auto-amepagescholarshipnotice-0k6yc5n|5-(서식) 공식 프로그램 참석 확약서.pdf": {
-   "at": "2026-12-04",
+   "at": "2026-12-07",
    "why": "HTTP 503",
    "mk": 4
   },
-  "auto-bbssc58944731artclviewdo|5-(서식) 공식 프로그램 참석 확약서.pdf": {
-   "at": "2026-12-04",
-   "why": "크기 밖(0KB)",
-   "mk": 4
-  },
-  "auto-skor478127526artclviewdo|(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 모집 현황.pdf": {
-   "at": "2026-12-04",
-   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
-   "mk": 4
-  },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-   "at": "2026-12-04",
+   "at": "2026-12-07",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
