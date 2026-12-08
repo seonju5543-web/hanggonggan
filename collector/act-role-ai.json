@@ -1109,6 +1109,71 @@
      "why": "선발 안내(요강) 본문 뒤에 학생이 작성하는 봉사활동 계획서·동의서·서약서·활동보고서 양식이 함께 들어 있습니다."
     }
    ]
+  },
+  "act-0ocf31a": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-967756299d439c83",
+     "attach": null,
+     "hash": "967756299d439c83",
+     "role": "content",
+     "formStart": "",
+     "why": "모집기간·대상·혜택·지원 방법이 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-103aar4": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-e3591e0bd4a77636",
+     "attach": null,
+     "hash": "e3591e0bd4a77636",
+     "role": "content",
+     "formStart": "",
+     "why": "공모기간·자격·주제·접수처·시상내역을 담은 공모 포스터입니다."
+    }
+   ]
+  },
+  "act-0u75107": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-698fae08e53fc64e",
+     "attach": null,
+     "hash": "698fae08e53fc64e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·일정·활동내용·혜택·지원방법이 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0smh9pq": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-0387ea9af4726771",
+     "attach": null,
+     "hash": "0387ea9af4726771",
+     "role": "content",
+     "formStart": "",
+     "why": "모집개요·활동내용·혜택·지원방법이 담긴 모집 포스터 이미지입니다."
+    }
+   ]
+  },
+  "act-1nba4ik": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-a2bbbc2200abacf9",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ]
   }
  },
  "updatedAt": "2026-12-09"
