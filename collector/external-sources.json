@@ -1193,6 +1193,22 @@
      "2026년 2학기 장학생 모집 공고"
     ]
    }
+  },
+  {
+   "host": "인슐레이션코리아드림재단",
+   "home": "http://www.insulationkorea.co.kr",
+   "boardUrl": "https://www.insulationkorea.co.kr/board/charity/board_list.php",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-08",
+    "signals": 8,
+    "menu": "층2 글 사냥꾼 · 층2 공고 글을 고른 쪽 · LG화학 환경안전 우수 협력회사 선정 › charity news",
+    "sample": [
+     "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+     "2026년 인슐레이션코리아 드림재단 캐나다 장학금 수여식",
+     "2026년도 인슐레이션코리아 드림재단 캐나다 장학생 선발 결과 공고"
+    ]
+   }
   }
  ],
  "_parked": "쓰지 않게 된 곳은 지우지 말고 여기로 옮긴다(schools.json 의 parked 와 같은 규칙). 되돌리려면 항목을 위 sources 로 옮기면 된다.",
