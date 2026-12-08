@@ -1,7 +1,28 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[강릉앵커사업단] 2026년도 지역 맞춤형 재직자 직무역량 강화 교육 운영 모집",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11735&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-08",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/5adda161ae82727c.webp",
+   "desc": "강원앵커 [4-3 지역산업 선도 전문인재 양성] 사업에서는 FPLC(고속 단백질 액체 크로마토그래피) 재직자 교육 을 운영합니다."
+  },
+  {
+   "title": "강원대학교 후원의 집 '주식회사 소온' 12월 한우 할인 이벤트 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11734&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-08",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-09",
+   "desc": "춘천캠퍼스 후원의 집 「주식회사 소온」 에서 연말 특별 할인 이벤트를 진행하오니, 많은 관심과 이용 바랍니다."
+  },
   {
    "title": "2026년 동계방학 영어회화 특별강좌 안내",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11733&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -409,27 +430,6 @@
    "foundAt": "2026-11-20",
    "thumb": "data/news/img/34c47286dfffb08e.webp",
    "desc": "강원대학교 춘천교육지원과에서는 지역 주민의 AI‧디지털 역량 강화와 평생학습 기회 확대를 위해 아래와 같이 지역사회 오픈 마이크로디그리 과정을 운영하오니, 많은 신청 바랍니다."
-  },
-  {
-   "title": "춘천캠퍼스 재학생 대상 행복주택 상담 안내(11. 23.~11. 24. 미래광장)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11672&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-19",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/ae5a820ca76e658f.webp",
-   "desc": "□ (행복주택이란?) 젊은 계층의 주거 불안 해소를 위해 국가 재정과 주택도시기금을 지원받아 대중교통이 편리하고 직주근접이 가능한 부지에 주변 시세보다 저렴하게 공급하는 공공임대주택"
-  },
-  {
-   "title": "제8회 강원교양인 토론대회 예선 심사 결과 및 본선 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11673&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-19",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-20",
-   "desc": "제8회 강원교양인 토론대회에 참가해주신 학생 여러분께 감사드리며, 예선 심사 결과를 아래와 같이 알려드립니다."
   }
  ]
 }

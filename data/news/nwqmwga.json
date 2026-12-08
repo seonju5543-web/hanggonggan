@@ -1,7 +1,28 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[취업정보] [DAS North America] 미국 인턴십 채용 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71257",
+   "postedAt": "2026-12-08",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[채용공고] 2026년 제2회 전남대학교 거점국립대 패키지 지원대학(AI거...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71256",
+   "postedAt": "2026-12-08",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/fe2871b410260e84.webp"
+  },
   {
    "title": "[취업정보] 메타넷그룹 채용연계형 AI 서비스 인프라·플랫폼 엔지니어 양성...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71255",
@@ -382,26 +403,6 @@
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71173",
    "postedAt": "2026-12-01",
    "kind": "학사",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01"
-  },
-  {
-   "title": "[취업정보] [유맥]생산사무(안전), 생산1,2팀, 설비보전 채용(~채용시...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71153",
-   "postedAt": "2026-11-30",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01"
-  },
-  {
-   "title": "[취업정보] [JW]2027년 1차 신입경력 채용(~12.16.(수)까지)",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71152",
-   "postedAt": "2026-11-30",
-   "kind": "채용",
    "school": "전남대학교",
    "campus": "",
    "src": "b7347301",

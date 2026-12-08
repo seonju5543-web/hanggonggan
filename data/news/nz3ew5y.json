@@ -1,7 +1,17 @@
 {
  "school": "연세대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "시험 응시 유의사항 및 부정행위 예방 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944818/artclView.do",
+   "postedAt": "2026-12-08",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/92e63cca9faf5e28.webp"
+  },
   {
    "title": "일반공지 2027학년도 1학기 AI융합심화전공 신청 안내 신촌/국제",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944807/artclView.do",

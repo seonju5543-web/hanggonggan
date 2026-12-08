@@ -1,7 +1,16 @@
 {
  "school": "한국방송통신대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[일반] [2026년 12월 마지막 이벤트] 폭력예방교육 이수하고, 기프티콘 선물도 받아 가세요!",
+   "url": "https://www.knou.ac.kr/bbs/knou/51/824673/artclView.do",
+   "postedAt": "2026-12-08",
+   "school": "한국방송통신대학교",
+   "campus": "",
+   "src": "6cb89020",
+   "foundAt": "2026-12-09"
+  },
   {
    "title": "[일반] [국립대학 육성사업] 방송대생을 위한 챗GPT 취업 치트키",
    "url": "https://www.knou.ac.kr/bbs/knou/51/824646/artclView.do",
@@ -406,17 +415,6 @@
    "foundAt": "2026-11-16",
    "thumb": "data/news/img/b07d07eef121a2e0.webp",
    "desc": "한국교육학술정보원은 성인학습자의 자기주도적 온라인 평생학습 지원을 위한 원격대학 교육과정 추천서비스 및 학습조회 서비스 \" 맞춤배움길 (cures.kr)\"과 \"맞춤배움길…"
-  },
-  {
-   "title": "[시험성적] 2026.2학기 기말시험 계산기 사용 가능 교과목 (스포츠의학검사론) 추가 안내",
-   "url": "https://www.knou.ac.kr/bbs/knou/51/821892/artclView.do",
-   "postedAt": "2026-11-10",
-   "kind": "학사",
-   "school": "한국방송통신대학교",
-   "campus": "",
-   "src": "6cb89020",
-   "foundAt": "2026-11-10",
-   "desc": "1. 교과목: 스포츠의학검사론 2. 내용: 일반계산기 사용가능(공학용 계산기 사용불가)"
   }
  ]
 }
