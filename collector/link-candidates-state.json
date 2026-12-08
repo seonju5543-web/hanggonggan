@@ -322,22 +322,6 @@
   "round": "2026-11-13",
   "decidedAt": "2026-11-13"
  },
- "kosaf|2000108001|board:https://www.icbp.go.kr/main/participation/news/recruit.jsp": {
-  "ds": "kosaf",
-  "key": "2000108001",
-  "url": "",
-  "board": "https://www.icbp.go.kr/main/participation/news/recruit.jsp",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-11-08",
-  "lastAt": "2026-11-08",
-  "tries": 1,
-  "status": "rejected",
-  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
-  "checks": {},
-  "round": "2026-11-13",
-  "decidedAt": "2026-11-08"
- },
  "kosaf|2000189006|https://www.cwg.go.kr/www/selectBbsNttView.do?bbsNo=25&key=1226&nttNo=291529": {
   "ds": "kosaf",
   "key": "2000189006",
@@ -1111,16 +1095,16 @@
   "by": "로봇(층2 글 사냥꾼)",
   "title": "2026 특별한 어려움에도 학업을 이어가는 청년을 위한 <겨울장학> 신청 (~12/13) : ....",
   "firstAt": "2026-12-08",
-  "lastAt": "2026-12-08",
-  "tries": 1,
-  "status": "pending",
-  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
+  "lastAt": "2026-12-09",
+  "tries": 2,
+  "status": "rejected",
+  "why": "다른 화면이 열림(다른 글이 열림(제목 불일치))",
   "checks": {
    "C": "ok",
-   "L": "unread"
+   "L": "fail"
   },
   "round": "2026-12-13",
-  "nextAt": "2026-12-09"
+  "decidedAt": "2026-12-09"
  },
  "kosaf|2700058001|board:http://www.songwon.or.kr/pc/news/gallery": {
   "ds": "kosaf",
