@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T23:39:02.311Z",
+ "updatedAt": "2026-12-08T07:19:20.676Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -88,6 +88,13 @@
   }
  },
  "fix": {
+  "id:kosaf-0694001": {
+   "url": "https://www.insulationkorea.co.kr/board/charity/board_view.php?&page=1&num=2595",
+   "at": "2026-12-08",
+   "src": "robot",
+   "title": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+   "round": "2027-01-04"
+  },
   "id:kosaf-0715001": {
    "url": "https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view",
    "at": "2026-12-04",

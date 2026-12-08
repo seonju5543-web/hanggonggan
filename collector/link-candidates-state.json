@@ -76,6 +76,32 @@
   "round": "2026-11-11",
   "decidedAt": "2026-11-09"
  },
+ "kosaf|0694001|https://www.insulationkorea.co.kr/board/charity/board_view.php?&page=1&num=2595": {
+  "ds": "kosaf",
+  "key": "0694001",
+  "url": "https://www.insulationkorea.co.kr/board/charity/board_view.php?&page=1&num=2595",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+  "firstAt": "2026-12-08",
+  "lastAt": "2026-12-08",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-04",
+  "decidedAt": "2026-12-08",
+  "verifiedAt": "2026-12-08",
+  "also": []
+ },
  "kosaf|0698001|board:http://kjdream.org/news/notice.asp": {
   "ds": "kosaf",
   "key": "0698001",
@@ -148,22 +174,6 @@
   "also": [
    "0723002"
   ]
- },
- "kosaf|0731002|board:http://www.gbanurse.or.kr/index.php?g_page=notice&m_page=notice01&wd=1": {
-  "ds": "kosaf",
-  "key": "0731002",
-  "url": "",
-  "board": "http://www.gbanurse.or.kr/index.php?g_page=notice&m_page=notice01&wd=1",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-10-31",
-  "lastAt": "2026-10-31",
-  "tries": 1,
-  "status": "rejected",
-  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
-  "checks": {},
-  "round": "2026-12-04",
-  "decidedAt": "2026-10-31"
  },
  "kosaf|0731002|board:https://www.koreanursing.or.kr/kna_ko/126/subview.do": {
   "ds": "kosaf",
@@ -1092,6 +1102,25 @@
   },
   "round": "2026-12-17",
   "nextAt": "2026-12-08"
+ },
+ "kosaf|2700039023|https://www.wooyang.org/News/?bmode=view&idx=176040434": {
+  "ds": "kosaf",
+  "key": "2700039023",
+  "url": "https://www.wooyang.org/News/?bmode=view&idx=176040434",
+  "source": "search",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "2026 특별한 어려움에도 학업을 이어가는 청년을 위한 <겨울장학> 신청 (~12/13) : ....",
+  "firstAt": "2026-12-08",
+  "lastAt": "2026-12-08",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2026-12-13",
+  "nextAt": "2026-12-09"
  },
  "kosaf|2700058001|board:http://www.songwon.or.kr/pc/news/gallery": {
   "ds": "kosaf",
