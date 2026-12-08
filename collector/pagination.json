@@ -437,8 +437,12 @@
   "checkedAt": "2026-12-05"
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1": {
-  "ok": false,
-  "checkedAt": "2026-11-23"
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "page"
+  },
+  "checkedAt": "2026-12-08"
  },
  "https://gwangyang.go.kr/fund/": {
   "ok": false,

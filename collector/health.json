@@ -31,10 +31,9 @@
   "lastOk": "2026-10-27"
  },
  "서울시립대학교": {
-  "fails": 1,
-  "lastOk": "2026-12-06",
-  "browserFails": 1,
-  "browserWhy": "게시판을 열지 못함"
+  "fails": 0,
+  "lastOk": "2026-12-08",
+  "browserFails": 0
  },
  "건국대학교": {
   "fails": 0,
@@ -161,9 +160,9 @@
   "browserFails": 0
  },
  "계명대학교": {
-  "fails": 10,
+  "fails": 11,
   "lastOk": "2026-12-02",
-  "browserFails": 10,
+  "browserFails": 11,
   "browserWhy": "열렸지만 장학 공고 0건"
  },
  "부산대학교": {
