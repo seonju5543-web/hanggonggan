@@ -29757,6 +29757,67 @@
    "attachments": [],
    "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323736",
    "sourceKind": "auto"
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-15p6nvq",
+   "name": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
+   "boardTitle": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-08",
+   "provider": "주관 기관 원문 확인",
+   "amount": "300만원",
+   "amountValue": 3000000,
+   "deadline": "2027-01-08",
+   "deadlineFrom": "공고 원문 · [교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
+   "period": "접수 ~2027-01-08",
+   "summary": "서강대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서강대학교"
+   },
+   "documents": [
+    "지원신청서 1부",
+    "추천서 각 1부 (소속대학 지도교수 1부, 출석교회 담임목사 및 담당목사 1부)",
+    "자기소개서 (A4 1장 이내) 1부",
+    "학업계획서 (학사제외, 일반석사, 신학석사, 신학박사 A4 1장 이내) 1부",
+    "전(全)학년 성적증명서 각 1부",
+    "(최종합격자 제출서류) 가족관계증명서(미혼: 부모/ 기혼: 학생)",
+    "주민등록등본",
+    "건강보험자격확인서(학생 본인)"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-08 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-08",
+   "attachments": [],
+   "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552040?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "sourceKind": "auto",
+   "openDate": "2026-12-21",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "2. 지원자격",
+    "공고일 현재 1~3학년 재학생(휴학생, 휴학예정자, 복학예정자, 편입예정자 지원 불가)",
+    "장학증서 수여식 및 장학생 수련회 등 공식 행사 반드시 참여해야 하며, 불참 시 장학금 지급 불가"
+   ],
+   "excerpts": [
+    "3. 신청기간: 2026년 12월 21일(월) ~ 2027년 1월 8일(금)",
+    "6. 문의: 소망장학부 010-5810-4187 (문의시간: 17시~20시)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 3000000,
+    "ratio": 0,
+    "min": 3000000,
+    "max": 3000000,
+    "raw": "1. 장학금: 등록금 300만원 국가, 교내, 교외장학금 포함하여 타 장학금 수혜 불가"
+   },
+   "amountFrom": "공고 원문"
   }
  ]
 }

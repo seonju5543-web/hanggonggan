@@ -410,7 +410,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-08"
  },
  "https://sejong.korea.ac.kr/koreaSejong/7906/subview.do": {
   "ok": false,
@@ -538,11 +538,11 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-08"
  },
  "https://www.emons.co.kr/company/notice/notice_list.php": {
   "ok": false,
-  "checkedAt": "2026-11-24"
+  "checkedAt": "2026-12-08"
  },
  "http://www.uljinsf.kr/albino/": {
   "ok": false,
@@ -562,7 +562,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-08"
  },
  "https://parkseoboscholarship.org/26": {
   "ok": true,
@@ -570,6 +570,10 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-07"
+  "checkedAt": "2026-12-08"
+ },
+ "https://www.insulationkorea.co.kr/board/charity/board_list.php": {
+  "ok": false,
+  "checkedAt": "2026-12-08"
  }
 }

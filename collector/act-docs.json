@@ -177,8 +177,8 @@
   "tries": 1
  },
  "https://youth.gyeongnam.go.kr/youth/board.es?mid=a10501020000&bid=0006&list_no=7002&act=view": {
-  "at": "2026-12-01",
-  "tries": 1
+  "at": "2026-12-08",
+  "tries": 2
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142521&article.offset=0&articleLimit=10": {
   "at": "2026-12-01",
@@ -381,6 +381,30 @@
   "tries": 1
  },
  "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4290&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.insulationkorea.co.kr/board/charity/board_view.php?&page=1&num=2573": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2431/275893/artclView.do": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1214194/artclView.do": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1214192/artclView.do": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1214190/artclView.do": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53821&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-08",
   "tries": 1
  }

@@ -2,6 +2,64 @@
  "updatedAt": "2026-12-08",
  "items": [
   {
+   "title": "2026년 인슐레이션코리아 드림재단 서울 맹학교 봉사활동",
+   "url": "https://www.insulationkorea.co.kr/board/charity/board_view.php?&page=1&num=2573",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "인슐레이션코리아드림재단",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-1xu9ep8"
+  },
+  {
+   "title": "[숭실대학교 캠퍼스타운] 프로그래밍 머슬캠프: 인공지능과 데이터 활용과정 참여자 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179971",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "접수기간 2026-12-08 ~ 2026-12-21 18:00 주관기관명 숭실대학교산학협력단 대상 대학생, 일반인, 대학, 연구기관, 일반기업,",
+   "deadline": "2026-12-21",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-08 ~ 2026-12-21 18:00"
+    },
+    {
+     "label": "대상",
+     "text": "캠퍼스타운 입주기업, (예비)창업기업, AI 기반 기업 종사자, AI 관련 전공 학사 이상"
+    },
+    {
+     "label": "모집인원",
+     "text": "최대 40명"
+    }
+   ],
+   "eligibilityLines": [
+    "- 대상: 캠퍼스타운 입주기업, (예비)창업기업, AI 기반 기업 종사자, AI 관련 전공 학사 이상",
+    "1회차(12/22, 화): AI와 데이터의 이해 - AI·LLM의 기본 개념과 한계, 데이터 유형·품질·편향에 따른 AI 결과의 차이",
+    "3회차(12/28, 월): 데이터 수집·전처리 실습 - 문서 텍스트 추출, 중복·오류 정리, 출처 기록 실습",
+    "4회차(12/29, 화): LLM 활용과 문서 기반 응답 - 프롬프트 작성, 자료 제공 전후 AI 답변 비교",
+    "5회차(12/30, 수): RAG 구성 실습 - 문서 분할·임베딩·벡터 검색 예제 실행, 답변 출처 확인"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-0zakhnm"
+  },
+  {
    "title": "창업기업 ESC 경영전략 및 위기관리 무료 특강",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179962",
    "kind": "대외활동",
@@ -210,6 +268,206 @@
    "foundAt": "2026-12-08",
    "seenAt": "2026-12-08",
    "excerptsAt": "2026-12-08"
+  },
+  {
+   "title": "[공통][교외]2027년 삼성드림클래스 대학생 멘토 선발(~12/21)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/275893/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-05yhop5",
+   "deadline": "2026-12-21",
+   "deadlineFrom": "제목 · [공통][교외]2027년 삼성드림클래스 대학생 멘토 선발(~12/21)"
+  },
+  {
+   "title": "[교외][생활비] 2027학년도 삼성복지재단 삼성드림클래스 대학생멘토 선발 공고",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1214194/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-085i8fu"
+  },
+  {
+   "title": "[교외][멘토링] 2027학년도 아이들과미래재단 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집( ~ 12. 28.)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1214192/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-1nba4ik",
+   "deadline": "2026-12-28",
+   "deadlineFrom": "제목 · [교외][멘토링] 2027학년도 아이들과미래재단 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집( ~ 12. 28.)",
+   "noticeLines": [
+    "모집 기간 : 2026년 12월 3일(목) ~2026년 12월 28일(월) 14시까지",
+    "신청방법 : 온라인 신청:https://www,withedumentor.or.kr/",
+    "•서류심사결과발표ㅣ2027년1월6일(수)"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집 대상 : 전국 4년제 이상 대학 재학생,휴학생및대학원생000명",
+    "※2027년 졸업 예정자 불가, 공식 활동 기간(27년2월~12월) 내 대학(원)생 학적 유지 필수",
+    "※취약계층 대학생 우대(기초생활수급자/차상위/기타 저소득)"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[교외][멘토링] 2027년도 서부공감 위피스쿨 18기 멘토 모집 안내( ~ 12. 11.)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1214190/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-0ocf31a",
+   "deadline": "2026-12-11",
+   "deadlineFrom": "제목 · [교외][멘토링] 2027년도 서부공감 위피스쿨 18기 멘토 모집 안내( ~ 12. 11.)",
+   "noticeLines": [
+    "모집기간 : 2026.11.23.(월) ~ 12.13.(일)"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집 대상 : 전국 4년제",
+    "대학교대학생",
+    "활동 내용 멘토링 교육,행사 및 교육 참여",
+    "활동 혜택 수료증 및 장학금(150만원), 숙소, 식사 제공 등",
+    "멘토링 기간 2027.01.18.(월)~01.29.(금)",
+    "홈페이지 내“지원하기\"",
+    "한국서부발전과(사)한국메타교육협회가 진행하는'서부공감 위피스쿨'은",
+    "대학생 멘토들이 태안 지역 청소년들과 약 2주간 디지털 기반"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[외부] 2027년 삼성드림클래스 대학생멘토 선발 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53821&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "부설기관",
+     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
+    },
+    {
+     "name": "부설연구기관",
+     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
+    },
+    {
+     "name": "연구지원팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
+    },
+    {
+     "name": "연구진흥팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
+    },
+    {
+     "name": "경영관리팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
+    },
+    {
+     "name": "기술지주회사",
+     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
+    },
+    {
+     "name": "광운미디어",
+     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-1hu4rz7"
+  },
+  {
+   "title": "[앵커 사업본부] G20 인천 유치 기원 대학생 서포터즈 모집 (~12.16.(수))",
+   "url": "https://www.inha.ac.kr/bbs/kr/8/46373/artclView.do",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "G20 인천 유치 기원 대학생 서포터즈 모집 포스터.pdf",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/41972/download.do"
+    },
+    {
+     "name": "G20 인천 유치 기원 대학생 서포터즈 모집 포스터.jpg",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/41973/download.do"
+    }
+   ],
+   "deadlineHint": "모집 기간 : 2026.12.8.(화)~12.16.(수) - 모집 대상 : 인천소재 대학생 (*5인이내 팀) - 선발 규모 : 20팀 - 활동지",
+   "deadline": "2026-12-16",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.8.(화)~12.16.(수)"
+    },
+    {
+     "label": "대상",
+     "text": "인천소재 대학생 (*5인이내 팀)"
+    },
+    {
+     "label": "모집인원",
+     "text": "20팀"
+    }
+   ],
+   "eligibilityLines": [
+    "- 모집 대상 : 인천소재 대학생 (*5인이내 팀)",
+    "- 활동지원비 : 팀당 200만원",
+    "*우수팀 시상 및 인천유치 성공 시 우수팀에 해외 도시 방문 및 G20 홍보활동 기회 제공 예정",
+    "- 활동 예시 : 응원 굿즈 제작, 지역연계 봉사활동, 홍보 콘텐츠 제작 등",
+    "※ 신청방법은 아래 포스터 신청 QR을 참조"
+   ],
+   "noticeLines": [
+    "- 모집 기간 : 2026.12.8.(화)~12.16.(수)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-08",
+   "attachV": 1,
+   "school": "인하대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "paidGate": "2026-12-08",
+   "id": "act-0avxtxu"
   },
   {
    "title": "[학생지원팀] <삼성드림클래스> 2027년 대학생멘토 선발",
@@ -575,7 +833,9 @@
     "참여대상: 전 국민 누구나 *1인(팀)당 1작품"
    ],
    "eligibilityFrom": "공고문 첨부",
-   "docsV": 7
+   "docsV": 7,
+   "deadline": "2026-12-25",
+   "deadlineFrom": "공고 안내 · 접수기간: 2026. 12. 4.(금) ~ 12. 25.(금)"
   },
   {
    "title": "(서울거여초) 겨울방학 대학생 멘토링 모집 안내",
@@ -621,9 +881,7 @@
     "아동·청소년",
     "활동구분",
     "오프라인",
-    "1. 일시 : 2026.12.28.(월)~2027.01.11.(월) 10:00~12:00",
-    "2. 장소 : 서울거여초등학교 3층 교육복지실 다솜터",
-    "3. 과목 : 국어, 수학, 영어 중 1과목",
+    "과목 : 국어, 수학, 영어 중 1과목",
     "봉사자유형 : 성인"
    ],
    "eligibilityFrom": "브라우저 본문"

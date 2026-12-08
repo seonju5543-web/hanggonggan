@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-08",
- "count": 1469,
+ "count": 1474,
  "items": [
   {
    "title": "OK배·정장학재단 제18기 OK 배정장학생 선발 안내",
@@ -118,6 +118,15 @@
    "bodyDeadlineText": "※ 희망나눔장학금 대상자(소득분위 0~8분위 이내)는 국가장학금 신청 필수 2. 신청기간: ~ 2027. 1. 18.(월 )까지"
   },
   {
+   "title": "2026-2학기 KNU핵심역량장학금 지급 일정 안내",
+   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2568&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
    "title": "공통 제 18기 OK배정장학생 모집 안내",
    "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323736",
    "attachments": [],
@@ -219,6 +228,34 @@
    "attachments": [],
    "deadlineHint": null,
    "school": "숭실대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "장학 2027학년도 소망교회 소망장학생 모집 안내",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2027%ED%95%99%EB%85%84%EB%8F%84-%EC%86%8C%EB%A7%9D%EA%B5%90%ED%9A%8C-%EC%86%8C%EB%A7%9D%EC%9E%A5%ED%95%99%EC%83%9D-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B4&keyword=%EC%9E%A5%ED%95%99",
+   "attachments": [
+    {
+     "name": "2027학년도-소망장학생-모집요강.hwp",
+     "url": "https://scatch.ssu.ac.kr/download.php?data=1iZBAEYP01G24N2v6wVl9s5jGa0smQ8%2B8HVba1YhOwKiKp0Ym%2FP%2FpR0dBOZOTbHzGy%2BTusAioC15PqvrQTvbs7vTaIGLUuKKMxu0LKm9q4NzvB6H6L6pb4dcHC98ucNtsAC7DwJ5nBkodLG%2BoRHPlY3141kIZ281rnSGEqF67zmM%2FPOGZPM6t5VXuXkseAJbDaGpZrhv9CSj5O4y4mIdAur062ofch8%2FyPGsk5%2F82cg%3D"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "숭실대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "(~2027.01.11.)2027년도 제18기 OK배∙정장학생 모집 안내",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=443",
+   "attachments": [
+    {
+     "name": "OK배정장학재단제18기-OK배정장학생-선발-안내.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=443&action=kboard_file_download&kboard-file-download-nonce=769d87712a&file=file1"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울대학교",
    "campus": "",
    "foundAt": "2026-12-08"
   },
@@ -809,6 +846,41 @@
    "foundAt": "2026-12-08",
    "bodyDeadline": "2026-12-15",
    "bodyDeadlineText": "(홍보) DB김준기문화재단 x IDH「제 4차 북한배경 대학생 어학교육지원사업」 장학생 모집 공고(~12/15(화)까지)"
+  },
+  {
+   "title": "2027년도 (재)인산장학문화재단 신규 장학생 선발 안내(~12.17(목) 09:00까지)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142703&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "자기소개서.hwp",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142703&attachNo=119776"
+    },
+    {
+     "name": "학업계획서.hwp",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142703&attachNo=119777"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026.12.9.(수) 09:00 ~ 12.17.(목) 09:00 GLS-[장학영역]-[장학금보기]-[장학금모아보기]에서 장학금명",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "bodyDeadline": "2026-12-17",
+   "bodyDeadlineText": "2027년도 (재)인산장학문화재단 신규 장학생 선발 안내(~12.17(목) 09:00까지)"
+  },
+  {
+   "title": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552040?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": "신청기간: 2026년 12월 21일(월) ~ 2027년 1월 8일(금) 4. 신청방법: 서류 우편 제출 주소: 06023 서울특별시 강남구 압구",
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-08",
+   "bodyDeadline": "2027-01-08",
+   "bodyDeadlineText": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)"
   },
   {
    "title": "[글로벌][교내] 2026-2학기 글로벌캠퍼스 면학장학금 지급 안내(신청자)",
