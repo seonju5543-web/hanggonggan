@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-08",
- "count": 1453,
+ "count": 1469,
  "items": [
   {
    "title": "OK배·정장학재단 제18기 OK 배정장학생 선발 안내",
@@ -118,6 +118,102 @@
    "bodyDeadlineText": "※ 희망나눔장학금 대상자(소득분위 0~8분위 이내)는 국가장학금 신청 필수 2. 신청기간: ~ 2027. 1. 18.(월 )까지"
   },
   {
+   "title": "공통 제 18기 OK배정장학생 모집 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323736",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "공통 2027년도 제14기 운해장학생 선발 안내 (~12월 20일(일))",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323738",
+   "attachments": [
+    {
+     "name": "운해장학금 신청지원서, 자기소개서, 학업계획서.hwp",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=b2eb0b7564a141f69b0e5fc819644bfb&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "공통 2027년도 19회 이수병장학생 선발 안내 (~1월 18일(월))",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323740",
+   "attachments": [
+    {
+     "name": "2027년 19회 이수병장학생_자기소개서.hwp",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=a830778564404cffa762b8c4699f2390&fileSn=1&bbsId=BMSR00040"
+    },
+    {
+     "name": "2027년 19회 이수병장학생_추천서.hwp",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=a830778564404cffa762b8c4699f2390&fileSn=2&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "공통 2027년 제 14회 인슐레이션코리아 드림재단 장학생 선발 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323742",
+   "attachments": [
+    {
+     "name": "2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=75cd183dd14c48eb83f3abfd1351f4b6&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "공통 2027년 협성장학생 선발 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323746",
+   "attachments": [
+    {
+     "name": "2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=59af7cb792194d39891662e0a268119b&fileSn=1&bbsId=BMSR00040"
+    },
+    {
+     "name": "2027 건설근로자 자녀 협성장학생 선발계획안.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=59af7cb792194d39891662e0a268119b&fileSn=2&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": "접수 기간 - 2026년 12월 14일(월)부터 2027년 1월 4일(월)까지 선발 일정 - 서류합격자 발표: 2027년 1월 25일(월), 재",
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "공통 2027년도 조영식 이케다 다이사쿠 연구회 장학생 모집 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323748",
+   "attachments": [
+    {
+     "name": "2027년펠로우모집공고문.hwp",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=1e7cc0edd4914f94851933a8f464f989&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": "신청기간 2026년 11월 1일(일) ~ 2027년 1월 14일(목) 24시까지 신청 방법 : 이메일 접수 신청 주소: 조영식 이케다 다이사쿠",
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "국제 2027년도 제35기 세아해암학술장학재단 세아해암 장학생 선발 안내(~12월 14일(월))",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323753",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
    "title": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%8A%B9%EB%B3%84%EC%9E%A5%ED%95%99%EA%B8%88%ED%8A%B9%EB%B3%84%EC%84%B1%EC%A0%81%EC%9A%B0%EC%88%98%EC%9E%A5%ED%95%99%EA%B8%88-12-5-%EC%84%A0&keyword=%EC%9E%A5%ED%95%99",
    "attachments": [],
@@ -166,6 +262,42 @@
    "foundAt": "2026-12-08",
    "bodyDeadline": "2027-02-03",
    "bodyDeadlineText": "■ 접수 기간 및 방법 - 접수 기간: 2027. 1. 4.(월) ~ 2. 3.(수) (마감일 필착)"
+  },
+  {
+   "title": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30400&pageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[홍보] OK배정장학재단 18기 OK배정장학생 선발 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767228",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[홍보] 2027년 제14회 인슐레이션코리아 드림재단 장학생 선발 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767234",
+   "attachments": [
+    {
+     "name": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2027%25EB%2585%2584%20%25EC%259D%25B8%25EC%258A%2590%25EB%25A0%2588%25EC%259D%25B4%25EC%2585%2598%25EC%25BD%2594%25EB%25A6%25AC%25EC%2595%2584%20%25EB%2593%259C%25EB%25A6%25BC%25EC%259E%25AC%25EB%258B%25A8%20%25EC%259E%25A5%25ED%2595%2599%25EC%2583%259D%20%25EC%2584%25A0%25EB%25B0%259C%20%25EA%25B3%25B5%25EA%25B3%25A0(%25EA%25B5%25AD%25EB%25AC%25B8).pdf&filepath=/files/article/JANGHAKNOTICE/26767234/&filerealname=DE0987D09B5B4D5A8608B08BC715DE47.pdf"
+    },
+    {
+     "name": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767234#n-2027%EB%85%84%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0(%EA%B5%AD%EB%AC%B8).pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
   },
   {
    "title": "[학부] 제18기 OK배정장학재단 장학생 선발 안내",
@@ -288,6 +420,60 @@
    "attachments": [],
    "deadlineHint": null,
    "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[교외-1/8]2027학년도 소망교회 소망장학생 모집 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?article.offset=10#n-%5B%EA%B5%90%EC%99%B8-1%2F8%5D2027%ED%95%99%EB%85%84%EB%8F%84%20%EC%86%8C%EB%A7%9D%EA%B5%90%ED%9A%8C%20%EC%86%8C%EB%A7%9D%EC%9E%A5%ED%95%99%EC%83%9D%20%EB%AA%A8%EC%A7%91%20%EC%95%88%EB%82%B4(%EC%9E%AC%EB%8B%A8%EC%A7%80%EC%9B%90)",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[교외-1/11]제18기 OK배정장학재단 OK배정장학생 모집 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTElMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[교외-1/4]2027년 제14회 인슐레이션코리아 드림재단 장학생 선발 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTIlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[교외-1/8]2027학년도 소망교회 소망장학생 모집 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTMlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[교외-1/11]제18기 OK배정장학재단 OK배정장학생 모집 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do#n-%5B%EA%B5%90%EC%99%B8-1%2F11%5D%EC%A0%9C18%EA%B8%B0%20OK%EB%B0%B0%EC%A0%95%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8%20OK%EB%B0%B0%EC%A0%95%EC%9E%A5%ED%95%99%EC%83%9D%20%EB%AA%A8%EC%A7%91%20%EC%95%88%EB%82%B4(%EC%9E%AC%EB%8B%A8%EC%A7%80",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[교외-1/4]2027년 제14회 인슐레이션코리아 드림재단 장학생 선발 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do#n-%5B%EA%B5%90%EC%99%B8-1%2F4%5D2027%EB%85%84%20%EC%A0%9C14%ED%9A%8C%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
    "campus": "",
    "foundAt": "2026-12-08"
   },
