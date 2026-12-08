@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-08",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -59,42 +59,6 @@
     "at": "2026-11-17"
    }
   ],
-  "auto-0005009002000000seq31571": [
-   {
-    "file": "auto-0005009002000000seq31571/1-성과형_장학금_자격증_신청서_및_개인정보활용서.pdf",
-    "name": "성과형 장학금(자격증) 신청서 및 개인정보활용서.hwp",
-    "pages": 1,
-    "bytes": 104441,
-    "srcBytes": 81920,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-19"
-   }
-  ],
-  "act-1pk75lo": [
-   {
-    "file": "act-1pk75lo/1-26회_융합기초프로젝트_팀_신청서.pdf",
-    "name": "26회_융합기초프로젝트_팀_신청서.hwp",
-    "pages": 2,
-    "bytes": 107679,
-    "srcBytes": 73216,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-19"
-   }
-  ],
-  "auto-sknou51815772artclviewdo": [
-   {
-    "file": "auto-sknou51815772artclviewdo/1-_붙임2_공적활동확인서_활동사진_포함__신규서식_2026-2학기.pdf",
-    "name": "★붙임2_공적활동확인서(활동사진 포함)_신규서식_2026-2학기.hwp",
-    "pages": 2,
-    "bytes": 275099,
-    "srcBytes": 851456,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-20"
-   }
-  ],
   "act-1swq1aj": [
    {
     "file": "act-1swq1aj/1-Attachment_붙임_2._참가신청서1.pdf",
@@ -149,28 +113,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-21"
-   }
-  ],
-  "auto-rykeywordpaged1slug20262-0e9iyco": [
-   {
-    "file": "auto-rykeywordpaged1slug20262-0e9iyco/1-붙임1-장학금-지원서_양식학생지원팀.pdf",
-    "name": "붙임1-장학금-지원서_양식학생지원팀.hwp",
-    "pages": 4,
-    "bytes": 105681,
-    "srcBytes": 52224,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-24"
-   },
-   {
-    "file": "auto-rykeywordpaged1slug20262-0e9iyco/2-붙임2-개인정보-수집_이용-및-제3자-제공-동의서_숭실대학생지원팀_개정후.pdf",
-    "name": "붙임2-개인정보-수집·이용-및-제3자-제공-동의서_숭실대학생지원팀_개정후.hwp",
-    "pages": 2,
-    "bytes": 127113,
-    "srcBytes": 85504,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-24"
    }
   ],
   "auto-tegory1moddocumentuid432": [
@@ -249,30 +191,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-24"
-   }
-  ],
-  "auto-jong659274854artclviewdo": [
-   {
-    "file": "auto-jong659274854artclviewdo/1-2026년_2학기_학생복지처_특별장학금_학업계획서.pdf",
-    "name": "2026년 2학기 학생복지처 특별장학금 학업계획서.hwp",
-    "pages": 2,
-    "bytes": 37698,
-    "srcBytes": 26624,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-27"
-   }
-  ],
-  "auto-15nttno171908searchctgry": [
-   {
-    "file": "auto-15nttno171908searchctgry/1-_학생용_국가근로장학금_취업연계_중점대학_장학생_지원서.pdf",
-    "name": "(학생용) 국가근로장학금 취업연계 중점대학 장학생 지원서.hwp",
-    "pages": 4,
-    "bytes": 161459,
-    "srcBytes": 40448,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-27"
    }
   ],
   "auto-archgbn0searchordersort0-0ty595g": [
@@ -650,12 +568,21 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-05"
    }
+  ],
+  "auto-spxboardid5cate8key71224": [
+   {
+    "file": "auto-spxboardid5cate8key71224/1-2._응원장학금_신청서_및_개인정보_수집이용_동의서.pdf",
+    "name": "2. 응원장학금 신청서 및 개인정보 수집이용 동의서.pdf",
+    "pages": 0,
+    "bytes": 119078,
+    "srcBytes": 119078,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-08"
+   }
   ]
  },
  "roles": {
-  "auto-sknou51815772artclviewdo": {
-   "★붙임2_공적활동확인서(활동사진 포함)_신규서식_2026-2학기.hwp": "form"
-  },
   "auto-amepagescholarshipnotice-0ywblu5": {
    "[붙임2] 27년도_제출서류양식.hwp": "form"
   },
