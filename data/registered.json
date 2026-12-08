@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-08",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -29100,8 +29100,7 @@
    "period": "접수 기간 ~2026-12-12",
    "summary": "국민대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
-    "selective": true,
-    "schoolOnly": "국민대학교"
+    "selective": true
    },
    "documents": [
     "국민기초생활보장수급자 증명서",
@@ -29153,7 +29152,15 @@
     "※ 정규학기 내 재학생만 지원 가능 (건축학과 등 예외 인정 / 초과학기생 제외)",
     "2) 경제적 기준",
     "- 기초생활수급자/ 차상위복지급여수급자 (※ 관련 증빙서류 제출 필수)"
-   ]
+   ],
+   "alsoPostedAt": [
+    {
+     "school": "이화여자대학교",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368422&article.offset=0&articleLimit=10",
+     "id": "notice:https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?articleno=368422"
+    }
+   ],
+   "scopeFrom": "같은 사업이 이화여자대학교 게시판에도 올라옴(자동) — 이화여자대학교 게시판 https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368422&article.offset=0&articleLimit=10"
   },
   {
    "id": "auto-2bnum57138cate0qidx57138",
@@ -29427,8 +29434,7 @@
    "period": "접수 ~2026-12-15",
    "summary": "서울대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
-    "selective": true,
-    "schoolOnly": "서울대학교"
+    "selective": true
    },
    "documents": [
     "지원 자격·제출 서류는 원문 공고에서 확인"
@@ -29447,6 +29453,275 @@
    "excerpts": [
     "모집기간: 12월 1일(월) ~ 12월 15일(화)",
     "결과발표 : 12월 21일(월)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "alsoPostedAt": [
+    {
+     "school": "가톨릭대학교",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278590&article.offset=0&articleLimit=10&srCategoryId=22",
+     "id": "notice:https://www.catholic.ac.kr/ko/campuslife/notice.do?articleno=278590&srcategoryid=22"
+    },
+    {
+     "school": "서울과학기술대학교",
+     "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898539&qidx=5233&cate=0&allboard=true&nowpage=1",
+     "id": "notice:https://www.seoultech.ac.kr/service/info/janghak/?bidx=898539&bnum=5233&cate=0&qidx=5233"
+    }
+   ],
+   "scopeFrom": "같은 사업이 가톨릭대학교 게시판에도 올라옴(자동) — 가톨릭대학교 게시판 https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278590&article.offset=0&articleLimit=10&srCategoryId=22"
+  },
+  {
+   "id": "auto-eywordpaged1slug20262125",
+   "name": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
+   "boardTitle": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "본문 「교내장학」",
+    "접수처 「SAINT > 등록」"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-08",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": null,
+   "listedAt": "2026-12-08",
+   "period": "접수 기간 원문 확인",
+   "summary": "숭실대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "숭실대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-08 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-08",
+   "attachments": [],
+   "sourceUrl": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%8A%B9%EB%B3%84%EC%9E%A5%ED%95%99%EA%B8%88%ED%8A%B9%EB%B3%84%EC%84%B1%EC%A0%81%EC%9A%B0%EC%88%98%EC%9E%A5%ED%95%99%EA%B8%88-12-5-%EC%84%A0&keyword=%EC%9E%A5%ED%95%99",
+   "sourceKind": "auto",
+   "excerpts": [
+    "(수업료와 기수혜 장학금액의 차액이 수업료의 12.5%보다"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-533bnum5233cate0qidx5233",
+   "name": "(홍보) 2026년 하반기 바로바로론 사랑나눔 장학생 모집(~12/12(토)까지)",
+   "boardTitle": "(홍보) 2026년 하반기 바로바로론 사랑나눔 장학생 모집(~12/12(토)까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-08",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2026-12-12",
+   "deadlineFrom": "게시판 요약 · ~12/12",
+   "period": "접수 ~2026-12-12",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true
+   },
+   "documents": [
+    "국민기초생활보장수급자 증명서",
+    "한부모가족 증명서",
+    "자활근로자 확인서",
+    "장애수당 대상자 확인서",
+    "장애인연금 대상자 확인서",
+    "차상위계층 확인서",
+    "차상위 본인부담경감대상자 증명서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-08 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-08",
+   "attachments": [
+    {
+     "name": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=8E990042A0E34698AE8D3738AFA48475_.docx&ogrfname=2.+2026%EB%85%84+%ED%95%98%EB%B0%98%EA%B8%B0+%EB%B0%94%EB%A1%9C%EB%B0%94%EB%A1%9C%EB%A1%A0+%EC%82%AC%EB%9E%91%EB%82%98%EB%88%94+%EC%9E%A5%ED%95%99%EC%83%9D+%EB%AA%A8%EC%A7%91+%EA%B3%B5%EA%B3%A0.docx"
+    },
+    {
+     "name": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=86A99D3B0DB34D149D083B1F4A74FA77_.docx&ogrfname=4.+2026%EB%85%84+%ED%95%98%EB%B0%98%EA%B8%B0+%EB%B0%94%EB%A1%9C%EB%B0%94%EB%A1%9C%EB%A1%A0+%EC%82%AC%EB%9E%91%EB%82%98%EB%88%94+%EC%9E%A5%ED%95%99%EC%83%9D+%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4+%EC%88%98%EC%A7%91%C2%B7%EC%9D%B4%EC%9A%A9%C2%B7%EC%A0%9C%EA%B3%B5%C2%B7%EC%A1%B0%ED%9A%8C+%EB%8F%99%EC%9D%98%EC%84%9C.docx"
+    },
+    {
+     "name": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=94EC5261A23D4DBD9CB89C7A11C68DA5_.docx&ogrfname=3.+2026%EB%85%84+%ED%95%98%EB%B0%98%EA%B8%B0+%EB%B0%94%EB%A1%9C%EB%B0%94%EB%A1%9C%EB%A1%A0+%EC%82%AC%EB%9E%91%EB%82%98%EB%88%94+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C.docx"
+    },
+    {
+     "name": "1. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 포스터_최종.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=2F3366CE4AEF4955A6EABD02F93B3C90_.pdf&ogrfname=1.+2026%EB%85%84+%ED%95%98%EB%B0%98%EA%B8%B0+%EB%B0%94%EB%A1%9C%EB%B0%94%EB%A1%9C%EB%A1%A0+%EC%82%AC%EB%9E%91%EB%82%98%EB%88%94+%EC%9E%A5%ED%95%99%EC%83%9D+%EB%AA%A8%EC%A7%91+%ED%8F%AC%EC%8A%A4%ED%84%B0_%EC%B5%9C%EC%A2%85.pdf"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898533&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "sourceKind": "auto",
+   "alsoPostedAt": [
+    {
+     "school": "서울대학교",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=441",
+     "id": "notice:https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=441"
+    },
+    {
+     "school": "경기대학교",
+     "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627541&pageUnit=10&searchCnd=WRTER&searchKrwd=%ec%9e%a5%ed%95%99&sf.pnos=1073&sf.pnos=888",
+     "id": "notice:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsno=1073&key=7520&nttno=627541&searchkrwd=장학&sf.pnos=1073&sf.pnos=888"
+    }
+   ],
+   "scopeFrom": "같은 사업이 서울대학교 게시판에도 올라옴(자동) — 서울대학교 게시판 https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=441",
+   "eligibilityLines": [
+    "■ 지원 자격",
+    "아래 두 가지 자격을 모두 충족하는 자",
+    "1) 학업 성적 기준",
+    "- 국내 4년제 대학교 재학생으로서, 26-1학기 성적의 평균이 3.8/4.5점 이상",
+    "- 만점이 4.3점인 경우, 3.6/4.3점 이상",
+    "- 복학생인 경우, 휴학 직전학기 성적 기준",
+    "※ 정규학기 내 재학생만 지원 가능 (건축학과 등 예외 인정 / 초과학기생 제외)",
+    "2) 경제적 기준",
+    "- 기초생활수급자/ 차상위복지급여수급자 (※ 관련 증빙서류 제출 필수)"
+   ],
+   "eligibilityFrom": "공고문 첨부",
+   "openDate": "2026-12-09",
+   "announceDate": "2026-12-24",
+   "documentsFrom": "공고문 첨부"
+  },
+  {
+   "id": "auto-524bnum5233cate0qidx5233",
+   "name": "[발전기금] \"권옥술 융전 멘토링 프로그램\" 제3기 장학생 모집 안내(~12/21(월) 까지)",
+   "boardTitle": "[발전기금] \"권옥술 융전 멘토링 프로그램\" 제3기 장학생 모집 안내(~12/21(월) 까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "접수 이메일 도메인 seoultech.ac.kr (학교)"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-08",
+   "provider": "주관 기관 원문 확인",
+   "amount": "100만원",
+   "amountValue": 1000000,
+   "deadline": "2026-12-21",
+   "deadlineFrom": "공고 원문 · [발전기금] \"권옥술 융전 멘토링 프로그램\" 제3기 장학생 모집 안내(~12/21(월) 까지)",
+   "period": "접수 ~2026-12-21",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울과학기술대학교"
+   },
+   "documents": [
+    "지원서",
+    "자기소개서",
+    "개인정보 및 민감정보의 수집·이용·제공에 관한 동의서",
+    "지원서 접수",
+    "지원서 교부 : 대학 홈페이지 ‘장학’게시판에서 내려 받기"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-08 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-08",
+   "attachments": [
+    {
+     "name": "1. 권옥술 융전 멘토링 프로그램 장학생 선발 안내문.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=BA0A3D7DB0F44B418C0EE8693611D3C6_.hwp&ogrfname=1.+%EA%B6%8C%EC%98%A5%EC%88%A0+%EC%9C%B5%EC%A0%84+%EB%A9%98%ED%86%A0%EB%A7%81+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%84%A0%EB%B0%9C+%EC%95%88%EB%82%B4%EB%AC%B8.hwp"
+    },
+    {
+     "name": "2. 권옥술 융전 멘토링 프로그램 장학금 관리 기준.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=53C00FFBB05F41AB9F467D746FB73C47_.hwp&ogrfname=2.+%EA%B6%8C%EC%98%A5%EC%88%A0+%EC%9C%B5%EC%A0%84+%EB%A9%98%ED%86%A0%EB%A7%81+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8+%EC%9E%A5%ED%95%99%EA%B8%88+%EA%B4%80%EB%A6%AC+%EA%B8%B0%EC%A4%80.hwp"
+    },
+    {
+     "name": "3. 지원서.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=0662D267A6724B06A8BCF9038030CE48_.hwp&ogrfname=3.+%EC%A7%80%EC%9B%90%EC%84%9C.hwp"
+    },
+    {
+     "name": "4. 자기소개서.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=9298CAA871EB4F6083B689D5FC8AF2CA_.hwp&ogrfname=4.+%EC%9E%90%EA%B8%B0%EC%86%8C%EA%B0%9C%EC%84%9C.hwp"
+    },
+    {
+     "name": "5. 개인정보 및 민감정보의 수집이용제공에 관한 동의서.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=D6582A0C539648CB8CA1096B7048129D_.hwp&ogrfname=5.+%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4+%EB%B0%8F+%EB%AF%BC%EA%B0%90%EC%A0%95%EB%B3%B4%EC%9D%98+%EC%88%98%EC%A7%91%EC%9D%B4%EC%9A%A9%EC%A0%9C%EA%B3%B5%EC%97%90+%EA%B4%80%ED%95%9C+%EB%8F%99%EC%9D%98%EC%84%9C.hwp"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898524&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "sourceKind": "auto",
+   "applyEmail": "sfund@seoultech.ac.kr",
+   "applyEmailSource": "7. 신청방법: 이메일 접수(sfund@seoultech.ac.kr)",
+   "applyEmailFrom": "공고 원문",
+   "openDate": "2026-12-08",
+   "announceDate": "2027-01-15",
+   "documentsFrom": "공고문 첨부",
+   "eligibilityLines": [
+    "4. 선발기준: 공고문 참조",
+    "3. 신청대상: 본교 재학생 중 권옥술 회장님 롤모델 희망 학생"
+   ],
+   "excerpts": [
+    "5. 신청기간: 2026. 12. 8.(화) ~ 12. 21.(월) 18:00까지",
+    "6. 장학금액: 1인 100만원",
+    "7. 신청방법: 이메일 접수(sfund@seoultech.ac.kr)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1000000,
+    "ratio": 0,
+    "min": 1000000,
+    "max": 1000000,
+    "raw": "6. 장학금액: 1인 100만원"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-archgbn0searchordersort0-0ba54fx",
+   "name": "2026학년도 겨울학기 국가근로장학생 모집 및 신청 안내",
+   "boardTitle": "2026학년도 겨울학기 국가근로장학생 모집 및 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「국가근로」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-08",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2026-12-16",
+   "deadlineFrom": "공고 원문 · 1. 신청기간 2026. 12. 9(수 ) 10:00 ~ 12. 16.(수 ) 18:00 → 인트라넷으로 신청",
+   "period": "접수 ~2026-12-16",
+   "summary": "강원대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "강원대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-08 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-08",
+   "attachments": [
+    {
+     "name": "2026학년도 겨울학기 근로장학생 신청 안내(학생).hwp",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261207034028007.hwp&path=/bbs/34&fn=2026%ED%95%99%EB%85%84%EB%8F%84%20%EA%B2%A8%EC%9A%B8%ED%95%99%EA%B8%B0%20%EA%B7%BC%EB%A1%9C%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%8B%A0%EC%B2%AD%20%EC%95%88%EB%82%B4(%ED%95%99%EC%83%9D).hwp"
+    },
+    {
+     "name": "근로 부서 리스트(2026학년도 겨울학기).xlsx",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261207041205504.xlsx&path=/bbs/34&fn=%EA%B7%BC%EB%A1%9C%20%EB%B6%80%EC%84%9C%20%EB%A6%AC%EC%8A%A4%ED%8A%B8(2026%ED%95%99%EB%85%84%EB%8F%84%20%EA%B2%A8%EC%9A%B8%ED%95%99%EA%B8%B0).xlsx"
+    }
+   ],
+   "sourceUrl": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2565&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "sourceKind": "auto",
+   "announceDate": "2026-12-23",
+   "eligibilityLines": [
+    "4. 선발 기준",
+    "1) 기본요건: 학자금 지원 구간에 따른 선발 순위, 직전학기 성적 높은순",
+    "2) 학자금지원구간 선발순위(40점) + 직전학기 성적(20점) + 근로지별 자체 선발기준(40점)"
+   ],
+   "excerpts": [
+    "1. 신청기간 2026. 12. 9(수 ) 10:00 ~ 12. 16.(수 ) 18:00 → 인트라넷으로 신청"
    ],
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
   }

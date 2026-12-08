@@ -3,6 +3,43 @@
  "updatedAt": "2026-12-08",
  "items": [
   {
+   "title": "2027년도 제14기 운해장학금 신청안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368429&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "운해장학금 신청지원서 (홈페이지 공지).hwp",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368429&attachNo=354207"
+    }
+   ],
+   "deadlineHint": "신청기한 및 장소 : 2026 년 12 월 16 일 ( 수 ) 17:00( 마감시간 이후 접수 불가 ), 장학복지팀 사무실 ( 학생문화관 203",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[학부] [서울 사랑의열매] 2026년 하반기 바로크레디트대부(바로바로론) 사랑나눔장학금 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368422&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "선발공고 및 지원서식.zip",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368422&attachNo=354203"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[학부] 제18기 OK배정장학재단 장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368419&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
    "title": "[학부] [삼성드림클래스] 2027년 대학생멘토 장학금 선발 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368390&article.offset=0&articleLimit=10",
    "attachments": [],
@@ -683,24 +720,6 @@
    "school": "이화여자대학교",
    "campus": "",
    "foundAt": "2026-10-12"
-  },
-  {
-   "title": "[학부]2026학년도 2학기 재단법인 송화 장학금 신청 안내",
-   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=367311&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "첨부2. 장학생 신상카드 양식_송화재단.xls",
-     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=367311&attachNo=353431"
-    },
-    {
-     "name": "첨부3. 장학생 추천서 양식_송화재단.xlsx",
-     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=367311&attachNo=353432"
-    }
-   ],
-   "deadlineHint": "신청기간 2026.10.08 ~ 2026.10.14 조회 31 첨부2. 장학생 신상카드 양식_송화재단.xls 첨부3. 장학생 추천서 양식_송화재",
-   "school": "이화여자대학교",
-   "campus": "",
-   "foundAt": "2026-10-08"
   }
  ]
 }
