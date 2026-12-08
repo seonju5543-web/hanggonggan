@@ -1,52 +1,52 @@
 ## 🖼 교내 소식 썸네일 리포트 (2026-12-08)
 
 
-이번 실행: 글 87건을 열어 봤습니다 (75초 · 예산 150초 · 학교당 6건)
+이번 실행: 글 62건을 열어 봤습니다 (97초 · 예산 150초 · 학교당 6건)
 
-**실린 글 1241건 중 사진 464건** · 사진 없음 721건 · 실패(다시 시도) 38건 · 아직 안 봄 18건 — 열어 본 글 가운데 사진이 있던 비율 **39%**
-파일: 바뀐 글 33건 · 지운 그림 23개 (피드에서 빠진 글·사진 빼기)
+**실린 글 1251건 중 사진 487건** · 사진 없음 712건 · 실패(다시 시도) 43건 · 아직 안 봄 9건 — 열어 본 글 가운데 사진이 있던 비율 **41%**
+파일: 바뀐 글 30건 · 지운 그림 7개 (피드에서 빠진 글·사진 빼기)
 
 | 학교 | 글 | 사진 | 없음 | 실패 | 안 봄 | 없는 까닭(많은 순) |
 |---|---|---|---|---|---|---|
-| 부산대학교 | 40 | 21 | 17 | 1 | 1 | 사진으로 쓸 그림 없음 17 |
+| 부산대학교 | 40 | 26 | 12 | 2 | 0 | 사진으로 쓸 그림 없음 12 |
 | 서울과학기술대학교 | 40 | 25 | 15 | 0 | 0 | 사진으로 쓸 그림 없음 15 |
 | 충북대학교 | 40 | 11 | 29 | 0 | 0 | 글에 그림이 없음 28 · 사진으로 쓸 그림 없음 1 |
-| 가톨릭대학교 | 40 | 16 | 24 | 0 | 0 | 글에 그림이 없음 16 · 사진으로 쓸 그림 없음 8 |
-| 서울시립대학교 | 40 | 15 | 23 | 1 | 1 | 사진으로 쓸 그림 없음 23 |
+| 가톨릭대학교 | 40 | 18 | 22 | 0 | 0 | 글에 그림이 없음 15 · 사진으로 쓸 그림 없음 7 |
+| 서울시립대학교 | 40 | 16 | 23 | 1 | 0 | 사진으로 쓸 그림 없음 23 |
 | 중앙대학교 | 40 | 25 | 15 | 0 | 0 | 글에 그림이 없음 11 · 사진으로 쓸 그림 없음 4 |
 | 부경대학교 | 40 | 18 | 22 | 0 | 0 | 사진으로 쓸 그림 없음 18 · 글에 그림이 없음 4 |
-| 이화여자대학교 | 40 | 2 | 26 | 0 | 12 | 글에 그림이 없음 14 · 사진으로 쓸 그림 없음 12 |
-| 한국방송통신대학교 | 40 | 5 | 35 | 0 | 0 | 글에 그림이 없음 35 |
+| 이화여자대학교 | 40 | 4 | 26 | 1 | 9 | 글에 그림이 없음 14 · 사진으로 쓸 그림 없음 12 |
+| 한국방송통신대학교 | 40 | 6 | 34 | 0 | 0 | 글에 그림이 없음 34 |
 | 성균관대학교 | 40 | 10 | 30 | 0 | 0 | 글에 그림이 없음 29 · 사진으로 쓸 그림 없음 1 |
-| 광운대학교 | 40 | 16 | 21 | 0 | 3 | 사진으로 쓸 그림 없음 21 |
-| 전북대학교 | 40 | 21 | 18 | 1 | 0 | 사진으로 쓸 그림 없음 18 |
-| 인하대학교 | 40 | 15 | 25 | 0 | 0 | 글에 그림이 없음 19 · 사진으로 쓸 그림 없음 6 |
+| 광운대학교 | 40 | 19 | 21 | 0 | 0 | 사진으로 쓸 그림 없음 21 |
+| 전북대학교 | 40 | 21 | 15 | 4 | 0 | 사진으로 쓸 그림 없음 15 |
+| 인하대학교 | 40 | 16 | 24 | 0 | 0 | 글에 그림이 없음 19 · 사진으로 쓸 그림 없음 5 |
 | 강원대학교 | 40 | 22 | 17 | 1 | 0 | 글에 그림이 없음 9 · 사진으로 쓸 그림 없음 8 |
 | 숭실대학교 | 40 | 8 | 32 | 0 | 0 | 글에 그림이 없음 27 · 사진으로 쓸 그림 없음 5 |
-| 경기대학교 | 40 | 5 | 34 | 0 | 1 | 글에 그림이 없음 30 · 사진으로 쓸 그림 없음 4 |
+| 경기대학교 | 40 | 5 | 35 | 0 | 0 | 글에 그림이 없음 31 · 사진으로 쓸 그림 없음 4 |
 | 명지대학교 | 40 | 11 | 29 | 0 | 0 | 글에 그림이 없음 22 · 사진으로 쓸 그림 없음 7 |
 | 홍익대학교 | 40 | 11 | 29 | 0 | 0 | 글에 그림이 없음 24 · 사진으로 쓸 그림 없음 5 |
-| 전남대학교 | 40 | 15 | 25 | 0 | 0 | 사진으로 쓸 그림 없음 21 · 글에 그림이 없음 4 |
+| 전남대학교 | 40 | 16 | 24 | 0 | 0 | 사진으로 쓸 그림 없음 20 · 글에 그림이 없음 4 |
 | 한국외국어대학교 | 36 | 14 | 22 | 0 | 0 | 글에 그림이 없음 18 · 사진으로 쓸 그림 없음 4 |
-| 조선대학교 | 33 | 19 | 13 | 1 | 0 | 글에 그림이 없음 9 · 사진으로 쓸 그림 없음 4 |
+| 조선대학교 | 35 | 21 | 13 | 1 | 0 | 글에 그림이 없음 9 · 사진으로 쓸 그림 없음 4 |
 | 경희대학교 | 33 | 17 | 16 | 0 | 0 | 사진으로 쓸 그림 없음 9 · 글에 그림이 없음 7 |
-| 동국대학교 | 29 | 21 | 8 | 0 | 0 | 글에 그림이 없음 5 · 사진으로 쓸 그림 없음 3 |
+| 동국대학교 | 30 | 22 | 8 | 0 | 0 | 글에 그림이 없음 5 · 사진으로 쓸 그림 없음 3 |
 | 계명대학교 | 28 | 0 | 0 | 28 | 0 |  |
-| 동국대학교 WISE캠퍼스 | 27 | 14 | 13 | 0 | 0 | 글에 그림이 없음 12 · 사진으로 쓸 그림 없음 1 |
+| 동국대학교 WISE캠퍼스 | 28 | 15 | 13 | 0 | 0 | 글에 그림이 없음 12 · 사진으로 쓸 그림 없음 1 |
 | 충남대학교 | 22 | 9 | 12 | 1 | 0 | 글에 그림이 없음 10 · 사진으로 쓸 그림 없음 2 |
+| 한국항공대학교 | 21 | 6 | 15 | 0 | 0 | 글에 그림이 없음 14 · 사진으로 쓸 그림 없음 1 |
 | 성신여자대학교 | 20 | 11 | 8 | 1 | 0 | 사진으로 쓸 그림 없음 6 · 글에 그림이 없음 2 |
-| 한국항공대학교 | 20 | 5 | 15 | 0 | 0 | 글에 그림이 없음 14 · 사진으로 쓸 그림 없음 1 |
+| 상명대학교 | 20 | 19 | 1 | 0 | 0 | 사진으로 쓸 그림 없음 1 |
 | 국민대학교 | 20 | 6 | 14 | 0 | 0 | 사진으로 쓸 그림 없음 14 |
 | 연세대학교 | 20 | 5 | 14 | 1 | 0 | 글에 그림이 없음 14 |
 | 연세대학교 미래캠퍼스 | 19 | 6 | 13 | 0 | 0 | 글에 그림이 없음 12 · 사진으로 쓸 그림 없음 1 |
-| 상명대학교 | 19 | 18 | 1 | 0 | 0 | 사진으로 쓸 그림 없음 1 |
 | 서울교육대학교 | 18 | 8 | 10 | 0 | 0 | 글에 그림이 없음 10 |
+| 세종대학교 | 17 | 12 | 5 | 0 | 0 | 글에 그림이 없음 3 · 사진으로 쓸 그림 없음 2 |
 | 경북대학교 | 17 | 0 | 17 | 0 | 0 | 사진으로 쓸 그림 없음 17 |
 | 영남대학교 | 16 | 0 | 16 | 0 | 0 | 글에 그림이 없음 16 |
 | 고려대학교 세종캠퍼스 | 16 | 2 | 14 | 0 | 0 | 글에 그림이 없음 11 · 사진으로 쓸 그림 없음 3 |
 | 고려대학교 | 16 | 8 | 8 | 0 | 0 | 사진으로 쓸 그림 없음 8 |
-| 세종대학교 | 14 | 11 | 3 | 0 | 0 | 사진으로 쓸 그림 없음 2 · 글에 그림이 없음 1 |
-| 건국대학교 | 13 | 3 | 10 | 0 | 0 | 글에 그림이 없음 9 · 사진으로 쓸 그림 없음 1 |
+| 건국대학교 | 14 | 3 | 11 | 0 | 0 | 글에 그림이 없음 10 · 사진으로 쓸 그림 없음 1 |
 | 서울대학교 | 13 | 2 | 10 | 1 | 0 | 글에 그림이 없음 9 · 사진으로 쓸 그림 없음 1 |
 | 가천대학교 | 9 | 0 | 9 | 0 | 0 | 글에 그림이 없음 9 |
 | 서강대학교 | 8 | 8 | 0 | 0 | 0 |  |
@@ -56,90 +56,66 @@
 
 ### 이번 실행에 연 글
 
-- 서울과학기술대학교 · [재난안전관리본부] 2026년 하반기 소방훈련 실시 알림 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림)))
-- 부산대학교 · [대학생활원] 2027학년도 대학생활원 양산캠퍼스 재학생 원생 모집 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
-- 가톨릭대학교 · [학생지원팀] 2026-동계계절학기 교내 행사장소 대관 신청 안내 — — 없음 (글에 그림이 없음)
-- 한국외국어대학교 · ‘성희롱 등 폭력예방교육 이수 요청 및 교육 미이수시 성적열람 제한’ 시 — — 없음 (글에 그림이 없음)
-- 서강대학교 · [AI교육혁신단 및 세익스피어스] AI&Society Forum 개최 안 — ✅ body (1241×1754 → 20KB · data/news/img/8cc74bb2a0beab8f.webp ← https://www.sogang.ac.kr/dataview/board/142/7fe25f58-b6b3-46e7-934c-4b841dc568b8.jpg)
-- 숙명여자대학교 · 2027-1 마이크로디그리 이수 신청 안내 (`26. 12. 21. ~  — ✅ body (1280×720 → 9KB · data/news/img/6c223857592b9248.webp ← https://www.sookmyung.ac.kr/_attach/sookmyung/editor-image/2026/12/PaNEZoOQWPOOEjjBVNuIDKWstW.JPG)
-- 한국항공대학교 · 경기기후위성이 보내온 지구 이야기 초청 행사 안내 — ✅ body (2382×3369 → 12KB · data/news/img/cb474f775959513f.webp ← https://kau.ac.kr/upfile/2026/12/07/20261207140839-8198.png)
-- 서울시립대학교 · [차세대통신혁신융합대학사업단] 글로벌 역량 강화 프로그램 서류전형 결과  — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
-- 부경대학교 · [보건진료소] 추위에 호호 핫팩 증정행사( 선착순 200명) — — 없음 (글에 그림이 없음)
-- 고려대학교 세종캠퍼스 · 2026 겨울방학 세종 학교 밖 교육 「미래 인재의 진로개발과 의사결정」 — ✅ body (720×720 → 8KB · data/news/img/eeddcd2efec2fa2f.webp ← https://sejong.korea.ac.kr/CrossEditor/binary/images/000187/%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C1-0000.jpg)
-- 성신여자대학교 · 2026학년도 겨울학기 똑똑SEN 재능기부멘토단 모집 (~12/20),  — ⚠️ 실패 (글 열기 실패 (TypeError: ECONNRESET))
-- 국민대학교 · 2027학년도 1학기 유급신청 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림)))
-- 이화여자대학교 · ★ 추가모집 [입학팀] [조교모집] 2027학년도 편입학 필답고사 지원조 — — 없음 (글에 그림이 없음)
-- 조선대학교 · [THE조아] 2026년 12월 비교과 프로그램 안내 — ✅ body (1080×1080 → 17KB · data/news/img/fdda2d81a3e7b2b7.webp ← https://www3.chosun.ac.kr/editorUpload/images/000303/01_1.png)
-- 한국방송통신대학교 · [일반] [수도권공동교육혁신센터] 「대학생을 위한 AI 학습전략」 온라인 — — 없음 (글에 그림이 없음)
-- 성균관대학교 · 소셜이노베이션융합전공 BK21 교육연구단 박사후연구원 채용(사회학일반분야 — — 없음 (글에 그림이 없음)
-- 중앙대학교 · 서울캠퍼스 교내 헌혈버스 추가 운영 안내(12/8 화) — ✅ body (2479×3504 → 14KB · data/news/img/550f3b8a263cd007.webp ← https://www.cau.ac.kr/attach/images/000350/%EB%B6%99%EC%9E%844._%ED%97%8C%ED%98%88%EA%B8%B0%EB%85%90%ED)
-- 광운대학교 · [국제학생] [Alumni Interview Relay12] From I — ✅ body (1916×821 → 7KB · data/news/img/a35c0ac3b0a7e017.webp ← https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_07_105622.png)
-- 전북대학교 · 전북대-호원대 연합 창업 페스티벌 및 콘서트 안내 (12.11. 금) — ✅ body (1080×1350 → 22KB · data/news/img/c568f452ce713aae.webp ← https://www.jbnu.ac.kr/common/file.do?file=rz0mtJmTFdEp+ZNsI6pCgzjoIxGHg+oTVDfta5i2sKBq17BRHmL3Nz0z5F+x)
-- 인하대학교 · [인하대학교] 행정사무직 채용 공고 — — 없음 (글에 그림이 없음)
-- 경북대학교 · 2027학년도 대학 전과 선발 안내(학과별 선발 방법 및 세부 일정 공고 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림)))
-- 강원대학교 · 2026년 동계방학 영어회화 특별강좌 안내 — ✅ body (891×1260 → 14KB · data/news/img/9c62ce0125129027.webp ← https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261207033011625.jpg&fn=%EB%8F%99%EA%B3%84%EC%)
-- 숭실대학교 · 채용 2027-1학기 국제처 국제팀 학부 외국인 유학생 담당 조교(교육연 — — 없음 (글에 그림이 없음)
-- 명지대학교 · [인문캠퍼스 미래융합대학 교학팀] 2027학년도 1학기 교육조교(1종)  — — 없음 (글에 그림이 없음)
-- 경기대학교 · [일반] 2026년 2학기 사학과 추계학술답사 증빙자료 열람 안내 — — 없음 (글에 그림이 없음)
-- 계명대학교 · 계명대학교 한국연구재단 SSK사업단(연구과제명: 『AI 시대의 민주적 거 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272040&pageOrder=0&c))
-- 전남대학교 · [학사안내] 2026학년도 동계 계절학기 수강취소 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 93% · 색 2%)))
-- 부산대학교 · [시설과] 2026년 하반기 저수조(물탱크) 청소에 따른 급수 공급 중단 — ✅ body (527×797 → 25KB · data/news/img/606f3660f283d983.webp ← https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/20261207145219536_1CUH6S7Z.png)
-- 충남대학교 · 캠퍼스로 찾아가는 구글 커피차 이벤트 안내 — ✅ attach (891×1260 → 18KB · data/news/img/4d4edd6e1f265e25.webp ← https://plus.cnu.ac.kr/_prog/_board/common/download.php?code=sub07_0701&ntt_no=2516616&atch_no=1)
-- 한국항공대학교 · 한국강소기업 협회 기업분석 공모전 결과 발표일 변경 안내 — — 없음 (글에 그림이 없음)
-- 한국외국어대학교 · EU연구소 인문사회연구사업단, ‘제12회 바우하우스’ 개최 안내 — ✅ body (1080×1350 → 11KB · data/news/img/470e540b93acdb3b.webp ← https://www.hufs.ac.kr/CrossEditor/binary/images/000598/%EC%A0%9C_12%ED%9A%8C_%EB%B0%94%EC%9A%B0%ED%95%)
-- 가톨릭대학교 · [교수학습개발원] 2026학년도 2학기 교수지원 프로그램 성과교류회로의  — ✅ body (1055×1491 → 18KB · data/news/img/a8047c63262ed30c.webp ← https://zm902.mailplug.com/api/showImage.php?host_domain=catholic.ac.kr&image=Y2F0aG9saWMuYWMua3J8Y3Rsf)
-- 성균관대학교 · 대기업 채용 설명 시간이 추가되어 「2026 학생 성과 공유회」접수를 3 — — 없음 (글에 그림이 없음)
-- 이화여자대학교 · [교목실] 2026-2학기 정규채플 및 특별보충채플 출결 반영 완료 안내 — — 없음 (글에 그림이 없음)
-- 서울시립대학교 · 💡2026년도 제26회 UOS 연구 콜로키움 개최 안내 (2026.12 — ✅ body (1008×712 → 21KB · data/news/img/9868e600a3ab4322.webp ← https://file.uos.ac.kr/upload/smarteditor/2026/12/20261207154602.png)
-- 한국방송통신대학교 · [일반] [방송대 학보] KNOU위클리 310호(2026년 12월 7일  — ✅ attach (1908×2813 → 25KB · data/news/img/dac41c2838f3098b.webp ← https://www.knou.ac.kr/bbs/knou/51/284433/download.do)
-- 광운대학교 · [일반] [산학협력단] DDM 청년창업센터 유니콘 2026년도 신규 입주 — ✅ body (850×1199 → 20KB · data/news/img/6eab82deccb20bca.webp ← https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_07_174820.jpg)
-- 전북대학교 · [앵커사업단]2026학년도 동계 비교과 프로그램 운영 수요조사 — ✅ body (1086×1448 → 30KB · data/news/img/07d579b0d342b8ed.webp ← https://www.jbnu.ac.kr/common/file.do?file=HV1ZDOgrLfPUi8pGInkDrIpdYvAk5YWInl9NIpaOnkqqKzMX6Vun6BNdCjjG)
-- 인하대학교 · [BK21대학원혁신] 2026학년도 인하대학원생의「잘한연구 망한연구 소개 — ✅ body (1448×2048 → 30KB · data/news/img/86d5b31e02b4a418.webp ← https://www.inha.ac.kr/CrossEditor/binary/images/000613/2026_%EC%9E%98%EB%A7%9D%EC%86%8C_%EC%9B%B9%ED%8)
-- 강원대학교 · 2026년 동계방학 토익 특별강좌 안내 — ✅ body (1123×1587 → 16KB · data/news/img/c8d4bf03e6dd2468.webp ← https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261207032404224.jpg&fn=%EB%8F%99%EA%B3%84%ED)
-- 경북대학교 · [2026.2학기 조기취업 출석인정] 학기말 서류 제출 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림)))
-- 숭실대학교 · 교원채용 2027학년도 1학기 숭실대학교 초빙교수 채용 공고(경영대학원) — — 없음 (글에 그림이 없음)
-- 계명대학교 · 일반대학원 학·석사연계과정 제도 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&cmd=2&))
-- 전남대학교 · [채용공고] 전남대학교 응용식물학과 특용작물학실험실 행정지원인력(행정원) — — 없음 (글에 그림이 없음)
-- 부산대학교 · 부산대학교 학칙 개정 의견조회 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 글자뿐인 문서 그림 (흰 바탕 94% · 색 4%)))
-- 한국외국어대학교 · 제2회 카자흐어 말하기 대회 개최 안내 — ✅ body (1000×1414 → 10KB · data/news/img/23b7ae7538d62268.webp ← https://www.hufs.ac.kr/CrossEditor/binary/images/000598/IMG_3106.png)
-- 가톨릭대학교 · [대플-추천채용] ㈜대성엔지니어링-IT Infra 파트 채용 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
-- 경기대학교 · [일반] 2026학년도 2학기 졸업시험 재시험 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 82% · 색 8%) · body: 글자뿐인 문서 그림 (흰 바탕 90% · 색 1%)))
-- 이화여자대학교 · [학생상담센터] 2026학년도 겨울방학 집단상담 신청 안내 — ✅ body (1199×1696 → 12KB · data/news/img/0e6447ee19a2cf81.webp ← https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkh1AygeQC4BsDOAZTqCyAVgMYCmAcgF4BmyA4gKKoB0h)
-- 서울시립대학교 · 📌[대학일자리플러스센터] 2026 하반기 취업동아리 프로그램 운영 안내 — ✅ body (560×374 → 16KB · data/news/img/412f0fe308b1bb2d.webp ← https://file.uos.ac.kr/upload/smarteditor/2026/12/20261207092722.png)
-- 광운대학교 · [일반] [로봇특성화대학사업단] 2026 첨단산업 로봇 특성화대학사업 양 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
-- 성균관대학교 · [제6회 양자정보과학 겨울학교] 수강생 모집 안내(~12/14) — ✅ body (3508×4961 → 29KB · data/news/img/32059d4a193f6791.webp ← https://www.skku.edu/_attach/image/2026/12/kcLdarMLkynwcRZFKKFm.jpg)
-- 강원대학교 · 2026학년도 춘천생활관 동계방학 거주 2차 추가 신청 안내 — — 없음 (글에 그림이 없음)
-- 계명대학교 · [5차수]2026학년도 2학기 학과 맞춤형 전공설계 교육 – 심리학과 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271988&pageOrder=0&c))
-- 경북대학교 · 2026학년도 겨울계절수업 및 디딤돌수업 수강료 추가 납부 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림)))
-- 숭실대학교 · 채용 숭실대학교 산학협력단 전문직 직원 채용 공고(창업지원) — — 없음 (글에 그림이 없음)
-- 인하대학교 · [BK21대학원혁신] 2026학년도 하반기 대학원 자기주도 학습 프로그램 — ✅ body (724×1024 → 15KB · data/news/img/93f71289f26b05ef.webp ← https://www.inha.ac.kr/CrossEditor/binary/images/000613/20261207163245837_K4UZQKZB.jpg)
-- 가톨릭대학교 · [학사행정팀] 2026학년도 2학기 타전공 학점인정 신청 안내 — — 없음 (글에 그림이 없음)
-- 경기대학교 · [입학에서 취업까지] [러시아어문전공] 2027학년도 2월 졸업대상자 토 — — 없음 (글에 그림이 없음)
-- 전남대학교 · [취업정보] [freewheelin]세일즈팀 세일즈 담당자 채용(~12. — — 없음 (사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (850×4031 · 띠 배너로 보임)))
-- 서울시립대학교 · [고시반] 2026년 겨울방학 고시반 추가 입반 신청 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
-- 이화여자대학교 · [학생지원팀] 행사 아르바이트 모집(~12/8) — — 없음 (사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 94% · 색 5%)))
-- 성균관대학교 · [채용/모집] 성균융합원 바이오메디컬공학 디비젼 행정직원 모집 — — 없음 (글에 그림이 없음)
-- 광운대학교 · [일반] [채용공고]광운대학교 산학협력단 「강북청년창업마루」 직원 채용  — ✅ body (639×392 → 19KB · data/news/img/630af2937de14725.webp ← https://iacf.kw.ac.kr/upfile/summernote/S261207160341.png)
-- 계명대학교 · [4차수]2026학년도 2학기 학과 맞춤형 전공설계 교육 – 체육학과 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271988&pageOrder=0&c))
-- 숭실대학교 · 교직 2027년 2월 졸업예정자 교원자격 무시험검정원 제출 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 97% · 색 0%) · body: 글자뿐인 문서 그림 (흰 바탕 99% · 색 0%)))
-- 강원대학교 · [도서관 이벤트] 2026 동계방학 도서대출 권수·기간 확대 이벤트(방학 — ✅ body (840×1188 → 13KB · data/news/img/31333adf9d01488a.webp ← https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261207013622522.png&fn=2026%20%EB%8F%99%EA%B3)
-- 인하대학교 · [SW중심대학사업단] 2026 Advantech AIoT Innowork — ✅ body (1123×1587 → 17KB · data/news/img/60004339edcc3b4f.webp ← https://swuniv.inha.ac.kr/CrossEditor/binary/images/000627/2026_%EC%B5%9C%EC%A2%85_%EB%B0%9C%ED%91%9C%E)
-- 부산대학교 · [서울대학교 법학전문대학원] 서울대학교 법학전문대학원 공익법률센터 202 — ⚠️ 실패 (잠깐의 실패로 사진을 못 받음 (body: 여러 글에 같은 그림(공통 그림) · body: 받기 실패 (TimeoutError: 23)))
-- 경기대학교 · [입학에서 취업까지] 2027학년도 1학기 복학 및 휴학 신청 일정 안내 — — 없음 (글에 그림이 없음)
-- 전남대학교 · [채용공고] 전남대학교 『에너지융복합전문핵심연구지원센터』 비전임교원(학술 — — 없음 (사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (956×224 · 띠 배너로 보임)))
-- 서울시립대학교 · 2026학년도 겨울방학 매장 운영시간 안내 — ✅ body (1122×1402 → 18KB · data/news/img/b06d427697a8aa3b.webp ← https://file.uos.ac.kr/upload/smarteditor/2026/12/20261207153109.png)
-- 성균관대학교 · SKK GSB행정실 행정조교 모집[~12. 14.(월)까지] — — 없음 (글에 그림이 없음)
-- 계명대학교 · 제124회 대학원생 콜로키움 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271983&pageOrder=0&c))
-- 광운대학교 · [일반] [공학교육혁신센터] 바이브 코딩 엔지니어링 마스터 클래스(~12 — ✅ body (891×1260 → 17KB · data/news/img/a0dd7154f6a182c9.webp ← https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_07_150740.png)
-- 이화여자대학교 · [기계/일반경쟁]김인영 교수/퓨리에변환적외선분광기 1식 구입 — — 없음 (글에 그림이 없음)
-- 경기대학교 · [일반] [유아교육]수원영통경찰서 직장어린이집 교사 모집 건 — — 없음 (글에 그림이 없음)
-- 숭실대학교 · 기타 숭실가족 성만찬성탄예배 안내 (12월 17일) — ✅ attach (891×1260 → 13KB · data/news/img/e3b34c5a6f94bef6.webp ← https://scatch.ssu.ac.kr/download.php?data=1iZBAEYP01G24N2v6wVl9s5jGa0smQ8%2B8HVba1YhOwKiKp0Ym%2FP%2FpR0)
-- 전남대학교 · [채용공고] 2026년도 제2회 전남대학교 대학회계9급(사무실무원) 채용 — — 없음 (글에 그림이 없음)
-- 계명대학교 · 주한폴란드대사관 주관 영화 'People' 상영회(11/25) 개최 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271983&pageOrder=0&c))
-- 부산대학교 · [클립서비스 주식회사] 뮤지컬 내한공연 프로모션 안내 — ✅ body (1058×1497 → 19KB · data/news/img/3623cad144b46d74.webp ← https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/%ED%81%B4%EB%A6%BD%EC%84%9C%EB%B9%84%EC%8A%A4)
-- 광운대학교 · [일반] 기간제 계약직원 채용 공고(교육혁신원 성과관리팀) — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
-- 강원대학교 · [도서관] 2026-4차 북큐레이션 기획전시회 및 서평이벤트 안내 — ✅ body (1195×1685 → 22KB · data/news/img/cb481a361826dca8.webp ← https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261207012810126.png&fn=2.png&siteId=neibis&m)
-- 이화여자대학교 · [총무팀] 2027학년도 편입학 필답고사 시행일 교내 차량 전면 통제 안 — — 없음 (글에 그림이 없음)
-- 부산대학교 · [부산 경찰청] 2027년 부산경찰 치안정책설문조사 안내 — ✅ body (1080×1350 → 22KB · data/news/img/f7035694374b759a.webp ← https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/%EB%B6%80%EC%82%B0%EA%B2%BD%EC%B0%B0_%EC%B9%9)
-- 경기대학교 · [입학에서 취업까지] [국가근로] 2026년 2학기 방중 국가근로 (일반 — — 없음 (사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 91% · 색 7%) · body: 글자뿐인 문서 그림 (흰 바탕 95% · 색 4%)))
-- 서울시립대학교 · 서울시립대학교 교내 대형버스 주차 관련 안내 — ⚠️ 실패 (잠깐의 실패로 사진을 못 받음 (body: 여러 글에 같은 그림(공통 그림) · body: 받기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)))
+- 서울시립대학교 · [생활관] 2027학년도 생활관 Residential Assistant( — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
+- 한국항공대학교 · 2026년 2차 「청년 매입임대 예비입주자 모집」 안내 — ✅ body (1755×2482 → 16KB · data/news/img/0db3960f593acecb.webp ← https://kau.ac.kr/upfile/2026/12/08/20261208164148-4386.jpg)
+- 세종대학교 · [2026.12.12.(토)] 긴급 점검으로 인한 온라인 서비스 일시중단 — — 없음 (글에 그림이 없음)
+- 동국대학교 · 동국대학교 제21대 총장 초빙 공고 — ✅ body (800×1336 → 11KB · data/news/img/6c8d06e19f2fd5a0.webp ← https://www.dongguk.edu/cmmn/fileView?path=/ckeditor//GENERALNOTICES&physical=1796710271736.jpg&contentT)
+- 부산대학교 · [해운대구드림스타트] 페이스페인팅 자원봉사자 대학생 모집 — ✅ body (864×1152 → 21KB · data/news/img/d45144254d786992.webp ← https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%EB%93%9C%)
+- 상명대학교 · 일반대학원 스포츠ICT융합학과 윤주희 연구교수, 스포츠과학과 공학 융합으 — ✅ body (1914×1128 → 20KB · data/news/img/54992351664c5d5a.webp ← https://www.smu.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkhnAGgWQHYDUDyBPATgYQFE1EBrAdQBkALAWwDEAJAOgC)
+- 가톨릭대학교 · [학사행정팀] 2027년 봄(2026학년도 전기) 졸업예정자 수료 신청  — ✅ body (992×1403 → 10KB · data/news/img/ad05f2c472164a66.webp ← https://www.catholic.ac.kr/_attach/cuk/editor-image/2026/12/GqgQmTWQMqUItIsRCKYNkcbNYp.jpg)
+- 조선대학교 · [인권센터] 재학생 권익보호 캠페인 2탄! (🚨 자취생 필수템! 안심키 — ✅ body (794×1020 → 21KB · data/news/img/d3c9d89f60b118eb.webp ← https://www3.chosun.ac.kr/editorUpload/images/000303/%EC%A0%9C%EB%AA%A9_%EC%97%86%EB%8A%94_%EB%94%94%EC%)
+- 이화여자대학교 · [채용] 이화여자대학교 학교폭력예방연구소 행정원/조교 모집 — — 없음 (글에 그림이 없음)
+- 광운대학교 · [일반] [입학처] (커피쿠폰 제공) 2026학년도 입학생 종단연구 설문 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
+- 전북대학교 · 2027학년도 1학기 학사과정 재입학 시행 공고 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
+- 한국방송통신대학교 · [일반] [국립대학 육성사업] 방송대생을 위한 챗GPT 취업 치트키 — ✅ attach (1080×1350 → 24KB · data/news/img/96d6700abd66b488.webp ← https://www.knou.ac.kr/bbs/knou/51/284510/download.do)
+- 건국대학교 · 부정 수강신청 금지 안내 — — 없음 (글에 그림이 없음)
+- 동국대학교 WISE캠퍼스 · 2027년 봄 학위수여식 관련 졸업연설자 모집 안내 — ✅ body (1260×891 → 21KB · data/news/img/5d3e1f97f8f8e2c0.webp ← https://wise.dongguk.ac.kr/cmmn/fileView?path=/ckeditor//generalnotice&physical=1796711404180.png)
+- 인하대학교 · [대학일자리플러스센터] 2026년 겨울방학 "CATIA(카티아) Basi — ✅ body (842×1191 → 17KB · data/news/img/94adc450d14ad2a9.webp ← https://www.inha.ac.kr/CrossEditor/binary/images/000613/(%EC%B5%9C%EC%A2%85)2026_%EA%B2%A8%EC%9A%B8%EB%B)
+- 경기대학교 · [일반] [유아교육]시립갈현어린이집 보육교사 채용 안내 건 — — 없음 (글에 그림이 없음)
+- 홍익대학교 · [서울] 26학년도 동계방학 학생회관 공사에 따른 여학생휴게실 폐쇄 안내 — ✅ body (900×1272 → 15KB · data/news/img/cd55450f64916ec8.webp ← https://www.hongik.ac.kr/cms/plugin/editorImage.do?%24cms%24EwBmDYHoEZkgrArgBQCYFEAqAPApgFwE0AxfAMwDkAtA)
+- 서울시립대학교 · [생활관] 캠퍼스 하우징 시범사업 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
+- 계명대학교 · 주한폴란드대사 초청 특별강연(11/25) 개최 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271983&pageOrder=0&c))
+- 세종대학교 · [신청] 2026-2학기 Learn & Lunch 안내(~12/18(금) — ✅ body (842×1191 → 19KB · data/news/img/ceedb2c5ff1cae6e.webp ← https://www.sejong.ac.kr/_attach/sejong/editor-image/2026/12/BzjnacuDGLDOyWoclckQstWUwK.jpg)
+- 전남대학교 · [취업정보] 메타넷그룹 채용연계형 AI 서비스 인프라·플랫폼 엔지니어 양 — ✅ attach (1588×2247 → 11KB · data/news/img/3af04fd41215424f.webp ← https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593998)
+- 부산대학교 · [식품의약품안전처] 제14기 의약품안전지킴이 모집 안내 — ✅ body (794×1123 → 19KB · data/news/img/fff11bd8bd328a37.webp ← https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/%EC%A0%9C14%EA%B8%B0_%EC%9D%98%EC%95%BD%ED%92%)
+- 광운대학교 · [학사] 2027학년도 1학기 재입학 전형 안내 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림)))
+- 가톨릭대학교 · [학부대학운영팀] 2026학년도 Trinity DESIGNer 오픈배지  — ✅ body (891×1260 → 18KB · data/news/img/35e04198aa1deaf8.webp ← https://www.catholic.ac.kr/_attach/cuk/editor-image/2026/12/DsepriwuJoonOksMDJqYaROFYV.png)
+- 조선대학교 · [교육과정관리팀] 2026 겨울방학 글쓰기 소모임 <글숲> 14기 모집  — ✅ body (2268×3220 → 17KB · data/news/img/1c433dc35012e74a.webp ← https://thechoa.chosun.ac.kr/files/editor/5cd31bf3-bff1-4c67-9c0e-32058280ea851796689115856.jpg)
+- 이화여자대학교 · [이화인문과학원] 제160회 콜로키움<인공지능 시대의 마음돌봄: 디지털  — ✅ body (891×1260 → 12KB · data/news/img/1aa1d22abcc25703.webp ← https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgHA8gJXgSwHYC0CaALAQwBsBJAEQCcAFAewBkB3AKwGk)
+- 홍익대학교 · 대학교육혁신사업단 보조인력(디자인) 모집공고 — — 없음 (글에 그림이 없음)
+- 경기대학교 · [입학에서 취업까지] [러시아어문전공] 2026학년도 2학기 2차 이수구 — — 없음 (글에 그림이 없음)
+- 인하대학교 · 실감 3면 콘텐츠 및 MR/VR 체험Day 안내 [12.10(목) 오후  — ✅ body (784×654 → 19KB · data/news/img/490f486229fce98c.webp ← https://mooc.inha.ac.kr/attachment/view/8835/1775786886207.png?ts=0)
+- 인하대학교 · url:https://www.inha.ac.kr/bbs/kr/8/4592 — ↩️ 되돌림 (썸네일이 여러 글의 공통 그림이었음 — 다시 찾음)
+- 세종대학교 · 2027-1학기 새날관 행복기숙사 재학생 입사 모집 안내 — — 없음 (글에 그림이 없음)
+- 계명대학교 · 2026학년도 2학기 한국학연구원-국제학연구소 공동학술대회 개최 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271968&pageOrder=0&c))
+- 서울시립대학교 · [공학교육혁신센터] 2026 서울시립대학교 드론 국가자격증 3종 교육 개 — ✅ body (4961×7016 → 17KB · data/news/img/cadc98e68e06305d.webp ← https://file.uos.ac.kr/upload/smarteditor/2026/12/20261208145843.jpg)
+- 전북대학교 · [홍보] 전북국제협력진흥원 <국제기구 인턴십 2026 성과공유회 & 20 — ⚠️ 실패 (잠깐의 실패로 사진을 못 받음 (body: 받기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT) · body: 여러 글에 같은 그림(공통 그림)))
+- 전남대학교 · [모집공고] [특성화지방대학(글로컬대학)] 2026 AI융합 프로토타입  — ✅ body (1600×2400 → 23KB · data/news/img/959de1e3dc8056a6.webp ← https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/byteToImage.aspx?key=2593997)
+- 광운대학교 · [일반] [공학교육혁신센터]AI 실무 트렌드 마스터: Web app 빌드 — ✅ body (891×1260 → 16KB · data/news/img/da013f3db6c47c59.webp ← https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_07_141859.png)
+- 홍익대학교 · 2027년 2월 조기졸업 신청서 제출 안내 — — 없음 (글에 그림이 없음)
+- 이화여자대학교 · [공사/일반경쟁]아산공학관, 인문관 복도 천장 교체 공사 — — 없음 (글에 그림이 없음)
+- 계명대학교 · 2026학년도 학생성공 전공설계 Follow-up 프로그램 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271943&pageOrder=0&c))
+- 경기대학교 · [일반] 2027학년도 1학기 재입학 시행 안내 — — 없음 (글에 그림이 없음)
+- 부산대학교 · [부산디자인진흥원] 2026 WDC 시민참여 활동 공유회 행사 안내 — ✅ body (2481×3508 → 12KB · data/news/img/f5b705d74906ffd1.webp ← https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/poster.png)
+- 전남대학교 · [공모전] 제39회 방송축전(CUB 영상제, 사진 공모전) 결과 안내 — — 없음 (글에 그림이 없음)
+- 서울시립대학교 · 교내 은행 및 ATM 변경 안내(우리은행→신한은행) — ✅ body (2481×3508 → 13KB · data/news/img/f201e83abfccb50f.webp ← https://file.uos.ac.kr/upload/smarteditor/2026/12/20261208112302.png)
+- 인하대학교 · [SAC on INHA] 영상으로 만나는 오페라(The Rising Wo — ✅ body (800×2400 → 7KB · data/news/img/c74467ffda13accf.webp ← https://mooc.inha.ac.kr/attachment/view/8962/17+2026+SAC+on+INHA+%EB%B0%B0%EB%84%88_The+Rising+World++%EB)
+- 광운대학교 · [외부] [식품의약품안전처]제14기 의약품안전지킴이 모집 — ✅ body (794×1123 → 19KB · data/news/img/fff11bd8bd328a37.webp ← https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_07_135057.png)
+- 계명대학교 · 실크로드연구원 '실크로드의 누들과 신라의 음식 문화' 학술회의 개최 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271943&pageOrder=0&c))
+- 이화여자대학교 · [학생지원팀/조선일보사] 필전2026-조선백일장 대회 안내 — ✅ body (1200×1697 → 18KB · data/news/img/5a47766fd5c50639.webp ← https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgtAKgDQMYFEBiBrAlgJQBsB3AGQCFSBNAWwCsA7KzAO)
+- 경기대학교 · [일반] [유아교육]꾸러기숲유치원 교육실습생 모집 건 — — 없음 (글에 그림이 없음)
+- 전북대학교 · 2026학년도 동기 계절수업 수강 취소 기간 안내 — ⚠️ 실패 (글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT))
+- 서울시립대학교 · 2027년 성북청소년센터 청소년운영위원회‘마중물’ 위원 모집 — ✅ body (1123×1587 → 28KB · data/news/img/f7a8b7a0d9e06dd7.webp ← https://file.uos.ac.kr/upload/smarteditor/2026/12/20261207152541.jpg)
+- 광운대학교 · [외부] 2026 과학기술문화 컨퍼런스(STCC 2026) 행사 개최 안 — ✅ body (1191×1685 → 18KB · data/news/img/2652496fba241ddf.webp ← https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_07_134547.png)
+- 계명대학교 · 2026학년도 하반기 계명가족 사랑의 헌혈 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&cmd=2&))
+- 전남대학교 · [취업정보] [HL만도]2026년 하반기 월간 신입 채용(~12.13.( — — 없음 (사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (850×3122 · 띠 배너로 보임)))
+- 계명대학교 · 국제학연구소 제74회 계명국제학포럼 개최 안내 — ⚠️ 실패 (글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 114자 · 글자표 안 적힘 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271913&pageOrder=0&c))
+- 부산대학교 · [학사과] AI 스마트기기 등을 활용한 시험 부정행위 예방 안내 — ✅ attach (2480×3507 → 22KB · data/news/img/72a0406dd704c9e9.webp ← https://www.pusan.ac.kr/kor/ajx_json/UploadMgr/downloadRun.do?qcode=Qm9hcmQsNDEzNTM5LFk=)
+- 이화여자대학교 · [학부] 2026학년도 제2학기 학부 수강소감(강의평가) 설문 실시 안내 — ⚠️ 실패 (글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT))
+- 전북대학교 · 2026학년도 2학기 기말 강의평가 실시 안내 — ⚠️ 실패 (글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT))
+- 전남대학교 · [취업정보] [현대케피코] 2027년 상반기 신입 채용(~12.20.(일 — — 없음 (사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (850×3342 · 띠 배너로 보임)))
+- 부산대학교 · [AX·정보화혁신본부] 2026학년도 정보서비스 만족도 조사 참여 안내( — ✅ body (1080×1080 → 12KB · data/news/img/4231b51050bff2aa.webp ← https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/%EC%84%A4%EB%AC%B8%EC%A7%80_01_%EA%B3%B5%EC%A)
+- 전북대학교 · [해외파견] 2026-동계 JBNU English & AI 글로벌 챌린지 — ✅ body (3508×4961 → 16KB · data/news/img/ab9893598430af3c.webp ← https://www.jbnu.ac.kr/common/file.do?file=hNkpf3YRewLwZ6lu+jpFU9QD+s09rua5/m9G4Jbx4XXc1MO+G1HSDBu2DgOn)
+- 전남대학교 · [취업정보] [KT p&m]2027 상반기 신입사원(전원, 안전보건, I — — 없음 (사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (850×7242 · 띠 배너로 보임)))
+- 이화여자대학교 · [인권센터] ☕ 인권 및 폭력예방교육 이수하고 커피 받자! (투썸 아메리 — — 없음 (사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(같은 파일)))
+- 부산대학교 · [효원상담원] 올 한해도 수고한 나를 위한 심리기술훈련 8차 안내 — ⚠️ 실패 (잠깐의 실패로 사진을 못 받음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(같은 파일) · attach: 받기 실패 (TimeoutError: 23)))
