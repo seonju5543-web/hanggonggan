@@ -956,15 +956,11 @@
   ],
   "act-1w2jfae": [
    {
-    "file": "act-1w2jfae/1-form-1ofga9-1_p3-3.pdf",
-    "name": "공고문 안 신청서 서식 (3쪽)",
-    "pages": 1,
-    "bytes": 84227,
     "src": "form-1ofga9-1.hwp",
     "srcBytes": 150016,
-    "srcPages": "3",
-    "from": "공고문 서식 쪽 떼기",
+    "none": true,
     "at": "2026-12-08",
+    "verdict": "wrong",
     "ai": "mixed|[서식1]교육봉사활동지원서"
    }
   ],
