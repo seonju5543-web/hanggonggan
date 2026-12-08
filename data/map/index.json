@@ -216,7 +216,7 @@
   {
    "school": "아주대학교",
    "file": "data/map/n16dvfry.json",
-   "updatedAt": "2026-12-01",
+   "updatedAt": "2026-12-08",
    "counts": {
     "cafe": 60,
     "food": 80,
@@ -226,9 +226,9 @@
   {
    "school": "국민대학교",
    "file": "data/map/n1tasrsl.json",
-   "updatedAt": "2026-12-01",
+   "updatedAt": "2026-12-08",
    "counts": {
-    "cafe": 50,
+    "cafe": 52,
     "food": 80,
     "bar": 37
    }
