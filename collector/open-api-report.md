@@ -47,7 +47,7 @@
     - 3559049 · 서울아산병원 대학생 자원봉사자 모집(금 오후) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049(2)
 - ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **3** · 버림: 공모전·대외활동 아님(소식 글 등) 26 · 원문 주소 없음 1
   - 자격 줄 있는 글 0/3 · 원문 안내 있는 글 0/3
-  - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
+  - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
   - 대외활동 · 평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타 — https://www.youthcenter.go.kr/bbs03View/48/10890
   - 대외활동 · 국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신청 안내 — https://www.youthcenter.go.kr/bbs03View/48/10889
   - 대외활동 · (주)데이톤 - 프로젝트 기반 UXUI 디자인 실전 캠프 과정 7기 — https://www.youthcenter.go.kr/bbs03View/48/10885
