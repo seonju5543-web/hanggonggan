@@ -24,26 +24,6 @@
   "at": "2026-11-24",
   "tries": 2
  },
- "https://www.sungshin.ac.kr/bbs/main_kor/3181/161847/artclView.do": {
-  "at": "2026-11-26",
-  "tries": 2
- },
- "https://www.sungshin.ac.kr/bbs/main_kor/3181/161583/artclView.do": {
-  "at": "2026-11-26",
-  "tries": 2
- },
- "https://www.sungshin.ac.kr/bbs/main_kor/3181/161878/artclView.do": {
-  "at": "2026-11-26",
-  "tries": 2
- },
- "https://wise.dongguk.ac.kr/article/servicenotice/detail/521245": {
-  "at": "2026-11-26",
-  "tries": 2
- },
- "https://www.inha.ac.kr/bbs/kr/8/46177/artclView.do": {
-  "at": "2026-11-26",
-  "tries": 2
- },
  "https://form.naver.com/response/JsbhhcPWUcK": {
   "at": "2026-11-20",
   "tries": 1,
@@ -58,10 +38,6 @@
   "tries": 2
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171774&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "at": "2026-11-27",
-  "tries": 2
- },
- "https://wise.dongguk.ac.kr/article/servicenotice/detail/521260": {
   "at": "2026-11-27",
   "tries": 2
  },
@@ -372,6 +348,34 @@
  },
  "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=897685&qidx=5233&cate=0&allboard=true&nowpage=2": {
   "at": "2026-12-07",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2431/275893/artclView.do": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1214194/artclView.do": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.insulationkorea.co.kr/board/charity/board_view.php?&page=1&num=2573": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53821&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://kau.ac.kr/kaulife/event.php?code=s1401&page=&mode=read&seq=11591": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.knou.ac.kr/bbs/knou/51/824624/artclView.do": {
+  "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12709/view.do?currentPageNo=1": {
+  "at": "2026-12-08",
   "tries": 1
  }
 }
