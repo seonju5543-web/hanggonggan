@@ -5148,6 +5148,137 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "act-0ocf31a": {
+   "name": "[교외][멘토링] 2027년도 서부공감 위피스쿨 18기 멘토 모집 안내( ~ 12. 11.)",
+   "hash": "ec997b5d7e0d9a2d",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "def6963bad83ae62",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-967756299d439c83",
+     "attach": null,
+     "hash": "967756299d439c83",
+     "role": "content",
+     "formStart": "",
+     "why": "모집기간·모집 대상·활동 혜택·지원 방법이 담긴 모집 포스터로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-103aar4": {
+   "name": "[가평군] 무명 공간 명친 아이디어 공모",
+   "hash": "78a7ab0c31120c0a",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "3871671c86442109",
+   "summary": "고친 것 없음 — 카드의 각 줄이 원문과 일치하여 그대로 두고, quote 만 원문 글자 그대로 맞췄습니다.",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-e3591e0bd4a77636",
+     "attach": null,
+     "hash": "e3591e0bd4a77636",
+     "role": "content",
+     "formStart": "",
+     "why": "공모기간·자격·주제·제안내용·접수처·시상내역을 담은 공모 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0u75107": {
+   "name": "[충청도] 2027 충청 유니버시아드대회 제4기 대학생 서포터즈 모집",
+   "hash": "d3c0c09a175eea61",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "bac2224390559ff0",
+   "summary": "고친 것 없음 (콘텐츠 우대 줄에 원문의 숏츠를 반영해 다듬음).",
+   "changes": [
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "카드뉴스·영상·숏츠 등 콘텐츠의 기획과 제작이 우수한 학생"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "remove",
+     "text": "카드뉴스·영상 등 콘텐츠의 기획과 제작이 우수한 학생"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-698fae08e53fc64e",
+     "attach": null,
+     "hash": "698fae08e53fc64e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·일정·활동내용·혜택·지원방법이 담긴 모집 포스터로 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0smh9pq": {
+   "name": "[국립세계문자박물관] 모우먼트 기자단 2기 모집",
+   "hash": "6f795ae8106459e3",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "1c3b831409259f79",
+   "summary": "고친 것 없음 — 카드의 모든 줄이 원문과 일치하여 근거 문구만 붙여 그대로 냈습니다.",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-0387ea9af4726771",
+     "attach": null,
+     "hash": "0387ea9af4726771",
+     "role": "content",
+     "formStart": "",
+     "why": "모집개요·활동내용·활동혜택·지원방법이 담긴 모집 포스터 이미지로, 학생이 채우는 서식은 들어 있지 않습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1nba4ik": {
+   "name": "[교외][멘토링] 2027학년도 아이들과미래재단 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집( ~ 1",
+   "hash": "a41518bf7746caa8",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "c38df18398377c1f",
+   "summary": "내용상 고친 것은 없고, 접수 주소의 기계 판독 오류(www, → www.)만 학생에게 보이는 문장에서 바로잡았습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "온라인 신청: https://www.withedumentor.or.kr/"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "온라인 신청: https://www,withedumentor.or.kr/"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-a2bbbc2200abacf9",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
  "updatedAt": "2026-12-09"
