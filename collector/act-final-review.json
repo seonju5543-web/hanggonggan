@@ -3767,6 +3767,741 @@
     }
    ],
    "problems": []
+  },
+  "act-1gdmswv": {
+   "name": "우리 동네 무명(無名) 공간」 명칭 아이디어 공모",
+   "hash": "d50acfecbbb2d9bb",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "4ad9b403b5312bcf",
+   "summary": "공고문의 공모대상·제안내용 중 빠진 줄(지역의 특색을 담을 수 있는 공간, 독창적인 명칭, 제안 사유·기대효과)을 notes 에 채웠고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "주제: 지역의 특색과 이야기를 담아 새로운 명칭을 부여할 수 있는 공간이 대상입니다"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "규격: 지역적 특성과 장소의 의미를 반영한 독창적인 명칭을 제안합니다"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "규격: 제안 명칭의 의미 및 제안 사유, 기대효과 등을 담습니다"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-7b41a6559f8eca05",
+     "attach": "「우리 동네 무명(無名) 공간」 명칭 공모 공고.hwpx",
+     "hash": "7b41a6559f8eca05",
+     "role": "mixed",
+     "formStart": "붙임1",
+     "why": "가평군 공모 공고문 뒤에 학생이 작성하는 제안서와 개인정보 수집 및 이용 동의서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "text-f51f46e688a1d515",
+     "attach": null,
+     "hash": "f51f46e688a1d515",
+     "role": "content",
+     "formStart": "",
+     "why": "공모기간·자격·시상내역 등을 담은 이 공모의 홍보 포스터 그림입니다."
+    },
+    {
+     "file": "text-T-d611f8d7714af6af",
+     "attach": null,
+     "hash": "T-d611f8d7714af6af",
+     "role": "other",
+     "formStart": "",
+     "why": "강원대학교 공모안내 게시판 목록 화면으로 이 공고의 내용이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1wwi8db": {
+   "name": "제30회 보령머드축제 공식 포스터 디자인 공모전 안내",
+   "hash": "65e27b137aceb56f",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "229c477a87b25b82",
+   "summary": "고친 것 없음",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "시상자 전체 상장 및 부상 포함"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "수상자 전원에게 상장 및 부상 포함"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-ff482063e5e95a4d",
+     "attach": null,
+     "hash": "ff482063e5e95a4d",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제·자격·접수 기간·제출 서류·시상 내역이 담긴 공모전 포스터로 읽는 글입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0bgbk8r": {
+   "name": "[외부] 제30회 보령머드축제 공식 포스터디자인 공모전",
+   "hash": "14f842795011bf0d",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "e8e93f278752bdde",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-beed7afc8487258d",
+     "attach": null,
+     "hash": "beed7afc8487258d",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제·자격·접수 기간·제출서류·시상 내역을 담은 공모전 포스터 그림으로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1wmimoc": {
+   "name": "2027 충청 유니버시아드대회 대학생 서포터즈 제4기「2027유니크루」모집 안내",
+   "hash": "f7bb6f82e3f67243",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "a5db917150cdf75b",
+   "summary": "자격 줄에 빠진 '숏츠'를 넣고, 지원 방법 첫 줄의 전자우편 주소를 근거 줄로 분리했으며, 나머지 줄은 원문 근거를 붙여 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "스포츠 및 국제스포츠대회에 관심 있는 전국 대학교 재학생·휴학생 및 외국인 유학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "카드뉴스, 영상, 숏츠, 기타 콘텐츠의 기획과 제작이 우수한 사람"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "전국 대학교 재학생·휴학생 및 외국인 유학생 중 스포츠 및 국제스포츠대회에 관심 있는 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "카드뉴스, 영상, 기타 콘텐츠의 기획과 제작이 우수한 사람"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "홈페이지에서 지원서를 내려받아 작성한 뒤 전자우편으로 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "홈페이지에서 지원서를 내려받아 작성한 뒤 전자우편(2027chungcheong@thekingpin.co.kr)으로 제출"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-2f669727b51ca29e",
+     "attach": null,
+     "hash": "2f669727b51ca29e",
+     "role": "content",
+     "formStart": "",
+     "why": "2027유니크루 모집대상·일정·활동내용·혜택·지원방법이 담긴 모집 포스터로 읽는 글입니다."
+    },
+    {
+     "file": "text-T-702382143816044a",
+     "attach": null,
+     "hash": "T-702382143816044a",
+     "role": "other",
+     "formStart": "",
+     "why": "제30회 보령머드축제 포스터 디자인 공모전이라는 다른 공고 페이지로, 메뉴와 제목뿐 이 글의 내용이 아닙니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-10c8shz": {
+   "name": "[외부] 2027 충청 유니버시아드대회 대학생 서포터즈 제4기 「2027유니크루」 모집",
+   "hash": "e9bd681168b2678b",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "7a7bff71edfc102f",
+   "summary": "우대 칸의 콘텐츠 종류에 원문에 있는 '숏츠'를 더했고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "카드뉴스·영상·숏츠·기타 콘텐츠의 기획과 제작이 우수한 학생"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "remove",
+     "text": "카드뉴스·영상·기타 콘텐츠의 기획과 제작이 우수한 학생"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합격자 발표 2026.12.29.(화), 공식 SNS 공지 및 개별 연락"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 합격자 발표 2026.12.29.(화), 공식 SNS 채널 공지 및 개별 연락"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-698fae08e53fc64e",
+     "attach": null,
+     "hash": "698fae08e53fc64e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·일정·활동내용·혜택·지원방법이 담긴 모집 포스터로 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-102hxvy": {
+   "name": "[병무청] 제5기 공정병역 국민모니터단 모집",
+   "hash": "13cdb5de3f81682a",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "d919c5e2300050a2",
+   "summary": "카드 내용은 원문과 맞아 고친 것 없음 — 각 줄에 원문 근거 문구만 붙였습니다.",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-de7d9bb159045fee",
+     "attach": null,
+     "hash": "de7d9bb159045fee",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·기간·활동 내용·신청 방법·혜택을 안내하는 모집 포스터로, 학생이 채우는 서식은 들어 있지 않습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1poh7c1": {
+   "name": "서울대학교 법학전문대학원 공익법률센터 2027 공익·인권 모의 재판 경연대회 홍보",
+   "hash": "def2675dcd4182a5",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "e278313d5335dae1",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0lokk4q": {
+   "name": "국립세계문자박물관 모우먼트 기자단 2기 모집 안내",
+   "hash": "5cb36337d6e68ea7",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "5e0ea92d8cde59fa",
+   "summary": "빠져 있던 영상 분야 숏폼 콘텐츠 제작 활동 내용을 추가하고, 콘텐츠 월 2건 내외·합격 안내 방식·서류심사 평가 요소를 사실 하나씩으로 나누었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합격발표 2027년 1월 둘째 주 예정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합격 결과는 박물관 누리집 게시 및 개별 문자로 안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 분야별 콘텐츠 기획 및 제작"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 콘텐츠 제작은 월 2건 내외"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 영상 분야는 숏폼 영상 콘텐츠 제작"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 제출서류를 기반으로 한 서류심사로 선정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 서류심사에서는 활동 의지, 콘텐츠 제작 역량, 창의성 등을 평가"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 합격발표 2027년 1월 둘째 주 예정(박물관 누리집 게시 및 개별 문자 안내)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 분야별 콘텐츠 기획 및 제작(월 2건 내외)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 제출서류를 기반으로 한 서류심사로 선정(활동 의지, 콘텐츠 제작 역량, 창의성 등 평가)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-c23d7d57db01646f",
+     "attach": null,
+     "hash": "c23d7d57db01646f",
+     "role": "content",
+     "formStart": "",
+     "why": "모집개요·활동개요·지원방법·활동혜택·선정방법이 담긴 모집 포스터 그림으로 학생이 채우는 서식이 아닙니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1lj6qmq": {
+   "name": "[외부] 국립세계문자박물관 모우먼트 기자단 2기 모집",
+   "hash": "d2ae1b4a08ad5897",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "dad681a16f15d275",
+   "summary": "내용상 고친 것은 없고, 원문에서 서로 떨어진 줄을 한데 묶었던 합격 발표 안내와 선정 방법·평가 항목 줄을 근거 문구에 맞게 각각 두 줄로 나눴습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합격 발표 2027년 1월 둘째 주 예정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합격 발표는 박물관 누리집 게시 및 개별 문자로 안내합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 제출서류를 기반으로 한 서류심사로 선정합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 활동 의지, 콘텐츠 제작 역량, 창의성 등을 평가합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 합격 발표 2027년 1월 둘째 주 예정(박물관 누리집 게시 및 개별 문자 안내)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 제출서류를 기반으로 한 서류심사로 선정합니다(활동 의지, 콘텐츠 제작 역량, 창의성 등 평가)."
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-0387ea9af4726771",
+     "attach": null,
+     "hash": "0387ea9af4726771",
+     "role": "content",
+     "formStart": "",
+     "why": "기자단 모집 개요·활동 내용·혜택·지원 방법을 담은 모집 포스터로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0rip4nc": {
+   "name": "[하나금융그룹] 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
+   "hash": "3e7b8e30770f51d6",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "c38df18398377c1f",
+   "summary": "혜택에 빠져 있던 「7기 활동 기간 내 수시 이벤트 진행」을 더했고, 멘토링 운영 시간 줄을 원문 덩어리에 맞게 두 줄(기관 운영시간 내 진행 · 진행 시간 매칭 후 협의)로 나눴습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "그 외 7기 활동 기간 내 수시 이벤트 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 멘토링은 멘티 소속 기관 운영시간에만 진행되며, 멘티는 기관 내 학습 공간에서 접속하여 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 기관별로 운영 시간이 다르므로 진행 시간은 매칭 후 협의"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 멘토링은 멘티 소속 기관 운영시간에만 진행되며, 멘티는 기관 내 학습 공간에서 접속(진행 시간은 매칭 후 협의)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-a2bbbc2200abacf9",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정을 담은 모집 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1d24pxv": {
+   "name": "[실험 참가자 모집] AI 챗봇·검색엔진을 활용한 상품 비교 실험 참가자 모집 (약 1시간, 최대 14,00",
+   "hash": "139351dd00d8ccc5",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "bba630b91544a198",
+   "summary": "마감일이 원문에 없어 비워 두고, 빠진 유의사항(개인정보 관리·일정 조율 연락·첨부의 중도 포기 시 5천 원 지급)을 채웠으며, 여러 사실이 섞인 일정·활동 내용 줄을 한 줄에 하나씩 나눴습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 연구 참여가 확정되면 실험실에 1회 방문합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 총 소요시간은 약 1시간입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 선정된 분께는 담당 연구자가 개별적으로 연락해 실험 일정을 정합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 연구 설명을 듣고 참여에 동의합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 상품 비교 과제 4개를 수행합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 연구자가 준비한 노트북으로 제시된 조건에 맞는 상품을 고릅니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 과제마다 간단한 문항에 답합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 설문에 참여합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 짧은 인터뷰에 참여합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 구글 Form 응답 내용에 따라 참여 대상자로 선정되지 않을 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 첨부 전단지에는 실험 중도 포기 시 기본 보상의 50%(5천 원)를 지급한다고 적혀 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 수집된 개인정보는 개인정보보호법에 따라 관리되며, 연구 외의 목적으로 사용되지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 실험실에 1회 방문하며 총 소요시간은 약 1시간입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 연구 설명 및 참여 동의 후, 연구자가 준비한 노트북으로 상품 비교 과제 4개를 수행합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 과제 후 설문과 짧은 인터뷰에 참여합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 구글 Form 응답 내용에 따라 참여 대상자로 선정되지 않을 수 있으며, 선정된 분께는 개별적으로 연락합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-0708477984c8da6b",
+     "attach": "피험자 모집 문건_박재현_IRB승인.pdf",
+     "hash": "0708477984c8da6b",
+     "role": "content",
+     "formStart": "",
+     "why": "실험 기간·모집대상·보상·신청 방법을 담은 피험자 모집 전단지로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1w2jfae": {
+   "name": "2027학년도 유치원특수학급 대학생 교육봉사자 모집 안내",
+   "hash": "16ea1887d641188f",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "a5d3610a3e02d075",
+   "summary": "봉사 기간 줄에 붙은 원문에 없는 덧말 「(원문 표기 그대로)」를 떼고, 상시 모집이라 마감일은 비워 두었습니다; 그 밖의 내용은 원문과 일치합니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 봉사 기간 2027. 3. 3.(화) ~ 2026. 12. 18.(금)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 봉사 기간 2027. 3. 3.(화) ~ 2026. 12. 18.(금)(원문 표기 그대로)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-4a599ea74c4b01b4",
+     "attach": "2027학년도 1학기 특수학급 대학생 교육봉사자 모집 공고(영동초병설유).hwp",
+     "hash": "4a599ea74c4b01b4",
+     "role": "mixed",
+     "formStart": "[서식1] 교육봉사활동 지원서",
+     "why": "모집 공고문 뒤에 학생이 작성하는 교육봉사활동 지원서와 행정정보 공동이용 사전동의서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "text-a624d0069cf66fd7",
+     "attach": null,
+     "hash": "a624d0069cf66fd7",
+     "role": "mixed",
+     "formStart": "[서식1]교육봉사활동 지원서",
+     "why": "A1과 같은 공고문과 지원서·동의서 서식을 그림에서 읽어 낸 것으로 읽는 글과 서식이 함께 있습니다."
+    },
+    {
+     "file": "text-T-d5ca434db3d157e9",
+     "attach": null,
+     "hash": "T-d5ca434db3d157e9",
+     "role": "other",
+     "formStart": "",
+     "why": "다른 글(제30회 보령머드축제 공식 포스터 디자인 공모전 안내) 페이지로 메뉴뿐이고 이 공고의 내용이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-19ranoc": {
+   "name": "[종로복지재단] 2026 종로구 사회복지·돌봄 종사자 힐링 Day 자원봉사자 모집",
+   "hash": "c5095252e2ae420f",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "fb1e9ea1ddaa2bdf",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-d0190bb4f818db96",
+     "attach": null,
+     "hash": "d0190bb4f818db96",
+     "role": "content",
+     "formStart": "",
+     "why": "자원봉사자 모집 일시·장소·활동내용·신청방법을 담은 모집 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0avj2vb": {
+   "name": "[국립부경대학교] 제8회 인공지능과 미래융합기술 워크숍",
+   "hash": "c4951b60b80d1a76",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "b978cdd363cb6df5",
+   "summary": "강연 줄에 원문의 시간대를 넣고, 빠져 있던 점심시간(12:10~13:30) 일정을 추가했습니다. 실습 줄과 폐회식 줄은 나누어 정리했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 강연 「피지컬 AI를 위한 휴머노이드 동작 학습과 교육 활용」(10:10~11:10) — 김종훈 교수(Kent State University)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 강연 「VLA와 World Model 기반 자율주행 기술의 발전과 미래」(11:10~12:10) — 김한울 교수(서울과학기술대학교)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 점심시간 12:10~13:30"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 「Isaac Sim 기반 Physical AI 입문」(13:30~14:30) — 김재열 교수(국립부경대학교)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 「Isaac Sim 기반 Physical AI 실습」(14:40~16:30) — 김재열 교수(국립부경대학교)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 16:30부터 폐회식"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 강연 「피지컬 AI를 위한 휴머노이드 동작 학습과 교육 활용」 — 김종훈 교수(Kent State University)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 강연 「VLA와 World Model 기반 자율주행 기술의 발전과 미래」 — 김한울 교수(서울과학기술대학교)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 「Isaac Sim 기반 Physical AI 입문」 — 김재열 교수(국립부경대학교)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 「Isaac Sim 기반 Physical AI 실습」 — 김재열 교수(국립부경대학교)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 실습 세션 14:40~16:30, 이후 폐회식"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-a35d96cacdf85d4e",
+     "attach": null,
+     "hash": "a35d96cacdf85d4e",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍의 주제·일시·진행 방식·주최·주관을 알리는 포스터로 읽는 글입니다."
+    },
+    {
+     "file": "text-0958ea9b1b51e1b3",
+     "attach": null,
+     "hash": "0958ea9b1b51e1b3",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 개최 취지와 연사를 소개하는 초대의 글로 학생이 채우는 서식이 없습니다."
+    },
+    {
+     "file": "text-9ab618e8d5786759",
+     "attach": null,
+     "hash": "9ab618e8d5786759",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 당일 시간별 강연 주제와 연사를 정리한 프로그램 안내입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
  "updatedAt": "2026-12-08"
