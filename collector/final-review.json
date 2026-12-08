@@ -4159,7 +4159,325 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "auto-533bnum5233cate0qidx5233": {
+   "name": "(홍보) 2026년 하반기 바로바로론 사랑나눔 장학생 모집(~12/12(토)까지)",
+   "hash": "7865b13510f2fd0d",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "b44b24cadc0ec240",
+   "summary": "접수 방법의 중복 이메일 줄을 정리하고 파일명 번호 규칙을 더했으며, 재학·성적증명서의 해당 학기, 사용처 제한 없음·차상위 증빙 1부·재학 학기 기입 안내를 보충하고 제외 대상을 한 줄에 하나로 나눴습니다.",
+   "changes": [
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "대학원생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "사이버대학교 재학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "대학원생, 사이버대학교 재학생"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "각 서류 파일명은 번호를 붙여 작성(예: 1_자기소개서)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "아래 이메일 2곳 모두에 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "서울 사랑의열매 담당자(jiwon.kim716@chest.or.kr)와 바로크레디트대부 담당자(barosf@barocredit.com) 2곳 모두에 제출"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "재학증명서(26-2학기 재학)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "성적증명서(26-1학기)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "재학증명서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "성적증명서"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "생활비성 장학금으로 사용처 제한이 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "차상위복지급여 수급자는 해당 증빙서류 1부를 제출합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "자기소개서 재학 학기란에는 2026년도 3월에 해당하는 학기를 기입해야 합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1o730b-1.docx",
+     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 공고문입니다."
+    },
+    {
+     "file": "form-1o730b-2.docx",
+     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 내는 개인정보 수집·이용·제공·조회 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1o730b-3.docx",
+     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 내는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1o730b-2.pdf",
+     "attach": null,
+     "hash": "77d30c126d37a1af",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 내용·자격·일정·제출 방법을 안내하는 홍보 포스터입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-archgbn0searchordersort0-0ba54fx": {
+   "name": "2026학년도 겨울학기 국가근로장학생 모집 및 신청 안내",
+   "hash": "0a319f3d3822d3d8",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "5b6113bf0688ad58",
+   "summary": "여러 사실을 한 줄에 묶었던 신청 방법·유의사항 줄을 원문 근거별로 나누고, 선발 배점(40점+20점+40점) 기준을 우선 선발 칸에 추가했습니다.",
+   "changes": [
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "학자금 지원구간 선발 순위(40점) + 직전학기 성적(20점) + 근로지별 자체 선발기준(40점)으로 심사"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "개인정보 수집 및 이용에 관한 동의 체크"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "계좌번호를 입력한 뒤 신청"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "개인정보 수집 및 이용 동의 체크, 계좌번호 입력 후 신청"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "배정 시간(140시간)을 초과해 제출한 근로 시간은 장학금을 지급하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로기간 내에는 반드시 재학생 신분을 유지해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학적변동이 발생하면 근무를 계속할 수 없으며, 그 시점부터 근무를 중단해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학적변동을 알리지 않고 계속 근무하거나 근무 자격이 없는 상태에서 받은 장학금은 환수될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "휴·복학 및 해외여행 등 출입국 사유가 발생하면 해당 부서에 즉시 알려야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "해외 출·입국 기간에는 출근부 입력이 불가합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "부정근로로 확인될 경우 지급된 장학금이 환수될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "배정 시간은 개인별 140시간이며, 140시간을 초과해 제출한 근로 시간은 장학금을 지급하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "근로기간 내에는 반드시 재학생 신분을 유지해야 하며, 학적변동 시 그 시점부터 근무를 중단해야 합니다. 알리지 않고 받은 장학금은 환수될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "휴·복학 및 해외여행 등 출입국 사유가 생기면 해당 부서에 즉시 알려야 하며, 해외 출·입국 기간에는 출근부 입력이 불가합니다. 부정근로로 확인되면 장학금이 환수될 수 있습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-1vkkj0-1.hwp",
+     "attach": null,
+     "hash": "873774ec33f80f34",
+     "role": "content",
+     "formStart": "",
+     "why": "근로장학생 신청기간·기본요건·신청절차·시급·선발기준·유의사항을 안내하는 공고문으로 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-524bnum5233cate0qidx5233": {
+   "name": "[발전기금] \"권옥술 융전 멘토링 프로그램\" 제3기 장학생 모집 안내(~12/21(월) 까지)",
+   "hash": "4eaf07892725d04c",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "be1f5ced3096c25f",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "form-fryif3-1.hwp",
+     "attach": "1. 권옥술 융전 멘토링 프로그램 장학생 선발 안내문.hwp",
+     "hash": "ac0aab98f51cc7c6",
+     "role": "content",
+     "formStart": "",
+     "why": "자격·금액·일정·제출서류·접수 방법이 담긴 선발 안내문으로 서식이 없습니다."
+    },
+    {
+     "file": "form-fryif3-2.hwp",
+     "attach": "2. 권옥술 융전 멘토링 프로그램 장학금 관리 기준.hwp",
+     "hash": "193e519f63ca18a6",
+     "role": "mixed",
+     "formStart": "[별지 제1호 서식]",
+     "why": "장학금 관리 기준(읽는 글) 뒤에 학생이 채우는 지원서·자기소개서·동의서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "form-fryif3-3.hwp",
+     "attach": "3. 지원서.hwp",
+     "hash": "35a01ca447e52782",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 장학생 지원서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-fryif3-5.hwp",
+     "attach": "5. 개인정보 및 민감정보의 수집이용제공에 관한 동의서.hwp",
+     "hash": "b140d46ae2aa9ab2",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 개인정보 및 민감정보 동의서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-15p6nvq": {
+   "name": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
+   "hash": "7485ac6df224c271",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "993ae2177e6482ce",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-eywordpaged1slug20262125": {
+   "name": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
+   "hash": "b373ad6df0217dce",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "ea023f0d0d8024e0",
+   "summary": "내용상 고친 것은 없고, 수업료 상한과 차액 지급에 관한 유의사항을 원문 근거에 맞춰 두 줄로 나눴습니다. 이 글은 선발 결과 안내이며 접수 마감일이 원문에 없어 deadline은 비워 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수업료의 12.5% 기준 내에서 수업료를 초과하지 않는 범위 내에서 지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수업료와 기수혜 장학금액의 차액이 수업료의 12.5%보다 작으면 차액만큼만 지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "수업료의 12.5% 기준 내에서 수업료를 초과하지 않는 범위 내에서 지급되며, 수업료와 기수혜 장학금액의 차액이 수업료의 12.5%보다 작으면 차액만큼만 지급됩니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-08"
+ "updatedAt": "2026-12-09"
 }
