@@ -761,7 +761,46 @@
      "why": "세미나 개최를 알리는 보도참고자료와 세미나 개요로, 학생이 채워 내는 서식이 없는 읽는 글입니다."
     }
    ]
+  },
+  "act-1ljw8cs": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-7d00aa1e396eada8",
+     "attach": null,
+     "hash": "7d00aa1e396eada8",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 기간·대상·활동 내용·혜택·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ]
+  },
+  "act-1athkkx": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-f561ee8b75c9ce8d",
+     "attach": null,
+     "hash": "f561ee8b75c9ce8d",
+     "role": "content",
+     "formStart": "",
+     "why": "특강 일정·장소·강연자·내용·신청 기간과 방법을 담은 안내 포스터입니다."
+    }
+   ]
+  },
+  "act-0vkythp": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-a632d3324defbaf2",
+     "attach": null,
+     "hash": "a632d3324defbaf2",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전의 수상 특전·지원 분야·지원 자격·문의처를 담은 홍보 포스터 그림입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-05"
+ "updatedAt": "2026-12-08"
 }

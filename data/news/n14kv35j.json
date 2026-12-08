@@ -1,7 +1,18 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "[재난안전관리본부] 2026년 하반기 소방훈련 실시 알림",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898502&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-07",
+   "kind": "생활",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-08",
+   "desc": "안녕하세요. 재난안전관리본부입니다. 화재 발생 시 초기 대응능력 향상과 안전한 캠퍼스 환경 조성을 위하여 아래와 같이 전 건물* 대상 소방대피훈련 을 실시하고자 합니다."
+  },
   {
    "title": "[천원의 아침밥] 2026년 천원의 아침밥 사업 조기 종료 안내",
    "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898484&qidx=4691&cate=10&allboard=false&nowpage=1",
@@ -417,16 +428,6 @@
    "foundAt": "2026-11-13",
    "thumb": "data/news/img/571f0b47181dd740.webp",
    "desc": "이야기할 곳이 필요하다면 마음나눔카페로 오세요. 바쁜 일상속에서 다과를 먹으며, 다양한 주제(수다, 게임 등)로 이야기를 나누는 시간이에요!"
-  },
-  {
-   "title": "[정보전산원](긴급) Google Chrome 업데이트 권고",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897768&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-13",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-13",
-   "desc": "ㅇGoogle Chrome에서 원격 코드 실행, 인증 우회를 유발할 수 있는 보안 취약점에 대해서 업데이트 권고 ㅇGoogle Chrome의 처리 과정에서 이미 해제된 메모리를 다시 사용하는…"
   }
  ]
 }

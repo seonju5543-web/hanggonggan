@@ -951,15 +951,11 @@
   ],
   "act-0vb1r3t": [
    {
-    "file": "act-0vb1r3t/1-form-1jsjn6-3_p5-7.pdf",
-    "name": "공고문 안 신청서 서식 (5, 7쪽)",
-    "pages": 2,
-    "bytes": 257596,
     "src": "form-1jsjn6-3.hwp",
     "srcBytes": 139776,
-    "srcPages": "5, 7",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-06",
+    "none": true,
+    "at": "2026-12-08",
+    "verdict": "wrong",
     "ai": "mixed|[서식1-1]"
    },
    {

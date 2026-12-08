@@ -1,6 +1,6 @@
 {
  "school": "영남대학교",
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-08",
  "items": [
   {
    "title": "2026-2학기 국가근로장학생 근로관련 유의사항 안내 [공휴일수업대체지정일 / 기말시험기간 / 방학기간 / 방학 중 근로제한시간 변경]",
@@ -351,28 +351,6 @@
    "school": "영남대학교",
    "campus": "",
    "foundAt": "2026-10-08"
-  },
-  {
-   "title": "2026년 김천시-한국전력기술 지역상생지원 장학금 및 취업준비금 신청 안내",
-   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=231977952&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "2026년 김천시한국전력기술 지역상생지원 장학금 및 취업준비금 지원 공고(재단).pdf",
-     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=231977952&attachNo=378789"
-    },
-    {
-     "name": "2026년 김천시한국전력기술 지역상생지원 장학금 및 취업준비금 신청서식.hwpx",
-     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=231977952&attachNo=378790"
-    },
-    {
-     "name": "【별표 2] 대항생 지역상생 장학금 경상북도 소재 대학 인정학과.hwpx",
-     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=231977952&attachNo=378791"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "영남대학교",
-   "campus": "",
-   "foundAt": "2026-10-07"
   }
  ]
 }

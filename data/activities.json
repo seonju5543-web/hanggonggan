@@ -1,6 +1,46 @@
 {
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "10분 안에 설득하는 IR 피칭 자료 작성법 특강",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179958",
+   "kind": "대외활동",
+   "field": "교육·캠프",
+   "deadline": "2026-12-08",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-04 ~ 2026-12-08"
+    },
+    {
+     "label": "대상",
+     "text": "교육에 관심 있는 충남 지역 예비창업자 및 초기창업자"
+    },
+    {
+     "label": "활동지역",
+     "text": "충남"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "한국기술교육대학교 앵커사업단",
+   "api": "kstartup",
+   "apiId": "179958",
+   "id": "api-kstartup-179958",
+   "eligibilityLines": [
+    "교육에 관심 있는 충남 지역 예비창업자 및 초기창업자"
+   ],
+   "noticeLines": [
+    "충남 지역 예비·초기 창업자의 투자유치 및 발표평가 준비를 지원하기 위한 「10분 안에 설득하는 IR 피칭 자료 작성법 특강」을 다음과 같이 안내하오니, 관심 있는 창업자의 많은 참여 바랍니다.",
+    "온라인 접수 : https://docs.google.com/forms/d/e/1FAIpQLSdfabn25ZAwv9GoRl1jExyOPbSR8brfIEUSCMWvx7DP84RAfg/viewform"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-12-08",
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
+  },
   {
    "title": "<2026년 제조공정 마스터 클래스> 프로그램 참여자 모집",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806",
@@ -39,8 +79,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-16",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2027년 상반기「IBK창공(創工) UNIST캠프」모집 공고",
@@ -90,8 +130,8 @@
    ],
    "documentsV": 1,
    "foundAt": "2026-11-18",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2027년 상반기 「IBK창공(創工) 서울대캠프」 모집 공고",
@@ -144,8 +184,8 @@
    ],
    "documentsV": 1,
    "foundAt": "2026-11-16",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "[부산대학교병원] 「2026년 의료·헬스케어 스타트업 인큐베이터 사업 」기술닥터 프로그램 모집 공고(재공고)",
@@ -182,8 +222,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-12-01",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026년 3차 포텐셜씨드(Potential Seed) 경작형 프로그램 참여기업 모집 공고",
@@ -226,8 +266,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-27",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026년도 스타트업 및 중소기업 성장전략 세미나 참가기업 모집",
@@ -266,8 +306,48 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-23",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
+  },
+  {
+   "title": "2026년 강북창업지원센터 12월 창업상담 프로그램 참가자 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179961",
+   "kind": "대외활동",
+   "deadline": "2026-12-16",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-04 ~ 2026-12-16"
+    },
+    {
+     "label": "대상",
+     "text": "창업에 관심 있는 일반인 및 예비창업자"
+    },
+    {
+     "label": "활동지역",
+     "text": "전국"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "강북창업지원센터",
+   "api": "kstartup",
+   "apiId": "179961",
+   "id": "api-kstartup-179961",
+   "eligibilityLines": [
+    "창업에 관심 있는 일반인 및 예비창업자"
+   ],
+   "noticeLines": [
+    "강북청년창업마루·강북창업지원센터에서 창업에 관심 있는 일반인 및 예비창업자를 대상으로 「선배에게 묻다」 1:1 창업상담 프로그램을 진행합니다.",
+    "정부지원사업 기초 준비, 글로벌 유통 커머스, F&B 창업 분야별 선배 창업가와의 맞춤형 상담을 통해 창업에 필요한 실질적인 노하우를 공유합니다. 창업에 관심 있는 분들의 많은 관심과 신청 바랍니다.",
+    "온라인 접수 : https://forms.gle/jePiuy1xMAdfTkFN6"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-12-08",
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026 AI 솔루션 세미나 - AI 트랜스포메이션 전략",
@@ -308,8 +388,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-12-03",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2027년 서울영커리언스 인턴십 참여기업 모집",
@@ -359,8 +439,8 @@
    ],
    "documentsV": 2,
    "foundAt": "2026-12-04",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2030 해외창업 아카데미",
@@ -406,8 +486,8 @@
    ],
    "documentsV": 2,
    "foundAt": "2026-12-04",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고",
@@ -448,8 +528,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-12-03",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참가자 모집 공고",
@@ -487,8 +567,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-28",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
@@ -528,8 +608,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-30",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026년 노동아카데미(무료교육) 모집",
@@ -568,170 +648,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-30",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
-  },
-  {
-   "title": "2026년 『창창 창업 멘토단 운영사업』 참여 창업가 모집(상시멘토링 모집) 공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978",
-   "kind": "대외활동",
-   "field": "멘토링",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-03-18 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
-    },
-    {
-     "label": "활동지역",
-     "text": "경남"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "(재)창원산업진흥원",
-   "api": "kstartup",
-   "apiId": "176978",
-   "id": "api-kstartup-176978",
-   "eligibilityLines": [
-    "창원 관내 예비 또는 7년 이내 일반·기술 창업자"
-   ],
-   "noticeLines": [
-    "혁신적인 기술창업 아이디어를 보유한 (예비)창업가를 대상으로 창업 전문 분야별 실시간 멘토-멘티 매칭을 통해 애로사항을 신속히 해결하고자 「2026년 창창 창업 멘토단 운영사업」 참여 창업가를 다음과 같이 모집 공고하오니, (예비)창업자 또는 창업기업의 많은 참여 바랍니다.",
-    "방문 접수 : 창원산업진흥원 창업인재양성팀 (경남 창원시 의창구 소계로 13 창원반계 LH아파트 101동 2층 창업지원센터)"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-11-30",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
-  },
-  {
-   "title": "2026년 소상공인 투자연계 지원사업 립스 프로그램 참여 소상공인 모집 공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176940",
-   "kind": "대외활동",
-   "deadline": "2026-12-31",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-03-27 ~ 2026-12-31"
-    },
-    {
-     "label": "대상",
-     "text": "소상공인"
-    },
-    {
-     "label": "활동지역",
-     "text": "전국"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "소상공인시장진흥공단",
-   "api": "kstartup",
-   "apiId": "176940",
-   "id": "api-kstartup-176940",
-   "eligibilityLines": [
-    "소상공인"
-   ],
-   "noticeLines": [
-    "민간투자와 연계하여 생활기반(비기술)의 창의적 아이템을 보유한 소상공인을 기업가로 성장 및 도약을 지원하는「'26년 립스(LIPS)프로그램」사업 참여 소상공인을 다음과 같이 모집합니다.",
-    "온라인 접수 : https://www.sbiz24.kr/#/pbanc/662"
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-12-07",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
-  },
-  {
-   "title": "(대학생)09:00-18:00 영유아 보육활동 보조 봉사",
-   "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3514744",
-   "kind": "대외활동",
-   "field": "봉사",
-   "deadline": "2026-12-07",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-09-07 ~ 2026-12-07"
-    },
-    {
-     "label": "활동기간",
-     "text": "2026-09-10 ~ 2026-12-09"
-    },
-    {
-     "label": "활동지역",
-     "text": "시립새빛어린이집"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "시립새빛어린이집",
-   "api": "vol1365",
-   "apiId": "3514744",
-   "id": "api-vol1365-3514744",
-   "detailsV": 7,
-   "eligibilityLines": [
-    "대학생"
-   ],
-   "noticeLines": [
-    "일시 : 평일, 09시~18시 사이에 가능한 시간대 협의 가능(오전/오후로 나눠서 진행)",
-    "모집내용 : 영유아 보육활동 보조",
-    "모집인원 : 대학생 3명",
-    "자원봉사자 혜택 : 봉사증 발급, 간식 제공",
-    "봉사장소 : 시립 새빛어린이집",
-    "*아이들을 좋아하시는 분들 환영합니다."
-   ],
-   "foundAt": "2026-12-02",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
-  },
-  {
-   "title": "과학체험관 대학생 자원봉사 활동(종일)-과학관의 크리스마스 운영 지원",
-   "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554139",
-   "kind": "대외활동",
-   "field": "봉사",
-   "deadline": "2026-12-07",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-12-01 ~ 2026-12-07"
-    },
-    {
-     "label": "활동기간",
-     "text": "2026-12-12 ~ 2026-12-12"
-    },
-    {
-     "label": "활동지역",
-     "text": "충청북도자연과학교육원 과학체험관"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "충청북도자연과학교육원",
-   "api": "vol1365",
-   "apiId": "3554139",
-   "id": "api-vol1365-3554139",
-   "detailsV": 7,
-   "noticeLines": [
-    "★ 대학생 자원봉사자 모집 ★",
-    "과학관의 크리스마스 운영 지원(만족도조사 및 사진인화)",
-    "과학체험관 방문 체험객의 체험활동에 대한 안전지도 및 안내",
-    "* 봉사신청은 7일~10일 전에 신청 바랍니다.(당일 신청 불가)"
-   ],
-   "foundAt": "2026-12-03",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "북부도서관, 독서문화행사(샌드아트 공연) 운영 지원(대학생)",
@@ -773,8 +691,8 @@
     "내용: 독서문화행사(샌드아트 공연) 운영 지원"
    ],
    "foundAt": "2026-12-04",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "12월(오후) 대전수학문화관 대학생 봉사활동 모집",
@@ -817,8 +735,8 @@
     "활동 내용"
    ],
    "foundAt": "2026-12-04",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "★ 2026 달서구자원봉사자대회 대학생 봉사자 모집 ★",
@@ -856,8 +774,8 @@
     "인 원 : 20대 대학생 50명(남녀무관)"
    ],
    "foundAt": "2026-12-04",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "푸른나눔 자원봉사 기본교육(대학생 및 성인)",
@@ -897,8 +815,8 @@
     "(구 홈플러스 신방점 옆 공구상가1층 남천안 농협 오른쪽 입구)"
    ],
    "foundAt": "2026-12-04",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "*12월 15일 키움 나들이 활동 지원(대학생 및 대학원생 (남자1분) 선생님 모십니다~) *",
@@ -941,8 +859,8 @@
     "내용: 롯데월드 내 놀이기구 체험"
    ],
    "foundAt": "2026-12-05",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026년 광진구치매안심센터 송년회 자원봉사자 모집(대학생 모집)",
@@ -986,8 +904,8 @@
     "점심 제공 유무 : 식사는 따로 제공하지 않습니다. 식사는 미리 하시고 오시기 바랍니다."
    ],
    "foundAt": "2026-12-05",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "(대학생 - 오전) 성인 대상 AI 강좌 보조 인력 모집",
@@ -1027,8 +945,8 @@
     "봉사 활동 후 바로 실적등록이 안 될 수도 있습니다. 기관에 봉사시간을 제출하시는 분은 3일 여유를 두고 신청바랍니다."
    ],
    "foundAt": "2026-12-05",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "[초록봉사단] 사랑의 연탄 나눔(고등학생, 대학생, 일반)",
@@ -1068,8 +986,8 @@
     "활동장소 : 부산진구 전포 1,2동"
    ],
    "foundAt": "2026-12-01",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "[꿈마루어린이도서관] 대학생 자원봉사자 모집 A(오전10시~)",
@@ -1112,8 +1030,8 @@
     "봉사시간: 10:00~14:00(2시간 선택)"
    ],
    "foundAt": "2026-12-05",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "[꿈마루어린이도서관] 대학생 자원봉사자 모집 B(오후1시~)",
@@ -1156,8 +1074,8 @@
     "봉사시간: 13:00~17:00(2시간 선택)"
    ],
    "foundAt": "2026-12-06",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "늘봄페스티벌 행사 운영 및 체험활동 지원(대학생만 가능)",
@@ -1197,8 +1115,8 @@
     "봉사모집인원 : 20명"
    ],
    "foundAt": "2026-12-06",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "(서울거여초) 겨울방학 대학생 멘토링 모집 안내",
@@ -1238,8 +1156,8 @@
     "겨울방학동안 초등학생 멘토링 진행해주실 선생님 모집합니다."
    ],
    "foundAt": "2026-12-07",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "태조산청소년수련관 '미래놀이터' 프로그램 운영 보조 대학생 봉사자 모집",
@@ -1282,8 +1200,100 @@
     "활동내용: 천안시태조산청소년수련관 '미래놀이터 디지털 체험의 날' 운영보조(체험부스 운영, 활동장 조성 및 정리 등)"
    ],
    "foundAt": "2026-12-07",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
+  },
+  {
+   "title": "서울아산병원 대학생 자원봉사자 모집(오후 : 월~목)",
+   "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559043",
+   "kind": "대외활동",
+   "field": "봉사",
+   "deadline": "2026-12-13",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-01 ~ 2026-12-13"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027-01-04 ~ 2027-01-07"
+    },
+    {
+     "label": "활동지역",
+     "text": "서울아산병원"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "서울아산병원사회복지팀",
+   "api": "vol1365",
+   "apiId": "3559043",
+   "id": "api-vol1365-3559043",
+   "detailsV": 7,
+   "eligibilityLines": [
+    "- 재학 또는 휴학 중인 대학생 및 대학원생",
+    "- 주 1회 4시간, 최소 4개월 이상 꾸준히 활동 가능한 분",
+    "- 서울아산병원 자원봉사자 규정을 준수할 수 있는 분"
+   ],
+   "noticeLines": [
+    "서울아산병원과 함께 따뜻한 나눔을 실천할 대학생 자원봉사자를 모집합니다.",
+    "봉사기간 및 시간",
+    "활동 시작 : 2027년 1월부터 (종료기한 없음)",
+    "활동 요일 : 월~목 오후 중 1일 (신청 요일에 고정 활동)",
+    "활동 시간 : 오후 12:00~16:00 (4시간)",
+    "활동 요일 변경 불가"
+   ],
+   "foundAt": "2026-12-08",
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
+  },
+  {
+   "title": "서울아산병원 대학생 자원봉사자 모집(금 오후)",
+   "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049",
+   "kind": "대외활동",
+   "field": "봉사",
+   "deadline": "2026-12-13",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-01 ~ 2026-12-13"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027-01-08 ~ 2027-01-08"
+    },
+    {
+     "label": "활동지역",
+     "text": "서울아산병원"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "서울아산병원사회복지팀",
+   "api": "vol1365",
+   "apiId": "3559049",
+   "id": "api-vol1365-3559049",
+   "detailsV": 7,
+   "eligibilityLines": [
+    "- 재학 또는 휴학 중인 대학생 및 대학원생",
+    "- 주 1회 4시간, 최소 4개월 이상 꾸준히 활동 가능한 분",
+    "- 서울아산병원 자원봉사자 규정을 준수할 수 있는 분"
+   ],
+   "noticeLines": [
+    "서울아산병원과 함께 따뜻한 나눔을 실천할 대학생 자원봉사자를 모집합니다.",
+    "봉사기간 및 시간",
+    "활동 시작 : 2027년 1월부터 (종료기한 없음)",
+    "활동 요일 : 금요일 오후 (신청 요일에 고정 활동)",
+    "활동 시간 : 오후 12:00~16:00 (4시간)",
+    "자격요건"
+   ],
+   "foundAt": "2026-12-08",
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타",
@@ -1306,8 +1316,8 @@
     "사회초년생이 알아야할 돈 관리 첫 걸음"
    ],
    "foundAt": "2026-11-17",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신청 안내",
@@ -1325,8 +1335,8 @@
    "id": "api-youthContent-10889",
    "detailsV": 7,
    "foundAt": "2026-11-17",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "(주)데이톤 - 프로젝트 기반 UXUI 디자인 실전 캠프 과정 7기",
@@ -1354,8 +1364,8 @@
     "이력서, 포트폴리오 컨설팅"
    ],
    "foundAt": "2026-11-14",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "게임아카데미 운영",
@@ -1390,8 +1400,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-06",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "청년 취업 아카데미",
@@ -1423,8 +1433,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-06",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026 서울형 청년인턴 직무캠프",
@@ -1460,8 +1470,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-10-20",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026 서울영커리언스 캠프",
@@ -1496,8 +1506,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-10-20",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026년 청년정책 종합상담 참여자 모집(기존 전라남도 22개 시·군 대상)",
@@ -1535,8 +1545,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-10-02",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "2026년 찬찬히 청년 사회생활(정서·심리)지원 캠퍼스 참여자 모집",
@@ -1577,8 +1587,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-10-02",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "k-뉴딜 아카데미",
@@ -1624,8 +1634,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-10-02",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "첨단산업 인재양성 부트캠프",
@@ -1669,8 +1679,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-10-02",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "청년정책 서포터즈",
@@ -1707,8 +1717,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-10-02",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "대학생 봉사활동 활성화",
@@ -1743,8 +1753,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-12",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "이전공공기관 취업아카데미 운영",
@@ -1778,8 +1788,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-11-23",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "문화예술 연수단원 지원사업",
@@ -1834,8 +1844,8 @@
     "https://arko.or.kr/board/view/4053?cid=1811182"
    ],
    "foundAt": "2026-12-01",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "청년도약 인재양성 부트캠프",
@@ -1875,8 +1885,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-12-01",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "글로벌 AI로봇 해커톤 개최 지원",
@@ -1906,8 +1916,8 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-12-01",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
   },
   {
    "title": "경기북부 청년 서포터즈 운영",
@@ -1942,8 +1952,668 @@
    ],
    "detailsV": 7,
    "foundAt": "2026-12-05",
-   "seenAt": "2026-12-07",
-   "excerptsAt": "2026-12-07"
+   "seenAt": "2026-12-08",
+   "excerptsAt": "2026-12-08"
+  },
+  {
+   "title": "2026년 대전청년챔프 7회차 봉사활동",
+   "url": "https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000274/articleView.do?commonMenuNo=180_191&searchSeq=17811",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대전청년포털",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-0enscnl"
+  },
+  {
+   "title": "2027년 제18기 사회리더 대학생 멘토링 \"멘토\" 모집 안내",
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21564",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf",
+     "url": "javascript:fileDown('HP.BRD.UPLOAD', '21564', '2'); return false;"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026년 12월 7일(월) ~ 12월 28일(월) 자정까지 (주말/공휴일 신청 가능) ㅇ 신청방법: 홈페이지 신청(모바일 웹페이지",
+   "deadline": "2026-12-28",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026년 12월 7일(월) ~ 12월 28일(월) 자정까지 (주말/공휴일 신청 가능)"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027년 4월 ~ 11월 (8개월 간, 월 1~2회 팀 단위 멘토링 활동 실시)"
+    },
+    {
+     "label": "대상",
+     "text": "다양한 성공경험과 전문지식을 겸비한 사회 각 분야 리더"
+    },
+    {
+     "label": "혜택",
+     "text": "소정의 활동비(1회당 최대 40만 원), 멘토링 공간(스터디룸) 제공 등"
+    }
+   ],
+   "eligibilityLines": [
+    "대학자체선발기준 및 선발 현황",
+    "서약서/사이버오리엔테이션",
+    "업무스케줄 관리",
+    "교육 이수보고서 관리",
+    "위치기반 동의 관리",
+    "출근부 입력방식 변경",
+    "근로중지 사전신고(해외여행 등)"
+   ],
+   "noticeLines": [
+    "ㅇ 신청기간: 2026년 12월 7일(월) ~ 12월 28일(월) 자정까지 (주말/공휴일 신청 가능)"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "WEST 재정지원금 조회",
+    "분할상환 약정신청",
+    "손해금(지연배상금)감면 분할상환약정 신청",
+    "중소기업 근로자 분할상환약정 신청",
+    "분할상환약정 조건 변경 신청",
+    "사회적배려계층 분할상환 유예 신청",
+    "신용도판단정보 회복 신청",
+    "사망·심신장애인 학자금대출 채무면제 신청",
+    "외부연계 신용회복지원사업(지자체제외) 신청",
+    "외부연계 신용회복지원사업(지자체제외) 신청현황",
+    "증명서발급",
+    "증명서발급 이력"
+   ],
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "한국장학재단 공지",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-0d0kpf7"
+  },
+  {
+   "title": "[실험 참가자 모집] AI 챗봇·검색엔진을 활용한 상품 비교 실험 참가자 모집 (약 1시간, 최대 14,000원)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=141741&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "피험자 모집 문건_박재현_IRB승인.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=141741&attachNo=118976"
+    }
+   ],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "• 만 19세 이상 성인",
+    "• AI 챗봇(예: ChatGPT)을 사용해 본 경험이 있는 분",
+    "• 검색엔진(예: 네이버, 구글)을 사용해 본 경험이 있는 분",
+    "• 한국어로 된 과제문과 설문을 읽고 응답할 수 있는 분"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1d24pxv"
+  },
+  {
+   "title": "서울대학교 법학전문대학원 공익법률센터 2027 공익·인권 모의 재판 경연대회 홍보",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142676&article.offset=0&articleLimit=10",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": "신청기간: 2026.12.1.(화) 10:00 ~ 12.24.(목) 17:00 다. 참가자격: 공고일 기준 국내외 대학생 대학원생(법학전문대학원",
+   "deadline": "2026-12-24",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.1.(화) 10:00 ~ 12.24.(목) 17:00"
+    },
+    {
+     "label": "대상",
+     "text": "공고일 기준 국내외 대학생 대학원생(법학전문대학원생)포함 3인 1팀"
+    },
+    {
+     "label": "혜택",
+     "text": "1위 법무부장관상 2위 한국형사 · 법무정책연구원장상"
+    }
+   ],
+   "eligibilityLines": [
+    "다. 참가자격: 공고일 기준 국내외 대학생 대학원생(법학전문대학원생)포함 3인 1팀",
+    "※ 휴학생 포함, 학부생· 대학원생 연합팀 구성 가능"
+   ],
+   "noticeLines": [
+    "나. 신청기간: 2026.12.1.(화) 10:00 ~ 12.24.(목) 17:00",
+    "예선 결과 발표 : 2027.2.5.(금) 17:00"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1poh7c1"
+  },
+  {
+   "title": "2027학년도 유치원특수학급 대학생 교육봉사자 모집 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278624&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "2027학년도 1학기 특수학급 대학생 교육봉사자 모집 공고(영동초병설유).hwp",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=download&articleNo=278624&attachNo=228125"
+    }
+   ],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1w2jfae"
+  },
+  {
+   "title": "제30회 보령머드축제 공식 포스터 디자인 공모전 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278623&article.offset=0&articleLimit=10",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "디자인·미술",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1wwi8db",
+   "noticeLines": [
+    "결과발표 2026.12.23.(수) 홈페이지 공지 및 개별 통보",
+    "접수기간 : 2026.11.18.(수)-12.18.(금)18시까지"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)"
+  },
+  {
+   "title": "2027 충청 유니버시아드대회 대학생 서포터즈 제4기「2027유니크루」모집 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278622&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1wmimoc"
+  },
+  {
+   "title": "국립세계문자박물관 모우먼트 기자단 2기 모집 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278563&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-0lokk4q",
+   "noticeLines": [
+    "모집기간 : 2026년 12월 4일(금) ~27일(일)"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)"
+  },
+  {
+   "title": "우리 동네 무명(無名) 공간」 명칭 아이디어 공모",
+   "url": "https://kangwon.ac.kr/ko/bbs/719/detail.do?pstSn=4289&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "「우리 동네 무명(無名) 공간」 명칭 공모 공고.hwpx",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261207040507978.hwpx&path=/bbs/345&fn=%E3%80%8C%EC%9A%B0%EB%A6%AC%20%EB%8F%99%EB%84%A4%20%EB%AC%B4%EB%AA%85(%E7%84%A1%E5%90%8D)%20%EA%B3%B5%EA%B0%84%E3%80%8D%20%EB%AA%85%EC%B9%AD%20%EA%B3%B5%EB%AA%A8%20%EA%B3%B5%EA%B3%A0.hwpx"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "기획·아이디어",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1gdmswv",
+   "noticeLines": [
+    "❍ 결과발표 : 2026. 12월 중 ※ 군 홈페이지 게시 및 수상자 개별 통보"
+   ],
+   "noticeFrom": "공고문 첨부",
+   "documents": [
+    "[붙임1]제안서 1부",
+    "[붙임2]개인정보 수집 및 이용 동의서 1부"
+   ],
+   "documentsFrom": "공고문 첨부",
+   "eligibilityLines": [
+    "❍ 공모자격 : 가평군민을 포함한 대한민국 국민 누구나"
+   ],
+   "eligibilityFrom": "공고문 첨부",
+   "docsV": 7
+  },
+  {
+   "title": "[외부] 2027 충청 유니버시아드대회 대학생 서포터즈 제4기 「2027유니크루」 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53807&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "모집기간 : 2026. 12. 4.( 금 ) ~ 2026. 12. 19.( 토 ) ㅇ 모집대상 : 50 명 ( 스포츠 및 국제스포츠대회에 관심",
+   "deadline": "2026-12-19",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 4.( 금 ) ~ 2026. 12. 19.( 토 )"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027 년 1 월 ~ 2027 년 8 월"
+    },
+    {
+     "label": "대상",
+     "text": "50 명 ( 스포츠 및 국제스포츠대회에 관심 있는 전국 대학교 재 · 휴학생 및 외국인 유학생 )"
+    },
+    {
+     "label": "혜택",
+     "text": "공식 기념품 제공 , 콘텐츠 제작비 지급 등"
+    }
+   ],
+   "eligibilityLines": [
+    "ㅇ 모집대상 : 50 명 ( 스포츠 및 국제스포츠대회에 관심 있는 전국 대학교 재 · 휴학생 및 외국인 유학생 )",
+    "ㅇ 활동혜택 : 공식 기념품 제공 , 콘텐츠 제작비 지급 등",
+    "ㅇ 합격자 발표 : 2026. 12. 29.( 화 ) ※ 공식 sns 공지 및 개별 연락",
+    "※ 자세한 사항은 공식 홈페이지 고시 · 공고 참고 (2027 충청 유니버시아드대회 제 4 기 「 2027 유니크루 」 모집 공고 )"
+   ],
+   "noticeLines": [
+    "ㅇ 모집기간 : 2026. 12. 4.( 금 ) ~ 2026. 12. 19.( 토 )"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-10c8shz"
+  },
+  {
+   "title": "[외부] [가평군] 우리 동네 무명(無名) 공간 명칭 아이디어 공모",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53805&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "Attachment [본문] 우리 동네 무명(無名) 공간 명칭 아이디어 공모 홍보 협조 요청(수정).pdf",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35741&ano=53805"
+    },
+    {
+     "name": "Attachment 「우리 동네 무명(無名) 공간」 명칭 공모 공고.hwpx",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35742&ano=53805"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "기획·아이디어",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1nuxav1",
+   "noticeLines": [
+    "❍ 결과발표 : 2026. 12월 중 ※ 군 홈페이지 게시 및 수상자 개별 통보"
+   ],
+   "noticeFrom": "공고문 첨부",
+   "documents": [
+    "[붙임1]제안서 1부",
+    "[붙임2]개인정보 수집 및 이용 동의서 1부"
+   ],
+   "documentsFrom": "공고문 첨부",
+   "eligibilityLines": [
+    "❍ 공모자격 : 가평군민을 포함한 대한민국 국민 누구나"
+   ],
+   "eligibilityFrom": "공고문 첨부",
+   "docsV": 7
+  },
+  {
+   "title": "[외부] 국립세계문자박물관 모우먼트 기자단 2기 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53804&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-1lj6qmq",
+   "noticeLines": [
+    "모집기간 : 2026년 12월 4일(금) ~27일(일)"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집대상 : SNS 활용 및 콘텐츠 제작 경험이 있는"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[외부] 제30회 보령머드축제 공식 포스터디자인 공모전",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53803&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "디자인·미술",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-08",
+   "id": "act-0bgbk8r",
+   "noticeLines": [
+    "결과발표 2026.12.23.(수)홈페이지 공지 및 개별 통보",
+    "접수기간 : 2026.11.18.(수)-12.18.(금)18시 까지"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "documents": [
+    "참가신청서/개인정보 수집",
+    "이용 동의서"
+   ],
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "공모자격 : 대한민국 국민 누구나(개인/팀)",
+    "결과발표 2026.12.23.(수)홈페이지 공지 및 개별 통보"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[일반] [교수학습센터] 2026-2 학습법 특강 \"바이브 코딩부터 AI 에이전트까지: 대학생을 위한 실전 AI 치트키\"",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53801&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-1athkkx"
+  },
+  {
+   "title": "[학생지원팀] 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집(12.3.(목) ~ 28.(월) 14시까지)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278562&article.offset=0&articleLimit=10&srCategoryId=22",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "신청기간 : 2026.12.3.(목) ~ 2026.12.28.(월) 14:00까지 [학생지원팀] 2027년도 서부공감 위피스쿨 18기 대학생 멘",
+   "deadline": "2026-12-28",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.3.(목) ~ 2026.12.28.(월) 14:00까지"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027.02.~12.(11개월)"
+    },
+    {
+     "label": "대상",
+     "text": "전국 4년제 대학교 재(휴)학생 및 대학원생"
+    },
+    {
+     "label": "혜택",
+     "text": "수료장학금, 활동 기념품, 교육지원금, 문화체험활동비, 교재비, 팀교류비 지원 등"
+    },
+    {
+     "label": "모집인원",
+     "text": "000명"
+    }
+   ],
+   "eligibilityLines": [
+    "모집대상 : 전국 4년제 대학교 재(휴)학생 및 대학원생",
+    "※ 취약계층 대학생 우대(기초생활수급자, 차상위, 저소득)",
+    "※ 27년 졸업 예정자 불가, 공식 활동 기간 내 대학(원)생 학적유지 필수",
+    "(본 멘토링은 교육봉사로 인정되지 않는 대외활동입니다)",
+    "활동혜택 : 수료장학금, 활동 기념품, 교육지원금, 문화체험활동비, 교재비, 팀교류비 지원 등"
+   ],
+   "noticeLines": [
+    "신청방법 : 온라인 지원서 작성 및 접수( http://www.withedumentor.or.kr/www.withedumentor.or.kr )",
+    "신청기간 : 2026.12.3.(목) ~ 2026.12.28.(월) 14:00까지"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-1ljw8cs"
+  },
+  {
+   "title": "(홍보) 2026년 KRA아동돌봄 지원사업(겨울방학) 참여 대학생 모집 안내(마감)",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=897685&qidx=5233&cate=0&allboard=true&nowpage=2",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    },
+    {
+     "name": "[붙임]1. 2026년 대학생 봉사자 연계 지역돌봄 지원사업(KRA지역돌봄-겨울방학).hwpx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=7DACF6EDD2EA45BC9809D302A9E04F4B_.hwpx&ogrfname=%5B%EB%B6%99%EC%9E%84%5D1.+2026%EB%85%84+%EB%8C%80%ED%95%99%EC%83%9D+%EB%B4%89%EC%82%AC%EC%9E%90+%EC%97%B0%EA%B3%84+%EC%A7%80%EC%97%AD%EB%8F%8C%EB%B4%84+%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85%28KRA%EC%A7%80%EC%97%AD%EB%8F%8C%EB%B4%84-%EA%B2%A8%EC%9A%B8%EB%B0%A9%ED%95%99%29.hwpx"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-0qay41v"
+  },
+  {
+   "title": "[삼성드림클래스] 2027년 대학생멘토 선발 공고",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275814/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-21",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.21"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-0lpdt7n"
+  },
+  {
+   "title": "[종로복지재단] 2026 종로구 사회복지·돌봄 종사자 힐링 Day 자원봉사자 모집",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275813/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-19ranoc",
+   "eligibilityLines": [
+    "모집대상 : 성인 자원봉사자 10명"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[국립부경대학교] 제8회 인공지능과 미래융합기술 워크숍",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275810/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-0avj2vb"
+  },
+  {
+   "title": "[하나금융그룹] 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275804/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-28",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.28"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-0rip4nc",
+   "noticeLines": [
+    "모집 기간 : 2026년 12월 3일(목) ~2026년 12월 28일(월) 14시까지",
+    "신청방법 : 온라인 신청:https://www,withedumentor.or.kr/",
+    "•서류심사결과발표ㅣ2027년1월6일(수)"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집 대상 : 전국 4년제 이상 대학 재학생,휴학생및대학원생000명",
+    "※2027년 졸업 예정자 불가, 공식 활동 기간(27년2월~12월) 내 대학(원)생 학적 유지 필수",
+    "※취약계층 대학생 우대(기초생활수급자/차상위/기타 저소득)"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "[병무청] 제5기 공정병역 국민모니터단 모집",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/275802/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-21",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.21"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-07",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-07",
+   "paidGate": "2026-12-07",
+   "id": "act-102hxvy",
+   "noticeLines": [
+    "모집기간 : 2026년 12월 1일(화) ~12월 21일(월)까지"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집대상 : 19세 이상(단,병역면탈이나 병역을 기피한 사실이 있는 사람 제외)"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
   },
   {
    "title": "고신역사기념관 방문 소감문 · 영상 공모전 신청 안내",
@@ -1984,10 +2654,6 @@
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142644&article.offset=0&articleLimit=10",
    "kind": "대외활동",
    "attachments": [
-    {
-     "name": "부속기관",
-     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
-    },
     {
      "name": "가치확산서포터즈(근로학생)_지원서(양식).docx",
      "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142644&attachNo=119729"
@@ -2174,36 +2840,7 @@
    "title": "[일반] [강북청년창업마루] 2026년 강북창업지원센터 12월 창업상담 프로그램 참가자 모집(~12/16)",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53797&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "부설연구기관",
-     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
-    {
-     "name": "광운미디어",
-     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": "모집 기간 2026년 12월 4일(금) ~ 12월 16일(수) 📌 교육(상담) 일정 및 장소 2026년 12월 18일(금) 18:00 ~ 20",
    "deadline": "2026-12-16",
    "excerpts": [
@@ -2231,36 +2868,8 @@
    "kind": "대외활동",
    "attachments": [
     {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "부설연구기관",
-     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
-    {
      "name": "Attachment ABAP특강_참가_지원서_양식 (1).hwp",
      "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35725&ano=53796"
-    },
-    {
-     "name": "광운미디어",
-     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
     }
    ],
    "deadlineHint": null,
@@ -2418,12 +3027,7 @@
    "title": "[모집] 바이노럴 사운드 실험 참여자 모집",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=137103&article.offset=0&articleLimit=10",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부속기관",
-     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": null,
    "eligibilityLines": [
     "- 만 19세 이상 45세 미만 성인 남녀",
@@ -7047,240 +7651,6 @@
    "id": "act-1h5rgw8",
    "deadline": "2026-11-20",
    "deadlineFrom": "원문 기간 · 모집기간 및 서류 접수 방법 ▶ 지원서접수 : ~11.20.(금) 08:59까지 ▶ 인하대학교 현장실습지원시스템 https://internshi"
-  },
-  {
-   "title": "[봉사] [(사)코드클럽한국위원회] 현대오토에버 스마트 모빌리티 공학 체험캠프 대학생 교육기부자 모집",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53706&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "봉사",
-   "excerptsAt": "2026-11-18",
-   "school": "광운대학교",
-   "campus": "",
-   "foundAt": "2026-11-18",
-   "id": "act-1xulynl",
-   "eligibilityLines": [
-    "대학생 교육기부자 4명(사범대/",
-    "·A·로봇·자율주행 주제 창의교육 프로그램 기획 및 운영(4차시)",
-    "교대/공학 계열 우대,개별 모집)",
-    "·SW 전문강사 주도 코딩교육 수업 운영 보조(12차시)",
-    "캠프 운영 정보"
-   ],
-   "eligibilityFrom": "공고문 첨부(OCR)",
-   "docsV": 7,
-   "attachV": 1
-  },
-  {
-   "title": "K유학생 취업역량 강화를 위한 「26 동계 통번역에디터 한베 취업캠프」 참여자 모집",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171720&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": "모집기간: 2026.11.23.(월) ~ 2026.12.22.(화) 마. 강의기간: 2027.01.04.(월) ~ 2027.01.20.(수) (",
-   "deadline": "2026-12-22",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026.11.23.(월) ~ 2026.12.22.(화)"
-    },
-    {
-     "label": "대상",
-     "text": "충북대학교 베트남 유학생(TOPIK 4~5급 수준)"
-    },
-    {
-     "label": "혜택",
-     "text": "외국인 유학생을 위한 기업체 인턴십 및 기업면접(취업) 추천, 통번역에디터 수료증 발급, 씨앗(CIEAT) 마일리지 제공"
-    },
-    {
-     "label": "모집인원",
-     "text": "20명 내외(선착순 및 고학년 순)"
-    }
-   ],
-   "eligibilityLines": [
-    "나. 모집대상: 충북대학교 베트남 유학생(TOPIK 4~5급 수준)"
-   ],
-   "noticeLines": [
-    "라. 모집기간: 2026.11.23.(월) ~ 2026.12.22.(화)"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-18",
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-11-18",
-   "id": "act-197ek89",
-   "attachV": 1
-  },
-  {
-   "title": "지역인재양성을 위한 「26 동계 통번역에디터 영어 취업캠프」 참여자 모집",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171719&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": "모집기간: 2026.11.23.(월) ~ 2026.12.22.(화) 마. 강의기간: 2027.01.04.(월) ~ 2027.01.20.(수) (",
-   "deadline": "2026-12-22",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026.11.23.(월) ~ 2026.12.22.(화)"
-    },
-    {
-     "label": "대상",
-     "text": "충북대학교 재학생 및 휴학생"
-    },
-    {
-     "label": "혜택",
-     "text": "통번역에디터 수료증 발급, 식약처/대웅제약(인턴십) 및 기업면접(취업) 추천, 씨앗(CIEAT) 마일리지 제공"
-    },
-    {
-     "label": "모집인원",
-     "text": "20명 내외(선착순 및 고학년 순)"
-    }
-   ],
-   "eligibilityLines": [
-    "나. 모집대상: 충북대학교 재학생 및 휴학생"
-   ],
-   "noticeLines": [
-    "라. 모집기간: 2026.11.23.(월) ~ 2026.12.22.(화)"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-18",
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-11-18",
-   "id": "act-0022s7x",
-   "attachV": 1
-  },
-  {
-   "title": "[대학혁신과공유센터] 제26회 융합기초프로젝트 참가자 모집(~12.23 수까지)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142082&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "26회_융합기초프로젝트_팀_신청서.hwp",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142082&attachNo=119250"
-    }
-   ],
-   "deadlineHint": "마감: ~12월 23일(수) 23시 59분까지 - 주의사항: 12월 21일(월) ~ 12월 29일(화) 사이 지원서 관련 내용 확인을 위한 추가",
-   "excerpts": [
-    {
-     "label": "대상",
-     "text": "성균관대 학부생(휴학생, 추가학기생 가능)"
-    },
-    {
-     "label": "모집인원",
-     "text": "최대 48명"
-    }
-   ],
-   "eligibilityLines": [
-    "- 신청자격: 성균관대 학부생(휴학생, 추가학기생 가능)",
-    "개인신청: 개인이 온라인 신청 링크에서 신청, 운영진에서 팀매칭",
-    "*조건: 4개 학과 이상, 3개 학년 이상, 최대 6명으로 팀을 구성해야 함)",
-    "- 지원마감: ~12월 23일(수) 23시 59분까지",
-    "- 선발자 발표: 2026년 12월 29일(화) 오후 5시, 홈페이지 참조 및 선발자 개인별 SMS 발송",
-    "- [가장 중요] 지원동기, 참여 의지, 방학 중 스케줄을 1순위로 심사하여 선발",
-    "- 팀 구성 시 캠퍼스, 전공, 학년, 관심분야 등을 고려하여 선발(선착순 X)"
-   ],
-   "noticeLines": [
-    "- 신청방법: 온라인 신청(https://forms.gle/8KK5GpLBSNx5VaPr9)"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "excerptsAt": "2026-11-18",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-11-18",
-   "id": "act-1pk75lo",
-   "deadline": "2026-12-23",
-   "deadlineFrom": "원문 기간 · - 지원마감: ~12월 23일(수) 23시 59분까지",
-   "attachV": 1
-  },
-  {
-   "title": "접수전 SNS 콘텐츠 제작 및 홍보 역량 강화 교육 프로그램 참여자 모집",
-   "url": "https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.ulsan?bbsId=BBS_0000000000000309&mId=008001002000000000&dataId=61243",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": "모집기한 : 2026. 11. 24.(화) 18:00까지 ✅모집대상 : 울산 청년 누구나(만 19~39세) ✅모집인원 : 50명 ✅신청방법 :",
-   "deadline": "2026-11-24",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-17 ~ 2026-11-24"
-    },
-    {
-     "label": "일시",
-     "text": "2026. 11. 25.(수) 19:00~21:00"
-    },
-    {
-     "label": "대상",
-     "text": "울산 청년 누구나(만 19~39세)"
-    },
-    {
-     "label": "모집인원",
-     "text": "50명"
-    }
-   ],
-   "eligibilityLines": [
-    "ㅇ 모집대상 : 울산 청년 누구나(만 19~39세)"
-   ],
-   "detailsV": 7,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-17",
-   "school": "",
-   "campus": "",
-   "host": "울산청년정책플랫폼 U-PAGE",
-   "foundAt": "2026-11-17",
-   "id": "act-10s0rmh",
-   "documentsV": 1
-  },
-  {
-   "title": "2026 힐링충남 관광 정책 아이디어 공모전 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=277853&article.offset=0&articleLimit=10",
-   "kind": "공모전",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "field": "기획·아이디어",
-   "excerptsAt": "2026-11-17",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-17",
-   "id": "act-0kpx2qp",
-   "documentsV": 2,
-   "attachV": 1
-  },
-  {
-   "title": "[교내봉사] 동국인이 함께하는 지역사랑 봉사활동 자원봉사자 모집 (김장, 연탄, 급식)",
-   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/521208",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": "신청기한 : 2026.11.17.(화) ~ 선착순 마감 7. 신청방법 : https://forms.gle/Vn4niSnZtFjhFtKX9 8.",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026.11.17.(화) ~ 선착순 마감"
-    }
-   ],
-   "noticeLines": [
-    "신청기한 : 2026.11.17.(화) ~ 선착순 마감",
-    "신청방법 : https://forms.gle/Vn4niSnZtFjhFtKX9"
-   ],
-   "detailsV": 7,
-   "field": "봉사",
-   "excerptsAt": "2026-11-17",
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "foundAt": "2026-11-17",
-   "id": "act-0427n7y",
-   "documentsV": 2,
-   "attachV": 1
   }
  ],
  "fields": {

@@ -1,7 +1,19 @@
 {
  "school": "중앙대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-08",
  "items": [
+  {
+   "title": "서울캠퍼스 교내 헌혈버스 추가 운영 안내(12/8 화)",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30399&pageNo=1",
+   "postId": "30399",
+   "postedAt": "2026-12-07",
+   "kind": "생활",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/550f3b8a263cd007.webp"
+  },
   {
    "title": "[최대 120만 원 상금 및 전원 기념품 지급] 한겨레신문 전국 배드민턴대회(12/19 ~ 12/20)",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30395&pageNo=1",
@@ -440,18 +452,6 @@
    "foundAt": "2026-11-11",
    "thumb": "data/news/img/92d13ac42acb6304.webp",
    "desc": "- 장소 : 오프라인 ▶ 207관 234호 - 장소 : 온 라 인 ▶ ZOOM 회의로 참여 가능"
-  },
-  {
-   "title": "[학사팀] 2026학년도 융복합전공 만족도조사",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30327&pageNo=1",
-   "postId": "30327",
-   "postedAt": "2026-11-10",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/49791779e6951dbd.webp",
-   "desc": "※성실 답변자(200명)에게 커피쿠폰 지급 -설문 기간: 26. 11. 16.(월) 10:00 ~ 26. 12. 2.(수) 12:30 -참여 대상: 학부 재/휴학생 -참여 방법: QR코드 및 포탈 접속 후 팝업창을…"
   }
  ]
 }

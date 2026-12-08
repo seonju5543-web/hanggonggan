@@ -486,7 +486,7 @@ const KOSAF_CORE = ['특정자격', '성적기준'];   // 그중 「누가·성�
    떨어져 나온 자모가 섞여 있어(실측 7곳), 그걸 지우면 `LG스플레이` 처럼 **다르게 틀린**
    글자가 된다. 지우는 것도 지어내는 것과 같다(원칙 8-1). */
 const kosafClean = (t) => String(t || '').replace(/(^|\s)[○ㅇ●◦※]+/g, '$1').replace(/\s+/g, ' ').trim();
-const KOSAF_NOISE = /제한없음|^(?:기관\s?확인\s?필요|해당\s?없음)[요음]*$/;   // 아무것도 말하지 않는 줄 — kosafAsScholarships · verify/eligibility-coverage.mjs 가 같이 쓴다(한 줄로 둘 것 · 도구가 글자로 읽는다)
+const KOSAF_NOISE = /제한없음|^(?:[^:：]{1,20}[:：]\s*)?(?:기관\s?확인\s?필요|해당\s?없음)[요음]*$/;   // 아무것도 말하지 않는 줄(이름표가 붙은 「성적 장학생 : 기관확인필요」 도 · 2026-12-07) — kosafAsScholarships · verify/eligibility-coverage.mjs 가 같이 쓴다(한 줄로 둘 것 · 도구가 글자로 읽는다)
 /* 한 칸에 여러 항목이 `○` 로 붙어 있다 — 재단이 쓴 대로 줄만 나눈다(`※ 자세한 사항은 …` 꼬리도 따로 한 줄이 된다).
    🔴 이 한 줄을 kosafAsScholarships·verify/eligibility-coverage.mjs·what-shows 가 같이 쓴다 (2026-11-11 · 6차) — 집계 도구가 따로 쪼갰더니(`○` 와 줄바꿈만)
    `※` 꼬리가 앞 줄에 붙어 **앱에 없는 줄**을 '못 읽는 줄'로 세고 있었다(`외국대학/사이버대학/대학원 학생 자세한 사항은 …`). 한 줄로 둘 것 · 도구가 글자로 읽는다 */
