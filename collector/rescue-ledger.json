@@ -1331,7 +1331,7 @@
   "attGap": 0
  },
  "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323736&menuno=200318": {
-  "tries": 1,
+  "tries": 2,
   "at": "2026-12-09",
   "minBody": 100,
   "name": "공통 제 18기 OK배정장학생 모집 안내",

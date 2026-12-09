@@ -143,24 +143,24 @@
   "tries": 2
  },
  "https://www.sungshin.ac.kr/bbs/main_kor/3181/162263/artclView.do": {
-  "at": "2026-12-02",
-  "tries": 1
+  "at": "2026-12-09",
+  "tries": 2
  },
  "https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do": {
-  "at": "2026-12-02",
-  "tries": 1
+  "at": "2026-12-09",
+  "tries": 2
  },
  "https://youth.gyeongnam.go.kr/youth/board.es?mid=a10501020000&bid=0006&list_no=7002&act=view": {
-  "at": "2026-12-02",
-  "tries": 1
+  "at": "2026-12-09",
+  "tries": 2
  },
  "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=213": {
-  "at": "2026-12-02",
-  "tries": 1
+  "at": "2026-12-09",
+  "tries": 2
  },
  "https://www.sungshin.ac.kr/bbs/main_kor/3181/162267/artclView.do": {
-  "at": "2026-12-02",
-  "tries": 1
+  "at": "2026-12-09",
+  "tries": 2
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275054/artclView.do": {
   "at": "2026-12-03",
