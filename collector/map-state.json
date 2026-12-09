@@ -112,9 +112,9 @@
    "v": 2
   },
   "숭실대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
-    "cafe": 51,
+    "cafe": 53,
     "food": 80,
     "bar": 49
    },
@@ -122,17 +122,17 @@
    "v": 2
   },
   "세종대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
-    "cafe": 76,
+    "cafe": 80,
     "food": 80,
-    "bar": 65
+    "bar": 80
    },
-   "zones": 3,
+   "zones": 4,
    "v": 2
   },
   "이화여자대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -142,27 +142,27 @@
    "v": 2
   },
   "인하대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
     "cafe": 31,
-    "food": 50,
-    "bar": 27
+    "food": 52,
+    "bar": 28
    },
    "zones": 2,
    "v": 2
   },
   "부산대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
-    "cafe": 35,
+    "cafe": 36,
     "food": 59,
-    "bar": 27
+    "bar": 26
    },
    "zones": 3,
    "v": 2
   },
   "한국항공대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
     "cafe": 12,
     "food": 23,
@@ -212,13 +212,13 @@
    "v": 2
   },
   "가톨릭대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
-    "cafe": 26,
-    "food": 47,
-    "bar": 23
+    "cafe": 75,
+    "food": 80,
+    "bar": 66
    },
-   "zones": 2,
+   "zones": 4,
    "v": 2
   },
   "한국방송통신대학교": {
@@ -422,7 +422,7 @@
    "v": 2
   },
   "성균관대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -432,21 +432,21 @@
    "v": 2
   },
   "한양대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
-    "cafe": 78,
+    "cafe": 69,
     "food": 80,
-    "bar": 57
+    "bar": 49
    },
    "zones": 4,
    "v": 2
   },
   "중앙대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-10",
    "counts": {
-    "cafe": 80,
+    "cafe": 79,
     "food": 80,
-    "bar": 55
+    "bar": 57
    },
    "zones": 5,
    "v": 2
