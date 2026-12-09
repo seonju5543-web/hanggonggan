@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -59,18 +59,6 @@
     "at": "2026-11-17"
    }
   ],
-  "act-1swq1aj": [
-   {
-    "file": "act-1swq1aj/1-Attachment_붙임_2._참가신청서1.pdf",
-    "name": "Attachment 붙임 2. 참가신청서1.hwpx",
-    "pages": 3,
-    "bytes": 172669,
-    "srcBytes": 56839,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-20"
-   }
-  ],
   "auto-amepagescholarshipnotice-0ywblu5": [
    {
     "file": "auto-amepagescholarshipnotice-0ywblu5/1-_붙임2_27년도_제출서류양식.pdf",
@@ -113,18 +101,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-21"
-   }
-  ],
-  "auto-tegory1moddocumentuid432": [
-   {
-    "file": "auto-tegory1moddocumentuid432/1-선발자-제출서류서약서-및-수혜-후기-보고서.pdf",
-    "name": "선발자-제출서류서약서-및-수혜-후기-보고서.hwp",
-    "pages": 4,
-    "bytes": 107422,
-    "srcBytes": 98816,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-24"
    }
   ],
   "auto-tegory1moddocumentuid431": [
@@ -580,14 +556,77 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-08"
    }
+  ],
+  "auto-533bnum5233cate0qidx5233": [
+   {
+    "file": "auto-533bnum5233cate0qidx5233/1-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
+    "name": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+    "pages": 2,
+    "bytes": 190758,
+    "srcBytes": 52481,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-09"
+   },
+   {
+    "file": "auto-533bnum5233cate0qidx5233/2-3._2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
+    "name": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+    "pages": 1,
+    "bytes": 89229,
+    "srcBytes": 47701,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-09"
+   }
+  ],
+  "auto-524bnum5233cate0qidx5233": [
+   {
+    "file": "auto-524bnum5233cate0qidx5233/1-3._지원서.pdf",
+    "name": "3. 지원서.hwp",
+    "pages": 2,
+    "bytes": 105376,
+    "srcBytes": 58880,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-09"
+   },
+   {
+    "file": "auto-524bnum5233cate0qidx5233/2-4._자기소개서.pdf",
+    "name": "4. 자기소개서.hwp",
+    "pages": 2,
+    "bytes": 22260,
+    "srcBytes": 22528,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-09"
+   },
+   {
+    "file": "auto-524bnum5233cate0qidx5233/3-5._개인정보_및_민감정보의_수집이용제공에_관한_동의서.pdf",
+    "name": "5. 개인정보 및 민감정보의 수집이용제공에 관한 동의서.hwp",
+    "pages": 1,
+    "bytes": 124796,
+    "srcBytes": 75776,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-09"
+   }
+  ],
+  "act-0f7lh21": [
+   {
+    "file": "act-0f7lh21/1-_첨부_2_2027년_종로청년창업센터_입주경진대회_개인정보_수집_이용_제공_동의서.pdf",
+    "name": "[첨부 2] 2027년 종로청년창업센터 입주경진대회 개인정보 수집·이용·제공 동의서.hwp",
+    "pages": 3,
+    "bytes": 138674,
+    "srcBytes": 17408,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-09"
+   }
   ]
  },
  "roles": {
   "auto-amepagescholarshipnotice-0ywblu5": {
    "[붙임2] 27년도_제출서류양식.hwp": "form"
-  },
-  "auto-tegory1moddocumentuid432": {
-   "선발자-제출서류서약서-및-수혜-후기-보고서.hwp": "form"
   },
   "auto-amepagescholarshipnotice-0k6yc5n": {
    "3-(서식) 포토에세이.docx": "form",
