@@ -1654,10 +1654,10 @@
    "noRobots": true
   },
   "api-vol1365-3561177": {
-   "at": "2026-12-09",
+   "at": "2026-12-10",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 2,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 3,
    "v": 2
   },
   "act-0lokk4q": {
@@ -1693,17 +1693,17 @@
    "noRobots": true
   },
   "api-vol1365-3561453": {
-   "at": "2026-12-09",
+   "at": "2026-12-10",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 2,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 3,
    "v": 2
   },
   "api-vol1365-3556635": {
-   "at": "2026-12-09",
+   "at": "2026-12-10",
    "school": "1365.go.kr",
-   "err": "앞 그림을 잠깐 못 받음 — 뒤 그림으로 대신하지 않고 다음에 다시 (받기 실패 (TypeError: UND_ERR_SOCKET))",
-   "tries": 2,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 3,
    "v": 2
   },
   "api-vol1365-3557744": {
@@ -1783,10 +1783,10 @@
    "v": 2
   },
   "act-1nba4ik": {
-   "at": "2026-12-09",
+   "at": "2026-12-10",
    "school": "www.konkuk.ac.kr",
-   "err": "앞 그림을 잠깐 못 받음 — 뒤 그림으로 대신하지 않고 다음에 다시 (받기 실패 (TypeError: UNABLE_TO_VERIFY_LEAF_SIGNATURE))",
-   "tries": 2,
+   "err": "잠깐의 실패로 못 받음 (받기 실패 (TypeError: UNABLE_TO_VERIFY_LEAF_SIGNATURE))",
+   "tries": 3,
    "v": 2
   },
   "act-0841lid": {
@@ -1872,10 +1872,10 @@
    "v": 2
   },
   "act-0ugmzxk": {
-   "at": "2026-12-09",
+   "at": "2026-12-10",
    "school": "www.knou.ac.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 1,
+   "tries": 2,
    "v": 2
   },
   "act-1ov3hul": {
