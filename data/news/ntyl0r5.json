@@ -1,7 +1,39 @@
 {
  "school": "명지대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "[교수학습센터] 2026학년도 \"학습역량 진단검사\" 참여 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237912/artclView.do",
+   "postedAt": "2026-12-09",
+   "school": "명지대학교",
+   "campus": "",
+   "src": "7f376301",
+   "foundAt": "2026-12-10",
+   "desc": "■ 참여 기간 : 2026년 3월 11일(수) ~ 2026년 12월 31일(목) [기간 연장]"
+  },
+  {
+   "title": "[경기앵커] 경희대-명지대 반도체 인재양성 협력프로그램 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237911/artclView.do",
+   "postedAt": "2026-12-09",
+   "school": "명지대학교",
+   "campus": "",
+   "src": "7f376301",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/b6763ebcda31f151.webp",
+   "desc": "1. 교육일시 : 2027.01.05.(화)~01.08.(금) 2. 수강장소 : 경희대학교 국제캠퍼스"
+  },
+  {
+   "title": "[생활관] 2027년-1학기 신입생 입사 신청 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237910/artclView.do",
+   "postedAt": "2026-12-09",
+   "kind": "생활",
+   "school": "명지대학교",
+   "campus": "",
+   "src": "7f376301",
+   "foundAt": "2026-12-10",
+   "desc": "명지대학교 생활관에서는 2027 학년도 1 학기 신입생 입사 신청 안내를 생활관 홈페이지에 게시하였으니 확인하여 주시기 바랍니다 ."
+  },
   {
    "title": "[아너칼리지인문교학팀] 인턴사무원 채용 공고",
    "url": "https://www.mju.ac.kr/bbs/mjukr/141/237899/artclView.do",
@@ -400,38 +432,6 @@
    "src": "7f376301",
    "foundAt": "2026-11-12",
    "desc": "우리대학교 대학혁신지원사업 AI·Bigdata·ICT 융합교육사업단에서는 사업단 주관 AI·Bigdata·ICT 융합전공 ( 인문 ICT 콘텐츠 , 응용데이터사이언스 , 스포츠 ICT, 인공지능 ICT 융합 )…"
-  },
-  {
-   "title": "[명대신문사] 67기 수습기자 및 6기 수습에디터 모집 안내",
-   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237139/artclView.do",
-   "postedAt": "2026-11-12",
-   "school": "명지대학교",
-   "campus": "",
-   "src": "7f376301",
-   "foundAt": "2026-11-12",
-   "thumb": "data/news/img/31a0b639c56a81b1.webp",
-   "desc": "1. 모집대상 : 양캠 ( 자연캠ㆍ인문캠 ) 신입생 및 재학생 2. 활동기간"
-  },
-  {
-   "title": "[총무인사팀] 기록물관리 전문요원(계약직) 채용 공고",
-   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237124/artclView.do",
-   "postedAt": "2026-11-12",
-   "kind": "채용",
-   "school": "명지대학교",
-   "campus": "",
-   "src": "7f376301",
-   "foundAt": "2026-11-12",
-   "desc": "명지대학교 총무인사팀에서는 기록물관리 전문요원 ( 계약직 ) 채용을 다음과 같이 공고하오니 많은 지원 바랍니다 ."
-  },
-  {
-   "title": "교섭 요구 노동조합 확정 공고",
-   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237123/artclView.do",
-   "postedAt": "2026-11-12",
-   "school": "명지대학교",
-   "campus": "",
-   "src": "7f376301",
-   "foundAt": "2026-11-12",
-   "desc": "6. 교섭 요구 노동조합 확정 : 2026. 11. 18.( 수 ) ※ 공고내용이 노동조합이 제출한 내용과 다르게 공고되거나 공고되지 아니한 경우 공고 기간 중 이의 신청 가능하며 , 공고 기간 중 이의 신청이…"
   }
  ]
 }

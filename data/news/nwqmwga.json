@@ -1,7 +1,68 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "[채용공고] 제4회 서남권공유대학사업단 직원 채용 서류전형 합격자 및 면접...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71266",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "[채용공고] 2026년도 제15회 계약직원(영상촬영·제작, 국제교류, 전문...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71265",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "[채용공고] 2026년도 제14회 계약직원 경력경쟁채용 서류전형 합격자 및...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71264",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "[채용공고] 2026년도 제2회 전남대학교 대학회계직원 경력경쟁채용시험 최...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71263",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "[채용공고] 2026년도 제1회 전남대학교 거점국립대 패키지 지원대학 사업...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71262",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/8ada92b34fd5c39f.webp"
+  },
+  {
+   "title": "[학사안내] 2026학년도 동계 계절학기 자유교과목 최종 승인 결과 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71261",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10"
+  },
   {
    "title": "[취업정보] [DAS North America] 미국 인턴십 채용 공고",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71257",
@@ -339,70 +400,6 @@
    "title": "[취업정보] [대한적십자사]2027년도 제1차 혈액관리본부 전문직 등(간호...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71180",
    "postedAt": "2026-12-01",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01"
-  },
-  {
-   "title": "[취업정보] [한국문학번역원]2027년도 제1차 NCS기반 공개채용 [정규...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71179",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/b72c7b5e79ca97bc.webp"
-  },
-  {
-   "title": "[취업정보] [디스커버믹스테크매뉴팩처링(주)] 사무기술직 및 현장직★학교 ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71178",
-   "postedAt": "2026-12-01",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/59a95fc778a878f1.webp"
-  },
-  {
-   "title": "[취업정보] [전남도박문제예방치유센터]치유재활직 직원 채용(~12.15.(...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71176",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/342fa227e6d3800b.webp"
-  },
-  {
-   "title": "[취업정보] [디에이치오토리드]각부문별 신입채용(~12.31.(목)까지)",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71175",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/4db28cd41ea7652d.webp"
-  },
-  {
-   "title": "[취업정보] [㈜위드피에스 (WEDPS)]연구개발본부 신입/경력 사원 채용...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71174",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/53d736221fe2ef04.webp"
-  },
-  {
-   "title": "[학사안내] 2026학년도 동계 계절학기 최종 폐강 교과목 공고",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71173",
-   "postedAt": "2026-12-01",
-   "kind": "학사",
    "school": "전남대학교",
    "campus": "",
    "src": "b7347301",

@@ -1,7 +1,19 @@
 {
  "school": "서울시립대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "고려대학교 에너지 Data-Ready AI 프로젝트 스쿨 모집 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32004&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-09",
+   "postId": "32004",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/cb75141b98b5c616.webp",
+   "desc": "- 주제: 에너지 산업 현장 문서 기반 AI 파이프라인 개발 - 대상: 서울시립대학교 공학 전공 학부생, 대학별 대표 1팀(3~4명, 같은 대학 학생으로 구성)"
+  },
   {
    "title": "교내 드라마 촬영 안내(12/12, 토)",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32003&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
@@ -453,16 +465,6 @@
    "src": "80d7d3bc",
    "foundAt": "2026-11-27",
    "desc": "근무일시 모집대상 ○ 서울시립대학교 대학원생 및 졸업생 ( ※ 학부생 및 교직원 지원불가 ) 모집인원 시험감독"
-  },
-  {
-   "title": "서울시립대학교 학칙 및 학사내규 일부개정(안) 사전예고",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31923&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-27",
-   "postId": "31923",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-27"
   }
  ]
 }

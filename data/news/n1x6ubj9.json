@@ -1,7 +1,29 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "문화예술미디어융합원 촉탁직원(연구원) 채용 공고",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142748&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-10",
+   "desc": "문화예술미디어융합원 촉탁직원(연구원)을 아래와 같이 채용하고자 하오니 많은 지원 바랍니다."
+  },
+  {
+   "title": "[채용공고] 성균관대학교 배터리학과 학사·행정 담당 직원 모집 (기간제 계약직)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142746&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-10",
+   "desc": "성균관대학교 성균융합원 배터리학과에서 학사 및 학과 행정 업무를 담당할 직원을 모집합니다."
+  },
   {
    "title": "[2027학년도 편입학 단기근로(아르바이트) 모집] (~12/16 (수)까지)",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142715&article.offset=0&articleLimit=10",
@@ -414,27 +436,6 @@
    "foundAt": "2026-11-26",
    "thumb": "data/news/img/dd54180624a87b70.webp",
    "desc": "최근 교내 강의실에서 '학교가 비용의 90%를 지원한다'고 설명하며 ‘커넥츠 영단기 대학생 특별지원 프로그램’ 신청을 권유한 뒤 문자로 결제를 요청한 사례가 접수되었습니다."
-  },
-  {
-   "title": "미래인문학기반사회혁신창업교육연구단 BK연구교수 채용",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142410&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-26",
-   "desc": "미래인문학소셜앙트레프레너십 융합전공 1. 채용분야 및 지원자격 가. 직종: 연구교수"
-  },
-  {
-   "title": "[예필재 언론사준비반] 2027년 상반기 실원 모집 공고",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142234&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-26",
-   "desc": "예필재가 2027년 상반기‘언론인을 꿈꾸는 성균인’을 찾습니다. 언론인의 길을 걸으려는 성균인은 예필재의 문을 힘껏 두드리기 바랍니다. 예필재는 예비 언론인들을 위한 공간입니다."
   }
  ]
 }

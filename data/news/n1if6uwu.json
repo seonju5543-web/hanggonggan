@@ -1,7 +1,29 @@
 {
  "school": "연세대학교 미래캠퍼스",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "일반공지 2027학년도 1학기 캠퍼스내/간 연계전공 신청 안내(미래캠퍼스) 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944835/artclView.do",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-12-10",
+   "desc": "가. 2020학번까지: 제1전공을 결정한 2학년 1학기 이상인 재학생 및 휴학생"
+  },
+  {
+   "title": "일반공지 2027학년도 1학기 캠퍼스내/간 재학생 복수전공(구.이중(다중)전공) 신청 안내(미래캠퍼스) 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944834/artclView.do",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-12-10",
+   "desc": "가. 2020학번까지: 제1전공을 결정한 2학년 1학기 이상인 재학생 및 휴학생"
+  },
   {
    "title": "미래캠퍼스 시험 응시 유의사항 및 부정행위 예방 관련 안내",
    "url": "https://www.yonsei.ac.kr/bbs/wj/104/944822/artclView.do",
