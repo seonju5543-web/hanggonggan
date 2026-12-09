@@ -1,12 +1,12 @@
 {
  "v": 1,
  "note": "학생지도 학교별 파일 색인 — 앱은 match-engine.js mapFileFor 로 자기 학교 파일을 바로 받는다. check-live.yml 이 이 색인의 파일을 확인한다.",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "schools": [
   {
    "school": "경희대학교",
    "file": "data/map/n1w4hprp.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 38,
     "food": 57,
@@ -16,27 +16,27 @@
   {
    "school": "한국외국어대학교",
    "file": "data/map/n19cz03g.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
-    "cafe": 58,
-    "food": 80,
-    "bar": 45
-   }
-  },
-  {
-   "school": "서울대학교",
-   "file": "data/map/nsgh1oi.json",
-   "updatedAt": "2026-12-02",
-   "counts": {
-    "cafe": 53,
+    "cafe": 68,
     "food": 80,
     "bar": 49
    }
   },
   {
+   "school": "서울대학교",
+   "file": "data/map/nsgh1oi.json",
+   "updatedAt": "2026-12-09",
+   "counts": {
+    "cafe": 51,
+    "food": 80,
+    "bar": 48
+   }
+  },
+  {
    "school": "연세대학교",
    "file": "data/map/nz3ew5y.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -56,17 +56,17 @@
   {
    "school": "고려대학교",
    "file": "data/map/n1lw6ycq.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 59
+    "bar": 66
    }
   },
   {
    "school": "고려대학교 세종캠퍼스",
    "file": "data/map/n1ch7t87.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 23,
     "food": 56,
@@ -76,7 +76,7 @@
   {
    "school": "서강대학교",
    "file": "data/map/n14n199r.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -156,11 +156,11 @@
   {
    "school": "홍익대학교",
    "file": "data/map/nv8pha4.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 48,
     "food": 80,
-    "bar": 39
+    "bar": 38
    }
   },
   {
@@ -316,7 +316,7 @@
   {
    "school": "서울과학기술대학교",
    "file": "data/map/n14kv35j.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -376,11 +376,11 @@
   {
    "school": "전북대학교",
    "file": "data/map/ncuyr4z.json",
-   "updatedAt": "2026-12-02",
+   "updatedAt": "2026-12-09",
    "counts": {
     "cafe": 35,
     "food": 47,
-    "bar": 30
+    "bar": 29
    }
   },
   {
