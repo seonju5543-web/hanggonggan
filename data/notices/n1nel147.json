@@ -3,13 +3,59 @@
  "updatedAt": "2026-12-09",
  "items": [
   {
+   "title": "2026학년도 2학기 K-STAR 인증제 장학금 지급 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272380&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "2026학년도 2학기 K-STAR 인증 및 장학금 지급 대상자 명단(학생공지용).pdf",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130344"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[교외] 2027년 (재)협성문화재단 협성장학생 선발 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272291&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2026-2학기 계명행복우수B장학금 지급 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272265&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "대학혁신지원사업총괄협의회 2026 혁신인재장학금 지원 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272251&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "[양식1] 혁신인재장학지원 신청서.hwp",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130240"
+    },
+    {
+     "name": "[양식2] 사업 참여 증빙서류.hwp",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130239"
+    }
+   ],
+   "deadlineHint": "신청 기간: 2026. 12. 7.(월) ~ 12. 18.(금) ※기한 엄수 3. 제출 서류 연번 서류명 비고 1 장학지원 신청서 (개인정보수집",
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
    "title": "2027년도 제주특별자치도 여약사장학회 장학생 선발 안내",
    "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272222&pageOrder=0&cmd=2&parm_bod_uid=272222&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
    "attachments": [
-    {
-     "name": "캠퍼스 투어",
-     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
-    },
     {
      "name": "2027년도 제주특별자치도 여약사장학회 장학생 선발요강1.jpg",
      "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130216"
@@ -21,10 +67,6 @@
     {
      "name": "2027년도 제주특별자치도 여약사장학회 장학생 신청서 및 개인정보동의서.pdf",
      "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130214"
-    },
-    {
-     "name": "AI 활용 가이드라인",
-     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
     }
    ],
    "deadlineHint": null,
@@ -37,20 +79,12 @@
    "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272222&pageOrder=0&cmd=2&parm_bod_uid=272219&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
    "attachments": [
     {
-     "name": "캠퍼스 투어",
-     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
-    },
-    {
      "name": "2026년 장학생 지급요청서 작성 매뉴얼.pdf",
      "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130206"
     },
     {
      "name": "2026년 장학생 포기 및 반환 매뉴얼.pdf",
      "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130205"
-    },
-    {
-     "name": "AI 활용 가이드라인",
-     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
     }
    ],
    "deadlineHint": "제출기간: 2026. 12. 1.(화) ~ 13.(일)까지 제출 (기간 내 미제출 시 지급 불가) 2. 제출방법: 한국장학재단 홈페이지 > 장학",

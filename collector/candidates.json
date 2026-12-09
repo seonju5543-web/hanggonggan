@@ -1,8 +1,162 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-09",
- "count": 1482,
+ "count": 1494,
  "items": [
+  {
+   "title": "[교외]제18기OK배∙정장학생(대학·대학원생)선발..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1&page=2#n-%5B%EA%B5%90%EC%99%B8%5D%EC%A0%9C18%EA%B8%B0OK%EB%B0%B0%E2%88%99%EC%A0%95%EC%9E%A5%ED%95%99%EC%83%9D(%EB%8C%80%ED%95%99%C2%B7%EB%8C%80%ED%95%99%EC%9B%90%EC%83%9D)%EC%84%A0%EB%B0%9C..",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[교외]제18기OK배∙정장학생(대학·대학원생)선발..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261209&brdSeq=5&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "사랑의열매 2026 하반기 사랑나눔장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100#n-%EC%82%AC%EB%9E%91%EC%9D%98%EC%97%B4%EB%A7%A4%202026%20%ED%95%98%EB%B0%98%EA%B8%B0%20%EC%82%AC%EB%9E%91%EB%82%98%EB%88%94%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100#n-2027%EB%85%84%20%EC%A0%9C14%ED%9A%8C%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2026-2학기 신라문화장학(일시지원유형) 선발 안내(50명, 1인당 200만원/~12.24(목) 17:00까지)",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767258",
+   "attachments": [],
+   "deadlineHint": "신청기간 : ~2025.12.24.( 목 ) 17:00 까지 9. 장학생 의무활동 : 기부자 감사편지 제출 ( 선발 후 이메일로 안내 예정 )",
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2026-2학기 신라문화장학(일시지원유형) 선발 안내(50명, 1인당 200만원/~12.24(목) 17:00까지)",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26767258",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "대학혁신지원사업총괄협의회 2026 혁신인재장학금 지원 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272251&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "[양식1] 혁신인재장학지원 신청서.hwp",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130240"
+    },
+    {
+     "name": "[양식2] 사업 참여 증빙서류.hwp",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130239"
+    },
+    {
+     "name": "AI 활용 가이드라인",
+     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
+    }
+   ],
+   "deadlineHint": "신청 기간: 2026. 12. 7.(월) ~ 12. 18.(금) ※기한 엄수 3. 제출 서류 연번 서류명 비고 1 장학지원 신청서 (개인정보수집",
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2026-2학기 계명행복우수B장학금 지급 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272265&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "AI 활용 가이드라인",
+     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[교외] 2027년 (재)협성문화재단 협성장학생 선발 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272291&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "AI 활용 가이드라인",
+     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2026학년도 2학기 K-STAR 인증제 장학금 지급 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272380&pageOrder=0&cmd=2&parm_bod_uid=272380&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=145&",
+   "attachments": [
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "캠퍼스 투어",
+     "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html"
+    },
+    {
+     "name": "2026학년도 2학기 K-STAR 인증 및 장학금 지급 대상자 명단(학생공지용).pdf",
+     "url": "https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130344"
+    },
+    {
+     "name": "AI 활용 가이드라인",
+     "url": "https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "계명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
   {
    "title": "(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(마감)",
    "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=5233&bidx=897345&qidx=5233&cate=0&allboard=true&nowpage=3",
@@ -96,6 +250,54 @@
    "foundAt": "2026-12-09",
    "bodyDeadline": "2026-12-22",
    "bodyDeadlineText": "2027년도 제14기 운해장학생 선발 공고(~12/22(화)까지)"
+  },
+  {
+   "title": "[엔젤루트국제교류장학회] 일본어학연수 장학생 선발 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771075&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771075&attachNo=564955"
+    },
+    {
+     "name": "[붙임2]_장학생 모집 안내 포스터(팸플릿).pdf",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771075&attachNo=564956"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2027학년도 제8기 (사)더 라이트 핸즈 '핸쏘꿈’ 장학생 모집 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944837/artclView.do",
+   "attachments": [
+    {
+     "name": "2027_핸쏘꿈 8기_Q&A.jpg",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015918/download.do"
+    },
+    {
+     "name": "2027_핸쏘꿈 8기_모집 포스터.jpg",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015919/download.do"
+    },
+    {
+     "name": "1. 2027_장학생 지원서_양식.hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015920/download.do"
+    },
+    {
+     "name": "2. 2027_추천서_양식.hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015921/download.do"
+    },
+    {
+     "name": "3. 2027_개인정보 수집이용제공및조회동의서_양식.hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015922/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 2027. 01. 18. (월) ~ 2027. 02. 05.(금) 오후 2시 마. 문의처 02)866-0126 scholar@theri",
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
   },
   {
    "title": "2026-2학기 국가근로장학생 4차 선발 안내",

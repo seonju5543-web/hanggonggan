@@ -16,8 +16,12 @@
   "checkedAt": "2026-10-14"
  },
  "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/list.do?menuNo=200318": {
-  "ok": false,
-  "checkedAt": "2026-11-25"
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "pageNo"
+  },
+  "checkedAt": "2026-12-09"
  },
  "https://dep.hufs.ac.kr/student/12767/subview.do": {
   "ok": true,
@@ -25,15 +29,19 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-08"
+  "checkedAt": "2026-12-09"
  },
  "https://www.uos.ac.kr/korNotice/list.do?list_id=FA1": {
   "ok": false,
   "checkedAt": "2026-09-30"
  },
  "https://www.konkuk.ac.kr/konkuk/2239/subview.do": {
-  "ok": false,
-  "checkedAt": "2026-11-25"
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "page"
+  },
+  "checkedAt": "2026-12-09"
  },
  "https://www.dongguk.edu/article/JANGHAKNOTICE/list": {
   "ok": true,
@@ -41,7 +49,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-08"
+  "checkedAt": "2026-12-09"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do": {
   "ok": false,
@@ -56,8 +64,12 @@
   "checkedAt": "2026-11-25"
  },
  "https://www.mju.ac.kr/mjukr/259/subview.do": {
-  "ok": false,
-  "checkedAt": "2026-11-25"
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "page"
+  },
+  "checkedAt": "2026-12-09"
  },
  "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do": {
   "ok": false,
@@ -189,7 +201,7 @@
  },
  "https://www.smu.ac.kr/kor/life/notice.do": {
   "ok": false,
-  "checkedAt": "2026-11-25"
+  "checkedAt": "2026-12-09"
  },
  "https://www.smu.ac.kr/kor/life/notice.do?srCategoryId=8": {
   "ok": false,
@@ -206,15 +218,11 @@
    "param": "article.offset",
    "limit": 10
   },
-  "checkedAt": "2026-12-08"
+  "checkedAt": "2026-12-09"
  },
  "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "page"
-  },
-  "checkedAt": "2026-11-20"
+  "ok": false,
+  "checkedAt": "2026-12-09"
  },
  "https://onestop.pusan.ac.kr/page?menuCD=000000000000062": {
   "ok": false,
@@ -442,7 +450,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-08"
+  "checkedAt": "2026-12-09"
  },
  "https://gwangyang.go.kr/fund/": {
   "ok": false,
