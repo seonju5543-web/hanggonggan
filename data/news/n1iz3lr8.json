@@ -3,6 +3,40 @@
  "updatedAt": "2026-12-09",
  "items": [
   {
+   "title": "2026 국회 과학기술 대토론회 및 공로장 시상식",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30405&pageNo=1",
+   "postId": "30405",
+   "postedAt": "2026-12-09",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/edc1578aa50d87e8.webp"
+  },
+  {
+   "title": "차세대반도체 페스티벌 POLARIS SIF 2027 개최 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30403&pageNo=1",
+   "postId": "30403",
+   "postedAt": "2026-12-09",
+   "kind": "행사",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/1916f6ddfd6295d7.webp"
+  },
+  {
+   "title": "학교법인 중앙대학교 2026학년도 4차 이사회 개최 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30401&pageNo=1",
+   "postId": "30401",
+   "postedAt": "2026-12-09",
+   "kind": "행사",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-09"
+  },
+  {
    "title": "26-2학기 기말시험 부정행위 처분 공고/Notice of Disciplinary Action for Misconduct in the Final Examination (Second Semester of 2026)/2026学年度第二学期期末考试违规行为处分公告",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30402&pageNo=1",
    "postId": "30402",
@@ -416,40 +450,6 @@
    "campus": "",
    "src": "f4f8bc8f",
    "foundAt": "2026-11-16"
-  },
-  {
-   "title": "[중앙대학교 예비군연대] 상비예비군 모집 홍보 안내",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30334&pageNo=1",
-   "postId": "30334",
-   "postedAt": "2026-11-12",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-12",
-   "thumb": "data/news/img/30aca18ef744ad97.webp"
-  },
-  {
-   "title": "2026학년도 자연과학대학 융합학술제(2026 CAU Young Science Festa) 안내",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30333&pageNo=1",
-   "postId": "30333",
-   "postedAt": "2026-11-12",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-12",
-   "thumb": "data/news/img/fcfc88dd35dab1f2.webp"
-  },
-  {
-   "title": "2026학년도 2학기 CAU Global Fair 축제 홍보",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30332&pageNo=1",
-   "postId": "30332",
-   "postedAt": "2026-11-11",
-   "kind": "행사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-11",
-   "thumb": "data/news/img/f57e0069959a5317.webp"
   }
  ]
 }

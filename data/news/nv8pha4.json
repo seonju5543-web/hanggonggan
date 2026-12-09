@@ -3,6 +3,28 @@
  "updatedAt": "2026-12-09",
  "items": [
   {
+   "title": "[문정도서관] 2026년 동계 방학 중 운영 시간 및 휴관일 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161396&noCat=32",
+   "postedAt": "2026-12-09",
+   "kind": "생활",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/1e9fc30988d56f85.webp"
+  },
+  {
+   "title": "2026학년도 2학기 사이버강좌 기말고사 응시자 유의사항",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161382&noCat=500",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-09",
+   "desc": "1. 시험 안내 사항 가. 군이러닝 수강생을 포함한 모든 학생은 반드시 대면 시험에 참여해야 함 (예외 없음)"
+  },
+  {
    "title": "[서울] 26학년도 동계방학 학생회관 공사에 따른 여학생휴게실 폐쇄 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161338&noCat=514",
    "postedAt": "2026-12-08",
@@ -407,27 +429,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-10",
    "desc": "2026학년도 동계계절학기에 광운대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
-  },
-  {
-   "title": "(서울) 건강진료센터 2026-2 심폐소생술 교육 안내(학생)(봉사시간 2시간)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160193&noCat=514",
-   "postedAt": "2026-11-10",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-10",
-   "desc": "학생활동 학내외에서 발생하는 심정지 환자에 대한 즉각적, 능동적으로 대처할 수 있기 위한 응급처치의 일환으로 심폐소생술 교육을 실시하고자 합니다. 많은 신청 바랍니다."
-  },
-  {
-   "title": "[세종앵커사업단] 하반기 찾아가는 세종한두리캠퍼스 홈페이지 가입 이벤트 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160184&noCat=32",
-   "postedAt": "2026-11-10",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/9c671958f9d684ca.webp",
-   "desc": "캠퍼스를 잇다! 배움이 하나 되다! 한두리캠퍼스가 11월, 또 다시 여러분을 찾아갑니다."
   }
  ]
 }

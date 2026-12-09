@@ -3,6 +3,28 @@
  "updatedAt": "2026-12-09",
  "items": [
   {
+   "title": "[2027학년도 편입학 단기근로(아르바이트) 모집] (~12/16 (수)까지)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142715&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-09",
+   "desc": "1. 모집인원: 00명 2. 지원 자격: 본교 학사과정 재학생 또는 휴학생 * 수료생 지원 가능, 졸업생 지원 불가, 전일 근무 가능자 우대"
+  },
+  {
+   "title": "[바이오융합연계전공] 복수전공 학생 모집 (2026.12.21.(월) ~ 12.29.(화))",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142727&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-09",
+   "desc": "2027학년도 1학기 '바이오융합연계전공' 학생을 아래와 같이 모집하오니, 복수전공을 희망하는 학생들의 많은 신청 바랍니다."
+  },
+  {
    "title": "[교육혁신팀] 토크쇼 영상 콘텐츠 프리랜서 작가 모집(~12/14)",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142709&article.offset=0&articleLimit=10",
    "postedAt": "2026-12-08",
@@ -413,27 +435,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-11-26",
    "desc": "예필재가 2027년 상반기‘언론인을 꿈꾸는 성균인’을 찾습니다. 언론인의 길을 걸으려는 성균인은 예필재의 문을 힘껏 두드리기 바랍니다. 예필재는 예비 언론인들을 위한 공간입니다."
-  },
-  {
-   "title": "AI응용공학과 학부-대학원 연계 학생 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142401&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-26",
-   "desc": "성균관대학교 일반대학원 “AI응용공학과”는 도메인 지식과 AI 기술을 융합하여 첨단 제조 AX (AI전환)으로 학업을 이어갈 학부·대학원 연계과정 신청을 받습니다."
-  },
-  {
-   "title": "[이나고(enago)] 실험실의 발견이 약이 되기까지 - 신약개발 입문편 웨비나 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142397&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/68fc9586c104c8df.webp",
-   "desc": "영문교정 이나고(Enago)에서 아래와 같이 <실험실의 발견이 약이 되기까지 – 신약개발 입문편> 웨비나를 진행하오니, 많은 관심과 참여 바랍니다."
   }
  ]
 }
