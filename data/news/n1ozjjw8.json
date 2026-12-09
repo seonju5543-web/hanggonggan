@@ -1,7 +1,18 @@
 {
  "school": "상명대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "일반대학원 스포츠ICT융합학과 윤주희 연구교수, 스포츠과학과 공학 융합으로 고령자 근감소증 선별 가능성 제시",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=771029&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-08",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/54992351664c5d5a.webp",
+   "desc": "우리 대학 일반대학원 스포츠ICT융합학과 윤주희 연구교수가 스포츠과학과 공학, 인공지능 기술을 융합한 연구를 통해 고령자의 신체기능을 정량적으로 평가하고 근감소증을 선별하는 새로운 가능성을 제시했다."
+  },
   {
    "title": "상명대 한국언어문화전공, 한·베 청년 국제학술대회서 우수논문상 수상",
    "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770897&article.offset=0&articleLimit=10",

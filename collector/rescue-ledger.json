@@ -627,8 +627,8 @@
   "attGap": 0
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127125/artclView.do": {
-  "tries": 3,
-  "at": "2026-12-02",
+  "tries": 4,
+  "at": "2026-12-09",
   "minBody": 100,
   "name": "2026-2학기 장학사정관(릴레이쉽) 장학금 신청 안내",
   "ok": "2026-11-24",
@@ -1296,11 +1296,57 @@
   "attGap": 0
  },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71224": {
-  "attTries": 1,
-  "attAt": "2026-12-08"
+  "attTries": 3,
+  "attAt": "2026-12-09"
  },
  "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=440": {
-  "attTries": 1,
-  "attAt": "2026-12-08"
+  "attTries": 3,
+  "attAt": "2026-12-09"
+ },
+ "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category=장학&keyword=장학&paged=1&slug=2026학년도-2학기-특별장학금특별성적우수장학금-12-5-선": {
+  "ok": "2026-12-09",
+  "at": "2026-12-09",
+  "tries": 0,
+  "name": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
+  "att": "2026-12-09",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=898533&bnum=5233&cate=0&qidx=5233": {
+  "ok": "2026-12-09",
+  "at": "2026-12-09",
+  "tries": 0,
+  "name": "(홍보) 2026년 하반기 바로바로론 사랑나눔 장학생 모집(~12/12(토)까지)",
+  "att": "2026-12-09",
+  "attSeen": 8,
+  "attGap": 0
+ },
+ "https://kangwon.ac.kr/ko/bbs/750/detail.do?pageitm=10&pstsn=2565&searchgbn=0&searchordersort=0": {
+  "ok": "2026-12-09",
+  "at": "2026-12-09",
+  "tries": 0,
+  "name": "2026학년도 겨울학기 국가근로장학생 모집 및 신청 안내",
+  "att": "2026-12-09",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323736&menuno=200318": {
+  "tries": 1,
+  "at": "2026-12-09",
+  "minBody": 100,
+  "name": "공통 제 18기 OK배정장학생 모집 안내",
+  "att": "2026-12-09",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=898524&bnum=5233&cate=0&qidx=5233": {
+  "att": "2026-12-09",
+  "attSeen": 10,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552040?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-09",
+  "attSeen": 1,
+  "attGap": 0
  }
 }

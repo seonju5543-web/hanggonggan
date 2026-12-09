@@ -1,7 +1,52 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[장학안내] 2026학년도 여수캠퍼스 청경나래 장학금 1단계 선발자 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71240&cate=8",
+   "attachments": [
+    {
+     "name": "2026학년도 여수캠퍼스 청경나래 장학금 1단계 합격자 명단.pdf",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593854"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[장학안내] [(재)운해장학재단] 2027년도 제14기 운해장학생 선발안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71239&cate=8",
+   "attachments": [
+    {
+     "name": "2027년도 제14기 운해장학생 선발요강 및 신청안내문 (1).hwp",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593840"
+    },
+    {
+     "name": "운해장학금 신청지원서 (수정).hwp",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593841"
+    },
+    {
+     "name": "개인정보_이용_및_수집_동의서.hwp",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593842"
+    }
+   ],
+   "deadlineHint": "신청기간: ‘26. 12. 8.(화) 09:00~12. 17.(목) 18:00, 주말 제외 바. 신청방법: 방문 제출(본인) ※ 도서관 별관 1",
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[장학안내] [재일한국인본국투자협회] 2027년도 장학생 모집 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71236&cate=8",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
   {
    "title": "[장학안내] [OK배정장학재단]제18기 OK배정장학색 선발 안내",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71225&cate=8",
@@ -508,20 +553,6 @@
    "school": "전남대학교",
    "campus": "",
    "foundAt": "2026-10-12"
-  },
-  {
-   "title": "[장학안내] 2026학년도 여수캠퍼스 청경나래 장학금(구 학생성공지원금) ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=70601&cate=8",
-   "attachments": [
-    {
-     "name": "2026 여수캠퍼스 청경나래장학금 운영 계획(안내).hwpx",
-     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2584159"
-    }
-   ],
-   "deadlineHint": "접수기간: 2026. 11. 23.(월) 09:00 ~ 2026. 11. 29.(일) 18:00 라. 지원(신청) 방법 전남대학교 포털사이트 (",
-   "school": "전남대학교",
-   "campus": "",
-   "foundAt": "2026-10-08"
   }
  ]
 }

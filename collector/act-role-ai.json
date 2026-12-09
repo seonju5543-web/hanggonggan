@@ -800,7 +800,381 @@
      "why": "공모전의 수상 특전·지원 분야·지원 자격·문의처를 담은 홍보 포스터 그림입니다."
     }
    ]
+  },
+  "act-10c8shz": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-698fae08e53fc64e",
+     "attach": null,
+     "hash": "698fae08e53fc64e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·일정·활동내용·혜택·지원방법이 담긴 모집 포스터로 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "act-102hxvy": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-de7d9bb159045fee",
+     "attach": null,
+     "hash": "de7d9bb159045fee",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·기간·활동 내용·혜택을 안내하는 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0rip4nc": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-a2bbbc2200abacf9",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·신청 방법·일정을 담은 모집 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ]
+  },
+  "act-1d24pxv": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-0708477984c8da6b",
+     "attach": "피험자 모집 문건_박재현_IRB승인.pdf",
+     "hash": "0708477984c8da6b",
+     "role": "content",
+     "formStart": "",
+     "why": "실험 기간·모집대상·보상·신청 방법을 담은 피험자 모집 전단지로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ]
+  },
+  "act-1w2jfae": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-4a599ea74c4b01b4",
+     "attach": "2027학년도 1학기 특수학급 대학생 교육봉사자 모집 공고(영동초병설유).hwp",
+     "hash": "4a599ea74c4b01b4",
+     "role": "mixed",
+     "formStart": "[서식1] 교육봉사활동 지원서",
+     "why": "모집 공고문 뒤에 학생이 작성하는 교육봉사활동 지원서와 행정정보 공동이용 사전동의서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "text-a624d0069cf66fd7",
+     "attach": null,
+     "hash": "a624d0069cf66fd7",
+     "role": "mixed",
+     "formStart": "[서식1]교육봉사활동 지원서",
+     "why": "A1과 같은 공고문과 지원서·동의서 서식을 그림에서 읽어 낸 것으로 읽는 글과 서식이 함께 있습니다."
+    },
+    {
+     "file": "text-T-d5ca434db3d157e9",
+     "attach": null,
+     "hash": "T-d5ca434db3d157e9",
+     "role": "other",
+     "formStart": "",
+     "why": "다른 글(보령머드축제 포스터 디자인 공모전) 페이지로 메뉴뿐이고 이 공고의 내용이 없습니다."
+    }
+   ]
+  },
+  "act-1wwi8db": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-ff482063e5e95a4d",
+     "attach": null,
+     "hash": "ff482063e5e95a4d",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제·자격·접수 기간·제출 서류·시상 내역이 담긴 공모전 포스터입니다."
+    }
+   ]
+  },
+  "act-1wmimoc": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-2f669727b51ca29e",
+     "attach": null,
+     "hash": "2f669727b51ca29e",
+     "role": "content",
+     "formStart": "",
+     "why": "2027유니크루 모집대상·일정·활동내용·혜택·지원방법이 담긴 모집 포스터입니다."
+    },
+    {
+     "file": "text-T-702382143816044a",
+     "attach": null,
+     "hash": "T-702382143816044a",
+     "role": "other",
+     "formStart": "",
+     "why": "제30회 보령머드축제 포스터 디자인 공모전이라는 다른 공고 페이지로, 메뉴와 제목만 있고 이 글의 내용이 아닙니다."
+    }
+   ]
+  },
+  "act-0lokk4q": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-c23d7d57db01646f",
+     "attach": null,
+     "hash": "c23d7d57db01646f",
+     "role": "content",
+     "formStart": "",
+     "why": "모집개요·활동개요·지원방법·활동혜택이 담긴 모집 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-1gdmswv": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-7b41a6559f8eca05",
+     "attach": "「우리 동네 무명(無名) 공간」 명칭 공모 공고.hwpx",
+     "hash": "7b41a6559f8eca05",
+     "role": "mixed",
+     "formStart": "붙임1",
+     "why": "가평군 공모 공고문 뒤에 학생이 작성하는 제안서와 개인정보 수집 및 이용 동의서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "text-f51f46e688a1d515",
+     "attach": null,
+     "hash": "f51f46e688a1d515",
+     "role": "content",
+     "formStart": "",
+     "why": "공모기간·자격·시상내역 등을 담은 홍보 포스터 그림입니다."
+    },
+    {
+     "file": "text-T-d611f8d7714af6af",
+     "attach": null,
+     "hash": "T-d611f8d7714af6af",
+     "role": "other",
+     "formStart": "",
+     "why": "강원대학교 공모안내 게시판 목록 화면으로 이 공고의 내용이 없습니다."
+    }
+   ]
+  },
+  "act-1lj6qmq": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-0387ea9af4726771",
+     "attach": null,
+     "hash": "0387ea9af4726771",
+     "role": "content",
+     "formStart": "",
+     "why": "기자단 모집 개요·활동 내용·혜택·지원 방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0bgbk8r": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-beed7afc8487258d",
+     "attach": null,
+     "hash": "beed7afc8487258d",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제·자격·접수 기간·제출서류·시상 내역을 담은 공모전 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-19ranoc": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-d0190bb4f818db96",
+     "attach": null,
+     "hash": "d0190bb4f818db96",
+     "role": "content",
+     "formStart": "",
+     "why": "자원봉사자 모집 일시·장소·활동내용·신청방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0avj2vb": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "text-a35d96cacdf85d4e",
+     "attach": null,
+     "hash": "a35d96cacdf85d4e",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍의 주제·일시·진행 방식·주최·주관을 알리는 포스터입니다."
+    },
+    {
+     "file": "text-0958ea9b1b51e1b3",
+     "attach": null,
+     "hash": "0958ea9b1b51e1b3",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 개최 취지와 연사를 소개하는 초대의 글입니다."
+    },
+    {
+     "file": "text-9ab618e8d5786759",
+     "attach": null,
+     "hash": "9ab618e8d5786759",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 당일 시간별 강연 주제와 연사를 정리한 프로그램 안내입니다."
+    }
+   ]
+  },
+  "act-0avxtxu": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-f4bf8b398afad3ba",
+     "attach": "G20 인천 유치 기원 대학생 서포터즈 모집 포스터.pdf",
+     "hash": "f4bf8b398afad3ba",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 기간·대상·혜택·신청 방법이 담긴 모집 포스터입니다."
+    },
+    {
+     "file": "text-f8b2d4332315c08e",
+     "attach": "G20 인천 유치 기원 대학생 서포터즈 모집 포스터.jpg",
+     "hash": "f8b2d4332315c08e",
+     "role": "content",
+     "formStart": "",
+     "why": "A1과 같은 모집 포스터의 그림 파일로, 읽는 안내문입니다."
+    }
+   ]
+  },
+  "act-0841lid": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-71c1b259ec6d1a1d",
+     "attach": "YCU 숏폼 공모전_공모 안내.hwp",
+     "hash": "71c1b259ec6d1a1d",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 개요·주제·규격·제출 방법·시상·유의사항을 담은 공모 안내문입니다."
+    },
+    {
+     "file": "text-6dd46b3d80e409f8",
+     "attach": null,
+     "hash": "6dd46b3d80e409f8",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전 내용을 요약한 포스터 그림에서 읽은 글자입니다."
+    },
+    {
+     "file": "text-T-5a082c2238bd0973",
+     "attach": null,
+     "hash": "T-5a082c2238bd0973",
+     "role": "other",
+     "formStart": "",
+     "why": "강원대학교 공모안내 게시판 목록 화면으로 이 공고의 내용이 없습니다."
+    }
+   ]
+  },
+  "act-0t9mwuz": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-6eb66689bd6430f8",
+     "attach": null,
+     "hash": "6eb66689bd6430f8",
+     "role": "content",
+     "formStart": "",
+     "why": "삼성드림클래스 2027년 대학생멘토 선발 내용을 담은 공고 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-0qay41v": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-aadeb6be8afe4977",
+     "attach": null,
+     "hash": "aadeb6be8afe4977",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 기간·인원·지원 내용·신청 방법을 담은 홍보 포스터입니다."
+    },
+    {
+     "file": "form-1lujh0-1.hwpx",
+     "attach": "[붙임]1. 2026년 대학생 봉사자 연계 지역돌봄 지원사업(KRA지역돌봄-겨울방학).hwpx",
+     "hash": "6bcb1f015e6130c8",
+     "role": "mixed",
+     "formStart": "봉사활동 계획서 (학생용)",
+     "why": "선발 안내(요강) 본문 뒤에 학생이 작성하는 봉사활동 계획서·동의서·서약서·활동보고서 양식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "act-0ocf31a": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-967756299d439c83",
+     "attach": null,
+     "hash": "967756299d439c83",
+     "role": "content",
+     "formStart": "",
+     "why": "모집기간·대상·혜택·지원 방법이 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-103aar4": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-e3591e0bd4a77636",
+     "attach": null,
+     "hash": "e3591e0bd4a77636",
+     "role": "content",
+     "formStart": "",
+     "why": "공모기간·자격·주제·접수처·시상내역을 담은 공모 포스터입니다."
+    }
+   ]
+  },
+  "act-0u75107": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-698fae08e53fc64e",
+     "attach": null,
+     "hash": "698fae08e53fc64e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·일정·활동내용·혜택·지원방법이 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0smh9pq": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-0387ea9af4726771",
+     "attach": null,
+     "hash": "0387ea9af4726771",
+     "role": "content",
+     "formStart": "",
+     "why": "모집개요·활동내용·혜택·지원방법이 담긴 모집 포스터 이미지입니다."
+    }
+   ]
+  },
+  "act-1nba4ik": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "text-a2bbbc2200abacf9",
+     "attach": null,
+     "hash": "a2bbbc2200abacf9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-08"
+ "updatedAt": "2026-12-09"
 }

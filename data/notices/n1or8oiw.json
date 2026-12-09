@@ -1,7 +1,34 @@
 {
  "school": "동국대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[홍보] 2027년 제14회 인슐레이션코리아 드림재단 장학생 선발 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767234",
+   "attachments": [
+    {
+     "name": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2027%25EB%2585%2584%20%25EC%259D%25B8%25EC%258A%2590%25EB%25A0%2588%25EC%259D%25B4%25EC%2585%2598%25EC%25BD%2594%25EB%25A6%25AC%25EC%2595%2584%20%25EB%2593%259C%25EB%25A6%25BC%25EC%259E%25AC%25EB%258B%25A8%20%25EC%259E%25A5%25ED%2595%2599%25EC%2583%259D%20%25EC%2584%25A0%25EB%25B0%259C%20%25EA%25B3%25B5%25EA%25B3%25A0(%25EA%25B5%25AD%25EB%25AC%25B8).pdf&filepath=/files/article/JANGHAKNOTICE/26767234/&filerealname=DE0987D09B5B4D5A8608B08BC715DE47.pdf"
+    },
+    {
+     "name": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767234#n-2027%EB%85%84%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0(%EA%B5%AD%EB%AC%B8).pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[홍보] OK배정장학재단 18기 OK배정장학생 선발 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767228",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
   {
    "title": "[홍보] 2026 하반기 사랑나눔 장학생 모집 안내",
    "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767220",
@@ -903,24 +930,6 @@
   {
    "title": "2026학년도 2학기 동진나눔복지재단 장학생 선발(~10/23(금)까지)",
    "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766521",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "동국대학교",
-   "campus": "",
-   "foundAt": "2026-10-14"
-  },
-  {
-   "title": "2026-2학기 DHC(Dongguk Honors Club) 후배사랑 장학생 신청 안내(~10/23(금) 17시까지)",
-   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766513",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "동국대학교",
-   "campus": "",
-   "foundAt": "2026-10-14"
-  },
-  {
-   "title": "2026-2학기 윤영문화재단 신규장학생 선발(1인당 200만원/~10.11(일)까지)",
-   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/view?pageNo=2&nttId=26766512",
    "attachments": [],
    "deadlineHint": null,
    "school": "동국대학교",

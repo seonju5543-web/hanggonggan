@@ -1,13 +1,12 @@
-## 🛰 공공 API 로봇 리포트 (2026-12-08)
+## 🛰 공공 API 로봇 리포트 (2026-12-09)
 
-- ✅ **K-Startup 사업공고** — 받은 행 105 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 86 · 상한 15건 초과 4
+- ✅ **K-Startup 사업공고** — 받은 행 105 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 86 · 상한 15건 초과 3 · 마감 지남 1
   - 자격 줄 있는 글 15/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `aply_excl_trgt_ctnt, aply_mthd_eml_rcpt_istc, aply_mthd_etc_istc, aply_mthd_fax_rcpt_istc, aply_mthd_onli_rcpt_istc, aply_mthd_pssr_rcpt_istc, aply_mthd_vst_rcpt_istc, aply_trgt, aply_trgt_ctnt, biz_aply_url, biz_enyy, biz_gdnc_url, biz_pbanc_nm, biz_prch_dprt_nm, biz_trgt_age, detl_pg_url, eval_method, intg_pbanc_biz_nm, intg_pbanc_yn, pbanc_ctnt, pbanc_ntrp_nm, pbanc_rcpt_bgng_dt, pbanc_rcpt_end_dt, pbanc_sn, prch_cnpl_no, prfn_matr, rcrt_prgs_yn, sprv_inst, support_ctnt, supt_biz_clsfc, supt_regin`
-  - 대외활동 · 10분 안에 설득하는 IR 피칭 자료 작성법 특강 (~2026-12-08) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179958
   - 대외활동 · <2026년 제조공정 마스터 클래스> 프로그램 참여자 모집 (~2026-12-09) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806
   - 대외활동 · 2027년 상반기「IBK창공(創工) UNIST캠프」모집 공고 (~2026-12-10) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179834
+  - 대외활동 · 2027년 상반기 「IBK창공(創工) 서울대캠프」 모집 공고 (~2026-12-10) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179814
   - 주소 고르기 (번호 칸 `pbanc_sn` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 179958 · 10분 안에 설득하는 IR 피칭 자료 작성법 특강 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179958 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179958(2)
     - 179806 · <2026년 제조공정 마스터 클래스> 프로그램 참여자  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179806(2)
     - 179834 · 2027년 상반기「IBK창공(創工) UNIST캠프」모집 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179834 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179834(2)
     - 179814 · 2027년 상반기 「IBK창공(創工) 서울대캠프」 모집 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179814 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179814(2)
@@ -22,6 +21,7 @@
     - 179853 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853(2)
     - 178445 · 2026년 서울 기후테크 기업 및 예비창업자를 위한 멘 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445(2)
     - 177060 · 2026년 노동아카데미(무료교육) 모집 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060(2)
+    - 176978 · 2026년 『창창 창업 멘토단 운영사업』 참여 창업가  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978(2)
 - ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 434 · 상한 15건 초과 48 · 같은 글 3
   - 자격 줄 있는 글 9/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
@@ -47,7 +47,7 @@
     - 3559049 · 서울아산병원 대학생 자원봉사자 모집(금 오후) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049(2)
 - ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **3** · 버림: 공모전·대외활동 아님(소식 글 등) 26 · 원문 주소 없음 1
   - 자격 줄 있는 글 0/3 · 원문 안내 있는 글 0/3
-  - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
+  - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
   - 대외활동 · 평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타 — https://www.youthcenter.go.kr/bbs03View/48/10890
   - 대외활동 · 국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신청 안내 — https://www.youthcenter.go.kr/bbs03View/48/10889
   - 대외활동 · (주)데이톤 - 프로젝트 기반 UXUI 디자인 실전 캠프 과정 7기 — https://www.youthcenter.go.kr/bbs03View/48/10885
@@ -79,6 +79,6 @@
     - 20261101005400214673 · 글로벌 AI로봇 해커톤 개최 지원 → https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do · 살핀 칸: aplyUrlAddr=https://www.daegu.go.kr/YouthPolicy/index.do(0) · refUrlAddr1=https://www.kaae.kr/(0) · refUrlAddr2=https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do(1)
     - 20261031005400214665 · 경기북부 청년 서포터즈 운영 → https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81 · 살핀 칸: refUrlAddr1=https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81(2)
 
-data/activities.json — API 글 48 → **48건** (전체 231건)
+data/activities.json — API 글 48 → **48건** (전체 229건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10

@@ -52,5 +52,11 @@
   "why": "스크립트 주소를 못 풀었음",
   "url": "javascript:fn_fileDownload(91)",
   "n": 2
+ },
+ "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
+  "at": "2026-12-08",
+  "why": "스크립트 주소를 못 풀었음",
+  "url": "javascript:fileDown('HP.BRD.UPLOAD', '21564', '2'); return false;",
+  "n": 1
  }
 }

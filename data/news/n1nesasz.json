@@ -1,7 +1,38 @@
 {
  "school": "부경대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[4단계BK21대학원혁신지원사업] 2026-2학기 대학원생 핵심역량 진단검사 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727245",
+   "postedAt": "2026-12-08",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-09",
+   "desc": "4단계 BK21 대학원혁신지원사업에서는 2026-2학기 대학원생 핵심역량 진단검사를 아래와 같이 시행하오니 대학원생 여러분의 많은 관심과 참여 바랍니다."
+  },
+  {
+   "title": "[4단계 BK21 대학원혁신사업] 2026년도 국외 우수 대학원생 유치 지원 신청 안내(~12.28일까지)",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727242",
+   "postedAt": "2026-12-08",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-09",
+   "desc": "1. 지원대상 : 본교 재학중인 외국인 대학원생 ( 수료후 연구생 포함 )"
+  },
+  {
+   "title": "[채용공고] 2026년도 귀속 연말정산 업무보조 일용직원 채용 공고",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727240",
+   "postedAt": "2026-12-08",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-09",
+   "desc": "국립부경대학교의 2026년도 귀속 연말정산 업무를 보조할 일용직원 채용을 다음과 같이 공고하오니 유능한 인재의 많은 지원 바랍니다."
+  },
   {
    "title": "[보건진료소] 추위에 호호 핫팩 증정행사( 선착순 200명)",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727228",
@@ -398,38 +429,6 @@
    "src": "53a197d6",
    "foundAt": "2026-11-20",
    "desc": "부경언론사 제30회 부경문학상 수상자 발표가 심사위원 요청에 따라 다음과 같이 연기되었음을 알립니다."
-  },
-  {
-   "title": "#### [나의 취업 성공기(2차) - 공직으로의 초대] 참가 신청 안내 ####",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727080",
-   "postedAt": "2026-11-20",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/c44234f24278dfa5.webp"
-  },
-  {
-   "title": "[경성대학교 앵커사업단] 2026학년도 PRE-R&BD Lab Open-UIC 참여팀 모집 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727076",
-   "postedAt": "2026-11-20",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/364e56eb7a003c56.webp",
-   "desc": "경성대학교 앵커사업단의 AI·AX 기반 제조혁신 PRE-R&BD Lab Open-UIC 프로그램 참가팀 모집을 안내드립니다."
-  },
-  {
-   "title": "2026학년도 학생생활관(세종1,2관) 동계특별개관 입실생 모집 공고",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727075",
-   "postedAt": "2026-11-20",
-   "kind": "생활",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "desc": "2026학년도 학생생활관 동계특별개관 입실생을 아래와 같이 모집하오니, 관심있는 학생들의 많은 신청 바랍니다."
   }
  ]
 }

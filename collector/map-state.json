@@ -2,39 +2,39 @@
  "v": 1,
  "schools": {
   "연세대학교 미래캠퍼스": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 18,
-    "food": 44,
+    "food": 45,
     "bar": 16
    },
    "zones": 2,
    "v": 2
   },
   "서울시립대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 77
+    "bar": 60
    },
-   "zones": 4,
+   "zones": 3,
    "v": 2
   },
   "건국대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
-    "cafe": 35,
+    "cafe": 36,
     "food": 77,
-    "bar": 37
+    "bar": 38
    },
    "zones": 3,
    "v": 2
   },
   "동국대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
-    "cafe": 66,
+    "cafe": 67,
     "food": 80,
     "bar": 61
    },
@@ -42,7 +42,7 @@
    "v": 2
   },
   "동국대학교 WISE캠퍼스": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 26,
     "food": 56,
@@ -52,7 +52,7 @@
    "v": 2
   },
   "숙명여자대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -62,17 +62,17 @@
    "v": 2
   },
   "광운대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 68
+    "bar": 67
    },
    "zones": 8,
    "v": 2
   },
   "명지대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -82,7 +82,7 @@
    "v": 2
   },
   "가천대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 36,
     "food": 62,
@@ -92,7 +92,7 @@
    "v": 2
   },
   "아주대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 60,
     "food": 80,
@@ -102,9 +102,9 @@
    "v": 2
   },
   "국민대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
-    "cafe": 50,
+    "cafe": 52,
     "food": 80,
     "bar": 37
    },
@@ -202,11 +202,11 @@
    "v": 2
   },
   "상명대학교": {
-   "checkedAt": "2026-12-01",
+   "checkedAt": "2026-12-08",
    "counts": {
     "cafe": 71,
     "food": 80,
-    "bar": 43
+    "bar": 40
    },
    "zones": 7,
    "v": 2

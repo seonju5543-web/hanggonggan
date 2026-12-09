@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-08",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -23,14 +23,6 @@
     "srcBytes": 191928,
     "none": true,
     "at": "2026-10-23"
-   }
-  ],
-  "auto-scho332282297artclviewdo": [
-   {
-    "src": "elig-v2i6rl-1.pdf",
-    "srcBytes": 147403,
-    "none": true,
-    "at": "2026-10-27"
    }
   ],
   "kosaf-2000204008": [
@@ -189,28 +181,6 @@
     "srcBytes": 9216,
     "none": true,
     "at": "2026-11-14"
-   }
-  ],
-  "auto-0005009002000000seq31571": [
-   {
-    "src": "elig-gr6loy-1.pdf",
-    "srcBytes": 839486,
-    "none": true,
-    "at": "2026-11-18"
-   },
-   {
-    "src": "elig-gr6loy-2.pdf",
-    "srcBytes": 3506494,
-    "none": true,
-    "at": "2026-11-18"
-   }
-  ],
-  "auto-sknou51815772artclviewdo": [
-   {
-    "src": "elig-1vruxo-1.hwp",
-    "srcBytes": 172544,
-    "none": true,
-    "at": "2026-11-18"
    }
   ],
   "auto-amepagescholarshipnotice-1h5dt8m": [
@@ -389,16 +359,6 @@
     "at": "2026-11-27"
    }
   ],
-  "auto-15nttno171908searchctgry": [
-   {
-    "src": "elig-eiuss5-1.pdf",
-    "srcBytes": 213631,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "auto-archgbn0searchordersort0-0ty595g": [
    {
     "src": "elig-13jwrp-1.hwp",
@@ -429,16 +389,6 @@
    {
     "src": "elig-264c1l-1.hwp",
     "srcBytes": 107008,
-    "none": true,
-    "at": "2026-11-28",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-enoticedoarticleno770739": [
-   {
-    "src": "elig-1tw91l-1.hwp",
-    "srcBytes": 57856,
     "none": true,
     "at": "2026-11-28",
     "why": "AI: 서식 없는 내용 문서",
@@ -992,6 +942,49 @@
     "srcPages": "7",
     "from": "공고문 서식 쪽 떼기",
     "at": "2026-12-07"
+   }
+  ],
+  "auto-spxboardid5cate8key71224": [
+   {
+    "src": "elig-1zwvkx-1.pdf",
+    "srcBytes": 123518,
+    "none": true,
+    "at": "2026-12-08",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-1w2jfae": [
+   {
+    "src": "form-1ofga9-1.hwp",
+    "srcBytes": 150016,
+    "none": true,
+    "at": "2026-12-08",
+    "verdict": "wrong",
+    "ai": "mixed|[서식1]교육봉사활동지원서"
+   }
+  ],
+  "act-1gdmswv": [
+   {
+    "file": "act-1gdmswv/1-form-2qrjw6-1_p4-5.pdf",
+    "name": "공고문 안 신청서 서식 (4~5쪽)",
+    "pages": 2,
+    "bytes": 250966,
+    "src": "form-2qrjw6-1.hwpx",
+    "srcBytes": 93654,
+    "srcPages": "4~5",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-08",
+    "ai": "mixed|붙임1"
+   }
+  ],
+  "act-0qay41v": [
+   {
+    "src": "form-1lujh0-1.hwpx",
+    "srcBytes": 1409920,
+    "none": true,
+    "at": "2026-12-08",
+    "why": "쪽 수 64"
    }
   ]
  }

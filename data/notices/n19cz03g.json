@@ -1,6 +1,6 @@
 {
  "school": "한국외국어대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
   {
    "title": "[글로벌][교내] 2026-2학기 글로벌캠퍼스 면학장학금 지급 안내(신청자)",
@@ -695,20 +695,6 @@
    "school": "한국외국어대학교",
    "campus": "",
    "foundAt": "2026-10-12"
-  },
-  {
-   "title": "[공통][교외] 2027 대산농촌재단 대산장학생 모집 공고(~11/11)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/268751/artclView.do",
-   "attachments": [
-    {
-     "name": "[붙임] 2027 대산장학생 선발요강.pdf",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/151752/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-10-08"
   }
  ]
 }

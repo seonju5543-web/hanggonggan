@@ -1,7 +1,18 @@
 {
  "school": "중앙대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "26-2학기 기말시험 부정행위 처분 공고/Notice of Disciplinary Action for Misconduct in the Final Examination (Second Semester of 2026)/2026学年度第二学期期末考试违规行为处分公告",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30402&pageNo=1",
+   "postId": "30402",
+   "postedAt": "2026-12-08",
+   "kind": "학사",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-09"
+  },
   {
    "title": "서울캠퍼스 교내 헌혈버스 추가 운영 안내(12/8 화)",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30399&pageNo=1",
@@ -439,19 +450,6 @@
    "src": "f4f8bc8f",
    "foundAt": "2026-11-11",
    "thumb": "data/news/img/f57e0069959a5317.webp"
-  },
-  {
-   "title": "[중앙대학교] 차세대반도체학과 설명회(11/23) 개최 안내",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30331&pageNo=1",
-   "postId": "30331",
-   "postedAt": "2026-11-11",
-   "kind": "행사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-11",
-   "thumb": "data/news/img/92d13ac42acb6304.webp",
-   "desc": "- 장소 : 오프라인 ▶ 207관 234호 - 장소 : 온 라 인 ▶ ZOOM 회의로 참여 가능"
   }
  ]
 }

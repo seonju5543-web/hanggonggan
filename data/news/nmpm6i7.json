@@ -1,7 +1,18 @@
 {
  "school": "건국대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "부정 수강신청 금지 안내",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1214150/artclView.do",
+   "postedAt": "2026-12-08",
+   "kind": "학사",
+   "school": "건국대학교",
+   "campus": "",
+   "src": "dc15d670",
+   "foundAt": "2026-12-08",
+   "desc": "매크로 등 자동화 프로그램 이용 / 수강권 매매를 통한 부정 수강신청은 다른 학생의 정당한 수강신청 기회를 빼앗는 명백한 부정행위 입니다 . 교무처 학사팀은 2027 학년도 1 학기 수강신청부터 매크로 사용 및…"
+  },
   {
    "title": "2026학년도 동계 계절학기 수업료 환불 안내",
    "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1213668/artclView.do",

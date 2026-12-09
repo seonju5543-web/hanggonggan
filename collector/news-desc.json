@@ -502,12 +502,6 @@
    "v": 3,
    "desc": "전자관 2층 복도, 202호 * 기타사항 : 방송 관련 차량 다수 출입 예정 방송 촬영으로 캠퍼스 이용에 다소 불편한 부분 발생할 수 있습니다. 많은 양해 부탁 드립니다. -사 무 처 장-"
   },
-  "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271722&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
-  },
   "url:https://www3.chosun.ac.kr/bbs/chosun/117/282495/artclView.do": {
    "at": "2026-11-27",
    "v": 3,
@@ -522,12 +516,6 @@
    "at": "2026-11-25",
    "v": 3,
    "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271730&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
   },
   "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=277327&mode=view": {
    "at": "2026-11-27",
@@ -573,12 +561,6 @@
    "at": "2026-11-27",
    "v": 3,
    "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271739&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
   },
   "post:고려대학교:000060000000061613": {
    "at": "2026-11-30",
@@ -635,12 +617,6 @@
    "at": "2026-11-27",
    "v": 3,
    "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271737&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
   },
   "url:https://www.knou.ac.kr/bbs/knou/51/820684/artclView.do": {
    "at": "2026-11-29",
@@ -909,26 +885,6 @@
    "v": 3,
    "desc": "* 2026년 학생예비군 3차 훈련공고 - 훈련일 / 장소 : 12.7(월) / 금곡 예비군 훈련장"
   },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53627&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "○ 내용: 10년 차 진로·취업·커리어 전문 코치와 함께 강점·가치관 발견, 관심 직무 탐색, 실천 계획 수립까지 하루 동안 진행하는 커리어 디자인 캠프"
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512023&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "post:서울시립대학교:31805": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "전산정보과 전산정보과 서울시립대학교 구성원 여러분께 안내드립니다 . 최근 우리 대학 홈페이지에서 발생한 악성코드 침해 사고로 구성원 여러분께 불편과 심려를 끼쳐 드린 점 진심으로 사과드립니다 . 사고 발생 이후…"
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=171401&pageUnit=10": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "영어분야 전 강좌의 레벨반 운영으로 레벨반 편성을 위한 모의토익 진행하고 있습니다. 영어분야 교과목 미이수자 중 레벨반 편성 희망자(교양교육본부 주관 모의토익 응시)는 11.1 0.(화) 까지 학과사무실로 신청하여…"
-  },
   "post:서울교육대학교:55662": {
    "at": "2026-11-25",
    "v": 3,
@@ -944,16 +900,6 @@
    "v": 3,
    "desc": "1. 지원 자격 ◼ 당초 입학생에 한하여 지원 가능 ( ※ 재입학생 , 편입생 , 졸업예정자 복수전공생 지원 불가 ) ◼ 제 1 전공이 승인된 학생 ( 휴학생 지원 가능 ) 중에서 3 학기 이상 이수한 2 학년…"
   },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367820&mode=view&no=325": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "「교육현장의이해」는 2023학년도 입학생 및 2023학년도 이전 입학생의 졸업 필수 이수 교과목 입니다. 해당 교과목은 2026학년도 겨울계절학기 및 2027학년도 1학기에 개설될 예정이며, 이후 개설되지 않습니다."
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726910": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "[2026학년도 글로벌 언어집중강좌(GLIP) 세션4 등록자 안내사항] 프로그램 기간: 2026년 11월 9일(월) ~ 12월 4일(금)<4주> - 강좌별로 개강일이 다르니 반드시 [등록자 안내사항] 및…"
-  },
   "url:https://www.knou.ac.kr/bbs/knou/51/821326/artclView.do": {
    "at": "2026-12-04",
    "v": 3,
@@ -961,20 +907,10 @@
    "tries": 2,
    "desc": " 출석수업대체 : 출석수업 교과목 수강 대상자 중 부득이한 사정으로 출석수업을 받을 수 없어 해당 교과목의 평가 방법을 시험 또는 과제물로 평가받는 제도"
   },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=141677&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "1. 일시 : 2026년 11월 25일(수) ~ 27일(금) (온라인 11/25, 오프라인 11/26~27)"
-  },
   "post:경희대학교:323523": {
    "at": "2026-11-26",
    "v": 3,
    "desc": "서울캠퍼스 내 금연구역을 아래와 같이 안내드리오니 교내 구성원분들께서 지정된 흡연구역을 이용해주시기 바랍니다."
-  },
-  "post:전북대학교:219516": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "언어교육부 언어교육부에서 아래와 같이 모의토익을 실시하오니, 많은 관심 부탁드립니다."
   },
   "url:https://www.inha.ac.kr/bbs/kr/8/46069/artclView.do": {
    "at": "2026-11-28",
@@ -1001,11 +937,6 @@
    "v": 3,
    "desc": "숭실대학교 사회과학대학 평생교육학과에서 아래와 같이 학사조교를 모집합니다. 모집 요건"
   },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627072&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2027학년도 신입학 수시모집 논술고사 시행(11/27)으로 인해 당일 교학팀 운영이 중단되오니, 참고하시어 문의사항이 있으신 경우에는 11/30 (월)에 연락 부탁드립니다."
-  },
   "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=160110&mode=view&noCat=32": {
    "at": "2026-11-27",
    "v": 3,
@@ -1016,16 +947,11 @@
    "v": 3,
    "desc": "1. 지원 자격 ◼ 당초 입학생에 한하여 지원 가능 ( ※ 재입학생 , 편입생 , 졸업예정자 복수전공생 지원 불가 ) ◼ 제 1 전공이 승인된 학생 ( 휴학생 지원 가능 ) 중에서 3 학기 이상 이수한 2 학년…"
   },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70940": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271790&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-10",
-   "v": 2,
+   "at": "2026-12-09",
+   "v": 3,
    "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
+   "tries": 2
   },
   "post:고려대학교:000060000000061644": {
    "at": "2026-12-05",
@@ -1083,11 +1009,6 @@
    "v": 3,
    "desc": "1. 건국대학교 학번 부여 부여 학번 금학기 신규 / 최초 교류생 ( 본교 교류 내역이 없는 학생 ) 신규 학번 발급 예정 기 수강 교류생 ( 본교 교류 내역이 있는 학생 ) 이전 교류 학기에 부여받은 건국대학교…"
   },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53622&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "외국인 유학생의 시간제 취업 허가 위반자 처리 기준이 아래와 같이 개정 되었습니다. 개정된 내용을 정확히 인지하여 출국 조치 되는 일이 없도록 하시길 바랍니다. <주요 개정사항>"
-  },
   "url:https://www.kookmin.ac.kr/user/kmuNews/notice/4/12583/view.do?currentPageNo=1": {
    "at": "2026-11-25",
    "v": 3,
@@ -1097,21 +1018,6 @@
    "at": "2026-11-27",
    "v": 3,
    "desc": "- 훈련기간 : 12.7(월)~10(목) - 대상 : 동원훈련II형(이월자) 중 무단불참 및 미참석 대상자"
-  },
-  "post:서울시립대학교:31806": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "서울시립대학교 공고 제 2026 – 522 호 「 2027 학년도 수시모집 학생부종합전형 면접평가 」 시행과 관련하여 원활한 입학 전형 진행을 위해 출입이 허가된 사람 ( 수험생 및 면접 평가 관계자 등 ) 이외에…"
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512024&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2026학년도 겨울계절수업 인하대학교 이차전지 혁신융합대학 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=171397&pageUnit=10": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "교양교육 서포터즈 모집 결과를 다음과 같이 안내드립니다 . 참여해 주신 학생 여러분께 진심으로 감사드립니다 ."
   },
   "post:서울교육대학교:55621": {
    "at": "2026-11-25",
@@ -1123,11 +1029,6 @@
    "v": 3,
    "desc": "1. 선발 예정 인원 가 . 선발 인원 : 000 명 2. 응시 자격 요건"
   },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726904": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "- 원서접수: 2026. 11. 23.(월) ~ 12. 4.(금), 국립부경대학교 홈페이지"
-  },
   "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=277455&mode=view": {
    "at": "2026-11-26",
    "v": 3,
@@ -1138,20 +1039,10 @@
    "v": 3,
    "desc": "이제 더 쉽고 편리하게! 증명서 발급 서비스 안내 출력부터 PDF 저장, 우편 신청까지 필요한 방식으로 증명서를 발급받으세요."
   },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=141647&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "콘텐츠 기획과 디지털 미디어 제작에 관심이 있거나, 영상 촬영·편집 또는 그래픽 디자인 경험이 있는 학생들의 많은 참여를 환영합니다 지원 자격 – 성균관대학교 학부 재/휴학생 (학부 과정 외국인 유학생 포함) –…"
-  },
   "post:경희대학교:323514": {
    "at": "2026-11-26",
    "v": 3,
    "desc": "1. 모집 분야 1) 채용 직무 : PR 2) 담당업무 - 헬스케어 기업 및 제품 PR 전략 기획"
-  },
-  "post:전북대학교:219507": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "농대영농창업특성화사업단 🥬 전북대학교 영농창업특성화사업단 상추 무료 나눔 안내 🥬 안녕하세요. 전북대학교 농업생명과학대학 영농창업특성화사업단입니다."
   },
   "url:https://www.inha.ac.kr/bbs/kr/8/46067/artclView.do": {
    "at": "2026-11-28",
@@ -1183,26 +1074,10 @@
    "v": 3,
    "desc": "교수학습지원 홍익대학교 서울캠퍼스 교수학습지원센터에서는 서울캠퍼스 전체 재학생 을 대상으로 AI 맞춤형 학습 솔루션(수학) [풀리캠퍼스]을 진행합니다."
   },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627067&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "대학소개 대학·조직 대학생활 맞춤정보 어떤 정보 를 찾고계시나요? 맞춤설정 저장하기 (언제든 변경 가능합니다) 맞춤설정 이란? 소속, 내용, 기간별로 나만의 맞춤 콘텐츠를 찾아보세요."
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367814&mode=view&no=324": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
-  },
   "url:https://www.yonsei.ac.kr/bbs/sc/58/944576/artclView.do": {
    "at": "2026-11-25",
    "v": 3,
    "desc": "1. 선발 예정 인원 가 . 선발 인원 : 000 명 2. 응시 자격 요건"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70939": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
   },
   "post:고려대학교:000060000000061629": {
    "at": "2026-12-05",
@@ -1235,11 +1110,6 @@
    "v": 3,
    "desc": "보다 안정적인 정보서비스 및 네트워크 서비스 제공을 위해 교내 네트워크 장비 펌웨어 업그레이드 및 UTP 스위치 교체 작업이 아래와 같이 예정되어 있습니다 . 작업 시간 동안 교내 정보서비스 이용이 일시적으로…"
   },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53620&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
   "url:https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&menu_dvs_cd=0701&mode=V&no=2516111&site_dvs_cd=kr": {
    "at": "2026-11-25",
    "v": 3,
@@ -1249,16 +1119,6 @@
    "at": "2026-11-27",
    "v": 3,
    "desc": "글로벌 취업·창업·인턴십을 꿈꾸는 재학생을 위한 「2026 랜선으로 만나는 릴레이 글로벌 취·창업 톡톡톡(talk)」을 진행합니다."
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512022&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2026학년도 다중전공 수기공모전에 참여해 주신 모든 분께 감사드립니다. 다중전공 선택과 이수 과정에서의 경험, 배움과 성장을 나누어 주신 참가자 여러분께 감사드리며, 수상자를 다음과 같이 안내드립니다."
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=171377&pageUnit=10": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2026. 2학기 아르바이트 학생 채용 안내 1. 근무기간 : 채용 시 ~ 2026.12.18."
   },
   "url:https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?article.offset=0&articleLimit=10&articleNo=232388029&mode=view&ref=calendar&srYearMonth=2026-11": {
    "at": "2026-11-25",
@@ -1270,11 +1130,6 @@
    "v": 3,
    "desc": "1. 수강 대상 가. 정보인증 : 정보인증 미인증 연세 구성원 나. 외국어인증 : 외국어인증 미인증 수료생 * 미인증 수료생 : 학칙 제51조의 졸업요건은 갖추었으나, 졸업인증자격을 취득하지 못한 학생 *"
   },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726886": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2026년도 국립부경대학교 대학공무직 채용시험 시행 계획을 다음과 같이 공고하오니 대학발전에 기여할 유능한 인재의 많은 지원 바랍니다."
-  },
   "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=277473&mode=view": {
    "at": "2026-11-26",
    "v": 3,
@@ -1285,11 +1140,6 @@
    "v": 3,
    "desc": "' 2026 년 제 8 차 장애인 자립지원 포럼 ' 을 개최하오니 , 관심 있는 학우님들의 많은 참여를 바랍니다 ."
   },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=141646&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
   "post:경희대학교:323505": {
    "at": "2026-11-26",
    "v": 3,
@@ -1299,11 +1149,6 @@
    "at": "2026-11-25",
    "v": 3,
    "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "post:전북대학교:219505": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "행복드림센터 ● 집단상담이란 - 비슷한 관심을 가진 사람들이 소규모로 모여(10명내외) 1-2명의 전문상담사와 2시간정도의 모임을 갖는 상담과정입니다."
   },
   "url:https://www.mju.ac.kr/bbs/mjukr/141/236900/artclView.do": {
    "at": "2026-11-26",
@@ -1348,16 +1193,6 @@
    "err": "글 화면에 그 글의 제목이 없음",
    "tries": 3
   },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627065&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "작품 제작 예정인 본 전공생, 복수전공생, 전과생 등 개정된 졸업작품 규정 참고하시어 제작 바랍니다. 1작품 1연출자 원칙: 모든 범주에서 한 작품으로 졸업작품을 인정받는 사람은 연출자 1인입니다."
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70938": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
   "post:고려대학교:000060000000061641": {
    "at": "2026-12-05",
    "v": 3,
@@ -1379,37 +1214,6 @@
    "v": 3,
    "desc": "[모집] 2026 한국외대 서울앵커사업단 「로컬 크리에이터 양성 교육」 참가자 모집 지역의 발견이 창업의 시작이 되다!"
   },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53613&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "안녕하세요. 광운대학교 교육혁신원 원격교육지원센터 입니다. 본 설문은 광운대 X+AI 바이오헬스 강좌 교육과정 요구도 조사를 위한 것입니다."
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512000&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2026학년도 겨울계절수업 신라대학교 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=171354&pageUnit=10": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "대학생활-공지사항 상세보기 - 제목, 부서, 카테고리, 내용, 파일 정보 제공"
-  },
-  "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897475&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "※ 기술의 사업화 트랙, 「ST-STARTLINE」에서 출발하여 「ST-GRANT(Pre-Track, Fast-Track)」로 연계하여 지원합니다."
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726885": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2026년도 국립부경대학교 대학공무직 채용시험 시행 계획을 다음과 같이 공고하오니 대학발전에 기여할 유능한 인재의 많은 지원 바랍니다."
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367812&mode=view&no=323": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
-  },
   "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=277389&mode=view": {
    "at": "2026-11-27",
    "v": 3,
@@ -1419,11 +1223,6 @@
    "at": "2026-11-27",
    "v": 3,
    "desc": "1. 모집부문 및 상세내용 * 공통 자격요건 ㆍ학력 : 무관 ㆍ나이/성별 : 무관 *담당업무 ㆍ대학원 녹화 및 편집 등 *우대사항 ㆍ해당직무 근무경험 (프리미어 가능자 우대) *근무조건 ㆍ근무형태 : 프리랜서 ㆍ…"
-  },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=141659&mode=view": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "교수학습혁신센터 교수학습혁신센터는 대학원생을 위한 학습 및 연구 노하우를 담은 「Learning tips」을 정기적으로 발간하고 있습니다."
   },
   "post:경희대학교:323502": {
    "at": "2026-11-26",
@@ -1435,11 +1234,6 @@
    "v": 3,
    "desc": "전국대학노동조합 명지대학교지부로부터 교섭 요구가 있어 노동조합 및 노동관계조정법 시행령 제 14 조의 3 에 따라 단체교섭 요구 사실을 아래와 같이 공고합니다 ."
   },
-  "post:전북대학교:219504": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "사무국 총무과 우리 대학교 학생 예비군 대원들의 2026년도 3차 훈련 공고를 붙임과 같이 안내해 드립니다."
-  },
   "url:https://www.inha.ac.kr/bbs/kr/8/46051/artclView.do": {
    "at": "2026-11-28",
    "v": 3,
@@ -1449,21 +1243,6 @@
    "at": "2026-11-27",
    "v": 3,
    "desc": "모집 요건 가. 지원자격 : 학사 학위 이상 소지자 나. 지원조건 : 조교 임용규정에 결격 사유가 없는 자"
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627054&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "안녕하세요 유아교육 조교입니다. LG전자 평택어린이집에서 보육교사를 채용한다고 합니다. 자세한 내용은 첨부파일 참고 부탁드립니다."
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70937": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53611&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "안녕하십니까, 2026년도 광운대학교 제60대 졸업준비위원회입니다. 2026학년도 2학기 졸업 앨범 촬영 일정을 아래와 같이 안내드립니다."
   },
   "post:고려대학교:000060000000061631": {
    "at": "2026-12-05",
@@ -1480,11 +1259,6 @@
    "at": "2026-11-27",
    "v": 3,
    "desc": "공과대학에서는 매년 각 학과(전공)별로 학부 연구생들의 연구 성과를 공유하는 학술대회를 개최하고 있습니다."
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=171350&pageUnit=10": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "국내 대학간 학술교류 협정에 따라 2026학년도 동기 계절수업 국립군산대 학점 교류 수학에 대하여 다음과 같이 안내하오니 수학을 희망하는 학생들은 기한 내 신청하여 주시기 바랍니다."
   },
   "url:https://www.pknu.ac.kr/main/163?action=view&no=726848": {
    "at": "2026-11-28",
@@ -1511,11 +1285,6 @@
    "v": 3,
    "desc": "명지대학교 생활관에서는 2027 학년도 1 학기 재학생 입사 신청 안내를 생활관 홈페이지에 게시하였으니 확인하여 주시기 바랍니다 ."
   },
-  "post:전북대학교:219487": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "2. 일시 : 11.26(목) ~ 11.28(토) (23시간) ※ 공결요청서는 발급 가능하나, 무조건 공결 처리가 되는 서류가 아니므로 교육 신청할 경우 사전에 수업 담당 교수님께 확인 후 신청 바랍니다."
-  },
   "url:https://www.inha.ac.kr/bbs/kr/8/46059/artclView.do": {
    "at": "2026-11-29",
    "v": 3,
@@ -1527,37 +1296,6 @@
    "at": "2026-11-27",
    "v": 3,
    "desc": "대학교육혁신원 교수학습혁신센터에서는 XR 콘텐츠를 활용한 실감형 수업 운영을 지원할 보조 인력을 다음과 같이 모집하니, 관심 있는 학생들의 많은 지원 바랍니다."
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627029&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "희망 학과(전공)을 부전공으로 이수하고자 하는 학생은 아래 내용을 참고하여 부전공을 신청하여 주시기 바랍니다."
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70936": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53609&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897462&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726875": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "□ 원어민교수님과의 Free talking 수업(2개) 추가된 사항 아래 시간표와 같이 안내드립니다.(굵은 글씨체)"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367810&mode=view&no=322": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
   },
   "url:https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?article.offset=0&articleLimit=10&articleNo=232388034&mode=view&ref=calendar&srYearMonth=2026-11": {
    "at": "2026-11-25",
@@ -1576,61 +1314,6 @@
    "tries": 2,
    "desc": "반도체 설계 분야 취업을 준비하고 있다면 , 이론보다 먼저 “ 실제 설계 경험 ” 을 쌓아보세요 . 본 교육과정은 고용노동부 K- 디지털 트레이닝 (KDT) 사업의 일환으로 , 실습 중심 커리큘럼을 통해 현업에…"
   },
-  "url:https://www.inha.ac.kr/bbs/kr/8/46055/artclView.do": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "프런티어창의대학에서는 학부 재학생을 대상으로 교양교육 만족도 조사를 실시합니다 . 참여하신 분들 중 추첨을 통해 ✨ 커피 기프티콘을✨ 증정하오니 많은 관심과 참여 바랍니다 . ▫️ 대상 : 2026 학년도…"
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53608&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "1. 초빙 분야 및 인원 가 . 일반전임 ( 정년트랙 ) 전자정보공과대학 전자공학과 학과 ( 부 ) 별 인원 전자통신공학과 전자융합공학과 전기공학과 전자재료공학과 반도체시스템공학부 인공지능융합대학 컴퓨터정보공학부…"
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627027&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "학생들은 기한 내에 KUTIS에서 신청 후 신청서를 출력하여 1전공 희망 전공 사무실에 제출하시기 바랍니다. ex) 가전공 일문, 희망전공 프문 -> 일어일문전공 사무실에서 도장 날인 후 프랑스어문전공 사무실에 제출"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70935": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897452&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "□ 사업기간: 2026. 11. ~ 2027. 2. □ 지원대상: 서울과학기술대학교 1~4학년 재학생으로 구성된 2명 이상의 팀"
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53605&tpage=1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "경력개발팀에서는 우리 학생들의 진로탐색과 취업역량 강화를 위해 취업박람회를 개최합니다."
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726861": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "앵커본부 파워반도체 분야의 글로벌 기술 동향과 산업 발전 방향을 살펴볼 수 있는 「WBGS 2026 제10회 와이드밴드갭 반도체 국제심포지엄」이 개최됩니다."
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/46053/artclView.do": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "인하대학교 사범대학 국어교육과에서는 아래와 같이 사무원 ( 행정조교 ) 을 채용하오니 많은 관심과 지원 바랍니다 ."
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70934": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897428&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "· 그냥 누군가와 소소한 일상을 공유하고 싶을 때 · 따뜻한 차 한잔과 고급 디저트가 필요할 때 · 바쁜 대학원 생활 중 가볍게 들러서 에너지를 채우고 싶을 때 · 마음 맞는 친구들과 편하게 수다 떨면서 힐링하고…"
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627021&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
   "url:https://www.inha.ac.kr/bbs/kr/8/46048/artclView.do": {
    "at": "2026-11-30",
    "v": 3,
@@ -1638,92 +1321,11 @@
    "tries": 0,
    "desc": "취업 준비, 어디서부터 시작해야 할지 막막하신가요? 실무 경험과 직무 스펙을 동시에 쌓을 수 있는 '일학습병행' 프로그램의 직무별 학생모집 설명회를 개최합니다."
   },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726856": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "농림축산식품부에서 학내 구성원 여러분의 든든한 아침을 응원하는 ‘천원의 아침밥’ 사업의 효과를 분석하고, 향후 운영 개선에 반영하고자 만족도 설문조사를 실시합니다."
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70931": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=626994&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367809&mode=view&no=321": {
-   "at": "2026-11-08",
-   "v": 2,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
-  },
-  "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897342&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "※ 당첨자 발표 : 12월 중 도서관 홈페이지 ※ 문의 : 도서관 970-9041 [국제교류처] 2026학년도 하반기 무료 영어 클리닉(English Clinic) 참여자 모집(재학생/교직원, 그룹상담 가능)…"
-  },
-  "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897275&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "\"오늘 공강인데 누구랑 가볍게 수다 떨 사람~?“ \"집단상담? 심리치료? 너무 무겁고 내 깊은 이야기 하기 부담스러웠다면?\" 마음나눔카페로 오세요!"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70929": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367805&mode=view&no=320": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "포스터 큐알 코드 및 아래 링크 참조 사전신청 후 참석자에게 기념품을, 모든 참석자에게 다과를 드립니다. 페이스북"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70928": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367803&mode=view&no=318": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "안녕하세요, 이화정치연구소입니다. 2026년 11월 3일 치러진 미국 중간선거를 바탕으로, 선거 결과가 미국 정치 지형에 어떤 변화를 가져올지 함께 살펴보는 콜로키움을 엽니다."
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70927": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
   "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70883": {
    "at": "2026-11-10",
    "v": 2,
    "err": "글 화면에 그 글의 제목이 없음",
    "tries": 0
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367797&mode=view&no=317": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "※ 본 프로그램은 금융감독원 2차 필기시험 합격자만 신청 가능 합니다. 금융감독원 2차 필기시험에 합격했다면? 금융감독원의 다양한 직렬에서 재직 중인 이화 선배들을 직접 만나 면접 준비 전략을 듣고, 자기소개서…"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367745&mode=view&no=326": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "학부 참여 링크 대학원 참여 링크 문의: 학생지원팀(T. 02-3277-3863, 2277 / E. student@ewha.ac.kr ) 페이스북"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367714&mode=view&no=326": {
-   "at": "2026-11-08",
-   "v": 2,
-   "none": "본문 첫 문장을 확신할 수 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367684&mode=view&no=326": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "※ 지원기간 중 ‘ 이화여자대학교 직원 채용 홈페이지 ’ 를 통한 인터넷 지원만 가능함 [ 문의처 ] 이화여자대학교 총무처 인사팀 페이스북"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367643&mode=view&no=326": {
-   "at": "2026-11-08",
-   "v": 2,
-   "desc": "1. 첨부의 수강안내문을 반드시 읽어 보시기 바랍니다. 2. 강의시간표 조회( 2026.10.30.( 금) 09:00부터 ): 홈페이지&rarr;학사안내&rarr; 강의시간표/계획안"
   },
   "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=897586&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
    "at": "2026-11-27",
@@ -2020,10 +1622,10 @@
    "none": "본문 첫 문장을 확신할 수 없음"
   },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271851&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-11",
-   "v": 2,
+   "at": "2026-12-09",
+   "v": 3,
    "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
+   "tries": 2
   },
   "url:https://www3.chosun.ac.kr/bbs/chosun/117/282686/artclView.do": {
    "at": "2026-11-26",
@@ -2140,10 +1742,10 @@
    "desc": "- 모집: 2026년 11월 15일(일) 24:00까지 - 신청: 모집폼( https://moaform.com/q/DbO6rt ) [양식] 신청서 업로드"
   },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271848&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-11",
-   "v": 2,
+   "at": "2026-12-09",
+   "v": 3,
    "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
+   "tries": 2
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367858&mode=view&no=332": {
    "at": "2026-11-09",
@@ -2344,10 +1946,10 @@
    "desc": "안녕하세요, 세종대학교 학생 여러분! 학생생활상담소 입니다. 친구/동아리 관계 갈등, 조별 과제 및 팀 활동에서의 어려움, 혹은 \"내 마음을 말하면 관계가 나빠질까?\" 하는 고민을 해본 적이 있으신가요?"
   },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271862&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-11-12",
-   "v": 2,
+   "at": "2026-12-09",
+   "v": 3,
    "err": "글 화면에 그 글의 제목이 없음",
-   "tries": 0
+   "tries": 2
   },
   "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=141723&mode=view": {
    "at": "2026-11-10",
@@ -12456,6 +12058,411 @@
    "at": "2026-12-08",
    "v": 3,
    "desc": "안녕하세요 유아교육 조교입니다. 자세한 내용은 첨부파일 참고 부탁드립니다."
+  },
+  "post:서울시립대학교:31994": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "서울시립대학교 생활관에서는 학생들의 주거 환경과 공동체 문화를 더욱 풍요롭게 만들기 위해 Residential College(RC) 사업을 함께 이끌어 갈 역량 있는 Residential Assistant(RA)…"
+  },
+  "url:https://kau.ac.kr/kaulife/notice.php?code=s1101&mode=read&seq=11594": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "나 . 모집인원 (12 개 시 627 명 ) 다 . 신청기간 : (1 순위 ) 12. 9.( 수 ) / (2,3 순위 ) 12. 10.( 목 ) ~ 12. 11.( 금 )"
+  },
+  "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=278662&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "post:동국대학교:26767246": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512708&mCode=MN095&mgr_seq=3&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.sejong.ac.kr/kor/intro/notice1.do?article.offset=0&articleLimit=10&articleNo=897766&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.smu.ac.kr/webzine/today.do?article.offset=0&articleLimit=10&articleNo=771029&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "우리 대학 일반대학원 스포츠ICT융합학과 윤주희 연구교수가 스포츠과학과 공학, 인공지능 기술을 융합한 연구를 통해 고령자의 신체기능을 정량적으로 평가하고 근감소증을 선별하는 새로운 가능성을 제시했다."
+  },
+  "url:https://www3.chosun.ac.kr/bbs/chosun/117/283315/artclView.do": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "안녕하세요! 조선대학교 인권센터입니다. 광주여성의전화의 물품 지원을 받아 재학생 여러분의 안전한 일상과 스토킹·교제폭력 예방을 위해 재학생 권익보호 캠페인 2탄! 안심키트 배부 를 진행합니다!"
+  },
+  "url:https://www.knou.ac.kr/bbs/knou/51/824646/artclView.do": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "대상별 자소서 & 면접 마스터 학생통합서서비스센터 진로 ･ 심리상담실에서는 재학생을 대상으로 AI 를 활용한 자기소개서 면접 특강을 마련하였습니다 . 많은 관심과 신청 부탁드립니다 . ▣ 특강 개요 특강 일시 신청…"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368428&mode=view&no=336": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "이화여자대학교 학교폭력예방연구소에서는 행정원 및 조교를 채용하고자 하오니, 성실한 분들의 많은 지원을 바랍니다."
+  },
+  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53820&tpage=1": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "안녕하세요! <학생부종합전형 입학생 종단연구>의 일환으로 재학생의 대학만족, 대학생활적응에 관한 학생들의 의견을 듣고자 설문조사를 시행 합니다."
+  },
+  "post:동국대학교 WISE캠퍼스:521563": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "post:전북대학교:220829": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.inha.ac.kr/bbs/kr/8/46378/artclView.do": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.konkuk.ac.kr/bbs/konkuk/234/1214150/artclView.do": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "매크로 등 자동화 프로그램 이용 / 수강권 매매를 통한 부정 수강신청은 다른 학생의 정당한 수강신청 기회를 빼앗는 명백한 부정행위 입니다 . 교무처 학사팀은 2027 학년도 1 학기 수강신청부터 매크로 사용 및…"
+  },
+  "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=161338&mode=view&noCat=514": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "학생활동 26학년도 동계방학 학생회관 냉·난방기 교체 및 석면제거 공사에 따라 안전사고 예방을 위하여 학생회관 2층 여학생휴게실을 임시 폐쇄합니다. 학우 여러분의 너른 양해 바랍니다."
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71255": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627580&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "안녕하세요 유아교육 조교입니다. 시립갈현어린이집에서 보육교사를 채용한다고 합니다. 자세한 내용은 첨부파일 참고 부탁드립니다."
+  },
+  "post:서울시립대학교:31992": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "< 각 숙소별 입실 자격 및 숙소사용료 등이 상이하오니 확인 부탁드립니다 .>"
+  },
+  "url:https://www.sejong.ac.kr/kor/intro/notice1.do?article.offset=0&articleLimit=10&articleNo=897754&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "에듀테크 기반 수업 경험 공유 및 성과 확산을 위한 라운드테이블형 환류 프로그램으로, 간단한 점심 식사와 함께 수업 현장의 다양한 경험과 의견을 자연스럽게 나누는 시간을 마련하였습니다."
+  },
+  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512696&mCode=MN095&mgr_seq=3&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "우리 처에서는 2013년부터 의약품 안전 정책에 대한 홍보 활동 등에 국민이 직접 참 여할 수 있는 의약품안전지킴이 제도를 운영하고 있습니다."
+  },
+  "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=278648&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "우리 대학 학생들이 자신의 역량을 인증하고 특별한 배지를 만들어 가질 수 있는 기회를 제공합니다."
+  },
+  "url:https://www3.chosun.ac.kr/bbs/chosun/117/283305/artclView.do": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "교육혁신원 교육과정관리팀에서는 교수자와 학생 간의 밀착 지도 및 소통을 통해 재학생의 글쓰기 역량 향상을 지원하고자 글쓰기 소모임 <글숲>을 운영합니다. 재학생 여러분의 많은 관심과 참여 바랍니다. 🗓 운영기간"
+  },
+  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53819&tpage=1": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "아래 사항을 참고하여 기간 내에 신청하시기 바랍니다. 1. 접수 기간 2026. 12. 21.(월) ~ 12. 30.(수) 10:00 ~ 16:00 (점심시간 12:00~13:00 제외)"
+  },
+  "url:https://www.inha.ac.kr/bbs/kr/8/46371/artclView.do": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "안녕하세요 원격교육지원센터입니다. 여러분의 많은 관심과 참여 바랍니다. 1. 대상 : 인하대학교 구성원 (외국인인 경우 한국어 의사소통 가능자)"
+  },
+  "post:전북대학교:220827": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "국제기구 인턴십과 국제개발협력 분야 진로에 관심 있는 여러분을 초대합니다! 🙌 2026년 국제기구 인턴들의 생생한 경험담부터 2027년 인턴십 사업 정보, 국제개발협력(ODA) 분야 진로 특강까지 한자리에서…"
+  },
+  "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=161322&mode=view&noCat=513": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "대학교육혁신사업단에서는 다음과 같이 2026 학년도 대학혁신지원사업 운영과 관련하여 보조인력을 모집하오니 많은 관심 부탁드립니다 ."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368425&mode=view&no=335": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "■ 강연 소개 인공지능은 이제 정보를 제공하는 도구를 넘어, 인간의 감정에 반응하고 위로를 건네며 심리적 어려움을 털어놓는 대화 상대로 우리 일상에 들어오고 있다."
+  },
+  "post:서울시립대학교:31993": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "안녕하세요 ~ 공학교육혁신센터입니다 . 2026 겨울방학 동안 미래유망산업 중 하나인 ‘ 드론 국가자격증 3 종 교육 ’ 을 실시합니다 . 방학동안 자격증을 취득하여 역량을 업그레이드 하고자 하는 공학계열 학부…"
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71254": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.sejong.ac.kr/kor/intro/notice1.do?article.offset=0&articleLimit=10&articleNo=897753&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "2027 학년도 1 학기 새날관 행복기숙사 입사 할 재학생을 아래와 같이 모집하오니 입사를 희망하는 재학생들은 아래 사항을 준수하여 입사신청 하시기 바랍니다 ."
+  },
+  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53806&tpage=1": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "1) 행사주제 : 과학자본으로 바라보는 과학문화 2) 일시 / 장소 : 2026. 12. 16.( 수 ) 10:00~17:00 / 코엑스 아셈볼룸 및 세션룸"
+  },
+  "url:https://www.inha.ac.kr/bbs/kr/8/46370/artclView.do": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "안녕하세요 원격교육지원센터입니다 서울 예술의 전당이 선별한 우수 공연을 고화질 영상으로 담아, 정석학술정보관 1층 I-META SPACE 대형 미디어 월에서 상영하오니 여러분의 많은 관심과 참여 바랍니다."
+  },
+  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627578&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "졸업사정 이수구분변경 신청서를 제출하고자 하는 학생들은 이하의 졸업사정이수구분변경신청서 양식을 다운받아 KUTIS에서 본인이 수강한 과목, 수강 년도 및 학기, 학수코드를 확인하고 이수구분을 변경해야 합니다."
+  },
+  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512695&mCode=MN095&mgr_seq=3&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "본 행사는, 올 한해 WDC와 연계한 시민참여 프로그램 활동 내용을 공유하는 자리로, 사업 참여자 간의 대담과 더불어 활동 전시 및 크리스마스 플리마켓 운영, 체험프로그램 및 퀴즈 경품 이벤트 등 다양한…"
+  },
+  "post:전북대학교:220825": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "2026학년도 동기 계절수업 수강 취소기간을 안내하오니 참고하시기 바랍니다. 환불금액 개강 전 수강취소 수강료 전액 환불"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368404&mode=view&no=332": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "나 . 현장설명 1) 일시 : 2026 년 12 월 16 일 ( 수 ) 14:00 ( 시간내 본관 208 호 구매팀 도착분에 한함 )"
+  },
+  "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=161316&mode=view&noCat=500": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "2027년 2월 조기졸업을 희망하는 학생은 아래의 조기졸업 신청서(첨부서류 포함)를 작성하여 해당 주전공 학과로 제출하여 주시기 바랍니다."
+  },
+  "post:서울시립대학교:31990": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512689&mCode=MN095&mgr_seq=3&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "2026 학년도 2 학기 기말고사 시행 일정 및 시험 응시자 유의사항을 다음과 같이 안내합니다 . 최근 AI ‧ 스마트기기를 활용한 시험 부정행위에 대한 사회적 우려가 증가함에 따라 , 부정행위를 예방하고 공정한…"
+  },
+  "post:전북대학교:220819": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "2026학년도 2학기 기말 강의평가를 다음과 같이 실시하오니 많은 참여 바랍니다."
+  },
+  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627574&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "가. 모집인원: 총 59명 (수원캠퍼스: 50명, 서울캠퍼스: 9명)(단위: 명)"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368402&mode=view&no=331": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "조선일보사, 조선일보미디어연구소, 한글학회가 주관하고 교육부에서 후원하는 필전2026-조선 백일장 대회가 아래와 같이 열린다고 하오니, 관심 있는 학생은 아래 내용과 첨부파일을 참고하여 지원하시기 바랍니다."
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71253": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "post:전북대학교:220817": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "(어학연수 + AI 기업탐방 + AI 특강 + 문화체험) ※ 지원요건이 변경되었습니다. 확인후 지원 바랍니다. 관심있는 학우분들의 많은 지원 바랍니다."
+  },
+  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512686&mCode=MN095&mgr_seq=3&mode=view": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "안녕하십니까, 부산대학교 AX·정보화혁신본부입니다. 본 설문은 부산대학교에서 제공하는 각종 정보서비스에 대한 교내 구성원의 만족도를 파악하고, 개선점을 찾아 정보화사업 추진 및 정보서비스 품질 고도화 시 반영을…"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368311&mode=view&no=337": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "※ 2026 학년도 제 1 학기부터 본교 강의평가 명칭을 ‘ 수강소감 ’ 으로 변경하고 평가 문항을 전면 개편함 수강소감 ( 강의평가 ) 설문 결과는 교수 ・ 학습 질 제고의 중요한 기초자료이므로 적극 참여하여…"
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71252": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368284&mode=view&no=337": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "아직 2026년 인권 및 폭력예방교육을 이수하지 않으셨나요? 올해가 지나기 전 필수교육도 이수하고, 따뜻한 커피도 받아가세요!"
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71251": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368253&mode=view&no=337": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "이화여자대학교 기술사업화센터에서는 본교의 우수 연구성과와 기술사업화 유망기술을 소개하고, 대학·기업·지역사회 간 협력을 기반으로 기술이전 및 기술사업화를 활성화하고자 「Tech-Biz EWHA 2026」 을…"
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71250": {
+   "at": "2026-12-08",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368251&mode=view&no=337": {
+   "at": "2026-12-08",
+   "v": 3,
+   "desc": "자세한 내용은 대학원 홈페이지에서 확인하여 주시기 바랍니다. 1. 원서접수 일시: 2026. 11. 30.(월) 13:00 ~ 12. 10.(목) 17:00"
+  },
+  "url:https://kau.ac.kr/kaulife/notice.php?code=s1101&mode=read&seq=11596": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "경기도 내 저소득층의 주거지원을 위한 「 2026 년 2 차 매입임대 예비입주자 모집공고 」 가 있으니 학생들의 많은 관심 바랍니다 ."
+  },
+  "post:서울시립대학교:31996": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "서울시립대학교 청년취업사관학교 AI 융합 전문가 과정 Ⅱ AI 영상·광고 콘텐츠 제작 과정"
+  },
+  "post:중앙대학교:30402": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.yonsei.ac.kr/bbs/wj/104/944822/artclView.do": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "최근 시험 응시와 관련하여 발생하는 부정행위 예방을 목적으로 다음과 같이 [시험 응시 유의사항 및 부정행위 예방 안내] 매뉴얼을 안내드립니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368428&mode=view&no=332": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "이화여자대학교 학교폭력예방연구소에서는 행정원 및 조교를 채용하고자 하오니, 성실한 분들의 많은 지원을 바랍니다."
+  },
+  "url:https://www.pknu.ac.kr/main/163?action=view&no=727245": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "4단계 BK21 대학원혁신지원사업에서는 2026-2학기 대학원생 핵심역량 진단검사를 아래와 같이 시행하오니 대학원생 여러분의 많은 관심과 참여 바랍니다."
+  },
+  "post:경희대학교:323750": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.knou.ac.kr/bbs/knou/51/824673/artclView.do": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=142709&mode=view": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "디지털교육혁신원 디지털교육혁신원 교육혁신팀에서 다음과 같이 영상콘텐츠 제작을 위한 프리랜서 작가를 모집하오니 많은 지원 부탁드립니다."
+  },
+  "url:https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&menu_dvs_cd=0701&mode=V&no=2516644&site_dvs_cd=kr": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11735&searchGbn=0&searchOrderSort=0": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "강원앵커 [4-3 지역산업 선도 전문인재 양성] 사업에서는 FPLC(고속 단백질 액체 크로마토그래피) 재직자 교육 을 운영합니다."
+  },
+  "url:https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?paged=1&slug=2025-2%ED%95%99%EA%B8%B0-%EC%9D%BC%EB%B0%98%EB%8C%80%ED%95%99%EC%9B%90-%EA%B5%90%ED%95%99%ED%8C%80-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91%EC%95%88%EB%82%B46-13": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "안녕하세요. 숭실대학교 일반대학원 교학팀입니다. 일반대학원 교학팀에서 2027-1학기 교육 연구 조교 를 모집하니 많은 지원 바랍니다."
+  },
+  "url:https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=976": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "※ 미등록제적, 휴학연한초과 제적, 재학연한초과 제적이 발생하지 않도록 등록 일정 및 본인의 수학학기를 확인하여 주시기 바랍니다."
+  },
+  "url:https://www.yonsei.ac.kr/bbs/sc/58/944818/artclView.do": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71257": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627597&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "post:서울시립대학교:31995": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "자비유학 프로그램 1.프로그램 개요 -교환학생 프로그램과는 별도로 학생 본인이 원하는 외국의 대학에서 한 학기나1년 동안 수학하고 돌아와서 학점을 인정받을 수 있는 프로그램으로 유학 대상기관은 우리대학교의…"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368425&mode=view&no=331": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "■ 강연 소개 인공지능은 이제 정보를 제공하는 도구를 넘어, 인간의 감정에 반응하고 위로를 건네며 심리적 어려움을 털어놓는 대화 상대로 우리 일상에 들어오고 있다."
+  },
+  "url:https://www.pknu.ac.kr/main/163?action=view&no=727242": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "1. 지원대상 : 본교 재학중인 외국인 대학원생 ( 수료후 연구생 포함 )"
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71256": {
+   "at": "2026-12-09",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368404&mode=view&no=328": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "나 . 현장설명 1) 일시 : 2026 년 12 월 16 일 ( 수 ) 14:00 ( 시간내 본관 208 호 구매팀 도착분에 한함 )"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368402&mode=view&no=327": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "조선일보사, 조선일보미디어연구소, 한글학회가 주관하고 교육부에서 후원하는 필전2026-조선 백일장 대회가 아래와 같이 열린다고 하오니, 관심 있는 학생은 아래 내용과 첨부파일을 참고하여 지원하시기 바랍니다."
+  },
+  "url:https://www.pknu.ac.kr/main/163?action=view&no=727240": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "국립부경대학교의 2026년도 귀속 연말정산 업무를 보조할 일용직원 채용을 다음과 같이 공고하오니 유능한 인재의 많은 지원 바랍니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368400&mode=view&no=325": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "※ 본 내용은 추가모집 건이며, 기존에 신청하셨던 분들은 재신청 하시지 않아도 됩니다. 근무가 가능한 학생들은 아래 유의사항 확인 후 신청하시기 바랍니다."
+  },
+  "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11734&searchGbn=0&searchOrderSort=0": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "춘천캠퍼스 후원의 집 「주식회사 소온」 에서 연말 특별 할인 이벤트를 진행하오니, 많은 관심과 이용 바랍니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368399&mode=view&no=324": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "아래 메뉴에서 이번 학기 채플 출결 현황을 반드시 확인 하시기 바랍니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368361&mode=view&no=334": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "2027학년도 편입학전형 필답고사 시행에 따라 수험생 및 학부모 등 대규모 인원의 교내 방문이 예정되어 있습니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368311&mode=view&no=334": {
+   "at": "2026-12-09",
+   "v": 3,
+   "desc": "※ 2026 학년도 제 1 학기부터 본교 강의평가 명칭을 ‘ 수강소감 ’ 으로 변경하고 평가 문항을 전면 개편함 수강소감 ( 강의평가 ) 설문 결과는 교수 ・ 학습 질 제고의 중요한 기초자료이므로 적극 참여하여…"
   }
  },
  "titleCheckV": 2

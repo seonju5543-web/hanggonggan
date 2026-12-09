@@ -1,7 +1,27 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[일반] [입학처] (커피쿠폰 제공) 2026학년도 입학생 종단연구 설문조사 - 1학년 재학생 대상",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53820&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-08",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "desc": "안녕하세요! <학생부종합전형 입학생 종단연구>의 일환으로 재학생의 대학만족, 대학생활적응에 관한 학생들의 의견을 듣고자 설문조사를 시행 합니다."
+  },
+  {
+   "title": "[학사] 2027학년도 1학기 재입학 전형 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53819&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-08",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-08",
+   "desc": "아래 사항을 참고하여 기간 내에 신청하시기 바랍니다. 1. 접수 기간 2026. 12. 21.(월) ~ 12. 30.(수) 10:00 ~ 16:00 (점심시간 12:00~13:00 제외)"
+  },
   {
    "title": "[국제학생] [Alumni Interview Relay12] From International Student to Software Developer in Korea: Universe",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53802&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -74,7 +94,8 @@
    "campus": "",
    "src": "b09cb042",
    "foundAt": "2026-12-08",
-   "desc": "교육 세부 내용 학습주제 학습내용 - 현업에서의 실제 프로젝트로 보는 개발 방식의 변화"
+   "desc": "교육 세부 내용 학습주제 학습내용 - 현업에서의 실제 프로젝트로 보는 개발 방식의 변화",
+   "thumb": "data/news/img/da013f3db6c47c59.webp"
   },
   {
    "title": "[외부] [식품의약품안전처]제14기 의약품안전지킴이 모집",
@@ -84,7 +105,8 @@
    "campus": "",
    "src": "b09cb042",
    "foundAt": "2026-12-08",
-   "desc": "가 . 모집대상 : 의약품 안전 정책에 관심 있는 만 18 세 이상 누리소통망 (sns) 사용자"
+   "desc": "가 . 모집대상 : 의약품 안전 정책에 관심 있는 만 18 세 이상 누리소통망 (sns) 사용자",
+   "thumb": "data/news/img/fff11bd8bd328a37.webp"
   },
   {
    "title": "[외부] 2026 과학기술문화 컨퍼런스(STCC 2026) 행사 개최 안내",
@@ -94,7 +116,9 @@
    "school": "광운대학교",
    "campus": "",
    "src": "b09cb042",
-   "foundAt": "2026-12-08"
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/2652496fba241ddf.webp",
+   "desc": "1) 행사주제 : 과학자본으로 바라보는 과학문화 2) 일시 / 장소 : 2026. 12. 16.( 수 ) 10:00~17:00 / 코엑스 아셈볼룸 및 세션룸"
   },
   {
    "title": "[일반] 네트워크, 정보시스템 및 대표 홈페이지 복구 안내",
@@ -399,25 +423,6 @@
    "foundAt": "2026-11-23",
    "thumb": "data/news/img/d01394b069bde52c.webp",
    "desc": "가 . 사 업 명 : 꿈이지 대학생 멘토단 모집 나 . 모집대상 : 대학생 00 명 (* 휴학생 지원 가능 )"
-  },
-  {
-   "title": "[학사] 집중상담기간(KW All Care Week) 만족도 및 개선 사항 조사 참여 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53727&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-20",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-20",
-   "desc": "만족도 및 개선 의견 조사 안내 집중상담기간 운영에 대한 학생 여러분의 의견을 듣고자 설문조사를 실시합니다."
-  },
-  {
-   "title": "[국제학생] [Alumni Interview Relay11] From Kwangwoon to a Career in Korea : Do Thi Phuong Chi’s Journey",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53718&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-20",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-20"
   }
  ]
 }

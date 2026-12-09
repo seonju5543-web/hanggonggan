@@ -1,7 +1,66 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "2027학년도 1학기 학사과정 재입학 시행 공고",
+   "url": "https://www.jbnu.ac.kr/web/Board/220829/detailView.do",
+   "postedAt": "2026-12-08",
+   "postId": "220829",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[홍보] 전북국제협력진흥원 <국제기구 인턴십 2026 성과공유회 & 2027 사업설명회 개최 안내>",
+   "url": "https://www.jbnu.ac.kr/web/Board/220827/detailView.do",
+   "postedAt": "2026-12-08",
+   "postId": "220827",
+   "kind": "행사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-08",
+   "desc": "국제기구 인턴십과 국제개발협력 분야 진로에 관심 있는 여러분을 초대합니다! 🙌 2026년 국제기구 인턴들의 생생한 경험담부터 2027년 인턴십 사업 정보, 국제개발협력(ODA) 분야 진로 특강까지 한자리에서…",
+   "thumb": "data/news/img/785d60394954d62a.webp"
+  },
+  {
+   "title": "2026학년도 동기 계절수업 수강 취소 기간 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/220825/detailView.do",
+   "postedAt": "2026-12-08",
+   "postId": "220825",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-08",
+   "desc": "2026학년도 동기 계절수업 수강 취소기간을 안내하오니 참고하시기 바랍니다. 환불금액 개강 전 수강취소 수강료 전액 환불"
+  },
+  {
+   "title": "2026학년도 2학기 기말 강의평가 실시 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/220819/detailView.do",
+   "postedAt": "2026-12-08",
+   "postId": "220819",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-08",
+   "desc": "2026학년도 2학기 기말 강의평가를 다음과 같이 실시하오니 많은 참여 바랍니다."
+  },
+  {
+   "title": "[해외파견] 2026-동계 JBNU English & AI 글로벌 챌린지 파견 프로그렘 추가 선발 안내(마지막 모집)",
+   "url": "https://www.jbnu.ac.kr/web/Board/220817/detailView.do",
+   "postedAt": "2026-12-08",
+   "postId": "220817",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/ab9893598430af3c.webp",
+   "desc": "(어학연수 + AI 기업탐방 + AI 특강 + 문화체험) ※ 지원요건이 변경되었습니다. 확인후 지원 바랍니다. 관심있는 학우분들의 많은 지원 바랍니다."
+  },
   {
    "title": "전북대-호원대 연합 창업 페스티벌 및 콘서트 안내 (12.11. 금)",
    "url": "https://www.jbnu.ac.kr/web/Board/220794/detailView.do",
@@ -413,65 +472,6 @@
    "foundAt": "2026-11-27",
    "thumb": "data/news/img/7a275a1c9fc19a37.webp",
    "desc": "교육혁신본부 교육혁신부 안녕하세요, 국립대학육성사업 AIX-PBL센터입니다. 2026학년도 2학기 AIX-PBL 교과목의 운영 성과를 점검하고 더 나은 수업 지원 방안을 마련하기 위해 만족도 조사를 진행합니다."
-  },
-  {
-   "title": "[법정의무교육 관련] 2026 장애 인식개선 캠페인 운영 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220367/detailView.do",
-   "postedAt": "2026-11-27",
-   "postId": "220367",
-   "kind": "생활",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-27",
-   "desc": "- 함께하는 우리, 하나 되는 캠퍼스- 1. 행사일시: 2026. 12. 2.(수) 11:00~14:00 / 행사 운영 상황에 따라 종료시간 변경 가능"
-  },
-  {
-   "title": "[학생지원과/전북특별자치도]전세사기 피해 예방을 위한 전월세 안심계약 상담서비스 홍보",
-   "url": "https://www.jbnu.ac.kr/web/Board/220366/detailView.do",
-   "postedAt": "2026-11-27",
-   "postId": "220366",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/56f518db1fa2c873.webp",
-   "desc": "전북특별자치도에서는 도민의 전세사기 피해를 예방하고 안전한 임대차계약을 지원하기 위해 「 전월세 안심계약 상담서비스 」 를 매월 둘째 · 넷째 화요일에 운영 합니다."
-  },
-  {
-   "title": "[학생지원과]학생총회 및 AI 부정행위 근절 행사에 따른 주차장 사용 제한 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220365/detailView.do",
-   "postedAt": "2026-11-27",
-   "postId": "220365",
-   "kind": "생활",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-27",
-   "desc": "우리 대학 총학생회에서 주관하는 학생총회 및 AI 부정행위 근절 행사가 아래와 같이 개최되오니 원활한 행사 진행 및 안전사고 예방을 위해 해당 구역의 주차장 사용을 제한 하고자 하오니 각 기관 ( 부서 ) 에서는…"
-  },
-  {
-   "title": "[해외파견] 2026-동계 JBNU English & AI 글로벌 챌린지 파견 프로그렘 선발 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220355/detailView.do",
-   "postedAt": "2026-11-26",
-   "postId": "220355",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-27",
-   "desc": "(어학연수 + AI 기업탐방 + AI 특강 + 문화체험) 관심있는 학우분들의 많은 지원 바랍니다."
-  },
-  {
-   "title": "[글로컬대학사업] 전북대학교 방위산업 맞춤형 인재양성 및 채용연계 협력 프로그램 기업 사전 면접(2차) 안내(~12/1까지 접수)",
-   "url": "https://www.jbnu.ac.kr/web/Board/220350/detailView.do",
-   "postedAt": "2026-11-26",
-   "postId": "220350",
-   "kind": "채용",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-11-26",
-   "desc": "방산AI부트캠프사업단 글로컬대학사업의 일환으로 국내 주요 방산기업과 함께하는 기업 사전면접(2차)을 진행하오니 많은 관심과 참여 바랍니다."
   }
  ]
 }

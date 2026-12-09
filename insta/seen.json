@@ -6035,6 +6035,84 @@
    "dir": "insta/pub/2700776002",
    "at": "2026-12-05",
    "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700039023",
+   "org": "재단법인 우양",
+   "name": "겨울장학",
+   "due": "2026-12-13",
+   "school": null,
+   "tplNo": 2,
+   "cards": 5,
+   "dir": "insta/pub/2700039023",
+   "at": "2026-12-08",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "0609001",
+   "org": "삼화지봉장학재단",
+   "name": "장학생",
+   "due": "2026-12-22",
+   "school": null,
+   "tplNo": 4,
+   "cards": 4,
+   "dir": "insta/pub/0609001",
+   "at": "2026-12-08",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2704397001",
+   "org": "사랑의열매",
+   "name": "바로바로론 사랑나눔장학생",
+   "due": "2026-12-12",
+   "school": null,
+   "tplNo": 1,
+   "cards": 5,
+   "dir": "insta/pub/2704397001",
+   "at": "2026-12-08",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "0694001",
+   "org": "인슐레이션코리아드림재단",
+   "name": "장학생",
+   "due": "2027-01-04",
+   "school": null,
+   "tplNo": 3,
+   "cards": 5,
+   "dir": "insta/pub/0694001",
+   "at": "2026-12-08",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2703680001",
+   "org": "소망교회",
+   "name": "소망장학생",
+   "due": "2027-01-08",
+   "school": null,
+   "tplNo": 1,
+   "cards": 5,
+   "dir": "insta/pub/2703680001",
+   "at": "2026-12-08",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2701094001",
+   "org": "광혜원면장학회",
+   "name": "장학생",
+   "due": "2026-12-30",
+   "school": null,
+   "tplNo": 2,
+   "cards": 5,
+   "dir": "insta/pub/2701094001",
+   "at": "2026-12-08",
+   "dates": "absolute"
   }
  ]
 }

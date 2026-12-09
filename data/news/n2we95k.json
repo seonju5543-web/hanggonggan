@@ -1,7 +1,19 @@
 {
  "school": "동국대학교 WISE캠퍼스",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "2027년 봄 학위수여식 관련 졸업연설자 모집 안내",
+   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521563",
+   "postedAt": "2026-12-08",
+   "postId": "521563",
+   "kind": "학사",
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "src": "b8e598c1",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/5d3e1f97f8f8e2c0.webp"
+  },
   {
    "title": "학부교육조사 시행-2026학년도 대학생활적응진단(D-CAT) 및 재학생 교육만족도 조사 ( ~12월 11일)",
    "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521452",

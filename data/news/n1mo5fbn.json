@@ -1,7 +1,38 @@
 {
  "school": "세종대학교",
- "updatedAt": "2026-12-08",
+ "updatedAt": "2026-12-09",
  "items": [
+  {
+   "title": "[2026.12.12.(토)] 긴급 점검으로 인한 온라인 서비스 일시중단 안내(Temporary Suspension of Online Services Due to Emergency Maintenance)",
+   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897766&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-08",
+   "school": "세종대학교",
+   "campus": "",
+   "src": "8a741b47",
+   "foundAt": "2026-12-08"
+  },
+  {
+   "title": "[신청] 2026-2학기 Learn & Lunch 안내(~12/18(금)까지)",
+   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897754&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-08",
+   "school": "세종대학교",
+   "campus": "",
+   "src": "8a741b47",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/ceedb2c5ff1cae6e.webp",
+   "desc": "에듀테크 기반 수업 경험 공유 및 성과 확산을 위한 라운드테이블형 환류 프로그램으로, 간단한 점심 식사와 함께 수업 현장의 다양한 경험과 의견을 자연스럽게 나누는 시간을 마련하였습니다."
+  },
+  {
+   "title": "2027-1학기 새날관 행복기숙사 재학생 입사 모집 안내",
+   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897753&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-08",
+   "kind": "생활",
+   "school": "세종대학교",
+   "campus": "",
+   "src": "8a741b47",
+   "foundAt": "2026-12-08",
+   "desc": "2027 학년도 1 학기 새날관 행복기숙사 입사 할 재학생을 아래와 같이 모집하오니 입사를 희망하는 재학생들은 아래 사항을 준수하여 입사신청 하시기 바랍니다 ."
+  },
   {
    "title": "「제3회 IoT & AI Open Platform Challenge(동계 개발자 챌린지)」 참가 학생 모집 안내",
    "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897498&article.offset=0&articleLimit=10",
