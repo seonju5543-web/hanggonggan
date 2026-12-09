@@ -941,6 +941,24 @@
    "by": "조세현",
    "action": "edit",
    "detail": "auto-bswj104944451artclviewdo — amount, amountValue, amountSpec"
+  },
+  {
+   "at": "2026-12-09 10:36 KST",
+   "by": "조세현",
+   "action": "merge",
+   "detail": "auto-533bnum5233cate0qidx5233 → auto-amepagescholarshipnotice-0uludy9 로 합침"
+  },
+  {
+   "at": "2026-12-09 10:36 KST",
+   "by": "조세현",
+   "action": "merge",
+   "detail": "auto-kuk2351213877artclviewdo → auto-amepagescholarshipnotice-0uludy9 로 합침"
+  },
+  {
+   "at": "2026-12-09 10:36 KST",
+   "by": "조세현",
+   "action": "edit",
+   "detail": "auto-eywordpaged1slug20262125 — type"
   }
  ]
 }
