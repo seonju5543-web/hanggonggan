@@ -1,8 +1,49 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-10",
- "count": 1495,
+ "count": 1498,
  "items": [
+  {
+   "title": "[인슐레이션코리아 드림재단] 2027년도 장학생 선발 관련 안내",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516670&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "attachments": [
+    {
+     "name": "대학(원)별 훈련일정",
+     "url": "https://plus.cnu.ac.kr/Upl/kr/20200818_2.hwp"
+    },
+    {
+     "name": "마이크로디그리과정",
+     "url": "https://plus.cnu.ac.kr/html/kr/26file/2026_di_2010.pdf"
+    },
+    {
+     "name": "붙임1. 2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://plus.cnu.ac.kr/_prog/_board/common/download.php?code=sub07_0713&ntt_no=2516670&atch_no=1"
+    },
+    {
+     "name": "붙임2. 2027 scholarship selection announcement by the insulation korea dream foundation(영문).pdf",
+     "url": "https://plus.cnu.ac.kr/_prog/_board/common/download.php?code=sub07_0713&ntt_no=2516670&atch_no=2"
+    },
+    {
+     "name": "학교홈페이지관리규정",
+     "url": "https://plus.cnu.ac.kr/Upl/kr/2025_homepage_3020.hwp"
+    }
+   ],
+   "deadlineHint": "신청기간: 2026. 12. 28.(월) ~ 2027. 1. 4.(월) 15시까지 4. 신청서류: 인슐레이션코리아 드림재단( www.ikdrea",
+   "school": "충남대학교",
+   "campus": "",
+   "foundAt": "2026-12-09",
+   "bodyDeadline": "2027-01-04",
+   "bodyDeadlineText": "2. 장학금액: 생활비성 장학금 1,200,000원 3. 신청기간: 2026. 12. 28.(월) ~ 2027. 1. 4.(월) 15시까지"
+  },
+  {
+   "title": "장학 2027학년도 더 라이트 핸즈 제 8기 핸쏘꿈 장학생 모집(~27년 2/5 금 14시)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2027%ED%95%99%EB%85%84%EB%8F%84-%EB%8D%94-%EB%9D%BC%EC%9D%B4%ED%8A%B8-%ED%95%B8%EC%A6%88-%EC%A0%9C-8%EA%B8%B0-%ED%95%B8%EC%8F%98%EA%BF%88-%EC%9E%A5%ED%95%99%EC%83%9D-%EB%AA%A8%EC%A7%9127%EB%85%84-2&keyword=%EC%9E%A5%ED%95%99",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "숭실대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
   {
    "title": "[교외]제18기OK배∙정장학생(대학·대학원생)선발..",
    "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1&page=2#n-%5B%EA%B5%90%EC%99%B8%5D%EC%A0%9C18%EA%B8%B0OK%EB%B0%B0%E2%88%99%EC%A0%95%EC%9E%A5%ED%95%99%EC%83%9D(%EB%8C%80%ED%95%99%C2%B7%EB%8C%80%ED%95%99%EC%9B%90%EC%83%9D)%EC%84%A0%EB%B0%9C..",
@@ -56,6 +97,34 @@
    "school": "동국대학교",
    "campus": "",
    "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[대학원] 2027-2028 중국 정부초청 장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368444&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임 1) 2027-2028 중국 정부초청 장학생 모집요강.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368444&attachNo=354217"
+    },
+    {
+     "name": "(붙임 2) 중국유학관리정보시스템 이용안내 (1).pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368444&attachNo=354218"
+    },
+    {
+     "name": "(붙임 3) 2027-2028 지원자 제출 자료 목록.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368444&attachNo=354219"
+    },
+    {
+     "name": "(붙임 4) 제출서류 지정서식(서식 1~4).zip",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368444&attachNo=354220"
+    }
+   ],
+   "deadlineHint": "마감 일시: 2027. 2. 5.(금) 24:00까지(한국 시간 기준) ※ 선발요강 등 세부사항은 [붙임] 문서 참조 붙임 1. (붙임 1) 2",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-09",
+   "bodyDeadline": "2027-02-05",
+   "bodyDeadlineText": "2027.02.05"
   },
   {
    "title": "대학혁신지원사업총괄협의회 2026 혁신인재장학금 지원 안내",

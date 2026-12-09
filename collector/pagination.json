@@ -49,18 +49,14 @@
  },
  "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=list&srCategoryId=46": {
   "ok": false,
-  "checkedAt": "2026-11-25"
+  "checkedAt": "2026-12-09"
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp": {
   "ok": false,
-  "checkedAt": "2026-11-25"
+  "checkedAt": "2026-12-09"
  },
  "https://www.mju.ac.kr/mjukr/259/subview.do": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "page"
-  },
+  "ok": false,
   "checkedAt": "2026-12-09"
  },
  "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do": {
@@ -69,19 +65,19 @@
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/index.do": {
   "ok": false,
-  "checkedAt": "2026-11-25"
+  "checkedAt": "2026-12-09"
  },
  "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&keyword=%EC%9E%A5%ED%95%99": {
   "ok": false,
-  "checkedAt": "2026-11-25"
+  "checkedAt": "2026-12-09"
  },
  "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=list&article.offset=0": {
   "ok": false,
-  "checkedAt": "2026-11-25"
+  "checkedAt": "2026-12-09"
  },
  "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do": {
   "ok": false,
-  "checkedAt": "2026-11-25"
+  "checkedAt": "2026-12-09"
  },
  "https://www.inha.ac.kr/bbs/kr/8/artclList.do?bbsClSeq=215": {
   "ok": true,
@@ -89,7 +85,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-08"
+  "checkedAt": "2026-12-09"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=list&srCategoryId=22": {
   "ok": false,
