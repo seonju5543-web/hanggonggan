@@ -4533,13 +4533,59 @@
   },
   "auto-amepagescholarshipnotice-15p6nvq": {
    "name": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
-   "hash": "aa702f5b6aa04bd8",
-   "at": "2026-12-09",
-   "readAt": "2026-12-09",
-   "cardHash": "993ae2177e6482ce",
-   "summary": "고친 것 없음",
-   "changes": [],
-   "roles": [],
+   "hash": "46267d9325fb9b5c",
+   "at": "2026-12-10",
+   "readAt": "2026-12-10",
+   "cardHash": "dc398f7cfe8df40e",
+   "summary": "자격 줄 두 개의 「학사과정:」「석사과정:」 이름표를 떼어 명사로 끝나게 다듬었고, 그 밖의 내용은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "공고일 현재 국내 4년제 대학 1, 2, 3학년 재학생(학사과정)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "공고일 현재 입학예정자 이상이고 해당 과정 수료까지 2개 학기 이상 남은 재학생(석사과정)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "학사과정: 공고일 현재 국내 4년제 대학 1, 2, 3학년 재학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "석사과정: 공고일 현재 입학예정자 이상이고 해당 과정 수료까지 2개 학기 이상 남은 재학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "해당 학기에 국가나 소속대학 또는 타 기관으로부터 장학금 수혜가 확인된 학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "해당 학기에 국가나 소속대학 또는 타 기관으로부터 장학금을 받은 학생"
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-vggbx0-1.hwp",
+     "attach": null,
+     "hash": "40ea6b7e935995e4",
+     "role": "mixed",
+     "formStart": "소망장학생 지원서",
+     "why": "앞부분은 2027학년도 소망장학생 모집 공고문이고, 뒤에 학생이 작성하는 지원서·자기소개서·학업계획서 서식과 추천서 서식이 함께 들어 있습니다."
+    }
+   ],
    "pdfs": [
     {
      "kind": "doc",
@@ -4547,7 +4593,7 @@
      "name": "2027학년도 소망장학생 모집요강.hwp",
      "bytes": 309605,
      "verdict": "ok",
-     "why": "원문에 같은 첨부가 없어 사본만 보았으며, 1쪽 모집요강과 2~6쪽 지원서·자기소개서·학업계획서·추천서 서식이 글자 깨짐이나 잘림 없이 읽힙니다."
+     "why": "A1과 같은 문서로, 1쪽 모집 공고문과 2~6쪽 지원서·자기소개서·학업계획서·추천서 서식이 빠짐없이 읽을 수 있게 들어 있습니다."
     }
    ],
    "problems": []
@@ -4582,7 +4628,100 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "auto-scho332283340artclviewdo": {
+   "name": "2026-2학기 국가근로장학생 4차 선발 안내",
+   "hash": "4e29dfcf2ffb0bc8",
+   "at": "2026-12-10",
+   "readAt": "2026-12-10",
+   "cardHash": "c6bee959309151fb",
+   "summary": "지급 안내 줄이 첨부의 서로 떨어진 두 문장을 합쳐 근거를 하나로 댈 수 없어 지급일·지급 계좌 줄로 나누고, 학생증 계좌가 없는 경우의 입금 계좌 안내를 추가했습니다. 그 밖의 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 매월 10일(10일이 주말 또는 공휴일이면 익일)에 지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 학생증 연결계좌로 입금됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학생증 계좌가 없는 학생은 국가근로장학금 신청 계좌로 입금됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "장학금은 매월 10일(주말·공휴일이면 익일) 학생증 연결계좌로 지급됩니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-zwxw4w-1.pdf",
+     "attach": null,
+     "hash": "fe2274a847e40097",
+     "role": "content",
+     "formStart": "",
+     "why": "조선대학교 2026-2학기 국가근로장학생 선발 기준과 운영·관리·지급 기준을 설명하는 읽는 문서이며 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-oardid323736menuno200318": {
+   "name": "공통 제 18기 OK배정장학생 모집 안내",
+   "hash": "13df036ae0ff90f8",
+   "at": "2026-12-10",
+   "readAt": "2026-12-10",
+   "cardHash": "b22be01e9b3e7822",
+   "summary": "접수 방법(apply) 칸에 잘못 들어간 마감 안내 줄을 뺐습니다(마감은 deadline 칸에 있음). 나머지는 원문과 일치합니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "지원 마감은 2027년 1월 11일(월) 14시입니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-455its-1.png",
+     "attach": null,
+     "hash": "1ba22441bfc14073",
+     "role": "content",
+     "formStart": "",
+     "why": "장학혜택·지원대상·지원기간·지원방법을 안내하는 모집 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-q1brddate20261209brdseq5": {
+   "name": "[교외]제18기OK배∙정장학생(대학·대학원생)선발안내",
+   "hash": "ec3f582ac273ac78",
+   "at": "2026-12-10",
+   "readAt": "2026-12-10",
+   "cardHash": "ce24db4a85b7335a",
+   "summary": "석사/석박통합 과정의 26-2학기 입학자 지원 가능 안내를 유의사항에 추가했고, 나머지 줄은 원문과 맞아 그대로 두고 근거 문구를 붙였습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "석사/석박통합 과정은 26-2학기 입학자도 지원할 수 있습니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-09"
+ "updatedAt": "2026-12-10"
 }
