@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -1024,6 +1024,48 @@
      "role": "content",
      "formStart": "",
      "why": "장학혜택·지원대상·지원기간·지원방법을 안내하는 모집 포스터입니다."
+    }
+   ]
+  },
+  "auto-enoticedoarticleno771094": {
+   "at": "2026-12-11",
+   "docs": [
+    {
+     "file": "elig-1snnhv-1.hwp",
+     "attach": null,
+     "hash": "6ebc29a383c78e9b",
+     "role": "content",
+     "formStart": "",
+     "why": "이 공고의 근로 기간·장학 금액·선발 결과 확인 방법·유의 사항을 담은 안내문으로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ]
+  },
+  "auto-spxboardid5cate8key71274": {
+   "at": "2026-12-11",
+   "docs": [
+    {
+     "file": "form-1615k1-1.hwpx",
+     "attach": "1. 2026학년도 국가근로장학금 동계방학 집중근로 사전 교육자료.hwpx",
+     "hash": "f3d2e7c8bb63192b",
+     "role": "content",
+     "formStart": "",
+     "why": "근로기간·시급·근로절차·유의사항을 안내하는 사전 교육자료로 읽는 글입니다."
+    },
+    {
+     "file": "form-1615k1-3.hwpx",
+     "attach": "3. 사전교육 이수보고서 (한국장학재단 업로드).hwpx",
+     "hash": "ea6566adb3751054",
+     "role": "mixed",
+     "formStart": "국가근로장학생 사전교육 이수보고서(작성, 업로드)",
+     "why": "학생이 작성해 업로드하는 사전교육 이수보고서·자가점검 서식과 함께 장학생 안내사항(별첨 2) 등 읽는 글이 들어 있습니다."
+    },
+    {
+     "file": "form-1615k1-4.hwpx",
+     "attach": "4. 동계방학 집중근로 중단 신청서.hwpx",
+     "hash": "02c37386745dda97",
+     "role": "form",
+     "formStart": "",
+     "why": "근로를 중단하려는 학생이 작성하는 근로 중단 신청서 서식만 들어 있습니다."
     }
    ]
   }

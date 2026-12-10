@@ -1297,7 +1297,46 @@
      "why": "본문에 실린 같은 모집 포스터 그림으로, 읽는 안내 내용만 담겨 있습니다."
     }
    ]
+  },
+  "act-0i2slrt": {
+   "at": "2026-12-11",
+   "docs": [
+    {
+     "file": "text-99afadcecaffd7cd",
+     "attach": null,
+     "hash": "99afadcecaffd7cd",
+     "role": "content",
+     "formStart": "",
+     "why": "모집인원·대상·기간·활동내용·신청방법·혜택을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0vvu49z": {
+   "at": "2026-12-11",
+   "docs": [
+    {
+     "file": "text-8e834be21b68daec",
+     "attach": null,
+     "hash": "8e834be21b68daec",
+     "role": "content",
+     "formStart": "",
+     "why": "대학생서포터즈 모집 대상·기간·혜택·활동 내용을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0uryv02": {
+   "at": "2026-12-11",
+   "docs": [
+    {
+     "file": "text-af000cfe5c3890ef",
+     "attach": null,
+     "hash": "af000cfe5c3890ef",
+     "role": "content",
+     "formStart": "",
+     "why": "미디어동아리 모집 대상·활동 혜택·신청 방법·문의처가 담긴 모집 포스터입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-10"
+ "updatedAt": "2026-12-11"
 }
