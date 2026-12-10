@@ -41,7 +41,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-10"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do": {
   "ok": false,
@@ -109,7 +109,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-10"
  },
  "https://www.knou.ac.kr/bbs/knou/51/artclList.do?bbsClSeq=&bbsOpenWrdSeq=25&isViewMine=false&srchColumn=sj&srchWrd=": {
   "ok": true,
@@ -206,7 +206,7 @@
    "param": "article.offset",
    "limit": 10
   },
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-10"
  },
  "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100": {
   "ok": false,

@@ -30027,6 +30027,169 @@
     "raw": "* 장학금액 : 100만원 (등록금성 장학금)"
    },
    "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-enoticedoarticleno771094",
+   "name": "[학생복지팀] 2026학년도 동계방학 교내 근로(행정부서) 장학생 선발 및 배정 안내",
+   "boardTitle": "[학생복지팀] 2026학년도 동계방학 교내 근로(행정부서) 장학생 선발 및 배정 안내",
+   "type": "교내",
+   "kindEvidence": [
+    "제목 표식 「교내」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(제목)",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": null,
+   "listedAt": "2026-12-10",
+   "period": "접수 기간 원문 확인",
+   "summary": "상명대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "상명대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-10 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-10",
+   "attachments": [
+    {
+     "name": "2. (홈페이지 게시글) 2026 동계방학 근로(행정부서) 장학생 선발 결과 안내.hwp",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771094&attachNo=564966"
+    }
+   ],
+   "sourceUrl": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771094&article.offset=0&articleLimit=10",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-knoticeviewnttid26767258",
+   "name": "[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원/~12.24(목) 17:00까지)",
+   "boardTitle": "[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원/~12.24(목) 17:00까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-10",
+   "provider": "주관 기관 원문 확인",
+   "amount": "100만원",
+   "amountValue": 1000000,
+   "deadline": "2026-12-24",
+   "deadlineFrom": "공고 원문 · [수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원/~12.24(목) 17:00까지)",
+   "period": "접수 ~2026-12-24",
+   "summary": "동국대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "동국대학교"
+   },
+   "documents": [
+    "엔드림스 신청서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-10 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-10",
+   "attachments": [],
+   "sourceUrl": "https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767258",
+   "sourceKind": "auto",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "[ 필수자격요건 ]",
+    "가 . 2026-2 학기 학부 재학생 ( 휴학생 , 수료생 제외 )"
+   ],
+   "excerpts": [
+    "5. 장학금액 : 1 인당 100 만원 ( 지급시기 : 2027 년 1 월 ) ( 생활비성 장학 )",
+    "7. 신청기간 : ~2026.12.24.( 목 ) 17:00 까지",
+    "※ 문의 : 장학팀 02)2260-3698, 3043"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1000000,
+    "ratio": 0,
+    "min": 1000000,
+    "max": 1000000,
+    "raw": "5. 장학금액 : 1 인당 100 만원 ( 지급시기 : 2027 년 1 월 ) ( 생활비성 장학 ) ※ 타 생활비성 장학과 이중수혜 가능"
+   },
+   "amountFrom": "공고 원문",
+   "exclusivity": {
+    "kind": "allowed",
+    "scope": "narrow",
+    "raw": "※ 타 생활비성 장학과 이중수혜 가능"
+   },
+   "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19",
+   "name": "[기금-12/23] 2026-2학기 고대 희망장학금 신청(실직/폐업에 한함) 안내 (생활비)",
+   "boardTitle": "[기금-12/23] 2026-2학기 고대 희망장학금 신청(실직/폐업에 한함) 안내 (생활비)",
+   "type": "교외",
+   "kindEvidence": [
+    "접수처 「포털 KUPID」"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-10",
+   "provider": "주관 기관 원문 확인",
+   "amount": "200만원",
+   "amountValue": 2000000,
+   "deadline": "2026-12-23",
+   "deadlineFrom": "공고 원문 · [기금-12/23] 2026-2학기 고대 희망장학금 신청(실직/폐업에 한함) 안내 (생활비)",
+   "period": "접수 ~2026-12-23",
+   "summary": "고려대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "고려대학교"
+   },
+   "documents": [
+    "가족관계를 증명할 수 있는 서류 1부 (신청서 포함)",
+    "실직증빙 (비자발적)",
+    "고용보험수급자격인정명세서",
+    "폐업증빙",
+    "상단 민원증명> 폐업사실증명",
+    "초기화면 中 민원증명> 사실증명신청> 사실증명 (사업자등록사실여부)",
+    "거 , 폐업사실증명원",
+    "사실증명 (사업자등록 사실여부) 증명받고 하는"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-10 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-10",
+   "attachments": [],
+   "sourceUrl": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTclMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "sourceKind": "auto",
+   "applyPortal": "KUPID",
+   "applyPortalSource": "※ 신청 마감은 2026년 12월 23일(수) 16:00입니다. KUPID에서 온라인으로만 신청할 수 있으며, 마감 이후에는 접수할 수 없습니다.",
+   "applyPortalFrom": "공고 원문",
+   "openDate": "2026-12-11",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "1. 신청 대상 및 자격 (서울캠퍼스(의대제외))",
+    "부모님이 현재 실직 또는 폐업 상태인 서울캠퍼스 정규 등록 재학생이 신청 (계약학과 포함) (의대, 휴학생, 초과학기생 제외)",
+    "입학일 이전의 최종 실직일 또는 폐업일은 인정되지 않습니다. 실직은 비자발적 퇴직에 한합니다. - 2026학년도 1학기 신·편입생 은 2026년 3월 1일 이후 실직·폐업부터 인정",
+    "- 2026학년도 2학기 신·편입생 은 2026년 9월 1일 이후 실직·폐업부터 인정",
+    "※ 위기극복 관련 재원으로 조성된 생활비장학금 포함하여 정규수업연한이내 총1회만 수혜받을 수 있음"
+   ],
+   "excerpts": [
+    "※ 신청 마감은 2026년 12월 23일(수) 16:00입니다.",
+    "3. 신청 기간 : 2026. 12. 11 10:00 ~ 2026. 12. 23. 16:00"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 2000000,
+    "ratio": 0,
+    "min": 2000000,
+    "max": 2000000,
+    "raw": "2. 선발 인원 및 지원 금액 가. 선발 인원 : 단과대학 및 학부별 00명 이내입니다. 나. 지원 금액 : 은 1인당 50만~200만 원이며, 지원자 수와 신청 내용에 따라 달라질 수 있습니다."
+   },
+   "amountFrom": "공고 원문"
   }
  ]
 }
