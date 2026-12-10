@@ -5470,7 +5470,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2704215001",
    "org": "평내장학회",
    "name": "장학생",
@@ -5480,7 +5480,9 @@
    "cards": 4,
    "dir": "insta/pub/2704215001",
    "at": "2026-11-27",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-11"
   },
   {
    "status": "prepared",
