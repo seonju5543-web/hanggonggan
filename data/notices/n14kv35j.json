@@ -1,7 +1,30 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "items": [
+  {
+   "title": "[정보전산원] 2026년 한시적 근로장학생 모집 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=57138&bidx=897471&qidx=57138&cate=0&allboard=true&nowpage=3",
+   "attachments": [
+    {
+     "name": "1. 정보전산원 근로 지원서_학과명_성명.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F57138&fname=C07B693192054925980D73FAD03959C4_.hwp&ogrfname=1.+%EC%A0%95%EB%B3%B4%EC%A0%84%EC%82%B0%EC%9B%90+%EA%B7%BC%EB%A1%9C+%EC%A7%80%EC%9B%90%EC%84%9C_%ED%95%99%EA%B3%BC%EB%AA%85_%EC%84%B1%EB%AA%85.hwp"
+    }
+   ],
+   "deadlineHint": "접수 기간: 2026년 11월 4일(수) ~ 11월 6일(금) 12:00까지 - 접수 방법: 첨부된 지원서 작성 후 이메일 제출 (monaco9",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "(홍보) 한국장학재단 중복지원 방지 사업 안내 (필독: 장학금+학자금 대출 받은 학생)",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=5233&bidx=897463&qidx=5233&cate=0&allboard=true&nowpage=3",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-10"
+  },
   {
    "title": "2026년도 제7기 경원장학재단 장학생 장학금 지급 일정 안내",
    "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898614&qidx=5233&cate=0&allboard=true&nowpage=1",
@@ -480,29 +503,6 @@
     }
    ],
    "deadlineHint": "신청기간: 2026. 11. 9. (월) 까지 바. 신청방법: 통합정보시스템에서 학생 본인이 신청 사. 교내 선발우선순위(지원자가 선발인원보다",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "foundAt": "2026-12-04"
-  },
-  {
-   "title": "[정보전산원] 2026년 한시적 근로장학생 모집 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=57138&bidx=897471&qidx=57138&cate=0&allboard=true&nowpage=2",
-   "attachments": [
-    {
-     "name": "1. 정보전산원 근로 지원서_학과명_성명.hwp",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F57138&fname=C07B693192054925980D73FAD03959C4_.hwp&ogrfname=1.+%EC%A0%95%EB%B3%B4%EC%A0%84%EC%82%B0%EC%9B%90+%EA%B7%BC%EB%A1%9C+%EC%A7%80%EC%9B%90%EC%84%9C_%ED%95%99%EA%B3%BC%EB%AA%85_%EC%84%B1%EB%AA%85.hwp"
-    }
-   ],
-   "deadlineHint": "접수 기간: 2026년 11월 4일(수) ~ 11월 6일(금) 12:00까지 - 접수 방법: 첨부된 지원서 작성 후 이메일 제출 (monaco9",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "foundAt": "2026-12-04"
-  },
-  {
-   "title": "(홍보) 한국장학재단 중복지원 방지 사업 안내 (필독: 장학금+학자금 대출 받은 학생)",
-   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=897463&qidx=5233&cate=0&allboard=true&nowpage=2",
-   "attachments": [],
-   "deadlineHint": null,
    "school": "서울과학기술대학교",
    "campus": "",
    "foundAt": "2026-12-04"
