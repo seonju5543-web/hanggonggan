@@ -874,6 +874,20 @@ function failInDoubt(text, c, p, ctx) {
    관리자가 자격 줄을 고친 공고는 카드 자격이 화면에 안 쓰여(withCardRead · eligibility null) 질문도 안 쓴다. 관문 verify/ai-asks-gate.mjs */
 const aiLineKey = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();   // 로봇 collector/ai-asks.mjs normLine 과 같은 규칙(관문이 견준다)
 function aiAsksOf(cr) { return cr && Array.isArray(cr.eligibility) && Array.isArray(cr.asks) ? cr.asks : null; }
+/* 이 공고의 **대학원생 칸** 줄인가 — 학부도 받는 공고의 `(박사) 박사과정 재학 중 …`·`(대학원생) …`. 학부생에게는 남의 칸이라 묻지도, 답으로 판정하지도 않는다
+   (12-10 화면 점검 · OK배정: 「박사과정에 재학 중인가요?」 에 「아니요」 한 학부생이 미달이 됐다). 대학원 전용 공고(학부를 말하는 줄 없음)의 대상 문장은 아니다 */
+function gradCellLine(text, p, undergradToo) {
+  if (degreeOf(p) === 'grad') return false;
+  const g = PR.gradTarget(text);
+  if (g === 'label') return true;
+  /* 🔴 과정 이름이 스치기만 한 줄은 학생 자신의 줄이다 — `재학생(…, 대학원과정 연구등록생 제외)`·`학사 4학년 이상, 석사·박사 과정생` (12-10 리뷰) */
+  if (g !== 'body' || !undergradToo || /학사/.test(text)) return false;
+  return (PR.parseDegree(PR.untag(text), false) || {}).want === 'grad';
+}
+/* 이 공고가 학부생도 받는다고 말하는가 — `학부생은 지원 불가` 는 학부를 말해도 받는다는 말이 아니다(리뷰 · 대학원 전용 공고의 미달을 지킨다) */
+const UNDERGRAD_REFUSED = /(?:학부|대학생)[^,.]{0,20}(?:제외|불가|없음|없습니다|않)/;
+function takesUndergrad(lines) { return (lines || []).some((t) => PR.mentionsUndergrad(t) && !UNDERGRAD_REFUSED.test(String(t))); }
+function gradCellOf(sch, line, p) { return gradCellLine(line, p, takesUndergrad(sch && sch.eligibilityLines)); }
 function aiAskFor(sch, line) {
   const asks = aiAsksOf(sch && sch.cardRead);
   if (!asks) return null;
@@ -883,6 +897,7 @@ function aiAskFor(sch, line) {
 const AI_ASK_VERDICT = { yes: 'ok', no: 'no' };   // unknown·모르는 값은 모름(null)
 function aiAskVerdict(text, p, ctx, isExclude) {
   if (isExclude || !p || !ctx || !ctx.asks) return null;
+  if (gradCellLine(text, p, ctx.undergradToo)) return null;
   const k = aiLineKey(text);
   const a = ctx.asks.find((x) => x && aiLineKey(x.line) === k);
   if (!a || !Array.isArray(a.options)) return null;
@@ -918,7 +933,7 @@ function lineVerdict(text, p, isExclude, ctx, detail) {
      대학원을 말하는 줄을 **전부** 지나쳤다 — 그래서 `국내 … 대학원 석/박사 과정 재학생`
      처럼 대상을 말하는 문장이 화면에서 아무 표시 없이 사라졌다. 지금은 학위 축(parseDegree)이
      판정하고, 학부/대학원 기준을 나란히 적은 표(`일반대학원생 : 평점 4.0`)만 무관하다. */
-  if (PR.gradTarget(text) === 'label') return null;
+  if (PR.gradTarget(text) === 'label' || (!isExclude && ctx && gradCellLine(text, p, ctx.undergradToo))) return null;
   /* 🔴 **요건이 아닌 줄 셋은 ✓·✕ 를 내지 않는다** (2026-11-15 · 전수표에서 틀린 ✕ 로 나온 꼴):
      · 우대·가산점 줄 — `우대사항: 관련학과, … 2학년 이하`·`소득 5분위 이하 가산점` : 더 주는 점수지 자격이 아니다(3학년·6구간 학생에게 ✕ 였다)
      · 장학금 이름을 늘어놓은 줄 — `성적우수·특기·다자녀·… 외국인 유학생,k-콘텐츠순천 장학금` : 이름 속 낱말(외국인 유학생)이 요건이 되어 모든 학생 ✕
@@ -1154,7 +1169,7 @@ function noticeCtx(sch) {
      성적 줄 미달은 다른 갈래(대회 입상)로 될 수 있어 모름이다(lineVerdict · 전엔 평점 2.9 학생 ✕). 성적 ✓ 는 그대로 */
   const whoLines = (sch && sch.kosafWhoLines) || [];
   const gradeAlt = [...lines, ...whoLines].some((l) => GRADE_ALT_MARK.test(PR.untag(String(l || ''))));
-  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt,
+  return { bracketTable: brackets.size > 1, inAnyOf, multi, anyUndergrad, undergradToo: takesUndergrad(lines), homeCity: homeCityOf(sch), homeProvs: homeProvsOf(sch), oneSchool, softNo, yearAxisBranches, gradeAlt,
     id: sch && sch.id, asks: aiAsksOf(sch && sch.cardRead) };   // 6-2 AI 클릭 질문(lineVerdict 가 모름 줄만 덮는다)
 }
 const GRADE_ALT_MARK = /성적\s?기준\s?(?:과|와)?\s?(?:[^.]{0,30}?\s)?중\s?택\s?(?:1|일|하나)|(?:또는|이거나)\s?(?:학업\s?)?성적/;
@@ -1311,6 +1326,9 @@ function fitDetail(sch, p) {
      ⚠️ `total === 0` 은 위에서 이미 걸러졌고, 하나라도 맞힌 공고는 그대로 지나간다.
      🔴 **자격 줄**에서 하나는 맞혀야 한다(metMain) — 제외 조항 통과(`사이버대 제외` 에 걸리지 않음)만으로는 '모른다'를 벗어나지 않는다.
         안 그러면 자격 줄 넷을 하나도 못 읽은 공고가 「20%」로 뜬다 — 가짜 숫자다(2026-11-02 · 산청양수·고창군장학재단 실측). */
+  /* 석사·박사 칸만 있고 학부생 이야기가 한 줄도 없으면 대학원 공고일 수 있다 — 남은 줄(국적)만으로 높은 적합도를 내지 않는다(12-10 리뷰 · 틀린 안심) */
+  if (allItems.some((it) => PR.gradTarget(it.text) === 'label' && /^\s*[(（]?\s*[석박]/.test(PR.untag(it.text)))
+    && !lines.some((t) => PR.gradTarget(t) !== 'label' && /학부|학사|대학생|대학(?!원)|재학생|\d\s*학년/.test(t))) return { pct: FIT_UNREAD, unread: true, met, total, unknown, fails: [] };
   if (total > 0 && metMain === 0) return { pct: FIT_UNREAD, unread: true, met, total, unknown, fails: [] };
   const pct = total ? Math.round((met / total) * 100) : FIT_UNREAD;
   return { pct: Math.min(FIT_MAX, Math.max(FIT_FLOOR, pct)), unread: false, met, total, unknown, fails: [] };
@@ -2702,7 +2720,7 @@ if (typeof module !== 'undefined' && module.exports) {
                      RESIDENCE_SPANS, residenceSpan,
                      joinSpacedSyllables, decodeEntities, looksFragment,
                      scopedToProfile, inSchoolsAny, notStale, STALE_DAYS, feedOnlyFormal, feedOnlyBoardRows,
-                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber, aiLineKey, aiAskFor, aiAskVerdict, pruneLineAnswers,
+                     requirementLines, requirementStruct, requirementMatch, tidyRequirement, stripListNumber, aiLineKey, aiAskFor, aiAskVerdict, gradCellOf, pruneLineAnswers,
                      REQ_SIGNAL, NOT_A_REQUIREMENT, EXCLUDE_LINE, HARD_THRESHOLD,
                      noticeForProfile, activityForProfile, taggedSchool, SHARED_BOARD_BRANCH, SERVED_SCHOOLS,
                      noticeKind, NOTICE_CAMPUS_MARK, OWN_PROGRAMS,

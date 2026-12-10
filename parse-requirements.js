@@ -988,6 +988,13 @@ function parseNationality(t, isExclude) {
 const GRAD_LABEL = /^\s*(일반)?\s*대학원\s?생?\s*[:：]|^\s*대학원\s?과정\s*[:：]/;
 /* 괄호 꼴 `(학부생) 평점 1.88 이상 · (대학원생) 성적 3.5점 이상` 도 같은 표의 칸(11-29 화면 점검 · 학부생 ✕) — 단 줄이 대학원 과정을 말하면(`(대학원생) 석사과정 재학생`) 대상 문장이라 GRAD_BODY 가 본다(리뷰 · 대학원 전용 공고의 미달을 지킨다) */
 const GRAD_PAREN_LABEL = /^\s*[(（]\s*(일반)?\s*대학원\s?생?\s*[)）]/;
+/* 학위 이름만 적은 이름표도 같은 표의 칸 — `(석사/석박통합) 전체평점 4.0 이상`·`박사: …`·`박사 27-1학기 입학예정자: …`·`대학원생(석사/박사): …` (12-10 화면 점검 · OK배정장학재단 — 학부생에게 박사 평점 기준이 ✕ 였다).
+   `(학사/석사)`·`석사 이상:` 은 이름표가 아니다(다른 낱말이 끼면 안 맞는다) · `석사과정:` 은 GRAD_BODY 가 먼저 본다 */
+const GRAD_DEG = '(?:석\\s?[·ㆍ∙‧/]?\\s?박사?\\s?통합|석\\s?[·ㆍ∙‧/]?\\s?박사|석사|박사)생?';
+const GRAD_DEGS = `${GRAD_DEG}(?:\\s*(?:[·ㆍ∙‧/,]|및|또는)\\s*${GRAD_DEG})*`;
+const GRAD_DEG_LABEL = new RegExp(`^\\s*(?:[(（]\\s*${GRAD_DEGS}\\s*[)）]|(?:${GRAD_DEGS}|대학원\\s?생?\\s*[(（]\\s*${GRAD_DEGS}\\s*[)）])(?:\\s*(?:\\d{2,4}(?:-|(?:학)?년도?\\s?)\\d\\s?학기)?\\s*입학\\s?예정자)?\\s*[:：])`);
+/* 이름표 뒤가 학부생 이야기면 남의 칸이 아니다 — `박사: 학부생도 지원 가능`·`(박사) 또는 학부생` (`직전과정(학부)` 는 학력 이야기라 안 걸린다) */
+const LABEL_WITH_UNDERGRAD = /학부생도|또는\s?학부|학부생?\s?\d\s?학년/;
 const GRAD_BODY = /대학원\s?(석사|박사)?\s?과정|석사\s?(과정|학위)|박사\s?(과정|학위)|대학원\s?재학/;
 /* 🔴 **`대학생` 도 학부다** (2026-09-09 전수 대조에서 잡았다).
    여기에 `대학생` 이 없어서 아래 세 줄이 '대학원 전용'으로 읽혔다 — 셋 다 학부생도 대상인데,
@@ -1027,7 +1034,7 @@ function gradOnly(t) {
       🔴 되돌리려거든 온보딩에 학위 과정 칸을 먼저 만들 것. */
 function gradTarget(t) {
   const x = untag(t);
-  if (GRAD_LABEL.test(x) || (GRAD_PAREN_LABEL.test(x) && !GRAD_BODY.test(x))) return 'label';
+  if (GRAD_LABEL.test(x) || ((GRAD_PAREN_LABEL.test(x) || (GRAD_DEG_LABEL.test(x) && !LABEL_WITH_UNDERGRAD.test(x))) && !GRAD_BODY.test(x))) return 'label';
   return (GRAD_BODY.test(x) && !UNDERGRAD_TOO.test(x)) ? 'body' : null;
 }
 /* 이 줄이 학부생을 대상으로 말하는가. 🔴 판정은 위 UNDERGRAD_TOO **한 곳**에서만 한다 —

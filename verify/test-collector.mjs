@@ -11120,6 +11120,32 @@ console.log('\n■ 이어보기 판정 (2026-09-09)');
         { school: '전북대학교', track: 'humanities', major: '경영학과', year: 4, status: '재학', gpa: 3.2, credits: 14, bracket: 6, flags: [], common: {} }).fails.length > 0],
     ['body', true]);
 
+  /* 12-10 화면 점검 · OK배정장학재단 — 학위 이름만 적은 이름표(「(박사)」·「석사/석박통합:」)를 몰라 학부생에게 박사 평점이 ✕ · 「박사과정인가요?」 에 「아니요」 하면 미달이었다(원문 카드 줄 그대로) */
+  eq('학위 이름만 적은 이름표도 표의 한 칸이다',
+    ['(석사/석박통합) 현재과정 및 직전과정(학부) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생', '석사/석박통합: 현재 재학 중인 과정에서 1개 학기 이상 성적을 보유한 학생',
+      '박사: 현재과정(박사) 및 직전과정(석사) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생', '박사 27-1학기 입학예정자: 석사 및 학부 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생',
+      '대학원생(석사/석박통합/박사): 본인 또는 형제자매 소득분위 8분위 이내인 학생', '석사 또는 박사 : 평점 4.0 이상', '박사 2027년 1학기 입학예정자: 평점 4.0 이상'].map(PR.gradTarget), Array(7).fill('label'));
+  eq('  학사가 낀 이름표·과정 이름·대상 문장은 이름표가 아니다',
+    ['(학사/석사) 평점 3.0 이상', '석사 이상: 평점 3.0 이상', '석사 학위 소지자: 우대', '석사과정: 평점 3.5 이상', '(박사) 2026-2학기에 박사과정 재학 중인 학생', '박사: 학부생도 지원 가능'].map(PR.gradTarget), [null, null, 'body', 'body', 'body', null]);
+  {
+    const docLine = '(박사) 2026-2학기에 박사과정 재학 중이거나 2027-1학기 입학예정인 학생';
+    const noAsk = (line) => ({ line, q: '박사과정에 재학 중인가요?', options: [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }], fact: null });
+    const okLines = ['(학부) 현재과정(학부) 전체평점 3.0/4.5 이상인 학생', '(박사) 현재과정(박사) 및 직전과정(석사) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생', docLine];
+    const mk = (lines) => ({ id: 'ok', name: 't', type: '교외', eligibility: { selective: true }, eligibilityLines: lines, cardRead: { eligibility: lines, asks: [noAsk(docLine)] } });
+    const me = { school: '서울시립대학교', track: 'humanities', major: '', year: 3, status: '재학', gpa: 3.2, credits: 14, bracket: 6, flags: [], common: {}, lineAnswers: { ok: { [ME.aiLineKey(docLine)]: '아니요' } } };
+    eq('  🔴 학부도 받는 공고 — 박사 칸의 평점·「박사과정인가요? 아니요」 로 학부생이 미달이 되지 않는다 · 그 칸은 묻지도 않는다',
+      [ME.fitDetail(mk(okLines), me).fails, ME.gradCellOf(mk(okLines), docLine, me), ME.gradCellOf(mk(okLines), okLines[0], me)], [[], true, false]);
+    eq('  …대학원 전용 공고(학부를 말하는 줄이 없다)의 대상 문장은 그대로 미달이다', [ME.fitDetail(mk([docLine]), me).fails.length, ME.gradCellOf(mk([docLine]), docLine, me)], [1, false]);
+    /* 리뷰 12-10 — 실데이터 줄 그대로 */
+    const own = ['학사 4학년 이상, 석사·박사 과정생', '2026학년도 2학기 정규학기 등록 재학생(휴학생, 수료생, 대학원과정 연구등록생 제외)'];
+    eq('  과정 이름이 스치기만 한 줄은 학생 자신의 줄 — 계속 묻는다', own.map((l) => ME.gradCellOf(mk([okLines[0], l]), l, me)), [false, false]);
+    eq('  「학부생은 지원 불가」 는 학부도 받는다는 말이 아니다 — 대학원 전용 공고의 「아니요」 는 미달 그대로',
+      [ME.gradCellOf(mk([docLine, '학부생은 지원 불가']), docLine, me), ME.fitDetail(mk([docLine, '학부생은 지원 불가']), me).fails], [false, [docLine]]);
+    eq('  학부도 받는 공고의 「석사과정: 평점 4.0 이상」 도 학부생에게 ✕ 가 아니다', ME.fitDetail(mk([okLines[0], '석사과정: 평점 4.0 이상']), me).fails, []);
+    eq('  석사·박사 칸만 있고 학부 이야기가 없는 공고는 남은 줄(국적)만으로 높은 적합도를 내지 않는다',
+      ME.fitDetail(mk(['대한민국 국적을 가진 학생', '석사: 평점 3.5 이상', '박사: 평점 4.0 이상']), { ...me, nationality: 'korean' }).unread, true);
+  }
+
   const prof = (major, track) => ({ name: 't', school: '경희대학교', campus: '서울캠퍼스',
     track, major, year: 3, status: '재학', gpa: 4.0, credits: 15, bracket: 4, region: 'seoul',
     flags: [], cert: false, exchange: false, common: {} });

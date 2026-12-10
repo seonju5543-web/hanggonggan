@@ -81,7 +81,9 @@
   "auto-kor4719140196artclviewdo",
   "auto-kor4719128518artclviewdo",
   "auto-533bnum5233cate0qidx5233",
-  "auto-kuk2351213877artclviewdo"
+  "auto-kuk2351213877artclviewdo",
+  "auto-q1brddate20261209brdseq5",
+  "auto-oardid323736menuno200318"
  ],
  "blockUrls": [
   "https://nano.pknu.ac.kr/nano/2432?action=view&no=9910966",
@@ -139,7 +141,9 @@
   "https://www.sungshin.ac.kr/bbs/main_kor/4719/140196/artclView.do",
   "https://www.sungshin.ac.kr/bbs/main_kor/4719/128518/artclView.do",
   "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898533&qidx=5233&cate=0&allboard=true&nowpage=1",
-  "https://www.konkuk.ac.kr/bbs/konkuk/235/1213877/artclView.do"
+  "https://www.konkuk.ac.kr/bbs/konkuk/235/1213877/artclView.do",
+  "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261209&brdSeq=5&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+  "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323736"
  ],
  "_왜 blockUrls도 있나": "id는 주소에서 파생되므로(auto- + canonUrl 뒷 24자) 주소 정규화 규칙을 고치면 blockIds가 통째로 무효가 된다. 2026-08-14에 실제로 그래서 부경대 2014~2024년 공고가 새 id를 달고 되살아났다. 주소로 막으면 규칙이 바뀌어도 살아남는다. 앞으로 뺄 때는 여기에 sourceUrl을 넣을 것.",
  "_reg-konkuk-alumni": "2026-08-23 — 건국대 총동문회 장학생. 재수집 로봇이 열어 보니 게시판이 '게시물이(가) 존재 하지 않습니다.'라고 답했다(삭제된 공고). 등록에서 뺐고, 같은 주소가 다시 걸려도 자동 등록되지 않게 막는다.",

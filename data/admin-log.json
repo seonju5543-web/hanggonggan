@@ -965,6 +965,24 @@
    "by": "Claude 정기 세션",
    "action": "linkFix",
    "detail": "원문 주소 1건 — 넣음 소망장학생 → https://somang.net/community/notice/news?uid=215969&mod=document&pageid=1"
+  },
+  {
+   "at": "2026-12-10 10:43 KST",
+   "by": "조세현",
+   "action": "merge",
+   "detail": "auto-q1brddate20261209brdseq5 → auto-bbssc58944809artclviewdo 로 합침"
+  },
+  {
+   "at": "2026-12-10 10:43 KST",
+   "by": "조세현",
+   "action": "merge",
+   "detail": "auto-oardid323736menuno200318 → auto-bbssc58944809artclviewdo 로 합침"
+  },
+  {
+   "at": "2026-12-10 10:49 KST",
+   "by": "조세현",
+   "action": "edit",
+   "detail": "auto-amepagescholarshipnotice-15p6nvq — eligibility"
   }
  ]
 }
