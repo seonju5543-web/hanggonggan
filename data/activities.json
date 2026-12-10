@@ -2,6 +2,33 @@
  "updatedAt": "2026-12-11",
  "items": [
   {
+   "title": "국민과 정부 잇는 소통 창구, '2026 대한민국 정책기자단' 활동 마무리",
+   "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156793283&pWise=sub&pWiseSub=C2",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "[1211]문체부보도자료-‘2026 대한민국 정책기자단 해단식 개최.pdf",
+     "url": "https://www.korea.kr/common/download.do?fileId=198608166&tblKey=GMN"
+    },
+    {
+     "name": "[1211]문체부보도자료-‘2026 대한민국 정책기자단 해단식 개최.hwpx",
+     "url": "https://www.korea.kr/common/download.do?fileId=198608167&tblKey=GMN"
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-10",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대한민국 정책브리핑 이벤트·공모",
+   "foundAt": "2026-12-10",
+   "paidGate": "2026-12-11",
+   "id": "act-16plb5v"
+  },
+  {
    "title": "2026년 3차 포텐셜씨드(Potential Seed) 경작형 프로그램 참여기업 모집 공고",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860",
    "kind": "대외활동",
@@ -116,7 +143,9 @@
     "모집대상 : 19세 이상(단병역면탈이나병역을기피한사실이 있는사람제외)"
    ],
    "eligibilityFrom": "공고문 첨부(OCR)",
-   "docsV": 7
+   "docsV": 7,
+   "deadline": "2026-12-21",
+   "deadlineFrom": "공고 안내 · 모집기간 : 2026년 12월 1일(화)~12월 21일(월)까지"
   },
   {
    "title": "2026년 대전 청년 서포터즈 해단식",
@@ -6895,90 +6924,6 @@
    "campus": "",
    "foundAt": "2026-11-23",
    "id": "act-0551qvb",
-   "attachV": 1
-  },
-  {
-   "title": "AI 장편영화 제작 기술 워크숍 참여 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142249&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "일시",
-     "text": "2026년 12월 22일(화) 13:00 – 17:00"
-    },
-    {
-     "label": "대상",
-     "text": "AI 영상·영화 제작에 관심 있는 대학(원)생"
-    },
-    {
-     "label": "주최",
-     "text": "성균관대학교 예술대학, 트랜스미디어연구소"
-    }
-   ],
-   "eligibilityLines": [
-    "■ 대상: AI 영상·영화 제작에 관심 있는 대학(원)생"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-23",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-11-23",
-   "id": "act-107eeyj",
-   "attachV": 1
-  },
-  {
-   "title": "[뇌과학이미징연구단] 지각과 기억의 뇌 메커니즘 실험 참여자 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142242&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "deadline": "2026-12-06",
-   "eligibilityExcludes": [
-    "① 교정시력이 매우 나쁘거나 색맹 혹은 색약",
-    "② 신경정신과적 병력 및 폐쇄공포증을 가진 사람",
-    "③ 뇌과학이미징연구단 소속",
-    "④ 임신 가능성이 있는 사람"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "excerptsAt": "2026-11-23",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-11-23",
-   "id": "act-0y9h73q",
-   "attachV": 1,
-   "eligibilityLines": [
-    "① 교정시력이 매우 나쁘거나 색맹 혹은 색약",
-    "② 신경정신과적 병력 및 폐쇄공포증을 가진 사람",
-    "③ 뇌과학이미징연구단 소속",
-    "④ 임신 가능성이 있는 사람"
-   ],
-   "eligibilityFrom": "브라우저 본문"
-  },
-  {
-   "title": "[모집] 2026학년도 겨울계절학기 AI 부트캠프 수강생 모집 안내(~12/06까지)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142240&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "[2026-겨울계절학기] 몰입형 교과목 참가신청.png",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142240&attachNo=119390"
-    }
-   ],
-   "deadlineHint": null,
-   "deadline": "2026-12-06",
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-23",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-11-23",
-   "id": "act-0xphzps",
    "attachV": 1
   },
   {

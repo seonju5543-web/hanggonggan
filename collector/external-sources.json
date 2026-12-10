@@ -591,7 +591,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (HTTP 403)",
     "best": null
    }
@@ -602,7 +602,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.bsbukgu.go.kr/index.bsbukgu",
@@ -632,7 +632,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.mariners.or.kr/",
@@ -646,7 +646,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 1건 ((홈))",
     "best": {
      "url": "https://www.britishcouncil.kr/",
@@ -660,7 +660,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://pjdjkjscholarship.or.kr/",
@@ -674,7 +674,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.surim.or.kr/",
