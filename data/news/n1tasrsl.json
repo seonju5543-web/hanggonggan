@@ -1,7 +1,27 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "2027학년도 1학기 복학 신청 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12713/view.do?currentPageNo=1",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2027학년도 1학기 휴학 신청 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12712/view.do?currentPageNo=1",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-09"
+  },
   {
    "title": "2027학년도 1학기 유급신청 안내",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12702/view.do?currentPageNo=1",
@@ -183,26 +203,6 @@
    "campus": "",
    "src": "78d70305",
    "foundAt": "2026-11-09"
-  },
-  {
-   "title": "2026년도 동계 SGE Global Challenge 프로그램 2차 설명회 신청 (~11/4 오전 9시)",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12583/view.do?currentPageNo=1",
-   "postedAt": "2026-11-03",
-   "kind": "행사",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-11-08"
-  },
-  {
-   "title": "[차세대통신사업단] 2026학년도 2학기 마이크로디그리 사전 이수 신청 (10.27~11.3)",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12550/view.do?currentPageNo=1",
-   "postedAt": "2026-10-26",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/6777cd971c4934b1.webp"
   }
  ]
 }

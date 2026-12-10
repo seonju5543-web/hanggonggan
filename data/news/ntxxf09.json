@@ -1,7 +1,18 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "[수강에서 성적까지] 2026 동계 계절수업[계절학기] 2차 폐강과목 관련 공지",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627618&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-09",
+   "desc": "2026학년도 동계 계절학기 수업 2차 폐강과목은 ·해당과목 없음·을 알려드립니다. 이에 따라, ·2차 폐강과목 정정은 진행하지 않음·을 알려드립니다."
+  },
   {
    "title": "[입학에서 취업까지] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627597&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
@@ -405,18 +416,6 @@
    "foundAt": "2026-11-30",
    "thumb": "data/news/img/c45cca2b75b479d9.webp",
    "desc": "대상: 2020학년도 입학생부터(편입생은 2018학번부터)"
-  },
-  {
-   "title": "[대학생활/업무안내] 경기대학교 실용음악학과 알콩달콩수햄이밴드, 무안 YD페스티벌 YDF 전국대학가요제 인기상 수상",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627405&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-11-30",
-   "kind": "행사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-11-30",
-   "thumb": "data/news/img/525d752215ad0b82.webp",
-   "desc": "2026년 11월 22일 전남 무안군 삼향읍 남악중앙공원에서 열린 제6회 무안 YD 페스티벌 전국대학가요제는 전국 대학생들이 음악적 재능을 겨루는 경연의 장이었다."
   }
  ]
 }

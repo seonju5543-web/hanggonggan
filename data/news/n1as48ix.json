@@ -1,7 +1,17 @@
 {
  "school": "한국항공대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "2027학년도 학부생 창업동아리 신청 안내",
+   "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11600",
+   "postedAt": "2026-12-09",
+   "school": "한국항공대학교",
+   "campus": "",
+   "src": "9c5122cb",
+   "foundAt": "2026-12-09",
+   "desc": "2027학년도 창업동아리 신청을 안내하오니 다음과 같이 신청하시기 바랍니다."
+  },
   {
    "title": "「2026년 2차 매입임대 예비입주자 모집공고」안내",
    "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11596",
@@ -207,27 +217,6 @@
    "src": "9c5122cb",
    "foundAt": "2026-11-11",
    "desc": "1. 신청자격 □ 2026 학년도 2 학기 현재 학부 및 대학원 재적생 * 휴학생 및 2026 년 12 월 수료 / 졸업 예정자 신청 가능"
-  },
-  {
-   "title": "[의료지원실] 2026.11.09.(월) 「사랑의 헌혈」 실시 안내",
-   "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11439",
-   "postedAt": "2026-11-04",
-   "school": "한국항공대학교",
-   "campus": "",
-   "src": "9c5122cb",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/be89b32d2a7a69a8.webp",
-   "desc": "대한적십자사 서울중앙혈액원의 협조 요청으로 「 사랑의 헌혈 」 을 실시합니다. 11월~내년 3월까지는 국내 말라리아 제한지역(파주시, 김포시, 연천군, 철원군, 강화군) 거주자도 전혈이 가능 하니 여러분의 많은…"
-  },
-  {
-   "title": "교내 소방시설 점검 안내",
-   "url": "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11438",
-   "postedAt": "2026-11-04",
-   "school": "한국항공대학교",
-   "campus": "",
-   "src": "9c5122cb",
-   "foundAt": "2026-11-08",
-   "desc": "교내 캠퍼스 ( 건물전체 ) 소방시설 점검 ( 의무사항 ) 을 아래와 같이 실시하오니 대학 구성원들의 많은 협조 부탁드립니다 ."
   }
  ]
 }

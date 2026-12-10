@@ -991,11 +991,11 @@
   "attGap": 0
  },
  "https://www.sogang.ac.kr/ko/detail/551919?bbsconfigfk=141&namepage=ScholarshipNotice": {
-  "tries": 4,
-  "at": "2026-12-03",
+  "tries": 5,
+  "at": "2026-12-10",
   "minBody": 100,
   "name": "[교외] 농림축산식품부 농어촌희망재단 청년창업농장학생 선발 안내(1/5 마감, 등록금 전액 및 학업장려금 2",
-  "att": "2026-12-03",
+  "att": "2026-12-10",
   "attSeen": 2,
   "attGap": 0
  },
@@ -1331,11 +1331,11 @@
   "attGap": 0
  },
  "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323736&menuno=200318": {
-  "tries": 1,
-  "at": "2026-12-09",
+  "tries": 3,
+  "at": "2026-12-10",
   "minBody": 100,
   "name": "공통 제 18기 OK배정장학생 모집 안내",
-  "att": "2026-12-09",
+  "att": "2026-12-10",
   "attSeen": 0,
   "attGap": 0
  },
@@ -1347,6 +1347,16 @@
  "https://www.sogang.ac.kr/ko/detail/552040?bbsconfigfk=141&namepage=ScholarshipNotice": {
   "att": "2026-12-09",
   "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www3.chosun.ac.kr/bbs/scho/332/283340/artclView.do": {
+  "att": "2026-12-10",
+  "attSeen": 6,
+  "attGap": 0
+ },
+ "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdbbsseq=1&brddate=20261209&brdseq=5": {
+  "att": "2026-12-10",
+  "attSeen": 0,
   "attGap": 0
  }
 }

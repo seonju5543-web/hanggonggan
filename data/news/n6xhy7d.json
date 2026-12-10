@@ -1,7 +1,16 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "[외부] [서울특별시] 2026년 하반기 「동행안심벨 지원사업」 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53832&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-09",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-10"
+  },
   {
    "title": "[일반] [입학처] (커피쿠폰 제공) 2026학년도 입학생 종단연구 설문조사 - 1학년 재학생 대상",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53820&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -412,17 +421,6 @@
    "src": "b09cb042",
    "foundAt": "2026-11-23",
    "thumb": "data/news/img/bfc89783e824063e.webp"
-  },
-  {
-   "title": "[일반] [(재)군포시청소년재단] 군포시진로교육협력센터 '꿈이지 대학생 멘토단' 모집",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53729&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-23",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/d01394b069bde52c.webp",
-   "desc": "가 . 사 업 명 : 꿈이지 대학생 멘토단 모집 나 . 모집대상 : 대학생 00 명 (* 휴학생 지원 가능 )"
   }
  ]
 }

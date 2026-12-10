@@ -1,7 +1,19 @@
 {
  "school": "서울대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "[15,000원 상당 기프티콘] 서울대 2025학번 대학생활 적응 및 만족도 설문 안내",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=979",
+   "postedAt": "2026-12-09",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/3f035f58999fd1ee.webp",
+   "desc": "서울대학교 학부대학 전공설계지원센터에서 2025학번 학생을 대상 으로 「 전공 진입 후 대학생활 적응 및 전공만족도 조사 」를 진행합니다."
+  },
   {
    "title": "★ 2027학년도 1학기 등록, 복학, 재입학 및 휴학 일정 안내",
    "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=976",

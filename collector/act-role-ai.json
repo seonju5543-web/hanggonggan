@@ -1174,7 +1174,109 @@
      "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식은 없습니다."
     }
    ]
+  },
+  "act-1ov3hul": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "text-f0da92169722cb15",
+     "attach": "붙임1. 2027 한수원 아인슈타인 클래스 18기 멘토 모집 공고문.pdf",
+     "hash": "f0da92169722cb15",
+     "role": "content",
+     "formStart": "",
+     "why": "아인슈타인클래스 18기 멘토 모집 공고문으로 자격·우대·혜택·일정·제출서류를 담은 읽는 글이며 학생이 채우는 서식은 없습니다."
+    },
+    {
+     "file": "text-7875c9aaf9ffca05",
+     "attach": null,
+     "hash": "7875c9aaf9ffca05",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·일정·혜택·문의처를 요약한 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0f7lh21": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "text-541e8578e3dde9a3",
+     "attach": "2027년 종로청년창업센터 입주경진대회 공고문.pdf",
+     "hash": "541e8578e3dde9a3",
+     "role": "content",
+     "formStart": "",
+     "why": "모집개요·신청자격·우대사항·신청제외대상 등을 담은 입주경진대회 공고문입니다."
+    },
+    {
+     "file": "form-1abx0l-1.hwp",
+     "attach": "[첨부 2] 2027년 종로청년창업센터 입주경진대회 개인정보 수집·이용·제공 동의서.hwp",
+     "hash": "5c67852677334695",
+     "role": "form",
+     "formStart": "",
+     "why": "신청자가 서명해 내는 개인정보 수집·이용·제공 동의서와 참여서약서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-05vdmk1": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "text-1b01b327bfd3e115",
+     "attach": null,
+     "hash": "1b01b327bfd3e115",
+     "role": "content",
+     "formStart": "",
+     "why": "대회 참가 대상·일정·상금·접수 방법을 안내하는 포스터 이미지입니다."
+    }
+   ]
+  },
+  "act-01wbylw": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "text-0767311f2c0f7b4d",
+     "attach": null,
+     "hash": "0767311f2c0f7b4d",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 일시·장소·주최·주관과 참가신청 QR을 안내하는 포스터입니다."
+    }
+   ]
+  },
+  "act-0pbswpa": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "text-7b0e82e938033894",
+     "attach": "통합인문학연구소33차.jpg",
+     "hash": "7b0e82e938033894",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 일시·참가 방식·발표 일정을 담은 안내 포스터입니다."
+    }
+   ]
+  },
+  "act-1nuxav1": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "text-a8bf4b311d9d33e5",
+     "attach": "Attachment 「우리 동네 무명(無名) 공간」 명칭 공모 공고.hwpx",
+     "hash": "a8bf4b311d9d33e5",
+     "role": "mixed",
+     "formStart": "붙임1",
+     "why": "공모 공고문 본문과 함께 학생이 작성해 내는 제안서 서식(붙임1)과 개인정보 수집 및 이용 동의서(붙임2)가 한 파일에 들어 있습니다."
+    },
+    {
+     "file": "text-7c35f986e504a3aa",
+     "attach": null,
+     "hash": "7c35f986e504a3aa",
+     "role": "content",
+     "formStart": "",
+     "why": "공모기간·자격·주제·시상내역 등을 담은 홍보 포스터에서 읽어 낸 글자입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-09"
+ "updatedAt": "2026-12-10"
 }

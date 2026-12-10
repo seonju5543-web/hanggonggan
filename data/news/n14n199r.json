@@ -1,6 +1,6 @@
 {
  "school": "서강대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
   {
    "title": "[AI교육혁신단 및 세익스피어스] AI&Society Forum 개최 안내(12/16)",
@@ -91,19 +91,6 @@
    "src": "c13ee4bc",
    "foundAt": "2026-11-09",
    "thumb": "data/news/img/130f65c9321f32bd.webp"
-  },
-  {
-   "title": "[유로메나연구소] 제62차 월례세미나 개최",
-   "url": "https://www.sogang.ac.kr/ko/detail/551753?bbsConfigFk=142&namepage=StoryNotificationEvent&text=%EC%84%9C%EA%B0%95+Story&title=%ED%96%89%EC%82%AC%ED%8A%B9%EA%B0%95&redirect=/ko/story/notification-event",
-   "postId": "551753",
-   "postedAt": "2026-11-04",
-   "kind": "행사",
-   "school": "서강대학교",
-   "campus": "",
-   "board": "행사특강",
-   "src": "c13ee4bc",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/66c8f2092e31687e.webp"
   }
  ]
 }

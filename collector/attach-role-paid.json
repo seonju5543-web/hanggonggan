@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": {
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
@@ -93,6 +93,24 @@
     "evidence": "포스터 형태의 안내문으로 「지원자격」, 「진행 일정」, 「제출 방법」, 「제출 서류」 항목이 중심이며 학생이 채우는 빈칸이나 서명란은 없음"
    },
    "role": "notice"
+  },
+  "act-0pbswpa|통합인문학연구소 33차.pdf": {
+   "id": "act-0pbswpa",
+   "name": "통합인문학연구소 33차.pdf",
+   "hash": "4b6bc106de1e9ee3",
+   "file": "form-1vtt1z-1.pdf",
+   "tries": 0,
+   "done": true,
+   "usd": 0.017,
+   "at": "2026-12-10",
+   "a": {
+    "role": "unknown",
+    "evidence": "「제33차 통합인문학연구소 정기학술세미나」, 「이야기의 새로운 풍경 : 플랫폼 시대의 웹툰, 웹소설」 — 장학금과 무관한 학술세미나 포스터"
+   },
+   "b": {
+    "role": "unknown",
+    "evidence": "「제33차 통합인문학연구소 정기학술세미나」, 「이야기의 새로운 풍경 : 플랫폼 시대의 웹툰, 웹소설」 — 장학금과 무관한 학술 세미나 포스터이며 지원자격·신청기간 같은 장학금 안내나 신청 서식 문구가 없음"
+   }
   }
  }
 }

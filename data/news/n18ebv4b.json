@@ -1,7 +1,28 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "무인민원발급기 및 증명발급사이트 모바일 신분증 인증 서비스 도입",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56134",
+   "postedAt": "2026-12-09",
+   "postId": "56134",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[서울시] 동행안심벨(구 안심헬프미) 지원사업 안내",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56139",
+   "postedAt": "2026-12-09",
+   "postId": "56139",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/4690c0c8e2bb15ae.webp"
+  },
   {
    "title": "[늘봄교육지원센터] 2027년 초등학교 방과후 프로그램 공급사업 강사 모집 안내",
    "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56074",
@@ -159,40 +180,6 @@
    "campus": "",
    "src": "4d730c6c",
    "foundAt": "2026-11-09"
-  },
-  {
-   "title": "2026 겨울학기 외국어강좌 수강생 모집",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55621",
-   "postedAt": "2026-11-04",
-   "postId": "55621",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/51ef175b00c1b11c.webp"
-  },
-  {
-   "title": "2026 겨울학기 한국어 강좌 / Korean Language Course",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55620",
-   "postedAt": "2026-11-04",
-   "postId": "55620",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/9642b719a6f651b4.webp"
-  },
-  {
-   "title": "제8차 교육혁신미래포럼 개최 안내(AI for All, 모두를 위한 AI 교육과",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55662",
-   "postedAt": "2026-11-06",
-   "postId": "55662",
-   "kind": "행사",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/a9b0a886a890963f.webp"
   }
  ]
 }

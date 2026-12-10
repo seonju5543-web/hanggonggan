@@ -1,7 +1,16 @@
 {
  "school": "충남대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "대학공무직 교섭단위 교섭 요구 노동조합의 확정 공고문",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516661&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "postedAt": "2026-12-09",
+   "school": "충남대학교",
+   "campus": "",
+   "src": "fb93d66a",
+   "foundAt": "2026-12-10"
+  },
   {
    "title": "대학회계직 및 대학상용직 교섭단위 교섭요구 사실의 공고문",
    "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516644&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
@@ -219,26 +228,6 @@
    "foundAt": "2026-11-09",
    "thumb": "data/news/img/95c449e16d7d10fd.webp",
    "desc": "1. 행사 개요 가. 주요내용 네조트 ( 주 )* 인재개발원 시너지실 (2 층 ) 현직자의 기업 ‧ 직무 및 주요 채용정보 안내 한국소비자포럼 ( 팀 화이트 ) * 일본 WDB(Work Data Bank) 그룹…"
-  },
-  {
-   "title": "2026학년도 2학기 학교셔틀버스 임시 휴차 알림",
-   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516119&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
-   "postedAt": "2026-11-04",
-   "kind": "생활",
-   "school": "충남대학교",
-   "campus": "",
-   "src": "fb93d66a",
-   "foundAt": "2026-11-08"
-  },
-  {
-   "title": "2026년 정부 취업지원 제도 참여 학생 대상 설문조사 안내",
-   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516111&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
-   "postedAt": "2026-11-04",
-   "school": "충남대학교",
-   "campus": "",
-   "src": "fb93d66a",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/a9ad1d6ded67b5e0.webp"
   }
  ]
 }

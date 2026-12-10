@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -985,6 +985,45 @@
      "role": "form",
      "formStart": "",
      "why": "학생이 작성해 제출하는 개인정보 및 민감정보 동의서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-scho332283340artclviewdo": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "elig-zwxw4w-1.pdf",
+     "attach": null,
+     "hash": "fe2274a847e40097",
+     "role": "content",
+     "formStart": "",
+     "why": "조선대학교 2026-2학기 국가근로장학생 선발 기준과 운영·관리 기준을 설명하는 읽는 문서입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-15p6nvq": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "elig-vggbx0-1.hwp",
+     "attach": null,
+     "hash": "40ea6b7e935995e4",
+     "role": "mixed",
+     "formStart": "소망장학생 지원서",
+     "why": "앞부분은 모집 공고문이고 뒤에 학생이 작성하는 지원서·자기소개서·학업계획서 서식과 추천서 서식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "auto-oardid323736menuno200318": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "elig-455its-1.png",
+     "attach": null,
+     "hash": "1ba22441bfc14073",
+     "role": "content",
+     "formStart": "",
+     "why": "장학혜택·지원대상·지원기간·지원방법을 안내하는 모집 포스터입니다."
     }
    ]
   }

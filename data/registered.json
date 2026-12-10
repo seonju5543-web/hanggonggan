@@ -14056,21 +14056,6 @@
      "name": "본문이미지-896x1200.jpg",
      "url": "https://kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261014102344650.png&fn=(%ED%8F%AC%EC%8A%A4%ED%84%B0)%202026.%202%ED%95%99%EA%B8%B0%20%EB%8F%84%EC%A0%84%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%8B%A0%EC%B2%AD%20%EC%95%88%EB%82%B4.png&siteId=neibis&menuSn=750",
      "bodyImage": true
-    },
-    {
-     "name": "본문이미지-4096x4096.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-instagram.png",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-500x500.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-facebook.png",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-640x443.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-youtube.png",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2518&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -27082,21 +27067,6 @@
      "name": "본문이미지-2481x3508.jpg",
      "url": "https://kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261126052635182.png&fn=2026_%EA%B3%B5%EB%A1%9C%EC%9E%A5%ED%95%99%EA%B8%88_%ED%8F%AC%EC%8A%A4%ED%84%B0_A4_%EC%B5%9C%EC%A2%85.png&siteId=neibis&menuSn=750",
      "bodyImage": true
-    },
-    {
-     "name": "본문이미지-4096x4096.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-instagram.png",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-500x500.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-facebook.png",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-640x443.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-youtube.png",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2557&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -29471,21 +29441,6 @@
     {
      "name": "근로 부서 리스트(2026학년도 겨울학기).xlsx",
      "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261207041205504.xlsx&path=/bbs/34&fn=%EA%B7%BC%EB%A1%9C%20%EB%B6%80%EC%84%9C%20%EB%A6%AC%EC%8A%A4%ED%8A%B8(2026%ED%95%99%EB%85%84%EB%8F%84%20%EA%B2%A8%EC%9A%B8%ED%95%99%EA%B8%B0).xlsx"
-    },
-    {
-     "name": "본문이미지-4096x4096.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-instagram.png",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-500x500.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-facebook.png",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-640x443.png",
-     "url": "https://kangwon.ac.kr/assets/ko/images/main/sns-youtube.png",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2565&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -29538,7 +29493,14 @@
     }
    ],
    "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323736",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "지원대상 : ·국내외 정규 4년제 대학(원)재학생",
+    "학업성적이 우수하고 타장학금으로",
+    "등록금을 전액 해결한 자",
+    "26.12.07(월) ~27.01.11(월)14시|"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)"
   },
   {
    "id": "auto-amepagescholarshipnotice-15p6nvq",
@@ -29603,6 +29565,137 @@
     "min": 3000000,
     "max": 3000000,
     "raw": "1. 장학금: 등록금 300만원 국가, 교내, 교외장학금 포함하여 타 장학금 수혜 불가"
+   },
+   "amountFrom": "공고 원문",
+   "announceDate": "2027-01-20"
+  },
+  {
+   "id": "auto-scho332283340artclviewdo",
+   "name": "2026-2학기 국가근로장학생 4차 선발 안내",
+   "boardTitle": "2026-2학기 국가근로장학생 4차 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「국가근로」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-09",
+   "provider": "주관 기관 원문 확인",
+   "amount": "시급 10,700원",
+   "amountValue": 0,
+   "deadline": "2026-12-15",
+   "deadlineFrom": "공고 원문 · 2026.12.09 접수마감일 | 2026.12.15",
+   "period": "접수 ~2026-12-15",
+   "summary": "조선대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "조선대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-09 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-09",
+   "attachments": [
+    {
+     "name": "1. 국가근로장학생 배정표(4차).xlsx",
+     "url": "https://www3.chosun.ac.kr/bbs/scho/332/380850/download.do"
+    },
+    {
+     "name": "2. 학생신청 매뉴얼.pdf",
+     "url": "https://www3.chosun.ac.kr/bbs/scho/332/380851/download.do"
+    },
+    {
+     "name": "3. 국가근로장학생 선발기준(안).pdf",
+     "url": "https://www3.chosun.ac.kr/bbs/scho/332/380852/download.do"
+    }
+   ],
+   "sourceUrl": "https://www3.chosun.ac.kr/bbs/scho/332/283340/artclView.do",
+   "sourceKind": "auto",
+   "applyPortal": "종합정보시스템",
+   "applyPortalSource": "나 . 신청방법 : 교내 종합정보시스템 (a.chosun.ac.kr) 에서 신청 ( 붙임 2 참고 )",
+   "applyPortalFrom": "공고 원문",
+   "openDate": "2026-12-10",
+   "eligibilityLines": [
+    "2. 지원자격 : 아래 두 가지 조건을 모두 충족하는 학부 재학생",
+    "가 . 2026-2 학기 한국장학재단 국가근로장학금 신청자",
+    "나 . 학자금지원구간 9 구간 이내이며 , 직전학기 성적기준 평점평균이 1.88( 백분위 70 점 ) 이상인 재학생",
+    "※ 서류심사 시기에 학자금지원구간 조회 불가 및 서류미완료자는 서류탈락",
+    "※ 2026-2 학기 기준 휴학생 , 정규학기 초과자 , 학사학위 취득유예생 , 제적생 등은 참여 불가",
+    "※ 장애대학생 봉사유형 ( 도우미 ), 대학생 청소년교육지원장학생과 중복하여 참여 불가"
+   ],
+   "excerpts": [
+    "접수마감일 | 2026.12.15",
+    "신청기간 : 2026. 12. 10.( 목 ) 9 시 ~ 12. 15.( 화 ) 15 시",
+    "장학금액 : 월 실제 근로시간 * 시급 (10,700 원 )",
+    "7. 문의처 : 장학팀 (062-230-6999 / 6124)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "hourly",
+    "value": 0,
+    "ratio": 0,
+    "min": 0,
+    "max": 0,
+    "raw": "다 . 장학금액 : 월 실제 근로시간 * 시급 (10,700 원 ) ※ 기존 교내근로 시급도 2027 년 시급단가 기준으로 인상 예정"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-q1brddate20261209brdseq5",
+   "name": "[교외]제18기OK배∙정장학생(대학·대학원생)선발안내",
+   "boardTitle": "[교외]제18기OK배∙정장학생(대학·대학원생)선발..",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-09",
+   "provider": "주관 기관 원문 확인",
+   "amount": "85만원 ~ 200만원",
+   "amountValue": 2000000,
+   "deadline": "2027-01-11",
+   "deadlineFrom": "공고 원문 · ① 지원서 접수 : 26.12.07(월) ~ 27.01.11(월) 14:00까지",
+   "period": "접수 ~2027-01-11",
+   "summary": "서울시립대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울시립대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-09 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-09",
+   "attachments": [],
+   "sourceUrl": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261209&brdSeq=5&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "sourceKind": "auto",
+   "nameFrom": "공고 원문(잘린 제목 보완)",
+   "openDate": "2026-12-07",
+   "eligibilityLines": [
+    "※ 법학전문대학원은 지원자격 및 제출서류 모두 석박사통합과정 기준을 따름",
+    "[박 사] * [대학원생] “소득분위통지서” 필수 제출",
+    "1. 2026-2학기에 박사과정 재학 및 2027-1학기 입학예정자",
+    "2. 현재과정(박사) 및 직전과정(석사) 전체평점 각각 4.0/4.5(3.7/4.3) 이상",
+    "※ 27-1학기 입학예정자 : 석사 및 학부 각각 전체평점 으로 성적기준 충족 4.0/4.5(3.7/4.3) 이상",
+    "3. 본인 또는 형제자매 소득분위 8분위 이내"
+   ],
+   "excerpts": [
+    "* 제출 서류 및 지원 관련 상세 내용은 OK 배∙정 장학재단 홈페이지( www.okscholarship.or.kr )"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "range",
+    "value": 2000000,
+    "ratio": 0,
+    "min": 850000,
+    "max": 2000000,
+    "raw": "2. 장학혜택 ① 장학금 (매월 85만원 ~ 200만원 졸업시까지 지급) ② 年 1~2회 규모 장학생 국내 ∙ 외 연수 및 교육"
    },
    "amountFrom": "공고 원문"
   }

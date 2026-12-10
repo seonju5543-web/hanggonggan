@@ -1,7 +1,29 @@
 {
  "school": "부경대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "2026-동계 계절수업 수강취소 및 환불 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727257",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "desc": "OCU/KCU교과목 수강신청자는 공지사항 \" 2026-동계 계절수업 OCU/KCU 교과목 수강 안내 \"글을 참고하시길 바랍니다."
+  },
+  {
+   "title": "[후원의집 홍보] 굿모닝내과 '부경대학교 구성원 대상 혜택 안내(12월 혜택 안내)",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727256",
+   "postedAt": "2026-12-09",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/f0372af702bc1413.webp",
+   "desc": "(재)국립부경대학교발전기금의 후원의 집 \"굿모닝내과\" 부경대학교 구성원 대상 이벤트 혜택을 소개합니다."
+  },
   {
    "title": "[4단계BK21대학원혁신지원사업] 2026-2학기 대학원생 핵심역량 진단검사 안내",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727245",
@@ -409,26 +431,6 @@
    "src": "53a197d6",
    "foundAt": "2026-11-24",
    "desc": "국제교류부 □ 외국인 유학생 및 연구인력을 위한 KoLab 서비스 안내 안녕하세요, 국립부경대학교 국제교류부입니다."
-  },
-  {
-   "title": "### 공기업 NCS 6차(기초) 참가 신청 안내 ###",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727090",
-   "postedAt": "2026-11-21",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-21",
-   "thumb": "data/news/img/dc70928e7c50cdf0.webp"
-  },
-  {
-   "title": "☆부경문학상 수상자 발표 연기☆",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727085",
-   "postedAt": "2026-11-20",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "desc": "부경언론사 제30회 부경문학상 수상자 발표가 심사위원 요청에 따라 다음과 같이 연기되었음을 알립니다."
   }
  ]
 }

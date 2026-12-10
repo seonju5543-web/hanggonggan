@@ -7,7 +7,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://haeseok.or.kr/",
@@ -21,7 +21,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://gachon.or.kr/",
@@ -51,12 +51,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://www.yangcheon.go.kr/site/yangcheon/main.do",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-09",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+    "best": null
    }
   },
   {
@@ -65,7 +62,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.mpva.go.kr/",
@@ -111,7 +108,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.mincho.or.kr/",
@@ -125,7 +122,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "홈페이지 못 엶 (TimeoutError: 23)",
     "best": null
    }
@@ -136,7 +133,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.pc.go.kr/",
@@ -166,7 +163,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.kwangsankim.co.kr/",
@@ -196,7 +193,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://injae.gwd.go.kr/",
@@ -210,7 +207,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TypeError: UND_ERR_SOCKET)",
     "best": null
    }
@@ -221,12 +218,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://www.ewp.co.kr/kor/main/",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-10",
+    "why": "홈페이지 못 엶 (TypeError: ECONNRESET)",
+    "best": null
    }
   },
   {
@@ -235,7 +229,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.chungju.go.kr/",
@@ -265,7 +259,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -292,7 +286,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
@@ -303,7 +297,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://dalseoij.org/",

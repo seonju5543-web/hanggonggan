@@ -1,7 +1,61 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": [
+  {
+   "title": "2027년도 제14기 운해장학생 선발 공고(~12/22(화)까지)",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898581&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "attachments": [
+    {
+     "name": "2027년도 제14기 운해장학생 선발요강 및 신청안내문.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=BBF0163643B9405DBF092B13D8B96479_.hwp&ogrfname=2027%EB%85%84%EB%8F%84+%EC%A0%9C14%EA%B8%B0+%EC%9A%B4%ED%95%B4%EC%9E%A5%ED%95%99%EC%83%9D+%EC%84%A0%EB%B0%9C%EC%9A%94%EA%B0%95+%EB%B0%8F+%EC%8B%A0%EC%B2%AD%EC%95%88%EB%82%B4%EB%AC%B8.hwp"
+    },
+    {
+     "name": "(붙임1) 운해장학금 신청지원서 (수정).hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=1E25C521408B4AA396A91DC79FD0ECB2_.hwp&ogrfname=%28%EB%B6%99%EC%9E%841%29+%EC%9A%B4%ED%95%B4%EC%9E%A5%ED%95%99%EA%B8%88+%EC%8B%A0%EC%B2%AD%EC%A7%80%EC%9B%90%EC%84%9C+%28%EC%88%98%EC%A0%95%29.hwp"
+    },
+    {
+     "name": "(붙임2) 개인정보_이용_및_수집_동의서.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=8C670A78CB624C54930C6C574C001BE8_.hwp&ogrfname=%28%EB%B6%99%EC%9E%842%29+%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4_%EC%9D%B4%EC%9A%A9_%EB%B0%8F_%EC%88%98%EC%A7%91_%EB%8F%99%EC%9D%98%EC%84%9C.hwp"
+    }
+   ],
+   "deadlineHint": "신청기한: 2026. 12. 22.(화)까지 통합정보시스템 장학금 신청 7. 신청 후 진행일정: (학생)신청 ⇒ (학교)심사 ⇒ ( 학교->재단",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "2027학년도 관정재단 장학생 선발 안내(마감)",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=897875&qidx=5233&cate=0&allboard=true&nowpage=2",
+   "attachments": [
+    {
+     "name": "첨부2. 2027년도 관정장학생 추천명단.xlsx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=DAA1434C60774617A128522BA11A79A5_.xlsx&ogrfname=%EC%B2%A8%EB%B6%802.+2027%EB%85%84%EB%8F%84+%EA%B4%80%EC%A0%95%EC%9E%A5%ED%95%99%EC%83%9D+%EC%B6%94%EC%B2%9C%EB%AA%85%EB%8B%A8.xlsx"
+    },
+    {
+     "name": "첨부1. 2027년 국내대학 장학생 선발계획.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=21ECB6DC25704662991D950F8CCDB67A_.pdf&ogrfname=%EC%B2%A8%EB%B6%801.+2027%EB%85%84+%EA%B5%AD%EB%82%B4%EB%8C%80%ED%95%99+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%84%A0%EB%B0%9C%EA%B3%84%ED%9A%8D.pdf"
+    }
+   ],
+   "deadlineHint": "신청기한: 2026. 11. 25. (수)까지 10. 신청방법: 통합정보시스템 장학금 신청 (2026-2학기 조회) ★필독★ 2027학년도 1학",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(마감)",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=5233&bidx=897345&qidx=5233&cate=0&allboard=true&nowpage=3",
+   "attachments": [
+    {
+     "name": "2026년 통영시 저소득 대학생 장학금 지원대상자 선발 공고.hwpx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=0475B80339E144ADBBAAFC8FDB3DFF37_.hwpx&ogrfname=2026%EB%85%84+%ED%86%B5%EC%98%81%EC%8B%9C+%EC%A0%80%EC%86%8C%EB%93%9D+%EB%8C%80%ED%95%99%EC%83%9D+%EC%9E%A5%ED%95%99%EA%B8%88+%EC%A7%80%EC%9B%90%EB%8C%80%EC%83%81%EC%9E%90+%EC%84%A0%EB%B0%9C+%EA%B3%B5%EA%B3%A0.hwpx"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-09"
+  },
   {
    "title": "(홍보) DB김준기문화재단 x IDH「제 4차 북한배경 대학생 어학교육지원사업」 장학생 모집 공고(~12/15(화)까지)",
    "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=898539&qidx=5233&cate=0&allboard=true&nowpage=1",
@@ -401,20 +455,6 @@
    "foundAt": "2026-12-04"
   },
   {
-   "title": "(홍보) 통영시 저소득 대학생 장학금 지원대상자 선발 안내(마감)",
-   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=897345&qidx=5233&cate=0&allboard=true&nowpage=2",
-   "attachments": [
-    {
-     "name": "2026년 통영시 저소득 대학생 장학금 지원대상자 선발 공고.hwpx",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=0475B80339E144ADBBAAFC8FDB3DFF37_.hwpx&ogrfname=2026%EB%85%84+%ED%86%B5%EC%98%81%EC%8B%9C+%EC%A0%80%EC%86%8C%EB%93%9D+%EB%8C%80%ED%95%99%EC%83%9D+%EC%9E%A5%ED%95%99%EA%B8%88+%EC%A7%80%EC%9B%90%EB%8C%80%EC%83%81%EC%9E%90+%EC%84%A0%EB%B0%9C+%EA%B3%B5%EA%B3%A0.hwpx"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "foundAt": "2026-12-04"
-  },
-  {
    "title": "[주거안정장학금 선발 학생 필독] 장학생 서약서 10/27(화)까지 제출(필수) 및 지급 일정 안내",
    "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=5233&bidx=896751&qidx=5233&cate=0&allboard=true&nowpage=3",
    "attachments": [],
@@ -617,24 +657,6 @@
    "school": "서울과학기술대학교",
    "campus": "",
    "foundAt": "2026-11-18"
-  },
-  {
-   "title": "2027학년도 관정재단 장학생 선발 안내(~11/25(수)까지)",
-   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=897875&qidx=5233&cate=0&allboard=true&nowpage=1",
-   "attachments": [
-    {
-     "name": "첨부2. 2027년도 관정장학생 추천명단.xlsx",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=DAA1434C60774617A128522BA11A79A5_.xlsx&ogrfname=%EC%B2%A8%EB%B6%802.+2027%EB%85%84%EB%8F%84+%EA%B4%80%EC%A0%95%EC%9E%A5%ED%95%99%EC%83%9D+%EC%B6%94%EC%B2%9C%EB%AA%85%EB%8B%A8.xlsx"
-    },
-    {
-     "name": "첨부1. 2027년 국내대학 장학생 선발계획.pdf",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=21ECB6DC25704662991D950F8CCDB67A_.pdf&ogrfname=%EC%B2%A8%EB%B6%801.+2027%EB%85%84+%EA%B5%AD%EB%82%B4%EB%8C%80%ED%95%99+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%84%A0%EB%B0%9C%EA%B3%84%ED%9A%8D.pdf"
-    }
-   ],
-   "deadlineHint": "신청기한: 2026. 11. 25. (수)까지 10. 신청방법: 통합정보시스템 장학금 신청 (2026-2학기 조회) 이전 내용이 없습니다. 20",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "foundAt": "2026-11-17"
   },
   {
    "title": "(홍보) [아산사회복지재단] 2027년도 북한이탈청소년·의생명과학분야 대학 장학생 선발 안내(마감)",
@@ -942,32 +964,6 @@
    "school": "서울과학기술대학교",
    "campus": "",
    "foundAt": "2026-10-24"
-  },
-  {
-   "title": "(통정시 신청, 2026. 10. 23.~11. 6.) 2026. 2학기 2차 어의 및 가족장학금 신청 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=896900&qidx=5233&cate=0&allboard=true&nowpage=1",
-   "attachments": [
-    {
-     "name": "(붙임1) 2026학년도 2학기 2차 어의장학생 선발 안내문.pdf",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=64E582483A5148479E6FB7FE58077A56_.pdf&ogrfname=%28%EB%B6%99%EC%9E%841%29+2026%ED%95%99%EB%85%84%EB%8F%84+2%ED%95%99%EA%B8%B0+2%EC%B0%A8+%EC%96%B4%EC%9D%98%EC%9E%A5%ED%95%99%EC%83%9D+%EC%84%A0%EB%B0%9C+%EC%95%88%EB%82%B4%EB%AC%B8.pdf"
-    },
-    {
-     "name": "(붙임2) 어의장학금 신청 매뉴얼.pdf",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=74DE52331AB94C1692F3D72D785C1910_.pdf&ogrfname=%28%EB%B6%99%EC%9E%842%29+%EC%96%B4%EC%9D%98%EC%9E%A5%ED%95%99%EA%B8%88+%EC%8B%A0%EC%B2%AD+%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
-    },
-    {
-     "name": "(붙임3) 2026학년도 2학기 2차 Seoultech 가족장학금 선발 안내문.pdf",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=BD38064B0F1049C0AA453DC8B9FA1DA7_.pdf&ogrfname=%28%EB%B6%99%EC%9E%843%29+2026%ED%95%99%EB%85%84%EB%8F%84+2%ED%95%99%EA%B8%B0+2%EC%B0%A8+Seoultech+%EA%B0%80%EC%A1%B1%EC%9E%A5%ED%95%99%EA%B8%88+%EC%84%A0%EB%B0%9C+%EC%95%88%EB%82%B4%EB%AC%B8.pdf"
-    },
-    {
-     "name": "(붙임4) Seoultech 가족장학금 신청 매뉴얼.pdf",
-     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=D2F052B4CD774F5C90DF80F5F9583EB5_.pdf&ogrfname=%28%EB%B6%99%EC%9E%844%29+Seoultech+%EA%B0%80%EC%A1%B1%EC%9E%A5%ED%95%99%EA%B8%88+%EC%8B%A0%EC%B2%AD+%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
-    }
-   ],
-   "deadlineHint": "신청기간: 2026. 10. 23.( 금 )~11. 6.( 금 ) 나. 신청대상 및 제출서류 신청대상 제출서류(통합정보시스템에 첨부) 국민기초생",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
   }
  ]
 }
