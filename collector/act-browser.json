@@ -24,23 +24,6 @@
   "at": "2026-11-24",
   "tries": 2
  },
- "https://form.naver.com/response/JsbhhcPWUcK": {
-  "at": "2026-11-20",
-  "tries": 1,
-  "lines": [
-   "참여대상 : 대한민국 국민 누구나"
-  ],
-  "excludes": [],
-  "from": "공고문 첨부(OCR)"
- },
- "https://dep.hufs.ac.kr/bbs/student/2436/272294/artclView.do": {
-  "at": "2026-11-27",
-  "tries": 2
- },
- "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171774&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "at": "2026-11-27",
-  "tries": 2
- },
  "https://dep.hufs.ac.kr/bbs/student/2436/272428/artclView.do": {
   "at": "2026-11-30",
   "tries": 2
@@ -68,14 +51,6 @@
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12646/view.do?currentPageNo=1": {
   "at": "2026-12-01",
-  "tries": 2
- },
- "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=171782&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "at": "2026-11-30",
-  "tries": 2
- },
- "https://wise.dongguk.ac.kr/article/servicenotice/detail/521281": {
-  "at": "2026-11-30",
   "tries": 2
  },
  "https://www.inha.ac.kr/bbs/kr/8/46212/artclView.do": {
@@ -163,8 +138,8 @@
   "tries": 2
  },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275054/artclView.do": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2
  },
  "https://blog.naver.com/pro_to_u/224484500968": {
   "at": "2026-12-03",
@@ -181,20 +156,20 @@
   ]
  },
  "https://kau.ac.kr/kaulife/event.php?code=s1401&page=&mode=read&seq=11569": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172204&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53784&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2
  },
  "https://www.k-startup.go.kr/web/contents/webNOTICE_MATR.do?page=1&viewCount=18&id=176891&schBdcode=&schGroupCode=&schM=view": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2
  },
  "https://xn--289a74g35ad77bgsep7dntbbx5b.com/": {
   "at": "2026-12-03",
@@ -206,12 +181,28 @@
   "from": "브라우저 본문"
  },
  "https://www.sogang.ac.kr/ko/detail/551973?bbsConfigFk=141&namepage=ScholarshipNotice": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161092&noCat=501": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2,
+  "lines": [
+   "지원자격 : 장학금 400만원/300만원",
+   "국내 대학교(원) 재학생/휴학생(2027년1학기 기준)",
+   "*입학예정자 지원 가능",
+   "·우수멘토별도장학금 시상",
+   "* 초과학기생, 수료생 지원 가능",
+   "활동인증서발급(2028년3월)",
+   "*2027년8월 졸업예정자 지원 불가",
+   "·취업/어학관련온라인강좌무료제공",
+   "리움미술관 멤버십(1년 회원권),음악회 초청 등 문화 혜택 제공",
+   "* 유형1은 희망지역3지망까지 선택 가능,유형2는 지역무관",
+   "·삼성 임직원의취업멘토링",
+   "03 선발일정"
+  ],
+  "excludes": [],
+  "from": "공고문 첨부(OCR)"
  },
  "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232770150&article.offset=0&articleLimit=10": {
   "at": "2026-12-03",
@@ -234,8 +225,8 @@
   "from": "공고문 첨부(OCR)"
  },
  "https://www.jbnu.ac.kr/web/Board/220598/detailView.do?category=6": {
-  "at": "2026-12-03",
-  "tries": 1
+  "at": "2026-12-10",
+  "tries": 2
  },
  "https://www.konkuk.ac.kr/bbs/konkuk/235/1213872/artclView.do": {
   "at": "2026-12-04",
@@ -376,6 +367,10 @@
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12709/view.do?currentPageNo=1": {
   "at": "2026-12-08",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53831&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
+  "at": "2026-12-10",
   "tries": 1
  }
 }
