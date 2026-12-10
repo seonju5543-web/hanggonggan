@@ -64,5 +64,11 @@
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593784",
   "n": 1
+ },
+ "auto-scho332283340artclviewdo|2. 학생신청 매뉴얼.pdf": {
+  "at": "2026-12-10",
+  "why": "TypeError · fetch failed · ECONNRESET",
+  "url": "https://www3.chosun.ac.kr/bbs/scho/332/380851/download.do",
+  "n": 1
  }
 }

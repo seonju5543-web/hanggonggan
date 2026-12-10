@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -367,14 +367,6 @@
     "ai": "content|"
    }
   ],
-  "act-03xr7pr": [
-   {
-    "src": "form-1ffxv8-4.pdf",
-    "srcBytes": 1761188,
-    "none": true,
-    "at": "2026-11-27"
-   }
-  ],
   "auto-15nttno171952searchctgry": [
    {
     "src": "elig-264c1l-1.hwp",
@@ -629,14 +621,6 @@
     "at": "2026-12-05",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "kosaf-2701279001": [
-   {
-    "src": "2026년 대사습기능후원회 장학생선발 공고문.hwp",
-    "srcBytes": 77824,
-    "none": true,
-    "at": "2026-12-05"
    }
   ],
   "kosaf-0890001": [
@@ -911,19 +895,6 @@
     "ai": "content|"
    }
   ],
-  "kosaf-2000189006": [
-   {
-    "file": "kosaf-2000189006/1-2026년_다자녀가정_특별지원_대학등록금_사업_공고_2차__p7-7.pdf",
-    "name": "공고문 안 신청서 서식 (7쪽)",
-    "pages": 1,
-    "bytes": 155675,
-    "src": "2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx",
-    "srcBytes": 106353,
-    "srcPages": "7",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-07"
-   }
-  ],
   "auto-spxboardid5cate8key71224": [
    {
     "src": "elig-1zwvkx-1.pdf",
@@ -1053,6 +1024,44 @@
     "srcPages": "2",
     "from": "공고문 서식 쪽 떼기",
     "at": "2026-12-09"
+   }
+  ],
+  "auto-amepagescholarshipnotice-15p6nvq": [
+   {
+    "file": "auto-amepagescholarshipnotice-15p6nvq/1-elig-vggbx0-1_p2-6.pdf",
+    "name": "공고문 안 신청서 서식 (2~6쪽)",
+    "pages": 5,
+    "bytes": 667608,
+    "src": "elig-vggbx0-1.hwp",
+    "srcBytes": 59392,
+    "srcPages": "2~6",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-10",
+    "ai": "mixed|소망장학생지원서"
+   }
+  ],
+  "auto-scho332283340artclviewdo": [
+   {
+    "src": "elig-zwxw4w-1.pdf",
+    "srcBytes": 134815,
+    "none": true,
+    "at": "2026-12-10",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-1nuxav1": [
+   {
+    "file": "act-1nuxav1/1-form-1sh4xm-2_p4-5.pdf",
+    "name": "공고문 안 신청서 서식 (4~5쪽)",
+    "pages": 2,
+    "bytes": 250958,
+    "src": "form-1sh4xm-2.hwpx",
+    "srcBytes": 93457,
+    "srcPages": "4~5",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-10",
+    "ai": "mixed|붙임1"
    }
   ]
  }

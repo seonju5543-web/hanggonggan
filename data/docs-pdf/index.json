@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09",
+ "updatedAt": "2026-12-10",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -226,42 +226,6 @@
     "fonts": "ko-nanum-1",
     "kept": 1,
     "at": "2026-11-20"
-   }
-  ],
-  "act-03xr7pr": [
-   {
-    "file": "act-03xr7pr/1-_서식2_이력서_PDF로_제출_불가_본_위원회_소정양식_.pdf",
-    "name": "[서식2] 이력서(PDF로 제출 불가, 본 위원회 소정양식).hwp",
-    "pages": 1,
-    "bytes": 97033,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "at": "2026-11-21"
-   }
-  ],
-  "act-134rbo8": [
-   {
-    "file": "act-134rbo8/1-_붙임2_학생_자기설계_연수_2차_프레젠테이션_심사_안내.pdf",
-    "name": "[붙임2] 학생 자기설계 연수 2차(프레젠테이션) 심사 안내.hwp",
-    "pages": 2,
-    "bytes": 129249,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "at": "2026-11-21"
-   },
-   {
-    "file": "act-134rbo8/2-_붙임1_2026학년도_2학기_학생_자기설계_연수_1차_서류_심사_합격팀_발표.pdf",
-    "name": "(붙임1) 2026학년도 2학기 학생 자기설계 연수 1차(서류)심사 합격팀 발표.pdf",
-    "pages": 1,
-    "bytes": 86983,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "e264cb715e8f7529",
-    "at": "2026-12-03"
    }
   ],
   "auto-amepagescholarshipnotice-1tlg7ak": [
@@ -585,19 +549,6 @@
     "ai": "mixed|[별첨1]개인정보및저작권동의서",
     "srcHash": "f4955fd8614b8257",
     "at": "2026-12-03"
-   }
-  ],
-  "act-14ugwqq": [
-   {
-    "file": "act-14ugwqq/1-Attachment_아이디어_공모전_공고문.pdf",
-    "name": "Attachment 아이디어 공모전 공고문.hwp",
-    "pages": 2,
-    "bytes": 128501,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "8e435a390515e761",
-    "at": "2026-12-01"
    }
   ],
   "act-18492l2": [
@@ -1065,19 +1016,6 @@
     "at": "2026-12-05"
    }
   ],
-  "kosaf-2701279001": [
-   {
-    "file": "kosaf-2701279001/1-2026년_대사습기능후원회_장학생선발_공고문.pdf",
-    "name": "2026년 대사습기능후원회 장학생선발 공고문.hwp",
-    "pages": 4,
-    "bytes": 125594,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "694e576036c258d5",
-    "at": "2026-12-05"
-   }
-  ],
   "kosaf-0890001": [
    {
     "file": "kosaf-0890001/1-2026년_재_백곡장학회_장학생_선발_공고.pdf",
@@ -1285,8 +1223,9 @@
     "fonts": "ko-nanum-1",
     "kept": 1,
     "mk": 4,
+    "ai": "mixed|붙임1",
     "srcHash": "a8bf4b311d9d33e5",
-    "at": "2026-12-08"
+    "at": "2026-12-10"
    },
    {
     "file": "act-1nuxav1/2-Attachment_본문_우리_동네_무명_공간_명칭_아이디어_공모_홍보_협조_요청_수정_.pdf",
@@ -1397,13 +1336,15 @@
    {
     "file": "auto-amepagescholarshipnotice-15p6nvq/1-2027학년도_소망장학생_모집요강.pdf",
     "name": "2027학년도 소망장학생 모집요강.hwp",
-    "pages": 6,
-    "bytes": 309605,
+    "pages": 1,
+    "bytes": 129522,
+    "cut": "1~1쪽",
     "fonts": "ko-nanum-1",
     "kept": 1,
     "mk": 4,
+    "ai": "mixed|소망장학생지원서",
     "srcHash": "40ea6b7e935995e4",
-    "at": "2026-12-09"
+    "at": "2026-12-10"
    }
   ],
   "act-0avxtxu": [
@@ -1486,19 +1427,6 @@
     "at": "2026-12-09"
    }
   ],
-  "kosaf-2000189006": [
-   {
-    "file": "kosaf-2000189006/1-2026년_다자녀가정_특별지원_대학등록금_사업_공고_2차_.pdf",
-    "name": "2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx",
-    "pages": 7,
-    "bytes": 310158,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "d8ae9a8e261a2d4e",
-    "at": "2026-12-09"
-   }
-  ],
   "kosaf-2704397001": [
    {
     "file": "kosaf-2704397001/1-2._2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
@@ -1524,6 +1452,60 @@
     "srcHash": "40ea6b7e935995e4",
     "at": "2026-12-09"
    }
+  ],
+  "auto-scho332283340artclviewdo": [
+   {
+    "file": "auto-scho332283340artclviewdo/1-2._학생신청_매뉴얼.pdf",
+    "name": "2. 학생신청 매뉴얼.pdf",
+    "pages": 0,
+    "bytes": 451492,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "5d86b9eaaecbc033",
+    "at": "2026-12-10"
+   },
+   {
+    "file": "auto-scho332283340artclviewdo/2-3._국가근로장학생_선발기준_안_.pdf",
+    "name": "3. 국가근로장학생 선발기준(안).pdf",
+    "pages": 0,
+    "bytes": 134815,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "fe2274a847e40097",
+    "at": "2026-12-10"
+   }
+  ],
+  "act-1k44zqo": [
+   {
+    "file": "act-1k44zqo/1-2026년_대한민국_1도_올리기_사랑의_연탄_나눔_봉사활동_참가자_모집_포스터.pdf",
+    "name": "2026년 대한민국 1도 올리기, 사랑의 연탄 나눔 봉사활동 참가자 모집 포스터.pdf",
+    "pages": 0,
+    "bytes": 1636215,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "bcd27545dfd19d63",
+    "at": "2026-12-10"
+   }
+  ],
+  "act-1ov3hul": [
+   {
+    "file": "act-1ov3hul/1-붙임1._2027_한수원_아인슈타인_클래스_18기_멘토_모집_공고문.pdf",
+    "name": "붙임1. 2027 한수원 아인슈타인 클래스 18기 멘토 모집 공고문.pdf",
+    "pages": 0,
+    "bytes": 226521,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "f0da92169722cb15",
+    "at": "2026-12-10"
+   }
   ]
  },
  "tried": {
@@ -1543,7 +1525,7 @@
    "mk": 4
   },
   "act-1eifjdd|261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).hwpx": {
-   "at": "2026-12-07",
+   "at": "2026-12-10",
    "why": "크기 밖(43965KB)",
    "mk": 4
   },
@@ -1552,13 +1534,8 @@
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
-  "auto-amepagescholarshipnotice-0k6yc5n|5-(서식) 공식 프로그램 참석 확약서.pdf": {
-   "at": "2026-12-07",
-   "why": "HTTP 503",
-   "mk": 4
-  },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-   "at": "2026-12-07",
+   "at": "2026-12-10",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
