@@ -311,9 +311,12 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "홈페이지 못 엶 (TypeError: ECONNRESET)",
-    "best": null
+    "checkedAt": "2026-12-10",
+    "why": "최고 0건 ((홈))",
+    "best": {
+     "url": "https://hmg-scholar.recruiter.co.kr/career/home",
+     "signals": 0
+    }
    }
   },
   {
@@ -338,8 +341,8 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "홈페이지 못 엶 (TypeError: EAI_AGAIN)",
+    "checkedAt": "2026-12-10",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
   },
@@ -349,7 +352,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TimeoutError: 23)",
     "best": null
    }
@@ -360,7 +363,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.yanggu.go.kr/",
@@ -374,7 +377,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (HTTP 416)",
     "best": null
    }
@@ -385,9 +388,12 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-    "best": null
+    "checkedAt": "2026-12-10",
+    "why": "최고 0건 ((홈))",
+    "best": {
+     "url": "https://www.wando.go.kr/",
+     "signals": 0
+    }
    }
   },
   {
@@ -396,7 +402,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.dooeul.or.kr/home/main/index.do",
@@ -410,7 +416,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.sri.re.kr/nuri/",
@@ -424,7 +430,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (TypeError: UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
     "best": null
    }
@@ -435,7 +441,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (HTTP 404)",
     "best": null
    }
@@ -462,7 +468,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -473,7 +479,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.namgu.gwangju.kr/",
@@ -487,12 +493,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://www.gyeongnam.go.kr/",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-11",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+    "best": null
    }
   },
   {
@@ -501,7 +504,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.buan.go.kr/index.buan",
@@ -531,7 +534,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -542,7 +545,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://top.cafe.daum.net/",

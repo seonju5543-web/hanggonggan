@@ -1,22 +1,14 @@
-## 🧾 신청서 쪽 그림 · 빈칸 자리 리포트 (2026-12-09)
+## 🧾 신청서 쪽 그림 · 빈칸 자리 리포트 (2026-12-10)
 
 원본 PDF 사본(data/forms-pdf)의 쪽 그림(WebP)과 이름표 옆 빈칸 자리(fields.json)를 만듭니다 — 앱의 「양식 채우기」가 그 위에 학생 답을 얹습니다. 🔴 칸을 지어내지 않습니다(못 찾은 파일은 빈 배열).
 
-파일 70개 — 이번에 만듦 7 · 그대로 63 · 실패 0 · 빈칸 합 36(프로필로 채울 수 있는 것 29) · 빈칸 0개 파일 66 · 표 머리글 아래 칸(학생이 적는 칸) 4 · 선 없는 쪽에서 머리글로 건너뛴 줄 0
-이름표별: 이름 7 · 생년월일 3 · 학과 2 · 학년 2 · 연락처 2 · 이메일 2 · 학번 1
+파일 64개 — 이번에 만듦 2 · 그대로 62 · 실패 0 · 빈칸 합 36(프로필로 채울 수 있는 것 29) · 빈칸 0개 파일 60 · 표 머리글 아래 칸(학생이 적는 칸) 4 · 선 없는 쪽에서 머리글로 건너뛴 줄 0
+이름표별: 이름 6 · 생년월일 2 · 연락처 2 · 이메일 2 · 주소 2 · 학과 1 · 학년 1 · 학번 1 · 학교 1
 
 ### 빈칸을 하나도 못 찾은 파일 (학생은 원본을 받아 손으로 쓴다 · 관리자가 칸을 지정하는 길은 다음 조각)
 - auto-amepagescholarshipnotice-0d1tyil · 2-첨부2-1._양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf
 - auto-amepagescholarshipnotice-0ywblu5 · 1-_붙임2_27년도_제출서류양식.pdf
-- act-03xr7pr · 1-_서식1_지원서_본_위원회_소정양식_.pdf
-- act-03xr7pr · 2-_서식3_개인정보_수집_이용_동의서_본_위원회_소정양식_.pdf
-- act-03xr7pr · 3-온라인_원서접수_및_수험표_다운로드_안내_연수시스템_.pdf
 - auto-tegory1moddocumentuid431 · 1-3-1.-2027학년도-1학기-장학선정신청서.pdf
-- auto-amepagescholarshipnotice-0k6yc5n · 1-2-_서식_자기소개서.pdf
-- auto-amepagescholarshipnotice-0k6yc5n · 2-3-_서식_포토에세이.pdf
-- auto-amepagescholarshipnotice-0k6yc5n · 3-4-_서식_과학탐구활동_실행_이력서.pdf
-- auto-amepagescholarshipnotice-0k6yc5n · 4-6-_서식_개인정보_제공_및_사용_동의서_학교_추천_지원자.pdf
-- act-05qwozc · 1-_양식_봉사활동_인증제도_신청서_및_증빙서류_2026_.pdf
 - auto-archgbn0searchordersort0-0ty595g · 1-_서식_공로장학금_신청서_및_추천서_등.pdf
 - auto-15nttno171952searchctgry · 1-2027-1학기_교내_복지_특별_법정_장학금_신청서_서식.pdf
 - act-08sceq5 · 1-_붙임1_신청서_및_개인정보_수집활용_동의서_주제1_.pdf
@@ -72,13 +64,15 @@
 - act-0vb1r3t · 2-form-1jsjn6-2_p4-7.pdf
 - kosaf-2000189006 · 1-2026년_다자녀가정_특별지원_대학등록금_사업_공고_2차__p7-7.pdf
 - act-1gdmswv · 1-form-2qrjw6-1_p4-5.pdf
+- auto-524bnum5233cate0qidx5233 · 2-elig-fryif3-2_p4-6.pdf
+- kosaf-2703680001 · 1-2027학년도_소망장학생_모집요강_p2-2.pdf
 
 ### 🎯 빈칸 정확도 (사람 채점 표본 · collector/form-fields-grades.json)
 아직 채점한 파일이 없습니다 — 아래 표본을 한 번 채점해 주세요(칸마다 맞음·놓침·틀림 · 파일 sha 를 열쇠로):
 - auto-amepagescholarshipnotice-0d1tyil · 2-첨부2-1._양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf — 지금 찾은 칸 0 · sha 756e79424f0d
 - auto-amepagescholarshipnotice-0ywblu5 · 1-_붙임2_27년도_제출서류양식.pdf — 지금 찾은 칸 0 · sha 1525dbeaaf8a
-- act-03xr7pr · 1-_서식1_지원서_본_위원회_소정양식_.pdf — 지금 찾은 칸 0 · sha 0e809fa16560
-- act-03xr7pr · 2-_서식3_개인정보_수집_이용_동의서_본_위원회_소정양식_.pdf — 지금 찾은 칸 0 · sha ca77d9cd10a0
+- auto-tegory1moddocumentuid431 · 1-3-1.-2027학년도-1학기-장학선정신청서.pdf — 지금 찾은 칸 0 · sha 247a3b07d4ef
+- auto-archgbn0searchordersort0-0ty595g · 1-_서식_공로장학금_신청서_및_추천서_등.pdf — 지금 찾은 칸 0 · sha bb9fdbc23898
 - auto-amepagescholarshipnotice-0d1tyil · 1-_양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf — 지금 찾은 칸 14 · sha e0cc15da855f
 - auto-skor478127125artclviewdo · 1-장학금_신청서_장사관_릴레이쉽_.pdf — 지금 찾은 칸 10 · sha 05072dc96760
 - auto-3bnum57138cate0qidx57138 · 1-서식1._국가근로장학생_지원서_학생_.pdf — 지금 찾은 칸 6 · sha 1c7d53936035

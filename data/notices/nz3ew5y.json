@@ -1,7 +1,29 @@
 {
  "school": "연세대학교",
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "items": [
+  {
+   "title": "2027년 용운장학재단 장학생 모집 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944968/artclView.do",
+   "attachments": [
+    {
+     "name": "붙임1) 2027년 용운장학재단 장학생 공개모집 요강.pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016047/download.do"
+    },
+    {
+     "name": "1.png",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016048/download.do"
+    },
+    {
+     "name": "2.png",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016049/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-10"
+  },
   {
    "title": "2027학년도 제8기 (사)더 라이트 핸즈 '핸쏘꿈’ 장학생 모집 안내",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944837/artclView.do",

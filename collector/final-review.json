@@ -4533,11 +4533,11 @@
   },
   "auto-amepagescholarshipnotice-15p6nvq": {
    "name": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
-   "hash": "46267d9325fb9b5c",
+   "hash": "6c9d27418278520c",
    "at": "2026-12-10",
    "readAt": "2026-12-10",
    "cardHash": "dc398f7cfe8df40e",
-   "summary": "자격 줄 두 개의 「학사과정:」「석사과정:」 이름표를 떼어 명사로 끝나게 다듬었고, 그 밖의 내용은 원문과 맞아 그대로 두었습니다.",
+   "summary": "고친 것 없음",
    "changes": [
     {
      "field": "eligibility",
@@ -4588,12 +4588,20 @@
    ],
    "pdfs": [
     {
+     "kind": "pages",
+     "file": "form-pages/auto-amepagescholarshipnotice-15p6nvq/1-elig-vggbx0-1_p2-6.pdf",
+     "name": "공고문 안 신청서 서식 (2~6쪽)",
+     "bytes": 667608,
+     "verdict": "ok",
+     "why": "A1의 서식 부분인 지원서·자기소개서·학업계획서·추천서(지도교수·교역자) 쪽이 빠짐없이 읽을 수 있게 들어 있습니다."
+    },
+    {
      "kind": "doc",
      "file": "docs-pdf/auto-amepagescholarshipnotice-15p6nvq/1-2027학년도_소망장학생_모집요강.pdf",
      "name": "2027학년도 소망장학생 모집요강.hwp",
-     "bytes": 309605,
+     "bytes": 129522,
      "verdict": "ok",
-     "why": "A1과 같은 문서로, 1쪽 모집 공고문과 2~6쪽 지원서·자기소개서·학업계획서·추천서 서식이 빠짐없이 읽을 수 있게 들어 있습니다."
+     "why": "A1의 공고문 부분(선발 개요·자격·일정·제출서류·접수처)이 표까지 온전히 1쪽에 들어 있어 원본과 내용이 같습니다."
     }
    ],
    "problems": []
