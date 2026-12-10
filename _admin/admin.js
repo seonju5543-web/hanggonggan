@@ -246,7 +246,7 @@ async function readText(path) {
 async function loadAll() {
   D.failed = [];        // 매번 새로 센다 — 지난번 실패가 남아 있으면 안 된다
   reportCache = {};     // 로봇을 돌린 뒤 옛 리포트가 보이던 문제(A5)
-  const [reg, notices, forms, health, schools, targets, linkHunt, pending, autoCfg, log, acts, actSrc, actCfg, newsSrc, newsCfg, newsIdx, linkCheck, linkFixes, formsPdf, formPages, paidReview, cardFixes, cardRead, finalReview, actReview, actFinal, actDone, actRead] =
+  const [reg, notices, forms, health, schools, targets, linkHunt, pending, autoCfg, log, acts, actSrc, actCfg, newsSrc, newsCfg, newsIdx, linkCheck, linkFixes, formsPdf, formPages, paidReview, cardFixes, cardRead, finalReview, actReview, actFinal, actDone, actRead, screenLog] =
     await Promise.all([
       readJson('data/registered.json', { items: [] }),
       readJson('data/notices.json', { items: [] }),
@@ -278,6 +278,7 @@ async function loadAll() {
       readJson('collector/act-final-review.json', { items: {} }),
       readJson('collector/act-read-done.json', { v: 1, items: {} }),
       readJson('data/act-read.json', { items: {}, gateHeld: {} }),   // 활동 글의 AI 카드(마감) · 사람에게 넘긴 글 — 「할 일」의 마감 · 보이는 글 수가 앱과 같은 판정을 쓴다(2026-11-26)
+      readJson('collector/screen-review.json', { items: [] }),   // 7번 화면 점검 기록 — 예약 세션이 tools/screen-review-log.mjs 로 적는다(2026-12-11 개발자 지시)
     ]);
   D.paidReview = { items: (paidReview && paidReview.items) || {}, gateHeld: (paidReview && paidReview.gateHeld) || {} };
   D.cardFixes = (cardFixes && cardFixes.items) || {};
@@ -302,6 +303,7 @@ async function loadAll() {
   D.pending = pending.items || [];
   D.autoCfg = autoCfg || { enabled: true, blockIds: [] };
   D.log = (log.items || []).slice().reverse();   // 최신이 위로
+  D.screenLog = (screenLog && Array.isArray(screenLog.items) ? screenLog.items : []).slice().reverse();   // 최신이 위로
   D.activities = acts.items || [];
   D.actUpdatedAt = acts.updatedAt || '';
   D.actSources = { sources: actSrc.sources || [], parked: actSrc.parked || [] };
@@ -3828,6 +3830,26 @@ function runStateHtml(file) {
   return `<span class="pill ${okRun ? 'good' : 'bad'}">마지막 실행 ${esc(word)} · ${esc(agoText(v.at))}</span>`;
 }
 
+/* 7번 화면 점검 기록 (2026-12-11 개발자 지시) — 하루 한 줄: 본 공고 수 · 고친 것 · 정할 것. 펼치면 무엇이 어떻게 보였고 왜·어떻게 고쳤나 */
+function screenLogHtml() {
+  if (D.failed.some((f) => f.path === 'collector/screen-review.json')) return '<p class="empty">화면 점검 기록을 읽지 못했습니다 — 새로고침해 주세요.</p>';
+  if (!D.screenLog.length) return '<p class="empty">아직 화면 점검 기록이 없습니다.</p>';
+  const list = (xs) => `<ul class="slog">${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  return D.screenLog.slice(0, shown('slog', 5)).map((r, i) => {
+    const seen = r.seen || [], fixed = r.fixed || [], ask = r.ask || [], missed = r.missed || [];
+    return `<div class="pgroup" data-slog="${esc(r.at)}">
+      <details${i ? '' : ' open'}>
+        <summary><b>${esc(r.at)}</b> <span class="pill">본 공고 ${seen.length}</span>
+          <span class="pill${fixed.length ? ' good' : ''}">고침 ${fixed.length}</span>
+          ${ask.length ? `<span class="pill">정할 것 ${ask.length}</span>` : ''}</summary>
+        ${fixed.length ? `<h3 class="slog-h">고친 것</h3>${list(fixed.map((f) => `<b>${esc(f.t)}</b><br>원인 — ${esc(f.why)}<br>조치 — ${esc(f.how)}`))}` : ''}
+        ${ask.length ? `<h3 class="slog-h">정할 것 (손대지 않음)</h3>${list(ask.map(esc))}` : ''}
+        ${missed.length ? `<h3 class="slog-h">못 본 것</h3>${list(missed.map(esc))}` : ''}
+        ${seen.length ? `<h3 class="slog-h">본 공고</h3>${list([seen.map(esc).join(' · ')])}` : ''}
+      </details></div>`;
+  }).join('') + moreBtn('slog', D.screenLog.length, 5);
+}
+
 function renderRobots() {
   const box = byId('screen-robots');
   /* 입력 칸 하나. 고르는 상자는 yml 의 선택지를 **그대로** 쓰고, 뜻풀이는 옆에 덧붙인다
@@ -3869,6 +3891,10 @@ function renderRobots() {
 
     <div class="sec-head"><h2>로봇이 남긴 것</h2></div>
     <div id="robot-issues"><p class="muted">불러오는 중…</p></div>
+
+    <div class="sec-head" style="margin-top:12px"><h2>화면 점검 기록</h2>
+      <p>새로 오른 공고를 실제 앱에서 눌러 보고 고친 것입니다. 하루에 한 줄씩 쌓입니다.</p></div>
+    <div id="screen-log">${screenLogHtml()}</div>
 
     <div class="sec-head" style="margin-top:12px"><h2>푸시 발송 서버</h2></div>
     <div id="push-health"><p class="muted">확인하는 중…</p></div>

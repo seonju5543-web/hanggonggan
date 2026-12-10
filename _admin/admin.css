@@ -527,6 +527,9 @@ input[type="search"] { min-width: 190px; flex: 1 1 190px; }
 .pgroup-msg { flex: 1 1 320px; font-size: var(--t-md); font-weight: 600; }
 .pgroup-head .btn { flex: 0 0 auto; }
 .pgroup details > summary { cursor: pointer; }
+/* 화면 점검 기록 (2026-12-11) — 펼친 하루치 */
+.slog-h { font-size: var(--t-sm); font-weight: 700; color: var(--text-sub); margin: var(--space-12) 0 var(--space-4); }
+.slog { margin: 0; padding-left: var(--space-16); display: flex; flex-direction: column; gap: var(--space-8); font-size: var(--t-sm); line-height: 1.55; }
 
 /* ── 표 ──────────────────────────────────────── */
 /* 좁은 화면에서 표는 옆으로 밀어야 나머지 칸이 보이는데, 그 사실이 화면에 드러나지 않아

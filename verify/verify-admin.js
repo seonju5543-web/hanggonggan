@@ -1158,6 +1158,16 @@ function serve() {
   await page.waitForFunction(() => !/불러오는 중/.test(document.querySelector('#robot-issues')?.textContent || ''),
     null, { timeout: 10000 });
 
+  /* 7번 화면 점검 기록 (2026-12-11 개발자 지시) — 파일에 적힌 것이 최신부터 그려지고, 고친 것은 원인·조치까지 보인다 */
+  {
+    const recs = JSON.parse(fs.readFileSync(path.join(ROOT, 'collector/screen-review.json'), 'utf8')).items;
+    const last = recs[recs.length - 1];
+    const got = await page.locator('#screen-log [data-slog]').evaluateAll((els) => els.map((e) => ({ at: e.dataset.slog, t: e.textContent, open: !!e.querySelector('details[open]') })));
+    ok(got.length === Math.min(5, recs.length) && got[0].at === last.at && got[0].open, '화면 점검 기록 — 최신 날짜가 맨 위에 펼쳐져 있고 다섯 날까지 보인다', got.map((g) => g.at).join(' '));
+    ok(last.fixed.every((f) => got[0].t.includes(f.t) && got[0].t.includes(f.why) && got[0].t.includes(f.how)) && last.ask.every((x) => got[0].t.includes(x)),
+      '화면 점검 기록 — 고친 것(원인·조치)과 정할 것이 그대로 보인다');
+  }
+
   const issueText = await page.textContent('#robot-issues');
   ok(/잠기지 않았습니다/.test(issueText), '🚨 경보를 맨 위에 보여 준다');
   ok(/원문 주소를 3회/.test(issueText), '🔧 조치 요청도 함께 보여 준다');
@@ -2120,7 +2130,9 @@ function serve() {
         '  금액 칸이 비어서 시작한다 (미리 채워 넣지 않는다)');
       const linked = await page.locator('[data-amount-fill] [data-am-row]:has(a[href^="http"])').count();
       ok(linked === amRows, '  줄마다 원문·첨부 링크가 있다', `${linked}/${amRows}`);
-      const id = await page.locator('[data-amount-fill] [data-am-row]').first().getAttribute('data-am-row');
+      /* 첫 줄이 아니라 **카드 문구에 숫자가 없는** 줄로 잰다(2026-12-11) — 「시급 12,790원」 처럼 문구가 이미 있는 공고는 숫자를 넣어도 문구가 안 바뀌는 것이 맞아, 그날 첫 줄이 그 공고면 빨개졌다 */
+      const amIds = await page.locator('[data-amount-fill] [data-am-row]').evaluateAll((els) => els.map((e) => e.dataset.amRow));
+      const id = amIds.find((x) => !/\d/.test(((PAGE_ITEMS || []).find((i) => i.id === x) || {}).amount || ''));
       /* 🔴 자릿수 실수 — 만원 칸에 300만원을 원으로 치면 300억이 된다. 그 자리에서 막는다 */
       await page.fill(`[data-am-input="${id}"]`, '3000000');
       await page.click(`[data-am-save="${id}"]`);
@@ -2137,7 +2149,7 @@ function serve() {
       ok(await page.locator('[data-amount-fill] [data-am-row]').count() === amRows,
         '  적어 둔 뒤에도 줄 수가 그대로다 (저장 전엔 사라지지 않는다)');
       if (amRows >= 2) {
-        const other = await page.locator('[data-amount-fill] [data-am-row]').nth(1).getAttribute('data-am-row');
+        const other = amIds.find((x) => x !== id);
         await page.fill(`[data-am-input="${other}"]`, '500');
         await page.click(`[data-am-save="${id}"]`);
         await page.waitForTimeout(200);

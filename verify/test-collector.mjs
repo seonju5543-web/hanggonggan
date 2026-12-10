@@ -11195,6 +11195,18 @@ console.log('\n■ 이어보기 판정 (2026-09-09)');
     [0, true, true, false]);
 }
 
+/* ── 7번 화면 점검 기록 (2026-12-11 개발자 지시 · 관리자 「로봇」 탭) ── */
+{
+  console.log('\n■ 화면 점검 기록 — 관리자 화면');
+  const SL = await import('../tools/screen-review-log.mjs');
+  const rec = (at, o) => ({ at, seen: ['공고'], fixed: [{ t: '보인 것', why: '원인', how: '조치' }], ask: [], missed: [], ...o });
+  eq('꼴이 맞으면 통과 · 빈 원인·날짜 꼴·빠진 칸은 거절',
+    [rec('2026-12-11'), rec('2026-12-11', { fixed: [{ t: '보인 것', why: '', how: '조치' }] }), rec('12-11'), rec('2026-99-99'), { at: '2026-12-11', seen: [] }, null].map((r) => SL.problemsOf(r).length > 0), [false, true, true, true, true, true]);
+  const two = SL.addRecord(SL.addRecord(null, rec('2026-12-11')), rec('2026-12-10'));
+  const again = SL.addRecord(two, rec('2026-12-11', { seen: ['가', '나'] }));
+  eq('날짜 차례로 쌓이고 · 같은 날은 새것으로 바꾼다(다른 날은 그대로)', [two.items.map((x) => x.at), again.items.length, again.items[1].seen.length, again.items[0].seen.length], [['2026-12-10', '2026-12-11'], 2, 2, 1]);
+}
+
 /* ── 화면이 두 곳에서 다른 말을 하지 않는다 (2026-09-10 신설 · 코드 리뷰) ──────────
    반박 검증까지 통과한 발견 넷을 못 박는다. 공통점은 **같은 사실을 두 곳이 다르게 말하거나,
    말하는 숫자와 보여 주는 줄이 어긋난 것**이다. */
