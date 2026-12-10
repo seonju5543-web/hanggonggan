@@ -50,7 +50,7 @@
   "why": "🟡 접속은 되지만 활동·공모전 글을 찾지 못함 — 게시판 종류 확인 필요"
  },
  "https://www.niied.go.kr/web/main/nid/niied_board/list": {
-  "name": "국립국제교육원 대외활동·공모전",
+  "name": "국립국제교육원 공지",
   "fails": 0,
   "lastOk": "2026-12-10"
  },
@@ -90,19 +90,19 @@
  },
  "https://youth.gwangju.go.kr/": {
   "name": "광주청년통합플랫폼 대외활동·공모전",
-  "fails": 138,
+  "fails": 139,
   "lastOk": null,
   "why": "🟡 접속은 되지만 활동·공모전 글을 찾지 못함 — 게시판 종류 확인 필요"
  },
  "https://youth.gyeongnam.go.kr/": {
   "name": "경남청년정보플랫폼 대외활동·공모전",
   "fails": 0,
-  "lastOk": "2026-12-09"
+  "lastOk": "2026-12-10"
  },
  "https://kyf.or.kr/user/board.do?boardType=notice": {
   "name": "청년재단 대외활동·공모전",
   "fails": 0,
-  "lastOk": "2026-12-09"
+  "lastOk": "2026-12-10"
  },
  "https://ydjh.yd21.go.kr/": {
   "name": "영동군민장학회",
@@ -156,7 +156,7 @@
  },
  "https://asanmirae.or.kr:449/main/": {
   "name": "아산시미래장학회",
-  "fails": 12,
+  "fails": 13,
   "lastOk": "2026-12-03",
   "why": "⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요"
  },
@@ -172,7 +172,7 @@
  },
  "https://foundation.miraeasset.com/ko/news/notice/list.do": {
   "name": "미래에셋박현주재단",
-  "fails": 139,
+  "fails": 140,
   "lastOk": null,
   "why": "🟡 접속은 되지만 장학 공고를 찾지 못함 — 게시판이 맞는지 확인 필요"
  },
@@ -188,7 +188,7 @@
  },
  "https://www.lottefoundation.or.kr/notice": {
   "name": "롯데장학재단",
-  "fails": 139,
+  "fails": 140,
   "lastOk": null,
   "why": "🟡 접속은 되지만 장학 공고를 찾지 못함 — 게시판이 맞는지 확인 필요"
  },
@@ -209,7 +209,7 @@
  },
  "https://uill.uri.re.kr/": {
   "name": "재단법인 울산연구원",
-  "fails": 133,
+  "fails": 134,
   "lastOk": null,
   "why": "⛔ robots.txt 가 막아 둔 주소 — 읽지 않았습니다 (출처를 바꾸거나 보관하세요)"
  },
@@ -220,19 +220,19 @@
  },
  "https://www.jincheon.go.kr/jcjh/main.do": {
   "name": "(재)진천군장학회",
-  "fails": 12,
+  "fails": 13,
   "lastOk": "2026-12-03",
   "why": "⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요"
  },
  "https://www.dsa.or.kr/data.html?Table=ins_bbs43": {
   "name": "대산농촌재단",
-  "fails": 3,
+  "fails": 4,
   "lastOk": "2026-12-08",
   "why": "⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요"
  },
  "https://janghak.gangseo.seoul.kr/sc050101": {
   "name": "재단법인 강서구장학회(서울)",
-  "fails": 71,
+  "fails": 72,
   "lastOk": null,
   "why": "⛔ robots.txt 가 막아 둔 주소 — 읽지 않았습니다 (출처를 바꾸거나 보관하세요)"
  },
@@ -254,27 +254,27 @@
  "https://www.seoultech.ac.kr/service/board/rec": {
   "name": "서울과학기술대학교 대외활동·공모전 「공모/외부행사」",
   "fails": 0,
-  "lastOk": "2026-12-09"
+  "lastOk": "2026-12-10"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do": {
   "name": "성균관대학교 대외활동·공모전 「채용/모집」",
   "fails": 0,
-  "lastOk": "2026-12-09"
+  "lastOk": "2026-12-10"
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/index.do": {
   "name": "국민대학교 대외활동·공모전 「공모∙행사」",
   "fails": 0,
-  "lastOk": "2026-12-09"
+  "lastOk": "2026-12-10"
  },
  "https://kau.ac.kr/kaulife/event.php": {
   "name": "한국항공대학교 대외활동·공모전 「행사공지」",
   "fails": 0,
-  "lastOk": "2026-12-09"
+  "lastOk": "2026-12-10"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do": {
   "name": "가톨릭대학교 대외활동·공모전 「외부기관공지」",
   "fails": 0,
-  "lastOk": "2026-12-09"
+  "lastOk": "2026-12-10"
  },
  "https://kangwon.ac.kr/ko/bbs/719/list.do": {
   "name": "강원대학교 대외활동·공모전 「공모안내」",
@@ -288,21 +288,20 @@
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttList.do?bbsNo=8&key=819&searchCtgry=%EB%AA%A8%EC%A7%91/%EA%B3%B5%EB%AA%A8": {
   "name": "충북대학교 대외활동·공모전 「모집/공모」",
-  "fails": 9,
+  "fails": 10,
   "lastOk": "2026-12-04",
   "why": "⚠️ 접속 실패 (HTTP 403) — 주소 수정 필요"
  },
  "https://www.gachon.ac.kr/kor/1147/subview.do": {
   "name": "가천대학교 대외활동·공모전 「대외활동안내」",
-  "fails": 22,
+  "fails": 23,
   "lastOk": "2026-11-28",
   "why": "⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요"
  },
  "https://www.boeun.go.kr/janghak/selectBbsNttList.do?bbsNo=243&key=1036": {
   "name": "재단법인보은군민장학회",
-  "fails": 1,
-  "lastOk": "2026-12-09",
-  "why": "⚠️ 오류 (TypeError: ENOTFOUND) — 주소 확인 필요"
+  "fails": 0,
+  "lastOk": "2026-12-10"
  },
  "https://www.emons.co.kr/company/notice/notice_list.php": {
   "name": "에몬스장학회",

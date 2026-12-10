@@ -3,6 +3,22 @@
  "updatedAt": "2026-12-10",
  "schools": 44,
  "files": {
+  "서울대학교": {
+   "file": "nsgh1oi.json",
+   "count": 27
+  },
+  "연세대학교": {
+   "file": "nz3ew5y.json",
+   "count": 46
+  },
+  "성균관대학교": {
+   "file": "n1x6ubj9.json",
+   "count": 44
+  },
+  "건국대학교": {
+   "file": "nmpm6i7.json",
+   "count": 42
+  },
   "숭실대학교": {
    "file": "nmljo8t.json",
    "count": 36
@@ -18,10 +34,6 @@
   "고려대학교": {
    "file": "n1lw6ycq.json",
    "count": 31
-  },
-  "연세대학교": {
-   "file": "nz3ew5y.json",
-   "count": 45
   },
   "서울시립대학교": {
    "file": "n1au199v.json",
@@ -51,17 +63,9 @@
    "file": "n1qr99q6.json",
    "count": 23
   },
-  "서울대학교": {
-   "file": "nsgh1oi.json",
-   "count": 26
-  },
   "서강대학교": {
    "file": "n14n199r.json",
    "count": 39
-  },
-  "성균관대학교": {
-   "file": "n1x6ubj9.json",
-   "count": 43
   },
   "강원대학교": {
    "file": "nlzhvsh.json",
@@ -102,10 +106,6 @@
   "한국외국어대학교": {
    "file": "n19cz03g.json",
    "count": 47
-  },
-  "건국대학교": {
-   "file": "nmpm6i7.json",
-   "count": 41
   },
   "홍익대학교": {
    "file": "nv8pha4.json",

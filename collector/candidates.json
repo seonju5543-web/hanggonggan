@@ -1,8 +1,84 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-10",
- "count": 1498,
+ "count": 1502,
  "items": [
+  {
+   "title": "(~2027.01.08.) 2027학년도 소망교회 장학생 모집 안내",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=444",
+   "attachments": [
+    {
+     "name": "2027학년도-소망장학생-모집요강.hwp",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=444&action=kboard_file_download&kboard-file-download-nonce=977aa75259&file=file1"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-10",
+   "bodyDeadline": "2027-01-08",
+   "bodyDeadlineText": "(~2027.01.08.) 2027학년도 소망교회 장학생 모집 안내 – 서울대학교 학생처"
+  },
+  {
+   "title": "[교외][등록금 또는 생활비] 2027학년도 더라이트핸즈 제8기 '핸소꿈' 장학생 모집(2027. 1. 18. ~ 2028. 2.5.)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1214466/artclView.do",
+   "attachments": [
+    {
+     "name": "공문_붙임) 2027_핸쏘꿈 8기_Q&A.jpg",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232562/download.do"
+    },
+    {
+     "name": "공문_붙임) 2027_핸쏘꿈 8기_지원구비서류모음.zip",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232563/download.do"
+    },
+    {
+     "name": "공문_붙임) 2027_핸쏘꿈 8기_모집 포스터.jpg",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1232564/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "2026학년도 2학기 학생성공-복지사각지대 디딤돌장학금 신청 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142751&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026. 12. 10.(목) ~ 12. 20. (일) 23:59 * 신청방법 : GLS-장학영역-장학금모아보기 메뉴에서 학생성공-",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-10",
+   "bodyDeadline": "2026-12-20",
+   "bodyDeadlineText": "3) 객관적 지표/수치로 표현되기 어려운 긴급한 가계 문제 등에 처한 경우 * 신청기간 : 2026. 12. 10.(목) ~ 12. 20. (일) 23:59"
+  },
+  {
+   "title": "2027년 용운장학재단 장학생 모집 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944968/artclView.do",
+   "attachments": [
+    {
+     "name": "붙임1) 2027년 용운장학재단 장학생 공개모집 요강.pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016047/download.do"
+    },
+    {
+     "name": "1.png",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016048/download.do"
+    },
+    {
+     "name": "2.png",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016049/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-10"
+  },
   {
    "title": "[인슐레이션코리아 드림재단] 2027년도 장학생 선발 관련 안내",
    "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516670&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
