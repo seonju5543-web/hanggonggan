@@ -1872,10 +1872,10 @@
    "v": 2
   },
   "act-0ugmzxk": {
-   "at": "2026-12-10",
+   "at": "2026-12-11",
    "school": "www.knou.ac.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-1ov3hul": {
@@ -1954,6 +1954,32 @@
    "src": "https://www.catholic.ac.kr/_attach/cuk/editor-image/2026/12/fmqNkZwPHssLefgOZKaaFaMVzF.png",
    "v": 2,
    "noRobots": true
+  },
+  "act-1man0vf": {
+   "at": "2026-12-11",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0zuefnn": {
+   "at": "2026-12-11",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0i2slrt": {
+   "at": "2026-12-11",
+   "school": "www.mma.go.kr",
+   "file": "data/act-posters/690312241d30f43f.webp",
+   "src": "https://www.mma.go.kr/download/board/2/1796078681784.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0cfsdlu": {
+   "at": "2026-12-11",
+   "school": "www.daejeonyouthportal.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
   }
  },
  "srcSeen": {
@@ -2982,6 +3008,14 @@
   "www.insulationkorea.co.kr": {
    "https://www.insulationkorea.co.kr/upload_files/editor/20261021150640418.png": [
     "act-1xu9ep8"
+   ]
+  },
+  "www.mma.go.kr": {
+   "https://www.mma.go.kr/download/board/2/1796078681784.jpg": [
+    "act-0i2slrt"
+   ],
+   "https://www.mma.go.kr/images/syjy/main/link4_h2.gif": [
+    "act-0i2slrt"
    ]
   }
  },

@@ -5899,7 +5899,83 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "act-0i2slrt": {
+   "name": "[병무청] 제5기 공정병역 국민모니터단 모집",
+   "hash": "35488b49b927da40",
+   "at": "2026-12-11",
+   "readAt": "2026-12-11",
+   "cardHash": "2cfc95627d5ecbbb",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-99afadcecaffd7cd",
+     "attach": null,
+     "hash": "99afadcecaffd7cd",
+     "role": "content",
+     "formStart": "",
+     "why": "모집인원·대상·기간·활동내용·신청방법·혜택을 담은 모집 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0vvu49z": {
+   "name": "2027 부평구청소년수련관 16기 대학생서포터즈 모집",
+   "hash": "84d82d9708a5fdd1",
+   "at": "2026-12-11",
+   "readAt": "2026-12-11",
+   "cardHash": "18737e2061bbf523",
+   "summary": "포스터에 있던 수련관 활동(축제·캠프 등) 지원 혜택과 신청서에서 자치조직 '이스트'를 선택하라는 유의사항을 더했고, 나머지 줄은 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "청소년수련관 활동(축제, 캠프 등) 활동 지원"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 신청서의 자치조직 항목에서 '이스트'를 꼭 선택"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-8e834be21b68daec",
+     "attach": null,
+     "hash": "8e834be21b68daec",
+     "role": "content",
+     "formStart": "",
+     "why": "대학생서포터즈 모집 대상·기간·혜택·활동 내용·문의처를 담은 모집 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0uryv02": {
+   "name": "2027년 시립청소년미디어센터 미디어동아리 모집 안내",
+   "hash": "feea5f0a04d0a8d9",
+   "at": "2026-12-11",
+   "readAt": "2026-12-11",
+   "cardHash": "7cc3df6d36bebe98",
+   "summary": "카드 내용은 원문과 맞아 고친 것 없음(각 줄에 원문 근거만 붙였습니다).",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-af000cfe5c3890ef",
+     "attach": null,
+     "hash": "af000cfe5c3890ef",
+     "role": "content",
+     "formStart": "",
+     "why": "미디어동아리 모집 대상·활동 혜택·신청 방법·문의처가 담긴 모집 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-10"
+ "updatedAt": "2026-12-11"
 }

@@ -282,7 +282,7 @@
    "v": 2
   },
   "충북대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-11",
    "counts": {
     "cafe": 48,
     "food": 80,
@@ -292,31 +292,31 @@
    "v": 2
   },
   "부경대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-11",
    "counts": {
     "cafe": 42,
-    "food": 73,
-    "bar": 30
+    "food": 74,
+    "bar": 29
    },
    "zones": 4,
    "v": 2
   },
   "강원대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-11",
    "counts": {
-    "cafe": 24,
-    "food": 47,
+    "cafe": 25,
+    "food": 48,
     "bar": 26
    },
    "zones": 3,
    "v": 2
   },
   "성신여자대학교": {
-   "checkedAt": "2026-12-02",
+   "checkedAt": "2026-12-11",
    "counts": {
-    "cafe": 70,
+    "cafe": 73,
     "food": 80,
-    "bar": 44
+    "bar": 45
    },
    "zones": 6,
    "v": 2
