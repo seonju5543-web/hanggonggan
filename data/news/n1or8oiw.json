@@ -3,6 +3,29 @@
  "updatedAt": "2026-12-10",
  "items": [
   {
+   "title": "[창업기술본부] 아이패드로 뚝딱! 내 아이디어를 3D로 구현하는 'XR 활용 MVP 제작 실습' 🚀 (신청접수 : ~12.18.(금) 23:59까지)",
+   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26767268",
+   "postedAt": "2026-12-10",
+   "postId": "26767268",
+   "school": "동국대학교",
+   "campus": "",
+   "src": "d521f12e",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/175703dc85ab3a88.webp",
+   "desc": "평소 머릿속에만 있던 창업 아이템이나 디자인 아이디어를 3D 드로잉으로 직접 그려보고 싶다면? 초보자도 쉽게 배우는 3D 드로잉 앱 'Feather(페더)'를 활용해 나만의 MVP(최소기능제품)를 제작해 보세요! ✨"
+  },
+  {
+   "title": "[디지털정보처] 교내 정보시스템 데이터베이스 장비 부품 교체 작업 안내(2026.12.20.(일) 17:00~20:00)",
+   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26767267",
+   "postedAt": "2026-12-10",
+   "postId": "26767267",
+   "school": "동국대학교",
+   "campus": "",
+   "src": "d521f12e",
+   "foundAt": "2026-12-10",
+   "desc": "보다 안정적인 정보서비스 제공을 위해 교내 정보시스템 데이터베이스(DB) 장비의 부품 교체 작업이 아래와 같이 예정되어 있습니다."
+  },
+  {
    "title": "석좌교수 선재스님의 따뜻한 사찰음식 무료 점심 특식 안내",
    "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26767257",
    "postedAt": "2026-12-09",
@@ -276,42 +299,6 @@
    "src": "d521f12e",
    "foundAt": "2026-11-10",
    "thumb": "data/news/img/7a1279ff85845384.webp"
-  },
-  {
-   "title": "2027학년도 비교과프로그램 수요조사",
-   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766912",
-   "postedAt": "2026-11-09",
-   "postId": "26766912",
-   "school": "동국대학교",
-   "campus": "",
-   "src": "d521f12e",
-   "foundAt": "2026-11-09",
-   "thumb": "data/news/img/86c450d41162ffbb.webp"
-  },
-  {
-   "title": "[창업교육센터] 겨울방학 집중 창업지원 '2026 루트업(ROOT-UP) 프로젝트' 참여팀 모집(~11/15(일))",
-   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766909",
-   "postedAt": "2026-11-09",
-   "postId": "26766909",
-   "kind": "행사",
-   "school": "동국대학교",
-   "campus": "",
-   "src": "d521f12e",
-   "foundAt": "2026-11-09",
-   "thumb": "data/news/img/2f34278c6625d630.webp",
-   "desc": "- 모집: 2026년 11월 15일(일) 24:00까지 - 신청: 모집폼( https://moaform.com/q/DbO6rt ) [양식] 신청서 업로드"
-  },
-  {
-   "title": "동국대학교 홈페이지 만족도 조사 안내",
-   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26766898",
-   "postedAt": "2026-11-06",
-   "postId": "26766898",
-   "school": "동국대학교",
-   "campus": "",
-   "src": "d521f12e",
-   "foundAt": "2026-11-09",
-   "thumb": "data/news/img/84e7b8f04bed23e4.webp",
-   "desc": "여러분의 소중한 의견을 들려주세요! 본 설문조사는 동국대학교 대표홈페이지, 단과대학, 학과·학부, 대학원, 연구소 및 행정부서 홈페이지 이용자를 대상으로 진행됩니다."
   }
  ]
 }

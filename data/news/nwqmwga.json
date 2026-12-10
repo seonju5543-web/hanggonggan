@@ -3,6 +3,46 @@
  "updatedAt": "2026-12-10",
  "items": [
   {
+   "title": "[취업정보] [한국상하수도협회]2026년 제3차 신규직원 채용(~12.15...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71282",
+   "postedAt": "2026-12-10",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "[취업정보] [지능형자동차부품진흥원]2026년 5차 직원 채용 공고(~12...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71281",
+   "postedAt": "2026-12-10",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "[취업정보] [Keysight Korea]Field Service Engi...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71280",
+   "postedAt": "2026-12-10",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/33f610093b8707d2.webp"
+  },
+  {
+   "title": "[취업정보] [현대오토에버]Program BRIDGE 4기 - `27년 동...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71279",
+   "postedAt": "2026-12-10",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/e79af2611e241c8f.webp"
+  },
+  {
    "title": "[채용공고] 제4회 서남권공유대학사업단 직원 채용 서류전형 합격자 및 면접...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71266",
    "postedAt": "2026-12-09",
@@ -365,45 +405,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-12-03"
-  },
-  {
-   "title": "[취업정보] [㈜테크윙]연수, 인사★학교 추천채용(~12.13.(일)까지)",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71189",
-   "postedAt": "2026-12-02",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-03"
-  },
-  {
-   "title": "[취업정보] [카카오뱅크]채용연계형인턴 사내 서비스 백엔드 엔지니어(~12...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71188",
-   "postedAt": "2026-12-02",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-03"
-  },
-  {
-   "title": "[취업정보] 2026 강점탐색 집단상담 『자기탐색과 강점브랜딩 프로그램(7...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71187",
-   "postedAt": "2026-12-02",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-03",
-   "thumb": "data/news/img/a40a608987269dff.webp"
-  },
-  {
-   "title": "[취업정보] [대한적십자사]2027년도 제1차 혈액관리본부 전문직 등(간호...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71180",
-   "postedAt": "2026-12-01",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-01"
   }
  ]
 }

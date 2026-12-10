@@ -3,6 +3,41 @@
  "updatedAt": "2026-12-10",
  "items": [
   {
+   "title": "국립부경대, 개교이래 첫 서울 입학설명회 14일 개최",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727271",
+   "postedAt": "2026-12-10",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/c9d32253c1ad09d7.webp",
+   "desc": "- 정시모집 앞두고 수도권 지역 교사 , 학생 및 학부모 대상으로 - 대학 강점과 입시 안내 및 우수 동문 ( 삼진어묵 대표 ) 특강 등 진행 올해 개교 80 주년을 맞은 국립부경 대학교 ( 총장 배상훈 ) 가…"
+  },
+  {
+   "title": "K-STAR 비자트랙 설명회 및 1:1 맞춤형 컨설팅 안내 ／ PKNU K-STAR Visa Track Information Session & 1:1 Personalized Consultation",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727267",
+   "postedAt": "2026-12-10",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/88c2928e40a08a9e.webp",
+   "desc": "국제교류부 안녕하세요. 국립부경대학교 국제교류본부입니다. 과학기술 분야 우수 외국인 인재의 국내 연구 활동 및 장기 체류를 지원하는 K-STAR 비자트랙 에 대한 설명회 및 1:1 맞춤형 컨설팅을 개최합니다."
+  },
+  {
+   "title": "[채용공고] 국립부경대학교 앵커본부 계약직원(사무원) 채용 공고",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727259",
+   "postedAt": "2026-12-10",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "desc": "국립부경대학교 앵커본부에서는 '지역성장 인재양성체계(앵커) 사업' 공유대학 업무를 담당할 계약직원을 다음과 같이 공개 채용하오니 많은 지원 바랍니다."
+  },
+  {
    "title": "2026-동계 계절수업 수강취소 및 환불 안내",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727257",
    "postedAt": "2026-12-09",
@@ -399,38 +434,6 @@
    "src": "53a197d6",
    "foundAt": "2026-11-25",
    "thumb": "data/news/img/d3476c6c6f40f39b.webp"
-  },
-  {
-   "title": "★ 2026학년도 공직진출 역량진단 평가(2차) 실시 안내(지역인재7급 필기시험 모의고사)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727115",
-   "postedAt": "2026-11-25",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/e934496253250fda.webp"
-  },
-  {
-   "title": "2026학년도 동계 계절수업 개강 폐강 교과목 알림 및 2차 수강신청 변경 기간 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727113",
-   "postedAt": "2026-11-24",
-   "kind": "학사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-25",
-   "desc": "1. 개강 · 폐강 교과목 목록 : 첨부파일 참고 2. 2 차 수강신청 변경 대상자 : 신청 과목이 폐강된 학생에 한함 (단, 학생성공지원과의 현장실습 교과목을 신청하였으나 기업 매칭이 되지 않은 학생 포함 )"
-  },
-  {
-   "title": "외국인 유학생 및 연구인력을 위한 KoLab 서비스 안내 / KoLab Services for International Students and Researchers",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727109",
-   "postedAt": "2026-11-24",
-   "kind": "채용",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-24",
-   "desc": "국제교류부 □ 외국인 유학생 및 연구인력을 위한 KoLab 서비스 안내 안녕하세요, 국립부경대학교 국제교류부입니다."
   }
  ]
 }
