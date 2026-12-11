@@ -887,6 +887,12 @@
    "by": "Claude 정기 세션",
    "action": "linkFix",
    "detail": "원문 주소 1건 — 넣음 장학생 → https://pharm.cau.ac.kr/fm/fm-2-1.php?p_idx=5584&p_mode=view"
+  },
+  {
+   "at": "2026-12-11 13:23 KST",
+   "by": "Claude 정기 세션",
+   "action": "linkFix",
+   "detail": "원문 주소 1건 — 넣음 운해장학금 → http://www.woonhaefoundation.org/kor/information/scholarship_notice.html?code=sub04_01&p=&subcode=&page=1&bbsData=bm89MTY4MDI=||&mode=view"
   }
  ]
 }
