@@ -387,10 +387,11 @@ function amountFrom(lines) {
     /* 소수점도 범위다 — `2.5백만원 ~ 3백만원` (2026-09-15 코드 리뷰) */
     /* `100~150만원` 처럼 앞 숫자에 단위가 없는 꼴도 범위다 — 뒤 단위를 앞에도 붙여 읽는다 (2026-11-15) */
     var rangeM = readBody.match(/([\d,]+(?:\.\d+)?\s*[백천]?\s*만?\s*원)\s*[~〜∼\-–—]\s*([\d,]+(?:\.\d+)?\s*[백천]?\s*만?\s*원)/);
-    var bareM = rangeM ? null : readBody.match(/(^|[^\d,.])([\d,]+(?:\.\d+)?)\s*[~〜∼]\s*([\d,]+(?:\.\d+)?)\s*([백천]?\s*만\s*원)/);
+    /* `50만~200만 원` 처럼 앞에 '만'까지만 적고 '원'을 뺀 꼴도 같다 — 못 읽으면 뒤 금액 하나로 굳는다(고대 희망장학금 · 2026-12-11) */
+    var bareM = rangeM ? null : readBody.replace(/만\s*[\-–—]\s*(?=\d)/g, '만~').match(/(^|[^\d,.])([\d,]+(?:\.\d+)?(?:\s*[백천]?\s*만)?)\s*[~〜∼]\s*(?:최대\s*)?([\d,]+(?:\.\d+)?)\s*([백천]?\s*만\s*원)/);
     var lo = 0, hi = 0;
     if (rangeM) { lo = wonIn(rangeM[1]); hi = wonIn(rangeM[2]); }
-    else if (bareM) { lo = wonIn(bareM[2] + bareM[4]); hi = wonIn(bareM[3] + bareM[4]); }
+    else if (bareM) { lo = wonIn(/만/.test(bareM[2]) ? bareM[2] + '원' : bareM[2] + bareM[4]); hi = wonIn(bareM[3] + bareM[4]); }
     if (lo && hi && hi > lo) {
       return { kind: 'range', value: hi, ratio: 0, min: lo, max: hi, raw: body.slice(0, 200) };
     }

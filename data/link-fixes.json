@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "관리자가 넣은 원문 공고 주소 — 관리자 화면 「원문 링크」가 적는다(tools/admin-apply.mjs linkFix). 앱은 source-link.js 가 읽는다. 열쇠: id:<공고 id> · u:<지금 주소>",
- "updatedAt": "2026-12-09 13:23 KST",
+ "updatedAt": "2026-12-11 20:06 KST",
  "fix": {
   "id:reg-khu-uiam": {
    "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=322415",
@@ -776,6 +776,20 @@
    "round": "2027-01-08",
    "title": "2027년 소망장학생 모집 안내",
    "note": "주는 곳(소망교회 소망장학부) 홈페이지 공지사항 글(2026-12-04) — 쿠키 없는 새 요청으로 열어 제목 2027년 소망장학생 모집 안내·소망장학부 모집 문구 확인 · 2026-12-09 정기 세션"
+  },
+  "id:auto-knoticeviewnttid26767258": {
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767258",
+   "by": "조세현",
+   "at": "2026-12-11",
+   "title": "[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내",
+   "note": "2026-12-11 화면 점검 — 새 탭으로 열어 제목·본문을 봄"
+  },
+  "u:https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767258": {
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767258",
+   "by": "조세현",
+   "at": "2026-12-11",
+   "title": "[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내",
+   "note": "위와 같음"
   }
  }
 }

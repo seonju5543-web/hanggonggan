@@ -85,7 +85,8 @@
   "auto-q1brddate20261209brdseq5",
   "auto-oardid323736menuno200318",
   "auto-2700viewdocurrentpageno1",
-  "auto-pnoticedoarticleno368422"
+  "auto-pnoticedoarticleno368422",
+  "auto-spxboardid5cate8key71274"
  ],
  "blockUrls": [
   "https://nano.pknu.ac.kr/nano/2432?action=view&no=9910966",
@@ -147,7 +148,8 @@
   "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261209&brdSeq=5&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
   "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323736",
   "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368422&article.offset=0&articleLimit=10",
-  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12700/view.do?currentPageNo=1"
+  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12700/view.do?currentPageNo=1",
+  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71274&cate=8"
  ],
  "_왜 blockUrls도 있나": "id는 주소에서 파생되므로(auto- + canonUrl 뒷 24자) 주소 정규화 규칙을 고치면 blockIds가 통째로 무효가 된다. 2026-08-14에 실제로 그래서 부경대 2014~2024년 공고가 새 id를 달고 되살아났다. 주소로 막으면 규칙이 바뀌어도 살아남는다. 앞으로 뺄 때는 여기에 sourceUrl을 넣을 것.",
  "_reg-konkuk-alumni": "2026-08-23 — 건국대 총동문회 장학생. 재수집 로봇이 열어 보니 게시판이 '게시물이(가) 존재 하지 않습니다.'라고 답했다(삭제된 공고). 등록에서 뺐고, 같은 주소가 다시 걸려도 자동 등록되지 않게 막는다.",
@@ -177,6 +179,7 @@
   "auto-obrdbbsseq1nttid20260807": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdBbsseq=1&pageNo=2&nttId=20260807",
   "auto-kor4719152840artclviewdo": "https://www.sungshin.ac.kr/bbs/main_kor/4719/152840/artclView.do",
   "auto-kor4719140196artclviewdo": "https://www.sungshin.ac.kr/bbs/main_kor/4719/140196/artclView.do",
-  "auto-kor4719128518artclviewdo": "https://www.sungshin.ac.kr/bbs/main_kor/4719/128518/artclView.do"
+  "auto-kor4719128518artclviewdo": "https://www.sungshin.ac.kr/bbs/main_kor/4719/128518/artclView.do",
+  "auto-spxboardid5cate8key71274": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71274&cate=8"
  }
 }

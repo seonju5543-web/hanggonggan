@@ -52,7 +52,7 @@ import { looseCandidate, sameNotice, findMissing, classifyMiss, coverageOf, roll
 import { createRequire } from 'node:module';
 const { appSource } = createRequire(import.meta.url)('./app-source.cjs');   // app.js 를 글자로 읽는 검사는 이것으로(나눈 화면을 제자리에 끼운 글자 · 2026-11-19)
 import { isAttachmentEntry, isHtmlPayload } from '../collector/attachment-link.mjs';
-import { isDetailUrl, isMarkerUrl, markerTitle, sameTitle, titleCore, rowByCore, detailCandidates, looksLikeLoginWall, rowDetailCandidates } from '../collector/detail-url.mjs';
+import { isDetailUrl, isMarkerUrl, markerTitle, sameTitle, titleCore, rowByCore, detailCandidates, looksLikeLoginWall, rowDetailCandidates, pickRowUrl } from '../collector/detail-url.mjs';
 import { cleanTitle, isMenuEntry } from '../collector/clean-title.mjs';
 import { activityKind, ACTIVITY_KINDS, activityField, ACTIVITY_FIELDS } from '../collector/activity-kind.mjs';
 import { makeBudget, rotateOrder, nextCursor, withDeadline, TIMED_OUT } from '../collector/harvest-budget.mjs';
@@ -369,6 +369,19 @@ console.log('\n■ 원문 주소 후보 순서 (게시판이 쓰는 것 먼저, 
   eq('눌러서 실제로 간 주소가 있으면 그게 맨 앞', c2[0].includes('from=list'), true);
   eq('행 주소도 후보에 남는다', c2.includes(real), true);
   // 목록 주소는 후보가 될 수 없다 (원문이 아니라 게시판 전체가 열린다)
+  {
+    /* 동국대 목록(2026-12-11 실측): 고정 글 26767258 이 고정 줄과 일반 줄에 두 번 — 두 번째 줄이 404 주소(view?nttId=)로 저장됐다 */
+    const L = 'https://www.dongguk.edu/article/JANGHAKNOTICE/list', T = '[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원/~12.24(목) 17:00까지)';
+    const all = rowDetailCandidates({ row: { src: 'goDetail(26767258);', t: T }, listUrl: L, landed: 'https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767258' });
+    const used = new Map();
+    const a1 = pickRowUrl(all, T, used); used.set(a1.cands[0], T);
+    const a2 = pickRowUrl(all, `공지 ${T}`, used), a3 = pickRowUrl(all, '2027-1학기 보훈장학(본인, (손)자녀) 신청안내', used);
+    eq('고정 글이 목록에 두 번 나와도 두 번째 줄은 같은 주소를 쓴다 (동국대 신라문화장학 — 조립한 404 주소가 저장됐다)',
+      [a1.same, a1.trusted, /detail\/26767258$/.test(a1.cands[0]), a2.same === a1.cands[0]], [null, true, true, true]);
+    eq('  제목이 다른 행이 같은 주소를 내면 남은 후보는 확인 없이 믿지 않는다', [a3.same, a3.trusted, all.length > 1], [null, false, true]);
+    const src = readText(new URL('../collector/browser-collect.mjs', import.meta.url));
+    eq('  브라우저 수집기가 그 규칙을 쓴다', [/pickRowUrl\(rowDetailCandidates\(/.test(src), /proof === 'post' && trusted && !rankOff\.has\(url\)/.test(src), /proof !== 'post' && c !== cands\[0\]\) rankOff\.add\(url\)/.test(src)], [true, true, true]);
+  }
   eq('목록 주소는 후보로 안 넣는다', rowDetailCandidates({
     row: { abs: dgList, src: `|${dgList}|` }, listUrl: dgList, forms: [],
   }).includes(dgList), false);
@@ -2911,6 +2924,15 @@ console.log('\n■ 재단·지자체 게시판 (2026-09-26 · 노션 F-13 · 교
   eq('당겨서 새로고침·첫 실행이 받는다', /loadActivities\(\), loadExternal\(\)\]/.test(app) && /^const bootJobs = \[[^\n]*loadExternal\(\)/m.test(app), true);
   eq('못 받아 왔어도 빈 문서', /liveExternal = d \|\| liveExternal \|\| \{ items: \[\], updatedAt: null \}/.test(app), true);
   eq('카드는 한 벌 · 주최를 윗줄에 (마감을 읽은 글은 D-day 도) · 「공고」 를 겹쳐 적지 않는다(2026-10-04 · 구역 제목이 「…새 공고」)', /noticeCardHtml\(n, \{ org: n\.host, dday: n\.deadline \?/.test(app) && !/function externalCardHtml/.test(app), true);
+  {
+    /* 2026-12-11 동국대: 등록 주소는 404(view?nttId=)인데 원문은 바로잡힌 detail/… — 같은 글의 옛 제목이 게시판 공고로 또 떴다 */
+    const src = readText(new URL('../app-live.js', import.meta.url));
+    const fn = src.slice(src.indexOf('function registeredUrlMatcher'), src.indexOf('function boardNoticesForMe'));
+    const B = 'https://www.dongguk.edu/article/JANGHAKNOTICE/';
+    const m = new Function('state', 'registeredList', 'NATIONAL_SCHOLARSHIPS', 'feedOnlyFormal', 'effectiveLinkUrl', `${fn}; return registeredUrlMatcher();`)(
+      { profile: {} }, [{ sourceUrl: `${B}view?nttId=26767258` }], [], () => false, () => `${B}detail/26767258`);
+    eq('바로잡은 원문 주소와 같은 글도 이미 등록된 글이다 (다른 글은 아니다)', [m(`${B}detail/26767258`), m(`${B}view?nttId=26767258`), m(`${B}detail/26767263`)], [true, true, false]);
+  }
   eq('등록된 주소는 뺀다 — 학교 구역과 같은 잣대(registeredUrlMatcher)', (app.match(/registeredUrlMatcher\(\)/g) || []).length >= 2, true);
   eq('글이 없으면 구역이 비어 있다 (빈 문구를 둘 만들지 않는다)', /if \(!mine\.length\) return '';/.test(app.slice(app.indexOf('function externalNoticesHtml'))), true);
 }
@@ -5327,6 +5349,9 @@ console.log('\n■ 신청 공고가 아닌 안내문은 정식 등록하지 않�
     '[국가근로] 2026학년도 2학기 국가(교내)근로장학생 최종선발자 공지', '[장학공지] RE:2026학년도 2학기 하나금융나눔재단 하나장학생 선발결과 안내'].map(caught), [true, true, true, true]);
   eq('  지급 일정·지급 안내 · 설명회 · 보증보험 동의도', ['2026-2학기 주거안정장학금 9월분 지급 일정 안내', '[한국장학재단] 2026학년도 2학기 국가장학금(1유형/다자녀) 지급 안내',
     '[교외] 풀브라이트 미국 유학·연구 장학금 설명회 안내(11/6, 오후 12시)', '2026-2학기 중소기업 취업연계 장학금 서류제출 및 보증보험 동의 안내'].map(caught), [true, true, true, true]);
+  eq('  「선발 확정 공고」 도 — 게시판이 「선발 확...」 으로 자른 제목까지 (전남대 2026-12-11) · 「선발 및 확대 안내」·확정 전 모집은 아니다',
+    ['[장학안내] 2026학년도 국가근로장학금 동계방학 집중근로 장학생 선발 확...', '[장학안내] 2026학년도 국가근로장학금 동계방학 집중근로 장학생 선발 확정 공고',
+      '2026-2학기 근로장학생 선발 확정자 명단', '2026-2학기 근로장학생 선발 확정(1차) 공고', '2026-2학기 근로장학생 선발 확정', '2026학년도 장학생 선발 확대 안내', '2026-2학기 장학생 추가 선발 확정 전 모집 안내'].map(caught), [true, true, true, true, true, false, false]);
   /* 강한 낱말 — 제목에 「[장학금 접수]」·「신청」 이 있어도 안내문이다 */
   eq('  SSAFY 교육생 모집 · 「심포지엄 2026 신청 안내」 는 「접수·신청」 이 붙어도 안내문', ['[장학금 접수] 삼성 청년 SW·AI 아카데미(SSAFY) 모집 안내',
     '공통 세아해암학술장학재단 제1회 차세대 공학연구자 Alumni 심포지엄 2026 신청 안내'].map(caught), [true, true]);
@@ -6193,6 +6218,9 @@ console.log('\n■ 금액·양식 카드 빈 칸 (2026-11-15)');
     [['fixed', 1000000, 0], ['fixed', 1000000, 0]]);
   eq('  앞 숫자에 단위 없는 범위 「100~150만원」 은 범위다',
     (() => { const a = PA.amountFrom(['지급금액 : 1인 100~150만원']); return [a.kind, a.min, a.max]; })(), ['range', 1000000, 1500000]);
+  eq('  앞 금액에 「원」 이 빠진 범위 「50만~200만 원」 도 범위다 (고대 희망장학금 2026-12-11 — 뒤 금액 하나로 읽어 「200만원」 이 떴다)',
+    ['나. 지원 금액 : 은 1인당 50만~200만 원이며, 지원자 수와 신청 내용에 따라 달라질 수 있습니다.', '장학금액 : 1백만 ~ 2백만원', '장학금액 : 1인당 50만-200만원', '장학금액 : 학기당 50만 ~ 최대 200만원'].map((t) => { const a = PA.amountFrom([t]); return [a.kind, a.min, a.max]; }),
+    [['range', 500000, 2000000], ['range', 1000000, 2000000], ['range', 500000, 2000000], ['range', 500000, 2000000]]);
   /* ② 과장 — 한 갈래를 고르지 않는다 */
   eq('갈린다는 말 + 범위 없음 → 비운다 · 「분야별 상이」 (전남인재육성 — 첨부 표의 「최대 250만원」 이 카드에 떴다)',
     (() => { const a = PA.amountFrom(['- 지급금액: 장학금 분야별 상이']); return [a.kind, a.refused]; })(), ['unknown', 'tiered']);

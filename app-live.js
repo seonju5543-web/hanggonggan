@@ -640,7 +640,10 @@ function registeredUrlMatcher() {
   const regUrls = registeredList.filter((s) => !feedOnlyFormal(s, p)).map((s) => s.sourceUrl)
     .concat(NATIONAL_SCHOLARSHIPS.filter((s) => s.sourceKind === 'official' && s.sourceUrl).map((s) => s.sourceUrl))
     .filter(Boolean);
-  return (url) => regUrls.some((u) => url.startsWith(u) || u.startsWith(url));
+  /* 바로잡은 원문 주소(source-link.js linkFixFor)와 **같은** 글도 이미 등록된 글이다 (2026-12-11 화면 점검 · 동국대 신라문화장학 — 로봇이 틀린 주소로
+     등록해, 고쳐지기 전 옛 제목 「50명, 1인당 200만원」 이 게시판 공고로 카드 옆에 또 떴다). 바로잡은 주소는 사이트 첫 화면일 수 있어 전방일치로 보지 않는다 */
+  const fixed = new Set(registeredList.filter((s) => !feedOnlyFormal(s, p)).map((s) => effectiveLinkUrl(s)).filter(Boolean));
+  return (url) => fixed.has(url) || regUrls.some((u) => url.startsWith(u) || u.startsWith(url));
 }
 
 function boardNoticesForMe() {
