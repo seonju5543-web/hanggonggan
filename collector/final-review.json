@@ -3479,155 +3479,6 @@
    ],
    "problems": []
   },
-  "auto-kuk2351213877artclviewdo": {
-   "name": "[교외][생활비] 2026학년도 하반기 사랑의열매-바로바로론 바로바로론 사랑나눔장학생 선발 안내(12. 9.",
-   "hash": "dbae76c480fff8e5",
-   "at": "2026-12-08",
-   "readAt": "2026-12-08",
-   "cardHash": "f14a8f055187a494",
-   "summary": "제외 대상(대학원생·사이버대학교 재학생)을 한 줄에 하나씩 나누고 접수 이메일 주소를 각각 근거에 맞게 나눴으며, 파일명 번호 규칙과 차상위 수급자 증빙 서류 1부 제출 안내를 보탰습니다.",
-   "changes": [
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "대학원생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "사이버대학교 재학생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "remove",
-     "text": "대학원생, 사이버대학교 재학생"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "서울 사랑의열매 담당자 이메일: jiwon.kim716@chest.or.kr"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "바로크레디트대부 담당자 이메일: barosf@barocredit.com"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "제출 이메일 2곳 모두에 제출해야 합니다."
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "각 파일명은 1_자기소개서처럼 번호를 붙여 작성합니다."
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "remove",
-     "text": "서울 사랑의열매 담당자(jiwon.kim716@chest.or.kr)와 바로크레디트대부 담당자(barosf@barocredit.com) 2곳 모두에 제출해야 합니다."
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "add",
-     "text": "부모님 명의로 발급된 경우 본인과 부모님의 관계가 명시된 가족관계증명서 또는 주민등록등본"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "remove",
-     "text": "부모님 명의로 발급된 경우 가족관계증명서 또는 주민등록등본"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "단, ‘바로크레디트대부 사랑나눔장학금’과는 중복 수혜가 불가합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "차상위복지급여 수급자는 해당 증빙 서류 1부를 제출합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "단, 바로크레디트대부 사랑나눔장학금과는 중복 수혜가 불가합니다."
-    }
-   ],
-   "roles": [
-    {
-     "file": "form-1ovcyw-1.docx",
-     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "hash": "d275b1a8349e1ba5",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 직접 채워 내는 자기소개서 서식만 들어 있습니다."
-    },
-    {
-     "file": "form-1ovcyw-2.docx",
-     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "hash": "4ac6b27770a02abd",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 동의 표시와 서명을 해 내는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
-    },
-    {
-     "file": "form-1ovcyw-3.docx",
-     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "hash": "3cffa1dc57ca06eb",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 내용·자격·서류·접수 방법·유의사항을 담은 공고문입니다."
-    },
-    {
-     "file": "elig-1rtunq-2.png",
-     "attach": null,
-     "hash": "d2f2c52f7dfbd7d8",
-     "role": "content",
-     "formStart": "",
-     "why": "공고 내용을 요약한 모집 포스터입니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-kuk2351213877artclviewdo/1-3._2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
-     "name": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "bytes": 89229,
-     "verdict": "ok",
-     "why": "자기소개서 서식의 표와 안내사항이 원본 A1과 같이 온전히 들어 있고 읽을 수 있습니다."
-    },
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-kuk2351213877artclviewdo/2-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
-     "name": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "bytes": 190758,
-     "verdict": "ok",
-     "why": "두 쪽에 걸쳐 동의서 내용과 서명란까지 원본 A2와 같이 빠짐없이 들어 있습니다."
-    },
-    {
-     "kind": "doc",
-     "file": "docs-pdf/auto-kuk2351213877artclviewdo/1-2._2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
-     "name": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "bytes": 128165,
-     "verdict": "ok",
-     "why": "세 쪽에 모집 내용·자격·서류 표·접수 방법·유의사항·문의가 원본 A3과 같이 읽을 수 있게 들어 있습니다."
-    }
-   ],
-   "problems": []
-  },
   "auto-2bnum57138cate0qidx57138": {
    "name": "2026-2학기 국가근로장학생 모집(교체)_(주)서울과학기술대학교기술지주",
    "hash": "f14a9b0ec49a9114",
@@ -3724,161 +3575,6 @@
      "bytes": 128165,
      "verdict": "ok",
      "why": "내용이 같은 [A3] 공고문의 모집 내용·자격·서류 표·접수 방법·유의사항이 세 쪽에 걸쳐 온전히 들어 있습니다."
-    }
-   ],
-   "problems": []
-  },
-  "auto-2700viewdocurrentpageno1": {
-   "name": "2026년 하반기 바로크레디트대부(바로바로론) 사랑나눔장학금 장학생 모집 공고",
-   "hash": "f4ada1a32a71ca3b",
-   "at": "2026-12-05",
-   "readAt": "2026-12-05",
-   "cardHash": "690d15825395b33c",
-   "summary": "자격 줄의 중복 괄호를 정리하고 제외 대상을 한 줄에 하나로 나눴으며, 접수 방법의 중복 이메일 줄을 정리하고 파일명 번호 규칙을 더했고, 유의사항에 차상위 서류 1부 제출과 마감 시한 내 제출을 채웠습니다.",
-   "changes": [
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "add",
-     "text": "26-1학기 성적 평균이 3.8/4.5점 이상인 학생"
-    },
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "add",
-     "text": "복학생의 경우 휴학 직전학기 성적 기준"
-    },
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "remove",
-     "text": "26-1학기 성적 평균이 3.8/4.5점 이상인 학생(만점이 4.3점인 경우 3.6/4.3점 이상)"
-    },
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "remove",
-     "text": "복학생은 휴학 직전학기 성적 기준"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "대학원생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "사이버대학교 재학생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "remove",
-     "text": "대학원생, 사이버대학교 재학생"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "각 파일명은 번호를 붙여 작성(예: 1_자기소개서)"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "이메일 2곳 모두에 제출"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "remove",
-     "text": "서울 사랑의열매 담당자(jiwon.kim716@chest.or.kr)와 바로크레디트대부 담당자(barosf@barocredit.com) 2곳 모두에 제출"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "add",
-     "text": "부모님 명의로 발급된 경우 본인과 부모님의 관계가 명시된 가족관계증명서 또는 주민등록등본"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "remove",
-     "text": "부모님 명의로 발급된 경우 관계가 명시된 가족관계증명서 또는 주민등록등본"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "차상위복지급여 수급자는 해당 서류 1부를 제출합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "서류는 반드시 마감 시한 내 제출해야 합니다."
-    }
-   ],
-   "roles": [
-    {
-     "file": "form-1w5cxd-1.docx",
-     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "hash": "4ac6b27770a02abd",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 동의 여부를 표시하고 서명해 내는 개인정보 수집·이용·제공·조회 동의서 서식만 들어 있습니다."
-    },
-    {
-     "file": "form-1w5cxd-2.docx",
-     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "hash": "d275b1a8349e1ba5",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 작성해 내는 자기소개서 서식만 들어 있습니다."
-    },
-    {
-     "file": "elig-1w5cxd-1.docx",
-     "attach": null,
-     "hash": "3cffa1dc57ca06eb",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 내용·지원 자격·제출 서류·접수 방법·유의사항을 담은 모집 안내문입니다."
-    },
-    {
-     "file": "elig-1w5cxd-2.jpg",
-     "attach": null,
-     "hash": "aee4aaa567591937",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 내용을 요약한 홍보 포스터입니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-2700viewdocurrentpageno1/1-2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
-     "name": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "bytes": 190758,
-     "verdict": "ok",
-     "why": "첨부 A1 동의서의 두 쪽 내용이 빠짐없이 읽을 수 있게 들어 있습니다."
-    },
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-2700viewdocurrentpageno1/2-2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
-     "name": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "bytes": 89229,
-     "verdict": "ok",
-     "why": "첨부 A2 자기소개서 서식의 표와 안내사항이 그대로 들어 있습니다."
-    },
-    {
-     "kind": "doc",
-     "file": "docs-pdf/auto-2700viewdocurrentpageno1/1-2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
-     "name": "2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "bytes": 128165,
-     "verdict": "ok",
-     "why": "첨부 A3 모집 안내문과 내용이 같고 세 쪽 모두 표와 글이 온전히 읽힙니다."
     }
    ],
    "problems": []
@@ -4158,131 +3854,6 @@
    "changes": [],
    "roles": [],
    "pdfs": [],
-   "problems": []
-  },
-  "auto-533bnum5233cate0qidx5233": {
-   "name": "(홍보) 2026년 하반기 바로바로론 사랑나눔 장학생 모집(~12/12(토)까지)",
-   "hash": "b79a2b9f7d13766a",
-   "at": "2026-12-09",
-   "readAt": "2026-12-09",
-   "cardHash": "be0541350708cdfb",
-   "summary": "카드 내용은 대체로 원문과 맞아 그대로 두고, 공고문의 유의사항 「서류는 반드시 마감 시한 내 제출」을 notes 에 추가했습니다.",
-   "changes": [
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "대학원생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "사이버대학교 재학생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "remove",
-     "text": "대학원생, 사이버대학교 재학생"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "아래 이메일 2곳 모두에 제출해야 합니다."
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "remove",
-     "text": "서울 사랑의열매 담당자(jiwon.kim716@chest.or.kr)와 바로크레디트대부 담당자(barosf@barocredit.com) 2곳 모두에 제출"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "add",
-     "text": "부모님 명의로 발급된 경우 본인과 부모님의 관계가 명시된 가족관계증명서 또는 주민등록등본"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "remove",
-     "text": "부모님 명의로 발급된 경우 관계가 명시된 가족관계증명서 또는 주민등록등본"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "차상위복지급여 수급자는 해당 증빙서류 1부를 제출합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "서류는 반드시 마감 시한 내에 제출해야 합니다."
-    }
-   ],
-   "roles": [
-    {
-     "file": "form-1o730b-1.docx",
-     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "hash": "3cffa1dc57ca06eb",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 내용·자격·제출 서류·접수 방법·유의사항을 담은 공고문입니다."
-    },
-    {
-     "file": "form-1o730b-2.docx",
-     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "hash": "4ac6b27770a02abd",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 동의 여부를 체크하고 서명하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
-    },
-    {
-     "file": "form-1o730b-3.docx",
-     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "hash": "d275b1a8349e1ba5",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 인적사항과 내용을 직접 채워 내는 자기소개서 서식입니다."
-    },
-    {
-     "file": "elig-1o730b-2.pdf",
-     "attach": null,
-     "hash": "77d30c126d37a1af",
-     "role": "content",
-     "formStart": "",
-     "why": "같은 장학금의 모집 포스터로 읽는 안내문입니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-533bnum5233cate0qidx5233/1-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
-     "name": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "bytes": 190758,
-     "verdict": "ok",
-     "why": "원본 [A2] 동의서의 두 쪽 내용(수집·이용, 제공·조회 안내와 서명란)이 빠짐없이 읽을 수 있게 들어 있습니다."
-    },
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-533bnum5233cate0qidx5233/2-3._2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
-     "name": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "bytes": 89229,
-     "verdict": "ok",
-     "why": "원본 [A3] 자기소개서 서식의 인적사항 표와 안내사항이 그대로 들어 있습니다."
-    },
-    {
-     "kind": "doc",
-     "file": "docs-pdf/auto-533bnum5233cate0qidx5233/1-2._2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
-     "name": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "bytes": 128165,
-     "verdict": "ok",
-     "why": "원본 [A1] 공고문의 모집 내용부터 문의처까지 세 쪽에 걸쳐 표와 글이 온전히 들어 있습니다."
-    }
-   ],
    "problems": []
   },
   "auto-archgbn0searchordersort0-0ba54fx": {
@@ -4683,53 +4254,6 @@
    "pdfs": [],
    "problems": []
   },
-  "auto-oardid323736menuno200318": {
-   "name": "공통 제 18기 OK배정장학생 모집 안내",
-   "hash": "13df036ae0ff90f8",
-   "at": "2026-12-10",
-   "readAt": "2026-12-10",
-   "cardHash": "b22be01e9b3e7822",
-   "summary": "접수 방법(apply) 칸에 잘못 들어간 마감 안내 줄을 뺐습니다(마감은 deadline 칸에 있음). 나머지는 원문과 일치합니다.",
-   "changes": [
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "remove",
-     "text": "지원 마감은 2027년 1월 11일(월) 14시입니다."
-    }
-   ],
-   "roles": [
-    {
-     "file": "elig-455its-1.png",
-     "attach": null,
-     "hash": "1ba22441bfc14073",
-     "role": "content",
-     "formStart": "",
-     "why": "장학혜택·지원대상·지원기간·지원방법을 안내하는 모집 포스터로, 학생이 채우는 서식이 없습니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "auto-q1brddate20261209brdseq5": {
-   "name": "[교외]제18기OK배∙정장학생(대학·대학원생)선발안내",
-   "hash": "ec3f582ac273ac78",
-   "at": "2026-12-10",
-   "readAt": "2026-12-10",
-   "cardHash": "ce24db4a85b7335a",
-   "summary": "석사/석박통합 과정의 26-2학기 입학자 지원 가능 안내를 유의사항에 추가했고, 나머지 줄은 원문과 맞아 그대로 두고 근거 문구를 붙였습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "석사/석박통합 과정은 26-2학기 입학자도 지원할 수 있습니다."
-    }
-   ],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
   "auto-otice06doarticleno142751": {
    "name": "2026학년도 2학기 학생성공-복지사각지대 디딤돌장학금 신청 안내",
    "hash": "d33285e28fe50827",
@@ -4744,27 +4268,51 @@
   },
   "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19": {
    "name": "[기금-12/23] 2026-2학기 고대 희망장학금 신청(실직/폐업에 한함) 안내 (생활비)",
-   "hash": "8803391e47bd0feb",
-   "at": "2026-12-11",
-   "readAt": "2026-12-11",
-   "cardHash": "dba8e6fa007c7d07",
-   "summary": "자격의 「실직의 경우 비자발적 퇴직에 한함」 줄을 사람으로 끝나는 자격 문장으로 고쳤고, 나머지는 원문과 맞아 그대로 두었습니다.",
+   "hash": "8e10e3d9c453bc67",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "75a853199a53f06a",
+   "summary": "폐업 관련 유의사항 한 줄을 폐업일 기준과 사업자등록 미등록 조건 두 줄로 나누고, 모든 줄에 원문 근거를 붙였습니다.",
    "changes": [
     {
-     "field": "eligibility",
-     "label": "지원 자격",
+     "field": "notes",
+     "label": "유의사항",
      "kind": "add",
-     "text": "실직의 경우 부모님이 비자발적으로 퇴직한 학생"
+     "text": "폐업의 경우 폐업일이 ’26.03.01. 이후여야 합니다."
     },
     {
-     "field": "eligibility",
-     "label": "지원 자격",
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "폐업의 경우 폐업일 이후부터 공모마감일(신청일)까지 사업자등록을 한 사실이 없어야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
      "kind": "remove",
-     "text": "실직의 경우 비자발적 퇴직에 한함"
+     "text": "폐업의 경우 폐업일이 '26.03.01. 이후여야 하며, 폐업일 이후부터 공모마감일(신청일)까지 사업자등록을 한 사실이 없어야 합니다."
     }
    ],
-   "roles": [],
-   "pdfs": [],
+   "roles": [
+    {
+     "file": "form-11n4y2-1.hwp",
+     "attach": "고대희망장학금_신청서_(2026-2).hwp",
+     "hash": "24f7bf61d3916f42",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 신청유형·인적사항·가족관계를 기재하고 서명하는 고대희망 장학금 신청서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19/1-고대희망장학금_신청서__2026-2_.pdf",
+     "name": "고대희망장학금_신청서_(2026-2).hwp",
+     "bytes": 147709,
+     "verdict": "ok",
+     "why": "1쪽에 원본 신청서의 표·칸·서류 안내·서명란이 모두 들어 있고 배경 워터마크가 겹치지만 글자는 읽을 수 있습니다."
+    }
+   ],
    "problems": []
   },
   "auto-knoticeviewnttid26767258": {
@@ -5085,5 +4633,5 @@
    "problems": []
   }
  },
- "updatedAt": "2026-12-11"
+ "updatedAt": "2026-12-12"
 }

@@ -6044,7 +6044,389 @@
     }
    ],
    "problems": []
+  },
+  "act-0r16oas": {
+   "name": "2026년 스타트업 전문 분야 컨설팅 WEEK 참여자 모집",
+   "hash": "5c8c9d1811072abb",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "ffc7bf8942927983",
+   "summary": "선발 방법·시간대 선택 안내 줄의 이름표를 「선발 규모」「참가 형태」에서 「유의사항」으로 바로잡고, 각 줄에 원문 근거를 붙였습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "MS폼즈로 온라인 신청서 제출(https://forms.cloud.microsoft/r/JwvrxkYs0H)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "MS폼즈 온라인 신청서 제출(https://forms.cloud.microsoft/r/JwvrxkYs0H)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 신청 2026-12-10 ~ 2026-12-16 18:00"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 우선 신청자 및 시간대가 겹치지 않는 기업을 우선 선발합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 신청한 분야의 가능한 시간대를 모두 선택하며, 여러 분야 신청이 가능합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 신청 2026.12.10(목) 18:00 ~ 2026.12.16(수) 18:00까지"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발 규모: 우선 신청자 및 시간대가 겹치지 않는 기업을 우선 선발합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "참가 형태: 신청한 분야의 가능한 시간대를 모두 선택하며, 여러 분야 신청이 가능합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1uh2e01": {
+   "name": "[공통] (생활비)2027년 삼성드림클래스 대학생멘토 선발 안내",
+   "hash": "ef08b89146793fca",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "5466d1bd8654b93d",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0vx5olc": {
+   "name": "2027 충청 유니버시아드대회 대학생 루미 자원봉사자 모집 안내(~12.31.)",
+   "hash": "48bbeab9cbfb22cd",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "db87ccc6182a42bc",
+   "summary": "실비 지원 줄에서 원문 한 덩어리로 근거를 댈 수 없는 '근무시간 5시간 이상 시' 조건을 떼어 유의사항 줄로 따로 두었고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "1일당 실비 지원: 교통비(2만원) + 식비(도시락 또는 1만원)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "근무시간 5시간 이상 시 1일당 실비 지원: 교통비(2만원) + 식비(도시락 또는 1만원)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 1일 실비는 근무시간 5시간 이상 시 지원됩니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-77a02d0b10239ecf",
+     "attach": null,
+     "hash": "77a02d0b10239ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "자원봉사자 모집개요·근무조건·지원 혜택·신청방법을 담은 모집 포스터 그림으로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1db428h": {
+   "name": "국민대학교 AX-Startup 부트캠프 3기 참가자 모집(AI 실무교육)",
+   "hash": "25268bd8e66ec11a",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "85a79bb25a8be58d",
+   "summary": "혜택 칸에서 두 가지 자격 취득 지원이 한 줄에 섞인 것을 둘로 나누고, 빠져 있던 온라인 기초소양 과정 내용·창업 트랙 세부 내용·합류 확정자 개별 안내를 유의사항 칸에 채웠습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "AI프로덕트기획전문가 자격 취득 지원"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "희망자는 엔젤투자평가사 등 자격 취득 지원"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "AI프로덕트기획전문가 자격 취득 지원, 희망자는 엔젤투자평가사 등 자격 취득 지원"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합류 확정자에게 세부 일정·강의실 개별 안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 온라인 기초소양(60H)은 교양·사회 과목으로, 오프라인 과정과 병행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 초급과정에서 직무 탐색, 면접 발성·모의 면접, 부스트데이(창업 투자·보육 분야 부스 상담), 인사팀 특강, 이력서 재작성, MVP 발표"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 창업 트랙은 MVP 고도화, 피봇팅 전문가 진단, 검증 실험·실행 로드맵, 사업계획서 작성, 창업 지원제도 안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 초급과정에서 직무 탐색, 면접 발성·모의 면접, 부스트데이, 인사팀 특강, 이력서 재작성, MVP 발표"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1tegzkq": {
+   "name": "2026 디캠프 배치 10기 모집 공고",
+   "hash": "dcf22e04527deba8",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "ac84b5515aab8df4",
+   "summary": "선정 방식(서류심사 및 인터뷰)과 제출 서류 반환 문의 관련 유의사항을 notes 에 추가했고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 선정은 서류심사 및 인터뷰로 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 제출한 서류는 사업운영기관에서 관리하므로 서류 반환 등 문의는 해당 기관으로 해야 합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1og31l9": {
+   "name": "[봉사] 2027 충청 유니버시아드대회 대학생 자원봉사자 모집",
+   "hash": "be2df95098fe4cc7",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "ceaf57a7ee08b6d5",
+   "summary": "근무기간 줄을 준비기간과 대회기간 두 줄로, 모집분야 줄을 두 줄로 나누고 각 줄에 원문 근거를 붙였으며, 모집 마감이 '26.12.로만 적혀 있어 날짜를 특정할 수 없으므로 deadline 은 비워 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 모집분야 ① 영어안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 모집분야 ② 의료지원 ③ 운영지원"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 근무기간은 대회 준비기간('27.7.23.~31.)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 근무기간은 대회기간('27.8.1.~14.)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 모집분야 ① 영어안내 ② 의료지원 ③ 운영지원"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 근무기간은 대회 준비기간('27.7.23.~31.) 및 대회기간('27.8.1.~14.)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-77a02d0b10239ecf",
+     "attach": null,
+     "hash": "77a02d0b10239ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "자원봉사자 모집 분야·근무 조건·혜택·신청 방법을 담은 모집 포스터 그림으로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1m2v39h": {
+   "name": "[사회봉사학점] 2026학년도 가을학기 사회봉사활동2,3 총평회 안내",
+   "hash": "311f09c10ee2353f",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "2621be020a2ac0ca",
+   "summary": "접수 방법이 아닌 예비교육 참여 방법(e-class 경로)을 apply 칸에서 notes의 활동 내용으로 옮겼습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "e-class에 접속한 뒤 마이페이지 → 수강과목에서 참여합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 예비교육은 e-class 접속 → 마이페이지 → 수강과목에서 참여합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0wpyw5e": {
+   "name": "2027 충청 유니버시아드대회 대학생 자원봉사자 모집",
+   "hash": "398a088a09819c5f",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "edbc3ad6754f0ee4",
+   "summary": "원거리 신청자의 왕복교통비·3식 식사비 지원을 유의사항에서 혜택(amount)으로 옮기고, 실비 지원의 5시간 조건과 근무기간·신청 주소를 원문 단위로 나눴으며, 마감일은 원문에 날짜가 없어 비웠습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "1일당 실비 지원: 교통비(2만원)와 식비(도시락 또는 1만원)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "원거리 신청자 왕복교통비 1회 지원(정액)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "원거리 신청자 3식 식사비 지원"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "근무시간 5시간 이상 시 1일당 실비 지원: 교통비(2만원)와 식비(도시락 또는 1만원)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "대회 자원봉사 홈페이지에서 온라인 신청"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "신청 주소: https://volunteer.2027chungcheong.com/kor/"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "대회 자원봉사 홈페이지에서 온라인 신청 (https://volunteer.2027chungcheong.com/kor/)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 근무기간 중 대회 준비기간('27.7.23.~31.)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 근무기간 중 대회기간('27.8.1.~14.)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 실비는 근무시간 5시간 이상 시 지원"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 근무기간은 대회 준비기간('27.7.23.~31.) 및 대회기간('27.8.1.~14.)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 숙박 지원 원거리 신청자에게는 왕복교통비 1회 지원(정액)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 숙박 지원 원거리 신청자에게는 3식 식사비 지원"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-e2a810613f55aec3",
+     "attach": null,
+     "hash": "e2a810613f55aec3",
+     "role": "content",
+     "formStart": "",
+     "why": "대회 자원봉사자 모집 개요·근무조건·혜택·신청방법을 담은 포스터 그림으로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-11"
+ "updatedAt": "2026-12-12"
 }
