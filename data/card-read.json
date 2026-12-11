@@ -7105,8 +7105,11 @@
    "multi": false,
    "head": 1500000,
    "deadline": null,
+   "asks": [],
+   "aiDoc": null,
    "hash": "767c2ddb672d45c1",
-   "readAt": "2026-12-11"
+   "readAt": "2026-12-11",
+   "reviewedAt": "2026-12-11"
   },
   "auto-spxboardid5cate8key71274": {
    "title": "2026학년도 국가근로장학금 동계방학 집중근로 장학생 선발 확정 공고",
