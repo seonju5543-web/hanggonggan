@@ -2025,24 +2025,21 @@
    "v": 2
   },
   "api-vol1365-3561477": {
-   "at": "2026-12-11",
+   "at": "2026-12-12",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "none": "글에 그림이 없음",
    "v": 2
   },
   "api-vol1365-3561920": {
-   "at": "2026-12-11",
+   "at": "2026-12-12",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "none": "글에 그림이 없음",
    "v": 2
   },
   "api-vol1365-3552952": {
-   "at": "2026-12-11",
+   "at": "2026-12-12",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "none": "글에 그림이 없음",
    "v": 2
   },
   "api-vol1365-3555744": {
@@ -2050,6 +2047,59 @@
    "school": "1365.go.kr",
    "none": "글에 그림이 없음",
    "v": 2
+  },
+  "act-0r16oas": {
+   "at": "2026-12-12",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1l8wa6k": {
+   "at": "2026-12-12",
+   "school": "wise.dongguk.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1db428h": {
+   "at": "2026-12-12",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1m2v39h": {
+   "at": "2026-12-12",
+   "school": "wise.dongguk.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1tegzkq": {
+   "at": "2026-12-12",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1jrc927": {
+   "at": "2026-12-12",
+   "school": "www.gachon.ac.kr",
+   "err": "글 주소가 다른 화면으로 넘어감 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "act-1uh2e01": {
+   "at": "2026-12-12",
+   "school": "www.gachon.ac.kr",
+   "err": "글 주소가 다른 화면으로 넘어감 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "act-1og31l9": {
+   "at": "2026-12-12",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/ca34757e3b1a4ed5.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_11_101607.png",
+   "v": 2,
+   "whole": true,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -2292,6 +2342,9 @@
    ],
    "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_08_163832.png": [
     "act-1hu4rz7"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_11_101607.png": [
+    "act-1og31l9"
    ]
   },
   "www.k-startup.go.kr": {
