@@ -621,31 +621,6 @@
   "decidedAt": "2026-11-16",
   "also": []
  },
- "kosaf|2000347003|https://gcdream.kr/bbs/board.php?bo_table=scholaship&wr_id=18": {
-  "ds": "kosaf",
-  "key": "2000347003",
-  "url": "https://gcdream.kr/bbs/board.php?bo_table=scholaship&wr_id=18",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "2026년 (재)거창군장학회 장학생 선발 공고",
-  "firstAt": "2026-10-30",
-  "lastAt": "2026-11-10",
-  "tries": 4,
-  "status": "rejected",
-  "why": "마감이 다름(글 2026-01-30 · 이번 회차 2026-11-16)",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "fail",
-   "X": "ok",
-   "P": "weak"
-  },
-  "round": "2026-11-16",
-  "decidedAt": "2026-11-10",
-  "also": []
- },
  "kosaf|2000356002|board:https://www.tongyeong.go.kr/00001/00286/00309.web": {
   "ds": "kosaf",
   "key": "2000356002",
@@ -1219,6 +1194,22 @@
   "checks": {},
   "round": "2027-01-15",
   "nextAt": "2026-12-17"
+ },
+ "kosaf|2700605001|board:https://www.suyeong.go.kr/janghak/index.suyeong": {
+  "ds": "kosaf",
+  "key": "2700605001",
+  "url": "",
+  "board": "https://www.suyeong.go.kr/janghak/index.suyeong",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-11",
+  "lastAt": "2026-12-11",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판 목록(4줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2027-01-15",
+  "nextAt": "2026-12-12"
  },
  "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
   "ds": "kosaf",
