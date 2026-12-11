@@ -3,6 +3,10 @@
  "updatedAt": "2026-12-11",
  "schools": 44,
  "files": {
+  "한국외국어대학교": {
+   "file": "n19cz03g.json",
+   "count": 48
+  },
   "건국대학교": {
    "file": "nmpm6i7.json",
    "count": 43
@@ -102,10 +106,6 @@
   "경기대학교": {
    "file": "ntxxf09.json",
    "count": 17
-  },
-  "한국외국어대학교": {
-   "file": "n19cz03g.json",
-   "count": 47
   },
   "홍익대학교": {
    "file": "nv8pha4.json",

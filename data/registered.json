@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -6855,21 +6855,12 @@
      "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=768425&attachNo=561606"
     },
     {
-     "name": "교수프로필",
-     "url": "https://www.smu.ac.kr/kor/edu/Profile.do"
-    },
-    {
      "name": "웹 브라우저에서 바로보기",
      "url": "https://www.smu.ac.kr/flexer/index.jsp?ftype=hwpx&attachNo=561606"
     },
     {
      "name": "본문이미지-1080x1920.jpg",
      "url": "https://www.smu.ac.kr/cms/plugin/editorImage.do?EwBmDYHoQTkhzAJgOQFYEcBOAHAltge2QDMBnAU3QFliAhAVQDcA6VbeIA",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-509x348.png",
-     "url": "https://www.smu.ac.kr/_res/kor/img/common/img-footer-wa2026.png",
      "bodyImage": true
     }
    ],
@@ -8678,21 +8669,12 @@
      "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=769228&attachNo=562610"
     },
     {
-     "name": "교수프로필",
-     "url": "https://www.smu.ac.kr/kor/edu/Profile.do"
-    },
-    {
      "name": "웹 브라우저에서 바로보기",
      "url": "https://www.smu.ac.kr/flexer/index.jsp?ftype=hwp&attachNo=562610"
     },
     {
      "name": "본문이미지-3240x4050.jpg",
      "url": "https://www.smu.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEYUgHAogTQLIDEAeBpAdgQwDkB1AVWwHEAJKgDQE8AzAcwDoAreZoA",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-509x348.png",
-     "url": "https://www.smu.ac.kr/_res/kor/img/common/img-footer-wa2026.png",
      "bodyImage": true
     }
    ],
@@ -29743,21 +29725,12 @@
      "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771094&attachNo=564966"
     },
     {
-     "name": "교수프로필",
-     "url": "https://www.smu.ac.kr/kor/edu/Profile.do"
-    },
-    {
      "name": "웹 브라우저에서 바로보기",
      "url": "https://www.smu.ac.kr/flexer/index.jsp?ftype=hwp&attachNo=564966"
     },
     {
      "name": "본문이미지-350x350.jpg",
      "url": "https://www.smu.ac.kr/_attach/image/2026/12/thumb_dGHGDihvBIRSbUIeQhkE.jpg",
-     "bodyImage": true
-    },
-    {
-     "name": "본문이미지-509x348.png",
-     "url": "https://www.smu.ac.kr/_res/kor/img/common/img-footer-wa2026.png",
      "bodyImage": true
     }
    ],
@@ -29769,7 +29742,7 @@
     "ratio": 0,
     "min": 1500000,
     "max": 1500000,
-    "raw": "2. 장학 금액: 1,500,000원 ※ 박물관(평창동) 교통비 100,000원 추가 지급 3. 선발 결과 확인 샘물 통합로그인 → 샘물포털시스템 → 통합정보 → 학생기본 → 근로장학신청"
+    "raw": "2. 장학 금액: 1,500,000원 ※ 박물관(평창동) 교통비 100,000원 추가 지급 3. 선발 결과 확인 샘물 통합로그인 → 샘물포털시스템 → 통합정보 → 학생기본 → 근로장학신청"
    },
    "amountFrom": "공고 원문"
   },
