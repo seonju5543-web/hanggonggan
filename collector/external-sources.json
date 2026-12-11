@@ -1222,6 +1222,22 @@
      "2026년 제13회 장학증서 수여식"
     ]
    }
+  },
+  {
+   "host": "용운장학재단",
+   "home": "http://www.yongwoon.co.kr",
+   "boardUrl": "https://www.yongwoon.co.kr/author/yongwoon/",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-11",
+    "signals": 3,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 용운장학재단",
+    "sample": [
+     "[장학생지원사업] 2026년 용운장학생 추계 단합행사",
+     "[장학생지원사업] 2026 글로벌 프론티어 탐방 보고",
+     "[장학생지원사업] 제17회 조락교경제학상 수상자 고지마 후히토(Fuhito Kojima) 교수 인터뷰"
+    ]
+   }
   }
  ],
  "_parked": "쓰지 않게 된 곳은 지우지 말고 여기로 옮긴다(schools.json 의 parked 와 같은 규칙). 되돌리려면 항목을 위 sources 로 옮기면 된다.",

@@ -39,6 +39,18 @@
    "by": "로봇(층2 글 사냥꾼)",
    "addedAt": "2026-11-24",
    "note": "게시판처럼 보이는 쪽(공고 10건 · 글 줄 10) — 확인 로봇이 목록을 다시 읽어 고른다"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700068003"
+   },
+   "url": "https://www.yongwoon.co.kr/board/?mod=document&uid=317",
+   "title": "« [학부-2학년] 2027년 제40기 용운장학재단 장학생 선발 안내",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-11",
+   "note": "https://www.yongwoon.co.kr/board/?mod=document&uid=318 목록에서 고름 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1"
   }
  ]
 }

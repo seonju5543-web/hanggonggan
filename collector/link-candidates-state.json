@@ -1081,6 +1081,32 @@
   "round": "2026-11-15",
   "nextAt": "2026-11-18"
  },
+ "kosaf|2700068003|https://www.yongwoon.co.kr/board/?mod=document&uid=317": {
+  "ds": "kosaf",
+  "key": "2700068003",
+  "url": "https://www.yongwoon.co.kr/board/?mod=document&uid=317",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "« [학부-2학년] 2027년 제40기 용운장학재단 장학생 선발 안내",
+  "firstAt": "2026-12-11",
+  "lastAt": "2026-12-11",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-22",
+  "decidedAt": "2026-12-11",
+  "verifiedAt": "2026-12-11",
+  "also": []
+ },
  "kosaf|2700071007|board:https://www.ycsf.or.kr/open/notice/list.html": {
   "ds": "kosaf",
   "key": "2700071007",
