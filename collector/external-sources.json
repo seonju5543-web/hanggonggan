@@ -591,7 +591,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (HTTP 403)",
     "best": null
    }
@@ -602,7 +602,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.bsbukgu.go.kr/index.bsbukgu",
@@ -632,7 +632,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.mariners.or.kr/",
@@ -646,7 +646,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 1건 ((홈))",
     "best": {
      "url": "https://www.britishcouncil.kr/",
@@ -660,7 +660,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://pjdjkjscholarship.or.kr/",
@@ -674,7 +674,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.surim.or.kr/",
@@ -1204,6 +1204,22 @@
      "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
      "2026년 인슐레이션코리아 드림재단 캐나다 장학금 수여식",
      "2026년도 인슐레이션코리아 드림재단 캐나다 장학생 선발 결과 공고"
+    ]
+   }
+  },
+  {
+   "host": "재단법인 수영구장학재단",
+   "home": "http://www.suyeong.go.kr/index.suyeong",
+   "boardUrl": "https://www.suyeong.go.kr/janghak/index.suyeong",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-11",
+    "signals": 5,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 수영구장학재단",
+    "sample": [
+     "★2027년 (재)수영구장학재단 장학생 선발 계획 공고 2027년 (재)수영구장학재단 장학생 선발 계획을 붙임과 같이 공고합니다. ※ 문의: (재)수영구장학재단 사무국 (051-610-3932)",
+     "2025년도 수영구장학재단 결산 내역 2025년도 수영구장학재단 결산 내역입니다",
+     "2026년 제13회 장학증서 수여식"
     ]
    }
   }

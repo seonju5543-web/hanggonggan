@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "hosts": {
   "jntle.kr": {
    "checkedAt": "2026-10-23",
@@ -75,9 +75,9 @@
    "why": "게시판도 글도 못 찾음"
   },
   "jincheon.go.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT → 브라우저도 실패(page.goto: Timeout 20000ms exceede)",
-   "targets": 2
+   "targets": 3
   },
   "gjjanghak.org": {
    "checkedAt": "2026-10-23",
@@ -306,8 +306,8 @@
    "why": ""
   },
   "namwon.go.kr": {
-   "checkedAt": "2026-12-08",
-   "why": "홈페이지 못 엶 (TypeError: EAI_AGAIN → 브라우저도 실패(page.goto: Timeout 20000ms exceeded.\nCall log:\n )",
+   "checkedAt": "2026-12-11",
+   "why": "홈페이지 못 엶 (응답 400 → 브라우저도 실패(응답 400))",
    "targets": 1
   },
   "pjdjkjscholarship.or.kr": {
@@ -382,7 +382,7 @@
    "why": "글은 못 고르고 게시판만"
   },
   "wooyang.org": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "pages": 4,
    "found": 0,
    "lines": 0,
@@ -422,7 +422,7 @@
    "why": "글은 못 고르고 게시판만"
   },
   "asanfoundation.or.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "pages": 8,
    "found": 0,
    "lines": 1,
@@ -1032,7 +1032,7 @@
    "why": "글은 못 고르고 게시판만"
   },
   "emons.co.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "pages": 5,
    "found": 0,
    "lines": 1,
@@ -1127,9 +1127,12 @@
    "why": ""
   },
   "suyeong.go.kr": {
-   "checkedAt": "2026-12-08",
-   "why": "홈페이지 못 엶 (TypeError: UND_ERR_SOCKET → 브라우저도 실패(page.goto: net::ERR_EMPTY_RESPONSE at http:)",
-   "targets": 3
+   "checkedAt": "2026-12-11",
+   "pages": 10,
+   "found": 0,
+   "lines": 1,
+   "targets": 3,
+   "why": "글은 못 고르고 게시판만"
   },
   "wando.go.kr": {
    "checkedAt": "2026-12-04",
@@ -1185,7 +1188,7 @@
    "why": "게시판도 글도 못 찾음"
   },
   "korst.or.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "why": "홈페이지 못 엶 (TypeError: ENOTFOUND → 브라우저도 실패(page.goto: net::ERR_NAME_NOT_RESOLVED at http://)",
    "targets": 1
   },
@@ -1211,9 +1214,12 @@
    "why": "게시판도 글도 못 찾음"
   },
   "okscholarship.or.kr": {
-   "checkedAt": "2026-12-08",
-   "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT → 브라우저도 실패(page.goto: Timeout 20000ms exceede)",
-   "targets": 1
+   "checkedAt": "2026-12-11",
+   "pages": 1,
+   "found": 0,
+   "lines": 0,
+   "targets": 1,
+   "why": "게시판도 글도 못 찾음"
   },
   "parkseoboscholarship.org": {
    "checkedAt": "2026-12-04",
@@ -1232,12 +1238,12 @@
    "why": "글은 못 고르고 게시판만"
   },
   "scak.or.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "why": "홈페이지 못 엶 (TypeError: ENOTFOUND → 브라우저도 실패(page.goto: net::ERR_NAME_NOT_RESOLVED at http://)",
    "targets": 1
   },
   "sdream.or.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "pages": 1,
    "found": 0,
    "lines": 0,
@@ -1253,7 +1259,7 @@
    "why": "게시판도 글도 못 찾음"
   },
   "woonhaefoundation.org": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "pages": 1,
    "found": 0,
    "lines": 0,
@@ -1261,7 +1267,7 @@
    "why": "게시판도 글도 못 찾음"
   },
   "chest.or.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "pages": 9,
    "found": 0,
    "lines": 0,
@@ -1277,7 +1283,7 @@
    "why": ""
   },
   "samwha.co.kr": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-11",
    "pages": 1,
    "found": 0,
    "lines": 0,
@@ -1294,22 +1300,22 @@
   }
  },
  "searched": {
-  "2000438004": "2026-12-10",
-  "2000477008": "2026-12-10",
-  "2700039023": "2026-12-10",
-  "2700088001": "2026-12-10",
-  "2700602003": "2026-12-10",
-  "2700605001": "2026-12-10",
-  "2700605002": "2026-12-10",
-  "2700605003": "2026-12-10",
-  "2701094001": "2026-12-10",
-  "2701314001": "2026-12-10",
-  "2703908001": "2026-12-10",
-  "2704065001": "2026-12-10",
-  "2704397001": "2026-12-10",
-  "0890001": "2026-12-10",
-  "0713001": "2026-12-10",
-  "0683003": "2026-12-10",
-  "0609001": "2026-12-10"
+  "2000438004": "2026-12-11",
+  "2000477008": "2026-12-11",
+  "2700039023": "2026-12-11",
+  "2700088001": "2026-12-11",
+  "2700602003": "2026-12-11",
+  "2700605001": "2026-12-11",
+  "2700605002": "2026-12-11",
+  "2700605003": "2026-12-11",
+  "2701094001": "2026-12-11",
+  "2701314001": "2026-12-11",
+  "2703908001": "2026-12-11",
+  "2704065001": "2026-12-11",
+  "2704397001": "2026-12-11",
+  "0890001": "2026-12-11",
+  "0713001": "2026-12-11",
+  "0683003": "2026-12-11",
+  "0609001": "2026-12-11"
  }
 }

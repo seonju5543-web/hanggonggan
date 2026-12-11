@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -385,19 +385,6 @@
     "at": "2026-11-28"
    }
   ],
-  "kosaf-2704215001": [
-   {
-    "file": "kosaf-2704215001/1-장학생선발계획_공고문2026_p3-5.pdf",
-    "name": "공고문 안 신청서 서식 (3~5쪽)",
-    "pages": 3,
-    "bytes": 346416,
-    "src": "장학생선발계획 공고문2026.hwp",
-    "srcBytes": 170496,
-    "srcPages": "3~5",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-11-28"
-   }
-  ],
   "kosaf-2703434001": [
    {
     "src": "[붙임1] 「KC 미래장학금」 제10기 장학생 모집안내 상세안내.pdf",
@@ -444,16 +431,6 @@
    {
     "src": "elig-srwuk8-1.pdf",
     "srcBytes": 243544,
-    "none": true,
-    "at": "2026-12-03",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "act-1r5afva": [
-   {
-    "src": "form-1vkuef-1.pdf",
-    "srcBytes": 2768681,
     "none": true,
     "at": "2026-12-03",
     "why": "AI: 서식 없는 내용 문서",
@@ -1062,6 +1039,51 @@
     "from": "공고문 서식 쪽 떼기",
     "at": "2026-12-10",
     "ai": "mixed|붙임1"
+   }
+  ],
+  "auto-enoticedoarticleno771094": [
+   {
+    "src": "elig-1snnhv-1.hwp",
+    "srcBytes": 229888,
+    "none": true,
+    "at": "2026-12-11",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-spxboardid5cate8key71274": [
+   {
+    "src": "form-1615k1-1.hwpx",
+    "srcBytes": 289995,
+    "none": true,
+    "at": "2026-12-11",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "form-1615k1-3.hwpx",
+    "srcBytes": 1202955,
+    "none": true,
+    "at": "2026-12-11",
+    "ai": "mixed|국가근로장학생사전교육이수보고서(작성,업로드)"
+   }
+  ],
+  "act-16plb5v": [
+   {
+    "src": "form-a60y3f-2.hwpx",
+    "srcBytes": 689974,
+    "none": true,
+    "at": "2026-12-11",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "form-a60y3f-1.pdf",
+    "srcBytes": 189590,
+    "none": true,
+    "at": "2026-12-11",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
    }
   ]
  }

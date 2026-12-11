@@ -29741,6 +29741,24 @@
     {
      "name": "2. (홈페이지 게시글) 2026 동계방학 근로(행정부서) 장학생 선발 결과 안내.hwp",
      "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771094&attachNo=564966"
+    },
+    {
+     "name": "교수프로필",
+     "url": "https://www.smu.ac.kr/kor/edu/Profile.do"
+    },
+    {
+     "name": "웹 브라우저에서 바로보기",
+     "url": "https://www.smu.ac.kr/flexer/index.jsp?ftype=hwp&attachNo=564966"
+    },
+    {
+     "name": "본문이미지-350x350.jpg",
+     "url": "https://www.smu.ac.kr/_attach/image/2026/12/thumb_dGHGDihvBIRSbUIeQhkE.jpg",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-509x348.png",
+     "url": "https://www.smu.ac.kr/_res/kor/img/common/img-footer-wa2026.png",
+     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771094&article.offset=0&articleLimit=10",
@@ -29850,7 +29868,12 @@
    "noForm": "자동 등록(검수 전) 2026-12-10 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-10",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "고대희망장학금_신청서_(2026-2).hwp",
+     "url": "https://portal.korea.ac.kr/ctt/bb/bulletin?encQS=tHjHO6DNULWNtkwMnO8Ue25ipNa6s86pfhwWEYAEDiw%3D&fs=1"
+    }
+   ],
    "sourceUrl": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTclMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
    "sourceKind": "auto",
    "applyPortal": "KUPID",

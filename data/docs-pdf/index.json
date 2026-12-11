@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -365,19 +365,6 @@
     "at": "2026-11-28"
    }
   ],
-  "kosaf-2704215001": [
-   {
-    "file": "kosaf-2704215001/1-장학생선발계획_공고문2026.pdf",
-    "name": "장학생선발계획 공고문2026.hwp",
-    "pages": 5,
-    "bytes": 194278,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "1803b1e1412fcdc7",
-    "at": "2026-11-28"
-   }
-  ],
   "kosaf-2703436001": [
    {
     "file": "kosaf-2703436001/1-2027년제14회_재_중구장학회장학생선발공고.pdf",
@@ -710,34 +697,6 @@
     "mk": 4,
     "asIs": true,
     "srcHash": "b190e1236ab6e53e",
-    "at": "2026-12-03"
-   }
-  ],
-  "act-1r5afva": [
-   {
-    "file": "act-1r5afva/1-독서모임_제62기_홍보물.pdf",
-    "name": "독서모임_제62기_홍보물.pdf",
-    "pages": 0,
-    "bytes": 2768681,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "70798fea7f06dcde",
-    "at": "2026-12-03"
-   }
-  ],
-  "act-01tctjl": [
-   {
-    "file": "act-01tctjl/1-1._2026_서울과학기술대학교_동계_인공지능_SCI_부트캠프_개최_계획_안_.pdf",
-    "name": "1. 2026 서울과학기술대학교 동계 인공지능 SCI 부트캠프 개최 계획(안).pdf",
-    "pages": 0,
-    "bytes": 112945,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "9a17a473abbbb757",
     "at": "2026-12-03"
    }
   ],
@@ -1506,6 +1465,81 @@
     "srcHash": "f0da92169722cb15",
     "at": "2026-12-10"
    }
+  ],
+  "auto-enoticedoarticleno771094": [
+   {
+    "file": "auto-enoticedoarticleno771094/1-2._홈페이지_게시글_2026_동계방학_근로_행정부서_장학생_선발_결과_안내.pdf",
+    "name": "2. (홈페이지 게시글) 2026 동계방학 근로(행정부서) 장학생 선발 결과 안내.hwp",
+    "pages": 2,
+    "bytes": 100213,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "6ebc29a383c78e9b",
+    "at": "2026-12-11"
+   }
+  ],
+  "auto-spxboardid5cate8key71274": [
+   {
+    "file": "auto-spxboardid5cate8key71274/1-1._2026학년도_국가근로장학금_동계방학_집중근로_사전_교육자료.pdf",
+    "name": "1. 2026학년도 국가근로장학금 동계방학 집중근로 사전 교육자료.hwpx",
+    "pages": 3,
+    "bytes": 363195,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "f3d2e7c8bb63192b",
+    "at": "2026-12-11"
+   },
+   {
+    "file": "auto-spxboardid5cate8key71274/2-3._사전교육_이수보고서_한국장학재단_업로드_.pdf",
+    "name": "3. 사전교육 이수보고서 (한국장학재단 업로드).hwpx",
+    "pages": 10,
+    "bytes": 830634,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "ai": "mixed|국가근로장학생사전교육이수보고서(작성,업로드)",
+    "srcHash": "ea6566adb3751054",
+    "at": "2026-12-11"
+   },
+   {
+    "file": "auto-spxboardid5cate8key71274/3-2._국가근로장학금_부정근로_방지_교육자료.pdf",
+    "name": "2. 국가근로장학금 부정근로 방지 교육자료.pdf",
+    "pages": 2,
+    "bytes": 853690,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "dbc1eea15eb0b9df",
+    "at": "2026-12-11"
+   }
+  ],
+  "act-16plb5v": [
+   {
+    "file": "act-16plb5v/1-_1211_문체부보도자료-_2026_대한민국_정책기자단_해단식_개최.pdf",
+    "name": "[1211]문체부보도자료-‘2026 대한민국 정책기자단 해단식 개최.hwpx",
+    "pages": 2,
+    "bytes": 194701,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "8fb6a848bd8e8fe3",
+    "at": "2026-12-11"
+   },
+   {
+    "file": "act-16plb5v/2-_1211_문체부보도자료-_2026_대한민국_정책기자단_해단식_개최.pdf",
+    "name": "[1211]문체부보도자료-‘2026 대한민국 정책기자단 해단식 개최.pdf",
+    "pages": 0,
+    "bytes": 189590,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "68b345666ed1e877",
+    "at": "2026-12-11"
+   }
   ]
  },
  "tried": {
@@ -1565,12 +1599,12 @@
    "review": true
   },
   "auto-spxboardid5cate8key71224|1. 2026학년도 2학기 응원장학생 선발 공고문.pdf": {
-   "at": "2026-12-08",
+   "at": "2026-12-11",
    "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   },
   "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
-   "at": "2026-12-08",
+   "at": "2026-12-11",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   }

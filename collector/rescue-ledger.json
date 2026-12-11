@@ -1358,5 +1358,34 @@
   "att": "2026-12-10",
   "attSeen": 0,
   "attGap": 0
+ },
+ "https://www.smu.ac.kr/kor/life/notice.do?articleno=771094": {
+  "ok": "2026-12-11",
+  "at": "2026-12-11",
+  "tries": 0,
+  "name": "[학생복지팀] 2026학년도 동계방학 교내 근로(행정부서) 장학생 선발 및 배정 안내",
+  "att": "2026-12-11",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice06.do?articleno=142751": {
+  "att": "2026-12-11",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttid=26767258": {
+  "att": "2026-12-11",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTclMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg==": {
+  "att": "2026-12-11",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71274": {
+  "att": "2026-12-11",
+  "attSeen": 4,
+  "attGap": 0
  }
 }

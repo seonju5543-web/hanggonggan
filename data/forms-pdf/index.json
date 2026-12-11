@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -535,6 +535,30 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-09"
+   }
+  ],
+  "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19": [
+   {
+    "file": "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19/1-고대희망장학금_신청서__2026-2_.pdf",
+    "name": "고대희망장학금_신청서_(2026-2).hwp",
+    "pages": 1,
+    "bytes": 147709,
+    "srcBytes": 205824,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-11"
+   }
+  ],
+  "auto-spxboardid5cate8key71274": [
+   {
+    "file": "auto-spxboardid5cate8key71274/1-4._동계방학_집중근로_중단_신청서.pdf",
+    "name": "4. 동계방학 집중근로 중단 신청서.hwpx",
+    "pages": 1,
+    "bytes": 37881,
+    "srcBytes": 38180,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-11"
    }
   ]
  },

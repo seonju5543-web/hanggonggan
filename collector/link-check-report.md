@@ -1,27 +1,26 @@
-## 🔗 원문 링크 확인 리포트 (2026-12-10 09:43 KST · 기준일 2026-12-10)
+## 🔗 원문 링크 확인 리포트 (2026-12-11 12:14 KST · 기준일 2026-12-11)
 
 앱이 보여 주는 원문 링크를 **학생처럼**(로그인·리퍼러 없는 새 탭) 열어, 그 공고가 실제로 뜨는지 봤습니다.
 🔴 이 로봇은 주소를 고치지 않습니다 — 확정된 문제만 `data/link-check.json` 에 적고, 앱은 그 링크의 이름을 바꿔 정직하게 보여 줍니다(예: "게시판 목록에서 보기", "원문 공고(확인 필요)").
 
-⏰ 예산(20분)이 다 돼 여기서 멈췄습니다 — 남은 178건은 다음 실행이 이어서 봅니다. 📱 폰 표본은 예산이 모자라 25건을 못 봤습니다.
+⏰ 예산(20분)이 다 돼 여기서 멈췄습니다 — 남은 170건은 다음 실행이 이어서 봅니다. 📱 폰 표본은 예산이 모자라 25건을 못 봤습니다.
 
-이번 실행: **222건** 열어 봄 · 공고 확인 184 · 문제로 보임 18 · 판정 못 함 20
-앱에 알린 확정 문제(지금 실린 링크): **18건** · 이번에 새로 확정: **0건**
+이번 실행: **230건** 열어 봄 · 공고 확인 197 · 문제로 보임 18 · 판정 못 함 15
+앱에 알린 확정 문제(지금 실린 링크): **20건** · 이번에 새로 확정: **2건**
 
-### 새로 확정된 문제 링크 (다른 날 두 번 같은 것을 봤습니다) — 0건
-- 없음
-
-### 한 번 본 문제 (다른 날 한 번 더 보고 확정합니다 — 아직 앱 글자를 바꾸지 않습니다) — 5건
-- [대외활동·공모전] api-vol1365-3560304 · 2026년 광진구치매안심센터 송년회 자원봉사자 모집(대학생 모집) — **다른 화면이 열림** (공고 화면이 아님(작성일·조회·첨부 표지가 없음))
-  https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560304 → 실제로 간 곳 https://www.1365.go.kr/vols/P9210/partcptn/timeCptn.do
+### 새로 확정된 문제 링크 (다른 날 두 번 같은 것을 봤습니다) — 2건
 - [층2 재단(바로잡은 원문)] kosaf-2703680001 · 2027학년도 소망장학생 모집요강 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://somang.net/community/notice/news?uid=215969&mod=document&pageid=1
 - [교내 소식] [교육혁신센터] 2026 AI in Edu(AIED) Awards - Best AI … — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368457&article.offset=0&articleLimit=10&no=342
+
+### 한 번 본 문제 (다른 날 한 번 더 보고 확정합니다 — 아직 앱 글자를 바꾸지 않습니다) — 3건
+- [대외활동·공모전] api-vol1365-3554749 · 12월(오전) 대전수학문화관 대학생 봉사활동 모집 — **다른 화면이 열림** (공고 화면이 아님(작성일·조회·첨부 표지가 없음))
+  https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554749 → 실제로 간 곳 https://www.1365.go.kr/vols/P9210/partcptn/timeCptn.do
 - [교내 소식] [취업정보] [freewheelin]세일즈팀 세일즈 담당자 채용(~12... — **다른 화면이 열림** (열기 실패: page.goto: Timeout 20000ms exceeded.)
   https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71241
-- [교내 소식] 2026학년도 2학기 학부생 등록금 4/4회 분할납부 안내 — **열리지 않음(없는 주소)** (HTTP 404)
-  https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232444430&article.offset=0&articleLimit=10&srYearMonth=2026-11&ref=calendar
+- [정식 등록·실시간 공고] auto-knoticeviewnttid26767258 · [수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 10… — **열리지 않음(없는 주소)** (HTTP 404)
+  https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767258
 
 ### 원문 후보 확인 — 찾아 온 주소가 그 공고·그 회차인지 학생처럼 열어 봤습니다
 이번에 판정한 후보 **0건** · ✅ 원문으로 올림 0 · 🟡 사람 확인 0 · ❌ 맞지 않음 0 · ⏳ 못 엶(다시 봄) 0
@@ -98,30 +97,30 @@ _후보는 `collector/link-candidates.json` 에 적거나(사람·세션), 로�
 - 없음
 
 ### 판정 못 한 링크 (이번 실행 · 사이트별 · 문제로 세지 않습니다)
-- www.gachon.ac.kr — 6건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded. (5건)
-- 1365.go.kr — 4건 · 가장 많은 이유: 열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at http… (4건)
-- student.snu.ac.kr — 3건 · 가장 많은 이유: 열기 실패: 시한 45초 초과 (3건)
+- student.snu.ac.kr — 5건 · 가장 많은 이유: 열기 실패: 시한 45초 초과 (5건)
+- www.sogang.ac.kr — 2건 · 가장 많은 이유: 본문이 안 그려짐(261자 — 판정 불가) (2건)
 - www.jnu.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
-- www.cau.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: net::ERR_CONNECTION_REFUSED at …
+- 1365.go.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at http…
+- www.kookmin.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
+- www.konkuk.ac.kr — 1건 · 가장 많은 이유: 본문이 안 그려짐(185자 — 판정 불가)
 - www.ajou.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
-- www.sogang.ac.kr — 1건 · 가장 많은 이유: 본문이 안 그려짐(261자 — 판정 불가)
 - www.korea.ac.kr — 1건 · 가장 많은 이유: 본문이 안 그려짐(129자 — 판정 불가)
-- dep.hufs.ac.kr — 1건 · 가장 많은 이유: 글 표지도 제목도 없음(판정 불가)
-- www.hanyang.ac.kr — 1건 · 가장 많은 이유: HTTP 403
+- www.gachon.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
+- www.knou.ac.kr — 1건 · 가장 많은 이유: 본문이 안 그려짐(18자 — 판정 불가)
 
 ### 전체 현황 (앱에 실린 링크 × 지금까지 본 결과)
 | 묶음 | 아직 안 봄 | 공고 확인 | 판정 못 함 | 한 번 봄 | 목록 | 첫 화면 | 로그인 | 안 열림 | 다른 화면 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 정식 등록 | 0 | 401 | 20 | 0 | 0 | 0 | 0 | 2 | 1 |
-| 실시간 공고 | 0 | 1128 | 108 | 0 | 1 | 0 | 0 | 4 | 1 |
+| 정식 등록 | 0 | 405 | 20 | 1 | 0 | 0 | 0 | 2 | 1 |
+| 실시간 공고 | 0 | 1148 | 108 | 1 | 1 | 0 | 0 | 4 | 1 |
 | 재단·지자체 | 0 | 66 | 6 | 0 | 0 | 1 | 1 | 0 | 0 |
-| 대외활동·공모전 | 1 | 178 | 10 | 1 | 0 | 0 | 0 | 0 | 1 |
-| 교내 소식 | 37 | 1101 | 86 | 3 | 0 | 0 | 0 | 0 | 4 |
-| 층2 재단(바로잡은 원문) | 0 | 33 | 12 | 1 | 0 | 0 | 0 | 0 | 3 |
+| 대외활동·공모전 | 5 | 176 | 9 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 교내 소식 | 34 | 1101 | 83 | 1 | 0 | 0 | 0 | 0 | 5 |
+| 층2 재단(바로잡은 원문) | 0 | 33 | 12 | 0 | 0 | 0 | 0 | 0 | 4 |
 
 _한 링크가 두 묶음에 함께 실려 있으면 양쪽에 셉니다. 「한 번 봄」은 다른 날 한 번 더 같은 것을 보면 확정됩니다._
 
-### 확정된 문제 전체 (앱이 받는 파일에 적힌 것) — 18건
+### 확정된 문제 전체 (앱이 받는 파일에 적힌 것) — 20건
 - [대외활동·공모전] api-youthPolicy-20260928005400113612 · 문화예술 연수단원 지원사업 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://arko.or.kr/board/view/4053?cid=1811182
 - [재단·지자체] 후원신청 지역발전은 지역장학생 후원에서 시작됩니다. [전북은행] 520-13-0354… — **로그인을 요구함** (로그인 요구(제목이 안 보이고 비밀번호 칸))
@@ -130,10 +129,14 @@ _한 링크가 두 묶음에 함께 실려 있으면 양쪽에 셉니다. 「한
   https://www.kosaf.go.kr/ko/main.do
 - [층2 재단(바로잡은 원문)] kosaf-2000001135 · (재)한국장학재단 대학생 재능봉사 캠프 — **다른 화면이 열림** (공고 화면이 아님(작성일·조회·첨부 표지가 없음))
   https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01
+- [층2 재단(바로잡은 원문)] kosaf-2703680001 · 2027학년도 소망장학생 모집요강 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
+  https://somang.net/community/notice/news?uid=215969&mod=document&pageid=1
 - [층2 재단(바로잡은 원문)] kosaf-2000001126 · (재)한국장학재단 국가근로장학금 — **다른 화면이 열림** (공고 화면이 아님(작성일·조회·첨부 표지가 없음))
   https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_04_01&naviParam=JH,03,01,08
 - [층2 재단(바로잡은 원문)] kosaf-2700776002 · 2027학년도 선광문화재단 드림장학생 선발안내 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://www.sunkwang.org/user/board/view.php?sq=358&board_code=notice
+- [교내 소식] [교육혁신센터] 2026 AI in Edu(AIED) Awards - Best AI … — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
+  https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368457&article.offset=0&articleLimit=10&no=342
 - [교내 소식] [한국어센터] 입학식 단기근로학생 모집(12/3, 12/10) — **다른 화면이 열림** (본문이 안 그려짐(129자 — 판정 불가))
   https://www.korea.ac.kr/ko/566/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjElMkYwMDAwNjAwMDAwMDAwNjE2ODklMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D
 - [교내 소식] [일반] ※신청기간변경 [HUSS-글로벌공생] 모집 안내 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
@@ -162,6 +165,6 @@ _한 링크가 두 묶음에 함께 실려 있으면 양쪽에 셉니다. 「한
 ### 열어 보지 않은 것 (세기만 했습니다)
 - 게시판 목록 표식(#n-): 실시간 공고 1 — 원문 주소를 아직 못 찾은 글이라 앱이 이미 "게시판 목록"이라고 부릅니다
 - 층2(한국장학재단에 등록된 재단 장학금): 17건 — 재단 홈페이지 주소뿐이라 앱이 "재단 홈페이지"라고 부릅니다(그중 공고문 사본이 있는 것 13건) · 바로잡은 원문이 있어 연 것 60건은 따로
-- 마감이 지나 앱이 더는 보여 주지 않는 대외활동: 31건
-- 이번 순서에 들었지만 시간이 모자라 못 본 것: 178건 (다음 실행이 이어서 봅니다)
-- 앱에 실린 링크 2963건 중 이번 순서에 든 것 400건 (사이트마다 최대 8건 · 학교 서버를 몰아치지 않으려고)
+- 마감이 지나 앱이 더는 보여 주지 않는 대외활동: 30건
+- 이번 순서에 들었지만 시간이 모자라 못 본 것: 170건 (다음 실행이 이어서 봅니다)
+- 앱에 실린 링크 2979건 중 이번 순서에 든 것 400건 (사이트마다 최대 8건 · 학교 서버를 몰아치지 않으려고)
