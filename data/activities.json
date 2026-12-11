@@ -1,6 +1,120 @@
 {
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "2026년 스타트업 전문 분야 컨설팅 WEEK 참여자 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179986",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-16",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-10 ~ 2026-12-16 18:00"
+    },
+    {
+     "label": "일시",
+     "text": "2026. 12. 15.(화) ~ 12. 18.(금)"
+    }
+   ],
+   "eligibilityLines": [
+    "신청대상 : 참여를 희망하는 스타트업 누구나(광진구 소재 및 광진구로 주소지 이전 희망자 우대)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-0r16oas"
+  },
+  {
+   "title": "국민대학교 AX-Startup 부트캠프 3기 참가자 모집(AI 실무교육)",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179985",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2027-01-05",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-10 ~ 2027-01-05 23:59"
+    },
+    {
+     "label": "일시",
+     "text": "2027.01.11(월)~01.22(금) / 평일 09:00~19:00"
+    }
+   ],
+   "eligibilityLines": [
+    "대상 : 일반인",
+    "예비창업자, 1년미만",
+    "직무분야: 스타트업·벤처 생태계 실무 기획 및 운영(AX 기반)",
+    "참여기업: ㈜메인콘텐츠, ㈜인포뱅크, ㈜씨엔티테크, ㈜와이앤아처, 한국엔젤투자협회 등 1,285개사",
+    "국민대학교 글로벌창업벤처대학원",
+    "대상연령 : 만 20세 이상 ~ 만 39세 이하",
+    "신청대상 : 전공·지역 무관, 만 19세 ~ 34세 일자리 밖 청년(군 복무기간 합산 시 만 39세까지 가능)"
+   ],
+   "eligibilityExcludes": [
+    "대학 재학생·대학원생(1년 이상 장기휴학생은 가능), 재직자"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "온라인 신청서"
+   ],
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-1db428h"
+  },
+  {
+   "title": "2026 디캠프 배치 10기 모집 공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179979",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2027-01-05",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-07 ~ 2027-01-05 23:59"
+    }
+   ],
+   "eligibilityLines": [
+    "대상 : 일반기업, 1인 창조기업",
+    "1년미만, 2년미만, 3년미만, 5년미만, 7년미만, 10년미만",
+    "※(유의)해당 공고는 중소벤처기업부와 창업진흥원이 아닌 민간에서 지원하는 사업으로, 신청부터 관리까지 모든 과정을 해당기관에서 전담",
+    "좋은 시작을 넘어 위대한 기업을 향해.",
+    "재단법인 은행권청년창업재단"
+   ],
+   "noticeLines": [
+    "서류심사 결과 발표: 2027년 1월 28일(목)",
+    "최종 결과 발표: 2027년 3월 5일(금)"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "사업계획서 또는 IR 자료"
+   ],
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-1tegzkq"
+  },
   {
    "title": "2026년 노동아카데미(무료교육) 모집",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060",
@@ -482,6 +596,159 @@
    "foundAt": "2026-12-11",
    "seenAt": "2026-12-11",
    "excerptsAt": "2026-12-11"
+  },
+  {
+   "title": "[재능봉사캠프] 2026학년도 제34기 동계 대학생 재능봉사 캠프 멘토 모집 안내",
+   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/521596",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "(양식)+캠프운영계획서 (1).hwp",
+     "url": "https://wise.dongguk.ac.kr/cmmn/fileDown.do?filename=(%EC%96%91%EC%8B%9D)%2B%EC%BA%A0%ED%94%84%EC%9A%B4%EC%98%81%EA%B3%84%ED%9A%8D%EC%84%9C%20(1).hwp&filepath=/files/article/servicenotice/521596/&filerealname=4A7835002C4F4435AD2F233137723DC9.hwp"
+    }
+   ],
+   "deadlineHint": "신청기간 : ~ 2026. 12. 24.(목 ) 17:00 까지 (선착순) 라 . 신청방법 : 장학재단 신청 후 캠프 운영 계획서 이메일 제출",
+   "deadline": "2026-12-24",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "~ 2026. 12. 24.(목 ) 17:00 까지 (선착순)"
+    },
+    {
+     "label": "활동기간",
+     "text": "동계방학 (2027 년 1월 ~2027 년 2월 ) 중 약 4~6 일"
+    },
+    {
+     "label": "대상",
+     "text": "본 사업 참여 대학 소속 재학생 ( 휴학생 포함 )"
+    },
+    {
+     "label": "혜택",
+     "text": "활동비 멘토 1 인당 42 만원 지급 ※ 활동완료자에 한하여 활동비 전액 지원"
+    }
+   ],
+   "eligibilityLines": [
+    "신청자격 : 본 사업 참여 대학 소속 재학생 ( 휴학생 포함 )"
+   ],
+   "noticeLines": [
+    "신청기간 : ~ 2026. 12. 24.(목 ) 17:00 까지 (선착순)"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "총 1부 (캠프 프로그램계획서 1 부)"
+   ],
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-1l8wa6k"
+  },
+  {
+   "title": "[사회봉사학점] 2026학년도 가을학기 사회봉사활동2,3 총평회 안내",
+   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/521595",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "대상",
+     "text": "2026학년도 가을학기 사회봉사활동2,3 예비교육 이수자"
+    }
+   ],
+   "eligibilityLines": [
+    "대상 : 2026학년도 가을학기 사회봉사활동2,3 예비교육 이수자"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-1m2v39h"
+  },
+  {
+   "title": "[봉사] 2027 충청 유니버시아드대회 대학생 자원봉사자 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53838&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2027. 8. 1.~8. 12. / 12 일간 ※ 2 년마다 홀수 해 개최"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-1og31l9",
+   "deadline": "2027-08-12",
+   "deadlineFrom": "원문 기간 · 모집기간: 2027. 8. 1.~8. 12. / 12 일간 ※ 2 년마다 홀수 해 개최"
+  },
+  {
+   "title": "[공통] DB김준기문화재단 '2027 제17회 DB보험금융공모전(IFC)' 개최 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/127787/artclView.do",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/160037/download.do"
+    },
+    {
+     "name": "01 제17회 DB보험금융공모전 포스터(이미지).jpg",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/160038/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "deadline": "2027-02-28",
+   "noticeLines": [
+    "- 장학금액 : 총 5,000 만원, 수상특전 : 글로벌 금융탐방 (미국 및 아시아)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-1jrc927"
+  },
+  {
+   "title": "[공통] (생활비)2027년 삼성드림클래스 대학생멘토 선발 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/127679/artclView.do",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "[포스터] 2027년 삼성드림클래스 대학생멘토 선발공고.png",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/159824/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "deadline": "2026-12-21",
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "멘토링",
+   "excerptsAt": "2026-12-11",
+   "attachV": 1,
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2026-12-11",
+   "paidGate": "2026-12-12",
+   "id": "act-1uh2e01"
   },
   {
    "title": "2027 충청 유니버시아드대회 대학생 루미 자원봉사자 모집 안내(~12.31.)",
@@ -976,36 +1243,7 @@
    "title": "[일반] [공학교육혁신센터] 한양대 ERICA 주관 비교과 프로그램(1월) 참가자 모집",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53831&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "부설연구기관",
-     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
-    {
-     "name": "광운미디어",
-     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": "모집 기간 : 12월 28일(월)까지 신청방법 : 구글폼 직접 신청 ( https://forms.gle/4z8G15QAbpk5cBjJ9 ) ​",
    "deadline": "2027-12-28",
    "excerpts": [
@@ -1474,36 +1712,7 @@
    "title": "[외부] 2027년 삼성드림클래스 대학생멘토 선발 공고",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53821&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부설기관",
-     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
-    },
-    {
-     "name": "부설연구기관",
-     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
-    },
-    {
-     "name": "연구지원팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
-    },
-    {
-     "name": "연구진흥팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
-    },
-    {
-     "name": "경영관리팀",
-     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
-    },
-    {
-     "name": "기술지주회사",
-     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
-    },
-    {
-     "name": "광운미디어",
-     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": null,
    "detailsV": 7,
    "documentsV": 2,
@@ -1979,9 +2188,7 @@
     "아동·청소년",
     "활동구분",
     "오프라인",
-    "1. 일시 : 2026.12.28.(월)~2027.01.11.(월) 10:00~12:00",
-    "2. 장소 : 서울거여초등학교 3층 교육복지실 다솜터",
-    "3. 과목 : 국어, 수학, 영어 중 1과목",
+    "과목 : 국어, 수학, 영어 중 1과목",
     "봉사자유형 : 성인"
    ],
    "eligibilityFrom": "브라우저 본문"
@@ -7024,49 +7231,6 @@
    "campus": "",
    "foundAt": "2026-11-23",
    "id": "act-15a4xen",
-   "attachV": 1
-  },
-  {
-   "title": "[인공지능혁신융합대학사업단] 2026 서울과학기술대학교 동계 인공지능 SCI 부트캠프 개최 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142229&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "1. 2026 서울과학기술대학교 동계 인공지능 SCI 부트캠프 개최 계획(안).pdf",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142229&attachNo=119377"
-    }
-   ],
-   "deadlineHint": "신청기간 : 2026. 12.10.(목)까지 3. 신청방법 : https://forms.gle/XNa2g4oCPmEAp1jFA 4. 운영기간:",
-   "deadline": "2026-12-10",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026. 12.10.(목)까지"
-    },
-    {
-     "label": "활동기간",
-     "text": "2027. 1. 4.(월) ~ 1. 29.(금)"
-    },
-    {
-     "label": "대상",
-     "text": "인공지능혁신융합대학사업 컨소시엄 대학 학부 재학생(원전공 재학생)"
-    }
-   ],
-   "eligibilityLines": [
-    "참가대상: 인공지능혁신융합대학사업 컨소시엄 대학 학부 재학생(원전공 재학생)"
-   ],
-   "noticeLines": [
-    "신청기간 : 2026. 12.10.(목)까지",
-    "신청방법 : https://forms.gle/XNa2g4oCPmEAp1jFA"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-23",
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-11-23",
-   "id": "act-01tctjl",
    "attachV": 1
   },
   {
