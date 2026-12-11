@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T03:14:44.180Z",
+ "updatedAt": "2026-12-11T11:02:01.235Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -126,13 +126,6 @@
    "title": "[대학원](재)우산육영회 2027년 제59기 대학원 장학생 선발 안내(~2027.01.15.)",
    "round": "2027-01-15"
   },
-  "id:kosaf-2000189006": {
-   "url": "https://www.cwg.go.kr/www/selectBbsNttView.do?bbsNo=25&key=1226&nttNo=291529",
-   "at": "2026-12-06",
-   "src": "robot",
-   "title": "2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차)",
-   "round": "2026-12-09"
-  },
   "id:kosaf-2000204008": {
    "url": "https://www.wonju.go.kr/www/selectBbsNttView.do?key=211&bbsNo=1&nttNo=478878",
    "at": "2026-11-27",
@@ -146,6 +139,13 @@
    "src": "robot",
    "title": "경상북도 영주시청 귀농인 대학생 자녀 장학금",
    "round": "2026-12-31"
+  },
+  "id:kosaf-2700068003": {
+   "url": "https://www.yongwoon.co.kr/board/?mod=document&uid=317",
+   "at": "2026-12-11",
+   "src": "robot",
+   "title": "« [학부-2학년] 2027년 제40기 용운장학재단 장학생 선발 안내",
+   "round": "2027-01-22"
   },
   "id:kosaf-2700317001": {
    "url": "https://kmc.or.kr/head-quater-kmc/notice?mode=detail&pid=197808",
@@ -182,13 +182,6 @@
    "title": "2027년도 전반기 감리회 장학생 모집 안내",
    "round": "2027-01-29"
   },
-  "id:kosaf-2701279001": {
-   "url": "http://www.jjdss.or.kr/bbs/board.php?bo_table=notice&wr_id=456",
-   "at": "2026-12-06",
-   "src": "robot",
-   "title": "2026년 대사습기능후원회 장학생선발 공고문",
-   "round": "2026-12-09"
-  },
   "id:kosaf-2703434001": {
    "url": "https://www.kcffd.org/bbs/board.php?bo_table=notice&wr_id=34",
    "at": "2026-11-28",
@@ -223,13 +216,6 @@
    "src": "robot",
    "title": "2027년 1학기 장학생 선발 안내",
    "round": "2026-12-16"
-  },
-  "id:kosaf-2704215001": {
-   "url": "http://www.pyeongnae.co.kr/bbs/board.php?bo_table=notice&wr_id=206",
-   "at": "2026-11-27",
-   "src": "robot",
-   "title": "★2026년 평내장학회 장학생 모집★",
-   "round": "2026-12-10"
   }
  }
 }

@@ -32,15 +32,6 @@
   "lastV": "unread",
   "why": "HTTP 403"
  },
- "http://www.jjdss.or.kr/bbs/board.php?bo_table=notice&wr_id=456": {
-  "lastAt": "2026-12-07",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-12-07",
-  "n": 0,
-  "confirmed": false
- },
  "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=213": {
   "lastAt": "2026-12-02",
   "lastV": "post",
@@ -99,15 +90,6 @@
   "lastAt": "2026-12-06",
   "lastV": "unread",
   "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
- },
- "http://www.pyeongnae.co.kr/bbs/board.php?bo_table=notice&wr_id=206": {
-  "lastAt": "2026-11-28",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-28",
-  "n": 0,
-  "confirmed": false
  },
  "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3508441": {
   "lastAt": "2026-12-10",
@@ -8106,15 +8088,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-12-05",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.cwg.go.kr/www/selectBbsNttView.do?bbsNo=25&key=1226&nttNo=291529": {
-  "lastAt": "2026-12-07",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-12-07",
   "n": 0,
   "confirmed": false
  },
