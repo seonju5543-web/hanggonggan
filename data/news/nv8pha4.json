@@ -3,6 +3,16 @@
  "updatedAt": "2026-12-11",
  "items": [
   {
+   "title": "[세종] 동계방학 중 전산실습실 및 자유이용실 이용 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161476&noCat=32",
+   "postedAt": "2026-12-11",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-11",
+   "desc": "방학기간 중 이용 학생 감소로 인하여 전산실습실 및 자유이용실 개방시간을 아래와 같이 변경하오니 이용에 참고하시기 바랍니다."
+  },
+  {
    "title": "[문정도서관] 2026년 동계 방학 중 운영 시간 및 휴관일 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161396&noCat=32",
    "postedAt": "2026-12-09",
@@ -418,17 +428,6 @@
    "foundAt": "2026-11-11",
    "thumb": "data/news/img/abcd345befc7160e.webp",
    "desc": "인간의 생명과 건강을 보호하는 적십자의 기본정신을 바탕으로 다음과 같이 사랑의 헌혈행사를 하고자 하오니 교직원과 학생들의 많은 참여를 바랍니다."
-  },
-  {
-   "title": "2026학년도 동계계절학기 학점교류 신청 안내 (광운대학교)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160222&noCat=500",
-   "postedAt": "2026-11-10",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-10",
-   "desc": "2026학년도 동계계절학기에 광운대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
   }
  ]
 }

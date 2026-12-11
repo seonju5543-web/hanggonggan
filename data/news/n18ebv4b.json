@@ -3,6 +3,27 @@
  "updatedAt": "2026-12-11",
  "items": [
   {
+   "title": "학식 앱 및 키오스크 이용 일시 중단 안내",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56173",
+   "postedAt": "2026-12-11",
+   "postId": "56173",
+   "kind": "생활",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-11"
+  },
+  {
+   "title": "2027 충청권 하계세계대학경기대회(약칭: 2027 충청 유니버시아드대회) 대학",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56168",
+   "postedAt": "2026-12-11",
+   "postId": "56168",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-11"
+  },
+  {
    "title": "무인민원발급기 및 증명발급사이트 모바일 신분증 인증 서비스 도입",
    "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56134",
    "postedAt": "2026-12-09",
@@ -147,17 +168,6 @@
    "src": "4d730c6c",
    "foundAt": "2026-11-11",
    "thumb": "data/news/img/cacae6ca67455c71.webp"
-  },
-  {
-   "title": "[교육부] 「행복한 교육」2027년 명예기자 모집",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55720",
-   "postedAt": "2026-11-10",
-   "postId": "55720",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/f4c31999df6591fa.webp"
   }
  ]
 }

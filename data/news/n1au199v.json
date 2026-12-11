@@ -3,6 +3,74 @@
  "updatedAt": "2026-12-11",
  "items": [
   {
+   "title": "제11대 총장후보자선거 모의선거 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32019&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-11",
+   "postId": "32019",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/d30288c8c82f59de.webp",
+   "desc": "서울시립대학교 제11대 총장후보자 선거의 원활한 진행을 위해 다음과 같이 모의선거를 실시하오니, 구성원 여러분의 많은 참여 바랍니다."
+  },
+  {
+   "title": "★ 마음이 복잡한 날엔? 24시간 상담 '에필굿' ★",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32014&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-11",
+   "postId": "32014",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/f556c2630aa7f29f.webp",
+   "desc": "# 언제 어디서나 편하게 , 24 시간 AI 심리상담 ‘ 에필굿 ’ ▶ 에필굿 사용법 보러가기 https://youtu.be/xAtV8Fv9a7k?si=8-LeDoOygTjktVq- 서울시립대학교…"
+  },
+  {
+   "title": "[고시반] 2026년 변리사/감정평가사/공인노무사 합격자와의 만남 신청 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32016&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-11",
+   "postId": "32016",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-11",
+   "desc": "우리 학교 2026년 변리사/감정평가사/공인노무사 합격자들의 생생한 수험후기, 시험 준비에 대한 고민에 대한 조언과 합격자의 노하우가 듣고 싶은 우리학교 학생(졸업생)이라면 누구나 참석 할 수 있습니다."
+  },
+  {
+   "title": "[행정학과 EDGE 프로그램]2027년 PSAT(5급) 대비반 신청안내_일정 및 인원 변경",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32013&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-11",
+   "postId": "32013",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-11",
+   "desc": "안녕하세요 . 행정학과 EDGE 프로그램 운영팀입니다 . <2027 년 PSAT(5 급 ) 시험 대비반 > 프로그램을 진행하오니 많은 참여 바랍니다 ."
+  },
+  {
+   "title": "2027년 상반기 강사 신규채용 공고",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32021&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-11",
+   "postId": "32021",
+   "kind": "채용",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-11",
+   "desc": "서울시립대학교에서는 아래와 같이 2027 년도 상반기 강사를 모집합니다 ."
+  },
+  {
+   "title": "공인 등록 공고",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32020&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-11",
+   "postId": "32020",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-11"
+  },
+  {
    "title": "[중앙도서관] (조기 마감)[2026년 책말정산] 이벤트 마감 안내",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32009&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
    "postedAt": "2026-12-10",
@@ -397,76 +465,6 @@
    "src": "80d7d3bc",
    "foundAt": "2026-12-01",
    "desc": "붙임 1. 공고문 1부. 2. 신구조문대비표 1부. 3. 규정 전문 1부. 끝."
-  },
-  {
-   "title": "2026 교육혁신 사례 영상 공모전 수상작 발표",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31930&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-30",
-   "postId": "31930",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-30",
-   "desc": "안녕하세요. 「2026 교육혁신 사례 영상 공모전」에 관심을 가지고 작품을 출품해 주셔서 감사합니다. 본선 심사 결과, 아래와 같이 롱폼 부문 8편, 숏폼 부문 3편의 작품이 선정되었습니다."
-  },
-  {
-   "title": "[조기취업형계약학과사업단]📢MBC 오승훈 아나운서와 만나는「미디어와 과학기술」🎁 기념품 증정",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31929&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-28",
-   "postId": "31929",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-28",
-   "desc": "뉴스에서 만나는 과학기술, 방송에서는 어떻게 쉽고 정확하게 전할까요? 🎙️ 서울시립대학교 조기취업형 계약학과 사업단에서는 오승훈 MBC 아나운서를 초청해「미디어와 과학기술」을 주제로 특강을 개최합니다."
-  },
-  {
-   "title": "[도서관] 📚 2027년 도서관학생위원회 신입 위원 모집(11.19.~11.29.) 📚",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31927&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-27",
-   "postId": "31927",
-   "kind": "생활",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/28400de40dc836d0.webp",
-   "desc": "🚨안녕하세요, 서울시립대학교 제5대 도서관학생위원회입니다.🚨 도서관학생위원회에 관심을 가져주셔서 감사합니다. 2027년, 서울시립대학교 도서관학생위원회를 함께 만들어갈 위원들을 모집합니다!"
-  },
-  {
-   "title": "[3D창작터] 휴무 안내 11월 30일(월)",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31928&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-27",
-   "postId": "31928",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-27",
-   "desc": "안녕하세요! 3D창작터 담당자 입니다. 산학협력단 직원소통행사 인해 아래 기간 동안 운영을 중단합니다. 이용에 참고하여 주시기 바라며, 이용자 여러분의 양해 부탁드립니다."
-  },
-  {
-   "title": "금연클리닉 운영 안내(12월)",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31926&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-27",
-   "postId": "31926",
-   "kind": "생활",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/46f52a70edd31017.webp"
-  },
-  {
-   "title": "대학보건소 운영 안내(12월)",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31925&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-11-27",
-   "postId": "31925",
-   "kind": "생활",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/d6ea059bcb6ce79a.webp"
   }
  ]
 }
