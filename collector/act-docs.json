@@ -33,22 +33,6 @@
   "at": "2026-11-25",
   "tries": 2
  },
- "https://dep.hufs.ac.kr/bbs/student/2436/272432/artclView.do": {
-  "at": "2026-11-23",
-  "tries": 1
- },
- "https://dep.hufs.ac.kr/bbs/student/2436/272428/artclView.do": {
-  "at": "2026-11-30",
-  "tries": 2
- },
- "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142297&article.offset=0&articleLimit=10": {
-  "at": "2026-12-02",
-  "tries": 2
- },
- "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12652/view.do?currentPageNo=1": {
-  "at": "2026-12-02",
-  "tries": 2
- },
  "https://www.inha.ac.kr/bbs/kr/8/46212/artclView.do": {
   "at": "2026-12-02",
   "tries": 2
