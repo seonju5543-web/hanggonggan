@@ -1,14 +1,12 @@
-## 🧾 신청서 쪽 그림 · 빈칸 자리 리포트 (2026-12-11)
+## 🧾 신청서 쪽 그림 · 빈칸 자리 리포트 (2026-12-12)
 
 원본 PDF 사본(data/forms-pdf)의 쪽 그림(WebP)과 이름표 옆 빈칸 자리(fields.json)를 만듭니다 — 앱의 「양식 채우기」가 그 위에 학생 답을 얹습니다. 🔴 칸을 지어내지 않습니다(못 찾은 파일은 빈 배열).
 
-파일 67개 — 이번에 만듦 4 · 그대로 63 · 실패 0 · 빈칸 합 36(프로필로 채울 수 있는 것 29) · 빈칸 0개 파일 63 · 표 머리글 아래 칸(학생이 적는 칸) 0 · 선 없는 쪽에서 머리글로 건너뛴 줄 0
-이름표별: 연락처 6 · 이름 6 · 주소 4 · 이메일 3 · 생년월일 3 · 학교 3 · 학번 1 · 은행 1 · 학과 1 · 계좌번호 1
+파일 55개 — 이번에 만듦 0 · 그대로 55 · 실패 0 · 빈칸 합 36(프로필로 채울 수 있는 것 29) · 빈칸 0개 파일 51 · 표 머리글 아래 칸(학생이 적는 칸) 0 · 선 없는 쪽에서 머리글로 건너뛴 줄 0
 
 ### 빈칸을 하나도 못 찾은 파일 (학생은 원본을 받아 손으로 쓴다 · 관리자가 칸을 지정하는 길은 다음 조각)
 - auto-amepagescholarshipnotice-0d1tyil · 2-첨부2-1._양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf
 - auto-amepagescholarshipnotice-0ywblu5 · 1-_붙임2_27년도_제출서류양식.pdf
-- auto-tegory1moddocumentuid431 · 1-3-1.-2027학년도-1학기-장학선정신청서.pdf
 - auto-archgbn0searchordersort0-0ty595g · 1-_서식_공로장학금_신청서_및_추천서_등.pdf
 - auto-15nttno171952searchctgry · 1-2027-1학기_교내_복지_특별_법정_장학금_신청서_서식.pdf
 - act-08sceq5 · 1-_붙임1_신청서_및_개인정보_수집활용_동의서_주제1_.pdf
@@ -20,9 +18,6 @@
 - auto-sknou51823883artclviewdo · 1-붙임1_국가근로장학생_지원서_지원자_성명_.pdf
 - auto-sknou51823883artclviewdo · 2-붙임2_개인정보_수집_이용_및_제공_조회_동의서_지원자_성명_.pdf
 - auto-oardid323693menuno200318 · 1-2026-2학기_스타트업_장학_신청서.pdf
-- auto-krbbskr846310artclviewdo · 1-2._워드_서부공감_위피스쿨_18기_멘토_모집_지원서.pdf
-- auto-krbbskr846310artclviewdo · 2-2._한글_서부공감_위피스쿨_18기_멘토_모집_지원서.pdf
-- auto-krbbskr846310artclviewdo · 4-3._한글_개인_정보_수집_이용_제공_조회_동의서.pdf
 - act-17tqmmg · 1-2026_학생성공멘토링_참여사례_공모전_참가신청서_안내자료포함_.pdf
 - act-0n8w45a · 1-_양식_2026학년도_동계방학_HUFS_사회봉사단_프로그램_계획서.pdf
 - act-0n8w45a · 2-_양식_개인정보_수집_이용_동의서.pdf
@@ -33,18 +28,11 @@
 - auto-ent2431275715artclviewdo · 2-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf
 - auto-amepagescholarshipnotice-0uludy9 · 1-2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf
 - auto-amepagescholarshipnotice-0uludy9 · 2-2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf
-- auto-kuk2351213877artclviewdo · 1-3._2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf
-- auto-kuk2351213877artclviewdo · 2-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf
-- auto-2700viewdocurrentpageno1 · 1-2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf
-- auto-2700viewdocurrentpageno1 · 2-2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf
 - auto-2bnum57138cate0qidx57138 · 1-서식1._국가근로장학생_지원서_학생_.pdf
 - act-0vb1r3t · 1-고신역사기념관_방문_소감문_영상_공모전_양식.pdf
-- act-0kluk68 · 1-가치확산서포터즈_근로학생__지원서_양식_.pdf
 - act-1w6a7lb · 1-2026_KAU_AI_Builders_Challenge_제출서류_양식.pdf
 - act-0jru7cg · 1-Attachment_ABAP특강_참가_지원서_양식_1_.pdf
 - auto-spxboardid5cate8key71224 · 1-2._응원장학금_신청서_및_개인정보_수집이용_동의서.pdf
-- auto-533bnum5233cate0qidx5233 · 1-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf
-- auto-533bnum5233cate0qidx5233 · 2-3._2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf
 - auto-524bnum5233cate0qidx5233 · 1-3._지원서.pdf
 - auto-524bnum5233cate0qidx5233 · 2-4._자기소개서.pdf
 - auto-524bnum5233cate0qidx5233 · 3-5._개인정보_및_민감정보의_수집이용제공에_관한_동의서.pdf
@@ -57,7 +45,6 @@
 - kosaf-2000438004 · 1-_2026년도_남원의_별_특별장학생_선발공고_요강__p9-11.pdf
 - kosaf-2000449006 · 1-2026년_2학기_장성군_대학생_등록금_지원사업_공고_p6-8.pdf
 - kosaf-2000425003 · 1-2026년_학교장_추천_장학금_장학생_선발_공고문_p4-8.pdf
-- kosaf-2704215001 · 1-장학생선발계획_공고문2026_p3-5.pdf
 - act-0vvaio4 · 1-form-5dam3p-1_p4-7.pdf
 - kosaf-0890001 · 1-2026년_재_백곡장학회_장학생_선발_공고_p6-9.pdf
 - kosaf-2700029005 · 1-공고문_p4-4.pdf
@@ -74,8 +61,8 @@
 아직 채점한 파일이 없습니다 — 아래 표본을 한 번 채점해 주세요(칸마다 맞음·놓침·틀림 · 파일 sha 를 열쇠로):
 - auto-amepagescholarshipnotice-0d1tyil · 2-첨부2-1._양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf — 지금 찾은 칸 0 · sha 756e79424f0d
 - auto-amepagescholarshipnotice-0ywblu5 · 1-_붙임2_27년도_제출서류양식.pdf — 지금 찾은 칸 0 · sha 1525dbeaaf8a
-- auto-tegory1moddocumentuid431 · 1-3-1.-2027학년도-1학기-장학선정신청서.pdf — 지금 찾은 칸 0 · sha 247a3b07d4ef
 - auto-archgbn0searchordersort0-0ty595g · 1-_서식_공로장학금_신청서_및_추천서_등.pdf — 지금 찾은 칸 0 · sha bb9fdbc23898
+- auto-15nttno171952searchctgry · 1-2027-1학기_교내_복지_특별_법정_장학금_신청서_서식.pdf — 지금 찾은 칸 0 · sha 9d3d40e54812
 - auto-amepagescholarshipnotice-0d1tyil · 1-_양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf — 지금 찾은 칸 14 · sha e0cc15da855f
 - auto-skor478127125artclviewdo · 1-장학금_신청서_장사관_릴레이쉽_.pdf — 지금 찾은 칸 10 · sha 05072dc96760
 - auto-3bnum57138cate0qidx57138 · 1-서식1._국가근로장학생_지원서_학생_.pdf — 지금 찾은 칸 6 · sha 1c7d53936035
