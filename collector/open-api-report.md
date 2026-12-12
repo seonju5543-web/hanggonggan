@@ -1,16 +1,15 @@
-## 🛰 공공 API 로봇 리포트 (2026-12-11)
+## 🛰 공공 API 로봇 리포트 (2026-12-12)
 
-- ✅ **K-Startup 사업공고** — 받은 행 97 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 79 · 상한 15건 초과 3
+- ✅ **K-Startup 사업공고** — 받은 행 89 · 실은 글 **15** · 버림: 공모전·대외활동 아님(지원사업 등) 72 · 상한 15건 초과 2
   - 자격 줄 있는 글 15/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `aply_excl_trgt_ctnt, aply_mthd_eml_rcpt_istc, aply_mthd_etc_istc, aply_mthd_fax_rcpt_istc, aply_mthd_onli_rcpt_istc, aply_mthd_pssr_rcpt_istc, aply_mthd_vst_rcpt_istc, aply_trgt, aply_trgt_ctnt, biz_aply_url, biz_enyy, biz_gdnc_url, biz_pbanc_nm, biz_prch_dprt_nm, biz_trgt_age, detl_pg_url, eval_method, intg_pbanc_biz_nm, intg_pbanc_yn, pbanc_ctnt, pbanc_ntrp_nm, pbanc_rcpt_bgng_dt, pbanc_rcpt_end_dt, pbanc_sn, prch_cnpl_no, prfn_matr, rcrt_prgs_yn, sprv_inst, support_ctnt, supt_biz_clsfc, supt_regin`
-  - 대외활동 · [부산대학교병원] 「2026년 의료·헬스케어 스타트업 인큐베이터 사업 」기술닥터 프로그램 모집 공고(재공고) (~2026-12-11) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179918
-  - 대외활동 · 2026년 3차 포텐셜씨드(Potential Seed) 경작형 프로그램 참여기업 모집 공고 (~2026-12-11) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860
   - 대외활동 · 2026년 모두의 창업 재도전 프로그램 2회차 "Startup Re– AI로 다시 만드는 창업 아이디어" 참여자 모집 (~2026-12-13) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179975
+  - 대외활동 · 2026년도 스타트업 및 중소기업 성장전략 세미나 참가기업 모집 (~2026-12-15) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179684
+  - 대외활동 · 2026년 스타트업 전문 분야 컨설팅 WEEK 참여자 모집 (~2026-12-16) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179986
   - 주소 고르기 (번호 칸 `pbanc_sn` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 179918 · [부산대학교병원] 「2026년 의료·헬스케어 스타트업  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179918 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179918(2)
-    - 179860 · 2026년 3차 포텐셜씨드(Potential Seed) → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179860(2)
     - 179975 · 2026년 모두의 창업 재도전 프로그램 2회차 "Sta → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179975 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179975(2)
     - 179684 · 2026년도 스타트업 및 중소기업 성장전략 세미나 참가 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179684 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179684(2)
+    - 179986 · 2026년 스타트업 전문 분야 컨설팅 WEEK 참여자  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179986 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179986(2)
     - 179961 · 2026년 강북창업지원센터 12월 창업상담 프로그램 참 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179961 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179961(2)
     - 179888 · 2026 AI 솔루션 세미나 - AI 트랜스포메이션 전 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179888 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179888(2)
     - 179978 · 2026 '글로컬 미래도시 혁신 프로그램' 스타트업 역 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179978 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179978(2)
@@ -22,20 +21,15 @@
     - 178445 · 2026년 서울 기후테크 기업 및 예비창업자를 위한 멘 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445(2)
     - 177060 · 2026년 노동아카데미(무료교육) 모집 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177060(2)
     - 176978 · 2026년 『창창 창업 멘토단 운영사업』 참여 창업가  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176978(2)
-- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 433 · 상한 15건 초과 49 · 같은 글 3
-  - 자격 줄 있는 글 12/15 · 원문 안내 있는 글 15/15
+    - 176940 · 2026년 소상공인 투자연계 지원사업 립스 프로그램 참 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176940 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176940(2)
+- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 434 · 상한 15건 초과 48 · 같은 글 3
+  - 자격 줄 있는 글 10/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
-  - 코드 칸 값(첫 세 행): gugunCd=3090000|3170000|3940000 · sidoCd=6110000|6110000|6410000
-  - 대외활동 · (대학생 - 오전) 성인 대상 AI 강좌 보조 인력 모집 (~2026-12-11) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3508441
-  - 대외활동 · [초록봉사단] 사랑의 연탄 나눔(고등학생, 대학생, 일반) (~2026-12-11) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3546749
-  - 대외활동 · 12월(오전) 대전수학문화관 대학생 봉사활동 모집 (~2026-12-11) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554749
+  - 코드 칸 값(첫 세 행): gugunCd=3150000|3150000|3150000 · sidoCd=6110000|6110000|6110000
+  - 대외활동 · 서울아산병원 대학생 자원봉사자 모집(오후 : 월~목) (~2026-12-13) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559043
+  - 대외활동 · 서울아산병원 대학생 자원봉사자 모집(금 오후) (~2026-12-13) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049
+  - 대외활동 · 서울아산병원 대학생 자원봉사자 모집(금 오전) (~2026-12-13) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559050
   - 주소 고르기 (번호 칸 `progrmRegistNo` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 3508441 · (대학생 - 오전) 성인 대상 AI 강좌 보조 인력 모 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3508441 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3508441(2)
-    - 3546749 · [초록봉사단] 사랑의 연탄 나눔(고등학생, 대학생, 일 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3546749 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3546749(2)
-    - 3554749 · 12월(오전) 대전수학문화관 대학생 봉사활동 모집 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554749 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554749(2)
-    - 3561177 · (서울거여초) 겨울방학 대학생 멘토링 모집 안내 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561177 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561177(2)
-    - 3561453 · 태조산청소년수련관 '미래놀이터' 프로그램 운영 보조 대 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561453 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561453(2)
-    - 3562231 · 자원봉사센터 업무지원(대학생) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3562231 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3562231(2)
     - 3559043 · 서울아산병원 대학생 자원봉사자 모집(오후 : 월~목) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559043 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559043(2)
     - 3559049 · 서울아산병원 대학생 자원봉사자 모집(금 오후) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559049(2)
     - 3559050 · 서울아산병원 대학생 자원봉사자 모집(금 오전) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559050 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3559050(2)
@@ -45,6 +39,12 @@
     - 3561920 · [청년] 2026 동구자원봉사자대회 행사 지원 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561920 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561920(2)
     - 3552952 · [수원] 칠보청소년청년센터 청소년방과후아카데미 운영 보 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3552952 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3552952(2)
     - 3555744 · 상명대학교박물관 기획전시실 전시지킴이 및 관리보조 오전 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555744 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555744(2)
+    - 3555746 · 상명대학교박물관 기획전시실 전시지킴이 및 관리보조 오후 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555746 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555746(2)
+    - 3557334 · '2026 징글벨 나눔대작전' 활동보조 자원봉사자 모집 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3557334 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3557334(2)
+    - 3557744 · 늘봄페스티벌 행사 운영 및 체험활동 지원(대학생만 가능 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3557744 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3557744(2)
+    - 3522215 · 성인, 대학생)초등학생 아동 학습지도 및 프로그램 보조 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522215 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522215(2)
+    - 3537550 · 서울 R&T 지역아동센터 대학생 멘토 모집 (중등 기초 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3537550 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3537550(2)
+    - 3539913 · (당감동)[초록봉사단] 사랑의 연탄 나눔(고등학생, 대 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3539913 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3539913(2)
 - ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **3** · 버림: 공모전·대외활동 아님(소식 글 등) 26 · 원문 주소 없음 1
   - 자격 줄 있는 글 0/3 · 원문 안내 있는 글 0/3
   - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
@@ -79,6 +79,6 @@
     - 20261101005400214673 · 글로벌 AI로봇 해커톤 개최 지원 → https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do · 살핀 칸: aplyUrlAddr=https://www.daegu.go.kr/YouthPolicy/index.do(0) · refUrlAddr1=https://www.kaae.kr/(0) · refUrlAddr2=https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do(1)
     - 20261031005400214665 · 경기북부 청년 서포터즈 운영 → https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81 · 살핀 칸: refUrlAddr1=https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81(2)
 
-data/activities.json — API 글 48 → **48건** (전체 222건)
+data/activities.json — API 글 48 → **48건** (전체 221건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10
