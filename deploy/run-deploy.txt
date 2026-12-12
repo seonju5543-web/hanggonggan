@@ -14,5 +14,5 @@
 # 배포되는 경로: 작업 브랜치 → 기본 브랜치(claude/nice-heisenberg-WESq5) → main → 앱
 # 데이터 관문(node verify/audit-data.js)을 통과하지 못하면 배포하지 않고 🚨 이슈를 남긴다.
 
-branch: david/zen-shannon-90r40c
-메모: 2026-12-09 정기 세션 — 재단 원문 1건 연결(소망교회 소망장학생) · 나머지 17건은 못 찾음
+branch: david/zen-shannon-lusaqv
+메모: 2026-12-12 정기 세션 — 재단 원문 2건 연결(신한장학재단·아인슈타인클래스) · 후보 2건 로봇에 넘김

@@ -4,7 +4,7 @@
  "items": [
   {
    "title": "[학부] 2026학년도 겨울 계절학기 추가수강신청 안내(12/17(목) 13시~17시)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368501&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368501&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-12-11",
    "kind": "학사",
    "school": "이화여자대학교",
@@ -15,7 +15,7 @@
   },
   {
    "title": "2027학년도 1학기 강사 채용 공고",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368480&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368480&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-12-11",
    "kind": "채용",
    "school": "이화여자대학교",
@@ -26,7 +26,7 @@
   },
   {
    "title": "2027학년도 1학기 비전임교원(겸임,초빙,객원교수) 채용 공고",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368479&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368479&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-12-11",
    "kind": "채용",
    "school": "이화여자대학교",
@@ -37,16 +37,17 @@
   },
   {
    "title": "[총무팀] 2027학년도 편입학 필답고사 시행일 교내 차량 전면 통제 안내 (12/13(일))",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368361&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368361&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-12-04",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-12"
+   "foundAt": "2026-12-12",
+   "desc": "2027학년도 편입학전형 필답고사 시행에 따라 수험생 및 학부모 등 대규모 인원의 교내 방문이 예정되어 있습니다."
   },
   {
    "title": "[학부] 2026학년도 제2학기 학부 수강소감(강의평가) 설문 실시 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368311&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368311&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-12-02",
    "kind": "학사",
    "school": "이화여자대학교",
@@ -56,7 +57,7 @@
   },
   {
    "title": "[인권센터] ☕ 인권 및 폭력예방교육 이수하고 커피 받자! (투썸 아메리카노 800명 증정)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368284&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368284&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-12-01",
    "school": "이화여자대학교",
    "campus": "",
@@ -65,7 +66,7 @@
   },
   {
    "title": "[행사] Tech-Biz EWHA 2026 행사 신청 안내(~12/15)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368253&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368253&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-11-30",
    "school": "이화여자대학교",
    "campus": "",
@@ -74,12 +75,33 @@
   },
   {
    "title": "[글로벌소통교육실] 2026 겨울 고급영어글쓰기, 스피킹 마스터 프로그램 신청 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367779&article.offset=0&articleLimit=10&no=362",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367779&article.offset=0&articleLimit=10&no=363",
    "postedAt": "2026-11-04",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
    "foundAt": "2026-12-12"
+  },
+  {
+   "title": "[학부] 2026학년도 겨울 계절학기 수강안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=367643&article.offset=0&articleLimit=10&no=363",
+   "postedAt": "2026-10-27",
+   "kind": "학사",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-12"
+  },
+  {
+   "title": "[안전팀] 국제교육관 남측 도로 차량 통제 안내 (1월11일(월))",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368509&article.offset=0&articleLimit=10&no=362",
+   "postedAt": "2026-12-12",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-12",
+   "thumb": "data/news/img/f7b99915fb856d2a.webp",
+   "desc": "안녕하세요. 안전팀에서 안내드립니다. 국제교육관 및 대학교회, 박물관의 법정 정화조 청소를 위해 아래와 같이 국제교육관 남측 도로를 일시적으로 통제하고자 하오니 협조하여 주시기 바랍니다."
   },
   {
    "title": "☕도서관 공간 선호·만족도 조사: ~12/31(목), 100명에게 커피 증정!",
@@ -133,7 +155,8 @@
    "campus": "",
    "src": "ec6597da",
    "foundAt": "2026-12-12",
-   "desc": "본교 학생들을 대상으로 한국가스공사에서 2027년 상반기 채용설명회를 개최합니다. 관심 있는 분들의 많은 참여 바랍니다."
+   "desc": "본교 학생들을 대상으로 한국가스공사에서 2027년 상반기 채용설명회를 개최합니다. 관심 있는 분들의 많은 참여 바랍니다.",
+   "thumb": "data/news/img/d52d4ad3101f3d03.webp"
   },
   {
    "title": "[학사] 2027학년도 1학기 휴학/복학 안내",
@@ -143,7 +166,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-12"
+   "foundAt": "2026-12-12",
+   "desc": "2027학년도 1학기 학부 및 일반대학원 휴학/복학 안내문 배너가 게시되었사오니, 휴학/복학 시 참고하시기 바랍니다. 페이스북"
   },
   {
    "title": "[집기/일반경쟁]정보인프라팀/서버실 시설 모니터링 시스템(FMS) 소프트웨어 1식 구입",
@@ -152,7 +176,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-12"
+   "foundAt": "2026-12-12",
+   "desc": "나. 참가신청 마감일시 및 장소: 2026년 12월 18일(금) 11:00까지, 이비즈포유(www.ebiz4u.co.kr)"
   },
   {
    "title": "[학부] 2026학년도 겨울 계절학기 추가폐강교과목 안내",
@@ -162,7 +187,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-11"
+   "foundAt": "2026-12-11",
+   "desc": "학수번호 교과목명 화공신소재공학인턴십Ⅰ 경영학인턴십Ⅲ 화공신소재공학인턴십Ⅱ 화공신소재공학인턴십Ⅲ 사이버보안단기인턴십Ⅰ 화공신소재공학고급실험Ⅲ * 2027년 2월 졸업예정자는 반드시 추가폐강교과목을 확인하여 주시고,…"
   },
   {
    "title": "2027학년도 전기 2차 일반대학원 입학전형 원서접수 안내",
@@ -391,27 +417,6 @@
    "campus": "",
    "src": "ec6597da",
    "foundAt": "2026-12-09"
-  },
-  {
-   "title": "[학생서비스센터] 잃어버린 물건을 확인하십시오(2026. 11.30(월) ~2026. 12.04.(금))",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368432&article.offset=0&articleLimit=10&no=333",
-   "postedAt": "2026-12-09",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-09",
-   "desc": "학생서비스센터는 교내의 습득물을 접수하고 주인을 찾아드립니다. • 물품을 습득한 이화인은 학생서비스센터(ECC B303호)로 접수해 주시기 바랍니다."
-  },
-  {
-   "title": "[채용] 이화여자대학교 학교폭력예방연구소 행정원/조교 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368428&article.offset=0&articleLimit=10&no=332",
-   "postedAt": "2026-12-08",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-09",
-   "desc": "이화여자대학교 학교폭력예방연구소에서는 행정원 및 조교를 채용하고자 하오니, 성실한 분들의 많은 지원을 바랍니다."
   }
  ]
 }

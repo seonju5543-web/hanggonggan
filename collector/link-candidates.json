@@ -634,6 +634,28 @@
    ],
    "by": "Claude 정기 세션 (2026-12-08 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2026-12-08"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700039023"
+   },
+   "url": "https://www.wooyang.org/News/?bmode=view&idx=176040434",
+   "note": "우양재단 홈페이지 뉴스 글(네이버 검색 결과 주소 · 겨울장학 검색에서 나옴) — 이 컴퓨터에선 접근 제한이라 제목·회차 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-12 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-12"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700602003"
+   },
+   "url": "https://www.woonhaefoundation.org/kor/information/scholarship_notice.html?bbsData=bm89MTY4MDI=%7C%7C&mode=view",
+   "note": "운해장학재단 장학 공지 글(네이버 검색 결과 주소 · 글 번호가 큰 쪽) — 이 컴퓨터에선 열리지 않아 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-12 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-12"
   }
  ]
 }

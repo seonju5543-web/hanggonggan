@@ -1007,6 +1007,12 @@
    "by": "조세현",
    "action": "edit",
    "detail": "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19 — amount"
+  },
+  {
+   "at": "2026-12-12 13:26 KST",
+   "by": "Claude 정기 세션",
+   "action": "linkFix",
+   "detail": "원문 주소 2건 — 넣음 신규장학생 → https://www.shsf.or.kr/business/view/68 · 넣음 아인슈타인클래스 대학생 멘토 장학금 → https://www.1.or.kr/einsteinclass/mento/"
   }
  ]
 }
