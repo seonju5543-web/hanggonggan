@@ -838,13 +838,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-01",
-  "lastAt": "2026-12-05",
-  "tries": 3,
+  "lastAt": "2026-12-12",
+  "tries": 4,
   "status": "pending",
   "why": "게시판 목록(12줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2026-12-23",
-  "nextAt": "2026-12-12"
+  "nextAt": "2026-12-19"
  },
  "kosaf|2000480007|https://www.rhof.or.kr/sub/sub0401_view.jsp?headerId=B00001100": {
   "ds": "kosaf",
@@ -1229,13 +1229,32 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-11",
-  "lastAt": "2026-12-11",
-  "tries": 1,
+  "lastAt": "2026-12-12",
+  "tries": 2,
   "status": "pending",
   "why": "게시판 목록(4줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2027-01-15",
-  "nextAt": "2026-12-12"
+  "nextAt": "2026-12-15"
+ },
+ "kosaf|2700605001|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
+  "ds": "kosaf",
+  "key": "2700605001",
+  "url": "https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744",
+  "source": "match",
+  "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
+  "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
+  "firstAt": "2026-12-12",
+  "lastAt": "2026-12-12",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(본문이 안 그려짐(109자 — 판정 불가)) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-15",
+  "nextAt": "2026-12-13"
  },
  "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
   "ds": "kosaf",
@@ -1799,13 +1818,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-11-24",
-  "lastAt": "2026-12-05",
-  "tries": 4,
-  "status": "pending",
-  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
+  "lastAt": "2026-12-12",
+  "tries": 5,
+  "status": "rejected",
+  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름 — 5번째라 그만 봅니다",
   "checks": {},
   "round": "2027-01-08",
-  "nextAt": "2026-12-12"
+  "decidedAt": "2026-12-12"
  },
  "kosaf|2704105001|board:http://www.samsungwelfare.org/html/news/notice.asp": {
   "ds": "kosaf",
