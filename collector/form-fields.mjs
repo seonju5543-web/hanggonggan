@@ -27,6 +27,12 @@ export const DPI = 96;                // 쪽 그림 해상도 — A4 가 794×11
 export const MIN_BOX_W = 36;          // 이보다 좁은 빈칸은 글자를 못 얹는다(이미 값이 적힌 칸 등)
 export const MAX_LABEL_CHARS = 12;    // 이름표는 짧다 — 문장은 이름표가 아니다
 export const HEADER_ROW_MIN = 3;      // 사전 이름표가 이만큼 나란하면 표 머리글
+/* 빈칸 찾는 규칙의 판 — 올리면 다음 실행이 이미 만든 파일(sha 같음)도 전부 다시 만든다(운영 원칙 7 소급 · 장부의 rv 와 견준다).
+   2 = 2026-12-12: 찾은 칸을 지우던 버그 수리 — 11-18~12-12 에 만든 0칸 장부를 다시 만든다 */
+export const FIELDS_RULES = 2;
+/* 로봇이 조용히 죽었는가 — 파일이 열 개 넘는데 빈칸을 찾은 파일이 다섯에 하나도 안 되면 규칙이 아니라 로봇(또는 도구)이 고장난 것이다(고친 뒤 실측 51개 중 45개).
+   본편이 장부·리포트를 다 쓴 뒤 실패로 끝내 경보를 연다(deep-fetch.yml 의 경보 짝) */
+export const looksDead = (files, withFields) => files >= 10 && withFields * 5 < files;
 
 /* 이름표 사전 — 앞에서부터 처음 맞는 것. key 는 app.js 프로필 칸 이름(collectProfile) · null 은 프로필에 없는 칸(학생이 적는다). */
 export const LABELS = [
@@ -230,14 +236,15 @@ export function runFormFields({ root, today, dry = false, force = false, log = c
       keep.add(rel);
       const h = sha(pdfPath);
       const prev = fj.files[rel];
-      if (!force && prev && prev.sha === h && prev.pages && prev.pages.every((p) => fs.existsSync(path.join(dir, prev.dir || '', p.img)))) { stats.same++; stats.fields += prev.fields.length; stats.keyed += prev.fields.filter((x) => x.key).length; stats.perFile.push({ id, rel, sha: h, n: prev.fields.length }); if (!prev.fields.length) stats.noField.push(`${id} · ${rel}`); continue; }   // 그대로 둔 파일도 센다(2026-11-18 · 리포트가 0칸 파일을 3개로 적었는데 실제 7개)
+      if (!force && prev && prev.sha === h && prev.rv === FIELDS_RULES && prev.pages && prev.pages.every((p) => fs.existsSync(path.join(dir, prev.dir || '', p.img)))) { stats.same++; stats.fields += prev.fields.length; stats.keyed += prev.fields.filter((x) => x.key).length; stats.perFile.push({ id, rel, sha: h, n: prev.fields.length }); if (!prev.fields.length) stats.noField.push(`${id} · ${rel}`); continue; }   // 그대로 둔 파일도 센다(2026-11-18 · 리포트가 0칸 파일을 3개로 적었는데 실제 7개)
       if (dry) { log(`· ${id} · ${rel} — 만들 것`); continue; }
       const xml = sh('pdftotext', ['-bbox-layout', pdfPath, '-']);
       if (xml.status !== 0) { stats.failed.push({ id, name: rel, why: `pdftotext 실패: ${String(xml.stderr || '').slice(0, 100)}` }); continue; }
       const pages = parseBbox(xml.stdout || '');
       const pagesDir = `${rel.replace(/\.pdf$/i, '')}-pages`;
       const rp = renderPages(pdfPath, path.join(dir, pagesDir));
-      if (!rp.ok) { stats.failed.push({ id, name: rel, why: rp.why }); continue; }
+      /* 쪽 그림이 0장이면(파이썬이 넘어짐) 실패로 세고 옛 장부를 둔다 — 그대로 적으면 그림 없는 장부가 굳어 단추가 영영 안 뜬다(리뷰 2026-12-12) */
+      if (!rp.ok || !rp.pages.length) { stats.failed.push({ id, name: rel, why: rp.why || '쪽 그림 0장(그림 만드는 파이썬이 넘어졌다)' }); continue; }
       if (!rp.webp) stats.png++;
       if (pages.length > MAX_PAGES) stats.capped.push(`${id} · ${rel} (${pages.length}쪽 → ${MAX_PAGES})`);
       const fields = []; let headerRows = 0;
@@ -248,7 +255,7 @@ export function runFormFields({ root, today, dry = false, force = false, log = c
       const fixed = applyFieldFix(fields, fixDoc && fixDoc.files && fixDoc.files[rel], pages.slice(0, MAX_PAGES).map((pg, i) => ({ n: i + 1, w: pg.w, h: pg.h })));
       fields.length = 0; fields.push(...fixed);
       fj.files[rel] = {
-        sha: h, dir: pagesDir, at: today,
+        sha: h, rv: FIELDS_RULES, dir: pagesDir, at: today,
         pages: rp.pages.map((p) => ({ n: p.n, w: r1((pages[p.n - 1] || {}).w || 0), h: r1((pages[p.n - 1] || {}).h || 0), img: p.img, iw: p.iw, ih: p.ih, rules: p.rules ? { h: p.rules.h.length, v: p.rules.v.length } : undefined })),
         fields: fields.map(({ text, ...rest }) => rest),
       };
@@ -277,6 +284,9 @@ export function runFormFields({ root, today, dry = false, force = false, log = c
   let grades = {};
   try { grades = JSON.parse(fs.readFileSync(path.join(root, 'collector', 'form-fields-grades.json'), 'utf8')) || {}; } catch { /* 없음 */ }
   L.push(''); L.push(...gradeReport(grades, stats.perFile));
+  const withFields = stats.perFile.filter((f) => f.n > 0).length;   // 실패한 파일·미리보기의 「만들 것」은 찾은 것으로 세지 않는다(리뷰)
+  stats.dead = !dry && looksDead(stats.files, withFields);
+  if (stats.dead) L.splice(2, 0, `🚨 **빈칸을 찾은 파일이 ${withFields}/${stats.files}개뿐입니다 — 로봇이나 도구(pdftotext)가 고장났을 수 있습니다.** 「양식 채우기」가 거의 안 뜹니다.`, '');
   if (!dry) fs.writeFileSync(reportPath, L.join('\n') + '\n');
   log(L.join('\n'));
   return stats;
@@ -291,7 +301,9 @@ export const FIX_KEYS = new Set([...LABELS.map((L) => L.key).filter(Boolean)]);
 export const sameBox = (a, b) => !!a && !!b && a.page === b.page && Math.abs(a.x - b.x) <= 3 && Math.abs(a.y - b.y) <= 3 && Math.abs(a.w - b.w) <= 4 && Math.abs(a.h - b.h) <= 4;
 /* 🔴 뺄 칸은 **자리(쪽+상자)** 로 적는다 — 로봇 칸 번호(p1-3)는 찾는 규칙이 바뀌면 다른 칸을 가리킨다(리뷰 2026-11-18) · 사람이 더한 칸도 같은 자리로 뺀다 · 같은 칸을 두 번 더해도 하나 */
 export function applyFieldFix(fields, fix, pages) {
-  if (!fix) return fields;
+  /* 🔴 늘 **새 배열**을 돌려준다 (2026-12-12) — 장부가 없을 때 받은 배열을 그대로 돌려줬더니, 본편이 `fields.length = 0; fields.push(...fixed)` 로
+     원본을 비우는 순간 돌려받은 것도 함께 비었다. 11-18 부터 새로 만든 신청서 47개가 전부 빈칸 0 이 되어 「양식 채우기」가 안 떴다(리포트는 「실패 0」) */
+  if (!fix) return [...(fields || [])];
   const gone = (fix.remove || []).filter((r) => r && typeof r === 'object');
   const out = (fields || []).filter((f) => f.by !== 'admin' && !gone.some((g) => sameBox(g, f)));
   const kept = [];
@@ -334,5 +346,6 @@ export function gradeReport(grades, perFile) {
 if (!process.env.FORM_FIELDS_AS_LIB) {
   const root = process.env.FORM_FIELDS_ROOT || path.resolve(fileURLToPath(new URL('..', import.meta.url)));
   const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);   // KST
-  runFormFields({ root, today, dry: process.argv.includes('--dry'), force: process.argv.includes('--force') });
+  const st = runFormFields({ root, today, dry: process.argv.includes('--dry'), force: process.argv.includes('--force') });
+  if (st.dead) { console.error('::error::빈칸을 찾은 파일이 거의 없습니다 — 장부·리포트는 썼고, 경보를 열려고 실패로 끝냅니다'); process.exitCode = 1; }
 }

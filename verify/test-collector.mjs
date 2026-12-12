@@ -1927,6 +1927,42 @@ console.log('\n■ 신청서 쪽 그림 · 빈칸 자리 — 이름표 옆·표 
       eq('  고아 청소는 fields.json · fields-fix.json · 「<이름>-pages」 를 둔다(form-pages · form-pdf)',
         [/concat\(\['fields\.json', 'fields-fix\.json'\]\)/.test(fpg), /-pages`\]/.test(fpg), /concat\(\['fields\.json', 'fields-fix\.json'\]\)/.test(fpd), /-pages`\]/.test(fpd)], [true, true, true, true]);
     } else eq('  사람이 지정한 칸 함수(applyFieldFix)가 있다', false, true);
+    /* 🔴 2026-12-12 — 본편을 **진짜로** 돌린다(가짜 pdftotext·pdftoppm·python3). 11-18 에 들어온 「사람 장부 얹기」가 장부 없는 파일의 찾은 칸을 전부 지웠는데
+       (같은 배열을 돌려받아 비움) 순수 함수만 재던 관문은 3주 반 동안 조용했다 — 새 신청서 47개가 빈칸 0, 「양식 채우기」 단추 없음 */
+    if (FF.runFormFields) {
+      const rootFx = fs.mkdtempSync(path.join(os.tmpdir(), 'ff-gate-')); const bin = path.join(rootFx, 'bin');
+      fs.mkdirSync(bin); fs.mkdirSync(path.join(rootFx, 'data/forms-pdf/x'), { recursive: true }); fs.mkdirSync(path.join(rootFx, 'collector'), { recursive: true });
+      fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/index.json'), JSON.stringify({ items: { x: [{ file: 'x/1-a.pdf' }] } }));
+      fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/x/1-a.pdf'), '%PDF-표본');
+      const sh2 = (name, body) => fs.writeFileSync(path.join(bin, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+      sh2('pdftotext', `cat <<'XML'\n<page width="595.2" height="841.8"><line xMin="80" yMin="100" xMax="110" yMax="112"><word xMin="80" yMin="100" xMax="110" yMax="112">성명</word></line></page>\nXML`);
+      sh2('pdftoppm', 'for last; do :; done; printf x > "$last-1.png"');
+      sh2('python3', 'echo nopil');
+      const oldPath = process.env.PATH; process.env.PATH = `${bin}${path.delimiter}${oldPath}`;
+      try {
+        const fjOf = () => JSON.parse(readText(path.join(rootFx, 'data/forms-pdf/x/fields.json'))).files['1-a.pdf'];
+        const st1 = FF.runFormFields({ root: rootFx, today: '2026-12-12', log: () => {} }); const e1 = fjOf();
+        eq('🔴 본편 — 사람 장부가 없는 파일도 찾은 칸이 장부에 남는다(전엔 0칸) · 규칙 판을 적는다', [st1.done, e1.fields.map((f) => f.label), e1.rv === FF.FIELDS_RULES], [1, ['이름'], true]);
+        const st2 = FF.runFormFields({ root: rootFx, today: '2026-12-13', log: () => {} });
+        eq('  같은 파일·같은 규칙 판이면 다시 만들지 않는다', [st2.done, st2.same], [0, 1]);
+        const j = JSON.parse(readText(path.join(rootFx, 'data/forms-pdf/x/fields.json'))); delete j.files['1-a.pdf'].rv; j.files['1-a.pdf'].fields = [];
+        fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/x/fields.json'), JSON.stringify(j));
+        const st3 = FF.runFormFields({ root: rootFx, today: '2026-12-14', log: () => {} });
+        eq('  옛 규칙 판으로 만든 0칸 장부는 다시 만든다(소급)', [st3.done, fjOf().fields.length], [1, 1]);
+        eq('  조용히 죽은 꼴(파일 열 개 넘는데 빈칸 찾은 파일이 다섯에 하나 미만)만 경보 — 실측 51개 중 4개 · 고친 뒤 45개 · 파일이 적을 땐 안 운다',
+          [FF.looksDead(51, 4), FF.looksDead(51, 45), FF.looksDead(9, 0), FF.looksDead(10, 2)], [true, false, false, false]);
+        /* 리뷰 2026-12-12 — 도구가 고장난 밤: 파일 열둘에 pdftotext 가 넘어지면 경보(dead) · 그림 만드는 파이썬이 넘어지면 실패로 세고 옛 장부(그림·칸)를 그대로 둔다 */
+        const many = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`m${i}`, [{ file: `m${i}/1-a.pdf` }]]));
+        for (const id of Object.keys(many)) { fs.mkdirSync(path.join(rootFx, 'data/forms-pdf', id), { recursive: true }); fs.writeFileSync(path.join(rootFx, 'data/forms-pdf', id, '1-a.pdf'), '%PDF-표본'); }
+        fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/index.json'), JSON.stringify({ items: { x: [{ file: 'x/1-a.pdf' }], ...many } }));
+        sh2('python3', 'exit 1');
+        const stPy = FF.runFormFields({ root: rootFx, today: '2026-12-15', force: true, log: () => {} });
+        eq('  그림 만드는 파이썬이 넘어지면 실패로 세고 옛 장부는 그대로(그림 0장 장부를 굳히지 않는다)', [stPy.done, stPy.failed.length, fjOf().pages.length, fjOf().fields.length], [0, 13, 1, 1]);
+        sh2('pdftotext', 'exit 1');
+        const stTxt = FF.runFormFields({ root: rootFx, today: '2026-12-16', force: true, log: () => {} });
+        eq('  pdftotext 가 넘어진 밤은 경보를 연다(실패한 파일을 찾은 것으로 세지 않는다) · 미리보기(--dry)는 안 운다', [stTxt.dead, FF.runFormFields({ root: rootFx, today: '2026-12-16', force: true, dry: true, log: () => {} }).dead], [true, false]);
+      } finally { process.env.PATH = oldPath; fs.rmSync(rootFx, { recursive: true, force: true }); }
+    } else eq('  본편 함수(runFormFields)가 있다', false, true);
     /* 2026-11-18 (인계 1 f) — 둘째·셋째 가족 줄 · 밑줄 빈칸 · 날짜 칸 */
     {
       const fam = FF.parseBbox(`<page width="595.2" height="841.8">
