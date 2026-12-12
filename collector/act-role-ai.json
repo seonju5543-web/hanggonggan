@@ -1357,7 +1357,46 @@
      "why": "A1과 같은 내용의 보도자료 한글 파일로 읽는 글입니다."
     }
    ]
+  },
+  "act-0vx5olc": {
+   "at": "2026-12-12",
+   "docs": [
+    {
+     "file": "text-77a02d0b10239ecf",
+     "attach": null,
+     "hash": "77a02d0b10239ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "자원봉사자 모집개요·근무조건·지원 혜택·신청방법을 담은 모집 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-1og31l9": {
+   "at": "2026-12-12",
+   "docs": [
+    {
+     "file": "text-77a02d0b10239ecf",
+     "attach": null,
+     "hash": "77a02d0b10239ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "자원봉사자 모집 분야·근무 조건·혜택·신청 방법을 담은 모집 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-0wpyw5e": {
+   "at": "2026-12-12",
+   "docs": [
+    {
+     "file": "text-e2a810613f55aec3",
+     "attach": null,
+     "hash": "e2a810613f55aec3",
+     "role": "content",
+     "formStart": "",
+     "why": "대회 자원봉사자 모집 개요·근무조건·혜택·신청방법을 담은 포스터 그림입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-11"
+ "updatedAt": "2026-12-12"
 }

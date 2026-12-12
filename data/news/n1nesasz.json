@@ -1,7 +1,38 @@
 {
  "school": "부경대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "[4단계BK21대학원혁신지원사업] 2026 대학원생 테크니컬 라이팅 교육 프로그램 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727283",
+   "postedAt": "2026-12-11",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-11",
+   "desc": "대학원연구처에서는 대학원생의 글쓰기 역량 강화를 위해 「2026 대학원생 테크니컬 라이팅 교육 프로그램」을 운영합니다. 관심 있는 대학원생 여러분의 많은 참여 바랍니다."
+  },
+  {
+   "title": "[4단계BK21대학원혁신지원사업] 2026 대학원생 AI·데이터 교육 프로그램 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727282",
+   "postedAt": "2026-12-11",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/7937f5a0a6ab3dca.webp",
+   "desc": "대학원연구처에서는 대학원생의 연구 및 실무 역량 강화를 위해 「2026 대학원생 AI·데이터 교육 프로그램」을 운영합니다. 관심 있는 대학원생 여러분의 많은 참여 바랍니다."
+  },
+  {
+   "title": "▶(추가모집)<2026 창의융합설계교육 “Design Thinking”> 모집안내 (~12/16(수) 15시까지)◀",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727279",
+   "postedAt": "2026-12-11",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-11",
+   "desc": "막막한 캡스톤디자인 , 어디서부터 시작해야 할지 고민이신가요 Design Thinking 으로 문제를 정의하는 단계부터 시제품을 만드는 단계까지 한 번에 경험해 보세요 ! 기업이 인재에게 공통으로 요구하는 핵심…"
+  },
   {
    "title": "국립부경대, 개교이래 첫 서울 입학설명회 14일 개최",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727271",
@@ -400,40 +431,6 @@
    "foundAt": "2026-11-26",
    "thumb": "data/news/img/4fb31d8b2bedc69b.webp",
    "desc": "부경언론사 안녕하십니까 , 부경대신문입니다 . 제 30 회 부경문학상 응모작 접수 현황은 아래와 같습니다 . 단편소설 : 6 편 약 3 주간의 심사기간을 거쳐 응모작 중 당선작과 가작을 발표합니다 . 시상식과…"
-  },
-  {
-   "title": "★글로벌커넥트카페(GCC) 만족도조사 실시 및 학사일정 보강기간(12.8/12.9) 운영 스케쥴 변동사항 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727135",
-   "postedAt": "2026-11-26",
-   "kind": "학사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/b9f731e5346d172a.webp",
-   "desc": "★글로벌커넥트카페(GCC) 만족도조사 실시 안내★ 1. 운영기간: 2026. 9. 1.(화) ~ 12. 11. (금) 15주"
-  },
-  {
-   "title": "[학부대학] 2026학년도 자유전공학부 성과공유회 개최 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727129",
-   "postedAt": "2026-11-26",
-   "kind": "행사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/9dbf9e543bcbb9c7.webp",
-   "desc": "「2026학년도 자유전공학부 성과공유회」가 아래와 같이 개최될 예정이오니, 많은 참여 바랍니다."
-  },
-  {
-   "title": "12월 심리검사일정안내(26년, 학생상담센터)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727116",
-   "postedAt": "2026-11-25",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/d3476c6c6f40f39b.webp"
   }
  ]
 }

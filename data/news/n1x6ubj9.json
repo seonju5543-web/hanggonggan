@@ -1,7 +1,62 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "[2027년 2월 졸업예정자 대상] 3품 추가 제출 기간 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142795&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-11",
+   "kind": "학사",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-11",
+   "desc": "2026학년도 2학기 3품 제출기한은 2026. 12. 30.(수) 입니다. 다만, 2027년 2월 졸업예정자를 대상으로 3품 추가 제출기간을 운영하고자 하여 아래와 같이 관련 안내 드리오니 참고 부탁드립니다."
+  },
+  {
+   "title": "[로스쿨준비반] 2027학년도 로스쿨준비반 실원 모집 (~12/27, 일)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142783&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-11",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/38e3dcf0d3a00660.webp",
+   "desc": "로스쿨 진학을 희망하는 본교생을 지원하기 위하여 다음과 같이 로스쿨(법학전문대학원) 준비반 실원을 모집하오니 관심이 있는 본교 학생들의 많은 참여를 바랍니다."
+  },
+  {
+   "title": "[AI부트캠프] 메타넷그룹 채용연계형 교육 프로그램 교육생 모집(~26.12.21. 제출 마감)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142792&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-11",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/09b6cd8d1401867d.webp",
+   "desc": "본 프로그램은 메타넷과 KOSA가 함께하는 AI 서비스 인프라·플랫폼 엔지니어 양성과정으로, 실무 중심의 프로젝트 교육을 통해 IT 인프라 및 AI 플랫폼 분야의 전문 역량을 키울 수 있는 교육과정입니다."
+  },
+  {
+   "title": "대학원혁신센터 촉탁직원(연구원) 채용 공고",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142789&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-11",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-11",
+   "desc": "우리대학 대학원혁신센터에서 BK대학원혁신지원사업을 담당할 촉탁직원을 아래와 같이 채용합니다."
+  },
+  {
+   "title": "취약한 패스워드 차단 안내 [2026.12.21(월)~]",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142786&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-11",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-11",
+   "desc": "보안담당자 최근 학내 웹 서비스를 대상으로 약한 패스워드를 노린 계정 도용 시도가 계속 증가하고 있어, 교내 정보자산을 보호하기 위해, 최소한의 조건을 충족하지 못하는 취약한 패스워드의 이용은 차단할 예정입니다."
+  },
   {
    "title": "[산학사업팀] 2026년 G-BRIDGE 사업 전주기 기술이전 사업화 지원 과제 추가 모집",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142768&article.offset=0&articleLimit=10",
@@ -379,62 +434,6 @@
    "foundAt": "2026-12-01",
    "thumb": "data/news/img/dad2739ae65bee8c.webp",
    "desc": "안녕하세요. 학생성공센터에서 Mental Care 프로그램을 개최합니다. 자연과학캠퍼스에서 진행되오니 많은 참여 부탁드립니다."
-  },
-  {
-   "title": "[채용/모집] [기간 연장] [바이오특성화사업단] 산학교수 채용(~ 26.12.4)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142237&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-30",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-01",
-   "desc": "산학교수 채용 안내 성균관대학교 바이오특성화사업단(단장: 생명과학과 이상호 교수)은 정부의 바이오 분야 특성화대학재정지원사업의 지원으로 바이오융합연계전공을 개설하여 바이오로직스(단백질의약품)의 생산 및 제조 분야에…"
-  },
-  {
-   "title": "2027-1학기 인공지능학과 학부대학원연계과정 대상 진학설명회 개최 안내(12/2 수, 17:00 온라인 Zoom)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142462&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-30",
-   "kind": "행사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-30",
-   "thumb": "data/news/img/c9c6705a84256051.webp"
-  },
-  {
-   "title": "[선착순] 온라인 실험 모집 (보상 5,000원) | 생성형 AI와 상호작용 연구",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142461&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-30",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-30",
-   "thumb": "data/news/img/3c3afb1d70e8b384.webp",
-   "desc": "안녕하세요, 생성형 AI와의 상호작용 과정에서 나타나는 사용자 경험과 공동 의사결정 과정을 알아보기 위한 온라인 실험 참가자를 모집합니다."
-  },
-  {
-   "title": "2026학년도 국제동계학기(WISE) 기숙사 조교(HA) 추가 모집 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142441&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-27",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-27",
-   "desc": "1. 모집 분야 및 상세 업무 ※ 세부 업무 및 일정은 추후 변경될 수 있습니다. HA (Housing Assistant) 추가 모집"
-  },
-  {
-   "title": "테러가 발생했을 때, 현장에 가장 먼저 도착한 대응 인력은 어떻게 움직여야 할까? (제40차 글로벌 플랫폼 거버넌스 포럼)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142438&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-27",
-   "kind": "행사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/e6e002da5623abce.webp",
-   "desc": "제40차 글로벌 플랫폼 거버넌스 포럼에 초대합니다! 미국 텍사스대학교 댈러스의 Jennifer S. Holmes 교수 (UT Dallas 경제·정치·정책과학대학 학장)와 함께 테러 현장 초기 대응의 우수 사례를…"
   }
  ]
 }

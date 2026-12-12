@@ -1,7 +1,43 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "공통 [추천채용] [라라스윗] 콘텐츠 마케팅 체험형 인턴 추천채용",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323799",
+   "postedAt": "2026-12-11",
+   "postId": "323799",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-11",
+   "desc": "라라스윗 에서 콘텐츠 마케팅 부문 체험형 인턴 을 채용 할 예정이며 , 본교로 추천의뢰가 들어왔습니다 . 이에 관심 있는 학우들은 아래의 내용을 참조하시어 지원해 주시기 바랍니다 ."
+  },
+  {
+   "title": "공통 [에스디바이오센서(주)] 하드웨어(H/W), 펌웨어(F/W) 개발 담당 인턴사원 추천채용",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323789",
+   "postedAt": "2026-12-11",
+   "postId": "323789",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-11",
+   "desc": "1. 제출방법 ① 채용사이트를 통해 입사지원서 제출 ▶ https://sdbiosensor.recruiter.co.kr/career/employment ② 추천채용 서류 미래인재센터 이메일 제출 ▶…"
+  },
+  {
+   "title": "국제 [대원강업] 신입사원(연구개발, 생산/품질, 경영지원 직무) 추천채용",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323788",
+   "postedAt": "2026-12-11",
+   "postId": "323788",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-11",
+   "desc": "1. 제출방법 ① 채용사이트를 통해 입사지원서 제출 ▶ https://recruit.ehyundai.com/recruit-info/announcement/view.nhd?hireId=2026700&reg;CoCd=H…"
+  },
   {
    "title": "국제 [(주)파인글로벌그룹] BIM 기반 3D 모델링/건축적산 직무 인재 추천채용",
    "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323784",
@@ -339,41 +375,6 @@
    "foundAt": "2026-11-11",
    "thumb": "data/news/img/4905eb089bb97200.webp",
    "desc": "( 서울 ) 심리상담센터에서 2026-11 월 월별 심리검사로 ‘GOLDEN 골든성격유형검사 ’ 를 새롭게 선보입니다 . 골든성격유형검사는 MBTI 와 같이 개인의 성격 선호를 유형으로 이해하면서도 , 각 성격…"
-  },
-  {
-   "title": "공통 [교육혁신사업단] 2026년 제3회 융합과 혁신: 학부 연구생 학술제 개최 안내",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323544",
-   "postedAt": "2026-11-10",
-   "postId": "323544",
-   "kind": "행사",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/f10274f8a8f14899.webp",
-   "desc": "교육혁신사업단에서는 학부 연구생들의 연구 결과물을 발표하고 공유하는 경험의 기회의 장을 마련하기 위해 '2026 년 제 3 회 융합과 혁신 : 학부 연구생 학술제 ' 를 아래와 같이 개최하오니 , 구성원들의 많은…"
-  },
-  {
-   "title": "공통 [추천채용] [이삼오구] 커머스 마케터 전환형 인턴 추천채용",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323542",
-   "postedAt": "2026-11-10",
-   "postId": "323542",
-   "kind": "채용",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-10"
-  },
-  {
-   "title": "공통 [단국대학교부속 소프트웨어고등학교] 2026학년도 교육 봉사 학생 모집 공고",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323540",
-   "postedAt": "2026-11-10",
-   "postId": "323540",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-10",
-   "desc": "단국대학교부속 소프트웨어고등학교 교육 봉사 학생 모집 공고(겨울방학) 1. 봉사 내용 : 고등학교 1 ‧ 2 학년 학습 멘토링"
   }
  ]
 }

@@ -1,7 +1,70 @@
 {
  "school": "가천대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "교내 시험 응시 및 평가 관련 (AI 등)부정행위 방지 유의사항 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/127731/artclView.do",
+   "postedAt": "2026-12-03",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-11",
+   "desc": "최근 교내·외 시험에 있어 부정행위 사례가 증가하고 있음에 따라 교내 시험의 응시 및 평가 관련 부정행위 방지 유의사항을 안내드리오니 학생 여러분은 반드시 참고하시기 바랍니다."
+  },
+  {
+   "title": "2027-1학기 복학 및 휴학연장 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/127690/artclView.do",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-11"
+  },
+  {
+   "title": "2027-1학기 복학통지서 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/127687/artclView.do",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-11",
+   "desc": "2027학년도 1학기 복학(예정)대상자에 대하여 복학통지서를 아래와 같이 안내합니다."
+  },
+  {
+   "title": "2026학년도 동계 계절학기 2차 폐강 교과목 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/127897/artclView.do",
+   "postedAt": "2026-12-08",
+   "kind": "학사",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-11",
+   "desc": "★ 글로벌캠퍼스, 메디컬캠퍼스 ★ 2026학년도 동계 계절학기 등록금 납부기간이후 등록 인원 미만으로 인하여 최종 폐강된 교과목의 수강 등록 대상자에 한하여 수강 정정 및 등록금 환불을 시행합니다."
+  },
+  {
+   "title": "2027-1학기 재입학 신청 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/127769/artclView.do",
+   "postedAt": "2026-12-04",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-11",
+   "desc": "주요내용 및 일정 신청기간 신청대상 · 제적자(자퇴자 포함)로 제적일로부터 1년(제적학기 포함 2개 학기) 이상 경과된 자"
+  },
+  {
+   "title": "2026학년도 2학기 성적공시 및 정정 기간 안내(15주 수업)",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/127680/artclView.do",
+   "postedAt": "2026-12-03",
+   "kind": "학사",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-11",
+   "desc": "1. 수업만족도 조사 참여 - 수업만족도 조사기간 : ~ 2026.12.29.(화)"
+  },
   {
    "title": "2026학년도 동계 계절학기 등록금 납부 및 환불 안내",
    "url": "https://www.gachon.ac.kr/bbs/kor/475/127381/artclView.do",

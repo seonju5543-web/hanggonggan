@@ -1,7 +1,18 @@
 {
  "school": "숭실대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "교원채용 2027학년도 1학기 숭실대학교 강사 및 겸임교수 채용 공고",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027%ED%95%99%EB%85%84%EB%8F%84-1%ED%95%99%EA%B8%B0-%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EA%B0%95%EC%82%AC-%EB%B0%8F-%EA%B2%B8%EC%9E%84%EA%B5%90%EC%88%98-%EC%B1%84%EC%9A%A9-%EA%B3%B5&keyword",
+   "postedAt": "2026-12-11",
+   "kind": "채용",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-11",
+   "desc": "1. 채용분야 가. 채용분야: 세부 채용 분야 및 인원은 붙임의 「모집단위 리스트」 참조"
+  },
   {
    "title": "채용 2027-1 학사팀 교육연구조교 모집 안내",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1-%ED%95%99%EC%82%AC%ED%8C%80-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B4&keyword",
@@ -425,17 +436,6 @@
    "src": "3b348584",
    "foundAt": "2026-11-23",
    "desc": "본교 한국기독교박물관 학예팀에서 아래와 같이 휴직 대체 계약직 직원을 모집합니다. 모집 관련 자세한 사항은 아래의 모집공고를 참고하여 주시기 바랍니다."
-  },
-  {
-   "title": "채용 숭실대학교 교육대학원 교학팀 계약직 직원 모집",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90-%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EC%9B%90-%EA%B5%90%ED%95%99%ED%8C%80-%EA%B3%84%EC%95%BD%EC%A7%81-%EC%A7%81%EC%9B%90-%EB%AA%A8%EC%A7%91-2&keyword",
-   "postedAt": "2026-11-23",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-23",
-   "desc": "모집 관련 자세한 사항은 아래의 모집공고를 참고하여 주시기 바랍니다. 1. 모집 관련 사항"
   }
  ]
 }

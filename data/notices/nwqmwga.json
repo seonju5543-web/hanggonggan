@@ -1,7 +1,21 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "[장학안내] 2026학년도 미래성장 장학 1단계 합격자 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71292&cate=8",
+   "attachments": [
+    {
+     "name": "교육기본시설/부속시설",
+     "url": "https://www.jnu.ac.kr/MainIntro/Institution/AttachedFac"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-11"
+  },
   {
    "title": "[장학안내] [(재)협성문화재단] 2027년 협성장학생 선발 안내",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71283&cate=8",
@@ -597,20 +611,6 @@
    "school": "전남대학교",
    "campus": "",
    "foundAt": "2026-10-13"
-  },
-  {
-   "title": "[장학안내] [재단법인은평구민장학재단] 2026년도 하반기 은평구민 장학생...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=70632&cate=8",
-   "attachments": [
-    {
-     "name": "【붙임】 2026. 하반기 은평구민 장학생 선발 공고_합본.pdf",
-     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2585606"
-    }
-   ],
-   "deadlineHint": "접수기간: 2026. 10. 12.(월) ~10. 28.(수) ​4. 신청자격 ​ 가. 공통요건: 공고일 현재 은평구에 2년 이상 거주 ​ 나.",
-   "school": "전남대학교",
-   "campus": "",
-   "foundAt": "2026-10-12"
   }
  ]
 }

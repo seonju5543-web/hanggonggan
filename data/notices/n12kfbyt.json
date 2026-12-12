@@ -1,7 +1,21 @@
 {
  "school": "영남대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "재단법인 함경북도장학회 2027학년도 장학생 모집 안내",
+   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232898241&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "재단법인 함경북도장학회 2027년도(60차) 장학생모집공고.pdf",
+     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=232898241&attachNo=384446"
+    }
+   ],
+   "deadlineHint": "제출기간: 2027.01.18.(월) ~ 22.(금) 3. 접수방법: 직접 또는 우편 접수 가능 4. 접 수 처: 서울특별시 서초구 서초대로 2",
+   "school": "영남대학교",
+   "campus": "",
+   "foundAt": "2026-12-11"
+  },
   {
    "title": "2026-2학기 국가근로장학생 근로관련 유의사항 안내 [공휴일수업대체지정일 / 기말시험기간 / 방학기간 / 방학 중 근로제한시간 변경]",
    "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232755944&article.offset=0&articleLimit=10",

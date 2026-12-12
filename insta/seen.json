@@ -1144,7 +1144,7 @@
    "expiredAt": "2026-12-05"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2000204008",
    "org": "강원도 원주시청",
    "name": "다자녀가정 특별지원 장학금",
@@ -1153,7 +1153,9 @@
    "tplNo": 4,
    "cards": 5,
    "dir": "insta/pub/2000204008",
-   "at": "2026-09-14"
+   "at": "2026-09-14",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "prepared",
@@ -2494,7 +2496,7 @@
    "expiredAt": "2026-11-01"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2701295001",
    "org": "한국천주교주교회의 평신도기금운영위원회",
    "name": "명도회장학금(천주교)",
@@ -2503,7 +2505,9 @@
    "tplNo": 1,
    "cards": 5,
    "dir": "insta/pub/2701295001",
-   "at": "2026-10-06"
+   "at": "2026-10-06",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "expired",
@@ -4915,7 +4919,7 @@
    "expiredAt": "2026-11-24"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2700003009",
    "org": "(재)한국고등교육재단",
    "name": "문우림 장학",
@@ -4925,7 +4929,9 @@
    "cards": 5,
    "dir": "insta/pub/2700003009",
    "at": "2026-11-13",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "expired",
@@ -5048,7 +5054,7 @@
    "expiredAt": "2026-11-28"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2700004003",
    "org": "관정재단",
    "name": "대학원장학생",
@@ -5058,7 +5064,9 @@
    "cards": 5,
    "dir": "insta/pub/2700004003",
    "at": "2026-11-13",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "prepared",
@@ -5160,7 +5168,7 @@
    "expiredAt": "2026-11-16"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2700636002",
    "org": "꿈나무가꾸기명정장학재단",
    "name": "동지장학생",
@@ -5170,7 +5178,9 @@
    "cards": 5,
    "dir": "insta/pub/2700636002",
    "at": "2026-11-17",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "expired",
@@ -5218,7 +5228,7 @@
    "expiredAt": "2026-11-28"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2000449006",
    "org": "재단법인장성장학회",
    "name": "대학생 등록금 지원사업",
@@ -5228,7 +5238,9 @@
    "cards": 5,
    "dir": "insta/pub/2000449006",
    "at": "2026-11-17",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "expired",
@@ -5401,7 +5413,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2000425003",
    "org": "재단법인보은군민장학회",
    "name": "학교장추천장학금",
@@ -5411,7 +5423,9 @@
    "cards": 5,
    "dir": "insta/pub/2000425003",
    "at": "2026-11-24",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "expired",
@@ -5640,7 +5654,7 @@
    "expiredAt": "2026-12-10"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2701314001",
    "org": "대한건설협회서울특별시회",
    "name": "우수장학생",
@@ -5650,7 +5664,9 @@
    "cards": 4,
    "dir": "insta/pub/2701314001",
    "at": "2026-12-04",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "prepared",
@@ -5913,7 +5929,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "0890001",
    "org": "백곡장학회",
    "name": "장학생",
@@ -5923,7 +5939,9 @@
    "cards": 5,
    "dir": "insta/pub/0890001",
    "at": "2026-12-05",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "prepared",
@@ -6160,7 +6178,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "auto-oardid323654menuno200318",
    "org": "경희대학교",
    "name": "서울 2026학년도 2학기 교외 주거비 지원장학 'Cheer-up 장학' 신청 안내(2026.11.25...",
@@ -6170,7 +6188,9 @@
    "cards": 5,
    "dir": "insta/pub/auto-oardid323654menuno200318",
    "at": "2026-12-11",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-12"
   },
   {
    "status": "prepared",

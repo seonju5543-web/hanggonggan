@@ -1,7 +1,38 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-11",
+ "updatedAt": "2026-12-12",
  "items": [
+  {
+   "title": "[학생지원팀] 2027년도 19기 에몬스 장학생 모집 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278786&article.offset=0&articleLimit=10&srCategoryId=22",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-11"
+  },
+  {
+   "title": "[학생지원팀] 2026-2학기 국가근로 동계방학 집중근로 프로그램 장학생 선발확인 및 유의사항 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278787&article.offset=0&articleLimit=10&srCategoryId=22",
+   "attachments": [
+    {
+     "name": "[한국장학재단] 2026년 동계방학 집중근로 프로그램 최종배정 결과 확인 매뉴얼.pdf",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=278787&attachNo=228334"
+    },
+    {
+     "name": "[한국장학재단] 2026년 2학기 국가근로장학금 사전교육 자료.pdf",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=278787&attachNo=228335"
+    },
+    {
+     "name": "[학생지원팀] 2026-2학기 국가근로 동계방학 집중근로 학생용 안내자료.pdf",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=278787&attachNo=228336"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-11"
+  },
   {
    "title": "[학생지원팀] 2027년 서울카리타스장학회 장학생 신청 안내(~12/27)",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278776&article.offset=0&articleLimit=10&srCategoryId=22",
@@ -295,15 +326,6 @@
    "school": "가톨릭대학교",
    "campus": "",
    "foundAt": "2026-10-15"
-  },
-  {
-   "title": "[학생지원팀] (한국장학재단) 2026-2학기 국가근로장학금 추가신청기간 안내(10/21~10/29)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=276686&article.offset=0&articleLimit=10&srCategoryId=22",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-10-12"
   }
  ]
 }
