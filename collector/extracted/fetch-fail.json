@@ -59,12 +59,6 @@
   "url": "javascript:fileDown('HP.BRD.UPLOAD', '21564', '2'); return false;",
   "n": 2
  },
- "auto-spxboardid5cate8key71224|1. 2026학년도 2학기 응원장학생 선발 공고문.pdf": {
-  "at": "2026-12-10",
-  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
-  "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593784",
-  "n": 1
- },
  "auto-scho332283340artclviewdo|2. 학생신청 매뉴얼.pdf": {
   "at": "2026-12-10",
   "why": "TypeError · fetch failed · ECONNRESET",
