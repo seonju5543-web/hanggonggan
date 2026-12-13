@@ -12592,16 +12592,14 @@
    "tries": 1
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368251&mode=view&no=351": {
-   "at": "2026-12-11",
+   "at": "2026-12-13",
    "v": 3,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
+   "desc": "자세한 내용은 대학원 홈페이지에서 확인하여 주시기 바랍니다. 1. 원서접수 일시: 2026. 11. 30.(월) 13:00 ~ 12. 10.(목) 17:00"
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368227&mode=view&no=351": {
-   "at": "2026-12-11",
+   "at": "2026-12-13",
    "v": 3,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
+   "desc": "2026 학년도 전기 (2027 년 2월) 졸업생 대상으로 배부될 영문 졸업증서의 영문성명은 학적상 영문성명과 동일하게 반영되므로, 졸업예정자는 아래와 같이 기간 내 반드시 영문성명 확인 및 변경을 완료해 주시기…"
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368501&mode=view&no=362": {
    "at": "2026-12-12",
@@ -12727,6 +12725,56 @@
    "at": "2026-12-13",
    "v": 3,
    "desc": "박물관에서 A급 조교를 다음과 같이 모집하오니 근무를 희망하는 학생들은 아래 내용을 확인하시고 지원바랍니다."
+  },
+  "url:https://www.yonsei.ac.kr/bbs/sc/58/944986/artclView.do": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "2027 년 2 월 학부 졸업 신청 최종 확인 및 변경 안내 1. 졸업신청 및 변경 기간 ( 최종 ) : 2026. 12. 29.( 화 ) 09:00 ~ 2027. 1. 5.( 화 ) 17:00"
+  },
+  "url:https://www.seoultech.ac.kr/service/info/notice/?allboard=false&bidx=898654&bnum=4691&cate=10&do=commonview&nowpage=1&nowpage=1&qidx=4691&searchtype=-1": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "안녕하세요, 인공지능혁신융합대학사업단입니다. 「 AIB 컨소시엄 2026 동계 자격증 취득 비교과 프로그램 」 수강 신청 을 아래와 같이 안내해 드리오니, 관심 있는 학생들의 많은 참여 바랍니다."
+  },
+  "url:https://www.knou.ac.kr/bbs/knou/51/825131/artclView.do": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "【 (1 차 ) 시험범위 주요 변경내용 】 변경 차 수 교과목명 미국문학의이해 멀티미디어 강의 1~15 강 , 교재 및 워크북 해당 범위 멀티미디어 강의 1~15 강 , 교재 및 워크북 해당 범위"
+  },
+  "url:https://www.pknu.ac.kr/main/163?action=view&no=727284": {
+   "at": "2026-12-13",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368492&mode=view&no=345": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "본교 학생들을 대상으로 한국가스공사에서 2027년 상반기 채용설명회를 개최합니다. 관심 있는 분들의 많은 참여 바랍니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368490&mode=view&no=344": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "2027학년도 1학기 학부 및 일반대학원 휴학/복학 안내문 배너가 게시되었사오니, 휴학/복학 시 참고하시기 바랍니다. 페이스북"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368361&mode=view&no=354": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "2027학년도 편입학전형 필답고사 시행에 따라 수험생 및 학부모 등 대규모 인원의 교내 방문이 예정되어 있습니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368311&mode=view&no=354": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "※ 2026 학년도 제 1 학기부터 본교 강의평가 명칭을 ‘ 수강소감 ’ 으로 변경하고 평가 문항을 전면 개편함 수강소감 ( 강의평가 ) 설문 결과는 교수 ・ 학습 질 제고의 중요한 기초자료이므로 적극 참여하여…"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368284&mode=view&no=354": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "아직 2026년 인권 및 폭력예방교육을 이수하지 않으셨나요? 올해가 지나기 전 필수교육도 이수하고, 따뜻한 커피도 받아가세요!"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368253&mode=view&no=354": {
+   "at": "2026-12-13",
+   "v": 3,
+   "desc": "이화여자대학교 기술사업화센터에서는 본교의 우수 연구성과와 기술사업화 유망기술을 소개하고, 대학·기업·지역사회 간 협력을 기반으로 기술이전 및 기술사업화를 활성화하고자 「Tech-Biz EWHA 2026」 을…"
   }
  },
  "titleCheckV": 2
