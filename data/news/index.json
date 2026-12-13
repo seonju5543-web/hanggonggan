@@ -1,14 +1,18 @@
 {
  "note": "학교별 교내 소식 파일 색인 (data/news/). 앱은 match-engine.js newsFileFor(noticeFileKey) 로 자기 학교 파일을 바로 받는다 — 옛 통짜 파일로 물러나는 길은 없다. check-live.yml 이 이 색인의 학교 전부를 확인한다.",
- "updatedAt": "2026-12-13",
+ "updatedAt": "2026-12-14",
  "schools": 45,
  "files": {
-  "서울과학기술대학교": {
-   "file": "n14kv35j.json",
+  "이화여자대학교": {
+   "file": "n1tk2q9m.json",
    "count": 40
   },
   "한국방송통신대학교": {
    "file": "n1uf7bji.json",
+   "count": 40
+  },
+  "서울과학기술대학교": {
+   "file": "n14kv35j.json",
    "count": 40
   },
   "부경대학교": {
@@ -18,10 +22,6 @@
   "연세대학교": {
    "file": "nz3ew5y.json",
    "count": 19
-  },
-  "이화여자대학교": {
-   "file": "n1tk2q9m.json",
-   "count": 40
   },
   "가톨릭대학교": {
    "file": "n174lvh5.json",
