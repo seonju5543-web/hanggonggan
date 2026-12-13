@@ -6418,7 +6418,68 @@
      "at": "2026-12-13"
     }
    ]
+  },
+  "act-1jrc927": {
+   "name": "[공통] DB김준기문화재단 '2027 제17회 DB보험금융공모전(IFC)' 개최 안내",
+   "hash": "24aa65278e07eafe",
+   "at": "2026-12-14",
+   "readAt": "2026-12-14",
+   "cardHash": "b336b2cb72f255f4",
+   "summary": "본문의 수상특전(글로벌 금융탐방, 미국 및 아시아) 줄을 혜택에 추가하고 ASSA 탐방 줄의 빠진 '최고의'를 원문대로 되살렸으며, 제출물 줄을 이름 위주로 정리했습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "수상특전: 글로벌 금융탐방(미국 및 아시아)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "세계적 석학이 모이는 최고의 학술세미나 ASSA 탐방"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "세계적 석학이 모이는 학술세미나 ASSA 탐방"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "응모작(논문 또는 기획안 중 선택)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "논문(요약문 및 전문, MS-WORD) 또는 기획안(PPT) 중 선택 제출"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-T-e8982f7b489b8557",
+     "attach": null,
+     "hash": "T-e8982f7b489b8557",
+     "role": "content",
+     "formStart": "",
+     "why": "응모대상·주제·형식·일정·시상내역·접수방법·유의사항을 담은 공모요강이며 학생이 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "doc",
+     "file": "docs-pdf/act-1jrc927/1-02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+     "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
+     "bytes": 114330,
+     "verdict": "ok",
+     "why": "A1 공모요강의 1~2쪽 내용(시상내역 표 포함)이 빠짐없이 깨짐 없이 들어 있습니다."
+    }
+   ],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-13"
+ "updatedAt": "2026-12-14"
 }
