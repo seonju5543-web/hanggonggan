@@ -1,4 +1,4 @@
-## 🖥 브라우저형 수집 리포트 (2026-12-13 02:58 KST)
+## 🖥 브라우저형 수집 리포트 (2026-12-13 18:58 KST)
 
 ### 한국외국어대학교
   - 📄 2페이지에서 장학 공고 14건 더 읽음
@@ -41,8 +41,7 @@
 - ⚪ 링크 374 · 장학 공고 0 · 이미 아는 공고 13건은 다시 열지 않음 · https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083
 
 ### 서울과학기술대학교
-  - 📄 2페이지에서 장학 공고 18건 더 읽음
-- ✅ 링크 590 · 장학 공고 35 · https://www.seoultech.ac.kr/service/info/janghak/
+- ❌ 오류(page.waitForTimeout: Target page, context or browser has been closed) · https://www.seoultech.ac.kr/service/info/janghak/
 
 ### 건국대학교
 - ✅ 링크 456 · 장학 공고 28 · https://www.konkuk.ac.kr/konkuk/2239/subview.do
@@ -54,9 +53,13 @@
 **부산대학교**
 - ✅ 링크 45 · 장학 공고 1 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
 
+**서울과학기술대학교**
+  - 📄 2페이지에서 장학 공고 18건 더 읽음
+- ✅ 링크 590 · 장학 공고 35 · https://www.seoultech.ac.kr/service/info/janghak/
+
 ---
 이번 실행 신규 수집: **0건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
-⏱ 소요 2분 / 예산 22분 · 학교 14/14곳 처리
+⏱ 소요 1분 / 예산 22분 · 학교 14/14곳 처리
 **⏳ 스키마화 대기 중 157건** (원본 확보됨 — collector/pending-forms.json)
 
 ### 🤖 자동 등록 (선조치후보고) — 0건 등록
