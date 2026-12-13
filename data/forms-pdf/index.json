@@ -382,18 +382,6 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-11"
    }
-  ],
-  "act-1l8wa6k": [
-   {
-    "file": "act-1l8wa6k/1-_양식_캠프운영계획서_1_.pdf",
-    "name": "(양식)+캠프운영계획서 (1).hwp",
-    "pages": 2,
-    "bytes": 245230,
-    "srcBytes": 24576,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-13"
-   }
   ]
  },
  "roles": {
@@ -428,6 +416,12 @@
    "fonts": "ko-nanum-1",
    "verdict": "broken",
    "at": "2026-12-02"
+  },
+  "act-1l8wa6k|(양식)+캠프운영계획서 (1).hwp": {
+   "srcBytes": 24576,
+   "fonts": "ko-nanum-1",
+   "verdict": "broken",
+   "at": "2026-12-13"
   }
  }
 }

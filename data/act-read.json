@@ -7933,29 +7933,7 @@
     "date": "2026-12-24",
     "quote": "~ 2026. 12. 24.(목 ) 17:00 까지 (선착순)"
    },
-   "asks": [
-    {
-     "line": "본교 재학생(휴학생 포함)",
-     "q": "동국대학교 WISE캠퍼스에 재학 중(휴학 포함)인가요?",
-     "options": [
-      {
-       "label": "예",
-       "verdict": "yes"
-      },
-      {
-       "label": "아니요",
-       "verdict": "no"
-      },
-      {
-       "label": "잘 모르겠어요",
-       "verdict": "unknown"
-      }
-     ],
-     "fact": null,
-     "quote": "본교 재학생(휴학생 포함)",
-     "src": 0
-    }
-   ],
+   "asks": [],
    "aiDoc": null,
    "hash": "6e0ff1b6b64a0580",
    "readAt": "2026-12-13",
