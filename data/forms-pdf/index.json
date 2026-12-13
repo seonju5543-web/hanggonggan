@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12",
+ "updatedAt": "2026-12-13",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -267,50 +267,6 @@
     "at": "2026-12-05"
    }
   ],
-  "auto-ent2431275715artclviewdo": [
-   {
-    "file": "auto-ent2431275715artclviewdo/1-3._2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
-    "name": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-    "pages": 1,
-    "bytes": 89229,
-    "srcBytes": 47701,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   },
-   {
-    "file": "auto-ent2431275715artclviewdo/2-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
-    "name": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-    "pages": 2,
-    "bytes": 190758,
-    "srcBytes": 52481,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   }
-  ],
-  "auto-amepagescholarshipnotice-0uludy9": [
-   {
-    "file": "auto-amepagescholarshipnotice-0uludy9/1-2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
-    "name": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-    "pages": 1,
-    "bytes": 89229,
-    "srcBytes": 47701,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   },
-   {
-    "file": "auto-amepagescholarshipnotice-0uludy9/2-2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
-    "name": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-    "pages": 2,
-    "bytes": 190758,
-    "srcBytes": 52481,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   }
-  ],
   "auto-2bnum57138cate0qidx57138": [
    {
     "file": "auto-2bnum57138cate0qidx57138/1-서식1._국가근로장학생_지원서_학생_.pdf",
@@ -427,16 +383,16 @@
     "at": "2026-12-11"
    }
   ],
-  "auto-spxboardid5cate8key71274": [
+  "act-1l8wa6k": [
    {
-    "file": "auto-spxboardid5cate8key71274/1-4._동계방학_집중근로_중단_신청서.pdf",
-    "name": "4. 동계방학 집중근로 중단 신청서.hwpx",
-    "pages": 1,
-    "bytes": 37881,
-    "srcBytes": 38180,
+    "file": "act-1l8wa6k/1-_양식_캠프운영계획서_1_.pdf",
+    "name": "(양식)+캠프운영계획서 (1).hwp",
+    "pages": 2,
+    "bytes": 245230,
+    "srcBytes": 24576,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
-    "at": "2026-12-11"
+    "at": "2026-12-13"
    }
   ]
  },
@@ -449,6 +405,9 @@
   },
   "auto-oardid323691menuno200318": {
    "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx": "form"
+  },
+  "act-1l8wa6k": {
+   "(양식)+캠프운영계획서 (1).hwp": "form"
   },
   "act-0vb1r3t": {
    "고신역사기념관 방문 소감문 · 영상 공모전 양식.hwpx": "form"

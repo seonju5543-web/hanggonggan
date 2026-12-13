@@ -1,26 +1,24 @@
-## 📄 신청서 원본 → PDF 리포트 (2026-12-12)
+## 📄 신청서 원본 → PDF 리포트 (2026-12-13)
 
 공고 첨부의 신청서 원본(HWP·HWPX·DOC·DOCX·PDF)을 글자 하나 안 바꾸고 PDF 로 바꿔 `data/forms-pdf/` 에 둡니다(마감 전 공고만 · 마감 뒤 지움).
 🔴 양식을 만들어 내지 않습니다 — 못 바꾼 것은 아래에 이유와 함께 남깁니다.
 
-대상 공고 30건 · 파일 40개 — 이번에 바꿈 0 · 이미 있어 건너뜀 38 · 못 바꿈 0 · 원본을 아직 못 받음 0 · 마감 지나 지움 6건
+대상 공고 28건 · 파일 36개 — 이번에 바꿈 1 · 이미 있어 건너뜀 33 · 못 바꿈 0 · 원본을 아직 못 받음 0 · 마감 지나 지움 3건
 
-### 마감이 지나 지운 공고 — 6건
-- auto-tegory1moddocumentuid431
-- auto-krbbskr846310artclviewdo
-- auto-kuk2351213877artclviewdo
-- auto-2700viewdocurrentpageno1
-- act-0kluk68
-- auto-533bnum5233cate0qidx5233
+### 마감이 지나 지운 공고 — 3건
+- auto-ent2431275715artclviewdo
+- auto-amepagescholarshipnotice-0uludy9
+- auto-spxboardid5cate8key71274
 
 ### 최종 검토가 내린 사본 — 2개 (다시 만들지 않는다 · 원본이나 글꼴 표가 바뀌면 다시 만든다 · 그때까지 앱에는 원본 파일만)
 - act-0qfezqt · 3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx
 - act-10jzmu4 · 아이디어 공모전 작성 양식(신청서 등).hwp
 
-### 원본 내용을 읽고 이름과 다르게 가른 첨부 — 5개
+### 원본 내용을 읽고 이름과 다르게 가른 첨부 — 6개
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-amepagescholarshipnotice-0ywblu5 · [붙임2] 27년도_제출서류양식.hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-amepagescholarshipnotice-1909isv · [장학회 양식 3] 장학생추천서 외.hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · auto-oardid323691menuno200318 · (양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx
+- ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · act-1l8wa6k · (양식)+캠프운영계획서 (1).hwp
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · act-0vb1r3t · 고신역사기념관 방문 소감문 · 영상 공모전 양식.hwpx
 - ➕ 신청서로 올림(빈칸·서명란이 있는 서식) · act-1w6a7lb · 2026 KAU AI Builders Challenge 제출서류 양식.hwp
 
