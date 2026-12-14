@@ -4595,7 +4595,7 @@
    "expiredAt": "2026-11-17"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "0723001",
    "org": "재단법인 한독제석재단",
    "name": "대학장학생",
@@ -4605,10 +4605,12 @@
    "cards": 4,
    "dir": "insta/pub/0723001",
    "at": "2026-11-09",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-15"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "0723002",
    "org": "재단법인 한독제석재단",
    "name": "연구지원금",
@@ -4618,7 +4620,9 @@
    "cards": 4,
    "dir": "insta/pub/0723002",
    "at": "2026-11-09",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-15"
   },
   {
    "status": "prepared",
