@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13",
+ "updatedAt": "2026-12-14",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -134,14 +134,6 @@
     "at": "2026-11-21"
    }
   ],
-  "kosaf-2704173001": [
-   {
-    "src": "2027학년도-강남장학회-모집-공고19기.pdf",
-    "srcBytes": 153334,
-    "none": true,
-    "at": "2026-11-25"
-   }
-  ],
   "kosaf-2700542002": [
    {
     "src": "SS9000717877_1795411746626.pdf",
@@ -174,30 +166,6 @@
     "at": "2026-11-26",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "auto-enoticedoarticleno770709": [
-   {
-    "src": "form-tqldc7-3.docx",
-    "srcBytes": 69973,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-tqldc7-1.pdf",
-    "srcBytes": 470160,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-tqldc7-2.pdf",
-    "srcBytes": 444000,
-    "none": true,
-    "at": "2026-11-27"
    }
   ],
   "auto-archgbn0searchordersort0-0ty595g": [
@@ -290,14 +258,6 @@
     "from": "공고문 서식 쪽 떼기",
     "at": "2026-12-03",
     "ai": "mixed|[별첨1]개인정보및저작권동의서"
-   }
-  ],
-  "kosaf-2704391001": [
-   {
-    "src": "「TGL 장학금」 선발 안내 공문.pdf",
-    "srcBytes": 183149,
-    "none": true,
-    "at": "2026-12-03"
    }
   ],
   "kosaf-2000477008": [
