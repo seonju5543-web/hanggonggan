@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": {
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
@@ -71,6 +71,25 @@
    "b": {
     "role": "notice",
     "evidence": "포스터 형식의 안내 자료로, 「모집 개요」 「모집대상: 북한/제3국 출신 북한이탈주민 대학생」 「모집기간: 12월 1일(월) ~ 12월 15일(화)」 「모집인원: 40명 내외」 등이 있고 신청은 「QR 코드 스캔 후 신청서 작성」으로 안내됨. 학생이 작성하는 서식 칸은 없음."
+   },
+   "role": "notice"
+  },
+  "auto-srchenable1srchvotetype1-0rynaoe|사업 리플렛.pdf": {
+   "id": "auto-srchenable1srchvotetype1-0rynaoe",
+   "name": "사업 리플렛.pdf",
+   "hash": "62e911e15e4c4808",
+   "file": "form-yatk5o-3.pdf",
+   "tries": 0,
+   "done": true,
+   "usd": 0.0174,
+   "at": "2026-12-15",
+   "a": {
+    "role": "notice",
+    "evidence": "「지원대상」, 「신청 방법」, 「활동기간 2026년 7월 ~ 2027년 2월」 — 사업 소개용 리플렛으로, 빈칸이나 서명란 없이 안내 내용만 담겨 있음"
+   },
+   "b": {
+    "role": "notice",
+    "evidence": "리플렛 형태의 안내 자료로, 「사업소개」, 「지원대상」, 「활동기간 2026년 7월 ~ 2027년 2월」, 「신청 방법」, 「멘토 지원사항 활동시간당 장학금 지급」 같은 안내 항목이 중심이며 이름·학번 빈칸이나 서명란은 없음"
    },
    "role": "notice"
   }

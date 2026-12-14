@@ -1422,7 +1422,46 @@
      "why": "공모 대상·주제·형식·일정·시상내역·접수방법·유의사항을 담은 공모요강으로, 학생이 채워 내는 서식은 없습니다."
     }
    ]
+  },
+  "act-1t9vwem": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-30bca84f14c6b3ce",
+     "attach": null,
+     "hash": "30bca84f14c6b3ce",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 포스터로 신청자격·참여제한대상·일정·제출 서류 등 읽는 내용만 담겨 있습니다."
+    }
+   ]
+  },
+  "act-0cl3w0o": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-b9f19d12c6c32e96",
+     "attach": null,
+     "hash": "b9f19d12c6c32e96",
+     "role": "content",
+     "formStart": "",
+     "why": "대회명·일정·장소·신청기한·신청 제한을 담은 홍보 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-028kpz1": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-1c0f4cb803cf2f46",
+     "attach": null,
+     "hash": "1c0f4cb803cf2f46",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 일시·장소·회차별 내용을 안내하는 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-14"
+ "updatedAt": "2026-12-15"
 }
