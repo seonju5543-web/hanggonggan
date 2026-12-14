@@ -2,7 +2,7 @@
  "v": 1,
  "schools": {
   "연세대학교 미래캠퍼스": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
     "cafe": 18,
     "food": 45,
@@ -12,27 +12,27 @@
    "v": 2
   },
   "서울시립대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 60
+    "bar": 62
    },
    "zones": 3,
    "v": 2
   },
   "건국대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
-    "cafe": 36,
-    "food": 77,
+    "cafe": 37,
+    "food": 76,
     "bar": 38
    },
    "zones": 3,
    "v": 2
   },
   "동국대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
     "cafe": 67,
     "food": 80,
@@ -42,9 +42,9 @@
    "v": 2
   },
   "동국대학교 WISE캠퍼스": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
-    "cafe": 26,
+    "cafe": 27,
     "food": 56,
     "bar": 36
    },
@@ -52,27 +52,27 @@
    "v": 2
   },
   "숙명여자대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 72
+    "bar": 74
    },
    "zones": 4,
    "v": 2
   },
   "광운대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 67
+    "bar": 68
    },
    "zones": 8,
    "v": 2
   },
   "명지대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -82,19 +82,19 @@
    "v": 2
   },
   "가천대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
-    "cafe": 36,
-    "food": 62,
+    "cafe": 27,
+    "food": 48,
     "bar": 30
    },
-   "zones": 3,
+   "zones": 4,
    "v": 2
   },
   "아주대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
-    "cafe": 60,
+    "cafe": 59,
     "food": 80,
     "bar": 51
    },
@@ -202,11 +202,11 @@
    "v": 2
   },
   "상명대학교": {
-   "checkedAt": "2026-12-08",
+   "checkedAt": "2026-12-15",
    "counts": {
     "cafe": 71,
     "food": 80,
-    "bar": 40
+    "bar": 43
    },
    "zones": 7,
    "v": 2
