@@ -261,25 +261,6 @@
   "decidedAt": "2026-11-20",
   "also": []
  },
- "kosaf|2000090001|https://info.daegu.go.kr/newshome/mtnmain.php?mtnkey=articleview&mkey=scatelist&mkey2=1&aid=279300": {
-  "ds": "kosaf",
-  "key": "2000090001",
-  "url": "https://info.daegu.go.kr/newshome/mtnmain.php?mtnkey=articleview&mkey=scatelist&mkey2=1&aid=279300",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "시정소식 대구시, 2026년 저소득주민 장학금 지원대상자 모집... 공고일(2026.10.14.) 현재 대구에 거주 중인 저소득 중·고등학생, 대학생 대상",
-  "firstAt": "2026-11-02",
-  "lastAt": "2026-11-13",
-  "tries": 2,
-  "status": "rejected",
-  "why": "다른 화면이 열림(다른 글이 열림(제목 불일치))",
-  "checks": {
-   "C": "ok",
-   "L": "fail"
-  },
-  "round": "2026-11-13",
-  "decidedAt": "2026-11-13"
- },
  "kosaf|2000189006|https://www.cwg.go.kr/www/selectBbsNttView.do?bbsNo=25&key=1226&nttNo=291529": {
   "ds": "kosaf",
   "key": "2000189006",
@@ -1169,8 +1150,8 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-12 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-13",
-  "lastAt": "2026-12-13",
-  "tries": 1,
+  "lastAt": "2026-12-14",
+  "tries": 2,
   "status": "pending",
   "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
   "checks": {
@@ -1178,7 +1159,7 @@
    "L": "unread"
   },
   "round": "2026-12-28",
-  "nextAt": "2026-12-14"
+  "nextAt": "2026-12-17"
  },
  "kosaf|2700605001|board:http://www.suyeong.go.kr/janghak/index.suyeong": {
   "ds": "kosaf",
@@ -1230,6 +1211,25 @@
   },
   "round": "2027-01-15",
   "nextAt": "2026-12-16"
+ },
+ "kosaf|2700605002|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
+  "ds": "kosaf",
+  "key": "2700605002",
+  "url": "https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744",
+  "source": "match",
+  "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
+  "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
+  "firstAt": "2026-12-14",
+  "lastAt": "2026-12-14",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-15",
+  "nextAt": "2026-12-15"
  },
  "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
   "ds": "kosaf",
