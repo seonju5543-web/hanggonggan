@@ -6479,7 +6479,156 @@
     }
    ],
    "problems": []
+  },
+  "act-0xcj9ph": {
+   "name": "[미래자동차사업단] 2026 미래모빌리티 창업 시나리오 경진대회(MaaS 해커톤) 모집 안내",
+   "hash": "cc6f6df07e67ad4a",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "affe434e35dc21fb",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-18oqqf1": {
+   "name": "[현장실습지원센터] '주식회사 당근서비스' 2026학년도 동계방학 현장실습생 모집 (~12. 18 .(금) ",
+   "hash": "9a3ad27ac8cb8a8c",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "a702da641f16874f",
+   "summary": "「직무별 세부 수행내용은 온라인 시스템에서 확인」이라는 참조 안내 줄을 notes 에서 뺐고, 전화와 담당자 이메일이 한 줄에 섞인 문의 줄을 둘로 나눴습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 유선 032-860-8441"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 담당자 박소연 (psy2614@inha.ac.kr)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 직무별 세부 수행내용, 요구 역량 및 우대사항은 인하대학교 현장실습 온라인 시스템에서 확인"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "문의: 032-860-8441 (담당자 박소연, psy2614@inha.ac.kr)"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1ovq2be": {
+   "name": "[학생지원팀] '2026 도전하는 국민 캠프 in 제주' 참가 신청 안내",
+   "hash": "6871c9225678b544",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "d9824b913db75722",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1t9vwem": {
+   "name": "[고용노동부] 2026 미래내일 일경험 지원사업 비수도권 로컬 AI 메이커스랩 참가자 모집",
+   "hash": "8abbb0d5f44bcb8c",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "eb4750b34a75fe8d",
+   "summary": "비수도권 자격 줄을 원문대로 '비수도권 거주 청년 또는 비수도권 소재 대학생'으로 고치고, 4주 온라인 일경험 안내를 notes 에 더했으며 근거 문구가 원문에 따로 없는 진행 순서 줄은 뺐습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "비수도권에 거주하는 청년 또는 비수도권 소재 대학의 대학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "비수도권에 거주하거나 비수도권 소재 대학에 다니는 대학생"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 일경험은 4주간 온라인으로 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 신청 → 서류평가 → 면접 → OT 및 사전교육 → 일경험 → 최종발표회 순으로 진행"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-30bca84f14c6b3ce",
+     "attach": null,
+     "hash": "30bca84f14c6b3ce",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 포스터로 신청자격·참여제한대상·일정·제출 서류 등 읽는 내용만 담겨 있고 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-028kpz1": {
+   "name": "[교수학습혁신센터] 대학원생 대상 통계분석 도구 활용(jamovi) 워크숍 참여학생 모집",
+   "hash": "249e89c0ecf4fa81",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "ba4a2d2ed0148600",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-1c0f4cb803cf2f46",
+     "attach": null,
+     "hash": "1c0f4cb803cf2f46",
+     "role": "content",
+     "formStart": "",
+     "why": "워크숍 일시·장소·회차별 내용을 안내하는 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0cl3w0o": {
+   "name": "[인공지능혁신융합대학사업단] AICOSS 자율주행 경진대회 참가자 모집 안내",
+   "hash": "1f1ece1e885643b2",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "69ef2c5ffbc5d038",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-b9f19d12c6c32e96",
+     "attach": null,
+     "hash": "b9f19d12c6c32e96",
+     "role": "content",
+     "formStart": "",
+     "why": "대회명·일정·장소·신청기한·신청 제한을 담은 홍보 포스터 그림으로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-14"
+ "updatedAt": "2026-12-15"
 }
