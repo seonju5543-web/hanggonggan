@@ -1,7 +1,17 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[채용공고] 2026년 전남대학교 제4회 서남권공유대학사업단 직원 채용 최...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71314",
+   "postedAt": "2026-12-14",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-15"
+  },
   {
    "title": "[학사안내] 2027학년도 1학기 학부 및 대학원 재입학 시행 공고",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71303",
@@ -390,16 +400,6 @@
   {
    "title": "[취업정보] [BGF리테일]2027 동계 채용연계형 인턴(~12.15.(화...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71209",
-   "postedAt": "2026-12-03",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-04"
-  },
-  {
-   "title": "[취업정보] [경보제약] 신입/경력 수시 채용(~12.9.(수)까지)",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71208",
    "postedAt": "2026-12-03",
    "kind": "채용",
    "school": "전남대학교",

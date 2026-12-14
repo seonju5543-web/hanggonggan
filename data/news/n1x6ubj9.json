@@ -1,7 +1,18 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[입학처] 2027학년도 수시모집 단기근로(아르바이트) 모집(모집마감)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142664&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-14",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-15",
+   "desc": "※ 모집이 마감되었습니다. 1. 모집인원: 0명 2. 지원 자격: 본교 학사과정 재학생 또는 휴학생으로 야간 및 주말 근무 가능한 분 * 수료생 지원 가능, 졸업생 지원 불가, 전일 근무 가능자 우대"
+  },
   {
    "title": "[AICOSS] A·I·B 컨소시엄 2026 동계 자격증 취득 비교과 프로그램 안내",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142853&article.offset=0&articleLimit=10",
@@ -423,16 +434,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-12-01",
    "desc": "삼성융합의과학원 성균관대학교 ‘삼성융합의과학원(SAIHST)’에서는 행정실 자체 계약직원을 다음과 같이 모집합니다. 많은 관심과 지원을 바랍니다."
-  },
-  {
-   "title": "☆5천원 기프티콘 지급(추첨)☆ 대학생의 생성형 AI 활용과 교수·학습 경험 설문조사",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142531&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-01",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-01",
-   "desc": "성균관대학교 교육과미래연구소에서 학부 재학생을 대상으로「대학생의 생성형 AI 활용과 교수·학습 경험 조사」 참여자를 모집합니다."
   }
  ]
 }
