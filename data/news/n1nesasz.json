@@ -3,6 +3,41 @@
  "updatedAt": "2026-12-14",
  "items": [
   {
+   "title": "[행사안내] 정책포럼 「지역문화, 변화와 협력」 개최 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727290",
+   "postedAt": "2026-12-14",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/3c5b3a1f060c369b.webp",
+   "desc": "지역문화와 문화정책에 관심 있는 교수님 및 학생 여러분께 행사 소식을 안내드립니다. 부산 지역 문화의 발전 방향과 정책 과제를 함께 논의하고, 부산 지역 문화재단의 주요 사업 방향을 공유하는 「지역문화 정책포럼 및…"
+  },
+  {
+   "title": "[소프트웨어융합혁신원] 인공지능·소프트웨어융합전공 설명회 개최 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727289",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/f453ec417cbfe6fb.webp",
+   "desc": "소프트웨어융합혁신원 인공지능·소프트웨어융합전공 관련하여 설명회를 개최하오니관심있는 학생들의 많은 참석 바랍니다."
+  },
+  {
+   "title": "[보건진료소] 선착순 50명 핫팩으로 추위타파!",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727286",
+   "postedAt": "2026-12-14",
+   "kind": "생활",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-14",
+   "desc": "** 기말고사 응원전/ 선착순 50명 **** 1. 미래관 1층 보건진료소 선착순 50명"
+  },
+  {
    "title": "◇◆ 2027학년도 1학기 석·박사통합과정 전환자 선발 안내 ◇◆",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727284",
    "postedAt": "2026-12-13",
@@ -399,37 +434,6 @@
    "src": "53a197d6",
    "foundAt": "2026-11-30",
    "thumb": "data/news/img/afe3bea7bd7d0375.webp"
-  },
-  {
-   "title": "2027학년도 1학기 재입학 신청 안내(학부)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727150",
-   "postedAt": "2026-11-30",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-30"
-  },
-  {
-   "title": "(보건진료소) 2026-2학기 동절기 학생 건강지원 안내(기말고사 응원전)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727140",
-   "postedAt": "2026-11-27",
-   "kind": "학사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-27",
-   "desc": "2026-2 학기 학생들의 동절기 건강관리 및 기말고사 응원전의 일환 으로 아래와 같이 행사를 실시하오니 동절기 건강관리에 도움되시기 바랍니다."
-  },
-  {
-   "title": "2026학년도 교육수요자 만족도 조사 실시 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727139",
-   "postedAt": "2026-11-27",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/05d9a77acd3bfbbe.webp",
-   "desc": "교육과정과 유·무형의 교육서비스 전반에 대한 교육수요자 인식 및 실태를 분석하여 차년도 교육 개선사항을 도출하고 대학 정책을 수립하기 위해 적극적인 참여 및 협조를 부탁드립니다."
   }
  ]
 }

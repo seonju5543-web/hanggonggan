@@ -3,6 +3,41 @@
  "updatedAt": "2026-12-14",
  "items": [
   {
+   "title": "대학생의 전공‧진로 탐색 지원 요구에 관한 조사",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30414&pageNo=1",
+   "postId": "30414",
+   "postedAt": "2026-12-14",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/3184dfe2beeb7832.webp"
+  },
+  {
+   "title": "2026학년도 동계 계절학기 2차 폐강 과목 공지(교양)",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30413&pageNo=1",
+   "postId": "30413",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-14",
+   "desc": "□ 계절학기 개강일 (2026. 12. 23.( 수 )) 부터는 환불 신청 시 전액 환불이 불가 합니다 . 수강취소 및 환불 방법은 계절학기 시행 공지를 참고해 주시기 바랍니다 ."
+  },
+  {
+   "title": "2026학년도 동계 계절학기 2차 폐강 과목 공지(전공)",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30412&pageNo=1",
+   "postId": "30412",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-14",
+   "desc": "이수구분 교과목코드 교과목명 개설대학명 전공기초 영상서사기초 첨단소재공정공업수학 혁신 융합공과대학 기초나노역학 나노에너지 3D 프린터활용입문 적층제조특화설계"
+  },
+  {
    "title": "[중앙대학교] 반도체 공정실습 외부교육(렛유인) 수강료 지원 안내(27년 2월 동계교육)(~1/24)",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30406&pageNo=1",
    "postId": "30406",
@@ -417,40 +452,6 @@
    "src": "f4f8bc8f",
    "foundAt": "2026-11-20",
    "thumb": "data/news/img/9562f14d1b350ae1.webp"
-  },
-  {
-   "title": "[중앙대학교] ICEIC 2027 국제학술대회 지원 안내(~12/6)",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30346&pageNo=1",
-   "postId": "30346",
-   "postedAt": "2026-11-20",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/e0fdc280efbd3961.webp"
-  },
-  {
-   "title": "창업기업지원 현장소통간담회 개최 안내",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30343&pageNo=1",
-   "postId": "30343",
-   "postedAt": "2026-11-18",
-   "kind": "행사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/56adc1871109b487.webp"
-  },
-  {
-   "title": "2026학년도 동계 계절학기 블루메이트(국가근로_장애학생도우미) 모집(서울캠퍼스)",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30342&pageNo=1",
-   "postId": "30342",
-   "postedAt": "2026-11-17",
-   "kind": "학사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-17"
   }
  ]
 }

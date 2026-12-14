@@ -3,6 +3,27 @@
  "updatedAt": "2026-12-14",
  "items": [
   {
+   "title": "[교양교육원] 2026학년도 2학기 교양교육 만족도 조사 실시 안내(연장)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512781",
+   "postedAt": "2026-12-14",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-14",
+   "desc": "부산대학교 교양교육원에서는 교양교육 질 개선 및 다양한 교양교과목 개발을 위해 교양교육에 대학 학생들의 의견을 듣고자 아래와 같이 만족도 조사를 실시하고자 합니다. 학생 여러분들의 적극적인 참여 부탁드립니다."
+  },
+  {
+   "title": "[앵커사업단] 대학원생 단기 해외 학술활동 지원 프로그램 추가 모집(~12/22)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512769",
+   "postedAt": "2026-12-14",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/2568c9ba78bdf0d5.webp",
+   "desc": "앵커사업단에서는 대학원생의 글로벌 연구역량 강화 및 국제 학술교류 활성화를 위해 「대학원생 단기 해외 학술활동 지원 프로그램」을 운영하고 있습니다."
+  },
+  {
    "title": "[학생성공개발원] 2026학년도 동계 한·일 대학생 공동 지역혁신 프로젝트 서류...",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512761",
    "postedAt": "2026-12-11",
@@ -411,28 +432,6 @@
    "src": "2d0d4013",
    "foundAt": "2026-11-30",
    "thumb": "data/news/img/6a3c640334d91223.webp"
-  },
-  {
-   "title": "[언어교육원] 겨울학기 대학원 학위청구 외국어시험(영어) 대체강좌 수강생 모집 ...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512516",
-   "postedAt": "2026-11-30",
-   "kind": "학사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-30",
-   "thumb": "data/news/img/01729655be55fda3.webp"
-  },
-  {
-   "title": "[한국민족문화연구소] [학술심포지엄] 크리틱/방법으로서 부산",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512505",
-   "postedAt": "2026-11-29",
-   "kind": "행사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-11-29",
-   "thumb": "data/news/img/4499014bc6515215.webp"
   }
  ]
 }

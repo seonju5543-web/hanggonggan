@@ -3,6 +3,40 @@
  "updatedAt": "2026-12-14",
  "items": [
   {
+   "title": "[홍익대학교 앵커사업단] 세종 홍익 디지털콘텐츠 일자리 박람회",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161546&noCat=32",
+   "postedAt": "2026-12-14",
+   "kind": "행사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/884e58fd5d0a9129.webp",
+   "desc": "디지털콘텐츠 분야 기업과 현직 선배를 직접 만나 취업과 창업 정보를 얻을 수 있는 자리입니다. 진로를 고민하는 학생들의 많은 참여 바랍니다."
+  },
+  {
+   "title": "2027학년도 전과 면접전형 안내(서울캠퍼스, \"서울캠 내 전과\" 및 \"세종캠→서울캠 전과\" 지원학생 대상)",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161511&noCat=500",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-14",
+   "desc": "2027학년도 전과 면접전형(서울캠퍼스) 일정을 아래와 같이 안내하오니 착오 없으시기 바랍니다."
+  },
+  {
+   "title": "2027학년도 전과 면접전형 안내(세종캠퍼스)",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161508&noCat=500",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-14",
+   "desc": "2027학년도 전과 면접전형(세종캠퍼스 내 전과) 일정을 아래와 같이 안내하니 착오 없으시기를 바랍니다."
+  },
+  {
    "title": "[세종] 동계방학 중 전산실습실 및 자유이용실 이용 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161476&noCat=32",
    "postedAt": "2026-12-11",
@@ -374,49 +408,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-16",
    "desc": "2026학년도 동계계절학기에 명지대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
-  },
-  {
-   "title": "[세종캠퍼스] 2026-2학기 학생 포상 신청 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160325&noCat=32",
-   "postedAt": "2026-11-13",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-13",
-   "desc": "교외 공모전 및 대회 수상자에 대해 학생상벌위원회 심의를 거쳐 포상할 예정입니다. 희망하는 학생은 소속 학과 사무실 또는 단과대학 행정실에 서류를 제출해 주시기 바랍니다."
-  },
-  {
-   "title": "학사학위취득유예 신청 일정 안내(2027년 2월 졸업대상자)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160321&noCat=500",
-   "postedAt": "2026-11-13",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-13",
-   "desc": "「학사학위취득의 유예」와 관련하여, 학사학위취득유예를 희망하는 졸업대상 학생들을 위한 구체적인 일정을 아래와 같이 안내드립니다."
-  },
-  {
-   "title": "2026학년도 2학기 강의평가 시행 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160320&noCat=500",
-   "postedAt": "2026-11-13",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-13",
-   "desc": "2026학년도 2학기 강의평가를 아래와 같이 시행하오니, 강의의 질을 높이고 학생들의 강의 만족도를 제고할 수 있도록 학생 여러분들의 적극적인 참여 부탁드립니다."
-  },
-  {
-   "title": "[서울 학부생] 2026-2학기 학생 포상 추천 접수(~12.4(금)까지)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160309&noCat=514",
-   "postedAt": "2026-11-13",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-13",
-   "thumb": "data/news/img/a85494c4c298b28a.webp",
-   "desc": "학생활동 교외 공모전 및 대회 수상자에 대해 학생상벌위원회 심의를 거쳐 포상할 예정입니다. 희망하는 학생은 소속 학과 사무실 또는 단과대학 행정실에 서류를 제출해 주시기 바랍니다."
   }
  ]
 }
