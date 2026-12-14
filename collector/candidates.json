@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-15",
- "count": 1483,
+ "count": 1484,
  "items": [
   {
    "title": "[공통][교외] 2027년 상반기 위드다문화 장학생 선발",
@@ -172,6 +172,15 @@
    ],
    "deadlineHint": null,
    "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30408&pageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
    "campus": "",
    "foundAt": "2026-12-14"
   },
