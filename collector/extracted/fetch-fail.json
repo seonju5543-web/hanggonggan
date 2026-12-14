@@ -64,5 +64,11 @@
   "why": "TypeError · fetch failed · ECONNRESET",
   "url": "https://www3.chosun.ac.kr/bbs/scho/332/380851/download.do",
   "n": 2
+ },
+ "[한국장학재단] 2026학년도 동계방학 중 대학생 청소년 AI 교육지원장학금 사업 대학생 멘토 모집 안내|캠퍼스 투어": {
+  "at": "2026-12-14",
+  "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
+  "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html",
+  "n": 1
  }
 }
