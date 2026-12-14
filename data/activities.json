@@ -1269,6 +1269,44 @@
    "excerptsAt": "2026-12-14"
   },
   {
+   "title": "[청춘정거장 in 제주] 겨울 시즌 참가자 모집",
+   "url": "https://www.youthcenter.go.kr/bbs03View/48/10906",
+   "kind": "대외활동",
+   "deadline": "2027-12-20",
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "~12월 20일까지"
+    },
+    {
+     "label": "활동기간",
+     "text": "12월 29일 또는 2027년 1월 15일부터 체류 시작, 7일 또는 14일 이상"
+    },
+    {
+     "label": "대상",
+     "text": "제주 외 지역(해외 포함) 거주 중인 만 19~39세 청년"
+    }
+   ],
+   "attachments": [],
+   "school": "",
+   "campus": "",
+   "host": "온통청년 기타",
+   "api": "youthContent",
+   "apiId": "10906",
+   "id": "api-youthContent-10906",
+   "eligibilityLines": [
+    "② 신청대상: 제주 외 지역(해외 포함) 거주 중인 만 19~39세 청년"
+   ],
+   "noticeLines": [
+    "③ 신청기간: ~12월 20일까지"
+   ],
+   "detailsV": 7,
+   "foundAt": "2026-12-14",
+   "seenAt": "2026-12-14",
+   "excerptsAt": "2026-12-14"
+  },
+  {
    "title": "평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타",
    "url": "https://www.youthcenter.go.kr/bbs03View/48/10890",
    "kind": "대외활동",
