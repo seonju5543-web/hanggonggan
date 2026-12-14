@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
   {
    "title": "[고용노동부] 2026 미래내일 일경험 지원사업 비수도권 로컬 AI 메이커스랩 참가자 모집",
@@ -334,6 +334,50 @@
    "excerptsAt": "2026-12-14"
   },
   {
+   "title": "[인공지능혁신융합대학사업단] AICOSS 자율주행 경진대회 참가자 모집 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142852&article.offset=0&articleLimit=10",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "AICOSS 자율주행 경진대회 참가신청서.zip",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142852&attachNo=119910"
+    }
+   ],
+   "deadlineHint": "신청기한: 2026. 12. 22.(화)까지 5. 신청방법: 구글폼을 통한 참가 신청 6. 신청자격: 인공지능혁신융합대학사업단 참여학과 원전공",
+   "deadline": "2026-12-22",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 22.(화)까지"
+    },
+    {
+     "label": "대상",
+     "text": "인공지능혁신융합대학사업단 참여학과 원전공 재학생"
+    }
+   ],
+   "eligibilityLines": [
+    "신청자격: 인공지능혁신융합대학사업단 참여학과 원전공 재학생",
+    "- 휴학생 2027년 2월 졸업예정자 및 졸업유예생은 신청이 불가합니다."
+   ],
+   "noticeLines": [
+    "신청기한: 2026. 12. 22.(화)까지"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-12-14",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-14",
+   "paidGate": "2026-12-15",
+   "id": "act-0cl3w0o"
+  },
+  {
    "title": "[현장실습지원센터] '주식회사 당근서비스' 2026학년도 동계방학 현장실습생 모집 (~12. 18 .(금) 10:00까지)",
    "url": "https://www.inha.ac.kr/bbs/kr/8/46419/artclView.do",
    "kind": "대외활동",
@@ -504,46 +548,6 @@
    "foundAt": "2026-12-14",
    "paidGate": "2026-12-14",
    "id": "act-0lnwsok"
-  },
-  {
-   "title": "[인공지능혁신융합대학사업단] AICOSS 자율주행 경진대회 참가자 모집 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142852&article.offset=0&articleLimit=10",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "AICOSS 자율주행 경진대회 참가신청서.zip",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142852&attachNo=119910"
-    }
-   ],
-   "deadlineHint": "신청기한: 2026. 12. 22.(화)까지 5. 신청방법: 구글폼을 통한 참가 신청 6. 신청자격: 인공지능혁신융합대학사업단 참여학과 원전공",
-   "deadline": "2026-12-22",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026. 12. 22.(화)까지"
-    },
-    {
-     "label": "대상",
-     "text": "인공지능혁신융합대학사업단 참여학과 원전공 재학생"
-    }
-   ],
-   "eligibilityLines": [
-    "신청자격: 인공지능혁신융합대학사업단 참여학과 원전공 재학생",
-    "- 휴학생 2027년 2월 졸업예정자 및 졸업유예생은 신청이 불가합니다."
-   ],
-   "noticeLines": [
-    "신청기한: 2026. 12. 22.(화)까지"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "IT·소프트웨어",
-   "excerptsAt": "2026-12-14",
-   "attachV": 1,
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-12-14",
-   "paidGate": "2026-12-14",
-   "id": "act-0xll9ut"
   },
   {
    "title": "[교수학습혁신센터] 대학원생 대상 통계분석 도구 활용(jamovi) 워크숍 참여학생 모집",
