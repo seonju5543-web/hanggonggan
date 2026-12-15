@@ -301,6 +301,7 @@ function judgeCond(c, p, ctx) {
       return c.want === mine ? 'pass' : 'fail';
     }
     case 'grade': {
+      if (c.subset) return 'unknown';   // `ELP+ 과목 평점평균 3.5` — 일부 과목만의 평점은 전체 평점과 견줄 수 없다(parse-requirements SUBSET_GRADE · 2026-12-15)
       if (p.gpa == null) return 'unknown';
       /* 🔴 단위가 다르면 **떨어뜨리지 않는다**(설계 조건 ⑥). 백분위 70을 평점 70으로 읽으면
          거의 모든 학생이 0%가 된다. 넉넉히 넘을 때만 통과로 보고, 미달 판정은 안 낸다. */

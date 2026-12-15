@@ -4111,10 +4111,14 @@ console.log('\n■ 성적 단위 환산 (2026-08-30)');
   const PRq = createRequire(import.meta.url)('../parse-requirements.js');
   const g = (t) => PRq.parseLine(t, false).conds.find((c) => c.kind === 'grade') || null;
   /* 일부 과목만의 평점은 내 전체 평점과 견줄 수 없다 (12-15 화면 점검 · 가톨릭대 ELP+ — 평점 3.2 학생에게 틀린 ✕) */
-  eq('일부 과목·전공·교양만의 평점은 성적 조건으로 읽지 않는다(모름)',
-    ['ELP+ 과목 평점평균 3.5 이상인 학생', '전공 평점 3.5 이상', '교양과목의 성적 80점 이상'].map(g), [null, null, null]);
-  eq('  같은 줄의 전체 평점은 그대로 읽는다 · 전과목·전체 교과목·이수한 과목은 전체 평점이다',
-    ['전체 평점 3.0 이상, 전공 평점 3.5 이상', '전과목 평점 평균 80점 이상', '전체 교과목 평점 3.0 이상', '이수한 과목 평점 3.0 이상', '이공계 전공자로 평점 3.0 이상'].map((t) => (g(t) || {}).min), [3, 80, 3, 3, 3]);
+  const sv = (t) => { const p = { gpa: 3.2, year: 3, bracket: 5, status: '재학', credits: 15, school: '가톨릭대학교' };
+    const fd = MEq.fitDetail({ sourceKind: 'auto', eligibility: {}, eligibilityLines: [t], cardRead: { eligibility: [t] } }, p); return fd.unread ? '모름' : fd.fails.length ? '✕' : `✓${fd.met}/${fd.total}`; };
+  const subs = ['ELP+ 과목 평점평균 3.5 이상인 학생', '전공 평점 3.5 이상', '교양과목의 성적 90점 이상', 'ELP+ 과목 평점평균 3.5 이상인 3학년 이상 재학생', '전공 평점 3.5 이상이며 소득 8구간 이하인 학생',
+    '전공 평점 3.5 이상(백분위 90점 이상)', '전공 평점 3.5 이상(4.3 만점 학교는 3.3 이상)', '전공 평점 3.5/4.5 이상 또는 3.3/4.3 이상', '전공 평점평균 3.5점(4.5 만점) 이상', '전공 학점 평균 3.5 이상', '전공과목 학점 3.5 이상', '전공(필수) 평점 3.5 이상'];
+  eq('일부 과목·전공·교양만의 평점이 든 줄은 ✕ 도 ✓ 도 아니다(모름) — 같은 줄의 다른 조건만 맞아 ✓ 가 되지도 않는다',
+    subs.filter((t) => { const r = sv(t); return r === '✕' || /^✓(\d+)\/\1$/.test(r); }), []);
+  eq('  전체 평점을 말하는 줄은 그대로 판정한다',
+    ['전과목 평점 평균 3.5 이상', '전체 교과목 평점 3.5 이상', '이수한 과목 평점 3.5 이상', '직전학기 교과목 평점평균 3.5 이상', '수강과목 평균평점 3.5 이상', '전공 및 교양 과목 평점평균 3.5 이상', '이공계 전공자로 평점 3.5 이상', '전공 12학점 이상 이수하고 평점 3.5 이상'].filter((t) => sv(t) !== '✕'), []);
   const v = (t, gpa) => { const c = g(t); return c ? MEq.judgeCond(c, { gpa }, {}) : '(안 집음)'; };
 
   /* ⚠️ 숫자와 `이상` 사이에 딴 게 낀 것들 — 전부 실제 원문이고 전부 놓치고 있었다 */
@@ -7283,6 +7287,10 @@ console.log('\n■ 공고문 첨부에서 자격 읽기 (2026-08-20)');
       const one = live();
       eq('  지난 글에서 이미 걷은 공통 링크가 새 글 하나에 다시 붙어도 뺀다(원문 장부와 함께 센다 · 장부는 안 고친다)',
         [AL.stripSiteChrome([one], undefined, past), one[0].attachments.map((x) => x.name), past[0].attachments.length], [1, ['멘토 활동계획서 양식.hwp'], 1]);
+      const rec = { name: '추천서.hwp', url: 'https://www.gachon.ac.kr/bbs/kor/478/1/download.do' };
+      const two2 = [{ title: '장학생 모집', url: 'https://www.gachon.ac.kr/bbs/kor/478/1/artclView.do', attachments: [rec] }];
+      eq('  한 글이 다른 꼴의 주소로 장부에 쌓여도(같은 제목) · 다른 학교가 옮겨 실어도 진짜 첨부는 남는다',
+        [AL.stripSiteChrome([two2], undefined, [{ title: '장학생 모집', url: 'https://www.gachon.ac.kr/kor/7986/subview.do?nttId=1', attachments: [rec] }, { title: '장학생 모집', url: 'https://www.gachon.ac.kr/kor/9999/subview.do?nttId=1', attachments: [rec] }, { title: '[교외] 다른 제목', url: 'https://scc.sogang.ac.kr/1', attachments: [rec] }]), two2[0].attachments.length], [0, 1]);
       const same = live();
       eq('  같은 글이 쪽 번호만 다른 주소로 장부에 여러 번 있어도 한 글이다 — 진짜 첨부를 걷지 않는다',
         [AL.stripSiteChrome([same], undefined, [2, 3, 4].map((p) => ({ url: kmu(272446, p), attachments: [form] }))), same[0].attachments.length], [0, 2]);

@@ -70,11 +70,11 @@ function altScaleGrade(t0) {
   return parseFloat(sc === '5' ? inner : outer);
 }
 /* 🔴 **일부 과목만의 평점**(`ELP+ 과목 평점평균 3.5 이상`·`전공 평점 3.5 이상`)은 내 전체 평점과 견줄 수 없다 (2026-12-15 화면 점검 · 가톨릭대 ELP+ 장학금) —
-   전체 평점 문턱으로 읽어 평점 3.2 학생이 ✕ 였다(틀린 미달). 그 마디만 걷고 나머지를 읽는다(남는 성적 글자가 없으면 조건 없음 = 모름).
-   전과목·전체 교과목·이수한 과목은 전체 평점이라 그대로 읽는다 */
-const SUBSET_GRADE = /(?<!(?:전|전체|모든|총|교|이수|이수한|수강한|취득한)\s?)(?:교?과목|전공|교양)(?:\s?과목)?(?:의)?\s?(?:평점\s?평균|평균\s?평점|평점|평균|성적)[^,，·\n]{0,20}?\d{1,3}(?:\.\d{1,2})?\s*점?\s*(?:\/\s*4\.[35])?\s*(?:점\s*)?이상/g;
-function parseGrade(raw, isExclude) {
-  const t = String(raw).replace(SUBSET_GRADE, ' ');
+   전체 평점 문턱으로 읽어 평점 3.2 학생이 ✕ 였다(틀린 미달). 그 줄의 성적 조건에 `subset` 을 달고 judgeCond 가 늘 모름으로 둔다.
+   🔴 마디를 지우거나 조건을 빼지 말 것 — 같은 줄의 다른 조건(`… 3.5 이상인 3학년`)만 맞아 ✓ 가 되거나(틀린 안심), 남은 괄호 `(4.3 만점 학교는 3.3 이상)` 이 전체 평점 문턱이 된다(리뷰).
+   전과목·전체 교과목·이수한 과목·전공 및 교양 과목은 전체 평점이라 그대로 읽는다 */
+const SUBSET_GRADE = /(?:(?<!(?:전|전체|모든|총|교|이수|이수한|수강|수강한|취득|취득한|신청|신청한|등록한|정규|포함한?|제외한|교양)\s?)과목|(?<!전공\s?(?:및|과|·|,|\/)\s?)(?:전공|교양)(?:\s?교?과목)?)\s?(?:[(（][^()（）]{1,8}[)）]\s?)?(?:의\s?)?(?:평점|평균|성적|학점\s?평균|학점(?=\s*\d\.\d))/;
+function parseGrade(t, isExclude) {
   const hasPct = /백분위|\/\s*100|100\s*점\s*만점|\d{2,3}\s*점\s*(이상|\/)/.test(t);
   const has45 = /\/\s*4\.5|4\.5\s*만점|평점\s*평균|평균\s*평점|평점이?\s*\d\.\d/.test(t);
   const has43 = /\/\s*4\.3|4\.3\s*만점/.test(t);
@@ -2026,6 +2026,7 @@ function parseLine(line, isExclude) {
      갈래(트랙)마다 다른 문턱이다 — 평점 3.7 학생에게 둘째 줄로 ✕ 를 내면 첫째 갈래로 되는 학생이 틀린 미달이 된다.
      우리는 학생이 어느 갈래로 내는지 모르므로 이 줄의 조건은 **확신을 낮춘다**(맞으면 ✓ · 어긋나면 모름).
      ⚠️ 학적 분기(`재학생:`·`신입생:` — caseBranch)는 내 경우만 판정하는 길이 따로 있어 건드리지 않는다 · 짧은 이름표(`성적:`·`일반전형:`)는 갈래 설명이 아니라 칸 이름이라 안 본다 */
+  if (SUBSET_GRADE.test(t)) conds.forEach((c) => { if (c.kind === 'grade') c.subset = true; });   // 일부 과목만의 평점 — 판정하지 않는다(2026-12-15)
   { const am = altMin43(t); if (am != null) conds.forEach((c) => { if (c.kind === 'grade' && c.scale === 'gpa45' && c.min != null && am < c.min) c.altMin = am; }); }
   if (TRACK_HEAD.test(t) && !caseBranch(t)) conds.forEach((c) => { c.conf = LOW; });
   if (isExclude) conds.forEach((c) => { c.exclude = true; if (c.kind === 'year' || c.kind === 'semester') c.conf = LOW; });   // 학기도 같은 이유(`7학기 이상 등록자 중 졸업유예자는 제외` · 리뷰 2026-10-15)

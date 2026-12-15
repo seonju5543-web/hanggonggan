@@ -13,6 +13,7 @@
 
 import fs from 'node:fs';
 import { canonUrl } from './canon-url.mjs';
+import { normTitle } from './url-key.mjs';
 
 /* 내려받기 주소인가 (주소만 보고 판단) */
 export function isDownloadUrl(url = '') {
@@ -376,14 +377,20 @@ export function pastNotices() {
     저장하는 로봇이 저장 직전에 부르므로 지난 글도 다음 실행에 걷힌다 */
 /* 🔴 past — **세기만 하는** 지난 글(원문 장부 pastNotices · 2026-12-15 화면 점검). 실린 글만 세면, 지난 글에서 이미 걷어 낸 공통 링크가
    새 글 하나에 다시 붙었을 때 셋이 안 차 첨부로 샌다(계명대 「AI 활용 가이드라인」 · 충남대 「학교홈페이지관리규정」 · 광운대 「부설연구기관」).
-   쪽 번호만 다른 같은 글은 한 번으로 센다(canonUrl) — 장부에 같은 글이 여러 주소로 쌓여도 진짜 첨부를 걷지 않게 */
+   쪽 번호만 다른 같은 글은 한 번으로 세고(canonUrl) · 제목도 셋 이상 달라야 한다 — 한 글이 두 꼴의 주소(가천대 artclView·subview)로 장부에 쌓여도 진짜 첨부를 걷지 않게 ·
+   지난 글은 첨부와 같은 사이트의 것만 센다(다른 학교가 옮겨 실은 글의 첨부는 메뉴가 아니다 · 리뷰) */
 export function stripSiteChrome(lists, min = CHROME_MIN_PAGES, past = []) {
-  const pages = new Map();
+  const pages = new Map();   // 첨부 주소 → { 글 주소들, 제목들 }
+  const host = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
   for (const arr of [...lists, past]) for (const it of arr || []) for (const a of it.attachments || []) {
     if (!a || !a.url) continue;
-    (pages.get(a.url) || pages.set(a.url, new Set()).get(a.url)).add(canonUrl(pageOf(it)));
+    const page = canonUrl(pageOf(it));
+    if (arr === past && host(a.url) !== host(page)) continue;
+    const e = pages.get(a.url) || pages.set(a.url, { urls: new Set(), titles: new Set() }).get(a.url);
+    e.urls.add(page);
+    e.titles.add(normTitle(it.boardTitle || it.title || it.name) || page);
   }
-  const chrome = new Set([...pages].filter(([, s]) => s.size >= min).map(([u]) => u));
+  const chrome = new Set([...pages].filter(([, e]) => e.urls.size >= min && e.titles.size >= min).map(([u]) => u));
   let removed = 0;
   for (const arr of lists) for (const it of arr || []) {
     if (!Array.isArray(it.attachments) || !it.attachments.length) continue;
