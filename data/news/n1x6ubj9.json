@@ -1,7 +1,38 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "제목: N센터_MRI_[가천대학교] fMRI 데이터 수집을 위한 연구대상자 모집",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142878&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-15",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-16",
+   "desc": "안녕하세요. 가천대학교에서 수행하고 있는 시각 심상 기반 뇌기능 자기공명영상 (fMRI) 데이터셋 구축 연구의 연구 대상자를 모집합니다."
+  },
+  {
+   "title": "성균관대학교 정보통신대학 반도체시스템공학과 자체계약직원 채용[~2026.12.22.(화)]",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142887&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-15",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-16",
+   "desc": "정보통신/소프트웨어/공과대학행정실 아래와 같이 모집하니 관심 있는 분의 많은 지원 바랍니다."
+  },
+  {
+   "title": "[인사캠] 2027년 1월 체력증진센터(경영관, 600주년기념관) 회원모집 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142828&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-15",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-16",
+   "desc": "성균관대학교 인문사회과학캠퍼스 체력증진센터 2027년 1월 회원을 아래와 같이 모집하오니 교내 구성원 여러분들의 많은 이용 바랍니다. Ⅰ. 등록 기준일 - 2027년 1월 1일(금)"
+  },
   {
    "title": "[입학처] 2027학년도 수시모집 단기근로(아르바이트) 모집(모집마감)",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142664&article.offset=0&articleLimit=10",
@@ -401,39 +432,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-12-01",
    "desc": "성균관대학교 (수원) 신소재공학부 연성재료하이브리드 연구실 (구종민 교수 연구실)에서 근무할 “랩 매니저 (또는 행정/사무 직원업무)”를 다음과 같이 모집하오니 많은 관심과 지원을 바랍니다."
-  },
-  {
-   "title": "홍보팀 촉탁직원 채용",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142496&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-01",
-   "desc": "우리대학 홍보팀에서 근무할 촉탁직원을 아래와 같이 채용하오니 많은 지원 바랍니다."
-  },
-  {
-   "title": "[국정전문대학원] 4단계 BK21 교육연구단 박사후 연구원 채용 공고",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142534&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-01",
-   "desc": "국정전문대학원 BK21PLUS 사업단 성균관대학교 국정전문대학원 4단계 BK21 「공감과 혁신을 위한 플랫폼 거버넌스 교육연구단」은 본 사업에 참여할 우수한 신진연구 인력을 선발할 예정입니다."
-  },
-  {
-   "title": "성균관대학교 삼성융합의과학원행정실 자체계약직원 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142532&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-01",
-   "desc": "삼성융합의과학원 성균관대학교 ‘삼성융합의과학원(SAIHST)’에서는 행정실 자체 계약직원을 다음과 같이 모집합니다. 많은 관심과 지원을 바랍니다."
   }
  ]
 }

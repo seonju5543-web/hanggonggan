@@ -1,7 +1,27 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[학사안내] 2027학년도 전기 대학원 외국인 및 재외국민전형 합격자 등록...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71329",
+   "postedAt": "2026-12-15",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-16"
+  },
+  {
+   "title": "[학사안내] 2027학년도 전기 학부 순수외국인전형 신(편)입생 합격생 등...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71328",
+   "postedAt": "2026-12-15",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-16"
+  },
   {
    "title": "[채용공고] 2026년 전남대학교 제4회 서남권공유대학사업단 직원 채용 최...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71314",
@@ -386,26 +406,6 @@
    "src": "b7347301",
    "foundAt": "2026-12-06",
    "thumb": "data/news/img/f95f11316b67d338.webp"
-  },
-  {
-   "title": "[취업정보] [클로드&힉스필드] 2026년 글로컬대학사업 「AI 크리에이티...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71214",
-   "postedAt": "2026-12-04",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-06",
-   "thumb": "data/news/img/7d1e0ee189120d18.webp"
-  },
-  {
-   "title": "[취업정보] [BGF리테일]2027 동계 채용연계형 인턴(~12.15.(화...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71209",
-   "postedAt": "2026-12-03",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-04"
   }
  ]
 }

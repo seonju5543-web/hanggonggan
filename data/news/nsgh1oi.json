@@ -1,7 +1,19 @@
 {
  "school": "서울대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "2027학년도 1학기 S-CARD(학생증 및 학내 신분증) 발급 안내",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=988",
+   "postedAt": "2026-12-15",
+   "kind": "학사",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-12-16",
+   "desc": "2027학년도 1학기 신입생 및 신규 구성원을 위한 S-CARD 발급 일정을 안내하오니, 카드 종류별 신청 방법과 일정을 확인하시기 바랍니다."
+  },
   {
    "title": "2026년도 서울대학교 교육수요자 만족도 조사 참여 안내",
    "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=984",

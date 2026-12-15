@@ -1,7 +1,17 @@
 {
  "school": "연세대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "일반공지 수업 관련 저작권 유의사항 안내 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945000/artclView.do",
+   "postedAt": "2026-12-15",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/4f5658f7226856e9.webp"
+  },
   {
    "title": "일반공지 연세포털 로그인 2단계 인증 시행 안내(Yonsei Portal Two-Step Authentication Notice) 신촌/국제",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944996/artclView.do",

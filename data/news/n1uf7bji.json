@@ -1,7 +1,38 @@
 {
  "school": "한국방송통신대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[시험성적] 2026학년도 2학기 성적이의신청 안내",
+   "url": "https://www.knou.ac.kr/bbs/knou/51/825187/artclView.do",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "한국방송통신대학교",
+   "campus": "",
+   "src": "6cb89020",
+   "foundAt": "2026-12-16",
+   "desc": "2026 학년도 2 학기 성적이의신청 기간 및 방법을 다음과 같이 안내하오니 각종 평가에 있어 성적누락 또는 평가오류 로 취득 성적에 이의가 있는 학생은 기간 내에 신청하시기 바랍니다."
+  },
+  {
+   "title": "[시험성적] 2026학년도 2학기 종합 성적 및 성적표 확인 안내",
+   "url": "https://www.knou.ac.kr/bbs/knou/51/825137/artclView.do",
+   "postedAt": "2026-12-13",
+   "kind": "학사",
+   "school": "한국방송통신대학교",
+   "campus": "",
+   "src": "6cb89020",
+   "foundAt": "2026-12-16",
+   "desc": "한국방송통신대학교  현재학기 교과목별 성적 확인"
+  },
+  {
+   "title": "[일반] 교육·연구 및 학생지도 비용 초과지급액 환수 처분 통지",
+   "url": "https://www.knou.ac.kr/bbs/knou/51/825460/artclView.do",
+   "postedAt": "2026-12-15",
+   "school": "한국방송통신대학교",
+   "campus": "",
+   "src": "6cb89020",
+   "foundAt": "2026-12-16"
+  },
   {
    "title": "[일반] 재학생 건강교육[저속노화와 근골격계질환 예방관리] 참여 안내",
    "url": "https://www.knou.ac.kr/bbs/knou/51/825182/artclView.do",
@@ -383,37 +414,6 @@
    "src": "6cb89020",
    "foundAt": "2026-11-20",
    "desc": "재입학이란 ? 우리 대학 학사과정 에서 제적된 학생이 제적 전의 학점 등을 인정받고 , 동일 학과 에서 중단한 학업을 재개하는 것으로 , 잔여 학점취득 등 졸업요건을 충족하여 졸업하는 제도"
-  },
-  {
-   "title": "[일반] 각 군 현역병 모집일정(26.12.) 안내",
-   "url": "https://www.knou.ac.kr/bbs/knou/51/822985/artclView.do",
-   "postedAt": "2026-11-20",
-   "school": "한국방송통신대학교",
-   "campus": "",
-   "src": "6cb89020",
-   "foundAt": "2026-11-20",
-   "desc": "2026년 12월에 지원하여 2027년 3월에 입영하는 각 군 현역병 모집일정을 붙임과 같이 안내드리니 병역의무 이행 시 참고하시기 바랍니다."
-  },
-  {
-   "title": "[시험성적] 2026학년도 동계 계절수업시험 시행 공고",
-   "url": "https://www.knou.ac.kr/bbs/knou/51/822818/artclView.do",
-   "postedAt": "2026-11-18",
-   "kind": "학사",
-   "school": "한국방송통신대학교",
-   "campus": "",
-   "src": "6cb89020",
-   "foundAt": "2026-11-18",
-   "desc": "시험일정 및 시험범위 , 유의사항 등 을 다음과 같이 공고합니다 . 한국방송통신대학교총장"
-  },
-  {
-   "title": "[일반] 모두의 ai 실험실 (온라인 플랫폼) 이벤트 안내",
-   "url": "https://www.knou.ac.kr/bbs/knou/51/822844/artclView.do",
-   "postedAt": "2026-11-18",
-   "school": "한국방송통신대학교",
-   "campus": "",
-   "src": "6cb89020",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/d5304de52a7235f9.webp"
   }
  ]
 }

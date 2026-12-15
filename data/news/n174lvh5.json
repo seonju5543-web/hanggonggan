@@ -1,7 +1,17 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[평생교육원] YBM 온라인 모의 토익/토익스피킹 1월 신청 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278868&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-15",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/e1720801dc492538.webp"
+  },
   {
    "title": "[학사행정팀] 2026-2학기 정기 수업평가 실시 안내 <기간 연장>",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278822&article.offset=0&articleLimit=10",
@@ -416,17 +426,6 @@
    "foundAt": "2026-11-25",
    "thumb": "data/news/img/53fbbf79ab2f285d.webp",
    "desc": "■ 장소: 판교글로벌비즈센터 1·2층 ■ 대상: 경기도 AI 인재양성 프로그램 수료생, 도내 대학 재학/졸업생 등 도내 AI 인재"
-  },
-  {
-   "title": "[학생지원팀] 학생이 말하고 총장이 듣는다 \"AX시대 우리의 교육은 어떻게 가야 하는가?\" (★참가신청링크 안내)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278140&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-24",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/db98e2c05e0922a3.webp",
-   "desc": "학생이 말하고 총장이 듣는다 AI와 AX(인공지능 전환)의 시대를 맞이하여 우리의 교육의 방향성을 함께 고민하고, 총장님과 학생들이 함께 생각을 나누는 소통의 자리를 마련하여 안내합니다!"
   }
  ]
 }
