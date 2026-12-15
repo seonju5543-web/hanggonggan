@@ -570,5 +570,13 @@
  "https://www.suyeong.go.kr/janghak/index.suyeong": {
   "ok": false,
   "checkedAt": "2026-12-11"
+ },
+ "http://hjyf.or.kr/bbs/board.php?tbl=bbs31": {
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "page"
+  },
+  "checkedAt": "2026-12-15"
  }
 }
