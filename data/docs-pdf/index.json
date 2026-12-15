@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -1223,6 +1223,60 @@
     "srcHash": "436bb0cf0b2c667e",
     "at": "2026-12-12"
    }
+  ],
+  "auto-leno278833srcategoryid22": [
+   {
+    "file": "auto-leno278833srcategoryid22/1-붙임1._2026학년도_ELP_장학금_학년별_선발_기준_1부.pdf",
+    "name": "붙임1. 2026학년도 ELP+ 장학금 학년별 선발 기준 1부.pdf",
+    "pages": 0,
+    "bytes": 39105,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "a7ecff960e5d7b6b",
+    "at": "2026-12-15"
+   }
+  ],
+  "auto-srchenable1srchvotetype1-0rynaoe": [
+   {
+    "file": "auto-srchenable1srchvotetype1-0rynaoe/1-_멘토용_대학생_멘토_신청_관련_매뉴얼.pdf",
+    "name": "(멘토용) 대학생 멘토 신청 관련 매뉴얼.pdf",
+    "pages": 16,
+    "bytes": 1434350,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "9ca05cf712f53359",
+    "at": "2026-12-15"
+   },
+   {
+    "file": "auto-srchenable1srchvotetype1-0rynaoe/2-사업_리플렛.pdf",
+    "name": "사업 리플렛.pdf",
+    "pages": 1,
+    "bytes": 362726,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "62e911e15e4c4808",
+    "at": "2026-12-15"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-0dpwe9k": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-0dpwe9k/2-붙임1._2026년_2학기_국가근로장학금_사전교육_자료.pdf",
+    "name": "붙임1. 2026년 2학기 국가근로장학금 사전교육 자료.pdf",
+    "pages": 59,
+    "bytes": 4818597,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "fc248225600ea5ec",
+    "at": "2026-12-15"
+   }
   ]
  },
  "tried": {
@@ -1232,8 +1286,8 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-   "at": "2026-12-12",
-   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
+   "at": "2026-12-15",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
@@ -1242,12 +1296,12 @@
    "mk": 4
   },
   "act-0kzq27b|참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp": {
-   "at": "2026-12-12",
+   "at": "2026-12-15",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
   "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
-   "at": "2026-12-12",
+   "at": "2026-12-15",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
@@ -1274,6 +1328,36 @@
   "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
    "at": "2026-12-14",
    "why": "주소 없음(모르는 내려받기 스크립트)",
+   "mk": 4
+  },
+  "auto-zc3cnavcodeknu1619416593-0fbmcye|붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf": {
+   "at": "2026-12-15",
+   "why": "오류(TimeoutError · The operation was aborted due to timeout)",
+   "mk": 4
+  },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": {
+   "at": "2026-12-15",
+   "why": "주소 없음",
+   "mk": 4
+  },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임2. 부정근로방지 안내 자료.pdf": {
+   "at": "2026-12-15",
+   "why": "주소 없음",
+   "mk": 4
+  },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임5. 2026년 동계방학 집중근로 근로장학생 사전 선정기준(안).pdf": {
+   "at": "2026-12-15",
+   "why": "주소 없음",
+   "mk": 4
+  },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임6. 2026년 동계방학 집중근로 프로그램 최종배정 결과 확인 매뉴얼.pdf": {
+   "at": "2026-12-15",
+   "why": "주소 없음",
+   "mk": 4
+  },
+  "act-1phz3nw|AID 묶음강좌 포스터.pdf": {
+   "at": "2026-12-15",
+   "why": "오류(TimeoutError · The operation was aborted due to timeout)",
    "mk": 4
   }
  }

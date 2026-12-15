@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -129,28 +129,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-01"
-   }
-  ],
-  "auto-sknou51823883artclviewdo": [
-   {
-    "file": "auto-sknou51823883artclviewdo/1-붙임1_국가근로장학생_지원서_지원자_성명_.pdf",
-    "name": "붙임1 국가근로장학생 지원서(지원자 성명).hwp",
-    "pages": 2,
-    "bytes": 103839,
-    "srcBytes": 115200,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-03"
-   },
-   {
-    "file": "auto-sknou51823883artclviewdo/2-붙임2_개인정보_수집_이용_및_제공_조회_동의서_지원자_성명_.pdf",
-    "name": "붙임2 개인정보 수집·이용 및 제공·조회 동의서(지원자 성명).hwp",
-    "pages": 1,
-    "bytes": 85294,
-    "srcBytes": 53760,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-03"
    }
   ],
   "auto-oardid323693menuno200318": [
@@ -349,6 +327,18 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-11"
+   }
+  ],
+  "auto-srchenable1srchvotetype1-0rynaoe": [
+   {
+    "file": "auto-srchenable1srchvotetype1-0rynaoe/1-멘토_활동계획서_양식.pdf",
+    "name": "멘토 활동계획서 양식.hwp",
+    "pages": 2,
+    "bytes": 145637,
+    "srcBytes": 55808,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-15"
    }
   ]
  },

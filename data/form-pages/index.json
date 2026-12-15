@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -62,22 +62,6 @@
     "srcPages": "9~11",
     "from": "공고문 서식 쪽 떼기",
     "at": "2026-10-28"
-   }
-  ],
-  "kosaf-0723001": [
-   {
-    "src": "2027 장학금 및 연구지원금 지원 대상자 선발 공고.pdf",
-    "srcBytes": 180337,
-    "none": true,
-    "at": "2026-11-07"
-   }
-  ],
-  "kosaf-0723002": [
-   {
-    "src": "2027 장학금 및 연구지원금 지원 대상자 선발 공고.pdf",
-    "srcBytes": 180337,
-    "none": true,
-    "at": "2026-11-07"
    }
   ],
   "kosaf-0758001": [
@@ -789,6 +773,24 @@
     "srcBytes": 13312,
     "none": true,
     "at": "2026-12-12"
+   }
+  ],
+  "auto-leno278833srcategoryid22": [
+   {
+    "src": "elig-4sqlq2-1.pdf",
+    "srcBytes": 39105,
+    "none": true,
+    "at": "2026-12-15",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-0dpwe9k": [
+   {
+    "src": "form-1a7cqt-1.pdf",
+    "srcBytes": 4818597,
+    "none": true,
+    "at": "2026-12-15"
    }
   ]
  }

@@ -36,22 +36,22 @@
   "n": 3
  },
  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-  "at": "2026-12-12",
-  "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
+  "at": "2026-12-15",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.korea.kr/common/download.do?fileId=198598711&tblKey=GMN",
-  "n": 5
+  "n": 6
  },
  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-  "at": "2026-12-12",
-  "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
+  "at": "2026-12-15",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.korea.kr/common/download.do?fileId=198598712&tblKey=GMN",
-  "n": 5
+  "n": 6
  },
  "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
-  "at": "2026-12-12",
+  "at": "2026-12-15",
   "why": "스크립트 주소를 못 풀었음",
   "url": "javascript:fn_fileDownload(91)",
-  "n": 4
+  "n": 5
  },
  "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
   "at": "2026-12-14",
@@ -69,6 +69,18 @@
   "at": "2026-12-14",
   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
   "url": "https://www.kmu.ac.kr/uni/main/download/sub01/keimyung_univ/index.html",
+  "n": 1
+ },
+ "act-1phz3nw|AID 묶음강좌 포스터.pdf": {
+  "at": "2026-12-15",
+  "why": "TimeoutError · The operation was aborted due to timeout",
+  "url": "https://dep.hufs.ac.kr/bbs/student/2436/155992/download.do",
+  "n": 1
+ },
+ "auto-zc3cnavcodeknu1619416593-0fbmcye|붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf": {
+  "at": "2026-12-15",
+  "why": "TimeoutError · The operation was aborted due to timeout",
+  "url": "https://home.knu.ac.kr/HOME/bbs/bbs_download.php?mv_data=aWR4PTIxODUmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZuYXZfY29kZT1rbnUxNjE5NDE2NTkzJnNpdGVfY29kZT1rbnVzc3cmY29kZT1NdTZTeG42UDFJUWMmc2VhcmNoX2l0ZW09JnNlYXJjaF9vcmRlcj0mb3JkZXJfbGlzdD0mbGlzdF9zY2FsZT0=&download=h&seq=2",
   "n": 1
  }
 }
