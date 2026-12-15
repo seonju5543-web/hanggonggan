@@ -17,7 +17,7 @@ import { loadCandidates, mergeCandidates, saveCandidates } from './candidates.mj
 import { publishBySchool, dropUnserved, healFromLedger, readSchoolFiles, readHuntMoves, zeroFeedSchools, zeroFeedWhy } from './publish-notices.mjs';
 import { pageCandidates, samePage, shouldRetry } from './paginate.mjs';
 import { cleanTitle, isMenuEntry, retitleItems } from './clean-title.mjs';
-import { isAttachmentEntry, detailAttachments, stripSiteChrome, trimActivityTails, usedAttachNamesFrom } from './attachment-link.mjs';
+import { isAttachmentEntry, detailAttachments, stripSiteChrome, pastNotices, trimActivityTails, usedAttachNamesFrom } from './attachment-link.mjs';
 import { activityKind, activityField, notActivity, unreadableSource, ACTIVITY_FIELDS } from './activity-kind.mjs';
 import { activityExcerpts, activityDetails, putActivityDetails, activityDocuments, putActivityDocuments, actRereadNeed, actRereadLeft, mergeActAttachments, rereadIsThisPost, ACT_ATTACH_V, thinText, ACT_DETAILS_V, sanitizeBenefit, sanitizeElig, sanitizeSteps, sanitizeDocs, deadlineFromNotice, sanitizeForeign } from './activity-excerpts.mjs';
 import { htmlToLines } from './html-text.mjs';
@@ -607,7 +607,7 @@ const beforeCap = notices.items;
       관문: verify/test-collector.mjs '학교별 파일은 전체 목록으로 발행한다'. */
 /* 게시판 공통 링크(모든 글에 붙는 머리·옆 메뉴 링크)를 첨부에서 걷는다 — 정식 등록분과 함께 세야 지난 글도 걷힌다(attachment-link.mjs · 2026-10-05) */
 const chromeRegItems = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/registered.json', HERE), 'utf8')).items || []; } catch { return []; } })();
-stripSiteChrome([beforeCap, chromeRegItems]);
+stripSiteChrome([beforeCap, chromeRegItems], undefined, pastNotices());
 publishBySchool(beforeCap);
 /* 서비스 학교인데 학생 화면 실시간 공고가 0건인 학교 — 리포트 머리에 한 줄로 (2026-10-04 점검 app2-F2 · publish-notices.mjs zeroFeedSchools).
    학교별 상태 줄은 '✅ 정상'인데 화면은 0건인 학교(한양 — 감지한 글이 전부 전에 본 글)·주소 없는 분교가 조용히 남아 있었다. */

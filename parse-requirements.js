@@ -69,7 +69,12 @@ function altScaleGrade(t0) {
   if (fracSc) return fracSc === sc ? false : parseFloat(fracSc === '5' ? outer : inner);   // 바깥 분수의 눈금이 정한다
   return parseFloat(sc === '5' ? inner : outer);
 }
-function parseGrade(t, isExclude) {
+/* 🔴 **일부 과목만의 평점**(`ELP+ 과목 평점평균 3.5 이상`·`전공 평점 3.5 이상`)은 내 전체 평점과 견줄 수 없다 (2026-12-15 화면 점검 · 가톨릭대 ELP+ 장학금) —
+   전체 평점 문턱으로 읽어 평점 3.2 학생이 ✕ 였다(틀린 미달). 그 마디만 걷고 나머지를 읽는다(남는 성적 글자가 없으면 조건 없음 = 모름).
+   전과목·전체 교과목·이수한 과목은 전체 평점이라 그대로 읽는다 */
+const SUBSET_GRADE = /(?<!(?:전|전체|모든|총|교|이수|이수한|수강한|취득한)\s?)(?:교?과목|전공|교양)(?:\s?과목)?(?:의)?\s?(?:평점\s?평균|평균\s?평점|평점|평균|성적)[^,，·\n]{0,20}?\d{1,3}(?:\.\d{1,2})?\s*점?\s*(?:\/\s*4\.[35])?\s*(?:점\s*)?이상/g;
+function parseGrade(raw, isExclude) {
+  const t = String(raw).replace(SUBSET_GRADE, ' ');
   const hasPct = /백분위|\/\s*100|100\s*점\s*만점|\d{2,3}\s*점\s*(이상|\/)/.test(t);
   const has45 = /\/\s*4\.5|4\.5\s*만점|평점\s*평균|평균\s*평점|평점이?\s*\d\.\d/.test(t);
   const has43 = /\/\s*4\.3|4\.3\s*만점/.test(t);

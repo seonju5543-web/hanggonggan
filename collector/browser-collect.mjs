@@ -8,7 +8,7 @@ import { urlKey, dedupeNotices, capNotices, clickRowKey, rekeyLedger } from './u
 import { loadCandidates, mergeCandidates, saveCandidates } from './candidates.mjs';
 import { publishBySchool, dropUnserved, healFromLedger, readSchoolFiles, readHuntMoves } from './publish-notices.mjs';
 import { pageCandidates, samePage, shouldRetry } from './paginate.mjs';
-import { isAttachmentEntry, linkAttachments, stripSiteChrome } from './attachment-link.mjs';
+import { isAttachmentEntry, linkAttachments, stripSiteChrome, pastNotices } from './attachment-link.mjs';
 import { cleanTitle, isMenuEntry } from './clean-title.mjs';
 import { browserBodyEntry, clickBodyEntry } from './html-text.mjs';
 import { isDetailUrl, rowDetailCandidates, ruleDetailCandidates, pickRowUrl, sameTitle, observeLanding, cleanStoredUrl } from './detail-url.mjs';
@@ -718,7 +718,7 @@ const beforeCap = notices.items;
    그 상한이 필요 없다(학생은 자기 학교 것만 받는다). 그래서 자르기 **전** 목록으로 발행한다 —
    순서가 바뀌면 학교별 파일도 16건으로 잘려 나눈 뜻이 사라진다. 경위는 collector/publish-notices.mjs */
 /* 게시판 공통 링크를 첨부에서 걷는다 — 정식 등록분과 함께 센다(attachment-link.mjs stripSiteChrome · 2026-10-05) */
-stripSiteChrome([beforeCap, (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/registered.json', HERE), 'utf8')).items || []; } catch { return []; } })()]);
+stripSiteChrome([beforeCap, (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/registered.json', HERE), 'utf8')).items || []; } catch { return []; } })()], undefined, pastNotices());
 publishBySchool(beforeCap);
 
 notices.items = capNotices(notices.items);

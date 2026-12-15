@@ -11,6 +11,9 @@
  * 받아 두면 스키마화가 매번 그걸 붙들고 실패한다(연구지원팀·연구진흥팀 사례).
  */
 
+import fs from 'node:fs';
+import { canonUrl } from './canon-url.mjs';
+
 /* 내려받기 주소인가 (주소만 보고 판단) */
 export function isDownloadUrl(url = '') {
   return /mode=download|fileDown|file_?down|download\.do|attachNo=|attachmentNo=|fileNo=|\/download(\/|\?|$)/i.test(url)
@@ -360,15 +363,25 @@ export function unborrowNames(atts) {
 }
 
 export const CHROME_MIN_PAGES = 3;
+/** 받아 둔 원문 장부의 글들 — 받은 첨부가 걷기 전 그대로 남아 있다. 못 읽으면 빈 배열(예전처럼 실린 글만 센다) */
+export function pastNotices() {
+  try {
+    const d = JSON.parse(fs.readFileSync(new URL('extracted/notices-text.json', import.meta.url), 'utf8'));
+    return Array.isArray(d) ? d : (d.items || []);
+  } catch { return []; }
+}
 /** lists: 공고 배열 여럿([notices.items, registered.items, …]). 첨부 목록을 **그 자리에서** 다듬고 고친 개수를 돌려준다 —
     ① 게시판 공통 링크 걷기 ② 같은 파일 한 줄로(collapseSameFiles) ③ 이제 풀 수 있게 된 `javascript:` 내려받기 호출을 진짜 주소로(resolveJsDownload —
     규칙을 더하면 이미 실린 글에도 저절로 닿는다 · 운영 원칙 7 소급) ④ 앞 첨부에서 빌린 이름을 받는 주소의 원래 이름으로(unborrowNames).
     저장하는 로봇이 저장 직전에 부르므로 지난 글도 다음 실행에 걷힌다 */
-export function stripSiteChrome(lists, min = CHROME_MIN_PAGES) {
+/* 🔴 past — **세기만 하는** 지난 글(원문 장부 pastNotices · 2026-12-15 화면 점검). 실린 글만 세면, 지난 글에서 이미 걷어 낸 공통 링크가
+   새 글 하나에 다시 붙었을 때 셋이 안 차 첨부로 샌다(계명대 「AI 활용 가이드라인」 · 충남대 「학교홈페이지관리규정」 · 광운대 「부설연구기관」).
+   쪽 번호만 다른 같은 글은 한 번으로 센다(canonUrl) — 장부에 같은 글이 여러 주소로 쌓여도 진짜 첨부를 걷지 않게 */
+export function stripSiteChrome(lists, min = CHROME_MIN_PAGES, past = []) {
   const pages = new Map();
-  for (const arr of lists) for (const it of arr || []) for (const a of it.attachments || []) {
+  for (const arr of [...lists, past]) for (const it of arr || []) for (const a of it.attachments || []) {
     if (!a || !a.url) continue;
-    (pages.get(a.url) || pages.set(a.url, new Set()).get(a.url)).add(pageOf(it));
+    (pages.get(a.url) || pages.set(a.url, new Set()).get(a.url)).add(canonUrl(pageOf(it)));
   }
   const chrome = new Set([...pages].filter(([, s]) => s.size >= min).map(([u]) => u));
   let removed = 0;

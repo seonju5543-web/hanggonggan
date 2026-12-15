@@ -571,6 +571,8 @@ function splitTitleDates(title) {
       if (tag && isDateBit(tag[2])) { hit = true; dates.push(tag[2].trim()); keep.push(tag[1]); continue; }
       const lead = x.match(/^\s*(~?\s*[\d.\s/()（）월화수목금토일~\-–]+(?:까지|마감|부터))\s+(.+)$/);   // `(9/18까지 신청 및 제출)` — 앞 날짜만
       if (lead && isDateBit(lead[1])) { hit = true; dates.push(lead[1].trim()); keep.push(lead[2]); continue; }
+      const slash = x.match(/^(.+?)\s*\/\s*(~.+)$/);                       // `(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)` — 빗금 뒤 마감만(2026-12-15 화면 점검 · 동국대 WISE)
+      if (slash && isDateBit(slash[2])) { hit = true; dates.push(slash[2].trim()); keep.push(slash[1]); continue; }
       keep.push(x);
     }
     if (!hit) return m;

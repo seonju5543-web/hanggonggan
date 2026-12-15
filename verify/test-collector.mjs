@@ -4110,6 +4110,11 @@ console.log('\n■ 성적 단위 환산 (2026-08-30)');
   const MEq = createRequire(import.meta.url)('../match-engine.js');
   const PRq = createRequire(import.meta.url)('../parse-requirements.js');
   const g = (t) => PRq.parseLine(t, false).conds.find((c) => c.kind === 'grade') || null;
+  /* 일부 과목만의 평점은 내 전체 평점과 견줄 수 없다 (12-15 화면 점검 · 가톨릭대 ELP+ — 평점 3.2 학생에게 틀린 ✕) */
+  eq('일부 과목·전공·교양만의 평점은 성적 조건으로 읽지 않는다(모름)',
+    ['ELP+ 과목 평점평균 3.5 이상인 학생', '전공 평점 3.5 이상', '교양과목의 성적 80점 이상'].map(g), [null, null, null]);
+  eq('  같은 줄의 전체 평점은 그대로 읽는다 · 전과목·전체 교과목·이수한 과목은 전체 평점이다',
+    ['전체 평점 3.0 이상, 전공 평점 3.5 이상', '전과목 평점 평균 80점 이상', '전체 교과목 평점 3.0 이상', '이수한 과목 평점 3.0 이상', '이공계 전공자로 평점 3.0 이상'].map((t) => (g(t) || {}).min), [3, 80, 3, 3, 3]);
   const v = (t, gpa) => { const c = g(t); return c ? MEq.judgeCond(c, { gpa }, {}) : '(안 집음)'; };
 
   /* ⚠️ 숫자와 `이상` 사이에 딴 게 낀 것들 — 전부 실제 원문이고 전부 놓치고 있었다 */
@@ -7268,6 +7273,22 @@ console.log('\n■ 공고문 첨부에서 자격 읽기 (2026-08-20)');
       [removed, notices.map((n) => n.attachments.length), reg[0].attachments.length], [4, [1, 1, 1], 1]);
     const two = [1, 2].map((n) => ({ url: `https://a.ac.kr/x?n=${n}`, attachments: [{ name: '같은 신청서.hwp', url: 'https://a.ac.kr/f/1.hwp' }] }));
     eq('  두 공고까지는 공통으로 보지 않는다(같은 사업을 두 글로 올린 경우)', [AL.stripSiteChrome([two]), two[0].attachments.length], [0, 1]);
+    /* 12-15 화면 점검 · 계명대 「AI 활용 가이드라인」 — 지난 글에서 이미 걷어 피드엔 새 글 하나뿐이라 셋이 안 차고 다시 샜다. 받아 둔 원문 장부(통째 첨부가 남아 있다)를 **세기만** 한다 */
+    {
+      const guide = { name: 'AI 활용 가이드라인', url: 'https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf' };
+      const kmu = (n, pageNo = 1) => `https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=${pageNo}&pageRef=${n}&cmd=2&parm_bod_uid=${n}`;
+      const form = { name: '멘토 활동계획서 양식.hwp', url: 'https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130414' };
+      const live = () => [{ url: kmu(272446), attachments: [form, guide] }];
+      const past = [272058, 272219].map((n) => ({ url: kmu(n), attachments: [guide] }));
+      const one = live();
+      eq('  지난 글에서 이미 걷은 공통 링크가 새 글 하나에 다시 붙어도 뺀다(원문 장부와 함께 센다 · 장부는 안 고친다)',
+        [AL.stripSiteChrome([one], undefined, past), one[0].attachments.map((x) => x.name), past[0].attachments.length], [1, ['멘토 활동계획서 양식.hwp'], 1]);
+      const same = live();
+      eq('  같은 글이 쪽 번호만 다른 주소로 장부에 여러 번 있어도 한 글이다 — 진짜 첨부를 걷지 않는다',
+        [AL.stripSiteChrome([same], undefined, [2, 3, 4].map((p) => ({ url: kmu(272446, p), attachments: [form] }))), same[0].attachments.length], [0, 2]);
+      for (const f of ['collect.mjs', 'browser-collect.mjs', 'auto-register.mjs', 'heal-feed.mjs'])
+        eq(`  ${f} 가 원문 장부를 함께 센다`, /stripSiteChrome\([^\n]*, undefined, pastNotices\(\)\)/.test(readText(new URL('../collector/' + f, import.meta.url))), true);
+    }
     eq('  화면 틀 글자가 그대로 남은 이름(`\' + fileItem.fileNm + \'`)은 첨부가 아니다',
       AL.linkAttachments([{ title: "' + fileItem.fileNm + '", url: 'https://kep.kookmin.ac.kr/com/cmsv/FileCtr/fileDefaultDownload.do?fileNo=' }], 'https://kep.kookmin.ac.kr/x').length, 0);
     for (const f of ['collect.mjs', 'browser-collect.mjs', 'auto-register.mjs']) {
@@ -15363,6 +15384,9 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
     const fn = new Function('unent', `${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${grab('const ACT_TAG', '/* 제목 괄호 속 대상')}; return { activityTitle, benefitShort, benefitItems };`)((x) => String(x));
     /* 카드 제목의 날짜·기간 — 세 갈래 카드가 부르는 한 곳 (2026-10-05 개발자 지적 "제목에 날짜 들어간 거 아직도 있는데") */
     const TD = new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; return splitTitleDates;`)();
+    eq('빗금 뒤의 마감 조각도 뗀다(동국대 WISE · 12-15 화면 점검) · 날짜가 아닌 빗금은 그대로',
+      [TD('2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)'), TD('장학생 선발(1학년/~3학년 대상)').title],
+      [{ title: '2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학)', dates: ['~12.20.(일) 까지 신청'] }, '장학생 선발(1학년/~3학년 대상)']);
     const T = (x) => TD(x).title;
     eq('  제목 날짜 — 괄호 안이 기간뿐이면 괄호째 (`(~8/3)` `(9.11~9.28)` `(10/5 마감)` `(~2026.11.11.(수))` `(~10.8.목 17시)`)',
       ['염곡문화재단 장학생 선발 안내(~8/3)', '원전 장학금 신청안내 (9.11~9.28)', '발전기금 장학생 선발 안내(10/5 마감)', '대산농촌재단 장학생 선발 안내(~2026.11.11.(수))', '인재육성 장학생 선발 안내(~10.8.목 17시)'].map(T),

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -29980,12 +29980,11 @@
    "id": "auto-leno278833srcategoryid22",
    "name": "2026학년도 ELP+ 장학금 신청안내",
    "boardTitle": "2026학년도 ELP+ 장학금 신청안내",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "교내 증거 없음 — 기본값"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-14",
+   "kindFrom": "관리자 2026-12-15",
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
@@ -30125,12 +30124,11 @@
    "id": "auto-ervicenoticedetail521620",
    "name": "2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)",
    "boardTitle": "2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "본문 「교내장학」"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-15",
+   "kindFrom": "관리자 2026-12-15",
    "provider": "주관 기관 원문 확인",
    "amount": "100만원",
    "amountValue": 1000000,

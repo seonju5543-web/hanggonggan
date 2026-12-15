@@ -44,7 +44,7 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { capNotices, dedupeNotices } from './url-key.mjs';
 import { loadCandidates, KEEP_DAYS } from './candidates.mjs';
-import { isAttachmentEntry, stripSiteChrome } from './attachment-link.mjs';
+import { isAttachmentEntry, stripSiteChrome, pastNotices } from './attachment-link.mjs';
 import { healFromLedger, dropUnserved, publishBySchool, readSchoolFiles, readHuntMoves, FEED_HEAL_SINCE, FEED_HEAL_UNTIL } from './publish-notices.mjs';
 /* 주소의 HTML 기호 되돌리기 — 메우기(healFromLedger)가 쓰는 것과 같은 함수(앱 source-link.js). --skip 대조·원천 표시에만 쓴다 */
 const { decodeUrlEntities } = createRequire(import.meta.url)('../source-link.js');
@@ -151,7 +151,7 @@ if (!added.length) { console.log('메울 글이 없어 아무것도 쓰지 않�
 const beforeCap = dropUnserved(healed);
 /* 게시판 공통 링크를 첨부에서 걷는다 — 두 수집기와 같은 자리·같은 셈(정식 등록분과 함께 · attachment-link.mjs · 2026-10-05 기본 브랜치).
    메운 글은 후보 장부의 옛 첨부를 그대로 들고 오므로 여기서 안 걷으면 다음 수집 실행까지 메뉴·규정 링크가 첨부로 보인다 */
-stripSiteChrome([beforeCap, (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registered.json'), 'utf8')).items || []; } catch { return []; } })()]);
+stripSiteChrome([beforeCap, (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/registered.json'), 'utf8')).items || []; } catch { return []; } })()], undefined, pastNotices());
 const pub = publishBySchool(beforeCap, { dir: pathToFileURL(path.join(ROOT, 'data', 'notices') + path.sep) });
 notices.items = capNotices(beforeCap);
 notices.updatedAt = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
