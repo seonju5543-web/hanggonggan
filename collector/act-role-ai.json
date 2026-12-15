@@ -1461,6 +1461,87 @@
      "why": "워크숍 일시·장소·회차별 내용을 안내하는 포스터로, 학생이 채우는 서식은 없습니다."
     }
    ]
+  },
+  "act-0xtr8af": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-2fa968cdb73a7733",
+     "attach": null,
+     "hash": "2fa968cdb73a7733",
+     "role": "content",
+     "formStart": "",
+     "why": "서귀포시 공고문의 앞부분으로 프로그램 개요와 신청자격·모집인원·접수기간이 담긴 읽는 글입니다."
+    },
+    {
+     "file": "text-f30bc9aa9638c5f5",
+     "attach": null,
+     "hash": "f30bc9aa9638c5f5",
+     "role": "content",
+     "formStart": "",
+     "why": "공고문의 뒷부분으로 접수방법·제출서류·활동수당·심사 기준·기타사항이 담긴 읽는 글입니다."
+    },
+    {
+     "file": "text-b716969f86b89ba8",
+     "attach": null,
+     "hash": "b716969f86b89ba8",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 내는 멘토 지원 신청서 서식과 개인정보 동의 문구만 들어 있습니다."
+    }
+   ]
+  },
+  "act-0lnwsok": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-77a02d0b10239ecf",
+     "attach": null,
+     "hash": "77a02d0b10239ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 분야·근무 조건·혜택·신청 방법을 안내하는 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0765dea": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-732d935f8640b702",
+     "attach": null,
+     "hash": "732d935f8640b702",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·기간·혜택·활동내용·문의처가 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0ty967m": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-19e37c876e8f9a8c",
+     "attach": null,
+     "hash": "19e37c876e8f9a8c",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·기간·활동 내용·혜택·신청 방법이 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-1oo1pej": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "text-82ee5fa0a94da159",
+     "attach": null,
+     "hash": "82ee5fa0a94da159",
+     "role": "content",
+     "formStart": "",
+     "why": "동아리 모집 대상·활동 혜택·신청 방법을 안내하는 모집 포스터입니다."
+    }
+   ]
   }
  },
  "updatedAt": "2026-12-15"
