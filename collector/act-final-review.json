@@ -507,18 +507,6 @@
    "pdfs": [],
    "problems": []
   },
-  "act-1edvtbb": {
-   "name": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
-   "hash": "b4992a49367a3d86",
-   "at": "2026-12-02",
-   "readAt": "2026-12-01",
-   "cardHash": "de79646380b36b41",
-   "summary": "고친 것 없음 (마감일은 원문에 없어 비워 둠, 실험 참여 기간은 일정으로 유지).",
-   "changes": [],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
   "act-1c1sf7k": {
    "name": "[앵커사업단]초광역 대학 연합 공동 바이오 실무 부트캠프 참가자 모집",
    "hash": "d76cccce9a96d6a3",
@@ -6624,6 +6612,281 @@
      "role": "content",
      "formStart": "",
      "why": "대회명·일정·장소·신청기한·신청 제한을 담은 홍보 포스터 그림으로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0xtr8af": {
+   "name": "[서귀포시]「2027 서귀포시 겨울방학 청소년-대학생 멘토링 프로그램」멘토 모집",
+   "hash": "01ac893efefc05fb",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "08bcab7057e1ce50",
+   "summary": "여러 사실을 한 줄에 묶었던 활동 내용·활동수당 줄을 원문 그대로 인용할 수 있게 나누고, 빠졌던 접수기간·멘토링 방법·심사방법(서류심사) 줄을 notes 에 추가했습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "멘토 활동수당 시간당 30,000원"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "멘토 활동수당은 월별 지급"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "예) 1일 2교시(100분) 강의 시 60,000원(30,000원+30,000원)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "멘토 활동수당 시간당 30,000원(월별 지급)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "예) 1일 2교시(100분) 강의 시 60,000원"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 접수기간 2026.12.10.(목)~2026.12.18.(금)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 멘티는 서귀포시 관내 중학생 1~3학년"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 멘티 5명~10명을 대학생 멘토와 연계"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 과목당 1일 2교시(100분) 수업지도(1교시 50분)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 신청학교 과목당 학년별 희망 과목으로 수업지도"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 멘토가 학습 장소를 방문하여 과목당 1일 2교시(100분) 수업지도"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 멘토 지원신청서 및 자기소개서 등 서류심사로 선발"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 제출된 서류는 일체 반환하지 않음"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 기재된 내용이 사실과 다른 경우 합격이 취소될 수 있음"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 서귀포시 관내 중학생 1~3학년 멘티(5명~10명)를 대상으로 과목당 1일 2교시(100분) 수업지도"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 제출된 서류는 반환하지 않으며, 기재 내용이 사실과 다르면 합격이 취소될 수 있음"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-2fa968cdb73a7733",
+     "attach": null,
+     "hash": "2fa968cdb73a7733",
+     "role": "content",
+     "formStart": "",
+     "why": "서귀포시 공고문의 앞부분으로 프로그램 개요·신청자격·모집인원·접수기간이 담긴 읽는 글입니다."
+    },
+    {
+     "file": "text-f30bc9aa9638c5f5",
+     "attach": null,
+     "hash": "f30bc9aa9638c5f5",
+     "role": "content",
+     "formStart": "",
+     "why": "공고문의 뒷부분으로 접수방법·제출서류·활동수당·심사기준·기타사항이 담긴 읽는 글입니다."
+    },
+    {
+     "file": "text-b716969f86b89ba8",
+     "attach": null,
+     "hash": "b716969f86b89ba8",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 내는 멘토 지원 신청서 서식과 개인정보 동의 문구만 들어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0lnwsok": {
+   "name": "[충청] 2027 충청 유니버시아드 대회 대학생 루미 자원봉사자 모집",
+   "hash": "de6a1f8461668218",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "4245f401a289c8ba",
+   "summary": "근무기간 줄에 빠진 대회기간('27.8.1.~14.)을 별도 줄로 채우고, 누락된 유니폼 세트 지급 혜택을 추가했습니다. 모집기간 끝이 '26.12.로만 적혀 정확한 마감일이 없어 deadline은 비워 두었습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "유니폼 세트 지급"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 근무기간 중 대회 준비기간('27.7.23.~31.)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 근무기간 중 대회기간('27.8.1.~14.)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 근무기간은 대회 준비기간('27.7.23.~31.) 및 대회기간"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-77a02d0b10239ecf",
+     "attach": null,
+     "hash": "77a02d0b10239ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 분야·근무 조건·혜택·신청 방법을 안내하는 모집 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0ty967m": {
+   "name": "[시립보라매청소년센터] 2027년 청소년 활동 기획단 '유닛(YOUNIT)' 모집",
+   "hash": "b52e8b8c8d6b2882",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "35704c0248329226",
+   "summary": "반쪽으로 끊겨 두 줄로 나뉘어 있던 접수 방법(QR코드 스캔 후 구글폼 작성 제출)을 한 줄로 합쳤고, 나머지 내용은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "QR코드를 스캔한 뒤 구글폼을 작성해 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "QR코드를 스캔한 뒤"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "구글폼을 작성해 제출"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-19e37c876e8f9a8c",
+     "attach": null,
+     "hash": "19e37c876e8f9a8c",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·기간·활동 내용·혜택·신청 방법이 담긴 모집 포스터로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0765dea": {
+   "name": "[부평구청소년수련관] 대학생서포터즈 이스트 16기 신규단원 모집",
+   "hash": "79a82b208743136e",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "7f37930766b0b294",
+   "summary": "자격 셋째 줄을 「~도 지원 가능」 대신 명사로 끝나는 「27년 기준 대학교에 입학 예정인 청소년」으로 다듬었고, 나머지는 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "27년 기준 대학교에 입학 예정인 청소년"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "27년 기준 대학교에 입학 예정인 청소년도 지원 가능"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-732d935f8640b702",
+     "attach": null,
+     "hash": "732d935f8640b702",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·기간·혜택·활동내용·문의처가 담긴 모집 포스터 그림으로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1oo1pej": {
+   "name": "[서울특별시] 2027 스스로넷 미디어 동아리 모집",
+   "hash": "14cb056f9d484035",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "ba53066008f3a5ec",
+   "summary": "고친 것 없음 (원문과 대조해 카드 내용이 모두 맞아 그대로 유지하고 각 줄의 근거 문구를 붙임).",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-82ee5fa0a94da159",
+     "attach": null,
+     "hash": "82ee5fa0a94da159",
+     "role": "content",
+     "formStart": "",
+     "why": "동아리 모집 대상·활동 혜택·신청 방법을 안내하는 모집 포스터로, 학생이 채워 내는 서식이 없습니다."
     }
    ],
    "pdfs": [],

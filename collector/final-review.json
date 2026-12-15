@@ -4529,12 +4529,31 @@
   },
   "auto-leno278833srcategoryid22": {
    "name": "2026학년도 ELP+ 장학금 신청안내",
-   "hash": "2aae9445a25352f1",
+   "hash": "859b455a173f2acb",
    "at": "2026-12-15",
    "readAt": "2026-12-15",
-   "cardHash": "ba80b44f5fd6fd1b",
-   "summary": "고친 것 없음",
-   "changes": [],
+   "cardHash": "93784d130a38375f",
+   "summary": "원문에 없는 '첨부 선발 기준표 참조' 설명이 섞인 자격 줄을 원문 근거에 맞춰 두 줄(선발 기준 충족 · ELP+ 과목 평점평균 3.5 이상)로 나눴습니다. 나머지 칸은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "학년별 선발 기준(이수학점·ELP+ 과목 평점평균·ELP+ 비교과 프로그램 점수)을 모두 충족한 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "ELP+ 과목 평점평균이 3.5 이상인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "학년별 선발 기준을 모두 충족한 학생(ELP+ 과목 평점평균 3.5 이상 등 학년·입학년도별 이수학점과 비교과 프로그램 점수 기준은 첨부 선발 기준표 참조)"
+    }
+   ],
    "roles": [
     {
      "file": "elig-4sqlq2-1.pdf",
@@ -4542,7 +4561,7 @@
      "hash": "a7ecff960e5d7b6b",
      "role": "content",
      "formStart": "",
-     "why": "ELP+ 장학금의 학년별 선발 기준·선발 방법·지급액을 안내하는 읽는 글이며 학생이 채우는 서식은 없습니다."
+     "why": "2026학년도 ELP+ 장학금의 학년별 선발 기준과 지급액을 담은 읽는 문서이며 학생이 채우는 서식은 없습니다."
     }
    ],
    "pdfs": [],
