@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T01:41:42.836Z",
+ "updatedAt": "2026-12-15T05:27:22.125Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -22,10 +22,6 @@
    "v": "gone",
    "at": "2026-10-20"
   },
-  "https://www.dongguk.edu/article/JANGHAKNOTICE/list?pageNo=2#none": {
-   "v": "list",
-   "at": "2026-12-14"
-  },
   "https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767024": {
    "v": "gone",
    "at": "2026-12-14"
@@ -38,23 +34,11 @@
    "v": "gone",
    "at": "2026-12-14"
   },
-  "https://www.jinjae.kr/main/?gc=877EUFQ": {
-   "v": "login",
-   "at": "2026-12-14"
-  },
-  "https://www.korea.ac.kr/ko/566/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjElMkYwMDAwNjAwMDAwMDAwNjE2ODklMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D": {
-   "v": "other",
-   "at": "2026-11-19"
-  },
   "https://www.kosaf.go.kr/ko/main.do": {
    "v": "home",
    "at": "2026-12-14"
   },
   "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_04_01&naviParam=JH,03,01,08": {
-   "v": "other",
-   "at": "2026-12-14"
-  },
-  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53731&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
    "v": "other",
    "at": "2026-12-14"
   },
@@ -73,10 +57,6 @@
   "https://www.sogang.ac.kr/ko/detail/551490?bbsConfigFk=141&namepage=ScholarshipNotice": {
    "v": "other",
    "at": "2026-12-13"
-  },
-  "https://www.sogang.ac.kr/ko/detail/551597?bbsConfigFk=141&namepage=ScholarshipNotice": {
-   "v": "other",
-   "at": "2026-12-14"
   },
   "https://www.sunkwang.org/user/board/view.php?sq=358&board_code=notice": {
    "v": "other",

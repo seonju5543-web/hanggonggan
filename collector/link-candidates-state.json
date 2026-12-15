@@ -175,22 +175,6 @@
   "round": "2026-12-04",
   "decidedAt": "2026-12-04"
  },
- "kosaf|0774003|board:https://www.kspo.or.kr/kspo/bbs/B0000056/list.do?menuNo=200047": {
-  "ds": "kosaf",
-  "key": "0774003",
-  "url": "",
-  "board": "https://www.kspo.or.kr/kspo/bbs/B0000056/list.do?menuNo=200047",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-11-14",
-  "lastAt": "2026-11-14",
-  "tries": 1,
-  "status": "rejected",
-  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
-  "checks": {},
-  "round": "2026-11-23",
-  "decidedAt": "2026-11-14"
- },
  "kosaf|0774003|https://kua.or.kr/community/notices/2117": {
   "ds": "kosaf",
   "key": "0774003",
@@ -1220,8 +1204,8 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-14",
-  "lastAt": "2026-12-14",
-  "tries": 1,
+  "lastAt": "2026-12-15",
+  "tries": 2,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
   "checks": {
@@ -1229,7 +1213,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-15"
+  "nextAt": "2026-12-18"
  },
  "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
   "ds": "kosaf",
