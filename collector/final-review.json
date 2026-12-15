@@ -4446,12 +4446,25 @@
   },
   "auto-srchenable1srchvotetype1-0rynaoe": {
    "name": "[한국장학재단] 2026학년도 동계방학 중 대학생 청소년 AI 교육지원장학금 사업 대학생 멘토 모집 안내",
-   "hash": "b896443365de4748",
+   "hash": "481541a2d8ca741b",
    "at": "2026-12-15",
    "readAt": "2026-12-15",
    "cardHash": "ce620be46ced0e7b",
    "summary": "고친 것 없음",
-   "changes": [],
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "멘토링 전에 한국장학재단의 사전교육을 받아야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발 후 한국장학재단 사전교육(온라인 및 오프라인)을 받아야 합니다."
+    }
+   ],
    "roles": [
     {
      "file": "form-yatk5o-1.hwp",
@@ -4459,10 +4472,19 @@
      "hash": "b11b6bdb7c507efb",
      "role": "form",
      "formStart": "",
-     "why": "학생이 기본정보·활동계획 등을 직접 채워 한국장학재단에 내는 활동계획서 양식만 들어 있습니다."
+     "why": "학생이 직접 채워 제출하는 활동계획서 양식만 들어 있는 파일입니다."
     }
    ],
-   "pdfs": [],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-srchenable1srchvotetype1-0rynaoe/1-멘토_활동계획서_양식.pdf",
+     "name": "멘토 활동계획서 양식.hwp",
+     "bytes": 145637,
+     "verdict": "ok",
+     "why": "원본 활동계획서 양식의 1~5항과 서명란이 두 쪽에 걸쳐 깨짐 없이 모두 들어 있고 표도 읽을 수 있습니다."
+    }
+   ],
    "problems": []
   },
   "auto-ervicenoticedetail521620": {
