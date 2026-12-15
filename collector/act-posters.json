@@ -2264,14 +2264,6 @@
    "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
    "v": 2
   },
-  "act-1vql06a": {
-   "at": "2026-12-16",
-   "school": "www.skku.edu",
-   "file": "data/act-posters/407489940617fce0.webp",
-   "src": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142897&attachNo=119945",
-   "v": 2,
-   "noRobots": true
-  },
   "act-0islwy2": {
    "at": "2026-12-16",
    "school": "kangwon.ac.kr",
@@ -2316,14 +2308,6 @@
    "v": 2,
    "noRobots": true
   },
-  "act-0uf90e5": {
-   "at": "2026-12-16",
-   "school": "dep.hufs.ac.kr",
-   "file": "data/act-posters/3ee022cbf681f9f3.webp",
-   "src": "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A42_1.png",
-   "v": 2,
-   "noRobots": true
-  },
   "act-1bgpvcz": {
    "at": "2026-12-16",
    "school": "www.cbnu.ac.kr",
@@ -2341,6 +2325,52 @@
    "school": "www.cbnu.ac.kr",
    "none": "글에 그림이 없음",
    "v": 2
+  },
+  "act-1c8ut03": {
+   "at": "2026-12-16",
+   "school": "www.konkuk.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-190n4z7": {
+   "at": "2026-12-16",
+   "school": "www.skku.edu",
+   "file": "data/act-posters/f5945596403f6b5f.webp",
+   "src": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142897&attachNo=119946",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0a1i0ko": {
+   "at": "2026-12-16",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/b4afc4621331a7cc.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_172650.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1qk7j15": {
+   "at": "2026-12-16",
+   "school": "dep.hufs.ac.kr",
+   "file": "data/act-posters/3cbbb7bee74e4d25.webp",
+   "src": "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A43.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1ouowj6": {
+   "at": "2026-12-16",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/c1bbc8d054b7bfa6.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_134949.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1iznu07": {
+   "at": "2026-12-16",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/bf63e6fbe2e00360.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_134714.jpg",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -2436,17 +2466,17 @@
    "https://www.skku.edu/_attach/image/2026/12/fTdGZiBFAUizIIINNNIL.jpg": [
     "act-028kpz1"
    ],
-   "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142897&attachNo=119945": [
-    "act-1vql06a"
+   "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142897&attachNo=119945": [
+    "act-190n4z7"
    ],
-   "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142897&attachNo=119946": [
-    "act-1vql06a"
+   "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142897&attachNo=119946": [
+    "act-190n4z7"
    ],
-   "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142897&attachNo=119947": [
-    "act-1vql06a"
+   "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142897&attachNo=119947": [
+    "act-190n4z7"
    ],
-   "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142897&attachNo=119948": [
-    "act-1vql06a"
+   "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142897&attachNo=119948": [
+    "act-190n4z7"
    ]
   },
   "www.yonsei.ac.kr": {
@@ -2608,6 +2638,18 @@
    ],
    "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_11_101607.png": [
     "act-1og31l9"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_172650.png": [
+    "act-0a1i0ko"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_172705.png": [
+    "act-0a1i0ko"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_134949.png": [
+    "act-1ouowj6"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_134714.jpg": [
+    "act-1iznu07"
    ]
   },
   "www.k-startup.go.kr": {
@@ -3082,20 +3124,17 @@
    "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%A0%9C6%ED%9A%8C%EC%B0%BD%EC%97%85%EA%B2%BD%EC%A7%84%EB%8C%80%ED%9A%8C_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg": [
     "act-0p0onj2"
    ],
-   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A41_1.png": [
-    "act-0uf90e5"
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A41.png": [
+    "act-1qk7j15"
    ],
-   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A42_1.png": [
-    "act-0uf90e5"
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A42.png": [
+    "act-1qk7j15"
    ],
-   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A43_1.png": [
-    "act-0uf90e5"
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A43.png": [
+    "act-1qk7j15"
    ],
-   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A44_1.png": [
-    "act-0uf90e5"
-   ],
-   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/1._%EC%84%9C%EC%9A%B8%EC%B2%AD%EB%85%84%EC%A0%95%EC%B1%85%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC_%EB%AA%A8%EC%A7%91_%ED%8F%AC%EC%8A%A4%ED%84%B0.png": [
-    "act-0uf90e5"
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A44.png": [
+    "act-1qk7j15"
    ]
   },
   "www.kookmin.ac.kr": {
@@ -3534,10 +3573,14 @@
  "commonFiles": {
   "dep.hufs.ac.kr": [
    "data/act-posters/26eb159e9b4f68bf.webp",
-   "data/act-posters/3345ec027611e494.webp"
+   "data/act-posters/3345ec027611e494.webp",
+   "data/act-posters/3ee022cbf681f9f3.webp"
   ],
   "www.knou.ac.kr": [
    "data/act-posters/f7ee7e91efde5260.webp"
+  ],
+  "www.skku.edu": [
+   "data/act-posters/407489940617fce0.webp"
   ]
  },
  "robotsMode": "own-host",
