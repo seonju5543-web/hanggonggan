@@ -2,6 +2,60 @@
  "updatedAt": "2026-12-15",
  "items": [
   {
+   "title": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142865&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "대상",
+     "text": "아래의 조건을 모두 충족하시는 분"
+    }
+   ],
+   "eligibilityLines": [
+    "모집 대상: 아래의 조건을 모두 충족하시는 분",
+    "한국 국적",
+    "학부생, 대학원생",
+    "색맹, 색약이 아니신 분",
+    "안경 미착용자(안경 없이도 참여 가능한 자 포함) 혹은 렌즈 착용 가능한 자 (컬러 렌즈 불가)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-15",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-15",
+   "paidGate": "2026-12-15",
+   "id": "act-00kn3t7",
+   "paidOpen": "로봇 2026-12-15 · 보이던 글과 같은 글"
+  },
+  {
+   "title": "[시립보라매청소년센터] 2027년 청소년 활동 기획단 '유닛(YOUNIT)' 모집",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278862&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-15",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-15",
+   "paidGate": "2026-12-15",
+   "id": "act-0ty967m"
+  },
+  {
    "title": "[고용노동부] 2026 미래내일 일경험 지원사업 비수도권 로컬 AI 메이커스랩 참가자 모집",
    "url": "https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.ulsan?bbsId=BBS_0000000000000309&mId=008001002000000000&dataId=61598",
    "kind": "대외활동",
@@ -6010,35 +6064,6 @@
    "id": "act-0np4eel"
   },
   {
-   "title": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142465&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "대상",
-     "text": "아래의 조건을 모두 충족하시는 분"
-    }
-   ],
-   "eligibilityLines": [
-    "모집 대상: 아래의 조건을 모두 충족하시는 분",
-    "한국 국적",
-    "학부생, 대학원생",
-    "색맹, 색약이 아니신 분",
-    "안경 미착용자(안경 없이도 참여 가능한 자 포함) 혹은 렌즈 착용 가능한 자 (컬러 렌즈 불가)"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "excerptsAt": "2026-11-30",
-   "attachV": 1,
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-11-30",
-   "paidGate": "2026-11-30",
-   "id": "act-1edvtbb"
-  },
-  {
    "title": "2026 ACDC（AI Cyber Defense Contest）개최 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278302&article.offset=0&articleLimit=10",
    "kind": "공모전",
@@ -6991,214 +7016,6 @@
    "campus": "",
    "foundAt": "2026-11-25",
    "id": "act-1w51r0h",
-   "attachV": 1
-  },
-  {
-   "title": "[시립청소년문화교류센터] 2027 시드니 글로벌 인재양성 프로그램 참가자 모집",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278147&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "해외·교류",
-   "excerptsAt": "2026-11-25",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-25",
-   "id": "act-1u74j5o",
-   "attachV": 1
-  },
-  {
-   "title": "제60회 단종문화제 슬로건 공모전 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=278146&article.offset=0&articleLimit=10",
-   "kind": "공모전",
-   "attachments": [],
-   "deadlineHint": null,
-   "eligibilityLines": [
-    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "네이밍·슬로건",
-   "excerptsAt": "2026-11-25",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "foundAt": "2026-11-25",
-   "id": "act-1uh44un",
-   "attachV": 1
-  },
-  {
-   "title": "[봉사] [사회봉사단] 2026 장애인식개선 캠페인 「닿는 말, 보이는 말」 에필로그 체험 부스 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53747&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "일시",
-     "text": "2026년 11월 25일(수) 10:00~17:00"
-    },
-    {
-     "label": "활동기간",
-     "text": "2026년 12월 ~ 2027년 1월 중"
-    },
-    {
-     "label": "대상",
-     "text": "광운대학교 구성원 및 부스 방문하는 누구나 (참여 무료)"
-    }
-   ],
-   "eligibilityLines": [
-    "■ 대상: 광운대학교 구성원 및 부스 방문하는 누구나 (참여 무료)"
-   ],
-   "noticeLines": [
-    "· 신청 방법: 11월 25일 부스에 방문해 현장에서 신청"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "봉사",
-   "excerptsAt": "2026-11-25",
-   "school": "광운대학교",
-   "campus": "",
-   "foundAt": "2026-11-25",
-   "id": "act-1evwcfu",
-   "attachV": 1
-  },
-  {
-   "title": "2026년 여성창업기업 네트워킹 DAY 참여자 모집",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179870",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": "접수기간 2026-11-23 ~ 2026-11-25 18:00 주관기관명 달구벌여성인력개발센터 대상 일반인, 일반기업, 1인 창조기업 창업업력",
-   "deadline": "2026-11-25",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-11-23 ~ 2026-11-25 18:00"
-    },
-    {
-     "label": "일시",
-     "text": "2026년 11월 26일(목) 12:40~16:30"
-    },
-    {
-     "label": "대상",
-     "text": "모두의 창업 등을 준비하거나 재도전하는 여성(예비)창업가"
-    }
-   ],
-   "eligibilityLines": [
-    "대상 : 일반인, 일반기업, 1인 창조기업",
-    "예비창업자, 3년미만",
-    "※(유의)해당 공고는 중소벤처기업부와 창업진흥원이 아닌 민간에서 지원하는 사업으로, 신청부터 관리까지 모든 과정을 해당기관에서 전담",
-    "달구벌여성인력개발센터",
-    "신청대상 : 모두의 창업 등을 준비하거나 재도전하는 여성(예비)창업가"
-   ],
-   "detailsV": 7,
-   "documents": [
-    "참가신청서"
-   ],
-   "documentsV": 1,
-   "excerptsAt": "2026-11-24",
-   "school": "",
-   "campus": "",
-   "host": "창업진흥원 K-Startup",
-   "foundAt": "2026-11-24",
-   "id": "act-03grk3e"
-  },
-  {
-   "title": "[해외봉사] 2026학년도 동계 해외봉사단 추가 모집 안내",
-   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/521305",
-   "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "붙임+지원서(양식).hwp",
-     "url": "https://wise.dongguk.ac.kr/cmmn/fileDown.do?filename=%EB%B6%99%EC%9E%84%2B%EC%A7%80%EC%9B%90%EC%84%9C(%EC%96%91%EC%8B%9D).hwp&filepath=/files/article/servicenotice/521305/&filerealname=3CB9DB05F2B843258FEB977941E8EACF.hwp"
-    }
-   ],
-   "deadlineHint": "접수기간 : 2026. 11. 24.(화 ) 09:00 ~ 11. 27.(금 ) 17:00 까지 ❍ 접수방법 : 방문제출 ( 원칙 ): 학생회관",
-   "deadline": "2026-11-27",
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026. 11. 24.(화 ) 09:00 ~ 11. 27.(금 ) 17:00 까지"
-    },
-    {
-     "label": "활동기간",
-     "text": "2027. 1. 3.( 일 ) ~ 10.( 일 ) *6 박 8 일"
-    },
-    {
-     "label": "모집인원",
-     "text": "30 명 ( 학부 재학생 )"
-    }
-   ],
-   "eligibilityLines": [
-    "지원자격 : ❍ 지원자격",
-    "· 우리대학 학부 재학생( ※ 단, 전체 모집 인원 중 특정학과 재학생 1/3 초과 선발 제한함.)",
-    "· 봉사정신이 투철하며 심신이 건강하고 해외봉사활동에 결격사유가 없는 자",
-    "· 사전교육 및 전체 일정 참여 가능자",
-    "· 사진 / 영상 촬영 및 SNS 활용 가능자 우대",
-    "· 봉사실적이 40 시간 이상인 자 우대",
-    "· 외국어 ( 영어 ) 가능자 우대",
-    "· 2026 하계 해외봉사 선발자 우대"
-   ],
-   "noticeLines": [
-    "❍ 접수기간 : 2026. 11. 24.(화 ) 09:00 ~ 11. 27.(금 ) 17:00 까지"
-   ],
-   "detailsV": 7,
-   "documents": [
-    "지원서 1부",
-    "자기소개서 1부",
-    "해외봉사 계획서 1부",
-    "해외봉사 성실서약서 1부",
-    "질병확인서 1부",
-    "개인정보 및 초상권 수집 · 활용 동의서 1부"
-   ],
-   "documentsV": 1,
-   "field": "봉사",
-   "excerptsAt": "2026-11-24",
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "foundAt": "2026-11-24",
-   "id": "act-11sr4wq",
-   "attachV": 1
-  },
-  {
-   "title": "[일반] [공학교육혁신센터] 2026년 CISCO NETWORKING ACADEMY 겨울 특강 참가자 모집",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=40495&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026.11.24.( 화 ) ~ 11.30.( 월 )"
-    },
-    {
-     "label": "활동기간",
-     "text": "2026.12.1.( 화 ) ~ 2027.2.28.( 일 )"
-    },
-    {
-     "label": "주최",
-     "text": "광운대학교 공학교육혁신센터"
-    }
-   ],
-   "eligibilityLines": [
-    "IT 전공을 시작했거나 앞으로 공부하고 싶은 재학생",
-    "인공지능에 대한 기본 개념을 배우고 싶은 재학생",
-    "IT 분야에 관심이 있고 컴퓨터와 네트워크 기본원리를 배우고 싶은 재학생"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-11-24",
-   "school": "광운대학교",
-   "campus": "",
-   "foundAt": "2026-11-24",
-   "id": "act-1muy8vo",
-   "deadline": "2026-11-30",
-   "deadlineFrom": "원문 기간 · 모집기간: 2026.11.24.( 화 ) ~ 11.30.( 월 )",
    "attachV": 1
   },
   {
