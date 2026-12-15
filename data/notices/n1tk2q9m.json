@@ -1,7 +1,37 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[학부] 2027년도 1학기 세아해암학술장학재단 장학금 신청안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368519&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2-(서식) 자기소개서.docx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368519&attachNo=354292"
+    },
+    {
+     "name": "4-(서식) 과학탐구활동 실행 이력서.docx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368519&attachNo=354293"
+    },
+    {
+     "name": "3-(서식) 포토에세이.docx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368519&attachNo=354294"
+    },
+    {
+     "name": "(서식) 공식 프로그램 참석 확약서.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368519&attachNo=354295"
+    },
+    {
+     "name": "6-(서식) 개인정보 제공 및 사용 동의서_학교 추천 지원자.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368519&attachNo=354296"
+    }
+   ],
+   "deadlineHint": "마감 : 2026. 12. 21( 월 ) 10:00, 재단마감일정으로 인해 기한 엄수 6. 신청방법 : 유레카시스템에서온라인 신청 및 구비서류",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-14"
+  },
   {
    "title": "[대학원] 2027-2028 중국 정부초청 장학생 선발 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368444&article.offset=0&articleLimit=10",

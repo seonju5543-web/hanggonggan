@@ -1,7 +1,39 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "2026년 창업인큐베이팅(ST사전인큐베이팅) 모집",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898691&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-14",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/bf2f75519c3623c3.webp",
+   "desc": "창업지원단에서는 창업 아이템의 비즈니스모델 진단, BM고도화부터 사업계획서 작성, 발표자료 준비까지 진행 및 지원해주는 ST사전인큐베이팅을 모집합니다."
+  },
+  {
+   "title": "2026학년도 고전읽기 토론대회 (\"디지털 사회, 우리는 더 연결되었는가, 더 고립되었는가?\") 안내",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898675&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-14",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/abcb12bc6cec2c1b.webp",
+   "desc": "교양대학 인문사회교양학부에서는 2026 학년도 고전읽기 토론대회를 개최합니다 . 관심 있는 재학생 여러분의 많은 참여 바랍니다 . (참가 신청: https://forms.gle/YrjyBxCZuCHLxC3x6 )"
+  },
+  {
+   "title": "인공지능혁신융합대학사업단 제주RE:Local 선발자 공고",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898659&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-14",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-14",
+   "desc": "아래와 같이 최종 선발자를 공지합니다. 수요조사에 참여해주신 모든 학생분들께 감사드립니다."
+  },
   {
    "title": "A·I·B 컨소시엄 2026 동계 자격증 취득 비교과 프로그램 교육생 모집 안내",
    "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898654&qidx=4691&cate=10&allboard=false&nowpage=1",
@@ -396,38 +428,6 @@
    "src": "4da0b96f",
    "foundAt": "2026-11-17",
    "thumb": "data/news/img/225b5ad72afe1e50.webp"
-  },
-  {
-   "title": "서울과학기술대학교 제43대 총학생회 본선거 투표 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897851&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-17",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-17",
-   "thumb": "data/news/img/14e9c99cac3d6dd1.webp",
-   "desc": "1. 투표 링크 학우 여러분의 소중한 한 표를 행사해 주시기 바랍니다. 2. 투표 기간"
-  },
-  {
-   "title": "IXLab 학부 연구인턴 모집",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897840&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-17",
-   "kind": "채용",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-17",
-   "desc": "서울과학기술대학교 IXLab (Interaction Lab)에서 HCI(Human–Computer Interaction, 인간–컴퓨터 상호작용) 분야 연구에 참여할 학부 연구인턴을 모집합니다."
-  },
-  {
-   "title": "2026학년도 확장형 캡스톤디자인(MINI, PRE, JOINT) 지원사업 추가모집 결과발표",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897831&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-16",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-16",
-   "desc": "안녕하세요. 서울과학기술대학교 앵커사업단입니다. 먼저, 2026학년도 확장형 캡스톤디자인 지원사업 추가모집에 관심을 가지고 신청해 주신 모든 학생 여러분께 감사드립니다."
   }
  ]
 }

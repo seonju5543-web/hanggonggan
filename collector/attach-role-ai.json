@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -926,6 +926,32 @@
      "role": "form",
      "formStart": "",
      "why": "학생이 인적사항·신청유형을 기재하고 서명하는 고대희망 장학금 신청서 서식만 들어 있는 파일입니다."
+    }
+   ]
+  },
+  "auto-srchenable1srchvotetype1-0rynaoe": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "form-yatk5o-1.hwp",
+     "attach": "멘토 활동계획서 양식.hwp",
+     "hash": "b11b6bdb7c507efb",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 활동계획서 양식만 들어 있는 파일입니다."
+    }
+   ]
+  },
+  "auto-leno278833srcategoryid22": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "elig-4sqlq2-1.pdf",
+     "attach": null,
+     "hash": "a7ecff960e5d7b6b",
+     "role": "content",
+     "formStart": "",
+     "why": "ELP+ 장학금의 학년별 선발 기준과 지급액을 안내하는 읽는 글입니다."
     }
    ]
   }

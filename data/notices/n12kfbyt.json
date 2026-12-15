@@ -1,7 +1,25 @@
 {
  "school": "영남대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "2026-2학기 동계방학집중근로프로그램 장학생 선발 발표 및 사전교육 안내",
+   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232941045&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "한국장학재단 2026-2학기 국가근로장학금 사전교육 자료.pdf",
+     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=232941045&attachNo=384516"
+    },
+    {
+     "name": "국가근로 학기당 최대 근로시간 예외대상자 및 구비서류(게시용).hwpx",
+     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=232941045&attachNo=384517"
+    }
+   ],
+   "deadlineHint": "기한: 2026.12.16.(수) 16:00까지 나. 회신 방법: 회신 주소(URL) 접속 → 인증번호 입력 → 선발내역 확인 및 참여 여부 회",
+   "school": "영남대학교",
+   "campus": "",
+   "foundAt": "2026-12-14"
+  },
   {
    "title": "재단법인 함경북도장학회 2027학년도 장학생 모집 안내",
    "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232898241&article.offset=0&articleLimit=10",
@@ -309,34 +327,6 @@
    "school": "영남대학교",
    "campus": "",
    "foundAt": "2026-10-15"
-  },
-  {
-   "title": "2026-2학기 주거안정장학금 학생 매뉴얼(포기 및 반환)",
-   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232076902&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "2026년 장학생 포기 및 반환 매뉴얼.pdf",
-     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=232076902&attachNo=379200"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "영남대학교",
-   "campus": "",
-   "foundAt": "2026-10-14"
-  },
-  {
-   "title": "2026-2학기 주거안정장학금 선발자 교육이수 및 장학생 서약서 제출 안내",
-   "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232076897&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "2026년 장학생 서약서 작성 매뉴얼.pdf",
-     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=232076897&attachNo=379201"
-    }
-   ],
-   "deadlineHint": "제출기한: 2026. 10. 21.(수) 24시까지 - 기한 내 장학생 서약서 미제출 시 장학금 지급 제외 3. 교육이수 및 장학생 서약서 제출",
-   "school": "영남대학교",
-   "campus": "",
-   "foundAt": "2026-10-14"
   }
  ]
 }

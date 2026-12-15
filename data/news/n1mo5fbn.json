@@ -1,7 +1,18 @@
 {
  "school": "세종대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[학생생활상담소] 겨울방학 동안 나를 알아가는 시간! 2026 심리검사 패키지 신청 안내",
+   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897995&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-14",
+   "school": "세종대학교",
+   "campus": "",
+   "src": "8a741b47",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/4f397e41d6ceb3f5.webp",
+   "desc": "이번 겨울방학, 학생생활상담소에서 심리검사 패키지 로 나를 돌아보는 시간을 가져보세요!"
+  },
   {
    "title": "마이크로소프트(Microsoft) 서버 긴급 보안 패치 관련 안내",
    "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=897914&article.offset=0&articleLimit=10",
@@ -151,17 +162,6 @@
    "foundAt": "2026-11-16",
    "thumb": "data/news/img/8cd47120cb15d3bf.webp",
    "desc": "과제가 자꾸 쌓이고 미뤄져서 혼자 답답하고 고민하고 계신가요 ? '잘해야 해'라는 부담감과 완벽주의 때문에 막상 시작조차 하기 힘들었던 마음, 상담 선생님과 함께 세심하게 들여다봐요 . 내 학업 스트레스와 미루기…"
-  },
-  {
-   "title": "웹툰으로 알아보는 상담소 이용 가이드 ③탄 - 진로",
-   "url": "https://www.sejong.ac.kr/kor/intro/notice1.do?mode=view&articleNo=896201&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-13",
-   "school": "세종대학교",
-   "campus": "",
-   "src": "8a741b47",
-   "foundAt": "2026-11-13",
-   "thumb": "data/news/img/6d0f3cf8e064c85e.webp",
-   "desc": "졸업이 다가오는데 아직 뭘 하고 싶은지 모르겠고, 나만 뒤처지는 것 같아 불안하신가요?"
   }
  ]
 }

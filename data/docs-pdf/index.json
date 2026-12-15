@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13",
+ "updatedAt": "2026-12-14",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -188,43 +188,6 @@
     "at": "2026-11-26"
    }
   ],
-  "auto-enoticedoarticleno770709": [
-   {
-    "file": "auto-enoticedoarticleno770709/1-_TGL_장학금__추천서_양식.pdf",
-    "name": "「TGL_장학금」_추천서_양식.docx",
-    "pages": 2,
-    "bytes": 166596,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "e8d70fd5de1f509d",
-    "at": "2026-11-27"
-   },
-   {
-    "file": "auto-enoticedoarticleno770709/2-_TGL_장학금__모집_포스터__국문_.pdf",
-    "name": "「TGL_장학금」_모집_포스터_(국문).pdf",
-    "pages": 1,
-    "bytes": 470160,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "00a4b9117883fb2c",
-    "at": "2026-12-01"
-   },
-   {
-    "file": "auto-enoticedoarticleno770709/3-_TGL_장학금__모집_포스터__영문_.pdf",
-    "name": "「TGL_장학금」_모집_포스터_(영문).pdf",
-    "pages": 1,
-    "bytes": 444000,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "d708a4ce05c0d417",
-    "at": "2026-12-01"
-   }
-  ],
   "auto-archgbn0searchordersort0-0ty595g": [
    {
     "file": "auto-archgbn0searchordersort0-0ty595g/1-2026학년도_공로장학금_선발_계획_및_신청.접수_안내.pdf",
@@ -365,32 +328,6 @@
     "kept": 1,
     "mk": 4,
     "srcHash": "31edf08a26cdb33b",
-    "at": "2026-12-01"
-   }
-  ],
-  "act-0qfezqt": [
-   {
-    "file": "act-0qfezqt/1-1._서부공감_위피스쿨_18기_멘토_모집_요강.pdf",
-    "name": "1. 「서부공감 위피스쿨 18기」 멘토 모집 요강.pdf",
-    "pages": 8,
-    "bytes": 243399,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "726c44b191338c90",
-    "at": "2026-12-01"
-   },
-   {
-    "file": "act-0qfezqt/2-_참고자료__사회적_배려_대상_제출서류.pdf",
-    "name": "(참고자료)_사회적_배려_대상_제출서류.pdf",
-    "pages": 4,
-    "bytes": 128586,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "b190e1236ab6e53e",
     "at": "2026-12-01"
    }
   ],
@@ -1330,12 +1267,12 @@
    "review": true
   },
   "auto-spxboardid5cate8key71224|1. 2026학년도 2학기 응원장학생 선발 공고문.pdf": {
-   "at": "2026-12-11",
+   "at": "2026-12-14",
    "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   },
   "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
-   "at": "2026-12-11",
+   "at": "2026-12-14",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   }

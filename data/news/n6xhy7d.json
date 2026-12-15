@@ -1,7 +1,102 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[일반] 교내 네트워크 서비스 복구 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53858&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "[시설] 교내 정전 발생 및 복구 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53855&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "kind": "생활",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "노원구 일대 외부 정전으로 교내 전체에 일시 정전이 발생하였으며, 현재는 전력 공급이 정상화되었음을 알려드리오니 이용에 참고하여 주시기 바랍니다."
+  },
+  {
+   "title": "[학사] 2027학년도 1학기 복학 일정 및 절차 안내 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53854&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "1. 복학신청기간: 2027. 2. 1.(월) ~ 2. 26.(금) 신청방법 신청 기간 일반복학 (복학예정학기에 복학) 인터넷신청 ▸ 2027.03.22.(월) 개강 후 3주 월반복학 (복학예정학기보다 한학기 일찍…"
+  },
+  {
+   "title": "[학사] 2027학년도 1학기 휴학 일정 및 절차 안내 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53853&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "1. 장학생의 등록 후 휴학 제도 폐지 : 아래 학생복지팀 \"[필독] 교내장학제도 개편 안내(2020학년도 1학기부터 적용)\" 공지 링크 참조"
+  },
+  {
+   "title": "[일반] 2026학년도 4분기 운동건강센터 회원모집(12/18(금)까지 접수)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53852&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "- 모 집 대 상 : 광운대학교 학부생 , 교수 , 교직원 - 이 용 기 간 : 2026 년 12 월 21 일 (월 ) ~ 2027 년 02 월 26 일 ( 금 )"
+  },
+  {
+   "title": "[일반] 광운대학교 정규직원 채용 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53850&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "광운대학교 2026학년도 후반기 정규직원 채용 공고 첨단연구와 융합교육으로 빛나는 광운대학교를 함께 만들어갈 인재를 찾습니다 접수기간 2026. 12. 15.(화) ~ 12. 24.(목) 14시까지 모집분야…"
+  },
+  {
+   "title": "[일반] [공학교육혁신센터] 행정조교 모집(~12/27)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53847&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "교육혁신원 공학교육혁신센터에서는 근면성실하게 근무할 행정조교 1명 (재학,휴학 중 근무가능) 을 모집합니다. 자세한 내용은 아래 공고문을 확인바랍니다.",
+   "thumb": "data/news/img/6f102c18b6887a0d.webp"
+  },
+  {
+   "title": "[일반] 내PC지키미를 이용한 PC보안 및 알약 점검 협조 요청",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53849&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "사이버 보안 침해 사고의 교내 발생을 예방하기 위하여 PC보안 점검사항을 안내하오니 적극 동참하여 주시기 바랍니다. 요청사항 업무용 PC에는 반드시 ‘내PC 지키미’ 를 설치하여 주시기 바랍니다."
+  },
+  {
+   "title": "[일반] 불법 소프트웨어, 이미지, 폰트 사용 및 배포 방지를 위한 협조 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53848&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-14",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-14",
+   "desc": "최근 S/W업체들이 경영여건 변화와 실적개선 필요성 등으로 인해 라이선스 준수 여부 점검을 강화하고 있으며, 관련 법무법인을 통한 저작권 침해 경고 및 내용증명 발송 사례도 발생하고 있사오니 각 부서 및 학과에서는…"
+  },
   {
    "title": "[국제학생] 2027학년도 1학기 학부 외국인 신·편입생 2차 모집 필기고사 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53844&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -327,103 +422,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-01",
    "desc": "강의평가 결과는 수업의 질을 개선하는 데 매우 중요한 자료로 활용되므로 , 학생 여러분의 엄정하고 성실한 평가가 필요합니다 . 강의평가는 익명으로 처리 되며 , 강의 담당 교 · 강사나 운영 담당자도 누구의…"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용(관리처 시설안전관리팀 전기안전관리자)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53769&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-01",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 전기안전관리자 업무 등 지원 자격 전기안전관리자 무제한 선임 가능한 자(하위 항목 중 1개에 해당하는 자)"
-  },
-  {
-   "title": "[일반] DDM 청년창업센터 유니콘 '청년창업 프로그램'(2026 DDM Startup Home Coming) 참석 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53768&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-01",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/bb8838fd75d84201.webp",
-   "desc": "동대문에서 시작해 성장으로 증명한 청년 창업가들이 다시 한자리에 모입니다 . 지난 1 년의 변화를 돌아보고 , 2027 년 창업을 준비하는 모든 분께 필요한 이야기만 담았습니다 . 선배 창업가들의 생생한 성장…"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(동해문화예술관 운영팀)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53766&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-01",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 동해문화예술관 재무·회계 업무 등 지원 자격"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(총무처 재무팀)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53759&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-30",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-30",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 1. 대학혁신사업 입찰, 업체 선정 (물품, 용역, 시설공사 등)"
-  },
-  {
-   "title": "[일반] [신용보증기금] Sound+2026 참가 안내(12.8.(화)~12.9.(수))",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53757&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-30",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-30",
-   "thumb": "data/news/img/b8d54affbcc9ce63.webp",
-   "desc": "Numerous Dots, One Sound, 수많은 점을 이어 하나의 큰 울림으로 다가오는 12월, 신용보증기금의 스타트업 성장지원 행사 「SOUND+ 2026」이 NEST 광진에서 개최됩니다."
-  },
-  {
-   "title": "[학생] 장소사용 신청 안내(2026년 12월)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53754&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-27",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-27",
-   "desc": "2026 년 12 월 장소 ( 풋살구장 , 농구장 ) 사용을 아래와 같이 안내 및 신청 , 접수하오니 사용을 원하시는 교내 구성원은 기간 내에 신청해 주시기 바랍니다 ."
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(교육대학원 교학팀)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53753&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-26",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-26",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 교육대학원 교학팀 행정업무 등 지원 자격"
-  },
-  {
-   "title": "[일반] ※신청기간변경 [HUSS-글로벌공생] 모집 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53731&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-23",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/1d602483b3208a2d.webp",
-   "desc": "모집 안내 포스타\"> 글로벌 공생 HUSS사업단X경실련X현대자동차가 함께하는 ESG 상생캠퍼스 프로그램 안내드립니다."
-  },
-  {
-   "title": "[학사] 2027학년도 전기 대학원 학석사연계과정 지원 학생 모집(12.14~12.28)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53750&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-11-25",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-11-25",
-   "desc": "(2027.9 월 또는 2028.3 월 입학 예정 ) 1. 대학원 학 ․ 석사연계과정에 지원 학생 모집사항 안내 학 ․ 석사연계과정 : 학사과정과 석사과정을 연계하여 학사 및 석사과정 수업연한을 각각 1 학기씩 단축"
   }
  ]
 }

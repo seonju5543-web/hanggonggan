@@ -1,7 +1,25 @@
 {
  "school": "한국외국어대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[공통][교외] 2027년 상반기 위드다문화 장학생 선발",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276478/artclView.do",
+   "attachments": [
+    {
+     "name": "1. 위드다문화 장학사업 규정 (2).pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155995/download.do"
+    },
+    {
+     "name": "2. 위드다문화 장학사업 지원 신청서 (2).hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155996/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-14"
+  },
   {
    "title": "[글로벌][교내] 2026학년도 2학기 면학장학금 추가 지급 안내",
    "url": "https://dep.hufs.ac.kr/bbs/student/2431/276393/artclView.do",
@@ -662,20 +680,6 @@
    "school": "한국외국어대학교",
    "campus": "",
    "foundAt": "2026-10-15"
-  },
-  {
-   "title": "[공통][교내]2026학년도 창업장학금 신청 안내(~11/27)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/269128/artclView.do",
-   "attachments": [
-    {
-     "name": "창업장학금 공고문.hwp",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/151948/download.do"
-    }
-   ],
-   "deadlineHint": "신청기간 : 2026. 10. 27.(화) ~ 11. 27.(금) 23:59까지 심의 및 선정 : 2026. 11. ~ 12. 중 (서면 심의)",
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-10-14"
   }
  ]
 }

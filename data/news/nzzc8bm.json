@@ -1,7 +1,18 @@
 {
  "school": "가천대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "2026학년도 전기 최종 졸업사정 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/128119/artclView.do",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-14",
+   "desc": "1. 최종 졸업사정 : 2027.01.21(목) ~ 01.27(수) (해당기간 동안 사정결과 오류 표시될 수 있음)"
+  },
   {
    "title": "교내 시험 응시 및 평가 관련 (AI 등)부정행위 방지 유의사항 안내",
    "url": "https://www.gachon.ac.kr/bbs/kor/475/127731/artclView.do",

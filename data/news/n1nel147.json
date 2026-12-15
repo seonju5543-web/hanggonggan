@@ -1,7 +1,34 @@
 {
  "school": "계명대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[학생상담센터] 2026학년도 학기제 집단상담 (동계방학) 프로그램 안내",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272457&pageOrder=0&cmd=2&parm_bod_uid=272457&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
+   "postedAt": "2026-12-14",
+   "school": "계명대학교",
+   "campus": "",
+   "src": "9a241a98",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "[산학연협력단지사업단]「산학연협력단지 조성사업 3차년도 모빌리티 기술닥터 지원사업 (3차)」",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272457&pageOrder=0&cmd=2&parm_bod_uid=272453&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
+   "postedAt": "2026-12-14",
+   "school": "계명대학교",
+   "campus": "",
+   "src": "9a241a98",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "[K-Cloud] 2026학년도 2학기 K-Cloud 융합 성장 페스타 개최",
+   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272457&pageOrder=0&cmd=2&parm_bod_uid=272450&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
+   "postedAt": "2026-12-14",
+   "school": "계명대학교",
+   "campus": "",
+   "src": "9a241a98",
+   "foundAt": "2026-12-14"
+  },
   {
    "title": "[국제학연구소] 제75회 계명국제학포럼 개최 안내",
    "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=272391&pageOrder=0&cmd=2&parm_bod_uid=272391&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
@@ -233,34 +260,6 @@
    "campus": "",
    "src": "9a241a98",
    "foundAt": "2026-11-16"
-  },
-  {
-   "title": "2026학년도 학생성공 전공설계 Follow-up 프로그램 안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271943&pageOrder=0&cmd=2&parm_bod_uid=271943&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-13",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-13"
-  },
-  {
-   "title": "실크로드연구원 '실크로드의 누들과 신라의 음식 문화' 학술회의 개최 안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271943&pageOrder=0&cmd=2&parm_bod_uid=271940&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-13",
-   "kind": "행사",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-13"
-  },
-  {
-   "title": "2026학년도 하반기 계명가족 사랑의 헌혈 안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&cmd=2&parm_bod_uid=271933&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-13",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-13"
   }
  ]
 }

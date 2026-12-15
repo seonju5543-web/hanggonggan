@@ -1,7 +1,34 @@
 {
  "school": "가천대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "2026-2학기 장학사정관(국가장학금 2유형 대응) 장학금 지급 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128114/artclView.do",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "[메디컬] 2026 동계방학 집중근로 프로그램 장학생 선발 결과 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128105/artclView.do",
+   "attachments": [
+    {
+     "name": "붙임 1. 2026 동계방학 집중근로 선발자 명단.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/160665/download.do"
+    },
+    {
+     "name": "붙임 2. 2026년 동계방학 집중근로 프로그램 학생선발 결과 확인 방법.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/160666/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2026-12-14"
+  },
   {
    "title": "[글로벌] 2026-동계방학 집중근로 프로그램 장학생 선발 결과 안내",
    "url": "https://www.gachon.ac.kr/bbs/kor/478/128083/artclView.do",

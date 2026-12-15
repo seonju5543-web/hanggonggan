@@ -1,7 +1,26 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-14",
+ "updatedAt": "2026-12-15",
  "items": [
+  {
+   "title": "[학사행정팀] 2026-2학기 정기 수업평가 실시 안내 <기간 연장>",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278822&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-14",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-14",
+   "desc": "2026-2학기에 개설된 학부 교과목을 대상으로 정기 수업평가 실시 기간을 연장하오니, 학생 여러분들의 많은 참여를 부탁드립니다."
+  },
+  {
+   "title": "2026-2학기 ELP+ 비교과 프로그램 점수 입력 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278820&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-14",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-14"
+  },
   {
    "title": "[학사행정팀] 2026-2학기 성적확인 및 정정 요청함 실시 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278732&article.offset=0&articleLimit=10",
@@ -408,27 +427,6 @@
    "foundAt": "2026-11-24",
    "thumb": "data/news/img/db98e2c05e0922a3.webp",
    "desc": "학생이 말하고 총장이 듣는다 AI와 AX(인공지능 전환)의 시대를 맞이하여 우리의 교육의 방향성을 함께 고민하고, 총장님과 학생들이 함께 생각을 나누는 소통의 자리를 마련하여 안내합니다!"
-  },
-  {
-   "title": "[총학생회] 2027학년도 총학생회장단 및 단과대학생회장 선거 (~11월25일 18:30까지)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278139&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-24",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/1f5cb28c04fb167c.webp",
-   "desc": "<2026 가톨릭대학교 총선거 참여 독려> 현재 진행중인 총학생회장단, 단과대학생회장 선거에 여러분의 적극적인 참여를 부탁드립니다. ◎ 선거일정: 11월23일(월) 09:30~11월25일(수) 18:30 ◎"
-  },
-  {
-   "title": "[학사행정팀] 2027학년도 1학기 복수전공/부전공 변경 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278111&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-24",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-24"
   }
  ]
 }
