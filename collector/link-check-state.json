@@ -1,23 +1,4 @@
 {
- "http://wongangnam.com/archives/community/2027%ED%95%99%EB%85%84%EB%8F%84-%EA%B0%95%EB%82%A8%EC%9E%A5%ED%95%99%ED%9A%8C-19%EA%B8%B0-%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EA%B3%B5%EA%B3%A0": {
-  "lastAt": "2026-11-27",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "final": "http://wongangnam.com/archives/community/2027%ED%95%99%EB%85%84%EB%8F%84-%EA%B0%95%EB%82%A8%EC%9E%A5%ED%95%99%ED%9A%8C-19%EA%B8%B0-%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EA%B3%B5%EA%B3%A0?ckattempt=1",
-  "v": "post",
-  "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
- "http://www.boeun.go.kr/janghak/selectBbsNttView.do?key=1036&bbsNo=243&nttNo=228303": {
-  "lastAt": "2026-11-27",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-27",
-  "n": 0,
-  "confirmed": false
- },
  "http://www.hsf.or.kr/bbs/board.php?bo_table=s5_1&wr_id=105": {
   "lastAt": "2026-11-26",
   "lastV": "post",
@@ -303,15 +284,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://bohae-scholarship.kr/bbs/board.php?bo_table=notice&wr_id=265": {
-  "lastAt": "2026-11-28",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-28",
-  "n": 0,
-  "confirmed": false
- },
  "https://cafe.naver.com/borimseoul/607": {
   "lastAt": "2026-11-20",
   "lastV": "post",
@@ -327,15 +299,6 @@
   "why": "본문에 그 공고 제목",
   "v": "post",
   "at": "2026-12-05",
-  "n": 0,
-  "confirmed": false
- },
- "https://cbck.or.kr/cafl/Resources?no=20261403": {
-  "lastAt": "2026-11-20",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-20",
   "n": 0,
   "confirmed": false
  },
@@ -1191,15 +1154,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://dep.hufs.ac.kr/bbs/student/2436/275897/artclView.do": {
-  "lastAt": "2026-12-13",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-12-13",
-  "n": 0,
-  "confirmed": false
- },
  "https://dep.hufs.ac.kr/bbs/student/2436/275898/artclView.do": {
   "lastAt": "2026-12-15",
   "lastV": "post",
@@ -1224,15 +1178,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-12-15",
-  "n": 0,
-  "confirmed": false
- },
- "https://eng.korea.ac.kr/square/scholarship_view.html?no=21": {
-  "lastAt": "2026-11-25",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-25",
   "n": 0,
   "confirmed": false
  },
@@ -2522,15 +2467,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-12-03",
-  "n": 0,
-  "confirmed": false
- },
- "https://mjsf.co.kr/default/board/01.php?com_board_basic=read_form&com_board_idx=18&com_board_id=1": {
-  "lastAt": "2026-11-20",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-20",
   "n": 0,
   "confirmed": false
  },
@@ -8609,11 +8545,6 @@
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
- "https://www.e-tgl.com/kr/cs/cs_news_view.do?boardSeq=NOTICE-20261126-135816-141140": {
-  "lastAt": "2026-12-03",
-  "lastV": "unread",
-  "why": "글 표지도 제목도 없음(판정 불가)"
- },
  "https://www.emons.co.kr/company/notice/notice_view.php?&page=1&num=8138": {
   "lastAt": "2026-11-25",
   "lastV": "post",
@@ -9787,15 +9718,6 @@
   "final": "https://www.gachon.ac.kr/kor/1146/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa29yJTJGNDc4JTJGMTI4MTE0JTJGYXJ0Y2xWaWV3LmRvJTNG",
   "v": "post",
   "at": "2026-12-15",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.handokmuseum.com/company/notice.php?ptype=view&idx=42577&code=notice_c": {
-  "lastAt": "2026-11-20",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-20",
   "n": 0,
   "confirmed": false
  },
@@ -11485,15 +11407,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-12-09",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.jangseong.go.kr/home/www/news/jangseong/notice/show/6675": {
-  "lastAt": "2026-11-20",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-20",
   "n": 0,
   "confirmed": false
  },
@@ -23413,11 +23326,6 @@
  },
  "https://www.wando.go.kr/wando/sub.cs?m=1040&nttId=10014737&pBoardId=BBSMSTR_000000000197": {
   "lastAt": "2026-12-06",
-  "lastV": "unread",
-  "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
- },
- "https://www.wonju.go.kr/www/selectBbsNttView.do?key=211&bbsNo=1&nttNo=478878": {
-  "lastAt": "2026-11-21",
   "lastV": "unread",
   "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
  },

@@ -384,22 +384,6 @@
   "round": "2026-12-31",
   "decidedAt": "2026-12-04"
  },
- "kosaf|2000204008|board:https://council.wonju.go.kr/content/news/photoGallery.html": {
-  "ds": "kosaf",
-  "key": "2000204008",
-  "url": "",
-  "board": "https://council.wonju.go.kr/content/news/photoGallery.html",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-10-14",
-  "lastAt": "2026-11-13",
-  "tries": 3,
-  "status": "pending",
-  "why": "게시판 목록(9줄)에서 그 글을 하나로 못 고름",
-  "checks": {},
-  "round": "2026-12-11",
-  "nextAt": "2026-11-20"
- },
  "kosaf|2000204008|board:https://www.wonju.go.kr/www/index.do": {
   "ds": "kosaf",
   "key": "2000204008",
@@ -415,22 +399,6 @@
   "checks": {},
   "round": "2026-12-11",
   "nextAt": "2026-11-22"
- },
- "kosaf|2000204008|board:https://www.wonju.go.kr/www/selectBbsNttList.do?bbsNo=1119&key=5251&": {
-  "ds": "kosaf",
-  "key": "2000204008",
-  "url": "",
-  "board": "https://www.wonju.go.kr/www/selectBbsNttList.do?bbsNo=1119&key=5251&",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-10-18",
-  "lastAt": "2026-11-06",
-  "tries": 5,
-  "status": "rejected",
-  "why": "게시판 목록(9줄)에서 그 글을 하나로 못 고름 — 5번째라 그만 봅니다",
-  "checks": {},
-  "round": "2026-12-11",
-  "decidedAt": "2026-11-06"
  },
  "kosaf|2000204008|https://www.wonju.go.kr/www/selectBbsNttView.do?key=211&bbsNo=1&nttNo=478878": {
   "ds": "kosaf",
@@ -871,25 +839,6 @@
   "decidedAt": "2026-11-16",
   "also": []
  },
- "kosaf|2700003009|https://apply.kfas.or.kr/apply_board/view.php?seq=3363&types=103": {
-  "ds": "kosaf",
-  "key": "2700003009",
-  "url": "https://apply.kfas.or.kr/apply_board/view.php?seq=3363&types=103",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "--> 2 2026-11-02 [문우림]문우림 제6기 선발 내용 관련 (11/9~12/11)",
-  "firstAt": "2026-11-14",
-  "lastAt": "2026-11-14",
-  "tries": 1,
-  "status": "rejected",
-  "why": "다른 화면이 열림(다른 글이 열림(제목 불일치))",
-  "checks": {
-   "C": "ok",
-   "L": "fail"
-  },
-  "round": "2026-12-11",
-  "decidedAt": "2026-11-14"
- },
  "kosaf|2700004002|board:https://www.ikef.or.kr/page.php?id=/kj/scholar_schedule": {
   "ds": "kosaf",
   "key": "2700004002",
@@ -986,22 +935,6 @@
   },
   "round": "2026-12-13",
   "decidedAt": "2026-12-13"
- },
- "kosaf|2700058001|board:http://www.songwon.or.kr/pc/news/gallery": {
-  "ds": "kosaf",
-  "key": "2700058001",
-  "url": "",
-  "board": "http://www.songwon.or.kr/pc/news/gallery",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-11-14",
-  "lastAt": "2026-11-15",
-  "tries": 2,
-  "status": "pending",
-  "why": "게시판 목록(9줄)에서 그 글을 하나로 못 고름",
-  "checks": {},
-  "round": "2026-11-15",
-  "nextAt": "2026-11-18"
  },
  "kosaf|2700068003|https://www.yongwoon.co.kr/board/?mod=document&uid=317": {
   "ds": "kosaf",
@@ -1185,8 +1118,8 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-12",
-  "lastAt": "2026-12-13",
-  "tries": 2,
+  "lastAt": "2026-12-16",
+  "tries": 3,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
   "checks": {
@@ -1194,7 +1127,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-16"
+  "nextAt": "2026-12-23"
  },
  "kosaf|2700605002|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
   "ds": "kosaf",
@@ -1464,38 +1397,6 @@
   "decidedAt": "2026-12-06",
   "verifiedAt": "2026-12-06",
   "also": []
- },
- "kosaf|2701295001|board:http://www.cbck.or.kr/Board/K7120": {
-  "ds": "kosaf",
-  "key": "2701295001",
-  "url": "",
-  "board": "http://www.cbck.or.kr/Board/K7120",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-10-17",
-  "lastAt": "2026-10-17",
-  "tries": 1,
-  "status": "rejected",
-  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
-  "checks": {},
-  "round": "2026-12-11",
-  "decidedAt": "2026-10-17"
- },
- "kosaf|2701295001|board:https://cbck.or.kr/Board/K7120": {
-  "ds": "kosaf",
-  "key": "2701295001",
-  "url": "",
-  "board": "https://cbck.or.kr/Board/K7120",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-10-13",
-  "lastAt": "2026-10-20",
-  "tries": 2,
-  "status": "rejected",
-  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
-  "checks": {},
-  "round": "2026-12-11",
-  "decidedAt": "2026-10-20"
  },
  "kosaf|2701295001|https://cbck.or.kr/cafl/Resources?no=20261403": {
   "ds": "kosaf",
@@ -1842,6 +1743,22 @@
   "decidedAt": "2026-12-05",
   "verifiedAt": "2026-12-05",
   "also": []
+ },
+ "kosaf|2704166003|board:http://hjyf.or.kr/bbs/board.php?tbl=bbs31": {
+  "ds": "kosaf",
+  "key": "2704166003",
+  "url": "",
+  "board": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-16",
+  "lastAt": "2026-12-16",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2026-12-18",
+  "nextAt": "2026-12-17"
  },
  "kosaf|2704215001|http://www.pyeongnae.co.kr/bbs/board.php?bo_table=notice&wr_id=206": {
   "ds": "kosaf",
