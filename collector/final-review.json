@@ -4837,6 +4837,35 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "auto-dmodeviewduid53867tpage1": {
+   "name": "[국제학생] [유학생 장학] TGL 외국인 유학생 장학생 선발 안내",
+   "hash": "31e133e9cab25545",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "192256eb22c66e65",
+   "summary": "제목에서 게시판 말머리 [유학생 장학]을 뗐고, 나머지 줄은 원문과 맞아 그대로 두고 근거 문구를 붙였습니다.",
+   "changes": [
+    {
+     "field": "title",
+     "label": "제목",
+     "kind": "set",
+     "before": "[유학생 장학] TGL 외국인 유학생 장학생 선발 안내",
+     "after": "TGL 외국인 유학생 장학생 선발 안내"
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-l0epoc-1.pdf",
+     "attach": null,
+     "hash": "3608001c56b2bf98",
+     "role": "content",
+     "formStart": "",
+     "why": "태웅로직스 TGL장학금 선발 안내 포스터로 자격·우대·금액·서류·모집기간이 담긴 읽는 글이며 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
  "updatedAt": "2026-12-16"
