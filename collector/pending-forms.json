@@ -1558,6 +1558,32 @@
    "added": "2026-12-14",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-sknou51825439artclviewdo",
+   "name": "[장학] [산학협력단] 2026. 2학기 국가근로장학생 선발 안내",
+   "target": "2026. 2학기 국가근로장학생 선발 안내",
+   "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-5menuid100ptabno5siteno2-0dpwe9k",
+   "name": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
+   "target": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가",
+   "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-sknou51823901artclviewdo",
+   "name": "[장학] 2027. 1학기 후생복지장학[곰두리(장애), 아동시설퇴소, 실버, 청년, 글로벌] 신청",
+   "target": "2027. 1학기 후생복지장학[곰두리(장애), 아동시설",
+   "added": "2026-12-16",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2026-12-16"
   }
  ]
 }

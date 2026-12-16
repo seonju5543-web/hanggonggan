@@ -1,7 +1,29 @@
 {
  "school": "숭실대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "채용 2027-1학기 자연과학대학 교육연구조교 모집 공고",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1%ED%95%99%EA%B8%B0-%EC%9E%90%EC%97%B0%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91-%EA%B3%B5%EA%B3%A0&keyword",
+   "postedAt": "2026-12-15",
+   "kind": "채용",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-16",
+   "desc": "모집요건 가. 지원자격 : 본교 대학원 석·박사과정 재학생 및 입학예정자"
+  },
+  {
+   "title": "학사 2026학년도 겨울계절제 졸업예정자 대상 조기 취업자의 출석 대체 인정제도 안내(학사과정)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2026%ED%95%99%EB%85%84%EB%8F%84-%EA%B2%A8%EC%9A%B8%EA%B3%84%EC%A0%88%EC%A0%9C-%EC%A1%B8%EC%97%85%EC%98%88%EC%A0%95%EC%9E%90-%EB%8C%80%EC%83%81-%EC%A1%B0%EA%B8%B0-%EC%B7%A8%EC%97%85%EC%9E%90%EC%9D%98&keyword",
+   "postedAt": "2026-12-15",
+   "kind": "학사",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/173b6bb5f46c3bea.webp"
+  },
   {
    "title": "학사 2026 겨울방학 학사경고자 및 학사경고위험군 대상 상담 프로그램 안내",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2026-%EA%B2%A8%EC%9A%B8%EB%B0%A9%ED%95%99-%ED%95%99%EC%82%AC%EA%B2%BD%EA%B3%A0%EC%9E%90-%EB%B0%8F-%ED%95%99%EC%82%AC%EA%B2%BD%EA%B3%A0%EC%9C%84%ED%97%98%EA%B5%B0-%EB%8C%80%EC%83%81-%EC%83%81%EB%8B%B4&keyword",
@@ -413,29 +435,6 @@
    "src": "3b348584",
    "foundAt": "2026-11-27",
    "thumb": "data/news/img/8ee2234448448f5c.webp"
-  },
-  {
-   "title": "채용 2027년 숭실대학교 입학처 입학팀 단시간 근로자 채용공고",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=108520&keyword",
-   "postedAt": "2026-11-26",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-26",
-   "desc": "1. 모집 관련 사항 가 . 모집 인원 : O명 / 2027. 1. 1.(금 ) 임용 예정"
-  },
-  {
-   "title": "학사 2026학년도 2학기 학부 재학생 기말 강의평가 실시 안내[2026. 11. 24.(화) ~ 12. 7.(월)]",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2026%ED%95%99%EB%85%84%EB%8F%84-2%ED%95%99%EA%B8%B0-%ED%95%99%EB%B6%80-%EC%9E%AC%ED%95%99%EC%83%9D-%EA%B8%B0%EB%A7%90-%EA%B0%95%EC%9D%98%ED%8F%89%EA%B0%80-%EC%8B%A4%EC%8B%9C-%EC%95%88%EB%82%B42026-1&keyword",
-   "postedAt": "2026-11-24",
-   "kind": "학사",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/98b49caead29b0a3.webp",
-   "desc": "2026학년도 2학기 학부 기말 강의평가 를 다음과 같이 실시하니 재학생 여러분의 많은 관심과 적극적인 참여를 부탁드립니다."
   }
  ]
 }

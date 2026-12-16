@@ -1,7 +1,49 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[등록/장학] 2027년도 인슐레이션코리아 드림재단 장학생 선발 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53860&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "attachments": [
+    {
+     "name": "부설기관",
+     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
+    },
+    {
+     "name": "부설연구기관",
+     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
+    },
+    {
+     "name": "연구지원팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
+    },
+    {
+     "name": "연구진흥팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
+    },
+    {
+     "name": "경영관리팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
+    },
+    {
+     "name": "기술지주회사",
+     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
+    },
+    {
+     "name": "Attachment 20261214 2027년_인슐레이션코리아_드림재단_장학생_선발_공고(국문).pdf",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35763&ano=53860"
+    },
+    {
+     "name": "Attachment 20261214 2027_Scholarship_Selection_Announcement_by_the_Insulation_Korea_Dream_Foundation",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35764&ano=53860"
+    }
+   ],
+   "deadlineHint": "신청 기간 : 2026.12.28.(월) ~ 2027.01.04.(월) 15:00까지 - 신청 방법 : 신청 서류 작성 및 구비 후 메일 접수(",
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
   {
    "title": "[등록/장학] 2026학년도 2학기 화도/동해/대응 장학금 지급 (예정)안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53857&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -411,15 +453,6 @@
    "school": "광운대학교",
    "campus": "",
    "foundAt": "2026-10-16"
-  },
-  {
-   "title": "[일반] [공지] 2026학년도 1학기 로봇특성화대학재정지원사업 양성학생 장학금 신청 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53475&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "attachments": [],
-   "deadlineHint": "신청기간 : 2026. 10. 14.( 수 ) ~ 2026. 10. 20.( 화 ) ​ ​ ​○ 신청방법 : https://airobot.kwu",
-   "school": "광운대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
   }
  ]
 }

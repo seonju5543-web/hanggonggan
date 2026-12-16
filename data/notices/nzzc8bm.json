@@ -1,6 +1,6 @@
 {
  "school": "가천대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
   {
    "title": "2026-2학기 장학사정관(국가장학금 2유형 대응) 장학금 지급 안내",
@@ -683,46 +683,6 @@
    "school": "가천대학교",
    "campus": "",
    "foundAt": "2026-10-16"
-  },
-  {
-   "title": "[공통] └ RE:(긴급-생활비)2026-2학기 (재)효림장학재단 장학생 추가 선발 안내",
-   "url": "https://www.gachon.ac.kr/bbs/kor/478/126163/artclView.do",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "가천대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
-  },
-  {
-   "title": "[공통] └ RE:(긴급-생활비)2026-2학기 (재)효림장학재단 장학생 선발 결과 안내",
-   "url": "https://www.gachon.ac.kr/bbs/kor/478/126162/artclView.do",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "가천대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
-  },
-  {
-   "title": "[공통] (생활비)2027년도 두산연강재단 대학 장학생 선발 안내",
-   "url": "https://www.gachon.ac.kr/bbs/kor/478/126084/artclView.do",
-   "attachments": [
-    {
-     "name": "두산연강재단(2027)-자주묻는질문(QA).pdf",
-     "url": "https://www.gachon.ac.kr/bbs/kor/478/156831/download.do"
-    },
-    {
-     "name": "두산연강재단(2027)-추천서(재단양식).docx",
-     "url": "https://www.gachon.ac.kr/bbs/kor/478/156832/download.do"
-    },
-    {
-     "name": "두산연강재단(2027)-선발공고문.pdf",
-     "url": "https://www.gachon.ac.kr/bbs/kor/478/156833/download.do"
-    }
-   ],
-   "deadlineHint": "접수기간 : 2026년 10월 14일(수) ~ 11월 13일(금) 18시까지 3. 접수 방법 : 두산연강재단 홈페이지에서 신청 4. 장 학 금",
-   "school": "가천대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
   }
  ]
 }

@@ -4446,12 +4446,25 @@
   },
   "auto-srchenable1srchvotetype1-0rynaoe": {
    "name": "[한국장학재단] 2026학년도 동계방학 중 대학생 청소년 AI 교육지원장학금 사업 대학생 멘토 모집 안내",
-   "hash": "b896443365de4748",
+   "hash": "481541a2d8ca741b",
    "at": "2026-12-15",
    "readAt": "2026-12-15",
    "cardHash": "ce620be46ced0e7b",
    "summary": "고친 것 없음",
-   "changes": [],
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "멘토링 전에 한국장학재단의 사전교육을 받아야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발 후 한국장학재단 사전교육(온라인 및 오프라인)을 받아야 합니다."
+    }
+   ],
    "roles": [
     {
      "file": "form-yatk5o-1.hwp",
@@ -4459,10 +4472,19 @@
      "hash": "b11b6bdb7c507efb",
      "role": "form",
      "formStart": "",
-     "why": "학생이 기본정보·활동계획 등을 직접 채워 한국장학재단에 내는 활동계획서 양식만 들어 있습니다."
+     "why": "학생이 직접 채워 제출하는 활동계획서 양식만 들어 있는 파일입니다."
     }
    ],
-   "pdfs": [],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-srchenable1srchvotetype1-0rynaoe/1-멘토_활동계획서_양식.pdf",
+     "name": "멘토 활동계획서 양식.hwp",
+     "bytes": 145637,
+     "verdict": "ok",
+     "why": "원본 활동계획서 양식의 1~5항과 서명란이 두 쪽에 걸쳐 깨짐 없이 모두 들어 있고 표도 읽을 수 있습니다."
+    }
+   ],
    "problems": []
   },
   "auto-ervicenoticedetail521620": {
@@ -4529,12 +4551,31 @@
   },
   "auto-leno278833srcategoryid22": {
    "name": "2026학년도 ELP+ 장학금 신청안내",
-   "hash": "2aae9445a25352f1",
+   "hash": "859b455a173f2acb",
    "at": "2026-12-15",
    "readAt": "2026-12-15",
-   "cardHash": "ba80b44f5fd6fd1b",
-   "summary": "고친 것 없음",
-   "changes": [],
+   "cardHash": "93784d130a38375f",
+   "summary": "원문에 없는 '첨부 선발 기준표 참조' 설명이 섞인 자격 줄을 원문 근거에 맞춰 두 줄(선발 기준 충족 · ELP+ 과목 평점평균 3.5 이상)로 나눴습니다. 나머지 칸은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "학년별 선발 기준(이수학점·ELP+ 과목 평점평균·ELP+ 비교과 프로그램 점수)을 모두 충족한 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "ELP+ 과목 평점평균이 3.5 이상인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "학년별 선발 기준을 모두 충족한 학생(ELP+ 과목 평점평균 3.5 이상 등 학년·입학년도별 이수학점과 비교과 프로그램 점수 기준은 첨부 선발 기준표 참조)"
+    }
+   ],
    "roles": [
     {
      "file": "elig-4sqlq2-1.pdf",
@@ -4542,7 +4583,7 @@
      "hash": "a7ecff960e5d7b6b",
      "role": "content",
      "formStart": "",
-     "why": "ELP+ 장학금의 학년별 선발 기준·선발 방법·지급액을 안내하는 읽는 글이며 학생이 채우는 서식은 없습니다."
+     "why": "2026학년도 ELP+ 장학금의 학년별 선발 기준과 지급액을 담은 읽는 문서이며 학생이 채우는 서식은 없습니다."
     }
    ],
    "pdfs": [],
@@ -4608,7 +4649,195 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "auto-8bnum57138cate0qidx57138-00b28iw": {
+   "name": "2026학년도 동계방학 생활관 근로장학생 선발 안내",
+   "hash": "0f62175253c51608",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "dc9d88936522c4dd",
+   "summary": "접수 방법 첫 줄을 원문 근거(접수처: 이메일)에 맞게 다듬었고, 나머지 내용은 원문과 일치해 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "이메일(housing@seoultech.ac.kr)로 접수합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "지원서와 자기소개서를 이메일(housing@seoultech.ac.kr)로 제출합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-jong659275363artclviewdo": {
+   "name": "[교내] 2026학년도 동계 국가근로장학 미선발자 추가 매칭 안내",
+   "hash": "12db548b0a4d56c5",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "7b7ab905a2e0f00c",
+   "summary": "고친 것 없음 (신청 기간 12월 20일과 이메일 제출 기한 12월 18일이 서로 달라 마감일은 비워 두었습니다).",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-sknou51825439artclviewdo": {
+   "name": "[장학] [산학협력단] 2026. 2학기 국가근로장학생 선발 안내",
+   "hash": "9eead44000237047",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "2f9eb1c0418344c7",
+   "summary": "사실관계 오류는 없었고, 여러 원문 문장을 한 줄에 묶었던 선발 절차·면접 유의사항을 두 줄로 나누어 각 줄이 원문 한 덩어리에 근거하도록 정리했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "서류 심사와 면접 심사를 거쳐 최종 선발합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "면접은 2026.12.28.(월) 오후 예정이며, 면접 대상자에게 개별 연락합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "서류 심사와 면접 심사를 거쳐 최종 선발하며, 면접은 2026.12.28.(월) 오후 예정이고 면접 대상자에게 개별 연락합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-12ws0g-1.hwp",
+     "attach": "(붙임1) 지원서.hwp",
+     "hash": "fb063c03dad2ffc1",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서약하고 인적사항·자기소개 및 지원 사유를 채워 내는 국가 근로장학생 지원서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-1rhtwwb": {
+   "name": "[교외] (다문화/외국인/동포/난민) 봉앤설이니셔티브 엘리멘탈 트랙 장학생 선발 안내(1/8 마감, 등록금 ",
+   "hash": "a2ce63cbdb420baf",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "a0f4ccb5a96c1734",
+   "summary": "온라인 설명회 줄에서 원문에 없던 「사전신청이 필요합니다」라는 표현을 고쳐 설명회 일시와 사전신청 링크를 두 줄로 나눴고, 나머지 줄은 원문과 같아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2026년 12월 19일(토) 14시에 온라인 설명회가 열립니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "온라인 설명회 사전신청은 https://forms.gle/rcpVjpwHC9jb3wHHA 에서 할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "2026년 12월 19일(토) 14시에 온라인 설명회가 열리며, 사전신청이 필요합니다(https://forms.gle/rcpVjpwHC9jb3wHHA)."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-12uv24o": {
+   "name": "[교외] 용운장학재단 장학생 선발 안내(1/18 마감, 3학년, 생활비 400만원)",
+   "hash": "624bff6e3c449392",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "f66d77813f7c7b40",
+   "summary": "유의사항에서 「모집요강을 반드시 참조」라는 단순 안내 줄을 뺐고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "제출서류 세부사항 및 양식은 첨부된 모집요강을 반드시 참조하세요."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-1a4dsjg": {
+   "name": "[교외] 함경북도장학회 장학생 선발 안내(1/22 마감, 생활비 200만원)",
+   "hash": "2cd7bb5564d85d3f",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "454deba51e538194",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-zc3cnavcodeknu1619416593-0fbmcye": {
+   "name": "2026년도 국가근로장학금(교외) 동계방학 집중프로그램 선발자 배정 결과 확인 안내",
+   "hash": "03b3a94bfc32cc89",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "7d81e681677d0569",
+   "summary": "근로기간별 시작·종료일 줄을 원문대로 고치고, 빠진 '근로기관별 근로시작일·종료일 확인 필요' 줄을 채웠으며, 학업시간표 입력기한과 계절수업 신청자만 입력한다는 내용을 두 줄로 나누었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로기간별로 신청한 근로 시작일과 종료일이 다르며, 2027. 2. 17.(수) 이후에는 근로할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로기관별로 근로시작일과 종료일이 다르니 확인이 필요합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학업시간표 입력기한은 2027. 1. 5.(화)입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2026학년도 동계방학 계절수업을 신청한 경우에만 시간표를 입력합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "근로기관별로 근로 시작일과 종료일이 다르며, 2027. 2. 17.(수) 이후에는 근로할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "2026학년도 동계방학 계절수업을 신청한 경우에만 2027. 1. 5.(화)까지 학업시간표를 입력해야 합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-15"
+ "updatedAt": "2026-12-16"
 }

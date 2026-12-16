@@ -1,7 +1,17 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "2026년 통일 의식 및 비교과 설문(2차) 운영 알림",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11755&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-15",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-16",
+   "desc": "강릉캠퍼스 남북바다자원교류원에서는 캠퍼스 내 구성원의 통일 의식 수준 진단 및 비교과 프로그램 수요 파악을 위하여 매년 \"통일 의식 및 비교과 설문\" 프로그램을 운영하고 있습니다."
+  },
   {
    "title": "[긴급] 캠퍼스 망 통합 테스트 작업에 따른 네트워크 일시 순단 안내",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11751&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -417,17 +427,6 @@
    "foundAt": "2026-11-23",
    "thumb": "data/news/img/8e511b019d05cff9.webp",
    "desc": "강원대학교 도서관에서 우리대학 전 캠퍼스 교직원을 대상으로 「연구성과 분석을 위한 SciVal 설명회」 를 개최합니다."
-  },
-  {
-   "title": "[창업지원본부 창업교육센터] 2026 Startup Approach Week 운영(창업교육센터 홍보 캠페인)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11685&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-11-23",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/3894e66b437f9ba8.webp",
-   "desc": "11월 24일(화) ~ 11월 25일(수) 양일 간 운영됩니다. 많은 관심과 참여 부탁드립니다 :)"
   }
  ]
 }

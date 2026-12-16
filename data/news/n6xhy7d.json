@@ -1,7 +1,30 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[일반] 기간제 계약직원 채용 공고(국제처 한국어교육센터)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53863&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-15",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-16",
+   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 정규과정 어학연수생 모집 및 관리, 단기과정 운영 등 지원 자격"
+  },
+  {
+   "title": "[일반] [원격교육지원센터] 광운대학교 K-MOOC 피지컬 AI 로봇 신규강좌 수강신청 이벤트(~1/17)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53865&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-15",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/5ee04f56cd388e74.webp",
+   "desc": "안녕하세요! 광운대학교 교육혁신원 원격교육지원센터 입니다. 이번 2026학년도 광운대 K-MOOC 신규강좌 수강신청과 관련하여 이벤트 소식을 안내드립니다."
+  },
   {
    "title": "[일반] 교내 네트워크 서비스 복구 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53858&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -400,28 +423,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-03",
    "thumb": "data/news/img/ec431ac34e11717a.webp"
-  },
-  {
-   "title": "[일반] 2026학년도 동계방학 중 셔틀버스 운행일정 공지",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53782&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-02",
-   "kind": "생활",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-03",
-   "thumb": "data/news/img/b9035bd78958ecfd.webp"
-  },
-  {
-   "title": "[일반] 2026학년도 2학기 기말 강의평가 공지",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53771&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-01",
-   "kind": "학사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-01",
-   "desc": "강의평가 결과는 수업의 질을 개선하는 데 매우 중요한 자료로 활용되므로 , 학생 여러분의 엄정하고 성실한 평가가 필요합니다 . 강의평가는 익명으로 처리 되며 , 강의 담당 교 · 강사나 운영 담당자도 누구의…"
   }
  ]
 }

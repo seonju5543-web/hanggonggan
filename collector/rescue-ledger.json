@@ -627,12 +627,11 @@
   "attGap": 0
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127125/artclView.do": {
-  "tries": 4,
-  "at": "2026-12-09",
-  "minBody": 100,
+  "ok": "2026-12-16",
+  "at": "2026-12-16",
+  "tries": 0,
   "name": "2026-2학기 장학사정관(릴레이쉽) 장학금 신청 안내",
-  "ok": "2026-11-24",
-  "att": "2026-11-24",
+  "att": "2026-12-16",
   "attSeen": 2,
   "attGap": 0
  },
@@ -1286,20 +1285,20 @@
   "attAt": "2026-12-09"
  },
  "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category=장학&keyword=장학&paged=1&slug=2026학년도-2학기-특별장학금특별성적우수장학금-12-5-선": {
-  "ok": "2026-12-09",
-  "at": "2026-12-09",
+  "ok": "2026-12-16",
+  "at": "2026-12-16",
   "tries": 0,
   "name": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
-  "att": "2026-12-09",
+  "att": "2026-12-16",
   "attSeen": 0,
   "attGap": 0
  },
  "https://kangwon.ac.kr/ko/bbs/750/detail.do?pageitm=10&pstsn=2565&searchgbn=0&searchordersort=0": {
-  "ok": "2026-12-09",
-  "at": "2026-12-09",
+  "ok": "2026-12-16",
+  "at": "2026-12-16",
   "tries": 0,
   "name": "2026학년도 겨울학기 국가근로장학생 모집 및 신청 안내",
-  "att": "2026-12-09",
+  "att": "2026-12-16",
   "attSeen": 2,
   "attGap": 0
  },
@@ -1345,6 +1344,43 @@
  "https://www.knou.ac.kr/bbs/knou/51/824954/artclView.do": {
   "att": "2026-12-12",
   "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.catholic.ac.kr/ko/campuslife/notice.do?articleno=278833&srcategoryid=22": {
+  "ok": "2026-12-15",
+  "at": "2026-12-15",
+  "tries": 0,
+  "name": "2026학년도 ELP+ 장학금 신청안내",
+  "att": "2026-12-15",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://home.knu.ac.kr/HOME/knussw/sub.htm?mv_data=aWR4PTIxODUmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=&nav_code=knu1619416593": {
+  "ok": "2026-12-15",
+  "at": "2026-12-15",
+  "tries": 0,
+  "name": "2026년도 국가근로장학금(교외) 동계방학 집중프로그램 선발자 배정 결과 확인 안내",
+  "att": "2026-12-15",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30408&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "ok": "2026-12-15",
+  "at": "2026-12-15",
+  "tries": 0,
+  "name": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
+  "att": "2026-12-15",
+  "attSeen": 6,
+  "attGap": 5
+ },
+ "https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=145&parm_bod_uid=272446&srchbgpuid=-1&srchenable=1&srchvotetype=-1": {
+  "att": "2026-12-15",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://wise.dongguk.ac.kr/article/servicenotice/detail/521620": {
+  "att": "2026-12-15",
+  "attSeen": 0,
   "attGap": 0
  }
 }

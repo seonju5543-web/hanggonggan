@@ -1,7 +1,27 @@
 {
  "school": "건국대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "2027학년도 1학기 전공배정 시행 안내 (건축대학 및 생명과학대학)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1214778/artclView.do",
+   "postedAt": "2026-12-15",
+   "school": "건국대학교",
+   "campus": "",
+   "src": "dc15d670",
+   "foundAt": "2026-12-16",
+   "desc": "1. 전공배정 가 . 광역모집단위 학부로 입학한 학생이 해당 모집단위 내에서 세부 전공을 결정하는 것"
+  },
+  {
+   "title": "2027학년도 1학기 전공진입 시행 안내 (KU자유전공학부 및 단과대학 자유전공학부)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1214754/artclView.do",
+   "postedAt": "2026-12-15",
+   "school": "건국대학교",
+   "campus": "",
+   "src": "dc15d670",
+   "foundAt": "2026-12-16",
+   "desc": "1. 전공진입 가 . KU 자유전공학부 또는 단과대학자유전공학부 소속 학생이 전공 탐색을 바탕으로 특정 학부 ( 과 ) 또는 전공을 선택하여 제 1 전공으로 이수하기로 결정하는 행위"
+  },
   {
    "title": "2027학년도 전과 선발 시행 안내",
    "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1214573/artclView.do",

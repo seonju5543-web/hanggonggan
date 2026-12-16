@@ -1,7 +1,19 @@
 {
  "school": "동국대학교 WISE캠퍼스",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[학생상담센터]동계방학 종합 심리검사 패키지 안내",
+   "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521640",
+   "postedAt": "2026-12-15",
+   "postId": "521640",
+   "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "src": "b8e598c1",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/5d845eca0281b41f.webp",
+   "desc": "🐘 나도 가끔은 내가 궁금해! 학생상담센터와 함께하는 종합 심리검사 패키지 나에게 맞는 심리검사 패키지를 선택하고 해석을 통해 내 마음을 들여다보세요."
+  },
   {
    "title": "[도서관] 겨울방학 중 도서관 운영시간 안내",
    "url": "https://wise.dongguk.ac.kr/article/generalnotice/detail/521621",

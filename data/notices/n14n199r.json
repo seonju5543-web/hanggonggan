@@ -1,7 +1,70 @@
 {
  "school": "서강대학교",
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[교외] DB김준기문화재단 DB드림리더 장학생 모집 안내(1/7 마감, 생활비 400만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552079?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교외] 함경북도장학회 장학생 선발 안내(1/22 마감, 생활비 200만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552077?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": "신청기간: 2027년 1월 18일(월) ~ 1월 22일(금) 4. 제출서류 장학금신청서(사진포함) 성적증명서, 재학증명서(당해 월 발행) 가족관",
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교외] 더라이트핸즈 핸쏘꿈 장학생 선발 안내(2/5 마감, 등록금 최대 500만원 및 학업보조금 월 50만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552075?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교외] (다문화/외국인/동포/난민) 봉앤설이니셔티브 엘리멘탈 트랙 장학생 선발 안내(1/8 마감, 등록금 및 성장지원금 200만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552074?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": "신청기한: 2027년 1월 8일(금) 23시 59분까지 온라인 설명회: 2026년 12월 19일(토) 14시 온라인 설명회 사전신청: https",
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교외] 용운장학재단 장학생 선발 안내(1/18 마감, 3학년, 생활비 400만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552073?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": "신청기한: 2027년 1월 18일(월) 오후 5시까지 5. 신청방법: 학생지원팀으로 직접 또는 등기우편으로 서류 제출 주소: 서울특별시 마포구",
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교외] 용운장학재단 장학생 선발 안내(1/22 마감, 2학년, 생활비 400만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552072?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교외] 위드다문화 장학생 선발 안내(1/15마감, 등록금 최대 150만원)",
+   "url": "https://www.sogang.ac.kr/ko/detail/552071?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
   {
    "title": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
    "url": "https://www.sogang.ac.kr/ko/detail/552040?bbsConfigFk=141&namepage=ScholarshipNotice",
@@ -298,15 +361,6 @@
    "school": "서강대학교",
    "campus": "",
    "foundAt": "2026-10-16"
-  },
-  {
-   "title": "[교외] 성암육영회 장학생 선발 안내(10/27 마감, 생활비 연 200만원)",
-   "url": "https://www.sogang.ac.kr/ko/detail/551594?bbsConfigFk=141&namepage=ScholarshipNotice",
-   "attachments": [],
-   "deadlineHint": "신청기간: 2026년 10월 14일(수) ~ 10월 27일(화) 오후 6시 5. 신청방법: 이메일 제출 후 원본 서류 우편 제출 이메일주소: y",
-   "school": "서강대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
   }
  ]
 }
