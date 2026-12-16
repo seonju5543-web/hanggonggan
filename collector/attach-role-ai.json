@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -952,6 +952,19 @@
      "role": "content",
      "formStart": "",
      "why": "2026학년도 ELP+ 장학금의 학년별 선발 기준과 지급액을 담은 안내 문서입니다."
+    }
+   ]
+  },
+  "auto-sknou51825439artclviewdo": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "form-12ws0g-1.hwp",
+     "attach": "(붙임1) 지원서.hwp",
+     "hash": "fb063c03dad2ffc1",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 국가 근로장학생 지원서 서식만 들어 있습니다."
     }
    ]
   }

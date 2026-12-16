@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": {
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
@@ -54,25 +54,6 @@
     "role": "unknown",
     "evidence": "「제33차 통합인문학연구소 정기학술세미나」, 「이야기의 새로운 풍경 : 플랫폼 시대의 웹툰, 웹소설」 — 장학금과 무관한 학술 세미나 포스터이며 지원자격·신청기간 같은 장학금 안내나 신청 서식 문구가 없음"
    }
-  },
-  "auto-tegory1moddocumentuid440|장학사업 포스터 (1).pdf": {
-   "id": "auto-tegory1moddocumentuid440",
-   "name": "장학사업 포스터 (1).pdf",
-   "hash": "667ed21fcc721bf3",
-   "file": "form-1nhevp-1.pdf",
-   "tries": 0,
-   "done": true,
-   "usd": 0.0172,
-   "at": "2026-12-13",
-   "a": {
-    "role": "notice",
-    "evidence": "「모집 개요」, 「모집대상: 북한/제3국 출생 북한이탈주민 대학생」, 「QR 코드 스캔 후 신청서 작성」"
-   },
-   "b": {
-    "role": "notice",
-    "evidence": "포스터 형식의 안내 자료로, 「모집 개요」 「모집대상: 북한/제3국 출신 북한이탈주민 대학생」 「모집기간: 12월 1일(월) ~ 12월 15일(화)」 「모집인원: 40명 내외」 등이 있고 신청은 「QR 코드 스캔 후 신청서 작성」으로 안내됨. 학생이 작성하는 서식 칸은 없음."
-   },
-   "role": "notice"
   },
   "auto-srchenable1srchvotetype1-0rynaoe|사업 리플렛.pdf": {
    "id": "auto-srchenable1srchvotetype1-0rynaoe",

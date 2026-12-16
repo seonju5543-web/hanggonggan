@@ -1542,7 +1542,172 @@
      "why": "동아리 모집 대상·활동 혜택·신청 방법을 안내하는 모집 포스터입니다."
     }
    ]
+  },
+  "act-1iznu07": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-2cb797c890ebbf27",
+     "attach": null,
+     "hash": "2cb797c890ebbf27",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 일시·장소와 세션별 프로그램을 안내하는 포스터로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ]
+  },
+  "act-09ubhpx": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-83442d86bb64adaf",
+     "attach": "멘토 모집 공고문.hwpx",
+     "hash": "83442d86bb64adaf",
+     "role": "mixed",
+     "formStart": "2027 서귀포시 겨울방학",
+     "why": "서귀포시 멘토 모집 공고문 뒤에 학생이 작성하는 멘토 지원신청서·자기소개서 서식과 추천서 서식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "act-1c8ut03": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-ad0349530e7a7eed",
+     "attach": "아클18기모집공고문.pdf",
+     "hash": "ad0349530e7a7eed",
+     "role": "content",
+     "formStart": "",
+     "why": "아인슈타인클래스 18기 대학생 멘토 모집공고문으로 자격·혜택·일정·제출서류를 담은 읽는 글이며 학생이 채울 서식은 없습니다."
+    }
+   ]
+  },
+  "act-1ouowj6": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-228868939397d1e5",
+     "attach": "Attachment 4. 2027년 서울청년정책네트워크 모집 공고문.hwpx",
+     "hash": "228868939397d1e5",
+     "role": "mixed",
+     "formStart": "붙임 1-2",
+     "why": "모집 공고문 본문과 함께 가족돌봄청년 우선선정 신청서·위원회 추천 이력서 등 작성 서식이 한 파일에 들어 있습니다."
+    },
+    {
+     "file": "text-8e2ce2ce288fb07e",
+     "attach": null,
+     "hash": "8e2ce2ce288fb07e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 기간·대상·활동·혜택을 안내하는 홍보 포스터입니다."
+    }
+   ]
+  },
+  "act-190n4z7": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-80095fe47edf5ecf",
+     "attach": "성균관대_직무 실전 프로젝트 아카데미(반도체-설비·장비)_홍보포스터.png",
+     "hash": "80095fe47edf5ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "반도체 설비·장비기술 직무의 일정·장소·모집대상을 안내하는 홍보 포스터입니다."
+    },
+    {
+     "file": "text-675c43e8347f9ea8",
+     "attach": "성균관대_직무 실전 프로젝트 아카데미(반도체-평가·품질)_홍보포스터.png",
+     "hash": "675c43e8347f9ea8",
+     "role": "content",
+     "formStart": "",
+     "why": "반도체 평가·품질 직무의 일정·장소·모집대상을 안내하는 홍보 포스터입니다."
+    },
+    {
+     "file": "text-6c66f0951c65b0fd",
+     "attach": "성균관대_직무 실전 프로젝트 아카데미(반도체-공정·양산)_홍보포스터.png",
+     "hash": "6c66f0951c65b0fd",
+     "role": "content",
+     "formStart": "",
+     "why": "반도체 공정기술·양산기술 직무의 일정·장소·모집대상을 안내하는 홍보 포스터입니다."
+    }
+   ]
+  },
+  "act-0islwy2": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-72493e88b0e23c33",
+     "attach": null,
+     "hash": "72493e88b0e23c33",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·기간·활동 내용·혜택·신청 방법이 적힌 모집 포스터입니다."
+    },
+    {
+     "file": "text-T-112e3a8a0ec4b9a4",
+     "attach": null,
+     "hash": "T-112e3a8a0ec4b9a4",
+     "role": "other",
+     "formStart": "",
+     "why": "강원대학교 공모안내 게시판 목록 화면으로 이 공고의 내용이 없습니다."
+    }
+   ]
+  },
+  "act-0brmsiv": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-5efc0abeabfea02f",
+     "attach": null,
+     "hash": "5efc0abeabfea02f",
+     "role": "content",
+     "formStart": "",
+     "why": "프로그램 참여 기간·대상·방법·시상을 안내하는 홍보 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-1bgpvcz": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-235f4046207a0dfc",
+     "attach": "2026학년도 2학기 학생 자기설계 연수 최종선발팀(안내용).pdf",
+     "hash": "235f4046207a0dfc",
+     "role": "other",
+     "formStart": "",
+     "why": "최종 선발팀의 팀명·연수주제·기간·국가를 나열한 선발 결과 목록으로, 모집 요강이나 서식이 아닙니다."
+    }
+   ]
+  },
+  "act-1phz3nw": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-3401c5d2dc93d49f",
+     "attach": "AID 묶음강좌_마케팅.png",
+     "hash": "3401c5d2dc93d49f",
+     "role": "content",
+     "formStart": "",
+     "why": "마케팅 분야 대상의 QGIS 강좌 안내 포스터로 읽는 글입니다."
+    },
+    {
+     "file": "text-b818ceab589dcf91",
+     "attach": "AID 묶음강좌_배송.png",
+     "hash": "b818ceab589dcf91",
+     "role": "content",
+     "formStart": "",
+     "why": "제조·물류·배송 분야 대상의 같은 강좌 안내 포스터로 읽는 글입니다."
+    },
+    {
+     "file": "text-68db942b666179d7",
+     "attach": "AID 묶음강좌_시장조사.png",
+     "hash": "68db942b666179d7",
+     "role": "content",
+     "formStart": "",
+     "why": "신규사업·시장조사 분야 대상의 같은 강좌 안내 포스터로 읽는 글입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-15"
+ "updatedAt": "2026-12-16"
 }
