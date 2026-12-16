@@ -5677,7 +5677,7 @@
    "expiredAt": "2026-12-12"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2704141001",
    "org": "재단법인 박서보장학재단",
    "name": "장학생",
@@ -5687,7 +5687,9 @@
    "cards": 4,
    "dir": "insta/pub/2704141001",
    "at": "2026-12-04",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-17"
   },
   {
    "status": "prepared",
