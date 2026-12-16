@@ -1675,7 +1675,15 @@
      "hash": "235f4046207a0dfc",
      "role": "other",
      "formStart": "",
-     "why": "최종 선발팀의 팀명·연수주제·기간·국가를 나열한 선발 결과 목록으로, 모집 요강이나 서식이 아닙니다."
+     "why": "최종 선발팀 명단과 팀별 연수 개요를 담은 결과 발표 문서입니다."
+    },
+    {
+     "file": "text-026e19fd7dde00a5",
+     "attach": null,
+     "hash": "026e19fd7dde00a5",
+     "role": "other",
+     "formStart": "",
+     "why": "A1과 같은 최종 선발팀 결과표를 그림으로 실은 것으로, 결과 발표 문서입니다."
     }
    ]
   },
@@ -1705,6 +1713,53 @@
      "role": "content",
      "formStart": "",
      "why": "신규사업·시장조사 분야 대상의 같은 강좌 안내 포스터로 읽는 글입니다."
+    }
+   ]
+  },
+  "act-1w5lliv": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-9281fca4ca35f8d5",
+     "attach": "1. 2027년 KOTRA 해외무역관 현장실습제도 추진 계획.pdf",
+     "hash": "9281fca4ca35f8d5",
+     "role": "content",
+     "formStart": "",
+     "why": "KOTRA 해외무역관 현장실습제도 추진 계획으로 무역관별 파견 계획·서류심사 기준·지원 사항을 담은 읽는 문서입니다."
+    },
+    {
+     "file": "text-14d421e492f3f953",
+     "attach": "2. 2027년 KOTRA 표준 현장실습학기제 운영 계획 및 직무기술서.pdf",
+     "hash": "14d421e492f3f953",
+     "role": "content",
+     "formStart": "",
+     "why": "무역관별 운영계획서 및 직무기술서로 실습 내용과 학생 요건을 안내하는 읽는 문서입니다."
+    }
+   ]
+  },
+  "act-0p0onj2": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-2fc1a2d07346f1d7",
+     "attach": null,
+     "hash": "2fc1a2d07346f1d7",
+     "role": "content",
+     "formStart": "",
+     "why": "대회 일정·참가대상·시상·주최기관을 담은 모집 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "act-1rr3zrm": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "text-b08a1ea427c788cb",
+     "attach": "2027년도 동계 청년 행정체험연수 모집 공고.pdf",
+     "hash": "b08a1ea427c788cb",
+     "role": "content",
+     "formStart": "",
+     "why": "대전광역시 청년 행정체험연수 모집 공고문 본문으로, 추출된 부분에는 학생이 채우는 서식 내용이 보이지 않습니다."
     }
    ]
   }

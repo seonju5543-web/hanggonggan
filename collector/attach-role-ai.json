@@ -967,6 +967,19 @@
      "why": "학생이 직접 작성해 제출하는 국가 근로장학생 지원서 서식만 들어 있습니다."
     }
    ]
+  },
+  "auto-dmodeviewduid53867tpage1": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "elig-l0epoc-1.pdf",
+     "attach": null,
+     "hash": "3608001c56b2bf98",
+     "role": "content",
+     "formStart": "",
+     "why": "태웅로직스 TGL장학금 선발 안내 포스터로 자격·금액·서류·모집기간이 담긴 읽는 글입니다."
+    }
+   ]
   }
  }
 }
