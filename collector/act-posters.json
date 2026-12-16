@@ -2390,6 +2390,65 @@
    "school": "dep.hufs.ac.kr",
    "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(같은 파일))",
    "v": 2
+  },
+  "act-0t2g22b": {
+   "at": "2026-12-16",
+   "school": "dream-challenge.baze.cloud",
+   "file": "data/act-posters/dd0b465cdfa5fe84.webp",
+   "src": "https://dream-challenge.baze.cloud/img/person-sitting-laptop.webp",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1vxy8l9": {
+   "at": "2026-12-16",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0eyo89y": {
+   "at": "2026-12-16",
+   "school": "www.kosaf.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1qx56op": {
+   "at": "2026-12-16",
+   "school": "www.daejeonyouthportal.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-0qv3xzt": {
+   "at": "2026-12-16",
+   "school": "www.inha.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-0mrajg1": {
+   "at": "2026-12-16",
+   "school": "www.seoultech.ac.kr",
+   "file": "data/act-posters/e4a7a764725f0577.webp",
+   "src": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=7E2AF51415614B13A72A998313F905D2_.jpg&ogrfname=01+%EC%A0%9C17%ED%9A%8C+DB%EB%B3%B4%ED%97%98%EA%B8%88%EC%9C%B5%EA%B3%B5%EB%AA%A8%EC%A0%84+%ED%8F%AC%EC%8A%A4%ED%84%B0%28%EC%9D%B4%EB%AF%B8%EC%A7%80%29.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0zhbl7j": {
+   "at": "2026-12-16",
+   "school": "www.msit.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "act-00sz823": {
+   "at": "2026-12-16",
+   "school": "www.sungshin.ac.kr",
+   "none": "포스터로 쓸 그림 없음 (포스터 꼴이 아님 (2266×1133) · 글자뿐인 문서 그림)",
+   "v": 2
+  },
+  "act-1qk7j15": {
+   "at": "2026-12-16",
+   "school": "dep.hufs.ac.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(같은 파일))",
+   "v": 2
   }
  },
  "srcSeen": {
@@ -2987,6 +3046,21 @@
    ],
    "http://www.sungshin.ac.kr/editorUpload/images/000802/%EB%B6%99%EC%9E%842._%ED%98%84%EC%9E%A5%EC%8B%A4%EC%8A%B5_%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC_%EC%86%8C%EB%AA%A8%EC%9E%84_%EC%B0%B8%EC%97%AC_%EB%AA%A8%EC%A7%91_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg": [
     "act-1wiwa89"
+   ],
+   "http://www.sungshin.ac.kr/editorUpload/images/000815/2027%EB%85%84_%EC%83%81%EB%B0%98%EA%B8%B0_KOTRA_%ED%95%B4%EC%99%B8_%ED%98%84%EC%9E%A5%EC%8B%A4%EC%8A%B5%ED%95%99%EA%B8%B0%EC%A0%9C_(1).png": [
+    "act-00sz823"
+   ],
+   "http://www.sungshin.ac.kr/editorUpload/images/000815/1._2027%EB%85%84_KOTRA_%ED%95%B4%EC%99%B8%EB%AC%B4%EC%97%AD%EA%B4%80_%ED%98%84%EC%9E%A5%EC%8B%A4%EC%8A%B5%EC%A0%9C%EB%8F%84_%EC%B6%94%EC%A7%84_%EA%B3%84%ED%9A%8D_%ED%8E%98%EC%9D%B4%EC%A7%80_1.jpg": [
+    "act-00sz823"
+   ],
+   "http://www.sungshin.ac.kr/editorUpload/images/000815/1._2027%EB%85%84_KOTRA_%ED%95%B4%EC%99%B8%EB%AC%B4%EC%97%AD%EA%B4%80_%ED%98%84%EC%9E%A5%EC%8B%A4%EC%8A%B5%EC%A0%9C%EB%8F%84_%EC%B6%94%EC%A7%84_%EA%B3%84%ED%9A%8D_%ED%8E%98%EC%9D%B4%EC%A7%80_2.jpg": [
+    "act-00sz823"
+   ],
+   "http://www.sungshin.ac.kr/editorUpload/images/000815/1._2027%EB%85%84_KOTRA_%ED%95%B4%EC%99%B8%EB%AC%B4%EC%97%AD%EA%B4%80_%ED%98%84%EC%9E%A5%EC%8B%A4%EC%8A%B5%EC%A0%9C%EB%8F%84_%EC%B6%94%EC%A7%84_%EA%B3%84%ED%9A%8D_%ED%8E%98%EC%9D%B4%EC%A7%80_3.jpg": [
+    "act-00sz823"
+   ],
+   "http://www.sungshin.ac.kr/editorUpload/images/000815/1._2027%EB%85%84_KOTRA_%ED%95%B4%EC%99%B8%EB%AC%B4%EC%97%AD%EA%B4%80_%ED%98%84%EC%9E%A5%EC%8B%A4%EC%8A%B5%EC%A0%9C%EB%8F%84_%EC%B6%94%EC%A7%84_%EA%B3%84%ED%9A%8D_%ED%8E%98%EC%9D%B4%EC%A7%80_4.jpg": [
+    "act-00sz823"
    ]
   },
   "dep.hufs.ac.kr": {
@@ -3160,6 +3234,18 @@
    ],
    "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/1._%EC%84%9C%EC%9A%B8%EC%B2%AD%EB%85%84%EC%A0%95%EC%B1%85%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC_%EB%AA%A8%EC%A7%91_%ED%8F%AC%EC%8A%A4%ED%84%B0.png": [
     "act-0uf90e5"
+   ],
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A41.png": [
+    "act-1qk7j15"
+   ],
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A42.png": [
+    "act-1qk7j15"
+   ],
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A43.png": [
+    "act-1qk7j15"
+   ],
+   "https://dep.hufs.ac.kr/CrossEditor/binary/images/000603/%EC%B9%B4%EB%93%9C%EB%89%B4%EC%8A%A44.png": [
+    "act-1qk7j15"
    ]
   },
   "www.kookmin.ac.kr": {
@@ -3455,6 +3541,12 @@
    ],
    "https://www.seoultech.ac.kr/storage/www/ckfinder/images/020C82284C8E4B51B1C06363ED370090.png": [
     "act-0qay41v"
+   ],
+   "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=7E2AF51415614B13A72A998313F905D2_.jpg&ogrfname=01+%EC%A0%9C17%ED%9A%8C+DB%EB%B3%B4%ED%97%98%EA%B8%88%EC%9C%B5%EA%B3%B5%EB%AA%A8%EC%A0%84+%ED%8F%AC%EC%8A%A4%ED%84%B0%28%EC%9D%B4%EB%AF%B8%EC%A7%80%29.jpg": [
+    "act-0mrajg1"
+   ],
+   "https://www.seoultech.ac.kr/storage/www/ckfinder/images/106D19A1E0C94C2BB61D9DEC53E42D02.jpg": [
+    "act-0mrajg1"
    ]
   },
   "youth.seoul.go.kr": {
@@ -3592,6 +3684,38 @@
    ],
    "https://www.mma.go.kr/images/syjy/main/link4_h2.gif": [
     "act-0i2slrt"
+   ]
+  },
+  "dream-challenge.baze.cloud": {
+   "https://dream-challenge.baze.cloud/img/texture-grid-paper.webp": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/orbit-diagram.webp": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/person-sitting-laptop.webp": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/lightbulb.webp": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/studio.png": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/compose.png": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/alarm-clock.webp": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/hand-pointing.webp": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/guide-a-after-steps.png": [
+    "act-0t2g22b"
+   ],
+   "https://dream-challenge.baze.cloud/img/guide-b.png": [
+    "act-0t2g22b"
    ]
   }
  },
