@@ -34,32 +34,6 @@
   "round": "2026-11-16",
   "nextAt": "2026-11-20"
  },
- "kosaf|0596010|https://www.hssf.or.kr/user_sub.php?gid=www&bcd=notice&bk=NLGNF1792645704&pg=1&mu_idx=50&bt=rd": {
-  "ds": "kosaf",
-  "key": "0596010",
-  "url": "https://www.hssf.or.kr/user_sub.php?gid=www&bcd=notice&bk=NLGNF1792645704&pg=1&mu_idx=50&bt=rd",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "(공고 2026-14호) 2026년 횡성군 대학생 등록금 지원사업(2학기) 신청 안내",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "rejected",
-  "why": "마감이 다름(글 2026-11-25 · 이번 회차 2026-11-16)",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "fail",
-   "X": "ok",
-   "P": "weak"
-  },
-  "final": "https://www.hssf.or.kr/user_sub.php?gid=www&bcd=notice&bk=NLGNF1792645704&pg=1&mu_idx=50&bt=rd&ckattempt=1",
-  "round": "2026-11-16",
-  "decidedAt": "2026-11-16",
-  "also": []
- },
  "kosaf|0694001|https://www.insulationkorea.co.kr/board/charity/board_view.php?&page=1&num=2595": {
   "ds": "kosaf",
   "key": "0694001",
@@ -130,33 +104,6 @@
    "0715002",
    "0715003",
    "0715004"
-  ]
- },
- "kosaf|0723001|https://med.hallym.ac.kr/bbs/med/1274/392278/artclView.do": {
-  "ds": "kosaf",
-  "key": "0723001",
-  "url": "https://med.hallym.ac.kr/bbs/med/1274/392278/artclView.do",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "2027 한독제석재단 장학금 대상자 선발 공고",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "처음 보는 사이트(med.hallym.ac.kr) — 기관 이름은 보임 · 사람 확인",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "weak",
-   "T": "ok",
-   "R": "ok",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-12-14",
-  "decidedAt": "2026-11-16",
-  "also": [
-   "0723002"
   ]
  },
  "kosaf|0731002|board:https://www.koreanursing.or.kr/kna_ko/126/subview.do": {
@@ -503,31 +450,6 @@
   "round": "2026-11-16",
   "nextAt": "2026-11-20"
  },
- "kosaf|2000347003|https://gcdream.kr/bbs/board.php?bo_table=notice&wr_id=87": {
-  "ds": "kosaf",
-  "key": "2000347003",
-  "url": "https://gcdream.kr/bbs/board.php?bo_table=notice&wr_id=87",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "거창군장학회 공지(최근 글)",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "제목이 제목 자리가 아니라 본문에만 보임",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-16",
-  "decidedAt": "2026-11-16",
-  "also": []
- },
  "kosaf|2000356002|board:https://www.tongyeong.go.kr/00001/00286/00309.web": {
   "ds": "kosaf",
   "key": "2000356002",
@@ -814,31 +736,6 @@
   "round": "2026-11-27",
   "decidedAt": "2026-11-18"
  },
- "kosaf|2700003009|board:https://apply.kfas.or.kr/": {
-  "ds": "kosaf",
-  "key": "2700003009",
-  "url": "https://apply.kfas.or.kr/apply_board/view.php?seq=3363&types=103",
-  "board": "https://apply.kfas.or.kr/",
-  "source": "board",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "rejected",
-  "why": "재단 이름이 화면에 없음",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "fail",
-   "P": "ok"
-  },
-  "round": "2026-12-11",
-  "decidedAt": "2026-11-16",
-  "also": []
- },
  "kosaf|2700004002|board:https://www.ikef.or.kr/page.php?id=/kj/scholar_schedule": {
   "ds": "kosaf",
   "key": "2700004002",
@@ -873,31 +770,6 @@
   },
   "round": "2026-11-20",
   "decidedAt": "2026-11-18"
- },
- "kosaf|2700016004|https://www.stxfoundation.or.kr/index/s2/s2_1.php?wr_id=35": {
-  "ds": "kosaf",
-  "key": "2700016004",
-  "url": "https://www.stxfoundation.or.kr/index/s2/s2_1.php?wr_id=35",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "2026년 장학생 선발 안내",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "회차를 가릴 날짜가 안 보임",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "n/a"
-  },
-  "round": "2026-11-16",
-  "decidedAt": "2026-11-16",
-  "also": []
  },
  "kosaf|2700029006|https://www.wando.go.kr/wando/sub.cs?m=509": {
   "ds": "kosaf",
@@ -1052,13 +924,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-05)",
   "firstAt": "2026-12-06",
-  "lastAt": "2026-12-10",
-  "tries": 3,
+  "lastAt": "2026-12-17",
+  "tries": 4,
   "status": "pending",
-  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
+  "why": "게시판을 못 엶(응답 403)",
   "checks": {},
   "round": "2026-12-28",
-  "nextAt": "2026-12-17"
+  "nextAt": "2026-12-24"
  },
  "kosaf|2700602003|https://www.woonhaefoundation.org/kor/information/scholarship_notice.html?bbsData=bm89MTY4MDI=%7C%7C&mode=view": {
   "ds": "kosaf",
@@ -1067,16 +939,16 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-12 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-13",
-  "lastAt": "2026-12-14",
-  "tries": 2,
+  "lastAt": "2026-12-17",
+  "tries": 3,
   "status": "pending",
-  "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
+  "why": "못 엶(HTTP 403) — 다시 봅니다",
   "checks": {
    "C": "ok",
    "L": "unread"
   },
   "round": "2026-12-28",
-  "nextAt": "2026-12-17"
+  "nextAt": "2026-12-24"
  },
  "kosaf|2700605001|board:http://www.suyeong.go.kr/janghak/index.suyeong": {
   "ds": "kosaf",
@@ -1086,13 +958,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-05)",
   "firstAt": "2026-12-06",
-  "lastAt": "2026-12-10",
-  "tries": 3,
+  "lastAt": "2026-12-17",
+  "tries": 4,
   "status": "pending",
   "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
   "checks": {},
   "round": "2027-01-15",
-  "nextAt": "2026-12-17"
+  "nextAt": "2026-12-24"
  },
  "kosaf|2700605001|board:https://www.suyeong.go.kr/janghak/index.suyeong": {
   "ds": "kosaf",
@@ -1141,6 +1013,25 @@
   "tries": 2,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-15",
+  "nextAt": "2026-12-18"
+ },
+ "kosaf|2700605003|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
+  "ds": "kosaf",
+  "key": "2700605003",
+  "url": "https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744",
+  "source": "match",
+  "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
+  "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
+  "firstAt": "2026-12-17",
+  "lastAt": "2026-12-17",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
   "checks": {
    "C": "ok",
    "L": "unread"
@@ -1197,32 +1088,6 @@
   "final": "https://ansanfys.or.kr/sub02/sub01.php?type=view&uid=1071",
   "round": "2026-11-20",
   "decidedAt": "2026-11-18",
-  "also": []
- },
- "kosaf|2700727005|https://www.ansanfys.or.kr/sub03/sub03.php": {
-  "ds": "kosaf",
-  "key": "2700727005",
-  "url": "https://www.ansanfys.or.kr/sub03/sub03.php",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "안산시 대학생 본인부담 등록금 반값지원 — 지원신청",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "제목이 제목 자리가 아니라 본문에만 보임",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "ok",
-   "X": "ok",
-   "P": "ok"
-  },
-  "final": "https://ansanfys.or.kr/sub03/sub03.php",
-  "round": "2026-11-20",
-  "decidedAt": "2026-11-16",
   "also": []
  },
  "kosaf|2701042001|https://www.seoksung.co.kr/cms/bbs/board.php?bo_table=nanum&wr_id=522": {
@@ -1318,34 +1183,6 @@
   "round": "2026-11-27",
   "nextAt": "2026-11-25"
  },
- "kosaf|2701277003|https://www.pcu.ac.kr/kor/article/scholarship/1926154031": {
-  "ds": "kosaf",
-  "key": "2701277003",
-  "url": "https://www.pcu.ac.kr/kor/article/scholarship/1926154031",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "배재장학재단 2026학년도 하반기 장학생 선발 요강",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "제목 자리에서 우리 공고 제목을 통째로 찾지 못함(앞부분만 같을 수 있음)",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "ok",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-27",
-  "decidedAt": "2026-11-16",
-  "also": [
-   "2701277006",
-   "2701277007"
-  ]
- },
  "kosaf|2701279001|http://www.jjdss.or.kr/bbs/board.php?bo_table=notice&wr_id=456": {
   "ds": "kosaf",
   "key": "2701279001",
@@ -1396,31 +1233,6 @@
   "round": "2026-12-09",
   "decidedAt": "2026-12-06",
   "verifiedAt": "2026-12-06",
-  "also": []
- },
- "kosaf|2701295001|https://cbck.or.kr/cafl/Resources?no=20261403": {
-  "ds": "kosaf",
-  "key": "2701295001",
-  "url": "https://cbck.or.kr/cafl/Resources?no=20261403",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "2027년도 명도회 장학금 지원 대상자 공모",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "rejected",
-  "why": "재단 이름이 화면에 없음",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "ok",
-   "X": "fail",
-   "P": "ok"
-  },
-  "round": "2026-12-11",
-  "decidedAt": "2026-11-16",
   "also": []
  },
  "kosaf|2703434001|board:https://www.kcffd.org/": {
@@ -1623,34 +1435,6 @@
   "round": "2026-11-20",
   "decidedAt": "2026-11-24"
  },
- "kosaf|2703692001|https://koreashe.org/notice/?uid=95478&mod=document&pageid=1": {
-  "ds": "kosaf",
-  "key": "2703692001",
-  "url": "https://koreashe.org/notice/?uid=95478&mod=document&pageid=1",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "[모집] 2027 인재양성 프로그램 <학업 장학생> 모집",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "제목이 제목 자리가 아니라 본문에만 보임",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "ok",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-16",
-  "decidedAt": "2026-11-16",
-  "also": [
-   "2703692003",
-   "2703692004"
-  ]
- },
  "kosaf|2704000001|board:https://www.kts.ac.kr/home/gonji/1954": {
   "ds": "kosaf",
   "key": "2704000001",
@@ -1752,13 +1536,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-16",
-  "lastAt": "2026-12-16",
-  "tries": 1,
+  "lastAt": "2026-12-17",
+  "tries": 2,
   "status": "pending",
-  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
+  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
   "checks": {},
   "round": "2026-12-18",
-  "nextAt": "2026-12-17"
+  "nextAt": "2026-12-20"
  },
  "kosaf|2704215001|http://www.pyeongnae.co.kr/bbs/board.php?bo_table=notice&wr_id=206": {
   "ds": "kosaf",
@@ -1821,72 +1605,6 @@
   "round": "2026-11-27",
   "nextAt": "2026-12-04"
  },
- "kosaf|2704228001|board:https://www.busan.go.kr/news/gosiboard?articlNo=2": {
-  "ds": "kosaf",
-  "key": "2704228001",
-  "url": "",
-  "board": "https://www.busan.go.kr/news/gosiboard?articlNo=2",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "pending",
-  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
-  "checks": {},
-  "round": "2026-11-16",
-  "nextAt": "2026-11-17"
- },
- "kosaf|2704364001|https://www.gangbuk.go.kr:18000/portal/bbs/B0000145/view.do?menuNo=200081&nttId=186080": {
-  "ds": "kosaf",
-  "key": "2704364001",
-  "url": "https://www.gangbuk.go.kr:18000/portal/bbs/B0000145/view.do?menuNo=200081&nttId=186080",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "꿈나무장학재단 제15기 재능장학생 선발 모집 안내",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "제목이 제목 자리가 아니라 본문에만 보임",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "ok",
-   "T": "ok",
-   "R": "ok",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-27",
-  "decidedAt": "2026-11-16",
-  "also": []
- },
- "kosaf|2704372001|http://www.ilshinfoundation.com/bbs/board.php?bo_table=notice&wr_id=14": {
-  "ds": "kosaf",
-  "key": "2704372001",
-  "url": "http://www.ilshinfoundation.com/bbs/board.php?bo_table=notice&wr_id=14",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "일신문화재단 2026 형남장학금 공고",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "회차를 가릴 날짜가 안 보임",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-27",
-  "decidedAt": "2026-11-16",
-  "also": []
- },
  "kosaf|2704374001|https://www.inha.ac.kr/bbs/kr/8/46131/artclView.do": {
   "ds": "kosaf",
   "key": "2704374001",
@@ -1904,31 +1622,6 @@
   },
   "round": "2026-11-18",
   "decidedAt": "2026-11-20"
- },
- "kosaf|2704375001|https://www.kref.or.jp/news/2026scholarshipkorea/": {
-  "ds": "kosaf",
-  "key": "2704375001",
-  "url": "https://www.kref.or.jp/news/2026scholarshipkorea/",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "2026년도 한국교육재단 한국사무소 장학생 모집 안내",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "suggest",
-  "why": "회차를 가릴 날짜가 안 보임",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "weak"
-  },
-  "round": "2026-11-20",
-  "decidedAt": "2026-11-16",
-  "also": []
  },
  "kosaf|2704378001|https://www.cheongro.org/bbs/board.php?tbl=bbs41&mode=VIEW&num=30&": {
   "ds": "kosaf",
