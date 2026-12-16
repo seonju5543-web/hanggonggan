@@ -3,6 +3,10 @@
  "updatedAt": "2026-12-16",
  "schools": 43,
  "files": {
+  "서강대학교": {
+   "file": "n14n199r.json",
+   "count": 39
+  },
   "한국외국어대학교": {
    "file": "n19cz03g.json",
    "count": 51
@@ -82,10 +86,6 @@
   "고려대학교 세종캠퍼스": {
    "file": "n1ch7t87.json",
    "count": 19
-  },
-  "서강대학교": {
-   "file": "n14n199r.json",
-   "count": 38
   },
   "성균관대학교": {
    "file": "n1x6ubj9.json",

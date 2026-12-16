@@ -2,6 +2,47 @@
  "updatedAt": "2026-12-16",
  "items": [
   {
+   "title": "2026학년도 동계[제34기] 대학생 재능봉사 캠프 제출 양식 안내",
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21589",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "대학자체선발기준 및 선발 현황",
+    "서약서/사이버오리엔테이션",
+    "업무스케줄 관리",
+    "교육 이수보고서 관리",
+    "위치기반 동의 관리",
+    "출근부 입력방식 변경",
+    "근로중지 사전신고(해외여행 등)"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "WEST 재정지원금 조회",
+    "분할상환 약정신청",
+    "손해금(지연배상금)감면 분할상환약정 신청",
+    "중소기업 근로자 분할상환약정 신청",
+    "분할상환약정 조건 변경 신청",
+    "사회적배려계층 분할상환 유예 신청",
+    "신용도판단정보 회복 신청",
+    "사망·심신장애인 학자금대출 채무면제 신청",
+    "외부연계 신용회복지원사업(지자체제외) 신청",
+    "외부연계 신용회복지원사업(지자체제외) 신청현황",
+    "증명서발급",
+    "증명서발급 이력"
+   ],
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-16",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "한국장학재단 공지",
+   "foundAt": "2026-12-16",
+   "paidGate": "2026-12-16",
+   "id": "act-0eyo89y"
+  },
+  {
    "title": "2026 AI 솔루션 세미나 - AI 트랜스포메이션 전략",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179888",
    "kind": "대외활동",
