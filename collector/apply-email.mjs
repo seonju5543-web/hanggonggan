@@ -36,6 +36,12 @@ const SUBMIT_VERB = /(제출|접수|송부|발송|보내)/;
    「ㅇ 신청방법 : 이메일(kcna@kcna.or.kr) 및 우편(등기)」 — 동사가 없어 마감 이틀 전 메일 접수 공고 셋의 '접수 메일 열기'가 안 떴다).
    값이 **메일로 시작할 때만**(`신청방법 : 이메일(…)`) — 이름표 없는 `- 이메일 : …` 줄(문의 블록에 많다)은 여전히 받지 않는다 */
 const METHOD_IS_MAIL = /(?:신청|접수|제출|지원|응모)\s?방법\s*[:：]\s*(?:이\s?메일|e-?mail|메일|전자\s?우편)/i;
+/* 값이 「지원자 본인이 이메일로 신청( 주소 )」 이면 앞에 말이 있어도 내는 행위다 (2026-12-16 화면 점검 · 봉앤설 엘리멘탈 트랙 · 서강대·동국대) —
+   못 읽어서 메일 버튼이 없고, 재단에 직접 내는 전국 사업이 게시한 학교에만 보였다(범위 승격이 이 주소를 근거로 쓴다). 앞말은 **신청하는 학생**일 때만(「홈페이지 신청, 해외 체류자는 이메일로 신청(…)」·「학교에서 재단 이메일로 신청(…)」은 아니다 · 리뷰 12-16) · 바로 뒤가 주소일 때만 */
+const METHOD_BY_MAIL = /(?:신청|접수|지원|응모)\s?방법\s*[:：]\s*(?:지원자|신청자|학생)?\s*(?:본인|개인|개별)?\s*(?:이|가|은|는)?\s*(?:이\s?메일|e-?mail|메일|전자\s?우편)\s*로\s*(?:신청|지원)\s*[(（:：]\s*[A-Za-z0-9._%+-]+@/i;
+
+/* 메일로는 안 받는다고 말하는 줄(「방문 접수, 이메일로 신청 불가 (…)」) — '접수' 낱말만 보고 받던 빈틈 (2026-12-16) · 「이메일 제출 불가 시 우편」 같은 조건부와 신청방법이 메일인 줄(「이메일 접수(…) ※ 마감 후 이메일 접수 불가」)은 아니다 */
+const MAIL_REFUSED = /(?:이\s?메일|e-?mail|메일|전자\s?우편)\s*(?:로는?|을\s*통한)?\s*(?:신청|접수|제출|지원)\s*(?:은|는)?\s*불가(?!\s*(?:시(?![가-힣])|(?:한|할|능한|능할)\s*경우))/i;
 
 /* 문의·담당자 줄 — 같은 주소가 접수처이기도 하면 아래 '제출' 줄에서 따로 잡힌다.
    ⚠️ 넓히지 말 것: `안내`·`신청` 을 넣으면 `신청서를 … 제출` 이 통째로 걸린다. */
@@ -112,11 +118,12 @@ export function judgeLine(line, before = '') {
   if (!m) return null;
   if (INQUIRY.test(text)) return { ok: false, why: '문의처', addr: m[0], line: text };
   if (OTHER_SENDER.test(text)) return { ok: false, why: '제3자 제출', addr: m[0], line: text };
+  if (MAIL_REFUSED.test(text) && !METHOD_IS_MAIL.test(text)) return { ok: false, why: '메일 접수 불가', addr: m[0], line: text };
   if (FALLBACK_ONLY.test(text)) return { ok: false, why: '예외 경로(오류·불가피 시)', addr: m[0], line: text };
   if ((ELSEWHERE_DONE.test(text) || ELSEWHERE_DONE.test(String(before || ''))) && DOCS_BY_MAIL.test(text)) {
     return { ok: false, why: '신청은 다른 경로 — 메일은 서류만', addr: m[0], line: text };
   }
-  if (!SUBMIT_VERB.test(text) && !METHOD_IS_MAIL.test(text)) return { ok: false, why: '내는 행위가 없음', addr: m[0], line: text };
+  if (!SUBMIT_VERB.test(text) && !METHOD_IS_MAIL.test(text) && !METHOD_BY_MAIL.test(text)) return { ok: false, why: '내는 행위가 없음', addr: m[0], line: text };
   return { ok: true, explicit: EXPLICIT.test(text), addr: m[0], line: text };
 }
 

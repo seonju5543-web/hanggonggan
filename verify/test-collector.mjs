@@ -14830,6 +14830,14 @@ return { submitChannelKind, submitChannelLabel, hasPortalName };`)();
   eq('🔴 이름표가 신청 방법이고 값이 메일이면 받는다(한국건설교통신기술협회 요강 PDF 글자층 · 동사 없음) — 이름표 없는 메일 줄·문의 줄은 그대로 안 받는다',
     [take('ㅇ 신청방법 : 이메일(kcna@kcna.or.kr) 및 우편(등기)'), take('신청방법 : 방문 접수 (문의 : scholarship@hufs.ac.kr)'), take('신청방법 : 이메일 문의 후 방문(kcna@kcna.or.kr)')],
     [true, false, false]);
+  eq('🔴 신청방법 값이 「… 이메일로 신청(주소)」 이면 받는다 (2026-12-16 화면 점검 · 서강대·동국대 봉앤설 원문 줄 그대로 — 못 읽어 메일 버튼이 없고 재단 접수인데 한 학교에만 보였다) — 「메일로 신청 불가」·담당자 줄은 그대로 안 받는다',
+    [take('5. 신청방법: 지원자 본인이 이메일로 신청( scholar@bongnsul.com )'), take('4. 신청 방법 : 지원자 본인이 이메일로 신청(scholar@bongnsul.com)'),
+      take('신청방법 : 방문 접수, 이메일로 신청 불가 (scholarship@hufs.ac.kr)'), take('ㅇ 신청방법 : 장학팀 담당자 이메일로 신청 (yuzu@hongik.ac.kr)'), take('지원자 본인이 이메일로 신청(scholar@bongnsul.com)')],
+    [true, true, false, false, false]);
+  eq('  메일이 보조 길이거나 학교가 대신 내는 줄은 안 받는다 · 조건부 「불가 시」·신청방법이 메일인 줄의 「마감 후 … 불가」는 그대로 받는다 (리뷰 12-16)',
+    [take('신청방법: 홈페이지 온라인 신청 / 해외 체류자에 한해 이메일로 신청(a@b.kr)'), take('신청방법: 학교에서 재단 이메일로 신청(a@b.kr)'), take('신청방법: 방문 제출 (이메일로는 접수 불가) a@b.kr'),
+      take('신청서를 apply@a.or.kr 로 제출 (이메일 제출 불가 시 우편 제출)'), take('신청방법: 이메일 접수(apply@a.or.kr) ※ 마감 후 이메일 접수 불가')],
+    [false, false, false, true, true]);
 
   /* 🔴 버려야 하는 줄 — 전부 실제로 나온 것이다 */
   eq('문의처 줄은 접수처가 아니다',

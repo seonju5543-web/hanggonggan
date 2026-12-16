@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -30289,12 +30289,11 @@
    "id": "auto-8bnum57138cate0qidx57138-00b28iw",
    "name": "2026학년도 동계방학 생활관 근로장학생 선발 안내",
    "boardTitle": "2026학년도 동계방학 생활관 근로장학생 선발 안내",
-   "type": "교외",
+   "type": "교내",
    "kindEvidence": [
-    "접수 이메일 도메인 seoultech.ac.kr (학교)"
+    "관리자(조세현)가 교외 → 교내 로 정함"
    ],
-   "kindConfidence": "low",
-   "kindFrom": "로봇(원문) 2026-12-16",
+   "kindFrom": "관리자 2026-12-16",
    "provider": "주관 기관 원문 확인",
    "amount": "시급 10,700원",
    "amountValue": 0,
@@ -30490,9 +30489,9 @@
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
-   "deadline": "2026-12-20",
-   "deadlineFrom": "공고 원문 · 2026학년도 동계 국가근로장학생 1차 선발 결과 미선발된 학생 (한국장학재단 2학기 근로 신청자만 가능) 2. 신청 기간: 2026년 12월 20일(일)까지",
-   "period": "접수 ~2026-12-20",
+   "deadline": "2026-12-18",
+   "deadlineFrom": "관리자 2026-12-16",
+   "period": "접수 ~2026-12-18",
    "summary": "고려대학교 세종캠퍼스 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
     "selective": true,
@@ -30534,8 +30533,8 @@
    "kindConfidence": "high",
    "kindFrom": "로봇(원문) 2026-12-16",
    "provider": "주관 기관 원문 확인",
-   "amount": "100만원",
-   "amountValue": 1000000,
+   "amount": "200만원",
+   "amountValue": 2000000,
    "deadline": "2027-01-22",
    "deadlineFrom": "공고 원문 · [교외] 함경북도장학회 장학생 선발 안내(1/22 마감, 생활비 200만원)",
    "period": "접수 ~2027-01-22",
@@ -30571,15 +30570,7 @@
     "7. 문의: 함경북도장학회 02-533-4532"
    ],
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
-   "amountSpec": {
-    "kind": "fixed",
-    "value": 1000000,
-    "ratio": 0,
-    "min": 1000000,
-    "max": 1000000,
-    "raw": "1. 장학금: 생활비 장학금 100만원*2회"
-   },
-   "amountFrom": "공고 원문",
+   "amountFrom": "관리자 2026-12-16",
    "scopeFrom": "로봇 2026-12-16 · 원문 증거로 전국 — 본문 「우편접수」 (게시: 서강대학교)"
   },
   {
@@ -30659,8 +30650,7 @@
    "period": "접수 ~2027-01-08",
    "summary": "서강대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
-    "selective": true,
-    "schoolOnly": "서강대학교"
+    "selective": true
    },
    "documents": [
     "엘리멘탈 트랙 신청서",
@@ -30701,7 +30691,10 @@
     "max": 2000000,
     "raw": "1. 장학금: 등록금 및 성장지원금 200만원 총 2학기 지원 북클럽 4회, 월간 성장레코드, 멘토링 등 성장지원 프로그램 제공"
    },
-   "amountFrom": "공고 원문"
+   "amountFrom": "공고 원문",
+   "applyEmail": "scholar@bongnsul.com",
+   "applyEmailFrom": "관리자 2026-12-16",
+   "scopeFrom": "로봇 2026-12-16 · 원문 증거로 전국 — 접수 이메일 도메인 bongnsul.com (학교 밖) (게시: 서강대학교)"
   },
   {
    "id": "auto-amepagescholarshipnotice-12uv24o",
