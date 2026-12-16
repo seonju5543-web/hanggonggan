@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -261,18 +261,6 @@
     "at": "2026-12-05"
    }
   ],
-  "auto-spxboardid5cate8key71224": [
-   {
-    "file": "auto-spxboardid5cate8key71224/1-2._응원장학금_신청서_및_개인정보_수집이용_동의서.pdf",
-    "name": "2. 응원장학금 신청서 및 개인정보 수집이용 동의서.pdf",
-    "pages": 0,
-    "bytes": 119078,
-    "srcBytes": 119078,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-08"
-   }
-  ],
   "auto-524bnum5233cate0qidx5233": [
    {
     "file": "auto-524bnum5233cate0qidx5233/1-3._지원서.pdf",
@@ -339,6 +327,52 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-15"
+   }
+  ],
+  "auto-sknou51825439artclviewdo": [
+   {
+    "file": "auto-sknou51825439artclviewdo/1-_붙임1_지원서.pdf",
+    "name": "(붙임1) 지원서.hwp",
+    "pages": 2,
+    "bytes": 97963,
+    "srcBytes": 50176,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-16"
+   }
+  ],
+  "auto-amepagescholarshipnotice-1rhtwwb": [
+   {
+    "file": "auto-amepagescholarshipnotice-1rhtwwb/1-2027년_봉앤설_선순환장학금_엘리멘탈_트랙_신규_지원서.pdf",
+    "name": "2027년 봉앤설 선순환장학금 엘리멘탈 트랙 신규 지원서.docx",
+    "pages": 6,
+    "bytes": 201319,
+    "srcBytes": 46946,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-16"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0syq2ya": [
+   {
+    "file": "auto-amepagescholarshipnotice-0syq2ya/1-위드다문화_장학사업_지원_신청서.pdf",
+    "name": "위드다문화 장학사업 지원 신청서.hwp",
+    "pages": 4,
+    "bytes": 87489,
+    "srcBytes": 1175552,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-16"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0syq2ya/2-위드다문화_장학사업_개인정보_수집이용제공_동의서.pdf",
+    "name": "위드다문화 장학사업 개인정보 수집이용제공 동의서.pdf",
+    "pages": 1,
+    "bytes": 155216,
+    "srcBytes": 155216,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-16"
    }
   ]
  },

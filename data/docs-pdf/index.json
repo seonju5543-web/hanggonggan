@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -148,44 +148,6 @@
     "asIs": true,
     "srcHash": "c6e33e909a20637e",
     "at": "2026-12-01"
-   }
-  ],
-  "act-1cyhkb9": [
-   {
-    "file": "act-1cyhkb9/1-_26-977_보도자료_김진아_외교부_제2차관_한국국제교류재단_제주_본부_방문.pdf",
-    "name": "[26-977](보도자료) 김진아 외교부 제2차관, 한국국제교류재단 제주 본부 방문.hwp",
-    "pages": 2,
-    "bytes": 164789,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "1cab24e2b7257f92",
-    "at": "2026-11-26"
-   },
-   {
-    "file": "act-1cyhkb9/2-_26-977_보도자료_김진아_외교부_제2차관_한국국제교류재단_제주_본부_방문.pdf",
-    "name": "[26-977](보도자료) 김진아 외교부 제2차관, 한국국제교류재단 제주 본부 방문.pdf",
-    "pages": 2,
-    "bytes": 130616,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "e018ce589a12610c",
-    "at": "2026-12-04"
-   }
-  ],
-  "act-1avvq3z": [
-   {
-    "file": "act-1avvq3z/1-트랜스-논문투고양식.pdf",
-    "name": "트랜스-논문투고양식.hwp",
-    "pages": 7,
-    "bytes": 281447,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "fcd5cbef3183d825",
-    "at": "2026-11-26"
    }
   ],
   "auto-archgbn0searchordersort0-0ty595g": [
@@ -1079,32 +1041,6 @@
     "at": "2026-12-09"
    }
   ],
-  "auto-scho332283340artclviewdo": [
-   {
-    "file": "auto-scho332283340artclviewdo/1-2._학생신청_매뉴얼.pdf",
-    "name": "2. 학생신청 매뉴얼.pdf",
-    "pages": 0,
-    "bytes": 451492,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "5d86b9eaaecbc033",
-    "at": "2026-12-10"
-   },
-   {
-    "file": "auto-scho332283340artclviewdo/2-3._국가근로장학생_선발기준_안_.pdf",
-    "name": "3. 국가근로장학생 선발기준(안).pdf",
-    "pages": 0,
-    "bytes": 134815,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "fe2274a847e40097",
-    "at": "2026-12-10"
-   }
-  ],
   "act-1k44zqo": [
    {
     "file": "act-1k44zqo/1-2026년_대한민국_1도_올리기_사랑의_연탄_나눔_봉사활동_참가자_모집_포스터.pdf",
@@ -1169,20 +1105,6 @@
     "asIs": true,
     "srcHash": "68b345666ed1e877",
     "at": "2026-12-11"
-   }
-  ],
-  "auto-tegory1moddocumentuid440": [
-   {
-    "file": "auto-tegory1moddocumentuid440/1-장학사업_포스터_1_.pdf",
-    "name": "장학사업 포스터 (1).pdf",
-    "pages": 1,
-    "bytes": 735990,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "667ed21fcc721bf3",
-    "at": "2026-12-12"
    }
   ],
   "auto-sknou51824954artclviewdo": [
@@ -1277,11 +1199,195 @@
     "srcHash": "fc248225600ea5ec",
     "at": "2026-12-15"
    }
+  ],
+  "auto-amepagescholarshipnotice-1a4dsjg": [
+   {
+    "file": "auto-amepagescholarshipnotice-1a4dsjg/1-함경북도장학회_장학생모집공고.pdf",
+    "name": "함경북도장학회 장학생모집공고.pdf",
+    "pages": 4,
+    "bytes": 172884,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "7d33fbaa968d03db",
+    "at": "2026-12-16"
+   }
+  ],
+  "auto-amepagescholarshipnotice-1rhtwwb": [
+   {
+    "file": "auto-amepagescholarshipnotice-1rhtwwb/1-2027년_봉앤설_선순환장학금_선발_공고문.pdf",
+    "name": "2027년 봉앤설 선순환장학금 선발 공고문.pdf",
+    "pages": 3,
+    "bytes": 230401,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "12043ffca60ebb53",
+    "at": "2026-12-16"
+   }
+  ],
+  "auto-amepagescholarshipnotice-12uv24o": [
+   {
+    "file": "auto-amepagescholarshipnotice-12uv24o/1-첨부1_2027년_용운장학재단_장학생_추천요청_3학년_학부_.pdf",
+    "name": "첨부1)2027년 용운장학재단 장학생 추천요청(3학년 학부).hwp",
+    "pages": 9,
+    "bytes": 415226,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "8dbd33db2d921141",
+    "at": "2026-12-16"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-12uv24o/2-별첨_서류제출_예시.pdf",
+    "name": "별첨) 서류제출 예시.pdf",
+    "pages": 0,
+    "bytes": 331815,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "efcdefc6bbef118f",
+    "at": "2026-12-16"
+   }
+  ],
+  "auto-dmodeviewduid53867tpage1": [
+   {
+    "file": "auto-dmodeviewduid53867tpage1/1-Attachment_TGL_장학금__추천서_양식.pdf",
+    "name": "Attachment「TGL_장학금」_추천서_양식.docx",
+    "pages": 2,
+    "bytes": 166596,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "e8d70fd5de1f509d",
+    "at": "2026-12-16"
+   },
+   {
+    "file": "auto-dmodeviewduid53867tpage1/2-Attachment_TGL_장학금__모집_포스터__국문_.pdf",
+    "name": "Attachment 「TGL_장학금」_모집_포스터_(국문).pdf",
+    "pages": 1,
+    "bytes": 470277,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "3608001c56b2bf98",
+    "at": "2026-12-16"
+   },
+   {
+    "file": "auto-dmodeviewduid53867tpage1/3-Attachment_TGL_장학금__모집_포스터__영문_.pdf",
+    "name": "Attachment 「TGL_장학금」_모집_포스터_(영문).pdf",
+    "pages": 1,
+    "bytes": 444054,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "3549ec44272259b9",
+    "at": "2026-12-16"
+   }
+  ],
+  "act-1w5lliv": [
+   {
+    "file": "act-1w5lliv/1-1._2027년_KOTRA_해외무역관_현장실습제도_추진_계획.pdf",
+    "name": "1. 2027년 KOTRA 해외무역관 현장실습제도 추진 계획.pdf",
+    "pages": 0,
+    "bytes": 177760,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "9281fca4ca35f8d5",
+    "at": "2026-12-16"
+   },
+   {
+    "file": "act-1w5lliv/2-2._2027년_KOTRA_표준_현장실습학기제_운영_계획_및_직무기술서.pdf",
+    "name": "2. 2027년 KOTRA 표준 현장실습학기제 운영 계획 및 직무기술서.pdf",
+    "pages": 0,
+    "bytes": 554786,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "14d421e492f3f953",
+    "at": "2026-12-16"
+   }
+  ],
+  "act-1c8ut03": [
+   {
+    "file": "act-1c8ut03/1-아클18기모집공고문.pdf",
+    "name": "아클18기모집공고문.pdf",
+    "pages": 0,
+    "bytes": 229636,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "ad0349530e7a7eed",
+    "at": "2026-12-16"
+   }
+  ],
+  "act-0a1i0ko": [
+   {
+    "file": "act-0a1i0ko/1-Attachment_제22기_대한민국_바로알림단_Friends_of_Korea_모집_공고문.pdf",
+    "name": "Attachment 제22기 대한민국 바로알림단(Friends of Korea) 모집 공고문.hwpx",
+    "pages": 2,
+    "bytes": 159665,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "srcHash": "d485546b70155a44",
+    "at": "2026-12-16"
+   }
+  ],
+  "act-09ubhpx": [
+   {
+    "file": "act-09ubhpx/1-멘토_모집_공고문.pdf",
+    "name": "멘토 모집 공고문.hwpx",
+    "pages": 6,
+    "bytes": 233599,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "ai": "mixed|2027서귀포시겨울방학",
+    "srcHash": "83442d86bb64adaf",
+    "at": "2026-12-16"
+   }
+  ],
+  "act-1bgpvcz": [
+   {
+    "file": "act-1bgpvcz/1-2026학년도_2학기_학생_자기설계_연수_최종선발팀_안내용_.pdf",
+    "name": "2026학년도 2학기 학생 자기설계 연수 최종선발팀(안내용).pdf",
+    "pages": 0,
+    "bytes": 51988,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "235f4046207a0dfc",
+    "at": "2026-12-16"
+   }
+  ],
+  "kosaf-2704166003": [
+   {
+    "file": "kosaf-2704166003/1-암연구장학생-선발-안내학생용.pdf",
+    "name": "암연구장학생-선발-안내학생용.hwpx",
+    "pages": 1,
+    "bytes": 103799,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "462e4e301012cfa8",
+    "at": "2026-12-16"
+   }
   ]
  },
  "tried": {
   "act-1eifjdd|261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).hwpx": {
-   "at": "2026-12-13",
+   "at": "2026-12-16",
    "why": "크기 밖(43965KB)",
    "mk": 4
   },
@@ -1291,7 +1397,7 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-   "at": "2026-12-13",
+   "at": "2026-12-16",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
@@ -1319,11 +1425,6 @@
    "ai": "mixed|붙임2)장학금신청서",
    "srcHash": "6d6032a1dcc16d00",
    "review": true
-  },
-  "auto-spxboardid5cate8key71224|1. 2026학년도 2학기 응원장학생 선발 공고문.pdf": {
-   "at": "2026-12-14",
-   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
-   "mk": 4
   },
   "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
    "at": "2026-12-14",
@@ -1358,6 +1459,36 @@
   "act-1phz3nw|AID 묶음강좌 포스터.pdf": {
    "at": "2026-12-15",
    "why": "오류(TimeoutError · The operation was aborted due to timeout)",
+   "mk": 4
+  },
+  "auto-sknou51823901artclviewdo|[공고문] 2027학년도 1학기 학생후생복지 장학 신청 안내(재학생).hwp": {
+   "at": "2026-12-16",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-sknou51823901artclviewdo|[참고용] 지역대학 주소 및 전화번호.hwp": {
+   "at": "2026-12-16",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-sknou51823901artclviewdo|[공고문] 2027학년도 1학기 학생후생복지 장학 신청 안내(재학생).pdf": {
+   "at": "2026-12-16",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-sknou51823901artclviewdo|[학생용] KNOU 학사정보 시스템 모바일 매뉴얼_교내장학신청.pdf": {
+   "at": "2026-12-16",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "act-1rr3zrm|2027년도 동계 청년 행정체험연수 모집 공고.pdf": {
+   "at": "2026-12-16",
+   "why": "HTTP 404",
+   "mk": 4
+  },
+  "act-1ouowj6|Attachment 4. 2027년 서울청년정책네트워크 모집 공고문.hwpx": {
+   "at": "2026-12-16",
+   "why": "오류(TypeError · UND_ERR_SOCKET · fetch failed)",
    "mk": 4
   }
  }

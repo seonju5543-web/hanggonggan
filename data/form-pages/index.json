@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15",
+ "updatedAt": "2026-12-16",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -588,16 +588,6 @@
     "ai": "content|"
    }
   ],
-  "auto-spxboardid5cate8key71224": [
-   {
-    "src": "elig-1zwvkx-1.pdf",
-    "srcBytes": 123518,
-    "none": true,
-    "at": "2026-12-08",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "act-1w2jfae": [
    {
     "src": "form-1ofga9-1.hwp",
@@ -707,16 +697,6 @@
     "ai": "mixed|소망장학생지원서"
    }
   ],
-  "auto-scho332283340artclviewdo": [
-   {
-    "src": "elig-zwxw4w-1.pdf",
-    "srcBytes": 134815,
-    "none": true,
-    "at": "2026-12-10",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "act-1nuxav1": [
    {
     "file": "act-1nuxav1/1-form-1sh4xm-2_p4-5.pdf",
@@ -791,6 +771,95 @@
     "srcBytes": 4818597,
     "none": true,
     "at": "2026-12-15"
+   }
+  ],
+  "auto-amepagescholarshipnotice-12uv24o": [
+   {
+    "file": "auto-amepagescholarshipnotice-12uv24o/1-form-1h43ru-1_p2-8.pdf",
+    "name": "공고문 안 신청서 서식 (2~5, 8쪽)",
+    "pages": 5,
+    "bytes": 990648,
+    "src": "form-1h43ru-1.hwp",
+    "srcBytes": 1187840,
+    "srcPages": "2~5, 8",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-16"
+   }
+  ],
+  "auto-dmodeviewduid53867tpage1": [
+   {
+    "src": "elig-l0epoc-1.pdf",
+    "srcBytes": 470277,
+    "none": true,
+    "at": "2026-12-16",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-l0epoc-2.pdf",
+    "srcBytes": 444054,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "act-1ouowj6": [
+   {
+    "file": "act-1ouowj6/1-form-b64z84-1_p6-7.pdf",
+    "name": "공고문 안 신청서 서식 (6~7쪽)",
+    "pages": 2,
+    "bytes": 472554,
+    "src": "form-b64z84-1.hwpx",
+    "srcBytes": 175484,
+    "srcPages": "6~7",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-16",
+    "ai": "mixed|붙임1-2"
+   }
+  ],
+  "act-09ubhpx": [
+   {
+    "file": "act-09ubhpx/1-form-eazxad-1_p4-6.pdf",
+    "name": "공고문 안 신청서 서식 (4~6쪽)",
+    "pages": 3,
+    "bytes": 370319,
+    "src": "form-eazxad-1.hwpx",
+    "srcBytes": 73814,
+    "srcPages": "4~6",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-16",
+    "ai": "mixed|2027서귀포시겨울방학"
+   }
+  ],
+  "kosaf-2704166003": [
+   {
+    "src": "암연구장학생-선발-안내학생용.hwpx",
+    "srcBytes": 57048,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "kosaf-2704398001": [
+   {
+    "src": "01.2027_빛의소리_영아티스트_오디션_장학생_모집_공고문[5].pdf",
+    "srcBytes": 233447,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "kosaf-2700801001": [
+   {
+    "src": "공고문 없음.hwp",
+    "srcBytes": 13312,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "kosaf-2700001004": [
+   {
+    "src": "[붙임]2027년 대학희망장학공모요강.pdf",
+    "srcBytes": 1312308,
+    "none": true,
+    "at": "2026-12-16"
    }
   ]
  }
