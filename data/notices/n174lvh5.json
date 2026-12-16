@@ -3,6 +3,48 @@
  "updatedAt": "2026-12-16",
  "items": [
   {
+   "title": "[학생지원팀] 2026학년도 2학기 동계방학 중 <우수입학생 해외탐방 장학> 신청 안내(-12/30/수)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278908&article.offset=0&articleLimit=10&srCategoryId=22",
+   "attachments": [
+    {
+     "name": "개인정보수집 및 활용동의서(해외탐방지원장학).hwp",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=278908&attachNo=228467"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026. 12. 30( 수 ) 나. 신청방법 : Trinity➡ 학사정보➡ 등록/장학➡ 장학금신청➡ 오른쪽 중간\"추가\"버튼 클릭",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-16"
+  },
+  {
+   "title": "[학생지원팀] 2027학년도 1학기 교내장학금 신청 안내(사회봉사장학금 등)(-12/30/수, 17시까지)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278899&article.offset=0&articleLimit=10&srCategoryId=22",
+   "attachments": [
+    {
+     "name": "(붙임) 2027-1 성적우수장학생 선발 관련 기준 안내(공지).hwp",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=278899&attachNo=228463"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-16"
+  },
+  {
+   "title": "[학생지원팀] 2027년 DB김준기문화재단 장학생 <드림리더> 모집 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278905&article.offset=0&articleLimit=10&srCategoryId=22",
+   "attachments": [
+    {
+     "name": "(공고문)2027 DB김준기문화재단 &#039;드림리더 장학생&#039; 모집.docx",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=278905&attachNo=228465"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-16"
+  },
+  {
    "title": "2026학년도 ELP+ 장학금 신청안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278833&article.offset=0&articleLimit=10&srCategoryId=22",
    "attachments": [

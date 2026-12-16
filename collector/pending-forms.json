@@ -1584,6 +1584,30 @@
    "schematized": false,
    "tries": 1,
    "lastTryAt": "2026-12-16"
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-1rhtwwb",
+   "name": "[교외] (다문화/외국인/동포/난민) 봉앤설이니셔티브 엘리멘탈 트랙 장학생 선발 안내(1/8 마감, 등록금 및 성장지원금 200만원)",
+   "target": "(다문화/외국인/동포/난민) 봉앤설이니셔티브 엘리멘탈 ",
+   "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-0syq2ya",
+   "name": "[교외] 위드다문화 장학생 선발 안내(1/15마감, 등록금 최대 150만원)",
+   "target": "위드다문화 장학생 선발 안내(1/15마감, 등록금 최대",
+   "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-dmodeviewduid53867tpage1",
+   "name": "[국제학생] [유학생 장학] TGL 외국인 유학생 장학생 선발 안내",
+   "target": "TGL 외국인 유학생 장학생 선발 안내",
+   "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }

@@ -3149,5 +3149,80 @@
   "hangul": 0,
   "lines": 0,
   "why": "한글 비율 0.01 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "elig-128ul8-1.pdf": {
+  "sig": "88962:b2b58b87d77e",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-16",
+  "pages": 1,
+  "ratio": 0.282,
+  "hangul": 39,
+  "lines": 2,
+  "why": "한글 비율 0.28 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "elig-1ey5vz-1.jpg": {
+  "sig": "1362142:58c06fa6540a",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-16",
+  "pages": 1,
+  "ratio": 0.607,
+  "hangul": 134,
+  "lines": 10,
+  "why": "한글 비율 0.61 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "elig-1ey5vz-2.jpg": {
+  "sig": "1341815:b0cef8a6af0f",
+  "gate": "0.9/200/0.6/v2",
+  "ok": true,
+  "at": "2026-12-16",
+  "pages": 1,
+  "ratio": 0.959,
+  "hangul": 1585,
+  "lines": 69
+ },
+ "elig-1yhfxu-1.pdf": {
+  "sig": "230401:12043ffca60e",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-16",
+  "pages": 3,
+  "ratio": 0.898,
+  "hangul": 1076,
+  "lines": 51,
+  "why": "한글 비율 0.90 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "elig-cztlvb-1.pdf": {
+  "sig": "172884:7d33fbaa968d",
+  "gate": "0.9/200/0.6/v2",
+  "ok": true,
+  "at": "2026-12-16",
+  "pages": 4,
+  "ratio": 0.91,
+  "hangul": 1010,
+  "lines": 62
+ },
+ "elig-kmao4e-1.png": {
+  "sig": "1447748:2f955b1fe7ea",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-16",
+  "pages": 1,
+  "ratio": 1.0,
+  "hangul": 13,
+  "lines": 2,
+  "why": "살아남은 한글 13자 < 200"
+ },
+ "elig-vse86e-1.jpg": {
+  "sig": "2864096:f9f51b335e83",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-16",
+  "pages": 1,
+  "ratio": 0.733,
+  "hangul": 182,
+  "lines": 14,
+  "why": "한글 비율 0.73 < 0.9 — 포스터·장식 글자로 본다"
  }
 }
