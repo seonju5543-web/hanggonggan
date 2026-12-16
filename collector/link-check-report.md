@@ -1,26 +1,27 @@
-## 🔗 원문 링크 확인 리포트 (2026-12-17 04:07 KST · 기준일 2026-12-17)
+## 🔗 원문 링크 확인 리포트 (2026-12-17 04:59 KST · 기준일 2026-12-17)
 
 앱이 보여 주는 원문 링크를 **학생처럼**(로그인·리퍼러 없는 새 탭) 열어, 그 공고가 실제로 뜨는지 봤습니다.
 🔴 이 로봇은 주소를 고치지 않습니다 — 확정된 문제만 `data/link-check.json` 에 적고, 앱은 그 링크의 이름을 바꿔 정직하게 보여 줍니다(예: "게시판 목록에서 보기", "원문 공고(확인 필요)").
 
-_이번 실행은 **원문 후보만** 확인했습니다(후보 파일을 고쳐 push 한 실행 · 앱의 링크는 매일 저녁 실행이 봅니다)._
+⏰ 예산(20분)이 다 돼 여기서 멈췄습니다 — 남은 212건은 다음 실행이 이어서 봅니다. 📱 폰 표본은 예산이 모자라 25건을 못 봤습니다.
 
-이번 실행: **0건** 열어 봄 · 공고 확인 0 · 문제로 보임 0 · 판정 못 함 0
-앱에 알린 확정 문제(지금 실린 링크): **16건** · 이번에 새로 확정: **0건**
+이번 실행: **188건** 열어 봄 · 공고 확인 162 · 문제로 보임 3 · 판정 못 함 23
+앱에 알린 확정 문제(지금 실린 링크): **18건** · 이번에 새로 확정: **2건**
 
-### 새로 확정된 문제 링크 (다른 날 두 번 같은 것을 봤습니다) — 0건
-- 없음
-
-### 한 번 본 문제 (다른 날 한 번 더 보고 확정합니다 — 아직 앱 글자를 바꾸지 않습니다) — 3건
-- [교내 소식] 시설관리팀 일반 근로학생 모집 안내 — **열리지 않음(없는 주소)** (알림창 「삭제된 게시물입니다.」)
-  https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11621 → 실제로 간 곳 about:blank
-- [교내 소식] [취업정보] [freewheelin]세일즈팀 세일즈 담당자 채용(~12... — **다른 화면이 열림** (열기 실패: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www…)
-  https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71241
+### 새로 확정된 문제 링크 (다른 날 두 번 같은 것을 봤습니다) — 2건
 - [실시간 공고] [공통][교외]2027-1 동문홍보대상 장학생 모집(~2/11) — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://dep.hufs.ac.kr/bbs/student/2431/276580/artclView.do
+- [교내 소식] 시설관리팀 일반 근로학생 모집 안내 — **열리지 않음(없는 주소)** (알림창 「삭제된 게시물입니다.」)
+  https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11621 → 실제로 간 곳 about:blank
+
+### 한 번 본 문제 (다른 날 한 번 더 보고 확정합니다 — 아직 앱 글자를 바꾸지 않습니다) — 2건
+- [대외활동·공모전] act-1rv7px8 · 궁중 유물악기 편종 편경 학술 세미나 개최 지원대상 일반인,예술인,관련종사자 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
+  https://www.culture.go.kr/portal/cltBnf/cltSup/view.do?viewTp=2&rcrtSn=257921&menuNo=200104&sSort=2&pageIndex=1
+- [교내 소식] [취업정보] [freewheelin]세일즈팀 세일즈 담당자 채용(~12... — **다른 화면이 열림** (열기 실패: page.goto: Timeout 20000ms exceeded.)
+  https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71241
 
 ### 원문 후보 확인 — 찾아 온 주소가 그 공고·그 회차인지 학생처럼 열어 봤습니다
-이번에 판정한 후보 **5건** · ✅ 원문으로 올림 0 · 🟡 사람 확인 0 · ❌ 맞지 않음 0 · ⏳ 못 엶(다시 봄) 5
+이번에 판정한 후보 **0건** · ✅ 원문으로 올림 0 · 🟡 사람 확인 0 · ❌ 맞지 않음 0 · ⏳ 못 엶(다시 봄) 0
 앱에 실린 로봇 바로잡기(`data/link-check.json` fix): **18건** — 앱은 그 링크를 원문으로 엽니다(지금 링크가 이미 원문이면 바꾸지 않습니다).
 _후보는 `collector/link-candidates.json` 에 적거나(사람·세션), 로봇이 우리 기록에서 찾습니다(같은 사이트·같은 제목의 글 주소 · 층2 재단 장학금과 짝지은 재단 게시판 글)._
 
@@ -32,18 +33,6 @@ _후보는 `collector/link-candidates.json` 에 적거나(사람·세션), 로�
 
 #### ❌ 맞지 않은 후보 (이번 실행)
 - 없음
-
-#### ⏳ 못 엶 — 며칠 뒤 다시 봅니다 (이번 실행 · 거절이 아닙니다)
-- [층2 재단(바로잡은 원문)] 재단법인 운해장학재단 운해장학금 — 게시판을 못 엶(응답 403) · 다음 2026-12-24
-  https://www.woonhaefoundation.org/kor/information/scholarship_notice.html · 후보: Claude 정기 세션 (2026-12-05)
-- [층2 재단(바로잡은 원문)] 재단법인 수영구장학재단 성적우수장학금 — 게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…) · 다음 2026-12-24
-  http://www.suyeong.go.kr/janghak/index.suyeong · 후보: Claude 정기 세션 (2026-12-05)
-- [층2 재단(바로잡은 원문)] 재단법인 운해장학재단 운해장학금 — 못 엶(HTTP 403) — 다시 봅니다 · 다음 2026-12-24
-  https://www.woonhaefoundation.org/kor/information/scholarship_notice.html?bbsData=bm89MTY4MDI=%7C%7C&mode=view · 후보: Claude 정기 세션 (2026-12-12 · 이 컴퓨터에서 열리지 않아 후보로)
-- [층2 재단(바로잡은 원문)] 허지영장학재단 암연구 장학생 — 게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…) · 다음 2026-12-20
-  http://hjyf.or.kr/bbs/board.php?tbl=bbs31 · 후보: 로봇(층2 글 사냥꾼)
-- [층2 재단(바로잡은 원문)] 재단법인 수영구장학재단 기타장학금 — 못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다 · 다음 2026-12-18
-  https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744 · 후보: 로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)
 
 #### ⚠️ 후보 파일(collector/link-candidates.json)에서 쓰지 못한 줄
 - 1번째 줄: 60일이 지난 후보
@@ -123,19 +112,34 @@ _후보는 `collector/link-candidates.json` 에 적거나(사람·세션), 로�
 ### 우리를 막는 것으로 보이는 사이트 (이번 결과를 "판정 못 함"으로 돌렸습니다)
 - 없음
 
+### 판정 못 한 링크 (이번 실행 · 사이트별 · 문제로 세지 않습니다)
+- 1365.go.kr — 5건 · 가장 많은 이유: 열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at http… (5건)
+- www.cbnu.ac.kr — 5건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded. (5건)
+- student.snu.ac.kr — 3건 · 가장 많은 이유: 열기 실패: 시한 45초 초과 (3건)
+- www.jnu.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
+- dcoe.or.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
+- www.saha.go.kr — 1건 · 가장 많은 이유: 글 표지도 제목도 없음(판정 불가)
+- nysc.or.kr — 1건 · 가장 많은 이유: 글 표지도 제목도 없음(판정 불가)
+- form.naver.com — 1건 · 가장 많은 이유: 본문이 안 그려짐(46자 — 판정 불가)
+- www.work24.go.kr — 1건 · 가장 많은 이유: 본문이 안 그려짐(0자 — 판정 불가)
+- www.kmu.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
+- www.cau.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
+- www.knu.ac.kr — 1건 · 가장 많은 이유: 열기 실패: page.goto: Timeout 20000ms exceeded.
+- www.woonhaefoundation.org — 1건 · 가장 많은 이유: HTTP 403
+
 ### 전체 현황 (앱에 실린 링크 × 지금까지 본 결과)
 | 묶음 | 아직 안 봄 | 공고 확인 | 판정 못 함 | 한 번 봄 | 목록 | 첫 화면 | 로그인 | 안 열림 | 다른 화면 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 정식 등록 | 2 | 416 | 19 | 0 | 0 | 0 | 0 | 2 | 2 |
-| 실시간 공고 | 35 | 1081 | 96 | 1 | 0 | 0 | 0 | 4 | 1 |
-| 재단·지자체 | 3 | 59 | 6 | 0 | 0 | 1 | 0 | 0 | 0 |
-| 대외활동·공모전 | 22 | 167 | 16 | 0 | 0 | 0 | 0 | 0 | 1 |
-| 교내 소식 | 136 | 1019 | 70 | 2 | 0 | 0 | 0 | 0 | 3 |
-| 층2 재단(바로잡은 원문) | 3 | 22 | 12 | 0 | 0 | 0 | 0 | 0 | 4 |
+| 정식 등록 | 0 | 418 | 19 | 0 | 0 | 0 | 0 | 2 | 2 |
+| 실시간 공고 | 1 | 1111 | 100 | 0 | 0 | 0 | 0 | 4 | 2 |
+| 재단·지자체 | 1 | 61 | 6 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 대외활동·공모전 | 9 | 177 | 18 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 교내 소식 | 62 | 1087 | 76 | 1 | 0 | 0 | 0 | 1 | 3 |
+| 층2 재단(바로잡은 원문) | 2 | 22 | 13 | 0 | 0 | 0 | 0 | 0 | 4 |
 
 _한 링크가 두 묶음에 함께 실려 있으면 양쪽에 셉니다. 「한 번 봄」은 다른 날 한 번 더 같은 것을 보면 확정됩니다._
 
-### 확정된 문제 전체 (앱이 받는 파일에 적힌 것) — 16건
+### 확정된 문제 전체 (앱이 받는 파일에 적힌 것) — 18건
 - [대외활동·공모전] api-youthPolicy-20260928005400113612 · 문화예술 연수단원 지원사업 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://arko.or.kr/board/view/4053?cid=1811182
 - [재단·지자체] 대학등록금은 국가장학금으로! 국가장학금 신청 — **사이트 첫 화면이 열림** (사이트 첫 화면(제목이 안 보임))
@@ -148,12 +152,16 @@ _한 링크가 두 묶음에 함께 실려 있으면 양쪽에 셉니다. 「한
   https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_04_01&naviParam=JH,03,01,08
 - [층2 재단(바로잡은 원문)] kosaf-2700776002 · 2027학년도 선광문화재단 드림장학생 선발안내 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://www.sunkwang.org/user/board/view.php?sq=358&board_code=notice
+- [교내 소식] 시설관리팀 일반 근로학생 모집 안내 — **열리지 않음(없는 주소)** (알림창 「삭제된 게시물입니다.」)
+  https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11621 → 실제로 간 곳 about:blank
 - [교내 소식] [클립서비스 주식회사] 뮤지컬 내한공연 프로모션 안내 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512658
 - [교내 소식] 인공지능혁신융합대학사업단 RE:Local 참가 수요조사 안내 — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898171&qidx=4691&cate=10&allboard=false&nowpage=1
 - [교내 소식] 대학행정시스템 패치 작업 안내(12/18(금), 18시~22시) — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
   https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32028&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&
+- [실시간 공고] [공통][교외]2027-1 동문홍보대상 장학생 모집(~2/11) — **다른 화면이 열림** (다른 글이 열림(제목 불일치))
+  https://dep.hufs.ac.kr/bbs/student/2431/276580/artclView.do
 - [실시간 공고] [교외] 2027년 1학기 농림축산식품부 장학생 .. — **열리지 않음(없는 주소)** (HTTP 404)
   https://scholarship.uos.ac.kr/scholarship/notice/notice/detail/20261201
 - [실시간 공고] (기한 연장) 2026학년도 국가우수장학금(이공계) 일시지원(한 학기 지원) 유형 장… — **열리지 않음(없는 주소)** (HTTP 404)
@@ -173,4 +181,5 @@ _한 링크가 두 묶음에 함께 실려 있으면 양쪽에 셉니다. 「한
 - 게시판 목록 표식(#n-): 없음 — 원문 주소를 아직 못 찾은 글이라 앱이 이미 "게시판 목록"이라고 부릅니다
 - 층2(한국장학재단에 등록된 재단 장학금): 16건 — 재단 홈페이지 주소뿐이라 앱이 "재단 홈페이지"라고 부릅니다(그중 공고문 사본이 있는 것 11건) · 바로잡은 원문이 있어 연 것 51건은 따로
 - 마감이 지나 앱이 더는 보여 주지 않는 대외활동: 19건
-- 앱에 실린 링크 2984건 중 이번 순서에 든 것 0건 (사이트마다 최대 8건 · 학교 서버를 몰아치지 않으려고)
+- 이번 순서에 들었지만 시간이 모자라 못 본 것: 212건 (다음 실행이 이어서 봅니다)
+- 앱에 실린 링크 2984건 중 이번 순서에 든 것 400건 (사이트마다 최대 8건 · 학교 서버를 몰아치지 않으려고)
