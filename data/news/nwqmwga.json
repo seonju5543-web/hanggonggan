@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-16",
  "items": [
   {
+   "title": "[학사안내] 2027년도 PSAT 심화 대비 공직적성역량강화 프로그램",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71330",
+   "postedAt": "2026-12-16",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/6ed5a8af9aef57ff.webp"
+  },
+  {
    "title": "[학사안내] 2027학년도 전기 대학원 외국인 및 재외국민전형 합격자 등록...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71329",
    "postedAt": "2026-12-15",
@@ -395,17 +406,6 @@
    "src": "b7347301",
    "foundAt": "2026-12-06",
    "thumb": "data/news/img/73c10042ec1f3f1a.webp"
-  },
-  {
-   "title": "[채용공고] 2026년 제2회 전남대학교 산학협력단 정규직(신규) 채용 서...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71217",
-   "postedAt": "2026-12-04",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-06",
-   "thumb": "data/news/img/f95f11316b67d338.webp"
   }
  ]
 }
