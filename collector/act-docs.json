@@ -36,23 +36,11 @@
   "at": "2026-11-25",
   "tries": 2
  },
- "https://www.daejeonyouthportal.kr/board/BBSMSTR_000000000251/articleView.do?searchSeq=17596&commonMenuNo=180_35": {
-  "at": "2026-12-03",
-  "tries": 2
- },
  "https://www.knou.ac.kr/bbs/knou/51/823605/artclView.do": {
   "at": "2026-12-04",
   "tries": 2
  },
  "https://www.sungshin.ac.kr/bbs/main_kor/3181/162163/artclView.do": {
-  "at": "2026-12-04",
-  "tries": 2
- },
- "https://www.sungshin.ac.kr/bbs/main_kor/3181/162167/artclView.do": {
-  "at": "2026-12-04",
-  "tries": 2
- },
- "https://www.kookmin.ac.kr/user/kmuNews/notice/9/12667/view.do?currentPageNo=1": {
   "at": "2026-12-04",
   "tries": 2
  },
@@ -325,8 +313,8 @@
   "tries": 1
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53831&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "at": "2026-12-09",
-  "tries": 1
+  "at": "2026-12-16",
+  "tries": 2
  },
  "https://www.inha.ac.kr/bbs/kr/8/46357/artclView.do": {
   "at": "2026-12-09",

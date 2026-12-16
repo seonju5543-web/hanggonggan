@@ -14,5 +14,5 @@
 # 배포되는 경로: 작업 브랜치 → 기본 브랜치(claude/nice-heisenberg-WESq5) → main → 앱
 # 데이터 관문(node verify/audit-data.js)을 통과하지 못하면 배포하지 않고 🚨 이슈를 남긴다.
 
-branch: david/zen-shannon-lusaqv
-메모: 2026-12-12 정기 세션 — 재단 원문 2건 연결(신한장학재단·아인슈타인클래스) · 후보 2건 로봇에 넘김
+branch: david/friendly-euler-w6o3wu
+메모: 2026-12-16 정기 세션 — 재단 원문 2건 연결(삼성꿈 희망장학생·함께걷는아이들 음악인재) · 후보 1건 로봇에 넘김
