@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-16",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -764,35 +764,6 @@
     }
    ]
   },
-  "auto-kuk2351213877artclviewdo": {
-   "at": "2026-12-05",
-   "docs": [
-    {
-     "file": "form-1ovcyw-1.docx",
-     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "hash": "d275b1a8349e1ba5",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 직접 작성해 제출하는 자기소개서 서식입니다."
-    },
-    {
-     "file": "form-1ovcyw-2.docx",
-     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "hash": "4ac6b27770a02abd",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 서명해 제출하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
-    },
-    {
-     "file": "form-1ovcyw-3.docx",
-     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "hash": "3cffa1dc57ca06eb",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 내용·자격·서류·접수 방법이 담긴 모집 공고문입니다."
-    }
-   ]
-  },
   "auto-2bnum57138cate0qidx57138": {
    "at": "2026-12-05",
    "docs": [
@@ -803,6 +774,197 @@
      "role": "form",
      "formStart": "",
      "why": "학생이 작성해 제출하는 국가근로장학생 지원서 서식만 들어 있는 파일입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0uludy9": {
+   "at": "2026-12-05",
+   "docs": [
+    {
+     "file": "form-128k09-1.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-128k09-2.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
+    },
+    {
+     "file": "elig-128k09-1.docx",
+     "attach": null,
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법이 담긴 공고문입니다."
+    },
+    {
+     "file": "elig-128k09-2.png",
+     "attach": null,
+     "hash": "d2f2c52f7dfbd7d8",
+     "role": "content",
+     "formStart": "",
+     "why": "공고 내용을 요약한 포스터 이미지입니다."
+    }
+   ]
+  },
+  "auto-spxboardid5cate8key71224": {
+   "at": "2026-12-08",
+   "docs": [
+    {
+     "file": "elig-1zwvkx-1.pdf",
+     "attach": null,
+     "hash": "1eef057c32514c5f",
+     "role": "content",
+     "formStart": "",
+     "why": "응원장학생 선발 목적·지원 대상·제외 대상·제출 서류·일정을 담은 선발 공고문입니다."
+    }
+   ]
+  },
+  "auto-archgbn0searchordersort0-0ba54fx": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "elig-1vkkj0-1.hwp",
+     "attach": null,
+     "hash": "873774ec33f80f34",
+     "role": "content",
+     "formStart": "",
+     "why": "근로장학생 신청기간·자격·절차·시급·유의사항을 안내하는 공고문으로 학생이 채우는 서식이 없습니다."
+    }
+   ]
+  },
+  "auto-524bnum5233cate0qidx5233": {
+   "at": "2026-12-09",
+   "docs": [
+    {
+     "file": "form-fryif3-1.hwp",
+     "attach": "1. 권옥술 융전 멘토링 프로그램 장학생 선발 안내문.hwp",
+     "hash": "ac0aab98f51cc7c6",
+     "role": "content",
+     "formStart": "",
+     "why": "자격·금액·일정·제출서류·접수 방법이 담긴 선발 안내문입니다."
+    },
+    {
+     "file": "form-fryif3-2.hwp",
+     "attach": "2. 권옥술 융전 멘토링 프로그램 장학금 관리 기준.hwp",
+     "hash": "193e519f63ca18a6",
+     "role": "mixed",
+     "formStart": "[별지 제1호 서식]",
+     "why": "장학금 관리 기준(읽는 글) 뒤에 지원서·자기소개서·동의서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "form-fryif3-3.hwp",
+     "attach": "3. 지원서.hwp",
+     "hash": "35a01ca447e52782",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 장학생 지원서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-fryif3-5.hwp",
+     "attach": "5. 개인정보 및 민감정보의 수집이용제공에 관한 동의서.hwp",
+     "hash": "b140d46ae2aa9ab2",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 개인정보 및 민감정보 동의서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-scho332283340artclviewdo": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "elig-zwxw4w-1.pdf",
+     "attach": null,
+     "hash": "fe2274a847e40097",
+     "role": "content",
+     "formStart": "",
+     "why": "조선대학교 2026-2학기 국가근로장학생 선발 기준과 운영·관리 기준을 설명하는 읽는 문서입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-15p6nvq": {
+   "at": "2026-12-10",
+   "docs": [
+    {
+     "file": "elig-vggbx0-1.hwp",
+     "attach": null,
+     "hash": "40ea6b7e935995e4",
+     "role": "mixed",
+     "formStart": "소망장학생 지원서",
+     "why": "앞부분은 모집 공고문이고 뒤에 학생이 작성하는 지원서·자기소개서·학업계획서 서식과 추천서 서식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "auto-enoticedoarticleno771094": {
+   "at": "2026-12-11",
+   "docs": [
+    {
+     "file": "elig-1snnhv-1.hwp",
+     "attach": null,
+     "hash": "6ebc29a383c78e9b",
+     "role": "content",
+     "formStart": "",
+     "why": "게시판 본문과 같은 이 공고의 안내문(근로 기간·금액·유의사항)이며 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19": {
+   "at": "2026-12-12",
+   "docs": [
+    {
+     "file": "form-11n4y2-1.hwp",
+     "attach": "고대희망장학금_신청서_(2026-2).hwp",
+     "hash": "24f7bf61d3916f42",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 인적사항·신청유형을 기재하고 서명하는 고대희망 장학금 신청서 서식만 들어 있는 파일입니다."
+    }
+   ]
+  },
+  "auto-srchenable1srchvotetype1-0rynaoe": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "form-yatk5o-1.hwp",
+     "attach": "멘토 활동계획서 양식.hwp",
+     "hash": "b11b6bdb7c507efb",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 활동계획서 양식만 들어 있는 파일입니다."
+    }
+   ]
+  },
+  "auto-leno278833srcategoryid22": {
+   "at": "2026-12-15",
+   "docs": [
+    {
+     "file": "elig-4sqlq2-1.pdf",
+     "attach": null,
+     "hash": "a7ecff960e5d7b6b",
+     "role": "content",
+     "formStart": "",
+     "why": "2026학년도 ELP+ 장학금의 학년별 선발 기준과 지급액을 담은 안내 문서입니다."
+    }
+   ]
+  },
+  "auto-sknou51825439artclviewdo": {
+   "at": "2026-12-16",
+   "docs": [
+    {
+     "file": "form-12ws0g-1.hwp",
+     "attach": "(붙임1) 지원서.hwp",
+     "hash": "fb063c03dad2ffc1",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 국가 근로장학생 지원서 서식만 들어 있습니다."
     }
    ]
   }

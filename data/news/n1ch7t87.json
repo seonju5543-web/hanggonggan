@@ -1,7 +1,38 @@
 {
  "school": "고려대학교 세종캠퍼스",
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[세종 공동캠퍼스 신축공사 설계공모] 당선작 및 우수작 선정 공고",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/664/275323/artclView.do",
+   "postedAt": "2026-12-14",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "src": "9d83aebf",
+   "foundAt": "2026-12-14",
+   "desc": "「세종 공동캠퍼스 신축공사」 설계공모에 대한 심사위원회 심사 결과, 다음과 같이 당선작 및 우수작이 선정되었음을 공고합니다."
+  },
+  {
+   "title": "제649차 법인이사회 소집",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/664/275278/artclView.do",
+   "postedAt": "2026-12-11",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "src": "9d83aebf",
+   "foundAt": "2026-12-11",
+   "desc": "학교법인 고려중앙학원 제 649 차 이사회를 아래와 같이 소집합니다 . ○ 소집일자 : 2026 년 12 월 22 일"
+  },
+  {
+   "title": "2026 겨울방학 세종 학교 밖 교육 「미래 인재의 진로개발과 의사결정」",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/664/275137/artclView.do",
+   "postedAt": "2026-12-07",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "src": "9d83aebf",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/eeddcd2efec2fa2f.webp",
+   "desc": "진로, 고민 말고 결정해 보자! 내가 잘하는 것은 무엇일까? 어떤 학과와 직업이 나에게 어울릴까? 진로 선택이 고민되는 고등학생들을 위해 특별한 교육 프로그램을 준비했습니다!"
+  },
   {
    "title": "2026 겨울계절수업 폐강과목 목록 및 폐강과목신청자 수강신청 관련 안내",
    "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/656/275075/artclView.do",
@@ -146,25 +177,6 @@
    "src": "6d929437",
    "foundAt": "2026-11-17",
    "desc": "1. 추가 개설 수업 : Global Engli sh Ⅲ 2개 분반 학수번호 수강정원 수업시간 월-목(3-4교시) 월-목(6-7교 시)"
-  },
-  {
-   "title": "제648차 법인이사회 소집",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/664/274361/artclView.do",
-   "postedAt": "2026-11-11",
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "src": "9d83aebf",
-   "foundAt": "2026-11-11",
-   "desc": "학교법인 고려중앙학원 제 648 차 이사회를 아래와 같이 소집합니다 . ○ 소집일자 : 2026 년 11 월 19 일"
-  },
-  {
-   "title": "[세종] 휘트니스센터 12월 종일 회원권 온라인 접수 안내",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/664/274330/artclView.do",
-   "postedAt": "2026-11-10",
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "src": "9d83aebf",
-   "foundAt": "2026-11-10"
   }
  ]
 }

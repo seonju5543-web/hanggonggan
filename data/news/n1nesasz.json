@@ -1,7 +1,225 @@
 {
  "school": "부경대학교",
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "[모집] 취업스펙업Ⅱ 데이터과정 프로그램 안내(ADsP · SQLD 자격증 대비 단기 집중 교육)",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727296",
+   "postedAt": "2026-12-15",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/4c615b3f1afc357e.webp",
+   "desc": "안녕하세요. 국립부경대학교 학생성공지원과입니다. 겨울방학을 활용하여 데이터 관련 자격증을 준비할 수 있도록 「취업스펙업Ⅱ 데이터과정」을 운영합니다."
+  },
+  {
+   "title": "[소프트웨어융합혁신원]프로그래머스 코딩역량인증시험(PCCP&PCCE) 응시 지원 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727302",
+   "postedAt": "2026-12-15",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/666b1ecab4dc5087.webp",
+   "desc": "소프트웨어융합혁신원 국립부경대학교 소프트웨어융합혁신원에서는 프로그래머스에서 실시하는 아래와 같이 지원하오니 많은 참여바랍니다."
+  },
+  {
+   "title": "[채용공고] 국립부경대학교 국제교류부 조교 채용 공고",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727298",
+   "postedAt": "2026-12-15",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-16",
+   "desc": "국제교류부 국립부경대학교 국제교류부에서는 글로벌혁신대학 운영 및 외국인 유학생 관련 교무·학사 행정업무를 담당할 조교를 아래와 같이 채용하오니 많은 지원 바랍니다.."
+  },
+  {
+   "title": "★글로벌언어집중강좌(GLIP) 세션5 수강생 모집 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727294",
+   "postedAt": "2026-12-14",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-15",
+   "desc": "글로벌어학교육센터에서 아래와 같이 글로벌언어 집중 강좌 수강생을 아래와 같이 모집 하오니 관심 있는 학생의 많은 지원 바랍니다."
+  },
+  {
+   "title": "[행사안내] 정책포럼 「지역문화, 변화와 협력」 개최 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727290",
+   "postedAt": "2026-12-14",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/3c5b3a1f060c369b.webp",
+   "desc": "지역문화와 문화정책에 관심 있는 교수님 및 학생 여러분께 행사 소식을 안내드립니다. 부산 지역 문화의 발전 방향과 정책 과제를 함께 논의하고, 부산 지역 문화재단의 주요 사업 방향을 공유하는 「지역문화 정책포럼 및…"
+  },
+  {
+   "title": "[소프트웨어융합혁신원] 인공지능·소프트웨어융합전공 설명회 개최 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727289",
+   "postedAt": "2026-12-14",
+   "kind": "학사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-14",
+   "thumb": "data/news/img/f453ec417cbfe6fb.webp",
+   "desc": "소프트웨어융합혁신원 인공지능·소프트웨어융합전공 관련하여 설명회를 개최하오니관심있는 학생들의 많은 참석 바랍니다."
+  },
+  {
+   "title": "[보건진료소] 선착순 50명 핫팩으로 추위타파!",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727286",
+   "postedAt": "2026-12-14",
+   "kind": "생활",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-14",
+   "desc": "** 기말고사 응원전/ 선착순 50명 **** 1. 미래관 1층 보건진료소 선착순 50명"
+  },
+  {
+   "title": "◇◆ 2027학년도 1학기 석·박사통합과정 전환자 선발 안내 ◇◆",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727284",
+   "postedAt": "2026-12-13",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-13",
+   "thumb": "data/news/img/832ab3722c125bfb.webp"
+  },
+  {
+   "title": "[4단계BK21대학원혁신지원사업] 2026 대학원생 테크니컬 라이팅 교육 프로그램 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727283",
+   "postedAt": "2026-12-11",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-11",
+   "desc": "대학원연구처에서는 대학원생의 글쓰기 역량 강화를 위해 「2026 대학원생 테크니컬 라이팅 교육 프로그램」을 운영합니다. 관심 있는 대학원생 여러분의 많은 참여 바랍니다."
+  },
+  {
+   "title": "[4단계BK21대학원혁신지원사업] 2026 대학원생 AI·데이터 교육 프로그램 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727282",
+   "postedAt": "2026-12-11",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/7937f5a0a6ab3dca.webp",
+   "desc": "대학원연구처에서는 대학원생의 연구 및 실무 역량 강화를 위해 「2026 대학원생 AI·데이터 교육 프로그램」을 운영합니다. 관심 있는 대학원생 여러분의 많은 참여 바랍니다."
+  },
+  {
+   "title": "▶(추가모집)<2026 창의융합설계교육 “Design Thinking”> 모집안내 (~12/16(수) 15시까지)◀",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727279",
+   "postedAt": "2026-12-11",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-11",
+   "desc": "막막한 캡스톤디자인 , 어디서부터 시작해야 할지 고민이신가요 Design Thinking 으로 문제를 정의하는 단계부터 시제품을 만드는 단계까지 한 번에 경험해 보세요 ! 기업이 인재에게 공통으로 요구하는 핵심…"
+  },
+  {
+   "title": "국립부경대, 개교이래 첫 서울 입학설명회 14일 개최",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727271",
+   "postedAt": "2026-12-10",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/c9d32253c1ad09d7.webp",
+   "desc": "- 정시모집 앞두고 수도권 지역 교사 , 학생 및 학부모 대상으로 - 대학 강점과 입시 안내 및 우수 동문 ( 삼진어묵 대표 ) 특강 등 진행 올해 개교 80 주년을 맞은 국립부경 대학교 ( 총장 배상훈 ) 가…"
+  },
+  {
+   "title": "K-STAR 비자트랙 설명회 및 1:1 맞춤형 컨설팅 안내 ／ PKNU K-STAR Visa Track Information Session & 1:1 Personalized Consultation",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727267",
+   "postedAt": "2026-12-10",
+   "kind": "행사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/88c2928e40a08a9e.webp",
+   "desc": "국제교류부 안녕하세요. 국립부경대학교 국제교류본부입니다. 과학기술 분야 우수 외국인 인재의 국내 연구 활동 및 장기 체류를 지원하는 K-STAR 비자트랙 에 대한 설명회 및 1:1 맞춤형 컨설팅을 개최합니다."
+  },
+  {
+   "title": "[채용공고] 국립부경대학교 앵커본부 계약직원(사무원) 채용 공고",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727259",
+   "postedAt": "2026-12-10",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "desc": "국립부경대학교 앵커본부에서는 '지역성장 인재양성체계(앵커) 사업' 공유대학 업무를 담당할 계약직원을 다음과 같이 공개 채용하오니 많은 지원 바랍니다."
+  },
+  {
+   "title": "2026-동계 계절수업 수강취소 및 환불 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727257",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "desc": "OCU/KCU교과목 수강신청자는 공지사항 \" 2026-동계 계절수업 OCU/KCU 교과목 수강 안내 \"글을 참고하시길 바랍니다."
+  },
+  {
+   "title": "[후원의집 홍보] 굿모닝내과 '부경대학교 구성원 대상 혜택 안내(12월 혜택 안내)",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727256",
+   "postedAt": "2026-12-09",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/f0372af702bc1413.webp",
+   "desc": "(재)국립부경대학교발전기금의 후원의 집 \"굿모닝내과\" 부경대학교 구성원 대상 이벤트 혜택을 소개합니다."
+  },
+  {
+   "title": "[4단계BK21대학원혁신지원사업] 2026-2학기 대학원생 핵심역량 진단검사 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727245",
+   "postedAt": "2026-12-08",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-09",
+   "desc": "4단계 BK21 대학원혁신지원사업에서는 2026-2학기 대학원생 핵심역량 진단검사를 아래와 같이 시행하오니 대학원생 여러분의 많은 관심과 참여 바랍니다."
+  },
+  {
+   "title": "[4단계 BK21 대학원혁신사업] 2026년도 국외 우수 대학원생 유치 지원 신청 안내(~12.28일까지)",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727242",
+   "postedAt": "2026-12-08",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-09",
+   "desc": "1. 지원대상 : 본교 재학중인 외국인 대학원생 ( 수료후 연구생 포함 )"
+  },
+  {
+   "title": "[채용공고] 2026년도 귀속 연말정산 업무보조 일용직원 채용 공고",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727240",
+   "postedAt": "2026-12-08",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-09",
+   "desc": "국립부경대학교의 2026년도 귀속 연말정산 업무를 보조할 일용직원 채용을 다음과 같이 공고하오니 유능한 인재의 많은 지원 바랍니다."
+  },
+  {
+   "title": "[보건진료소] 추위에 호호 핫팩 증정행사( 선착순 200명)",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727228",
+   "postedAt": "2026-12-07",
+   "kind": "생활",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-08",
+   "desc": "** 기말고사 응원전/ 선착순 200명 **** 1. 장소 및 일시 : 미래관 1층 보건진료소 12월7일 13:00~ 선착순 200명"
+  },
   {
    "title": "★글로벌커넥트카페(GCC) 12월 행사- Hot Chocolate Day 안내★",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727226",
@@ -217,218 +435,6 @@
    "src": "53a197d6",
    "foundAt": "2026-12-01",
    "desc": "2027학년도 전기 정시 일반대학원 구술고사 일정 및 장소 를 붙임과 같이 공고하오니, 학과의 고사 일시와 장소 를 반드시 확인하시기 바랍니다."
-  },
-  {
-   "title": "2027년 공공정책연구소 PKNU 공공기관 혁신리더십 및 성과관리과정(PILP) 전담 전임연구교수 채용 공고",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727158",
-   "postedAt": "2026-11-30",
-   "kind": "채용",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-12-01",
-   "desc": "시스템관리자 1 . 채용예정 직위 및 인원 가 . 채용인원 : 1 명 나 . 채용직위 및 자격조건 채용직위 채용인원 자격조건 담당업무 근무부서 전임 연구교수 박사학위 소지자 -PILP 과정 기획 및 운영총괄"
-  },
-  {
-   "title": "★★2027-1학기 학석사연계과정 및 학석박통합연계과정 모집 안내★★",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727157",
-   "postedAt": "2026-11-30",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-30",
-   "desc": "1. 모집대상학과 : 일반대학원 (통합) 연계과정 설치 학과 2. 모집인원 : 대학원 석사과정(학석사연계), 박사과정(학석박사통합연계) 입학정원 범위 이내"
-  },
-  {
-   "title": "[후원의집 홍보] 굿모닝성모안과 '겨울 파격 제휴 혜택 안내'",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727152",
-   "postedAt": "2026-11-30",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-30",
-   "thumb": "data/news/img/c74b44350626b22c.webp"
-  },
-  {
-   "title": "2027년 2월 학사학위취득유예 및 조기졸업 신청 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727151",
-   "postedAt": "2026-11-30",
-   "kind": "학사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-30",
-   "thumb": "data/news/img/afe3bea7bd7d0375.webp"
-  },
-  {
-   "title": "2027학년도 1학기 재입학 신청 안내(학부)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727150",
-   "postedAt": "2026-11-30",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-30"
-  },
-  {
-   "title": "(보건진료소) 2026-2학기 동절기 학생 건강지원 안내(기말고사 응원전)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727140",
-   "postedAt": "2026-11-27",
-   "kind": "학사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-27",
-   "desc": "2026-2 학기 학생들의 동절기 건강관리 및 기말고사 응원전의 일환 으로 아래와 같이 행사를 실시하오니 동절기 건강관리에 도움되시기 바랍니다."
-  },
-  {
-   "title": "2026학년도 교육수요자 만족도 조사 실시 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727139",
-   "postedAt": "2026-11-27",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/05d9a77acd3bfbbe.webp",
-   "desc": "교육과정과 유·무형의 교육서비스 전반에 대한 교육수요자 인식 및 실태를 분석하여 차년도 교육 개선사항을 도출하고 대학 정책을 수립하기 위해 적극적인 참여 및 협조를 부탁드립니다."
-  },
-  {
-   "title": "★제30회 부경문학상 당선작 및 당선자 발표★",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727136",
-   "postedAt": "2026-11-26",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/4fb31d8b2bedc69b.webp",
-   "desc": "부경언론사 안녕하십니까 , 부경대신문입니다 . 제 30 회 부경문학상 응모작 접수 현황은 아래와 같습니다 . 단편소설 : 6 편 약 3 주간의 심사기간을 거쳐 응모작 중 당선작과 가작을 발표합니다 . 시상식과…"
-  },
-  {
-   "title": "★글로벌커넥트카페(GCC) 만족도조사 실시 및 학사일정 보강기간(12.8/12.9) 운영 스케쥴 변동사항 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727135",
-   "postedAt": "2026-11-26",
-   "kind": "학사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/b9f731e5346d172a.webp",
-   "desc": "★글로벌커넥트카페(GCC) 만족도조사 실시 안내★ 1. 운영기간: 2026. 9. 1.(화) ~ 12. 11. (금) 15주"
-  },
-  {
-   "title": "[학부대학] 2026학년도 자유전공학부 성과공유회 개최 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727129",
-   "postedAt": "2026-11-26",
-   "kind": "행사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/9dbf9e543bcbb9c7.webp",
-   "desc": "「2026학년도 자유전공학부 성과공유회」가 아래와 같이 개최될 예정이오니, 많은 참여 바랍니다."
-  },
-  {
-   "title": "12월 심리검사일정안내(26년, 학생상담센터)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727116",
-   "postedAt": "2026-11-25",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/d3476c6c6f40f39b.webp"
-  },
-  {
-   "title": "★ 2026학년도 공직진출 역량진단 평가(2차) 실시 안내(지역인재7급 필기시험 모의고사)",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727115",
-   "postedAt": "2026-11-25",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/e934496253250fda.webp"
-  },
-  {
-   "title": "2026학년도 동계 계절수업 개강 폐강 교과목 알림 및 2차 수강신청 변경 기간 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727113",
-   "postedAt": "2026-11-24",
-   "kind": "학사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-25",
-   "desc": "1. 개강 · 폐강 교과목 목록 : 첨부파일 참고 2. 2 차 수강신청 변경 대상자 : 신청 과목이 폐강된 학생에 한함 (단, 학생성공지원과의 현장실습 교과목을 신청하였으나 기업 매칭이 되지 않은 학생 포함 )"
-  },
-  {
-   "title": "외국인 유학생 및 연구인력을 위한 KoLab 서비스 안내 / KoLab Services for International Students and Researchers",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727109",
-   "postedAt": "2026-11-24",
-   "kind": "채용",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-24",
-   "desc": "국제교류부 □ 외국인 유학생 및 연구인력을 위한 KoLab 서비스 안내 안녕하세요, 국립부경대학교 국제교류부입니다."
-  },
-  {
-   "title": "### 공기업 NCS 6차(기초) 참가 신청 안내 ###",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727090",
-   "postedAt": "2026-11-21",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-21",
-   "thumb": "data/news/img/dc70928e7c50cdf0.webp"
-  },
-  {
-   "title": "☆부경문학상 수상자 발표 연기☆",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727085",
-   "postedAt": "2026-11-20",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "desc": "부경언론사 제30회 부경문학상 수상자 발표가 심사위원 요청에 따라 다음과 같이 연기되었음을 알립니다."
-  },
-  {
-   "title": "#### [나의 취업 성공기(2차) - 공직으로의 초대] 참가 신청 안내 ####",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727080",
-   "postedAt": "2026-11-20",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/c44234f24278dfa5.webp"
-  },
-  {
-   "title": "[경성대학교 앵커사업단] 2026학년도 PRE-R&BD Lab Open-UIC 참여팀 모집 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727076",
-   "postedAt": "2026-11-20",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/364e56eb7a003c56.webp",
-   "desc": "경성대학교 앵커사업단의 AI·AX 기반 제조혁신 PRE-R&BD Lab Open-UIC 프로그램 참가팀 모집을 안내드립니다."
-  },
-  {
-   "title": "2026학년도 학생생활관(세종1,2관) 동계특별개관 입실생 모집 공고",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727075",
-   "postedAt": "2026-11-20",
-   "kind": "생활",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-20",
-   "desc": "2026학년도 학생생활관 동계특별개관 입실생을 아래와 같이 모집하오니, 관심있는 학생들의 많은 신청 바랍니다."
-  },
-  {
-   "title": "[4단계BK21대학원혁신지원사업] 2026-2학기 대학원생 취업 및 면접 교육 프로그램 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727062",
-   "postedAt": "2026-11-18",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-11-19",
-   "thumb": "data/news/img/eb2aa210bb4334d0.webp"
   }
  ]
 }

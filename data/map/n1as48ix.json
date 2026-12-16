@@ -3,7 +3,7 @@
  "note": "학생지도 가게 파일 — 로봇(collector/map-collect.mjs)이 정식 검색 API(지역·블로그·카페글)로 모아 map-places.js 규칙으로 매긴다. 꼬리표는 서로 다른 글 2건 이상에서 확인된 특징만 · 학생 평가가 아니라 공개 리뷰로 매긴 처음 점수. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
  "school": "한국항공대학교",
  "key": "n1as48ix",
- "updatedAt": "2026-12-02",
+ "updatedAt": "2026-12-10",
  "gate": {
   "name": "한국항공대학교",
   "address": "경기도 고양시 덕양구 현천동 188-8",
@@ -49,17 +49,17 @@
     "dist": 571,
     "desc": "",
     "reviews": {
-     "blog": 298,
+     "blog": 291,
      "cafe": 16,
      "latest": "2026-11-28"
     },
-    "studentPosts": 28,
+    "studentPosts": 25,
     "zone": "st:한국항공대역",
     "tags": [
      {
       "id": "mood",
       "t": "분위기 좋음",
-      "n": 17,
+      "n": 15,
       "q": [
        {
         "text": "화전동의 주차 가능하고 분위기 좋고 '붕어",
@@ -68,15 +68,15 @@
         "src": "블로그"
        },
        {
-        "text": "[고양 덕양구 카페] 분위기 좋은 감성 카페 '아말룬 커피'",
-        "url": "https://blog.naver.com/hhahh123456/224404485118",
-        "date": "2026-09-08",
-        "src": "블로그"
-       },
-       {
         "text": "화전역 카페 아말룬커피 항공대역 조용한 감성카페",
         "url": "https://blog.naver.com/dbssun08/224450132861",
         "date": "2026-10-22",
+        "src": "블로그"
+       },
+       {
+        "text": "한국항공대역 바로 앞 감성 카페",
+        "url": "https://blog.naver.com/jack9978/224327860225",
+        "date": "2026-06-26",
         "src": "블로그"
        }
       ]
@@ -99,9 +99,9 @@
         "src": "블로그"
        },
        {
-        "text": "한국항공대역 1번 출구앞 분위기 좋은 카페 아말룬 커피 건물 뒷편으로 주차 가능한 공간 있음 조각된 창문으로 들어오는 햇빛이 참 예쁜 카페 해…",
-        "url": "https://blog.naver.com/yoonwonjoo71/224238599772",
-        "date": "2026-04-02",
+        "text": "한국항공대역(구 화전역) 주차가능한 북유럽 감성 카페 아말룬커피",
+        "url": "https://blog.naver.com/robinteacher1/224233384556",
+        "date": "2026-03-29",
         "src": "블로그"
        }
       ]
@@ -109,7 +109,7 @@
      {
       "id": "quiet",
       "t": "조용한 편",
-      "n": 5,
+      "n": 4,
       "q": [
        {
         "text": "[경기/고양]덕양구 조용한 카페 아말룬커피 내돈내산",
@@ -134,7 +134,7 @@
      {
       "id": "view",
       "t": "뷰·테라스",
-      "n": 3,
+      "n": 4,
       "q": [
        {
         "text": "[한국항공대역]카페161 뷰가 좋은 돈까스 맛집",
@@ -143,34 +143,15 @@
         "src": "블로그"
        },
        {
-        "text": "지축 대형카페 ‘메종드테라스’",
-        "url": "https://blog.naver.com/yoonwonjoo71/224479384791",
-        "date": "2026-11-16",
+        "text": "이용 ✨아말룬 분위기 아말룬커피는 통창 구조라 자연광이 잘 들어오는 카페예요",
+        "url": "https://blog.naver.com/iwooa/224136168757",
+        "date": "2026-01-06",
         "src": "블로그"
        },
        {
-        "text": "카페 아말룬커피 (차로 약 4분 거리) 공연을 관람한 뒤에는 근처 아말룬커피 카페에서 잠시 쉬었어요 창밖 풍경이 뭔가 싱그러운 느낌이 나면서 …",
+        "text": "카페 아말룬커피 (차로 약 4분 거리) 공연을 관람한 뒤에는 근처 아말룬커피 카페에서 잠시 쉬었어요 창밖 풍경이 뭔가 싱그러운 느낌이",
         "url": "https://blog.naver.com/sosolife_review/224348585837",
         "date": "2026-07-16",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "study",
-      "t": "카공하기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "한국항공대역 근처 카페 아말룬커피 | 카공하기 좋은 화전동 감성",
-        "url": "https://blog.naver.com/infoshy/224462376769",
-        "date": "2026-11-02",
-        "src": "블로그"
-       },
-       {
-        "text": "고양시 조용한 카페 아말룬커피 고양시 화전역 항공대 감성 가득한 카페 아말룬커피 안녕하세요 커피사랑경화에요 고양시 항공대 근처나 화전역 주변에…",
-        "url": "https://blog.naver.com/kh750/224315528875",
-        "date": "2026-06-14",
         "src": "블로그"
        }
       ]
@@ -181,16 +162,35 @@
       "n": 2,
       "q": [
        {
-        "text": "넓은 공간과 감성적인",
-        "url": "https://blog.naver.com/vitapick9988/224315681411",
-        "date": "2026-06-14",
+        "text": "꽤 넓고",
+        "url": "https://blog.naver.com/meul__notwater/223803648454",
+        "date": "2025-03-20",
         "src": "블로그"
        },
        {
-        "text": "주차 공간이 넓지않아 도로변이나 역 주차장을",
+        "text": "주차 공간이 넓지않아 도로변이나 역 주차장을 이용하셔야해요",
         "url": "https://cafe.naver.com/cafeflex/19887",
         "date": "",
         "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 2,
+      "q": [
+       {
+        "text": "(케이크가 맛있긴",
+        "url": "https://blog.naver.com/robinteacher1/224463755588",
+        "date": "2026-11-03",
+        "src": "블로그"
+       },
+       {
+        "text": "덕양구카페 추천 한국항공대역 카페 아말룬커피 분위기좋은 디저트맛집 안녕하세요",
+        "url": "https://blog.naver.com/kcwwck77/224245731188",
+        "date": "2026-04-08",
+        "src": "블로그"
        }
       ]
      }
@@ -210,58 +210,77 @@
     "top": true
    },
    {
-    "id": "p1uopkvn",
-    "name": "키오스크 카페",
+    "id": "pa11sqt",
+    "name": "오늘같은날엔",
     "category": "음식점>카페,디저트",
-    "address": "경기도 고양시 덕양구 항공대학로 76",
+    "address": "경기도 고양시 덕양구 중앙로62번길 35-2",
     "tel": "",
-    "link": "",
-    "lat": 37.59974,
-    "lng": 126.864489,
-    "dist": 0,
+    "link": "http://www.instagram.com/onalcafe",
+    "lat": 37.596936,
+    "lng": 126.879317,
+    "dist": 1343,
     "desc": "",
     "reviews": {
-     "blog": 2206960,
-     "cafe": 264314,
-     "latest": "2026-12-01"
+     "blog": 68108163,
+     "cafe": 12459886,
+     "latest": "2026-12-09"
     },
-    "studentPosts": 0,
-    "zone": "gate",
+    "studentPosts": 1,
+    "zone": "etc",
     "tags": [
      {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 4,
+      "id": "dessert",
+      "t": "디저트가 유명함",
+      "n": 6,
       "q": [
        {
-        "text": "24시간 비대면 무인 시스템으로 운영되는 스터디카페 특성상",
-        "url": "https://blog.naver.com/gosca88/224457555089",
-        "date": "2026-10-29",
+        "text": "오늘은 인천 계양구 계산동에서 계양도서관 앞 감성 아지트이자 수제 디저트 맛집으로 입소문이 자자한 곳",
+        "url": "https://blog.naver.com/kdw8002/224498044462",
+        "date": "2026-11-30",
         "src": "블로그"
        },
        {
-        "text": "보드게임카페 등에 다양하게 사용되고 있습니다 키오스크 없이 앱과 QR로도 무인 운영과 자동화가 가능해 특히 많이 찾아주고 계시죠 *요식업 업종…",
-        "url": "https://blog.naver.com/zero-eyes/224488684878",
-        "date": "2026-11-23",
+        "text": "계양구 케이크 맛집 오늘같은날에｜당일 문의로 준비한 과일 생일",
+        "url": "https://blog.naver.com/yyj3512/224424852393",
+        "date": "2026-09-28",
         "src": "블로그"
        },
        {
-        "text": "새벽 전화와 환불 문의에 지치셨다면 참고 쓰는 비용부터 확인해 보시고 무인스터디카페 운영의 부담을 하나씩 덜어 나가는 방법을 찾아보시길 바랍니다",
-        "url": "https://blog.naver.com/classup_/224457773690",
-        "date": "2026-10-29",
+        "text": "케이크가 맛있었던 기억에 다시 찾",
+        "url": "https://blog.naver.com/ogo_gago_bogo/224481109166",
+        "date": "2026-11-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "quiet",
+      "t": "조용한 편",
+      "n": 2,
+      "q": [
+       {
+        "text": "다리는 조용히 놓이고 있을 수 있어요 지금의 막막함은 끝이 아니라",
+        "url": "https://blog.naver.com/mericheat/224503001786",
+        "date": "2026-12-03",
+        "src": "블로그"
+       },
+       {
+        "text": "이용했다 오늘같은날에 내부 카페에 들어가자마자 조용하고",
+        "url": "https://blog.naver.com/mirom_/224384211040",
+        "date": "2026-08-20",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "늦게까지 연다는 글이 있어요",
+    "summary": "디저트가 유명하고 조용하다는 글이 많아요",
     "score": {
-     "total": 64,
+     "total": 68,
      "parts": {
-      "pop": 32,
-      "fit": 7,
-      "student": 0,
-      "near": 15,
+      "pop": 35,
+      "fit": 14,
+      "student": 3,
+      "near": 6,
       "fresh": 10
      }
     },
@@ -280,13 +299,38 @@
     "dist": 556,
     "desc": "",
     "reviews": {
-     "blog": 682,
-     "cafe": 2763,
-     "latest": "2026-12-01"
+     "blog": 669,
+     "cafe": 2769,
+     "latest": "2026-12-05"
     },
-    "studentPosts": 7,
+    "studentPosts": 6,
     "zone": "st:한국항공대역",
     "tags": [
+     {
+      "id": "view",
+      "t": "뷰·테라스",
+      "n": 3,
+      "q": [
+       {
+        "text": "[한국항공대역]카페161 뷰가 좋은 돈까스 맛집",
+        "url": "https://blog.naver.com/jjang_177/224425780515",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "함께하는 특별한 카페” #카페27B #고양카페 #덕양구카페 #한국항공대역카페 #이색카페 #우주컨셉카페 #테라스카페 #고양시카페추천 #길고양이뷰…",
+        "url": "https://blog.naver.com/t__cat/224259855645",
+        "date": "2026-04-21",
+        "src": "블로그"
+       },
+       {
+        "text": "루프탑 카페 운영기획단 회의(~10월",
+        "url": "https://blog.naver.com/hwajeoncoop/223935545622",
+        "date": "2025-07-16",
+        "src": "블로그"
+       }
+      ]
+     },
      {
       "id": "private",
       "t": "프라이빗 공간 있음",
@@ -299,10 +343,10 @@
         "src": "블로그"
        },
        {
-        "text": "미팅룸",
-        "url": "https://cafe.naver.com/hjmaeul/19",
-        "date": "",
-        "src": "카페"
+        "text": "♡개금원룸♡넉넉♡통큰원룸♡탄탄♡산뜻♡화사♡화이트♡유쾌♡",
+        "url": "https://blog.naver.com/pusancolors/224470228446",
+        "date": "2026-11-09",
+        "src": "블로그"
        }
       ]
      },
@@ -326,18 +370,110 @@
       ]
      }
     ],
-    "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 있어요",
+    "summary": "뷰가 좋고 프라이빗한 공간이 있다는 글이 있어요",
     "score": {
-     "total": 63,
+     "total": 66,
      "parts": {
       "pop": 20,
-      "fit": 6,
+      "fit": 9,
       "student": 15,
       "near": 12,
       "fresh": 10
      }
     },
     "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p42wxlr",
+    "name": "블루포트 한국항공대학교점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 고양시 덕양구 항공대학로 76 한국항공대학교 학생회관 1층",
+    "tel": "",
+    "link": "http://www.bluepot.kr/",
+    "lat": 37.600054,
+    "lng": 126.86465,
+    "dist": 38,
+    "desc": "",
+    "reviews": {
+     "blog": 1444,
+     "cafe": 292,
+     "latest": "2026-12-09"
+    },
+    "studentPosts": 4,
+    "zone": "gate",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 6,
+      "q": [
+       {
+        "text": "시드니/뉴캐슬/포트스테판 7일 패키지 가성비 정리",
+        "url": "https://blog.naver.com/dragonmountainking/224490852334",
+        "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "아무래도 후쿠오카나 오사카까진 가깝다 보니 항공료도 저렴하지만",
+        "url": "https://blog.naver.com/jimdongwoo/224504190521",
+        "date": "2026-12-04",
+        "src": "블로그"
+       },
+       {
+        "text": "시드니 포트스테판 6일 가성비 여행코스 추천",
+        "url": "https://cafe.naver.com/cafemakecafebest/90112",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 58,
+     "parts": {
+      "pop": 18,
+      "fit": 3,
+      "student": 12,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p1uopkvn",
+    "name": "키오스크 카페",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 고양시 덕양구 항공대학로 76",
+    "tel": "",
+    "link": "",
+    "lat": 37.59974,
+    "lng": 126.864489,
+    "dist": 0,
+    "desc": "",
+    "reviews": {
+     "blog": 2213451,
+     "cafe": 264976,
+     "latest": "2026-12-09"
+    },
+    "studentPosts": 0,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 32,
+      "fit": 0,
+      "student": 0,
+      "near": 15,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
     "top": true
    },
    {
@@ -352,9 +488,9 @@
     "dist": 627,
     "desc": "",
     "reviews": {
-     "blog": 42508,
-     "cafe": 16557,
-     "latest": "2026-12-02"
+     "blog": 42143,
+     "cafe": 16529,
+     "latest": "2026-12-09"
     },
     "studentPosts": 1,
     "zone": "st:한국항공대역",
@@ -362,23 +498,23 @@
      {
       "id": "private",
       "t": "프라이빗 공간 있음",
-      "n": 11,
+      "n": 13,
       "q": [
-       {
-        "text": "룸온리 11만원대 요금이었어요",
-        "url": "https://blog.naver.com/lki6627130/224494148094",
-        "date": "2026-11-27",
-        "src": "블로그"
-       },
-       {
-        "text": "넓은 패밀리룸에서 편안한 하루",
-        "url": "https://blog.naver.com/sota-collection/224494320191",
-        "date": "2026-11-27",
-        "src": "블로그"
-       },
        {
         "text": "이번에 묵은 객실이 퀸 스위트룸",
         "url": "https://blog.naver.com/lia3743/224498460213",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "#브루노 #보드베드 #원목침대 #모션베드 #모션침대 #전동침대 #퀸사이즈 #침대세트 #침대프레임 #포레스트 #베이 #하드매트리스 #르무브 #에…",
+        "url": "https://blog.naver.com/pyb0516/224498274814",
+        "date": "2026-11-30",
+        "src": "블로그"
+       },
+       {
+        "text": "마리나베이 전망 룸 가격비교",
+        "url": "https://blog.naver.com/comint3/224498385044",
         "date": "2026-11-30",
         "src": "블로그"
        }
@@ -387,7 +523,7 @@
      {
       "id": "view",
       "t": "뷰·테라스",
-      "n": 4,
+      "n": 5,
       "q": [
        {
         "text": "싱가포르 호텔 마리나베이샌즈 퀸베드 시티뷰 3박 후기~",
@@ -396,35 +532,35 @@
         "src": "블로그"
        },
        {
-        "text": "ㅠ) 샌즈 베이 시티뷰 더블 퀸 스위트 가든뷰는 정원과 바다가 같이 걸리는데 테라스가 없을수도 있으니",
-        "url": "https://blog.naver.com/from____ming/224402515919",
-        "date": "2026-09-06",
+        "text": "입구에서부터 객실 창밖 풍경까지 감탄이",
+        "url": "https://blog.naver.com/barrie7/224507497187",
+        "date": "2026-12-07",
         "src": "블로그"
        },
        {
-        "text": "4인가족ㆍ 작은아인 초등인데 오래 걷는게 힘들어 마리나베이야경 가까운쪽 생각하는데요 큰애가",
-        "url": "https://cafe.naver.com/singaporelove/455650",
-        "date": "",
-        "src": "카페"
+        "text": "맑은 하늘 아래 따스한 햇살이 내리쬐는 야외 테라스를 보는 순간",
+        "url": "https://blog.naver.com/starbitnarataeyang/224320569409",
+        "date": "2026-06-19",
+        "src": "블로그"
        }
       ]
      },
      {
-      "id": "dessert",
-      "t": "디저트가 유명함",
+      "id": "date",
+      "t": "데이트하기 좋음",
       "n": 2,
       "q": [
        {
-        "text": "눈과 입을 즐겁게 해주는 디저트 맛집 베이퀸 in 덕양구",
-        "url": "https://blog.naver.com/dear__nora/224317089093",
-        "date": "2026-06-16",
+        "text": "연말 커플 여행",
+        "url": "https://blog.naver.com/sota-collection/224501721407",
+        "date": "2026-12-02",
         "src": "블로그"
        },
        {
-        "text": "[고양] 화전동 카페 베이퀸 / 홈메이드 스타일 디저트 맛집",
-        "url": "https://blog.naver.com/dorothy169/224313048379",
-        "date": "2026-06-11",
-        "src": "블로그"
+        "text": "서울 강남 빵순이 데이트 추천 카페",
+        "url": "https://cafe.naver.com/directwedding/9612106",
+        "date": "",
+        "src": "카페"
        }
       ]
      },
@@ -451,75 +587,49 @@
     ],
     "summary": "따로 앉는 공간이 있고 뷰가 좋다는 글이 많아요",
     "score": {
-     "total": 61,
+     "total": 57,
      "parts": {
       "pop": 26,
-      "fit": 13,
+      "fit": 9,
       "student": 3,
       "near": 9,
       "fresh": 10
      }
     },
-    "rank": 4,
+    "rank": 6,
     "top": true
    },
    {
-    "id": "pa11sqt",
-    "name": "오늘같은날엔",
+    "id": "pipt87l",
+    "name": "블루 항공대점",
     "category": "음식점>카페,디저트",
-    "address": "경기도 고양시 덕양구 중앙로62번길 35-2",
+    "address": "경기도 고양시 덕양구 항공대학로 76",
     "tel": "",
-    "link": "http://www.instagram.com/onalcafe",
-    "lat": 37.596936,
-    "lng": 126.879317,
-    "dist": 1343,
+    "link": "",
+    "lat": 37.599823,
+    "lng": 126.864699,
+    "dist": 21,
     "desc": "",
     "reviews": {
-     "blog": 67857302,
-     "cafe": 12448324,
-     "latest": "2026-11-30"
+     "blog": 1194,
+     "cafe": 388,
+     "latest": "2026-12-09"
     },
-    "studentPosts": 0,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "dessert",
-      "t": "디저트가 유명함",
-      "n": 7,
-      "q": [
-       {
-        "text": "[내돈내산]인천 계양구 케이크 맛집 오늘같은날에❤️주안에서 왕",
-        "url": "https://blog.naver.com/alrid8485/224488777880",
-        "date": "2026-11-24",
-        "src": "블로그"
-       },
-       {
-        "text": "오늘은 인천 계양구 계산동에서 계양도서관 앞 감성 아지트이자 수제 디저트 맛집으로 입소문이 자자한 곳",
-        "url": "https://blog.naver.com/kdw8002/224498044462",
-        "date": "2026-11-30",
-        "src": "블로그"
-       },
-       {
-        "text": "케이크가 맛있었던 기억에 다시 찾",
-        "url": "https://blog.naver.com/ogo_gago_bogo/224481109166",
-        "date": "2026-11-17",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "디저트가 유명하다는 글이 많아요",
+    "studentPosts": 18,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
     "score": {
-     "total": 58,
+     "total": 55,
      "parts": {
-      "pop": 35,
-      "fit": 7,
-      "student": 0,
-      "near": 6,
+      "pop": 15,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
       "fresh": 10
      }
     },
-    "rank": 5,
+    "rank": 7,
     "top": true
    },
    {
@@ -534,32 +644,13 @@
     "dist": 833,
     "desc": "",
     "reviews": {
-     "blog": 881296,
-     "cafe": 167499,
-     "latest": "2026-12-01"
+     "blog": 879554,
+     "cafe": 166805,
+     "latest": "2026-12-09"
     },
     "studentPosts": 0,
     "zone": "etc",
     "tags": [
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 2,
-      "q": [
-       {
-        "text": "그리고 운이 좋은 날 새벽까지 기다리면 산 아래를 뒤덮은 운해와",
-        "url": "https://blog.naver.com/today-car/224489420788",
-        "date": "2026-11-24",
-        "src": "블로그"
-       },
-       {
-        "text": "안개 낀 새벽의 산",
-        "url": "https://cafe.naver.com/mbuna/149680",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
      {
       "id": "roomy",
       "t": "자리가 넓음",
@@ -578,128 +669,35 @@
         "src": "블로그"
        }
       ]
-     }
-    ],
-    "summary": "늦게까지 열고 자리가 넓다는 글이 있어요",
-    "score": {
-     "total": 58,
-     "parts": {
-      "pop": 29,
-      "fit": 10,
-      "student": 0,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 6,
-    "top": true
-   },
-   {
-    "id": "p42wxlr",
-    "name": "블루포트 한국항공대학교점",
-    "category": "음식점>카페,디저트",
-    "address": "경기도 고양시 덕양구 항공대학로 76 한국항공대학교 학생회관 1층",
-    "tel": "",
-    "link": "http://www.bluepot.kr/",
-    "lat": 37.600054,
-    "lng": 126.86465,
-    "dist": 38,
-    "desc": "",
-    "reviews": {
-     "blog": 1456,
-     "cafe": 292,
-     "latest": "2026-12-01"
-    },
-    "studentPosts": 4,
-    "zone": "gate",
-    "tags": [
+     },
      {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 5,
-      "q": [
-       {
-        "text": "시드니/뉴캐슬/포트스테판 7일 패키지 가성비 정리",
-        "url": "https://blog.naver.com/shinaudgns/224490852334",
-        "date": "2026-11-26",
-        "src": "블로그"
-       },
-       {
-        "text": "시드니 포트스테판 6일 가성비 여행코스 추천",
-        "url": "https://cafe.naver.com/cafemakecafebest/90112",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "포트스테판 6일 가성비 패키지 찾았어요",
-        "url": "https://cafe.naver.com/uouv96/75693",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "가성비가 좋다는 글이 많아요",
-    "score": {
-     "total": 58,
-     "parts": {
-      "pop": 18,
-      "fit": 3,
-      "student": 12,
-      "near": 15,
-      "fresh": 10
-     }
-    },
-    "rank": 7,
-    "top": true
-   },
-   {
-    "id": "pipt87l",
-    "name": "블루 항공대점",
-    "category": "음식점>카페,디저트",
-    "address": "경기도 고양시 덕양구 항공대학로 76",
-    "tel": "",
-    "link": "",
-    "lat": 37.599823,
-    "lng": 126.864699,
-    "dist": 21,
-    "desc": "",
-    "reviews": {
-     "blog": 1179,
-     "cafe": 387,
-     "latest": "2026-12-01"
-    },
-    "studentPosts": 20,
-    "zone": "gate",
-    "tags": [
-     {
-      "id": "students",
-      "t": "대학생이 많이 감",
+      "id": "view",
+      "t": "뷰·테라스",
       "n": 2,
       "q": [
        {
-        "text": "해경EMT에 대해 궁금하시다면 보셔요",
-        "url": "https://cafe.naver.com/theboss/62728",
-        "date": "",
-        "src": "카페"
+        "text": "높은 산자락에 위치해 있어서 카페 창가나 야외 테라스에 앉으면 발아래로 남한강과 시내가 탁 트이게",
+        "url": "https://blog.naver.com/jokjcj/224505556545",
+        "date": "2026-12-06",
+        "src": "블로그"
        },
        {
-        "text": "동아리명 블루이글 활동횟수 1 활동일시 5월 9일 활동장소 1학년4반 앞 복도 활동주제 공군사관학교와 항공대에 대한 대표적인 것들을 알아보기 …",
-        "url": "https://cafe.naver.com/cheongoclub/498",
-        "date": "",
-        "src": "카페"
+        "text": "손님들 잠깐 빠졌을 때 찍어봤다 야외 테라스와 계곡뷰 강북구 우이동 단풍 카페 산아래에서 가장 유명한 공간은 야외 테라스다 카페 밖으로 나오면…",
+        "url": "https://blog.naver.com/dpdlcl612/224472577172",
+        "date": "2026-11-11",
+        "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "대학생이 많이 간다는 글이 있어요",
+    "summary": "자리가 넓고 뷰가 좋다는 글이 있어요",
     "score": {
-     "total": 58,
+     "total": 54,
      "parts": {
-      "pop": 15,
-      "fit": 3,
-      "student": 15,
-      "near": 15,
+      "pop": 29,
+      "fit": 6,
+      "student": 0,
+      "near": 9,
       "fresh": 10
      }
     },
@@ -718,43 +716,24 @@
     "dist": 553,
     "desc": "",
     "reviews": {
-     "blog": 10144,
-     "cafe": 1478,
-     "latest": "2026-12-02"
+     "blog": 10089,
+     "cafe": 1475,
+     "latest": "2026-12-04"
     },
-    "studentPosts": 1,
+    "studentPosts": 0,
     "zone": "st:한국항공대역",
     "tags": [
-     {
-      "id": "kind",
-      "t": "친절함",
-      "n": 5,
-      "q": [
-       {
-        "text": "친절하신",
-        "url": "https://blog.naver.com/teopapa_/224492632054",
-        "date": "2026-11-26",
-        "src": "블로그"
-       },
-       {
-        "text": "사장님도 친절하시고 손님도 많고 쉴새없이 안쪽에서는 꽈배기를 빚으시고 사장님은 열심히 튀기십니다",
-        "url": "https://blog.naver.com/happy-cottoncandy/224402639965",
-        "date": "2026-09-06",
-        "src": "블로그"
-       },
-       {
-        "text": "용인 동백꽈배기맛집 스마일명품찹쌀꽈배기 친절한 사장님과 쫀득",
-        "url": "https://blog.naver.com/cindy4453/224496553319",
-        "date": "2026-11-29",
-        "src": "블로그"
-       }
-      ]
-     },
      {
       "id": "cheap",
       "t": "가성비 좋음",
       "n": 4,
       "q": [
+       {
+        "text": "#중곡역맛집 #중곡제일시장맛집 #스마일명품찹쌀꽈배기 #중곡동꽈배기 #중곡시장고로케 #천원의행복 #광진구간식맛집 #중곡역간식 #찹쌀꽈배기맛집 #…",
+        "url": "https://blog.naver.com/moongl2/224499575166",
+        "date": "2026-12-01",
+        "src": "블로그"
+       },
        {
         "text": "#김천스마일찹쌀꽈배기 #김천꽈배기맛집 #스마일찹쌀꽈배기 #김천맛집 #김천맛집추천 #김천간식맛집 #김천터미널맛집 #김천터미널간식 #김천꽈배기 #…",
         "url": "https://blog.naver.com/nanana-sn/224417603172",
@@ -766,12 +745,50 @@
         "url": "https://blog.naver.com/monday0595/224450483107",
         "date": "2026-10-22",
         "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "kind",
+      "t": "친절함",
+      "n": 4,
+      "q": [
+       {
+        "text": "용인 동백꽈배기맛집 스마일명품찹쌀꽈배기 친절한 사장님과 쫀득",
+        "url": "https://blog.naver.com/cindy4453/224496553319",
+        "date": "2026-11-29",
+        "src": "블로그"
        },
        {
-        "text": "[스마일찹쌀꽈배기] 가성비 좋은 꽈배기 맛집",
-        "url": "https://cafe.naver.com/yeouidocommunity/1475",
-        "date": "",
-        "src": "카페"
+        "text": "사장님께서 너무 친절하셔서 기분까지 좋아졌던 '하귀스마일 찹쌀꽈배기앤도너츠' 내돈내산 솔직 후기 바로 시작할게요",
+        "url": "https://blog.naver.com/kyeolimommy/224424823410",
+        "date": "2026-09-28",
+        "src": "블로그"
+       },
+       {
+        "text": "친절하신",
+        "url": "https://blog.naver.com/teopapa_/224492632054",
+        "date": "2026-11-26",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "parking",
+      "t": "주차 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "스마일명품찹쌀꽈배기 동백점 경기 용인시 기흥구 동백중앙로 283 골드프라자 A동 124호 ⏰ 영업시간 매일 09:30-20:00 ☎️ 전화번호…",
+        "url": "https://blog.naver.com/rkfflsk98/224477241943",
+        "date": "2026-11-14",
+        "src": "블로그"
+       },
+       {
+        "text": "주차 가능 김밥로드",
+        "url": "https://blog.naver.com/kimbob_road/224497389677",
+        "date": "2026-11-29",
+        "src": "블로그"
        }
       ]
      },
@@ -798,11 +815,11 @@
     ],
     "summary": "값이 싼 편이고 친절하다는 글이 있어요",
     "score": {
-     "total": 51,
+     "total": 48,
      "parts": {
       "pop": 23,
       "fit": 3,
-      "student": 3,
+      "student": 0,
       "near": 12,
       "fresh": 10
      }
@@ -822,39 +839,19 @@
     "dist": 906,
     "desc": "",
     "reviews": {
-     "blog": 238,
+     "blog": 241,
      "cafe": 54,
-     "latest": "2026-11-30"
+     "latest": "2026-12-07"
     },
     "studentPosts": 0,
     "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 2,
-      "q": [
-       {
-        "text": "24시간 영업하는 곳 ♣ 바닷가재 * 미강 소재지 : 마포구 연남동 전화 : 02-338-6081~2 위치 : 홍대 청기와주유소 골목 지나 서…",
-        "url": "https://cafe.naver.com/tci/29",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "01/18 장전 새벽 뉴스",
-        "url": "https://cafe.naver.com/withstock/1023398",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "늦게까지 연다는 글이 있어요",
+    "tags": [],
+    "summary": "",
     "score": {
-     "total": 35,
+     "total": 28,
      "parts": {
       "pop": 9,
-      "fit": 7,
+      "fit": 0,
       "student": 0,
       "near": 9,
       "fresh": 10
@@ -908,7 +905,7 @@
     "dist": 2166,
     "desc": "",
     "reviews": {
-     "blog": 9,
+     "blog": 8,
      "cafe": 4,
      "latest": "2026-11-29"
     },
@@ -932,305 +929,6 @@
   ],
   "food": [
    {
-    "id": "p1kaocj1",
-    "name": "카페27b",
-    "category": "음식점>카페,디저트",
-    "address": "경기도 고양시 덕양구 화랑로 57-27 고양드론앵커센터 1층",
-    "tel": "",
-    "link": "https://www.instagram.com/cafe27b",
-    "lat": 37.604125,
-    "lng": 126.867521,
-    "dist": 556,
-    "desc": "",
-    "reviews": {
-     "blog": 682,
-     "cafe": 2763,
-     "latest": "2026-12-01"
-    },
-    "studentPosts": 7,
-    "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "고양 화전 항공대역 '카페27b' 가성비 좋은 샌드위치에 주차까지 편",
-        "url": "https://blog.naver.com/yookiphoto/224372748416",
-        "date": "2026-08-09",
-        "src": "블로그"
-       },
-       {
-        "text": "4호라인 계약하려는데 B타입 세대수는 작은데 가격도 a보다는 저렴하고요 둘중 아직도 고민입니다 중도금선납하려해서 금액절감예상하고요 회원님들생각…",
-        "url": "https://cafe.naver.com/ourkh/756",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 2,
-      "q": [
-       {
-        "text": "9,000원에 배부르게 즐길 수 있는 한국항공대역 1번 출구 맛집",
-        "url": "https://blog.naver.com/yookiphoto/224445305777",
-        "date": "2026-10-18",
-        "src": "블로그"
-       },
-       {
-        "text": "8 27b 프리필",
-        "url": "https://cafe.naver.com/teamnovaopen/4745",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
-    "score": {
-     "total": 71,
-     "parts": {
-      "pop": 20,
-      "fit": 14,
-      "student": 15,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 1,
-    "top": true
-   },
-   {
-    "id": "piqlazh",
-    "name": "진할매닭한마리",
-    "category": "한식>닭요리",
-    "address": "경기도 고양시 덕양구 중앙로 183 1층, 2층",
-    "tel": "",
-    "link": "https://n.news.naver.com/mnews/article/033/0000004263?sid=114",
-    "lat": 37.603826,
-    "lng": 126.869131,
-    "dist": 611,
-    "desc": "",
-    "reviews": {
-     "blog": 6960,
-     "cafe": 1255,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 3,
-    "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 8,
-      "q": [
-       {
-        "text": "여전히 많은 대기가 있더군요",
-        "url": "https://blog.naver.com/mudoidoi/224478488652",
-        "date": "2026-11-17",
-        "src": "블로그"
-       },
-       {
-        "text": "동대문 닭한마리 맛집 진옥화할매원조닭한마리 토요일 웨이팅 후기",
-        "url": "https://blog.naver.com/leyejin486/224420028163",
-        "date": "2026-09-22",
-        "src": "블로그"
-       },
-       {
-        "text": "동대문 닭한마리 맛집 진옥화할매 원조닭한마리｜웨이팅 15분",
-        "url": "https://blog.naver.com/tripheart/224472331153",
-        "date": "2026-11-11",
-        "src": "블로그"
-       }
-      ],
-      "note": true
-     },
-     {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 4,
-      "q": [
-       {
-        "text": "푸짐한 닭고기에 시원한 육수",
-        "url": "https://blog.naver.com/freedomofhealth/224119366885",
-        "date": "2025-12-23",
-        "src": "블로그"
-       },
-       {
-        "text": "푸짐한 '진할매닭한마리'에 들러보세요",
-        "url": "https://blog.naver.com/sbyjsbyj/224355751076",
-        "date": "2026-07-23",
-        "src": "블로그"
-       },
-       {
-        "text": "정말 별미 중의 별미였어요 푸짐한 닭한마리 한 상이 기다리고 있는 그리움",
-        "url": "https://blog.naver.com/art_yeon23/224111576122",
-        "date": "2025-12-16",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "일산 주민의 오랜 단골집 | 가성비와 맛을 모두 잡은 동대문진할매",
-        "url": "https://blog.naver.com/ssoo0108/224466185394",
-        "date": "2026-11-05",
-        "src": "블로그"
-       },
-       {
-        "text": "라운딩 후 들려야 하는 가성비 끝판왕 원조할",
-        "url": "https://blog.naver.com/banposmileman/224409119074",
-        "date": "2026-10-15",
-        "src": "블로그"
-       },
-       {
-        "text": "착한 가격에 순진한 닭",
-        "url": "https://cafe.naver.com/peppermintfeel/670",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "양이 많고 가성비가 좋다는 글이 있어요",
-    "score": {
-     "total": 68,
-     "parts": {
-      "pop": 26,
-      "fit": 14,
-      "student": 9,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 2,
-    "top": true
-   },
-   {
-    "id": "ps2eo6v",
-    "name": "백년교동짬뽕 본점",
-    "category": "음식점>중식당",
-    "address": "경기도 고양시 덕양구 중앙로 245",
-    "tel": "",
-    "link": "https://smartstore.naver.com/withdonghaeng",
-    "lat": 37.607467,
-    "lng": 126.863764,
-    "dist": 862,
-    "desc": "",
-    "reviews": {
-     "blog": 2322,
-     "cafe": 226,
-     "latest": "2026-11-29"
-    },
-    "studentPosts": 5,
-    "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 3,
-      "q": [
-       {
-        "text": "줄 서서라도 먹는 이유 (백짬뽕",
-        "url": "https://blog.naver.com/webchon/224472767162",
-        "date": "2026-11-11",
-        "src": "블로그"
-       },
-       {
-        "text": "정아각 본점 (신천동) 특징: 줄 서서 먹는 시흥의",
-        "url": "https://cafe.naver.com/shc77/2551",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "가면 줄서서 먹는데 완밥 완면 때리고 나오는 곳 제가 되직한거 좋아하는거 여기 덕에 알았어요",
-        "url": "https://cafe.naver.com/jjambbongstory/120176",
-        "date": "",
-        "src": "카페"
-       }
-      ],
-      "note": true
-     },
-     {
-      "id": "late",
-      "t": "늦게까지 영업",
-      "n": 2,
-      "q": [
-       {
-        "text": "시흥 정왕동 백년맛교동짬뽕 24시간 운영이라 언제든 편하네요",
-        "url": "https://blog.naver.com/siaicaoowf/224384214101",
-        "date": "2026-08-20",
-        "src": "블로그"
-       },
-       {
-        "text": "24시간 든든하게 즐기는 돌판짜장 맛집",
-        "url": "https://blog.naver.com/happywon814/224389517853",
-        "date": "2026-08-25",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "[구미 인동 맛집] 홀 짜장면 3,000원의 가성비",
-        "url": "https://blog.naver.com/quan100/224441003186",
-        "date": "2026-10-14",
-        "src": "블로그"
-       },
-       {
-        "text": "짬뽕까지 주는 가성비좋은 족발집 별미진미",
-        "url": "https://cafe.naver.com/01050051917/320",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 2,
-      "q": [
-       {
-        "text": "해물 푸짐",
-        "url": "https://hotel-iu.tistory.com/7627",
-        "date": "2025-01-17",
-        "src": "블로그"
-       },
-       {
-        "text": "배부르당",
-        "url": "https://cafe.naver.com/jjambbongstory/5802",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     }
-    ],
-    "summary": "늦게까지 열고 가성비가 좋다는 글이 있어요",
-    "score": {
-     "total": 68,
-     "parts": {
-      "pop": 17,
-      "fit": 17,
-      "student": 15,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 3,
-    "top": true
-   },
-   {
     "id": "p1dxb0b0",
     "name": "카페161",
     "category": "음식점>양식",
@@ -1242,17 +940,42 @@
     "dist": 600,
     "desc": "",
     "reviews": {
-     "blog": 104646,
-     "cafe": 302320,
-     "latest": "2026-12-01"
+     "blog": 104398,
+     "cafe": 302711,
+     "latest": "2026-12-07"
     },
     "studentPosts": 1,
     "zone": "st:한국항공대역",
     "tags": [
      {
+      "id": "parking",
+      "t": "주차 가능",
+      "n": 7,
+      "q": [
+       {
+        "text": "현풍 161커피스튜디오 분위기 실 내 카페 내부는 그리 넓지 않아 보였어요 요즘 대형 카페가워낙 많다 보니 상대적인 느낌이에요 8명 단체석이 …",
+        "url": "https://blog.naver.com/mybrand76/224431193900",
+        "date": "2026-10-04",
+        "src": "블로그"
+       },
+       {
+        "text": "마곡나루 주차가능 분위기 좋은 카페 붕어빵 맛집 피핀커피로스터",
+        "url": "https://blog.naver.com/freely_17/224496069344",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
+       {
+        "text": "대구논공 아이랑 가기좋은 카페 161커피스튜디오☕️ 비슬로 581 161커피스튜디오 ▪️ 매일 오전 9시~ 오후 9시까지 가게 앞 주차가능",
+        "url": "https://blog.naver.com/comclsrn/224475740453",
+        "date": "2026-11-13",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
       "id": "view",
       "t": "뷰·테라스",
-      "n": 6,
+      "n": 5,
       "q": [
        {
         "text": "뷰가 좋은 대구월광수변공원 카페161 후기입니다",
@@ -1261,40 +984,15 @@
         "src": "블로그"
        },
        {
-        "text": "이곳은 규모도 크고 야외 테라스",
-        "url": "https://blog.naver.com/ssdria/224477124967",
-        "date": "2026-11-14",
-        "src": "블로그"
-       },
-       {
         "text": "[한국항공대역]카페161 뷰가 좋은 돈까스 맛집",
         "url": "https://blog.naver.com/jjang_177/224425780515",
         "date": "2026-09-29",
         "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "parking",
-      "t": "주차 가능",
-      "n": 5,
-      "q": [
-       {
-        "text": "대구논공 아이랑 가기좋은 카페 161커피스튜디오☕️ 비슬로 581 161커피스튜디오 ▪️ 매일 오전 9시~ 오후 9시까지 가게 앞 주차가능",
-        "url": "https://blog.naver.com/comclsrn/224475740453",
-        "date": "2026-11-13",
-        "src": "블로그"
        },
        {
-        "text": "현풍 161커피스튜디오 분위기 실 내 카페 내부는 그리 넓지 않아 보였어요 요즘 대형 카페가워낙 많다 보니 상대적인 느낌이에요 8명 단체석이 …",
-        "url": "https://blog.naver.com/mybrand76/224431193900",
-        "date": "2026-10-04",
-        "src": "블로그"
-       },
-       {
-        "text": "161커피스튜디오 현풍점 대구 달성군 현풍읍 비슬로 581 ⏰️ 매일 09:00 ~ 21:00 / 라스트 오더 20:30 ☎️ 010-****…",
-        "url": "https://blog.naver.com/isitero/224458591490",
-        "date": "2026-10-30",
+        "text": "이곳은 규모도 크고 야외 테라스",
+        "url": "https://blog.naver.com/ssdria/224477124967",
+        "date": "2026-11-14",
         "src": "블로그"
        }
       ]
@@ -1311,15 +1009,15 @@
         "src": "블로그"
        },
        {
-        "text": "빵 종류도 다양하고 매장도 넓어서 여유롭게 시간을 보내기 좋은 곳이에요~~",
-        "url": "https://blog.naver.com/todaymingming/224490613388",
-        "date": "2026-11-24",
-        "src": "블로그"
-       },
-       {
         "text": "실내 넓고",
         "url": "https://blog.naver.com/sahj2/224435528422",
         "date": "2026-10-08",
+        "src": "블로그"
+       },
+       {
+        "text": "바로 ’161 커피 스튜디오 현풍점‘ 정원이 넓고 예뻐서 예전에 신랑과 둘이 데이트로도 오고 아이가 더 어렸을 때에도 와서 잘 놀았었는데",
+        "url": "https://blog.naver.com/rlarlsk1223/224442776425",
+        "date": "2026-10-15",
         "src": "블로그"
        }
       ]
@@ -1327,8 +1025,14 @@
      {
       "id": "mood",
       "t": "분위기 좋음",
-      "n": 2,
+      "n": 3,
       "q": [
+       {
+        "text": "마곡나루 주차가능 분위기 좋은 카페 붕어빵 맛집 피핀커피로스터",
+        "url": "https://blog.naver.com/freely_17/224496069344",
+        "date": "2026-11-29",
+        "src": "블로그"
+       },
        {
         "text": "[마곡나루 카페 슬로거커피로스터스] 원두에 진심인 분위기 좋은 서",
         "url": "https://blog.naver.com/ssojudoduk/224491949615",
@@ -1336,94 +1040,10 @@
         "src": "블로그"
        },
        {
-        "text": "마곡나루 주차가능 분위기 좋은 카페 붕어빵 맛집 피핀커피로스터",
-        "url": "https://blog.naver.com/freely_17/224496069344",
-        "date": "2026-11-29",
+        "text": "마곡나루 “고드니 GODNY” 분위기 좋은 로스터리 카페 앤 글루텐프",
+        "url": "https://blog.naver.com/jjinwon/224503594888",
+        "date": "2026-12-04",
         "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "뷰가 좋고 자리가 넓다는 글이 많아요",
-    "score": {
-     "total": 67,
-     "parts": {
-      "pop": 33,
-      "fit": 9,
-      "student": 3,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 4,
-    "top": true
-   },
-   {
-    "id": "p162pmn",
-    "name": "메밀막국수와왕갈비",
-    "category": "음식점>한식",
-    "address": "경기도 고양시 덕양구 중앙로64번길 64 1층 메밀막국수와왕갈비",
-    "tel": "",
-    "link": "",
-    "lat": 37.598027,
-    "lng": 126.875913,
-    "dist": 1024,
-    "desc": "",
-    "reviews": {
-     "blog": 7407,
-     "cafe": 470,
-     "latest": "2026-12-01"
-    },
-    "studentPosts": 3,
-    "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "cheap",
-      "t": "가성비 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "모둠까지 막국수나 차돌된장찌개가 포함된 가성비 좋은 평일 3시까지",
-        "url": "https://blog.naver.com/mingununa_/224418838182",
-        "date": "2026-09-21",
-        "src": "블로그"
-       },
-       {
-        "text": "덕양구맛집 덕은지구 메밀막국수에 비해 왕갈비가 가성비 좋은 식당",
-        "url": "https://cafe.naver.com/recoveryandhealing/18",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "상호명 : 메밀막국수와왕갈비 지역 : 덕양 한국항공대 화전동 맛 : ★★★★ 가성비 : ★★ 서비스 : ★★★ 분위기 : ★★★★ 90%의 메…",
-        "url": "https://cafe.naver.com/lpphoto/208454",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 3,
-      "q": [
-       {
-        "text": "이날 저희는 대표 메뉴인 돼지갈비 2인분 (1인분 18,000원)과 비빔막국수(11,000원)를 주문해서 푸짐하게",
-        "url": "https://blog.naver.com/alikeolive21/224409626594",
-        "date": "2026-09-14",
-        "src": "블로그"
-       },
-       {
-        "text": "푸짐한 왕갈비로 든든함을",
-        "url": "https://blog.naver.com/dhlee2124/224440357874",
-        "date": "2026-10-13",
-        "src": "블로그"
-       },
-       {
-        "text": "막국수까지 후루룩 먹었어요 ㅎㅎ 다 먹고 배부르다면서 후식으로 아이스크림까지>_<",
-        "url": "https://cafe.naver.com/weddingretouch/772",
-        "date": "",
-        "src": "카페"
        }
       ]
      },
@@ -1433,148 +1053,70 @@
       "n": 2,
       "q": [
        {
-        "text": "[고양] 화전동맛집 단체모임하기 좋은 '메밀막국수와왕갈비'",
-        "url": "https://blog.naver.com/osim222u/224427071948",
-        "date": "2026-09-30",
+        "text": "현풍 161커피스튜디오 분위기 실 내 카페 내부는 그리 넓지 않아 보였어요 요즘 대형 카페가워낙 많다 보니 상대적인 느낌이에요 8명 단체석이 …",
+        "url": "https://blog.naver.com/mybrand76/224431193900",
+        "date": "2026-10-04",
         "src": "블로그"
        },
        {
-        "text": "단체모임과 회식에 '꽃피는 언덕'을 찾아주십시오 메뉴소개 부가서비스 돼지왕갈비 \\9,000 소갈비살(2인분) \\26,000 김치찜(2인분) \\…",
-        "url": "https://cafe.naver.com/peppermintfeel/673",
-        "date": "",
-        "src": "카페"
+        "text": "속초아이 대관람차 도보 1분 ⏰ 영업시간: 매일 08:00",
+        "url": "https://blog.naver.com/dumbo6/224467829943",
+        "date": "2026-11-07",
+        "src": "블로그"
        }
       ]
      },
-     {
-      "id": "parking",
-      "t": "주차 가능",
-      "n": 2,
-      "q": [
-       {
-        "text": "망미동 명가왕갈비해장국메밀막국수 영업시간 11:00-20:30 주차가능 글/사진 미네넹 전날 술을 너무 많이",
-        "url": "https://blog.naver.com/busanminae/224432334054",
-        "date": "2026-10-05",
-        "src": "블로그"
-       },
-       {
-        "text": "주차가능",
-        "url": "https://blog.naver.com/blue5815/224409089471",
-        "date": "2026-09-12",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
-    "score": {
-     "total": 66,
-     "parts": {
-      "pop": 24,
-      "fit": 17,
-      "student": 9,
-      "near": 6,
-      "fresh": 10
-     }
-    },
-    "rank": 5,
-    "top": true
-   },
-   {
-    "id": "p1at1sck",
-    "name": "원당해물탕해물찜",
-    "category": "한식>아귀찜,해물찜",
-    "address": "경기도 고양시 덕양구 중앙로 177",
-    "tel": "",
-    "link": "http://wondangseafood.zweb.kr/",
-    "lat": 37.60348,
-    "lng": 126.869496,
-    "dist": 606,
-    "desc": "",
-    "reviews": {
-     "blog": 2238,
-     "cafe": 350,
-     "latest": "2026-12-02"
-    },
-    "studentPosts": 7,
-    "zone": "st:한국항공대역",
-    "tags": [
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 7,
+      "n": 2,
       "q": [
        {
-        "text": "깔끔하고 정돈된 홀에서 푸짐한 해산물을 편안하게 즐길 수 있어요",
-        "url": "https://blog.naver.com/axlvin/224422950369",
-        "date": "2026-09-26",
+        "text": "카페 161 ,푸짐한 2인 세트로 든든한 한 끼",
+        "url": "https://blog.naver.com/keklove1009/224492528306",
+        "date": "2026-11-26",
         "src": "블로그"
        },
        {
-        "text": "가족이랑 다녀왔는데 진짜 푸짐하게 잘 먹고 왔다",
-        "url": "https://blog.naver.com/uhl5ctyfmoi/224354565485",
-        "date": "2026-07-22",
-        "src": "블로그"
-       },
-       {
-        "text": "[고양시] 원당 간장게장 블루리본 맛집 | 더더간장게장무한리필 솔",
-        "url": "https://blog.naver.com/hong_e___/224484674715",
-        "date": "2026-11-20",
+        "text": "픽트로스터리｜산미 있는 커피와 리필 서비스가 있는 마곡나루 카",
+        "url": "https://blog.naver.com/dungdung21018/224506497984",
+        "date": "2026-12-06",
         "src": "블로그"
        }
       ]
      },
      {
-      "id": "cheap",
-      "t": "가성비 좋음",
+      "id": "pet",
+      "t": "반려동물 동반",
       "n": 2,
       "q": [
        {
-        "text": "[인천 검단 맛집] 극강의 가성비",
-        "url": "https://blog.naver.com/ssem0809/224462755184",
-        "date": "2026-11-02",
+        "text": "22:00 21:30 라스트오더 반려동물 동반",
+        "url": "https://blog.naver.com/yundu_joon/224497813361",
+        "date": "2026-12-02",
         "src": "블로그"
        },
        {
-        "text": "완전 가성비 좋고 진짜 맛있구요",
-        "url": "https://cafe.naver.com/wondanglottecastle/2333",
-        "date": "",
-        "src": "카페"
-       }
-      ]
-     },
-     {
-      "id": "parking",
-      "t": "주차 가능",
-      "n": 2,
-      "q": [
-       {
-        "text": "[고양 맛집] 고양 해물집 맛집 ‘원당 해물탕 해물찜’ (주차 가능)",
-        "url": "https://blog.naver.com/lovelymi_/224254588958",
-        "date": "2026-04-16",
-        "src": "블로그"
-       },
-       {
-        "text": "식당 뒤에 너른 주차장이 있긴한데 경의중앙선 타고 온 언니는 홍대입구역에서 30분이니 지하철로도 가깝다며",
-        "url": "https://blog.naver.com/visavisu/221266303056",
-        "date": "2018-05-02",
+        "text": "인천 영종도 애견카페 선셋커피 귀여운 강아지들이 상주하는 유기",
+        "url": "https://blog.naver.com/oq___/224425578888",
+        "date": "2026-09-29",
         "src": "블로그"
        }
       ]
      }
     ],
-    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "summary": "뷰가 좋고 자리가 넓다는 글이 많아요",
     "score": {
-     "total": 66,
+     "total": 77,
      "parts": {
-      "pop": 18,
-      "fit": 14,
-      "student": 15,
-      "near": 9,
+      "pop": 33,
+      "fit": 19,
+      "student": 3,
+      "near": 12,
       "fresh": 10
      }
     },
-    "rank": 6,
+    "rank": 1,
     "top": true
    },
    {
@@ -1589,24 +1131,18 @@
     "dist": 680,
     "desc": "",
     "reviews": {
-     "blog": 30485,
-     "cafe": 6982,
-     "latest": "2026-11-29"
+     "blog": 30365,
+     "cafe": 6974,
+     "latest": "2026-12-09"
     },
-    "studentPosts": 1,
+    "studentPosts": 2,
     "zone": "etc",
     "tags": [
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 4,
+      "n": 2,
       "q": [
-       {
-        "text": "신정네거리 두원집 내돈내산 돼지갈비 맛집 가성비 추천해요",
-        "url": "https://blog.naver.com/daizy89/224399438488",
-        "date": "2026-09-03",
-        "src": "블로그"
-       },
        {
         "text": "고흥 두원면 맛집 다미식당 가성비 좋은 한정식 백반 분청 박물관",
         "url": "https://blog.naver.com/gjjssy/224416276985",
@@ -1624,7 +1160,7 @@
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 4,
+      "n": 2,
       "q": [
        {
         "text": "머릿고기가 푸짐하게 들어있어요",
@@ -1633,35 +1169,10 @@
         "src": "블로그"
        },
        {
-        "text": "맑고 깊은 흑돼지 육수와 푸짐한 고기의",
-        "url": "https://blog.naver.com/shuu204/224441568565",
-        "date": "2026-10-14",
+        "text": "김포 구래역 맛집 퐁당샤브 무한리필",
+        "url": "https://blog.naver.com/miru-blog/224463165177",
+        "date": "2026-11-03",
         "src": "블로그"
-       },
-       {
-        "text": "용산 맛집 두원｜푸짐한 두원국밥과 흑초미나리냉채",
-        "url": "https://blog.naver.com/yuhappyuha/224445960538",
-        "date": "2026-10-19",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "kind",
-      "t": "친절함",
-      "n": 2,
-      "q": [
-       {
-        "text": "친절함) 두원주차장(가격저렴,무인) 골든민영주차장(가까움,길안건너도 됨) 주소",
-        "url": "https://blog.naver.com/uyou0_0/224490145319",
-        "date": "2026-11-27",
-        "src": "블로그"
-       },
-       {
-        "text": "여기두원집은어릴적부터할머니랑자주가던고깃집이다사장님도친절하시고반찬도여러가지로나온다사진더많이찍",
-        "url": "https://cafe.naver.com/cooklog/76903",
-        "date": "",
-        "src": "카페"
        }
       ]
      },
@@ -1688,59 +1199,59 @@
     ],
     "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
     "score": {
-     "total": 65,
+     "total": 68,
      "parts": {
       "pop": 29,
       "fit": 14,
-      "student": 3,
+      "student": 6,
       "near": 9,
       "fresh": 10
      }
     },
-    "rank": 7,
+    "rank": 2,
     "top": true
    },
    {
-    "id": "p1yo2dqq",
-    "name": "우리집",
-    "category": "분식>종합분식",
-    "address": "경기도 고양시 덕양구 화랑로 20-6",
+    "id": "piqlazh",
+    "name": "진할매닭한마리",
+    "category": "한식>닭요리",
+    "address": "경기도 고양시 덕양구 중앙로 183 1층, 2층",
     "tel": "",
-    "link": "",
-    "lat": 37.6009,
-    "lng": 126.871545,
-    "dist": 635,
+    "link": "https://n.news.naver.com/mnews/article/033/0000004263?sid=114",
+    "lat": 37.603826,
+    "lng": 126.869131,
+    "dist": 611,
     "desc": "",
     "reviews": {
-     "blog": 112116689,
-     "cafe": 32456204,
-     "latest": "2026-12-01"
+     "blog": 6943,
+     "cafe": 1254,
+     "latest": "2026-12-09"
     },
-    "studentPosts": 1,
+    "studentPosts": 3,
     "zone": "st:한국항공대역",
     "tags": [
      {
       "id": "wait",
       "t": "웨이팅 있을 때가 있음",
-      "n": 3,
+      "n": 7,
       "q": [
        {
-        "text": "있는 우리집떡볶이로 발길을 돌렸어요 웨이팅을 피해 선택한 우리집떡볶이",
-        "url": "https://blog.naver.com/angel941022/224494171268",
-        "date": "2026-11-27",
+        "text": "동대문 닭한마리 맛집 진옥화할매원조닭한마리 토요일 웨이팅 후기",
+        "url": "https://blog.naver.com/leyejin486/224420028163",
+        "date": "2026-09-22",
         "src": "블로그"
        },
        {
-        "text": "웨이팅 후기",
-        "url": "https://blog.naver.com/herry0902/224486150059",
-        "date": "2026-11-21",
+        "text": "여전히 많은 대기가 있더군요",
+        "url": "https://blog.naver.com/mudoidoi/224478488652",
+        "date": "2026-11-17",
         "src": "블로그"
        },
        {
-        "text": "점심엔 직장인들로 줄 서는 곳 오이무침 넘 맛있습니다",
-        "url": "https://cafe.naver.com/songpalogue/470075",
-        "date": "",
-        "src": "카페"
+        "text": "동대문 닭골목 진옥화할매원조닭한마리 솔직후기/웨이팅/",
+        "url": "https://blog.naver.com/more16/224466301303",
+        "date": "2026-11-05",
+        "src": "블로그"
        }
       ],
       "note": true
@@ -1748,35 +1259,272 @@
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 2,
+      "n": 3,
       "q": [
        {
-        "text": "서식지에서 그나마 가까운 가성비 좋은 한우전문점인데요",
-        "url": "https://blog.naver.com/skadydrnjs1/224486746744",
-        "date": "2026-11-22",
+        "text": "일산 주민의 오랜 단골집 | 가성비와 맛을 모두 잡은 동대문진할매",
+        "url": "https://blog.naver.com/ssoo0108/224466185394",
+        "date": "2026-11-05",
         "src": "블로그"
        },
        {
-        "text": "제 무게를 못버티고 소파가 꺼져갑니다ㅠㅠ 좀 저렴한걸 사서 그러는지 소파 쿠션은 괜찮은데 밑에 천이 다 터졌어요ㅠ(소파 밑에 천ㅠ로봇청소기 때…",
-        "url": "https://cafe.naver.com/skybluezw4rh/14813465",
+        "text": "라운딩 후 들려야 하는 가성비 끝판왕 원조할",
+        "url": "https://blog.naver.com/banposmileman/224409119074",
+        "date": "2026-10-15",
+        "src": "블로그"
+       },
+       {
+        "text": "착한 가격에 순진한 닭",
+        "url": "https://cafe.naver.com/peppermintfeel/670",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 3,
+      "q": [
+       {
+        "text": "푸짐한 '진할매닭한마리'에 들러보세요",
+        "url": "https://blog.naver.com/sbyjsbyj/224355751076",
+        "date": "2026-07-23",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 닭고기에 시원한 육수",
+        "url": "https://blog.naver.com/freedomofhealth/224119366885",
+        "date": "2025-12-23",
+        "src": "블로그"
+       },
+       {
+        "text": "정말 별미 중의 별미였어요 푸짐한 닭한마리 한 상이 기다리고 있는 그리움",
+        "url": "https://blog.naver.com/art_yeon23/224111576122",
+        "date": "2025-12-16",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "값이 싼 편이고 양이 많다는 글이 있어요",
+    "score": {
+     "total": 68,
+     "parts": {
+      "pop": 26,
+      "fit": 14,
+      "student": 9,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 3,
+    "top": true
+   },
+   {
+    "id": "p1kaocj1",
+    "name": "카페27b",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 고양시 덕양구 화랑로 57-27 고양드론앵커센터 1층",
+    "tel": "",
+    "link": "https://www.instagram.com/cafe27b",
+    "lat": 37.604125,
+    "lng": 126.867521,
+    "dist": 556,
+    "desc": "",
+    "reviews": {
+     "blog": 669,
+     "cafe": 2769,
+     "latest": "2026-12-05"
+    },
+    "studentPosts": 6,
+    "zone": "st:한국항공대역",
+    "tags": [
+     {
+      "id": "view",
+      "t": "뷰·테라스",
+      "n": 3,
+      "q": [
+       {
+        "text": "[한국항공대역]카페161 뷰가 좋은 돈까스 맛집",
+        "url": "https://blog.naver.com/jjang_177/224425780515",
+        "date": "2026-09-29",
+        "src": "블로그"
+       },
+       {
+        "text": "함께하는 특별한 카페” #카페27B #고양카페 #덕양구카페 #한국항공대역카페 #이색카페 #우주컨셉카페 #테라스카페 #고양시카페추천 #길고양이뷰…",
+        "url": "https://blog.naver.com/t__cat/224259855645",
+        "date": "2026-04-21",
+        "src": "블로그"
+       },
+       {
+        "text": "루프탑 카페 운영기획단 회의(~10월",
+        "url": "https://blog.naver.com/hwajeoncoop/223935545622",
+        "date": "2025-07-16",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "고양 화전 항공대역 '카페27b' 가성비 좋은 샌드위치에 주차까지 편",
+        "url": "https://blog.naver.com/yookiphoto/224372748416",
+        "date": "2026-08-09",
+        "src": "블로그"
+       },
+       {
+        "text": "4호라인 계약하려는데 B타입 세대수는 작은데 가격도 a보다는 저렴하고요 둘중 아직도 고민입니다 중도금선납하려해서 금액절감예상하고요 회원님들생각…",
+        "url": "https://cafe.naver.com/ourkh/756",
         "date": "",
         "src": "카페"
        }
       ]
      }
     ],
-    "summary": "가성비가 좋다는 글이 있어요",
+    "summary": "뷰가 좋고 가성비가 좋다는 글이 있어요",
     "score": {
-     "total": 64,
+     "total": 67,
      "parts": {
-      "pop": 35,
-      "fit": 7,
-      "student": 3,
-      "near": 9,
+      "pop": 20,
+      "fit": 10,
+      "student": 15,
+      "near": 12,
       "fresh": 10
      }
     },
-    "rank": 8,
+    "rank": 4,
+    "top": true
+   },
+   {
+    "id": "p162pmn",
+    "name": "메밀막국수와왕갈비",
+    "category": "음식점>한식",
+    "address": "경기도 고양시 덕양구 중앙로64번길 64 1층 메밀막국수와왕갈비",
+    "tel": "",
+    "link": "",
+    "lat": 37.598027,
+    "lng": 126.875913,
+    "dist": 1024,
+    "desc": "",
+    "reviews": {
+     "blog": 7377,
+     "cafe": 471,
+     "latest": "2026-12-08"
+    },
+    "studentPosts": 1,
+    "zone": "st:한국항공대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 5,
+      "q": [
+       {
+        "text": "ㅎㅎ 메밀막국수와 돼지갈비 배부르게 먹긴 했는데 약간의 아쉬움",
+        "url": "https://blog.naver.com/chingu_yh/224455978899",
+        "date": "2026-10-27",
+        "src": "블로그"
+       },
+       {
+        "text": "양양 맛집 해오름막국수｜막국수집에서 즐긴 푸짐한 왕갈비탕과 솥",
+        "url": "https://blog.naver.com/jynko/224500300554",
+        "date": "2026-12-01",
+        "src": "블로그"
+       },
+       {
+        "text": "돼지갈비를 배부르게 먹은 뒤 시원한 물막국수와 매콤한 비빔막국수를",
+        "url": "https://blog.naver.com/yellow_mom__/224381870575",
+        "date": "2026-08-18",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "parking",
+      "t": "주차 가능",
+      "n": 4,
+      "q": [
+       {
+        "text": "명가왕갈비해장국메밀막국수 #왕갈비해장국 #메밀막국수 #부산해장국맛집 #부산막국수맛집 #주차편한맛집",
+        "url": "https://blog.naver.com/mikkang002/224507166817",
+        "date": "2026-12-07",
+        "src": "블로그"
+       },
+       {
+        "text": "망미동 명가왕갈비해장국메밀막국수 영업시간 11:00-20:30 주차가능 글/사진 미네넹 전날 술을 너무 많이",
+        "url": "https://blog.naver.com/busanminae/224432334054",
+        "date": "2026-10-05",
+        "src": "블로그"
+       },
+       {
+        "text": "고양시 화전동 근처에서 주차 편하고 쾌적한 고깃집을 찾으시거나",
+        "url": "https://blog.naver.com/mindlrae21/224381592802",
+        "date": "2026-08-17",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 3,
+      "q": [
+       {
+        "text": "덕양구맛집 덕은지구 메밀막국수에 비해 왕갈비가 가성비 좋은 식당",
+        "url": "https://cafe.naver.com/recoveryandhealing/18",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "어떤지 궁금하구요 여기아니여도 가성비집도 좋거나 맛집 추천부탁드려요",
+        "url": "https://cafe.naver.com/isajime/6106367",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "상호명 : 메밀막국수와왕갈비 지역 : 덕양 한국항공대 화전동 맛 : ★★★★ 가성비 : ★★ 서비스 : ★★★ 분위기 : ★★★★ 90%의 메…",
+        "url": "https://cafe.naver.com/lpphoto/208454",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     },
+     {
+      "id": "group",
+      "t": "단체석 있음",
+      "n": 2,
+      "q": [
+       {
+        "text": "[고양] 화전동맛집 단체모임하기 좋은 '메밀막국수와왕갈비'",
+        "url": "https://blog.naver.com/osim222u/224427071948",
+        "date": "2026-09-30",
+        "src": "블로그"
+       },
+       {
+        "text": "단체모임과 회식에 '꽃피는 언덕'을 찾아주십시오 메뉴소개 부가서비스 돼지왕갈비 \\9,000 소갈비살(2인분) \\26,000 김치찜(2인분) \\…",
+        "url": "https://cafe.naver.com/peppermintfeel/673",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 가성비가 좋다는 글이 많아요",
+    "score": {
+     "total": 60,
+     "parts": {
+      "pop": 24,
+      "fit": 17,
+      "student": 3,
+      "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 5,
     "top": true
    },
    {
@@ -1791,9 +1539,9 @@
     "dist": 540,
     "desc": "",
     "reviews": {
-     "blog": 41225,
-     "cafe": 3254,
-     "latest": "2026-11-30"
+     "blog": 40769,
+     "cafe": 3256,
+     "latest": "2026-12-04"
     },
     "studentPosts": 0,
     "zone": "st:한국항공대역",
@@ -1801,12 +1549,12 @@
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 6,
+      "n": 8,
       "q": [
        {
-        "text": "[백운역 맛집] 가성비 좋은 고깃집│마포주먹고기 내돈내산 솔직후",
-        "url": "https://blog.naver.com/dmdrmfodu/224439361426",
-        "date": "2026-10-12",
+        "text": "#당산동맛집 #당산역맛집 #당산동고기집 #당산동마포주먹고기 #마포주먹고기 #당산역고기집 #당산동삼겹살 #당산동주먹고기 #영등포구맛집 #영등포맛…",
+        "url": "https://blog.naver.com/redtomato777/224501443063",
+        "date": "2026-12-02",
         "src": "블로그"
        },
        {
@@ -1816,34 +1564,9 @@
         "src": "블로그"
        },
        {
-        "text": "[신길/영등포]연탄 구이 가성비 맛집 '마포주먹고기' 내돈내산 솔직",
-        "url": "https://blog.naver.com/puppypooo/224432273343",
-        "date": "2026-10-08",
-        "src": "블로그"
-       }
-      ]
-     },
-     {
-      "id": "mood",
-      "t": "분위기 좋음",
-      "n": 3,
-      "q": [
-       {
-        "text": "노포 감성 술집 연탄불에 구워 먹는 고기집 마포주먹",
-        "url": "https://blog.naver.com/giant007/224494643916",
-        "date": "2026-11-27",
-        "src": "블로그"
-       },
-       {
-        "text": "여기는 딱 노포 감성 가득한 고깃집인데요",
-        "url": "https://blog.naver.com/suxhchn/224490422765",
-        "date": "2026-11-24",
-        "src": "블로그"
-       },
-       {
-        "text": "분 #마포주먹고기 #노포맛집 #노포고기집 #연탄주먹고기 #주먹고기맛집 #한돈암돼지 #연탄구이맛집 #서울노포맛집 #서울고기맛집 #주먹고기 #비빔…",
-        "url": "https://blog.naver.com/yonseiby15/224469553419",
-        "date": "2026-11-08",
+        "text": "[백운역 맛집] 가성비 좋은 고깃집│마포주먹고기 내돈내산 솔직후",
+        "url": "https://blog.naver.com/dmdrmfodu/224439361426",
+        "date": "2026-10-12",
         "src": "블로그"
        }
       ]
@@ -1875,18 +1598,18 @@
       "note": true
      }
     ],
-    "summary": "값이 싼 편이고 분위기가 좋다는 글이 많아요",
+    "summary": "가성비가 좋다는 글이 많아요",
     "score": {
-     "total": 62,
+     "total": 59,
      "parts": {
       "pop": 30,
-      "fit": 10,
+      "fit": 7,
       "student": 0,
       "near": 12,
       "fresh": 10
      }
     },
-    "rank": 9,
+    "rank": 6,
     "top": true
    },
    {
@@ -1901,9 +1624,9 @@
     "dist": 541,
     "desc": "",
     "reviews": {
-     "blog": 7065,
-     "cafe": 782,
-     "latest": "2026-11-30"
+     "blog": 7022,
+     "cafe": 781,
+     "latest": "2026-12-09"
     },
     "studentPosts": 0,
     "zone": "st:한국항공대역",
@@ -1911,8 +1634,14 @@
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 26,
+      "n": 28,
       "q": [
+       {
+        "text": "모란시장 장날 돼지부속무한리필 쌍둥이네서 빨뚜마시고 왔습니다",
+        "url": "https://blog.naver.com/woowoo9880/224501131955",
+        "date": "2026-12-04",
+        "src": "블로그"
+       },
        {
         "text": "모란시장 돼지부속 무한리필 원조쌍둥이네",
         "url": "https://blog.naver.com/chun_hong1/224494230317",
@@ -1924,12 +1653,6 @@
         "url": "https://blog.naver.com/dowoonu00/224417615255",
         "date": "2026-09-20",
         "src": "블로그"
-       },
-       {
-        "text": "1만원 돼지부속 무한리필에 소주",
-        "url": "https://blog.naver.com/ludaharu/224465537014",
-        "date": "2026-11-05",
-        "src": "블로그"
        }
       ]
      },
@@ -1939,15 +1662,15 @@
       "n": 6,
       "q": [
        {
-        "text": "성남 모란시장 5일장 노포 감성 원조 쌍둥이네 돼지부속구이 웨이팅",
-        "url": "https://blog.naver.com/9080gho/224474513056",
-        "date": "2026-11-12",
-        "src": "블로그"
-       },
-       {
         "text": "성남 모란시장5일장 맛집 돼지부속고기 원조쌍둥이네 줄서는 이유가 있었다",
         "url": "https://blog.naver.com/sk74gogo/224467942060",
         "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "성남 모란시장 5일장 노포 감성 원조 쌍둥이네 돼지부속구이 웨이팅",
+        "url": "https://blog.naver.com/9080gho/224474513056",
+        "date": "2026-11-12",
         "src": "블로그"
        },
        {
@@ -1962,8 +1685,14 @@
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 2,
+      "n": 3,
       "q": [
+       {
+        "text": "모란시장낮술 원조쌍둥이네 돼지부속무한리필 1만원 가성비술집 후",
+        "url": "https://blog.naver.com/aeongdaong/224499949451",
+        "date": "2026-12-06",
+        "src": "블로그"
+       },
        {
         "text": "착한 가격에 푸짐한 내장국밥",
         "url": "https://cafe.naver.com/jeonbukzine/250",
@@ -1990,7 +1719,85 @@
       "fresh": 10
      }
     },
-    "rank": 10,
+    "rank": 7,
+    "top": true
+   },
+   {
+    "id": "p1at1sck",
+    "name": "원당해물탕해물찜",
+    "category": "한식>아귀찜,해물찜",
+    "address": "경기도 고양시 덕양구 중앙로 177",
+    "tel": "",
+    "link": "http://wondangseafood.zweb.kr/",
+    "lat": 37.60348,
+    "lng": 126.869496,
+    "dist": 606,
+    "desc": "",
+    "reviews": {
+     "blog": 2232,
+     "cafe": 350,
+     "latest": "2026-12-06"
+    },
+    "studentPosts": 6,
+    "zone": "st:한국항공대역",
+    "tags": [
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 8,
+      "q": [
+       {
+        "text": "푸짐한 해물",
+        "url": "https://blog.naver.com/ysys1028-/223922898296",
+        "date": "2025-07-05",
+        "src": "블로그"
+       },
+       {
+        "text": "해물찜 기본 양념으로 볶아주시고 날치알이랑 김가루까지 가득 뿌려주시는데 넘 만족스러웠어요 고양 맛집 ‘원당 해물탕 해물찜’은 ✔️ 해물 푸짐하…",
+        "url": "https://blog.naver.com/lovelymi_/224254588958",
+        "date": "2026-04-16",
+        "src": "블로그"
+       },
+       {
+        "text": "오만둥이 등 다양한 해산물이 푸짐하게 들어 있었고",
+        "url": "https://blog.naver.com/logismylife/223887200801",
+        "date": "2025-06-07",
+        "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "parking",
+      "t": "주차 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "[고양 맛집] 고양 해물집 맛집 ‘원당 해물탕 해물찜’ (주차 가능)",
+        "url": "https://blog.naver.com/lovelymi_/224254588958",
+        "date": "2026-04-16",
+        "src": "블로그"
+       },
+       {
+        "text": "가게 앞에도 주차장이 있고 뒷편에도 주차장이 있어요",
+        "url": "https://blog.naver.com/woo_it/223003409643",
+        "date": "2023-02-02",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "양이 많고 주차가 된다는 글이 많아요",
+    "score": {
+     "total": 59,
+     "parts": {
+      "pop": 18,
+      "fit": 7,
+      "student": 15,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 8,
     "top": true
    },
    {
@@ -2005,9 +1812,9 @@
     "dist": 979,
     "desc": "",
     "reviews": {
-     "blog": 46465,
-     "cafe": 9277,
-     "latest": "2026-12-01"
+     "blog": 46413,
+     "cafe": 9294,
+     "latest": "2026-12-08"
     },
     "studentPosts": 0,
     "zone": "st:한국항공대역",
@@ -2024,15 +1831,15 @@
         "src": "블로그"
        },
        {
-        "text": "푸짐한 산더미불고기와 솥밥",
-        "url": "https://blog.naver.com/marrynut/224473254532",
-        "date": "2026-11-11",
-        "src": "블로그"
-       },
-       {
         "text": "덕소맛집 봉평산골메밀촌｜산더미불고기에 막국수까지 푸짐한 한",
         "url": "https://blog.naver.com/leekkukku/224415154916",
         "date": "2026-09-17",
+        "src": "블로그"
+       },
+       {
+        "text": "푸짐한 산더미불고기와 솥밥",
+        "url": "https://blog.naver.com/marrynut/224473254532",
+        "date": "2026-11-11",
         "src": "블로그"
        }
       ]
@@ -2069,8 +1876,61 @@
       "fresh": 10
      }
     },
-    "rank": 11,
-    "top": false
+    "rank": 9,
+    "top": true
+   },
+   {
+    "id": "p1yo2dqq",
+    "name": "우리집",
+    "category": "분식>종합분식",
+    "address": "경기도 고양시 덕양구 화랑로 20-6",
+    "tel": "",
+    "link": "",
+    "lat": 37.6009,
+    "lng": 126.871545,
+    "dist": 635,
+    "desc": "",
+    "reviews": {
+     "blog": 112071382,
+     "cafe": 32426370,
+     "latest": "2026-12-09"
+    },
+    "studentPosts": 0,
+    "zone": "st:한국항공대역",
+    "tags": [
+     {
+      "id": "late",
+      "t": "늦게까지 영업",
+      "n": 2,
+      "q": [
+       {
+        "text": "이제 우리 집에서 가장 늦게까지 감기를 앓고 있는 진우만",
+        "url": "https://cafe.naver.com/disabilitywelfare/689",
+        "date": "",
+        "src": "카페"
+       },
+       {
+        "text": "집 자체를 관리하는 시스템 자정 초기화 매일 00:01에 하루 동안 사용된 상태값들을 초기화합니다",
+        "url": "https://cafe.naver.com/koreassistant/24471",
+        "date": "",
+        "src": "카페"
+       }
+      ]
+     }
+    ],
+    "summary": "늦게까지 연다는 글이 있어요",
+    "score": {
+     "total": 57,
+     "parts": {
+      "pop": 35,
+      "fit": 3,
+      "student": 0,
+      "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 10,
+    "top": true
    },
    {
     "id": "p42wxlr",
@@ -2084,9 +1944,9 @@
     "dist": 38,
     "desc": "",
     "reviews": {
-     "blog": 1456,
+     "blog": 1444,
      "cafe": 292,
-     "latest": "2026-12-01"
+     "latest": "2026-12-09"
     },
     "studentPosts": 4,
     "zone": "gate",
@@ -2094,23 +1954,23 @@
      {
       "id": "cheap",
       "t": "가성비 좋음",
-      "n": 5,
+      "n": 6,
       "q": [
        {
         "text": "시드니/뉴캐슬/포트스테판 7일 패키지 가성비 정리",
-        "url": "https://blog.naver.com/shinaudgns/224490852334",
+        "url": "https://blog.naver.com/dragonmountainking/224490852334",
         "date": "2026-11-26",
+        "src": "블로그"
+       },
+       {
+        "text": "아무래도 후쿠오카나 오사카까진 가깝다 보니 항공료도 저렴하지만",
+        "url": "https://blog.naver.com/jimdongwoo/224504190521",
+        "date": "2026-12-04",
         "src": "블로그"
        },
        {
         "text": "시드니 포트스테판 6일 가성비 여행코스 추천",
         "url": "https://cafe.naver.com/cafemakecafebest/90112",
-        "date": "",
-        "src": "카페"
-       },
-       {
-        "text": "포트스테판 6일 가성비 패키지 찾았어요",
-        "url": "https://cafe.naver.com/uouv96/75693",
         "date": "",
         "src": "카페"
        }
@@ -2128,60 +1988,105 @@
       "fresh": 10
      }
     },
-    "rank": 12,
+    "rank": 11,
     "top": false
    },
    {
-    "id": "pipt87l",
-    "name": "블루 항공대점",
-    "category": "음식점>카페,디저트",
-    "address": "경기도 고양시 덕양구 항공대학로 76",
+    "id": "ps2eo6v",
+    "name": "백년교동짬뽕 본점",
+    "category": "음식점>중식당",
+    "address": "경기도 고양시 덕양구 중앙로 245",
     "tel": "",
-    "link": "",
-    "lat": 37.599823,
-    "lng": 126.864699,
-    "dist": 21,
+    "link": "https://smartstore.naver.com/withdonghaeng",
+    "lat": 37.607467,
+    "lng": 126.863764,
+    "dist": 862,
     "desc": "",
     "reviews": {
-     "blog": 1179,
-     "cafe": 387,
-     "latest": "2026-12-01"
+     "blog": 2286,
+     "cafe": 225,
+     "latest": "2026-12-09"
     },
-    "studentPosts": 20,
-    "zone": "gate",
+    "studentPosts": 4,
+    "zone": "st:한국항공대역",
     "tags": [
      {
-      "id": "students",
-      "t": "대학생이 많이 감",
-      "n": 2,
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 3,
       "q": [
        {
-        "text": "해경EMT에 대해 궁금하시다면 보셔요",
-        "url": "https://cafe.naver.com/theboss/62728",
+        "text": "줄 서서라도 먹는 이유 (백짬뽕",
+        "url": "https://blog.naver.com/webchon/224472767162",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
+       {
+        "text": "정아각 본점 (신천동) 특징: 줄 서서 먹는 시흥의",
+        "url": "https://cafe.naver.com/shc77/2551",
         "date": "",
         "src": "카페"
        },
        {
-        "text": "동아리명 블루이글 활동횟수 1 활동일시 5월 9일 활동장소 1학년4반 앞 복도 활동주제 공군사관학교와 항공대에 대한 대표적인 것들을 알아보기 …",
-        "url": "https://cafe.naver.com/cheongoclub/498",
+        "text": "가면 줄서서 먹는데 완밥 완면 때리고 나오는 곳 제가 되직한거 좋아하는거 여기 덕에 알았어요",
+        "url": "https://cafe.naver.com/jjambbongstory/120176",
+        "date": "",
+        "src": "카페"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "portion",
+      "t": "양이 많음",
+      "n": 2,
+      "q": [
+       {
+        "text": "해물 푸짐",
+        "url": "https://hotel-iu.tistory.com/7627",
+        "date": "2025-01-17",
+        "src": "블로그"
+       },
+       {
+        "text": "배부르당",
+        "url": "https://cafe.naver.com/jjambbongstory/5802",
         "date": "",
         "src": "카페"
        }
       ]
+     },
+     {
+      "id": "parking",
+      "t": "주차 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "오목천동 쪽에서 주차 편한 중식당 찾으시면 한 번 들러보셔도 좋을 것 같습니다",
+        "url": "https://blog.naver.com/qwdltjddnjs/224508165637",
+        "date": "2026-12-08",
+        "src": "블로그"
+       },
+       {
+        "text": "주차 편한 고색동 천년면가 교동짬뽕",
+        "url": "https://blog.naver.com/jin_around/224509288826",
+        "date": "2026-12-09",
+        "src": "블로그"
+       }
+      ]
      }
     ],
-    "summary": "대학생이 많이 간다는 글이 있어요",
+    "summary": "양이 많고 주차가 된다는 글이 있어요",
     "score": {
-     "total": 54,
+     "total": 55,
      "parts": {
-      "pop": 11,
-      "fit": 3,
-      "student": 15,
-      "near": 15,
+      "pop": 17,
+      "fit": 7,
+      "student": 12,
+      "near": 9,
       "fresh": 10
      }
     },
-    "rank": 13,
+    "rank": 12,
     "top": false
    },
    {
@@ -2196,18 +2101,24 @@
     "dist": 824,
     "desc": "",
     "reviews": {
-     "blog": 1877,
-     "cafe": 223,
-     "latest": "2026-11-30"
+     "blog": 1844,
+     "cafe": 222,
+     "latest": "2026-12-09"
     },
-    "studentPosts": 0,
+    "studentPosts": 1,
     "zone": "etc",
     "tags": [
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 11,
+      "n": 7,
       "q": [
+       {
+        "text": "✔️ 생맥주 무한리필은 바베큐 먹는 2시간 동안만 가능해요 1일 차 | 입실 & 든든한 점심 뷔페 원래 11시",
+        "url": "https://blog.naver.com/grace3139/224473069163",
+        "date": "2026-11-11",
+        "src": "블로그"
+       },
        {
         "text": "《한국기행》 여수 갈치회 무한리필 맛집 여행 가이드",
         "url": "https://blog.naver.com/ojms/224486840128",
@@ -2218,12 +2129,6 @@
         "text": "생맥주 무한리필 → 20:00 불꽃놀이",
         "url": "https://blog.naver.com/travelerflower/224495160562",
         "date": "2026-11-27",
-        "src": "블로그"
-       },
-       {
-        "text": "✔️ 생맥주 무한리필은 바베큐 먹는 2시간 동안만 가능해요 1일 차 | 입실 & 든든한 점심 뷔페 원래 11시",
-        "url": "https://blog.naver.com/grace3139/224473069163",
-        "date": "2026-11-11",
         "src": "블로그"
        }
       ]
@@ -2246,9 +2151,9 @@
         "src": "블로그"
        },
        {
-        "text": "황금뷔페 경상북도 경산시 와촌면 지식산업2로 142 053-856-9266 백반정식 7,000원 24 저렴이F",
-        "url": "https://blog.naver.com/gyeongsan-si/224155747576",
-        "date": "2026-01-22",
+        "text": "대학교와 학교가 밀집한 지역 특성에 맞게 가성비 뛰어난 한식 뷔페",
+        "url": "https://blog.naver.com/mon0258/224355368876",
+        "date": "2026-07-23",
         "src": "블로그"
        }
       ]
@@ -2256,7 +2161,7 @@
      {
       "id": "parking",
       "t": "주차 가능",
-      "n": 3,
+      "n": 4,
       "q": [
        {
         "text": "✔️방문 전 픽업 문의 주차: 체험마을 주차장에 무료 주차 가능 당일체험 49,000원 (점심 뷔페+체험",
@@ -2265,23 +2170,23 @@
         "src": "블로그"
        },
        {
+        "text": "네이버 스마트 스토어 (예약) 링크 경기 양평군 청운면 신론로 344 주차 가능 (무료) ☎️0507-1375-3885 단체",
+        "url": "https://blog.naver.com/w980606/224505683887",
+        "date": "2026-12-06",
+        "src": "블로그"
+       },
+       {
         "text": "**** ️ 주차 가능 참고로 외갓집 체험마을은 당일 체험",
         "url": "https://blog.naver.com/ajssd/224427131380",
         "date": "2026-09-30",
         "src": "블로그"
-       },
-       {
-        "text": "총 주차 가능한 대수는",
-        "url": "https://cafe.naver.com/directwedding/8859391",
-        "date": "",
-        "src": "카페"
        }
       ]
      },
      {
       "id": "pet",
       "t": "반려동물 동반",
-      "n": 3,
+      "n": 2,
       "q": [
        {
         "text": "애견동반가능 식당",
@@ -2294,113 +2199,55 @@
         "url": "https://blog.naver.com/mj_ninano/224408007498",
         "date": "2026-09-11",
         "src": "블로그"
-       },
-       {
-        "text": "양평 애견동반 숙소",
-        "url": "https://blog.naver.com/126972/224420637160",
-        "date": "2026-09-23",
-        "src": "블로그"
        }
       ]
      }
     ],
     "summary": "양이 많고 가성비가 좋다는 글이 많아요",
     "score": {
-     "total": 48,
+     "total": 51,
      "parts": {
       "pop": 15,
       "fit": 14,
-      "student": 0,
+      "student": 3,
       "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 13,
+    "top": false
+   },
+   {
+    "id": "pipt87l",
+    "name": "블루 항공대점",
+    "category": "음식점>카페,디저트",
+    "address": "경기도 고양시 덕양구 항공대학로 76",
+    "tel": "",
+    "link": "",
+    "lat": 37.599823,
+    "lng": 126.864699,
+    "dist": 21,
+    "desc": "",
+    "reviews": {
+     "blog": 1194,
+     "cafe": 388,
+     "latest": "2026-12-09"
+    },
+    "studentPosts": 18,
+    "zone": "gate",
+    "tags": [],
+    "summary": "",
+    "score": {
+     "total": 51,
+     "parts": {
+      "pop": 11,
+      "fit": 0,
+      "student": 15,
+      "near": 15,
       "fresh": 10
      }
     },
     "rank": 14,
-    "top": false
-   },
-   {
-    "id": "p13lfwzi",
-    "name": "원골식당",
-    "category": "음식점>한식",
-    "address": "경기도 고양시 덕양구 대덕로 121 현천동)",
-    "tel": "",
-    "link": "",
-    "lat": 37.592825,
-    "lng": 126.868035,
-    "dist": 830,
-    "desc": "",
-    "reviews": {
-     "blog": 4261,
-     "cafe": 595,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 0,
-    "zone": "etc",
-    "tags": [
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 8,
-      "q": [
-       {
-        "text": "원골입니다‼️ 어른들도 다 좋아하는 건강한 한식 정식 한상 어르신분들도 웨이팅 하는 홍천 현지인",
-        "url": "https://blog.naver.com/gunchimer/224447536237",
-        "date": "2026-10-20",
-        "src": "블로그"
-       },
-       {
-        "text": "작년 봄에 갔었던 금산 나들이 후기 작성해봅니다 룰루랄라 나들이 시작 아주 하늘이 맑았던날 예쁜 꽃 찍기 폭포도 구경해주고요 어죽 맛집 원골식…",
-        "url": "https://blog.naver.com/happybbiyak0213/224467411793",
-        "date": "2026-11-06",
-        "src": "블로그"
-       },
-       {
-        "text": "인삼축제 기간이고 주말이여서 오후 두시 넘어서 갔는데도 웨이팅이 6팀정도 있더라구요",
-        "url": "https://blog.naver.com/jlovespotatoes/224431006778",
-        "date": "2026-10-04",
-        "src": "블로그"
-       }
-      ],
-      "note": true
-     },
-     {
-      "id": "portion",
-      "t": "양이 많음",
-      "n": 4,
-      "q": [
-       {
-        "text": "푸짐한 모내기",
-        "url": "https://blog.naver.com/fsafe/224475234819",
-        "date": "2026-11-13",
-        "src": "블로그"
-       },
-       {
-        "text": "문성 원골본가국밥에 방문해보세요 깊은 국물에 푸짐한 고기를 곁들인 오늘의",
-        "url": "https://blog.naver.com/sua6353/224482323078",
-        "date": "2026-11-18",
-        "src": "블로그"
-       },
-       {
-        "text": "홍천 맛집 원골 푸짐한 한식 한상",
-        "url": "https://blog.naver.com/happyandjojo/224437355322",
-        "date": "2026-10-10",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "양이 많다는 글이 있어요",
-    "score": {
-     "total": 47,
-     "parts": {
-      "pop": 21,
-      "fit": 7,
-      "student": 0,
-      "near": 9,
-      "fresh": 10
-     }
-    },
-    "rank": 15,
     "top": false
    },
    {
@@ -2415,9 +2262,9 @@
     "dist": 1372,
     "desc": "",
     "reviews": {
-     "blog": 6908,
-     "cafe": 1833,
-     "latest": "2026-12-01"
+     "blog": 6904,
+     "cafe": 1849,
+     "latest": "2026-12-09"
     },
     "studentPosts": 0,
     "zone": "etc",
@@ -2430,6 +2277,91 @@
       "fit": 0,
       "student": 0,
       "near": 6,
+      "fresh": 10
+     }
+    },
+    "rank": 15,
+    "top": false
+   },
+   {
+    "id": "p13lfwzi",
+    "name": "원골식당",
+    "category": "음식점>한식",
+    "address": "경기도 고양시 덕양구 대덕로 121 현천동)",
+    "tel": "",
+    "link": "",
+    "lat": 37.592825,
+    "lng": 126.868035,
+    "dist": 830,
+    "desc": "",
+    "reviews": {
+     "blog": 4127,
+     "cafe": 594,
+     "latest": "2026-12-08"
+    },
+    "studentPosts": 0,
+    "zone": "etc",
+    "tags": [
+     {
+      "id": "wait",
+      "t": "웨이팅 있을 때가 있음",
+      "n": 8,
+      "q": [
+       {
+        "text": "금산 원골식당 솔직 후기｜웨이팅해서 먹은 어죽",
+        "url": "https://blog.naver.com/duito2011/224507814677",
+        "date": "2026-12-07",
+        "src": "블로그"
+       },
+       {
+        "text": "맛집 원골식당 어죽 먹으려고 원골식당 웨이팅했어요 생각보다 얼마안걸렸어요 30분",
+        "url": "https://blog.naver.com/happybbiyak0213/224467411793",
+        "date": "2026-11-06",
+        "src": "블로그"
+       },
+       {
+        "text": "금산 맛집 원골식당은 어마어마한 웨이팅 맛집이에요",
+        "url": "https://blog.naver.com/danbi2193/224416519583",
+        "date": "2026-09-21",
+        "src": "블로그"
+       }
+      ],
+      "note": true
+     },
+     {
+      "id": "parking",
+      "t": "주차 가능",
+      "n": 3,
+      "q": [
+       {
+        "text": "가게맞은편에 무료주차공간이",
+        "url": "https://blog.naver.com/specialh1/224468010954",
+        "date": "2026-11-07",
+        "src": "블로그"
+       },
+       {
+        "text": "근처 월영산 출렁다리까지 함께 둘러보기 좋은 코스예요 식당 앞에 바로 주차장이 있는데",
+        "url": "https://blog.naver.com/yeonlog7/224345283665",
+        "date": "2026-07-13",
+        "src": "블로그"
+       },
+       {
+        "text": "가게 정보 위치: 월영산 출렁다리 근처 ⏰ 운영시간: 매일 오전 11시~오후 7시 30분 ️ 주차: 매장 앞 주차 가능",
+        "url": "https://blog.naver.com/mat_ddoongddang/224375713618",
+        "date": "2026-08-12",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "주차가 된다는 글이 있어요",
+    "score": {
+     "total": 40,
+     "parts": {
+      "pop": 21,
+      "fit": 0,
+      "student": 0,
+      "near": 9,
       "fresh": 10
      }
     },
@@ -2448,9 +2380,9 @@
     "dist": 602,
     "desc": "",
     "reviews": {
-     "blog": 1628,
-     "cafe": 272,
-     "latest": "2026-12-01"
+     "blog": 1618,
+     "cafe": 271,
+     "latest": "2026-12-09"
     },
     "studentPosts": 0,
     "zone": "st:한국항공대역",
@@ -2458,7 +2390,7 @@
      {
       "id": "portion",
       "t": "양이 많음",
-      "n": 7,
+      "n": 3,
       "q": [
        {
         "text": "푸짐한 선지와 시원한 국물이",
@@ -2473,15 +2405,34 @@
         "src": "블로그"
        },
        {
-        "text": "파가 넉넉하게 들어가 건더기가 푸짐했어요",
-        "url": "https://blog.naver.com/woollim212/224446620317",
-        "date": "2026-10-19",
+        "text": "[고양 맛집] 선지 리필이 무료라고",
+        "url": "https://blog.naver.com/ssubbulyee/224386414203",
+        "date": "2026-08-22",
         "src": "블로그"
+       }
+      ]
+     },
+     {
+      "id": "parking",
+      "t": "주차 가능",
+      "n": 2,
+      "q": [
+       {
+        "text": "21:00 주차가능 안녕하세요",
+        "url": "https://blog.naver.com/joyqnqn/224418316823",
+        "date": "2026-09-21",
+        "src": "블로그"
+       },
+       {
+        "text": "20:00 0507-1335-8298 주차 가능 메뉴를 보다 주문한 얼큰 양평해장국 기본 4첩 반찬",
+        "url": "https://cafe.naver.com/hong1894/25122",
+        "date": "",
+        "src": "카페"
        }
       ]
      }
     ],
-    "summary": "양이 많다는 글이 많아요",
+    "summary": "양이 많고 주차가 된다는 글이 있어요",
     "score": {
      "total": 40,
      "parts": {
@@ -2496,59 +2447,6 @@
     "top": false
    },
    {
-    "id": "p1f0ti70",
-    "name": "용선1994",
-    "category": "중식>중식당",
-    "address": "경기도 고양시 덕양구 화랑로 40 용선1994",
-    "tel": "",
-    "link": "https://www.instagram.com/yongseon_1994?igsh=MmgxZzB3cW9iMjMz&utm_source=qr",
-    "lat": 37.602244,
-    "lng": 126.870132,
-    "dist": 570,
-    "desc": "",
-    "reviews": {
-     "blog": 1244,
-     "cafe": 283,
-     "latest": "2026-11-30"
-    },
-    "studentPosts": 2,
-    "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "pet",
-      "t": "반려동물 동반",
-      "n": 2,
-      "q": [
-       {
-        "text": "(내돈내산) 덕양구 중국집 '용선1994' 애견동반 가능",
-        "url": "https://blog.naver.com/ggangjhk/224318351924",
-        "date": "2026-06-17",
-        "src": "블로그"
-       },
-       {
-        "text": "반려동물 동반 가능 고양시 중식당 / 용선 1994",
-        "url": "https://blog.naver.com/kyk9188/224214545499",
-        "date": "2026-03-13",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "반려동물과 갈 수 있다는 글이 있어요",
-    "score": {
-     "total": 37,
-     "parts": {
-      "pop": 9,
-      "fit": 0,
-      "student": 6,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 18,
-    "top": false
-   },
-   {
     "id": "p1ubwd93",
     "name": "화전남원추어탕",
     "category": "한식>추어탕",
@@ -2560,11 +2458,11 @@
     "dist": 733,
     "desc": "",
     "reviews": {
-     "blog": 572,
+     "blog": 566,
      "cafe": 74,
-     "latest": "2026-11-27"
+     "latest": "2026-12-06"
     },
-    "studentPosts": 3,
+    "studentPosts": 4,
     "zone": "st:한국항공대역",
     "tags": [
      {
@@ -2604,7 +2502,7 @@
         "src": "블로그"
        },
        {
-        "text": "가족들이랑 종종 방문하는 추어탕 맛집 화전 남원추어탕 1층 주택 식당가로 주차장이 넓어서 주차걱정 없이 다녀올 수 있는 곳으로 가족들과 함께 …",
+        "text": "가족들이랑 종종 방문하는 추어탕 맛집 화전 남원추어탕 1층 주택 식당가로 주차장이 넓어서",
         "url": "https://blog.naver.com/melrooona/224305595787",
         "date": "2026-06-04",
         "src": "블로그"
@@ -2614,12 +2512,65 @@
     ],
     "summary": "자리가 넓고 주차가 된다는 글이 있어요",
     "score": {
-     "total": 37,
+     "total": 40,
      "parts": {
       "pop": 6,
       "fit": 3,
-      "student": 9,
+      "student": 12,
       "near": 9,
+      "fresh": 10
+     }
+    },
+    "rank": 18,
+    "top": false
+   },
+   {
+    "id": "p1f0ti70",
+    "name": "용선1994",
+    "category": "중식>중식당",
+    "address": "경기도 고양시 덕양구 화랑로 40 용선1994",
+    "tel": "",
+    "link": "https://www.instagram.com/yongseon_1994?igsh=MmgxZzB3cW9iMjMz&utm_source=qr",
+    "lat": 37.602244,
+    "lng": 126.870132,
+    "dist": 570,
+    "desc": "",
+    "reviews": {
+     "blog": 1245,
+     "cafe": 285,
+     "latest": "2026-12-08"
+    },
+    "studentPosts": 2,
+    "zone": "st:한국항공대역",
+    "tags": [
+     {
+      "id": "pet",
+      "t": "반려동물 동반",
+      "n": 2,
+      "q": [
+       {
+        "text": "(내돈내산) 덕양구 중국집 '용선1994' 애견동반 가능",
+        "url": "https://blog.naver.com/ggangjhk/224318351924",
+        "date": "2026-06-17",
+        "src": "블로그"
+       },
+       {
+        "text": "반려동물 동반 가능 고양시 중식당 / 용선 1994",
+        "url": "https://blog.naver.com/kyk9188/224214545499",
+        "date": "2026-03-13",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "반려동물과 갈 수 있다는 글이 있어요",
+    "score": {
+     "total": 37,
+     "parts": {
+      "pop": 9,
+      "fit": 0,
+      "student": 6,
+      "near": 12,
       "fresh": 10
      }
     },
@@ -2639,39 +2590,19 @@
     "desc": "",
     "reviews": {
      "blog": 525,
-     "cafe": 123,
+     "cafe": 122,
      "latest": "2026-11-30"
     },
-    "studentPosts": 0,
+    "studentPosts": 1,
     "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "mood",
-      "t": "분위기 좋음",
-      "n": 2,
-      "q": [
-       {
-        "text": "화전역 화전분재예술원 숯불구이 분위기좋아",
-        "url": "https://blog.naver.com/mdiarym/222436150664",
-        "date": "2021-07-19",
-        "src": "블로그"
-       },
-       {
-        "text": "분위기 있는",
-        "url": "https://blog.naver.com/hiuaa89/222403828625",
-        "date": "2021-06-20",
-        "src": "블로그"
-       }
-      ]
-     }
-    ],
-    "summary": "분위기가 좋다는 글이 있어요",
+    "tags": [],
+    "summary": "",
     "score": {
      "total": 27,
      "parts": {
       "pop": 8,
-      "fit": 3,
-      "student": 0,
+      "fit": 0,
+      "student": 3,
       "near": 6,
       "fresh": 10
      }
@@ -2724,9 +2655,9 @@
     "dist": 788,
     "desc": "",
     "reviews": {
-     "blog": 29,
+     "blog": 30,
      "cafe": 3,
-     "latest": "2026-11-06"
+     "latest": "2026-12-05"
     },
     "studentPosts": 0,
     "zone": "etc",
@@ -2757,7 +2688,7 @@
     "dist": 1041,
     "desc": "",
     "reviews": {
-     "blog": 59,
+     "blog": 58,
      "cafe": 47,
      "latest": "2026-10-23"
     },
@@ -2792,9 +2723,9 @@
     "dist": 886,
     "desc": "",
     "reviews": {
-     "blog": 14644786,
-     "cafe": 1083413,
-     "latest": "2026-12-01"
+     "blog": 14673749,
+     "cafe": 1081913,
+     "latest": "2026-12-09"
     },
     "studentPosts": 0,
     "zone": "st:한국항공대역",
@@ -2802,12 +2733,12 @@
      {
       "id": "late",
       "t": "늦게까지 영업",
-      "n": 4,
+      "n": 3,
       "q": [
        {
-        "text": "자기 전 한 잔으로 긴장 풀기 새벽 2시",
-        "url": "https://blog.naver.com/iliadkr/224493585979",
-        "date": "2026-11-27",
+        "text": "회식 다음 날 새벽 연말 회식을 다녀온 다음 날 새벽",
+        "url": "https://blog.naver.com/okfix/224482705549",
+        "date": "2026-11-19",
         "src": "블로그"
        },
        {
@@ -2817,10 +2748,10 @@
         "src": "블로그"
        },
        {
-        "text": "회식 다음 날 새벽 연말 회식을 다녀온 다음 날 새벽",
-        "url": "https://blog.naver.com/okfix/224482705549",
-        "date": "2026-11-19",
-        "src": "블로그"
+        "text": "새벽에 한 번 깬 거네요",
+        "url": "https://cafe.naver.com/ssfdff/7155",
+        "date": "",
+        "src": "카페"
        }
       ]
      }
@@ -2840,6 +2771,59 @@
     "top": true
    },
    {
+    "id": "p136pcet",
+    "name": "골뱅이2",
+    "category": "술집>요리주점",
+    "address": "경기도 고양시 덕양구 화랑로 42",
+    "tel": "",
+    "link": "",
+    "lat": 37.602348,
+    "lng": 126.870104,
+    "dist": 573,
+    "desc": "",
+    "reviews": {
+     "blog": 647322,
+     "cafe": 107194,
+     "latest": "2026-12-09"
+    },
+    "studentPosts": 0,
+    "zone": "st:한국항공대역",
+    "tags": [
+     {
+      "id": "cheap",
+      "t": "가성비 좋음",
+      "n": 2,
+      "q": [
+       {
+        "text": "대구 교동 2차 술집 가성비 안주맛집 골뱅이포차",
+        "url": "https://blog.naver.com/paraffinum/224501005911",
+        "date": "2026-12-02",
+        "src": "블로그"
+       },
+       {
+        "text": "제주 가성비 좋은 이자카야 골뱅이맛집 술집 추천 2교시술기로운생",
+        "url": "https://blog.naver.com/mungko112/224434351304",
+        "date": "2026-10-07",
+        "src": "블로그"
+       }
+      ]
+     }
+    ],
+    "summary": "가성비가 좋다는 글이 있어요",
+    "score": {
+     "total": 55,
+     "parts": {
+      "pop": 26,
+      "fit": 7,
+      "student": 0,
+      "near": 12,
+      "fresh": 10
+     }
+    },
+    "rank": 2,
+    "top": true
+   },
+   {
     "id": "p1onz1fg",
     "name": "두꺼비하우스",
     "category": "술집>맥주,호프",
@@ -2851,9 +2835,9 @@
     "dist": 548,
     "desc": "",
     "reviews": {
-     "blog": 30991,
-     "cafe": 107685,
-     "latest": "2026-12-01"
+     "blog": 30894,
+     "cafe": 107695,
+     "latest": "2026-12-09"
     },
     "studentPosts": 1,
     "zone": "st:한국항공대역",
@@ -2861,7 +2845,7 @@
      {
       "id": "private",
       "t": "프라이빗 공간 있음",
-      "n": 18,
+      "n": 14,
       "q": [
        {
         "text": "★천안원룸이사+천안용달이사★천안시 동남구 봉명동(지혜빌/1층)->",
@@ -2870,15 +2854,15 @@
         "src": "블로그"
        },
        {
-        "text": "<구미두꺼비하우스/광평동원룸전,월세가능",
-        "url": "https://blog.naver.com/csw930/40208490628",
-        "date": "2014-03-16",
+        "text": "<구미두꺼비하우스/구미원룸/구미원룸전세/구미원룸월세/구미형곡",
+        "url": "https://blog.naver.com/csw930/40201355557",
+        "date": "2013-11-23",
         "src": "블로그"
        },
        {
-        "text": "<구미두꺼비하우스/광평동투룸,전,월세가능",
-        "url": "https://blog.naver.com/csw930/40210077955",
-        "date": "2014-04-10",
+        "text": "<구미두꺼비하우스/원평동투룸",
+        "url": "https://blog.naver.com/csw930/220037897922",
+        "date": "2014-06-22",
         "src": "블로그"
        }
       ]
@@ -2911,65 +2895,11 @@
     ],
     "summary": "따로 앉는 공간이 있고 가성비가 좋다는 글이 많아요",
     "score": {
-     "total": 56,
+     "total": 53,
      "parts": {
-      "pop": 21,
+      "pop": 18,
       "fit": 10,
       "student": 3,
-      "near": 12,
-      "fresh": 10
-     }
-    },
-    "rank": 2,
-    "top": true
-   },
-   {
-    "id": "p136pcet",
-    "name": "골뱅이2",
-    "category": "술집>요리주점",
-    "address": "경기도 고양시 덕양구 화랑로 42",
-    "tel": "",
-    "link": "",
-    "lat": 37.602348,
-    "lng": 126.870104,
-    "dist": 573,
-    "desc": "",
-    "reviews": {
-     "blog": 648251,
-     "cafe": 107189,
-     "latest": "2026-12-01"
-    },
-    "studentPosts": 0,
-    "zone": "st:한국항공대역",
-    "tags": [
-     {
-      "id": "wait",
-      "t": "웨이팅 있을 때가 있음",
-      "n": 2,
-      "q": [
-       {
-        "text": "골뱅이상회 하남미사점 입구에는 캐치테이블 웨이팅 기기가",
-        "url": "https://blog.naver.com/starprincessko/224489841785",
-        "date": "2026-11-24",
-        "src": "블로그"
-       },
-       {
-        "text": "웨이팅 없이 입장해서 개꿀~ 7명이라 후라이드 치킨 2개에 골뱅이소면 1개",
-        "url": "https://blog.naver.com/fox655284/224499346210",
-        "date": "2026-12-01",
-        "src": "블로그"
-       }
-      ],
-      "note": true
-     }
-    ],
-    "summary": "",
-    "score": {
-     "total": 50,
-     "parts": {
-      "pop": 28,
-      "fit": 0,
-      "student": 0,
       "near": 12,
       "fresh": 10
      }
@@ -2989,9 +2919,9 @@
     "dist": 2347,
     "desc": "",
     "reviews": {
-     "blog": 6,
+     "blog": 7,
      "cafe": 1,
-     "latest": "2026-11-04"
+     "latest": "2026-12-04"
     },
     "studentPosts": 0,
     "zone": "dong:판매시설동",
@@ -2999,8 +2929,14 @@
      {
       "id": "pet",
       "t": "반려동물 동반",
-      "n": 2,
+      "n": 3,
       "q": [
+       {
+        "text": "애견동반가능 식당",
+        "url": "https://blog.naver.com/mj_ninano/224503767260",
+        "date": "2026-12-04",
+        "src": "블로그"
+       },
        {
         "text": "애견동반가능식당,카페 현황 리스트 26",
         "url": "https://blog.naver.com/mj_ninano/224464776375",
@@ -3018,9 +2954,9 @@
     ],
     "summary": "반려동물과 갈 수 있다는 글이 있어요",
     "score": {
-     "total": 27,
+     "total": 22,
      "parts": {
-      "pop": 14,
+      "pop": 9,
       "fit": 0,
       "student": 0,
       "near": 3,
@@ -3042,22 +2978,22 @@
     "dist": 572,
     "desc": "",
     "reviews": {
-     "blog": 1,
+     "blog": 0,
      "cafe": 0,
-     "latest": "2023-09-26"
+     "latest": ""
     },
-    "studentPosts": 1,
+    "studentPosts": 0,
     "zone": "st:한국항공대역",
     "tags": [],
     "summary": "",
     "score": {
-     "total": 23,
+     "total": 15,
      "parts": {
-      "pop": 7,
+      "pop": 0,
       "fit": 0,
-      "student": 3,
+      "student": 0,
       "near": 12,
-      "fresh": 1
+      "fresh": 3
      }
     },
     "rank": 5,

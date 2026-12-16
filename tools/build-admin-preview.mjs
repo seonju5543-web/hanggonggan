@@ -39,6 +39,7 @@ const DATA = {
   'collector/pending-forms.json': readJson('collector/pending-forms.json'),
   'collector/auto-register-config.json': readJson('collector/auto-register-config.json'),
   'data/admin-log.json': readJson('data/admin-log.json'),
+  'collector/screen-review.json': readJson('collector/screen-review.json'),   // 「로봇」 탭 화면 점검 기록
   /* 대외활동·공모전 (2026-09-29) — 「활동」 탭 */
   'data/activities.json': readJson('data/activities.json'),
   'collector/activity-sources.json': readJson('collector/activity-sources.json'),

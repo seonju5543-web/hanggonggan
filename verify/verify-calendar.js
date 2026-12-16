@@ -133,8 +133,17 @@ async function seed(page, saved, applied = []) {
     /* 🔴 **마감이 코앞인 공고를 반드시 하나 담는다.** 없으면 '점은 두 가지뿐' 검사가
        잴 것이 없어 조용히 통과한다 — 실제로 그래서 빨간 점을 되살려도 초록불이었다
        (2026-09-07 red-green 확인에서 잡았다). */
-    const soon = allScholarships().find((s) => s.deadline
+    let soon = allScholarships().find((s) => s.deadline
       && dday(s.deadline).days >= 0 && dday(s.deadline).days <= 3);
+    /* 🔴 실데이터에 기대지 않는다(2026-12-07 — 그날 D-3 이내 공고가 없으면 이 드라이버가 빨갛게 넘어졌다 · CLAUDE.md
+       '실데이터에 기댄 고정 검사를 관문에 두지 말 것'). 없으면 **화면 안에서만** 표본 공고 하나를 붙인다(verify-elig-ask 와 같은 길) —
+       마감은 이번 달 안의 이틀 뒤(달 끝이면 말일)라 격자에 점이 찍힌다 */
+    if (!soon) {
+      const d = new Date(t.getFullYear(), t.getMonth(), Math.min(t.getDate() + 2, new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate()));
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      NATIONAL_SCHOLARSHIPS.push(Object.assign({}, NATIONAL_SCHOLARSHIPS[0], { id: 'zz-cal-soon', name: '마감 임박 표본', program: false, deadline: iso, eligibility: {}, eligibilityLines: [] }));
+      soon = allScholarships().find((s) => s.id === 'zz-cal-soon');
+    }
     /* 발표일을 **원문에서 읽은** 공고 — 발표 점이 찍히는 유일한 경우다(실측 45건 중 4건) */
     const ann = allScholarships().find((s) => s.announceDate);
     return { now: now ? now.id : null, nowDate: now ? now.deadline : null,
@@ -183,7 +192,7 @@ async function seed(page, saved, applied = []) {
     kinds.length ? kinds.join(' ') : '점이 하나도 없다');
   /* 잴 거리가 실제로 있었는지 함께 밝힌다 — 없으면 위 검사는 아무 말도 안 한 것이다 */
   ok('마감 임박 공고를 담은 채로 쟀다', !!pick.soon,
-    '이번 달에 D-3 이내 공고가 없어 위 검사가 헐거워졌다');
+    'D-3 이내 공고도 표본도 담지 못해 위 검사가 헐거워졌다');
 
   if (pick.now) {
     /* ② 저장한 공고가 점으로 찍힌다 */

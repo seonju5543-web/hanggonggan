@@ -1,7 +1,50 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "학식 앱 및 키오스크 이용 일시 중단 안내",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56173",
+   "postedAt": "2026-12-11",
+   "postId": "56173",
+   "kind": "생활",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-11"
+  },
+  {
+   "title": "2027 충청권 하계세계대학경기대회(약칭: 2027 충청 유니버시아드대회) 대학",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56168",
+   "postedAt": "2026-12-11",
+   "postId": "56168",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/6c00762c926147c0.webp"
+  },
+  {
+   "title": "무인민원발급기 및 증명발급사이트 모바일 신분증 인증 서비스 도입",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56134",
+   "postedAt": "2026-12-09",
+   "postId": "56134",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[서울시] 동행안심벨(구 안심헬프미) 지원사업 안내",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56139",
+   "postedAt": "2026-12-09",
+   "postId": "56139",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/4690c0c8e2bb15ae.webp"
+  },
   {
    "title": "[늘봄교육지원센터] 2027년 초등학교 방과후 프로그램 공급사업 강사 모집 안내",
    "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56074",
@@ -104,95 +147,6 @@
    "campus": "",
    "src": "4d730c6c",
    "foundAt": "2026-11-17"
-  },
-  {
-   "title": "긴급 네트워크 작업으로 인한 홈페이지 및 학내 정보시스템 순단 안내",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55786",
-   "postedAt": "2026-11-13",
-   "postId": "55786",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-13"
-  },
-  {
-   "title": "[서울특별시강남서초교육지원청] 2026 강남서초 사례나눔축제 안내",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55755",
-   "postedAt": "2026-11-11",
-   "postId": "55755",
-   "kind": "행사",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-11",
-   "thumb": "data/news/img/cacae6ca67455c71.webp"
-  },
-  {
-   "title": "[교육부] 「행복한 교육」2027년 명예기자 모집",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55720",
-   "postedAt": "2026-11-10",
-   "postId": "55720",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/f4c31999df6591fa.webp"
-  },
-  {
-   "title": "『SNUE 피클볼 페스티벌_ 지역사회의 건강을 디자인하다!』 참가 신청",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55687",
-   "postedAt": "2026-11-09",
-   "postId": "55687",
-   "kind": "행사",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-09",
-   "thumb": "data/news/img/c3a8204faadf45a2.webp"
-  },
-  {
-   "title": "[시설팀]실내테니스장 신축공사 관련 중장비 출입 안내",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55693",
-   "postedAt": "2026-11-09",
-   "postId": "55693",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-09"
-  },
-  {
-   "title": "2026 겨울학기 외국어강좌 수강생 모집",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55621",
-   "postedAt": "2026-11-04",
-   "postId": "55621",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/51ef175b00c1b11c.webp"
-  },
-  {
-   "title": "2026 겨울학기 한국어 강좌 / Korean Language Course",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55620",
-   "postedAt": "2026-11-04",
-   "postId": "55620",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/9642b719a6f651b4.webp"
-  },
-  {
-   "title": "제8차 교육혁신미래포럼 개최 안내(AI for All, 모두를 위한 AI 교육과",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55662",
-   "postedAt": "2026-11-06",
-   "postId": "55662",
-   "kind": "행사",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-08",
-   "thumb": "data/news/img/a9b0a886a890963f.webp"
   }
  ]
 }

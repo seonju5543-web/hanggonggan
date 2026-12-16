@@ -11,7 +11,7 @@ import { pageCandidates, samePage, shouldRetry } from './paginate.mjs';
 import { isAttachmentEntry, linkAttachments, stripSiteChrome } from './attachment-link.mjs';
 import { cleanTitle, isMenuEntry } from './clean-title.mjs';
 import { browserBodyEntry, clickBodyEntry } from './html-text.mjs';
-import { isDetailUrl, rowDetailCandidates, ruleDetailCandidates, sameTitle, observeLanding, cleanStoredUrl } from './detail-url.mjs';
+import { isDetailUrl, rowDetailCandidates, ruleDetailCandidates, pickRowUrl, sameTitle, observeLanding, cleanStoredUrl } from './detail-url.mjs';
 /* 원문 주소 확인은 공용 판정 한 곳(link-landing.mjs judgeLanding) — 링크 사냥꾼·원문 링크 복구와 같은 것 (2026-10-03) */
 import { judgeLanding, stripRowTail } from './link-landing.mjs';
 import { makeBudget, rotateOrder, nextCursor, withDeadline, TIMED_OUT } from './harvest-budget.mjs';
@@ -127,6 +127,7 @@ async function gotoWithRetry(page, url, attempts) {
       이제 판정은 공용 한 곳(judgeLanding)이고, **그 게시판의 다른 행 제목**을 넘겨 목록을 알아본다.
    돌려주는 것: judgeLanding 의 { v, why } — post 만 통과다. */
 const patternOk = new Map(); // 게시판 목록 주소 → 'post'(증명됨 — 확인 없이 같은 규칙을 믿는다) | 'bad'(확인이 분명히 틀렸다)
+const rankOff = new Set(); // 첫 후보가 아니라 **둘째 후보**로 증명된 게시판 — 다음 행의 첫 후보는 방금 틀린 그 꼴이라 믿지 않고 행마다 연다 (리뷰 2026-12-11)
 const unreadCount = new Map(); // 게시판 목록 주소 → '판정 불가'(망 오류·5xx·껍데기) 횟수 — 이번 실행 안에서만
 /* 판정 불가가 이만큼 쌓인 게시판은 이번 실행에서 더 두드리지 않는다 — 막힌 서버를 계속 두드리면 더 막힌다(동국대 사례) */
 const MAX_UNREAD_PER_BOARD = 2;
@@ -236,7 +237,7 @@ async function loadPage(url, { attempts = 3, lines = report, retryClosed = 1 } =
       clickSkipped = rawRows.length - clickRows.length;
       let ci = 0;
       clickTried = clickRows.length;
-      const usedUrls = new Set(); // 상세 주소가 전부 같은 게시판(내부 전송형) 대응
+      const usedUrls = new Map(); // 주소 → 그 주소를 쓴 행 제목 (pickRowUrl) — 상세 주소가 전부 같은 게시판(내부 전송형) 대응
       // 선조치: 클릭 수집은 행마다 클릭·대기가 있어 40건이면 오래 걸릴 수 있다.
       // 게시판당 클릭 예산(180초)을 두어 초과하면 그때까지 채집분만 남기고 넘어간다(런 전체 지연 방지).
       const clickBudgetMs = 180000; const clickStart = Date.now();
@@ -291,11 +292,11 @@ async function loadPage(url, { attempts = 3, lines = report, retryClosed = 1 } =
              (서울교대 data-id → selectNttInfo.do?…&nttSn=) → 조립 순. 예전엔 여기만 detailCandidates 를 따로 불러 규칙 후보가 없었고,
              서울교대 행은 늘 목록 표식이 됐다(research 2026-10-04 · 사냥꾼·복구 로봇도 같은 이유로 '주소를 못 만듦'). */
           const rowRef = { src: rowSrc, t: title };
-          const cands = rowDetailCandidates({ row: rowRef, listUrl: url, landed: detailPage.url(), dom })
-            .filter((c) => isDetailUrl(c, url) && !usedUrls.has(c));
-          let recUrl = null;
+          const { same, cands, trusted } = pickRowUrl(rowDetailCandidates({ row: rowRef, listUrl: url, landed: detailPage.url(), dom })
+            .filter((c) => isDetailUrl(c, url)), title, usedUrls);
+          let recUrl = same;   // 고정 글의 두 번째 줄 — 첫 줄에서 정한 주소 그대로
           const proof = patternOk.get(url);
-          if (cands.length && proof === 'post') {
+          if (recUrl) { /* 이미 정해졌다 */ } else if (cands.length && proof === 'post' && trusted && !rankOff.has(url)) {
             [recUrl] = cands;     // 이 게시판에서 '그 공고 화면'이 확인된 규칙 — 같은 규칙의 주소를 믿는다
           } else if (cands.length && proof !== 'bad' && (unreadCount.get(url) || 0) < MAX_UNREAD_PER_BOARD) {
             /* 실제로 열어 그 공고가 맞는지 확인한다 — 'post'(그 공고 화면)일 때만 통과하고 그때만 게시판을 '증명됨'으로 둔다.
@@ -313,7 +314,7 @@ async function loadPage(url, { attempts = 3, lines = report, retryClosed = 1 } =
             let affirmed = 0; let unread = false;
             for (const c of cands.slice(0, 2)) {
               const j = await verifyDetailUrl(c, title, others);
-              if (j.v === 'post') { patternOk.set(url, 'post'); recUrl = c; break; }
+              if (j.v === 'post') { patternOk.set(url, 'post'); if (proof !== 'post' && c !== cands[0]) rankOff.add(url); recUrl = c; break; }
               if (j.v === 'unread') {   // 판정 불가 — 같은 서버를 더 두드리지 않는다
                 unread = true;
                 lines.push(`  - (원문 확인 판정 불가 — ${j.why} · 이 행만 게시판 목록 표식) ${c.slice(0, 80)}`);
@@ -323,7 +324,7 @@ async function loadPage(url, { attempts = 3, lines = report, retryClosed = 1 } =
               lines.push(`  - (원문 확인 탈락 · ${j.v} — ${j.why}) ${c.slice(0, 90)}`);
             }
             if (!recUrl && unread) unreadCount.set(url, (unreadCount.get(url) || 0) + 1);
-            else if (!recUrl && affirmed && affirmed === Math.min(2, cands.length)) patternOk.set(url, 'bad');
+            else if (!recUrl && affirmed && affirmed === Math.min(2, cands.length) && proof !== 'post') patternOk.set(url, 'bad');
           }
           /* 표식이 될 때도 **게시판의 글 번호**는 버리지 않는다 (2026-10-04) — 확인된 규칙이 행에서 읽은 번호(postId)를 함께 담으면
              같은 글의 진짜 주소(selectNttInfo?nttSn=)가 다른 로봇에서 들어올 때 한 장으로 합쳐진다(url-key.mjs dedupeNotices).
@@ -334,7 +335,7 @@ async function loadPage(url, { attempts = 3, lines = report, retryClosed = 1 } =
             recUrl = `${url}#n-${encodeURIComponent(title.slice(0, 40))}`; // 제목 기반 — 재실행 시 중복 방지
             postId = (ruleDetailCandidates({ row: rowRef, listUrl: url })[0] || {}).id || '';
           }
-          usedUrls.add(recUrl);
+          if (!usedUrls.has(recUrl)) usedUrls.set(recUrl, title);
           links.push(postId ? { title, url: recUrl, postId } : { title, url: recUrl });
           /* 이 행이 '이미 수집한 공고'로 밝혀졌으면 지금 장부에 적어 둔다 — 안 적으면
              아래 상세 루프가 (이미 seen이라) 건드리지 않아 다음 실행에 또 누르게 된다.

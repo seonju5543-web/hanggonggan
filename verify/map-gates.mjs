@@ -237,7 +237,10 @@ export async function runMapGates(eq) {
   { /* 12-01 「저 기능에서 오류 나는 부분」 — 진짜 브라우저 + 가짜 네이버 스크립트로 눌러 보고 찾은 넷 */
     const mf = read('map-frame.js'), cm2 = read('campus-map.js'), mh2 = read('map.html');
     const opener = cm2.slice(cm2.indexOf('function openMapPlace('), cm2.indexOf('/* 누름'));
-    eq('  카드를 눌러도 확대해 둔 지도가 처음 자리로 튀지 않는다(keepView 를 먼저)', /keepView = true;[\s\S]*mapSendToFrame\(id\)/.test(opener), true);
+    eq('  카드를 눌러도 확대해 둔 지도가 처음 자리로 튀지 않는다(keepView 를 먼저)', /keepView = true;[\s\S]*mapSendToFrame\(id[,)]/.test(opener), true);
+    /* 12-05 지시 「카페 정보 누르면 카페 위치 지도에서 확대해서」 — 카드에서 온 한 곳은 그 자리로 확대(이름이 보이는 만큼) · 시트에 안 가리게 위로 */
+    eq('  카드를 누르면 지도가 그 가게로 확대한다 — 앱은 zoomTo 를 보내고 지도는 LABEL_ZOOM 까지 확대 + 그 자리 가운데 + 위로 밀기',
+      [/mapSendToFrame\(id, \{ zoomTo: true \}\)/.test(opener), /if \(one && d\.zoomTo\)[\s\S]{0,400}setZoom\(Math\.max\(map\.getZoom\(\), LABEL_ZOOM\)\)[\s\S]{0,120}setCenter\(to\)[\s\S]{0,160}panBy/.test(mf)], [true, true]);
     eq('  지도 쪽은 keepView + 한 곳이면 화면 밖일 때만 옮긴다', /if \(d\.keepView\)[\s\S]*hasLatLng/.test(mf), true);
     eq('  지도를 못 띄우면(인증 실패·스크립트 못 받음) 빈 칸 대신 알리고 목록을 올린다', [/d\.type === 'error'\) mapFrameFailed\(true\)/.test(cm2), /mapSetSnap\('half'\)/.test(cm2.slice(cm2.indexOf('function mapFrameFailed'))), /type: 'error'/.test(mf)], [true, true, true]);
     eq('  이름표는 겹치지 않을 때만 붙인다', [/labeled\[c\.lead\.id\]/.test(mf), /taken\.some/.test(mf)], [true, true]);

@@ -3479,93 +3479,6 @@
    ],
    "problems": []
   },
-  "auto-kuk2351213877artclviewdo": {
-   "name": "[교외][생활비] 2026학년도 하반기 사랑의열매-바로바로론 바로바로론 사랑나눔장학생 선발 안내(12. 9.",
-   "hash": "94aa0cd5233f7501",
-   "at": "2026-12-05",
-   "readAt": "2026-12-05",
-   "cardHash": "9a783f9b5dd84ab0",
-   "summary": "유의사항에 빠져 있던 '서류는 반드시 마감 시한 내 제출' 문구를 추가했고, 나머지 칸은 원문과 일치해 그대로 두었습니다.",
-   "changes": [
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "대학원생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "add",
-     "text": "사이버대학교 재학생"
-    },
-    {
-     "field": "excludes",
-     "label": "받을 수 없는 경우",
-     "kind": "remove",
-     "text": "대학원생, 사이버대학교 재학생"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "서류는 반드시 마감 시한 내에 제출해야 합니다."
-    }
-   ],
-   "roles": [
-    {
-     "file": "form-1ovcyw-1.docx",
-     "attach": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "hash": "d275b1a8349e1ba5",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 직접 작성해 제출하는 자기소개서 서식만 든 파일입니다."
-    },
-    {
-     "file": "form-1ovcyw-2.docx",
-     "attach": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "hash": "4ac6b27770a02abd",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 동의 여부를 표시하고 서명해 제출하는 개인정보 수집·이용·제공·조회 동의서 서식입니다."
-    },
-    {
-     "file": "form-1ovcyw-3.docx",
-     "attach": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "hash": "3cffa1dc57ca06eb",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 내용·자격·서류·접수 방법·유의사항이 담긴 모집 공고문입니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-kuk2351213877artclviewdo/1-3._2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
-     "name": "3. 2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
-     "bytes": 89229,
-     "verdict": "ok",
-     "why": "1쪽에 원본 자기소개서 서식의 표와 안내사항이 빠짐없이 읽을 수 있게 들어 있습니다."
-    },
-    {
-     "kind": "form",
-     "file": "forms-pdf/auto-kuk2351213877artclviewdo/2-4._2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
-     "name": "4. 2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
-     "bytes": 190758,
-     "verdict": "ok",
-     "why": "1~2쪽에 원본 동의서의 안내 표·동의란·서명란이 모두 온전히 들어 있습니다."
-    },
-    {
-     "kind": "doc",
-     "file": "docs-pdf/auto-kuk2351213877artclviewdo/1-2._2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
-     "name": "2. 2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
-     "bytes": 128165,
-     "verdict": "ok",
-     "why": "1~3쪽에 원본 모집 공고의 모집 내용·자격·서류 표·접수 방법·유의사항이 모두 읽을 수 있게 들어 있습니다."
-    }
-   ],
-   "problems": []
-  },
   "auto-2bnum57138cate0qidx57138": {
    "name": "2026-2학기 국가근로장학생 모집(교체)_(주)서울과학기술대학교기술지주",
    "hash": "f14a9b0ec49a9114",
@@ -3595,7 +3508,1336 @@
     }
    ],
    "problems": []
+  },
+  "auto-amepagescholarshipnotice-0uludy9": {
+   "name": "[교외] 사랑의열매 바로바로론 사랑나눔 장학생 모집 안내(12/12 마감, 학업장려금 100만원)",
+   "hash": "421d98b50ae82797",
+   "at": "2026-12-05",
+   "readAt": "2026-12-05",
+   "cardHash": "bcb33d36b19d5ccc",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "form-128k09-1.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "hash": "d275b1a8349e1ba5",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-128k09-2.docx",
+     "attach": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "hash": "4ac6b27770a02abd",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 동의 표시와 서명을 하는 개인정보 수집·이용·제공·조회 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-128k09-1.docx",
+     "attach": null,
+     "hash": "3cffa1dc57ca06eb",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용·자격·서류·접수 방법·유의사항이 담긴 공고문입니다."
+    },
+    {
+     "file": "elig-128k09-2.png",
+     "attach": null,
+     "hash": "d2f2c52f7dfbd7d8",
+     "role": "content",
+     "formStart": "",
+     "why": "공고 내용을 요약한 포스터 이미지입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0uludy9/1-2026년_하반기_바로바로론_사랑나눔_장학생_자기소개서.pdf",
+     "name": "2026년 하반기 바로바로론 사랑나눔 장학생 자기소개서.docx",
+     "bytes": 89229,
+     "verdict": "ok",
+     "why": "원본 [A1] 자기소개서 서식의 표와 안내사항이 그대로 읽을 수 있게 들어 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0uludy9/2-2026년_하반기_바로바로론_사랑나눔_장학생_개인정보_수집_이용_제공_조회_동의서.pdf",
+     "name": "2026년 하반기 바로바로론 사랑나눔 장학생 개인정보 수집·이용·제공·조회 동의서.docx",
+     "bytes": 190758,
+     "verdict": "ok",
+     "why": "원본 [A2] 동의서의 두 쪽 내용과 표, 서명란이 빠짐없이 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-amepagescholarshipnotice-0uludy9/1-2026년_하반기_바로바로론_사랑나눔_장학생_모집_공고.pdf",
+     "name": "2026년 하반기 바로바로론 사랑나눔 장학생 모집 공고.docx",
+     "bytes": 128165,
+     "verdict": "ok",
+     "why": "내용이 같은 [A3] 공고문의 모집 내용·자격·서류 표·접수 방법·유의사항이 세 쪽에 걸쳐 온전히 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-jong659275105artclviewdo": {
+   "name": "[교내] 2026학년도 동계 국가근로장학생 신청 안내(~12/9)",
+   "hash": "1455f9f253f5d031",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "1f6cfda6f8276dcd",
+   "summary": "서류 줄을 원문대로 하나(첨부 양식, 개인정보 동의)로 합치고, 포털에서 제출 서류를 내려받을 수 있다는 유의사항을 추가했습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "첨부된 양식 파일을 내려받아 PDF로 변환하여 온라인으로 업로드합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "첨부된 양식 파일을 내려받아 작성한 뒤 PDF로 변환하여 온라인으로 업로드합니다."
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "신청서(첨부 양식, 개인정보 동의)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "신청서(첨부 양식)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "개인정보 동의서"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수료 및 졸업예정자, 소속변경(서울캠퍼스) 학생은 2027년 1월 31일까지 근로할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "마감시간 내에 신청서 작성과 제출을 완료해야 하며, 마감 이후 제출하면 오류로 접수되지 않을 수 있으니 시간을 지켜야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "제출 서류 양식은 신청 시 포털시스템에서도 내려받을 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "수료 및 졸업예정자, 소속변경(서울캠퍼스) 학생은 2027년 1월 31일까지만 근로할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "마감시간 내에 신청서 작성과 제출을 완료해야 하며, 마감 이후 제출하면 오류로 접수되지 않을 수 있습니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-spxboardid5cate8key71224": {
+   "name": "[장학안내] 2026학년도 2학기 응원장학생 선발 안내 [12.8.(화)~...",
+   "hash": "73697b4339452fa0",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "bf1c6ffa80cfb1bb",
+   "summary": "첨부 공고문의 「27.1학기 장학금이 아님」(2026학년도 2학기 장학금) 유의사항을 notes 에 추가했고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "타 장학금으로 180만원을 수혜한 경우 30만원 지원"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "(비자발적 퇴직의 경우) 고용보험수급자격인정명세서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "(폐업의 경우) 폐업사실증명서"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "원본 파일, 출력한 원본을 스캔한 파일·이미지 파일만 인정됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2026학년도 2학기 장학금이며, 2027학년도 1학기 장학금이 아닙니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-1zwvkx-1.pdf",
+     "attach": null,
+     "hash": "1eef057c32514c5f",
+     "role": "content",
+     "formStart": "",
+     "why": "응원장학생 선발 목적·지원 대상·제외 대상·지원 방법·제출 서류·일정을 담은 선발 공고문이며(첫 줄의 2020학년도는 인식 오류로 보이고 본문 일정은 2026학년도), 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-sknou51824263artclviewdo": {
+   "name": "[장학] 2026학년도 2학기 (교외장학) 학업지속장학생 선발 안내",
+   "hash": "dc7fad7310212910",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "0e71a992db9a5c8c",
+   "summary": "내용상 틀린 곳은 없었고, 원문에서 떨어져 있던 두 문구를 한 줄로 합친 유의사항(1인 1회·미신청 소멸, 필수동의·필수입력)을 각각 두 줄로 나눠 근거를 정확히 맞췄습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "1인 1회에 한합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "신청하지 않으면 소멸됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "온라인 신청 시 개인정보 수집·이용·제공 동의가 필수입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "온라인 신청 시 휴대전화 번호·이메일·은행명·계좌번호를 반드시 입력해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "1인 1회에 한하며, 신청하지 않으면 소멸됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "온라인 신청 시 개인정보 수집·이용·제공 동의가 필수이며, 휴대전화 번호·이메일·은행명·계좌번호를 반드시 입력해야 합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-bbssc58944809artclviewdo": {
+   "name": "[OK배정장학재단]18기 OK배정장학생 선발 안내",
+   "hash": "a89861eebd0baf18",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "f95fb2e9383f54f2",
+   "summary": "자격 칸에 있던 대학원생 연구비 장학금 인정 문구를 유의사항으로 옮기고, 괄호로 묶여 있던 편입생·박사 입학예정자 조건을 별도 자격 줄로 나눴으며, 추가서류 제출 기한을 유의사항에 더했습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "학부생: 현재 재학 중인 과정에서 2개 학기 이상 성적을 보유한 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "학부 편입생: 편입학교에서 1개 학기 이상 성적을 증명한 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "석사/석박통합: 현재 재학 중인 과정에서 1개 학기 이상 성적을 보유한 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "박사: 현재과정(박사) 및 직전과정(석사) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "박사 27-1학기 입학예정자: 석사 및 학부 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "대학원생은 26.07월~26.12월 연구비, 조교비, 교내외 연구실근로비를 장학금으로 인정"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "학부생: 현재 재학 중인 과정에서 2개 학기 이상 성적을 보유한 학생(편입생은 편입학교에서 1개 학기 이상 성적 증명)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "석사/석박통합: 현재 재학 중인 과정에서 1개 학기 이상 성적을 보유한 학생(26-2학기 입학자 지원 가능)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "박사: 현재과정(박사) 및 직전과정(석사) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생(27-1학기 입학예정자는 석사 및 학부 각각 전체평점 기준)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "제출 서류 및 지원 관련 상세 내용은 OK 배∙정 장학재단 홈페이지 [장학신청] - [선발공고] 탭에서 확인"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "제출 서류 및 지원 관련 상세 내용은 재단 홈페이지 [장학신청] - [선발공고] 탭에서 확인"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "대학원생은 26.07월~26.12월 연구비, 조교비, 교내외 연구실근로비를 장학금으로 인정합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "추가서류는 1차 합격자 발표 후 익일까지 제출해야 합니다(개별연락)."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-tegory1moddocumentuid440": {
+   "name": "(~2026.12.15.)DB김준기문화재단 x IDH 「제 4차 북한배경 대학생 어학교육지원사업」 장학생 선",
+   "hash": "af4980332332061b",
+   "at": "2026-12-08",
+   "readAt": "2026-12-08",
+   "cardHash": "8fbf4107fa5bb221",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-archgbn0searchordersort0-0ba54fx": {
+   "name": "2026학년도 겨울학기 국가근로장학생 모집 및 신청 안내",
+   "hash": "fa6843bc0eb535cc",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "5b6113bf0688ad58",
+   "summary": "부정근로 환수 줄을 본문 문구(「부정근로 확인시 환수대상임」)에 맞게 고치고 제외 줄의 근거를 본문으로 바꾼 것 외에는 그대로 둠.",
+   "changes": [
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "학자금 지원구간 선발 순위(40점) + 직전학기 성적(20점) + 근로지별 자체 선발기준(40점)으로 심사"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "개인정보 수집 및 이용에 관한 동의 체크"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "계좌번호를 입력한 뒤 신청"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "개인정보 수집 및 이용 동의 체크, 계좌번호 입력 후 신청"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "배정 시간(140시간)을 초과해 제출한 근로 시간은 장학금을 지급하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로기간 내에는 반드시 재학생 신분을 유지해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학적변동이 발생하면 근무를 계속할 수 없으며, 그 시점부터 근무를 중단해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학적변동을 알리지 않고 계속 근무하거나 근무 자격이 없는 상태에서 받은 장학금은 환수될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "휴·복학 및 해외여행 등 출입국 사유가 발생하면 해당 부서에 즉시 알려야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "해외 출·입국 기간에는 출근부 입력이 불가합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "부정근로로 확인될 경우 지급된 장학금이 환수될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "배정 시간은 개인별 140시간이며, 140시간을 초과해 제출한 근로 시간은 장학금을 지급하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "근로기간 내에는 반드시 재학생 신분을 유지해야 하며, 학적변동 시 그 시점부터 근무를 중단해야 합니다. 알리지 않고 받은 장학금은 환수될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "휴·복학 및 해외여행 등 출입국 사유가 생기면 해당 부서에 즉시 알려야 하며, 해외 출·입국 기간에는 출근부 입력이 불가합니다. 부정근로로 확인되면 장학금이 환수될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "부정근로가 확인되면 장학금 환수 대상입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "부정근로로 확인될 경우 지급된 장학금이 환수될 수 있습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-1vkkj0-1.hwp",
+     "attach": null,
+     "hash": "873774ec33f80f34",
+     "role": "content",
+     "formStart": "",
+     "why": "근로장학생 신청기간·기본요건·신청절차·시급·선발기준·유의사항을 안내하는 공고문으로 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-archgbn0searchordersort0-0ba54fx/1-2026학년도_겨울학기_근로장학생_신청_안내_학생_.pdf",
+     "name": "2026학년도 겨울학기 근로장학생 신청 안내(학생).hwp",
+     "bytes": 161117,
+     "verdict": "ok",
+     "why": "A1 안내문과 내용이 같고 1~2쪽의 시급표·선발기준 배점표까지 글자 깨짐 없이 읽을 수 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-524bnum5233cate0qidx5233": {
+   "name": "[발전기금] \"권옥술 융전 멘토링 프로그램\" 제3기 장학생 모집 안내(~12/21(월) 까지)",
+   "hash": "0a3b92617dad6e79",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "be1f5ced3096c25f",
+   "summary": "지급 조건 유의사항을 원문 문구에 맞게 둘로 나누고, 장학생 의무 불이행 시 지급 제한 유의사항을 추가했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 멘토링 간담회 참석 확인 후 지급되며, 불참 시 지급되지 않습니다(이미 지급된 경우 환수)."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "단, 질병 등 부득이한 사유를 증빙하여 재단이 인정하는 경우는 예외입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생으로서의 의무를 이행하지 않은 경우 장학금 지급이 제한될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "장학금은 멘토링 간담회 참석 확인 후 지급되며, 불참 시 지급되지 않습니다(이미 지급된 경우 환수). 단, 질병 등 부득이한 사유를 증빙하여 재단이 인정하는 경우는 예외입니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-fryif3-1.hwp",
+     "attach": "1. 권옥술 융전 멘토링 프로그램 장학생 선발 안내문.hwp",
+     "hash": "ac0aab98f51cc7c6",
+     "role": "content",
+     "formStart": "",
+     "why": "자격·금액·일정·제출서류·접수 방법이 담긴 선발 안내문으로 서식이 없습니다."
+    },
+    {
+     "file": "form-fryif3-2.hwp",
+     "attach": "2. 권옥술 융전 멘토링 프로그램 장학금 관리 기준.hwp",
+     "hash": "193e519f63ca18a6",
+     "role": "mixed",
+     "formStart": "[별지 제1호 서식]",
+     "why": "장학금 관리 기준(읽는 글) 뒤에 학생이 작성하는 지원서·자기소개서·동의서 서식이 이어집니다."
+    },
+    {
+     "file": "form-fryif3-3.hwp",
+     "attach": "3. 지원서.hwp",
+     "hash": "35a01ca447e52782",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 장학생 지원서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-fryif3-5.hwp",
+     "attach": "5. 개인정보 및 민감정보의 수집이용제공에 관한 동의서.hwp",
+     "hash": "b140d46ae2aa9ab2",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 개인정보 및 민감정보 동의서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-524bnum5233cate0qidx5233/1-3._지원서.pdf",
+     "name": "3. 지원서.hwp",
+     "bytes": 105376,
+     "verdict": "ok",
+     "why": "1쪽에 원본 [A3] 지원서 서식이 그대로 읽히며 2쪽은 빈 쪽일 뿐 빠진 내용이 없습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-524bnum5233cate0qidx5233/2-4._자기소개서.pdf",
+     "name": "4. 자기소개서.hwp",
+     "bytes": 22260,
+     "verdict": "ok",
+     "why": "[A2]의 별지 제2호 자기소개서 서식(작성란과 2페이지 이내 안내)이 그대로 들어 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-524bnum5233cate0qidx5233/3-5._개인정보_및_민감정보의_수집이용제공에_관한_동의서.pdf",
+     "name": "5. 개인정보 및 민감정보의 수집이용제공에 관한 동의서.hwp",
+     "bytes": 124796,
+     "verdict": "ok",
+     "why": "원본 [A4] 동의서의 세 항목 표와 서명란이 모두 깨짐 없이 들어 있습니다."
+    },
+    {
+     "kind": "pages",
+     "file": "form-pages/auto-524bnum5233cate0qidx5233/2-elig-fryif3-2_p4-6.pdf",
+     "name": "공고문 안 신청서 서식 (4~6쪽)",
+     "bytes": 377269,
+     "verdict": "ok",
+     "why": "[A2]의 서식 쪽인 지원서·자기소개서·동의서가 모두 들어 있고 읽는 글은 섞이지 않았습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-524bnum5233cate0qidx5233/1-1._권옥술_융전_멘토링_프로그램_장학생_선발_안내문.pdf",
+     "name": "1. 권옥술 융전 멘토링 프로그램 장학생 선발 안내문.hwp",
+     "bytes": 198313,
+     "verdict": "ok",
+     "why": "원본 [A1] 안내문 1~4쪽의 소개·자격·일정·제출서류·접수·유의사항이 모두 읽을 수 있게 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-524bnum5233cate0qidx5233/2-2._권옥술_융전_멘토링_프로그램_장학금_관리_기준.pdf",
+     "name": "2. 권옥술 융전 멘토링 프로그램 장학금 관리 기준.hwp",
+     "bytes": 372984,
+     "verdict": "ok",
+     "why": "[A2] 관리 기준의 제1조~제10조와 부칙까지 읽는 글 쪽이 빠짐없이 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-15p6nvq": {
+   "name": "[교외] 소망교회 장학생 선발 안내(1/8 마감, 등록금 300만원)",
+   "hash": "6c9d27418278520c",
+   "at": "2026-12-10",
+   "readAt": "2026-12-10",
+   "cardHash": "dc398f7cfe8df40e",
+   "summary": "고친 것 없음",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "공고일 현재 국내 4년제 대학 1, 2, 3학년 재학생(학사과정)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "공고일 현재 입학예정자 이상이고 해당 과정 수료까지 2개 학기 이상 남은 재학생(석사과정)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "학사과정: 공고일 현재 국내 4년제 대학 1, 2, 3학년 재학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "석사과정: 공고일 현재 입학예정자 이상이고 해당 과정 수료까지 2개 학기 이상 남은 재학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "해당 학기에 국가나 소속대학 또는 타 기관으로부터 장학금 수혜가 확인된 학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "해당 학기에 국가나 소속대학 또는 타 기관으로부터 장학금을 받은 학생"
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-vggbx0-1.hwp",
+     "attach": null,
+     "hash": "40ea6b7e935995e4",
+     "role": "mixed",
+     "formStart": "소망장학생 지원서",
+     "why": "앞부분은 2027학년도 소망장학생 모집 공고문이고, 뒤에 학생이 작성하는 지원서·자기소개서·학업계획서 서식과 추천서 서식이 함께 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "pages",
+     "file": "form-pages/auto-amepagescholarshipnotice-15p6nvq/1-elig-vggbx0-1_p2-6.pdf",
+     "name": "공고문 안 신청서 서식 (2~6쪽)",
+     "bytes": 667608,
+     "verdict": "ok",
+     "why": "A1의 서식 부분인 지원서·자기소개서·학업계획서·추천서(지도교수·교역자) 쪽이 빠짐없이 읽을 수 있게 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-amepagescholarshipnotice-15p6nvq/1-2027학년도_소망장학생_모집요강.pdf",
+     "name": "2027학년도 소망장학생 모집요강.hwp",
+     "bytes": 129522,
+     "verdict": "ok",
+     "why": "A1의 공고문 부분(선발 개요·자격·일정·제출서류·접수처)이 표까지 온전히 1쪽에 들어 있어 원본과 내용이 같습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-eywordpaged1slug20262125": {
+   "name": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
+   "hash": "b373ad6df0217dce",
+   "at": "2026-12-09",
+   "readAt": "2026-12-09",
+   "cardHash": "ea023f0d0d8024e0",
+   "summary": "내용상 고친 것은 없고, 수업료 상한과 차액 지급에 관한 유의사항을 원문 근거에 맞춰 두 줄로 나눴습니다. 이 글은 선발 결과 안내이며 접수 마감일이 원문에 없어 deadline은 비워 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수업료의 12.5% 기준 내에서 수업료를 초과하지 않는 범위 내에서 지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수업료와 기수혜 장학금액의 차액이 수업료의 12.5%보다 작으면 차액만큼만 지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "수업료의 12.5% 기준 내에서 수업료를 초과하지 않는 범위 내에서 지급되며, 수업료와 기수혜 장학금액의 차액이 수업료의 12.5%보다 작으면 차액만큼만 지급됩니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-scho332283340artclviewdo": {
+   "name": "2026-2학기 국가근로장학생 4차 선발 안내",
+   "hash": "4e29dfcf2ffb0bc8",
+   "at": "2026-12-10",
+   "readAt": "2026-12-10",
+   "cardHash": "c6bee959309151fb",
+   "summary": "지급 안내 줄이 첨부의 서로 떨어진 두 문장을 합쳐 근거를 하나로 댈 수 없어 지급일·지급 계좌 줄로 나누고, 학생증 계좌가 없는 경우의 입금 계좌 안내를 추가했습니다. 그 밖의 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 매월 10일(10일이 주말 또는 공휴일이면 익일)에 지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 학생증 연결계좌로 입금됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학생증 계좌가 없는 학생은 국가근로장학금 신청 계좌로 입금됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "장학금은 매월 10일(주말·공휴일이면 익일) 학생증 연결계좌로 지급됩니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-zwxw4w-1.pdf",
+     "attach": null,
+     "hash": "fe2274a847e40097",
+     "role": "content",
+     "formStart": "",
+     "why": "조선대학교 2026-2학기 국가근로장학생 선발 기준과 운영·관리·지급 기준을 설명하는 읽는 문서이며 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-otice06doarticleno142751": {
+   "name": "2026학년도 2학기 학생성공-복지사각지대 디딤돌장학금 신청 안내",
+   "hash": "d33285e28fe50827",
+   "at": "2026-12-11",
+   "readAt": "2026-12-11",
+   "cardHash": "4943dc3ca1086d59",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19": {
+   "name": "[기금-12/23] 2026-2학기 고대 희망장학금 신청(실직/폐업에 한함) 안내 (생활비)",
+   "hash": "8e10e3d9c453bc67",
+   "at": "2026-12-12",
+   "readAt": "2026-12-12",
+   "cardHash": "75a853199a53f06a",
+   "summary": "폐업 관련 유의사항 한 줄을 폐업일 기준과 사업자등록 미등록 조건 두 줄로 나누고, 모든 줄에 원문 근거를 붙였습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "폐업의 경우 폐업일이 ’26.03.01. 이후여야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "폐업의 경우 폐업일 이후부터 공모마감일(신청일)까지 사업자등록을 한 사실이 없어야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "폐업의 경우 폐업일이 '26.03.01. 이후여야 하며, 폐업일 이후부터 공모마감일(신청일)까지 사업자등록을 한 사실이 없어야 합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-11n4y2-1.hwp",
+     "attach": "고대희망장학금_신청서_(2026-2).hwp",
+     "hash": "24f7bf61d3916f42",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 신청유형·인적사항·가족관계를 기재하고 서명하는 고대희망 장학금 신청서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19/1-고대희망장학금_신청서__2026-2_.pdf",
+     "name": "고대희망장학금_신청서_(2026-2).hwp",
+     "bytes": 147709,
+     "verdict": "ok",
+     "why": "1쪽에 원본 신청서의 표·칸·서류 안내·서명란이 모두 들어 있고 배경 워터마크가 겹치지만 글자는 읽을 수 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-knoticeviewnttid26767258": {
+   "name": "[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원/~12.24(목)",
+   "hash": "ff48ab5b0ea06197",
+   "at": "2026-12-11",
+   "readAt": "2026-12-11",
+   "cardHash": "6028f451102bbc4e",
+   "summary": "제목에서 말머리 [수정]과 꼬리 마감 표기를 뗐고, 기초생활수급·차상위계층증명서만 제출 시 제외 문구는 신청 자체의 제외가 아니라 가정형편 증빙 인정 범위에 관한 것이므로 excludes에서 notes로 옮겼습니다.",
+   "changes": [
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "가정형편 증빙으로 기초생활수급·차상위계층증명서만 제출한 경우"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "가정형편 증빙으로 기초생활수급·차상위계층증명서만 제출하면 제외됩니다."
+    },
+    {
+     "field": "title",
+     "label": "제목",
+     "kind": "set",
+     "before": "[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원/~12.24(목) 17:00까지)",
+     "after": "2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원)"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-enoticedoarticleno771094": {
+   "name": "[학생복지팀] 2026학년도 동계방학 교내 근로(행정부서) 장학생 선발 및 배정 안내",
+   "hash": "630bd2b9e06bcdc4",
+   "at": "2026-12-11",
+   "readAt": "2026-12-11",
+   "cardHash": "767c2ddb672d45c1",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "elig-1snnhv-1.hwp",
+     "attach": null,
+     "hash": "6ebc29a383c78e9b",
+     "role": "content",
+     "formStart": "",
+     "why": "게시판 본문과 같은 이 공고의 안내문(근로 기간·금액·선발 결과 확인·유의사항)이며 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-enoticedoarticleno771094/1-2._홈페이지_게시글_2026_동계방학_근로_행정부서_장학생_선발_결과_안내.pdf",
+     "name": "2. (홈페이지 게시글) 2026 동계방학 근로(행정부서) 장학생 선발 결과 안내.hwp",
+     "bytes": 100213,
+     "verdict": "ok",
+     "why": "1쪽에 A1 안내문의 근로 기간·금액·선발 결과 확인(화면 예시 포함)·유의사항이 빠짐없이 읽히며, 2쪽은 끝에 붙은 빈 쪽일 뿐입니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-sknou51824954artclviewdo": {
+   "name": "[장학] 2026. 2학기 (교외장학)학업지속장학생 선발 (재)안내",
+   "hash": "d0e34cba8dd0d8b8",
+   "at": "2026-12-14",
+   "readAt": "2026-12-14",
+   "cardHash": "c8eacdde5e29234a",
+   "summary": "'1인 1회 한함·미신청 시 소멸' 유의사항을 둘로 나누고, 대상자 개별통보 안내와 개인정보 필수동의 접수 안내를 보탰으며 모든 줄에 원문 근거를 달았습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "온라인 신청 시 개인정보 수집, 이용, 제공에 대한 동의가 필수입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "신청 대상자에게는 이메일 및 문자 메시지로 개별 통보됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "1인 1회에 한해 지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "신청하지 않으면 소멸됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "당해학기 성적장학(격려, 증진)을 제외한 교·내외 장학금과 중복지원할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "선발대상자가 한국장학재단에 대출이 있는 경우 대학에서 직접 재단으로 상환합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "1인 1회에 한해 지급되며, 신청하지 않으면 소멸됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "당해학기 성적장학(격려, 증진)을 제외한 교내·외 장학금과 중복지원할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "한국장학재단에 대출이 있는 경우 대학에서 직접 재단으로 상환합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-srchenable1srchvotetype1-0rynaoe": {
+   "name": "[한국장학재단] 2026학년도 동계방학 중 대학생 청소년 AI 교육지원장학금 사업 대학생 멘토 모집 안내",
+   "hash": "481541a2d8ca741b",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "ce620be46ced0e7b",
+   "summary": "고친 것 없음",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "멘토링 전에 한국장학재단의 사전교육을 받아야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발 후 한국장학재단 사전교육(온라인 및 오프라인)을 받아야 합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-yatk5o-1.hwp",
+     "attach": "멘토 활동계획서 양식.hwp",
+     "hash": "b11b6bdb7c507efb",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 채워 제출하는 활동계획서 양식만 들어 있는 파일입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-srchenable1srchvotetype1-0rynaoe/1-멘토_활동계획서_양식.pdf",
+     "name": "멘토 활동계획서 양식.hwp",
+     "bytes": 145637,
+     "verdict": "ok",
+     "why": "원본 활동계획서 양식의 1~5항과 서명란이 두 쪽에 걸쳐 깨짐 없이 모두 들어 있고 표도 읽을 수 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-ervicenoticedetail521620": {
+   "name": "2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)",
+   "hash": "57e58445a76560bc",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "5827ea668c38e65f",
+   "summary": "제목에서 말머리만 떼는 규칙에 맞춰 괄호 부분을 원문대로 되살렸고, 「중 하나」 조건인 세 요건을 따로 늘어놓아 모두 필요한 것처럼 보이던 자격 줄을 하나로 합쳤으며, 금액 줄을 원문 숫자만으로 정리했습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "기초생활수급자 및 차상위계층, 장애인, 북한이탈주민(탈북민) 중 하나에 해당하는 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "아래 요건(기초생활수급자 및 차상위계층, 장애인, 북한이탈주민) 중 하나에 해당하는 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "기초생활수급자 및 차상위계층"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "장애인"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "북한이탈주민(탈북민)"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "100만원"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "100만원 (생활비 지원)"
+    },
+    {
+     "field": "title",
+     "label": "제목",
+     "kind": "set",
+     "before": "2026년 기회균형 대상자 장학금 신청 안내",
+     "after": "2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-leno278833srcategoryid22": {
+   "name": "2026학년도 ELP+ 장학금 신청안내",
+   "hash": "859b455a173f2acb",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "93784d130a38375f",
+   "summary": "원문에 없는 '첨부 선발 기준표 참조' 설명이 섞인 자격 줄을 원문 근거에 맞춰 두 줄(선발 기준 충족 · ELP+ 과목 평점평균 3.5 이상)로 나눴습니다. 나머지 칸은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "학년별 선발 기준(이수학점·ELP+ 과목 평점평균·ELP+ 비교과 프로그램 점수)을 모두 충족한 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "ELP+ 과목 평점평균이 3.5 이상인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "학년별 선발 기준을 모두 충족한 학생(ELP+ 과목 평점평균 3.5 이상 등 학년·입학년도별 이수학점과 비교과 프로그램 점수 기준은 첨부 선발 기준표 참조)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-4sqlq2-1.pdf",
+     "attach": null,
+     "hash": "a7ecff960e5d7b6b",
+     "role": "content",
+     "formStart": "",
+     "why": "2026학년도 ELP+ 장학금의 학년별 선발 기준과 지급액을 담은 읽는 문서이며 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k": {
+   "name": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
+   "hash": "ca151e9fe3b1aad1",
+   "at": "2026-12-15",
+   "readAt": "2026-12-15",
+   "cardHash": "f4e12af4f77e13e8",
+   "summary": "제목 말머리 「(서울)」을 떼고, 수기 서약서 제출 기한·생략 대상·메일 제목 형식, 계절학기 학업시간표 등록, 스케줄 사전 등록, 학적 변동 시 인정 범위, 중도 종료 절차를 유의사항에 채웠습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수기 서약서는 2026. 1. 4(월)까지 제출해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2학기 학기중 국가근로장학을 진행 중인 학생은 수기 서약서 제출을 생략합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "서약서 메일 제목은 「2026학년도 동계방학 국가근로장학생서약서」로 하고, 내용에 본인 성명·학번·학과를 적습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "계절학기 수강자는 2026. 12. 31(목)까지 학업시간표를 중앙대 포털 강의시간표 그대로 등록해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학업시간표를 실제와 다르게 등록한 뒤 근로하면 부정근로로 간주됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "업무스케줄은 실제 근로 시작 전에 반드시 등록해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학적이 변동되면 변동 당일까지만 활동이 인정됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "개인 사유로 중도 종료할 때는 붙임 4 양식을 작성해 학생지원팀 담당자 메일(chhk7325@cau.ac.kr)로 제출합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-8bnum57138cate0qidx57138-00b28iw": {
+   "name": "2026학년도 동계방학 생활관 근로장학생 선발 안내",
+   "hash": "0f62175253c51608",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "dc9d88936522c4dd",
+   "summary": "접수 방법 첫 줄을 원문 근거(접수처: 이메일)에 맞게 다듬었고, 나머지 내용은 원문과 일치해 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "이메일(housing@seoultech.ac.kr)로 접수합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "지원서와 자기소개서를 이메일(housing@seoultech.ac.kr)로 제출합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-jong659275363artclviewdo": {
+   "name": "[교내] 2026학년도 동계 국가근로장학 미선발자 추가 매칭 안내",
+   "hash": "12db548b0a4d56c5",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "7b7ab905a2e0f00c",
+   "summary": "고친 것 없음 (신청 기간 12월 20일과 이메일 제출 기한 12월 18일이 서로 달라 마감일은 비워 두었습니다).",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-sknou51825439artclviewdo": {
+   "name": "[장학] [산학협력단] 2026. 2학기 국가근로장학생 선발 안내",
+   "hash": "9eead44000237047",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "2f9eb1c0418344c7",
+   "summary": "사실관계 오류는 없었고, 여러 원문 문장을 한 줄에 묶었던 선발 절차·면접 유의사항을 두 줄로 나누어 각 줄이 원문 한 덩어리에 근거하도록 정리했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "서류 심사와 면접 심사를 거쳐 최종 선발합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "면접은 2026.12.28.(월) 오후 예정이며, 면접 대상자에게 개별 연락합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "서류 심사와 면접 심사를 거쳐 최종 선발하며, 면접은 2026.12.28.(월) 오후 예정이고 면접 대상자에게 개별 연락합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-12ws0g-1.hwp",
+     "attach": "(붙임1) 지원서.hwp",
+     "hash": "fb063c03dad2ffc1",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서약하고 인적사항·자기소개 및 지원 사유를 채워 내는 국가 근로장학생 지원서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-1rhtwwb": {
+   "name": "[교외] (다문화/외국인/동포/난민) 봉앤설이니셔티브 엘리멘탈 트랙 장학생 선발 안내(1/8 마감, 등록금 ",
+   "hash": "a2ce63cbdb420baf",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "a0f4ccb5a96c1734",
+   "summary": "온라인 설명회 줄에서 원문에 없던 「사전신청이 필요합니다」라는 표현을 고쳐 설명회 일시와 사전신청 링크를 두 줄로 나눴고, 나머지 줄은 원문과 같아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2026년 12월 19일(토) 14시에 온라인 설명회가 열립니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "온라인 설명회 사전신청은 https://forms.gle/rcpVjpwHC9jb3wHHA 에서 할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "2026년 12월 19일(토) 14시에 온라인 설명회가 열리며, 사전신청이 필요합니다(https://forms.gle/rcpVjpwHC9jb3wHHA)."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-12uv24o": {
+   "name": "[교외] 용운장학재단 장학생 선발 안내(1/18 마감, 3학년, 생활비 400만원)",
+   "hash": "624bff6e3c449392",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "f66d77813f7c7b40",
+   "summary": "유의사항에서 「모집요강을 반드시 참조」라는 단순 안내 줄을 뺐고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "제출서류 세부사항 및 양식은 첨부된 모집요강을 반드시 참조하세요."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-1a4dsjg": {
+   "name": "[교외] 함경북도장학회 장학생 선발 안내(1/22 마감, 생활비 200만원)",
+   "hash": "2cd7bb5564d85d3f",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "454deba51e538194",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-zc3cnavcodeknu1619416593-0fbmcye": {
+   "name": "2026년도 국가근로장학금(교외) 동계방학 집중프로그램 선발자 배정 결과 확인 안내",
+   "hash": "03b3a94bfc32cc89",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "7d81e681677d0569",
+   "summary": "근로기간별 시작·종료일 줄을 원문대로 고치고, 빠진 '근로기관별 근로시작일·종료일 확인 필요' 줄을 채웠으며, 학업시간표 입력기한과 계절수업 신청자만 입력한다는 내용을 두 줄로 나누었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로기간별로 신청한 근로 시작일과 종료일이 다르며, 2027. 2. 17.(수) 이후에는 근로할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로기관별로 근로시작일과 종료일이 다르니 확인이 필요합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학업시간표 입력기한은 2027. 1. 5.(화)입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2026학년도 동계방학 계절수업을 신청한 경우에만 시간표를 입력합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "근로기관별로 근로 시작일과 종료일이 다르며, 2027. 2. 17.(수) 이후에는 근로할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "2026학년도 동계방학 계절수업을 신청한 경우에만 2027. 1. 5.(화)까지 학업시간표를 입력해야 합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-05"
+ "updatedAt": "2026-12-16"
 }

@@ -217,12 +217,12 @@ export async function aiDocGate(eq) {
   const plain = eng.buildPrepTemplate({ ...base, cardRead: { eligibility: lines, asks } });
   const withAi = eng.buildPrepTemplate(base);
   eq('aidoc-sections — 「신청 개요」 다음에 AI 절이 들어가고 · 장학금용 기본 절 셋은 빠지고(12-01 승인 시안 — 아래 aidoc-drops-generic) · 나머지 절은 그대로',
-    heads(withAi), [heads(plain)[0], '수학 계획', '추천인', ...heads(plain).slice(1).filter((h) => !['지원 동기 및 신청 사유', '학업 및 활동 요약', '향후 계획'].includes(h))]);
+    heads(withAi), [heads(plain)[0], '수학 계획', '추천인', ...heads(plain).slice(1).filter((h) => !['지원 동기 및 신청 사유', '학업 및 활동 요약', '봉사활동 내역', '향후 계획'].includes(h))]);   // 봉사활동 내역은 공고가 봉사를 말할 때 기본 절과 함께 붙는 절(2026-11-23) — 기본 절과 함께 빠진다
   const sec = withAi.sections[1];
   eq('  AI 절 — 안내는 절 설명 줄 · 학번은 학적정보로(auto) · 질문 칸은 그 질문의 보기로 고르기(잘 모르겠어요 빼고) · 나머지는 빈 글 칸',
     [sec.note, sec.fields.map((f) => [f.label, f.type, f.auto || null, f.options || null])],
     ['남은 학기 수강 계획을 씁니다', [['학번', 'text', 'studentId', null], ['봉사단 활동', 'choice', null, ['예', '아니요']], ['희망 진로', 'text', null, null]]]);
-  eq('aidoc-not-free — AI 문서가 있어도 머리말은 그대로(「그대로 제출」은 prepDoc: true 만)', withAi.tag, plain.tag);
+  eq('aidoc-not-free — AI 문서가 있어도 갈래·둘째 줄은 그대로(「그대로 제출」은 prepDoc: true 만 · 머리말은 2026-11-23 지시로 없다)', [withAi.prepKind, withAi.lead, withAi.tag], [plain.prepKind, plain.lead, undefined]);
   eq('aidoc-written-keeps — 그 공고에 쓰던 답(formAns)이 있으면 AI 절 없이(쓰던 문서는 바꾸지 않는다) · 다른 공고의 답은 상관없다',
     [eng.aiDocFor(base, [{ id: 'x1', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x2', formAns: { a: 1 } }]), !!eng.aiDocFor(base, [{ id: 'x1' }])], [null, true, true]);
   eq('  카드에 aiDoc 이 없거나 절이 비면 null', [eng.aiDocFor({ ...base, cardRead: { eligibility: lines } }, []), eng.aiDocFor({ ...base, cardRead: { aiDoc: { sections: [] } } }, []), eng.aiDocFor({ id: 'z' }, [])], [null, null, null]);
@@ -236,7 +236,7 @@ export async function aiDocGate(eq) {
   eq('aidoc-write — 긴 글 칸은 글 칸(textarea) 하나 · 묻는 말은 그 절의 안내 · 키워드 칩이 붙는 갈래(kind)가 아니다',
     wSec.fields.map((f) => [f.type, f.q, f.kind || null]), [['textarea', 'ESG 서포터즈에 지원하는 이유를 500자 이내로 씁니다.', null]]);
   const actTpl = eng.buildPrepTemplate({ ...base, id: 'act:https://e.org/1', activity: true, cardRead: { ...base.cardRead, aiDoc: wDoc } });
-  eq('aidoc-activity-lead — 활동 문서의 둘째 줄은 활동 말투(시안 ③) · 머리말(PREP_TAG)은 장학과 같다',
+  eq('aidoc-activity-lead — 활동 문서의 둘째 줄은 활동 말투(시안 ③) · 머리말은 장학과 같이 없다(2026-11-23)',
     [actTpl.lead, actTpl.tag === withAi.tag], ['활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로', true]);
   /* 🔴 리뷰 2026-12-01 C1 — AI 문서가 생기기 전에 기본 절(지원 동기 및 신청 사유 등)에 글을 써 둔 학생: AI 문서(안내 절뿐)가 붙어도 그 절이 문서에 남아야 한다.
         빼면 「작성한 양식 문서」·PDF 에서 글이 빠지고, 다시 작성·자동 저장이 답을 다시 모으며 그 글을 영영 지운다 */

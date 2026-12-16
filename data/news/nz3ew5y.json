@@ -1,7 +1,70 @@
 {
  "school": "연세대학교",
- "updatedAt": "2026-12-05",
+ "updatedAt": "2026-12-16",
  "items": [
+  {
+   "title": "일반공지 수업 관련 저작권 유의사항 안내 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945000/artclView.do",
+   "postedAt": "2026-12-15",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/4f5658f7226856e9.webp"
+  },
+  {
+   "title": "일반공지 연세포털 로그인 2단계 인증 시행 안내(Yonsei Portal Two-Step Authentication Notice) 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944996/artclView.do",
+   "postedAt": "2026-12-14",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "일반공지 2027년 2월 졸업신청 최종 확인 및 변경 안내 (Final Application for Changing Graduation Plan in February 2027) 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944986/artclView.do",
+   "postedAt": "2026-12-13",
+   "kind": "학사",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-13",
+   "desc": "2027 년 2 월 학부 졸업 신청 최종 확인 및 변경 안내 1. 졸업신청 및 변경 기간 ( 최종 ) : 2026. 12. 29.( 화 ) 09:00 ~ 2027. 1. 5.( 화 ) 17:00"
+  },
+  {
+   "title": "2026년 제1회 연세대학교 앵커사업단 스타트업 「i-넥스트7 레벨업」 참여기업 모집 안내(450만원 상당 실비 지원) 모집",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944960/artclView.do",
+   "postedAt": "2026-12-10",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/b8b8172db5aade93.webp",
+   "desc": "연세대학교 국제캠퍼스 앵커사업단에서는 초기 창업기업의 신속한 시장 검증과 스케일업을 지원하기 위해 「 i- 넥스트 7 레벨업 」 참여기업을 다음과 같이 모집합니다 ."
+  },
+  {
+   "title": "2026학년도 동계방학 연세대학교 메이커스페이스 근로학생(진행요원) 모집 모집",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944832/artclView.do",
+   "postedAt": "2026-12-09",
+   "kind": "채용",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/8bd930e59c42a0c7.webp",
+   "desc": "연세대학교 국제캠퍼스 융합과학기술원 앵커사업단에서는 2026학년도 동계방학 중 I-Union 혁신창업생태계구축 과제의 원활한 운영을 지원할 근로학생(진행요원)을 아래와 같이 모집합니다."
+  },
+  {
+   "title": "시험 응시 유의사항 및 부정행위 예방 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944818/artclView.do",
+   "postedAt": "2026-12-08",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-09",
+   "thumb": "data/news/img/92e63cca9faf5e28.webp"
+  },
   {
    "title": "일반공지 2027학년도 1학기 AI융합심화전공 신청 안내 신촌/국제",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/944807/artclView.do",
@@ -145,68 +208,6 @@
    "src": "d66b0482",
    "foundAt": "2026-11-19",
    "desc": "1. 수강인원(20명) 미달로 인한 폐강 교과목 학정번호 교과목명 담당교수 강의시간 월2,3,화2,3,수2,3,목2,3,금2,3"
-  },
-  {
-   "title": "일반공지 2027-1 재입학 전형 안내(Re-Admission Application for Spring semester 2027) 신촌/국제",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944642/artclView.do",
-   "postedAt": "2026-11-13",
-   "school": "연세대학교",
-   "campus": "",
-   "src": "d66b0482",
-   "foundAt": "2026-11-13",
-   "desc": "1. 재입학 지원자격 대상 / Qualified Applicants ▪ 미등록 , 미복학 , 미수강 , 성적불량 ( 제적일로부터 2 년 경과된 자 ), 학기초과 , 자원퇴학 제적자"
-  },
-  {
-   "title": "제4회 연세-박은관 문학상 시상식 개최 안내",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944621/artclView.do",
-   "postedAt": "2026-11-12",
-   "kind": "행사",
-   "school": "연세대학교",
-   "campus": "",
-   "src": "d66b0482",
-   "foundAt": "2026-11-12",
-   "thumb": "data/news/img/70f968407a09b04b.webp",
-   "desc": "2026 연세노벨위크 | 한강 작가 노벨문학상 수상 2주년 기념 연세대학교 문과대학 인문예술진흥사업단(단장 주일선)이 공모한 「제4회 연세-박은관 문학상」 시상식에 여러분을 초대합니다."
-  },
-  {
-   "title": "2026 연세노벨위크 문학 심포지엄 모집",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944597/artclView.do",
-   "postedAt": "2026-11-10",
-   "kind": "행사",
-   "school": "연세대학교",
-   "campus": "",
-   "src": "d66b0482",
-   "foundAt": "2026-11-10",
-   "thumb": "data/news/img/6fa531467e11b92c.webp"
-  },
-  {
-   "title": "일반공지 2027학년도 캠퍼스간 소속변경 전형 요강 신촌/국제",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944572/artclView.do",
-   "postedAt": "2026-11-06",
-   "school": "연세대학교",
-   "campus": "",
-   "src": "d66b0482",
-   "foundAt": "2026-11-08",
-   "desc": "1. 지원 자격 ◼ 당초 입학생에 한하여 지원 가능 ( ※ 재입학생 , 편입생 , 졸업예정자 복수전공생 지원 불가 ) ◼ 제 1 전공이 승인된 학생 ( 휴학생 지원 가능 ) 중에서 3 학기 이상 이수한 2 학년…"
-  },
-  {
-   "title": "2027학년도 1학기 연세대학교 국제캠퍼스 RA 모집공고",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944576/artclView.do",
-   "postedAt": "2026-11-06",
-   "school": "연세대학교",
-   "campus": "",
-   "src": "d66b0482",
-   "foundAt": "2026-11-08",
-   "desc": "1. 선발 예정 인원 가 . 선발 인원 : 000 명 2. 응시 자격 요건"
-  },
-  {
-   "title": "2026 연세노벨위크 모집",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944571/artclView.do",
-   "postedAt": "2026-11-05",
-   "school": "연세대학교",
-   "campus": "",
-   "src": "d66b0482",
-   "foundAt": "2026-11-08"
   }
  ]
 }

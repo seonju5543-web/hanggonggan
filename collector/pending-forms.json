@@ -1510,6 +1510,80 @@
    "added": "2026-12-05",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-spxboardid5cate8key71224",
+   "name": "[장학안내] 2026학년도 2학기 응원장학생 선발 안내 [12.8.(화)~...",
+   "target": "2026학년도 2학기 응원장학생 선발 안내 [12.8.",
+   "added": "2026-12-07",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-533bnum5233cate0qidx5233",
+   "name": "(홍보) 2026년 하반기 바로바로론 사랑나눔 장학생 모집(~12/12(토)까지)",
+   "target": "(홍보) 2026년 하반기 바로바로론 사랑나눔 장학생 ",
+   "added": "2026-12-08",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-524bnum5233cate0qidx5233",
+   "name": "[발전기금] \"권옥술 융전 멘토링 프로그램\" 제3기 장학생 모집 안내(~12/21(월) 까지)",
+   "target": "\"권옥술 융전 멘토링 프로그램\" 제3기 장학생 모집 안",
+   "added": "2026-12-08",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-spxboardid5cate8key71274",
+   "name": "[장학안내] 2026학년도 국가근로장학금 동계방학 집중근로 장학생 선발 확...",
+   "target": "2026학년도 국가근로장학금 동계방학 집중근로 장학생 ",
+   "added": "2026-12-11",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19",
+   "name": "[기금-12/23] 2026-2학기 고대 희망장학금 신청(실직/폐업에 한함) 안내 (생활비)",
+   "target": "2026-2학기 고대 희망장학금 신청(실직/폐업에 한함",
+   "added": "2026-12-11",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-srchenable1srchvotetype1-0rynaoe",
+   "name": "[한국장학재단] 2026학년도 동계방학 중 대학생 청소년 AI 교육지원장학금 사업 대학생 멘토 모집 안내",
+   "target": "2026학년도 동계방학 중 대학생 청소년 AI 교육지원",
+   "added": "2026-12-14",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-sknou51825439artclviewdo",
+   "name": "[장학] [산학협력단] 2026. 2학기 국가근로장학생 선발 안내",
+   "target": "2026. 2학기 국가근로장학생 선발 안내",
+   "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-5menuid100ptabno5siteno2-0dpwe9k",
+   "name": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
+   "target": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가",
+   "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-sknou51823901artclviewdo",
+   "name": "[장학] 2027. 1학기 후생복지장학[곰두리(장애), 아동시설퇴소, 실버, 청년, 글로벌] 신청",
+   "target": "2027. 1학기 후생복지장학[곰두리(장애), 아동시설",
+   "added": "2026-12-16",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2026-12-16"
   }
  ]
 }

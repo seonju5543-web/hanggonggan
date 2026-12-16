@@ -122,7 +122,6 @@ function mapPanelHtml() {
   const zones = [...new Set(ranked.map((r) => r.p.zone))].filter((z) => mapZoneName(z));
   const subDef = (MapPlaces.SUBS[cat] || []).find((s) => s.key === sub);
   const label = ((MapPlaces.CAT_BY_KEY[cat] || {}).label || '') + (subDef ? ' · ' + subDef.label : '');
-  const tops = Math.min(MapPlaces.TOPN, ranked.length);
   const subChips = mapSubChipsHtml();
   /* 구역은 칩 줄을 하나 더 두지 않고 「구역 ▾」 하나로(하위 칩 줄과 헷갈리지 않게 · 아래로 펼쳐 고르는 칩 — Mobbin 칩 정리) · 폰의 고르기 창을 그대로 쓴다 */
   const zoneChips = zones.length > 1 ? `<label class="map-zone-pick${zone ? ' active' : ''}"><span>${esc(zone ? mapZoneName(zone) : '구역 전체')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -131,7 +130,7 @@ function mapPanelHtml() {
   /* 머리 — 「목록 보기·지도 크게」 단추는 없앴다(11-30 지시) · 판은 손가락으로 끌어 올리고 내린다 · 손잡이를 누르면 한 단계씩 */
   const head = picked
     ? `<span class="map-panel-title">이 위치 ${esc(String(shown.length))}곳</span><button type="button" class="map-unpick" data-map-unpick>전체 보기</button>`
-    : `<span class="map-panel-title">${esc(label)} 상위 ${esc(String(tops))}곳</span>`;
+    : `<span class="map-panel-title">${esc(label)}</span>`;   // 12-05 지시 — 「카페 상위 10곳」 말고 갈래 이름만(카페 · 맛집)
   return `
     <div class="map-panel-head">
       <button type="button" class="map-grip" data-map-grip aria-label="목록 높이 바꾸기"><span class="sheet-handle"></span></button>
@@ -261,14 +260,14 @@ function mapLockedToast() {
 }
 
 /* 지도(iframe)에 지금 보이는 가게를 보낸다 — 상위 10곳은 번호 핀, 나머지는 작은 점(map-frame.js) */
-function mapSendToFrame(focus) {
+function mapSendToFrame(focus, { zoomTo = false } = {}) {
   const fr = document.getElementById('map-frame');
   if (!fr || !fr.contentWindow || !mapDoc) return;
   const { zone } = mapView;
   const places = mapRanked().filter((r) => !zone || r.p.zone === zone)
     .map(({ p, rank }) => ({ id: p.id, name: p.name, lat: p.lat, lng: p.lng, rank, top: rank <= MapPlaces.TOPN }));
   const sel = focus ? [focus] : (mapView.picked || []);
-  fr.contentWindow.postMessage({ type: 'places', gate: mapDoc.gate, places, focus: sel, keepView: !!mapView.keepView }, MAP_FRAME_ORIGIN);
+  fr.contentWindow.postMessage({ type: 'places', gate: mapDoc.gate, places, focus: sel, keepView: !!mapView.keepView, zoomTo: !!(zoomTo && focus) }, MAP_FRAME_ORIGIN);
   mapView.keepView = false;
 }
 
@@ -322,7 +321,7 @@ function openMapPlace(id) {
   sheetBack = null;            // 내리면 닫힌다 — 지도 화면이 그대로 밑에 있다
   openSheetShell(0);
   mapView.keepView = true;     // 확대해 둔 지도를 처음 자리로 되돌리지 않는다(12-01 고침 — 카드를 누르면 지도가 튀었다)
-  mapSendToFrame(id);          // 지도에서 그 핀을 빨갛게(화면 밖이면 그쪽으로 옮긴다)
+  mapSendToFrame(id, { zoomTo: true });   // 지도에서 그 핀을 빨갛게 + 그 자리로 확대(12-05 지시 「카페 정보 누르면 지도에서 확대해서」)
 }
 
 /* 누름 — 지도 화면 안은 한 곳에서(판·칩은 다시 그려지므로 문서에 위임) */

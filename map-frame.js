@@ -88,7 +88,14 @@
     if (d.keepView) {
       /* 카드를 눌러 한 곳을 고르면 — 지도는 사용자가 맞춘 확대 그대로, 그 핀이 화면 밖일 때만 옮긴다 */
       var one = (d.focus || []).length === 1 && (d.places || []).filter(function (p) { return p.id === d.focus[0] && p.lat != null; })[0];
-      if (one) {
+      if (one && d.zoomTo) {
+        /* 카드를 누르면 그 가게 자리로 확대(12-05 지시) — 이름이 보이는 만큼 · 이미 더 확대해 뒀으면 그대로 ·
+           아래에서 올라오는 시트에 가리지 않게 핀을 화면 위쪽에 둔다(가운데를 아래로 민다) */
+        var to = new N.LatLng(one.lat, one.lng);
+        map.setZoom(Math.max(map.getZoom(), LABEL_ZOOM));
+        map.setCenter(to);
+        if (typeof map.panBy === 'function') map.panBy(new N.Point(0, Math.round(window.innerHeight * 0.22)));
+      } else if (one) {
         var at = new N.LatLng(one.lat, one.lng), b = map.getBounds && map.getBounds();
         if (!b || !b.hasLatLng || !b.hasLatLng(at)) { if (typeof map.panTo === 'function') map.panTo(at); else map.setCenter(at); }
       }

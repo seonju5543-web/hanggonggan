@@ -172,7 +172,7 @@ jobs:
           title: 🚨 신청서 쪽 그림 · 빈칸 자리 단계가 넘어졌어요
           label: form-fields-step
           body: |
-            신청서 PDF 사본의 쪽 그림과 빈칸 자리를 만드는 단계가 끝까지 가지 못했습니다. 그동안 앱의 「양식 채우기」는 옛 장부로 남습니다(새 신청서엔 단추가 안 뜹니다). 실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            신청서 PDF 사본의 쪽 그림과 빈칸 자리를 만드는 단계가 끝까지 가지 못했거나, 끝까지 갔는데 빈칸을 찾은 파일이 거의 없습니다(그때는 collector/form-fields-report.md 맨 위 🚨 줄). 그동안 앱의 「양식 채우기」는 옛 장부로 남습니다(새 신청서엔 단추가 안 뜹니다). 실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - name: ✅ 신청서 쪽 그림 단계 회복 — 경보 닫기
         if: always() && steps.formfields.outcome == 'success'
         timeout-minutes: 1
