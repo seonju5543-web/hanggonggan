@@ -4738,63 +4738,218 @@
   },
   "auto-amepagescholarshipnotice-1rhtwwb": {
    "name": "[교외] (다문화/외국인/동포/난민) 봉앤설이니셔티브 엘리멘탈 트랙 장학생 선발 안내(1/8 마감, 등록금 ",
-   "hash": "a2ce63cbdb420baf",
-   "at": "2026-12-16",
-   "readAt": "2026-12-16",
-   "cardHash": "a0f4ccb5a96c1734",
-   "summary": "온라인 설명회 줄에서 원문에 없던 「사전신청이 필요합니다」라는 표현을 고쳐 설명회 일시와 사전신청 링크를 두 줄로 나눴고, 나머지 줄은 원문과 같아 그대로 두었습니다.",
+   "hash": "dd7af19dbbf1baf9",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "7580403d139e295e",
+   "summary": "서류 칸을 서류 이름만 남기도록 정리하고, 신청서 서명 방법과 입학예정자의 대체 서류(합격통지서·고등학교 생활기록부)를 유의사항으로 옮겼으며, 근거 원문(quote)에 맞게 일부 유의사항 문장을 다듬었습니다.",
    "changes": [
     {
-     "field": "notes",
-     "label": "유의사항",
+     "field": "documents",
+     "label": "제출 서류",
      "kind": "add",
-     "text": "2026년 12월 19일(토) 14시에 온라인 설명회가 열립니다."
+     "text": "엘리멘탈 트랙 신청서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "개인정보 활용 동의서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "재학증명서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "대학·대학원 입학 후 성적이 확정된 모든 학기의 성적증명서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "엘리멘탈 트랙 신청서(지정 양식 작성 후 마지막 장에 작성일 기재 및 서명)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "개인정보 활용 동의서(첨부 양식에 서명 후 제출)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "재학증명서(입학예정자는 합격통지서 등 입학 예정 사실을 확인할 수 있는 자료)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "대학·대학원 입학 후 성적이 확정된 모든 학기의 성적증명서(입학예정자는 고등학교 생활기록부)"
     },
     {
      "field": "notes",
      "label": "유의사항",
      "kind": "add",
-     "text": "온라인 설명회 사전신청은 https://forms.gle/rcpVjpwHC9jb3wHHA 에서 할 수 있습니다."
+     "text": "신청서는 지정 양식으로 작성한 뒤 마지막 장에 작성일을 적고 서명해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "입학예정자는 재학증명서 대신 합격통지서 등 입학 예정 사실을 확인할 수 있는 자료를 제출합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "입학예정자는 성적증명서 대신 고등학교 생활기록부를 제출합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학 기간 동안 성장지원 프로그램에 필수로 참여해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "서류 심사 통과 후 인터뷰 심사에서 추가로 확인하는 서류(TOPIK 성적증명서, 이주배경 확인 자료 등)는 처음 신청할 때 제출하지 않아도 됩니다."
     },
     {
      "field": "notes",
      "label": "유의사항",
      "kind": "remove",
-     "text": "2026년 12월 19일(토) 14시에 온라인 설명회가 열리며, 사전신청이 필요합니다(https://forms.gle/rcpVjpwHC9jb3wHHA)."
+     "text": "장학 기간 동안 성장지원 프로그램(북클럽, 월간 성장레코드, 멘토링 등)에 필수로 참여해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "TOPIK 성적증명서, 이주배경 확인 자료, 가정 경제 상황 자료 등은 서류 심사 통과 후 인터뷰 단계에서 추가로 확인하며, 처음 신청할 때는 내지 않아도 됩니다."
     }
    ],
-   "roles": [],
-   "pdfs": [],
+   "roles": [
+    {
+     "file": "form-1yhfxu-1.docx",
+     "attach": "2027년 봉앤설 선순환장학금 엘리멘탈 트랙 신규 지원서.docx",
+     "hash": "7804291c3bf8b699",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 채우는 엘리멘탈 트랙 신청서(자기소개서 포함)와 개인정보 수집·이용·제공 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1yhfxu-1.pdf",
+     "attach": null,
+     "hash": "12043ffca60ebb53",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 대상·지원 내용·일정·제출서류·신청 방법을 담은 2027년 엘리멘탈 트랙 장학생 선발 공고문입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-1rhtwwb/1-2027년_봉앤설_선순환장학금_엘리멘탈_트랙_신규_지원서.pdf",
+     "name": "2027년 봉앤설 선순환장학금 엘리멘탈 트랙 신규 지원서.docx",
+     "bytes": 201319,
+     "verdict": "ok",
+     "why": "원본 A1의 신청서 1~5쪽(기본정보·가정 경제 상황·활동 경험·자기소개서 5문항)과 6쪽 개인정보 동의서가 표와 글자 모두 온전하게 들어 있습니다."
+    }
+   ],
    "problems": []
   },
   "auto-amepagescholarshipnotice-12uv24o": {
    "name": "[교외] 용운장학재단 장학생 선발 안내(1/18 마감, 3학년, 생활비 400만원)",
-   "hash": "624bff6e3c449392",
-   "at": "2026-12-16",
-   "readAt": "2026-12-16",
-   "cardHash": "f66d77813f7c7b40",
-   "summary": "유의사항에서 「모집요강을 반드시 참조」라는 단순 안내 줄을 뺐고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "hash": "7c92c74fb11b8406",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "93c2cc0cbcba6ee0",
+   "summary": "공고문(A1)에 있는 자기소개서 분량(A4 4매 이내)과 가족관계증명서 발급 명의 안내를 유의사항에 추가하고, 근거 문구를 원문 그대로 맞췄습니다.",
    "changes": [
     {
      "field": "notes",
      "label": "유의사항",
-     "kind": "remove",
-     "text": "제출서류 세부사항 및 양식은 첨부된 모집요강을 반드시 참조하세요."
+     "kind": "add",
+     "text": "자기소개서는 A4 4매 이내로 작성합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "가족관계증명서는 보호자(부 또는 모 등) 명의로 발급받아야 합니다."
     }
    ],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
+   "roles": [
+    {
+     "file": "form-1h43ru-1.hwp",
+     "attach": "첨부1)2027년 용운장학재단 장학생 추천요청(3학년 학부).hwp",
+     "hash": "8dbd33db2d921141",
+     "role": "mixed",
+     "formStart": "[별지1]",
+     "why": "재단의 장학생 추천 요청 공고문(자격·금액·서류 등) 뒤에 학생이 작성하는 신청서·신청 동의서·개인정보 동의서·자기소개서 서식이 함께 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "pages",
+     "file": "form-pages/auto-amepagescholarshipnotice-12uv24o/1-form-1h43ru-1_p2-8.pdf",
+     "name": "공고문 안 신청서 서식 (2~5, 8쪽)",
+     "bytes": 990648,
+     "verdict": "wrong",
+     "why": "서식 쪽 사본인데 1쪽에 학생이 채우는 서식이 아닌 공고문의 '8. 제출서류·9. 기타' 읽는 글이 들어 있고, 학생이 작성할 자기소개서 서식 쪽은 빠져 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-amepagescholarshipnotice-12uv24o/1-첨부1_2027년_용운장학재단_장학생_추천요청_3학년_학부_.pdf",
+     "name": "첨부1)2027년 용운장학재단 장학생 추천요청(3학년 학부).hwp",
+     "bytes": 415226,
+     "verdict": "ok",
+     "why": "공고문 본문부터 신청서·동의서·개인정보 동의서·자기소개서·추천서까지 원본 첨부 내용이 모두 들어 있고 읽을 수 있습니다(마지막 쪽은 로고만 있는 빈 쪽)."
+    }
+   ],
+   "problems": [
+    {
+     "kind": "pdf-wrong",
+     "doc": "공고문 안 신청서 서식 (2~5, 8쪽)",
+     "reason": "앱에 올렸던 공고문에서 뗀 서식 쪽 「공고문 안 신청서 서식 (2~5, 8쪽)」이 이 공고의 문서(서식)가 아닙니다 — 서식 쪽 사본인데 1쪽에 학생이 채우는 서식이 아닌 공고문의 '8. 제출서류·9. 기타' 읽는 글이 들어 있고, 학생이 작성할 자기소개서 서식 쪽은 빠져 있습니다.. 이 사본은 앱에서 내렸습니다 — 학생에게는 올린 원본 파일만 보입니다.",
+     "check": "원본 첨부의 장학금 이름·기관·학년도와 쪽 내용을 확인해 주세요."
+    }
+   ],
+   "dropped": [
+    {
+     "kind": "pages",
+     "name": "공고문 안 신청서 서식 (2~5, 8쪽)",
+     "verdict": "wrong",
+     "why": "서식 쪽 사본인데 1쪽에 학생이 채우는 서식이 아닌 공고문의 '8. 제출서류·9. 기타' 읽는 글이 들어 있고, 학생이 작성할 자기소개서 서식 쪽은 빠져 있습니다.",
+     "at": "2026-12-17"
+    }
+   ]
   },
   "auto-amepagescholarshipnotice-1a4dsjg": {
    "name": "[교외] 함경북도장학회 장학생 선발 안내(1/22 마감, 생활비 200만원)",
-   "hash": "2cd7bb5564d85d3f",
-   "at": "2026-12-16",
-   "readAt": "2026-12-16",
-   "cardHash": "454deba51e538194",
+   "hash": "8cd28cd352c36542",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "2f96397d988bdec3",
    "summary": "고친 것 없음",
    "changes": [],
-   "roles": [],
+   "roles": [
+    {
+     "file": "elig-cztlvb-1.pdf",
+     "attach": null,
+     "hash": "7d33fbaa968d03db",
+     "role": "mixed",
+     "formStart": "장학금 신청서",
+     "why": "앞부분은 재단법인 함경북도장학회의 장학생 모집 공고문이고, 뒤에 학생이 작성하는 장학금 신청서·자기소개서·개인정보 수집 동의서 서식이 함께 들어 있습니다."
+    }
+   ],
    "pdfs": [],
    "problems": []
   },
@@ -4849,33 +5004,248 @@
   },
   "auto-dmodeviewduid53867tpage1": {
    "name": "[국제학생] [유학생 장학] TGL 외국인 유학생 장학생 선발 안내",
-   "hash": "31e133e9cab25545",
-   "at": "2026-12-16",
-   "readAt": "2026-12-16",
-   "cardHash": "192256eb22c66e65",
-   "summary": "제목에서 게시판 말머리 [유학생 장학]을 뗐고, 나머지 줄은 원문과 맞아 그대로 두고 근거 문구를 붙였습니다.",
-   "changes": [
-    {
-     "field": "title",
-     "label": "제목",
-     "kind": "set",
-     "before": "[유학생 장학] TGL 외국인 유학생 장학생 선발 안내",
-     "after": "TGL 외국인 유학생 장학생 선발 안내"
-    }
-   ],
+   "hash": "f64b545c53a3346d",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "f3eea6665adfdcb2",
+   "summary": "고친 것 없음",
+   "changes": [],
    "roles": [
+    {
+     "file": "form-l0epoc-1.docx",
+     "attach": "Attachment「TGL_장학금」_추천서_양식.docx",
+     "hash": "e8d70fd5de1f509d",
+     "role": "content",
+     "formStart": "",
+     "why": "추천인이 직접 작성·서명하는 추천서 양식이라 학생이 채우는 서식이 아닙니다."
+    },
     {
      "file": "elig-l0epoc-1.pdf",
      "attach": null,
      "hash": "3608001c56b2bf98",
      "role": "content",
      "formStart": "",
-     "why": "태웅로직스 TGL장학금 선발 안내 포스터로 자격·우대·금액·서류·모집기간이 담긴 읽는 글이며 학생이 채우는 서식은 없습니다."
+     "why": "지원자격·우대 사항·지원 내용·접수 방법·제출 서류·모집기간을 담은 장학생 선발 안내 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-dmodeviewduid53867tpage1/1-Attachment_TGL_장학금__추천서_양식.pdf",
+     "name": "Attachment「TGL_장학금」_추천서_양식.docx",
+     "bytes": 166596,
+     "verdict": "ok",
+     "why": "원본 A1 추천서 양식의 안내문·지원자 정보·추천인 정보·개인정보 동의·추천 사유·서명 칸이 두 쪽에 빠짐없이 읽을 수 있게 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-skor478128231artclviewdo": {
+   "name": "[메디컬] 2026-2학기 동계방학 일반(교내,교외) 국가근로장학생 추가모집",
+   "hash": "5e15e4e2c3f27c24",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "03e11a96b34f3a73",
+   "summary": "카드 내용은 원문과 대체로 일치해 유지했고, 선발 완료 후에도 변동될 수 있다는 유의사항을 추가했으며 가족관계 근로불가 문구를 원문에 맞게 다듬었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로지의 대표자 또는 담당자와 가족관계(배우자, 직계혈족, 4촌 이내 혈족)이면 근로할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "선발 심사 당시의 학자금 지원구간과 학적상태(휴학 등)가 반영될 예정입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "각 기관의 수요와 여건 또는 학생의 상황(실습, 휴학 등)에 따라 선발 완료 후에도 변동될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "근로지의 대표자 또는 담당자와 가족관계(배우자, 직계혈족, 4촌 이내 혈족)이면 해당 근로지에서 근로할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발 심사 당시의 학자금 지원구간과 학적상태(휴학 등)가 반영됩니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-128ul8-1.pdf",
+     "attach": null,
+     "hash": "b2b58b87d77ee447",
+     "role": "content",
+     "formStart": "",
+     "why": "근로기관별 근로지명·모집인원·소재지를 정리한 추가모집 현황표로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0syq2ya": {
+   "name": "[교외] 위드다문화 장학생 선발 안내(1/15마감, 등록금 최대 150만원)",
+   "hash": "722f783ded31725b",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "3e0b1523787840eb",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "form-vse86e-1.hwp",
+     "attach": "위드다문화 장학사업 지원 신청서.hwp",
+     "hash": "637c931a906266b4",
+     "role": "form",
+     "formStart": "",
+     "why": "인적사항·자기소개서·봉사활동 계획서를 학생이 직접 작성하는 신청서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-vse86e-1.jpg",
+     "attach": null,
+     "hash": "f9f51b335e83ae72",
+     "role": "content",
+     "formStart": "",
+     "why": "선발기준·접수기간·장학금액·접수처를 안내하는 공고 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0syq2ya/1-위드다문화_장학사업_지원_신청서.pdf",
+     "name": "위드다문화 장학사업 지원 신청서.hwp",
+     "bytes": 87489,
+     "verdict": "ok",
+     "why": "원본 [A1] 신청서의 인적사항·자기소개서·봉사활동 계획서가 1~3쪽에 그대로 읽히며, 4쪽은 빈 쪽일 뿐 빠진 내용은 없습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0syq2ya/2-위드다문화_장학사업_개인정보_수집이용제공_동의서.pdf",
+     "name": "위드다문화 장학사업 개인정보 수집이용제공 동의서.pdf",
+     "bytes": 155216,
+     "verdict": "ok",
+     "why": "원문에 같은 첨부는 없지만 사단법인 위드다문화 장학사업의 개인정보 수집·이용·제공 동의서로 1쪽 전체가 깨짐 없이 읽힙니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-04qvohi": {
+   "name": "[교외] 더라이트핸즈 핸쏘꿈 장학생 선발 안내(2/5 마감, 등록금 최대 500만원 및 학업보조금 월 50만",
+   "hash": "831cd57acdcda800",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "8abbc113eb58928c",
+   "summary": "근거가 없는 '에세이(2가지 주제)'를 '에세이'로 고치고 지원서를 서류에 더했으며, 순수 학비만 지원·학업보조금 전환·면접 불참 시 선발 취소·우편 분실 책임 없음 등 빠진 유의사항과 추천서 파일명·블로그 다운로드 안내를 나눠 채웠습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "교수 추천서는 추천 교수가 직접 접수 이메일로 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "교수 추천서 메일/파일명: [추천서]학교명_학생이름"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "지원 서류는 더 라이트 핸즈 공식 홈페이지에서 다운로드"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "홈페이지 접속이 어려우면 더 라이트 핸즈 공식 블로그에서도 지원 서류를 다운로드"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "교수 추천서는 추천 교수가 직접 접수 이메일로 제출(메일/파일명: [추천서]학교명_학생이름)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "지원 서류는 더 라이트 핸즈 공식 홈페이지 또는 공식 블로그에서 다운로드"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "지원서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "에세이"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "에세이(2가지 주제)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "등록금은 기타 경비를 제외한 순수 학비만 지원됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "등록금 지원이 우선이나, 타 장학금으로 등록금을 이미 충당하고 있다면 학업보조금을 받을 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "개인 사정으로 면접·수여식에 참석하지 못하면 장학생 선발이 취소됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "우편 접수 시 서류 누락이나 분실은 책임지지 않습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-1ey5vz-1.jpg",
+     "attach": null,
+     "hash": "58c06fa6540ada65",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·지원 내역·접수 기간·신청 방법을 담은 모집 포스터입니다."
+    },
+    {
+     "file": "elig-1ey5vz-2.jpg",
+     "attach": null,
+     "hash": "b0cef8a6af0fc86f",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·제출 서류·접수 방법·지급 관련 내용을 안내하는 Q&A 문서입니다."
     }
    ],
    "pdfs": [],
    "problems": []
   }
  },
- "updatedAt": "2026-12-16"
+ "updatedAt": "2026-12-17"
 }

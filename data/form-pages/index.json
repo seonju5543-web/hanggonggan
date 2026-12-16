@@ -775,15 +775,11 @@
   ],
   "auto-amepagescholarshipnotice-12uv24o": [
    {
-    "file": "auto-amepagescholarshipnotice-12uv24o/1-form-1h43ru-1_p2-8.pdf",
-    "name": "공고문 안 신청서 서식 (2~5, 8쪽)",
-    "pages": 5,
-    "bytes": 990648,
     "src": "form-1h43ru-1.hwp",
     "srcBytes": 1187840,
-    "srcPages": "2~5, 8",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-16"
+    "none": true,
+    "at": "2026-12-17",
+    "verdict": "wrong"
    }
   ],
   "auto-dmodeviewduid53867tpage1": [

@@ -7776,7 +7776,275 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "act-0qv3xzt": {
+   "name": "[현장실습지원센터] '인천공항운영서비스' 2026학년도 동계방학 현장실습생 모집 (~12. 18 .(금) 1",
+   "hash": "6ca844a0f8f2c411",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "9a8f0f6a78647357",
+   "summary": "활동 내용 줄에서 '직무기술서 참조' 안내 문구를 떼고, 문의 이메일 줄을 원문에 맞게 정리했으며 각 줄에 원문 근거를 달았습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 비상계획(예비군) 업무 관리"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 이메일 psy2614@inha.ac.kr"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 비상계획(예비군) 업무 관리 (자세한 사항은 현장실습 온라인 시스템 내 직무기술서 참조)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "문의: 담당자 박소연 psy2614@inha.ac.kr"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-00sz823": {
+   "name": "[현장실습운영팀] 2027년 상반기 대한무역투자진흥공사(KOTRA) 해외 현장실습 대학 추천 후보생 모집 안",
+   "hash": "5a3edb7c78e7dc03",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "779edd62100dd195",
+   "summary": "원문에 없는 '교내' 표현을 '선발기간'으로 고쳤고, KOTRA 선발 절차 두 가지, 자기소개서 문항, 카카오톡 채널 문의를 notes 에 보탰습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 선발기간 2026. 12. 21.(월)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 2026년 12월 말~2027년 1월 초 참가 학생 선발 및 결과 안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: KOTRA 선발 절차(추천 인원이 무역관 수용 인원 이하인 경우) 1차 인성검사 → 2차 무역관별 화상 면접 → 최종 선정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: KOTRA 선발 절차(추천 인원이 무역관 수용 인원 초과인 경우) 1차 서류심사 → 2차 인성검사 → 3차 무역관별 화상 면접 → 최종 선정(서류심사 50 : 면접 50)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "규격: 자기소개서 문항은 현장실습학기제도 지원 동기, 향후 계획 등"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 현장실습운영팀 카카오톡 채널"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 교내 선발 2026. 12. 21.(월)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 2026년 12월 말~2027년 1월 초 KOTRA 참가 학생 선발 및 결과 안내"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-9281fca4ca35f8d5",
+     "attach": "붙임1. 2027년 KOTRA 해외무역관 현장실습제도 추진 계획.pdf",
+     "hash": "9281fca4ca35f8d5",
+     "role": "content",
+     "formStart": "",
+     "why": "KOTRA 해외무역관 현장실습제도 추진 계획(사업 개요·선발 절차·지원 사항·일정·평가 기준)을 담은 읽는 문서입니다."
+    },
+    {
+     "file": "text-14d421e492f3f953",
+     "attach": "붙임2. 2027년 KOTRA 표준 현장실습학기제 운영 계획 및 직무기술서.pdf",
+     "hash": "14d421e492f3f953",
+     "role": "content",
+     "formStart": "",
+     "why": "무역관별 운영계획서와 직무기술서로, 학생이 읽고 지원 무역관을 정하는 안내 자료이며 채워 내는 서식이 없습니다."
+    },
+    {
+     "file": "text-7651cfa5a28f61c0",
+     "attach": null,
+     "hash": "7651cfa5a28f61c0",
+     "role": "content",
+     "formStart": "",
+     "why": "실습기간과 실습장소를 알리는 모집 포스터입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0t2g22b": {
+   "name": "[교육부] AI 온이음 DREAM 챌린지 AI 경진대회",
+   "hash": "8c510ac2ccc085a7",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "8b0a1229e33a2236",
+   "summary": "참가 제한 칸에서 「다른 학교 학생」(팀 구성 규칙)을 빼 참가 형태로 옮기고 뒷말을 뗐으며, 상금·특별상 유의사항을 한 줄 한 사실로 나누고 지도 교사 대신 학부모 동행 규정과 온라인 발표 안내를 따로 채웠습니다.",
+   "changes": [
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "같은 학교의 AI 온이음 미참여 학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "같은 학교의 AI 온이음 미참여 학생(팀원으로 참여 불가)"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "다른 학교 학생(같은 팀으로 구성 불가)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "주제: 분야 제한 없이 주제를 자유롭게 정할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "규격: Track A(AI 에이전트)는 BAZE 스튜디오로 제작해 에이전트 공유 링크로 제출합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "규격: Track B(AI 웹앱)는 BAZE 바이브코딩으로 제작해 웹앱 게시 링크로 제출합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "참가 형태: 팀원은 모두 같은 학교 학생이어야 하며, 다른 학교 학생과는 팀을 구성할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 본선은 팀별 발표·시연 10분, 질의응답 5분으로 진행합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 현장 참석이 어려운 팀은 온라인으로 발표할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 지도 교사가 동행하기 어려우면 팀원 중 한 명의 학부모가 대신 동행해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 상금은 팀당 금액입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 특별상은 상장 없이 상금을 수여합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "주제: 분야 제한 없이 자유 — 내 주변과 사회의 문제를 AI로 해결"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "규격: Track A(AI 에이전트) — BAZE 스튜디오로 제작, 에이전트 공유 링크로 제출"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "규격: Track B(AI 웹앱) — BAZE 바이브코딩으로 제작, 웹앱 게시 링크로 제출"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "참가 형태: 팀원은 모두 같은 학교 학생이어야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 본선은 팀별 발표·시연 10분, 질의응답 5분이며, 현장 참석이 어려운 팀은 온라인으로 발표할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 상금은 팀당 금액이며, 특별상은 상장 없이 상금만 수여합니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0eyo89y": {
+   "name": "2026학년도 동계[제34기] 대학생 재능봉사 캠프 제출 양식 안내",
+   "hash": "2eed86067d7d6539",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "ccfa40dad47e4ed7",
+   "summary": "고친 것 없음 — 기존 두 줄에 원문 근거를 붙여 그대로 다시 냈고, 마감·자격 등은 원문에 없어 비워 두었습니다.",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1qx56op": {
+   "name": "대전청년미래센터 고립은둔청년 부모교육 프로그램 참가자 모집 공고 2026.12 . 16",
+   "hash": "72d6593c7a962eba",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "664de82bafb6916e",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-16"
+ "updatedAt": "2026-12-17"
 }
