@@ -3,6 +3,24 @@
  "updatedAt": "2026-12-16",
  "items": [
   {
+   "title": "2027-2028 브루나이 정부초청 장학생 선발 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945023/artclView.do",
+   "attachments": [
+    {
+     "name": "2027-2028 BDGS 선발홍보 포스터.jpg",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016144/download.do"
+    },
+    {
+     "name": "2027-2028 브루나이 정부초청 장학생 선발 안내.pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016145/download.do"
+    }
+   ],
+   "deadlineHint": "접수 기간: 2026. 12. 15.(화) ~ 2027. 2. 15.(월) 23:59 (브루나이 현지 시간 기준) - 결과 발표: 2027. 6",
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-16"
+  },
+  {
    "title": "2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/945008/artclView.do",
    "attachments": [
@@ -625,52 +643,6 @@
    "school": "연세대학교",
    "campus": "",
    "foundAt": "2026-10-23"
-  },
-  {
-   "title": "희망사다리1유형 장학생 대상 기업탐방(효성전기) 프로그램 참가 신청",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944391/artclView.do",
-   "attachments": [
-    {
-     "name": "개인정보 수집·이용 및 제3자 제공 동의서.pdf",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015137/download.do"
-    },
-    {
-     "name": "붙임1. [한국장학재단]중소기업 취업연계 장학생 기업탐방 모집 안내(효성전기(주)) (1).pdf",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015138/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "연세대학교",
-   "campus": "",
-   "foundAt": "2026-10-16"
-  },
-  {
-   "title": "2026학년도 하반기 재단법인 인석장학회 장학생 선발 안내",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944388/artclView.do",
-   "attachments": [
-    {
-     "name": "인석장학회 장학신청.pdf",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015129/download.do"
-    }
-   ],
-   "deadlineHint": "제출 기한 : 2026. 11. 18（수）오전 10시부터 2026. 11. 26.（목） 오후 4시까지 인석장학회 홈페이지 온라인 접수 2）장학금",
-   "school": "연세대학교",
-   "campus": "",
-   "foundAt": "2026-10-16"
-  },
-  {
-   "title": "2026 한국고등교육재단 인재림 장학생 제7기 선발 안내",
-   "url": "https://www.yonsei.ac.kr/bbs/sc/58/944387/artclView.do",
-   "attachments": [
-    {
-     "name": "[한국고등교육재단] 인재림 제7기 장학생 선발 모집 요강.docx",
-     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1015128/download.do"
-    }
-   ],
-   "deadlineHint": "모집기간: 2026.10.8.(목)~2026.10.29.(목) 15:00 까지 3. 지원방법: 한국고등교육재단 지원 홈페이지( 클릭) 회원가입",
-   "school": "연세대학교",
-   "campus": "",
-   "foundAt": "2026-10-16"
   }
  ]
 }
