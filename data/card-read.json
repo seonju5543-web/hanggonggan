@@ -6756,8 +6756,54 @@
     "date": "2027-01-04",
     "quote": "신청기간:2026.12.15(화)-2027.01.04(월)"
    },
+   "asks": [
+    {
+     "line": "ELP+ 교육과정 만족도 조사를 진행한 학생",
+     "q": "ELP+ 교육과정 만족도 조사에 참여했나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "ELP+교육과정 만족도 조사 진행한자",
+     "src": 0
+    },
+    {
+     "line": "학년별 선발 기준([붙임1] 및 공지사항 참고)을 충족한 학생",
+     "q": "내 학년의 ELP+ 선발 기준(이수학점·ELP+ 과목 평점평균·ELP+ 비교과 프로그램 점수)을 모두 충족하나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "상기의선발기준을모두충족한대상자중아래와같이 두부문으로선발함",
+     "src": 1
+    }
+   ],
+   "aiDoc": null,
    "hash": "c991725bd158b8e8",
-   "readAt": "2026-12-17"
+   "readAt": "2026-12-17",
+   "reviewedAt": "2026-12-17"
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k": {
    "title": "2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
