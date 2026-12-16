@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T15:30:11.255Z",
+ "updatedAt": "2026-12-16T03:53:29.408Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -25,10 +25,6 @@
   "https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767024": {
    "v": "gone",
    "at": "2026-12-15"
-  },
-  "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368457&article.offset=0&articleLimit=10&no=342": {
-   "v": "other",
-   "at": "2026-12-11"
   },
   "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160764&noCat=501": {
    "v": "gone",
@@ -59,10 +55,6 @@
    "at": "2026-12-15"
   },
   "https://www.sunkwang.org/user/board/view.php?sq=358&board_code=notice": {
-   "v": "other",
-   "at": "2026-12-15"
-  },
-  "https://www3.chosun.ac.kr/bbs/chosun/117/282800/artclView.do": {
    "v": "other",
    "at": "2026-12-15"
   }
