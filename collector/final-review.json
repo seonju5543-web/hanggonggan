@@ -4689,11 +4689,11 @@
   },
   "auto-sknou51825439artclviewdo": {
    "name": "[장학] [산학협력단] 2026. 2학기 국가근로장학생 선발 안내",
-   "hash": "9eead44000237047",
+   "hash": "e22cdc5f5c8dcc41",
    "at": "2026-12-16",
    "readAt": "2026-12-16",
    "cardHash": "2f9eb1c0418344c7",
-   "summary": "사실관계 오류는 없었고, 여러 원문 문장을 한 줄에 묶었던 선발 절차·면접 유의사항을 두 줄로 나누어 각 줄이 원문 한 덩어리에 근거하도록 정리했습니다.",
+   "summary": "고친 것 없음",
    "changes": [
     {
      "field": "notes",
@@ -4721,10 +4721,19 @@
      "hash": "fb063c03dad2ffc1",
      "role": "form",
      "formStart": "",
-     "why": "학생이 서약하고 인적사항·자기소개 및 지원 사유를 채워 내는 국가 근로장학생 지원서 서식만 들어 있습니다."
+     "why": "학생이 서약하고 인적사항·자기소개를 채워 내는 국가 근로장학생 지원서 서식만 들어 있습니다."
     }
    ],
-   "pdfs": [],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-sknou51825439artclviewdo/1-_붙임1_지원서.pdf",
+     "name": "(붙임1) 지원서.hwp",
+     "bytes": 97963,
+     "verdict": "ok",
+     "why": "1쪽에 지원서의 서약 문구·지원양식 표·우선선발 안내·자기소개란이 원본대로 읽을 수 있게 들어 있고, 2쪽은 원본의 빈 작성 공간입니다."
+    }
+   ],
    "problems": []
   },
   "auto-amepagescholarshipnotice-1rhtwwb": {
