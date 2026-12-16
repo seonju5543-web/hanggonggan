@@ -30314,7 +30314,35 @@
    "noForm": "자동 등록(검수 전) 2026-12-16 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-16",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    },
+    {
+     "name": "본문이미지-1920x300.png",
+     "url": "https://www.seoultech.ac.kr/site/ko/2021/res/img/sub_title3444.png",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-1536x1024.png",
+     "url": "https://www.seoultech.ac.kr/storage/domi/ckfinder/images/DBCF9F2A1D074B37ADB515AC80365C8E.png",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-509x348.png",
+     "url": "https://www.seoultech.ac.kr/site/ko/res/img/wa_logo.png",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=57138&bidx=898728&qidx=57138&cate=0&allboard=true&nowpage=1",
    "sourceKind": "auto",
    "applyEmail": "housing@seoultech.ac.kr",
@@ -30555,7 +30583,12 @@
    "noForm": "자동 등록(검수 전) 2026-12-16 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-16",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "함경북도장학회 장학생모집공고.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552077_1.pdf?sg=%ED%95%A8%EA%B2%BD%EB%B6%81%EB%8F%84%EC%9E%A5%ED%95%99%ED%9A%8C%20%EC%9E%A5%ED%95%99%EC%83%9D%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf"
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552077?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto",
    "openDate": "2027-01-18",
@@ -30618,6 +30651,16 @@
     {
      "name": "2027_핸쏘꿈 8기_Q&A.jpg",
      "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=2027_%25ED%2595%25B8%25EC%258F%2598%25EA%25BF%2588%208%25EA%25B8%25B0_Q%26A.jpg&filepath=/files/article/JANGHAKNOTICE/26767263/&filerealname=D500B94EC4FF42E48D2A5B03A3F5A290.jpg"
+    },
+    {
+     "name": "본문이미지-3505x4971.jpg",
+     "url": "https://www.sogang.ac.kr/dataview/board/141/f03b9287-768d-4e0a-8115-6153283f1d73.jpg",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-1701x6201.jpg",
+     "url": "https://www.sogang.ac.kr/dataview/board/141/867594ab-677b-497a-b591-9d3f8877bef6.jpg",
+     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552075?bbsConfigFk=141&namepage=ScholarshipNotice",
@@ -30673,7 +30716,16 @@
    "noForm": "자동 등록(검수 전) 2026-12-16 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-16",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2027년 봉앤설 선순환장학금 선발 공고문.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552074_1.pdf?sg=1.%202027%EB%85%84%20%EB%B4%89%EC%95%A4%EC%84%A4%20%EC%84%A0%EC%88%9C%ED%99%98%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0%EB%AC%B8.pdf"
+    },
+    {
+     "name": "2027년 봉앤설 선순환장학금 엘리멘탈 트랙 신규 지원서.docx",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552074_2.docx?sg=2.%202027%EB%85%84%20%EB%B4%89%EC%95%A4%EC%84%A4%20%EC%84%A0%EC%88%9C%ED%99%98%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%97%98%EB%A6%AC%EB%A9%98%ED%83%88%20%ED%8A%B8%EB%9E%99%20%EC%8B%A0%EA%B7%9C%20%EC%A7%80%EC%9B%90%EC%84%9C.docx"
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552074?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto",
    "nameFrom": "공고 원문(잘린 제목 보완)",
@@ -30741,7 +30793,16 @@
    "noForm": "자동 등록(검수 전) 2026-12-16 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-16",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "첨부1)2027년 용운장학재단 장학생 추천요청(3학년 학부).hwp",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552073_1.hwp?sg=%EC%B2%A8%EB%B6%801)2027%EB%85%84%20%EC%9A%A9%EC%9A%B4%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%B6%94%EC%B2%9C%EC%9A%94%EC%B2%AD(3%ED%95%99%EB%85%84%20%ED%95%99%EB%B6%80).hwp"
+    },
+    {
+     "name": "별첨) 서류제출 예시.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552073_2.pdf?sg=%EB%B3%84%EC%B2%A8)%20%EC%84%9C%EB%A5%98%EC%A0%9C%EC%B6%9C%20%EC%98%88%EC%8B%9C.pdf"
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552073?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto",
    "documentsFrom": "공고 원문",
@@ -30804,7 +30865,21 @@
    "noForm": "자동 등록(검수 전) 2026-12-16 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-16",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "위드다문화 장학사업 지원 신청서.hwp",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552071_1.hwp?sg=2.%20%EC%9C%84%EB%93%9C%EB%8B%A4%EB%AC%B8%ED%99%94%20%EC%9E%A5%ED%95%99%EC%82%AC%EC%97%85%20%EC%A7%80%EC%9B%90%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    },
+    {
+     "name": "위드다문화 장학사업 개인정보 수집이용제공 동의서.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552071_2.pdf?sg=3.%20%EC%9C%84%EB%93%9C%EB%8B%A4%EB%AC%B8%ED%99%94%20%EC%9E%A5%ED%95%99%EC%82%AC%EC%97%85%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%88%98%EC%A7%91%EC%9D%B4%EC%9A%A9%EC%A0%9C%EA%B3%B5%20%EB%8F%99%EC%9D%98%EC%84%9C.pdf"
+    },
+    {
+     "name": "본문이미지-2481x3508.jpg",
+     "url": "https://www.sogang.ac.kr/dataview/board/141/48e1a6db-fa88-4d0d-83e3-edc41bf26ee2.jpg",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552071?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto"
   },
@@ -30845,6 +30920,10 @@
     {
      "name": "Attachment 「TGL_장학금」_모집_포스터_(영문).pdf",
      "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35784&ano=53867"
+    },
+    {
+     "name": "Attachment「TGL_장학금」_추천서_양식.docx",
+     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35785&ano=53867"
     }
    ],
    "sourceUrl": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53867&tpage=1&searchKey=1&searchVal=&srCategoryId=",

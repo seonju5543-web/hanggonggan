@@ -1382,5 +1382,67 @@
   "att": "2026-12-15",
   "attSeen": 0,
   "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=898728&bnum=57138&cate=0&qidx=57138": {
+  "ok": "2026-12-16",
+  "at": "2026-12-16",
+  "tries": 0,
+  "name": "2026학년도 동계방학 생활관 근로장학생 선발 안내",
+  "att": "2026-12-16",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552075?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "tries": 1,
+  "at": "2026-12-16",
+  "minBody": 100,
+  "name": "[교외] 더라이트핸즈 핸쏘꿈 장학생 선발 안내(2/5 마감, 등록금 최대 500만원 및 학업보조금 월 50만",
+  "att": "2026-12-16",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552071?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "tries": 1,
+  "at": "2026-12-16",
+  "minBody": 100,
+  "name": "[교외] 위드다문화 장학생 선발 안내(1/15마감, 등록금 최대 150만원)",
+  "att": "2026-12-16",
+  "attSeen": 4,
+  "attGap": 0
+ },
+ "https://www.knou.ac.kr/bbs/knou/51/825439/artclView.do": {
+  "att": "2026-12-16",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.knou.ac.kr/bbs/knou/51/823901/artclView.do": {
+  "att": "2026-12-16",
+  "attSeen": 5,
+  "attGap": 0
+ },
+ "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275363/artclView.do": {
+  "att": "2026-12-16",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552077?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-16",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552074?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-16",
+  "attSeen": 4,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552073?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-16",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?boardmode=view&duid=53867&tpage=1": {
+  "att": "2026-12-16",
+  "attSeen": 6,
+  "attGap": 0
  }
 }
