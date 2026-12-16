@@ -656,6 +656,17 @@
    "source": "search",
    "by": "Claude 정기 세션 (2026-12-12 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2026-12-12"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2000438004"
+   },
+   "url": "https://www.namwon.go.kr/board/post/view.do?boardUid=ff8080818ea1b850018ea1e3e9ad0081&menuUid=ff8080818e3beff0018e4075e410006e&postUid=9be51b0f9b7ccfee019be981374d2d74",
+   "note": "남원시청 게시판 글(네이버 '춘향장학재단 남원의 별 특별장학생 선발공고' 검색 결과 주소) — 이 컴퓨터에선 연결이 안 돼 제목·회차 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-16 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-16"
   }
  ]
 }

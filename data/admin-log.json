@@ -1019,6 +1019,12 @@
    "by": "Claude 정기 세션",
    "action": "linkFix",
    "detail": "원문 주소 1건 — 넣음 운해장학금 → http://www.woonhaefoundation.org/kor/information/scholarship_notice.html?code=sub04_01&p=&subcode=&page=1&bbsData=bm89MTY4MDI=||&mode=view"
+  },
+  {
+   "at": "2026-12-16 13:25 KST",
+   "by": "Claude 정기 세션",
+   "action": "linkFix",
+   "detail": "원문 주소 2건 — 넣음 희망장학생 → https://www.sdream.or.kr/portal/information/boardView?boardId=BBS26000000000748658&bbsDivCd=BBSDC01 · 넣음 음악인재 장학생 → https://www.withu.or.kr/USR_main.asp??=News/Notice/view&bbs_no=660&bbs_option_cd="
   }
  ]
 }
