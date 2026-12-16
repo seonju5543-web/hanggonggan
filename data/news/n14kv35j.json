@@ -1,7 +1,18 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": [
+  {
+   "title": "[기술이전창업팀] 2027년도『실험실 특화형 창업선도대학』사업 예비혁신창업실험실 모집 ~ 12/20(수)",
+   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898783&qidx=4691&cate=10&allboard=false&nowpage=1",
+   "postedAt": "2026-12-16",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "src": "4da0b96f",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/d41a9472d0ea33b1.webp",
+   "desc": "산학협력단에서는 실험실 기술을 기반으로 한 예비 혁신창업실험실을 모집합니다."
+  },
   {
    "title": "2026년도 종합청렴도 평가 결과 공개",
    "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898775&qidx=4691&cate=10&allboard=false&nowpage=1",
@@ -416,16 +427,6 @@
    "foundAt": "2026-11-19",
    "thumb": "data/news/img/4f97ac2e22ba3c6a.webp",
    "desc": "크리스마스를 한 달 앞둔 지금, 학생상담센터와 또래상담사 3기가 함께 준비한 2026년 마음건강 증진 콘텐츠 「미리 메리 크리스마스」를 소개합니다! � 어느덧 한 해의 끝자락에 다다랐습니다."
-  },
-  {
-   "title": "학내 정보시스템 및 전체 인터넷 서비스 일시 중단 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897889&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-18",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-18",
-   "desc": "리눅스 커널 보안취약점 패치 및 메트로스위치 OS 업그레이드로 인하여 다음과 같이 학내 정보시스템의 서비스 및 인터넷 서비스가 중지됨을 알려드립니다. * 상기 작업 시간은 변동될 수 있음"
   }
  ]
 }

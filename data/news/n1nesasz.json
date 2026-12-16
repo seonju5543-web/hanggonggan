@@ -1,6 +1,6 @@
 {
  "school": "부경대학교",
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": [
   {
    "title": "2026년도 교육시설 이용자 만족도 조사 실시 안내",
@@ -74,7 +74,8 @@
    "school": "부경대학교",
    "campus": "",
    "src": "53a197d6",
-   "foundAt": "2026-12-16"
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/309788a34200ee5b.webp"
   },
   {
    "title": "[모집] 취업스펙업Ⅱ 데이터과정 프로그램 안내(ADsP · SQLD 자격증 대비 단기 집중 교육)",

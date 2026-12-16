@@ -1,7 +1,17 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": [
+  {
+   "title": "[시설] 2026년 12월 교내 승강기 정기 점검 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53877&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-16",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-17",
+   "desc": "교내 승강기 정기점검을 아래와 같이 실시하오니 참고하여 주시기 바랍니다."
+  },
   {
    "title": "[일반] 2027학년도 1학기 제1차 강사 초빙 공고",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53875&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -411,18 +421,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-04",
    "desc": "- 한국어능력 향상 장려금 지원 내용 1. 대상 : 학부 외국인 유학생 (※대학원생, 교환학생, 어학연수생 제외) 2. 상세 내용 지급 기준 한국어능력시험(TOPIK) 4급 이상 취득 또는 기존 보유한 4급 이상…"
-  },
-  {
-   "title": "[학생] 2026학년도 학생식당(함지마루) 이용 만족도 조사",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53794&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-04",
-   "kind": "생활",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-04",
-   "thumb": "data/news/img/724bacb7055e4569.webp",
-   "desc": "안녕하십니까 ? 광운대학교 학생처 학생복지팀입니다 . 우리 대학 복지관 학생식당 ( 함지마루 ) 은 광운 구성원의 건강하고 균형 잡힌 식생활을 지원하고 , 보다 만족스러운 식사 환경을 제공하기 위해 노력하고…"
   }
  ]
 }
