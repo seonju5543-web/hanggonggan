@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": {
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
@@ -71,6 +71,25 @@
    "b": {
     "role": "notice",
     "evidence": "리플렛 형태의 안내 자료로, 「사업소개」, 「지원대상」, 「활동기간 2026년 7월 ~ 2027년 2월」, 「신청 방법」, 「멘토 지원사항 활동시간당 장학금 지급」 같은 안내 항목이 중심이며 이름·학번 빈칸이나 서명란은 없음"
+   },
+   "role": "notice"
+  },
+  "auto-dmodeviewduid53867tpage1|Attachment 「TGL_장학금」_모집_포스터_(영문).pdf": {
+   "id": "auto-dmodeviewduid53867tpage1",
+   "name": "Attachment 「TGL_장학금」_모집_포스터_(영문).pdf",
+   "hash": "3549ec44272259b9",
+   "file": "form-l0epoc-3.pdf",
+   "tries": 0,
+   "done": true,
+   "usd": 0.0209,
+   "at": "2026-12-17",
+   "a": {
+    "role": "notice",
+    "evidence": "「Eligibility International undergraduates at Korean universities」, 「Application Period 2026. 12. 14. (Mon) ~ 12. 24. (Thur)」 — 지원자격·선발인원·제출서류·신청기간을 안내하는 포스터이며 기입란이나 서명란이 없음"
+   },
+   "b": {
+    "role": "notice",
+    "evidence": "포스터 형태의 안내문으로 「Eligibility International undergraduates at Korean universities」, 「Recipients 10 students」, 「Application Period 2026. 12. 14. (Mon) ~ 12. 24. (Thur)」 등 지원자격·선발인원·신청기간·제출서류 안내가 중심이며, 학생이 채우는 빈칸이나 서명란은 없음"
    },
    "role": "notice"
   }

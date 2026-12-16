@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -969,15 +969,125 @@
    ]
   },
   "auto-dmodeviewduid53867tpage1": {
-   "at": "2026-12-16",
+   "at": "2026-12-17",
    "docs": [
+    {
+     "file": "form-l0epoc-1.docx",
+     "attach": "Attachment「TGL_장학금」_추천서_양식.docx",
+     "hash": "e8d70fd5de1f509d",
+     "role": "content",
+     "formStart": "",
+     "why": "추천인이 직접 작성·서명하는 추천서 양식이라 학생이 채우는 서식이 아닙니다."
+    },
     {
      "file": "elig-l0epoc-1.pdf",
      "attach": null,
      "hash": "3608001c56b2bf98",
      "role": "content",
      "formStart": "",
-     "why": "태웅로직스 TGL장학금 선발 안내 포스터로 자격·금액·서류·모집기간이 담긴 읽는 글입니다."
+     "why": "지원자격·지원 내용·접수 방법·제출 서류·모집기간을 담은 장학생 선발 안내 포스터입니다."
+    }
+   ]
+  },
+  "auto-skor478128231artclviewdo": {
+   "at": "2026-12-17",
+   "docs": [
+    {
+     "file": "elig-128ul8-1.pdf",
+     "attach": null,
+     "hash": "b2b58b87d77ee447",
+     "role": "content",
+     "formStart": "",
+     "why": "근로기관별 근로지명·모집인원·소재지를 정리한 추가모집 안내 현황표로, 학생이 채우는 서식이 없습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-1rhtwwb": {
+   "at": "2026-12-17",
+   "docs": [
+    {
+     "file": "form-1yhfxu-1.docx",
+     "attach": "2027년 봉앤설 선순환장학금 엘리멘탈 트랙 신규 지원서.docx",
+     "hash": "7804291c3bf8b699",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 엘리멘탈 트랙 신청서·자기소개서와 개인정보 수집·이용·제공 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1yhfxu-1.pdf",
+     "attach": null,
+     "hash": "12043ffca60ebb53",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 대상·지원 내용·일정·제출서류·신청 방법을 담은 2027년 엘리멘탈 트랙 장학생 선발 공고문입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0syq2ya": {
+   "at": "2026-12-17",
+   "docs": [
+    {
+     "file": "form-vse86e-1.hwp",
+     "attach": "위드다문화 장학사업 지원 신청서.hwp",
+     "hash": "637c931a906266b4",
+     "role": "form",
+     "formStart": "",
+     "why": "인적사항·자기소개서·봉사활동 계획서를 학생이 직접 작성하는 신청서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-vse86e-1.jpg",
+     "attach": null,
+     "hash": "f9f51b335e83ae72",
+     "role": "content",
+     "formStart": "",
+     "why": "선발기준·접수기간·장학금액·접수처를 안내하는 공고 포스터입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-12uv24o": {
+   "at": "2026-12-17",
+   "docs": [
+    {
+     "file": "form-1h43ru-1.hwp",
+     "attach": "첨부1)2027년 용운장학재단 장학생 추천요청(3학년 학부).hwp",
+     "hash": "8dbd33db2d921141",
+     "role": "mixed",
+     "formStart": "[별지1]",
+     "why": "재단의 장학생 추천 요청 공고문 뒤에 학생이 작성하는 신청서·동의서·개인정보 동의서·자기소개서 서식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-1a4dsjg": {
+   "at": "2026-12-17",
+   "docs": [
+    {
+     "file": "elig-cztlvb-1.pdf",
+     "attach": null,
+     "hash": "7d33fbaa968d03db",
+     "role": "mixed",
+     "formStart": "장학금 신청서",
+     "why": "앞부분은 재단의 장학생 모집 공고문이고, 뒤에 학생이 작성하는 장학금 신청서·자기소개서·개인정보 수집 동의서 서식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-04qvohi": {
+   "at": "2026-12-17",
+   "docs": [
+    {
+     "file": "elig-1ey5vz-1.jpg",
+     "attach": null,
+     "hash": "58c06fa6540ada65",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·지원 내역·접수 기간·신청 방법을 담은 모집 포스터입니다."
+    },
+    {
+     "file": "elig-1ey5vz-2.jpg",
+     "attach": null,
+     "hash": "b0cef8a6af0fc86f",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·제출 서류·접수 방법·지급 관련 내용을 안내하는 Q&A 문서입니다."
     }
    ]
   }
