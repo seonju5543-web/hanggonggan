@@ -943,7 +943,7 @@
    ]
   },
   "auto-leno278833srcategoryid22": {
-   "at": "2026-12-15",
+   "at": "2026-12-17",
    "docs": [
     {
      "file": "elig-4sqlq2-1.pdf",
@@ -951,7 +951,15 @@
      "hash": "a7ecff960e5d7b6b",
      "role": "content",
      "formStart": "",
-     "why": "2026학년도 ELP+ 장학금의 학년별 선발 기준과 지급액을 담은 안내 문서입니다."
+     "why": "학년별 이수학점·평점평균·비교과 점수 등 선발 기준과 동점자 처리 기준을 안내하는 읽는 문서입니다."
+    },
+    {
+     "file": "elig-4sqlq2-2.jpg",
+     "attach": null,
+     "hash": "25a15b6c7bc91779",
+     "role": "content",
+     "formStart": "",
+     "why": "신청기간·신청방법·장학금액·신청대상을 정리한 안내 포스터입니다."
     }
    ]
   },

@@ -1,18 +1,5 @@
 {
  "items": {
-  "act-1eedsey": {
-   "at": "2026-11-28",
-   "docs": [
-    {
-     "file": "text-8003be0d859a80b4",
-     "attach": null,
-     "hash": "8003be0d859a80b4",
-     "role": "content",
-     "formStart": "",
-     "why": "연구 내용·참여 대상·기간·보상·참여 방법을 안내하는 모집 포스터 그림입니다."
-    }
-   ]
-  },
   "act-0smro3b": {
    "at": "2026-11-29",
    "docs": [
@@ -1789,6 +1776,19 @@
      "role": "content",
      "formStart": "",
      "why": "실습기간과 실습장소를 알리는 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-1rv7px8": {
+   "at": "2026-12-17",
+   "docs": [
+    {
+     "file": "text-f59171fb550cb728",
+     "attach": null,
+     "hash": "f59171fb550cb728",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 개요와 세부 일정을 담은 포스터 그림으로, 학생이 채워 내는 서식이 없습니다."
     }
    ]
   }
