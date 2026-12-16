@@ -6891,7 +6891,550 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "act-1iznu07": {
+   "name": "[외부] [한국개발연구원] '대한민국2045, 새로운 시대를 향한 대화' 세미나 청년 참석자 모집",
+   "hash": "9a49099d949eec65",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "c1eec1c4e826f2b6",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-2cb797c890ebbf27",
+     "attach": null,
+     "hash": "2cb797c890ebbf27",
+     "role": "content",
+     "formStart": "",
+     "why": "세미나 일시·장소와 세션별 프로그램을 안내하는 포스터로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-09ubhpx": {
+   "name": "2027 서귀포시 겨울방학 청소년-대학생 멘토링 프로그램 멘토 모집",
+   "hash": "49328205a18ca169",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "283276933532b0b7",
+   "summary": "카드는 대체로 원문과 일치하여 그대로 두고, 빠져 있던 활동 내용(멘토가 학습 장소를 방문해 수업지도)을 notes 에 추가했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 멘토가 학습 장소를 방문해 수업지도"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-83442d86bb64adaf",
+     "attach": "멘토 모집 공고문.hwpx",
+     "hash": "83442d86bb64adaf",
+     "role": "mixed",
+     "formStart": "2027 서귀포시 겨울방학",
+     "why": "서귀포시 멘토 모집 공고문 뒤에 학생이 작성하는 멘토 지원 신청서·자기소개서 서식(및 지도교수 추천서 서식)이 함께 들어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0brmsiv": {
+   "name": "2026년 독서나눔 프로그램 '개신 글담' 참여자 모집 안내",
+   "hash": "2a3e80bb879efb08",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "1020aa0ab2736e0a",
+   "summary": "내용상 틀린 것은 없었고, 인기 엽서 시상 줄의 근거 문구를 한 덩어리로 맞추기 위해 선정 편수(100편)는 선발 규모 줄에 두고 혜택 줄은 선물(3만 원 상당) 증정만 남겼습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "인기 엽서로 선정된 분께 선물(3만 원 상당) 증정"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "'좋아요'를 많이 받은 인기 엽서 100편 선정, 선정된 분께 선물(3만 원 상당) 증정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "선발 규모: '좋아요'를 많이 받은 인기 엽서 100편 선정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발 규모: 인기 엽서 100편 선정"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-5efc0abeabfea02f",
+     "attach": null,
+     "hash": "5efc0abeabfea02f",
+     "role": "content",
+     "formStart": "",
+     "why": "프로그램 참여 기간·대상·방법·시상을 안내하는 홍보 포스터 그림으로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1c8ut03": {
+   "name": "[교외][멘토] 2027학년도 한국수력원자력-(사)더나은세상 아인슈타인클랙스 18기 대학생 멘토 선발 안내(",
+   "hash": "c0384d8838e8173e",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "6d2b226c680c71c5",
+   "summary": "우대 칸에 있던 개인 과외 불인정 안내를 유의사항으로 옮기고 배점 줄을 원문대로 고쳤으며, 봉사활동 100시간 우대 기준·선발 절차·일정 변경 안내를 보충하고 휴학생 예외 줄을 사람 조건 꼴로 다듬었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "현재(모집 시점) 휴학 중인 경우 2027년 1학기에 반드시 복학(재학) 예정인 학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "현재(모집 시점) 휴학 중이더라도 2027년 1학기에 반드시 복학(재학) 예정인 학생은 지원 가능"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "봉사활동 100시간 이상인 학생"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "우대사항 배점 최대 5점"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "remove",
+     "text": "개인 과외, 영리 목적의 교육 활동 등은 청소년 관련 봉사 및 멘토링 활동 경험으로 인정되지 않음"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "remove",
+     "text": "우대 항목별 1점, 최대 5점"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 선발 절차는 온라인 접수 → 서류 발표 → 면접 심사 → 합격 발표 → 사전교육 → 멘토링활동 → 해단식"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 전형 일정은 상황에 따라 변경될 수 있음"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합격자 발표 및 추후 일정은 더나은세상 홈페이지 참조"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 2027년 1월 31일(일) 사전입소 ~ 2027년 2월 24일(수) 퇴소"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 개인 과외, 영리 목적의 교육 활동 등은 청소년 관련 봉사 및 멘토링 활동 경험으로 인정되지 않음"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 전형 일정은 상황에 따라 변경될 수 있으며, 합격자 발표 및 추후 일정은 더나은세상 홈페이지 참조"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 멘토링 및 합숙 2027.1.31.(일) 사전입소 ~ 2.24.(수) 퇴소"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-ad0349530e7a7eed",
+     "attach": "아클18기모집공고문.pdf",
+     "hash": "ad0349530e7a7eed",
+     "role": "content",
+     "formStart": "",
+     "why": "아인슈타인클래스 18기 대학생 멘토 모집공고문으로 자격·혜택·일정·제출서류를 담은 읽는 글이며 학생이 채울 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0g8qpvt": {
+   "name": "[서울대학교 법학전문대학원 공익법률센터] '2027 공익·인권 모의재판 경연대회' 개최 안내",
+   "hash": "7124086c64b03434",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "954f642169fb1ac8",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1l8j059": {
+   "name": "그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
+   "hash": "f88afe126f7bbae1",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "91a18630efb27372",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0islwy2": {
+   "name": "2027 청소년 활동 기획단 유닛YOUNIT 1기모집",
+   "hash": "8b4eca88797bf31e",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "adde5ceb5e043c01",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-72493e88b0e23c33",
+     "attach": null,
+     "hash": "72493e88b0e23c33",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·기간·주요 활동·활동 혜택·신청 방법이 적힌 모집 포스터입니다."
+    },
+    {
+     "file": "text-T-112e3a8a0ec4b9a4",
+     "attach": null,
+     "hash": "T-112e3a8a0ec4b9a4",
+     "role": "other",
+     "formStart": "",
+     "why": "강원대학교 공모안내 게시판 목록 화면으로 이 공고의 내용이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1ouowj6": {
+   "name": "[외부] [서울특별시] 2027년 서울청년정책네트워크 참여자 모집",
+   "hash": "c09e6d461f84be82",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "7c2587e211a97cbd",
+   "summary": "제출서류를 '서울 거주 또는 생활 증빙 중 하나 필수'로 바로잡았고, 신청기간·참여자 선발 일정과 사전교육 유튜브 게시 안내를 notes 에 추가했습니다.",
+   "changes": [
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "증빙서류(필수): 서울 거주 또는 생활 요건 증빙 서류"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "거주 증빙: 주민등록표 초본(성명, 생년월일, 현주소만 기재)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "생활 증빙: 재학(휴학)증명서, 재직증명서, 사업자등록증 등"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "서울 거주 증빙(필수): 주민등록표 초본(성명, 생년월일, 현주소만 기재)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "서울 생활 증빙(필수): 재학(휴학)증명서, 재직증명서, 사업자등록증 등"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 신청기간 ’26.12.14.(월) 10:00 ~ ’27.1.15.(금) 17:00"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 참여자 선발 ’27.1.18.~1.20."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 사전교육은 서울청년정책네트워크 유튜브에 게시"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-228868939397d1e5",
+     "attach": "Attachment 4. 2027년 서울청년정책네트워크 모집 공고문.hwpx",
+     "hash": "228868939397d1e5",
+     "role": "mixed",
+     "formStart": "붙임 1-2",
+     "why": "모집 공고문 본문과 함께 가족돌봄청년 우선선정 신청서(서식2)·위원회 추천 이력서 등 학생이 작성하는 서식이 한 파일에 들어 있습니다."
+    },
+    {
+     "file": "text-8e2ce2ce288fb07e",
+     "attach": null,
+     "hash": "8e2ce2ce288fb07e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 기간·대상·활동·혜택을 안내하는 홍보 포스터입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-190n4z7": {
+   "name": "[학생인재개발팀/대학일자리플러스센터] 2026 겨울방학 직무 실전 프로젝트 아카데미(이공계열)",
+   "hash": "6ae3396734df24bd",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "263ef81f9338df38",
+   "summary": "마감일이 원문에 없어 비워 두었고, 포스터에 있는 회차별 날짜·job.skku.edu 접수처·포스터의 문의 번호(02-760-1089)를 보탰으며, 두 사실이 한 줄에 섞인 일정·유의사항 줄을 나눴습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "학생인재개발팀 홈페이지(job.skku.edu)에서 교육 게시글을 확인한 뒤 신청"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 1~3회차는 각 날짜 19:00~21:00에 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 4회차 컨설팅은 해당 기간 내에 개별 일정 조율"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 반도체 설비·장비기술 2회차 12월 28일(월)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 반도체 설비·장비기술 3회차 12월 30일(수)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 반도체 평가·품질 1회차 12월 29일(화)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 반도체 평가·품질 2회차 1월 4일(월)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 반도체 공정기술·양산기술 2회차 1월 8일(금)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 반도체 공정기술·양산기술 3회차 1월 12일(화)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 신청 전 희망 직무의 전체 일정을 확인해야 함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 1회차는 지정 장소에서 대면으로 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 신청 후 참여가 어려우면 다른 학생에게 기회가 돌아가도록 반드시 사전에 신청을 취소"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 교육문의 학생인재개발팀 02-760-1089(포스터 기재)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 1~3회차는 각 날짜 19:00~21:00에 진행하며, 4회차 컨설팅은 해당 기간 내에 개별 일정 조율"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 신청 전 희망 직무의 전체 일정을 확인해야 하며, 1회차는 지정 장소에서 대면으로 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 신청 후 참여가 어려우면 반드시 사전에 신청을 취소"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-80095fe47edf5ecf",
+     "attach": "성균관대_직무 실전 프로젝트 아카데미(반도체-설비·장비)_홍보포스터.png",
+     "hash": "80095fe47edf5ecf",
+     "role": "content",
+     "formStart": "",
+     "why": "반도체 설비·장비기술 직무의 회차별 일정·장소·모집대상을 안내하는 홍보 포스터로 학생이 채우는 서식이 없습니다."
+    },
+    {
+     "file": "text-675c43e8347f9ea8",
+     "attach": "성균관대_직무 실전 프로젝트 아카데미(반도체-평가·품질)_홍보포스터.png",
+     "hash": "675c43e8347f9ea8",
+     "role": "content",
+     "formStart": "",
+     "why": "반도체 평가·품질 직무의 회차별 일정·장소·모집대상을 안내하는 홍보 포스터로 학생이 채우는 서식이 없습니다."
+    },
+    {
+     "file": "text-6c66f0951c65b0fd",
+     "attach": "성균관대_직무 실전 프로젝트 아카데미(반도체-공정·양산)_홍보포스터.png",
+     "hash": "6c66f0951c65b0fd",
+     "role": "content",
+     "formStart": "",
+     "why": "반도체 공정기술·양산기술 직무의 회차별 일정·장소·모집대상을 안내하는 홍보 포스터로 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1bgpvcz": {
+   "name": "2026학년도 2학기 학생 자기설계 연수 최종 합격팀 안내",
+   "hash": "65102c05bc15b506",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "3320f76fcdf82932",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-235f4046207a0dfc",
+     "attach": "2026학년도 2학기 학생 자기설계 연수 최종선발팀(안내용).pdf",
+     "hash": "235f4046207a0dfc",
+     "role": "other",
+     "formStart": "",
+     "why": "최종 선발팀의 팀명·연수주제·기간·국가·인원을 나열한 선발 결과 목록으로, 모집 요강이나 학생이 채우는 서식이 아닙니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1phz3nw": {
+   "name": "[서울디지털대학교] AI·D 실무 프로젝트 멘토링",
+   "hash": "b850cb70ea1274b4",
+   "at": "2026-12-16",
+   "readAt": "2026-12-16",
+   "cardHash": "c3595e2fc1fa8fb1",
+   "summary": "활동 내용에 빠져 있던 STEP 3(입지·고객·물류 데이터 분석)와 업무 자동화·GeoAI 활용 줄을 채웠고, 나머지 줄은 원문 근거를 붙여 그대로 두었습니다(수강기간은 접수 마감이 아니므로 deadline 은 비움).",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 수강기간 ~2027.02.21까지"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: STEP 3. 입지·고객·물류 데이터 분석"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 업무 자동화·GeoAI 활용"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 수강기간 2027.02.21까지"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-3401c5d2dc93d49f",
+     "attach": "AID 묶음강좌_마케팅.png",
+     "hash": "3401c5d2dc93d49f",
+     "role": "content",
+     "formStart": "",
+     "why": "마케팅 분야 실무자를 위한 QGIS 강좌 안내 포스터로 읽는 글입니다."
+    },
+    {
+     "file": "text-b818ceab589dcf91",
+     "attach": "AID 묶음강좌_배송.png",
+     "hash": "b818ceab589dcf91",
+     "role": "content",
+     "formStart": "",
+     "why": "제조·물류·배송 분야 실무자를 위한 같은 강좌의 안내 포스터로 읽는 글입니다."
+    },
+    {
+     "file": "text-68db942b666179d7",
+     "attach": "AID 묶음강좌_시장조사.png",
+     "hash": "68db942b666179d7",
+     "role": "content",
+     "formStart": "",
+     "why": "신규사업·시장조사 분야를 위한 같은 강좌의 안내 포스터로 읽는 글입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-15"
+ "updatedAt": "2026-12-16"
 }
