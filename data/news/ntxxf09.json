@@ -3,6 +3,26 @@
  "updatedAt": "2026-12-16",
  "items": [
   {
+   "title": "[입학에서 취업까지] 영구수료자 학위취득(졸업) 신청 사전 접수 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627772&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-16",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-16",
+   "desc": "학칙(부칙) 개정에 따른 영구수료자 학위취득(예비졸업사정심사) 신청 일정 및 절차를 다음과 같이 사전에 안내합니다."
+  },
+  {
+   "title": "[일반] 2026학년도 2학기 졸업시험 재시험 관련 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627763&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-16",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-16"
+  },
+  {
    "title": "[입학에서 취업까지] [경제학전공] 2027학년도 전과(부) 시행 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627749&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
    "postedAt": "2026-12-15",
@@ -386,27 +406,6 @@
    "src": "bf927d3e",
    "foundAt": "2026-12-05",
    "desc": "시스템분석/경영공학 트랙 품질/정보 트랙 생산/물류/인간공학 트랙 위 세 트랙은 별도의 이수증 없이 졸업요건인 공학인증을 채우는 용도입니다."
-  },
-  {
-   "title": "[수강에서 성적까지] 2026학년도 경기대학교 재학생 만족도 및 요구조사 참여 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627536&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-04",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-05",
-   "desc": "재학생들의 대학생활 전반에 대한 만족도와 다양한 요구사항을 파악하고, 이를 바탕으로 보다 나은 교육환경과 학생 지원 서비스를 제공하고자 「2026학년도 경기대학교 재학생 만족도 및 요구조사」를 실시합니다."
-  },
-  {
-   "title": "[입학에서 취업까지] [경제학전공] 2027학년도 1학기 재입학 시행 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627533&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-04",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-04",
-   "desc": "1. 모집인원: 총 59명 (수원캠퍼스: 50명, 서울캠퍼스: 9명) 2. 접수기간: 2027.01.04.(월) ~ 01.20.(수) * 방중 근무시간 : 09:00 ~ 15:00 [중식 12:00 ~ 13:00]…"
   }
  ]
 }

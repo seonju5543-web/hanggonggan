@@ -3,6 +3,28 @@
  "updatedAt": "2026-12-16",
  "items": [
   {
+   "title": "[IR센터] 2026학년도 재학생 교육만족도 조사 안내(12/21~)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278913&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-16",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/26bea4b6b3267d6b.webp",
+   "desc": "방학과 함께 사흘 동안 매일 다른 이벤트 상품이 여러분을 찾아옵니다. 자세한 사항은 12월 21일에 학교 공지사항과 문자, 이메일 등으로 안내될 예정이니 많은 관심과 참여 부탁드리겠습니다. 교육혁신처 IR센터"
+  },
+  {
+   "title": "[학생생활상담소] 2026년 겨울방학 집단상담 신청 안내 (2차_정서조절 집단)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278904&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-16",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/612c8504c8e16418.webp",
+   "desc": "[학생생활상담소] 2026학년도 2차 겨울방학 집단상담 참가자 모집 안녕하세요, 학생생활상담소입니다. 학생생활상담소에서는 여러분의 건강한 대학생활을 돕기 위해 다양한 집단상담 프로그램을 운영합니다."
+  },
+  {
    "title": "[평생교육원] YBM 온라인 모의 토익/토익스피킹 1월 신청 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278868&article.offset=0&articleLimit=10",
    "postedAt": "2026-12-15",
@@ -404,28 +426,6 @@
    "src": "5d85d287",
    "foundAt": "2026-11-26",
    "desc": "안녕하세요, 대학일자리플러스센터입니다. 관심 있는 학생들의 많은 지원을 바라며, 자세한 내용은 첨부파일을 참고해주세요. 감사합니다."
-  },
-  {
-   "title": "[기숙사운영센터] 2027학년도 1학기 프란치스코관 모집공고 2027学年度第1学期方济各馆招生公告",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278177&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-25",
-   "kind": "생활",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/86a9c8beb85b083c.webp"
-  },
-  {
-   "title": "[앵커사업행정팀] 경기도 AI 인재를 위한 특별 체험 프로그램 「AI인재존 체험형 부스」 사전신청 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278157&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-25",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/53fbbf79ab2f285d.webp",
-   "desc": "■ 장소: 판교글로벌비즈센터 1·2층 ■ 대상: 경기도 AI 인재양성 프로그램 수료생, 도내 대학 재학/졸업생 등 도내 AI 인재"
   }
  ]
 }

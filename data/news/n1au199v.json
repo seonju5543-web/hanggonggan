@@ -3,6 +3,29 @@
  "updatedAt": "2026-12-16",
  "items": [
   {
+   "title": "네트워크 시스템 일시 중단 안내, 12/27(일) 9:00~18:00",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32035&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-16",
+   "postId": "32035",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-16",
+   "desc": "전산정보과에서 추진하는 「노후 네트워크 및 보안 장비 교체」작업으로 인해 정보시스템 운영이 아래와 같이 일시 중단될 예정이니, 업무에 참고하시기 바랍니다."
+  },
+  {
+   "title": "변호사시험 기간 법학관 무선 Wi-Fi 중단 안내('27. 1. 11. ~ 1. 17.)",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32038&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-16",
+   "postId": "32038",
+   "kind": "생활",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-16",
+   "desc": "「2027년도 제16회 변호사시험」 시행과 관련하여 법학관 무선 Wi-Fi 운영을 아래와 같이 중단하오니 참고하시기 바랍니다."
+  },
+  {
    "title": "🎉2026년 마지막🎉2026년도 제27회 UOS 연구 콜로키움 개최 안내 (2026.12.17.(목) 11:00, 창의혁신관 SI 아레나)",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32030&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
    "postedAt": "2026-12-15",
@@ -448,29 +471,6 @@
    "foundAt": "2026-12-01",
    "thumb": "data/news/img/43f9dbe75201be91.webp",
    "desc": "안녕하세요. 인재개발실 진로교육지원팀입니다. 2026학년도 2학기 UOS커리어디자인 수강생들을 대상으로 만족도 조사를 실시합니다."
-  },
-  {
-   "title": "한불수교 140주년 기념 대법원 초청 견학 프로그램 안내",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31950&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-12-01",
-   "postId": "31950",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-12-01",
-   "desc": "대법원에서는 2026년 한불수교 140주년을 기념하여 프랑스어권 교환학생, 유학생 및 시민을 대상으로 법원 견학 프로그램을 아래와 같이 운영하오니, 관심 있는 분들의 많은 참여 바랍니다. 프로그램 개요"
-  },
-  {
-   "title": "[이벤트] ★대표홈페이지 만족도 조사★",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31947&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-12-01",
-   "postId": "31947",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/00b3b9d4e413f5c6.webp",
-   "desc": "서울시립대학교 홈페이지 사용자 만족도 조사 서울시립대학교 대표 홈페이지( https://uos.ac.kr/)의 사용편의성 측정을 위하여, 홈페이지 만족도 조사를 실시합니다."
   }
  ]
 }
