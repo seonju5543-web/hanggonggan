@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-17",
- "count": 1521,
+ "count": 1523,
  "items": [
   {
    "title": "[공통][교외] 2026년도 아이엘츠 도전 장학생 선발 안내(~1/3)",
@@ -369,6 +369,50 @@
    "school": "서울과학기술대학교",
    "campus": "",
    "foundAt": "2026-12-17"
+  },
+  {
+   "title": "2027년 브루나이 정부초청(BDGS) 장학생 선발 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142946&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "2027-2028 브루나이 정부초청 장학생 선발 안내.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142946&attachNo=120002"
+    },
+    {
+     "name": "2027-2028 BDGS 선발홍보 포스터.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142946&attachNo=120003"
+    }
+   ],
+   "deadlineHint": "마감일: 2027. 2. 15.(월) 오후 11시 59분(브루나이 시간 기준) 마. 문의처: bdgs.queries@mfa.gov.bn (영문",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-17",
+   "bodyDeadline": "2027-02-15",
+   "bodyDeadlineText": "다. 접수처: https://www.mfa.gov.bn/Pages/scholarship.aspx 라. 접수마감일: 2027. 2. 15.(월) 오후 11시 59분(브루나이 시간 기준)"
+  },
+  {
+   "title": "(학부-신입생) 2027년도 MBK장학재단 MBK장학생 선발 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142950&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "2027년도 MBK장학생 선발 요강.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142950&attachNo=120009"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-17",
+   "bodyDeadline": "2027-01-18",
+   "bodyDeadlineText": "- 지원서 접수 : 2027년 1월 4일(월) – 18일(월) 오후 3시 마감"
   },
   {
    "title": "[교외] MBK장학재단 장학생 선발 안내(1/18 마감, 입학예정자, 등록금 전액 및 학업장려비)",

@@ -2,6 +2,42 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "(학부-신입생) 2027년도 MBK장학재단 MBK장학생 선발 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142950&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년도 MBK장학생 선발 요강.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142950&attachNo=120009"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-17",
+   "bodyDeadline": "2027-01-18",
+   "bodyDeadlineText": "- 지원서 접수 : 2027년 1월 4일(월) – 18일(월) 오후 3시 마감"
+  },
+  {
+   "title": "2027년 브루나이 정부초청(BDGS) 장학생 선발 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142946&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027-2028 브루나이 정부초청 장학생 선발 안내.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142946&attachNo=120002"
+    },
+    {
+     "name": "2027-2028 BDGS 선발홍보 포스터.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142946&attachNo=120003"
+    }
+   ],
+   "deadlineHint": "마감일: 2027. 2. 15.(월) 오후 11시 59분(브루나이 시간 기준) 마. 문의처: bdgs.queries@mfa.gov.bn (영문",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-17",
+   "bodyDeadline": "2027-02-15",
+   "bodyDeadlineText": "다. 접수처: https://www.mfa.gov.bn/Pages/scholarship.aspx 라. 접수마감일: 2027. 2. 15.(월) 오후 11시 59분(브루나이 시간 기준)"
+  },
+  {
    "title": "[공통][교외] 2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집(~1/8)",
    "url": "https://dep.hufs.ac.kr/bbs/student/2431/276822/artclView.do",
    "attachments": [
@@ -5150,15 +5186,6 @@
    "foundAt": "2026-12-03"
   },
   {
-   "title": "2027학년도 재일한국인본국투자협회 재일동포장학생 모집 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142592&article.offset=0&articleLimit=10",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-12-03"
-  },
-  {
    "title": "장학 재일한국인본국투자협회 2027년도 장학생 모집 안내(~27.02.03)",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=%EC%9E%AC%EC%9D%BC%ED%95%9C%EA%B5%AD%EC%9D%B8%EB%B3%B8%EA%B5%AD%ED%88%AC%EC%9E%90%ED%98%91%ED%9A%8C-2027%EB%85%84%EB%8F%84-%EC%9E%A5%ED%95%99%EC%83%9D-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B427-02-03&keyword=%EC%9E%A5%ED%95%99",
    "attachments": [],
@@ -5273,20 +5300,6 @@
    "foundAt": "2026-12-02",
    "bodyDeadline": "2027-01-08",
    "bodyDeadlineText": "1. 장학생 서약서 제출 기한 : 2027.1.8.( 금 )"
-  },
-  {
-   "title": "2027년도 엔젤루트장학회 일본 어학연수 장학생 모집 안내",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=142574&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "[붙임1]_2027년 장학생 선발 운영 계획서.pdf",
-     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142574&attachNo=119653"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-12-02"
   },
   {
    "title": "[교외][생활비] 2027학년도 재일한국인본국투자협회 장학생 선발 안내(1. 4. ~ 2. 3.)",
