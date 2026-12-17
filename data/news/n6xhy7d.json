@@ -3,6 +3,36 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "[국제학생] 외국인 근로자 기초안전보건교육 시행 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53880&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-17",
+   "kind": "생활",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/a5a77c880a55f857.webp"
+  },
+  {
+   "title": "[병무] 2027년도 병역판정검사 일정 및 장소 본인 선택 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53878&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-17",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[국제학생] 외국인 유학생을 위한 마약류 예방교육 자료 안내 (외국어 자료 첨부 파일 참조)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53879&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-17",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/80ade77cd9b4582e.webp"
+  },
+  {
    "title": "[시설] 2026년 12월 교내 승강기 정기 점검 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53877&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "postedAt": "2026-12-16",
@@ -391,36 +421,6 @@
    "foundAt": "2026-12-08",
    "thumb": "data/news/img/2652496fba241ddf.webp",
    "desc": "1) 행사주제 : 과학자본으로 바라보는 과학문화 2) 일시 / 장소 : 2026. 12. 16.( 수 ) 10:00~17:00 / 코엑스 아셈볼룸 및 세션룸"
-  },
-  {
-   "title": "[일반] 네트워크, 정보시스템 및 대표 홈페이지 복구 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53799&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-05",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-05"
-  },
-  {
-   "title": "[국제학생] 2027학년도 1학기 학부 외국인 학생 복학신청(1차) 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53798&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-04",
-   "kind": "학사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-04",
-   "desc": "2027 학년도 1 학기 학부 외국인 학생 복학 신청에 관한 사항을 아래와 같이 안내하오니 , 복학을 희망하는 학생은 일정을 확인하여 기간 내에 신청하시기 바랍니다 ."
-  },
-  {
-   "title": "[국제학생] 2026학년도 2학기 외국인 유학생 한국어능력 향상 장려금 지원 안내(2차)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53793&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-04",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-04",
-   "desc": "- 한국어능력 향상 장려금 지원 내용 1. 대상 : 학부 외국인 유학생 (※대학원생, 교환학생, 어학연수생 제외) 2. 상세 내용 지급 기준 한국어능력시험(TOPIK) 4급 이상 취득 또는 기존 보유한 4급 이상…"
   }
  ]
 }

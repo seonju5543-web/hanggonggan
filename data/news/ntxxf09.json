@@ -3,6 +3,28 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "[수강에서 성적까지] [경제학전공] 졸업대상자의 부전공 추가신청 및 취소기간 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627785&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-17",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-17",
+   "desc": "졸업대상자는 추가 기간을 확인하여 쿠티스로 신청하시길 바랍니다. - 추가 신청 및 취소 기간 : 27년 1/11(월)~27년 1/12(화)"
+  },
+  {
+   "title": "[일반] [경기대 잡카페 방학 프로그램] TOPAS 항공예약/발권 전문자격 과정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627748&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-15",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/ff3b296a2466e0fb.webp",
+   "desc": "■ 프로그램 명: 2026학년도 동계 [거점형 특화] TOPAS 항공 예약·발권 전문자격 취득 과정"
+  },
+  {
    "title": "[입학에서 취업까지] 영구수료자 학위취득(졸업) 신청 사전 접수 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627772&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
    "postedAt": "2026-12-16",
@@ -385,27 +407,6 @@
    "campus": "",
    "src": "bf927d3e",
    "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[일반] [유아교육]꾸러기숲유치원 교육실습생 모집 건",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627553&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-07",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-08",
-   "desc": "안녕하세요 유아교육 조교입니다. 자세한 내용은 첨부파일 참고 부탁드립니다."
-  },
-  {
-   "title": "[수강에서 성적까지] 산업경영공학과 공학인증 트랙 및 소단위 전공과정 트랙 안내 (~23학번까지만)",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627542&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-04",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-05",
-   "desc": "시스템분석/경영공학 트랙 품질/정보 트랙 생산/물류/인간공학 트랙 위 세 트랙은 별도의 이수증 없이 졸업요건인 공학인증을 채우는 용도입니다."
   }
  ]
 }

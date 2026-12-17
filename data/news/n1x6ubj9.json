@@ -3,6 +3,38 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "병역판정검사 일자 및 장소 본인선택",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142941&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-17",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-17",
+   "desc": "병무청에서는 병역판정검사대상자가 편리하고 자율적으로 병역의무를 이행할 수 있도록 본인이 희망하는 병역판정검사 일자 및 장소를 직접 선택하는『병역판정검사 일자 및 장소 본인선택』제도를 시행하고 있습니다."
+  },
+  {
+   "title": "성균관대학교 약학/의과대학행정실 임시직원 채용 공고",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142937&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-17",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-17",
+   "desc": "우리대학 약학/의과대학행정실에서 근무할 임시직원(육아휴직 대체)을 다음과 같이 채용하오니 많은 지원 바랍니다."
+  },
+  {
+   "title": "카운슬링센터 촉탁직원 채용 공고",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142934&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-17",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-17",
+   "desc": "우리 대학 카운슬링센터에 근무할 촉탁직원(연구원)을 아래와 같이 채용합니다."
+  },
+  {
    "title": "[서울앵커사업단] 산학공동 기술혁신자문 사업공고",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142904&article.offset=0&articleLimit=10",
    "postedAt": "2026-12-16",
@@ -398,39 +430,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-12-03",
    "desc": "성균관대학교 창업보육센터는 예비창업자 및 창업초기 벤처기업에게 창업공간, 장비, 네트워크및 경영, 기술컨설팅 등의 체계적인 지원을 통하여 기업의 창업 성공률을 제고함으로써 산업 구조의 고도화와 국가 경제 발전에…"
-  },
-  {
-   "title": "문과대학 프랑스어문학과 행정조교 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142555&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-02",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-03",
-   "desc": "성균관대학교 문과대학 프랑스어문학과에서 행정업무를 담당할 행정조교를 다음과 같이 모집합니다."
-  },
-  {
-   "title": "[성균관대학교 화학과] 카이랄 소재 핵심연구지원센터 전담연구원 채용 공고 (2026.12.02. – 채용시까지)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142551&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-02",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-03",
-   "desc": "국내 최고의 “카이랄 소재” 전문 연구소인 성균관대학교 화학과의 카이랄 소재 핵심연구지원센터에서 연구역량 등을 갖춘 인재 채용 계획을 다음과 같이 공고하오니 많은 응모 바랍니다."
-  },
-  {
-   "title": "메타바이오헬스학과 첨단재생줄기세포 연구실 대학원생/박사후연구원 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142604&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-03",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-03",
-   "desc": "첨단재생 줄기세포 (STem cell for Advanced Regeneration; STAR) 연구실에서 함께 연구를 진행할 석박사통합과정, 박사 대학원생 및 박사후연구원을 모집하고 있습니다."
   }
  ]
 }

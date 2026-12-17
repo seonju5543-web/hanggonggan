@@ -3,6 +3,16 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "2027학년도 제1학기 대학 휴학 및 복학 시행 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172534&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-17",
+   "kind": "학사",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-17"
+  },
+  {
    "title": "2026학년도 2학기 성적처리 일정 안내",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172529&pageUnit=10&searchCnd=all&pageIndex=1",
    "postedAt": "2026-12-16",
@@ -413,16 +423,6 @@
    "campus": "",
    "src": "76d254e7",
    "foundAt": "2026-11-24"
-  },
-  {
-   "title": "충북대학교 E-CAMPUS 시스템 접속 및 사용 일시 중단 안내[2026. 12. 5.(토) 00:00 ~ 18:00]",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171834&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-18",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-24",
-   "desc": "정보화본부 전산실 장비 이전 작업에 따라 E-CAMPUS 시스템 접속 및 사용이 아래와 같이 일시 중단 될 예정이오니 참고 부탁드립니다."
   }
  ]
 }
