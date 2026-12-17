@@ -423,5 +423,9 @@
  "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172535&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
   "at": "2026-12-17",
   "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53881&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
+  "at": "2026-12-17",
+  "tries": 1
  }
 }
