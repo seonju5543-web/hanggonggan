@@ -1981,10 +1981,9 @@
    "v": 2
   },
   "api-vol1365-3554749": {
-   "at": "2026-12-11",
+   "at": "2026-12-17",
    "school": "1365.go.kr",
-   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 1,
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
    "v": 2
   },
   "act-0vx5olc": {
@@ -2432,10 +2431,9 @@
    "noRobots": true
   },
   "act-0zhbl7j": {
-   "at": "2026-12-16",
+   "at": "2026-12-17",
    "school": "www.msit.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1,
+   "none": "포스터로 쓸 그림 없음 (그림이 너무 작음(아이콘·버튼))",
    "v": 2
   },
   "act-00sz823": {
@@ -2448,6 +2446,39 @@
    "at": "2026-12-16",
    "school": "dep.hufs.ac.kr",
    "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(같은 파일))",
+   "v": 2
+  },
+  "act-0pfg5sw": {
+   "at": "2026-12-17",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0qiwlh5": {
+   "at": "2026-12-17",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1rv7px8": {
+   "at": "2026-12-17",
+   "school": "www.culture.go.kr",
+   "file": "data/act-posters/a814175e36b8c367.webp",
+   "src": "https://www.gugak.go.kr/userfiles/images/%EC%98%A8%EB%9D%BC%EC%9D%B8_%EC%9B%B9%EC%A0%84%EB%8B%A8_800px.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "api-vol1365-3562166": {
+   "at": "2026-12-17",
+   "school": "1365.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "act-1rbvteq": {
+   "at": "2026-12-17",
+   "school": "www.cbnu.ac.kr",
+   "none": "글에 그림이 없음",
    "v": 2
   }
  },
@@ -3716,6 +3747,37 @@
    ],
    "https://dream-challenge.baze.cloud/img/guide-b.png": [
     "act-0t2g22b"
+   ]
+  },
+  "www.culture.go.kr": {
+   "https://www.gugak.go.kr/userfiles/images/%EC%98%A8%EB%9D%BC%EC%9D%B8_%EC%9B%B9%EC%A0%84%EB%8B%A8_800px.jpg": [
+    "act-1rv7px8"
+   ],
+   "https://www.gugak.go.kr/files/images/img_opentype04.jpg": [
+    "act-1rv7px8"
+   ],
+   "https://www.culture.go.kr/upload/rls/rcrt/25/02/9491d942b10243abb430f43204360440.png": [
+    "act-1rv7px8"
+   ],
+   "https://www.culture.go.kr/static/portal/images/layout/ci-02.png": [
+    "act-1rv7px8"
+   ],
+   "https://www.culture.go.kr/static/portal/images/layout/ci-03.png": [
+    "act-1rv7px8"
+   ],
+   "https://www.culture.go.kr/static/portal/images/layout/ico-mark-access.png": [
+    "act-1rv7px8"
+   ]
+  },
+  "www.msit.go.kr": {
+   "https://www.msit.go.kr/images/user/etc/ico-twitter.png": [
+    "act-0zhbl7j"
+   ],
+   "https://www.msit.go.kr/images/user/etc/ico-url.png": [
+    "act-0zhbl7j"
+   ],
+   "https://www.msit.go.kr/images/user/nuri-img04.jpg": [
+    "act-0zhbl7j"
    ]
   }
  },
