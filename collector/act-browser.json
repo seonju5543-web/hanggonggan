@@ -374,5 +374,13 @@
  "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=311&mPid=121&bbsSeqNo=100&nttSeqNo=3186922": {
   "at": "2026-12-16",
   "tries": 1
+ },
+ "https://www.sungshin.ac.kr/bbs/main_kor/3181/162659/artclView.do": {
+  "at": "2026-12-17",
+  "tries": 1
+ },
+ "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53881&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
+  "at": "2026-12-17",
+  "tries": 1
  }
 }
