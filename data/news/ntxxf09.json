@@ -3,6 +3,16 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "[입학에서 취업까지] 2027학년도 전과(부) 시행 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627790&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-17",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-17"
+  },
+  {
    "title": "[수강에서 성적까지] [경제학전공] 졸업대상자의 부전공 추가신청 및 취소기간 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627785&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
    "postedAt": "2026-12-17",
@@ -398,15 +408,6 @@
    "src": "bf927d3e",
    "foundAt": "2026-12-08",
    "desc": "안녕하세요 유아교육 조교입니다. 수원영통경찰서 직장어린이집에서 육아휴직 대체교사 및 보조교사를 모집한다고 합니다. 자세한 내용은 첨부파일 참고바랍니다."
-  },
-  {
-   "title": "[입학에서 취업까지] [국가근로] 2026년 2학기 방중 국가근로 (일반유형) 선발자 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627554&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-07",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-08"
   }
  ]
 }

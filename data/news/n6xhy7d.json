@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "[국제학생] 2027학년도 1학기 학부 외국인 학생 휴학 신청 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53882&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-17",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/a6712ee3bfd30a5e.webp"
+  },
+  {
    "title": "[국제학생] 외국인 근로자 기초안전보건교육 시행 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53880&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "postedAt": "2026-12-17",
@@ -409,18 +420,6 @@
    "foundAt": "2026-12-08",
    "desc": "가 . 모집대상 : 의약품 안전 정책에 관심 있는 만 18 세 이상 누리소통망 (sns) 사용자",
    "thumb": "data/news/img/fff11bd8bd328a37.webp"
-  },
-  {
-   "title": "[외부] 2026 과학기술문화 컨퍼런스(STCC 2026) 행사 개최 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53806&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "kind": "행사",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/2652496fba241ddf.webp",
-   "desc": "1) 행사주제 : 과학자본으로 바라보는 과학문화 2) 일시 / 장소 : 2026. 12. 16.( 수 ) 10:00~17:00 / 코엑스 아셈볼룸 및 세션룸"
   }
  ]
 }

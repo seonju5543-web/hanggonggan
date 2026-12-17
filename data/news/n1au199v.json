@@ -3,6 +3,30 @@
  "updatedAt": "2026-12-17",
  "items": [
   {
+   "title": "2026학년도 교내 중앙동아리(체육분과) 물품 지원 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32047&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-17",
+   "postId": "32047",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-17",
+   "desc": "스포츠건강진흥원 스포츠건강진흥원에서는 아래와 같이 교내 중앙동아리 ( 체육분과 ) 의 물품 지원을 다음과 같이 안내해드리오니 참고해주시기 바랍니다 ."
+  },
+  {
+   "title": "[SAF Korea] 2027년 가을학기 SAF 프로그램 안내 및 대면 설명회 개최 안내",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32046&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-17",
+   "postId": "32046",
+   "kind": "행사",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/502bd2987e903ae5.webp",
+   "desc": "SAF Korea에서 2027년 가을학기 SAF 방문학생 프로그램 및 IES 해외 인턴십 설명회를 개최하오니 관심 있는 학생들의 많은 참여 바랍니다."
+  },
+  {
    "title": "[저탄소/에너지 기술 컨소시엄] 2026 동계 교육 프로그램(윈터스쿨) 안내 및 모집",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32045&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
    "postedAt": "2026-12-17",
@@ -442,32 +466,6 @@
    "src": "80d7d3bc",
    "foundAt": "2026-12-04",
    "desc": "□ 연 사 : 서울시립대학교 세무학과 송쌍종 명예교수님 □ 일 시 : 12. 10(목) 오전 11시"
-  },
-  {
-   "title": "[중앙도서관] 2026년 2학기 기말고사 대비 자유열람실 이용 안내 (12.04.(금)~12.21(월))",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31968&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-12-04",
-   "postId": "31968",
-   "kind": "학사",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-12-04",
-   "thumb": "data/news/img/97865c8943083223.webp",
-   "desc": "▪ 자유열람실 이용시간을 모두 24 시간 개방으로 변경합니다 . : 0ZONE, 0db 모두 24 시간 운영 ▪ 노트북 이용 좌석을 추가 운영합니다 . : 추가 좌석 0dB 267 번 ~500 번 좌석 #중앙도서관…"
-  },
-  {
-   "title": "▶제109차 어반인프라포럼: AI for Cities: Potential and Applications in Urban Planning, Infrastructure, and Environmental Policy◀",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31965&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-12-03",
-   "postId": "31965",
-   "kind": "행사",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-12-04",
-   "thumb": "data/news/img/eb22ed46c108b6ba.webp",
-   "desc": "어반인프라포럼은 서울시립대 국제도시과학전문대학원의 월례 세미나입니다. 공공 - 민간 부문 간 및 국내 전문가 - 외국인 공무원 간 글로벌 인적 네트워크를 구축하고, 도시개발과 인프라 건설 분야의 국제적 안목을…"
   }
  ]
 }
