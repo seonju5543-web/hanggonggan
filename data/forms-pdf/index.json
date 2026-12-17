@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -138,28 +138,6 @@
     "pages": 3,
     "bytes": 173124,
     "srcBytes": 33404,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-03"
-   }
-  ],
-  "act-0n8w45a": [
-   {
-    "file": "act-0n8w45a/1-_양식_2026학년도_동계방학_HUFS_사회봉사단_프로그램_계획서.pdf",
-    "name": "[양식] 2026학년도 동계방학 HUFS 사회봉사단 프로그램 계획서.hwp",
-    "pages": 1,
-    "bytes": 77158,
-    "srcBytes": 47616,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-03"
-   },
-   {
-    "file": "act-0n8w45a/2-_양식_개인정보_수집_이용_동의서.pdf",
-    "name": "[양식] 개인정보 수집·이용 동의서.hwp",
-    "pages": 1,
-    "bytes": 69433,
-    "srcBytes": 48640,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-03"
@@ -362,6 +340,52 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-16"
    }
+  ],
+  "act-1dloum1": [
+   {
+    "file": "act-1dloum1/1-_양식_해외파견_승인서.pdf",
+    "name": "(양식) 해외파견 승인서.hwp",
+    "pages": 1,
+    "bytes": 56841,
+    "srcBytes": 37888,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-18"
+   },
+   {
+    "file": "act-1dloum1/2-_양식_휴학서약서.pdf",
+    "name": "(양식) 휴학서약서.hwp",
+    "pages": 1,
+    "bytes": 53141,
+    "srcBytes": 38912,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-18"
+   }
+  ],
+  "act-1v5lenh": [
+   {
+    "file": "act-1v5lenh/1-1._2027_성장통_스토리_공모전_지원서.pdf",
+    "name": "1. 2027 성장통 스토리 공모전 지원서.hwp",
+    "pages": 3,
+    "bytes": 135219,
+    "srcBytes": 55808,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-18"
+   }
+  ],
+  "act-0sgttby": [
+   {
+    "file": "act-0sgttby/1-이력서.2027.v1.pdf",
+    "name": "이력서.2027.v1.hwp",
+    "pages": 2,
+    "bytes": 103797,
+    "srcBytes": 44544,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-18"
+   }
   ]
  },
  "roles": {
@@ -374,6 +398,12 @@
   "auto-oardid323691menuno200318": {
    "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx": "form"
   },
+  "act-1dloum1": {
+   "(양식) 해외파견 승인서.hwp": "form"
+  },
+  "act-0sgttby": {
+   "이력서.2027.v1.hwp": "form"
+  },
   "act-1l8wa6k": {
    "(양식)+캠프운영계획서 (1).hwp": "form"
   },
@@ -385,12 +415,6 @@
   }
  },
  "rejected": {
-  "act-10jzmu4|아이디어 공모전 작성 양식(신청서 등).hwp": {
-   "srcBytes": 94720,
-   "fonts": "ko-nanum-1",
-   "verdict": "broken",
-   "at": "2026-12-02"
-  },
   "act-1l8wa6k|(양식)+캠프운영계획서 (1).hwp": {
    "srcBytes": 24576,
    "fonts": "ko-nanum-1",

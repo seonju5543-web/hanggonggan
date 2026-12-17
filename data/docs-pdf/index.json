@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -292,20 +292,6 @@
     "ai": "mixed|[별첨1]개인정보및저작권동의서",
     "srcHash": "f4955fd8614b8257",
     "at": "2026-12-03"
-   }
-  ],
-  "act-18492l2": [
-   {
-    "file": "act-18492l2/1-Attachment_교수학습센터_모집공고문_2026_학생_AI_활용사례_공모전.pdf",
-    "name": "Attachment [교수학습센터] (모집공고문) 2026_학생_AI_활용사례_공모전.pdf",
-    "pages": 4,
-    "bytes": 239217,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "0f089f8351cd9990",
-    "at": "2026-12-01"
    }
   ],
   "act-1eifjdd": [
@@ -610,32 +596,6 @@
     "kept": 1,
     "mk": 4,
     "srcHash": "436bb0cf0b2c667e",
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-2700029005": [
-   {
-    "file": "kosaf-2700029005/1-공고문.pdf",
-    "name": "공고문.hwp",
-    "pages": 5,
-    "bytes": 200093,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "3080f99814fdaa95",
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-2700029006": [
-   {
-    "file": "kosaf-2700029006/1-공고문_1_.pdf",
-    "name": "공고문 (1).hwp",
-    "pages": 4,
-    "bytes": 162226,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "fb1b96145ece3b94",
     "at": "2026-12-05"
    }
   ],
@@ -1370,6 +1330,125 @@
     "srcHash": "14d421e492f3f953",
     "at": "2026-12-17"
    }
+  ],
+  "auto-zc3cnavcodeknu1619416593-0fbmcye": [
+   {
+    "file": "auto-zc3cnavcodeknu1619416593-0fbmcye/1-붙임__2026년_2학기_국가근로장학금_사전교육_자료.pdf",
+    "name": "붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf",
+    "pages": 60,
+    "bytes": 4853995,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "9927842382b82565",
+    "at": "2026-12-18"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0doipuk": [
+   {
+    "file": "auto-amepagescholarshipnotice-0doipuk/1-2027년도_MBK장학생_선발_요강.pdf",
+    "name": "2027년도 MBK장학생 선발 요강.pdf",
+    "pages": 4,
+    "bytes": 248158,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "27fb154bee1d57f2",
+    "at": "2026-12-18"
+   }
+  ],
+  "act-1dloum1": [
+   {
+    "file": "act-1dloum1/1-2027학년도_2학기_해외파견_교환학생_선발_안내.pdf",
+    "name": "2027학년도 2학기 해외파견 교환학생 선발 안내.pdf",
+    "pages": 0,
+    "bytes": 3620769,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "db38c44d09c76f27",
+    "at": "2026-12-18"
+   }
+  ],
+  "act-1v5lenh": [
+   {
+    "file": "act-1v5lenh/1-2._활동내용_증빙자료.pdf",
+    "name": "2. 활동내용 증빙자료.hwp",
+    "pages": 1,
+    "bytes": 70897,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "d6b430bc0a8a74d4",
+    "at": "2026-12-18"
+   },
+   {
+    "file": "act-1v5lenh/2-3._2027_성장통_멘토링_활동_안내.pdf",
+    "name": "3. 2027 성장통 멘토링 활동 안내.pdf",
+    "pages": 0,
+    "bytes": 61920,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "7f933f33507e6685",
+    "at": "2026-12-18"
+   }
+  ],
+  "act-0qiwlh5": [
+   {
+    "file": "act-0qiwlh5/1-붙임1._DNA-School기초과정_바이브코딩으로_완성하는_나만의_웹_서비스_교육_프로그램_운영계획_안_.pdf",
+    "name": "붙임1. DNA-School기초과정_바이브코딩으로 완성하는 나만의 웹 서비스 교육 프로그램 운영계획(안).pdf",
+    "pages": 0,
+    "bytes": 61531,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "1f083bbfd4382b24",
+    "at": "2026-12-18"
+   }
+  ],
+  "act-1rbvteq": [
+   {
+    "file": "act-1rbvteq/1-2027학년도_상반기_KOTRA_해외무역관_현장실습학기제_모집공고.pdf",
+    "name": "2027학년도 상반기 KOTRA 해외무역관 현장실습학기제 모집공고.pdf",
+    "pages": 3,
+    "bytes": 302889,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "fe8c0d9cce371f1c",
+    "at": "2026-12-18"
+   },
+   {
+    "file": "act-1rbvteq/2-_참고_1._2027년_KOTRA_해외무역관_현장실습제도_추진_계획.pdf",
+    "name": "(참고) 1. 2027년 KOTRA 해외무역관 현장실습제도 추진 계획.pdf",
+    "pages": 0,
+    "bytes": 177760,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "9281fca4ca35f8d5",
+    "at": "2026-12-18"
+   },
+   {
+    "file": "act-1rbvteq/3-_참고_2._2027년_KOTRA_표준_현장실습학기제_운영_계획_및_직무기술서.pdf",
+    "name": "(참고) 2. 2027년 KOTRA 표준 현장실습학기제 운영 계획 및 직무기술서.pdf",
+    "pages": 0,
+    "bytes": 554786,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "14d421e492f3f953",
+    "at": "2026-12-18"
+   }
   ]
  },
  "tried": {
@@ -1379,7 +1458,7 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-   "at": "2026-12-15",
+   "at": "2026-12-18",
    "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   },
@@ -1389,12 +1468,12 @@
    "mk": 4
   },
   "act-0kzq27b|참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp": {
-   "at": "2026-12-15",
+   "at": "2026-12-18",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
   "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
-   "at": "2026-12-15",
+   "at": "2026-12-18",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
@@ -1418,34 +1497,29 @@
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
-  "auto-zc3cnavcodeknu1619416593-0fbmcye|붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf": {
-   "at": "2026-12-15",
-   "why": "오류(TimeoutError · The operation was aborted due to timeout)",
-   "mk": 4
-  },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": {
-   "at": "2026-12-15",
+   "at": "2026-12-18",
    "why": "주소 없음",
    "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임2. 부정근로방지 안내 자료.pdf": {
-   "at": "2026-12-15",
+   "at": "2026-12-18",
    "why": "주소 없음",
    "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임5. 2026년 동계방학 집중근로 근로장학생 사전 선정기준(안).pdf": {
-   "at": "2026-12-15",
+   "at": "2026-12-18",
    "why": "주소 없음",
    "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임6. 2026년 동계방학 집중근로 프로그램 최종배정 결과 확인 매뉴얼.pdf": {
-   "at": "2026-12-15",
+   "at": "2026-12-18",
    "why": "주소 없음",
    "mk": 4
   },
   "act-1phz3nw|AID 묶음강좌 포스터.pdf": {
-   "at": "2026-12-15",
-   "why": "오류(TimeoutError · The operation was aborted due to timeout)",
+   "at": "2026-12-18",
+   "why": "너무 큼(11963KB > 5MB)",
    "mk": 4
   },
   "auto-sknou51823901artclviewdo|[공고문] 2027학년도 1학기 학생후생복지 장학 신청 안내(재학생).hwp": {
@@ -1485,6 +1559,16 @@
    "ai": "mixed|[별지1]",
    "srcHash": "8dbd33db2d921141",
    "review": true
+  },
+  "auto-zc3cnavcodeknu1619416593-1visplo|붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf": {
+   "at": "2026-12-18",
+   "why": "오류(TimeoutError · The operation was aborted due to timeout)",
+   "mk": 4
+  },
+  "act-0gmioxt|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
+   "at": "2026-12-18",
+   "why": "주소 없음(모르는 내려받기 스크립트)",
+   "mk": 4
   }
  }
 }
