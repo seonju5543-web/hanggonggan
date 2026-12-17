@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -266,20 +266,6 @@
     "at": "2026-12-01"
    }
   ],
-  "auto-leno278243srcategoryid22": [
-   {
-    "file": "auto-leno278243srcategoryid22/1-붙임._Trinity_DESIGNer_배지_리스트_2025.11.20._.pdf",
-    "name": "붙임. Trinity DESIGNer 배지 리스트(2025.11.20.).pdf",
-    "pages": 3,
-    "bytes": 71413,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "cb348ccac2316bb4",
-    "at": "2026-12-01"
-   }
-  ],
   "auto-bbssc58944761artclviewdo": [
    {
     "file": "auto-bbssc58944761artclviewdo/1-2027년도_제14기_운해장학생_선발요강_및_신청안내문_1_.pdf",
@@ -333,34 +319,6 @@
     "mk": 4,
     "asIs": true,
     "srcHash": "5847d2aa1eeea80f",
-    "at": "2026-12-01"
-   }
-  ],
-  "act-0ugmzxk": [
-   {
-    "file": "act-0ugmzxk/1-통합인문학연구소_33차.pdf",
-    "name": "통합인문학연구소 33차.pdf",
-    "pages": 1,
-    "bytes": 1184482,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "4b6bc106de1e9ee3",
-    "at": "2026-12-01"
-   }
-  ],
-  "act-08sceq5": [
-   {
-    "file": "act-08sceq5/1-_붙임2_수기공모전_관련_유의사항.pdf",
-    "name": "[붙임2] 수기공모전 관련 유의사항.pdf",
-    "pages": 0,
-    "bytes": 80687,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "2ee5861d0cffbe5b",
     "at": "2026-12-01"
    }
   ],
@@ -920,19 +878,6 @@
     "at": "2026-12-09"
    }
   ],
-  "auto-archgbn0searchordersort0-0ba54fx": [
-   {
-    "file": "auto-archgbn0searchordersort0-0ba54fx/1-2026학년도_겨울학기_근로장학생_신청_안내_학생_.pdf",
-    "name": "2026학년도 겨울학기 근로장학생 신청 안내(학생).hwp",
-    "pages": 2,
-    "bytes": 161117,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "873774ec33f80f34",
-    "at": "2026-12-09"
-   }
-  ],
   "auto-amepagescholarshipnotice-15p6nvq": [
    {
     "file": "auto-amepagescholarshipnotice-15p6nvq/1-2027학년도_소망장학생_모집요강.pdf",
@@ -946,20 +891,6 @@
     "ai": "mixed|소망장학생지원서",
     "srcHash": "40ea6b7e935995e4",
     "at": "2026-12-10"
-   }
-  ],
-  "act-0avxtxu": [
-   {
-    "file": "act-0avxtxu/1-G20_인천_유치_기원_대학생_서포터즈_모집_포스터.pdf",
-    "name": "G20 인천 유치 기원 대학생 서포터즈 모집 포스터.pdf",
-    "pages": 1,
-    "bytes": 157327,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "f4bf8b398afad3ba",
-    "at": "2026-12-09"
    }
   ],
   "act-01wbylw": [
@@ -1232,13 +1163,15 @@
    {
     "file": "auto-amepagescholarshipnotice-12uv24o/1-첨부1_2027년_용운장학재단_장학생_추천요청_3학년_학부_.pdf",
     "name": "첨부1)2027년 용운장학재단 장학생 추천요청(3학년 학부).hwp",
-    "pages": 9,
-    "bytes": 415226,
+    "pages": 1,
+    "bytes": 182825,
+    "cut": "1~1쪽",
     "fonts": "ko-nanum-1",
     "kept": 1,
     "mk": 4,
+    "ai": "mixed|[별지1]",
     "srcHash": "8dbd33db2d921141",
-    "at": "2026-12-16"
+    "at": "2026-12-17"
    },
    {
     "file": "auto-amepagescholarshipnotice-12uv24o/2-별첨_서류제출_예시.pdf",
@@ -1383,6 +1316,73 @@
     "srcHash": "462e4e301012cfa8",
     "at": "2026-12-16"
    }
+  ],
+  "auto-skor478128231artclviewdo": [
+   {
+    "file": "auto-skor478128231artclviewdo/1-26-2학기_동계방학_일반_교내교외_추가모집_현황.pdf",
+    "name": "26-2학기 동계방학 일반(교내교외) 추가모집 현황.pdf",
+    "pages": 1,
+    "bytes": 88962,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "b2b58b87d77ee447",
+    "at": "2026-12-17"
+   }
+  ],
+  "auto-oardid323838menuno200318": [
+   {
+    "file": "auto-oardid323838menuno200318/1-ielts_local_prize_2026_filiming_guidelines.pdf",
+    "name": "ielts_local_prize_2026_filiming_guidelines.pdf",
+    "pages": 4,
+    "bytes": 317787,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "66744b80ed79830f",
+    "at": "2026-12-17"
+   }
+  ],
+  "act-0mrajg1": [
+   {
+    "file": "act-0mrajg1/1-02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
+    "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
+    "pages": 2,
+    "bytes": 114330,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "436bb0cf0b2c667e",
+    "at": "2026-12-17"
+   }
+  ],
+  "act-00sz823": [
+   {
+    "file": "act-00sz823/1-붙임1._2027년_KOTRA_해외무역관_현장실습제도_추진_계획.pdf",
+    "name": "붙임1. 2027년 KOTRA 해외무역관 현장실습제도 추진 계획.pdf",
+    "pages": 0,
+    "bytes": 177760,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "9281fca4ca35f8d5",
+    "at": "2026-12-17"
+   },
+   {
+    "file": "act-00sz823/2-붙임2._2027년_KOTRA_표준_현장실습학기제_운영_계획_및_직무기술서.pdf",
+    "name": "붙임2. 2027년 KOTRA 표준 현장실습학기제 운영 계획 및 직무기술서.pdf",
+    "pages": 0,
+    "bytes": 554786,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "14d421e492f3f953",
+    "at": "2026-12-17"
+   }
   ]
  },
  "tried": {
@@ -1427,7 +1427,7 @@
    "review": true
   },
   "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
-   "at": "2026-12-14",
+   "at": "2026-12-17",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },

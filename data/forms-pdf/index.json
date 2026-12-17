@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -90,18 +90,6 @@
     "pages": 4,
     "bytes": 121204,
     "srcBytes": 92672,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-28"
-   }
-  ],
-  "act-08sceq5": [
-   {
-    "file": "act-08sceq5/1-_붙임1_신청서_및_개인정보_수집활용_동의서_주제1_.pdf",
-    "name": "[붙임1] 신청서 및 개인정보 수집활용 동의서(주제1).hwp",
-    "pages": 2,
-    "bytes": 128982,
-    "srcBytes": 51712,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-28"
