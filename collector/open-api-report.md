@@ -43,14 +43,15 @@
     - 3556634 · [꿈마루어린이도서관] 대학생 자원봉사자 모집 A(오전1 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556634 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556634(2)
     - 3556635 · [꿈마루어린이도서관] 대학생 자원봉사자 모집 B(오후1 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556635 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556635(2)
     - 3562166 · 12월 아동, 청소년 토요학교 쿡앤아트 요리수업 보조강 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3562166 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3562166(2)
-- ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **4** · 버림: 공모전·대외활동 아님(소식 글 등) 25 · 원문 주소 없음 1
-  - 자격 줄 있는 글 1/4 · 원문 안내 있는 글 1/4
+- ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **5** · 버림: 공모전·대외활동 아님(소식 글 등) 24 · 원문 주소 없음 1
+  - 자격 줄 있는 글 2/5 · 원문 안내 있는 글 2/5
   - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
   - 대외활동 · [청춘정거장 in 제주] 겨울 시즌 참가자 모집 (~2027-12-20) — https://www.youthcenter.go.kr/bbs03View/48/10906
+  - 대외활동 · [드림메이커스] SN 드림뱅크 2차 참여자 모집 — https://www.youthcenter.go.kr/bbs03View/48/10907
   - 대외활동 · 평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타 — https://www.youthcenter.go.kr/bbs03View/48/10890
-  - 대외활동 · 국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신청 안내 — https://www.youthcenter.go.kr/bbs03View/48/10889
   - 주소 고르기 (번호 칸 `pstSn` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
     - 10906 · [청춘정거장 in 제주] 겨울 시즌 참가자 모집 → https://www.youthcenter.go.kr/bbs03View/48/10906 · 살핀 칸: 주소 칸 없음
+    - 10907 · [드림메이커스] SN 드림뱅크 2차 참여자 모집 → https://www.youthcenter.go.kr/bbs03View/48/10907 · 살핀 칸: 주소 칸 없음
     - 10890 · 평택고용센터 - '청년 JOB Tour: 고용센터 한바 → https://www.youthcenter.go.kr/bbs03View/48/10890 · 살핀 칸: 주소 칸 없음
     - 10889 · 국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신 → https://www.youthcenter.go.kr/bbs03View/48/10889 · 살핀 칸: 주소 칸 없음
     - 10885 · (주)데이톤 - 프로젝트 기반 UXUI 디자인 실전 캠 → https://www.youthcenter.go.kr/bbs03View/48/10885 · 살핀 칸: 주소 칸 없음
@@ -78,6 +79,6 @@
     - 20261101005400214673 · 글로벌 AI로봇 해커톤 개최 지원 → https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do · 살핀 칸: aplyUrlAddr=https://www.daegu.go.kr/YouthPolicy/index.do(0) · refUrlAddr1=https://www.kaae.kr/(0) · refUrlAddr2=https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do(1)
     - 20261031005400214665 · 경기북부 청년 서포터즈 운영 → https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81 · 살핀 칸: refUrlAddr1=https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81(2)
 
-data/activities.json — API 글 47 → **47건** (전체 225건)
+data/activities.json — API 글 47 → **48건** (전체 232건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10
