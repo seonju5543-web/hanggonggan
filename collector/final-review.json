@@ -5260,6 +5260,52 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "auto-oardid323838menuno200318": {
+   "name": "공통 2026년 IELTS 도전 장학생 선발 안내",
+   "hash": "eb4b041a3241be63",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "b5fe1b9d75c750eb",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "elig-vaqw5k-1.jpg",
+     "attach": null,
+     "hash": "ad11cc91030cabc7",
+     "role": "content",
+     "formStart": "",
+     "why": "선발 인원·장학금액·지원자격·제출서류·마감일을 담은 프로젝트 개요 안내문입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-ent2431276808artclviewdo": {
+   "name": "[공통][교외] 2026년도 아이엘츠 도전 장학생 선발 안내(~1/3)",
+   "hash": "edc937bc87153795",
+   "at": "2026-12-17",
+   "readAt": "2026-12-17",
+   "cardHash": "d819f9557d11655f",
+   "summary": "고친 것 없음",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "선발되면 1년 간 브랜드 앰버서더로 활동하며 유학·취업 경험과 IELTS 학습 노하우를 공유할 수 있는 기회가 주어집니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "선발되면 1년 간 브랜드 앰버서더로 활동하며 유학·취업 경험과 IELTS 학습 노하우를 공유하게 됩니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
  "updatedAt": "2026-12-17"

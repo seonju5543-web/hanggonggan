@@ -7861,8 +7861,117 @@
     "date": "2027-01-03",
     "quote": "2027년 1월 3일(일) 23:59까지"
    },
+   "asks": [
+    {
+     "line": "2026년 9월 1일부터 12월 31일까지 주한영국문화원을 통해 IELTS 시험에 응시하고 성적을 제출할 수 있는 분",
+     "q": "2026년 9월 1일부터 12월 31일 사이에 주한영국문화원을 통해 IELTS 시험에 응시하고 성적을 제출할 수 있나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "2026년9월1일부터12월31일까지 주한영국문화원을통해 1ELTS시험을응시하",
+     "src": 0
+    },
+    {
+     "line": "IELTS Overall 5.5 이상의 성적을 받은 분(일반, UKVI, 해당 기간 내 응시한 One Skill Retake 성적표 모두 가능)",
+     "q": "해당 기간에 응시한 IELTS 성적이 Overall 5.5 이상인가요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "Overall 5.5 이상의 성적(일반, UKVI, 해당 기간 내 응시한 One Skill Retake 성적표",
+     "src": 1
+    },
+    {
+     "line": "한국어와 영어로 모두 소통이 가능한 분",
+     "q": "한국어와 영어로 모두 소통할 수 있나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "한국어와영어로모두소통이가능한분",
+     "src": 2
+    },
+    {
+     "line": "지원한 학교, 기업 또는 기관으로부터 최소 1건의 Conditional Offer 혹은 Confirmed Offer를 받은 분",
+     "q": "지원한 학교·기업·기관에서 Conditional Offer나 Confirmed Offer를 1건 이상 받았나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "지원한 학교, 기업,또는기관으로부터 최소1건의Conditional offer 혹은",
+     "src": 3
+    },
+    {
+     "line": "대학 학부 정규 과정, 대학 예비과정(Foundation 등), 교환학생, 직업연수 또는 취업 시작일이 2027년 1-9월 사이인 분",
+     "q": "해외 대학 학부 과정·예비과정·교환학생·직업연수·취업 가운데 하나의 시작일이 2027년 1월에서 9월 사이인가요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "대학 학부 정규 과정, 대학 예비과정(Foundation 등),교환학생, 직업연수 또는 취업",
+     "src": 4
+    }
+   ],
+   "aiDoc": null,
    "hash": "b5fe1b9d75c750eb",
-   "readAt": "2026-12-17"
+   "readAt": "2026-12-17",
+   "reviewedAt": "2026-12-17"
   },
   "auto-ent2431276808artclviewdo": {
    "title": "2026년도 아이엘츠 도전 장학생 선발 안내",
@@ -7884,7 +7993,7 @@
     "2분 분량의 셀프 인터뷰 영상"
    ],
    "notes": [
-    "선발되면 1년 간 브랜드 앰버서더로 활동하며 유학·취업 경험과 IELTS 학습 노하우를 공유하게 됩니다."
+    "선발되면 1년 간 브랜드 앰버서더로 활동하며 유학·취업 경험과 IELTS 학습 노하우를 공유할 수 있는 기회가 주어집니다."
    ],
    "multi": false,
    "head": 2000000,
@@ -7892,8 +8001,75 @@
     "date": "2027-01-03",
     "quote": "2027년 1월 3일(일)"
    },
+   "asks": [
+    {
+     "line": "2027년 1-9월에 학부 유학, 교환학생, 취업이 예정된 학생",
+     "q": "2027년 1월부터 9월 사이에 학부 유학, 교환학생, 취업 중 하나가 예정되어 있나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "2027년 1-9월에 학부 유학, 교환학생 , 취업이 예정된 분들",
+     "src": 0
+    },
+    {
+     "line": "2026년 9월 1일부터 12월 31일까지 주한영국문화원을 통해 IELTS 시험에 응시하고 받은 성적을 제출할 수 있는 학생",
+     "q": "2026년 9월 1일부터 12월 31일 사이에 주한영국문화원을 통해 IELTS 시험을 보고 그 성적을 제출할 수 있나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "2026년 9월 1일부터 12월 31일까지 주한영국문화원을 통해 IELTS 시험을 응시하고 받은 성적을 제출할 수 있는 분",
+     "src": 1
+    },
+    {
+     "line": "지원한 학교나 기관에서 적어도 1개의 conditional offer(혹은 unconditional offer)를 받은 학생",
+     "q": "지원한 학교나 기관에서 conditional offer 또는 unconditional offer를 1개 이상 받았나요?",
+     "options": [
+      {
+       "label": "예",
+       "verdict": "yes"
+      },
+      {
+       "label": "아니요",
+       "verdict": "no"
+      },
+      {
+       "label": "잘 모르겠어요",
+       "verdict": "unknown"
+      }
+     ],
+     "fact": null,
+     "quote": "지원한 학교나 기관에서 적어도 1개의 conditional offer(혹은 unconditional offer)를 받은 분",
+     "src": 2
+    }
+   ],
+   "aiDoc": null,
    "hash": "d819f9557d11655f",
-   "readAt": "2026-12-17"
+   "readAt": "2026-12-17",
+   "reviewedAt": "2026-12-17"
   }
  },
  "updatedAt": "2026-12-17",
