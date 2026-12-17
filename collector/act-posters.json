@@ -2480,6 +2480,42 @@
    "school": "www.cbnu.ac.kr",
    "none": "글에 그림이 없음",
    "v": 2
+  },
+  "act-0ilj0de": {
+   "at": "2026-12-17",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1v5lenh": {
+   "at": "2026-12-17",
+   "school": "www.sungshin.ac.kr",
+   "file": "data/act-posters/f640eadc53f3623b.webp",
+   "src": "http://www.sungshin.ac.kr/editorUpload/images/000815/20261217173403566_OOSNNHG0.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-020mno9": {
+   "at": "2026-12-17",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/1591bd781bb345b5.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_17_153218.png",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0nt8x5c": {
+   "at": "2026-12-17",
+   "school": "www.daejeonyouthportal.kr",
+   "file": "data/act-posters/15f4f87c925ed60a.webp",
+   "src": "https://www.daejeonyouthportal.kr/comt/fms/FileDown.do?atchFileId=FILE_000000000455409&fileSn=0",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0sgttby": {
+   "at": "2026-12-17",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (QR 코드로 보임 · 여러 글에 같은 그림(공통 그림))",
+   "v": 2
   }
  },
  "srcSeen": {
@@ -2586,6 +2622,9 @@
    ],
    "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=142897&attachNo=119948": [
     "act-190n4z7"
+   ],
+   "https://www.skku.edu/_attach/image/2026/12/geWceITxpRlfxUdSgRdB.png": [
+    "act-0sgttby"
    ]
   },
   "www.yonsei.ac.kr": {
@@ -2759,6 +2798,9 @@
    ],
    "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_15_134714.jpg": [
     "act-1iznu07"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_17_153218.png": [
+    "act-020mno9"
    ]
   },
   "www.k-startup.go.kr": {
@@ -3092,6 +3134,9 @@
    ],
    "http://www.sungshin.ac.kr/editorUpload/images/000815/1._2027%EB%85%84_KOTRA_%ED%95%B4%EC%99%B8%EB%AC%B4%EC%97%AD%EA%B4%80_%ED%98%84%EC%9E%A5%EC%8B%A4%EC%8A%B5%EC%A0%9C%EB%8F%84_%EC%B6%94%EC%A7%84_%EA%B3%84%ED%9A%8D_%ED%8E%98%EC%9D%B4%EC%A7%80_4.jpg": [
     "act-00sz823"
+   ],
+   "http://www.sungshin.ac.kr/editorUpload/images/000815/20261217173403566_OOSNNHG0.png": [
+    "act-1v5lenh"
    ]
   },
   "dep.hufs.ac.kr": {
@@ -3778,6 +3823,11 @@
    ],
    "https://www.msit.go.kr/images/user/nuri-img04.jpg": [
     "act-0zhbl7j"
+   ]
+  },
+  "www.daejeonyouthportal.kr": {
+   "https://www.daejeonyouthportal.kr/comt/fms/FileDown.do?atchFileId=FILE_000000000455409&fileSn=0": [
+    "act-0nt8x5c"
    ]
   }
  },
