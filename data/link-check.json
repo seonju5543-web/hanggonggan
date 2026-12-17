@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T19:59:35.112Z",
+ "updatedAt": "2026-12-17T15:18:44.468Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -201,6 +201,13 @@
    "src": "robot",
    "title": "2027년 1학기 장학생 선발 안내",
    "round": "2026-12-16"
+  },
+  "id:kosaf-2704166003": {
+   "url": "https://medicine.snu.ac.kr/fnt/nac/selectNoticeDetail.do?bbsId=BBSMSTR_000000000001&nttId=32266",
+   "at": "2026-12-18",
+   "src": "robot",
+   "title": "암연구장학생-선발-안내학생용",
+   "round": "2026-12-18"
   }
  }
 }
