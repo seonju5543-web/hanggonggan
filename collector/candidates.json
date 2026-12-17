@@ -1,8 +1,133 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-17",
- "count": 1510,
+ "count": 1521,
  "items": [
+  {
+   "title": "[공통][교외] 2026년도 아이엘츠 도전 장학생 선발 안내(~1/3)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276808/artclView.do",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[공통][교외] 2027학년도 20기 MBK장학생 선발 안내(~1/18)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276811/artclView.do",
+   "attachments": [
+    {
+     "name": "2027년도 MBK장학생 선발 요강.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156107/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[공통][교외] 2027학년도 제8기 더라이트 핸즈 '핸쏘꿈' 장학생 모",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276812/artclView.do",
+   "attachments": [
+    {
+     "name": "1. 2027_장학생 지원서_양식.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156108/download.do"
+    },
+    {
+     "name": "2. 2027_추천서_양식.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156109/download.do"
+    },
+    {
+     "name": "3. 2027_개인정보 수집이용제공및조회동의서_양식.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156110/download.do"
+    },
+    {
+     "name": "4. 2027_핸쏘꿈 8기_Q&A.jpg",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156111/download.do"
+    },
+    {
+     "name": "5. 2027_핸쏘꿈 8기_모집 포스터.jpg",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156112/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[공통][교외] 2027년도 백암복지재단 주거지원장학생(특화형매입임대주택입주자) 모집(~1",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276814/artclView.do",
+   "attachments": [
+    {
+     "name": "[붙임1] 특화형 매입임대주택(청년) 입주자 모집공고_백암복지재단.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156114/download.do"
+    },
+    {
+     "name": "[붙임2] 백암복지재단 장학관(특화형 매입임대주택) 소개.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156115/download.do"
+    },
+    {
+     "name": "[붙임3] 백암복지재단 주거지원장학생 신청 서류.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156116/download.do"
+    },
+    {
+     "name": "[붙임4] 주거지원장학생(특화형매입임대주택 입주자) 모집 Q&A.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156117/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[공통][교외] 2027 DB김준기문화재단 '드림리더 장학생' 선발 안내",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276815/artclView.do",
+   "attachments": [
+    {
+     "name": "(공고문)2027 DB김준기문화재단 '드림리더 장학생' 모집.docx",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156118/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[공통][교외] 용운장학재단 2027년 제40기 용운장학생 선발 안내(1/22)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276821/artclView.do",
+   "attachments": [
+    {
+     "name": "붙임) 2027년 용운장학재단 장학생 공개모집 요강.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156130/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[공통][교외] 2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집(~1/8)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/276822/artclView.do",
+   "attachments": [
+    {
+     "name": "1. 2027년 봉앤설 선순환장학금 선발 공고문.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156131/download.do"
+    },
+    {
+     "name": "2. 2027년 봉앤설 선순환장학금 엘리멘탈 트랙 신규 지원서.docx",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156132/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
   {
    "title": "2026학년도 2학기 동계방학 국가근로장학금(교내/교외) 선발 공지..",
    "url": "https://home.knu.ac.kr/HOME/knussw/sub.htm?nav_code=knu1619416593&mode=view&mv_data=aWR4PTIxODgmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=",
@@ -20,6 +145,16 @@
    "school": "경북대학교",
    "campus": "",
    "foundAt": "2026-12-17"
+  },
+  {
+   "title": "공통 2027학년도 20기 MBK장학생 선발 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/list.do?menuNo=200318#n-%EA%B3%B5%ED%86%B5%202027%ED%95%99%EB%85%84%EB%8F%84%2020%EA%B8%B0%20MBK%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EC%95%88%EB%82%B4",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-17",
+   "postId": "323846"
   },
   {
    "title": "장학 2026학년도 2학기 특별장학금 (주거비, 교통비, 근면숭실, 공인어학시험 장학금) 선발 안내",
@@ -83,6 +218,15 @@
    "foundAt": "2026-12-17"
   },
   {
+   "title": "2026 혁신인재장학금 지원 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5#n-2026%20%ED%98%81%EC%8B%A0%EC%9D%B8%EC%9E%AC%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%A7%80%EC%9B%90%20%EC%95%88%EB%82%B4",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
    "title": "[External Scholarship] 2027-1 Ilwoo Foundation Scholarship Announcement(국제학생 대상 장학금)",
    "url": "https://www.inha.ac.kr/bbs/kr/8/46484/artclView.do",
    "attachments": [
@@ -135,6 +279,15 @@
    ],
    "deadlineHint": null,
    "school": "한국방송통신대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[교외-1/18]2027학년도 MBK장학재단 MBK장학생 선발 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do#n-%5B%EA%B5%90%EC%99%B8-1%2F18%5D2027%ED%95%99%EB%85%84%EB%8F%84%20MBK%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8%20MBK%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EC%95%88%EB%82%B4(%EC%9E%AC%EB%8B%A8",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
    "campus": "",
    "foundAt": "2026-12-17"
   },
@@ -223,6 +376,20 @@
    "attachments": [],
    "deadlineHint": null,
    "school": "서강대학교",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "2027학년도 1학기 대학배정장학금 (진리/자유) 1차 신청 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945040/artclView.do",
+   "attachments": [
+    {
+     "name": "(학생)_2027-1학기_대학배정장학금_신청안내(1차)_첨부파일.hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016165/download.do"
+    }
+   ],
+   "deadlineHint": "신청 기간: 2026. 12. 22.(화) 10:00 ~ 2027. 1. 15.(금) 17:00 * 신청 자격 1) 2027-1학기 재학생/복학",
+   "school": "연세대학교",
    "campus": "",
    "foundAt": "2026-12-17"
   },
