@@ -21,40 +21,6 @@
     }
    ]
   },
-  "act-0aon1wk": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-f343706053bec182",
-     "attach": null,
-     "hash": "f343706053bec182",
-     "role": "content",
-     "formStart": "",
-     "why": "공모전의 참가대상·접수기간·상금·주제·일정·주최가 담긴 홍보 포스터입니다."
-    }
-   ]
-  },
-  "act-18492l2": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-0f089f8351cd9990",
-     "attach": "Attachment [교수학습센터] (모집공고문) 2026_학생_AI_활용사례_공모전.pdf",
-     "hash": "0f089f8351cd9990",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 개요·주제·부문별 규격·접수 방법·시상·유의사항을 담은 모집 공고문입니다."
-    },
-    {
-     "file": "text-6a6ff678a66f5c55",
-     "attach": null,
-     "hash": "6a6ff678a66f5c55",
-     "role": "content",
-     "formStart": "",
-     "why": "접수 기간·시상 내역·참가 대상·출품 형식을 요약한 홍보 포스터입니다."
-    }
-   ]
-  },
   "act-19mr07f": {
    "at": "2026-12-01",
    "docs": [
@@ -91,19 +57,6 @@
      "role": "content",
      "formStart": "",
      "why": "세미나 일시·장소·발표자·주요 내용을 담은 안내 포스터로 학생이 채우는 서식이 없습니다."
-    }
-   ]
-  },
-  "act-0np4eel": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-061b213846a97455",
-     "attach": null,
-     "hash": "061b213846a97455",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 주제·접수 기간·참가 대상·상금·일정·주최 등을 담은 공모전 홍보 포스터입니다."
     }
    ]
   },
@@ -304,35 +257,6 @@
      "role": "mixed",
      "formStart": "[별첨1] 개인정보 및 저작권 동의서",
      "why": "앞부분은 지원 안내문이고 뒷부분에 개인정보 동의서·신청서·보고서 서식이 들어 있습니다."
-    }
-   ]
-  },
-  "act-10jzmu4": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-61da2284d1a26474",
-     "attach": null,
-     "hash": "61da2284d1a26474",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 주제·참가대상·시상·접수 방법·기간·제출서류가 담긴 공모전 포스터입니다."
-    },
-    {
-     "file": "text-T-50aa1b58b25d7422",
-     "attach": null,
-     "hash": "T-50aa1b58b25d7422",
-     "role": "other",
-     "formStart": "",
-     "why": "강원대학교 공모안내 게시판 목록 화면으로 이 공고의 내용이 없습니다."
-    },
-    {
-     "file": "form-1iyt9c-1.hwp",
-     "attach": "아이디어 공모전 작성 양식(신청서 등).hwp",
-     "hash": "e25d8ef46c51edfd",
-     "role": "form",
-     "formStart": "",
-     "why": "참가신청서·개인정보 수집·이용 동의서·제안서 양식으로 학생이 직접 채워 내는 서식만 들어 있습니다."
     }
    ]
   },
@@ -1859,7 +1783,41 @@
      "why": "SAF 방문학생·IES 해외 인턴십 대면 설명회의 일시와 장소를 알리는 포스터 그림입니다."
     }
    ]
+  },
+  "act-09dglap": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "text-20dfed464d0b1909",
+     "attach": null,
+     "hash": "20dfed464d0b1909",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 직무·자격·일정·지원 방법을 담은 채용 안내 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-0a1i0ko": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "text-aa325175acc48b71",
+     "attach": null,
+     "hash": "aa325175acc48b71",
+     "role": "content",
+     "formStart": "",
+     "why": "모집일정·지원자격·활동혜택·지원방법이 담긴 한국어 모집 포스터입니다."
+    },
+    {
+     "file": "text-049795310e7c6cc1",
+     "attach": null,
+     "hash": "049795310e7c6cc1",
+     "role": "content",
+     "formStart": "",
+     "why": "같은 모집 내용을 영어로 안내한 포스터입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-17"
+ "updatedAt": "2026-12-18"
 }
