@@ -195,158 +195,6 @@
    "pdfs": [],
    "problems": []
   },
-  "act-0np4eel": {
-   "name": "[외부] 2026 비 마이 에이전트(be my agent) 공모전",
-   "hash": "aafb1121beadeb8a",
-   "at": "2026-12-02",
-   "readAt": "2026-12-01",
-   "cardHash": "636444f0248ecdbf",
-   "summary": "고친 것 없음",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "주제: 새로운 가치 분야에는 카카오 서비스와의 연계도 포함"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 작품 제출 마감 12월 11일(금) 15:00"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-061b213846a97455",
-     "attach": null,
-     "hash": "061b213846a97455",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 주제·접수 기간·참가 대상·상금·일정·주최 등을 담은 공모전 홍보 포스터로, 학생이 채우는 서식이 없습니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-0aon1wk": {
-   "name": "2026 비 마이 에이전트(Be My Agent) 공모전 안내",
-   "hash": "063048ecb70b4264",
-   "at": "2026-12-02",
-   "readAt": "2026-12-01",
-   "cardHash": "8e94738217386840",
-   "summary": "고친 것 없음",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 작품심사 12.15(화) – 12.18(금)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 시상식 12.23(수)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "일정: 작품심사 12.15(화) – 12.18(금), 시상식 12.23(수)"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-f343706053bec182",
-     "attach": null,
-     "hash": "f343706053bec182",
-     "role": "content",
-     "formStart": "",
-     "why": "공모전의 참가대상·접수기간·상금·주제·일정·주최가 담긴 홍보 포스터로, 학생이 채우는 서식이 없습니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-18492l2": {
-   "name": "[일반] [교수학습센터] 2026 학생 AI 활용사례 공모전(~12. 27(일), 총상금180만원)",
-   "hash": "1cfd71807bdf6071",
-   "at": "2026-12-02",
-   "readAt": "2026-12-01",
-   "cardHash": "9141c0c4d9d7fbcd",
-   "summary": "고친 것 없음",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "주제: 세 주제 중 하나를 선택(택 1)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "선발 규모: 최우수상·우수상 부문별 각 1명, 총 8명"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 과제대필·대작 등 학업 윤리 위반이나 타 공모전 수상작·타인 저작물 표절·도용이 확인될 경우 수상 취소 및 상금이 환수됩니다"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 수상작은 광운대학교 대표 홈페이지·교수학습센터 홈페이지·SNS·성과보고서·교육 자료 등 비영리·교육적 목적으로 공개·활용될 수 있습니다"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 시상금(문화상품권) 지급 기준은 본교 학칙 및 대학혁신지원사업 집행 지침에 따릅니다"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "주제: 아래 세 주제 중 하나를 선택"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 타 공모전 수상작·타인 저작물 표절·도용이 확인될 경우 수상 취소 및 상금이 환수됩니다"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 수상작은 대학 홈페이지·교수학습센터 홈페이지·SNS·성과보고서·교육 자료 등 비영리·교육적 목적으로 공개·활용될 수 있습니다"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-0f089f8351cd9990",
-     "attach": "Attachment [교수학습센터] (모집공고문) 2026_학생_AI_활용사례_공모전.pdf",
-     "hash": "0f089f8351cd9990",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 개요·주제·부문별 규격·접수 방법·시상·유의사항을 담은 모집 공고문이며 학생이 채우는 서식은 들어 있지 않습니다."
-    },
-    {
-     "file": "text-6a6ff678a66f5c55",
-     "attach": null,
-     "hash": "6a6ff678a66f5c55",
-     "role": "content",
-     "formStart": "",
-     "why": "접수 기간·시상 내역·참가 대상·출품 형식을 요약한 홍보 포스터입니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
   "act-1x6lkkh": {
    "name": "[일반] [로봇특성화대학사업단][초청강연 안내] 광운대학교 로봇학부–SDU 세미나 개최 (12/3, 오후 3",
    "hash": "561cf82a23a3a0ba",
@@ -745,99 +593,6 @@
      "name": "Attachment 아이디어 공모전 작성 양식(신청서 등).hwp",
      "verdict": "broken",
      "why": "원본 [A3]에 있는 개인정보 수집·이용 동의서 쪽과 「개인 또는 팀원 각각 작성하여 스캔 후 첨부」 안내가 빠지고 참가신청서와 제안서 두 쪽만 들어 있습니다.",
-     "at": "2026-12-02"
-    }
-   ]
-  },
-  "act-10jzmu4": {
-   "name": "한국도로교통공단 대국민 친환경‧탄소중립 아이디어 공모전",
-   "hash": "02da8c092d6b2a7e",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "359d5183c67a9b9f",
-   "summary": "모든 줄에 원문 근거를 달고 접수 양식 주소를 따로 나눴으며, 신청 양식에 적힌 제안서 5페이지 이내 규격과 서류 미반환·저작권 귀속 유의사항을 notes 에 더했습니다.",
-   "changes": [
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "공단 홈페이지에서 양식을 내려받아 작성합니다."
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "add",
-     "text": "양식 내려받는 곳: www.koroad.or.kr"
-    },
-    {
-     "field": "apply",
-     "label": "접수 방법",
-     "kind": "remove",
-     "text": "공단 홈페이지(www.koroad.or.kr)에서 양식을 내려받아 작성합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "규격: 제안서는 제공된 양식을 바탕으로 5페이지 이내로 작성합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 접수된 서류는 반환하지 않으며, 채택된 모든 제출물의 저작권은 도로교통공단에 귀속됩니다."
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-61da2284d1a26474",
-     "attach": null,
-     "hash": "61da2284d1a26474",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 주제·참가대상·시상·제출 방법·공모기간·제출서류·심사방법이 담긴 공모전 포스터입니다."
-    },
-    {
-     "file": "text-T-50aa1b58b25d7422",
-     "attach": null,
-     "hash": "T-50aa1b58b25d7422",
-     "role": "other",
-     "formStart": "",
-     "why": "강원대학교 공모안내 게시판 목록 화면으로 이 공고의 내용이 없습니다."
-    },
-    {
-     "file": "form-1iyt9c-1.hwp",
-     "attach": "아이디어 공모전 작성 양식(신청서 등).hwp",
-     "hash": "e25d8ef46c51edfd",
-     "role": "form",
-     "formStart": "",
-     "why": "참가신청서·개인정보 수집·이용 동의서·제안서 양식으로 학생이 직접 채워 내는 서식만 들어 있습니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "form",
-     "file": "forms-pdf/act-10jzmu4/1-아이디어_공모전_작성_양식_신청서_등_.pdf",
-     "name": "아이디어 공모전 작성 양식(신청서 등).hwp",
-     "bytes": 114266,
-     "verdict": "broken",
-     "why": "원본 [A3]에 있는 개인정보 수집·이용 동의서 쪽이 빠지고 참가신청서(1쪽)와 제안서(2쪽)만 들어 있습니다."
-    }
-   ],
-   "problems": [
-    {
-     "kind": "pdf-broken",
-     "doc": "아이디어 공모전 작성 양식(신청서 등).hwp",
-     "reason": "앱에 올렸던 신청서 사본 「아이디어 공모전 작성 양식(신청서 등).hwp」의 변환이 잘못됐습니다 — 원본 [A3]에 있는 개인정보 수집·이용 동의서 쪽이 빠지고 참가신청서(1쪽)와 제안서(2쪽)만 들어 있습니다.. 이 사본은 앱에서 내렸습니다 — 학생에게는 올린 원본 파일만 보입니다.",
-     "check": "원본 첨부를 열어 확인해 주세요(원본이 바뀌거나 변환 방법을 고치면 로봇이 사본을 다시 만듭니다)."
-    }
-   ],
-   "dropped": [
-    {
-     "kind": "form",
-     "name": "아이디어 공모전 작성 양식(신청서 등).hwp",
-     "verdict": "broken",
-     "why": "원본 [A3]에 있는 개인정보 수집·이용 동의서 쪽이 빠지고 참가신청서(1쪽)와 제안서(2쪽)만 들어 있습니다.",
      "at": "2026-12-02"
     }
    ]
@@ -8337,7 +8092,297 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "act-09dglap": {
+   "name": "[현장실습운영팀] 2027학년도 1학기 올거나이즈 코리아 현장실습 모집 공고",
+   "hash": "139f48d665333c31",
+   "at": "2026-12-18",
+   "readAt": "2026-12-18",
+   "cardHash": "0d7d8923bab653cc",
+   "summary": "혜택 칸의 '정규직 전환형 인턴'(채용 형태)을 notes로 옮기고 정규직 전환 줄을 원문 근거에 맞게 나눴으며, 접수 방법 줄에 섞인 '리뷰 후 기업 지원 경로 안내'를 유의사항으로 분리하고 서류 이름을 원문대로('첨부파일 참조') 고쳤습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "우수자에게 정규직 전환 기회 제공"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "정규직 전환형 인턴"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "인턴십 종료 전 업무 성과와 조직 적합성을 평가해 우수자에게 정규직 전환 기회 제공"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "기업 채용 홈페이지로 개별 지원하지 말고, 반드시 교내 제출 기한 내에 현장실습운영팀으로 지원서 및 포트폴리오 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "기업 채용 홈페이지로 개별 지원하지 말고 교내 제출 기한 내에 현장실습운영팀으로 지원서 및 포트폴리오를 제출해야 하며, 리뷰 후 기업 지원 경로를 별도로 안내"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "지원서 1부(첨부파일 참조)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "지원서 1부(첨부파일 양식)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 채용 형태 정규직 전환형 인턴"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 리뷰 후 기업 지원 경로를 별도로 안내 예정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 현장실습 참여 자격 및 세부 요건은 2026학년도 1학기 현장실습 참여 학생 모집 공고를 참고해 지원 전 반드시 확인"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "후속 지원: 인턴십 종료 전 업무 성과와 조직 적합성을 평가"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 현장실습 참여 자격 및 세부 요건은 2026학년도 1학기 현장실습 참여 학생 모집 공고를 지원 전 반드시 확인"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-20dfed464d0b1909",
+     "attach": null,
+     "hash": "20dfed464d0b1909",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 직무·자격·근무 조건·전형 일정·지원 방법을 담은 채용 안내 포스터 그림으로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0a1i0ko": {
+   "name": "[국제교류] 2027년 제22기 대한민국 바로알림단(Friends of Korea) 모집 안내",
+   "hash": "a6a7e973b711e46e",
+   "at": "2026-12-18",
+   "readAt": "2026-12-18",
+   "cardHash": "ee0cecf8baec6f2e",
+   "summary": "지원 방법 줄에서 중복된 주소와 원문에 없는 '온라인으로'를 정리해 줄을 나누고, 공고문 사본에 있는 우대사항·활동 형식(팀 4~5인)·PC 지원·지원서 관련 유의사항을 채웠습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "외국인은 단원으로서 활동할 수 있는 수준의 한국어 구사가 가능한 분"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "외국인은 단원으로 활동할 수 있는 수준의 한국어 구사가 가능한 분"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "영어와 제2외국어(중국어, 일본어, 러시아어, 스페인어, 프랑스어, 인도네시아어 등)를 동시에 구사할 수 있는 분(공인 어학성적 보유자 우대)"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "어문학, 언론·미디어학, 국제관계·국제통상학과 등 관련 분야 전공자"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "언론, 문화홍보, 국제교류 등 관련 분야 종사자"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "오류시정, 콘텐츠 제작 활동 또는 정부·공공기관 근무 경력이 있는 분"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "인스타그램, 유튜브 등 SNS를 활발하게 운영 중인 분"
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "해외교류 활동을 하는 교환학생, 유학생 등(해외거주자 우대)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "한국바로알림서비스에 로그인(회원가입 필요)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "지원서와 2분 내외 자기소개영상 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "지원서 보기 버튼이 활성화되면 지원 완료"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "모바일이 아닌 PC로 지원"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "한국바로알림서비스(www.factsaboutkorea.go.kr)에 로그인(회원가입 필요)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "지원서와 자기소개영상을 온라인으로 제출하며, 지원서 보기 버튼이 활성화되면 지원 완료"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "참가 형태: 개인 및 팀(4~5인)별 활동 병행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "참가 형태: 팀은 운영 담당자가 편성하여 공지 예정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 한국바로알림서비스 누리집을 통해 제출된 지원서만 유효함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 임시저장 상태인 지원서는 마감 전까지 수정 가능"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 최종 제출된 지원서는 수정 불가"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 접수된 서류는 심사 목적으로만 활용되며 일체 반환하지 않음"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 지원서 내용이 사실과 다를 경우 선발에서 제외"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-aa325175acc48b71",
+     "attach": null,
+     "hash": "aa325175acc48b71",
+     "role": "content",
+     "formStart": "",
+     "why": "모집일정·지원자격·활동혜택·지원방법이 담긴 한국어 모집 포스터입니다."
+    },
+    {
+     "file": "text-049795310e7c6cc1",
+     "attach": null,
+     "hash": "049795310e7c6cc1",
+     "role": "content",
+     "formStart": "",
+     "why": "같은 모집 내용을 영어로 안내한 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "doc",
+     "file": "docs-pdf/act-0a1i0ko/1-Attachment_제22기_대한민국_바로알림단_Friends_of_Korea_모집_공고문.pdf",
+     "name": "Attachment 제22기 대한민국 바로알림단(Friends of Korea) 모집 공고문.hwpx",
+     "bytes": 159665,
+     "verdict": "ok",
+     "why": "원문 첨부 중 같은 문서는 없으나, 두 쪽에 걸쳐 이 글의 제22기 바로알림단 모집 공고문(개요·우대사항·일정·지원 방법·혜택·유의사항)이 표까지 온전히 읽힙니다."
+    }
+   ],
+   "problems": []
+  },
+  "act-0zhbl7j": {
+   "name": "[과학기술정보통신부] AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진",
+   "hash": "016e432f5d19d41e",
+   "at": "2026-12-18",
+   "readAt": "2026-12-18",
+   "cardHash": "b3ffb11ce91588c2",
+   "summary": "원문 본문에는 공고 제목과 주최, 문의처만 있고 첨부 내용은 실리지 않아 자격·혜택·마감은 채울 수 없습니다. 담당자와 전화번호를 한 줄에 함께 적은 문의 줄을 원문 근거에 맞게 둘로 나누었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 담당자 김선용"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 연락처 044-202-4757"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "문의: 담당자 김선용, 044-202-4757"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-17"
+ "updatedAt": "2026-12-18"
 }
