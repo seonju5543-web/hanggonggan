@@ -5,7 +5,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSeq=257": {
   "ok": true,
@@ -309,7 +309,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.ikef.or.kr/page.php?id=%2Fkj%2Fscholar_schedule": {
   "ok": true,
@@ -317,7 +317,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://foundation.miraeasset.com/ko/news/notice/list.do": {
   "ok": false,
@@ -345,7 +345,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://paan.or.kr/": {
   "ok": false,
@@ -389,7 +389,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.iljufoundation.org/homepage/index.do": {
   "ok": false,
@@ -457,7 +457,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.sookmyung.ac.kr/kr/news/event.do": {
   "ok": false,
@@ -473,7 +473,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.seoultech.ac.kr/service/board/rec": {
   "ok": true,
@@ -481,7 +481,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do": {
   "ok": false,
@@ -497,7 +497,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do": {
   "ok": false,
@@ -533,7 +533,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.emons.co.kr/company/notice/notice_list.php": {
   "ok": false,
@@ -557,7 +557,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://parkseoboscholarship.org/26": {
   "ok": true,
@@ -565,7 +565,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  },
  "https://www.insulationkorea.co.kr/board/charity/board_list.php": {
   "ok": false,
@@ -581,6 +581,6 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-17"
  }
 }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16",
+ "updatedAt": "2026-12-17",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -31065,18 +31065,19 @@
    "kindConfidence": "low",
    "kindFrom": "로봇(원문) 2026-12-16",
    "provider": "주관 기관 원문 확인",
-   "amount": "금액 원문 확인",
-   "amountValue": 0,
-   "deadline": null,
+   "amount": "200만원",
+   "amountValue": 2000000,
+   "deadline": "2027-01-03",
    "listedAt": "2026-12-16",
-   "period": "접수 기간 원문 확인",
+   "period": "접수 기간 ~2027-01-03",
    "summary": "경희대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
     "selective": true,
     "schoolOnly": "경희대학교"
    },
    "documents": [
-    "지원 자격·제출 서류는 원문 공고에서 확인"
+    "웹품형식의 지원서: 지원서작성하기□",
+    "아래의 모든질문에영어로답변한2분이내의 셀프인터뷰영상파일"
    ],
    "duplicable": true,
    "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
@@ -31095,7 +31096,39 @@
     }
    ],
    "sourceUrl": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323838",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "deadlineFrom": "공고문 첨부(OCR)",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "지원자격 : 2026년9월1일부터12월31일까지 주한영국문화원을통해 1ELTS시험을응시하",
+    "고성적을제출할 수있는분",
+    "Overall 5.5 이상의 성적(일반, UKVI, 해당 기간 내 응시한 One Skill Retake 성적표",
+    "모두가능)",
+    "한국어와영어로모두소통이가능한분",
+    "지원한 학교, 기업,또는기관으로부터 최소1건의Conditional offer 혹은",
+    "Confirmed Offer를받은분",
+    "대학 학부 정규 과정, 대학 예비과정(Foundation 등),교환학생, 직업연수 또는 취업",
+    "시작일이2027년1-9월사이인분",
+    "지원자제출서류",
+    "●웹품형식의 지원서: 지원서작성하기□",
+    "아래의 모든질문에영어로답변한2분이내의 셀프인터뷰영상파일",
+    "본웹페이지의 하단에서영상촬영가이드라인을다운로드받아 그에 맞추어제출",
+    "1. Which country do you want to qo? What made you choose your destination?"
+   ],
+   "excerpts": [
+    "지원자격 : 2026년9월1일부터12월31일까지 주한영국문화원을통해 1ELTS시험을응시하"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 2000000,
+    "ratio": 0,
+    "min": 2000000,
+    "max": 2000000,
+    "raw": "장학 금액: 각2,000,000원(8.8%의 세금 적용) 브랜드 앨버서더활동 기간:2027년3월-2028년2월 활동 내용:영국문화원 온라인채널에서자신의 유학·취업경험과ELTS학습 노하 우를공유하는콘텐츠제작"
+   },
+   "amountFrom": "공고 원문"
   }
  ]
 }
