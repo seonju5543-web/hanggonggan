@@ -2516,6 +2516,74 @@
    "school": "www.skku.edu",
    "none": "포스터로 쓸 그림 없음 (QR 코드로 보임 · 여러 글에 같은 그림(공통 그림))",
    "v": 2
+  },
+  "act-0gmioxt": {
+   "at": "2026-12-18",
+   "school": "www.kosaf.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-youthContent-10907": {
+   "at": "2026-12-18",
+   "school": "www.youthcenter.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "act-09dglap": {
+   "at": "2026-12-18",
+   "school": "www.sungshin.ac.kr",
+   "file": "data/act-posters/0cf89266b73a2526.webp",
+   "src": "http://www.sungshin.ac.kr/editorUpload/images/000815/20261217180349996_5NE7SV86.jpg",
+   "v": 2,
+   "noRobots": true
+  },
+  "api-vol1365-3548919": {
+   "at": "2026-12-18",
+   "school": "1365.go.kr",
+   "file": "data/act-posters/dbd914347a2708f9.webp",
+   "src": "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3548919&sn=1",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1tniva6": {
+   "at": "2026-12-18",
+   "school": "www.skku.edu",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3555402": {
+   "at": "2026-12-18",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1dloum1": {
+   "at": "2026-12-18",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-vol1365-3555588": {
+   "at": "2026-12-18",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3563458": {
+   "at": "2026-12-18",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3552946": {
+   "at": "2026-12-18",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
   }
  },
  "srcSeen": {
@@ -2707,6 +2775,9 @@
    ],
    "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3556635&sn=2": [
     "api-vol1365-3556635"
+   ],
+   "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3548919&sn=1": [
+    "api-vol1365-3548919"
    ]
   },
   "sejong.korea.ac.kr": {
@@ -3137,6 +3208,9 @@
    ],
    "http://www.sungshin.ac.kr/editorUpload/images/000815/20261217173403566_OOSNNHG0.png": [
     "act-1v5lenh"
+   ],
+   "http://www.sungshin.ac.kr/editorUpload/images/000815/20261217180349996_5NE7SV86.jpg": [
+    "act-09dglap"
    ]
   },
   "dep.hufs.ac.kr": {
