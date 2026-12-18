@@ -3,6 +3,26 @@
  "updatedAt": "2026-12-18",
  "schools": 43,
  "files": {
+  "고려대학교 세종캠퍼스": {
+   "file": "n1ch7t87.json",
+   "count": 22
+  },
+  "서강대학교": {
+   "file": "n14n199r.json",
+   "count": 41
+  },
+  "성균관대학교": {
+   "file": "n1x6ubj9.json",
+   "count": 49
+  },
+  "건국대학교": {
+   "file": "nmpm6i7.json",
+   "count": 42
+  },
+  "가천대학교": {
+   "file": "nzzc8bm.json",
+   "count": 44
+  },
   "연세대학교": {
    "file": "nz3ew5y.json",
    "count": 45
@@ -11,10 +31,6 @@
    "file": "n1or8oiw.json",
    "count": 57
   },
-  "건국대학교": {
-   "file": "nmpm6i7.json",
-   "count": 41
-  },
   "고려대학교": {
    "file": "n1lw6ycq.json",
    "count": 36
@@ -22,10 +38,6 @@
   "명지대학교": {
    "file": "ntyl0r5.json",
    "count": 20
-  },
-  "가천대학교": {
-   "file": "nzzc8bm.json",
-   "count": 43
   },
   "국민대학교": {
    "file": "n1tasrsl.json",
@@ -55,21 +67,9 @@
    "file": "n19cz03g.json",
    "count": 59
   },
-  "성균관대학교": {
-   "file": "n1x6ubj9.json",
-   "count": 48
-  },
   "경희대학교": {
    "file": "n1w4hprp.json",
    "count": 38
-  },
-  "고려대학교 세종캠퍼스": {
-   "file": "n1ch7t87.json",
-   "count": 20
-  },
-  "서강대학교": {
-   "file": "n14n199r.json",
-   "count": 40
   },
   "숭실대학교": {
    "file": "nmljo8t.json",
