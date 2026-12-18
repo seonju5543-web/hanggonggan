@@ -11117,66 +11117,13 @@
  },
  "auto-bbssc58945047artclviewdo": {
   "name": "주한영국문화원 IELTS 도전 장학생 선발 안내",
-  "hash": "e6133b5b5c98774a",
-  "tries": 0,
-  "done": true,
+  "hash": "964c01c1485a63c3",
+  "tries": 1,
+  "done": false,
   "usd": 0.0422,
   "at": "2026-12-18",
   "mode": "ai",
-  "raw": {
-   "title": "주한영국문화원 IELTS 도전 장학생 선발 안내",
-   "host": "주한영국문화원",
-   "eligibility": [
-    {
-     "text": "2027년 1-9월에 학부 유학, 교환학생, 취업이 예정된 학생",
-     "quote": "2027년 1-9월에 학부 유학, 교환학생, 취업이 예정된 분들"
-    },
-    {
-     "text": "2026년 9월 1일부터 12월 31일까지 주한영국문화원을 통해 IELTS 시험에 응시하고, 받은 성적을 제출할 수 있는 학생",
-     "quote": "2026년 9월 1일부터 12월 31일까지 주한영국문화원을 통해 IELTS 시험을 응시하고 받은 성적을 제출할 수 있는 분"
-    },
-    {
-     "text": "지원한 학교나 기관에서 conditional offer(또는 unconditional offer)를 적어도 1개 받은 학생",
-     "quote": "지원한 학교나 기관에서 적어도 1개의 conditional offer(혹은 unconditional offer)를 받은 분"
-    }
-   ],
-   "excludes": [],
-   "priority": [],
-   "amount": [
-    {
-     "text": "1인당 200만원",
-     "quote": "각 200만원의 장학금"
-    }
-   ],
-   "deadline": {
-    "date": "2027-01-03",
-    "quote": "2027년 1월 3일(일)"
-   },
-   "apply": [],
-   "documents": [
-    {
-     "text": "영국문화원 IELTS 성적표(Overall 5.5 이상)",
-     "quote": "Overall 5.5 이상의 영국문화원 IELTS 성적표"
-    },
-    {
-     "text": "온라인 지원서",
-     "quote": "온라인 지원서"
-    },
-    {
-     "text": "2분 분량의 셀프 인터뷰 영상",
-     "quote": "2분 분량의 셀프 인터뷰 영상"
-    }
-   ],
-   "notes": [
-    {
-     "text": "선발되면 1년 동안 브랜드 앰버서더로 활동하며 자신의 유학·취업 경험과 IELTS 학습 노하우를 공유하게 됩니다.",
-     "quote": "1년 간 브랜드 앰버서더로 활동하며 자신의 유학·취업 경험과 IELTS 학습 노하우를 공유할 수 있는 기회"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": []
-  }
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cJQ7AiQLK76UaS5oWz, path: /v1/messages, type: invali"
  },
  "auto-2748viewdocurrentpageno1": {
   "name": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
@@ -11426,5 +11373,13 @@
     }
    ]
   }
+ },
+ "auto-zc3cnavcodeknu1619416593-1visplo": {
+  "name": "2026학년도 2학기 동계방학 국가근로장학금(교내/교외) 선발 공지..",
+  "hash": "9a7a6252a971f7b6",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cJR8BeuKfGRkqoof3a, path: /v1/messages, type: invali"
  }
 }

@@ -21,79 +21,6 @@
     }
    ]
   },
-  "act-19mr07f": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-b34ad052fdaa864a",
-     "attach": null,
-     "hash": "b34ad052fdaa864a",
-     "role": "content",
-     "formStart": "",
-     "why": "대회 과제·일정·참가 자격·시상·접수 방법이 담긴 대회 포스터입니다."
-    }
-   ]
-  },
-  "act-1agptac": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-08840ae29430563c",
-     "attach": null,
-     "hash": "08840ae29430563c",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 주제·참가대상·시상·제출방법·기간 등을 담은 공모전 포스터입니다."
-    }
-   ]
-  },
-  "act-1x6lkkh": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-05e74713d6761c18",
-     "attach": null,
-     "hash": "05e74713d6761c18",
-     "role": "content",
-     "formStart": "",
-     "why": "세미나 일시·장소·발표자·주요 내용을 담은 안내 포스터로 학생이 채우는 서식이 없습니다."
-    }
-   ]
-  },
-  "act-0ljoov3": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-797c67e4b18344ae",
-     "attach": null,
-     "hash": "797c67e4b18344ae",
-     "role": "content",
-     "formStart": "",
-     "why": "행사 일정·프로그램·오픈 챌린지 안내가 담긴 포스터 그림입니다."
-    }
-   ]
-  },
-  "act-0dw5tte": {
-   "at": "2026-12-01",
-   "docs": [
-    {
-     "file": "text-117c00847ca6d698",
-     "attach": null,
-     "hash": "117c00847ca6d698",
-     "role": "content",
-     "formStart": "",
-     "why": "세미나 일시·장소·주제·주최를 안내하는 포스터입니다."
-    },
-    {
-     "file": "text-c06988598e3b6320",
-     "attach": null,
-     "hash": "c06988598e3b6320",
-     "role": "content",
-     "formStart": "",
-     "why": "세미나 세부 일정(프로그램)을 안내하는 읽는 글입니다."
-    }
-   ]
-  },
   "act-1c1sf7k": {
    "at": "2026-12-02",
    "docs": [
@@ -146,67 +73,6 @@
      "role": "content",
      "formStart": "",
      "why": "모집 대상·기간·신청 방법·혜택을 담은 모집 포스터입니다."
-    }
-   ]
-  },
-  "act-0qfezqt": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-726c44b191338c90",
-     "attach": "1. 「서부공감 위피스쿨 18기」 멘토 모집 요강.pdf",
-     "hash": "726c44b191338c90",
-     "role": "content",
-     "formStart": "",
-     "why": "멘토 모집 요강으로 자격·제한·우대·일정·혜택·지원 방법이 담긴 읽는 글입니다."
-    },
-    {
-     "file": "text-967756299d439c83",
-     "attach": null,
-     "hash": "967756299d439c83",
-     "role": "content",
-     "formStart": "",
-     "why": "모집기간·대상·혜택·지원 방법을 알리는 포스터 그림입니다."
-    },
-    {
-     "file": "text-122da60b66a22fd7",
-     "attach": null,
-     "hash": "122da60b66a22fd7",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 대상·인원·전형 일정을 안내하는 포스터 그림입니다."
-    },
-    {
-     "file": "form-1o81sx-1.hwp",
-     "attach": "3. (한글) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.hwp",
-     "hash": "ded25742ea46d33d",
-     "role": "form",
-     "formStart": "",
-     "why": "지원자가 서명해 내는 개인정보 수집·이용·제공·조회 동의서(한글)입니다."
-    },
-    {
-     "file": "form-1o81sx-2.docx",
-     "attach": "3. (워드) 개인 정보 수집⋅이용⋅제공⋅조회 동의서.docx",
-     "hash": "1a3c92fb5f5b2c1c",
-     "role": "form",
-     "formStart": "",
-     "why": "지원자가 서명해 내는 개인정보 수집·이용·제공·조회 동의서(워드)입니다."
-    },
-    {
-     "file": "form-1o81sx-3.hwp",
-     "attach": "2. (한글) 서부공감 위피스쿨 18기 멘토 모집 지원서.hwp",
-     "hash": "8f7076fe9af610ae",
-     "role": "form",
-     "formStart": "",
-     "why": "지원자가 직접 작성하는 멘토 모집 지원서(한글) 서식입니다."
-    },
-    {
-     "file": "form-1o81sx-4.docx",
-     "attach": "2. (워드) 서부공감 위피스쿨 18기 멘토 모집 지원서.docx",
-     "hash": "d94eacc82676020f",
-     "role": "form",
-     "formStart": "",
-     "why": "지원자가 직접 작성하는 멘토 모집 지원서(워드) 서식입니다."
     }
    ]
   },
@@ -1845,5 +1711,5 @@
    ]
   }
  },
- "updatedAt": "2026-12-18"
+ "updatedAt": "2026-12-19"
 }
