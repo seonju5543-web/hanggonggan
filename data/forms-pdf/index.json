@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18",
+ "updatedAt": "2026-12-19",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -69,18 +69,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-21"
-   }
-  ],
-  "auto-archgbn0searchordersort0-0ty595g": [
-   {
-    "file": "auto-archgbn0searchordersort0-0ty595g/1-_서식_공로장학금_신청서_및_추천서_등.pdf",
-    "name": "(서식) 공로장학금 신청서 및 추천서 등.hwpx",
-    "pages": 5,
-    "bytes": 170668,
-    "srcBytes": 57261,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-27"
    }
   ],
   "auto-15nttno171952searchctgry": [
@@ -167,18 +155,6 @@
     "at": "2026-12-05"
    }
   ],
-  "auto-ervicenoticedetail521462": [
-   {
-    "file": "auto-ervicenoticedetail521462/1-미래인재장학_신청서_1_.pdf",
-    "name": "미래인재장학+신청서 (1).hwp",
-    "pages": 1,
-    "bytes": 72980,
-    "srcBytes": 37376,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   }
-  ],
   "auto-2bnum57138cate0qidx57138": [
    {
     "file": "auto-2bnum57138cate0qidx57138/1-서식1._국가근로장학생_지원서_학생_.pdf",
@@ -198,18 +174,6 @@
     "pages": 5,
     "bytes": 119069,
     "srcBytes": 40324,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   }
-  ],
-  "act-1w6a7lb": [
-   {
-    "file": "act-1w6a7lb/1-2026_KAU_AI_Builders_Challenge_제출서류_양식.pdf",
-    "name": "2026 KAU AI Builders Challenge 제출서류 양식.hwp",
-    "pages": 5,
-    "bytes": 157132,
-    "srcBytes": 57344,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-05"
@@ -386,6 +350,62 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-18"
    }
+  ],
+  "auto-ent2431276891artclviewdo": [
+   {
+    "file": "auto-ent2431276891artclviewdo/1-2026-2학기_교협_훕스리더장학금_신청서.pdf",
+    "name": "2026-2학기 교협 훕스리더장학금 신청서.hwp",
+    "pages": 7,
+    "bytes": 240878,
+    "srcBytes": 67072,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-19"
+   },
+   {
+    "file": "auto-ent2431276891artclviewdo/2-02_HUFS_Leader_장학금_지원_서류_학생_제출용_.pdf",
+    "name": "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx",
+    "pages": 6,
+    "bytes": 244382,
+    "srcBytes": 28472,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-19"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-0wucgq1": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-0wucgq1/1-붙임2._국가근로장학생_서약서_양식.pdf",
+    "name": "붙임2. 국가근로장학생 서약서 양식.hwp",
+    "pages": 1,
+    "bytes": 115613,
+    "srcBytes": 57856,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-19"
+   },
+   {
+    "file": "auto-5menuid100ptabno5siteno2-0wucgq1/2-붙임3._국가근로장학생_포기서_양식.pdf",
+    "name": "붙임3. 국가근로장학생 포기서 양식.hwp",
+    "pages": 1,
+    "bytes": 62204,
+    "srcBytes": 134656,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-19"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0l175ha": [
+   {
+    "file": "auto-amepagescholarshipnotice-0l175ha/1-신상카드-2027.pdf",
+    "name": "신상카드-2027.hwp",
+    "pages": 1,
+    "bytes": 70878,
+    "srcBytes": 38912,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-19"
+   }
   ]
  },
  "roles": {
@@ -398,6 +418,15 @@
   "auto-oardid323691menuno200318": {
    "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx": "form"
   },
+  "auto-ent2431276891artclviewdo": {
+   "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx": "form"
+  },
+  "auto-5menuid100ptabno5siteno2-0wucgq1": {
+   "붙임3. 국가근로장학생 포기서 양식.hwp": "form"
+  },
+  "auto-amepagescholarshipnotice-0l175ha": {
+   "신상카드-2027.hwp": "form"
+  },
   "act-1dloum1": {
    "(양식) 해외파견 승인서.hwp": "form"
   },
@@ -409,9 +438,6 @@
   },
   "act-0vb1r3t": {
    "고신역사기념관 방문 소감문 · 영상 공모전 양식.hwpx": "form"
-  },
-  "act-1w6a7lb": {
-   "2026 KAU AI Builders Challenge 제출서류 양식.hwp": "form"
   }
  },
  "rejected": {
