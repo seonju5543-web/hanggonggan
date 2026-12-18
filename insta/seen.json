@@ -6393,6 +6393,84 @@
    "dir": "insta/pub/2700348001",
    "at": "2026-12-18",
    "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700011002",
+   "org": "대상문화재단",
+   "name": "장학생",
+   "due": "2027-01-20",
+   "school": null,
+   "tplNo": 4,
+   "cards": 5,
+   "dir": "insta/pub/2700011002",
+   "at": "2026-12-18",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700071009",
+   "org": "영천시장학회",
+   "name": "관내대학재학생 생활비지원",
+   "due": "2027-03-10",
+   "school": null,
+   "tplNo": 3,
+   "cards": 5,
+   "dir": "insta/pub/2700071009",
+   "at": "2026-12-18",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700071008",
+   "org": "영천시장학회",
+   "name": "관외대학생 생활비지원",
+   "due": "2027-03-10",
+   "school": null,
+   "tplNo": 2,
+   "cards": 5,
+   "dir": "insta/pub/2700071008",
+   "at": "2026-12-18",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700071010",
+   "org": "영천시장학회",
+   "name": "관외대학재학생 교통비지원",
+   "due": "2027-03-10",
+   "school": null,
+   "tplNo": 1,
+   "cards": 5,
+   "dir": "insta/pub/2700071010",
+   "at": "2026-12-18",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2703883001",
+   "org": "문암장학문화재단",
+   "name": "장학생",
+   "due": "2027-01-22",
+   "school": null,
+   "tplNo": 3,
+   "cards": 5,
+   "dir": "insta/pub/2703883001",
+   "at": "2026-12-18",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2701105001",
+   "org": "화정장학회",
+   "name": "장학생",
+   "due": "2027-01-22",
+   "school": null,
+   "tplNo": 2,
+   "cards": 4,
+   "dir": "insta/pub/2701105001",
+   "at": "2026-12-18",
+   "dates": "absolute"
   }
  ]
 }
