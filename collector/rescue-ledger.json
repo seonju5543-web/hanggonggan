@@ -1028,11 +1028,11 @@
   "attGap": 0
  },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71122": {
-  "ok": "2026-12-12",
-  "at": "2026-12-12",
+  "ok": "2026-12-19",
+  "at": "2026-12-19",
   "tries": 0,
   "name": "[장학안내] [한국농수산식품유통공사] 「aT 꿈씨앗 장학금」 장학생 선발 ...",
-  "att": "2026-12-12",
+  "att": "2026-12-19",
   "attSeen": 0,
   "attGap": 0
  },
@@ -1210,11 +1210,11 @@
   "attGap": 0
  },
  "https://www.sogang.ac.kr/ko/detail/552010?bbsconfigfk=141&namepage=ScholarshipNotice": {
-  "tries": 4,
-  "at": "2026-12-12",
+  "tries": 5,
+  "at": "2026-12-19",
   "minBody": 100,
   "name": "[교외] 아이들과미래재단 그루터기 학습멘토링 대학생 멘토 모집 안내(12/28 마감, 장학금 200만원)",
-  "att": "2026-12-12",
+  "att": "2026-12-19",
   "attSeen": 0,
   "attGap": 0
  },
@@ -1480,6 +1480,49 @@
  "https://dep.hufs.ac.kr/bbs/student/2431/276808/artclView.do": {
   "att": "2026-12-18",
   "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.yonsei.ac.kr/bbs/sc/58/945043/artclView.do": {
+  "ok": "2026-12-19",
+  "at": "2026-12-19",
+  "tries": 0,
+  "name": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
+  "att": "2026-12-19",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.yonsei.ac.kr/bbs/sc/58/945047/artclView.do": {
+  "ok": "2026-12-19",
+  "at": "2026-12-19",
+  "tries": 0,
+  "name": "주한영국문화원 IELTS 도전 장학생 선발 안내",
+  "att": "2026-12-19",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2431/276891/artclView.do": {
+  "att": "2026-12-19",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30436&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "att": "2026-12-19",
+  "attSeen": 5,
+  "attGap": 0
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12748/view.do?currentpageno=1": {
+  "att": "2026-12-19",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275466/artclView.do": {
+  "att": "2026-12-19",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.sogang.ac.kr/ko/detail/552149?bbsconfigfk=141&namepage=ScholarshipNotice": {
+  "att": "2026-12-19",
+  "attSeen": 2,
   "attGap": 0
  }
 }
