@@ -1,7 +1,27 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": [
+  {
+   "title": "[학사안내] 2027학년도 1학기 일반대학원 전과 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71360",
+   "postedAt": "2026-12-18",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "[학사안내] 2027학년도 1학기 모집단위간이동(전과) 실시 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71359",
+   "postedAt": "2026-12-18",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-18"
+  },
   {
    "title": "[취업정보] [신젠타코리아]살균 살충 제품개발연구원 모집(~채용시까지)",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71357",
@@ -386,26 +406,6 @@
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71252",
    "postedAt": "2026-12-08",
    "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[취업정보] [현대케피코] 2027년 상반기 신입 채용(~12.20.(일)...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71251",
-   "postedAt": "2026-12-08",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[취업정보] [KT p&m]2027 상반기 신입사원(전원, 안전보건, IT...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71250",
-   "postedAt": "2026-12-08",
-   "kind": "생활",
    "school": "전남대학교",
    "campus": "",
    "src": "b7347301",

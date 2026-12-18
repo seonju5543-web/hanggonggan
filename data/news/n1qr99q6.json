@@ -1,7 +1,19 @@
 {
  "school": "조선대학교",
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": [
+  {
+   "title": "[산학.연구인재교육센터] 2027학년도 1학기 KOTRA 표준 현장실습학기제 모집",
+   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283533/artclView.do",
+   "postedAt": "2026-12-18",
+   "kind": "채용",
+   "school": "조선대학교",
+   "campus": "",
+   "src": "c6a7801d",
+   "foundAt": "2026-12-18",
+   "thumb": "data/news/img/ce47c1d8c4ef4cba.webp",
+   "desc": "산학.연구인재교육센터 해외 KOTRA 무역관에서 5 개월간 실무를 경험하고 학점과 실습지원비까지 지원받는 「 2027 학년도 1 학기 KOTRA 글로벌 장기현장실습 」 참가 학생을 모집합니다 ."
+  },
   {
    "title": "[교육과정관리팀] 2026학년도 THE조아시스템 만족도 조사 (모바일 상품권 추첨)",
    "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283477/artclView.do",
@@ -337,28 +349,6 @@
    "foundAt": "2026-11-18",
    "thumb": "data/news/img/165d1d6c018a1579.webp",
    "desc": "정보보호·AI 보안 분야 취업을 준비 중이신가요? 보안 인프라 구축부터 AI 위협탐지, 침해사고 대응 프로젝트까지 3주 만에 실무를 완성합니다."
-  },
-  {
-   "title": "목소리로 세상을 그리는 남자 강수진인데요? 조선대학교 특별가 안내",
-   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/282864/artclView.do",
-   "postedAt": "2026-11-17",
-   "school": "조선대학교",
-   "campus": "",
-   "src": "c6a7801d",
-   "foundAt": "2026-11-17",
-   "thumb": "data/news/img/54306087d198e205.webp",
-   "desc": "총관리자 강수진인데요 ? 목소리로 세상을 그리는 남자 《 란마 1/2 》 의 남궁란마 , 《 명탐정 코난 》 의 남도일 , 《 이누야샤 》 의 이누야샤 , 《 원피스 》 의 루피 , 《 슬램덩크 》 의 강백호까지 ."
-  },
-  {
-   "title": "2026학년도 동계 단기토익사관학교 사전 안내(교육비 무료)",
-   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/282854/artclView.do",
-   "postedAt": "2026-11-17",
-   "school": "조선대학교",
-   "campus": "",
-   "src": "c6a7801d",
-   "foundAt": "2026-11-17",
-   "thumb": "data/news/img/5139dfcd1259142c.webp",
-   "desc": "⇨ 동계방학에는 단기 토익스피킹사관학교가 열리지 않습니다. ⇦ 410 점에서 750 점으로 ! 665 점에서 940 점으로 ! 단기간에 수강생 전체 평균 점수 140 점 이상 향상 여러분의 선배 , 후배 ,…"
   }
  ]
 }

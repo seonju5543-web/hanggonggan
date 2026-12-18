@@ -1,7 +1,27 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": [
+  {
+   "title": "[입학에서 취업까지] 2027학년도 전기(추가) 예술대학원(수원) 신(편)입생 모집 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627803&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-18",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "[수강에서 성적까지] 2026학년도 2학기 강의평가 및 성적조회 / 성적정정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627800&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-18",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-18",
+   "desc": "강의평가는 철저히 익명성을 보장하고 있으며, 강의평가 내용은 누구도 알 수 없도록 조치되어 있습니다. 적극적인 참여와 신중한 평가 부탁드립니다."
+  },
   {
    "title": "[입학에서 취업까지] 2027학년도 전과(부) 시행 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627790&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
@@ -388,26 +408,6 @@
    "src": "bf927d3e",
    "foundAt": "2026-12-08",
    "desc": "1. 졸업 요건 : 토르플 B1 이상 (1급 이상) 또는 러시아어 과정 128시간 이수증"
-  },
-  {
-   "title": "[입학에서 취업까지] 2027학년도 1학기 복학 및 휴학 신청 일정 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627561&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-07",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[일반] [유아교육]수원영통경찰서 직장어린이집 교사 모집 건",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627556&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-07",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-08",
-   "desc": "안녕하세요 유아교육 조교입니다. 수원영통경찰서 직장어린이집에서 육아휴직 대체교사 및 보조교사를 모집한다고 합니다. 자세한 내용은 첨부파일 참고바랍니다."
   }
  ]
 }

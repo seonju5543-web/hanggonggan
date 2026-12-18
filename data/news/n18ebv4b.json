@@ -1,7 +1,17 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": [
+  {
+   "title": "[병무청] 2027년도 『병역판정검사 일자및 장소 본인선택』제도 안내",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56232",
+   "postedAt": "2026-12-18",
+   "postId": "56232",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-18"
+  },
   {
    "title": "학식 앱 및 키오스크 이용 일시 중단 안내",
    "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56173",
@@ -137,16 +147,6 @@
    "campus": "",
    "src": "4d730c6c",
    "foundAt": "2026-11-18"
-  },
-  {
-   "title": "긴급 네트워크 작업으로 인한 홈페이지 및 학내 정보시스템 순단 안내(11월18일",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55832",
-   "postedAt": "2026-11-17",
-   "postId": "55832",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-17"
   }
  ]
 }

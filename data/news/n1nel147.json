@@ -1,6 +1,6 @@
 {
  "school": "계명대학교",
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": [
   {
    "title": "[학생상담센터] 2026학년도 학기제 집단상담 (동계방학) 프로그램 안내",
@@ -203,53 +203,6 @@
    "campus": "",
    "src": "9a241a98",
    "foundAt": "2026-11-18"
-  },
-  {
-   "title": "[5차수]2026학년도 2학기 학과 맞춤형 전공설계 교육 – 심리학과",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271988&pageOrder=0&cmd=2&parm_bod_uid=271988&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-17",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "[4차수]2026학년도 2학기 학과 맞춤형 전공설계 교육 – 체육학과",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271988&pageOrder=0&cmd=2&parm_bod_uid=271987&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-17",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "제124회 대학원생 콜로키움 안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271983&pageOrder=0&cmd=2&parm_bod_uid=271983&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-17",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "주한폴란드대사관 주관 영화 'People' 상영회(11/25) 개최 안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271983&pageOrder=0&cmd=2&parm_bod_uid=271981&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-17",
-   "kind": "행사",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-17"
-  },
-  {
-   "title": "주한폴란드대사 초청 특별강연(11/25) 개최 안내",
-   "url": "https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271983&pageOrder=0&cmd=2&parm_bod_uid=271978&srchVoteType=-1&srchEnable=1&srchBgpUid=-1&srchKeyword=&srchSDate=&srchColumn=&srchEDate=&mnu_uid=143&",
-   "postedAt": "2026-11-17",
-   "kind": "행사",
-   "school": "계명대학교",
-   "campus": "",
-   "src": "9a241a98",
-   "foundAt": "2026-11-17"
   }
  ]
 }

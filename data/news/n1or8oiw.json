@@ -1,6 +1,6 @@
 {
  "school": "동국대학교",
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": [
   {
    "title": "[디지털정보처] 법학/만해관 노후 회선(무선) 교체 작업 일정 안내(2026.12.18.(금). 11:00 ~ 13:00)",
@@ -227,19 +227,6 @@
    "src": "d521f12e",
    "foundAt": "2026-11-18",
    "thumb": "data/news/img/9be46cd7b03e1697.webp"
-  },
-  {
-   "title": "[교수학습혁신센터] 2026 XR활용 학습역량 강화 체험 프로그램 신청자 모집!",
-   "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26767012",
-   "postedAt": "2026-11-17",
-   "postId": "26767012",
-   "kind": "채용",
-   "school": "동국대학교",
-   "campus": "",
-   "src": "d521f12e",
-   "foundAt": "2026-11-17",
-   "thumb": "data/news/img/b4a330232e587594.webp",
-   "desc": "이미지를 클릭하시면 드림패스 신청페이지로 접속이 가능합니다."
   }
  ]
 }
