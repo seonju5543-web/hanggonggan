@@ -31563,6 +31563,49 @@
     "raw": "- 교내근로(ST근로, ST인턴, ST튜터) 장학과의 중복 수혜 불가"
    },
    "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-bbssc58945047artclviewdo",
+   "name": "주한영국문화원 IELTS 도전 장학생 선발 안내",
+   "boardTitle": "주한영국문화원 IELTS 도전 장학생 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(제목)",
+   "provider": "주관 기관 원문 확인",
+   "amount": "200만원",
+   "amountValue": 2000000,
+   "deadline": "2027-01-03",
+   "deadlineFrom": "공고 원문 · 2026.09.01 ~ 2027.01.03",
+   "period": "접수 ~2027-01-03",
+   "summary": "연세대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "연세대학교"
+   },
+   "documents": [
+    "✔ Overall 5.5 이상의 영국문화원 IELTS 성적표, 온라인 지원서, 2분 분량의 셀프 인터뷰 영상"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-18 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-18",
+   "attachments": [],
+   "sourceUrl": "https://www.yonsei.ac.kr/bbs/sc/58/945047/artclView.do",
+   "sourceKind": "auto",
+   "documentsFrom": "공고 원문",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 2000000,
+    "ratio": 0,
+    "min": 2000000,
+    "max": 2000000,
+    "raw": "✔ 지원 내용: 각 200만원의 장학금과 1년 간 브랜드 앰버서더로 활동하며 자신의 유학·취업 경험과 IELTS 학습 노하우를 공유할 수 있는 기회 ✔ 2027년 1-9월에 학부 유학, 교환학생, 취업이 예정된 분들 ✔ 2026년 9월 1일부터 12월 31일까지 주한영국문화원을 통해 IELTS 시험을 응시하고 받은 성적을 제출할 수 있는 분 ✔ 지원한 학교"
+   },
+   "amountFrom": "공고 원문"
   }
  ]
 }
