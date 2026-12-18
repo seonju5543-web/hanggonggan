@@ -18641,5 +18641,32 @@
   "usd": 0,
   "failedAt": "2026-12-19",
   "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9fZxFhmpWYHdnayqFyF, path: /v1/messages, type: invali"
+ },
+ "act-0sgttby": {
+  "name": "이주상 교수님(의학과,인공지능학과) 연구실 학부생 연구 인턴 프로그램 참가자 모집 (~12/31)",
+  "hash": "ff6b203ac3d9b27e",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-19",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9yttB1hrRqYBhYwrn1F, path: /v1/messages, type: invali"
+ },
+ "act-0h01ywc": {
+  "name": "홍익대학교(세종) 지역 청년&학생 창업 부트캠프「HIVE : Local Value Creator」 신청자 모",
+  "hash": "e822dd934c7df5a9",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-19",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9yttyt4ijvBBrkJYv2y, path: /v1/messages, type: invali"
+ },
+ "act-1tniva6": {
+  "name": "[공학교육혁신센터]에이전틱 AI기반 실무 시스템 설계 및 프로젝트 개발 교육 참여학생 모집(~1.4.(월)까",
+  "hash": "9f5621082a2e64f6",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-19",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9ytuoF64TXPGJJqNBRK, path: /v1/messages, type: invali"
  }
 }
