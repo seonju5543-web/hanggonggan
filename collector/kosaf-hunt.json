@@ -6,17 +6,6 @@
   {
    "target": {
     "ds": "kosaf",
-    "key": "2704166003"
-   },
-   "board": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31",
-   "source": "board",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-16",
-   "note": "게시판처럼 보이는 쪽(공고 10건 · 글 줄 10) — 확인 로봇이 목록을 다시 읽어 고른다"
-  },
-  {
-   "target": {
-    "ds": "kosaf",
     "key": "2000477008"
    },
    "board": "https://www.asanfoundation.or.kr/af/library/bbs/afLibraryPhotoBbsList.do",
@@ -39,15 +28,30 @@
   {
    "target": {
     "ds": "kosaf",
-    "key": "2704166003"
+    "key": "2700071006"
    },
-   "url": "https://medicine.snu.ac.kr/fnt/nac/selectNoticeDetail.do?bbsId=BBSMSTR_000000000001&nttId=32266",
-   "title": "2027학년도 허지영장학재단 암연구 장학생 선발 안내(대학원생)",
-   "source": "search",
-   "query": "암연구장학생-선발-안내학생용",
+   "board": "https://www.ycsf.or.kr/open/notice/list.html",
+   "source": "board",
    "by": "로봇(층2 글 사냥꾼)",
    "addedAt": "2026-12-18",
-   "note": "네이버 검색에서 고름 — 사업 이름 +1 · 재단 이름 +1 · 장학 낱말 +1"
+   "note": "게시판처럼 보이는 쪽(공고 0건 · 글 줄 15) — 확인 로봇이 목록을 다시 읽어 고른다",
+   "also": [
+    "2700071007",
+    "2700071008",
+    "2700071009",
+    "2700071010"
+   ]
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2000285002"
+   },
+   "board": "https://www.muan.go.kr/www/openmuan/new/notice",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-18",
+   "note": "게시판처럼 보이는 쪽(공고 0건 · 글 줄 15) — 확인 로봇이 목록을 다시 읽어 고른다"
   }
  ]
 }
