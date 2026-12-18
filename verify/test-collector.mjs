@@ -2250,10 +2250,12 @@ console.log('\n■ 오래 죽은 게시판은 가볍게 한 번 (2026-12-18 · �
 {
   const { lightFetchFor, LIGHT_FETCH, STALE_AT: AT } = await import('../collector/source-health.mjs');
   eq('장부가 없거나 연속 실패가 문턱 아래면 평소대로', [lightFetchFor(undefined), lightFetchFor({ fails: AT - 1, why: '⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT)' })], [null, null]);
-  eq('  활동·재단 — 연결 오류가 문턱만큼 이어지면 가볍게(한 번 · 10초)', lightFetchFor({ fails: AT, why: '⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요' }), LIGHT_FETCH);
+  eq('  활동·재단 — 연결 오류가 문턱을 넘어 이어지면 가볍게(한 번 · 10초)', lightFetchFor({ fails: AT + 1, why: '⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요' }), LIGHT_FETCH);
+  eq('  🔴 문턱의 배수 차례(6·12…회째)는 평소대로 — 느린 게시판이 「가볍게」에 영영 갇히지 않게',
+    [AT, AT * 2, AT * 3].map((n) => lightFetchFor({ fails: n, why: '⚠️ 오류 (TimeoutError)' })), [null, null, null]);
   eq('  가볍게 = 시도 한 번 · 첫 시도 10초 (0 이면 아예 안 두드린다 — 살아난 것을 못 본다)', LIGHT_FETCH.tries === 1 && LIGHT_FETCH.firstMs >= 5000 && LIGHT_FETCH.firstMs < 20000, true);
   eq('  🟡(열렸지만 0건)·⛔ robots 는 이미 빠르다 — 손대지 않는다', [lightFetchFor({ fails: 99, why: '🟡 접속은 되지만 장학 공고를 찾지 못함' }), lightFetchFor({ fails: 99, why: '⛔ robots.txt 가 막아 둔 주소' })], [null, null]);
-  eq('  학교 장부(why 없음)는 연속 실패 수만으로', lightFetchFor({ fails: AT }, { school: true }), LIGHT_FETCH);
+  eq('  학교 장부(why 없음)는 연속 실패 수만으로', lightFetchFor({ fails: AT + 1 }, { school: true }), LIGHT_FETCH);
   const src = readText(new URL('../collector/collect.mjs', import.meta.url));
   eq('수집기가 첫 목록 받기에 그 opts 를 넘긴다(규칙 게시판 포함) — 장부는 지난 실행 것을 읽기만', /const fetchOpts = fetchOptsFor\(s\);/.test(src) && /rowsByRule\(rule, s\.boardUrl, fetchOpts\)/.test(src) && /fetchBoard\(s\.boardUrl, fetchOpts\)/.test(src), true);
   eq('  건너뛰지는 않는다 — fetchOptsFor 에 return·continue 가 없다(매 실행 한 번은 두드린다)', /function fetchOptsFor\(s\) \{[^}]*\b(?:continue|return \{ skip)/.test(src), false);

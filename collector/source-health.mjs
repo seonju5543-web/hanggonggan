@@ -73,6 +73,9 @@ export function staleSourcesLine(stale) {
 export const LIGHT_FETCH = Object.freeze({ tries: 1, firstMs: 10000 });
 export function lightFetchFor(h, o = {}) {
   if (!h || (h.fails || 0) < STALE_AT) return null;
+  /* 🔴 문턱의 배수 차례(6·12·18…회째 — 약 이틀에 한 번)는 평소대로 두드린다(리뷰 2026-12-18) — 늘 10초~25초 걸려 답하는 느린 게시판이
+     한 번 문턱을 넘으면 '가볍게'가 그 느림을 못 기다려 실패가 이어지고, 실패가 이어지니 영영 '가볍게'에 갇힌다 */
+  if ((h.fails || 0) % STALE_AT === 0) return null;
   if (o.school) return LIGHT_FETCH;                       // 학교 장부는 ⚠️·⛔ 만 센다(🟡 는 안 센다) — 연속이면 연결·응답 문제다
   return /^(?:⚠️|⛔ 응답)/u.test(String(h.why || '')) ? LIGHT_FETCH : null;   // 🟡(열렸지만 0건)·⛔ robots 는 이미 빠르다 — 손대지 않는다
 }

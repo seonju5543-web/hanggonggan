@@ -254,7 +254,7 @@ export const looksLikeTextPage = (p) => !!(p && p.white >= 0.8 && p.colour < 0.0
    제목 앞 번호(「9 2026학년도…」)·꼬리표 차이를 견디려고 토막 셋 중 하나만 맞으면 된다. 짧은 제목(6자 미만)은 대조하지 않는다. */
 export function pageHasTitle(text, title) {
   const flat = (s) => String(s || '').replace(/[\s\p{P}\p{S}]+/gu, '');
-  const strip = (s) => String(s || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+  const strip = (s) => String(s || '').replace(/<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
   /* 제목은 두 가지로 대조한다(하나라도 맞으면 그 글 화면) — ① 글자 그대로: 「<HUFS 사회봉사단>」의 꺾쇠는 글자다(꼬리표로 보고 지워 진짜 글 화면을 오류 화면으로 봤다 · 2026-12-02 한국외대)
      ② 꼬리표처럼 생긴 것을 걷은 것(예전 판): JSON 글 화면은 꺾쇠를 그대로 두어 화면 쪽에서도 걷히고, 「<공지>」 같은 목록 머리는 글 화면에 없다.
      걷은 제목이 6자 미만이면(짧은 제목) 대조하지 않는다(예전 그대로) */

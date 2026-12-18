@@ -107,6 +107,7 @@
   function clean(s) {
     return String(s == null ? '' : s).replace(/<[^>]*>/g, '')
       .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/[<>]/g, ' ')   // 되돌린 기호와 한 번에 못 걷힌 꺾쇠 조각(`<scr<b>ipt>`)이 꼬리표가 되지 않게 — 화면은 늘 esc() 를 거치지만 이 글자 자체에 꺾쇠를 남기지 않는다(2026-12-18 보안 점검)
       .replace(/\s+/g, ' ').trim();
   }
   /* 글 한 건에서 re 가 맞은 마디(쉼표·마침표로 나눈 조각)를 돌려준다 — 부정이면 null */
