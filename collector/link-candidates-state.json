@@ -319,6 +319,22 @@
   "verifiedAt": "2026-11-27",
   "also": []
  },
+ "kosaf|2000285002|board:https://www.muan.go.kr/www/openmuan/new/notice": {
+  "ds": "kosaf",
+  "key": "2000285002",
+  "url": "",
+  "board": "https://www.muan.go.kr/www/openmuan/new/notice",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-18",
+  "lastAt": "2026-12-18",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
+  "checks": {},
+  "round": "2026-12-21",
+  "nextAt": "2026-12-19"
+ },
  "kosaf|2000307005|https://sw.ac.kr/sw/promotion/scholarship.do?mode=view&articleNo=5326": {
   "ds": "kosaf",
   "key": "2000307005",
@@ -747,6 +763,22 @@
   "decidedAt": "2026-12-11",
   "verifiedAt": "2026-12-11",
   "also": []
+ },
+ "kosaf|2700071006|board:https://www.ycsf.or.kr/open/notice/list.html": {
+  "ds": "kosaf",
+  "key": "2700071006",
+  "url": "",
+  "board": "https://www.ycsf.or.kr/open/notice/list.html",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-18",
+  "lastAt": "2026-12-18",
+  "tries": 1,
+  "status": "rejected",
+  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
+  "checks": {},
+  "round": "2027-01-11",
+  "decidedAt": "2026-12-18"
  },
  "kosaf|2700071007|board:https://www.ycsf.or.kr/open/notice/list.html": {
   "ds": "kosaf",

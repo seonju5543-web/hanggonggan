@@ -135,25 +135,6 @@
   "lastV": "unread",
   "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555744": {
-  "lastAt": "2026-12-16",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://1365.go.kr/vol",
-  "v": "post",
-  "at": "2026-12-14",
-  "n": 0,
-  "confirmed": false
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555746": {
-  "lastAt": "2026-12-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3555746",
-  "v": "post",
-  "at": "2026-12-16",
-  "n": 0,
-  "confirmed": false
- },
  "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556634": {
   "lastAt": "2026-12-18",
   "lastV": "unread",
@@ -167,31 +148,6 @@
   "lastAt": "2026-12-17",
   "lastV": "unread",
   "why": "열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://1365.go.kr/vol"
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3557334": {
-  "lastAt": "2026-12-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3557334",
-  "v": "post",
-  "at": "2026-12-16",
-  "n": 0,
-  "confirmed": false
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3557744": {
-  "lastAt": "2026-12-16",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://1365.go.kr/vol"
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3562166": {
-  "lastAt": "2026-12-17",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "final": "https://www.1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3562166",
-  "v": "post",
-  "at": "2026-12-17",
-  "n": 0,
-  "confirmed": false
  },
  "https://arko.or.kr/board/view/4053?cid=1811182": {
   "lastAt": "2026-12-15",
@@ -12872,15 +12828,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179888": {
-  "lastAt": "2026-12-16",
-  "lastV": "post",
-  "why": "제목 자리에 그 공고 제목",
-  "v": "post",
-  "at": "2026-12-16",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179893": {
   "lastAt": "2026-12-18",
   "lastV": "post",
@@ -23671,16 +23618,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.wando.go.kr/wando/sub.cs?m=1040&nttId=10014736&pBoardId=BBSMSTR_000000000197": {
-  "lastAt": "2026-12-06",
-  "lastV": "unread",
-  "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
- },
- "https://www.wando.go.kr/wando/sub.cs?m=1040&nttId=10014737&pBoardId=BBSMSTR_000000000197": {
-  "lastAt": "2026-12-06",
-  "lastV": "unread",
-  "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
- },
  "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&systId=SI00000512&systClId=SC00000391": {
   "lastAt": "2026-12-17",
   "lastV": "unread",
@@ -23697,15 +23634,6 @@
   "why": "제목 자리에 그 공고 제목",
   "v": "post",
   "at": "2026-12-18",
-  "n": 0,
-  "confirmed": false
- },
- "https://www.ycsf.or.kr/open/notice/read.html?idx=342&step=A": {
-  "lastAt": "2026-11-20",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-11-20",
   "n": 0,
   "confirmed": false
  },
