@@ -1111,6 +1111,61 @@
      "why": "선발 인원·장학금액·지원자격·제출서류·마감일을 담은 프로젝트 개요 안내문입니다."
     }
    ]
+  },
+  "auto-4bnum57138cate0qidx57138-0jg0ct4": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "form-1pe1sb-1.hwp",
+     "attach": "서식1. 국가근로장학생 지원서(학생).hwp",
+     "hash": "50f7e961a57bf320",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 국가근로장학생 지원서 서식(추천란 포함)만 들어 있는 파일입니다."
+    }
+   ]
+  },
+  "auto-ent2431276891artclviewdo": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "form-19mdjw-1.hwp",
+     "attach": "2026-2학기 교협 훕스리더장학금 신청서.hwp",
+     "hash": "cb8d871a637749d1",
+     "role": "form",
+     "formStart": "",
+     "why": "지원서·에세이·추천서·개인정보 동의서 서식으로만 이루어진 지원 서류 파일입니다."
+    },
+    {
+     "file": "form-19mdjw-2.docx",
+     "attach": "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx",
+     "hash": "b5c85727eeeaa312",
+     "role": "form",
+     "formStart": "",
+     "why": "A1과 같은 지원서·에세이·추천서·개인정보 동의서 서식만 담긴 학생 제출용 파일입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0doipuk": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "elig-1hfjaj-1.pdf",
+     "attach": null,
+     "hash": "27fb154bee1d57f2",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·지원 내용·선발 일정·제출서류·유의사항을 담은 선발요강 공고문입니다."
+    },
+    {
+     "file": "elig-1hfjaj-2.jpg",
+     "attach": null,
+     "hash": "2d06a3945c16bf22",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·지원 내용·선발 일정·지원 방법을 요약한 안내 포스터입니다."
+    }
+   ]
   }
  }
 }

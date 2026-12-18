@@ -128,35 +128,6 @@
     }
    ]
   },
-  "act-14ugwqq": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-8e435a390515e761",
-     "attach": "Attachment 아이디어 공모전 공고문.hwp",
-     "hash": "8e435a390515e761",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 개요·참가대상·제출방법·시상·유의사항을 담은 공고문입니다."
-    },
-    {
-     "file": "text-bf77e7a558b5fedd",
-     "attach": null,
-     "hash": "bf77e7a558b5fedd",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 주제·참가대상·제출서류·심사방법을 안내하는 포스터 그림입니다."
-    },
-    {
-     "file": "form-18x490-1.hwp",
-     "attach": "Attachment 아이디어 공모전 작성 양식(신청서 등).hwp",
-     "hash": "e25d8ef46c51edfd",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 작성해 내는 참가신청서·개인정보 수집 동의서·제안서 양식만 들어 있습니다."
-    }
-   ]
-  },
   "act-1r5afva": {
    "at": "2026-12-02",
    "docs": [
@@ -236,27 +207,6 @@
      "role": "form",
      "formStart": "",
      "why": "지원자가 직접 작성하는 멘토 모집 지원서(워드) 서식입니다."
-    }
-   ]
-  },
-  "act-0vvaio4": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-7caf572fb626922e",
-     "attach": null,
-     "hash": "7caf572fb626922e",
-     "role": "content",
-     "formStart": "",
-     "why": "교육 일정·대상·신청방법을 담은 모집 포스터입니다."
-    },
-    {
-     "file": "form-5dam3p-1.hwp",
-     "attach": "Attachment 1-2월 외부교육 지원 안내 및 신청서_보고서 양식.hwp",
-     "hash": "f4955fd8614b8257",
-     "role": "mixed",
-     "formStart": "[별첨1] 개인정보 및 저작권 동의서",
-     "why": "앞부분은 지원 안내문이고 뒷부분에 개인정보 동의서·신청서·보고서 서식이 들어 있습니다."
     }
    ]
   },
@@ -1815,6 +1765,82 @@
      "role": "content",
      "formStart": "",
      "why": "같은 모집 내용을 영어로 안내한 포스터입니다."
+    }
+   ]
+  },
+  "act-0h01ywc": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "text-bcd2a041fe3d7e7b",
+     "attach": null,
+     "hash": "bcd2a041fe3d7e7b",
+     "role": "other",
+     "formStart": "",
+     "why": "K-Startup 홍보 배너 그림으로 이 부트캠프 공고 내용이 없습니다."
+    }
+   ]
+  },
+  "act-1tniva6": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "text-c8dcc506503129a7",
+     "attach": "붙임1. DNA-School기초과정_에이전틱 AI기반 실무 시스템 설계 및 프로젝트 개발 교육 운영계획(안).pdf",
+     "hash": "c8dcc506503129a7",
+     "role": "content",
+     "formStart": "",
+     "why": "교육 목표·구성·차시별 내용·모집일정을 담은 교육 운영계획(안)으로 읽는 글입니다."
+    }
+   ]
+  },
+  "act-1dloum1": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "text-db38c44d09c76f27",
+     "attach": "2027학년도 2학기 해외파견 교환학생 선발 안내.pdf",
+     "hash": "db38c44d09c76f27",
+     "role": "content",
+     "formStart": "",
+     "why": "교환학생 지원 자격과 파견 가능 학기 등을 설명하는 선발 안내 책자입니다."
+    },
+    {
+     "file": "form-4nszws-1.hwp",
+     "attach": "(양식) 해외파견 승인서.hwp",
+     "hash": "c512140b37e6bebf",
+     "role": "form",
+     "formStart": "",
+     "why": "지원자가 정보를 채우고 서명하는 해외파견 승인서 양식입니다."
+    },
+    {
+     "file": "form-4nszws-2.hwp",
+     "attach": "(양식) 휴학서약서.hwp",
+     "hash": "fed533ebe49e1823",
+     "role": "form",
+     "formStart": "",
+     "why": "지원자가 작성해 서명하는 휴학 서약서 양식입니다."
+    }
+   ]
+  },
+  "act-0sgttby": {
+   "at": "2026-12-18",
+   "docs": [
+    {
+     "file": "text-d64d78f7bf27626f",
+     "attach": null,
+     "hash": "d64d78f7bf27626f",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 내용을 담은 포스터 그림에서 읽은 글자입니다."
+    },
+    {
+     "file": "form-t4kkeg-1.hwp",
+     "attach": "이력서.2027.v1.hwp",
+     "hash": "c8574e3bb069f621",
+     "role": "form",
+     "formStart": "",
+     "why": "지원자가 직접 작성해 제출하는 이력서 양식만 들어 있습니다."
     }
    ]
   }
