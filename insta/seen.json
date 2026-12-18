@@ -6471,6 +6471,19 @@
    "dir": "insta/pub/2701105001",
    "at": "2026-12-18",
    "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "auto-ent2431276891artclviewdo",
+   "org": "한국외국어대학교",
+   "name": "제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
+   "due": "2027-01-03",
+   "school": "한국외대",
+   "tplNo": 3,
+   "cards": 4,
+   "dir": "insta/pub/auto-ent2431276891artclviewdo",
+   "at": "2026-12-18",
+   "dates": "absolute"
   }
  ]
 }
