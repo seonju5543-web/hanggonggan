@@ -578,5 +578,9 @@
    "param": "page"
   },
   "checkedAt": "2026-12-18"
+ },
+ "https://www.pknu.ac.kr/main/163?cd=10004": {
+  "ok": false,
+  "checkedAt": "2026-12-18"
  }
 }
