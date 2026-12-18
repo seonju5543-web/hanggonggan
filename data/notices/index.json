@@ -3,6 +3,10 @@
  "updatedAt": "2026-12-18",
  "schools": 43,
  "files": {
+  "중앙대학교": {
+   "file": "n1iz3lr8.json",
+   "count": 39
+  },
   "한국외국어대학교": {
    "file": "n19cz03g.json",
    "count": 59
@@ -17,10 +21,6 @@
   },
   "경희대학교": {
    "file": "n1w4hprp.json",
-   "count": 38
-  },
-  "중앙대학교": {
-   "file": "n1iz3lr8.json",
    "count": 38
   },
   "고려대학교": {
