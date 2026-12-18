@@ -261,8 +261,8 @@
   {
    "school": "부경대학교",
    "campus": "",
-   "boardUrl": "https://nano.pknu.ac.kr/nano/2432",
-   "note": "개발자 제공(2026-08-02). 검증: 실공고 17건"
+   "boardUrl": "https://www.pknu.ac.kr/main/163?cd=10004",
+   "note": "개발자 제공(2026-08-02)은 나노융합공학전공 학과 게시판(nano.pknu.ac.kr/nano/2432)이었다 — 2026-12-18 대학 공지사항 「등록·장학」 분류(cd=10004)로 교체(curl 실측: 장학 글 목록·상세 제목 일치)"
   },
   {
    "school": "강원대학교",

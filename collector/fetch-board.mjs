@@ -12,7 +12,7 @@ import { FETCH_HEADERS } from './http-headers.mjs';
 export function netReason(e) {
   const seen = [];
   for (let c = e; c && seen.length < 4; c = c.cause) {
-    if (c.code) seen.push(c.code);
+    if (c.code && typeof c.code === 'string') seen.push(c.code);   // DOMException(TimeoutError)의 숫자 code 23 은 뜻이 없다 — 'TimeoutError: 23' 대신 이름만 남게(2026-12-18)
     else if (c.message && c !== e) seen.push(String(c.message).slice(0, 60));
   }
   /* 원인 사슬이 없으면 이름보다 **메시지**가 낫다 — `new Error('HTTP 403')` 이 'Error' 한 낱말로 뭉개지지 않게 (2026-09-30) */

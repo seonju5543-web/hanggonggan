@@ -2246,6 +2246,24 @@ console.log('\n■ 일반 수집 예산 (2026-09-29)');
   eq('작업 상한이 단계 상한의 합 + 여유보다 크다', limit > stepCaps.reduce((a, b) => a + b, 0) + OVERHEAD, true);
 }
 
+console.log('\n■ 오래 죽은 게시판은 가볍게 한 번 (2026-12-18 · 예산 8분 중 3~4분을 연결 안 되는 7곳이 먹었다)');
+{
+  const { lightFetchFor, LIGHT_FETCH, STALE_AT: AT } = await import('../collector/source-health.mjs');
+  eq('장부가 없거나 연속 실패가 문턱 아래면 평소대로', [lightFetchFor(undefined), lightFetchFor({ fails: AT - 1, why: '⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT)' })], [null, null]);
+  eq('  활동·재단 — 연결 오류가 문턱만큼 이어지면 가볍게(한 번 · 10초)', lightFetchFor({ fails: AT, why: '⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요' }), LIGHT_FETCH);
+  eq('  가볍게 = 시도 한 번 · 첫 시도 10초 (0 이면 아예 안 두드린다 — 살아난 것을 못 본다)', LIGHT_FETCH.tries === 1 && LIGHT_FETCH.firstMs >= 5000 && LIGHT_FETCH.firstMs < 20000, true);
+  eq('  🟡(열렸지만 0건)·⛔ robots 는 이미 빠르다 — 손대지 않는다', [lightFetchFor({ fails: 99, why: '🟡 접속은 되지만 장학 공고를 찾지 못함' }), lightFetchFor({ fails: 99, why: '⛔ robots.txt 가 막아 둔 주소' })], [null, null]);
+  eq('  학교 장부(why 없음)는 연속 실패 수만으로', lightFetchFor({ fails: AT }, { school: true }), LIGHT_FETCH);
+  const src = readText(new URL('../collector/collect.mjs', import.meta.url));
+  eq('수집기가 첫 목록 받기에 그 opts 를 넘긴다(규칙 게시판 포함) — 장부는 지난 실행 것을 읽기만', /const fetchOpts = fetchOptsFor\(s\);/.test(src) && /rowsByRule\(rule, s\.boardUrl, fetchOpts\)/.test(src) && /fetchBoard\(s\.boardUrl, fetchOpts\)/.test(src), true);
+  eq('  건너뛰지는 않는다 — fetchOptsFor 에 return·continue 가 없다(매 실행 한 번은 두드린다)', /function fetchOptsFor\(s\) \{[^}]*\b(?:continue|return \{ skip)/.test(src), false);
+  eq('  리포트에 가볍게 두드린 곳을 적는다(조용히 바꾸지 않는다)', /lightBoards\.length\) lines\.push\(`🪶/.test(src), true);
+  /* 같은 게시판 안의 같은 글 (2026-12-18 · 가천대 128290 이 목록 1·2·3쪽에 고정돼 상세 세 번 · 새 공고 세 번) */
+  eq('한 게시판의 새 글 목록(장학·활동·재단 셋)은 같은 글을 한 번만 담는다(onceEach · urlKey)',
+    /function onceEach\(rows\)[\s\S]{0,200}urlKey\(r\.url\)/.test(src)
+    && /const fresh = onceEach\(/.test(src) && /const freshA = onceEach\(/.test(src) && /const freshE = onceEach\(/.test(src), true);
+}
+
 /* ── 로봇 대기줄 — 옛 커밋에서 시작하지 않는다 (2026-09-30 사고) ───────────────────────
    브라우저 수집이 19곳을 17분 동안 다 돌고 **저장 단계에서 통째로 버려졌다**. 수동 실행 둘이 같은 대기줄
    (concurrency: collector)에 섰는데, 뒤 로봇의 체크아웃 기준(GITHUB_SHA)은 **큐에 들어간 시점**에 굳어서
