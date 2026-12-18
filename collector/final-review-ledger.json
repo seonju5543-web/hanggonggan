@@ -11148,5 +11148,32 @@
    "summary": "온라인 증빙서류 업로드 방법과 등록금 차등 납부대상자 감면 안내를 보탰고, 증빙서류 원본·사본 안내와 국가장학금 중복 선발 안내를 원문 근거가 이어지도록 각각 두 줄로 나눴습니다.",
    "extras": []
   }
+ },
+ "auto-4bnum57138cate0qidx57138-0jg0ct4": {
+  "name": "[재무과] 2026학년도 2학기(겨울방학) 국가근로장학생 모집",
+  "hash": "3caa5aaccbd518d5",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-18",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci94XU6Qkxxm5usk8A1cQ, path: /v1/messages, type: invali"
+ },
+ "auto-5menuid100ptabno5siteno2-0wucgq1": {
+  "name": "(다빈치) 2026학년도 동계방학 다빈치캠퍼스 국가근로장학금(교내/교외근로) 선발 안내",
+  "hash": "7d373508b15e7530",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-18",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci94XV4huXHhVA5sZsC8N, path: /v1/messages, type: invali"
+ },
+ "auto-bbssc58945043artclviewdo": {
+  "name": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
+  "hash": "b6c62003bd7f2392",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-18",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci94XVsKukq8EYaCMEWBN, path: /v1/messages, type: invali"
  }
 }
