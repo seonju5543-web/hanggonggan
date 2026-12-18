@@ -364,6 +364,15 @@ for (const t of targets) {
       /* 🔴 **화면에 보이는 파일 이름을 세고, 주소가 없으면 눌러서 잡는다** (2026-11-17 · rescue-plan 「첨부 살피기」).
          위 주소 읽기는 `<a href>` 만 본다 — 누르면 도는 동작(전북대 `<button onclick="cf_download(…)">`)은 링크가 아니라 아예 안 보였다.
          제 몫의 시한(ATT_BUDGET_MS) 안에서만 돈다 — 한 공고 시한(PAGE_MS)을 넘기면 본문까지 '시한 초과'가 된다. 따로 try 로 감싼다(여기서 넘어져도 위에서 모은 것은 남는다) */
+      /* 스크립트 내려받기를 규칙으로 푼 첨부 (2026-12-18 · 경보 #810) — 위 `<a href>` 읽기는 `href="#;"` 를 주소 없음으로 보고, 아래 누르기는 한 공고에 몇 번뿐이라
+         중앙대 `fileDown(this)` 첨부 6개 중 1개만 주소를 얻었다. 그 화면 글자를 attachment-link detailAttachments(scriptOnly) 한 곳으로 읽는다 — 확인된 사이트 규칙만 푼다(짐작 없음) */
+      try {
+        for (const f of page.frames()) {
+          const html = await settle(f.content(), 5000);
+          if (html === TIMED_OUT || typeof html !== 'string') continue;
+          for (const a of detailAttachments(html, f.url() || openUrl, { scriptOnly: true })) if (!found.some((x) => x.url === a.url)) found.push(a);
+        }
+      } catch { /* 못 읽어도 아래 누르기가 있다 */ }
       const seenNames = [];
       try {
         const until = Date.now() + ATT_BUDGET_MS;

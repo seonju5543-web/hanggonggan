@@ -81,11 +81,23 @@ jobs:
         run: |
           # 🔴 제목으로 찾으면 이모지·한글에서 놓친다 — 라벨로 중복을 막는다(CLAUDE.md).
           gh label create insta-token --repo "$REPO" --color B60205 --description '인스타 토큰 만료' 2>/dev/null || true
-          if [ -n "$(gh issue list --repo "$REPO" --label insta-token --state open --json number --jq '.[0].number')" ]; then
-            echo '이미 열린 이슈가 있습니다 — 새로 만들지 않습니다.'; exit 0
+          DEAD_TITLE='🚨 인스타 토큰이 죽었습니다 — 게시가 멈춰 있습니다'
+          open_n=$(gh issue list --repo "$REPO" --label insta-token --state open --json number --jq '.[0].number')
+          if [ -n "$open_n" ]; then
+            # 🔴 '만료 예고' 이슈가 열린 채 토큰이 죽으면 그 이슈를 '죽었다'로 올린다 (2026-12-18 실측) —
+            #    10-28 「14일 뒤 만료됩니다」가 열려 있어 11-11 에 죽은 뒤 37일 동안 경보가 한 번도 안 바뀌었다(트랙션 수확도 그동안 매일 실패).
+            #    제목이 이미 '죽었다'면 아무것도 안 한다(매일 댓글을 달지 않는다).
+            cur=$(gh issue view "$open_n" --repo "$REPO" --json title --jq '.title')
+            if [ "$STATE" = 'dead' ] && [ "$cur" != "$DEAD_TITLE" ]; then
+              gh issue edit "$open_n" --repo "$REPO" --title "$DEAD_TITLE"
+              gh issue comment "$open_n" --repo "$REPO" --body "토큰으로 물어봤더니 **거부당했습니다 — 이미 만료됐습니다.** 지금 게시·트랙션 수확·댓글 관리가 멈춰 있습니다. 아래 본문의 「어떻게 고치나」대로 새 장기 토큰을 넣어 주세요."
+            else
+              echo '이미 열린 이슈가 있습니다 — 새로 만들지 않습니다.'
+            fi
+            exit 0
           fi
           if [ "$STATE" = 'dead' ]; then
-            TITLE='🚨 인스타 토큰이 죽었습니다 — 게시가 멈춰 있습니다'
+            TITLE="$DEAD_TITLE"
             BODY='토큰으로 물어봤더니 거부당했습니다. **지금 게시가 안 됩니다.**'
           else
             TITLE="🚨 인스타 토큰이 ${DAYS}일 뒤 만료됩니다"

@@ -5629,6 +5629,19 @@ console.log('\n■ 자격 절 고르기 — 이름표 줄 · 짧은 블록 덧�
     'https://wise.dongguk.ac.kr/cmmn/fileDown.do?filename=%EB%B3%B5%EC%A7%80%EC%9E%A5%ED%95%99%EC%83%9D(%EB%B6%80%EB%AA%A8%EC%9E%A5%EC%95%A0%EC%9C%A0%ED%98%95)%20%EC%8B%A0%EC%B2%AD%EC%84%9C(%EC%96%91%EC%8B%9D).hwp&filepath=/files/article/servicenotice/520872/&filerealname=1722741C5C19464AB216CC7AC1190A47.hwp');
   eq('  모르는 사이트의 스크립트는 null(받지 않는다) — deepfetch 가 fetchUrlOf 로 이것을 거치는지는 「첨부 링크 꼴」 절이 잰다',
     AL2.resolveJsDownload("javascript:downGO('a.hwp','/f/','B.hwp');", 'https://www.example.ac.kr/x'), null);
+  /* 중앙대 `onclick="fileDown(this)"` + data-* (2026-12-18 · 경보 #810 — 정식 등록 첨부 6개 중 5개가 이름만 보였다 · 표본은 상세 HTML 그대로) */
+  const cauA = (seq, name) => `<p><a href="#;" class="file-download" data-boardseq="4" data-siteno="2" data-bbsseq="30408" data-fileseq="${seq}" onclick="fileDown(this);" title="첨부파일 다운로드">\n ${name}</a> <button type="button" class="btn_preview" onclick="filePreview(this);" data-fileseq="${seq}" title="새창">미리보기</button></p>`;
+  const cauPage = 'https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&BOARD_SEQ=4&BBS_SEQ=30408';
+  eq('중앙대 `fileDown(this)` 첨부 셋이 data-* 로 각자 받을 주소가 된다(같은 호출 글자로 하나로 뭉개지지 않는다)',
+    AL2.detailAttachments(cauA(1, '붙임1. 자료.pdf') + cauA(2, '붙임2. 안내.pdf') + cauA(3, '붙임3. 서약서 양식.hwp'), cauPage).map((a) => a.url.replace(/^.*\?/, '')),
+    ['BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=1', 'BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=2', 'BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=3']);
+  eq('  scriptOnly — 스크립트를 규칙으로 푼 첨부만(보통 파일 링크·모르는 스크립트는 안 데려온다)',
+    AL2.detailAttachments('<a href="/files/menu-guide.pdf">이용안내.pdf</a>' + cauA(2, '붙임2. 안내.pdf') + '<a href="#" onclick="other(this)">붙임9. 모름.hwp</a>', cauPage, { scriptOnly: true }).map((a) => a.name), ['붙임2. 안내.pdf']);
+  eq('  원문 받기 로봇의 브라우저 길이 그 화면 글자를 scriptOnly 로 읽는다(누르기는 한 공고에 몇 번뿐이다)',
+    /detailAttachments\(html, f\.url\(\) \|\| openUrl, \{ scriptOnly: true \}\)/.test(readText(new URL('../collector/rescue-bodies.mjs', import.meta.url))), true);
+  eq('  data-* 하나라도 없으면·다른 사이트면 짓지 않는다(null)',
+    [AL2.thisCallWithData('javascript:fileDown(this);', 'data-boardseq="4" data-siteno="2" data-bbsseq="30408"', cauPage),
+      AL2.thisCallWithData('javascript:fileDown(this);', 'data-boardseq="4" data-siteno="2" data-bbsseq="30408" data-fileseq="1"', 'https://www.example.ac.kr/x')], [null, null]);
 
   /* ── 2026-11-12 자격 미확보 21건 원인 조사(G1) — 원문은 있는데 화면 문(요건 신호)에서 공고의 유일한 자격 줄이 버려진 두 꼴. 표본은 원문 블록 그대로 ── */
   const MEq = createRequire(import.meta.url)('../match-engine.js');
