@@ -18618,28 +18618,28 @@
  "act-01ujeal": {
   "name": "[학생생활상담센터] 2026-2학기 겨울방학 집단상담 프로그램 참여자 모집(플러스 알파 비교과 시간 인정)",
   "hash": "f96449282560692c",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
   "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9coftFMoTxVGZhPuSFS, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9fZvz4HvwZN6moALmtE, path: /v1/messages, type: invali"
  },
  "act-14ka7vg": {
   "name": "[일반] [로봇특성화대학사업단] 2026학년도 동계 KW-IC 산학인턴십 참여학생 모집",
   "hash": "828ae030c18230e5",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
   "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9coggNpNro1fJ6pijfK, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9fZweFLGXcrBfdcKBf3, path: /v1/messages, type: invali"
  },
  "act-1m7650b": {
   "name": "중앙대학교 지역연계 창업역량 강화 프로그램 참가팀 모집",
   "hash": "6df27579c38ac728",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
   "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cohP3GtR1TSmhbAyGs, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9fZxFhmpWYHdnayqFyF, path: /v1/messages, type: invali"
  }
 }
