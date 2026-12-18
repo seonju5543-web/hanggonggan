@@ -3,6 +3,16 @@
  "updatedAt": "2026-12-18",
  "items": [
   {
+   "title": "[안내] 스테파노관(K관) 화재 발생 및 조치 사항 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278991&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-18",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-18",
+   "desc": "학생 및 교직원 여러분께 안내드립니다. 2026년 12월 17일(목) 09:45경 스테파노관(K관) 9층 K937호에서 화재가 발생하였습니다."
+  },
+  {
    "title": "[기숙사운영센터] 2027학년도 1학기 기숙사(K,A관) 내국인 재학생(학부생) 모집공고",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278954&article.offset=0&articleLimit=10",
    "postedAt": "2026-12-17",
@@ -417,17 +427,6 @@
    "src": "5d85d287",
    "foundAt": "2026-11-26",
    "desc": "다솔관 난방을 공급하는 냉.온수기 고장으로 인하여 26.11.26 10:00부터 난방공급이 중단된 상태입니다. 현재 보수중에 있으나 보수 완료시까지 많은 기간이 소요될 것으로 예상됩니다."
-  },
-  {
-   "title": "결핵 예방수칙 및 보건당국 지침에 따른 학사 운영 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278223&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "kind": "생활",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-26",
-   "desc": "최근 교내 결핵 예방 및 관리와 관련한 문의가 있어, 구성원 여러분의 불안을 해소하고 정확한 의학적 정보와 예방수칙을 안내드립니다."
   }
  ]
 }

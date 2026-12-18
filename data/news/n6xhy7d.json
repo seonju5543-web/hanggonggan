@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-18",
  "items": [
   {
+   "title": "[일반] 기간제 계약직원 채용 공고(총무처 재무팀)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53883&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-18",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-18",
+   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 1. 대학혁신사업 입찰, 업체 선정 (물품, 용역, 시설공사 등)"
+  },
+  {
    "title": "[국제학생] 2027학년도 1학기 학부 외국인 학생 휴학 신청 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53882&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "postedAt": "2026-12-17",
@@ -409,17 +420,6 @@
    "foundAt": "2026-12-08",
    "desc": "교육 세부 내용 학습주제 학습내용 - 현업에서의 실제 프로젝트로 보는 개발 방식의 변화",
    "thumb": "data/news/img/da013f3db6c47c59.webp"
-  },
-  {
-   "title": "[외부] [식품의약품안전처]제14기 의약품안전지킴이 모집",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53808&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "desc": "가 . 모집대상 : 의약품 안전 정책에 관심 있는 만 18 세 이상 누리소통망 (sns) 사용자",
-   "thumb": "data/news/img/fff11bd8bd328a37.webp"
   }
  ]
 }

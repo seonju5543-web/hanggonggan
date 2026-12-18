@@ -3,6 +3,35 @@
  "updatedAt": "2026-12-18",
  "items": [
   {
+   "title": "[채용공고] 2026년 전남대학교 첨단산업인재양성부트캠프사업단 직원 채용 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71373",
+   "postedAt": "2026-12-18",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "[병무안내] [병무청] 2027년도 병역판정검사 일자 및 장소 본인선택 신...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71372",
+   "postedAt": "2026-12-18",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "[채용공고] 전남광주통합특별시 광주감염병관리지원단 주임연구원 채용 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71371",
+   "postedAt": "2026-12-18",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-18"
+  },
+  {
    "title": "[학사안내] 2027학년도 1학기 일반대학원 전과 공고",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71360",
    "postedAt": "2026-12-18",
@@ -381,35 +410,6 @@
    "src": "b7347301",
    "foundAt": "2026-12-08",
    "thumb": "data/news/img/3af04fd41215424f.webp"
-  },
-  {
-   "title": "[모집공고] [특성화지방대학(글로컬대학)] 2026 AI융합 프로토타입 빌...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71254",
-   "postedAt": "2026-12-08",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/959de1e3dc8056a6.webp"
-  },
-  {
-   "title": "[공모전] 제39회 방송축전(CUB 영상제, 사진 공모전) 결과 안내",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71253",
-   "postedAt": "2026-12-08",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[취업정보] [HL만도]2026년 하반기 월간 신입 채용(~12.13.(일...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71252",
-   "postedAt": "2026-12-08",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-08"
   }
  ]
 }

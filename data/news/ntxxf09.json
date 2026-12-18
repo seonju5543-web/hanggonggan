@@ -3,6 +3,27 @@
  "updatedAt": "2026-12-18",
  "items": [
   {
+   "title": "[일반] 3D 프린터 사용 신청 및 운영 지침 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627808&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-18",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-18",
+   "desc": "3D 프린터는 학생이 직접 출력하는 방식이 아니라, 학생이 제출한 파일을 센터 담당자가 출력한 후 출력물을 전달하는 방식으로 운영됩니다."
+  },
+  {
+   "title": "[일반] 2027-1학기 휴 · 복학 및 재입학 원서 접수 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627805&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-18",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-18",
+   "desc": "가. 기간안내 1) 휴, 복학원 접수기간: 2027년 1월 4일 (월) ~ 1월 22일(금)"
+  },
+  {
    "title": "[입학에서 취업까지] 2027학년도 전기(추가) 예술대학원(수원) 신(편)입생 모집 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627803&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
    "postedAt": "2026-12-18",
@@ -388,26 +409,6 @@
    "src": "bf927d3e",
    "foundAt": "2026-12-08",
    "desc": "학과에서는 이번 학기 학술답사(군산·광주·전주) 답사비 집행 내역에 대한 결산을 마쳤으며, 이에 대한 증빙자료 열람을 다음과 같이 안내드립니다."
-  },
-  {
-   "title": "[일반] 2026학년도 2학기 졸업시험 재시험 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627568&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-07",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-08",
-   "desc": "※ 공지사항 확인 후 문의 시 031.249.9060 ※ 문의 시 학번 및 성명을 확인하고 있습니다. 최근 학생 사칭으로 인해 확인하오니, 불편하시더라도 협조 부탁드립니다."
-  },
-  {
-   "title": "[입학에서 취업까지] [러시아어문전공] 2027학년도 2월 졸업대상자 토르플 또는 이수증 제출 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627565&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-07",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-08",
-   "desc": "1. 졸업 요건 : 토르플 B1 이상 (1급 이상) 또는 러시아어 과정 128시간 이수증"
   }
  ]
 }
