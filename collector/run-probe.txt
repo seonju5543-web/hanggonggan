@@ -7,6 +7,13 @@
 #    같은 줄을 다시 보려면 그 줄을 지웠다 다시 넣어 push 하거나, Actions 에서 수동 실행(전부 연다).
 #    답을 받은 줄은 '# (답 받음 날짜 · 근거) ' 를 앞에 붙여 막는다(수동 실행에서도 안 열리게).
 
+# 2026-12-18 (시험기간 공백 뒤 실측) — 두 달째 학생 피드 0건인 두 학교. 일반·소식 로봇 모두 실패(한양 10-27 뒤 · 아주 10-17 뒤).
+#   한양: 샌드박스 curl 은 403 + cf-mitigated: challenge(클라우드플레어 확인 화면). 진짜 브라우저(GitHub 러너)에서도 막히는지 본다.
+#   아주: 샌드박스에선 200(2.5초)인데 러너에선 매번 연결 지연(40초) — 러너 주소만 막는지 본다(원인 단정 금지 — 이 답을 보고 고친다).
+checkUrl: https://www.hanyang.ac.kr/notice_all?p_p_id=kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_action=view&_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_sCategoryId=224311300&probe=1218
+checkUrl: https://sc.hanyang.ac.kr/-12
+checkUrl: https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do
+
 # 2026-11-21 (Apple 로그인) — Supabase 에 Apple 을 켠 뒤 로그인 시작 주소가 애플 로그인 화면(appleid.apple.com)으로 가는지 본다.
 #   invalid_client·invalid_request 면 Services ID·반환 주소·비밀 키 중 하나가 어긋난 것 — 버튼은 이 답을 보고 붙인다.
 # (답 받음 2026-11-21 · appleid.apple.com 로그인 화면 「Handaejang Web에 로그인」 client_id=kr.handaejang.web) checkUrl: https://ffnzmiorcojbhpqwqgcy.supabase.co/auth/v1/authorize?provider=apple&redirect_to=https%3A%2F%2Fseonju5543-web.github.io%2Fhanggonggan%2F
