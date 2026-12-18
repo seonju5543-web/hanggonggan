@@ -1,7 +1,62 @@
 {
  "school": "연세대학교",
- "updatedAt": "2026-12-17",
+ "updatedAt": "2026-12-18",
  "items": [
+  {
+   "title": "2027년도 20기 MBK장학생 선발 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945045/artclView.do",
+   "attachments": [
+    {
+     "name": "2027년도 MBK장학생 선발 포스터.jpg",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016168/download.do"
+    },
+    {
+     "name": "2027년도 MBK장학생 선발 요강.pdf",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016169/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "2027 드림리더 장학생 (4기) 모집",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945044/artclView.do",
+   "attachments": [
+    {
+     "name": "(공고문)2027 DB김준기문화재단 &#039;드림리더 장학생&#039; 모집.docx",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016167/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945043/artclView.do",
+   "attachments": [],
+   "deadlineHint": "신청 기간 ■ 복수전공, 융합전공: 2026년 12월 22일(화) ~ 12월 28일(월) 17:00 ■ 부전공: 2026년 12월 22일(화)",
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "2027학년도 소망교회 소망장학생 모집 안내",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945042/artclView.do",
+   "attachments": [
+    {
+     "name": "2027학년도 소망장학생 모집요강.hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016166/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "연세대학교",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
   {
    "title": "2027학년도 1학기 대학배정장학금 (진리/자유) 1차 신청 안내",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/945040/artclView.do",

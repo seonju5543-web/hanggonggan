@@ -1582,8 +1582,8 @@
    "added": "2026-12-16",
    "fetched": false,
    "schematized": false,
-   "tries": 2,
-   "lastTryAt": "2026-12-17"
+   "tries": 3,
+   "lastTryAt": "2026-12-18"
   },
   {
    "id": "auto-amepagescholarshipnotice-1rhtwwb",
@@ -1606,6 +1606,14 @@
    "name": "[국제학생] [유학생 장학] TGL 외국인 유학생 장학생 선발 안내",
    "target": "TGL 외국인 유학생 장학생 선발 안내",
    "added": "2026-12-16",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-ent2431276891artclviewdo",
+   "name": "[공통][교내] 제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
+   "target": "제1기 HUFS Leader 장학금(교수협의회) 장학생",
+   "added": "2026-12-18",
    "fetched": true,
    "schematized": false
   }
