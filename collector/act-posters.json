@@ -2375,15 +2375,6 @@
    "none": "글에 그림이 없음",
    "v": 2
   },
-  "api-kstartup-177721": {
-   "at": "2026-12-16",
-   "school": "www.k-startup.go.kr",
-   "file": "data/act-posters/a16c0538673e88c8.webp",
-   "src": "https://www.k-startup.go.kr/cubersc/templete/kstartup1/img/sub_menu-bg_2.png",
-   "v": 2,
-   "whole": true,
-   "noRobots": true
-  },
   "act-0uf90e5": {
    "at": "2026-12-16",
    "school": "dep.hufs.ac.kr",
@@ -2584,6 +2575,44 @@
    "school": "1365.go.kr",
    "none": "글에 그림이 없음",
    "v": 2
+  },
+  "act-1m7650b": {
+   "at": "2026-12-18",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1qvmucg": {
+   "at": "2026-12-18",
+   "school": "www.skku.edu",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-14ka7vg": {
+   "at": "2026-12-18",
+   "school": "www.kw.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-03xlpbt": {
+   "at": "2026-12-18",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-0h01ywc": {
+   "at": "2026-12-18",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-01ujeal": {
+   "at": "2026-12-18",
+   "school": "www.kookmin.ac.kr",
+   "file": "data/act-posters/fb4bdd88a07d38af.webp",
+   "src": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=266bab5ed60441edbc01894007bf8b57",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -2884,7 +2913,8 @@
     "api-kstartup-176940"
    ],
    "https://www.k-startup.go.kr/cubersc/templete/kstartup1/img/sub_menu-bg_2.png": [
-    "api-kstartup-177721"
+    "api-kstartup-177721",
+    "act-0h01ywc"
    ]
   },
   "www.keis.or.kr": {
@@ -3455,6 +3485,9 @@
    ],
    "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=40c3c909e27a4a09af1d318747fef590": [
     "act-1ovq2be"
+   ],
+   "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=266bab5ed60441edbc01894007bf8b57": [
+    "act-01ujeal"
    ]
   },
   "www.knou.ac.kr": {
