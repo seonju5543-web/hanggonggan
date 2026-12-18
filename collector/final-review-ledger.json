@@ -11170,10 +11170,28 @@
  "auto-bbssc58945043artclviewdo": {
   "name": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
   "hash": "b6c62003bd7f2392",
+  "tries": 2,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-19",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cobGC8p4ZdFtWcoRJx, path: /v1/messages, type: invali"
+ },
+ "auto-ent2431276891artclviewdo": {
+  "name": "[공통][교내] 제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
+  "hash": "de901b995dfb78f8",
   "tries": 1,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-18",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci94XVsKukq8EYaCMEWBN, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-19",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cocFDxDHbMqbWgopfc, path: /v1/messages, type: invali"
+ },
+ "auto-2748viewdocurrentpageno1": {
+  "name": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
+  "hash": "d141c0cb3f2598d3",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-19",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cocw9hqMAkHFQGUXat, path: /v1/messages, type: invali"
  }
 }
