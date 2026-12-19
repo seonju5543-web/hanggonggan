@@ -3,6 +3,10 @@
  "updatedAt": "2026-12-19",
  "schools": 44,
  "files": {
+  "계명대학교": {
+   "file": "n1nel147.json",
+   "count": 43
+  },
   "부경대학교": {
    "file": "n1nesasz.json",
    "count": 12
@@ -102,10 +106,6 @@
   "상명대학교": {
    "file": "n1ozjjw8.json",
    "count": 41
-  },
-  "계명대학교": {
-   "file": "n1nel147.json",
-   "count": 37
   },
   "전남대학교": {
    "file": "nwqmwga.json",
