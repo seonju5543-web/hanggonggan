@@ -18434,9 +18434,9 @@
  "act-0gmioxt": {
   "name": "2027년 1월 현장실습 지원금 지급 일정 안내",
   "hash": "d7aee4391cf44506",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAuEd6PDqNkoAQfyYcy3, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBTARP3yMXEBjqPyKVse, path: /v1/messages, type: invali"
  }
 }
