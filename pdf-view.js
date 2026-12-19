@@ -99,7 +99,7 @@ function openPdfView(href, name) {
       pdfvPrepareShare(seq);
       return pdfvLayout(seq);
     })
-    .catch(() => { if (pdfvCur && pdfvCur.seq === seq) pdfvMsg('문서를 열지 못했어요. 연결을 확인하고 다시 열어 주세요.'); });
+    .catch(() => { if (pdfvCur && pdfvCur.seq === seq) pdfvMsg('문서를 열지 못했어요. 다시 열어 주세요.'); });
 }
 
 /* 쪽 자리를 먼저 깔고(쪽 크기 비율) 화면 근처에 온 쪽만 그린다 — 쪽이 많아도 폰 메모리를 다 쓰지 않게(멀어진 쪽은 비운다) */

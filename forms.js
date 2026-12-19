@@ -692,14 +692,14 @@ function prepKindFor(sch) {
    '그대로 제출 가능'은 여전히 free 만 말한다(원칙 8-2). */
 /* 화면 머리줄용 짧은 말 — 긴 tag 는 문서 위에, 이것은 작성 화면 둘째 줄에 */
 const PREP_LEADS = {
-  free: '자유 형식 공고라 이 문서 그대로 제출 가능',
+  free: '자유 형식 제출 공고 — 이 문서를 그대로 제출할 수 있습니다',   // 🔴 「그대로 제출할 수 있습니다」는 원칙 8-2 정직성 잠금(test-collector 「공고별 지원문서」) — 줄이지 않는다
   attached: '원본 양식에 옮겨 적어 제출',
   portal: '포털 입력 칸에 붙여 넣을 답',
   email: '공고 서식에 옮겨 적어 메일로 제출',
   unknown: '제출은 공고가 정한 방법으로',
   kosaf: '선발 공고문에 맞춰 옮겨 적어 재단에 제출',
 };
-const PREP_LEAD_ACTIVITY = '제출은 모집 글이 정한 방법으로';   // 대외활동·공모전 지원문서의 둘째 줄(2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html)
+const PREP_LEAD_ACTIVITY = '활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로';   // 대외활동·공모전 지원문서의 둘째 줄(2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html)
 /* 지원 자격 줄 → 학생이 스스로 확인하는 체크 항목(판정이 아니다 · 너무 긴 줄·조각 줄은 뺀다 · 여섯 줄까지) */
 function prepEligOptions(sch) {
   const lines = (sch.eligibilityLines || []).map((l) => String(l || '').replace(/\s+/g, ' ').trim());

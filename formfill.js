@@ -106,7 +106,7 @@ function openFormFill(sch, file) {
   $('#fill-file').textContent = F.pages.length === 1 ? rel.replace(/^\d+-/, '') : `${rel.replace(/^\d+-/, '')} · ${F.pages.length}쪽`;
   $('#fill-list').innerHTML = F.fields.map((f) => `<li data-fid="${esc(f.id)}">
       <label class="fill-lab">${esc(f.label)}<span class="fill-page-n">${f.page}쪽</span></label>
-      <input class="fill-pin" data-fid="${esc(f.id)}" value="${esc(ffValueOf(f, saved))}" placeholder="${f.key ? '학적정보에 없어요 — 적어 주세요' : '직접 적어요'}">
+      <input class="fill-pin" data-fid="${esc(f.id)}" value="${esc(ffValueOf(f, saved))}" placeholder="${f.key ? '학적정보에 없어요' : '직접 적어요'}">
       <button type="button" class="link-btn fill-undo" data-fid="${esc(f.id)}" hidden>되돌리기</button>
     </li>`).join('');
   ffRefresh();
@@ -174,7 +174,7 @@ function resumeOpenFill(fill) {
       return;
     }
     openFormFill(sch, fill.file);
-    if (typeof toast === 'function') toast('쓰던 양식을 그대로 불러왔어요');
+    if (typeof toast === 'function') toast('쓰던 양식을 불러왔어요');
   });
   return true;
 }

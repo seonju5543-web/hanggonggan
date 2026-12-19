@@ -21736,7 +21736,7 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
       fs.writeFileSync(path.join(tmp, '0005_social_old.sql'), '-- 0009 앞 번호\n');
       fs.writeFileSync(path.join(tmp, '0015_other_thing.sql'), '-- 이름에 social 이 없다\n');
       const probe = socialMigrations(tmp);
-      const gap = unlistedFunctions(probe.map((f) => fs.readFileSync(path.join(tmp, f), 'utf8'))).unlisted;
+      const gap = unlistedFunctions(probe.map((f) => readText(path.join(tmp, f)))).unlisted;   // 읽는 자리는 readText 하나(이 파일의 「readText 로만 읽는다」 관문)
       fs.rmSync(tmp, { recursive: true, force: true });
       eq('  잣대가 되돌린 꼴을 실제로 잡는다 — 폴더에 0014 를 두면 목록에 들고, 그 파일의 권한 목록 밖 함수가 드러난다',
         [probe.includes('0014_social_zz_probe.sql'), probe.includes('0005_social_old.sql'), probe.includes('0015_other_thing.sql'), gap], [true, false, false, ['zz_probe_hole']]);
