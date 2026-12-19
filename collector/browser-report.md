@@ -1,4 +1,4 @@
-## 🖥 브라우저형 수집 리포트 (2026-12-19 11:00 KST)
+## 🖥 브라우저형 수집 리포트 (2026-12-19 18:01 KST)
 
 ### 한국외국어대학교
 - ✅ 링크 89 · 장학 공고 22 · https://dep.hufs.ac.kr/student/12767/subview.do
@@ -19,8 +19,8 @@
   - ⏭ 남은 후보 1곳은 열지 않음(앞 주소에서 읽었다)
 
 ### 동국대학교
-  - 📄 2페이지에서 장학 공고 22건 더 읽음
-- ✅ 링크 1236 · 장학 공고 3 · 이미 아는 공고 20건은 다시 열지 않음 · https://www.dongguk.edu/article/JANGHAKNOTICE/list
+  - 📄 2페이지에서 장학 공고 20건 더 읽음
+- ✅ 링크 1234 · 장학 공고 2 · 이미 아는 공고 20건은 다시 열지 않음 · https://www.dongguk.edu/article/JANGHAKNOTICE/list
 
 ### 상명대학교
 - ✅ 링크 531 · 장학 공고 7 · https://www.smu.ac.kr/kor/life/notice.do
@@ -32,26 +32,16 @@
 ### 계명대학교
   - 📄 2페이지에서 장학 공고 18건 더 읽음
 - ✅ 링크 1040 · 장학 공고 35 · https://www.kmu.ac.kr/uni/main/page.jsp?mnu_uid=145&
-  - [수집] [교외] 2026년 2학기 선원가족 장학생 모집 접수기간 연장 안내 및 홍보
-  - [수집] [교외] 2026년 2학기 푸른등대 기부장학금(2차) 신규장학생 선발 안내
-  - [수집] [교외] 2027년 한국지도자육성장학재단 신규장학생 선발 공고
-  - [수집] [교외] 2026학년 제7기 인재림 장학생 선발 공고
-  - [수집] [교외] 2026년 대구광역시 저소득주민 장학생 선발 안내
-  - [수집] [교외]2027학년도 (재)두산연강재단 장학생 선발 공고
-  - [수집] 2026학년도 2학기 주거안정장학금 서약서 제출 안내
-  - [수집] [교외] 2026년 하반기 은평구민 장학생 선발 공고
-  - [수집] [교외] 2027학년도 (재)아산사회복지재단 의생명과학분야 장학생 선발 안내
-  - [수집] [교외] 2027년 아산재단 북한이탈청소년장학생 선발
 
 ### 부산대학교
-- ❌ 오류(page.goto: Target page, context or browser has been closed) · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
+  - 📄 2페이지에서 장학 공고 10건 더 읽음
+- ✅ 링크 90 · 장학 공고 2 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
 
 ### 서울교육대학교
 - ⚪ 링크 374 · 장학 공고 0 · 이미 아는 공고 13건은 다시 열지 않음 · https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083
 
 ### 서울과학기술대학교
-  - 📄 2페이지에서 장학 공고 18건 더 읽음
-- ✅ 링크 590 · 장학 공고 36 · https://www.seoultech.ac.kr/service/info/janghak/
+- ❌ 오류(page.goto: Target page, context or browser has been closed) · https://www.seoultech.ac.kr/service/info/janghak/
 
 ### 건국대학교
 - ✅ 링크 459 · 장학 공고 31 · https://www.konkuk.ac.kr/konkuk/2239/subview.do
@@ -60,13 +50,13 @@
 - ✅ 링크 416 · 장학 공고 13 · https://www.mju.ac.kr/mjukr/259/subview.do
 
 ### 🔁 실패 학교 재시도 (몇 분 뒤 재접속)
-**부산대학교**
-  - 📄 2페이지에서 장학 공고 12건 더 읽음
-- ✅ 링크 92 · 장학 공고 3 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
+**서울과학기술대학교**
+  - 📄 2페이지에서 장학 공고 18건 더 읽음
+- ✅ 링크 590 · 장학 공고 36 · https://www.seoultech.ac.kr/service/info/janghak/
 
 ---
-이번 실행 신규 수집: **10건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
-⏱ 소요 3분 / 예산 22분 · 학교 14/14곳 처리
+이번 실행 신규 수집: **0건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
+⏱ 소요 1분 / 예산 22분 · 학교 14/14곳 처리
 **⏳ 스키마화 대기 중 168건** (원본 확보됨 — collector/pending-forms.json)
 
 ### 🤖 자동 등록 (선조치후보고) — 0건 등록
