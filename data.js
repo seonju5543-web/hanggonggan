@@ -423,7 +423,7 @@ function portalSystemInfo(sch) {
   return PORTAL_SYSTEM_INFO[(sch || {}).applyPortal] || null;
 }
 
-/* 접수 채널별 최종 제출 단계 가이드 — 한 줄짜리 갈래는 번호 없이 그린다(app-sheet.js guideListHtml)
+/* 접수 채널별 최종 제출 단계 가이드 — 그리는 규칙(한 줄짜리 갈래는 번호 없이)은 app-sheet.js guideListHtml 한 곳
    「[복사]」·「[파일과 함께 공유]」 단추 이름을 풀어 쓴 줄은 뺐다(2026-12 안내 글 정리 — 「[복사]」라는 단추는 없고, 복사·공유 단추는 진행 화면에서 제 이름으로 보인다) */
 const SUBMIT_GUIDES = {
   kosaf: [
