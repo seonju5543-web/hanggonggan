@@ -677,6 +677,16 @@ async function scProfileSave() {
 }
 
 /* ---------------- 성인 확인 — 휴대폰 본인확인(과팅 · 결제) ---------------- */
+/* 결제·본인확인 창(social-pay.html)에서 **하던 탭으로** 돌아온다(2026-12-19 재설계 R0 · synthesis 9절 12 · GT-06) — 전에는 늘 지갑 탭이었다
+   (과팅 문턱에서 성인 확인을 하고 와도 지갑이 열렸다). 결제는 지갑 · 본인확인은 시작한 탭 — 창이 back 으로 받아 #community/<탭> 으로 돌려준다.
+   🔴 주소는 밖에서 온 글자다 — 탭 이름은 SC_TABS 에 있는 것만 · 맨 #community(옛 창)·모르는 이름은 예전처럼 지갑. 순수 함수(검사가 부른다) */
+function scBackTab(hash) {
+  const m = String(hash || '').match(/^#community(?:\/([a-z]+))?$/);
+  if (!m) return '';
+  return SC_TABS.some(([k]) => k === m[1]) ? m[1] : 'wallet';
+}
+/* 본인확인 창 주소 — 돌아올 탭을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑, 아니면 과팅 · 창은 이 둘만 받는다) */
+function scIdvUrl() { return 'social-pay.html?mode=idv&back=' + (sc.tab === 'wallet' ? 'wallet' : 'gating'); }
 function scAdultOpen() {
   if (!sc.me) { scVerifyOpen(); return; }
   const can = typeof socialIdvConfigured === 'function' && socialIdvConfigured();
@@ -790,14 +800,17 @@ async function scInviteSend() {
 }
 
 /* ---------------- 신고 · 차단 ---------------- */
+/* 🔴 까닭은 **미리 골라 두지 않는다**(커뮤니티 재설계 S8 · 2026-12-19 R0) — 전에는 첫 까닭 「욕설·비방」이 골라진 채 열려,
+   고르지 않고 보내면 그 까닭으로 나갔다. 고르기 전 「신고 보내기」는 aria-disabled(꺼진 꼴 · 눌러도 요청 없음 · 초점은 까닭 칩으로 —
+   disabled 와 달리 낭독기가 단추를 찾는다). 「까닭」 묶음은 이름(role=group)을 단다 — 칩으로 옮겨 간 초점이 무엇을 고르는 자리인지 읽힌다 */
 function scReportOpen(type, id) {
   const back = scSheetLive(sc.seq) ? sc.reopen : null;   // 글·방 안에서 눌렀으면 보낸 뒤 그리로 돌아간다(F17) — 목록에서 눌렀으면 그냥 닫는다
   scSheet(`
     <h3 class="sheet-title">신고</h3>
     <p class="sc-lead">운영자가 확인해요. 세 명이 신고하면 그 전에 내려가요.</p>
-    <div class="field"><span class="field-label">까닭</span>${scChips('sc-rreason', SC_REPORT_REASONS.map((r) => [r, r]), SC_REPORT_REASONS[0])}</div>
+    <div class="field" role="group" aria-labelledby="sc-rreason-l"><span class="field-label" id="sc-rreason-l">까닭</span>${scChips('sc-rreason', SC_REPORT_REASONS.map((r) => [r, r]), '')}</div>
     <label class="field"><span class="field-label">덧붙일 말 (선택)</span><input type="text" id="sc-rdetail" maxlength="200" /></label>
-    <button class="btn btn-primary btn-lg" data-sc="report-send" data-type="${esc(type)}" data-id="${esc(id)}">신고 보내기</button>
+    <button type="button" class="btn btn-primary btn-lg" data-sc="report-send" aria-disabled="true" data-type="${esc(type)}" data-id="${esc(id)}">신고 보내기</button>
     <button class="btn btn-outline sc-wide" data-sc="block" data-type="${esc(type)}" data-id="${esc(id)}">이 사람 글 안 보기(차단)</button>
     ${back ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : ''}`);
   sc.back = back;
@@ -807,8 +820,15 @@ function scBack() {
   sc.back = null;
   if (typeof f === 'function') f(); else closeSheet();
 }
+/* 까닭을 안 고른 채 눌렀다 — 요청 없이 첫 까닭 칩으로 초점을 옮긴다 */
+function scReportAsk() {
+  const first = document.querySelector('#sc-rreason .chip');
+  if (first) first.focus();
+}
 async function scReportSend(type, id) {
-  const res = await scRpc('report_create', { p_type: type, p_id: Number(id), p_reason: scPicked('sc-rreason'), p_detail: scVal('sc-rdetail') });
+  const reason = scPicked('sc-rreason');
+  if (!reason) { scReportAsk(); return; }   // 단추가 꺼져 있어도 한 번 더 막는다(서버에 빈 까닭이 가지 않게)
+  const res = await scRpc('report_create', { p_type: type, p_id: Number(id), p_reason: reason, p_detail: scVal('sc-rdetail') });
   if (!res.ok) { toast(scErrText(res)); return; }
   toast('신고를 보냈어요');
   scBack();
@@ -1110,6 +1130,7 @@ function scClick(b) {
     const g = document.getElementById(b.dataset.group);
     if (g) g.querySelectorAll('.chip').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', String(c === b)); });
     if (b.dataset.group === 'sc-vmode') { sc.verify.mode = b.dataset.v; sc.verify.err = ''; scVerifyOpen(); }
+    if (b.dataset.group === 'sc-rreason') { const send = (b.closest('.sc-sheet') || document).querySelector('[data-sc="report-send"]'); if (send) send.removeAttribute('aria-disabled'); }   // 까닭을 고르면 켜진다
   }
   else if (k === 'multi') b.setAttribute('aria-pressed', String(b.classList.toggle('active')));
   else if (k === 'mail-send') scRun(b, scMailSend, '보내는 중…');
@@ -1118,14 +1139,14 @@ function scClick(b) {
   else if (k === 'doc-send') scRun(b, scDocSend, '올리는 중…');
   else if (k === 'profile-save') scRun(b, scProfileSave, '저장하는 중…');
   else if (k === 'adult') scAdultOpen();
-  else if (k === 'idv-go') { location.href = 'social-pay.html?mode=idv'; }
+  else if (k === 'idv-go') { location.href = scIdvUrl(); }
   else if (k === 'buy-pack') { if (sc.me && !sc.me.adult) scAdultOpen(); else scRun(b, () => scBuyPack(b.dataset.key)); }
   else if (k === 'claim-open') { if (!scVerified()) scVerifyOpen(); else scClaimOpen(); }
   else if (k === 'claim-send') scRun(b, scClaimSend, '올리는 중…');
   else if (k === 'invite-open') { if (!scVerified()) scVerifyOpen(); else scInviteOpen(); }
   else if (k === 'invite-send') scRun(b, scInviteSend, '적는 중…');
   else if (k === 'report') scReportOpen(b.dataset.type, b.dataset.id);
-  else if (k === 'report-send') scRun(b, () => scReportSend(b.dataset.type, b.dataset.id), '보내는 중…');
+  else if (k === 'report-send') { if (b.getAttribute('aria-disabled') === 'true' || !scPicked('sc-rreason')) scReportAsk(); else scRun(b, () => scReportSend(b.dataset.type, b.dataset.id), '보내는 중…'); }
   else if (k === 'block') { if (scArm(b, '한 번 더 누르면 차단해요')) scRun(b, () => scBlock(b.dataset.type, b.dataset.id)); }
   else if (k === 'back') scBack();
   else if (k === 'blocks-open') scBlocksOpen();
@@ -1161,10 +1182,11 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (document.visibilityState !== 'visible') return;
     if (sc.room && scRoomAlive()) scRoomPollOnce(false).then(() => scRoomSchedule());
   });
-  /* 결제·본인확인 창에서 돌아왔으면 지갑·내 상태를 새로 받는다(주소 끝의 #community) */
-  if (location.hash === '#community' && typeof socialConfigured === 'function' && socialConfigured()) {
+  /* 결제·본인확인 창에서 돌아왔으면 **하던 탭으로** 열고 지갑·내 상태를 새로 받는다(주소 끝의 #community/<탭> — scBackTab) */
+  const scBackTo = scBackTab(location.hash);
+  if (scBackTo && typeof socialConfigured === 'function' && socialConfigured()) {
     history.replaceState(null, '', location.pathname + location.search);
-    sc.tab = 'wallet';
+    sc.tab = scBackTo;
     window.addEventListener('load', () => setTimeout(() => {
       if (typeof showScreen === 'function' && typeof currentScreen !== 'undefined' && currentScreen !== 'onboarding') showScreen('community');
     }, 0));
@@ -1174,5 +1196,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { SC_ROOM_POLL_MS, SC_INBOX_POLL_MS, SC_NICK_RE, SC_CONTACT_RE, SC_ERR, SC_TABS, scErrText };
+  module.exports = { SC_ROOM_POLL_MS, SC_INBOX_POLL_MS, SC_NICK_RE, SC_CONTACT_RE, SC_ERR, SC_TABS, scErrText, scBackTab };
 }

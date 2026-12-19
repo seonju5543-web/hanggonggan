@@ -76,6 +76,10 @@
 .sc-purse { transition: color var(--dur) var(--ease); }
 /* 두 번 눌러야 하는 일(지우기·나가기·토큰 쓰기) — 한 번 누른 동안은 빨간 글씨로 무슨 일이 일어나는지 말한다 */
 .sc-armed, .chip.sc-armed, .btn.sc-armed, .btn-link.sc-armed { color: var(--red); border-color: var(--red); }
+/* 아직 누를 수 없는 단추(고를 것을 안 골랐다 — 신고 까닭 · 재설계 S8) — disabled 가 아니라 aria-disabled 라 초점은 받는다(낭독기가 단추를 찾는다).
+   눌러도 요청이 없고 빠진 칸으로 초점이 간다(social.js) · 꼴은 앱의 꺼진 단추처럼 */
+.sc-sheet .btn[aria-disabled="true"], .sc-sheet .btn[aria-disabled="true"]:hover, .sc-sheet .btn[aria-disabled="true"]:active {
+  background: var(--rule); color: var(--text-weak); border-color: transparent; box-shadow: none; transform: none; cursor: not-allowed; }
 /* 서버에 다녀오는 동안 */
 .sc-sheet [aria-busy="true"], #community-body [aria-busy="true"] { opacity: 0.6; cursor: progress; }
 .sc-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-2); margin-bottom: var(--sp-2); scrollbar-width: none; }

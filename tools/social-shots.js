@@ -35,8 +35,15 @@ const later = (h) => new Date(Date.now() + h * 3600000).toISOString();
 const MEMBER = { nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', via: 'mail', verified_at: ago(9000), verify_until: '2027-03-31', expired: false, adult: true, suspended: false };
 const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null };
 
-const post = (o) => Object.assign({ board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, school: '한국외국어대학교', anon: true, nickname: '익명', locked: false,
-  ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 0, comment_count: 0, best: false, mine: false, liked: false, saved: false }, o);
+/* 🔴 진짜 창(cm_posts_v · 0011)처럼 익명 글은 학교를 비우고 이름은 「익명」이다 — `case when p.anon then null else p.school end`.
+   전에는 익명 글에도 학교를 넣어 사진 04~06 이 「익명 · 한국외국어대학교」로 찍혔다(진짜 화면과 다르다 ·
+   docs/designs/community-research/synthesis.md 6절 0 · board-ux-compare.md 0절 1). 이름으로 쓴 글(anon: false)만 학교가 보인다. */
+const post = (o) => {
+  const p = Object.assign({ board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, school: '한국외국어대학교', anon: true, nickname: '익명', locked: false,
+    ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 0, comment_count: 0, best: false, mine: false, liked: false, saved: false }, o);
+  if (p.anon) { p.school = null; p.nickname = '익명'; }
+  return p;
+};
 const POSTS = [
   post({ id: 11, title: '시험 기간 중앙도서관 몇 시까지 여나요', body: '이번 주부터 연장한다고 들었는데 정확한 시간을 아시는 분 계신가요?\n4열람실 자리는 몇 시쯤 가야 있을까요.', like_count: 14, comment_count: 3, best: true, created_at: ago(35) }),
   post({ id: 12, title: '교양 「언어와 사회」 들어 보신 분', body: '다음 학기에 넣을까 하는데 과제 양이 궁금해요.', like_count: 6, comment_count: 5, created_at: ago(120) }),
@@ -293,6 +300,17 @@ function serve(dir) {
     await step(page, '20-apply-gate', async () => {
       await page.evaluate(() => applyTo(allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:'))));
       await page.waitForTimeout(900);
+    });
+    await closeSheets(page);
+    /* 신고 시트 — 까닭이 하나도 골라지지 않은 채 열리고 「신고 보내기」는 꺼진 꼴(재설계 S8 · 2026-12-19 R0) */
+    await step(page, '21-report-sheet', async () => {
+      await nav(page, 'community');
+      await page.waitForTimeout(500);
+      await tab(page, '게시판');
+      await page.waitForTimeout(700);
+      await page.click('.sc-post[data-cm="open"]');
+      await page.waitForTimeout(900);
+      await page.click('#detail-sheet [data-sc="report"][data-type="post"]');
     });
     await ctx.close();
   } finally {

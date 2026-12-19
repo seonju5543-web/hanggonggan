@@ -11,9 +11,10 @@
      [4] 게시판 — 글쓰기가 닉네임·학교를 보내지 않는다 · 남이 쓴 글자의 태그가 요소가 되지 않는다
      [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄
      [6] 과팅 — 문턱(성인 확인) · 글 · 자리
-     [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다 · 과팅 방의 안전 세 줄 · 신고 시트
+     [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다 · 과팅 방의 안전 세 줄 · 신고 시트(까닭을 미리 고르지 않는다)
      [8] 지갑 — 티켓 · 사진은 다시 그려 내 폴더로만
      [9] 「신청 준비」 앞의 문 — 토큰을 쓴 뒤에 이어진다
+     [9-1] 결제·본인확인 창에서 돌아오면 하던 탭으로(#community/<탭>)
      [10] 🔴 어떤 요청에도 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다
 
    실행: CHROME_PATH=... node verify/verify-social.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
@@ -539,6 +540,27 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       const t = await sheetText(page);
       ok(/세 명이 신고하면/.test(t) && /차단/.test(t), '🔴 신고 시트가 「세 명이 신고하면」 먼저 내려간다는 것과 차단 단추를 보인다', t);
     }
+    /* 🔴 신고 까닭은 미리 골라 두지 않는다(재설계 S8 · 2026-12-19 R0) — 전에는 첫 까닭 「욕설·비방」이 골라진 채 열려, 고르지 않고 보내면 그 까닭으로 나갔다 */
+    eq(await page.evaluate(() => {
+      const g = document.getElementById('sc-rreason'), send = document.querySelector('#detail-sheet [data-sc="report-send"]');
+      const box = g && g.closest('[role="group"]'), name = box && document.getElementById(box.getAttribute('aria-labelledby') || '');
+      return [g ? g.querySelectorAll('.chip.active, [aria-pressed="true"]').length : -1, send ? send.getAttribute('aria-disabled') : 'no-button', name ? name.textContent.trim() : null];
+    }), [0, 'true', '까닭'], '🔴 신고 시트는 까닭이 하나도 골라지지 않은 채 열리고 「신고 보내기」는 꺼져 있다(aria-disabled) · 까닭 묶음에 이름이 있다');
+    {
+      const n0 = rpcs('report_create').length;
+      await page.click('#detail-sheet [data-sc="report-send"]', { force: true });   // 꺼진 단추 — 눌러 본다(aria-disabled 는 자동 누름이 기다리므로 force)
+      await page.waitForTimeout(300);
+      eq([rpcs('report_create').length - n0, await page.evaluate(() => !!(document.activeElement && document.activeElement.closest('#sc-rreason')))], [0, true],
+        '… 고르기 전에 눌러도 요청이 나가지 않고 · 초점이 까닭 칩으로 간다');
+      if (await page.$('#sc-rreason')) {
+        await page.click('#sc-rreason .chip[data-v="광고·도배"]');
+        eq(await page.$eval('#detail-sheet [data-sc="report-send"]', (b) => b.getAttribute('aria-disabled')), null, '… 까닭을 고르면 켜진다');
+        await page.click('#detail-sheet [data-sc="report-send"]');
+        await page.waitForTimeout(600);
+      }
+      const rc = lastRpc('report_create');
+      eq([rpcs('report_create').length - n0, rc && rc.body.p_reason, rc && rc.body.p_type], [1, '광고·도배', 'message'], '… 고른 까닭으로 한 번 나간다');
+    }
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
 
@@ -601,6 +623,36 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.evaluate(() => applyTo(allScholarships().find((x) => x.id === window.__prepId)));
     await page.waitForTimeout(900);
     eq(rpcs('token_unlock').length, before, '🔴 같은 공고는 두 번 내지 않는다(이미 낸 것을 서버에서 읽는다)');
+
+    /* 결제·본인확인 창에서 돌아오면 하던 탭으로(재설계 R0 · synthesis 9절 12 · GT-06) — 전에는 늘 지갑이라 과팅 문턱에서 성인 확인을 하고 와도 지갑이 열렸다 */
+    console.log('\n[9-1] 결제·본인확인 창에서 돌아오면 하던 탭으로');
+    {
+      /* 창 — 「앱으로 돌아가기」가 그 탭을 가리킨다. 밖으로 가는 요청(글꼴·결제사 스크립트)은 끊는다 · 포트원 값이 비어 「준비 중이에요」에서 멈추지만 돌아갈 곳은 그 전에 정한다 */
+      const pp = await ctx.newPage();
+      pp.on('pageerror', (e) => errors.push('PAGEERROR(결제 창): ' + e.message));
+      await pp.route(/^https:\/\//, (r) => r.abort());
+      const backOf = async (q) => { await pp.goto(`http://localhost:${onPort}/social-pay.html?${q}`, { waitUntil: 'load' }); return pp.$eval('#sp-back', (a) => a.getAttribute('href')); };
+      eq([await backOf('mode=idv'), await backOf('mode=idv&back=wallet'), await backOf('mode=idv&back=%3Cb%3Eboard'), await backOf('mode=pay&order=o-1')],
+        ['index.html#community/gating', 'index.html#community/wallet', 'index.html#community/gating', 'index.html#community/wallet'],
+        '🔴 결제·본인확인 창의 「앱으로 돌아가기」 — 본인확인은 시작한 탭(과팅 · 지갑에서 왔으면 지갑) · 결제는 지갑 · 모르는 이름은 받지 않는다');
+      await pp.close();
+      /* 앱 — 돌아온 주소(#community/<탭>)로 그 탭을 열고 주소창에서 지운다. 같은 주소의 # 만 바꾸면 새로 안 읽히므로 ?b= 로 판을 가른다 */
+      const ap = await ctx.newPage();
+      ap.on('pageerror', (e) => errors.push('PAGEERROR(돌아옴): ' + e.message));
+      let nth = 0;
+      const openBack = async (hash) => {
+        await ap.goto(`http://localhost:${onPort}/?b=${++nth}${hash}`, { waitUntil: 'domcontentloaded' });
+        await settle(ap);
+        return ap.evaluate(() => [currentScreen, ((document.querySelector('.sc-tabs [aria-selected="true"]') || {}).textContent || '').trim(), location.hash]);
+      };
+      eq(await openBack('#community/gating'), ['community', '과팅', ''], '🔴 본인확인에서 돌아오면(#community/gating) 과팅 탭이 열리고 주소창에서 지워진다(전에는 늘 지갑)');
+      eq(await openBack('#community'), ['community', '지갑', ''], '… 옛 주소(맨 #community)는 예전처럼 지갑');
+      eq(await openBack('#community/zzz'), ['community', '지갑', ''], '… 모르는 탭 이름은 받지 않는다(지갑)');
+      eq(await ap.evaluate(() => { const was = sc.tab, out = []; for (const t of ['gating', 'wallet', 'board']) { sc.tab = t; out.push(scIdvUrl()); } sc.tab = was; return out; }),
+        ['social-pay.html?mode=idv&back=gating', 'social-pay.html?mode=idv&back=wallet', 'social-pay.html?mode=idv&back=gating'],
+        '… 「본인확인 하러 가기」는 돌아올 탭을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑, 아니면 과팅)');
+      await ap.close();
+    }
 
     console.log('\n[10] 🔴 보낸 것 전부를 모아 센다');
     const sent = social();

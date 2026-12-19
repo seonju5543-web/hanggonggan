@@ -25,6 +25,13 @@
   const cfg = (typeof SOCIAL_CONFIG !== 'undefined' && SOCIAL_CONFIG) || {};
   const po = cfg.portone || {};
   const here = location.origin + location.pathname;
+  /* 앱으로 돌아갈 탭(2026-12-19 커뮤니티 재설계 R0 · synthesis 9절 12 · GT-06) — 결제는 지갑 · 본인확인은 시작한 탭
+     (과팅 · 지갑에서 토큰을 사려다 왔으면 지갑). 전에는 늘 지갑으로 돌아가 과팅 문턱에서 온 학생이 길을 잃었다.
+     🔴 주소의 back 은 밖에서 온 글자다 — 아는 이름 둘만 받는다(앱 social.js scBackTab 도 탭 이름을 한 번 더 거른다).
+        휴대폰에서 창을 거쳐 되돌아오는 주소(redirectUrl)에도 실어야 끝까지 간다 */
+  const backTab = mode === 'idv' && q.get('back') !== 'wallet' ? 'gating' : 'wallet';
+  const idvHere = `${here}?mode=idv&back=${backTab}`;
+  if ($id('sp-back')) $id('sp-back').href = 'index.html#community/' + backTab;
   const newId = (prefix) => {
     const a = new Uint8Array(16);
     crypto.getRandomValues(a);
@@ -109,7 +116,7 @@
       let r;
       try {
         r = await PortOne.requestIdentityVerification({
-          storeId: po.storeId, channelKey: po.idvChannelKey, identityVerificationId, redirectUrl: `${here}?mode=idv`,
+          storeId: po.storeId, channelKey: po.idvChannelKey, identityVerificationId, redirectUrl: idvHere,
         });
       } catch (e) { r = { code: 'sdk', message: '' }; }
       if (!r || r.code) { say('본인확인을 마치지 못했어요', '창을 닫았거나 확인에 실패했어요.'); go.hidden = false; return; }
@@ -125,7 +132,7 @@
   if (typeof PortOne === 'undefined') { say('창을 불러오지 못했어요', '인터넷 연결을 확인하고 다시 시도해 주세요.'); return; }
   /* 휴대폰에서 결제창·본인확인 창을 거쳐 되돌아온 경우 — 주소에 번호가 붙어 온다. 주소에서 지워 새로고침으로 두 번 묻지 않게 한다 */
   const back = { paymentId: q.get('paymentId'), idv: q.get('identityVerificationId'), code: q.get('code') };
-  if (back.paymentId || back.idv || back.code) history.replaceState(null, '', mode === 'pay' ? `${here}?mode=pay&order=${encodeURIComponent(q.get('order') || '')}` : `${here}?mode=idv`);
+  if (back.paymentId || back.idv || back.code) history.replaceState(null, '', mode === 'pay' ? `${here}?mode=pay&order=${encodeURIComponent(q.get('order') || '')}` : idvHere);
   if (mode === 'pay') {
     const order = q.get('order') || '';
     if (back.code) say('결제를 마치지 못했어요', '결제창을 닫았거나 결제가 거절됐어요.');
