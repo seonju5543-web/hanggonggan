@@ -41,6 +41,14 @@ function schoolPortalNote(sch) {
   return `<p class="dp-note">교내 장학금은 <a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.label)} ↗</a>에서 신청해요. 이 공고의 접수 방법은 원문을 따르세요.</p>`;
 }
 
+/* 최종 제출 안내(data.js SUBMIT_GUIDES 한 갈래) — 줄이 둘 이상일 때만 번호 목록 · 한 줄이면 번호 없이 한 줄(2026-12 안내 글 정리로 층2·학교 갈래가 한 줄이 됐다 —
+   「1.」 하나만 남은 목록은 차례가 없는데 차례인 척한다) · 진행 화면 「제출 방법 확인」 줄 밑 */
+function guideListHtml(guide) {
+  const g = guide || [];
+  if (g.length === 1) return `<p class="prep-where">${g[0]}</p>`;
+  return g.length ? `<ol class="guide-list">${g.map((x) => `<li>${x}</li>`).join('')}</ol>` : '';
+}
+
 /* 원문 링크 한 줄(sourceNoteHtml — 2026-12-07 「자세한 내용은 … 에서 확인」 감싸기를 빼고 링크만) — 공고 상세와 신청 준비 시트가 같이 쓴다.
    🔴 링크 이름은 그 주소가 **실제로 여는 화면**을 말한다(아래 openDetail 의 두 문단 참조).
       시트마다 따로 적으면 한쪽만 '원문 공고'라고 거짓말하게 된다. */
@@ -314,12 +322,12 @@ function eligibilityRowsHtml(sch, result) {
   const reqShown = reqItems.filter((it) => !(hasMyCase && myCase(it.text) === false));
   const reqLines = reqShown.map((it) => it.text);
   const shownBad = new Set(reqShown.filter((it) => !it.aside && requirementMatch(it.text, state.profile, sch) === 'no').map((it) => it.text));
-  const FAIL_PREFIX = '공고에 적힌 요건에 미달해요: ';
+  const FAIL_PREFIX = '요건 미달: ';   // match-engine evaluate 의 원문 요건 미달 머리말과 같은 글자(관문이 대조) — 어긋나면 같은 미달이 두 번 그려진다
   const judged = result.reasons.filter((r) => !isScopeOk(r) && !(r.startsWith(FAIL_PREFIX) && shownBad.has(r.slice(FAIL_PREFIX.length))));
 
   const checkRows = judged.map((r) => {
     /* 🔴 `미달`을 빠뜨려 **미달 근거 줄에 초록 ✓ 가 붙어 있었다** (2026-09-12 코드 리뷰).
-       `공고에 적힌 요건에 미달해요: …` 가 '필요·아니에요·가능' 중 어디에도 안 걸려
+       그때 머리말 `공고에 적힌 요건에 미달해요: …`(지금 `요건 미달: …`)가 '필요·아니에요·가능' 중 어디에도 안 걸려
        충족으로 그려졌다 — 화면이 스스로 모순된 말을 한 것이다.
        ⚠️ `!/충족|확인/` 이 뒤에 있어 '확인'이 든 미달 줄은 여전히 ✓ 가 된다 — 그건
           '확인 필요'(모름)를 ✓ 로 두지 않으려던 장치라, 미달을 먼저 본다. */
@@ -565,7 +573,7 @@ function openDetail(id, opts) {
           : key === 'submit' ? `
             <p class="prep-where">제출처 ${chLink}</p>
             <p class="prep-where"><span class="channel-tag">${submitChannelLabel(sch)}</span></p>
-            <ol class="guide-list">${ch.guide.map((g) => `<li>${g}</li>`).join('')}</ol>
+            ${guideListHtml(ch.guide)}
             ${schoolPortalNote(sch)}`
           : '';
         const items = pc.items.map((it) => {

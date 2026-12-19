@@ -128,11 +128,12 @@ async function prLoadComments(id) {
 const PR_RET = { Prefer: 'return=representation' };
 
 /* 서버가 준 오류는 화면에 옮기지 않는다(행이 통째로 들어 있을 수 있다 — CLAUDE.md 원칙 10) — 사람 말 한 줄로 */
-function prErrText(res, formId) {
+function prErrText(res) {
   if (!res || res.status === 0) return '인터넷 연결을 확인해 주세요';
   if (res.status === 401) return '담당자 로그인이 끝났어요. 다시 로그인해 주세요';
   if (res.status === 403 || res.status === 404) return '이 요청은 지금 고칠 수 없어요';
-  if (res.status === 400 || res.status === 409 || res.status === 422) return formId === 'pr-form' ? '적은 내용을 다시 확인해 주세요(링크는 http 로 시작해야 해요)' : '적은 내용을 다시 확인해 주세요';
+  /* 칸을 짚지 않는다 — 링크 꼴은 prCollect 가 보내기 전에 막는다(SQL post_requests_url_ck 보다 좁게). 400 을 링크 탓으로 단정하지 않는다(CLAUDE.md 🔴5) */
+  if (res.status === 400 || res.status === 409 || res.status === 422) return '적은 내용을 다시 확인해 주세요';
   return '저장하지 못했어요. 잠시 후 다시 시도해 주세요';
 }
 
@@ -185,7 +186,7 @@ function prLoginHtml() {
   const up = pr.mode === 'up';
   return `<div class="my-card">
       <p class="wallet-title">기관 담당자 전용</p>
-      <p class="sup-desc">장학금·대외활동·공모전 공고를 한대장에 올리고 싶은 학교·재단·기관 담당자가 게시를 요청하고, 요청 현황과 운영자 답변을 보는 곳이에요. 학생 로그인과는 따로인 <strong>담당자 계정</strong>으로 들어와요.</p>
+      <p class="sup-desc">학생 로그인과는 따로인 <strong>담당자 계정</strong>으로 들어와요.</p>
     </div>
     <form class="my-card pr-login" id="pr-login" novalidate>
       <p class="wallet-title">${up ? '담당자 가입' : '담당자 로그인'}</p>
@@ -200,7 +201,7 @@ function prLoginHtml() {
 function prStaffFormHtml() {
   return `<form class="my-card" id="pr-staff" novalidate>
       <p class="wallet-title">담당자 정보</p>
-      <p class="sup-desc">처음 한 번만 적어요. 운영자가 요청을 확인할 때 연락드리는 데만 써요.</p>
+      <p class="sup-desc">운영자가 요청을 확인할 때 연락하는 데만 써요.</p>
       <label class="field"><span class="field-label">기관명</span><input name="org" maxlength="100"></label>
       <label class="field"><span class="field-label">담당자 이름</span><input name="name" maxlength="50" autocomplete="name"></label>
       <label class="field"><span class="field-label">연락처 (전화 또는 이메일)</span><input name="contact" maxlength="100"></label>
@@ -218,7 +219,7 @@ function prDetailHtml(r) {
   const cmHtml = cm == null ? '<p class="sup-desc">댓글을 불러오는 중이에요</p>'
     : cm === false ? '<p class="sup-desc">댓글을 불러오지 못했어요.</p><button type="button" class="link-btn" data-pr="reload-cm">다시 불러오기</button>'
     : cm.length ? cm.map((c) => `<div class="pr-cm ${c.author === 'admin' ? 'pr-cm-admin' : ''}"><b>${c.author === 'admin' ? '한대장 운영자' : '나'}</b><span>${esc(prDate(c.created_at))}</span><p>${esc(c.body)}</p></div>`).join('')
-      : '<p class="sup-desc">아직 댓글이 없어요. 운영자에게 물을 것이 있으면 남겨 주세요.</p>';
+      : '<p class="sup-desc">아직 댓글이 없어요.</p>';
   return `<div class="my-card">
       <button type="button" class="link-btn" data-pr="close">‹ 게시물 목록</button>
       <div class="pr-head">${prStatusPill(r.status)}<span class="pr-when">${esc(prDate(r.created_at))} 요청</span></div>
@@ -243,11 +244,8 @@ function prManageHtml() {
   const open = pr.open != null && pr.list.find((r) => r.id === pr.open);
   if (open) return prDetailHtml(open);
   if (!pr.list.length) return '<div class="my-card"><p class="sup-desc">아직 보낸 게시 요청이 없어요.</p><button type="button" class="btn btn-primary btn-lg pr-wide" data-pr-tab="new">게시 요청하기</button></div>';
-  const count = (s) => pr.list.filter((r) => r.status === s).length;
-  const sum = Object.keys(PR_STATUS).filter((s) => count(s)).map((s) => `${PR_STATUS[s].label} ${count(s)}`).join(' · ');
   return `<div class="my-card">
       <p class="wallet-title">게시 요청 현황</p>
-      <p class="sup-desc">${esc(sum)}</p>
       <div class="pr-list">${pr.list.map((r) => `<button type="button" class="pr-item" data-pr-open="${esc(r.id)}">
         <span class="pr-head">${prStatusPill(r.status)}<span class="pr-when">${esc(r.kind)} · ${esc(prDate(r.created_at))}</span></span>
         <span class="pr-item-t">${esc(r.title)}</span>
@@ -270,7 +268,7 @@ function renderPostReq() {
       <button type="button" role="tab" class="pr-tab${pr.tab === 'new' ? ' active' : ''}" data-pr-tab="new" aria-selected="${pr.tab === 'new'}">게시 요청하기</button>
       <button type="button" role="tab" class="pr-tab${pr.tab === 'manage' ? ' active' : ''}" data-pr-tab="manage" aria-selected="${pr.tab === 'manage'}">게시물 관리</button>
     </div>
-    ${pr.tab === 'new' ? `<div class="my-card"><p class="sup-desc">보내 주신 공고는 운영자가 원문을 확인한 뒤 게시해요. 진행 상황과 답변은 「게시물 관리」에서 볼 수 있어요.</p>${prFormHtml(null, pr.staff)}</div>` : prManageHtml()}`;
+    ${pr.tab === 'new' ? `<div class="my-card"><p class="sup-desc">운영자가 원문을 확인한 뒤 게시해요.</p>${prFormHtml(null, pr.staff)}</div>` : prManageHtml()}`;
 }
 
 /* 서버에서 담당자 정보·목록을 다시 받는다 */
@@ -289,7 +287,7 @@ async function prRefresh() {
 }
 function prLoadFail(what) {
   pr.err = '';
-  $('#postreq-body').innerHTML = `<div class="my-card"><p class="sup-desc">${esc(what)}. 잠시 후 다시 시도해 주세요.</p>
+  $('#postreq-body').innerHTML = `<div class="my-card"><p class="sup-desc">${esc(what)}.</p>
     <button type="button" class="btn btn-outline pr-wide" data-pr="retry">다시 시도</button>
     <button type="button" class="link-btn" data-pr="logout">담당자 로그아웃</button></div>`;
 }
@@ -390,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!row.org || !row.name || row.contact.length < 3) { prShowErr('기관명·이름·연락처를 모두 적어 주세요'); return; }
         const res = await staffFetch('/rest/v1/post_staff', { method: 'POST', body: row, headers: PR_RET });
         if (res.status === 409) { done(); pr.staff = undefined; prRefresh(); return; }   // 이미 적어 둔 계정 — 다시 받아 다음 화면으로
-        if (!res.ok) { prShowErr(prErrText(res, 'pr-staff')); return; }
+        if (!res.ok) { prShowErr(prErrText(res)); return; }
         pr.staff = (res.json && res.json[0]) || row; pr.list = []; pr.tab = 'new'; pr.err = ''; done(); renderPostReq();
         return;
       }
@@ -402,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ? await staffFetch(`/rest/v1/post_requests?id=eq.${prEnc(pr.open)}`, { method: 'PATCH', body: c.row, headers: PR_RET })
           : await staffFetch('/rest/v1/post_requests', { method: 'POST', body: Object.assign({ user_id: (staffLoad() || {}).userId }, c.row), headers: PR_RET });
         /* PATCH 는 정책이 막으면 오류가 아니라 0행이다 — 그것도 실패로 본다(게시 뒤에는 못 고친다) */
-        if (!res.ok || !Array.isArray(res.json) || !res.json.length) { prShowErr(res.ok ? '이 요청은 지금 고칠 수 없어요' : prErrText(res, 'pr-form')); return; }
+        if (!res.ok || !Array.isArray(res.json) || !res.json.length) { prShowErr(res.ok ? '이 요청은 지금 고칠 수 없어요' : prErrText(res)); return; }
         const saved = res.json[0];
         pr.list = [saved].concat((pr.list || []).filter((r) => r.id !== saved.id)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
         pr.tab = 'manage'; pr.open = saved.id; pr.edit = false; pr.err = ''; done(); renderPostReq(); appScrollTo(0);
@@ -414,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const body = f.body.value.trim();
         if (!body) { prShowErr('댓글 내용을 적어 주세요'); return; }
         const res = await staffFetch('/rest/v1/post_comments', { method: 'POST', body: { request_id: pr.open, user_id: (staffLoad() || {}).userId, author: 'staff', body }, headers: PR_RET });
-        if (!res.ok || !Array.isArray(res.json)) { prShowErr(prErrText(res, 'pr-comment')); return; }
+        if (!res.ok || !Array.isArray(res.json)) { prShowErr(prErrText(res)); return; }
         pr.comments[pr.open] = (Array.isArray(pr.comments[pr.open]) ? pr.comments[pr.open] : []).concat(res.json);
         pr.err = ''; done(); renderPostReq();
       }

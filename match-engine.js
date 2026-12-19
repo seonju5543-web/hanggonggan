@@ -85,7 +85,7 @@ function evaluate(sch, p) {
        '특별자격 요건 충족'만으로는 무엇 때문에 통과했는지 알 수 없다.
        라벨은 data.js의 FLAG_LABELS를 쓰되, 서비스워커에는 그 파일이 없으므로 없으면 키를 쓴다. */
     const matched = e.flagsAny.filter((f) => flags.includes(f));
-    if (!matched.length) { fail('해당 특별자격(수급자·다자녀·보훈 등)이 필요해요'); }
+    if (!matched.length) { fail('해당 특별자격(수급자·다자녀·보훈 등) 필요'); }
     else {
       const L = (typeof FLAG_LABELS !== 'undefined' && FLAG_LABELS) || {};
       reasons.push(`특별자격 요건 충족 (${matched.map((f) => L[f] || f).join(', ')})`);
@@ -98,7 +98,7 @@ function evaluate(sch, p) {
   }
 
   if (e.needCert) {
-    if (!p.cert) { fail('공인 외국어성적 보유가 필요해요'); }
+    if (!p.cert) { fail('공인 외국어성적 필요'); }
     else reasons.push('외국어성적 보유 확인');
   }
 
@@ -139,7 +139,7 @@ function evaluate(sch, p) {
        공고들도 대개 `국가장학금 및 교내장학금만 중복 가능` 이라고 적는다.
        여기에 kosaf 를 넣으면 국가장학금 받는 학생이 통째로 떨어진다 — 거의 모든 학생이다. */
     else if (holdsExternalScholarship(p)) {
-      fail('이미 받고 있는 외부 재단 장학금이 있어 지원할 수 없어요');
+      fail('외부 재단 장학금 미수혜자만 지원 가능');
     } else reasons.push('중복 수혜 조건 충족 (외부 재단 장학금 없음)');
   }
 
@@ -161,7 +161,8 @@ function evaluate(sch, p) {
   if (ok && p && !(sch && sch.__structuredOnly)) {
     const fails = (fitDetail(sch, p).fails || []);
     if (fails.length) {
-      fail('공고에 적힌 요건에 미달해요: ' + fails[0]);
+      /* 머리말은 app-sheet.js FAIL_PREFIX 와 같은 글자 — 어긋나면 시트가 위 ✕ 줄과 같은 미달을 한 번 더 그린다 */
+      fail('요건 미달: ' + fails[0]);
     }
   }
 

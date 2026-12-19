@@ -250,7 +250,7 @@ const PROFILE = {
     return el && el.textContent.replace(/\s+/g, ' ').includes(String(s.amountNote).replace(/\s+/g, ' ').slice(0, 20)) ? 'shown' : 'missing';
   }), 'shown');
   /* 🔴 **미달 근거 줄에 초록 ✓ 가 붙어 있었다** (2026-09-12 코드 리뷰가 화면에서 잡았다).
-     `공고에 적힌 요건에 미달해요: …` 가 ✕ 판정 낱말 어디에도 안 걸려 충족으로 그려졌다 —
+     그때 머리말 `공고에 적힌 요건에 미달해요: …`(지금 `요건 미달: …` · 2026-12 안내 글 정리)가 ✕ 판정 낱말 어디에도 안 걸려 충족으로 그려졌다 —
      배지는 '지원 자격 미달'인데 그 아래 근거에는 ✓ 라, 화면이 스스로 모순된 말을 했다.
      ⚠️ 데이터(`fails`)만 보는 검사로는 못 잡는다 — **그려진 줄의 클래스**를 본다. */
   eq('미달 근거 줄은 ✕ 로 그린다 (배지와 같은 말을 한다)', await page.evaluate(async () => {
@@ -259,10 +259,10 @@ const PROFILE = {
     openDetail(s.id);
     await new Promise((r) => setTimeout(r, 250));
     /* 2026-10-15 — 자격 줄에 ✕ 로 이미 보인 미달은 '내 정보로 확인한 항목'에 또 적지 않는다(eligibilityRowsHtml ③).
-       그래서 근거 줄은 둘 중 하나다: 위 자격 줄의 ✕(그 미달 문장 그대로) 또는 `미달해요:` 줄. 어느 쪽이든 r-bad · ✕ 여야 한다. */
+       그래서 근거 줄은 둘 중 하나다: 위 자격 줄의 ✕(그 미달 문장 그대로) 또는 `요건 미달:` 줄. 어느 쪽이든 r-bad · ✕ 여야 한다. */
     const fail = fitDetail(s, state.profile).fails[0];
     const li = [...document.querySelectorAll('#detail-sheet .reason-list li')]
-      .find((e) => /미달해요/.test(e.textContent) || e.textContent.includes(fail));
+      .find((e) => /요건 미달:/.test(e.textContent) || e.textContent.includes(fail));
     if (!li) return 'no-line';
     return li.className.includes('r-bad') && li.textContent.trim().startsWith('✕') ? 'bad' : `wrong:${li.className}`;
   }), 'bad');

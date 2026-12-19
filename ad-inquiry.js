@@ -37,7 +37,7 @@ function adinqCollect(root) {
 function adinqMissing(d) {
   if (!d.org) return '회사·기관명을 적어 주세요';
   if (!d.name) return '담당자 이름을 적어 주세요';
-  if (!d.contact || d.contact.length < 3) return '답을 받을 연락처(전화 또는 이메일)를 적어 주세요';
+  if (!d.contact || d.contact.length < 3) return '연락처를 적어 주세요';
   if (!d.body) return '문의 내용을 적어 주세요';
   return '';
 }
@@ -65,7 +65,7 @@ function renderAdInquiry() {
   const v = (k) => esc(d[k] || '');
   el.innerHTML = `<div class="my-card">
       <p class="wallet-title">광고·제휴 문의</p>
-      <p class="sup-desc">한대장에 광고나 제휴를 원하시면 아래를 적어 주세요. 「메일로 보내기」를 누르면 적은 내용이 담긴 메일 앱이 열리고, 메일 앱에서 보내기를 누르면 전달돼요.</p>
+      <p class="sup-desc">메일 앱이 열리면 보내기를 눌러야 전달돼요.</p>
     </div>
     <form class="my-card pr-form" id="adinq-form" novalidate>
       <label class="field"><span class="field-label">회사·기관명</span><input name="org" maxlength="100" autocomplete="organization" value="${v('org')}"></label>
@@ -80,7 +80,7 @@ function renderAdInquiry() {
       <button type="button" class="link-btn" data-adinq="clear">적은 내용 지우기</button>
     </form>
     <div class="my-card">
-      <p class="sup-desc">메일 앱이 열리지 않으면 아래 주소로 직접 보내 주세요.</p>
+      <p class="sup-desc">메일 앱이 안 열리면 이 주소로 보내 주세요.</p>
       <p class="pr-title">${esc(SUPPORT_CONFIG.email)}</p>
       <button type="button" class="btn btn-outline pr-wide" data-adinq="copy">주소 복사</button>
     </div>`;
@@ -132,7 +132,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
       const m = adinqMail(d);
       const go = (copied) => {
         location.href = `mailto:${encodeURIComponent(SUPPORT_CONFIG.email)}?subject=${encodeURIComponent(m.subject)}`;
-        toast(copied ? '내용이 길어 복사해 두었어요 · 메일 본문에 붙여 넣고 보내기를 눌러 주세요' : `내용이 길어요 · ${SUPPORT_CONFIG.email} 로 직접 보내 주세요`);
+        toast(copied ? '내용을 복사했어요 · 메일 본문에 붙여 넣어 주세요' : `내용이 길어요 · ${SUPPORT_CONFIG.email} 로 직접 보내 주세요`);
       };
       try { navigator.clipboard.writeText(m.body).then(() => go(true), () => go(false)); } catch (e2) { go(false); }
       return;

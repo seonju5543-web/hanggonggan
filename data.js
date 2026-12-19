@@ -110,7 +110,7 @@ const NATIONAL_SCHOLARSHIPS = [
     amountValue: 2850000,
     deadline: null,
     period: '매 학기 통합신청 (기간은 재단 공지 확인)',
-    summary: '소득연계형 국가장학금. 학자금 지원구간에 따라 등록금 범위 내에서 차등 지원됩니다.',
+    summary: '소득연계형 국가장학금이에요.',
     eligibility: { minGpa: 2.75, maxBracket: 8 },
     documents: ['가구원 동의 (온라인)', '성적증명서 (자동 제출)', '재학증명서 (자동 제출)'],
     duplicable: true,
@@ -127,7 +127,7 @@ const NATIONAL_SCHOLARSHIPS = [
     amountValue: 1000000,
     deadline: null,
     period: '매 학기 통합신청 (기간은 재단 공지 확인)',
-    summary: '대학의 등록금 부담완화 노력과 연계하여 학교 자체 기준으로 지원하는 국가장학금입니다.',
+    summary: '학교 자체 기준으로 지원하는 국가장학금이에요.',
     eligibility: { minGpa: 2.75, maxBracket: 9 },
     documents: ['가구원 동의 (온라인)', '성적증명서 (자동 제출)'],
     duplicable: true,
@@ -144,7 +144,7 @@ const NATIONAL_SCHOLARSHIPS = [
     amountValue: 2850000,
     deadline: null,
     period: '매 학기 통합신청 (기간은 재단 공지 확인)',
-    summary: '다자녀(자녀 3명 이상) 가구의 대학생에게 등록금 부담을 덜어주는 국가장학금입니다.',
+    summary: '자녀 3명 이상 가구의 대학생 대상이에요.',
     eligibility: { minGpa: 2.75, maxBracket: 8, flagsAny: ['multiChild'] },
     documents: ['가족관계증명서 (정부24 자동 연동)', '성적증명서 (자동 제출)'],
     duplicable: false,
@@ -161,7 +161,7 @@ const NATIONAL_SCHOLARSHIPS = [
     amountValue: 1200000,
     deadline: null,
     period: '매 학기 통합신청 (기간은 재단 공지 확인)',
-    summary: '교내외 근로기관에서 근로하고 장학금을 받는 프로그램. 직업 체험 기회도 제공됩니다.',
+    summary: '교내외 근로기관에서 일하고 장학금을 받아요.',
     eligibility: { minGpa: 2.0, maxBracket: 8 },
     documents: ['가구원 동의 (온라인)', '재학증명서 (자동 제출)'],
     duplicable: true,
@@ -178,7 +178,7 @@ const NATIONAL_SCHOLARSHIPS = [
     amountValue: 6000000,
     deadline: null,
     period: '선발 공고별 상이 (재단 공지 확인)',
-    summary: '인문·사회계열 우수 학생을 지원하는 국가우수장학금입니다.',
+    summary: '인문·사회계열 우수 학생 대상이에요.',
     eligibility: { minGpa: 3.5, tracks: ['humanities', 'social'], selective: true },
     documents: ['성적증명서 (자동 제출)', '자기소개서', '학업계획서'],
     duplicable: false,
@@ -195,7 +195,7 @@ const NATIONAL_SCHOLARSHIPS = [
     amountValue: 7000000,
     deadline: null,
     period: '선발 공고별 상이 (재단 공지 확인)',
-    summary: '자연·공학계열 최우수 인재를 지원하는 국가우수장학금입니다.',
+    summary: '자연·공학계열 최우수 인재 대상이에요.',
     eligibility: { minGpa: 3.8, tracks: ['science', 'engineering'], selective: true },
     documents: ['성적증명서 (자동 제출)', '연구계획서', '추천서 (지도교수)'],
     duplicable: false,
@@ -215,9 +215,9 @@ NATIONAL_SCHOLARSHIPS.push({
   amountValue: 1500000,
   deadline: '2026-07-12',
   period: '2026년 하반기 (신청 2026.7.2 ~ 7.12)',
-  summary: '대학생 멘토가 초·중·고 청소년에게 AI 활용 교육을 제공하고 장학금을 받는 실제 모집 공고입니다. 활동계획서 양식을 앱에서 그대로 작성 가능.',
+  summary: '멘토로 초·중·고 청소년에게 AI 활용 교육을 해요.',
   eligibility: { selective: true },
-  documents: ['활동계획서 (앱에서 실제 양식 작성)', '재학증명서 (자동 제출)'],
+  documents: ['활동계획서', '재학증명서 (자동 제출)'],
   duplicable: true,
   note: '실제 공고 기반 — 정확한 접수 마감·세부 요건은 아래 원문 공고에서 최종 확인하세요.',
   formId: 'kosaf-ai-mentor',
@@ -423,23 +423,19 @@ function portalSystemInfo(sch) {
   return PORTAL_SYSTEM_INFO[(sch || {}).applyPortal] || null;
 }
 
-/* 접수 채널별 최종 제출 단계 가이드 */
+/* 접수 채널별 최종 제출 단계 가이드 — 한 줄짜리 갈래는 번호 없이 그린다(app-sheet.js guideListHtml)
+   「[복사]」·「[파일과 함께 공유]」 단추 이름을 풀어 쓴 줄은 뺐다(2026-12 안내 글 정리 — 「[복사]」라는 단추는 없고, 복사·공유 단추는 진행 화면에서 제 이름으로 보인다) */
 const SUBMIT_GUIDES = {
   kosaf: [
     '한국장학재단 홈페이지(kosaf.go.kr) 또는 앱 접속',
     '통합신청 기간에 로그인(본인 인증)하고 신청서 작성',
     '가구원 정보제공 동의 진행 (부모님 인증 필요)',
-    '이 앱에서 준비한 내용은 [복사] 버튼으로 붙여넣기',
   ],
   foundation: [
-    '재단 공고에서 접수 방법(이메일·온라인 접수·우편) 확인',
-    '이메일 접수라면 [파일과 함께 공유]로 서류를 일괄 전송',
-    '온라인 접수라면 [복사] 버튼으로 작성한 내용 붙여넣기',
+    '재단 공고에서 접수 방법 확인',
   ],
   campus: [
     '학교 포털 장학 메뉴 또는 장학팀 공지에서 접수 방법 확인',
-    '이메일 접수라면 [파일과 함께 공유]로 서류를 일괄 전송',
-    '포털 입력형이라면 [복사] 버튼으로 내용 붙여넣기',
   ],
 };
 
@@ -496,17 +492,19 @@ function isApplicationForm(a) {
    🔴 순서 판정은 `submitChannelKind()` 한 곳이다 — 관리자 화면(`_admin/admin.js channelOf`)이
       같은 함수를 쓴다. 예전엔 같은 순서를 두 벌로 적어 두고 "같은 순서로 판정한다"는 주석으로
       버티고 있었다. */
+/* 2026-12 안내 글 정리 — 이모지와 앱이 하는 일을 풀어 쓴 꼬리를 뗐다. 도우미 갈래 목록(chat.js Object.values)이 이 글자를 그대로 읽으므로
+   갈래 이름(어디서·무엇을)은 남긴다 · 「직접 신청」(원칙 1 — 앱이 대신 내지 않는다)도 남긴다 */
 const SUBMIT_CHANNEL_LABEL = {
-  email: '📧 이메일 접수 — 앱에서 메일 자동 완성',
-  kosaf: '🏛 한국장학재단 — 본인 인증 후 직접 신청',
-  form: '📄 양식 제출형 — 앱에서 원본 양식 작성',
-  download: '📎 원본 양식 다운로드형 — 첨부 양식을 내려받아 작성',
+  email: '이메일 접수',
+  kosaf: '한국장학재단에서 직접 신청',
+  form: '앱에서 원본 양식 작성',
+  download: '첨부 양식을 내려받아 작성',
   /* 🔴 '복사해서 붙여넣기' 였다 (2026-09-23 에 고침) — 이제 공고가 말한 **시스템과 경로**를
      그대로 보여 주므로(`schoolPortalNote`) 옛 문구는 앱이 하는 일보다 작게 말한다.
      ⚠️ 시스템을 모르는 옛 등록분도 이 머리말을 쓰므로 **시스템 이름을 여기 적지 않는다** —
         이름은 아래 안내 줄이 말한다(거기엔 근거가 있고 여기엔 없다). */
-  portal: '🖥 학교 시스템에서 신청 — 신청 화면 안내',
-  unknown: '🖥 접수 방법은 원문 공고에서 확인',
+  portal: '학교 시스템에서 신청',
+  unknown: '접수 방법은 원문 공고에서 확인',
 };
 
 /* 이 공고가 '학교 시스템에 입력하는 것'이라고 **원문이 말했는가**.

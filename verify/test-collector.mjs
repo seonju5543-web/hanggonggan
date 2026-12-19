@@ -2100,7 +2100,14 @@ console.log('\n■ 신청 내역 진행 화면 — 한 흐름 (2026-11-21)');
     [at('class="prep-check"') > 0, at('class="prep-check"') < at('${primary}'), at('${primary}') < at('id="btn-mark-submitted"'), at('class="prep-submit"') < at('class="prep-record"'), /id="btn-go-submit"/.test(step0.slice(step0.indexOf('const primary'), step0.lastIndexOf('return `${head}')))], [true, true, true, true, true]);
   eq('🔴 같은 내용을 따로 된 절로 되풀이하지 않는다 — 「증명서류 체크리스트」·「최종 제출 방법」 머리가 없고, 서류 목록·제출 방법은 준비 줄 밑에 붙는다',
     /* 머리 「증명서류 체크리스트」는 certStatusListHtml 안에 있다 — 그래서 머리 있는 부름(bare 없는 certStatusListHtml(sch))이 없는지를 본다(리뷰 2026-11-22: 글자로만 찾으면 늘 false) */
-    [/certStatusListHtml\(sch\)/.test(block), />최종 제출 방법/.test(block), /certStatusListHtml\(sch, \{ bare: true \}\)/.test(step0), /key === 'submit' \?[\s\S]*?ch\.guide\.map/.test(step0)], [false, false, true, true]);
+    [/certStatusListHtml\(sch\)/.test(block), />최종 제출 방법/.test(block), /certStatusListHtml\(sch, \{ bare: true \}\)/.test(step0), /key === 'submit' \?[\s\S]*?guideListHtml\(ch\.guide\)/.test(step0)], [false, false, true, true]);   // 2026-12 — 제출 안내는 guideListHtml 한 곳(예전 ch.guide.map 을 그 자리에서 그렸다)
+  /* 2026-12 안내 글 정리 — SUBMIT_GUIDES 의 층2·학교 갈래가 한 줄이 됐다. 「1.」 하나만 남은 번호 목록은 차례가 없는데 차례인 척한다 → 한 줄이면 번호 없이 그린다 */
+  {
+    const gl = new Function(`${take('guideListHtml')}\nreturn guideListHtml;`)();
+    eq('  제출 안내가 한 줄이면 번호 목록이 아니다 · 둘 이상이면 번호 목록 · 없으면 빈 글자 (guideListHtml)',
+      [/<ol/.test(gl(['재단 공고에서 접수 방법 확인'])), gl(['재단 공고에서 접수 방법 확인']).includes('재단 공고에서 접수 방법 확인'), gl(['가', '나']), gl([])],
+      [false, true, '<ol class="guide-list"><li>가</li><li>나</li></ol>', '']);
+  }
   eq('  제출처 이름은 한 번만(「제출 방법 확인」 줄 밑) — 담김 줄과 기록 단추 밑에서 다시 말하지 않는다',
     [(step0.match(/\$\{chLink\}/g) || []).length, (step0.match(/esc\(ch\.label\)/g) || []).length, /class="applied-at">\$\{app\.appliedAt\} \$\{prepChecklist\(app, sch\)\.complete \|\| step > 0 \? '준비 완료' : '준비 중'\}<\/p>/.test(block), /신청내역에 담김/.test(block)], [1, 0, true, false]);
   eq('🔴 큰 단추는 제출 하나(메일 접수면 메일, 아니면 제출처 열기 — 둘 중 하나)와 기록 하나뿐 · 복사·공유·문서 저장은 글자 단추',
@@ -9736,6 +9743,8 @@ console.log('\n■ 분교 이름이 로봇과 앱에서 같은가 (갈라지면 
     { ...wsBase, id: 'sample-feed-only', name: '표본 장학금 (기한·자격 못 읽음)', listedAt: new Date().toISOString().slice(0, 10), sourceUrl: 'https://example.ac.kr/notice/feed-only-1', eligibilityLines: [] },
     /* 작성형 서류가 있는 공고(리뷰 12차) — 신청 버튼 칸막이가 서류 이름 짧게(data.js docShortName)를 싣지 않아도 표본 셋엔 작성형 서류가 없어 초록이었다(실제 열린 공고에선 도구가 멈췄다) */
     { ...wsBase, id: 'sample-essay', name: '표본 장학금 (자기소개서)', deadline: '2099-12-31', eligibilityLines: ['학부 재학생'], documents: ['자기소개서 1부(자유 양식)', '재학증명서 1부'] },
+    /* 「… 필요」 꼴 미달(2026-12) — 「미달 사유」를 낱말(/미달|없어|불가/)로 거르던 때는 이 줄이 빠졌다(안내 글 정리로 엔진 글자가 이 꼴이 됐다) */
+    { ...wsBase, id: 'sample-cert', name: '표본 장학금 (외국어성적 요건)', deadline: '2099-12-31', eligibility: { needCert: true }, eligibilityLines: ['학부 재학생'] },
   ] }));
   const run = (args) => {
     try {
@@ -9749,6 +9758,15 @@ console.log('\n■ 분교 이름이 로봇과 앱에서 같은가 (갈라지면 
     const outEssay = run(['sample-essay']);
     eq('작성형 서류가 있는 공고에서도 도구가 끝까지 돈다 — 신청 버튼이 앱 지원문서로 가고 넘어지지 않는다(서류 이름 짧게가 칸막이에 실린다 · 리뷰 12차)',
       [/누르면 → 양식 작성 화면 \(prep:sample-essay/.test(outEssay), /ReferenceError|is not defined/.test(outEssay)], [true, false]);
+  }
+  {
+    /* 「미달 사유」는 엔진이 따로 모아 준 failed 그대로다(2026-12) — 글자를 줄일 때마다 낱말 거름이 미달 줄을 조용히 빠뜨리던 자리 */
+    const outCert = run(['sample-cert']);
+    const certItem = JSON.parse(readText(wsReg)).items.find((x) => x.id === 'sample-cert');
+    const certFail = (createRequire(import.meta.url)('../match-engine.js').evaluate(certItem, { school: '한국외국어대학교', track: 'humanities', year: 3, status: '재학', gpa: 3.2, bracket: 6, credits: 14, region: '서울', flags: [] }).failed || [])[0];
+    const whyLine = ((outCert.split('─ 미달 사유\n')[1] || '').split('\n')[0] || '').trim();
+    eq('도구의 「미달 사유」가 엔진이 낸 미달을 그대로 말한다 — 「미달」·「없어」 낱말이 없는 「… 필요」 꼴도 빠뜨리지 않는다',
+      [!!certFail, whyLine === certFail], [true, true]);
   }
   const reg2 = JSON.parse(readText(wsReg));
   const ME4 = createRequire(import.meta.url)('../match-engine.js');
@@ -14692,7 +14710,7 @@ return { submitChannelKind, submitChannelLabel, hasPortalName };`)();
   eq('접수 방법을 모르면 포털이라고 하지 않는다',
     kind({ documents: ['신청 서류·접수 방법은 원문 공고 확인'] }), 'unknown');
   eq('아무 정보도 없으면 포털이라고 하지 않는다', kind({}), 'unknown');
-  eq('모를 때의 문구가 단정하지 않는다', label({}), '🖥 접수 방법은 원문 공고에서 확인');
+  eq('모를 때의 문구가 단정하지 않는다', label({}), '접수 방법은 원문 공고에서 확인');   // 2026-12 안내 글 정리 — 이모지만 뗐다(낱말 그대로)
   /* 근거가 있으면 예전처럼 포털이라고 말한다 — 모두 '모름'으로 만들어 버리면 그것도 퇴보다 */
   eq('원문이 포털이라고 하면 포털이다',
     kind({ documents: ['종합정보시스템(포털)에서 온라인 신청'] }), 'portal');
@@ -16712,6 +16730,14 @@ console.log('\n■ 공고 카드 품질 — 틀린 미달 · 못 읽는 줄 · �
     /* 2026-11-02 승인 시안 — 상세·활동 두 시트는 sheetSectionsHtml 한 곳(noticeSummaryHtml(noticeLines))을 거치고, 신청 준비 시트가 따로 부른다 → 부르는 자리 둘 */
     [/원문 안내 <span class="channel-tag">원문 그대로<\/span>/.test(appSrc), (appSrc.match(/noticeSummaryHtml\((?:excerpts|noticeLines)\)/g) || []).length], [false, 2]);
   eq('  ✕ 로 이미 보인 줄은 「내 정보로 확인한 항목」에 또 적지 않는다 (shownBad)', /shownBad\.has\(r\.slice\(FAIL_PREFIX\.length\)\)/.test(appSrc), true);
+  /* 🔴 그 거르기는 엔진의 원문 요건 미달 머리말과 시트의 FAIL_PREFIX 가 **같은 글자**일 때만 맞는다 (2026-12 안내 글 정리로 둘을 함께 줄였다) —
+     한쪽만 고치면 startsWith 가 늘 거짓이 되어 위 ✕ 줄과 같은 미달이 「내 정보로 확인한 항목」에 한 번 더 그려진다. 엔진이 실제로 낸 미달 사유로 잰다 */
+  {
+    const fp = (appSrc.match(/const FAIL_PREFIX = '([^']+)';/) || [])[1];
+    const fs1 = { id: 'x-fail-prefix', eligibilityLines: ['직전학기 평점 3.5 이상인 자'] };
+    const r1 = ME3.evaluate(fs1, st), f1 = ME3.fitDetail(fs1, st).fails[0];
+    eq('  엔진이 낸 원문 요건 미달 줄 = 시트의 FAIL_PREFIX + 그 자격 줄 (머리말 두 곳이 같은 글자)', [!!fp, r1.failed], [true, [`${fp}${f1}`]]);
+  }
   eq('  주관·금액의 「원문 확인」 자리 표시는 큰 글씨·주관 줄에 안 나간다 · 본문 사진은 첨부 목록에 안 나간다',
     /* 2026-11-02 승인 시안 — 금액은 amountLine(모르면 줄 없음 · 재단 긴 금액은 옅게) · 주최는 cardProviderLine(모르면 빈 글자) · 본문 사진 거르기는 sheetSectionsHtml 의 첨부 절 */
     [/const amt = amountLine\(sch\); const t = amt\.text\.replace/.test(appSrc), /function cardProviderLine[\s\S]*?if \(providerUnknown\(prov\)\) return '';/.test(appSrc), /function sheetAttachments\(list\) \{[\s\S]{0,200}?filter\(\(a\) => a && !a\.bodyImage\)/.test(appSrc) && /const atts = sheetAttachments\(activity \? activity\.attachments : sch\.attachments\);/.test(appSrc)], [true, true, true]);   // 2026-11-20 — 거르기는 sheetAttachments 한 곳(what-shows 도 부른다)   // 11-17 — 같은 줄 뒤에 같은 파일 한 번만(attSeen) 거르기가 붙었다

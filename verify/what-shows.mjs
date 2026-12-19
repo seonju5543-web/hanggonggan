@@ -480,7 +480,8 @@ for (const sch of hits) {
   if (allLines.length > listLines.length) console.log(`     ⚠️ 목록에는 ${allLines.length - listLines.length}줄이 안 보인다 — 그건 '숨겨진 것'이 아니라 미리보기 상한이다`);
   console.log(`   ─ 제외 줄 ✗ — 「지원 자격」 칸 안 (${exLines.length}줄)`);
   for (const l of exLines) console.log(`       ✗ ${String(l).slice(0, 84)}`);
-  const why = (result.reasons || []).filter((r) => /미달|없어|불가/.test(r));
+  /* 미달 사유는 엔진이 따로 모아 준 failed 그대로(2026-12 · 낱말 거름 /미달|없어|불가/ 는 「…만 지원 가능」·「… 필요」 미달을 빠뜨렸다 — 글자를 줄일 때마다 조용히 새는 자리) */
+  const why = result.failed || [];
   if (why.length) console.log(`   ─ 미달 사유\n       ${why.map((w) => w.slice(0, 90)).join('\n       ')}`);
   for (const l of attachLines(sch)) console.log(l);
   for (const l of linkLines(sch, 'sch')) console.log(l);
