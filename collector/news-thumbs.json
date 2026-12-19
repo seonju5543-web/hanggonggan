@@ -26450,6 +26450,59 @@
    "at": "2026-12-19",
    "school": "이화여자대학교",
    "none": "글에 그림이 없음"
+  },
+  "url:https://www.snu.ac.kr/snunow/notice/genernal?bbsidx=181205&md=v": {
+   "at": "2026-12-19",
+   "school": "서울대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368634&mode=view&no=359": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368490&mode=view&no=369": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "post:전북대학교:221217": {
+   "at": "2026-12-19",
+   "school": "전북대학교",
+   "file": "data/news/img/65b0f11e7a59bb2a.webp",
+   "src": "https://www.jbnu.ac.kr/common/file.do?file=96BrT0tQ+GpWHVtMhsBuPIkDbk1kmAYQChjRR4tG0qy2uFi/sMcrbbW5c8N+QvxI",
+   "from": "body",
+   "v": 2,
+   "side": 360
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71374": {
+   "at": "2026-12-19",
+   "school": "전남대학교",
+   "file": "data/news/img/13e83fab18773398.webp",
+   "src": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/byteToImage.aspx?key=2595485",
+   "from": "body",
+   "v": 2,
+   "side": 360
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368311&mode=view&no=369": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368227&mode=view&no=369": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367643&mode=view&no=369": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368605&mode=view&no=359": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
   }
  },
  "srcSeen": {
@@ -28346,10 +28399,14 @@
     "post:전북대학교:221183"
    ],
    "https://www.jbnu.ac.kr/common/file.do?file=NC4nS2r1Iv+ZxSR71avSSm1Fec8He+Vw8tTqhsXVK210QxJhMPVG0zSpN8tn3ZANDPAGnM+up+FyrD1Zsw8F9Ye2x9GarZLp+lamj7SExCE=": [
-    "post:전북대학교:221204"
+    "post:전북대학교:221204",
+    "post:전북대학교:221217"
    ],
    "https://www.jbnu.ac.kr/common/file.do?file=t4CXt1TAANF2e1xuldDrdywhpZjPn6qgPRMSbVO8kymIA7Efc5MculiXcDs46Mjp": [
     "post:전북대학교:221204"
+   ],
+   "https://www.jbnu.ac.kr/common/file.do?file=96BrT0tQ+GpWHVtMhsBuPIkDbk1kmAYQChjRR4tG0qy2uFi/sMcrbbW5c8N+QvxI": [
+    "post:전북대학교:221217"
    ]
   },
   "강원대학교": {
@@ -29088,9 +29145,6 @@
     "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71046",
     "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71054"
    ],
-   "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593998": [
-    "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71255"
-   ],
    "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/byteToImage.aspx?key=2594008": [
     "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71257"
    ],
@@ -29201,6 +29255,9 @@
    ],
    "https://capd.jnu.ac.kr/Common/byteToImage.aspx?Seq=653417&USECD=H09050": [
     "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71354"
+   ],
+   "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/byteToImage.aspx?key=2595485": [
+    "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71374"
    ]
   },
   "한국외국어대학교": {
