@@ -11188,11 +11188,11 @@
  "auto-2748viewdocurrentpageno1": {
   "name": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
   "hash": "d141c0cb3f2598d3",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
   "failedAt": "2026-12-20",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBX8oz1NPxWAgrZSsHGF, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBpFknh1utZtkeQXdUbP, path: /v1/messages, type: invali"
  },
  "auto-amepagescholarshipnotice-0doipuk": {
   "name": "[교외] MBK장학재단 장학생 선발 안내(1/18 마감, 입학예정자, 등록금 전액 및 학업장려비)",
