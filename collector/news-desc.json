@@ -12472,10 +12472,9 @@
    "desc": "강릉캠퍼스 남북바다자원교류원에서는 캠퍼스 내 구성원의 통일 의식 수준 진단 및 비교과 프로그램 수요 파악을 위하여 매년 \"통일 의식 및 비교과 설문\" 프로그램을 운영하고 있습니다."
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368562&mode=view&no=355": {
-   "at": "2026-12-16",
+   "at": "2026-12-19",
    "v": 3,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
+   "desc": "나 . 현장설명 1) 일시 : 2026 년 12 월 23 일 ( 수 ) 14:00, 나라장터 (https://www.g2b.go.kr/) 현장설명신청 필수"
   },
   "url:https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&menu_dvs_cd=0701&mode=V&no=2516722&site_dvs_cd=kr": {
    "at": "2026-12-16",
@@ -12638,10 +12637,9 @@
    "desc": "문화체육관광부는 대한민국에 대한 올바른 정보와 아름다운 문화를 전 세계에 알리기 위하여 ‘ 한국바로알림서비스 ’ 와 ‘ 대한민국 바로알림단 ’ 을 운영하고 있습니다 . 해외 한국 관련 오류를 바로잡고 올바른 정보를…"
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368561&mode=view&no=354": {
-   "at": "2026-12-16",
+   "at": "2026-12-19",
    "v": 3,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
+   "desc": "솟을관에서는 2027 학년도 1 학기 대학원 학생조교를 다음과 같이 모집합니다 ."
   },
   "url:https://www.pknu.ac.kr/main/163?action=view&no=727298": {
    "at": "2026-12-16",
@@ -12729,10 +12727,9 @@
    "desc": "「 부산대학교 학칙 」 을 붙임과 같이 개정하고자 하오니 , 의견이 있으신 경우 기한 내 의견을 제출하여 주시기 바랍니다 ."
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368558&mode=view&no=351": {
-   "at": "2026-12-16",
+   "at": "2026-12-19",
    "v": 3,
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1
+   "desc": "음악관, 인문관 도로 보수 공사를 아래와 같이 안내드리오니 양해와 협조 부탁드립니다."
   },
   "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=627737&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
    "at": "2026-12-16",
@@ -14159,6 +14156,46 @@
    "at": "2026-12-19",
    "v": 3,
    "desc": "본교 교무회의에서 의결한 이화여자대학교 학칙 중 개정 학칙 외 16건을 다음과 같이 공포합니다."
+  },
+  "url:https://www.snu.ac.kr/snunow/notice/genernal?bbsidx=181205&md=v": {
+   "at": "2026-12-19",
+   "v": 3,
+   "desc": "가. 서울대학교 학칙 제95조(특별수강생) 나. 서울대학교 특별수강생 수학에 관한 규정"
+  },
+  "post:전북대학교:221217": {
+   "at": "2026-12-19",
+   "v": 3,
+   "desc": "JBNU G-램프사업단 「2026 JBNU 리서치 페어 위크(Research Fair Week)」 개최 안내 전북대학교 JBNU G-램프사업단 주관으로 개최되는 「2026 JBNU 리서치 페어 위크(Research…"
+  },
+  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71374": {
+   "at": "2026-12-19",
+   "v": 3,
+   "none": "본문 첫 문장을 확신할 수 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368582&mode=view&no=354": {
+   "at": "2026-12-19",
+   "v": 3,
+   "desc": "📝 모의고사 신청 이화여자대학교 전용 구글폼을 통해 신청해 주세요. 페이스북"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368490&mode=view&no=369": {
+   "at": "2026-12-19",
+   "v": 3,
+   "desc": "2027학년도 1학기 학부 및 일반대학원 휴학/복학 안내문 배너가 게시되었사오니, 휴학/복학 시 참고하시기 바랍니다. 페이스북"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368501&mode=view&no=364": {
+   "at": "2026-12-19",
+   "v": 3,
+   "desc": "2026 학년도 겨울 계절학기 추가수강신청 관련하여 아래와 같이 안내하오니 유의하여 신청하시기 바랍니다."
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368311&mode=view&no=369": {
+   "at": "2026-12-19",
+   "v": 3,
+   "desc": "※ 2026 학년도 제 1 학기부터 본교 강의평가 명칭을 ‘ 수강소감 ’ 으로 변경하고 평가 문항을 전면 개편함 수강소감 ( 강의평가 ) 설문 결과는 교수 ・ 학습 질 제고의 중요한 기초자료이므로 적극 참여하여…"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368284&mode=view&no=368": {
+   "at": "2026-12-19",
+   "v": 3,
+   "desc": "아직 2026년 인권 및 폭력예방교육을 이수하지 않으셨나요? 올해가 지나기 전 필수교육도 이수하고, 따뜻한 커피도 받아가세요!"
   }
  },
  "titleCheckV": 2

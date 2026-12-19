@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-19",
  "items": [
   {
+   "title": "[학사안내] (재안내) '27년도 국가공무원 채용 대비 '공직적성역량강화 ...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71374",
+   "postedAt": "2026-12-19",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-19",
+   "thumb": "data/news/img/13e83fab18773398.webp"
+  },
+  {
    "title": "[채용공고] 2026년 전남대학교 첨단산업인재양성부트캠프사업단 직원 채용 공고",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71373",
    "postedAt": "2026-12-18",
@@ -399,17 +410,6 @@
    "src": "b7347301",
    "foundAt": "2026-12-09",
    "thumb": "data/news/img/fe2871b410260e84.webp"
-  },
-  {
-   "title": "[취업정보] 메타넷그룹 채용연계형 AI 서비스 인프라·플랫폼 엔지니어 양성...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71255",
-   "postedAt": "2026-12-08",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/3af04fd41215424f.webp"
   }
  ]
 }
