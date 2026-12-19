@@ -10800,178 +10800,23 @@
  },
  "auto-5menuid100ptabno5siteno2-0wucgq1": {
   "name": "(다빈치) 2026학년도 동계방학 다빈치캠퍼스 국가근로장학금(교내/교외근로) 선발 안내",
-  "hash": "5fcd9d14b58ea789",
-  "tries": 0,
-  "done": true,
+  "hash": "d6f68c01934e8210",
+  "tries": 1,
+  "done": false,
   "usd": 0.1358,
   "at": "2026-12-18",
   "mode": "ai",
-  "raw": {
-   "title": "2026학년도 동계방학 다빈치캠퍼스 국가근로장학금(교내/교외근로) 선발 안내",
-   "host": "한국장학재단",
-   "eligibility": [
-    {
-     "text": "학자금 지원구간 9구간 이하인 학생",
-     "quote": "학자금 지원구간 9구간 이하"
-    },
-    {
-     "text": "직전학기 성적이 C⁰ 수준(70/100점 만점) 이상인 재학생",
-     "quote": "직전학기 C⁰ 수준(70/100점 만점) 이상인 재학생"
-    }
-   ],
-   "excludes": [
-    {
-     "text": "근로업무에 부적합하거나 과거 근태·근로 불량자, 부정근로자",
-     "quote": "근로업무별 부적합, 과거 근태‧근로불량자‧부정근로자 등은 선발 제외."
-    },
-    {
-     "text": "휴학, 자퇴, 졸업, 수료 등 재학 상태가 아닌 학생",
-     "quote": "( 휴학 , 자퇴 , 졸업 , 수료 등 재학이 아닌 모든 경우 진행 불가 )"
-    }
-   ],
-   "priority": [
-    {
-     "text": "직전학기 미선발자를 60% 이상 선발하도록 권장합니다(단, 학자금 지원구간 4구간 이하 학생은 예외).",
-     "quote": "직전학기 미선발자 60% 이상 선발 권장(단, 학자금 지원구간 4구간 이하 학생은 예외)"
-    },
-    {
-     "text": "1순위: 학자금지원구간이 낮은 학생",
-     "quote": "학자금지원구간이 낮은 자"
-    },
-    {
-     "text": "성적 70/100점 만점 이상을 충족하며 직전학기 백분위 성적이 높은 학생",
-     "quote": "성적 70/100 점 만점 이상을 충족하며 직전학기 백분위 성적이 높은 자"
-    },
-    {
-     "text": "직전학기 이수학점이 높은 학생",
-     "quote": "직전학기 이수학점이 높은 자"
-    },
-    {
-     "text": "전체학기 이수학점이 높은 학생",
-     "quote": "전체학기 이수학점이 높은 자"
-    },
-    {
-     "text": "정규학기(8차 이내), 초과학기(9차 이상) 순",
-     "quote": "정규학기 (8 차 이내 )/ 초과학기 (9 차 이상 ) 순"
-    }
-   ],
-   "amount": [
-    {
-     "text": "교내근로 시급: 10,800원",
-     "quote": "가. 교내근로: 10,800원"
-    },
-    {
-     "text": "교외근로 시급: 12,790원",
-     "quote": "나. 교외근로: 12,790원"
-    }
-   ],
-   "deadline": {
-    "date": "",
-    "quote": ""
-   },
-   "apply": [
-    {
-     "text": "선발된 학생은 2026. 12. 21.(월) 17시까지 배정된 부서에 연락하여 업무스케줄을 협의해야 합니다.",
-     "quote": "※ 선발된 학생은 2026. 12. 21.(월) 17시까지 배정된 부서에 연락 하여 업무스케줄을 협의하시기 바랍니다."
-    },
-    {
-     "text": "근로서약서·포기서는 이메일(yec0924@cau.ac.kr)로 제출합니다.",
-     "quote": "제출 메일 주소 : yec0924@cau.ac.kr"
-    }
-   ],
-   "documents": [
-    {
-     "text": "근로서약서(근로 희망 시)",
-     "quote": "근로서약서 [ 붙임 4]"
-    },
-    {
-     "text": "근로포기서(근로 포기 시)",
-     "quote": "근로포기서 [ 붙임 5]"
-    }
-   ],
-   "notes": [
-    {
-     "text": "운영기간은 2026. 12. 22.(화) ~ 2027. 2. 15.(월)입니다.",
-     "quote": "1. 운영기간*: 2026. 12. 22.(화) ~ 2027. 2. 15.(월)"
-    },
-    {
-     "text": "졸업예정자(유예자 포함)도 졸업 기준일인 2월 15일까지 근로할 수 있으며, 이후 근로는 인정되지 않습니다.",
-     "quote": "*졸업예정자(유예자 포함)의 경우도 졸업 기준일인 2월 15일까지 근로가능(이후 근로는 인정 불가)"
-    },
-    {
-     "text": "근로시간은 일 최대 8시간, 주 최대 40시간, 운영기간 내 최대 320시간입니다.",
-     "quote": "가. 일 최대 8시간, 주 최대 40시간, 운영기간 내 최대 320시간"
-    },
-    {
-     "text": "국가근로장학사업 간 중복 참여는 불가합니다.",
-     "quote": "국가근로장학사업 간 중복 참여 불가"
-    },
-    {
-     "text": "통보 없이 사업에 참여하지 않거나 근로지에 연락하지 않으면 다음 국가근로 선발이 제한될 예정입니다.",
-     "quote": "통보 없이 사업 미참여 또는 근로지에 연락하지 않는 경우 다음 국가근로 선발 제한 예정"
-    },
-    {
-     "text": "학업시간표를 실제와 다르게 등록한 뒤 근로하면 부정근로로 간주됩니다.",
-     "quote": "실제와 다르게 등록 후 근로 시 , 부정근로로 간주"
-    },
-    {
-     "text": "근로기관 평가를 완료하지 않으면 출근부 확인 및 장학금 지급이 불가합니다.",
-     "quote": "미완료 시 출근부 확인 및 장학금 지급 불가"
-    },
-    {
-     "text": "2027학년도 1학기 (선)휴학자는 2026학년도 동계방학 국가근로장학사업 종료일까지 재학생으로 인정됩니다.",
-     "quote": "단 , 2027 학년도 1 학기 ( 선 ) 휴학자의 경우 2026 학년도 동계방학 국가근로장학사업 종료일까지 재학생으로 인정함"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": []
-  }
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAuEXkRG7YVyqjUVnoU5, path: /v1/messages, type: invali"
  },
  "auto-bbssc58945043artclviewdo": {
   "name": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
-  "hash": "688604fc27a09dbe",
-  "tries": 0,
-  "done": true,
+  "hash": "06231672a3ff98b2",
+  "tries": 1,
+  "done": false,
   "usd": 0.0434,
   "at": "2026-12-18",
   "mode": "ai",
-  "raw": {
-   "title": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
-   "host": "연세대학교 반도체특성화대학사업단",
-   "eligibility": [],
-   "excludes": [],
-   "priority": [],
-   "amount": [],
-   "deadline": {
-    "date": "",
-    "quote": ""
-   },
-   "apply": [
-    {
-     "text": "신청 방법과 분야별 자격 요건, 교육과정 이수 요건, 장학생 모집 설명회 자료는 https://litt.ly/yonsei_ssu 에서 확인하세요.",
-     "quote": "▶ 분야별 자격 요건, 교육과정 이수 요건, 장학생 모집 설명회 자료\nhttps://litt.ly/yonsei_ssu"
-    }
-   ],
-   "documents": [],
-   "notes": [
-    {
-     "text": "선발된 학생은 사업단에서 정한 일정 요건을 충족할 경우 등록금성 장학금 및 생활비성 장학금을 지원받을 수 있습니다.",
-     "quote": "선발된 학생은 사업단에서 정한 일정 요건을 충족할 경우 등록금성 장학금 및 생활비성 장학금을 지원받을 수 있습니다"
-    },
-    {
-     "text": "복수전공·융합전공은 2026년 12월 22일(화)부터 12월 28일(월) 17:00까지 신청합니다.",
-     "quote": "■ 복수전공, 융합전공: 2026년 12월 22일(화) ~ 12월 28일(월) 17:00"
-    },
-    {
-     "text": "부전공은 2026년 12월 22일(화)부터 2027년 1월 4일(월) 17:00까지 신청합니다.",
-     "quote": "■ 부전공: 2026년 12월 22일(화) ~ 2027년 1월 4일(월) 17:00"
-    }
-   ],
-   "multi": true,
-   "unreadable": false,
-   "attachments": []
-  }
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAuEYqu2DpCc2cCA7Xym, path: /v1/messages, type: invali"
  },
  "auto-ent2431276891artclviewdo": {
   "name": "[공통][교내] 제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
@@ -11118,12 +10963,12 @@
  "auto-bbssc58945047artclviewdo": {
   "name": "주한영국문화원 IELTS 도전 장학생 선발 안내",
   "hash": "964c01c1485a63c3",
-  "tries": 1,
+  "tries": 2,
   "done": false,
   "usd": 0.0422,
   "at": "2026-12-18",
   "mode": "ai",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cJQ7AiQLK76UaS5oWz, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAuEZgFwf4hqhHghZyhz, path: /v1/messages, type: invali"
  },
  "auto-2748viewdocurrentpageno1": {
   "name": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
