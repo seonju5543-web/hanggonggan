@@ -188,33 +188,6 @@
   "decidedAt": "2026-11-27",
   "also": []
  },
- "kosaf|2000193002|https://www.hongcheon.go.kr/www/selectEminwonNewsView.do?key=283&news_epct_no=12167&ofr_pageSize=10": {
-  "ds": "kosaf",
-  "key": "2000193002",
-  "url": "https://www.hongcheon.go.kr/www/selectEminwonNewsView.do?key=283&news_epct_no=12167&ofr_pageSize=10",
-  "source": "search",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "홍천군, 저소득 주민자녀 장학생 선발",
-  "firstAt": "2026-11-19",
-  "lastAt": "2026-11-19",
-  "tries": 1,
-  "status": "suggest",
-  "why": "회차를 가릴 날짜가 안 보임",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-11-20",
-  "decidedAt": "2026-11-19",
-  "also": [
-   "2000193001"
-  ]
- },
  "kosaf|2000202004|https://www.samcheok.go.kr/media/00083/00089.web?gcode=1002&idx=142862&amode=view&": {
   "ds": "kosaf",
   "key": "2000202004",
@@ -233,22 +206,6 @@
   },
   "round": "2026-12-31",
   "decidedAt": "2026-12-04"
- },
- "kosaf|2000204008|board:https://www.wonju.go.kr/www/index.do": {
-  "ds": "kosaf",
-  "key": "2000204008",
-  "url": "",
-  "board": "https://www.wonju.go.kr/www/index.do",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-11-18",
-  "lastAt": "2026-11-19",
-  "tries": 2,
-  "status": "pending",
-  "why": "게시판 목록(8줄)에서 그 글을 하나로 못 고름",
-  "checks": {},
-  "round": "2026-12-11",
-  "nextAt": "2026-11-22"
  },
  "kosaf|2000204008|https://www.wonju.go.kr/www/selectBbsNttView.do?key=211&bbsNo=1&nttNo=478878": {
   "ds": "kosaf",
@@ -352,41 +309,6 @@
   "decidedAt": "2026-11-27",
   "verifiedAt": "2026-11-27",
   "also": []
- },
- "kosaf|2000356002|board:https://www.tongyeong.go.kr/00001/00286/00309.web": {
-  "ds": "kosaf",
-  "key": "2000356002",
-  "url": "",
-  "board": "https://www.tongyeong.go.kr/00001/00286/00309.web",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-11-08",
-  "lastAt": "2026-11-19",
-  "tries": 4,
-  "status": "pending",
-  "why": "게시판 목록(0줄)에서 그 글을 하나로 못 고름",
-  "checks": {},
-  "round": "2026-11-23",
-  "nextAt": "2026-11-26"
- },
- "kosaf|2000421001|https://www.inje.go.kr/egf/bp/board/article/download?fileSeq=120999": {
-  "ds": "kosaf",
-  "key": "2000421001",
-  "url": "https://www.inje.go.kr/egf/bp/board/article/download?fileSeq=120999",
-  "source": "search",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "2026년 (재)인제군장학회 장학생 선발 공고(안)",
-  "firstAt": "2026-11-18",
-  "lastAt": "2026-11-19",
-  "tries": 2,
-  "status": "pending",
-  "why": "못 엶(열기 실패: page.goto: Download is starting) — 다시 봅니다",
-  "checks": {
-   "C": "ok",
-   "L": "unread"
-  },
-  "round": "2026-12-04",
-  "nextAt": "2026-11-22"
  },
  "kosaf|2000423012|https://www.jincheon.go.kr/jcjh/sub.do?menukey=3464&mode=view&no=974401097": {
   "ds": "kosaf",
@@ -859,41 +781,6 @@
   "round": "2026-12-18",
   "decidedAt": "2026-11-16",
   "also": []
- },
- "kosaf|2701042001|https://www.seoksung.co.kr/cms/bbs/board.php?bo_table=nanum&wr_id=522": {
-  "ds": "kosaf",
-  "key": "2701042001",
-  "url": "https://www.seoksung.co.kr/cms/bbs/board.php?bo_table=nanum&wr_id=522",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "석성장학회, 2026년도 석성선행장학금 585명에 2억7천만원 전달",
-  "firstAt": "2026-10-13",
-  "lastAt": "2026-11-19",
-  "tries": 2,
-  "status": "pending",
-  "why": "못 엶(HTTP 403) — 다시 봅니다",
-  "checks": {
-   "C": "ok",
-   "L": "unread"
-  },
-  "round": "2026-11-30",
-  "nextAt": "2026-11-22"
- },
- "kosaf|2701042002|board:http://www.seoksung.co.kr/cms/bbs/board.php?bo_table=nanum": {
-  "ds": "kosaf",
-  "key": "2701042002",
-  "url": "",
-  "board": "http://www.seoksung.co.kr/cms/bbs/board.php?bo_table=nanum",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-10-13",
-  "lastAt": "2026-11-19",
-  "tries": 2,
-  "status": "pending",
-  "why": "게시판을 못 엶(응답 403)",
-  "checks": {},
-  "round": "2026-11-30",
-  "nextAt": "2026-11-22"
  },
  "kosaf|2701180001|board:https://kwangnam.imweb.me/8dcb4ksz": {
   "ds": "kosaf",

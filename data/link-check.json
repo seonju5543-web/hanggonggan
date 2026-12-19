@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-19T14:28:10.935Z",
+ "updatedAt": "2026-12-19T15:32:07.176Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://dep.hufs.ac.kr/bbs/student/2431/276580/artclView.do": {
    "v": "other",
@@ -12,19 +12,19 @@
   },
   "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11621": {
    "v": "gone",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://scholarship.uos.ac.kr/scholarship/notice/notice/detail/20261201": {
    "v": "gone",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://somang.net/community/notice/news?uid=215969&mod=document&pageid=1": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=377067&article.offset=0&articleLimit=10": {
    "v": "gone",
@@ -32,47 +32,47 @@
   },
   "https://www.dongguk.edu/article/JANGHAKNOTICE/view?nttId=26767024": {
    "v": "gone",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160764&noCat=501": {
    "v": "gone",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.kosaf.go.kr/ko/main.do": {
    "v": "home",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_04_01&naviParam=JH,03,01,08": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512658": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=view&articleNo=895641&article.offset=0&articleLimit=10": {
    "v": "gone",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898171&qidx=4691&cate=10&allboard=false&nowpage=1": {
    "v": "other",
-   "at": "2026-12-14"
+   "at": "2026-12-20"
   },
   "https://www.sogang.ac.kr/ko/detail/551490?bbsConfigFk=141&namepage=ScholarshipNotice": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.sogang.ac.kr/ko/detail/551689?bbsConfigFk=141&namepage=ScholarshipNotice": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.sunkwang.org/user/board/view.php?sq=358&board_code=notice": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   },
   "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32028&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&": {
    "v": "other",
-   "at": "2026-12-19"
+   "at": "2026-12-20"
   }
  },
  "fix": {
