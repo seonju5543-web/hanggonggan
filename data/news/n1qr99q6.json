@@ -1,6 +1,6 @@
 {
  "school": "조선대학교",
- "updatedAt": "2026-12-18",
+ "updatedAt": "2026-12-19",
  "items": [
   {
    "title": "생협 정기 재고조사 휴무알림",
@@ -337,28 +337,6 @@
    "foundAt": "2026-11-19",
    "thumb": "data/news/img/23b04d503be49515.webp",
    "desc": "👀 모집대상 만 18~39 세 청년 / 최대 5 명 ※ 조선대학교 학생 우선 선발 🎁 참여 혜택 5 가지 ✅ 축제 · 야시장 전문가 특강 및 컨설팅 ✅ 활동증명서 제공 ( 광주관광공사 대표명의 ) ✅ 야시장…"
-  },
-  {
-   "title": "[신문방송사] 2026학년도 제38회 조대문화상 공모",
-   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/282902/artclView.do",
-   "postedAt": "2026-11-18",
-   "school": "조선대학교",
-   "campus": "",
-   "src": "c6a7801d",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/76605b0a985c53cd.webp",
-   "desc": "대학의 올바른 이념 구현과 참다운 민족문화 창달을 위한 제38회 조대문화상 공모를 시작합니다."
-  },
-  {
-   "title": "[취업전략팀] AI 위협탐지·대응과정 취업연계 교육 모집 안내",
-   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/282888/artclView.do",
-   "postedAt": "2026-11-18",
-   "school": "조선대학교",
-   "campus": "",
-   "src": "c6a7801d",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/165d1d6c018a1579.webp",
-   "desc": "정보보호·AI 보안 분야 취업을 준비 중이신가요? 보안 인프라 구축부터 AI 위협탐지, 침해사고 대응 프로젝트까지 3주 만에 실무를 완성합니다."
   }
  ]
 }

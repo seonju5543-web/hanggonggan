@@ -1,281 +1,11 @@
 {
  "note": "교내 소식 썸네일 장부 — collector/collect-news-thumbs.mjs 가 쓴다. posts: 글 열쇠별 결과(file·none·err) · srcSeen: 학교별 그림 주소를 본 글(두 글 이상이면 공통 그림이라 막는다).",
  "posts": {
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511443&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "err": "글 HTTP 500",
-   "tries": 3
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511618&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.hanyang.ac.kr/notice_all?_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_action=view_message&_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_entryId=120701&p_p_id=kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal": {
-   "at": "2026-10-19",
-   "school": "한양대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53509&tpage=1": {
-   "at": "2026-10-19",
-   "school": "광운대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/45834/artclView.do": {
-   "at": "2026-10-19",
-   "school": "인하대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.knou.ac.kr/bbs/knou/51/818772/artclView.do": {
-   "at": "2026-10-19",
-   "school": "한국방송통신대학교",
-   "file": "data/news/img/79deb7d2faaad995.webp",
-   "src": "https://www.knou.ac.kr/bbs/knou/51/280512/download.do",
-   "from": "attach",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.ajou.ac.kr/kr/ajou/notice.do?article.offset=0&articleLimit=10&articleNo=377600&mode=view": {
-   "at": "2026-10-19",
-   "school": "아주대학교",
-   "file": "data/news/img/d4126b02c54da51a.webp",
-   "src": "https://www.ajou.ac.kr/_attach/ajou/editor-image/2026/10/OQDrwukpjNNmTyqBGRzucgVeyJ.jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53508&tpage=1": {
-   "at": "2026-10-19",
-   "school": "광운대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367449&mode=view&no=372": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70705": {
-   "at": "2026-10-19",
-   "school": "전남대학교",
-   "file": "data/news/img/d66056de2b3131e4.webp",
-   "src": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/byteToImage.aspx?key=2587893",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367446&mode=view&no=371": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · attach: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.knou.ac.kr/bbs/knou/51/818151/artclView.do": {
-   "at": "2026-10-19",
-   "school": "한국방송통신대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367445&mode=view&no=370": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367444&mode=view&no=369": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367438&mode=view&no=365": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367437&mode=view&no=364": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.ajou.ac.kr/kr/ajou/notice.do?article.offset=0&articleLimit=10&articleNo=377663&mode=view": {
-   "at": "2026-10-19",
-   "school": "아주대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(같은 파일 · 1글))"
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511648&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "file": "data/news/img/630253704b3f5e0c.webp",
-   "src": "https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000133/20261015100906864_6PE1ENDM.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=276862&mode=view": {
-   "at": "2026-10-19",
-   "school": "가톨릭대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (619×116 · 띠 배너로 보임))"
-  },
-  "url:https://kau.ac.kr/kaulife/notice.php?code=s1101&mode=read&seq=11356": {
-   "at": "2026-10-19",
-   "school": "한국항공대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 95% · 색 2%))"
-  },
-  "url:https://sejong.korea.ac.kr/bbs/koreaSejong/664/273743/artclView.do": {
-   "at": "2026-10-19",
-   "school": "고려대학교 세종캠퍼스",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=170784&pageUnit=10": {
-   "at": "2026-10-19",
-   "school": "충북대학교",
-   "none": "글에 그림이 없음"
-  },
-  "post:서울시립대학교:31678": {
-   "at": "2026-10-19",
-   "school": "서울시립대학교",
-   "file": "data/news/img/32b01c4dcd35c355.webp",
-   "src": "https://file.uos.ac.kr/upload/smarteditor/2026/10/20261019181319.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.sejong.ac.kr/kor/intro/notice1.do?article.offset=0&articleLimit=10&articleNo=894881&mode=view": {
-   "at": "2026-10-19",
-   "school": "세종대학교",
-   "none": "글에 그림이 없음"
-  },
-  "post:고려대학교:000060000000061522": {
-   "at": "2026-10-19",
-   "school": "고려대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림))"
-  },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271444&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
    "at": "2026-10-21",
    "school": "계명대학교",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「계명대학교 - 열린마당 > 공지사항 > 일반」 · 57058자 · utf-8 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271444&pageOrder=0&c)",
    "tries": 0
-  },
-  "url:https://www.yonsei.ac.kr/bbs/wj/104/944406/artclView.do": {
-   "at": "2026-10-19",
-   "school": "연세대학교 미래캠퍼스",
-   "file": "data/news/img/642190a363f3da3b.webp",
-   "src": "https://www.yonsei.ac.kr/bbs/wj/104/1015183/download.do",
-   "from": "attach",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726640": {
-   "at": "2026-10-19",
-   "school": "부경대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "post:동국대학교:26766658": {
-   "at": "2026-10-19",
-   "school": "동국대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 90% · 색 4%) · body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367493&mode=view&no=379": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=140659&mode=view": {
-   "at": "2026-10-19",
-   "school": "성균관대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.knou.ac.kr/bbs/knou/51/818890/artclView.do": {
-   "at": "2026-10-19",
-   "school": "한국방송통신대학교",
-   "file": "data/news/img/642190a363f3da3b.webp",
-   "src": "https://www.knou.ac.kr/bbs/knou/51/280599/download.do",
-   "from": "attach",
-   "v": 2,
-   "side": 360
-  },
-  "post:전북대학교:218583": {
-   "at": "2026-10-19",
-   "school": "전북대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "post:경희대학교:323347": {
-   "at": "2026-10-19",
-   "school": "경희대학교",
-   "file": "data/news/img/d707a0d4c9c07f61.webp",
-   "src": "https://www.khu.ac.kr/upload/cross/images/000069/%ED%95%B4%ED%94%BC%ED%94%8C%EB%9F%AC%EC%8A%A4_%ED%99%8D%EB%B3%B4_%ED%8F%AC%EC%8A%A4%ED%84%B0_2.jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/45846/artclView.do": {
-   "at": "2026-10-19",
-   "school": "인하대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53514&tpage=1": {
-   "at": "2026-10-19",
-   "school": "광운대학교",
-   "file": "data/news/img/628171a94c643354.webp",
-   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_10_19_111102.jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.snu.ac.kr/snunow/notice/genernal?bbsidx=177443&md=v": {
-   "at": "2026-10-19",
-   "school": "서울대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&menu_dvs_cd=0701&mode=V&no=2515810&site_dvs_cd=kr": {
-   "at": "2026-10-19",
-   "school": "충남대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.mju.ac.kr/bbs/mjukr/141/236424/artclView.do": {
-   "at": "2026-10-19",
-   "school": "명지대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=626690&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-10-19",
-   "school": "경기대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70732": {
-   "at": "2026-10-19",
-   "school": "전남대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511645&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.yonsei.ac.kr/bbs/sc/58/944397/artclView.do": {
-   "at": "2026-10-19",
-   "school": "연세대학교",
-   "file": "data/news/img/642190a363f3da3b.webp",
-   "src": "https://www.yonsei.ac.kr/CrossEditor/binary/images/000017/2026%EB%85%84_2%ED%95%99%EA%B8%B0_%EA%B1%B0%EC%B0%BD%EA%B5%B0_%EC%A7%80%EC%97%AD%EC%B6%9C%EC%8B%A0_%EB%8C%80%ED%95%99%EC%83%9D_%EB%93%B1%EB%A1%9D%EA%B8%88_%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85_1.jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11553&searchGbn=0&searchOrderSort=0": {
-   "at": "2026-10-19",
-   "school": "강원대학교",
-   "file": "data/news/img/109f80d0e0aec6aa.webp",
-   "src": "https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261019061244376.png&fn=050ab2ee-7a6a-4c0b-9588-64bd48fea472.png&siteId=neibis&menuSn=504",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=170783&pageUnit=10": {
-   "at": "2026-10-19",
-   "school": "충북대학교",
-   "none": "글에 그림이 없음"
-  },
-  "post:서울시립대학교:31676": {
-   "at": "2026-10-19",
-   "school": "서울시립대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
   },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271443&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
    "at": "2026-10-21",
@@ -289,257 +19,22 @@
    "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
    "tries": 3
   },
-  "post:동국대학교:26766645": {
-   "at": "2026-10-19",
-   "school": "동국대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(같은 파일 · 1글) · body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367492&mode=view&no=378": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=140658&mode=view": {
-   "at": "2026-10-19",
-   "school": "성균관대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.knou.ac.kr/bbs/knou/51/818860/artclView.do": {
-   "at": "2026-10-19",
-   "school": "한국방송통신대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=276877&mode=view": {
-   "at": "2026-10-19",
-   "school": "가톨릭대학교",
-   "file": "data/news/img/48962d03fdf1fc03.webp",
-   "src": "https://www.catholic.ac.kr/_attach/cuk/editor-image/2026/10/oGXKwyJXFFwDiUstHoDUUepyBv.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/45845/artclView.do": {
-   "at": "2026-10-19",
-   "school": "인하대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726646": {
-   "at": "2026-10-19",
-   "school": "부경대학교",
-   "file": "data/news/img/1ee5d90af149da66.webp",
-   "src": "https://icms.pknu.ac.kr/editor/namo/binary/images/000419/%ED%8A%B9%EB%B3%84%EC%A0%84_'%EC%9A%B0%EB%A6%AC_%EA%B3%81%EC%9D%98_%EB%8F%99%EB%AC%BC'_%ED%8F%AC%EC%8A%A4%ED%84%B0-1(%EC%B6%95%EC%86%8C).jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53511&tpage=1": {
-   "at": "2026-10-19",
-   "school": "광운대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "post:전북대학교:218578": {
-   "at": "2026-10-19",
-   "school": "전북대학교",
-   "file": "data/news/img/69187cff27694aff.webp",
-   "src": "https://www.jbnu.ac.kr/common/file.do?file=vtjeW5bo2afPCeRtu6vbZs2IckvMruYzwIkdeS5JOl4DO9/jS8CJBhQZx1OEdYW+",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511644&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70731": {
-   "at": "2026-10-19",
-   "school": "전남대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=914": {
-   "at": "2026-10-19",
-   "school": "서울대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (1024×214 · 띠 배너로 보임))"
-  },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271440&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
    "at": "2026-10-21",
    "school": "계명대학교",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「계명대학교 - 열린마당 > 공지사항 > 일반」 · 57058자 · utf-8 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271444&pageOrder=0&c)",
    "tries": 0
   },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=170779&pageUnit=10": {
-   "at": "2026-10-19",
-   "school": "충북대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=626687&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-10-19",
-   "school": "경기대학교",
-   "file": "data/news/img/277624bbc0deeb07.webp",
-   "src": "https://www.kyonggi.ac.kr/DATA/bbs/1073/20261019045454148_30ZL.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
   "post:동국대학교:26766654": {
    "at": "2026-10-20",
    "school": "동국대학교",
    "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=140633&mode=view": {
-   "at": "2026-10-19",
-   "school": "성균관대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11552&searchGbn=0&searchOrderSort=0": {
-   "at": "2026-10-19",
-   "school": "강원대학교",
-   "file": "data/news/img/b0bf8c48fb5b402c.webp",
-   "src": "https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261019045853701.png&fn=%EC%85%80%ED%94%84%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A9%94%EC%9D%B4%ED%82%B9_A3%ED%8F%AC%EC%8A%A4%ED%84%B0.png&siteId=neibis&menuSn=504",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.ajou.ac.kr/kr/ajou/notice.do?article.offset=0&articleLimit=10&articleNo=377655&mode=view": {
-   "at": "2026-10-19",
-   "school": "아주대학교",
-   "file": "data/news/img/bee2c11145ac6b9a.webp",
-   "src": "https://www.ajou.ac.kr/_attach/ajou/editor-image/2026/10/iqsHbDRwXYHpMVYdvFRuJjuWgD.jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.knou.ac.kr/bbs/knou/51/818782/artclView.do": {
-   "at": "2026-10-19",
-   "school": "한국방송통신대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/45844/artclView.do": {
-   "at": "2026-10-19",
-   "school": "인하대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53510&tpage=1": {
-   "at": "2026-10-19",
-   "school": "광운대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511643&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "post:전북대학교:218577": {
-   "at": "2026-10-19",
-   "school": "전북대학교",
-   "file": "data/news/img/1ec6f2152ceaeedc.webp",
-   "src": "https://www.jbnu.ac.kr/common/file.do?file=vtjeW5bo2afPCeRtu6vbZjk4R10zuGVppEj7sIjhG8FLSbfmrG6FvaltX2vzkVoTlHcjPjjCQeYFsDSC1qFJ9A==",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.catholic.ac.kr/ko/campuslife/notice.do?article.offset=0&articleLimit=10&articleNo=276875&mode=view": {
-   "at": "2026-10-19",
-   "school": "가톨릭대학교",
-   "file": "data/news/img/ceb4ee5d83bbddeb.webp",
-   "src": "https://www.catholic.ac.kr/_attach/cuk/editor-image/2026/10/zhtCuPMOItHsBxRkxFGyaGSUWH.jpeg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726643": {
-   "at": "2026-10-19",
-   "school": "부경대학교",
-   "file": "data/news/img/37b09ef5c61d21f6.webp",
-   "src": "https://www.pknu.ac.kr/upload/raonkeditordata/2026/10/19/20261019_133516804_54661.jpeg",
-   "from": "body",
-   "v": 2,
-   "side": 360
   },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=271439&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
    "at": "2026-10-21",
    "school": "계명대학교",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「계명대학교 - 열린마당 > 공지사항 > 일반」 · 57058자 · utf-8 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=271444&pageOrder=0&c)",
    "tries": 0
-  },
-  "url:https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=915": {
-   "at": "2026-10-19",
-   "school": "서울대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.cbnu.ac.kr/www/selectBbsNttView.do?bbsNo=8&key=813&nttNo=170762&pageUnit=10": {
-   "at": "2026-10-19",
-   "school": "충북대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70730": {
-   "at": "2026-10-19",
-   "school": "전남대학교",
-   "file": "data/news/img/d3a7f0646d153f38.webp",
-   "src": "https://capd.jnu.ac.kr/Common/byteToImage.aspx?Seq=646043&USECD=H09051",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "post:동국대학교:26766573": {
-   "at": "2026-10-19",
-   "school": "동국대학교",
-   "file": "data/news/img/5c1d268d13ba56f4.webp",
-   "src": "https://www.dongguk.edu/cmmn/fileView?path=/files/popup/525/&physical=D56465988BAC43E682DACDDE63108B89.jpg&contentType=image",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=626670&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-10-19",
-   "school": "경기대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367488&mode=view&no=375": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=140647&mode=view": {
-   "at": "2026-10-19",
-   "school": "성균관대학교",
-   "file": "data/news/img/c6cb0da57ad8f20e.webp",
-   "src": "https://www.skku.edu/_attach/image/2026/10/KphfbnkJosAwClLAgYIA.jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53513&tpage=1": {
-   "at": "2026-10-19",
-   "school": "광운대학교",
-   "file": "data/news/img/4d9439adda58f808.webp",
-   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_10_19_110310.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/45843/artclView.do": {
-   "at": "2026-10-19",
-   "school": "인하대학교",
-   "file": "data/news/img/4d2240abc6a20661.webp",
-   "src": "https://www.inha.ac.kr/CrossEditor/binary/images/000605/2027%ED%95%99%EB%85%84%EB%8F%84_%EB%B4%84%ED%95%99%EA%B8%B0_%EB%AC%BC%EB%A5%98%EC%A0%84%EB%AC%B8%EB%8C%80%ED%95%99%EC%9B%90_%EC%8B%A0%EC%9E%85%EC%83%9D_%EB%AA%A8%EC%A7%91_%ED%8F%AC%EC%8A%A4%ED%84%B0.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11548&searchGbn=0&searchOrderSort=0": {
-   "at": "2026-10-19",
-   "school": "강원대학교",
-   "file": "data/news/img/ba89abb976469291.webp",
-   "src": "https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261019092551832.png&fn=6%EA%B0%95(QR).png&siteId=neibis&menuSn=504",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.pknu.ac.kr/main/163?action=view&no=726642": {
-   "at": "2026-10-19",
-   "school": "부경대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림))"
   },
   "url:https://www.ajou.ac.kr/kr/ajou/notice.do?article.offset=0&articleLimit=10&articleNo=377654&mode=view": {
    "at": "2026-10-20",
@@ -549,120 +44,6 @@
    "from": "body",
    "v": 2,
    "side": 360
-  },
-  "post:전북대학교:218576": {
-   "at": "2026-10-19",
-   "school": "전북대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70729": {
-   "at": "2026-10-19",
-   "school": "전남대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (850×3879 · 띠 배너로 보임))"
-  },
-  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=140644&mode=view": {
-   "at": "2026-10-19",
-   "school": "성균관대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511641&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "file": "data/news/img/5e4ef1c480dac88a.webp",
-   "src": "https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000133/(%ED%99%8D%EB%B3%B4%ED%8F%AC%EC%8A%A4%ED%84%B0)%EC%B0%BD%EC%97%85%ED%86%A1(1)-4%ED%9A%8C%EC%B0%A8_1.jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=626669&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-10-19",
-   "school": "경기대학교",
-   "file": "data/news/img/83764608ae3d0add.webp",
-   "src": "https://www.kyonggi.ac.kr/DATA/bbs/1073/20261019110337520_kYAo.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53512&tpage=1": {
-   "at": "2026-10-19",
-   "school": "광운대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 가로세로가 치우침 (1024×3281 · 띠 배너로 보임))"
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/45841/artclView.do": {
-   "at": "2026-10-19",
-   "school": "인하대학교",
-   "none": "글에 그림이 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=367449&mode=view&no=380": {
-   "at": "2026-10-19",
-   "school": "이화여자대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70728": {
-   "at": "2026-10-19",
-   "school": "전남대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (850×7808 · 띠 배너로 보임))"
-  },
-  "url:https://www.kyonggi.ac.kr/www/selectBbsNttView.do?bbsNo=1073&key=7520&nttNo=626666&pageUnit=10&sf.pnos=1073&sf.pnos=888": {
-   "at": "2026-10-19",
-   "school": "경기대학교",
-   "file": "data/news/img/a5b82e71eaba213d.webp",
-   "src": "https://www.kyonggi.ac.kr/DATA/bbs/1073/20261019102436932_tOaQ.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1511637&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-10-19",
-   "school": "부산대학교",
-   "file": "data/news/img/2e0c2b39f752d0b9.webp",
-   "src": "https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000133/%ED%95%84%EC%A0%842026%ED%8F%AC%EC%8A%A4%ED%84%B02_(1).jpg",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "post:전북대학교:218560": {
-   "at": "2026-10-19",
-   "school": "전북대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "post:전북대학교:218499": {
-   "at": "2026-10-19",
-   "school": "전북대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(공통 그림))"
-  },
-  "url:https://www.inha.ac.kr/bbs/kr/8/45837/artclView.do": {
-   "at": "2026-10-19",
-   "school": "인하대학교",
-   "file": "data/news/img/29ae86cc801b5d1d.webp",
-   "src": "https://mooc.inha.ac.kr/attachment/view/8959/14+2026+SAC+on+INHA+%EB%B0%B0%EB%84%88_%ED%8B%B0%EC%97%90%EB%A6%AC+%EC%9C%84%EC%97%90%EC%9D%98+%EC%96%B4%EB%A6%B0+%EC%99%95%EC%9E%90_800.jpg?ts=0",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.ajou.ac.kr/kr/ajou/notice.do?article.offset=0&articleLimit=10&articleNo=377640&mode=view": {
-   "at": "2026-10-19",
-   "school": "아주대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(같은 파일 · 1글))"
-  },
-  "url:https://www.ajou.ac.kr/kr/ajou/notice.do?article.offset=0&articleLimit=10&articleNo=377635&mode=view": {
-   "at": "2026-10-19",
-   "school": "아주대학교",
-   "file": "data/news/img/abc191d685c55acd.webp",
-   "src": "https://www.ajou.ac.kr/_attach/ajou/editor-image/2026/10/MXYBKBgQglMZtbNbNtgLuNcqXO.png",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
-  "url:https://www.ajou.ac.kr/kr/ajou/notice.do?article.offset=0&articleLimit=10&articleNo=377267&mode=view": {
-   "at": "2026-10-19",
-   "school": "아주대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(같은 파일))"
-  },
-  "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=70727": {
-   "at": "2026-10-19",
-   "school": "전남대학교",
-   "none": "사진으로 쓸 그림 없음 (body: 가로세로가 치우침 (850×3801 · 띠 배너로 보임))"
   },
   "post:서울시립대학교:31681": {
    "at": "2026-10-20",
@@ -26198,10 +25579,10 @@
    "side": 360
   },
   "url:https://www.pknu.ac.kr/main/163?action=view&no=727329": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "부경대학교",
-   "err": "잠깐의 실패로 사진을 못 받음 (body: 받기 실패 (TimeoutError: 23))",
-   "tries": 2
+   "err": "잠깐의 실패로 사진을 못 받음 (body: 받기 실패 (TimeoutError))",
+   "tries": 3
   },
   "url:https://www.pknu.ac.kr/main/163?action=view&no=727326": {
    "at": "2026-12-17",
@@ -26389,10 +25770,10 @@
    "side": 360
   },
   "url:https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&menu_dvs_cd=0701&mode=V&no=2516776&site_dvs_cd=kr": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "충남대학교",
-   "err": "잠깐의 실패로 사진을 못 받음 (attach: 받기 실패 (TimeoutError: 23))",
-   "tries": 2
+   "err": "잠깐의 실패로 사진을 못 받음 (attach: 받기 실패 (TimeoutError))",
+   "tries": 3
   },
   "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=142947&mode=view": {
    "at": "2026-12-17",
@@ -26619,10 +26000,10 @@
    "none": "글에 그림이 없음"
   },
   "post:전북대학교:221153": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "전북대학교",
-   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「제목 없음」 · 78자 · utf-8 · https://www.jbnu.ac.kr/web/Board/221153/detailView.do)",
-   "tries": 1
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 2
   },
   "post:전북대학교:221149": {
    "at": "2026-12-18",
@@ -26721,10 +26102,10 @@
    "none": "글에 그림이 없음"
   },
   "url:https://www.kmu.ac.kr/uni/main/page.jsp?cmd=2&mnu_uid=143&pageNo=1&parm_bod_uid=272545&srchBgpUid=-1&srchEnable=1&srchVoteType=-1": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "계명대학교",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「계명대학교 - 열린마당 > 공지사항 > 일반」 · 56342자 · utf-8 · https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=1&pagePrvNxt=1&pageRef=0&pageOrder=0&cmd=2&)",
-   "tries": 1
+   "tries": 2
   },
   "url:https://www.knou.ac.kr/bbs/knou/51/825767/artclView.do": {
    "at": "2026-12-18",
@@ -26788,10 +26169,9 @@
    "side": 360
   },
   "url:https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=992": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "서울대학교",
-   "err": "글 열기 실패 (TypeError: ECONNRESET)",
-   "tries": 1
+   "none": "글에 그림이 없음"
   },
   "url:https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?paged=1&slug=2027%ED%95%99%EB%85%84%EB%8F%84-%EB%8C%80%ED%95%99%EC%83%9D-ai-%EA%B3%B5%EB%8F%99%EA%B5%AC%EB%8F%85-%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85-%EC%88%98%EC%9A%94%EC%A1%B0%EC%82%AC-%EC%B0%B8%EC%97%AC": {
    "at": "2026-12-18",
@@ -26928,10 +26308,9 @@
    "none": "글에 그림이 없음"
   },
   "post:동국대학교:26767183": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "동국대학교",
-   "err": "잠깐의 실패로 사진을 못 받음 (body: 여러 글에 같은 그림(같은 파일) · body: 그림이 작음 (221×85) · body: 받기 실패 (TypeError: ECONNRESET))",
-   "tries": 1
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(같은 파일) · body: 그림이 작음 (221×85) · body: 그림이 작음 (225×87))"
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368639&mode=view&no=370": {
    "at": "2026-12-18",
@@ -26991,10 +26370,10 @@
    "side": 360
   },
   "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11732&searchGbn=0&searchOrderSort=0": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "강원대학교",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「강원대학교 | KNU광장 | 공지사항 | 일반공지 | 상세」 · 323450자 · UTF-8 · https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11732&pageIndex=1&pageItm=10&searchOr)",
-   "tries": 1
+   "tries": 2
   },
   "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368635&mode=view&no=367": {
    "at": "2026-12-18",
@@ -27002,16 +26381,75 @@
    "none": "글에 그림이 없음"
   },
   "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11733&searchGbn=0&searchOrderSort=0": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "강원대학교",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시 (받은 화면: 「강원대학교 | KNU광장 | 공지사항 | 일반공지 | 상세」 · 323450자 · UTF-8 · https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11733&pageIndex=1&pageItm=10&searchOr)",
-   "tries": 1
+   "tries": 2
   },
   "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512927&mCode=MN095&mgr_seq=3&mode=view": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "부산대학교",
-   "err": "잠깐의 실패로 사진을 못 받음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(같은 파일) · attach: 받기 실패 (TimeoutError: 23))",
-   "tries": 1
+   "err": "잠깐의 실패로 사진을 못 받음 (body: 여러 글에 같은 그림(공통 그림) · body: 여러 글에 같은 그림(같은 파일) · attach: 받기 실패 (TimeoutError))",
+   "tries": 2
+  },
+  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=142971&mode=view": {
+   "at": "2026-12-19",
+   "school": "성균관대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://sejong.korea.ac.kr/bbs/koreaSejong/656/275448/artclView.do": {
+   "at": "2026-12-19",
+   "school": "고려대학교 세종캠퍼스",
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368641&mode=view&no=365": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "post:서울시립대학교:32054": {
+   "at": "2026-12-19",
+   "school": "서울시립대학교",
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림) · body: 글자뿐인 문서 그림 (흰 바탕 88% · 색 5%))"
+  },
+  "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=142967&mode=view": {
+   "at": "2026-12-19",
+   "school": "성균관대학교",
+   "file": "data/news/img/4efd41188f14016d.webp",
+   "src": "https://www.skku.edu/_attach/image/2026/12/gnQJVDCAwnMchQkhBJrw.png",
+   "from": "body",
+   "v": 2,
+   "side": 360
+  },
+  "url:https://sejong.korea.ac.kr/bbs/koreaSejong/656/275446/artclView.do": {
+   "at": "2026-12-19",
+   "school": "고려대학교 세종캠퍼스",
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368640&mode=view&no=364": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368639&mode=view&no=363": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368638&mode=view&no=362": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368636&mode=view&no=361": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368635&mode=view&no=360": {
+   "at": "2026-12-19",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
   }
  },
  "srcSeen": {
@@ -27772,9 +27210,6 @@
     "post:서울시립대학교:31874",
     "post:서울시립대학교:31917"
    ],
-   "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261204185047.png": [
-    "post:서울시립대학교:31974"
-   ],
    "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261207154602.png": [
     "post:서울시립대학교:31984"
    ],
@@ -27918,12 +27353,12 @@
    ],
    "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261218161718.png": [
     "post:서울시립대학교:32052"
+   ],
+   "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261218205326.jpg": [
+    "post:서울시립대학교:32054"
    ]
   },
   "세종대학교": {
-   "https://www.sejong.ac.kr/_attach/sejong/editor-image/2026/11/ZdczzuOFOOheuHtKvPycReRhfz.png": [
-    "url:https://www.sejong.ac.kr/kor/intro/notice1.do?article.offset=0&articleLimit=10&articleNo=896431&mode=view"
-   ],
    "https://www.sejong.ac.kr/_attach/sejong/editor-image/2026/11/CpoGcDFlrglJkesYDTKHTlatDU.png": [
     "url:https://www.sejong.ac.kr/kor/intro/notice1.do?article.offset=0&articleLimit=10&articleNo=896489&mode=view"
    ],
@@ -28225,9 +27660,6 @@
     "post:동국대학교:26766573",
     "post:동국대학교:26766606"
    ],
-   "https://www.dongguk.edu/cmmn/fileView?path=/ckeditor//GENERALNOTICES&physical=1794976260595.jpg&contentType=image": [
-    "post:동국대학교:26767030"
-   ],
    "https://www.dongguk.edu/cmmn/fileView?path=/ckeditor//GENERALNOTICES&physical=1795055464003.png&contentType=image": [
     "post:동국대학교:26767044"
    ],
@@ -28311,9 +27743,6 @@
    ]
   },
   "상명대학교": {
-   "https://www.smu.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZsgbAggNwC6ILYFEDCBDAUwGMATAOwHcsBrABQC0BlHAOgCsAHAcyA%20": [
-    "url:https://www.smu.ac.kr/webzine/today.do?article.offset=0&articleLimit=10&articleNo=770393&mode=view"
-   ],
    "https://www.smu.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZsgbAngKQGKoNIAUASBhADQwGcBbAIxwGUMB3YgSQDoArABwHMg%20": [
     "url:https://www.smu.ac.kr/webzine/today.do?article.offset=0&articleLimit=10&articleNo=770472&mode=view"
    ],
@@ -28439,12 +27868,6 @@
    ]
   },
   "조선대학교": {
-   "https://www3.chosun.ac.kr/editorUpload/images/000300/20261118211912672_0PMYMQQI.png": [
-    "url:https://www3.chosun.ac.kr/bbs/chosun/117/282902/artclView.do"
-   ],
-   "https://www3.chosun.ac.kr/editorUpload/images/000299/%ED%8F%AC%EC%8A%A4%ED%84%B0.png": [
-    "url:https://www3.chosun.ac.kr/bbs/chosun/117/282888/artclView.do"
-   ],
    "https://www3.chosun.ac.kr/editorUpload/images/000300/%EA%B4%80%EA%B4%91_%EA%B8%B0%ED%9A%8D_%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0_%ED%8F%AC%EC%8A%A4%ED%84%B0.png": [
     "url:https://www3.chosun.ac.kr/bbs/chosun/117/282913/artclView.do"
    ],
@@ -28610,6 +28033,9 @@
    ],
    "https://www.skku.edu/_attach/image/2026/12/ohtTdlCkwdvDlMGgiWfU.jpg": [
     "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=142947&mode=view"
+   ],
+   "https://www.skku.edu/_attach/image/2026/12/gnQJVDCAwnMchQkhBJrw.png": [
+    "url:https://www.skku.edu/skku/campus/skk_comm/notice01.do?article.offset=0&articleLimit=10&articleNo=142967&mode=view"
    ]
   },
   "광운대학교": {
@@ -29107,9 +28533,6 @@
     "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=160519&mode=view&noCat=514",
     "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=160731&mode=view&noCat=514"
    ],
-   "https://www.hongik.ac.kr/cms/plugin/editorImage.do?%24cms%24EwBmDYHoEZsg3AhgeQJ4AUBSBVA5gKwGEAPY9AE1wBsAVAZwDl0BpARwGtiBJAcQDoADgDtcQA%20": [
-    "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=160517&mode=view&noCat=514"
-   ],
    "https://www.hongik.ac.kr/cms/plugin/editorImage.do?%24cms%24EwBmDYHoEZsgbALgBQJ4CUBWAnAmgLXQBllMBDALwHsBbAVQAkBFABwGltUB3AIwDpMLAOZA%20": [
     "url:https://www.hongik.ac.kr/kr/newscenter/notice.do?articleNo=160590&mode=view&noCat=32"
    ],
@@ -29359,9 +28782,6 @@
    ]
   },
   "동국대학교 WISE캠퍼스": {
-   "https://wise.dongguk.ac.kr/cmmn/fileView?path=/ckeditor//generalnotice&physical=1794987848668.jpg": [
-    "post:동국대학교 WISE캠퍼스:521238"
-   ],
    "https://wise.dongguk.ac.kr/cmmn/fileView?path=/ckeditor//generalnotice&physical=1795075735594.png": [
     "post:동국대학교 WISE캠퍼스:521258"
    ],
@@ -29803,9 +29223,6 @@
    "https://www.hufs.ac.kr/CrossEditor/binary/images/000569/KakaoTalk_20261026_140440310.jpg": [
     "url:https://www.hufs.ac.kr/bbs/hufs/2180/269907/artclView.do",
     "url:https://www.hufs.ac.kr/bbs/hufs/2180/270943/artclView.do"
-   ],
-   "https://www.hufs.ac.kr/CrossEditor/binary/images/000585/%EB%B0%98%EB%8F%84%EC%B2%B4.png": [
-    "url:https://www.hufs.ac.kr/bbs/hufs/2180/271932/artclView.do"
    ],
    "https://www.hufs.ac.kr/CrossEditor/binary/images/000587/[%ED%81%AC%EA%B8%B0%EB%B3%80%ED%99%98]IMG_9345.jpeg": [
     "url:https://www.hufs.ac.kr/bbs/hufs/2180/272146/artclView.do"

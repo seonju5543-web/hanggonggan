@@ -1,6 +1,6 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-12-18",
+ "updatedAt": "2026-12-19",
  "items": [
   {
    "title": "(세종캠퍼스) 2026 동계 계절학기 폐강과목 공지 및 수강철회/환불신청 안내(~12.21(월) 16시까지)",
@@ -352,48 +352,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-20",
    "desc": "★ 단 1분으로 알아보는 내 스트레스, 두뇌 컨디션, 집중도는?? 1. 옴니핏 스트레스 검사란?"
-  },
-  {
-   "title": "학생설계전공 시행 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160549&noCat=500",
-   "postedAt": "2026-11-18",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-18",
-   "desc": "1. 우리 대학은 학생 스스로 학문적 관심과 진로에 맞춰 두 개 이상의 학과(부)/전공의 교과목을 융합하여 교과과정을 설계하고 이수할 수 있는 학생설계전공(student-designed major)을 운영할…"
-  },
-  {
-   "title": "2026학년도 동계계절학기 학점교류 신청 안내 (강서대학교)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160547&noCat=500",
-   "postedAt": "2026-11-18",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-18",
-   "desc": "2026학년도 동계계절학기에 강서대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
-  },
-  {
-   "title": "[모집] 2027 AI 실무 트렌드 마스터 : 차세대 Web App 빌드업 챌린지 교육",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160519&noCat=514",
-   "postedAt": "2026-11-18",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-18",
-   "desc": "<모집안내> -신청기간 : 2026.11.23(월) 10시 ~ 12.14(월) 15시 (신청링크: https://forms.gle/eBd2tFJa6qNGzaD69 ) -모집인원 : 홍익대(서울) 공과대학 재학생…"
-  },
-  {
-   "title": "[모집] 2027 파이썬을 활용한 인공지능 자율주행 모빌리티 제작 실습 교육",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160517&noCat=514",
-   "postedAt": "2026-11-18",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/e5c08bd85cc5f043.webp",
-   "desc": "<모집안내> -신청기간 : 2026.11.23(월) 10시 ~ 12.14(월) 15시 (신청링크: https://forms.gle/7fTjJLNsApBeQGXn7 ) -모집인원 : 홍익대(서울) 공과대학 재학생…"
   }
  ]
 }
