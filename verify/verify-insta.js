@@ -470,6 +470,9 @@ const today = new Date();
     if (!/git add insta\/token-seen\.json/.test(tw))
       fail('C10', '-', '토큰 확인이 처음 본 날을 저장하지 않는다 — 남은 날이 영영 60일로 굳는다');
     if (!/git push/.test(tw)) fail('C10', '-', '토큰 확인이 기록을 올리지 않는다');
+    // 🔴 '만료 예고' 이슈가 열려 있어도 토큰이 죽으면 그 이슈를 '죽었다'로 올린다 (2026-12-18 — 10-28 예고 이슈가 열린 채 11-11 에 죽어 37일 조용했다)
+    if (!/STATE" = 'dead' \] && \[ "\$cur" != "\$DEAD_TITLE" \]/.test(tw) || !/gh issue edit "\$open_n"[^\n]*--title "\$DEAD_TITLE"/.test(tw))
+      fail('C10', '-', '열린 만료 예고 이슈가 있으면 토큰이 죽어도 경보가 그대로다 — 예고 이슈를 「죽었다」로 올리지 않는다');
     if (/^insta\/token-seen/m.test(ig)) fail('C10', '-', 'token-seen.json 이 .gitignore 에 있다');
     console.log(`  · 토큰 감시 — 갈래 ${want.length}가지 · 수명 ${LIFE_DAYS}일 · 경고 ${WARN_DAYS}일 · 매일 예약`);
   }

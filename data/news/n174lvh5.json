@@ -1,7 +1,221 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-06",
+ "updatedAt": "2026-12-19",
  "items": [
+  {
+   "title": "[안내] 스테파노관(K관) 화재 발생 및 조치 사항 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278991&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-18",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-18",
+   "desc": "학생 및 교직원 여러분께 안내드립니다. 2026년 12월 17일(목) 09:45경 스테파노관(K관) 9층 K937호에서 화재가 발생하였습니다."
+  },
+  {
+   "title": "[기숙사운영센터] 2027학년도 1학기 기숙사(K,A관) 내국인 재학생(학부생) 모집공고",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278954&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-17",
+   "kind": "생활",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/d037ff6c90ed801a.webp"
+  },
+  {
+   "title": "[교수학습개발원] 2026학년도 2학기 학습지원 프로그램 요구조사 안내(~12/31)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278935&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-17",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/1fbe2061fdbcf92a.webp",
+   "desc": "여러분 , 안녕하세요. 교수학습개발원입니다. 본 설문은 교수학습개발원에서 운영하는 학습지원 프로그램에 대한 학부생(수료생 포함) 의 의견을 수렴하고자 진행하는 것입니다."
+  },
+  {
+   "title": "[교수학습개발원] 2026학년도 2학기 교수지원 프로그램 요구조사 안내(~12/31)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278929&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-17",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/4eacbda6f220932e.webp",
+   "desc": "안녕하세요 . 교수학습개발원입니다 . 본 설문은 교수학습개발원에서 운영중인 교수지원 프로그램에 대한 교수님의 의견을 수렴하고 , 이를 바탕으로 더욱 효과적인 프로그램을 기획 , 운영하고자 마련되었습니다 . 이를…"
+  },
+  {
+   "title": "[IR센터] 2026학년도 재학생 교육만족도 조사 안내(12/21~)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278913&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-16",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/26bea4b6b3267d6b.webp",
+   "desc": "방학과 함께 사흘 동안 매일 다른 이벤트 상품이 여러분을 찾아옵니다. 자세한 사항은 12월 21일에 학교 공지사항과 문자, 이메일 등으로 안내될 예정이니 많은 관심과 참여 부탁드리겠습니다. 교육혁신처 IR센터"
+  },
+  {
+   "title": "[학생생활상담소] 2026년 겨울방학 집단상담 신청 안내 (2차_정서조절 집단)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278904&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-16",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/612c8504c8e16418.webp",
+   "desc": "[학생생활상담소] 2026학년도 2차 겨울방학 집단상담 참가자 모집 안녕하세요, 학생생활상담소입니다. 학생생활상담소에서는 여러분의 건강한 대학생활을 돕기 위해 다양한 집단상담 프로그램을 운영합니다."
+  },
+  {
+   "title": "[평생교육원] YBM 온라인 모의 토익/토익스피킹 1월 신청 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278868&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-15",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-16",
+   "thumb": "data/news/img/e1720801dc492538.webp"
+  },
+  {
+   "title": "[학사행정팀] 2026-2학기 정기 수업평가 실시 안내 <기간 연장>",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278822&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-14",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-14",
+   "desc": "2026-2학기에 개설된 학부 교과목을 대상으로 정기 수업평가 실시 기간을 연장하오니, 학생 여러분들의 많은 참여를 부탁드립니다."
+  },
+  {
+   "title": "2026-2학기 ELP+ 비교과 프로그램 점수 입력 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278820&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-14",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "[학사행정팀] 2026-2학기 성적확인 및 정정 요청함 실시 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278732&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-12",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-12",
+   "desc": "1. 『성적 확인 및 정정 요청함』 이란? 학생이 본인의 성적을 확인하여 이의가 있을 시에 이의를 제기할 수 있도록 하여 학생의 권리를 보장할 수 있는 제도로 학생들은 담당교수의 착오나 오류가 있을 경우 이를…"
+  },
+  {
+   "title": "[대학일자리플러스센터] 부천시 취창업 관련 설문조사 참여 홍보",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278801&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-11",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-11",
+   "thumb": "data/news/img/f6739e8811e452cc.webp",
+   "desc": "안녕하세요, 대학일자리플러스센터입니다. 부천시 에서는 청년들의 학업 및 진로 관련 실태를 파악하고, 대학 협력사업 발굴 등 정책 수립에 활용하기 위해 관내 대학생 대상 설문조사를 실시합니다."
+  },
+  {
+   "title": "2026학년도 겨울 계절학기 환불신청 및 2차 폐강과목 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278781&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-10",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/923008c4a735a4eb.webp",
+   "desc": "1.환불신청 기간 2차 폐강과목 등록자 수강변경 환불신청(1차) ▶ 등록한 과목이 폐강된 경우에 한하여 수강변경(개별연락) ▶환불(취소)신청:수강신청을 취소하려는 경우Trinity신청…"
+  },
+  {
+   "title": "[가톨릭평화방송] 최강본당 참가 본당 모집(~1/8)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278782&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-10",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-10",
+   "thumb": "data/news/img/20a8e0508dae31dc.webp"
+  },
+  {
+   "title": "[학사행정팀] 2026학년도 2학기 취득성적 포기 신청 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278723&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-09",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-09"
+  },
+  {
+   "title": "[학사행정팀] 2027년 봄(2026학년도 전기) 졸업예정자 수료 신청 및 수료 유예 안내 공지",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278662&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-08",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/ad05f2c472164a66.webp"
+  },
+  {
+   "title": "[학부대학운영팀] 2026학년도 Trinity DESIGNer 오픈배지 오디션 참가 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278648&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-08",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/35e04198aa1deaf8.webp",
+   "desc": "우리 대학 학생들이 자신의 역량을 인증하고 특별한 배지를 만들어 가질 수 있는 기회를 제공합니다."
+  },
+  {
+   "title": "[학생지원팀] 2026-동계계절학기 교내 행사장소 대관 신청 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278596&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-07",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-08",
+   "desc": "안녕하세요 , 학생지원팀입니다. 다음과 같이 안내하오니, 계획에 참고해 주시기 바랍니다."
+  },
+  {
+   "title": "[교수학습개발원] 2026학년도 2학기 교수지원 프로그램 성과교류회로의 초대(12/16)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278551&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-07",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-08",
+   "thumb": "data/news/img/a8047c63262ed30c.webp",
+   "desc": "교수님 , 안녕하세요 . 2026 학년도 2 학기에도 교육에 대한 관심과 열정으로 학생들을 위해 열심히 강의를 진행해 주심에 감사의 말씀을 전합니다 . 교수학습개발원에서는 2026 학년도 2 학기 “ 강의향상지원…"
+  },
+  {
+   "title": "[대플-추천채용] ㈜대성엔지니어링-IT Infra 파트 채용",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278584&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-07",
+   "kind": "채용",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-08",
+   "desc": "*회사 홈페이지 : https://semids.com **추천채용을 통해 지원하는 경우 “ 서류전형 가점 ” 혜택이 부여됩니다."
+  },
+  {
+   "title": "[학사행정팀] 2026학년도 2학기 타전공 학점인정 신청 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278575&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-07",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-08",
+   "desc": "1. 신청자격 : 4 학년 재학생 (4 학년 1 학기 , 4 학년 2 학기 ), 초과학기 재학생"
+  },
   {
    "title": "[교수학습개발원] 2026학년도 제1차 ‘Teaching & Research Forum’ 영상 업로드 및 시청 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278498&article.offset=0&articleLimit=10",
@@ -213,216 +427,6 @@
    "src": "5d85d287",
    "foundAt": "2026-11-26",
    "desc": "다솔관 난방을 공급하는 냉.온수기 고장으로 인하여 26.11.26 10:00부터 난방공급이 중단된 상태입니다. 현재 보수중에 있으나 보수 완료시까지 많은 기간이 소요될 것으로 예상됩니다."
-  },
-  {
-   "title": "결핵 예방수칙 및 보건당국 지침에 따른 학사 운영 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278223&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "kind": "생활",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-26",
-   "desc": "최근 교내 결핵 예방 및 관리와 관련한 문의가 있어, 구성원 여러분의 불안을 해소하고 정확한 의학적 정보와 예방수칙을 안내드립니다."
-  },
-  {
-   "title": "[교수학습개발원] '신임교원 리서치 콜로키엄' 8차 신청 안내(교원 대상)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278200&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/3a5963bbdfe0724b.webp",
-   "desc": "안녕하세요 . 교수학습개발원에서 신임 교수님들의 연구 비전을 공유하며 학문적 교류를 나누고 소통하는 자리를 마련하였습니다 . 자유로운 분위기 속에서 연구 방향을 나누는 유익한 시간이 될 것입니다 . 많은 관심과…"
-  },
-  {
-   "title": "[학사행정팀] 2026학년도 1학년 전공배정 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278196&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-26"
-  },
-  {
-   "title": "[대학일자리플러스센터] 한국과학기술정보연구원 청년인턴(체험형 인턴) 채용 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278195&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "kind": "채용",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-26",
-   "desc": "안녕하세요, 대학일자리플러스센터입니다. 관심 있는 학생들의 많은 지원을 바라며, 자세한 내용은 첨부파일을 참고해주세요. 감사합니다."
-  },
-  {
-   "title": "[기숙사운영센터] 2027학년도 1학기 프란치스코관 모집공고 2027学年度第1学期方济各馆招生公告",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278177&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-25",
-   "kind": "생활",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/86a9c8beb85b083c.webp"
-  },
-  {
-   "title": "[앵커사업행정팀] 경기도 AI 인재를 위한 특별 체험 프로그램 「AI인재존 체험형 부스」 사전신청 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278157&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-25",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/53fbbf79ab2f285d.webp",
-   "desc": "■ 장소: 판교글로벌비즈센터 1·2층 ■ 대상: 경기도 AI 인재양성 프로그램 수료생, 도내 대학 재학/졸업생 등 도내 AI 인재"
-  },
-  {
-   "title": "[학생지원팀] 학생이 말하고 총장이 듣는다 \"AX시대 우리의 교육은 어떻게 가야 하는가?\" (★참가신청링크 안내)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278140&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-24",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/db98e2c05e0922a3.webp",
-   "desc": "학생이 말하고 총장이 듣는다 AI와 AX(인공지능 전환)의 시대를 맞이하여 우리의 교육의 방향성을 함께 고민하고, 총장님과 학생들이 함께 생각을 나누는 소통의 자리를 마련하여 안내합니다!"
-  },
-  {
-   "title": "[총학생회] 2027학년도 총학생회장단 및 단과대학생회장 선거 (~11월25일 18:30까지)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278139&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-24",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/1f5cb28c04fb167c.webp",
-   "desc": "<2026 가톨릭대학교 총선거 참여 독려> 현재 진행중인 총학생회장단, 단과대학생회장 선거에 여러분의 적극적인 참여를 부탁드립니다. ◎ 선거일정: 11월23일(월) 09:30~11월25일(수) 18:30 ◎"
-  },
-  {
-   "title": "[학사행정팀] 2027학년도 1학기 복수전공/부전공 변경 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278111&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-24",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-24"
-  },
-  {
-   "title": "AI전자정보융합대학 FESTIVAL 「AI:VERSE」 개최",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278077&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-23",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/d8b850d9aab2c5d5.webp",
-   "desc": "장소: 가톨릭대학교 김수환관 컨퍼런스룸 본 행사는 AI·데이터·소프트웨어·콘텐츠 분야의 학생 연구 및 프로젝트 성과를 공유하고, 학과 간 교류와 산학협력의 기회를 마련하기 위해 기획된 AI전자정보융합대학 출범 이후…"
-  },
-  {
-   "title": "제47회 가대문화상 및 제18회 한센병문화상 수상자 발표",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278040&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-20",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-20",
-   "desc": "수상하신 모든 분들께 진심으로 축하드립니다. ■ 제47회 가대문화상 수상작 당선작: 「절취선」 고민지 (심리·23) 가작: 「잎 끝」 이찬영 (컴퓨터정보공학·23) 당선작: 「김 할머니의 순대 완판날」 김수연…"
-  },
-  {
-   "title": "보안 업데이트에 따른 대표 홈페이지 접속 일시 중단 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278015&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-19",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-19",
-   "desc": "최신 보안 업데이트 적용을 위해 서버를 재기동할 예정입니다. 작업 중 가톨릭대학교 대표 홈페이지 접속이 일시적으로 중단될 수 있으니 이용에 참고해 주시기 바랍니다."
-  },
-  {
-   "title": "[공간디자인·소비자학과] 2026년 제 5회 부천건축문화제 공간디자인·소비자학과 작품 전시",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277959&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "kind": "행사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-18",
-   "desc": "2026년 제 5회 부천건축문화제에서 가톨릭대학교 공간디자인·소비자학과 학생들의 다양한 디자인 작품이 전시됩니다."
-  },
-  {
-   "title": "[학생생활상담소] 2026년 겨울방학 집단상담 1차 신청 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277937&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-18",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-18",
-   "thumb": "data/news/img/893bc7b31db27fa6.webp",
-   "desc": "[학생생활상담소] 2026학년도 겨울방학 집단상담 참가자 모집 안녕하세요, 학생생활상담소입니다. 학생생활상담소에서는 여러분의 건강한 대학생활을 돕기 위해 다양한 집단상담 프로그램을 운영합니다."
-  },
-  {
-   "title": "[입학처] 신입생(26학번) 대상 설문 진행(5천원 상당 음료 기프티콘 제공 *선착순 400명)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277855&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-17",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-17",
-   "desc": "안녕하세요 가톨릭대학교 입학처입니다 . 가톨릭대학교 입학처에서는 대입전형의 고교교육 기여방안 및 전형 발전방향을 모색하고자 대입전형 준비과정에서 사교육의 영향력을 알아보기 위해 설문을 진행합니다 . 본 설문 응답…"
-  },
-  {
-   "title": "[교수학습개발원] 2026학년도 가톨릭대학교 생성형 AI 경진대회 1차 서류심사 결과 및 본선 진출 팀 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277832&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-16",
-   "desc": "「2026학년도 가톨릭대학교 생성형 AI 경진대회」에 참여해 주신 모든 학생 여러분께 감사드립니다. 총 41개 팀이 제출한 기획서에 대해 1차 서류심사를 실시하였으며 본선 진출 팀을 아래와 같이 안내드립니다."
-  },
-  {
-   "title": "2026학년도 겨울 계절학기 1차 폐강 및 수강변경, 취소, 추가 신청 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277843&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-16",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-16",
-   "desc": "※ 가톨릭공유대학(CU12) 폐강과목은 11월 26일에 자체 홈페이지에 게시"
-  },
-  {
-   "title": "[인간학연구소] 제144차 콜로키움 개최<칸트와 공동선>",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277830&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-16",
-   "thumb": "data/news/img/9bae22b9a63a7e8f.webp",
-   "desc": "안녕하십니까. 가톨릭대학교 인간학연구소입니다. 제144차 콜로키움을 다음과 같이 개최하오니 많은 관심과 참석 부탁드립니다."
-  },
-  {
-   "title": "[평생교육원] YBM 온라인 모의 토익/토익스피킹 12월 신청 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277841&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-16",
-   "thumb": "data/news/img/07802978c2556229.webp"
-  },
-  {
-   "title": "[학사행정팀] 2027학년도 1학기 재입학 모집 안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=277795&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-16",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-16"
   }
  ]
 }

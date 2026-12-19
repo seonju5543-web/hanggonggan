@@ -242,7 +242,8 @@ function formFieldHtml(f) {
     const isStory = f.kind === 'story' && typeof essayAskHtml === 'function';
     if (isStory) html += essayAskHtml(f, typeof essayCtx === 'function' ? essayCtx(null) : null);
     html += `<div class="fq-sugg">${(f.sugg || []).map((s) => `<button type="button" class="chip chip-sm" data-fill="${fid}" data-text="${esc(s)}">${esc(s.slice(0, 26))}…</button>`).join('')}</div>`;
-    const ph = isStory ? '직접 써도 돼요' : '직접 적어요';
+    const ph = isStory ? '직접 써도 돼요'
+      : (f.sugg || []).length ? '직접 입력하거나 위 추천 문구를 눌러 채우세요' : '직접 입력하세요';   // 추천 문구가 없는데 「위 추천 문구」라 하지 않는다(12-02 화면 점검 · 칠장사 자기소개서)
     html += `<textarea id="${fid}" rows="${isStory ? 5 : 3}" placeholder="${esc(ph)}"></textarea>`;
   }
   if (f.type === 'group') {

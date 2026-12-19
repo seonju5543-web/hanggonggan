@@ -506,7 +506,19 @@ export function rowDetailCandidates({ row, listUrl, forms, landed, dom }) {
   return out;
 }
 
-export default { isMarkerUrl, markerTitle, listUrlOf, isDetailUrl, titleFingerprint, sameTitle, rowMatchesTitle, detailCandidates, idsFromSource, looksLikeLoginWall, rowDetailCandidates, ruleDetailCandidates, cleanStoredUrl };
+/* 클릭형 게시판의 한 행이 쓸 주소 고르기 (2026-12-11 화면 점검 · 동국대 신라문화장학).
+   상단 고정 글은 목록에 **두 번** 나온다(고정 줄 + 일반 줄). 예전엔 '이미 쓴 주소'를 후보에서 빼기만 해서, 두 번째 줄에서
+   맞는 주소(detail/26767258)가 빠지고 **짐작으로 조립한 다음 후보**(view?nttId=26767258 · 404)가 확인 없이 저장됐다.
+   used: Map(주소 → 그 주소를 쓴 행 제목).
+     · 같은 글의 두 번째 줄 → same 에 그 주소(그대로 쓴다)
+     · 제목이 다른 행이 쓴 주소(주소가 안 바뀌는 내부 전송형) → 빼고, 남은 후보는 trusted:false — 증명된 게시판이라도 열어서 확인한다 */
+export function pickRowUrl(all, title, used) {
+  const same = all.find((u) => used.has(u) && sameTitle(title, used.get(u))) || null;
+  const cands = all.filter((u) => !used.has(u));
+  return { same, cands, trusted: cands.length > 0 && cands[0] === all[0] };
+}
+
+export default { isMarkerUrl, markerTitle, listUrlOf, isDetailUrl, titleFingerprint, sameTitle, rowMatchesTitle, detailCandidates, idsFromSource, looksLikeLoginWall, rowDetailCandidates, ruleDetailCandidates, pickRowUrl, cleanStoredUrl };
 
 /* ── 이 화면이 '목록'인가 '상세'인가 (2026-08-20 — 두 로봇에 있던 복사본을 여기로 합쳤다) ──
    제목이 화면에 보인다는 것만으로는 부족하다: **게시판 목록에도 그 제목이 있다.**

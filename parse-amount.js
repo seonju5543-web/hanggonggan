@@ -152,8 +152,14 @@ function perPersonWon(blockLines) {
        `1인당 최대 1` / `000` / `000원` 이 돼 1인당 줄의 금액을 못 읽고 뒷줄로 넘어간다(세종이도 실측). */
     var segs = String(arr[i]).split(/;|,(?!\d{3})|·|▷|&middot;/);
     for (var j = 0; j < segs.length; j++) {
-      if (!PERSON_RE.test(segs[j])) continue;
-      var v = wonIn(segs[j]);
+      var pm = segs[j].match(PERSON_RE);
+      if (!pm) continue;
+      /* 괄호라 조각이 안 갈린 `총 50,000,000원(1인당 500,000원씩 …)` 은 총액이 잡혔다(2026-12-07 화면 점검 · 숭실 성적향상).
+         표시 앞이 총액이면 표시 뒤(다음 `총` 앞까지)를 · 아니면 앞 금액이 먼저다 — `100만원(1인 1회 연간 최대 300만원)` 이 연간 합계로 부풀면 안 된다(리뷰) */
+      var before = segs[j].slice(0, pm.index);
+      var after = segs[j].slice(pm.index).split(/[(（]?\s*총/)[0];
+      var v = (/총/.test(before) || TOTAL_RE.test(before)) ? (wonIn(after) || wonIn(segs[j]))
+        : (wonIn(before) || wonIn(after) || wonIn(segs[j]));
       if (v) return v;
     }
   }
@@ -381,10 +387,11 @@ function amountFrom(lines) {
     /* 소수점도 범위다 — `2.5백만원 ~ 3백만원` (2026-09-15 코드 리뷰) */
     /* `100~150만원` 처럼 앞 숫자에 단위가 없는 꼴도 범위다 — 뒤 단위를 앞에도 붙여 읽는다 (2026-11-15) */
     var rangeM = readBody.match(/([\d,]+(?:\.\d+)?\s*[백천]?\s*만?\s*원)\s*[~〜∼\-–—]\s*([\d,]+(?:\.\d+)?\s*[백천]?\s*만?\s*원)/);
-    var bareM = rangeM ? null : readBody.match(/(^|[^\d,.])([\d,]+(?:\.\d+)?)\s*[~〜∼]\s*([\d,]+(?:\.\d+)?)\s*([백천]?\s*만\s*원)/);
+    /* `50만~200만 원` 처럼 앞에 '만'까지만 적고 '원'을 뺀 꼴도 같다 — 못 읽으면 뒤 금액 하나로 굳는다(고대 희망장학금 · 2026-12-11) */
+    var bareM = rangeM ? null : readBody.replace(/만\s*[\-–—]\s*(?=\d)/g, '만~').match(/(^|[^\d,.])([\d,]+(?:\.\d+)?(?:\s*[백천]?\s*만)?)\s*[~〜∼]\s*(?:최대\s*)?([\d,]+(?:\.\d+)?)\s*([백천]?\s*만\s*원)/);
     var lo = 0, hi = 0;
     if (rangeM) { lo = wonIn(rangeM[1]); hi = wonIn(rangeM[2]); }
-    else if (bareM) { lo = wonIn(bareM[2] + bareM[4]); hi = wonIn(bareM[3] + bareM[4]); }
+    else if (bareM) { lo = wonIn(/만/.test(bareM[2]) ? bareM[2] + '원' : bareM[2] + bareM[4]); hi = wonIn(bareM[3] + bareM[4]); }
     if (lo && hi && hi > lo) {
       return { kind: 'range', value: hi, ratio: 0, min: lo, max: hi, raw: body.slice(0, 200) };
     }

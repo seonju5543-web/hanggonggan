@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-19",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -15,6 +15,12 @@
     "srcBytes": 228633,
     "none": true,
     "at": "2026-10-23"
+   },
+   {
+    "src": "2027년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 227876,
+    "none": true,
+    "at": "2026-12-19"
    }
   ],
   "kosaf-2700696010": [
@@ -23,48 +29,6 @@
     "srcBytes": 191928,
     "none": true,
     "at": "2026-10-23"
-   }
-  ],
-  "auto-scho332282297artclviewdo": [
-   {
-    "src": "elig-v2i6rl-1.pdf",
-    "srcBytes": 147403,
-    "none": true,
-    "at": "2026-10-27"
-   }
-  ],
-  "kosaf-2000204008": [
-   {
-    "file": "kosaf-2000204008/1-다자녀가정_특별지원_대학등록금_지원신청서_p1-3.pdf",
-    "name": "공고문 안 신청서 서식 (1, 3쪽)",
-    "pages": 2,
-    "bytes": 150715,
-    "src": "다자녀가정 특별지원（대학등록금） 지원신청서.hwp",
-    "srcBytes": 66560,
-    "srcPages": "1, 3",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-10-28"
-   }
-  ],
-  "kosaf-2701295001": [
-   {
-    "src": "2027년도 명도회 장학금 및 학술연구비 지원 대상자 공모’ 안내문.hwp",
-    "srcBytes": 59904,
-    "none": true,
-    "at": "2026-10-28"
-   }
-  ],
-  "kosaf-2700724005": [
-   {
-    "file": "kosaf-2700724005/1-2026년도내대학해외교환장학생모집_선발공고0416_p5-10.pdf",
-    "name": "공고문 안 신청서 서식 (5~6, 8, 10쪽)",
-    "pages": 4,
-    "bytes": 638593,
-    "src": "2026년도내대학해외교환장학생모집·선발공고0416.hwp",
-    "srcBytes": 118272,
-    "srcPages": "5~6, 8, 10",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-10-28"
    }
   ],
   "kosaf-2000319002": [
@@ -93,86 +57,12 @@
     "at": "2026-10-28"
    }
   ],
-  "kosaf-0723001": [
-   {
-    "src": "2027 장학금 및 연구지원금 지원 대상자 선발 공고.pdf",
-    "srcBytes": 180337,
-    "none": true,
-    "at": "2026-11-07"
-   }
-  ],
-  "kosaf-0723002": [
-   {
-    "src": "2027 장학금 및 연구지원금 지원 대상자 선발 공고.pdf",
-    "srcBytes": 180337,
-    "none": true,
-    "at": "2026-11-07"
-   }
-  ],
   "kosaf-0758001": [
    {
     "src": "박신양 FUN 장학회 제19기 선발 공문-2027.pdf",
     "srcBytes": 152754,
     "none": true,
     "at": "2026-11-07"
-   }
-  ],
-  "auto-bbssc58944606artclviewdo": [
-   {
-    "src": "elig-16jgbc-1.hwp",
-    "srcBytes": 16384,
-    "none": true,
-    "at": "2026-11-11"
-   },
-   {
-    "src": "elig-16jgbc-2.pdf",
-    "srcBytes": 2764328,
-    "none": true,
-    "at": "2026-11-11"
-   }
-  ],
-  "auto-oardid323545menuno200318": [
-   {
-    "src": "elig-19mmu8-1.hwp",
-    "srcBytes": 16384,
-    "none": true,
-    "at": "2026-11-12"
-   },
-   {
-    "src": "elig-19mmu8-2.pdf",
-    "srcBytes": 2764328,
-    "none": true,
-    "at": "2026-11-12"
-   }
-  ],
-  "auto-hkrwdsfpnos1073sfpnos888-0hnkqu3": [
-   {
-    "src": "elig-x7aw5h-1.hwp",
-    "srcBytes": 16384,
-    "none": true,
-    "at": "2026-11-12"
-   },
-   {
-    "src": "elig-x7aw5h-2.pdf",
-    "srcBytes": 2764328,
-    "none": true,
-    "at": "2026-11-12"
-   }
-  ],
-  "kosaf-2700003009": [
-   {
-    "src": "문우림 제6기 장학생 선발 모집요강.pdf",
-    "srcBytes": 2764328,
-    "none": true,
-    "at": "2026-11-14"
-   }
-  ],
-  "kosaf-2700004003": [
-   {
-    "src": "2-1. 2027년 국내대학 장학생 선발계획.pdf",
-    "srcBytes": 458360,
-    "none": true,
-    "at": "2026-11-14"
    }
   ],
   "kosaf-2704373001": [
@@ -191,53 +81,10 @@
     "at": "2026-11-14"
    }
   ],
-  "auto-0005009002000000seq31571": [
-   {
-    "src": "elig-gr6loy-1.pdf",
-    "srcBytes": 839486,
-    "none": true,
-    "at": "2026-11-18"
-   },
-   {
-    "src": "elig-gr6loy-2.pdf",
-    "srcBytes": 3506494,
-    "none": true,
-    "at": "2026-11-18"
-   }
-  ],
-  "auto-sknou51815772artclviewdo": [
-   {
-    "src": "elig-1vruxo-1.hwp",
-    "srcBytes": 172544,
-    "none": true,
-    "at": "2026-11-18"
-   }
-  ],
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
     "src": "elig-qvghpz-1.hwp",
     "srcBytes": 52224,
-    "none": true,
-    "at": "2026-11-18"
-   }
-  ],
-  "kosaf-2000449006": [
-   {
-    "file": "kosaf-2000449006/1-2026년_2학기_장성군_대학생_등록금_지원사업_공고_p6-8.pdf",
-    "name": "공고문 안 신청서 서식 (6~8쪽)",
-    "pages": 3,
-    "bytes": 307892,
-    "src": "2026년_2학기_장성군_대학생_등록금_지원사업_공고.pdf",
-    "srcBytes": 271425,
-    "srcPages": "6~8",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-11-18"
-   }
-  ],
-  "kosaf-2700636002": [
-   {
-    "src": "2026년 동지장학생 선발공고.hwp",
-    "srcBytes": 66048,
     "none": true,
     "at": "2026-11-18"
    }
@@ -262,73 +109,6 @@
     "srcBytes": 910295,
     "none": true,
     "at": "2026-11-21"
-   }
-  ],
-  "auto-tegory1moddocumentuid432": [
-   {
-    "src": "elig-1irzyx-1.hwp",
-    "srcBytes": 72704,
-    "none": true,
-    "at": "2026-11-24",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-tegory1moddocumentuid431": [
-   {
-    "src": "elig-v2aw2p-1.hwp",
-    "srcBytes": 75264,
-    "none": true,
-    "at": "2026-11-24",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-v2aw2p-2.hwp",
-    "srcBytes": 70656,
-    "none": true,
-    "at": "2026-11-24",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-oardid323654menuno200318": [
-   {
-    "src": "form-13cgcf-2.hwp",
-    "srcBytes": 96768,
-    "none": true,
-    "at": "2026-11-26",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-13cgcf-1.pdf",
-    "srcBytes": 147118,
-    "none": true,
-    "at": "2026-11-25",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "kosaf-2000425003": [
-   {
-    "file": "kosaf-2000425003/1-2026년_학교장_추천_장학금_장학생_선발_공고문_p4-8.pdf",
-    "name": "공고문 안 신청서 서식 (4~8쪽)",
-    "pages": 5,
-    "bytes": 924683,
-    "src": "2026년 학교장 추천 장학금 장학생 선발 공고문.pdf",
-    "srcBytes": 339270,
-    "srcPages": "4~8",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-11-25"
-   }
-  ],
-  "kosaf-2704173001": [
-   {
-    "src": "2027학년도-강남장학회-모집-공고19기.pdf",
-    "srcBytes": 153334,
-    "none": true,
-    "at": "2026-11-25"
    }
   ],
   "kosaf-2700542002": [
@@ -365,66 +145,6 @@
     "ai": "content|"
    }
   ],
-  "auto-enoticedoarticleno770709": [
-   {
-    "src": "form-tqldc7-3.docx",
-    "srcBytes": 69973,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-tqldc7-1.pdf",
-    "srcBytes": 470160,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-tqldc7-2.pdf",
-    "srcBytes": 444000,
-    "none": true,
-    "at": "2026-11-27"
-   }
-  ],
-  "auto-15nttno171908searchctgry": [
-   {
-    "src": "elig-eiuss5-1.pdf",
-    "srcBytes": 213631,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-archgbn0searchordersort0-0ty595g": [
-   {
-    "src": "elig-13jwrp-1.hwp",
-    "srcBytes": 212992,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 이 공고의 문서가 아님",
-    "ai": "other|"
-   },
-   {
-    "src": "elig-13jwrp-2.hwpx",
-    "srcBytes": 93793,
-    "none": true,
-    "at": "2026-11-27",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "act-03xr7pr": [
-   {
-    "src": "form-1ffxv8-4.pdf",
-    "srcBytes": 1761188,
-    "none": true,
-    "at": "2026-11-27"
-   }
-  ],
   "auto-15nttno171952searchctgry": [
    {
     "src": "elig-264c1l-1.hwp",
@@ -433,37 +153,6 @@
     "at": "2026-11-28",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "auto-enoticedoarticleno770739": [
-   {
-    "src": "elig-1tw91l-1.hwp",
-    "srcBytes": 57856,
-    "none": true,
-    "at": "2026-11-28",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "act-08sceq5": [
-   {
-    "src": "form-1rg5ka-2.pdf",
-    "srcBytes": 80687,
-    "none": true,
-    "at": "2026-11-28"
-   }
-  ],
-  "kosaf-2704215001": [
-   {
-    "file": "kosaf-2704215001/1-장학생선발계획_공고문2026_p3-5.pdf",
-    "name": "공고문 안 신청서 서식 (3~5쪽)",
-    "pages": 3,
-    "bytes": 346416,
-    "src": "장학생선발계획 공고문2026.hwp",
-    "srcBytes": 170496,
-    "srcPages": "3~5",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-11-28"
    }
   ],
   "kosaf-2703434001": [
@@ -506,58 +195,6 @@
     "at": "2026-12-01",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "auto-oardid323695menuno200318": [
-   {
-    "src": "elig-142su5-1.pdf",
-    "srcBytes": 185212,
-    "none": true,
-    "at": "2026-12-03",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-krbbskr846310artclviewdo": [
-   {
-    "src": "elig-srwuk8-1.pdf",
-    "srcBytes": 243544,
-    "none": true,
-    "at": "2026-12-03",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "act-1r5afva": [
-   {
-    "src": "form-1vkuef-1.pdf",
-    "srcBytes": 2768681,
-    "none": true,
-    "at": "2026-12-03",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "act-0vvaio4": [
-   {
-    "file": "act-0vvaio4/1-form-5dam3p-1_p4-7.pdf",
-    "name": "공고문 안 신청서 서식 (4~7쪽)",
-    "pages": 4,
-    "bytes": 538734,
-    "src": "form-5dam3p-1.hwp",
-    "srcBytes": 54784,
-    "srcPages": "4~7",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-03",
-    "ai": "mixed|[별첨1]개인정보및저작권동의서"
-   }
-  ],
-  "kosaf-2704391001": [
-   {
-    "src": "「TGL 장학금」 선발 안내 공문.pdf",
-    "srcBytes": 183149,
-    "none": true,
-    "at": "2026-12-03"
    }
   ],
   "kosaf-2000477008": [
@@ -663,34 +300,6 @@
     "ai": "content|"
    }
   ],
-  "auto-ent2431275715artclviewdo": [
-   {
-    "src": "elig-189b5v-2.docx",
-    "srcBytes": 19825,
-    "none": true,
-    "at": "2026-12-05",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-189b5v-1.pdf",
-    "srcBytes": 1236249,
-    "none": true,
-    "at": "2026-12-05",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-kuk2351213877artclviewdo": [
-   {
-    "src": "elig-1rtunq-1.docx",
-    "srcBytes": 19825,
-    "none": true,
-    "at": "2026-12-05",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "act-0wxlizv": [
    {
     "src": "form-1b6abs-1.pdf",
@@ -699,77 +308,6 @@
     "at": "2026-12-05",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "kosaf-2701279001": [
-   {
-    "src": "2026년 대사습기능후원회 장학생선발 공고문.hwp",
-    "srcBytes": 77824,
-    "none": true,
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-0890001": [
-   {
-    "file": "kosaf-0890001/1-2026년_재_백곡장학회_장학생_선발_공고_p6-9.pdf",
-    "name": "공고문 안 신청서 서식 (6~9쪽)",
-    "pages": 4,
-    "bytes": 521243,
-    "src": "2026년 (재)백곡장학회 장학생 선발 공고.hwpx",
-    "srcBytes": 82152,
-    "srcPages": "6~9",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-2701314001": [
-   {
-    "src": "선발 공고문 없음.hwp",
-    "srcBytes": 9216,
-    "none": true,
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-2704141001": [
-   {
-    "src": "2027년 1학기 박서보장학재단 장학생 선발 안내.pdf",
-    "srcBytes": 3234804,
-    "none": true,
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-2700029005": [
-   {
-    "file": "kosaf-2700029005/1-공고문_p4-4.pdf",
-    "name": "공고문 안 신청서 서식 (4쪽)",
-    "pages": 1,
-    "bytes": 106916,
-    "src": "공고문.hwp",
-    "srcBytes": 55808,
-    "srcPages": "4",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-2700029006": [
-   {
-    "file": "kosaf-2700029006/1-공고문_1__p3-4.pdf",
-    "name": "공고문 안 신청서 서식 (3~4쪽)",
-    "pages": 2,
-    "bytes": 177364,
-    "src": "공고문 (1).hwp",
-    "srcBytes": 54272,
-    "srcPages": "3~4",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-05"
-   }
-  ],
-  "kosaf-2704000001": [
-   {
-    "src": "목양장학생모집공고_2027.pdf",
-    "srcBytes": 66545,
-    "none": true,
-    "at": "2026-12-05"
    }
   ],
   "kosaf-2703908001": [
@@ -929,37 +467,13 @@
     "at": "2026-12-05"
    }
   ],
-  "auto-amepagescholarshipnotice-0uludy9": [
-   {
-    "src": "elig-128k09-1.docx",
-    "srcBytes": 19825,
-    "none": true,
-    "at": "2026-12-06",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-2700viewdocurrentpageno1": [
-   {
-    "src": "elig-1w5cxd-1.docx",
-    "srcBytes": 19825,
-    "none": true,
-    "at": "2026-12-06",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "act-0vb1r3t": [
    {
-    "file": "act-0vb1r3t/1-form-1jsjn6-3_p5-7.pdf",
-    "name": "공고문 안 신청서 서식 (5, 7쪽)",
-    "pages": 2,
-    "bytes": 257596,
     "src": "form-1jsjn6-3.hwp",
     "srcBytes": 139776,
-    "srcPages": "5, 7",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-06",
+    "none": true,
+    "at": "2026-12-08",
+    "verdict": "wrong",
     "ai": "mixed|[서식1-1]"
    },
    {
@@ -985,17 +499,423 @@
     "ai": "content|"
    }
   ],
-  "kosaf-2000189006": [
+  "act-1w2jfae": [
    {
-    "file": "kosaf-2000189006/1-2026년_다자녀가정_특별지원_대학등록금_사업_공고_2차__p7-7.pdf",
-    "name": "공고문 안 신청서 서식 (7쪽)",
-    "pages": 1,
-    "bytes": 155675,
-    "src": "2026년 다자녀가정 특별지원(대학등록금) 사업 공고(2차).hwpx",
-    "srcBytes": 106353,
-    "srcPages": "7",
+    "src": "form-1ofga9-1.hwp",
+    "srcBytes": 150016,
+    "none": true,
+    "at": "2026-12-08",
+    "verdict": "wrong",
+    "ai": "mixed|[서식1]교육봉사활동지원서"
+   }
+  ],
+  "act-1gdmswv": [
+   {
+    "file": "act-1gdmswv/1-form-2qrjw6-1_p4-5.pdf",
+    "name": "공고문 안 신청서 서식 (4~5쪽)",
+    "pages": 2,
+    "bytes": 250966,
+    "src": "form-2qrjw6-1.hwpx",
+    "srcBytes": 93654,
+    "srcPages": "4~5",
     "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-07"
+    "at": "2026-12-08",
+    "ai": "mixed|붙임1"
+   }
+  ],
+  "act-0qay41v": [
+   {
+    "src": "form-1lujh0-1.hwpx",
+    "srcBytes": 1409920,
+    "none": true,
+    "at": "2026-12-09",
+    "why": "쪽 수 64",
+    "ai": "mixed|봉사활동계획서(학생용)"
+   }
+  ],
+  "auto-524bnum5233cate0qidx5233": [
+   {
+    "src": "elig-fryif3-1.hwp",
+    "srcBytes": 71168,
+    "none": true,
+    "at": "2026-12-09",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "file": "auto-524bnum5233cate0qidx5233/2-elig-fryif3-2_p4-6.pdf",
+    "name": "공고문 안 신청서 서식 (4~6쪽)",
+    "pages": 3,
+    "bytes": 377269,
+    "src": "elig-fryif3-2.hwp",
+    "srcBytes": 55808,
+    "srcPages": "4~6",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-09",
+    "ai": "mixed|[별지제1호서식]"
+   }
+  ],
+  "kosaf-0609001": [
+   {
+    "src": "공고문 없음.hwp",
+    "srcBytes": 13312,
+    "none": true,
+    "at": "2026-12-09"
+   }
+  ],
+  "kosaf-0694001": [
+   {
+    "src": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+    "srcBytes": 2139025,
+    "none": true,
+    "at": "2026-12-09"
+   }
+  ],
+  "kosaf-2703680001": [
+   {
+    "file": "kosaf-2703680001/1-2027학년도_소망장학생_모집요강_p2-2.pdf",
+    "name": "공고문 안 신청서 서식 (2쪽)",
+    "pages": 1,
+    "bytes": 124039,
+    "src": "2027학년도 소망장학생 모집요강.hwp",
+    "srcBytes": 59392,
+    "srcPages": "2",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-09"
+   }
+  ],
+  "auto-amepagescholarshipnotice-15p6nvq": [
+   {
+    "file": "auto-amepagescholarshipnotice-15p6nvq/1-elig-vggbx0-1_p2-6.pdf",
+    "name": "공고문 안 신청서 서식 (2~6쪽)",
+    "pages": 5,
+    "bytes": 667608,
+    "src": "elig-vggbx0-1.hwp",
+    "srcBytes": 59392,
+    "srcPages": "2~6",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-10",
+    "ai": "mixed|소망장학생지원서"
+   }
+  ],
+  "act-1nuxav1": [
+   {
+    "file": "act-1nuxav1/1-form-1sh4xm-2_p4-5.pdf",
+    "name": "공고문 안 신청서 서식 (4~5쪽)",
+    "pages": 2,
+    "bytes": 250958,
+    "src": "form-1sh4xm-2.hwpx",
+    "srcBytes": 93457,
+    "srcPages": "4~5",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-10",
+    "ai": "mixed|붙임1"
+   }
+  ],
+  "auto-enoticedoarticleno771094": [
+   {
+    "src": "elig-1snnhv-1.hwp",
+    "srcBytes": 229888,
+    "none": true,
+    "at": "2026-12-11",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-16plb5v": [
+   {
+    "src": "form-a60y3f-2.hwpx",
+    "srcBytes": 689974,
+    "none": true,
+    "at": "2026-12-11",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "form-a60y3f-1.pdf",
+    "srcBytes": 189590,
+    "none": true,
+    "at": "2026-12-11",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "kosaf-2700873015": [
+   {
+    "src": "아클18기모집공고문.pdf",
+    "srcBytes": 229636,
+    "none": true,
+    "at": "2026-12-12"
+   }
+  ],
+  "kosaf-2700068003": [
+   {
+    "src": "공고문 없음.hwp",
+    "srcBytes": 13312,
+    "none": true,
+    "at": "2026-12-12"
+   }
+  ],
+  "auto-leno278833srcategoryid22": [
+   {
+    "src": "elig-4sqlq2-1.pdf",
+    "srcBytes": 39105,
+    "none": true,
+    "at": "2026-12-15",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-0dpwe9k": [
+   {
+    "src": "form-1a7cqt-1.pdf",
+    "srcBytes": 4818597,
+    "none": true,
+    "at": "2026-12-15"
+   }
+  ],
+  "auto-amepagescholarshipnotice-12uv24o": [
+   {
+    "src": "form-1h43ru-1.hwp",
+    "srcBytes": 1187840,
+    "none": true,
+    "at": "2026-12-17",
+    "verdict": "wrong",
+    "ai": "mixed|[별지1]"
+   }
+  ],
+  "auto-dmodeviewduid53867tpage1": [
+   {
+    "src": "form-l0epoc-1.docx",
+    "srcBytes": 69973,
+    "none": true,
+    "at": "2026-12-17",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-l0epoc-1.pdf",
+    "srcBytes": 470277,
+    "none": true,
+    "at": "2026-12-16",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-l0epoc-2.pdf",
+    "srcBytes": 444054,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "act-1ouowj6": [
+   {
+    "file": "act-1ouowj6/1-form-b64z84-1_p6-7.pdf",
+    "name": "공고문 안 신청서 서식 (6~7쪽)",
+    "pages": 2,
+    "bytes": 472554,
+    "src": "form-b64z84-1.hwpx",
+    "srcBytes": 175484,
+    "srcPages": "6~7",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-16",
+    "ai": "mixed|붙임1-2"
+   }
+  ],
+  "kosaf-2704398001": [
+   {
+    "src": "01.2027_빛의소리_영아티스트_오디션_장학생_모집_공고문[5].pdf",
+    "srcBytes": 233447,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "kosaf-2700801001": [
+   {
+    "src": "공고문 없음.hwp",
+    "srcBytes": 13312,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "kosaf-2700001004": [
+   {
+    "src": "[붙임]2027년 대학희망장학공모요강.pdf",
+    "srcBytes": 1312308,
+    "none": true,
+    "at": "2026-12-16"
+   }
+  ],
+  "auto-amepagescholarshipnotice-1a4dsjg": [
+   {
+    "src": "elig-cztlvb-1.pdf",
+    "srcBytes": 172884,
+    "none": true,
+    "at": "2026-12-17",
+    "ai": "mixed|장학금신청서"
+   }
+  ],
+  "auto-amepagescholarshipnotice-1rhtwwb": [
+   {
+    "src": "elig-1yhfxu-1.pdf",
+    "srcBytes": 230401,
+    "none": true,
+    "at": "2026-12-17",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-skor478128231artclviewdo": [
+   {
+    "src": "elig-128ul8-1.pdf",
+    "srcBytes": 88962,
+    "none": true,
+    "at": "2026-12-17",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-zc3cnavcodeknu1619416593-1visplo": [
+   {
+    "src": "form-ei37ap-1.pdf",
+    "srcBytes": 4853995,
+    "none": true,
+    "at": "2026-12-18"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0doipuk": [
+   {
+    "src": "elig-1hfjaj-1.pdf",
+    "srcBytes": 248158,
+    "none": true,
+    "at": "2026-12-19",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-0wucgq1": [
+   {
+    "src": "form-wie81s-1.pdf",
+    "srcBytes": 4853995,
+    "none": true,
+    "at": "2026-12-19"
+   },
+   {
+    "src": "form-wie81s-4.pdf",
+    "srcBytes": 319034,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "auto-jong659275466artclviewdo": [
+   {
+    "file": "auto-jong659275466artclviewdo/1-elig-1jcc5m-1_p7-11.pdf",
+    "name": "공고문 안 신청서 서식 (7, 9~11쪽)",
+    "pages": 4,
+    "bytes": 739100,
+    "src": "elig-1jcc5m-1.hwp",
+    "srcBytes": 90480,
+    "srcPages": "7, 9~11",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-0582002": [
+   {
+    "file": "kosaf-0582002/1-붙임1-특화형-매입임대주택청년-입주자-모집공고_백암복지재단_p13-14.pdf",
+    "name": "공고문 안 신청서 서식 (13~14쪽)",
+    "pages": 2,
+    "bytes": 378423,
+    "src": "붙임1-특화형-매입임대주택청년-입주자-모집공고_백암복지재단.pdf",
+    "srcBytes": 471288,
+    "srcPages": "13~14",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2700008001": [
+   {
+    "src": "공고문 없음.hwp",
+    "srcBytes": 13312,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2703668001": [
+   {
+    "src": "※_선발_공고문_없음.hwp",
+    "srcBytes": 9216,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2700071006": [
+   {
+    "src": "2027년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 227876,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2700348001": [
+   {
+    "src": "2027년도 선암장학재단 장학생 선발 요강(대학생).pdf",
+    "srcBytes": 132917,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2700011002": [
+   {
+    "file": "kosaf-2700011002/1-1_첨부_2027년도_대상문화재단_장학생_선발요강_대학원__p4-4.pdf",
+    "name": "공고문 안 신청서 서식 (4쪽)",
+    "pages": 1,
+    "bytes": 98098,
+    "src": "1(첨부)2027년도 대상문화재단 장학생 선발요강(대학원).pdf",
+    "srcBytes": 164476,
+    "srcPages": "4",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2701105001": [
+   {
+    "src": "공고문(제18기 화정장학회 장학생 선발계획).pdf",
+    "srcBytes": 56278,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2703883001": [
+   {
+    "src": "2026년도 문암장학문화재단 장학생 선발 계획.pdf",
+    "srcBytes": 68976,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2700071008": [
+   {
+    "src": "2027년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 227876,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2700071009": [
+   {
+    "src": "2027년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 227876,
+    "none": true,
+    "at": "2026-12-19"
+   }
+  ],
+  "kosaf-2700071010": [
+   {
+    "src": "2027년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 227876,
+    "none": true,
+    "at": "2026-12-19"
    }
   ]
  }

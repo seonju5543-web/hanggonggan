@@ -36,6 +36,12 @@ const SUBMIT_VERB = /(제출|접수|송부|발송|보내)/;
    「ㅇ 신청방법 : 이메일(kcna@kcna.or.kr) 및 우편(등기)」 — 동사가 없어 마감 이틀 전 메일 접수 공고 셋의 '접수 메일 열기'가 안 떴다).
    값이 **메일로 시작할 때만**(`신청방법 : 이메일(…)`) — 이름표 없는 `- 이메일 : …` 줄(문의 블록에 많다)은 여전히 받지 않는다 */
 const METHOD_IS_MAIL = /(?:신청|접수|제출|지원|응모)\s?방법\s*[:：]\s*(?:이\s?메일|e-?mail|메일|전자\s?우편)/i;
+/* 값이 「지원자 본인이 이메일로 신청( 주소 )」 이면 앞에 말이 있어도 내는 행위다 (2026-12-16 화면 점검 · 봉앤설 엘리멘탈 트랙 · 서강대·동국대) —
+   못 읽어서 메일 버튼이 없고, 재단에 직접 내는 전국 사업이 게시한 학교에만 보였다(범위 승격이 이 주소를 근거로 쓴다). 앞말은 **신청하는 학생**일 때만(「홈페이지 신청, 해외 체류자는 이메일로 신청(…)」·「학교에서 재단 이메일로 신청(…)」은 아니다 · 리뷰 12-16) · 바로 뒤가 주소일 때만 */
+const METHOD_BY_MAIL = /(?:신청|접수|지원|응모)\s?방법\s*[:：]\s*(?:지원자|신청자|학생)?\s*(?:본인|개인|개별)?\s*(?:이|가|은|는)?\s*(?:이\s?메일|e-?mail|메일|전자\s?우편)\s*로\s*(?:신청|지원)\s*[(（:：]\s*[A-Za-z0-9._%+-]+@/i;
+
+/* 메일로는 안 받는다고 말하는 줄(「방문 접수, 이메일로 신청 불가 (…)」) — '접수' 낱말만 보고 받던 빈틈 (2026-12-16) · 「이메일 제출 불가 시 우편」 같은 조건부와 신청방법이 메일인 줄(「이메일 접수(…) ※ 마감 후 이메일 접수 불가」)은 아니다 */
+const MAIL_REFUSED = /(?:이\s?메일|e-?mail|메일|전자\s?우편)\s*(?:로는?|을\s*통한)?\s*(?:신청|접수|제출|지원)\s*(?:은|는)?\s*불가(?!\s*(?:시(?![가-힣])|(?:한|할|능한|능할)\s*경우))/i;
 
 /* 문의·담당자 줄 — 같은 주소가 접수처이기도 하면 아래 '제출' 줄에서 따로 잡힌다.
    ⚠️ 넓히지 말 것: `안내`·`신청` 을 넣으면 `신청서를 … 제출` 이 통째로 걸린다. */
@@ -87,6 +93,8 @@ const METHOD_LABEL = /(?:신청|접수|지원|응모)\s?방법\s*[:：]\s*(.+)$/
 const OTHER_CHANNEL = /(시스템|포털|포탈|홈페이지|사이트|방문|우편|등기|온라인)/;
 const MAIL_WORD = /(이\s?메일|e-?mail|메일|전자\s?우편|@)/i;
 const AFTER_SELECTION = /((선발|선정|합격)\s?(자|결과)\s?(안내|발표|통보|공지|확인)|(선발|선정|합격)\s?(완료\s?)?(후|이후)(?![가-힣])|(선발|선정|합격)(된|되신)\s?(학생|자|분|경우))/;
+/* 장학팀이 **요청할 때만** 내는 추가 서류 — 「* 추가 서류 제출처: 메일(janghak@…)」 (2026-12-05 화면 점검 · 서울과기대 공로장학금: 신청은 통합정보시스템). 메일 줄 자신에서만 센다(제출서류 목록의 「추가 서류(해당자)」 가 뒤의 진짜 접수 메일을 지우지 않게 · 리뷰 12-05) · 신청방법이 메일 아닌 길일 때만 */
+const ON_REQUEST = /추가\s?(서류|자료)/;
 const methodValue = (line) => (String(line || '').replace(/\s+/g, ' ').trim().match(METHOD_LABEL) || [])[1];
 /** i 번째 메일 줄에서 가장 가까운 **앞** 신청방법 줄 — { at, other } (없으면 null).
  *  other = 그 값이 메일이 아닌 길(시스템·포털·방문·우편…)이고 메일 낱말이 없다.
@@ -110,11 +118,12 @@ export function judgeLine(line, before = '') {
   if (!m) return null;
   if (INQUIRY.test(text)) return { ok: false, why: '문의처', addr: m[0], line: text };
   if (OTHER_SENDER.test(text)) return { ok: false, why: '제3자 제출', addr: m[0], line: text };
+  if (MAIL_REFUSED.test(text) && !METHOD_IS_MAIL.test(text)) return { ok: false, why: '메일 접수 불가', addr: m[0], line: text };
   if (FALLBACK_ONLY.test(text)) return { ok: false, why: '예외 경로(오류·불가피 시)', addr: m[0], line: text };
   if ((ELSEWHERE_DONE.test(text) || ELSEWHERE_DONE.test(String(before || ''))) && DOCS_BY_MAIL.test(text)) {
     return { ok: false, why: '신청은 다른 경로 — 메일은 서류만', addr: m[0], line: text };
   }
-  if (!SUBMIT_VERB.test(text) && !METHOD_IS_MAIL.test(text)) return { ok: false, why: '내는 행위가 없음', addr: m[0], line: text };
+  if (!SUBMIT_VERB.test(text) && !METHOD_IS_MAIL.test(text) && !METHOD_BY_MAIL.test(text)) return { ok: false, why: '내는 행위가 없음', addr: m[0], line: text };
   return { ok: true, explicit: EXPLICIT.test(text), addr: m[0], line: text };
 }
 
@@ -127,11 +136,22 @@ export function findApplyEmail(text) {
   const lines = String(text || '').split('\n');
   let best = null;
   for (let i = 0; i < lines.length; i += 1) {
-    const v = judgeLine(lines[i], lines.slice(Math.max(0, i - 2), i).join(' '));
+    let v = judgeLine(lines[i], lines.slice(Math.max(0, i - 2), i).join(' '));
+    /* 🔴 주소만 따로 적은 줄 — 「5. 신청방법: … 학생지원팀 이메일로 제출」 ↵ 「메일 및 파일제목: …」 ↵ 「이메일: sgs8730@…」 (2026-12-03 화면 점검 · 서강대 서울카리타스장학회).
+       줄 하나로는 동사가 없어 버렸고, 그래서 첨부(재단 안내문)의 재단 주소가 들어가 학생이 학교 대신 재단 메일함으로 냈다.
+       가장 가까운 앞 신청방법 줄이 **메일로 낸다**고 말하고, 그 사이가 글 있는 줄 둘 이하이며 새 번호 절·문의 줄이 끼지 않았을 때만 받는다 */
+    if (v && !v.ok && v.why === '내는 행위가 없음' && /^\s*[-·•▪ㅇ○*]?\s*(?:이\s?메일|e-?mail|메일|전자\s?우편)\s*(?:주소)?\s*[:：]/i.test(lines[i])) {
+      const m = nearestMethodAt(lines, i);
+      const gap = m ? lines.slice(m.at + 1, i).filter((l) => l.trim()) : null;
+      if (m && !m.other && MAIL_WORD.test(methodValue(lines[m.at])) && SUBMIT_VERB.test(methodValue(lines[m.at]))
+          && gap.length <= 2 && !gap.some((l) => /^\s*\d{1,2}\s*[.)]/.test(l) || INQUIRY.test(l))) {
+        v = { ...v, ok: true, explicit: true, line: `${lines[m.at].replace(/\s+/g, ' ').trim()} … ${v.line}` };   // 근거 문장은 신청방법 줄까지 — 주소 줄만으로는 문의 줄과 못 가른다
+      }
+    }
     if (!v || !v.ok) continue;
     /* 이 메일 줄의 절에서 신청은 다른 길 + 메일 줄은 선발 뒤 단계(위 METHOD_LABEL 머리말) — 접수처가 아니다 */
     const method = nearestMethodAt(lines, i);
-    if (method && method.other && lines.slice(method.at + 1, i + 1).some((l) => AFTER_SELECTION.test(l))) continue;
+    if (method && method.other && (lines.slice(method.at + 1, i + 1).some((l) => AFTER_SELECTION.test(l)) || ON_REQUEST.test(lines[i]))) continue;
     /* 이름표가 있는 줄이 이긴다. 같은 급이면 **먼저 나온 줄**을 쓴다 —
        공고는 접수 방법을 앞에 적고 뒤에 부연을 단다. */
     if (!best || (v.explicit && !best.explicit)) best = v;

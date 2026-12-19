@@ -7,7 +7,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://haeseok.or.kr/",
@@ -21,7 +21,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://gachon.or.kr/",
@@ -51,12 +51,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://www.yangcheon.go.kr/site/yangcheon/main.do",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-09",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+    "best": null
    }
   },
   {
@@ -65,7 +62,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.mpva.go.kr/",
@@ -111,7 +108,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.mincho.or.kr/",
@@ -125,7 +122,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "홈페이지 못 엶 (TimeoutError: 23)",
     "best": null
    }
@@ -136,7 +133,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.pc.go.kr/",
@@ -166,7 +163,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-09",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.kwangsankim.co.kr/",
@@ -196,7 +193,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://injae.gwd.go.kr/",
@@ -210,7 +207,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TypeError: UND_ERR_SOCKET)",
     "best": null
    }
@@ -221,12 +218,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://www.ewp.co.kr/kor/main/",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-10",
+    "why": "홈페이지 못 엶 (TypeError: ECONNRESET)",
+    "best": null
    }
   },
   {
@@ -235,7 +229,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.chungju.go.kr/",
@@ -265,7 +259,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -292,7 +286,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
@@ -303,7 +297,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://dalseoij.org/",
@@ -317,9 +311,12 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "홈페이지 못 엶 (TypeError: ECONNRESET)",
-    "best": null
+    "checkedAt": "2026-12-10",
+    "why": "최고 0건 ((홈))",
+    "best": {
+     "url": "https://hmg-scholar.recruiter.co.kr/career/home",
+     "signals": 0
+    }
    }
   },
   {
@@ -344,8 +341,8 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "홈페이지 못 엶 (TypeError: EAI_AGAIN)",
+    "checkedAt": "2026-12-10",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
   },
@@ -355,7 +352,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (TimeoutError: 23)",
     "best": null
    }
@@ -366,7 +363,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.yanggu.go.kr/",
@@ -380,7 +377,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "홈페이지 못 엶 (HTTP 416)",
     "best": null
    }
@@ -391,9 +388,12 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-    "best": null
+    "checkedAt": "2026-12-10",
+    "why": "최고 0건 ((홈))",
+    "best": {
+     "url": "https://www.wando.go.kr/",
+     "signals": 0
+    }
    }
   },
   {
@@ -402,7 +402,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.dooeul.or.kr/home/main/index.do",
@@ -416,7 +416,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-10",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.sri.re.kr/nuri/",
@@ -430,7 +430,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (TypeError: UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
     "best": null
    }
@@ -441,7 +441,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (HTTP 404)",
     "best": null
    }
@@ -468,7 +468,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -479,7 +479,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.namgu.gwangju.kr/",
@@ -493,12 +493,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://www.gyeongnam.go.kr/",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-11",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+    "best": null
    }
   },
   {
@@ -507,7 +504,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.buan.go.kr/index.buan",
@@ -537,7 +534,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -548,7 +545,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://top.cafe.daum.net/",
@@ -594,7 +591,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (HTTP 403)",
     "best": null
    }
@@ -605,7 +602,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.bsbukgu.go.kr/index.bsbukgu",
@@ -635,7 +632,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.mariners.or.kr/",
@@ -649,7 +646,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 1건 ((홈))",
     "best": {
      "url": "https://www.britishcouncil.kr/",
@@ -663,7 +660,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://pjdjkjscholarship.or.kr/",
@@ -677,7 +674,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-26",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "http://www.surim.or.kr/",
@@ -691,7 +688,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.jntle.kr/",
@@ -705,11 +702,11 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
-    "why": "최고 1건 ((홈))",
+    "checkedAt": "2026-12-11",
+    "why": "최고 2건 ((홈))",
     "best": {
      "url": "https://www.koswec.or.kr/",
-     "signals": 1
+     "signals": 2
     }
    }
   },
@@ -719,7 +716,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "why": "최고 1건 (장애인미술가 경력관리 온라인 특강_프로포절 관리에서 작품판매 계약까지)",
     "best": {
      "url": "https://www.jw-foundation.or.kr/notice/229",
@@ -733,7 +730,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.icheon.go.kr/main.do",
@@ -763,7 +760,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "why": "홈페이지 못 엶 (HTTP 400)",
     "best": null
    }
@@ -774,7 +771,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-08",
     "why": "홈페이지 못 엶 (HTTP 403)",
     "best": null
    }
@@ -785,7 +782,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.inje.go.kr/",
@@ -799,7 +796,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.wonju.go.kr/www/index.do",
@@ -813,7 +810,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-11",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.yeongju.go.kr/open_content/main/index.do",
@@ -827,7 +824,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "홈페이지 못 엶 (HTTP 400)",
     "best": null
    }
@@ -838,7 +835,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.ycsf.or.kr/",
@@ -852,7 +849,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
@@ -864,7 +861,7 @@
    "seed": "web-search",
    "evidence": "웹 검색 2026-09-29: \"서울장학재단 — hissf.or.kr\" · 서울희망 대학진로장학금(800명·연 400만원)·서울해외교환학생장학금 · 공지 글 주소 programs/user/news/ssfnews/read.asp",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -876,7 +873,7 @@
    "seed": "web-search",
    "evidence": "웹 검색 2026-09-29: \"삼성꿈장학재단 — sdream.or.kr\" · 글로벌 희망장학생(학기당 480만원) 공지",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.sdream.or.kr/",
@@ -891,7 +888,7 @@
    "seed": "web-search",
    "evidence": "웹 검색 2026-09-29: \"현대차 정몽구 스칼러십 — 온라인 장학생 선발 사이트\"",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.cmkfoundation-scholarship.org/",
@@ -955,7 +952,7 @@
    "seed": "web-search",
    "evidence": "웹 검색 2026-09-29: \"포스코청암재단 — postf.org\" · 장학생 선발 사이트 postf.recruiter.co.kr",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.postf.org/",
@@ -993,10 +990,10 @@
    "seed": "web-search",
    "evidence": "웹 검색 2026-09-29: \"동원육영재단 — dwef.or.kr\" · YTF·IDS 장학 프로그램",
    "probe": {
-    "checkedAt": "2026-11-27",
+    "checkedAt": "2026-12-12",
     "why": "최고 2건 ((홈))",
     "best": {
-     "url": "https://www.dwef.or.kr/main;jsessionid=A91810DF71AA1CBF9E431F0A8E42FEE6.dweffront",
+     "url": "https://www.dwef.or.kr/main;jsessionid=77C291EF34A58C5C1ABBD2B08D3A6ABD.dweffront",
      "signals": 2
     }
    }
@@ -1191,6 +1188,70 @@
      "2027년 1학기 장학생 선발 안내",
      "2026년도 2학기 장학생 선발 결과 - 개별 메일로 안내",
      "2026년 2학기 장학생 모집 공고"
+    ]
+   }
+  },
+  {
+   "host": "인슐레이션코리아드림재단",
+   "home": "http://www.insulationkorea.co.kr",
+   "boardUrl": "https://www.insulationkorea.co.kr/board/charity/board_list.php",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-08",
+    "signals": 8,
+    "menu": "층2 글 사냥꾼 · 층2 공고 글을 고른 쪽 · LG화학 환경안전 우수 협력회사 선정 › charity news",
+    "sample": [
+     "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+     "2026년 인슐레이션코리아 드림재단 캐나다 장학금 수여식",
+     "2026년도 인슐레이션코리아 드림재단 캐나다 장학생 선발 결과 공고"
+    ]
+   }
+  },
+  {
+   "host": "재단법인 수영구장학재단",
+   "home": "http://www.suyeong.go.kr/index.suyeong",
+   "boardUrl": "https://www.suyeong.go.kr/janghak/index.suyeong",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-11",
+    "signals": 5,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 수영구장학재단",
+    "sample": [
+     "★2027년 (재)수영구장학재단 장학생 선발 계획 공고 2027년 (재)수영구장학재단 장학생 선발 계획을 붙임과 같이 공고합니다. ※ 문의: (재)수영구장학재단 사무국 (051-610-3932)",
+     "2025년도 수영구장학재단 결산 내역 2025년도 수영구장학재단 결산 내역입니다",
+     "2026년 제13회 장학증서 수여식"
+    ]
+   }
+  },
+  {
+   "host": "용운장학재단",
+   "home": "http://www.yongwoon.co.kr",
+   "boardUrl": "https://www.yongwoon.co.kr/author/yongwoon/",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-11",
+    "signals": 3,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 용운장학재단",
+    "sample": [
+     "[장학생지원사업] 2026년 용운장학생 추계 단합행사",
+     "[장학생지원사업] 2026 글로벌 프론티어 탐방 보고",
+     "[장학생지원사업] 제17회 조락교경제학상 수상자 고지마 후히토(Fuhito Kojima) 교수 인터뷰"
+    ]
+   }
+  },
+  {
+   "host": "허지영장학재단",
+   "home": "http://hjyf.or.kr",
+   "boardUrl": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-16",
+    "signals": 10,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 자세히 보기",
+    "sample": [
+     "2026년 허지영장학재단 긴급지원장학금 장학생 선발 안내",
+     "2025년 허지영장학재단 공익법인 결산서류 등의 공시",
+     "2026년 허지영장학재단 희망장학금, 우수인재장학금 장학생 선발 안내"
     ]
    }
   }

@@ -17,7 +17,7 @@ import { loadCandidates, mergeCandidates, saveCandidates } from './candidates.mj
 import { publishBySchool, dropUnserved, healFromLedger, readSchoolFiles, readHuntMoves, zeroFeedSchools, zeroFeedWhy } from './publish-notices.mjs';
 import { pageCandidates, samePage, shouldRetry } from './paginate.mjs';
 import { cleanTitle, isMenuEntry, retitleItems } from './clean-title.mjs';
-import { isAttachmentEntry, detailAttachments, stripSiteChrome, trimActivityTails, usedAttachNamesFrom } from './attachment-link.mjs';
+import { isAttachmentEntry, detailAttachments, stripSiteChrome, pastNotices, trimActivityTails, usedAttachNamesFrom } from './attachment-link.mjs';
 import { activityKind, activityField, notActivity, unreadableSource, ACTIVITY_FIELDS } from './activity-kind.mjs';
 import { activityExcerpts, activityDetails, putActivityDetails, activityDocuments, putActivityDocuments, actRereadNeed, actRereadLeft, mergeActAttachments, rereadIsThisPost, ACT_ATTACH_V, thinText, ACT_DETAILS_V, sanitizeBenefit, sanitizeElig, sanitizeSteps, sanitizeDocs, deadlineFromNotice, sanitizeForeign } from './activity-excerpts.mjs';
 import { htmlToLines } from './html-text.mjs';
@@ -31,7 +31,7 @@ import { canonUrl, activityId } from './canon-url.mjs';
 import { fetchBoard, netReason } from './fetch-board.mjs';
 import { pastYearTitle } from './register-timing.mjs';   // 지난 해 글 (순수 모듈)
 import { NEWS_BOARD_RULES } from './news-board-rules.mjs';
-import { updateSourceHealth, staleSourcesLine } from './source-health.mjs';
+import { updateSourceHealth, staleSourcesLine, lightFetchFor, STALE_AT } from './source-health.mjs';
 import { makeBudget, rotateOrder, nextCursor, withDeadline, TIMED_OUT } from './harvest-budget.mjs';
 
 const HERE = new URL('.', import.meta.url);
@@ -216,9 +216,9 @@ const BOARD_RULES = {
 
 /* stripSessionId 도 board-links.mjs 로 옮겼다 (2026-09-26) */
 
-async function rowsByRule(rule, boardUrl) {
+async function rowsByRule(rule, boardUrl, fetchOpts = {}) {
   if (rule.kind === 'json') {
-    const r = await fetchBoard(rule.api);
+    const r = await fetchBoard(rule.api, fetchOpts);
     if (!r.ok) throw new Error(`API HTTP ${r.status}`);
     const j = await r.json();
     // 목록이 어디 있는지는 학교마다 다르다 — 서강은 data.list 처럼 한 겹 더 들어가 있다.
@@ -238,7 +238,7 @@ async function rowsByRule(rule, boardUrl) {
       url: rule.detail(x.pkId ?? x.id ?? x.seq),
     })).filter((x) => x.title && !/undefined|null/.test(x.url));
   }
-  const r = await fetchBoard(boardUrl);
+  const r = await fetchBoard(boardUrl, fetchOpts);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const html = await r.text();
   if (rule.kind === 'onclick') {
@@ -337,6 +337,25 @@ const boardLabel = (s) => (s.campus && s.campus !== '공통' ? `${s.school} ${s.
   + (s.role === 'activity' ? ' 대외활동·공모전' + (s.school && /「[^」]+」/.test(s.note || '') ? ` ${(s.note.match(/「[^」]+」/) || [''])[0]}` : '') : '');   // 한 학교 게시판 여럿이 리포트에서 같은 이름이 되지 않게 (2026-09-30 실측 · 경희대 3줄)
 const bucketOf = (s) => (s.role === 'activity' ? actResults : (s.role === 'external' ? extResults : results));
 
+/* 오래 죽은 게시판은 가볍게 한 번만 두드린다 (2026-12-18 · 규칙은 source-health.mjs lightFetchFor 한 곳) — 장부는 지난 실행까지의 것(읽기만 한다 · 저장은 아래 장부 단락) */
+const readLedger = (name) => { try { return JSON.parse(fs.readFileSync(new URL(name, HERE), 'utf8')); } catch { return {}; } };
+const prevSchoolHealth = readLedger('health.json');
+const prevSourceHealth = readLedger('source-health.json');
+const lightBoards = [];
+function fetchOptsFor(s) {
+  const o = s.role === 'scholarship' ? lightFetchFor(prevSchoolHealth[boardLabel(s)], { school: true }) : lightFetchFor(prevSourceHealth[s.boardUrl]);
+  if (o) lightBoards.push(boardLabel(s));
+  return o || {};
+}
+
+/* 한 게시판에서 같은 글은 한 번만 (2026-12-18 실측) — 목록 2·3쪽에도 위에 고정된 같은 글이 다시 나와(가천대 128290 이 세 번)
+   상세를 세 번 받고(가천대 한 곳에 28~40초) 리포트에 세 줄 · '새 공고' 수에 세 번 셌다. 데이터는 뒤에서 dedupeNotices 가 합쳐 티가 안 났다.
+   같음은 urlKey 한 곳 · 처음 나온 줄(1쪽)을 남긴다. */
+function onceEach(rows) {
+  const had = new Set();
+  return rows.filter((r) => { const k = urlKey(r.url); if (had.has(k)) return false; had.add(k); return true; });
+}
+
 /* 게시판 하나를 읽는다. `return` 은 옛 `continue` — 이 게시판을 마치고 다음으로 간다는 뜻. */
 async function harvestBoard(s, ctx = { dead: false }) {
   const isAct = s.role === 'activity';
@@ -362,11 +381,12 @@ async function harvestBoard(s, ctx = { dead: false }) {
   try {
     /* 규칙 열쇠 — 줄에 rule 이 적혀 있으면 그 규칙(한 학교가 게시판 둘을 쓰고 한쪽만 클릭형일 때 · 2026-10-14 한양대), 없으면 학교 이름 · 학교 없는 전국 출처는 주최 이름 */
     const rule = BOARD_RULES[s.rule || s.school || s.host];
+    const fetchOpts = fetchOptsFor(s);   // 오래 죽은 게시판이면 가볍게 한 번(2026-12-18) — 첫 목록만 · 열렸으면 뒤 페이지는 평소대로
     let rawLinks;
     if (rule) {
-      rawLinks = await rowsByRule(rule, s.boardUrl);   // 링크가 아닌 행을 쓰는 게시판
+      rawLinks = await rowsByRule(rule, s.boardUrl, fetchOpts);   // 링크가 아닌 행을 쓰는 게시판
     } else {
-      const res = await fetchBoard(s.boardUrl);
+      const res = await fetchBoard(s.boardUrl, fetchOpts);
       if (ctx.dead) return;   // 시한을 넘겨 버려진 게시판 — 리포트·장부를 더 건드리지 않는다
       if (!res.ok) {
         bucket.push({ name, key: s.boardUrl, status: `⚠️ 접속 실패 (HTTP ${res.status}) — 주소 수정 필요`, items: [] });   // 활동·재단 게시판도 제 표에 (리뷰 2026-09-29)
@@ -390,7 +410,7 @@ async function harvestBoard(s, ctx = { dead: false }) {
         .filter((i) => !isMenuEntry(i.title))
         .filter((i) => !isAttachmentEntry(i))
         .filter((i) => !unreadableSource(i.url));   // 인스타그램·페이스북 게시물은 들이지 않는다(2026-10-16 · activity-kind.mjs)
-      const freshA = actItems.filter((i) => !seenAct[urlKey(i.url)]).slice(0, ACT_FRESH_MAX);
+      const freshA = onceEach(actItems.filter((i) => !seenAct[urlKey(i.url)])).slice(0, ACT_FRESH_MAX);
       for (const it of freshA) {
         if (ctx.dead) return;
         const detail = await readDetailInto(it);
@@ -431,7 +451,7 @@ async function harvestBoard(s, ctx = { dead: false }) {
         .filter((i) => KEYWORDS.test(i.title))
         .filter((i) => !isMenuEntry(i.title))
         .filter((i) => !isAttachmentEntry(i));
-      const freshE = extItems.filter((i) => !seenExt[urlKey(i.url)]).slice(0, EXT_FRESH_MAX);
+      const freshE = onceEach(extItems.filter((i) => !seenExt[urlKey(i.url)])).slice(0, EXT_FRESH_MAX);
       for (const it of freshE) {
         if (ctx.dead) return;
         const detail = await readDetailInto(it);
@@ -463,7 +483,7 @@ async function harvestBoard(s, ctx = { dead: false }) {
     /* 한 실행에 상세까지 읽는 새 글 상한 (2026-09-30 · 44개교 첫 실행 실측: 75개 게시판 중 21곳만 보고 예산 8분이 끝났다 —
        되살린 학교마다 한 달치 새 글이 쌓여 게시판 하나가 상세 40건을 읽느라 2~3분씩 걸렸다). 못 읽은 글은 seen 에 안 적히므로
        다음 실행이 이어서 읽는다. 40 → 20: 한 게시판이 오래 붙들지 않게 해 회전이 빨라진다(활동·재단 게시판과 같은 값). */
-    const fresh = items.filter((i) => !seen[i.url] && !seen[urlKey(i.url)]).slice(0, FRESH_PER_BOARD);
+    const fresh = onceEach(items.filter((i) => !seen[i.url] && !seen[urlKey(i.url)])).slice(0, FRESH_PER_BOARD);
 
     // 상세 페이지 방문: 첨부양식·마감 단서 수집
     for (const it of fresh) {
@@ -607,7 +627,7 @@ const beforeCap = notices.items;
       관문: verify/test-collector.mjs '학교별 파일은 전체 목록으로 발행한다'. */
 /* 게시판 공통 링크(모든 글에 붙는 머리·옆 메뉴 링크)를 첨부에서 걷는다 — 정식 등록분과 함께 세야 지난 글도 걷힌다(attachment-link.mjs · 2026-10-05) */
 const chromeRegItems = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/registered.json', HERE), 'utf8')).items || []; } catch { return []; } })();
-stripSiteChrome([beforeCap, chromeRegItems]);
+stripSiteChrome([beforeCap, chromeRegItems], undefined, pastNotices());
 publishBySchool(beforeCap);
 /* 서비스 학교인데 학생 화면 실시간 공고가 0건인 학교 — 리포트 머리에 한 줄로 (2026-10-04 점검 app2-F2 · publish-notices.mjs zeroFeedSchools).
    학교별 상태 줄은 '✅ 정상'인데 화면은 0건인 학교(한양 — 감지한 글이 전부 전에 본 글)·주소 없는 분교가 조용히 남아 있었다. */
@@ -770,6 +790,7 @@ if (skippedByBudget.length) {
 } else {
   lines.push(`⏱ 게시판 ${doneCount}곳을 ${humanMs(budget.elapsed())}에 다 돌았습니다(예산 ${humanMs(BUDGET_MS)}).`, '');
 }
+if (lightBoards.length) lines.push(`🪶 연속 ${STALE_AT}회 넘게 받지 못한 게시판 ${new Set(lightBoards).size}곳은 이번에 가볍게 한 번(10초)만 두드렸습니다 — 예산을 멀쩡한 게시판에 쓰려고(살아나면 바로 평소대로): ${[...new Set(lightBoards)].join(' · ')}`, '');
 /* 피드 메우기·화면 0건 학교 (2026-10-04 점검 collect-05 · app2-F2) — 까닭은 그 학교 게시판의 이번 상태 줄에서만 고른다(짐작해 적지 않는다) */
 if (healedCount > 0) lines.push(`🔁 학생 화면(학교별 파일)에서도 빠졌던 글 ${healedCount}건을 후보 장부(collector/candidates.json)에서 다시 실었습니다 — 이미 본 글이라 수집으로는 안 돌아오는 글입니다(notices.json 전체 상한에만 잘린 글은 세지 않습니다)`, '');
 if (zeroFeed.length) {

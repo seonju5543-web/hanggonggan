@@ -1,7 +1,61 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-19",
  "items": [
+  {
+   "title": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12748/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": "신청기간 : 2026.12.21.( 월 ) 10 시 ~ 2027.01.04.( 월 ) 23 시 라 . 신청방법 : ON 국민 로그인 → < 포털",
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "2027년도 선암장학재단 장학생 선발 요강",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12747/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": "마감 : 2027 년 1 월 3 일 (22:59 까지 ) ㅇ 신청방법 : ON 국민 - 포털 - 학생서비스 - 장학정보 - 장학신청 ㅇ 제출양식",
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12738/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-16"
+  },
+  {
+   "title": "2026학년도 2학기 동계 집중근로 국가근로장학금 오리엔테이션 및 운영안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12727/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-14"
+  },
+  {
+   "title": "2027년 제40기 용운장학재단 용운장학생 모집",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12718/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-10"
+  },
+  {
+   "title": "2027학년도 소망교회 소망장학생 모집 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12707/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-08"
+  },
   {
    "title": "2026년 하반기 바로크레디트대부(바로바로론) 사랑나눔장학금 장학생 모집 공고",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12700/view.do?currentPageNo=1",
@@ -289,42 +343,6 @@
    "school": "국민대학교",
    "campus": "",
    "foundAt": "2026-10-23"
-  },
-  {
-   "title": "한국고등교욱재단 인재림 제7기 장학생 모집",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12502/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-16"
-  },
-  {
-   "title": "2027년도 두산연강재단 장학생 선발 공고",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12492/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
-  },
-  {
-   "title": "2026학년도 2학기 국가근로장학금(일반유형) 3차 신청 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12488/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": "신청기간 : 2026.10.21.(수) 09:00 ~ 10.29.(목) 18:00 까지 2. 신청방법(첨부된 매뉴얼 참조) - 한국장학재단 홈페",
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-13"
-  },
-  {
-   "title": "2026 하반기 은평구민장학재단 은평구민 장학생 선발 공고",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12483/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-12"
   }
  ]
 }

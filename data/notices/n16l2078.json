@@ -1,7 +1,81 @@
 {
  "school": "충북대학교",
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-19",
  "items": [
+  {
+   "title": "(재)용운장학재단 2027년도 제40기 용운장학생 선발 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=172507&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "붙임1. 2027년 용운장학재단 장학생 공개모집 요강.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365934"
+    }
+   ],
+   "deadlineHint": "접수기간: 2026. 12. 21.(월) ~ 2027. 1. 22.(금) 15:00 까지 라. 접수방법: 용운장학재단 홈페이지( https://",
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "(재)함경북도장학회 2027년도(60차) 장학생 모집 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=172467&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "(재)함경북도장학회 2027년도 장학생 모집 공고 및 신청서 양식.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365908"
+    }
+   ],
+   "deadlineHint": "제출기간: 2027년 1월 18일(월) ~ 1월 22일(금)까지 6. 제출방법: 직접 또는 우편 접수 7. 심사절차: 1차 서류심사에 합격한 학",
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "2026학년도 2학기 국가장학금2유형 지원 방안 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=172411&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "(공지) 26학년도 2학기 국가장학금2유형 지원 방안 안내.hwpx",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365852"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "(주)에몬스가구 2027년도 에몬스 장학생(19기) 모집 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=172317&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "에몬스 장학생(19기) 홍보 포스터.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365781"
+    }
+   ],
+   "deadlineHint": "접수기간: 2026. 12. 14.(월) ~ 2027. 1. 8.(금) 17:00까지 나. 선발인원: 총 20명 다. 장학금액: 1인당 500만",
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "(재)협성문화재단 2027년 신규 협성장학생 선발 계획 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=172295&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "2027년 부산,울산,경남지역 고교출신 대학생 협성장학생 선발계획안.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365747"
+    },
+    {
+     "name": "2027년 건설노동자 자녀 협성장학생 선발 계획안.pdf",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=365748"
+    }
+   ],
+   "deadlineHint": "접수기간: 2026. 12. 14.(월) ~ 2027. 1. 4.(월) - 접수처: 협성문화재단으로 우편 접수(등기우편/접수마감일 도착분까지 인",
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
   {
    "title": "2027학년도 1학기 대학원 교내 장학금(외국인, 공로, 개신가족) 신청 안내",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=171988&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
@@ -207,60 +281,6 @@
    "school": "충북대학교",
    "campus": "",
    "foundAt": "2026-10-24"
-  },
-  {
-   "title": "한국고등교육재단 인재림 제7기 장학생 모집 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=170749&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-10-16"
-  },
-  {
-   "title": "(재)한국지도자육성장학재단 2027년도 신규 장학생 선발 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=170748&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-10-16"
-  },
-  {
-   "title": "2026학년도 2학기 천사장학생 선발 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=170722&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
-   "attachments": [],
-   "deadlineHint": "신청기간: 2026. 10. 15.(목) ~ 10. 29.(목) 18:00까지 2. 신청자격 - 정규학기에 재학 중인 학부생 - 징계 등 처분",
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
-  },
-  {
-   "title": "(재)두산연강재단 2027년도 신규 장학생 선발 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=170708&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
-   "attachments": [],
-   "deadlineHint": "접수기한: 2026. 10. 14일(수) ~ 11. 13.(금 ) 18:00 마. 접수방법: 두산연강재단 홈페이지 개별 신청 바. 문의처: 두산",
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-10-15"
-  },
-  {
-   "title": "2026학년도 2학기 국가근로장학금 일반유형 추가신청기간 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=170638&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
-   "attachments": [],
-   "deadlineHint": "신청기간: 2026. 10. 21.(수) 9시 ~ 2026. 10. 29.(목) 18시 라. 신청방법: 한국장학재단 홈페이지 및 모바일 어플을",
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-10-13"
-  },
-  {
-   "title": "(재)은평구민장학재단 2026년 하반기 장학생 선발",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=170617&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
-   "attachments": [],
-   "deadlineHint": "접수기간: 2026. 10. 12.(월) ~ 10. 28.(수), 18:00까지 바. 접수방법: 방문 및 등기우편 접수 사. 문의처: (재)은평",
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-10-12"
   }
  ]
 }

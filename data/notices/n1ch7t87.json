@@ -1,7 +1,85 @@
 {
  "school": "고려대학교 세종캠퍼스",
- "updatedAt": "2026-12-07",
+ "updatedAt": "2026-12-19",
  "items": [
+  {
+   "title": "[교외]제31회 (재)부산진구장학회 장학생 선발계획 공고",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275466/artclView.do",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwp",
+     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/185268/download.do"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2027. 1. 6( 수 ) ∼ 1. 15( 금 ) 나 . 접수장소 : ( 재 ) 부산진구장학회 사무국 (* 부산진구 시민공원로 3",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "[교외]2027학년도 성옥문화재단 성옥장학생 선발 안내",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275462/artclView.do",
+   "attachments": [
+    {
+     "name": "신상카드-2027.hwp",
+     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/185261/download.do"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2026.01.18.(월) 15시까지 나. 서류접수방법 : 미래관 클래스룸세모 120호 학생생활지원팀 다. 선발자에 한해 2/22(",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-18"
+  },
+  {
+   "title": "[교내]2026학년도 2학기 미래로장학금 지급 일정 변경 안내",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275427/artclView.do",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-17"
+  },
+  {
+   "title": "[교내] 국가근로장학생 희망근로지 신청서",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275371/artclView.do",
+   "attachments": [
+    {
+     "name": "국가근로장학생 희망근로지 신청서(추가).xlsx",
+     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/185181/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교내] 2026학년도 동계 국가근로장학 미선발자 추가 매칭 안내",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275363/artclView.do",
+   "attachments": [],
+   "deadlineHint": "신청 기간: 2026년 12월 20일(일)까지 3. 신청 방법: 추가 매칭을 희망하는 학생은 2026년 12월 18일(금)까지 학생생활지원팀 이",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
+  {
+   "title": "[교외]2027년 엘리멘탈 트랙 장학생 선발 안내(이주배경 대학생 대상)",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275359/artclView.do",
+   "attachments": [
+    {
+     "name": "1. 2027년 봉앤설 선순환장학금 선발 공고문.pdf",
+     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/185175/download.do"
+    },
+    {
+     "name": "2. 2027년 봉앤설 선순환장학금 엘리멘탈 트랙 신규 지원서.docx",
+     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/185176/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-15"
+  },
   {
    "title": "[교내] 2026학년도 동계 국가근로장학생 신청 안내(~12/9)",
    "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275105/artclView.do",
@@ -254,103 +332,6 @@
    "school": "고려대학교 세종캠퍼스",
    "campus": "",
    "foundAt": "2026-10-23"
-  },
-  {
-   "title": "[교외]2027년도 두산연강재단 장학생 선발 공고",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273701/artclView.do",
-   "attachments": [
-    {
-     "name": "1. 2027년도 두산연강재단 장학생 선발 공고문.pdf",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183384/download.do"
-    },
-    {
-     "name": "2. 자주 묻는 질문(Q&amp;A).pdf",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183385/download.do"
-    },
-    {
-     "name": "3. 추천서(재단 양식).docx",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183386/download.do"
-    }
-   ],
-   "deadlineHint": "접수 기간 : 2026 년 10 월 14 일(수) 09 시 ~ 11 월 13 일(금) 18 시(한국시간 기준) 7. 접수 방법 : 두산연강재단",
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-16"
-  },
-  {
-   "title": "[교외]2027년 한국지도자육성장학재단 일반장학생 선발 안내",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273696/artclView.do",
-   "attachments": [
-    {
-     "name": "2027년도 장학생 추천 안내문.pdf",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183368/download.do"
-    },
-    {
-     "name": "장학생 선발관련 FAQ.pdf",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183369/download.do"
-    },
-    {
-     "name": "1. 2027년도_서류양식(지원서).hwp",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183376/download.do"
-    },
-    {
-     "name": "2. 2027년도_서류양식(추천서).hwp",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183377/download.do"
-    },
-    {
-     "name": "3. 2027년도_서류양식(자기소개서).hwp",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183378/download.do"
-    },
-    {
-     "name": "4. 2027년도_개인정보활용동의서.hwp",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183379/download.do"
-    },
-    {
-     "name": "5. 2027년도_장학생 의무사항 참여 동의서.hwp",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183380/download.do"
-    }
-   ],
-   "deadlineHint": "신청기한: 2026년 10월 29일 목요일 오후 5시까지(추가접수 불가능) 3. 신청방법: 제출서류 구비하여 방문 제출 - 미래관 클래스룸세모",
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-16"
-  },
-  {
-   "title": "[교외] 2026년 하반기 은평구민 장학생 선발 공고",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273635/artclView.do",
-   "attachments": [
-    {
-     "name": "【붙임】 2026. 하반기 은평구민 장학생 선발 공고_합본.pdf",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183271/download.do"
-    }
-   ],
-   "deadlineHint": "신청 기간 : 2026년 10월 12일(월) ~ 10월 28일(수) 18:00까지 (주말, 공휴일 및 점심시간 12:00~13:00 제외) 라.",
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-14"
-  },
-  {
-   "title": "[국가]2026학년도 2학기 한국장학재단 중소기업 취업연계 장학생(희망사다리Ⅰ유형) 추천",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273624/artclView.do",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-13"
-  },
-  {
-   "title": "[교외]2027 대산장학생 선발 안내",
-   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/273598/artclView.do",
-   "attachments": [
-    {
-     "name": "2027 대산장학생 선발요강.pdf",
-     "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/183216/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "고려대학교 세종캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-13"
   }
  ]
 }

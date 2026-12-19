@@ -11,6 +11,10 @@
  * 받아 두면 스키마화가 매번 그걸 붙들고 실패한다(연구지원팀·연구진흥팀 사례).
  */
 
+import fs from 'node:fs';
+import { canonUrl } from './canon-url.mjs';
+import { normTitle } from './url-key.mjs';
+
 /* 내려받기 주소인가 (주소만 보고 판단) */
 export function isDownloadUrl(url = '') {
   return /mode=download|fileDown|file_?down|download\.do|attachNo=|attachmentNo=|fileNo=|\/download(\/|\?|$)/i.test(url)
@@ -86,7 +90,29 @@ const JS_DOWNLOAD_RULES = [
       const board = new URL(pageUrl).searchParams.get('brdBbsseq');
       return /^\d+$/.test(board || '') ? `/scholarship/download.do?${new URLSearchParams({ brdBbsseq: board, brdDate: m[1], brdSeq: m[2], filSeq: m[3] })}` : null;
     } },
+  /* 중앙대 (2026-12-18 · 경보 #810 — 정식 등록 「동계방학 집중근로」 첨부 6개 중 5개가 이름만 보였다).
+     글자: `<a href="#;" class="file-download" data-boardseq="4" data-siteno="2" data-bbsseq="30408" data-fileseq="2" onclick="fileDown(this);">`
+     정의(공고 상세 HTML): function fileDown(obj){ location.href="/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ="+$(obj).data("boardseq")+"&SITE_NO="+…("siteno")+"&BBS_SEQ="+…("bbsseq")+"&FILE_SEQ="+…("fileseq"); }
+     인자가 `this` 라 호출 글자에는 값이 없다 — detailAttachments 가 그 <a> 의 data-* 를 thisData 순서대로 넣어 호출을 다시 쓴다(값이 하나라도 없으면 쓰지 않는다).
+     실측(쿠키 없는 새 요청): FILE_SEQ=1·2·3 → 200 · 내려온 이름(Content-Disposition)이 화면의 「붙임1~3」 이름과 같았다 */
+  { host: /(^|\.)cau\.ac\.kr$/i,
+    thisCall: 'fileDown', thisData: ['boardseq', 'siteno', 'bbsseq', 'fileseq'],
+    call: /^javascript:\s*fileDown\(\s*'(\d+)'\s*,\s*'(\d+)'\s*,\s*'(\d+)'\s*,\s*'(\d+)'\s*\)/i,
+    path: (m) => `/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=${m[1]}&SITE_NO=${m[2]}&BBS_SEQ=${m[3]}&FILE_SEQ=${m[4]}` },   // 넷 다 숫자만(call 이 \d+ 로 잡는다)
 ];
+
+/* `fn(this)` 꼴 호출 → 그 링크의 data-* 를 넣은 호출 글자 (규칙에 thisCall·thisData 가 있는 사이트만 · 하나라도 없으면 null — 짐작하지 않는다) */
+export function thisCallWithData(call, attrs, pageUrl) {
+  const fn = (String(call || '').match(/^javascript:\s*([\w$.]+)\(\s*this\s*\)\s*;?\s*$/i) || [])[1];
+  if (!fn) return null;
+  let host;
+  try { host = new URL(pageUrl).host; } catch { return null; }
+  const r = JS_DOWNLOAD_RULES.find((x) => x.thisCall === fn && x.host.test(host));
+  if (!r) return null;
+  const vals = r.thisData.map((k) => (String(attrs || '').match(new RegExp(`(?:^|\\s)data-${k}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i')) || []).slice(1).find((v) => v != null));
+  if (vals.some((v) => v == null || !/^[\w-]+$/.test(v))) return null;
+  return `javascript:${fn}(${vals.map((v) => `'${v}'`).join(',')})`;
+}
 
 /* 호출 안에 **파일의 절대 주소가 통째로 적힌** 꼴 (2026-11-20 · 공고문 PDF 로봇 첫 실행의 '주소 없음' 3개가 전부 이 꼴이었다):
    한국대학사회봉사협의회 `javascript:file_down_each('https://kr.object.ncloudstorage.com/…/x.hwp', '이름.hwp')` — 정의(공고 상세 HTML)는
@@ -122,6 +148,9 @@ const DOWNLOAD_URL = /mode=download|download\.do|downloadBbsFile\.do|fileDown|at
 const LINK_FILE_NAME = /\.(?:hwpx?|docx?|pdf|xlsx?|pptx?|zip|7z|alz|egg|png|jpe?g|gif|bmp|webp|tiff?|txt|hwt|odt|rtf|csv)$/i;
 /* 단추 글자뿐인 링크 — 파일 이름은 바로 앞 요소에 있다(`<span>요강.hwp</span> <a href="downloadBbsFile.do…">다운로드</a>`) · 브라우저 길(rescue-bodies)도 이 낱말을 받는다 */
 export const BUTTON_WORD = /^(?:다운로드|내려받기|파일\s?다운로드|download|첨부\s?파일)$/i;
+/* 보기 단추 글자뿐인 링크 — 파일이 아니라 뷰어다(같은 파일의 둘째 줄이 된다). 세 길(detailAttachments · linkAttachments · 재수집 로봇의 브라우저 링크)이 같이 쓴다.
+   detailAttachments 는 이름 빌리기 **전의** 링크 글자로 본다 — 빌린 파일 이름으로 빠져나가지 않게 */
+export const VIEW_BUTTON = /^(?:웹\s?브라우저(?:에서|로)?\s?)?(?:바로\s?보기|미리\s?보기)(?:\s?[(（]\s?새\s?창\s?[)）])?$/i;
 
 /** 공고 상세 HTML 에서 첨부 {name, url} — 일반 수집기(collect.mjs fetchDetail)가 쓴다.
     🔴 ① `href="…"` 와 `href='…'` 를 따옴표 짝으로 읽는다 — `[^"']*` 로 읽으면 `javascript:downloadfile(` 에서 끊겼다(22건)
@@ -133,7 +162,9 @@ export const BUTTON_WORD = /^(?:다운로드|내려받기|파일\s?다운로드|
 const ICON_WORDS = /(?:^|\s)(?:chevron_(?:forward|right|left)|file_download|download|attach_file|attachment|open_in_new|description|insert_drive_file|save_alt|arrow_(?:forward|downward|right))(?=\s|$)/g;
 export const cleanAttachName = (name) => String(name || '').replace(ICON_WORDS, ' ').replace(/\s+/g, ' ').trim();
 
-export function detailAttachments(html, pageUrl, { decode = (s) => s, max = 8 } = {}) {
+/* scriptOnly — 스크립트 호출(`javascript:`·onclick)을 규칙으로 푼 첨부만 (2026-12-18 · 원문 받기 로봇의 브라우저 길이 `<a href>` 읽기 옆에 쓴다:
+   브라우저는 `href="#;"` 를 주소 없음으로 읽고, 누르기는 한 공고에 몇 번뿐이라 중앙대 첨부 6개 중 1개만 주소를 얻었다 · 메뉴의 보통 파일 링크는 데려오지 않는다) */
+export function detailAttachments(html, pageUrl, { decode = (s) => s, max = 8, scriptOnly = false } = {}) {
   const src = String(html || '').replace(/<!--[\s\S]*?-->/g, ' ');
   const out = new Map();
   const re = /<a\b([^>]*?)href\s*=\s*(?:"([^"]*)"|'([^']*)')([^>]*)>([\s\S]*?)<\/a>/gi;
@@ -147,8 +178,10 @@ export function detailAttachments(html, pageUrl, { decode = (s) => s, max = 8 } 
        `#` 로 시작하면 무조건 건너뛰던 탓에 onclick 을 보기도 전에 버렸다. 🔴 `#`+onclick 은 탭·펼치기 단추에도 흔하다 — 아래에서 **이름이 파일 이름일 때만** 첨부로 본다 */
     const hashOnly = /^#/.test(raw);
     if ((!raw || hashOnly || JS_NOT_DOWNLOAD.test(raw)) && oc) raw = `javascript:${decode(oc[1] ?? oc[2] ?? '').trim()}`;
+    if (/^javascript:/i.test(raw)) raw = thisCallWithData(raw, m[1] + m[4], pageUrl) || raw;   // ⑥ `onclick="fileDown(this)"` + data-* (중앙대 · 2026-12-18)
     if (!raw || raw.startsWith('#') || JS_NOT_DOWNLOAD.test(raw)) continue;
     let name = trimSiteTail(cleanAttachName(m[5].replace(/<[^>]+>/g, ' ')), { lonePreview: false });   // 사이트 꼬리(「(71KB)」·「(다운로드 : 12회)」)는 받을 때부터 뗀다(2026-11-25)
+    if (VIEW_BUTTON.test(name)) continue;   // 뷰어 단추 — 상명대 `/flexer/index.jsp?…attachNo=` 는 주소가 내려받기 꼴이라 「웹 브라우저에서 바로보기」 가 첨부로 떴다(2026-11-28 화면 점검)
     let url = /^javascript:/i.test(raw) ? resolveJsDownload(raw, pageUrl) || raw : null;
     if (hashOnly && url === raw && !ATTACH_EXT.test(name)) continue;   // 모르는 동작 + 파일 이름 아님 = 화면 단추
     if (!url) { try { url = new URL(raw, pageUrl).href; } catch { continue; } }
@@ -166,6 +199,7 @@ export function detailAttachments(html, pageUrl, { decode = (s) => s, max = 8 } 
     }
     if (BUTTON_WORD.test(name)) continue;   // 이름을 못 찾은 단추는 첨부가 아니다 — 「다운로드」 라는 이름의 첨부를 만들지 않는다
     const isFile = ATTACH_EXT.test(url) || ATTACH_EXT.test(name) || DOWNLOAD_URL.test(url);
+    if (scriptOnly && !(/^javascript:/i.test(raw) && url !== raw)) continue;
     if (isFile && name.length >= 4 && name.length <= 120 && !TEMPLATE_NAME.test(name) && !out.has(url)) out.set(url, { name: name.slice(0, 100), url });
   }
   return [...out.values()];
@@ -200,7 +234,7 @@ export function linkAttachments(links, pageUrl, max = 6) {
     .map((l) => (/^javascript:/i.test(l.url || '') ? { ...l, url: resolveJsDownload(l.url, pageUrl) || l.url } : l))
     .filter((l) => !JS_NOT_DOWNLOAD.test(l.url || ''))
     .filter((l) => ATTACH_EXT.test(l.url) || /download|fileDown/i.test(l.url))
-    .filter((l) => l.title && l.title.length >= 4 && l.title.length <= 120 && !TEMPLATE_NAME.test(l.title))
+    .filter((l) => l.title && l.title.length >= 4 && l.title.length <= 120 && !TEMPLATE_NAME.test(l.title) && !VIEW_BUTTON.test(l.title))
     .slice(0, max).map((l) => ({ name: l.title.slice(0, 100), url: l.url }));
 }
 
@@ -356,17 +390,33 @@ export function unborrowNames(atts) {
 }
 
 export const CHROME_MIN_PAGES = 3;
+/** 받아 둔 원문 장부의 글들 — 받은 첨부가 걷기 전 그대로 남아 있다. 못 읽으면 빈 배열(예전처럼 실린 글만 센다) */
+export function pastNotices() {
+  try {
+    const d = JSON.parse(fs.readFileSync(new URL('extracted/notices-text.json', import.meta.url), 'utf8'));
+    return Array.isArray(d) ? d : (d.items || []);
+  } catch { return []; }
+}
 /** lists: 공고 배열 여럿([notices.items, registered.items, …]). 첨부 목록을 **그 자리에서** 다듬고 고친 개수를 돌려준다 —
     ① 게시판 공통 링크 걷기 ② 같은 파일 한 줄로(collapseSameFiles) ③ 이제 풀 수 있게 된 `javascript:` 내려받기 호출을 진짜 주소로(resolveJsDownload —
     규칙을 더하면 이미 실린 글에도 저절로 닿는다 · 운영 원칙 7 소급) ④ 앞 첨부에서 빌린 이름을 받는 주소의 원래 이름으로(unborrowNames).
     저장하는 로봇이 저장 직전에 부르므로 지난 글도 다음 실행에 걷힌다 */
-export function stripSiteChrome(lists, min = CHROME_MIN_PAGES) {
-  const pages = new Map();
-  for (const arr of lists) for (const it of arr || []) for (const a of it.attachments || []) {
+/* 🔴 past — **세기만 하는** 지난 글(원문 장부 pastNotices · 2026-12-15 화면 점검). 실린 글만 세면, 지난 글에서 이미 걷어 낸 공통 링크가
+   새 글 하나에 다시 붙었을 때 셋이 안 차 첨부로 샌다(계명대 「AI 활용 가이드라인」 · 충남대 「학교홈페이지관리규정」 · 광운대 「부설연구기관」).
+   쪽 번호만 다른 같은 글은 한 번으로 세고(canonUrl) · 제목도 셋 이상 달라야 한다 — 한 글이 두 꼴의 주소(가천대 artclView·subview)로 장부에 쌓여도 진짜 첨부를 걷지 않게 ·
+   지난 글은 첨부와 같은 사이트의 것만 센다(다른 학교가 옮겨 실은 글의 첨부는 메뉴가 아니다 · 리뷰) */
+export function stripSiteChrome(lists, min = CHROME_MIN_PAGES, past = []) {
+  const pages = new Map();   // 첨부 주소 → { 글 주소들, 제목들 }
+  const host = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
+  for (const arr of [...lists, past]) for (const it of arr || []) for (const a of it.attachments || []) {
     if (!a || !a.url) continue;
-    (pages.get(a.url) || pages.set(a.url, new Set()).get(a.url)).add(pageOf(it));
+    const page = canonUrl(pageOf(it));
+    if (arr === past && host(a.url) !== host(page)) continue;
+    const e = pages.get(a.url) || pages.set(a.url, { urls: new Set(), titles: new Set() }).get(a.url);
+    e.urls.add(page);
+    e.titles.add(normTitle(it.boardTitle || it.title || it.name) || page);
   }
-  const chrome = new Set([...pages].filter(([, s]) => s.size >= min).map(([u]) => u));
+  const chrome = new Set([...pages].filter(([, e]) => e.urls.size >= min && e.titles.size >= min).map(([u]) => u));
   let removed = 0;
   for (const arr of lists) for (const it of arr || []) {
     if (!Array.isArray(it.attachments) || !it.attachments.length) continue;

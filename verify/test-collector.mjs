@@ -52,7 +52,7 @@ import { looseCandidate, sameNotice, findMissing, classifyMiss, coverageOf, roll
 import { createRequire } from 'node:module';
 const { appSource } = createRequire(import.meta.url)('./app-source.cjs');   // app.js 를 글자로 읽는 검사는 이것으로(나눈 화면을 제자리에 끼운 글자 · 2026-11-19)
 import { isAttachmentEntry, isHtmlPayload } from '../collector/attachment-link.mjs';
-import { isDetailUrl, isMarkerUrl, markerTitle, sameTitle, titleCore, rowByCore, detailCandidates, looksLikeLoginWall, rowDetailCandidates } from '../collector/detail-url.mjs';
+import { isDetailUrl, isMarkerUrl, markerTitle, sameTitle, titleCore, rowByCore, detailCandidates, looksLikeLoginWall, rowDetailCandidates, pickRowUrl } from '../collector/detail-url.mjs';
 import { cleanTitle, isMenuEntry } from '../collector/clean-title.mjs';
 import { activityKind, ACTIVITY_KINDS, activityField, ACTIVITY_FIELDS } from '../collector/activity-kind.mjs';
 import { makeBudget, rotateOrder, nextCursor, withDeadline, TIMED_OUT } from '../collector/harvest-budget.mjs';
@@ -369,6 +369,19 @@ console.log('\n■ 원문 주소 후보 순서 (게시판이 쓰는 것 먼저, 
   eq('눌러서 실제로 간 주소가 있으면 그게 맨 앞', c2[0].includes('from=list'), true);
   eq('행 주소도 후보에 남는다', c2.includes(real), true);
   // 목록 주소는 후보가 될 수 없다 (원문이 아니라 게시판 전체가 열린다)
+  {
+    /* 동국대 목록(2026-12-11 실측): 고정 글 26767258 이 고정 줄과 일반 줄에 두 번 — 두 번째 줄이 404 주소(view?nttId=)로 저장됐다 */
+    const L = 'https://www.dongguk.edu/article/JANGHAKNOTICE/list', T = '[수정] 2026-2학기 신라문화장학(일시지원유형) 선발 안내(100명, 1인당 100만원/~12.24(목) 17:00까지)';
+    const all = rowDetailCandidates({ row: { src: 'goDetail(26767258);', t: T }, listUrl: L, landed: 'https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767258' });
+    const used = new Map();
+    const a1 = pickRowUrl(all, T, used); used.set(a1.cands[0], T);
+    const a2 = pickRowUrl(all, `공지 ${T}`, used), a3 = pickRowUrl(all, '2027-1학기 보훈장학(본인, (손)자녀) 신청안내', used);
+    eq('고정 글이 목록에 두 번 나와도 두 번째 줄은 같은 주소를 쓴다 (동국대 신라문화장학 — 조립한 404 주소가 저장됐다)',
+      [a1.same, a1.trusted, /detail\/26767258$/.test(a1.cands[0]), a2.same === a1.cands[0]], [null, true, true, true]);
+    eq('  제목이 다른 행이 같은 주소를 내면 남은 후보는 확인 없이 믿지 않는다', [a3.same, a3.trusted, all.length > 1], [null, false, true]);
+    const src = readText(new URL('../collector/browser-collect.mjs', import.meta.url));
+    eq('  브라우저 수집기가 그 규칙을 쓴다', [/pickRowUrl\(rowDetailCandidates\(/.test(src), /proof === 'post' && trusted && !rankOff\.has\(url\)/.test(src), /proof !== 'post' && c !== cands\[0\]\) rankOff\.add\(url\)/.test(src)], [true, true, true]);
+  }
   eq('목록 주소는 후보로 안 넣는다', rowDetailCandidates({
     row: { abs: dgList, src: `|${dgList}|` }, listUrl: dgList, forms: [],
   }).includes(dgList), false);
@@ -1366,6 +1379,19 @@ console.log('\n■ 나중에 신청서가 붙은 공고도 양식 대기줄에 �
   eq('  한 번 들어갔던 것(retired)은 다시 넣지 않는다', q.filter((x) => x.id === 'e5').length, 1);
 }
 
+console.log('\n■ 신청 준비 글칸 — 추천 문구가 없으면 「위 추천 문구를 눌러」라 하지 않는다 (2026-12-02 화면 점검)');
+{
+  /* 동국대 「(안성)칠장사 지역미래불자육성장학」 자기소개서 칸 — 위에 추천 문구가 하나도 없는데 칸 안 글이 「위 추천 문구를 눌러 채우세요」였다. forms.js 진짜 함수를 떼어 돌린다. */
+  const fsrc = readText(new URL('../forms.js', import.meta.url));
+  const s0 = fsrc.indexOf('function formFieldHtml('); let d = 0, seen = false, body = '';
+  for (let i = fsrc.indexOf('{', s0); i < fsrc.length; i++) { if (fsrc[i] === '{') { d++; seen = true; } else if (fsrc[i] === '}') { d--; if (seen && !d) { body = fsrc.slice(s0, i + 1); break; } } }
+  const ffh = new Function('esc', `${body}\nreturn formFieldHtml;`)((x) => String(x));
+  const ph = (f) => (ffh(f).match(/<textarea[^>]*placeholder="([^"]*)"/) || [])[1];
+  eq('  추천 문구 없는 서술 칸 → 「직접 입력하세요」 · 있으면 「위 추천 문구」 안내 그대로',
+    [ph({ id: 'ai1_1', type: 'textarea', q: '자기소개서' }), ph({ id: 'x', type: 'textarea', q: '활동', sugg: ['전공 학회에서 꾸준히 활동했습니다'] })],
+    ['직접 입력하세요', '직접 입력하거나 위 추천 문구를 눌러 채우세요']);
+}
+
 console.log('\n■ 신청 준비 시작 버튼 — 양식이 없어도 곧장 \'준비 완료\'로 새지 않는다 (2026-09-23)');
 {
   /* app.js 의 **진짜 함수**를 이름으로 떼어 가짜 이웃과 함께 돌린다(사본을 재면 원본이 바뀌어도 초록이다). */
@@ -1901,6 +1927,42 @@ console.log('\n■ 신청서 쪽 그림 · 빈칸 자리 — 이름표 옆·표 
       eq('  고아 청소는 fields.json · fields-fix.json · 「<이름>-pages」 를 둔다(form-pages · form-pdf)',
         [/concat\(\['fields\.json', 'fields-fix\.json'\]\)/.test(fpg), /-pages`\]/.test(fpg), /concat\(\['fields\.json', 'fields-fix\.json'\]\)/.test(fpd), /-pages`\]/.test(fpd)], [true, true, true, true]);
     } else eq('  사람이 지정한 칸 함수(applyFieldFix)가 있다', false, true);
+    /* 🔴 2026-12-12 — 본편을 **진짜로** 돌린다(가짜 pdftotext·pdftoppm·python3). 11-18 에 들어온 「사람 장부 얹기」가 장부 없는 파일의 찾은 칸을 전부 지웠는데
+       (같은 배열을 돌려받아 비움) 순수 함수만 재던 관문은 3주 반 동안 조용했다 — 새 신청서 47개가 빈칸 0, 「양식 채우기」 단추 없음 */
+    if (FF.runFormFields) {
+      const rootFx = fs.mkdtempSync(path.join(os.tmpdir(), 'ff-gate-')); const bin = path.join(rootFx, 'bin');
+      fs.mkdirSync(bin); fs.mkdirSync(path.join(rootFx, 'data/forms-pdf/x'), { recursive: true }); fs.mkdirSync(path.join(rootFx, 'collector'), { recursive: true });
+      fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/index.json'), JSON.stringify({ items: { x: [{ file: 'x/1-a.pdf' }] } }));
+      fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/x/1-a.pdf'), '%PDF-표본');
+      const sh2 = (name, body) => fs.writeFileSync(path.join(bin, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+      sh2('pdftotext', `cat <<'XML'\n<page width="595.2" height="841.8"><line xMin="80" yMin="100" xMax="110" yMax="112"><word xMin="80" yMin="100" xMax="110" yMax="112">성명</word></line></page>\nXML`);
+      sh2('pdftoppm', 'for last; do :; done; printf x > "$last-1.png"');
+      sh2('python3', 'echo nopil');
+      const oldPath = process.env.PATH; process.env.PATH = `${bin}${path.delimiter}${oldPath}`;
+      try {
+        const fjOf = () => JSON.parse(readText(path.join(rootFx, 'data/forms-pdf/x/fields.json'))).files['1-a.pdf'];
+        const st1 = FF.runFormFields({ root: rootFx, today: '2026-12-12', log: () => {} }); const e1 = fjOf();
+        eq('🔴 본편 — 사람 장부가 없는 파일도 찾은 칸이 장부에 남는다(전엔 0칸) · 규칙 판을 적는다', [st1.done, e1.fields.map((f) => f.label), e1.rv === FF.FIELDS_RULES], [1, ['이름'], true]);
+        const st2 = FF.runFormFields({ root: rootFx, today: '2026-12-13', log: () => {} });
+        eq('  같은 파일·같은 규칙 판이면 다시 만들지 않는다', [st2.done, st2.same], [0, 1]);
+        const j = JSON.parse(readText(path.join(rootFx, 'data/forms-pdf/x/fields.json'))); delete j.files['1-a.pdf'].rv; j.files['1-a.pdf'].fields = [];
+        fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/x/fields.json'), JSON.stringify(j));
+        const st3 = FF.runFormFields({ root: rootFx, today: '2026-12-14', log: () => {} });
+        eq('  옛 규칙 판으로 만든 0칸 장부는 다시 만든다(소급)', [st3.done, fjOf().fields.length], [1, 1]);
+        eq('  조용히 죽은 꼴(파일 열 개 넘는데 빈칸 찾은 파일이 다섯에 하나 미만)만 경보 — 실측 51개 중 4개 · 고친 뒤 45개 · 파일이 적을 땐 안 운다',
+          [FF.looksDead(51, 4), FF.looksDead(51, 45), FF.looksDead(9, 0), FF.looksDead(10, 2)], [true, false, false, false]);
+        /* 리뷰 2026-12-12 — 도구가 고장난 밤: 파일 열둘에 pdftotext 가 넘어지면 경보(dead) · 그림 만드는 파이썬이 넘어지면 실패로 세고 옛 장부(그림·칸)를 그대로 둔다 */
+        const many = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`m${i}`, [{ file: `m${i}/1-a.pdf` }]]));
+        for (const id of Object.keys(many)) { fs.mkdirSync(path.join(rootFx, 'data/forms-pdf', id), { recursive: true }); fs.writeFileSync(path.join(rootFx, 'data/forms-pdf', id, '1-a.pdf'), '%PDF-표본'); }
+        fs.writeFileSync(path.join(rootFx, 'data/forms-pdf/index.json'), JSON.stringify({ items: { x: [{ file: 'x/1-a.pdf' }], ...many } }));
+        sh2('python3', 'exit 1');
+        const stPy = FF.runFormFields({ root: rootFx, today: '2026-12-15', force: true, log: () => {} });
+        eq('  그림 만드는 파이썬이 넘어지면 실패로 세고 옛 장부는 그대로(그림 0장 장부를 굳히지 않는다)', [stPy.done, stPy.failed.length, fjOf().pages.length, fjOf().fields.length], [0, 13, 1, 1]);
+        sh2('pdftotext', 'exit 1');
+        const stTxt = FF.runFormFields({ root: rootFx, today: '2026-12-16', force: true, log: () => {} });
+        eq('  pdftotext 가 넘어진 밤은 경보를 연다(실패한 파일을 찾은 것으로 세지 않는다) · 미리보기(--dry)는 안 운다', [stTxt.dead, FF.runFormFields({ root: rootFx, today: '2026-12-16', force: true, dry: true, log: () => {} }).dead], [true, false]);
+      } finally { process.env.PATH = oldPath; fs.rmSync(rootFx, { recursive: true, force: true }); }
+    } else eq('  본편 함수(runFormFields)가 있다', false, true);
     /* 2026-11-18 (인계 1 f) — 둘째·셋째 가족 줄 · 밑줄 빈칸 · 날짜 칸 */
     {
       const fam = FF.parseBbox(`<page width="595.2" height="841.8">
@@ -2184,6 +2246,26 @@ console.log('\n■ 일반 수집 예산 (2026-09-29)');
   eq('작업 상한이 단계 상한의 합 + 여유보다 크다', limit > stepCaps.reduce((a, b) => a + b, 0) + OVERHEAD, true);
 }
 
+console.log('\n■ 오래 죽은 게시판은 가볍게 한 번 (2026-12-18 · 예산 8분 중 3~4분을 연결 안 되는 7곳이 먹었다)');
+{
+  const { lightFetchFor, LIGHT_FETCH, STALE_AT: AT } = await import('../collector/source-health.mjs');
+  eq('장부가 없거나 연속 실패가 문턱 아래면 평소대로', [lightFetchFor(undefined), lightFetchFor({ fails: AT - 1, why: '⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT)' })], [null, null]);
+  eq('  활동·재단 — 연결 오류가 문턱을 넘어 이어지면 가볍게(한 번 · 10초)', lightFetchFor({ fails: AT + 1, why: '⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요' }), LIGHT_FETCH);
+  eq('  🔴 문턱의 배수 차례(6·12…회째)는 평소대로 — 느린 게시판이 「가볍게」에 영영 갇히지 않게',
+    [AT, AT * 2, AT * 3].map((n) => lightFetchFor({ fails: n, why: '⚠️ 오류 (TimeoutError)' })), [null, null, null]);
+  eq('  가볍게 = 시도 한 번 · 첫 시도 10초 (0 이면 아예 안 두드린다 — 살아난 것을 못 본다)', LIGHT_FETCH.tries === 1 && LIGHT_FETCH.firstMs >= 5000 && LIGHT_FETCH.firstMs < 20000, true);
+  eq('  🟡(열렸지만 0건)·⛔ robots 는 이미 빠르다 — 손대지 않는다', [lightFetchFor({ fails: 99, why: '🟡 접속은 되지만 장학 공고를 찾지 못함' }), lightFetchFor({ fails: 99, why: '⛔ robots.txt 가 막아 둔 주소' })], [null, null]);
+  eq('  학교 장부(why 없음)는 연속 실패 수만으로', lightFetchFor({ fails: AT + 1 }, { school: true }), LIGHT_FETCH);
+  const src = readText(new URL('../collector/collect.mjs', import.meta.url));
+  eq('수집기가 첫 목록 받기에 그 opts 를 넘긴다(규칙 게시판 포함) — 장부는 지난 실행 것을 읽기만', /const fetchOpts = fetchOptsFor\(s\);/.test(src) && /rowsByRule\(rule, s\.boardUrl, fetchOpts\)/.test(src) && /fetchBoard\(s\.boardUrl, fetchOpts\)/.test(src), true);
+  eq('  건너뛰지는 않는다 — fetchOptsFor 에 return·continue 가 없다(매 실행 한 번은 두드린다)', /function fetchOptsFor\(s\) \{[^}]*\b(?:continue|return \{ skip)/.test(src), false);
+  eq('  리포트에 가볍게 두드린 곳을 적는다(조용히 바꾸지 않는다)', /lightBoards\.length\) lines\.push\(`🪶/.test(src), true);
+  /* 같은 게시판 안의 같은 글 (2026-12-18 · 가천대 128290 이 목록 1·2·3쪽에 고정돼 상세 세 번 · 새 공고 세 번) */
+  eq('한 게시판의 새 글 목록(장학·활동·재단 셋)은 같은 글을 한 번만 담는다(onceEach · urlKey)',
+    /function onceEach\(rows\)[\s\S]{0,200}urlKey\(r\.url\)/.test(src)
+    && /const fresh = onceEach\(/.test(src) && /const freshA = onceEach\(/.test(src) && /const freshE = onceEach\(/.test(src), true);
+}
+
 /* ── 로봇 대기줄 — 옛 커밋에서 시작하지 않는다 (2026-09-30 사고) ───────────────────────
    브라우저 수집이 19곳을 17분 동안 다 돌고 **저장 단계에서 통째로 버려졌다**. 수동 실행 둘이 같은 대기줄
    (concurrency: collector)에 섰는데, 뒤 로봇의 체크아웃 기준(GITHUB_SHA)은 **큐에 들어간 시점**에 굳어서
@@ -2382,6 +2464,14 @@ console.log('\n■ 범위 승격 — 학교 창구 · 겹친 괄호 · 국가근
   /* ① 받는 곳 */
   eq('① 우편·방문으로 받는 곳이 학교 창구(학생처 장학팀)면 맨 「등기우편」 은 재단 쪽 증거가 아니다 — 홍익 신용카드수수료장학 (national 거짓)',
     [k('[장학팀] 2026학년도 2학기 신용카드수수료장학금 신청 안내', hongik).national, !!KE.schoolMailDest(hongik, '홍익대학교')], [false, true]);
+  /* 2026-12-14 화면 점검 · 방송대 학업지속장학 원문 그대로 — 「우편 접수 불가」 를 우편 접수 증거로 세어 방송대 학생만 내는 공고가 44개교에 풀렸다 */
+  const knou = '○ 온라인으로 신청함에 따라 본인 소속지역대학으로 자동 접수 ( 방문 · 우편 접수 불가 )';
+  eq('  「우편 접수 불가」 는 우편 접수 증거가 아니다 — 방송대 학업지속장학 (national 거짓) · 마포 「등기우편 접수(… 일반우편 접수 불가)」 는 그대로 참',
+    [k('2026. 2학기 학업지속장학생 선발 안내', knou, '한국방송통신대학교').national,
+      k('2026 표본 장학생 선발 안내', '5. 접수방법: 방문 및 등기우편 접수(팩스, 이메일, 일반우편 접수 불가)', '연세대학교').national], [false, true]);
+  eq('  다른 부정 꼴도 증거가 아니다 — 충북대 「별도 등기우편 또는 방문 제출하지 않아도 됨」 · 「우편접수 받지 않음」 · 괄호 안 다른 길의 불가(「등기우편 (방문, 팩스 접수 불가)」)는 그대로 참',
+    ['온라인 신청 후 별도 등기우편 또는 방문 제출하지 않아도 됨', '방문접수 (우편접수 받지 않음)', '접수방법 : 등기우편 (방문, 팩스 접수 불가)']
+      .map((t) => k('2026 표본 장학생 선발 안내', t, '연세대학교').national), [false, false, true]);
   eq('  받는 곳 표식만 있는 줄이면 다음 줄을 읽는다 — 외대 송화재단 「5. 제출처 및 문의처」 ↵ 학교 주소 · 장학팀',
     [!!KE.schoolMailDest(songhwa, '한국외국어대학교'), k('(글로벌)(교외) 2026-2학기 송화재단 장학생 모집 공고(~10/13)', songhwa, '한국외국어대학교').national], [true, false]);
   eq('  받는 곳이 시·군·센터면 그대로 재단 쪽 증거다 — 통영시 평생교육과 · 거창군 읍면행정복지센터 · 선원복지고용센터 · 받는 곳 없는 은평구(재단 홈페이지)',
@@ -2898,6 +2988,15 @@ console.log('\n■ 재단·지자체 게시판 (2026-09-26 · 노션 F-13 · 교
   eq('당겨서 새로고침·첫 실행이 받는다', /loadActivities\(\), loadExternal\(\)\]/.test(app) && /^const bootJobs = \[[^\n]*loadExternal\(\)/m.test(app), true);
   eq('못 받아 왔어도 빈 문서', /liveExternal = d \|\| liveExternal \|\| \{ items: \[\], updatedAt: null \}/.test(app), true);
   eq('카드는 한 벌 · 주최를 윗줄에 (마감을 읽은 글은 D-day 도) · 「공고」 를 겹쳐 적지 않는다(2026-10-04 · 구역 제목이 「…새 공고」)', /noticeCardHtml\(n, \{ org: n\.host, dday: n\.deadline \?/.test(app) && !/function externalCardHtml/.test(app), true);
+  {
+    /* 2026-12-11 동국대: 등록 주소는 404(view?nttId=)인데 원문은 바로잡힌 detail/… — 같은 글의 옛 제목이 게시판 공고로 또 떴다 */
+    const src = readText(new URL('../app-live.js', import.meta.url));
+    const fn = src.slice(src.indexOf('function registeredUrlMatcher'), src.indexOf('function boardNoticesForMe'));
+    const B = 'https://www.dongguk.edu/article/JANGHAKNOTICE/';
+    const m = new Function('state', 'registeredList', 'NATIONAL_SCHOLARSHIPS', 'feedOnlyFormal', 'effectiveLinkUrl', `${fn}; return registeredUrlMatcher();`)(
+      { profile: {} }, [{ sourceUrl: `${B}view?nttId=26767258` }], [], () => false, () => `${B}detail/26767258`);
+    eq('바로잡은 원문 주소와 같은 글도 이미 등록된 글이다 (다른 글은 아니다)', [m(`${B}detail/26767258`), m(`${B}view?nttId=26767258`), m(`${B}detail/26767263`)], [true, true, false]);
+  }
   eq('등록된 주소는 뺀다 — 학교 구역과 같은 잣대(registeredUrlMatcher)', (app.match(/registeredUrlMatcher\(\)/g) || []).length >= 2, true);
   eq('글이 없으면 구역이 비어 있다 (빈 문구를 둘 만들지 않는다)', /if \(!mine\.length\) return '';/.test(app.slice(app.indexOf('function externalNoticesHtml'))), true);
 }
@@ -4031,6 +4130,15 @@ console.log('\n■ 성적 단위 환산 (2026-08-30)');
   const MEq = createRequire(import.meta.url)('../match-engine.js');
   const PRq = createRequire(import.meta.url)('../parse-requirements.js');
   const g = (t) => PRq.parseLine(t, false).conds.find((c) => c.kind === 'grade') || null;
+  /* 일부 과목만의 평점은 내 전체 평점과 견줄 수 없다 (12-15 화면 점검 · 가톨릭대 ELP+ — 평점 3.2 학생에게 틀린 ✕) */
+  const sv = (t) => { const p = { gpa: 3.2, year: 3, bracket: 5, status: '재학', credits: 15, school: '가톨릭대학교' };
+    const fd = MEq.fitDetail({ sourceKind: 'auto', eligibility: {}, eligibilityLines: [t], cardRead: { eligibility: [t] } }, p); return fd.unread ? '모름' : fd.fails.length ? '✕' : `✓${fd.met}/${fd.total}`; };
+  const subs = ['ELP+ 과목 평점평균 3.5 이상인 학생', '전공 평점 3.5 이상', '교양과목의 성적 90점 이상', 'ELP+ 과목 평점평균 3.5 이상인 3학년 이상 재학생', '전공 평점 3.5 이상이며 소득 8구간 이하인 학생',
+    '전공 평점 3.5 이상(백분위 90점 이상)', '전공 평점 3.5 이상(4.3 만점 학교는 3.3 이상)', '전공 평점 3.5/4.5 이상 또는 3.3/4.3 이상', '전공 평점평균 3.5점(4.5 만점) 이상', '전공 학점 평균 3.5 이상', '전공과목 학점 3.5 이상', '전공(필수) 평점 3.5 이상'];
+  eq('일부 과목·전공·교양만의 평점이 든 줄은 ✕ 도 ✓ 도 아니다(모름) — 같은 줄의 다른 조건만 맞아 ✓ 가 되지도 않는다',
+    subs.filter((t) => { const r = sv(t); return r === '✕' || /^✓(\d+)\/\1$/.test(r); }), []);
+  eq('  전체 평점을 말하는 줄은 그대로 판정한다',
+    ['전과목 평점 평균 3.5 이상', '전체 교과목 평점 3.5 이상', '이수한 과목 평점 3.5 이상', '직전학기 교과목 평점평균 3.5 이상', '수강과목 평균평점 3.5 이상', '전공 및 교양 과목 평점평균 3.5 이상', '이공계 전공자로 평점 3.5 이상', '전공 12학점 이상 이수하고 평점 3.5 이상'].filter((t) => sv(t) !== '✕'), []);
   const v = (t, gpa) => { const c = g(t); return c ? MEq.judgeCond(c, { gpa }, {}) : '(안 집음)'; };
 
   /* ⚠️ 숫자와 `이상` 사이에 딴 게 낀 것들 — 전부 실제 원문이고 전부 놓치고 있었다 */
@@ -5314,6 +5422,9 @@ console.log('\n■ 신청 공고가 아닌 안내문은 정식 등록하지 않�
     '[국가근로] 2026학년도 2학기 국가(교내)근로장학생 최종선발자 공지', '[장학공지] RE:2026학년도 2학기 하나금융나눔재단 하나장학생 선발결과 안내'].map(caught), [true, true, true, true]);
   eq('  지급 일정·지급 안내 · 설명회 · 보증보험 동의도', ['2026-2학기 주거안정장학금 9월분 지급 일정 안내', '[한국장학재단] 2026학년도 2학기 국가장학금(1유형/다자녀) 지급 안내',
     '[교외] 풀브라이트 미국 유학·연구 장학금 설명회 안내(11/6, 오후 12시)', '2026-2학기 중소기업 취업연계 장학금 서류제출 및 보증보험 동의 안내'].map(caught), [true, true, true, true]);
+  eq('  「선발 확정 공고」 도 — 게시판이 「선발 확...」 으로 자른 제목까지 (전남대 2026-12-11) · 「선발 및 확대 안내」·확정 전 모집은 아니다',
+    ['[장학안내] 2026학년도 국가근로장학금 동계방학 집중근로 장학생 선발 확...', '[장학안내] 2026학년도 국가근로장학금 동계방학 집중근로 장학생 선발 확정 공고',
+      '2026-2학기 근로장학생 선발 확정자 명단', '2026-2학기 근로장학생 선발 확정(1차) 공고', '2026-2학기 근로장학생 선발 확정', '2026학년도 장학생 선발 확대 안내', '2026-2학기 장학생 추가 선발 확정 전 모집 안내'].map(caught), [true, true, true, true, true, false, false]);
   /* 강한 낱말 — 제목에 「[장학금 접수]」·「신청」 이 있어도 안내문이다 */
   eq('  SSAFY 교육생 모집 · 「심포지엄 2026 신청 안내」 는 「접수·신청」 이 붙어도 안내문', ['[장학금 접수] 삼성 청년 SW·AI 아카데미(SSAFY) 모집 안내',
     '공통 세아해암학술장학재단 제1회 차세대 공학연구자 Alumni 심포지엄 2026 신청 안내'].map(caught), [true, true]);
@@ -5520,6 +5631,19 @@ console.log('\n■ 자격 절 고르기 — 이름표 줄 · 짧은 블록 덧�
     'https://wise.dongguk.ac.kr/cmmn/fileDown.do?filename=%EB%B3%B5%EC%A7%80%EC%9E%A5%ED%95%99%EC%83%9D(%EB%B6%80%EB%AA%A8%EC%9E%A5%EC%95%A0%EC%9C%A0%ED%98%95)%20%EC%8B%A0%EC%B2%AD%EC%84%9C(%EC%96%91%EC%8B%9D).hwp&filepath=/files/article/servicenotice/520872/&filerealname=1722741C5C19464AB216CC7AC1190A47.hwp');
   eq('  모르는 사이트의 스크립트는 null(받지 않는다) — deepfetch 가 fetchUrlOf 로 이것을 거치는지는 「첨부 링크 꼴」 절이 잰다',
     AL2.resolveJsDownload("javascript:downGO('a.hwp','/f/','B.hwp');", 'https://www.example.ac.kr/x'), null);
+  /* 중앙대 `onclick="fileDown(this)"` + data-* (2026-12-18 · 경보 #810 — 정식 등록 첨부 6개 중 5개가 이름만 보였다 · 표본은 상세 HTML 그대로) */
+  const cauA = (seq, name) => `<p><a href="#;" class="file-download" data-boardseq="4" data-siteno="2" data-bbsseq="30408" data-fileseq="${seq}" onclick="fileDown(this);" title="첨부파일 다운로드">\n ${name}</a> <button type="button" class="btn_preview" onclick="filePreview(this);" data-fileseq="${seq}" title="새창">미리보기</button></p>`;
+  const cauPage = 'https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&BOARD_SEQ=4&BBS_SEQ=30408';
+  eq('중앙대 `fileDown(this)` 첨부 셋이 data-* 로 각자 받을 주소가 된다(같은 호출 글자로 하나로 뭉개지지 않는다)',
+    AL2.detailAttachments(cauA(1, '붙임1. 자료.pdf') + cauA(2, '붙임2. 안내.pdf') + cauA(3, '붙임3. 서약서 양식.hwp'), cauPage).map((a) => a.url.replace(/^.*\?/, '')),
+    ['BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=1', 'BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=2', 'BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=3']);
+  eq('  scriptOnly — 스크립트를 규칙으로 푼 첨부만(보통 파일 링크·모르는 스크립트는 안 데려온다)',
+    AL2.detailAttachments('<a href="/files/menu-guide.pdf">이용안내.pdf</a>' + cauA(2, '붙임2. 안내.pdf') + '<a href="#" onclick="other(this)">붙임9. 모름.hwp</a>', cauPage, { scriptOnly: true }).map((a) => a.name), ['붙임2. 안내.pdf']);
+  eq('  원문 받기 로봇의 브라우저 길이 그 화면 글자를 scriptOnly 로 읽는다(누르기는 한 공고에 몇 번뿐이다)',
+    /detailAttachments\(html, f\.url\(\) \|\| openUrl, \{ scriptOnly: true \}\)/.test(readText(new URL('../collector/rescue-bodies.mjs', import.meta.url))), true);
+  eq('  data-* 하나라도 없으면·다른 사이트면 짓지 않는다(null)',
+    [AL2.thisCallWithData('javascript:fileDown(this);', 'data-boardseq="4" data-siteno="2" data-bbsseq="30408"', cauPage),
+      AL2.thisCallWithData('javascript:fileDown(this);', 'data-boardseq="4" data-siteno="2" data-bbsseq="30408" data-fileseq="1"', 'https://www.example.ac.kr/x')], [null, null]);
 
   /* ── 2026-11-12 자격 미확보 21건 원인 조사(G1) — 원문은 있는데 화면 문(요건 신호)에서 공고의 유일한 자격 줄이 버려진 두 꼴. 표본은 원문 블록 그대로 ── */
   const MEq = createRequire(import.meta.url)('../match-engine.js');
@@ -6180,6 +6304,9 @@ console.log('\n■ 금액·양식 카드 빈 칸 (2026-11-15)');
     [['fixed', 1000000, 0], ['fixed', 1000000, 0]]);
   eq('  앞 숫자에 단위 없는 범위 「100~150만원」 은 범위다',
     (() => { const a = PA.amountFrom(['지급금액 : 1인 100~150만원']); return [a.kind, a.min, a.max]; })(), ['range', 1000000, 1500000]);
+  eq('  앞 금액에 「원」 이 빠진 범위 「50만~200만 원」 도 범위다 (고대 희망장학금 2026-12-11 — 뒤 금액 하나로 읽어 「200만원」 이 떴다)',
+    ['나. 지원 금액 : 은 1인당 50만~200만 원이며, 지원자 수와 신청 내용에 따라 달라질 수 있습니다.', '장학금액 : 1백만 ~ 2백만원', '장학금액 : 1인당 50만-200만원', '장학금액 : 학기당 50만 ~ 최대 200만원'].map((t) => { const a = PA.amountFrom([t]); return [a.kind, a.min, a.max]; }),
+    [['range', 500000, 2000000], ['range', 1000000, 2000000], ['range', 500000, 2000000], ['range', 500000, 2000000]]);
   /* ② 과장 — 한 갈래를 고르지 않는다 */
   eq('갈린다는 말 + 범위 없음 → 비운다 · 「분야별 상이」 (전남인재육성 — 첨부 표의 「최대 250만원」 이 카드에 떴다)',
     (() => { const a = PA.amountFrom(['- 지급금액: 장학금 분야별 상이']); return [a.kind, a.refused]; })(), ['unknown', 'tiered']);
@@ -7090,6 +7217,18 @@ console.log('\n■ 공고문 첨부에서 자격 읽기 (2026-08-20)');
         AL.detailAttachments('<span>A요강.hwp</span><a href="./downloadBbsFile.do?atchmnflNo=1">다운로드</a> <a href="./previewBbsFile.do?atchmnflNo=1">미리보기</a> <span>포스터.jpg</span><a href="./downloadBbsFile.do?atchmnflNo=2">다운로드</a>', kgu).map((a) => `${a.name}|${a.url.slice(-12)}`),
         AL.detailAttachments('<a href="/ko/downloads/">양식 다운로드</a>', kgu)],
       [[], ['A요강.hwp|atchmnflNo=1'], []]);
+    /* 🔴 뷰어 단추 (2026-11-28 화면 점검 · 상명대 notice.do 6건): `<a href="/flexer/index.jsp?ftype=hwp&attachNo=564563">웹 브라우저에서 바로보기</a>` —
+       주소에 `attachNo` 가 있어 내려받기 꼴로 읽혀 「웹 브라우저에서 바로보기」 라는 첨부가 학생 화면에 떴다. 되돌리면 둘째 줄이 붙는다 */
+    eq('  뷰어 단추(「웹 브라우저에서 바로보기」·「바로보기」·「미리보기」)는 주소가 attachNo 꼴이어도 첨부가 아니다',
+      AL.detailAttachments('<a href="/kor/life/notice.do?mode=download&articleNo=770739&attachNo=564563">2. (홈페이지 게시글) 2026학년도 동계 근로(행정부서) 장학생 신청 안내.hwp</a> <a href="/flexer/index.jsp?ftype=hwp&attachNo=564563" title="새창">웹 브라우저에서 바로보기</a> <a href="/flexer/index.jsp?ftype=pdf&attachNo=2">바로보기</a> <a href="/viewer.do?attachNo=3">미리 보기</a>',
+        'https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=770739').map((a) => a.name),
+      ['2. (홈페이지 게시글) 2026학년도 동계 근로(행정부서) 장학생 신청 안내.hwp']);
+    eq('  재수집 로봇의 브라우저 링크 읽기·브라우저 수집기(linkAttachments)도 같은 판정으로 뷰어 단추를 건너뛴다(실제로 6건을 넣은 길) · 파일 이름은 뷰어 단추가 아니다 · 이름 꼬리 「바로보기」도 뗀다',
+      [/if \(!\/\\\.\(hwp\|hwpx\|pdf[^\n]*continue;\n\s*if \(VIEW_BUTTON\.test\(l\.name\)\) continue;/.test(readText(new URL('../collector/rescue-bodies.mjs', import.meta.url))),
+        ['웹 브라우저에서 바로보기', '웹브라우저로 바로 보기', '미리보기', '바로보기(새창)', '바로보기 안내.hwp', '미리보기용 서식.hwp'].map((t) => AL.VIEW_BUTTON.test(t)),
+        AL.linkAttachments([{ title: '바로보기', url: 'https://e.ac.kr/fileDownView.do?no=1' }, { title: '신청서.hwp', url: 'https://e.ac.kr/fileDown.do?no=1' }], 'https://e.ac.kr/a').map((a) => a.name),
+        /const nm = l\.name\.replace\(\/\\s\*\(\?:미리\|바로\)\\s\?보기\\s\*\$\//.test(readText(new URL('../collector/rescue-bodies.mjs', import.meta.url)))],
+      [true, [true, true, true, true, false, false], ['신청서.hwp'], true]);
     /* 사이트가 파일 이름 뒤에 붙인 꼬리 — 용량·내려받은 횟수·미리보기 (2026-11-25 · 설계 docs/designs/paid-gate-activities.md 6절 ②③).
        꼬리 때문에 이름이 확장자로 끝나지 않아 ① 동아대 국어문화원 글은 첨부 둘이 아예 안 잡혔고(주소는 `downloadRun.do?qcode=…` 보통 링크 · 2026-11-25 페이지를 받아 확인)
        ② 농림축산식품부 글은 잡히고도 문서로 읽히지 않았다(`….hwp &nbsp;&nbsp;&nbsp;(파일 용량 : 1449 KB`). 받을 때 떼고(detailAttachments), 실린 활동 글은 소급한다 */
@@ -7171,6 +7310,26 @@ console.log('\n■ 공고문 첨부에서 자격 읽기 (2026-08-20)');
       [removed, notices.map((n) => n.attachments.length), reg[0].attachments.length], [4, [1, 1, 1], 1]);
     const two = [1, 2].map((n) => ({ url: `https://a.ac.kr/x?n=${n}`, attachments: [{ name: '같은 신청서.hwp', url: 'https://a.ac.kr/f/1.hwp' }] }));
     eq('  두 공고까지는 공통으로 보지 않는다(같은 사업을 두 글로 올린 경우)', [AL.stripSiteChrome([two]), two[0].attachments.length], [0, 1]);
+    /* 12-15 화면 점검 · 계명대 「AI 활용 가이드라인」 — 지난 글에서 이미 걷어 피드엔 새 글 하나뿐이라 셋이 안 차고 다시 샜다. 받아 둔 원문 장부(통째 첨부가 남아 있다)를 **세기만** 한다 */
+    {
+      const guide = { name: 'AI 활용 가이드라인', url: 'https://www.kmu.ac.kr/upload/down/03/KMU_AI_guideline.pdf' };
+      const kmu = (n, pageNo = 1) => `https://www.kmu.ac.kr/uni/main/page.jsp?pageNo=${pageNo}&pageRef=${n}&cmd=2&parm_bod_uid=${n}`;
+      const form = { name: '멘토 활동계획서 양식.hwp', url: 'https://www.kmu.ac.kr/programs/common/com_download.jsp?parm_file_uid=130414' };
+      const live = () => [{ url: kmu(272446), attachments: [form, guide] }];
+      const past = [272058, 272219].map((n) => ({ url: kmu(n), attachments: [guide] }));
+      const one = live();
+      eq('  지난 글에서 이미 걷은 공통 링크가 새 글 하나에 다시 붙어도 뺀다(원문 장부와 함께 센다 · 장부는 안 고친다)',
+        [AL.stripSiteChrome([one], undefined, past), one[0].attachments.map((x) => x.name), past[0].attachments.length], [1, ['멘토 활동계획서 양식.hwp'], 1]);
+      const rec = { name: '추천서.hwp', url: 'https://www.gachon.ac.kr/bbs/kor/478/1/download.do' };
+      const two2 = [{ title: '장학생 모집', url: 'https://www.gachon.ac.kr/bbs/kor/478/1/artclView.do', attachments: [rec] }];
+      eq('  한 글이 다른 꼴의 주소로 장부에 쌓여도(같은 제목) · 다른 학교가 옮겨 실어도 진짜 첨부는 남는다',
+        [AL.stripSiteChrome([two2], undefined, [{ title: '장학생 모집', url: 'https://www.gachon.ac.kr/kor/7986/subview.do?nttId=1', attachments: [rec] }, { title: '장학생 모집', url: 'https://www.gachon.ac.kr/kor/9999/subview.do?nttId=1', attachments: [rec] }, { title: '[교외] 다른 제목', url: 'https://scc.sogang.ac.kr/1', attachments: [rec] }]), two2[0].attachments.length], [0, 1]);
+      const same = live();
+      eq('  같은 글이 쪽 번호만 다른 주소로 장부에 여러 번 있어도 한 글이다 — 진짜 첨부를 걷지 않는다',
+        [AL.stripSiteChrome([same], undefined, [2, 3, 4].map((p) => ({ url: kmu(272446, p), attachments: [form] }))), same[0].attachments.length], [0, 2]);
+      for (const f of ['collect.mjs', 'browser-collect.mjs', 'auto-register.mjs', 'heal-feed.mjs'])
+        eq(`  ${f} 가 원문 장부를 함께 센다`, /stripSiteChrome\([^\n]*, undefined, pastNotices\(\)\)/.test(readText(new URL('../collector/' + f, import.meta.url))), true);
+    }
     eq('  화면 틀 글자가 그대로 남은 이름(`\' + fileItem.fileNm + \'`)은 첨부가 아니다',
       AL.linkAttachments([{ title: "' + fileItem.fileNm + '", url: 'https://kep.kookmin.ac.kr/com/cmsv/FileCtr/fileDefaultDownload.do?fileNo=' }], 'https://kep.kookmin.ac.kr/x').length, 0);
     for (const f of ['collect.mjs', 'browser-collect.mjs', 'auto-register.mjs']) {
@@ -8560,6 +8719,9 @@ console.log('\n■ 금액 산정 — 부풀리지 않는가 (2026-08-27)');
     kindOf(['- 총 장학금액: 총 5천만원', '- 지급기준']), 'unknown');
   eq('총액과 1인당이 같이 있으면 1인당을 쓴다',
     wonOf(['장학금액 : 총상금 3천만원, 1인당 200만원 기준']), 2000000);
+  eq('  괄호 속 1인당도 — 「총 50,000,000원(1인당 500,000원씩 총 100명 선발)」 (2026-12-07 화면 점검 · 숭실 성적향상장학금 원문 줄 · 시트 머리에 5,000만원) · 「1인당(최대) 200만원」·「200만원(1인당)」은 그대로',
+    [wonOf(['1. 장학금액: 총 50,000,000원(1인당 500,000원씩 총 100명 선발)']), wonOf(['장학금액: 1인당(최대) 200만원']), wonOf(['장학금액: 200만원(1인당)']),
+      wonOf(['장학금액: 100만원(1인 1회 연간 최대 300만원)']), wonOf(['장학금액: 학기당 200만원 (1인당 연간 400만원)']), wonOf(['장학금액: 1인당 200만원 (총 1억원)'])], [500000, 2000000, 2000000, 1000000, 2000000, 2000000]);   // 뒤 셋 — 리뷰 반례: 앞 금액이 연간 합계·총액으로 부풀지 않는다
   /* ①-2 🔴 인원 × 예산 표 (2026-09-15 — 울산연구원 하반기 공고문 HWP · 노션 F-9).
         `총·예산` 낱말이 없는 지급 계획표가 글자로 뽑히면 칸마다 줄이 갈라져 나온다.
         그대로 읽으면 1억 8천만원이 1인당 장학금이 됐다(실측). 아래는 실제 원문 줄이다. */
@@ -11080,6 +11242,43 @@ console.log('\n■ 이어보기 판정 (2026-09-09)');
   eq("'학부' 가 함께 적힌 줄도 아니다", PR.gradTarget('본교 재학생 (학부 및 대학원생)'), null);
   eq("'대학원생' 은 '대학생' 을 품지 않는다 (되돌림 방지)",
     PR.gradTarget('국내 대학원 박사과정 첫 번째 학기 재학자'), 'body');
+  /* 11-29 화면 점검 · 전북대 앵커사업단 근로장학생 — 「(학부생) 평점 1.88 이상」 옆의 「(대학원생) 성적 3.5점 이상」 이 학부 4학년 3.2 학생에게 ✕ 였다 */
+  eq('괄호 이름표 「(대학원생) …」 도 표의 한 칸이다', PR.gradTarget('(대학원생) 직전 학기 성적이 3.5점 이상인 학생'), 'label');
+  eq('…그래서 학부생에게 대학원 성적 기준으로 ✕ 를 내지 않는다',
+    ME.fitDetail({ id: 't', name: 't', type: '교내', eligibility: { selective: true }, eligibilityLines: ['(학부생) 직전 학기 평점이 1.88(70점) 이상인 학생', '(대학원생) 직전 학기 성적이 3.5점 이상인 학생'] },
+      { school: '전북대학교', track: 'humanities', major: '경영학과', year: 4, status: '재학', gpa: 3.2, credits: 14, bracket: 6, flags: [], common: {} }).fails.length, 0);
+  eq('「(대학원생 제외)」·맨 앞 「(대학원생 포함)」 은 이름표가 아니다', [PR.gradTarget('본교 재학생 (대학원생 제외)'), PR.gradTarget('(대학원생 포함) 본교 재학생')], [null, null]);
+  eq('🔴 괄호 이름표라도 대학원 과정을 말하는 줄은 대상 문장 — 괄호 꼴만 쓴 대학원 전용 공고는 학부생에게 여전히 미달 (리뷰 11-29)',
+    [PR.gradTarget('(대학원생) 석사과정 재학생'),
+      ME.fitDetail({ id: 't', name: 't', type: '교내', eligibility: { selective: true }, eligibilityLines: ['(대학원생) 석사과정 재학생', '(대학원생) 직전 학기 성적 3.5 이상'] },
+        { school: '전북대학교', track: 'humanities', major: '경영학과', year: 4, status: '재학', gpa: 3.2, credits: 14, bracket: 6, flags: [], common: {} }).fails.length > 0],
+    ['body', true]);
+
+  /* 12-10 화면 점검 · OK배정장학재단 — 학위 이름만 적은 이름표(「(박사)」·「석사/석박통합:」)를 몰라 학부생에게 박사 평점이 ✕ · 「박사과정인가요?」 에 「아니요」 하면 미달이었다(원문 카드 줄 그대로) */
+  eq('학위 이름만 적은 이름표도 표의 한 칸이다',
+    ['(석사/석박통합) 현재과정 및 직전과정(학부) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생', '석사/석박통합: 현재 재학 중인 과정에서 1개 학기 이상 성적을 보유한 학생',
+      '박사: 현재과정(박사) 및 직전과정(석사) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생', '박사 27-1학기 입학예정자: 석사 및 학부 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생',
+      '대학원생(석사/석박통합/박사): 본인 또는 형제자매 소득분위 8분위 이내인 학생', '석사 또는 박사 : 평점 4.0 이상', '박사 2027년 1학기 입학예정자: 평점 4.0 이상'].map(PR.gradTarget), Array(7).fill('label'));
+  eq('  학사가 낀 이름표·과정 이름·대상 문장은 이름표가 아니다',
+    ['(학사/석사) 평점 3.0 이상', '석사 이상: 평점 3.0 이상', '석사 학위 소지자: 우대', '석사과정: 평점 3.5 이상', '(박사) 2026-2학기에 박사과정 재학 중인 학생', '박사: 학부생도 지원 가능'].map(PR.gradTarget), [null, null, 'body', 'body', 'body', null]);
+  {
+    const docLine = '(박사) 2026-2학기에 박사과정 재학 중이거나 2027-1학기 입학예정인 학생';
+    const noAsk = (line) => ({ line, q: '박사과정에 재학 중인가요?', options: [{ label: '예', verdict: 'yes' }, { label: '아니요', verdict: 'no' }], fact: null });
+    const okLines = ['(학부) 현재과정(학부) 전체평점 3.0/4.5 이상인 학생', '(박사) 현재과정(박사) 및 직전과정(석사) 전체평점이 각각 4.0/4.5(3.7/4.3) 이상인 학생', docLine];
+    const mk = (lines) => ({ id: 'ok', name: 't', type: '교외', eligibility: { selective: true }, eligibilityLines: lines, cardRead: { eligibility: lines, asks: [noAsk(docLine)] } });
+    const me = { school: '서울시립대학교', track: 'humanities', major: '', year: 3, status: '재학', gpa: 3.2, credits: 14, bracket: 6, flags: [], common: {}, lineAnswers: { ok: { [ME.aiLineKey(docLine)]: '아니요' } } };
+    eq('  🔴 학부도 받는 공고 — 박사 칸의 평점·「박사과정인가요? 아니요」 로 학부생이 미달이 되지 않는다 · 그 칸은 묻지도 않는다',
+      [ME.fitDetail(mk(okLines), me).fails, ME.gradCellOf(mk(okLines), docLine, me), ME.gradCellOf(mk(okLines), okLines[0], me)], [[], true, false]);
+    eq('  …대학원 전용 공고(학부를 말하는 줄이 없다)의 대상 문장은 그대로 미달이다', [ME.fitDetail(mk([docLine]), me).fails.length, ME.gradCellOf(mk([docLine]), docLine, me)], [1, false]);
+    /* 리뷰 12-10 — 실데이터 줄 그대로 */
+    const own = ['학사 4학년 이상, 석사·박사 과정생', '2026학년도 2학기 정규학기 등록 재학생(휴학생, 수료생, 대학원과정 연구등록생 제외)'];
+    eq('  과정 이름이 스치기만 한 줄은 학생 자신의 줄 — 계속 묻는다', own.map((l) => ME.gradCellOf(mk([okLines[0], l]), l, me)), [false, false]);
+    eq('  「학부생은 지원 불가」 는 학부도 받는다는 말이 아니다 — 대학원 전용 공고의 「아니요」 는 미달 그대로',
+      [ME.gradCellOf(mk([docLine, '학부생은 지원 불가']), docLine, me), ME.fitDetail(mk([docLine, '학부생은 지원 불가']), me).fails], [false, [docLine]]);
+    eq('  학부도 받는 공고의 「석사과정: 평점 4.0 이상」 도 학부생에게 ✕ 가 아니다', ME.fitDetail(mk([okLines[0], '석사과정: 평점 4.0 이상']), me).fails, []);
+    eq('  석사·박사 칸만 있고 학부 이야기가 없는 공고는 남은 줄(국적)만으로 높은 적합도를 내지 않는다',
+      ME.fitDetail(mk(['대한민국 국적을 가진 학생', '석사: 평점 3.5 이상', '박사: 평점 4.0 이상']), { ...me, nationality: 'korean' }).unread, true);
+  }
 
   const prof = (major, track) => ({ name: 't', school: '경희대학교', campus: '서울캠퍼스',
     track, major, year: 3, status: '재학', gpa: 4.0, credits: 15, bracket: 4, region: 'seoul',
@@ -11128,6 +11327,18 @@ console.log('\n■ 이어보기 판정 (2026-09-09)');
   eq('「학사, 석사ㆍ박사과정에 재학 중인 학생」 — 학부생에게 미달이 아니다 · 「학사 학위 소지자」는 학부가 아니다',
     [bothFd.fails.length, PR.mentionsUndergrad('학사, 석사ㆍ박사과정에 재학 중인 학생'), PR.mentionsUndergrad('대학원 학·석·박사 과정 재학생'), PR.mentionsUndergrad('학사 학위 소지자로서 대학원 진학 예정자')],
     [0, true, true, false]);
+}
+
+/* ── 7번 화면 점검 기록 (2026-12-11 개발자 지시 · 관리자 「로봇」 탭) ── */
+{
+  console.log('\n■ 화면 점검 기록 — 관리자 화면');
+  const SL = await import('../tools/screen-review-log.mjs');
+  const rec = (at, o) => ({ at, seen: ['공고'], fixed: [{ t: '보인 것', why: '원인', how: '조치' }], ask: [], missed: [], ...o });
+  eq('꼴이 맞으면 통과 · 빈 원인·날짜 꼴·빠진 칸은 거절',
+    [rec('2026-12-11'), rec('2026-12-11', { fixed: [{ t: '보인 것', why: '', how: '조치' }] }), rec('12-11'), rec('2026-99-99'), { at: '2026-12-11', seen: [] }, null].map((r) => SL.problemsOf(r).length > 0), [false, true, true, true, true, true]);
+  const two = SL.addRecord(SL.addRecord(null, rec('2026-12-11')), rec('2026-12-10'));
+  const again = SL.addRecord(two, rec('2026-12-11', { seen: ['가', '나'] }));
+  eq('날짜 차례로 쌓이고 · 같은 날은 새것으로 바꾼다(다른 날은 그대로)', [two.items.map((x) => x.at), again.items.length, again.items[1].seen.length, again.items[0].seen.length], [['2026-12-10', '2026-12-11'], 2, 2, 1]);
 }
 
 /* ── 화면이 두 곳에서 다른 말을 하지 않는다 (2026-09-10 신설 · 코드 리뷰) ──────────
@@ -13666,9 +13877,20 @@ console.log('\n■ 자격 판정 전수 대조 — 틀린 ✓·틀린 ✗ (2026-
       mark('2026학년도 2학기 기준 8학기(건축학과 10학기, 약학부(제약학과, 약학과) 12학기) 이내 재학생'),
       mark('직전학기 취득학점 (계절학기 제외) 이 15학점 (졸업이수학점이 120인 대상학부 (과) 는 14학점 / 최종직전학기는 9학점) 이상'),
       mark('일반 8학기 이내(6년제 의약학계열 12학기 이내)인 학생'),
-      mark('2026학년도 2학기 기준 정규학기 2학기~8학기 이내 재학생(건축학부 건축학전공은 2~9학기 이내)')].map((v) => v !== 'no'), [true, true, true, true, true]);   // 넷째 — 2026-11-25 실화면(경희대 Cheer-up · `이내(` 뒤 괄호)
+      mark('2026학년도 2학기 기준 정규학기 2학기~8학기 이내 재학생(건축학부 건축학전공은 2~9학기 이내)'),
+      mark('정규등록 8학기 이내인 학생(건축학부 건축학전공은 정규등록 10학기 이내인 학생)'),
+      mark('8학기 이내 재학생(건축학과는 정규학기 10학기 이내)')].map((v) => v !== 'no'), [true, true, true, true, true, true, true]);   // 여섯째 — 2026-12-07 화면 점검(숭실 성적향상장학금 카드 줄 · 무리 이름과 숫자 사이에 「정규등록」)   // 넷째 — 2026-11-25 실화면(경희대 Cheer-up · `이내(` 뒤 괄호)
   eq('  같은 뜻의 쉼표 꼴도 — 「일반 8학기 이내, 6년제 의약학계열 12학기 이내인 학생」(2026-11-26 실화면 · 경희대 Cheer-up 카드가 괄호를 쉼표로 다시 씀)',
     [mark('일반 8학기 이내, 6년제 의약학계열 12학기 이내인 학생'), mark('8학기 이내, 의약학계열 12학기 이내, 건축학과 10학기 이내 재학생'), mark('8학기 이내, 간호학과 재학생')], ['ok', 'ok', 'no']);   // 셋째는 대조군 — 쉼표 뒤가 제 숫자 없는 학과면 요건
+  eq('무리 이름표 줄은 그 무리만의 기준이다 — 인문계 3학년 14학점에게 ✕ 가 아니다 (2026-12-03 화면 점검 · 경희대 융합인재·스타트업장학 카드 줄 그대로)',
+    [mark('일반학과 8학기, 건축 10학기, 의·약학 12학기 이내인 학생'), mark('의·약학계열은 직전학기 15학점 이상 취득한 학생'),
+      mark('의약학계열(6년제 학과): 직전학기 취득학점이 15학점 이상이고 평균평점이 2.0 이상인 학생'),
+      mark('일반 학생(의약학계열(6년제 학과), 교환학생, 장기현장연수학생 제외): 직전학기 취득학점이 12학점 이상이고 평균평점이 2.0 이상인 학생'),
+      mark('교환학생·장기현장연수학생: 9학점 이상 이수하고 해당 과목을 Pass한 학생')], ['ok', null, null, 'ok', null]);
+  eq('  대조군: 그 무리 학생에겐 뒤 기준을 판정한다 · 이름표가 무리가 아니면(「대상 학과:」) 학과 요건 그대로',
+    [mark('의·약학계열은 직전학기 15학점 이상 취득한 학생', { track: 'medical', credits: 14 }), mark('의약학계열(6년제 학과): 직전학기 취득학점이 15학점 이상', { track: 'medical', credits: 16 }),
+      mark('대상 학과: 간호학과'), mark('지원학과: 간호학과'), mark('지원학과: 간호학과', { major: '간호학과', track: 'medical' }),
+      mark('교환학생 지원자격: 평점 3.5 이상', { gpa: 3.2 })], ['no', 'ok', 'no', 'no', 'ok', 'no']);   // 넷째~여섯째 — 리뷰 반례(이름표: 값 · 교환학생으로 시작하는 다른 이름표)
   eq('  🔴 대조군: 쉼표 앞뒤 숫자가 같으면 학과 요건을 되풀이한 것이다 — 걷으면 아무 학과나 ✓ (리뷰 2026-11-26)',
     [mark('2학기 이상 재학, 컴퓨터공학과 2학기 이상 재학생'), mark('직전학기 12학점 이상, 체육학과 12학점 이상 재학생')], ['no', 'no']);
   eq('  🔴 대조군: 그 무리로 좁히는 괄호(「…에 한함」·「… 이수자」)는 요건이다 — 걷으면 아무 학과나 ✓ (리뷰 2026-11-25)',
@@ -13678,6 +13900,10 @@ console.log('\n■ 자격 판정 전수 대조 — 틀린 ✓·틀린 ✗ (2026-
   eq('예시 괄호 `(ex. 건축학과 / 한의예과 등)` 은 학과 요건이 아니고, 「학제가 5·6년인 전공에 한하여」 줄은 그 학제가 아니면 모름(휴학생도)',
     [mark('학제가 5년 혹은 6년인 전공에 한하여, 각각 2~4학년과 2~5학년에 재학중인 자 (ex. 건축학과 / 한의예과 등)'),
       mark('학제 5~6년인 전공에 한하여, 각 2~4학년과 2~5학년에 재학 중인 학생 지원 가능', { status: '휴학' })], [null, null]);
+  eq('  같은 갈래의 「N년제 또는 M년제 전공의」 꼴도 — 3학년에게 ✕ 가 아니다 (2026-12-08 화면 점검 · 운해장학재단 카드 줄 · 원문 「5년제 또는 6년제 전공의 경우 4학년생도 신청 가능」)',
+    [mark('5년제 또는 6년제 전공의 4학년생'), mark('5년제 또는 6년제 전공의 경우 4학년생도 신청 가능'), mark('5년제 또는 6년제 전공의 4학년생', { major: '건축학과', year: 4 }), mark('5·6년제 학과 4학년생')], [null, null, 'ok', null]);   // 셋째는 대조군 — 그 학제 학생에겐 학년을 판정한다
+  eq('  🔴 대조군: 줄 머리가 아닌 5·6년제 · 빼는 말이 든 줄은 모두의 요건이다 — 여전히 ✕ (리뷰 12-08)',
+    [mark('1학년 재학생(5년제 또는 6년제 학과 제외)'), mark('4년제, 5년제 또는 6년제 학과 재학생', { status: '휴학' })], ['no', 'no']);
   eq('「이공·상경·인문사회 계열 전공자」 — 공학·자연계 ✓ · 예체능 ✕ (전엔 맨 앞 이공이 빠져 공학 ✕)',
     ['engineering', 'science', 'arts'].map((track) => mark('대한민국 국적이며, 4년제 국내 정규대학에 재학 중인 학부생으로, 이공·상경·인문사회 계열 전공자', { track, major: '' })), ['ok', 'ok', 'no']);
   eq('「단, ○○ 학생은 …」 예외 줄은 그 무리가 아닌 학생에게 ✕ 가 아니다 · 우대·가산점 줄 · 장학금 이름 나열 줄도',
@@ -13729,6 +13955,10 @@ console.log('\n■ 자격 판정 전수 대조 — 틀린 ✓·틀린 ✗ (2026-
       === MEq.fitDetail({ eligibilityLines: ['학부 2, 3학년 재학생'] }, base).pct, true);
   eq('학과 이름 자리의 `대상`·`학년`·`소속` 은 이름이 아니다',
     ['졸업이수학점이 120인 대상학부 재학생', '1, 2학년학부 재학생도 지원 가능', '소속학과 재학생'].map((l) => ((PRq.parseLine(l, false).conds.find((c) => c.kind === 'major') || {}).names || []).length), [0, 0, 0]);
+  eq('학과 이름 자리의 `참여` 는 이름이 아니다 — 사업 참여학과 명단은 붙임에 있다 (11-29 화면 점검 · 전북대 앵커사업단: 모든 학생 ✕)',
+    ['전북대학교 앵커 Track Ⅰ-1 참여학과(부)에 소속된 재학생', '지원대상: 전북대학교 앵커 Track Ⅰ-1 참여학과(부) 소속 재학생'].map((l) => ((PRq.parseLine(l, false).conds.find((c) => c.kind === 'major') || {}).names || []).length), [0, 0]);
+  eq('…그렇다고 「재학」 하나로 ✓ 도 아니다 — 명단을 모르는 참여학과 줄은 모름 (리뷰 11-29 · 틀린 안심)',
+    ['전북대학교 앵커 Track Ⅰ-1 참여학과(부)에 소속된 재학생', 'LINC 사업 참여학과 재학생'].map((l) => MEq.fitDetail({ id: 't', name: 't', type: '교내', eligibility: { selective: true }, eligibilityLines: [l] }, base).met), [0, 0]);
 
   /* ⑧ 🔴 정답표 — 사람이 읽은 판정과 엔진이 같은가 (예방 장치).
      규칙을 고쳐 판정이 바뀌면 여기서 빨간불이 난다. 의도한 변화면 표를 다시 읽고
@@ -14633,6 +14863,14 @@ return { submitChannelKind, submitChannelLabel, hasPortalName };`)();
   eq('🔴 이름표가 신청 방법이고 값이 메일이면 받는다(한국건설교통신기술협회 요강 PDF 글자층 · 동사 없음) — 이름표 없는 메일 줄·문의 줄은 그대로 안 받는다',
     [take('ㅇ 신청방법 : 이메일(kcna@kcna.or.kr) 및 우편(등기)'), take('신청방법 : 방문 접수 (문의 : scholarship@hufs.ac.kr)'), take('신청방법 : 이메일 문의 후 방문(kcna@kcna.or.kr)')],
     [true, false, false]);
+  eq('🔴 신청방법 값이 「… 이메일로 신청(주소)」 이면 받는다 (2026-12-16 화면 점검 · 서강대·동국대 봉앤설 원문 줄 그대로 — 못 읽어 메일 버튼이 없고 재단 접수인데 한 학교에만 보였다) — 「메일로 신청 불가」·담당자 줄은 그대로 안 받는다',
+    [take('5. 신청방법: 지원자 본인이 이메일로 신청( scholar@bongnsul.com )'), take('4. 신청 방법 : 지원자 본인이 이메일로 신청(scholar@bongnsul.com)'),
+      take('신청방법 : 방문 접수, 이메일로 신청 불가 (scholarship@hufs.ac.kr)'), take('ㅇ 신청방법 : 장학팀 담당자 이메일로 신청 (yuzu@hongik.ac.kr)'), take('지원자 본인이 이메일로 신청(scholar@bongnsul.com)')],
+    [true, true, false, false, false]);
+  eq('  메일이 보조 길이거나 학교가 대신 내는 줄은 안 받는다 · 조건부 「불가 시」·신청방법이 메일인 줄의 「마감 후 … 불가」는 그대로 받는다 (리뷰 12-16)',
+    [take('신청방법: 홈페이지 온라인 신청 / 해외 체류자에 한해 이메일로 신청(a@b.kr)'), take('신청방법: 학교에서 재단 이메일로 신청(a@b.kr)'), take('신청방법: 방문 제출 (이메일로는 접수 불가) a@b.kr'),
+      take('신청서를 apply@a.or.kr 로 제출 (이메일 제출 불가 시 우편 제출)'), take('신청방법: 이메일 접수(apply@a.or.kr) ※ 마감 후 이메일 접수 불가')],
+    [false, false, false, true, true]);
 
   /* 🔴 버려야 하는 줄 — 전부 실제로 나온 것이다 */
   eq('문의처 줄은 접수처가 아니다',
@@ -14662,6 +14900,26 @@ return { submitChannelKind, submitChannelLabel, hasPortalName };`)();
     ' ※홈페이지에서 신청서 출력 후 근로부서 담당자 서명한 PDF파일 이메일 제출',
     '   <이메일 제출처: hajinpark@smu.ac.kr >',
   ];
+  {
+    /* 2026-12-05 화면 점검 · 서울과기대 공로장학금 원문 줄 그대로 — 신청은 통합정보시스템, 메일은 장학팀이 추가 자료를 요청할 때만. '메일 접수 공고'로 떴다 */
+    const ST = ['◦ 신청방법: 과기대 학생포탈→통합정보시스템→학사→장학→공로장학신청 (※ 공로장학금 신청 매뉴얼 참조)', '◦ 기타 문의: 장학복지팀(☎02-970-6054)',
+      '※ 공로장학금은 통합정보시스템에 제출서류 업로드 및 신청이 원칙이며, 학생이 통합정보시스템에 제출한 자료가 미비 하여 장학복지팀에서 추가 자료를 요청할 시 , "대회 관련 설명 자료 등"을 별도제출 해야함',
+      '* 추가 서류 제출처: 메일( janghak@seoultech.ac.kr ) 발송 후 전 화 ( 02-970-6054 ) 요망'];
+    eq('신청은 시스템이고 메일은 「추가 서류 제출처」면 접수처가 아니다 (서울과기대 공로장학금 원문) · 대조군: 신청방법이 메일이면 추가 서류 줄이 있어도 받는다',
+      [findApplyEmail(ST.join('\n')), findApplyEmail('신청방법: 이메일 접수\n※ 추가 서류 제출처: 메일(a@b.ac.kr)로 제출')?.email], [null, 'a@b.ac.kr']);
+    eq('  🔴 「추가 서류」 는 메일 줄 자신에서만 센다 — 제출서류 목록의 「추가 서류(해당자)」 가 뒤의 진짜 접수 메일을 지우지 않는다(리뷰 12-05)',
+      [findApplyEmail('신청방법: 홈페이지 온라인 신청\n제출서류: 신청서, 추가 서류(해당자)\n서류 제출: 이메일(jang@univ.ac.kr)')?.email], ['jang@univ.ac.kr']);
+  }
+  {
+    /* 2026-12-03 화면 점검 · 서강대 서울카리타스장학회 원문 그대로 — 주소가 신청방법 두 줄 아래 따로 있다. 못 읽어 첨부(재단 안내문)의 재단 주소가 들어갔다 */
+    const SG = ['5. 신청방법: 모든 서류를 하나의 PDF 파일로 만들어 학생지원팀 이메일로 제출', '', '메일 및 파일제목: 서울카리타스장학회 장학금 신청_이름_학번', '', '이메일: sgs8730@sogang.ac.kr', '',
+      '6. 제출서류: 자세한 사항은 반드시 첨부의 안내문 참조', '7. 문의: 서울카리타스장학회 02-727-2242, caritas0927@hanmail.net / 학생지원팀 02-705-8730'];
+    eq('신청방법 줄이 「이메일로 제출」이면 바로 아래 「이메일: …」 줄이 접수처다 (서강대 원문) · 근거 문장에 신청방법 줄을 같이 남긴다',
+      [findApplyEmail(SG.join('\n'))?.email, /신청방법/.test(findApplyEmail(SG.join('\n'))?.source || '')], ['sgs8730@sogang.ac.kr', true]);
+    eq('  대조군: 신청방법이 메일이 아니거나 · 사이에 새 번호 절·문의 줄이 끼면 받지 않는다',
+      [findApplyEmail('5. 신청방법: 학생포털 온라인 신청\n이메일: a@b.ac.kr'), findApplyEmail('5. 신청방법: 이메일로 제출\n6. 문의\n이메일: a@b.ac.kr'),
+        findApplyEmail('신청방법: 이메일로 제출\n담당자 연락처\n이메일: a@b.ac.kr'), findApplyEmail('- 이메일 : a@b.ac.kr')], [null, null, null, null]);
+  }
   eq('🔴 신청은 시스템 · 메일은 선발 뒤 서류 — 접수 메일로 잡지 않는다 (상명대 원문)', findApplyEmail(SMU.join('\n')), null);
   eq('  (메일 줄 하나만 보면 받는 줄이다 — 글 전체를 보는 것이 하는 일)', take(SMU[6]), true);
   eq('  선발자 안내 줄이 없으면(뽑힌 뒤 단계가 아니면) 그대로 받는다',
@@ -15177,6 +15435,9 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
     const fn = new Function('unent', `${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${grab('const ACT_TAG', '/* 제목 괄호 속 대상')}; return { activityTitle, benefitShort, benefitItems };`)((x) => String(x));
     /* 카드 제목의 날짜·기간 — 세 갈래 카드가 부르는 한 곳 (2026-10-05 개발자 지적 "제목에 날짜 들어간 거 아직도 있는데") */
     const TD = new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; return splitTitleDates;`)();
+    eq('빗금 뒤의 마감 조각도 뗀다(동국대 WISE · 12-15 화면 점검) · 날짜가 아닌 빗금은 그대로',
+      [TD('2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)'), TD('장학생 선발(1학년/~3학년 대상)').title],
+      [{ title: '2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학)', dates: ['~12.20.(일) 까지 신청'] }, '장학생 선발(1학년/~3학년 대상)']);
     const T = (x) => TD(x).title;
     eq('  제목 날짜 — 괄호 안이 기간뿐이면 괄호째 (`(~8/3)` `(9.11~9.28)` `(10/5 마감)` `(~2026.11.11.(수))` `(~10.8.목 17시)`)',
       ['염곡문화재단 장학생 선발 안내(~8/3)', '원전 장학금 신청안내 (9.11~9.28)', '발전기금 장학생 선발 안내(10/5 마감)', '대산농촌재단 장학생 선발 안내(~2026.11.11.(수))', '인재육성 장학생 선발 안내(~10.8.목 17시)'].map(T),
@@ -15190,6 +15451,14 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
     eq('  게시판이 자른 제목의 날짜 꼬리(`(2026.11.25...`)를 뗀다 (2026-11-25 실화면 · 경희대 Cheer-up) · 날짜인지 모르는 꼬리(`(2...`)·다른 말이 섞인 꼬리는 그대로',
       ["교외 주거비 지원장학 'Cheer-up 장학' 신청 안내(2026.11.25...", '장학생 선발 안내(11/2(월)~11…', '장학생 선발 안내(2...', '장학생 선발 안내(서울캠퍼스 11.25...', '장학생 선발 안내(3~4...', 'TOEIC 장학(900~990...'].map(T),
       ["교외 주거비 지원장학 'Cheer-up 장학' 신청 안내", '장학생 선발 안내', '장학생 선발 안내(2...', '장학생 선발 안내(서울캠퍼스 11.25...', '장학생 선발 안내(3~4...', 'TOEIC 장학(900~990...']);
+    eq('  대괄호로 연 날짜 꼬리도 — 「…선발 안내 [12.8.(화)~...」 (2026-12-08 화면 점검 · 전남대 응원장학) · 날 없는 대괄호 꼬리는 그대로',
+      ['[장학안내] 2026학년도 2학기 응원장학생 선발 안내 [12.8.(화)~...', '장학생 선발 안내 [2차...'].map(T),
+      ['[장학안내] 2026학년도 2학기 응원장학생 선발 안내', '장학생 선발 안내 [2차...']);
+    eq('  자동 등록이 70자로 자른 제목 — 말줄임 없이 닫는 괄호만 떨어진 날짜 꼬리도 뗀다 (2026-12-05 화면 점검 · 건국대 사랑나눔 「…선발 안내(12」 로 보였다) · 닫힌 괄호·날 없는 꼬리는 그대로',
+      ['[교외][생활비] 2026학년도 하반기 사랑의열매-바로바로론 바로바로론 사랑나눔장학생 선발 안내(12. 9. ~ 12. 12.', '[교내][등록금] 2026학년도 2학기 복지장학금 신청 안내(10. 26.(월) 09:00 ~ 2026. 11. 9.(월) 0', '장학생 선발 안내(3~4', '장학 안내(11월)'].map(T),
+      ['[교외][생활비] 2026학년도 하반기 사랑의열매-바로바로론 바로바로론 사랑나눔장학생 선발 안내', '[교내][등록금] 2026학년도 2학기 복지장학금 신청 안내', '장학생 선발 안내(3~4', '장학 안내(11월)']);
+    eq('  닫히지 않은 첫 괄호부터만 뗀다 — 앞의 닫힌 괄호 `(1)` 은 남긴다 · 시각 꼬리 `(~12/7 월 15시` · 뗀 뒤 남은 `~` 도 지운다 (리뷰 12-05)',
+      ['장학생 모집(1)(12.9', '장학생 모집 공고(~12/7 월 15시', '장학 안내(12.9)~(12.10'].map(T), ['장학생 모집(1)', '장학생 모집 공고', '장학 안내']);
     eq('  띄어 쓴 맨 요일 + 시각(`(~12/7 월 15시)`)도 기간이다 (2026-11-25 실화면 · 숭실대) · 뗀 조각은 원문 글자 그대로 · `10월 15일 프로그램` 은 그대로',
       [T('윤준성교수님장학금 장학생 모집 공고(~12/7 월 15시)'), TD('윤준성교수님장학금 장학생 모집 공고(~12/7 월 15시)').dates, T('관정재단 장학생 선발 공고(~11/24 화 15시)'), T('청춘두두두(10월 15일 프로그램)')],
       ['윤준성교수님장학금 장학생 모집 공고', ['~12/7 월 15시'], '관정재단 장학생 선발 공고', '청춘두두두(10월 15일 프로그램)']);
@@ -15201,9 +15470,12 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
         SBH('장학 ★★★ 2027학년도 1학기 한국장학재단 국가장학금 1차 신청 안내 ★★★', 'https://scatch.ssu.ac.kr/a'), SBH('공통 2026년도 익산사랑 장학생 선발 안내', '')],
       ['2026학년도 2학기 윤준성교수님장학금 장학생 모집 공고', '한국고등교육재단 인재림 제7기 장학생 선발 안내', '제36기 미레에셋 해외교환 장학생 선발', '2026년도 2학기 노수석 추모사업회 장학금 선발 안내',
         '2027학년도 1학기 한국장학재단 국가장학금 1차 신청 안내', '2026년도 익산사랑 장학생 선발 안내']);
+    eq('  글 끌어올림 표식 「(끌어올림)」 도 게시판 머리말이다 (11-29 화면 점검 · 전북대) · 뜻이 있는 소괄호(「(기한연장)」·「(재)」)는 그대로',
+      [SBH('(끌어올림)[앵커사업단] 근로장학생 모집 안내 (~11/30(월) 모집 마감)', 'https://www.jbnu.ac.kr/a'), SBH('(기한연장) 2026 장학생 선발 안내', ''), SBH('(재)무안군승달장학회 장학생 선발', '')],
+      ['[앵커사업단] 근로장학생 모집 안내 (~11/30(월) 모집 마감)', '(기한연장) 2026 장학생 선발 안내', '(재)무안군승달장학회 장학생 선발']);
     eq('  🔴 별표는 앞뒤를 같이 떼고, 떼고도 별이 남는 제목(가운데 별)은 그대로 둔다 — 한쪽만 깎지 않는다(리뷰 · 실제 제목)',
       [SBH('★필독★ 2027학년도 1학기 국가장학금 1차 신청 안내', 'https://www.seoultech.ac.kr/a'), SBH('☆★KU SEJONG 장학 포탈 OPEN 안내☆★', ''), SBH('[재학생 필수] ★ 2027-1학기 등록금 납부 안내 ★', ''), SBH('★ 2027-1학기 등록금 납부 안내 ★', '')],
-      ['★필독★ 2027학년도 1학기 국가장학금 1차 신청 안내', '☆★KU SEJONG 장학 포탈 OPEN 안내☆★', '[재학생 필수] ★ 2027-1학기 등록금 납부 안내 ★', '2027-1학기 등록금 납부 안내']);
+      ['★필독★ 2027학년도 1학기 국가장학금 1차 신청 안내', 'KU SEJONG 장학 포탈 OPEN 안내', '[재학생 필수] ★ 2027-1학기 등록금 납부 안내 ★', '2027-1학기 등록금 납부 안내']);   // 흰 별 ☆ 도 앞뒤 별표다(2026-12-06)
     eq('  🔴 대조군: 다른 게시판의 「장학 …」 제목(주소 끝만 닮은 것 포함)·캠퍼스 머리말(서울·국제)·붙여 쓴 낱말은 그대로 · 남는 글자가 4자 미만이면 그대로',
       [SBH('장학 담당자 변경 안내', 'https://www.hufs.ac.kr/a'), SBH('장학 담당자 변경 안내', 'https://fakessu.ac.kr/a'), SBH('장학 담당자 변경 안내', 'https://ssu.ac.kr.example.com/a'),
         SBH('서울 2026학년도 2학기 교외 주거비 지원장학', 'https://news.khu.ac.kr/a'), SBH('공통교양 장학생 선발 안내', 'https://news.khu.ac.kr/a'), SBH('공통 안내', 'https://news.khu.ac.kr/a')],
@@ -15213,6 +15485,18 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
         (appX.match(/splitTitleDates\(stripBoardHead\(unent\(n\.title\), n\.url\)\)/g) || []).length, /news-tile-title">\$\{esc\(stripBoardHead\(unent\(n\.title\), n\.url\)\)\}/.test(appX),
         new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${appX.match(/function cleanCardTitle\(name\) \{[\s\S]*?\n\}\n/)[0]}; return cleanCardTitle;`)()('[국가/신청] ★2026 국가우수장학금(이공계) 일시지원')],
       [true, true, 2, true, '2026 국가우수장학금(이공계) 일시지원']);
+    /* 2026-12-04 화면 점검 — 게시판 목록이 자른 제목의 말줄임 꼬리가 카드에 「안내.」·「선발 ..」 로 남았다(cardTitleParts 가 끝 마침표 하나만 떼서) · 원문 글 제목엔 점이 없다 */
+    {
+      const CCT = new Function(`${grab('const TD_DAY =', '/* notStale(오래된 공고 숨김)')}; ${appX.match(/function cleanCardTitle\(name\) \{[\s\S]*?\n\}\n/)[0]}; return cleanCardTitle;`)();
+      eq('  게시판이 자른 제목의 말줄임 꼬리(.. · ... · …)는 뗀다 — 실제 제목 셋 · 말줄임 아닌 소수점·괄호는 그대로',
+        ['2026학년도 2학기 동계방학 국가근로장학금(교내) 근로지 신청 안내..', '[장학안내] [한국농수산식품유통공사] 「aT 꿈씨앗 장학금」 장학생 선발 ...',
+          '공통 [학부전용][국가우수]2026년 국가우수장학금(이공계) 일시지원(한 학기 지원) 유형 장학생 선발...', '장학생 선발 안내…', '평점 3.5 이상 장학생 선발'].map(CCT),
+        ['2026학년도 2학기 동계방학 국가근로장학금(교내) 근로지 신청 안내', '「aT 꿈씨앗 장학금」 장학생 선발',
+          '공통 [학부전용][국가우수]2026년 국가우수장학금(이공계) 일시지원(한 학기 지원) 유형 장학생 선발', '장학생 선발 안내', '평점 3.5 이상 장학생 선발']);
+      eq('  흰 별 ☆ 도 강조 별표다 — 대괄호 표식 뒤 「☆★」 가 카드 제목에 남았다 (2026-12-06 화면 점검 · 고려대 세종 실제 제목) · 가운데 흰 별은 그대로',
+        ['[교내]☆★2026학년도 2학기 학생복지처 특별장학금 신청 안내(~12/7)', '[교내] ☆ ★ 2026 장학생 선발 ★ ☆', '☆2026 ☆우수☆ 장학생 선발'].map(CCT),
+        ['2026학년도 2학기 학생복지처 특별장학금 신청 안내', '2026 장학생 선발', '☆2026 ☆우수☆ 장학생 선발']);   // 띄어 쓴 별 묶음도 · 앞 별을 떼도 가운데 별이 남으면 원래 제목(리뷰 12-06)
+    }
     eq('  뗀 마감은 버리지 않고 돌려준다(D-day 없는 카드의 회색 줄) · 세 갈래 카드가 이 함수를 부른다',
       [TD('장학생 선발 안내(~8/3)').dates, /splitTitleDates\(t\)\.title/.test(appX.slice(appX.indexOf('function cleanCardTitle'))), /t = splitTitleDates\(t\)\.title;/.test(appX.slice(appX.indexOf('function activityTitle'))), /const tSplit = splitTitleDates\(stripBoardHead\(unent\(n\.title\), n\.url\)\)/.test(appX)],
       [['~8/3'], true, true, true]);
@@ -17153,6 +17437,10 @@ console.log('\n■ 못 읽던 자격 줄 — 2단계 (2026-10-31 · 적합도 �
     [rmx('대한민국 국민으로서 해외 거주 중인 자', kr6), rmx('한국 국적을 가진 해외 거주 동포', kr6), rmx('대한민국 국적을 가진 재외동포', kr6), rmx('대한민국 국민인 자의 자녀', kr6),
       rmx('대한민국 국민으로 국내에 거주 중인 만 18세 이상', kr6)],
     [null, null, null, null, 'ok']);
+  /* 2026-12-04 화면 점검 — 재일한국인본국투자협회(서강대 게시판) 자격 줄 그대로: 「대한민국 국적」 하나만 맞아 국내 학생에게 ✓ 였다(틀린 안심 — 요건은 재일한국인) */
+  eq('🔴 재일한국인·재일교포 줄은 국적 하나만 맞는 국내 학생에게 ✓ 가 아니다 — 모름',
+    [rmx('대한민국 국적을 보유했었거나 현재 보유한 재일한국인(또는 그 자녀)으로 본국에서 수학하고 있는 학생 또는 수학 예정자', kr6), rmx('대한민국 국적을 가진 재일교포 대학생', kr6)],
+    [null, null]);
   /* ── Q. 거주 기간 · 등록금 전액 장학·면제 (2026-11-13 · 선조치 후 보고 — 결정을 요청해 둔 질문 둘) ──
      ① 「지금 주소에 산 지」(residenceMonths = 칸의 하한 개월): 본인 시·군이 맞은 `n년 이상 계속 거주` 줄만 — 칸 전체가 기간 이상이면 ✓ · 그 밖은 모름 · 🔴 **✕ 는 내지 않는다**(같은 날 리뷰 — 주소 기간 ≤ 그 시·군에 산 기간 · 칩 경계 · 꼬리표 갈래 · 기간 여럿 · 「단,」 예외)
      ② fullTuition: 늘 결격(TRAIT_DISQUALIFY) — 「예」 ✕ · 「아니요」 통과 · 뜻이 반대거나 한 칸으로 못 가르는 꼴은 안 읽는다 */

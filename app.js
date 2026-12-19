@@ -532,7 +532,7 @@ function cleanCardTitle(name) {
   t = t.replace(/^(?:[[【]\s*[^\]】]{1,12}\s*[\]】]\s*)+/, '').trim();
   t = trimStars(t);   // 대괄호 표식 뒤의 강조 별표(`[국가/신청] 별표2026 …` · 2026-11-25)
   t = splitTitleDates(t).title;   // 날짜·기간은 한 곳에서(2026-10-05)
-  t = t.replace(/[\s·\-–—:,]+$/, '').trim();
+  t = t.replace(/(?:[\s·\-–—:,]|\.{2,}|…)+$/, '').trim();   // 게시판 목록이 자른 제목의 말줄임 꼬리(`안내..`·`선발 ...`)도 — 원문 제목엔 없는 점이다(2026-12-04 화면 점검 · 경북대 국가근로) · 지우기만
   return t.length >= 4 ? t : before;
 }
 
@@ -571,6 +571,8 @@ function splitTitleDates(title) {
       if (tag && isDateBit(tag[2])) { hit = true; dates.push(tag[2].trim()); keep.push(tag[1]); continue; }
       const lead = x.match(/^\s*(~?\s*[\d.\s/()（）월화수목금토일~\-–]+(?:까지|마감|부터))\s+(.+)$/);   // `(9/18까지 신청 및 제출)` — 앞 날짜만
       if (lead && isDateBit(lead[1])) { hit = true; dates.push(lead[1].trim()); keep.push(lead[2]); continue; }
+      const slash = x.match(/^(.+?)\s*\/\s*(~.+)$/);                       // `(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)` — 빗금 뒤 마감만(2026-12-15 화면 점검 · 동국대 WISE)
+      if (slash && isDateBit(slash[2])) { hit = true; dates.push(slash[2].trim()); keep.push(slash[1]); continue; }
       keep.push(x);
     }
     if (!hit) return m;
@@ -578,11 +580,15 @@ function splitTitleDates(title) {
   });
   /* 게시판이 자른 제목의 꼬리 — `…신청 안내(2026.11.25...` (2026-11-25 실화면 · 경희대 Cheer-up 장학): 닫히지 않은 괄호 안이 날짜 글자뿐이고 말줄임으로 끝날 때만 뗀다.
      🔴 `(2...` 처럼 날짜인지 알 수 없는 꼬리(「2차」일 수 있다)·다른 말이 섞인 꼬리는 그대로 둔다 */
-  t = t.replace(/\s*[(（]([\d.\s~\-–/()（）월화수목금토일년]*?)\s*(?:\.{2,}|…)\s*$/, (m, inner) => (TD_DAY_RE.test(inner) ? ' ' : m));   // 날(월·일)이 있어야 날짜다 — `(3~4...`(학년)·`(900~990...` 같은 범위는 그대로(리뷰 2026-11-25) · 잘린 꼬리라 dates 에는 안 넣는다(`~12.1...` 은 12.1x 일 수 있다)
+  t = t.replace(/\s*[(（[【]([\d.\s~\-–/()（）월화수목금토일년시:]*?)\s*(?:\.{2,}|…)?\s*$/, (m, inner) => {   // 대괄호로 연 꼬리도(`…선발 안내 [12.8.(화)~...` · 2026-12-08 화면 점검 · 전남대 응원장학)
+    const open = []; for (let i = 0; i < m.length; i += 1) { if (/[(（[【]/.test(m[i])) open.push(i); else if (/[)）\]】]/.test(m[i])) open.pop(); }
+    if (open.length) return TD_DAY_RE.test(m.slice(open[0] + 1)) ? `${m.slice(0, open[0])} ` : m;   // 닫히지 않은 첫 괄호부터만 — 앞의 닫힌 괄호 `(1)` 은 남긴다(리뷰 12-05)
+    return /(?:\.{2,}|…)\s*$/.test(m) && TD_DAY_RE.test(inner) ? ' ' : m;
+  });   // 말줄임이 없으면 괄호가 닫히지 않은 꼬리만 — 자동 등록이 70자로 잘라 닫는 괄호만 떨어진 제목(2026-12-05 화면 점검 · 건국대 「…선발 안내(12」)   // 날(월·일)이 있어야 날짜다 — `(3~4...`(학년)·`(900~990...` 같은 범위는 그대로(리뷰 2026-11-25) · 잘린 꼬리라 dates 에는 안 넣는다(`~12.1...` 은 12.1x 일 수 있다)
   /* 붙여 쓴 기간 꼬리 — `…신청 안내_09.22(화)~10.9(금)` · `…프로그램:10/1(목)~10/6(화)` · `… 안내 2026.09.01.(화)~2026.10.06.(화)` */
   t = t.replace(/(?:\s*[_:：]\s*|\s+)([~\d][\d.\s~\-–/()（）월화수목금토일년시:까지마감부터]{3,40})$/, (m, tail) => (isDateBit(tail) && /[~\-–]|까지|마감/.test(m + tail) || /[_:：]/.test(m) && isDateBit(tail) ? (dates.push(tail.trim()), ' ') : m));
   t = t.replace(/\s+(20\d{2}\s?\.\s?\d{1,2}(?:\s?\.\s?\d{1,2})?\.?|20\d{2}-\d{1,2}-\d{1,2})\s*$/, ' ');   // 꼬리 게시일 — 마감이 아니라 dates 에 안 넣는다
-  t = t.replace(/\s{2,}/g, ' ').replace(/[\s·\-–—:,]+$/, '').trim();
+  t = t.replace(/\s{2,}/g, ' ').replace(/[\s·\-–—:,~]+$/, '').trim();
   return t.replace(/\s/g, '').length >= 4 ? { title: t, dates } : { title: before, dates: [] };
 }
 
@@ -593,10 +599,10 @@ function splitTitleDates(title) {
    🔴 경희 「서울」·「국제」 는 캠퍼스라 떼지 않는다. 지우기만 한다(강조 별표 ★ 포함) · 남는 글자가 4자 미만이면 그대로 */
 /* 강조 별표 — 앞뒤 것을 같이 떼고, 떼고도 별이 남으면(「★필독★ 2027학년도 …」 처럼 제목 가운데에 별이 있다) 아무것도 안 뗀다 — 한쪽만 깎인 제목이 더 나쁘다(리뷰 2026-11-25 · 실제 제목 7건) */
 function trimStars(t) {
-  const x = String(t || '').replace(/^\u2605+\s*/, '').replace(/\s*\u2605+$/, '').trim();   // \u2605 = 검은 별 · \u2606 = 흰 별 — 그림 기호는 \u 로 적는다(화면 말투 관문 ui-tone 이 Node 판에 따라 이모지로 센다 · app-sheet 와 같은 관례)
+  const x = String(t || '').replace(/^(?:[\u2605\u2606]\s*)+/, '').replace(/(?:\s*[\u2605\u2606])+$/, '').trim();   // \u2605 = 검은 별 · \u2606 = 흰 별 — 그림 기호는 \u 로 적는다(화면 말투 관문 ui-tone 이 Node 판에 따라 이모지로 센다 · app-sheet 와 같은 관례) · 흰 별도 떼는 별이다 — 「[교내] 흰별+검은별 2026학년도 … 특별장학금」 이 흰 별 때문에 통째로 남았다(2026-12-06 화면 점검 · 고려대 세종)
   return /[\u2605\u2606]/.test(x) ? String(t || '') : x;
 }
-const BOARD_HEAD_ANY = /^(?:공통|일반공지)\s+(?=\S)/;
+const BOARD_HEAD_ANY = /^(?:(?:공통|일반공지)\s+(?=\S)|[(（]\s*끌어올림\s*[)）]\s*)/;   // 「(끌어올림)」 — 글을 목록 위로 다시 올린 표식(11-29 화면 점검 · 전북대)
 const BOARD_HEAD_BY_HOST = [[/(?:^|\.)ssu\.ac\.kr$/, /^장학\s+(?=\S)/]];
 function stripBoardHead(title, url) {
   const before = String(title || '').trim();
