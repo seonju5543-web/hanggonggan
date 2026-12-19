@@ -240,8 +240,8 @@
   "tries": 2
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53838&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
-  "at": "2026-12-12",
-  "tries": 1
+  "at": "2026-12-19",
+  "tries": 2
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127787/artclView.do": {
   "at": "2026-12-12",
@@ -255,8 +255,8 @@
   "from": "요강 페이지"
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127679/artclView.do": {
-  "at": "2026-12-12",
-  "tries": 1
+  "at": "2026-12-19",
+  "tries": 2
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/276463/artclView.do": {
   "at": "2026-12-15",
@@ -342,6 +342,31 @@
   "tries": 1,
   "lines": [
    "연령 : 만 00세 ~ 00세"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560463": {
+  "at": "2026-12-19",
+  "tries": 1,
+  "lines": [
+   "아동·청소년",
+   "활동구분",
+   "오프라인",
+   "우대 자격증",
+   "1. 활동기간: 2027년 1월 5일(화)~8일(금) ※반드시 4일 모두 신청",
+   "2. 봉사시간: 8시50분~16시50분, 중식제공 됨",
+   "※ 봉사 시작 전 OT진행으로 '8시50분'까지 도착 필수(시간엄수,지각할 경우 봉사시간에 반영)",
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3538412": {
+  "at": "2026-12-19",
+  "tries": 1,
+  "lines": [
+   "봉사자유형 : 성인"
   ],
   "excludes": [],
   "from": "브라우저 본문"
