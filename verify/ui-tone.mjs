@@ -40,6 +40,8 @@ const stripComments = (t) => t
 /* 화면 코드 — 🔴 chat.js 는 넣지 않는다 (위 지시) */
 const UI_FILES = ['index.html', 'app.js', 'app-account.js', 'app-activities.js', 'app-prep.js', 'app-events.js', 'app-mascot.js', 'app-live.js', 'app-sheet.js', 'app-my.js', 'app-applications.js', 'app-onboarding.js', 'campus-map.js', 'essay.js', 'notify.js', 'notify-rules.js',
   'forms.js', 'form-plan.js', 'essay-ask.js', 'essay-submit-check.js', 'essay-quality.js',
+  /* 게시·광고 화면(기관 담당자·광고 문의 · 2026-12 안내 글 정리 — 학생 화면과 같은 앱 안이라 같은 말투 규칙) */
+  'post-request.js', 'ad-inquiry.js',
   /* 커뮤니티(2026-12-06 · 해피토크 정리 리뷰 — 이 목록에 없어 「토큰을 드려요」 같은 1인칭이 관문을 지나갔다 · 새 화면 파일은 두 목록에: 여기와 no-unknown-scan) */
   'social.js', 'social-community.js', 'social-team.js', 'social-gating.js', 'social-pay.js', 'social-pay.html'];
 
@@ -162,7 +164,7 @@ console.log('\n■ style.css 가 토큰 밖의 값을 쓰지 않는다');
       · `.chat-*`  대장님. 2026-08-29 개발자 지시로 손대지 않기로 한 영역이다.
       · `.fd-*` `.form-doc`  인쇄되는 신청서 문서다. 흰 종이에 검은 글씨·회색 괘선이 맞다.
       · `@keyframes`  움직임의 중간값이라 여백 리듬과 무관하다. */
-const CEILING = { space: 487, color: 74, ghost: 0 };   // 2026-11-21 토스트 정리(하늘색 되돌리기 글자 → 놋쇠 토큰 · 여백 토큰) 505→485 · 75→74 · 같은 날 기본 브랜치 합침 +1 · 승인 시안 C 아이콘 margin-top 1px +1 → 487 · 2026-10-03 505 (줄어든 만큼 내림) · 2026-09-18 시작 화면(UI-3): 옛 환영 화면 규칙을 걷어 516 → 509 · 76 → 75
+const CEILING = { space: 480, color: 74, ghost: 0 };   // 2026-12 안내 글 정리 — 지운 안내 글이 쓰던 스타일을 걷어 487→480(① 485 · ①② 뒷정리 484 · ③ .essay-urge·.essay-diff-body 위 여백 480) · 2026-11-21 토스트 정리(하늘색 되돌리기 글자 → 놋쇠 토큰 · 여백 토큰) 505→485 · 75→74 · 같은 날 기본 브랜치 합침 +1 · 승인 시안 C 아이콘 margin-top 1px +1 → 487 · 2026-10-03 505 (줄어든 만큼 내림) · 2026-09-18 시작 화면(UI-3): 옛 환영 화면 규칙을 걷어 516 → 509 · 76 → 75
 
 /** 천장 검사 — 늘면 실패, 줄면 천장을 내리라고 알린다(실패는 아니다). */
 const le = (name, got, ceiling, hint) => {

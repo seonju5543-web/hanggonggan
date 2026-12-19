@@ -87,7 +87,7 @@ function renderApplyPrep(sch) {
       ${noticeSummaryHtml(excerpts)}
       ${certHtml}
       <h4>최종 제출 방법 <span class="channel-tag">${submitChannelLabel(sch)}</span></h4>
-      <ol class="guide-list">${ch.guide.map((g) => `<li>${g}</li>`).join('')}</ol>
+      ${guideListHtml(ch.guide)}${/* 제출 안내는 guideListHtml 한 곳(app-sheet · 한 줄이면 번호 없이 — 「1.」 하나만 남은 목록은 차례인 척한다 · 2026-12 안내 글 정리) */ ''}
       ${schoolPortalNote(sch)}
       ${(kosaf && sch.contact) ? `<p class="doc-legend">문의 ${esc(sch.contact)}</p>` : ''}
       ${sourceNoteHtml(sch)}

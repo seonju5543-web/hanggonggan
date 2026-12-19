@@ -108,7 +108,7 @@ console.log('\n■ 🔴 조작한 프로필로 자격을 맞힐 수 없다 (2026
 
   /* ⑤ '없다'와 '모른다'를 가른다 — 동의를 안 켠 학생에게 "특별자격이 없다"고 말하지 않는다.
      🔴 실측: flagsAny 공고 + flags 없는 프로필 → 엔진은 ineligible 을 내고 이유가
-        "해당 특별자격이 필요해요" 다. 그대로 학생에게 보이면 거짓말이 된다. */
+        "해당 특별자격(수급자·다자녀·보훈 등) 필요" 다. 그대로 학생에게 보이면 거짓말이 된다. */
   const needFlag = { items: [{ ...NOTICE, eligibility: { flagsAny: ['basicLiving'] } }] };
   const noConsent = validateSubmission({ noticeId: NOTICE.id }, needFlag, NOW,
     { profile: { ...P, flags: undefined }, sensitiveOk: false });

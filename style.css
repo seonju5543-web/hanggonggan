@@ -1794,14 +1794,6 @@ textarea.essay-fu-in { width: 100%; font-size: var(--t-sm); line-height: 1.6; pa
 .essay-nudge h4 { margin-bottom: 6px; }
 .essay-nudge .dp-note { text-align: left; line-height: 1.6; margin-bottom: 10px; }
 
-/* 직접 쓴 한 줄이 없을 때만 나오는 독려 */
-.essay-urge {
-  text-align: left; line-height: 1.6; margin-top: 6px;
-  padding: 9px 11px; border-radius: var(--radius-sm);
-  background: var(--primary-weak); color: var(--text-sub);
-}
-.essay-urge b { color: var(--primary-dark); }
-
 /* 글이 들어간 칸은 눈에 띄게 — 학생이 '이건 내가 쓴 글'로 착각하면 안 된다 */
 textarea.essay-drafted { border-color: var(--primary); background: #fffefc; line-height: 1.7; }
 .essay-flag { color: var(--primary); font-weight: 600; margin-top: 6px; text-align: left; }
@@ -1863,7 +1855,7 @@ textarea.essay-drafted { border-color: var(--primary); background: #fffefc; line
 }
 .essay-diff-body {
   white-space: pre-wrap; word-break: break-word; font-size: var(--t-sm); line-height: 1.7;
-  color: var(--text-sub); margin-top: 6px;
+  color: var(--text-sub);   /* 위 여백 없음 — 판(.essay-diff)의 첫 줄이다(위 안내 줄은 2026-12 안내 글 정리로 지웠다 · 남으면 판 padding 위에 더해져 위만 넓다) */
 }
 mark.essay-add { background: #d7f5df; color: #166534; border-radius: var(--radius-hair); padding: 0 1px; }
 :root[data-theme="dark"] mark.essay-add { background: #1f4a2e; color: #a6e6bb; }   /* 위 '다크 짝을 뗐다' 주석 참조 */

@@ -55,7 +55,7 @@ export function publishedRegistered(registered, cardRead, cardFixes = null) {
 
 /* 🔴 **서버 사본이 특별자격·처지를 모를 수 있다** — 학생이 민감정보 동의를 안 켰으면
    `syncSafeProfile` 이 `flags`·`traits` 를 떼고 올린다. 그 상태로 특별자격 공고를 판정하면
-   엔진이 `ineligible` 을 내고 이유는 *"해당 특별자격이 필요해요"* 가 된다 —
+   엔진이 `ineligible` 을 내고 이유는 *"해당 특별자격(수급자·다자녀·보훈 등) 필요"* 가 된다 —
    **사실은 '없다'가 아니라 '우리가 모른다'** 다. 그 둘을 뭉개면 멀쩡한 학생에게 거짓말을 한다.
    그래서 그 경우를 먼저 가려 **무엇을 하면 되는지**를 말한다. */
 function needsSensitive(notice) {

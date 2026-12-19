@@ -69,7 +69,7 @@ export async function recordSend(env, row) {
    ⚠️ 서버 사본은 **일부러 덜 담긴다**(`syncSafeProfile`) — 주민번호·계좌는 아예 없고,
       특별자격(`flags`)·처지(`traits`)는 **동의했을 때만** 있다. 그래서 동의를 안 한 학생은
       특별자격 공고에서 판정이 `ineligible` 로 떨어지는데, 그건 '없다'가 아니라 **'모른다'** 다.
-      그 둘을 뭉개면 멀쩡한 학생에게 "특별자격이 필요해요"라고 거짓말을 한다 → `apply-guard.mjs`
+      그 둘을 뭉개면 멀쩡한 학생에게 "해당 특별자격(수급자·다자녀·보훈 등) 필요"라고 거짓말을 한다 → `apply-guard.mjs`
       가 그 경우를 따로 가려 말한다.
    🔴 service_role 로 읽는다 — 학생의 토큰으로 읽으면 학생이 고칠 수 있는 경로가 된다. */
 export async function loadProfile(env, userId) {

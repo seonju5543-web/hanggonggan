@@ -139,7 +139,7 @@ const ok = (cond, name, extra) => {
     const t = b ? await b.textContent() : '';
     ok(/옮기기/.test(t), '① 꺼져 있을 때는 "옮기기"라고만 말한다 — 못 하는 일을 한다고 하지 않는다', t);
     const lead = await page.$eval('.essay-ask-lead', (el) => el.textContent).catch(() => '');
-    ok(!/앱이 씁니다/.test(lead), '① 꺼져 있을 때 "앱이 씁니다"라고 하지 않는다', lead);
+    ok(!/앱이 (써요|씁니다)/.test(lead), '① 꺼져 있을 때 "앱이 써요"라고 하지 않는다', lead);   // 2026-12 안내 글 정리 — 켜져 있을 때 글자가 해요체(「글은 앱이 써요」)로 바뀌어 옛 「씁니다」만 보면 헛돈다
     /* 실제로 눌러서 네트워크가 안 나가는지 본다 */
     await page.evaluate(() => { window.__off = 0; const r = window.fetch; window.fetch = (...a) => { window.__off++; return r(...a); }; });
     await page.evaluate(() => { const c = document.querySelector('.essay-ask .essay-chips .chip'); if (c) c.click(); });
@@ -230,7 +230,7 @@ const ok = (cond, name, extra) => {
   await page.waitForTimeout(600);
   ok(await page.$('#essay-nudge') !== null, '③ 직접 쓴 한 줄이 없으면 한 번 세운다');
   const nudge = await page.$eval('#essay-nudge', (el) => el.textContent).catch(() => '');
-  ok(!/같은 글이 나와요|비슷한 사정/.test(nudge), '③ 앱의 부족함이 아니라 학생이 얻을 것을 말한다', nudge.slice(0, 60));
+  ok(!/같은 글이 나와요|비슷한 사정/.test(nudge), '③ 앱의 부족함을 말하지 않는다', nudge.slice(0, 60));
   ok((await page.evaluate(() => window.__sent.length)) === 0, '③ 세우는 동안에는 보내지 않는다');
 
   /* 예시를 눌러 시작점을 넣고 — 이것이 '직접 쓴 한 줄'이 된다 */
@@ -294,8 +294,8 @@ const ok = (cond, name, extra) => {
   console.log('\n[4-2) 완성 문서 수정 돕기 — 되돌리기·바뀐 곳·빠진 팁 (서버 없이)]');
   /* 초안(목표 1800자인데 약 60자)이라 '분량' 팁이 뜬다 — 서버 응답이 아니라
      화면에서 essay-quality.js 로 다시 계산한 것이다(단일 출처). */
-  ok(await page.$('.essay-tips') !== null, '④-2 "이렇게 하면 더 좋아져요" 팁 카드가 뜬다');
-  ok(await page.$('.essay-undo') !== null, '④-2 "되돌리기" 버튼이 생긴다');
+  ok(await page.$('.essay-tips') !== null, '④-2 "다듬을 곳" 팁 카드가 뜬다');
+  ok(await page.$('.essay-undo') !== null, '④-2 "이전 판으로" 버튼이 생긴다');
   ok(await page.$('.essay-diff-toggle') !== null, '④-2 "바뀐 곳 보기" 버튼이 생긴다');
   /* 바뀐 곳 보기 → 새로 들어온 부분이 표시된다 */
   await page.click('.essay-diff-toggle');

@@ -1575,6 +1575,36 @@ console.log('\n■ 신청 준비 시작 버튼 — 양식이 없어도 곧장 \'
   eq('  학교 게시판 공고는 그대로 학교 안내다', /학교 포털/.test(oc({ id: 'auto-x', sourceUrl: 'https://e.ac.kr/v' }).guide[0]), true);
 }
 
+/* 2026-12 안내 글 정리 ③ — 서류 도우미 초안(generateEssay)의 [학업 계획]이 공고 기간(period)을 「… 동안」으로 잇는다. 상시 제도의 period 는
+   기간이 아니라 안내라(data.js 「선발 공고별 상이 (재단 공지 확인)」·「매 학기 통합신청 (기간은 재단 공지 확인)」) 그대로 이으면 학생 지원서 첫 줄이
+   「선발 공고별 상이 (재단 공지 확인) 동안 …」 깨진 문장이 된다. 숫자가 든 기간만 잇는다(상세 시트 applySectionHtml 의 /\d/ 규칙과 같다).
+   진짜 함수를 떼어 표본 글자로 돌린다(실데이터에 기대지 않는다 · 상시 제도의 글자가 바뀌어도 이 표본은 그대로 잰다). */
+console.log('\n■ 서류 도우미 초안 — 기간이 아닌 글자를 「… 동안」으로 잇지 않는다 (2026-12)');
+{
+  const src = appSource();
+  const take = (name) => {
+    const s0 = src.indexOf(`function ${name}(`);
+    if (s0 < 0) throw new Error(`앱에서 ${name} 을 못 찾음`);
+    let d = 0, seen = false;
+    for (let i = src.indexOf('{', s0); i < src.length; i++) {
+      if (src[i] === '{') { d++; seen = true; } else if (src[i] === '}') { d--; if (seen && !d) return src.slice(s0, i + 1); }
+    }
+    throw new Error(`${name} 의 끝을 못 찾음`);
+  };
+  const says = (src.match(/^const SAYS_UNKNOWN = .*;$/m) || [''])[0];
+  eq('  (준비) 앱의 SAYS_UNKNOWN 한 줄을 떼어 왔다 — 못 떼면 아래가 헛돈다', says.length > 20, true);
+  const gen = new Function('provLead', 'TRACKS', `${says}\n${take('knownValue')}\n${take('personLine')}\n${take('generateEssay')}\nreturn generateEssay;`)(() => '', []);
+  const P = { school: '표본대학교', major: '영어학과', year: 3, gpa: 3.2, common: {} };
+  const plan = (period) => (gen({ kind: 'plan' }, { name: '표본 장학', period }, P, { goal: '전공 공부를 이어가겠습니다', career: '연구자' }, '')
+    .split('\n\n').find((x) => x.startsWith('[학업 계획]')) || '').split('\n')[1] || '';
+  const NOT_PERIOD = ['선발 공고별 상이 (재단 공지 확인)', '매 학기 통합신청 (기간은 재단 공지 확인)', '상시 모집'];
+  eq('🔴 기간이 아닌 안내 글자(숫자 없음)는 「… 동안」으로 잇지 않는다 — 학업 계획이 학생의 목표 문장으로 바로 시작한다',
+    NOT_PERIOD.filter((p) => / 동안 /.test(plan(p)) || plan(p).includes(p) || !plan(p).startsWith('전공 공부를 이어가겠습니다.')), []);
+  eq('  숫자가 든 기간은 그대로 잇는다 · 모르는 기간(「원문 확인」)·빈 칸은 빼고 쓴다 (대조군)',
+    [plan('2026학년도 2학기').startsWith('2026학년도 2학기 동안 전공 공부를 이어가겠습니다.'), plan('접수 기간 원문 확인').startsWith('전공 공부를 이어가겠습니다.'), plan('').startsWith('전공 공부를 이어가겠습니다.')],
+    [true, true, true]);
+}
+
 /* 2026-10-13 — 공고별 지원문서. 개발자 결정: *"앱 자체 문서는 있는 게 맞다 — 없으면 「신청 준비 시작」을 눌렀을 때 바로 신청내역으로
    가고 앱의 신뢰도가 낮아진다."* 앱 양식(formId)이 없는 **모든 등록 공고**에 forms.js buildPrepTemplate 의 문서가 붙는다.
    실측(그날): 마감 전 109건 중 앱 양식 2 · 신청서 첨부 36 · 자유 양식으로 확인된 것(prepDoc) 0 — prepDoc 한정으로는 학생이 늘 빈 시트만 봤다.
@@ -2108,6 +2138,10 @@ console.log('\n■ 신청 내역 진행 화면 — 한 흐름 (2026-11-21)');
       [/<ol/.test(gl(['재단 공고에서 접수 방법 확인'])), gl(['재단 공고에서 접수 방법 확인']).includes('재단 공고에서 접수 방법 확인'), gl(['가', '나']), gl([])],
       [false, true, '<ol class="guide-list"><li>가</li><li>나</li></ol>', '']);
   }
+  /* 신청 준비 시트(renderApplyPrep · app-prep.js)의 「최종 제출 방법」도 같은 함수다 — 예전엔 그 자리에서 ch.guide.map 으로 번호 목록을 따로 그려
+     한 줄짜리 갈래(층2·학교)에 「1.」 하나만 남았다(2026-12 안내 글 정리 ③ 뒷정리) */
+  eq('  🔴 제출 안내를 그리는 곳은 guideListHtml 한 곳 — 신청 준비 시트도 그것을 부르고, 번호 목록 틀(guide-list)은 그 함수 밖에 없다',
+    [/guideListHtml\(ch\.guide\)/.test(take('renderApplyPrep')), (app.replace(/\/\*[\s\S]*?\*\//g, '').match(/class="guide-list"/g) || []).length, /class="guide-list"/.test(take('guideListHtml'))], [true, 1, true]);
   eq('  제출처 이름은 한 번만(「제출 방법 확인」 줄 밑) — 담김 줄과 기록 단추 밑에서 다시 말하지 않는다',
     [(step0.match(/\$\{chLink\}/g) || []).length, (step0.match(/esc\(ch\.label\)/g) || []).length, /class="applied-at">\$\{app\.appliedAt\} \$\{prepChecklist\(app, sch\)\.complete \|\| step > 0 \? '준비 완료' : '준비 중'\}<\/p>/.test(block), /신청내역에 담김/.test(block)], [1, 0, true, false]);
   eq('🔴 큰 단추는 제출 하나(메일 접수면 메일, 아니면 제출처 열기 — 둘 중 하나)와 기록 하나뿐 · 복사·공유·문서 저장은 글자 단추',
@@ -15586,7 +15620,7 @@ console.log('\n■ 대외활동·공모전 — 원문·자격·적합도를 장�
   eq('  서버 오류·입력 막음·초안 거절은 체크가 아니다(느낌표)',
     ['문제가 생겼어요 (Internal error)', '문제가 생겼어요. 잠시 후 다시 시도해 주세요', '인터넷 연결을 확인해 주세요', '이메일 또는 비밀번호가 맞지 않아요',
      '로그인 상태가 아니에요', '학번은 숫자·영문만 적을 수 있어요', '생년월일은 2005.03.14 처럼 적어 주세요', '있을 수 없는 생년월일이에요 — 다시 확인해 주세요',
-     '민감정보가 섞여 있어 보내지 않았어요 — 그 부분은 직접 써 주세요', '로그인이 끝났어요. 다시 로그인해 주세요', '재료에 없는 사실: "수상"'].map(T.toastTone),
+     '민감정보가 섞여 AI에 보내지 않았어요 — 그 부분은 직접 써 주세요', 'MY에서 다시 로그인해 주세요', '재료에 없는 사실: "수상"'].map(T.toastTone),   // 초안 거절 둘은 essay.js 의 지금 글자(2026-12 안내 글 정리)
     Array(11).fill('warn'));
   const sbSrc = readText(new URL('../supabase-client.js', import.meta.url));
   const aeAt = sbSrc.indexOf('function authErrorText(');

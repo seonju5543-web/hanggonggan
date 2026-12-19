@@ -2259,8 +2259,11 @@ function generateEssay(def, sch, p, ans, extra) {
       `[마무리]\n선발해 주신다면 학업 성취로 보답하고, 받은 도움을 후배들에게 돌려주는 선순환의 일원이 되겠습니다. 감사합니다.`
     );
   } else if (def.kind === 'plan') {
+    /* 기간은 숫자가 든 글자일 때만 「… 동안」으로 잇는다(상세 시트 applySectionHtml 의 /\d/ 규칙과 같다) — 상시 제도의 「선발 공고별 상이 (재단 공지 확인)」은
+       기간이 아니라 안내라, 그대로 이으면 학생 지원서 첫 줄이 「선발 공고별 상이 (재단 공지 확인) 동안 …」 깨진 문장이 된다(2026-12 안내 글 정리 ③) */
+    const planPeriod = /\d/.test(knownValue(sch.period)) ? knownValue(sch.period) : '';
     paras.push(
-      `[학업 계획]\n${knownValue(sch.period) ? knownValue(sch.period) + ' 동안 ' : ''}${ans.goal}. ${gpaTxt ? '현재 ' + gpaTxt + '을 바탕으로 학점 관리도 병행하겠습니다.' : ''}`,
+      `[학업 계획]\n${planPeriod ? planPeriod + ' 동안 ' : ''}${ans.goal}. ${gpaTxt ? '현재 ' + gpaTxt + '을 바탕으로 학점 관리도 병행하겠습니다.' : ''}`,
       `[진로 계획]\n중장기적으로는 ${ans.career}을(를) 목표로 하고 있습니다. 이번 학기의 계획은 그 목표로 가는 구체적인 발판입니다.`,
       `[장학금 활용]\n지원받는 장학금은 학업 관련 비용에 우선 사용하여 계획 실행에 온전히 집중하겠습니다.`
     );

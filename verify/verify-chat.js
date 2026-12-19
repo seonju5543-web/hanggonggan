@@ -260,6 +260,12 @@ async function ask(page, q) {
   /* 인사말 문구는 개발자가 직접 고른 것이라 코드가 바꾸면 안 된다 (2026-08-17) */
   const greet = await page.textContent('#chat-log .chat-row.bot');
   ok(greet.includes('저는 대장님이에요'), '인사말에서 이름을 말한다(개발자 지정 문구)', greet.slice(0, 40));
+  /* 🔴 글자 그대로 잠근다 (2026-12-19) — 위 줄은 「저는 대장님이에요」 조각만 봐서, 안내 글 정리(커밋 a22c86776)가 가운데 문장과 느낌표를
+     지웠을 때도 초록이었다(대장님은 2026-08-29 지시로 그대로 둔다 — 그 뒤 되살렸다). 2026-08-17 개발자가 고른 문구(커밋 c9dea7b2c) 전체와
+     한 글자도 다르지 않아야 한다. 앱 소스에서 읽지 않고 여기 글자로 둔다 — 앱을 바꾸면 검사도 같이 따라가 버린다. */
+  const GREETING_0817 = '안녕하세요, 저는 대장님이에요! 이 앱에 있는 공고와 서류 정보로 답해 드려요. 무엇이 궁금하세요?';
+  const greetText = ((await page.textContent('#chat-log .chat-row.bot .chat-text')) || '').trim();
+  ok(greetText === GREETING_0817, '인사말이 2026-08-17 개발자 문구와 글자 그대로다', greetText.slice(0, 60));
 
   /* 손가락 동작을 흉내 내는 도우미 — pointer 이벤트를 직접 만들어 보낸다 */
   const press = (opts) => page.evaluate(async ({ hold, dx, dy }) => {
