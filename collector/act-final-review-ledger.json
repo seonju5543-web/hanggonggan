@@ -18618,20 +18618,20 @@
  "act-01ujeal": {
   "name": "[학생생활상담센터] 2026-2학기 겨울방학 집단상담 프로그램 참여자 모집(플러스 알파 비교과 시간 인정)",
   "hash": "f96449282560692c",
-  "tries": 1,
+  "tries": 2,
   "done": false,
   "usd": 0,
   "failedAt": "2026-12-20",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBTeKC1rcbwGwjwDB6YF, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBX8rRqunLKgbuEshNMc, path: /v1/messages, type: invali"
  },
  "act-14ka7vg": {
   "name": "[일반] [로봇특성화대학사업단] 2026학년도 동계 KW-IC 산학인턴십 참여학생 모집",
   "hash": "828ae030c18230e5",
-  "tries": 1,
+  "tries": 2,
   "done": false,
   "usd": 0,
   "failedAt": "2026-12-20",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBTeKvfVLMqHHmwek5y2, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBX8ru8GkJYyq6E1qpgj, path: /v1/messages, type: invali"
  },
  "act-0sgttby": {
   "name": "이주상 교수님(의학과,인공지능학과) 연구실 학부생 연구 인턴 프로그램 참가자 모집 (~12/31)",
@@ -18645,11 +18645,11 @@
  "act-0h01ywc": {
   "name": "홍익대학교(세종) 지역 청년&학생 창업 부트캠프「HIVE : Local Value Creator」 신청자 모",
   "hash": "e822dd934c7df5a9",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAujVr8MgSiS1r7ocDoW, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-20",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBX8sKfmzxrNjZFJs5Sc, path: /v1/messages, type: invali"
  },
  "act-1tniva6": {
   "name": "[공학교육혁신센터]에이전틱 AI기반 실무 시스템 설계 및 프로젝트 개발 교육 참여학생 모집(~1.4.(월)까",
