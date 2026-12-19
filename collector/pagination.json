@@ -433,7 +433,7 @@
  },
  "https://youth.incheon.go.kr/bbs/bbsMsgList.do?bcd=notice": {
   "ok": false,
-  "checkedAt": "2026-12-05"
+  "checkedAt": "2026-12-19"
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1": {
   "ok": false,
@@ -537,7 +537,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-19"
  },
  "https://www.emons.co.kr/company/notice/notice_list.php": {
   "ok": false,
