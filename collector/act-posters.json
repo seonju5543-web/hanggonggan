@@ -2515,10 +2515,10 @@
    "v": 2
   },
   "api-youthContent-10907": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "www.youthcenter.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 1,
+   "tries": 2,
    "v": 2
   },
   "act-09dglap": {
@@ -2538,10 +2538,9 @@
    "noRobots": true
   },
   "act-1tniva6": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "www.skku.edu",
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1,
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
    "v": 2
   },
   "api-vol1365-3555402": {
@@ -2557,17 +2556,16 @@
    "v": 2
   },
   "api-vol1365-3555588": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "1365.go.kr",
    "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3563458": {
-   "at": "2026-12-18",
+   "at": "2026-12-19",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "none": "글에 그림이 없음",
    "v": 2
   },
   "api-vol1365-3552946": {
@@ -2613,6 +2611,109 @@
    "src": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=266bab5ed60441edbc01894007bf8b57",
    "v": 2,
    "noRobots": true
+  },
+  "api-kstartup-179992": {
+   "at": "2026-12-19",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-kstartup-180011": {
+   "at": "2026-12-19",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-kstartup-180002": {
+   "at": "2026-12-19",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-kstartup-180004": {
+   "at": "2026-12-19",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-kstartup-179993": {
+   "at": "2026-12-19",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-kstartup-177721": {
+   "at": "2026-12-19",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "api-vol1365-3566317": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "file": "data/act-posters/a62d07d8885d09de.webp",
+   "src": "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3566317&sn=1",
+   "v": 2,
+   "noRobots": true
+  },
+  "api-vol1365-3553811": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3560463": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3560464": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3560465": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3562608": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3517529": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3525585": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3538412": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3547264": {
+   "at": "2026-12-19",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "tries": 1,
+   "v": 2
   }
  },
  "srcSeen": {
@@ -2807,6 +2908,9 @@
    ],
    "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3548919&sn=1": [
     "api-vol1365-3548919"
+   ],
+   "https://www.1365.go.kr/fileDownload2.do?pathType=3&progrmRegistNo=3566317&sn=1": [
+    "api-vol1365-3566317"
    ]
   },
   "sejong.korea.ac.kr": {
