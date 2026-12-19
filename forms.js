@@ -242,11 +242,7 @@ function formFieldHtml(f) {
     const isStory = f.kind === 'story' && typeof essayAskHtml === 'function';
     if (isStory) html += essayAskHtml(f, typeof essayCtx === 'function' ? essayCtx(null) : null);
     html += `<div class="fq-sugg">${(f.sugg || []).map((s) => `<button type="button" class="chip chip-sm" data-fill="${fid}" data-text="${esc(s)}">${esc(s.slice(0, 26))}…</button>`).join('')}</div>`;
-    const ph = isStory
-      ? (typeof essayOn === 'function' && essayOn()
-        ? '위 키워드를 고른 뒤 아래 버튼을 누르면 이 칸이 채워집니다 — 직접 써도 됩니다'
-        : '위 키워드를 고른 뒤 아래 버튼을 누르면 이 칸으로 옮겨집니다 — 직접 써도 됩니다')
-      : '직접 입력하거나 위 추천 문구를 눌러 채우세요';
+    const ph = isStory ? '직접 써도 돼요' : '직접 적어요';
     html += `<textarea id="${fid}" rows="${isStory ? 5 : 3}" placeholder="${esc(ph)}"></textarea>`;
   }
   if (f.type === 'group') {
@@ -271,7 +267,7 @@ function formQuestionsHtml(tpl) {
 
   /* 안 물어본 것을 감추지 않는다 — 무엇을 채웠는지 보이고 그 자리에서 고칠 수 있어야 한다 */
   if (plan.autoRows.length) {
-    html += `<details class="fq-auto"><summary>프로필에서 자동으로 채운 항목 ${plan.autoRows.length}개 · 확인하고 고치기</summary>` +
+    html += `<details class="fq-auto"><summary>프로필에서 채운 항목 ${plan.autoRows.length}개 · 고치기</summary>` +
       plan.autoRows.map((r) => `<label class="fq-sub"><span>${esc(String(r.label).replace(/\n/g, ' '))}</span>` +
         `<input type="text" class="fq-auto-in" data-f="${esc(r.id)}" value="${esc(r.value)}" autocomplete="off" /></label>`).join('') +
       `<p class="dp-note">MY → 내 정보에서 고쳐야 다른 신청서에도 들어가요.</p></details>`;
@@ -432,7 +428,7 @@ function renderFormDoc(tpl, p, ans, { editable = false } = {}) {
     ${photo ? `<img class="fd-photo${photoSide}" src="${photo}" alt="증명사진" />\n    ` : ''}<h2 class="fd-title">${esc(tpl.title)}</h2>`;
   if (tpl.photoNote) {
     html += `<p class="fd-note">${esc(tpl.photoNote)}</p>`;
-    if (photo) html += `<p class="fd-note fd-photo-note">※ 앱이 MY 의 프로필 사진을 사진란에 넣었어요. 위 안내의 규격(크기·배경·촬영 시기)과 다르면 인쇄한 뒤 원본 사진을 붙여 주세요.</p>`;
+    if (photo) html += `<p class="fd-note fd-photo-note">※ 공고의 사진 규격과 다르면 인쇄 후 원본 사진을 붙여 주세요.</p>`;
   }
 
   tpl.sections.forEach((sec) => {
@@ -491,8 +487,7 @@ function renderFormDoc(tpl, p, ans, { editable = false } = {}) {
   const now = new Date();
   if (tpl.handwriteNote) {
     html += `<p class="fd-note" style="margin-top:14px">${esc(tpl.handwriteNote)}</p>
-      <p class="fd-pledge" style="border:1px dashed #666;padding:10px 12px;text-align:left">${esc(tpl.handwriteText || '')}</p>
-      <p class="fd-note" style="text-align:center">↑ 인쇄 후 이 문구를 하단 여백에 자필로 옮겨 적고 서명하세요</p>`;
+      <p class="fd-pledge" style="border:1px dashed #666;padding:10px 12px;text-align:left">${esc(tpl.handwriteText || '')}</p>`;
   }
   // 서약문이 없는 양식도 있다 — 원본에 서약 문구가 아예 없는 자기소개서 등(2026-08-02 확인:
   // 사랑나눔 자기소개서는 서약이 별개 문서인 개인정보 동의서에 있다). 없는데 그대로 그리면
@@ -612,12 +607,12 @@ function downloadFormDoc(tpl, p, ans) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  toast('문서 파일(.doc)로 저장했어요');
+  toast('.doc 파일로 저장했어요');
 }
 
 function printFormDoc(tpl, p, ans) {
   const w = window.open('', '_blank');
-  if (!w) { toast('팝업이 차단됐습니다. 브라우저 설정을 확인해 주세요'); return; }
+  if (!w) { toast('팝업이 차단됐어요 · 브라우저에서 허용해 주세요'); return; }
   w.document.write(formDocFullHtml(tpl, p, ans));
   w.document.close();
   setTimeout(() => w.print(), 400);
@@ -648,10 +643,10 @@ async function shareFormDoc(tpl, p, ans, sch) {
    🔴 순수 함수 — 공고 객체만 받는다(브라우저·Node 겸용 · 관문 test-collector 「공고별 지원문서」가 Node 에서 부른다).
       isApplicationForm(data.js)이 있으면 쓰고 없으면 이름 규칙으로 물러난다. */
 const PREP_WRITE_DOCS = [
-  { match: /자기소개서|자소서/, label: '자기소개서', q: '자기소개서에 담을 내용 — 성장 과정·지원 동기·강점을 사실대로' },
+  { match: /자기소개서|자소서/, label: '자기소개서', q: '성장 과정·지원 동기·강점을 사실대로' },
   { match: /학업계획서|수학계획서/, label: '학업계획서', q: '남은 학기의 학업 계획과 목표' },
   { match: /연구계획서/, label: '연구계획서', q: '연구 주제·방법·기대 결과' },
-  { match: /활동계획서/, label: '활동계획서', q: '활동 계획 — 무엇을 언제 어떻게' },
+  { match: /활동계획서/, label: '활동계획서', q: '무엇을 언제 어떻게 할지' },
   { match: /사유서|신청\s*사유/, label: '신청 사유서', q: '이 장학금을 신청하는 사유를 사실대로' },
   { match: /지원\s*동기/, label: '지원 동기', q: '지원 동기' },
   { match: /에세이|포부/, label: '에세이(포부)', q: '요구한 주제에 맞는 글' },
@@ -696,14 +691,14 @@ function prepKindFor(sch) {
    '그대로 제출 가능'은 여전히 free 만 말한다(원칙 8-2). */
 /* 화면 머리줄용 짧은 말 — 긴 tag 는 문서 위에, 이것은 작성 화면 둘째 줄에 */
 const PREP_LEADS = {
-  free: '자유 형식 제출 공고 — 이 문서를 그대로 제출할 수 있습니다',
-  attached: '첨부 신청서 양식에 옮겨 적을 내용을 정리합니다 — 제출은 원본 양식으로',
-  portal: '포털 입력 칸에 붙여 넣을 답을 정리합니다',
-  email: '메일 접수 공고 — 공고가 정한 서식에 옮겨 적을 내용을 정리합니다',
-  unknown: '공고에 낼 내용을 정리합니다 — 제출은 공고가 정한 방법으로',
-  kosaf: '재단 접수 공고 — 선발 공고문의 서식·방법에 맞춰 옮겨 적을 내용을 정리합니다',
+  free: '자유 형식 공고라 이 문서 그대로 제출 가능',
+  attached: '원본 양식에 옮겨 적어 제출',
+  portal: '포털 입력 칸에 붙여 넣을 답',
+  email: '공고 서식에 옮겨 적어 메일로 제출',
+  unknown: '제출은 공고가 정한 방법으로',
+  kosaf: '선발 공고문에 맞춰 옮겨 적어 재단에 제출',
 };
-const PREP_LEAD_ACTIVITY = '활동에 낼 내용을 정리합니다 — 제출은 모집 글이 정한 방법으로';   // 대외활동·공모전 지원문서의 둘째 줄(2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html)
+const PREP_LEAD_ACTIVITY = '제출은 모집 글이 정한 방법으로';   // 대외활동·공모전 지원문서의 둘째 줄(2026-12-01 승인 시안 docs/designs/mockups/ai-doc-activities.html)
 /* 지원 자격 줄 → 학생이 스스로 확인하는 체크 항목(판정이 아니다 · 너무 긴 줄·조각 줄은 뺀다 · 여섯 줄까지) */
 function prepEligOptions(sch) {
   const lines = (sch.eligibilityLines || []).map((l) => String(l || '').replace(/\s+/g, ' ').trim());
@@ -719,7 +714,7 @@ function prepSubmitNote(sch) {
   const kind = prepKindFor(sch);
   const where = { free: '공고의 접수처', attached: '원본 양식을 채워 공고의 접수처', portal: '공고가 안내한 포털·온라인 입력', email: `메일 ${sch.applyEmail || ''}`.trim(), unknown: '공고가 정한 접수 방법', kosaf: '재단이 정한 접수 방법' }[kind];
   const due = sch.deadline ? `마감 ${sch.deadline}` : '';   // 마감을 모르면 말하지 않는다(2026-11-15 · 예전 '마감은 원문 확인')
-  return `${[where, due].filter(Boolean).join(' · ')} · 학교·재단에 실제로 접수되는 것은 아니며 제출은 학생이 직접 합니다.`;
+  return `${[where, due].filter(Boolean).join(' · ')} · 실제로 접수되는 것은 아니며 제출은 직접 합니다.`;
 }
 
 /* ── 공고가 묻는 칸 고르기 (2026-11-23 개발자 결정 — *"각 칸에 들어갈 내용은 공고별로 상이하므로, 공고의 내용에 맞춰 칸의 필아웃 내용을 조정하는 구조"*) ──
@@ -736,7 +731,7 @@ const PREP_INFO_RULES = [
   { id: 'i_guardian', label: '보호자 성명', auto: 'guardianName', q: '보호자 성명', match: /보호자|부모|학부모|가족관계/ },
   { id: 'i_guardianPhone', label: '보호자 연락처', auto: 'guardianPhone', q: '보호자 연락처', match: /보호자|부모|학부모|가족관계/ },
   { id: 'i_addr', label: '주 소', auto: 'addr', wide: true, q: '주소', match: /거주|주소|주민등록|관내|도민|시민|구민|군민/ },
-  { id: 'i_others', label: '타 장학금\n수혜 내역', wide: true, q: '이번 학기에 받는(받을 예정인) 다른 장학금 — 없으면 「없음」', placeholder: '예: 국가장학금 Ⅰ유형 150만원', match: /이중\s*수혜|중복\s*(수혜|수급|지원)|타\s*장학|다른\s*장학|수혜\s*(내역|여부|사실|현황)/ },
+  { id: 'i_others', label: '타 장학금\n수혜 내역', wide: true, q: '이번 학기 다른 장학금(예정 포함) — 없으면 「없음」', placeholder: '예: 국가장학금 Ⅰ유형 150만원', match: /이중\s*수혜|중복\s*(수혜|수급|지원)|타\s*장학|다른\s*장학|수혜\s*(내역|여부|사실|현황)/ },
   { id: 'i_cert', label: '어학 · 자격증', wide: true, q: '어학 성적·자격증 (시험 이름 · 점수 · 취득일)', match: /토익|TOEIC|토플|TOEFL|TEPS|어학\s*(성적|점수|능력)|자격증/i },
 ];
 function prepNoticeText(sch) {
@@ -863,7 +858,7 @@ function buildPrepTemplate(sch, apps) {
     sections.push({
       heading: '지원 자격 확인',
       /* 절 설명 줄은 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내 — 아래 질문이 같은 말) */
-      fields: [{ id: 'eligCheck', label: '지원 자격', sub: '(해당 항목 표시)', type: 'checks', multi: true /* 자격 줄은 여러 개 해당할 수 있다 — 두 줄뿐일 때 하나만 고르게 바뀌던 것을 막는다(form-plan formIsSingleChoice) */, q: '공고의 지원 자격 중 해당하는 항목을 모두 고르세요 (본인 확인)', options: elig }],
+      fields: [{ id: 'eligCheck', label: '지원 자격', sub: '(해당 항목 표시)', type: 'checks', multi: true /* 자격 줄은 여러 개 해당할 수 있다 — 두 줄뿐일 때 하나만 고르게 바뀌던 것을 막는다(form-plan formIsSingleChoice) */, q: '해당하는 자격을 모두 고르세요', options: elig }],
     });
   }
   const docs = prepRealDocs(sch);

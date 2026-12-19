@@ -107,7 +107,7 @@ function essayFieldWarnings(field, sch) {
   return essayWarnFor(field, sch, el.value);
 }
 
-/* '이렇게 하면 더 좋아져요' 카드 — 빠진 것만 골라 보여 준다(설계 ③).
+/* '다듬을 곳' 카드 — 빠진 것만 골라 보여 준다(설계 ③).
    🔴 규정(essayRulesBannerHtml)과 다르다: 규정은 '꼭 지켜야 하는 것'(빨강), 이건 '더 좋게 하는 제안'이다. */
 function essayTipsHtml(warnings) {
   if (!warnings || !warnings.length) return '';
@@ -166,7 +166,7 @@ function essayRenderAids(field, sch) {
   box.querySelectorAll(`.essay-controls[data-for="${fid}"], .essay-diff[data-for="${fid}"], .essay-tips[data-for="${fid}"]`)
     .forEach((x) => x.remove());
 
-  let anchor = box.querySelector('.essay-urge') || box.querySelector('.essay-flag') || el;
+  let anchor = box.querySelector('.essay-flag') || el;
   const after = (node) => { anchor.insertAdjacentElement('afterend', node); anchor = node; };
 
   /* 컨트롤 — 되돌릴 판이 있거나, 방금 바뀐 곳이 있을 때만 */
@@ -217,11 +217,11 @@ function essayUndo(field, sch) {
   el.rows = Math.min(18, Math.max(4, Math.ceil((prev.text.length || 40) / 40)));
   /* 되돌리면 '바뀐 곳'은 뜻을 잃는다 — 지운다 */
   delete essayLastChange[field.id];
-  /* 되돌아간 판이 AI 초안이 아니었으면(=학생 글이거나 빈 칸) '✨ AI 초안' 표시·독려를 정리한다.
+  /* 되돌아간 판이 AI 초안이 아니었으면(=학생 글이거나 빈 칸) '✨ AI 초안' 표시를 정리한다.
      그 판도 AI 초안이었으면(여러 번 AI로 고친 경우) 표시를 그대로 둔다. */
   if (!prev.drafted) {
     el.classList.remove('essay-drafted');
-    el.parentElement.querySelectorAll('.essay-flag, .essay-urge').forEach((x) => x.remove());
+    el.parentElement.querySelectorAll('.essay-flag').forEach((x) => x.remove());
   }
   essayRenderAids(field, sch);
   if (typeof toast === 'function') toast('되돌렸어요');
@@ -434,14 +434,14 @@ function essayAskHtml(field, ctx) {
    🔴 여기가 '지원서의 차별점'이 되는 칸이라 그렇게 적어 준다(개발자 지시 2026-08-23).
       학생 대부분은 '무엇을 써야 할지 몰라서' 비워 두므로, 왜 써야 하는지와
       어떻게 시작하면 되는지를 같이 준다. */
-const ESSAY_FU_INFO = '이 한 줄이 지원서의 차별점이 됩니다. 재단은 비슷한 사정보다 <b>그 상황에서 어떻게 해 왔는지</b>를 눈여겨봐요 — 한 줄이면 충분합니다.';
+const ESSAY_FU_INFO = '재단은 비슷한 사정보다 <b>어떻게 해 왔는지</b>를 봐요 — 이 한 줄이 차별점이에요.';
 
 function essayFollowUpHtml(id, question, egs, scene) {
   return `<div class="essay-fu" data-fu-for="${id}" hidden>
     <p class="essay-fu-q"><b class="essay-fu-pick"></b> — ${esc(question)}</p>
     <p class="essay-fu-info">${ESSAY_FU_INFO}</p>
     <textarea class="essay-ask-free essay-fu-in" id="${id}" data-q="${esc(question)}" rows="2" placeholder="한 줄이면 충분해요"></textarea>
-    ${egs.length ? `<div class="essay-fu-eg"><span>이렇게 시작해 보세요</span>${
+    ${egs.length ? `<div class="essay-fu-eg"><span>예시</span>${
       egs.map((e) => `<button type="button" class="chip chip-sm essay-eg" data-fill-fu="${id}" data-text="${esc(e)}">${esc(e.slice(0, 22))}…</button>`).join('')
     }</div>` : ''}
     ${/* 🔴 장면 — 글을 살아 있게 만드는 것은 '언제·누구와'다 (개발자 아이디어 2026-08-23).
@@ -567,11 +567,11 @@ function essayButtonHtml(tpl) {
      키워드를 골라 놓고 아무 일도 안 일어나면 그 카드는 학생을 놀린 셈이 된다.
      서버가 없을 때는 **앱이 개요로 옮겨 준다** — 문장까지는 못 쓴다고 정직하게 적는다. */
   if (!essayOn()) {
-    return `<button class="btn btn-outline btn-lg" id="btn-essay-ai">고른 키워드를 아래 칸에 옮기기 (${n}칸)</button>` +
-      `<p class="dp-note essay-fine">아직 글까지 쓰지는 못합니다 — 옮겨 드린 내용을 문장으로 다듬어 주세요</p>`;
+    return `<button class="btn btn-outline btn-lg" id="btn-essay-ai">고른 키워드 옮기기 (${n}칸)</button>` +
+      `<p class="dp-note essay-fine">문장까지는 쓰지 않아요</p>`;
   }
   return `<button class="btn btn-primary btn-lg" id="btn-essay-ai">${esc(essayCfg('label', '키워드로 글 만들기'))} (${n}칸)</button>` +
-    `<p class="dp-note essay-fine">눌러야 보내져요 · 고른 키워드와 학교·학년·전공만 나가고 이름·연락처·계좌·성적은 나가지 않아요</p>`;
+    `<p class="dp-note essay-fine">고른 키워드·이 양식에 쓴 글과 학교·학년·전공만 보내요 (이름·연락처·계좌 칸 제외)</p>`;
 }
 
 /* ── 서버가 없을 때 — 앱이 키워드를 개요로 옮긴다 ──
@@ -596,8 +596,8 @@ function essayRulesBannerHtml(sch) {
   const items = r.lines.slice(0, 5).map((l) =>
     `<li class="${위험.test(l) ? 'essay-rule-danger' : ''}">${esc(l)}</li>`).join('');
   return `<div class="essay-rules-banner">` +
-    `<b>이 공고가 정한 작성 규정 — 반드시 지켜야 합니다</b>` +
-    (r.blind ? `<p class="essay-rule-danger"><b>블라인드 심사</b>: 학교 이름을 쓰면 심사에서 제외됩니다.` +
+    `<b>이 공고의 작성 규정</b>` +
+    (r.blind ? `<p class="essay-rule-danger"><b>블라인드 심사</b>: 학교 이름을 쓰면 심사에서 제외돼요.` +
       `${/* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</p>` : '') +
     (items ? `<ul>${items}</ul>` : '') +
     `${/* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</div>`;
@@ -669,7 +669,7 @@ async function essaySend(tpl, sch, btn) {
       el.classList.add('essay-drafted');
       if (!el.parentElement.querySelector('.essay-flag')) {
         el.insertAdjacentHTML('afterend',
-          '<p class="dp-note essay-flag">고른 키워드를 옮겨 적었습니다 — 문장으로 다듬어 주세요</p>');
+          '<p class="dp-note essay-flag">문장으로 다듬어 주세요</p>');
       }
       essayLastChange[f.id] = { before, after: el.value };
       essayRenderAids(f, sch);   /* 되돌리기·바뀐 곳·팁 다시 그리기 */
@@ -681,17 +681,16 @@ async function essaySend(tpl, sch, btn) {
   }
 
   /* 🔴 직접 쓴 한 줄이 하나도 없으면 한 번만 세운다 (개발자 지시 2026-08-23).
-     막지 않는다 — 학생을 가두는 것은 이 앱의 방식이 아니다. [이대로 만들기]가 늘 있다.
-     문구는 앱의 부족함이 아니라 **학생이 얻을 것**을 말한다. */
+     막지 않는다 — 학생을 가두는 것은 이 앱의 방식이 아니다. 다시 누르면 그대로 만든다.
+     문구는 앱의 부족함을 말하지 않는다 — 없는 것과 적을 곳만 말한다(학생이 얻을 것은 되묻기 안내 ESSAY_FU_INFO). */
   const anyOwn = fields.some((f) => essayAskAnswers(f.id).some((a) => a.own));
   if (!anyOwn && !btn.dataset.nudged) {
     btn.dataset.nudged = '1';
     document.getElementById('essay-nudge')?.remove();
     btn.insertAdjacentHTML('beforebegin', `<div class="dp-block essay-nudge" id="essay-nudge">
-      <h4>한 줄만 더 적어 보시겠어요?</h4>
-      <p class="dp-note">직접 겪으신 이야기가 한 줄 들어가면 재단이 눈여겨보는 부분이 훨씬 분명해집니다.
-        위 <b>보기를 누르면 열리는 칸</b>에 한 줄이면 충분해요.</p>
-      <button class="btn btn-outline" id="btn-essay-nudge-go">위로 올라가서 적을게요</button>
+      <h4>직접 쓴 한 줄이 없어요</h4>
+      <p class="dp-note">위 <b>키워드를 누르면 열리는 칸</b>에 한 줄 적어 주세요. 그대로 만들려면 다시 눌러 주세요.</p>
+      <button class="btn btn-outline" id="btn-essay-nudge-go">적으러 가기</button>
     </div>`);
     document.getElementById('btn-essay-nudge-go').addEventListener('click', () => {
       const first = document.querySelector('.essay-fu:not([hidden]) .essay-fu-in')
@@ -699,7 +698,6 @@ async function essaySend(tpl, sch, btn) {
       document.getElementById('essay-nudge')?.remove();
       if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); first.focus(); }
     });
-    if (typeof toast === 'function') toast('한 줄만 더 적으면 훨씬 좋아집니다 — 그대로 만들려면 다시 눌러 주세요');
     return;
   }
   document.getElementById('essay-nudge')?.remove();
@@ -709,13 +707,13 @@ async function essaySend(tpl, sch, btn) {
      같은 시트(#detail-sheet)를 써서, 열면 쓰던 신청서 화면이 통째로 바뀐다. 쓰던 글은 그대로 남는다. */
   const token = typeof freshAccessToken === 'function' ? await freshAccessToken() : null;
   if (!token) {
-    if (typeof toast === 'function') toast('AI 초안은 MY에서 로그인하면 쓸 수 있어요');
+    if (typeof toast === 'function') toast('MY에서 로그인해 주세요');
     return;
   }
 
   const label = btn.textContent;
   btn.disabled = true;
-  btn.textContent = '글을 쓰는 중… (20초쯤 걸려요)';
+  btn.textContent = '글을 쓰는 중…';
 
   const payload = {
     scholarship: {
@@ -775,10 +773,10 @@ async function essaySend(tpl, sch, btn) {
   /* 🔴 실패하면 아무것도 건드리지 않는다 — 학생이 쓴 글이 그대로 남아야 한다 */
   if (!data || data.error) {
     const why = data && data.error === 'sensitive'
-      ? '민감정보가 섞여 있어 보내지 않았어요 — 그 부분은 직접 써 주세요'
-      : data && data.error === 'too-many' ? '잠시 뒤 다시 눌러 주세요 (1분에 몇 번까지만 돼요)'
-      : data && data.error === 'login' ? '로그인이 끝났어요. 다시 로그인해 주세요'
-      : '글을 받지 못했어요. 잠시 뒤 다시 눌러 보세요 (쓰신 내용은 그대로예요)';
+      ? '민감정보가 섞여 AI에 보내지 않았어요 — 그 부분은 직접 써 주세요'
+      : data && data.error === 'too-many' ? '1분 뒤 다시 눌러 주세요'
+      : data && data.error === 'login' ? 'MY에서 다시 로그인해 주세요'
+      : '글을 받지 못했어요. 잠시 뒤 다시 눌러 주세요';
     if (typeof toast === 'function') toast(why);
     return;
   }
@@ -793,17 +791,9 @@ async function essaySend(tpl, sch, btn) {
     el.value = d.text;
     el.classList.add('essay-drafted');
     el.rows = Math.min(18, Math.max(6, Math.ceil(d.text.length / 40)));
-    el.parentElement.querySelectorAll('.essay-flag, .essay-fix, .essay-urge').forEach((x) => x.remove());
+    el.parentElement.querySelectorAll('.essay-flag, .essay-fix').forEach((x) => x.remove());
     el.insertAdjacentHTML('afterend',
-      `<p class="dp-note essay-flag">AI 초안입니다 — ${esc(essayCfg('notice', '반드시 읽고 고쳐서 제출하세요.'))}</p>`);
-    /* 🔴 직접 쓴 한 줄이 없을 때만 독려한다 (개발자 지시 2026-08-23 — 있을 때
-       칭찬하는 문구는 넣지 않는다). 앱의 부족함이 아니라 학생이 얻을 것을 말한다. */
-    const hasOwn = ((payload.fields.find((x) => x.key === d.key) || {}).asks || []).some((a) => a.own);
-    if (!hasOwn) {
-      el.parentElement.querySelector('.essay-flag').insertAdjacentHTML('afterend',
-        `<p class="dp-note essay-urge">직접 적은 이야기가 아직 없습니다. 위 보기를 눌러 열리는 칸에
-         <b>한 줄만 더하면</b> 심사위원에게 전해지는 인상이 크게 달라집니다.</p>`);
-    }
+      `<p class="dp-note essay-flag">AI 초안이에요 — ${esc(essayCfg('notice', '반드시 읽고 고쳐서 제출하세요.'))}</p>`);
     /* 바뀐 곳(diff) · 되돌리기 · '고칠 곳' 팁을 한 번에 그린다.
        🔴 '고칠 곳'은 서버 응답(d.quality)을 베끼지 않고 essay-quality.js 의 qualityCheck 로
           화면에서 다시 계산한다 — 서버가 쓰는 것과 **같은 함수·같은 규칙집**이라 값이 갈리지 않고,
@@ -819,7 +809,7 @@ async function essaySend(tpl, sch, btn) {
 
   const skipped = (data.skipped || []).filter((s) => !(data.drafts || []).some((d) => d.key === s.key));
   if (filled && skipped.length) toast(`${filled}칸을 채웠어요 · ${skipped.length}칸은 직접 써 주세요`);
-  else if (filled) toast(`${filled}칸을 채웠어요 — 꼭 읽고 고쳐 주세요`);
-  else if (skipped.length) toast(skipped[0].reason || '이번엔 글을 만들지 못했어요 — 키워드를 조금 더 골라 주세요');
-  else toast('이번엔 글을 만들지 못했어요 — 쓰신 내용은 그대로예요');
+  else if (filled) toast(`${filled}칸을 채웠어요`);
+  else if (skipped.length) toast(skipped[0].reason || '글을 만들지 못했어요 — 키워드를 더 골라 주세요');
+  else toast('글을 만들지 못했어요');
 }

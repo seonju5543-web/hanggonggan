@@ -213,17 +213,17 @@ function essaySubmitChecklist(input) {
   const maybeFields = fields.filter((f) => essayMaybeBlankTokens(f.text).length);
   if (blankFields.length) {
     const t = essayBlankTokens(blankFields[0].text).slice(0, 3);
-    items.push({ id: 'blank', label: '빈칸이 남지 않았는가', status: 'block',
-      detail: `${firstLabel(blankFields)} 칸에 아직 채우지 못한 자리가 있어요 — `
-        + `${t.join(' ')}${essayParticle(t[t.length - 1], '을', '를')} 직접 채워 주세요` });
+    items.push({ id: 'blank', label: '빈칸 채우기', status: 'block',
+      detail: `${firstLabel(blankFields)} 칸의 `
+        + `${t.join(' ')}${essayParticle(t[t.length - 1], '을', '를')} 채워 주세요` });
   } else if (maybeFields.length) {
     /* 소제목(`[성장 과정]`)일 수도 있고 채우다 만 자리일 수도 있다. 확신이 없으니 막지 않는다. */
     const t = essayMaybeBlankTokens(maybeFields[0].text).slice(0, 3);
-    items.push({ id: 'blank', label: '빈칸이 남지 않았는가', status: 'warn',
+    items.push({ id: 'blank', label: '빈칸 채우기', status: 'warn',
       detail: `${firstLabel(maybeFields)} 칸의 ${t.join(' ')}${essayParticle(t[t.length - 1], '이', '가')} `
-        + `소제목이면 그대로 두시고, 채우다 만 자리면 채워 주세요` });
+        + `소제목이 아니면 채워 주세요` });
   } else {
-    items.push({ id: 'blank', label: '빈칸이 남지 않았는가', status: 'pass', detail: '채우지 못한 자리가 없어요' });
+    items.push({ id: 'blank', label: '빈칸 채우기', status: 'pass', detail: '' });
   }
 
   /* ② 블라인드 유출 — 정식 명칭·긴 별칭은 block, 짧은 별칭은 warn(흔한 낱말과 겹친다).
@@ -238,18 +238,18 @@ function essaySubmitChecklist(input) {
     const unsure = leaks.filter((x) => !x.hit.sure.length && x.hit.unsure.length);
     const say = (list, key) => `'${list[0].hit[key].join("', '")}'`;
     items.push(sure.length
-      ? { id: 'blind', label: '학교 이름을 쓰지 않았는가 (블라인드)', status: 'block',
-          detail: `이 공고는 학교 이름을 쓰면 심사에서 제외돼요 — ${say(sure, 'sure')}`
-            + `${essayParticle(sure[0].hit.sure[sure[0].hit.sure.length - 1], '을', '를')} 지워 주세요` }
+      ? { id: 'blind', label: '학교 이름 지우기 (블라인드)', status: 'block',
+          detail: `${say(sure, 'sure')}`
+            + `${essayParticle(sure[0].hit.sure[sure[0].hit.sure.length - 1], '을', '를')} 지워 주세요 — 남기면 심사에서 제외돼요` }
       : unsure.length
-      ? { id: 'blind', label: '학교 이름을 쓰지 않았는가 (블라인드)', status: 'warn',
-          detail: `${say(unsure, 'unsure')}가 학교를 가리키는 말이면 지워 주세요 — `
-            + `이 공고는 학교 이름을 쓰면 심사에서 제외돼요 (다른 뜻으로 쓰셨다면 그대로 두세요)` }
+      ? { id: 'blind', label: '학교 이름 지우기 (블라인드)', status: 'warn',
+          detail: `${say(unsure, 'unsure')}${essayParticle(unsure[0].hit.unsure[unsure[0].hit.unsure.length - 1], '이', '가')} 학교를 가리키면 지워 주세요 — `
+            + `남기면 심사에서 제외돼요` }
       : written.length
-      ? { id: 'blind', label: '학교 이름을 쓰지 않았는가 (블라인드)', status: 'pass',
-          detail: '학교 이름이 글에 들어 있지 않아요' }
-      : { id: 'blind', label: '학교 이름을 쓰지 않았는가 (블라인드)', status: 'warn',
-          detail: '아직 글이 없어 확인하지 못했어요 — 이 공고는 학교 이름을 쓰면 심사에서 제외돼요' });
+      ? { id: 'blind', label: '학교 이름 지우기 (블라인드)', status: 'pass',
+          detail: '' }
+      : { id: 'blind', label: '학교 이름 지우기 (블라인드)', status: 'warn',
+          detail: '아직 글이 없어 확인하지 못했어요 — 학교 이름을 쓰면 심사에서 제외돼요' });
   }
 
   /* ③ 분량 — warn. 규정 벗어남(essay-quality 판정 · 문턱이 갈라지지 않게)에다,
@@ -257,12 +257,12 @@ function essaySubmitChecklist(input) {
   const empty = fields.filter((f) => essayTooShort(f.text));
   const overBand = fields.filter((f) => !essayTooShort(f.text) && f.lengthWarn);
   items.push(empty.length
-    ? { id: 'length', label: '분량이 공고 규정 안인가', status: 'warn',
-        detail: `${firstLabel(empty)} 칸이 아직 비어 있어요 — 키워드로 초안을 만들거나 직접 채워 주세요` }
+    ? { id: 'length', label: '분량 맞추기', status: 'warn',
+        detail: `${firstLabel(empty)} 칸이 아직 비어 있어요` }
     : overBand.length
-    ? { id: 'length', label: '분량이 공고 규정 안인가', status: 'warn',
-        detail: `${firstLabel(overBand)} 칸의 분량을 공고 규정에 맞춰 주세요` }
-    : { id: 'length', label: '분량이 공고 규정 안인가', status: 'pass', detail: '분량이 적당해요' });
+    ? { id: 'length', label: '분량 맞추기', status: 'warn',
+        detail: `${firstLabel(overBand)} 칸의 분량을 목표에 맞춰 주세요` }
+    : { id: 'length', label: '분량 맞추기', status: 'pass', detail: '' });
 
   /* ④ 문체 혼용 — warn.
      🔴 글이 없는 칸은 세지 않는다. 빈 글에 '문체가 하나로 통일돼 있어요'라고 말하는 것은
@@ -273,11 +273,11 @@ function essaySubmitChecklist(input) {
   const written = fields.filter((f) => String(f.text || '').trim().length > 0);
   const mixed = written.filter((f) => essayStyleMixed(f.text));
   items.push(mixed.length
-    ? { id: 'style', label: '문체가 섞이지 않았는가', status: 'warn',
-        detail: `${firstLabel(mixed)} 칸에 '합니다체'와 '해요체'가 섞여 있어요 — 하나로 맞춰 주세요` }
+    ? { id: 'style', label: '문체 맞추기', status: 'warn',
+        detail: `${firstLabel(mixed)} 칸의 '합니다체'·'해요체'를 하나로 맞춰 주세요` }
     : written.length
-    ? { id: 'style', label: '문체가 섞이지 않았는가', status: 'pass', detail: '문체가 하나로 통일돼 있어요' }
-    : { id: 'style', label: '문체가 섞이지 않았는가', status: 'warn', detail: '아직 글이 없어 확인하지 못했어요' });
+    ? { id: 'style', label: '문체 맞추기', status: 'pass', detail: '' }
+    : { id: 'style', label: '문체 맞추기', status: 'warn', detail: '아직 글이 없어 확인하지 못했어요' });
 
   /* ⑤ 재단 정렬 — warn. 공고가 밝힌 것이 없으면(focus 없음) 이 줄을 넣지 않는다. */
   const focusRows = written
@@ -286,21 +286,21 @@ function essaySubmitChecklist(input) {
   if (focusRows.length) {
     const missing = focusRows.filter((x) => x.miss.length);
     items.push(missing.length
-      ? { id: 'focus', label: '재단이 보는 것이 담겼는가', status: 'warn',
-          detail: `이 재단은 '${missing[0].miss.join("', '")}'${essayParticle(missing[0].miss[missing[0].miss.length - 1], '을', '를')} 봐요 — 그 이야기를 한 줄 넣으면 더 맞아요` }
-      : { id: 'focus', label: '재단이 보는 것이 담겼는가', status: 'pass',
-          detail: '재단이 보는 것이 글에 담겨 있어요' });
+      ? { id: 'focus', label: '재단이 보는 것 담기', status: 'warn',
+          detail: `이 재단은 '${missing[0].miss.join("', '")}'${essayParticle(missing[0].miss[missing[0].miss.length - 1], '을', '를')} 봐요 — 그 이야기를 한 줄 넣어 주세요` }
+      : { id: 'focus', label: '재단이 보는 것 담기', status: 'pass',
+          detail: '' });
   }
 
   /* ⑥ 직접 쓴 이야기 — warn. essay-quality 판정을 그대로 쓴다.
      🔴 여기도 글이 있는 칸만 본다(④와 같은 이유). */
   const noOwn = written.filter((f) => f.ownWarn);
   items.push(noOwn.length
-    ? { id: 'own', label: '직접 쓴 이야기가 담겼는가', status: 'warn',
-        detail: `${firstLabel(noOwn)} 칸에 직접 겪은 이야기가 한 줄 들어가면 훨씬 좋아져요` }
+    ? { id: 'own', label: '직접 쓴 이야기 담기', status: 'warn',
+        detail: `${firstLabel(noOwn)} 칸에 직접 쓴 한 줄을 넣어 주세요` }
     : written.length
-    ? { id: 'own', label: '직접 쓴 이야기가 담겼는가', status: 'pass', detail: '직접 쓴 이야기가 담겨 있어요' }
-    : { id: 'own', label: '직접 쓴 이야기가 담겼는가', status: 'warn', detail: '아직 글이 없어 확인하지 못했어요' });
+    ? { id: 'own', label: '직접 쓴 이야기 담기', status: 'pass', detail: '' }
+    : { id: 'own', label: '직접 쓴 이야기 담기', status: 'warn', detail: '아직 글이 없어 확인하지 못했어요' });
 
   const submittable = !items.some((i) => i.status === 'block');
   const allPass = items.every((i) => i.status === 'pass');

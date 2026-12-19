@@ -21433,29 +21433,48 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
   }
   /* ⑥ 서버 표 — 글자로 보는 뼈대(진짜 Postgres 에서 돌리는 것은 verify/verify-social-sql.mjs · verify-ui.yml) */
   {
-    const MIG = ['0009_social_members.sql', '0010_social_wallet.sql', '0011_social_community.sql', '0012_social_team.sql', '0013_social_gating.sql'];
+    /* 🔴 파일 목록은 폴더에서 읽는다(2026-12-07 · 커뮤니티 재설계 R0) — 손으로 적은 다섯 줄은 0014 를 더해도 그 파일을 안 봐서,
+       0014 의 새 함수가 아래 「함수가 전부 권한 목록에」에서 **조용히 빠졌다**. 목록·잣대는 verify/social-migrations.mjs 한 곳(verify-social-sql.mjs 와 같이 쓴다) */
+    const { socialMigrations, unlistedFunctions } = await import('./social-migrations.mjs');
+    const MIG = socialMigrations();
+    eq('⑥ 서버 표 파일은 폴더에서 읽는다 — 0009~0013 이 차례대로 들어 있다(그 뒤의 _social_ 파일도 저절로 따라온다)',
+      MIG.slice(0, 5), ['0009_social_members.sql', '0010_social_wallet.sql', '0011_social_community.sql', '0012_social_team.sql', '0013_social_gating.sql']);
+    {
+      /* 잣대가 살아 있나(red-green) — 가짜 폴더에 0014 를 하나 더 두고, 그 안의 목록 밖 함수를 잡는지 본다.
+         0009 앞 번호의 _social_ 파일 · 이름에 social 이 없는 파일은 목록에 안 든다 */
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'social-mig-'));
+      for (const f of MIG) fs.writeFileSync(path.join(tmp, f), rd('supabase/migrations/' + f));
+      fs.writeFileSync(path.join(tmp, '0014_social_zz_probe.sql'), 'create or replace function public.zz_probe_hole() returns int language sql as $$ select 1 $$;\n');
+      fs.writeFileSync(path.join(tmp, '0005_social_old.sql'), '-- 0009 앞 번호\n');
+      fs.writeFileSync(path.join(tmp, '0015_other_thing.sql'), '-- 이름에 social 이 없다\n');
+      const probe = socialMigrations(tmp);
+      const gap = unlistedFunctions(probe.map((f) => fs.readFileSync(path.join(tmp, f), 'utf8'))).unlisted;
+      fs.rmSync(tmp, { recursive: true, force: true });
+      eq('  잣대가 되돌린 꼴을 실제로 잡는다 — 폴더에 0014 를 두면 목록에 들고, 그 파일의 권한 목록 밖 함수가 드러난다',
+        [probe.includes('0014_social_zz_probe.sql'), probe.includes('0005_social_old.sql'), probe.includes('0015_other_thing.sql'), gap], [true, false, false, ['zz_probe_hole']]);
+    }
     const src = MIG.map((f) => rd('supabase/migrations/' + f));
     const noCmt = src.map((x) => x.replace(/--[^\n]*/g, ''));
     const tables = noCmt.flatMap((x) => [...x.matchAll(/create table if not exists public\.([a-z_]+)/g)].map((m) => m[1]));
     const rls = new Set(noCmt.flatMap((x) => [...x.matchAll(/alter table public\.([a-z_]+) enable row level security/g)].map((m) => m[1])));
-    eq(`⑥ 표 ${tables.length}개 전부 RLS 를 켠다`, [tables.length >= 30, tables.filter((t) => !rls.has(t))], [true, []]);
+    eq(`  표 ${tables.length}개 전부 RLS 를 켠다`, [tables.length >= 30, tables.filter((t) => !rls.has(t))], [true, []]);
     eq('  🔴 학생·anon 에게 쓰기 권한을 주는 줄이 없다(grant insert/update/delete/all … to authenticated·anon) — 쓰기는 함수로만',
       noCmt.flatMap((x) => [...x.matchAll(/grant\s+(?:insert|update|delete|all)[^;]*\bto\s+(?:authenticated|anon)[^;]*;/gi)].map((m) => m[0].slice(0, 60))), []);
     eq('  🔴 security definer 함수는 전부 search_path 를 고정한다',
       noCmt.flatMap((x, i) => [...x.matchAll(/create or replace function public\.([a-z_]+)\([^$]*?\$\$/g)].filter((m) => /security definer/.test(m[0]) && !/set search_path = public/.test(m[0])).map((m) => `${MIG[i]}: ${m[1]}`)), []);
     const lists = (re) => noCmt.flatMap((x) => { const m = x.match(re); return m ? [...m[1].matchAll(/'([a-z_0-9]+)'/g)].map((y) => y[1]) : []; });
-    const fns = [...new Set(noCmt.flatMap((x) => [...x.matchAll(/create or replace function public\.([a-z_0-9]+)\(/g)].map((m) => m[1])))];
-    const listed = new Set([...lists(/client_fns text\[\] := array\[([^\]]+)\]/), ...lists(/view_fns text\[\] := array\[([^\]]*)\]/), ...lists(/server_fns text\[\] := array\[([^\]]+)\]/)]);
-    eq(`  🔴 함수 ${fns.length}개가 전부 권한 목록(학생용·창용·서버용) 중 하나에 있다 — 빠지면 Supabase 기본값(모두 실행)이 남는다`, fns.filter((f) => !listed.has(f)), []);
+    const { fns, unlisted } = unlistedFunctions(src);
+    eq(`  🔴 함수 ${fns.length}개(파일 ${MIG.length}개)가 전부 권한 목록(학생용·창용·서버용) 중 하나에 있다 — 빠지면 Supabase 기본값(모두 실행)이 남는다`, unlisted, []);
     eq('  앱이 부르는 서버 함수는 전부 학생용 목록에 있다(없는 함수를 부르면 화면이 조용히 실패한다)',
       [...new Set([...all.matchAll(/scRpc\('([a-z_]+)'/g)].map((m) => m[1]))].filter((f) => !lists(/client_fns text\[\] := array\[([^\]]+)\]/).includes(f)), []);
     const views = new Set(noCmt.flatMap((x) => [...x.matchAll(/create or replace view public\.([a-z_]+)/g)].map((m) => m[1])));
     const ownRow = ['token_ledger', 'unlocks', 'member_badges'];   // 자기 행만 있는 표(RLS 정책으로 직접 읽는다)
     eq('  앱이 읽는 곳은 전부 창(…_v)이거나 자기 행만 있는 표다',
       [...new Set([...all.matchAll(/scList\('([a-z_]+)'/g)].map((m) => m[1]))].filter((v) => !views.has(v) && !ownRow.includes(v)), []);
-    const price = (k) => Number((src[1].match(new RegExp(`\\('${k.replace('.', '\\.')}',\\s*(\\d+),`)) || [])[1]);
+    const walletAt = MIG.indexOf('0010_social_wallet.sql');   // 값표가 있는 파일 — 차례 번호가 아니라 이름으로 찾는다(앞에 파일이 끼어도 그대로)
+    const price = (k) => Number((src[walletAt].match(new RegExp(`\\('${k.replace('.', '\\.')}',\\s*(\\d+),`)) || [])[1]);
     eq('  🔴 첫 로그인 적립 < AI 초안 값 — 학교 확인 없는 계정이 돈 드는 기능을 쓰지 못한다 · 묶음(결제)은 꺼 둔 채로 넣는다',
-      [price('welcome') > 0 && price('welcome') < price('essay.draft'), /'pack_[a-z]', \d+, \d+, '[^']*', true\)/.test(noCmt[1])], [true, false]);
+      [price('welcome') > 0 && price('welcome') < price('essay.draft'), /'pack_[a-z]', \d+, \d+, '[^']*', true\)/.test(noCmt[walletAt])], [true, false]);
     /* ⑦ 켜는 날의 짝 — 약관 · 매칭 시각 · 결제 창 */
     {
       const terms = rd('terms.html');

@@ -1,4 +1,4 @@
-/* 커뮤니티 서버 표 검증 — supabase/migrations/0009~0013 을 **진짜 Postgres** 에 올려 실제로 돌려 본다.
+/* 커뮤니티 서버 표 검증 — supabase/migrations/0009 이후의 `_social_` 파일 전부를 **진짜 Postgres** 에 올려 실제로 돌려 본다.
    (2026-11-28 · 커뮤니티 · 팀 빌딩 · 과팅 · 토큰 지갑)
 
    글자만 읽는 검사로는 권한 구멍을 못 본다 — "학생이 자기 지갑을 고칠 수 있는가"는 고쳐 봐야 안다.
@@ -23,9 +23,12 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from 'node
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { socialMigrations } from './social-migrations.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MIG = ['0009_social_members.sql', '0010_social_wallet.sql', '0011_social_community.sql', '0012_social_team.sql', '0013_social_gating.sql'];
+/* 🔴 파일 목록은 폴더에서 읽는다(2026-12-07 · 커뮤니티 재설계 R0) — 손으로 적은 다섯 줄은 0014 를 더해도 그 파일을 안 올려,
+   0014 의 새 함수가 [1] 「모든 함수가 세 목록 중 하나에」에서 **조용히 빠졌다**. 목록 규칙은 verify/social-migrations.mjs 한 곳(test-collector 와 같이 쓴다) */
+const MIG = socialMigrations();
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 
 let fail = 0, count = 0;
@@ -81,7 +84,11 @@ const done = (code) => { if (process.env.KEEP_DB !== '1') psql('postgres', `drop
 /* ---------- DB 만들고 파일 올리기 ---------- */
 let r = psql('postgres', `drop database if exists ${DB}; create database ${DB};`);
 if (!r.ok) { console.log('❌ DB 를 만들지 못했습니다 → ' + r.err); stopCluster(); process.exit(1); }
-console.log('\n[0] 다섯 파일이 오류 없이 올라간다 (두 번 넣어도 된다)');
+console.log(`\n[0] 파일 ${MIG.length}개(${MIG.map((f) => f.slice(0, 4)).join('·')})가 오류 없이 올라간다 (두 번 넣어도 된다)`);
+{
+  const want = ['0009_social_members.sql', '0010_social_wallet.sql', '0011_social_community.sql', '0012_social_team.sql', '0013_social_gating.sql'];
+  ok(JSON.stringify(MIG.slice(0, 5)) === JSON.stringify(want), '폴더에서 읽은 목록에 0009~0013 이 차례대로 있다(못 읽으면 아래가 헛돈다)', MIG);
+}
 r = psql(DB, read('verify/sql/supabase-shim.sql'));
 ok(r.ok, 'Supabase 흉내', r.err);
 for (const f of MIG) { r = psql(DB, read('supabase/migrations/' + f)); ok(r.ok, f, r.err); }
