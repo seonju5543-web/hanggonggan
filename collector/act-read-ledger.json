@@ -18130,17 +18130,17 @@
  "act-03b6ugt": {
   "name": "2026 유엔참전국 글로벌 아카데미 성과발표회, 대운초 최우수상 수상",
   "hash": "fb09d02e4b11d746",
-  "tries": 1,
+  "tries": 2,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTXhcP4rA5bcsamjwU, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBSSW7xhFkBEgrcTPs, path: /v1/messages, type: invali"
  },
  "act-0lyyxxe": {
   "name": "경상남도자원봉사센터, 2026 대학생‧청년봉사단 수료식 및 활동평가회 개최",
   "hash": "b58329edda7fb454",
-  "tries": 1,
+  "tries": 2,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTYWyadDVcrw5rfjre, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBTC9B77udJaBNPBMF, path: /v1/messages, type: invali"
  }
 }

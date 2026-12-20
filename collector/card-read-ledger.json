@@ -11222,17 +11222,25 @@
  "auto-zc3cnavcodeknu1619416593-1visplo": {
   "name": "2026학년도 2학기 동계방학 국가근로장학금(교내/교외) 선발 공지..",
   "hash": "9a7a6252a971f7b6",
-  "tries": 1,
+  "tries": 2,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cJR8BeuKfGRkqoof3a, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBQ1QP5dtYkZrYtPAK, path: /v1/messages, type: invali"
  },
  "auto-jong659275466artclviewdo": {
   "name": "[교외]제31회 (재)부산진구장학회 장학생 선발계획 공고",
   "hash": "5097057c66a35aef",
+  "tries": 2,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBNRuJchLdkHYeodF4, path: /v1/messages, type: invali"
+ },
+ "auto-amepagescholarshipnotice-0l175ha": {
+  "name": "[교외] 성옥문화재단 장학생 선발 안내(1/25 마감, 등록금 전액)",
+  "hash": "72fda39f0f57ce2b",
   "tries": 1,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTUpUcEkfaNaTTxxTh, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBPMxTTgoxPhpStDY2, path: /v1/messages, type: invali"
  }
 }
