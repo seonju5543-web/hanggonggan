@@ -353,5 +353,36 @@
   ],
   "excludes": [],
   "from": "브라우저 본문"
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517529": {
+  "at": "2026-12-20",
+  "tries": 1,
+  "lines": [
+   "아동·청소년",
+   "활동구분",
+   "오프라인",
+   "우대 자격증",
+   "우리동네 키움센터는 만 6~12세의 돌봄이 필요한 모든 아이들이",
+   "이용할 수 있는 쉼·여가·놀이공간을 마련·제공함으로써",
+   "저희 키움센터에서는 아이들과 함께 할 대학생 또는 대학원생 봉사자를 모집하오니",
+   "1. 봉사활동내용 : ★★ 아동을 좋아하고 적극적으로 소통하며 성실히 봉사 하실 수 있는 봉사자를 기다리고 있습니다. .",
+   "주요 봉사 내용 : 아동 활동 보조 및 숙제 보조, 실내외 놀이 지도, 센터 정리정돈 및 간단한 환경미화",
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554048": {
+  "at": "2026-12-20",
+  "tries": 1,
+  "lines": [
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://youth.gyeongnam.go.kr/youth/board.es?mid=a10501020000&bid=0006&list_no=7015&act=view": {
+  "at": "2026-12-20",
+  "tries": 1
  }
 }
