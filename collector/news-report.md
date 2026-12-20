@@ -1,20 +1,34 @@
 ## 🗞 교내 소식 수집 리포트 (2026-12-20)
 
-새 글 **8건** → 앱 홈 「우리 학교 소식」 (학교별 파일 data/news/ · 45개교 · 게시판 아는 학교 45/45 · 둘째 게시판 3곳)
+새 글 **5건** → 앱 홈 「우리 학교 소식」 (학교별 파일 data/news/ · 45개교 · 게시판 아는 학교 45/45 · 둘째 게시판 3곳)
 
-⏰ **시간 예산(4분)에 걸려 게시판 5곳을 이번 실행에서 못 봤습니다** — 조선대학교 · 충북대학교 · 부경대학교 · 강원대학교 · 성신여자대학교
-  → 이번에 본 게시판 43/48곳 · 다음 실행은 **조선대학교**부터 시작합니다.
+⏱ 게시판 48곳을 3분 37초에 다 돌았습니다(예산 4분).
 
 ### 🚨 연속 실패 — 게시판 주소 확인 필요
-- 한양대학교 (101회 연속) — 접속 실패 (HTTP 403) — 주소 수정 필요
-- 아주대학교 (114회 연속) — 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
+- 한양대학교 (102회 연속) — 접속 실패 (HTTP 403) — 주소 수정 필요
+- 아주대학교 (115회 연속) — 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
 
 ### 🙋 열리지만 글을 못 읽는 게시판 1곳 — 개발자에게 학생이 보는 공지 목록 주소를 요청합니다
 - 고려대학교
 
+### 조선대학교
+상태: ✅ 정상 (공지 글 7건 감지 · 새 글 0)
+
+### 충북대학교
+상태: ✅ 정상 (공지 글 10건 감지 · 새 글 0)
+
+### 부경대학교
+상태: ✅ 정상 (공지 글 11건 감지 · 새 글 0)
+
+### 강원대학교
+상태: ✅ 정상 (공지 글 19건 감지 · 새 글 1)
+- [[공유대학] 2026년 강원5극3특LRS공유대학사업 공동연구플랫폼(공동연구센터) 기획연구 과제 공고 (수정)](https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11767&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0) — 2026-12-19
+
+### 성신여자대학교
+상태: ✅ 정상 (공지 글 13건 감지 · 새 글 0)
+
 ### 경희대학교
-상태: ✅ 정상 (공지 글 7건 감지 · 새 글 1)
-- [공통 [긴급] 정보시스템(인포21 등) 서비스 일시중단 연장 안내(~12.20(일) 17시까지)](https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323864) — 2026-12-20
+상태: ✅ 정상 (공지 글 7건 감지 · 새 글 0)
 
 ### 한국외국어대학교
 상태: ✅ 정상 (공지 글 12건 감지 · 새 글 0)
@@ -56,7 +70,8 @@
 상태: ✅ 정상 (공지 글 10건 감지 · 새 글 0)
 
 ### 서울시립대학교
-상태: ✅ 정상 (공지 글 11건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 11건 감지 · 새 글 1)
+- [2026년 종합청렴도 평가 결과 공개](https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32055&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&) — 2026-12-20
 
 ### 건국대학교
 상태: ✅ 정상 (공지 글 20건 감지 · 새 글 0)
@@ -98,14 +113,10 @@
 상태: ✅ 정상 (공지 글 9건 감지 · 새 글 0)
 
 ### 이화여자대학교
-상태: ✅ 정상 (공지 글 11건 감지 · 새 글 7)
-- [[인재개발원] 2027학년도 국가고시준비반 및 솟을관 입사신청 안내(마감: 1.4.(월) 15:00)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368641&article.offset=0&articleLimit=10&no=358) — 2026-12-18
-- [채용] [[법학도서관] 2027-1학기 B급 조교 모집 (~12/27)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368640&article.offset=0&articleLimit=10&no=357) — 2026-12-18
-- [채용] [[국제학생팀] 2027-1학기 A급 조교 모집 안내](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368639&article.offset=0&articleLimit=10&no=356) — 2026-12-18
-- [채용] [[인재개발원] 2027학년도 1학기 학생조교(A급) 모집](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368638&article.offset=0&articleLimit=10&no=355) — 2026-12-18
-- [채용] [[조교모집][입학처] 입학정보상담실 2027-1학기 학생조교(B급) 모집 (~12/24)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368636&article.offset=0&articleLimit=10&no=354) — 2026-12-18
-- [채용] [[조교모집] 2027-1학기 인공지능대학행정실 조교 모집(~12/23)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368635&article.offset=0&articleLimit=10&no=353) — 2026-12-18
-- [채용] [[조교모집][경영대학행정실] 2027-1학기 경영대학 행정조교 모집(~27.1.12.)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368634&article.offset=0&articleLimit=10&no=352) — 2026-12-18
+상태: ✅ 정상 (공지 글 11건 감지 · 새 글 3)
+- [학사] [[학사] 2027학년도 1학기 휴학/복학 안내](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368490&article.offset=0&articleLimit=10&no=363) — 2026-12-11
+- [[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=363) — 2026-11-27
+- [채용] [[조교모집] 이원복 교수 연구조교 (등록금 전액)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368645&article.offset=0&articleLimit=10&no=362) — 2026-12-20
 
 ### 인하대학교
 상태: ✅ 정상 (공지 글 10건 감지 · 새 글 0)
@@ -120,7 +131,7 @@
 상태: ✅ 정상 (공지 글 11건 감지 · 새 글 0)
 
 ### 경기대학교
-상태: ⛔ 응답이 멈춰 45초에서 강제 중단 — 여기까지 주운 글만 저장합니다
+상태: ✅ 정상 (공지 글 4건 감지 · 새 글 0)
 
 ### 서울과학기술대학교
 상태: ✅ 정상 (공지 글 10건 감지 · 새 글 0)
@@ -135,7 +146,7 @@
 상태: ✅ 정상 (공지 글 11건 감지 · 새 글 0)
 
 ### 경북대학교
-상태: ⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
+상태: ✅ 정상 (공지 글 14건 감지 · 새 글 0)
 
 ### 영남대학교
 상태: ✅ 정상 (공지 글 9건 감지 · 새 글 0)
@@ -148,21 +159,6 @@
 
 ### 전남대학교
 상태: ✅ 정상 (공지 글 10건 감지 · 새 글 0)
-
-### 조선대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 충북대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 부경대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 강원대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 성신여자대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ---
 ⚙️ 설정: `collector/news-sources.json` · 발행: `data/news/<학교키>.json` · 로봇: `collector/collect-news.mjs` · 판정: `collector/news-kind.mjs`

@@ -25941,6 +25941,46 @@
    "at": "2026-12-20",
    "school": "이화여자대학교",
    "none": "글에 그림이 없음"
+  },
+  "post:서울시립대학교:32055": {
+   "at": "2026-12-20",
+   "school": "서울시립대학교",
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368645&mode=view&no=362": {
+   "at": "2026-12-20",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11767&searchGbn=0&searchOrderSort=0": {
+   "at": "2026-12-20",
+   "school": "강원대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368634&mode=view&no=352": {
+   "at": "2026-12-20",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368490&mode=view&no=363": {
+   "at": "2026-12-20",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368227&mode=view&no=363": {
+   "at": "2026-12-20",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368604&mode=view&no=358": {
+   "at": "2026-12-20",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368592&mode=view&no=357": {
+   "at": "2026-12-20",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
   }
  },
  "srcSeen": {
@@ -26718,9 +26758,6 @@
    ],
    "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261208112302.png": [
     "post:서울시립대학교:31990"
-   ],
-   "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261207152541.jpg": [
-    "post:서울시립대학교:31981"
    ],
    "https://file.uos.ac.kr/upload/smarteditor/2026/12/20261209154903.png": [
     "post:서울시립대학교:32003"
@@ -27824,9 +27861,6 @@
    ]
   },
   "강원대학교": {
-   "https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261126035752770.jpg&fn=%EB%8C%80%ED%95%99%EC%83%9D%20%EA%B8%B4%EA%B8%89%20%EC%A3%BC%EC%9D%98%EB%B3%B4(%EB%B3%B4%EC%9D%B4%EC%8A%A4%ED%94%BC%EC%8B%B1%20%EC%98%88%EB%B0%A9%20%ED%99%8D%EB%B3%B4)_1.jpg&siteId=neibis&menuSn=504": [
-    "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11699&searchGbn=0&searchOrderSort=0"
-   ],
    "https://www.kangwon.ac.kr/ckeditorImgfile.do?dn=ckEditor_20261130101817050.png&fn=%EC%98%81%EC%96%B4%EB%A7%90%ED%95%98%EA%B8%B0%EB%8C%80%ED%9A%8C%EA%B2%B0%EA%B3%BC.png&siteId=neibis&menuSn=504": [
     "url:https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pageItm=10&pstSn=11703&searchGbn=0&searchOrderSort=0"
    ],
@@ -29393,9 +29427,6 @@
    ],
    "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgRAZgaWQRwEYEUAaB1ASQFEA1LAYwE8BDAKwAsA3ADwDoAHAOwHMg": [
     "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368558&mode=view&no=351"
-   ],
-   "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkg3ASgEwOYFUDKAHAGgMQE0BHAGwEsBrAIQAkAtABQGl6A6AK21SA": [
-    "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368554&mode=view&no=347"
    ],
    "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkhVAXgMwIYDEDKBHAmgJQDtkBLAKwFMBnAdQC0BrAGwEkA6AB0IHMg%20": [
     "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368582&mode=view&no=365",
