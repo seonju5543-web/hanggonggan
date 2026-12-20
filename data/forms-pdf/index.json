@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20",
+ "updatedAt": "2026-12-21",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -143,18 +143,6 @@
     "at": "2026-12-04"
    }
   ],
-  "auto-oardid323691menuno200318": [
-   {
-    "file": "auto-oardid323691menuno200318/1-_양식_융합인재장학_특성화_항목_연구_프로젝트_결과보고서.pdf",
-    "name": "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx",
-    "pages": 4,
-    "bytes": 53998,
-    "srcBytes": 24763,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   }
-  ],
   "auto-2bnum57138cate0qidx57138": [
    {
     "file": "auto-2bnum57138cate0qidx57138/1-서식1._국가근로장학생_지원서_학생_.pdf",
@@ -245,18 +233,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-11"
-   }
-  ],
-  "auto-srchenable1srchvotetype1-0rynaoe": [
-   {
-    "file": "auto-srchenable1srchvotetype1-0rynaoe/1-멘토_활동계획서_양식.pdf",
-    "name": "멘토 활동계획서 양식.hwp",
-    "pages": 2,
-    "bytes": 145637,
-    "srcBytes": 55808,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-15"
    }
   ],
   "auto-sknou51825439artclviewdo": [
@@ -414,9 +390,6 @@
   },
   "auto-amepagescholarshipnotice-1909isv": {
    "[장학회 양식 3] 장학생추천서 외.hwp": "form"
-  },
-  "auto-oardid323691menuno200318": {
-   "(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx": "form"
   },
   "auto-ent2431276891artclviewdo": {
    "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx": "form"

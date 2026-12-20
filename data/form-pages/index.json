@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20",
+ "updatedAt": "2026-12-21",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -246,24 +246,6 @@
    {
     "src": "elig-tgmi6y-1.pdf",
     "srcBytes": 127783,
-    "none": true,
-    "at": "2026-12-04",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-oardid323691menuno200318": [
-   {
-    "src": "form-b7qsgt-1.hwpx",
-    "srcBytes": 37939,
-    "none": true,
-    "at": "2026-12-05",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-b7qsgt-1.pdf",
-    "srcBytes": 865595,
     "none": true,
     "at": "2026-12-04",
     "why": "AI: 서식 없는 내용 문서",
@@ -922,6 +904,14 @@
     "srcBytes": 227876,
     "none": true,
     "at": "2026-12-19"
+   }
+  ],
+  "auto-zc3cnavcodeknu1619416593-0fbmcye": [
+   {
+    "src": "form-o0e9b7-1.pdf",
+    "srcBytes": 4853995,
+    "none": true,
+    "at": "2026-12-21"
    }
   ]
  }

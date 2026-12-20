@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20",
+ "updatedAt": "2026-12-21",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -311,31 +311,6 @@
     "asIs": true,
     "srcHash": "2a0b92dcfcaec48d",
     "at": "2026-12-03"
-   }
-  ],
-  "auto-oardid323691menuno200318": [
-   {
-    "file": "auto-oardid323691menuno200318/1-_양식_융합인재장학_연구_프로젝트_지도교수_평가서.pdf",
-    "name": "(양식) 융합인재장학 연구 프로젝트 지도교수 평가서.hwpx",
-    "pages": 1,
-    "bytes": 67842,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "31ad7f6ad7fc6595",
-    "at": "2026-12-05"
-   },
-   {
-    "file": "auto-oardid323691menuno200318/2-2026-2학기_융합인재장학_신청안내_및_지급기준_통합본_FV.pdf",
-    "name": "2026-2학기_융합인재장학_신청안내_및_지급기준_통합본 FV.pdf",
-    "pages": 25,
-    "bytes": 865595,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "349f8fabba957ddf",
-    "at": "2026-12-04"
    }
   ],
   "kosaf-2000477008": [
@@ -1001,32 +976,6 @@
     "at": "2026-12-15"
    }
   ],
-  "auto-srchenable1srchvotetype1-0rynaoe": [
-   {
-    "file": "auto-srchenable1srchvotetype1-0rynaoe/1-_멘토용_대학생_멘토_신청_관련_매뉴얼.pdf",
-    "name": "(멘토용) 대학생 멘토 신청 관련 매뉴얼.pdf",
-    "pages": 16,
-    "bytes": 1434350,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "9ca05cf712f53359",
-    "at": "2026-12-15"
-   },
-   {
-    "file": "auto-srchenable1srchvotetype1-0rynaoe/2-사업_리플렛.pdf",
-    "name": "사업 리플렛.pdf",
-    "pages": 1,
-    "bytes": 362726,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "62e911e15e4c4808",
-    "at": "2026-12-15"
-   }
-  ],
   "auto-5menuid100ptabno5siteno2-0dpwe9k": [
    {
     "file": "auto-5menuid100ptabno5siteno2-0dpwe9k/2-붙임1._2026년_2학기_국가근로장학금_사전교육_자료.pdf",
@@ -1225,32 +1174,6 @@
     "kept": 1,
     "mk": 4,
     "srcHash": "436bb0cf0b2c667e",
-    "at": "2026-12-17"
-   }
-  ],
-  "act-00sz823": [
-   {
-    "file": "act-00sz823/1-붙임1._2027년_KOTRA_해외무역관_현장실습제도_추진_계획.pdf",
-    "name": "붙임1. 2027년 KOTRA 해외무역관 현장실습제도 추진 계획.pdf",
-    "pages": 0,
-    "bytes": 177760,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "9281fca4ca35f8d5",
-    "at": "2026-12-17"
-   },
-   {
-    "file": "act-00sz823/2-붙임2._2027년_KOTRA_표준_현장실습학기제_운영_계획_및_직무기술서.pdf",
-    "name": "붙임2. 2027년 KOTRA 표준 현장실습학기제 운영 계획 및 직무기술서.pdf",
-    "pages": 0,
-    "bytes": 554786,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "14d421e492f3f953",
     "at": "2026-12-17"
    }
   ],
@@ -1464,6 +1387,31 @@
     "srcHash": "228868939397d1e5",
     "at": "2026-12-19"
    }
+  ],
+  "act-03b6ugt": [
+   {
+    "file": "act-03b6ugt/1-261220_보도자료_2026_유엔참전국_글로벌_아카데미_성과발표회_대운초_최우수상_수상_최종.pdf",
+    "name": "261220 보도자료(2026 유엔참전국 글로벌 아카데미 성과발표회 대운초 최우수상 수상)최종.hwpx",
+    "pages": 3,
+    "bytes": 208437,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "934fdc2eb94c6892",
+    "at": "2026-12-21"
+   },
+   {
+    "file": "act-03b6ugt/2-261220_보도자료_2026_유엔참전국_글로벌_아카데미_성과발표회_대운초_최우수상_수상_최종.pdf",
+    "name": "261220 보도자료(2026 유엔참전국 글로벌 아카데미 성과발표회 대운초 최우수상 수상)최종.pdf",
+    "pages": 0,
+    "bytes": 182024,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "aa5e60eaa551a169",
+    "at": "2026-12-21"
+   }
   ]
  },
  "tried": {
@@ -1473,8 +1421,8 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-   "at": "2026-12-18",
-   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "at": "2026-12-21",
+   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
@@ -1483,21 +1431,14 @@
    "mk": 4
   },
   "act-0kzq27b|참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
   "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
-  },
-  "auto-oardid323691menuno200318|(양식) 융합인재장학 특성화 항목(연구 프로젝트) 결과보고서.hwpx": {
-   "at": "2026-12-03",
-   "verdict": "broken",
-   "mk": 4,
-   "srcHash": "1fbe674d64fab61b",
-   "review": true
   },
   "auto-2675viewdocurrentpageno1|동문교수회 장학생 선발 공고-2026.hwp": {
    "at": "2026-12-04",
@@ -1513,27 +1454,27 @@
    "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "주소 없음",
    "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임2. 부정근로방지 안내 자료.pdf": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "주소 없음",
    "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임5. 2026년 동계방학 집중근로 근로장학생 사전 선정기준(안).pdf": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "주소 없음",
    "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임6. 2026년 동계방학 집중근로 프로그램 최종배정 결과 확인 매뉴얼.pdf": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "주소 없음",
    "mk": 4
   },
   "act-1phz3nw|AID 묶음강좌 포스터.pdf": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "너무 큼(11963KB > 5MB)",
    "mk": 4
   },
@@ -1571,12 +1512,12 @@
    "review": true
   },
   "auto-zc3cnavcodeknu1619416593-1visplo|붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "오류(TimeoutError · The operation was aborted due to timeout)",
    "mk": 4
   },
   "act-0gmioxt|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
-   "at": "2026-12-18",
+   "at": "2026-12-21",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   }
