@@ -2515,10 +2515,10 @@
    "v": 2
   },
   "api-youthContent-10907": {
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "school": "www.youthcenter.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-09dglap": {
@@ -2657,17 +2657,17 @@
    "noRobots": true
   },
   "api-vol1365-3553811": {
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3560463": {
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3560464": {
@@ -2683,17 +2683,17 @@
    "v": 2
   },
   "api-vol1365-3562608": {
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3517529": {
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
-   "tries": 1,
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3525585": {
@@ -2709,9 +2709,58 @@
    "v": 2
   },
   "api-vol1365-3547264": {
-   "at": "2026-12-19",
+   "at": "2026-12-20",
    "school": "1365.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_SOCKET)",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 2,
+   "v": 2
+  },
+  "act-03b6ugt": {
+   "at": "2026-12-20",
+   "school": "www.korea.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3549708": {
+   "at": "2026-12-20",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "act-0lyyxxe": {
+   "at": "2026-12-20",
+   "school": "youth.gyeongnam.go.kr",
+   "err": "앞 그림을 잠깐 못 받음 — 뒤 그림으로 대신하지 않고 다음에 다시 (받기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT))",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3554048": {
+   "at": "2026-12-20",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3554167": {
+   "at": "2026-12-20",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3554307": {
+   "at": "2026-12-20",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3554344": {
+   "at": "2026-12-20",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
    "tries": 1,
    "v": 2
   }
@@ -3265,6 +3314,21 @@
    ],
    "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179611159810227.jpg": [
     "act-0cuqev2"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179772872604665.jpg": [
+    "act-0lyyxxe"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179772872610793.jpg": [
+    "act-0lyyxxe"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179772872617208.jpg": [
+    "act-0lyyxxe"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179772872625328.png": [
+    "act-0lyyxxe"
+   ],
+   "https://www.gyeongnam.go.kr/upload_data/board_data/BBS_0000060/179772872632894.jpg": [
+    "act-0lyyxxe"
    ]
   },
   "www.sungshin.ac.kr": {
