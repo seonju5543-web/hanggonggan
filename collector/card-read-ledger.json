@@ -10801,22 +10801,22 @@
  "auto-5menuid100ptabno5siteno2-0wucgq1": {
   "name": "(다빈치) 2026학년도 동계방학 다빈치캠퍼스 국가근로장학금(교내/교외근로) 선발 안내",
   "hash": "d6f68c01934e8210",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0.1358,
   "at": "2026-12-18",
   "mode": "ai",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBTAMdaVbwjF9A4ykYwH, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTSwNWrepnUMHPzt9o, path: /v1/messages, type: invali"
  },
  "auto-bbssc58945043artclviewdo": {
   "name": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
   "hash": "06231672a3ff98b2",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0.0434,
   "at": "2026-12-18",
   "mode": "ai",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBTANWuVsaZwAqxU7BXe, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTU4LMK5ExVYoCnTdQ, path: /v1/messages, type: invali"
  },
  "auto-ent2431276891artclviewdo": {
   "name": "[공통][교내] 제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
@@ -11226,5 +11226,13 @@
   "done": false,
   "usd": 0,
   "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cJR8BeuKfGRkqoof3a, path: /v1/messages, type: invali"
+ },
+ "auto-jong659275466artclviewdo": {
+  "name": "[교외]제31회 (재)부산진구장학회 장학생 선발계획 공고",
+  "hash": "5097057c66a35aef",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTUpUcEkfaNaTTxxTh, path: /v1/messages, type: invali"
  }
 }
