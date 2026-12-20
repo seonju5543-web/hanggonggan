@@ -1,6 +1,6 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-20",
  "items": [
   {
    "title": "[12월 31일 마감] 2026년 폭력예방교육 온라인 수강 안내(e-Class)",
@@ -418,15 +418,6 @@
    "foundAt": "2026-11-20",
    "thumb": "data/news/img/d608898292ce9065.webp",
    "desc": "★ 2026년 마지막 마음나눔카페! 이야기할 곳이 필요하다면 마음나눔카페로 오세요. 바쁜 일상속에서 다과를 먹으며, 다양한 주제(수다, 게임 등)로 이야기를 나누는 시간이에요!"
-  },
-  {
-   "title": "[교수학습개발센터] 학내 정보서비스 중지에 따른 e-Class 이용 불가 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=897959&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-19",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-19"
   }
  ]
 }

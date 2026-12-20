@@ -1,6 +1,6 @@
 {
  "school": "서울대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-20",
  "items": [
   {
    "title": "2027학년도 제1학기 특별수강생 선발계획",
@@ -150,16 +150,6 @@
    "foundAt": "2026-11-20",
    "thumb": "data/news/img/723ecabf12b9ceb3.webp",
    "desc": "첨부파일의 내용을 모두 확인하여 주시기 바랍니다. 1. 수시모집 면접 및 구술고사(일반전형) 유의사항"
-  },
-  {
-   "title": "2027학년도 관악학생생활관 대학원생 및 연구생 신청 선발 안내",
-   "url": "https://www.snu.ac.kr/snunow/notice/genernal?md=v&bbsidx=179675",
-   "postedAt": "2026-11-18",
-   "kind": "생활",
-   "school": "서울대학교",
-   "campus": "",
-   "src": "72747282",
-   "foundAt": "2026-11-19"
   }
  ]
 }

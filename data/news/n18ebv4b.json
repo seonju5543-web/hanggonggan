@@ -1,6 +1,6 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-20",
  "items": [
   {
    "title": "YL TESOL: 어린이 영어 교육 전문가 과정",
@@ -138,16 +138,6 @@
    "src": "4d730c6c",
    "foundAt": "2026-11-20",
    "thumb": "data/news/img/c6d43b7f687588f5.webp"
-  },
-  {
-   "title": "2026년 12월 각군 현역병 모집일정 안내",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55868",
-   "postedAt": "2026-11-19",
-   "postId": "55868",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-19"
   }
  ]
 }

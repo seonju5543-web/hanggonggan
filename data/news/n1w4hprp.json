@@ -1,7 +1,18 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-20",
  "items": [
+  {
+   "title": "공통 [긴급] 정보시스템(인포21 등) 서비스 일시중단 연장 안내(~12.20(일) 17시까지)",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323864",
+   "postedAt": "2026-12-20",
+   "postId": "323864",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-20",
+   "thumb": "data/news/img/d2e0e4f379b6dc23.webp"
+  },
   {
    "title": "공통 [중요] 개인정보 유출 사고 안내",
    "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323858",
