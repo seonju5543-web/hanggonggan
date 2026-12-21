@@ -30233,23 +30233,23 @@
     },
     {
      "name": "붙임2. 부정근로방지 안내 자료.pdf",
-     "url": ""
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=2"
     },
     {
      "name": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
-     "url": ""
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=3"
     },
     {
      "name": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
-     "url": ""
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=4"
     },
     {
      "name": "붙임5. 2026년 동계방학 집중근로 근로장학생 사전 선정기준(안).pdf",
-     "url": ""
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=5"
     },
     {
      "name": "붙임6. 2026년 동계방학 집중근로 프로그램 최종배정 결과 확인 매뉴얼.pdf",
-     "url": ""
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=6"
     }
    ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30408&pageNo=1",
@@ -31817,7 +31817,24 @@
    "noForm": "자동 등록(검수 전) 2026-12-21 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-21",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "붙임1. 2026년 2학기 국가근로장학금 사전교육 자료.pdf",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30440&FILE_SEQ=1"
+    },
+    {
+     "name": "붙임2. 부정근로방지 안내 자료.pdf",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30440&FILE_SEQ=2"
+    },
+    {
+     "name": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30440&FILE_SEQ=3"
+    },
+    {
+     "name": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30440&FILE_SEQ=4"
+    }
+   ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30440&pageNo=1",
    "sourceKind": "auto",
    "eligibilityLines": [
@@ -31869,7 +31886,12 @@
    "noForm": "자동 등록(검수 전) 2026-12-21 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-21",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552181_1.pdf?sg=1.%202027%EB%85%84%20%EC%A2%85%EA%B7%BC%EB%8B%B9%EA%B3%A0%EC%B4%8C%EC%9E%AC%EB%8B%A8%20%EC%83%9D%ED%99%9C%EB%B9%84%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%20%EB%B0%8F%20FAQ.pdf"
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552181?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto",
    "openDate": "2025-12-22",
