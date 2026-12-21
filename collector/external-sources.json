@@ -1254,6 +1254,22 @@
      "2026년 허지영장학재단 희망장학금, 우수인재장학금 장학생 선발 안내"
     ]
    }
+  },
+  {
+   "host": "운경재단",
+   "home": "http://www.woonkyung.or.kr/",
+   "boardUrl": "https://www.woonkyung.or.kr/blog/categories/program1",
+   "seed": "kosaf-open",
+   "autoFound": {
+    "date": "2026-12-22",
+    "signals": 7,
+    "menu": "층2 글 사냥꾼 · 공고 3건 이상 · 인재양성사업",
+    "sample": [
+     "[장학금] 2027년 운경재단 계속장학생 선발(주오대학)",
+     "[장학금] 2027년 운경재단 계속장학생 선발(국내대학)",
+     "[장학금] 2026년 운경재단 문화예술교육 현장연계지원"
+    ]
+   }
   }
  ],
  "_parked": "쓰지 않게 된 곳은 지우지 말고 여기로 옮긴다(schools.json 의 parked 와 같은 규칙). 되돌리려면 항목을 위 sources 로 옮기면 된다.",
