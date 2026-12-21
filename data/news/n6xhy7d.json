@@ -1,7 +1,18 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-20",
+ "updatedAt": "2026-12-21",
  "items": [
+  {
+   "title": "[학사] 2027학년도 1학기 수강신청 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53891&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-21",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-21",
+   "desc": "2027 학년도 1 학기 수강신청 일정 및 세부 사항을 다음과 같이 공고합니다 ."
+  },
   {
    "title": "[일반] 기간제 계약직원 채용 공고(총무처 재무팀)",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53883&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -409,17 +420,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-08",
    "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 1. 대학혁신지원사업운영(참빛설계학기 등)"
-  },
-  {
-   "title": "[일반] [공학교육혁신센터]AI 실무 트렌드 마스터: Web app 빌드업 챌린지(~12/29)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53809&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "desc": "교육 세부 내용 학습주제 학습내용 - 현업에서의 실제 프로젝트로 보는 개발 방식의 변화",
-   "thumb": "data/news/img/da013f3db6c47c59.webp"
   }
  ]
 }

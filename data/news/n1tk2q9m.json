@@ -1,6 +1,6 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-20",
+ "updatedAt": "2026-12-21",
  "items": [
   {
    "title": "[학사] 2027학년도 1학기 휴학/복학 안내",
@@ -314,7 +314,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-17"
+   "foundAt": "2026-12-17",
+   "thumb": "data/news/img/ec43f3ee51df98cc.webp"
   },
   {
    "title": "[행사] Tech-Biz EWHA 2026 행사 신청 안내(~12/15)",

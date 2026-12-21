@@ -1,7 +1,17 @@
 {
  "school": "중앙대학교",
- "updatedAt": "2026-12-20",
+ "updatedAt": "2026-12-21",
  "items": [
+  {
+   "title": "2027학년도 전반기 커뮤니케이션대학원 신·편입생(추가2차) 모집",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30441&pageNo=1",
+   "postId": "30441",
+   "postedAt": "2026-12-21",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-21"
+  },
   {
    "title": "2027학년도 편입학 단기근로 신청 안내",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30438&pageNo=1",
@@ -437,17 +447,6 @@
    "campus": "",
    "src": "f4f8bc8f",
    "foundAt": "2026-11-27"
-  },
-  {
-   "title": "[중앙대학교] IEEE ICCE 2027 국제학술대회 지원 안내(~11/30)",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30368&pageNo=1",
-   "postId": "30368",
-   "postedAt": "2026-11-25",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/70604b6bba92c88f.webp"
   }
  ]
 }
