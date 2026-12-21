@@ -302,18 +302,6 @@
    "pdfs": [],
    "problems": []
   },
-  "act-1h4bdta": {
-   "name": "[현장실습운영팀] 2026학년도 현장실습운영 프로그램 인식조사",
-   "hash": "98163734da286edd",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "7ebfc6886cef4676",
-   "summary": "고친 것 없음",
-   "changes": [],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
   "act-02o0xdy": {
    "name": "[삼성드림클래스] 2027년 대학생멘토 선발공고",
    "hash": "a4dadd8a8e245d1e",
@@ -473,118 +461,6 @@
     }
    ],
    "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-0h10d3e": {
-   "name": "2026학년도 겨울학기 교내 외국어특강 모집 안내",
-   "hash": "59f6accf544bdec6",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "3c3e1a1268f5460f",
-   "summary": "수업 일정·과정 시간을 나누고 토플 수업 시간(월~목 4시간), 토플 수강료 320,000원, 모의시험 자유 응시, 문의처 줄을 나누어 보강했으며, 일정 변동 공지를 별도 줄로 분리했습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 수업 기간 2027년 1월 11일(월)~2027년 1월 29일(금)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 3주 과정(45시간)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 월~금 매일 3시간 수업(토플은 월~목 매일 4시간 수업)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 온라인 모의시험은 기간 내 자유 응시·수강"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 토익(기초·중급·실전) 수강료 각 160,000원"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 토플(Speaking/Writing) 수강료 320,000원"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 신청 전 시간표를 참고"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 일정 변동 시 미리 공지"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "문의: 어학상담실 02-921-0464"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "문의: 담당자 010-7452-8691, 카카오톡 채널 성신여대어학상담실"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "일정: 수업 기간 2027년 1월 11일(월)~2027년 1월 29일(금), 3주 과정(45시간)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "일정: 월~금 매일 3시간 수업"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 토익(기초·중급·실전) 수강료 160,000원"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 신청 전 시간표를 참고하고, 일정 변동 시 미리 공지"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "문의: 어학상담실 02-921-0464, 010-7452-8691, 카카오톡 채널 성신여대어학상담실"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-f46f3f484778ce58",
-     "attach": null,
-     "hash": "f46f3f484778ce58",
-     "role": "content",
-     "formStart": "",
-     "why": "외국어특강 과목·일정·수강료·신청 방법을 안내하는 포스터 그림으로, 학생이 채우는 서식이 없습니다."
-    }
-   ],
    "pdfs": [],
    "problems": []
   },
