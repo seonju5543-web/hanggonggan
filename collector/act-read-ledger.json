@@ -17974,5 +17974,29 @@
   "done": false,
   "usd": 0,
   "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxhJFLPH1TBN1MFinK, path: /v1/messages, type: invali"
+ },
+ "act-1iaouu4": {
+  "name": "[서울기록원] 어린이 기록체험실 자원봉사자 모집",
+  "hash": "d83fc2fbdcb4f621",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFYzm8dPafQbSausQoQk, path: /v1/messages, type: invali"
+ },
+ "act-1yv2pjz": {
+  "name": "[우리금융그룹 지정기탁사업] 청년사업가 도약기반 지원사업 '우리새희망가게' 5차 참여자 모집",
+  "hash": "629711f175a1d6af",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFYzmsn4NPZm1goBKimZ, path: /v1/messages, type: invali"
+ },
+ "act-18ir0e9": {
+  "name": "[강남청소년센터] 2027년 제6기 대학생서포터즈 '포롱' 신규 모집",
+  "hash": "6d592b455de529f3",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFYznZhjoeebCxxc7HDv, path: /v1/messages, type: invali"
  }
 }
