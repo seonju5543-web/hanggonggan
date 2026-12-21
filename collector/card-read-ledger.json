@@ -11230,17 +11230,25 @@
  "auto-jong659275466artclviewdo": {
   "name": "[교외]제31회 (재)부산진구장학회 장학생 선발계획 공고",
   "hash": "5097057c66a35aef",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBNRuJchLdkHYeodF4, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxeKQx6jasLD3SmT8N, path: /v1/messages, type: invali"
  },
  "auto-amepagescholarshipnotice-0l175ha": {
   "name": "[교외] 성옥문화재단 장학생 선발 안내(1/25 마감, 등록금 전액)",
   "hash": "72fda39f0f57ce2b",
+  "tries": 2,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxfAG3eCaUfeNGsbTG, path: /v1/messages, type: invali"
+ },
+ "auto-amepagescholarshipnotice-0in6l3u": {
+  "name": "[교외] 종근당고촌재단 장학생 선발 안내(1/20 마감, 2학년 1학기 예정자, 생활비 연 600만원)",
+  "hash": "392ea87dd637defd",
   "tries": 1,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBPMxTTgoxPhpStDY2, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxepBD2VxCCWjBx94r, path: /v1/messages, type: invali"
  }
 }

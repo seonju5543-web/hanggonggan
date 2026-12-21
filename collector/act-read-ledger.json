@@ -782,61 +782,6 @@
    "attachments": []
   }
  },
- "act-1h4bdta": {
-  "name": "[현장실습운영팀] 2026학년도 현장실습운영 프로그램 인식조사",
-  "hash": "7ebfc6886cef4676",
-  "tries": 0,
-  "done": true,
-  "usd": 0.0347,
-  "at": "2026-12-02",
-  "mode": "ai",
-  "raw": {
-   "title": "2026학년도 현장실습운영 프로그램 인식조사",
-   "host": "성신여자대학교 현장실습운영팀",
-   "eligibility": [
-    {
-     "text": "성신여자대학교 학생(휴학생 포함)",
-     "quote": "조사대상: 성신여자대학교 학생(휴학생 포함)"
-    }
-   ],
-   "excludes": [],
-   "priority": [],
-   "amount": [
-    {
-     "text": "참여 학생 중 추첨을 통해 100명에게 커피 쿠폰 지급",
-     "quote": "참여학생 중 추첨을 통해 100명에게 커피 쿠폰을 지급합니다"
-    }
-   ],
-   "deadline": {
-    "date": "2026-12-15",
-    "quote": "2026 .12 .1. (화 )~2026.12.15. (화 )"
-   },
-   "apply": [
-    {
-     "text": "구글 설문지 링크로 접속해 온라인 설문에 참여합니다: https://forms.gle/nbMzUqsiXWC2ssk1A",
-     "quote": "구글 설문지를 통한 온라인 설문\nhttps://forms.gle/nbMzUqsiXWC2ssk1A"
-    }
-   ],
-   "documents": [],
-   "notes": [
-    {
-     "text": "주제: 현장실습운영 프로그램에 대한 인식 조사",
-     "quote": "조사내용: 현장실습운영 프로그램에 대한 인식 조사"
-    },
-    {
-     "text": "일정: 조사기간 2026.12.1.(화) ~ 2026.12.15.(화)",
-     "quote": "조사기간: 2026 .12 .1. (화 )~2026.12.15. (화 )"
-    },
-    {
-     "text": "문의: 현장실습운영팀(02-920-7142)",
-     "quote": "문의사항: 현장실습운영팀(02-920-7142 )"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": []
-  }
- },
  "act-09pc0wl": {
   "name": "[추가모집] 2026 동계 성균관대학교 캄보디아 해외봉사단원 모집(사회적배려층 포함) (~12/3)",
   "hash": "c0a3c7c1737509bd",
@@ -1075,119 +1020,6 @@
      "role": "content",
      "formStart": "",
      "why": "선발 개요·지원자격·혜택·일정·지원방법을 담은 모집 포스터입니다."
-    }
-   ]
-  }
- },
- "act-0h10d3e": {
-  "name": "2026학년도 겨울학기 교내 외국어특강 모집 안내",
-  "hash": "3c3e1a1268f5460f",
-  "tries": 0,
-  "done": true,
-  "usd": 0.0885,
-  "at": "2026-12-02",
-  "mode": "ai",
-  "raw": {
-   "title": "2026학년도 겨울학기 교내 외국어특강 모집 안내",
-   "host": "성신여자대학교국제교육원",
-   "eligibility": [],
-   "excludes": [],
-   "priority": [],
-   "amount": [
-    {
-     "text": "실시간 강의 녹화본 제공(비대면)",
-     "quote": "실시간 강의녹화본"
-    },
-    {
-     "text": "온라인 모의시험 2회 제공",
-     "quote": "온라인 모의 시험 2회"
-    },
-    {
-     "text": "교재 제공(토플반은 교재비 별도)",
-     "quote": "(토플반-교재비별도)"
-    },
-    {
-     "text": "강사 핵심자료집 제공",
-     "quote": "강사핵심자료집"
-    }
-   ],
-   "deadline": {
-    "date": "",
-    "quote": ""
-   },
-   "apply": [
-    {
-     "text": "성신여자대학교 어학특강 홈페이지(https://ssu.ttceducation.net)에서 회원가입·로그인 후 과정을 선택해 수강신청하고 카드결제",
-     "quote": "성신여자대학교 어학특강 홈페이지 https://ssu.ttceducation.net"
-    },
-    {
-     "text": "계좌이체: 우리은행 1005-901-778808 (예금주: 티티씨에듀)",
-     "quote": "-우리은행 1005-901-778808 [예금주:티티씨에듀]"
-    }
-   ],
-   "documents": [],
-   "notes": [
-    {
-     "text": "일정: 접수 2026년 12월 1일(화)부터 선착순 마감",
-     "quote": "1.접수기간: 2026년12월1일(화)~선착순마감"
-    },
-    {
-     "text": "일정: 수업 기간 2027년 1월 11일(월)~2027년 1월 29일(금), 3주 과정(45시간)",
-     "quote": "2027년 1월 11일(월)~2027년 1월 29일(금)"
-    },
-    {
-     "text": "일정: 월~금 매일 3시간 수업",
-     "quote": "월-금매일3시간수업"
-    },
-    {
-     "text": "활동 내용: 개설 과목 TOEIC·TOEIC Speaking·TOEFL",
-     "quote": "TOEIC·TOEIC SpeakIng·TOEFL"
-    },
-    {
-     "text": "장소: 비대면 ZOOM 실시간 강의",
-     "quote": "비대면 !ZOOM LIVE"
-    },
-    {
-     "text": "유의사항: 토익(기초·중급·실전) 수강료 160,000원",
-     "quote": "160,000원"
-    },
-    {
-     "text": "유의사항: 토플은 1과목만 수강 시 170,000원",
-     "quote": "(1과목만 수강시 170,000원)"
-    },
-    {
-     "text": "유의사항: 입금자명은 [학생명, 학과명]으로 변경",
-     "quote": "1.입금자명변경:[학생명,학과명]"
-    },
-    {
-     "text": "유의사항: 입금 후 [이름/학과/수강과목]을 010-7452-8691로 문자 발송",
-     "quote": "2.입금후문자발송:[이름/학과/수강과목],[발송번호:010-7452-8691]"
-    },
-    {
-     "text": "유의사항: 결제 확인 후 수강안내 문자 발송(1~2일 소요)",
-     "quote": "3.결제확인후 수강안내 문자 발송 (1~2일 소요"
-    },
-    {
-     "text": "유의사항: 신청 전 시간표를 참고하고, 일정 변동 시 미리 공지",
-     "quote": "1.신청전실강시간표참고/일정변동시미리공지"
-    },
-    {
-     "text": "유의사항: 토플 수업은 교재를 제공하지 않음(교재 확인 후 개별 구매)",
-     "quote": "2.토플 수업은 교재제공 X(교재 확인 후개별 구매)"
-    },
-    {
-     "text": "문의: 어학상담실 02-921-0464, 010-7452-8691, 카카오톡 채널 성신여대어학상담실",
-     "quote": "02-921-0464\n010-7452-8691 성신여대어학상담실"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": [
-    {
-     "tag": "A1",
-     "role": "content",
-     "formStart": "",
-     "why": "외국어특강 과목·일정·수강료·신청 방법을 안내하는 포스터 그림입니다."
     }
    ]
   }
@@ -18130,17 +17962,17 @@
  "act-03b6ugt": {
   "name": "2026 유엔참전국 글로벌 아카데미 성과발표회, 대운초 최우수상 수상",
   "hash": "fb09d02e4b11d746",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBSSW7xhFkBEgrcTPs, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxgsCk9deZ2HzgEBwB, path: /v1/messages, type: invali"
  },
  "act-0lyyxxe": {
   "name": "경상남도자원봉사센터, 2026 대학생‧청년봉사단 수료식 및 활동평가회 개최",
   "hash": "b58329edda7fb454",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDNBTC9B77udJaBNPBMF, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxhJFLPH1TBN1MFinK, path: /v1/messages, type: invali"
  }
 }
