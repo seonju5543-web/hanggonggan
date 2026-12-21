@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "학생지도 학교별 파일 색인 — 앱은 match-engine.js mapFileFor 로 자기 학교 파일을 바로 받는다. check-live.yml 이 이 색인의 파일을 확인한다.",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "schools": [
   {
    "school": "경희대학교",
@@ -46,7 +46,7 @@
   {
    "school": "연세대학교 미래캠퍼스",
    "file": "data/map/n1if6uwu.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
     "cafe": 18,
     "food": 45,
@@ -116,7 +116,7 @@
   {
    "school": "서울시립대학교",
    "file": "data/map/n1au199v.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -126,19 +126,19 @@
   {
    "school": "건국대학교",
    "file": "data/map/nmpm6i7.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
-    "cafe": 37,
+    "cafe": 40,
     "food": 76,
-    "bar": 38
+    "bar": 37
    }
   },
   {
    "school": "동국대학교",
    "file": "data/map/n1or8oiw.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
-    "cafe": 67,
+    "cafe": 69,
     "food": 80,
     "bar": 61
    }
@@ -146,11 +146,11 @@
   {
    "school": "동국대학교 WISE캠퍼스",
    "file": "data/map/n2we95k.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
     "cafe": 27,
     "food": 56,
-    "bar": 36
+    "bar": 37
    }
   },
   {
@@ -166,27 +166,27 @@
   {
    "school": "숙명여자대학교",
    "file": "data/map/n1a4mxa4.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 74
+    "bar": 73
    }
   },
   {
    "school": "광운대학교",
    "file": "data/map/n6xhy7d.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 68
+    "bar": 67
    }
   },
   {
    "school": "명지대학교",
    "file": "data/map/ntyl0r5.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -206,7 +206,7 @@
   {
    "school": "가천대학교",
    "file": "data/map/nzzc8bm.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
     "cafe": 27,
     "food": 48,
@@ -216,11 +216,11 @@
   {
    "school": "아주대학교",
    "file": "data/map/n16dvfry.json",
-   "updatedAt": "2026-12-15",
+   "updatedAt": "2026-12-22",
    "counts": {
-    "cafe": 59,
+    "cafe": 60,
     "food": 80,
-    "bar": 51
+    "bar": 50
    }
   },
   {
