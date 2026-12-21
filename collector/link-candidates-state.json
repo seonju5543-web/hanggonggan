@@ -676,16 +676,16 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-17",
-  "lastAt": "2026-12-19",
-  "tries": 2,
+  "lastAt": "2026-12-22",
+  "tries": 3,
   "status": "pending",
-  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
+  "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
   "checks": {
    "C": "ok",
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-22"
+  "nextAt": "2026-12-29"
  },
  "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
   "ds": "kosaf",
@@ -711,6 +711,22 @@
   "round": "2026-12-18",
   "decidedAt": "2026-11-16",
   "also": []
+ },
+ "kosaf|2700838002|board:https://www.woonkyung.or.kr/blog/categories/program1": {
+  "ds": "kosaf",
+  "key": "2700838002",
+  "url": "",
+  "board": "https://www.woonkyung.or.kr/blog/categories/program1",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-22",
+  "lastAt": "2026-12-22",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판 목록(0줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2027-01-14",
+  "nextAt": "2026-12-23"
  },
  "kosaf|2701180001|board:https://kwangnam.imweb.me/8dcb4ksz": {
   "ds": "kosaf",
