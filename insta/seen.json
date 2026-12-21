@@ -5709,7 +5709,7 @@
    "expiredAt": "2026-12-18"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2704105001",
    "org": "삼성복지재단",
    "name": "삼성드림클래스",
@@ -5719,7 +5719,9 @@
    "cards": 5,
    "dir": "insta/pub/2704105001",
    "at": "2026-12-04",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-22"
   },
   {
    "status": "prepared",
@@ -6189,7 +6191,7 @@
    "expiredAt": "2026-12-21"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2700873015",
    "org": "한국수력원자력(주)",
    "name": "아인슈타인클래스 대학생 멘토 장학금",
@@ -6199,7 +6201,9 @@
    "cards": 5,
    "dir": "insta/pub/2700873015",
    "at": "2026-12-11",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-22"
   },
   {
    "status": "expired",
@@ -6323,7 +6327,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2000285002",
    "org": "전라남도 무안군청",
    "name": "입학축하금",
@@ -6333,7 +6337,9 @@
    "cards": 4,
    "dir": "insta/pub/2000285002",
    "at": "2026-12-18",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-22"
   },
   {
    "status": "prepared",
