@@ -76,5 +76,11 @@
   "why": "스크립트 주소를 못 풀었음",
   "url": "javascript:fileDown('HP.BRD.UPLOAD', '21593', '2'); return false;",
   "n": 2
+ },
+ "auto-5menuid100ptabno5siteno2-0wucgq1|붙임5. 부정근로방지 안내 자료.pdf": {
+  "at": "2026-12-22",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30436&FILE_SEQ=5",
+  "n": 1
  }
 }

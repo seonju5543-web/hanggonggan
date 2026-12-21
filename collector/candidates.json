@@ -1,8 +1,24 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
- "updatedAt": "2026-12-21",
- "count": 1609,
+ "updatedAt": "2026-12-22",
+ "count": 1613,
  "items": [
+  {
+   "title": "제31회 (재)부산진구장학회 일반장학생 선발계획 안내",
+   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2582&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261221110655439.hwpx&path=/bbs/34&fn=%EC%A0%9C31%ED%9A%8C%20(%EC%9E%AC)%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%EC%9E%A5%ED%95%99%ED%9A%8C%20%EC%9D%BC%EB%B0%98%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%EA%B3%84%ED%9A%8D%20%EA%B3%B5%EA%B3%A0%EB%AC%B8(%EC%8B%A0%EC%B2%AD%EC%84%9C%20%ED%8F%AC%ED%95%A8).hwpx"
+    }
+   ],
+   "deadlineHint": "접수기간: 2027. 1. 6.(수) ~ 1. 15.(금) ? 접수장소: (재)부산진구장학회 사무국(부산진구청 14층) ? 선발인원: 82명(고",
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-12-21",
+   "bodyDeadline": "2027-01-15",
+   "bodyDeadlineText": "? 제31회 (재)부산진구장학회 일반장학생 선발 개요 ? 접수기간: 2027. 1. 6.(수) ~ 1. 15.(금)"
+  },
   {
    "title": "제31회 (재)부산진구장학회 일반장학생 선발 안내",
    "url": "https://kau.ac.kr/kaulife/scholnoti.php?code=s1301&page=&mode=read&seq=11638",
@@ -129,6 +145,20 @@
    "foundAt": "2026-12-21"
   },
   {
+   "title": "(재)DB김준기문화재단 2027 드림리더 장학생 모집 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=172597&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "(공고문)2027 DB김준기문화재단 &#039;드림리더 장학생&#039; 모집.docx",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=366000"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-21"
+  },
+  {
    "title": "[신입생] 2027학년도 학부 A이화미래인재 장학금 신청 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368672&article.offset=0&articleLimit=10",
    "attachments": [
@@ -197,6 +227,35 @@
    "foundAt": "2026-12-21",
    "bodyDeadline": "2027-01-15",
    "bodyDeadlineText": "2. 신청서 접수 가 . 접수기간 : 2027. 1. 6( 수 ) ∼ 1. 15( 금 )"
+  },
+  {
+   "title": "제31회 (재)부산진구장학회 일반장학생 선발 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221263/detailView.do?category=6",
+   "attachments": [],
+   "deadlineHint": "접수기간 : 2027. 1. 6.(월)~ 1. 15.(금) 4. 접수장소 : (재)부산진구장학회 사무국 (직접 방문접수_대리접수 가능) 5. 기",
+   "school": "전북대학교",
+   "campus": "",
+   "foundAt": "2026-12-21"
+  },
+  {
+   "title": "[장학안내] (재)부산진구장학회 장학생 선발 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71383&cate=8",
+   "attachments": [
+    {
+     "name": "교육기본시설/부속시설",
+     "url": "https://www.jnu.ac.kr/MainIntro/Institution/AttachedFac"
+    },
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2595653"
+    }
+   ],
+   "deadlineHint": "접수기간: 2027. 1. 6.(수) ~ 1. 15.(금) 2. 접수장소: (재)부산진구장학회 사무국(부산진구청 14층) 3. 선발인원: 대학생",
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-21",
+   "bodyDeadline": "2027-01-15",
+   "bodyDeadlineText": "(재)부산진구장학회에서 장학생을 선발한다고 하오니, 자격에 해당하는 학생들의 많은 신청 바랍니다. 1. 접수기간: 2027. 1. 6.(수) ~ 1. 15.(금)"
   },
   {
    "title": "[교외] 2027년 제31회 (재)부산진구장학회 일반장학생 선발",

@@ -1,6 +1,101 @@
 {
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "[우리금융그룹 지정기탁사업] 청년사업가 도약기반 지원사업 '우리새희망가게' 5차 참여자 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180019",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "접수기간 2026-12-21 ~ 2027-01-22 15:00 주관기관명 드림메이커스 사회적협동조합 대상 일반기업 창업업력 1년미만, 2년미만,",
+   "deadline": "2027-01-22",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-21 ~ 2027-01-22 15:00"
+    }
+   ],
+   "eligibilityLines": [
+    "대상 : 일반기업",
+    "1년미만, 2년미만, 3년미만, 5년미만, 7년미만, 10년미만",
+    "공고 제 dm-2호",
+    "※(유의)해당 공고는 중소벤처기업부와 창업진흥원이 아닌 민간에서 지원하는 사업으로, 신청부터 관리까지 모든 과정을 해당기관에서 전담",
+    "본 사업은 우리금융그룹과 사회복지공동모금회의 지원을 받아",
+    "드림메이커스 사회적협동조합",
+    "대상연령 : 만 20세 이상 ~ 만 39세 이하",
+    "신청대상 : 전국 만 19 ~ 39세 저신용, 저소득 청년사업자(개인 명의 사업자 등록증 소지자)"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "참여신청서 및 동의서",
+    "(필수) 개인정보 및 자기소개서",
+    "사실확인서약서",
+    "개인정보제공 동의서",
+    "신청자 경제 상황 증빙자료",
+    "(해당시) 수급권 증명서",
+    "차상위 증명서",
+    "건강보험납입증명서",
+    "소득금액증명원",
+    "개인신용평가점수사본"
+   ],
+   "documentsV": 2,
+   "excerptsAt": "2026-12-21",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-21",
+   "paidGate": "2026-12-22",
+   "id": "act-1yv2pjz"
+  },
+  {
+   "title": "[도봉문화재단] 평화문화진지 10주년 기념 사업 공연 창·제작 작품 공모",
+   "url": "https://culture.seoul.go.kr/culture/bbs/B0000014/view.do?nttId=16777&menuNo=200118&pageIndex=1",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "평화문화진지-10주년-기념-사업-공연-창·제작-작품-공모-공고문.pdf",
+     "url": "https://culture.seoul.go.kr/culture/cmmn/file/fileDown.do?menuNo=200118&atchFileId=f1d8940cc41549449fbf1c2a93f4e727&fileSn=1&bbsId="
+    },
+    {
+     "name": "지정서식-지원신청서-동의서-및-확약서-작품-개요서.hwp",
+     "url": "https://culture.seoul.go.kr/culture/cmmn/file/fileDown.do?menuNo=200118&atchFileId=f1d8940cc41549449fbf1c2a93f4e727&fileSn=2&bbsId="
+    }
+   ],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-21",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "서울문화포털 공모소식",
+   "foundAt": "2026-12-21",
+   "paidGate": "2026-12-22",
+   "id": "act-12m87m5",
+   "noticeLines": [
+    "모집기간: 2026. 11. 28.(토)~ 2026. 12. 17.(목) 18:00",
+    "접수기간: 2026. 11.28.(토) ~2026. 12. 17.(목) 18:00"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "documents": [
+    "지원신청서",
+    "지정서식 작성",
+    "작품개요서",
+    "지정서식",
+    "A4 3매 이내 (PDF)",
+    "개인정보 수집·이용 동의서및 지정서식",
+    "자필서명후 스캔(PDF)",
+    "저작권·미발표 확약서"
+   ],
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "공모대상: 음악극·뮤지컬 분야창작 또는 초연 공연작품",
+    "신청자격 : *도봉구 소재 예술단체 및 개인 가산점 부여",
+    "음악극·뮤지컬 분야 작품"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
   {
    "title": "(14시~16시) 2026년 12월 동춘나래도서관 대학생자원봉사 모집",
    "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554348",
@@ -92,6 +187,119 @@
    "foundAt": "2026-12-21",
    "seenAt": "2026-12-21",
    "excerptsAt": "2026-12-21"
+  },
+  {
+   "title": "[서울기록원] 어린이 기록체험실 자원봉사자 모집",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2436/276962/artclView.do",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "deadline": "2026-12-29",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.29"
+    }
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-21",
+   "attachV": 1,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-21",
+   "paidGate": "2026-12-22",
+   "id": "act-1iaouu4",
+   "noticeLines": [
+    "모집기간 : 2026년 12월 18일(금)~12월 29일(화)00시"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집대상 : 어린이대상 교육,전시,기록 등에 관심을 가지고 있는 대학(원)생",
+    "봉사내용 어린이 기록체험실 관람 및 체험 안내,체험물 정리정돈",
+    "전시실 안전관리,서울기록원 교육 프로그램 진행 보조",
+    "지원방법 : 1365 자원봉사 포털에서 접수",
+    "http://www.1365.go.kr/vols/main.do",
+    "미 “서울기록원”검색",
+    "02\"(주말,공휴일 오후)서울기록원 어린이 기록체험실 전시지킴이 대학(원)생",
+    "자원봉사자 모집“클릭",
+    "03 날짜,시간 확인 후 신청 버튼 클릭"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "docsV": 7
+  },
+  {
+   "title": "삼성서울병원, 임상역학연구센터 인턴 모집",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=142996&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "지원서_양식.docx",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=142996&attachNo=120050"
+    }
+   ],
+   "deadlineHint": "모집 기간: 2026-12-25(금), 16:00까지 • 이메일: cce.smc@samsung.com • 합격자 통보: 2026-12-30(수)",
+   "deadline": "2026-12-25",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-25(금), 16:00까지"
+    },
+    {
+     "label": "모집인원",
+     "text": "1명"
+    },
+    {
+     "label": "활동지역",
+     "text": "삼성서울병원 일원역사빌딩 (서울특별시 강남구 일원로 115)"
+    }
+   ],
+   "eligibilityLines": [
+    "• 임상역학, PRO(Patient-Reported Outcome)연구, LLM(Large Language Model)연구에 관심이 있는 자",
+    "• 모집 기간 중 성실하게 근무할 수 있는 자"
+   ],
+   "noticeLines": [
+    "• 모집 기간: 2026-12-25(금), 16:00까지"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "인턴·일경험",
+   "excerptsAt": "2026-12-21",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-21",
+   "paidGate": "2026-12-22",
+   "id": "act-0qjzp6e"
+  },
+  {
+   "title": "[강남청소년센터] 2027년 제6기 대학생서포터즈 '포롱' 신규 모집",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=279020&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-21",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-21",
+   "paidGate": "2026-12-22",
+   "id": "act-18ir0e9",
+   "noticeLines": [
+    "모집기간: ~1/31(일)까지"
+   ],
+   "noticeFrom": "공고문 첨부(OCR)"
   },
   {
    "title": "[교외봉사] 2026학년도 경주특수교육지원센터 겨울 꿈키움 방학교실 및 계절학교 프로그램 자원봉사자 모집",

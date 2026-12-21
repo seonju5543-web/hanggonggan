@@ -1,6 +1,61 @@
 {
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "제31회 (재)부산진구장학회 일반장학생 선발 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221263/detailView.do?category=6",
+   "attachments": [],
+   "deadlineHint": "접수기간 : 2027. 1. 6.(월)~ 1. 15.(금) 4. 접수장소 : (재)부산진구장학회 사무국 (직접 방문접수_대리접수 가능) 5. 기",
+   "school": "전북대학교",
+   "campus": "",
+   "foundAt": "2026-12-21"
+  },
+  {
+   "title": "[장학안내] (재)부산진구장학회 장학생 선발 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71383&cate=8",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2595653"
+    }
+   ],
+   "deadlineHint": "접수기간: 2027. 1. 6.(수) ~ 1. 15.(금) 2. 접수장소: (재)부산진구장학회 사무국(부산진구청 14층) 3. 선발인원: 대학생",
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-21",
+   "bodyDeadline": "2027-01-15",
+   "bodyDeadlineText": "(재)부산진구장학회에서 장학생을 선발한다고 하오니, 자격에 해당하는 학생들의 많은 신청 바랍니다. 1. 접수기간: 2027. 1. 6.(수) ~ 1. 15.(금)"
+  },
+  {
+   "title": "(재)DB김준기문화재단 2027 드림리더 장학생 모집 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=172597&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
+   "attachments": [
+    {
+     "name": "(공고문)2027 DB김준기문화재단 &#039;드림리더 장학생&#039; 모집.docx",
+     "url": "https://www.cbnu.ac.kr/www/downloadBbsFile.do?atchmnflNo=366000"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-21"
+  },
+  {
+   "title": "제31회 (재)부산진구장학회 일반장학생 선발계획 안내",
+   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2582&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261221110655439.hwpx&path=/bbs/34&fn=%EC%A0%9C31%ED%9A%8C%20(%EC%9E%AC)%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%EC%9E%A5%ED%95%99%ED%9A%8C%20%EC%9D%BC%EB%B0%98%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%EA%B3%84%ED%9A%8D%20%EA%B3%B5%EA%B3%A0%EB%AC%B8(%EC%8B%A0%EC%B2%AD%EC%84%9C%20%ED%8F%AC%ED%95%A8).hwpx"
+    }
+   ],
+   "deadlineHint": "접수기간: 2027. 1. 6.(수) ~ 1. 15.(금) ? 접수장소: (재)부산진구장학회 사무국(부산진구청 14층) ? 선발인원: 82명(고",
+   "school": "강원대학교",
+   "campus": "",
+   "foundAt": "2026-12-21",
+   "bodyDeadline": "2027-01-15",
+   "bodyDeadlineText": "? 제31회 (재)부산진구장학회 일반장학생 선발 개요 ? 접수기간: 2027. 1. 6.(수) ~ 1. 15.(금)"
+  },
   {
    "title": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고",
    "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771277&article.offset=0&articleLimit=10",
@@ -6335,28 +6390,6 @@
    "foundAt": "2026-12-02"
   },
   {
-   "title": "'2026.2학기 주거안정장학금' 지급요청서(11월분) 제출 안내",
-   "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2561&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "attachments": [
-    {
-     "name": "(한국장학재단)장학생 지급요청서 작성 매뉴얼.pdf",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261202101733746.pdf&path=/bbs/34&fn=(%ED%95%9C%EA%B5%AD%EC%9E%A5%ED%95%99%EC%9E%AC%EB%8B%A8)%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%A7%80%EA%B8%89%EC%9A%94%EC%B2%AD%EC%84%9C%20%EC%9E%91%EC%84%B1%20%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
-    },
-    {
-     "name": "[주거안정장학금 지급요청서]지원범위 및 기준.hwp",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261202101734721.hwp&path=/bbs/34&fn=[%EC%A3%BC%EA%B1%B0%EC%95%88%EC%A0%95%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%A7%80%EA%B8%89%EC%9A%94%EC%B2%AD%EC%84%9C]%EC%A7%80%EC%9B%90%EB%B2%94%EC%9C%84%20%EB%B0%8F%20%EA%B8%B0%EC%A4%80.hwp"
-    },
-    {
-     "name": "(학생) 포기 및 반환 매뉴얼.pdf",
-     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261202101739739.pdf&path=/bbs/34&fn=(%ED%95%99%EC%83%9D)%20%ED%8F%AC%EA%B8%B0%20%EB%B0%8F%20%EB%B0%98%ED%99%98%20%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "강원대학교",
-   "campus": "",
-   "foundAt": "2026-12-02"
-  },
-  {
    "title": "(안성)칠장사 지역미래불자육성장학 장학생 선발 안내",
    "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767191",
    "attachments": [],
@@ -6531,24 +6564,6 @@
    "foundAt": "2026-12-01",
    "bodyDeadline": "2027-01-04",
    "bodyDeadlineText": "3. 지원내용 : 등록금 및 매 학기 학습보조금(생활비) 50만원 4. 접수기간 : 2026년 12월 14일(월) ~ 2027년 1월 4일(월)"
-  },
-  {
-   "title": "[장학안내] [(재)협성문화재단] 2027년 협성장학생 선발계획 안내",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71177&cate=8",
-   "attachments": [
-    {
-     "name": "2027년 건설노동자 자녀 협성장학생 선발 계획안.pdf",
-     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593236"
-    },
-    {
-     "name": "2027년 부산, 울산, 경남지역 고교출신 대학생 협성장학생 선발계획안.pdf",
-     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2593237"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "전남대학교",
-   "campus": "",
-   "foundAt": "2026-12-01"
   },
   {
    "title": "[에몬스] 2027년도 장학생 모집 안내",
@@ -9487,17 +9502,6 @@
    "bodyDeadlineText": "마. 신청내용 - 희망근로지 신청기간: 2026. 10. 30.(금) 09:00 ~ 11. 12.(목) 18:00"
   },
   {
-   "title": "통영시 2026년도 저소득 대학생 장학금 지원 대상자 신청 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=815&bbsNo=8&nttNo=171044&pageUnit=10&searchCtgry=%ed%95%99%ec%82%ac%2f%ec%9e%a5%ed%95%99&searchCnd=all&pageIndex=1",
-   "attachments": [],
-   "deadlineHint": "신청기간: ~ 2026. 11. 23.(월)까지 마. 신청방법: 방문 또는 우편신청 - 방문: 업무시간(월~금, 9:00~18:00) 중에만 신",
-   "school": "충북대학교",
-   "campus": "",
-   "foundAt": "2026-10-29",
-   "bodyDeadline": "2026-11-23",
-   "bodyDeadlineText": "※ 제외대상은 붙임 공고문 참고 라. 신청기간: ~ 2026. 11. 23.(월)까지"
-  },
-  {
    "title": "[한국장학재단] 2026년 2학기 푸른등대 기부장학금(2차) 신규장학생 선발",
    "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=3004&bbsId=1083&nttSn=55511",
    "attachments": [],
@@ -9949,15 +9953,6 @@
   {
    "title": "[한국장학재단] 2026년 2학기 푸른등대 기부장학금(2차) 신규장학생 선발 안내",
    "url": "https://www.jbnu.ac.kr/web/Board/218699/detailView.do?category=6",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "전북대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2026학년도 양평․천대자장학기금[남원양씨(楊氏)] 장학생 지원자 명단 공지",
-   "url": "https://www.jbnu.ac.kr/web/Board/218607/detailView.do?category=6",
    "attachments": [],
    "deadlineHint": null,
    "school": "전북대학교",

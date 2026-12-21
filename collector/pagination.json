@@ -141,7 +141,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-20"
+  "checkedAt": "2026-12-21"
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttList.do?bbsNo=8&key=815&searchCtgry=%ED%95%99%EC%82%AC/%EC%9E%A5%ED%95%99": {
   "ok": false,
@@ -285,7 +285,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-10-15"
+  "checkedAt": "2026-12-21"
  },
  "https://www.daejeonyouthportal.kr/": {
   "ok": false,
@@ -425,7 +425,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-20"
+  "checkedAt": "2026-12-21"
  },
  "https://www.hufs.ac.kr/hufs/11302/subview.do": {
   "ok": false,
@@ -485,7 +485,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-20"
+  "checkedAt": "2026-12-21"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do": {
   "ok": false,
