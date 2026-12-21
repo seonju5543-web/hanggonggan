@@ -3,6 +3,48 @@
  "updatedAt": "2026-12-21",
  "items": [
   {
+   "title": "[일반] 웹메일 시스템 일시 중단 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53897&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-21",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-21",
+   "desc": "1. 정보통신처에서는 웹메일 시스템 작업에 따라 아래와 같이 해당 서비스의 중단을 안내하오니 양지하여 주시기 바랍니다 ."
+  },
+  {
+   "title": "[일반] 2027학년도 1학기 전자정보공과대학 전자공학과 초빙교수 초빙 공고(~12/31)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53895&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-21",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-21"
+  },
+  {
+   "title": "[일반] 기간제 계약직원 채용 공고(교무처 교수지원팀)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53894&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-21",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-21",
+   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 교수지원팀 부서 행정업무 등 지원 자격"
+  },
+  {
+   "title": "[일반] 기간제 계약직원 채용 공고(중앙도서관 학술정보팀)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53892&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-21",
+   "kind": "채용",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-21",
+   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 도서관 사서 및 부서 행정업무 등 지원 자격"
+  },
+  {
    "title": "[학사] 2027학년도 1학기 수강신청 공고",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53891&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "postedAt": "2026-12-21",
@@ -377,49 +419,6 @@
    "foundAt": "2026-12-08",
    "thumb": "data/news/img/6eab82deccb20bca.webp",
    "desc": "당신의 가능성을 현실로, 함께 성장할 NEXT UNICORN을 찾습니다! 광운대학교 산학협력단이 운영하는 「DDM 청년창업센터 유니콘」과 「DDM 청년창업센터 유니콘Ⅱ」에서 2027년을 함께할 신규 입주기업을…"
-  },
-  {
-   "title": "[일반] [로봇특성화대학사업단] 2026 첨단산업 로봇 특성화대학사업 양성과정 지원 안내(5차 모집)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53814&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "desc": "우리 대학의 2026년도 첨단산업 로봇 특성화대학사업 양성과정 참여 학생을 아래와 같이 모집하오니, 2026년 본 교육에 참여를 희망하는 학부생의 많은 지원바랍니다."
-  },
-  {
-   "title": "[일반] [채용공고]광운대학교 산학협력단 「강북청년창업마루」 직원 채용 공고",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53813&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/630af2937de14725.webp",
-   "desc": "광운대학교 산학협력단 [강북청년창업마루] 직원 채용 공고 광운대학교 산학협력단 「강북청년창업마루」에서 유능하고 역량 있는 인재를 다음과 같이 공개 채용합니다. 광운대학교 산학협력단장"
-  },
-  {
-   "title": "[일반] [공학교육혁신센터] 바이브 코딩 엔지니어링 마스터 클래스(~12/22)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53812&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/a0dd7154f6a182c9.webp"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(교육혁신원 성과관리팀)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53811&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 1. 대학혁신지원사업운영(참빛설계학기 등)"
   }
  ]
 }

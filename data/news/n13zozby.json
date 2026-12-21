@@ -3,6 +3,71 @@
  "updatedAt": "2026-12-21",
  "items": [
   {
+   "title": "[교양교육원] 제4회 효원 글쓰기 대회 개최 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512963",
+   "postedAt": "2026-12-21",
+   "kind": "행사",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/4d0a89688bb11bda.webp",
+   "desc": "교양교육원에서 글쓰기에 대한 재학생들의 관심 고취와 소통협력 역량 증진을 위해 제4회 효원 글쓰기 대회를 개최하오니, 학생들의 많은 관심과 참여 바랍니다."
+  },
+  {
+   "title": "2027학년도 1학기(제1차) 부산대학교 강사 신규채용 공고",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512958",
+   "postedAt": "2026-12-21",
+   "kind": "채용",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-21",
+   "desc": "2027학년도 1학기(제1차) 부산대학교 강사 를 다음과 같이 채용하고자 하오니 우리 대학 발전에 기여할 유능한 인재 여러분의 많은 지원 바랍니다. <온라인 지원서 접수기간>"
+  },
+  {
+   "title": "[학생과] 2026학년도 동계방학 멘토스쿨 모집 공고",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512956",
+   "postedAt": "2026-12-21",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/abca25ba5bcaf725.webp",
+   "desc": "학생과 및 지역사회기여센터에서 운영하는 각종 멘토링, 사회공헌 사업 등에 참여하기 위한 자격요건인 2026학년도 동계 멘토스쿨 참여자를 다음과 같이 모집하오니 재학생 여러분의 많은 관심과 참여 바랍니다."
+  },
+  {
+   "title": "2027학년도 1학기 학.석(박)사 (통합)연계과정 학생 및 전환 희망학생 모집...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512955",
+   "postedAt": "2026-12-21",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-21",
+   "desc": "2027 학년도 1 학기 학 ․ 석 ( 박 ) 사 ( 통합 ) 연계과정 학생 및학 · 석사 연계과정에서 학 · 석박사 통합연계과정으로의 전환 희망학생 모집요강 을 다음과 같이 알려드리니 , 관심있는 학생들의 많은…"
+  },
+  {
+   "title": "[교수학습지원센터] 1:1 학습컨설팅은 방학중에도 계속됩니다! ('27....",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512954",
+   "postedAt": "2026-12-21",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/7b039b52f0edba66.webp"
+  },
+  {
+   "title": "[앵커사업단] 2026학년도 하반기 파워반도체 공유대학 교육생 모집 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512953",
+   "postedAt": "2026-12-21",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/97588b75c16b9bee.webp",
+   "desc": "부산 소재 8개 대학이 함께하는 파워반도체 공유대학의 2026년 하반기 교육생을 모집합니다"
+  },
+  {
    "title": "[반특대/앵커] 제4회 PNU 반도체 윈터스쿨 안내(참가신청~12/29)",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512939",
    "postedAt": "2026-12-18",
@@ -32,7 +97,7 @@
    "campus": "",
    "src": "2d0d4013",
    "foundAt": "2026-12-18",
-   "thumb": "data/news/img/64c20be55c379ef7.webp",
+   "thumb": "data/news/img/2bb519b3f6113ed2.webp",
    "desc": "부산 소재 8개 대학이 함께하는 파워반도체 공유대학의 2026년 하반기 교육생을 모집합니다."
   },
   {
@@ -360,71 +425,6 @@
    "foundAt": "2026-12-08",
    "desc": "서울대학교 법학전문대학원 공익법률센터에서는 대학(원)생들이 공익 · 인권에 관한 법적 쟁점을 탐구하고, 법을 통한 권리구제와 사회적 문제 해결의 가능성을 모색하기 위해 「2027 공익 · 인권 모의재판 경연대회」를…",
    "thumb": "data/news/img/63526861d21aba24.webp"
-  },
-  {
-   "title": "[클립서비스 주식회사] 뮤지컬 내한공연 프로모션 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512658",
-   "postedAt": "2026-12-07",
-   "kind": "행사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/3623cad144b46d74.webp",
-   "desc": "클립서비스 제휴사 특별할인 혜택으로 뮤지컬 <해밀턴> 내한공연 프로모션을 진행하고 있으니 학생분들의 많은 관심과 참여 바랍니다. 자세한 내용은 포스터를 참고하시기 바랍니다."
-  },
-  {
-   "title": "[부산 경찰청] 2027년 부산경찰 치안정책설문조사 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512657",
-   "postedAt": "2026-12-07",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/f7035694374b759a.webp",
-   "desc": "부산경찰청에서 2027년 부산경찰 치안정책설문조사를 시행하니 학생 분들의 많은 관심과 참여 바랍니다. 자세한 내용은 포스터를 참고하시기 바랍니다."
-  },
-  {
-   "title": "[효원상담원] 올 한해도 수고한 나를 위한 심리기술훈련 8차 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512653",
-   "postedAt": "2026-12-07",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-08",
-   "desc": "반갑습니다 . 마음이 쉬어가는 곳 , 효원상담원입니다 . 올해도 수고한, 나 자신을 돌보는 시간, 심리기술훈련으로 초대합니다 8 차 주제 내안의 긍정자원을 찾는 심리안정화 기술 익히기 8 차 일정 :…"
-  },
-  {
-   "title": "[대학원혁신실] 「학문후속세대 맞춤형 실전 스피치 역량강화 프로그램」 운영 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512650",
-   "postedAt": "2026-12-04",
-   "kind": "생활",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-04",
-   "thumb": "data/news/img/95bd23fb42d7b763.webp"
-  },
-  {
-   "title": "2026학년도 겨울 계절 및 도약수업 2차 폐강강좌 통보 및 2차 수강정정 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512638",
-   "postedAt": "2026-12-03",
-   "kind": "학사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-04",
-   "desc": "2026 학년도 겨울 계절 및 도약수업 2 차 폐강강좌 를 붙임과 같이 알려드리니 , 폐강강좌를 수강 신청한 학생 과 추가 수강 신청 · 정정을 하고자 하는 학생 은 2 차 수강정정 기간에 신청 · 정정하시기…"
-  },
-  {
-   "title": "[대학원혁신실] (이금희 아나운서 초청) ｢소통의 기술: 잘 듣고 따뜻하게 말하...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512635",
-   "postedAt": "2026-12-03",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-04",
-   "thumb": "data/news/img/8602cfe0cbd68dda.webp"
   }
  ]
 }
