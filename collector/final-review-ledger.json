@@ -11179,28 +11179,28 @@
  "auto-ent2431276891artclviewdo": {
   "name": "[공통][교내] 제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
   "hash": "1ef1b3c14dcea289",
-  "tries": 3,
+  "tries": 1,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-21",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDjPckeRLEKgQeg9vGky, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-22",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFZSgYmmJ3687MGuy6Rs, path: /v1/messages, type: invali"
  },
  "auto-2748viewdocurrentpageno1": {
   "name": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
   "hash": "d141c0cb3f2598d3",
-  "tries": 3,
+  "tries": 1,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-21",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDjPdmusmhcQ1aw4H4kp, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-22",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFZShiieeyN88swMfoti, path: /v1/messages, type: invali"
  },
  "auto-amepagescholarshipnotice-0doipuk": {
   "name": "[교외] MBK장학재단 장학생 선발 안내(1/18 마감, 입학예정자, 등록금 전액 및 학업장려비)",
   "hash": "78bb336fe46b84af",
-  "tries": 3,
+  "tries": 1,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-21",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiDjPeWKS9ja7GZoczbjZ, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-22",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFZSiTchM5BdnmfWQ5YU, path: /v1/messages, type: invali"
  }
 }
