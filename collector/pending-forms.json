@@ -1582,8 +1582,10 @@
    "added": "2026-12-16",
    "fetched": false,
    "schematized": false,
-   "tries": 5,
-   "lastTryAt": "2026-12-20"
+   "tries": 6,
+   "lastTryAt": "2026-12-21",
+   "retired": true,
+   "retiredReason": "6일 동안 시도해도 원본을 못 받음 (공고가 수집 목록에서 사라진 것으로 보임). 다시 받으려면 retired를 지우세요."
   },
   {
    "id": "auto-amepagescholarshipnotice-1rhtwwb",
