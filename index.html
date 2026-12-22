@@ -831,9 +831,17 @@
          🔴 아래 탭의 「커뮤니티」 단추는 여기 없다 — social-config.js 의 endpoint 가 채워졌을 때만 social.js 가 만든다
             (꺼진 앱은 이 화면에 들어올 길이 없고, 탭 다섯 칸도 그대로다). 🔴 id 는 [a-z]+ 꼴이어야 한다(test-collector 가 그 꼴만 읽는다). -->
     <section id="screen-community" class="screen" hidden>
+      <!-- 머리줄(2026-12-22 재설계 R2 · synthesis S1) — 오른쪽 둘: 토큰 알약(누르면 그 자리 지갑 시트) · 대화 단추(말풍선 · 안 읽은 말 숫자 → 대화 목록 화면).
+           대화·지갑은 위 탭이 아니다(D1·D4). 로그인 전에는 둘 다 · 학교 확인 전에는 대화 단추가 숨는다(social.js scDrawPurse·scDrawChat) -->
       <header class="page-header apps-header">
         <h2>커뮤니티</h2>
-        <button type="button" class="sc-purse" id="sc-purse" data-sc="purse" hidden></button>
+        <div class="sc-head-acts">
+          <button type="button" class="sc-purse" id="sc-purse" data-sc="purse" hidden></button>
+          <button type="button" class="sc-head-btn" id="sc-chat" data-sc="rooms" aria-label="대화" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5c0 4.1-3.6 7.5-8 7.5-1.2 0-2.3-.2-3.3-.6L4 19.8l1.2-3.6C4.4 14.8 4 13.2 4 11.5 4 7.4 7.6 4 12 4s8 3.4 8 7.5z"/></svg>
+            <span class="sc-badge" id="sc-chat-n" aria-hidden="true" hidden></span>
+          </button>
+        </div>
       </header>
       <div id="community-body"></div>
     </section>

@@ -78,22 +78,20 @@ function cmRender(pane) {
     return;
   }
   const open = cm.boards.filter((b) => b.status === 'open');
-  const mineWaiting = cm.boards.filter((b) => b.mine && b.status !== 'open');
-  if (cm.pick !== 'hot' && cm.pick !== 'mine' && cm.pick !== 'saved' && cm.pick !== 'ref' && !cmBoard(cm.pick)) cm.pick = 'hot';
+  if (cm.pick !== 'hot' && cm.pick !== 'mine' && cm.pick !== 'saved' && cm.pick !== 'ref' && !cmBoard(cm.pick)) cm.pick = 'hot';   // 사라진 게시판(기억한 칩 · BD-14)이면 인기
   const b = cmBoard(cm.pick);
-  /* 「내 글」·「저장한 글」은 게시판 이름들 **앞**에 둔다(F44) — 게시판이 늘면 옆으로 밀려 끝까지 밀어야 보였다.
-     「게시판 만들기」는 고르는 칩이 아니라 하는 일이라 칩 줄에서 뺐다(아래 한 줄의 왼쪽). */
-  const chips = [['hot', '인기'], ['mine', '내 글'], ['saved', '저장한 글'], ...open.map((x) => [String(x.id), x.name])];
+  /* 칩 = 보기만(S2 — 2026-12-22 재설계 R2): 「인기」 + 게시판. 「내 글」·「저장한 글」(내 것)과 「게시판 만들기」(하는 일)는 오른쪽 칸 「게시판 ›」 시트로 옮겼다.
+     그 시트에서 「내 글」을 고르면 칩 줄 맨 앞에 「내 글 ✕」가 선다(공고 이야기 보기도 같은 꼴) — 누르면 끄고 인기로.
+     ⚠️ 고정한 게시판만 칩에 두는 것(BD-02 고정 · 처음 넷 D25)은 게시판 단계에서 — 지금은 열린 게시판 전부 */
+  const view = cm.pick === 'ref' && cm.ref ? (cm.ref.title || '공고 이야기') : cm.pick === 'mine' ? '내 글' : cm.pick === 'saved' ? '저장한 글' : '';
+  const chips = (view ? `<button type="button" class="chip active sc-chip-x" aria-pressed="true" data-cm="board-off">${esc(view)}<span aria-hidden="true"> ✕</span></button>` : '')
+    + [['hot', '인기'], ...open.map((x) => [String(x.id), x.name])].map(([v, l]) =>
+      `<button type="button" class="chip ${String(cm.pick) === v ? 'active' : ''}" aria-pressed="${String(cm.pick) === v}" data-cm="board" data-v="${esc(v)}">${esc(l)}</button>`).join('');
   box.innerHTML = `
-    <div class="chip-group sc-scroll" id="cm-boards">
-      ${cm.pick === 'ref' && cm.ref ? `<button type="button" class="chip active" aria-pressed="true" data-cm="board" data-v="ref">${esc(cm.ref.title || '공고 이야기')}</button>` : ''}
-      ${chips.map(([v, l]) => `<button type="button" class="chip ${String(cm.pick) === v ? 'active' : ''}" aria-pressed="${String(cm.pick) === v}" data-cm="board" data-v="${esc(v)}">${esc(l)}</button>`).join('')}
-    </div>
-    ${mineWaiting.map((x) => `<div class="sc-note"><span>「${esc(x.name)}」 ${x.status === 'pending' ? '게시판 승인을 기다리고 있어요' : '게시판 신청이 거절됐어요' + (x.reject_reason ? ' — ' + esc(x.reject_reason) : '')}</span></div>`).join('')}
+    ${scChipRow('cm-boards', chips, scSlotBtn('data-cm="board-sheet"', '게시판', 0))}
     ${/* 글쓰기는 어느 칩에서나 보인다(F45) — 전에는 처음 뜨는 「인기」에 쓰는 단추가 없었다. 게시판을 안 골랐으면 쓰는 시트에서 고른다 */ ''}
     <div class="sc-bar">
-      <span class="sc-bar-free">${b ? (b.description ? esc(b.description) + (b.school_only ? ' · 우리 학교만' : '') : b.school_only ? '우리 학교만' : '')
-        : cm.pick === 'ref' ? '' : '<button type="button" class="btn-link sc-link-go" data-cm="board-new">+ 게시판 만들기</button>'}</span>
+      <span class="sc-bar-free">${b ? (b.description ? esc(b.description) + (b.school_only ? ' · 우리 학교만' : '') : b.school_only ? '우리 학교만' : '') : ''}</span>
       <button class="btn btn-primary" data-cm="compose">${b && b.review ? '후기 쓰기' : '글쓰기'}</button>
     </div>
     <div id="cm-list">${scSkel(4)}</div>`;
@@ -105,6 +103,45 @@ function cmRender(pane) {
       : `<div class="empty">${cm.pick === 'hot' ? '이번 주 글이 아직 없어요'
         : cm.pick === 'mine' ? '아직 쓴 글이 없어요' : cm.pick === 'saved' ? '글을 열어 「저장」하면 여기에 모여요' : '글이 아직 없어요'}</div>`;
   });
+}
+
+/* 고른 칩을 이 기기에 기억한다(BD-14 · S2 — 계정마다 · 🔴 공고 이야기 보기('ref')는 적지 않는다: 그 공고에서 잠깐 본 것이다) */
+function cmSavePick() { if (cm.pick !== 'ref' && typeof scStoreSet === 'function') scStoreSet('cm-pick', cm.pick); }
+/* 기억한 칩을 되살린다 — 아는 꼴(인기 · 내 글 · 저장한 글 · 게시판 번호)만. 그 게시판이 사라졌으면 cmRender 가 인기로 돌린다 */
+function cmRestorePick() {
+  const v = typeof scStoreGet === 'function' ? scStoreGet('cm-pick') : null;
+  cm.pick = v === 'hot' || v === 'mine' || v === 'saved' || /^\d{1,12}$/.test(String(v || '')) ? v : 'hot';
+  cm.ref = null;
+}
+/* 칩을 고른다 — 칩 줄은 다시 그려지므로 칩(또는 시트)에서 고른 것이면 초점을 새로 고른 칩에 둔다(키보드·낭독기가 문서 맨 앞으로 떨어지지 않게) */
+function cmPick(v, refocus) {
+  const keep = refocus || !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('#cm-boards'));
+  cm.pick = v;
+  if (cm.pick !== 'ref') cm.ref = null;
+  cm.posts = null;
+  cmSavePick();
+  cmRender();
+  if (keep) { const c = document.querySelector('#cm-boards .chip.active'); if (c) c.focus({ preventScroll: true }); }
+}
+/* 「게시판 ›」 시트(칩 줄 오른쪽 칸 · S2 · BD-02 의 틀) — 내 활동(내 글 · 저장한 글) · 게시판(이름 + 설명 · 누르면 그 게시판) · 내 게시판 신청 상태 · 게시판 만들기.
+   🔴 목록 위에 깔던 정보 띠(「승인을 기다리고 있어요」)는 여기로 옮겼다 — 목록 위 상태 줄은 '지금 할 일' 하나만(S1).
+   ⚠️ 고정(📌)·새 글 점·「댓글 단 글」·학교별 묶음은 게시판 단계(BD-02)에서 */
+function cmBoardsSheet() {
+  const open = (cm.boards || []).filter((b) => b.status === 'open');
+  const waiting = (cm.boards || []).filter((b) => b.mine && b.status !== 'open');
+  const row = (v, name, small) => {
+    const on = String(cm.pick) === String(v);
+    return `<button type="button" class="sc-row sc-row-go${on ? ' on' : ''}" data-cm="board-pick" data-v="${esc(v)}"${on ? ' aria-current="true"' : ''}>
+      <span class="sc-row-main"><b>${esc(name)}</b>${small ? `<small>${esc(small)}</small>` : ''}</span><span class="sc-go" aria-hidden="true">›</span></button>`;
+  };
+  scSheet(`
+    <h3 class="sheet-title">게시판</h3>
+    <h4 class="sc-h">내 활동</h4>
+    <div class="sc-rows">${row('mine', '내 글')}${row('saved', '저장한 글')}</div>
+    ${cm.boards === null ? scLoadFail(cm.boardsErr || {}, true) : open.length ? `<h4 class="sc-h">게시판</h4>
+    <div class="sc-rows">${open.map((x) => row(x.id, x.name, [x.description || '', x.school_only ? '우리 학교만' : ''].filter(Boolean).join(' · '))).join('')}</div>` : ''}
+    ${waiting.map((x) => `<p class="sc-lead">「${esc(x.name)}」 ${x.status === 'pending' ? '게시판 승인을 기다리고 있어요' : '게시판 신청이 거절됐어요' + (x.reject_reason ? ' — ' + esc(x.reject_reason) : '')}</p>`).join('')}
+    <button type="button" class="btn btn-outline sc-wide" data-cm="board-new">게시판 만들기</button>`, () => cmBoardsSheet());
 }
 
 /* ---------------- 글 보기 ---------------- */
@@ -462,6 +499,7 @@ async function cmEditSend(btn) {
 }
 
 /* ---------------- 게시판 만들기 신청 ---------------- */
+/* 「게시판 ›」 시트에서 연다 — 그 시트를 갈아 끼우고 「돌아가기」가 그 시트로(S4 — 시트 위 시트 없음) */
 function cmBoardNew() {
   if (!scVerified()) { scVerifyOpen(); return; }
   scSheet(`
@@ -472,7 +510,9 @@ function cmBoardNew() {
     <div class="field"><span class="field-label">누가 보나요</span>
       ${scChips('cm-bscope', [['school', '우리 학교만'], ['all', '모든 학교']], 'school')}</div>
     <p class="auth-err" id="cm-berr" hidden></p>
-    <button class="btn btn-primary btn-lg" data-cm="board-send">신청하기</button>`);
+    <button class="btn btn-primary btn-lg" data-cm="board-send">신청하기</button>
+    <button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>`);
+  sc.back = () => cmBoardsSheet();
 }
 async function cmBoardSend() {
   const name = scVal('cm-bname');
@@ -514,7 +554,10 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     const b = e.target.closest('[data-cm]');
     if (!b) return;
     const k = b.dataset.cm;
-    if (k === 'board') { cm.pick = b.dataset.v; if (cm.pick !== 'ref') cm.ref = null; cm.posts = null; cmRender(); }
+    if (k === 'board') cmPick(b.dataset.v);
+    else if (k === 'board-off') cmPick('hot');   // 칩 줄 맨 앞 「내 글 ✕」 — 그 보기를 끄고 인기로
+    else if (k === 'board-sheet') cmBoardsSheet();
+    else if (k === 'board-pick') { closeSheet(); cmPick(b.dataset.v, true); }
     else if (k === 'board-new') cmBoardNew();
     else if (k === 'board-send') scRun(b, cmBoardSend, '신청하는 중…');
     else if (k === 'open') cmOpenPost(b.dataset.id, b);

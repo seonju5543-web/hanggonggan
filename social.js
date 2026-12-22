@@ -32,7 +32,19 @@ const SC_NICK_RE = /^[가-힣a-zA-Z0-9]{2,10}$/;
 /* 대화에서 연락처를 적으면 **한 번 멈춰 세운다**(막지는 않는다 — 공개 글은 서버가 막는다) */
 const SC_CONTACT_RE = /01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}|카톡|카카오|인스타|텔레그램|@[a-z0-9_.]{3,}/i;
 const SC_REPORT_REASONS = ['욕설·비방', '광고·도배', '연락처·외부유도', '사칭·허위', '음란·불쾌', '기타'];
-const SC_TABS = [['board', '게시판'], ['team', '팀 모집'], ['gating', '과팅'], ['chat', '대화'], ['wallet', '지갑']];
+/* 위 글자 탭은 **콘텐츠 셋**(2026-12-22 재설계 R2 · synthesis S2 · D1 기준 틀 B) — 대화·지갑은 탭이 아니다.
+   대화는 머리줄의 말풍선 단추 → 대화 목록 화면(#screen-crooms) · 지갑은 머리줄의 토큰 알약 → 그 자리 지갑 시트(W11) → 「지갑 전체」 화면(#screen-cwallet) · D4.
+   🔴 탭을 다시 다섯으로 늘리지 말 것 — 세 탭이 한 문법(칩 → 목록 → 쓰기)이라야 화면마다 '내 것'이 같은 자리(머리줄)에 있다 */
+const SC_TABS = [['board', '게시판'], ['team', '팀 모집'], ['gating', '과팅']];
+/* 받는 법 → 그 일로 가는 길(W05 의 한 곳 · R2 는 지갑 시트의 「토큰 받는 법」 셋에 쓴다). 길이 있는 규칙만 · can() 이 참일 때만 보인다(할 수 없는 줄은 숨김).
+   🔴 값·이름은 서버 표(earn_rules)가 준다 — 여기는 '어디로 가나'만. 길 없는 규칙(가게 리뷰 · 장소 제안 · 팀 활동 완료 · 남이 해 주는 것)은 넣지 않는다 */
+const SC_EARN_GO = {
+  'verify.done': { can: () => !sc.me, go: () => scVerifyOpen() },
+  'win.proof': { can: () => scVerified(), go: (back) => scClaimOpen({ kind: 'win_proof' }, back) },
+  'link.tip': { can: () => scVerified(), go: (back) => scClaimOpen({ kind: 'link_tip' }, back) },
+  'map.review_visit': { can: () => scVerified(), go: (back) => scClaimOpen({ kind: 'receipt' }, back) },
+  'fix.report': { can: () => scVerified(), go: (back) => scClaimOpen({ kind: 'fix_report' }, back) },
+};
 const SC_CLAIM_KINDS = [
   ['win_proof', '합격 인증', '합격·선정 화면이나 문서 사진을 올리면 운영자가 확인해요'],
   ['receipt', '방문 영수증', '가게 이름과 날짜가 보이는 영수증 사진 · 카드 번호는 가리고 찍어 주세요'],
@@ -64,6 +76,8 @@ const sc = {
   drafts: {},          // 쓰다 만 글(이 기기의 메모리에만)
   hasNew: false,       // 안 읽은 말이 있는가
   roomsErr: null,
+  roomsSig: '',        // 대화 목록 화면에 지금 그려진 것 — 30초 확인에서 바뀐 것이 없으면 다시 그리지 않는다(줄에 있던 초점이 날아가지 않게)
+  backTo: '',          // 결제·본인확인 창에서 돌아온 곳(#community/<탭> · 'wallet' = 지갑 시트) — 다 그린 뒤에 한 번 쓴다(scBackTab)
   nav: [],             // 안쪽 화면 쌓기 — 어디서 왔는지(화면 · 보던 자리 · 다시 열 시트) · scNav/scNavBack
   page: {},            // 안쪽 화면마다 지금 그려진 것 { key, draw, leave } — 같은 화면이 다른 것으로 덮였으면 돌아올 때 다시 그린다
   sheetHold: null,     // 다시 연 공고 시트의 보던 자리 — 뒤늦게 붙는 커뮤니티 줄이 자리를 밀어내도 되돌린다(scSheetHoldApply)
@@ -173,13 +187,13 @@ function scErrText(res) {
   for (const [re, text] of SC_ERR) if (re.test(code)) return text;
   return '문제가 생겼어요. 잠시 후 다시 시도해 주세요';
 }
-/* 까닭에 맞는 다음 걸음 — 학교 확인이 필요하면 확인 시트로, 토큰이 모자라면 지갑으로 */
+/* 까닭에 맞는 다음 걸음 — 학교 확인이 필요하면 확인 시트로, 토큰이 모자라면 그 자리에서 지갑 시트로(W11 — 보던 화면을 떠나지 않는다) */
 function scFail(res) {
   const code = scErrCode(res);
   const text = scErrText(res);
   if (/not_verified|reverify|need_nickname/.test(code)) { toast(text); scVerifyOpen(); return; }
   if (/need_adult/.test(code)) { toast(text); scAdultOpen(); return; }
-  if (/no_tokens/.test(code)) { toast(text, { label: '지갑', run: () => scGoTab('wallet') }); return; }
+  if (/no_tokens/.test(code)) { toast(text, { label: '지갑', run: () => scWalletSheet() }); return; }
   toast(text);
 }
 
@@ -300,9 +314,10 @@ function scRun(b, fn, busyText) {
   };
   Promise.resolve().then(fn).then(done, (e) => { done(); throw e; });
 }
-/* 못 받아 왔을 때 — 「아직 글이 없어요」라고 하지 않는다(F1 · 없는 것과 못 받은 것은 다르다). 까닭 한 줄 + 다시 불러오기 */
-function scLoadFail(res, noRetry) {
-  return `<div class="empty" role="alert">${esc(scErrText(res))}${noRetry ? '' : '<button type="button" class="btn btn-outline btn-empty" data-sc="retry">다시 불러오기</button>'}</div>`;
+/* 못 받아 왔을 때 — 「아직 글이 없어요」라고 하지 않는다(F1 · 없는 것과 못 받은 것은 다르다). 까닭 한 줄 + 다시 불러오기.
+   act — 다시 불러오기 단추가 부를 일(기본 retry · 시트처럼 탭도 화면도 아닌 곳은 제 이름을 준다 — 지갑 시트 wallet-retry) */
+function scLoadFail(res, noRetry, act) {
+  return `<div class="empty" role="alert">${esc(scErrText(res))}${noRetry ? '' : `<button type="button" class="btn btn-outline btn-empty" data-sc="${esc(act || 'retry')}">다시 불러오기</button>`}</div>`;
 }
 /* 토큰이 나갔으면 알림이 그 수를 말한다(F5) — 머리줄의 토큰 단추는 시트에 가려 안 보인다. 지갑을 새로 받아 앞뒤를 견준다 */
 function scSnap() { return { t: scTokens(), f: ((sc.wallet && sc.wallet.kinds) || []).reduce((n, k) => n + Number(k.free_left || 0), 0) }; }
@@ -361,6 +376,32 @@ function scChips(group, options, picked) {
   return `<div class="chip-group" id="${group}">${options.map(([v, l]) =>
     `<button type="button" class="chip ${String(v) === String(picked) ? 'active' : ''}" aria-pressed="${String(v) === String(picked)}" data-sc="pick" data-group="${group}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
 }
+/* 칩 줄(2026-12-22 재설계 R2 · synthesis S2) — 왼쪽은 그 탭의 **보기·거르기 칩**(옆으로 밀린다) · 오른쪽은 밀리지 않는 칸(그 분야를 모아 보는 단추 하나).
+   🔴 하는 일(쓰기·만들기)과 '내 것'은 칩에 넣지 않는다 — 내 것은 오른쪽 칸, 쓰기는 목록 위 단추(SEED 「칩 = 같은 콘텐츠의 보기」).
+   ⚠️ 찾기 아이콘(BD-08 · RC-11)도 이 칸에 들어간다 — 찾기가 생기는 단계에서 slot 앞에 붙인다(누를 곳 없는 아이콘을 미리 두지 않는다) */
+function scChipRow(id, chips, slot) {
+  return `<div class="sc-chiprow"><div class="chip-group sc-scroll" id="${id}">${chips}</div>${slot ? `<div class="sc-slot">${slot}</div>` : ''}</div>`;
+}
+/* 오른쪽 칸의 단추 — 「내 모집 2 ›」. n = 답할 것 수(0 이면 숫자 없음 · 99 넘으면 99+) · 낭독기에는 「내 모집 답할 것 2」.
+   attrs 는 부르는 쪽이 짠 고정 글자(data-* · id)다 — 남이 쓴 글자를 넣지 말 것 */
+function scSlotBtn(attrs, label, n) {
+  const k = Math.max(0, Math.floor(Number(n) || 0));
+  return `<button type="button" class="sc-slot-btn" ${attrs}>${esc(label)}${k ? ` <b class="sc-slot-n"><span class="sr-only">답할 것 </span>${k > 99 ? '99+' : k}</b>` : ''}<span class="sc-go" aria-hidden="true">›</span></button>`;
+}
+/* 이 기기에 기억 — 고른 탭(sc-tab) · 고른 게시판 칩(cm-pick)(S2 · BD-14). 계정마다 따로(열쇠 끝에 계정 번호 · 개인정보 아님) ·
+   🔴 막힌 기기(사생활 보호 창 · 저장 공간 꽉 참)에서 localStorage 가 던져도 화면은 그대로 돈다 — 기억만 못 한다(try/catch) */
+function scStoreKey(name) { const u = scMyId(); return u ? `${name}:${u}` : ''; }
+function scStoreGet(name) {
+  const k = scStoreKey(name);
+  if (!k) return null;
+  try { return localStorage.getItem(k); } catch (e) { return null; }
+}
+function scStoreSet(name, v) {
+  const k = scStoreKey(name);
+  if (!k) return;
+  try { localStorage.setItem(k, String(v)); } catch (e) { /* 기억만 못 한다 */ }
+}
+function scSaveTab() { scStoreSet('sc-tab', sc.tab); }
 /* 쓰다 만 글 — 시트를 실수로 내려도 다시 열면 그대로다(F16 · 이 기기의 메모리에만 · 올리면 지운다). 칸에 data-keep="열쇠" 를 달면 된다 */
 function scDraft(key) { return (sc.drafts && sc.drafts[key]) || ''; }
 function scDraftClear(prefix) { if (sc.drafts) Object.keys(sc.drafts).forEach((k) => { if (k.startsWith(prefix)) delete sc.drafts[k]; }); }
@@ -480,17 +521,16 @@ function scEnsureNav() {
   /* 앱의 탭 배선(app-events.js)은 시작할 때 있던 단추에만 걸린다 — 이 단추는 여기서 건다 */
   btn.addEventListener('click', () => showScreen('community'));
 }
+/* 아래 탭 「커뮤니티」의 점 — 새 소식이 있으면 하나(숫자 아님 · SEED 배지). 커뮤니티 안에서는 머리줄 대화 단추의 숫자가 어디인지 말한다(scDrawChat) */
 function scSetDot(on) {
+  sc.hasNew = !!on;
   const btn = document.querySelector('.nav-item[data-nav="community"]');
   if (!btn) return;
   let dot = btn.querySelector('.nav-dot');
   if (on && !dot) { dot = document.createElement('span'); dot.className = 'nav-dot'; dot.setAttribute('role', 'img'); dot.setAttribute('aria-label', '새 소식'); btn.appendChild(dot); }
   if (!on && dot) dot.remove();
-  /* 커뮤니티 안에서도 어느 탭인지 보여 준다 — 아래 탭의 점만으로는 「대화」에 있는 줄 몰랐다(F6) */
-  sc.hasNew = !!on;
-  const tab = document.querySelector('.sc-tab[data-v="chat"]');
-  if (tab) { tab.classList.toggle('has-new', !!on); if (on) tab.setAttribute('aria-label', '대화 · 새 말 있음'); else tab.removeAttribute('aria-label'); }
 }
+/* 머리줄의 토큰 알약 — 늘 보인다(로그인 뒤 · 지갑을 받은 뒤). 누르면 탭을 바꾸지 않고 지갑 시트(W11) */
 function scDrawPurse() {
   const el = document.getElementById('sc-purse');
   if (!el) return;
@@ -498,12 +538,39 @@ function scDrawPurse() {
   if (!sc.wallet) return;
   const now = scTokens(), was = el.dataset.n == null ? null : Number(el.dataset.n);
   el.textContent = `토큰 ${now}`;
+  el.setAttribute('aria-label', `토큰 ${now}, 지갑`);
   el.dataset.n = String(now);
   if (was != null && was !== now) scBump(el, now < was ? 'down' : 'up');
 }
+/* 안 읽은 말 — 닫힌 방은 세지 않는다(CH-11 · 읽기만 하는 「지난 대화」) */
+function scUnread() {
+  return (sc.rooms || []).filter((r) => r && !r.closed_at).reduce((n, r) => n + Math.max(0, Math.floor(Number(r.unread) || 0)), 0);
+}
+/* 머리줄의 대화 단추(S1) — 학교 확인 뒤에만(방이 생길 수 없다) · 안 읽은 말이 있으면 숫자 배지 1~99·99+ · 낭독기에는 「대화, 안 읽은 말 3」(진짜 수) ·
+   아래 탭 점도 여기서 같이(대화 갈래 — 3단계 새 소식 장치가 갈래를 더한다) */
+function scDrawChat() {
+  const n = scUnread();
+  scSetDot(n > 0);
+  const btn = document.getElementById('sc-chat');
+  if (!btn) return;
+  btn.hidden = !(scOn() && sc.me);
+  btn.setAttribute('aria-label', n ? `대화, 안 읽은 말 ${n}` : '대화');
+  const badge = document.getElementById('sc-chat-n');
+  if (badge) { badge.textContent = n > 99 ? '99+' : String(n); badge.hidden = !n; }
+}
+/* 탭을 바꾼다 — 커뮤니티 밖(공고 시트 · 안쪽 화면)에서 불렀으면 커뮤니티로 가서 그 탭으로.
+   'wallet' 은 이제 탭이 아니다(D4) — 지갑 시트를 연다(옛 부름이 남아 있어도 막다른 길이 되지 않게) */
 function scGoTab(tab) {
-  if (typeof currentScreen !== 'undefined' && currentScreen !== 'community') { sc.tab = tab; showScreen('community'); return; }
-  sc.tab = tab;
+  if (tab === 'wallet') { scWalletSheet(); return; }
+  sc.tab = SC_TABS.some(([k]) => k === tab) ? tab : 'board';
+  scSaveTab();
+  if (typeof currentScreen !== 'undefined' && currentScreen !== 'community') {
+    /* 안쪽 화면(대화 목록의 「팀 모집 보기」 …)에서 왔으면 그 화면을 놓고 쌓기를 비운다 — 커뮤니티는 새로 그린다(고른 탭으로) */
+    const inner = scPageOn(currentScreen);
+    if (inner) { const cur = sc.page[currentScreen]; if (cur && cur.leave) cur.leave(); sc.nav = []; }
+    showScreen('community', inner ? { back: true } : undefined);
+    return;
+  }
   if (typeof closeSheet === 'function' && $('#detail-sheet') && $('#detail-sheet').classList.contains('show')) closeSheet();
   renderCommunity();
 }
@@ -640,14 +707,17 @@ function renderCommunity() {
     return;
   }
   sc.armed = true;
-  /* 로그아웃했거나 다른 계정으로 바뀌었으면 앞사람의 사본을 잊는다 */
+  /* 로그아웃했거나 다른 계정으로 바뀌었으면 앞사람의 사본을 잊는다 — 그리고 **이 계정이 이 기기에서 고른 탭·칩**을 되살린다(S2 · BD-14 · D8: 화면 장부는 아니다) */
   if (sc.user !== scMyId()) {
-    sc.user = scMyId(); sc.me = null; sc.doc = null; sc.meLoaded = false; sc.wallet = null; sc.rooms = null;
+    sc.user = scMyId(); sc.me = null; sc.doc = null; sc.meLoaded = false; sc.wallet = null; sc.rooms = null; sc.roomsSig = '';
     sc.verify = { mode: 'mail', sent: '', err: '' };
     sc.drafts = {}; sc.back = null; sc.reopen = null; sc.roomsErr = null; sc.hasNew = false; sc.nav = []; sc.page = {}; sc.sheetHold = null;
     if (typeof cmReset === 'function') cmReset();
     if (typeof tmReset === 'function') tmReset();
     if (typeof gtReset === 'function') gtReset();
+    const saved = scStoreGet('sc-tab');
+    sc.tab = SC_TABS.some(([k]) => k === saved) ? saved : 'board';   // 옛 판의 'chat'·'wallet' · 모르는 글자는 게시판
+    if (typeof cmRestorePick === 'function') cmRestorePick();
   }
   if (!signedIn()) {
     box.innerHTML = `
@@ -656,6 +726,7 @@ function renderCommunity() {
         <button class="btn btn-primary" data-sc="login">로그인</button>
       </div>`;
     scDrawPurse();
+    scDrawChat();   // 로그인 전에는 알약·대화 단추 둘 다 숨는다(S1)
     return;
   }
   if (!sc.meLoaded) {
@@ -663,28 +734,50 @@ function renderCommunity() {
     Promise.all([scLoadMe(), scLoadWallet()]).then(() => renderCommunity());
     return;
   }
-  const m = sc.me;
-  const note = !m ? ['글쓰기·팀 지원은 학교 확인 뒤에 돼요', '학교 확인']
-    : m.expired ? ['학교 확인 기간이 지났어요', '다시 확인']
-    : !m.nickname ? ['닉네임이 아직 없어요', '닉네임 정하기'] : null;
+  /* 결제·본인확인 창에서 돌아왔다(#community/<탭>) — 다 그리기 전에 그 탭으로 · 지갑이면 그린 뒤 지갑 시트를(결제는 지갑 시트 · GT-06 · W14) */
+  const back = sc.backTo;
+  sc.backTo = '';
+  if (back && back !== 'wallet') { sc.tab = back; scSaveTab(); }
+  /* 위 글자 탭 셋 → 그 아래 '지금 할 일' 한 줄(있을 때만 · 과팅 탭은 문턱 카드가 대신) → 그 탭의 칩 줄과 목록(S1·S2).
+     🔴 닉네임·학교 줄(.sc-me)은 머리에 두지 않는다 — 지갑 시트 맨 밑 작은 줄(D5 임시 자리) · 쓰는 순간의 신원은 쓰기 화면이 보인다(BD-09).
+     탭은 고른 칸만 Tab 차례에 들고(tabindex 0) 나머지는 화살표·Home·End 로 옮긴다(WAI-ARIA 탭 · 아래 keydown) */
   box.innerHTML = `
-    ${note ? `<div class="sc-note"><span>${esc(note[0])}</span><button type="button" class="btn btn-primary" data-sc="verify">${esc(note[1])}</button></div>` : ''}
-    ${m && m.nickname ? `<p class="sc-me">${esc(m.nickname)} · ${esc(m.school)}${m.dept ? ' · ' + esc(m.dept) : ''}
-      <button type="button" class="btn-link" data-sc="edit-me">수정</button></p>` : ''}
-    <div class="sc-tabs" role="tablist">
-      ${SC_TABS.map(([k, l]) => `<button type="button" role="tab" id="sc-tab-${k}" aria-controls="sc-pane" aria-selected="${sc.tab === k}"${k === 'chat' && sc.hasNew ? ' aria-label="대화 · 새 말 있음"' : ''} class="sc-tab ${sc.tab === k ? 'active' : ''}${k === 'chat' && sc.hasNew ? ' has-new' : ''}" data-sc="tab" data-v="${k}">${l}</button>`).join('')}
+    <div class="sc-tabs" role="tablist" aria-label="커뮤니티">
+      ${SC_TABS.map(([k, l]) => `<button type="button" role="tab" id="sc-tab-${k}" aria-controls="sc-pane" aria-selected="${sc.tab === k}" tabindex="${sc.tab === k ? 0 : -1}" class="sc-tab ${sc.tab === k ? 'active' : ''}" data-sc="tab" data-v="${k}">${l}</button>`).join('')}
     </div>
+    <div id="sc-todo"></div>
     <div id="sc-pane" role="tabpanel" aria-labelledby="sc-tab-${sc.tab}"></div>`;
+  scDrawTodo();
   scDrawPurse();
+  scDrawChat();
   scRenderTab();
+  /* 대화 단추의 숫자 — 커뮤니티를 열면 한 번(학교 확인 뒤에만 · 부팅 때는 0건 그대로), 그 뒤로는 30초마다(scInboxStart) */
+  if (sc.me && sc.rooms === null) scLoadRooms();
   scInboxStart();
+  if (back === 'wallet') scWalletSheet();
+}
+/* 지금 할 일 — 하나만(S1). 학교 확인 전 · 확인 기간 지남 · 닉네임 없음. [글자, 단추] 또는 null(할 일 없음 · 이용 정지는 할 일이 아니다).
+   tab 이 과팅이면 그 탭의 말로(과팅 문턱 카드가 같은 함수를 쓴다 — 두 곳이 갈라지지 않게) */
+function scTodo(tab) {
+  const m = sc.me;
+  if (!m) return [tab === 'gating' ? '학교를 확인해야 볼 수 있어요' : '글쓰기·팀 지원은 학교 확인 뒤에 돼요', '학교 확인'];
+  if (m.expired) return ['학교 확인 기간이 지났어요', '다시 확인'];
+  if (!m.nickname) return ['닉네임이 아직 없어요', '닉네임 정하기'];
+  return null;
+}
+/* 탭 아래 상태 줄 — 과팅 탭에서는 그리지 않는다(문턱 카드가 같은 일을 한다 · 단추가 두 개 겹치지 않게 · GT-06) */
+function scDrawTodo() {
+  const el = document.getElementById('sc-todo');
+  if (!el) return;
+  const t = sc.tab === 'gating' ? null : scTodo(sc.tab);
+  el.innerHTML = t ? `<div class="sc-note"><span>${esc(t[0])}</span><button type="button" class="btn btn-primary" data-sc="verify">${esc(t[1])}</button></div>` : '';
 }
 
 function scRenderTab() {
   const pane = $('#sc-pane');
   if (!pane) return;
   const fn = { board: typeof cmRender === 'function' && cmRender, team: typeof tmRender === 'function' && tmRender,
-    gating: typeof gtRender === 'function' && gtRender, chat: scRenderInbox, wallet: scRenderWallet }[sc.tab];
+    gating: typeof gtRender === 'function' && gtRender }[sc.tab];
   if (fn) fn(pane);
   else pane.innerHTML = '<div class="empty">준비 중이에요</div>';
 }
@@ -776,8 +869,9 @@ async function scDocSend() {
   await scLoadMe();
   scVerifyOpen();
 }
-/* 닉네임·학과 — 첫 닉네임은 그냥 정하고, 바꾸는 것은 토큰을 쓴다(값은 서버 표) */
-function scProfileOpen() {
+/* 닉네임·학과 — 첫 닉네임은 그냥 정하고, 바꾸는 것은 토큰을 쓴다(값은 서버 표).
+   back — 지갑 시트 맨 밑 줄(D5 임시 자리)에서 열었으면 「돌아가기」가 그 시트로(시트 위에 시트를 얹지 않고 갈아 끼운다 · S4) */
+function scProfileOpen(back) {
   const m = sc.me || {};
   const major = (typeof state !== 'undefined' && state.profile && state.profile.major) || '';
   const price = scPrice('nick.change');
@@ -790,7 +884,9 @@ function scProfileOpen() {
     <label class="field"><span class="field-label">학과</span>
       <input type="text" id="sc-dept" maxlength="40" value="${esc(m.dept || major)}" placeholder="예: 국어국문학과" /></label>
     <p class="auth-err" id="sc-perr" hidden></p>
-    <button class="btn btn-primary btn-lg" data-sc="profile-save">저장</button>`);
+    <button class="btn btn-primary btn-lg" data-sc="profile-save">저장</button>
+    ${typeof back === 'function' ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : ''}`);
+  sc.back = typeof back === 'function' ? back : null;
 }
 async function scProfileSave() {
   const nick = scVal('sc-nick'), dept = scVal('sc-dept');
@@ -800,84 +896,157 @@ async function scProfileSave() {
   await Promise.all([scLoadMe(), scLoadWallet()]);
   closeSheet();
   toast('저장했어요');
-  renderCommunity();
+  /* 커뮤니티에 있으면 다시 그린다(상태 줄 · 대화 단추가 바뀐다) — 다른 화면(공고 시트에서 연 지갑 시트 …)이면 그 화면 그대로, 커뮤니티는 다음에 열 때 그린다 */
+  if (typeof currentScreen === 'undefined' || currentScreen === 'community') renderCommunity();
 }
 
 /* ---------------- 성인 확인 — 휴대폰 본인확인(과팅 · 결제) ---------------- */
-/* 결제·본인확인 창(social-pay.html)에서 **하던 탭으로** 돌아온다(2026-12-19 재설계 R0 · synthesis 9절 12 · GT-06) — 전에는 늘 지갑 탭이었다
-   (과팅 문턱에서 성인 확인을 하고 와도 지갑이 열렸다). 결제는 지갑 · 본인확인은 시작한 탭 — 창이 back 으로 받아 #community/<탭> 으로 돌려준다.
-   🔴 주소는 밖에서 온 글자다 — 탭 이름은 SC_TABS 에 있는 것만 · 맨 #community(옛 창)·모르는 이름은 예전처럼 지갑. 순수 함수(검사가 부른다) */
+/* 결제·본인확인 창(social-pay.html)에서 **하던 곳으로** 돌아온다(2026-12-19 재설계 R0 · synthesis 9절 12 · GT-06) — 전에는 늘 지갑 탭이었다
+   (과팅 문턱에서 성인 확인을 하고 와도 지갑이 열렸다). 결제는 지갑 · 본인확인은 시작한 곳 — 창이 back 으로 받아 #community/<곳> 으로 돌려준다.
+   R2(2026-12-22) — 지갑은 이제 탭이 아니다(D4): 'wallet' 이 오면 커뮤니티(이 기기에서 고른 탭)를 열고 **지갑 시트**를 띄운다(W11 · W14 「결제 뒤 지갑으로」).
+   🔴 주소는 밖에서 온 글자다 — 탭 이름은 SC_TABS 에 있는 것만 · 맨 #community(옛 창)·모르는 이름은 예전처럼 지갑(시트). 순수 함수(검사가 부른다) */
 function scBackTab(hash) {
   const m = String(hash || '').match(/^#community(?:\/([a-z]+))?$/);
   if (!m) return '';
   return SC_TABS.some(([k]) => k === m[1]) ? m[1] : 'wallet';
 }
-/* 본인확인 창 주소 — 돌아올 탭을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑, 아니면 과팅 · 창은 이 둘만 받는다) */
-function scIdvUrl() { return 'social-pay.html?mode=idv&back=' + (sc.tab === 'wallet' ? 'wallet' : 'gating'); }
-function scAdultOpen() {
+/* 본인확인 창 주소 — 돌아올 곳을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑, 아니면 과팅 · 창은 이 둘만 받는다).
+   R2 — 지갑이 탭이 아니라서 '지금 고른 탭'으로는 알 수 없다 → 연 쪽이 말한다(scAdultOpen(from) → 단추의 data-back). 모르는 글자는 과팅 */
+function scIdvUrl(from) { return 'social-pay.html?mode=idv&back=' + (from === 'wallet' ? 'wallet' : 'gating'); }
+/* from — 'wallet' 이면 지갑에서 토큰을 사려다 온 것(buy-pack · 주문이 need_adult) · 그 밖(과팅 문턱 · 서버가 need_adult)은 과팅 */
+function scAdultOpen(from) {
   if (!sc.me) { scVerifyOpen(); return; }
   const can = typeof socialIdvConfigured === 'function' && socialIdvConfigured();
   scSheet(`
     <h3 class="sheet-title">성인 확인</h3>
     <p class="sc-lead">과팅·토큰 구매에는 휴대폰 본인확인이 필요해요. 이름·생년월일·전화번호는 저장하지 않고, 성인 여부와 1인 1계정만 확인해요.</p>
-    ${can ? '<button class="btn btn-primary btn-lg" data-sc="idv-go">본인확인 하러 가기</button>'
+    ${can ? `<button class="btn btn-primary btn-lg" data-sc="idv-go" data-back="${from === 'wallet' ? 'wallet' : 'gating'}">본인확인 하러 가기</button>`
           : '<div class="sc-card"><p class="sc-card-title">본인확인은 준비 중이에요</p></div>'}`);
 }
 
-/* ---------------- 지갑 ---------------- */
-function scRenderWallet(pane) {
+/* ---------------- 지갑 — 머리줄 알약 → 그 자리 지갑 시트(W11) → 「지갑 전체」 화면(#screen-cwallet · W04) ----------------
+   2026-12-22 재설계 R2 · D4 — 지갑은 탭이 아니다. 레퍼런스(듀오링고 윗줄 계기 · 텔레그램 잔액 카드 · 에타 「내 티켓 현황」)처럼 **쓰는 자리에서 여는 시트**.
+   🔴 알약·실패 알림의 「지갑」·「토큰 받는 방법 보기」는 보던 화면(탭 · 공고 시트)을 떠나지 않는다 — 시트를 닫으면 그 자리 그대로(다시 그리지 않는다) */
+/* 이번 주 무료 줄 — 이름 · 점(남은 만큼 진하게) · 「n번 남음」. full 이면 「매주 n번」 둘째 줄도(지갑 전체 — W12 가 서버의 다시 생기는 때로 바꾼다) */
+function scFreeRowHtml(k, full) {
+  const total = Math.max(0, Math.floor(Number(k.weekly_free) || 0)), left = Math.max(0, Math.floor(Number(k.free_left) || 0));
+  return `<div class="sc-row">
+      <span class="sc-row-main"><b>${esc(k.label)}</b>${full ? `<small>매주 ${total}번</small>` : ''}</span>
+      <span class="sc-free">${scPips(total, left, `${k.label} — 이번 주 ${total}번 중 ${left}번 남음`)}<small>${left}번 남음</small></span>
+    </div>`;
+}
+/* 받는 법 중 지금 할 수 있는 것 — 길이 있고(SC_EARN_GO) 값이 0 보다 크고 can() 이 참인 것만 · 값 큰 차례로 n 개 */
+function scEarnNow(w, n) {
+  return ((w && w.earn) || []).filter((e) => e && Number(e.tokens) > 0 && SC_EARN_GO[e.key] && SC_EARN_GO[e.key].can())
+    .sort((a, b) => Number(b.tokens) - Number(a.tokens)).slice(0, n);
+}
+/* 지갑 시트의 속(W11) — 큰 숫자 · 맡긴 것 · 이번 주 무료 · 받는 법 셋(누르면 그 일로) · 「지갑 전체」 · 맨 밑 작은 줄(닉네임·학교 수정 · 차단한 사람 — D5 임시 자리).
+   줄이 하나도 없는 묶음은 제목째 숨긴다(빈 제목만 남지 않게 · WIG C3) · 숫자는 Number 로(서버 값이 글자여도 태그가 되지 않게) */
+function scWalletSheetBody(back) {
+  const w = sc.wallet;
+  const held = [Number(w.held_tokens) ? `맡겨 둔 토큰 ${Number(w.held_tokens)}` : '', Number(w.held) ? `답을 기다리는 신청 ${Number(w.held)}건` : ''].filter(Boolean).join(' · ');
+  const kinds = (w.kinds || []).filter((k) => k && Number(k.weekly_free) > 0);
+  const earn = scEarnNow(w, 3);
+  const m = sc.me;
+  return `<div data-sc-wallet>
+    <div class="sc-card sc-balance">
+      <p class="sc-balance-num">${scTokens()}<small>토큰</small></p>
+      ${Number(w.paid) ? `<p class="sc-lead">산 것 ${Number(w.paid)} · 받은 것 ${Number(w.free) || 0}</p>` : ''}
+      ${held ? `<p class="sc-lead">${held}</p>` : ''}
+    </div>
+    ${kinds.length ? `<h4 class="sc-h">이번 주 무료</h4><div class="sc-rows">${kinds.map((k) => scFreeRowHtml(k, false)).join('')}</div>` : ''}
+    ${earn.length ? `<h4 class="sc-h">토큰 받는 법</h4><div class="sc-rows">${earn.map((e) => `
+      <button type="button" class="sc-row sc-row-go" data-sc="earn" data-key="${esc(e.key)}"><span class="sc-row-main"><b>${esc(e.label)}</b></span><span class="sc-row-num">+${Number(e.tokens)}</span><span class="sc-go" aria-hidden="true">›</span></button>`).join('')}</div>` : ''}
+    <button type="button" class="btn btn-outline sc-wide" data-sc="wallet-all">지갑 전체<span aria-hidden="true"> ›</span></button>
+    ${typeof back === 'function' ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : ''}
+    ${m && m.nickname ? `<p class="sc-who"><span>${esc(m.nickname)} · ${esc(m.school || '')}${m.dept ? ' · ' + esc(m.dept) : ''}</span>
+      <button type="button" class="btn-link" data-sc="edit-me">수정</button><button type="button" class="btn-link" data-sc="blocks-open">차단한 사람</button></p>` : ''}
+  </div>`;
+}
+/* 지갑 시트(W11) — 알약 · 실패 알림의 「지갑」 · 「토큰 받는 방법 보기」가 연다. 갖고 있는 지갑으로 **바로** 그리고, 새로 받아 바뀌었으면 그 자리에서 고친다(보던 자리 그대로).
+   back — 다른 시트(「신청 준비」 문 …)에서 왔으면 「돌아가기」가 그 시트를 다시 연다(S4 · 시트 위 시트 없음 · S11 W07 (b)) */
+function scWalletSheet(back) {
+  const head = '<h3 class="sheet-title">지갑</h3>';
+  const draw = () => (sc.wallet ? scWalletSheetBody(back) : scLoadFail({ status: scOn() ? 500 : 401 }, false, 'wallet-retry'));
+  const had = sc.wallet ? JSON.stringify(sc.wallet) : '';
+  const seq = scSheet(head + (sc.wallet || !scOn() ? draw() : scSkel(3)), () => scWalletSheet(back));   // 로그인이 풀렸으면 기다리지 않고 까닭 한 줄
+  sc.back = typeof back === 'function' ? back : null;
+  if (!scOn()) return;
+  scLoadWallet().then(() => {
+    if (!scSheetLive(seq)) return;   // 그새 닫았거나 다른 시트를 열었다 — 도로 열지 않는다
+    if (had && sc.wallet && JSON.stringify(sc.wallet) === had) return;   // 바뀐 것이 없다 — 다시 그리지 않는다(초점 · 보던 자리)
+    scSheetFill(seq, head + draw());
+  });
+}
+/* 「지갑 전체」 화면(#screen-cwallet · W04 의 틀) — 옛 「지갑」 탭의 내용 그대로 옮겼다(잔액 · 꾸러미 · 이번 주 무료 · 받는 방법 · 인증·제보 · 초대 · 최근 내역).
+   🔴 차단한 사람은 여기 두지 않는다 — 지갑과 상관없다(S8 · D5 → 지갑 시트 맨 밑 작은 줄이 임시 자리) */
+function scWalletOpen(from) { scNav('cwallet', { key: 'wallet', draw: (o) => scDrawWalletPage(o), from }); }
+async function scDrawWalletPage(o) {
+  const opts = o || {};
+  scPageHead('cwallet', '지갑', '');
+  const body = document.getElementById('cwallet-body');
+  if (!body) return;
   if (!sc.wallet) {
-    pane.innerHTML = scSkel(3);
-    scLoadWallet().then(() => { if (sc.tab === 'wallet' && sc.wallet) scRenderWallet(pane); else if (sc.tab === 'wallet') pane.innerHTML = scLoadFail({ status: scOn() ? 500 : 401 }); });
-    return;
+    if (!opts.quiet) body.innerHTML = scSkel(3);
+    await scLoadWallet();
+    if (typeof currentScreen === 'undefined' || currentScreen !== 'cwallet') return;
+    if (!sc.wallet) { body.innerHTML = scLoadFail({ status: scOn() ? 500 : 401 }); return; }
   }
   const w = sc.wallet;
   const canPay = typeof socialPayConfigured === 'function' && socialPayConfigured() && (w.packs || []).length;
-  pane.innerHTML = `
+  const kinds = (w.kinds || []).filter((k) => k && Number(k.weekly_free) > 0);
+  const earn = (w.earn || []).filter((e) => e && e.key !== 'welcome');
+  body.innerHTML = `
     <div class="sc-card sc-balance">
       <p class="sc-balance-num">${scTokens()}<small>토큰</small></p>
       ${/* 산 것이 없으면 「산 것 0 · 받은 것 30」은 위의 큰 숫자를 되풀이할 뿐이다(F50) — 나눠 볼 것이 있을 때만 */ ''}
-      ${w.paid || w.held_tokens || w.held ? `<p class="sc-lead">${[w.paid ? `산 것 ${w.paid} · 받은 것 ${w.free || 0}` : '', w.held_tokens ? `맡겨 둔 토큰 ${w.held_tokens}` : '', w.held ? `답을 기다리는 신청 ${w.held}건` : ''].filter(Boolean).join(' · ')}</p>` : ''}
+      ${Number(w.paid) || Number(w.held_tokens) || Number(w.held) ? `<p class="sc-lead">${[Number(w.paid) ? `산 것 ${Number(w.paid)} · 받은 것 ${Number(w.free) || 0}` : '', Number(w.held_tokens) ? `맡겨 둔 토큰 ${Number(w.held_tokens)}` : '', Number(w.held) ? `답을 기다리는 신청 ${Number(w.held)}건` : ''].filter(Boolean).join(' · ')}</p>` : ''}
       ${canPay ? `<div class="sc-packs">${w.packs.map((p) =>
         `<button type="button" class="btn btn-outline" data-sc="buy-pack" data-key="${esc(p.key)}">${esc(p.label)} · ${Number(p.price_krw).toLocaleString('ko-KR')}원</button>`).join('')}</div>` : ''}
     </div>
-    <h3 class="sc-h">이번 주 무료 신청</h3>
-    <div class="sc-rows">${(w.kinds || []).filter((k) => k.weekly_free > 0).map((k) => `
-      <div class="sc-row">
-        <span class="sc-row-main"><b>${esc(k.label)}</b><small>매주 ${k.weekly_free}번</small></span>
-        <span class="sc-free">${scPips(k.weekly_free, k.free_left, `${k.label} — 이번 주 ${k.weekly_free}번 중 ${Number(k.free_left || 0)}번 남음`)}<small>${Number(k.free_left || 0)}번 남음</small></span>
-      </div>`).join('')}</div>
-    <h3 class="sc-h">토큰 받는 방법</h3>
-    <div class="sc-rows">${(w.earn || []).filter((e) => e.key !== 'welcome').map((e) => `
-      <div class="sc-row"><span class="sc-row-main"><b>${esc(e.label)}</b>${e.per_day ? `<small>하루 ${e.per_day}번까지</small>` : ''}</span><span class="sc-row-num">+${e.tokens}</span></div>`).join('')}</div>
+    ${kinds.length ? `<h3 class="sc-h">이번 주 무료 신청</h3><div class="sc-rows">${kinds.map((k) => scFreeRowHtml(k, true)).join('')}</div>` : ''}
+    ${earn.length ? `<h3 class="sc-h">토큰 받는 방법</h3><div class="sc-rows">${earn.map((e) => `
+      <div class="sc-row"><span class="sc-row-main"><b>${esc(e.label)}</b>${Number(e.per_day) ? `<small>하루 ${Number(e.per_day)}번까지</small>` : ''}</span><span class="sc-row-num">+${Number(e.tokens) || 0}</span></div>`).join('')}</div>` : ''}
     <button class="btn btn-outline sc-wide" data-sc="claim-open">인증·제보 올리기</button>
     <button class="btn btn-outline sc-wide" data-sc="invite-open">나를 초대한 친구 적기</button>
     <h3 class="sc-h">최근 내역</h3>
-    <div class="sc-rows" id="sc-ledger">${scSkel(2)}</div>
-    <button class="btn-link sc-blocks-link" data-sc="blocks-open">차단한 사람 보기</button>`;
-  scList('token_ledger', 'select=id,d_paid,d_free,reason,created_at&order=id.desc&limit=20').then((res) => {
-    const el = document.getElementById('sc-ledger');
-    if (!el) return;
-    if (!res.ok) { el.innerHTML = scLoadFail(res, true); return; }
-    const rows = Array.isArray(res.json) ? res.json : [];
-    const earnLabel = Object.fromEntries((w.earn || []).map((e) => ['earn:' + e.key, e.label]));
-    el.innerHTML = rows.length ? rows.map((r) => {
-      const n = (r.d_paid || 0) + (r.d_free || 0);
-      const label = SC_LEDGER_LABEL[r.reason] || earnLabel[r.reason]
-        || (/^hold:/.test(r.reason) ? '신청 값 맡김' : /^release:/.test(r.reason) ? '맡긴 값 돌려받음' : /^earn:/.test(r.reason) ? '적립' : '내역');
-      return `<div class="sc-row"><span class="sc-row-main"><b>${esc(label)}</b><small>${esc(scWhen(r.created_at))}</small></span>
-        <span class="sc-row-num ${n < 0 ? 'minus' : ''}">${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}</span></div>`;
-    }).join('') : '<div class="empty">아직 내역이 없어요</div>';
-  });
+    <div class="sc-rows" id="sc-ledger">${scSkel(2)}</div>`;
+  if (opts.scroll != null) appScrollTo(opts.scroll);
+  const res = await scList('token_ledger', 'select=id,d_paid,d_free,reason,created_at&order=id.desc&limit=20');
+  const el = document.getElementById('sc-ledger');
+  if (!el || typeof currentScreen === 'undefined' || currentScreen !== 'cwallet') return;
+  /* 못 받았으면 까닭 + 다시 불러오기(이 화면만 다시 받는다 — 안쪽 화면의 retry) · 전에는 「다시 불러오기」도 없었다(W03) */
+  if (!res.ok) { el.innerHTML = scLoadFail(res); return; }
+  const rows = Array.isArray(res.json) ? res.json : [];
+  const earnLabel = Object.fromEntries((w.earn || []).map((e) => ['earn:' + e.key, e.label]));
+  el.innerHTML = rows.length ? rows.map((r) => {
+    const n = (Number(r.d_paid) || 0) + (Number(r.d_free) || 0);
+    const label = SC_LEDGER_LABEL[r.reason] || earnLabel[r.reason]
+      || (/^hold:/.test(r.reason) ? '신청 값 맡김' : /^release:/.test(r.reason) ? '맡긴 값 돌려받음' : /^earn:/.test(r.reason) ? '적립' : '내역');
+    return `<div class="sc-row"><span class="sc-row-main"><b>${esc(label)}</b><small>${esc(scWhen(r.created_at))}</small></span>
+      <span class="sc-row-num ${n < 0 ? 'minus' : ''}">${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}</span></div>`;
+  }).join('') : '<div class="empty">아직 내역이 없어요</div>';
 }
-/* 토큰 사기 — 주문은 서버가 만들고(금액도 서버 표), 결제 창은 따로 둔 쪽(social-pay.html)에서 뜬다 */
+/* 지갑 시트 안에서 누른 다음 걸음(받는 법 · 수정 · 차단한 사람)은 그 시트를 갈아 끼우고 「돌아가기」가 지갑 시트로(S4 — 시트 위 시트 없음).
+   지갑 시트 밖에서 눌렀으면 null(돌아갈 곳 없음) · 지갑 시트가 들고 있던 「돌아가기」(공고 시트 …)는 그대로 이어 간다 */
+function scFromWallet(b) {
+  if (!b || !b.closest || !b.closest('[data-sc-wallet]')) return null;
+  const prev = sc.back;
+  return () => scWalletSheet(prev);
+}
+/* 토큰 사기 — 주문은 서버가 만들고(금액도 서버 표), 결제 창은 따로 둔 쪽(social-pay.html)에서 뜬다.
+   성인 확인이 아직이면 그 시트로 — 🔴 지갑에서 온 것이라 본인확인 뒤에도 지갑으로 돌아온다(GT-06 · back=wallet) */
 async function scBuyPack(key) {
   const res = await scRpc('order_create', { p_pack: key });
-  if (!res.ok) { scFail(res); return; }
+  if (!res.ok) {
+    if (/need_adult/.test(scErrCode(res))) { toast(scErrText(res)); scAdultOpen('wallet'); return; }
+    scFail(res);
+    return;
+  }
   const o = res.json || {};
   location.href = `social-pay.html?mode=pay&order=${encodeURIComponent(o.order_id)}`;
 }
-function scClaimOpen(preset) {
+function scClaimOpen(preset, back) {
   const p = preset || {};
   scSheet(`
     <h3 class="sheet-title">인증·제보 올리기</h3>
@@ -893,7 +1062,9 @@ function scClaimOpen(preset) {
       <span class="field-hint">이름·학번 말고 다른 개인정보는 가리고 찍어 주세요.</span></label>
     <input type="hidden" id="sc-cref" value="${esc(p.ref || '')}" />
     <p class="auth-err" id="sc-cerr" hidden></p>
-    <button class="btn btn-primary btn-lg" data-sc="claim-send">올리기</button>`);
+    <button class="btn btn-primary btn-lg" data-sc="claim-send">올리기</button>
+    ${typeof back === 'function' ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : ''}`);
+  sc.back = typeof back === 'function' ? back : null;
 }
 async function scClaimSend() {
   const kind = scPicked('sc-ckind'), title = scVal('sc-ctitle'), note = scVal('sc-cnote');
@@ -970,47 +1141,77 @@ async function scBlock(type, id) {
   if (typeof tmReset === 'function') tmReset();
   if (typeof gtReset === 'function') gtReset();
   scRenderTab();
-  /* 안쪽 화면(글 …)에서 차단했으면 그 화면도 새로 받는다 — 막은 사람의 글이면 「볼 수 없는 글이에요」, 댓글이면 그 댓글이 빠진다 */
+  /* 안쪽 화면(글 · 대화 목록 …)에서 차단했으면 그 화면도 새로 받는다 — 막은 사람의 글이면 「볼 수 없는 글이에요」, 댓글이면 그 댓글이 빠진다 */
   const pg = typeof currentScreen !== 'undefined' && scPageOn(currentScreen) ? sc.page[currentScreen] : null;
   if (pg && pg.draw) pg.draw({ quiet: true, scroll: appScroller().scrollTop });
+  /* 머리줄 대화 숫자 — 막은 사람의 말이 빠진다(대화 목록 화면이면 위 draw 가 이미 받는다) */
+  if (!(pg && pg.key === 'rooms') && sc.me) scLoadRooms();
 }
-async function scBlocksOpen(seq) {
+/* 차단한 사람 — back: 지갑 시트 맨 밑 줄(D5 임시 자리)에서 열었으면 「돌아가기」가 지갑 시트로. 풀기 뒤 다시 그릴 때(seq)는 그 「돌아가기」를 그대로 둔다 */
+async function scBlocksOpen(seq, back) {
   const head = '<h3 class="sheet-title">차단한 사람</h3>';
-  const mine = scSheetLive(seq) ? seq : scSheet(head + scSkel(2));
+  const live = scSheetLive(seq);
+  const mine = live ? seq : scSheet(head + scSkel(2));
+  if (!live) sc.back = typeof back === 'function' ? back : null;
   const res = await scList('my_blocks_v', 'select=id,label,created_at&order=id.desc');
   const rows = res.ok && Array.isArray(res.json) ? res.json : [];
   scSheetFill(mine, `${head}
     <div class="sc-rows" data-seq="${mine}">${!res.ok ? scLoadFail(res, true) : rows.length ? rows.map((b) => `
       <div class="sc-row"><span class="sc-row-main"><b>${esc(b.label)}</b><small>${esc(scWhen(b.created_at))}</small></span>
-        <button type="button" class="btn btn-outline" data-sc="unblock" data-id="${b.id}">풀기</button></div>`).join('')
-      : '<div class="empty">차단한 사람이 없어요</div>'}</div>`);
+        <button type="button" class="btn btn-outline" data-sc="unblock" data-id="${Number(b.id)}">풀기</button></div>`).join('')
+      : '<div class="empty">차단한 사람이 없어요</div>'}</div>
+    ${typeof sc.back === 'function' ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : ''}`);
 }
 
 /* ---------------- 대화 목록 · 대화방 ---------------- */
+/* 방 목록을 받는다 — 머리줄 대화 단추의 숫자 · 아래 탭 점도 여기서 같이 고친다(scDrawChat) */
 async function scLoadRooms() {
   const res = await scList('rooms_v', 'select=id,kind,ref_id,title,people,last_body,last_at,last_mine,unread,closed_at&order=last_at.desc.nullslast');
   if (res.ok && Array.isArray(res.json)) { sc.rooms = res.json; sc.roomsErr = null; }
   else if (!sc.rooms) { sc.rooms = []; sc.roomsErr = res; }
+  scDrawChat();
   return sc.rooms;
 }
 function scRoomKind(k) { return k === 'team' ? '팀' : '과팅'; }
-function scRenderInbox(pane) {
-  const box = pane || $('#sc-pane');
+/* 대화 목록 — 탭이 아니라 머리줄 대화 단추가 여는 **화면**(#screen-crooms · 2026-12-22 재설계 R2 · S1 · CH-11 의 자리).
+   닫으면(‹ · 오른쪽으로 쓸기) 보던 탭·자리 그대로(scNavBack) · 초점은 대화 단추로(from). 방은 아직 시트로 열린다(6단계 CH-01 에서 #screen-croom) */
+function scRoomsOpen(from) { scNav('crooms', { key: 'rooms', draw: (o) => scDrawRooms(o), from }); }
+/* 갖고 있는 목록이 있으면 바로 그리고(기다림 없음) 새로 받아 바뀐 것만 다시 그린다 — 목록은 열 때마다 새로 받는다(옛 「대화」 탭과 같은 약속) */
+async function scDrawRooms(o) {
+  const opts = o || {};
+  scPageHead('crooms', '대화', '');
+  const box = document.getElementById('crooms-body');
   if (!box) return;
-  if (sc.rooms === null) {
-    box.innerHTML = scSkel(3);
-    scLoadRooms().then(() => { if (sc.tab === 'chat') scRenderInbox(); });
-    return;
-  }
+  if (sc.rooms === null || sc.roomsErr) {
+    sc.rooms = null; sc.roomsErr = null; sc.roomsSig = '';
+    if (!opts.quiet || !box.innerHTML) box.innerHTML = scSkel(3);
+  } else scRenderRooms(true);
+  await scLoadRooms();
+  if (typeof currentScreen === 'undefined' || currentScreen !== 'crooms') return;
+  scRenderRooms(true);
+}
+/* 목록을 그린다 — quiet 면 지난번과 같을 때 그대로 둔다(30초 확인 · 다시 연 화면에서 줄의 초점이 날아가지 않게).
+   비었을 때 = 무엇이 비었는지 한 줄 + 갈 수 있는 곳(CH-11 — 「팀 모집 보기」·「과팅 보기」 · 방은 수락·성사 뒤에 서버가 만든다) · 못 받았으면 까닭 + 다시 불러오기(S9) */
+function scRenderRooms(quiet) {
+  const box = document.getElementById('crooms-body');
+  if (!box || sc.rooms === null) return;
+  const sig = JSON.stringify([sc.rooms, !!sc.roomsErr]);
+  if (quiet && sig === sc.roomsSig && box.innerHTML) return;
+  sc.roomsSig = sig;
   /* 안 읽은 말은 **몇 개인지** 적는다(F6) — 전에는 글자가 조금 진해질 뿐이라 어느 방인지 한눈에 안 보였다 */
-  box.innerHTML = sc.roomsErr && !sc.rooms.length ? scLoadFail(sc.roomsErr) : sc.rooms.length ? `<div class="sc-rooms">${sc.rooms.map((r) => `
-    <button type="button" class="sc-room-row ${r.unread ? 'unread' : ''}" data-sc="room" data-room="${r.id}">
-      <span class="sc-room-name"><span class="sc-kind">${scRoomKind(r.kind)}</span>${esc(r.title || '대화방')} <small>${r.people}명</small></span>
+  box.innerHTML = sc.roomsErr && !sc.rooms.length ? scLoadFail(sc.roomsErr) : sc.rooms.length ? `<div class="sc-rooms">${sc.rooms.map((r) => {
+    const n = Math.max(0, Math.floor(Number(r.unread) || 0));
+    return `
+    <button type="button" class="sc-room-row ${n ? 'unread' : ''}" data-sc="room" data-room="${Number(r.id)}">
+      <span class="sc-room-name"><span class="sc-kind">${scRoomKind(r.kind)}</span>${esc(r.title || '대화방')} <small>${Number(r.people) || 0}명</small></span>
       <span class="sc-room-when">${esc(r.last_at ? scWhen(r.last_at) : '')}</span>
       <span class="sc-room-last">${r.last_body ? esc(r.last_body) : '아직 나눈 말이 없어요'}</span>
-      ${r.unread > 0 ? `<span class="sc-room-unread sc-tag best"><span class="sr-only">안 읽은 말 </span>${r.unread > 99 ? '99+' : Number(r.unread)}</span>` : ''}
-    </button>`).join('')}</div>` : '<div class="empty">팀 지원이 수락되거나 과팅이 성사되면 대화방이 열려요</div>';
-  scSetDot(sc.rooms.some((r) => r.unread > 0));
+      ${n ? `<span class="sc-room-unread sc-tag best"><span class="sr-only">안 읽은 말 </span>${n > 99 ? '99+' : n}</span>` : ''}
+    </button>`;
+  }).join('')}</div>`
+    : `<div class="empty">아직 대화방이 없어요
+        <button type="button" class="btn btn-outline btn-empty" data-sc="go-tab" data-v="team">팀 모집 보기</button>
+        <button type="button" class="btn btn-outline btn-empty" data-sc="go-tab" data-v="gating">과팅 보기</button></div>`;
 }
 
 async function scOpenRoom(roomId) {
@@ -1090,7 +1291,12 @@ async function scRoomPollOnce(first) {
         r.step = 0;
         scRpc('room_read', { p_room: r.id, p_last: r.lastId });
         const row = (sc.rooms || []).find((x) => x.id === r.id);
-        if (row) row.unread = 0;
+        if (row && row.unread) {
+          /* 읽었다 — 머리줄 숫자 · 아래 탭 점 · (방 밑에 깔린) 대화 목록의 그 줄도 바로(닫고 나서 숫자가 남아 있지 않게) */
+          row.unread = 0;
+          scDrawChat();
+          if (typeof currentScreen !== 'undefined' && currentScreen === 'crooms') scRenderRooms(true);
+        }
       }
       if (first || res.json.length) scRenderMsgs();
     } else if (first) {
@@ -1167,19 +1373,21 @@ async function scLeave(roomId) {
   closeSheet();
   toast('대화방을 나갔어요');
   sc.rooms = null;
-  if (sc.tab === 'chat') scRenderInbox();
+  /* 대화 목록 위에서 나갔으면 그 목록을 새로 받는다(나간 방이 빠진다) · 아니면 머리줄 숫자만 */
+  if (typeof currentScreen !== 'undefined' && currentScreen === 'crooms') scDrawRooms({ quiet: true });
+  else scLoadRooms();
 }
 
-/* 새 소식 점 — 화면을 한 번 연 뒤, 앱이 보이는 동안 30초마다. 🔴 부팅 때는 요청 0건. */
+/* 새 소식 — 화면을 한 번 연 뒤, 앱이 보이는 동안 30초마다(머리줄 대화 단추 숫자 · 아래 탭 점 · 열린 대화 목록). 🔴 부팅 때는 요청 0건.
+   방이 떠 있는 동안(sc.room)은 목록을 다시 그리지 않는다 — 방이 읽은 줄을 이미 고친다 */
 function scInboxStart() {
   if (sc.inboxTimer || !sc.armed) return;
   const tick = async () => {
     sc.inboxTimer = null;
     if (!scOn()) return;
-    if (document.visibilityState !== 'hidden') {
+    if (document.visibilityState !== 'hidden' && sc.me) {
       await scLoadRooms();
-      scSetDot((sc.rooms || []).some((r) => r.unread > 0));
-      if (sc.tab === 'chat' && !sc.room && typeof currentScreen !== 'undefined' && currentScreen === 'community') scRenderInbox();
+      if (!sc.room && typeof currentScreen !== 'undefined' && currentScreen === 'crooms') scRenderRooms(true);
     }
     sc.inboxTimer = setTimeout(tick, SC_INBOX_POLL_MS);
   };
@@ -1221,9 +1429,11 @@ async function socialApplyGate(sch, proceed) {
     <h3 class="sheet-title">신청 준비 시작</h3>
     <p class="sc-lead">토큰 ${price}개를 써요(지금 ${scTokens()}개). 같은 공고는 다시 쓰지 않아요.</p>
     <p class="auth-err" id="sc-aerr" hidden></p>
-    ${/* 모자라면 막다른 길이 아니라 받는 곳으로(F21) */ ''}
-    ${scTokens() < price ? '<button class="btn btn-primary btn-lg" data-sc="go-tab" data-v="wallet">토큰 받는 방법 보기</button>'
+    ${/* 모자라면 막다른 길이 아니라 받는 곳으로(F21) — 🔴 공고 화면을 떠나지 않는다: 이 시트를 지갑 시트로 갈아 끼우고 「돌아가기」가 이 시트로(W11 · S11 W07 (b)) */ ''}
+    ${scTokens() < price ? '<button class="btn btn-primary btn-lg" id="sc-apply-more">토큰 받는 방법 보기</button>'
       : `<button class="btn btn-primary btn-lg" id="sc-apply-go">토큰 ${price}개 쓰고 시작</button>`}`);
+  const more = document.getElementById('sc-apply-more');
+  if (more) more.addEventListener('click', () => scWalletSheet(() => socialApplyGate(sch, proceed)));
   const go = document.getElementById('sc-apply-go');
   if (go) go.addEventListener('click', () => scRun(go, async () => {
     const res = await scRpc('token_unlock', { p_key: 'apply.prep', p_ref: ref });
@@ -1247,16 +1457,23 @@ function scClick(b) {
   const k = b.dataset.sc;
   if (k === 'login') openAuthSheet('in');
   else if (k === 'verify') scVerifyOpen();
-  else if (k === 'edit-me') scProfileOpen();
+  else if (k === 'edit-me') scProfileOpen(scFromWallet(b));
   else if (k === 'tab') {
+    if (!SC_TABS.some(([t]) => t === b.dataset.v)) return;
     sc.tab = b.dataset.v;
-    if (sc.tab === 'chat') sc.rooms = null;      // 대화 목록은 열 때마다 새로 받는다
-    document.querySelectorAll('.sc-tabs .sc-tab').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-selected', String(c === b)); });
+    scSaveTab();   // 이 기기에 기억(S2) — 다음에 커뮤니티를 열면 이 탭
+    document.querySelectorAll('.sc-tabs .sc-tab').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-selected', String(c === b)); c.tabIndex = c === b ? 0 : -1; });
     const pane = $('#sc-pane');
     if (pane) pane.setAttribute('aria-labelledby', 'sc-tab-' + sc.tab);
+    scDrawTodo();
     scRenderTab();
   }
-  else if (k === 'purse') scGoTab('wallet');
+  /* 머리줄 — 토큰 알약은 탭을 바꾸지 않고 지갑 시트(W11) · 대화 단추는 대화 목록 화면(누른 단추를 넘겨 ‹ 로 돌아오면 초점이 그리로) */
+  else if (k === 'purse') scWalletSheet();
+  else if (k === 'rooms') scRoomsOpen(b);
+  else if (k === 'wallet-all') scWalletOpen(b);
+  else if (k === 'wallet-retry') scWalletSheet(sc.back);
+  else if (k === 'earn') { const g = SC_EARN_GO[b.dataset.key]; if (g) g.go(scFromWallet(b)); }
   else if (k === 'pick') {
     const g = document.getElementById(b.dataset.group);
     if (g) g.querySelectorAll('.chip').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', String(c === b)); });
@@ -1270,8 +1487,8 @@ function scClick(b) {
   else if (k === 'doc-send') scRun(b, scDocSend, '올리는 중…');
   else if (k === 'profile-save') scRun(b, scProfileSave, '저장하는 중…');
   else if (k === 'adult') scAdultOpen();
-  else if (k === 'idv-go') { location.href = scIdvUrl(); }
-  else if (k === 'buy-pack') { if (sc.me && !sc.me.adult) scAdultOpen(); else scRun(b, () => scBuyPack(b.dataset.key)); }
+  else if (k === 'idv-go') { location.href = scIdvUrl(b.dataset.back); }
+  else if (k === 'buy-pack') { if (sc.me && !sc.me.adult) scAdultOpen('wallet'); else scRun(b, () => scBuyPack(b.dataset.key)); }
   else if (k === 'claim-open') { if (!scVerified()) scVerifyOpen(); else scClaimOpen(); }
   else if (k === 'claim-send') scRun(b, scClaimSend, '올리는 중…');
   else if (k === 'invite-open') { if (!scVerified()) scVerifyOpen(); else scInviteOpen(); }
@@ -1280,7 +1497,7 @@ function scClick(b) {
   else if (k === 'report-send') { if (b.getAttribute('aria-disabled') === 'true' || !scPicked('sc-rreason')) scReportAsk(); else scRun(b, () => scReportSend(b.dataset.type, b.dataset.id), '보내는 중…'); }
   else if (k === 'block') { if (scArm(b, '한 번 더 누르면 차단해요')) scRun(b, () => scBlock(b.dataset.type, b.dataset.id)); }
   else if (k === 'back') scBack();
-  else if (k === 'blocks-open') scBlocksOpen();
+  else if (k === 'blocks-open') scBlocksOpen(undefined, scFromWallet(b));
   else if (k === 'unblock') { const seq = Number((b.closest('.sc-rows') || { dataset: {} }).dataset.seq); scRun(b, () => scRpc('block_remove', { p_id: Number(b.dataset.id) }).then(() => scBlocksOpen(seq))); }
   else if (k === 'room') scOpenRoom(b.dataset.room);
   else if (k === 'room-leave') { if (scArm(b, '한 번 더 누르면 나가요')) scRun(b, () => scLeave(b.dataset.room)); }
@@ -1319,11 +1536,27 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (document.visibilityState !== 'visible') return;
     if (sc.room && scRoomAlive()) scRoomPollOnce(false).then(() => scRoomSchedule());
   });
-  /* 결제·본인확인 창에서 돌아왔으면 **하던 탭으로** 열고 지갑·내 상태를 새로 받는다(주소 끝의 #community/<탭> — scBackTab) */
+  /* 위 글자 탭 — 화살표·Home·End 로 옮기고 옮긴 탭을 바로 고른다(WAI-ARIA 탭 · 고른 칸만 Tab 차례 — WIG A3 · 2026-12-22 R2) */
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (!t || !t.classList || !t.classList.contains('sc-tab') || e.altKey || e.ctrlKey || e.metaKey) return;
+    const tabs = Array.from(document.querySelectorAll('.sc-tabs .sc-tab'));
+    const i = tabs.indexOf(t);
+    if (i < 0) return;
+    const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    tabs[j].focus();
+    if (tabs[j] !== t || tabs[j].getAttribute('aria-selected') !== 'true') scClick(tabs[j]);
+  });
+  /* 결제·본인확인 창에서 돌아왔으면 **하던 곳으로** 열고 지갑·내 상태를 새로 받는다(주소 끝의 #community/<곳> — scBackTab).
+     🔴 탭은 여기서 정하지 않는다 — 커뮤니티를 다 그릴 때(renderCommunity) 이 기기에 기억한 탭을 되살린 **뒤에** 쓴다(sc.backTo · 먼저 정하면 되살리기가 덮는다).
+        'wallet' 은 탭이 아니라 지갑 시트(D4 · W14) */
   const scBackTo = scBackTab(location.hash);
   if (scBackTo && typeof socialConfigured === 'function' && socialConfigured()) {
     history.replaceState(null, '', location.pathname + location.search);
-    sc.tab = scBackTo;
+    sc.backTo = scBackTo;
     window.addEventListener('load', () => setTimeout(() => {
       if (typeof showScreen === 'function' && typeof currentScreen !== 'undefined' && currentScreen !== 'onboarding') showScreen('community');
     }, 0));
@@ -1333,5 +1566,5 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { SC_ROOM_POLL_MS, SC_INBOX_POLL_MS, SC_NICK_RE, SC_CONTACT_RE, SC_ERR, SC_TABS, scErrText, scBackTab };
+  module.exports = { SC_ROOM_POLL_MS, SC_INBOX_POLL_MS, SC_NICK_RE, SC_CONTACT_RE, SC_ERR, SC_TABS, SC_EARN_GO, scErrText, scBackTab, scIdvUrl };
 }

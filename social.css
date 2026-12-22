@@ -15,25 +15,33 @@
 .sc-gate .btn { width: 100%; max-width: 240px; margin: var(--sp-3) auto 0; }
 .sc-note { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16);
   background: var(--accent-soft); border-radius: var(--radius-sm); margin-bottom: var(--sp-2); font-size: var(--t-sm); color: var(--text); }
+/* 긴 글자(게시판 이름 …)가 단추를 밀어내지 않게 — 글자 칸이 줄어들 수 있어야 한다(WIG C2 · R2) */
+.sc-note > span { min-width: 0; overflow-wrap: anywhere; }
 .sc-note .btn { flex: none; padding: var(--space-8) var(--space-12); font-size: var(--t-sm); }
-.sc-me { font-size: var(--t-sm); color: var(--text-sub); margin-bottom: var(--sp-2); display: flex; gap: var(--space-8); align-items: center; }
-.sc-me .btn-link, .sc-blocks-link { font-size: var(--t-xs); background: none; border: 0; padding: 0; cursor: pointer; }
+.sc-blocks-link { font-size: var(--t-xs); background: none; border: 0; padding: 0; cursor: pointer; }
 .sc-blocks-link { display: block; margin: var(--sp-3) auto 0; color: var(--text-sub); }
+/* 지갑 시트 맨 밑 작은 줄 — 내 닉네임·학교 · 「수정」·「차단한 사람」(D5 — MY 의 「커뮤니티」 줄이 정해지기 전의 임시 자리 · 2026-12-22 재설계 R2).
+   전에는 커뮤니티 머리 아래 늘 깔려 있던 줄(.sc-me)이다 — 머리에서는 뺐다(S1) */
+.sc-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4) var(--space-16); margin-top: var(--sp-3);
+  font-size: var(--t-xs); color: var(--text-sub); text-align: center; }
+.sc-who > span { min-width: 0; overflow-wrap: anywhere; }
+.sc-who .btn-link { font-size: var(--t-xs); color: var(--text-sub); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: var(--space-2); }
 .sc-lead { font-size: var(--t-sm); color: var(--text-sub); line-height: 1.7; margin-bottom: var(--sp-2); }
 .sc-h { font-size: var(--t-md); font-weight: 800; color: var(--text); margin: var(--sp-3) 0 var(--sp-1); }
 /* 시트 안의 작은 제목(「댓글 3」·「주선 팀 2/3」) — 앱 공통의 옅은 회색은 읽어야 하는 글자에는 흐리다 */
 .sc-sheet h4.sc-h, [data-sc-page] h4.sc-h { color: var(--text-sub); }
 .sc-wide { width: 100%; margin-bottom: var(--sp-2); padding-top: var(--space-12); padding-bottom: var(--space-12); }
-.sc-sub { margin-bottom: var(--sp-2); }
-/* 위쪽 탭 다섯 — **글자 탭 + 밑줄**(2026-12-05 디자인 개선 ①). 전에는 탭도 아래 칩도 같은 알약이라 두 줄의 위계가 없었다.
-   모양은 앱에 이미 있는 탭(.inq-tabs — 게시 요청·광고 문의)과 같다: 한 줄에 똑같은 너비 · 아래 가는 선 · 고른 칸만 진한 밑줄. */
-.sc-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); margin-bottom: var(--sp-2); }
+/* 위쪽 탭 셋(게시판 · 팀 모집 · 과팅) — **글자 탭 + 밑줄**(2026-12-05 디자인 개선 ①). 전에는 탭도 아래 칩도 같은 알약이라 두 줄의 위계가 없었다.
+   모양은 앱에 이미 있는 탭(.inq-tabs — 게시 요청·광고 문의)과 같다: 한 줄에 똑같은 너비 · 아래 가는 선 · 고른 칸만 진한 밑줄.
+   2026-12-22 재설계 R2 — 다섯에서 셋으로(대화·지갑은 머리줄 · D1·D4). 칸 수는 social.js SC_TABS 와 같다 */
+.sc-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); margin-bottom: var(--sp-2); }
 .sc-tab { border: 0; background: none; font: inherit; font-size: var(--t-md); font-weight: 700; color: var(--text-sub); padding: var(--space-12) 0;
   border-bottom: var(--space-2) solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .sc-tab.active { color: var(--text); border-bottom-color: var(--text); }
 /* 누르는 순간의 색은 기다리지 않고 바로 — 뗄 때만 부드럽게 돌아간다 */
 .sc-tab:active { color: var(--accent); transition-duration: 0s; }
-/* 「대화」 탭의 새 말 점 — 아래 탭의 점만으로는 커뮤니티 안 어디인지 몰랐다 */
+/* 탭 글자 옆 새 소식 점 — 아래 탭의 점만으로는 커뮤니티 안 어디인지 몰랐다. 대화는 이제 탭이 아니라 머리줄 대화 단추의 숫자(.sc-badge)가 말하고,
+   이 점은 갈래(게시판 · 팀 모집 · 과팅)의 새 소식이 쓴다(S12 · 3단계 scNews) */
 .sc-tab.has-new::after { content: ''; display: inline-block; width: var(--space-6); height: var(--space-6); margin-left: var(--space-4); border-radius: var(--radius-pill); background: var(--red); vertical-align: top; }
 
 /* 탭 맨 위 한 줄 — 왼쪽에 지금 상태(이번 주 무료 · 게시판 설명), 오른쪽에 쓰기 단추.
@@ -83,7 +91,8 @@
   background: var(--rule); color: var(--text-weak); border-color: transparent; box-shadow: none; transform: none; cursor: not-allowed; }
 /* 서버에 다녀오는 동안 */
 .sc-sheet [aria-busy="true"], #community-body [aria-busy="true"], [data-sc-page] [aria-busy="true"] { opacity: 0.6; cursor: progress; }
-.sc-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-2); margin-bottom: var(--sp-2); scrollbar-width: none; }
+/* 가로 칩 줄 — 끝까지 밀어도 손짓이 브라우저 '뒤로'·화면 쓸기로 번지지 않게(overscroll-behavior · WIG To3 · R2) */
+.sc-scroll { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: var(--space-2); margin-bottom: var(--sp-2); scrollbar-width: none; }
 .sc-scroll::-webkit-scrollbar { display: none; }
 .sc-scroll .chip { white-space: nowrap; flex: none; }
 .sc-chip-add { color: var(--accent); }
@@ -98,10 +107,41 @@
 .sc-check input:checked { border-color: var(--primary); background-color: var(--primary);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
-/* 머리줄의 토큰 단추 */
+/* 머리줄 오른쪽 — 토큰 알약 · 대화 단추(2026-12-22 재설계 R2 · S1). 제목(「커뮤니티」)과 양 끝에 붙고 둘은 한 묶음.
+   높이는 늘 대화 단추만큼(44px) — 학교 확인 뒤 단추가 생겨도 머리줄이 커지며 아래 탭·목록을 밀어내지 않게 */
+.sc-head-acts { display: flex; align-items: center; gap: var(--space-4); flex: none; min-height: calc(var(--space-40) + var(--space-4)); }
+/* 머리줄의 토큰 단추 — 누르면 그 자리 지갑 시트(W11). 숫자가 바뀌어도 폭이 흔들리지 않게 고른 폭 숫자(WIG T5) */
 .sc-purse { margin-left: auto; font-size: var(--t-sm); font-weight: 700; color: var(--accent); background: var(--accent-soft);
-  border: 0; border-radius: var(--radius-pill); padding: var(--space-6) var(--space-12); cursor: pointer; }
+  border: 0; border-radius: var(--radius-pill); padding: var(--space-6) var(--space-12); cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sc-purse[hidden] { display: none; }
+.sc-purse:active { color: var(--text); transition-duration: 0s; }
+/* 대화 단추 — 말풍선 그림 · 누르는 자리 44px(보이는 그림은 24) · 누르면 그림 색만 바뀐다(회색 판 · 축소 없음 · S14).
+   오른쪽 끝은 그림이 제목 줄의 오른쪽 끝에 맞게 바깥으로 당긴다(44 − 24 의 절반) */
+.sc-head-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: calc(var(--space-40) + var(--space-4)); height: calc(var(--space-40) + var(--space-4)); margin-right: calc(var(--space-20) / -2);
+  padding: 0; border: 0; background: none; color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-head-btn[hidden] { display: none; }
+.sc-head-btn svg { width: var(--space-24); height: var(--space-24); display: block; }
+.sc-head-btn:active { color: var(--accent); transition-duration: 0s; }
+/* 안 읽은 말 숫자 — 1~99 · 99+(SEED 배지) · 채운 알약. 낭독기는 단추 이름(「대화, 안 읽은 말 3」)으로 읽고 이 숫자는 건너뛴다(aria-hidden) */
+.sc-badge { position: absolute; top: var(--space-4); left: 50%; min-width: calc(var(--space-16) + var(--space-2)); height: calc(var(--space-16) + var(--space-2));
+  padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--accent); color: var(--surface); box-shadow: var(--cutout);
+  font-size: var(--t-2xs); font-weight: 800; line-height: calc(var(--space-16) + var(--space-2)); text-align: center; letter-spacing: var(--track-flat); font-variant-numeric: tabular-nums; }
+.sc-badge[hidden] { display: none; }
+
+/* 칩 줄 — 왼쪽 칩(옆으로 밀린다) + 오른쪽 밀리지 않는 칸(그 분야 모아 보기 「게시판 ›」·「내 모집 n ›」·「내 과팅 n ›」 · S2).
+   칸은 칩 줄 밖이라 칩을 끝까지 밀지 않아도 늘 보인다 */
+.sc-chiprow { display: flex; align-items: center; gap: var(--space-8); margin-bottom: var(--sp-2); }
+.sc-chiprow > .sc-scroll { flex: 1; min-width: 0; margin-bottom: 0; }
+.sc-slot { flex: none; display: flex; align-items: center; }
+.sc-slot-btn { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); min-height: calc(var(--space-40) + var(--space-4));
+  padding: 0 0 0 var(--space-4); border: 0; background: none; font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text-sub);
+  white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-slot-btn:active { color: var(--accent); transition-duration: 0s; }
+.sc-slot-n { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+.sc-go { color: var(--text-weak); font-weight: 600; }
+/* 칩 줄 맨 앞의 「내 글 ✕」 — 「게시판 ›」 시트에서 고른 보기(누르면 끄고 인기로) */
+.sc-chip-x span { color: var(--text-sub); }
 
 /* 카드 · 줄 */
 .sc-card, .sc-form { padding: var(--space-16); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-bottom: var(--sp-2); }
@@ -117,6 +157,11 @@
 .sc-row-main small { font-size: var(--t-xs); color: var(--text-sub); }
 .sc-row-num { font-size: var(--t-md); font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; flex: none; }
 .sc-row-num.minus { color: var(--text-sub); }
+/* 누르는 줄(지갑 시트의 「토큰 받는 법」 · 「게시판 ›」 시트) — 줄 전체가 단추 하나 · 끝에 › · 누르면 이름 글자색만(S3 · S14) */
+.sc-row-go { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: inherit; cursor: pointer;
+  min-height: calc(var(--space-40) + var(--space-4)); -webkit-tap-highlight-color: transparent; }
+.sc-row-go:active .sc-row-main b, .sc-row-go.on .sc-row-main b { color: var(--accent); }
+.sc-row-go .sc-go { flex: none; margin-left: calc(var(--space-8) * -1); }
 /* 앱의 .btn 은 너비를 다 쓴다 — 줄 안에서는 글자만큼만(안 그러면 왼쪽 이름을 덮는다 · 사진으로 확인) */
 .sc-row .btn, .sc-note .btn, .sc-item-acts .btn, .sc-acts .btn, .sc-attach-acts .btn, .sc-room-input .btn, .sc-seat .btn { flex: none; width: auto; white-space: nowrap; }
 .sc-row .btn { padding: var(--space-8) var(--space-12); font-size: var(--t-sm); }
@@ -159,7 +204,8 @@
 /* 휴대폰 브라우저가 누른 자리에 칠하는 파란 사각형을 끈다 — 누름 표시는 글자색으로 한다(앱 공통 규칙) */
 .sc-post, .sc-tab, .sc-room-row, .sc-attach-row, .sc-check, .sc-purse, .sc-sheet .btn-link, #community-body .btn-link, [data-sc-page] .btn-link, .sc-attach .btn-link, .sc-msg { -webkit-tap-highlight-color: transparent; }
 /* 시트 제목 바로 아래 — 상자·입력칸이 제목에 붙지 않게 */
-.sc-sheet .sheet-title + .sc-cost, .sc-sheet .sheet-title + .field, .sc-sheet .sheet-title + .sc-lead, .sc-sheet .sheet-title + .sc-post-ref, .sc-sheet .sheet-title + .sc-post-meta { margin-top: var(--sp-2); }
+.sc-sheet .sheet-title + .sc-cost, .sc-sheet .sheet-title + .field, .sc-sheet .sheet-title + .sc-lead, .sc-sheet .sheet-title + .sc-post-ref, .sc-sheet .sheet-title + .sc-post-meta,
+.sc-sheet .sheet-title + [data-sc-wallet] { margin-top: var(--sp-2); }
 .sc-body { font-size: var(--t-md); color: var(--text); line-height: 1.7; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; margin: var(--space-6) 0; }
 
 /* 댓글 */
@@ -280,5 +326,7 @@
 /* 메타는 읽는 글자다 — 옅은 회색(--text-weak 3.7:1) 대신 --text-sub(7.4:1 · S14 · 목록 줄은 공용 부품 단계에서 같이) */
 [data-sc-page] .sc-post-meta { color: var(--text-sub); }
 [data-sc-page] .sc-post-meta + .sc-post-ref { margin: var(--space-6) 0 0; }
+/* 「내 과팅」 화면 — 내 글·신청 목록 아래의 과팅 프로필 묶음(목록과 한 덩어리로 붙지 않게 절 사이만큼 · R2) */
+#cmine-body > .sc-form { margin-top: var(--sp-3); }
 /* 비었을 때 한 줄(S9) — 「아직 댓글이 없어요」 */
 .sc-none { font-size: var(--t-sm); color: var(--text-sub); padding: var(--space-12) 0; }

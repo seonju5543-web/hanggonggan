@@ -36,6 +36,8 @@
 
 R0 가 같이 고친 것 가운데 이 표에 걸린 것은 하나다 — 신고 시트 「까닭」 묶음 이름(`social.js:798`, 아래 A2). R0 뒤 숫자는 **세는 건 101 · 제외 37**(신고 보내기를 고르기 전 `aria-disabled` 로 둔 것이 S8 결정이라 Fo7 제외가 하나 는다).
 
+R2(2026-12-22 · 머리줄·탭)가 그 자리를 다시 지으며 같이 고친 것 여섯(아래 「✔ R2」) — A3 탭 화살표·Home·End · T5 알약 숫자 폭 · C3 지갑의 빈 묶음 제목 둘 · C2 상태 줄 글자 칸 · To3 칩 줄 끝 손짓. R0 뒤 숫자(101)에서 이 여섯을 빼면 **95 · 제외 37** — R1(글을 제 화면으로)이 다시 지은 자리의 몫은 적어 두지 않아 12단계에 함께 잰다. R2 가 새로 지은 자리(머리줄 대화 단추 · 지갑 시트 · 지갑 전체·대화 목록 화면 · 칩 줄 오른쪽 칸 · 「게시판 ›」 시트)를 같은 잣대로 훑어 새로 걸린 것은 없었다 — 그림만 있는 단추에 `aria-label` · 꾸밈 그림 `aria-hidden` · 숫자 배지는 `aria-hidden`(단추 이름이 진짜 수를 말한다) · 누르는 줄은 `<button>` · 숫자 `tabular-nums`(12단계에 다시 잰다).
+
 ---
 
 ## 2. 규칙별 건수
@@ -122,7 +124,7 @@ social.js:578 (scVerifyOpen) — A2 — 「학교 메일 · 학생증·재학증
 social.js:605 (scVerifyOpen) — A2 — 「서류」 이름표(span)가 칩 묶음과 이어져 있지 않다 → role="group" aria-labelledby
 social.js:749 (scClaimOpen) — A2 — 「무엇을 올리나요」 같음
 social.js:798 (scReportOpen) — A2 — 「까닭」 같음 ✔ R0 에서 고침
-social.js:547-548 (renderCommunity) — A3 — role="tab" 단추에 화살표·Home·End 이동이 없고 탭 다섯이 전부 Tab 차례에 든다 → 고른 탭만 tabindex=0 + 화살표(→ 2단계 탭 셋으로 바꿀 때)
+social.js:547-548 (renderCommunity) — A3 — role="tab" 단추에 화살표·Home·End 이동이 없고 탭 다섯이 전부 Tab 차례에 든다 → 고른 탭만 tabindex=0 + 화살표(→ 2단계 탭 셋으로 바꿀 때) ✔ R2 에서 고침
 social.js:969 · 1135 (scRenderMsgs · scClick 'msg') — A3 — 말풍선 div 를 눌러 시각·신고를 펴는데 키보드로 닿지 않는다 → 단추로, 또는 펴는 일을 말 메뉴로(→ 6단계 CH-03)
 social.js:686 · 1121 (scAdultOpen · scClick 'idv-go') — A4 — 다른 쪽(결제·본인확인 창)으로 가는 길이 <button> + location.href → <a href>
 social.js:473 (scEnsureNav) — A6 — 아래 탭 「커뮤니티」 단추의 svg 에 aria-hidden 이 없다(이름은 글자가 이미 말한다) → aria-hidden="true"
@@ -141,8 +143,8 @@ social.js:765 · 771 (scClaimSend) — Fo8 — 같음
 social.js:232 (scSkel) — T4 — '불러오는 중' → '불러오는 중…'(뼈대가 없을 때만 쓰는 글자)
 social.js:233 (scSkel) — T4 — 낭독기 글 '불러오는 중이에요' → '…' 로 끝
 social.js:972 (scRenderMsgs) — T4 — 보내는 말의 '보내는 중' → '보내는 중…'
-social.js:707-708 (scRenderWallet) — C3 — 「이번 주 무료 신청」 아래 줄이 0개면 제목만 남는다 → 줄이 없으면 제목째 숨김
-social.js:713-714 (scRenderWallet) — C3 — 「토큰 받는 방법」 같음
+social.js:707-708 (scRenderWallet) — C3 — 「이번 주 무료 신청」 아래 줄이 0개면 제목만 남는다 → 줄이 없으면 제목째 숨김 ✔ R2 에서 고침(지갑 시트 · 지갑 전체 화면)
+social.js:713-714 (scRenderWallet) — C3 — 「토큰 받는 방법」 같음 ✔ R2 에서 고침
 social.js:975 (scRenderMsgs) — C3 — 말이 하나도 없는 방은 빈 칸 → 「아직 나눈 말이 없어요」(목록 줄이 이미 쓰는 글자)
 social.js:595 (scVerifyOpen) — Co4 — 「확인」 → 「번호 확인」
 social.js:104 (SC_ERR suspended) — Co5 — 「이용이 잠시 멈춘 계정이에요」에 다음 걸음이 없다 → 문의 길
@@ -204,14 +206,14 @@ social-gating.js:211-212 · 396 (gtPostSheetHtml · 'invite-answer') — N4 — 
 ```text
 social.css:169 (.sc-cmt-form) — F5 — 시트를 Tab 으로 내려갈 때 아래 붙은 댓글 줄이 초점 단추를 덮는다 → 시트 스크롤에 scroll-padding-bottom(→ 4단계 글이 제 화면이 될 때)
 social.css:207 (.sc-room .sc-room-input) — F5 — 대화 입력줄 같음(→ 6단계)
-social.css:97 (.sc-purse) — T5 — 「토큰 37」 숫자가 바뀌며 폭이 흔들린다 → font-variant-numeric: tabular-nums
+social.css:97 (.sc-purse) — T5 — 「토큰 37」 숫자가 바뀌며 폭이 흔들린다 → font-variant-numeric: tabular-nums ✔ R2 에서 고침
 social.css:133 (.sc-post-ref, .sc-post-board) — C1 — 시트 안에서 띄어쓰기 없는 긴 영문·주소가 넘친다 → overflow-wrap: anywhere
 social.css:180 (.sc-room-name) — C1 — 긴 방 이름 같음(그리드 1fr 칸이 글자만큼 늘어난다)
 social.css:227 (.sc-attach-row span) — C1 — 공고 시트 아래 줄의 긴 글 제목 같음
-social.css:16 (.sc-note) — C2 — 글자 span 에 min-width: 0 이 없어 긴 게시판 이름이 단추를 민다
+social.css:16 (.sc-note) — C2 — 글자 span 에 min-width: 0 이 없어 긴 게시판 이름이 단추를 민다 ✔ R2 에서 고침
 social.css:188 (.sc-room-head) — C2 — 방 제목(h3)에 min-width: 0 이 없어 긴 이름이 「나가기」를 민다
 social.css:131 (.sc-post-title) — C4 — 목록 제목의 줄 수에 끝이 없다(60자 → 3~4줄) → 2줄까지(S3 · BD-03 → 4단계)
-social.css:81 (.sc-scroll) — To3 — 가로 칩 줄 끝에서 브라우저 '뒤로' 손짓으로 번질 수 있다 → overscroll-behavior-x: contain
+social.css:81 (.sc-scroll) — To3 — 가로 칩 줄 끝에서 브라우저 '뒤로' 손짓으로 번질 수 있다 → overscroll-behavior-x: contain ✔ R2 에서 고침
 social.css:194 (.sc-msgs) — To3 — 시트 안 둘째 스크롤 상자 · 끝에서 시트로 번진다 → contain(대화방이 제 화면이 되면 상자째 사라진다 — CH-01 → 6단계)
 ```
 

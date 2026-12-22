@@ -48,14 +48,16 @@ function gtNextDropLabel(now) {
 const gt = {
   me: null,            // gating_me (과팅 프로필) — 없으면 null
   meLoaded: false,
-  sub: 'posts',        // 'posts' · 'match' · 'profile'
+  sub: 'posts',        // 'posts' · 'match' — 내 프로필·내 글(내 것)은 칩이 아니라 칩 줄 오른쪽 「내 과팅」 → #screen-cmine(2026-12-22 재설계 R2 · S2)
   posts: null,
+  mine: null,          // 내가 연 글 · 자리에 든 글(「내 과팅」 화면) — or=(mine · my_status) 로 따로 받는다(최근 60개 밖의 내 글도 빠지지 않게)
   requests: null,
   post: null,          // 열린 글
   seq: 0,              // 열린 글 시트의 번호
-  err: {},             // { posts · requests } — 못 받아 왔을 때의 답
+  err: {},             // { posts · mine · requests } — 못 받아 왔을 때의 답
 };
-function gtReset() { gt.me = null; gt.meLoaded = false; gt.posts = null; gt.requests = null; gt.post = null; gt.err = {}; }
+function gtReset() { gt.me = null; gt.meLoaded = false; gt.posts = null; gt.mine = null; gt.requests = null; gt.post = null; gt.err = {}; }
+const GT_POST_COLS = 'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting';
 
 async function gtLoadMe() {
   const res = await scRpc('gating_me');
@@ -64,10 +66,26 @@ async function gtLoadMe() {
   return gt.me;
 }
 async function gtLoadPosts() {
-  const res = await scList('gating_posts_v', 'select=id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting&order=id.desc&limit=60');
+  const res = await scList('gating_posts_v', `select=${GT_POST_COLS}&order=id.desc&limit=60`);
   gt.err.posts = res.ok ? null : res;
   gt.posts = res.ok && Array.isArray(res.json) ? res.json : [];
   return gt.posts;
+}
+/* 내 과팅 — 내가 연 글 + 내가 자리에 든 글(신청함 · 초대받음 · 참가 중 · 거절됨). 창이 '나'에 대한 칸(mine · my_status)을 준다 */
+let gtMineBusy = null;   // 받는 중이면 그 약속을 같이 쓴다(탭의 숫자와 「내 과팅」 화면이 한꺼번에 불러도 한 번만 묻는다)
+function gtLoadMine() {
+  if (gtMineBusy) return gtMineBusy;
+  gtMineBusy = scList('gating_posts_v', `select=${GT_POST_COLS}&or=(mine.is.true,my_status.not.is.null)&order=id.desc&limit=60`).then((res) => {
+    gtMineBusy = null;
+    gt.err.mine = res.ok ? null : res;
+    gt.mine = res.ok && Array.isArray(res.json) ? res.json : [];
+    return gt.mine;
+  });
+  return gtMineBusy;
+}
+/* 답할 것 — 받은 초대 + 내 글에 온 신청(칩 줄 오른쪽 「내 과팅 n」의 n · GT-04) */
+function gtToAnswer(list) {
+  return (list || []).reduce((n, p) => n + (p && p.my_status === 'invited' ? 1 : 0) + (p && p.mine ? Math.max(0, Math.floor(Number(p.waiting) || 0)) : 0), 0);
 }
 async function gtLoadRequests() {
   const res = await scList('gating_requests_v', 'select=id,headcount,want_school,when_pref,status,created_at,expires_at,room_id&order=id.desc&limit=10');
@@ -80,7 +98,11 @@ function gtRender(pane) {
   const box = pane || $('#sc-pane');
   if (!box) return;
   if (!scVerified()) {
-    box.innerHTML = '<div class="sc-card"><p class="sc-card-title">학교를 확인해야 볼 수 있어요</p><button class="btn btn-primary sc-wide" data-sc="verify">학교 확인</button></div>';
+    /* 문턱 카드 — 위 상태 줄 대신 이 카드가 '지금 할 일'을 말한다(S1 · 과팅 탭에선 상태 줄을 그리지 않는다 · 같은 scTodo 라 글자가 갈라지지 않는다).
+       이용이 멈춘 계정은 할 일이 아니라 사실 한 줄 */
+    const t = scTodo('gating');
+    box.innerHTML = t ? `<div class="sc-card"><p class="sc-card-title">${esc(t[0])}</p><button class="btn btn-primary sc-wide" data-sc="verify">${esc(t[1])}</button></div>`
+      : `<div class="sc-card"><p class="sc-card-title">${esc(scErrText({ json: { error: 'suspended' } }))}</p></div>`;
     return;
   }
   if (!sc.me.adult) {
@@ -95,15 +117,52 @@ function gtRender(pane) {
     return;
   }
   if (!gt.me) { box.innerHTML = gtProfileHtml(); return; }
+  if (gt.sub !== 'posts' && gt.sub !== 'match') gt.sub = 'posts';
+  /* 칩 = 보기(과팅·학팅 글 · 자동 매칭) · 오른쪽 칸 「내 과팅 n ›」 = 내 글·신청 + 내 프로필 → #screen-cmine(S2 · 2026-12-22 재설계 R2 — 전에는 셋째 칩 「내 프로필」).
+     ⚠️ 자동 매칭을 목록 맨 위 한 줄(→ 시트)로 · 거르기 칩(GT-15)은 과팅 단계에서 */
+  const chips = [['posts', '과팅·학팅 글'], ['match', '자동 매칭']].map(([k, l]) =>
+    `<button type="button" class="chip ${gt.sub === k ? 'active' : ''}" aria-pressed="${gt.sub === k}" data-gt="sub" data-v="${k}">${l}</button>`).join('');
   box.innerHTML = `
-    <div class="chip-group sc-sub">
-      ${[['posts', '과팅·학팅 글'], ['match', '자동 매칭'], ['profile', '내 프로필']].map(([k, l]) =>
-        `<button type="button" class="chip ${gt.sub === k ? 'active' : ''}" aria-pressed="${gt.sub === k}" data-gt="sub" data-v="${k}">${l}</button>`).join('')}
-    </div>
+    ${scChipRow('gt-subs', chips, scSlotBtn('data-gt="mine" id="gt-mine-btn"', '내 과팅', gtToAnswer(gt.mine)))}
     <div id="gt-body">${scSkel(3)}</div>`;
+  if (gt.mine === null) gtLoadMine().then(() => { if (sc.tab === 'gating') gtSlotCount(); });
   if (gt.sub === 'posts') gtDrawPosts();
-  else if (gt.sub === 'match') gtDrawMatch();
-  else { const el = document.getElementById('gt-body'); el.innerHTML = gtProfileHtml(); scFillPhotos(el); }
+  else gtDrawMatch();
+}
+/* 「내 과팅 n」의 숫자만 고친다(칩 줄을 다시 그리지 않는다) */
+function gtSlotCount() {
+  const btn = document.getElementById('gt-mine-btn');
+  if (!btn) return;
+  const t = document.createElement('template');
+  t.innerHTML = scSlotBtn('', '내 과팅', gtToAnswer(gt.mine)).trim();
+  if (t.content.firstElementChild) btn.innerHTML = t.content.firstElementChild.innerHTML;
+}
+/* 「내 과팅」 화면(#screen-cmine · GT-04 의 틀) — 내가 연 글·자리에 든 글(누르면 그 글) · 그 아래 내 프로필(옛 「내 프로필」 칩의 내용 그대로).
+   ⚠️ 답할 것 · 기다리는 것 · 성사 · 거절됨 묶음 · 기한은 과팅 단계(GT-04·GT-10)에서 */
+function gtMineOpen(from) { scNav('cmine', { key: 'gating-mine', draw: (o) => gtDrawMine(o), from }); }
+function gtMineLive() { return typeof currentScreen !== 'undefined' && currentScreen === 'cmine' && !!sc.page.cmine && sc.page.cmine.key === 'gating-mine'; }
+async function gtDrawMine(o) {
+  const opts = o || {};
+  scPageHead('cmine', '내 과팅', '');
+  const body = document.getElementById('cmine-body');
+  if (!body) return;
+  if (!opts.quiet) body.innerHTML = scSkel(3);
+  const [list] = await Promise.all([gtLoadMine(), gt.meLoaded ? null : gtLoadMe()]);   // 차단 뒤처럼 사본을 비웠으면 프로필도 다시
+  if (!gtMineLive()) return;
+  body.innerHTML = `
+    <h3 class="sc-h">내 글 · 신청</h3>
+    ${gt.err.mine ? scLoadFail(gt.err.mine) : list.length ? list.map(gtPostHtml).join('') : '<div class="empty">아직 연 글이나 신청한 글이 없어요</div>'}
+    ${/* 프로필 묶음은 제 제목(「과팅 프로필」)을 갖고 있다 — 제목을 하나 더 얹지 않는다(목록과의 사이는 social.css #cmine-body > .sc-form) */ ''}
+    ${gtProfileHtml()}`;
+  scFillPhotos(body);
+  if (opts.scroll != null) appScrollTo(opts.scroll);
+  gtSlotCount();   // 뒤에 깔린 과팅 탭의 숫자도
+}
+/* 자리·글에 손댄 뒤 — 「내 과팅」 화면에 있으면 그 화면을 보던 자리 그대로 다시 받는다(과팅 탭은 그대로 그린다 · 돌아가면 새것) */
+function gtRedraw() {
+  gt.mine = null;
+  if (gtMineLive()) sc.page.cmine.draw({ quiet: true, scroll: appScroller().scrollTop });
+  if (sc.tab === 'gating') gtRender();
 }
 
 /* ---------------- 과팅 프로필 ---------------- */
@@ -154,6 +213,8 @@ async function gtProfileSave() {
   if (g.photo_path && g.photo_path !== path) scDeleteFile(g.photo_path);   // 바꾸거나 내린 옛 사진은 남기지 않는다(프로필에서 떨어진 뒤라 지워진다)
   await gtLoadMe();
   toast('저장했어요');
+  /* 「내 과팅」 화면에서 고쳤으면 그 화면을 보던 자리 그대로(새 사진 · 글자) · 처음 만든 프로필(과팅 탭)이면 글 목록으로 */
+  if (gtMineLive()) { sc.page.cmine.draw({ quiet: true, scroll: appScroller().scrollTop }); return; }
   gt.sub = 'posts';
   gtRender();
 }
@@ -261,7 +322,7 @@ async function gtOpenPost(id) {
   if (!scSheetLive(seq)) return;
   if (!d.p) {
     if (d.err) { scSheetFill(seq, scLoadFail(d.err, true)); return; }
-    closeSheet(); toast('글을 찾지 못했어요'); gt.posts = null; if (sc.tab === 'gating') gtRender();
+    closeSheet(); toast('글을 찾지 못했어요'); gt.posts = null; gtRedraw();
     return;
   }
   gt.post = d.p;
@@ -299,7 +360,7 @@ async function gtApplySend(id, sideKey) {
   gt.posts = null;
   sc.back = null;
   gtOpenPost(id);
-  if (sc.tab === 'gating') gtRender();
+  gtRedraw();
 }
 /* 글을 여는 값 — 지원·신청과 낱말이 다르다(「신청하면」이 아니라 「글을 열면」 · F55) */
 function gtOpenCostLine() {
@@ -337,7 +398,7 @@ async function gtPostSend() {
   scLoadWallet();
   gt.posts = null;
   if (res.json) gtOpenPost(res.json); else closeSheet();
-  if (sc.tab === 'gating') gtRender();
+  gtRedraw();
 }
 /* 자리에 관한 서버 함수 하나를 부르고 그 글을 **보던 자리 그대로** 다시 받는다. 성사되면(방 번호가 오면) 방을 연다. */
 async function gtSeatCall(fn, args, doneText) {
@@ -346,11 +407,11 @@ async function gtSeatCall(fn, args, doneText) {
   if (!res.ok) { scFail(res); return; }
   const note = await scSpentNote(was);
   gt.posts = null;
-  sc.rooms = null;
-  if (typeof res.json === 'number' && /answer/.test(fn)) { toast('성사됐어요'); if (sc.tab === 'gating') gtRender(); scOpenRoom(res.json); return; }
+  /* 성사됐다 — 방 목록을 새로 받는다(새 방 · 머리줄 숫자) · 다른 일에는 방 목록을 건드리지 않는다(머리줄 숫자가 30초 동안 사라지지 않게) */
+  if (typeof res.json === 'number' && /answer/.test(fn)) { toast('성사됐어요'); sc.rooms = null; gtRedraw(); scOpenRoom(res.json); return; }
   if (doneText || note) toast((doneText || '프로필을 열었어요') + (doneText && / · /.test(doneText) ? '' : note));
   await gtRefreshPost();
-  if (sc.tab === 'gating') gtRender();
+  gtRedraw();
 }
 
 /* ---------------- 자동 매칭 ---------------- */
@@ -386,6 +447,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (!b) return;
     const k = b.dataset.gt;
     if (k === 'sub') { gt.sub = b.dataset.v; gtRender(); }
+    else if (k === 'mine') gtMineOpen(b);   // 칩 줄 오른쪽 「내 과팅 n ›」 — 누른 단추를 넘긴다(‹ 로 돌아오면 초점이 그리로)
     else if (k === 'profile-save') scRun(b, gtProfileSave, '저장하는 중…');
     else if (k === 'compose') gtCompose();
     else if (k === 'post-send') scRun(b, gtPostSend, '여는 중…');
@@ -400,7 +462,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     else if (k === 'peek') { const n = scPrice('profile.peek'); if (scArm(b, n ? `한 번 더 누르면 토큰 ${n}개를 써요` : '한 번 더 누르면 열어요')) scRun(b, () => gtSeatCall('gating_peek', { p_seat: Number(b.dataset.seat) }, ''), '여는 중…'); }
     else if (k === 'close') { if (scArm(b, '한 번 더 누르면 글을 닫아요')) scRun(b, () => scRpc('gating_post_close', { p_id: Number(b.dataset.id) }).then((res) => {
       if (!res.ok) { toast(scErrText(res)); return; }
-      closeSheet(); toast('글을 닫았어요 · 맡긴 값이 돌아왔어요'); scLoadWallet(); gt.posts = null; if (sc.tab === 'gating') gtRender();
+      closeSheet(); toast('글을 닫았어요 · 맡긴 값이 돌아왔어요'); scLoadWallet(); gt.posts = null; gtRedraw();
     })); }
     else if (k === 'req-send') scRun(b, () => scRpc('gating_request_create', { p_headcount: Number(scPicked('gt-rhc') || 3), p_want_school: scPicked('gt-rws') || 'any', p_when: scPicked('gt-rwhen') || 'any' }).then((res) => {
       if (!res.ok) { scFail(res); return; }

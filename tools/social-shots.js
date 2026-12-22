@@ -112,7 +112,11 @@ const VIEWS = {
   cm_ref_counts_v: () => [],
   team_posts_v: (q) => { const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'); return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id)); },
   team_post_counts_v: () => st.actIds.map((id, i) => ({ activity_id: id, posts: i === 0 ? 2 : 1 })),
-  team_cards_v: () => [], team_offers_v: () => [],
+  team_cards_v: () => [],
+  /* 받은 지원 하나 — 칩 줄 오른쪽 「내 모집 1」과 「내 모집」 화면(재설계 R2)이 빈 화면이 아니게 */
+  team_offers_v: () => [{ id: 81, kind: 'apply', post_id: 33, post_title: '교내 창업 동아리 팀원', activity_title: null, message: '디자인 툴은 피그마를 써요. 개발은 처음이에요.', status: 'waiting',
+    created_at: ago(70), expires_at: later(48), incoming: true, held_tokens: 0, held_free: false, other_nickname: '서진', other_school: '한국외국어대학교', other_dept: '경영학부', other_roles: ['디자인'],
+    other_skills: '피그마 · 일러스트', other_intro: null, other_wins: 1 }],
   rooms_v: () => ROOMS,
   room_members_v: () => [{ no: 1, nickname: '나래', school: '한국외국어대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
   room_messages_v: (q) => { const after = Number((q.match(/id=gt\.(\d+)/) || [])[1] || 0); return MSGS().filter((m) => m.id > after); },
@@ -262,6 +266,9 @@ function serve(dir) {
     st.actTitle = act[0] ? String(act[0].title).slice(0, 28) : '';
 
     await step(page, '04-board-hot', () => nav(page, 'community'));
+    /* 칩 줄 오른쪽 「게시판 ›」 시트(재설계 R2 — 내 글·저장한 글·게시판 만들기·신청 상태가 목록 위에서 여기로) */
+    await step(page, '22-boards-sheet', () => page.click('[data-cm="board-sheet"]'));
+    await closeSheets(page);
     await step(page, '05-board-free', () => page.click('#cm-boards .chip:has-text("자유게시판")'));
     /* 글은 시트가 아니라 새 화면이다(2026-12-22 재설계 R1 · #screen-cpost) — 06-post-sheet.jpg 는 그 전(시트) 모습으로 남긴다(조사 문서들이 가리킨다) */
     await step(page, '06-post', () => page.click('.sc-post[data-cm="open"]'));
@@ -271,6 +278,10 @@ function serve(dir) {
     await closeSheets(page);
 
     await step(page, '08-team-list', () => tab(page, '팀 모집'));
+    /* 「내 모집 ›」 → 「내 모집」 화면(#screen-cmine · 재설계 R2 — 옛 「받은·보낸 신청」 칩) */
+    await step(page, '23-team-mine', () => page.click('.sc-slot [data-tm="mine"]'));
+    await page.click('#screen-cmine .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
     await step(page, '09-team-apply', () => page.click('[data-tm="apply"]'));
     await closeSheets(page);
     await step(page, '10-team-compose', () => page.click('[data-tm="compose"]'));
@@ -282,12 +293,17 @@ function serve(dir) {
     await step(page, '13-gating-compose', () => page.click('[data-gt="compose"]'));
     await closeSheets(page);
 
-    await step(page, '14-rooms', () => tab(page, '대화'));
-    await step(page, '15-room', () => page.click('.sc-room-row'));
+    /* 대화·지갑은 탭이 아니다(재설계 R2 · D1·D4) — 머리줄 대화 단추 → 대화 목록 화면 · 토큰 알약 → 지갑 시트 → 「지갑 전체」 화면.
+       14-rooms.jpg · 16-wallet.jpg · 17-wallet-earn.jpg 는 그 전(탭) 모습으로 남긴다(조사 문서들이 가리킨다) */
+    await step(page, '14-rooms-screen', () => page.click('#sc-chat'));
+    await step(page, '15-room', () => page.click('#crooms-body .sc-room-row'));
     await closeSheets(page);
+    await page.click('#screen-crooms .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
 
-    await step(page, '16-wallet', () => tab(page, '지갑'));
-    await step(page, '17-wallet-earn', () => page.evaluate(() => { const s = typeof appScroller === 'function' ? appScroller() : document.getElementById('app'); s.scrollTop = s.scrollHeight; }));
+    await step(page, '16-wallet-sheet', () => page.click('#sc-purse'));
+    await step(page, '17-wallet-page', () => page.click('#detail-sheet [data-sc="wallet-all"]'));
+    await step(page, '17-wallet-page-end', () => page.evaluate(() => { const s = typeof appScroller === 'function' ? appScroller() : document.getElementById('app'); s.scrollTop = s.scrollHeight; }));
 
     /* ③ 공고 쪽에 붙는 자리 */
     if (act[0]) {

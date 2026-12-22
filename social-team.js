@@ -21,7 +21,7 @@ const TM_COUNT_TTL_MS = 60000;
 const TM_OFFER_LABEL = { waiting: '답을 기다리는 중', accepted: '팀 합류', declined: '거절됨', expired: '답이 없어 맡긴 값이 돌아왔어요', cancelled: '거둔 신청' };
 
 const tm = {
-  sub: 'posts',        // 'posts' · 'cards' · 'offers'
+  sub: 'posts',        // 'posts' · 'cards' — 받은·보낸 신청(내 것)은 칩이 아니라 칩 줄 오른쪽 「내 모집」 → #screen-cmine(2026-12-22 재설계 R2 · S2)
   posts: null,
   cards: null,
   offers: null,
@@ -63,7 +63,7 @@ function tmPostHtml(p) {
   const tags = `${p.status === 'open' && left ? `<span class="sc-tag need">${left}명 찾는 중</span>` : ''}${p.same_school ? '<span class="sc-tag">우리 학교만</span>' : ''}${(p.roles || []).map((r) => `<span class="sc-tag">${esc(r)}</span>`).join('')}`;
   const act = p.mine
     ? `${p.status === 'open' ? `<button type="button" class="btn-link" data-tm="close" data-id="${p.id}">마감</button>` : ''}
-       ${p.waiting ? `<button type="button" class="btn btn-primary" data-tm="sub" data-v="offers">지원 ${p.waiting}건 보기</button>` : ''}`
+       ${p.waiting ? `<button type="button" class="btn btn-primary" data-tm="mine">지원 ${Number(p.waiting)}건 보기</button>` : ''}`
     : p.room_id ? '' : p.my_offer === 'waiting' ? '<span class="sc-post-meta">답을 기다리는 중</span>'
     : p.status === 'open' ? `<button type="button" class="btn btn-primary" data-tm="apply" data-id="${p.id}">지원하기</button>` : '';
   return `
@@ -84,20 +84,50 @@ function tmPostHtml(p) {
     </div>`;
 }
 
+/* 답할 것 — 받은 지원·영입 제안 중 아직 답하지 않은 것(칩 줄 오른쪽 「내 모집 n」의 n · S2) */
+function tmToAnswer() { return (tm.offers || []).filter((o) => o && o.incoming && o.status === 'waiting').length; }
 function tmRender(pane) {
   const box = pane || $('#sc-pane');
   if (!box) return;
-  const incoming = (tm.offers || []).filter((o) => o.incoming && o.status === 'waiting').length;
+  if (tm.sub !== 'posts' && tm.sub !== 'cards') tm.sub = 'posts';
+  /* 칩 = 보기만(모집 글 · 팀 구해요) · 오른쪽 칸 「내 모집 n ›」 = 받은·보낸 신청(내 것) → #screen-cmine(S2 · 2026-12-22 재설계 R2 — 전에는 셋째 칩이었다) */
+  const chips = [['posts', '모집 글'], ['cards', '팀 구해요']].map(([k, l]) =>
+    `<button type="button" class="chip ${tm.sub === k ? 'active' : ''}" aria-pressed="${tm.sub === k}" data-tm="sub" data-v="${k}">${esc(l)}</button>`).join('');
   box.innerHTML = `
-    <div class="chip-group sc-sub">
-      ${[['posts', '모집 글'], ['cards', '팀 구해요'], ['offers', `받은·보낸 신청${incoming ? ' ' + incoming : ''}`]].map(([k, l]) =>
-        `<button type="button" class="chip ${tm.sub === k ? 'active' : ''}" aria-pressed="${tm.sub === k}" data-tm="sub" data-v="${k}">${esc(l)}</button>`).join('')}
-    </div>
+    ${scChipRow('tm-subs', chips, scSlotBtn('data-tm="mine" id="tm-mine-btn"', '내 모집', tmToAnswer()))}
     <div id="tm-body">${scSkel(3)}</div>`;
-  if (tm.offers === null) tmLoadOffers().then(() => { if (sc.tab === 'team' && tm.sub !== 'offers') tmRender(); });
+  if (tm.offers === null) tmLoadOffers().then(() => { if (sc.tab === 'team') tmSlotCount(); });
   if (tm.sub === 'posts') tmDrawPosts();
-  else if (tm.sub === 'cards') tmDrawCards();
-  else tmDrawOffers();
+  else tmDrawCards();
+}
+/* 「내 모집 n」의 숫자만 고친다(칩 줄을 다시 그리지 않는다 — 누르던 칩·초점이 그대로) */
+function tmSlotCount() {
+  const btn = document.getElementById('tm-mine-btn');
+  if (!btn) return;
+  const t = document.createElement('template');
+  t.innerHTML = scSlotBtn('', '내 모집', tmToAnswer()).trim();
+  if (t.content.firstElementChild) btn.innerHTML = t.content.firstElementChild.innerHTML;
+}
+/* 「내 모집」 화면(#screen-cmine · RC-05 의 틀) — 지금은 옛 「받은·보낸 신청」 칩의 내용 그대로(받은 지원 · 영입 제안에 답하기 · 보낸 신청 거두기).
+   ⚠️ 「내 팀 · 내 지원」 나누기 · 기한 · 할 일 차례는 팀 모집 단계(RC-04·05)에서 */
+function tmMineOpen(from) { scNav('cmine', { key: 'team-mine', draw: (o) => tmDrawMine(o), from }); }
+function tmMineLive() { return typeof currentScreen !== 'undefined' && currentScreen === 'cmine' && !!sc.page.cmine && sc.page.cmine.key === 'team-mine'; }
+async function tmDrawMine(o) {
+  const opts = o || {};
+  scPageHead('cmine', '내 모집', '');
+  const body = document.getElementById('cmine-body');
+  if (!body) return;
+  if (!opts.quiet) body.innerHTML = scSkel(3);
+  const offers = await tmLoadOffers();
+  if (!tmMineLive()) return;
+  body.innerHTML = tm.err.offers ? scLoadFail(tm.err.offers) : offers.length ? tmOffersHtml(offers) : '<div class="empty">받거나 보낸 신청이 없어요</div>';
+  if (opts.scroll != null) appScrollTo(opts.scroll);
+  tmSlotCount();   // 뒤에 깔린 팀 모집 탭의 숫자도
+}
+/* 신청에 답하거나 거둔 뒤 — 「내 모집」 화면에 있으면 그 화면을 보던 자리 그대로 다시 받고, 팀 모집 탭이면 탭을 다시 그린다 */
+function tmRedraw() {
+  if (tmMineLive()) sc.page.cmine.draw({ quiet: true, scroll: appScroller().scrollTop });
+  else if (sc.tab === 'team') tmRender();
 }
 async function tmDrawPosts() {
   const posts = await tmLoadPosts();
@@ -137,25 +167,22 @@ async function tmDrawCards() {
         <div class="sc-item-acts"><button type="button" class="btn btn-primary" data-tm="scout" data-card="${c.id}" data-name="${esc(c.nickname)}" data-price="${Number(c.price) || 0}">영입 제안</button></div>
       </div>`).join('') : `<div class="empty">아직 열어 둔 카드가 없어요${mine ? '' : '<button type="button" class="btn btn-outline btn-empty" data-tm="card-edit">내 카드 만들기</button>'}</div>`}`;
 }
-async function tmDrawOffers() {
-  const offers = await tmLoadOffers();
-  const el = document.getElementById('tm-body');
-  if (!el || sc.tab !== 'team' || tm.sub !== 'offers') return;
-  el.innerHTML = tm.err.offers ? scLoadFail(tm.err.offers) : offers.length ? offers.map((o) => `
+function tmOffersHtml(offers) {
+  return offers.map((o) => `
     <div class="sc-item">
       <p class="sc-post-ref">${esc(o.post_title)}${o.activity_title ? ' · ' + esc(o.activity_title) : ''}</p>
       <p class="sc-item-title">${o.incoming ? (o.kind === 'apply' ? `${esc(o.other_nickname)} 님이 지원했어요` : `${esc(o.other_nickname)} 팀장이 영입을 제안했어요`)
         : (o.kind === 'apply' ? '내가 지원한 팀' : `${esc(o.other_nickname)} 님에게 보낸 영입 제안`)}</p>
-      <p class="sc-post-meta">${esc(o.other_school || '')}${o.other_dept ? ' · ' + esc(o.other_dept) : ''}${o.other_wins ? ` · 합격 인증 ${o.other_wins}` : ''} · ${esc(scWhen(o.created_at))}</p>
+      <p class="sc-post-meta">${esc(o.other_school || '')}${o.other_dept ? ' · ' + esc(o.other_dept) : ''}${Number(o.other_wins) ? ` · 합격 인증 ${Number(o.other_wins)}` : ''} · ${esc(scWhen(o.created_at))}</p>
       ${o.incoming && o.kind === 'apply' ? tmRolesHtml(o.other_roles) + (o.other_skills ? `<p class="sc-body">${esc(o.other_skills)}</p>` : '') : ''}
       ${o.message ? `<p class="sc-body">${esc(o.message)}</p>` : ''}
       <div class="sc-item-acts">
         ${o.status !== 'waiting' ? `<span class="sc-post-meta">${esc(TM_OFFER_LABEL[o.status] || '')}</span>`
-          : o.incoming ? `<button type="button" class="btn btn-outline" data-tm="answer" data-id="${o.id}" data-ok="0">거절</button>
-                          <button type="button" class="btn btn-primary" data-tm="answer" data-id="${o.id}" data-ok="1">받기</button>`
-          : `<span class="sc-post-meta">답을 기다리는 중 · ${o.held_free ? '무료 1번 맡김' : Number(o.held_tokens) ? `토큰 ${Number(o.held_tokens)} 맡김` : '맡긴 것 없음'}</span><button type="button" class="btn-link" data-tm="cancel" data-id="${o.id}">거두기</button>`}
+          : o.incoming ? `<button type="button" class="btn btn-outline" data-tm="answer" data-id="${Number(o.id)}" data-ok="0">거절</button>
+                          <button type="button" class="btn btn-primary" data-tm="answer" data-id="${Number(o.id)}" data-ok="1">받기</button>`
+          : `<span class="sc-post-meta">답을 기다리는 중 · ${o.held_free ? '무료 1번 맡김' : Number(o.held_tokens) ? `토큰 ${Number(o.held_tokens)} 맡김` : '맡긴 것 없음'}</span><button type="button" class="btn-link" data-tm="cancel" data-id="${Number(o.id)}">거두기</button>`}
       </div>
-    </div>`).join('') : '<div class="empty">받거나 보낸 신청이 없어요</div>';
+    </div>`).join('');
 }
 
 /* ---------------- 쓰기 ---------------- */
@@ -240,15 +267,16 @@ async function tmScoutSend(cardId) {
   toast('제안을 보냈어요' + await scSpentNote(was, '맡겼어요'));
   tm.offers = null;
 }
+/* 받기·거절 — 「내 모집」 화면에서도 팀 모집 탭에서도 같은 길(tmRedraw 가 지금 보이는 쪽을 다시 받는다) */
 async function tmAnswer(id, ok) {
   const res = await scRpc('team_offer_answer', { p_offer: Number(id), p_accept: !!ok });
-  if (!res.ok) { scFail(res); tm.offers = null; if (sc.tab === 'team') tmRender(); return; }
+  if (!res.ok) { scFail(res); tm.offers = null; tmRedraw(); return; }
   tmReset();
-  sc.rooms = null;
   scLoadWallet();
-  if (res.json === -1) { toast('기한이 지난 신청이에요'); if (sc.tab === 'team') tmRender(); }
-  else if (ok && res.json) { toast('팀 방이 열렸어요'); scOpenRoom(res.json); }
-  else { toast(ok ? '받았어요' : '거절했어요'); if (sc.tab === 'team') tmRender(); }
+  if (res.json === -1) { toast('기한이 지난 신청이에요'); tmRedraw(); }
+  /* 팀 방이 열렸다 — 방 목록을 새로 받는다(새 방의 이름 · 머리줄 숫자) · 방은 지금 화면 위로 뜬다 */
+  else if (ok && res.json) { toast('팀 방이 열렸어요'); sc.rooms = null; if (tmMineLive()) tmRedraw(); scOpenRoom(res.json); }
+  else { toast(ok ? '받았어요' : '거절했어요'); tmRedraw(); }
 }
 async function tmCardEdit() {
   if (!scVerified()) { scVerifyOpen(); return; }
@@ -329,6 +357,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (!b) return;
     const k = b.dataset.tm;
     if (k === 'sub') { tm.sub = b.dataset.v; tmRender(); }
+    else if (k === 'mine') tmMineOpen(b);   // 칩 줄 오른쪽 「내 모집 n ›」 · 내 글의 「지원 n건 보기」 — 누른 단추를 넘긴다(‹ 로 돌아오면 초점이 그리로)
     else if (k === 'compose') tmCompose();
     else if (k === 'post-send') scRun(b, () => tmPostSend(b), '올리는 중…');
     else if (k === 'apply') tmApplyOpen(b.dataset.id);
@@ -337,7 +366,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     else if (k === 'scout-send') scRun(b, () => tmScoutSend(b.dataset.card), '보내는 중…');
     else if (k === 'answer') scRun(b, () => tmAnswer(b.dataset.id, b.dataset.ok === '1'));
     /* 거두기·마감은 되돌릴 수 없다 — 두 번 눌러야 한다(F11) */
-    else if (k === 'cancel') { if (scArm(b, '한 번 더 누르면 거둬요')) scRun(b, () => scRpc('team_offer_cancel', { p_offer: Number(b.dataset.id) }).then((res) => { if (!res.ok) toast(scErrText(res)); else { toast('신청을 거뒀어요 · 맡긴 것이 돌아왔어요'); scLoadWallet(); } tm.offers = null; tmRender(); })); }
+    else if (k === 'cancel') { if (scArm(b, '한 번 더 누르면 거둬요')) scRun(b, () => scRpc('team_offer_cancel', { p_offer: Number(b.dataset.id) }).then((res) => { if (!res.ok) toast(scErrText(res)); else { toast('신청을 거뒀어요 · 맡긴 것이 돌아왔어요'); scLoadWallet(); } tm.offers = null; tmRedraw(); })); }
     else if (k === 'close') { if (scArm(b, '한 번 더 누르면 마감해요')) scRun(b, () => scRpc('team_post_close', { p_id: Number(b.dataset.id) }).then((res) => { if (!res.ok) toast(scErrText(res)); else toast('글을 마감했어요'); tmReset(); tmRender(); })); }
     else if (k === 'card-edit') scRun(b, tmCardEdit);
     else if (k === 'card-save') scRun(b, tmCardSave, '저장하는 중…');

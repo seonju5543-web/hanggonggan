@@ -6,19 +6,23 @@
 
    보는 것
      [1] 꺼져 있으면(저장소 그대로) 탭 다섯 칸 그대로 · 커뮤니티 요청 0건
-     [2] 켜져 있어도 화면을 열기 전에는 요청 0건 · 로그인 전에는 문턱만
+     [2] 켜져 있어도 화면을 열기 전에는 요청 0건 · 로그인 전에는 문턱만(머리줄 토큰 알약·대화 단추도 숨는다)
      [3] 학교 확인(메일) → 닉네임 — 보내는 칸이 정해진 것뿐 · 저장하지 않는 것·가릴 것을 말한다
+         · (재설계 R2) 위 탭은 셋 · 탭 아래 상태 줄은 '지금 할 일' 하나(과팅 탭은 문턱 카드가 대신) · 닉네임·학교 줄은 머리에서 지갑 시트 맨 밑으로(D5) ·
+           머리줄 대화 단추(학교 확인 뒤 · 안 읽은 말 숫자 · 44px) · 탭은 화살표·Home·End
      [4] 게시판 — 글쓰기가 닉네임·학교를 보내지 않는다 · 남이 쓴 글자의 태그가 요소가 되지 않는다
          · 글은 시트가 아니라 새 화면(#screen-cpost · 재설계 R1) — 아래 탭·마스코트 숨김 · 제목에 초점 · 아래 고정 댓글 줄은 화면 바닥 ·
            ‹ 와 오른쪽으로 쓸기(TouchEvent)는 온 곳으로 · 돌아와 목록 요청 0 · 보던 자리 ±4px · 볼 수 없는 글/못 받은 글 · 안쪽 화면 아홉
          · (R1 검토) 게시판 표를 못 받으면 빈 칩 줄·「게시판을 골라 주세요」가 아니라 까닭 + 다시 불러오기 · ‹·쓸기·키보드로 돌아오면 초점은 연 줄 ·
            받는 동안에도 아래 댓글 줄(꺼진 채)
      [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄 · 공고 시트에서 연 글 → 돌아오면 그 시트(보던 자리 · 초점은 그 「이야기」 줄 · 곧바로 돌아와도 시트가 보인다)
-     [6] 과팅 — 문턱(성인 확인) · 글 · 자리
+         · (재설계 R2) 고른 탭·칩은 이 기기에 기억(막힌 기기에서도 넘어지지 않는다) · 칩 줄 오른쪽 「내 모집 n ›」 → #screen-cmine
+     [6] 과팅 — 문턱(성인 확인) · 글 · 자리 · (R2) 「내 과팅 ›」 → #screen-cmine(내 글·신청 + 내 프로필)
      [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다 · 과팅 방의 안전 세 줄 · 신고 시트(까닭을 미리 고르지 않는다)
-     [8] 지갑 — 티켓 · 사진은 다시 그려 내 폴더로만
-     [9] 「신청 준비」 앞의 문 — 토큰을 쓴 뒤에 이어진다
-     [9-1] 결제·본인확인 창에서 돌아오면 하던 탭으로(#community/<탭>) — 휴대폰에서 본인확인 창을 거쳐 되돌아와도(가짜 포트원)
+         · (R2) 대화 목록은 탭이 아니라 머리줄 대화 단추 → #screen-crooms(‹ 로 돌아오면 초점은 그 단추) · 못 받음 · 빈 꼴(갈 곳 둘)
+     [8] 지갑 — (R2) 탭이 아니라 머리줄 알약 → 그 자리 지갑 시트(W11 — 닫아도 탭·목록 그대로) → 「지갑 전체」 #screen-cwallet · 티켓 · 사진은 다시 그려 내 폴더로만
+     [9] 「신청 준비」 앞의 문 — 토큰을 쓴 뒤에 이어진다 · (R2) 모자라면 공고 화면을 떠나지 않고 지갑 시트로(「돌아가기」)
+     [9-1] 결제·본인확인 창에서 돌아오면 하던 곳으로(#community/<탭> · 지갑은 지갑 시트) — 휴대폰에서 본인확인 창을 거쳐 되돌아와도(가짜 포트원)
      [10] 🔴 어떤 요청에도 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다
      [11] 키보드가 오르면 글 화면의 댓글 줄이 키보드 바로 위에(keyboard-fit.js · 가짜 visualViewport 로 셈만) · 홈 막대 여백을 뺀다(CDP 안전 영역 흉내) ·
           🔴 게시판 표를 못 받아도 공고 시트에서 연 글의 댓글이 닉네임으로 나가지 않는다(R1 검토 · 다음에 열면 다시 받는다)
@@ -91,9 +95,12 @@ const VIEWS = {
   ],
   team_post_counts_v: () => [{ activity_id: 'act-1', posts: 2 }],
   team_cards_v: () => [],
-  team_offers_v: () => [],
-  rooms_v: () => [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: 1, closed_at: null },
-    { id: 42, kind: 'gating', ref_id: 61, title: '3:3 학팅', people: 6, last_body: null, last_at: null, last_mine: false, unread: 0, closed_at: null }],   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다
+  /* 받은 지원 하나(답할 것 — 칩 줄 오른쪽 「내 모집 1」 · 재설계 R2) */
+  team_offers_v: () => [{ id: 81, kind: 'apply', post_id: 32, post_title: '기획자 구해요', activity_title: null, message: '디자인 가능해요', status: 'waiting', created_at: now, expires_at: now,
+    incoming: true, held_tokens: 0, held_free: false, other_nickname: '하람', other_school: '한국대학교', other_dept: null, other_roles: ['디자인'], other_skills: null, other_intro: null, other_wins: 0 }],
+  /* 읽으면(room_read) 진짜 서버처럼 안 읽은 수가 0 이 된다 · st.noRooms 면 방이 하나도 없다(대화 목록의 빈 꼴) */
+  rooms_v: () => (st.noRooms ? [] : [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: st.read41 ? 0 : 1, closed_at: null },
+    { id: 42, kind: 'gating', ref_id: 61, title: '3:3 학팅', people: 6, last_body: null, last_at: null, last_mine: false, unread: 0, closed_at: null }]),   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다
   room_members_v: () => [{ no: 1, nickname: '나래', school: '한국대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
   /* 진짜 서버처럼 '이 번호보다 뒤의 말'만 준다 — 내가 보낸 말도 다음 확인 때 진짜 번호로 돌아온다(보낸 말이 두 번 보이던 결함을 잡는 자리) */
   room_messages_v: (q) => {
@@ -102,10 +109,11 @@ const VIEWS = {
     if (st.sent) all.push({ id: 52, sender_no: 2, body: st.sent, created_at: now, mine: true });
     return all.filter((m) => m.id > after);
   },
-  gating_posts_v: () => [
+  /* 「내 과팅」(재설계 R2)은 or=(mine.is.true,my_status.not.is.null) 로 묻는다 — 진짜 창처럼 내 글·내 자리만 준다 */
+  gating_posts_v: (q) => [
     { id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'open',
       created_at: now, expires_at: now, mine: false, host_joined: 2, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 },
-  ],
+  ].filter((p) => !/(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(q) || p.mine || p.my_status != null),
   gating_seats_v: () => [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 }],
   gating_requests_v: () => [],
   my_blocks_v: () => [],
@@ -125,6 +133,7 @@ const RPC = {
   gating_profile_save: (b) => { st.gating = { gender: b.p_gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none' }; return null; },
   post_vote: (b) => { st.votes[b.p_id] = !st.votes[b.p_id]; const p = b.p_id === 11 ? POST11 : fillerPost(b.p_id); return p.like_count + (st.votes[b.p_id] ? 1 : 0); },
   post_create: () => 12, team_apply: () => 81, claim_submit: () => 91, room_send: (b) => { st.sent = b.p_body; return 52; }, token_unlock: () => { st.unlocked = true; return true; },
+  room_read: (b) => { if (Number(b.p_room) === 41) st.read41 = true; return null; },
   gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
 };
 function startFake() {
@@ -270,6 +279,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await page.click('.nav-item[data-nav="community"]');
       await page.waitForTimeout(400);
       ok(/로그인하면 커뮤니티를 볼 수 있어요/.test(await page.innerText('#community-body')), '로그인 전에는 로그인 문턱만 보인다');
+      eq(await page.evaluate(() => [document.getElementById('sc-purse').hidden, document.getElementById('sc-chat').hidden]), [true, true], '… 머리줄의 토큰 알약·대화 단추도 둘 다 숨는다(S1)');
       eq(social().length, 0, '… 로그인 전에는 여전히 0건');
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       ok(over <= 0, '탭 여섯 칸이 390px 화면을 넘치지 않는다', over);
@@ -287,6 +297,17 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.waitForTimeout(700);
     ok(rpcs('member_me').length === 1 && rpcs('wallet_me').length >= 1, '화면을 열면 내 확인 상태와 지갑을 한 번 묻는다', [rpcs('member_me').length, rpcs('wallet_me').length]);
     ok(/글쓰기·팀 지원은 학교 확인 뒤에 돼요/.test(await page.innerText('#community-body')), '확인 전에는 안내 줄과 「학교 확인」 단추가 보인다');
+    eq(await page.evaluate(() => [document.querySelectorAll('#community-body .sc-note').length, document.querySelectorAll('#community-body [data-sc="verify"]').length, !document.getElementById('sc-purse').hidden, document.getElementById('sc-chat').hidden]),
+      [1, 1, true, true], '🔴 학교 확인 전 — 탭 아래 상태 줄은 「지금 할 일」 하나뿐 · 토큰 알약은 보이고 대화 단추는 숨는다(방이 생길 수 없다 · S1)');
+    {
+      /* 과팅 탭에서는 상태 줄 대신 문턱 카드가 그 일을 한다 — 「학교 확인」 단추가 둘 겹치지 않는다(S1 · GT-06) */
+      await page.click('.sc-tabs .sc-tab:has-text("과팅")');
+      await page.waitForTimeout(400);
+      eq(await page.evaluate(() => [document.querySelectorAll('#community-body .sc-note').length, ((document.querySelector('#sc-pane .sc-card-title') || {}).textContent || '').trim(), document.querySelectorAll('#community-body [data-sc="verify"]').length]),
+        [0, '학교를 확인해야 볼 수 있어요', 1], '🔴 과팅 탭 — 위 상태 줄은 그리지 않고 문턱 카드 하나가 「학교 확인」을 말한다(단추가 겹치지 않는다)');
+      await page.click('.sc-tabs .sc-tab:has-text("게시판")');
+      await page.waitForTimeout(400);
+    }
     await page.click('[data-sc="verify"]');
     await page.waitForTimeout(300);
     await shot(page, 'verify');
@@ -315,20 +336,76 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.click('[data-sc="profile-save"]');
     await page.waitForTimeout(600);
     eq(lastRpc('member_set_profile') && lastRpc('member_set_profile').body, { p_nickname: '가람', p_dept: '영어통번역학과' }, '닉네임 저장 — 보내는 칸은 닉네임·학과 둘뿐');
-    ok(/가람 · 한국외국어대학교/.test(await page.innerText('#community-body')), '화면에 내 닉네임·학교가 보인다');
+    ok(!/가람 · 한국외국어대학교/.test(await page.innerText('#community-body')) && !(await page.$('#community-body .sc-me')) && !(await page.$('#sc-todo .sc-note')),
+      '🔴 머리 아래 닉네임·학교 줄이 없다(S1 · D5 — 지갑 시트 맨 밑 작은 줄로) · 확인을 마치면 상태 줄도 사라진다');
+    await page.click('#sc-purse');
+    await page.waitForTimeout(400);
+    {
+      const t = await sheetText(page);
+      ok(/가람 · 한국외국어대학교/.test(t) && await page.isVisible('#detail-sheet .sc-who [data-sc="edit-me"]') && await page.isVisible('#detail-sheet .sc-who [data-sc="blocks-open"]'),
+        '… 내 닉네임·학교와 「수정」·「차단한 사람」은 지갑 시트 맨 밑 작은 줄에 있다(D5 임시 자리 — MY 「커뮤니티」 줄이 정해지기 전)', t);
+      await page.click('#detail-sheet .sc-who [data-sc="edit-me"]');
+      await page.waitForTimeout(300);
+      const inEdit = await page.evaluate(() => [!!document.getElementById('sc-nick'), document.getElementById('sc-nick') && document.getElementById('sc-nick').value, !!document.querySelector('#detail-sheet [data-sc="back"]')]);
+      await page.click('#detail-sheet [data-sc="back"]').catch(() => {});
+      await page.waitForTimeout(400);
+      eq([inEdit, await page.evaluate(() => !!document.querySelector('#detail-sheet.show [data-sc-wallet]'))], [[true, '가람', true], true],
+        '… 「수정」은 지갑 시트를 닉네임 시트로 갈아 끼우고(시트 위 시트 없음) 「돌아가기」가 지갑 시트로');
+    }
+    await page.evaluate(() => closeSheet());
+    await page.waitForTimeout(400);
 
-    eq(await page.$$eval('.sc-tabs [role="tab"]', (t) => t.map((x) => x.textContent.trim() + (x.getAttribute('aria-selected') === 'true' ? '*' : ''))), ['게시판*', '팀 모집', '과팅', '대화', '지갑'],
-      '위 탭 — 글자 탭 다섯(알약이 아니다) · 고른 칸 하나에만 표시');
+    eq(await page.$$eval('.sc-tabs [role="tab"]', (t) => t.map((x) => x.textContent.trim() + (x.getAttribute('aria-selected') === 'true' ? '*' : ''))), ['게시판*', '팀 모집', '과팅'],
+      '🔴 위 탭 — 글자 탭 셋(게시판 · 팀 모집 · 과팅 — 대화·지갑은 탭이 아니다 · D1·D4) · 고른 칸 하나에만 표시');
     ok(await page.evaluate(() => !document.querySelector('.sc-tabs .chip') && getComputedStyle(document.querySelector('.sc-tab.active')).borderBottomColor !== getComputedStyle(document.querySelector('.sc-tab:not(.active)')).borderBottomColor),
       '… 고른 탭에만 밑줄이 그어진다(아래 칩 줄과 모양이 다르다 — 두 줄의 위계)');
+    eq(await page.evaluate(() => { const b = document.getElementById('sc-chat'), n = document.getElementById('sc-chat-n'), r = b.getBoundingClientRect(), p = document.getElementById('sc-purse').getBoundingClientRect();
+      return [!b.hidden, b.getAttribute('aria-label'), !n.hidden && n.textContent, n.getAttribute('aria-hidden'), Math.round(r.width) >= 44 && Math.round(r.height) >= 44, r.right <= innerWidth && r.left > p.right - 1]; }),
+      [true, '대화, 안 읽은 말 1', '1', 'true', true, true], '🔴 머리줄 대화 단추 — 학교 확인 뒤에 보이고 · 안 읽은 말 수가 숫자로(낭독기에는 단추 이름 「대화, 안 읽은 말 1」 · 숫자는 건너뛴다) · 누르는 자리 44px · 알약 오른쪽 · 화면 안');
+    eq(await page.evaluate(() => ['1', '9', '120'].map((u) => { sc.rooms = [{ id: 1, unread: Number(u), closed_at: null }, { id: 2, unread: 5, closed_at: '2026-12-01' }]; scDrawChat(); return [document.getElementById('sc-chat-n').textContent, document.getElementById('sc-chat').getAttribute('aria-label')]; })),
+      [['1', '대화, 안 읽은 말 1'], ['9', '대화, 안 읽은 말 9'], ['99+', '대화, 안 읽은 말 120']], '… 숫자는 99 까지 · 넘으면 99+(낭독기는 진짜 수) · 닫힌 방(지난 대화)은 세지 않는다');
+    await page.evaluate(() => { sc.rooms = null; return scLoadRooms(); });
+    {
+      /* 탭은 키보드로 — 고른 탭만 Tab 차례(tabindex 0) · 화살표·Home·End 로 옮기면 바로 골라진다(WAI-ARIA 탭 · WIG A3 · R2) */
+      await page.focus('.sc-tabs .sc-tab[aria-selected="true"]');
+      const at = () => page.evaluate(() => [sc.tab, document.activeElement && document.activeElement.dataset.v, [...document.querySelectorAll('.sc-tabs .sc-tab')].map((t) => t.tabIndex)]);
+      await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300); const a = await at();
+      await page.keyboard.press('End'); await page.waitForTimeout(300); const b = await at();
+      await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300); const c = await at();
+      await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(300); const d = await at();
+      await page.keyboard.press('Home'); await page.waitForTimeout(300); const e = await at();
+      eq([a, b, c, d, e], [['team', 'team', [-1, 0, -1]], ['gating', 'gating', [-1, -1, 0]], ['board', 'board', [0, -1, -1]], ['gating', 'gating', [-1, -1, 0]], ['board', 'board', [0, -1, -1]]],
+        '🔴 위 탭은 화살표·Home·End 로 옮기고 옮긴 탭이 바로 골라진다 · 고른 탭만 Tab 차례(나머지 tabindex -1)');
+      await page.waitForTimeout(300);
+    }
 
     console.log('\n[4] 게시판');
     await page.waitForTimeout(500);
     ok(await page.isVisible('#cm-boards'), '게시판 칩이 보인다');
-    ok(/동아리 홍보.*승인을 기다리고/.test((await page.innerText('#community-body')).replace(/\n/g, ' ')), '내가 신청한 게시판은 「승인을 기다리고 있어요」로 보인다(게시판 칩에는 없다)');
-    eq(await page.$$eval('#cm-boards .chip', (c) => c.map((x) => x.textContent.trim() + (x.getAttribute('aria-pressed') === 'true' ? '*' : ''))), ['인기*', '내 글', '저장한 글', '자유게시판', '질문게시판', '공고 이야기'],
-      '게시판 칩 — 열린 게시판만 · 「내 글」·「저장한 글」은 게시판 이름들 앞에(끝까지 밀지 않아도 보인다) · 고른 칩은 낭독기에도 읽힌다');
-    ok(await page.isVisible('.sc-bar [data-cm="compose"]') && await page.isVisible('.sc-bar [data-cm="board-new"]'), '🔴 처음 뜨는 「인기」에서도 글쓰기가 보인다 · 「게시판 만들기」는 칩 줄이 아니라 그 옆 한 줄에');
+    eq(await page.$$eval('#cm-boards .chip', (c) => c.map((x) => x.textContent.trim() + (x.getAttribute('aria-pressed') === 'true' ? '*' : ''))), ['인기*', '자유게시판', '질문게시판', '공고 이야기'],
+      '🔴 게시판 칩 — 보기만(「인기」 + 열린 게시판) · 「내 글」·「저장한 글」(내 것)은 칩이 아니라 오른쪽 칸 「게시판 ›」 시트에(S2) · 고른 칩은 낭독기에도 읽힌다');
+    eq(await page.evaluate(() => { const s = document.querySelector('.sc-chiprow .sc-slot [data-cm="board-sheet"]'), r = s && s.getBoundingClientRect();
+      return [!!s && s.textContent.replace(/\s+/g, ' ').trim(), !!r && r.left >= 0 && r.right <= innerWidth, !!s && !s.closest('.sc-scroll'), document.querySelectorAll('#community-body .sc-note').length]; }),
+      ['게시판›', true, true, 0], '🔴 칩 줄 오른쪽 칸 「게시판 ›」 — 칩을 밀지 않아도 390px 화면 안에 보이고(칩 줄 밖) · 목록 위 정보 띠(게시판 신청 기다림)는 없다(상태 줄은 할 일 하나만 · S1)');
+    ok(await page.isVisible('.sc-bar [data-cm="compose"]') && !(await page.$('#community-body [data-cm="board-new"]')), '🔴 처음 뜨는 「인기」에서도 글쓰기가 보인다 · 「게시판 만들기」는 목록 위가 아니라 「게시판 ›」 시트에');
+    {
+      /* 「게시판 ›」 시트(BD-02 의 틀) — 내 활동(내 글 · 저장한 글) · 게시판 · 내 신청 상태 · 게시판 만들기 · 「내 글」을 고르면 칩 줄 맨 앞에 「내 글 ✕」 */
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      const t = (await sheetText(page)).replace(/\n/g, ' ');
+      ok(/내 글/.test(t) && /저장한 글/.test(t) && /자유게시판/.test(t) && /우리 학교 학생끼리/.test(t) && /동아리 홍보.*승인을 기다리고/.test(t) && await page.isVisible('#detail-sheet [data-cm="board-new"]'),
+        '「게시판 ›」 시트 — 내 글 · 저장한 글 · 게시판(이름과 설명) · 내가 신청한 게시판은 「승인을 기다리고 있어요」(칩에는 없다) · 게시판 만들기', t);
+      const mineAsked = () => received.filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)mine=is\.true/.test(r.query)).length;
+      const m0 = mineAsked();
+      await page.click('#detail-sheet [data-cm="board-pick"][data-v="mine"]');
+      await page.waitForTimeout(600);
+      const picked = await page.evaluate(() => { const c = document.querySelector('#cm-boards .chip.active'); return [!!c && c.textContent.replace(/\s+/g, ' ').trim(), !!c && c.dataset.cm, document.getElementById('detail-sheet').classList.contains('show'), !!c && document.activeElement === c]; });
+      const asked = mineAsked() - m0;
+      await page.click('#cm-boards [data-cm="board-off"]');
+      await page.waitForTimeout(600);
+      eq([picked, asked, await page.evaluate(() => [cm.pick, ((document.querySelector('#cm-boards .chip.active') || {}).textContent || '').trim(), !!document.querySelector('#cm-boards [data-cm="board-off"]')])],
+        [['내 글 ✕', 'board-off', false, true], 1, ['hot', '인기', false]], '🔴 시트에서 「내 글」을 고르면 시트가 닫히고 칩 줄 맨 앞에 「내 글 ✕」(내 글을 받는다 · 초점도 그 칩) · 누르면 끄고 「인기」로');
+    }
     /* 못 받아 온 것을 「글이 없어요」라고 하지 않는다 — 까닭과 「다시 불러오기」 */
     st.failView = 'cm_posts_v';
     await page.click('#cm-boards .chip:has-text("자유게시판")');
@@ -599,6 +676,56 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     console.log('\n[5] 팀 모집');
     await tab(page, '팀 모집');
     ok(/디자이너 구해요/.test(await page.innerText('#tm-body')) && await page.evaluate(() => document.querySelectorAll('#tm-body img').length === 0), '모집 글이 보인다 · 태그는 글자로');
+    {
+      /* 고른 탭·칩은 이 기기에 기억한다(S2 · BD-14 — 계정마다 · 'ref' 는 적지 않음). 새로 연 앱에서 커뮤니티를 열면 그 탭 · 게시판으로 가면 그 칩.
+         🔴 막힌 기기(사생활 보호 창 · 저장 공간 꽉 참)에서 localStorage 가 던져도 탭은 바뀌고 화면 오류가 없다(try/catch) */
+      const keys = await page.evaluate((u) => [localStorage.getItem('sc-tab:' + u), localStorage.getItem('cm-pick:' + u)], UID);
+      const p2 = await ctx.newPage();
+      p2.on('pageerror', (e) => errors.push('PAGEERROR(기억): ' + e.message));
+      await p2.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(p2);
+      await p2.click('.nav-item[data-nav="community"]');
+      await p2.waitForTimeout(1000);
+      const tab2 = await p2.evaluate(() => ((document.querySelector('.sc-tabs [aria-selected="true"]') || {}).textContent || '').trim());
+      await p2.click('.sc-tabs .sc-tab:has-text("게시판")');
+      await p2.waitForTimeout(800);
+      const chip2 = await p2.evaluate(() => ((document.querySelector('#cm-boards .chip.active') || {}).textContent || '').trim());
+      const blocked = await p2.evaluate(() => {
+        const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = () => { throw new Error('QuotaExceededError'); };
+        try { document.querySelector('.sc-tabs .sc-tab[data-v="gating"]').click(); } finally { Storage.prototype.setItem = set; }
+        return [sc.tab, (document.querySelector('.sc-tabs [aria-selected="true"]') || {}).dataset.v || null];
+      });
+      await p2.close();
+      eq([keys, tab2, chip2, blocked], [['team', '1'], '팀 모집', '자유게시판', ['gating', 'gating']],
+        '🔴 고른 탭·게시판 칩은 이 기기에 기억한다(계정마다) — 새로 연 앱에서도 그 탭 · 그 칩 · 저장이 막힌 기기에서도 탭은 바뀐다(기억만 못 한다)');
+    }
+    {
+      /* 칩 = 보기만(모집 글 · 팀 구해요) · 받은·보낸 신청(내 것)은 칩 줄 오른쪽 「내 모집 n ›」 → 「내 모집」 화면(#screen-cmine · S2 · RC-05 의 틀) */
+      eq(await page.evaluate(() => { const s = document.querySelector('.sc-slot [data-tm="mine"]'), r = s && s.getBoundingClientRect();
+        return [[...document.querySelectorAll('#tm-subs .chip')].map((c) => c.textContent.trim()), !!s && s.textContent.replace(/\s+/g, ' ').trim(), !!r && r.right <= innerWidth]; }),
+        [['모집 글', '팀 구해요'], '내 모집 답할 것 1›', true], '🔴 팀 모집 칩은 보기 둘뿐 · 오른쪽 칸 「내 모집 1 ›」(답할 것 = 받은 지원 1 · 낭독기 「내 모집 답할 것 1」) · 화면 안');
+      await page.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); document.querySelector('.sc-slot [data-tm="mine"]').click(); });
+      await page.waitForTimeout(700);
+      const mine = await page.evaluate(() => [currentScreen, document.getElementById('cmine-h').textContent, document.activeElement && document.activeElement.id,
+        /하람 님이 지원했어요/.test(document.getElementById('cmine-body').innerText), document.querySelectorAll('#cmine-body [data-tm="answer"]').length, document.getElementById('bottom-nav').hidden]);
+      await page.click('#screen-cmine .sub-back');
+      await page.waitForTimeout(500);
+      eq([mine, await page.evaluate(() => [currentScreen, sc.tab, !!document.activeElement && document.activeElement.matches('.sc-slot [data-tm="mine"]')])],
+        [['cmine', '내 모집', 'cmine-h', true, 2, false], ['community', 'team', true]], '🔴 「내 모집 ›」 → 「내 모집」 화면(받은 지원 · 거절/받기 · 아래 탭은 보인다) · ‹ 로 돌아오면 팀 모집 탭 그대로 · 초점은 그 단추로(누른 단추를 넘긴다)');
+      /* 못 받았으면 「없어요」가 아니라 까닭 + 다시 불러오기(그 화면만 다시 받는다) */
+      st.failView = 'team_offers_v';
+      await page.click('.sc-slot [data-tm="mine"]');
+      await page.waitForTimeout(700);
+      const f = await page.innerText('#cmine-body');
+      if (await page.$('#cmine-body [data-sc="retry"]')) await page.click('#cmine-body [data-sc="retry"]');
+      await page.waitForTimeout(700);
+      const g = await page.innerText('#cmine-body');
+      await page.click('#screen-cmine .sub-back');
+      await page.waitForTimeout(500);
+      eq([/문제가 생겼어요/.test(f) && /다시 불러오기/.test(f) && !/받거나 보낸 신청이 없어요/.test(f), /하람 님이 지원했어요/.test(g)], [true, true],
+        '… 「내 모집」을 못 받으면 「없어요」가 아니라 까닭 + 다시 불러오기 · 누르면 그 화면만 다시 받는다');
+    }
     ok(/표본 공모전/.test(await page.innerText('#tm-body')), '붙은 공고 이름이 함께 보인다');
     /* 「n명 찾는 중」은 열린 글에만 — 일찍 마감한 글에 「2명 찾는 중」과 「마감」이 같이 뜨던 어긋남(2026-12-06 말 다듬기 리뷰) */
     eq(await page.evaluate(() => {
@@ -714,6 +841,21 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.waitForTimeout(700);
     eq(lastRpc('gating_profile_save') && lastRpc('gating_profile_save').body, { p_gender: '남', p_class_year: 22, p_intro: '영화 좋아해요', p_tags: ['영화', '러닝'], p_photo_path: null }, '과팅 프로필 — 보내는 칸은 성별·학번·소개·관심사·사진 주소');
     ok(/학팅 3:3/.test(await page.innerText('#gt-body')), '글 목록에 n:n 이 보인다');
+    {
+      /* 칩 = 보기(과팅·학팅 글 · 자동 매칭) · 내 프로필·내 글(내 것)은 칩 줄 오른쪽 「내 과팅 ›」 → 「내 과팅」 화면(S2 · GT-04 의 틀 — 전에는 셋째 칩 「내 프로필」) */
+      const g0 = await page.evaluate(() => [[...document.querySelectorAll('#gt-subs .chip')].map((c) => c.textContent.trim()), ((document.querySelector('.sc-slot [data-gt="mine"]') || {}).textContent || '').replace(/\s+/g, ' ').trim()]);
+      const mineQ = () => received.filter((r) => r.path === '/rest/v1/gating_posts_v' && /(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(r.query)).length;
+      const q0 = mineQ();
+      await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); document.querySelector('.sc-slot [data-gt="mine"]').click(); });
+      await page.waitForTimeout(800);
+      const m = await page.evaluate(() => [currentScreen, document.getElementById('cmine-h').textContent, /아직 연 글이나 신청한 글이 없어요/.test(document.getElementById('cmine-body').innerText),
+        (document.querySelector('#cmine-body #gt-year') || {}).value || null, !!document.querySelector('#cmine-body [data-gt="profile-save"]')]);
+      await page.click('#screen-cmine .sub-back');
+      await page.waitForTimeout(500);
+      eq([g0, m, mineQ() - q0 >= 1, await page.evaluate(() => [currentScreen, sc.tab, !!document.activeElement && document.activeElement.matches('.sc-slot [data-gt="mine"]')])],
+        [[['과팅·학팅 글', '자동 매칭'], '내 과팅›'], ['cmine', '내 과팅', true, '22', true], true, ['community', 'gating', true]],
+        '🔴 과팅 칩은 보기 둘 · 「내 과팅 ›」 → 「내 과팅」 화면(내 글·신청은 내 것만 받는다 · 없으면 그렇다고 · 아래에 내 프로필) · ‹ 로 돌아오면 과팅 탭 · 초점은 그 단추로');
+    }
     eq(await page.$$eval('#gt-body .sc-post .sc-pips', (els) => els.map((e) => [e.getAttribute('aria-label'), e.querySelectorAll('i.on').length, e.querySelectorAll('i').length])),
       [['주선 팀 2/3', 2, 3], ['상대 팀 0/3', 0, 3]], '🔴 자리 현황이 점으로 보인다(찬 자리만 진하게) · 낭독기에는 「주선 팀 2/3」로 읽힌다');
     await page.click('.sc-post[data-gt="open"]');
@@ -757,13 +899,29 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.waitForTimeout(400);
 
     console.log('\n[7] 대화방');
-    await tab(page, '대화');
-    ok(/디자이너 구해요/.test(await page.innerText('#sc-pane')), '대화 목록에 방이 보인다');
-    ok(await page.isVisible('.nav-item[data-nav="community"] .nav-dot'), '안 읽은 말이 있으면 아래 탭에 점이 뜬다');
-    eq([await page.$eval('.sc-room-row .sc-room-unread', (e) => e.textContent.replace(/\s+/g, ' ').trim()), await page.$eval('.sc-tab[data-v="chat"]', (t) => t.classList.contains('has-new') && t.getAttribute('aria-label'))],
-      ['안 읽은 말 1', '대화 · 새 말 있음'], '🔴 안 읽은 말이 **몇 개인지** 방 줄에 적히고 「대화」 탭에도 표시가 뜬다(전에는 글자가 조금 진해질 뿐이었다)');
-    await page.click('.sc-room-row');
+    {
+      /* 대화는 탭이 아니다(D1) — 머리줄 대화 단추 → 대화 목록 화면(#screen-crooms · S1 · CH-11 의 자리).
+         아이폰처럼 누른 단추에 초점이 안 가도(스크립트로 누름 · 초점은 문서 맨 앞) ‹ 로 돌아오면 초점이 그 단추로 — 누른 단추를 scNav 에 넘긴다(R1 검토 반영의 from) */
+      await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); document.getElementById('sc-chat').click(); });
+      await page.waitForTimeout(700);
+      eq(await page.evaluate(() => [currentScreen, document.getElementById('crooms-h').textContent, document.activeElement && document.activeElement.id, document.querySelectorAll('#crooms-body .sc-room-row').length,
+        document.getElementById('bottom-nav').hidden, document.querySelector('.nav-item.active').dataset.nav]),
+        ['crooms', '대화', 'crooms-h', 2, false, 'community'], '🔴 머리줄 대화 단추를 누르면 대화 목록 화면이 열린다(탭이 아니다) · 제목에 초점 · 아래 탭은 보이고 「커뮤니티」가 켜진 채');
+      ok(/디자이너 구해요/.test(await page.innerText('#crooms-body')), '대화 목록에 방이 보인다');
+      ok(await page.isVisible('.nav-item[data-nav="community"] .nav-dot'), '안 읽은 말이 있으면 아래 탭에 점이 뜬다');
+      eq([await page.$eval('#crooms-body .sc-room-row .sc-room-unread', (e) => e.textContent.replace(/\s+/g, ' ').trim()), await page.evaluate(() => [document.getElementById('sc-chat').getAttribute('aria-label'), document.getElementById('sc-chat-n').textContent])],
+        ['안 읽은 말 1', ['대화, 안 읽은 말 1', '1']], '🔴 안 읽은 말이 **몇 개인지** 방 줄에 적히고 머리줄 대화 단추에도 숫자가 뜬다(낭독기 「대화, 안 읽은 말 1」)');
+      await page.click('#screen-crooms .sub-back');
+      await page.waitForTimeout(500);
+      eq(await page.evaluate(() => [currentScreen, document.activeElement && document.activeElement.id]), ['community', 'sc-chat'],
+        '🔴 ‹ 로 돌아오면 커뮤니티 그대로 · 초점은 대화 단추로(누른 단추를 넘긴다 — 아이폰은 누른 단추에 초점을 주지 않는다)');
+      await page.click('#sc-chat');
+      await page.waitForTimeout(700);
+    }
+    await page.click('#crooms-body .sc-room-row');
     await page.waitForTimeout(800);
+    eq(await page.evaluate(() => [document.getElementById('sc-chat-n').hidden, document.getElementById('sc-chat').getAttribute('aria-label'), !document.querySelector('#crooms-body .sc-room-row[data-room="41"] .sc-room-unread')]),
+      [true, '대화', true], '… 방을 열어 읽으면 머리줄 숫자와 (방 밑에 깔린) 대화 목록 줄의 숫자가 바로 사라진다');
     ok((await page.innerText('#sc-msgs')).includes(HOSTILE) && await page.evaluate(() => !window.__xss && document.querySelectorAll('#sc-msgs img').length === 0), '🔴 남이 보낸 말의 태그가 요소가 되지 않는다');
     ok(/나래 · 가람\(나\)/.test(await page.innerText('#sc-room-who')), '방에 누가 있는지 닉네임으로 보인다');
     await shot(page, 'room');
@@ -829,14 +987,71 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
 
+    {
+      /* 대화 목록을 못 받았으면 까닭 + 다시 불러오기(빈 것과 다른 얼굴 · S9) · 방이 하나도 없으면 무엇이 비었는지 + 갈 곳 둘(CH-11) — 「팀 모집 보기」는 그 탭으로 */
+      st.failView = 'rooms_v';
+      await page.evaluate(() => { sc.rooms = null; sc.page.crooms.draw({}); });
+      await page.waitForTimeout(700);
+      const failed = await page.innerText('#crooms-body');
+      st.noRooms = true;
+      if (await page.$('#crooms-body [data-sc="retry"]')) await page.click('#crooms-body [data-sc="retry"]');
+      await page.waitForTimeout(700);
+      const empty = await page.innerText('#crooms-body');
+      if (await page.$('#crooms-body [data-sc="go-tab"][data-v="team"]')) await page.click('#crooms-body [data-sc="go-tab"][data-v="team"]');
+      await page.waitForTimeout(900);
+      const went = await page.evaluate(() => [currentScreen, sc.tab, ((document.querySelector('.sc-tabs [aria-selected="true"]') || {}).textContent || '').trim(), sc.nav.length]);
+      st.noRooms = false;
+      eq([/문제가 생겼어요/.test(failed) && /다시 불러오기/.test(failed) && !/아직 대화방이 없어요/.test(failed), /아직 대화방이 없어요/.test(empty) && /팀 모집 보기/.test(empty) && /과팅 보기/.test(empty), went],
+        [true, true, ['community', 'team', '팀 모집', 0]], '🔴 대화 목록을 못 받으면 「없어요」가 아니라 까닭과 다시 불러오기 · 방이 없으면 「아직 대화방이 없어요」 + 「팀 모집 보기」·「과팅 보기」 · 누르면 그 탭으로');
+      await page.evaluate(() => { sc.rooms = null; return scLoadRooms(); });
+    }
+
     console.log('\n[8] 지갑');
-    await tab(page, '지갑');
-    await page.waitForTimeout(500);
-    const wtext = await page.innerText('#sc-pane');
+    {
+      /* 지갑은 탭이 아니다(D4) — 머리줄 토큰 알약 → 그 자리 지갑 시트(W11). 팀 모집 탭에서 열고 닫아도 탭 그대로 · 목록을 다시 받거나 그리지 않는다
+         (앞 절이 빨개져 다른 화면에 남았어도 여기서부터 이어 돌게 — 커뮤니티 · 팀 모집 탭에서 시작한다) */
+      if (await page.evaluate(() => currentScreen !== 'community' || sc.tab !== 'team')) {
+        await page.evaluate(() => closeSheet());
+        await page.click('.nav-item[data-nav="community"]');
+        await page.waitForTimeout(700);
+        await tab(page, '팀 모집');
+      }
+      await page.evaluate(() => { document.getElementById('sc-pane').__mark = 'pane'; const b = document.getElementById('tm-body'); if (b) b.__mark = 'body'; });
+      const tp0 = received.filter((r) => r.path === '/rest/v1/team_posts_v').length;
+      await page.click('#sc-purse');
+      await page.waitForTimeout(500);
+      const ws = (await sheetText(page)).replace(/\n+/g, ' ');
+      ok(/지갑/.test(ws) && /30\s*토큰/.test(ws) && /이번 주 무료/.test(ws) && /토큰 받는 법/.test(ws) && /지갑 전체/.test(ws), '🔴 알약을 누르면 그 자리에 지갑 시트 — 잔액 · 이번 주 무료 · 토큰 받는 법 · 「지갑 전체」(W11)', ws.slice(0, 300));
+      eq(await page.$$eval('#detail-sheet .sc-free .sc-pips', (els) => els.map((e) => e.querySelectorAll('i.on').length + '/' + e.querySelectorAll('i').length)), ['1/1', '1/1', '0/2', '1/1'], '… 이번 주 무료 횟수가 점으로(남은 만큼만 진하게)');
+      eq(await page.$$eval('#detail-sheet [data-sc="earn"]', (els) => els.map((e) => [e.dataset.key, e.textContent.replace(/\s+/g, ' ').trim()])), [['win.proof', '합격 인증+20›']],
+        '🔴 받는 법은 지금 할 수 있는 것만 · 누르는 줄(이미 한 학교 확인은 빠진다 · 길 없는 규칙은 안 보인다)');
+      await swipeDown(page, '#detail-sheet');
+      await page.waitForTimeout(500);
+      eq([await page.evaluate(() => [sc.tab, currentScreen, document.getElementById('sc-pane').__mark || null, (document.getElementById('tm-body') || {}).__mark || null, document.getElementById('detail-sheet').classList.contains('show')]),
+        received.filter((r) => r.path === '/rest/v1/team_posts_v').length - tp0], [['team', 'community', 'pane', 'body', false], 0],
+        '🔴 쓸어 닫으면 팀 모집 탭 그대로 — 커뮤니티 본문을 다시 그리지 않고 목록도 다시 받지 않는다(W11 받아들임)');
+      /* 받는 법 줄 → 그 일(합격 인증 시트) · 「돌아가기」는 지갑 시트로(시트 위 시트 없음 — 갈아 끼운다) */
+      await page.click('#sc-purse');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet [data-sc="earn"][data-key="win.proof"]');
+      await page.waitForTimeout(400);
+      const claim = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#sc-ckind .chip.active') || {}).dataset || {}).v || null, !!document.querySelector('#detail-sheet [data-sc="back"]')]);
+      await page.click('#detail-sheet [data-sc="back"]').catch(() => {});
+      await page.waitForTimeout(400);
+      eq([claim, await page.evaluate(() => !!document.querySelector('#detail-sheet.show [data-sc-wallet]'))], [['인증·제보 올리기', 'win_proof', true], true],
+        '… 「합격 인증 +20 ›」은 합격 인증 시트로(그 종류가 골라진 채) · 「돌아가기」가 지갑 시트로');
+      /* 「지갑 전체 ›」 → 지갑 전체 화면(#screen-cwallet — 옛 지갑 탭의 내용). 아이폰처럼 누른 단추에 초점이 안 가는 누름(스크립트)으로 — ‹ 로 돌아온 뒤 초점은 넘긴 단추(from)로 찾는다 */
+      await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); document.querySelector('#detail-sheet [data-sc="wallet-all"]').click(); });
+      await page.waitForTimeout(800);
+      eq(await page.evaluate(() => [currentScreen, document.getElementById('cwallet-h').textContent, document.getElementById('detail-sheet').classList.contains('show'), document.activeElement && document.activeElement.id, document.getElementById('bottom-nav').hidden]),
+        ['cwallet', '지갑', false, 'cwallet-h', false], '🔴 「지갑 전체」를 누르면 시트가 내려가고 지갑 전체 화면이 열린다(제목에 초점 · 아래 탭은 보인다)');
+    }
+    const wtext = await page.innerText('#cwallet-body');
     ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /이번 주 무료 신청/.test(wtext) && /팀 지원\s*매주 2번\s*0번 남음/.test(wtext.replace(/\n+/g, ' ')), '잔액과 이번 주 무료 횟수(종류마다 · 남은 횟수)가 보인다', wtext.slice(0, 300));
-    eq(await page.$$eval('#sc-pane .sc-free .sc-pips', (els) => els.map((e) => e.querySelectorAll('i.on').length + '/' + e.querySelectorAll('i').length)), ['1/1', '1/1', '0/2', '1/1'], '… 무료 횟수가 점으로도 보인다(남은 만큼만 진하게)');
+    eq(await page.$$eval('#cwallet-body .sc-free .sc-pips', (els) => els.map((e) => e.querySelectorAll('i.on').length + '/' + e.querySelectorAll('i').length)), ['1/1', '1/1', '0/2', '1/1'], '… 무료 횟수가 점으로도 보인다(남은 만큼만 진하게)');
     ok(/학교 확인 완료/.test(wtext) && /\+30/.test(wtext), '토큰 받는 방법과 최근 내역이 보인다');
     ok(!/토큰 구매|원\b/.test(wtext) || !/pack/.test(wtext), '묶음이 꺼져 있으면 사는 단추가 없다');
+    ok(!/차단한 사람/.test(wtext), '🔴 지갑 전체 화면에 「차단한 사람」이 없다(지갑과 상관없다 — 지갑 시트 맨 밑 작은 줄이 임시 자리 · S8 · D5)');
     eq(await page.innerText('#sc-purse'), '토큰 30', '머리줄에 토큰 수가 보인다');
     ok(!(await page.$('[data-sc="buy-ticket"]')) && !(await page.$('[data-sc="weekly"]')) && !/티켓/.test(wtext), '🔴 지갑에 티켓을 사거나 받아 두는 단추가 없다(값은 글마다 올린 사람이 정한다 — 2026-12-04)');
     await page.click('[data-sc="claim-open"]');
@@ -866,6 +1081,39 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     ok(/이미 낸 인증이에요/.test(errText) && !errText.includes(RRN) && !/Failing row/.test(errText), '서버가 준 details 는 화면에 옮기지 않는다 — 쉬운 말만 보인다', errText);
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
+    {
+      /* 지갑 전체에서 ‹ — 온 곳(지갑 시트)으로: 시트가 다시 뜨고 초점은 「지갑 전체」 단추로(S13 · S14) */
+      await page.click('#screen-cwallet .sub-back');
+      await page.waitForTimeout(800);
+      eq(await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), !!document.querySelector('#detail-sheet [data-sc-wallet]'),
+        !!document.activeElement && document.activeElement.matches('#detail-sheet [data-sc="wallet-all"]')]), ['community', true, true, true],
+        '🔴 지갑 전체에서 ‹ 로 돌아오면 온 곳 — 지갑 시트가 다시 뜨고 초점은 「지갑 전체」로');
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+    }
+    {
+      /* 못 받은 것은 못 받았다고(S9 — 빈 것과 다른 얼굴) — 지갑 시트(지갑을 못 받음) · 지갑 전체의 최근 내역 · 둘 다 다시 불러오기가 그 자리만 다시 받는다 */
+      st.fail = 'wallet_me';
+      await page.evaluate(() => { sc.wallet = null; scWalletSheet(); });
+      await page.waitForTimeout(600);
+      const wFail = await sheetText(page);
+      if (await page.$('#detail-sheet [data-sc="wallet-retry"]')) await page.click('#detail-sheet [data-sc="wallet-retry"]');
+      await page.waitForTimeout(700);
+      const wOk = await page.evaluate(() => [!!document.querySelector('#detail-sheet.show [data-sc-wallet]'), (document.getElementById('sc-purse') || {}).textContent]);
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      st.failView = 'token_ledger';
+      await page.evaluate(() => scWalletOpen(null));
+      await page.waitForTimeout(800);
+      const lFail = await page.innerText('#sc-ledger').catch(() => '');
+      if (await page.$('#sc-ledger [data-sc="retry"]')) await page.click('#sc-ledger [data-sc="retry"]');
+      await page.waitForTimeout(800);
+      const lOk = await page.innerText('#sc-ledger').catch(() => '');
+      await page.click('#screen-cwallet .sub-back');
+      await page.waitForTimeout(500);
+      eq([/문제가 생겼어요/.test(wFail) && /다시 불러오기/.test(wFail), wOk, /문제가 생겼어요/.test(lFail) && /다시 불러오기/.test(lFail) && !/아직 내역이 없어요/.test(lFail), /학교 확인 완료/.test(lOk), await page.evaluate(() => currentScreen)],
+        [true, [true, '토큰 30'], true, true, 'community'], '🔴 지갑을 못 받으면 지갑 시트에 까닭 + 다시 불러오기(누르면 그 시트가 채워진다) · 지갑 전체의 최근 내역도 못 받으면 「없어요」가 아니라 까닭 + 다시 불러오기');
+    }
 
     console.log('\n[9] 「신청 준비」 앞의 문');
     const prep = await page.evaluate(() => {
@@ -888,6 +1136,29 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.evaluate(() => applyTo(allScholarships().find((x) => x.id === window.__prepId)));
     await page.waitForTimeout(900);
     eq(rpcs('token_unlock').length, before, '🔴 같은 공고는 두 번 내지 않는다(이미 낸 것을 서버에서 읽는다)');
+    {
+      /* 모자라면 — 공고 화면을 떠나지 않고 이 시트를 지갑 시트로 갈아 끼운다 · 「돌아가기」가 이 시트로(W11 · S11 W07 (b)).
+         전에는 「토큰 받는 방법 보기」가 커뮤니티 지갑 탭으로 보냈다(보던 공고 화면을 떠났다) */
+      await page.evaluate(() => closeSheet());
+      await page.click('.nav-item[data-nav="explore"]');
+      await page.waitForTimeout(600);
+      st.free = 0; st.unlocked = false;
+      await page.evaluate(() => scLoadWallet());
+      await page.evaluate(() => applyTo(allScholarships().find((x) => x.id === window.__prepId)));
+      await page.waitForTimeout(900);
+      const gate = await sheetText(page);
+      if (await page.$('#sc-apply-more')) await page.click('#sc-apply-more');
+      await page.waitForTimeout(700);
+      const inWallet = [await page.evaluate(() => [currentScreen, !!document.querySelector('#detail-sheet.show [data-sc-wallet]')]), (await sheetText(page)).replace(/\n+/g, ' ')];
+      if (await page.$('#detail-sheet [data-sc="back"]')) await page.click('#detail-sheet [data-sc="back"]');
+      await page.waitForTimeout(900);
+      const back = await sheetText(page);
+      st.free = 30; st.unlocked = true;
+      await page.evaluate(async () => { closeSheet(); await scLoadWallet(); });
+      await page.waitForTimeout(400);
+      eq([/토큰 받는 방법 보기/.test(gate), inWallet[0], /0\s*토큰/.test(inWallet[1]) && /돌아가기/.test(inWallet[1]), /신청 준비 시작/.test(back)], [true, ['explore', true], true, true],
+        '🔴 토큰이 모자라면 「토큰 받는 방법 보기」가 그 자리에 지갑 시트를 띄운다(공고 화면을 떠나지 않는다) · 「돌아가기」가 신청 준비 시트로');
+    }
 
     /* 결제·본인확인 창에서 돌아오면 하던 탭으로(재설계 R0 · synthesis 9절 12 · GT-06) — 전에는 늘 지갑이라 과팅 문턱에서 성인 확인을 하고 와도 지갑이 열렸다 */
     console.log('\n[9-1] 결제·본인확인 창에서 돌아오면 하던 탭으로');
@@ -933,14 +1204,32 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       const openBack = async (hash) => {
         await ap.goto(`http://localhost:${onPort}/?b=${++nth}${hash}`, { waitUntil: 'domcontentloaded' });
         await settle(ap);
-        return ap.evaluate(() => [currentScreen, ((document.querySelector('.sc-tabs [aria-selected="true"]') || {}).textContent || '').trim(), location.hash]);
+        return ap.evaluate(() => [currentScreen, ((document.querySelector('.sc-tabs [aria-selected="true"]') || {}).textContent || '').trim(), location.hash,
+          !!document.querySelector('#detail-sheet.show [data-sc-wallet]')]);
       };
-      eq(await openBack('#community/gating'), ['community', '과팅', ''], '🔴 본인확인에서 돌아오면(#community/gating) 과팅 탭이 열리고 주소창에서 지워진다(전에는 늘 지갑)');
-      eq(await openBack('#community'), ['community', '지갑', ''], '… 옛 주소(맨 #community)는 예전처럼 지갑');
-      eq(await openBack('#community/zzz'), ['community', '지갑', ''], '… 모르는 탭 이름은 받지 않는다(지갑)');
-      eq(await ap.evaluate(() => { const was = sc.tab, out = []; for (const t of ['gating', 'wallet', 'board']) { sc.tab = t; out.push(scIdvUrl()); } sc.tab = was; return out; }),
-        ['social-pay.html?mode=idv&back=gating', 'social-pay.html?mode=idv&back=wallet', 'social-pay.html?mode=idv&back=gating'],
-        '… 「본인확인 하러 가기」는 돌아올 탭을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑, 아니면 과팅)');
+      const TABS3 = ['게시판', '팀 모집', '과팅'];
+      eq(await openBack('#community/gating'), ['community', '과팅', '', false], '🔴 본인확인에서 돌아오면(#community/gating) 과팅 탭이 열리고 주소창에서 지워진다(전에는 늘 지갑)');
+      /* 지갑은 이제 탭이 아니다(D4) — 결제(#community/wallet)·옛 주소(맨 #community)·모르는 이름은 커뮤니티(기억한 탭)를 열고 지갑 시트를 띄운다(W11 · W14 「결제 뒤 지갑으로」) */
+      for (const [h, label] of [['#community/wallet', '결제·지갑에서 연 본인확인에서(#community/wallet)'], ['#community', '옛 주소로(맨 #community)'], ['#community/zzz', '모르는 이름으로(#community/zzz)']]) {
+        const got = await openBack(h);
+        eq([got[0], TABS3.includes(got[1]), got[2], got[3]], ['community', true, '', true], `🔴 … ${label} 돌아오면 커뮤니티를 열고 지갑 시트를 띄운다(탭은 셋 중 기억한 것 · 주소창에서 지운다)`);
+      }
+      eq(await ap.evaluate(() => [scIdvUrl('gating'), scIdvUrl('wallet'), scIdvUrl(), scIdvUrl('<b>board')]),
+        ['social-pay.html?mode=idv&back=gating', 'social-pay.html?mode=idv&back=wallet', 'social-pay.html?mode=idv&back=gating', 'social-pay.html?mode=idv&back=gating'],
+        '… 본인확인 창 주소는 연 쪽이 말한 곳을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑 · 그 밖은 과팅 · 모르는 글자는 과팅)');
+      /* 지갑에서 토큰을 사려다(buy-pack) 성인 확인으로 간 학생 — 「본인확인 하러 가기」가 지갑으로 돌아오는 주소를 싣는다(GT-06 · W14 · 지갑이 탭이 아니라 '지금 탭'으로는 모른다) */
+      eq(await ap.evaluate(() => {
+        const wasIdv = window.socialIdvConfigured, wasMe = sc.me;
+        window.socialIdvConfigured = () => true;
+        sc.me = Object.assign({}, sc.me || { nickname: '가람' }, { adult: false });
+        const b = document.createElement('button'); b.dataset.sc = 'buy-pack'; b.dataset.key = 'pack-x';
+        scClick(b);
+        const fromWallet = (document.querySelector('#detail-sheet [data-sc="idv-go"]') || {}).dataset || {};
+        scAdultOpen();
+        const fromGating = (document.querySelector('#detail-sheet [data-sc="idv-go"]') || {}).dataset || {};
+        window.socialIdvConfigured = wasIdv; sc.me = wasMe; closeSheet();
+        return [fromWallet.back || null, fromGating.back || null, scIdvUrl(fromWallet.back)];
+      }), ['wallet', 'gating', 'social-pay.html?mode=idv&back=wallet'], '🔴 지갑에서 토큰을 사려다 성인 확인으로 가면 본인확인 뒤 지갑으로 돌아온다(back=wallet) · 과팅 문턱에서 가면 과팅으로');
       await ap.close();
     }
 
