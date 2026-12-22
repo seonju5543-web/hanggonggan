@@ -2852,6 +2852,28 @@
    "src": "https://www.catholic.ac.kr/_attach/cuk/editor-image/2026/12/dxLRUvnPZoHIiptEnnNaYynIYf.png",
    "v": 2,
    "noRobots": true
+  },
+  "act-0dz56sd": {
+   "at": "2026-12-22",
+   "school": "www.k-startup.go.kr",
+   "none": "포스터로 쓸 그림 없음 (여러 글에 같은 그림(공통 그림))",
+   "v": 2
+  },
+  "act-1p9cosi": {
+   "at": "2026-12-22",
+   "school": "www.skku.edu",
+   "file": "data/act-posters/cad77b396c3b8c5d.webp",
+   "src": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=143054&attachNo=120108",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-1nlf2mo": {
+   "at": "2026-12-22",
+   "school": "www.skku.edu",
+   "file": "data/act-posters/cc2eb2f1fcf383dd.webp",
+   "src": "https://www.skku.edu/_attach/image/2026/12/eMnTshXUCLkdUjNmyWJo.png",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -2967,6 +2989,12 @@
    ],
    "https://www.skku.edu/_attach/image/2026/12/arBZtsfuUFcYfpSetSkA.jpg": [
     "act-1qmsq5q"
+   ],
+   "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=143054&attachNo=120108": [
+    "act-1p9cosi"
+   ],
+   "https://www.skku.edu/_attach/image/2026/12/eMnTshXUCLkdUjNmyWJo.png": [
+    "act-1nlf2mo"
    ]
   },
   "www.yonsei.ac.kr": {
