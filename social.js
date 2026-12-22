@@ -78,6 +78,7 @@ const sc = {
   roomsErr: null,
   roomsSig: '',        // 대화 목록 화면에 지금 그려진 것 — 30초 확인에서 바뀐 것이 없으면 다시 그리지 않는다(줄에 있던 초점이 날아가지 않게)
   backTo: '',          // 결제·본인확인 창에서 돌아온 곳(#community/<탭> · 'wallet' = 지갑 시트) — 다 그린 뒤에 한 번 쓴다(scBackTab)
+  asked: false,        // 밖에서 탭(·칩)을 정해 커뮤니티를 열었다(scGoTab — 공고 시트 「전체 보기」 …) — 처음 그릴 때 기억한 탭·칩으로 덮지 않는다(한 번 쓰고 지운다)
   nav: [],             // 안쪽 화면 쌓기 — 어디서 왔는지(화면 · 보던 자리 · 다시 열 시트) · scNav/scNavBack
   page: {},            // 안쪽 화면마다 지금 그려진 것 { key, draw, leave } — 같은 화면이 다른 것으로 덮였으면 돌아올 때 다시 그린다
   sheetHold: null,     // 다시 연 공고 시트의 보던 자리 — 뒤늦게 붙는 커뮤니티 줄이 자리를 밀어내도 되돌린다(scSheetHoldApply)
@@ -563,16 +564,18 @@ function scDrawChat() {
 function scGoTab(tab) {
   if (tab === 'wallet') { scWalletSheet(); return; }
   sc.tab = SC_TABS.some(([k]) => k === tab) ? tab : 'board';
+  sc.asked = true;   /* 🔴 부른 쪽이 정한 탭·칩(공고 이야기 보기 …)이 이긴다 — 이 세션에서 커뮤니티를 처음 그려도 기억한 탭·칩으로 덮지 않는다(R2 검토) */
   scSaveTab();
+  /* 공고 시트(「이야기」·「팀원 모집」의 「전체 보기」)에서 왔으면 그 시트를 내린다 — 커뮤니티 밖에서 불렀을 때도(남기면 커뮤니티가 시트 밑에 그려져 안 보였다 · R2 검토) */
+  if (typeof closeSheet === 'function' && $('#detail-sheet') && $('#detail-sheet').classList.contains('show')) closeSheet();
   if (typeof currentScreen !== 'undefined' && currentScreen !== 'community') {
     /* 안쪽 화면(대화 목록의 「팀 모집 보기」 …)에서 왔으면 그 화면을 놓고 쌓기를 비운다 — 커뮤니티는 새로 그린다(고른 탭으로) */
     const inner = scPageOn(currentScreen);
     if (inner) { const cur = sc.page[currentScreen]; if (cur && cur.leave) cur.leave(); sc.nav = []; }
     showScreen('community', inner ? { back: true } : undefined);
-    return;
-  }
-  if (typeof closeSheet === 'function' && $('#detail-sheet') && $('#detail-sheet').classList.contains('show')) closeSheet();
-  renderCommunity();
+  } else renderCommunity();
+  /* 누른 단추는 놓고 온 화면·시트에 숨었다 — 초점을 고른 탭으로(아직 못 그렸으면 화면 제목 · 문서 맨 앞으로 떨어지지 않게 · S14 · R2 검토) */
+  scFocusBack({ screen: 'community' });
 }
 
 /* ---------------- 안쪽 화면 — 어디서 왔는지 기억하고 그 자리로 돌아간다 (2026-12-22 · 커뮤니티 재설계 R1 · synthesis S4·S5·S13) ----------------
@@ -707,7 +710,11 @@ function renderCommunity() {
     return;
   }
   sc.armed = true;
-  /* 로그아웃했거나 다른 계정으로 바뀌었으면 앞사람의 사본을 잊는다 — 그리고 **이 계정이 이 기기에서 고른 탭·칩**을 되살린다(S2 · BD-14 · D8: 화면 장부는 아니다) */
+  const asked = sc.asked;   // 밖에서 탭·칩을 정해 열었는가(scGoTab) — 한 번만 쓴다
+  sc.asked = false;
+  /* 로그아웃했거나 다른 계정으로 바뀌었으면 앞사람의 사본을 잊는다 — 그리고 **이 계정이 이 기기에서 고른 탭·칩**을 되살린다(S2 · BD-14 · D8: 화면 장부는 아니다).
+     🔴 이 갈래는 그 세션에서 커뮤니티를 **처음** 그릴 때도 돈다(sc.user 처음값 '') — 밖에서 탭·칩을 정해 열었으면(공고 시트 「전체 보기」 → 그 공고 이야기 ·
+        활동 시트 → 팀 모집) 되살리지 않는다. 되살리면 그것을 덮어 인기 목록·게시판에 떨어졌다(R2 검토 · 돌아온 주소 sc.backTo 를 되살린 뒤에 쓰는 것과 같은 약속) */
   if (sc.user !== scMyId()) {
     sc.user = scMyId(); sc.me = null; sc.doc = null; sc.meLoaded = false; sc.wallet = null; sc.rooms = null; sc.roomsSig = '';
     sc.verify = { mode: 'mail', sent: '', err: '' };
@@ -715,9 +722,11 @@ function renderCommunity() {
     if (typeof cmReset === 'function') cmReset();
     if (typeof tmReset === 'function') tmReset();
     if (typeof gtReset === 'function') gtReset();
-    const saved = scStoreGet('sc-tab');
-    sc.tab = SC_TABS.some(([k]) => k === saved) ? saved : 'board';   // 옛 판의 'chat'·'wallet' · 모르는 글자는 게시판
-    if (typeof cmRestorePick === 'function') cmRestorePick();
+    if (!asked) {
+      const saved = scStoreGet('sc-tab');
+      sc.tab = SC_TABS.some(([k]) => k === saved) ? saved : 'board';   // 옛 판의 'chat'·'wallet' · 모르는 글자는 게시판
+      if (typeof cmRestorePick === 'function') cmRestorePick();
+    }
   }
   if (!signedIn()) {
     box.innerHTML = `
@@ -771,6 +780,15 @@ function scDrawTodo() {
   if (!el) return;
   const t = sc.tab === 'gating' ? null : scTodo(sc.tab);
   el.innerHTML = t ? `<div class="sc-note"><span>${esc(t[0])}</span><button type="button" class="btn btn-primary" data-sc="verify">${esc(t[1])}</button></div>` : '';
+}
+/* 내 확인 상태(sc.me)가 바뀌었는데 커뮤니티를 통째로 다시 그리지 않을 때 — 머리 쪽(상태 줄 · 대화 단추)과 과팅 탭의 문턱 카드만 그 자리에서 고친다.
+   🔴 안쪽 화면(글 …)에서 학교 확인·닉네임을 마치고 ‹ 로 돌아오면 커뮤니티는 다시 그리지 않는다(showScreen keep) — 여기서 고쳐 두지 않으면
+      「글쓰기·팀 지원은 학교 확인 뒤에 돼요 [학교 확인]」이 남고(누르면 이미 확인한 학생에게 메일 인증 시트) 대화 단추가 숨은 채였다(R2 검토).
+      목록은 다시 받지 않는다(돌아와 목록 요청 0 · 새 소식 확인도 켜지 않는다) · 커뮤니티를 아직 안 그렸으면 상태 줄·탭 칸이 없어 대화 단추만 제 상태가 된다 */
+function scMeRefresh() {
+  scDrawTodo();
+  scDrawChat();
+  if (sc.tab === 'gating') scRenderTab();
 }
 
 function scRenderTab() {
@@ -854,6 +872,7 @@ async function scMailCheck() {
   }
   sc.verify = { mode: 'mail', sent: '', err: '' };
   await Promise.all([scLoadMe(), scLoadWallet()]);
+  scMeRefresh();   // 상태 줄이 「닉네임이 아직 없어요」로 — 닉네임 시트를 그냥 내려도 「학교 확인 뒤에」가 남지 않게(R2 검토)
   toast('학교 확인이 끝났어요');
   scProfileOpen();
 }
@@ -896,8 +915,10 @@ async function scProfileSave() {
   await Promise.all([scLoadMe(), scLoadWallet()]);
   closeSheet();
   toast('저장했어요');
-  /* 커뮤니티에 있으면 다시 그린다(상태 줄 · 대화 단추가 바뀐다) — 다른 화면(공고 시트에서 연 지갑 시트 …)이면 그 화면 그대로, 커뮤니티는 다음에 열 때 그린다 */
+  /* 커뮤니티에 있으면 다시 그린다(상태 줄 · 대화 단추가 바뀐다) — 다른 화면(글 화면 · 공고 시트에서 연 지갑 시트 …)이면 그 화면 그대로 두고
+     커뮤니티의 머리 쪽만 그 자리에서 고친다(scMeRefresh — ‹ 로 돌아오면 다시 그리지 않으므로 · R2 검토) */
   if (typeof currentScreen === 'undefined' || currentScreen === 'community') renderCommunity();
+  else scMeRefresh();
 }
 
 /* ---------------- 성인 확인 — 휴대폰 본인확인(과팅 · 결제) ---------------- */
