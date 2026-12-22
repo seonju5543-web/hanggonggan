@@ -12817,13 +12817,21 @@ console.log('\n■ 관리자 수정 규칙이 한 벌인가 (화면 미리보기
     ['마감일', { deadline: '2026-11-30' }],
     ['자격 문장', { eligibilityLines: '재학생\n성적 3.0 이상' }],
     ['원문 발췌 (2026-11-17)', { excerpts: ['신청기간 : 2026. 11. 1. ~ 11. 30.', '  '] }],
+    /* 이중수혜 범위 모름 (2026-12-22) — 로봇이 쓰는 값(parse-amount exclusivityFrom 'unspecified')을 화면이 고르면 저장소도 받는다.
+       예전엔 미리보기는 줄을 만들고 저장소는 「external·narrow 둘뿐」으로 거절했다(그 전에 화면엔 고를 자리도 없었다).
+       근거 문장은 원문 대조를 지나야 하므로 로봇 자격 줄(eligibilityFrom 없음)에 같은 문장을 둔다 — 셋째 칸은 이 표본만의 공고 칸 */
+    ['이중수혜 범위 모름(unspecified)을 고르면 화면 미리보기와 저장소가 같이 받는다', { exclusivity: { kind: 'forbidden', scope: 'unspecified', raw: '당해연도 내 동일인 중복 지급 불가' } },
+      { eligibilityLines: ['당해연도 내 동일인 중복 지급 불가'] }],
+    ['  중복 가능 공고를 범위 모름 중복 불가로 바꾸기', { exclusivity: { kind: 'forbidden', scope: 'unspecified', raw: '본 장학금은 타 장학금과 중복지원 가능합니다' } },
+      { exclusivity: { kind: 'allowed', scope: 'external', raw: '본 장학금은 타 장학금과 중복지원 가능합니다' }, eligibilityLines: ['본 장학금은 타 장학금과 중복지원 가능합니다'] }],
   ];
   const script = fileURLToPath(new URL('../tools/admin-apply.mjs', import.meta.url));
-  for (const [label, patch] of CASES) {
+  for (const [label, patch, own] of CASES) {
+    const item = { ...base, ...(own || {}) };
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'admdiff-'));
     fs.mkdirSync(path.join(dir, 'data'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'data/registered.json'),
-      `${JSON.stringify({ items: [JSON.parse(JSON.stringify(base))] }, null, 1)}\n`);
+      `${JSON.stringify({ items: [JSON.parse(JSON.stringify(item))] }, null, 1)}\n`);
     fs.writeFileSync(path.join(dir, 'data/forms.json'), JSON.stringify({ forms: {} }));
     const r = spawnSync(process.execPath, [script], {
       cwd: dir, encoding: 'utf8',
@@ -12832,7 +12840,7 @@ console.log('\n■ 관리자 수정 규칙이 한 벌인가 (화면 미리보기
     const out = `${r.stdout || ''}${r.stderr || ''}`;
     const m = out.match(/x1 — ([^\n]*)/);
     const repoKeys = (r.status === 0 && m) ? m[1].split(',').map((x) => x.trim()).sort() : [];
-    const rows = diffPatch(base, patch);
+    const rows = diffPatch(item, patch);
     eq(`  ${label}`, rows.map((d) => d.key).sort(), repoKeys);
     if (r.status === 0) {
       const after = JSON.parse(readText(path.join(dir, 'data/registered.json'))).items[0];
@@ -12842,6 +12850,25 @@ console.log('\n■ 관리자 수정 규칙이 한 벌인가 (화면 미리보기
     }
     fs.rmSync(dir, { recursive: true, force: true });
   }
+
+  /* ④ 이중수혜 칸을 **사실대로** 부르고, 고르기 칸·저장소가 범위 표 하나를 본다 (2026-12-22 · 이중수혜 '범위 모름' 뒤처리).
+     🔴 예전: ① 미리보기(showValue)가 external 이 아니면 전부 「좁은 범위」라 불렀다 — 범위 모름(unspecified) 공고 20건을 관리자가 좁은 배타로 읽는다
+        ② 중복 가능(allowed)은 자격 칸 갈래로 떨어져 `kind allowed · scope external` 처럼 보였다
+        ③ 화면 고르기 칸·저장소 검사가 범위 목록을 저마다 적어(external·narrow) 로봇 값과 갈라졌다 */
+  const { showValue: sv, validateValue: vv } = await import('../tools/edit-diff.mjs');
+  eq('  미리보기 — 범위 모름은 「대상 모름(원문에 없음)」 · 중복 가능은 「중복 가능」 · 좁은 범위·교외 전부는 그대로',
+    [sv({ kind: 'forbidden', scope: 'unspecified', raw: '동일인 중복 지급 불가' }), sv({ kind: 'allowed', scope: 'external', raw: '타 장학금과 중복지원 가능' }),
+      sv({ kind: 'forbidden', scope: 'narrow', raw: '타 인재양성사업 중복 수혜 불가' }), sv({ kind: 'forbidden', scope: 'external', raw: '' })],
+    ['중복 불가 · 대상 모름(원문에 없음) · 동일인 중복 지급 불가', '중복 가능 · 교외 장학금 전부 · 타 장학금과 중복지원 가능',
+      '중복 불가 · 좁은 범위 · 타 인재양성사업 중복 수혜 불가', '중복 불가 · 교외 장학금 전부']);
+  eq('  모르는 범위는 아는 이름으로 바꿔 부르지 않는다 · 형식 검사는 범위 모름을 받고 표에 없는 값(constructor 포함)·중복 가능은 막는다',
+    [sv({ kind: 'forbidden', scope: 'internal', raw: '' }), vv('exclusivity', { kind: 'forbidden', scope: 'unspecified', raw: '' }),
+      !!vv('exclusivity', { kind: 'forbidden', scope: 'constructor', raw: '' }), !!vv('exclusivity', { kind: 'allowed', scope: 'external', raw: '' })],
+    ['중복 불가 · 범위 internal', null, true, true]);
+  eq('  범위 목록은 edit-diff EXCLUSIVITY_SCOPE 한 곳 — 화면은 그 표로 고르기 칸을 그리고(손으로 적은 범위 칸 없음) 저장소는 같은 검사 함수를 부른다(따로 적은 목록 없음)',
+    [/import \{[^}]*\bEXCLUSIVITY_SCOPE\b[^}]*\} from '\.\/vendor\/edit-diff\.mjs'/.test(adminJs), /<option value="(?:external|narrow|unspecified)"/.test(adminJs),
+      /import \{[^}]*\bvalidateValue\b[^}]*\} from '\.\/edit-diff\.mjs'/.test(applyJs), /\['external',\s*'narrow'\]/.test(applyJs + diffJs)],
+    [true, false, true, false]);
 }
 
 console.log('\n■ 경고를 고치는 로봇은 실재하고, 부르는 모양이 있다');

@@ -21,7 +21,7 @@ import { createRequire } from 'node:module';
 import * as canon from '../collector/canon-url.mjs';
 import { indexTexts, sourceFor, hasText, evidenceExcerpts } from '../collector/notice-source.mjs';
 import { attachmentText, readable } from '../collector/attachment-text.mjs';
-import { periodAfterDeadline, amountAfterValue, needsBulkExpect, cleanExcerpts, ELIG_KEYS, cleanLines } from './edit-diff.mjs';   // 자격 칸 목록은 edit-diff 한 곳(화면 미리보기와 저장이 갈라지지 않게 · 2026-11-18)
+import { periodAfterDeadline, amountAfterValue, needsBulkExpect, cleanExcerpts, ELIG_KEYS, cleanLines, validateValue } from './edit-diff.mjs';   // 자격 칸 목록은 edit-diff 한 곳(화면 미리보기와 저장이 갈라지지 않게 · 2026-11-18)
 import { newsPostKey } from '../collector/news-board-rules.mjs';   // 소식 숨김 열쇠 한 곳 (수집 로봇의 newsHidden 과 같다)
 import { thumbKey, isThumbPath } from '../collector/news-thumb.mjs';   // 소식 썸네일 열쇠·꼴 한 곳 (썸네일 로봇과 같다)
 import { urlKey } from '../collector/url-key.mjs';
@@ -238,12 +238,15 @@ function basisProblem(it, quote) {
       좁은 것 → narrow(합계에서 빼지 않는다).
    🔴 값 이름을 'all' 로 바꾸지 말 것 — 그 이름을 읽고 국가장학금까지 막으면 거의 모든 학생이 떨어진다.
    🔴 화면에서 'allowed'(중복 가능)를 만들지 않는다 — 확인 못 한 허용에 학생이 기댄다.
-      조항이 없거나 못 읽으면 **칸을 비운다.** */
+      조항이 없거나 못 읽으면 **칸을 비운다.**
+   · 'unspecified'(무엇과 겹치는지 원문에 없음 · 자격을 막지 않음)도 고를 수 있다 (2026-12-22 · 로봇 값과 같은 이름).
+   🔴 종류·범위 검사는 화면 미리보기와 **같은 함수**(edit-diff validateValue · 범위 표 EXCLUSIVITY_SCOPE)다 — 여기 따로 목록을 두면
+      화면은 받는데 저장소는 거절하는(또는 그 반대) 값이 생긴다. 여기만 하는 일은 원문 대조(basisProblem)다 */
 function cleanExclusivity(it, v) {
   if (v === null || v === '' || v === undefined) return null;
   if (!v || typeof v !== 'object' || Array.isArray(v)) fail('이중수혜 값의 형식이 올바르지 않습니다');
-  if (v.kind !== 'forbidden') fail("이중수혜는 '중복 불가'만 화면에서 정합니다 (가능·모름은 칸을 비우세요)");
-  if (!['external', 'narrow'].includes(v.scope)) fail(`이중수혜 범위는 external·narrow 둘뿐입니다: ${v.scope}`);
+  const bad = validateValue('exclusivity', v, it);
+  if (bad) fail(`${it.id} — ${bad}`);
   const raw = String(v.raw || '').replace(/\s+/g, ' ').trim().slice(0, 200);
   /* 이 문장은 학생 화면의 '원문 보기'에 **그대로** 뜬다(app.js) — 요약·의역이 아니라 원문이어야 한다 */
   const why = basisProblem(it, raw);

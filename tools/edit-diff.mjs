@@ -136,6 +136,27 @@ export const isDay = (v) => {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
 };
 
+/* 이중수혜 범위 — 화면의 고르기 칸(admin.js)·미리보기(showValue)·저장소(admin-apply.mjs)가 **이 표 하나**를 본다 (2026-12-22).
+   값의 뜻은 parse-amount.js exclusivityFrom 이 정한다 — external: 교외 장학금 전부와 못 겹침(자격 판정에 쓰는 유일한 값 · match-engine evaluate) ·
+   narrow: 학교 안·한 종류만 막음 · unspecified: 무엇과 겹치는지 원문이 말하지 않음(자격은 막지 않는다 · 739f85f07).
+   🔴 unspecified 가 이 표에 없던 때(로봇은 그 값을 쓰는데 화면은 몰랐다): ① 고르기 칸에 자리가 없어 「정하지 않음」으로 떠, 다른 칸만 고쳐 저장해도
+      이중수혜 칸이 지워졌다 ② 미리보기가 그 값을 「좁은 범위」라고 말했다(관리자가 잘못 읽는다). 범위를 새로 만들면 여기에 더한다 */
+export const EXCLUSIVITY_SCOPE = {
+  external: { option: '교외 민간 장학금 전부와 중복 불가', short: '교외 장학금 전부' },
+  narrow: { option: '좁은 범위만 중복 불가 (특정 사업 등)', short: '좁은 범위' },
+  unspecified: { option: '중복 불가 — 무엇과 겹치는지 원문에 없음 (자격 판정은 막지 않음)', short: '대상 모름(원문에 없음)' },
+};
+const isExclusivityScope = (s) => Object.keys(EXCLUSIVITY_SCOPE).includes(s);   // `in` 은 'constructor' 같은 이름도 참이라 안 쓴다
+
+/** 이중수혜 값을 사람 말로(근거 문장은 빼고) — 미리보기(showValue)와 화면 고르기 칸의 「지금 값 그대로」가 같이 쓴다.
+ *  모르는 범위는 감추지 않고 그 값을 그대로 적는다(아는 이름으로 바꿔 부르면 위 ② 처럼 거짓말이 된다) */
+export function exclusivityLabel(v) {
+  if (!v || typeof v !== 'object') return '';
+  const head = v.kind === 'forbidden' ? '중복 불가' : v.kind === 'allowed' ? '중복 가능' : '중복 수혜 여부 모름';
+  const scope = isExclusivityScope(v.scope) ? EXCLUSIVITY_SCOPE[v.scope].short : (v.scope ? `범위 ${v.scope}` : '');
+  return scope ? `${head} · ${scope}` : head;
+}
+
 /** 이중수혜 — 모양만 다듬는다(원문 대조는 저장소에서만 할 수 있다) */
 export function cleanExclusivity(v) {
   if (v === null || v === '' || v === undefined) return null;
@@ -182,7 +203,7 @@ export function validateValue(k, v, item = {}) {
   if (k === 'applyEmail' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return `이메일 형식이 올바르지 않습니다: ${v}`;
   if (k === 'exclusivity') {
     if (v.kind !== 'forbidden') return "이중수혜는 '중복 불가'만 화면에서 정합니다 (가능·모름은 칸을 비우세요)";
-    if (!['external', 'narrow'].includes(v.scope)) return `이중수혜 범위는 external·narrow 둘뿐입니다: ${v.scope}`;
+    if (!isExclusivityScope(v.scope)) return `이중수혜 범위는 ${Object.keys(EXCLUSIVITY_SCOPE).join('·')} 중 하나입니다: ${v.scope}`;
   }
   return null;
 }
@@ -206,10 +227,10 @@ export function showValue(v) {
   if (v === false) return '끔';
   if (Array.isArray(v)) return v.length ? cut(v.join(' · ')) : '(빈칸)';
   if (typeof v === 'object') {
-    /* 이중수혜는 칸 이름이 따로 있다 */
-    if (v.kind === 'forbidden') {
-      const scope = v.scope === 'external' ? '교외 장학금 전부' : '좁은 범위';
-      return cut(`중복 불가 · ${scope}${v.raw ? ` · ${v.raw}` : ''}`);
+    /* 이중수혜는 칸 이름이 따로 있다 — 범위 이름은 위 EXCLUSIVITY_SCOPE 한 곳(예전엔 external 이 아니면 전부 「좁은 범위」라고 말했다 · 2026-12-22).
+       중복 가능(allowed)도 사람 말로 — 예전엔 아래 자격 칸 갈래로 떨어져 `kind allowed · scope external` 처럼 보였다 */
+    if (v.kind === 'forbidden' || v.kind === 'allowed' || v.kind === 'unknown') {
+      return cut(`${exclusivityLabel(v)}${v.raw ? ` · ${v.raw}` : ''}`);
     }
     const parts = Object.keys(v).map((k) => {
       const label = ELIG_LABEL[k] || k;

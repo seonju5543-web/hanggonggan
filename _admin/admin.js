@@ -20,7 +20,7 @@ import { makeStripper } from './vendor/page-boilerplate.mjs';
 /* 관리자 수정 한 건이 '무엇을 바꾸는가' 를 정하는 규칙 — 🔴 베끼지 않는다.
    저장소(tools/admin-apply.mjs)가 실제로 넣는 값과 **같은 파일**로 계산해야
    '반영 전 전후 대조' 가 거짓말을 하지 않는다(화면은 '1,2' 를 보내고 저장소는 [1,2] 로 넣는다). */
-import { diffPatch, showValue, wonText, needsBulkExpect } from './vendor/edit-diff.mjs';
+import { diffPatch, showValue, wonText, needsBulkExpect, EXCLUSIVITY_SCOPE, exclusivityLabel } from './vendor/edit-diff.mjs';
 /* 대외활동·공모전 종류 두 가지 — 🔴 베끼지 않는다. 로봇(collect.mjs)·관문이 같은 파일을 본다 (2026-09-29). */
 import { ACTIVITY_KINDS } from './vendor/activity-kind.mjs';
 /* 교내 소식 갈래 (2026-09-30) — collector/news-kind.mjs 의 것 그대로 (베끼지 않는다) */
@@ -4515,6 +4515,11 @@ function detailSheet(itRaw) {
   const url = safeUrl(it.sourceUrl);
   const e = it.eligibility || {};
   const exc = it.exclusivity || {};   // 이중수혜 — 없으면 빈 객체(칸이 비어 뜬다)
+  /* 🔴 고르기 칸은 **지금 값을 그대로 보여야** 한다 (2026-12-22) — 값이 고르기 칸에 없으면 첫 줄 「정하지 않음」으로 떠서, 다른 칸만 고쳐 저장해도
+     이중수혜 칸이 지워졌다(범위 모름 unspecified). 중복 가능(allowed)은 범위만 보고 「교외 전부 중복 불가」가 골라져 떠서, 저장하면 **중복 불가로 뒤집혔다**
+     (교외 장학금 받는 학생에게 틀린 미달). 범위 이름표는 edit-diff EXCLUSIVITY_SCOPE 한 곳 · 화면이 정하지 않는 값은 「지금 값 그대로」(keep)로 둔다 */
+  const exPick = exc.kind === 'forbidden' && Object.keys(EXCLUSIVITY_SCOPE).includes(exc.scope) ? exc.scope : '';
+  const exKeep = !!exc.kind && !exPick;
 
   const field = ([k, label, type, opts]) => {
     const v = it[k] == null ? '' : it[k];
@@ -4612,14 +4617,16 @@ function detailSheet(itRaw) {
             <div class="field">
               <select id="ex-scope" data-ex-scope>
                 <option value="">정하지 않음 (칸을 비움)</option>
-                <option value="external"${exc.scope === 'external' ? ' selected' : ''}>교외 민간 장학금 전부와 중복 불가</option>
-                <option value="narrow"${exc.scope === 'narrow' ? ' selected' : ''}>좁은 범위만 중복 불가 (특정 사업 등)</option>
+                ${exKeep ? `<option value="keep" selected>지금 값 그대로 — ${esc(exclusivityLabel(exc))}</option>` : ''}
+                ${Object.entries(EXCLUSIVITY_SCOPE).map(([k, s]) => `<option value="${esc(k)}"${exPick === k ? ' selected' : ''}>${esc(s.option)}</option>`).join('')}
               </select>
               <textarea id="ex-raw" data-ex-raw rows="2"
                 placeholder="근거가 된 원문 문장을 그대로 복사해 주세요">${esc(exc.raw || '')}</textarea>
               <p class="hint">원문에 <b>한정어가 없으면</b>(예: “타 대외 장학금과 중복 수혜 불가”) 교외 전부이고,
                 “타 인재양성사업” 처럼 <b>대상을 좁히면</b> 좁은 범위입니다.
-                넓게 잘못 고르면 학생 화면의 받을 수 있는 금액이 줄어듭니다.</p>
+                “동일인 중복 지급 불가” 처럼 <b>무엇과 겹치는지 말하지 않으면</b> 원문에 없음입니다(학생 자격은 막지 않습니다).
+                넓게 잘못 고르면 학생 화면의 받을 수 있는 금액이 줄어듭니다.${exKeep ? `
+                <b>지금 값 그대로</b>는 화면에서 정하지 않는 값(중복 가능 등)이라 손대지 않습니다 — 근거 문장만 고치면 저장 때 막힙니다.` : ''}</p>
             </div>
 
             <label style="margin-top:10px">앱에서 준비문서를 만들어 줄까요 — 자유 형식 제출</label>
@@ -4848,7 +4855,15 @@ function collectEdits() {
   const exScope = $('#sheet [data-ex-scope]');
   if (exScope) {
     const raw = (($('#sheet [data-ex-raw]') || {}).value || '').trim();
-    patch.exclusivity = exScope.value ? { kind: 'forbidden', scope: exScope.value, raw } : null;
+    if (exScope.value === 'keep') {
+      /* 🔴 「지금 값 그대로」(중복 가능 등 화면이 정하지 않는 값) — 안 건드렸으면 칸을 **보내지 않는다** (2026-12-22).
+         보내면 저장소가 그 값을 「중복 불가」로 바꾸거나 지운다. 근거 문장만 고쳤으면 그 값 그대로 보내
+         미리보기·저장소가 「화면에서 정하지 않는 값」이라고 막게 한다(조용히 버리지 않는다) */
+      const cur = (currentSheetItem && currentSheetItem.exclusivity) || {};
+      if (raw !== String(cur.raw || '').trim()) patch.exclusivity = { ...cur, raw };
+    } else {
+      patch.exclusivity = exScope.value ? { kind: 'forbidden', scope: exScope.value, raw } : null;
+    }
   }
   const pd = $('#sheet [data-pd]');
   if (pd) {

@@ -243,6 +243,17 @@ function serve() {
           ...base, id: 'verify-linkfix-fixed', name: '검사용 넣어 둔 주소 공고', amount: '100만원', amountValue: 1000000,
           deadline: LFX.due, period: '접수 기간 원문 확인', sourceUrl: LFX.fixedRegUrl,
         });
+        /* 이중수혜 칸 (2026-12-22) — 「중복 가능」·「범위 모름」 공고가 실데이터에서 다 닫혀도 아래 검사가 조용해지지 않게 끼워 넣는다.
+           값의 꼴은 로봇(parse-amount exclusivityFrom)이 쓰는 그대로 */
+        db2.items.push({
+          ...base, id: 'verify-excl-allowed', name: '검사용 중복 가능 공고', amount: '100만원', amountValue: 1000000,
+          deadline: future, period: '접수 기간 원문 확인', sourceUrl: 'https://example.ac.kr/view.do?seq=961',
+          exclusivity: { kind: 'allowed', scope: 'external', raw: '본 장학금은 타 장학금과 중복지원 가능합니다' },
+        }, {
+          ...base, id: 'verify-excl-unspec', name: '검사용 범위 모름 공고', amount: '100만원', amountValue: 1000000,
+          deadline: future, period: '접수 기간 원문 확인', sourceUrl: 'https://example.ac.kr/view.do?seq=962',
+          exclusivity: { kind: 'forbidden', scope: 'unspecified', raw: '당해연도 내 동일인 중복 지급 불가' },
+        });
         body = JSON.stringify(db2);
       }
       PAGE_ITEMS = JSON.parse(body).items;   // 화면이 실제로 받은 목록 — 아래 건수 비교는 전부 이걸 기준으로 한다
@@ -606,6 +617,67 @@ function serve() {
     await page.click('#sheet [data-close]');
     await page.click('[data-act="flush-drop"]');
     await page.waitForTimeout(200);
+  }
+
+  /* ⑤-2 이중수혜 칸은 **지금 값을 사실대로** 보이고, 안 건드리면 안 바꾼다 (2026-12-22).
+     🔴 예전: 「범위 모름」(unspecified)은 고르기 칸에 자리가 없어 「정하지 않음」으로 떠, 다른 칸만 고쳐 저장해도 이중수혜 칸을 지우는 줄이 생겼다 ·
+        「중복 가능」(allowed)은 범위만 보고 「교외 전부 중복 불가」가 골라져 떠, 저장하면 **중복 불가로 뒤집혔다**(교외 장학금 받는 학생에게 틀린 미달).
+     공고는 드라이버가 끼워 넣은 두 건(verify-excl-*) · 바뀌는 칸은 화면이 아니라 Node 에서 공용 원본(tools/edit-diff.mjs)으로 센다 */
+  {
+    const { diffPatch: dpx } = await import(require('node:url').pathToFileURL(path.join(ROOT, 'tools/edit-diff.mjs')).href);
+    const openOne = async (id) => {
+      await gotoNotices(page);
+      await page.fill('#f-q', id);
+      await page.waitForTimeout(400);
+      await page.click(`#screen-list [data-row][data-id="${id}"]`);
+      await page.waitForSelector('#sheet:not([hidden])');
+    };
+    const pick = () => page.$eval('#sheet [data-ex-scope]', (s) => ({ v: s.value, t: (s.options[s.selectedIndex] || {}).textContent || '', all: [...s.options].map((o) => o.value) }));
+    const rowsOf = async (id) => {
+      const patch = await page.evaluate((x) => window.__admin.pendingMap().get(x), id);
+      return { patch, keys: dpx((PAGE_ITEMS || []).find((it) => it.id === id) || {}, patch || {}).map((d) => d.key) };
+    };
+    /* ① 중복 가능 — 「지금 값 그대로」로 뜨고 그대로 저장하면 이중수혜를 보내지 않는다 */
+    await openOne('verify-excl-allowed');
+    const a = await pick();
+    ok(a.v === 'keep' && /중복 가능/.test(a.t), "「중복 가능」 공고는 이중수혜 칸이 '지금 값 그대로 — 중복 가능 …'으로 뜬다 (「중복 불가」가 골라져 뜨지 않는다)", JSON.stringify(a));
+    await page.click('#sheet [data-act="save"]');
+    await page.waitForTimeout(300);
+    const ra = await rowsOf('verify-excl-allowed');
+    ok(!!ra.patch && !('exclusivity' in ra.patch) && !ra.keys.includes('exclusivity'), '  그대로 저장하면 이중수혜 칸을 안 보낸다 — 「중복 불가」로 뒤집히지 않는다', JSON.stringify(ra.patch && ra.patch.exclusivity));
+    /* 근거 문장만 고치면 조용히 버리지 않고 막힌 줄로 보인다(화면에서 정하지 않는 값) */
+    await openOne('verify-excl-allowed');
+    await page.fill('#sheet [data-ex-raw]', '본 장학금은 타 장학금과 중복지원 가능합니다 (고침)');
+    await page.click('#sheet [data-act="save"]');
+    await page.waitForTimeout(300);
+    const pa2 = await page.evaluate((x) => window.__admin.pendingMap().get(x), 'verify-excl-allowed');
+    const blk = dpx((PAGE_ITEMS || []).find((it) => it.id === 'verify-excl-allowed') || {}, pa2 || {}).find((d) => d.key === 'exclusivity');
+    ok(!!(blk && blk.block && pa2.exclusivity.kind === 'allowed'), "  「지금 값 그대로」에서 근거 문장만 고치면 막힌 줄로 보인다 (조용히 버리지도 「중복 불가」로 바꾸지도 않는다)", JSON.stringify(blk && blk.block));
+    /* ② 범위 모름 — 그 값이 골라져 뜨고 그대로 저장하면 바뀌는 칸이 없다 */
+    await openOne('verify-excl-unspec');
+    const u = await pick();
+    ok(u.v === 'unspecified' && u.all.includes('unspecified') && /원문에 없음/.test(u.t), "「범위 모름」 공고는 그 값('…원문에 없음')이 골라져 뜬다 (「정하지 않음」으로 뜨지 않는다)", JSON.stringify(u));
+    await page.click('#sheet [data-act="save"]');
+    await page.waitForTimeout(300);
+    const ru = await rowsOf('verify-excl-unspec');
+    ok(!!ru.patch && 'exclusivity' in ru.patch && !ru.keys.includes('exclusivity'), '  그대로 저장하면 이중수혜 줄이 안 생긴다 (칸을 지우지 않는다)', JSON.stringify(ru.keys));
+    /* ③ 다른 범위를 고를 수 있다 — 범위 모름으로 바꾸는 줄의 「바뀐 뒤」가 사실대로 나간다 */
+    await openOne('verify-excl-allowed');
+    /* 고를 자리가 없으면 selectOption 이 시한까지 기다리다 드라이버 전체가 넘어진다 — 없으면 아래 줄이 빨간불로 말하고 넘어간다 */
+    if (await page.locator('#sheet [data-ex-scope] option[value="unspecified"]').count()) await page.selectOption('#sheet [data-ex-scope]', 'unspecified');
+    await page.click('#sheet [data-act="save"]');
+    await page.waitForTimeout(300);
+    const pa3 = await page.evaluate((x) => window.__admin.pendingMap().get(x), 'verify-excl-allowed');
+    ok(!!(pa3 && pa3.exclusivity && pa3.exclusivity.kind === 'forbidden' && pa3.exclusivity.scope === 'unspecified'), '  범위 모름을 골라 저장할 수 있다 (kind forbidden · scope unspecified)', JSON.stringify(pa3 && pa3.exclusivity));
+    await page.click('[data-act="flush"]');
+    await page.waitForTimeout(400);
+    const exRow = await page.locator('#sheet [data-diff-row][data-diff-key="exclusivity"]').first().textContent().catch(() => '');
+    ok(/대상 모름/.test(exRow) && !/좁은 범위/.test(exRow), '  전후 대조가 범위 모름을 「좁은 범위」라 부르지 않는다', exRow.replace(/\s+/g, ' ').slice(0, 120));
+    await page.click('#sheet [data-close]').catch(() => {});
+    await page.click('[data-act="flush-drop"]').catch(() => {});
+    await page.waitForTimeout(200);
+    await page.fill('#f-q', '').catch(() => {});
+    await page.waitForTimeout(400);
   }
 
   /* ④-1b 작업대 — 대조 폭 · 이어서 처리 · 모르는 칸 (2026-09-13) */
