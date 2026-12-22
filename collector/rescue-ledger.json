@@ -627,11 +627,11 @@
   "attGap": 0
  },
  "https://www.gachon.ac.kr/bbs/kor/478/127125/artclView.do": {
-  "ok": "2026-12-16",
-  "at": "2026-12-16",
+  "ok": "2026-12-23",
+  "at": "2026-12-23",
   "tries": 0,
   "name": "2026-2학기 장학사정관(릴레이쉽) 장학금 신청 안내",
-  "att": "2026-12-16",
+  "att": "2026-12-23",
   "attSeen": 2,
   "attGap": 0
  },
@@ -1285,11 +1285,11 @@
   "attAt": "2026-12-09"
  },
  "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category=장학&keyword=장학&paged=1&slug=2026학년도-2학기-특별장학금특별성적우수장학금-12-5-선": {
-  "ok": "2026-12-16",
-  "at": "2026-12-16",
+  "ok": "2026-12-23",
+  "at": "2026-12-23",
   "tries": 0,
   "name": "장학 2026학년도 2학기 특별장학금(특별성적우수장학금 12.5%) 선발 안내",
-  "att": "2026-12-16",
+  "att": "2026-12-23",
   "attSeen": 0,
   "attGap": 0
  },
@@ -1533,6 +1533,16 @@
  "https://www.sogang.ac.kr/ko/detail/552181?bbsconfigfk=141&namepage=ScholarshipNotice": {
   "att": "2026-12-22",
   "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30452&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "att": "2026-12-23",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdbbsseq=1&brddate=20261209&brdseq=8": {
+  "att": "2026-12-23",
+  "attSeen": 3,
   "attGap": 0
  }
 }
