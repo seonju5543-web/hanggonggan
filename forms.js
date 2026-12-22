@@ -429,7 +429,7 @@ function renderFormDoc(tpl, p, ans, { editable = false } = {}) {
     ${photo ? `<img class="fd-photo${photoSide}" src="${photo}" alt="증명사진" />\n    ` : ''}<h2 class="fd-title">${esc(tpl.title)}</h2>`;
   if (tpl.photoNote) {
     html += `<p class="fd-note">${esc(tpl.photoNote)}</p>`;
-    if (photo) html += `<p class="fd-note fd-photo-note">※ 공고의 사진 규격과 다르면 인쇄 후 원본 사진을 붙여 주세요.</p>`;
+    if (photo) html += `<p class="fd-note fd-photo-note">※ 앱이 MY 의 프로필 사진을 사진란에 넣었어요. 위 안내의 규격(크기·배경·촬영 시기)과 다르면 인쇄한 뒤 원본 사진을 붙여 주세요.</p>`;
   }
 
   tpl.sections.forEach((sec) => {
@@ -488,7 +488,8 @@ function renderFormDoc(tpl, p, ans, { editable = false } = {}) {
   const now = new Date();
   if (tpl.handwriteNote) {
     html += `<p class="fd-note" style="margin-top:14px">${esc(tpl.handwriteNote)}</p>
-      <p class="fd-pledge" style="border:1px dashed #666;padding:10px 12px;text-align:left">${esc(tpl.handwriteText || '')}</p>`;
+      <p class="fd-pledge" style="border:1px dashed #666;padding:10px 12px;text-align:left">${esc(tpl.handwriteText || '')}</p>
+      <p class="fd-note" style="text-align:center">↑ 인쇄 후 이 문구를 하단 여백에 자필로 옮겨 적고 서명하세요</p>`;
   }
   // 서약문이 없는 양식도 있다 — 원본에 서약 문구가 아예 없는 자기소개서 등(2026-08-02 확인:
   // 사랑나눔 자기소개서는 서약이 별개 문서인 개인정보 동의서에 있다). 없는데 그대로 그리면
@@ -860,7 +861,7 @@ function buildPrepTemplate(sch, apps) {
     sections.push({
       heading: '지원 자격 확인',
       /* 절 설명 줄은 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내 — 아래 질문이 같은 말) */
-      fields: [{ id: 'eligCheck', label: '지원 자격', sub: '(해당 항목 표시)', type: 'checks', multi: true /* 자격 줄은 여러 개 해당할 수 있다 — 두 줄뿐일 때 하나만 고르게 바뀌던 것을 막는다(form-plan formIsSingleChoice) */, q: '해당하는 자격을 모두 고르세요', options: elig }],
+      fields: [{ id: 'eligCheck', label: '지원 자격', sub: '(해당 항목 표시)', type: 'checks', multi: true /* 자격 줄은 여러 개 해당할 수 있다 — 두 줄뿐일 때 하나만 고르게 바뀌던 것을 막는다(form-plan formIsSingleChoice) */, q: '해당하는 자격을 모두 고르세요 (본인 확인)' /* 앱의 판정이 아니라 학생이 스스로 표시한다는 말 — 빼지 않는다(2026-12-22) */, options: elig }],
     });
   }
   const docs = prepRealDocs(sch);

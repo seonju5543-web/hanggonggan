@@ -304,11 +304,9 @@ function chatMissReport() {
    text  = 도우미가 하는 말 (반드시 앱이 아는 사실만)
    cards = 보여 줄 공고 (누르면 기존 상세 화면이 열린다)
    note  = 한계·주의 (모르는 것은 모른다고 적는 자리)
-   🔴 정보 답에는 권유 꼬리·카드·단추가 이미 말하는 것의 되풀이를 붙이지 않는다 —
-      빈 답의 다음 행동은 문장 대신 actions 단추로(2026-12-07 해피토크 정리 · chat-kb.js 머리말과 같은 규칙).
-   🔴 대장님 말투(해요·주세요·드려요·드릴게요·느낌표·이모지)와 인사·잡담은 줄이지 않는다 — 2026-08-29 개발자 지시
-      "대장님은 사용자가 직접 대화하는 창구이므로 그대로 변경사항 없이 놔둬"(verify/ui-tone.mjs 머리말 · 그래서 말투 관문이 chat*.js 를 안 본다).
-      12-07 정리가 말투까지 걷은 자리는 2026-12-19 되살렸다(첫 인사·잡담·되묻기·오류 답 · 정보 답의 말투) — 사실 바로잡기는 그대로 둔다. */
+   🔴 대장님은 사실 바로잡기(없는 단추 이름·과장·틀린 날짜)만 고친다 — 2026-08-29 개발자 지시 "대장님은 사용자가 직접 대화하는
+      창구이므로 그대로 변경사항 없이 놔둬"(verify/ui-tone.mjs 머리말). 말투·되묻기 꼬리·1인칭·정직성 문장은 줄이거나 다듬지 않는다
+      (2026-12 안내 글 정리가 줄였던 것을 2026-12-22 옛 글자로 되돌렸다 — 남긴 것은 바로잡기와 넘어짐 막이뿐 · chat-kb.js 머리말과 같은 규칙). */
 
 /* 🔴 차례는 **화면과 같은 함수로** 정한다 (2026-09-21 코드 리뷰).
    예전엔 `b.fit - a.fit` 로 raw 점수만 봤다. 점수는 순서를 정할 뿐 뜻은 배지가 전하는데,
@@ -326,15 +324,13 @@ function chatAnswerApplyable() {
   if (!list.length) {
     return {
       text: '지금 조건에 맞는 공고를 찾지 못했어요.',
-      note: '성적·소득구간·특별자격을 채우면 판정되는 공고가 늘어요.',
-      /* 도우미 시트가 하단 탭을 덮고 있어 빈 답의 다음 행동은 단추로 준다(2026-12-07 해피토크 정리 — 문장 대신 단추) */
-      actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }],
+      note: '프로필(성적·소득구간·특별자격)을 채우면 판정할 수 있는 공고가 늘어나요. 장학금 탭에서 전체 목록도 볼 수 있어요.',
     };
   }
   const now = list.filter((m) => m.result.status === 'eligible').length;
   const sel = list.filter((m) => m.result.status === 'selective').length;
   return {
-    text: `지원할 수 있는 공고 ${list.length}건(바로 신청 ${now} · 선발 심사형 ${sel})이에요.`,
+    text: `지금 지원할 수 있는 공고가 ${list.length}건 있어요. 바로 신청 ${now}건 · 선발 심사형 ${sel}건이에요.`,
     cards: list.slice(0, 4),
     actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }],
     /* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */
@@ -352,19 +348,18 @@ function chatAnswerDeadline() {
       text: '마감일이 확인된 공고가 지금은 없어요.',
       note: noDate
         /* 링크 이름은 공고마다 다르다(원문 공고·게시판 목록·재단 홈페이지 — source-link.js · 2026-10-03) — 한 이름으로 부르지 않는다 */
-        ? `지원할 수 있는 ${noDate}건의 마감일은 공고 맨 아래 링크에서 확인해 주세요.`
+        ? `지원할 수 있는 공고 ${noDate}건의 마감일은 각 공고를 열어 맨 아래 링크에서 확인해 주세요.`
         : '',
     };
   }
   const soon = withDate[0];
   const d = chatSafe(() => dday(soon.sch.deadline), { label: '' });
   return {
-    /* 대장님 말투(「보여 드릴게요」)는 원래 글자 그대로(2026-08-29 지시 · 12-19 되살림) — dday 가 넘어져 label 이 비면 「이고 D-n」만 뺀다(12-07 정리의 넘어짐 막이는 남긴다) */
+    /* label 이 비면(dday 넘어짐) 「이고 D-n」만 뺀다 — 글자는 옛 그대로 */
     text: `가장 급한 건 '${soon.sch.name}'${d.label ? `이고 ${d.label}` : ''}이에요. 마감이 확인된 공고 ${withDate.length}건을 가까운 순서로 보여 드릴게요.`,
     cards: withDate.slice(0, 4),
     actions: [{ act: 'notify', label: '마감 알림 켜기' }],
-    /* 앞 문장의 '나머지'가 아니라 마감일이 없는 다른 공고다 — 앱이 같은 대상을 부르는 말 「날짜 없는 공고」(공고 보관함) */
-    note: noDate ? `날짜 없는 ${noDate}건은 공고 맨 아래 링크에서 마감일을 봐 주세요.` : '',
+    note: noDate ? `이 밖에 ${noDate}건은 공고를 열어 맨 아래 링크에서 마감일을 봐 주세요.` : '',
   };
 }
 
@@ -377,15 +372,14 @@ function chatAnswerAmount() {
   if (!known.length) {
     return {
       text: '금액을 숫자로 확인한 공고가 아직 없어요.',
-      /* 지원할 수 있는 공고가 0건이면 「0건의 금액은…」이 되므로 그때는 비운다 */
-      note: list.length ? `지원할 수 있는 ${list.length}건의 금액은 공고 맨 아래 링크에서 확인해 주세요.` : '',
+      note: list.length ? `지원할 수 있는 공고 ${list.length}건의 금액은 각 공고를 열어 맨 아래 링크에서 확인해 주세요.` : '',   // 0건이면 「0건의 금액은」이 된다
     };
   }
   return {
     text: `금액이 확인된 ${known.length}건을 더하면 최대 ${chatSafe(() => won(total), total + '원')}이에요.`,
     cards: known.sort((a, b) => (b.sch.amountValue || 0) - (a.sch.amountValue || 0)).slice(0, 4),
     actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }],
-    note: unknown ? `금액이 안 적힌 ${unknown}건은 공고 맨 아래 링크에서 봐 주세요.` : '',
+    note: unknown ? `나머지 ${unknown}건의 금액은 각 공고를 열어 맨 아래 링크에서 봐 주세요.` : '',
   };
 }
 
@@ -420,9 +414,9 @@ function chatAnswerDocuments(q) {
   const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 6);
   if (!top.length) {
     return {
-      text: '지원 가능한 공고에서 서류 정보를 찾지 못했어요.',
-      /* 이 갈래는 서류 목록(documents)이 어디에도 없을 때만 온다 — 열어도 목록이 없으니 서류가 실제로 있는 자리를 가리킨다 */
-      note: '서류는 공고 상세의 첨부·원문에서 봐 주세요.',
+      text: '지금 지원 가능한 공고에서 필요한 서류 정보를 찾지 못했어요.',
+      /* 사실 바로잡기(2026-12-22) — 이 갈래는 지원 가능한 공고 어디에도 서류 목록이 없을 때만 온다(certStatusListHtml 이 빈 글자) */
+      note: '공고마다 요구 서류가 달라요. 공고를 하나 열어 첨부·원문에서 서류를 봐 주세요.',
     };
   }
   const rows = top.map(([name, n]) => {
@@ -469,10 +463,9 @@ function chatAnswerHowTo(q) {
 function chatAnswerMyApps() {
   const apps = chatSafe(() => state.applications, []) || [];
   if (!apps.length) {
-    /* 신청내역 화면의 같은 빈 화면(app-my.js renderApplications)과 한 모양 — 한 줄 + 단추 하나(2026-12-07 해피토크 정리) */
     return {
       text: '아직 준비한 장학금이 없어요.',
-      actions: [{ act: 'explore', label: '장학금 둘러보기' }],
+      note: '공고를 열고 "신청 준비 시작"을 누르면 서류와 신청서를 앱에서 만들 수 있어요.',   // 단추 이름은 app-sheet.js btnLabel(사실 바로잡기 2026-12-22)
     };
   }
   const rows = apps.map((a) => {
@@ -493,16 +486,15 @@ function chatAnswerMyApps() {
 function chatAnswerHelp() {
   return {
     text: '이렇게 물어보세요.',
-    /* 예시 질문만 — 꼬리 설명은 답을 미리 읽어 주는 말이라 뗐다(2026-12-07 해피토크 정리) */
     list: [
-      '"○○장학금 지원 자격 알려줘"',
-      '"○○장학금 원문 링크" · "마감 언제야" · "서류" · "신청 방법" · "문의처"',
-      '"지금 뭐 신청할 수 있어?"',
-      '"마감 임박한 거 알려줘"',
-      '"서류 뭐 준비해?"',
-      '"기숙사"처럼 낱말로 찾기',
-      '"내 신청 현황"',
-      '"서류함 어떻게 써?" · "알림 끄는 법"',
+      '"○○장학금 지원 자격 알려줘" — 그 공고의 자격 요건(내 정보로 ✓·✕)',
+      '"○○장학금 원문 링크" · "마감 언제야" · "서류" · "신청 방법" · "문의처" — 공고 한 건의 칸',
+      '"지금 뭐 신청할 수 있어?" — 내 조건에 맞는 공고',
+      '"마감 임박한 거 알려줘" — 마감이 확인된 순서대로',
+      '"서류 뭐 준비해?" — 자주 요구하는 서류와 발급처',
+      '"기숙사" 처럼 낱말만 — 그 낱말이 든 공고 찾기',
+      '"내 신청 현황" — 준비한 장학금의 진행 단계',
+      '"서류함 어떻게 써?" · "알림 끄는 법" — 앱 사용법',
     ],
     /* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */
   };
@@ -646,15 +638,14 @@ function chatFieldRegistered(m, field) {
   const lead = (txt) => ({ text: txt, ...card });
   const noneSay = (what) => ({
     text: `'${name}' 공고에서 ${chatEul(what)} 따로 정리해 두지 못했어요.`,
-    /* 링크 줄이 바로 위에 그려지므로 이름을 다시 읽어 주지 않는다 — 게시판 목록(hint)이면 찾을 제목만 남긴다(링크 칸 답·상세 시트와 같은 할 일) */
-    note: link ? (link.hint ? `목록에서 "${link.hint}" 제목을 찾아 주세요.` : '') : '공고 상세의 첨부·안내를 봐 주세요.',
+    note: link ? `위 "${link.label}" 링크로 공고 글을 열어 보세요.` : '공고 상세를 열어 첨부·안내를 봐 주세요.',   // 링크 줄은 note 위에 그려진다(chatAnswerHtml · 사실 바로잡기 2026-12-22)
     ...linkActs, ...card,
   });
 
   if (field === 'link') {
     if (!link) return { text: `${chatEun(name)} 연결할 원문 주소가 없어요.`, note: s.program ? '한국장학재단 공지에서 신청 기간을 확인해 주세요.' : '', ...card };
     const notes = [];
-    if (link.hint) notes.push(`목록에서 "${link.hint}" 제목을 찾아 주세요.`);   // 링크 이름이 이미 「게시판 목록」(source-link detail)
+    if (link.hint) notes.push(`게시판 목록이 열려요 — 목록에서 "${link.hint}" 제목을 찾아 주세요.`);
     if (link.caution) notes.push(link.caution);
     return { text: `'${name}'의 링크예요.`, links: [link], note: notes.join(' '), ...card };
   }
@@ -680,7 +671,7 @@ function chatFieldRegistered(m, field) {
       text: `'${name}'의 지원 자격이에요. ${say}`.trim(),
       list: all.slice(0, 14),
       /* 2026-11-21 개발자 지시로 기호 설명 줄 지움(학생이 읽지 않는 안내) */
-      note: `${fromKosaf}${all.length > 14 ? '나머지는 공고 상세에 있어요.' : ''}`.trim(),
+      note: `${fromKosaf}${all.length > 14 ? '나머지는 공고 상세에서 볼 수 있어요.' : ''}`.trim(),
       ...card,
     };
   }
@@ -699,15 +690,14 @@ function chatFieldRegistered(m, field) {
       return {
         text: `'${name}'의 마감은 ${s.deadline}${d.label ? `(${d.label})` : ''}이에요.${past ? ' 이미 지났어요.' : ''}${s.openDate ? ` 접수 시작은 ${s.openDate}이에요.` : ''}`,
         quotes: q.length ? [{ name, lines: q }] : [],
-        /* 기간 줄은 정보를 더할 때만 — 「접수 ~마감일」 꼴은 바로 위 '마감은 …'의 되풀이고, 「…원문 확인」은 '모름'류 글자라 학생 화면에 내지 않는다
-           (2026-11-02 결정 · '모름'류 관문은 데이터에서 오는 이 글자를 못 본다) · 시각·우편 도착분·발표일 같은 꼴만 남는다(2026-12-07 해피토크 정리) */
-        note: s.period && !q.length && !/원문 확인/.test(s.period) && !/^접수( 기간)? ~\d{4}-\d{2}-\d{2}$/.test(s.period) ? `공고 기간: ${s.period}` : '',
+        /* 「…원문 확인」 기간 글자는 '모름'류라 내지 않는다(verify/no-unknown-words.cjs · 2026-11-02 결정 — 데이터에서 오는 글자라 관문이 못 본다) */
+        note: s.period && !q.length && !/원문 확인/.test(s.period) ? `공고 기간 표시: ${s.period}` : '',
         actions: past ? [] : [{ act: 'notify', label: '마감 알림 켜기' }],
         ...card,
       };
     }
-    /* 기간은 data.js 가 제도마다 적은 period 한 줄에 맡긴다 — 「매 학기」는 선발 공고별로 뽑는 제도(인문100년 등)에는 사실이 아니다 */
-    if (s.program) return { text: `${chatEun(name)} 상시 제도라 정해진 마감일이 없어요.`, note: s.period || '신청 기간은 한국장학재단이 공지해요.', ...linkActs, ...card };
+    /* 「매 학기」는 뺐다 — 선발 공고별로 뽑는 제도(인문100년·대통령과학 — data.js period '선발 공고별 상이')가 있다(사실 바로잡기 2026-12-22) */
+    if (s.program) return { text: `${chatEun(name)} 상시 제도라 정해진 마감일이 없어요. 신청 기간은 한국장학재단이 공지해요.`, note: s.period || '', ...linkActs, ...card };
     if (q.length) return { text: `'${name}'의 접수 기간 관련 원문이에요.`, quotes: [{ name, lines: q }], ...linkActs, ...card };
     return noneSay('마감일');
   }
@@ -805,13 +795,13 @@ function chatFieldRegistered(m, field) {
   if (prov) facts.push(`주관: ${prov} (${s.type === '교내' ? '교내' : '교외'})`);
   if (s.amountValue) facts.push(`금액: ${s.amount}`);
   if (s.deadline) facts.push(`마감: ${s.deadline} (${chatSafe(() => dday(s.deadline).label, '')})`);
-  else if (s.program) facts.push('마감: 상시 제도(재단 공지)');
+  else if (s.program) facts.push('마감: 상시 제도(재단 공지)');   // 「매 학기」는 선발 공고별 제도에 사실이 아니다(data.js period · 사실 바로잡기 2026-12-22)
   const ch = chatSafe(() => submitChannelLabel(s), '');
   if (ch) facts.push(`접수: ${ch}`);
   return {
     text: s.summary ? `${s.summary}` : `'${name}' 공고예요.`,
     list: facts,
-    /* 권유 꼬리(「자격·서류·링크도 물어보실 수 있어요」)는 2026-12-07 해피토크 정리로 지움 — 카드를 누르면 같은 내용이 다 나온다 */
+    note: '자격·서류·링크도 물어보실 수 있어요. 예: "그거 지원 자격 알려줘", "그거 링크"',
     ...linkActs, ...card,
   };
 }
@@ -914,8 +904,7 @@ const CHAT_DYN = {
   offcampus: () => chatKindList('교외'),
   board: () => {
     const list = chatNotices().slice().sort((a, b) => String(b.date || b.foundAt || '').localeCompare(String(a.date || a.foundAt || ''))).slice(0, 6);
-    /* 빈 답의 다음 행동은 단추 하나로(홈의 소식 띠는 장학 공고가 아니라 교내 소식이라 가리키지 않는다 · 2026-12-07 해피토크 정리) */
-    if (!list.length) return { text: '우리 학교 게시판에서 모은 글이 지금은 없어요.', actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }] };
+    if (!list.length) return { text: '우리 학교 게시판에서 모은 글이 지금은 없어요.', note: '장학금 탭에서 다른 공고를 볼 수 있어요.' };   // 홈의 소식 띠는 교내 소식이라 뺐다(app.js homeNewsHtml · 사실 바로잡기 2026-12-22)
     return { text: `우리 학교 게시판의 최근 장학 공고예요.`, notices: list, note: '자격·금액은 글을 열어 봐 주세요.' };
   },
   activities: (q) => {
@@ -928,7 +917,7 @@ const CHAT_DYN = {
     return {
       text: `마감이 가까운 ${want || '대외활동·공모전'} ${list.length}건이에요.`,
       notices: list.map((a) => ({ ...a, title: `${a.title}${a.deadline ? ` (마감 ${a.deadline})` : ''}` })),
-      note: '참가 자격·혜택은 주최 측 페이지에서 봐 주세요.',
+      note: '참가 자격·혜택은 글을 열어 주최 측 페이지에서 봐 주세요. 글 이름과 함께 "자격"·"링크"를 물어보셔도 돼요.',
       actions: [{ act: 'activities', label: '대외활동 탭 열기' }],
     };
   },
@@ -946,7 +935,7 @@ const CHAT_DYN = {
   saved: () => {
     const ids = (chatSafe(() => state.saved, []) || []).map((x) => x.id);
     const list = chatMatches().filter((m) => ids.includes(m.sch.id));
-    if (!ids.length) return { text: '아직 저장한 공고가 없어요.', note: '저장 단추를 누르면 MY → 공고 보관함에 모여요.' };
+    if (!ids.length) return { text: '아직 저장한 공고가 없어요.', note: '공고 카드나 상세의 저장 단추를 누르면 MY → 공고 보관함에 모여요.' };
     return { text: `저장한 공고가 ${ids.length}건 있어요.`, cards: list.slice(0, 4), actions: [{ act: 'saved', label: '공고 보관함 열기' }] };
   },
   docissue: (q) => {
@@ -964,11 +953,10 @@ const CHAT_DYN = {
   kosaf: () => {
     const list = chatSafe(() => getMatches(), []).filter((m) => m.sch.program);
     return {
-      /* 주어 「국가장학금은」은 남긴다 — '한국장학재단 뭐야'에도 이 답이 나가서, 빼면 재단 자체를 설명하는 말로 읽힌다 */
-      text: '국가장학금은 한국장학재단의 상시 제도예요. 매 학기 재단이 공지하는 기간에 홈페이지·앱에서 신청해요.',
+      text: '국가장학금은 한국장학재단이 운영하는 상시 제도예요. 신청 기간은 매 학기 재단이 공지하고, 한국장학재단 홈페이지·앱에서 신청해요.',
       cards: list.slice(0, 4),
       links: [{ href: 'https://www.kosaf.go.kr', label: '한국장학재단 홈페이지' }],
-      note: '기간·금액은 재단 공지가 기준이에요. 문의: 1599-2000',
+      note: '정확한 기간·금액은 재단 공지가 기준이에요. 문의는 한국장학재단 콜센터(1599-2000).',
     };
   },
 };
@@ -979,7 +967,7 @@ function chatKindList(kind) {
   return {
     text: `지금 신청할 수 있는 ${kind} 장학금이 ${list.length}건 있어요.`,
     cards: list.slice(0, 4),
-    /* 「전체 보기」 단추로 가면 그 화면 위에 전체·교내·교외 칸이 보인다 — 칸을 풀어 쓰던 안내 줄은 2026-12-07 해피토크 정리로 지움 */
+    note: list.length > 4 ? '장학금 탭 위의 교내·교외 칸으로 전부 볼 수 있어요.' : '',
     actions: [{ act: 'explore', label: '장학금 탭에서 전체 보기' }],
   };
 }
@@ -1040,8 +1028,9 @@ function chatRoute(q) {
       text: `${bits.join(' · ')}을 찾았어요.`,
       cards,
       notices,
-      /* 게시판 글이 섞였을 때만 — 등록 공고는 카드가 같은 내용을 준다(권유 꼬리는 2026-12-07 해피토크 정리로 지움) */
-      note: notices.length ? '자격·금액은 원문 글을 열어 봐 주세요.' : '',
+      note: notices.length
+        ? '자격·금액은 원문 글을 열어 봐 주세요.'
+        : '공고 이름과 함께 "자격"·"마감"·"링크"·"서류"를 물으시면 그 칸만 뽑아 드려요.',
     };
   }
   /* 공고에서 못 찾았으면 자주 묻는 질문에서 찾아본다 — 공고가 먼저다(이 앱의 본업) */
@@ -1139,10 +1128,10 @@ function chatAnswerUnknown(q) {
   chatMissLog(q);
   const maybe = chatClarify(q);
   if (maybe.length) {
-    /* 후보 칩(asks)이 그 자리에서 되살리는 길이라 예시 권유 줄은 겹친다 — 2026-12-07 해피토크 정리로 지움(후보가 없는 아래 갈래는 남긴다) */
     return {
       text: '딱 맞는 답을 못 찾았어요. 혹시 이 중 하나인가요?',
       asks: maybe.map((m) => m.sch.name),
+      note: '아니라면 "지금 뭐 신청할 수 있어?", "마감 임박", "서류" 처럼 물어보셔도 돼요.',
     };
   }
   return {
@@ -1271,12 +1260,11 @@ async function chatAskAI(q) {
   if (!ok) return null;                               // 검사에 걸리면 없던 일로 — 안내봇 답이 나간다
 
   return {
-    /* 원문 그대로라는 말은 인용 머리(「— 공고 원문 그대로」)가, AI를 썼다는 말은 꼬리표(.chat-ai-tag)가 한다 — 여기선 되풀이하지 않는다 */
-    text: ok.lead || '질문에 가장 가까운 공고를 찾았어요.',
+    text: ok.lead || '질문에 가장 가까운 공고를 찾았어요. 아래는 공고 원문 문장 그대로예요.',
     quotes: ok.picks.filter((p) => p.quotes.length).map((p) => ({ name: p.m.sch.name, lines: p.quotes })),
     cards: ok.picks.map((p) => p.m),
     ai: true,
-    note: '금액·마감·자격은 원문에서 한 번 더 확인해 주세요.',
+    note: '공고를 고르는 데만 AI를 썼어요. 위 문장은 앱이 갖고 있는 공고 원문 그대로이고, 금액·마감·자격은 원문에서 한 번 더 확인해 주세요.',
   };
 }
 
@@ -1297,7 +1285,7 @@ function chatEsc(s) {
 function chatAnswerHtml(a) {
   const parts = [`<p class="chat-text">${chatEsc(a.text)}</p>`];
 
-  if (a.ai) parts.push('<p class="chat-ai-tag">🤖 AI가 정리한 답</p>');
+  if (a.ai) parts.push('<p class="chat-ai-tag">🤖 AI가 정리한 답 — 아래 공고 원문으로 확인하세요</p>');
 
   if (a.list && a.list.length) {
     parts.push(`<ul class="chat-list">${a.list.map((r) => `<li>${chatEsc(r)}</li>`).join('')}</ul>`);

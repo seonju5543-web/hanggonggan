@@ -193,6 +193,7 @@ function essayParticle(word, withBatchim, without) {
        focus,                   // [{say, re}] — 이 재단이 보는 것
        lengthWarn,              // essay-quality 가 '분량 벗어남'이라 했나 (불리언)
        ownWarn,                 // essay-quality 가 '직접 쓴 이야기 없음'이라 했나 (불리언)
+       ownNone,                 // 이 칸에 학생이 직접 친 한 줄(되묻기·자유 입력 own)이 하나도 없나 (불리언 · 2026-12-22)
      }]
    }
 
@@ -293,11 +294,19 @@ function essaySubmitChecklist(input) {
   }
 
   /* ⑥ 직접 쓴 이야기 — warn. essay-quality 판정을 그대로 쓴다.
-     🔴 여기도 글이 있는 칸만 본다(④와 같은 이유). */
+     🔴 여기도 글이 있는 칸만 본다(④와 같은 이유).
+     🔴 직접 친 한 줄이 **아예 없는** 칸은 ✓ 가 아니다 (2026-12-22 · 함정 ③과 같은 뿌리 — 확인하지 않은 것을 확인했다고 하지 않는다).
+        essay-quality 의 usesOwnMaterial 은 학생이 친 낱말이 글에 들어갔는지 대 보는데, 친 낱말이 0개면 대 볼 것이 없어
+        경고를 안 낸다 → 예전엔 키워드만 고른 초안(옮기기·AI)에도 「✓ 직접 쓴 이야기가 담겨 있어요」가 떴다.
+        없다고 단정하지도 않는다(학생이 칸에 손으로 다 썼을 수도 있다) — '확인하지 못했다'고만 말한다(빈 글과 같은 말). */
   const noOwn = written.filter((f) => f.ownWarn);
+  const noLine = written.filter((f) => f.ownNone);
   items.push(noOwn.length
     ? { id: 'own', label: '직접 쓴 이야기 담기', status: 'warn',
         detail: `${firstLabel(noOwn)} 칸에 직접 쓴 한 줄을 넣어 주세요` }
+    : noLine.length
+    ? { id: 'own', label: '직접 쓴 이야기 담기', status: 'warn',
+        detail: `${firstLabel(noLine)} 칸에 직접 쓴 한 줄이 없어 확인하지 못했어요` }
     : written.length
     ? { id: 'own', label: '직접 쓴 이야기 담기', status: 'pass', detail: '' }
     : { id: 'own', label: '직접 쓴 이야기 담기', status: 'warn', detail: '아직 글이 없어 확인하지 못했어요' });

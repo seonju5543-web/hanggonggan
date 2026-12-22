@@ -1577,7 +1577,8 @@ console.log('\n■ 신청 준비 시작 버튼 — 양식이 없어도 곧장 \'
 
 /* 2026-12 안내 글 정리 ③ — 서류 도우미 초안(generateEssay)의 [학업 계획]이 공고 기간(period)을 「… 동안」으로 잇는다. 상시 제도의 period 는
    기간이 아니라 안내라(data.js 「선발 공고별 상이 (재단 공지 확인)」·「매 학기 통합신청 (기간은 재단 공지 확인)」) 그대로 이으면 학생 지원서 첫 줄이
-   「선발 공고별 상이 (재단 공지 확인) 동안 …」 깨진 문장이 된다. 숫자가 든 기간만 잇는다(상세 시트 applySectionHtml 의 /\d/ 규칙과 같다).
+   「선발 공고별 상이 (재단 공지 확인) 동안 …」 깨진 문장이 된다. 숫자만 보면 모자란다(2026-12-22 리뷰) — 정식 등록의 period 는 거의 전부 접수 기간
+   (「접수 ~2027-01-05」)이라 「접수 ~2027-01-05 동안 …」이 된다. 학업 기간 꼴(숫자 + 학기·학년도·년 · 접수 기간 표식 없음)만 잇는다.
    진짜 함수를 떼어 표본 글자로 돌린다(실데이터에 기대지 않는다 · 상시 제도의 글자가 바뀌어도 이 표본은 그대로 잰다). */
 console.log('\n■ 서류 도우미 초안 — 기간이 아닌 글자를 「… 동안」으로 잇지 않는다 (2026-12)');
 {
@@ -1600,9 +1601,14 @@ console.log('\n■ 서류 도우미 초안 — 기간이 아닌 글자를 「…
   const NOT_PERIOD = ['선발 공고별 상이 (재단 공지 확인)', '매 학기 통합신청 (기간은 재단 공지 확인)', '상시 모집'];
   eq('🔴 기간이 아닌 안내 글자(숫자 없음)는 「… 동안」으로 잇지 않는다 — 학업 계획이 학생의 목표 문장으로 바로 시작한다',
     NOT_PERIOD.filter((p) => / 동안 /.test(plan(p)) || plan(p).includes(p) || !plan(p).startsWith('전공 공부를 이어가겠습니다.')), []);
-  eq('  숫자가 든 기간은 그대로 잇는다 · 모르는 기간(「원문 확인」)·빈 칸은 빼고 쓴다 (대조군)',
-    [plan('2026학년도 2학기').startsWith('2026학년도 2학기 동안 전공 공부를 이어가겠습니다.'), plan('접수 기간 원문 확인').startsWith('전공 공부를 이어가겠습니다.'), plan('').startsWith('전공 공부를 이어가겠습니다.')],
-    [true, true, true]);
+  eq('  학업 기간 꼴(학기·학년도)은 그대로 잇는다 · 모르는 기간(「원문 확인」)·빈 칸은 빼고 쓴다 (대조군)',
+    [plan('2026학년도 2학기').startsWith('2026학년도 2학기 동안 전공 공부를 이어가겠습니다.'), plan('2027학년도 1학기').startsWith('2027학년도 1학기 동안 전공 공부를 이어가겠습니다.'),
+      plan('접수 기간 원문 확인').startsWith('전공 공부를 이어가겠습니다.'), plan('').startsWith('전공 공부를 이어가겠습니다.')],
+    [true, true, true, true]);
+  /* 🔴 접수 기간은 숫자가 있어도 학업 기간이 아니다(2026-12-22 리뷰 — 마감 전 정식 등록 대부분의 period 가 「접수 ~YYYY-MM-DD」 꼴) */
+  const APPLY_PERIOD = ['접수 ~2027-01-05', '신청 2026.7.6(월) ~ 8.31(월) 18:00', '2026년 하반기 (신청 2026.7.2 ~ 7.12)', '접수 기간 ~2026-12-31'];
+  eq('  🔴 접수 기간 글자(접수·신청·「~」)는 숫자가 있어도 「… 동안」으로 잇지 않는다',
+    APPLY_PERIOD.filter((p) => / 동안 /.test(plan(p)) || plan(p).includes(p) || !plan(p).startsWith('전공 공부를 이어가겠습니다.')), []);
 }
 
 /* 2026-10-13 — 공고별 지원문서. 개발자 결정: *"앱 자체 문서는 있는 게 맞다 — 없으면 「신청 준비 시작」을 눌렀을 때 바로 신청내역으로
@@ -1633,13 +1639,13 @@ console.log('\n■ 공고별 지원문서 — 앱 양식이 없는 등록 공고
   eq('  원문이 자유 양식이라 확인한 공고(prepDoc)만 둘째 줄이 "그대로 제출할 수 있다"',
     (() => { const t = eng.buildPrepTemplate({ ...base, prepDoc: true }); return [t.prepKind, /그대로 제출할 수 있습니다/.test(t.lead)]; })(), ['free', true]);
   const withAtt = { ...base, attachments: [{ name: '붙임1 장학생 신청서.hwp', url: 'https://e.ac.kr/f.hwp' }] };
-  eq('  첨부 신청서가 있으면 둘째 줄이 "옮겨 적을 내용 · 제출은 원본 양식으로"',
+  eq('  첨부 신청서가 있으면 둘째 줄이 "원본 양식에 옮겨 적어 제출"',
     (() => { const t = eng.buildPrepTemplate(withAtt); return [t.prepKind, /원본 양식/.test(t.lead), /그대로 제출/.test(t.lead)]; })(), ['attached', true, false]);
   eq('  순서 — 원문 확인(prepDoc) > 원문이 말한 접수 방법(메일 > 포털) > 첨부 신청서 > 모름 (submitChannelKind 와 같은 결정 · 리뷰)',
     [eng.buildPrepTemplate({ ...withAtt, prepDoc: true }).prepKind, eng.buildPrepTemplate({ ...base, applyPortal: 'x', applyEmail: 'a@b.kr' }).prepKind,
       eng.buildPrepTemplate({ ...base, applyPortal: 'x' }).prepKind, eng.buildPrepTemplate({ ...withAtt, applyPortal: 'x' }).prepKind, eng.buildPrepTemplate({ ...withAtt, applyEmail: 'a@b.kr' }).prepKind],
     ['free', 'email', 'portal', 'portal', 'email']);
-  eq('  메일·포털 둘째 줄은 "옮겨 적을·붙여 넣을 내용"이라 말하고 그대로 제출이라 하지 않는다 (그대로 제출은 free 만)',
+  eq('  메일·포털 둘째 줄은 "옮겨 적어 메일로 제출"·"붙여 넣을 답"이라 말하고 그대로 제출이라 하지 않는다 (그대로 제출은 free 만)',
     ['email', 'portal'].map((k) => eng.buildPrepTemplate({ ...base, [k === 'email' ? 'applyEmail' : 'applyPortal']: 'x' }).lead).map((t) => /그대로 제출/.test(t) || !/옮겨 적|붙여 넣/.test(t)), [false, false]);
   /* 다리가 data.js 를 싣는가 — 안 실으면 첨부 판정이 forms.js 의 물러나는 규칙으로만 재어져 isApplicationForm 을 바꿔도 여기가 안 빨개진다(리뷰) */
   eq('  Node 다리(form-engine-node)가 data.js 의 isApplicationForm 을 실어 브라우저와 같은 갈래를 잰다',

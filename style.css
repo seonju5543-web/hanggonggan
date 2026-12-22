@@ -1794,6 +1794,15 @@ textarea.essay-fu-in { width: 100%; font-size: var(--t-sm); line-height: 1.6; pa
 .essay-nudge h4 { margin-bottom: 6px; }
 .essay-nudge .dp-note { text-align: left; line-height: 1.6; margin-bottom: 10px; }
 
+/* 직접 쓴 한 줄이 없을 때만 나오는 독려(개발자 지시 2026-08-23 · essay.js .essay-urge) — 2026-12-22 되살림.
+   여백은 토큰으로(옛 6px·9px 11px → --space-6 · --space-8 --space-12) — 여백 톱니(ui-tone)를 늘리지 않는다 */
+.essay-urge {
+  text-align: left; line-height: 1.6; margin-top: var(--space-6);
+  padding: var(--space-8) var(--space-12); border-radius: var(--radius-sm);
+  background: var(--primary-weak); color: var(--text-sub);
+}
+.essay-urge b { color: var(--primary-dark); }
+
 /* 글이 들어간 칸은 눈에 띄게 — 학생이 '이건 내가 쓴 글'로 착각하면 안 된다 */
 textarea.essay-drafted { border-color: var(--primary); background: #fffefc; line-height: 1.7; }
 .essay-flag { color: var(--primary); font-weight: 600; margin-top: 6px; text-align: left; }

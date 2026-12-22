@@ -166,7 +166,7 @@ function essayRenderAids(field, sch) {
   box.querySelectorAll(`.essay-controls[data-for="${fid}"], .essay-diff[data-for="${fid}"], .essay-tips[data-for="${fid}"]`)
     .forEach((x) => x.remove());
 
-  let anchor = box.querySelector('.essay-flag') || el;
+  let anchor = box.querySelector('.essay-urge') || box.querySelector('.essay-flag') || el;
   const after = (node) => { anchor.insertAdjacentElement('afterend', node); anchor = node; };
 
   /* 컨트롤 — 되돌릴 판이 있거나, 방금 바뀐 곳이 있을 때만 */
@@ -217,11 +217,11 @@ function essayUndo(field, sch) {
   el.rows = Math.min(18, Math.max(4, Math.ceil((prev.text.length || 40) / 40)));
   /* 되돌리면 '바뀐 곳'은 뜻을 잃는다 — 지운다 */
   delete essayLastChange[field.id];
-  /* 되돌아간 판이 AI 초안이 아니었으면(=학생 글이거나 빈 칸) '✨ AI 초안' 표시를 정리한다.
+  /* 되돌아간 판이 AI 초안이 아니었으면(=학생 글이거나 빈 칸) '✨ AI 초안' 표시·독려를 정리한다.
      그 판도 AI 초안이었으면(여러 번 AI로 고친 경우) 표시를 그대로 둔다. */
   if (!prev.drafted) {
     el.classList.remove('essay-drafted');
-    el.parentElement.querySelectorAll('.essay-flag').forEach((x) => x.remove());
+    el.parentElement.querySelectorAll('.essay-flag, .essay-urge').forEach((x) => x.remove());
   }
   essayRenderAids(field, sch);
   if (typeof toast === 'function') toast('되돌렸어요');
@@ -263,7 +263,7 @@ function essayMaterialLevel(fieldId, target) {
 
 const ESSAY_GAUGE_TEXT = {
   low:  { word: '부족', msg: '키워드를 누르면 열리는 칸에 <b>한 줄</b> 적어 주세요.' },
-  some: { word: '조금 더', msg: '직접 겪은 이야기를 <b>한 줄</b> 더 적어 주세요.' },
+  some: { word: '조금 더', msg: '조금만 더 있으면 좋아요 — 직접 겪은 이야기 <b>한 줄</b>이 글을 살아 있게 만들어요.' },   // 까닭은 남긴다(2026-08-23 독려 장치 · 2026-12-22 되살림)
   full: { word: '충분', msg: '' },
 };
 function essayGaugeHtml(m) {
@@ -333,6 +333,8 @@ function essaySubmitFields(tpl, sch, getText) {
       focus,
       lengthWarn: !!lenCode && warns.some((w) => w.code === lenCode),
       ownWarn: !!ownCode && warns.some((w) => w.code === ownCode),
+      /* 직접 친 한 줄이 하나도 없으면 essay-quality 는 대 볼 낱말이 없어 경고를 안 낸다 — 점검표가 ✓ 를 내지 않게 따로 알린다(essay-submit-check ⑥ · 2026-12-22) */
+      ownNone: !essayAskAnswers(f.id).some((a) => a.own),
     };
   });
 }
@@ -596,7 +598,7 @@ function essayRulesBannerHtml(sch) {
   const items = r.lines.slice(0, 5).map((l) =>
     `<li class="${위험.test(l) ? 'essay-rule-danger' : ''}">${esc(l)}</li>`).join('');
   return `<div class="essay-rules-banner">` +
-    `<b>이 공고의 작성 규정</b>` +
+    `<b>이 공고의 작성 규정 — 꼭 지켜야 해요</b>` +
     (r.blind ? `<p class="essay-rule-danger"><b>블라인드 심사</b>: 학교 이름을 쓰면 심사에서 제외돼요.` +
       `${/* 2026-11-21 개발자 지시로 지움(학생이 읽지 않는 안내) */ ''}</p>` : '') +
     (items ? `<ul>${items}</ul>` : '') +
@@ -682,14 +684,16 @@ async function essaySend(tpl, sch, btn) {
 
   /* 🔴 직접 쓴 한 줄이 하나도 없으면 한 번만 세운다 (개발자 지시 2026-08-23).
      막지 않는다 — 학생을 가두는 것은 이 앱의 방식이 아니다. 다시 누르면 그대로 만든다.
-     문구는 앱의 부족함을 말하지 않는다 — 없는 것과 적을 곳만 말한다(학생이 얻을 것은 되묻기 안내 ESSAY_FU_INFO). */
+     문구는 앱의 부족함이 아니라 **학생이 얻을 것**을 말한다.
+     머리(「한 줄만 더 적어 보시겠어요?」)와 까닭 문장은 개발자가 말투까지 정한 글자다(2026-08-23 · 커밋 2fc875013) — 줄이지 않는다. */
   const anyOwn = fields.some((f) => essayAskAnswers(f.id).some((a) => a.own));
   if (!anyOwn && !btn.dataset.nudged) {
     btn.dataset.nudged = '1';
     document.getElementById('essay-nudge')?.remove();
     btn.insertAdjacentHTML('beforebegin', `<div class="dp-block essay-nudge" id="essay-nudge">
-      <h4>직접 쓴 한 줄이 없어요</h4>
-      <p class="dp-note">위 <b>키워드를 누르면 열리는 칸</b>에 한 줄 적어 주세요. 그대로 만들려면 다시 눌러 주세요.</p>
+      <h4>한 줄만 더 적어 보시겠어요?</h4>
+      <p class="dp-note">직접 겪으신 이야기가 한 줄 들어가면 재단이 눈여겨보는 부분이 훨씬 분명해집니다.
+        위 <b>키워드를 누르면 열리는 칸</b>에 한 줄 적어 주세요. 그대로 만들려면 다시 눌러 주세요.</p>
       <button class="btn btn-outline" id="btn-essay-nudge-go">적으러 가기</button>
     </div>`);
     document.getElementById('btn-essay-nudge-go').addEventListener('click', () => {
@@ -791,9 +795,18 @@ async function essaySend(tpl, sch, btn) {
     el.value = d.text;
     el.classList.add('essay-drafted');
     el.rows = Math.min(18, Math.max(6, Math.ceil(d.text.length / 40)));
-    el.parentElement.querySelectorAll('.essay-flag, .essay-fix').forEach((x) => x.remove());
+    el.parentElement.querySelectorAll('.essay-flag, .essay-fix, .essay-urge').forEach((x) => x.remove());
     el.insertAdjacentHTML('afterend',
       `<p class="dp-note essay-flag">AI 초안이에요 — ${esc(essayCfg('notice', '반드시 읽고 고쳐서 제출하세요.'))}</p>`);
+    /* 🔴 직접 쓴 한 줄이 없을 때만 독려한다 (개발자 지시 2026-08-23 — 있을 때
+       칭찬하는 문구는 넣지 않는다). 앱의 부족함이 아니라 학생이 얻을 것을 말한다.
+       (2026-12 안내 글 정리가 지웠던 것을 2026-12-22 되살렸다 — 08-23 개발자가 고른 독려 장치다) */
+    const hasOwn = ((payload.fields.find((x) => x.key === d.key) || {}).asks || []).some((a) => a.own);
+    if (!hasOwn) {
+      el.parentElement.querySelector('.essay-flag').insertAdjacentHTML('afterend',
+        `<p class="dp-note essay-urge">직접 적은 이야기가 아직 없습니다. 위 보기를 눌러 열리는 칸에
+         <b>한 줄만 더하면</b> 심사위원에게 전해지는 인상이 크게 달라집니다.</p>`);
+    }
     /* 바뀐 곳(diff) · 되돌리기 · '고칠 곳' 팁을 한 번에 그린다.
        🔴 '고칠 곳'은 서버 응답(d.quality)을 베끼지 않고 essay-quality.js 의 qualityCheck 로
           화면에서 다시 계산한다 — 서버가 쓰는 것과 **같은 함수·같은 규칙집**이라 값이 갈리지 않고,
