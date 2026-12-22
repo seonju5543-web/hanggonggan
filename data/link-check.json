@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T19:48:36.726Z",
+ "updatedAt": "2026-12-22T02:49:04.065Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -121,6 +121,13 @@
    "title": "경상북도 영주시청 귀농인 대학생 자녀 장학금",
    "round": "2026-12-31"
   },
+  "id:kosaf-2000390001": {
+   "url": "https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view",
+   "at": "2026-12-22",
+   "src": "robot",
+   "title": "2027년 제18회 행복영도장학회 장학생 선발 공고문",
+   "round": "2027-01-08"
+  },
   "id:kosaf-2700068003": {
    "url": "https://www.yongwoon.co.kr/board/?mod=document&uid=317",
    "at": "2026-12-11",
@@ -190,13 +197,6 @@
    "src": "robot",
    "title": "2027년제14회(재)중구장학회장학생선발공고",
    "round": "2027-01-08"
-  },
-  "id:kosaf-2704166003": {
-   "url": "https://medicine.snu.ac.kr/fnt/nac/selectNoticeDetail.do?bbsId=BBSMSTR_000000000001&nttId=32266",
-   "at": "2026-12-18",
-   "src": "robot",
-   "title": "암연구장학생-선발-안내학생용",
-   "round": "2026-12-18"
   }
  }
 }

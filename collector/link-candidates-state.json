@@ -291,6 +291,32 @@
   "verifiedAt": "2026-11-27",
   "also": []
  },
+ "kosaf|2000390001|https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view": {
+  "ds": "kosaf",
+  "key": "2000390001",
+  "url": "https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view",
+  "source": "search",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "(재)행복영도장학회 2027년 제18회 장학생 선발 공고",
+  "firstAt": "2026-12-22",
+  "lastAt": "2026-12-22",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-08",
+  "decidedAt": "2026-12-22",
+  "verifiedAt": "2026-12-22",
+  "also": []
+ },
  "kosaf|2000423012|https://www.jincheon.go.kr/jcjh/sub.do?menukey=3464&mode=view&no=974401097": {
   "ds": "kosaf",
   "key": "2000423012",
@@ -517,6 +543,22 @@
   "round": "2026-12-31",
   "nextAt": "2026-11-22"
  },
+ "kosaf|2700071011|board:https://www.ycsf.or.kr/open/notice/list.html": {
+  "ds": "kosaf",
+  "key": "2700071011",
+  "url": "",
+  "board": "https://www.ycsf.or.kr/open/notice/list.html",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-22",
+  "lastAt": "2026-12-22",
+  "tries": 1,
+  "status": "rejected",
+  "why": "그 사이트 robots.txt 가 게시판 훑기를 막음 — 글 주소로 다시 적어 주세요",
+  "checks": {},
+  "round": "2027-03-10",
+  "decidedAt": "2026-12-22"
+ },
  "kosaf|2700317001|board:https://kmc.or.kr/hq-system/seongyogug/%ec%84%a0%ea%b5%90%ea%b5%ad-%ea%b2%8c%ec%8b%9c%ed%8c%90": {
   "ds": "kosaf",
   "key": "2700317001",
@@ -686,31 +728,6 @@
   },
   "round": "2027-01-15",
   "nextAt": "2026-12-29"
- },
- "kosaf|2700724005|https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212": {
-  "ds": "kosaf",
-  "key": "2700724005",
-  "url": "https://www.gnu.ac.kr/international/na/ntt/selectNttInfo.do?nttSn=8232642&mi=8212",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "2026년 도내 대학 해외교환 장학생 모집·선발 공고",
-  "firstAt": "2026-11-16",
-  "lastAt": "2026-11-16",
-  "tries": 1,
-  "status": "rejected",
-  "why": "그 공고의 사이트가 아님(gnu.ac.kr)",
-  "checks": {
-   "C": "ok",
-   "L": "weak",
-   "H": "fail",
-   "T": "ok",
-   "R": "ok",
-   "X": "ok",
-   "P": "ok"
-  },
-  "round": "2026-12-18",
-  "decidedAt": "2026-11-16",
-  "also": []
  },
  "kosaf|2700838002|board:https://www.woonkyung.or.kr/blog/categories/program1": {
   "ds": "kosaf",
