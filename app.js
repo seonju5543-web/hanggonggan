@@ -1396,13 +1396,17 @@ function showScreen(name, opts) {
   if (typeof resumeSaveScroll === 'function' && currentScreen && currentScreen !== name) {
     resumeSaveScroll(currentScreen, appScroller().scrollTop);
   }
-  ['onboarding', 'home', 'explore', 'activities', 'applications', 'community', 'my', 'myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'].forEach((n) => {
+  /* 커뮤니티 안쪽 화면 아홉(SC_PAGES · app-sheet.js 한 곳 — 2026-12-22 재설계 R1)도 같은 목록에 든다 */
+  ['onboarding', 'home', 'explore', 'activities', 'applications', 'community', 'my', ...SC_PAGES, 'myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'].forEach((n) => {
     $(`#screen-${n}`).hidden = n !== name;
   });
-  $('#bottom-nav').hidden = name === 'onboarding' || name === 'formfill';   // 양식 채우기는 쪽 그림이 화면을 다 써야 한다(formfill.js)
+  /* 양식 채우기는 쪽 그림이 화면을 다 써야 한다(formfill.js) · 커뮤니티의 글·방·쓰기 화면은 그 자리에 아래 고정 줄이 온다(SC_PAGES_FULL — 마스코트도 같이 숨는다: chat.js chatSyncFab · social.css) */
+  $('#bottom-nav').hidden = name === 'onboarding' || name === 'formfill' || SC_PAGES_FULL.includes(name);
+  $('#app').classList.toggle('on-sc-full', SC_PAGES_FULL.includes(name));
   /* 설정·휴지통은 MY 안쪽 화면이라 아래 탭에서 **MY 가 켜진 채**로 둔다 —
-     아무 탭도 안 켜져 있으면 학생이 지금 어디에 있는지 알 수 없다. */
-  const navOn = ['myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms'].includes(name) ? 'my' : (name === 'formfill' ? 'applications' : name === 'postreq' ? 'home' : name);
+     아무 탭도 안 켜져 있으면 학생이 지금 어디에 있는지 알 수 없다. 커뮤니티 안쪽 화면은 「커뮤니티」가 켜진 채. */
+  const navOn = ['myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms'].includes(name) ? 'my'
+    : SC_PAGES.includes(name) ? 'community' : (name === 'formfill' ? 'applications' : name === 'postreq' ? 'home' : name);
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.nav === navOn));
 
   /* 🔴 안쪽 화면(설정·휴지통)은 **방향이 있는** 움직임으로 들어온다 (2026-09-11 개발자 지시).
@@ -1411,7 +1415,7 @@ function showScreen(name, opts) {
         style.css 에서 **이 규칙이 뒤에 와야** 이긴다(같은 굵기면 나중 것이 이긴다).
      ⚠️ 클래스를 떼었다 붙이는 것만으로는 다시 안 돈다 — 브라우저가 '바뀐 게 없다'고 본다.
         중간에 offsetWidth 를 한 번 읽어 강제로 끊어 준다. */
-  const SUB = ['myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'];
+  const SUB = [...SC_PAGES, 'myinfo', 'mydocs', 'mysaved', 'settings', 'trash', 'terms', 'logins', 'faq', 'support', 'perms', 'formfill', 'postreq'];
   /* 🔴 안쪽 화면에서는 **가로 손짓이 우리 것**이라고 앱 전체에 표시해 둔다 (2026-09-12).
      짧은 화면 아래 빈 자리는 화면이 아니라 `#app` 이라, 화면에만 주면 거기서 시작한
      손짓을 브라우저가 세로 스크롤로 가져간다. 안쪽 화면일 때만 켜는 이유는 style.css 에. */
@@ -1431,8 +1435,10 @@ function showScreen(name, opts) {
   if (name === 'explore') renderExplore();
   if (name === 'activities') renderActivities();
   if (name === 'applications') renderApplications();
-  /* 커뮤니티(2026-11-28) — social.js 는 app.js 뒤에 실리므로 있을 때만 부른다. 꺼져 있으면 이 화면으로 오는 단추가 없다 */
-  if (name === 'community' && typeof renderCommunity === 'function') renderCommunity();
+  /* 커뮤니티(2026-11-28) — social.js 는 app.js 뒤에 실리므로 있을 때만 부른다. 꺼져 있으면 이 화면으로 오는 단추가 없다.
+     🔴 안쪽 화면(글·방 …)에서 **돌아올 때는**(opts.keep · social.js scNavBack) 다시 그리지 않는다 — 다시 그리면 목록을 새로 받고
+        보던 자리를 잃는다(재설계 R1 · synthesis 9절 7). 숨겼다 보이기만 하므로 목록이 그대로 있다. */
+  if (name === 'community' && !o.keep && typeof renderCommunity === 'function') renderCommunity();
   if (name === 'my' || name === 'myinfo' || name === 'mydocs' || name === 'mysaved') renderMy();
   if (name === 'settings') renderSettings();
   if (name === 'trash') renderTrash();
@@ -2985,6 +2991,7 @@ if (typeof installPullToRefresh === 'function') {
     isBlocked: () => {
       if (!state.profile) return true;                        // 온보딩 중
       if (!$('#screen-onboarding').hidden) return true;
+      if ($('#app').classList.contains('on-sc-full')) return true;   // 커뮤니티 글·방·쓰기 화면 — 당기면 장학 자료를 받고 아래 고정 줄이 같이 밀렸다(synthesis S5-8)
       return !!document.querySelector(
         '#notify-sheet:not([hidden]), #detail-sheet:not([hidden]), '
         + '.sheet-backdrop:not([hidden]), .wallet-pop:not([hidden]), #chat-sheet:not([hidden])');

@@ -22,7 +22,7 @@
 .sc-lead { font-size: var(--t-sm); color: var(--text-sub); line-height: 1.7; margin-bottom: var(--sp-2); }
 .sc-h { font-size: var(--t-md); font-weight: 800; color: var(--text); margin: var(--sp-3) 0 var(--sp-1); }
 /* 시트 안의 작은 제목(「댓글 3」·「주선 팀 2/3」) — 앱 공통의 옅은 회색은 읽어야 하는 글자에는 흐리다 */
-.sc-sheet h4.sc-h { color: var(--text-sub); }
+.sc-sheet h4.sc-h, [data-sc-page] h4.sc-h { color: var(--text-sub); }
 .sc-wide { width: 100%; margin-bottom: var(--sp-2); padding-top: var(--space-12); padding-bottom: var(--space-12); }
 .sc-sub { margin-bottom: var(--sp-2); }
 /* 위쪽 탭 다섯 — **글자 탭 + 밑줄**(2026-12-05 디자인 개선 ①). 전에는 탭도 아래 칩도 같은 알약이라 두 줄의 위계가 없었다.
@@ -78,10 +78,11 @@
 .sc-armed, .chip.sc-armed, .btn.sc-armed, .btn-link.sc-armed { color: var(--red); border-color: var(--red); }
 /* 아직 누를 수 없는 단추(고를 것을 안 골랐다 — 신고 까닭 · 재설계 S8) — disabled 가 아니라 aria-disabled 라 초점은 받는다(낭독기가 단추를 찾는다).
    눌러도 요청이 없고 빠진 칸으로 초점이 간다(social.js) · 꼴은 앱의 꺼진 단추처럼 */
-.sc-sheet .btn[aria-disabled="true"], .sc-sheet .btn[aria-disabled="true"]:hover, .sc-sheet .btn[aria-disabled="true"]:active {
+.sc-sheet .btn[aria-disabled="true"], .sc-sheet .btn[aria-disabled="true"]:hover, .sc-sheet .btn[aria-disabled="true"]:active,
+[data-sc-page] .btn[aria-disabled="true"], [data-sc-page] .btn[aria-disabled="true"]:hover, [data-sc-page] .btn[aria-disabled="true"]:active {
   background: var(--rule); color: var(--text-weak); border-color: transparent; box-shadow: none; transform: none; cursor: not-allowed; }
 /* 서버에 다녀오는 동안 */
-.sc-sheet [aria-busy="true"], #community-body [aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.sc-sheet [aria-busy="true"], #community-body [aria-busy="true"], [data-sc-page] [aria-busy="true"] { opacity: 0.6; cursor: progress; }
 .sc-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-2); margin-bottom: var(--sp-2); scrollbar-width: none; }
 .sc-scroll::-webkit-scrollbar { display: none; }
 .sc-scroll .chip { white-space: nowrap; flex: none; }
@@ -149,14 +150,14 @@
    색은 하는 일로 가른다(F42): 이어 가는 일(답글·채택)은 파랑, 물리는 일(신고·지우기·나가기)은 회색. 전에는 「답글」과 「신고」가 같은 회색 밑줄이었다 */
 .sc-item-acts .btn-link, .sc-cmt-acts .btn-link, .sc-msg-foot .btn-link, .sc-room-actions .btn-link, .sc-seat .btn-link, .sc-attach-acts .btn-link, .sc-note .btn-link, .sc-reply-to .btn-link, .sc-bar .btn-link {
   font-size: var(--t-xs); color: var(--text-sub); background: none; border: 0; padding: 0; min-height: 0; cursor: pointer; }
-.sc-sheet .btn-link, #community-body .btn-link, .sc-attach .btn-link, .sc-purse { position: relative; }
-.sc-sheet .btn-link::after, #community-body .btn-link::after, .sc-attach .btn-link::after, .sc-purse::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1) calc(var(--space-8) * -1); }
-.sc-sheet .btn-link:active, #community-body .btn-link:active, .sc-attach .btn-link:active { color: var(--accent); }
+.sc-sheet .btn-link, #community-body .btn-link, [data-sc-page] .btn-link, .sc-attach .btn-link, .sc-purse { position: relative; }
+.sc-sheet .btn-link::after, #community-body .btn-link::after, [data-sc-page] .btn-link::after, .sc-attach .btn-link::after, .sc-purse::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1) calc(var(--space-8) * -1); }
+.sc-sheet .btn-link:active, #community-body .btn-link:active, [data-sc-page] .btn-link:active, .sc-attach .btn-link:active { color: var(--accent); }
 .btn-link.sc-link-go { color: var(--accent); font-weight: 600; text-decoration: none; }
 .sc-bar .btn-link { font-size: var(--t-sm); }
 .sc-seat .sc-peek { margin-top: var(--space-8); padding: var(--space-12) var(--space-16); font-size: var(--t-sm); }
 /* 휴대폰 브라우저가 누른 자리에 칠하는 파란 사각형을 끈다 — 누름 표시는 글자색으로 한다(앱 공통 규칙) */
-.sc-post, .sc-tab, .sc-room-row, .sc-attach-row, .sc-check, .sc-purse, .sc-sheet .btn-link, #community-body .btn-link, .sc-attach .btn-link, .sc-msg { -webkit-tap-highlight-color: transparent; }
+.sc-post, .sc-tab, .sc-room-row, .sc-attach-row, .sc-check, .sc-purse, .sc-sheet .btn-link, #community-body .btn-link, [data-sc-page] .btn-link, .sc-attach .btn-link, .sc-msg { -webkit-tap-highlight-color: transparent; }
 /* 시트 제목 바로 아래 — 상자·입력칸이 제목에 붙지 않게 */
 .sc-sheet .sheet-title + .sc-cost, .sc-sheet .sheet-title + .field, .sc-sheet .sheet-title + .sc-lead, .sc-sheet .sheet-title + .sc-post-ref, .sc-sheet .sheet-title + .sc-post-meta { margin-top: var(--sp-2); }
 .sc-body { font-size: var(--t-md); color: var(--text); line-height: 1.7; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; margin: var(--space-6) 0; }
@@ -237,3 +238,40 @@
 .bottom-nav.nav-six .nav-item { font-size: var(--t-2xs); letter-spacing: var(--track-text); }
 .nav-item { position: relative; }
 .nav-dot { position: absolute; top: var(--space-4); left: calc(50% + var(--space-8)); width: var(--space-8); height: var(--space-8); border-radius: var(--radius-pill); background: var(--red); }
+
+/* ══ 커뮤니티 안쪽 화면 (2026-12-22 · 커뮤니티 재설계 R1 · docs/designs/community-research/synthesis.md S4·S5·S6) ══════════
+   글·모집 글·과팅 글·대화방·대화 목록·내 활동·공고 모아 보기·지갑 전체·쓰기 — index.html 의 [data-sc-page] 화면 아홉.
+   앱의 안쪽 화면 장치를 그대로 쓴다: 머리 .sub-header-stick(따라다닌다) · 오른쪽에서 들어옴(screen-in) · 오른쪽으로 쓸어 뒤로(app-sheet.js).
+   여기에는 커뮤니티 몫만 둔다 — 머리의 제목 두 줄 · 몸 · 아래 고정 줄 · 마스코트 숨김. */
+/* 글·방·쓰기 화면(app.js showScreen 이 #app 에 on-sc-full) — 아래 탭이 숨으니 그 자리(.app 아래 여백 = 탭 + 마스코트)를 비워 둘 까닭이 없다 */
+#app.on-sc-full { padding-bottom: 0; }
+/* 🔴 마스코트도 숨는다 — 아래 고정 줄(댓글 · 말 입력)과 겹친다. chat.js 가 아래 탭을 따라 숨기지만(chatSyncFab) 대장님 파일은
+   고치지 않고(2026-08-29 지시) 화면 표식으로 한 번 더 묶는다 — 그쪽 규칙이 바뀌어도 이 화면에서는 안 뜬다 */
+#app.on-sc-full .chat-fab, #app.on-sc-full .chat-hint { display: none !important; }
+/* 머리줄을 화면 맨 위에 붙인다(안쪽 화면 머리는 따라다니는 줄이라 위에 빈 띠를 두지 않는다) · 가로 손짓은 뒤로 쓸기 몫(style.css 안쪽 화면 여섯과 같다) */
+.screen[data-sc-page] { display: flex; flex-direction: column; padding-top: 0; padding-bottom: 0; touch-action: pan-y; }
+/* 아래 고정 줄이 있는 화면은 보이는 칸을 다 채운다 — 글이 짧아도 댓글 줄은 화면 바닥에 선다(S6 · board-ux-compare BD-01 ③) */
+#app.on-sc-full > .screen[data-sc-page] { min-height: 100%; }
+/* 머리 — ‹ · 제목(+ 작은 둘째 줄: 학교 · 「모든 학교」 · 상대) · 오른쪽 아이콘 자리(⋮ · 종은 분야 단계에서). 제목은 한 줄, 넘치면 말줄임 */
+.sc-page-head { gap: var(--space-8); }
+.sc-page-name { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }
+.sc-page-head h2 { font-size: var(--t-lg); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 화면을 열면 초점이 제목으로 온다(낭독기가 어느 화면에 왔는지 읽는다 · tabindex="-1") — 누르는 것이 아니라 테두리는 그리지 않는다 */
+.sc-page-head h2:focus { outline: none; }
+.sc-page-sub { font-size: var(--t-xs); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-page-acts { flex: none; display: flex; align-items: center; gap: var(--space-4); margin-right: calc(var(--space-8) * -1); }
+.sc-page-acts:empty { display: none; }
+.sc-page-body { flex: 1; min-width: 0; padding-bottom: var(--space-16); }
+/* 아래 고정 줄은 하나뿐(S6) — 화면 바닥에(키보드가 오르면 그 바로 위 · keyboard-fit.js) 붙고 홈 막대만큼 띄운다.
+   좌우 끝까지 덮어 글이 옆으로 비치지 않게(.sub-header-stick 과 같은 꾀) · 위 경계는 머리줄과 같은 가는 선 */
+.sc-page-foot { position: sticky; bottom: 0; z-index: 5; margin: 0 calc(var(--space-20) * -1);
+  padding: var(--space-8) var(--space-20) calc(var(--space-8) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+.sc-page-foot .sc-cmt-form { position: static; padding: 0; background: none; }
+/* 글 화면의 몸 — 꼬리표 → 제목 → 메타 → 붙은 공고 → 본문(S6) */
+.sc-tags { margin-top: var(--space-4); }
+.sc-page-title { font-size: var(--t-xl); font-weight: 800; line-height: 1.4; color: var(--text); letter-spacing: var(--track-text); word-break: keep-all; overflow-wrap: break-word; margin: var(--space-4) 0 var(--space-6); }
+/* 메타는 읽는 글자다 — 옅은 회색(--text-weak 3.7:1) 대신 --text-sub(7.4:1 · S14 · 목록 줄은 공용 부품 단계에서 같이) */
+[data-sc-page] .sc-post-meta { color: var(--text-sub); }
+[data-sc-page] .sc-post-meta + .sc-post-ref { margin: var(--space-6) 0 0; }
+/* 비었을 때 한 줄(S9) — 「아직 댓글이 없어요」 */
+.sc-none { font-size: var(--t-sm); color: var(--text-sub); padding: var(--space-12) 0; }

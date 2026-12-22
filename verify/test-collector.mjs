@@ -21722,8 +21722,8 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
     const assets = sw.slice(sw.indexOf('const ASSETS = ['), sw.indexOf('];', sw.indexOf('const ASSETS = [')));
     eq('  서비스워커 ASSETS 에 새 파일 여섯', ['social.css', 'social-config.js', 'social.js', 'social-community.js', 'social-team.js', 'social-gating.js'].filter((f) => !assets.includes(`'${f}'`)), []);
   }
-  eq('  app.js showScreen 이 community 화면을 알고(목록) · social.js 가 있을 때만 그린다',
-    [/'applications', 'community', 'my'/.test(rd('app.js')), /if \(name === 'community' && typeof renderCommunity === 'function'\) renderCommunity\(\);/.test(rd('app.js'))], [true, true]);
+  eq('  app.js showScreen 이 community 화면을 알고(목록) · social.js 가 있을 때만 그린다 · 안쪽 화면에서 돌아올 때(keep)는 다시 그리지 않는다(목록을 다시 받지 않는다 · 재설계 R1)',
+    [/'applications', 'community', 'my'/.test(rd('app.js')), /if \(name === 'community' && !o\.keep && typeof renderCommunity === 'function'\) renderCommunity\(\);/.test(rd('app.js'))], [true, true]);
   /* ③ 꺼져 있으면 요청 0건 — 앱이 부르는 갈고리 넷을 실제로 돌려 본다 */
   {
     let fetched = 0, proceeded = 0;
@@ -21776,8 +21776,13 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
         cli.indexOf("if (typeof socialForget === 'function')") > 0 && cli.indexOf("if (typeof socialForget === 'function')") < cli.indexOf('/rest/v1/profiles?user_id=eq.${encodeURIComponent(u.userId)}`, { method: \'DELETE\' }')], [true, true]);
     eq('  공고 시트 — 활동 시트·장학 시트가 연 뒤에 커뮤니티 줄을 붙인다(있을 때만)',
       /* 활동 시트는 연 직후에 다른 연결(「신청 준비」 단추 — 2026-12-01 6-2)이 한 줄 끼어 있다 — '연 뒤에'(순서)만 본다 */
-      [/openSheetShell\(\);[\s\S]{0,400}?if \(typeof socialSheetAttach === 'function'\) socialSheetAttach\(\{ kind: 'activity', id: n\.id \|\| n\.url, title: parts\.title \}\);/.test(act),
+      [/openSheetShell\(\);[\s\S]{0,400}?if \(typeof socialSheetAttach === 'function'\) socialSheetAttach\(\{ kind: 'activity', id: n\.id \|\| n\.url, title: parts\.title, url \}\);/.test(act),   // url — 글 화면에서 돌아올 때 이 시트를 다시 연다(재설계 R1)
         /openSheetShell\(opts && opts\.keepScroll\);\s*\/\*[^*]*\*\/\s*if \(typeof socialSheetAttach === 'function'\) socialSheetAttach\(\{ kind: 'scholarship', id: sch\.id, title: sch\.name \}\);/.test(sheet)], [true, true]);
+  }
+  /* ⑤-1 안쪽 화면 장치(2026-12-22 · 재설계 R1 — 글·방은 시트가 아니라 #app 안 새 화면) — 절의 본문은 verify/social-pages-gate.mjs(따로도 돈다) */
+  {
+    const { socialPagesGate } = await import('./social-pages-gate.mjs');
+    await socialPagesGate(eq);
   }
   /* ⑥ 서버 표 — 글자로 보는 뼈대(진짜 Postgres 에서 돌리는 것은 verify/verify-social-sql.mjs · verify-ui.yml) */
   {

@@ -475,7 +475,7 @@ function openActivityDetail(url) {
   openSheetShell();
   activityApplyWire(n);   // 「신청 준비 시작」·「PDF 저장」·「다시 작성」(6-2 자체 제작 문서)
   /* 커뮤니티가 켜져 있으면 시트 맨 아래에 이 공고의 팀원 모집 글·이야기가 붙는다(social.js · 꺼져 있으면 아무것도 안 한다) */
-  if (typeof socialSheetAttach === 'function') socialSheetAttach({ kind: 'activity', id: n.id || n.url, title: parts.title });
+  if (typeof socialSheetAttach === 'function') socialSheetAttach({ kind: 'activity', id: n.id || n.url, title: parts.title, url });   // url — 커뮤니티 글 화면에서 돌아올 때 이 시트를 다시 연다(social.js scSheetReopen)
   /* 빈칸을 찾은 신청서 PDF 에만 「양식 채우기」(장학 시트와 같은 formfill.js · 2026-10-31 공동개발자 "공모전 신청 양식이 매우 미흡") */
   if (n.id && typeof attachFormFillButtons === 'function') attachFormFillButtons(activityFillTarget(n), $('#detail-sheet'));
   eligAskWire(sch, () => openActivityDetail(url));   // 묻기 상자 배선 — 다시 그릴 때 이 시트로 돌아온다

@@ -838,6 +838,111 @@
       <div id="community-body"></div>
     </section>
 
+    <!-- ============ 커뮤니티 안쪽 화면 아홉 (2026-12-22 · 커뮤니티 재설계 R1 · docs/designs/community-research/synthesis.md S4·S5·S6) ============
+         글·모집 글·과팅 글·대화방은 아래 고정 줄이 붙고(아래 탭·마스코트 숨김) · 대화 목록·내 활동·공고 모아 보기·지갑 전체는 아래 탭이 보이고 ·
+         쓰기는 X 로 닫는다. 머리는 앱의 안쪽 화면 머리(.sub-header-stick — 따라다닌다) · ‹ 와 오른쪽으로 쓸기는 **온 곳**으로(social.js scNavBack).
+         내용은 social.js 와 이웃 셋이 그린다(scPageHead · 화면마다 -body · -foot). R1 에서 쓰는 것은 글(cpost) 하나 — 나머지는 분야 단계에서 채운다.
+         🔴 이름은 app-sheet.js SC_PAGES 와 같아야 한다(빠지면 showScreen 이 넘어진다 · 관문 「커뮤니티」) · id 는 [a-z]+ 꼴 · class="screen" 바로 뒤에 hidden. -->
+    <section id="screen-cpost" class="screen" hidden data-sc-page aria-labelledby="cpost-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="cpost-h" tabindex="-1">글</h2><p class="sc-page-sub" id="cpost-sub" hidden></p></div>
+        <div class="sc-page-acts" id="cpost-acts"></div>
+      </header>
+      <div class="sc-page-body" id="cpost-body"></div>
+      <div class="sc-page-foot" id="cpost-foot" hidden></div>
+    </section>
+    <section id="screen-cteam" class="screen" hidden data-sc-page aria-labelledby="cteam-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="cteam-h" tabindex="-1">모집 글</h2><p class="sc-page-sub" id="cteam-sub" hidden></p></div>
+        <div class="sc-page-acts" id="cteam-acts"></div>
+      </header>
+      <div class="sc-page-body" id="cteam-body"></div>
+      <div class="sc-page-foot" id="cteam-foot" hidden></div>
+    </section>
+    <section id="screen-cgate" class="screen" hidden data-sc-page aria-labelledby="cgate-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="cgate-h" tabindex="-1">과팅</h2><p class="sc-page-sub" id="cgate-sub" hidden></p></div>
+        <div class="sc-page-acts" id="cgate-acts"></div>
+      </header>
+      <div class="sc-page-body" id="cgate-body"></div>
+      <div class="sc-page-foot" id="cgate-foot" hidden></div>
+    </section>
+    <section id="screen-croom" class="screen" hidden data-sc-page aria-labelledby="croom-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="croom-h" tabindex="-1">대화방</h2><p class="sc-page-sub" id="croom-sub" hidden></p></div>
+        <div class="sc-page-acts" id="croom-acts"></div>
+      </header>
+      <div class="sc-page-body" id="croom-body"></div>
+      <div class="sc-page-foot" id="croom-foot" hidden></div>
+    </section>
+    <section id="screen-crooms" class="screen" hidden data-sc-page aria-labelledby="crooms-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="crooms-h" tabindex="-1">대화</h2><p class="sc-page-sub" id="crooms-sub" hidden></p></div>
+        <div class="sc-page-acts" id="crooms-acts"></div>
+      </header>
+      <div class="sc-page-body" id="crooms-body"></div>
+      <div class="sc-page-foot" id="crooms-foot" hidden></div>
+    </section>
+    <section id="screen-cmine" class="screen" hidden data-sc-page aria-labelledby="cmine-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="cmine-h" tabindex="-1">내 활동</h2><p class="sc-page-sub" id="cmine-sub" hidden></p></div>
+        <div class="sc-page-acts" id="cmine-acts"></div>
+      </header>
+      <div class="sc-page-body" id="cmine-body"></div>
+      <div class="sc-page-foot" id="cmine-foot" hidden></div>
+    </section>
+    <section id="screen-cref" class="screen" hidden data-sc-page aria-labelledby="cref-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="cref-h" tabindex="-1">공고 이야기</h2><p class="sc-page-sub" id="cref-sub" hidden></p></div>
+        <div class="sc-page-acts" id="cref-acts"></div>
+      </header>
+      <div class="sc-page-body" id="cref-body"></div>
+      <div class="sc-page-foot" id="cref-foot" hidden></div>
+    </section>
+    <section id="screen-cwallet" class="screen" hidden data-sc-page aria-labelledby="cwallet-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="cwallet-h" tabindex="-1">지갑</h2><p class="sc-page-sub" id="cwallet-sub" hidden></p></div>
+        <div class="sc-page-acts" id="cwallet-acts"></div>
+      </header>
+      <div class="sc-page-body" id="cwallet-body"></div>
+      <div class="sc-page-foot" id="cwallet-foot" hidden></div>
+    </section>
+    <section id="screen-cwrite" class="screen" hidden data-sc-page aria-labelledby="cwrite-h">
+      <header class="sub-header sub-header-stick sc-page-head">
+        <button type="button" class="sub-back" data-sc="nav-back" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="sc-page-name"><h2 id="cwrite-h" tabindex="-1">글쓰기</h2><p class="sc-page-sub" id="cwrite-sub" hidden></p></div>
+        <div class="sc-page-acts" id="cwrite-acts"></div>
+      </header>
+      <div class="sc-page-body" id="cwrite-body"></div>
+      <div class="sc-page-foot" id="cwrite-foot" hidden></div>
+    </section>
+
     <!-- ============ 하단 내비게이션 ============ -->
     <nav id="bottom-nav" class="bottom-nav" hidden>
       <button class="nav-item active" data-nav="home">
@@ -1017,6 +1122,8 @@
   <script src="chat.js"></script>
   <!-- 커뮤니티(2026-11-28) — app.js 의 $·esc·toast·시트·로그인 시트와 supabase-client.js 를 쓰므로 **app.js 뒤**.
        social-config.js 가 먼저(endpoint 가 비면 화면·탭·요청이 전부 없다). social.js(뼈대)가 이웃 셋보다 먼저. -->
+  <!-- 키보드 위에 화면 맞추기(2026-12-22 · 재설계 R1) — 커뮤니티 글·방·쓰기 화면의 아래 고정 줄이 키보드 뒤로 숨지 않게. 다른 파일을 쓰지 않는다 · chat.js 의 키보드 맞춤과 같은 동작(대장님은 그대로) -->
+  <script src="keyboard-fit.js"></script>
   <script src="social-config.js"></script>
   <script src="social.js"></script>
   <script src="social-community.js"></script>

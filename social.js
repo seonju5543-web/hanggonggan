@@ -64,6 +64,9 @@ const sc = {
   drafts: {},          // 쓰다 만 글(이 기기의 메모리에만)
   hasNew: false,       // 안 읽은 말이 있는가
   roomsErr: null,
+  nav: [],             // 안쪽 화면 쌓기 — 어디서 왔는지(화면 · 보던 자리 · 다시 열 시트) · scNav/scNavBack
+  page: {},            // 안쪽 화면마다 지금 그려진 것 { key, draw, leave } — 같은 화면이 다른 것으로 덮였으면 돌아올 때 다시 그린다
+  sheetHold: null,     // 다시 연 공고 시트의 보던 자리 — 뒤늦게 붙는 커뮤니티 줄이 자리를 밀어내도 되돌린다(scSheetHoldApply)
 };
 
 /* ---------------- 서버와 말하기 ---------------- */
@@ -505,6 +508,83 @@ function scGoTab(tab) {
   renderCommunity();
 }
 
+/* ---------------- 안쪽 화면 — 어디서 왔는지 기억하고 그 자리로 돌아간다 (2026-12-22 · 커뮤니티 재설계 R1 · synthesis S4·S5·S13) ----------------
+   글·모집 글·과팅 글·대화방 같은 '길게 읽고 아래에 입력 줄이 붙는 것'은 시트가 아니라 #app 안 새 화면이다(D2) — 시트일 때의
+   '맨 위에서 끌면 닫힘'·'시트 위 시트'·'키보드 뒤 입력 줄'이 같이 풀린다. 화면 장치는 앱의 것(showScreen · 오른쪽으로 쓸어 뒤로)을 그대로 쓰고,
+   새로 더한 것은 **'온 곳으로 돌아가기' 쌓기 하나**다.
+     scNav(이름, { key, draw, leave }) — 지금 자리(화면 · #app 스크롤 · 떠 있던 시트를 다시 여는 법 · 누른 단추)를 쌓고 그 화면을 연다.
+     scNavBack() — ‹ · 오른쪽으로 쓸기 · 「목록으로」가 부르는 하나. 쌓아 둔 화면을 **다시 그리지 않고**(showScreen keep) 보던 자리로 되돌린 뒤
+                   시트에서 왔으면 그 시트를 보던 자리로 다시 연다.
+   🔴 돌아갈 때 목록을 다시 받지 않는다 — 숨겼다 보이기만 한다(app.js showScreen 의 keep). 안쪽 화면에서 바뀐 숫자(추천·댓글)는 그 줄만 고친다.
+   🔴 안드로이드 뒤로 단추(history)는 붙이지 않는다(D7 — 앱 어디도 history 를 쓰지 않는다 · 커뮤니티만 붙이면 MY 안쪽 화면과 다르게 움직인다).
+   🔴 이어보기 장부에는 넣지 않는다(D8 — resume.js RESUME_TABS 밖이라 다시 켜면 홈 · 안전). */
+function scPageOn(name) { return typeof SC_PAGES !== 'undefined' && SC_PAGES.includes(name); }
+/* 머리 — 제목과 작은 둘째 줄(학교 · 상대). 글자는 남이 쓴 것일 수 있어 textContent 로만 */
+function scPageHead(name, title, sub) {
+  const h = document.getElementById(name + '-h'), s = document.getElementById(name + '-sub');
+  if (h) h.textContent = title || '';
+  if (s) { s.textContent = sub || ''; s.hidden = !sub; }
+}
+function scPageFocus(name) {
+  const h = document.getElementById(name + '-h');
+  if (h && typeof h.focus === 'function') h.focus({ preventScroll: true });
+}
+/* 떠 있던 시트를 다시 여는 법 — 돌아오면 그 시트가 **보던 자리**로 다시 뜬다(S13 「공고 시트에서 연 글 → ‹ = 그 공고 시트」) */
+function scSheetReopen(sheet) {
+  const top = sheet.scrollTop;
+  /* 커뮤니티 시트(대화방 · 과팅 글 …)는 다시 여는 법을 이미 안다(scSheet 의 reopen) */
+  if (scSheetLive(sc.seq) && typeof sc.reopen === 'function') { const f = sc.reopen; return () => f(); }
+  /* 공고 시트 — 맨 아래 붙은 커뮤니티 줄(socialSheetAttach)이 무슨 공고인지 안다 */
+  const att = sheet.querySelector('.sc-attach');
+  if (!att) return null;
+  const { refKind, refId, refUrl } = att.dataset;
+  if (refKind === 'scholarship' && refId && typeof openDetail === 'function') return () => { openDetail(refId, { keepScroll: top }); scSheetHold(top); };
+  if (refKind === 'activity' && refUrl && typeof openActivityDetail === 'function') return () => { openActivityDetail(refUrl); scSheetHold(top); };
+  return null;
+}
+/* 다시 연 공고 시트의 보던 자리 — 커뮤니티 줄(이야기 · 팀원 모집)은 받아 온 뒤에 붙어 시트 길이가 바뀐다. 붙을 때마다 그 자리로 되돌리되
+   학생이 그새 굴렸으면 끌어당기지 않는다(3초 안 · 우리가 둔 자리에서 움직였으면 놓는다) */
+function scSheetHold(top) { sc.sheetHold = { top, at: Date.now(), set: null }; scSheetHoldApply(); }
+function scSheetHoldApply() {
+  const h = sc.sheetHold, sheet = $('#detail-sheet');
+  if (!h || !sheet || !sheet.classList.contains('show')) return;
+  if (Date.now() - h.at > 3000 || (h.set != null && Math.abs(sheet.scrollTop - h.set) > 2)) { sc.sheetHold = null; return; }
+  sheet.scrollTop = h.top;
+  h.set = sheet.scrollTop;
+}
+function scNav(name, page) {
+  if (typeof showScreen !== 'function' || !scPageOn(name)) return;
+  const from = typeof currentScreen !== 'undefined' ? currentScreen : '';
+  if (!scPageOn(from)) sc.nav = [];   // 바깥(목록 · 공고) 화면에서 새로 들어왔다 — 지난 쌓기는 버린다(아래 탭으로 다른 데 다녀온 자국)
+  const sheet = document.getElementById('detail-sheet');
+  const sheetUp = !!(sheet && !sheet.hidden && sheet.classList.contains('show'));
+  sc.nav.push({ screen: from, scroll: appScroller().scrollTop, page: sc.page[from] || null, reopen: sheetUp ? scSheetReopen(sheet) : null, opener: document.activeElement });
+  if (sc.nav.length > 20) sc.nav.shift();
+  /* 시트 위에 화면을 얹지 않는다 — 시트는 내리고(돌아오면 위에서 적어 둔 법으로 다시 연다) 화면으로 간다 */
+  if (sheetUp) { scRoomStop(); closeSheet(); }
+  const cur = sc.page[from];
+  if (cur && cur.leave) cur.leave();
+  sc.page[name] = page || null;
+  showScreen(name);
+  if (page && page.draw) page.draw({});
+  scPageFocus(name);
+}
+function scNavBack() {
+  const cur = sc.page[typeof currentScreen !== 'undefined' ? currentScreen : ''];
+  if (cur && cur.leave) cur.leave();
+  const prev = sc.nav.pop();
+  if (!prev || !prev.screen || prev.screen === 'onboarding') { showScreen('community', { back: true }); return; }
+  const inner = scPageOn(prev.screen);
+  /* 같은 화면(예: 글 화면)이 그 사이 다른 것으로 덮였으면 그때 것을 다시 그린다 — 덮이지 않았으면 숨겼다 보이기만 */
+  const intact = !inner || sc.page[prev.screen] === prev.page;
+  showScreen(prev.screen, { back: true, keep: true, scroll: intact ? prev.scroll : 0 });
+  if (!intact && prev.page) { sc.page[prev.screen] = prev.page; if (prev.page.draw) prev.page.draw({ scroll: prev.scroll }); }
+  if (prev.reopen) { prev.reopen(); return; }
+  /* 초점은 연 단추로 — 없어졌으면(목록이 새로 그려졌다) 그 화면의 제목으로 */
+  if (intact && prev.opener && prev.opener.isConnected && prev.opener !== document.body && typeof prev.opener.focus === 'function') prev.opener.focus({ preventScroll: true });
+  else if (inner) scPageFocus(prev.screen);
+}
+
 function renderCommunity() {
   const box = $('#community-body');
   if (!box) return;
@@ -517,7 +597,7 @@ function renderCommunity() {
   if (sc.user !== scMyId()) {
     sc.user = scMyId(); sc.me = null; sc.doc = null; sc.meLoaded = false; sc.wallet = null; sc.rooms = null;
     sc.verify = { mode: 'mail', sent: '', err: '' };
-    sc.drafts = {}; sc.back = null; sc.reopen = null; sc.roomsErr = null; sc.hasNew = false;
+    sc.drafts = {}; sc.back = null; sc.reopen = null; sc.roomsErr = null; sc.hasNew = false; sc.nav = []; sc.page = {}; sc.sheetHold = null;
     if (typeof cmReset === 'function') cmReset();
     if (typeof tmReset === 'function') tmReset();
     if (typeof gtReset === 'function') gtReset();
@@ -843,6 +923,9 @@ async function scBlock(type, id) {
   if (typeof tmReset === 'function') tmReset();
   if (typeof gtReset === 'function') gtReset();
   scRenderTab();
+  /* 안쪽 화면(글 …)에서 차단했으면 그 화면도 새로 받는다 — 막은 사람의 글이면 「볼 수 없는 글이에요」, 댓글이면 그 댓글이 빠진다 */
+  const pg = typeof currentScreen !== 'undefined' && scPageOn(currentScreen) ? sc.page[currentScreen] : null;
+  if (pg && pg.draw) pg.draw({ quiet: true, scroll: appScroller().scrollTop });
 }
 async function scBlocksOpen(seq) {
   const head = '<h3 class="sheet-title">차단한 사람</h3>';
@@ -1068,6 +1151,7 @@ function socialSheetAttach(ref) {
   wrap.dataset.refKind = ref.kind;
   wrap.dataset.refId = ref.id;
   wrap.dataset.refTitle = ref.title || '';
+  if (ref.url) wrap.dataset.refUrl = ref.url;   // 활동 시트를 다시 여는 주소(번호가 있는 글은 번호와 주소가 다르다) — 안쪽 화면에서 돌아올 때(scSheetReopen)
   body.appendChild(wrap);
   if (ref.kind === 'activity' && typeof tmAttach === 'function') tmAttach(wrap, ref);
   if (typeof cmAttach === 'function') cmAttach(wrap, ref);
@@ -1154,6 +1238,12 @@ function scClick(b) {
   else if (k === 'room') scOpenRoom(b.dataset.room);
   else if (k === 'room-leave') { if (scArm(b, '한 번 더 누르면 나가요')) scRun(b, () => scLeave(b.dataset.room)); }
   else if (k === 'msg') { if (sc.room) { const id = Number(b.dataset.id); sc.room.openMsg = sc.room.openMsg === id ? null : id; b.classList.toggle('open', sc.room.openMsg === id); document.querySelectorAll('#sc-msgs .sc-msg.open').forEach((x) => { if (x !== b) x.classList.remove('open'); }); } }
+  else if (k === 'nav-back') scNavBack();   // 안쪽 화면의 ‹ · 「목록으로」
+  else if (k === 'retry' && b.closest('[data-sc-page]')) {
+    /* 안쪽 화면(글 …)을 못 받아 왔다 — 그 화면만 다시 받는다 */
+    const pg = sc.page[currentScreen];
+    if (pg && pg.draw) pg.draw({});
+  }
   else if (k === 'retry') {
     /* 못 받아 온 탭을 처음부터 다시 받는다 */
     sc.rooms = null; sc.roomsErr = null;

@@ -100,6 +100,8 @@ const ASSETS = ['.', 'index.html', 'style.css', 'boot.js', 'resume.js', 'interac
   'chat-config.js', 'chat-nlu.js', 'chat-kb.js', 'chat.js',
   /* 커뮤니티(2026-11-28) — 빠지면 오프라인에서 index.html 이 부르는 이 파일들만 없어 콘솔 오류가 난다(화면은 social-config 가 비면 어차피 안 그린다) */
   'social.css', 'social-config.js', 'social.js', 'social-community.js', 'social-team.js', 'social-gating.js',
+  /* 키보드 위에 화면 맞추기(2026-12-22 · 커뮤니티 재설계 R1) — 커뮤니티 글·방·쓰기 화면이 쓴다 · 빠지면 오프라인에서 이 파일만 없어 콘솔 오류 */
+  'keyboard-fit.js',
   /* 로그인 — 목록에서 빠지면 **오프라인에서** 이 파일만 없어 앱이 죽는다.
      ⚠️ importScripts 에는 넣지 않는다: 서비스워커는 로그인을 모른다(푸시는 지금처럼
         기기 안에서 판단한다). 넣으면 서버에 붙는 경로가 하나 더 생겨 경계가 흐려진다. */

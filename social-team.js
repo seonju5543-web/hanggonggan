@@ -315,6 +315,7 @@ async function tmAttach(wrap, ref) {
       <button type="button" class="btn btn-outline" data-tm="ref-compose">팀원 모집 글 쓰기</button>
       ${rows.length ? '<button type="button" class="btn-link" data-tm="ref-all">전체 보기</button>' : ''}
     </div>`;
+  scSheetHoldApply();   // 글 화면에서 돌아와 다시 연 시트면 — 이 줄이 붙어 길이가 바뀌어도 보던 자리로(social.js)
 }
 function tmRefOf(el) {
   const w = el.closest('.sc-attach');

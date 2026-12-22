@@ -148,6 +148,26 @@ async function swipeDown(page, sel) {
 }
 
 
+/* ── ④-2 안쪽 화면을 오른쪽으로 쓸어 나가는 손가락 (TouchEvent · 2026-12-22 커뮤니티 재설계 R1 — verify-social 의 새 화면 검사) ──
+   마우스로는 touchstart/move/end 가 안 난다. 화면 왼쪽 끝(24px)은 iOS 제 뒤로가기 몫이라 앱이 안 잡는다 — x 는 그보다 안쪽에서.
+   손을 멈추지 않고 끝까지 끌어 놓는다(거리로 나간다 · 앱 app-sheet.js enableScreenSwipeBack 의 문턱 0.22 × 너비를 넘게 dx 를 준다) */
+async function swipeRight(page, { x = 200, y = 400, dx = 180, steps = 10 } = {}) {
+  await page.evaluate(([x, y, dx, steps]) => {
+    const el = document.elementFromPoint(x, y);
+    if (!el) throw new Error('그 자리에 아무것도 없다: ' + x + ',' + y);
+    const mk = (type, cx) => {
+      const t = new Touch({ identifier: 1, target: el, clientX: cx, clientY: y });
+      el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true,
+        touches: type === 'touchend' ? [] : [t], targetTouches: type === 'touchend' ? [] : [t], changedTouches: [t] }));
+    };
+    mk('touchstart', x);
+    for (let i = 1; i <= steps; i++) mk('touchmove', x + (dx * i) / steps);
+    mk('touchend', x + dx);
+  }, [x, y, dx, steps]);
+  await page.waitForTimeout(360);
+}
+
+
 /* ── ⑤ 기본 온보딩(외대 · 인문 · 3학년 · 평점 3.8) — verify-chat·verify-notify 가 같은 사본을 두던 것(2026-11-19) ── */
 async function onboardBasic(page) {
   await page.click('.onboard-step[data-step="0"] [data-next]');
@@ -172,4 +192,4 @@ async function onboardBasic(page) {
 }
 
 
-module.exports = { nextUntil, assertOwnServer, dismissNotify, webfontBanner, bootGone, swipeDown, onboardBasic };
+module.exports = { nextUntil, assertOwnServer, dismissNotify, webfontBanner, bootGone, swipeDown, swipeRight, onboardBasic };

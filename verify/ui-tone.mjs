@@ -43,7 +43,7 @@ const UI_FILES = ['index.html', 'app.js', 'app-account.js', 'app-activities.js',
   /* 게시·광고 화면(기관 담당자·광고 문의 · 2026-12 안내 글 정리 — 학생 화면과 같은 앱 안이라 같은 말투 규칙) */
   'post-request.js', 'ad-inquiry.js',
   /* 커뮤니티(2026-12-06 · 해피토크 정리 리뷰 — 이 목록에 없어 「토큰을 드려요」 같은 1인칭이 관문을 지나갔다 · 새 화면 파일은 두 목록에: 여기와 no-unknown-scan) */
-  'social.js', 'social-community.js', 'social-team.js', 'social-gating.js', 'social-pay.js', 'social-pay.html'];
+  'social.js', 'social-community.js', 'social-team.js', 'social-gating.js', 'social-pay.js', 'social-pay.html', 'keyboard-fit.js'];
 
 /* ── ① 이모지 ───────────────────────────────────────────────────────────────
    ⚠️ `✓ ✕ □ △ ← ↑ ● ■ ※` 같은 것은 이모지가 아니라 **활자**다. 이 앱은 그것들을

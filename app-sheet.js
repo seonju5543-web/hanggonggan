@@ -797,6 +797,19 @@ const SWIPE_BACK_TO = {
   perms: 'settings',
   postreq: 'home',   // 게시 요청 · 광고 문의 한 화면(2026-11-21 · 11-22 합침 · post-request.js) — 홈 그림 칸에서 들어온다
 };
+/* 커뮤니티 안쪽 화면 아홉 (2026-12-22 · 커뮤니티 재설계 R1 · docs/designs/community-research/synthesis.md S4·S5)
+   글·모집 글·과팅 글·대화방 · 대화 목록·내 활동·공고 모아 보기·지갑 전체 · 쓰기. **목록은 여기 한 곳** — app.js showScreen
+   (화면 목록·안쪽 화면·아래 탭 숨김)이 같은 이름을 쓴다(이 파일이 app.js 보다 먼저 실린다).
+   🔴 이 화면들의 '뒤'는 이름 하나가 아니라 **온 곳**이다 — 목록에서 열었으면 목록(보던 자리), 공고 시트에서 열었으면 그 시트,
+      대화방에서 열었으면 그 방(S13). 그래서 표에 화면 이름 대신 함수를 넣는다(social.js scNavBack 이 기억한 곳으로 간다). */
+const SC_PAGES = ['cpost', 'cteam', 'cgate', 'croom', 'crooms', 'cmine', 'cref', 'cwallet', 'cwrite'];
+/* 아래에 입력·행동 줄이 붙는 화면 — 아래 탭·마스코트를 숨긴다(그 자리에 아래 고정 줄이 온다 · S4) */
+const SC_PAGES_FULL = ['cpost', 'cteam', 'cgate', 'croom', 'cwrite'];
+function scPageBack() {
+  if (typeof scNavBack === 'function') scNavBack();
+  else showScreen('community', { back: true });
+}
+SC_PAGES.forEach((n) => { SWIPE_BACK_TO[n] = scPageBack; });
 
 function enableScreenSwipeBack(root) {
   if (!root || root.dataset.swipeBack) return;
@@ -902,7 +915,11 @@ function enableScreenSwipeBack(root) {
       : (span > 0 ? dist / span : Infinity);        // 0ms 에 그만큼 갔다 = 아주 빠른 튕김
     const to = SWIPE_BACK_TO[currentScreen];
     reset();
-    if (to && (moved > W * TAKE || (moved > 12 && speed > FLICK))) showScreen(to, { back: true });
+    /* 값이 함수면 그 화면이 '어디로 돌아갈지'를 스스로 안다(커뮤니티 안쪽 화면 — 온 곳으로) */
+    if (to && (moved > W * TAKE || (moved > 12 && speed > FLICK))) {
+      if (typeof to === 'function') to();
+      else showScreen(to, { back: true });
+    }
   };
   root.addEventListener('touchend', finish, { passive: true });
   root.addEventListener('touchcancel', () => { live = false; reset(); }, { passive: true });

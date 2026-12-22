@@ -263,8 +263,10 @@ function serve(dir) {
 
     await step(page, '04-board-hot', () => nav(page, 'community'));
     await step(page, '05-board-free', () => page.click('#cm-boards .chip:has-text("자유게시판")'));
-    await step(page, '06-post-sheet', () => page.click('.sc-post[data-cm="open"]'));
-    await closeSheets(page);
+    /* 글은 시트가 아니라 새 화면이다(2026-12-22 재설계 R1 · #screen-cpost) — 06-post-sheet.jpg 는 그 전(시트) 모습으로 남긴다(조사 문서들이 가리킨다) */
+    await step(page, '06-post', () => page.click('.sc-post[data-cm="open"]'));
+    await page.click('#screen-cpost .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
     await step(page, '07-compose', () => page.click('[data-cm="compose"]'));
     await closeSheets(page);
 
@@ -310,7 +312,7 @@ function serve(dir) {
       await page.waitForTimeout(700);
       await page.click('.sc-post[data-cm="open"]');
       await page.waitForTimeout(900);
-      await page.click('#detail-sheet [data-sc="report"][data-type="post"]');
+      await page.click('#screen-cpost [data-sc="report"][data-type="post"]');   // 글 화면 위로 뜨는 신고 시트(재설계 R1)
     });
     await ctx.close();
   } finally {
