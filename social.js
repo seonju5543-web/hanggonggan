@@ -548,9 +548,53 @@ function scSheetHold(top) { sc.sheetHold = { top, at: Date.now(), set: null }; s
 function scSheetHoldApply() {
   const h = sc.sheetHold, sheet = $('#detail-sheet');
   if (!h || !sheet || !sheet.classList.contains('show')) return;
+  /* 연 줄(이야기 …)이 이제 붙었으면 초점을 그리로 — 그동안은 시트 제목에 두었다(scFocusBack). 학생이 그새 다른 데로 옮겼으면 그대로 */
+  if (h.focus) {
+    const el = sheet.querySelector(h.focus);
+    if (el && (document.activeElement === h.focusFrom || document.activeElement === document.body)) { el.focus({ preventScroll: true }); h.focus = null; }
+  }
   if (Date.now() - h.at > 3000 || (h.set != null && Math.abs(sheet.scrollTop - h.set) > 2)) { sc.sheetHold = null; return; }
   sheet.scrollTop = h.top;
   h.set = sheet.scrollTop;
+}
+/* 누른 단추를 다시 찾는 법 — 돌아왔을 때 그 단추가 다시 그려졌어도(목록을 새로 그림 · 공고 시트를 다시 엶) 같은 줄을 찾는다.
+   id 가 있으면 그것 · 없으면 태그 + data-* 전부(예: button[data-cm="open"][data-id="11"]) */
+function scOpenerKey(el) {
+  if (!el || !el.attributes || el === document.body || el === document.documentElement) return '';
+  if (el.id) return '#' + CSS.escape(el.id);
+  const data = Array.from(el.attributes).filter((a) => /^data-/.test(a.name)).map((a) => `[${a.name}="${CSS.escape(a.value)}"]`).join('');
+  return data ? el.tagName.toLowerCase() + data : '';
+}
+/* 제목에 초점 — 누르는 것이 아니라 테두리는 그리지 않는다(.sc-page-head h2 와 같은 꾀 · social.css [data-sc-head]) */
+function scFocusHead(h) {
+  if (!h) return null;
+  if (!h.hasAttribute('tabindex')) { h.setAttribute('tabindex', '-1'); h.setAttribute('data-sc-head', ''); }
+  h.focus({ preventScroll: true });
+  return h;
+}
+/* 돌아온 뒤 초점(S14 · 2026-12-22 R1 검토 — 전에는 ‹·쓸기로 돌아오면 초점이 문서 맨 앞 BODY 로 떨어졌다) —
+   연 단추로 · 그 단추가 다시 그려졌으면 같은 줄을 다시 찾고 · 못 찾으면 그 화면의 머리로
+   (안쪽 화면 = 제목 · 커뮤니티 목록 = 고른 탭 · 다시 연 공고 시트 = 시트 제목 — 커뮤니티 줄은 받아 온 뒤에 붙으니 그때 그 줄로 · scSheetHoldApply) */
+function scFocusBack(prev) {
+  const sheet = $('#detail-sheet');
+  const inSheet = !!(prev.inSheet && sheet && sheet.classList.contains('show'));
+  const root = inSheet ? sheet : document.getElementById('screen-' + prev.screen);
+  if (!root) return;
+  const live = prev.opener && prev.opener !== document.body && prev.opener.isConnected && root.contains(prev.opener) ? prev.opener : null;
+  const el = live || (prev.openerKey ? root.querySelector(prev.openerKey) : null);
+  if (el && typeof el.focus === 'function') {
+    el.focus({ preventScroll: true });
+    if (document.activeElement === el) return;
+  }
+  if (inSheet) {
+    const head = scFocusHead(sheet.querySelector('.sheet-title'));
+    if (sc.sheetHold && prev.openerKey) Object.assign(sc.sheetHold, { focus: prev.openerKey, focusFrom: head });
+    return;
+  }
+  if (scPageOn(prev.screen)) { scPageFocus(prev.screen); return; }
+  const tab = root.querySelector('.sc-tab[aria-selected="true"]');
+  if (tab) tab.focus({ preventScroll: true });
+  else scFocusHead(root.querySelector('h2'));
 }
 function scNav(name, page) {
   if (typeof showScreen !== 'function' || !scPageOn(name)) return;
@@ -558,7 +602,10 @@ function scNav(name, page) {
   if (!scPageOn(from)) sc.nav = [];   // 바깥(목록 · 공고) 화면에서 새로 들어왔다 — 지난 쌓기는 버린다(아래 탭으로 다른 데 다녀온 자국)
   const sheet = document.getElementById('detail-sheet');
   const sheetUp = !!(sheet && !sheet.hidden && sheet.classList.contains('show'));
-  sc.nav.push({ screen: from, scroll: appScroller().scrollTop, page: sc.page[from] || null, reopen: sheetUp ? scSheetReopen(sheet) : null, opener: document.activeElement });
+  /* 연 단추 — 부른 쪽이 준 것(page.from · 누른 줄)이 먼저다. 아이폰은 누른 단추에 초점을 주지 않아 document.activeElement 는 엉뚱한 것일 수 있다 */
+  const opener = (page && page.from) || document.activeElement;
+  sc.nav.push({ screen: from, scroll: appScroller().scrollTop, page: sc.page[from] || null, reopen: sheetUp ? scSheetReopen(sheet) : null,
+    opener, openerKey: scOpenerKey(opener), inSheet: !!(sheetUp && opener && sheet.contains(opener)) });
   if (sc.nav.length > 20) sc.nav.shift();
   /* 시트 위에 화면을 얹지 않는다 — 시트는 내리고(돌아오면 위에서 적어 둔 법으로 다시 연다) 화면으로 간다 */
   if (sheetUp) { scRoomStop(); closeSheet(); }
@@ -573,16 +620,16 @@ function scNavBack() {
   const cur = sc.page[typeof currentScreen !== 'undefined' ? currentScreen : ''];
   if (cur && cur.leave) cur.leave();
   const prev = sc.nav.pop();
-  if (!prev || !prev.screen || prev.screen === 'onboarding') { showScreen('community', { back: true }); return; }
+  if (!prev || !prev.screen || prev.screen === 'onboarding') { showScreen('community', { back: true }); scFocusBack({ screen: 'community' }); return; }
   const inner = scPageOn(prev.screen);
   /* 같은 화면(예: 글 화면)이 그 사이 다른 것으로 덮였으면 그때 것을 다시 그린다 — 덮이지 않았으면 숨겼다 보이기만 */
   const intact = !inner || sc.page[prev.screen] === prev.page;
   showScreen(prev.screen, { back: true, keep: true, scroll: intact ? prev.scroll : 0 });
   if (!intact && prev.page) { sc.page[prev.screen] = prev.page; if (prev.page.draw) prev.page.draw({ scroll: prev.scroll }); }
-  if (prev.reopen) { prev.reopen(); return; }
-  /* 초점은 연 단추로 — 없어졌으면(목록이 새로 그려졌다) 그 화면의 제목으로 */
-  if (intact && prev.opener && prev.opener.isConnected && prev.opener !== document.body && typeof prev.opener.focus === 'function') prev.opener.focus({ preventScroll: true });
-  else if (inner) scPageFocus(prev.screen);
+  sc.sheetHold = null;              // 지난번 시트의 붙잡기는 놓는다 — 아래에서 다시 연 시트만 붙잡는다(초점 되돌리기가 엉뚱한 시트에 걸리지 않게)
+  if (prev.reopen) prev.reopen();   // 공고 시트에서 왔으면 그 시트를 보던 자리로
+  /* 초점은 연 단추로 — 다시 그려졌으면 같은 줄을 찾고, 못 찾으면 그 화면의 머리로(scFocusBack) */
+  scFocusBack(prev);
 }
 
 function renderCommunity() {

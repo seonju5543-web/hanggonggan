@@ -11,14 +11,17 @@
      [4] 게시판 — 글쓰기가 닉네임·학교를 보내지 않는다 · 남이 쓴 글자의 태그가 요소가 되지 않는다
          · 글은 시트가 아니라 새 화면(#screen-cpost · 재설계 R1) — 아래 탭·마스코트 숨김 · 제목에 초점 · 아래 고정 댓글 줄은 화면 바닥 ·
            ‹ 와 오른쪽으로 쓸기(TouchEvent)는 온 곳으로 · 돌아와 목록 요청 0 · 보던 자리 ±4px · 볼 수 없는 글/못 받은 글 · 안쪽 화면 아홉
-     [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄 · 공고 시트에서 연 글 → 돌아오면 그 시트(보던 자리)
+         · (R1 검토) 게시판 표를 못 받으면 빈 칩 줄·「게시판을 골라 주세요」가 아니라 까닭 + 다시 불러오기 · ‹·쓸기·키보드로 돌아오면 초점은 연 줄 ·
+           받는 동안에도 아래 댓글 줄(꺼진 채)
+     [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄 · 공고 시트에서 연 글 → 돌아오면 그 시트(보던 자리 · 초점은 그 「이야기」 줄 · 곧바로 돌아와도 시트가 보인다)
      [6] 과팅 — 문턱(성인 확인) · 글 · 자리
      [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다 · 과팅 방의 안전 세 줄 · 신고 시트(까닭을 미리 고르지 않는다)
      [8] 지갑 — 티켓 · 사진은 다시 그려 내 폴더로만
      [9] 「신청 준비」 앞의 문 — 토큰을 쓴 뒤에 이어진다
      [9-1] 결제·본인확인 창에서 돌아오면 하던 탭으로(#community/<탭>) — 휴대폰에서 본인확인 창을 거쳐 되돌아와도(가짜 포트원)
      [10] 🔴 어떤 요청에도 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다
-     [11] 키보드가 오르면 글 화면의 댓글 줄이 키보드 바로 위에(keyboard-fit.js · 가짜 visualViewport 로 셈만)
+     [11] 키보드가 오르면 글 화면의 댓글 줄이 키보드 바로 위에(keyboard-fit.js · 가짜 visualViewport 로 셈만) · 홈 막대 여백을 뺀다(CDP 안전 영역 흉내) ·
+          🔴 게시판 표를 못 받아도 공고 시트에서 연 글의 댓글이 닉네임으로 나가지 않는다(R1 검토 · 다음에 열면 다시 받는다)
 
    실행: CHROME_PATH=... node verify/verify-social.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
    ───────────────────────────────────────────────────────────────────── */
@@ -58,6 +61,7 @@ const st = { member: null, gating: null, freeLeft: { team_apply: 0, team_scout: 
 const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
+const boardsReq = () => received.filter((r) => r.path === '/rest/v1/cm_boards_v').length;   // 게시판 표를 몇 번 받으러 갔나(못 받음을 굳히지 않는지 — R1 검토)
 const now = new Date().toISOString();
 const POST11 = { id: 11, board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, nickname: HOSTILE, school: '한국대학교', anon: false, title: `열람실 ${HOSTILE}`, body: `본문 ${HOSTILE}`, locked: false,
   ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 3, comment_count: 1, best: true, created_at: now, mine: false, liked: false, saved: false };
@@ -336,6 +340,20 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await page.waitForTimeout(700);
       ok(await page.isVisible('#cm-list .sc-post[data-cm="open"]'), '… 「다시 불러오기」를 누르면 글이 보인다');
     }
+    {
+      /* 게시판 표를 못 받아 왔으면 — 빈 칩 줄(인기·내 글·저장한 글만)로 그리지 않는다 · 까닭 + 다시 불러오기 · 끝없이 다시 받지 않는다
+         (R1 검토 — 전에는 못 받으면 [] 로 굳어 빈 칩 줄이 그려지고 그 뒤로 다시 받지도 않았다) */
+      const br = boardsReq();
+      st.failView = 'cm_boards_v';
+      await page.evaluate(() => { cmReset(); scRenderTab(); });
+      await page.waitForTimeout(800);
+      const t = await page.innerText('#sc-pane');
+      eq([/문제가 생겼어요/.test(t) && /다시 불러오기/.test(t), await page.$$eval('#cm-boards', (x) => x.length), boardsReq() - br], [true, 0, 1],
+        '🔴 게시판 표를 못 받아 왔으면 빈 칩 줄이 아니라 까닭과 「다시 불러오기」 — 한 번 묻고 멈춘다(끝없이 다시 받지 않는다)');
+      if (await page.$('#sc-pane [data-sc="retry"]')) { await page.click('#sc-pane [data-sc="retry"]'); await page.waitForTimeout(800); }   // 단추가 없으면(되돌아간 판) 넘어지지 않고 아래 줄이 빨개진다
+      ok(await page.isVisible('#cm-boards .chip:has-text("자유게시판")') && boardsReq() - br === 2, '… 「다시 불러오기」를 누르면 게시판 표를 다시 받아 칩이 보인다', boardsReq() - br);
+      if (!await page.isVisible('#cm-boards .chip:has-text("자유게시판")')) { await page.evaluate(() => { cmReset(); scRenderTab(); }); await page.waitForTimeout(800); }   // 빨개졌어도 아래 검사들이 이어 돌게
+    }
     await page.click('#cm-boards .chip:has-text("자유게시판")');
     await page.waitForTimeout(500);
     ok(await page.evaluate(() => !window.__xss && document.querySelectorAll('#community-body img').length === 0), '🔴 남이 쓴 제목·닉네임의 태그가 요소가 되지 않는다(목록)');
@@ -354,6 +372,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         document.getElementById('bottom-nav').hidden, fabShown, document.querySelector('.nav-item.active')?.dataset.nav || null, document.activeElement && document.activeElement.id];
     });
     const listBefore = listReqs();
+    await page.evaluate(() => { document.querySelector('#cm-list .sc-post[data-id="11"]').__mark = 'row-11'; });   // 목록 줄 단추가 그 단추 그대로인지(갈아 끼우지 않는지) 보려는 표시
     await page.click('.sc-post[data-cm="open"]');
     await page.waitForTimeout(600);
     eq(await pageState(), ['cpost', true, true, true, true, false, 'community', 'cpost-h'],
@@ -410,6 +429,23 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       eq([await page.evaluate(() => [currentScreen, document.getElementById('bottom-nav').hidden, document.getElementById('screen-cpost').hidden]), listReqs() - lr, listReqs() - listBefore],
         [['community', false, true], 0, 0], '🔴 ‹ 로 돌아가면 목록이 그대로다 — 목록을 다시 받지 않는다(열 때도 돌아올 때도 0건)');
       eq(await page.$eval('#cm-list .sc-post[data-id="11"]', (el) => /추천 4/.test(el.textContent)), true, '… 글에서 누른 추천은 목록의 그 줄에도 고쳐져 있다(다시 받지 않고 그 줄만)');
+      eq(await page.evaluate(() => document.querySelector('#cm-list .sc-post[data-id="11"]').__mark || null), 'row-11', '… 목록의 그 줄은 숫자만 바뀌고 단추는 그 단추 그대로다(갈아 끼우지 않는다 — 연 단추가 살아 있어야 초점이 돌아온다)');
+      ok(await page.evaluate(() => !!document.activeElement && document.activeElement.matches('#cm-list .sc-post[data-id="11"]')),
+        '🔴 … 초점도 연 줄로 돌아온다(글 화면이 그 줄의 숫자를 고쳐도 · 전에는 줄 단추를 갈아 끼워 문서 맨 앞 BODY 로 떨어졌다 — S14)',
+        await page.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.className || document.activeElement.tagName)));
+    }
+    {
+      /* 키보드만으로 — 줄에 초점 → Enter(글 화면 · 제목에 초점) → Shift+Tab 으로 ‹ → Enter ⇒ 초점이 연 줄로(R1 검토 · S14) */
+      await page.focus('#cm-list .sc-post[data-id="11"]');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(600);
+      const inPost = await page.evaluate(() => [currentScreen, document.activeElement && document.activeElement.id]);
+      await page.keyboard.press('Shift+Tab');
+      const onBack = await page.evaluate(() => !!document.activeElement && document.activeElement.matches('#screen-cpost .sub-back'));
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(500);
+      eq([inPost, onBack, await page.evaluate(() => [currentScreen, !!document.activeElement && document.activeElement.matches('#cm-list .sc-post[data-id="11"]')])],
+        [['cpost', 'cpost-h'], true, ['community', true]], '🔴 키보드로 연 글에서 ‹ 로 돌아오면 초점이 연 줄로 돌아온다(키보드·낭독기 사용자가 문서 맨 앞에서 다시 찾지 않는다)');
     }
     {
       /* 긴 목록을 600px 굴린 자리에서 글을 열고 → 오른쪽으로 쓸어(TouchEvent) 돌아오면 그 자리(±4px) · 목록 요청 0(BD-01 ②) */
@@ -434,6 +470,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       const y1 = await page.evaluate(() => appScroller().scrollTop);
       eq([await page.evaluate(() => currentScreen), Math.abs(y1 - y0) <= 4, listReqs() - lr], ['community', true, 0], '🔴 오른쪽으로 쓸면(TouchEvent) 목록으로 — 굴려 둔 자리(±4px) 그대로 · 목록 요청 0건', [y0, y1]);
       eq(await page.$eval(`#cm-list .sc-post[data-id="${opened}"]`, (el) => /추천 3/.test(el.textContent)).catch(() => false), true, '… 그 글에서 누른 추천이 목록의 그 줄에 고쳐져 있다');
+      ok(await page.evaluate((id) => !!document.activeElement && document.activeElement.matches(`#cm-list .sc-post[data-id="${id}"]`), opened),
+        '🔴 … 쓸어 돌아와도 초점은 연 줄로(누른 줄을 기억한다 — 아이폰처럼 누른 단추에 초점이 안 가는 때도)', await page.evaluate(() => document.activeElement && (document.activeElement.dataset.id || document.activeElement.tagName)));
       st.manyPosts = 0;
     }
     {
@@ -452,6 +490,20 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       st.blockedPost = false;
       await page.click('#cpost-body [data-sc="nav-back"]');
       await page.waitForTimeout(700);
+    }
+    {
+      /* 아래 댓글 줄은 받는 동안에도 바로(S6 「뼈대는 몸만 — 머리·아래 줄은 바로」 · R1 검토) — 꺼진 채(글자를 못 친다 · id 없음) · 받은 뒤 쓸 수 있는 줄로 · 높이는 그대로 */
+      const pre = await page.evaluate(() => {
+        cmOpenPost(11);
+        const f = document.getElementById('cpost-foot');
+        return [!f.hidden, !!f.querySelector('input[type="text"][disabled]'), !!document.getElementById('cm-cmt-in'), Math.round(f.getBoundingClientRect().height)];
+      });
+      await page.waitForTimeout(600);
+      const got = await page.evaluate(() => { const f = document.getElementById('cpost-foot'), i = document.getElementById('cm-cmt-in'); return [!f.hidden, !!i && !i.disabled, Math.round(f.getBoundingClientRect().height)]; });
+      eq([pre.slice(0, 3), got.slice(0, 2), pre[3] > 0 && Math.abs(pre[3] - got[2]) <= 1], [[true, true, false], [true, true], true],
+        '아래 댓글 줄은 글을 받는 동안에도 바로 보인다(꺼진 채 — S6 「뼈대는 몸만」) · 받은 뒤 쓸 수 있는 줄로 바뀌고 높이는 그대로다(받는 순간 튀지 않는다)', [pre, got]);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(400);
     }
     {
       /* 볼 수 없는 글 · 못 받아 온 글 — 다른 얼굴(S9 · 13-1) */
@@ -495,6 +547,29 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await page.waitForTimeout(300);
       await swipeRight(page, { x: 200, y: 450 });
       eq(await page.evaluate(() => currentScreen), 'community', '… 아래 탭이 보이는 안쪽 화면(지갑 전체)도 오른쪽으로 쓸면 온 곳으로');
+    }
+    {
+      /* 게시판 표를 못 받았으면 쓰기는 「게시판을 골라 주세요」가 아니라 그 까닭 — 다음에 누르면 다시 받는다 · 고치기는 게시판 표 없이도 열린다(R1 검토 — 전에는 [] 를 믿어 막혔다) */
+      await page.evaluate(() => cmReset());
+      st.failView = 'cm_boards_v';
+      await page.click('[data-cm="compose"]');
+      await page.waitForTimeout(500);
+      const first = [await page.evaluate(() => document.getElementById('detail-sheet').classList.contains('show')), await page.innerText('#toast').catch(() => '')];
+      await page.click('[data-cm="compose"]');
+      await page.waitForTimeout(500);
+      const second = await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), !!document.getElementById('cm-title')]);
+      eq([first[0], /문제가 생겼어요/.test(first[1]) && !/골라 주세요/.test(first[1]), second], [false, true, [true, true]],
+        '🔴 게시판 표를 못 받았으면 쓰기 단추가 「게시판을 골라 주세요」가 아니라 까닭을 말하고 · 다시 누르면 다시 받아 쓰는 시트가 열린다', first);
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      await page.evaluate(() => cmReset());
+      st.failView = 'cm_boards_v';
+      await page.evaluate(() => cmCompose({ edit: { id: 11, board_id: 1, title: '고칠 제목', body: '고칠 본문' } }));
+      await page.waitForTimeout(500);
+      eq(await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), (document.querySelector('#detail-sheet .sheet-title') || {}).textContent, (document.getElementById('cm-title') || {}).value, !document.getElementById('cm-wboard')]),
+        [true, '글 고치기', '고칠 제목', true], '… 고치기는 게시판 표를 못 받아도 열린다(제목·본문만 고친다 · 게시판 고르기 칩 없음)');
+      await page.evaluate(() => { closeSheet(); if (!(Array.isArray(cm.boards) && cm.boards.length)) cmReset(); });   // 아래 쓰기 검사는 게시판 표를 새로 받아 시작한다
+      await page.waitForTimeout(400);
     }
     await page.click('[data-cm="compose"]');
     await page.waitForTimeout(300);
@@ -580,6 +655,22 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await page.waitForTimeout(1100);
       const back = await page.evaluate(() => { const s = document.getElementById('detail-sheet'); return [currentScreen, s.classList.contains('show'), s.querySelector('.sc-attach')?.dataset.refKind || null, s.scrollTop]; });
       eq([back[0], back[1], back[2], Math.abs(back[3] - top0) <= 4], ['community', true, 'scholarship', true], '🔴 ‹ 로 돌아가면 그 장학 시트가 보던 자리(±4px)로 다시 뜬다 — 뒤 화면(목록)도 그대로', [top0, back[3]]);
+      ok(await page.evaluate(() => !!document.activeElement && document.activeElement.matches('#detail-sheet .sc-attach-row[data-cm="open"][data-id="11"]')),
+        '🔴 … 초점도 그 시트의 「이야기」 줄로 돌아온다(다시 연 시트에 그 줄이 받아져 붙은 뒤 — 그 사이는 시트 제목 · 전에는 BODY)',
+        await page.evaluate(() => document.activeElement && (document.activeElement.className || document.activeElement.tagName)));
+    }
+    {
+      /* 빠르게 돌아와도(이야기 줄 → 120ms 뒤 ‹) 다시 연 시트가 보인다 — 시트를 내리며 걸어 둔 숨김 예약(250ms)이 새로 연 시트를 숨기지 않는다(R1 검토 · app-sheet.js) */
+      const quick = await page.evaluate(async () => {
+        document.querySelector('#detail-sheet .sc-attach-row[data-cm="open"]').click();
+        await new Promise((r) => setTimeout(r, 120));
+        const mid = currentScreen;
+        scNavBack();
+        await new Promise((r) => setTimeout(r, 450));
+        const s = document.getElementById('detail-sheet');
+        return [mid, currentScreen, s.hidden, s.classList.contains('show'), document.getElementById('sheet-backdrop').hidden];
+      });
+      eq(quick, ['cpost', 'community', false, true, false], '🔴 공고 시트에서 글을 열고 곧바로(120ms) 돌아와도 다시 연 시트가 보인다 — 내릴 때 걸어 둔 숨김이 새로 연 시트를 숨기지 않는다(「.show 인데 hidden」 인 안 보이는 시트가 없다)');
     }
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
@@ -887,6 +978,41 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await kp.waitForTimeout(900);
       eq(await kp.evaluate(() => [currentScreen, !!document.getElementById('cm-cmt-anon') && document.getElementById('cm-cmt-anon').checked]), ['cpost', true],
         '🔴 커뮤니티를 열기 전 공고 시트에서 처음 연 글에도 「익명으로」가 켜진 채 있다(게시판 표를 같이 받는다 — 없으면 댓글이 닉네임으로 나갔다)');
+      {
+        /* 🔴 게시판 표를 한 번 못 받으면(R1 검토 — 실패 응답에서는 그 길이 그대로 열려 있었다: [] 로 굳어 「익명으로」 칸 없이 댓글 줄이 그려지고
+           댓글이 p_anon:false(닉네임)로 나갔다 · [] 는 참이라 다시 받지도 않았다) — 댓글 줄 대신 까닭 + 다시 불러오기 · 다음에 열면 다시 받는다 */
+        const back = async () => { await kp.click('#screen-cpost .sub-back'); await kp.waitForTimeout(1000); };
+        const row = async () => { await kp.click('#detail-sheet .sc-attach-row[data-cm="open"]'); await kp.waitForTimeout(900); };
+        await back();
+        await kp.evaluate(() => cmReset());   // 게시판 표를 아직 모르는 때로 — 커뮤니티를 열기 전 공고 시트에서 처음 여는 것과 같다
+        const cc0 = rpcs('comment_create').length, br0 = boardsReq();
+        st.failView = 'cm_boards_v';
+        await row();
+        const typed = !!(await kp.$('#cm-cmt-in'));
+        if (typed) { await kp.fill('#cm-cmt-in', '닉네임으로 나가면 안 돼요'); await kp.click('#cm-cmt-form button[type="submit"]'); await kp.waitForTimeout(500); }
+        eq([await kp.evaluate(() => [currentScreen, document.getElementById('cpost-body').innerText.includes('본문'), /다시 불러오기/.test(document.getElementById('cpost-foot').innerText)]),
+          typed, rpcs('comment_create').slice(cc0).map((r) => r.body && r.body.p_anon), boardsReq() - br0],
+        [['cpost', true, true], false, [], 1],
+        '🔴 공고 시트에서 연 글 — 게시판 표를 못 받으면 댓글 줄 대신 까닭과 「다시 불러오기」(익명 칸 없는 줄로 닉네임 댓글이 나가지 않는다 · 글은 그대로 보인다)');
+        await back();
+        await row();
+        eq([await kp.evaluate(() => [!!document.getElementById('cm-cmt-anon') && document.getElementById('cm-cmt-anon').checked, document.getElementById('cpost-sub').textContent]), boardsReq() - br0],
+          [[true, '한국외국어대학교'], 2], '🔴 … 못 받음을 굳히지 않는다 — 다음에 글을 열면 게시판 표를 다시 받아 「익명으로」가 켜진 채 보인다(머리 둘째 줄도 그 게시판의 범위)');
+        /* 댓글 줄 자리의 「다시 불러오기」 — 게시판 표만 다시 받아 그 자리에서 쓸 수 있는 줄로 · 보내면 익명 */
+        await kp.evaluate(() => cmReset());
+        st.failView = 'cm_boards_v';
+        await kp.evaluate(() => sc.page.cpost.draw({}));
+        await kp.waitForTimeout(800);
+        const failed = await kp.evaluate(() => [!document.getElementById('cm-cmt-in'), !!document.querySelector('#cpost-foot [data-cm="boards-retry"]')]);
+        if (failed[1]) { await kp.click('#cpost-foot [data-cm="boards-retry"]'); await kp.waitForTimeout(600); }   // 단추가 없으면(되돌아간 판) 넘어지지 않고 아래 줄이 빨개진다
+        const anonOn = await kp.evaluate(() => !!document.getElementById('cm-cmt-anon') && document.getElementById('cm-cmt-anon').checked);
+        if (await kp.$('#cm-cmt-in')) { await kp.fill('#cm-cmt-in', '익명으로 달아요'); await kp.click('#cm-cmt-form button[type="submit"]'); await kp.waitForTimeout(600); }
+        eq([failed, anonOn, boardsReq() - br0, lastRpc('comment_create') && lastRpc('comment_create').body], [[true, true], true, 4, { p_post: 11, p_body: '익명으로 달아요', p_anon: true, p_parent: null }],
+          '… 댓글 줄 자리의 「다시 불러오기」를 누르면 게시판 표만 다시 받아 그 자리에서 쓸 수 있는 줄로 바뀌고 · 보낸 댓글은 익명이다');
+        /* 🔴 칸이 없을 때 — '익명이 안 되는 게시판'이라고 아는 때만 닉네임(그 밖에는 익명으로 보내 서버가 가린다 · 댓글·글쓰기 공용 cmAnonPicked) */
+        eq(await kp.evaluate(() => [cmAnonPicked(null, null), cmAnonPicked(null, { anon_ok: true }), cmAnonPicked(null, { anon_ok: false }), cmAnonPicked({ checked: false }, { anon_ok: true }), cmAnonPicked({ checked: true }, null)]),
+          [true, true, false, false, true], '🔴 … 「익명으로」 칸이 없으면 익명이 안 되는 게시판일 때만 닉네임으로 보낸다(게시판을 모르면 익명 — 익명이 기본)');
+      }
       const kb = (h, top) => kp.evaluate(([h, top]) => { __vv.height = h; __vv.offsetTop = top; __vv.dispatchEvent(new Event('resize')); }, [h, top]);
       const fit = () => kp.evaluate(() => { const app = document.getElementById('app'), f = document.getElementById('cpost-foot'); return [app.classList.contains('kbd-open'), app.style.height, app.style.top, Math.round(f.getBoundingClientRect().bottom)]; });
       const full = await kp.evaluate(() => innerHeight);
@@ -894,6 +1020,20 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await kp.waitForTimeout(60);
       await kb(full - 380, 0);
       eq(await fit(), [true, `${full - 380}px`, '0px', full - 380], '🔴 댓글 칸에 쓰는 중 보이는 칸이 줄면(키보드) #app 이 그 높이가 되고 댓글 줄 바닥이 키보드 위 끝에 선다');
+      {
+        /* 홈 막대(아래 안전 영역 34px)를 CDP 로 흉내 낸다 — 키보드가 없으면 아래 줄이 그만큼 띄우고, 키보드가 오르면 그 여백을 뺀다
+           (R1 검토 — 남기면 댓글 칸과 키보드 사이에 빈 띠 · 대장님 .chat-sheet.kbd-open .chat-form 과 같은 짝 · 보통 검사 화면은 안전 영역이 0 이라 못 잡았다) */
+        const cdp = await kctx.newCDPSession(kp);
+        const inset = (bottom) => cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, left: 0, right: 0, bottom } });
+        const footPad = () => kp.evaluate(() => getComputedStyle(document.getElementById('cpost-foot')).paddingBottom);
+        await inset(34);
+        const padKbd = await footPad();     // 키보드가 오른 채(kbd-open)
+        await kb(full - 40, 0);             // 키보드가 아니다(주소창이 접힌 정도) — kbd-open 이 풀린다
+        const padRest = await footPad();
+        await inset(0);
+        await kb(full - 380, 0);            // 다시 키보드 — 아래 줄들이 이어서 쓴다
+        eq([padKbd, padRest], ['8px', '42px'], '🔴 아래 고정 줄은 키보드가 없으면 홈 막대만큼 띄우고(8 + 34px) · 키보드가 오르면 그 여백을 뺀다(8px — 키보드 위에 빈 띠가 없다)');
+      }
       await kb(full - 380, 120);
       eq((await fit()).slice(0, 3), [true, `${full - 380}px`, '120px'], '… 브라우저가 화면을 밀었으면(offsetTop) 그만큼 따라 내린다(머리줄이 위로 잘리지 않게)');
       await kb(full - 40, 0);

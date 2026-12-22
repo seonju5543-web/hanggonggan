@@ -19,10 +19,14 @@
    🔴 `#app` 에 transform 을 걸지 않는다 — 아래 탭·시트·토스트(전부 fixed)가 `#app` 안에 있어 transform 이면 그 기준이 바뀐다
       (interactions.js ① 머리말). 위치는 `top`(position: relative 의 자리 옮김)으로 준다 — fixed 자식의 기준은 그대로다.
    ⚠️ 닫을 때(키보드가 내려감 · 화면이 바뀜) 반드시 되돌린다 — 남기면 다음 화면이 짧게 잘린다.
-   ⚠️ 실기기(아이폰 홈 화면 앱 · 안드로이드 크롬)에서 아직 눌러 보지 않았다 — 검사는 가짜 visualViewport 로 셈만 본다(verify-social.js [4-2]).
+   🔴 CSS 짝도 있다 — kbd-open 이면 아래 고정 줄의 홈 막대 여백을 뺀다(social.css `#app.kbd-open .sc-page-foot` · 대장님 `.chat-sheet.kbd-open .chat-form` 과 같은 꾀).
+      빼먹으면 댓글 칸과 키보드 사이에 빈 띠가 남는다(2026-12-22 R1 검토 — 관문 verify/social-pages-gate.mjs ④ · verify-social.js [11] 이 CDP 안전 영역 흉내로 잰다).
+   ⚠️ 실기기(아이폰 홈 화면 앱 · 안드로이드 크롬)에서 아직 눌러 보지 않았다 — 검사는 가짜 visualViewport 로 셈만 본다(verify-social.js [11]).
+      실기기에서 볼 것: ① 댓글 칸을 누르면 댓글 줄이 키보드 바로 위에 선다 ② 키보드 위에 빈 띠(홈 막대 자리)가 없다 ③ 머리줄이 위로 잘리지 않는다
+      ④ 키보드를 내리거나 화면을 떠나면 #app 높이가 되돌아온다.
    ============================================================ */
 
-const KBD_FIT_MIN = 80;   // 이보다 적게 줄면 키보드가 아니다(주소창이 접히는 정도) — chat.js CHAT_KBD_MIN 과 같은 값
+const KBD_FIT_MIN = 80;   // 이보다 적게 줄면 키보드가 아니다(주소창이 접히는 정도) — chat.js CHAT_KBD_MIN 과 같은 값(관문 verify/social-pages-gate.mjs ④ 가 대조한다 — 한쪽만 고치면 빨개진다)
 let kbdFitBase = 0;
 
 function kbdFitTyping() {

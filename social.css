@@ -266,7 +266,14 @@
    좌우 끝까지 덮어 글이 옆으로 비치지 않게(.sub-header-stick 과 같은 꾀) · 위 경계는 머리줄과 같은 가는 선 */
 .sc-page-foot { position: sticky; bottom: 0; z-index: 5; margin: 0 calc(var(--space-20) * -1);
   padding: var(--space-8) var(--space-20) calc(var(--space-8) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+/* 🔴 키보드가 오르면(keyboard-fit.js 가 #app 에 kbd-open) 홈 막대 몫의 아래 여백을 뺀다 — 키보드가 이미 덮고 있다.
+   남기면 댓글 칸과 키보드 사이에 34px 안팎의 빈 띠가 남는다(대장님 .chat-sheet.kbd-open .chat-form 과 같은 짝 · 2026-11-20 대장님에서 제보된 「빈 띠」 · R1 검토) */
+#app.kbd-open .sc-page-foot { padding-bottom: var(--space-8); }
 .sc-page-foot .sc-cmt-form { position: static; padding: 0; background: none; }
+/* 댓글 줄 자리의 한 줄(게시판 표를 못 받음 — 까닭 + 다시 불러오기) — 아래 줄 안이라 바깥 여백은 두지 않는다 */
+.sc-page-foot .sc-note { margin: 0; }
+/* 돌아온 뒤 초점을 받은 제목(시트 제목 · 화면 제목 — social.js scFocusHead) — 누르는 것이 아니라 테두리는 그리지 않는다 */
+[data-sc-head]:focus { outline: none; }
 /* 글 화면의 몸 — 꼬리표 → 제목 → 메타 → 붙은 공고 → 본문(S6) */
 .sc-tags { margin-top: var(--space-4); }
 .sc-page-title { font-size: var(--t-xl); font-weight: 800; line-height: 1.4; color: var(--text); letter-spacing: var(--track-text); word-break: keep-all; overflow-wrap: break-word; margin: var(--space-4) 0 var(--space-6); }

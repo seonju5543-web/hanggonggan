@@ -5,8 +5,8 @@
      ① 이름 목록은 app-sheet.js SC_PAGES 한 곳 — index.html 에 그 이름 그대로 틀 아홉(🔴 하나라도 빠지면 showScreen 이 그 화면을 숨기다 넘어진다)
      ② 오른쪽으로 쓸기 표가 아홉 모두 함수(온 곳으로 · scNavBack)를 갖고, 쓸기 끝에서 그 함수를 부른다
      ③ showScreen 이 같은 목록을 쓴다 — 화면 목록 · 안쪽 화면 · 아래 탭 숨김(다섯) · #app 표식 · 아래 탭 표시 「커뮤니티」
-     ④ 마스코트는 화면 표식(CSS)으로 숨는다(대장님 chat.js 는 그대로) · 키보드 맞춤 파일이 실리고 서비스워커가 담는다 · 당겨서 새로고침은 글·방·쓰기에서 멈춘다 ·
-        돌아가기는 scNavBack 하나(안드로이드 뒤로 단추 history 는 붙이지 않는다 — D7) */
+     ④ 마스코트는 화면 표식(CSS)으로 숨는다(대장님 chat.js 는 그대로) · 키보드 맞춤 파일이 실리고 서비스워커가 담는다 · 키보드 문턱 두 벌(chat.js ↔ keyboard-fit.js)이 같다 ·
+        키보드가 오르면 아래 고정 줄의 홈 막대 여백을 뺀다 · 당겨서 새로고침은 글·방·쓰기에서 멈춘다 · 돌아가기는 scNavBack 하나(안드로이드 뒤로 단추 history 는 붙이지 않는다 — D7) */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -70,6 +70,20 @@ export async function socialPagesGate(eq, root = path.join(HERE, '..')) {
   eq('  키보드 맞춤(keyboard-fit.js) — app.js 뒤 · 커뮤니티 앞에 싣고 · 서비스워커가 담는다 · 머리말이 짝(chat.js chatNoteBase·chatFitKeyboard)을 가리킨다(합칠 때 둘을 같이 본다)',
     [at('app.js') > 0 && at('app.js') < at('keyboard-fit.js') && at('keyboard-fit.js') < at('social-config.js'), sw.includes("'keyboard-fit.js'"), /chatNoteBase·chatFitKeyboard/.test(rd('keyboard-fit.js'))],
     [true, true, true]);
+  /* 키보드를 아는 법이 두 벌이다(대장님 chat.js 는 2026-08-29 지시로 그대로 — 코드 옮기기도 미룸). 머리말 낱말만 보면 한쪽의 문턱·규칙을 고쳐도
+     조용히 갈라진다(R1 검토) — 두 파일의 **문턱 값**과 **기준 높이 규칙**('입력 중이 아닐 때 본 높이 · 입력 중이면 큰 쪽만')을 대조한다 */
+  {
+    const chatSrc = rd('chat.js'), kf = rd('keyboard-fit.js');
+    const num = (src, name) => { const m = src.match(new RegExp(`\\bconst ${name} = (\\d+);`)); return m ? Number(m[1]) : null; };
+    const kMin = num(kf, 'KBD_FIT_MIN'), cMin = num(chatSrc, 'CHAT_KBD_MIN');
+    eq('  키보드 문턱 두 벌이 같다 — keyboard-fit.js KBD_FIT_MIN = chat.js CHAT_KBD_MIN · 기준 높이 규칙도 같다(입력 중이 아닐 때 본 높이 · 입력 중이면 큰 쪽만 — 한쪽만 고치면 빨개진다)',
+      [kMin !== null && kMin === cMin ? 'same' : `${kMin} ≠ ${cMin}`,
+        /if \(!typing\) chatVvBase = Math\.round\(vv\.height\);\s*else chatVvBase = Math\.max\(chatVvBase, Math\.round\(vv\.height\)\);/.test(chatSrc),
+        /kbdFitBase = kbdFitTyping\(\) \? Math\.max\(kbdFitBase, h\) : h;/.test(kf)],
+      ['same', true, true]);
+  }
+  eq('  🔴 키보드가 오르면 아래 고정 줄의 홈 막대 여백을 뺀다(#app.kbd-open .sc-page-foot — 대장님 .chat-sheet.kbd-open .chat-form 과 같은 짝 · 빼먹으면 댓글 칸과 키보드 사이에 빈 띠 · 검사기 화면은 안전 영역이 0 이라 글자로도 잰다)',
+    /#app\.kbd-open \.sc-page-foot \{ padding-bottom: var\(--space-8\); \}/.test(css), true);
   eq('  당겨서 새로고침은 글·방·쓰기 화면에서 시작하지 않는다(당기면 장학 자료를 받고 아래 고정 줄이 같이 밀렸다 · synthesis S5-8)',
     /isBlocked: \(\) => \{[\s\S]{0,240}?if \(\$\('#app'\)\.classList\.contains\('on-sc-full'\)\) return true;/.test(app), true);
   eq('  돌아가기는 scNavBack 하나 — ‹ 와 「목록으로」(data-sc="nav-back")가 그것을 부른다 · 안드로이드 뒤로 단추(history)는 붙이지 않는다(D7)',

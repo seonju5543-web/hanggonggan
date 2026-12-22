@@ -925,9 +925,15 @@ function enableScreenSwipeBack(root) {
   root.addEventListener('touchcancel', () => { live = false; reset(); }, { passive: true });
 }
 
+/* 닫을 때 걸어 두는 숨김 예약(closeSheet · 내려가는 움직임 250ms 뒤)의 번호 — 그 사이 다시 열면(openSheetShell) 번호가 바뀌어 예약이 물러난다.
+   🔴 안 물리면 닫자마자 다시 연 시트를 그 예약이 숨겨 「.show 는 붙었는데 hidden」 인 **안 보이는 시트**가 남았다
+      (2026-12-22 커뮤니티 재설계 R1 검토 — 공고 시트의 「이야기」 → 글 화면 → 곧바로 ‹ · 다른 '닫자마자 다시 열기' 길도 같다) */
+let sheetHideSeq = 0;
+
 /* 바텀시트를 여는 동작 한 곳 — 상세 시트와 일괄 준비 목록이 **같은 함수**를 쓴다.
    베끼면 열리는 모양이 갈라진다(내용은 부르는 쪽이 innerHTML 로 채운다). */
 function openSheetShell(keepScroll) {
+  sheetHideSeq++;   // 닫을 때 걸어 둔 숨김 예약을 무른다(closeSheet)
   $('#sheet-backdrop').hidden = false;
   const sheet = $('#detail-sheet');
   sheet.hidden = false;
@@ -1215,9 +1221,11 @@ function closeSheet() {
      🔴 쓰던 신청서(`form`)는 **여기서 지우지 않는다.** 학생이 시트를 내렸다고 해서
         쓴 글을 버리는 것은 아니다 — 그건 '이대로 신청 준비 완료'를 눌렀을 때만 지운다. */
   if (typeof resumeSave === 'function') resumeSave({ sheet: null });
+  const hideSeq = ++sheetHideSeq;
   $('#sheet-backdrop').classList.remove('show');
   $('#detail-sheet').classList.remove('show');
   setTimeout(() => {
+    if (hideSeq !== sheetHideSeq) return;   // 그 사이 다시 열었다(openSheetShell) — 새로 연 시트를 숨기지 않는다
     $('#sheet-backdrop').hidden = true;
     $('#detail-sheet').hidden = true;
   }, 250);

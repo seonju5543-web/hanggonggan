@@ -50,6 +50,7 @@
 | `social-config.js` | 스위치 — endpoint · chargeApply · portone |
 | `social.js` | 문턱 · 학교 확인 · 지갑 · 대화방 · 신고·차단 · 공고 시트에 붙는 줄 · 「신청 준비」 앞의 문 |
 | `social-community.js` `social-team.js` `social-gating.js` | 게시판 · 팀 모집 · 과팅 화면 |
+| `keyboard-fit.js` | 커뮤니티 안쪽 화면(글·방·쓰기)의 키보드 맞춤 — 아래 고정 줄이 키보드 바로 위에(2026-12-22 재설계 R1 · synthesis S5-6). 🔴 대장님 `chat.js` 와 **두 벌**이다(2026-08-29 지시로 chat.js 는 그대로 · 코드 옮기기도 미룸) — 문턱 `KBD_FIT_MIN` = `CHAT_KBD_MIN` 과 기준 높이 규칙은 관문(`verify/social-pages-gate.mjs` ④)이 대조한다 · 키보드가 오르면 아래 줄의 홈 막대 여백을 빼는 CSS 짝(`#app.kbd-open .sc-page-foot`)도 함께 · 하나로 합칠 때 둘을 같이 본다 |
 | `social-pay.html` `social-pay.js` | 결제 · 본인확인 창 |
 | `_admin/social.html` `_admin/social.js` `_admin/social-config.js` | 운영자 「커뮤니티 심사」 |
 | `data/school-domains.json` | 학교 메일 도메인 → 학교 이름(확인한 것만 · 없으면 도메인 그대로) |
