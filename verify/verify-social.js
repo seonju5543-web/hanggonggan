@@ -14,7 +14,7 @@
      [7] 대화방 — 주기적으로 묻고, 닫으면 멈춘다 · 과팅 방의 안전 세 줄 · 신고 시트(까닭을 미리 고르지 않는다)
      [8] 지갑 — 티켓 · 사진은 다시 그려 내 폴더로만
      [9] 「신청 준비」 앞의 문 — 토큰을 쓴 뒤에 이어진다
-     [9-1] 결제·본인확인 창에서 돌아오면 하던 탭으로(#community/<탭>)
+     [9-1] 결제·본인확인 창에서 돌아오면 하던 탭으로(#community/<탭>) — 휴대폰에서 본인확인 창을 거쳐 되돌아와도(가짜 포트원)
      [10] 🔴 어떤 요청에도 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다
 
    실행: CHROME_PATH=... node verify/verify-social.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
@@ -164,10 +164,13 @@ function makeAppCopy(on, fakePort) {
   sc = setStr(sc, 'endpoint', origin + '/worker');
   if (!sc.includes(`endpoint: '${origin}/worker'`)) throw new Error('social-config.js 의 endpoint 를 바꾸지 못했습니다 — 파일 모양이 바뀐 것 같습니다');
   fs.writeFileSync(path.join(dir, 'social-config.js'), sc);
-  /* 시험 서버는 *.supabase.co · *.workers.dev 가 아니므로 CSP 에 시험 주소만 더한다(실서비스 CSP 는 그대로) */
-  let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-  html = html.replace('https://*.supabase.co', `https://*.supabase.co ${origin}`);
-  fs.writeFileSync(path.join(dir, 'index.html'), html);
+  /* 시험 서버는 *.supabase.co · *.workers.dev 가 아니므로 CSP 에 시험 주소만 더한다(실서비스 CSP 는 그대로) — 결제·본인확인 창도 같다([9-1] 이 그 창에서 서버에 묻는다) */
+  for (const f of ['index.html', 'social-pay.html']) {
+    let html = fs.readFileSync(path.join(dir, f), 'utf8');
+    html = html.replace('https://*.supabase.co', `https://*.supabase.co ${origin}`);
+    if (!html.includes(`https://*.supabase.co ${origin}`)) throw new Error(`${f} 의 CSP 에 시험 주소를 더하지 못했습니다 — 파일 모양이 바뀐 것 같습니다`);
+    fs.writeFileSync(path.join(dir, f), html);
+  }
   return dir;
 }
 function serve(dir) {
@@ -190,14 +193,15 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 (async () => {
   const fake = await startFake();
   const fakePort = fake.address().port;
-  const onSrv = await serve(makeAppCopy(true, fakePort));
+  const onDir = makeAppCopy(true, fakePort);
+  const onSrv = await serve(onDir);
   const offSrv = await serve(makeAppCopy(false));
   const onPort = onSrv.address().port, offPort = offSrv.address().port;
   await assertOwnServer(offPort, 'social.js');
   const browser = await chromium.launch({ executablePath: EXE });
   const errors = [];
-  const newPage = async (signedInSeed) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const newPage = async (signedInSeed, ctxOpts) => {
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: 390, height: 900 } }, ctxOpts));
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
     page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|favicon/.test(t)) errors.push('CONSOLE: ' + t); });
@@ -636,6 +640,31 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         ['index.html#community/gating', 'index.html#community/wallet', 'index.html#community/gating', 'index.html#community/wallet'],
         '🔴 결제·본인확인 창의 「앱으로 돌아가기」 — 본인확인은 시작한 탭(과팅 · 지갑에서 왔으면 지갑) · 결제는 지갑 · 모르는 이름은 받지 않는다');
       await pp.close();
+      /* 휴대폰 — 본인확인 창은 화면을 통째로 넘겼다가 넘긴 주소(redirectUrl)로 되돌아온다(social-pay.js idvHere · R0 검토). 위처럼 처음 연 창만 보면
+         그 주소가 back 을 잃어도(예전 `?mode=idv`) 초록이라, 지갑에서 토큰을 사려다 본인확인을 한 학생이 휴대폰에서 과팅으로 돌아가도 못 잡았다.
+         🔴 포트원 값·스크립트는 가짜다(이름에 fake — 진짜 열쇠·주소 없음). 이 창에만 넣어 앱 쪽은 그대로 · 서비스워커는 막는다(가로채면 route 가 못 본다) */
+      const payPage = `http://localhost:${onPort}/social-pay.html`;
+      const FAKE_PORTONE = { storeId: 'store-fake-for-verify', idvChannelKey: 'channel-key-fake-for-verify' };
+      const payCfg = setStr(setStr(fs.readFileSync(path.join(onDir, 'social-config.js'), 'utf8'), 'storeId', FAKE_PORTONE.storeId), 'idvChannelKey', FAKE_PORTONE.idvChannelKey);
+      if (!payCfg.includes(`storeId: '${FAKE_PORTONE.storeId}'`) || !payCfg.includes(`idvChannelKey: '${FAKE_PORTONE.idvChannelKey}'`)) throw new Error('social-config.js 의 portone 값을 바꾸지 못했습니다 — 파일 모양이 바뀐 것 같습니다');
+      const FAKE_PORTONE_SDK = 'window.PortOne = { requestIdentityVerification: async (a) => { (window.__fakePortoneCalls = window.__fakePortoneCalls || []).push(a); return { code: "FAKE_CLOSED", message: "" }; } };';
+      const { ctx: ictx, page: ip } = await newPage(true, { serviceWorkers: 'block' });
+      await ip.route(/^https:\/\//, (r) => (new URL(r.request().url()).hostname === 'cdn.portone.io' ? r.fulfill({ contentType: 'text/javascript', body: FAKE_PORTONE_SDK }) : r.abort()));
+      await ip.route(/\/social-config\.js$/, (r) => r.fulfill({ contentType: 'text/javascript', body: payCfg }));
+      await ip.goto(`${payPage}?mode=idv&back=wallet`, { waitUntil: 'load' });
+      await ip.click('#sp-go', { timeout: 5000 }).catch(() => {});   // 「본인확인 시작」 — 값이 안 들어가 「준비 중이에요」에서 멈추면 단추가 없다 → 아래가 빨개진다
+      await ip.waitForFunction(() => (window.__fakePortoneCalls || []).length > 0, null, { timeout: 5000 }).catch(() => {});
+      eq(((await ip.evaluate(() => window.__fakePortoneCalls || []))[0] || {}).redirectUrl, `${payPage}?mode=idv&back=wallet`,
+        '🔴 휴대폰 본인확인 — 지갑에서 연 창이 결제사에 넘기는 「되돌아올 주소」(redirectUrl)에 back=wallet 이 실린다(빠지면 휴대폰에서 과팅으로 돌아간다)');
+      /* 결제사는 그 주소에 번호를 붙여 되돌려 보낸다 — 창은 그 번호로 서버에 묻고, 주소창에서 번호만 지운다(back 은 남아 새로고침해도 지갑) */
+      const sentBefore = received.length;
+      await ip.goto(`${payPage}?mode=idv&back=wallet&identityVerificationId=fake-idv-return-1`, { waitUntil: 'load' });
+      for (let i = 0; i < 25 && !received.slice(sentBefore).some((r) => r.path === '/worker/idv/confirm'); i++) await ip.waitForTimeout(200);
+      eq(await ip.evaluate(() => [document.getElementById('sp-back').getAttribute('href'), location.search]), ['index.html#community/wallet', '?mode=idv&back=wallet'],
+        '🔴 … 번호를 달고 되돌아오면 「앱으로 돌아가기」는 지갑 · 주소창에서는 번호만 지우고 back=wallet 은 남긴다');
+      eq(received.slice(sentBefore).filter((r) => r.path === '/worker/idv/confirm').map((r) => r.body), [{ identityVerificationId: 'fake-idv-return-1' }],
+        '… 되돌아온 번호로 서버에 한 번 묻는다(성인인지는 서버가 결제사에 직접 묻는다)');
+      await ictx.close();
       /* 앱 — 돌아온 주소(#community/<탭>)로 그 탭을 열고 주소창에서 지운다. 같은 주소의 # 만 바꾸면 새로 안 읽히므로 ?b= 로 판을 가른다 */
       const ap = await ctx.newPage();
       ap.on('pageerror', (e) => errors.push('PAGEERROR(돌아옴): ' + e.message));
