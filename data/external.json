@@ -1,6 +1,22 @@
 {
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "2027년 1학기 복권기금 꿈사다리 우수 계속장학생 정기심사 관련 수급자격 소명 안내(~3.5.(금))",
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21600",
+   "attachments": [
+    {
+     "name": "붙임. 복권기금 꿈사다리 우수 장학금 정기심사 소득기준 소명신청 매뉴얼.pdf",
+     "url": "javascript:fileDown('HP.BRD.UPLOAD', '21600', '1'); return false;"
+    }
+   ],
+   "deadlineHint": "제출기한 □ ~2027. 3. 5.(금) 18:00 까지 ※ 제출기한 내 서류 미제출 및 수급자격 소명 불가 시 장학생 자격 유예 ※ 장학생 자",
+   "deadline": "2027-03-05",
+   "school": "",
+   "campus": "",
+   "host": "한국장학재단 공지",
+   "foundAt": "2026-12-21"
+  },
   {
    "title": "[글로벌에픽] 대산농촌재단, ‘2027 대산장학생’ 모집…농업 인재에 등록금 전액",
    "url": "https://www.dsa.or.kr/ad_link.php?uid=1831&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.globalepic.co.kr%2Fview.php%3Fud%3D2026102109430172967cc35ccc5c_29&count_db=15",
@@ -739,17 +755,6 @@
    "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21507",
    "attachments": [],
    "deadlineHint": "신청 기간) 2026. 11. 24.(화) 9시 ~ 2027. 1. 7.(목) 18시까지 ※ 주말 및 공휴일 포함 신청기간 내 24시간 신청가능",
-   "school": "",
-   "campus": "",
-   "host": "한국장학재단 공지",
-   "foundAt": "2026-11-19"
-  },
-  {
-   "title": "2026년 AI학업장려 학자금대출 결과보고서 제출 안내(필수)",
-   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21506",
-   "attachments": [],
-   "deadlineHint": "제출기간: 2026.11.19.(목) ~ 12.18.(금) ㅇ 유의사항 - 결과보고서 미제출 시, 차년도 AI학업장려 학자금대출 실행이 제한될",
-   "deadline": "2026-12-18",
    "school": "",
    "campus": "",
    "host": "한국장학재단 공지",

@@ -1582,8 +1582,10 @@
    "added": "2026-12-16",
    "fetched": false,
    "schematized": false,
-   "tries": 4,
-   "lastTryAt": "2026-12-19"
+   "tries": 6,
+   "lastTryAt": "2026-12-21",
+   "retired": true,
+   "retiredReason": "6일 동안 시도해도 원본을 못 받음 (공고가 수집 목록에서 사라진 것으로 보임). 다시 받으려면 retired를 지우세요."
   },
   {
    "id": "auto-amepagescholarshipnotice-1rhtwwb",
@@ -1646,6 +1648,14 @@
    "name": "[교외] 성옥문화재단 장학생 선발 안내(1/25 마감, 등록금 전액)",
    "target": "성옥문화재단 장학생 선발 안내(1/25 마감, 등록금 ",
    "added": "2026-12-19",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-5menuid100ptabno5siteno2-06910qc",
+   "name": "(서울)2026학년도 서울캠퍼스 동계방학 일반 교내·외 국가근로장학생 선발 안내",
+   "target": "(서울)2026학년도 서울캠퍼스 동계방학 일반 교내·외",
+   "added": "2026-12-22",
    "fetched": true,
    "schematized": false
   }

@@ -1,7 +1,48 @@
 {
  "school": "중앙대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "2027년 종근당고촌학사 신규 입사생 모집 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30447&pageNo=1",
+   "postId": "30447",
+   "postedAt": "2026-12-21",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-21"
+  },
+  {
+   "title": "2026학년도 동계 AI·SW 융합 학부연구생 모집 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30444&pageNo=1",
+   "postId": "30444",
+   "postedAt": "2026-12-21",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-21"
+  },
+  {
+   "title": "2027년 김포시일시청소년쉼터 자원활동가 모집 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30443&pageNo=1",
+   "postId": "30443",
+   "postedAt": "2026-12-21",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/295b135f7d3c4a1e.webp"
+  },
+  {
+   "title": "2027학년도 전반기 커뮤니케이션대학원 신·편입생(추가2차) 모집",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30441&pageNo=1",
+   "postId": "30441",
+   "postedAt": "2026-12-21",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-21"
+  },
   {
    "title": "2027학년도 편입학 단기근로 신청 안내",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30438&pageNo=1",
@@ -402,52 +443,6 @@
    "campus": "",
    "src": "f4f8bc8f",
    "foundAt": "2026-11-30"
-  },
-  {
-   "title": "2026학년도 12월 건강센터 (다빈치) 행사 안내 캘린더",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30374&pageNo=1",
-   "postId": "30374",
-   "postedAt": "2026-11-27",
-   "kind": "행사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/c7d308c2e40cfcd5.webp"
-  },
-  {
-   "title": "2026학년도 12월 건강센터 (서울) 행사 안내 캘린더",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30373&pageNo=1",
-   "postId": "30373",
-   "postedAt": "2026-11-27",
-   "kind": "행사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/4c22f812de17f08d.webp"
-  },
-  {
-   "title": "2026학년도 2학기 강의평가 시행 안내",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30372&pageNo=1",
-   "postId": "30372",
-   "postedAt": "2026-11-27",
-   "kind": "학사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "[중앙대학교] IEEE ICCE 2027 국제학술대회 지원 안내(~11/30)",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30368&pageNo=1",
-   "postId": "30368",
-   "postedAt": "2026-11-25",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-25",
-   "thumb": "data/news/img/70604b6bba92c88f.webp"
   }
  ]
 }

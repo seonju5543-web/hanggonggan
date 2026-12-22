@@ -1,7 +1,41 @@
 {
  "school": "조선대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "📢 2026학년도 동계 단기토익사관학교 추가 모집 OPEN!",
+   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283568/artclView.do",
+   "postedAt": "2026-12-21",
+   "school": "조선대학교",
+   "campus": "",
+   "src": "c6a7801d",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/3d480bd2b40e75fa.webp",
+   "desc": "아쉽게 신청 기간을 놓쳤다면? 👀 이번 겨울방학, 토익 점수를 올릴 수 있는 기회를 잡으세요!"
+  },
+  {
+   "title": "2027학년도 1학기 생활관(기숙사) 신청 안내",
+   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283564/artclView.do",
+   "postedAt": "2026-12-21",
+   "kind": "생활",
+   "school": "조선대학교",
+   "campus": "",
+   "src": "c6a7801d",
+   "foundAt": "2026-12-21",
+   "desc": "1. 신청 자격 : 2027 학년도 신입생 , 재학생 , 복학생 , 편입생 ( 졸업생 , 휴학생 , 제적생 제외 )"
+  },
+  {
+   "title": "[글로벌언어교육지원팀]외국어 강좌 겨울학기 1월 4일 개강(영어회화 및 중국어, 일본어, 스페인어)",
+   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283569/artclView.do",
+   "postedAt": "2026-12-21",
+   "kind": "학사",
+   "school": "조선대학교",
+   "campus": "",
+   "src": "c6a7801d",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/2302a27bf71f64f3.webp",
+   "desc": "▷2026학년도 겨울 학기 외국어 강좌 개강 수강신청 : 2026.12.21.(월) ~ 선착순 신청 신청방법 : 온라인(홈페이지) 또는 방문(국제관 4층) 운영강좌 : 영어 회화, 제 2외국어(일본어, 중국어,…"
+  },
   {
    "title": "생협 정기 재고조사 휴무알림",
    "url": "https://www3.chosun.ac.kr/bbs/chosun/117/283539/artclView.do",
@@ -316,27 +350,6 @@
    "foundAt": "2026-11-23",
    "thumb": "data/news/img/33974ce83e01af00.webp",
    "desc": "천원의 아침밥(도시락) 경험 기회 제공을 위하여 학생 대상 이벤트의 일환으로, 학생들의 많은 관심과 참여 바랍니다."
-  },
-  {
-   "title": "조선대학교 생협 창립36주년 기념품 증정 및 조합원 모집 행사",
-   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/282914/artclView.do",
-   "postedAt": "2026-11-19",
-   "school": "조선대학교",
-   "campus": "",
-   "src": "c6a7801d",
-   "foundAt": "2026-11-19",
-   "desc": "일시 : 2026년 11월 20일(금요일)부터 장소 : 생협 쿱마트(종합매장), 쿱스켓 전매장, 서점 대상 : 조선대학교 재학생, 직원, 교원, 산하기관 직원 증정 품목 : 보조배터리 기간 : 재고 소진시까지 배부…"
-  },
-  {
-   "title": "[앵커사업단] 말바우야시장 RE:CREATOR 청년 기획자 모집",
-   "url": "https://www3.chosun.ac.kr/bbs/chosun/117/282913/artclView.do",
-   "postedAt": "2026-11-19",
-   "school": "조선대학교",
-   "campus": "",
-   "src": "c6a7801d",
-   "foundAt": "2026-11-19",
-   "thumb": "data/news/img/23b04d503be49515.webp",
-   "desc": "👀 모집대상 만 18~39 세 청년 / 최대 5 명 ※ 조선대학교 학생 우선 선발 🎁 참여 혜택 5 가지 ✅ 축제 · 야시장 전문가 특강 및 컨설팅 ✅ 활동증명서 제공 ( 광주관광공사 대표명의 ) ✅ 야시장…"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "관리자가 넣은 원문 공고 주소 — 관리자 화면 「원문 링크」가 적는다(tools/admin-apply.mjs linkFix). 앱은 source-link.js 가 읽는다. 열쇠: id:<공고 id> · u:<지금 주소>",
- "updatedAt": "2026-12-18 13:31 KST",
+ "updatedAt": "2026-12-22 13:34 KST",
  "fix": {
   "id:reg-khu-uiam": {
    "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=322415",
@@ -878,6 +878,38 @@
    "round": "2027-01-07",
    "title": "2027 DB김준기문화재단 드림리더 장학생 모집(~27/1/7)",
    "note": "DB김준기문화재단 공지사항 글(주는 곳 사이트) — 2026-12-18 Playwright 새 탭으로 목록에서 열고 같은 주소를 새로 열어 제목·마감 1/7 확인"
+  },
+  "id:kosaf-2700838001": {
+   "url": "https://www.woonkyung.or.kr/post/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-2027%EB%85%84-%EC%9A%B4%EA%B2%BD%EC%9E%AC%EB%8B%A8-%EA%B3%84%EC%86%8D%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EA%B5%AD%EB%82%B4%EB%8C%80%ED%95%99",
+   "by": "Claude 정기 세션",
+   "at": "2026-12-22",
+   "round": "2026-12-23",
+   "title": "2027년 운경재단 계속장학생 선발(국내대학)",
+   "note": "운경재단 운경소식 글 — 2026-12-22 새 요청으로 열어 제목·접수 마감(2026.12.23 10:00)을 확인"
+  },
+  "id:kosaf-2704302001": {
+   "url": "https://hyeanfd.org/board/board_view?code=notice&no=30",
+   "by": "Claude 정기 세션",
+   "at": "2026-12-22",
+   "round": "2027-01-20",
+   "title": "2027년 (재)혜안재단 제2기 미래장학생(Ⅱ)(대학생) 선발 안내",
+   "note": "혜안재단 공지사항 글 — 2026-12-22 새 요청으로 열어 제목·첨부를 보고 첨부 안내문 PDF에서 접수기간 2026.12.14~2027.1.20 을 확인"
+  },
+  "id:kosaf-2700348001": {
+   "url": "https://www.sunam.or.kr/html/pc/etc2.html?bbsCode=bbs0301&bbsSeq=BBS_00000366",
+   "by": "Claude 정기 세션",
+   "at": "2026-12-22",
+   "round": "2027-01-15",
+   "title": "2027년도 선암장학재단 장학생 선발 요강(대학생)",
+   "note": "선암장학재단 공지사항 글 — 2026-12-22 새 창으로 열어 제목·제출기한 2027.1.15·첨부 요강 PDF를 확인"
+  },
+  "id:kosaf-2700071011": {
+   "url": "http://www.ycsf.or.kr/open/notice/read.html?page=1&idx=368&step=A&dep=0&view=358",
+   "by": "Claude 정기 세션",
+   "at": "2026-12-22",
+   "round": "2027-03-10",
+   "title": "(재)영천시장학회 2027년도 장학생 선발계획 공고",
+   "note": "영천시장학회 공지사항 글 — 2026-12-22 새 요청으로 열어 제목을 확인, 첨부 공고문 PDF에 국제대회 참가지원(수시 신청)이 있음을 확인"
   }
  }
 }

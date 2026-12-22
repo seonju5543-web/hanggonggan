@@ -621,63 +621,6 @@
    "extras": []
   }
  },
- "act-1h4bdta": {
-  "name": "[현장실습운영팀] 2026학년도 현장실습운영 프로그램 인식조사",
-  "hash": "98163734da286edd",
-  "tries": 0,
-  "done": true,
-  "usd": 0.0625,
-  "at": "2026-12-02",
-  "raw": {
-   "title": "2026학년도 현장실습운영 프로그램 인식조사",
-   "host": "성신여자대학교 현장실습운영팀",
-   "eligibility": [
-    {
-     "text": "성신여자대학교 학생(휴학생 포함)",
-     "quote": "성신여자대학교 학생(휴학생 포함)"
-    }
-   ],
-   "excludes": [],
-   "priority": [],
-   "amount": [
-    {
-     "text": "참여 학생 중 추첨을 통해 100명에게 커피 쿠폰 지급",
-     "quote": "참여학생 중 추첨을 통해 100명에게 커피 쿠폰을 지급합니다"
-    }
-   ],
-   "deadline": {
-    "date": "2026-12-15",
-    "quote": "2026 .12 .1. (화 )~2026.12.15. (화 )"
-   },
-   "apply": [
-    {
-     "text": "구글 설문지 링크로 접속해 온라인 설문에 참여합니다: https://forms.gle/nbMzUqsiXWC2ssk1A",
-     "quote": "구글 설문지를 통한 온라인 설문\nhttps://forms.gle/nbMzUqsiXWC2ssk1A"
-    }
-   ],
-   "documents": [],
-   "notes": [
-    {
-     "text": "주제: 현장실습운영 프로그램에 대한 인식 조사",
-     "quote": "현장실습운영 프로그램에 대한 인식 조사"
-    },
-    {
-     "text": "일정: 조사기간 2026.12.1.(화) ~ 2026.12.15.(화)",
-     "quote": "2026 .12 .1. (화 )~2026.12.15. (화 )"
-    },
-    {
-     "text": "문의: 현장실습운영팀(02-920-7142)",
-     "quote": "현장실습운영팀(02-920-7142 )"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": [],
-   "pdfs": [],
-   "summary": "고친 것 없음",
-   "extras": []
-  }
- },
  "act-02o0xdy": {
   "name": "[삼성드림클래스] 2027년 대학생멘토 선발공고",
   "hash": "a4dadd8a8e245d1e",
@@ -1056,141 +999,6 @@
    "extras": []
   }
  },
- "act-0h10d3e": {
-  "name": "2026학년도 겨울학기 교내 외국어특강 모집 안내",
-  "hash": "59f6accf544bdec6",
-  "tries": 0,
-  "done": true,
-  "usd": 0.1321,
-  "at": "2026-12-02",
-  "raw": {
-   "title": "2026학년도 겨울학기 교내 외국어특강 모집 안내",
-   "host": "성신여자대학교국제교육원",
-   "eligibility": [],
-   "excludes": [],
-   "priority": [],
-   "amount": [
-    {
-     "text": "실시간 강의 녹화본 제공(비대면)",
-     "quote": "실시간 강의녹화본"
-    },
-    {
-     "text": "온라인 모의시험 2회 제공",
-     "quote": "온라인 모의 시험 2회"
-    },
-    {
-     "text": "교재 제공(토플반은 교재비 별도)",
-     "quote": "(토플반-교재비별도)"
-    },
-    {
-     "text": "강사 핵심자료집 제공",
-     "quote": "강사핵심자료집"
-    }
-   ],
-   "deadline": {
-    "date": "",
-    "quote": ""
-   },
-   "apply": [
-    {
-     "text": "성신여자대학교 어학특강 홈페이지(https://ssu.ttceducation.net)에서 회원가입·로그인 후 과정을 선택해 수강신청하고 카드결제",
-     "quote": "성신여자대학교 어학특강 홈페이지 https://ssu.ttceducation.net"
-    },
-    {
-     "text": "계좌이체: 우리은행 1005-901-778808 (예금주: 티티씨에듀)",
-     "quote": "-우리은행 1005-901-778808 [예금주:티티씨에듀]"
-    }
-   ],
-   "documents": [],
-   "notes": [
-    {
-     "text": "일정: 접수 2026년 12월 1일(화)부터 선착순 마감",
-     "quote": "1.접수기간: 2026년12월1일(화)~선착순마감"
-    },
-    {
-     "text": "일정: 수업 기간 2027년 1월 11일(월)~2027년 1월 29일(금)",
-     "quote": "2027년 1월 11일(월)~2027년 1월 29일(금)"
-    },
-    {
-     "text": "일정: 3주 과정(45시간)",
-     "quote": "3주과정(45시간)"
-    },
-    {
-     "text": "일정: 월~금 매일 3시간 수업(토플은 월~목 매일 4시간 수업)",
-     "quote": "월-금매일3시간수업(토를 월-목매일 나시간 수업)"
-    },
-    {
-     "text": "활동 내용: 개설 과목 TOEIC·TOEIC Speaking·TOEFL",
-     "quote": "TOEIC·TOEIC SpeakIng·TOEFL"
-    },
-    {
-     "text": "장소: 비대면 ZOOM 실시간 강의",
-     "quote": "비대면 !ZOOM LIVE"
-    },
-    {
-     "text": "유의사항: 온라인 모의시험은 기간 내 자유 응시·수강",
-     "quote": "※기간 내 자유 응시/수강"
-    },
-    {
-     "text": "유의사항: 토익(기초·중급·실전) 수강료 각 160,000원",
-     "quote": "160,000원"
-    },
-    {
-     "text": "유의사항: 토플(Speaking/Writing) 수강료 320,000원",
-     "quote": "320,000원"
-    },
-    {
-     "text": "유의사항: 토플은 1과목만 수강 시 170,000원",
-     "quote": "(1과목만 수강시 170,000원)"
-    },
-    {
-     "text": "유의사항: 입금자명은 [학생명, 학과명]으로 변경",
-     "quote": "1.입금자명변경:[학생명,학과명]"
-    },
-    {
-     "text": "유의사항: 입금 후 [이름/학과/수강과목]을 010-7452-8691로 문자 발송",
-     "quote": "2.입금후문자발송:[이름/학과/수강과목],[발송번호:010-7452-8691]"
-    },
-    {
-     "text": "유의사항: 결제 확인 후 수강안내 문자 발송(1~2일 소요)",
-     "quote": "3.결제확인후 수강안내 문자 발송 (1~2일 소요"
-    },
-    {
-     "text": "유의사항: 신청 전 시간표를 참고",
-     "quote": "신청전실강시간표참고"
-    },
-    {
-     "text": "유의사항: 일정 변동 시 미리 공지",
-     "quote": "일정변동시미리공지"
-    },
-    {
-     "text": "유의사항: 토플 수업은 교재를 제공하지 않음(교재 확인 후 개별 구매)",
-     "quote": "2.토플 수업은 교재제공 X(교재 확인 후개별 구매)"
-    },
-    {
-     "text": "문의: 어학상담실 02-921-0464",
-     "quote": "02-921-0464"
-    },
-    {
-     "text": "문의: 담당자 010-7452-8691, 카카오톡 채널 성신여대어학상담실",
-     "quote": "010-7452-8691 성신여대어학상담실"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": [
-    {
-     "tag": "A1",
-     "role": "content",
-     "formStart": "",
-     "why": "외국어특강 과목·일정·수강료·신청 방법을 안내하는 포스터 그림으로, 학생이 채우는 서식이 없습니다."
-    }
-   ],
-   "pdfs": [],
-   "summary": "수업 일정·과정 시간을 나누고 토플 수업 시간(월~목 4시간), 토플 수강료 320,000원, 모의시험 자유 응시, 문의처 줄을 나누어 보강했으며, 일정 변동 공지를 별도 줄로 분리했습니다.",
-   "extras": []
-  }
- },
  "act-04zlxm1": {
   "name": "2026년 MG희망나눔 사회연대경제조직 육성지원사업 청년 금융교육 참여자 모집 안내",
   "hash": "4a323e168cd2357c",
@@ -1466,211 +1274,6 @@
    "pdfs": [],
    "summary": "리그 오브 레전드·브롤스타즈 메인대회 줄을 원문 근거에 맞게 둘로 나누고 중복된 브롤스타즈 줄을 정리했으며, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
    "extras": []
-  }
- },
- "act-0n8w45a": {
-  "name": "2026학년도 동계방학 <HUFS 사회봉사단> 참가자 모집",
-  "hash": "8c56d5898686bc81",
-  "tries": 0,
-  "done": true,
-  "usd": 0.1967,
-  "at": "2026-12-03",
-  "raw": {
-   "title": "2026학년도 동계방학 <HUFS 사회봉사단> 참가자 모집",
-   "host": "한국외국어대학교 서울캠퍼스 사회봉사센터",
-   "eligibility": [
-    {
-     "text": "2026학년도 2학기 현재 서울캠퍼스 학부 8학기 이내 재학생",
-     "quote": "2026 학년도 2 학기 현재 서울캠퍼스 학부 8 학기 이내 재학생"
-    },
-    {
-     "text": "한국인 및 외국인 재학생 모두 지원 가능",
-     "quote": "한국인 및 외국인 재학생 모두 지원 가능"
-    }
-   ],
-   "excludes": [
-    {
-     "text": "9학기 이상 학생 및 휴학생",
-     "quote": "9 학기 이상 및 휴학생 지원 불가"
-    },
-    {
-     "text": "외국대학 방문·교환학생",
-     "quote": "외국대학 방문 · 교환학생은 지원 불가"
-    }
-   ],
-   "priority": [],
-   "amount": [
-    {
-     "text": "봉사활동장학금 지급",
-     "quote": "이수 혜택 : 봉사활동장학금 지급"
-    },
-    {
-     "text": "일반참여자 300,000원",
-     "quote": "일반참여자 : 300,000 원"
-    },
-    {
-     "text": "우수봉사자 500,000원",
-     "quote": "우수봉사자 : 500,000 원"
-    }
-   ],
-   "deadline": {
-    "date": "2026-12-17",
-    "quote": "접수 기간 : 2026. 12. 1.( 화 )~2026. 12. 17.( 목 ) 13:00"
-   },
-   "apply": [
-    {
-     "text": "서울캠퍼스 사회봉사센터 이메일(volunteer@hufs.ac.kr)로 접수",
-     "quote": "접수처 : 서울캠퍼스 사회봉사센터 이메일 ( volunteer@hufs.ac.kr )"
-    }
-   ],
-   "documents": [
-    {
-     "text": "사회봉사단 프로그램 계획서 1부",
-     "quote": "사회봉사단 프로그램 계획서 1 부"
-    },
-    {
-     "text": "개인정보 수집·이용 동의서 1부",
-     "quote": "개인정보 수집 · 이용 동의서 1 부"
-    },
-    {
-     "text": "재학증명서 1부(2026학년도 2학기(2026. 9.~12.) 발급 기준)",
-     "quote": "재학증명서 1 부 (2026 학년도 2 학기 (2026. 9.~12.) 발급 기준 )"
-    }
-   ],
-   "notes": [
-    {
-     "text": "일정: 활동 기간 2026. 12. 22.(화)~2027. 2. 5.(금) 중 최소 5주 이상 활동하며 총 봉사시간 30시간 이상 이수",
-     "quote": "활동 기간 : 2026. 12. 22.( 화 )~2027. 2. 5.( 금 ) 기간 내 최소 5 주 이상 활동하며 , 총 봉사시간 30 시간 이상 이수"
-    },
-    {
-     "text": "일정: 접수 기간 2026. 12. 1.(화)~2026. 12. 17.(목) 13:00",
-     "quote": "접수 기간 : 2026. 12. 1.( 화 )~2026. 12. 17.( 목 ) 13:00"
-    },
-    {
-     "text": "일정: 최종합격자 발표일 2026. 12. 18.(금)",
-     "quote": "최종합격자 발표일 : 2026. 12. 18.( 금 )"
-    },
-    {
-     "text": "선발 규모: 50명",
-     "quote": "선발 인원 : 50 명"
-    },
-    {
-     "text": "유의사항: 지원 현황에 따라 서류 심사를 실시하며, 필요시 면접을 통해 최종 참가자를 선발할 수 있습니다.",
-     "quote": "지원 현황에 따라 서류 심사를 실시하며 , 필요시 면접을 통해 최종 참가자를 선발할 수 있음"
-    },
-    {
-     "text": "장소: VMS(사회복지 자원봉사 인증관리), 1365 자원봉사포털, DOVOL(청소년자원봉사포털) 등 자원봉사 관련 포털에서 탐색할 수 있는 사회봉사기관",
-     "quote": "봉사활동 기관 : VMS( 사회복지 자원봉사 인증관리 ), 1365 자원봉사포털 , DOVOL( 청소년자원봉사포털 ) 등 자원봉사 관련 포털을 통해 탐색할 수 있는 사회봉사기관"
-    },
-    {
-     "text": "유의사항: 봉사활동 기관은 자율적으로 선정할 수 있으나 사회봉사기관 선정 기준을 충족해야 합니다.",
-     "quote": "봉사활동 기관은 자율적으로 선정 가능하나 , 아래의 사회봉사기관 선정 기준을 충족하여야 함"
-    },
-    {
-     "text": "유의사항: 기관은 공공기관, 비영리단체(NGO/NPO), 복지기관, 지방자치단체 및 사회적 기업 등이어야 합니다.",
-     "quote": "공공기관 , 비영리단체 (NGO/NPO), 복지기관 , 지방자치단체 및 사회적 기업 등"
-    },
-    {
-     "text": "유의사항: 정치·종교 목적이 없는 중립적 활동이어야 합니다.",
-     "quote": "정치 · 종교 목적이 없는 중립적 활동"
-    },
-    {
-     "text": "유의사항: 유료·상업성 행사 보조 등 목적의 활동은 인정되지 않습니다.",
-     "quote": "유료 · 상업성 행사 보조 등 목적의 활동은 인정 불가"
-    },
-    {
-     "text": "유의사항: 봉사자에게 금전적 보상을 제공하지 않는 순수 사회봉사활동이어야 합니다.",
-     "quote": "봉사자에게 금전적 보상을 제공하지 않는 순수 사회봉사활동"
-    },
-    {
-     "text": "장소: 우리대학 업무협약 봉사기관은 동백꽃노인종합복지관입니다.",
-     "quote": "우리대학 업무협약 봉사기관 : 동백꽃노인종합복지관"
-    },
-    {
-     "text": "유의사항: 업무협약 기관에서의 활동은 필수가 아니며, 참가자가 자율적으로 봉사활동 기관을 선정할 수 있습니다.",
-     "quote": "해당 기관에서의 활동은 필수사항이 아니며 , 참가자가 자율적으로 봉사활동 기관을 선정할 수 있습니다 ."
-    },
-    {
-     "text": "활동 내용: 다문화가정 통역, 관광, 외국인 한국문화 소개 등",
-     "quote": "다문화가정 통역 , 관광 , 외국인 한국문화 소개 등"
-    },
-    {
-     "text": "활동 내용: 북한이탈주민 학습보조, 한국 적응·정착 지원 등",
-     "quote": "북한이탈주민 학습보조 , 한국 적응 · 정착 지원 등"
-    },
-    {
-     "text": "활동 내용: 장애인 수화, 대필, 학습활동, 인식개선활동 등",
-     "quote": "장애인 수화 , 대필 , 학습활동 , 인식개선활동 등"
-    },
-    {
-     "text": "활동 내용: 독거노인 말벗, 시설 수리, 식사 지원 등",
-     "quote": "독거노인 말벗 , 시설 수리 , 식사 지원 등"
-    },
-    {
-     "text": "활동 내용: 지역 환경보호 활동, 농촌봉사 등",
-     "quote": "지역 환경보호 활동 , 농촌봉사 등"
-    },
-    {
-     "text": "활동 내용: 댄스, 스포츠, 미술, 기타 재능기부 등",
-     "quote": "댄스 , 스포츠 , 미술 , 기타 재능기부 등"
-    },
-    {
-     "text": "활동 내용: 초·중·고등학생 대상 언어, 예술, 체육, 기술 교육 등",
-     "quote": "초 · 중 · 고등학생 대상 언어 , 예술 , 체육 , 기술 교육 등"
-    },
-    {
-     "text": "활동 내용: 소외계층 멘토링, 학업 지원, 재능기부 등",
-     "quote": "소외계층 멘토링 , 학업 지원 , 재능기부 등"
-    },
-    {
-     "text": "유의사항: 봉사장학금은 봉사활동 이수 및 결과보고서 제출을 완료한 학생에게만 지급됩니다.",
-     "quote": "봉사장학금은 봉사활동 이수 및 결과보고서 제출을 완료한 자에 한하여 지급함"
-    },
-    {
-     "text": "유의사항: 우수봉사자는 봉사활동 내용 및 시간, 제출 서류의 충실도, 만족도 조사 참여 여부 등을 종합 평가하여 선발합니다.",
-     "quote": "우수봉사자는 봉사활동 내용 및 시간 , 제출 서류의 충실도 , 만족도 조사 참여 여부 등을 종합적으로 평가하여 선발함"
-    },
-    {
-     "text": "유의사항: 장학금 수혜에 따른 교육비 세액공제 등 연말정산 관련 사항을 보호자와 함께 숙지해야 합니다.",
-     "quote": "장학금 수혜에 따른 교육비 세액공제 등 연말정산 관련 사항을 보호자와 함께 숙지하도록 함"
-    },
-    {
-     "text": "문의: 서울캠퍼스 사회봉사센터 (volunteer@hufs.ac.kr)",
-     "quote": "문의 : 서울캠퍼스 사회봉사센터 (volunteer@hufs.ac.kr)"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": [
-    {
-     "tag": "A1",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 인적사항과 봉사 운영계획을 직접 채워 내는 프로그램 계획서 서식만 들어 있습니다."
-    },
-    {
-     "tag": "A2",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 동의 여부를 표시하고 학번·성명을 적어 서명하는 개인정보 수집·이용 동의서 서식만 들어 있습니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "tag": "P1",
-     "verdict": "ok",
-     "why": "1쪽에 프로그램 계획서의 인적사항·운영계획 표가 원본 [A1]과 같이 깨짐 없이 들어 있습니다."
-    },
-    {
-     "tag": "P2",
-     "verdict": "ok",
-     "why": "1쪽에 개인정보 수집·이용 동의서의 안내문·동의 표·서명란이 원본 [A2]와 같이 온전히 들어 있습니다."
-    }
-   ],
-   "summary": "주최 기관명을 첨부에 적힌 정식 이름(한국외국어대학교 서울캠퍼스 사회봉사센터)으로 고치고, 업무협약 기관 줄을 장소와 유의사항 두 줄로 나눴습니다.",
-   "extras": [
-    "Q || 2026학년도 2학기 현재 서울캠퍼스 학부 8학기 이내 재학생 || 2026학년도 2학기 현재 서울캠퍼스 학부에 재학 중이고, 이번 학기가 8학기 이내인가요? || yes || no || - || 2026 학년도 2 학기 현재 서울캠퍼스 학부 8 학기 이내 재학생 (9 학기 이상 및 휴학생 지원 불가 )"
-   ]
   }
  },
  "act-1o1vjv2": {
@@ -15642,9 +15245,9 @@
  },
  "act-1ouowj6": {
   "name": "[외부] [서울특별시] 2027년 서울청년정책네트워크 참여자 모집",
-  "hash": "e3665855608d6b9e",
-  "tries": 0,
-  "done": true,
+  "hash": "98a2b854c047d11b",
+  "tries": 1,
+  "done": false,
   "usd": 0.5336,
   "at": "2026-12-16",
   "raw": {
@@ -15878,7 +15481,9 @@
     "Q || 연령범위: 2027.1.1. 기준 만 19~39세(1987.1.2.~2008.1.1. 출생)인 청년 || 1987년 1월 2일부터 2008년 1월 1일 사이에 태어났나요? || yes || unknown || - || (연령범위) 2027.1.1. 기준 만 19~39세(1987.1.2.~2008.1.1. 출생)",
     "Q || 의무복무 제대군인은 복무기간에 비례하여 최대 세 살의 범위에서 연령 상한 연장 적용 || 의무복무를 마친 제대군인인가요? || yes || unknown || trait:military || 의무복무 제대군인은 복무기간에 비례하여 최대 세 살의 범위에서 연령 상한 연장 적용"
    ]
-  }
+  },
+  "failedAt": "2026-12-20",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCowaWZPDkteKRcf45sC, path: /v1/messages, type: invali"
  },
  "act-190n4z7": {
   "name": "[학생인재개발팀/대학일자리플러스센터] 2026 겨울방학 직무 실전 프로젝트 아카데미(이공계열)",
@@ -18621,8 +18226,8 @@
   "tries": 3,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9fZvz4HvwZN6moALmtE, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-22",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFsLK393RPXzRww7RFZC, path: /v1/messages, type: invali"
  },
  "act-14ka7vg": {
   "name": "[일반] [로봇특성화대학사업단] 2026학년도 동계 KW-IC 산학인턴십 참여학생 모집",
@@ -18630,34 +18235,52 @@
   "tries": 3,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9fZweFLGXcrBfdcKBf3, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-22",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFsLKnHuJG2ReBk3yTX5, path: /v1/messages, type: invali"
  },
  "act-0sgttby": {
   "name": "이주상 교수님(의학과,인공지능학과) 연구실 학부생 연구 인턴 프로그램 참가자 모집 (~12/31)",
   "hash": "ff6b203ac3d9b27e",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAujV3WMgxibeFDYpSjH, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-22",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFsLLTE1orJ83EgPrWVs, path: /v1/messages, type: invali"
  },
  "act-0h01ywc": {
   "name": "홍익대학교(세종) 지역 청년&학생 창업 부트캠프「HIVE : Local Value Creator」 신청자 모",
   "hash": "e822dd934c7df5a9",
-  "tries": 2,
+  "tries": 1,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAujVr8MgSiS1r7ocDoW, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-21",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEqNy3DUDbABQc8qSwwi, path: /v1/messages, type: invali"
  },
  "act-1tniva6": {
   "name": "[공학교육혁신센터]에이전틱 AI기반 실무 시스템 설계 및 프로젝트 개발 교육 참여학생 모집(~1.4.(월)까",
   "hash": "9f5621082a2e64f6",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-21",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEqNyx2rBSrrUdEBLbJg, path: /v1/messages, type: invali"
+ },
+ "act-1dloum1": {
+  "name": "2027학년도 2학기 해외파견 교환학생 선발 안내(~01/07(목) 23:59)",
+  "hash": "8719e276c50e8937",
   "tries": 2,
   "done": false,
   "usd": 0,
-  "failedAt": "2026-12-19",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAujWdWFByEkuaSeFCjy, path: /v1/messages, type: invali"
+  "failedAt": "2026-12-21",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEqNzfwbemEsDCyg9ePg, path: /v1/messages, type: invali"
+ },
+ "act-1qvmucg": {
+  "name": "[국제처] 2027 미국 Washington University in St. Louis (WashU) 하계 ",
+  "hash": "224331ec3c3b9d79",
+  "tries": 1,
+  "done": false,
+  "usd": 0,
+  "failedAt": "2026-12-20",
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCowbDEH3tmKtRkh7vdi, path: /v1/messages, type: invali"
  }
 }

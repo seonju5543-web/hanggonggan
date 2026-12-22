@@ -1,7 +1,19 @@
 {
  "school": "숙명여자대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "2026-2 학부 성적조회 및 이의신청 안내 (12. 29.(화) 11:00-1. 4.(월) 16:00)",
+   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96523&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "숙명여자대학교",
+   "campus": "",
+   "src": "72128af9",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/b85b6ccb1ced3846.webp",
+   "desc": "교무처 학사팀에서는 아래와 같이 2026학년도 2학기 학부 교과목의 성적조회 및 이의신청 기간을 안내합니다."
+  },
   {
    "title": "[1회차] 2027-1학기(2027.03.01.자) 강사 신규채용 안내",
    "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96488&article.offset=0&articleLimit=10",
@@ -88,27 +100,6 @@
    "src": "72128af9",
    "foundAt": "2026-11-23",
    "desc": "2026학년도 2학기 졸업인증제(졸업논문제, 정보인증제) 제출을 아래와 같이 공지합니다."
-  },
-  {
-   "title": "2026학년도 2학기 학부 기말수업평가 시행 안내(11/24~12/7)★미참여시 4일간 성적 조회 불가★",
-   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96100&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-20",
-   "kind": "학사",
-   "school": "숙명여자대학교",
-   "campus": "",
-   "src": "72128af9",
-   "foundAt": "2026-11-20",
-   "desc": "교무처 학사팀에서는 2026학년도 2학기 학부 기말수업평가 를 아래와 같이 시행하고자 하오니, 학생 여러분의 많은 참여 바랍니다."
-  },
-  {
-   "title": "[학사] 2027-1 학생자율설계전공 신청 안내",
-   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96072&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-19",
-   "school": "숙명여자대학교",
-   "campus": "",
-   "src": "72128af9",
-   "foundAt": "2026-11-19",
-   "desc": "우리 대학에서는 유연한 융복합 복수전공제도 중 하나로 '학생자율설계전공' 제도를 운영하고 있습니다. 재학생 중 학생자율설계전공 이수를 원하는 학생은 아래 내용을 참고하여 기한 내 전공을 신청하시기 바랍니다."
   }
  ]
 }

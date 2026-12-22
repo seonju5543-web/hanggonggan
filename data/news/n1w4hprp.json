@@ -1,7 +1,41 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "국제 [펀앤조이 체육교실] 유아체육 강사 및 어린이 행사 운영 신입 추천채용",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323879",
+   "postedAt": "2026-12-22",
+   "postId": "323879",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-22",
+   "desc": "1. 제출방법 ① 채용사이트를 통해 입사지원서 제출 ▶ https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180032612150019&i…"
+  },
+  {
+   "title": "국제 [진행] ★2026-2학기(방학중) 국가근로 모집 공고(국제 장애학생지원센터)★",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323875",
+   "postedAt": "2026-12-22",
+   "postId": "323875",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-22",
+   "desc": "장소 : 국제 장애학생지원센터(교내) 지원자격 - 26년 2학기 국가근로신청자 중 \"근로대기\" 상태인 학생"
+  },
+  {
+   "title": "공통 [긴급] 정보시스템(인포21 등) 서비스 일시중단 연장 안내(~12.20(일) 17시까지)",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323864",
+   "postedAt": "2026-12-20",
+   "postId": "323864",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-20",
+   "thumb": "data/news/img/d2e0e4f379b6dc23.webp"
+  },
   {
    "title": "공통 [중요] 개인정보 유출 사고 안내",
    "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323858",
@@ -376,54 +410,6 @@
    "src": "a92b27ac",
    "foundAt": "2026-11-23",
    "thumb": "data/news/img/e07782bd92d8eae6.webp"
-  },
-  {
-   "title": "서울 (~12.1) [Counseling Center (Seoul)] 2026 Stress Manage...",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323621",
-   "postedAt": "2026-11-20",
-   "postId": "323621",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/6bf59cd0b345e7a7.webp"
-  },
-  {
-   "title": "국제 [국제교육원(국제)] 2026학년도 온라인 모의 TOEIC Speaking 무료 응시 이벤트 안내",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323616",
-   "postedAt": "2026-11-20",
-   "postId": "323616",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/4e5f420f30b13ccf.webp",
-   "desc": "경희대학교 국제교육원 외국어지원실에서는 재학생들의 영어 말하기 능력 향상 및 공인어학시험 준비를 지원하기 위해 온라인 모의 TOEIC Speaking 무료 응시 이벤트를 진행합니다."
-  },
-  {
-   "title": "공통 ★[(서울)장애학생지원센터] 2026-동계 계절학기 장애학생 학습도우미 모집 ★",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323610",
-   "postedAt": "2026-11-20",
-   "postId": "323610",
-   "kind": "학사",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/34599ef4046d0707.webp"
-  },
-  {
-   "title": "공통 [(주)크레버스] 영어/한국어 이중언어 전문 강사 추천채용",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323609",
-   "postedAt": "2026-11-20",
-   "postId": "323609",
-   "kind": "채용",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-20",
-   "thumb": "data/news/img/484a5b8157e3391b.webp",
-   "desc": "1. 제출방법 ① 채용사이트를 통해 입사지원서 제출 ▶ https://creversebilingualtalent.com/ ② 추천채용 서류 미래인재센터 이메일 제출 ▶ work_register@khu.ac.kr"
   }
  ]
 }

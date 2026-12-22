@@ -9149,84 +9149,13 @@
  },
  "auto-leno278833srcategoryid22": {
   "name": "2026학년도 ELP+ 장학금 신청안내",
-  "hash": "c991725bd158b8e8",
-  "tries": 0,
-  "done": true,
+  "hash": "a78d311e2db8e7a5",
+  "tries": 1,
+  "done": false,
   "usd": 0.1497,
   "at": "2026-12-17",
   "mode": "ai",
-  "raw": {
-   "title": "2026학년도 ELP+ 장학금 신청안내",
-   "host": "가톨릭대학교",
-   "eligibility": [
-    {
-     "text": "2026-2학기 재학생",
-     "quote": "2026-2학기 재학생"
-    },
-    {
-     "text": "ELP+ 교육과정 만족도 조사를 진행한 학생",
-     "quote": "ELP+교육과정 만족도 조사 진행한자"
-    },
-    {
-     "text": "학년별 선발 기준([붙임1] 및 공지사항 참고)을 충족한 학생",
-     "quote": "[붙임1]및 공지사항 참고"
-    }
-   ],
-   "excludes": [
-    {
-     "text": "초과학기생",
-     "quote": "(초과학기생 제외)"
-    }
-   ],
-   "priority": [],
-   "amount": [
-    {
-     "text": "1인당 100만원 (총 2억원)",
-     "quote": "총 2억원 (1인당 100만원)"
-    }
-   ],
-   "deadline": {
-    "date": "2027-01-04",
-    "quote": "신청기간:2026.12.15(화)-2027.01.04(월)"
-   },
-   "apply": [
-    {
-     "text": "TRINITY에 접속해 학사정보 > 등록/장학 메뉴로 이동합니다.",
-     "quote": "TRINITY 접속학사정보등록/장학"
-    },
-    {
-     "text": "장학금 신청에서 추가를 눌러 ELP+를 선택한 뒤 저장합니다.",
-     "quote": "장학금 신청추가ELP+ 선택저장"
-    }
-   ],
-   "documents": [],
-   "notes": [
-    {
-     "text": "등록금 범위를 초과하는 경우에도 수혜할 수 있습니다.",
-     "quote": "등록금범위초과시에도수혜가능"
-    },
-    {
-     "text": "학년별 선발 기준 외의 기준은 본교 장학금 선발기준에 따릅니다.",
-     "quote": "그 외기준은 본교 장학금 선발기준에 따름"
-    }
-   ],
-   "multi": false,
-   "unreadable": false,
-   "attachments": [
-    {
-     "tag": "A1",
-     "role": "content",
-     "formStart": "",
-     "why": "학년별 이수학점·평점평균·비교과 점수 등 선발 기준과 동점자 처리 기준을 안내하는 읽는 문서입니다."
-    },
-    {
-     "tag": "A2",
-     "role": "content",
-     "formStart": "",
-     "why": "신청기간·신청방법·장학금액·신청대상을 정리한 안내 포스터입니다."
-    }
-   ]
-  }
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFYzgjDPC3PKzG8jLbwE, path: /v1/messages, type: invali"
  },
  "auto-5menuid100ptabno5siteno2-0dpwe9k": {
   "name": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
@@ -10801,22 +10730,22 @@
  "auto-5menuid100ptabno5siteno2-0wucgq1": {
   "name": "(다빈치) 2026학년도 동계방학 다빈치캠퍼스 국가근로장학금(교내/교외근로) 선발 안내",
   "hash": "d6f68c01934e8210",
-  "tries": 1,
+  "tries": 3,
   "done": false,
   "usd": 0.1358,
   "at": "2026-12-18",
   "mode": "ai",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAuEXkRG7YVyqjUVnoU5, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTSwNWrepnUMHPzt9o, path: /v1/messages, type: invali"
  },
  "auto-bbssc58945043artclviewdo": {
   "name": "연세대학교 지능형반도체전공(복수전공, 부전공), 지능형반도체융합전공 장학생 모집 안내",
   "hash": "06231672a3ff98b2",
-  "tries": 1,
+  "tries": 3,
   "done": false,
   "usd": 0.0434,
   "at": "2026-12-18",
   "mode": "ai",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAuEYqu2DpCc2cCA7Xym, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiCoTU4LMK5ExVYoCnTdQ, path: /v1/messages, type: invali"
  },
  "auto-ent2431276891artclviewdo": {
   "name": "[공통][교내] 제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
@@ -10963,12 +10892,12 @@
  "auto-bbssc58945047artclviewdo": {
   "name": "주한영국문화원 IELTS 도전 장학생 선발 안내",
   "hash": "964c01c1485a63c3",
-  "tries": 2,
+  "tries": 3,
   "done": false,
   "usd": 0.0422,
   "at": "2026-12-18",
   "mode": "ai",
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiAuEZgFwf4hqhHghZyhz, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiBTAPAMAwnUiUwJpWFmL, path: /v1/messages, type: invali"
  },
  "auto-2748viewdocurrentpageno1": {
   "name": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
@@ -11222,9 +11151,33 @@
  "auto-zc3cnavcodeknu1619416593-1visplo": {
   "name": "2026학년도 2학기 동계방학 국가근로장학금(교내/교외) 선발 공지..",
   "hash": "9a7a6252a971f7b6",
+  "tries": 3,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFYziYMX7tTdMdiLzVQo, path: /v1/messages, type: invali"
+ },
+ "auto-jong659275466artclviewdo": {
+  "name": "[교외]제31회 (재)부산진구장학회 장학생 선발계획 공고",
+  "hash": "5097057c66a35aef",
+  "tries": 3,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxeKQx6jasLD3SmT8N, path: /v1/messages, type: invali"
+ },
+ "auto-amepagescholarshipnotice-0l175ha": {
+  "name": "[교외] 성옥문화재단 장학생 선발 안내(1/25 마감, 등록금 전액)",
+  "hash": "72fda39f0f57ce2b",
+  "tries": 3,
+  "done": false,
+  "usd": 0,
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiFYzhjF5GpEshNDqeLMn, path: /v1/messages, type: invali"
+ },
+ "auto-amepagescholarshipnotice-0in6l3u": {
+  "name": "[교외] 종근당고촌재단 장학생 선발 안내(1/20 마감, 2학년 1학기 예정자, 생활비 연 600만원)",
+  "hash": "392ea87dd637defd",
   "tries": 1,
   "done": false,
   "usd": 0,
-  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011Ci9cJR8BeuKfGRkqoof3a, path: /v1/messages, type: invali"
+  "error": "400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiEpxepBD2VxCCWjBx94r, path: /v1/messages, type: invali"
  }
 }

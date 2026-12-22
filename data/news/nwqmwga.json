@@ -1,7 +1,48 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "[학사안내] 2027학년도 1학기 부·복수(연계)·융합전공, 마이크로디그리...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71389",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "[채용공고] 2026년 제11회 전남대학교 산학협력단 기간제 계약직 채용 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71390",
+   "postedAt": "2026-12-22",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/78b28fe68de0932f.webp"
+  },
+  {
+   "title": "[학사안내] 2026년도 제1회 전남대학교 패키지 지원대학 사업(첨단융합대...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71387",
+   "postedAt": "2026-12-21",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-21"
+  },
+  {
+   "title": "[취업정보] [한국전력공사] 한국전력공사 재도전을 위한 career 충전소...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71386",
+   "postedAt": "2026-12-21",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-21",
+   "thumb": "data/news/img/1891a44441d85006.webp"
+  },
   {
    "title": "[학사안내] (재안내) '27년도 국가공무원 채용 대비 '공직적성역량강화 ...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71374",
@@ -368,48 +409,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[채용공고] 2026년도 제1회 전남대학교 거점국립대 패키지 지원대학 사업...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71262",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/8ada92b34fd5c39f.webp"
-  },
-  {
-   "title": "[학사안내] 2026학년도 동계 계절학기 자유교과목 최종 승인 결과 안내",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71261",
-   "postedAt": "2026-12-09",
-   "kind": "학사",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[취업정보] [DAS North America] 미국 인턴십 채용 공고",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71257",
-   "postedAt": "2026-12-08",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-09"
-  },
-  {
-   "title": "[채용공고] 2026년 제2회 전남대학교 거점국립대 패키지 지원대학(AI거...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71256",
-   "postedAt": "2026-12-08",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-09",
-   "thumb": "data/news/img/fe2871b410260e84.webp"
   }
  ]
 }

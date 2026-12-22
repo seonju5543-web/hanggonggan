@@ -1,15 +1,16 @@
-## 🛰 공공 API 로봇 리포트 (2026-12-19)
+## 🛰 공공 API 로봇 리포트 (2026-12-22)
 
 - ❌ **K-Startup 사업공고** — 요청 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: apis.data.go.kr:443, timeout: 10000ms)) · 지난 글 그대로 둠
 - ❌ **1365 봉사참여정보** — 요청 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: apis.data.go.kr:443, timeout: 10000ms)) · 지난 글 그대로 둠
-- ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **5** · 버림: 공모전·대외활동 아님(소식 글 등) 24 · 원문 주소 없음 1
-  - 자격 줄 있는 글 2/5 · 원문 안내 있는 글 2/5
+- ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **6** · 버림: 공모전·대외활동 아님(소식 글 등) 23 · 원문 주소 없음 1
+  - 자격 줄 있는 글 2/6 · 원문 안내 있는 글 2/6
   - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
   - 대외활동 · [청춘정거장 in 제주] 겨울 시즌 참가자 모집 (~2027-12-20) — https://www.youthcenter.go.kr/bbs03View/48/10906
+  - 공모전 · [양극화 완화] 국민 정책제안 공모 안내 — https://www.youthcenter.go.kr/bbs03View/48/10909
   - 대외활동 · [드림메이커스] SN 드림뱅크 2차 참여자 모집 — https://www.youthcenter.go.kr/bbs03View/48/10907
-  - 대외활동 · 평택고용센터 - '청년 JOB Tour: 고용센터 한바퀴' 청년 페스타 — https://www.youthcenter.go.kr/bbs03View/48/10890
   - 주소 고르기 (번호 칸 `pstSn` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
     - 10906 · [청춘정거장 in 제주] 겨울 시즌 참가자 모집 → https://www.youthcenter.go.kr/bbs03View/48/10906 · 살핀 칸: 주소 칸 없음
+    - 10909 · [양극화 완화] 국민 정책제안 공모 안내 → https://www.youthcenter.go.kr/bbs03View/48/10909 · 살핀 칸: 주소 칸 없음
     - 10907 · [드림메이커스] SN 드림뱅크 2차 참여자 모집 → https://www.youthcenter.go.kr/bbs03View/48/10907 · 살핀 칸: 주소 칸 없음
     - 10890 · 평택고용센터 - '청년 JOB Tour: 고용센터 한바 → https://www.youthcenter.go.kr/bbs03View/48/10890 · 살핀 칸: 주소 칸 없음
     - 10889 · 국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신 → https://www.youthcenter.go.kr/bbs03View/48/10889 · 살핀 칸: 주소 칸 없음
@@ -38,6 +39,6 @@
     - 20261101005400214673 · 글로벌 AI로봇 해커톤 개최 지원 → https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do · 살핀 칸: aplyUrlAddr=https://www.daegu.go.kr/YouthPolicy/index.do(0) · refUrlAddr1=https://www.kaae.kr/(0) · refUrlAddr2=https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do(1)
     - 20261031005400214665 · 경기북부 청년 서포터즈 운영 → https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81 · 살핀 칸: refUrlAddr1=https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81(2)
 
-data/activities.json — API 글 50 → **50건** (전체 226건)
+data/activities.json — API 글 51 → **51건** (전체 231건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10

@@ -2,7 +2,7 @@
  "v": 1,
  "schools": {
   "연세대학교 미래캠퍼스": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 18,
     "food": 45,
@@ -12,7 +12,7 @@
    "v": 2
   },
   "서울시립대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -22,19 +22,19 @@
    "v": 2
   },
   "건국대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
-    "cafe": 37,
+    "cafe": 40,
     "food": 76,
-    "bar": 38
+    "bar": 37
    },
    "zones": 3,
    "v": 2
   },
   "동국대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
-    "cafe": 67,
+    "cafe": 69,
     "food": 80,
     "bar": 61
    },
@@ -42,37 +42,37 @@
    "v": 2
   },
   "동국대학교 WISE캠퍼스": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 27,
     "food": 56,
-    "bar": 36
+    "bar": 37
    },
    "zones": 4,
    "v": 2
   },
   "숙명여자대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 74
+    "bar": 73
    },
    "zones": 4,
    "v": 2
   },
   "광운대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 68
+    "bar": 67
    },
    "zones": 8,
    "v": 2
   },
   "명지대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -82,7 +82,7 @@
    "v": 2
   },
   "가천대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 27,
     "food": 48,
@@ -92,13 +92,13 @@
    "v": 2
   },
   "아주대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
-    "cafe": 59,
+    "cafe": 60,
     "food": 80,
-    "bar": 51
+    "bar": 50
    },
-   "zones": 7,
+   "zones": 6,
    "v": 2
   },
   "국민대학교": {
@@ -209,7 +209,9 @@
     "bar": 43
    },
    "zones": 7,
-   "v": 2
+   "v": 2,
+   "triedAt": "2026-12-22",
+   "why": "줄어듦 194→81"
   },
   "가톨릭대학교": {
    "checkedAt": "2026-12-17",

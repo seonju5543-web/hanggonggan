@@ -667,6 +667,17 @@
    "source": "search",
    "by": "Claude 정기 세션 (2026-12-16 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2026-12-16"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "0713001"
+   },
+   "board": "https://kst.or.kr/bbs/board.php?bo_table=freeboard&sca=%EB%AA%A8%EC%A7%91%EA%B2%8C%EC%8B%9C%ED%8C%90",
+   "note": "대한교통학회 정보광장 모집게시판(웹 검색 결과) — 목록에 제18회 장학생 선발 공고(11.23)가 보인다고 함 · 이 컴퓨터에선 403(웹 방화벽)이라 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-22 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-22"
   }
  ]
 }

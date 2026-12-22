@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": {
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
@@ -54,25 +54,6 @@
     "role": "unknown",
     "evidence": "「제33차 통합인문학연구소 정기학술세미나」, 「이야기의 새로운 풍경 : 플랫폼 시대의 웹툰, 웹소설」 — 장학금과 무관한 학술 세미나 포스터이며 지원자격·신청기간 같은 장학금 안내나 신청 서식 문구가 없음"
    }
-  },
-  "auto-srchenable1srchvotetype1-0rynaoe|사업 리플렛.pdf": {
-   "id": "auto-srchenable1srchvotetype1-0rynaoe",
-   "name": "사업 리플렛.pdf",
-   "hash": "62e911e15e4c4808",
-   "file": "form-yatk5o-3.pdf",
-   "tries": 0,
-   "done": true,
-   "usd": 0.0174,
-   "at": "2026-12-15",
-   "a": {
-    "role": "notice",
-    "evidence": "「지원대상」, 「신청 방법」, 「활동기간 2026년 7월 ~ 2027년 2월」 — 사업 소개용 리플렛으로, 빈칸이나 서명란 없이 안내 내용만 담겨 있음"
-   },
-   "b": {
-    "role": "notice",
-    "evidence": "리플렛 형태의 안내 자료로, 「사업소개」, 「지원대상」, 「활동기간 2026년 7월 ~ 2027년 2월」, 「신청 방법」, 「멘토 지원사항 활동시간당 장학금 지급」 같은 안내 항목이 중심이며 이름·학번 빈칸이나 서명란은 없음"
-   },
-   "role": "notice"
   },
   "auto-dmodeviewduid53867tpage1|Attachment 「TGL_장학금」_모집_포스터_(영문).pdf": {
    "id": "auto-dmodeviewduid53867tpage1",

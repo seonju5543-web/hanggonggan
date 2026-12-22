@@ -3310,5 +3310,46 @@
   "hangul": 200,
   "lines": 13,
   "why": "한글 비율 0.76 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "form-1a7cqt-4.pdf": {
+  "sig": "536906:e9a6e5a9488f",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-22",
+  "pages": 5,
+  "ratio": 0.854,
+  "hangul": 962,
+  "lines": 63,
+  "why": "한글 비율 0.85 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "elig-1a7cqt-1.pdf": {
+  "sig": "570521:e5be2ca2d816",
+  "gate": "0.9/200/0.6/v2",
+  "ok": true,
+  "at": "2026-12-22",
+  "pages": 2,
+  "ratio": 0.945,
+  "hangul": 1934,
+  "lines": 64
+ },
+ "elig-1g88fq-1.pdf": {
+  "sig": "570521:e5be2ca2d816",
+  "gate": "0.9/200/0.6/v2",
+  "ok": true,
+  "at": "2026-12-22",
+  "pages": 2,
+  "ratio": 0.945,
+  "hangul": 1934,
+  "lines": 64
+ },
+ "elig-d9da4h-1.pdf": {
+  "sig": "61898:e4d39a4aa0d5",
+  "gate": "0.9/200/0.6/v2",
+  "ok": true,
+  "at": "2026-12-22",
+  "pages": 4,
+  "ratio": 0.944,
+  "hangul": 1693,
+  "lines": 82
  }
 }

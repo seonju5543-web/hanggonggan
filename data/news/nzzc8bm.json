@@ -1,7 +1,27 @@
 {
  "school": "가천대학교",
- "updatedAt": "2026-12-19",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "[긴급] 교내 전화 시스템 일시 중단 알림",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/128391/artclView.do",
+   "postedAt": "2026-12-22",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-22",
+   "desc": "시설운영팀 안내사항입니다. AI타워 및 지하주차장 신축공사와 관련하여, 교내 전화 선로 (긴급) 변경 작업으로 인하여, 한시적으로 교내 전화 사용이 불가한 점을 알려드리니 업무에 참고하시기 바랍니다."
+  },
+  {
+   "title": "2026학년도 동계방학 단축업무 및 집중휴무일안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/475/128378/artclView.do",
+   "postedAt": "2026-12-21",
+   "school": "가천대학교",
+   "campus": "",
+   "src": "02ae4269",
+   "foundAt": "2026-12-21",
+   "desc": "- 단축업무기간 및 시간: 2026.12.28.(월)~2027.2.4.(목)까지 9시~16시"
+  },
   {
    "title": "2026학년도 전기 최종 졸업사정 안내",
    "url": "https://www.gachon.ac.kr/bbs/kor/475/128119/artclView.do",
