@@ -1,8 +1,53 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-22",
- "count": 1613,
+ "count": 1615,
  "items": [
+  {
+   "title": "[한국농어촌희망재단] 2027학년도 1학기 청년창업농장학금 신청 관련 안내",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516820&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "attachments": [
+    {
+     "name": "대학(원)별 훈련일정",
+     "url": "https://plus.cnu.ac.kr/Upl/kr/20200818_2.hwp"
+    },
+    {
+     "name": "마이크로디그리과정",
+     "url": "https://plus.cnu.ac.kr/html/kr/26file/2026_di_2010.pdf"
+    },
+    {
+     "name": "[붙임]1. 2027년 1학기 농림축산식품부(청년창업농장학금) 장학생 선발공고.hwp",
+     "url": "https://plus.cnu.ac.kr/_prog/_board/common/download.php?code=sub07_0713&ntt_no=2516820&atch_no=1"
+    },
+    {
+     "name": "[붙임]2. 2027년 1학기 청년창업농장학금 선발안내.pdf",
+     "url": "https://plus.cnu.ac.kr/_prog/_board/common/download.php?code=sub07_0713&ntt_no=2516820&atch_no=2"
+    },
+    {
+     "name": "[붙임]3. 2027.1학기 청년창업농장학생 선발안내 포스터.pdf",
+     "url": "https://plus.cnu.ac.kr/_prog/_board/common/download.php?code=sub07_0713&ntt_no=2516820&atch_no=3"
+    },
+    {
+     "name": "학교홈페이지관리규정",
+     "url": "https://plus.cnu.ac.kr/Upl/kr/2025_homepage_3020.hwp"
+    }
+   ],
+   "deadlineHint": "신청기한: 2027. 1. 5.(화) 17시까지 4. 신청방법: 한국농어촌희망재단 홈페이지에서 온라인 신청 5. 결과발표: 2027. 2. 1.",
+   "school": "충남대학교",
+   "campus": "",
+   "foundAt": "2026-12-22",
+   "bodyDeadline": "2027-01-05",
+   "bodyDeadlineText": "2) 직전학기 의무교육 이수자 3. 신청기한: 2027. 1. 5.(화) 17시까지"
+  },
+  {
+   "title": "기타 2026학년도 2학기 창업장학금 지원 안내 2026.12.21 기업가정신창업허브 송혜주",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12758/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
   {
    "title": "제31회 (재)부산진구장학회 일반장학생 선발계획 안내",
    "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2582&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",

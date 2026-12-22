@@ -76,5 +76,11 @@
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30436&FILE_SEQ=5",
   "n": 1
+ },
+ "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임5. 2026년 동계방학 집중근로 근로장학생 사전 선정기준(안).pdf": {
+  "at": "2026-12-22",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30408&FILE_SEQ=5",
+  "n": 1
  }
 }

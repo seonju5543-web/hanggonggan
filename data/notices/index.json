@@ -3,6 +3,14 @@
  "updatedAt": "2026-12-22",
  "schools": 44,
  "files": {
+  "국민대학교": {
+   "file": "n1tasrsl.json",
+   "count": 42
+  },
+  "충남대학교": {
+   "file": "nl1xm19.json",
+   "count": 19
+  },
   "전북대학교": {
    "file": "ncuyr4z.json",
    "count": 18
@@ -67,10 +75,6 @@
    "file": "nzzc8bm.json",
    "count": 46
   },
-  "국민대학교": {
-   "file": "n1tasrsl.json",
-   "count": 41
-  },
   "숭실대학교": {
    "file": "nmljo8t.json",
    "count": 41
@@ -110,10 +114,6 @@
   "고려대학교": {
    "file": "n1lw6ycq.json",
    "count": 36
-  },
-  "충남대학교": {
-   "file": "nl1xm19.json",
-   "count": 18
   },
   "한국외국어대학교": {
    "file": "n19cz03g.json",

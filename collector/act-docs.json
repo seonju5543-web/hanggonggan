@@ -349,8 +349,8 @@
   "tries": 1
  },
  "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=3&bnum=5233&bidx=897685&qidx=5233&cate=0&allboard=true&nowpage=3": {
-  "at": "2026-12-15",
-  "tries": 1
+  "at": "2026-12-22",
+  "tries": 2
  },
  "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=311&mPid=121&bbsSeqNo=100&nttSeqNo=3186922": {
   "at": "2026-12-16",
@@ -410,6 +410,22 @@
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/276962/artclView.do": {
   "at": "2026-12-21",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2436/277034/artclView.do": {
+  "at": "2026-12-22",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2436/277031/artclView.do": {
+  "at": "2026-12-22",
+  "tries": 1
+ },
+ "https://dep.hufs.ac.kr/bbs/student/2436/277030/artclView.do": {
+  "at": "2026-12-22",
+  "tries": 1
+ },
+ "https://www.youthcenter.go.kr/bbs03View/48/10909": {
+  "at": "2026-12-22",
   "tries": 1
  }
 }
