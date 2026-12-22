@@ -1,8 +1,54 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-22",
- "count": 1615,
+ "count": 1624,
  "items": [
+  {
+   "title": "공통 제31회 (재)부산진구장학회 일반장학생 선발 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323871",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=ffc8f475fb5e4ba09a4dae3093c758a1&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": "신청 기간 및 방법 접수 기간: 2027년 1월 6일(수) ~ 1월 15일(금) 접수 방법: 직접 방문 접수 (대리 접수 가능) 접수 장소: (",
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "서울 2027년 종근당고촌재단 생활비 장학생 및 고촌학사 입사생 모집 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323876",
+   "attachments": [
+    {
+     "name": "2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=474f193a80564c46b3d41e66f1f8e50e&fileSn=1&bbsId=BMSR00040"
+    },
+    {
+     "name": "2027년 종근당고촌학사 신규 입사생 모집공고 및 FAQ.pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=474f193a80564c46b3d41e66f1f8e50e&fileSn=2&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "공통 2027년도 재일한국인본국투자협회 재일동포 장학생 모집 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323877",
+   "attachments": [
+    {
+     "name": "2027년도 장학생모집안내(한국어).pdf",
+     "url": "https://news.khu.ac.kr/kor/cmmn/file/fileDown.do?menuNo=200318&atchFileId=ba395817177e4810afba8257e263fa56&fileSn=1&bbsId=BMSR00040"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
   {
    "title": "[한국농어촌희망재단] 2027학년도 1학기 청년창업농장학금 신청 관련 안내",
    "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516820&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
@@ -40,11 +86,75 @@
    "bodyDeadlineText": "2) 직전학기 의무교육 이수자 3. 신청기한: 2027. 1. 5.(화) 17시까지"
   },
   {
+   "title": "KC미래장학재단 제10기(2027학년도) 장학생 모집 안내(기간 연장 12/31 16시까지)",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30375&pageNo=1",
+   "attachments": [],
+   "deadlineHint": "지원기간 : 2026. 12. 31.(목 ) 16 시까지 (31 일 도착분까지 접수 - 기간연장 ) □ 스테이플러 철 절대 금지 , 제출 서류",
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "봉앤설 선순환장학금 2027년 엘리멘탈 트랙 장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30445&pageNo=1",
+   "attachments": [],
+   "deadlineHint": "마감: 2027년 1월 8일(금) 23시 59분까지 나. 서류 심사 발표: 2027년 1월 13일(수) 다. 1차 온라인 인터뷰: 2027년 1",
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "(다빈치) 2026학년도 동계방학 다빈치캠퍼스 국가근로장학금(집중근로) 선발 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5#n-(%EB%8B%A4%EB%B9%88%EC%B9%98)%202026%ED%95%99%EB%85%84%EB%8F%84%20%EB%8F%99%EA%B3%84%EB%B0%A9%ED%95%99%20%EB%8B%A4%EB%B9%88%EC%B9%98%EC%BA%A0%ED%8D%BC%EC%8A%A4%20%EA%B5%AD%EA%B0%80%EA%B7%BC%EB%A1%9C%EC%9E%A5%ED%95%99%EA%B8%88(%EC%A7%91%EC%A4%91%EA%B7%BC%EB%A1%9C)%20",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "[홍보] 제31회 (재)부산진구장학회 일반장학생 선발 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767375",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=%25EC%25A0%259C31%25ED%259A%258C%20(%25EC%259E%25AC)%25EB%25B6%2580%25EC%2582%25B0%25EC%25A7%2584%25EA%25B5%25AC%25EC%259E%25A5%25ED%2595%2599%25ED%259A%258C%20%25EC%259D%25BC%25EB%25B0%2598%25EC%259E%25A5%25ED%2595%2599%25EC%2583%259D%20%25EC%2584%25A0%25EB%25B0%259C%25EA%25B3%2584%25ED%259A%258D%20%25EA%25B3%25B5%25EA%25B3%25A0%25EB%25AC%25B8(%25EC%258B%25A0%25EC%25B2%25AD%25EC%2584%259C%20%25ED%258F%25AC%25ED%2595%25A8).hwpx&filepath=/files/article/JANGHAKNOTICE/26767375/&filerealname=DFFB3AFCB3DD444EBD9488E0EF158246.hwpx"
+    }
+   ],
+   "deadlineHint": "접수기간 : 2027.1.6.(수) ~ 1.15.(금) 2. 접수장소 : (재)부산진구장학회 사무국(부산진구청 14층) 3. 선발인원 : 대학생",
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
    "title": "기타 2026학년도 2학기 창업장학금 지원 안내 2026.12.21 기업가정신창업허브 송혜주",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12758/view.do?currentPageNo=1",
    "attachments": [],
    "deadlineHint": null,
    "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "[교외-1/20]2027년 종근당고촌재단 생활비 장학생 모집 공고(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do#n-%5B%EA%B5%90%EC%99%B8-1%2F20%5D2027%EB%85%84%20%EC%A2%85%EA%B7%BC%EB%8B%B9%EA%B3%A0%EC%B4%8C%EC%9E%AC%EB%8B%A8%20%EC%83%9D%ED%99%9C%EB%B9%84%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EB%AA%A8%EC%A7%91%20%EA%B3%B5%EA%B3%A0(%EC%9E%AC%EB%8B%A8%EC%A7%80",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "일반공지 2027학년도 1학기 성련장학재단 장학생 추천 안내 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945071/artclView.do",
+   "attachments": [
+    {
+     "name": "제39기(2027-1) 제출서류 서식.hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016206/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "연세대학교",
    "campus": "",
    "foundAt": "2026-12-22"
   },

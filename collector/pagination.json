@@ -9,7 +9,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice06.do": {
   "ok": false,
@@ -41,7 +41,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do": {
   "ok": false,
@@ -201,7 +201,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://www.korea.ac.kr/ko/568/subview.do": {
   "ok": false,
@@ -217,7 +217,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083": {
   "ok": false,
