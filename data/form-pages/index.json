@@ -662,15 +662,11 @@
   ],
   "act-1ouowj6": [
    {
-    "file": "act-1ouowj6/1-form-b64z84-1_p6-7.pdf",
-    "name": "공고문 안 신청서 서식 (6~7쪽)",
-    "pages": 2,
-    "bytes": 472554,
     "src": "form-b64z84-1.hwpx",
     "srcBytes": 175484,
-    "srcPages": "6~7",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-16",
+    "none": true,
+    "at": "2026-12-22",
+    "verdict": "wrong",
     "ai": "mixed|붙임1-2"
    }
   ],
