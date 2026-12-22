@@ -2,6 +2,61 @@
  "updatedAt": "2026-12-22",
  "items": [
   {
+   "title": "[서울시립대학교 캠퍼스타운] 2027년「서울 임팩트 트랙 시스템」창업경진대회 및 캠퍼스타운 입주기업 모집",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180017",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": "접수기간 2026-12-21 ~ 2026-12-27 23:59 주관기관명 서울시립대학교 창업지원단 대상 전체 창업업력 전체 연락처 02-6490",
+   "deadline": "2026-12-27",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-21 ~ 2026-12-27 23:59"
+    }
+   ],
+   "eligibilityLines": [
+    "신청대상 : - 대표자가 39세 이하이며, 창업을 준비하는 예비창업자 또는 창업한지 7년 미만의 창업기업",
+    "※ 신사업 창업 분야의 중소기업의 경우 업력 10년 이하",
+    "※ 외국인 유학생 창업자는 연령제한 제외",
+    "※ 제대군인은 복무기간 반영하여 적용"
+   ],
+   "eligibilityExcludes": [
+    "-「중소기업 창업지원법 시행령」 제4조 각 항에 해당하는 기업",
+    "- 타 대학 서울 앵커 캠퍼스타운의 창업공간에 입주하여 지원사업의 수혜 중인 기업※ 단, 입주개시일 이전에 사업 수혜기간이 종료되거나 사업을 중도포기한 자는 신청 가능",
+    "- 신청일 현재 휴업중인 기업",
+    "- 서울시 캠퍼스타운 사업에서 문제가 있어 퇴거조치된 기업",
+    "- 기타 서울 앵커 캠퍼스타운의 장이 참여 제한의 사유가 있다고 인정하는 자"
+   ],
+   "noticeLines": [
+    "- 서류 평가 : 제출서류 및 증빙자료 검토 및 심사 / 2027.1.6.(수) ~ 1.8.(금)"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "(필수) 창업경진대회 참가신청서 및 사업계획서",
+    "(필수) 신청자 신분증 사본",
+    "(필수) 개인 및 기업 정보 수집·이용 동의서",
+    "사업자등록증",
+    "연구개발실적, 수상내역, 지식재산권 등록증 등 증빙자료",
+    "서울시립대학교 재직",
+    "졸업 증명서",
+    "교(직원) : 재직증명서",
+    "주민등록등본",
+    "재(휴)학생 : 재학증명서",
+    "졸업생 : 졸업증명서",
+    "서류 평가 : 제출서류 및 증빙자료 검토 및 심사 / 2027.1.6.(수) ~ 1.8.(금)"
+   ],
+   "documentsV": 2,
+   "field": "창업",
+   "excerptsAt": "2026-12-22",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-22",
+   "paidGate": "2026-12-22",
+   "id": "act-0dz56sd"
+  },
+  {
    "title": "[양극화 완화] 국민 정책제안 공모 안내",
    "url": "https://www.youthcenter.go.kr/bbs03View/48/10909",
    "kind": "공모전",
@@ -19,6 +74,95 @@
    "foundAt": "2026-12-22",
    "seenAt": "2026-12-22",
    "excerptsAt": "2026-12-22"
+  },
+  {
+   "title": "[AI 부트캠프사업단] 딥엑스(DEEPX) 경진대회 NPU Physical AI Challenge 2027 설명회 개최 및 참석 신청 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=143054&article.offset=0&articleLimit=10",
+   "kind": "공모전",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "DEEPX_NPU_Challenge_2027_poster_KR_261215.png",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=download&articleNo=143054&attachNo=120108"
+    }
+   ],
+   "deadlineHint": null,
+   "deadline": "2027-01-08",
+   "excerpts": [
+    {
+     "label": "일시",
+     "text": "2026. 12. 28.(월) 오후 2시"
+    },
+    {
+     "label": "혜택",
+     "text": "총 18팀, 총상금 4,000만원 (1등 1,000만원)"
+    }
+   ],
+   "eligibilityLines": [
+    "- AI 부트캠프 참여자 필수(학부생인 경우)",
+    "- 대학(원)생 및 휴학생 참가 가능",
+    "- 개인 또는 팀 참가 (팀당 최대 5명, 1인 1팀만 참가 가능)",
+    "- 모집 트랙: Vision 또는 LLM·VLM 중 택 1"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "IT·소프트웨어",
+   "excerptsAt": "2026-12-22",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-22",
+   "paidGate": "2026-12-22",
+   "id": "act-1p9cosi"
+  },
+  {
+   "title": "2027. 청년 네트워크 기획단 '청량' 모집 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=143052&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": "모집기간: 2026. 12. 15.(화) ~ 2027. 2. 5.(금) 나. 모집대상: 19~34세 청년(수원시 활동 가능자) 다. 활동기간:",
+   "deadline": "2027-02-05",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 15.(화) ~ 2027. 2. 5.(금)"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027. 3. ~ 12월"
+    },
+    {
+     "label": "대상",
+     "text": "19~34세 청년(수원시 활동 가능자)"
+    },
+    {
+     "label": "혜택",
+     "text": "위촉장 및 수료증 발급, 봉사활동시간 제공, 기획 및 현장 경험"
+    }
+   ],
+   "eligibilityLines": [
+    "나. 모집대상: 19~34세 청년(수원시 활동 가능자)"
+   ],
+   "noticeLines": [
+    "가. 모집기간: 2026. 12. 15.(화) ~ 2027. 2. 5.(금)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-22",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2026-12-22",
+   "paidGate": "2026-12-22",
+   "id": "act-1nlf2mo"
   },
   {
    "title": "[강남청소년센터] 대학생서포터즈 포롱 6기 모집",

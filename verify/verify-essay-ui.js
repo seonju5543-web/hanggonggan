@@ -230,7 +230,11 @@ const ok = (cond, name, extra) => {
   await page.waitForTimeout(600);
   ok(await page.$('#essay-nudge') !== null, '③ 직접 쓴 한 줄이 없으면 한 번 세운다');
   const nudge = await page.$eval('#essay-nudge', (el) => el.textContent).catch(() => '');
-  ok(!/같은 글이 나와요|비슷한 사정/.test(nudge), '③ 앱의 부족함을 말하지 않는다', nudge.slice(0, 60));
+  ok(!/같은 글이 나와요|비슷한 사정/.test(nudge), '③ 앱의 부족함이 아니라 학생이 얻을 것을 말한다', nudge.slice(0, 60));
+  /* 🔴 '학생이 얻을 것'이 실제로 적혀 있는가 (2026-12-22) — 위 줄은 부정만 봐서, 안내 글 정리(커밋 a22c86776)가 까닭 문장을 지웠을 때도
+     초록이었다. 머리·까닭은 2026-08-23 개발자가 말투까지 정한 글자다(커밋 2fc875013) — 글자 그대로 본다 */
+  ok(nudge.includes('한 줄만 더 적어 보시겠어요?') && nudge.includes('직접 겪으신 이야기가 한 줄 들어가면 재단이 눈여겨보는 부분이 훨씬 분명해집니다.'),
+    '③ 머리와 까닭(재단이 눈여겨보는 부분이 분명해진다)이 2026-08-23 글자 그대로다', nudge.replace(/\s+/g, ' ').slice(0, 90));
   ok((await page.evaluate(() => window.__sent.length)) === 0, '③ 세우는 동안에는 보내지 않는다');
 
   /* 예시를 눌러 시작점을 넣고 — 이것이 '직접 쓴 한 줄'이 된다 */
@@ -289,6 +293,13 @@ const ok = (cond, name, extra) => {
   ok(await page.$('.essay-flag') !== null, '④ 그 칸에 초안 표시가 붙는다');
   const flag = await page.$eval('.essay-flag', (el) => el.textContent);
   ok(/초안/.test(flag) && /고쳐/.test(flag), '④ "초안 — 읽고 고치세요"라고 말한다', flag);
+  /* 독려 문단은 그 칸에 직접 쓴 한 줄이 없을 때만 — 있으면 붙지 않는다(개발자 지시 2026-08-23 · 없을 때는 아래 4-3) */
+  const ownAt4 = await page.evaluate((k) => {
+    const s = window.__sent[window.__sent.length - 1] || {};
+    return ((s.fields || []).find((f) => f.key === k) || {}).asks?.some((a) => a.own) || false;
+  }, key);
+  const urgeAt4 = await page.evaluate((k) => !!document.getElementById(`fq-${k}`)?.parentElement.querySelector('.essay-urge'), key);
+  ok(urgeAt4 === !ownAt4, `④ 독려 문단은 직접 쓴 한 줄이 없는 칸에만 붙는다 (직접 쓴 한 줄 ${ownAt4 ? '있음' : '없음'} · 독려 ${urgeAt4 ? '있음' : '없음'})`);
   await page.screenshot({ path: SHOT('3-drafted') });
 
   console.log('\n[4-2) 완성 문서 수정 돕기 — 되돌리기·바뀐 곳·빠진 팁 (서버 없이)]');
@@ -307,6 +318,28 @@ const ok = (cond, name, extra) => {
   await page.waitForTimeout(200);
   ok(await page.$eval(`#fq-${key}`, (el) => el.value) === '', '④-2 되돌리면 AI 초안 전으로 돌아간다');
   ok(await page.$('.essay-flag') === null, '④-2 되돌리면 초안 표시도 사라진다');
+  ok(await page.$('.essay-urge') === null, '④-2 되돌리면 독려 문단도 사라진다');
+
+  /* 🔴 초안 뒤 독려(.essay-urge · 개발자 지시 2026-08-23) — 그 칸에 직접 쓴 한 줄이 **없을 때만** 붙는다(있을 때 칭찬하는 문구는 없다).
+     안내 글 정리(커밋 a22c86776)가 이 문단을 지웠을 때 어느 검사도 빨개지지 않았다 — 직접 쓴 한 줄을 지우고 다시 받아 본다 (2026-12-22) */
+  console.log('\n[4-3) 직접 쓴 한 줄이 없으면 초안 밑에서 한 번 더 권한다]');
+  await page.evaluate(() => document.querySelectorAll('.essay-ask-free').forEach((el) => {
+    el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true }));
+  }));
+  await page.click('#btn-essay-ai');   // 상자(#essay-nudge)는 위 ③ 에서 이미 한 번 세웠다 — 이번엔 그대로 보낸다
+  await page.waitForTimeout(1000);
+  const lastReqOwn = await page.evaluate(() => {
+    const s = window.__sent[window.__sent.length - 1] || {};
+    return (s.fields || []).some((f) => (f.asks || []).some((a) => a.own));
+  });
+  ok(!lastReqOwn, '④-3 (시험 조건) 이번 요청에는 직접 쓴 한 줄이 없다');
+  const urge = await page.evaluate((k) => {
+    const el = document.getElementById(`fq-${k}`);
+    const u = el && el.parentElement.querySelector('.essay-urge');
+    return u ? u.textContent.replace(/\s+/g, ' ').trim() : '';
+  }, key);
+  ok(urge.includes('직접 적은 이야기가 아직 없습니다') && urge.includes('한 줄만 더하면') && urge.includes('심사위원에게 전해지는 인상'),
+    '④-3 직접 쓴 한 줄이 없으면 초안 밑에 독려 문단이 붙는다 (2026-08-23 글자)', urge.slice(0, 80) || '(독려 문단 없음)');
 
   /* ── 7) 제출 전 점검표 + 빈칸 관문 · 재료 충분도 게이지 (2026-08-29, 고도화 1·2순위) ──
      🔴 이 두 장치는 순수 모듈 검사(verify-essay-submit.mjs)가 판정을 지키지만,

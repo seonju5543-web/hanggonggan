@@ -1577,7 +1577,8 @@ console.log('\n■ 신청 준비 시작 버튼 — 양식이 없어도 곧장 \'
 
 /* 2026-12 안내 글 정리 ③ — 서류 도우미 초안(generateEssay)의 [학업 계획]이 공고 기간(period)을 「… 동안」으로 잇는다. 상시 제도의 period 는
    기간이 아니라 안내라(data.js 「선발 공고별 상이 (재단 공지 확인)」·「매 학기 통합신청 (기간은 재단 공지 확인)」) 그대로 이으면 학생 지원서 첫 줄이
-   「선발 공고별 상이 (재단 공지 확인) 동안 …」 깨진 문장이 된다. 숫자가 든 기간만 잇는다(상세 시트 applySectionHtml 의 /\d/ 규칙과 같다).
+   「선발 공고별 상이 (재단 공지 확인) 동안 …」 깨진 문장이 된다. 숫자만 보면 모자란다(2026-12-22 리뷰) — 정식 등록의 period 는 거의 전부 접수 기간
+   (「접수 ~2027-01-05」)이라 「접수 ~2027-01-05 동안 …」이 된다. 학업 기간 꼴(숫자 + 학기·학년도·년 · 접수 기간 표식 없음)만 잇는다.
    진짜 함수를 떼어 표본 글자로 돌린다(실데이터에 기대지 않는다 · 상시 제도의 글자가 바뀌어도 이 표본은 그대로 잰다). */
 console.log('\n■ 서류 도우미 초안 — 기간이 아닌 글자를 「… 동안」으로 잇지 않는다 (2026-12)');
 {
@@ -1600,9 +1601,14 @@ console.log('\n■ 서류 도우미 초안 — 기간이 아닌 글자를 「…
   const NOT_PERIOD = ['선발 공고별 상이 (재단 공지 확인)', '매 학기 통합신청 (기간은 재단 공지 확인)', '상시 모집'];
   eq('🔴 기간이 아닌 안내 글자(숫자 없음)는 「… 동안」으로 잇지 않는다 — 학업 계획이 학생의 목표 문장으로 바로 시작한다',
     NOT_PERIOD.filter((p) => / 동안 /.test(plan(p)) || plan(p).includes(p) || !plan(p).startsWith('전공 공부를 이어가겠습니다.')), []);
-  eq('  숫자가 든 기간은 그대로 잇는다 · 모르는 기간(「원문 확인」)·빈 칸은 빼고 쓴다 (대조군)',
-    [plan('2026학년도 2학기').startsWith('2026학년도 2학기 동안 전공 공부를 이어가겠습니다.'), plan('접수 기간 원문 확인').startsWith('전공 공부를 이어가겠습니다.'), plan('').startsWith('전공 공부를 이어가겠습니다.')],
-    [true, true, true]);
+  eq('  학업 기간 꼴(학기·학년도)은 그대로 잇는다 · 모르는 기간(「원문 확인」)·빈 칸은 빼고 쓴다 (대조군)',
+    [plan('2026학년도 2학기').startsWith('2026학년도 2학기 동안 전공 공부를 이어가겠습니다.'), plan('2027학년도 1학기').startsWith('2027학년도 1학기 동안 전공 공부를 이어가겠습니다.'),
+      plan('접수 기간 원문 확인').startsWith('전공 공부를 이어가겠습니다.'), plan('').startsWith('전공 공부를 이어가겠습니다.')],
+    [true, true, true, true]);
+  /* 🔴 접수 기간은 숫자가 있어도 학업 기간이 아니다(2026-12-22 리뷰 — 마감 전 정식 등록 대부분의 period 가 「접수 ~YYYY-MM-DD」 꼴) */
+  const APPLY_PERIOD = ['접수 ~2027-01-05', '신청 2026.7.6(월) ~ 8.31(월) 18:00', '2026년 하반기 (신청 2026.7.2 ~ 7.12)', '접수 기간 ~2026-12-31'];
+  eq('  🔴 접수 기간 글자(접수·신청·「~」)는 숫자가 있어도 「… 동안」으로 잇지 않는다',
+    APPLY_PERIOD.filter((p) => / 동안 /.test(plan(p)) || plan(p).includes(p) || !plan(p).startsWith('전공 공부를 이어가겠습니다.')), []);
 }
 
 /* 2026-10-13 — 공고별 지원문서. 개발자 결정: *"앱 자체 문서는 있는 게 맞다 — 없으면 「신청 준비 시작」을 눌렀을 때 바로 신청내역으로
@@ -1633,13 +1639,13 @@ console.log('\n■ 공고별 지원문서 — 앱 양식이 없는 등록 공고
   eq('  원문이 자유 양식이라 확인한 공고(prepDoc)만 둘째 줄이 "그대로 제출할 수 있다"',
     (() => { const t = eng.buildPrepTemplate({ ...base, prepDoc: true }); return [t.prepKind, /그대로 제출할 수 있습니다/.test(t.lead)]; })(), ['free', true]);
   const withAtt = { ...base, attachments: [{ name: '붙임1 장학생 신청서.hwp', url: 'https://e.ac.kr/f.hwp' }] };
-  eq('  첨부 신청서가 있으면 둘째 줄이 "옮겨 적을 내용 · 제출은 원본 양식으로"',
+  eq('  첨부 신청서가 있으면 둘째 줄이 "원본 양식에 옮겨 적어 제출"',
     (() => { const t = eng.buildPrepTemplate(withAtt); return [t.prepKind, /원본 양식/.test(t.lead), /그대로 제출/.test(t.lead)]; })(), ['attached', true, false]);
   eq('  순서 — 원문 확인(prepDoc) > 원문이 말한 접수 방법(메일 > 포털) > 첨부 신청서 > 모름 (submitChannelKind 와 같은 결정 · 리뷰)',
     [eng.buildPrepTemplate({ ...withAtt, prepDoc: true }).prepKind, eng.buildPrepTemplate({ ...base, applyPortal: 'x', applyEmail: 'a@b.kr' }).prepKind,
       eng.buildPrepTemplate({ ...base, applyPortal: 'x' }).prepKind, eng.buildPrepTemplate({ ...withAtt, applyPortal: 'x' }).prepKind, eng.buildPrepTemplate({ ...withAtt, applyEmail: 'a@b.kr' }).prepKind],
     ['free', 'email', 'portal', 'portal', 'email']);
-  eq('  메일·포털 둘째 줄은 "옮겨 적을·붙여 넣을 내용"이라 말하고 그대로 제출이라 하지 않는다 (그대로 제출은 free 만)',
+  eq('  메일·포털 둘째 줄은 "옮겨 적어 메일로 제출"·"붙여 넣을 답"이라 말하고 그대로 제출이라 하지 않는다 (그대로 제출은 free 만)',
     ['email', 'portal'].map((k) => eng.buildPrepTemplate({ ...base, [k === 'email' ? 'applyEmail' : 'applyPortal']: 'x' }).lead).map((t) => /그대로 제출/.test(t) || !/옮겨 적|붙여 넣/.test(t)), [false, false]);
   /* 다리가 data.js 를 싣는가 — 안 실으면 첨부 판정이 forms.js 의 물러나는 규칙으로만 재어져 isApplicationForm 을 바꿔도 여기가 안 빨개진다(리뷰) */
   eq('  Node 다리(form-engine-node)가 data.js 의 isApplicationForm 을 실어 브라우저와 같은 갈래를 잰다',
@@ -9931,6 +9937,68 @@ console.log('\n■ 이중수혜 — 가족 안의 이야기를 「다른 장학�
   /* 🔴 다른 로봇은 전부 날짜만 적는다 — 여기만 시각까지 적으면 매 실행 파일이 더러워진다 */
   eq('  updatedAt 은 날짜만 적는다 (매 실행 더러워지지 않게)',
      /toISOString\(\)\.slice\(0, 10\)/.test(ea), true);
+}
+
+console.log('\n■ 이중수혜 — 학교 안의 배타·한 종류만 막는 줄을 「교외 장학금 전부 금지」로 읽지 않는다 (2026-12-22)');
+{
+  /* 🔴 왜 있나 (2026-12-22 코드 리뷰 — 마감 전 교외 배타 5건 중 4건이 틀린 미달).
+     대상을 못 찾은 '중복 불가' 줄의 기본값이 'external'(교외 장학금 전부와 못 겹침)이라,
+     교외 장학금을 받는 학생에게 ✕「외부 재단 장학금 미수혜자만 지원 가능」·「지원 자격 미달」이 떴다.
+     아래 넷은 **리뷰가 원문에서 옮긴 인용 그대로**다(registered.json 을 읽지 않는다 — 실데이터에 기댄 관문 금지).
+     ⚠️ kind 도 같이 잰다 — 'forbidden' 으로 안 읽히면 범위 검사가 조용히 통과한다(무력해진 검사). */
+  const PAy = createRequire(import.meta.url)('../parse-amount.js');
+  const MEy = createRequire(import.meta.url)('../match-engine.js');
+  const sc = (l) => { const r = PAy.exclusivityFrom([l]); return r.kind + '/' + r.scope; };
+  const notExternal = (l) => { const r = PAy.exclusivityFrom([l]); return r.kind === 'forbidden' && r.scope !== 'external'; };
+  const WRONG_FAIL = [
+    '※ 교내근로에 선발되면 중복 참여 제한에 따라 동계집중근로에는 선발되지 않을 수 있습니다',   // 명지대 동계 국가근로
+    '※교내 타 장학금 수혜 실적은 중복 신청이 불가',                                              // 경희대 스타트업장학 — 앞에 교내
+    '중복 참여 불가',                                                                             // 중앙대 동계 집중근로
+    '타 교외 장학재단으로부터 학업장려(생활비성) 장학금 중복수혜 불가',                          // 생활비성 한 종류만
+  ];
+  WRONG_FAIL.forEach((l) => eq(`🔴 「${l.slice(0, 30)}…」는 교외 장학금 전부를 막지 않는다 (중복 불가로는 읽는다)`, notExternal(l), true));
+  /* ⚠️ 그러면서 **원래 막던 것은 계속 막는다** — 여기가 무르면 이미 다른 재단 장학금을 받는 학생이
+     서류를 다 준비하고 탈락한다(이 축을 만든 이유 · 2026-08-27). 서강대 용운장학재단 원문 그대로 하나 ·
+     「타 장학금은 중복 불가」 꼴은 '수혜' 를 붙여 잰다(맨 「중복 불가」는 DUP_LINE 이 이중수혜 줄로 안 읽어 범위 검사가 헛돈다). */
+  eq('  「타 기관 및 단체의 장학금 수혜 대상이 아닌 학생 ( 중복수혜불가 )」는 그대로 교외 전부',
+     sc('2027년도 1학기에 타 기관 및 단체의 장학금 수혜 대상이 아닌 학생 ( 중복수혜불가 )'), 'forbidden/external');
+  eq('  「타 장학금은 중복 수혜 불가」(한정어 없이 남의 장학금)는 그대로 교외 전부', sc('타 장학금은 중복 수혜 불가'), 'forbidden/external');
+  eq('  「타 재단 장학금 중복수혜 불가」는 그대로 교외 전부', sc('타 재단 장학금 중복수혜 불가'), 'forbidden/external');
+  /* 🔴 순서 — 「교내 타 장학금」은 학교 안이고 맨 「타 장학금」은 남의 장학금이다(같은 낱말이 앞의 교내로 갈린다) */
+  eq('  순서: 「교내 타 장학금과 중복 수혜 불가」는 좁고, 맨 「타 장학금과 중복 수혜 불가」는 넓다',
+     [sc('교내 타 장학금과 중복 수혜 불가'), sc('타 장학금과 중복 수혜 불가')], ['forbidden/narrow', 'forbidden/external']);
+  /* 되돌림 방지 — 기본값이 '모른다'로 바뀌어도 표지 없는 넓은 줄이 빠지지 않는다(말뭉치에서 본 실제 꼴) ·
+     종류 낱말이 **이 장학금**의 이름·주는 방식이면 좁히지 않는다 · 교외근로는 근로 사업이다 */
+  eq('  되돌림 방지: 「타 민간 장학금」·「기업재단 및 재단법인의 모든 장학금」은 교외 전부',
+     [sc('(* 타 민간 장학금 중복수혜 불가)'), sc('* 중복지원 불가: 기업재단 및 재단법인의 모든 장학금 중복 수혜 불가 (단, 한국장학재단, 지자체, 학교 등에서 지급하는 등록금, 생활비 장학금은 중복 수혜 가능)')],
+     ['forbidden/external', 'forbidden/external']);
+  eq('  되돌림 방지: 장학금 이름(관정학업장려장학금)·지급 방식(학업지원비(생활비))은 종류 한정이 아니다',
+     [sc('(단, 타 민간재단 장학금 중복 수혜 불가) 관정학업장려장학금'), sc('2. 장학금 지급액 : 500 만원 /1 인 ( 학업지원비 ( 생활비 ) 로 지급 ) ( 타 대외 장학금과 이중수혜 금지 )')],
+     ['forbidden/external', 'forbidden/external']);
+  eq('  「교외근로 선발 시 … 동계집중근로는 자동 미선발」의 교외는 넓은 표지가 아니다',
+     notExternal('★교외근로 선발 시, 중복 참여 제한에 따라 동계집중근로는 자동 미선발 처리됩니다.'), true);
+  /* 🔴 화면까지 — 교외 장학금을 받는 학생에게 위 넷은 미달이 아니고, 서강대 줄은 여전히 미달이다 */
+  {
+    const held = { school: '경희대학교', campus: '서울캠퍼스', track: 'engineering', major: '컴퓨터공학과',
+      year: 3, status: '재학', gpa: 4.0, credits: 16, bracket: 4, region: '서울',
+      flags: [], scholarships: ['external'], common: {} };
+    const mk = (line) => ({ id: 't', name: 't', type: '교외', eligibility: { selective: true },
+      exclusivity: PAy.exclusivityFrom([line]), eligibilityLines: [] });
+    const blocks = (line) => (MEy.evaluate(mk(line), held).failed || []).includes('외부 재단 장학금 미수혜자만 지원 가능');
+    eq('  교외 장학금을 받는 학생에게 위 넷은 「외부 재단 장학금 미수혜자만」 미달을 내지 않는다',
+       WRONG_FAIL.map(blocks), [false, false, false, false]);
+    eq('  서강대 「타 기관 및 단체의 장학금 수혜 대상이 아닌 학생」은 여전히 미달이다 (되돌림 방지)',
+       blocks('2027년도 1학기에 타 기관 및 단체의 장학금 수혜 대상이 아닌 학생 ( 중복수혜불가 )'), true);
+  }
+  /* 합계는 예전처럼 보수적이다 — 'unspecified' 끼리는 함께 못 받는 것으로 보고 큰 쪽 하나만 센다
+     (자격만 안 막는다 · 받을 수 있는 돈을 부풀리지 않는다 — parse-amount.js sumAmounts) */
+  {
+    const un = PAy.exclusivityFrom(['※ 부문별 중복 신청 불가(1인 1부문 신청)']);
+    eq('  대상 없는 줄은 unspecified', un.kind + '/' + un.scope, 'forbidden/unspecified');
+    eq('  unspecified 끼리는 합계에서 큰 쪽 하나만 센다',
+       PAy.sumAmounts([{ id: 'u1', amountSpec: { kind: 'fixed', value: 2000000 }, exclusivity: un },
+         { id: 'u2', amountSpec: { kind: 'fixed', value: 3000000 }, exclusivity: un }], {}).total, 3000000);
+  }
 }
 
 console.log('\n■ 금액을 로봇이 못 읽은 공고 — 사람이 적는다 (2026-09-17 · 노션 F-9 컨펌 2)');

@@ -240,16 +240,49 @@ async function openWith(ctx, resume) {
        페이지로 이동이 되고 해당 공고로 바로 이동되지는 않아"). 공고 목록은 따로 받아 오는
        것이라, 예전에는 그게 늦으면 `findSch` 가 한 번 실패하고 곧장 탐색 탭으로 갔다.
        빠른 회선에서는 절대 안 걸리므로 **늦춰서 재현하지 않으면 이 검사는 아무것도 못 잡는다.** */
-    const slowNet = await ctx.newPage();
+    /* 🔴 **시계(2.5초 늦추고 6초 기다리기)로 재지 않는다** (2026-12-22 — 이 줄이 작업 브랜치에서만 빨갛던 것을 캐다 알아냄).
+       실측 셋: ① 같은 창(ctx)에는 앞 단계가 깐 서비스워커가 있어 page.route 가 목록 요청을 **한 번도 못 봤다**(늦추기 0회 — 회선을 늦춘 적이 없다)
+       ② 서비스워커를 막고 늦춰도 지금 앱은 덮개가 걷힌 뒤(이 컴퓨터에서 5.8~7.2초)에야 공고를 찾기 시작해서, 2.5초·6초 늦춘 목록은 이미 와 있었다 —
+          '늦은 목록을 기다리는 길'(notify.js notifyHandleLaunch 의 tryOpen)을 한 번도 안 지났다
+       ③ 그래서 이 줄이 잰 것은 '6초 안에 부팅이 끝나는가'뿐이었고, 시트가 뜨는 데 기본 브랜치·작업 브랜치 모두 5.5~8.6초가 걸려(같은 컴퓨터 · 서비스워커 막고 셋씩 잼) 컴퓨터가 바쁘면 둘 다 빨갰다.
+       → 서비스워커를 막은 새 창에서, 앱이 **공고를 한 번 찾다가 못 찾을 때까지** 목록을 붙잡는다(시계가 아니라 앱의 상태로 — 느린 컴퓨터에서도 같은 순간).
+         그다음 시트가 뜨기를 기다리고(시한은 넉넉히), 그동안 탐색 탭으로 새면 실패다 — 2026-09-09 결함(한 번 못 찾으면 곧장 탐색 탭)이 되살아나면 여기서 빨개진다. */
+    const slowCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    await slowCtx.addInitScript(([prof, schId]) => {
+      localStorage.setItem('handaejang.v1', JSON.stringify({ profile: prof, consent: { sensitive: false }, applications: [], saved: [] }));
+      localStorage.setItem('handaejang.resume', JSON.stringify({ v: 1, at: Date.now() - 60e3, screen: 'my', scroll: {} }));
+      /* 앱이 **알림의 그 공고**를 찾다가 못 찾은 횟수 — 목록을 언제 풀어 줄지 아는 신호. findSch 가 없으면 hookOk=false 로 남아 아래 줄이 빨개진다(조용히 건너뛰지 않는다) */
+      window.__schMiss = 0; window.__schHookOk = false;
+      document.addEventListener('DOMContentLoaded', () => {
+        const orig = window.findSch;
+        if (typeof orig !== 'function') return;
+        window.__schHookOk = true;
+        window.findSch = function (id) { const r = orig.apply(this, arguments); if (!r && id === schId) window.__schMiss++; return r; };
+      });
+    }, [PROFILE, target.id]);
+    const slowNet = await slowCtx.newPage();
+    let held = 0;
     await slowNet.route('**/data/registered.json', async (r) => {
-      await new Promise((x) => setTimeout(x, 2500));
-      await r.continue();
+      held++;
+      const until = Date.now() + 30000;
+      while (Date.now() < until && !(await slowNet.evaluate(() => window.__schMiss || 0).catch(() => 0))) {
+        await new Promise((x) => setTimeout(x, 100));
+      }
+      await r.continue().catch(() => {});
     });
     await slowNet.goto(`${URLBASE}?sch=${encodeURIComponent(target.id)}`, { waitUntil: 'commit' }).catch(() => {});
-    await slowNet.waitForTimeout(6000);
+    let leaked = false; let slowOpened = false;
+    for (const until = Date.now() + 40000; Date.now() < until;) {
+      if (String(await shown(slowNet).catch(() => '')).includes('explore')) { leaked = true; break; }
+      if (await slowNet.isVisible('#detail-sheet').catch(() => false)) { slowOpened = true; break; }
+      await slowNet.waitForTimeout(200);
+    }
+    const probe = await slowNet.evaluate(() => ({ hook: window.__schHookOk, miss: window.__schMiss })).catch(() => ({}));
+    ok('목록이 늦은 순간을 정말 만들었다 (목록 요청을 붙잡았고 · 앱이 그동안 공고를 못 찾았다)',
+      held >= 1 && probe.hook === true && probe.miss >= 1, `붙잡은 요청 ${held} · findSch 걸이 ${probe.hook} · 못 찾은 횟수 ${probe.miss}`);
     ok('공고 목록이 늦게 와도 그 공고가 열린다 (탐색 탭으로 안 샌다)',
-      await slowNet.isVisible('#detail-sheet').catch(() => false), await shown(slowNet));
-    await slowNet.close();
+      slowOpened && !leaked, leaked ? '탐색 탭으로 샜다' : await shown(slowNet));
+    await slowCtx.close();
   }
 
   /* ── ⑦ 학생이 쓴 글은 기기 밖으로 안 나간다 ──────────────────────── */

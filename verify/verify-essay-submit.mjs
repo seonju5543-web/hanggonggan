@@ -169,6 +169,30 @@ head('6) 제안(warn)은 제출을 막지 않는가');
   ok(r.allPass === false, 'warn 이 있으면 allPass=false');
 }
 
+head('6-1) 직접 친 한 줄이 아예 없으면 ✓ 를 내지 않는다 (2026-12-22)');
+{
+  /* 🔴 확인하지 않은 것을 확인했다고 말하지 않는다(함정 ③과 같은 뿌리). essay-quality 의 usesOwnMaterial 은 학생이 친 낱말이
+     0개면 대 볼 것이 없어 경고를 안 낸다 → 키워드만 고른 초안에도 「✓ 직접 쓴 이야기」가 떴다(89b149a81 판은 「담겨 있어요」까지).
+     칸 재료 ownNone(essay.js essaySubmitFields 가 채운다)을 받아 warn 으로 — 없다고 단정하지는 않는다(손으로 다 썼을 수도 있다). */
+  const text = '봉사를 2년 넘게 이어 오며 배운 것을 앞으로도 이어 가겠습니다';
+  const focus = [{ say: '나눔과 사회 기여', re: /나눔|봉사/ }];
+  const none = essaySubmitChecklist({ fields: [field({ text, focus, ownNone: true })] });
+  const own = none.items.find((i) => i.id === 'own');
+  ok(own && own.status === 'warn', '직접 친 한 줄이 없는 칸 → 「직접 쓴 이야기 담기」가 ✓ 가 아니라 △', JSON.stringify(own));
+  ok(own && /확인하지 못했어요/.test(own.detail) && !/담겨 있어요/.test(own.detail), '  없다고 단정하지 않고 확인하지 못했다고만 말한다', own && own.detail);
+  ok(none.allPass === false && none.submittable === true, '  「제출 가능」 배지가 아니다 · 막지는 않는다(warn)');
+  const some = essaySubmitChecklist({ fields: [field({ text, focus, ownNone: false })] });
+  ok(some.allPass === true, '  직접 친 한 줄이 있고 반영도 됐으면(ownWarn 없음) 그대로 ✓ — 아래 7) 과 같다');
+  const both = essaySubmitChecklist({ fields: [field({ label: '지원 동기', text, ownWarn: true }), field({ label: '학업 계획', text, ownNone: true })] });
+  ok(/지원 동기 칸에 직접 쓴 한 줄을 넣어 주세요/.test(both.items.find((i) => i.id === 'own').detail),
+    '  반영 안 된 칸(ownWarn)이 있으면 그 말이 먼저다(할 일이 분명한 쪽)');
+  /* 화면이 이 재료를 실제로 채우는가 — 붙이는 것을 빠뜨리면 위 순수 검사는 조용히 통과한다 */
+  const essaySrc = (await import('node:fs')).readFileSync(new URL('../essay.js', import.meta.url), 'utf8');
+  const fieldsFn = (essaySrc.match(/^function essaySubmitFields\([\s\S]*?^\}/m) || [''])[0];
+  ok(/ownNone:\s*!essayAskAnswers\(f\.id\)\.some\(\(a\) => a\.own\)/.test(fieldsFn),
+    '  essay.js essaySubmitFields 가 칸마다 ownNone(직접 친 한 줄 없음)을 채운다');
+}
+
 head('7) 전부 통과 — 제출 가능');
 {
   const r = essaySubmitChecklist({ fields: [field({

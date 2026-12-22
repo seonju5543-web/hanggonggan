@@ -141,7 +141,12 @@ const SHOT = (n) => `${__dirname}/shot-${n}.png`;
   await page.waitForTimeout(350);
   console.log('STEP applied detail official link:', await page.$eval('.prep-where', (el) => el.textContent.trim()));   // 제출처 줄은 2026-11-21 부터 「제출 방법 확인」 줄 밑(prep-where)
   console.log('STEP saved docs section exists:', await page.locator('.dp-saved').count());
-  console.log('STEP submit guide steps:', await page.locator('.guide-list li').count());
+  /* 제출 안내는 여러 줄이면 번호 목록(.guide-list li) · 한 줄이면 번호 없는 한 줄(p.prep-where — app-sheet.js guideListHtml) — 둘 다 센다.
+     같은 칸의 제출처 줄·갈래 꼬리표 줄도 p.prep-where 라 뺀다(2026-12-22 · 예전엔 .guide-list li 만 세어 한 줄 갈래(층2·학교)가 늘 0) */
+  const guideSteps = await page.$$eval('.guide-list li, p.prep-where', (els) => els
+    .filter((e) => e.tagName === 'LI' || (!e.querySelector('.channel-tag') && !/^제출처/.test(e.textContent.trim())))
+    .map((e) => e.textContent.trim()));
+  console.log('STEP submit guide steps:', guideSteps.length, guideSteps[0] ? `(${guideSteps[0].slice(0, 30)})` : '');
   await page.click('#btn-copy-docs');
   await page.waitForTimeout(300);
   console.log('STEP copy toast:', (await page.textContent('#toast')).slice(0, 40));

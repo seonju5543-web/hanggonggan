@@ -17,6 +17,7 @@
      node verify/what-shows.mjs reg-hufs-samil --gpa=4.2 --credits=18 --bracket=2
      node verify/what-shows.mjs 면학 --school=한국외국어대학교 --track=humanities
      node verify/what-shows.mjs 면학 --traits=kosafApplied:1      (묻기 상자에 답한 처지 · 1=예 0=아니요 · 안 주면 안 답한 상태)
+     node verify/what-shows.mjs 면학 --scholarships=external      (지금 받는 장학금 · kosaf·internal·external·work 쉼표로 · 빈 값=없음 · 안 주면 안 물은 상태)
 */
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -70,6 +71,20 @@ const traits = Object.fromEntries(arg('traits', '').split(',').filter(Boolean).m
   if (!(TRAIT_KEYS.includes(k) || /^member:./.test(k)) || !['0', '1'].includes(val)) { console.error(`--traits=${kv} 는 읽을 수 없습니다 — <종류>:1 또는 <종류>:0 (종류: ${TRAIT_KEYS.join(' ')})`); process.exit(1); }
   return [k, val === '1'];
 }));
+/* 지금 받고 있는 장학금 — 온보딩 4단계(`#in-scholarships`)가 `profile.scholarships` 에 적는 열쇠 (2026-12-22).
+   이중수혜 판정(match-engine holdsExternalScholarship)이 본다 — 안 주면 '아직 안 물음'(칸 없음 → 이중수혜 줄은 모름) ·
+   `--scholarships=` (빈 값)은 '받는 것 없음'. 열쇠는 index.html 의 그 칸에서 읽는다(베끼지 않는다) · 모르는 열쇠면 멈춘다(traits 와 같은 규칙) */
+const SCHOL_KEYS = (() => {
+  const h = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const blk = (h.match(/id="in-scholarships"[\s\S]*?<\/div>/) || [''])[0];
+  return [...blk.matchAll(/value="([^"]+)"/g)].map((m) => m[1]);
+})();
+const scholArg = arg('scholarships');
+const scholarships = scholArg == null ? null : scholArg.split(',').filter(Boolean);
+if (scholarships && (!SCHOL_KEYS.length || scholarships.some((k) => !SCHOL_KEYS.includes(k)))) {
+  console.error(`--scholarships=${scholArg} 는 읽을 수 없습니다 — 쉼표로 ${SCHOL_KEYS.join('·') || '(index.html 에서 열쇠를 못 읽었습니다)'} · 빈 값은 '받는 것 없음'`);
+  process.exit(1);
+}
 const p = {
   school: arg('school', '한국외국어대학교'), campus: arg('campus', ''),
   track: arg('track', 'humanities'), major: arg('major', '영어학과'),
@@ -84,7 +99,9 @@ const p = {
   ...(arg('regionCity') ? { regionCity: arg('regionCity') } : {}),
   ...(arg('parentRegionCity') ? { parentRegionCity: arg('parentRegionCity') } : {}),
   ...(arg('residenceMonths') != null ? { residenceMonths: num('residenceMonths', 0) } : {}),
+  ...(scholarships ? { scholarships } : {}),
 };
+const scholLabel = scholarships ? ` · 받는 장학금 ${scholarships.join('·') || '없음'}` : '';
 
 let hits = reg.items.filter((x) => x.id === q || (x.name || '').includes(q));
 /* 정식 등록에 없으면 실시간 공고·재단·지자체·대외활동·소식·층2에서 찾아 **원문 링크만** 보여 준다 (2026-10-03 · 맨 아래 showFeedLinks) */
@@ -419,7 +436,7 @@ for (const sch of hits) {
   const fd = ME.fitDetail(sch, p);
   if (ME.feedOnlyFormal(sch, p, { status: result.status, fd })) {
     console.log(`\n■ ${sch.name || sch.id}`);
-    console.log(`   학생: ${p.school} ${p.track} ${p.year}학년 · 평점 ${p.gpa} · ${p.credits}학점 · ${p.bracket}구간`);
+    console.log(`   학생: ${p.school} ${p.track} ${p.year}학년 · 평점 ${p.gpa} · ${p.credits}학점 · ${p.bracket}구간${scholLabel}`);
     for (const l of feedOnlyLines(sch)) console.log(l);
     for (const l of linkLines(sch, 'sch')) console.log(l);
     continue;
@@ -458,7 +475,7 @@ for (const sch of hits) {
   const chip = appFn('kindChip')(sch), prov = appFn('cardProviderLine')(sch), tp = appFn('cardTitleParts')(sch), amt = appFn('amountLine')(sch);
   console.log(`   카드 윗줄 「${chip.label}${prov ? ' · ' + prov : ''}」  ·  카드 제목 「${tp.title}」${tp.who.length ? `  ·  제목에서 뗀 대상 「${tp.who.join(' · ')}」` : ''}`);
   console.log(`   카드 아랫줄 왼쪽 (비어 있음 — 2026-11-15 개발자 지시 · 금액은 시트 머리 「${amt.text.replace(/^금액 · /, '') || '줄 없음'}」${amt.text && !amt.known ? ' (옅게)' : ''})`);
-  console.log(`   학생: ${p.school} ${p.track} ${p.year}학년 · 평점 ${p.gpa} · ${p.credits}학점 · ${p.bracket}구간`);
+  console.log(`   학생: ${p.school} ${p.track} ${p.year}학년 · 평점 ${p.gpa} · ${p.credits}학점 · ${p.bracket}구간${scholLabel}`);
   console.log(`   판정 ${result.status}  ·  배지 「${badge}」`);
   console.log(`   신청 버튼 ${canApply ? '열림' : '잠김'}  (마감: ${d.label || '없음'})`);
   if (noApply) console.log(`   신청 절차 없음 — 원문 「${sch.noApply}」 (버튼 잠김 · 홈 바로 신청·일괄 준비·지원문서에서 뺌)`);
