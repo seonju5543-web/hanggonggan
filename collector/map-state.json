@@ -210,7 +210,7 @@
    },
    "zones": 7,
    "v": 2,
-   "triedAt": "2026-12-22",
+   "triedAt": "2026-12-23",
    "why": "줄어듦 194→81"
   },
   "가톨릭대학교": {
@@ -324,49 +324,49 @@
    "v": 2
   },
   "서울과학기술대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 56
+    "bar": 55
    },
    "zones": 6,
    "v": 2
   },
   "홍익대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 48,
     "food": 80,
-    "bar": 38
+    "bar": 39
    },
    "zones": 3,
    "v": 2
   },
   "전북대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 35,
     "food": 47,
-    "bar": 29
+    "bar": 30
    },
    "zones": 3,
    "v": 2
   },
   "경희대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
-    "cafe": 38,
+    "cafe": 37,
     "food": 56,
-    "bar": 28
+    "bar": 27
    },
    "zones": 3,
    "v": 2
   },
   "한국외국어대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
-    "cafe": 68,
+    "cafe": 67,
     "food": 80,
     "bar": 50
    },
@@ -374,7 +374,7 @@
    "v": 2
   },
   "서울대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 51,
     "food": 80,
@@ -384,7 +384,7 @@
    "v": 2
   },
   "연세대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -394,27 +394,27 @@
    "v": 2
   },
   "고려대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 62
+    "bar": 59
    },
    "zones": 6,
    "v": 2
   },
   "고려대학교 세종캠퍼스": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 23,
-    "food": 56,
+    "food": 57,
     "bar": 23
    },
    "zones": 2,
    "v": 2
   },
   "서강대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
