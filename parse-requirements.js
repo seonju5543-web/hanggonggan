@@ -1959,7 +1959,9 @@ function parseSchoolType(t, isExclude) {
     /* `생활비를 지원받는 특수대학(경찰대/육·해·공군사관학교/3군 사관학교/간호사관학교) 재학생` — 학교 이름 제외다. 그중 앱 학교 목록에 있는 것은 경찰대학뿐이라
        그 학교 학생만 걸린다(judgeCond 'school' 제외 갈래 · 사관학교는 목록에 없다) — 학교 유형(모두 통과)으로 읽으면 경찰대 학생이 틀린 안심이다 */
     /* 같은 재단의 다른 공고는 괄호 없이 `생활비를 지원받는 특수대학` 만 적는다 — 생활비를 주는 특수대학(경찰대·사관학교)이라는 같은 말이다 */
-    if ((/특수\s?대학\s*[(（][^)）]*경찰\s?대/.test(t) && /사관\s?학교/.test(t)) || /^\s*생활비를\s?지원\s?받는\s?특수\s?대학\s*(?:재학생)?\s*$/.test(t)) return { kind: 'school', anyOf: ['경찰대학'], conf: HIGH };
+    /* `known` — 「경찰대학」은 이 규칙이 아는 **학교 이름**이다(단과대가 아니다). 판정은 「교」 없이 「대학」으로 끝나는 이름을 단과대일 수 있다고 보고
+       내 학교와 안 맞으면 모름으로 두는데(match-engine judgeCond 'school' · 2026-12-22), 이 이름에는 그 의심을 걸지 않는다 — 다른 학교 학생은 그대로 통과 */
+    if ((/특수\s?대학\s*[(（][^)）]*경찰\s?대/.test(t) && /사관\s?학교/.test(t)) || /^\s*생활비를\s?지원\s?받는\s?특수\s?대학\s*(?:재학생)?\s*$/.test(t)) return { kind: 'school', anyOf: ['경찰대학'], known: true, conf: HIGH };
   }
   if (!isExclude || !INSTITUTION_RE.test(t)) { INSTITUTION_RE.lastIndex = 0; return null; }
   INSTITUTION_RE.lastIndex = 0;

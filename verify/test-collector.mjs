@@ -4774,6 +4774,43 @@ console.log('\n■ 학교 이름이 걸린 요건 (2026-08-30)');
     MEs.requirementMatch('한국외국어대학교 재학생', stu('한국외국어대학교'), own('한국외국어대학교', ['한국외국어대학교 재학생'])), 'ok');
   eq('  전국 공고의 다른 학교는 ✕ 그대로',
     MEs.requirementMatch('현재 충남대학교 재학 중인 학부생', stu('한국외국어대학교'), { type: '교외', eligibility: { selective: true }, eligibilityLines: ['현재 충남대학교 재학 중인 학부생'] }), 'no');
+
+  /* 🔴 (2026-12-22 · KC미래장학재단 · 서강대 게시) **전국 공고라도 「대학」으로 끝나는(「교」 없는) 이름은 단과대학일 수 있다.**
+     「2027-1학기 기준 2~3학년 자연과학대학/공과대학/소프트융합대학 재학생」 의 「소프트융합대학」이 낱말 목록(SCHOOL_COLLEGE)에 없어 학교 이름으로 남았고,
+     공고가 전국으로 승격돼(같은 사업이 중앙대에도) 한 학교 규칙도 안 걸려 서강대·중앙대 학생 **누구나** 「지원 자격 미달」이었다(what-shows 로 확인).
+     학교인지 단과대인지 글자로는 모른다(서비스워커는 학교 이름표 data.js 를 안 싣는다) — 내 학교와 안 맞으면 ✕ 가 아니라 모름이다(match-engine judgeCond 'school').
+     아래 줄은 원문 그대로와 비슷한 꼴의 **글자 표본**이다(registered.json 을 읽지 않는다). 공학·자연 학생으로 잰다 — 인문 학생은 계열(먼 묶음)로 ✕ 가 맞다. */
+  const stuSci = (school, track, major) => ({ ...stu(school), track, major, year: 2 });
+  const national = (lines, ex) => ({ id: 'n', name: 'n', type: '교외', provider: 'p', amount: '-', amountValue: 0, deadline: '2026-12-31', period: '-', summary: '-', documents: [],
+    eligibility: { selective: true }, eligibilityLines: lines, ...(ex ? { eligibilityExcludes: ex } : {}) });
+  const KC_LINE = '2027-1학기 기준 2~3학년 자연과학대학/공과대학/소프트융합대학 재학생';
+  const kc = national([KC_LINE, '전체 학년 평점 평균 3.0/4.3(3.3/4.5)이상인 학생', '학자금 지원구간 라 구간(9분위) 이내']);
+  eq('전국 공고의 「자연과학대학/공과대학/소프트융합대학 재학생」 — 서강대 공학·중앙대 자연 학생에게 ✕ 가 아니다 (모름)',
+    [MEs.requirementMatch(KC_LINE, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), kc), MEs.requirementMatch(KC_LINE, stuSci('중앙대학교', 'science', '물리학과'), kc)], [null, null]);
+  eq('  그래서 카드가 「지원 자격 미달」이 아니다', MEs.fitDetail(kc, stuSci('서강대학교', 'engineering', '컴퓨터공학과')).fails, []);
+  /* 단과대 이름으로 ✓ 를 주지도 않는다(「단과대론 ✓ 안 줌」) — 자연 학생에게 계열 ✓ 가 있어도 소속 대학을 모르니 줄은 모름이다 */
+  eq('  자연 학생에게도 ✓ 가 아니다 — 단과대 소속은 모른다', MEs.requirementMatch(KC_LINE, stuSci('서강대학교', 'science', '물리학과'), kc), null);
+  eq('  비슷한 꼴 — 「소프트웨어융합대학 재학생」·「IT·미디어융합대학 소속 학생」·「글로벌융합대학 재학생」도 모름',
+    ['소프트웨어융합대학 재학생', 'IT·미디어융합대학 소속 학생', '글로벌융합대학 재학생']
+      .map((l) => MEs.requirementMatch(l, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national([l]))), [null, null, null]);
+  /* 제외 줄도 같다 — 이름이 다르다고 '통과'로 두면 그 단과대 학생에게 틀린 안심이다 */
+  eq('  제외 줄 「소프트융합대학 학생은 제외」도 통과가 아니라 모름',
+    MEs.judgeCond({ kind: 'school', anyOf: ['소프트융합대학'], exclude: true, conf: 'high' }, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), null), 'unknown');
+  /* ── 되돌아가면 안 되는 것 — 진짜 학교 이름(「대학교」·줄임말 「○○대」)은 여전히 학교 조건이다 ── */
+  const PRs = createRequire(import.meta.url)('../parse-requirements.js');
+  const two = '서울대학교·연세대학교 재학생';
+  eq('  「서울대학교·연세대학교 재학생」은 그대로 학교 조건(확신 high) — 연세대 ✓ · 서강대 ✕',
+    [(PRs.parseLine(two, false).conds.find((c) => c.kind === 'school') || {}).conf, MEs.requirementMatch(two, stuSci('연세대학교', 'engineering', '컴퓨터공학과'), national([two])),
+      MEs.requirementMatch(two, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national([two]))], ['high', 'ok', 'no']);
+  eq('  줄임말 「경북대 재학생」·「현재 충남대학교 재학 중인 학부생」은 다른 학교 학생에게 ✕ 그대로',
+    ['경북대 재학생', '현재 충남대학교 재학 중인 학부생'].map((l) => MEs.requirementMatch(l, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national([l]))), ['no', 'no']);
+  /* 대가 — 「교」 없이 적힌 진짜 학교(한국방송통신대학)도 다른 학교 학생에게 ✕ 대신 모름이 된다(글자로 단과대와 못 가른다 · 틀린 미달보다 모름).
+     그 학교 학생을 빼는 제외 줄은 그대로 걸린다 — 맞는 이름은 예전처럼 판정한다 */
+  const kno = national(['직전학기 평점 3.0 이상'], ['한국방송통신대학 재학생 제외']);
+  eq('  대가 — 「한국방송통신대학 재학생」은 다른 학교 학생에게 모름 · 제외 줄은 방송대 학생을 그대로 뺀다',
+    [MEs.requirementMatch('한국방송통신대학 재학생', stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national(['한국방송통신대학 재학생'])),
+      MEs.fitDetail(kno, stuSci('한국방송통신대학교', 'engineering', '컴퓨터공학과')).fails, MEs.fitDetail(kno, stuSci('서강대학교', 'engineering', '컴퓨터공학과')).fails],
+    [null, ['한국방송통신대학 재학생 제외'], []]);
 }
 
 /* 2026-08-30 — 학과·전공·계열. 개발자 지적:
