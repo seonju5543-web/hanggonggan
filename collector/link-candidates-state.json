@@ -41,6 +41,22 @@
   "round": "2027-02-03",
   "nextAt": "2026-12-08"
  },
+ "kosaf|0713001|board:https://kst.or.kr/bbs/board.php?bo_table=freeboard&sca=%EB%AA%A8%EC%A7%91%EA%B2%8C%EC%8B%9C%ED%8C%90": {
+  "ds": "kosaf",
+  "key": "0713001",
+  "url": "",
+  "board": "https://kst.or.kr/bbs/board.php?bo_table=freeboard&sca=%EB%AA%A8%EC%A7%91%EA%B2%8C%EC%8B%9C%ED%8C%90",
+  "source": "search",
+  "by": "Claude 정기 세션 (2026-12-22 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-23",
+  "lastAt": "2026-12-23",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판을 못 엶(응답 403)",
+  "checks": {},
+  "round": "2027-01-05",
+  "nextAt": "2026-12-24"
+ },
  "kosaf|0715001|https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view": {
   "ds": "kosaf",
   "key": "0715001",
@@ -680,8 +696,8 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-12",
-  "lastAt": "2026-12-16",
-  "tries": 3,
+  "lastAt": "2026-12-23",
+  "tries": 4,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
   "checks": {
@@ -689,7 +705,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-23"
+  "nextAt": "2026-12-30"
  },
  "kosaf|2700605002|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
   "ds": "kosaf",
@@ -737,13 +753,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-22",
-  "lastAt": "2026-12-22",
-  "tries": 1,
+  "lastAt": "2026-12-23",
+  "tries": 2,
   "status": "pending",
   "why": "게시판 목록(0줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2027-01-14",
-  "nextAt": "2026-12-23"
+  "nextAt": "2026-12-26"
  },
  "kosaf|2701180001|board:https://kwangnam.imweb.me/8dcb4ksz": {
   "ds": "kosaf",
