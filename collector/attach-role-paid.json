@@ -73,6 +73,25 @@
     "evidence": "포스터 형태의 안내문으로 「Eligibility International undergraduates at Korean universities」, 「Recipients 10 students」, 「Application Period 2026. 12. 14. (Mon) ~ 12. 24. (Thur)」 등 지원자격·선발인원·신청기간·제출서류 안내가 중심이며, 학생이 채우는 빈칸이나 서명란은 없음"
    },
    "role": "notice"
+  },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임6. 2026년 동계방학 집중근로 프로그램 최종배정 결과 확인 매뉴얼.pdf": {
+   "id": "auto-5menuid100ptabno5siteno2-0dpwe9k",
+   "name": "붙임6. 2026년 동계방학 집중근로 프로그램 최종배정 결과 확인 매뉴얼.pdf",
+   "hash": "e9a6e5a9488f0bac",
+   "file": "form-1a7cqt-4.pdf",
+   "tries": 0,
+   "done": true,
+   "usd": 0.0554,
+   "at": "2026-12-22",
+   "a": {
+    "role": "notice",
+    "evidence": "「최종 배정 결과 확인 매뉴얼(학생 및 기관용)」, 「검색 조건을 [ 2026년 - 2학기 - 방학중 ]으로 조회 시 선발 결과 확인 가능」"
+   },
+   "b": {
+    "role": "notice",
+    "evidence": "표지 「최종 배정 결과 확인 매뉴얼(학생 및 기관용)」, 「1) 최종 배정 결과 확인(학생)」 — 조회 방법을 화면 캡처로 안내하는 매뉴얼이며 학생이 채우는 빈칸·서명란이 없음"
+   },
+   "role": "notice"
   }
  }
 }

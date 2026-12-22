@@ -943,7 +943,7 @@
    ]
   },
   "auto-leno278833srcategoryid22": {
-   "at": "2026-12-17",
+   "at": "2026-12-22",
    "docs": [
     {
      "file": "elig-4sqlq2-1.pdf",
@@ -951,7 +951,7 @@
      "hash": "a7ecff960e5d7b6b",
      "role": "content",
      "formStart": "",
-     "why": "학년별 이수학점·평점평균·비교과 점수 등 선발 기준과 동점자 처리 기준을 안내하는 읽는 문서입니다."
+     "why": "학년별 이수학점·평점평균·비교과 점수 등 선발 기준을 안내하는 읽는 문서입니다."
     },
     {
      "file": "elig-4sqlq2-2.jpg",
@@ -959,7 +959,7 @@
      "hash": "25a15b6c7bc91779",
      "role": "content",
      "formStart": "",
-     "why": "신청기간·신청방법·장학금액·신청대상을 정리한 안내 포스터입니다."
+     "why": "신청기간·신청방법·장학금액·신청대상을 안내하는 포스터입니다."
     }
    ]
   },
@@ -1164,6 +1164,77 @@
      "role": "content",
      "formStart": "",
      "why": "지원 자격·지원 내용·선발 일정·지원 방법을 요약한 안내 포스터입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0in6l3u": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "elig-d9da4h-1.pdf",
+     "attach": null,
+     "hash": "e4d39a4aa0d5662a",
+     "role": "content",
+     "formStart": "",
+     "why": "종근당고촌재단 생활비 장학생 모집 공고문과 FAQ로 이루어진 읽는 글이며 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "form-1a7cqt-2.hwp",
+     "attach": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+     "hash": "cdf35cd4fa640e22",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 서명해 제출하는 국가근로장학생 서약서 양식입니다."
+    },
+    {
+     "file": "form-1a7cqt-3.hwp",
+     "attach": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+     "hash": "5623858cdd76a387",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 국가근로 포기신청서 양식입니다."
+    },
+    {
+     "file": "elig-1a7cqt-1.pdf",
+     "attach": null,
+     "hash": "e5be2ca2d8162fdd",
+     "role": "content",
+     "formStart": "",
+     "why": "부정근로 유형과 조치를 설명하는 안내 자료로 읽는 글입니다."
+    }
+   ]
+  },
+  "auto-5menuid100ptabno5siteno2-06910qc": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "form-1g88fq-2.hwp",
+     "attach": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+     "hash": "cdf35cd4fa640e22",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 학과·학번·성명을 적고 서명해 제출하는 국가근로장학생 서약서 양식입니다."
+    },
+    {
+     "file": "form-1g88fq-3.hwp",
+     "attach": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+     "hash": "5623858cdd76a387",
+     "role": "form",
+     "formStart": "",
+     "why": "근로를 포기할 때 학생이 작성하는 국가근로 포기신청서 양식입니다."
+    },
+    {
+     "file": "elig-1g88fq-1.pdf",
+     "attach": null,
+     "hash": "e5be2ca2d8162fdd",
+     "role": "content",
+     "formStart": "",
+     "why": "한국장학재단의 부정근로 유형과 조치사항을 설명하는 안내문입니다."
     }
    ]
   }

@@ -42,19 +42,6 @@
     }
    ]
   },
-  "act-09wi03a": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-a0a8b439e0127eb2",
-     "attach": null,
-     "hash": "a0a8b439e0127eb2",
-     "role": "content",
-     "formStart": "",
-     "why": "캠프 일시·대상·장소·세부 일정·신청 방법을 담은 모집 포스터입니다."
-    }
-   ]
-  },
   "act-1r5afva": {
    "at": "2026-12-02",
    "docs": [
@@ -1673,6 +1660,123 @@
      "role": "form",
      "formStart": "",
      "why": "지원자가 직접 작성해 제출하는 이력서 양식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-0l2qekl": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "form-cb8qjv-1.hwp",
+     "attach": "(붙임3) 2026학년도 경주특수교육지원센터 겨울 방학 중 프로그램 자원봉사 신청서.hwp",
+     "hash": "5a87c53ad73da3cf",
+     "role": "form",
+     "formStart": "",
+     "why": "자원봉사 신청서, 개인정보 제공 동의서, 범죄 경력 조회 동의서 등 학생이 직접 작성하여 제출하는 서식만 담긴 파일입니다."
+    }
+   ]
+  },
+  "act-0qjzp6e": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "form-q3k22-1.docx",
+     "attach": "지원서_양식.docx",
+     "hash": "4c2e62ee6cc5e575",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 인적 사항·경험·지원 동기 등을 직접 채워 내는 연구인턴 지원서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-1iaouu4": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "text-6c3687cb2b1d0804",
+     "attach": null,
+     "hash": "6c3687cb2b1d0804",
+     "role": "content",
+     "formStart": "",
+     "why": "서울기록원 어린이 기록체험실 자원봉사자 모집 기간·대상·활동 내용·지원 방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-1p9cosi": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "text-e9446b7b1497c200",
+     "attach": "DEEPX_NPU_Challenge_2027_poster_KR_261215.png",
+     "hash": "e9446b7b1497c200",
+     "role": "content",
+     "formStart": "",
+     "why": "대회 참가 대상·일정·시상·접수 방법을 담은 홍보 포스터입니다."
+    }
+   ]
+  },
+  "act-1qmsq5q": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "text-225d9a6baae4d5cf",
+     "attach": null,
+     "hash": "225d9a6baae4d5cf",
+     "role": "content",
+     "formStart": "",
+     "why": "프로그램 일정·장소·이수 혜택을 안내하는 포스터 그림으로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ]
+  },
+  "act-18ir0e9": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "text-9526e0a9dc4a64d9",
+     "attach": null,
+     "hash": "9526e0a9dc4a64d9",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·일정·활동내용·혜택·신청방법이 담긴 모집 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-1nlf2mo": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "text-ec1af82facdd1750",
+     "attach": null,
+     "hash": "ec1af82facdd1750",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·대상·인원·선발 절차·혜택이 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-1oyryhx": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "text-759e316fef4242be",
+     "attach": null,
+     "hash": "759e316fef4242be",
+     "role": "content",
+     "formStart": "",
+     "why": "연구 참여자 모집 대상·내용·혜택·참여 방법을 안내하는 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-05ombdu": {
+   "at": "2026-12-22",
+   "docs": [
+    {
+     "file": "text-9b3ac7867e73533b",
+     "attach": null,
+     "hash": "9b3ac7867e73533b",
+     "role": "content",
+     "formStart": "",
+     "why": "부천시청소년센터 참여자치조직·동아리 모집 분야와 대상 연령을 안내하는 포스터 그림입니다."
     }
    ]
   }
