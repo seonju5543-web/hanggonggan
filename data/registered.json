@@ -270,7 +270,7 @@
    "documentsFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "① 총동문회 장학금 , 청농 장학금 , 동문홍보대사 장학금 , 남가주동문장학회 장학금과 중복신청 금지"
    },
    "exclusivityFrom": "공고 원문"
@@ -753,7 +753,7 @@
    "applyPortalFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "가 . 남가주동문장학회 , 동문홍보대사 , 유흥수 장학금과 중복신청 금지"
    },
    "exclusivityFrom": "공고 원문"
@@ -1407,7 +1407,7 @@
    "applyPortalFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "나 . 총동문회 , 동문홍보대사 , 유흥수 장학금과 중복신청 금지"
    },
    "exclusivityFrom": "공고 원문",
@@ -7017,7 +7017,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "- 미얀마 지진피해 장학금 등 기타 외국인 가사곤란 장학금과 중복 지급 불가"
    },
    "exclusivityFrom": "공고 원문",
@@ -7077,7 +7077,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "allowed",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "나. 수업료성 장학금으로 학생 본인의 수업료 범위 내에서 이중수혜 가능"
    },
    "exclusivityFrom": "공고 원문",
@@ -8016,7 +8016,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "allowed",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 미래로생활비장학금은 중복 수혜 가능"
    },
    "exclusivityFrom": "공고 원문",
@@ -10487,7 +10487,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "allowed",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "라. 영어대학 발전을 위해 봉사한 학생 우대(직전학기 중복 수혜도 가능)"
    },
    "exclusivityFrom": "공고 원문",
@@ -11610,7 +11610,7 @@
    ],
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 진흥원 장학금은 1인 1종 신청을 원칙으로 하며, 진흥원 내 장학금은 중복수혜가 불가합니다."
    },
    "exclusivityFrom": "공고 원문",
@@ -12677,7 +12677,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "타 외부재단 학업장려금성 장학금 중복수혜 불가(국가장학금 및 교내장학금은 가능)"
    },
    "exclusivityFrom": "공고 원문",
@@ -13049,7 +13049,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "근로·멘토링사업 간 중복 참여는 불가합니다."
    },
    "exclusivityFrom": "공고 원문"
@@ -15616,7 +15616,7 @@
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
    "exclusivity": {
     "kind": "allowed",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "- 상기 장학금은 수업료 100% 범위내에서 이중수혜 가능"
    },
    "exclusivityFrom": "공고 원문",
@@ -16885,7 +16885,7 @@
    ],
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "※ 대학생 청소년교육지원장학금 및 다문화‧탈북학생 멘토링 장학금과 중복 참여 불가 합니다."
    },
    "exclusivityFrom": "공고 원문",
@@ -17886,7 +17886,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 타 불교계장학 이중수혜 불가 (2026 학년도 )"
    },
    "exclusivityFrom": "공고 원문"
@@ -21909,7 +21909,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 타 불교계장학 이중수혜 불가 (2026 학년도 )"
    },
    "exclusivityFrom": "공고 원문"
@@ -22285,7 +22285,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 타 불교계장학 이중수혜 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -23244,7 +23244,7 @@
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
    "exclusivity": {
     "kind": "allowed",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "가 . 가정형편이 어려운자 ( ※ 등록금 범위 내에서 중복수혜 가능 )"
    },
    "exclusivityFrom": "공고 원문"
@@ -23373,7 +23373,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "한국장학재단 대학생 청소년교육지원사업, 대학 학과 봉사활동 등 타 봉사 연계사업과 중복 참여 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -23450,7 +23450,7 @@
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "- 교내근로(ST근로, ST인턴, ST튜터) 장학과의 중복 수혜 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -24267,7 +24267,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 부문별 중복 신청 불가(1인 1부문 신청)"
    },
    "exclusivityFrom": "공고 원문",
@@ -25453,7 +25453,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "타 교외 장학재단으로부터 학업장려(생활비성) 장학금 중복수혜 불가"
    },
    "exclusivityFrom": "공고 원문",
@@ -25985,7 +25985,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "allowed",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "2년 간 4개 학기 계속 지원, 중복 수혜 가능"
    },
    "exclusivityFrom": "공고 원문",
@@ -26318,7 +26318,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "3) 외국인장학과 이중수혜 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -26619,7 +26619,7 @@
    ],
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 산불 등 재난재해로 재난재해극복장학금을 이미 수혜한 경우, 동일 피해 사실로 중복 수혜 불가."
    },
    "exclusivityFrom": "공고 원문"
@@ -27219,7 +27219,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "★교내근로 선발 시, 중복 참여 제한에 따라 동계집중근로는 자동 미선발 처리됩니다. 근로 신청 시 참고 바랍니다.★"
    },
    "exclusivityFrom": "공고 원문"
@@ -27531,7 +27531,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "※ 교내근로에 선발되면 중복 참여 제한에 따라 동계집중근로에는 선발되지 않을 수 있습니다."
    },
    "exclusivityFrom": "공고 원문"
@@ -28043,7 +28043,7 @@
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "※교내 타 장학금 수혜 실적은 중복 신청이 불가하오니 유의하시기 바랍니다."
    },
    "exclusivityFrom": "공고 원문"
@@ -28196,7 +28196,7 @@
    "amountFrom": "공고 원문",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "unspecified",
     "raw": "※ 타 불교계장학 이중수혜 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -30271,7 +30271,7 @@
    ],
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "중복 참여 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -31591,7 +31591,7 @@
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "- 교내근로(ST근로, ST인턴, ST튜터) 장학과의 중복 수혜 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -31843,7 +31843,7 @@
    ],
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "중복 참여 불가"
    },
    "exclusivityFrom": "공고 원문"
