@@ -2987,6 +2987,9 @@ document.addEventListener('visibilitychange', () => {
 if (typeof installPullToRefresh === 'function') {
   installPullToRefresh({
     onRefresh: () => {
+      /* 커뮤니티 목록 화면(커뮤니티 · 대화 목록 · 내 활동 · 공고 모아 보기 · 지갑 전체)에서 당기면 **그 화면을** 다시 받는다(2026-12 재설계 R3 · BD-12 · S14) —
+         전에는 커뮤니티에서 당겨도 장학 자료만 다시 받았다. 장학 자료는 받지 않는다(social.js scRefreshTab 한 곳) */
+      if (typeof scRefreshTab === 'function' && (currentScreen === 'community' || SC_PAGES.includes(currentScreen))) return scRefreshTab();
       lastFgRefresh = Date.now();   // 방금 받았으니 화면 복귀 갱신은 5분 쉰다
       return refreshAllData();
     },

@@ -38,6 +38,8 @@ R0 가 같이 고친 것 가운데 이 표에 걸린 것은 하나다 — 신고
 
 R2(2026-12-22 · 머리줄·탭)가 그 자리를 다시 지으며 같이 고친 것 여섯(아래 「✔ R2」) — A3 탭 화살표·Home·End · T5 알약 숫자 폭 · C3 지갑의 빈 묶음 제목 둘 · C2 상태 줄 글자 칸 · To3 칩 줄 끝 손짓. R0 뒤 숫자(101)에서 이 여섯을 빼면 **95 · 제외 37** — R1(글을 제 화면으로)이 다시 지은 자리의 몫은 적어 두지 않아 12단계에 함께 잰다. R2 가 새로 지은 자리(머리줄 대화 단추 · 지갑 시트 · 지갑 전체·대화 목록 화면 · 칩 줄 오른쪽 칸 · 「게시판 ›」 시트)를 같은 잣대로 훑어 새로 걸린 것은 없었다 — 그림만 있는 단추에 `aria-label` · 꾸밈 그림 `aria-hidden` · 숫자 배지는 `aria-hidden`(단추 이름이 진짜 수를 말한다) · 누르는 줄은 `<button>` · 숫자 `tabular-nums`(12단계에 다시 잰다).
 
+R3(2026-12-22 · 공용 부품)가 부품을 갈아 끼우며 같이 고친 것 서른넷(아래 「✔ R3」) — 칩 묶음 이름 14(scChips·scMultiChips·scPriceChips 의 이름 인자) · 칸 autocomplete·spellcheck 9(쓰기 화면 scWriteField 와 시트 칸) · 빠진 칸으로 초점 5(scErrShow 셋째 인자 · 쓰기 화면 「올리기」) · 받기·거절 두 번 누르기 3(+ 받아서 성사면 확인 시트) · 「한 번 더 누르면」을 낭독기에 알림 1(#sc-live) — 그리고 값을 모르는 후기 단추 · 목록 제목 2줄. 숫자는 12단계에 다시 잰다(R1·R2 몫과 함께).
+
 ---
 
 ## 2. 규칙별 건수
@@ -120,25 +122,25 @@ R2(2026-12-22 · 머리줄·탭)가 그 자리를 다시 지으며 같이 고친
 ### social.js
 
 ```text
-social.js:578 (scVerifyOpen) — A2 — 「학교 메일 · 학생증·재학증명서」 칩 묶음에 이름이 없다 → role="group" + 이름(칩 묶음 22곳 중 19곳이 scChips·scPriceChips 를 지난다 — 이름 인자 하나로 같이 풀린다 · 손으로 만든 셋은 따로)
-social.js:605 (scVerifyOpen) — A2 — 「서류」 이름표(span)가 칩 묶음과 이어져 있지 않다 → role="group" aria-labelledby
-social.js:749 (scClaimOpen) — A2 — 「무엇을 올리나요」 같음
+social.js:578 (scVerifyOpen) — A2 — 「학교 메일 · 학생증·재학증명서」 칩 묶음에 이름이 없다 → role="group" + 이름(칩 묶음 22곳 중 19곳이 scChips·scPriceChips 를 지난다 — 이름 인자 하나로 같이 풀린다 · 손으로 만든 셋은 따로) ✔ R3 에서 고침(scChips 이름 인자 — 칩 묶음은 전부 이름을 단다)
+social.js:605 (scVerifyOpen) — A2 — 「서류」 이름표(span)가 칩 묶음과 이어져 있지 않다 → role="group" aria-labelledby ✔ R3 에서 고침
+social.js:749 (scClaimOpen) — A2 — 「무엇을 올리나요」 같음 ✔ R3 에서 고침
 social.js:798 (scReportOpen) — A2 — 「까닭」 같음 ✔ R0 에서 고침
 social.js:547-548 (renderCommunity) — A3 — role="tab" 단추에 화살표·Home·End 이동이 없고 탭 다섯이 전부 Tab 차례에 든다 → 고른 탭만 tabindex=0 + 화살표(→ 2단계 탭 셋으로 바꿀 때) ✔ R2 에서 고침
 social.js:969 · 1135 (scRenderMsgs · scClick 'msg') — A3 — 말풍선 div 를 눌러 시각·신고를 펴는데 키보드로 닿지 않는다 → 단추로, 또는 펴는 일을 말 메뉴로(→ 6단계 CH-03)
 social.js:686 · 1121 (scAdultOpen · scClick 'idv-go') — A4 — 다른 쪽(결제·본인확인 창)으로 가는 길이 <button> + location.href → <a href>
 social.js:473 (scEnsureNav) — A6 — 아래 탭 「커뮤니티」 단추의 svg 에 aria-hidden 이 없다(이름은 글자가 이미 말한다) → aria-hidden="true"
-social.js:264-282 (scArm) — A7 — 글자를 「한 번 더 누르면 …」으로 바꿔도 낭독기에 알리지 않는다 → 숨은 aria-live 칸(S14 · GT-20 → 3단계)
+social.js:264-282 (scArm) — A7 — 글자를 「한 번 더 누르면 …」으로 바꿔도 낭독기에 알리지 않는다 → 숨은 aria-live 칸(S14 · GT-20 → 3단계) ✔ R3 에서 고침(숨은 aria-live 칸 #sc-live · scSay)
 social.js:607 · 610 (scVerifyOpen) — Fo1 — 학교·학과 칸에 autocomplete 없음 → autocomplete="off"(학교는 organization 도 됨)
-social.js:664 (scProfileOpen) — Fo1 — 학과 칸 같음
+social.js:664 (scProfileOpen) — Fo1 — 학과 칸 같음 ✔ R3 에서 고침
 social.js:751 · 753 (scClaimOpen) — Fo1 — 이름·한마디 칸 같음
-social.js:799 (scReportOpen) — Fo1 — 덧붙일 말 칸 같음
+social.js:799 (scReportOpen) — Fo1 — 덧붙일 말 칸 같음 ✔ R3 에서 고침
 social.js:590 (scVerifyOpen) — Fo5 — 인증 번호 칸에 spellcheck="false" 없음
-social.js:661 (scProfileOpen) — Fo5 — 닉네임 칸 같음
+social.js:661 (scProfileOpen) — Fo5 — 닉네임 칸 같음 ✔ R3 에서 고침
 social.js:781 (scInviteOpen) — Fo5 — 친구 닉네임 칸 같음(→ 8단계 D13 초대 코드로 바뀜)
 social.js:620 · 628 (scMailSend · scMailCheck) — Fo8 — 오류가 단추 위 한 줄(.auth-err)뿐 · 그 칸으로 초점이 가지 않는다 → 칸 옆에 · 초점을 틀린 칸으로
 social.js:643-644 (scDocSend) — Fo8 — 같음
-social.js:670 (scProfileSave) — Fo8 — 같음
+social.js:670 (scProfileSave) — Fo8 — 같음 ✔ R3 에서 고침(scErrShow 셋째 인자 — 그 칸으로 초점)
 social.js:765 · 771 (scClaimSend) — Fo8 — 같음
 social.js:232 (scSkel) — T4 — '불러오는 중' → '불러오는 중…'(뼈대가 없을 때만 쓰는 글자)
 social.js:233 (scSkel) — T4 — 낭독기 글 '불러오는 중이에요' → '…' 로 끝
@@ -155,50 +157,50 @@ social.js:161 (SC_ERR 23514) — Co5 — 「입력한 값이 규칙에 맞지 �
 ### social-community.js
 
 ```text
-social-community.js:299 (cmCompose) — A2 — 「어느 게시판에」 묶음(손으로 만든 칩)이 이름과 이어져 있지 않다
-social-community.js:301 (cmCompose) — A2 — 「어느 공고의 후기인가요」 같음
-social-community.js:309 (cmCompose) — A2 — 「현상금」 같음
-social-community.js:357 (cmBoardNew) — A2 — 「누가 보나요」 같음
-social-community.js:303 · 305 (cmCompose) — Fo1 — 제목·내용 칸에 autocomplete 없음
+social-community.js:299 (cmCompose) — A2 — 「어느 게시판에」 묶음(손으로 만든 칩)이 이름과 이어져 있지 않다 ✔ R3 에서 고침
+social-community.js:301 (cmCompose) — A2 — 「어느 공고의 후기인가요」 같음 ✔ R3 에서 고침
+social-community.js:309 (cmCompose) — A2 — 「현상금」 같음 ✔ R3 에서 고침
+social-community.js:357 (cmBoardNew) — A2 — 「누가 보나요」 같음 ✔ R3 에서 고침
+social-community.js:303 · 305 (cmCompose) — Fo1 — 제목·내용 칸에 autocomplete 없음 ✔ R3 에서 고침(쓰기 화면 칸 scWriteField)
 social-community.js:354 · 355 (cmBoardNew) — Fo1 — 게시판 이름·설명 칸 같음
-social-community.js:316 (cmPostSend) — Fo8 — 오류가 단추 위 한 줄뿐 · 빈 칸으로 초점이 가지 않는다(S7 「빠진 칸으로 초점」 → 3단계 쓰기 화면)
-social-community.js:341 (cmEditSend) — Fo8 — 같음
+social-community.js:316 (cmPostSend) — Fo8 — 오류가 단추 위 한 줄뿐 · 빈 칸으로 초점이 가지 않는다(S7 「빠진 칸으로 초점」 → 3단계 쓰기 화면) ✔ R3 에서 고침(쓰기 화면 — 「올리기」는 빠진 칸으로 초점)
+social-community.js:341 (cmEditSend) — Fo8 — 같음 ✔ R3 에서 고침(같은 쓰기 화면)
 social-community.js:363 (cmBoardSend) — Fo8 — 같음
-social-community.js:164 (cmDrawPost) — C3 — 값을 못 읽으면 「토큰 개로 전체 보기」(숫자 빈칸) → 값이 없으면 단추 글자도 값 없이(W08 → 4단계)
+social-community.js:164 (cmDrawPost) — C3 — 값을 못 읽으면 「토큰 개로 전체 보기」(숫자 빈칸) → 값이 없으면 단추 글자도 값 없이(W08 → 4단계) ✔ R3 에서 고침(값을 모르면 단추는 「전체 보기」 · 값 줄 없음 — scCommitLabel)
 social-community.js:173-175 (cmDrawPost) — C3 — 댓글이 없으면 「댓글 0」 아래 빈 칸 → 「아직 댓글이 없어요」(S9)
 ```
 
 ### social-team.js
 
 ```text
-social-team.js:173 (tmCompose) — A2 — 「찾는 역할」 여럿 고르기 묶음이 이름과 이어져 있지 않다
-social-team.js:174 · 175 (tmCompose) — A2 — 「몇 명」·「지원 값」 같음
-social-team.js:230 (tmScoutOpen) — A2 — 「어느 팀으로」 같음
-social-team.js:261 · 265 (tmCardEdit) — A2 — 「할 수 있는 역할」·「영입 제안 값」 같음
-social-team.js:168 · 170 (tmCompose) — Fo1 — 제목·소개 칸에 autocomplete 없음
-social-team.js:208 (tmApplyOpen) — Fo1 — 한마디 칸 같음
-social-team.js:231 (tmScoutOpen) — Fo1 — 한마디 칸 같음
-social-team.js:262 · 263 (tmCardEdit) — Fo1 — 쓸 줄 아는 것·소개 칸 같음
-social-team.js:186 (tmPostSend) — Fo8 — 오류가 단추 위 한 줄뿐 · 빈 칸으로 초점이 가지 않는다
-social-team.js:154-155 · 337 (tmDrawOffers · 'answer') — N4 — 「받기」(토큰이 쓰이고 방이 열린다)·「거절」이 한 번 누름 → 받기는 두 번(S10) · 거절은 까닭 시트(RC-12 → 5단계)
+social-team.js:173 (tmCompose) — A2 — 「찾는 역할」 여럿 고르기 묶음이 이름과 이어져 있지 않다 ✔ R3 에서 고침
+social-team.js:174 · 175 (tmCompose) — A2 — 「몇 명」·「지원 값」 같음 ✔ R3 에서 고침
+social-team.js:230 (tmScoutOpen) — A2 — 「어느 팀으로」 같음 ✔ R3 에서 고침
+social-team.js:261 · 265 (tmCardEdit) — A2 — 「할 수 있는 역할」·「영입 제안 값」 같음 ✔ R3 에서 고침
+social-team.js:168 · 170 (tmCompose) — Fo1 — 제목·소개 칸에 autocomplete 없음 ✔ R3 에서 고침(쓰기 화면 칸)
+social-team.js:208 (tmApplyOpen) — Fo1 — 한마디 칸 같음 ✔ R3 에서 고침
+social-team.js:231 (tmScoutOpen) — Fo1 — 한마디 칸 같음 ✔ R3 에서 고침
+social-team.js:262 · 263 (tmCardEdit) — Fo1 — 쓸 줄 아는 것·소개 칸 같음 ✔ R3 에서 고침(쓰기 화면 칸)
+social-team.js:186 (tmPostSend) — Fo8 — 오류가 단추 위 한 줄뿐 · 빈 칸으로 초점이 가지 않는다 ✔ R3 에서 고침(쓰기 화면 — 빠진 칸으로 초점)
+social-team.js:154-155 · 337 (tmDrawOffers · 'answer') — N4 — 「받기」(토큰이 쓰이고 방이 열린다)·「거절」이 한 번 누름 → 받기는 두 번(S10) · 거절은 까닭 시트(RC-12 → 5단계) ✔ R3 에서 받기·거절 두 번 누르기(거절 까닭 시트 RC-12 는 5단계)
 ```
 
 ### social-gating.js
 
 ```text
-social-gating.js:118 (gtProfileHtml) — A2 — 「성별」 묶음이 이름과 이어져 있지 않다
+social-gating.js:118 (gtProfileHtml) — A2 — 「성별」 묶음이 이름과 이어져 있지 않다 ✔ R3 에서 고침
 social-gating.js:128 (gtProfileHtml) — A2 — 사진 칸(type="file")의 이름표가 <span>(div.field) 이라 칸과 이어지지 않는다 → <label> 또는 aria-labelledby(R0 검토에서 더함)
 social-gating.js:251 (gtPostSheetHtml) — A2 — 친구 초대 칸의 이름표가 <span>(div.field) 이라 칸과 이어지지 않는다 → <label> 또는 aria-labelledby
-social-gating.js:316 · 317 · 318 · 322 (gtCompose) — A2 — 「어떤 만남」·「몇 대 몇」·「언제가 좋나요」·「참가 값」 같음
-social-gating.js:374 · 375 · 376 (gtDrawMatch) — A2 — 「우리 팀 인원」·「상대 학교」·「언제가 좋나요」 같음
+social-gating.js:316 · 317 · 318 · 322 (gtCompose) — A2 — 「어떤 만남」·「몇 대 몇」·「언제가 좋나요」·「참가 값」 같음 ✔ R3 에서 고침
+social-gating.js:374 · 375 · 376 (gtDrawMatch) — A2 — 「우리 팀 인원」·「상대 학교」·「언제가 좋나요」 같음 ✔ R3 에서 고침
 social-gating.js:115 (gtProfileHtml) — A9 — 「과팅 프로필」 묶음 제목이 <p> → 제목 태그(<h3>)
 social-gating.js:120 · 122 · 125 (gtProfileHtml) — Fo1 — 학번·소개·관심사 칸에 autocomplete 없음
-social-gating.js:319 · 320 (gtCompose) — Fo1 — 어디서·한마디 칸 같음
+social-gating.js:319 · 320 (gtCompose) — Fo1 — 어디서·한마디 칸 같음 ✔ R3 에서 고침(쓰기 화면 칸)
 social-gating.js:251 (gtPostSheetHtml) — Fo5 — 친구 닉네임 칸에 spellcheck="false" 없음(→ 10단계 GT-11 초대 코드로 바뀜)
 social-gating.js:138 · 141 (gtProfileSave) — Fo8 — 오류가 단추 위 한 줄뿐 · 그 칸으로 초점이 가지 않는다
-social-gating.js:330 (gtPostSend) — Fo8 — 같음
-social-gating.js:209-210 · 395 (gtPostSheetHtml · 'seat-answer') — N4 — 자리 「받기」·「거절」이 한 번 누름 → 두 번 · 성사면 확인 시트(GT-09 → 7단계)
-social-gating.js:211-212 · 396 (gtPostSheetHtml · 'invite-answer') — N4 — 초대 「받기」·「거절」 같음
+social-gating.js:330 (gtPostSend) — Fo8 — 같음 ✔ R3 에서 고침(쓰기 화면 — 빠진 칸으로 초점)
+social-gating.js:209-210 · 395 (gtPostSheetHtml · 'seat-answer') — N4 — 자리 「받기」·「거절」이 한 번 누름 → 두 번 · 성사면 확인 시트(GT-09 → 7단계) ✔ R3 에서 고침(두 번 누르기 · 받아서 성사면 확인 시트 scConfirm)
+social-gating.js:211-212 · 396 (gtPostSheetHtml · 'invite-answer') — N4 — 초대 「받기」·「거절」 같음 ✔ R3 에서 고침(같은 gtAnswerPress)
 ```
 
 ### social.css
@@ -212,7 +214,7 @@ social.css:180 (.sc-room-name) — C1 — 긴 방 이름 같음(그리드 1fr �
 social.css:227 (.sc-attach-row span) — C1 — 공고 시트 아래 줄의 긴 글 제목 같음
 social.css:16 (.sc-note) — C2 — 글자 span 에 min-width: 0 이 없어 긴 게시판 이름이 단추를 민다 ✔ R2 에서 고침
 social.css:188 (.sc-room-head) — C2 — 방 제목(h3)에 min-width: 0 이 없어 긴 이름이 「나가기」를 민다
-social.css:131 (.sc-post-title) — C4 — 목록 제목의 줄 수에 끝이 없다(60자 → 3~4줄) → 2줄까지(S3 · BD-03 → 4단계)
+social.css:131 (.sc-post-title) — C4 — 목록 제목의 줄 수에 끝이 없다(60자 → 3~4줄) → 2줄까지(S3 · BD-03 → 4단계) ✔ R3 에서 고침(목록 제목 2줄까지 — 목록 줄 해부 S3)
 social.css:81 (.sc-scroll) — To3 — 가로 칩 줄 끝에서 브라우저 '뒤로' 손짓으로 번질 수 있다 → overscroll-behavior-x: contain ✔ R2 에서 고침
 social.css:194 (.sc-msgs) — To3 — 시트 안 둘째 스크롤 상자 · 끝에서 시트로 번진다 → contain(대화방이 제 화면이 되면 상자째 사라진다 — CH-01 → 6단계)
 ```

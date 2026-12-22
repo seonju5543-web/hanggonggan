@@ -96,8 +96,21 @@
 .sc-scroll::-webkit-scrollbar { display: none; }
 .sc-scroll .chip { white-space: nowrap; flex: none; }
 .sc-chip-add { color: var(--accent); }
-/* 신청할 때 무엇이 나가는지 한 줄(올린 사람이 정한 값 · 이번 주 무료) — 안내 글보다 한 단계 도드라지게 */
-.sc-cost { margin: 0 0 var(--space-8); padding: var(--space-12); border-radius: var(--radius-xs); background: var(--accent-soft); color: var(--text); font-size: var(--t-sm); font-weight: 600; line-height: 1.5; }
+/* 값 줄(W17 · S11 · 2026-12 재설계 R3) — 주 단추 **바로 위** 한 줄: 무엇이 나가고(토큰 n개 · 무료 1번) 언제 돌아오는지. 회색 상자가 아니라 글자 한 줄(GT-08 — 상자와 설명 석 줄을 지웠다) */
+.sc-cost { margin: var(--sp-2) 0 var(--space-8); color: var(--text); font-size: var(--t-sm); font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+/* 시트 머리 — 제목 + 오른쪽 구석 작게 잔액(「지금 37」 · 「이번 주 무료 1번」 — W17) */
+.sc-sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.sc-sheet-head .sheet-title { min-width: 0; }
+.sc-now { flex: none; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 모자랄 때 그 자리(W07) — 단추 바로 밑 한 줄: 「n개 모자라요」 + 길(토큰 받는 법 › · 충전) */
+.sc-short { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-16); margin-top: var(--space-8); font-size: var(--t-sm); color: var(--text); }
+.sc-short > span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sc-short .btn-link { font-size: var(--t-sm); }
+.sc-unlock .sc-short { justify-content: center; }
+/* 신고 시트 — 고른 까닭 밑 뜻 한 줄(S8 · SC_REPORT_HINT) · 두 단추 사이(전에는 붙어 있었다 · R0 사진 21) */
+.sc-hint { margin-top: var(--space-8); font-size: var(--t-sm); color: var(--text-sub); line-height: 1.5; }
+.sc-sheet-acts { display: grid; gap: var(--space-8); }
+.sc-sheet-acts .sc-wide { margin-bottom: 0; }
 .sc-check { display: flex; align-items: center; gap: var(--space-8); min-height: var(--space-40); font-size: var(--t-sm); color: var(--text-sub); margin: var(--space-8) 0 var(--sp-2); cursor: pointer; }
 .sc-check small { font-size: var(--t-xs); color: var(--text-sub); }
 /* 체크 상자 — 앱의 입력칸 공통 규칙(너비 100%·모양 없음)을 그대로 받으면 **빈 글상자**로 보인다(2026-11-30 시안 사진으로 확인).
@@ -183,10 +196,18 @@
 .sc-post-ref, .sc-post-board { font-size: var(--t-xs); font-weight: 600; color: var(--accent); margin-bottom: var(--space-4); }
 /* 목록에서는 한 줄로 — 긴 공고 이름이 제목보다 먼저 두세 줄을 차지했다 */
 .sc-post .sc-post-ref, .sc-ticket-main > .sc-post-ref { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 0; }
-.sc-post-meta { font-size: var(--t-xs); color: var(--text-weak); display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); align-items: center; }
+/* ⓔ 메타 — 누가 · 언제 · 0 아닌 숫자만 · 왼쪽 정렬 · 읽는 글자라 --text-sub(7.6:1 · --text-weak 3.6:1 은 장식에만 — S3 · S14) */
+.sc-post-meta { font-size: var(--t-xs); color: var(--text-sub); display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); align-items: center; font-variant-numeric: tabular-nums; }
 .sc-post.sc-ticket { gap: 0 var(--space-12); }
-.sc-post-nums { margin-left: auto; font-variant-numeric: tabular-nums; }
+.sc-post-nums { font-variant-numeric: tabular-nums; }
 .sc-post:active .sc-post-title { color: var(--accent); }
+/* 목록 한 줄 해부(S3 피드 줄 · 2026-12 재설계 R3) — ⓐ 맥락(섞인 목록에서만 · 1줄 말줄임) → ⓑ 꼬리표 + 제목(2줄까지) → ⓒ 미리보기 1줄 → ⓓ 분야 줄 → ⓔ 메타.
+   줄 전체가 단추 하나 · 위아래 --space-16 · 구분선은 목록 안에서만(1px --line) · 누르면 제목 글자색만(회색 판 없음) */
+.sc-row-ctx { font-size: var(--t-xs); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-post .sc-post-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-post .sc-post-body { -webkit-line-clamp: 1; }
+/* 방금 올린 줄 — 제목을 2초 강조색으로(내가 한 일의 답 · 글자색만 — 움직임 없음 · S7 · BD-10) */
+.sc-new .sc-post-title, .sc-new .sc-item-title, .sc-attach-row.sc-new span { color: var(--accent); }
 .sc-item { padding: var(--space-16) 0; border-bottom: 1px solid var(--line); }
 .sc-item-acts, .sc-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-8) var(--space-12); margin-top: var(--space-8); }
 .sc-acts { justify-content: flex-start; margin: var(--sp-2) 0; }
@@ -213,7 +234,9 @@
 .sc-cmt.reply { padding-left: var(--space-20); }
 .sc-cmt.accepted { background: var(--green-weak); border-radius: var(--radius-sm); padding-left: var(--space-12); padding-right: var(--space-12); }
 .sc-cmt-head { display: flex; align-items: center; gap: var(--space-8); font-size: var(--t-sm); color: var(--text); }
-.sc-cmt-head small { font-size: var(--t-2xs); color: var(--text-weak); }
+.sc-cmt-head small { font-size: var(--t-2xs); color: var(--text-sub); }
+/* 댓글·자리 머리의 ⋮ — 줄 오른쪽 끝 */
+.sc-cmt-head .sc-more, .sc-seat-head .sc-more { margin-left: auto; }
 .sc-cmt-body { font-size: var(--t-md); line-height: 1.65; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; margin: var(--space-4) 0; }
 .sc-cmt-acts { display: flex; gap: var(--space-16); }
 /* 아래에 붙는 입력줄 — 아이폰의 홈 막대에 가리지 않게 그만큼 띄운다 */
@@ -229,11 +252,11 @@
 .sc-room-row { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-12); text-align: left; padding: var(--space-16) 0; background: none; border: 0;
   border-bottom: 1px solid var(--line); cursor: pointer; color: inherit; font: inherit; }
 .sc-room-name { font-size: var(--t-md); font-weight: 700; color: var(--text); }
-.sc-room-name small { font-size: var(--t-xs); font-weight: 500; color: var(--text-weak); }
+.sc-room-name small { font-size: var(--t-xs); font-weight: 500; color: var(--text-sub); }
 .sc-room-last { grid-column: 1; font-size: var(--t-sm); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: var(--space-2); }
 .sc-room-unread { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; margin-right: 0; font-variant-numeric: tabular-nums; }
 .sc-room-row:active .sc-room-name, .sc-attach-row:active span { color: var(--accent); }
-.sc-room-when { grid-column: 2; grid-row: 1; font-size: var(--t-xs); color: var(--text-weak); }
+.sc-room-when { grid-column: 2; grid-row: 1; font-size: var(--t-xs); color: var(--text-sub); }
 .sc-room-row.unread .sc-room-last { color: var(--text); font-weight: 600; }
 .sc-room { display: flex; flex-direction: column; min-height: 60vh; min-height: 60dvh; }
 .sc-room-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); }
@@ -276,7 +299,7 @@
 .sc-attach-row { display: grid; gap: var(--space-2); width: 100%; text-align: left; padding: var(--space-12) 0; background: none; border: 0;
   border-bottom: 1px solid var(--line); cursor: pointer; color: inherit; font: inherit; }
 .sc-attach-row span { font-size: var(--t-md); font-weight: 600; color: var(--text); }
-.sc-attach-row small { font-size: var(--t-xs); color: var(--text-weak); }
+.sc-attach-row small { font-size: var(--t-xs); color: var(--text-sub); }
 .sc-attach-acts { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); margin: var(--space-12) 0; }
 .sc-attach-acts .btn { padding: var(--space-8) var(--space-16); font-size: var(--t-sm); }
 
@@ -324,9 +347,64 @@
 .sc-tags { margin-top: var(--space-4); }
 .sc-page-title { font-size: var(--t-xl); font-weight: 800; line-height: 1.4; color: var(--text); letter-spacing: var(--track-text); word-break: keep-all; overflow-wrap: break-word; margin: var(--space-4) 0 var(--space-6); }
 /* 메타는 읽는 글자다 — 옅은 회색(--text-weak 3.7:1) 대신 --text-sub(7.4:1 · S14 · 목록 줄은 공용 부품 단계에서 같이) */
-[data-sc-page] .sc-post-meta { color: var(--text-sub); }
+[data-sc-page] .sc-post-meta { color: var(--text-sub); }   /* 위 .sc-post-meta 와 같은 값 — 글 화면 몫(R1)을 남겨 둔다 */
 [data-sc-page] .sc-post-meta + .sc-post-ref { margin: var(--space-6) 0 0; }
 /* 「내 과팅」 화면 — 내 글·신청 목록 아래의 과팅 프로필 묶음(목록과 한 덩어리로 붙지 않게 절 사이만큼 · R2) */
 #cmine-body > .sc-form { margin-top: var(--sp-3); }
 /* 비었을 때 한 줄(S9) — 「아직 댓글이 없어요」 */
 .sc-none { font-size: var(--t-sm); color: var(--text-sub); padding: var(--space-12) 0; }
+
+/* ══ 공용 부품 (2026-12 · 커뮤니티 재설계 R3 · docs/designs/community-research/synthesis.md S6~S14) ══════════════════════════ */
+/* ⋮ 단추 — 그림만(이름은 aria-label) · 보이는 그림 20px · 누르는 자리 44px · 누르면 그림 색만(회색 판 · 축소 없음 · S14) */
+.sc-more { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(var(--space-40) + var(--space-4)); height: calc(var(--space-40) + var(--space-4));
+  margin: calc(var(--space-12) * -1) calc(var(--space-12) * -1) calc(var(--space-12) * -1) 0; padding: 0; border: 0; background: none; color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-more svg { width: var(--space-20); height: var(--space-20); fill: currentColor; display: block; }
+.sc-more:active { color: var(--accent); transition-duration: 0s; }
+.sc-page-acts .sc-more { margin: 0; }
+.sc-item-acts .sc-more { margin: calc(var(--space-12) * -1) 0; }
+/* ⋮ 메뉴 시트(S8 · SEED Menu Sheet) — 줄은 낱말 하나 · 줄 전체가 단추 · 위험한 줄만 빨강 · 맨 밑 「닫기」 · 스크롤 없게(줄이 적다) */
+.sc-menu { display: grid; margin-top: var(--space-4); }
+.sc-menu-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); width: 100%; min-height: calc(var(--space-40) + var(--space-8));
+  padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-size: var(--t-md); font-weight: 600; color: var(--text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-menu-item small { font-size: var(--t-xs); font-weight: 500; color: var(--text-sub); }
+.sc-menu-item.danger { color: var(--red); }
+.sc-menu-item:active { color: var(--accent); transition-duration: 0s; }
+.sc-menu-item.danger:active { color: var(--red); }
+.sc-menu-item[aria-disabled="true"] { color: var(--text-weak); cursor: not-allowed; }
+.sc-menu-close { justify-content: center; border-bottom: 0; color: var(--text-sub); font-weight: 600; margin-top: var(--space-4); }
+.sc-menu-item.sc-armed { color: var(--red); }
+
+/* 가운데 쓰기 알약(S7 · D3) — 아래 탭 위 가운데. 높이 48px · 마스코트·토스트와 같은 높이(74px + 홈 막대 — style.css .toast · .chat-fab 와 같은 셈: 40 + 32 + 2) ·
+   🔴 마스코트는 그대로 가장자리 · 커뮤니티 화면이 아니면 숨는다 · **토스트가 떠 있는 동안 숨는다**(승인 토스트 자리는 그대로 — 둘이 겹치지 않게).
+   누르면 글자색만(축소 없음 — .btn:active 의 축소를 끈다) */
+.sc-fab { position: fixed; left: 50%; bottom: calc(var(--space-40) + var(--space-32) + var(--space-2) + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 54;
+  width: auto; min-height: calc(var(--space-40) + var(--space-8)); padding: 0 var(--space-24); border-radius: var(--radius-pill); font-size: var(--t-md);
+  white-space: nowrap; box-shadow: var(--shadow-btn); -webkit-tap-highlight-color: transparent; }
+.sc-fab:active { transform: translateX(-50%); color: var(--text-weak); transition-duration: 0s; }
+.app:has(> #screen-community[hidden]) > .sc-fab { display: none !important; }
+.app:has(> #toast.show) > .sc-fab { visibility: hidden; }
+
+/* 쓰기 화면(#screen-cwrite · S7) — 머리: X · 가운데 제목 · 오른쪽 「올리기」(다 채워야 켜짐 · 꺼지면 흐린 글자 — 초점은 받는다) */
+#screen-cwrite .sc-page-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+#screen-cwrite .sc-page-head .sub-back { justify-self: start; }
+#screen-cwrite .sc-page-name { text-align: center; }
+#screen-cwrite .sc-page-acts { justify-self: end; margin-right: 0; }
+.sc-write-go { min-height: calc(var(--space-40) + var(--space-4)); padding: 0 var(--space-4); border: 0; background: none; font: inherit; font-size: var(--t-md); font-weight: 800; color: var(--accent); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.sc-write-go[aria-disabled="true"] { color: var(--text-weak); cursor: not-allowed; }
+.sc-write-go:active { color: var(--text); transition-duration: 0s; }
+.sc-write-go[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+/* 칸 — 제목·본문은 이름표 없이 자리표시만(이름은 낭독기에만) · 칸 밑에 연락처 한 줄 · 80% 넘으면 글자 수 */
+.sc-wfield.bare .sc-wfield-foot { margin-top: var(--space-4); }
+.sc-wfield-foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); min-height: 0; }
+.sc-field-err { font-size: var(--t-xs); font-weight: 600; color: var(--red); }
+.sc-count { margin-left: auto; font-size: var(--t-xs); color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.sc-count.full { color: var(--red); }
+#cwrite-body textarea { width: 100%; resize: vertical; }
+
+/* 아래 고정 행동 막대(S6 — 모집 글·과팅 글 화면의 #X-foot 에 분야 단계가 넣는다 · <div class="sc-actbar"><div class="sc-actbar-info"><b>값</b><small>상태</small></div><button class="btn btn-primary">) :
+   왼쪽 두 줄(값·상태) · 오른쪽 넓은 주 단추 하나 · 높이 48px(--space-40 + --space-8) */
+.sc-actbar { display: flex; align-items: center; gap: var(--space-12); min-height: calc(var(--space-40) + var(--space-8)); }
+.sc-actbar-info { flex: 1; min-width: 0; display: grid; gap: var(--space-2); }
+.sc-actbar-info b { font-size: var(--t-md); font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.sc-actbar-info small { font-size: var(--t-xs); color: var(--text-sub); }
+.sc-actbar .btn { flex: none; width: auto; min-width: 45%; min-height: calc(var(--space-40) + var(--space-8)); padding: 0 var(--space-20); }

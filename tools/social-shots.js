@@ -33,7 +33,7 @@ const SEED = {
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const later = (h) => new Date(Date.now() + h * 3600000).toISOString();
 const MEMBER = { nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', via: 'mail', verified_at: ago(9000), verify_until: '2027-03-31', expired: false, adult: true, suspended: false };
-const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null };
+const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37 };
 
 /* 🔴 진짜 창(cm_posts_v · 0011)처럼 익명 글은 학교를 비우고 이름은 「익명」이다 — `case when p.anon then null else p.school end`.
    전에는 익명 글에도 학교를 넣어 사진 04~06 이 「익명 · 한국외국어대학교」로 찍혔다(진짜 화면과 다르다 ·
@@ -134,7 +134,7 @@ const VIEWS = {
 };
 const RPC = {
   member_me: () => ({ member: st.member, doc: null }),
-  wallet_me: () => ({ paid: 0, free: 37, held: 1, held_tokens: 3, badges: 1, packs: [],
+  wallet_me: () => ({ paid: 0, free: st.free, held: 1, held_tokens: 3, badges: 1, packs: [],
     /* 값은 글마다 올린 사람이 정한다(2026-12-04) — 종류마다 이번 주 무료 횟수 · 처음 골라 둘 값만 서버가 준다 */
     kinds: [['gating_join', '과팅 참가 신청', 1, 5, 1], ['gating_open', '과팅 글 열기', 1, 5, 1], ['team_apply', '팀 지원', 2, 2, 0], ['team_scout', '팀 영입 제안', 1, 3, 1]]
       .map(([kind, label, weekly_free, default_price, free_left]) => ({ kind, label, weekly_free, default_price, free_left })),
@@ -279,10 +279,15 @@ function serve(dir) {
     await step(page, '05-board-free', () => page.click('#cm-boards .chip:has-text("자유게시판")'));
     /* 글은 시트가 아니라 새 화면이다(2026-12-22 재설계 R1 · #screen-cpost) — 06-post-sheet.jpg 는 그 전(시트) 모습으로 남긴다(조사 문서들이 가리킨다) */
     await step(page, '06-post', () => page.click('.sc-post[data-cm="open"]'));
+    /* 글 머리줄 ⋮ → 메뉴 시트(재설계 R3 · S8 — 신고·차단은 본문 밖 이 시트에) */
+    await step(page, '24-post-menu', () => page.click('#cpost-acts [data-cm="post-menu"]'));
+    await closeSheets(page);
     await page.click('#screen-cpost .sub-back').catch(() => {});
     await page.waitForTimeout(500);
-    await step(page, '07-compose', () => page.click('[data-cm="compose"]'));
-    await closeSheets(page);
+    /* 쓰기는 가운데 알약 → 쓰기 화면(재설계 R3 · D3 · #screen-cwrite — 전에는 목록 위 「글쓰기」 → 시트) */
+    await step(page, '07-compose', () => page.click('#sc-fab'));
+    await page.click('#screen-cwrite .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
 
     await step(page, '08-team-list', () => tab(page, '팀 모집'));
     /* 「내 모집 ›」 → 「내 모집」 화면(#screen-cmine · 재설계 R2 — 옛 「받은·보낸 신청」 칩) */
@@ -291,14 +296,25 @@ function serve(dir) {
     await page.waitForTimeout(500);
     await step(page, '09-team-apply', () => page.click('[data-tm="apply"]'));
     await closeSheets(page);
-    await step(page, '10-team-compose', () => page.click('[data-tm="compose"]'));
+    /* 모자랄 때 그 자리(재설계 R3 · W07) — 지원 시트를 닫지 않고 「n개 모자라요 · 토큰 받는 법 ›」 */
+    st.free = 1;
+    await step(page, '26-team-apply-short', async () => { await page.evaluate(() => scLoadWallet()); await page.click('[data-tm="apply"]'); });
     await closeSheets(page);
+    st.free = 37;
+    await page.evaluate(() => scLoadWallet());
+    await step(page, '10-team-compose', () => page.click('#sc-fab'));
+    await page.click('#screen-cwrite .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
 
     await step(page, '11-gating-list', () => tab(page, '과팅'));
     await step(page, '12-gating-sheet', () => page.click('.sc-post[data-gt="open"]'));
     await closeSheets(page);
-    await step(page, '13-gating-compose', () => page.click('[data-gt="compose"]'));
+    await step(page, '13-gating-compose', () => page.click('#sc-fab'));
+    /* 값이 나가는 쓰기는 「열기」가 값 확인 시트를 연다(재설계 R3 · S11 — 값 줄은 단추 바로 위) */
+    await step(page, '27-gating-confirm', async () => { await page.fill('#gt-body-in', '토요일 저녁 회기에서 가볍게 만나요'); await page.click('#sc-write-go'); });
     await closeSheets(page);
+    await page.click('#screen-cwrite .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
 
     /* 대화·지갑은 탭이 아니다(재설계 R2 · D1·D4) — 머리줄 대화 단추 → 대화 목록 화면 · 토큰 알약 → 지갑 시트 → 「지갑 전체」 화면.
        14-rooms.jpg · 16-wallet.jpg · 17-wallet-earn.jpg 는 그 전(탭) 모습으로 남긴다(조사 문서들이 가리킨다) */
@@ -327,7 +343,7 @@ function serve(dir) {
       await page.waitForTimeout(900);
     });
     await closeSheets(page);
-    /* 신고 시트 — 까닭이 하나도 골라지지 않은 채 열리고 「신고 보내기」는 꺼진 꼴(재설계 S8 · 2026-12-19 R0) */
+    /* 신고 시트 — 까닭이 하나도 골라지지 않은 채 열리고 「신고 보내기」는 꺼진 꼴(재설계 S8 · 2026-12-19 R0) · 글 화면 ⋮ 메뉴에서 연다(R3) */
     await step(page, '21-report-sheet', async () => {
       await nav(page, 'community');
       await page.waitForTimeout(500);
@@ -335,7 +351,9 @@ function serve(dir) {
       await page.waitForTimeout(700);
       await page.click('.sc-post[data-cm="open"]');
       await page.waitForTimeout(900);
-      await page.click('#screen-cpost [data-sc="report"][data-type="post"]');   // 글 화면 위로 뜨는 신고 시트(재설계 R1)
+      await page.click('#cpost-acts [data-cm="post-menu"]');   // 글 화면 머리줄 ⋮ → 메뉴 시트 → 신고(재설계 R3)
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet [data-sc="report"][data-type="post"]');
     });
     await ctx.close();
   } finally {

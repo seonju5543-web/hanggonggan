@@ -930,12 +930,44 @@ function enableScreenSwipeBack(root) {
       (2026-12-22 커뮤니티 재설계 R1 검토 — 공고 시트의 「이야기」 → 글 화면 → 곧바로 ‹ · 다른 '닫자마자 다시 열기' 길도 같다) */
 let sheetHideSeq = 0;
 
+/* 시트를 연 단추 — 닫으면 초점이 그리로 돌아간다(2026-12 커뮤니티 재설계 R3 · synthesis S14 「시트를 닫으면 연 단추로」).
+   🔴 보이는 모양·글자는 그대로다(승인 화면인 장학 시트도 같은 그릇이라 **초점만** 옮긴다 — 마우스·손가락으로 누른 뒤의 초점 테두리는 :focus-visible 이 그리지 않는다).
+   여는 쪽이 누른 단추를 알면 sheetOpenerFrom(el) 로 넘긴다 — 아이폰은 누른 단추에 초점을 주지 않아 document.activeElement 로는 모른다(커뮤니티가 넘긴다).
+   이미 떠 있는 시트의 속을 갈아 끼울 때(시트 안의 다음 걸음)는 처음 연 단추를 그대로 쥔다 */
+let sheetOpener = null;
+let sheetOpenerNext = null;
+function sheetOpenerFrom(el) { sheetOpenerNext = el || null; }
+/* 시트의 이름(낭독기 — role="dialog" 의 이름은 첫 제목) · 내용은 여는 쪽이 openSheetShell 뒤에 채우므로 한 박자 뒤에 단다(속을 갈아 끼우면 다시) */
+function sheetNameSync() {
+  const sheet = $('#detail-sheet');
+  if (!sheet) return;
+  const t = sheet.querySelector('.sheet-title, h2, h3');
+  if (!t) { sheet.removeAttribute('aria-labelledby'); return; }
+  if (!t.id) t.id = 'detail-sheet-title';
+  sheet.setAttribute('aria-labelledby', t.id);
+}
+/* 닫은 뒤 초점 — 그새 초점이 다른 데(다음 화면의 제목 …)로 갔으면 건드리지 않는다 · 연 단추가 숨었거나 사라졌으면 그만둔다 */
+function sheetFocusBack() {
+  const o = sheetOpener;
+  sheetOpener = null;
+  if (!o || !o.isConnected || typeof o.focus !== 'function' || !o.getClientRects().length) return;
+  const sheet = $('#detail-sheet'), a = document.activeElement;
+  if (a && a !== document.body && !(sheet && sheet.contains(a))) return;
+  o.focus({ preventScroll: true });
+}
+
 /* 바텀시트를 여는 동작 한 곳 — 상세 시트와 일괄 준비 목록이 **같은 함수**를 쓴다.
    베끼면 열리는 모양이 갈라진다(내용은 부르는 쪽이 innerHTML 로 채운다). */
 function openSheetShell(keepScroll) {
   sheetHideSeq++;   // 닫을 때 걸어 둔 숨김 예약을 무른다(closeSheet)
   $('#sheet-backdrop').hidden = false;
   const sheet = $('#detail-sheet');
+  if (!sheet.classList.contains('show')) {   // 새로 연다 — 연 단추를 적어 둔다(떠 있는 시트의 속만 바꾸면 처음 연 단추 그대로)
+    const a = sheetOpenerNext || document.activeElement;
+    sheetOpener = a && a !== document.body && !sheet.contains(a) && a.getClientRects().length ? a : null;
+  }
+  sheetOpenerNext = null;
+  Promise.resolve().then(sheetNameSync);
   sheet.hidden = false;
   void sheet.offsetHeight;   /* 배치를 확정시켜 transition 이 걸리게 한다 (rAF 대신) */
   {
@@ -1229,4 +1261,5 @@ function closeSheet() {
     $('#sheet-backdrop').hidden = true;
     $('#detail-sheet').hidden = true;
   }, 250);
+  sheetFocusBack();   // 초점은 시트를 연 단추로(S14) — 닫는 그 자리에서(뒤이어 다른 화면·시트가 열리면 그쪽이 초점을 가져간다)
 }

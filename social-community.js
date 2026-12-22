@@ -27,8 +27,13 @@ const cm = {
   replyTo: null,
   postsErr: null,     // 글 목록을 못 받아 왔을 때의 답(없는 것과 못 받은 것을 가른다)
   seq: 0,             // 글 화면에 그리는 차례 번호 — 받아 오는 사이 다른 글을 열었거나 나갔으면 늦게 온 답을 그리지 않는다
+  at: 0,              // 글 목록을 받은 때 · atKey — 무엇을 받았나(칩 · 공고) — 탭을 오갈 때 30초 안이면 다시 받지 않는다(S2 · scFresh)
+  atKey: '',
+  flash: null,        // 방금 올린 글 번호 — 그 목록(또는 공고 시트 「이야기」)에서 그 줄 제목을 2초 강조(S7 · BD-10 · scFlash)
 };
-function cmReset() { cm.boards = null; cm.boardsErr = null; cm.posts = null; cm.post = null; cm.comments = []; cm.replyTo = null; cm.postsErr = null; }
+function cmReset() { cm.boards = null; cm.boardsErr = null; cm.posts = null; cm.post = null; cm.comments = []; cm.replyTo = null; cm.postsErr = null; cm.at = 0; cm.atKey = ''; }
+/* 지금 칩이 받는 목록의 열쇠 — 같은 열쇠의 사본만 다시 쓴다 */
+function cmListKey() { return cm.pick === 'ref' && cm.ref ? `ref:${cm.ref.kind}:${cm.ref.id}` : String(cm.pick); }
 function cmBoard(id) { return (cm.boards || []).find((b) => String(b.id) === String(id)) || null; }
 function cmBoardBySlug(slug) { return (cm.boards || []).find((b) => b.slug === slug) || null; }
 
@@ -47,39 +52,49 @@ async function cmLoadPosts() {
   else if (cm.pick === 'saved') q += '&saved=is.true&status=eq.open&order=id.desc';
   else if (cm.pick === 'ref' && cm.ref) q += `&status=eq.open&ref_kind=eq.${encodeURIComponent(cm.ref.kind)}&ref_id=eq.${encodeURIComponent(cm.ref.id)}&order=id.desc`;
   else q += `&board_id=eq.${Number(cm.pick)}&status=eq.open&order=bumped_at.desc`;
+  const key = cmListKey();
   const res = await scList('cm_posts_v', q);
   cm.postsErr = res.ok ? null : res;
   cm.posts = res.ok && Array.isArray(res.json) ? res.json : [];
+  cm.at = res.ok ? Date.now() : 0;
+  cm.atKey = key;
   return cm.posts;
 }
 
-function cmPostRowHtml(p) {
+/* 목록 한 줄(S3 피드 줄 · 2026-12 재설계 R3) — 줄 전체가 단추 하나. 위→아래: ⓐ 맥락(섞인 목록 — 인기 · 내 글 · 저장한 글 — 에서만 게시판 이름) → ⓑ 꼬리표 + 제목(2줄까지) →
+   ⓓ 붙은 공고 이름 → ⓔ 메타(누가 · 언제 · **0 아닌 숫자만** 「추천 14 · 댓글 3」 · --text-sub). 숫자는 메타 끝(오른쪽 끝은 마스코트에 가린다 — 사진 04).
+   이름 글의 학교는 학교가 섞이는 게시판에서만(학교별 게시판은 다 같은 학교다) · 익명 글은 창이 학교를 비운다.
+   newCmt — 「내 글」 보기에서 내 글의 새 댓글 수(S12 ③ · 꼬리표 「새 댓글 n」) */
+function cmPostRowHtml(p, newCmt) {
+  const mixed = cm.pick === 'hot' || cm.pick === 'mine' || cm.pick === 'saved';
+  const b = cmBoard(p.board_id);
+  const school = p.school && !(b && b.partition) ? p.school : '';
+  const nums = [Number(p.like_count) ? `추천 ${Number(p.like_count)}` : '', Number(p.comment_count) ? `댓글 ${Number(p.comment_count)}` : ''];
+  const tags = `${newCmt ? `<span class="sc-tag best">새 댓글 ${Number(newCmt)}</span>` : ''}${p.best ? '<span class="sc-tag best">베스트</span>' : ''}${p.bounty ? `<span class="sc-tag">현상금 ${Number(p.bounty)}</span>` : ''}${p.review ? '<span class="sc-tag ok">합격 인증</span>' : ''}${p.status === 'hidden' ? '<span class="sc-tag">내려간 글</span>' : ''}`;
   return `
-    <button type="button" class="sc-post" data-cm="open" data-id="${p.id}">
-      <span class="sc-post-title">${p.best ? '<span class="sc-tag best">베스트</span>' : ''}${p.bounty ? `<span class="sc-tag">현상금 ${p.bounty}</span>` : ''}${p.review ? '<span class="sc-tag ok">합격 인증</span>' : ''}${p.status === 'hidden' ? '<span class="sc-tag">내려간 글</span>' : ''}${esc(p.title)}</span>
+    <button type="button" class="sc-post" data-cm="open" data-id="${Number(p.id)}">
+      ${mixed && p.board_name ? `<span class="sc-row-ctx">${esc(p.board_name)}</span>` : ''}
+      <span class="sc-post-title">${tags}${esc(p.title)}</span>
       ${p.ref_title ? `<span class="sc-post-ref">${esc(p.ref_title)}</span>` : ''}
-      <span class="sc-post-meta">${esc(p.nickname)}${p.school ? ' · ' + esc(p.school) : ''} · ${esc(scWhen(p.created_at))}${cm.pick === 'hot' || cm.pick === 'mine' || cm.pick === 'saved' ? ' · ' + esc(p.board_name) : ''}
-        <span class="sc-post-nums">추천 ${p.like_count} · 댓글 ${p.comment_count}</span></span>
+      <span class="sc-post-meta">${[esc(p.nickname), school ? esc(school) : '', esc(scWhen(p.created_at)), ...nums].filter(Boolean).join(' · ')}</span>
     </button>`;
 }
 
 function cmRender(pane) {
   const box = pane || $('#sc-pane');
-  if (!box) return;
+  if (!box) return Promise.resolve();
   if (cm.boards === null) {
     box.innerHTML = scSkel(4);
-    cmLoadBoards().then(() => {
-      if (sc.tab !== 'board') return;
+    return cmLoadBoards().then(() => {
+      if (sc.tab !== 'board') return null;
       /* 🔴 못 받았으면 빈 칩 줄(인기·내 글·저장한 글만)로 그리지 않는다 — 까닭 + 다시 불러오기(없는 것과 못 받은 것은 다르다 · 13-1).
          여기서 cmRender 를 다시 부르면 또 받으러 가 끝없이 돈다 */
-      if (cm.boards === null) { const el = $('#sc-pane'); if (el) el.innerHTML = scLoadFail(cm.boardsErr); return; }
-      cmRender();
+      if (cm.boards === null) { const el = $('#sc-pane'); if (el) el.innerHTML = scLoadFail(cm.boardsErr); return null; }
+      return cmRender();
     });
-    return;
   }
   const open = cm.boards.filter((b) => b.status === 'open');
   if (cm.pick !== 'hot' && cm.pick !== 'mine' && cm.pick !== 'saved' && cm.pick !== 'ref' && !cmBoard(cm.pick)) cm.pick = 'hot';   // 사라진 게시판(기억한 칩 · BD-14)이면 인기
-  const b = cmBoard(cm.pick);
   /* 칩 = 보기만(S2 — 2026-12-22 재설계 R2): 「인기」 + 게시판. 「내 글」·「저장한 글」(내 것)과 「게시판 만들기」(하는 일)는 오른쪽 칸 「게시판 ›」 시트로 옮겼다.
      그 시트에서 「내 글」을 고르면 칩 줄 맨 앞에 「내 글 ✕」가 선다(공고 이야기 보기도 같은 꼴) — 누르면 끄고 인기로.
      ⚠️ 고정한 게시판만 칩에 두는 것(BD-02 고정 · 처음 넷 D25)은 게시판 단계에서 — 지금은 열린 게시판 전부 */
@@ -87,22 +102,39 @@ function cmRender(pane) {
   const chips = (view ? `<button type="button" class="chip active sc-chip-x" aria-pressed="true" data-cm="board-off">${esc(view)}<span aria-hidden="true"> ✕</span></button>` : '')
     + [['hot', '인기'], ...open.map((x) => [String(x.id), x.name])].map(([v, l]) =>
       `<button type="button" class="chip ${String(cm.pick) === v ? 'active' : ''}" aria-pressed="${String(cm.pick) === v}" data-cm="board" data-v="${esc(v)}">${esc(l)}</button>`).join('');
+  /* (재설계 R3) 쓰기는 목록 위 줄이 아니라 가운데 쓰기 알약(S7 · scFabAction — 어느 칩에서나 · 합격 후기 게시판이면 「후기 쓰기」) · 게시판 설명은 「게시판 ›」 시트에 있다 */
+  const key = cmListKey();
+  const fresh = Array.isArray(cm.posts) && !cm.postsErr && cm.atKey === key && scFresh(cm.at);
   box.innerHTML = `
     ${scChipRow('cm-boards', chips, scSlotBtn('data-cm="board-sheet"', '게시판', 0))}
-    ${/* 글쓰기는 어느 칩에서나 보인다(F45) — 전에는 처음 뜨는 「인기」에 쓰는 단추가 없었다. 게시판을 안 골랐으면 쓰는 시트에서 고른다 */ ''}
-    <div class="sc-bar">
-      <span class="sc-bar-free">${b ? (b.description ? esc(b.description) + (b.school_only ? ' · 우리 학교만' : '') : b.school_only ? '우리 학교만' : '') : ''}</span>
-      <button class="btn btn-primary" data-cm="compose">${b && b.review ? '후기 쓰기' : '글쓰기'}</button>
-    </div>
-    <div id="cm-list">${scSkel(4)}</div>`;
-  cmLoadPosts().then((posts) => {
+    <div id="cm-list">${fresh ? cmListHtml(cm.posts) : scSkel(4)}</div>`;
+  if (fresh) { cmListDone(); return Promise.resolve(); }   // 탭을 오갔다 — 30초 안의 사본을 그대로(S2 · 다시 받는 길은 당겨서 새로고침)
+  return cmLoadPosts().then((posts) => {
     const el = document.getElementById('cm-list');
     if (!el || sc.tab !== 'board') return;
-    if (cm.postsErr) { el.innerHTML = scLoadFail(cm.postsErr); return; }
-    el.innerHTML = posts.length ? posts.map(cmPostRowHtml).join('')
-      : `<div class="empty">${cm.pick === 'hot' ? '이번 주 글이 아직 없어요'
-        : cm.pick === 'mine' ? '아직 쓴 글이 없어요' : cm.pick === 'saved' ? '글을 열어 「저장」하면 여기에 모여요' : '글이 아직 없어요'}</div>`;
+    el.innerHTML = cm.postsErr ? scLoadFail(cm.postsErr) : cmListHtml(posts);
+    cmListDone();
   });
+}
+/* 목록 — 줄은 목록 항목으로 감싼다(낭독기가 「목록, n개 항목」을 읽는다 · S14) · 비었으면 무엇이 비었는지 한 줄(S9 — 권유 문장 없음 · 쓰기는 떠 있는 알약이 한다) */
+function cmListHtml(posts) {
+  if (!posts.length) {
+    return scEmpty(cm.pick === 'hot' ? '이번 주 글이 아직 없어요' : cm.pick === 'mine' ? '아직 쓴 글이 없어요' : cm.pick === 'saved' ? '저장한 글이 없어요' : '글이 아직 없어요');
+  }
+  /* 「내 글」 보기 — 내 글의 새 댓글 수를 꼬리표로(S12 ③ · BD-06) · 그린 뒤 본 것으로 적는다(cmListDone) */
+  const seen = cm.pick === 'mine' && sc.seen ? sc.seen.cm || {} : null;
+  return `<div role="list">${posts.map((p) => {
+    const was = seen && seen[p.id] != null ? Number(seen[p.id]) : null;
+    return `<div role="listitem">${cmPostRowHtml(p, was != null ? Math.max(0, (Number(p.comment_count) || 0) - was) : 0)}</div>`;
+  }).join('')}</div>`;
+}
+/* 목록을 그린 뒤 — 「내 글」이면 새 댓글을 본 것으로 · 방금 올린 글이면 맨 위로 가서 그 줄을 2초 강조(S7 · BD-10) */
+function cmListDone() {
+  if (cm.pick === 'mine' && Array.isArray(cm.posts) && typeof scNewsSeenPost === 'function') cm.posts.forEach((p) => scNewsSeenPost(Object.assign({}, p, { mine: true })));
+  if (cm.flash) {
+    const el = document.querySelector(`#cm-list .sc-post[data-id="${Number(cm.flash)}"]`);
+    if (el) { appScrollTo(0); scFlash(el); cm.flash = null; }
+  }
 }
 
 /* 고른 칩을 이 기기에 기억한다(BD-14 · S2 — 계정마다 · 🔴 공고 이야기 보기('ref')는 적지 않는다: 그 공고에서 잠깐 본 것이다) */
@@ -175,8 +207,9 @@ async function cmShowPost(pid, o) {
   const known = (cm.posts || []).find((x) => x.id === pid) || (cm.post && cm.post.id === pid ? cm.post : null);
   if (known) scPageHead('cpost', known.board_name, cmBoardScope(cmBoard(known.board_id)));
   else if (!opts.quiet) scPageHead('cpost', '글', '');   // 그 자리에서 다시 받을 때(차단 뒤 — 사본이 비었다)는 지금 머리를 그대로 둔다
-  const body = document.getElementById('cpost-body'), foot = document.getElementById('cpost-foot');
+  const body = document.getElementById('cpost-body'), foot = document.getElementById('cpost-foot'), acts = document.getElementById('cpost-acts');
   if (!opts.quiet) {
+    if (acts) acts.innerHTML = '';   // ⋮ 는 글을 받은 뒤에(내 글인지 알아야 메뉴가 정해진다)
     if (body) body.innerHTML = scSkel(4);
     /* 아래 줄도 바로(S6 「뼈대는 몸만」) — 받는 동안은 꺼진 댓글 줄 · 받은 뒤 cmDrawPost 가 쓸 수 있는 줄로 바꾼다(잠긴 후기·내려간 글이면 거둔다) */
     if (foot) { delete foot.dataset.id; foot.hidden = false; foot.innerHTML = cmCmtFormHtml(pid, true, true); }
@@ -187,6 +220,7 @@ async function cmShowPost(pid, o) {
   if (cm.seq !== seq || typeof currentScreen === 'undefined' || currentScreen !== 'cpost') return;   // 그새 나갔거나 다른 글을 열었다
   if (!d.p) {
     cm.post = null;
+    if (acts) acts.innerHTML = '';
     if (foot) { foot.hidden = true; foot.innerHTML = ''; delete foot.dataset.id; }
     /* 못 받은 것과 볼 수 없는 것은 다른 얼굴이다(13-1) — 까닭 + 다시 불러오기 / 「볼 수 없는 글이에요」 + 목록으로(S9 · BD-11) */
     if (body) body.innerHTML = d.err ? scLoadFail(d.err)
@@ -198,6 +232,7 @@ async function cmShowPost(pid, o) {
   cm.replyTo = null;
   cmDrawPost();
   cmPatchRow(d.p);   // 목록의 그 줄(추천·댓글 수 …)도 새 값으로 — 돌아가면 목록을 다시 받지 않으니까
+  if (typeof scNewsSeenPost === 'function') scNewsSeenPost(d.p);   // 내 글을 열었다 — 그 글의 새 댓글은 본 것(S12 「그 줄을 열면 그 줄」)
   if (opts.scroll != null) appScrollTo(opts.scroll);
 }
 /* 지금 글 화면에 이 글이 떠 있나 */
@@ -214,6 +249,7 @@ async function cmRefreshPost(toEnd) {
   cm.replyTo = null;
   cmDrawPost();
   cmPatchRow(d.p);
+  if (typeof scNewsSeenPost === 'function') scNewsSeenPost(d.p);   // 내 글에 내가 단 댓글은 새 소식이 아니다
   appScrollTo(toEnd ? appScroller().scrollHeight : y);
 }
 /* 목록의 그 줄만 새 값으로 바꾼다(재설계 R1 · BD-01 「연 글의 바뀐 숫자만 그 줄에」) — 돌아가면 목록을 다시 받지 않으므로.
@@ -233,22 +269,53 @@ function cmPatchRow(p) {
 function cmDropRow(id) {
   if (Array.isArray(cm.posts)) cm.posts = cm.posts.filter((x) => x.id !== Number(id));
   const el = document.querySelector(`#cm-list .sc-post[data-id="${Number(id)}"]`);
-  if (el) el.remove();
+  if (el) (el.closest('[role="listitem"]') || el).remove();
   if (Array.isArray(cm.posts) && !cm.posts.length && sc.tab === 'board') cmRender();
 }
+/* 댓글 하나 — 머리(이름 · 채택 · 시각 · 오른쪽 ⋮) / 본문 / 본문 아래 글자 단추는 **이어 가는 일만**(답글 · 채택). 신고·차단·지우기는 ⋮ 메뉴 안(S8 · BD-04 — 댓글 줄에 「신고」 글자를 두지 않는다) */
 function cmCommentHtml(c, p, b) {
   const gone = c.status !== 'open';
+  const acts = gone ? '' : [c.parent_id ? '' : `<button type="button" class="btn-link sc-link-go" data-cm="reply" data-id="${Number(c.id)}" data-name="${esc(c.name)}">답글</button>`,
+    p.mine && b && b.qna && !p.accepted_id && !c.mine ? `<button type="button" class="btn-link sc-link-go" data-cm="accept" data-id="${Number(c.id)}">채택</button>` : ''].join('');
   return `
-    <div class="sc-cmt ${c.parent_id ? 'reply' : ''}${c.accepted ? ' accepted' : ''}">
-      <p class="sc-cmt-head"><b>${esc(c.name)}</b>${c.accepted ? '<span class="sc-tag ok">채택</span>' : ''}<small>${esc(scWhen(c.created_at))}</small></p>
+    <div class="sc-cmt ${c.parent_id ? 'reply' : ''}${c.accepted ? ' accepted' : ''}" role="listitem">
+      <p class="sc-cmt-head"><b>${esc(c.name)}</b>${c.accepted ? '<span class="sc-tag ok">채택</span>' : ''}<small>${esc(scWhen(c.created_at))}</small>${gone ? '' : scMoreBtn(`data-cm="cmt-menu" data-id="${Number(c.id)}"${c.mine ? ' data-mine="1"' : ''}`, '댓글 더 보기')}</p>
       <p class="sc-cmt-body">${gone ? '지워진 댓글이에요' : esc(c.body)}</p>
-      ${gone ? '' : `<p class="sc-cmt-acts">
-        ${c.parent_id ? '' : `<button type="button" class="btn-link sc-link-go" data-cm="reply" data-id="${c.id}" data-name="${esc(c.name)}">답글</button>`}
-        ${p.mine && b && b.qna && !p.accepted_id && !c.mine ? `<button type="button" class="btn-link sc-link-go" data-cm="accept" data-id="${c.id}">채택</button>` : ''}
-        ${c.mine ? `<button type="button" class="btn-link" data-cm="cmt-del" data-id="${c.id}">지우기</button>`
-                 : `<button type="button" class="btn-link" data-sc="report" data-type="comment" data-id="${c.id}">신고</button>`}
-      </p>`}
+      ${acts ? `<p class="sc-cmt-acts">${acts}</p>` : ''}
     </div>`;
+}
+/* 글의 ⋮ 메뉴(S8) — 남의 글: 신고 · 이 사람 차단(빨강 · 두 번) / 내 글: 고치기 · 끌어올리기 · 토큰 n(모자라면 흐림 + 「토큰 받는 법」) · 지우기(맨 아래 · 빨강 · 두 번).
+   ⚠️ 남의 글 「숨기기」(BD-13 — 되돌리기 알림)는 게시판 단계에서 */
+function cmPostMenu() {
+  const p = cm.post;
+  if (!p) return;
+  const id = Number(p.id);
+  if (!p.mine) {
+    scMenu([{ label: '신고', attrs: `data-sc="report" data-type="post" data-id="${id}"` },
+      { label: '이 사람 차단', attrs: `data-sc="block" data-type="post" data-id="${id}"`, danger: true }]);
+    return;
+  }
+  const bump = scPrice('post.bump');
+  const short = bump ? scShortOf('post.bump', bump) : null;
+  scMenu([p.status === 'open' ? { label: '고치기', attrs: `data-cm="edit" data-id="${id}"` } : null,
+    p.status === 'open' && bump != null ? { label: `끌어올리기 · 토큰 ${bump}`, attrs: `data-cm="bump" data-id="${id}"`, off: !!short, note: short ? `${short.lack}개 모자라요` : '' } : null,
+    short && p.status === 'open' ? { label: '토큰 받는 법', attrs: 'data-sc="short-earn"' } : null,
+    { label: '지우기', attrs: `data-cm="del" data-id="${id}"`, danger: true }]);
+}
+/* 댓글의 ⋮ 메뉴 — 남의 댓글: 신고 · 이 사람 차단 / 내 댓글: 지우기 */
+function cmCommentMenu(id, mine) {
+  const n = Number(id);
+  scMenu(mine ? [{ label: '지우기', attrs: `data-cm="cmt-del" data-id="${n}"`, danger: true }]
+    : [{ label: '신고', attrs: `data-sc="report" data-type="comment" data-id="${n}"` }, { label: '이 사람 차단', attrs: `data-sc="block" data-type="comment" data-id="${n}"`, danger: true }]);
+}
+/* 잠긴 합격 후기 — 앞부분 + 값 줄 「토큰 3개 · 지금 37개」 + 「토큰 3개 쓰고 전체 보기」(두 번 누르기 · W08 ①) · 모자라면 그 자리(W07) */
+function cmUnlockHtml(p) {
+  const price = scPrice('review.read');
+  const short = price ? scShortOf('review.read', price) : null;
+  return `<div class="sc-card sc-unlock"><p class="sc-lead">글쓴이에게 열람 몫이 돌아가요.</p>
+    ${price ? `<p class="sc-cost">${esc(scCostLine('review.read', price, `지금 ${scTokens()}개`))}</p>` : ''}
+    <button type="button" class="btn btn-primary sc-wide" data-cm="unlock" data-id="${Number(p.id)}"${short ? ' aria-disabled="true"' : ''}>${esc(scCommitLabel('review.read', price, '전체 보기', '전체 보기'))}</button>
+    ${scShortHtml(short)}</div>`;
 }
 /* 글 화면의 몸과 아래 고정 줄(S6) — 몸: 꼬리표 → 제목 → 메타 → 붙은 공고 → 본문 → 반응 → 댓글. 아래 줄: 댓글 입력 하나.
    머리줄(‹ · 게시판 이름 · 둘째 줄 학교/「모든 학교」)은 화면 틀(index.html)에 있고 여기서는 글자만 바꾼다.
@@ -259,31 +326,28 @@ function cmDrawPost() {
   const body = document.getElementById('cpost-body'), foot = document.getElementById('cpost-foot');
   if (!body || !foot) return;
   const b = cmBoard(p.board_id);
-  const price = scPrice('review.read'), bump = scPrice('post.bump');
   const tops = cm.comments.filter((c) => !c.parent_id);
   const kids = (id) => cm.comments.filter((c) => c.parent_id === id);
   const open = cm.comments.filter((c) => c.status === 'open').length;
   const tags = [p.best ? '<span class="sc-tag best">베스트</span>' : '', p.bounty ? `<span class="sc-tag">현상금 ${Number(p.bounty)}</span>` : '',
     p.review ? '<span class="sc-tag ok">합격 인증</span>' : '', p.status === 'hidden' ? '<span class="sc-tag">내려간 글</span>' : ''].join('');
   scPageHead('cpost', p.board_name, cmBoardScope(b));
+  /* 머리줄 오른쪽 ⋮ 하나(S6 · S8) — 드문 동작(신고 · 차단 · 고치기 · 끌어올리기 · 지우기)은 그 메뉴 안. 반응 줄은 「추천 n · 저장」 둘뿐(BD-04) */
+  const acts = document.getElementById('cpost-acts');
+  if (acts) acts.innerHTML = scMoreBtn(`data-cm="post-menu" data-id="${Number(p.id)}"`, '글 더 보기');
   body.innerHTML = `
     ${tags ? `<p class="sc-tags">${tags}</p>` : ''}
     <h3 class="sc-page-title">${esc(p.title)}</h3>
     <p class="sc-post-meta">${esc(p.nickname)}${p.school ? ' · ' + esc(p.school) : ''} · ${esc(scWhen(p.created_at))}</p>
     ${p.ref_title ? `<p class="sc-post-ref">${esc(p.ref_title)}</p>` : ''}
     <p class="sc-body">${esc(p.body)}${p.locked ? '…' : ''}</p>
-    ${p.locked ? `<div class="sc-card"><p class="sc-lead">글쓴이에게 열람 몫이 돌아가요.</p>
-      <button class="btn btn-primary sc-wide" data-cm="unlock" data-id="${Number(p.id)}">토큰 ${price != null ? price : ''}개로 전체 보기</button></div>` : ''}
+    ${p.locked ? cmUnlockHtml(p) : ''}
     <div class="sc-acts">
       ${p.mine ? '' : `<button type="button" class="chip ${p.liked ? 'active' : ''}" aria-pressed="${!!p.liked}" data-cm="vote" data-id="${Number(p.id)}">추천 ${Number(p.like_count) || 0}</button>`}
       <button type="button" class="chip ${p.saved ? 'active' : ''}" aria-pressed="${!!p.saved}" data-cm="save" data-id="${Number(p.id)}">${p.saved ? '저장됨' : '저장'}</button>
-      ${p.mine ? `<button type="button" class="chip" data-cm="edit" data-id="${Number(p.id)}">고치기</button>
-        ${p.status === 'open' && bump != null ? `<button type="button" class="chip" data-cm="bump" data-id="${Number(p.id)}">끌어올리기 · 토큰 ${bump}</button>` : ''}
-        <button type="button" class="chip" data-cm="del" data-id="${Number(p.id)}">지우기</button>`
-        : `<button type="button" class="chip" data-sc="report" data-type="post" data-id="${Number(p.id)}">신고·차단</button>`}
     </div>
     <h4 class="sc-h">댓글${open ? ' ' + open : ''}</h4>
-    <div id="cm-cmts">${tops.length ? tops.map((c) => cmCommentHtml(c, p, b) + kids(c.id).map((k) => cmCommentHtml(k, p, b)).join('')).join('')
+    <div id="cm-cmts">${tops.length ? `<div role="list">${tops.map((c) => cmCommentHtml(c, p, b) + kids(c.id).map((k) => cmCommentHtml(k, p, b)).join('')).join('')}</div>`
       : '<p class="sc-none">아직 댓글이 없어요</p>'}</div>`;
   const canWrite = p.status === 'open' && !p.locked;
   if (!canWrite) { foot.hidden = true; foot.innerHTML = ''; delete foot.dataset.id; return; }
@@ -389,6 +453,7 @@ async function cmUnlock(id) {
 async function cmDelete(id) {
   const res = await scRpc('post_delete', { p_id: Number(id) });
   if (!res.ok) { scFail(res); return; }
+  scMenuDone();    // ⋮ 메뉴에서 지웠다 — 메뉴를 내린다
   cmDropRow(id);   // 목록에서 그 줄만 빼고 — 보던 자리 그대로 돌아간다
   if (typeof currentScreen !== 'undefined' && currentScreen === 'cpost') scNavBack();
   toast('글을 지웠어요');
@@ -398,6 +463,7 @@ async function cmBump(id) {
   const was = scSnap();
   const res = await scRpc('post_bump', { p_id: Number(id) });
   if (!res.ok) { scFail(res); return; }
+  scMenuDone();
   toast('글을 끌어올렸어요' + await scSpentNote(was));
   cm.posts = null;
   if (sc.tab === 'board') cmRender();
@@ -411,11 +477,16 @@ async function cmAccept(id) {
 async function cmCommentDelete(id) {
   const res = await scRpc('comment_delete', { p_id: Number(id) });
   if (!res.ok) { scFail(res); return; }
+  scMenuDone();
   await cmRefreshPost();
 }
 
-/* ---------------- 글쓰기 · 고치기 ---------------- */
-async function cmCompose(opts) {
+/* ---------------- 글쓰기 · 고치기 — 쓰기 화면(#screen-cwrite · S7 · 2026-12 재설계 R3) ----------------
+   시트 안 폼이 아니라 X 로 닫는 전체 화면(scWriteOpen) — 「올리기」는 제목·본문을 다 쓰면 켜진다 · 연락처는 칠 때 그 칸 아래에서 막는다(서버와 같은 규칙) ·
+   글자 수는 80% 넘으면 · 쓰던 글은 메모리에(칩도). 현상금을 걸면 「올리기」가 값 확인 시트를 연다(「토큰 5개 쓰고 올리기」 · S11).
+   올린 뒤에는 그 게시판 칩으로 돌아가 맨 위 새 줄을 2초 강조(BD-10) · 공고 시트에서 썼으면 그 시트의 「이야기」 맨 위에.
+   ⚠️ 게시판 ⌄ 줄 · 신원 줄 · 공고 붙이기 도구 줄(BD-09)은 게시판 단계에서 — 지금은 옛 시트의 칸을 그대로 옮겼다 */
+async function cmCompose(opts, from) {
   if (!scVerified()) { scVerifyOpen(); return; }
   const o = opts || {};
   if (!cm.boards) await cmLoadBoards();
@@ -423,17 +494,17 @@ async function cmCompose(opts) {
   /* 🔴 게시판 표를 못 받았으면 「게시판을 골라 주세요」가 아니라 그 까닭(다음에 누르면 다시 받는다 — cmLoadBoards 가 [] 로 굳히지 않는다).
      고치기는 게시판 표가 없어도 연다 — 제목·본문만 고친다 */
   if (!edit && cm.boards === null) { scFail(cm.boardsErr || {}); return; }
-  /* 게시판을 안 고른 채(인기·내 글·저장한 글) 누르면 **쓰는 시트에서 고른다**(F45) — 공고에 붙는 게시판·합격 후기는 제 자리에서만 시작한다 */
+  /* 게시판을 안 고른 채(인기·내 글·저장한 글) 누르면 **쓰는 화면에서 고른다**(F45) — 공고에 붙는 게시판·합격 후기는 제 자리에서만 시작한다 */
   const writable = (cm.boards || []).filter((x) => x.status === 'open' && !x.ref_board && !x.review);
   const fixed = edit ? cmBoard(edit.board_id) : o.slug ? cmBoardBySlug(o.slug) : cm.pick === 'ref' ? cmBoardBySlug('notice-talk') : cmBoard(cm.pick);
   const choose = !edit && !fixed && writable.length > 0;
-  const b = fixed || (edit ? null : cmBoard(o.board) || writable[0] || null);
-  if (!b && !edit) { toast('글을 쓸 게시판을 골라 주세요'); return; }
+  const first = fixed || (edit ? null : cmBoard(o.board) || writable[0] || null);
+  if (!first && !edit) { toast('글을 쓸 게시판을 골라 주세요'); return; }
   const ref = o.ref || (cm.pick === 'ref' ? cm.ref : null);
-  if (!edit && b.ref_board && !ref) { toast('공고 화면 아래 「이야기 쓰기」에서 써요'); return; }
+  if (!edit && first.ref_board && !ref) { toast('공고 화면 아래 「이야기 쓰기」에서 써요'); return; }
   /* 합격 후기 — 합격 인증(배지)을 받은 공고 중에 고른다 */
   let badges = [];
-  if (!edit && b.review) {
+  if (!edit && first.review) {
     const br = await scList('member_badges', 'kind=eq.win&select=ref,title&order=id.desc');
     badges = br.ok && Array.isArray(br.json) ? br.json : [];
     if (!badges.length) {
@@ -443,59 +514,75 @@ async function cmCompose(opts) {
       return;
     }
   }
-  scSheet(`
-    <h3 class="sheet-title">${edit ? '글 고치기' : choose ? '글쓰기' : esc(b.name)}</h3>
-    ${ref && !edit ? `<p class="sc-post-ref">${esc(ref.title || '')}</p>` : ''}
-    ${choose ? `<div class="field"><span class="field-label">어느 게시판에</span>
-      <div class="chip-group" id="cm-wboard">${writable.map((x) => `<button type="button" class="chip ${x.id === b.id ? 'active' : ''}" aria-pressed="${x.id === b.id}" data-cm="compose-board" data-v="${x.id}">${esc(x.name)}</button>`).join('')}</div></div>` : ''}
-    ${!edit && b.review ? `<div class="field"><span class="field-label">어느 공고의 후기인가요</span>
-      ${scChips('cm-badge', badges.map((x) => [x.ref, x.title || x.ref]), badges[0].ref)}</div>` : ''}
-    <label class="field"><span class="field-label">제목</span>
-      <input type="text" id="cm-title" maxlength="60" ${edit ? '' : 'data-keep="cm:new:title"'} value="${esc(edit ? edit.title : scDraft('cm:new:title'))}" /></label>
-    <label class="field"><span class="field-label">내용</span>
-      <textarea id="cm-body" rows="8" maxlength="4000" ${edit ? '' : 'data-keep="cm:new:body"'}>${esc(edit ? edit.body : scDraft('cm:new:body'))}</textarea>
-      <span class="field-hint">전화번호·오픈채팅 주소는 적을 수 없어요.</span></label>
-    ${!edit && b.anon_ok ? '<label class="sc-check"><input type="checkbox" id="cm-anon" checked /> 익명으로 <small>(끄면 닉네임이 보여요)</small></label>' : ''}
-    ${!edit && b.qna && !b.ref_board ? `<div class="field"><span class="field-label">현상금 (올릴 때 나가고, 채택한 답에 가요)</span>
-      ${scChips('cm-bounty', CM_BOUNTIES.map((n) => [n, n ? `토큰 ${n}` : '없음']), 0)}</div>` : ''}
-    <p class="auth-err" id="cm-err" hidden></p>
-    <button class="btn btn-primary btn-lg" data-cm="${edit ? 'edit-send' : 'post-send'}" data-board="${b ? b.id : ''}" data-id="${edit ? edit.id : ''}"
-      data-ref-kind="${esc(ref ? ref.kind : '')}" data-ref-id="${esc(ref ? ref.id : '')}" data-ref-title="${esc(ref ? ref.title || '' : '')}">${edit ? '저장' : '올리기'}</button>`);
+  const keep = edit ? '' : 'cm:new:';
+  const cfg = {
+    key: edit ? 'cm:edit:' + Number(edit.id) : 'cm:new', title: edit ? '글 고치기' : first.name, go: edit ? '저장' : '올리기', busy: edit ? '저장하는 중…' : '올리는 중…', keep,
+    board: first,
+    body: () => {
+      const b = cfg.board;
+      return `
+      ${ref && !edit ? `<p class="sc-post-ref">${esc(ref.title || '')}</p>` : ''}
+      ${choose ? `<div class="field"><span class="field-label" id="cm-wboard-l">어느 게시판에</span>
+        <div class="chip-group" id="cm-wboard" role="group" aria-labelledby="cm-wboard-l">${writable.map((x) => `<button type="button" class="chip ${x.id === b.id ? 'active' : ''}" aria-pressed="${x.id === b.id}" data-cm="compose-board" data-v="${Number(x.id)}">${esc(x.name)}</button>`).join('')}</div></div>` : ''}
+      ${!edit && b.review ? `<div class="field"><span class="field-label">어느 공고의 후기인가요</span>
+        ${scChips('cm-badge', badges.map((x) => [x.ref, x.title || x.ref]), badges[0].ref, '어느 공고의 후기인가요', 'cm:new:badge')}</div>` : ''}
+      ${scWriteField({ id: 'cm-title', label: '제목', ph: '제목', max: 60, req: true, count: true, contact: 'loose', bare: true, keep: edit ? null : 'cm:new:title', value: edit ? edit.title : undefined })}
+      ${scWriteField({ id: 'cm-body', label: '내용', ph: '내용', max: 4000, rows: 8, req: true, count: true, contact: 'loose', bare: true, keep: edit ? null : 'cm:new:body', value: edit ? edit.body : undefined })}
+      ${!edit && b.anon_ok ? '<label class="sc-check"><input type="checkbox" id="cm-anon" checked /> 익명으로 <small>(끄면 닉네임이 보여요)</small></label>' : ''}
+      ${!edit && b.qna && !b.ref_board ? `<div class="field"><span class="field-label">현상금 (올릴 때 나가고, 채택한 답에 가요)</span>
+        ${scChips('cm-bounty', CM_BOUNTIES.map((n) => [n, n ? `토큰 ${n}` : '없음']), 0, '현상금', 'cm:new:bounty')}</div>` : ''}`;
+    },
+    /* 현상금을 걸면 값이 나간다 — 「올리기」가 값 확인 시트를 연다(단추가 무엇이 나가는지 말한다 · S11) */
+    cost: () => {
+      const n = Number(scPicked('cm-bounty') || 0);
+      return !edit && n > 0 ? { kind: 'bounty', price: n, verb: '올리기', title: '현상금 걸고 올리기', target: cfg.board.name, tail: '채택한 답에 가요 · 답이 달리기 전에 지우면 돌아와요' } : null;
+    },
+    send: async () => {
+      const title = scVal('cm-title'), body = scVal('cm-body');
+      if (edit) {
+        const res = await scRpc('post_edit', { p_id: Number(edit.id), p_title: title, p_body: body });
+        return res.ok ? { ok: true } : { ok: false, res };
+      }
+      const b = cfg.board;
+      let refKind = ref ? ref.kind : null, refId = ref ? ref.id : null, refTitle = ref ? ref.title || null : null;
+      if (b.review) {
+        refId = scPicked('cm-badge');
+        const chip = document.querySelector('#cm-badge .chip.active');
+        refTitle = chip ? chip.textContent : null;
+        refKind = 'activity';
+      }
+      const res = await scRpc('post_create', {
+        p_board: Number(b.id), p_title: title, p_body: body, p_anon: cmAnonPicked(document.getElementById('cm-anon'), b),
+        p_ref_kind: refKind || null, p_ref_id: refId || null, p_ref_title: refTitle || null,
+        p_bounty: Number(scPicked('cm-bounty') || 0),
+      });
+      return res.ok ? { ok: true, id: res.json } : { ok: false, res };
+    },
+    /* 올린 뒤(S7 · BD-10) — 고치기는 글 화면을 그 자리에서 새로 · 새 글은 그 게시판 칩으로(인기에서 썼으면 새 글이 안 보였다) · 공고 시트에서 썼으면 그 시트 「이야기」 맨 위에 */
+    done: (r) => {
+      if (edit) { toast('저장했어요'); cmRefreshPost(); return; }
+      toast('글을 올렸어요');
+      scLoadWallet();
+      cm.posts = null;
+      cm.flash = r.id != null ? Number(r.id) : null;
+      if (typeof currentScreen !== 'undefined' && currentScreen === 'community' && sc.tab === 'board') {
+        if (cm.pick !== 'ref') { cm.pick = String(cfg.board.id); cm.ref = null; cmSavePick(); }
+        cmRender();
+      }
+    },
+  };
+  scWriteOpen(cfg, from);
 }
-async function cmPostSend(btn) {
-  const title = scVal('cm-title'), body = scVal('cm-body');
-  if (!title || !body) { scErrShow('cm-err', '제목과 내용을 적어 주세요'); return; }
-  const b = cmBoard(btn.dataset.board);
-  let refKind = btn.dataset.refKind || null, refId = btn.dataset.refId || null, refTitle = btn.dataset.refTitle || null;
-  if (b && b.review) {
-    refId = scPicked('cm-badge');
-    const chip = document.querySelector('#cm-badge .chip.active');
-    refTitle = chip ? chip.textContent : null;
-    refKind = 'activity';
-  }
-  const anonEl = document.getElementById('cm-anon');
-  const res = await scRpc('post_create', {
-    p_board: Number(btn.dataset.board), p_title: title, p_body: body, p_anon: cmAnonPicked(anonEl, b),
-    p_ref_kind: refKind || null, p_ref_id: refId || null, p_ref_title: refTitle || null,
-    p_bounty: Number(scPicked('cm-bounty') || 0),
-  });
-  if (!res.ok) { scErrShow('cm-err', scErrText(res)); return; }
-  scDraftClear('cm:new:');
-  closeSheet();
-  toast('글을 올렸어요');
-  scLoadWallet();
-  cm.posts = null;
-  if (typeof currentScreen !== 'undefined' && currentScreen === 'community' && sc.tab === 'board') cmRender();
-}
-async function cmEditSend(btn) {
-  const title = scVal('cm-title'), body = scVal('cm-body');
-  if (!title || !body) { scErrShow('cm-err', '제목과 내용을 적어 주세요'); return; }
-  const res = await scRpc('post_edit', { p_id: Number(btn.dataset.id), p_title: title, p_body: body });
-  if (!res.ok) { scErrShow('cm-err', scErrText(res)); return; }
-  toast('저장했어요');
-  /* 고치기 시트는 글 화면 위에 떠 있다 — 내리고 그 자리에서 새로 받는다(글 화면을 하나 더 쌓지 않는다) */
-  if (cm.post && String(cm.post.id) === String(btn.dataset.id) && cmPostLive(cm.post)) { closeSheet(); cmRefreshPost(); }
-  else { closeSheet(); cmOpenPost(btn.dataset.id); }
+/* 쓰기 화면에서 게시판을 바꾼다 — 그 게시판의 칸(익명 · 현상금)으로 다시 그린다(쓰던 제목·본문은 그대로 — data-keep) · 초점은 새로 고른 칩 */
+function cmComposeBoard(id) {
+  const cfg = sc.write;
+  const b = cmBoard(id);
+  if (!cfg || !b || !cfg.board) return;
+  cfg.board = b;
+  cfg.title = b.name;
+  scDrawWrite(cfg);
+  const c = document.querySelector(`#cm-wboard .chip[data-v="${Number(b.id)}"]`);
+  if (c) c.focus({ preventScroll: true });
 }
 
 /* ---------------- 게시판 만들기 신청 ---------------- */
@@ -508,7 +595,7 @@ function cmBoardNew() {
     <label class="field"><span class="field-label">게시판 이름 (2~20자)</span><input type="text" id="cm-bname" maxlength="20" /></label>
     <label class="field"><span class="field-label">어떤 곳인가요</span><input type="text" id="cm-bdesc" maxlength="100" /></label>
     <div class="field"><span class="field-label">누가 보나요</span>
-      ${scChips('cm-bscope', [['school', '우리 학교만'], ['all', '모든 학교']], 'school')}</div>
+      ${scChips('cm-bscope', [['school', '우리 학교만'], ['all', '모든 학교']], 'school', '누가 보나요')}</div>
     <p class="auth-err" id="cm-berr" hidden></p>
     <button class="btn btn-primary btn-lg" data-cm="board-send">신청하기</button>
     <button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>`);
@@ -535,12 +622,14 @@ async function cmAttach(wrap, ref) {
   if (!sec.isConnected) return;
   const rows = res.ok && Array.isArray(res.json) ? res.json : [];
   sec.querySelector('.sc-attach-list').innerHTML = `
-    ${rows.map((p) => `<button type="button" class="sc-attach-row" data-cm="open" data-id="${p.id}">
-      <span>${esc(p.title)}</span><small>댓글 ${p.comment_count} · ${esc(scWhen(p.created_at))}</small></button>`).join('')}
+    ${rows.map((p) => `<button type="button" class="sc-attach-row" data-cm="open" data-id="${Number(p.id)}">
+      <span>${esc(p.title)}</span><small>${[Number(p.comment_count) ? `댓글 ${Number(p.comment_count)}` : '', esc(scWhen(p.created_at))].filter(Boolean).join(' · ')}</small></button>`).join('')}
     <div class="sc-attach-acts">
       <button type="button" class="btn btn-outline" data-cm="ref-compose">이야기 쓰기</button>
       ${rows.length ? '<button type="button" class="btn-link" data-cm="ref-all">전체 보기</button>' : ''}
     </div>`;
+  /* 이 공고 시트에서 방금 쓴 글이면 그 줄을 2초 강조(S7 「올린 뒤 — 공고 시트로 돌아가 맨 위 새 줄」) */
+  if (cm.flash) { const el = sec.querySelector(`.sc-attach-row[data-id="${Number(cm.flash)}"]`); if (el) { scFlash(el); cm.flash = null; } }
   scSheetHoldApply();   // 글 화면에서 돌아와 다시 연 시트면 — 이 줄이 붙어 길이가 바뀌어도 보던 자리로(social.js)
 }
 function cmRefOf(el) {
@@ -553,45 +642,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-cm]');
     if (!b) return;
-    const k = b.dataset.cm;
-    if (k === 'board') cmPick(b.dataset.v);
-    else if (k === 'board-off') cmPick('hot');   // 칩 줄 맨 앞 「내 글 ✕」 — 그 보기를 끄고 인기로
-    else if (k === 'board-sheet') cmBoardsSheet();
-    else if (k === 'board-pick') { closeSheet(); cmPick(b.dataset.v, true); }
-    else if (k === 'board-new') cmBoardNew();
-    else if (k === 'board-send') scRun(b, cmBoardSend, '신청하는 중…');
-    else if (k === 'open') cmOpenPost(b.dataset.id, b);
-    else if (k === 'boards-retry') scRun(b, cmBoardsRetry, '불러오는 중…');
-    else if (k === 'compose') cmCompose();
-    else if (k === 'compose-board') cmCompose({ board: b.dataset.v });   // 쓰던 제목·내용은 그대로 남는다(scDraft)
-    else if (k === 'post-send') scRun(b, () => cmPostSend(b), '올리는 중…');
-    else if (k === 'edit') cmCompose({ edit: cm.post });
-    else if (k === 'edit-send') scRun(b, () => cmEditSend(b), '저장하는 중…');
-    else if (k === 'vote') cmVote(b.dataset.id);
-    else if (k === 'save') cmSave(b.dataset.id);
-    else if (k === 'unlock') scRun(b, () => cmUnlock(b.dataset.id), '여는 중…');
-    /* 지우기·끌어올리기는 되돌릴 수 없거나 토큰이 나간다 — 두 번 눌러야 한다 */
-    else if (k === 'del') { if (scArm(b, '한 번 더 누르면 지워요')) scRun(b, () => cmDelete(b.dataset.id)); }
-    else if (k === 'bump') { const n = scPrice('post.bump'); if (scArm(b, n ? `한 번 더 누르면 토큰 ${n}개를 써요` : '한 번 더 누르면 끌어올려요')) scRun(b, () => cmBump(b.dataset.id)); }
-    else if (k === 'accept') { if (scArm(b, '한 번 더 누르면 채택해요')) scRun(b, () => cmAccept(b.dataset.id)); }
-    else if (k === 'cmt-del') { if (scArm(b, '한 번 더 누르면 지워요')) scRun(b, () => cmCommentDelete(b.dataset.id)); }
-    else if (k === 'reply') {
-      cm.replyTo = Number(b.dataset.id);
-      const el = document.getElementById('cm-reply-to');
-      /* 닉네임은 남이 쓴 글자다 — textContent 로만 넣는다. 잘못 눌렀으면 「취소」(F19 — 전에는 시트를 닫아야만 풀렸다) */
-      if (el) {
-        el.textContent = `${b.dataset.name}에게 답글 `;
-        const x = document.createElement('button');
-        x.type = 'button'; x.className = 'btn-link'; x.dataset.cm = 'reply-off'; x.textContent = '취소';
-        el.appendChild(x);
-        el.hidden = false;
-      }
-      const input = document.getElementById('cm-cmt-in');
-      if (input) input.focus();
-    }
-    else if (k === 'reply-off') { cm.replyTo = null; const el = document.getElementById('cm-reply-to'); if (el) { el.textContent = ''; el.hidden = true; } }
-    else if (k === 'ref-compose') { const ref = cmRefOf(b); if (ref) cmCompose({ slug: 'notice-talk', ref }); }
-    else if (k === 'ref-all') { const ref = cmRefOf(b); if (ref) { cm.pick = 'ref'; cm.ref = ref; cm.posts = null; scGoTab('board'); } }
+    sc.press = b;   // 누른 단추 — 이 누름이 여는 시트는 닫으면 초점을 이 단추로(social.js scSheet · S14)
+    try { cmClick(b); } finally { sc.press = null; }
   });
   /* 댓글 등록 — 시트 속을 갈아 끼울 때마다 다시 걸지 않게 문서에 한 번만 건다 */
   document.addEventListener('submit', (e) => {
@@ -599,6 +651,54 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     e.preventDefault();
     scRun(document.getElementById('cm-cmt-go'), cmCommentSend, '등록 중…');
   });
+}
+function cmClick(b) {
+  const k = b.dataset.cm;
+  /* 꺼진 단추(모자람 — 끌어올리기 · 후기 열람)는 요청 없이 그 자리의 「토큰 받는 법」으로(W07) */
+  if (b.getAttribute('aria-disabled') === 'true' && (k === 'bump' || k === 'unlock')) {
+    const go = (b.parentElement && b.parentElement.querySelector('[data-sc="short-earn"]'));
+    if (go) go.focus(); else scShortFocus(b);
+    return;
+  }
+  if (k === 'board') cmPick(b.dataset.v);
+  else if (k === 'board-off') cmPick('hot');   // 칩 줄 맨 앞 「내 글 ✕」 — 그 보기를 끄고 인기로
+  else if (k === 'board-sheet') cmBoardsSheet();
+  else if (k === 'board-pick') { closeSheet(); cmPick(b.dataset.v, true); }
+  else if (k === 'board-new') cmBoardNew();
+  else if (k === 'board-send') scRun(b, cmBoardSend, '신청하는 중…');
+  else if (k === 'open') cmOpenPost(b.dataset.id, b);
+  else if (k === 'boards-retry') scRun(b, cmBoardsRetry, '불러오는 중…');
+  else if (k === 'compose') cmCompose({}, b);
+  else if (k === 'compose-board') cmComposeBoard(b.dataset.v);   // 쓰던 제목·내용은 그대로 남는다(scDraft)
+  else if (k === 'post-menu') cmPostMenu();                       // 글 화면 머리줄 ⋮(S8)
+  else if (k === 'cmt-menu') cmCommentMenu(b.dataset.id, b.dataset.mine === '1');
+  /* ⋮ 메뉴의 「고치기」 — 메뉴 줄은 시트와 함께 사라지니 쓰기 화면에서 돌아오면 초점은 글 화면 머리줄 ⋮ 로 */
+  else if (k === 'edit') cmCompose({ edit: cm.post }, (b.closest('[data-sc-menu]') && document.querySelector('#cpost-acts [data-cm="post-menu"]')) || b);
+  else if (k === 'vote') cmVote(b.dataset.id);
+  else if (k === 'save') cmSave(b.dataset.id);
+  /* 후기 열람·지우기·끌어올리기·채택은 되돌릴 수 없거나 토큰이 나간다 — 두 번 눌러야 한다(S10) */
+  else if (k === 'unlock') { const n = scPrice('review.read'); if (scArm(b, n ? `한 번 더 누르면 토큰 ${n}개를 써요` : '한 번 더 누르면 열어요')) scRun(b, () => cmUnlock(b.dataset.id), '여는 중…'); }
+  else if (k === 'del') { if (scArm(b, '한 번 더 누르면 지워요')) scRun(b, () => cmDelete(b.dataset.id)); }
+  else if (k === 'bump') { const n = scPrice('post.bump'); if (scArm(b, n ? `한 번 더 누르면 토큰 ${n}개를 써요` : '한 번 더 누르면 끌어올려요')) scRun(b, () => cmBump(b.dataset.id)); }
+  else if (k === 'accept') { if (scArm(b, '한 번 더 누르면 채택해요')) scRun(b, () => cmAccept(b.dataset.id)); }
+  else if (k === 'cmt-del') { if (scArm(b, '한 번 더 누르면 지워요')) scRun(b, () => cmCommentDelete(b.dataset.id)); }
+  else if (k === 'reply') {
+    cm.replyTo = Number(b.dataset.id);
+    const el = document.getElementById('cm-reply-to');
+    /* 닉네임은 남이 쓴 글자다 — textContent 로만 넣는다. 잘못 눌렀으면 「취소」(F19 — 전에는 시트를 닫아야만 풀렸다) */
+    if (el) {
+      el.textContent = `${b.dataset.name}에게 답글 `;
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'btn-link'; x.dataset.cm = 'reply-off'; x.textContent = '취소';
+      el.appendChild(x);
+      el.hidden = false;
+    }
+    const input = document.getElementById('cm-cmt-in');
+    if (input) input.focus();
+  }
+  else if (k === 'reply-off') { cm.replyTo = null; const el = document.getElementById('cm-reply-to'); if (el) { el.textContent = ''; el.hidden = true; } }
+  else if (k === 'ref-compose') { const ref = cmRefOf(b); if (ref) cmCompose({ slug: 'notice-talk', ref }, b); }
+  else if (k === 'ref-all') { const ref = cmRefOf(b); if (ref) { cm.pick = 'ref'; cm.ref = ref; cm.posts = null; scGoTab('board'); } }
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { CM_BOUNTIES, CM_POST_COLS };

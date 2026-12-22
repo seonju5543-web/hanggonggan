@@ -999,7 +999,9 @@
         </aside>
       </div>
     </section>
-    <div id="detail-sheet" class="sheet" hidden></div>
+    <!-- 시트는 낭독기에 '대화 상자'다(2026-12 커뮤니티 재설계 R3 · synthesis S14 — #chat-sheet 와 같은 꼴). 이름은 열 때마다 첫 제목(app-sheet.js sheetNameSync) ·
+         🔴 보이는 모양은 그대로다(승인 화면인 장학 시트도 이 그릇이다 — 속성만) -->
+    <div id="detail-sheet" class="sheet" hidden role="dialog" aria-modal="true"></div>
 
     <!-- ============ 장학금 도우미 (챗봇) ============ -->
     <!-- 마스코트 '대장님' — 한 번만 그려 두고 필요한 곳에서 <use>로 불러 쓴다.
