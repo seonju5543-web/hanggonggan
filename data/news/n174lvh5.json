@@ -3,6 +3,16 @@
  "updatedAt": "2026-12-22",
  "items": [
   {
+   "title": "[학사행정팀] 2027학년도 1학기 전과 신청 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279102&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-22"
+  },
+  {
    "title": "[IR센터] 2026학년도 재학생 교육만족도 조사 및 이벤트 안내(~12/31)",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279032&article.offset=0&articleLimit=10",
    "postedAt": "2026-12-21",
@@ -418,16 +428,6 @@
    "src": "5d85d287",
    "foundAt": "2026-12-01",
    "desc": "2026학년도 겨울방학 실내체육관 대관 신청 과 관련하여 아래와 같이 안내드리오니 참고하시기 바랍니다"
-  },
-  {
-   "title": "[입학처] 재학생(학부) 설문조사 안내(스타벅스 기프티콘 제공) <재공지>",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278305&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-30",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-11-30",
-   "desc": "안녕하십니까. 가톨릭대학교 입학팀입니다. 우리 대학은 우수 학생의 선발과 인재 양성을 위하여 지속적인 노력을 기울이고 있습니다."
   }
  ]
 }

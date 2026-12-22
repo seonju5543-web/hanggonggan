@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-22",
  "items": [
   {
+   "title": "2027-1학기 군입대 사전휴학 신청 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727411",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-22",
+   "desc": "○ ( 대상 ) 본 휴학신청기간 전 입대자 ○ ( 신청기간 ) ´26. 12. 21.( 월 ) 9:00 ~ ´27. 1. 31.( 일 ) 23:59"
+  },
+  {
    "title": "<2027-전기> 자연과학대학 전임교원 신규채용 외국어강의평가 안내",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727400",
    "postedAt": "2026-12-22",
@@ -415,18 +426,6 @@
    "foundAt": "2026-12-10",
    "thumb": "data/news/img/c9d32253c1ad09d7.webp",
    "desc": "- 정시모집 앞두고 수도권 지역 교사 , 학생 및 학부모 대상으로 - 대학 강점과 입시 안내 및 우수 동문 ( 삼진어묵 대표 ) 특강 등 진행 올해 개교 80 주년을 맞은 국립부경 대학교 ( 총장 배상훈 ) 가…"
-  },
-  {
-   "title": "K-STAR 비자트랙 설명회 및 1:1 맞춤형 컨설팅 안내 ／ PKNU K-STAR Visa Track Information Session & 1:1 Personalized Consultation",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727267",
-   "postedAt": "2026-12-10",
-   "kind": "행사",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/88c2928e40a08a9e.webp",
-   "desc": "국제교류부 안녕하세요. 국립부경대학교 국제교류본부입니다. 과학기술 분야 우수 외국인 인재의 국내 연구 활동 및 장기 체류를 지원하는 K-STAR 비자트랙 에 대한 설명회 및 1:1 맞춤형 컨설팅을 개최합니다."
   }
  ]
 }

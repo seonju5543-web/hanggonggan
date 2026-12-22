@@ -3,6 +3,28 @@
  "updatedAt": "2026-12-22",
  "items": [
   {
+   "title": "대학원 신문사 2027년 편집 위원 모집",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30453&pageNo=1",
+   "postId": "30453",
+   "postedAt": "2026-12-22",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "[시설팀] 104관 전기실 개보수에 따른 도보 일부 통제 및 204관 노후 전기설비 교체에 따른 정전 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30451&pageNo=1",
+   "postId": "30451",
+   "postedAt": "2026-12-22",
+   "kind": "생활",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/c42ad00359568ce1.webp"
+  },
+  {
    "title": "2027년 종근당고촌학사 신규 입사생 모집 공고",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30447&pageNo=1",
    "postId": "30447",
@@ -422,27 +444,6 @@
    "src": "f4f8bc8f",
    "foundAt": "2026-12-01",
    "thumb": "data/news/img/2694add4947e9851.webp"
-  },
-  {
-   "title": "2026학년도 K-Culture 융합센터 개소식 개최 안내",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30377&pageNo=1",
-   "postId": "30377",
-   "postedAt": "2026-11-30",
-   "kind": "행사",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-12-01"
-  },
-  {
-   "title": "중앙대학교 언론고시반 ‘언필제(言必齊)’ 동계방학 인턴교육반원 모집",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30376&pageNo=1",
-   "postId": "30376",
-   "postedAt": "2026-11-30",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-11-30"
   }
  ]
 }

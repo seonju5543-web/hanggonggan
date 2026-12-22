@@ -3,6 +3,41 @@
  "updatedAt": "2026-12-22",
  "items": [
   {
+   "title": "2026학년도 2학기 성적 열람 및 정정 기간 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221338/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221338",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "2026학년도 전기(2027.2월) 졸업예정자 중 다전공신청자의 학점 중복인정 신청 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221336/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221336",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22",
+   "desc": "다전공 ( 부전공 , 복수․연계․융합전공 ) 이수 활성화를 위해 학점 중복인정 신청을 받고자 하니, 대상자가 누락되지않도록 철저를 기해주시기 바랍니다."
+  },
+  {
+   "title": "전북 AI-로컬페스타 콘텐츠개발사업(2차년도) 성과발표회 개최 안내 : 전북 지역 설화 기반 AI 영상 제작 전시[2026.12.23~12.24]",
+   "url": "https://www.jbnu.ac.kr/web/Board/221335/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221335",
+   "kind": "행사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/de82e5d5f12cff36.webp"
+  },
+  {
    "title": "전북대학교 의대5호관 신축 설계 제안공모 공고",
    "url": "https://www.jbnu.ac.kr/web/Board/221325/detailView.do",
    "postedAt": "2026-12-22",
@@ -429,40 +464,6 @@
    "src": "e41d3fac",
    "foundAt": "2026-12-10",
    "desc": "- 2학기 최대 활동시간 : 400시간 - 활동기간: 2027. 1. 31.(일)까지 ※ 예산 사정에 따라 활동종료일은 변경될 수 있음 * 일괄 변경 처리 완료, 별도 신청 필요 없으며 시스템 오류는 대학에서 답변…"
-  },
-  {
-   "title": "[AIX-PBL센터] 2026학년도 2학기 AIX-PBL 수업 참여자 만족도 조사 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220872/detailView.do",
-   "postedAt": "2026-12-09",
-   "postId": "220872",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "desc": "교육혁신본부 교육혁신부 안녕하세요, 국립대학육성사업 AIX-PBL센터입니다. 2026학년도 2학기 AIX-PBL 교과목의 운영 성과를 점검하고 더 나은 수업 지원 방안을 마련하기 위해 만족도 조사를 진행합니다."
-  },
-  {
-   "title": "2027학년도 1학기 학사과정 재입학 시행 공고",
-   "url": "https://www.jbnu.ac.kr/web/Board/220829/detailView.do",
-   "postedAt": "2026-12-08",
-   "postId": "220829",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[홍보] 전북국제협력진흥원 <국제기구 인턴십 2026 성과공유회 & 2027 사업설명회 개최 안내>",
-   "url": "https://www.jbnu.ac.kr/web/Board/220827/detailView.do",
-   "postedAt": "2026-12-08",
-   "postId": "220827",
-   "kind": "행사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-08",
-   "desc": "국제기구 인턴십과 국제개발협력 분야 진로에 관심 있는 여러분을 초대합니다! 🙌 2026년 국제기구 인턴들의 생생한 경험담부터 2027년 인턴십 사업 정보, 국제개발협력(ODA) 분야 진로 특강까지 한자리에서…",
-   "thumb": "data/news/img/785d60394954d62a.webp"
   }
  ]
 }
