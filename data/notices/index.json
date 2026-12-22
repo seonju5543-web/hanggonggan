@@ -3,9 +3,37 @@
  "updatedAt": "2026-12-22",
  "schools": 44,
  "files": {
+  "한국외국어대학교": {
+   "file": "n19cz03g.json",
+   "count": 60
+  },
+  "서울대학교": {
+   "file": "nsgh1oi.json",
+   "count": 34
+  },
   "연세대학교": {
    "file": "nz3ew5y.json",
-   "count": 49
+   "count": 51
+  },
+  "연세대학교 미래캠퍼스": {
+   "file": "n1if6uwu.json",
+   "count": 26
+  },
+  "광운대학교": {
+   "file": "n6xhy7d.json",
+   "count": 32
+  },
+  "서울교육대학교": {
+   "file": "n18ebv4b.json",
+   "count": 11
+  },
+  "충남대학교": {
+   "file": "nl1xm19.json",
+   "count": 20
+  },
+  "충북대학교": {
+   "file": "n16l2078.json",
+   "count": 21
   },
   "경희대학교": {
    "file": "n1w4hprp.json",
@@ -27,10 +55,6 @@
    "file": "n1tasrsl.json",
    "count": 42
   },
-  "충남대학교": {
-   "file": "nl1xm19.json",
-   "count": 19
-  },
   "전북대학교": {
    "file": "ncuyr4z.json",
    "count": 18
@@ -38,10 +62,6 @@
   "전남대학교": {
    "file": "nwqmwga.json",
    "count": 41
-  },
-  "충북대학교": {
-   "file": "n16l2078.json",
-   "count": 20
   },
   "강원대학교": {
    "file": "nlzhvsh.json",
@@ -54,10 +74,6 @@
   "계명대학교": {
    "file": "n1nel147.json",
    "count": 44
-  },
-  "연세대학교 미래캠퍼스": {
-   "file": "n1if6uwu.json",
-   "count": 25
   },
   "서강대학교": {
    "file": "n14n199r.json",
@@ -74,10 +90,6 @@
   "홍익대학교": {
    "file": "nv8pha4.json",
    "count": 24
-  },
-  "광운대학교": {
-   "file": "n6xhy7d.json",
-   "count": 30
   },
   "명지대학교": {
    "file": "ntyl0r5.json",
@@ -119,10 +131,6 @@
    "file": "n1ch7t87.json",
    "count": 22
   },
-  "한국외국어대학교": {
-   "file": "n19cz03g.json",
-   "count": 59
-  },
   "인하대학교": {
    "file": "nkeh7pq.json",
    "count": 48
@@ -138,14 +146,6 @@
   "서울시립대학교": {
    "file": "n1au199v.json",
    "count": 29
-  },
-  "서울대학교": {
-   "file": "nsgh1oi.json",
-   "count": 31
-  },
-  "서울교육대학교": {
-   "file": "n18ebv4b.json",
-   "count": 10
   },
   "동국대학교 WISE캠퍼스": {
    "file": "n2we95k.json",

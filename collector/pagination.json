@@ -237,7 +237,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://www.gachon.ac.kr/kor/7986/subview.do": {
   "ok": false,
@@ -409,7 +409,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://sejong.korea.ac.kr/koreaSejong/7906/subview.do": {
   "ok": false,
@@ -541,7 +541,7 @@
  },
  "https://www.emons.co.kr/company/notice/notice_list.php": {
   "ok": false,
-  "checkedAt": "2026-12-08"
+  "checkedAt": "2026-12-22"
  },
  "http://www.uljinsf.kr/albino/": {
   "ok": false,
@@ -561,7 +561,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://parkseoboscholarship.org/26": {
   "ok": true,
@@ -569,11 +569,11 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://www.insulationkorea.co.kr/board/charity/board_list.php": {
   "ok": false,
-  "checkedAt": "2026-12-08"
+  "checkedAt": "2026-12-22"
  },
  "https://www.suyeong.go.kr/janghak/index.suyeong": {
   "ok": false,
@@ -585,10 +585,14 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-21"
+  "checkedAt": "2026-12-22"
  },
  "https://www.pknu.ac.kr/main/163?cd=10004": {
   "ok": false,
   "checkedAt": "2026-12-18"
+ },
+ "https://www.woonkyung.or.kr/blog/categories/program1": {
+  "ok": false,
+  "checkedAt": "2026-12-22"
  }
 }
