@@ -1,393 +1,5 @@
 {
  "items": {
-  "act-1c1sf7k": {
-   "name": "[앵커사업단]초광역 대학 연합 공동 바이오 실무 부트캠프 참가자 모집",
-   "hash": "d76cccce9a96d6a3",
-   "at": "2026-12-03",
-   "readAt": "2026-12-02",
-   "cardHash": "41adad2178bb7113",
-   "summary": "중견·벤처기업 방문 줄에 원문에 없는 「등」을 빼고, 결과보고 시 증빙서류(참가 인정서 또는 수상자료 등) 제출 유의사항을 추가했습니다.",
-   "changes": [
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "add",
-     "text": "교육 종료 후 경기 시흥 SNU 센터 수료증 및 인천 바이오공정 센터 수료증 수여"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "remove",
-     "text": "경기 시흥 SNU 센터 수료증 및 인천 바이오공정 센터 수료증 수여"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 1. 23.(토) 영종도 지역문화 체험·숙박 교류"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 1. 29.(금) 품질·규제 교육 및 수료, 최종 팀 발표·시상"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "장소: 교육 협력기관 경기 시흥 SNU 제약바이오 인력양성센터, 인천 바이오 공정 인력양성센터"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "선발 규모: 강원대, 목포대, 인천대, 전북대, 충남대, 충북대 등 6개 대학 40명 참여 예정"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 바이넥스(CDMO), 대봉 LS, 인천 start park 등 중견·벤처기업 및 기관 방문"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 현직자·전문가 특강 5회"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 대학 연합 팀 프로젝트"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 프로그램 내용은 현지 기관의 상황에 따라 변동될 수 있음"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 세부 일정은 상황에 따라 변동될 수 있음"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 만족도 조사 설문서와 결과보고서는 jsa@cbnu.ac.kr로 제출"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "참가 형태: 강원대, 목포대, 인천대, 전북대, 충남대, 충북대 등 6개 대학 40명 참여 예정"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "활동 내용: 현직자·전문가 특강 5회 및 대학 연합 팀 프로젝트"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 프로그램 내용과 일정은 현지 기관의 상황에 따라 변동될 수 있음"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 결과보고 시 프로그램 결과보고서와 프로그램 만족도 설문조사 제출"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 결과보고 시 증빙서류로 참가 인정서(발급 시) 또는 수상자료 등(사진 포함) 관련 자료 제출"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-60103d724c41cd75",
-     "attach": "1. 초광역 대학 연합 공동 바이오 실무 부트캠프 모집 안내.hwpx",
-     "hash": "60103d724c41cd75",
-     "role": "mixed",
-     "formStart": "[서식]",
-     "why": "참가 계획(안) 본문 뒤에 학생이 작성하는 참가신청서·개인정보 동의서·결과보고서·만족도 조사 서식이 함께 들어 있다."
-    },
-    {
-     "file": "text-1cbf9604d5cd13eb",
-     "attach": "2. 모집 안내 포스터.pdf",
-     "hash": "1cbf9604d5cd13eb",
-     "role": "content",
-     "formStart": "",
-     "why": "부트캠프 모집 내용과 지원사항·필독사항을 담은 안내 포스터이다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "pages",
-     "file": "form-pages/act-1c1sf7k/1-form-3wh5ll-1_p4-10.pdf",
-     "name": "공고문 안 신청서 서식 (4~10쪽)",
-     "bytes": 1261109,
-     "verdict": "ok",
-     "why": "[A1]의 [서식] 이후 참가신청서·개인정보 동의서·결과보고서·세부 결과보고서 작성 요령·만족도 조사 서식이 글자 깨짐 없이 모두 들어 있다."
-    },
-    {
-     "kind": "doc",
-     "file": "docs-pdf/act-1c1sf7k/1-1._초광역_대학_연합_공동_바이오_실무_부트캠프_모집_안내.pdf",
-     "name": "1. 초광역 대학 연합 공동 바이오 실무 부트캠프 모집 안내.hwpx",
-     "bytes": 547636,
-     "verdict": "ok",
-     "why": "[A1]의 읽는 글 부분(목적·프로그램 개요·선발 개요·세부 일정·기타 사항) 1~3쪽이 빠짐없이 읽을 수 있게 들어 있다."
-    }
-   ],
-   "problems": []
-  },
-  "act-1r5afva": {
-   "name": "독서모임 ‘책으로 통(通)하다’ 62기 참여자 모집",
-   "hash": "69400513cbf3a005",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "48aacb1b948e5709",
-   "summary": "고친 것 없음",
-   "changes": [],
-   "roles": [
-    {
-     "file": "text-70798fea7f06dcde",
-     "attach": "독서모임_제62기_홍보물.pdf",
-     "hash": "70798fea7f06dcde",
-     "role": "content",
-     "formStart": "",
-     "why": "팀별 주차별 대상 도서 목록과 팀 소개를 담은 안내 홍보물로, 학생이 채워 내는 서식이 없습니다."
-    },
-    {
-     "file": "text-b3be5585c1023f3e",
-     "attach": null,
-     "hash": "b3be5585c1023f3e",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 대상·기간·신청 방법·혜택을 담은 모집 포스터입니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-09pc0wl": {
-   "name": "[추가모집] 2026 동계 성균관대학교 캄보디아 해외봉사단원 모집(사회적배려층 포함) (~12/3)",
-   "hash": "eca0b5f68e7c86de",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "c0a3c7c1737509bd",
-   "summary": "카드 내용은 원문과 대체로 맞아 그대로 두고, 포스터에 있는 협력 기관(NUBB·BTEC·현지 NGO(PPS)) 안내를 활동 내용으로 추가했습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 협력 기관은 국립바탐방대학교(NUBB), 바탐방교원양성대학(BTEC), 현지 NGO(PPS)"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-162e5f533359522f",
-     "attach": "사회적배려 대상자 범위.png",
-     "hash": "162e5f533359522f",
-     "role": "content",
-     "formStart": "",
-     "why": "사회적배려층 범주와 범주별 제출 증빙서류를 안내하는 읽는 글이며 학생이 채우는 서식이 없습니다."
-    },
-    {
-     "file": "text-9bd62c75ebad2f0a",
-     "attach": null,
-     "hash": "9bd62c75ebad2f0a",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 인원·파견 기간·주요 활동·참가비·선발 일정을 담은 모집 포스터입니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-02o0xdy": {
-   "name": "[삼성드림클래스] 2027년 대학생멘토 선발공고",
-   "hash": "a4dadd8a8e245d1e",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "245fc0ecbe40e270",
-   "summary": "서류접수 마감(12.21 22:00) 일정 줄, 누락된 서초 대면면접 일정과 1박2일 정기연수 일정을 추가했고 각 줄에 원문 근거를 붙였습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "참가 형태: 활동유형(유형1 방문+온라인, 유형2 온라인)은 중복 지원 불가하며 하나만 선택"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 서류접수 마감 12.21(월) 22:00"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 대면면접 서초 2027.1.13(수)부터"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 1박 2일 정기연수 2027.2.17(수) 11:00부터"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "참가 형태: 활동유형은 유형1(방문+온라인)과 유형2(온라인) 중 하나만 지원 가능(중복 지원 불가)"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-44236f5529fb1e99",
-     "attach": "[포스터] 2027년 삼성드림클래스 대학생멘토 선발공고.png",
-     "hash": "44236f5529fb1e99",
-     "role": "content",
-     "formStart": "",
-     "why": "선발 개요·지원자격·활동혜택·선발 일정·지원방법을 담은 모집 포스터로 학생이 채우는 서식은 없습니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-0z6hvjn": {
-   "name": "공모 [창조산업인재양성] 2026학년도 서울 앵커 창조산업인재양성 AI 콘텐츠 공모전 진행 안내",
-   "hash": "8c89a2250a82b35f",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "d2b3a035d89d7b78",
-   "summary": "휴학생 자격 줄을 사람 조건 꼴로 다듬고, 상금 줄의 '세전'을 별도 유의사항으로 옮겼으며, 빠져 있던 동점 처리 기준을 유의사항에 추가했습니다.",
-   "changes": [
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "add",
-     "text": "재학생이 대표인 팀에 팀원으로 참여하는 휴학생"
-    },
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "remove",
-     "text": "휴학생은 재학생이 대표인 팀의 팀원으로만 참여할 수 있습니다"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "add",
-     "text": "대상 1명(팀) 2,000,000원"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "add",
-     "text": "최우수상 1명(팀) 1,000,000원"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "add",
-     "text": "우수상 2명(팀) 1인당 500,000원"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "add",
-     "text": "장려상 3명(팀) 1인당 200,000원"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "remove",
-     "text": "대상 1명(팀) 2,000,000원 (세전)"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "remove",
-     "text": "최우수상 1명(팀) 1,000,000원 (세전)"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "remove",
-     "text": "우수상 2명(팀) 1인당 500,000원 (세전)"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "remove",
-     "text": "장려상 3명(팀) 1인당 200,000원 (세전)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 동점 시 가산점을 제외한 전문가 본점수 고득점작 우선"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 상금은 세전 기준"
-    }
-   ],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-0cuqev2": {
-   "name": "경남도, 청년 꿈 아카데미 ‘찾아가는 토크 콘서트’ 창원편 개최",
-   "hash": "944889fb26ddab76",
-   "at": "2026-12-02",
-   "readAt": "2026-12-02",
-   "cardHash": "058deda4f96967b5",
-   "summary": "이미 열린 행사의 결과 보도자료로 모집 내용이 없습니다. 일정 줄에서 원문에 없는 괄호 설명을 빼고, 각 줄에 원문 근거를 붙였습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 토크 콘서트는 1일 경남대학교 창조관 평화홀에서 이미 개최되었습니다"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "일정: 토크 콘서트는 1일 경남대학교 창조관 평화홀에서 이미 개최되었습니다(참가 모집이 아닌 행사 결과 보도자료입니다)"
-    }
-   ],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-04zlxm1": {
-   "name": "2026년 MG희망나눔 사회연대경제조직 육성지원사업 청년 금융교육 참여자 모집 안내",
-   "hash": "4a323e168cd2357c",
-   "at": "2026-12-03",
-   "readAt": "2026-12-03",
-   "cardHash": "0651abd6a8fb95da",
-   "summary": "고친 것 없음",
-   "changes": [],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
   "act-07b33wu": {
    "name": "[농림축산식품부] 2027 농촌창업 경진대회",
    "hash": "f187872946284639",
@@ -411,60 +23,6 @@
      "role": "content",
      "formStart": "",
      "why": "경진대회 안내 페이지(상금·평가·가점·접수 기간)를 담은 읽는 글로, 학생이 채우는 서식이 없습니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-1p6dnv9": {
-   "name": "2026 오산 e스포츠 페스타 개최에 따른 참가자 모집 안내",
-   "hash": "075e89eeee28d0ca",
-   "at": "2026-12-03",
-   "readAt": "2026-12-03",
-   "cardHash": "12e3a46e65e23e58",
-   "summary": "리그 오브 레전드·브롤스타즈 메인대회 줄을 원문 근거에 맞게 둘로 나누고 중복된 브롤스타즈 줄을 정리했으며, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 리그 오브 레전드 메인대회가 열립니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 브롤스타즈 메인대회가 열립니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "활동 내용: 메인대회로 리그 오브 레전드와 브롤스타즈 대회가 열립니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "활동 내용: 브롤스타즈 메인대회"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-a889e838906ed8bc",
-     "attach": null,
-     "hash": "a889e838906ed8bc",
-     "role": "content",
-     "formStart": "",
-     "why": "2026 오산 e스포츠 페스타 전체 일정·장소·프로그램·신청 기간을 담은 행사 포스터입니다."
-    },
-    {
-     "file": "text-d3f521c5551a19b6",
-     "attach": null,
-     "hash": "d3f521c5551a19b6",
-     "role": "content",
-     "formStart": "",
-     "why": "같은 페스타의 섀도우버스 대회 일정·방식·상금을 안내하는 포스터입니다."
     }
    ],
    "pdfs": [],
@@ -697,129 +255,6 @@
    "pdfs": [],
    "problems": []
   },
-  "act-17tqmmg": {
-   "name": "[학생성공센터] 2026 학생성공멘토링 참여사례 공모전 개최",
-   "hash": "964733c424a3b3ac",
-   "at": "2026-12-04",
-   "readAt": "2026-12-03",
-   "cardHash": "ad24c8ab91f1e96f",
-   "summary": "카드 내용이 원문과 맞아 고친 것 없음(quote만 원문 그대로 맞춤). 첨부 구분은 그대로이며, P2 사본은 서식 첫 쪽이 빠져 wrong으로 판정했습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "주제: 멘토링 과정에서의 주요 경험 및 인상 깊었던 내용"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "주제: 실제 참여 경험을 중심으로 자유롭게 내용을 구성할 수 있습니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "규격: 인스타그램 릴스는 9:16 비율, 1080 × 1920px, 30초 이상 90초 이내, MP4"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "규격: 영상 제작 시 자막 삽입을 권장합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "규격: SNS 게시 시 제목 및 자막이 잘리지 않도록 화면 구성에 유의하세요."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 인스타그램 및 영상 제작 플랫폼의 음원·이미지 등은 이용 범위를 확인하고, 공식 SNS 게시 및 홍보 활용 권한이 확보되지 않은 자료는 사용하지 마세요."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 센터 제공 사진에도 동일한 초상권 보호 기준이 적용됩니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 본인의 실제 참여 경험을 바탕으로 직접 제작해야 합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 저작권 및 초상권을 준수해야 합니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 본인의 실제 참여 경험을 바탕으로 직접 제작해야 하며, 저작권 및 초상권을 준수해야 합니다."
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-51237e6ec321f02c",
-     "attach": null,
-     "hash": "51237e6ec321f02c",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 내용·시상·참여 대상·접수 방법을 담은 공모전 포스터로 읽는 글입니다."
-    },
-    {
-     "file": "form-1y4cmt-1.docx",
-     "attach": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
-     "hash": "569f15056d3abfae",
-     "role": "mixed",
-     "formStart": "2026 학생성공멘토링참여사례 공모전 참가 신청서",
-     "why": "학생이 작성하는 참가 신청서·서약·동의 서식과 제작 규격·제출 방법·기타 사항 등 읽는 안내(Ⅴ. 유의사항)가 한 파일에 함께 있습니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "form",
-     "file": "forms-pdf/act-17tqmmg/1-2026_학생성공멘토링_참여사례_공모전_참가신청서_안내자료포함_.pdf",
-     "name": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
-     "bytes": 173124,
-     "verdict": "ok",
-     "why": "원본 A2의 신청서 서식(1~2쪽)과 Ⅴ. 유의사항(3쪽)이 표와 글자 모두 깨짐 없이 그대로 들어 있습니다."
-    },
-    {
-     "kind": "pages",
-     "file": "form-pages/act-17tqmmg/1-form-1y4cmt-1_p2-2.pdf",
-     "name": "공고문 안 신청서 서식 (2쪽)",
-     "bytes": 113197,
-     "verdict": "wrong",
-     "why": "서식 쪽 사본인데 서식의 첫 쪽(기본정보·제출정보·참가서약·개인정보 동의 앞부분)이 빠지고 서식 둘째 쪽만 들어 있습니다."
-    }
-   ],
-   "problems": [
-    {
-     "kind": "pdf-wrong",
-     "doc": "공고문 안 신청서 서식 (2쪽)",
-     "reason": "앱에 올렸던 공고문에서 뗀 서식 쪽 「공고문 안 신청서 서식 (2쪽)」이 이 공고의 문서(서식)가 아닙니다 — 서식 쪽 사본인데 서식의 첫 쪽(기본정보·제출정보·참가서약·개인정보 동의 앞부분)이 빠지고 서식 둘째 쪽만 들어 있습니다.. 이 사본은 앱에서 내렸습니다 — 학생에게는 올린 원본 파일만 보입니다.",
-     "check": "원본 첨부의 장학금 이름·기관·학년도와 쪽 내용을 확인해 주세요."
-    }
-   ],
-   "dropped": [
-    {
-     "kind": "pages",
-     "name": "공고문 안 신청서 서식 (2쪽)",
-     "verdict": "wrong",
-     "why": "서식 쪽 사본인데 서식의 첫 쪽(기본정보·제출정보·참가서약·개인정보 동의 앞부분)이 빠지고 서식 둘째 쪽만 들어 있습니다.",
-     "at": "2026-12-04"
-    }
-   ]
-  },
   "act-1cwrq8m": {
    "name": "스타트업 원스톱 지원센터 아카데미 일정 안내(12월)",
    "hash": "262feba7a4a141b7",
@@ -875,99 +310,6 @@
      "label": "유의사항",
      "kind": "remove",
      "text": "참가 형태: 강원 3DAY 과정은 일차별로 예비/초기/도약기 창업기업을 대상으로 합니다."
-    }
-   ],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-0ojntaz": {
-   "name": "[국립부경대학교] 제8회 인공지능과 미래융합기술 워크숍 개최 안내",
-   "hash": "054c17f0fb471a74",
-   "at": "2026-12-03",
-   "readAt": "2026-12-03",
-   "cardHash": "39f613f52e79b360",
-   "summary": "일정 줄을 개회사 시간과 폐회식 줄로 나누고, 빠져 있던 휴머노이드 동작학습 강연(10:10~11:10)을 추가했으며 자율주행 강연에 시간(11:10~12:10)을 덧붙였습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 10:00~10:10 개회사(배상훈 총장, 국립부경대학교)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 피지컬 AI를 위한 휴머노이드 동작학습과 교육활용 강연(10:10~11:10)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: VLA와 World Model 기반 자율주행 기술의 발전과 미래 강연(11:10~12:10)"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 16:30부터 폐회식"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "일정: 10:00 개회, 16:30 이후 폐회식"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "활동 내용: VLA와 World Model 기반 자율주행 기술의 발전과 미래 강연"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-a35d96cacdf85d4e",
-     "attach": null,
-     "hash": "a35d96cacdf85d4e",
-     "role": "content",
-     "formStart": "",
-     "why": "워크숍의 주제·일시·진행 방식·주최·주관 기관을 알리는 포스터입니다."
-    },
-    {
-     "file": "text-0958ea9b1b51e1b3",
-     "attach": null,
-     "hash": "0958ea9b1b51e1b3",
-     "role": "content",
-     "formStart": "",
-     "why": "워크숍 취지와 연사를 소개하는 초대의 글입니다."
-    },
-    {
-     "file": "text-9ab618e8d5786759",
-     "attach": null,
-     "hash": "9ab618e8d5786759",
-     "role": "content",
-     "formStart": "",
-     "why": "워크숍 당일 시간별 강연 프로그램을 안내하는 일정표입니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
-  "act-0kzq27b": {
-   "name": "2023 개벽 꿈나무 가자 세계속으로!! 우리역사문화 탐방단 모집 안내",
-   "hash": "fff59d4088929755",
-   "at": "2026-12-03",
-   "readAt": "2026-12-03",
-   "cardHash": "bc88c56c188de3fd",
-   "summary": "사이트 바닥글에서 가져온 문의 전화번호 줄을 공고 내용이 아니어서 뺐고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "문의: 063-254-8904"
     }
    ],
    "roles": [],
@@ -8033,7 +7375,417 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "act-0uj1qej": {
+   "name": "[강남청소년센터] 대학생서포터즈 포롱 6기 모집",
+   "hash": "c736105bc846aa61",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "b27706219da9074c",
+   "summary": "모집일정 중 빠져 있던 최종합격자 발표(2/24(수)) 줄을 일정에 추가했고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 최종합격자 발표 2/24(수)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-d8f036a92b8032e5",
+     "attach": null,
+     "hash": "d8f036a92b8032e5",
+     "role": "content",
+     "formStart": "",
+     "why": "모집기간·모집대상·활동내용·활동혜택·신청방법이 담긴 모집 포스터 그림으로, 학생이 채워 내는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-01ujeal": {
+   "name": "[학생생활상담센터] 2026-2학기 겨울방학 집단상담 프로그램 참여자 모집(플러스 알파 비교과 시간 인정)",
+   "hash": "82fc955e82b44cb1",
+   "at": "2026-12-23",
+   "readAt": "2026-12-18",
+   "cardHash": "6b69b3dc5e3b0b31",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-14ka7vg": {
+   "name": "[일반] [로봇특성화대학사업단] 2026학년도 동계 KW-IC 산학인턴십 참여학생 모집",
+   "hash": "39bf04ef42a1a504",
+   "at": "2026-12-23",
+   "readAt": "2026-12-18",
+   "cardHash": "e769ef118a59ef2e",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-10iy3gv": {
+   "name": "[한우리정보문화센터] 한우리 서포터즈 2기 모집",
+   "hash": "248c186dcc6d6b30",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "0997945d10943886",
+   "summary": "빠진 혜택 「서포터즈 굿즈 제공」을 더하고, 두 요건이 한 줄에 섞인 자격 줄을 「장애인복지에 관심」과 「SNS 콘텐츠 제작 가능」 두 줄로 나눴습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "장애인복지에 관심이 있는 사람"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "SNS 콘텐츠 제작이 가능한 사람"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "장애인복지에 관심이 있고 SNS 콘텐츠 제작이 가능한 사람"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "서포터즈 굿즈 제공"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-84b23ef675ea4f2c",
+     "attach": null,
+     "hash": "84b23ef675ea4f2c",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·일정·신청 방법을 담은 모집 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0sgttby": {
+   "name": "이주상 교수님(의학과,인공지능학과) 연구실 학부생 연구 인턴 프로그램 참가자 모집 (~12/31)",
+   "hash": "1b20ece047f09682",
+   "at": "2026-12-23",
+   "readAt": "2026-12-18",
+   "cardHash": "5819f39585f7c7d0",
+   "summary": "접수 방법 줄을 이메일 제출과 접수 이메일 주소로 나누고, 문의 줄의 근거를 원문 문장으로 맞췄으며 나머지는 원문과 같아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "이력서를 작성해 이메일로 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "접수 이메일: joosang.lee@skku.edu"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "이력서를 작성해 이메일(joosang.lee@skku.edu)로 제출"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 궁금한 점은 지원 이메일(위의 메일)로 문의"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "문의: joosang.lee@skku.edu"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-d64d78f7bf27626f",
+     "attach": null,
+     "hash": "d64d78f7bf27626f",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·지원 대상·지원 방법을 담은 포스터 그림에서 읽은 글자로, 읽는 글입니다."
+    },
+    {
+     "file": "form-t4kkeg-1.hwp",
+     "attach": "이력서.2027.v1.hwp",
+     "hash": "c8574e3bb069f621",
+     "role": "form",
+     "formStart": "",
+     "why": "지원자가 직접 채워 내는 이력서 양식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/act-0sgttby/1-이력서.2027.v1.pdf",
+     "name": "이력서.2027.v1.hwp",
+     "bytes": 103797,
+     "verdict": "ok",
+     "why": "원본 A2 이력서 양식의 1쪽 인적·학력·경력·과외활동 표와 2쪽 연구 계획 칸·서약 문구가 깨짐 없이 그대로 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "act-1ugojfq": {
+   "name": "[GenRank] GenRank 개발·영상 공모전",
+   "hash": "06dc41b5c46c2dfd",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "6558a2694a7da98c",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-af29fe089df48a8c",
+     "attach": null,
+     "hash": "af29fe089df48a8c",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전의 총상금·트랙·접수 기간을 알리는 포스터 그림으로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1nlf2mo": {
+   "name": "2027. 청년 네트워크 기획단 '청량' 모집 안내",
+   "hash": "597f9bfed11e46a4",
+   "at": "2026-12-23",
+   "readAt": "2026-12-22",
+   "cardHash": "91ba1f9dd77c4496",
+   "summary": "자격 줄의 나이에 원문에 없는 「만」을 빼고 19~34세로 고쳤으며, 합격 발표 시기를 원문대로 2-3월로 맞췄습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "19~34세 청년"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "만 19~34세 청년"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 합격 발표 2-3월(예정)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 합격 발표 2~3월(예정)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-ec1af82facdd1750",
+     "attach": null,
+     "hash": "ec1af82facdd1750",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·대상·인원·선발 절차·혜택을 담은 모집 포스터로 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1oyryhx": {
+   "name": "[스포츠재활 연구실] 만성 발목 불안정성 대상 감각-인지 기반 발목 재활운동 연구 참여자 모집",
+   "hash": "4b7f38130e01ea79",
+   "at": "2026-12-23",
+   "readAt": "2026-12-22",
+   "cardHash": "03b385e0152ce0f4",
+   "summary": "접수 방법의 중복된 링크 줄을 정리하고, 혜택 칸의 연구 내용 줄을 포스터의 참여혜택 문구로 바꾸었으며, 활동 내용 줄을 사실 하나씩으로 나누었습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "4주간의 전문적인 첨단 재활 트레이닝 프로그램 제공"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "감각-인지 기반 개인 맞춤형 발목 재활 운동 프로그램 제공"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "포스터의 QR코드 또는 접속 링크를 통해 발목 기능 점수 설문에 참여"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "포스터의 QR코드 또는 온라인 링크(https://docs.google.com/forms/d/e/1FAIpQLSe6WT5bAHmrRezCis9sD1NFMHOiHvCdponnetLnl5QOpNeKhg/viewform)로 발목 기능 점수 설문에 참여"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 감각-인지 기반 개인 맞춤형 발목 재활 운동 프로그램 참여"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 실험 전 및 실험 후 발목 기능 평가"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 설문 완료 후 실험 참여가 가능한 분께 개별적으로 연락"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 감각-인지 기반 개인 맞춤형 발목 재활 운동 프로그램 참여 및 실험 전·후 발목 기능 평가"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 설문 완료 후 실험 참여가 가능한 사람에게만 개별적으로 연락"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-759e316fef4242be",
+     "attach": null,
+     "hash": "759e316fef4242be",
+     "role": "content",
+     "formStart": "",
+     "why": "연구 참여자 모집 대상·내용·혜택·참여 방법을 안내하는 포스터 그림으로 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-05ombdu": {
+   "name": "2027 부천시청소년센터 청소년 참여자치조직ㆍ동아리 참가자 모집",
+   "hash": "7d06449a65612e7d",
+   "at": "2026-12-23",
+   "readAt": "2026-12-22",
+   "cardHash": "ab948e8506068a57",
+   "summary": "활동 내용 줄들을 포스터 원문에 근거가 있는 내용만 남도록 다듬고(청포도의 모니터링·간담회, 사회참여동아리의 환경보호 등 다른 줄에 걸친 해시태그 정리), 포스터의 학내 동아리 연계 가능 안내를 참가 형태로 추가했습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "2027년 기준 1989~2014년생이면 누구나 지원할 수 있습니다"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "2027년 기준 1989~2014년생이면 누구나 지원 가능"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 부천시청소년참여위원회 — 부천시 청소년 정책·사업 모니터링, 청소년 정책 제안, 정책 간담회"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 청소년운영위원회 청포도 — 우리가 만드는 청소년센터, 의견 반영"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 청소년사회참여동아리 — 청소년 기획활동 운영, 재능나눔"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 청년문화예술동아리 — 기획공연, 밴드"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 청년활동가 레벨업 — 청년/대학생 자치조직, 청소년 성장 지원"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "참가 형태: 학내 동아리와 연계해 참여할 수 있습니다"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 부천시청소년참여위원회 — 부천시 청소년 정책·사업 모니터링, 정책 제안, 정책 간담회"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 청소년운영위원회 청포도 — 청소년센터 운영 의견 반영, 모니터링·간담회"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 청소년사회참여동아리 — 청소년 기획활동 운영, 재능나눔, 환경보호·업사이클링, 청소년 놀이문화 기획"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 청년문화예술동아리 — 기획공연, 밴드, 랩/보컬, 연극"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 청년활동가 레벨업 — 청년/대학생 자치조직, 청소년 성장 지원, 청소년 프로그램 기획·지도"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-9b3ac7867e73533b",
+     "attach": null,
+     "hash": "9b3ac7867e73533b",
+     "role": "content",
+     "formStart": "",
+     "why": "부천시청소년센터의 참여자치조직·동아리 모집 분야와 분야별 대상 연령을 안내하는 포스터 그림으로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-22"
+ "updatedAt": "2026-12-23"
 }
