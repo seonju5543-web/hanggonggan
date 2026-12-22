@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-23",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -754,31 +754,6 @@
     "at": "2026-12-09"
    }
   ],
-  "act-0f7lh21": [
-   {
-    "file": "act-0f7lh21/1-_첨부1_2027년_종로청년창업센터_입주경진대회_신청서_및_사업계획서.pdf",
-    "name": "[첨부1] 2027년 종로청년창업센터 입주경진대회 신청서 및 사업계획서.hwp",
-    "pages": 3,
-    "bytes": 144609,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "ab097708a61089ac",
-    "at": "2026-12-09"
-   },
-   {
-    "file": "act-0f7lh21/2-2027년_종로청년창업센터_입주경진대회_공고문.pdf",
-    "name": "2027년 종로청년창업센터 입주경진대회 공고문.pdf",
-    "pages": 9,
-    "bytes": 2234862,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "541e8578e3dde9a3",
-    "at": "2026-12-09"
-   }
-  ],
   "act-0841lid": [
    {
     "file": "act-0841lid/1-YCU_숏폼_공모전_공모_안내.pdf",
@@ -1098,44 +1073,6 @@
     "at": "2026-12-18"
    }
   ],
-  "auto-5menuid100ptabno5siteno2-0wucgq1": [
-   {
-    "file": "auto-5menuid100ptabno5siteno2-0wucgq1/1-붙임1._2026학년도_2학기_동계방학_국가근로장학금_사전교육_자료.pdf",
-    "name": "붙임1. 2026학년도 2학기(동계방학) 국가근로장학금 사전교육 자료.pdf",
-    "pages": 60,
-    "bytes": 4853995,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "9927842382b82565",
-    "at": "2026-12-19"
-   },
-   {
-    "file": "auto-5menuid100ptabno5siteno2-0wucgq1/2-붙임4._2026학년도_동계방학_국가근로장학생_매뉴얼_학생용_.pdf",
-    "name": "붙임4. 2026학년도 동계방학 국가근로장학생 매뉴얼(학생용).pdf",
-    "pages": 9,
-    "bytes": 319034,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "d852d0b539dcb47c",
-    "at": "2026-12-19"
-   },
-   {
-    "file": "auto-5menuid100ptabno5siteno2-0wucgq1/3-붙임5._부정근로방지_안내_자료.pdf",
-    "name": "붙임5. 부정근로방지 안내 자료.pdf",
-    "pages": 2,
-    "bytes": 570521,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "e5be2ca2d8162fdd",
-    "at": "2026-12-19"
-   }
-  ],
   "auto-jong659275466artclviewdo": [
    {
     "file": "auto-jong659275466artclviewdo/1-제31회_재_부산진구장학회_일반장학생_선발계획_공고문_신청서_포함_.pdf",
@@ -1243,18 +1180,43 @@
     "at": "2026-12-22"
    }
   ],
-  "act-12m87m5": [
+  "auto-q1brddate20261209brdseq8": [
    {
-    "file": "act-12m87m5/1-평화문화진지-10주년-기념-사업-공연-창_제작-작품-공모-공고문.pdf",
-    "name": "평화문화진지-10주년-기념-사업-공연-창·제작-작품-공모-공고문.pdf",
-    "pages": 0,
-    "bytes": 103929,
+    "file": "auto-q1brddate20261209brdseq8/1-보잉장학금_지도교수_추천서_이름_학번_.pdf",
+    "name": "보잉장학금_지도교수_추천서(이름_학번).hwpx",
+    "pages": 1,
+    "bytes": 57247,
     "fonts": "ko-nanum-1",
-    "kept": null,
+    "kept": 1,
     "mk": 4,
-    "asIs": true,
-    "srcHash": "bbdaec6012cecb7c",
-    "at": "2026-12-22"
+    "srcHash": "c242bf44661438ec",
+    "at": "2026-12-23"
+   }
+  ],
+  "kosaf-2000390001": [
+   {
+    "file": "kosaf-2000390001/1-2027년_제18회_행복영도장학회_장학생_선발_공고문.pdf",
+    "name": "2027년 제18회 행복영도장학회 장학생 선발 공고문.hwpx",
+    "pages": 18,
+    "bytes": 1203818,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "b1def9c29a8f8e85",
+    "at": "2026-12-23"
+   }
+  ],
+  "kosaf-2000386004": [
+   {
+    "file": "kosaf-2000386004/1-2027._일반장학생선발_홈페이지_공고_신청서포함_1_.pdf",
+    "name": "2027. 일반장학생선발 홈페이지 공고(신청서포함) (1).hwp",
+    "pages": 11,
+    "bytes": 480660,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "d401abe7ecd470c2",
+    "at": "2026-12-23"
    }
   ]
  },
@@ -1274,16 +1236,6 @@
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
-  "act-0kzq27b|참가자 모집 공고문(2023개벽꿈나무 역사문화탐방단)최종.hwp": {
-   "at": "2026-12-21",
-   "why": "주소 없음(모르는 내려받기 스크립트)",
-   "mk": 4
-  },
-  "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
-   "at": "2026-12-21",
-   "why": "주소 없음(모르는 내려받기 스크립트)",
-   "mk": 4
-  },
   "auto-2675viewdocurrentpageno1|동문교수회 장학생 선발 공고-2026.hwp": {
    "at": "2026-12-04",
    "verdict": "broken",
@@ -1293,7 +1245,7 @@
    "review": true
   },
   "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
-   "at": "2026-12-20",
+   "at": "2026-12-23",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
