@@ -66,6 +66,8 @@ const st = { member: null, gating: null, freeLeft: { team_apply: 0, team_scout: 
 /* (재설계 R3) 새 소식 · 빈 꼴 · 모자람 · 성사 확인을 재는 손잡이 — offers: 신청 목록을 바꾼다(없으면 받은 지원 하나) · cmMine: 내 글의 댓글 수 · ledgerMore: 장부에 더할 줄 ·
    noTeams: 모집 글 0 · gtReqs: 자동 매칭 신청 목록 · failMsg: st.fail 의 까닭(기본 claim_exists) */
 st.offers = null; st.cmMine = null; st.ledgerMore = []; st.noTeams = false; st.gtReqs = []; st.failMsg = null; st.newPost = false;
+/* (R3 검토) delay: 표·서버 함수 이름 → 그만큼 늦게 답한다(망이 느릴 때 — 올리는 중에 X · 새 소식 확인이 기다리는 동안) · refZero: 공고 시트 「이야기」 줄의 댓글 0 */
+st.delay = {}; st.refZero = false;
 const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
@@ -97,6 +99,7 @@ const VIEWS = {
     /* 새 소식(S12)이 묻는 내 글의 댓글 수(select=id,comment_count) — st.cmMine 이 정한다(없으면 빈 목록) */
     if (/(?:^|&)select=id,comment_count(?:&|$)/.test(q)) return st.cmMine || [];
     if (st.cmMine && /(?:^|&)mine=is\.true(?:&|$)/.test(q)) return st.cmMine.map((m) => Object.assign({}, POST11, { id: m.id, comment_count: m.comment_count, mine: true }));   // 「내 글」 목록도 같은 숫자
+    if (st.refZero && /(?:^|&)ref_kind=eq\./.test(q)) return [Object.assign({}, POST11, { comment_count: 0 })];   // 공고 시트 「이야기」 줄 — 댓글 0 인 글(R3 검토 · D18)
     const list = (st.manyPosts ? [POST11, ...Array.from({ length: st.manyPosts }, (_, i) => fillerPost(101 + i))] : [POST11]).map(voted);
     return st.newPost && /(?:^|&)board_id=eq\.1(?:&|$)/.test(q) ? [NEW_POST, ...list] : list;   // 방금 올린 글은 그 게시판 맨 위(끌어올린 순)
   },
@@ -195,13 +198,13 @@ function startFake() {
         if (p.startsWith('/storage/v1/object/social-private/')) return send(200, { Key: p });
         const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
         if (m && st.fail === m[1]) { st.fail = null; const msg = st.failMsg || 'claim_exists'; st.failMsg = null; return send(400, { code: 'P0001', message: msg, details: `Failing row contains (${RRN})` }); }
-        if (m) return send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null);
+        if (m) { const out = () => send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null); const d = st.delay[m[1]]; return d ? setTimeout(out, d) : out(); }
         const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
         /* 새 소식 확인(60초마다 · 내 글 댓글 수)은 이 한 번을 가져가지 않는다 — 그 틈에 뒤에서 물으면 화면 검사가 우연히 초록·빨강이 된다(R3).
            st.failHold 면 검사가 풀 때까지 계속 못 받는다(같은 물음을 뒤에서도 하는 표 — 신청 목록) */
         const poll = v && v[1] === 'cm_posts_v' && /(?:^|&)select=id,comment_count(?:&|$)/.test(decodeURIComponent(query));
         if (v && st.failView === v[1] && !poll) { if (!st.failHold) st.failView = null; return send(500, { message: 'boom' }); }   // 표 하나를 한 번 못 받게 한다(못 받은 것과 없는 것을 가르는지 본다)
-        if (v && VIEWS[v[1]] && req.method === 'GET') return send(200, VIEWS[v[1]](decodeURIComponent(query)));
+        if (v && VIEWS[v[1]] && req.method === 'GET') { const out = () => send(200, VIEWS[v[1]](decodeURIComponent(query))); const d = st.delay[v[1]]; return d ? setTimeout(out, d) : out(); }
         if (v && req.method === 'GET') return send(200, []);
         return send(200, []);
       });
@@ -947,6 +950,23 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.waitForTimeout(800);
     ok(!!schId && await page.isVisible('#detail-sheet .sc-attach'), '장학 시트 맨 아래에 커뮤니티 줄이 붙는다', schId);
     ok(/이야기/.test(await page.innerText('#detail-sheet .sc-attach')) && !/팀원 모집/.test(await page.innerText('#detail-sheet .sc-attach')), '… 장학 시트에는 「이야기」만(팀원 모집은 활동 공고에)');
+    {
+      /* 🔴 공고 시트 아래 커뮤니티 줄은 승인 화면이다(D18 — 둘째 줄의 색·글자를 바꾸려면 시안을 먼저 보여 준다 · R3 검토 — R3 가 시안 없이 진하게·0 숨김으로 바꿨다).
+         둘째 줄은 옅은 글자(--text-weak) · 「댓글 n · 언제」(0 이어도 「댓글 0」) — 커뮤니티 안 목록의 S3·S14(0 숨김 · --text-sub)를 여기로 옮기지 않는다 */
+      st.refZero = true;
+      await page.evaluate((id) => openDetail(id), schId);
+      await page.waitForTimeout(900);
+      st.refZero = false;
+      const d18 = await page.evaluate(() => {
+        const s = document.querySelector('#detail-sheet .sc-attach-row small');
+        const hex = getComputedStyle(document.documentElement).getPropertyValue('--text-weak').trim();
+        const rgb = hex.replace(/^#(..)(..)(..)$/, (m, r, g, b) => `rgb(${parseInt(r, 16)}, ${parseInt(g, 16)}, ${parseInt(b, 16)})`);
+        return s ? [s.textContent.trim().replace(/ · .*$/, ' · …'), getComputedStyle(s).color === rgb] : null;
+      });
+      eq(d18, ['댓글 0 · …', true], '🔴 (D18 승인 화면) 공고 시트 아래 「이야기」 줄 둘째 줄은 그대로 — 「댓글 0 · …」(0 도 보인다) · 옅은 글자(--text-weak) · 바꾸려면 시안을 먼저', d18);
+      await page.evaluate((id) => openDetail(id), schId);   // 아래 검사는 댓글 1 인 줄로
+      await page.waitForTimeout(900);
+    }
     {
       /* 공고 시트에서 연 글 → ‹ = 그 공고 시트, 보던 자리(재설계 R1 · S13 「뒤로 = 온 곳」 · BD-05 받아들임) */
       await page.waitForTimeout(500);
@@ -1964,6 +1984,195 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         eq([empty, await cp.evaluate(() => currentScreen)], [['아직 모집 글이 없어요대외활동 보기', 0], 'activities'],
           '🔴 (S9) 모집 글이 없으면 「아직 모집 글이 없어요」 + 다른 길 「대외활동 보기」(쓰기 알약과 같은 단추를 되풀이하지 않는다) · 누르면 대외활동으로');
       }
+      /* ── (R3 검토) 아래는 검토에서 찾은 결함의 잠금 — 커뮤니티 게시판 「인기」에서 시작한다 ── */
+      await cp.click('.nav-item[data-nav="community"]');
+      await cp.waitForTimeout(900);
+      if (await cp.evaluate(() => sc.tab !== 'board')) { await cp.click('.sc-tabs .sc-tab[data-v="board"]'); await cp.waitForTimeout(700); }
+      if (await cp.evaluate(() => cm.pick !== 'hot')) { await cp.click('#cm-boards .chip[data-v="hot"]'); await cp.waitForTimeout(700); }
+      await cp.waitForTimeout(2700);   // 앞 알림이 내려가야 쓰기 알약이 보인다
+      {
+        /* (S7) 쓰기 알약 글자는 고른 칩을 따른다 — 합격 후기 게시판 칩이면 「후기 쓰기」 · 인기면 「글쓰기」(칩을 바꾸는 길 cmPick 은 scRenderTab 을 지나지 않는다 — R3 는 글자를 안 바꿨다) */
+        await cp.evaluate(() => { cm.boards.push({ id: 6, slug: 'review', name: '합격 후기', description: null, kind: 'official', partition: false, qna: false, review: true, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false }); cmRender(); });
+        await cp.waitForTimeout(600);
+        await cp.click('#cm-boards .chip[data-v="6"]');
+        await cp.waitForTimeout(600);
+        const review = await cp.evaluate(() => document.getElementById('sc-fab').textContent);
+        await cp.click('#cm-boards .chip[data-v="hot"]');
+        await cp.waitForTimeout(600);
+        const hot = await cp.evaluate(() => document.getElementById('sc-fab').textContent);
+        await cp.evaluate(() => { cm.boards = cm.boards.filter((b) => b.id !== 6); cmRender(); });
+        await cp.waitForTimeout(500);
+        eq([review, hot], ['후기 쓰기', '글쓰기'], '🔴 (S7 · R3 검토) 칩을 바꾸면 쓰기 알약 글자도 — 합격 후기 게시판 「후기 쓰기」 · 인기 「글쓰기」');
+      }
+      {
+        /* (S7) 고른 게시판도 쓰던 글처럼 — 「어느 게시판에」에서 질문게시판을 고르고 X 로 닫았다 다시 열면 그 게시판(제목 · 칩) 그대로(전에는 첫 게시판으로 돌아가 다른 곳에 올라갔다) */
+        await cp.click('#sc-fab');
+        await cp.waitForTimeout(600);
+        await cp.click('#cm-wboard .chip[data-v="2"]');
+        await cp.waitForTimeout(200);
+        await cp.click('#screen-cwrite .sub-back');
+        await cp.waitForTimeout(500);
+        await cp.click('#sc-fab');
+        await cp.waitForTimeout(600);
+        const kept = await cp.evaluate(() => [(document.querySelector('#cm-wboard .chip.active') || { dataset: {} }).dataset.v || null, document.getElementById('cwrite-h').textContent]);
+        /* 칸 이름은 이름표 하나 — 연락처 줄이 떠도 「내용」(라벨 안의 글자가 이름에 섞이지 않는다) · 연락처 줄은 보일 때만 설명(aria-describedby) */
+        await cp.fill('#cm-body', '010-1234-5678 로 연락 주세요');
+        const named = [await cp.getByRole('textbox', { name: '내용', exact: true }).count(), await cp.evaluate(() => document.getElementById('cm-body').getAttribute('aria-describedby'))];
+        await cp.fill('#cm-body', '');
+        named.push(await cp.evaluate(() => document.getElementById('cm-body').getAttribute('aria-describedby')));
+        /* 긴 게시판 이름(학생 게시판은 20자까지) — 320px 에서도 머리줄 제목이 X·「올리기」와 겹치지 않는다(제목이 말줄임으로 준다) */
+        await cp.setViewportSize({ width: 320, height: 700 });
+        await cp.evaluate(() => { document.getElementById('cwrite-h').textContent = '아주아주 긴 학생 게시판 이름 스무자까지'; });
+        await cp.waitForTimeout(150);
+        const over = await cp.evaluate(() => {
+          const box = (s) => document.querySelector(s).getBoundingClientRect();
+          const x = box('#screen-cwrite .sub-back'), h = box('#cwrite-h'), g = box('#sc-write-go');
+          const o = (a, c) => Math.max(0, Math.min(a.right, c.right) - Math.max(a.left, c.left));
+          return [Math.round(o(x, h)), Math.round(o(g, h)), g.right <= innerWidth + 0.5];
+        });
+        await cp.setViewportSize({ width: 390, height: 900 });
+        await cp.click('#screen-cwrite .sub-back');
+        await cp.waitForTimeout(500);
+        eq([kept, named, over], [['2', '질문게시판'], [1, 'cm-body-contact', null], [0, 0, true]],
+          '🔴 (S7 · R3 검토) 쓰기 화면 — 고른 게시판은 다시 열어도 그대로 · 칸 이름은 「내용」 하나(연락처 줄은 보일 때만 설명) · 320px 긴 게시판 이름도 X·「올리기」와 겹침 0');
+      }
+      {
+        /* (S7 · W07) 쓰기 화면에서 지갑 전체에 다녀와도 쓰기 화면이 산다 — 현상금 글 · 모자람 → 「토큰 받는 법」 → 지갑 시트 「지갑 전체」 → ‹ → 토큰을 채우고 「올리기」 →
+           값 확인 시트 → 올라간다(전에는 덮일 때 놓은 쓰기 설정을 되잡지 않아 「올리기」·값 확인 시트의 주 단추가 아무 일도 안 했다) */
+        await cp.click('#cm-boards .chip:has-text("질문게시판")');
+        await cp.waitForTimeout(700);
+        st.free = 1;
+        await cp.evaluate(() => scLoadWallet());
+        await cp.click('#sc-fab');
+        await cp.waitForTimeout(600);
+        await cp.fill('#cm-title', '현상금 거는 질문');
+        await cp.fill('#cm-body', '아시는 분 알려 주세요');
+        await cp.click('#cm-bounty .chip[data-v="5"]');
+        await cp.click('#sc-write-go');
+        await cp.waitForTimeout(400);
+        const short0 = await cp.evaluate(() => !!document.querySelector('#detail-sheet.show .sc-short [data-sc="short-earn"]'));
+        if (short0) await cp.click('#detail-sheet [data-sc="short-earn"]');
+        await cp.waitForTimeout(500);
+        if (await cp.$('#detail-sheet.show [data-sc="wallet-all"]')) await cp.click('#detail-sheet [data-sc="wallet-all"]');
+        await cp.waitForTimeout(800);
+        const atWallet = await cp.evaluate(() => currentScreen);
+        await cp.click('#screen-cwallet .sub-back');
+        await cp.waitForTimeout(900);
+        const backAt = await cp.evaluate(() => currentScreen);
+        await cp.evaluate(() => closeSheet());   // 지갑 전체로 가던 그 지갑 시트가 다시 떠 있다 — 내린다
+        await cp.waitForTimeout(400);
+        st.free = 30;
+        await cp.evaluate(() => scLoadWallet());
+        const pc0 = rpcs('post_create').length;
+        await cp.click('#sc-write-go');
+        await cp.waitForTimeout(500);
+        const commit = await cp.evaluate(() => ((document.querySelector('#detail-sheet.show [data-sc="write-commit"]') || {}).textContent || '').trim());
+        if (commit) await cp.click('#detail-sheet [data-sc="write-commit"]');
+        await cp.waitForTimeout(900);
+        eq([short0, atWallet, backAt, commit, rpcs('post_create').length - pc0, ((lastRpc('post_create') || {}).body || {}).p_bounty, await cp.evaluate(() => currentScreen)],
+          [true, 'cwallet', 'cwrite', '토큰 5개 쓰고 올리기', 1, 5, 'community'],
+          '🔴 (S7 · W07 · R3 검토) 쓰기 화면 → 모자람 → 토큰 받는 법 → 지갑 전체 → ‹ 로 돌아와도 「올리기」가 값 확인 시트를 열고(「토큰 5개 쓰고 올리기」) 글이 한 번 올라간다');
+        st.newPost = false;
+        /* 꼴이 깨졌으면(쓰기 화면에 남음) 아래 검사가 이어지게 목록으로 — 위 대조는 이미 빨갛다 */
+        await cp.evaluate(() => { if (document.getElementById('detail-sheet').classList.contains('show')) closeSheet(); });
+        if (await cp.evaluate(() => currentScreen !== 'community')) { await cp.click('#screen-cwrite .sub-back').catch(() => {}); await cp.waitForTimeout(500); }
+      }
+      {
+        /* (S7) 올리는 중에 X 로 닫아도 올라간 글은 마무리한다 — 알림 「글을 올렸어요」 · 쓰던 글을 지운다(다시 열면 빈 칸 · 남기면 같은 글이 두 번 나간다) */
+        await cp.waitForTimeout(2700);
+        await cp.click('#cm-boards .chip:has-text("자유게시판")');
+        await cp.waitForTimeout(700);
+        st.delay.post_create = 1200;
+        await cp.click('#sc-fab');
+        await cp.waitForTimeout(600);
+        await cp.fill('#cm-title', '느린 망에서 올린 글');
+        await cp.fill('#cm-body', '올리는 중에 닫았어요');
+        const pc0 = rpcs('post_create').length;
+        await cp.click('#sc-write-go');
+        await cp.waitForTimeout(150);
+        await cp.click('#screen-cwrite .sub-back');
+        await cp.waitForTimeout(1500);
+        const told = await cp.evaluate(() => [document.getElementById('toast').classList.contains('show'), document.getElementById('toast').innerText, currentScreen]);
+        st.delay.post_create = 0;
+        await cp.waitForTimeout(2700);
+        await cp.click('#sc-fab');
+        await cp.waitForTimeout(600);
+        const again = [await cp.inputValue('#cm-title'), await cp.inputValue('#cm-body')];
+        await cp.click('#screen-cwrite .sub-back');
+        await cp.waitForTimeout(500);
+        st.newPost = false;
+        eq([rpcs('post_create').length - pc0, told[0], /글을 올렸어요/.test(told[1]), told[2], again], [1, true, true, 'community', ['', '']],
+          '🔴 (S7 · R3 검토) 올리는 중에 X 로 닫아도 올라간 글은 마무리 — 알림 「글을 올렸어요」 · 쓰던 글을 지운다(다시 열면 빈 칸)', told);
+      }
+      {
+        /* (S7) 쓰기 알약을 빨리 두 번 눌러도(게시판 표를 받는 동안) 쓰기 화면은 하나 — X 한 번에 목록으로(기다리는 동안 잠근다) */
+        await cp.evaluate(() => { cm.boards = null; const f = document.getElementById('sc-fab'); f.click(); f.click(); });
+        await cp.waitForTimeout(900);
+        const depth = await cp.evaluate(() => [currentScreen, sc.nav.length]);
+        await cp.click('#screen-cwrite .sub-back');
+        await cp.waitForTimeout(500);
+        eq([depth, await cp.evaluate(() => currentScreen)], [['cwrite', 1], 'community'], '🔴 (S7 · R3 검토) 쓰기 알약 두 번 누름 — 쓰기 화면은 하나(X 한 번에 목록)');
+        if (await cp.evaluate(() => currentScreen !== 'community')) { await cp.click('#screen-cwrite .sub-back').catch(() => {}); await cp.waitForTimeout(500); }   // 깨졌으면 아래 검사가 이어지게
+      }
+      {
+        /* (W07) 닉네임 바꾸기에서 모자라 「토큰 받는 법」에 다녀와도 친 닉네임·학과는 그대로(쓰던 칸) */
+        st.free = 1;
+        await cp.evaluate(() => scLoadWallet());
+        await cp.click('#sc-purse');
+        await cp.waitForTimeout(500);
+        await cp.click('#detail-sheet .sc-who [data-sc="edit-me"]');
+        await cp.waitForTimeout(300);
+        await cp.fill('#sc-nick', '새이름이');
+        await cp.fill('#sc-dept', '경영학과');
+        const nshort = await cp.evaluate(() => !!document.querySelector('#detail-sheet .sc-short [data-sc="short-earn"]'));
+        if (nshort) await cp.click('#detail-sheet [data-sc="short-earn"]');
+        await cp.waitForTimeout(500);
+        if (await cp.$('#detail-sheet.show [data-sc="back"]')) await cp.click('#detail-sheet [data-sc="back"]');
+        await cp.waitForTimeout(400);
+        const typed = await cp.evaluate(() => [(document.getElementById('sc-nick') || {}).value, (document.getElementById('sc-dept') || {}).value]);
+        await cp.evaluate(() => { closeSheet(); scDraftClear('sc:prof:'); });
+        st.free = 30;
+        await cp.evaluate(() => scLoadWallet());
+        await cp.waitForTimeout(400);
+        eq([nshort, typed], [true, ['새이름이', '경영학과']], '🔴 (W07 · R3 검토) 닉네임 바꾸기 — 모자라 「토큰 받는 법」에 다녀와도 친 닉네임·학과가 그대로');
+      }
+      {
+        /* (BD-12) 지갑 전체에서 당겨서 새로고침이 한 번 못 받아도 알던 지갑을 버리지 않는다 — 잔액 그대로 · 머리줄 토큰 알약 그대로(전에는 먼저 비워 화면이 오류 한 줄 · 알약이 숨었다) */
+        await cp.click('#sc-purse');
+        await cp.waitForTimeout(500);
+        await cp.click('#detail-sheet [data-sc="wallet-all"]');
+        await cp.waitForTimeout(900);
+        st.fail = 'wallet_me'; st.failMsg = 'boom';
+        await cp.evaluate(async () => {
+          appScrollTo(0);
+          const send = (type, y) => { const t = new Touch({ identifier: 1, target: document.body, clientX: 195, clientY: y });
+            document.dispatchEvent(new TouchEvent(type, { touches: type === 'touchend' ? [] : [t], changedTouches: [t], bubbles: true, cancelable: true })); };
+          send('touchstart', 140); await new Promise((r) => setTimeout(r, 30));
+          send('touchmove', 260); await new Promise((r) => setTimeout(r, 30));
+          send('touchmove', 380); await new Promise((r) => setTimeout(r, 30));
+          send('touchend', 380);
+        });
+        await cp.waitForTimeout(1500);
+        const kept = await cp.evaluate(() => [!!sc.wallet, !!document.querySelector('#cwallet-body .sc-balance'), !document.getElementById('sc-purse').hidden]);
+        const asked = st.fail === null;
+        st.fail = null; st.failMsg = null;
+        await cp.click('#screen-cwallet .sub-back');
+        await cp.waitForTimeout(600);
+        await cp.evaluate(() => closeSheet());   // 지갑 전체로 가던 지갑 시트가 다시 떠 있다 — 내린다
+        await cp.waitForTimeout(400);
+        eq([asked, kept], [true, [true, true, true]], '🔴 (BD-12 · R3 검토) 지갑 전체에서 당겨 새로고침이 못 받아도 잔액 화면·머리줄 토큰 알약 그대로(알던 지갑을 먼저 비우지 않는다)');
+      }
+      {
+        /* (S7) 로그아웃하면 쓰기 알약도 숨는다 — 로그인 문턱 위에 지난 계정의 알약이 떠 있지 않다(🔴 이 컨텍스트의 마지막 검사 — 로그아웃한다) */
+        await cp.waitForTimeout(2700);
+        const before = await cp.evaluate(() => { const f = document.getElementById('sc-fab'); return !f.hidden && getComputedStyle(f).display !== 'none'; });
+        await cp.evaluate(() => { authClear(); showScreen('home'); });
+        await cp.waitForTimeout(300);
+        await cp.click('.nav-item[data-nav="community"]');
+        await cp.waitForTimeout(700);
+        const after = await cp.evaluate(() => { const f = document.getElementById('sc-fab'); return [!!document.querySelector('#community-body [data-sc="login"]'), f.hidden, getComputedStyle(f).display]; });
+        eq([before, after], [true, [true, true, 'none']], '🔴 (S7 · R3 검토) 로그아웃한 뒤 커뮤니티 — 로그인 문턱만 · 쓰기 알약은 없다(눌러도 아무 일 없는 단추가 남지 않는다)');
+      }
       await cctx.close();
     }
 
@@ -2040,6 +2249,40 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         ['토큰 20개가 들어왔어요 · 합격 인증', '내역'], '🔴 (S12 · W10) 그새 들어온 토큰 — 커뮤니티를 열 때 알림 하나(「토큰 20개가 들어왔어요 · 합격 인증」 · 「내역」)');
       await lctx.close();
       st.offers = null; st.cmMine = null; st.ledgerMore = [];
+    }
+    {
+      /* (S12 · R3 검토) 새 소식 확인 고리는 늘 하나 — 확인이 서버를 기다리는 사이(망이 나쁘면 요청마다 8초) 커뮤니티를 다시 열어도 둘째 고리가 서지 않는다 ·
+         한 번 넘어져도 고리는 이어진다(전에는 기다리는 동안 타이머 표식이 비어 둘째 고리가 섰고 · 던지면 조용히 멈췄다).
+         30초 타이머만 0.25초로 바꿔 잰다(이 컨텍스트에서만) */
+      const { ctx: ictx, page: ip } = await newPage(true);
+      ip.on('pageerror', (e) => errors.push('PAGEERROR([14] 확인 고리): ' + e.message));
+      await ip.addInitScript(() => {
+        const st0 = window.setTimeout.bind(window);
+        window.__inboxMade = 0; window.__inboxFired = 0;
+        window.setTimeout = function (fn, ms, ...a) {
+          if (ms !== 30000 || typeof fn !== 'function') return st0(fn, ms, ...a);
+          window.__inboxMade++;
+          return st0(function () { window.__inboxFired++; return fn.apply(this, arguments); }, 250, ...a);
+        };
+      });
+      await ip.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(ip);
+      st.delay.rooms_v = 1500;
+      await ip.click('.nav-item[data-nav="community"]');
+      await ip.waitForFunction(() => window.__inboxFired >= 1, null, { timeout: 10000 }).catch(() => {});
+      const made0 = await ip.evaluate(() => window.__inboxMade);
+      await ip.click('.nav-item[data-nav="home"]');
+      await ip.click('.nav-item[data-nav="community"]');   // 첫 확인이 방 목록을 기다리는 동안 다시 연다(renderCommunity → scInboxStart)
+      const made1 = await ip.evaluate(() => window.__inboxMade);
+      st.delay.rooms_v = 0;
+      await ip.waitForTimeout(1900);
+      await ip.evaluate(() => { const orig = window.scLoadRooms; window.scLoadRooms = async () => { window.scLoadRooms = orig; throw new Error('한 번 넘어짐'); }; });
+      const f0 = await ip.evaluate(() => window.__inboxFired);
+      await ip.waitForTimeout(1600);
+      const f1 = await ip.evaluate(() => window.__inboxFired);
+      await ictx.close();
+      eq([made0 >= 1, made1 - made0, f1 - f0 >= 2], [true, 0, true],
+        '🔴 (S12 · R3 검토) 새 소식 확인 고리는 하나 — 확인이 기다리는 사이 커뮤니티를 다시 열어도 확인 타이머가 더 서지 않는다 · 한 번 넘어져도 확인은 이어진다', [made0, made1, f0, f1]);
     }
 
     console.log('\n화면 오류');

@@ -299,7 +299,8 @@
 .sc-attach-row { display: grid; gap: var(--space-2); width: 100%; text-align: left; padding: var(--space-12) 0; background: none; border: 0;
   border-bottom: 1px solid var(--line); cursor: pointer; color: inherit; font: inherit; }
 .sc-attach-row span { font-size: var(--t-md); font-weight: 600; color: var(--text); }
-.sc-attach-row small { font-size: var(--t-xs); color: var(--text-sub); }
+/* 🔴 공고 시트(활동·장학) 아래 커뮤니티 줄은 승인 화면이다(D18 — 둘째 줄의 색·글자를 바꾸려면 시안을 먼저 보여 준다) · 커뮤니티 안 목록의 --text-sub(S14)를 여기로 옮기지 말 것(R3 검토) */
+.sc-attach-row small { font-size: var(--t-xs); color: var(--text-weak); }
 .sc-attach-acts { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); margin: var(--space-12) 0; }
 .sc-attach-acts .btn { padding: var(--space-8) var(--space-16); font-size: var(--t-sm); }
 
@@ -385,7 +386,9 @@
 .app:has(> #toast.show) > .sc-fab { visibility: hidden; }
 
 /* 쓰기 화면(#screen-cwrite · S7) — 머리: X · 가운데 제목 · 오른쪽 「올리기」(다 채워야 켜짐 · 꺼지면 흐린 글자 — 초점은 받는다) */
-#screen-cwrite .sc-page-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+/* 양옆 칸은 제 글자보다 줄지 않고(max-content) 가운데 제목이 말줄임으로 준다 — 전에는 가운데가 auto 라 긴 게시판 이름(학생 게시판 20자)이
+   양옆을 0 으로 밀어 X·「올리기」와 겹쳤다(R3 검토 · 320px 에서 16자) · 짧은 제목은 그대로 가운데 */
+#screen-cwrite .sc-page-head { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
 #screen-cwrite .sc-page-head .sub-back { justify-self: start; }
 #screen-cwrite .sc-page-name { text-align: center; }
 #screen-cwrite .sc-page-acts { justify-self: end; margin-right: 0; }

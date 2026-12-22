@@ -108,6 +108,8 @@ function cmRender(pane) {
   box.innerHTML = `
     ${scChipRow('cm-boards', chips, scSlotBtn('data-cm="board-sheet"', '게시판', 0))}
     <div id="cm-list">${fresh ? cmListHtml(cm.posts) : scSkel(4)}</div>`;
+  /* 쓰기 알약 글자는 고른 칩을 따른다(합격 후기 게시판 「후기 쓰기」 · S7) — 칩을 바꾸는 길(cmPick · 늦게 받은 게시판 표)은 scRenderTab 을 지나지 않는다(R3 검토) */
+  if (typeof scDrawFab === 'function') scDrawFab();
   if (fresh) { cmListDone(); return Promise.resolve(); }   // 탭을 오갔다 — 30초 안의 사본을 그대로(S2 · 다시 받는 길은 당겨서 새로고침)
   return cmLoadPosts().then((posts) => {
     const el = document.getElementById('cm-list');
@@ -498,7 +500,9 @@ async function cmCompose(opts, from) {
   const writable = (cm.boards || []).filter((x) => x.status === 'open' && !x.ref_board && !x.review);
   const fixed = edit ? cmBoard(edit.board_id) : o.slug ? cmBoardBySlug(o.slug) : cm.pick === 'ref' ? cmBoardBySlug('notice-talk') : cmBoard(cm.pick);
   const choose = !edit && !fixed && writable.length > 0;
-  const first = fixed || (edit ? null : cmBoard(o.board) || writable[0] || null);
+  /* 고른 게시판도 쓰던 글처럼 남는다(S7 「모든 칸·칩 data-keep」 · R3 검토 — 전에는 X 로 닫았다 열면 제목·내용은 그대로인데 게시판만 첫 게시판으로 돌아가 다른 곳에 올라갔다) */
+  const keptBoard = choose ? writable.find((x) => String(x.id) === scDraft('cm:new:board')) : null;
+  const first = fixed || (edit ? null : cmBoard(o.board) || keptBoard || writable[0] || null);
   if (!first && !edit) { toast('글을 쓸 게시판을 골라 주세요'); return; }
   const ref = o.ref || (cm.pick === 'ref' ? cm.ref : null);
   if (!edit && first.ref_board && !ref) { toast('공고 화면 아래 「이야기 쓰기」에서 써요'); return; }
@@ -580,6 +584,7 @@ function cmComposeBoard(id) {
   if (!cfg || !b || !cfg.board) return;
   cfg.board = b;
   cfg.title = b.name;
+  if (cfg.keep) { if (!sc.drafts) sc.drafts = {}; sc.drafts[cfg.keep + 'board'] = String(b.id); }   // 올리면 cm:new: 와 함께 지워진다
   scDrawWrite(cfg);
   const c = document.querySelector(`#cm-wboard .chip[data-v="${Number(b.id)}"]`);
   if (c) c.focus({ preventScroll: true });
@@ -621,9 +626,10 @@ async function cmAttach(wrap, ref) {
   const res = await scList('cm_posts_v', `status=eq.open&ref_kind=eq.${encodeURIComponent(ref.kind)}&ref_id=eq.${encodeURIComponent(ref.id)}&select=id,title,comment_count,nickname,created_at&order=id.desc&limit=3`);
   if (!sec.isConnected) return;
   const rows = res.ok && Array.isArray(res.json) ? res.json : [];
+  /* 🔴 둘째 줄은 승인 화면 그대로 「댓글 n · 언제」(D18 — 0 숨김(S3)은 시안을 보여 준 뒤 · R3 검토) · 숫자는 Number 로만 */
   sec.querySelector('.sc-attach-list').innerHTML = `
     ${rows.map((p) => `<button type="button" class="sc-attach-row" data-cm="open" data-id="${Number(p.id)}">
-      <span>${esc(p.title)}</span><small>${[Number(p.comment_count) ? `댓글 ${Number(p.comment_count)}` : '', esc(scWhen(p.created_at))].filter(Boolean).join(' · ')}</small></button>`).join('')}
+      <span>${esc(p.title)}</span><small>댓글 ${Number(p.comment_count) || 0} · ${esc(scWhen(p.created_at))}</small></button>`).join('')}
     <div class="sc-attach-acts">
       <button type="button" class="btn btn-outline" data-cm="ref-compose">이야기 쓰기</button>
       ${rows.length ? '<button type="button" class="btn-link" data-cm="ref-all">전체 보기</button>' : ''}

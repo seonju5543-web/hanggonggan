@@ -96,6 +96,7 @@ const sc = {
   rooms: null,
   room: null,          // { id, title, lastId, msgs, members, timer, idleSince, step, warned }
   inboxTimer: null,
+  inboxBusy: false,    // 새 소식 확인이 서버를 기다리는 중 — 그 사이 scInboxStart 가 둘째 고리를 세우지 않게(R3 검토)
   verify: { mode: 'mail', sent: '', err: '' },
   seq: 0,              // 시트 번호 — 서버에 다녀온 사이 닫힌 시트를 다시 채우지 않게
   reopen: null,        // 지금 뜬 시트를 다시 여는 법(신고 뒤 돌아갈 곳)
@@ -888,6 +889,9 @@ function scNavBack() {
   const intact = !inner || sc.page[prev.screen] === prev.page;
   showScreen(prev.screen, { back: true, keep: true, scroll: intact ? prev.scroll : 0 });
   if (!intact && prev.page) { sc.page[prev.screen] = prev.page; if (prev.page.draw) prev.page.draw({ scroll: prev.scroll }); }
+  /* 덮이지 않아 다시 그리지 않은 화면 — 덮일 때 놓은 것(leave)을 되잡는다(enter · 있을 때만). 🔴 쓰기 화면은 leave 에서 sc.write 를 놓으므로
+     안 되잡으면 지갑 전체 등에 다녀온 뒤 「올리기」·값 확인 시트의 주 단추가 아무 일도 안 했다(R3 검토) */
+  else if (prev.page && prev.page.enter) prev.page.enter();
   sc.sheetHold = null;              // 지난번 시트의 붙잡기는 놓는다 — 아래에서 다시 연 시트만 붙잡는다(초점 되돌리기가 엉뚱한 시트에 걸리지 않게)
   if (prev.reopen) prev.reopen();   // 공고 시트에서 왔으면 그 시트를 보던 자리로
   /* 초점은 연 단추로 — 다시 그려졌으면 같은 줄을 찾고, 못 찾으면 그 화면의 머리로(scFocusBack) */
@@ -921,6 +925,7 @@ function renderCommunity() {
       if (typeof cmRestorePick === 'function') cmRestorePick();
     }
   }
+  scDrawFab();   // 쓰기 알약 — 로그아웃·다른 계정·불러오는 중이면 숨는다(전에는 지난 계정의 알약이 로그인 문턱 위에 떠 있었다 · R3 검토)
   if (!signedIn()) {
     box.innerHTML = `
       <div class="sc-gate empty">
@@ -1017,9 +1022,10 @@ function scRefreshTab() {
   }
   const pg = scPageOn(at) ? sc.page[at] : null;
   if (!pg || !pg.draw) return Promise.resolve();
-  if (at === 'cwallet') sc.wallet = null;
-  if (at === 'crooms') { sc.rooms = null; sc.roomsErr = null; }
-  return Promise.resolve(pg.draw({ quiet: true })).then(() => undefined, () => undefined);
+  /* 🔴 알던 것을 먼저 비우지 않는다 — 비우고 한 번 못 받으면 지갑 화면이 통째로 오류 한 줄이 되고 머리줄 토큰 알약이 숨고 대화 숫자가 사라졌다(R3 검토).
+     지갑은 새로 받은 뒤 그린다(못 받으면 scLoadWallet 이 알던 지갑을 둔다) · 대화 목록은 그리는 함수가 늘 새로 받는다 */
+  const before = at === 'cwallet' ? scLoadWallet() : null;
+  return Promise.resolve(before).then(() => pg.draw({ quiet: true })).then(() => undefined, () => undefined);
 }
 
 /* ---------------- 학교 확인 — ① 학교 메일 ② 학생증·재학증명서 · 닉네임 ---------------- */
@@ -1118,10 +1124,11 @@ function scProfileOpen(back) {
   scSheet(`
     <h3 class="sheet-title">${m.nickname ? '내 이름 바꾸기' : '닉네임 정하기'}</h3>
     <p class="sc-lead">확인한 학교: <strong>${esc(m.school || '')}</strong>. 학교·닉네임·학과는 다른 학생에게 보여요. 실명·학번은 쓰지 않아요.</p>
+    ${/* 친 닉네임·학과는 쓰던 글처럼 남는다(W07 · R3 검토 — 모자라 「토큰 받는 법」에 다녀오면 다시 그린 시트가 친 글자를 잃었다) · 저장되면 지운다 */ ''}
     <label class="field"><span class="field-label">닉네임 (2~10자 · 한글·영문·숫자)</span>
-      <input type="text" id="sc-nick" maxlength="10" value="${esc(m.nickname || '')}" autocomplete="off" autocapitalize="none" spellcheck="false" data-was="${esc(m.nickname || '')}" /></label>
+      <input type="text" id="sc-nick" maxlength="10" value="${esc(scDraft('sc:prof:nick') || m.nickname || '')}" autocomplete="off" autocapitalize="none" spellcheck="false" data-was="${esc(m.nickname || '')}" data-keep="sc:prof:nick" /></label>
     <label class="field"><span class="field-label">학과</span>
-      <input type="text" id="sc-dept" maxlength="40" value="${esc(m.dept || major)}" placeholder="예: 국어국문학과" autocomplete="off" /></label>
+      <input type="text" id="sc-dept" maxlength="40" value="${esc(scDraft('sc:prof:dept') || m.dept || major)}" placeholder="예: 국어국문학과" autocomplete="off" data-keep="sc:prof:dept" /></label>
     <p class="auth-err" id="sc-perr" hidden></p>
     <div id="sc-nick-cost"></div>
     <button class="btn btn-primary btn-lg" data-sc="profile-save">저장</button>
@@ -1157,6 +1164,7 @@ async function scProfileSave() {
     scErrShow('sc-perr', scErrText(res));
     return;
   }
+  scDraftClear('sc:prof:');
   await Promise.all([scLoadMe(), scLoadWallet()]);
   closeSheet();
   toast('저장했어요');
@@ -1653,19 +1661,25 @@ async function scLeave(roomId) {
 /* 새 소식 — 화면을 한 번 연 뒤, 앱이 보이는 동안 30초마다(머리줄 대화 단추 숫자 · 아래 탭 점 · 열린 대화 목록). 🔴 부팅 때는 요청 0건.
    방이 떠 있는 동안(sc.room)은 목록을 다시 그리지 않는다 — 방이 읽은 줄을 이미 고친다 */
 function scInboxStart() {
-  if (sc.inboxTimer || !sc.armed) return;
+  if (sc.inboxTimer || sc.inboxBusy || !sc.armed) return;
   const tick = async () => {
     sc.inboxTimer = null;
     if (!scOn()) return;
-    if (document.visibilityState !== 'hidden' && sc.me) {
-      await scLoadRooms();
-      if (!sc.room && typeof currentScreen !== 'undefined' && currentScreen === 'crooms') scRenderRooms(true);
-      /* 나머지 새 소식(내 글 · 신청 · 과팅)은 두 틱마다 = 60초(S12 — 요청을 줄인다) */
-      const n = scNewsState();
-      n.tick = (n.tick || 0) + 1;
-      if (n.tick % SC_NEWS_EVERY === 0) await scNewsCheck({});
-    }
-    sc.inboxTimer = setTimeout(tick, SC_INBOX_POLL_MS);
+    /* 🔴 서버를 기다리는 동안도 '도는 중'이다(sc.inboxBusy) — 전에는 이 사이 커뮤니티를 다시 열면(renderCommunity → scInboxStart) 둘째 고리가 서서
+       요청이 곱절이 됐다(망이 나쁘면 요청마다 8초 · 열 때마다 쌓일 수 있다 · R3 검토). 하나라도 던져도 다음 틱은 건다(전에는 조용히 멈췄다) */
+    sc.inboxBusy = true;
+    try {
+      if (document.visibilityState !== 'hidden' && sc.me) {
+        await scLoadRooms();
+        if (!sc.room && typeof currentScreen !== 'undefined' && currentScreen === 'crooms') scRenderRooms(true);
+        /* 나머지 새 소식(내 글 · 신청 · 과팅)은 두 틱마다 = 60초(S12 — 요청을 줄인다) */
+        const n = scNewsState();
+        n.tick = (n.tick || 0) + 1;
+        if (n.tick % SC_NEWS_EVERY === 0) await scNewsCheck({});
+      }
+    } catch (e) { /* 다음 틱에 다시 본다 */ }
+    finally { sc.inboxBusy = false; }
+    if (!sc.inboxTimer) sc.inboxTimer = setTimeout(tick, SC_INBOX_POLL_MS);
   };
   sc.inboxTimer = setTimeout(tick, SC_INBOX_POLL_MS);
 }
@@ -1744,7 +1758,9 @@ async function socialForget() {
    cfg: { key, title, go, busy?, keep?, body(), ready()?, cost()?, send() → { ok, res?, id? }, done(r) } */
 function scWriteOpen(cfg, from) {
   if (!cfg) return;
-  scNav('cwrite', { key: 'write:' + cfg.key, draw: () => scDrawWrite(cfg), leave: () => { if (sc.write === cfg) sc.write = null; }, from });
+  /* enter — 다른 안쪽 화면(지갑 전체 …)에 덮였다 돌아오면 다시 그리지 않으니(scNavBack) 놓았던 cfg 를 되잡는다 · 칸은 그대로(쓰던 글 · 칩) */
+  scNav('cwrite', { key: 'write:' + cfg.key, draw: () => scDrawWrite(cfg), leave: () => { if (sc.write === cfg) sc.write = null; },
+    enter: () => { sc.write = cfg; scWriteSync(); }, from });
 }
 function scDrawWrite(cfg) {
   sc.write = cfg;
@@ -1757,11 +1773,12 @@ function scDrawWrite(cfg) {
 /* 칸 하나 — 제목·본문은 이름표 없이 자리표시만(S7 — 이름은 낭독기에만) · 그 밖은 이름표 */
 function scWriteField(o) {
   const v = o.value != null ? String(o.value) : (o.keep ? scDraft(o.keep) : '');
-  const attrs = [`id="${o.id}"`, `maxlength="${Number(o.max)}"`, 'autocomplete="off"', o.ph ? `placeholder="${esc(o.ph)}"` : '',
+  /* 이름은 이름표 하나(aria-labelledby) — 라벨 안의 글자 수·연락처 줄까지 이름이 되면 「내용 연락처는 적을 수 없어요 48/60」으로 읽혔다(R3 검토) · 연락처 줄은 보일 때만 설명(scWriteSync) */
+  const attrs = [`id="${o.id}"`, `aria-labelledby="${o.id}-l"`, `maxlength="${Number(o.max)}"`, 'autocomplete="off"', o.ph ? `placeholder="${esc(o.ph)}"` : '',
     o.req ? `data-req="1" data-min="${Number(o.min || 1)}"` : '', o.count ? 'data-count="1"' : '', o.contact ? `data-contact="${o.contact}"` : '',
     o.keep ? `data-keep="${esc(o.keep)}"` : '', o.inputmode ? `inputmode="${o.inputmode}"` : ''].filter(Boolean).join(' ');
   const input = o.rows ? `<textarea ${attrs} rows="${Number(o.rows)}">${esc(v)}</textarea>` : `<input type="text" ${attrs} value="${esc(v)}" />`;
-  return `<label class="field sc-wfield${o.bare ? ' bare' : ''}"><span class="field-label${o.bare ? ' sr-only' : ''}">${esc(o.label)}</span>${input}
+  return `<label class="field sc-wfield${o.bare ? ' bare' : ''}"><span class="field-label${o.bare ? ' sr-only' : ''}" id="${o.id}-l">${esc(o.label)}</span>${input}
     <span class="sc-wfield-foot"><span class="sc-field-err" id="${o.id}-contact" hidden>${o.contact === 'strict' ? '연락처·링크는 적을 수 없어요' : '연락처는 적을 수 없어요'}</span><span class="sc-count" id="${o.id}-count" hidden></span></span>
     ${o.hint ? `<span class="field-hint">${esc(o.hint)}</span>` : ''}</label>`;
 }
@@ -1792,6 +1809,7 @@ function scWriteSync() {
     if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
     const m = document.getElementById(el.id + '-contact');
     if (m) { m.hidden = !bad; if (bad) m.setAttribute('role', 'alert'); }
+    if (bad && m) el.setAttribute('aria-describedby', m.id); else el.removeAttribute('aria-describedby');
   });
   if (go._scBusy) return;
   if (scWriteProblem()) go.setAttribute('aria-disabled', 'true'); else go.removeAttribute('aria-disabled');
@@ -1821,8 +1839,11 @@ function scWriteConfirm(cfg, cost) {
 async function scWriteSend(cfg, inSheet) {
   scErrShow('cw-err', '');
   const r = await cfg.send();
-  if (sc.write !== cfg) return;   // 그새 닫았다
+  /* 🔴 그새 X 로 닫았어도 올라간 것은 올라간 것이다 — 쓰던 글을 지우고 알림·목록(done)은 그대로 한다(R3 검토 — 결과를 버리면 남은 쓰던 글로
+     같은 글이 두 번 · 현상금 글이면 토큰도 두 번 나갔다). 화면 일(값 확인 시트 닫기 · 돌아가기 · 칸 위 오류 한 줄)은 쓰기 화면이 아직 떠 있을 때만 */
+  const live = sc.write === cfg;
   if (!r || !r.ok) {
+    if (!live) return;   // 못 올렸고 화면도 닫았다 — 쓰던 글이 남아 있으니 다시 열어 올리면 된다
     const res = (r && r.res) || {};
     if (inSheet && /no_tokens/.test(scErrCode(res))) { await scLoadWallet(); if (sc.write === cfg && cfg.cost) scWriteConfirm(cfg, cfg.cost()); return; }
     if (inSheet) closeSheet();
@@ -1830,10 +1851,12 @@ async function scWriteSend(cfg, inSheet) {
     scErrShow('cw-err', (r && r.err) || scErrText(res));
     return;
   }
-  if (inSheet) closeSheet();
   if (cfg.keep) scDraftClear(cfg.keep);
-  sc.write = null;
-  scNavBack();
+  if (live) {
+    if (inSheet) closeSheet();
+    sc.write = null;
+    scNavBack();
+  }
   if (cfg.done) cfg.done(r);
 }
 /* 올린 뒤 그 줄 — 제목을 2초 강조색으로(내가 한 일의 답 · 움직임 없이 글자색만 · S7 · BD-10) */
@@ -2086,7 +2109,7 @@ function scClick(b) {
     }
   }
   /* 가운데 쓰기 알약(S7) — 지금 탭의 쓰기(scFabAction 한 곳) · 누른 알약을 넘긴다(쓰기 화면에서 X 로 돌아오면 초점이 알약으로) */
-  else if (k === 'fab') { const a = scFabAction(); if (a) a.run(b); }
+  else if (k === 'fab') { const a = scFabAction(); if (a) scRun(b, () => a.run(b)); }   // 받아 오는 동안(게시판 표 …) 잠근다 — 두 번 누르면 쓰기 화면이 두 번 쌓였다(R3 검토)
   /* 쓰기 화면 — 머리줄 「올리기」 · 값 확인 시트의 주 단추 */
   else if (k === 'write-go') scWriteGo(b);
   else if (k === 'write-commit') {
