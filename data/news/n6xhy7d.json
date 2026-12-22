@@ -1,7 +1,17 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "[병무] 2027년 1월 각 군 현역병 모집 계획 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53899&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-22",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/6f9ba73ce9c8eea2.webp"
+  },
   {
    "title": "[일반] 웹메일 시스템 일시 중단 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53897&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -408,17 +418,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-08",
    "thumb": "data/news/img/a35c0ac3b0a7e017.webp"
-  },
-  {
-   "title": "[일반] [산학협력단] DDM 청년창업센터 유니콘 2026년도 신규 입주기업 모집 공고",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53815&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/6eab82deccb20bca.webp",
-   "desc": "당신의 가능성을 현실로, 함께 성장할 NEXT UNICORN을 찾습니다! 광운대학교 산학협력단이 운영하는 「DDM 청년창업센터 유니콘」과 「DDM 청년창업센터 유니콘Ⅱ」에서 2027년을 함께할 신규 입주기업을…"
   }
  ]
 }

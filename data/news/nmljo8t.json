@@ -1,7 +1,18 @@
 {
  "school": "숭실대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "봉사 2027 라이온스 연탄 봉사 모집 안내",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-%EB%9D%BC%EC%9D%B4%EC%98%A8%EC%8A%A4-%EC%97%B0%ED%83%84-%EB%B4%89%EC%82%AC-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B4&keyword",
+   "postedAt": "2026-12-22",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/b4457c5de60c7057.webp",
+   "desc": "숭실 라이온스는 ‘WE SERVE’ 즉, ‘우리는 봉사한다’라는 슬로건 아래 지역사회의 어려운 이웃을 돕고, 사람을 먼저 생각하는 교내 봉사 동아리입니다."
+  },
   {
    "title": "채용 2027-1학기 대외협력팀 교육연구조교 모집",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=109438&keyword",
@@ -424,17 +435,6 @@
    "src": "3b348584",
    "foundAt": "2026-12-04",
    "desc": "숭실대학교 경영대학 경영학부에서 아래와 같이 학사조교를 모집합니다. 1. 모집요건"
-  },
-  {
-   "title": "채용 2027-1학기 법학과 교육연구조교 모집 안내",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1%ED%95%99%EA%B8%B0-%EB%B2%95%ED%95%99%EA%B3%BC-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B4&keyword",
-   "postedAt": "2026-12-02",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-12-03",
-   "desc": "법과대학 법학과에서 2027학년도 1학기 교육연구조교를 다음과 같이 모집하니 관심있는 분들의 많은 지원 바랍니다."
   }
  ]
 }

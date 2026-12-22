@@ -1,7 +1,40 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "[일반] [중요] 2026학년도 전기 졸업예정자 인권과 성평등교육 졸업요건 충족여부 관련 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627854&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-22",
+   "desc": "아래의 안내 사항을 확인하지 않아 발생하는 졸업 관련 불이익에 대한 책임은 학생 본인에게 있으므로, 꼼꼼히 확인하시어 졸업에 지장이 없도록 참고 바랍니다."
+  },
+  {
+   "title": "[일반] 2026학년도 전기(2027년 2월) 졸업사정 관련 일정 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627853&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-22",
+   "desc": "1. 단과대학 및 학과(전공) 졸업사정 기간 : 2027. 1. 20(수) ~ 1. 26(화)"
+  },
+  {
+   "title": "[입학에서 취업까지] 2026학년도 전기 졸업예정자 중 인권과 성평등교육 미이수자 졸업 불가 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627848&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-22",
+   "desc": "가. 대상 : 20학번 신입생 및 18학번 편입생부터, 학년별 1회 수강 필수"
+  },
   {
    "title": "[입학에서 취업까지] [정치외교학전공] 행정안전부 청년인턴 공지",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627838&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
@@ -382,37 +415,6 @@
    "campus": "",
    "src": "bf927d3e",
    "foundAt": "2026-12-11"
-  },
-  {
-   "title": "[입학에서 취업까지] 2026학년도 2학기 유급 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627682&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-11",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-11",
-   "desc": "☎ 교육혁신처 학사혁신팀 031-249-9099 [수원캠퍼스 진리관(1강의동) 1층 1101호]"
-  },
-  {
-   "title": "[일반] 부전공 추가 신청 및 취소 기간 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627647&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-10",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[수강에서 성적까지] 2026 동계 계절수업[계절학기] 2차 폐강과목 관련 공지",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627618&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-09",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-09",
-   "desc": "2026학년도 동계 계절학기 수업 2차 폐강과목은 ·해당과목 없음·을 알려드립니다. 이에 따라, ·2차 폐강과목 정정은 진행하지 않음·을 알려드립니다."
   }
  ]
 }

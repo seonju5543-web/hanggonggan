@@ -1,7 +1,18 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "제4회 성균관대학교 동아시아학술원 연구기관 공동학술회의(2027.01.19)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143041&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-22",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/726b35fcdac68900.webp",
+   "desc": "동아시아학술원 성균관대학교 동아시아학술원, 동아시아미래가치연구소, 대동문화연구원, 서베이리서치센터, 유교문화연구소가 공동 주최하는 제4회 성균관대학교 동아시아학술원 연구기관 공동학술회의가 2027년 1월…"
+  },
   {
    "title": "[인사캠] 2027년 1월 체력증진센터(경영관, 600주년기념관) 회원모집 안내",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143027&article.offset=0&articleLimit=10",
@@ -418,17 +429,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-12-08",
    "desc": "성균관대학교 성균융합원 바이오메디컬공학 디비젼(신설)에서 함께 근무할 행정직원을 모집합니다."
-  },
-  {
-   "title": "SKK GSB행정실 행정조교 모집[~12. 14.(월)까지]",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142673&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-07",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-08",
-   "desc": "성균관대학교 SKK GSB행정실 행정조교를 다음과 같이 채용하오니 많은 관심 부탁드립니다."
   }
  ]
 }

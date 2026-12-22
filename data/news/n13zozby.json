@@ -1,7 +1,17 @@
 {
  "school": "부산대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "[효원상담원] 27년도를 준비하며, 주제별 집단상담 안내드립니다.",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512969",
+   "postedAt": "2026-12-22",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-22",
+   "desc": "안녕하세요😊 2026 주제별 집단상담 안내드립니다! 기말고사 마무리하시느라 정말 수고 많으셨습니다."
+  },
   {
    "title": "[교양교육원] 제4회 효원 글쓰기 대회 개최 안내",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512963",
@@ -86,7 +96,6 @@
    "campus": "",
    "src": "2d0d4013",
    "foundAt": "2026-12-18",
-   "thumb": "data/news/img/fa067eff1b19c5bd.webp",
    "desc": "안녕하세요😊 2026 주제별 집단상담 안내드립니다! 기말고사 마무리하시느라 정말 수고 많으셨습니다."
   },
   {
@@ -414,17 +423,6 @@
    "campus": "",
    "src": "2d0d4013",
    "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[서울대학교 법학전문대학원] 서울대학교 법학전문대학원 공익법률센터 2027 공익...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512664",
-   "postedAt": "2026-12-07",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-08",
-   "desc": "서울대학교 법학전문대학원 공익법률센터에서는 대학(원)생들이 공익 · 인권에 관한 법적 쟁점을 탐구하고, 법을 통한 권리구제와 사회적 문제 해결의 가능성을 모색하기 위해 「2027 공익 · 인권 모의재판 경연대회」를…",
-   "thumb": "data/news/img/63526861d21aba24.webp"
   }
  ]
 }

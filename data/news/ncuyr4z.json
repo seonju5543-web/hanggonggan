@@ -1,7 +1,29 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "전북대학교 의대5호관 신축 설계 제안공모 공고",
+   "url": "https://www.jbnu.ac.kr/web/Board/221325/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221325",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22",
+   "desc": "사무국 시설과 전북대학교 의대5호관 신축 설계 제안공모를 공고하오니 붙임을 참고하시기 바랍니다."
+  },
+  {
+   "title": "평생지도교수제 교과목 [진로개발 및 상담] 방학중 대체프로그램 실시 및 참가신청 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221314/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221314",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/e36f630a4680704d.webp"
+  },
   {
    "title": "2026학년도 동계 방학 데이터 분석 자기주도 프로그램 운영 안내",
    "url": "https://www.jbnu.ac.kr/web/Board/221264/detailView.do",
@@ -441,30 +463,6 @@
    "foundAt": "2026-12-08",
    "desc": "국제기구 인턴십과 국제개발협력 분야 진로에 관심 있는 여러분을 초대합니다! 🙌 2026년 국제기구 인턴들의 생생한 경험담부터 2027년 인턴십 사업 정보, 국제개발협력(ODA) 분야 진로 특강까지 한자리에서…",
    "thumb": "data/news/img/785d60394954d62a.webp"
-  },
-  {
-   "title": "2026학년도 동기 계절수업 수강 취소 기간 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220825/detailView.do",
-   "postedAt": "2026-12-08",
-   "postId": "220825",
-   "kind": "학사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-08",
-   "desc": "2026학년도 동기 계절수업 수강 취소기간을 안내하오니 참고하시기 바랍니다. 환불금액 개강 전 수강취소 수강료 전액 환불"
-  },
-  {
-   "title": "2026학년도 2학기 기말 강의평가 실시 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220819/detailView.do",
-   "postedAt": "2026-12-08",
-   "postId": "220819",
-   "kind": "학사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-08",
-   "desc": "2026학년도 2학기 기말 강의평가를 다음과 같이 실시하오니 많은 참여 바랍니다."
   }
  ]
 }

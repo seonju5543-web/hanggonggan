@@ -1,7 +1,18 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "동계방학 기초학력증진 프로그램(2차) 모집(수학,영어,과학)",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11773&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-22",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/fbcdb6bc99b4d6cc.webp",
+   "desc": "강릉교양교육센터에서 다음과 같이 동계방학 중 온라인 기초학력증진 프로그램을 운영하오니, 학생 여러분의 많은 참여 바랍니다. 프로그램명: 나만의 MATH, ENGLISH, SCIENCE 제공 과목: 수학, 영어, 과학"
+  },
   {
    "title": "[강릉앵커사업단]한일 미래 팩토리 포럼 2027 in 강릉 참가 학생 모집",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11772&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -412,18 +423,6 @@
    "foundAt": "2026-12-03",
    "thumb": "data/news/img/d9295318a6b7e45f.webp",
    "desc": "안녕하세요! 백령스포츠센터 1월 단체 강습 모집 안내 드립니다! 아래 일정을 참고해 주세요."
-  },
-  {
-   "title": "강원대학교 평생교육원 2026학년도 동계 계절학기 수강생 모집",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11711&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-12-01",
-   "kind": "학사",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/e2d6b7c346d98cd5.webp",
-   "desc": "강원대학교 평생교육원은 지역주민의 평생학습기회 확대와 활성화를 위해 다양한 평생교육 프로그램을 개설 운영하고 있습니다."
   }
  ]
 }

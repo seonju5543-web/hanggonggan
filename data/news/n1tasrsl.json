@@ -1,7 +1,17 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": [
+  {
+   "title": "2026학년도 2학기 기말시험 부정행위 예방 및 생성형 AI 윤리적 활용 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12679/view.do?currentPageNo=1",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2026-12-22"
+  },
   {
    "title": "2026학년도 2학기 학업성적 확인 및 정정요청 기간 안내",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12689/view.do?currentPageNo=1",
@@ -151,17 +161,6 @@
    "campus": "",
    "src": "78d70305",
    "foundAt": "2026-11-25"
-  },
-  {
-   "title": "[기후변화대응사업단] 2026-동계 계절학기 개설 교과목 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12602/view.do?currentPageNo=1",
-   "postedAt": "2026-11-10",
-   "kind": "학사",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-11-21",
-   "thumb": "data/news/img/6dcab49676bf8f26.webp"
   }
  ]
 }
