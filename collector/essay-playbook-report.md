@@ -1,6 +1,6 @@
-# 작성 규칙 학습 — 2026-12-15
+# 작성 규칙 학습 — 2026-12-22
 
-읽은 곳 23곳 · 못 읽은 곳 0곳 · 규칙에 붙은 출처 3건
+읽은 곳 24곳 · 못 읽은 곳 0곳 · 규칙에 붙은 출처 0건
 
 ## 읽은 곳
   ✓ https://community.linkareer.com/employment_data/4250237
@@ -15,10 +15,10 @@
   ✓ https://sgsg.hankyung.com/article/2025022100601
       줄 174 · 규칙을 뒷받침한 것 2종 (failure-lesson, lead-first)
   ✓ https://www.skillagit.com/mobile/people/curation_view.php?idx=522
-      줄 1351 · 규칙을 뒷받침한 것 15종 (proofread, concrete-scene, value-evidence, lead-first, no-cliche, know-the-foundation, message-short, episode-star, no-self-pity, share-specific, motive-need-then-plan, character-evidence, growth-lesson, answer-the-question, consistency)
+      줄 1352 · 규칙을 뒷받침한 것 15종 (proofread, concrete-scene, value-evidence, lead-first, no-cliche, know-the-foundation, message-short, episode-star, no-self-pity, share-specific, motive-need-then-plan, character-evidence, growth-lesson, answer-the-question, consistency)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://www.skillagit.com/people/people_view.php?b_id=008&idx=531
-      줄 1382 · 규칙을 뒷받침한 것 12종 (effect-why-this, proofread, no-cliche, motive-need-then-plan, episode-star, concrete-scene, character-evidence, consistency, value-evidence, share-specific, direction, no-self-pity)
+      줄 1383 · 규칙을 뒷받침한 것 12종 (effect-why-this, proofread, no-cliche, motive-need-then-plan, episode-star, concrete-scene, character-evidence, consistency, value-evidence, share-specific, direction, no-self-pity)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://owlapply.com/ko/blog/jagisogeseo-jal-sseuneun-beob
       줄 163 · 규칙을 뒷받침한 것 4종 (growth-lesson, value-evidence, concrete-scene, motive-need-then-plan)
@@ -30,7 +30,7 @@
       줄 269 · 규칙을 뒷받침한 것 2종 (know-the-foundation, character-evidence)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://linkareer.com/activity/277626
-      줄 214 · 규칙을 뒷받침한 것 5종 (know-the-foundation, motive-need-then-plan, character-evidence, growth-lesson, value-evidence)
+      줄 213 · 규칙을 뒷받침한 것 1종 (know-the-foundation)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://linkareer.com/activity/284206
       줄 203 · 규칙을 뒷받침한 것 1종 (know-the-foundation)
@@ -57,17 +57,20 @@
       줄 270 · 규칙을 뒷받침한 것 4종 (know-the-foundation, direction, future-steps, concrete-scene)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://www.skillagit.com/people/people_view.php?b_id=008&idx=762
-      줄 1542 · 규칙을 뒷받침한 것 4종 (episode-star, concrete-scene, value-evidence, direction)
+      줄 1543 · 규칙을 뒷받침한 것 4종 (episode-star, concrete-scene, value-evidence, direction)
       🆕 어느 규칙에도 안 붙은 문장 6개 — 컨펌 대기
   ✓ https://owlapply.com/ko/ai-dogu/ibwon-jadong-ipryeog
       줄 177 · 규칙을 뒷받침한 것 0종
       🆕 어느 규칙에도 안 붙은 문장 1개 — 컨펌 대기
-  ✓ https://community.linkareer.com/honeytips/4895008
-      줄 240 · 규칙을 뒷받침한 것 0종
-  ✓ https://sgsg.hankyung.com/tag/20161014123229556
-      줄 150 · 규칙을 뒷받침한 것 0종
-  ✓ https://sgsg.hankyung.com/tag/20250221163637551
-      줄 142 · 규칙을 뒷받침한 것 0종
+  ✓ https://www.skillagit.com/people/people_view.php?b_id=008&idx=728
+      줄 793 · 규칙을 뒷받침한 것 0종
+  ✓ https://community.linkareer.com/employment_data/5101410
+      줄 355 · 규칙을 뒷받침한 것 0종
+      🆕 어느 규칙에도 안 붙은 문장 3개 — 컨펌 대기
+  ✓ https://brunch.co.kr/keyword/%EC%9E%90%EC%86%8C%EC%84%9C
+      줄 131 · 규칙을 뒷받침한 것 0종
+  ✓ https://www.skillagit.com/people/people_view.php?b_id=008&idx=765
+      줄 793 · 규칙을 뒷받침한 것 0종
 
 ## 🆕 어느 규칙에도 안 붙은 문장 — 개발자 컨펌 대기
 아래는 **규칙 후보**입니다. 규칙집에 넣을지는 사람이 정합니다(운영 원칙 2).
@@ -154,20 +157,22 @@
   <sub>https://community.linkareer.com/employment_data/5118788</sub>
 
 ## 스스로 넓히기 — 로봇이 읽은 글에서 다음에 읽을 곳을 주웠습니다
-주운 곳 3곳 · 이번에 읽은 곳 3곳 · robots.txt 가 막아 건너뛴 곳 0곳
+주운 곳 4곳 · 이번에 읽은 곳 4곳 · robots.txt 가 막아 건너뛴 곳 0곳
 
-- · 규칙 0종 — 30일 뒤 다시 시도 https://community.linkareer.com/honeytips/4895008
-  <sub>🛫대학생 교환학생&amp;해외유학 장학금 꿀팁 모음</sub>
-- · 규칙 0종 — 30일 뒤 다시 시도 https://sgsg.hankyung.com/tag/20161014123229556
-  <sub>#장학금</sub>
-- · 규칙 0종 — 30일 뒤 다시 시도 https://sgsg.hankyung.com/tag/20250221163637551
-  <sub>#자기소개서 작성법</sub>
+- · 규칙 0종 — 30일 뒤 다시 시도 https://www.skillagit.com/people/people_view.php?b_id=008&idx=728
+  <sub>[합격 가이드 X 실전 AI 기술] 나만의 AI 무기 장착</sub>
+- · 규칙 0종 — 30일 뒤 다시 시도 https://community.linkareer.com/employment_data/5101410
+  <sub>1금융권 은행 종류｜2금융권 리스트와 비교, 순위 및 합격 꿀팁까지</sub>
+- · 규칙 0종 — 30일 뒤 다시 시도 https://brunch.co.kr/keyword/%EC%9E%90%EC%86%8C%EC%84%9C
+  <sub>본문 하단 키워드 클릭 자소서</sub>
+- · 규칙 0종 — 30일 뒤 다시 시도 https://www.skillagit.com/people/people_view.php?b_id=008&idx=765
+  <sub>■ [Part 03] 챗GPT 롤플레잉으로 구축하는 완벽한 합격 로직 - 압박 면접 대응 로직 120선 아카이브</sub>
 
 ## 🩺 seed 건강 (지속가능성)
 살아 있는 seed 38개 (상한 60) · 이번 실행에서 규칙을 준 곳 19개
 
 **시든 seed — 3회 연속 규칙 0종.** 사람이 확인해 지워 주세요(자동 삭제 안 함):
-- (9회) https://owlapply.com/ko/ai-dogu/ibwon-jadong-ipryeog
+- (10회) https://owlapply.com/ko/ai-dogu/ibwon-jadong-ipryeog
 
 
 ## 📌 다음에 크롤링할 출처 — 개발자 확인용 (정직 보고)
