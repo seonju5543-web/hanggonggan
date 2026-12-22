@@ -4774,6 +4774,43 @@ console.log('\n■ 학교 이름이 걸린 요건 (2026-08-30)');
     MEs.requirementMatch('한국외국어대학교 재학생', stu('한국외국어대학교'), own('한국외국어대학교', ['한국외국어대학교 재학생'])), 'ok');
   eq('  전국 공고의 다른 학교는 ✕ 그대로',
     MEs.requirementMatch('현재 충남대학교 재학 중인 학부생', stu('한국외국어대학교'), { type: '교외', eligibility: { selective: true }, eligibilityLines: ['현재 충남대학교 재학 중인 학부생'] }), 'no');
+
+  /* 🔴 (2026-12-22 · KC미래장학재단 · 서강대 게시) **전국 공고라도 「대학」으로 끝나는(「교」 없는) 이름은 단과대학일 수 있다.**
+     「2027-1학기 기준 2~3학년 자연과학대학/공과대학/소프트융합대학 재학생」 의 「소프트융합대학」이 낱말 목록(SCHOOL_COLLEGE)에 없어 학교 이름으로 남았고,
+     공고가 전국으로 승격돼(같은 사업이 중앙대에도) 한 학교 규칙도 안 걸려 서강대·중앙대 학생 **누구나** 「지원 자격 미달」이었다(what-shows 로 확인).
+     학교인지 단과대인지 글자로는 모른다(서비스워커는 학교 이름표 data.js 를 안 싣는다) — 내 학교와 안 맞으면 ✕ 가 아니라 모름이다(match-engine judgeCond 'school').
+     아래 줄은 원문 그대로와 비슷한 꼴의 **글자 표본**이다(registered.json 을 읽지 않는다). 공학·자연 학생으로 잰다 — 인문 학생은 계열(먼 묶음)로 ✕ 가 맞다. */
+  const stuSci = (school, track, major) => ({ ...stu(school), track, major, year: 2 });
+  const national = (lines, ex) => ({ id: 'n', name: 'n', type: '교외', provider: 'p', amount: '-', amountValue: 0, deadline: '2026-12-31', period: '-', summary: '-', documents: [],
+    eligibility: { selective: true }, eligibilityLines: lines, ...(ex ? { eligibilityExcludes: ex } : {}) });
+  const KC_LINE = '2027-1학기 기준 2~3학년 자연과학대학/공과대학/소프트융합대학 재학생';
+  const kc = national([KC_LINE, '전체 학년 평점 평균 3.0/4.3(3.3/4.5)이상인 학생', '학자금 지원구간 라 구간(9분위) 이내']);
+  eq('전국 공고의 「자연과학대학/공과대학/소프트융합대학 재학생」 — 서강대 공학·중앙대 자연 학생에게 ✕ 가 아니다 (모름)',
+    [MEs.requirementMatch(KC_LINE, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), kc), MEs.requirementMatch(KC_LINE, stuSci('중앙대학교', 'science', '물리학과'), kc)], [null, null]);
+  eq('  그래서 카드가 「지원 자격 미달」이 아니다', MEs.fitDetail(kc, stuSci('서강대학교', 'engineering', '컴퓨터공학과')).fails, []);
+  /* 단과대 이름으로 ✓ 를 주지도 않는다(「단과대론 ✓ 안 줌」) — 자연 학생에게 계열 ✓ 가 있어도 소속 대학을 모르니 줄은 모름이다 */
+  eq('  자연 학생에게도 ✓ 가 아니다 — 단과대 소속은 모른다', MEs.requirementMatch(KC_LINE, stuSci('서강대학교', 'science', '물리학과'), kc), null);
+  eq('  비슷한 꼴 — 「소프트웨어융합대학 재학생」·「IT·미디어융합대학 소속 학생」·「글로벌융합대학 재학생」도 모름',
+    ['소프트웨어융합대학 재학생', 'IT·미디어융합대학 소속 학생', '글로벌융합대학 재학생']
+      .map((l) => MEs.requirementMatch(l, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national([l]))), [null, null, null]);
+  /* 제외 줄도 같다 — 이름이 다르다고 '통과'로 두면 그 단과대 학생에게 틀린 안심이다 */
+  eq('  제외 줄 「소프트융합대학 학생은 제외」도 통과가 아니라 모름',
+    MEs.judgeCond({ kind: 'school', anyOf: ['소프트융합대학'], exclude: true, conf: 'high' }, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), null), 'unknown');
+  /* ── 되돌아가면 안 되는 것 — 진짜 학교 이름(「대학교」·줄임말 「○○대」)은 여전히 학교 조건이다 ── */
+  const PRs = createRequire(import.meta.url)('../parse-requirements.js');
+  const two = '서울대학교·연세대학교 재학생';
+  eq('  「서울대학교·연세대학교 재학생」은 그대로 학교 조건(확신 high) — 연세대 ✓ · 서강대 ✕',
+    [(PRs.parseLine(two, false).conds.find((c) => c.kind === 'school') || {}).conf, MEs.requirementMatch(two, stuSci('연세대학교', 'engineering', '컴퓨터공학과'), national([two])),
+      MEs.requirementMatch(two, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national([two]))], ['high', 'ok', 'no']);
+  eq('  줄임말 「경북대 재학생」·「현재 충남대학교 재학 중인 학부생」은 다른 학교 학생에게 ✕ 그대로',
+    ['경북대 재학생', '현재 충남대학교 재학 중인 학부생'].map((l) => MEs.requirementMatch(l, stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national([l]))), ['no', 'no']);
+  /* 대가 — 「교」 없이 적힌 진짜 학교(한국방송통신대학)도 다른 학교 학생에게 ✕ 대신 모름이 된다(글자로 단과대와 못 가른다 · 틀린 미달보다 모름).
+     그 학교 학생을 빼는 제외 줄은 그대로 걸린다 — 맞는 이름은 예전처럼 판정한다 */
+  const kno = national(['직전학기 평점 3.0 이상'], ['한국방송통신대학 재학생 제외']);
+  eq('  대가 — 「한국방송통신대학 재학생」은 다른 학교 학생에게 모름 · 제외 줄은 방송대 학생을 그대로 뺀다',
+    [MEs.requirementMatch('한국방송통신대학 재학생', stuSci('서강대학교', 'engineering', '컴퓨터공학과'), national(['한국방송통신대학 재학생'])),
+      MEs.fitDetail(kno, stuSci('한국방송통신대학교', 'engineering', '컴퓨터공학과')).fails, MEs.fitDetail(kno, stuSci('서강대학교', 'engineering', '컴퓨터공학과')).fails],
+    [null, ['한국방송통신대학 재학생 제외'], []]);
 }
 
 /* 2026-08-30 — 학과·전공·계열. 개발자 지적:
@@ -12780,13 +12817,21 @@ console.log('\n■ 관리자 수정 규칙이 한 벌인가 (화면 미리보기
     ['마감일', { deadline: '2026-11-30' }],
     ['자격 문장', { eligibilityLines: '재학생\n성적 3.0 이상' }],
     ['원문 발췌 (2026-11-17)', { excerpts: ['신청기간 : 2026. 11. 1. ~ 11. 30.', '  '] }],
+    /* 이중수혜 범위 모름 (2026-12-22) — 로봇이 쓰는 값(parse-amount exclusivityFrom 'unspecified')을 화면이 고르면 저장소도 받는다.
+       예전엔 미리보기는 줄을 만들고 저장소는 「external·narrow 둘뿐」으로 거절했다(그 전에 화면엔 고를 자리도 없었다).
+       근거 문장은 원문 대조를 지나야 하므로 로봇 자격 줄(eligibilityFrom 없음)에 같은 문장을 둔다 — 셋째 칸은 이 표본만의 공고 칸 */
+    ['이중수혜 범위 모름(unspecified)을 고르면 화면 미리보기와 저장소가 같이 받는다', { exclusivity: { kind: 'forbidden', scope: 'unspecified', raw: '당해연도 내 동일인 중복 지급 불가' } },
+      { eligibilityLines: ['당해연도 내 동일인 중복 지급 불가'] }],
+    ['  중복 가능 공고를 범위 모름 중복 불가로 바꾸기', { exclusivity: { kind: 'forbidden', scope: 'unspecified', raw: '본 장학금은 타 장학금과 중복지원 가능합니다' } },
+      { exclusivity: { kind: 'allowed', scope: 'external', raw: '본 장학금은 타 장학금과 중복지원 가능합니다' }, eligibilityLines: ['본 장학금은 타 장학금과 중복지원 가능합니다'] }],
   ];
   const script = fileURLToPath(new URL('../tools/admin-apply.mjs', import.meta.url));
-  for (const [label, patch] of CASES) {
+  for (const [label, patch, own] of CASES) {
+    const item = { ...base, ...(own || {}) };
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'admdiff-'));
     fs.mkdirSync(path.join(dir, 'data'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'data/registered.json'),
-      `${JSON.stringify({ items: [JSON.parse(JSON.stringify(base))] }, null, 1)}\n`);
+      `${JSON.stringify({ items: [JSON.parse(JSON.stringify(item))] }, null, 1)}\n`);
     fs.writeFileSync(path.join(dir, 'data/forms.json'), JSON.stringify({ forms: {} }));
     const r = spawnSync(process.execPath, [script], {
       cwd: dir, encoding: 'utf8',
@@ -12795,7 +12840,7 @@ console.log('\n■ 관리자 수정 규칙이 한 벌인가 (화면 미리보기
     const out = `${r.stdout || ''}${r.stderr || ''}`;
     const m = out.match(/x1 — ([^\n]*)/);
     const repoKeys = (r.status === 0 && m) ? m[1].split(',').map((x) => x.trim()).sort() : [];
-    const rows = diffPatch(base, patch);
+    const rows = diffPatch(item, patch);
     eq(`  ${label}`, rows.map((d) => d.key).sort(), repoKeys);
     if (r.status === 0) {
       const after = JSON.parse(readText(path.join(dir, 'data/registered.json'))).items[0];
@@ -12805,6 +12850,25 @@ console.log('\n■ 관리자 수정 규칙이 한 벌인가 (화면 미리보기
     }
     fs.rmSync(dir, { recursive: true, force: true });
   }
+
+  /* ④ 이중수혜 칸을 **사실대로** 부르고, 고르기 칸·저장소가 범위 표 하나를 본다 (2026-12-22 · 이중수혜 '범위 모름' 뒤처리).
+     🔴 예전: ① 미리보기(showValue)가 external 이 아니면 전부 「좁은 범위」라 불렀다 — 범위 모름(unspecified) 공고 20건을 관리자가 좁은 배타로 읽는다
+        ② 중복 가능(allowed)은 자격 칸 갈래로 떨어져 `kind allowed · scope external` 처럼 보였다
+        ③ 화면 고르기 칸·저장소 검사가 범위 목록을 저마다 적어(external·narrow) 로봇 값과 갈라졌다 */
+  const { showValue: sv, validateValue: vv } = await import('../tools/edit-diff.mjs');
+  eq('  미리보기 — 범위 모름은 「대상 모름(원문에 없음)」 · 중복 가능은 「중복 가능」 · 좁은 범위·교외 전부는 그대로',
+    [sv({ kind: 'forbidden', scope: 'unspecified', raw: '동일인 중복 지급 불가' }), sv({ kind: 'allowed', scope: 'external', raw: '타 장학금과 중복지원 가능' }),
+      sv({ kind: 'forbidden', scope: 'narrow', raw: '타 인재양성사업 중복 수혜 불가' }), sv({ kind: 'forbidden', scope: 'external', raw: '' })],
+    ['중복 불가 · 대상 모름(원문에 없음) · 동일인 중복 지급 불가', '중복 가능 · 교외 장학금 전부 · 타 장학금과 중복지원 가능',
+      '중복 불가 · 좁은 범위 · 타 인재양성사업 중복 수혜 불가', '중복 불가 · 교외 장학금 전부']);
+  eq('  모르는 범위는 아는 이름으로 바꿔 부르지 않는다 · 형식 검사는 범위 모름을 받고 표에 없는 값(constructor 포함)·중복 가능은 막는다',
+    [sv({ kind: 'forbidden', scope: 'internal', raw: '' }), vv('exclusivity', { kind: 'forbidden', scope: 'unspecified', raw: '' }),
+      !!vv('exclusivity', { kind: 'forbidden', scope: 'constructor', raw: '' }), !!vv('exclusivity', { kind: 'allowed', scope: 'external', raw: '' })],
+    ['중복 불가 · 범위 internal', null, true, true]);
+  eq('  범위 목록은 edit-diff EXCLUSIVITY_SCOPE 한 곳 — 화면은 그 표로 고르기 칸을 그리고(손으로 적은 범위 칸 없음) 저장소는 같은 검사 함수를 부른다(따로 적은 목록 없음)',
+    [/import \{[^}]*\bEXCLUSIVITY_SCOPE\b[^}]*\} from '\.\/vendor\/edit-diff\.mjs'/.test(adminJs), /<option value="(?:external|narrow|unspecified)"/.test(adminJs),
+      /import \{[^}]*\bvalidateValue\b[^}]*\} from '\.\/edit-diff\.mjs'/.test(applyJs), /\['external',\s*'narrow'\]/.test(applyJs + diffJs)],
+    [true, false, true, false]);
 }
 
 console.log('\n■ 경고를 고치는 로봇은 실재하고, 부르는 모양이 있다');
