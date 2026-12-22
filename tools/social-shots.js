@@ -173,8 +173,15 @@ function startFake() {
   });
 }
 const setStr = (src, key, val) => src.replace(new RegExp(`(\\b${key}:\\s*)'[^']*'`), `$1'${val}'`);
+/* 앱 사본은 실행이 끝나면 지운다(2026-12-22 · verify-social 과 같은 까닭 — 사본마다 data/ 까지 통째라 쌓이면 디스크가 찬다) */
+const APP_COPIES = [];
+function dropAppCopies() {
+  while (APP_COPIES.length) { const d = APP_COPIES.pop(); try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* 이미 없음 */ } }
+}
+process.on('exit', dropAppCopies);
 function makeAppCopy(fakePort) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handaejang-social-shots-'));
+  APP_COPIES.push(dir);
   for (const f of fs.readdirSync(ROOT)) {
     if (['.git', 'node_modules', 'verify', 'proposals', 'collector', 'supabase', '_admin', 'server', 'docs', 'tools'].includes(f)) continue;
     fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });

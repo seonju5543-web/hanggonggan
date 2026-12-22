@@ -182,8 +182,17 @@ function startFake() {
 
 /* ───────── 앱 사본 (원본 저장소는 건드리지 않는다) ───────── */
 const setStr = (src, key, val) => src.replace(new RegExp(`(\\b${key}:\\s*)'[^']*'`), `$1'${val}'`);
+/* 🔴 앱 사본은 실행이 끝나면 지운다 (2026-12-22) — 사본 하나가 data/ 까지 통째라 170MB 안팎인데 지우지 않아
+   208개 · 35GB 가 /tmp 에 쌓였다(세션 디스크가 모자라면 다른 검사·로봇이 '쓸 자리 없음'으로 넘어진다).
+   넘어지거나 중간에 멈춰도 지우게 process 'exit' 에도 건다(rmSync 는 동기라 exit 처리기 안에서 돈다) */
+const APP_COPIES = [];
+function dropAppCopies() {
+  while (APP_COPIES.length) { const d = APP_COPIES.pop(); try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* 이미 없음 */ } }
+}
+process.on('exit', dropAppCopies);
 function makeAppCopy(on, fakePort) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handaejang-social-'));
+  APP_COPIES.push(dir);
   for (const f of fs.readdirSync(ROOT)) {
     if (['.git', 'node_modules', 'verify', 'proposals', 'collector', 'supabase', '_admin', 'server', 'docs'].includes(f)) continue;
     fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
@@ -1441,6 +1450,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   } finally {
     await browser.close();
     fake.close(); onSrv.close(); offSrv.close();
+    dropAppCopies();
   }
   console.log(fail ? `\n❌ 실패 ${fail}건\n` : '\n✅ 커뮤니티 화면 검증 전부 통과\n');
   process.exit(fail ? 1 : 0);
