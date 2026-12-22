@@ -31920,6 +31920,108 @@
    },
    "amountFrom": "공고 원문",
    "announceDate": "2027-02-12"
+  },
+  {
+   "id": "auto-5menuid100ptabno5siteno2-1ll038v",
+   "name": "(서울) 2026학년도 동계방학 국가근로장학금 일반교내·외근로 추가 신청 안내",
+   "boardTitle": "(서울) 2026학년도 동계방학 국가근로장학금 일반교내·외근로 추가 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「국가근로」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-22",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2026-12-31",
+   "deadlineFrom": "게시판 요약 · ~ 12. 31",
+   "period": "접수 ~2026-12-31",
+   "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "중앙대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-22 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-22",
+   "attachments": [],
+   "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30452&pageNo=1",
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "O 신청 대상 ( 지원 자격 )",
+    "1. 서울캠퍼스 소속 재학생 중 2026 학년도 2 학기 한국장학재단 국가근로장학금 신청자 (1 차 혹은 2 차 )",
+    "※ 한국장학재단 홈페이지에서 진행되었던 1 차 및 2 차 신청 기간에 미신청한 학생 및 2 차 신청 기간 이후 장애학생도우미유형 으로 신청한 학생은 신청 및 선발 불가",
+    "O 근로유형 구분"
+   ],
+   "eligibilityPriority": [
+    "동일 순위 내 우선선발 서류 제출 대상자"
+   ]
+  },
+  {
+   "id": "auto-q1brddate20261209brdseq8",
+   "name": "[교외/신청] 보잉장학생 선발(모집기한 연장)",
+   "boardTitle": "[교외/신청] 보잉장학생 선발(모집기한 연장)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-22",
+   "provider": "주관 기관 원문 확인",
+   "amount": "100만원",
+   "amountValue": 1000000,
+   "deadline": "2026-12-24",
+   "listedAt": "2026-12-22",
+   "period": "접수 기간 ~2026-12-24",
+   "summary": "서울시립대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울시립대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-22 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-22",
+   "attachments": [],
+   "sourceUrl": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261209&brdSeq=8&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "sourceKind": "auto",
+   "deadlineFrom": "공고 원문",
+   "applyEmail": "scholarship@uos.ac.kr",
+   "applyEmailSource": "1) 장학팀 대표메일 접수 (scholarship@uos.ac.kr)",
+   "applyEmailFrom": "공고 원문",
+   "openDate": "2026-12-09",
+   "eligibilityLines": [
+    "O 선발대상",
+    "1) 공학 · 자연계열 학부 재학생(정규학기)",
+    "2) [ 우대 ] 보잉사 요청에 따라, 공학 · 자연계열 학부 여학생",
+    "O 신청방법",
+    "1) 장학팀 대표메일 접수 (scholarship@uos.ac.kr)",
+    "2) 메일 제목 : ( 보잉장학금 ) 이름 _ 학번"
+   ],
+   "excerpts": [
+    "3) 신청기한 : 2026 년 12 월 9 일 ~ 24 일 (13 시 )",
+    "O 결과발표 : 2026 년 1 월 4 일 ( 월 ) 오후 , 선발대상자에게 개별연락"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1000000,
+    "ratio": 0,
+    "min": 1000000,
+    "max": 1000000,
+    "raw": "O 장 학 금 : 생활비성 장학금 100 만원 내외"
+   },
+   "amountFrom": "공고 원문"
   }
  ]
 }
