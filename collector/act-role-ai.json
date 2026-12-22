@@ -21,82 +21,6 @@
     }
    ]
   },
-  "act-1c1sf7k": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-60103d724c41cd75",
-     "attach": "1. 초광역 대학 연합 공동 바이오 실무 부트캠프 모집 안내.hwpx",
-     "hash": "60103d724c41cd75",
-     "role": "mixed",
-     "formStart": "[서식]",
-     "why": "모집 안내(계획안) 본문 뒤에 학생이 작성하는 참가신청서·개인정보 동의서·결과보고서·만족도 조사 서식이 함께 들어 있다."
-    },
-    {
-     "file": "text-1cbf9604d5cd13eb",
-     "attach": "2. 모집 안내 포스터.pdf",
-     "hash": "1cbf9604d5cd13eb",
-     "role": "content",
-     "formStart": "",
-     "why": "부트캠프 모집 내용과 지원사항·필독사항을 담은 안내 포스터이다."
-    }
-   ]
-  },
-  "act-1r5afva": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-70798fea7f06dcde",
-     "attach": "독서모임_제62기_홍보물.pdf",
-     "hash": "70798fea7f06dcde",
-     "role": "content",
-     "formStart": "",
-     "why": "팀별 주차별 대상 도서 목록과 팀 소개를 담은 안내 홍보물로, 학생이 채워 내는 서식이 없습니다."
-    },
-    {
-     "file": "text-b3be5585c1023f3e",
-     "attach": null,
-     "hash": "b3be5585c1023f3e",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 대상·기간·신청 방법·혜택을 담은 모집 포스터입니다."
-    }
-   ]
-  },
-  "act-09pc0wl": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-162e5f533359522f",
-     "attach": "사회적배려 대상자 범위.png",
-     "hash": "162e5f533359522f",
-     "role": "content",
-     "formStart": "",
-     "why": "사회적배려층 범주와 범주별 제출 증빙서류를 안내하는 읽는 글입니다."
-    },
-    {
-     "file": "text-9bd62c75ebad2f0a",
-     "attach": null,
-     "hash": "9bd62c75ebad2f0a",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 인원·파견 기간·활동·참가비·일정을 담은 모집 포스터입니다."
-    }
-   ]
-  },
-  "act-02o0xdy": {
-   "at": "2026-12-02",
-   "docs": [
-    {
-     "file": "text-44236f5529fb1e99",
-     "attach": "[포스터] 2027년 삼성드림클래스 대학생멘토 선발공고.png",
-     "hash": "44236f5529fb1e99",
-     "role": "content",
-     "formStart": "",
-     "why": "선발 개요·지원자격·혜택·일정·지원방법을 담은 모집 포스터입니다."
-    }
-   ]
-  },
   "act-1b7l4v2": {
    "at": "2026-12-03",
    "docs": [
@@ -110,27 +34,6 @@
     }
    ]
   },
-  "act-17tqmmg": {
-   "at": "2026-12-03",
-   "docs": [
-    {
-     "file": "text-51237e6ec321f02c",
-     "attach": null,
-     "hash": "51237e6ec321f02c",
-     "role": "content",
-     "formStart": "",
-     "why": "공모 내용·시상·참여 대상·접수 방법을 담은 공모전 포스터입니다."
-    },
-    {
-     "file": "form-1y4cmt-1.docx",
-     "attach": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
-     "hash": "569f15056d3abfae",
-     "role": "mixed",
-     "formStart": "2026 학생성공멘토링참여사례 공모전 참가 신청서",
-     "why": "학생이 작성하는 참가 신청서 서식과 제작 규격·제출 방법·기타 사항 등 읽는 안내가 함께 들어 있습니다."
-    }
-   ]
-  },
   "act-07b33wu": {
    "at": "2026-12-03",
    "docs": [
@@ -141,56 +44,6 @@
      "role": "content",
      "formStart": "",
      "why": "경진대회 안내 페이지(상금·평가·가점·접수 기간)를 담은 읽는 글로, 학생이 채우는 서식이 없습니다."
-    }
-   ]
-  },
-  "act-0ojntaz": {
-   "at": "2026-12-03",
-   "docs": [
-    {
-     "file": "text-a35d96cacdf85d4e",
-     "attach": null,
-     "hash": "a35d96cacdf85d4e",
-     "role": "content",
-     "formStart": "",
-     "why": "워크숍의 주제·일시·진행 방식·주최 기관을 알리는 포스터입니다."
-    },
-    {
-     "file": "text-0958ea9b1b51e1b3",
-     "attach": null,
-     "hash": "0958ea9b1b51e1b3",
-     "role": "content",
-     "formStart": "",
-     "why": "워크숍 취지와 연사를 소개하는 초대의 글입니다."
-    },
-    {
-     "file": "text-9ab618e8d5786759",
-     "attach": null,
-     "hash": "9ab618e8d5786759",
-     "role": "content",
-     "formStart": "",
-     "why": "워크숍 당일 시간별 강연 프로그램을 안내하는 일정표입니다."
-    }
-   ]
-  },
-  "act-1p6dnv9": {
-   "at": "2026-12-03",
-   "docs": [
-    {
-     "file": "text-a889e838906ed8bc",
-     "attach": null,
-     "hash": "a889e838906ed8bc",
-     "role": "content",
-     "formStart": "",
-     "why": "2026 오산 e스포츠 페스타 전체 일정·장소·프로그램·신청 기간을 담은 행사 포스터입니다."
-    },
-    {
-     "file": "text-d3f521c5551a19b6",
-     "attach": null,
-     "hash": "d3f521c5551a19b6",
-     "role": "content",
-     "formStart": "",
-     "why": "같은 페스타의 섀도우버스 대회 일정·방식·상금을 안내하는 포스터입니다."
     }
    ]
   },
@@ -1779,7 +1632,46 @@
      "why": "부천시청소년센터 참여자치조직·동아리 모집 분야와 대상 연령을 안내하는 포스터 그림입니다."
     }
    ]
+  },
+  "act-10iy3gv": {
+   "at": "2026-12-23",
+   "docs": [
+    {
+     "file": "text-84b23ef675ea4f2c",
+     "attach": null,
+     "hash": "84b23ef675ea4f2c",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·일정·신청 방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-1ugojfq": {
+   "at": "2026-12-23",
+   "docs": [
+    {
+     "file": "text-af29fe089df48a8c",
+     "attach": null,
+     "hash": "af29fe089df48a8c",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전의 상금·트랙·접수 기간을 알리는 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-0uj1qej": {
+   "at": "2026-12-23",
+   "docs": [
+    {
+     "file": "text-d8f036a92b8032e5",
+     "attach": null,
+     "hash": "d8f036a92b8032e5",
+     "role": "content",
+     "formStart": "",
+     "why": "모집기간·대상·활동내용·혜택·신청방법이 담긴 모집 포스터 그림입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-22"
+ "updatedAt": "2026-12-23"
 }
