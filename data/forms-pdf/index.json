@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-22",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -179,38 +179,6 @@
     "at": "2026-12-05"
    }
   ],
-  "auto-524bnum5233cate0qidx5233": [
-   {
-    "file": "auto-524bnum5233cate0qidx5233/1-3._지원서.pdf",
-    "name": "3. 지원서.hwp",
-    "pages": 2,
-    "bytes": 105376,
-    "srcBytes": 58880,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-09"
-   },
-   {
-    "file": "auto-524bnum5233cate0qidx5233/2-4._자기소개서.pdf",
-    "name": "4. 자기소개서.hwp",
-    "pages": 2,
-    "bytes": 22260,
-    "srcBytes": 22528,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-09"
-   },
-   {
-    "file": "auto-524bnum5233cate0qidx5233/3-5._개인정보_및_민감정보의_수집이용제공에_관한_동의서.pdf",
-    "name": "5. 개인정보 및 민감정보의 수집이용제공에 관한 동의서.hwp",
-    "pages": 1,
-    "bytes": 124796,
-    "srcBytes": 75776,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-09"
-   }
-  ],
   "act-0f7lh21": [
    {
     "file": "act-0f7lh21/1-_첨부_2_2027년_종로청년창업센터_입주경진대회_개인정보_수집_이용_제공_동의서.pdf",
@@ -233,18 +201,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-11"
-   }
-  ],
-  "auto-sknou51825439artclviewdo": [
-   {
-    "file": "auto-sknou51825439artclviewdo/1-_붙임1_지원서.pdf",
-    "name": "(붙임1) 지원서.hwp",
-    "pages": 2,
-    "bytes": 97963,
-    "srcBytes": 50176,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-16"
    }
   ],
   "auto-amepagescholarshipnotice-1rhtwwb": [
@@ -382,6 +338,86 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-19"
    }
+  ],
+  "auto-5menuid100ptabno5siteno2-0dpwe9k": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-0dpwe9k/1-붙임3._국가근로장학생_서약서_양식_26-동계_.pdf",
+    "name": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+    "pages": 1,
+    "bytes": 115019,
+    "srcBytes": 57344,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-22"
+   },
+   {
+    "file": "auto-5menuid100ptabno5siteno2-0dpwe9k/2-붙임4._국가근로장학생_포기서_양식_26-동계_.pdf",
+    "name": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+    "pages": 1,
+    "bytes": 62876,
+    "srcBytes": 135168,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-22"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-06910qc": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-06910qc/1-붙임3._국가근로장학생_서약서_양식_26-동계_.pdf",
+    "name": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+    "pages": 1,
+    "bytes": 115019,
+    "srcBytes": 57344,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-22"
+   },
+   {
+    "file": "auto-5menuid100ptabno5siteno2-06910qc/2-붙임4._국가근로장학생_포기서_양식_26-동계_.pdf",
+    "name": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+    "pages": 1,
+    "bytes": 62876,
+    "srcBytes": 135168,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-22"
+   }
+  ],
+  "act-12m87m5": [
+   {
+    "file": "act-12m87m5/1-지정서식-지원신청서-동의서-및-확약서-작품-개요서.pdf",
+    "name": "지정서식-지원신청서-동의서-및-확약서-작품-개요서.hwp",
+    "pages": 4,
+    "bytes": 223614,
+    "srcBytes": 46080,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-22"
+   }
+  ],
+  "act-0qjzp6e": [
+   {
+    "file": "act-0qjzp6e/1-지원서_양식.pdf",
+    "name": "지원서_양식.docx",
+    "pages": 2,
+    "bytes": 82999,
+    "srcBytes": 16974,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-22"
+   }
+  ],
+  "act-0l2qekl": [
+   {
+    "file": "act-0l2qekl/1-_붙임3_2026학년도_경주특수교육지원센터_겨울_방학_중_프로그램_자원봉사_신청서.pdf",
+    "name": "(붙임3) 2026학년도 경주특수교육지원센터 겨울 방학 중 프로그램 자원봉사 신청서.hwp",
+    "pages": 3,
+    "bytes": 159049,
+    "srcBytes": 50688,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-22"
+   }
   ]
  },
  "roles": {
@@ -391,6 +427,9 @@
   "auto-amepagescholarshipnotice-1909isv": {
    "[장학회 양식 3] 장학생추천서 외.hwp": "form"
   },
+  "auto-5menuid100ptabno5siteno2-0dpwe9k": {
+   "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": "form"
+  },
   "auto-ent2431276891artclviewdo": {
    "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx": "form"
   },
@@ -399,6 +438,9 @@
   },
   "auto-amepagescholarshipnotice-0l175ha": {
    "신상카드-2027.hwp": "form"
+  },
+  "auto-5menuid100ptabno5siteno2-06910qc": {
+   "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": "form"
   },
   "act-1dloum1": {
    "(양식) 해외파견 승인서.hwp": "form"

@@ -5,12 +5,6 @@
   "url": "https://www3.chosun.ac.kr/bbs/scho/332/379628/download.do",
   "n": 7
  },
- "act-1flnnjr|해커톤 홍보물.pdf": {
-  "at": "2026-11-22",
-  "why": "HTTP 404",
-  "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F6302&fname=597977C60FCD4D47AB4B72243C88AEE5_.pdf&ogrfname=%ED%95%B4%EC%BB%A4%ED%86%A4+%ED%99%8D%EB%B3%B4%EB%AC%BC.pdf",
-  "n": 1
- },
  "[학생복지팀] (2026-동계) 근로장학생(방학중) 배정 및 신청서 제출 안내|붙임.(2026-동계) 근로장학생(방학중) 선발 현황.pdf": {
   "at": "2026-11-27",
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
