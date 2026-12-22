@@ -9939,6 +9939,68 @@ console.log('\n■ 이중수혜 — 가족 안의 이야기를 「다른 장학�
      /toISOString\(\)\.slice\(0, 10\)/.test(ea), true);
 }
 
+console.log('\n■ 이중수혜 — 학교 안의 배타·한 종류만 막는 줄을 「교외 장학금 전부 금지」로 읽지 않는다 (2026-12-22)');
+{
+  /* 🔴 왜 있나 (2026-12-22 코드 리뷰 — 마감 전 교외 배타 5건 중 4건이 틀린 미달).
+     대상을 못 찾은 '중복 불가' 줄의 기본값이 'external'(교외 장학금 전부와 못 겹침)이라,
+     교외 장학금을 받는 학생에게 ✕「외부 재단 장학금 미수혜자만 지원 가능」·「지원 자격 미달」이 떴다.
+     아래 넷은 **리뷰가 원문에서 옮긴 인용 그대로**다(registered.json 을 읽지 않는다 — 실데이터에 기댄 관문 금지).
+     ⚠️ kind 도 같이 잰다 — 'forbidden' 으로 안 읽히면 범위 검사가 조용히 통과한다(무력해진 검사). */
+  const PAy = createRequire(import.meta.url)('../parse-amount.js');
+  const MEy = createRequire(import.meta.url)('../match-engine.js');
+  const sc = (l) => { const r = PAy.exclusivityFrom([l]); return r.kind + '/' + r.scope; };
+  const notExternal = (l) => { const r = PAy.exclusivityFrom([l]); return r.kind === 'forbidden' && r.scope !== 'external'; };
+  const WRONG_FAIL = [
+    '※ 교내근로에 선발되면 중복 참여 제한에 따라 동계집중근로에는 선발되지 않을 수 있습니다',   // 명지대 동계 국가근로
+    '※교내 타 장학금 수혜 실적은 중복 신청이 불가',                                              // 경희대 스타트업장학 — 앞에 교내
+    '중복 참여 불가',                                                                             // 중앙대 동계 집중근로
+    '타 교외 장학재단으로부터 학업장려(생활비성) 장학금 중복수혜 불가',                          // 생활비성 한 종류만
+  ];
+  WRONG_FAIL.forEach((l) => eq(`🔴 「${l.slice(0, 30)}…」는 교외 장학금 전부를 막지 않는다 (중복 불가로는 읽는다)`, notExternal(l), true));
+  /* ⚠️ 그러면서 **원래 막던 것은 계속 막는다** — 여기가 무르면 이미 다른 재단 장학금을 받는 학생이
+     서류를 다 준비하고 탈락한다(이 축을 만든 이유 · 2026-08-27). 서강대 용운장학재단 원문 그대로 하나 ·
+     「타 장학금은 중복 불가」 꼴은 '수혜' 를 붙여 잰다(맨 「중복 불가」는 DUP_LINE 이 이중수혜 줄로 안 읽어 범위 검사가 헛돈다). */
+  eq('  「타 기관 및 단체의 장학금 수혜 대상이 아닌 학생 ( 중복수혜불가 )」는 그대로 교외 전부',
+     sc('2027년도 1학기에 타 기관 및 단체의 장학금 수혜 대상이 아닌 학생 ( 중복수혜불가 )'), 'forbidden/external');
+  eq('  「타 장학금은 중복 수혜 불가」(한정어 없이 남의 장학금)는 그대로 교외 전부', sc('타 장학금은 중복 수혜 불가'), 'forbidden/external');
+  eq('  「타 재단 장학금 중복수혜 불가」는 그대로 교외 전부', sc('타 재단 장학금 중복수혜 불가'), 'forbidden/external');
+  /* 🔴 순서 — 「교내 타 장학금」은 학교 안이고 맨 「타 장학금」은 남의 장학금이다(같은 낱말이 앞의 교내로 갈린다) */
+  eq('  순서: 「교내 타 장학금과 중복 수혜 불가」는 좁고, 맨 「타 장학금과 중복 수혜 불가」는 넓다',
+     [sc('교내 타 장학금과 중복 수혜 불가'), sc('타 장학금과 중복 수혜 불가')], ['forbidden/narrow', 'forbidden/external']);
+  /* 되돌림 방지 — 기본값이 '모른다'로 바뀌어도 표지 없는 넓은 줄이 빠지지 않는다(말뭉치에서 본 실제 꼴) ·
+     종류 낱말이 **이 장학금**의 이름·주는 방식이면 좁히지 않는다 · 교외근로는 근로 사업이다 */
+  eq('  되돌림 방지: 「타 민간 장학금」·「기업재단 및 재단법인의 모든 장학금」은 교외 전부',
+     [sc('(* 타 민간 장학금 중복수혜 불가)'), sc('* 중복지원 불가: 기업재단 및 재단법인의 모든 장학금 중복 수혜 불가 (단, 한국장학재단, 지자체, 학교 등에서 지급하는 등록금, 생활비 장학금은 중복 수혜 가능)')],
+     ['forbidden/external', 'forbidden/external']);
+  eq('  되돌림 방지: 장학금 이름(관정학업장려장학금)·지급 방식(학업지원비(생활비))은 종류 한정이 아니다',
+     [sc('(단, 타 민간재단 장학금 중복 수혜 불가) 관정학업장려장학금'), sc('2. 장학금 지급액 : 500 만원 /1 인 ( 학업지원비 ( 생활비 ) 로 지급 ) ( 타 대외 장학금과 이중수혜 금지 )')],
+     ['forbidden/external', 'forbidden/external']);
+  eq('  「교외근로 선발 시 … 동계집중근로는 자동 미선발」의 교외는 넓은 표지가 아니다',
+     notExternal('★교외근로 선발 시, 중복 참여 제한에 따라 동계집중근로는 자동 미선발 처리됩니다.'), true);
+  /* 🔴 화면까지 — 교외 장학금을 받는 학생에게 위 넷은 미달이 아니고, 서강대 줄은 여전히 미달이다 */
+  {
+    const held = { school: '경희대학교', campus: '서울캠퍼스', track: 'engineering', major: '컴퓨터공학과',
+      year: 3, status: '재학', gpa: 4.0, credits: 16, bracket: 4, region: '서울',
+      flags: [], scholarships: ['external'], common: {} };
+    const mk = (line) => ({ id: 't', name: 't', type: '교외', eligibility: { selective: true },
+      exclusivity: PAy.exclusivityFrom([line]), eligibilityLines: [] });
+    const blocks = (line) => (MEy.evaluate(mk(line), held).failed || []).includes('외부 재단 장학금 미수혜자만 지원 가능');
+    eq('  교외 장학금을 받는 학생에게 위 넷은 「외부 재단 장학금 미수혜자만」 미달을 내지 않는다',
+       WRONG_FAIL.map(blocks), [false, false, false, false]);
+    eq('  서강대 「타 기관 및 단체의 장학금 수혜 대상이 아닌 학생」은 여전히 미달이다 (되돌림 방지)',
+       blocks('2027년도 1학기에 타 기관 및 단체의 장학금 수혜 대상이 아닌 학생 ( 중복수혜불가 )'), true);
+  }
+  /* 합계는 예전처럼 보수적이다 — 'unspecified' 끼리는 함께 못 받는 것으로 보고 큰 쪽 하나만 센다
+     (자격만 안 막는다 · 받을 수 있는 돈을 부풀리지 않는다 — parse-amount.js sumAmounts) */
+  {
+    const un = PAy.exclusivityFrom(['※ 부문별 중복 신청 불가(1인 1부문 신청)']);
+    eq('  대상 없는 줄은 unspecified', un.kind + '/' + un.scope, 'forbidden/unspecified');
+    eq('  unspecified 끼리는 합계에서 큰 쪽 하나만 센다',
+       PAy.sumAmounts([{ id: 'u1', amountSpec: { kind: 'fixed', value: 2000000 }, exclusivity: un },
+         { id: 'u2', amountSpec: { kind: 'fixed', value: 3000000 }, exclusivity: un }], {}).total, 3000000);
+  }
+}
+
 console.log('\n■ 금액을 로봇이 못 읽은 공고 — 사람이 적는다 (2026-09-17 · 노션 F-9 컨펌 2)');
 {
   /* 🔴 왜 있나 — 개발자가 '관리자 화면에서 손으로 채운다' 로 정했다(다른 안이던 본문 재수집
