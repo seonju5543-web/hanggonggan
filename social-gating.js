@@ -340,7 +340,9 @@ async function gtDrawPosts() {
 async function gtMore(b) {
   const last = (gt.posts || []).slice(-1)[0];
   if (!last) return;
+  const seq = gt.listSeq;   // (R9 검토) 답을 기다리는 사이 칩을 바꿔 목록을 새로 받았으면 — 옛 칩의 다음 60개를 새 목록에 붙이지 않는다
   const res = await scList('gating_posts_v', `select=${GT_POST_COLS}${gtFilterQuery()}&id=lt.${Number(last.id)}&order=id.desc&limit=${GT_PAGE}`);
+  if (seq !== gt.listSeq) return;
   if (!res.ok) { toast(scErrText(res)); return; }
   const got = (Array.isArray(res.json) ? res.json : []).filter((p) => !(gt.posts || []).some((x) => x.id === p.id));
   gt.posts = (gt.posts || []).concat(got);
@@ -408,7 +410,8 @@ function gtFromRoom(p) {
 /* 볼 수 없게 된 글(GT-17 · 재설계 R9b) — 아는 사본이 닫혔다고 말하면(기한이 지났다 · 닫힌 글 · 이 기기에서 내가 닫았다) 「닫힌 글이에요」 + 「글 더 보기」(과팅 목록 — 같은 종류·인원으로 걸러),
    모르면 「볼 수 없는 글이에요」 + 「목록으로」(🔴 까닭을 지어내지 않는다 — 막은 사이 · 신고로 내려간 글도 같은 얼굴이라 '닫혔다'고 단정하지 않는다) ·
    종류·인원을 알면 그 밑에 「비슷한 글」 셋(gtSimilarFill — 같은 종류·인원의 열린 글 · 이 글·내 글 빼고 · 목록과 같은 줄 꼴) */
-function gtClosedKnown(p) { return !!p && (!!gt.closed[p.id] || !gtOpen(p)); }
+/* 🔴 사본이 「hidden」(신고 셋으로 내려간 글)이면 닫힌 글로 보지 않는다 — 내려간 것을 '닫혔다'로 단정하지 않는다(R9 검토 ⑱ · 「볼 수 없는 글이에요」) */
+function gtClosedKnown(p) { return !!p && p.status !== 'hidden' && (!!gt.closed[p.id] || !gtOpen(p)); }
 function gtGone(err, known) {
   if (err) return scLoadFail(err);
   const closed = gtClosedKnown(known);
@@ -713,7 +716,7 @@ async function gtLeave(seatId, pid) {
   const was = scSnap();
   const res = await scRpc('gating_seat_leave', { p_seat: Number(seatId) });
   if (!res.ok) toast(scErrText(res));
-  else { toast('자리를 물렸어요' + await scBackNote(was)); if (typeof scNewsRebase === 'function') scNewsRebase('gt'); }
+  else { toast('자리를 물렸어요' + await scBackNote(was, `gating_post:${Number(pid) || 0}`)); if (typeof scNewsRebase === 'function') scNewsRebase('gt'); }   // ref — 내가 물린 그 글의 돌려받은 줄만 새 소식에서 뺀다(R9 검토 ㉒)
   await gtAfterChange(pid);
 }
 /* 글 닫기(내 글 · ⋮ 메뉴 · 두 번) — 닫힌 글은 주선자에게도 안 보인다(서버가 자리를 비운다) → 목록으로 돌아가 그 줄을 뺀다 ·
@@ -725,7 +728,7 @@ async function gtClose(pid) {
   const res = await scRpc('gating_post_close', { p_id: Number(pid) });
   if (!res.ok) { toast(scErrText(res)); return; }
   if (copy) gt.closed[Number(pid)] = Object.assign({}, copy, { status: 'closed' });
-  toast('글을 닫았어요' + await scBackNote(was), copy ? { label: '같은 조건으로 다시 열기', run: () => gtComposeFrom(copy) } : undefined);
+  toast('글을 닫았어요' + await scBackNote(was, `gating_post:${Number(pid) || 0}`), copy ? { label: '같은 조건으로 다시 열기', run: () => gtComposeFrom(copy) } : undefined);
   if (typeof scNewsRebase === 'function') scNewsRebase('gt');
   gtDropRow(pid);
   gt.mine = null;
@@ -916,18 +919,22 @@ async function gtDrawMine(o) {
 /* ---------------- 과팅 프로필 ---------------- */
 /* 폼 — 과팅 탭 문턱 셋째 줄 밑(처음 만들 때 · 「저장하고 시작」) · 「내 과팅」의 「내 프로필 ›」 쓰기 화면(page — 머리줄 「저장」이 보낸다) */
 /* 과팅 프로필 폼 — 탭(문턱 카드 바로 밑) · 쓰기 화면(page) 둘 다 제목 없이: 탭에서는 바로 위 문턱 줄 「과팅 프로필」이, 쓰기 화면에서는 화면 제목이 이름을 말한다(같은 글자를 두 번 두지 않는다 · R7 사진 42).
-   (재설계 R9b · GT-19) 폼 맨 위 설명 문장 대신 **남에게 보이는 모습 미리 보기** 두 칸 — 왼쪽 「모두에게」 = 자리판 칸 꼴(닉네임 · 학교 학과 · 학번 — 글·자리에 늘 보인다) ·
-   오른쪽 「값을 낸 사람 · 성사된 사람」 = 사진(있으면 · 내 사진이라 표식 없이) + 소개 첫 줄 + 관심사 · 사진 위 꼬리표 「확인 중」·「거절됨」 · 칸을 고치는 대로 미리 보기도(gtPreviewSync) */
+   (재설계 R9b · GT-19) 폼 맨 위 설명 문장 대신 **남에게 보이는 모습 미리 보기** 두 칸 — 왼쪽 「모두에게」 = 자리판 칸 꼴(닉네임 · 학교 학과 · 학번 · 성별 · 확인된 사진이면 「사진 있음」) ·
+   오른쪽 「값을 낸 사람 · 성사된 사람」 = 사진(있으면 · 내 사진이라 표식 없이) + 소개 첫 줄 + 관심사 · 사진 위 꼬리표 「확인 중」·「거절됨」 · 칸을 고치는 대로 미리 보기도(gtPreviewSync).
+   🔴 「모두에게」는 **서버가 모두에게 주는 것보다 덜 보이면 안 된다**(R9 검토 — 덜 보이면 학생이 '안 보인다'고 믿는 사생활 약속 거짓이 된다): 성별은 내가 연 글의 제목(「… · 남 팀」 —
+      gating_posts_v.gender)으로 · 사진 유무는 자리 시트의 「프로필 더 보기 · 사진 있음」(gating_seats_v.has_photo = 확인된 사진)으로 과팅을 보는 모두에게 보인다(0013) */
 const GT_PHOTO_TAG = { pending: '확인 중', rejected: '거절됨' };
 function gtPvTagsHtml(tags) { return (tags || []).map((t) => `<span class="sc-tag">${esc(t)}</span>`).join(''); }
+/* 「모두에게」 셋째 줄 — 「22학번 · 남」(학번 · 성별 중 아는 것만 · 처음 만들 때는 고른 성별 칩) */
+function gtPvYearText(yearText, gender) { return [/^\d{2}$/.test(String(yearText || '')) ? `${yearText}학번` : '', gender || ''].filter(Boolean).join(' · '); }
 function gtPreviewHtml() {
   const g = gt.me || {}, m = (typeof sc !== 'undefined' && sc.me) || {};
-  const year = g.class_year != null && g.class_year !== '' ? `${g.class_year}학번` : '';
+  const year = gtPvYearText(g.class_year != null ? g.class_year : '', g.gender);
   const org = [m.school, m.dept].filter(Boolean).join(' ');
   const tag = GT_PHOTO_TAG[g.photo_status] || '';
   return `<div class="gt-preview" id="gt-preview">
       <section class="gt-pv" aria-labelledby="gt-pv-all-h"><h4 class="gt-pv-h" id="gt-pv-all-h">모두에게</h4>
-        <div class="gt-cell gt-pv-cell" id="gt-pv-all"><b class="gt-cell-name">${esc(m.nickname || '')}</b>${org ? `<small class="gt-cell-org">${esc(org)}</small>` : ''}<small class="gt-cell-year" id="gt-pv-year"${year ? '' : ' hidden'}>${esc(year)}</small></div></section>
+        <div class="gt-cell gt-pv-cell" id="gt-pv-all"><b class="gt-cell-name">${esc(m.nickname || '')}</b>${org ? `<small class="gt-cell-org">${esc(org)}</small>` : ''}<small class="gt-cell-year" id="gt-pv-year"${year ? '' : ' hidden'}>${esc(year)}</small>${g.photo_path && g.photo_status === 'approved' ? '<small class="gt-cell-year" id="gt-pv-has">사진 있음</small>' : ''}</div></section>
       <section class="gt-pv" aria-labelledby="gt-pv-paid-h"><h4 class="gt-pv-h" id="gt-pv-paid-h">값을 낸 사람 · 성사된 사람</h4>
         <div class="gt-pv-more" id="gt-pv-paid">
           ${g.photo_path ? `<div class="gt-pv-photo">${tag ? `<span class="sc-tag gt-pv-ptag">${esc(tag)}</span>` : ''}<img class="sc-photo" data-sc-photo="${esc(g.photo_path)}" alt="내 사진" hidden /></div>` : ''}
@@ -937,14 +944,15 @@ function gtPreviewHtml() {
         </div></section>
     </div>`;
 }
-/* 칸을 고치는 대로 미리 보기를 — 학번 · 소개 첫 줄 · 관심사(쉼표로 다섯 개까지 — 보낼 때와 같은 셈) · 사진은 올린 뒤에 바뀐다 */
+/* 칸을 고치는 대로 미리 보기를 — 학번 · 성별(처음 만들 때의 칩) · 소개 첫 줄 · 관심사(쉼표로 다섯 개까지 — 보낼 때와 같은 셈) · 사진은 올린 뒤에 바뀐다 */
 function gtPreviewSync() {
   const box = document.getElementById('gt-preview');
   if (!box) return;
   const yearText = scVal('gt-year'), intro = scVal('gt-intro').split('\n')[0].trim();
   const tags = scVal('gt-tags').split(/[,，]/).map((t) => t.trim()).filter(Boolean).slice(0, 5);
+  const gender = (gt.me && gt.me.gender) || scPicked('gt-gender') || '';
   const y = document.getElementById('gt-pv-year'), i = document.getElementById('gt-pv-intro'), t = document.getElementById('gt-pv-tags'), none = document.getElementById('gt-pv-none');
-  if (y) { y.textContent = /^\d{2}$/.test(yearText) ? `${yearText}학번` : ''; y.hidden = !y.textContent; }
+  if (y) { y.textContent = gtPvYearText(yearText, gender); y.hidden = !y.textContent; }
   if (i) { i.textContent = intro; i.hidden = !intro; }
   if (t) { t.innerHTML = gtPvTagsHtml(tags); t.hidden = !tags.length; }
   if (none) none.hidden = !!(box.querySelector('.gt-pv-photo') || intro || tags.length);
@@ -1157,8 +1165,9 @@ function gtNewsSeenRoom(ref) {
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.__gtBound) {
   window.__gtBound = true;
-  /* 과팅 프로필 폼 — 칸을 고치는 대로 미리 보기(GT-19) */
+  /* 과팅 프로필 폼 — 칸을 고치는 대로 미리 보기(GT-19) · 처음 만들 때 성별 칩을 고르면 「모두에게」의 성별도(칩은 공용 'pick' 이 먼저 켠다 — 그 뒤에 읽는다) */
   document.addEventListener('input', (e) => { if (e.target && e.target.closest && e.target.closest('#gt-prof')) gtPreviewSync(); });
+  document.addEventListener('click', (e) => { if (e.target && e.target.closest && e.target.closest('#gt-prof #gt-gender')) setTimeout(gtPreviewSync, 0); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-gt]');
     if (!b) return;

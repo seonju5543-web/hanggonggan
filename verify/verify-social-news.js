@@ -243,11 +243,31 @@ runSocial({ title: '커뮤니티 화면 검증 — 새 소식', fill: ['verified
       /* 내가 거뒀다 — 장부에 내 돌려받음(4) 뒤로 남이 준 적립(5) · 본 번호 3 → scBackNote 가 말하고 그 뒤 돌려받음까지만 본 것으로(5 는 남긴다) */
       st.ledgerMore = [...st.ledgerMore, { id: 4, d_paid: 0, d_free: 2, reason: 'release:gating_join', ref: 'gating_post:61', idem: 'release:502', created_at: now },
         { id: 5, d_paid: 0, d_free: 10, reason: 'earn:post.best', ref: 'post:11', idem: 'e5', created_at: now }];
-      const own = await rp.evaluate(async () => { scSeenLoad(); sc.seen.led = 3; scSeenSave(); const note = await scBackNote({ t: 0, f: 0, known: true }); await new Promise((r) => setTimeout(r, 600)); return [note, sc.seen.led]; });
+      const own = await rp.evaluate(async () => { scSeenLoad(); sc.seen.led = 3; scSeenSave(); const note = await scBackNote({ t: 0, f: 0, known: true }, 'gating_post:61'); await new Promise((r) => setTimeout(r, 600)); return [note, sc.seen.led]; });
+      /* (R9 검토 ㉒) 서버가 돌려준 맡김(주선자 거절 · 기한 넘김 — reason 이 같은 'release:<종류>')이 내 물림보다 먼저 장부에 있으면 — 내 줄(물린 그 글 gating_post:61 · 7)만 빼고
+         서버가 돌려준 줄(team_post:31 · 6)은 다음에 열 때 소식으로 남는다(전에는 돌려받은 줄을 다 넘어 그 소식이 사라졌다) · 내 줄 적어 둔 것은 다 본 뒤 비운다 */
+      st.ledgerMore = [...st.ledgerMore, { id: 6, d_paid: 0, d_free: 3, reason: 'release:team_apply', ref: 'team_post:31', idem: 'release:503', created_at: now },
+        { id: 7, d_paid: 0, d_free: 2, reason: 'release:gating_join', ref: 'gating_post:61', idem: 'release:504', created_at: now }];
+      const mixOwn = await rp.evaluate(async () => { scSeenLoad(); sc.seen.led = 5; delete sc.seen.own; scSeenSave(); await scBackNote({ t: 0, f: 0, known: true }, 'gating_post:61');
+        await new Promise((r) => setTimeout(r, 600)); return [sc.seen.led, (sc.seen.own || []).slice()]; });
+      const rp2 = await rctx.newPage();
+      rp2.on('pageerror', (e) => errors.push('PAGEERROR([14-2] 서버 돌려줌): ' + e.message));
+      await rp2.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(rp2);
+      await rp2.click('.nav-item[data-nav="community"]');
+      await rp2.waitForTimeout(1300);
+      const t3 = await rp2.evaluate((u) => { const o = JSON.parse(localStorage.getItem('sc-seen:' + u) || 'null') || {};
+        return [((document.querySelector('#toast .toast-head') || {}).textContent || '') + ' · ' + ((document.querySelector('#toast .toast-sub') || {}).textContent || ''), o.led, o.own === undefined]; }, UID);
+      /* (R9 검토 ㉑) 올린 인증·제보 시트에서 본 확인 때는 마이크로초까지 견준다 — 같은 밀리초 안 더 늦은 심사(…123999)는 본 것으로 옮기고 · 더 이른 것(…123001)은 그대로(새 소식 질의와 같은 눈금) */
+      const usec = await rp2.evaluate(() => { scSeenLoad(); delete sc.seen.fresh; const was = sc.seen.cl;
+        sc.seen.cl = '2026-12-22T10:00:00.123456+00:00'; scClaimsSeen([{ id: 21, status: 'approved', reviewed_at: '2026-12-22T10:00:00.123999+00:00' }]); const a = sc.seen.cl;
+        scClaimsSeen([{ id: 22, status: 'rejected', reviewed_at: '2026-12-22T10:00:00.123001+00:00' }]); const b = sc.seen.cl;
+        sc.seen.cl = was; scSeenSave(); return [a, b]; });
       await rctx.close();
       st.ledgerMore = []; st.claims = [];
-      eq([t, went, own[0].includes('돌아왔어요'), own[1]], [['맡긴 토큰 3개가 돌아왔어요 · 팀 지원', '내역', true], ['cwallet', 'in', 'cwallet-led-h', true], true, 4],
-        '🔴 (W10) 돌아온 토큰 한 줄 — 「맡긴 토큰 3개가 돌아왔어요 · 팀 지원」 + 「내역」 · 알약이 위로 톡 · 「내역」 → 지갑 전체의 받음 칩(들어온 줄만 · 초점은 내역 머리) · 🔴 내가 거둔 것(알림이 방금 말한 것)은 본 장부 번호를 내 돌려받음까지 옮긴다 — 남이 준 적립 줄(5)에서 멈춘다',
-        [t, went, own]);
+      eq([t, went, own[0].includes('돌아왔어요'), own[1], mixOwn, t3, usec], [['맡긴 토큰 3개가 돌아왔어요 · 팀 지원', '내역', true], ['cwallet', 'in', 'cwallet-led-h', true], true, 4, [5, [7]], ['맡긴 토큰 3개가 돌아왔어요 · 팀 지원', 7, true],
+        ['2026-12-22T10:00:00.123999+00:00', '2026-12-22T10:00:00.123999+00:00']],
+        '🔴 (W10 · R9 검토 ㉒) 돌아온 토큰 한 줄 — 「맡긴 토큰 3개가 돌아왔어요 · 팀 지원」 + 「내역」 · 알약이 위로 톡 · 「내역」 → 지갑 전체의 받음 칩(들어온 줄만 · 초점은 내역 머리) · 🔴 내가 거둔 것(알림이 방금 말한 것 · 그 글의 돌려받은 줄)은 본 장부 번호를 내 돌려받음까지 옮긴다 — 남이 준 적립 줄(5)에서 멈춘다 · 서버가 돌려준 줄(6)이 내 줄(7)보다 먼저면 본 번호는 그대로 두고 내 줄만 따로 적어 — 다음에 열면 서버가 돌려준 3 만 소식(내 줄은 빼고 · 적어 둔 것은 비운다) · (㉑) 올린 인증·제보 시트에서 본 확인 때는 마이크로초까지 견준다(같은 밀리초 안 더 늦은 심사는 옮기고 더 이른 것은 그대로)',
+        [t, went, own, mixOwn, t3, usec]);
     }
 });

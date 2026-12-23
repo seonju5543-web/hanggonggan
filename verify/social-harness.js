@@ -236,6 +236,20 @@ function pgOr(raw) {
   if (conds.some((m) => !m)) return { bad: true };
   return { conds: conds.map((m) => ({ col: m[1], pat: m[2] != null ? m[2].replace(/\\(.)/g, '$1') : m[3] })) };
 }
+/* PostgREST 가 넘긴 ilike 값(따옴표를 푼 것)을 진짜 Postgres LIKE 처럼 맞춘다(R9 검토 ① · ⑥) — `*`(PostgREST 가 % 로 바꾼다)·`%` 는 아무 글자들 · `_` 는 아무 한 글자 ·
+   `\x` 는 x 그대로(LIKE 기본 이스케이프) · 대소문자 무시. 전에는 값을 글자 그대로 포함하는지만 봐 앱이 `_` 를 그대로 보내도(「__」 → 두 글자 넘는 글 전부) 초록이었다 */
+function pgLike(pat, text) {
+  const s = String(pat || ''), lit = (ch) => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let re = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '\\' && i + 1 < s.length) re += lit(s[++i]);
+    else if (ch === '*' || ch === '%') re += '[\\s\\S]*';
+    else if (ch === '_') re += '[\\s\\S]';
+    else re += lit(ch);
+  }
+  return new RegExp('^' + re + '$', 'i').test(String(text || ''));
+}
 const VIEWS = {
   /* (재설계 R4) 공용 여섯 중 다섯(자유 · 질문 · 새내기 · 전체 대학 · 공고 이야기 · 합격 후기 — 0011 과 같은 성질) + 내 신청 둘(기다림 · 거절) ·
      last_post_at = 그 게시판의 마지막 새 글 시각(0014 · st.boardLast) */
@@ -261,8 +275,7 @@ const VIEWS = {
     if (or && or.bad) return { __status: 400, body: { code: 'PGRST100', message: '"failed to parse logic tree"' } };
     if (or) {
       const board = Number((q.match(/(?:^|&)board_id=eq\.(\d+)/) || [])[1] || 0), lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
-      const low = (s) => String(s || '').replace(/[A-Z]/g, (c) => c.toLowerCase());
-      const hit = (p) => or.conds.some((c) => low(p[c.col]).includes(low(c.pat.replace(/^\*|\*$/g, ''))));
+      const hit = (p) => or.conds.some((c) => pgLike(c.pat, p[c.col]));   // 진짜 LIKE 처럼(R9 검토 ①)
       const rows = [POST11, ...(st.findSet ? FIND_POSTS : [])].map(voted).map(cnt).filter((p) => p && (!board || p.board_id === board) && hit(p)).sort((a, b) => b.id - a.id);
       return lim ? rows.slice(0, lim) : rows;
     }
@@ -316,8 +329,7 @@ const VIEWS = {
     const due = /(?:^|&)order=expires_at\.asc/.test(q), open = /(?:^|&)status=eq\.open(?:&|$)/.test(q);
     if (or || ov != null || school != null || due) {   // status=eq.open 만 있는 물음(공고 시트 줄)은 옛 꼴 그대로
       const want = ov != null ? ov.split(',').filter(Boolean) : null;
-      const low = (x) => String(x || '').replace(/[A-Z]/g, (c) => c.toLowerCase());
-      const hit = (p) => !or || or.conds.some((c) => low(p[c.col]).includes(low(c.pat.replace(/^\*|\*$/g, ''))));
+      const hit = (p) => !or || or.conds.some((c) => pgLike(c.pat, p[c.col]));   // 진짜 LIKE 처럼(R9 검토 ⑥)
       let rows = all.filter((p) => (!want || (p.roles || []).some((r) => want.includes(r))) && (school == null || p.school === school) && (!open || p.status === 'open') && hit(p));
       rows = due ? rows.sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at) || b.id - a.id) : rows.sort((a, b) => b.id - a.id);
       return rows;

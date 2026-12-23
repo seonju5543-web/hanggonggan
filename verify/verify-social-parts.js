@@ -359,6 +359,15 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await jsTap('#tm-find-btn');
         await cp.waitForTimeout(500);
         const t3 = [await inSheet(), ...await tabs(8)];
+        /* (R9 검토 ⑭) 그 위에 다른 대화 상자(대장님 — 지금 화면으로는 못 띄우지만 코드로)가 뜨면 그 층의 Tab 은 빼앗지 않는다 — 대장님 입력칸의 Tab 이 뒤 시트로 가지 않는다(대장님 글자·말투는 그대로) */
+        await cp.evaluate(() => chatOpen());
+        await cp.waitForTimeout(500);
+        await cp.keyboard.press('Tab');
+        const over = await cp.evaluate(() => [document.activeElement && document.activeElement.id, !!document.activeElement && document.getElementById('chat-sheet').contains(document.activeElement),
+          !!document.activeElement && document.getElementById('detail-sheet').contains(document.activeElement)]);
+        over[0] = over[0] !== 'chat-input';   // 입력칸에서 한 칸 옮겼다(대장님 시트 안의 다음 칸)
+        await cp.evaluate(() => chatClose());
+        await cp.waitForTimeout(400);
         await cp.evaluate(() => closeSheet());
         await cp.waitForTimeout(400);
         await cp.click('.sc-tabs .sc-tab[data-v="board"]');
@@ -375,10 +384,10 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         });
         await cp.evaluate(() => closeSheet());
         await cp.waitForTimeout(400);
-        eq([open1, t1, wrapped, live, back1, menu, t2, t3, sch],
-          [[true, true], Array(10).fill(true), [true, true, true], [true, true], 'holds-open', [true, true], Array(4).fill(true), Array(9).fill(true), [true, false, false, false]],
-          '🔴 (R9b 시트 초점 가두기) 지갑 전체의 알약으로 연 시트 — 초점이 시트 제목으로(테두리 없음) · Tab 다섯 · Shift+Tab 다섯 모두 시트 안 · 첫 단추에서 Shift+Tab 은 끝 단추로 · 끝에서 Tab 은 처음으로 · 떠 있는 동안 낭독 칸은 시트 안(닫으면 문서로) · 닫으면 그 알약으로 · ⋮ 메뉴는 첫 줄로 · R9a 팀 찾기·거르기 시트도 갇힌다 · 🔴 공고 시트(승인 화면)는 초점·Tab 그대로',
-          [open1, t1, wrapped, live, back1, menu, t2, t3, sch]);
+        eq([open1, t1, wrapped, live, back1, menu, t2, t3, over, sch],
+          [[true, true], Array(10).fill(true), [true, true, true], [true, true], 'holds-open', [true, true], Array(4).fill(true), Array(9).fill(true), [true, true, false], [true, false, false, false]],
+          '🔴 (R9b 시트 초점 가두기) 지갑 전체의 알약으로 연 시트 — 초점이 시트 제목으로(테두리 없음) · Tab 다섯 · Shift+Tab 다섯 모두 시트 안 · 첫 단추에서 Shift+Tab 은 끝 단추로 · 끝에서 Tab 은 처음으로 · 떠 있는 동안 낭독 칸은 시트 안(닫으면 문서로) · 닫으면 그 알약으로 · ⋮ 메뉴는 첫 줄로 · R9a 팀 찾기·거르기 시트도 갇힌다 · (R9 검토 ⑭) 그 위에 뜬 대장님 시트의 Tab 은 빼앗지 않는다 · 🔴 공고 시트(승인 화면)는 초점·Tab 그대로',
+          [open1, t1, wrapped, live, back1, menu, t2, t3, over, sch]);
       }
       {
         /* (BD-12 · S14) 당겨서 새로고침 — 커뮤니티 목록 화면은 **그 화면만** 다시 받는다(장학 자료 data/ 는 받지 않는다) · 대화 목록 화면도 · (S2) 탭을 오가도 30초 안이면 다시 받지 않는다 */

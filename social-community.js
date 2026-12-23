@@ -448,7 +448,8 @@ async function cmFindRun() {
   const seq = f.seq = (f.seq || 0) + 1;
   f.busy = true; f.rows = null; f.err = null;
   cmFindOut();
-  const lit = term.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  /* ① LIKE 글자 그대로 — `\`(LIKE 이스케이프)·`_`(아무 한 글자)는 앞에 `\`(R9 검토 — 「__」 로 찾으면 두 글자 넘는 글이 전부 나왔다) ② PostgREST 따옴표 안 이스케이프(`\` `"`) */
+  const lit = term.replace(/[\\_]/g, '\\$&').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
   let q = `select=${CM_POST_COLS}&status=eq.open&or=${encodeURIComponent(`(title.ilike."*${lit}*",body.ilike."*${lit}*")`)}&order=id.desc&limit=${CM_FIND_LIMIT}`;
   if (f.scope === 'board' && f.board) q += `&board_id=eq.${Number(f.board)}`;
   const res = await scList('cm_posts_v', q);

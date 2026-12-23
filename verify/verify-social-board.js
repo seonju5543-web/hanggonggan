@@ -858,6 +858,15 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
       eq([inPost, backed, refetch, recent, recent2, noHidden],
         ['cpost', ['community', true, '열람실', true], 0, ['열람실', '면접', 'ab', 'AMP', '국가'], [['면접', 'ab', 'AMP', '국가'], 'cm-find-q', '면접 지우기'], ['국가', ['19']]],
         '🔴 (BD-08) 결과의 글을 열었다 ‹ 로 오면 찾기 그대로(다시 묻지 않는다 · 초점은 그 줄) · 칸을 비우면 최근 찾은 말 칩(최근 차례 · 같은 말 한 번) · ✕ 로 하나 지움(초점은 입력칸) · 칩을 누르면 그 말로 다시 · 숨긴 글은 결과에서도 빠진다');
+      /* (R9 검토 ①) 「장_금」 — LIKE 의 `_`(아무 한 글자)는 글자 그대로 보낸다(`\_` · 가짜 서버도 진짜 LIKE 처럼 푼다) · 전에는 「장학금」 글이 걸렸다(「__」 는 두 글자 넘는 글 전부 — 적대 본보기 글 11 의 제목에 「__」 가 실제로 있어 이 말로 잰다) */
+      await page.evaluate(() => { const c = document.querySelector('#cm-find-scope .chip[data-v="all"]'); if (c) c.click(); });
+      await page.waitForTimeout(500);
+      await page.fill('#cm-find-q', '장_금');
+      await page.waitForTimeout(700);
+      const qu = findQ().slice(-1)[0] || { query: '' };
+      const under = await page.evaluate(() => [document.querySelectorAll('#cm-find .sc-post').length, ((document.querySelector('#cm-find-out .empty') || {}).firstChild || {}).textContent || '']);
+      eq([qu.query.includes('or=(title.ilike."*장\\\\_금*",body.ilike."*장\\\\_금*")'), under], [true, [0, '「장_금」 글이 없어요']],
+        '🔴 (BD-08 · R9 검토 ①) 「장_금」 — `_` 는 LIKE 의 아무 한 글자라 앞에 `\\` 를 붙여 글자 그대로 찾는다(따옴표 안 이스케이프 `\\\\_`) → 「「장_금」 글이 없어요」(「장학금」 글이 걸리지 않는다)', [qu.query, under]);
       /* ✕·Esc 로 닫으면 목록 그대로 · 보던 자리(±4px) · 초점은 돋보기(aria-expanded false) */
       await page.click('#cm-find .sc-find-x');
       await page.waitForTimeout(300);

@@ -715,6 +715,20 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
         '🔴 (RC-18) 「a,b)」 — 쉼표·괄호를 빼고 따옴표로 감싸 보낸다(질의가 안 깨진다 · 찾기 칸 Enter = 적용) · 0건이면 「맞는 글이 없어요」 + 「거르기 풀기」 → 다 풀려 전체 목록 · 초점은 그림', [q, empty, cleared]);
     }
     {
+      /* (R9 검토 ⑥) 「공_전」 — LIKE 의 `_`(아무 한 글자)는 글자 그대로 보낸다(`\_` · 가짜 서버도 진짜 LIKE 처럼 푼다) · 전에는 「공모전」 글이 걸렸다(「__」 는 두 글자 넘는 글 전부) */
+      await page.click('#tm-find-btn');
+      await page.waitForTimeout(400);
+      await page.fill('#tm-fq', '공_전');
+      await page.press('#tm-fq', 'Enter');
+      await page.waitForTimeout(900);
+      const q = lastTeamQ();
+      const under = await page.evaluate(() => { const e = document.querySelector('#tm-body .empty'); return [document.querySelectorAll('#tm-body .sc-post').length, e && e.firstChild ? e.firstChild.textContent.trim() : '']; });
+      if (await page.$('#tm-body [data-tm="f-clear"]')) await page.click('#tm-body [data-tm="f-clear"]');
+      await page.waitForTimeout(900);
+      eq([q.includes('or=(title.ilike."*공\\\\_전*",activity_title.ilike."*공\\\\_전*",body.ilike."*공\\\\_전*")'), under], [true, [0, '맞는 글이 없어요']],
+        '🔴 (RC-11 · R9 검토 ⑥) 「공_전」 — `_` 는 LIKE 의 아무 한 글자라 앞에 `\\` 를 붙여 글자 그대로 찾는다 → 「맞는 글이 없어요」(「공모전」 글이 걸리지 않는다)', [q, under]);
+    }
+    {
       /* [초기화]는 시트의 칸만 처음으로(적용은 「적용」) · 초점은 찾기 칸 */
       await page.click('#tm-find-btn');
       await page.waitForTimeout(400);

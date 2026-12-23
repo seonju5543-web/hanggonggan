@@ -582,13 +582,25 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.waitForTimeout(1700);
       delete st.delay.gating_posts_v;
       const late = [await listIds(), await page.evaluate(() => Array.from(document.querySelectorAll('#gt-filter .chip[aria-pressed="true"]')).map((c) => c.dataset.v))];
+      /* (R9 검토) 「더 보기」의 답이 늦는 사이 칩을 바꾸면 — 옛 칩(전체)의 다음 60개를 새 칩(학팅)의 목록에 붙이지 않는다 · 채움 과팅 2:2 예순둘 + 61 + 거르기 일곱 = 첫 쪽 60 + 「더 보기」 */
+      st.gtMany = 62;
+      await press('');
+      st.delay.gating_posts_v = 1200;
+      await tapJs('#gt-body [data-gt="more"]');
+      await page.waitForTimeout(150);
+      st.delay.gating_posts_v = 0;
+      await page.click('#gt-filter .chip[data-v="hakting"]');
+      await page.waitForTimeout(1700);
+      delete st.delay.gating_posts_v;
+      late.push(await listIds());
+      st.gtMany = 0;
       await press('');   // 「전체」
       eq([five, eight, /(?:^|&)mode=eq\.hakting(?:&|$)/.test(q1), ids1, focus1, /(?:^|&)mode=eq\.hakting&size=gte\.3(?:&|$)/.test(q2), ids2, /(?:^|&)when_pref=in\.\(weekday_eve\)(?:&|$)/.test(q3), ids3,
         /(?:^|&)size=eq\.2(?:&|$)/.test(q4) && !/size=gte/.test(q4), empty, reset, late],
         [[[1000, 999, 998, 997, 61], 0], [[61, 57, 56, 55, 54, 53, 52, 51], [['전체', 'true'], ['과팅', 'false'], ['학팅', 'false'], ['2:2', 'false'], ['3:3+', 'false'], ['평일', 'false'], ['주말', 'false']], [true, 'group:걸러 보기']],
           true, [61, 57, 56, 54, 53, 52], true, true, [61, 57, 56, 54, 53], true, [57], true, ['맞는 글이 없어요', '전체 보기', ['hakting', '2', 'weekday']], [[61, 57, 56, 55, 54, 53, 52, 51], ['전체']],
-          [[61, 57, 56, 54, 53, 52], ['hakting']]],
-        '🔴 (GT-15) 걸러 보기 — 글 다섯이면 칩 없음 · 여덟이면 맨 위 한 줄 위에 칩 줄(「전체 · 과팅 · 학팅 · 2:2 · 3:3+ · 평일 · 주말」 · 묶음 이름 「걸러 보기」) · 「학팅」 → mode=eq.hakting(초점은 그 칩) · 「3:3+」 → size=gte.3 · 「평일」 → when_pref=in.(weekday_eve) · 「2:2」는 인원 칩을 갈아 끼운다 → 0 → 「맞는 글이 없어요」 + 「전체 보기」 → 처음 목록 · 늦게 온 옛 칩의 목록은 버린다',
+          [[61, 57, 56, 54, 53, 52], ['hakting'], [61, 57, 56, 54, 53, 52]]],
+        '🔴 (GT-15) 걸러 보기 — 글 다섯이면 칩 없음 · 여덟이면 맨 위 한 줄 위에 칩 줄(「전체 · 과팅 · 학팅 · 2:2 · 3:3+ · 평일 · 주말」 · 묶음 이름 「걸러 보기」) · 「학팅」 → mode=eq.hakting(초점은 그 칩) · 「3:3+」 → size=gte.3 · 「평일」 → when_pref=in.(weekday_eve) · 「2:2」는 인원 칩을 갈아 끼운다 → 0 → 「맞는 글이 없어요」 + 「전체 보기」 → 처음 목록 · 늦게 온 옛 칩의 목록은 버린다 · (R9 검토) 늦게 온 옛 칩의 「더 보기」도 새 목록에 붙이지 않는다',
         [q1, q2, q3, q4]);
     }
     {
@@ -636,10 +648,13 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.evaluate(() => gtOpenPost(999, null));
       await page.waitForTimeout(900);
       const unknown = await page.evaluate(() => [((document.querySelector('#cgate-body .empty') || {}).firstChild || {}).textContent, ((document.querySelector('#cgate-body .empty .btn-empty') || {}).textContent || '').trim(), !!document.getElementById('gt-similar')]);
+      /* (R9 검토 ⑱) 아는 사본이 「hidden」(신고로 내려간 글)이면 '닫혔다'로 단정하지 않는다 — 「볼 수 없는 글이에요」(닫힌 사본은 「닫힌 글이에요」 그대로) */
+      unknown.push(await page.evaluate(() => { const fut = new Date(Date.now() + 86400000).toISOString(), d = document.createElement('div'), say = (p) => { d.innerHTML = gtGone(null, p); return d.querySelector('.empty').firstChild.textContent; };
+        return [say({ id: 990, status: 'hidden', mode: 'hakting', size: 3, expires_at: fut }), say({ id: 991, status: 'closed', mode: 'hakting', size: 3, expires_at: fut })]; }));
       await back('cgate');
       eq([closed, /(?:^|&)mode=eq\.hakting&size=eq\.3&status=eq\.open&id=neq\.61(?:&|$)/.test(simQ), opened, backTo, unknown],
-        [['신청이 닫혔어요', '비슷한 글', [57, 56, 54], false, true], true, ['cgate', 'gate:57'], ['cgate', 'gate:61', true], ['볼 수 없는 글이에요', '목록으로', false]],
-        '🔴 (GT-17) 닫힌 글 — 글은 그대로 · 막대 「신청이 닫혔어요」 · 자리판 밑 「비슷한 글」 셋(같은 학팅 3:3 · 열린 글 · 이 글 빼고 · 넷 중 셋) · 그 줄 → 그 글 화면 · ‹ 로 닫힌 글(초점은 누른 줄) · 모르는 빈 글은 「볼 수 없는 글이에요」 + 「목록으로」(비슷한 글 없음 — 까닭을 지어내지 않는다)',
+        [['신청이 닫혔어요', '비슷한 글', [57, 56, 54], false, true], true, ['cgate', 'gate:57'], ['cgate', 'gate:61', true], ['볼 수 없는 글이에요', '목록으로', false, ['볼 수 없는 글이에요', '닫힌 글이에요']]],
+        '🔴 (GT-17) 닫힌 글 — 글은 그대로 · 막대 「신청이 닫혔어요」 · 자리판 밑 「비슷한 글」 셋(같은 학팅 3:3 · 열린 글 · 이 글 빼고 · 넷 중 셋) · 그 줄 → 그 글 화면 · ‹ 로 닫힌 글(초점은 누른 줄) · 모르는 빈 글은 「볼 수 없는 글이에요」 + 「목록으로」(비슷한 글 없음 — 까닭을 지어내지 않는다) · (R9 검토 ⑱) 신고로 내려간 사본(hidden)도 「볼 수 없는 글이에요」(닫힌 사본만 「닫힌 글이에요」)',
         [closed, simQ]);
     }
     {
@@ -688,15 +703,23 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.fill('#gt-tags', '보드게임, 등산');
       await page.waitForTimeout(200);
       const live = await page.evaluate(() => [document.getElementById('gt-pv-year').textContent, document.getElementById('gt-pv-intro').textContent, Array.from(document.querySelectorAll('#gt-pv-tags .sc-tag')).map((t) => t.textContent)]);
+      /* (R9 검토 · 사생활) 처음 만들 때(성별을 아직 안 정함)의 성별 칩 — 고르면 「모두에게」의 성별도(떠 있는 폼을 성별 없는 판으로 다시 그려 잰다 · 저장하지 않는다) */
+      const chip = [await page.evaluate(() => { gt.me = Object.assign({}, gt.me, { gender: null }); document.getElementById('cwrite-body').innerHTML = gtProfileHtml({ page: true }); return (document.getElementById('gt-pv-year') || {}).textContent; })];
+      await page.click('#gt-gender .chip[data-v="여"]');
+      await page.waitForTimeout(150);
+      chip.push(await page.evaluate(() => document.getElementById('gt-pv-year').textContent));
+      /* 확인된 사진이면 「모두에게」에 「사진 있음」(자리 시트의 「프로필 더 보기 · 사진 있음」이 모두에게 말한다 — gating_seats_v.has_photo) · 확인 중·거절됨은 없다 */
+      const has = await page.evaluate(() => ['approved', 'pending', 'rejected'].map((s) => { const was = gt.me; gt.me = Object.assign({}, was, { photo_status: s }); const box = document.createElement('div'); box.innerHTML = gtPreviewHtml(); gt.me = was;
+        const h = box.querySelector('#gt-pv-all #gt-pv-has'); return h ? h.textContent : ''; }));
       await page.click('#screen-cwrite .sub-back');
       await page.waitForTimeout(500);
       await back('cmine');
       st.gating = Object.assign({}, st.gating, { photo_path: null, photo_status: 'none' });
       await page.evaluate(() => { gt.me = null; gt.meLoaded = false; });
-      eq([pv, live, rpcs('gating_profile_save').length - s0],
-        [['cwrite', '모두에게', '값을 낸 사람 · 성사된 사람', ['가람', '한국외국어대학교 영어통번역학과', '22학번'], 0, true, 0, '확인 중', '영화 좋아해요', ['영화', '러닝'], 0, false],
-          ['23학번', '보드게임 좋아해요', ['보드게임', '등산']], 0],
-        '🔴 (GT-19) 내 프로필 미리 보기 — 「모두에게」 칸(닉네임 · 학교 학과 · 학번 · 사진 없음) · 「값을 낸 사람 · 성사된 사람」 칸(내 사진은 표식 없는 img · 「확인 중」 · 소개 첫 줄 · 관심사) · 설명 문장 없음 · 칸을 고치는 대로 미리 보기도 · 닫으면 요청 0', [pv, live]);
+      eq([pv, live, chip, has, rpcs('gating_profile_save').length - s0],
+        [['cwrite', '모두에게', '값을 낸 사람 · 성사된 사람', ['가람', '한국외국어대학교 영어통번역학과', '22학번 · 남'], 0, true, 0, '확인 중', '영화 좋아해요', ['영화', '러닝'], 0, false],
+          ['23학번 · 남', '보드게임 좋아해요', ['보드게임', '등산']], ['22학번', '22학번 · 여'], ['사진 있음', '', ''], 0],
+        '🔴 (GT-19 · R9 검토 사생활) 내 프로필 미리 보기 — 「모두에게」 칸은 서버가 모두에게 주는 만큼(닉네임 · 학교 학과 · 학번 · 성별 — 내가 연 글 제목 「… · 남 팀」 · 확인된 사진이면 「사진 있음」 — 자리 시트) · 「값을 낸 사람 · 성사된 사람」 칸(내 사진은 표식 없는 img · 「확인 중」 · 소개 첫 줄 · 관심사) · 설명 문장 없음 · 칸을 고치는 대로(처음 만들 때 성별 칩도) · 닫으면 요청 0', [pv, live, chip, has]);
     }
     {
       /* GT-14 — 남의 과팅 사진(값을 내 연 프로필): img 0 · 그림판 1(이름 「다온 사진」 · 긴 변 480 이상) · 그림판에 보는 사람 표식이 새겨졌다(한 빛깔이 아니다) · 왼쪽 아래 「보호 중」 */

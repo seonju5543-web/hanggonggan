@@ -728,6 +728,31 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       eq([mix1.length, free(mix1), mix2.length, free(mix2), mixQ.length === 1 && /(?:^|&)id=lt\.80(?:&|$)/.test(mixQ[0]), dayVis, await page.evaluate(() => document.getElementById('sc-led-more').hidden)],
         [20, [3, 10], 24, [3, 10, 22], true, '', true],
         '🔴 (W04 · W03) 전체 칩 — 장부 21줄과 무료로 맡긴 셋이 시각 차례로 섞여 첫 쪽 20줄(무료 맡김 넷째·열한째) · 「더 보기」는 장부를 id=lt.80(그 갈래에서 받은 마지막) 한 번 더 받아 남은 넷(무료 맡김 스물셋째) — 차례가 엇갈리지 않는다 · 붙인 첫 줄은 같은 날이라 날짜 칸이 빈다', [mix1, mix2, mixQ]);
+      /* (R9 검토 ㉠) 이번 달 한 줄 — 이번 달 안에서 맡겼다 돌려받은 짝(장부 idem hold:N ↔ release:N)은 둘 다 빼고 센다 · 지난달 맡김(699)이 이번 달에 돌아온 줄은 받음 · 아직 맡긴 것(702)은 씀 ·
+         지난달 줄은 세지 않는다(부호로만 세면 「받음 +15 · 씀 −8」 — 돌려받은 3 이 양쪽에 든다 · 사진 63) */
+      st.holds = [];
+      st.ledgerMore = [
+        { id: 49, d_paid: 0, d_free: -2, reason: 'hold:team_apply', ref: 'team_post:31', idem: 'hold:699', created_at: lastMonth(1) },
+        { id: 50, d_paid: 0, d_free: 10, reason: 'earn:post.best', ref: 'post:11', idem: 'e50', created_at: minAgo(25) },
+        { id: 51, d_paid: 0, d_free: -3, reason: 'hold:team_apply', ref: 'team_post:31', idem: 'hold:701', created_at: minAgo(20) },
+        { id: 52, d_paid: 0, d_free: 3, reason: 'release:team_apply', ref: 'team_post:31', idem: 'release:701', created_at: minAgo(15) },
+        { id: 53, d_paid: 0, d_free: -4, reason: 'hold:gating_join', ref: 'gating_post:61', idem: 'hold:702', created_at: minAgo(10) },
+        { id: 54, d_paid: 0, d_free: 2, reason: 'release:team_apply', ref: 'team_post:31', idem: 'release:699', created_at: minAgo(6) },
+        { id: 55, d_paid: 0, d_free: -1, reason: 'spend:post.bump', ref: null, idem: null, created_at: minAgo(3) }];
+      const wantPair = `${new Date(T).getMonth() + 1}월 받음 +12 · 씀 −5`;
+      const monFn = await page.evaluate(() => scLedMonth());
+      /* 첫 쪽이 늦는 사이 칩을 바꿔도 이번 달 한 줄은 채운다(전에는 그 그리기가 일찍 돌아가 다시 그릴 때까지 비었다) */
+      st.delay.token_ledger = 1200;
+      await page.evaluate(() => { scDrawWalletPage({}); });
+      await page.waitForTimeout(150);
+      st.delay.token_ledger = 0;
+      await page.click('#sc-led-picks .chip[data-v="in"]');
+      await page.waitForTimeout(1900);
+      delete st.delay.token_ledger;
+      const monLate = await page.evaluate(() => { const m = document.getElementById('sc-led-month'); return [!!m && !m.hidden, m ? m.textContent : null,
+        Array.from(document.querySelectorAll('#sc-led-picks .chip')).filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.v)]; });
+      eq([monFn, monLate], [wantPair, [true, wantPair, ['in']]],
+        '🔴 (W20 · R9 검토 ㉠) 이번 달 한 줄은 이번 달 안의 맡김·돌려받음 짝을 빼고 센다(「받음 +12 · 씀 −5」 — 지난달 맡김이 돌아온 2 는 받음 · 아직 맡긴 4 는 씀) · 첫 쪽이 늦는 사이 칩을 바꿔도 그 줄은 채워진다', [monFn, monLate]);
       /* 320px — 칩 줄 · 이번 달 한 줄이 넘치지 않는다 */
       await page.setViewportSize({ width: 320, height: 800 });
       await page.waitForTimeout(300);

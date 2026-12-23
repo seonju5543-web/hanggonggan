@@ -129,7 +129,7 @@ function tmFilterQuery() {
   if (f.school && tmMySchool()) q.push(`school=eq.${encodeURIComponent(tmMySchool())}`);
   const term = tmFindTerm(f.q);
   if (term.length >= 2) {
-    const lit = term.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    const lit = term.replace(/[\\_]/g, '\\$&').replace(/\\/g, '\\\\').replace(/"/g, '\\"');   // LIKE 글자 그대로(`\` `_` 앞에 `\` — R9 검토 ⑥) → PostgREST 따옴표 이스케이프
     q.push(`or=${encodeURIComponent(`(title.ilike."*${lit}*",activity_title.ilike."*${lit}*",body.ilike."*${lit}*")`)}`);
   }
   /* 마감 임박 — 아직 열린 글만 마감이 가까운 차례로(닫힌 내 글이 맨 위에 오지 않게) */
@@ -843,9 +843,10 @@ async function tmAnswer(id, ok) {
    값 0 글은 맡긴 것이 없고, 지난 주(UTC ISO 주)에 맡긴 무료 횟수는 서버가 되돌리지 않는다(0010 ticket_settle · tmOfferWord 와 같은 약속) */
 async function tmCancel(id, pid) {
   const was = scSnap();
+  const post = Number(pid || (tmOfferOf(id) || {}).post_id) || 0;   // 맡김·돌려받음 장부 줄의 ref(team_post:<글>) — 내가 거둔 줄만 새 소식에서 뺀다(scLedOwn · R9 검토 ㉒)
   const res = await scRpc('team_offer_cancel', { p_offer: Number(id) });
   if (!res.ok) toast(scErrText(res));
-  else { toast('신청을 거뒀어요' + await scBackNote(was)); if (typeof scNewsRebase === 'function') scNewsRebase('tm'); }
+  else { toast('신청을 거뒀어요' + await scBackNote(was, post ? `team_post:${post}` : '')); if (typeof scNewsRebase === 'function') scNewsRebase('tm'); }
   await tmAfterChange(pid || (tmOfferOf(id) || {}).post_id, id);
 }
 async function tmClose(pid) {
