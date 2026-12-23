@@ -678,6 +678,51 @@
    "source": "search",
    "by": "Claude 정기 세션 (2026-12-22 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2026-12-22"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2701105001"
+   },
+   "url": "https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945",
+   "title": "제18기 화정장학회 장학생 선발계획 공고",
+   "note": "울산 동구 화정동 알림사항 글(네이버 검색 결과 · 요약에 제18기 · 접수 1.4~1.22 · 2027년 대학신입생) — 이 컴퓨터에선 연결이 안 돼 글을 열어 확인하지 못함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700012004"
+   },
+   "board": "http://www.kochon.org/Notice",
+   "note": "종근당고촌재단 공지 게시판(네이버 검색 결과) — 이 컴퓨터에선 403. 생활비·무상기숙사 모집공고가 각각 따로 있는지 확인 필요",
+   "source": "board",
+   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700012005"
+   },
+   "board": "http://www.kochon.org/Notice",
+   "note": "종근당고촌재단 공지 게시판(네이버 검색 결과) — 이 컴퓨터에선 403. 종근당고촌학사 신규 입사생 모집공고",
+   "source": "board",
+   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-23"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2000386004"
+   },
+   "board": "http://www.busanjinsf.kr/?pagecode=P000000013",
+   "note": "부산진구장학회 홈페이지 게시판(네이버 검색 결과) — 이 컴퓨터에선 403",
+   "source": "board",
+   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-23"
   }
  ]
 }
