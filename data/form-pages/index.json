@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -87,20 +87,6 @@
     "srcBytes": 52224,
     "none": true,
     "at": "2026-11-18"
-   }
-  ],
-  "auto-amepagescholarshipnotice-0ywblu5": [
-   {
-    "src": "elig-10zmzq-1.pdf",
-    "srcBytes": 119243,
-    "none": true,
-    "at": "2026-11-20"
-   },
-   {
-    "src": "elig-10zmzq-2.pdf",
-    "srcBytes": 1906185,
-    "none": true,
-    "at": "2026-11-20"
    }
   ],
   "auto-amepagescholarshipnotice-0d1tyil": [
@@ -195,14 +181,6 @@
     "at": "2026-12-01",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "kosaf-2000477008": [
-   {
-    "src": "27년도 MIU장학생 선발계획.hwp",
-    "srcBytes": 83456,
-    "none": true,
-    "at": "2026-12-03"
    }
   ],
   "auto-amepagescholarshipnotice-1km4vbn": [
@@ -866,14 +844,6 @@
     "ai": "content|"
    }
   ],
-  "kosaf-2700838001": [
-   {
-    "src": "※_선발_공고문_없음.hwp",
-    "srcBytes": 9216,
-    "none": true,
-    "at": "2026-12-23"
-   }
-  ],
   "kosaf-2701328002": [
    {
     "src": "공고문 없음.hwp",
@@ -930,6 +900,24 @@
     "srcBytes": 227876,
     "none": true,
     "at": "2026-12-23"
+   }
+  ],
+  "auto-q1brddate20261209brdseq8": [
+   {
+    "src": "form-n28v59-2.hwpx",
+    "srcBytes": 15118,
+    "none": true,
+    "at": "2026-12-24",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-0tmiu7p": [
+   {
+    "src": "form-17l2y5-1.pdf",
+    "srcBytes": 84695,
+    "none": true,
+    "at": "2026-12-24"
    }
   ]
  }

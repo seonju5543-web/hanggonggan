@@ -811,3 +811,13 @@ form-6ba842-1.jpg	[공통][교외] 2026년 우양재단 신규 장학생(마루.
 form-6ba842-2.hwp	[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)	[붙임2-1] 2027년 마루 장학생 신청서.hwp	117760
 form-6ba842-3.hwp	[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)	[붙임2-2] 2027년 나래 장학생 신청서.hwp	117760
 form-6ba842-4.hwp	[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)	[붙임2-3] 2027년 다솜 장학생 신청서.hwp	120320
+form-qcjenk-1.hwp	(다빈치) 2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집	(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp	31744	auto-5menuid100ptabno5siteno2-1x791z8
+form-cncbhm-1.hwp	[교외] 우양재단 장학생 선발 안내(1/15 마감, 학업장려금 150만원)	[붙임2-1] 2027년 마루 장학생 신청서.hwp	117760	auto-amepagescholarshipnotice-0drmj8s
+form-cncbhm-2.hwp	[교외] 우양재단 장학생 선발 안내(1/15 마감, 학업장려금 150만원)	[붙임2-2] 2027년 나래 장학생 신청서.hwp	117760	auto-amepagescholarshipnotice-0drmj8s
+form-cncbhm-3.hwp	[교외] 우양재단 장학생 선발 안내(1/15 마감, 학업장려금 150만원)	[붙임2-3] 2027년 다솜 장학생 신청서.hwp	120320	auto-amepagescholarshipnotice-0drmj8s
+form-okiu7-1.docx	[교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)	장학생지원서(신규자).docx	275780	auto-amepagescholarshipnotice-0x4hkgk
+form-okiu7-2.docx	[교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)	자기소개서 작성요령(신규자).docx	17477	auto-amepagescholarshipnotice-0x4hkgk
+form-1dzuwf-1.hwp	공통 우양재단 마루,나래,다솜 신규장학생 모집	[붙임2-1] 2027년 마루 장학생 신청서.hwp	117760	auto-oardid323888menuno200318
+form-1dzuwf-2.hwp	공통 우양재단 마루,나래,다솜 신규장학생 모집	[붙임2-3] 2027년 다솜 장학생 신청서.hwp	120320	auto-oardid323888menuno200318
+form-1dzuwf-3.hwp	공통 우양재단 마루,나래,다솜 신규장학생 모집	[붙임2-2] 2027년 나래 장학생 신청서.hwp	117760	auto-oardid323888menuno200318
+form-17l2y5-1.pdf	[인공지능혁신융합대학사업단] 2026년 AICOSS 창업 릴레이 전문가 특강 X AWS 생성형 AI에서 에이전틱 AI까지	[붙임 1] 2026년 AICOSS 창업 릴레이 전문 특강 X AWS 교육.pdf	84695	act-0tmiu7p
