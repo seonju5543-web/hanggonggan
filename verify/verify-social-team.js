@@ -151,6 +151,16 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
         [true, ['cteam', true, 'cteam-h', '팀 모집', '표본 공모전', '모집 중모집 D-5', ['찾는 역할:디자인 · 2명 더', '모집 마감:날짜', '지원 값:토큰 3'], true, true, '토큰 3', '지원하기', false], true, ['신고', '이 사람 차단', '닫기']],
         '🔴 (RC-01) 줄 → 모집 글 화면(그 글 하나를 본문까지 묻는다 · 아래 탭 숨김 · 제목에 초점 · 머리 「팀 모집」·붙은 공고) · 「모집 중」「모집 D-5」 · 이름표-값 · 본문 끝까지 · ⋮(신고 · 이 사람 차단) · 막대 「토큰 3」+「지원하기」(굴려도 그 자리) · 몸에 신고·차단 글자 없음', [bar0, bar1]);
       st.teamBody = null;
+      /* (R7 검토 ③) 이번 주 무료가 남았으면 막대 굵은 줄은 실제로 나갈 것 「무료 1번」 + 작게 「토큰 3 대신」(단추 「무료 1번 쓰고 지원」 · 값 줄과 같은 말 · 과팅 막대와 scBarValue 한 곳) — 전에는 굵게 「토큰 3」 */
+      st.freeLeft.team_apply = 2;
+      await page.evaluate(async () => { await scLoadWallet(); sc.page.cteam.draw({ quiet: true }); });
+      await page.waitForTimeout(700);
+      const freeBar = await page.evaluate(() => [((document.querySelector('#cteam-foot .sc-actbar-info b') || {}).textContent || ''), ((document.querySelector('#cteam-foot .sc-actbar-info small') || {}).textContent || '')]);
+      st.freeLeft.team_apply = 0;
+      await page.evaluate(async () => { await scLoadWallet(); sc.page.cteam.draw({ quiet: true }); });
+      await page.waitForTimeout(700);
+      eq([freeBar, await page.evaluate(() => ((document.querySelector('#cteam-foot .sc-actbar-info') || {}).textContent || '').replace(/\s+/g, ' ').trim())], [['무료 1번', '토큰 3 대신'], '토큰 3'],
+        '🔴 (R7 검토 ③) 무료가 남았으면 막대 굵은 줄 「무료 1번」 · 작게 「토큰 3 대신」(실제로 나갈 것) · 다 쓰면 다시 「토큰 3」', freeBar);
     }
     {
       /* (R3 · W17 · S11 → RC-03) 지원 시트 — 머리 「지원」 + 오른쪽 구석 잔액 「지금 30」 · 무엇에(글 제목 · 「공고 · 팀장 나래」) · 맡을 역할(역할 하나뿐 → 골라 둠) · 한마디 「0/300」 ·

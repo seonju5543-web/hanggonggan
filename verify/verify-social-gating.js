@@ -5,7 +5,9 @@
    보는 것
      [6] 과팅 — (R7 · synthesis 4-4 GT-01~09)
            GT-06 문턱 카드 줄 셋(✓ · 지금 할 줄만 단추 · 설명 문장 없음) · 학교 메일 번호 남은 시간 「9:5x」 → 0 이면 「다시 받기」 · 성별은 두 번 · 프로필 없으면 과팅 표 0건
-           GT-03 목록 한 줄(종류 칩 · 상태 꼬리표 하나 · D-2 · 때·곳 --text · 네모 자리 막대 「상대 3자리 남음」 · 점 없음) · 칩 없음 · 자동 매칭 줄 → 시트 · 「더 보기」 · 빈 꼴
+           GT-03 목록 한 줄(종류 칩 · 상태 꼬리표 하나 · D-2 · 때·곳 --text 보통 굵기 · 네모 자리 막대 「상대 3자리 남음」 · 점 없음) · 칩 없음 · 맨 위 한 줄(자동 매칭 → 시트 · 내 과팅) · 「더 보기」 · 빈 꼴
+           (R7 검토) 막대 굵은 값 = 실제로 나갈 것(무료가 남으면 「무료 1번」) · 사람 시트 「차단」 회색 · 자리 창을 못 받으면 못 받은 것으로 · 과팅 프로필을 한 번 못 받아도 '없음'으로 굳지 않는다 ·
+           프로필 저장 뒤 초점 · 내려간 글에 앉아 있으면 ⋮ 「자리 물리기」
            GT-04 「내 과팅」(내 프로필 › · 답할 것 · 기다리는 것 · 물리기 두 번 · 빈 꼴)
            GT-01 #screen-cgate(시트 아님 · 조건 목록 · 막대 상태 아홉 · 막대 자리가 굴려도 그대로 · 시트를 닫아도 다시 받지 않는다 · 늦은 답이 다른 글을 덮지 않는다 · 320px)
            GT-02 자리판(칸 격자 · 빈 자리 · 「신청」 · 이름 칸 선 없음·사진 없음 · 칸 → 사람 시트 · 내 신청 칸 · 거절된 나는 칸이 아니다)
@@ -102,13 +104,21 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.waitForTimeout(900);
     }
     eq(lastRpc('gating_profile_save') && lastRpc('gating_profile_save').body, { p_gender: '남', p_class_year: 22, p_intro: '영화 좋아해요', p_tags: ['영화', '러닝'], p_photo_path: null }, '과팅 프로필 — 두 번째 누름에 보낸다 · 보내는 칸은 성별·학번·소개·관심사·사진 주소');
+    eq(await page.evaluate(() => [!!document.activeElement && document.activeElement !== document.body, !!document.activeElement && document.activeElement.matches('.sc-tabs .sc-tab[data-v="gating"]')]), [true, true],
+      '🔴 (R7 검토 · R5 검토 ① 의 약속) 「저장하고 시작」 뒤 판이 바뀌어도 초점이 문서 맨 앞(BODY)으로 떨어지지 않는다 — 고른 탭(과팅)으로');
     ok(/학팅 3:3/.test(await page.innerText('#gt-body')), '글 목록에 n:n 이 보인다');
     {
-      /* GT-03 · S2 — 칩 없음(보기 갈래가 하나 · 거르기 칩은 P1) · 오른쪽 칸 「내 과팅 ›」 · 목록 맨 위 '다른 길' 한 줄 「자동 매칭 · 화 밤 9시 ›」 */
-      const top = await page.evaluate(() => [document.querySelectorAll('#gt-subs .chip').length, ((document.querySelector('.sc-slot [data-gt="mine"]') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
-        ((document.querySelector('#gt-body > .gt-match-row .gt-match-name') || {}).textContent || ''), /^(오늘|[일월화수목금토]) 밤 9시$/.test(((document.querySelector('#gt-body .gt-match-sub') || {}).textContent || '')),
-        document.querySelectorAll('#gt-body .sc-pips, #gt-body .sc-bar').length]);
-      eq(top, [0, '내 과팅›', '자동 매칭', true, 0], '🔴 (GT-03 · S2) 칩 줄에 칩 없음 · 오른쪽 「내 과팅 ›」 · 목록 맨 위 한 줄 「자동 매칭 · 화 밤 9시 ›」 · 동그라미 점·무료 횟수 줄 없음(D16)', top);
+      /* GT-03 · S2 — 칩 없음(보기 갈래가 하나 · 거르기 칩은 P1) · 맨 위 **한 줄**(팀 모집의 칩 줄 자리): 왼쪽 '다른 길' 「자동 매칭 · 화 밤 9시 ›」 · 오른쪽 「내 과팅 ›」.
+         🔴 (R7 검토 ①) 칩 없는 칩 줄에 「내 과팅」 하나 · 그 밑에 자동 매칭 줄이 또 서서 탭과 첫 글 사이가 120px 비었다(사진 11) — 이제 한 줄 · 90px 안 */
+      const top = await page.evaluate(() => {
+        const row = document.getElementById('gt-subs'), match = row && row.querySelector(':scope > .gt-match-row'), mine = row && row.querySelector('.sc-slot [data-gt="mine"]');
+        const first = document.querySelector('#gt-list .sc-post'), tabs = document.querySelector('.sc-tabs'), r = (e) => e.getBoundingClientRect();
+        return [document.querySelectorAll('#gt-subs .chip').length, mine ? mine.textContent.replace(/\s+/g, ' ').trim() : '', match ? match.querySelector('.gt-match-name').textContent : '',
+          /^(오늘|[일월화수목금토]) 밤 9시$/.test(match ? match.querySelector('.gt-match-sub').textContent : ''), document.querySelectorAll('#gt-body .gt-match-row, #gt-body .sc-pips, #gt-body .sc-bar').length,
+          !!(match && mine) && r(match).top < r(mine).bottom && r(mine).top < r(match).bottom, first ? Math.round(r(first).top - r(tabs).bottom) : 999];
+      });
+      eq([top.slice(0, 6), top[6] <= 90], [[0, '내 과팅›', '자동 매칭', true, 0, true], true],
+        '🔴 (GT-03 · S2 · R7 검토 ①) 칩 없음 · 맨 위 한 줄 — 왼쪽 「자동 매칭 · 화 밤 9시 ›」 · 오른쪽 「내 과팅 ›」(같은 줄) · 탭 밑에서 첫 글까지 90px 안(빈 띠 없음) · 목록 안에 자동 매칭 줄·동그라미 점·무료 횟수 줄 없음(D16)', top);
       /* GT-03 목록 한 줄 — 종류 칩 + (상태 꼬리표) + D-2(7일 안 빨강) · 제목 · 「주말 저녁 · 홍대」(--text) · 「다온 · 방금」 + 네모 자리 막대 6칸(찬 것 2) 「상대 3자리 남음」 · 값 꼬리표 */
       const row = await page.evaluate(() => {
         const b = document.querySelector('#gt-body .sc-post[data-id="61"]');
@@ -118,10 +128,11 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
         return [[...b.querySelectorAll('.gt-row-top .sc-tag')].map((t) => t.textContent), due ? [due.textContent, due.classList.contains('urgent'), getComputedStyle(due).color === red] : null,
           b.querySelector('.sc-post-title').textContent, b.querySelector('.gt-row-when').textContent, getComputedStyle(b.querySelector('.gt-row-when')).color === want,
           bar.querySelectorAll('i').length, bar.querySelectorAll('i.on').length, parseFloat(getComputedStyle(cell).borderTopLeftRadius) <= cell.getBoundingClientRect().width / 4,
-          b.querySelector('.gt-seatline').getAttribute('aria-label'), b.querySelector('.gt-seattext').textContent, b.querySelector('.sc-stub').getAttribute('aria-label')];
+          b.querySelector('.gt-seatline').getAttribute('aria-label'), b.querySelector('.gt-seattext').textContent, b.querySelector('.sc-stub').getAttribute('aria-label'),
+          ((w, t) => w <= 500 && w < t)(Number(getComputedStyle(b.querySelector('.gt-row-when')).fontWeight), Number(getComputedStyle(b.querySelector('.sc-post-title')).fontWeight))];
       });
-      eq(row, [['학팅 3:3'], ['D-2', true, true], '서울대학교 경제학부 · 여 팀', '주말 저녁 · 홍대', true, 6, 2, true, '주선 팀 2/3, 상대 팀 3자리 남음', '주선 2/3 · 상대 3자리 남음', '참가 값 토큰 4'],
-        '🔴 (GT-03) 목록 한 줄 — 종류 칩 · 닫히는 날 D-2(빨강) · 제목 · 때·곳(회색이 아니라 --text) · 네모 자리 막대(6칸 · 찬 것 2 · 모서리는 칸 너비의 1/4 이하 — 8px 칸에 3px 만 줘도 찬 칸이 점으로 보였다) · 「주선 2/3 · 상대 3자리 남음」(주선 팀이 덜 찼다) · 낭독 한 문장 · 값 꼬리표', row);
+      eq(row, [['학팅 3:3'], ['D-2', true, true], '서울대학교 경제학부 · 여 팀', '주말 저녁 · 홍대', true, 6, 2, true, '주선 팀 2/3, 상대 팀 3자리 남음', '주선 2/3 · 상대 3자리 남음', '참가 값 토큰 4', true],
+        '🔴 (GT-03) 목록 한 줄 — 종류 칩 · 닫히는 날 D-2(빨강) · 제목 · 때·곳(회색이 아니라 --text · 🔴 보통 굵기 — 600 이면 제목과 같은 무게로 보여 제목이 묻혔다 · R7 검토 ②) · 네모 자리 막대(6칸 · 찬 것 2 · 모서리는 칸 너비의 1/4 이하 — 8px 칸에 3px 만 줘도 찬 칸이 점으로 보였다) · 「주선 2/3 · 상대 3자리 남음」(주선 팀이 덜 찼다) · 낭독 한 문장 · 값 꼬리표', row);
     }
     {
       /* 「내 과팅」(GT-04) — 칩 줄 오른쪽 「내 과팅 ›」 → 화면 · 맨 위 「내 프로필 ›」(남 · 22학번) · 비었으면 「아직 없어요」 + 「글 보기」 · ‹ 로 돌아오면 과팅 탭 · 초점은 그 단추로 */
@@ -192,19 +203,28 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.waitForTimeout(250);
       const bar1 = await page.evaluate(() => Math.round(document.querySelector('#cgate-foot .sc-actbar > .btn:last-child').getBoundingClientRect().bottom));
       await page.evaluate(() => appScrollTo(0));
-      eq([bar0.slice(0, 3), bar0[3] === bar1, bar1 <= 900], [['토큰 4 무료 1번 남음', '상대 팀으로 신청', 'guest'], true, true],
-        '🔴 (GT-01) 아래 고정 막대 하나 — 왼쪽 값(「토큰 4」 · 「무료 1번 남음」) · 오른쪽 「상대 팀으로 신청」 · 굴려도 막대 자리가 같고 화면 안', [bar0, bar1]);
+      /* 이번 주 무료가 없으면 굵은 줄이 「토큰 4」(작은 줄 없음) — 무료가 남았을 때와 갈린다 */
+      st.freeLeft.gating_join = 0;
+      await page.evaluate(async () => { await scLoadWallet(); sc.page.cgate.draw({ quiet: true }); });
+      await page.waitForTimeout(500);
+      const noFree = await page.evaluate(() => [document.querySelector('#cgate-foot .sc-actbar-info b').textContent, !!document.querySelector('#cgate-foot .sc-actbar-info small')]);
+      st.freeLeft.gating_join = 1;
+      await page.evaluate(async () => { await scLoadWallet(); sc.page.cgate.draw({ quiet: true }); });
+      await page.waitForTimeout(500);
+      eq([bar0.slice(0, 3), bar0[3] === bar1, bar1 <= 900, noFree], [['무료 1번 토큰 4 대신', '상대 팀으로 신청', 'guest'], true, true, ['토큰 4', false]],
+        '🔴 (GT-01 · R7 검토 ③) 아래 고정 막대 하나 — 왼쪽 굵은 줄은 실제로 나갈 것(이번 주 무료가 남았으면 「무료 1번」 + 작게 「토큰 4 대신」 · 없으면 「토큰 4」) · 오른쪽 「상대 팀으로 신청」 · 굴려도 막대 자리가 같고 화면 안', [bar0, bar1, noFree]);
     }
     {
       /* GT-02 · GT-07 — 칸 → 사람 시트(값을 내기 전: 소개·사진 없이 「프로필 더 보기 · 사진 있음 · 토큰 2」) · 맨 아래 「신고」(photo · 그 사람의 프로필 번호)·「차단」 · 화면 어디에도 「신고·차단」 글자 0 */
       await page.click('#cgate-body .gt-cell[data-seat="71"]');
       await page.waitForTimeout(450);
       const ps = await page.evaluate(() => [document.querySelector('#detail-sheet .sheet-title').textContent, ((document.querySelector('#detail-sheet [data-gt="peek"]') || {}).textContent || '').trim(),
-        [...document.querySelectorAll('#detail-sheet .gt-seat-foot button')].map((b) => [b.textContent.trim(), b.dataset.sc, b.dataset.type, b.dataset.id]), currentScreen]);
+        [...document.querySelectorAll('#detail-sheet .gt-seat-foot button')].map((b) => [b.textContent.trim(), b.dataset.sc, b.dataset.type, b.dataset.id]), currentScreen,
+        (() => { const bs = [...document.querySelectorAll('#detail-sheet .gt-seat-foot button')]; return bs.length === 2 && getComputedStyle(bs[0]).color === getComputedStyle(bs[1]).color; })()]);
       const body = await sheetText(page);
       eq([ps, /영화|보드게임/.test(body), /신고·차단/.test(body + await page.innerText('#screen-cgate'))],
-        [['다온', '프로필 더 보기 · 사진 있음 · 토큰 2', [['신고', 'report', 'photo', '7'], ['차단', 'block', 'photo', '7']], 'cgate'], false, false],
-        '🔴 (GT-02 · GT-07) 칸 → 그 사람 시트(글 화면 위) — 값을 내기 전 소개·사진 없이 「프로필 더 보기 · 사진 있음 · 토큰 2」 · 맨 아래 「신고」·「차단」은 그 자리의 사람(프로필 번호 7) · 「신고·차단」 묶음 글자 0');
+        [['다온', '프로필 더 보기 · 사진 있음 · 토큰 2', [['신고', 'report', 'photo', '7'], ['차단', 'block', 'photo', '7']], 'cgate', true], false, false],
+        '🔴 (GT-02 · GT-07) 칸 → 그 사람 시트(글 화면 위) — 값을 내기 전 소개·사진 없이 「프로필 더 보기 · 사진 있음 · 토큰 2」 · 맨 아래 「신고」·「차단」은 그 자리의 사람(프로필 번호 7) · 둘 다 같은 회색(R7 검토 ④ — F42 물리는 일 · 대화방 참여자 줄과 같은 꼴) · 「신고·차단」 묶음 글자 0');
       /* 프로필 더 보기 — 토큰이 나가는 일이라 두 번 */
       await page.click('#detail-sheet [data-gt="peek"]');
       await page.waitForTimeout(250);
@@ -275,9 +295,35 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.evaluate(() => sc.page.cgate.draw({ quiet: true }));
       await page.waitForTimeout(450);
       eq(got, [['applied', ['답 기다리는 중', '물리기', '신청함']], ['invited', ['초대받음', '거절|초대 받기', '초대받음']], ['joined', ['참가 중', '친구 부르기', '나']],
-        ['declined', ['거절됐어요', '', '']], ['inviteNo', ['토큰 4', '상대 팀으로 신청', '']], ['left', ['토큰 4', '상대 팀으로 신청', '']],
+        ['declined', ['거절됐어요', '', '']], ['inviteNo', ['무료 1번', '상대 팀으로 신청', '']], ['left', ['무료 1번', '상대 팀으로 신청', '']],
         ['mine', ['신청 2', '신청 보기', '나']], ['closed', ['신청이 닫혔어요', '', '']], ['matched', ['성사', '대화방 열기', '나']]],
         '🔴 (GT-01 ⑦ · GT-02) 막대 — 신청함 「답 기다리는 중」+물리기 · 초대받음 거절/초대 받기 · 앉음 「친구 부르기」 · 주선자가 거절 「거절됐어요」(단추 없음 · D23) · 내가 거절한 초대·물림은 다시 신청 · 내 글 「신청 2」+「신청 보기」 · 닫힘 · 성사 「대화방 열기」 · 🔴 거절·물린 나는 칸이 아니다', got);
+    }
+    {
+      /* (R7 검토) 자리 창을 못 받으면 못 받은 것으로 — 까닭 + 「다시 불러오기」(빈 자리판·「신청」 칸·막대를 그리지 않는다 · 없는 것과 못 받은 것 S9) · 다시 불러오면 자리판 */
+      st.failView = 'gating_seats_v';
+      await page.evaluate(() => sc.page.cgate.draw({ quiet: true }));
+      await page.waitForTimeout(600);
+      const f0 = await page.evaluate(() => [!!document.querySelector('#cgate-body [data-sc="retry"]'), document.querySelectorAll('#cgate-body .gt-side, #cgate-body .gt-cell').length, document.getElementById('cgate-foot').hidden]);
+      if (f0[0]) await page.click('#cgate-body [data-sc="retry"]');   // 없으면(되돌린 판) 눌러 보지 않는다 — 아래 대조가 빨개진다(30초 기다리며 멈추지 않게)
+      else await page.evaluate(() => sc.page.cgate.draw({ quiet: true }));
+      await page.waitForTimeout(900);
+      const f1 = await page.evaluate(() => [document.querySelectorAll('#cgate-body .gt-side').length, document.getElementById('cgate-foot').hidden]);
+      eq([f0, f1], [[true, 0, true], [2, false]], '🔴 (R7 검토) 자리 창을 못 받으면 글 화면 몸에 까닭 + 「다시 불러오기」(자리판·막대 없음 — 전에는 「주선 팀 2/3」 밑에 이름 칸 없이 「빈 자리」·「신청」을 그렸다) · 다시 불러오면 자리판', [f0, f1]);
+    }
+    {
+      /* (R7 검토) 신고로 내려간 글에 앉아 있으면 ⋮ 에 「자리 물리기」 — 서버가 받는다(맡긴 값이 묶이지 않게 · 0013 리뷰 3번) · 전에는 열린 글에서만 보여 길이 없었다 */
+      st.gt61 = { status: 'hidden', my_status: 'joined', my_side: 'guest', my_seat: 79, guest_joined: 1 };
+      await page.evaluate(() => sc.page.cgate.draw({ quiet: true }));
+      await page.waitForTimeout(450);
+      await page.click('#cgate-acts [data-gt="post-menu"]');
+      await page.waitForTimeout(350);
+      const items = await page.$$eval('#detail-sheet .sc-menu-item', (b) => b.map((x) => x.textContent.trim()));
+      await closeIt();
+      st.gt61 = null;
+      await page.evaluate(() => sc.page.cgate.draw({ quiet: true }));
+      await page.waitForTimeout(450);
+      eq(items, ['글 신고', '이 사람 차단', '자리 물리기', '닫기'], '🔴 (R7 검토) 내려간 글에 앉은 나 — ⋮ 에 「자리 물리기」(서버가 받는 일 · 열린 글에서 앉았을 때와 같다)', items);
     }
     {
       /* GT-07 — ⋮ 메뉴(남의 글): 「글 신고」(gating_post · 글 번호) · 「이 사람 차단」 · 「닫기」 → 글 신고를 보내면 글 화면 그대로 */
@@ -346,6 +392,22 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.waitForTimeout(900);
       eq([p0, ltQ, p1, empty], [[60, false, true], 1, [62, true, false, true], [true, '자동 매칭', 'match']],
         '🔴 (GT-03) 60개면 「더 보기」 · 61번째 글(61)은 눌러야 보인다(id=lt.마지막 · 밑에 붙이고 초점은 새 첫 줄 · 다 받으면 단추가 사라진다) · 빈 목록은 「아직 열린 글이 없어요」 + 「자동 매칭」');
+    }
+    {
+      /* (R7 검토) 과팅 프로필을 한 번 못 받아도(gating_me 실패 — 글 화면을 열 때 묻는다) member_me 가 「있다」고 했으면 '없음'으로 굳히지 않는다 —
+         굳히면 탭이 문턱 셋째 줄 + 프로필 폼(저장하면 소개·사진을 덮어쓴다)을 보이고 쓰기 알약이 숨었다 */
+      await page.evaluate(() => { gt.me = null; gt.meLoaded = false; });
+      const m0 = rpcs('gating_me').length;
+      st.fail = 'gating_me';
+      await page.click('#gt-body .sc-post[data-gt="open"][data-id="61"]');
+      await page.waitForTimeout(900);
+      await back('cgate');
+      await page.evaluate(() => { gt.posts = null; gtRender(); });
+      await page.waitForTimeout(900);
+      const g = await page.evaluate(() => [gtHasProfile(), !!document.querySelector('#sc-pane #gt-prof'), !!document.querySelector('#gt-list'), document.getElementById('sc-fab').hidden]);
+      st.fail = null;
+      eq([rpcs('gating_me').length - m0 >= 1, g], [true, [true, false, true, false]],
+        '🔴 (R7 검토) gating_me 를 한 번 못 받아도 member_me 의 「프로필 있음」을 믿는다 — 탭은 글 목록(프로필 폼 아님) · 쓰기 알약 그대로 · 다음에 다시 묻는다', g);
     }
     {
       /* S2 · GT-16 의 자리 — 목록 맨 위 「자동 매칭」 줄 → 시트(글 목록 위 · 탭은 그대로) · 기다리는 신청이 있으면 줄이 「짝 찾는 중」 */
@@ -437,7 +499,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       /* R5 검토 ⑥ — 320px 너비에서 막대 단추와 목록 줄이 넘치지 않는다(초대받음 막대는 단추 둘) */
       await page.setViewportSize({ width: 320, height: 760 });
       await page.waitForTimeout(300);
-      const row = await page.evaluate(() => { const b = document.querySelector('#gt-list .sc-post'); return Math.round(b.getBoundingClientRect().right) <= 320 && b.scrollWidth <= b.clientWidth + 1; });
+      const row = await page.evaluate(() => { const b = document.querySelector('#gt-list .sc-post'), t = document.getElementById('gt-subs');
+        return Math.round(b.getBoundingClientRect().right) <= 320 && b.scrollWidth <= b.clientWidth + 1 && t.scrollWidth <= t.clientWidth + 1 && Math.round(t.getBoundingClientRect().right) <= 320; });   // 맨 위 한 줄(자동 매칭 · 내 과팅)도 넘치지 않는다(R7 검토 ①)
       st.gt61 = { my_status: 'invited', my_side: 'guest', my_seat: 79, my_invited: true };
       await page.click('#gt-list .sc-post[data-id="61"]');
       await page.waitForTimeout(900);
@@ -450,7 +513,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       st.gt61 = null;
       await page.setViewportSize({ width: 390, height: 900 });
       await page.waitForTimeout(300);
-      eq([row, bar.length, bar.every((r) => r <= 320), sheetW], [true, 3, true, true], '🔴 (R5 검토 ⑥) 320px — 목록 줄이 넘치지 않고 · 초대받음 막대(값 · 거절 · 초대 받기)와 사람 시트 단추가 화면 안', bar);
+      eq([row, bar.length, bar.every((r) => r <= 320), sheetW], [true, 3, true, true], '🔴 (R5 검토 ⑥) 320px — 목록 줄과 맨 위 한 줄이 넘치지 않고 · 초대받음 막대(값 · 거절 · 초대 받기)와 사람 시트 단추가 화면 안', bar);
     }
     await shot(page, 'gating-screen');
     await ctx.close();

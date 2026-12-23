@@ -337,6 +337,14 @@ function scCostLine(kind, price, tail) {
   const t = tail != null ? tail : (SC_COST_TAIL[kind] || '');
   return t ? `${amount} · ${t}` : amount;
 }
+/* 행동 막대 왼쪽 값 두 줄(모집 글 RC-01 · 과팅 글 GT-01 — 한 곳) — 굵은 줄은 **실제로 나갈 것**: 맡기는 종류에 이번 주 무료가 남았으면 「무료 1번」 + 작게 「토큰 4 대신」
+   (단추 scCommitLabel 「무료 1번 쓰고 신청」 · 값 줄 「무료 1번(토큰 4개 대신)」과 같은 말) · 아니면 「토큰 4」 · 값 0 이면 「값 없음」.
+   🔴 전에는 무료가 남아도 굵게 「토큰 4」를 보여 토큰이 나가는 줄 알았다(R7 검토 ③ · 사양 GT-01 「이번 주 무료가 남았으면 「무료 1번」」) */
+function scBarValue(kind, price) {
+  const p = Number(price) || 0;
+  if (!p) return { b: '값 없음', s: '' };
+  return scIsHold(kind) && scFreeLeft(kind) > 0 ? { b: '무료 1번', s: `토큰 ${p} 대신` } : { b: `토큰 ${p}`, s: '' };
+}
 /* 시트 머리 오른쪽 구석의 잔액(W17) — 맡기는 종류에 이번 주 무료가 남았으면 그 횟수(그것부터 쓴다), 아니면 토큰 수 */
 function scNowTag(kind) {
   if (!sc.wallet) return '';

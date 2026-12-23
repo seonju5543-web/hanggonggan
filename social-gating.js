@@ -90,8 +90,11 @@ const GT_POST_COLS = 'id,nickname,school,dept,gender,mode,size,open_mates,when_p
 
 async function gtLoadMe() {
   const res = await scRpc('gating_me');
-  if (res.ok) { gt.me = res.json || null; gt.meLoaded = true; }
-  else if (!gt.meLoaded) { gt.me = null; gt.meLoaded = true; }
+  if (res.ok) { gt.me = res.json || null; gt.meLoaded = true; gt.err.me = null; return gt.me; }
+  gt.err.me = res;
+  /* 🔴 member_me 가 과팅 프로필이 있는지 알려 줬으면(0014 gating) 한 번 못 받은 것을 '프로필 없음'으로 굳히지 않는다 — 굳히면 프로필이 있는 학생에게 탭이 문턱 셋째 줄 + 프로필 폼을 보이고
+     (저장하면 소개·사진을 덮어쓴다) 쓰기 알약·새 소식이 과팅을 놓았다(R7 검토 · 글 화면을 열 때도 부른다). 다음에 다시 묻는다. 모를 때만 옛 길(없는 것으로 보고 폼) */
+  if (!gt.meLoaded && !(typeof sc !== 'undefined' && sc.me && typeof sc.me.gating === 'boolean')) { gt.me = null; gt.meLoaded = true; }
   return gt.me;
 }
 /* 과팅 프로필이 있나 — 받아 온 프로필이 먼저 · 아직 안 받았으면 member_me 의 gating 칸(0014 · R7 — 프로필이 없는 학생에게 과팅 표를 묻지 않는다) · 둘 다 모르면 null(받아 본다) */
@@ -221,9 +224,11 @@ function gtRender(pane) {
     return gtLoadMe().then(() => (sc.tab === 'gating' ? gtRender() : null));
   }
   if (!has) { box.innerHTML = gtGateHtml(2) + gtProfileHtml(); if (typeof scDrawFab === 'function') scDrawFab(); return Promise.resolve(); }
-  /* 칩 줄 — 거르기 칩(GT-15)은 글이 늘면(P1) · 오른쪽 칸 「내 과팅 n ›」 = 내 글·신청 + 내 프로필 → #screen-cmine(S2) · 자동 매칭은 목록 맨 위 한 줄(→ 시트) */
+  /* 맨 위 한 줄(S2 — 팀 모집의 칩 줄 자리) — 왼쪽 '다른 길' 「자동 매칭 · 금 밤 9시 ›」(→ 시트) · 오른쪽 칸 「내 과팅 n ›」(내 글·신청 + 내 프로필 → #screen-cmine) · 그 밑이 목록.
+     🔴 칩이 없는 칩 줄을 따로 두지 말 것 — 「내 과팅」 하나가 44px 한 줄을 차지하고 그 밑에 자동 매칭 줄이 또 서서 탭과 첫 글 사이가 비었다(R7 검토 ① · 사진 11) ·
+     거르기 칩(GT-15 · P1)이 생기면 그때 칩 줄을 이 줄 위에 둔다. 신청 목록을 받기 전에는 다음 공개 시각만 · 받은 뒤 그 줄의 글자만 고친다(gtMatchRowFill) */
   box.innerHTML = `
-    ${scChipRow('gt-subs', '', scSlotBtn('data-gt="mine" id="gt-mine-btn"', '내 과팅', gtToAnswer(gt.mine)))}
+    <div class="sc-chiprow gt-top" id="gt-subs">${gtMatchRowHtml()}<div class="sc-slot">${scSlotBtn('data-gt="mine" id="gt-mine-btn"', '내 과팅', gtToAnswer(gt.mine))}</div></div>
     <div id="gt-body">${scSkel(3)}</div>`;
   if (gt.mine === null) gtLoadMine().then(() => { if (sc.tab === 'gating') gtSlotCount(); });
   if (typeof scDrawFab === 'function') scDrawFab();   // 쓰기 알약 — 「과팅 열기」(열어 둔 내 글이 있으면 「내 글」)
@@ -255,7 +260,7 @@ function gtPostHtml(p) {
       ${scStub('참가 값', p.price)}
     </button>`;
 }
-/* 목록 맨 위 '다른 길' 한 줄(S2 · GT-16 의 자리) — 「자동 매칭 · 화 밤 9시 ›」 · 기다리는 신청이 있으면 「짝 찾는 중」 · 7일 안에 맺어졌으면 「짝이 맺어졌어요」 → 자동 매칭 시트 */
+/* 맨 위 한 줄 왼쪽의 '다른 길'(S2 · GT-16 의 자리) — 「자동 매칭 · 화 밤 9시 ›」 · 기다리는 신청이 있으면 「짝 찾는 중」 · 7일 안에 맺어졌으면 「짝이 맺어졌어요」 → 자동 매칭 시트 */
 function gtMatchRowHtml() {
   const reqs = gt.requests || [];
   const waiting = reqs.find((r) => r && r.status === 'waiting');
@@ -263,14 +268,22 @@ function gtMatchRowHtml() {
   const sub = waiting ? `짝 찾는 중 · ${gtNextDropLabel(null, true)}` : matched ? '짝이 맺어졌어요' : gtNextDropLabel(null, true);
   return `<button type="button" class="gt-match-row" data-gt="match" id="gt-match-row"><span class="gt-match-name">자동 매칭</span> <span class="gt-match-sub">${esc(sub)}</span> <span class="sc-go" aria-hidden="true">›</span></button>`;
 }
+/* 그 줄의 글자만 새 신청 목록으로(단추는 그대로 — 초점이 있으면 지킨다) */
+function gtMatchRowFill() {
+  const row = document.getElementById('gt-match-row');
+  if (!row) return;
+  const t = document.createElement('template');
+  t.innerHTML = gtMatchRowHtml().trim();
+  if (t.content.firstElementChild) row.innerHTML = t.content.firstElementChild.innerHTML;
+}
 /* 과팅·학팅 글 목록 — 30초 안의 사본이면 그대로(S2) · 글 열기는 가운데 알약(S7) · 비었으면 다른 길 「자동 매칭」(S9) */
 async function gtDrawPosts() {
   const fresh = Array.isArray(gt.posts) && !gt.err.posts && scFresh(gt.at);
   const [posts] = await Promise.all([fresh ? gt.posts : gtLoadPosts(), Array.isArray(gt.requests) && scFresh(gt.reqAt) ? null : gtLoadRequests()]);
   const el = document.getElementById('gt-body');
   if (!el || sc.tab !== 'gating') return;   // 그새 다른 탭으로 갔다 — 늦게 온 답은 그리지 않는다
-  el.innerHTML = `${gtMatchRowHtml()}
-    ${gt.err.posts ? scLoadFail(gt.err.posts) : posts.length ? `<div role="list" id="gt-list">${posts.map((p) => `<div role="listitem">${gtPostHtml(p)}</div>`).join('')}</div>
+  gtMatchRowFill();
+  el.innerHTML = `${gt.err.posts ? scLoadFail(gt.err.posts) : posts.length ? `<div role="list" id="gt-list">${posts.map((p) => `<div role="listitem">${gtPostHtml(p)}</div>`).join('')}</div>
       ${gt.more ? '<button type="button" class="btn btn-outline sc-wide gt-more" data-gt="more">더 보기</button>' : ''}`
       : scEmpty('아직 열린 글이 없어요', { label: '자동 매칭', attrs: 'data-gt="match"' })}`;
 }
@@ -333,7 +346,10 @@ async function gtFetchPost(id) {
   ]);
   if (!pr.ok) return { err: pr };
   const p = Array.isArray(pr.json) ? pr.json[0] : null;
-  return p ? { p, seats: sr.ok && Array.isArray(sr.json) ? sr.json : [] } : { err: null };
+  if (!p) return { err: null };
+  /* 🔴 자리 창을 못 받았으면 못 받은 것으로(까닭 + 다시 불러오기) — 빈 배열로 삼키면 자리판이 「주선 팀 2/3」 밑에 이름 칸 없이 「빈 자리」와 「신청」을 그렸다(못 받은 것과 빈 것 · S9 · R7 검토) */
+  if (!sr.ok) return { err: sr };
+  return { p, seats: Array.isArray(sr.json) ? sr.json : [] };
 }
 /* 이 글 화면이 그 방에서 열렸나 — 원래 글 띠에서 온 성사된 글이면 「대화방 열기」를 두지 않는다(‹ 가 그 방이다 · R6 CH-02 약속) */
 function gtFromRoom(p) {
@@ -461,9 +477,9 @@ function gtActbarHtml(p) {
   if (r === 'declined') return `<div class="sc-actbar">${info('거절됐어요', '', true)}</div>`;
   const side = gtCanSide(p, 'guest') ? 'guest' : gtCanSide(p, 'host') ? 'host' : '';
   if (!side) return note('신청이 닫혔어요');
-  const price = Number(p.price) || 0;
-  const free = price ? scFreeLeft('gating_join') : 0;
-  return `<div class="sc-actbar">${info(price ? `토큰 ${price}` : '값 없음', free ? `무료 ${free}번 남음` : '')}<button type="button" class="btn btn-primary" data-gt="apply" data-id="${n}" data-side="${side}">${side === 'guest' ? '상대 팀으로 신청' : '같은 팀으로 합류'}</button></div>`;
+  /* 굵은 줄은 실제로 나갈 것 — 이번 주 무료가 남았으면 「무료 1번」 · 작게 「토큰 4 대신」(scBarValue 한 곳 · 팀 모집 막대와 같다 · R7 검토 ③) */
+  const v = scBarValue('gating_join', p.price);
+  return `<div class="sc-actbar">${info(v.b, v.s)}<button type="button" class="btn btn-primary" data-gt="apply" data-id="${n}" data-side="${side}">${side === 'guest' ? '상대 팀으로 신청' : '같은 팀으로 합류'}</button></div>`;
 }
 /* 자리판(GT-02) — 묶음 둘 「주선 팀 2/3」·「상대 팀 0/3」 · 칸 격자(3명까지 한 줄 · 4명 이상 두 줄) · 칸 = 닉네임 / 학교(과팅이면 학과 먼저) / 「23학번」 + 오른쪽 위 꼬리표.
    🔴 내 자리는 앉음·신청함·초대받음일 때만 칸으로 — 거절·물림은 칸이 아니라 막대의 글자로(전에는 「나」 꼬리표와 함께 앉은 사람처럼 그려졌다) ·
@@ -518,7 +534,8 @@ function gtMenuItems(p) {
   if (p.mine) return gtOpen(p) ? [{ label: '글 닫기', attrs: `data-gt="close" data-id="${n}"`, danger: true }] : [];
   return [{ label: '글 신고', attrs: `data-sc="report" data-type="gating_post" data-id="${n}"` },
     { label: '이 사람 차단', attrs: `data-sc="block" data-type="gating_post" data-id="${n}"`, danger: true },
-    gtRel(p) === 'joined' && gtOpen(p) ? { label: '자리 물리기', attrs: `data-gt="seat-leave" data-seat="${Number(p.my_seat)}" data-id="${n}"`, danger: true } : null].filter(Boolean);
+    /* 앉은 자리 물리기 — 신고로 내려간 글(hidden)·기한이 지나 아직 정리 전인 글에서도 서버가 받는다(0013 리뷰 3번 — 맡긴 값이 묶이지 않게) · 전에는 열린 글에서만 보여 앉은 사람이 길이 없었다(R7 검토) */
+    gtRel(p) === 'joined' && (p.status === 'open' || p.status === 'hidden') ? { label: '자리 물리기', attrs: `data-gt="seat-leave" data-seat="${Number(p.my_seat)}" data-id="${n}"`, danger: true } : null].filter(Boolean);
 }
 function gtPostMenu(id) {
   const p = gtKnownPost(id);
@@ -558,7 +575,7 @@ function gtSeatSheet(seatId) {
     : s.mine ? '' : `<button type="button" class="btn btn-outline sc-wide sc-peek" data-gt="peek" data-seat="${Number(s.id)}"${peekShort ? ' aria-disabled="true"' : ''}>프로필 더 보기${s.has_photo ? ' · 사진 있음' : ''}${peek != null ? ` · 토큰 ${peek}` : ''}</button>${scShortHtml(peekShort)}`}
     ${acts ? `<div class="sc-acts gt-seat-acts">${acts}</div>` : ''}
     ${s.mine ? '<button type="button" class="btn-link sc-link-go gt-seat-me" data-gt="profile">내 프로필 고치기<span aria-hidden="true"> ›</span></button>'
-      : `<div class="gt-seat-foot"><button type="button" class="btn-link" data-sc="report" data-type="photo" data-id="${s.photo_id}">신고</button><button type="button" class="btn-link danger" data-sc="block" data-type="photo" data-id="${s.photo_id}">차단</button></div>`}`,
+      : `<div class="gt-seat-foot"><button type="button" class="btn-link" data-sc="report" data-type="photo" data-id="${s.photo_id}">신고</button><button type="button" class="btn-link" data-sc="block" data-type="photo" data-id="${s.photo_id}">차단</button></div>`}`,
   () => gtSeatSheet(seatId));
   scFillPhotos($('#detail-sheet'));
 }
@@ -876,11 +893,14 @@ async function gtProfileSave() {
   if (!r.ok) { scErrShow('gt-perr', r.err); return; }
   toast('저장했어요');
   gtRender();
+  /* 판을 갈아 끼워 누른 단추가 사라졌다 — 초점이 문서 맨 앞(BODY)으로 떨어지지 않게 고른 탭(과팅)으로(R5 검토 ① 의 약속을 이 길에도 · R7 검토) */
+  const tab = document.querySelector('.sc-tabs .sc-tab[aria-selected="true"]');
+  if (tab) tab.focus({ preventScroll: true });
 }
 /* 「내 프로필 ›」 — 쓰기 화면 한 틀(S4 · GT-04 · GT-19 의 자리) · 머리줄 「저장」 · 저장하면 온 곳(「내 과팅」 · 글 화면의 내 칸)으로 돌아가 새 값으로 */
 async function gtProfileOpen(from) {
   if (!gt.meLoaded) await gtLoadMe();
-  if (!gt.me) { toast('과팅 프로필을 먼저 만들어 주세요'); return; }
+  if (!gt.me) { toast(gt.err.me && gtHasProfile() !== false ? scErrText(gt.err.me) : '과팅 프로필을 먼저 만들어 주세요'); return; }   // 못 받은 것을 '없다'고 하지 않는다
   scWriteOpen({
     key: 'gt:prof', title: '과팅 프로필', go: '저장', busy: '저장하는 중…',
     body: () => gtProfileHtml({ page: true }),
@@ -933,8 +953,7 @@ async function gtMatchAfter() {
   const seq = sc.seq;
   const reqs = await gtLoadRequests();
   if (scSheetLive(seq) && document.querySelector('#detail-sheet [data-gt="req-send"], #detail-sheet [data-gt="req-cancel"]')) scSheetFill(seq, gtMatchHtml(reqs));
-  const row = document.getElementById('gt-match-row');
-  if (row) { const t = document.createElement('template'); t.innerHTML = gtMatchRowHtml().trim(); if (t.content.firstElementChild) row.innerHTML = t.content.firstElementChild.innerHTML; }
+  gtMatchRowFill();
   if (gtMineLive()) gtDrawMine({ quiet: true, scroll: appScroller().scrollTop });
 }
 

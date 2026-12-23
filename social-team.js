@@ -426,8 +426,9 @@ function tmActbarHtml(p) {
   if (r.state === 'declined') return `<div class="sc-actbar">${info('거절됨', r.offer && r.offer.reason && TM_REASONS[r.offer.reason] && r.offer.reason !== 'none' ? TM_REASONS[r.offer.reason] : '')}<button type="button" class="btn btn-primary" aria-disabled="true">이번엔 함께 못 해요</button></div>`;
   if (!tmOpen(p)) return `<div class="sc-actbar">${info(price ? `토큰 ${price}` : '값 없음', '')}<button type="button" class="btn btn-primary" aria-disabled="true">마감된 글</button></div>`;
   if (!scVerified()) return `<div class="sc-actbar">${info(price ? `토큰 ${price}` : '값 없음', '')}<button type="button" class="btn btn-primary" data-sc="verify">학교 확인하고 지원</button></div>`;
-  const free = price ? scFreeLeft('team_apply') : 0;
-  return `<div class="sc-actbar">${info(price ? `토큰 ${price}` : '값 없음', free ? `무료 ${free}번 남음` : '')}<button type="button" class="btn btn-primary" data-tm="apply" data-id="${Number(p.id)}">지원하기</button></div>`;
+  /* 굵은 줄은 실제로 나갈 것 — 이번 주 무료가 남았으면 「무료 1번」 · 작게 「토큰 3 대신」(scBarValue 한 곳 · 과팅 글 막대와 같다 · R7 검토 ③ — 전에는 굵게 「토큰 3」) */
+  const v = scBarValue('team_apply', price);
+  return `<div class="sc-actbar">${info(v.b, v.s)}<button type="button" class="btn btn-primary" data-tm="apply" data-id="${Number(p.id)}">지원하기</button></div>`;
 }
 /* 내 글의 「지원자 n」 묶음(RC-01 ⑧) — 그 글의 신청(받은 지원 + 내가 보낸 영입 제안) · 「내 모집」의 줄과 같은 그림(tmOfferRowHtml) */
 function tmAppsHtml(p) {

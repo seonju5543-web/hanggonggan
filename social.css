@@ -622,7 +622,8 @@ button.sc-origin:active .sc-origin-sum { color: var(--accent); }
 .gt-row-top .sc-tag { flex: none; margin-right: 0; }
 .gt-row-top .tm-due { margin-left: auto; }
 .gt-row .sc-post-title { -webkit-line-clamp: 1; }
-.gt-row-when { font-size: var(--t-sm); font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 때·곳은 고르는 기준이라 회색이 아니라 --text — 굵기는 보통(400): 600 이면 제목(700)과 같은 무게로 보여 제목이 묻혔다(R7 검토 ② · 사진 11 · 사양 GT-03 「--t-sm · --text」) */
+.gt-row-when { font-size: var(--t-sm); font-weight: 400; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gt-row-meta { justify-content: space-between; }
 /* 네모 자리 막대(D16) — 주선 팀 칸 · 틈 · 상대 팀 칸 · 찬 칸만 진하게 · 모서리는 거의 각지게(점과 다른 꼴) */
 .gt-seatline { display: inline-flex; align-items: center; gap: var(--space-6); min-width: 0; color: var(--text-sub); }
@@ -638,6 +639,10 @@ button.sc-origin:active .sc-origin-sum { color: var(--accent); }
 .gt-match-name { flex: none; font-size: var(--t-sm); font-weight: 800; color: var(--text); }
 .gt-match-sub { flex: 1; min-width: 0; font-size: var(--t-xs); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gt-match-row .sc-go, .gt-prof-row .sc-go { flex: none; color: var(--text-sub); }
+/* 과팅 탭 맨 위 한 줄(R7 검토 ① — 팀 모집 칩 줄 자리) — 왼쪽 「자동 매칭 · 금 밤 9시 ›」는 글자만큼(줄임) · 오른쪽 「내 과팅 n ›」은 끝에 · 줄 밑 선 없음(목록 줄의 선만) */
+.gt-top .gt-match-row { flex: 0 1 auto; width: auto; min-width: 0; border-bottom: 0; }
+.gt-top .gt-match-sub { flex: 0 1 auto; }
+.gt-top .sc-slot { margin-left: auto; }
 .gt-match-row:active .gt-match-name, .gt-prof-row:active .gt-match-name { color: var(--accent); transition-duration: 0s; }
 .gt-more { margin-top: var(--sp-2); }
 
@@ -667,11 +672,10 @@ button.sc-origin:active .sc-origin-sum { color: var(--accent); }
 /* 아래 막대 — 단추 없이 가운데 회색 한 줄(「신청이 닫혔어요」 · 「성사됐어요」) · 왼쪽 글자를 흐리게(「거절됐어요」) */
 .gt-bar-note { flex: 1; margin: 0; text-align: center; font-size: var(--t-sm); font-weight: 700; color: var(--text-sub); }
 .sc-actbar-info.off b { color: var(--text-sub); }
-/* 사람 시트(GT-02 · GT-07) — 받기·거절 줄 · 맨 아래 글자 단추 둘 「신고」·「차단」(차단은 빨강 — 막는 일) */
+/* 사람 시트(GT-02 · GT-07) — 받기·거절 줄 · 맨 아래 글자 단추 둘 「신고」·「차단」 — 둘 다 회색(F42 「물리는 일은 회색」 · 대화방 참여자 줄의 「차단」과 같은 꼴 · 빨강은 메뉴의 위험한 줄과 두 번 누르기의 「한 번 더」만 · R7 검토 ④) */
 .gt-seat-acts { justify-content: flex-end; }
 .gt-seat-foot { display: flex; gap: var(--space-24); margin-top: var(--sp-3); padding-top: var(--space-12); }
 .gt-seat-foot .btn-link { font-size: var(--t-sm); color: var(--text-sub); padding: 0; }
-.gt-seat-foot .btn-link.danger { color: var(--red); }
 .gt-seat-me { margin-top: var(--sp-2); font-size: var(--t-sm); padding: 0; }
 /* 신청 시트 — 단추 바로 아래 돌아오는 날(GT-08) */
 .gt-back-line { margin: var(--space-8) 0 0; font-size: var(--t-xs); color: var(--text-sub); text-align: center; font-variant-numeric: tabular-nums; }

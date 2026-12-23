@@ -16,7 +16,8 @@
         끝난 까닭(거둠 sender · 글 닫힘 post) · 정원이 차 저절로 닫히면 기다리던 신청도 곧바로 돌려준다 · 옛 2인자 함수가 남지 않는다
    ⑥ 과팅 — 성인 확인 문턱 · n:n 자리 · 다 차면 성사 · 사진·소개는 값을 낸 사람과 함께 앉은 사람만
    ⑥-2 (0014 · 재설계 R7) 과팅 — 주선자가 거절한 신청은 같은 글에 다시 못 낸다(declined_before · D23) · 내가 거절한 초대·물린 자리는 막지 않는다(my_invited) ·
-        자리 셈(host_joined · guest_joined · waiting)은 보는 사람 기준(막은 사이의 자리는 세지 않는다 — 자리 창의 칸 수와 같다) · 내 확인 상태의 gating 칸
+        자리 셈(host_joined · guest_joined · waiting)은 보는 사람 기준(막은 사이의 자리는 세지 않는다 — 자리 창의 칸 수와 같다) · 내 확인 상태의 gating 칸 ·
+        (R7 검토) 문턱은 서버가 지킨다(확인 전 · 성인 전 · 프로필 전 사람이 과팅 함수를 바로 불러도 거절) · 정지·기한 지난 주선자는 받지 못한다(거절은 된다) · 내려간 글의 셈 = 칸
    ⑥-1 (0014 · 재설계 R6) 대화방 — 방 메뉴의 사람 차단(room_block · 방 밖은 not_member · 막은 사람의 말은 양쪽 다 빠짐 · 보내기와 엇갈려도) ·
         참여자 칸(읽은 자리 · 들어온 때 · 나간 때 · 내가 막았나 — 나를 막은 사람은 드러나지 않는다 · 다른 방 사람에게는 한 줄도 안 보인다)
    ⑦ 탈퇴 — 남긴 것이 지워진다
@@ -957,6 +958,23 @@ console.log('\n[6-2] 과팅 — 거절된 신청은 다시 못 낸다 · 보는 
   resetFree(U.e, 'gating_open');
   const ep = as(U.e, `select public.gating_post_create('gwating', 3, true, 'weekend_eve', '신촌', '3:3 과팅 해요', 0)`).out;
   ok(/^\d+$/.test(ep), '(준비) E 가 3:3 과팅 글을 연다', ep);
+  /* 🔴 (R7 검토 ⑧) 문턱은 서버가 지킨다 — 과팅 탭의 문턱 카드는 '몇 단계 남았나'를 보일 뿐이다. 화면을 건너뛰고 과팅 함수를 바로 불러도
+     학교 확인 전(회원 행 없음) · 성인 확인 전 · 과팅 프로필 전이면 함수 여섯이 모두 그 까닭으로 거절한다(gating_need — 한 함수라도 문턱 줄을 빼면 여기서 빨개진다) */
+  {
+    const P = {};
+    for (const k of ['p0', 'p1', 'p2']) P[k] = su(`insert into auth.users (email) values ('${k}@t.test') returning id`).out;
+    for (const [k, nick] of [['p1', '문턱일'], ['p2', '문턱이']]) {
+      svc(`select public.member_verify_mail('${P[k]}', 'hash-${k}', '서울대학교.ac.kr', '서울대학교')`);
+      as(P[k], `select public.member_set_profile('${nick}', '경제학부')`);
+    }
+    svc(`select public.member_set_adult('${P.p2}', 'ci2-p2', true)`);
+    const calls = [`gating_apply(${ep}, 'guest')`, `gating_post_create('gwating', 2, false, 'any', null, '글', 0)`, `gating_invite(${ep}, '바다')`,
+      `gating_invite_answer(1, true)`, `gating_peek(1)`, `gating_request_create(2, 'any', 'any')`];
+    const why = (k) => calls.map((c) => { const r = as(P[k], `select public.${c}`); return r.ok ? 'OK' : r.err.split(' | ')[0].trim(); });
+    eq([why('p0'), why('p1'), why('p2')], [Array(6).fill('not_verified'), Array(6).fill('need_adult'), Array(6).fill('need_gating_profile')],
+      '🔴 (R7 검토 ⑧) 문턱은 서버가 지킨다 — 신청 · 글 열기 · 친구 부르기 · 초대 받기 · 프로필 보기 · 자동 매칭을 바로 불러도 학교 확인 전 not_verified · 성인 확인 전 need_adult · 과팅 프로필 전 need_gating_profile');
+    eq([as(P.p2, `select count(*) from public.gating_posts_v`).out, as(P.p2, `select count(*) from public.gating_seats_v`).out], ['0', '0'], '… 그 사람의 창에는 글·자리가 한 줄도 없다(성인 확인을 마쳤어도 프로필 전)');
+  }
   /* D23 — 주선자가 거절한 신청 */
   const gs = as(U.g, `select public.gating_apply(${ep}, 'guest')`).out;
   ok(/^\d+$/.test(gs), '(준비) G 가 상대 팀으로 신청한다', gs);
@@ -979,6 +997,25 @@ console.log('\n[6-2] 과팅 — 거절된 신청은 다시 못 낸다 · 보는 
   good(as(U.a, `select public.gating_seat_leave(${a1})`), 'A 가 신청했다가 물린다');
   const a2 = as(U.a, `select public.gating_apply(${ep}, 'guest')`);
   ok(a2.ok && /^\d+$/.test(a2.out), '… 물린 사람은 다시 신청할 수 있다(declined_before 는 주선자의 거절만 — 물림은 내 결정)', a2.err || a2.out);
+  /* 🔴 (R7 검토) 받기는 주선자도 문턱을 지난 사람이어야 한다 — 이용이 정지됐거나 학교 확인 기한이 지난 주선자는 창에 글이 안 보여도 자리 번호로 바로 부르면
+     신청을 받아 성사까지 만들었다(받기는 gating_need). 거절은 신청자의 값을 돌려주는 일이라 그대로 된다(물리기 · 글 닫기와 같다) */
+  {
+    const p3 = su(`insert into auth.users (email) values ('p3@t.test') returning id`).out;
+    svc(`select public.member_verify_mail('${p3}', 'hash-p3', '한국대학교.ac.kr', '한국대학교')`);
+    as(p3, `select public.member_set_profile('문턱삼', '경영학과')`);
+    svc(`select public.member_set_adult('${p3}', 'ci2-p3', true)`);
+    good(as(p3, `select public.gating_profile_save('남', 23, null, '{}', null)`), '(준비) 한국대 남 P3 의 과팅 프로필');
+    const s3 = as(p3, `select public.gating_apply(${ep}, 'guest')`).out;
+    ok(/^\d+$/.test(s3), '(준비) P3 가 상대 팀으로 신청한다', s3);
+    su(`update public.members set status = 'suspended', suspended_until = now() + interval '7 days' where user_id = '${U.e}'`);
+    bad(as(U.e, `select public.gating_seat_answer(${a2.out}, true)`), /suspended/, '🔴 (R7 검토) 이용이 정지된 주선자는 받지 못한다(전에는 social_uid 만 봐서 앉히고 성사까지 만들었다)');
+    good(as(U.e, `select public.gating_seat_answer(${s3}, false)`), '… 정지된 주선자도 거절(신청자의 값을 돌려주는 일)은 된다');
+    su(`update public.members set status = 'ok', suspended_until = null, verify_until = current_date - 1 where user_id = '${U.e}'`);
+    bad(as(U.e, `select public.gating_seat_answer(${a2.out}, true)`), /reverify/, '🔴 … 학교 확인 기한이 지난 주선자도 받지 못한다(다시 확인한 뒤에)');
+    su(`update public.members set verify_until = current_date + 300 where user_id = '${U.e}'`);
+    eq([as(U.a, `select my_status from public.gating_posts_v where id = ${ep}`).out, as(p3, `select my_status || '/' || my_invited from public.gating_posts_v where id = ${ep}`).out],
+      ['applied', 'declined/false'], '… 그 사이 A 의 신청은 그대로 기다리고 · 거절된 P3 는 「거절됨」');
+  }
   /* 🔴 보는 사람 기준 자리 셈 — 서로 막은 사이의 자리는 세지 않는다(자리 창이 빼는 칸과 같은 수) */
   val(as(U.e, `select coalesce(public.gating_seat_answer(${a2.out}, true)::text, '-')`), '-', '(준비) E 가 A 를 받는다');
   const hs = as(U.h, `select public.gating_apply(${ep}, 'guest')`).out;
@@ -999,6 +1036,12 @@ console.log('\n[6-2] 과팅 — 거절된 신청은 다시 못 낸다 · 보는 
     '🔴 … 주선자 창의 기다리는 신청 수도 깎인다(자리 창의 신청 칸 수와 같다 — 막은 사이)');
   /* 뒷정리 — 뒤 절([6-1] · [7])이 이 차단·글에 걸리지 않게 */
   su(`delete from public.member_blocks where (blocker = '${U.h}' and blocked = '${U.a}') or (blocker = '${U.c}' and blocked = '${U.e}')`);
+  /* 🔴 (R7 검토 ⑥) 앉은 사람 셈의 문 = 자리 창의 문 — 신고로 내려간 글(hidden)에서 앉지 않은 신청자(C)는 앉은 칸을 하나도 못 보니 셈도 0:0
+     (전에는 칸은 0 인데 셈만 「1:2」) · 앉은 A 는 그대로 */
+  su(`update public.gating_posts set status = 'hidden' where id = ${ep}`);
+  eq([cnt('c'), cells('c'), cnt('a'), cells('a')], ['0:0', '0', '1:2', '3'],
+    '🔴 (R7 검토) 내려간 글 — 앉지 않은 신청자의 셈은 자리 창의 칸 수와 같이 0:0 · 앉은 사람의 셈·칸은 그대로(셈과 칸이 어긋나지 않는다)');
+  su(`update public.gating_posts set status = 'open' where id = ${ep}`);
   good(as(U.e, `select public.gating_post_close(${ep})`), '(뒷정리) E 가 글을 닫는다');
 }
 
