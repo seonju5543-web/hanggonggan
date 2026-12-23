@@ -1658,6 +1658,14 @@
    "added": "2026-12-22",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-q1brddate20261209brdseq8",
+   "name": "[교외/신청] 보잉장학생 선발(모집기한 연장)",
+   "target": "보잉장학생 선발(모집기한 연장)",
+   "added": "2026-12-23",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }
