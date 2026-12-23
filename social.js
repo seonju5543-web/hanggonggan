@@ -122,6 +122,8 @@ const sc = {
   room: null,          // 떠 있는 대화방(방 화면 #screen-croom 이 보일 때만 · 덮이면 화면 객체에 맡긴다 — scRoomPause) — scShowRoom 이 짓는다
   roomSeq: 0,          // 방 화면에 그리는 차례 — 받아 오는 사이 다른 방을 열었거나 다시 그렸으면 늦게 온 답을 그리지 않는다(R5 검토 ③)
   roomsPastOpen: false,   // 대화 목록의 「지난 대화 n」을 펼쳐 두었나(다시 그려도 그대로)
+  roomsPick: 'all',    // 대화 목록의 걸러 보기 칩(CH-11 · 전체 · 팀 · 과팅 · 안 읽음 — 이 기기 메모리에만 · 계정이 바뀌면 전체)
+  barOff: {},          // 첫 방 「차단 · 신고」 막대를 ✕ 로 접은 방(CH-15 · 방 번호 → true · 이 기기 메모리에만)
   holdEat: 0,          // 말을 길게 눌러 메뉴를 연 때(손을 떼면 뗀 때로 다시) — 그 손을 뗄 때 오는 누름이 막 뜬 메뉴의 줄을 누르지 않게 잠깐 먹는다
   holdDown: false,     // 메뉴를 연 손가락이 아직 눌려 있나 — 오래 누르다 떼도 먹는 창이 뗀 때부터 열리게
   inboxTimer: null,
@@ -1013,6 +1015,7 @@ function renderCommunity() {
     sc.verify = { mode: 'mail', sent: '', err: '' };
     sc.drafts = {}; sc.back = null; sc.reopen = null; sc.roomsErr = null; sc.hasNew = false; sc.nav = []; sc.page = {}; sc.sheetHold = null;
     sc.write = null; sc.confirmRun = null; sc.seen = null; sc.news = null; sc.roomsPastOpen = false; sc.balStale = false; sc.holdsLast = null;
+    sc.roomsPick = 'all'; sc.barOff = {};
     scRoomStop();
     if (typeof cmReset === 'function') cmReset();
     if (typeof tmReset === 'function') tmReset();
@@ -1112,7 +1115,7 @@ function scRefreshTab() {
     if (!scOn() || !sc.meLoaded) { renderCommunity(); return Promise.resolve(); }
     const jobs = [scLoadWallet()];
     if (sc.me) jobs.push(scLoadRooms(), scNewsCheck({}));
-    if (sc.tab === 'board' && typeof cmReset === 'function') { cm.posts = null; cm.at = 0; }
+    if (sc.tab === 'board' && typeof cmReset === 'function') { cm.posts = null; cm.at = 0; if (cm.find) cm.find.rows = null; }   // 찾기가 열려 있으면 같은 말로 다시 묻는다(BD-08)
     else if (sc.tab === 'team' && typeof tmReset === 'function') { tm.posts = null; tm.cards = null; tm.offers = null; tm.at = {}; }
     else if (sc.tab === 'gating' && typeof gtReset === 'function') { gt.posts = null; gt.mine = null; gt.requests = null; gt.at = 0; }
     jobs.push(scRenderTab());
@@ -1827,8 +1830,10 @@ async function scInviteSend() {
 /* 🔴 까닭은 **미리 골라 두지 않는다**(커뮤니티 재설계 S8 · 2026-12-19 R0) — 전에는 첫 까닭 「욕설·비방」이 골라진 채 열려,
    고르지 않고 보내면 그 까닭으로 나갔다. 고르기 전 「신고 보내기」는 aria-disabled(꺼진 꼴 · 눌러도 요청 없음 · 초점은 까닭 칩으로 —
    disabled 와 달리 낭독기가 단추를 찾는다). 「까닭」 묶음은 이름(role=group)을 단다 — 칩으로 옮겨 간 초점이 무엇을 고르는 자리인지 읽힌다 */
-function scReportOpen(type, id) {
+function scReportOpen(type, id, opts) {
   const back = scSheetLive(sc.seq) ? sc.reopen : null;   // 시트(방 · 과팅 글) 안에서 눌렀으면 보낸 뒤 그리로 돌아간다(F17) — 화면·목록에서 눌렀으면 그냥 닫는다(화면 그대로)
+  /* (CH-14 · 재설계 R9a) 방에서 말을 여럿 골라 열면 id = 「51,52」(보낼 때 말마다 report_create) · 막을 사람(blockId)은 고른 말이 한 사람 것일 때만 — 아니면 차단 단추를 두지 않는다 */
+  const blockId = opts && 'blockId' in opts ? opts.blockId : id;
   /* (재설계 R3 · S8 · CH-14) 첫 줄 「운영자가 확인해요 · 상대에게 알리지 않아요」 · 「세 명이 신고하면」 줄은 그대로 · 고른 까닭 밑에 뜻 한 줄(SC_REPORT_HINT) ·
      차단 단추는 「이 사람 차단」(⋮ 메뉴와 같은 말 — 막으면 그 사람의 글·말이 다 안 보인다) · 두 단추 사이를 띄운다(전에는 붙어 있었다) */
   scSheet(`
@@ -1838,8 +1843,8 @@ function scReportOpen(type, id) {
       <p class="sc-hint" id="sc-rhint" aria-live="polite" hidden></p></div>
     <label class="field"><span class="field-label">덧붙일 말 (선택)</span><input type="text" id="sc-rdetail" maxlength="200" autocomplete="off" /></label>
     <div class="sc-sheet-acts">
-      <button type="button" class="btn btn-primary btn-lg" data-sc="report-send" aria-disabled="true" data-type="${esc(type)}" data-id="${esc(id)}">신고 보내기</button>
-      <button type="button" class="btn btn-outline sc-wide" data-sc="block" data-type="${esc(type)}" data-id="${esc(id)}">이 사람 차단</button>
+      <button type="button" class="btn btn-primary btn-lg" data-sc="report-send" aria-disabled="true" data-type="${esc(type)}" data-id="${esc(id)}" data-block="${blockId == null ? '' : esc(blockId)}">신고 보내기</button>
+      ${blockId == null ? '' : `<button type="button" class="btn btn-outline sc-wide" data-sc="block" data-type="${esc(type)}" data-id="${esc(blockId)}">이 사람 차단</button>`}
     </div>
     ${back ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : ''}`, back);
   sc.back = back;
@@ -1854,14 +1859,23 @@ function scReportAsk() {
   const first = document.querySelector('#sc-rreason .chip');
   if (first) first.focus();
 }
-async function scReportSend(type, id) {
+async function scReportSend(type, id, blockId) {
   const reason = scPicked('sc-rreason');
   if (!reason) { scReportAsk(); return; }   // 단추가 꺼져 있어도 한 번 더 막는다(서버에 빈 까닭이 가지 않게)
-  const res = await scRpc('report_create', { p_type: type, p_id: Number(id), p_reason: reason, p_detail: scVal('sc-rdetail') });
-  if (!res.ok) { toast(scErrText(res)); return; }
-  /* 보던 화면 그대로 + 알림 끝에 「차단」(S8 · CH-14 — 신고한 사람이 바로 이어 할 일 · 앱 알림의 단추 자리 44px) */
-  toast('신고를 보냈어요', { label: '차단', run: () => scBlock(type, id) });
+  /* 고른 말마다 한 번(CH-14) — 하나라도 못 보냈으면 거기서 멈추고 시트는 그대로(다시 누르면 이미 간 것은 서버가 겹쳐 적지 않는다 — 0009 on conflict do nothing) */
+  const ids = String(id).split(',').map(Number).filter((n) => n > 0);
+  if (!ids.length) { toast(scErrText({})); return; }   // 가리킬 것이 없다 — 보낸 척하지 않는다
+  const detail = scVal('sc-rdetail');
+  for (const one of ids) {
+    const res = await scRpc('report_create', { p_type: type, p_id: one, p_reason: reason, p_detail: detail });
+    if (!res.ok) { toast(scErrText(res)); return; }
+  }
+  /* 보던 화면 그대로 + 알림 끝에 「차단」(S8 · CH-14 — 신고한 사람이 바로 이어 할 일 · 앱 알림의 단추 자리 44px) — 막을 사람을 모르면(여럿의 말) 단추 없이 */
+  const bid = blockId === undefined ? id : blockId;
+  toast('신고를 보냈어요', bid ? { label: '차단', run: () => scBlock(type, bid) } : undefined);
+  const picked = sc.room && sc.room.pick ? sc.room : null;   // 말 고르기에서 왔다 — 고르기를 끝낸다(초점은 방 제목 — 누른 「다음」이 사라진다)
   scBack();
+  if (picked) scPickEnd(picked, 'head');
 }
 async function scBlock(type, id) {
   const res = await scRpc('block_by_target', { p_type: type, p_id: Number(id) });
@@ -1961,25 +1975,50 @@ function scRoomRowHtml(r, past) {
     ${n ? `<span class="sc-room-unread"><span class="sr-only">안 읽은 말 </span>${n > 99 ? '99+' : n}</span>` : ''}
   </button></div>`;
 }
+/* 걸러 보기 칩(CH-11 · D31) — 방이 다섯 이상이거나 팀·만나는 방(과팅·학팅·매칭) 두 갈래가 다 있을 때만 보인다(방이 적을 때 칩이 더 시끄럽다 · 추정).
+   「과팅」 칩은 과팅·학팅·매칭 방 · 「안 읽음 n」은 안 읽은 말이 있는 열린 방(n = 그 방 수 · 0 이면 숫자 없음) · 닫힌 방(지난 대화)도 갈래를 따른다(안 읽음엔 없다 — 읽기만 하는 방) ·
+   칩이 안 보이면 고른 칩도 듣지 않는다(방이 줄어 칩이 사라졌는데 거른 채 남으면 방이 숨는다) */
+const SC_ROOM_PICKS = [['all', '전체'], ['team', '팀'], ['gating', '과팅'], ['unread', '안 읽음']];
+const SC_ROOM_PICK_NONE = { team: '팀 대화방이 없어요', gating: '과팅 대화방이 없어요', unread: '안 읽은 대화방이 없어요' };
+function scRoomSide(r) { return r && r.kind === 'team' ? 'team' : 'gating'; }
+function scRoomsChipsOn(list) { return list.length >= 5 || new Set(list.map(scRoomSide)).size > 1; }
+function scRoomPicked(r, pick, past) { return pick === 'all' || (pick === 'unread' ? !past && Number(r.unread) > 0 : scRoomSide(r) === pick); }
+function scRoomsChipsHtml(list, pick) {
+  const unread = list.filter((r) => !r.closed_at && Number(r.unread) > 0).length;
+  return `<div class="sc-chiprow sc-rooms-chips"><div class="chip-group sc-scroll" id="sc-rooms-pick" role="group" aria-label="대화 거르기">${SC_ROOM_PICKS.map(([v, l]) => {
+    const on = v === pick, label = v === 'unread' && unread ? `${l} ${unread > 99 ? '99+' : unread}` : l;
+    return `<button type="button" class="chip${on ? ' active' : ''}" aria-pressed="${on}" data-sc="rooms-pick" data-v="${v}">${esc(label)}</button>`; }).join('')}</div></div>`;
+}
+/* 칩을 골랐다 — 그 자리에서 다시 그리고(초점은 같은 칩 · scRenderRooms 의 열쇠) 몇 개인지 낭독기에 */
+function scRoomsPick(v) {
+  if (!SC_ROOM_PICKS.some(([k]) => k === v)) return;
+  sc.roomsPick = v;
+  scRenderRooms(true);
+  scSay(`대화방 ${document.querySelectorAll('#crooms-body .sc-room-row').length}개`);
+}
 /* 목록을 그린다 — quiet 면 지난번과 같을 때 그대로 둔다(30초 확인 · 다시 연 화면에서 줄의 초점이 날아가지 않게).
    비었을 때 = 무엇이 비었는지 한 줄 + 갈 수 있는 곳(CH-11 — 방은 수락·성사 뒤에 서버가 만든다) · 못 받았으면 까닭 + 다시 불러오기(S9) ·
-   닫힌 방은 맨 아래 「지난 대화 n」(접힘 — 그 안의 방은 읽기만 · 머리줄 숫자에서 뺀다 scUnread) */
+   닫힌 방은 맨 아래 「지난 대화 n」(접힘 — 그 안의 방은 읽기만 · 머리줄 숫자에서 뺀다 scUnread) · 칩으로 거른 결과가 비면 무엇이 없는지 + 「전체 보기」 */
 function scRenderRooms(quiet) {
   const box = document.getElementById('crooms-body');
   if (!box || sc.rooms === null) return;
-  const sig = JSON.stringify([sc.rooms, !!sc.roomsErr]);
+  const all = sc.rooms.filter(Boolean);
+  const chips = scRoomsChipsOn(all), pick = chips ? sc.roomsPick : 'all';
+  const sig = JSON.stringify([sc.rooms, !!sc.roomsErr, pick]);
   if (quiet && sig === sc.roomsSig && box.innerHTML) return;
   sc.roomsSig = sig;
   /* 다시 그리면 줄 단추가 새것이 된다 — 그 안에 있던 초점은 같은 줄로(없어졌으면 화면 제목으로 · S14 · R5 검토 ①) */
   const a = document.activeElement, key = a && a !== box && box.contains(a) ? scOpenerKey(a) : '';
-  const open = sc.rooms.filter((r) => r && !r.closed_at), past = sc.rooms.filter((r) => r && r.closed_at);
+  const open = all.filter((r) => !r.closed_at && scRoomPicked(r, pick)), past = all.filter((r) => r.closed_at && scRoomPicked(r, pick, true));
   if (sc.roomsErr && !sc.rooms.length) box.innerHTML = scLoadFail(sc.roomsErr);
   else if (!sc.rooms.length) {
     box.innerHTML = `<div class="empty" role="status">아직 대화방이 없어요
         <button type="button" class="btn btn-outline btn-empty" data-sc="go-tab" data-v="team">팀 모집 보기</button>
         <button type="button" class="btn btn-outline btn-empty" data-sc="go-tab" data-v="gating">과팅 보기</button></div>`;
+  } else if (!open.length && !past.length && pick !== 'all') {
+    box.innerHTML = scRoomsChipsHtml(all, pick) + scEmpty(SC_ROOM_PICK_NONE[pick], { label: '전체 보기', attrs: 'data-sc="rooms-pick" data-v="all"' });
   } else {
-    box.innerHTML = `${open.length ? `<div class="sc-rooms" role="list">${open.map((r) => scRoomRowHtml(r)).join('')}</div>` : '<p class="sc-none" role="status">열린 대화방이 없어요</p>'}
+    box.innerHTML = `${chips ? scRoomsChipsHtml(all, pick) : ''}${open.length ? `<div class="sc-rooms" role="list">${open.map((r) => scRoomRowHtml(r)).join('')}</div>` : '<p class="sc-none" role="status">열린 대화방이 없어요</p>'}
       ${past.length ? `<details class="sc-rooms-past" id="sc-rooms-past"${sc.roomsPastOpen ? ' open' : ''}><summary>지난 대화 ${past.length}</summary>
         <div class="sc-rooms" role="list">${past.map((r) => scRoomRowHtml(r, true)).join('')}</div></details>` : ''}`;
   }
@@ -2010,6 +2049,7 @@ function scRoomStop() {
 /* 다른 안쪽 화면(원래 글 …)에 덮일 때 — 확인을 멈추고 방을 그 화면 객체에 맡겨 둔다. 돌아오면(scNavBack 의 enter) 다시 그리지 않고 이어서 묻는다 */
 function scRoomPause(page) {
   scHoldCancel();
+  if (sc.room && sc.room.pick) scPickEnd(sc.room);   // 말 고르기 중에 덮이거나 나갔다 — 고르기는 끝낸다(돌아오면 보통 방)
   if (sc.room && page && page.key === 'room:' + sc.room.id) { clearTimeout(sc.room.timer); sc.room.timer = null; page.keep = sc.room; }
   sc.room = null;
 }
@@ -2022,20 +2062,91 @@ function scRoomResume(page) {
   r.step = 0;
   scRoomPollOnce().then(() => scRoomSchedule());
 }
-/* 원래 글 띠 자리 — 방 화면 머리줄(.sub-header-stick) 안의 둘째 줄이라 말을 넘겨도 늘 머리에 붙어 있다(CH-02 · 처음 열 때 한 번 만든다) */
-function scRoomOriginEl() {
-  let el = document.getElementById('croom-origin');
-  if (el) return el;
+/* 머리 아래 띠 자리 — 방 화면 머리줄(.sub-header-stick) 안의 둘째 줄이라 말을 넘겨도 늘 머리에 붙어 있다(처음 열 때 한 번 만든다).
+   안에 둘: 원래 글 띠(#croom-origin · CH-02) · 그 아래 첫 방 막대(#croom-first · CH-15). 둘 다 숨으면 띠 자리도 숨는다(scBandSync) */
+function scRoomBandEl() {
+  let band = document.getElementById('croom-band');
+  if (band) return band;
   const head = document.querySelector('#screen-croom .sc-page-head');
   if (!head) return null;
-  el = document.createElement('div');
-  el.id = 'croom-origin';
-  el.className = 'sc-room-origin';
-  el.hidden = true;
-  head.appendChild(el);
-  return el;
+  band = document.createElement('div');
+  band.id = 'croom-band';
+  band.className = 'sc-room-band';
+  band.hidden = true;
+  band.innerHTML = '<div id="croom-origin" class="sc-room-origin" hidden></div><div id="croom-first" class="sc-room-first" hidden></div>';
+  head.appendChild(band);
+  return band;
 }
-/* 아래 고정 줄 — 입력 줄(빈 칸이면 「보내기」 꺼진 꼴 — 눌러도 요청 없이 칸으로) · 닫힌 방은 그 자리에 가운데 한 줄 · 위를 읽는 중 새 말 알약(CH-05) */
+function scRoomOriginEl() { return scRoomBandEl() ? document.getElementById('croom-origin') : null; }
+function scBandSync() {
+  const band = document.getElementById('croom-band');
+  if (!band) return;
+  const o = document.getElementById('croom-origin'), f = document.getElementById('croom-first');
+  band.hidden = (!o || o.hidden) && (!f || f.hidden);
+}
+/* 새 방을 그리기 전 · 볼 수 없는 방 — 띠와 막대를 비운다 */
+function scRoomBandClear() {
+  const origin = scRoomOriginEl(), first = document.getElementById('croom-first');
+  if (origin) { origin.innerHTML = ''; origin.hidden = true; }
+  if (first) { first.innerHTML = ''; first._scInner = ''; first.hidden = true; }
+  scBandSync();
+}
+/* 첫 방 「차단 · 신고」 막대(CH-15) — 내가 이 방에서 아직 말을 안 했으면 원래 글 띠 아래 얇은 한 줄. 설명 문장 없음 ·
+   왼쪽(만나는 방만) 「만나기 전에 확인할 것 ⌄」(누르면 세 줄 — 🔴 글자는 검사가 잠근다 · 방 메뉴에도 늘 있다) · 오른쪽 글자 단추 「차단」·「신고」 · 맨 오른쪽 ✕.
+   「차단」 = 2인 방이면 그 자리에서 두 번 눌러 상대를 막고(room_block — 막으면 「차단함」) · 여럿이면 방 메뉴의 참여자 줄로 · 남은 사람이 없으면 없음.
+   「신고」 = 말 고르기(CH-14 · 남의 말이 있을 때만). ✕ · 내 첫 말(보내는 중 포함 — 못 보내면 다시 뜬다) · 말 고르기 · 닫힌 방이면 없다.
+   ⚠️ 이전 말이 남아 있으면(hasOlder) 그 안에 내 말이 있을 수 있어 띄우지 않는다(긴 대화 — 처음 보는 방이 아니다) */
+function scFirstWant(r) {
+  if (!r || !r.drawn || r.closed || r.pick || sc.barOff[r.id] || r.hasOlder) return null;
+  if ((r.msgs || []).some((m) => m.mine)) return null;
+  const others = (r.list || []).filter((m) => !m.gone && !m.me);
+  const canReport = (r.msgs || []).some((m) => !m.mine && !m.pending && typeof m.id === 'number');
+  if (!others.length && !canReport) return null;
+  return { others, canReport, gating: scRoomGating(r) };
+}
+function scFirstBar(r) {
+  const el = document.getElementById('croom-first');
+  if (!el || !r || !scRoomDom(r.id)) return;
+  const w = scFirstWant(r);
+  let html = '';
+  if (w) {
+    const one = w.others.length === 1 ? w.others[0] : null;
+    const block = one ? (one.blocked_by_me ? '<span class="sc-first-state" id="croom-first-state" tabindex="-1">차단함</span>'
+      : `<button type="button" class="btn-link" data-sc="room-block" data-no="${Number(one.no)}" data-from="bar">차단</button>`)
+      : w.others.length ? '<button type="button" class="btn-link" data-sc="room-menu" aria-haspopup="dialog">차단</button>' : '';
+    html = `<div class="sc-first-row">${w.gating ? `<button type="button" class="btn-link sc-first-safe" data-sc="room-safe" aria-expanded="${!!r.safeOpen}" aria-controls="croom-safe">만나기 전에 확인할 것<span class="sc-caret" aria-hidden="true">⌄</span></button>` : ''}
+      <span class="sc-first-acts">${block}${w.canReport ? '<button type="button" class="btn-link" data-sc="room-report">신고</button>' : ''}<button type="button" class="sc-first-x" data-sc="room-bar-off" aria-label="막대 닫기">✕</button></span></div>
+      ${w.gating ? `<div class="sc-safety sc-first-list" id="croom-safe"${r.safeOpen ? '' : ' hidden'}>${scSafetyList()}</div>` : ''}`;
+  }
+  if (el._scInner === html) return;
+  /* 다시 그리면 단추가 새것이 된다 — 그 안에 있던 초점은 같은 단추로(없어졌으면 그대로 — 부르는 쪽이 옮긴다) */
+  const a = document.activeElement, key = a && el.contains(a) ? scOpenerKey(a) : '';
+  el._scInner = html;
+  el.innerHTML = html;
+  el.hidden = !html;
+  scBandSync();
+  if (key) { const f = el.querySelector(key); if (f) f.focus({ preventScroll: true }); }
+}
+/* 막대의 「만나기 전에 확인할 것 ⌄」 — 펼치고 접는다(방 객체에 적어 다시 그려도 그대로) */
+function scFirstSafe() {
+  const r = sc.room;
+  if (!r) return;
+  r.safeOpen = !r.safeOpen;
+  scFirstBar(r);
+}
+/* 막대 ✕ — 이 방에서는 다시 띄우지 않는다(이 기기 메모리) · 초점은 방 제목으로(누른 단추가 사라진다) */
+function scFirstOff() {
+  const r = sc.room;
+  if (!r) return;
+  sc.barOff[r.id] = true;
+  scFirstBar(r);
+  scPageFocus('croom');
+}
+/* 아래 고정 줄 — 입력 줄(빈 칸이면 「보내기」 꺼진 꼴 — 눌러도 요청 없이 칸으로) · 닫힌 방은 그 자리에 가운데 한 줄 · 위를 읽는 중 새 말 알약(CH-05).
+   (CH-16 · 재설계 R9a) 둥근 입력칸(바탕 --surface-2 · 자리 글자 「메시지」) + 동그란 보내기(40px · 위 화살표 그림 · 이름 「보내기」 — 보이는 글자 없음) ·
+   빈 칸이면 회색 그림(잠금 · aria-disabled) · 글자가 있으면 --primary 채운 동그라미 + --surface 그림 · 누르는 순간 그림 색만 바뀐다(회색 판 없음).
+   ⚠️ 왼쪽 ＋(약속 · CH-09)는 서버 몫(R10) 뒤에 — 누를 곳 없는 단추를 미리 두지 않는다 */
+const SC_SEND_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>';
 function scRoomFoot(r) {
   const foot = document.getElementById('croom-foot');
   if (!foot) return;
@@ -2045,7 +2156,7 @@ function scRoomFoot(r) {
   foot.innerHTML = `<button type="button" class="sc-new-pill" id="sc-new-pill" data-sc="room-end" hidden></button>
     <form class="sc-room-form" id="sc-room-form" autocomplete="off">
       <input type="text" id="sc-msg-in" maxlength="500" placeholder="메시지" aria-label="메시지 입력" enterkeyhint="send" data-keep="room:${Number(r.id)}" value="${esc(draft)}" />
-      <button type="submit" class="btn btn-primary" id="sc-msg-go"${draft.trim() ? '' : ' aria-disabled="true"'}>보내기</button>
+      <button type="submit" class="sc-send" id="sc-msg-go" aria-label="보내기"${draft.trim() ? '' : ' aria-disabled="true"'}>${SC_SEND_SVG}</button>
     </form>`;
 }
 /* 머리 = **누구와**(R6 검토 — 바로 밑 원래 글 띠가 '무엇 때문에'를 말한다 · 당근·카카오·인스타 꼴) — 2인 방은 첫 줄 상대 닉네임 · 둘째 줄 상대 학교
@@ -2053,6 +2164,7 @@ function scRoomFoot(r) {
    남은 사람이 나뿐이면 「대화 상대 없음」. 사람을 받기 전 잠깐은 방 이름(scShowRoom).
    🔴 첫 줄에 방 이름(팀 방 = 모집 글 제목 · 과팅 방 = 「4:4 과팅」)을 다시 두지 말 것 — 띠와 같은 글자가 두 번 보였다(사진 15 · CH-01 문구 「방 이름」보다 CH-02 와 나눈 뜻을 따른다) */
 function scRoomHeadSub(r) {
+  if (r.pick) return;   // 말 고르기 중(CH-14) — 머리는 「신고할 말 고르기」 그대로(늦게 온 참여자 답이 덮지 않게 · 끝나면 scPickEnd 가 다시 부른다)
   const live = (r.list || []).filter((m) => !m.gone);
   const others = live.filter((m) => !m.me);
   const nick = (m) => m.nickname || '익명';
@@ -2085,6 +2197,8 @@ async function scShowRoom(id, o) {
   const keepY = opts.quiet ? appScroller().scrollTop : 0, wasEnd = opts.quiet ? scNearBottom() : true;
   scRoomStop();
   scHoldCancel();
+  const scr = document.getElementById('screen-croom');
+  if (scr) scr.classList.remove('sc-picking');   // 말 고르기(CH-14)는 방을 다시 그리면 끝난다 — 차단 뒤 그 자리에서 다시 받을 때도(아래에서 머리 ⋮ · 입력 줄을 되돌린다)
   const info = scRoomInfo(id) || prev;
   const r = { id, kind: info ? info.kind : '', ref: info ? Number(info.ref_id != null ? info.ref_id : info.ref) || 0 : 0, title: info ? info.title : '',
     closed: !!(info && (info.closed_at || info.closed)), unreadN: opts.quiet ? 0 : Math.max(0, Math.floor(Number(info && info.unread) || 0)),
@@ -2092,13 +2206,15 @@ async function scShowRoom(id, o) {
     warned: prev ? prev.warned : false, unreadFrom: null, newCount: 0, olderBusy: false };
   sc.room = r;
   body.dataset.room = String(id);
+  if (opts.quiet && prev && prev.pick) {
+    if (acts) acts.innerHTML = scMoreBtn('data-sc="room-menu"', '방 메뉴');
+    scRoomFoot(r);
+  }
   if (!opts.quiet) {
     scPageHead('croom', info ? scRoomTitle(info) : '대화방', info && Number(info.people) > 2 ? `${Number(info.people)}명` : '');
     if (acts) acts.innerHTML = scMoreBtn('data-sc="room-menu"', '방 메뉴');
-    const origin = scRoomOriginEl();
-    if (origin) { origin.innerHTML = ''; origin.hidden = true; }
-    body.innerHTML = `<div id="sc-room-top"></div>
-      <button type="button" class="btn-link sc-older" id="sc-older" data-sc="room-older" hidden>이전 말 보기</button>
+    scRoomBandClear();
+    body.innerHTML = `<button type="button" class="btn-link sc-older" id="sc-older" data-sc="room-older" hidden>이전 말 보기</button>
       <div class="sc-msgs" id="sc-msgs" role="log" aria-label="대화">${scSkel(3)}</div>`;
     scRoomFoot(r);
     if (!sc.roomScrollBound) { const s = appScroller(); if (s) { s.addEventListener('scroll', scRoomOnScroll, { passive: true }); sc.roomScrollBound = true; } }
@@ -2124,8 +2240,7 @@ async function scShowRoom(id, o) {
     if (acts) acts.innerHTML = '';
     const foot = document.getElementById('croom-foot');
     if (foot) { foot.hidden = true; foot.innerHTML = ''; }
-    const origin = scRoomOriginEl();
-    if (origin) { origin.innerHTML = ''; origin.hidden = true; }
+    scRoomBandClear();
     scPageHead('croom', '대화방', '');
     body.innerHTML = '<div class="empty" role="status">볼 수 없는 대화방이에요<button type="button" class="btn btn-outline btn-empty" data-sc="nav-back">목록으로</button></div>';
     return;
@@ -2133,8 +2248,7 @@ async function scShowRoom(id, o) {
   scRoomMembersSet(r, mem.json);
   if (r.kind === 'gating' && r.ref && typeof gtNewsSeenRoom === 'function') gtNewsSeenRoom(r.ref);   // 성사 방을 열었다 — 그 글의 「과팅이 성사됐어요」는 본 것(GT-05)
   scRoomHeadSub(r);
-  const top = document.getElementById('sc-room-top');
-  if (top) top.innerHTML = scRoomGating(r) ? `<details class="sc-safety"><summary>만나기 전에 확인할 것</summary>${scSafetyList()}</details>` : '';
+  /* (CH-15 · 재설계 R9a) 만나는 방의 「만나기 전에 확인할 것」은 말 목록 맨 위 접힌 상자에서 첫 방 막대로 옮겼다(내가 말하기 전까지 머리에 붙어 있다) · 방 메뉴에는 늘 펼쳐 둔다 */
   if (!opts.quiet) scRoomOrigin(r);   // 원래 글은 따로 받는다(말 그리기를 기다리게 하지 않는다)
   if (!first.ok) { if (box) box.innerHTML = scLoadFail(first); return; }
   const got = Array.isArray(first.json) ? first.json.slice().reverse() : [];
@@ -2174,7 +2288,7 @@ async function scRoomOrigin(r) {
   if (r.kind === 'team' && r.ref) q = ['team_posts_v', `id=eq.${r.ref}&select=id,title,status,expires_at`];
   else if (r.kind === 'gating' && r.ref) q = ['gating_posts_v', `id=eq.${r.ref}&select=id,mode,size,area,when_pref,status,room_id`];
   else if (r.kind === 'gating_match') q = ['gating_requests_v', `room_id=eq.${r.id}&select=id,headcount,want_school,when_pref,status&limit=1`];
-  if (!q) { el.innerHTML = ''; el.hidden = true; return; }
+  if (!q) { el.innerHTML = ''; el.hidden = true; scBandSync(); return; }
   const res = await scList(q[0], q[1]);
   if (!sc.room || sc.room.id !== r.id || !scRoomAlive()) return;   // 늦게 온 답 — 다른 방이 떴다(같은 방을 그 자리에서 다시 받은 것은 같은 띠라 그린다 — 차단 뒤 다시 받기가 띠를 비워 두지 않게)
   const x = res.ok && Array.isArray(res.json) ? res.json[0] : null;
@@ -2188,6 +2302,7 @@ async function scRoomOrigin(r) {
   el.innerHTML = go && !off ? `<button type="button" class="sc-origin" data-sc="room-origin" data-okind="${go}" data-ref="${Number(r.ref)}">${inner}<span class="sc-go" aria-hidden="true">›</span></button>`
     : `<p class="sc-origin${off ? ' off' : ''}">${inner}</p>`;
   el.hidden = false;
+  scBandSync();
 }
 /* 띠를 눌렀다 — 팀은 모집 글 화면 · 과팅은 과팅 글 화면(둘 다 새 화면 · ‹ = 이 방 · 덮인 동안 방은 묻지 않고 돌아오면 이어서 · 재설계 R7 — 전에는 과팅만 방 위 시트였다) ·
    과팅 글 화면은 이 방에서 열렸으면 「대화방 열기」를 두지 않는다(gtFromRoom).
@@ -2341,8 +2456,11 @@ function scMsgItems(r) {
     const name = m.mine ? '나' : ((r.members[m.sender_no] || {}).nickname || '익명');
     const when = m.pending ? '보내는 중' : scTime(m.created_at);
     const real = !m.pending && typeof m.id === 'number';
-    items.push({ key: m.key || 'm:' + m.id, cls: `sc-msg${m.mine ? ' me' : ''}${m.pending ? ' pending' : ''}${head ? ' head' : ''}${tail ? ' tail' : ''}`,
-      attrs: { tabindex: real ? '0' : null, 'data-msg': real ? String(m.id) : null },
+    /* 말 고르기(CH-14) — 남의 보낸 말만 고를 수 있다(role=checkbox · 고름 = aria-checked · 동그라미는 CSS 가 클래스로 그린다 — 칸 글자를 바꾸지 않아 낭독기가 대화를 다시 읽지 않는다) ·
+       그동안 내 말은 Tab 차례에서 뺀다 */
+    const pickable = !!r.pick && real && !m.mine;
+    items.push({ key: m.key || 'm:' + m.id, cls: `sc-msg${m.mine ? ' me' : ''}${m.pending ? ' pending' : ''}${head ? ' head' : ''}${tail ? ' tail' : ''}${pickable ? ' pickable' : ''}`,
+      attrs: { tabindex: real && (!r.pick || pickable) ? '0' : null, 'data-msg': real ? String(m.id) : null, role: pickable ? 'checkbox' : null, 'aria-checked': pickable ? String(r.pick.includes(m.id)) : null },
       /* 🔴 이름·시각 칸은 늘 넣고 보이고 숨기는 것은 head/tail 클래스로(CSS) — 넣고 빼면 같은 사람이 이어 말할 때마다 앞 말의 inner 가 바뀌어 칸을 통째로 갈았고,
          role=log 는 새로 붙은 글자를 읽으므로 낭독기가 앞 말을 한 번 더 읽었다(R6 검토 · 묶음이 바뀌어도 inner 는 그대로라 scPatchKids 가 칸을 갈지 않는다) */
       inner: `${!m.mine ? `<span class="sc-msg-who" aria-hidden="true">${esc(name)}</span>` : ''}<span class="sr-only">${esc(name)}, ${esc(when)}, </span><span class="sc-msg-body">${esc(m.body)}</span><span class="sc-msg-when" aria-hidden="true">${esc(when)}</span>` });
@@ -2373,14 +2491,18 @@ function scPatchKids(box, items) {
 function scRenderMsgs(opt) {
   const o = opt || {};
   const box = document.getElementById('sc-msgs');
-  const r = sc.room;
-  if (!box || !r) return;
-  const stick = !o.older && !o.first && (o.toEnd || scNearBottom());
+  /* o.room — 그 방 객체에 그린다(덮인 방 · 그 자리에서 다시 받은 방 — 보내기가 늦게 끝났을 때 scSend). 방 화면이 그 방을 그리고 있을 때만 ·
+     🔴 덮여 있으면(#app 은 다른 화면을 굴리는 중) 맨 아래로 내리지 않는다 — 내리면 덮은 화면의 보던 자리가 튄다. o.keep — 고르기 표시만 바뀌었다(내리지 않는다) */
+  const r = o.room || sc.room;
+  if (!box || !r || !scRoomDom(r.id)) return;
+  const live = r === sc.room && scRoomAlive();
+  const stick = live && !o.keep && !o.older && !o.first && (o.toEnd || scNearBottom());
   const hush = o.first || o.older;
   if (hush) box.setAttribute('aria-live', 'off');
   scPatchKids(box, scMsgItems(r));
   if (hush) setTimeout(() => { if (box.isConnected) box.removeAttribute('aria-live'); }, 800);
   r.drawn = true;
+  scFirstBar(r);   // 첫 방 막대 — 내 첫 말이 보이면 접히고 못 보냈으면 다시 뜬다(CH-15)
   if (stick) scRoomToEnd();
 }
 function scSendState() {
@@ -2414,15 +2536,21 @@ async function scSend() {
   scSendState();
   if (backToInput) input.focus({ preventScroll: true });
   const res = await scRpc('room_send', { p_room: r.id, p_body: body });
-  if (sc.room !== r) return;
+  /* 🔴 (R6 검토 남은 일 · 재설계 R9a) 기다리는 사이 방이 덮였거나(원래 글 화면 — 방 객체는 방 화면 객체에 맡겨졌다 scRoomPause) 그 자리에서 다시 받았어도
+     (차단 뒤 quiet — 새 방 객체) 끝을 맺는다. 전에는 sc.room 이 바뀌었으면 그냥 돌아가 — 못 보냈으면 쓴 글이 사라지고(입력칸은 이미 비웠다)
+     「보내는 중」 말이 남았다(덮였다 돌아오면 그 말이 그대로 떠 있었다) */
+  const cur = scRoomOf(r.id), dom = scRoomDom(r.id);
+  const own = [r, cur].filter((x, i, a) => x && a.indexOf(x) === i);   // 임시 말을 든(들 수 있는) 방 객체
   if (!res.ok) {
-    r.msgs = r.msgs.filter((m) => m !== temp);
+    own.forEach((x) => { x.msgs = x.msgs.filter((m) => m !== temp); });
     const code = scErrCode(res);
-    if (/room_closed|not_member/.test(code)) { r.closed = true; scRoomFoot(r); }
+    if (/room_closed|not_member/.test(code)) { own.forEach((x) => { x.closed = true; }); if (cur && dom) scRoomFoot(cur); }
     else {
-      const el = document.getElementById('sc-msg-in');
-      if (el && !el.value) { el.value = body; if (!sc.drafts) sc.drafts = {}; sc.drafts['room:' + r.id] = body; }
-      scSendState();
+      /* 쓴 글은 입력칸으로 — 비어 있을 때만(그새 새로 쓰기 시작했으면 덮지 않는다) · 방을 떠났으면 쓰다 만 글로(다시 열면 칸에 있다) */
+      if (!sc.drafts) sc.drafts = {};
+      const el = dom ? document.getElementById('sc-msg-in') : null;
+      if (el) { if (!el.value) { el.value = body; sc.drafts['room:' + r.id] = body; } scSendState(); }
+      else if (!scDraft('room:' + r.id)) sc.drafts['room:' + r.id] = body;
     }
     toast(scErrText(res));
   } else {
@@ -2431,11 +2559,19 @@ async function scSend() {
        열쇠(key)는 그대로 — 그 칸을 새로 만들지 않아 낭독기가 내 말을 두 번 읽지 않는다 */
     temp.pending = false;
     if (typeof res.json === 'number') temp.id = res.json;
-    r.idleSince = Date.now();
-    r.step = 0;
-    scRoomSchedule();
+    /* 그 자리에서 다시 받은 새 방 객체에는 임시 말이 없다 — 받은 말에 이미 있으면 두고(번호로 견준다) 없으면 붙인다(다음 확인이 다시 받아도 번호로 걸러진다) */
+    if (cur && cur !== r && typeof temp.id === 'number' && !cur.msgs.some((m) => m.id === temp.id)) cur.msgs.push(temp);
+    if (cur) { cur.idleSince = Date.now(); cur.step = 0; }
+    if (cur && cur === sc.room) scRoomSchedule();
   }
-  scRenderMsgs();
+  if (cur && dom) scRenderMsgs({ room: cur });
+}
+/* 보내기가 끝났을 때의 그 방 객체 — 떠 있는 방(sc.room) · 덮인 방(방 화면 객체에 맡긴 것 — scRoomPause) 가운데 같은 번호.
+   같은 방을 그 자리에서 다시 받았으면(차단 뒤) 그 새 객체다 · 다른 방을 열었으면 없다 */
+function scRoomOf(id) {
+  if (sc.room && Number(sc.room.id) === Number(id)) return sc.room;
+  const pg = sc.page && sc.page.croom;
+  return pg && pg.keep && Number(pg.keep.id) === Number(id) ? pg.keep : null;
 }
 /* 말 메뉴(CH-03 · S8 꼴) — 그 말 인용 2줄 + 「닉네임 · 시각」 · 남의 말 = 복사 · 신고(빨강) / 내 말 = 복사. 시트를 닫으면 초점은 그 말로(누른 말을 시트에 알린다) */
 function scMsgMenu(id, el) {
@@ -2469,8 +2605,8 @@ function scHoldCancel() {
 }
 function scMsgEl(t) { return t && t.closest ? t.closest('#sc-msgs .sc-msg[data-msg]') : null; }
 /* 방 메뉴(⋮ · CH-04) — ① 참여자 n(닉네임 · 학교 · 과팅 팀 · 내 줄 「나」 · 남의 줄 「차단」 두 번 → room_block · 막은 사람은 「차단함」) ② (만나는 방) 만나기 전에 확인할 것 ·
-   ③ 나가기(빨강 · 맨 밑 · 첫 누름에 「한 번 더 누르면 나가요」 + 결과 한 줄) · 닫기. 🔴 머리의 「나가기」 글자와 참여자 회색 줄은 지웠다(둘째 줄은 상대 「닉네임 · 학교」/「n명」).
-   ⚠️ 방 메뉴의 「신고」(말 고르기 — CH-14)는 P1 — 지금은 말을 길게 눌러 신고한다 */
+   「신고」(→ 말 고르기 · CH-14 · 재설계 R9a — 남의 말이 있을 때만) ③ 나가기(빨강 · 맨 밑 · 첫 누름에 「한 번 더 누르면 나가요」 + 결과 한 줄) · 닫기.
+   🔴 머리의 「나가기」 글자와 참여자 회색 줄은 지웠다(둘째 줄은 상대 「닉네임 · 학교」/「n명」) */
 const SC_SIDE_LABEL = { host: '주선 팀', guest: '상대 팀' };
 function scRoomMenuHtml(r) {
   const list = (r.list || []).filter((m) => !m.gone);
@@ -2485,10 +2621,90 @@ function scRoomMenuHtml(r) {
     <section class="sc-pm" aria-labelledby="sc-pm-h"><h4 class="sc-h" id="sc-pm-h">참여자 ${list.length}</h4><div role="list">${rows}</div></section>
     ${scRoomGating(r) ? `<section class="sc-safety sc-safety-open" aria-labelledby="sc-safe-h"><h4 class="sc-h" id="sc-safe-h">만나기 전에 확인할 것</h4>${scSafetyList()}</section>` : ''}
     <div class="sc-menu sc-room-menu" data-sc-menu>
+      ${(r.msgs || []).some((m) => !m.mine && !m.pending && typeof m.id === 'number') ? '<button type="button" class="sc-menu-item" data-sc="room-report">신고</button>' : ''}
       <button type="button" class="sc-menu-item danger" data-sc="room-leave" data-room="${Number(r.id)}">나가기</button>
       <p class="sc-menu-note" id="sc-leave-note" hidden>나가면 이 방 말을 볼 수 없어요</p>
       <button type="button" class="sc-menu-item sc-menu-close" data-sc="back">닫기</button>
     </div>`;
+}
+/* 말 고르기 신고(CH-14 · 재설계 R9a · 카카오 「신고할 메시지를 선택하세요 (최대 3개)」 꼴) — 방 메뉴 「신고」 · 첫 방 막대 「신고」가 연다.
+   머리줄이 「신고할 말 고르기 ✕」로(‹ · ⋮ · 원래 글 띠 · 막대는 숨긴다) · 남의 보낸 말 왼쪽에 동그라미(role=checkbox · 누름 · Enter · Space) · 3개까지(넷째는 안 켜지고
+   「3개까지 고를 수 있어요」가 보이며 낭독기가 읽는다) · 아래 「다음 n」 → 신고 시트(까닭 한 번 · 고른 말마다 report_create) · 보내면 고르기가 끝난다.
+   그동안 길게 누르기 메뉴는 없다 · 쓰던 글은 그대로(입력 줄은 고르기가 끝나면 쓰다 만 글로 돌아온다) · ✕ 는 아무것도 보내지 않고 끝낸다(초점은 ⋮).
+   🔴 고른 표시는 클래스·속성만 바꾼다(scMsgItems) — 말 칸의 글자를 갈면 role=log 가 대화 전체를 새 말로 다시 읽는다 */
+const SC_PICK_MAX = 3;
+function scPickStart() {
+  const r = sc.room;
+  if (!r || r.pick || !scRoomAlive()) return;
+  const sheet = document.getElementById('detail-sheet');
+  if (sheet && sheet.classList.contains('show')) closeSheet();
+  scHoldCancel();
+  r.pick = [];
+  const scr = document.getElementById('screen-croom');
+  if (scr) scr.classList.add('sc-picking');
+  scPageHead('croom', '신고할 말 고르기', '');
+  const acts = document.getElementById('croom-acts');
+  if (acts) acts.innerHTML = '<button type="button" class="sc-pick-x" data-sc="pick-off" aria-label="고르기 그만">✕</button>';
+  const foot = document.getElementById('croom-foot');
+  if (foot) {
+    foot.hidden = false;
+    foot.innerHTML = `<p class="sc-pick-max" id="sc-pick-max" hidden>${SC_PICK_MAX}개까지 고를 수 있어요</p>
+      <button type="button" class="btn btn-primary btn-lg sc-pick-next" id="sc-pick-next" data-sc="pick-next" aria-disabled="true">다음</button>`;
+  }
+  scRenderMsgs({ keep: true });
+  scPageFocus('croom');
+}
+/* 고른 수를 「다음 n」에 · 0 이면 꺼진 꼴(누르면 요청 없이 첫 말로) */
+function scPickSync(r) {
+  const b = document.getElementById('sc-pick-next');
+  if (!b || !r || !r.pick) return;
+  const n = r.pick.length;
+  b.textContent = n ? `다음 ${n}` : '다음';
+  if (n) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
+}
+function scPickToggle(el) {
+  const r = sc.room;
+  if (!r || !r.pick || !el) return;
+  const id = Number(el.dataset.msg);
+  const m = r.msgs.find((x) => x.id === id);
+  if (!m || m.mine || m.pending) return;
+  const note = document.getElementById('sc-pick-max');
+  const i = r.pick.indexOf(id);
+  if (i >= 0) r.pick.splice(i, 1);
+  else if (r.pick.length >= SC_PICK_MAX) { if (note) { note.hidden = false; scSay(note.textContent); } return; }
+  else r.pick.push(id);
+  if (note && r.pick.length < SC_PICK_MAX) note.hidden = true;
+  scRenderMsgs({ keep: true });
+  scPickSync(r);
+}
+/* 고르기를 끝낸다(✕ · 신고를 보냈다 · 방이 덮였다) — 머리 · ⋮ · 입력 줄(쓰다 만 글) · 막대를 되돌린다. focus — 끝낸 뒤 초점을 둘 곳(없으면 그대로) */
+function scPickEnd(r, focus) {
+  if (!r || !r.pick) return;
+  r.pick = null;
+  const scr = document.getElementById('screen-croom');
+  if (scr) scr.classList.remove('sc-picking');
+  if (!scRoomDom(r.id)) return;
+  scRoomHeadSub(r);
+  const acts = document.getElementById('croom-acts');
+  if (acts) acts.innerHTML = scMoreBtn('data-sc="room-menu"', '방 메뉴');
+  scRoomFoot(r);
+  scRoomPill(r);
+  scRenderMsgs({ room: r, keep: true });
+  if (focus === 'head') scPageFocus('croom');
+  else if (focus) { const el = document.querySelector(focus); if (el) el.focus({ preventScroll: true }); }
+}
+/* 「다음 n」 — 고른 말로 신고 시트. 고른 말이 모두 한 사람의 것이면 시트의 「이 사람 차단」 · 알림의 「차단」을 둔다(여럿이면 누구를 막을지 모른다 — 방 메뉴 참여자 줄로) */
+function scPickNext() {
+  const r = sc.room;
+  if (!r || !r.pick) return;
+  if (!r.pick.length) {
+    const first = document.querySelector('#sc-msgs .sc-msg.pickable');
+    if (first) first.focus({ preventScroll: true });
+    scSay('신고할 말을 골라요');
+    return;
+  }
+  const who = new Set(r.pick.map((id) => (r.msgs.find((m) => m.id === id) || {}).sender_no));
+  scReportOpen('message', r.pick.join(','), { blockId: who.size === 1 ? r.pick[0] : null });
 }
 /* 떠 있는 방 메뉴 시트를 다시 채운다 — 그 안에 있던 초점은 같은 단추로(다시 그리면 단추가 새것이 된다 · S14) */
 function scRoomMenuFill(seq, r) {
@@ -2513,7 +2729,7 @@ async function scRoomMenu() {
 }
 /* 참여자 줄의 「차단」(두 번 누름) — 방 자리 번호로 막는다(room_block · 계정 번호는 앱에 없다). 막으면 그 줄이 「차단함」(초점도 그리로 — 누른 단추가 사라진다) ·
    그 사람의 말은 방에서 빠진다(그 자리에서 다시 받는다) · 머리줄 숫자도 */
-async function scRoomBlock(no) {
+async function scRoomBlock(no, focusSel) {
   const r = sc.room;
   if (!r) return;
   const seq = sc.seq;
@@ -2529,6 +2745,8 @@ async function scRoomBlock(no) {
     if (st) st.focus({ preventScroll: true });
   }
   await scShowRoom(r.id, { quiet: true });
+  /* 첫 방 막대에서 막았으면 그 자리 「차단함」으로(누른 단추가 사라진다 · CH-15) — 그새 다른 데로 옮겼으면 그대로 */
+  if (focusSel) { const a = document.activeElement, el = document.querySelector(focusSel); if (el && (!a || a === document.body || !a.isConnected)) el.focus({ preventScroll: true }); }
   if (sc.me) scLoadRooms().then(() => scRenderRooms(true));
 }
 /* 나가기 첫 누름 — 단추 밑에 결과 한 줄(나간 사람은 그 방 말을 못 본다 — in_room 이 거짓) · 단추가 제자리로 돌아오면 접는다 */
@@ -2664,9 +2882,11 @@ function scWriteOpen(cfg, from) {
 function scDrawWrite(cfg) {
   sc.write = cfg;
   scPageHead('cwrite', cfg.title, '');
-  const acts = document.getElementById('cwrite-acts'), body = document.getElementById('cwrite-body');
+  const acts = document.getElementById('cwrite-acts'), body = document.getElementById('cwrite-body'), foot = document.getElementById('cwrite-foot');
   if (acts) acts.innerHTML = `<button type="button" class="sc-write-go" id="sc-write-go" data-sc="write-go" aria-disabled="true">${esc(cfg.go)}</button>`;
   if (body) body.innerHTML = `<p class="auth-err" id="cw-err" hidden></p>${cfg.body()}`;
+  /* 아래 고정 도구 줄(cfg.foot — 게시판 글의 「공고」 · BD-09) — 키보드 바로 위에 선다(keyboard-fit.js · 전체 화면의 .sc-page-foot) · 없는 쓰기는 줄을 숨긴다 */
+  if (foot) { const h = cfg.foot ? cfg.foot() : ''; foot.innerHTML = h; foot.hidden = !h; }
   scWriteSync();
 }
 /* 칸 하나 — 제목·본문은 이름표 없이 자리표시만(S7 — 이름은 낭독기에만) · 그 밖은 이름표 */
@@ -2781,10 +3001,28 @@ function scSeenLoad() {
   let o = null;
   try { const raw = scStoreGet('sc-seen'); o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
   sc.seen = o && o.v === 1 ? o : { v: 1, cm: {}, tm: {}, gt: {}, led: 0, fresh: true };
+  if (!sc.seen.fl || typeof sc.seen.fl !== 'object') sc.seen.fl = {};   // 따라가는 글의 본 댓글 수(BD-17 · R9a — 옛 장부에는 없다)
   return sc.seen;
 }
 function scSeenSave() { if (sc.seen) { const o = Object.assign({}, sc.seen); delete o.fresh; scStoreSet('sc-seen', JSON.stringify(o)); } }
-function scNewsState() { if (!sc.news) sc.news = { cmMine: null, tick: 0, toasted: {}, rebase: {}, opened: false }; return sc.news; }
+function scNewsState() { if (!sc.news) sc.news = { cmMine: null, cmFollow: null, tick: 0, toasted: {}, rebase: {}, opened: false }; return sc.news; }
+/* 따라가는 글(BD-17) — 이 기기에 적은 번호들(social-community.js cmFollows · 내 글은 cmUnfollows 로 끈 것만 빼고 늘 켜짐) */
+function scFollowIds() { return typeof cmFollows === 'function' ? cmFollows() : []; }
+function scUnfollowIds() { return typeof cmUnfollows === 'function' ? cmUnfollows() : []; }
+/* 종을 켜고 껐다(cmFollowToggle) — 켜면 지금 댓글 수를 본 것으로(켜자마자 점이 뜨지 않게) · 끄면 그 글의 장부를 지우고 점을 다시 */
+function scNewsFollowed(p, on) {
+  if (!p) return;
+  const seen = scSeenLoad(), n = scNewsState(), id = Number(p.id);
+  /* 아는 가장 큰 댓글 수(글 사본 · 새 소식이 받아 온 수) — 켜는 순간까지의 댓글은 본 것으로 */
+  const known = (list) => Math.max(Number(p.comment_count) || 0, ...((list || []).filter((x) => Number(x.id) === id).map((x) => Number(x.comment_count) || 0)));
+  if (!p.mine) {
+    if (on) seen.fl[id] = known(n.cmFollow); else delete seen.fl[id];
+    if (on && !(n.cmFollow || []).some((x) => Number(x.id) === id)) n.cmFollow = [...(n.cmFollow || []), { id, comment_count: Number(p.comment_count) || 0 }];
+    if (!on) n.cmFollow = (n.cmFollow || []).filter((x) => Number(x.id) !== id);
+  } else if (on) seen.cm[id] = known(n.cmMine);   // 내 글의 종을 다시 켰다 — 꺼 둔 사이의 댓글은 새 소식으로 세지 않는다
+  scSeenSave();
+  scDrawDots();
+}
 /* 과팅 글 하나의 '나에게 보이는 상태' — 글 상태 / 내 자리 상태 */
 function scGtSig(p) { return `${p.status || ''}/${p.my_status || ''}`; }
 /* 처음 보는 번호는 지금 것을 본 것으로 적는다(점이 한꺼번에 뜨지 않게) · rebase 면 전부 지금 것으로(내가 방금 한 일) */
@@ -2792,6 +3030,7 @@ function scNewsBaseline() {
   const seen = scSeenLoad(), n = scNewsState();
   const all = !!seen.fresh;
   (n.cmMine || []).forEach((p) => { if (all || n.rebase.cm || seen.cm[p.id] == null) seen.cm[p.id] = Number(p.comment_count) || 0; });
+  (n.cmFollow || []).forEach((p) => { if (all || n.rebase.fl || seen.fl[p.id] == null) seen.fl[p.id] = Number(p.comment_count) || 0; });
   (typeof tm !== 'undefined' && tm.offers || []).forEach((o) => { if (o && !o.incoming && (all || n.rebase.tm || seen.tm[o.id] == null)) seen.tm[o.id] = o.status; });
   (typeof gt !== 'undefined' && gt.mine || []).forEach((p) => { if (p && (all || n.rebase.gt || seen.gt[p.id] == null)) seen.gt[p.id] = scGtSig(p); });
   n.rebase = {};
@@ -2828,8 +3067,15 @@ function scNewsItems() {
     else if (wm === 'applied' && p.my_status === 'joined') out.push({ key: `gt:${p.id}:j`, kind: 'gating', go: `gating-post:${Number(p.id)}`, text: '과팅 자리에 앉았어요' });
     else if (wm === 'applied' && p.my_status === 'declined') out.push({ key: `gt:${p.id}:d`, kind: 'gating', go: `gating-post:${Number(p.id)}`, text: '과팅 신청이 거절됐어요' });
   });
-  const cmNew = (n.cmMine || []).reduce((k, p) => k + Math.max(0, (Number(p.comment_count) || 0) - (seen.cm[p.id] != null ? Number(seen.cm[p.id]) : Number(p.comment_count) || 0)), 0);
-  if (cmNew > 0) out.push({ key: `cm:${(n.cmMine || []).map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-mine', text: `내 글에 새 댓글 ${cmNew}개` });
+  /* 내 글의 새 댓글(BD-06) — 종을 끈 내 글은 빼고(BD-17 · 내 글은 처음부터 켜짐) · 따라가는 남의 글의 새 댓글(BD-17 — 「따라가는 글」 보기로) */
+  const off = scUnfollowIds();
+  const mine = (n.cmMine || []).filter((p) => !off.includes(Number(p.id)));
+  const cmNew = mine.reduce((k, p) => k + Math.max(0, (Number(p.comment_count) || 0) - (seen.cm[p.id] != null ? Number(seen.cm[p.id]) : Number(p.comment_count) || 0)), 0);
+  if (cmNew > 0) out.push({ key: `cm:${mine.map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-mine', text: `내 글에 새 댓글 ${cmNew}개` });
+  const on = scFollowIds();
+  const fl = (n.cmFollow || []).filter((p) => on.includes(Number(p.id)));
+  const flNew = fl.reduce((k, p) => k + Math.max(0, (Number(p.comment_count) || 0) - (seen.fl[p.id] != null ? Number(seen.fl[p.id]) : Number(p.comment_count) || 0)), 0);
+  if (flNew > 0) out.push({ key: `fl:${fl.map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-follow', text: `따라가는 글에 새 댓글 ${flNew}개` });
   return out;
 }
 /* 분야별 점의 수 — ② 답할 것 + ③ 새 결과 · 커뮤니티를 열기 전(받은 것이 없을 때)은 0 */
@@ -2850,8 +3096,11 @@ async function scNewsCheck(o) {
   if (!scOn() || !sc.me) return;
   const n = scNewsState();
   scSeenLoad();
+  const follow = scFollowIds();
   const jobs = [
     scList('cm_posts_v', 'select=id,comment_count&mine=is.true&status=eq.open&order=id.desc&limit=100').then((res) => { if (res.ok && Array.isArray(res.json)) n.cmMine = res.json; }),
+    /* 따라가는 남의 글(BD-17) — 켠 글이 있을 때만 · 번호 여럿으로 한 번(50개까지) · 지워졌거나 내려간 글은 창이 안 준다 */
+    follow.length ? scList('cm_posts_v', `select=id,comment_count&id=in.(${follow.slice(-50).join(',')})&status=eq.open`).then((res) => { if (res.ok && Array.isArray(res.json)) n.cmFollow = res.json; }) : (n.cmFollow = [], null),
     typeof tmLoadOffers === 'function' ? tmLoadOffers({ quiet: true }).then(() => { if (typeof tmSlotCount === 'function') tmSlotCount(); }) : null,
     /* 과팅 — 성인 확인 · 과팅 프로필을 마친 학생만 묻는다(GT-05 — 프로필이 없으면 과팅 표 0건 · 있는지는 gtHasProfile 한 곳 · 모르면 묻는다) */
     sc.me.adult && typeof gtLoadMine === 'function' && (typeof gtHasProfile !== 'function' || gtHasProfile() !== false) ? gtLoadMine({ quiet: true }).then(() => { if (typeof gtSlotCount === 'function') gtSlotCount(); }) : null,
@@ -2904,7 +3153,7 @@ function scNewsGo(go) {
   /* (재설계 R7 · GT-05) 성사된 과팅의 방 · 자리 결과가 난 과팅 글 화면 */
   else if (/^gating-room:\d+$/.test(g)) scOpenRoom(Number(g.split(':')[1]), null);
   else if (/^gating-post:\d+$/.test(g) && typeof gtOpenPost === 'function') { if (currentScreen !== 'community') scGoTab('gating'); gtOpenPost(Number(g.split(':')[1]), null); }
-  else if (go === 'board-mine' && typeof cmPick === 'function') { cm.pick = 'mine'; cm.posts = null; scGoTab('board'); }
+  else if ((go === 'board-mine' || go === 'board-follow') && typeof cmPick === 'function') { cm.find = null; cm.pick = go === 'board-mine' ? 'mine' : 'follow'; cm.posts = null; scGoTab('board'); }   // 내 글 · 따라가는 글(BD-17)
   else if (go === 'wallet') scWalletOpen(null);
 }
 /* 그 분야의 ③ 을 봤다 — 「내 글」·「내 모집」·「내 과팅」을 열었을 때(지금 상태를 본 것으로) */
@@ -2916,12 +3165,19 @@ function scNewsSeen(kind) {
   scSeenSave();
   scDrawDots();
 }
-/* 내 글 하나를 봤다(열었거나 내가 댓글을 달았다) — 그 글의 지금 댓글 수를 본 것으로 */
+/* 내 글·따라가는 글 하나를 봤다(열었거나 내가 댓글을 달았다) — 그 글의 지금 댓글 수를 본 것으로(BD-06 · BD-17) */
 function scNewsSeenPost(p) {
-  if (!p || !p.mine) return;
+  if (!p) return;
+  const followed = !p.mine && scFollowIds().includes(Number(p.id));
+  if (!p.mine && !followed) return;
   const seen = scSeenLoad(), n = scNewsState();
-  seen.cm[p.id] = Number(p.comment_count) || 0;
-  (n.cmMine || []).forEach((x) => { if (x.id === p.id) x.comment_count = p.comment_count; });
+  if (p.mine) {
+    seen.cm[p.id] = Number(p.comment_count) || 0;
+    (n.cmMine || []).forEach((x) => { if (x.id === p.id) x.comment_count = p.comment_count; });
+  } else {
+    seen.fl[p.id] = Number(p.comment_count) || 0;
+    (n.cmFollow || []).forEach((x) => { if (Number(x.id) === Number(p.id)) x.comment_count = p.comment_count; });
+  }
   scSeenSave();
   scDrawDots();
 }
@@ -3008,7 +3264,7 @@ function scClick(b) {
   else if (k === 'invite-open') { if (!scVerified()) scVerifyOpen(); else scInviteOpen(); }
   else if (k === 'invite-send') scRun(b, scInviteSend, '적는 중…');
   else if (k === 'report') scReportOpen(b.dataset.type, b.dataset.id);
-  else if (k === 'report-send') { if (b.getAttribute('aria-disabled') === 'true' || !scPicked('sc-rreason')) scReportAsk(); else scRun(b, () => scReportSend(b.dataset.type, b.dataset.id), '보내는 중…'); }
+  else if (k === 'report-send') { if (b.getAttribute('aria-disabled') === 'true' || !scPicked('sc-rreason')) scReportAsk(); else scRun(b, () => scReportSend(b.dataset.type, b.dataset.id, b.dataset.block === undefined ? undefined : (b.dataset.block || null)), '보내는 중…'); }
   else if (k === 'block') { if (scArm(b, '한 번 더 누르면 차단해요')) scRun(b, () => scBlock(b.dataset.type, b.dataset.id)); }
   else if (k === 'back') scBack();
   else if (k === 'blocks-open') scBlocksOpen(undefined, scFromWallet(b));
@@ -3020,8 +3276,15 @@ function scClick(b) {
   /* 대화(재설계 R6) — 방 줄(누른 줄을 넘긴다 — ‹ 로 돌아오면 초점이 그리로) · 방 메뉴 ⋮ · 참여자 「차단」(두 번) · 나가기(두 번 · 첫 누름에 결과 한 줄) ·
      이전 말 · 새 말 알약 · 원래 글 띠 · 말 메뉴의 「복사」(「신고」는 위 report 길 그대로) */
   else if (k === 'room') scOpenRoom(b.dataset.room, b);
+  else if (k === 'rooms-pick') scRoomsPick(b.dataset.v);   // (CH-11) 대화 목록 걸러 보기 칩 · 빈 꼴의 「전체 보기」
   else if (k === 'room-menu') scRoomMenu();
-  else if (k === 'room-block') { if (scArm(b, '한 번 더 누르면 차단해요')) scRun(b, () => scRoomBlock(Number(b.dataset.no))); }
+  else if (k === 'room-block') { if (scArm(b, '한 번 더 누르면 차단해요')) scRun(b, () => scRoomBlock(Number(b.dataset.no), b.dataset.from === 'bar' ? '#croom-first-state' : '')); }
+  /* (재설계 R9a) 말 고르기 신고(CH-14 — 방 메뉴 · 첫 방 막대) · 「다음 n」 · ✕ · 첫 방 막대의 「만나기 전에 확인할 것 ⌄」 · ✕(CH-15) */
+  else if (k === 'room-report') scPickStart();
+  else if (k === 'pick-next') scPickNext();
+  else if (k === 'pick-off') scPickEnd(sc.room, '#croom-acts [data-sc="room-menu"]');
+  else if (k === 'room-safe') scFirstSafe();
+  else if (k === 'room-bar-off') scFirstOff();
   else if (k === 'room-leave') { if (scArm(b, '한 번 더 누르면 나가요')) scRun(b, () => scLeave(b.dataset.room)); else scLeaveNote(b); }
   else if (k === 'room-older') scRun(b, scLoadOlder);
   else if (k === 'room-end') scRoomEndPress();
@@ -3105,6 +3368,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (!sc.holdDown) sc.holdEat = 0;
     const el = scMsgEl(e.target);
     if (!el || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (sc.room && sc.room.pick) return;   // 말 고르기 중(CH-14) — 길게 누르기 메뉴 없음(누르면 고른다 · 아래 click)
     scHoldCancel();
     el.classList.add('pressing');
     scHold = { el, x: e.clientX, y: e.clientY, t: setTimeout(() => {
@@ -3129,6 +3393,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (!el) return;
     e.preventDefault();
     scHoldCancel();
+    if (sc.room && sc.room.pick) return;   // 말 고르기 중 — 메뉴 없음
     if (sc.holdDown || (sc.holdEat && Date.now() - sc.holdEat < 800)) return;   // 방금(아직 누른 채) 길게 누르기가 연 메뉴 — 두 번 열지 않는다
     scMsgMenu(Number(el.dataset.msg), el);
   });
@@ -3142,7 +3407,18 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
   document.addEventListener('keydown', (e) => {
     const el = scMsgEl(e.target);
     if (!el || e.target !== el || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (sc.room && sc.room.pick) {   // 말 고르기 중(CH-14) — Enter · Space 로 고르고 푼다(checkbox) · 메뉴 키는 아무것도
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scPickToggle(el); }
+      else if (e.key === 'ContextMenu') e.preventDefault();
+      return;
+    }
     if (e.key === 'Enter' || e.key === ' ' || e.key === 'ContextMenu') { e.preventDefault(); scMsgMenu(Number(el.dataset.msg), el); }
+  });
+  /* 말 고르기 중 말을 누르면(손가락 · 마우스) 고르고 푼다 — 남의 보낸 말만(.pickable) */
+  document.addEventListener('click', (e) => {
+    const el = scMsgEl(e.target);
+    if (!el || !sc.room || !sc.room.pick || !el.classList.contains('pickable')) return;
+    scPickToggle(el);
   });
   /* 대화 목록의 「지난 대화 n」 — 펼친 채로 두었으면 다시 그려도 펼친 채(toggle 은 거품이 안 올라와 잡는 쪽에서 듣는다) */
   document.addEventListener('toggle', (e) => { if (e.target && e.target.id === 'sc-rooms-past') sc.roomsPastOpen = !!e.target.open; }, true);

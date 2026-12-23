@@ -16,6 +16,9 @@
            R5 검토 ① 보내기·메뉴 뒤 초점 · ③ 늦게 온 답이 다른 방에 그려지지 않는다(첫 받기 · 이전 말) · ⑥ 320px 에서 넘치지 않는다
          · (R6 검토) 머리 = 누구와(2인 방 상대 닉네임·학교 · 여럿 방 닉네임·n명 — 띠와 같은 글자를 되풀이하지 않는다) · 목록 사본이 낡아도 열면 room_read ·
            click 없는 길게 누르기 뒤 새로 누른 「복사」는 안 먹힌다 · 같은 사람이 이어 말해도 앞 말 칸을 갈지 않는다 · 방을 scNav 없이 떠나도 목록은 30초 확인 때 다시 그려진다
+     [7-2] (재설계 R9a · 대화 P1) CH-11 칩(D31 — 다섯 이상 · 갈래 둘) · R6 남은 일 ① 「대화 상대 없음」 · CH-15 첫 방 막대(팀 · 매칭 · 안전 세 줄 · 2인 차단 · ✕ · 첫 말) ·
+           CH-14 말 고르기 신고(막대 · 방 메뉴 · 셋까지 · 키보드 · 말마다 report_create · 알림의 차단) · CH-16 동그란 보내기 · CH-17(초점 테두리 · 대비 · 글자 200% · 320px) ·
+           R6 남은 일 ② 덮인 사이 · 다시 받는 사이 늦게 실패/성공한 보내기
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3]~[6] 을 마친 학생(FILL.verified·board·gating — 성인 확인 · 과팅 프로필) — 로그인한 채 켜고 커뮤니티를 연다. 방 41 의 안 읽은 말 1 은 그대로(이 파일이 읽는다).
@@ -260,8 +263,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
         [...document.querySelectorAll('#detail-sheet .sc-menu-item')].map((b) => b.textContent.trim()),
         !!document.querySelector('#detail-sheet .sc-safety')]);
       const leaveColor = await page.$eval('#detail-sheet [data-sc="room-leave"]', (b) => getComputedStyle(b).color);
-      eq([m, leaveColor === await colorOf('--red')], [['참여자 2', [['나래', '한국대학교', false, true], ['가람', '한국외국어대학교', true, false]], ['나가기', '닫기'], false], true],
-        '🔴 (CH-04) 방 메뉴 — 「참여자 2」 · 닉네임 · 학교 · 내 줄은 「나」(차단 없음) · 남의 줄 「차단」 · 맨 밑 「나가기」(빨강) · 「닫기」 · 팀 방에는 만남 안전 줄 없음', m);
+      eq([m, leaveColor === await colorOf('--red')], [['참여자 2', [['나래', '한국대학교', false, true], ['가람', '한국외국어대학교', true, false]], ['신고', '나가기', '닫기'], false], true],
+        '🔴 (CH-04) 방 메뉴 — 「참여자 2」 · 닉네임 · 학교 · 내 줄은 「나」(차단 없음) · 남의 줄 「차단」 · (CH-14 · R9a) 「신고」(말 고르기) · 맨 밑 「나가기」(빨강) · 「닫기」 · 팀 방에는 만남 안전 줄 없음', m);
       const b0 = rpcs('room_block').length;
       await page.click('#detail-sheet [data-sc="room-block"][data-no="1"]');
       await page.waitForTimeout(250);
@@ -293,10 +296,10 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
     /* ───────── 학팅 방 — 만남 안전 · 원래 글(성사) · 받는 쪽 경고(CH-06) · 신고 시트 ───────── */
     await openRoom(42);
     {
-      /* 말을 줄이는 회차가 지우면 안 되는 말 — 만남 안전 · 신고(2026-12-06 말 다듬기 리뷰). 펼치기 전 글이라 textContent 로 잰다 */
-      const lines = await page.$$eval('#croom-body .sc-safety li', (li) => li.map((x) => x.textContent.trim()));
-      ok(lines.length === 3 && /사람 많은 곳/.test(lines[0]) && /친구 한 명에게 미리 알려요/.test(lines[1]) && /학교·성인 여부만 확인해요/.test(lines[2]) && /보증하지 않아요/.test(lines[2]),
-        '🔴 과팅 대화방에는 「만나기 전에 확인할 것」 세 줄이 있다(만날 곳 · 친구에게 알리기 · 앱이 확인하는 것의 끝)', lines);
+      /* 말을 줄이는 회차가 지우면 안 되는 말 — 만남 안전 · 신고(2026-12-06 말 다듬기 리뷰). (CH-15 · 재설계 R9a) 세 줄은 말 목록 맨 위 접힌 상자에서
+         첫 방 막대로 자리를 옮겼다 — 내가 이미 말한 이 방(42)에는 막대가 없고 세 줄은 방 메뉴에 늘 있다(아래 · 글자 잠금은 첫 방 46 의 막대와 이 방 메뉴에서 잰다) */
+      const v = await page.evaluate(() => [document.querySelectorAll('#croom-body .sc-safety').length, !!document.getElementById('croom-first') && document.getElementById('croom-first').hidden]);
+      eq(v, [0, true], '(CH-15) 내가 이미 말한 과팅 방에는 첫 방 막대가 없고 말 목록 위 안전 상자도 없다(세 줄은 방 메뉴에 늘 있다)', v);
       const o = await page.evaluate(() => { const b = document.querySelector('#croom-origin button.sc-origin');
         return [document.getElementById('croom-h').textContent, document.getElementById('croom-sub').textContent, b ? b.querySelector('.sc-kind').textContent : '', b ? b.querySelector('.sc-origin-sum').textContent : '',
           b ? b.querySelector('.sc-origin-state').textContent.replace(/^[,\s]+/, '') : '', (document.querySelector('#screen-croom .sc-page-head').textContent.match(/학팅|과팅/g) || []).length]; });
@@ -359,9 +362,11 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       await page.waitForTimeout(500);
       const m = await page.evaluate(() => [((document.querySelector('#detail-sheet #sc-pm-h') || {}).textContent || '').trim(),
         [...document.querySelectorAll('#detail-sheet .sc-pm-row small')].map((x) => x.textContent.split(' · ').pop()),
-        [...document.querySelectorAll('#detail-sheet .sc-safety li')].length]);
+        [...document.querySelectorAll('#detail-sheet .sc-safety li')].map((x) => x.textContent.trim())]);
       await closeIt();
-      eq(m, ['참여자 6', ['주선 팀', '주선 팀', '주선 팀', '상대 팀', '상대 팀', '상대 팀'], 3], '(CH-04) 만나는 방의 방 메뉴 — 「참여자 6」 · 과팅 팀(주선 팀 · 상대 팀) · 「만나기 전에 확인할 것」 세 줄을 늘 펼쳐 둔다');
+      const safe = m[2].length === 3 && /사람 많은 곳/.test(m[2][0]) && /친구 한 명에게 미리 알려요/.test(m[2][1]) && /학교·성인 여부만 확인해요/.test(m[2][2]) && /보증하지 않아요/.test(m[2][2]);
+      eq([m[0], m[1], safe], ['참여자 6', ['주선 팀', '주선 팀', '주선 팀', '상대 팀', '상대 팀', '상대 팀'], true],
+        '🔴 (CH-04) 만나는 방의 방 메뉴 — 「참여자 6」 · 과팅 팀(주선 팀 · 상대 팀) · 「만나기 전에 확인할 것」 세 줄을 늘 펼쳐 둔다(만날 곳 · 친구에게 알리기 · 앱이 확인하는 것의 끝 — 글자 잠금)', m);
     }
     await back();
 
@@ -591,6 +596,349 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       st.read41 = true;
       eq(v, ['crooms', true, '안 읽은 말 1'], '🔴 (R6 검토) 방을 scNav 없이 떠나 sc.room 이 남아도(알림 딥링크) 대화 목록은 30초 확인 때 다시 그려진다 — 새 말이 온 방 줄에 「안 읽은 말 1」', v);
     }
+
+    /* ═══════════ [7-2] 대화 P1 (재설계 R9a · synthesis 4-3 · chat-ux-compare CH-11 칩 · CH-14 · CH-15 · CH-16 · CH-17 · R6 검토 남은 둘) ═══════════ */
+    console.log('\n[7-2] 대화 P1 (재설계 R9a)');
+    const reloadRooms = async () => { await page.evaluate(() => { sc.rooms = null; return sc.page.crooms.draw({}); }); await page.waitForTimeout(700); };
+    const chipsOf = () => page.$$eval('#sc-rooms-pick .chip', (c) => c.map((x) => x.textContent.trim() + (x.getAttribute('aria-pressed') === 'true' ? '*' : '')));
+    const openRows = () => page.$$eval('#crooms-body > .sc-rooms .sc-room-row', (r) => r.map((x) => x.dataset.room));
+    const labelsOf = (sel) => page.$$eval(sel, (bs) => bs.map((b) => b.getAttribute('aria-label') || b.textContent.replace('⌄', '').trim()));
+    {
+      /* (CH-11) 걸러 보기 칩 — 팀 방 · 학팅 방(갈래 둘)이면 「전체 · 팀 · 과팅 · 안 읽음」 · 고르면 그 갈래만(초점은 그 칩 · 낭독기에 몇 개) ·
+         거른 결과가 비면 무엇이 없는지 + 「전체 보기」(누르면 전체 · 초점은 「전체」 칩) · (CH-17) 여럿 방 인원 꼬리는 --text-sub */
+      await reloadRooms();
+      const two = [await chipsOf(), await openRows(), await page.$eval('.sc-room-row[data-room="42"] .sc-room-name small', (e) => getComputedStyle(e).color) === await colorOf('--text-sub')];
+      if (await page.$('#sc-rooms-pick .chip[data-v="team"]')) await page.click('#sc-rooms-pick .chip[data-v="team"]');   // 칩이 없으면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(300);
+      const team = [await chipsOf(), await openRows(), await page.evaluate(() => [document.activeElement && document.activeElement.dataset.v, (document.getElementById('sc-live') || {}).textContent])];
+      if (await page.$('#sc-rooms-pick .chip[data-v="unread"]')) await page.click('#sc-rooms-pick .chip[data-v="unread"]');   // 칩이 없으면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(300);
+      const none = await page.evaluate(() => { const e = document.querySelector('#crooms-body .empty');
+        return [e && e.firstChild ? e.firstChild.textContent.trim() : '', ((e && e.querySelector('[data-sc="rooms-pick"]')) || {}).textContent || '', document.querySelectorAll('#crooms-body .sc-room-row').length]; });
+      if (await page.$('#crooms-body .empty [data-sc="rooms-pick"]')) await page.click('#crooms-body .empty [data-sc="rooms-pick"]');
+      await page.waitForTimeout(300);
+      const all = [await chipsOf(), await openRows(), await page.evaluate(() => !!document.activeElement && document.activeElement.matches('#sc-rooms-pick .chip[data-v="all"]'))];
+      eq([two, team, none, all], [[['전체*', '팀', '과팅', '안 읽음'], ['41', '42'], true], [['전체', '팀*', '과팅', '안 읽음'], ['41'], ['team', '대화방 1개']], ['안 읽은 대화방이 없어요', '전체 보기', 0],
+        [['전체*', '팀', '과팅', '안 읽음'], ['41', '42'], true]],
+        '🔴 (CH-11) 갈래가 둘이면 칩 「전체 · 팀 · 과팅 · 안 읽음」 · 「팀」 → 팀 방만(초점은 그 칩 · 낭독기 「대화방 1개」) · 거른 결과가 비면 「안 읽은 대화방이 없어요」 + 「전체 보기」 → 전체(초점은 「전체」 칩) · (CH-17) 인원 꼬리 --text-sub', [two, team, none, all]);
+    }
+    {
+      /* (CH-11 · D31) 칩은 방이 다섯 이상이거나 갈래가 둘일 때만 — 팀 방 셋(한 갈래)이면 0개 · 다섯이면 넷. 「안 읽음 n」 = 안 읽은 열린 방 수 ·
+         「팀」은 닫힌 팀 방도 맨 아래 「지난 대화」에 · 「과팅」은 과팅·학팅·매칭(닫힌 팀 방 없음) · 「안 읽음」은 안 읽은 열린 방만 */
+      st.left = { 42: true }; st.manyRooms = 2;
+      await reloadRooms();
+      const three = await page.evaluate(() => [document.querySelectorAll('#crooms-body .sc-room-row').length, document.querySelectorAll('#sc-rooms-pick .chip').length]);
+      st.manyRooms = 4;
+      await reloadRooms();
+      const five = await page.evaluate(() => [document.querySelectorAll('#crooms-body .sc-room-row').length, document.querySelectorAll('#sc-rooms-pick .chip').length]);
+      st.left = {}; st.manyRooms = 0; st.moreRooms = true; st.read41 = false; st.read43 = false;
+      await reloadRooms();
+      const unreadLabel = await page.$eval('#sc-rooms-pick .chip[data-v="unread"]', (c) => c.textContent.trim()).catch(() => '');
+      if (await page.$('#sc-rooms-pick .chip[data-v="team"]')) await page.click('#sc-rooms-pick .chip[data-v="team"]');   // 칩이 없으면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(300);
+      const teamPast = [await openRows(), await page.evaluate(() => [((document.querySelector('#sc-rooms-past summary') || {}).textContent || '').trim(), [...document.querySelectorAll('#sc-rooms-past .sc-room-row')].map((r) => r.dataset.room)])];
+      if (await page.$('#sc-rooms-pick .chip[data-v="gating"]')) await page.click('#sc-rooms-pick .chip[data-v="gating"]');   // 칩이 없으면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(300);
+      const gating = [await openRows(), await page.evaluate(() => !!document.getElementById('sc-rooms-past'))];
+      if (await page.$('#sc-rooms-pick .chip[data-v="unread"]')) await page.click('#sc-rooms-pick .chip[data-v="unread"]');   // 칩이 없으면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(300);
+      const unread = await openRows();
+      if (await page.$('#sc-rooms-pick .chip[data-v="all"]')) await page.click('#sc-rooms-pick .chip[data-v="all"]');   // 칩이 없으면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(300);
+      st.moreRooms = false; st.read41 = true; st.read43 = true;
+      await reloadRooms();
+      eq([three, five, unreadLabel, teamPast, gating, unread], [[3, 0], [5, 4], '안 읽음 2', [['41'], ['지난 대화 1', ['44']]], [['42', '43'], false], ['41', '43']],
+        '🔴 (CH-11 · D31) 팀 방 셋(한 갈래)이면 칩 0개 · 다섯이면 넷 · 「안 읽음 2」 = 안 읽은 열린 방 수 · 「팀」은 닫힌 팀 방을 「지난 대화 1」에 · 「과팅」은 학팅·매칭 방 · 「안 읽음」은 안 읽은 열린 방만', [three, five, unreadLabel, teamPast, gating, unread]);
+    }
+    {
+      /* (R6 검토 남은 일 ①) 상대가 모두 나가 나만 남은 방 — 머리 첫 줄 「대화 상대 없음」 · 둘째 줄 없음(방 이름을 머리에 다시 두지 않는다 — 무엇 때문인지는 띠가 말한다) */
+      st.alone = true;
+      await reloadRooms();
+      await openRoom(45);
+      const v = await page.evaluate(() => [document.getElementById('croom-h').textContent, document.getElementById('croom-sub').hidden, document.getElementById('croom-first').hidden,
+        ((document.querySelector('#croom-origin .sc-origin-sum') || {}).textContent || '')]);
+      await back();
+      st.alone = false;
+      eq(v, ['대화 상대 없음', true, true, `디자이너 구해요 ${HOSTILE}`], '🔴 (R6 검토 남은 일 ①) 나만 남은 방의 머리는 「대화 상대 없음」(둘째 줄 없음) · 원래 글 띠는 그대로 · 내가 말한 방이라 첫 방 막대 없음', v);
+    }
+    {
+      /* (CH-15) 내가 아직 말하지 않은 팀 방(41 — 내 말을 빼고 연다) — 원래 글 띠 바로 아래 · 머리줄 안 막대 「차단 · 신고 · ✕」 · 만남 안전 줄은 만나는 방에만 */
+      const sent0 = st.sent;
+      st.sent = null;
+      await openRoom(41);
+      const team = await page.evaluate(() => { const f = document.getElementById('croom-first');
+        return [!!f && !f.hidden, !!f && !!f.closest('.sub-header-stick'), f && f.previousElementSibling ? f.previousElementSibling.id : '', !!(f && f.querySelector('.sc-safety, [data-sc="room-safe"]'))]; });
+      team.push(await labelsOf('#croom-first button'));
+      await back();
+      st.sent = sent0;
+      eq(team, [true, true, 'croom-origin', false, ['차단', '신고', '막대 닫기']], '🔴 (CH-15) 내가 아직 말하지 않은 팀 방 — 원래 글 띠 바로 아래(머리줄 안 — 말을 넘겨도 붙어 있다) 막대 「차단 · 신고 · ✕」(만남 안전 줄은 만나는 방에만)', team);
+    }
+
+    /* ───────── 첫 매칭 방(46 · 2인 · 남의 말 넷 · 내 말 없음) — 막대 · 말 고르기 신고 · 막대의 차단 · ✕ · 입력 줄 · 접근성 ───────── */
+    st.roomFirst = true;
+    await reloadRooms();
+    await openRoom(46);
+    {
+      const v = await page.evaluate(() => { const f = document.getElementById('croom-first'), row = f && f.querySelector('.sc-first-row'), t = f && f.querySelector('[data-sc="room-safe"]');
+        return [!!f && !f.hidden, row ? row.innerText.replace(/\s+/g, '') : '', !!f && !!f.querySelector('#croom-safe') && f.querySelector('#croom-safe').hidden, t ? t.getAttribute('aria-expanded') : null]; });
+      v.push(await labelsOf('#croom-first button'));
+      await page.click('#croom-first [data-sc="room-safe"]');
+      await page.waitForTimeout(250);
+      const open = await page.evaluate(() => { const l = document.getElementById('croom-safe');
+        return [!!l && !l.hidden, l ? [...l.querySelectorAll('li')].map((x) => x.textContent.trim()) : [], (document.querySelector('#croom-first [data-sc="room-safe"]') || { getAttribute: () => null }).getAttribute('aria-expanded'),
+          document.activeElement && document.activeElement.dataset.sc]; });
+      await page.click('#croom-first [data-sc="room-safe"]');
+      await page.waitForTimeout(200);
+      const closed = await page.evaluate(() => document.getElementById('croom-safe').hidden);
+      const lines = open[1];
+      const safe = lines.length === 3 && /사람 많은 곳/.test(lines[0]) && /친구 한 명에게 미리 알려요/.test(lines[1]) && /학교·성인 여부만 확인해요/.test(lines[2]) && /보증하지 않아요/.test(lines[2]);
+      eq([v, open[0], safe, open[2], open[3], closed], [[true, '만나기전에확인할것⌄차단신고✕', true, 'false', ['만나기 전에 확인할 것', '차단', '신고', '막대 닫기']], true, true, 'true', 'room-safe', true],
+        '🔴 (CH-15) 내 말이 없는 첫 매칭 방 — 막대 「만나기 전에 확인할 것 ⌄ · 차단 · 신고 · ✕」(설명 문장 없음) · 누르면 세 줄(만날 곳 · 친구에게 알리기 · 앱이 확인하는 것의 끝 — 글자 잠금) · 다시 누르면 접힘 · 초점은 그 단추에', [v, open, closed]);
+    }
+    {
+      /* (CH-14) 막대 「신고」 → 말 고르기 — 머리 「신고할 말 고르기」 + ✕(‹ · 띠 · 막대 숨김) · 남의 말마다 checkbox · 아래 「다음」(꺼진 꼴) · 입력 줄 없음 · 초점은 머리 */
+      await page.click('#croom-first [data-sc="room-report"]');
+      await page.waitForTimeout(400);
+      const on = await page.evaluate(() => {
+        const vis = (e) => !!e && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0;
+        const x = document.querySelector('#croom-acts button'), nx = document.getElementById('sc-pick-next');
+        return [document.getElementById('croom-h').textContent, document.getElementById('croom-sub').hidden, vis(document.querySelector('#screen-croom .sub-back')), vis(document.getElementById('croom-band')),
+          x ? x.getAttribute('aria-label') : '', !!document.getElementById('sc-msg-in'), nx ? nx.textContent.trim() : '', nx ? nx.getAttribute('aria-disabled') : '',
+          [...document.querySelectorAll('#sc-msgs .sc-msg')].map((m) => [m.dataset.msg, m.getAttribute('role'), m.getAttribute('aria-checked')]), document.activeElement && document.activeElement.id];
+      });
+      eq(on, ['신고할 말 고르기', true, false, false, '고르기 그만', false, '다음', 'true', [['90', 'checkbox', 'false'], ['91', 'checkbox', 'false'], ['92', 'checkbox', 'false'], ['93', 'checkbox', 'false']], 'croom-h'],
+        '🔴 (CH-14) 막대 「신고」 → 말 고르기 — 머리 「신고할 말 고르기」 + 오른쪽 ✕(‹ · 원래 글 띠 · 막대는 숨김) · 남의 말마다 checkbox(안 고름) · 아래 꺼진 「다음」 · 입력 줄 없음 · 초점은 머리', on);
+      for (const id of [90, 91, 92]) await page.click(`#sc-msgs .sc-msg[data-msg="${id}"]`);
+      await page.waitForTimeout(150);
+      const three = await page.evaluate(() => [document.getElementById('sc-pick-next').textContent.trim(), document.getElementById('sc-pick-next').getAttribute('aria-disabled'), document.getElementById('sc-pick-max').hidden]);
+      await page.click('#sc-msgs .sc-msg[data-msg="93"]');
+      await page.waitForTimeout(250);
+      const four = await page.evaluate(() => [document.querySelector('#sc-msgs .sc-msg[data-msg="93"]').getAttribute('aria-checked'), !document.getElementById('sc-pick-max').hidden, document.getElementById('sc-pick-max').textContent,
+        (document.getElementById('sc-live') || {}).textContent, document.getElementById('sc-pick-next').textContent.trim()]);
+      /* 키보드 — 말에 머문 채 Space 로 풀고 Enter 로 고른다(checkbox) · 오른쪽 클릭은 말 메뉴를 열지 않는다 */
+      await page.focus('#sc-msgs .sc-msg[data-msg="91"]');
+      await page.keyboard.press('Space');
+      await page.waitForTimeout(150);
+      await page.focus('#sc-msgs .sc-msg[data-msg="93"]');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(150);
+      await page.click('#sc-msgs .sc-msg[data-msg="90"]', { button: 'right' });
+      await page.waitForTimeout(300);
+      const keys = await page.evaluate(() => [[...document.querySelectorAll('#sc-msgs .sc-msg[aria-checked="true"]')].map((m) => m.dataset.msg), document.getElementById('sc-pick-max').hidden,
+        document.getElementById('detail-sheet').classList.contains('show'), document.getElementById('sc-pick-next').textContent.trim()]);
+      eq([three, four, keys], [['다음 3', null, true], ['false', true, '3개까지 고를 수 있어요', '3개까지 고를 수 있어요', '다음 3'], [['90', '92', '93'], true, false, '다음 3']],
+        '🔴 (CH-14) 말을 누르면 고르고 「다음 n」 · 넷째는 켜지지 않고 「3개까지 고를 수 있어요」가 보이며 낭독기가 읽는다 · Space 로 풀고 Enter 로 고른다 · 고르는 동안 오른쪽 클릭에 말 메뉴 없음', [three, four, keys]);
+      /* 「다음 3」 → 신고 시트(고른 말이 한 사람 것이라 「이 사람 차단」 있음) · 까닭 하나로 말마다 report_create · 보내면 고르기가 끝난다 · 알림의 「차단」 → block_by_target(첫 말) */
+      await page.click('#sc-pick-next');
+      await page.waitForTimeout(400);
+      const sheet = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), !!document.querySelector('#detail-sheet [data-sc="block"]'),
+        (document.querySelector('#detail-sheet [data-sc="report-send"]') || { dataset: {} }).dataset.id]);
+      const n0 = rpcs('report_create').length;
+      if (await page.$('#sc-rreason')) {
+        await page.click('#sc-rreason .chip[data-v="광고·도배"]');
+        await page.click('#detail-sheet [data-sc="report-send"]');
+        await page.waitForTimeout(900);
+      }
+      const sent = rpcs('report_create').slice(n0).map((r) => [r.body.p_type, r.body.p_id, r.body.p_reason]);
+      const after = await page.evaluate(() => [document.getElementById('croom-h').textContent, document.getElementById('screen-croom').classList.contains('sc-picking'), !!document.getElementById('sc-msg-in'),
+        !!document.querySelector('#croom-acts [data-sc="room-menu"]'), document.querySelectorAll('#sc-msgs [role="checkbox"]').length, !document.getElementById('croom-first').hidden, document.activeElement && document.activeElement.id,
+        ((document.querySelector('#toast .toast-head') || {}).textContent || ''), ((document.querySelector('#toast .toast-undo') || {}).textContent || '')]);
+      const b0 = rpcs('block_by_target').length;
+      if (await page.isVisible('#toast .toast-undo')) await page.click('#toast .toast-undo');
+      await page.waitForTimeout(800);
+      const blocked = rpcs('block_by_target').slice(b0).map((r) => r.body);
+      eq([sheet, sent, after, blocked], [['신고', true, '90,92,93'], [['message', 90, '광고·도배'], ['message', 92, '광고·도배'], ['message', 93, '광고·도배']],
+        ['이든', false, true, true, 0, true, 'croom-h', '신고를 보냈어요', '차단'], [{ p_type: 'message', p_id: 90 }]],
+        '🔴 (CH-14) 「다음 3」 → 신고 시트(한 사람의 말이라 「이 사람 차단」) · 까닭 한 번에 고른 말마다 report_create(셋) · 보내면 고르기가 끝나 머리 · ⋮ · 입력 줄 · 막대가 돌아온다(초점은 방 제목) · 알림 「신고를 보냈어요」의 「차단」 → block_by_target 한 번', [sheet, sent, after, blocked]);
+    }
+    {
+      /* (CH-15) 2인 방 막대의 「차단」 — 그 자리에서 두 번(첫 누름은 글자만) · 둘째에 room_block · 그 자리 「차단함」(초점도) · 막은 사람의 말이 빠져 「신고」가 사라진다 */
+      const b0 = rpcs('room_block').length;
+      if (await page.$('#croom-first [data-sc="room-block"]')) await page.click('#croom-first [data-sc="room-block"]');   // 없으면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(250);
+      const arm = [await page.$eval('#croom-first [data-sc="room-block"]', (b) => b.textContent.trim()).catch(() => ''), rpcs('room_block').length - b0];
+      if (await page.$('#croom-first [data-sc="room-block"]')) await page.click('#croom-first [data-sc="room-block"]');
+      await page.waitForTimeout(1200);
+      const done = await page.evaluate(() => [((document.getElementById('croom-first-state') || {}).textContent || ''), document.activeElement && document.activeElement.id, document.querySelectorAll('#sc-msgs .sc-msg').length,
+        !!document.querySelector('#croom-first [data-sc="room-report"]')]);
+      st.roomBlocked = {};
+      eq([arm, rpcs('room_block').length - b0, (lastRpc('room_block') || {}).body, done], [['한 번 더 누르면 차단해요', 0], 1, { p_room: 46, p_no: 1 }, ['차단함', 'croom-first-state', 0, false]],
+        '🔴 (CH-15) 2인 방 막대의 「차단」은 그 자리에서 두 번 — 첫 누름은 글자만(요청 0) · 둘째에 room_block 한 번 · 그 자리 「차단함」(초점도) · 막은 사람의 말이 빠지고 「신고」도 사라진다', [arm, done]);
+    }
+    {
+      /* (CH-15) ✕ — 막대가 접히고 초점은 방 제목 · 이 기기에선 그 방에 다시 안 뜬다(나갔다 들어와도) */
+      await page.evaluate(() => scShowRoom(46, { quiet: true }));   // 차단을 푼 뒤 그 자리에서 다시 받는다(이든의 말 · 「차단」이 돌아온다)
+      await page.waitForTimeout(700);
+      await page.click('#croom-first [data-sc="room-bar-off"]');
+      await page.waitForTimeout(250);
+      const off = await page.evaluate(() => [document.getElementById('croom-first').hidden, document.activeElement && document.activeElement.id]);
+      await back();
+      await openRoom(46);
+      const again = await page.evaluate(() => document.getElementById('croom-first').hidden);
+      eq([off, again], [[true, 'croom-h'], true], '🔴 (CH-15) 막대 ✕ — 접히고 초점은 방 제목 · 나갔다 다시 들어와도 그 방에는 안 뜬다(이 기기 메모리)', [off, again]);
+    }
+    {
+      /* 새로 켠 것처럼(이 기기 메모리를 비운다) 막대를 다시 띄우고 — (R5 검토 ⑥) 320px · (CH-17) 기기 글자 200%(글자 토큰을 두 배로) 에서
+         막대 · 머리 · 말풍선 · 입력 줄이 오른쪽 밖으로 넘치지 않고 · 말 글자가 잘리지 않고 · 보내기가 화면 안 · 입력칸이 글자와 같이 자란다 */
+      await page.evaluate(() => { sc.barOff = {}; return scShowRoom(46, { quiet: true }); });
+      await page.waitForTimeout(700);
+      const barUp = await page.evaluate(() => !document.getElementById('croom-first').hidden);
+      await page.setViewportSize({ width: 320, height: 700 });
+      await page.waitForTimeout(400);
+      const narrow = await page.evaluate(() => { const W = document.documentElement.clientWidth;
+        return [...document.querySelectorAll('#croom-band, #croom-first .sc-first-row, #croom-first button, #croom-origin .sc-origin, #croom-foot .sc-room-form, #sc-msg-go, #sc-msgs .sc-msg')]
+          .filter((e) => e.getClientRects().length && e.getBoundingClientRect().right > W + 1).map((e) => e.id || e.className); });
+      await page.setViewportSize({ width: 390, height: 900 });
+      await page.waitForTimeout(300);
+      const big = await page.evaluate(() => new Promise((res) => {
+        const root = getComputedStyle(document.documentElement), scr = document.getElementById('screen-croom');
+        const keys = ['--t-2xs', '--t-xs', '--t-sm', '--t-md', '--t-lg', '--t-input'];
+        keys.forEach((k) => { const v = parseFloat(root.getPropertyValue(k)); if (v) scr.style.setProperty(k, `${v * 2}px`); });
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const W = document.documentElement.clientWidth, H = window.innerHeight;
+          const over = [...scr.querySelectorAll('.sc-page-head, #croom-band, #croom-first button, #sc-msgs .sc-msg, #sc-msgs .sc-day, #croom-foot .sc-room-form, #sc-msg-in, #sc-msg-go')]
+            .filter((e) => e.getClientRects().length && e.getBoundingClientRect().right > W + 1).map((e) => e.id || e.className);
+          const clipped = [...scr.querySelectorAll('#sc-msgs .sc-msg-body')].filter((e) => e.scrollWidth > e.clientWidth + 1).length;
+          const go = document.getElementById('sc-msg-go').getBoundingClientRect(), inp = document.getElementById('sc-msg-in'), fs = parseFloat(getComputedStyle(inp).fontSize);
+          const out = [over, clipped, go.right <= W + 1 && go.bottom <= H + 1 && go.width >= 38, inp.getBoundingClientRect().height >= fs * 1.3, fs >= 30];
+          keys.forEach((k) => scr.style.removeProperty(k));
+          res(out);
+        }));
+      }));
+      eq([barUp, narrow, big], [true, [], [[], 0, true, true, true]],
+        '🔴 (R5 검토 ⑥ · CH-17) 320px · 기기 글자 200% — 첫 방 막대 · 머리 · 말풍선 · 입력 줄이 오른쪽 밖으로 넘치지 않고 말 글자가 잘리지 않는다 · 보내기는 화면 안 · 입력칸은 글자와 같이 자란다(높이를 못 박지 않았다)', [narrow, big]);
+    }
+    {
+      /* (CH-16) 입력 줄 — 동그란 보내기(40±2px · 보이는 글자 없음 · 이름 「보내기」 · submit) · 빈 칸이면 꺼진 꼴(aria-disabled · 회색 바탕 --surface-2 · 그림 --text-weak) ·
+         글자를 넣으면 --primary 채운 동그라미 + --surface 그림 · 입력칸은 둥근 알약(바탕 --surface-2) · 내 첫 말을 보내면 첫 방 막대가 사라진다(CH-15) */
+      const look = () => page.evaluate(() => { const b = document.getElementById('sc-msg-go'), i = document.getElementById('sc-msg-in'), r = b.getBoundingClientRect();
+        return [Math.abs(r.width - 40) <= 2 && Math.abs(r.height - 40) <= 2, parseFloat(getComputedStyle(b).borderTopLeftRadius) >= r.width / 2 - 1, b.textContent.trim(), b.getAttribute('aria-label'), b.getAttribute('type'),
+          b.getAttribute('aria-disabled'), getComputedStyle(b).backgroundColor, getComputedStyle(b).color, parseFloat(getComputedStyle(i).borderTopLeftRadius) >= i.getBoundingClientRect().height / 2 - 1, getComputedStyle(i).backgroundColor]; });
+      await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+      const [s2, weak, prim, surf] = [await colorOf('--surface-2'), await colorOf('--text-weak'), await colorOf('--primary'), await colorOf('--surface')];
+      const empty = await look();
+      await page.fill('#sc-msg-in', '안녕하세요 저도 반가워요');
+      const typed = (await look()).slice(0, 8);
+      await page.click('#sc-room-form button[type="submit"]');
+      await page.waitForTimeout(700);
+      const sentOff = await page.evaluate(() => [document.getElementById('croom-first').hidden, [...document.querySelectorAll('#sc-msgs .sc-msg.me .sc-msg-body')].map((e) => e.textContent)]);
+      eq([empty, typed, sentOff], [[true, true, '', '보내기', 'submit', 'true', s2, weak, true, s2], [true, true, '', '보내기', 'submit', null, prim, surf], [true, ['안녕하세요 저도 반가워요']]],
+        '🔴 (CH-16) 동그란 보내기 40px(보이는 글자 없음 · 이름 「보내기」) — 빈 칸이면 꺼진 꼴(회색 바탕 · 흐린 그림) · 글자를 넣으면 --primary 채운 동그라미 + --surface 그림 · 입력칸은 둥근 알약(--surface-2) · (CH-15) 내 첫 말을 보내면 막대가 사라진다', [empty, typed, sentOff]);
+    }
+    {
+      /* (CH-17) Tab 으로 말에 가면 초점 테두리(:focus-visible · 2px 이상) · 그 상태 Enter → 말 메뉴 · 짙은 내 풍선 위 시각 글자와 남의 풍선 시각 글자 대비 ≥ 4.5:1(계산된 색) */
+      await page.focus('#sc-msg-in');
+      await page.keyboard.press('Shift+Tab');
+      const ring = await page.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a);
+        return [a.classList.contains('sc-msg'), a.matches(':focus-visible'), cs.outlineStyle !== 'none', parseFloat(cs.outlineWidth) >= 2]; });
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(400);
+      const menu = await sheetUp();
+      if (menu) await closeIt();
+      const contrast = await page.evaluate(() => {
+        const rgb = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+        const lum = (c) => { const [r, g, b] = rgb(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+        /* 흐리게(opacity) 만든 글자는 계산된 색에 안 나타난다 — 시각 글자와 풍선의 불투명도가 1 이 아니면 대비를 못 믿는다(0 으로 센다) */
+        const pair = (m) => { if (!m) return 0; const w = m.querySelector('.sc-msg-when');
+          if (getComputedStyle(w).opacity !== '1' || getComputedStyle(m).opacity !== '1') return 0;
+          return Math.round(ratio(getComputedStyle(w).color, getComputedStyle(m).backgroundColor) * 10) / 10; };
+        return [pair(document.querySelector('#sc-msgs .sc-msg.me.tail')), pair(document.querySelector('#sc-msgs .sc-msg:not(.me).tail'))];
+      });
+      eq([ring, menu, contrast.every((c) => c >= 4.5)], [[true, true, true, true], true, true], '🔴 (CH-17) Tab 으로 말에 가면 초점 테두리 · Enter 로 말 메뉴 · 짙은 내 풍선 위 시각과 남의 풍선 시각 글자 대비 4.5:1 이상(계산된 색)', [ring, menu, contrast]);
+    }
+    await back();
+
+    /* ───────── 여럿 방(42)에서 방 메뉴 「신고」 → 말 고르기 — 여러 사람의 말을 고르면 「이 사람 차단」 없음 · 시트를 내려도 고르기 그대로 · ✕ 는 보내지 않고 끝(초점 ⋮) ───────── */
+    await openRoom(42);
+    {
+      await page.click('#croom-acts [data-sc="room-menu"]');
+      await page.waitForTimeout(500);
+      const rows = await menuRows();
+      if (await page.$('#detail-sheet [data-sc="room-report"]')) await page.click('#detail-sheet [data-sc="room-report"]');
+      await page.waitForTimeout(500);
+      const on = await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), document.getElementById('croom-h').textContent,
+        [...document.querySelectorAll('#sc-msgs .sc-msg')].map((m) => [m.dataset.msg, m.getAttribute('role'), m.getAttribute('tabindex')])]);
+      for (const id of [61, 63]) if (await page.$(`#sc-msgs .sc-msg.pickable[data-msg="${id}"]`)) await page.click(`#sc-msgs .sc-msg[data-msg="${id}"]`);
+      if (await page.$('#sc-pick-next')) await page.click('#sc-pick-next');
+      await page.waitForTimeout(400);
+      const sheet = await page.evaluate(() => [!!document.querySelector('#detail-sheet [data-sc="block"]'), (document.querySelector('#detail-sheet [data-sc="report-send"]') || { dataset: {} }).dataset.id]);
+      await closeIt();
+      const still = await page.evaluate(() => [document.getElementById('croom-h').textContent, document.querySelectorAll('#sc-msgs [aria-checked="true"]').length]);
+      if (await page.$('#croom-acts [data-sc="pick-off"]')) await page.click('#croom-acts [data-sc="pick-off"]');
+      await page.waitForTimeout(300);
+      const off = await page.evaluate(() => [document.getElementById('croom-h').textContent, document.querySelectorAll('#sc-msgs [role="checkbox"]').length,
+        document.activeElement && document.activeElement.dataset.sc, !!document.getElementById('sc-msg-in')]);
+      eq([rows, on, sheet, still, off], [['신고', '나가기', '닫기'], [false, '신고할 말 고르기', [['60', 'checkbox', '0'], ['61', 'checkbox', '0'], ['62', 'checkbox', '0'], ['63', 'checkbox', '0'], ['64', null, null]]],
+        [false, '61,63'], ['신고할 말 고르기', 2], ['다온, 유나, 소이, 나무, 바다', 0, 'room-menu', true]],
+        '🔴 (CH-14) 방 메뉴 「신고」 → 말 고르기(메뉴는 내린다 · 내 말은 고를 수 없고 Tab 차례에서 빠진다) · 두 사람의 말을 고르면 신고 시트에 「이 사람 차단」 없음 · 시트를 내려도 고르기 그대로 · ✕ 는 보내지 않고 끝(머리 · 입력 줄이 돌아오고 초점은 ⋮)', [rows, on, sheet, still, off]);
+    }
+    {
+      /* 🔴 (R6 검토 남은 일 ②) 보내기가 늦게 실패하는 사이 방이 덮였다(원래 글 띠 → 과팅 글 화면) — 돌아오면 쓴 글이 입력칸에 있고 「보내는 중」 말은 남지 않는다(실패 알림은 덮인 화면 위에) */
+      st.fail = 'room_send'; st.failMsg = 'boom'; st.delay.room_send = 1500;
+      await page.fill('#sc-msg-in', '늦게 실패할 말');
+      await page.click('#sc-room-form button[type="submit"]');
+      await page.waitForTimeout(200);
+      const pend = await page.evaluate(() => [...document.querySelectorAll('#sc-msgs .sc-msg.pending .sc-msg-body')].map((e) => e.textContent));
+      await page.click('#croom-origin .sc-origin');
+      await page.waitForTimeout(1900);
+      const covered = [await page.evaluate(() => currentScreen), await toastHead()];
+      await page.click('#screen-cgate .sub-back');
+      await page.waitForTimeout(600);
+      const back1 = await page.evaluate(() => [currentScreen, (document.getElementById('sc-msg-in') || {}).value, document.querySelectorAll('#sc-msgs .sc-msg.pending').length,
+        [...document.querySelectorAll('#sc-msgs .sc-msg-body')].filter((e) => e.textContent === '늦게 실패할 말').length, (document.getElementById('sc-msg-go') || { getAttribute: () => 'none' }).getAttribute('aria-disabled')]);
+      st.delay.room_send = 0; st.fail = null; st.failMsg = null;
+      eq([pend, covered[0], /^문제가 생겼어요/.test(covered[1]), back1], [['늦게 실패할 말'], 'cgate', true, ['croom', '늦게 실패할 말', 0, 0, null]],
+        '🔴 (R6 검토 남은 일 ②) 보내는 중에 방이 덮이고 그 사이 못 보냈다 — 실패 알림은 덮은 화면 위에 · 돌아오면 쓴 글이 입력칸에(「보내기」 켜짐) · 「보내는 중」 말은 남지 않는다', [pend, covered, back1]);
+      await page.fill('#sc-msg-in', '');
+    }
+    {
+      /* 덮인 사이 늦게 보내졌다 — 돌아오면 그 말이 한 번 · 「보내는 중」이 아니라 시각 */
+      st.delay.room_send = 1500;
+      await page.fill('#sc-msg-in', '늦게 간 말');
+      await page.click('#sc-room-form button[type="submit"]');
+      await page.waitForTimeout(200);
+      await page.click('#croom-origin .sc-origin');
+      await page.waitForTimeout(1900);
+      await page.click('#screen-cgate .sub-back');
+      await page.waitForTimeout(300);
+      const v = await page.evaluate(() => [document.querySelectorAll('#sc-msgs .sc-msg.pending').length,
+        [...document.querySelectorAll('#sc-msgs .sc-msg.me')].filter((m) => m.querySelector('.sc-msg-body').textContent === '늦게 간 말').map((m) => [m.dataset.msg || '', m.querySelector('.sc-msg-when').textContent])]);
+      st.delay.room_send = 0;
+      eq([v[0], v[1].length, /^\d+$/.test((v[1][0] || [])[0] || ''), /^(오전|오후) /.test((v[1][0] || [])[1] || '')], [0, 1, true, true],
+        '(R6 검토 남은 일 ②) 덮인 사이 늦게 보내진 말 — 돌아오면 한 번만 · 「보내는 중」이 아니라 시각(서버 번호를 받아 고를 수 있는 말)', v);
+    }
+    {
+      /* 🔴 (R6 검토 남은 일 ②) 보내는 중에 그 자리에서 다시 받았다(차단 뒤 — scRoomBlock · scBlock 이 부르는 quiet 다시 받기) — 못 보냈으면 쓴 글이 입력칸으로 · 「보내는 중」은 남지 않는다 */
+      st.fail = 'room_send'; st.failMsg = 'boom'; st.delay.room_send = 1500;
+      await page.fill('#sc-msg-in', '다시 받는 사이 실패');
+      await page.click('#sc-room-form button[type="submit"]');
+      await page.waitForTimeout(150);
+      await page.evaluate(() => scShowRoom(42, { quiet: true }));
+      await page.waitForTimeout(1900);
+      const v = await page.evaluate(() => [(document.getElementById('sc-msg-in') || {}).value, document.querySelectorAll('#sc-msgs .sc-msg.pending').length,
+        [...document.querySelectorAll('#sc-msgs .sc-msg-body')].filter((e) => e.textContent === '다시 받는 사이 실패').length]);
+      st.delay.room_send = 0; st.fail = null; st.failMsg = null;
+      eq(v, ['다시 받는 사이 실패', 0, 0], '🔴 (R6 검토 남은 일 ②) 보내는 중에 방을 그 자리에서 다시 받았고(차단 뒤) 그 사이 못 보냈다 — 쓴 글이 입력칸으로 돌아오고 「보내는 중」 말은 남지 않는다', v);
+      await page.fill('#sc-msg-in', '');
+    }
+    {
+      /* 그 자리에서 다시 받는 사이 늦게 보내졌다 — 다음 확인을 기다리지 않고 바로 한 번 보인다 · 다음 확인이 같은 말을 다시 받아도 한 번 */
+      st.delay.room_send = 1500;
+      await page.fill('#sc-msg-in', '다시 받는 사이 간 말');
+      await page.click('#sc-room-form button[type="submit"]');
+      await page.waitForTimeout(150);
+      await page.evaluate(() => scShowRoom(42, { quiet: true }));
+      await page.waitForTimeout(1700);
+      const once = await page.evaluate(() => [[...document.querySelectorAll('#sc-msgs .sc-msg-body')].filter((e) => e.textContent === '다시 받는 사이 간 말').length, document.querySelectorAll('#sc-msgs .sc-msg.pending').length]);
+      await page.evaluate(() => scRoomPollOnce());
+      await page.waitForTimeout(300);
+      const after = await page.evaluate(() => [...document.querySelectorAll('#sc-msgs .sc-msg-body')].filter((e) => e.textContent === '다시 받는 사이 간 말').length);
+      st.delay.room_send = 0;
+      eq([once, after], [[1, 0], 1], '(R6 검토 남은 일 ②) 다시 받는 사이 늦게 보내진 말 — 바로 한 번 보이고(다음 확인을 기다리지 않는다) 다음 확인 뒤에도 한 번', [once, after]);
+    }
+    await back();
+    st.roomFirst = false;
 
     await ctx.close();
 });

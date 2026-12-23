@@ -11,6 +11,8 @@
          · (재설계 R4 · 게시판 P0) 칩 = 인기 + 고정한 게시판(D25) · 「게시판 ›」 시트 두 층(내 활동 셋 · 우리 학교/모든 학교 · 고정 단추 · 새 글 점 · 신청 줄 닫기) · 「댓글 단 글」 ·
            목록 줄(미리보기 · 본문 안 받음 · 꼬리표 둘 · 채택됨 · 학교는 섞이는 게시판에서만 · 마스코트 겹침 0) · 한 줄 댓글 줄(익명 → 닉네임 · 빈 칸 등록 꺼짐 · 답글 띠 ✕) ·
            댓글 자리(차단·지운·내려간 · 그 밑 답글) · 글쓴이 강조색 · 공고 줄(앱 자료 이름 · 공고 시트 · 못 찾으면 글쓴이가 적은 이름만 흐리게) · 내 내려간 글 · 질문 글 고치기 잠금·「고침」 · 숨기기 · 공고 이야기 칩 알약 없음
+         · (재설계 R9a · 게시판 P1 — 「[4] 게시판 P1」 절) BD-08 찾기(두 글자 · 따옴표 · 「a,b)」 · 굵게 · 범위 · 최근 말 · ✕·Esc 자리) · BD-13 인기에서 빼기 · BD-14 기억 ·
+           BD-16 글 아래 같은 게시판 인기 글 · BD-17 종(따라가기 · 새 댓글 점 · 「따라가는 글」) · BD-09 쓰기 화면(머리 = 하는 일 · 게시판 ⌄ 시트 · 신원 줄 · 공고 붙이기 · 칸 여덟)
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3] 학교 확인·닉네임을 마친 학생(FILL.verified) — 로그인한 채 켜고 커뮤니티(게시판 탭 · 인기)를 연다.
@@ -18,7 +20,7 @@
 
    실행: CHROME_PATH=... node verify/verify-social-board.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
    ───────────────────────────────────────────────────────────────────── */
-const { fs, path, ROOT, ok, eq, UID, HOSTILE, received, st, pv, rpcs, lastRpc, boardsReq, swipeDown, swipeRight, runSocial } = require('./social-harness.js');
+const { fs, path, ROOT, ok, eq, UID, HOSTILE, received, st, pv, rpcs, lastRpc, boardsReq, fillerPost, swipeDown, swipeRight, runSocial } = require('./social-harness.js');
 
 runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'], minSent: 30 }, async ({ onPort, newPage, settle, shot, sheetText }) => {
     /* ───────────── 준비 — 로그인한 채 켜고 커뮤니티를 연다(한 파일이던 때 [3] 이 열어 둔 화면) ───────────── */
@@ -54,10 +56,10 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
           [...sh.querySelectorAll('.sc-req')].map((x) => x.textContent.replace(/\s+/g, ' ').trim())];
       });
       eq([shape, /우리 학교 학생끼리/.test(t), await page.isVisible('#detail-sheet [data-cm="board-new"]')],
-        [[['내 활동', '우리 학교', '모든 학교'], ['내 글', '댓글 단 글', '저장한 글'], ['자유게시판', '질문게시판', '새내기게시판'], ['전체 대학', '공고 이야기', '합격 후기'],
+        [[['내 활동', '우리 학교', '모든 학교'], ['내 글', '댓글 단 글', '저장한 글', '따라가는 글'], ['자유게시판', '질문게시판', '새내기게시판'], ['전체 대학', '공고 이야기', '합격 후기'],
           [['자유게시판 고정', 'true', true], ['질문게시판 고정', 'true', true], ['새내기게시판 고정', 'false', true]], true,
           ['동아리 홍보 · 승인 기다림', '스터디 모집 · 거절 · 이미 비슷한 게시판이 있어요닫기']], true, true],
-        '🔴 (BD-02) 「게시판 ›」 시트 — 내 활동 셋(내 글 · 댓글 단 글 · 저장한 글) · 「우리 학교」·「모든 학교」 두 묶음(이름 + 설명) · 줄마다 고정 단추(이름 「○○ 고정」 · 눌림 = 칩 줄에 붙은 것 · 줄 단추 밖 · 44px) · 내 신청(기다림 · 거절 · 까닭 + 닫기) · 게시판 만들기', t);
+        '🔴 (BD-02 · BD-17) 「게시판 ›」 시트 — 내 활동 넷(내 글 · 댓글 단 글 · 저장한 글 · 따라가는 글) · 「우리 학교」·「모든 학교」 두 묶음(이름 + 설명) · 줄마다 고정 단추(이름 「○○ 고정」 · 눌림 = 칩 줄에 붙은 것 · 줄 단추 밖 · 44px) · 내 신청(기다림 · 거절 · 까닭 + 닫기) · 게시판 만들기', t);
       eq(await page.evaluate(() => [...document.querySelectorAll('#detail-sheet .sc-req [data-cm="req-close"]')].map((b) => b.getAttribute('aria-label'))), ['스터디 모집 신청 닫기'],
         '(R4 검토) 신청 줄 「닫기」는 어느 신청인지 이름이 있다(낭독기에 「닫기」만 들리지 않게)');
       const mineAsked = () => received.filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)mine=is\.true/.test(r.query)).length;
@@ -468,7 +470,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
       const opened = await page.evaluate(() => {
         const h = document.getElementById('cwrite-h'), r = h.getBoundingClientRect(), go = document.getElementById('sc-write-go');
         return [currentScreen, document.activeElement && document.activeElement.id, Math.abs((r.left + r.right) / 2 - innerWidth / 2) <= 24, go && go.getAttribute('aria-disabled'),
-          document.getElementById('bottom-nav').hidden, /적을 수 없어요/.test(document.getElementById('cwrite-body').innerText), document.querySelectorAll('#cm-wboard .chip').length > 0];
+          document.getElementById('bottom-nav').hidden, /적을 수 없어요/.test(document.getElementById('cwrite-body').innerText), !!document.querySelector('button#cm-wboard[data-cm="wboard"]')];
       });
       const goOff = () => page.evaluate(() => document.getElementById('sc-write-go').getAttribute('aria-disabled'));
       await page.fill('#cm-title', '쓰다 만 제목');
@@ -760,6 +762,331 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
       await page.waitForTimeout(600);
       eq([onTalk, await page.evaluate(() => [document.getElementById('sc-fab').hidden, document.getElementById('sc-fab').textContent])], [true, [false, '글쓰기']],
         '🔴 공고 이야기 칩에서는 쓰기 알약이 없다(눌러도 안내만 뜨는 단추를 두지 않는다) · 다른 게시판으로 가면 다시 「글쓰기」');
+    }
+
+    /* ═════════════ (재설계 R9a · 게시판 P1 — BD-08 찾기 · BD-13 인기에서 빼기 · BD-14 기억 · BD-16 같은 게시판 인기 글 · BD-17 종 · BD-09 쓰기 화면) ═════════════ */
+    console.log('\n[4] 게시판 P1 (재설계 R9a)');
+    const findQ = () => received.filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)or=\(/.test(r.query));
+    const listIds = (sel) => page.$$eval(`${sel} .sc-post`, (els) => els.map((b) => b.dataset.id));
+    const accentColor = await page.evaluate(() => { const x = document.createElement('i'); x.style.color = 'var(--accent)'; document.body.appendChild(x); const c = getComputedStyle(x).color; x.remove(); return c; });
+    {
+      /* (BD-08) 찾기 — 칩 줄 오른쪽 칸의 돋보기(이름 「찾기」 · 44px) → 시트가 아니라 **목록 자리**가 찾기로(목록은 숨겨 둔다) · 입력칸에 초점 · 범위 칩(게시판 칩에서 열었으면 그 게시판 · 모든 게시판) ·
+         한 글자는 묻지 않는다 · 0.3초 쉬면 or=(title.ilike."*말*",body.ilike."*말*") · 그 게시판이면 board_id · 30줄 · 최신순 · 결과 줄은 섞인 목록(게시판 이름) · 찾은 말 굵게 */
+      st.findSet = true;
+      const many0 = st.manyPosts;
+      st.manyPosts = 30;   // 목록이 길어야 「✕ 로 보던 자리 그대로」를 잰다
+      await page.evaluate(() => { cm.posts = null; cmRender(); });
+      await page.waitForTimeout(700);
+      await page.evaluate(() => appScrollTo(420));
+      await page.waitForTimeout(150);
+      const y0 = await page.evaluate(() => appScroller().scrollTop);
+      const q0 = findQ().length;
+      /* 스크립트 누름 — 자동 누름(click)은 단추를 화면 안으로 굴려(맨 위) 「보던 자리」가 0 이 된다 · 보던 자리를 기억하는 셈을 재려고 굴리지 않고 누른다 */
+      await page.evaluate(() => document.getElementById('cm-find-btn').click());
+      await page.waitForTimeout(300);
+      const opened = await page.evaluate(() => { const btn = document.getElementById('cm-find-btn'), r = btn.getBoundingClientRect();
+        return [!document.getElementById('cm-find').hidden, document.getElementById('cm-list').hidden, document.activeElement && document.activeElement.id, btn.getAttribute('aria-expanded'), btn.getAttribute('aria-label'),
+          [...document.querySelectorAll('#cm-find-scope .chip')].map((c) => c.textContent.trim() + (c.getAttribute('aria-pressed') === 'true' ? '*' : '')),
+          Math.round(r.width) >= 44 && Math.round(r.height) >= 44 && r.right <= innerWidth && !btn.closest('.sc-scroll'), !!document.querySelector('#cm-find [role="search"]')]; });
+      await page.fill('#cm-find-q', '국');
+      await page.waitForTimeout(500);
+      const oneChar = findQ().length - q0;
+      await page.fill('#cm-find-q', '국가');
+      await page.waitForTimeout(700);
+      const qb = findQ().slice(-1)[0] || { query: '' };
+      const rows = () => page.$$eval('#cm-find .sc-post', (els) => els.map((b) => [b.dataset.id, (b.querySelector('.sc-row-ctx') || {}).textContent || '', [...b.querySelectorAll('.sc-hit')].map((x) => x.textContent)]));
+      const rBoard = await rows();
+      eq([opened, oneChar, /(?:^|&)or=\(title\.ilike\."\*국가\*",body\.ilike\."\*국가\*"\)(?:&|$)/.test(qb.query), /(?:^|&)board_id=eq\.1(?:&|$)/.test(qb.query), /(?:^|&)limit=30(?:&|$)/.test(qb.query) && /(?:^|&)order=id\.desc(?:&|$)/.test(qb.query) && /(?:^|&)status=eq\.open(?:&|$)/.test(qb.query), rBoard],
+        [[true, true, 'cm-find-q', 'true', '찾기', ['자유게시판*', '모든 게시판'], true, true], 0, true, true, true, [['18', '자유게시판', ['국가']]]],
+        '🔴 (BD-08) 찾기 — 칩 줄 오른쪽 칸 돋보기(이름 「찾기」 · 44px · 칩 줄 밖) → 목록 자리가 찾기로(목록은 숨김 · 입력칸에 초점 · role=search) · 범위 칩 「자유게시판*」·「모든 게시판」 · 한 글자는 묻지 않는다 · 0.3초 쉬면 or=(title.ilike·body.ilike) · 그 게시판(board_id) · 30줄 · 최신순 · 결과 줄 = 게시판 이름 + 찾은 말 굵게', [opened, oneChar, qb.query, rBoard]);
+      await page.click('#cm-find-scope .chip[data-v="all"]');
+      await page.waitForTimeout(700);
+      const qa = findQ().slice(-1)[0] || { query: '' };
+      const rAll = await rows();
+      await page.fill('#cm-find-q', 'AMP');
+      await page.waitForTimeout(700);
+      /* 🔴 굵게는 원문에서 자리를 찾고 조각마다 esc — 「amp」를 esc 한 글자(&amp;)에서 찾아 감싸면 태그가 깨진다 · 영문은 대소문자를 가리지 않는다 */
+      const amp = await page.evaluate(() => { const b = document.querySelector('#cm-find .sc-post[data-id="20"]'); if (!b) return null; const t = b.querySelector('.sc-post-title'), v = b.querySelector('.sc-post-body');
+        return [[...t.querySelectorAll('.sc-hit')].map((x) => x.textContent), v.textContent, [...v.querySelectorAll('.sc-hit')].map((x) => x.textContent), v.querySelectorAll('*:not(b)').length]; });
+      /* 「a,b)」 — 쉼표·괄호는 질의 문법(or=(…))을 깨지 않게 지우고 따옴표 안에 · 400 이 아니라 결과(없음)를 그린다 */
+      await page.fill('#cm-find-q', 'a,b)');
+      await page.waitForTimeout(700);
+      const qx = findQ().slice(-1)[0] || { query: '' };
+      const weird = await page.evaluate(() => [!!document.querySelector('#cm-find-out [data-cm="find-retry"]'), ((document.querySelector('#cm-find-out .empty') || {}).firstChild || {}).textContent || '']);
+      eq([!/board_id=/.test(qa.query), rAll, amp, qx.query.includes('or=(title.ilike."*ab*",body.ilike."*ab*")'), weird],
+        [true, [['20', '질문게시판', []], ['19', '전체 대학', ['국가']], ['18', '자유게시판', ['국가']]].filter((r) => r[0] !== '20'), [['AMP'], 'amp &amp; 기호가 들어간 글', ['amp', 'amp'], 0], true, [false, '「ab」 글이 없어요']],
+        '🔴 (BD-08) 「모든 게시판」 → board_id 없이 다시(최신순 · 본문에만 있는 말도) · 영문은 대소문자 없이 굵게 · 🔴 굵게는 원문에서 자리를 찾아 조각마다 esc(「&amp;」 글자가 그대로 · 태그 깨짐 0) · 「a,b)」는 문법 글자를 지우고 따옴표 안에 → 400 이 아니라 「「ab」 글이 없어요」', [qa.query, rAll, amp, qx.query, weird]);
+      /* 좁혀 찾다 없으면 「모든 게시판에서 찾기」(호갱노노 넓히기) → 그 자리에서 넓혀 다시 · 초점은 「모든 게시판」 칩 */
+      await page.click('#cm-find-scope .chip[data-v="board"]');
+      await page.fill('#cm-find-q', '면접');
+      await page.waitForTimeout(700);
+      const narrow = await page.evaluate(() => [((document.querySelector('#cm-find-out .empty') || {}).firstChild || {}).textContent || '', !!document.querySelector('#cm-find-out [data-cm="find-all"]')]);
+      if (await page.$('#cm-find-out [data-cm="find-all"]')) await page.click('#cm-find-out [data-cm="find-all"]');
+      await page.waitForTimeout(700);
+      const widened = [!/board_id=/.test((findQ().slice(-1)[0] || { query: 'board_id=' }).query), await listIds('#cm-find'), await page.evaluate(() => !!document.activeElement && document.activeElement.matches('#cm-find-scope .chip[data-v="all"][aria-pressed="true"]'))];
+      /* Enter 면 0.3초를 기다리지 않고 바로(한 번만 — 걸어 둔 타이머는 지운다) */
+      const e0 = findQ().length;
+      await page.fill('#cm-find-q', '열람실');
+      await page.press('#cm-find-q', 'Enter');
+      await page.waitForTimeout(180);
+      const atOnce = findQ().length - e0;
+      await page.waitForTimeout(500);
+      const entered = [atOnce, findQ().length - e0, await listIds('#cm-find')];
+      eq([narrow, widened, entered], [['「면접」 글이 없어요', true], [true, ['19'], true], [1, 1, ['11']]],
+        '🔴 (BD-08) 좁혀 찾다 없으면 「「면접」 글이 없어요」 + 「모든 게시판에서 찾기」 → 넓혀 다시(초점은 「모든 게시판」 칩) · Enter 면 바로 한 번(0.3초 타이머는 지운다)', [narrow, widened, entered]);
+      /* 결과의 글을 열었다 돌아오면 찾기 그대로(다시 묻지 않는다 · 찾던 말 · 초점은 그 줄) · 최근 찾은 말(메모리 · 칩 + ✕) · 숨긴 글은 결과에서도 뺀다 */
+      const s0 = findQ().length;
+      await page.click('#cm-find .sc-post[data-id="11"]');
+      await page.waitForTimeout(900);
+      const inPost = await page.evaluate(() => currentScreen);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(600);
+      const backed = await page.evaluate(() => [currentScreen, !document.getElementById('cm-find').hidden, (document.getElementById('cm-find-q') || {}).value, !!document.activeElement && document.activeElement.matches('#cm-find .sc-post[data-id="11"]')]);
+      const refetch = findQ().length - s0;
+      await page.fill('#cm-find-q', '');
+      await page.waitForTimeout(200);
+      const recent = await page.$$eval('#cm-find-out .sc-recent-go', (els) => els.map((e) => e.textContent));
+      await page.click('#cm-find-out .sc-recent-x[data-v="열람실"]');
+      await page.waitForTimeout(150);
+      const recent2 = [await page.$$eval('#cm-find-out .sc-recent-go', (els) => els.map((e) => e.textContent)), await page.evaluate(() => document.activeElement && document.activeElement.id),
+        await page.$eval('#cm-find-out .sc-recent-x', (e) => e.getAttribute('aria-label')).catch(() => '')];
+      await page.evaluate(() => { cm.hidden = [18]; });
+      await page.click('#cm-find-out .sc-recent-go[data-v="국가"]');
+      await page.waitForTimeout(700);
+      const noHidden = [await page.inputValue('#cm-find-q'), await listIds('#cm-find')];
+      await page.evaluate(() => { cm.hidden = []; cmStoreJsonSet('cm-hide', []); });
+      eq([inPost, backed, refetch, recent, recent2, noHidden],
+        ['cpost', ['community', true, '열람실', true], 0, ['열람실', '면접', 'ab', 'AMP', '국가'], [['면접', 'ab', 'AMP', '국가'], 'cm-find-q', '면접 지우기'], ['국가', ['19']]],
+        '🔴 (BD-08) 결과의 글을 열었다 ‹ 로 오면 찾기 그대로(다시 묻지 않는다 · 초점은 그 줄) · 칸을 비우면 최근 찾은 말 칩(최근 차례 · 같은 말 한 번) · ✕ 로 하나 지움(초점은 입력칸) · 칩을 누르면 그 말로 다시 · 숨긴 글은 결과에서도 빠진다');
+      /* ✕·Esc 로 닫으면 목록 그대로 · 보던 자리(±4px) · 초점은 돋보기(aria-expanded false) */
+      await page.click('#cm-find .sc-find-x');
+      await page.waitForTimeout(300);
+      const closed = await page.evaluate(() => [document.getElementById('cm-find').hidden, document.getElementById('cm-list').hidden, Math.round(appScroller().scrollTop), document.activeElement && document.activeElement.id, document.getElementById('cm-find-btn').getAttribute('aria-expanded')]);
+      await page.click('#cm-find-btn');
+      await page.waitForTimeout(250);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(250);
+      const esc = await page.evaluate(() => [document.getElementById('cm-find').hidden, document.activeElement && document.activeElement.id]);
+      st.manyPosts = many0;
+      eq([Math.abs(closed[2] - y0) <= 4, closed.slice(0, 2), closed.slice(3), esc], [true, [true, false], ['cm-find-btn', 'false'], [true, 'cm-find-btn']],
+        '🔴 (BD-08) ✕ 로 닫으면 목록이 그대로 보이고 보던 자리(±4px) · 초점은 돋보기(펼침 끔) · Esc 로도 닫힌다', [y0, closed, esc]);
+      await page.evaluate(() => { cm.posts = null; cmRender(); });
+      await page.waitForTimeout(600);
+    }
+    {
+      /* (BD-13 둘째 몫) 「게시판 ›」 시트 줄 ⋮ → 「인기에서 빼기」(메뉴는 이 시트를 갈아 끼우고 「닫기」가 이 시트로) → 그 줄에 「인기 제외」 · 초점은 그 줄의 ⋮ ·
+         인기 목록은 board_id=not.in.(2) 로 다시 받아 그 게시판 글이 빠진다 · 그 게시판 칩에서는 그대로 · 「인기에 다시 넣기」면 돌아온다 · 이 기기에(cm-mute:<계정>) */
+      st.hotMix = true;
+      await page.click('#cm-boards .chip[data-v="hot"]');
+      await page.waitForTimeout(700);
+      const hot0 = await listIds('#cm-list');
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      const mores = await page.$$eval('#detail-sheet [data-cm="board-more"]', (els) => els.slice(0, 2).map((e) => { const r = e.getBoundingClientRect(); return [e.dataset.v, e.getAttribute('aria-label'), Math.round(r.width) >= 44 && Math.round(r.height) >= 44 && r.right <= innerWidth]; }));
+      await page.click('#detail-sheet [data-cm="board-more"][data-v="2"]');
+      await page.waitForTimeout(300);
+      const menu = [await page.$$eval('#detail-sheet .sc-menu-item', (e) => e.map((x) => x.textContent.trim())), ((await page.$eval('#detail-sheet .sc-menu-for', (e) => e.textContent).catch(() => '')) || '').trim()];
+      const h0 = received.length;
+      await page.click('#detail-sheet [data-cm="board-mute"]');
+      await page.waitForTimeout(800);
+      const after = await page.evaluate((u) => [document.querySelector('#detail-sheet .sheet-title').textContent, ((document.querySelector('#detail-sheet [data-cm="board-pick"][data-v="2"] .sc-mute-tag') || {}).textContent || ''),
+        !!document.activeElement && document.activeElement.matches('#detail-sheet [data-cm="board-more"][data-v="2"]'), localStorage.getItem('cm-mute:' + u),
+        ((document.querySelector('#detail-sheet [data-cm="board-pick"][data-v="2"] b') || {}).textContent || '')], UID);
+      const notIn = received.slice(h0).filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)board_id=not\.in\.\(2\)(?:&|$)/.test(r.query)).length;
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      const hot1 = await listIds('#cm-list');
+      await page.click('#cm-boards .chip[data-v="2"]');
+      await page.waitForTimeout(700);
+      const qnaIds = await listIds('#cm-list');
+      await page.click('#cm-boards .chip[data-v="hot"]');
+      await page.waitForTimeout(700);
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet [data-cm="board-more"][data-v="2"]');
+      await page.waitForTimeout(300);
+      const undoLabel = await page.$eval('#detail-sheet [data-cm="board-mute"]', (e) => e.textContent.trim()).catch(() => '');
+      await page.click('#detail-sheet [data-cm="board-mute"]');
+      await page.waitForTimeout(800);
+      const tagGone = await page.evaluate((u) => [!document.querySelector('#detail-sheet [data-cm="board-pick"][data-v="2"] .sc-mute-tag'), localStorage.getItem('cm-mute:' + u)], UID);
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      const hot2 = await listIds('#cm-list');
+      st.hotMix = false;
+      eq([hot0, mores, menu, after, notIn > 0, hot1, qnaIds, undoLabel, tagGone, hot2],
+        [['11', '21', '22'], [['1', '자유게시판 더 보기', true], ['2', '질문게시판 더 보기', true]], [['인기에서 빼기', '닫기'], '질문게시판'], ['게시판', '인기 제외', true, '["2"]', '질문게시판'], true,
+          ['11', '22'], ['21'], '인기에 다시 넣기', [true, '[]'], ['11', '21', '22']],
+        '🔴 (BD-13) 「게시판 ›」 시트 줄 ⋮(이름 「○○ 더 보기」 · 44px) → 메뉴 「인기에서 빼기」(머리 = 게시판 이름 · 「닫기」) → 같은 시트로 돌아와 그 줄에 「인기 제외」(이름 글자는 그대로) · 초점은 그 줄 ⋮ · 이 기기에 적는다 · 인기는 board_id=not.in 으로 다시 받아 그 게시판 글이 빠진다 · 그 게시판 칩에서는 그대로 · 「인기에 다시 넣기」면 돌아온다');
+    }
+    {
+      /* (BD-14) 고른 칩은 이 기기에(계정마다) — 고정 안 한 게시판(새내기게시판)을 기억했으면 그 칩이 맨 앞 「새내기게시판 ✕」로 · 사라진(없는·닫힌) 게시판을 기억했으면 「인기」 */
+      const restored = await page.evaluate(async (u) => {
+        const chips = () => [...document.querySelectorAll('#cm-boards .chip')].filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.textContent.replace(/\s+/g, ' ').trim());
+        localStorage.setItem('cm-pick:' + u, '3');
+        sc.user = ''; renderCommunity();   // 이 세션에서 커뮤니티를 처음 그리는 길(기억한 탭·칩을 되살린다)
+        await new Promise((r) => setTimeout(r, 1300));
+        const a = chips();
+        localStorage.setItem('cm-pick:' + u, '99');
+        sc.user = ''; renderCommunity();
+        await new Promise((r) => setTimeout(r, 1300));
+        return [a, chips(), cm.pick];
+      }, UID);
+      await page.evaluate((u) => localStorage.setItem('cm-pick:' + u, '1'), UID);
+      eq(restored, [['새내기게시판 ✕'], ['인기'], 'hot'], '🔴 (BD-14) 기억한 칩 — 고정 안 한 게시판이면 맨 앞 「새내기게시판 ✕」가 켜진 채 · 없는 게시판(닫힘 · 사라짐)이면 「인기」');
+      await page.click('#cm-boards .chip:has-text("자유게시판")');
+      await page.waitForTimeout(700);
+    }
+    {
+      /* (BD-16) 글 아래 같은 게시판 인기 글 셋 — 댓글 아래 · 머리 「자유게시판 인기 글」 · 이번 주(created_at=gte) · 이 글 빼고(id=neq) · 추천 많은 차례 · 줄 = 제목 + 0 아닌 숫자 ·
+         숨긴 글을 빼고 · 셋이 안 되면 묶음째 없다 · 줄을 누르면 그 글(‹ = 보던 글) */
+      const mk = (id, like, cmts) => Object.assign(fillerPost(id), { title: `자유 인기 ${id}`, like_count: like, comment_count: cmts });
+      st.hot = [mk(201, 9, 2), mk(202, 7, 0), mk(203, 5, 1), mk(204, 3, 0)];
+      const h0 = received.length;
+      await page.click('#cm-list .sc-post[data-id="11"]');
+      await page.waitForTimeout(1100);
+      const hot = await page.evaluate(() => { const s = document.getElementById('cm-hotmore'); return s ? [s.querySelector('h4').textContent,
+        [...s.querySelectorAll('.sc-hot-row')].map((b) => [b.dataset.id, b.querySelector('.sc-hot-title').textContent, (b.querySelector('small') || {}).textContent || '']),
+        !!(s.compareDocumentPosition(document.getElementById('cm-cmts')) & Node.DOCUMENT_POSITION_PRECEDING), s.querySelectorAll('button button').length] : null; });
+      const hq = received.slice(h0).find((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)id=neq\.11(?:&|$)/.test(r.query)) || { query: '' };
+      await page.click('#cm-hotmore .sc-hot-row[data-id="202"]');
+      await page.waitForTimeout(900);
+      const second = await page.evaluate(() => [currentScreen, (document.querySelector('#cpost-body .sc-page-title') || {}).textContent || '']);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(1100);
+      const back = await page.evaluate(() => [currentScreen, (document.querySelector('#cpost-body .sc-page-title') || {}).textContent || '', [...document.querySelectorAll('#cm-hotmore .sc-hot-row')].map((b) => b.dataset.id)]);
+      const hiddenOut = await page.evaluate(async () => { cm.hidden = [201]; await cmHotLoad(cm.post); const ids = [...document.querySelectorAll('#cm-hotmore .sc-hot-row')].map((b) => b.dataset.id); cm.hidden = []; return ids; });
+      st.hot = [mk(201, 9, 2), mk(202, 7, 0)];
+      const two = await page.evaluate(async () => { await cmHotLoad(cm.post); return !!document.getElementById('cm-hotmore'); });
+      eq([hot, /(?:^|&)board_id=eq\.1(?:&|$)/.test(hq.query) && /(?:^|&)created_at=gte\./.test(hq.query) && /(?:^|&)order=like_count\.desc/.test(hq.query), second, back, hiddenOut, two],
+        [['자유게시판 인기 글', [['201', '자유 인기 201', '추천 9 · 댓글 2'], ['202', '자유 인기 202', '추천 7'], ['203', '자유 인기 203', '추천 5 · 댓글 1']], true, 0], true,
+          ['cpost', '자유 인기 202'], ['cpost', `열람실 ${HOSTILE}`, ['201', '202', '203']], ['202', '203', '204'], false],
+        '🔴 (BD-16) 댓글 아래 「자유게시판 인기 글」 셋 — 이번 주 · 이 글 빼고 · 추천 차례 · 0 아닌 숫자만 · 줄은 단추 하나 · 누르면 그 글 → ‹ 로 보던 글(인기 글 묶음은 지난 사본으로 바로) · 숨긴 글을 빼고 셋 · 둘뿐이면 묶음째 없다', [hot, hq.query, second, back, hiddenOut, two]);
+      st.hot = null;
+    }
+    {
+      /* (BD-17) 종 — 글 머리 ⋮ 왼쪽(이름 「새 댓글 알림」 · aria-pressed · 44px) · 남의 글은 꺼진 채 → 누르면 켜짐(강조색 · 이 기기 cm-follow · 켜는 순간의 댓글 수를 본 것으로) ·
+         새 소식(60초)이 id=in.(…) 으로 묻고 새 댓글이면 게시판 탭 점 · 「게시판 ›」 시트 「따라가는 글」 줄 점 → 그 보기(「새 댓글 4」 꼬리표 · 열면 점이 사라진다) · 끄면 묻지 않고 점 0 */
+      const bell = await page.evaluate(() => { const b = document.getElementById('cm-bell'), m = document.querySelector('#cpost-acts [data-cm="post-menu"]'); if (!b) return null; const r = b.getBoundingClientRect();
+        return [b.getAttribute('aria-pressed'), b.getAttribute('aria-label'), !!m && !!(b.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING), Math.round(r.width) >= 44 && Math.round(r.height) >= 44]; });
+      await page.click('#cm-bell');
+      await page.waitForTimeout(200);
+      const on = await page.evaluate((u) => [document.getElementById('cm-bell').getAttribute('aria-pressed'), localStorage.getItem('cm-follow:' + u), sc.seen && sc.seen.fl ? sc.seen.fl[11] : null, getComputedStyle(document.getElementById('cm-bell')).color], UID);
+      st.cmCount = { 11: 5 };
+      const f0 = received.length;
+      await page.evaluate(() => scNewsCheck({}));
+      await page.waitForTimeout(400);
+      const fq = received.slice(f0).filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)select=id,comment_count(?:&|$)/.test(r.query) && /(?:^|&)id=in\.\(11\)(?:&|$)/.test(r.query)).length;
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(600);
+      const dot = await page.evaluate(() => [document.querySelector('.sc-tab[data-v="board"]').classList.contains('has-new'), !!document.querySelector('.nav-item[data-nav="community"] .nav-dot')]);
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      const sheetDot = await page.evaluate(() => [!!document.querySelector('#detail-sheet [data-cm="board-pick"][data-v="follow"] .sc-dot[aria-label="새 댓글"]'), !document.querySelector('#detail-sheet [data-cm="board-pick"][data-v="mine"] .sc-dot')]);
+      await page.click('#detail-sheet [data-cm="board-pick"][data-v="follow"]');
+      await page.waitForTimeout(900);
+      const view = await page.evaluate(() => [((document.querySelector('#cm-boards .chip.active') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
+        [...document.querySelectorAll('#cm-list .sc-post')].map((b) => [b.dataset.id, (b.querySelector('.sc-tag.best') || {}).textContent || '']), document.querySelector('.sc-tab[data-v="board"]').classList.contains('has-new')]);
+      eq([bell, on.slice(0, 3), on[3] === accentColor, fq, dot, sheetDot, view],
+        [['false', '새 댓글 알림', true, true], ['true', '[11]', 1], true, 1, [true, true], [true, true], ['따라가는 글 ✕', [['11', '새 댓글 4']], false]],
+        '🔴 (BD-17) 글 머리 ⋮ 왼쪽 종(「새 댓글 알림」 · 44px) — 누르면 켜짐(강조색 · 이 기기 cm-follow · 그때 댓글 수를 본 것으로) · 새 소식이 id=in.(11) 로 묻고 새 댓글이면 게시판 탭 점·아래 탭 점 · 「게시판 ›」 「따라가는 글」 줄 점(내 글 줄은 점 없음) → 「따라가는 글 ✕」 보기 「새 댓글 4」 · 열면 탭 점이 꺼진다', [bell, on, fq, dot, sheetDot, view]);
+      /* 끄면 묻지 않고(id=in 0) 점 0 · 내 글은 처음부터 켜져 있다(끄면 cm-unfollow · 그 글의 새 댓글은 소식이 아니다 · 다시 켜면 그 사이 댓글은 본 것으로) */
+      await page.click('#cm-list .sc-post[data-id="11"]');
+      await page.waitForTimeout(900);
+      await page.click('#cm-bell');
+      await page.waitForTimeout(200);
+      st.cmCount = { 11: 8 };
+      const g0 = received.length;
+      await page.evaluate(() => scNewsCheck({}));
+      await page.waitForTimeout(400);
+      const offd = [await page.evaluate((u) => [document.getElementById('cm-bell').getAttribute('aria-pressed'), localStorage.getItem('cm-follow:' + u), document.querySelector('.sc-tab[data-v="board"]').classList.contains('has-new')], UID),
+        received.slice(g0).filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)id=in\.\(/.test(r.query)).length];
+      await page.evaluate(() => cmOpenPost(12));
+      await page.waitForTimeout(900);
+      const mine0 = await page.evaluate(() => (document.getElementById('cm-bell') || {}).getAttribute && document.getElementById('cm-bell').getAttribute('aria-pressed'));
+      await page.click('#cm-bell');
+      await page.waitForTimeout(200);
+      st.cmMine = [{ id: 12, comment_count: 3 }];
+      await page.evaluate(() => scNewsCheck({}));
+      await page.waitForTimeout(400);
+      const mineOff = await page.evaluate((u) => [document.getElementById('cm-bell').getAttribute('aria-pressed'), localStorage.getItem('cm-unfollow:' + u), document.querySelector('.sc-tab[data-v="board"]').classList.contains('has-new')], UID);
+      await page.click('#cm-bell');
+      await page.waitForTimeout(300);
+      const mineOn = await page.evaluate((u) => [document.getElementById('cm-bell').getAttribute('aria-pressed'), localStorage.getItem('cm-unfollow:' + u), document.querySelector('.sc-tab[data-v="board"]').classList.contains('has-new')], UID);
+      st.cmMine = null; st.cmCount = {};
+      eq([offd, mine0, mineOff, mineOn], [[['false', '[]', false], 0], 'true', ['false', '[12]', false], ['true', '[]', false]],
+        '🔴 (BD-17) 종을 끄면 묻지 않고(id=in 0) 점 0 · 내 글은 처음부터 켜짐 → 끄면 cm-unfollow 에 적고 그 글의 새 댓글은 소식이 아니다 · 다시 켜면 꺼 둔 사이의 댓글은 본 것으로(점 0)');
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(500);
+      await page.click('#screen-cpost:not([hidden]) .sub-back').catch(() => {});
+      await page.waitForTimeout(500);
+    }
+    {
+      /* (BD-09) 쓰기 화면 — 머리 「글쓰기」 · 첫 줄 「자유게시판 ⌄」(누르면 고르기 시트) · 둘째 줄 신원 「익명」(끄면 **나갈 이름** — 학교별 게시판은 닉네임만 · 모든 학교 게시판은 「· 학교」) ·
+         본문 자리표시는 게시판 맞춤 · 아래 고정 도구 줄 「공고」 · 괄호 설명 「(끄면 닉네임이 보여요)」 없음 */
+      await page.click('#cm-boards .chip:has-text("자유게시판")');
+      await page.waitForTimeout(2900);   // 앞 알림이 내려가야 쓰기 알약이 보인다
+      await page.click('#sc-fab');
+      await page.waitForTimeout(700);
+      const w = await page.evaluate(() => { const b = document.getElementById('cm-wboard'), anon = document.getElementById('cm-anon'), who = document.getElementById('cm-wwho'), body = document.getElementById('cm-body'), tool = document.querySelector('#cwrite-foot [data-cm="wref-pick"]');
+        return [document.getElementById('cwrite-h').textContent, b && b.tagName, b && b.textContent.replace(/\s+/g, ' ').trim(), b && b.getAttribute('aria-haspopup'), !!anon && anon.checked, anon && anon.getAttribute('aria-label'), who && who.textContent,
+          body && body.placeholder, !!tool && !document.getElementById('cwrite-foot').hidden, tool && tool.textContent.trim(), /끄면 닉네임이 보여요/.test(document.getElementById('cwrite-body').innerText)]; });
+      await page.click('#cm-anon');
+      const whoOff = await page.textContent('#cm-wwho');
+      await page.click('#cm-wboard');
+      await page.waitForTimeout(400);
+      const pick = await page.evaluate(() => { const sh = document.getElementById('detail-sheet');
+        return [sh.querySelector('.sheet-title').textContent, [...sh.querySelectorAll('h4.sc-h')].map((h) => [h.textContent, [...h.nextElementSibling.querySelectorAll('[data-cm="wboard-set"] b')].map((x) => x.textContent)]), ((sh.querySelector('[aria-current="true"] b') || {}).textContent || '')]; });
+      await page.click('#detail-sheet [data-cm="wboard-set"][data-v="4"]');
+      await page.waitForTimeout(400);
+      const switched = await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), document.getElementById('cm-wboard').textContent.replace(/\s+/g, ' ').trim(), document.activeElement && document.activeElement.id,
+        document.getElementById('cm-anon').checked, document.getElementById('cm-wwho').textContent, document.getElementById('cwrite-h').textContent]);
+      await page.click('#cm-wboard');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet [data-cm="wboard-set"][data-v="2"]');
+      await page.waitForTimeout(400);
+      const qna = await page.evaluate(() => [document.getElementById('cm-body').placeholder, ((document.querySelector('#cm-bounty') || {}).closest ? document.querySelector('#cm-bounty').closest('.field').querySelector('.field-label').textContent : ''),
+        ((document.querySelector('#cm-bounty') || {}).closest ? (document.querySelector('#cm-bounty').closest('.field').querySelector('.field-hint') || {}).textContent : '')]);
+      eq([w, whoOff, pick, switched, qna],
+        [['글쓰기', 'BUTTON', '게시판 자유게시판⌄', 'dialog', true, '익명으로 쓰기', '익명', '내용', true, '공고', false], '가람',
+          ['어느 게시판에', [['최근 쓴 곳', ['자유게시판']], ['고정한 게시판', ['질문게시판']], ['다른 게시판', ['새내기게시판', '전체 대학']]], '자유게시판'],
+          [false, '게시판 전체 대학⌄', 'cm-wboard', false, '가람 · 한국외국어대학교', '글쓰기'], ['무엇이 궁금한가요', '현상금', '채택한 답에 가요']],
+        '🔴 (BD-09) 쓰기 화면 — 머리 「글쓰기」 · 첫 줄 「자유게시판 ⌄」(고르기 시트 — 최근 쓴 곳 · 고정한 게시판 · 다른 게시판 · 지금 것 표시) · 신원 줄 「익명」(이름 「익명으로 쓰기」) → 끄면 나갈 이름(학교별 게시판 「가람」 · 모든 학교 게시판 「가람 · 한국외국어대학교」 · 게시판을 바꿔도 끈 채) · 괄호 설명 없음 · 질문게시판은 자리표시 「무엇이 궁금한가요」 + 현상금(짧은 이름) · 도구 줄 「공고」', [w, whoOff, pick, switched, qna]);
+      /* 공고 붙이기(도구 줄 「공고」) — 시트: 찾기 칸 · 비었으면 저장·신청한 공고(본보기 학생은 없다 → 한 줄) · 이름으로 찾아 고르면 글 위 카드(「장학금」 · 앱 자료 이름 · ✕) · 초점은 ✕ ·
+         X 로 닫았다 열어도 카드 그대로(쓰던 글) · ✕ 로 떼면 초점은 「공고」 · 올리면 공고 칸 셋이 실려 나간다(보내는 칸 여덟 그대로) */
+      const sch = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:') && String(x.name || '').length >= 6); return s ? { id: String(s.id), name: String(s.name) } : null; });
+      await page.click('#cwrite-foot [data-cm="wref-pick"]');
+      await page.waitForTimeout(400);
+      const emptyPick = await page.evaluate(() => [document.querySelector('#detail-sheet .sheet-title').textContent, (document.querySelector('#cm-wref-list .empty') || {}).textContent || '']);
+      const attach = async () => {
+        await page.fill('#cm-wref-q', sch.name.slice(0, 6));
+        await page.waitForTimeout(250);
+        await page.evaluate((id) => { const b = [...document.querySelectorAll('#cm-wref-list [data-cm="wref-set"]')].find((x) => x.dataset.kind === 'scholarship' && x.dataset.id === id); if (b) b.click(); }, sch.id);
+        await page.waitForTimeout(400);
+      };
+      await attach();
+      const card = await page.evaluate(() => { const c = document.getElementById('cm-wref'); return c ? [document.getElementById('detail-sheet').classList.contains('show'), c.querySelector('.sc-tag').textContent, c.querySelector('.sc-wref-name').textContent, !!document.activeElement && document.activeElement.classList.contains('sc-wref-x')] : null; });
+      await page.click('#screen-cwrite .sub-back');
+      await page.waitForTimeout(500);
+      await page.click('#sc-fab');
+      await page.waitForTimeout(700);
+      const kept = await page.evaluate(() => [(document.querySelector('#cm-wref .sc-wref-name') || {}).textContent || null, document.getElementById('cm-anon').checked, document.getElementById('cm-wboard').textContent.replace(/\s+/g, ' ').trim()]);
+      await page.click('#cm-wref .sc-wref-x');
+      await page.waitForTimeout(200);
+      const removed = await page.evaluate(() => [!document.getElementById('cm-wref'), !!document.activeElement && document.activeElement.matches('#cwrite-foot [data-cm="wref-pick"]')]);
+      await page.click('#cwrite-foot [data-cm="wref-pick"]');
+      await page.waitForTimeout(400);
+      await attach();
+      await page.fill('#cm-title', '공고 붙인 글');
+      await page.fill('#cm-body', '이 장학금 받아 본 분 계세요');
+      await page.click('#sc-write-go');
+      await page.waitForTimeout(900);
+      const sent = (lastRpc('post_create') || {}).body || {};
+      st.newPost = false;
+      eq([emptyPick, card, kept, removed, Object.keys(sent).sort(), [sent.p_board, sent.p_anon, sent.p_ref_kind, sent.p_ref_id, sent.p_ref_title, sent.p_bounty]],
+        [['공고 붙이기', '저장하거나 신청한 공고가 없어요'], [false, '장학금', sch && sch.name, true], [sch && sch.name, true, '게시판 자유게시판⌄'], [true, true],
+          ['p_anon', 'p_board', 'p_body', 'p_bounty', 'p_ref_id', 'p_ref_kind', 'p_ref_title', 'p_title'], [1, true, 'scholarship', sch && sch.id, sch && sch.name, 0]],
+        '🔴 (BD-09) 도구 줄 「공고」 → 붙이기 시트(저장·신청한 공고가 없으면 한 줄 · 이름으로 찾기) → 글 위 카드(「장학금」 · 앱 자료 이름 · ✕ 에 초점) · X 로 닫았다 열어도 그대로(익명은 다시 켜진 채 — 익명이 기본) · ✕ 로 떼면 초점은 「공고」 · 올리면 공고 칸이 실려 나간다(보내는 칸 여덟 그대로 · 닉네임·학교 없음)', [card, kept, sent]);
+      await page.waitForTimeout(400);
     }
 
     await ctx.close();

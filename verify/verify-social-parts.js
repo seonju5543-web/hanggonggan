@@ -384,16 +384,19 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         eq([review, hot], ['후기 쓰기', '글쓰기'], '🔴 (S7 · R3 검토) 칩을 바꾸면 쓰기 알약 글자도 — 합격 후기 게시판 「후기 쓰기」 · 인기 「글쓰기」');
       }
       {
-        /* (S7) 고른 게시판도 쓰던 글처럼 — 「어느 게시판에」에서 질문게시판을 고르고 X 로 닫았다 다시 열면 그 게시판(제목 · 칩) 그대로(전에는 첫 게시판으로 돌아가 다른 곳에 올라갔다) */
+        /* (S7) 고른 게시판도 쓰던 글처럼 — 「어느 게시판에」에서 질문게시판을 고르고 X 로 닫았다 다시 열면 그 게시판(첫 줄 · 머리) 그대로(전에는 첫 게시판으로 돌아가 다른 곳에 올라갔다).
+           (재설계 R9a · BD-09) 게시판은 칩 묶음이 아니라 몸 첫 줄 「자유게시판 ⌄」 → 고르기 시트 · 머리는 하는 일(질문게시판도 「글쓰기」) */
         await cp.click('#sc-fab');
         await cp.waitForTimeout(600);
-        await cp.click('#cm-wboard .chip[data-v="2"]');
-        await cp.waitForTimeout(200);
+        await cp.click('#cm-wboard');
+        await cp.waitForTimeout(400);
+        if (await cp.$('#detail-sheet [data-cm="wboard-set"][data-v="2"]')) await cp.click('#detail-sheet [data-cm="wboard-set"][data-v="2"]');
+        await cp.waitForTimeout(300);
         await cp.click('#screen-cwrite .sub-back');
         await cp.waitForTimeout(500);
         await cp.click('#sc-fab');
         await cp.waitForTimeout(600);
-        const kept = await cp.evaluate(() => [(document.querySelector('#cm-wboard .chip.active') || { dataset: {} }).dataset.v || null, document.getElementById('cwrite-h').textContent]);
+        const kept = await cp.evaluate(() => [(document.getElementById('cm-wboard') || { dataset: {} }).dataset.v || null, document.getElementById('cwrite-h').textContent, ((document.getElementById('cm-wboard') || {}).textContent || '').trim()]);
         /* 칸 이름은 이름표 하나 — 연락처 줄이 떠도 「내용」(라벨 안의 글자가 이름에 섞이지 않는다) · 연락처 줄은 보일 때만 설명(aria-describedby) */
         await cp.fill('#cm-body', '010-1234-5678 로 연락 주세요');
         const named = [await cp.getByRole('textbox', { name: '내용', exact: true }).count(), await cp.evaluate(() => document.getElementById('cm-body').getAttribute('aria-describedby'))];
@@ -412,7 +415,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.setViewportSize({ width: 390, height: 900 });
         await cp.click('#screen-cwrite .sub-back');
         await cp.waitForTimeout(500);
-        eq([kept, named, over], [['2', '질문게시판'], [1, 'cm-body-contact', null], [0, 0, true]],
+        eq([kept, named, over], [['2', '글쓰기', '게시판 질문게시판⌄'], [1, 'cm-body-contact', null], [0, 0, true]],
           '🔴 (S7 · R3 검토) 쓰기 화면 — 고른 게시판은 다시 열어도 그대로 · 칸 이름은 「내용」 하나(연락처 줄은 보일 때만 설명) · 320px 긴 게시판 이름도 X·「올리기」와 겹침 0');
       }
       {

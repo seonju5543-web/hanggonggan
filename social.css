@@ -312,9 +312,11 @@
 
 /* 대화방 화면(CH-01) — 머리 아래 원래 글 띠(CH-02)는 머리줄(.sub-header-stick) 안의 둘째 줄이라 말을 넘겨도 늘 붙어 있다 · 끝까지 덮어 글이 옆으로 비치지 않게 */
 #screen-croom .sc-page-head { flex-wrap: wrap; }
-/* min-width: 0 — 줄바꿈 없는 긴 글 제목이 띠를 화면 밖으로 늘리지 않게(머리줄은 flex 라 기본 최소 폭이 글자 길이다 · 그러면 「모집 중 ›」이 오른쪽 밖으로 밀렸다) */
-.sc-room-origin { flex: 0 0 calc(100% + var(--space-40)); min-width: 0; margin: var(--space-4) calc(var(--space-20) * -1) calc(var(--space-12) * -1); background: var(--surface-2); }
-.sc-room-origin[hidden] { display: none; }
+/* 띠 자리(#croom-band) = 원래 글 띠 + 첫 방 막대(CH-15 · 재설계 R9a) — 머리줄 끝까지 덮는다.
+   min-width: 0 — 줄바꿈 없는 긴 글 제목이 띠를 화면 밖으로 늘리지 않게(머리줄은 flex 라 기본 최소 폭이 글자 길이다 · 그러면 「모집 중 ›」이 오른쪽 밖으로 밀렸다) */
+.sc-room-band { flex: 0 0 calc(100% + var(--space-40)); min-width: 0; margin: var(--space-4) calc(var(--space-20) * -1) calc(var(--space-12) * -1); }
+.sc-room-band[hidden], .sc-room-origin[hidden] { display: none; }
+.sc-room-origin { background: var(--surface-2); }
 .sc-origin { display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: calc(var(--space-40) + var(--space-4)); margin: 0; padding: 0 var(--space-20);
   border: 0; background: none; font: inherit; font-size: var(--t-sm); color: var(--text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 p.sc-origin { cursor: default; }
@@ -325,7 +327,7 @@ p.sc-origin { cursor: default; }
 button.sc-origin:active .sc-origin-sum { color: var(--accent); }
 /* 원래 글이 안 보인다(지워짐 · 내려감) — 띠를 흐리게 · 누르는 곳 없음 · 「지워진 글」 글자는 읽는 글자라 --text-sub */
 .sc-origin.off .sc-origin-sum, .sc-origin.off .sc-kind { color: var(--text-weak); }
-/* 만나는 방의 안전 세 줄(접힘 · 말 목록 맨 위) — 방 메뉴에도 늘 펼쳐 둔다(.sc-safety-open) */
+/* 만나는 방의 안전 세 줄 — 첫 방 막대(CH-15 · 「만나기 전에 확인할 것 ⌄」로 펼침) · 방 메뉴에는 늘 펼쳐 둔다(.sc-safety-open) */
 .sc-safety { margin-bottom: var(--sp-1); font-size: var(--t-sm); color: var(--text-sub); }
 .sc-safety summary { cursor: pointer; font-weight: 700; color: var(--text); padding: var(--space-8) 0; }
 .sc-safety ul { padding-left: var(--space-16); line-height: 1.6; }
@@ -362,10 +364,17 @@ button.sc-origin:active .sc-origin-sum { color: var(--accent); }
 .sc-msg-quote p { margin: 0; font-size: var(--t-sm); color: var(--text); line-height: 1.5; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sc-msg-quote small { display: block; margin-top: var(--space-2); font-size: var(--t-xs); color: var(--text-sub); }
-/* 입력 줄(아래 고정 · 높이 48px) — 입력칸 글자는 iOS 확대 바닥값(--t-input) · 「보내기」는 글자만큼 */
+/* 입력 줄(아래 고정 · 높이 48px · CH-16) — 둥근 입력칸(바탕 --surface-2 · 글자는 iOS 확대 바닥값 --t-input · 높이를 못 박지 않는다 — 기기 글자를 키우면 칸이 같이 자란다 CH-17) ·
+   동그란 보내기 40px(빈 칸 = 회색 그림 · 글자가 있으면 --primary 채운 동그라미 + --surface 그림 · 누르면 그림 색만) */
 .sc-room-form { display: flex; align-items: center; gap: var(--space-8); min-height: calc(var(--space-40) + var(--space-8)); }
-.sc-room-form input { flex: 1; min-width: 0; font-size: var(--t-input); }
-.sc-room-form .btn { flex: none; width: auto; white-space: nowrap; padding: var(--space-12) var(--space-16); }
+.sc-room-form input { flex: 1; min-width: 0; min-height: var(--space-40); padding: var(--space-8) var(--space-16); border: 1px solid transparent; border-radius: var(--radius-pill);
+  background: var(--surface-2); font-size: var(--t-input); line-height: 1.4; }
+.sc-room-form input:focus { border-color: var(--primary); background: var(--surface); box-shadow: none; }
+.sc-send { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--space-40); height: var(--space-40); padding: 0; border: 0; border-radius: var(--radius-pill);
+  background: var(--primary); color: var(--surface); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-send svg { width: var(--space-20); height: var(--space-20); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.sc-send[aria-disabled="true"] { background: var(--surface-2); color: var(--text-weak); cursor: default; }
+.sc-send:active { color: var(--text-weak); transition-duration: 0s; }
 .sc-room-closed { justify-content: center; }
 /* 새 말 알약(CH-05) — 위를 읽는 중 새 말이 오면 입력 줄 바로 위 오른쪽(아래 고정 줄에 붙어 다닌다) · 누르면 맨 아래 */
 .sc-new-pill { position: absolute; right: var(--space-20); bottom: calc(100% + var(--space-8)); min-height: var(--space-32); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-pill);
@@ -710,3 +719,144 @@ button.sc-origin:active .sc-origin-sum { color: var(--accent); }
 /* 「내 과팅」의 묶음 줄은 팀 「내 모집」과 한 꼴(.tm-offer · S3 ② 할 일 카드) · 프로필 쓰기 화면은 카드 테두리 없이 */
 #cmine-body .gt-prof-row { margin-bottom: var(--sp-1); }
 .gt-prof-page { padding: 0; border: 0; background: none; }
+
+/* ══ 재설계 R9a — 게시판 P1(BD-08 · 09 · 13 · 16 · 17) ══════════════════════════════════════════════ */
+/* 찾기 아이콘(BD-08 · 칩 줄 오른쪽 칸 · 「게시판 ›」 왼쪽) — 그림만(이름 「찾기」) · 누르는 자리 44px · 누르면 그림색만 · 열려 있으면 강조색 */
+.sc-find-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(var(--space-40) + var(--space-4)); height: calc(var(--space-40) + var(--space-4));
+  padding: 0; border: 0; background: none; color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-find-btn svg { width: var(--space-20); height: var(--space-20); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; display: block; }
+.sc-find-btn[aria-expanded="true"] { color: var(--accent); }
+.sc-find-btn:active { color: var(--accent); transition-duration: 0s; }
+/* 찾기 자리(목록 자리 · 칩 줄 아래) — 둥근 입력칸 + ✕ · 범위 칩 · 결과(목록 줄 그대로) */
+.sc-find[hidden] { display: none; }
+.sc-find-bar { display: flex; align-items: center; gap: var(--space-8); margin-bottom: var(--sp-1); }
+.sc-find-bar input { flex: 1; min-width: 0; min-height: calc(var(--space-40) + var(--space-4)); padding: 0 var(--space-16); border: 0; border-radius: var(--radius-pill); background: var(--surface-2); font-size: var(--t-input); color: var(--text); }
+.sc-find-bar input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.sc-find-x, .sc-recent-x, .sc-wref-x { position: relative; flex: none; padding: 0 var(--space-4); border: 0; background: none; font: inherit; font-size: var(--t-sm); color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-find-x { min-width: calc(var(--space-40) + var(--space-4)); min-height: calc(var(--space-40) + var(--space-4)); }
+.sc-recent-x::after, .sc-wref-x::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1); }
+.sc-find-x:active, .sc-recent-x:active, .sc-wref-x:active { color: var(--accent); transition-duration: 0s; }
+.sc-find-scope { margin-bottom: var(--sp-1); }
+.sc-find-recent { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: var(--space-4) 0 var(--sp-2); }
+.sc-recent { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-8) 0 var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); }
+.sc-recent-go { position: relative; padding: var(--space-6) 0; border: 0; background: none; font: inherit; font-size: var(--t-sm); color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-recent-go::after { content: ''; position: absolute; inset: calc(var(--space-8) * -1) calc(var(--space-4) * -1); }
+.sc-recent-go:active { color: var(--accent); transition-duration: 0s; }
+/* 찾은 말 — 굵게만(색·바탕 없음 — 누르면 글자색이 바뀌는 규칙과 겹치지 않게) */
+.sc-hit { font-weight: 800; color: inherit; }
+/* 「게시판 ›」 시트 — 뺀 게시판의 작은 「인기 제외」 · 메뉴 머리의 게시판 이름 · 줄의 ⋮ */
+.sc-mute-tag { color: var(--accent); font-weight: 600; }
+.sc-brow .sc-more { margin-right: calc(var(--space-8) * -1); }
+.sc-menu-for { margin: var(--space-8) 0 0; font-size: var(--t-sm); font-weight: 700; color: var(--text-sub); }
+/* 종(BD-17 · 글 머리 ⋮ 왼쪽) — 그림만 · 눌림 = 채운 그림 + 강조색 · 누르는 자리 44px */
+.sc-bell { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(var(--space-40) + var(--space-4)); height: calc(var(--space-40) + var(--space-4));
+  padding: 0; border: 0; background: none; color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-bell svg { width: var(--space-20); height: var(--space-20); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; display: block; }
+.sc-bell[aria-pressed="true"] { color: var(--accent); }
+.sc-bell[aria-pressed="true"] svg path:first-child { fill: currentColor; }
+.sc-bell:active { color: var(--text); transition-duration: 0s; }
+/* 글 아래 같은 게시판 인기 글(BD-16) — 작은 줄 셋(제목 한 줄 + 0 아닌 숫자 · 미리보기 없음) · 구분선은 이 목록 안에만 */
+.sc-hotmore { margin-top: var(--sp-3); }
+.sc-hot-row { display: grid; gap: var(--space-2); width: 100%; min-height: calc(var(--space-40) + var(--space-4)); padding: var(--space-8) 0; border: 0; border-bottom: 1px solid var(--line);
+  background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-hot-title { font-size: var(--t-sm); font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-hot-row small { font-size: var(--t-xs); color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.sc-hot-row:active .sc-hot-title { color: var(--accent); }
+/* 쓰기 화면 첫 줄 「자유게시판 ⌄」(BD-09) — 누르면 고르기 시트 · 공고 이야기·합격 후기는 ⌄ 없는 글자 · 둘째 줄 신원(익명 ↔ 나갈 이름) */
+.sc-wline { margin: var(--space-4) 0 0; }
+.sc-wboard { position: relative; display: inline-flex; align-items: center; gap: var(--space-4); max-width: 100%; min-height: calc(var(--space-40) + var(--space-4)); padding: 0; border: 0; background: none;
+  font: inherit; font-size: var(--t-md); font-weight: 800; color: var(--text); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.sc-wboard.off { cursor: default; }
+.sc-caret { flex: none; color: var(--text-sub); font-weight: 700; }
+button.sc-wboard:active { color: var(--accent); transition-duration: 0s; }
+.sc-wwho { margin: 0 0 var(--space-8); }
+.sc-wanon { max-width: 100%; }
+.sc-wwho-name { display: inline-flex; align-items: center; min-height: calc(var(--space-40) + var(--space-4)); font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); }
+/* 붙은 공고 카드(BD-09 — 글 위 · 이름 · ✕ 떼기) */
+.sc-wref { display: flex; align-items: center; gap: var(--space-8); min-height: calc(var(--space-40) + var(--space-4)); margin: 0 0 var(--sp-1); padding: 0 var(--space-8) 0 var(--space-12);
+  border-radius: var(--radius-sm); background: var(--surface-2); }
+.sc-wref .sc-tag { flex: none; margin-right: 0; }
+.sc-wref-name { flex: 1; min-width: 0; font-size: var(--t-sm); font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 아래 고정 도구 줄(키보드 위) — 글자 단추 「공고」 하나 */
+.sc-wtools { display: flex; align-items: center; gap: var(--space-8); min-height: calc(var(--space-40) + var(--space-4)); }
+.sc-wtool { position: relative; display: inline-flex; align-items: center; gap: var(--space-6); min-height: calc(var(--space-40) + var(--space-4)); padding: 0 var(--space-4); border: 0; background: none;
+  font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-wtool svg { width: var(--space-20); height: var(--space-20); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; display: block; }
+.sc-wtool:active { color: var(--accent); transition-duration: 0s; }
+
+/* ══ 재설계 R9a — 대화 P1(CH-11 칩 · 14 · 15 · 16 · 17) ═══════════════════════════════════════════════ */
+/* 대화 목록 걸러 보기 칩(CH-11 · 방 다섯 이상이거나 갈래가 둘일 때만) — 탭의 칩 줄과 한 꼴 */
+.sc-rooms-chips { margin-bottom: var(--space-4); }
+/* 첫 방 막대(CH-15) — 원래 글 띠 아래 얇은 한 줄(설명 문장 없음 · 선 없음) · 왼쪽 「만나기 전에 확인할 것 ⌄」 · 오른쪽 「차단」·「신고」·✕ · 좁으면 줄을 바꾼다(글자 200% · 320px) */
+.sc-room-first { padding: 0 var(--space-20); background: var(--surface); }
+.sc-room-first[hidden] { display: none; }
+.sc-first-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-16); min-height: var(--space-40); }
+.sc-first-row .btn-link { font-size: var(--t-sm); color: var(--text-sub); }
+.sc-first-safe { display: inline-flex; align-items: center; gap: var(--space-4); font-weight: 700; text-decoration: none; }   /* 펼침 단추는 ⌄ 가 말한다(밑줄은 「차단」·「신고」 — 참여자 줄 「차단」과 한 꼴) */
+.sc-first-acts .btn-link { text-underline-offset: var(--space-2); }
+.sc-first-safe .sc-caret { transition: transform 0.15s; }
+.sc-first-safe[aria-expanded="true"] .sc-caret { transform: rotate(180deg); }
+.sc-first-acts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); margin-left: auto; }
+.sc-first-state { font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); }
+.sc-first-state:focus { outline: none; }
+.sc-first-x { position: relative; flex: none; padding: 0 var(--space-4); border: 0; background: none; font: inherit; font-size: var(--t-sm); color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-first-x::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1); }
+.sc-first-x:active { color: var(--accent); transition-duration: 0s; }
+.sc-first-list { margin: 0; padding-bottom: var(--space-8); }
+.sc-first-list ul { margin: 0; }
+.sc-first-list[hidden] { display: none; }
+/* 말 고르기(CH-14) — 머리 ‹ · 원래 글 띠 · 막대는 숨기고 오른쪽 ✕ · 남의 말 왼쪽에 동그라미(고르면 강조색으로 채우고 흰 체크) · 아래 「다음 n」 */
+#screen-croom.sc-picking .sub-back { visibility: hidden; }
+#screen-croom.sc-picking .sc-room-band { display: none; }
+.sc-pick-x { position: relative; display: inline-flex; align-items: center; justify-content: center; width: calc(var(--space-40) + var(--space-4)); height: calc(var(--space-40) + var(--space-4));
+  padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-md); color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-pick-x:active { color: var(--accent); transition-duration: 0s; }
+.sc-msg.pickable { position: relative; margin-left: calc(var(--space-24) + var(--space-8)); cursor: pointer; }
+.sc-msg.pickable::before { content: ''; position: absolute; left: calc((var(--space-24) + var(--space-8)) * -1); top: 50%; width: var(--space-20); height: var(--space-20); margin-top: calc(var(--space-20) / -2);
+  box-sizing: border-box; border: 2px solid var(--text-weak); border-radius: var(--radius-pill); background: var(--surface); }
+.sc-msg.pickable[aria-checked="true"]::before { border-color: var(--accent); background: var(--accent); }
+.sc-msg.pickable[aria-checked="true"]::after { content: ''; position: absolute; left: calc((var(--space-24) + var(--space-8)) * -1 + var(--space-6) + 1px); top: 50%; width: var(--space-6); height: calc(var(--space-8) + var(--space-2));
+  margin-top: calc(var(--space-6) * -1 - 1px); box-sizing: border-box; border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sc-pick-max { margin: var(--space-4) 0; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); text-align: center; }
+.sc-pick-max[hidden] { display: none; }
+.sc-pick-next { margin: var(--space-4) 0; }
+
+/* ══ 재설계 R9a — 팀 모집 P1(RC-11 · RC-15 화면) ═══════════════════════════════════════════════════ */
+/* 「찾기·거르기」 그림(칩 줄 오른쪽 칸 · 게시판 찾기 그림과 한 꼴) — 켜진 수는 그림 위 작은 숫자(낭독기에는 이름 「찾기·거르기, 켜진 것 n」) */
+.tm-find-btn { position: relative; }
+.tm-find-n { position: absolute; top: var(--space-6); right: var(--space-4); min-width: var(--space-16); height: var(--space-16); padding: 0 var(--space-4); border-radius: var(--radius-pill);
+  background: var(--accent); color: var(--surface); font-size: var(--t-2xs); font-weight: 800; line-height: var(--space-16); text-align: center; font-variant-numeric: tabular-nums; }
+/* 칩 줄 밑 — 켜진 거르기 「디자인 ×」(누르면 그것만 풀기 · 누르면 글자색만) */
+.tm-factive { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: calc(var(--sp-2) * -1 + var(--space-4)) 0 var(--sp-2); }
+.tm-foff { position: relative; display: inline-flex; align-items: center; min-height: var(--space-32); padding: 0 var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: var(--surface); font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tm-foff::after { content: ''; position: absolute; inset: calc(var(--space-6) * -1) calc(var(--space-2) * -1); }
+.tm-foff span { color: var(--text-sub); }
+.tm-foff:active { color: var(--accent); transition-duration: 0s; }
+/* 거르기 시트 맨 아래 — 왼쪽 글자 「초기화」 · 오른쪽 넓은 「적용」 */
+.tm-f-acts { display: flex; align-items: center; gap: var(--space-16); margin-top: var(--sp-2); }
+.tm-f-acts .btn-primary { flex: 1; margin: 0; }
+.tm-f-acts .btn-link { flex: none; font-size: var(--t-sm); }
+/* 「팀 구해요」 — 머리 「내 카드 · 제안 받는 중 ›」 · 역할 칩 · 카드 줄(단추 하나 · 소개 한 줄) */
+.tm-mycard { margin-bottom: var(--sp-1); }
+.tm-crole { margin-bottom: var(--sp-1); }
+.tm-card-name .sc-tag { margin-left: var(--space-6); margin-right: 0; }
+.tm-card-intro { display: block; font-size: var(--t-sm); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-post.tm-card-row:active .tm-card-name { color: var(--accent); }
+/* 카드 상세 시트 — 소개 전문 · 아래 고정 「영입 제안」(시트 안에서 늘 보인다) */
+.tm-card-full { margin: var(--space-8) 0; }
+.tm-card-foot { position: sticky; bottom: 0; margin-top: var(--sp-2); padding: var(--space-8) 0 env(safe-area-inset-bottom); background: var(--surface); }
+.tm-card-foot .btn { margin: 0; }
+/* 영입 제안 시트 — 「제안할 팀」 줄(하나 고르기 · 오른쪽 동그라미 — 고르면 강조색 채움) · 받는 사람 한 줄 */
+.tm-spost-field { margin-top: var(--sp-2); }
+.tm-spost { margin-bottom: 0; }
+.tm-spost-row { width: 100%; min-height: calc(var(--space-40) + var(--space-4)); text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+.tm-spost-row .sc-row-main b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-spost-row:active .sc-row-main b { color: var(--accent); }
+.tm-radio { flex: none; width: var(--space-20); height: var(--space-20); box-sizing: border-box; border: 2px solid var(--text-weak); border-radius: var(--radius-pill); }
+.tm-spost-row[aria-pressed="true"] .tm-radio { border: 6px solid var(--accent); }
+.tm-sto { display: flex; align-items: baseline; gap: var(--space-8); margin: var(--sp-2) 0 var(--sp-2); font-size: var(--t-md); }
+.tm-sto .field-label { margin: 0; }
+.tm-sto b { font-weight: 700; color: var(--text); }
+.tm-sto small { font-size: var(--t-xs); color: var(--text-sub); }

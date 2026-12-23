@@ -73,6 +73,17 @@ st.gt61 = null; st.gtMany = 0; st.gtInvited = []; st.gtClosed = []; st.gtNone = 
 /* (재설계 R8 · 지갑) wallet: wallet_me 를 덮는 칸({ held · held_tokens · claims_pending · paid · packs · earn(규칙 더하기) · used/done(규칙 → 값) }) ·
    holds: 맡긴 값 표(ticket_holds — 진짜 표처럼 status · free_week · id=in 을 따른다 · 없으면 빈 표) · claims: 올린 인증·제보(earn_claims) */
 st.wallet = {}; st.holds = []; st.claims = [];
+/* (재설계 R9a · 게시판 P1) findSet: 찾기 글 18~20 을 목록 사본에 더한다(or=(title.ilike…,body.ilike…) 를 진짜 PostgREST 처럼 풀어 거른다 — 문법이 깨지면 400) ·
+   hot: 글 화면 아래 같은 게시판 인기 글 후보(id=neq · board_id=eq · limit 를 따른다 — 없으면 빈 목록) · cmCount: 글 번호 → 댓글 수(따라가는 글의 새 댓글) ·
+   hotMix: 인기 목록에 질문게시판·전체 대학 글을 섞는다(board_id=not.in.(…) 을 따른다 — 「인기에서 빼기」) */
+st.findSet = false; st.hot = null; st.cmCount = {}; st.hotMix = false;
+/* (재설계 R9a · 팀 모집 P1) tmFilterSet: 모집 글 37·38 을 더하고 roles=ov · school=eq · status=eq · order=expires_at.asc · or=(…ilike…) 를 진짜 PostgREST 처럼 따른다(RC-11 — 문법이 깨지면 400) ·
+   cards: 「팀 구해요」 카드 목록(RC-15 — 없으면 빈 목록) · myOpen: 내 열린 모집 글(영입 제안 시트의 「제안할 팀」 — 없으면 0) ·
+   scoutCompose: team_post_create 가 내 열린 글 40 을 myOpen 에 더한다(제안 시트 → 모집 글 쓰기 → 돌아오면 새 글) */
+st.tmFilterSet = false; st.cards = null; st.myOpen = null; st.scoutCompose = false;
+/* (재설계 R9a · 대화 P1) alone: 방 45(상대가 나가 나만 남은 방 — 「대화 상대 없음」) · roomFirst: 방 46(내 말이 하나도 없는 첫 매칭 방 — 「차단 · 신고」 막대 · 2인 · 남의 말 셋) ·
+   manyRooms: 목록에 방을 이만큼 더(번호 500 부터 · 모두 팀 방 — 「방 다섯 이상이면 칩」) · fail 은 delay 를 따른다(늦게 실패하는 보내기 — 덮인 사이 실패) */
+st.alone = false; st.roomFirst = false; st.manyRooms = 0;
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const inH = (h) => new Date(Date.now() + h * 3600000).toISOString();   // 앞으로 h 시간 — 답 기한 · 모집 마감(재설계 R5)
 /* 앞으로 n 날의 낮 12시(이 기기 시각) — D-day 가 자정 언저리에 돌려도 「D-n」 그대로다 */
@@ -81,6 +92,15 @@ const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); d.setH
 const TEAM31 = () => ({ id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: st.teamBody || '기획 둘이 있어요',
   roles: ['디자인'], need: 2, joined: 0, same_school: false, price: 3, status: 'open', created_at: now, expires_at: inDays(5), mine: false,
   my_offer: st.applied ? (st.applied.status || 'waiting') : (st.my31 || null), room_id: null, waiting: 0 });
+/* (재설계 R9a · RC-11) 찾기·거르기 글 — 37 같은 학교(한국외국어대학교) · 디자인·개발 · 이틀 뒤 마감 · 공고 「창업 공모전」 / 38 다른 학교 · 영상 · 아흐레 뒤 */
+const TM_FIND_POSTS = () => [
+  { id: 37, nickname: '다온', school: '한국외국어대학교', activity_id: 'act-2', activity_title: '창업 공모전', title: '디자인 개발 함께해요', body: '파이썬 쓰는 분', roles: ['디자인', '개발'], need: 2, joined: 0, same_school: false,
+    price: 2, status: 'open', created_at: ago(30), expires_at: inDays(2), mine: false, my_offer: null, room_id: null, waiting: 0 },
+  { id: 38, nickname: '소이', school: '서울대학교', activity_id: null, activity_title: null, title: '영상 편집자 구해요', body: '프리미어 다뤄요', roles: ['영상'], need: 1, joined: 0, same_school: false,
+    price: 0, status: 'open', created_at: ago(20), expires_at: inDays(9), mine: false, my_offer: null, room_id: null, waiting: 0 }];
+/* (재설계 R9a · RC-15) 내 열린 모집 글(영입 제안 시트의 「제안할 팀」) */
+const MY_OPEN = (id, title, roles) => ({ id, nickname: '가람', school: '한국외국어대학교', activity_id: null, activity_title: null, title, body: '함께해요', roles: roles || ['개발'], need: 2, joined: 0, same_school: false,
+  price: 0, status: 'open', created_at: now, expires_at: inDays(7), mine: true, my_offer: null, room_id: null, waiting: 0 });
 /* (재설계 R7 · 과팅) 글 61 — 남의 3:3 학팅(주선 2/3 · 상대 0/3 · 값 4 · 이틀 뒤 닫힘) · 나와의 사이는 st.gt61 이 바꾼다(서버 함수가 적는다) */
 const GPOST61 = () => Object.assign({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'open',
   created_at: now, expires_at: inDays(2), mine: false, host_joined: 2, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0, my_invited: false }, st.gt61 || {});
@@ -139,6 +159,8 @@ const ROOM_MEMBERS = {
     memberRow(4, '가람', '한국외국어대학교', 'guest', true), memberRow(5, '나무', '한국외국어대학교', 'guest'), memberRow(6, '바다', '한국외국어대학교', 'guest')],
   43: [memberRow(1, '하늘', '고려대학교'), memberRow(2, '가람', '한국외국어대학교', null, true)],
   44: [memberRow(1, '보람', '경희대학교'), memberRow(2, '가람', '한국외국어대학교', null, true), Object.assign(memberRow(3, '서진', '경희대학교'), { gone: true, left_at: ago(60 * 24 * 12) })],
+  45: [Object.assign(memberRow(1, '나래', '한국대학교'), { gone: true, left_at: ago(60) }), memberRow(2, '가람', '한국외국어대학교', null, true)],
+  46: [memberRow(1, '이든', '연세대학교'), memberRow(2, '가람', '한국외국어대학교', null, true)],
 };
 const msgRow = (id, sender_no, body, created_at, mine) => ({ id, sender_no, body, created_at, mine: !!mine });
 /* 방마다 말 — 41 팀 방 · 42 학팅 방(연락처 말이 셋: 다온이 이어서 둘 · 유나 하나 · 내 말 하나 — 받는 쪽 경고 CH-06) · 43 말 120개(어제 60 · 오늘 60 — 안 읽은 말 30 · st.more43 만큼 새 말) · 44 닫힌 방 */
@@ -159,12 +181,51 @@ const ROOM_MSGS = (room) => {
     for (let j = 0; j < (st.more43 || 0); j++) all.push(msgRow(1121 + j, 1, `새로 온 말 ${j + 1}`, dayAt(0, 13, j), false));
   } else if (room === 44) {
     all = [msgRow(70, 1, '수고하셨어요', ago(60 * 24 * 40)), msgRow(71, 2, '다음에 또 봬요', ago(60 * 24 * 40), true)];
+  } else if (room === 45) {
+    all = [msgRow(80, 2, '오늘 회의 몇 시예요?', ago(90), true), msgRow(81, 1, '저는 빠질게요', ago(61))];
+  } else if (room === 46) {
+    all = [msgRow(90, 1, '안녕하세요 반가워요', ago(6)), msgRow(91, 1, '언제 시간 되세요?', ago(5)), msgRow(92, 1, '주말도 괜찮아요', ago(4)), msgRow(93, 1, '답 기다릴게요', ago(3))];
   }
   (st.sentIn[room] || []).forEach((body, i) => all.push(msgRow(3000 + i, room === 42 ? 4 : 2, body, now, true)));
   return all;
 };
 /* 추천은 진짜 서버처럼 남는다 — 글을 다시 받아도 누른 추천이 그대로(목록의 그 줄을 고치는지 재는 데) */
 const voted = (p) => (p && st.votes[p.id] ? Object.assign({}, p, { like_count: p.like_count + 1, liked: true }) : p);
+/* (재설계 R9a · BD-08) 찾기 글 — 18 자유게시판 · 19 전체 대학(본문에만 「국가장학금」) · 20 질문게시판(「AMP」 · 본문 「amp &amp;」 — 굵게 감쌀 때 &amp; 안을 감싸면 태그가 깨진다) */
+const FIND_POSTS = [
+  Object.assign(fillerPost(18), { title: '국가장학금 2차 언제 나오나요', body: '작년엔 3월이었어요', preview: '작년엔 3월이었어요', created_at: ago(30) }),
+  Object.assign(fillerPost(19), { board_id: 4, board_slug: 'all', board_name: '전체 대학', title: '장학금 면접 후기', body: '국가장학금 말고 교외 장학금 이야기', preview: '국가장학금 말고 교외 장학금 이야기', created_at: ago(20) }),
+  Object.assign(fillerPost(20), { board_id: 2, board_slug: 'qna', board_name: '질문게시판', title: 'AMP 신청 방법', body: 'amp &amp; 기호가 들어간 글', preview: 'amp &amp; 기호가 들어간 글', created_at: ago(10) }),
+];
+/* (재설계 R9a · BD-13) 인기에 섞이는 다른 게시판 글 — 21 질문게시판 · 22 전체 대학 */
+const HOT_MIX = [
+  Object.assign(fillerPost(21), { board_id: 2, board_slug: 'qna', board_name: '질문게시판', title: '질문게시판 인기 글', like_count: 9 }),
+  Object.assign(fillerPost(22), { board_id: 4, board_slug: 'all', board_name: '전체 대학', title: '전체 대학 인기 글', like_count: 7 }),
+];
+/* PostgREST 의 or=(…) 를 진짜처럼 푼다(R9a · BD-08 · RC-11) — 따옴표 안의 \" \\ 는 이스케이프 · 따옴표 밖의 쉼표는 조건을 가르고 괄호는 문법 오류(→ 400).
+   🔴 앱이 보낸 날 글자(raw query)를 & 로 먼저 자른 뒤 값만 푼다 — 진짜 서버처럼(찾는 말에 & 가 있어도 다른 칸으로 새지 않는다) */
+function pgOr(raw) {
+  const part = String(raw || '').split('&').find((x) => x.startsWith('or='));
+  if (!part) return null;
+  let v;
+  try { v = decodeURIComponent(part.slice(3)); } catch (e) { return { bad: true }; }
+  if (!v.startsWith('(') || !v.endsWith(')')) return { bad: true };
+  const inner = v.slice(1, -1), parts = [];
+  let cur = '', quoted = false;
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (quoted && c === '\\') { cur += c + (inner[i + 1] || ''); i++; continue; }
+    if (c === '"') { quoted = !quoted; cur += c; continue; }
+    if (!quoted && c === ',') { parts.push(cur); cur = ''; continue; }
+    if (!quoted && (c === '(' || c === ')')) return { bad: true };
+    cur += c;
+  }
+  if (quoted) return { bad: true };
+  parts.push(cur);
+  const conds = parts.map((x) => x.match(/^(title|body|activity_title)\.ilike\.(?:"((?:[^"\\]|\\.)*)"|([^",()]*))$/));
+  if (conds.some((m) => !m)) return { bad: true };
+  return { conds: conds.map((m) => ({ col: m[1], pat: m[2] != null ? m[2].replace(/\\(.)/g, '$1') : m[3] })) };
+}
 const VIEWS = {
   /* (재설계 R4) 공용 여섯 중 다섯(자유 · 질문 · 새내기 · 전체 대학 · 공고 이야기 · 합격 후기 — 0011 과 같은 성질) + 내 신청 둘(기다림 · 거절) ·
      last_post_at = 그 게시판의 마지막 새 글 시각(0014 · st.boardLast) */
@@ -179,10 +240,29 @@ const VIEWS = {
     { id: 10, slug: null, name: '스터디 모집', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'rejected', reject_reason: '이미 비슷한 게시판이 있어요', school_only: true, mine: true },
   ].map((b) => Object.assign(b, { last_post_at: st.boardLast[b.id] || null })),
   /* 글 한 편(11)이 기본 — 「글 한 편 받기」(id=eq.)는 그 글만, 없는 번호는 빈 목록(볼 수 없는 글) · st.manyPosts 면 목록이 길어진다(새 화면에서 돌아와 보던 자리를 재는 데) */
-  cm_posts_v: (q) => {
-    const one = (id) => voted(id === 11 ? (st.blockedPost ? null : POST11) : id === 12 ? MY_POST : id === 13 ? LOCKED_POST : id === 77 ? NEW_POST
+  cm_posts_v: (q, raw) => {
+    const cnt = (p) => (p && st.cmCount && st.cmCount[p.id] != null ? Object.assign({}, p, { comment_count: st.cmCount[p.id] }) : p);   // (R9a) 따라가는 글의 새 댓글
+    const one = (id) => cnt(voted(id === 11 ? (st.blockedPost ? null : POST11) : id === 12 ? MY_POST : id === 13 ? LOCKED_POST : id === 77 ? NEW_POST
       : id === 14 ? REF_POST() : id === 15 ? CMT_POST : id === 16 ? HIDDEN_POST : id === 17 ? QNA_POST
-      : st.manyPosts && id > 100 && id <= 100 + st.manyPosts ? fillerPost(id) : null);   // 차단한 사람의 글은 창이 안 준다
+      : FIND_POSTS.find((p) => p.id === id) || HOT_MIX.find((p) => p.id === id) || (st.hot || []).find((p) => p.id === id)
+      || (st.manyPosts && id > 100 && id <= 100 + st.manyPosts ? fillerPost(id) : null)));   // 차단한 사람의 글은 창이 안 준다
+    /* (R9a · BD-08) 찾기 — or=(title.ilike."*말*",body.ilike."*말*") 를 진짜 PostgREST 처럼 푼다(따옴표 밖의 쉼표·괄호가 문법을 깨면 400) */
+    const or = pgOr(raw);
+    if (or && or.bad) return { __status: 400, body: { code: 'PGRST100', message: '"failed to parse logic tree"' } };
+    if (or) {
+      const board = Number((q.match(/(?:^|&)board_id=eq\.(\d+)/) || [])[1] || 0), lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
+      const low = (s) => String(s || '').replace(/[A-Z]/g, (c) => c.toLowerCase());
+      const hit = (p) => or.conds.some((c) => low(p[c.col]).includes(low(c.pat.replace(/^\*|\*$/g, ''))));
+      const rows = [POST11, ...(st.findSet ? FIND_POSTS : [])].map(voted).map(cnt).filter((p) => p && (!board || p.board_id === board) && hit(p)).sort((a, b) => b.id - a.id);
+      return lim ? rows.slice(0, lim) : rows;
+    }
+    /* (R9a · BD-16) 글 아래 같은 게시판 인기 글 — id=neq · board_id=eq · limit 를 따른다(st.hot 이 없으면 빈 목록 — 묶음이 안 선다) */
+    const neq = Number((q.match(/(?:^|&)id=neq\.(\d+)/) || [])[1] || 0);
+    if (neq) {
+      const board = Number((q.match(/(?:^|&)board_id=eq\.(\d+)/) || [])[1] || 0), lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
+      const rows = (st.hot || []).filter((p) => p.id !== neq && (!board || p.board_id === board)).sort((a, b) => b.like_count - a.like_count || b.id - a.id);
+      return lim ? rows.slice(0, lim) : rows;
+    }
     const want = Number((q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1] || 0);
     if (want) return one(want) ? [one(want)] : [];
     /* 댓글 단 글(BD-02) — 번호 여럿(id=in.(…))으로 묻는다 */
@@ -195,7 +275,13 @@ const VIEWS = {
     /* 그 공고에 붙은 글(공고 시트 「이야기」 · 공고 모아 보기) — 진짜 창처럼 묻는 공고가 붙어 있다(재설계 R4 · 공고 모아 보기 줄은 같은 공고 이름을 되풀이하지 않는다) */
     const refQ = [(q.match(/(?:^|&)ref_kind=eq\.([^&]+)/) || [])[1], (q.match(/(?:^|&)ref_id=eq\.([^&]+)/) || [])[1]];
     if (refQ[0] && refQ[1]) return [Object.assign({}, voted(POST11), { ref_kind: decodeURIComponent(refQ[0]), ref_id: decodeURIComponent(refQ[1]), ref_title: '글쓴이가 적은 공고 이름' })];
-    const list = (st.manyPosts ? [POST11, ...Array.from({ length: st.manyPosts }, (_, i) => fillerPost(101 + i))] : [POST11]).map(voted);
+    /* (R9a · BD-13) 인기에 여러 게시판 글이 섞인 판 — 게시판 칩(board_id=eq)은 그 게시판 글만 · 인기는 「인기에서 빼기」 한 게시판(board_id=not.in.(…))을 뺀다 */
+    if (st.hotMix) {
+      const eqB = Number((q.match(/(?:^|&)board_id=eq\.(\d+)/) || [])[1] || 0);
+      const notIn = ((q.match(/(?:^|&)board_id=not\.in\.\(([\d,]+)\)/) || [])[1] || '').split(',').filter(Boolean).map(Number);
+      return [POST11, ...HOT_MIX].map(voted).map(cnt).filter((p) => (!eqB || p.board_id === eqB) && !notIn.includes(p.board_id));
+    }
+    const list = (st.manyPosts ? [POST11, ...Array.from({ length: st.manyPosts }, (_, i) => fillerPost(101 + i))] : [POST11]).map(voted).map(cnt);
     return st.newPost && /(?:^|&)board_id=eq\.1(?:&|$)/.test(q) ? [NEW_POST, ...list] : list;   // 방금 올린 글은 그 게시판 맨 위(끌어올린 순)
   },
   cm_comments_v: (q) => {
@@ -208,10 +294,24 @@ const VIEWS = {
   /* (재설계 R5) 진짜 창처럼 묻는 꼴을 따른다 — 번호 하나(id=eq. · 모집 글 화면) · 내 글(mine=is.true · 「내 모집」) · 그 밖은 목록(공고로 묻는 것도 31 을 준다).
      st.teamExtra — 더할 글(내 글 · 닫힌 글 …) · 내 글의 waiting 은 지금 신청 목록에서 센다(받기·거절 뒤 그 줄이 고쳐지는지 재는 데) · st.teamBody — 31 의 본문(긴 본문) ·
      st.applied — 31 에 지원했다(team_apply · 내 상태 waiting · 신청 목록에 보낸 지원 82) */
-  team_posts_v: (q) => {
+  team_posts_v: (q, raw) => {
     if (st.noTeams) return [];
     const offers = VIEWS.team_offers_v();
-    const all = [TEAM31(), ...(st.teamExtra || [])].map((p) => (p.mine ? Object.assign({}, p, { waiting: offers.filter((o) => o.post_id === p.id && o.incoming && o.kind === 'apply' && o.status === 'waiting').length }) : p));
+    const all = [TEAM31(), ...(st.teamExtra || []), ...(st.tmFilterSet ? TM_FIND_POSTS() : []), ...(st.myOpen || [])]
+      .map((p) => (p.mine ? Object.assign({}, p, { waiting: offers.filter((o) => o.post_id === p.id && o.incoming && o.kind === 'apply' && o.status === 'waiting').length }) : p));
+    /* (R9a · RC-11) 찾기·거르기 — 하나라도 있으면 진짜 서버처럼 거르고 차례를 맞춘다(없으면 옛 꼴 그대로) */
+    const or = pgOr(raw);
+    if (or && or.bad) return { __status: 400, body: { code: 'PGRST100', message: '"failed to parse logic tree"' } };
+    const ov = (q.match(/(?:^|&)roles=ov\.\{([^}]*)\}/) || [])[1], school = (q.match(/(?:^|&)school=eq\.([^&]*)/) || [])[1];
+    const due = /(?:^|&)order=expires_at\.asc/.test(q), open = /(?:^|&)status=eq\.open(?:&|$)/.test(q);
+    if (or || ov != null || school != null || due) {   // status=eq.open 만 있는 물음(공고 시트 줄)은 옛 꼴 그대로
+      const want = ov != null ? ov.split(',').filter(Boolean) : null;
+      const low = (x) => String(x || '').replace(/[A-Z]/g, (c) => c.toLowerCase());
+      const hit = (p) => !or || or.conds.some((c) => low(p[c.col]).includes(low(c.pat.replace(/^\*|\*$/g, ''))));
+      let rows = all.filter((p) => (!want || (p.roles || []).some((r) => want.includes(r))) && (school == null || p.school === school) && (!open || p.status === 'open') && hit(p));
+      rows = due ? rows.sort((a, b) => Date.parse(a.expires_at) - Date.parse(b.expires_at) || b.id - a.id) : rows.sort((a, b) => b.id - a.id);
+      return rows;
+    }
     const id = Number((q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1] || 0);
     if (id) return all.filter((p) => p.id === id);
     const ins = (q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1];   // (R8) 지갑 내역이 보이는 줄의 글을 모아 한 번에 묻는다
@@ -220,7 +320,7 @@ const VIEWS = {
     return all;
   },
   team_post_counts_v: () => [{ activity_id: 'act-1', posts: 2 }],
-  team_cards_v: () => [],
+  team_cards_v: () => st.cards || [],
   /* 받은 지원 하나(답할 것 — 칩 줄 오른쪽 「내 모집 1」 · 재설계 R2) · (R5) 답 기한은 앞으로(지난 기한이면 답할 것이 아니다 — 서버가 곧 만료로 적는다) · 31 에 지원했으면 보낸 지원 82 */
   team_offers_v: () => [...(st.offers || [{ id: 81, kind: 'apply', post_id: 32, post_title: '기획자 구해요', activity_title: null, message: '디자인 가능해요', status: 'waiting', created_at: now, expires_at: inH(48),
     incoming: true, held_tokens: 0, held_free: false, other_nickname: '하람', other_school: '한국대학교', other_dept: null, other_roles: ['디자인'], other_skills: null, other_intro: null, other_wins: 0, role: '디자인', ended_by: null, reason: null, answered_at: null }]),
@@ -232,6 +332,9 @@ const VIEWS = {
     { id: 42, kind: 'gating', ref_id: 66, title: '3:3 학팅', people: 6, last_body: '카톡은 나중에요', last_at: ago(25), last_mine: true, unread: 0, closed_at: null },   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다 · 원래 글 66(성사)
     ...(st.moreRooms ? [{ id: 43, kind: 'gating_match', ref_id: null, title: '3:3 매칭', people: 2, last_body: '오늘 말 60', last_at: dayAt(0, 12, 59), last_mine: false, unread: st.read43 ? 0 : 30, closed_at: null },
       { id: 44, kind: 'team', ref_id: 34, title: '지난 공모전 팀', people: 3, last_body: '다음에 또 봬요', last_at: ago(60 * 24 * 40), last_mine: true, unread: 0, closed_at: ago(60 * 24 * 10) }] : []),
+    ...(st.alone ? [{ id: 45, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 1, last_body: '저는 빠질게요', last_at: ago(61), last_mine: false, unread: 0, closed_at: null }] : []),
+    ...(st.roomFirst ? [{ id: 46, kind: 'gating_match', ref_id: null, title: '2:2 매칭', people: 2, last_body: '답 기다릴게요', last_at: ago(3), last_mine: false, unread: 4, closed_at: null }] : []),
+    ...Array.from({ length: st.manyRooms || 0 }, (_, i) => ({ id: 500 + i, kind: 'team', ref_id: 31, title: `모인 팀 ${i + 1}`, people: 2, last_body: '좋아요', last_at: ago(200 + i), last_mine: false, unread: 0, closed_at: null })),
   ].filter((r) => !st.left[r.id])),
   /* (R6) 방마다 사람 — 0014 의 칸 넷(last_read_id · joined_at · left_at · blocked_by_me) · 막은 자리(st.roomBlocked)는 blocked_by_me */
   room_members_v: (q) => {
@@ -290,7 +393,8 @@ const VIEWS = {
     { id: 96, side: 'host', status: 'joined', nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: true, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 1 },
     ...st.gtInvited.map((n, i) => ({ id: 97 + i, side: 'host', status: 'invited', nickname: n, school: '한국외국어대학교', dept: '영어통번역학과', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 20 + i })),
   ] : SEATS61()),
-  gating_requests_v: (q) => (/(?:^|&)room_id=eq\.43(?:&|$)/.test(q) ? [{ id: 7, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: now, expires_at: now, room_id: 43 }] : (st.gtReqs || [])),   // (R6) 매칭 방 43 의 내 요청
+  gating_requests_v: (q) => (/(?:^|&)room_id=eq\.43(?:&|$)/.test(q) ? [{ id: 7, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: now, expires_at: now, room_id: 43 }]
+    : /(?:^|&)room_id=eq\.46(?:&|$)/.test(q) ? [{ id: 8, headcount: 2, want_school: 'any', when_pref: 'weekday_eve', status: 'matched', created_at: now, expires_at: now, room_id: 46 }] : (st.gtReqs || [])),   // (R6) 매칭 방 43 · (R9a) 46 의 내 요청
   my_blocks_v: () => [],
   token_ledger: (q) => {
     const all = [{ id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', created_at: now }, ...(st.ledgerMore || [])];
@@ -359,7 +463,8 @@ const RPC = {
   room_read: (b) => { if (Number(b.p_room) === 41) st.read41 = true; if (Number(b.p_room) === 43) st.read43 = true; return null; },
   room_block: (b) => { const r = Number(b.p_room); (st.roomBlocked[r] = st.roomBlocked[r] || []).push(Number(b.p_no)); return null; },
   room_leave: (b) => { st.left[Number(b.p_room)] = true; return null; },
-  gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
+  gating_peek: () => true, gating_post_create: () => 62,
+  team_post_create: (b) => { if (!st.scoutCompose) return 32; st.myOpen = [...(st.myOpen || []), MY_OPEN(40, b.p_title || '새 모집 글')]; return 40; },   // (R9a · RC-15) 제안 시트에서 쓴 글
   /* (재설계 R7 · 과팅) 진짜 서버처럼 글 61 과 나 사이가 남는다 — 신청 79 · 물림 left · 초대 받기/거절 · 부르기(글 62 의 초대받은 자리) · 닫기 */
   gating_apply: (b) => { if (Number(b.p_post) === 61) st.gt61 = Object.assign({}, st.gt61, { my_status: 'applied', my_side: b.p_side, my_seat: 79, my_invited: false }); return 79; },
   gating_seat_leave: (b) => { if (Number(b.p_seat) === 79) { st.gt61 = Object.assign({}, st.gt61, { my_status: 'left' }); holdBack('gating_join', 61); } return null; },
@@ -390,14 +495,18 @@ function startFake() {
         }
         if (p.startsWith('/storage/v1/object/social-private/')) return send(200, { Key: p });
         const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
-        if (m && st.fail === m[1]) { st.fail = null; const msg = st.failMsg || 'claim_exists'; st.failMsg = null; return send(400, { code: 'P0001', message: msg, details: `Failing row contains (${RRN})` }); }
+        if (m && st.fail === m[1]) {   // (R9a) 못 받는 답도 delay 만큼 늦게 — 늦게 실패하는 보내기(덮인 사이 · 다시 받는 사이)
+          st.fail = null; const msg = st.failMsg || 'claim_exists'; st.failMsg = null;
+          const out = () => send(400, { code: 'P0001', message: msg, details: `Failing row contains (${RRN})` }); const d = st.delay[m[1]]; return d ? setTimeout(out, d) : out();
+        }
         if (m) { const out = () => send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null); const d = st.delay[m[1]]; return d ? setTimeout(out, d) : out(); }
         const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
         /* 새 소식 확인(60초마다 · 내 글 댓글 수)은 이 한 번을 가져가지 않는다 — 그 틈에 뒤에서 물으면 화면 검사가 우연히 초록·빨강이 된다(R3).
            st.failHold 면 검사가 풀 때까지 계속 못 받는다(같은 물음을 뒤에서도 하는 표 — 신청 목록) */
         const poll = v && v[1] === 'cm_posts_v' && /(?:^|&)select=id,comment_count(?:&|$)/.test(decodeURIComponent(query));
         if (v && st.failView === v[1] && !poll) { if (!st.failHold) st.failView = null; return send(500, { message: 'boom' }); }   // 표 하나를 한 번 못 받게 한다(못 받은 것과 없는 것을 가르는지 본다)
-        if (v && VIEWS[v[1]] && req.method === 'GET') { const out = () => send(200, VIEWS[v[1]](decodeURIComponent(query))); const d = st.delay[v[1]]; return d ? setTimeout(out, d) : out(); }
+        /* 창이 { __status, body } 를 돌려주면 그 꼴로(R9a — 질의 문법이 깨지면 진짜 PostgREST 처럼 400) · 둘째 인자는 앱이 보낸 날 글자(& 로 자르기 전 — pgOr) */
+        if (v && VIEWS[v[1]] && req.method === 'GET') { const out = () => { const r = VIEWS[v[1]](decodeURIComponent(query), query); if (r && r.__status) send(r.__status, r.body); else send(200, r); }; const d = st.delay[v[1]]; return d ? setTimeout(out, d) : out(); }
         if (v && req.method === 'GET') return send(200, []);
         return send(200, []);
       });
@@ -555,6 +664,6 @@ async function runSocial(opts, body) {
 }
 
 module.exports = {
-  fs, path, ROOT, ok, eq, UID, TOKEN, HOSTILE, RRN, ACCOUNT, STUDENT_ID, PHONE, SEED, received, st, ago, inH, inDays, dayAt, now, pv, social, rpcs, lastRpc, boardsReq,
+  fs, path, ROOT, ok, eq, UID, TOKEN, HOSTILE, RRN, ACCOUNT, STUDENT_ID, PHONE, SEED, received, st, ago, inH, inDays, dayAt, now, pv, social, rpcs, lastRpc, boardsReq, fillerPost,
   VIEWS, RPC, startFake, setStr, APP_COPIES, dropAppCopies, makeAppCopy, serve, PNG, swipeDown, swipeRight, FILL, sentChecks, runSocial,
 };

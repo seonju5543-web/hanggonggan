@@ -54,6 +54,11 @@ const POSTS = [
   post({ id: 14, anon: false, nickname: '나래', title: '이문동 혼밥하기 좋은 곳 정리', body: '정문 쪽 세 곳, 후문 쪽 두 곳 다녀와서 적어 봅니다.', like_count: 21, comment_count: 8, best: true, saved: true, created_at: ago(600) }),
   post({ id: 15, board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기', title: '서류 합격하신 분 면접 어땠나요', body: '다음 주 면접인데 분위기가 궁금해요.', ref_kind: 'scholarship', ref_id: 'sample', ref_title: '본보기 재단 장학생 선발', like_count: 3, comment_count: 4, created_at: ago(1500) }),
 ];
+/* (재설계 R9a · BD-16) 글 아래 「자유게시판 인기 글」 셋에만 나오는 글(목록 사진은 그대로 — 이 둘은 id=neq 물음에만) */
+const HOT_EXTRA = [
+  post({ id: 91, title: '학식 메뉴 바뀐 거 보셨어요', body: '', like_count: 12, comment_count: 6, created_at: ago(1440) }),
+  post({ id: 92, title: '중고 전공책 어디서 사세요', body: '', like_count: 9, comment_count: 4, created_at: ago(2000) }),
+];
 const REF_POSTS = () => [
   post({ id: 16, board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기', title: '작년 수상작 어디서 볼 수 있나요', body: '', ref_kind: 'activity', ref_id: st.actIds[0], ref_title: st.actTitle, comment_count: 2, created_at: ago(90) }),
   post({ id: 17, board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기', title: '개인 참가도 되는지 아시는 분', body: '', ref_kind: 'activity', ref_id: st.actIds[0], ref_title: st.actTitle, comment_count: 1, created_at: ago(400) }),
@@ -76,6 +81,12 @@ const TEAMS = () => [
   /* 내 글(재설계 R5) — 받은 지원 둘이 이 글에 와 있다(「내 모집」 내 팀 카드 · 목록 줄 「내 글 · 지원 2」) */
   team({ id: 33, nickname: '가람', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, price: 0, created_at: ago(900), mine: true, waiting: 2 }),
 ];
+/* (재설계 R9a · RC-15) 「팀 구해요」 카드 — 남의 카드 둘 + 내 카드(제안 받는 중) */
+const CARDS = [
+  { id: 201, nickname: '하늘', school: '고려대학교', dept: '경영학과', roles: ['기획', '발표'], skills: '파워포인트 · 엑셀 · 노션', intro: '발표 대회에 두 번 나갔고 자료를 짧게 정리하는 일을 좋아해요. 주말에도 시간을 낼 수 있어요.', open: true, price: 2, mine: false, wins: 1, win_titles: ['캠퍼스 마케팅 공모전 우수상'], updated_at: ago(60) },
+  { id: 202, nickname: '바다', school: '서울대학교', dept: '디자인학부', roles: ['디자인'], skills: '피그마 · 일러스트', intro: '피그마로 앱 화면을 그려요. 포스터 작업도 해 봤어요.', open: true, price: 0, mine: false, wins: 0, win_titles: [], updated_at: ago(300) },
+  { id: 203, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', roles: ['영상'], skills: null, intro: '영상 편집은 동아리에서 2년 했어요.', open: true, price: 1, mine: true, wins: 0, win_titles: [], updated_at: ago(900) },
+];
 const gpost = (o) => Object.assign({ open_mates: false, price: 5, status: 'open', expires_at: later(60), mine: false, guest_joined: 0, my_status: null, my_side: null, my_seat: null, my_invited: null, room_id: null, waiting: 0 }, o);
 const GPOSTS = [
   gpost({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요. 보드게임 좋아하시는 분들이면 좋겠어요.', price: 3, host_joined: 3, created_at: ago(40) }),
@@ -93,12 +104,15 @@ const SEATS = [
 ];
 /* (재설계 R6 · 대화) 방 이름은 서버가 짓는 꼴 그대로 — 팀 방 = 모집 글 제목 · 과팅 방 = 「4:4 과팅」(0013 room_open) · 닫힌 방 하나는 목록 맨 아래 「지난 대화」 */
 const ROOMS = [
+  /* (재설계 R9a · CH-15) 내가 아직 말하지 않은 첫 매칭 방 — 원래 글 띠 아래 「차단 · 신고」 막대 */
+  { id: 47, kind: 'gating_match', ref_id: null, title: '3:3 매칭', people: 2, last_body: '이번 주 토요일 어떠세요?', last_at: ago(4), last_mine: false, unread: 2, closed_at: null },
   { id: 41, kind: 'team', ref_id: 31, title: '영상 편집 가능한 분 한 분 구해요', people: 2, last_body: '포트폴리오 링크 보내 드릴게요', last_at: ago(8), last_mine: false, unread: 2, closed_at: null },
   { id: 42, kind: 'gating', ref_id: 64, title: '4:4 과팅', people: 8, last_body: '토요일 6시 어떠세요?', last_at: ago(90), last_mine: true, unread: 0, closed_at: null },
   { id: 43, kind: 'team', ref_id: 39, title: '지난 학기 공모전 팀', people: 3, last_body: '다들 수고하셨어요', last_at: ago(60 * 24 * 45), last_mine: false, unread: 0, closed_at: ago(60 * 24 * 12) },
 ];
 const mem = (no, nickname, school, side, me) => ({ no, nickname, school, side: side || null, me: !!me, gone: false, last_read_id: 0, joined_at: ago(3000), left_at: null, blocked_by_me: false });
 const MEMBERS = {
+  47: [mem(1, '하윤', '서울대학교'), mem(2, '가람', '한국외국어대학교', null, true)],
   41: [mem(1, '나래', '한국외국어대학교'), mem(2, '가람', '한국외국어대학교', null, true)],
   42: [mem(1, '서윤', '한국외국어대학교', 'host'), mem(2, '하린', '한국외국어대학교', 'host'), mem(3, '도윤', '한국외국어대학교', 'host'), mem(4, '예린', '한국외국어대학교', 'host'),
     mem(5, '가람', '경희대학교', 'guest', true), mem(6, '시우', '경희대학교', 'guest'), mem(7, '지호', '경희대학교', 'guest'), mem(8, '민준', '경희대학교', 'guest')],
@@ -120,6 +134,11 @@ const pickMsgs = (all, q) => {
   if (/(?:^|&)order=id\.desc(?:&|$)/.test(q)) rows = rows.reverse();
   return lim ? rows.slice(0, lim) : rows;
 };
+const FMSGS = [
+  { id: 71, sender_no: 1, body: '안녕하세요, 매칭돼서 반가워요.', created_at: ago(6), mine: false },
+  { id: 72, sender_no: 1, body: '저희 셋 다 보드게임 좋아해요.', created_at: ago(5), mine: false },
+  { id: 73, sender_no: 1, body: '이번 주 토요일 어떠세요?', created_at: ago(4), mine: false },
+];
 const MSGS = () => {
   const all = [
     { id: 51, sender_no: 1, body: '안녕하세요, 지원해 주셔서 감사해요.', created_at: ago(20), mine: false },
@@ -156,15 +175,24 @@ const VIEWS = {
   cm_posts_v: (q) => {
     const b = eqOf(q, 'board_id'), id = eqOf(q, 'id'), ref = eqOf(q, 'ref_id'), ins = inOf(q);
     if (ref) return st.actIds[0] && ref === st.actIds[0] ? REF_POSTS() : [];
+    /* (재설계 R9a · BD-08) 찾기 — or=(title.ilike."*말*",body.ilike."*말*") 의 말로 거른다 · (BD-16) 글 아래 인기 글 — id=neq · 추천 차례 · limit */
+    const term = (q.match(/(?:^|&)or=\(title\.ilike\."\*(.+?)\*"/) || [])[1];
+    if (term) return POSTS.filter((p) => (!b || String(p.board_id) === b) && (p.title + ' ' + p.body).includes(term)).sort((x, y) => y.id - x.id);
+    const neq = (q.match(/(?:^|&)id=neq\.(\d+)/) || [])[1];
+    if (neq) { const lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 3); return [...POSTS, ...HOT_EXTRA].filter((p) => (!b || String(p.board_id) === b) && String(p.id) !== neq).sort((x, y) => y.like_count - x.like_count).slice(0, lim); }
     if (ins) return POSTS.filter((p) => ins.includes(p.id));
     /* 글 15 는 앱 자료에 있는 진짜 장학 공고에 붙인다(st.schId — 앱은 공고 이름을 앱 자료에서 다시 찾는다 · BD-05) */
     return POSTS.filter((p) => (!b || String(p.board_id) === b) && (!id || String(p.id) === id)).map((p) => (p.id === 15 && st.schId ? Object.assign({}, p, { ref_id: st.schId }) : p));
   },
   cm_comments_v: (q) => COMMENTS.filter((c) => String(c.post_id) === (eqOf(q, 'post_id') || '11')),
   cm_ref_counts_v: () => [],
-  team_posts_v: (q) => { const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'), mine = /(?:^|&)mine=is\.true(?:&|$)/.test(q), ins = inOf(q); return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id) && (!mine || t.mine) && (!ins || ins.includes(t.id))); },
+  team_posts_v: (q) => {
+    const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'), mine = /(?:^|&)mine=is\.true(?:&|$)/.test(q), ins = inOf(q);
+    const ov = (q.match(/(?:^|&)roles=ov\.\{([^}]*)\}/) || [])[1];   // (재설계 R9a · RC-11) 역할 거르기
+    return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id) && (!mine || t.mine) && (!ins || ins.includes(t.id)) && (ov == null || t.roles.some((r) => ov.split(',').includes(r))));
+  },
   team_post_counts_v: () => st.actIds.map((id, i) => ({ activity_id: id, posts: i === 0 ? 2 : 1 })),
-  team_cards_v: () => [],
+  team_cards_v: () => CARDS,
   /* 「내 모집」(재설계 R2 · R5 · RC-05) — 내 팀: 내 글 33 에 받은 지원 둘(기한 가까운 것이 위 · 맡을 역할) + 지난 신청 하나 · 내 지원: 받은 영입 제안 하나 + 보낸 지원 하나(32) + 지난 것 하나 */
   team_offers_v: () => {
     const o = (x) => Object.assign({ activity_title: null, message: null, created_at: ago(70), held_tokens: 0, held_free: false, other_school: '한국외국어대학교', other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0, role: null, ended_by: null, reason: null, answered_at: null }, x);
@@ -179,7 +207,7 @@ const VIEWS = {
   },
   rooms_v: () => ROOMS,
   room_members_v: (q) => MEMBERS[Number(eqOf(q, 'room_id'))] || MEMBERS[41],
-  room_messages_v: (q) => { const room = Number(eqOf(q, 'room_id')); return pickMsgs(room === 42 ? GMSGS : room === 41 ? MSGS() : [], q); },
+  room_messages_v: (q) => { const room = Number(eqOf(q, 'room_id')); return pickMsgs(room === 42 ? GMSGS : room === 41 ? MSGS() : room === 47 ? FMSGS : [], q); },
   gating_posts_v: (q) => {
     const id = eqOf(q, 'id'), ins = inOf(q), all = [...GPOSTS, GPOST64].filter((g) => g.id !== 66 || st.mine66);   // 내 글 66 은 쓰기 화면을 찍은 뒤에 생긴다(열어 둔 내 글이 있으면 쓰기 알약이 「내 글」 — GT-04)
     if (id) return all.filter((g) => String(g.id) === id);
@@ -189,7 +217,7 @@ const VIEWS = {
     return all.filter((g) => g.status === 'open').sort((a, b) => b.id - a.id);
   },
   gating_seats_v: (q) => SEATS.filter((s) => String(s.post_id) === (eqOf(q, 'post_id') || '61')),
-  gating_requests_v: () => [], my_blocks_v: () => [],
+  gating_requests_v: (q) => (eqOf(q, 'room_id') === '47' ? [{ id: 9, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: ago(30), expires_at: later(100), room_id: 47 }] : []), my_blocks_v: () => [],
   /* (재설계 R8 · W03) 장부 — 어느 글(ref) · 맡김 번호(idem)까지(내역 줄 「팀 지원 · 마케팅 공모전 …」 · 끝 상태 · 갈 곳) */
   token_ledger: () => [
     { id: 9, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', ref: '7', idem: null, created_at: ago(40) },
@@ -379,7 +407,13 @@ function serve(dir) {
     await closeSheets(page);
     await step(page, '05-board-free', () => page.click('#cm-boards .chip:has-text("자유게시판")'));
     /* 글은 시트가 아니라 새 화면이다(2026-12-22 재설계 R1 · #screen-cpost) — 06-post-sheet.jpg 는 그 전(시트) 모습으로 남긴다(조사 문서들이 가리킨다) */
+    /* (재설계 R9a · BD-08) 칩 줄 오른쪽 돋보기 → 목록 자리에 찾기(둥근 칸 · 범위 칩 · 찾은 말 굵게) */
+    await step(page, '47-board-find', async () => { await page.click('#cm-find-btn'); await page.waitForTimeout(300); await page.fill('#cm-find-q', '도서관'); await page.waitForTimeout(900); });
+    await page.click('#cm-find .sc-find-x').catch(() => {});
+    await page.waitForTimeout(400);
     await step(page, '06-post', () => page.click('.sc-post[data-cm="open"]'));
+    /* (BD-16 · BD-17) 글 머리 ⋮ 왼쪽 종(새 댓글 알림) · 댓글 밑 「자유게시판 인기 글」 셋 */
+    await step(page, '48-post-hot', () => page.evaluate(() => appScrollTo(appScroller().scrollHeight)));
     /* 글 머리줄 ⋮ → 메뉴 시트(재설계 R3 · S8 — 신고·차단은 본문 밖 이 시트에) */
     await step(page, '24-post-menu', () => page.click('#cpost-acts [data-cm="post-menu"]'));
     await closeSheets(page);
@@ -391,10 +425,25 @@ function serve(dir) {
     await page.waitForTimeout(500);
     /* 쓰기는 가운데 알약 → 쓰기 화면(재설계 R3 · D3 · #screen-cwrite — 전에는 목록 위 「글쓰기」 → 시트) */
     await step(page, '07-compose', () => page.click('#sc-fab'));
+    /* (재설계 R9a · BD-09) 몸 첫 줄 「자유게시판 ⌄」 → 어느 게시판에(최근 쓴 곳 · 고정한 게시판 · 다른 게시판) */
+    await step(page, '49-compose-board', () => page.click('#cm-wboard'));
+    await closeSheets(page);
     await page.click('#screen-cwrite .sub-back').catch(() => {});
     await page.waitForTimeout(500);
 
     await step(page, '08-team-list', () => tab(page, '팀 모집'));
+    /* (재설계 R9a · RC-11) 「찾기·거르기」 그림 → 시트(찾기 칸 · 역할 · 우리 학교 글만 · 차례) → 적용하면 칩 줄 밑 「… ×」 */
+    await step(page, '50-team-filter', async () => { await page.click('#tm-find-btn'); await page.waitForTimeout(400); await page.click('#tm-froles .chip[data-v="기획"]'); await page.click('#tm-froles .chip[data-v="영상"]'); });
+    await step(page, '51-team-filtered', () => page.click('#detail-sheet [data-tm="f-apply"]'));
+    await page.evaluate(() => { tm.filter = { q: '', roles: [], school: false, order: 'new' }; tm.posts = null; tm.at = {}; tmRender(); }).catch(() => {});
+    await page.waitForTimeout(700);
+    /* (RC-15) 「팀 구해요」 — 머리 「내 카드 · 제안 받는 중 ›」 · 역할 칩 · 카드 줄(단추 하나) → 카드 상세 → 영입 제안(제안할 팀 · 받는 사람 · 한마디 · 값) */
+    await step(page, '52-team-cards', () => page.click('#tm-subs .chip[data-v="cards"]'));
+    await step(page, '53-team-card', () => page.click('#tm-cards .tm-card-row[data-id="201"]'));
+    await step(page, '54-team-scout', () => page.click('#detail-sheet [data-tm="scout"]'));
+    await closeSheets(page);
+    await page.click('#tm-subs .chip[data-v="posts"]').catch(() => {});
+    await page.waitForTimeout(600);
     /* 「내 모집 ›」 → 「내 모집」 화면(#screen-cmine · 재설계 R2 — 옛 「받은·보낸 신청」 칩 · R5 — 글자 탭 「내 팀 · 내 지원」 · 내 글 카드 + 그 글의 신청) */
     await step(page, '23-team-mine', () => page.click('.sc-slot [data-tm="mine"]'));
     /* (재설계 R5 · RC-05) 「내 지원」 탭 — 받은 영입 제안(할 일) → 보낸 지원(기다림 · 거두기) → 지난 신청(접힘) */
@@ -467,6 +516,13 @@ function serve(dir) {
     await page.waitForTimeout(500);
     /* 과팅 방 — 원래 글 띠 「과팅 · 4:4 · 회기 · 평일 저녁 · 성사」 · 만나기 전에 확인할 것 · 받는 쪽 경고 한 줄(CH-06) */
     await step(page, '37-room-gating', () => page.click('#crooms-body .sc-room-row[data-room="42"]'));
+    await page.click('#screen-croom .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    /* (재설계 R9a · CH-15 · CH-14) 첫 매칭 방 — 원래 글 띠 아래 「만나기 전에 확인할 것 ⌄ · 차단 · 신고 · ✕」(펼침) → 「신고」 = 말 고르기(동그라미 · 「다음 n」) */
+    await step(page, '55-room-first', async () => { await page.click('#crooms-body .sc-room-row[data-room="47"]'); await page.waitForTimeout(900); await page.click('#croom-first [data-sc="room-safe"]'); });
+    await step(page, '56-room-pick', async () => { await page.click('#croom-first [data-sc="room-report"]'); await page.waitForTimeout(400); await page.click('#sc-msgs .sc-msg[data-msg="72"]'); await page.click('#sc-msgs .sc-msg[data-msg="73"]'); });
+    await page.click('#croom-acts [data-sc="pick-off"]').catch(() => {});
+    await page.waitForTimeout(300);
     await page.click('#screen-croom .sub-back').catch(() => {});
     await page.waitForTimeout(500);
     await page.click('#screen-crooms .sub-back').catch(() => {});

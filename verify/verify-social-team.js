@@ -8,6 +8,8 @@
          · (재설계 R5 · 팀 모집 P0 — synthesis 4-2) 목록 한 줄(RC-02 · 줄 전체가 단추 하나 · D-5 · 내 상태 칩) · 모집 글 화면(RC-01 · #screen-cteam · 이름표-값 · 본문 전체 · 행동 막대) ·
            지원 시트(RC-03 · 무엇에 · 맡을 역할 · 한마디 0/300 · 보낸 뒤 「지원함 · …까지」) · 기한·끝난 낱말(RC-04) · 「내 모집」 내 팀·내 지원(RC-05) · 새 소식 갈 곳(RC-06) ·
            쓰기 화면 공고 고르기·마감 칩·역할 6개(RC-07) · 공고 시트 「팀원 모집」 줄 → 모집 글 화면 · 「전체 보기」 → 공고 모아 보기 「팀원 모집」 탭(RC-08) · 받기 두 번 · 거절 까닭 시트(RC-12)
+     [5-2] (재설계 R9a · 팀 모집 P1) RC-11 찾기·거르기(그림 · 시트 · roles=ov · school=eq · or=ilike · 마감 임박 · 「… ×」 · 「a,b)」 · 맞는 글이 없어요 · 초기화) ·
+           RC-15 「팀 구해요」(내 카드 줄 · 역할 칩 · 카드 줄 단추 하나 · 카드 상세 · 영입 제안 시트 · 글이 없으면 쓰고 돌아옴 · 고른 팀 기억)
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3] 학교 확인·닉네임 · [4] 추천을 마친 학생(FILL.verified·board) — 로그인한 채 켜고 커뮤니티를 연 뒤 「자유게시판」 칩을 누른다
@@ -550,7 +552,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       /* 누를 것이 없으면(되돌아간 판) 넘어지지 않고 아래 대조가 빨개진다 */
       if (fab[0] && await page.evaluate(() => currentScreen === 'cref')) await page.click('#sc-fab');
       await page.waitForTimeout(600);
-      const write = await page.evaluate((id) => [currentScreen, document.getElementById('cwrite-h').textContent, ((document.querySelector('#cwrite-body .sc-post-ref') || {}).textContent || '') === String((allScholarships().find((x) => String(x.id) === id) || {}).name)], String(schId));
+      /* (재설계 R9a · BD-09) 쓰기 머리는 하는 일 「이야기 쓰기」(게시판 이름은 몸 첫 줄) · 붙은 공고는 글 위 카드(#cm-wref — 공고 이야기는 뗄 수 없다) */
+      const write = await page.evaluate((id) => [currentScreen, document.getElementById('cwrite-h').textContent, ((document.querySelector('#cm-wref .sc-wref-name') || {}).textContent || '') === String((allScholarships().find((x) => String(x.id) === id) || {}).name)], String(schId));
       if (await page.$('#screen-cwrite:not([hidden]) .sub-back')) await page.click('#screen-cwrite .sub-back');
       await page.waitForTimeout(500);
       const atRef = await page.evaluate(() => [currentScreen, document.getElementById('sc-fab').textContent]);   // 쓰기 화면에서 돌아오면 알약도 그 화면 것(쓰기 화면이 그린 탭 알약이 남지 않는다 — scNavBack 이 다시 그린다)
@@ -559,7 +562,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       const back = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), (document.querySelector('#detail-sheet .sc-attach') || { dataset: {} }).dataset.refKind || null,
         document.getElementById('sc-fab').textContent]);
       eq([asked, cref, fab, write, atRef, back],
-        [true, ['cref', true, '이야기', false, [['11', '자유게시판', 0]], false, 'community', 'cref-h', 0], [true, '이야기 쓰기'], ['cwrite', '공고 이야기', true], ['cref', '이야기 쓰기'], ['community', true, 'scholarship', '모집 글 쓰기']],
+        [true, ['cref', true, '이야기', false, [['11', '자유게시판', 0]], false, 'community', 'cref-h', 0], [true, '이야기 쓰기'], ['cwrite', '이야기 쓰기', true], ['cref', '이야기 쓰기'], ['community', true, 'scholarship', '모집 글 쓰기']],
         '🔴 (BD-05) 「전체 보기」 → 공고 모아 보기 화면(그 공고로 묻는다 · 머리 = 공고 이름 · 「이야기」 · 줄 맨 위 게시판 이름 · 줄마다 같은 공고 이름을 되풀이하지 않는다 · 아래 탭 「커뮤니티」 · 초점은 제목 · 장학 공고는 탭 없음) · 알약 「이야기 쓰기」 → 공고 이야기 쓰기(그 공고) · 돌아오면 알약은 다시 「이야기 쓰기」 · ‹ 로 그 공고 시트가 다시 뜨고 커뮤니티 알약은 그 탭의 것');
     }
     await page.evaluate(() => closeSheet());
@@ -640,6 +643,189 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
     }
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
+
+    /* ═══════════ [5-2] 팀 모집 P1 (재설계 R9a · synthesis 4-2 · recruit-ux-compare RC-11(+RC-18) · RC-15 화면) ═══════════ */
+    console.log('\n[5-2] 팀 모집 P1 (재설계 R9a — RC-11 찾기·거르기 · RC-15 「팀 구해요」)');
+    const closeIt = async () => { await page.evaluate(() => closeSheet()); await page.waitForTimeout(350); };
+    const lastTeamQ = () => { const r = received.filter((x) => x.path === '/rest/v1/team_posts_v' && /(?:^|&)limit=60(?:&|$)/.test(x.query)).pop(); return r ? r.query : ''; };
+    const rowsOf = () => page.$$eval('#tm-body .sc-post[data-tm="open"]', (b) => b.map((x) => x.dataset.id));
+    const activeOf = () => page.$$eval('#tm-factive .tm-foff', (b) => b.map((x) => [x.textContent.trim(), x.getAttribute('aria-label')]));
+    /* 시트가 없거나 내려가는 중이면(꼴이 깨지면) 넘어지지 않고 아래 대조가 빨개진다 */
+    const applyIt = async () => { if (await page.evaluate(() => document.getElementById('detail-sheet').classList.contains('show'))) await page.click('#detail-sheet [data-tm="f-apply"]', { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(900); };
+    st.tmFilterSet = true;
+    await page.evaluate(() => { sc.tab = 'team'; tm.sub = 'posts'; tm.posts = null; tm.at = {}; return scRenderTab(); });
+    await page.waitForTimeout(900);
+    {
+      /* (RC-11) 칩 줄 오른쪽 칸 — 「내 모집 ›」 앞에 「찾기·거르기」 그림(모집 글 보기에서만) → 시트: 찾기 칸 · 역할 칩 · 우리 학교 글만 · 차례 「최신 · 마감 임박」 · [초기화][적용] */
+      const slot = await page.evaluate(() => { const b = document.getElementById('tm-find-btn'), slot = document.querySelector('#sc-pane .sc-slot');
+        return [!!b && b.getAttribute('aria-label'), !!b && b.getAttribute('aria-haspopup'), slot ? [...slot.children].map((x) => x.id) : []]; });
+      await page.click('#tm-find-btn');
+      await page.waitForTimeout(400);
+      const sheet = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), (document.getElementById('tm-fq') || {}).placeholder,
+        document.querySelectorAll('#tm-froles .chip').length, !!document.getElementById('tm-fschool'), [...document.querySelectorAll('#tm-forder .chip')].map((c) => c.textContent + (c.getAttribute('aria-pressed') === 'true' ? '*' : '')),
+        [...document.querySelectorAll('#detail-sheet .tm-f-acts button')].map((b) => b.textContent.trim()), (document.getElementById('tm-fq-hint') || {}).hidden]);
+      /* 한 글자면 「두 글자부터 찾아요」(보이는 줄) · 두 글자면 숨는다 */
+      await page.fill('#tm-fq', '창');
+      const one = await page.evaluate(() => !document.getElementById('tm-fq-hint').hidden);
+      await page.fill('#tm-fq', '');
+      await page.click('#tm-froles .chip[data-v="디자인"]');
+      const q0 = received.length;
+      await applyIt();
+      const q1 = lastTeamQ();
+      const after = [await rowsOf(), await activeOf(), await page.evaluate(() => [document.getElementById('tm-find-btn').getAttribute('aria-label'), ((document.querySelector('#tm-find-btn .tm-find-n') || {}).textContent || ''),
+        document.activeElement && document.activeElement.id, (document.getElementById('sc-live') || {}).textContent, document.getElementById('detail-sheet').classList.contains('show')])];
+      eq([slot, sheet, one, received.length > q0 && /(?:^|&)roles=ov\.\{디자인\}(?:&|$)/.test(q1) && /(?:^|&)order=id\.desc(?:&|$)/.test(q1), after],
+        [['찾기·거르기', 'dialog', ['tm-find-btn', 'tm-mine-btn']], ['찾기·거르기', '제목·공고로 찾기', 8, true, ['최신*', '마감 임박'], ['초기화', '적용'], true], true, true,
+          [['37', '31'], [['디자인 ×', '디자인 풀기']], ['찾기·거르기, 켜진 것 1', '1', 'tm-find-btn', '모집 글 2개', false]]],
+        '🔴 (RC-11) 칩 줄 오른쪽 칸 「찾기·거르기」 그림(「내 모집」 앞) → 시트(찾기 칸 「제목·공고로 찾기」 · 역할 여덟 · 우리 학교 글만 · 차례 「최신·마감 임박」 · [초기화][적용] · 한 글자면 「두 글자부터 찾아요」) · 「디자인」 적용 → roles=ov.{디자인} · 그 역할 글만 · 칩 줄 밑 「디자인 ×」 · 그림에 켜진 수 · 초점은 그림 · 낭독기 「모집 글 2개」', [slot, sheet, q1, after]);
+    }
+    {
+      /* 찾는 말 + 우리 학교 글만 + 마감 임박 — or=(title·activity_title·body ilike) · school=eq.<내 학교> · 열린 글만 마감 가까운 차례 · 켜진 것 넷이 「… ×」 · 하나 풀면 그것만(초점은 남은 첫 칩) */
+      await page.click('#tm-find-btn');
+      await page.waitForTimeout(400);
+      const kept = await page.evaluate(() => [...document.querySelectorAll('#tm-froles .chip.active')].map((c) => c.dataset.v));
+      await page.fill('#tm-fq', '창업');
+      await page.check('#tm-fschool');
+      await page.click('#tm-forder .chip[data-v="due"]');
+      await applyIt();
+      const q = lastTeamQ();
+      const v = [await rowsOf(), await activeOf()];
+      await page.click('#tm-factive .tm-foff[data-k="role"]');
+      await page.waitForTimeout(900);
+      const off = [await rowsOf(), (await activeOf()).map((x) => x[0]), await page.evaluate(() => !!document.activeElement && document.activeElement.matches('#tm-factive .tm-foff')), /(?:^|&)roles=ov\./.test(lastTeamQ())];
+      eq([kept, /(?:^|&)or=\(title\.ilike\."\*창업\*",activity_title\.ilike\."\*창업\*",body\.ilike\."\*창업\*"\)(?:&|$)/.test(q), /(?:^|&)school=eq\.한국외국어대학교(?:&|$)/.test(q),
+        /(?:^|&)status=eq\.open(?:&|$)/.test(q) && /(?:^|&)order=expires_at\.asc/.test(q), v, off],
+        [['디자인'], true, true, true, [['37'], [['「창업」 ×', '「창업」 풀기'], ['디자인 ×', '디자인 풀기'], ['우리 학교 글만 ×', '우리 학교 글만 풀기'], ['마감 임박 ×', '마감 임박 풀기']]],
+          [['37'], ['「창업」 ×', '우리 학교 글만 ×', '마감 임박 ×'], true, false]],
+        '🔴 (RC-11 · RC-18) 다시 연 시트는 적용한 것 그대로 · 「창업」 + 우리 학교 글만 + 마감 임박 → or=(title·activity_title·body ilike) · school=eq.<내 학교> · 열린 글만 expires_at 차례 · 켜진 것마다 「… ×」 · 「디자인 ×」 → 그것만 풀린다(초점은 남은 첫 칩)', [q, v, off]);
+    }
+    {
+      /* 찾는 말에 쉼표·괄호(「a,b)」) — 빼고 보내 질의 문법이 안 깨진다(400 이 아니라 결과가 그려진다) · 0건이면 「맞는 글이 없어요」 + 「거르기 풀기」 → 다 풀린다 */
+      await page.click('#tm-find-btn');
+      await page.waitForTimeout(400);
+      await page.fill('#tm-fq', 'a,b)');
+      await page.press('#tm-fq', 'Enter');   // 찾기 칸의 Enter = 적용
+      await page.waitForTimeout(900);
+      const q = lastTeamQ();
+      const empty = await page.evaluate(() => { const e = document.querySelector('#tm-body .empty'); return [e ? e.getAttribute('role') : null, e && e.firstChild ? e.firstChild.textContent.trim() : '', ((e && e.querySelector('[data-tm="f-clear"]')) || {}).textContent || '']; });
+      if (await page.$('#tm-body [data-tm="f-clear"]')) await page.click('#tm-body [data-tm="f-clear"]');
+      await page.waitForTimeout(900);
+      const cleared = [(await rowsOf()).length, await page.evaluate(() => [!!document.getElementById('tm-factive'), document.getElementById('tm-find-btn').getAttribute('aria-label'), document.activeElement && document.activeElement.id]), /(?:^|&)(roles|school|or)=/.test(lastTeamQ())];
+      eq([/(?:^|&)or=\(title\.ilike\."\*a b\*",activity_title\.ilike\."\*a b\*",body\.ilike\."\*a b\*"\)(?:&|$)/.test(q), empty, cleared], [true, ['status', '맞는 글이 없어요', '거르기 풀기'], [3, [false, '찾기·거르기', 'tm-find-btn'], false]],
+        '🔴 (RC-18) 「a,b)」 — 쉼표·괄호를 빼고 따옴표로 감싸 보낸다(질의가 안 깨진다 · 찾기 칸 Enter = 적용) · 0건이면 「맞는 글이 없어요」 + 「거르기 풀기」 → 다 풀려 전체 목록 · 초점은 그림', [q, empty, cleared]);
+    }
+    {
+      /* [초기화]는 시트의 칸만 처음으로(적용은 「적용」) · 초점은 찾기 칸 */
+      await page.click('#tm-find-btn');
+      await page.waitForTimeout(400);
+      await page.click('#tm-froles .chip[data-v="개발"]');
+      await applyIt();
+      await page.click('#tm-find-btn');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet [data-tm="f-reset"]');
+      await page.waitForTimeout(200);
+      const reset = await page.evaluate(() => [document.querySelectorAll('#tm-froles .chip.active').length, document.getElementById('tm-fschool').checked, (document.querySelector('#tm-forder .chip.active') || {}).dataset.v,
+        document.getElementById('detail-sheet').classList.contains('show'), document.activeElement && document.activeElement.id, document.querySelectorAll('#tm-factive .tm-foff').length]);
+      await applyIt();
+      const applied = [await page.evaluate(() => !!document.getElementById('tm-factive')), /(?:^|&)roles=ov\./.test(lastTeamQ())];
+      eq([reset, applied], [[0, false, 'new', true, 'tm-fq', 1], [false, false]], '(RC-11) 「초기화」는 시트의 칸만 처음으로(시트는 그대로 · 목록의 거르기는 「적용」 전까지 그대로 · 초점은 찾기 칸) · 「적용」하면 풀린다', [reset, applied]);
+    }
+    st.tmFilterSet = false;
+
+    /* ───────── (RC-15) 「팀 구해요」 — 머리 「내 카드 · 제안 …」 · 역할 칩 · 카드 줄(단추 하나) → 카드 상세 → 영입 제안(제안할 팀 · 글이 없으면 그 자리에서 쓰고 돌아온다) ───────── */
+    const longIntro = '발표 대회에 두 번 나갔고 자료를 짧게 정리하는 일을 좋아해요. 기획서 초안도 같이 써 봤어요. 주말에도 시간을 낼 수 있어요.';
+    st.cards = [
+      { id: 201, nickname: '하늘', school: '고려대학교', dept: '경영학과', roles: ['기획', '발표'], skills: '파워포인트 · 엑셀', intro: longIntro, open: true, price: 2, mine: false, wins: 1, win_titles: ['표본 공모전 대상'], updated_at: now },
+      { id: 202, nickname: '바다', school: '서울대학교', dept: '디자인학부', roles: ['디자인'], skills: null, intro: '피그마로 화면 그려요', open: true, price: 0, mine: false, wins: 0, win_titles: [], updated_at: now },
+      { id: 203, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', roles: ['개발'], skills: null, intro: null, open: false, price: 1, mine: true, wins: 0, win_titles: [], updated_at: now }];
+    st.myOpen = null;
+    await page.click('#tm-subs .chip[data-v="cards"]');
+    await page.waitForTimeout(900);
+    {
+      const v = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll('#tm-cards .tm-card-row')];
+        const r0 = rows[0], intro = r0 && r0.querySelector('.tm-card-intro');
+        const my = document.querySelector('#tm-body .tm-mycard');
+        return [!!document.getElementById('tm-find-btn'), my ? [my.querySelector('b').textContent, my.querySelector('small').textContent, !!my.querySelector('.sc-go')] : null,
+          [...document.querySelectorAll('#tm-crole .chip')].map((c) => c.textContent + (c.getAttribute('aria-pressed') === 'true' ? '*' : '')),
+          rows.map((r) => [r.dataset.id, r.tagName, r.querySelectorAll('button').length]),
+          r0 ? [r0.querySelector('.tm-card-name').textContent.trim(), (r0.querySelector('.sc-post-meta') || {}).textContent, [...r0.querySelectorAll('.tm-row-roles .sc-tag')].map((t) => t.textContent),
+            !!intro && intro.scrollWidth > intro.clientWidth && getComputedStyle(intro).whiteSpace === 'nowrap', (r0.querySelector('.sc-stub') || { getAttribute: () => '' }).getAttribute('aria-label')] : null];
+      });
+      if (await page.$('#tm-crole .chip[data-v="디자인"]')) await page.click('#tm-crole .chip[data-v="디자인"]');   // 칩이 없으면 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(400);
+      const filtered = await page.evaluate(() => [[...document.querySelectorAll('#tm-cards .tm-card-row')].map((r) => r.dataset.id), document.activeElement && document.activeElement.dataset.v, (document.getElementById('sc-live') || {}).textContent]);
+      if (await page.$('#tm-crole .chip[data-v=""]')) await page.click('#tm-crole .chip[data-v=""]');   // 칩이 없으면 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(300);
+      eq([v, filtered], [[false, ['내 카드', '제안 안 받음', true], ['전체*', '기획', '디자인', '발표'], [['201', 'BUTTON', 0], ['202', 'BUTTON', 0]],
+        ['하늘합격 인증 1', '고려대학교 · 경영학과', ['기획', '발표'], true, '제안 값 토큰 2']], [['202'], '디자인', '카드 1개']],
+        '🔴 (RC-15) 「팀 구해요」 — 찾기 그림 없음 · 머리 「내 카드 · 제안 안 받음 ›」 · 역할 칩(받은 카드에 있는 역할만) · 카드 줄은 단추 하나(안에 다른 단추 0 — 줄마다 「영입 제안」이 없다) · 닉네임 · 합격 인증 · 「학교 · 학과」 · 역할 · 소개 한 줄(말줄임) · 값 꼬리표 · 「디자인」 칩 → 그 카드만(초점은 칩 · 낭독기 「카드 1개」)', [v, filtered]);
+    }
+    {
+      /* 카드 줄 → 카드 상세 시트(소개 전문 · 쓸 줄 아는 것 · 합격 공고 · 제안 값 · 아래 고정 「영입 제안」) → 열린 글이 없으면 시트 안 「모집 글이 있어야 제안할 수 있어요」 + 「모집 글 쓰기」 */
+      await page.click('#tm-cards .tm-card-row[data-id="201"]');
+      await page.waitForTimeout(400);
+      const card = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#detail-sheet .sc-sheet-head .sc-tag') || {}).textContent || ''),
+        ((document.querySelector('#detail-sheet .tm-card-full') || {}).textContent || ''), [...document.querySelectorAll('#detail-sheet .tm-kv > div')].map((d) => [d.querySelector('dt').textContent, d.querySelector('dd').textContent]),
+        ((document.querySelector('#detail-sheet .tm-card-foot [data-tm="scout"]') || {}).textContent || '').trim(), getComputedStyle(document.querySelector('#detail-sheet .tm-card-foot') || document.body).position]);
+      await page.click('#detail-sheet .tm-card-foot [data-tm="scout"]');
+      await page.waitForTimeout(700);
+      const none = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#detail-sheet .tm-sto b') || {}).textContent || ''),
+        ((document.querySelector('#detail-sheet .empty') || { firstChild: null }).firstChild || {}).textContent, ((document.querySelector('#detail-sheet [data-tm="scout-compose"]') || {}).textContent || '').trim()]);
+      none.push(rpcs('team_scout').length);
+      eq([card, none], [['하늘', '합격 인증 1', longIntro, [['쓸 줄 아는 것', '파워포인트 · 엑셀'], ['합격 공고', '표본 공모전 대상'], ['제안 값', '토큰 2']], '영입 제안', 'sticky'],
+        ['영입 제안', '하늘', '모집 글이 있어야 제안할 수 있어요', '모집 글 쓰기', 0]],
+        '🔴 (RC-15) 카드 줄 → 카드 상세 시트(소개 전문 · 쓸 줄 아는 것 · 합격 공고 · 제안 값 · 아래 고정 「영입 제안」) → 열린 모집 글이 없으면 시트 안 「모집 글이 있어야 제안할 수 있어요」 + 「모집 글 쓰기」(받는 사람 한 줄 · 요청 0)', [card, none]);
+    }
+    {
+      /* 「모집 글 쓰기」 → 쓰기 화면 → 올리면 제안 시트가 다시 뜨고 「제안할 팀」에 새 글(골라 둠) · 팀 모집은 「팀 구해요」 그대로 */
+      st.scoutCompose = true;
+      await page.click('#detail-sheet [data-tm="scout-compose"]');
+      await page.waitForTimeout(700);
+      const onWrite = await page.evaluate(() => [currentScreen, document.getElementById('cwrite-h').textContent]);
+      await page.fill('#tm-title', '발표 맡아 줄 분 구해요');
+      await page.fill('#tm-body-in', '기획 하나 개발 하나 있어요');
+      const c0 = rpcs('team_post_create').length;
+      await page.click('#sc-write-go');
+      await page.waitForTimeout(1500);
+      const back = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), ((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(),
+        [...document.querySelectorAll('#tm-spost [data-tm="spost"]')].map((b) => [b.querySelector('b').textContent, (b.querySelector('small') || {}).textContent || '', b.getAttribute('aria-pressed')]),
+        (document.querySelector('#tm-subs .chip.active') || { dataset: {} }).dataset.v, [...document.querySelectorAll('#detail-sheet .tm-sto > *')].map((e) => e.textContent.trim()),
+        !!document.querySelector('#tm-smsg[data-keep="tm:scout:201"]'), ((document.querySelector('#detail-sheet [data-tm="scout-send"]') || {}).textContent || '').includes('제안')]);
+      st.scoutCompose = false;
+      eq([onWrite, rpcs('team_post_create').length - c0, back], [['cwrite', '팀원 모집'], 1, ['community', true, '영입 제안', [['발표 맡아 줄 분 구해요', '개발 · 2명 더', 'true']], 'cards', ['받는 사람', '하늘', '고려대학교'], true, true]],
+        '🔴 (RC-15) 「모집 글 쓰기」 → 쓰기 화면 → 올리면 제안 시트가 다시 뜬다 — 「제안할 팀」에 새 글(제목 · 「역할 · n명 더」 · 골라 둠) · 받는 사람 한 줄 · 한마디(쓰던 글 기억) · 팀 모집은 「팀 구해요」 그대로', [onWrite, back]);
+    }
+    {
+      /* 고른 팀은 기억한다 — 글이 둘이 되어 시트를 다시 열어도 고른 것 그대로(새 글 39 가 목록 맨 앞이어도 — 늘 첫 글을 고르는 꼴이면 빨개진다) · 다른 줄을 누르면 그것으로 · 보내면 {p_post, p_card, p_message} */
+      st.myOpen = [Object.assign({}, st.myOpen[0], { id: 39, title: '두 번째 팀 글', roles: ['디자인', '영상'], need: 3, joined: 1 }), ...(st.myOpen || [])];
+      await closeIt();
+      await page.click('#tm-cards .tm-card-row[data-id="201"]');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet .tm-card-foot [data-tm="scout"]');
+      await page.waitForTimeout(700);
+      const two = await page.evaluate(() => [...document.querySelectorAll('#tm-spost [data-tm="spost"]')].map((b) => [b.dataset.v, (b.querySelector('small') || {}).textContent || '', b.getAttribute('aria-pressed')]));
+      await page.click('#tm-spost [data-tm="spost"][data-v="39"]');
+      await page.fill('#tm-smsg', '발표 같이 해요');
+      const s0 = rpcs('team_scout').length;
+      await page.click('#detail-sheet [data-tm="scout-send"]');
+      await page.waitForTimeout(900);
+      const sent = [rpcs('team_scout').length - s0, (lastRpc('team_scout') || {}).body, await page.evaluate(() => document.getElementById('detail-sheet').classList.contains('show'))];
+      eq([two.map((x) => [x[0], x[2]]).sort(), two.find((x) => x[0] === '39')[1], sent], [[['39', 'false'], ['40', 'true']], '디자인·영상 · 2명 더', [1, { p_post: 39, p_card: 201, p_message: '발표 같이 해요' }, false]],
+        '🔴 (RC-15) 다시 연 제안 시트는 고른 팀 그대로(글이 늘어도) · 다른 줄을 누르면 그것 · 보내면 {p_post, p_card, p_message} 한 번 · 시트가 내려간다', [two, sent]);
+    }
+    {
+      /* 머리 「내 카드 · 제안 안 받음 ›」 → 카드 쓰기 화면(돌아오면 「팀 구해요」 그대로) */
+      await page.waitForTimeout(2700);   // 앞 알림이 내려가야 한다
+      await page.click('#tm-body .tm-mycard');
+      await page.waitForTimeout(700);
+      const ed = await page.evaluate(() => [currentScreen, document.getElementById('cwrite-h').textContent]);
+      await page.click('#screen-cwrite .sub-back');
+      await page.waitForTimeout(600);
+      eq([ed, await page.evaluate(() => [currentScreen, (document.querySelector('#tm-subs .chip.active') || { dataset: {} }).dataset.v])], [['cwrite', '팀 구해요 카드'], ['community', 'cards']],
+        '(RC-15) 「팀 구해요」 머리의 「내 카드 ›」 → 카드 쓰기 화면 · 닫으면 「팀 구해요」 그대로');
+    }
+    st.cards = null; st.myOpen = null;
 
     await ctx.close();
 });
