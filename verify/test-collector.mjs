@@ -9327,7 +9327,14 @@ console.log('\n■ 금액 상세 — 승인받은 화면 그대로인가 (2026-0
   /* 🔴 되돌아갈 때 **내려가는 동작을 끝까지 보여 준다** (2026-08-29 개발자 지적:
      "그 탭을 내리면 금액 상세 탭이 너무 빠르게 나와서 헷갈린다"). 손을 떼자마자 내용만
      갈아끼우면 쓸어내린 시트가 도로 올라오면서 다른 것이 튀어나온 것처럼 보인다. */
-  eq('  내려간 뒤에 이전 화면을 올린다', /classList\.remove\('show'\);\s*\n\s*setTimeout\(/.test(app), true);
+  /* 🔴 dismissSheet 몸 안에서 잰다 (2026-12-23) — 예전 줄은 파일 전체에서 「.show 를 떼고 바로 setTimeout」 을 찾아
+     closeSheet 의 숨김 예약에 맞아 초록이었다(dismissSheet 는 그 사이에 const ms 줄이 있어 맞지 않았다).
+     dismissSheet 가 기다리지 않고 바로 back() 을 불러도 조용히 초록이던 무력한 검사였다 — 고친 뒤 red-green 으로 확인. */
+  {
+    const dismissBody = (/function dismissSheet\(\) \{[\s\S]*?\n\}/.exec(app) || [''])[0];
+    eq('  내려간 뒤에 이전 화면을 올린다',
+      /classList\.remove\('show'\);[\s\S]*?setTimeout\(\(\) => \{[\s\S]*?back\(\)[\s\S]*?\}, ms\);/.test(dismissBody), true);
+  }
   eq('  기다리는 시간을 CSS 에서 읽는다 (숫자를 박지 않는다)',
      /getComputedStyle\(sheet\)\.transitionDuration/.test(app), true);
   /* 내용만 갈아끼우면 앞 내용의 스크롤이 남아 '공고의 아랫부분'이 보인다 */
