@@ -1470,7 +1470,10 @@ function scHoldRow(h, used) {
   if (/^team_/.test(kind)) {
     const want = kind === 'team_apply' ? 'apply' : 'scout';
     const cand = (typeof tm !== 'undefined' && tm.offers || []).filter((o) => o && !o.incoming && o.kind === want && Number(o.post_id) === pid && o.status === 'waiting' && !used.has(o.id));
-    const o = cand.find((x) => x.created_at === h.created_at) || cand[0] || null;
+    /* 짝 = 같은 때에 생긴 신청. 🔴 첫 후보로 물러나는 것은 지원만이다(글마다 기다리는 지원은 하나 — 0012 team_offers_one_waiting (글 · 나 · 글쓴이)) ·
+       영입 제안은 한 글에서 여럿 보낼 수 있어 같은 때가 아니면 짝짓지 않는다 — 그 짝이 목록에 없을 때(신청 60개 창 밖 · 그사이 답을 받음) 첫 후보를 집으면
+       그 줄에 다른 제안의 기한이 찍히고 「거두기」가 다른 사람에게 보낸 제안을 거뒀다(R8 검토). 못 찾으면 꼬리표 · 값만 */
+    const o = cand.find((x) => x.created_at === h.created_at) || (want === 'apply' ? cand[0] : null) || null;
     if (pid) row.go = `team:${pid}`;
     if (o) {
       used.add(o.id);
@@ -1491,19 +1494,22 @@ function scHoldRow(h, used) {
   }
   return row;
 }
-/* 한 줄 = 그 글로 가는 단추(꼬리표 · 제목 / 값 · 돌아오는 때 · ›) + 오른쪽 작은 글자 단추(한 줄 안의 단추 둘 — 감싸는 줄은 div · 「게시판 ›」 시트 줄과 같은 꼴).
+/* 한 줄 = 그 글로 가는 단추(꼬리표 · 제목 / 값 · 돌아오는 때) + 오른쪽 작은 글자 단추(한 줄 안의 단추 둘 — 감싸는 줄은 div · 「게시판 ›」 시트 줄과 같은 꼴).
+   🔴 거두기·물리기가 있는 줄은 › 를 달지 않는다(줄 전체는 그대로 그 글로 가는 단추) — 「게시판 ›」 시트가 꽂기 단추 줄에 › 를 안 다는 것과 같다(W16 「그 줄만 오른쪽 글자 단추」).
+      › 가 작은 글자 단추 바로 앞에 붙어 「› 물리기」 한 덩어리로 읽혔다(R8 검토 · 320px 도). 단추 없는 줄(과팅 글 열기 · 짝을 못 찾은 줄)만 ›.
    「거두기」의 이름은 글자 그대로 · 무엇을 거두는지는 그 줄의 제목이 설명한다(aria-describedby — 낭독기가 「거두기, 디자이너 구해요」) */
 function scHoldRowHtml(r) {
   const tid = `sc-hold-t-${Number(r.h.id) || 0}`;
   const main = `<span class="sc-row-main"><span class="sc-hold-top"><span class="sc-tag">${esc(r.tag)}</span>${r.title ? `<span class="sr-only"> · </span><b id="${tid}">${esc(r.title)}</b>` : ''}</span><small>${esc(r.line)}</small></span>`;
-  const row = r.go ? `<button type="button" class="sc-row sc-row-go" data-sc="hold-go" data-hold="${esc(r.go)}">${main}<span class="sc-go" aria-hidden="true">›</span></button>` : `<div class="sc-row">${main}</div>`;
+  const row = r.go ? `<button type="button" class="sc-row sc-row-go" data-sc="hold-go" data-hold="${esc(r.go)}">${main}${r.act ? '' : '<span class="sc-go" aria-hidden="true">›</span>'}</button>` : `<div class="sc-row">${main}</div>`;
   const act = r.act ? `<button type="button" class="btn-link sc-hold-act" data-sc="hold-act" data-k="${r.act.k === 'leave' ? 'leave' : 'cancel'}" data-id="${Number(r.act.id)}" data-post="${Number(r.act.pid)}"${r.title ? ` aria-describedby="${tid}"` : ''}>${r.act.k === 'leave' ? '물리기' : '거두기'}</button>` : '';
   return `<div class="sc-brow sc-hold">${row}${act}</div>`;
 }
-/* 머리 — 「맡긴 토큰」 + 구석 작게 「3개」(무료 횟수로만 맡겼으면 「맡긴 신청」 · 「1건」 — 잔액 카드 알약과 같은 말) */
+/* 머리 — 「맡긴 토큰」 + 구석 작게 「토큰 3」(무료 횟수로만 맡겼으면 「맡긴 신청」 · 「1건」 — 잔액 카드 알약 「맡긴 토큰 3 ›」·「맡긴 신청 1 ›」과 같은 셈).
+   🔴 구석을 「3개」로 쓰지 않는다 — 맡긴 토큰의 합인데 무료로 맡긴 줄이 섞이면 줄 수와 달라 「3개라면서 둘」로 읽혔다(R8 검토) */
 function scHoldsHead(tokens, n) {
   const t = tokens > 0 ? '맡긴 토큰' : n > 0 ? '맡긴 신청' : '맡긴 토큰';
-  const c = tokens > 0 ? `${tokens}개` : n > 0 ? `${n}건` : '';
+  const c = tokens > 0 ? `토큰 ${tokens}` : n > 0 ? `${n}건` : '';
   return `<div class="sc-sheet-head"><h3 class="sheet-title">${t}</h3>${c ? `<span class="sc-now">${c}</span>` : ''}</div>`;
 }
 /* 시트의 속 — 머리 · 줄들(또는 빈 꼴 · 못 받음) · 「돌아가기」 */
@@ -1603,6 +1609,7 @@ function scClaimsOpen(back) {
    한 줄 = 왼쪽 날짜 칸(폭 고정 · 그날 첫 줄에만 「12.06」 · 같은 날 둘째 줄부터 비운다 — 낭독기에는 늘 읽힌다) · 가운데 「무엇 · 어느 글」(글 제목 20자에서 말줄임) /
    「14:20 · 쓰임」(시각은 절대값 — 「3분 전」은 다시 그릴 때마다 바뀐다) · 오른쪽 ±n(받음 초록 · 씀 회색 · 무료로 맡긴 것은 「무료 1번」) + 갈 곳이 있으면 ›.
    맡김 줄의 끝 상태(기다리는 중 · 쓰임 · 돌려받음)는 그 맡김(idem 'hold:<번호>')을 맡긴 값 표에서 본다 · 무료 횟수로 맡긴 것은 장부 줄이 없어 맡긴 값 표에서 0 줄로 섞는다.
+   🔴 돌려받은 줄(release:)도 「돌려받음」 — 같은 일의 짝 두 줄(−3 · +3)이 한 낱말이라야 한 일로 읽힌다(사양 W03 의 낱말 · 「돌아옴」으로 갈랐던 것을 R8 검토가 합침).
    제목은 보이는 줄이 가리키는 글을 모아 창마다 한 번(id=in.(…)) — 못 받거나 안 보이는 글이면 이름표만(› 없음 — 막다른 「볼 수 없는 글」로 보내지 않는다) */
 const SC_LED_COLS = 'id,d_paid,d_free,reason,ref,idem,created_at';
 const SC_HOLD_STATE = { held: '기다리는 중', consumed: '쓰임', returned: '돌려받음' };
@@ -1673,7 +1680,7 @@ function scLedRowsHtml(d) {
       what = /^hold:/.test(reason) ? (SC_HOLD_LABEL[kind] || '신청 값 맡김') : /^release:/.test(reason) ? (SC_HOLD_LABEL[kind] || '맡긴 값')
         : SC_LEDGER_LABEL[reason] || earnLabel[reason] || (/^earn:/.test(reason) ? '적립' : '내역');
       if (/^hold:/.test(reason)) state = SC_HOLD_STATE[d.state[Number((/^hold:(\d+)$/.exec(String(r.idem || '')) || [])[1])]] || '맡김';
-      else if (/^release:/.test(reason)) state = '돌아옴';
+      else if (/^release:/.test(reason)) state = SC_HOLD_STATE.returned;
       num = `<span class="sc-row-num ${n < 0 ? 'minus' : ''}">${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}</span>`;
     }
     const title = to.post ? d.title.post[to.post] : to.team ? d.title.team[to.team] : to.gating ? d.title.gating[to.gating] : to.sch ? scSchName(to.sch) : '';
@@ -1696,8 +1703,9 @@ function scLedgerGo(go, from) {
   else if (m[1] === 'sch' && typeof openDetail === 'function' && scSchName(id)) openDetail(id);
 }
 
-/* 「지갑 전체」 화면(#screen-cwallet · W04 의 틀) — 잔액 카드 → (결제가 켜졌으면 「충전」 묶음) → 이번 주 무료 신청 → 토큰 받는 법(줄마다 누르면 그 일 · W05) → 최근 내역(W03).
-   🔴 차단한 사람은 여기 두지 않는다 — 지갑과 상관없다(S8 · D5 → 지갑 시트 맨 밑 작은 줄이 임시 자리) · 넓은 외곽선 단추(인증·제보 올리기 · 나를 초대한 친구 적기)는 줄에 흡수했다(W05) */
+/* 「지갑 전체」 화면(#screen-cwallet · W04 의 틀) — 잔액 카드 → (결제가 켜졌으면 「충전」 묶음) → 이번 주 무료 → 토큰 받는 법(줄마다 누르면 그 일 · W05) → 최근 내역(W03).
+   🔴 차단한 사람은 여기 두지 않는다 — 지갑과 상관없다(S8 · D5 → 지갑 시트 맨 밑 작은 줄이 임시 자리) · 넓은 외곽선 단추(인증·제보 올리기 · 나를 초대한 친구 적기)는 줄에 흡수했다(W05) ·
+      묶음 이름은 지갑 시트와 같은 글자(「이번 주 무료」 · 「토큰 받는 법」 — R8 검토: 지갑 전체만 「이번 주 무료 신청」이었다 · 묶음에 신청이 아닌 「과팅 글 열기」도 든다) */
 function scWalletOpen(from) { scNav('cwallet', { key: 'wallet', draw: (o) => scDrawWalletPage(o), from }); }
 /* 결제가 켜졌을 때 「충전」 묶음으로(잔액 카드의 「충전」 — 지갑 시트에서 눌렀으면 지갑 전체를 열고 그리로) */
 function scPayFocus() { const h = document.getElementById('cwallet-pay-h'); if (h) h.focus(); }
@@ -1730,7 +1738,7 @@ async function scDrawWalletPage(o) {
     ${scBalanceHtml(w)}
     ${scCanPay(w) ? `<h3 class="sc-h" id="cwallet-pay-h" tabindex="-1">충전</h3><div class="sc-packs">${w.packs.map((p) =>
       `<button type="button" class="btn btn-outline" data-sc="buy-pack" data-key="${esc(p.key)}">${esc(p.label)} · ${Number(p.price_krw).toLocaleString('ko-KR')}원</button>`).join('')}</div>` : ''}
-    ${kinds.length ? `<h3 class="sc-h">이번 주 무료 신청</h3><div class="sc-rows">${kinds.map((k) => scFreeRowHtml(k, true)).join('')}</div>` : ''}
+    ${kinds.length ? `<h3 class="sc-h">이번 주 무료</h3><div class="sc-rows">${kinds.map((k) => scFreeRowHtml(k, true)).join('')}</div>` : ''}
     ${earn.length ? `<h3 class="sc-h">토큰 받는 법</h3><div class="sc-rows">${earn.map(scEarnRowHtml).join('')}</div>` : ''}
     ${scInviteCan() ? '<p class="sc-subact"><button type="button" class="btn-link" data-sc="invite-open">나를 초대한 친구 적기</button></p>' : ''}
     <h3 class="sc-h">최근 내역</h3>

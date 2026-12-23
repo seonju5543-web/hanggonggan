@@ -3,10 +3,12 @@
    커뮤니티 화면 검사를 분야별로 나눈 한 파일(2026-12-23) — 공용 준비(가짜 서버 · 앱 사본 · 브라우저 손잡이 · [10] 셈)와 나눈 까닭·파일 목록은 verify/social-harness.js 한 곳.
 
    보는 것
-     [8] 지갑 — (R2) 탭이 아니라 머리줄 알약 → 그 자리 지갑 시트(W11 — 닫아도 탭·목록 그대로) → 「지갑 전체」 #screen-cwallet · 티켓 · 사진은 다시 그려 내 폴더로만
+     [8] 지갑 — (R2) 탭이 아니라 머리줄 알약 → 그 자리 지갑 시트(W11 — 닫아도 탭·목록 그대로) → 「지갑 전체」 #screen-cwallet · 티켓 · 사진은 다시 그려 내 폴더로만 ·
+         (R8 검토) 지갑 시트와 지갑 전체의 묶음 이름이 같다(「이번 주 무료」 · 「토큰 받는 법」)
      (재설계 R8 · 지갑 P0 — synthesis 4-5 · 6절 8번)
      [8-1] 잔액 카드(W01) — 누르는 알약 「맡긴 토큰 3 ›」·「맡긴 신청 1 ›」·「확인 중 1 ›」 · 없으면 숫자만 · 알약 누르는 자리 44px · 결제가 켜진 날 「충전」 하나(꾸러미는 카드 밖 · 주문 0건)
-     [8-2] 맡긴 토큰 시트(W02) — 어디에 얼마 · 언제 돌아오나 · 요청 셋 · 「거두기」·「물리기」 두 번 · 그 줄이 빠지고 초점은 다음 줄/제목 · 돌아온 만큼만 말한다 · 줄 → 그 글 → ‹ = 이 시트(그 줄로 초점) · 빈 꼴 · 못 받음 · 같은 글의 영입 제안 둘(생긴 때로 잇는다)
+     [8-2] 맡긴 토큰 시트(W02) — 어디에 얼마 · 언제 돌아오나 · 요청 셋 · 「거두기」·「물리기」 두 번 · 그 줄이 빠지고 초점은 다음 줄/제목 · 돌아온 만큼만 말한다 · 줄 → 그 글 → ‹ = 이 시트(그 줄로 초점) · 빈 꼴 · 못 받음 · 같은 글의 영입 제안 둘(생긴 때로 잇는다) ·
+         (R8 검토) 머리 구석 「토큰 3」(줄 수 「3개」 아님) · 단추 있는 줄은 › 없이 · 지원은 생긴 때가 어긋나도 그 지원과 · 짝이 빠진 영입 제안은 꼬리표·값만(다른 제안을 거두지 않는다)
      [8-3] 내역 한 줄(W03) — 날짜 칸(그날 첫 줄에만) · 「무엇 · 어느 글」(20자 말줄임) · 맡김의 끝 상태 · 무료 맡김 0 줄 · 갈 곳 있는 줄만 › · 제목은 창마다 한 번 · 줄 → 그 자리 → ‹ = 그 줄 · 늦은 내역
      [8-4] 받는 법(W05) — 누르면 그 일 · 「하루 n번 · 오늘 m번」·「오늘 다 받았어요」·「받았어요」 · 길 없는 규칙·새 규칙 숨김 · 넓은 단추 없음 · 초대 적기는 14일 안 작은 글자 단추
      [8-5] 올린 인증·제보(W06) — 「확인 중 n ›」 → 상태 줄(확인 중 · 들어왔어요 · 반려 · 까닭) · 빈 꼴 · 못 받음
@@ -29,6 +31,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
     await page.waitForTimeout(700);
 
     console.log('\n[8] 지갑');
+    let sheetHeads = null;   // 지갑 시트의 묶음 머리 글자 — 지갑 전체와 같은 이름인지 아래에서 견준다(R8 검토 ③)
     {
       /* 지갑은 탭이 아니다(D4) — 머리줄 토큰 알약 → 그 자리 지갑 시트(W11). 팀 모집 탭에서 열고 닫아도 탭 그대로 · 목록을 다시 받거나 그리지 않는다
          (앞 절이 빨개져 다른 화면에 남았어도 여기서부터 이어 돌게 — 커뮤니티 · 팀 모집 탭에서 시작한다) */
@@ -43,6 +46,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       await page.click('#sc-purse');
       await page.waitForTimeout(500);
       const ws = (await sheetText(page)).replace(/\n+/g, ' ');
+      sheetHeads = await page.$$eval('#detail-sheet [data-sc-wallet] .sc-h', (els) => els.map((e) => e.textContent.trim()));
       ok(/지갑/.test(ws) && /30\s*토큰/.test(ws) && /이번 주 무료/.test(ws) && /토큰 받는 법/.test(ws) && /지갑 전체/.test(ws), '🔴 알약을 누르면 그 자리에 지갑 시트 — 잔액 · 이번 주 무료 · 토큰 받는 법 · 「지갑 전체」(W11)', ws.slice(0, 300));
       eq(await page.$$eval('#detail-sheet .sc-free .sc-pips', (els) => els.map((e) => e.querySelectorAll('i.on').length + '/' + e.querySelectorAll('i').length)), ['1/1', '1/1', '0/2', '1/1'], '… 이번 주 무료 횟수가 점으로(남은 만큼만 진하게)');
       eq(await page.$$eval('#detail-sheet [data-sc="earn"]', (els) => els.map((e) => [e.dataset.key, e.textContent.replace(/\s+/g, ' ').trim()])), [['win.proof', '합격 인증+20›']],
@@ -69,7 +73,11 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
         ['cwallet', '지갑', false, 'cwallet-h', false], '🔴 「지갑 전체」를 누르면 시트가 내려가고 지갑 전체 화면이 열린다(제목에 초점 · 아래 탭은 보인다)');
     }
     const wtext = await page.innerText('#cwallet-body');
-    ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /이번 주 무료 신청/.test(wtext) && /팀 지원\s*매주 2번\s*0번 남음/.test(wtext.replace(/\n+/g, ' ')), '잔액과 이번 주 무료 횟수(종류마다 · 남은 횟수)가 보인다', wtext.slice(0, 300));
+    ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /이번 주 무료/.test(wtext) && /팀 지원\s*매주 2번\s*0번 남음/.test(wtext.replace(/\n+/g, ' ')), '잔액과 이번 주 무료 횟수(종류마다 · 남은 횟수)가 보인다', wtext.slice(0, 300));
+    /* (R8 검토 ③) 같은 묶음은 지갑 시트와 지갑 전체에서 같은 이름이다 — 지갑 전체만 「이번 주 무료 신청」이었다(묶음에 신청이 아닌 「과팅 글 열기」도 든다 · 사양 W11·W15 「이번 주 무료」).
+       묶음 머리 글자를 통째로 견준다(옛 정규식 /이번 주 무료 신청/ 보다 엄격하다 — 한쪽만 바꾸면 빨갛다) */
+    eq([sheetHeads, await page.$$eval('#cwallet-body > h3.sc-h', (els) => els.map((e) => e.textContent.trim()))], [['이번 주 무료', '토큰 받는 법'], ['이번 주 무료', '토큰 받는 법', '최근 내역']],
+      '🔴 (W11 · W15 · R8 검토) 지갑 시트와 지갑 전체의 묶음 이름이 같다 — 「이번 주 무료」 · 「토큰 받는 법」(지갑 전체는 그 밑에 「최근 내역」)');
     eq(await page.$$eval('#cwallet-body .sc-free .sc-pips', (els) => els.map((e) => e.querySelectorAll('i.on').length + '/' + e.querySelectorAll('i').length)), ['1/1', '1/1', '0/2', '1/1'], '… 무료 횟수가 점으로도 보인다(남은 만큼만 진하게)');
     ok(/학교 확인 완료/.test(wtext) && /\+30/.test(wtext), '토큰 받는 방법과 최근 내역이 보인다');
     ok(!/토큰 구매|원\b/.test(wtext) || !/pack/.test(wtext), '묶음이 꺼져 있으면 사는 단추가 없다');
@@ -210,19 +218,21 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       const rowsOf = () => page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet .sc-hold')).map((r) => {
         const go = r.querySelector('[data-sc="hold-go"]'), act = r.querySelector('[data-sc="hold-act"]');
         return { go: go ? go.dataset.hold : null, tag: (r.querySelector('.sc-tag') || {}).textContent || '', title: (r.querySelector('.sc-hold-top b') || {}).textContent || '',
-          line: (r.querySelector('small') || {}).textContent || '', act: act ? act.textContent : null, desc: act ? act.getAttribute('aria-describedby') : null };
+          line: (r.querySelector('small') || {}).textContent || '', act: act ? act.textContent : null, desc: act ? act.getAttribute('aria-describedby') : null,
+          chev: !!(go && go.querySelector('.sc-go')) };   // 줄로 가는 › 를 달았나(R8 검토 ② — 거두기·물리기가 있는 줄은 › 없이)
       }));
       const headOf = () => page.evaluate(() => [((document.querySelector('#detail-sheet .sc-sheet-head .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#detail-sheet .sc-sheet-head .sc-now') || {}).textContent || '').trim()]);
       const view = [await headOf(), await page.evaluate(() => !!document.querySelector('#detail-sheet [data-sc="back"]')), await page.evaluate(() => !!window.__xss)];
       const rows = await rowsOf();
       const asked = received.slice(q0).filter((r) => /^\/rest\/v1\/(ticket_holds|team_offers_v|gating_posts_v)$/.test(r.path)).map((r) => r.path.slice(9)).sort();
-      eq([view, rows.length, asked], [[['맡긴 토큰', '3개'], true, false], 2, ['gating_posts_v', 'team_offers_v', 'ticket_holds']],
-        '🔴 (W02) 「맡긴 토큰 3 ›」 → 맡긴 토큰 시트 — 머리 「맡긴 토큰 · 3개」 · 줄 둘 · 지갑 시트에서 왔으니 「돌아가기」 · 요청 셋(맡긴 값 · 보낸 신청 · 내 과팅)');
+      /* 머리 구석은 「토큰 3」 — 맡긴 토큰의 합이다(줄은 둘 · 하나는 무료). 「3개」로 쓰면 줄 수로 읽혔다(R8 검토 ① · 잔액 카드 알약 「맡긴 토큰 3」과 같은 셈) */
+      eq([view, rows.length, asked], [[['맡긴 토큰', '토큰 3'], true, false], 2, ['gating_posts_v', 'team_offers_v', 'ticket_holds']],
+        '🔴 (W02) 「맡긴 토큰 3 ›」 → 맡긴 토큰 시트 — 머리 「맡긴 토큰 · 토큰 3」(줄 수 「3개」가 아니다) · 줄 둘 · 지갑 시트에서 왔으니 「돌아가기」 · 요청 셋(맡긴 값 · 보낸 신청 · 내 과팅)');
       const [g, t] = rows;
-      ok(g && g.go === 'gating:61' && g.tag === '과팅 참가' && g.title === '학팅 3:3 · 서울대학교' && /^무료 1번 맡김 · 안 되면 돌아와요 · \d{1,2}\.\d{2}까지$/.test(g.line) && g.act === '물리기',
-        '… 과팅 참가 줄 — 「학팅 3:3 · 서울대학교」 / 「무료 1번 맡김 · 안 되면 돌아와요 · M.DD까지」 · 「물리기」', g);
-      ok(t && t.go === 'team:31' && t.tag === '팀 지원' && t.title === `디자이너 구해요 ${HOSTILE}` && /^토큰 3 맡김 · \d{1,2}\.\d{2} \d{2}:\d{2}까지 답 없으면 돌아와요$/.test(t.line) && t.act === '거두기' && !!t.desc,
-        '… 팀 지원 줄 — 글 제목(남이 쓴 글자는 글자 그대로) / 「토큰 3 맡김 · 12.25 14:20까지 답 없으면 돌아와요」 · 「거두기」(낭독기에는 무엇을 거두는지 — 그 줄 제목)', t);
+      ok(g && g.go === 'gating:61' && g.tag === '과팅 참가' && g.title === '학팅 3:3 · 서울대학교' && /^무료 1번 맡김 · 안 되면 돌아와요 · \d{1,2}\.\d{2}까지$/.test(g.line) && g.act === '물리기' && g.chev === false,
+        '… 과팅 참가 줄 — 「학팅 3:3 · 서울대학교」 / 「무료 1번 맡김 · 안 되면 돌아와요 · M.DD까지」 · 「물리기」(줄 안에 단추가 있으면 › 없이 — 「› 물리기」 한 덩어리로 읽혔다 · 「게시판 ›」 시트 꼴)', g);
+      ok(t && t.go === 'team:31' && t.tag === '팀 지원' && t.title === `디자이너 구해요 ${HOSTILE}` && /^토큰 3 맡김 · \d{1,2}\.\d{2} \d{2}:\d{2}까지 답 없으면 돌아와요$/.test(t.line) && t.act === '거두기' && !!t.desc && t.chev === false,
+        '… 팀 지원 줄 — 글 제목(남이 쓴 글자는 글자 그대로) / 「토큰 3 맡김 · 12.25 14:20까지 답 없으면 돌아와요」 · 「거두기」(낭독기에는 무엇을 거두는지 — 그 줄 제목 · › 없이)', t);
       /* 거두기 — 두 번(scArm) · 그 줄이 빠지고 · 알림은 지갑이 실제로 는 만큼 · 머리줄 숫자 · 초점은 남은 줄 */
       const c0 = rpcs('team_offer_cancel').length;
       await page.click('#detail-sheet [data-sc="hold-act"][data-k="cancel"]');
@@ -251,12 +261,16 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       await page.waitForTimeout(700);
       eq(await page.evaluate(() => [!!document.querySelector('#detail-sheet.show [data-sc-wallet]'), document.querySelectorAll('#detail-sheet [data-sc-balance] [data-sc="holds-open"]').length]), [true, 0],
         '… 「돌아가기」 → 지갑 시트(맡긴 것이 없으니 「맡긴 토큰」 알약도 없다)');
-      /* 줄 → 그 글 화면 → ‹ = 이 시트가 다시 뜨고 초점은 누른 줄(마지막으로 받은 것을 바로 그린다) */
+      /* 줄 → 그 글 화면 → ‹ = 이 시트가 다시 뜨고 초점은 누른 줄(마지막으로 받은 것을 바로 그린다).
+         (R8 검토) 이 맡긴 값은 일부러 생긴 때를 지원(82 · now)과 다르게 둔다 — 지원은 글마다 기다리는 것 하나라(서버 team_offers_one_waiting) 같은 때가 아니어도 그 지원과 잇는다
+         (첫 후보로 물러나기는 지원만 · 영입 제안은 같은 때만 — 아래 「짝이 빠진 영입 제안」) */
       st.applied = { message: '디자인 해요', role: '디자인', expires: inH(30) };
-      st.holds = [{ id: 503, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'held', created_at: now }];
+      st.holds = [{ id: 503, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'held', created_at: ago(1) }];
       await openWallet();
       await page.click('#detail-sheet [data-sc="holds-open"]');
       await page.waitForTimeout(900);
+      eq(await page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet [data-sc="hold-act"]')).map((b) => [b.dataset.k, Number(b.dataset.id)])), [['cancel', 82]],
+        '🔴 (W02 · R8 검토) 지원은 생긴 때가 어긋나도 그 글에 보낸 기다리는 지원(하나뿐)과 잇는다 — 「거두기」는 그 지원(82)');
       await tapJs('#detail-sheet [data-sc="hold-go"][data-hold="team:31"]');
       await page.waitForTimeout(1000);
       const inPost = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show')]);
@@ -292,6 +306,18 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       const scoutIds = await page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet [data-sc="hold-act"]')).map((b) => Number(b.dataset.id)));
       const scoutWant = await page.evaluate(([a, b]) => [['영입 제안', `토큰 1 맡김 · ${tmDate(b, true, true)}까지 답 없으면 돌아와요`, '거두기'], ['영입 제안', `토큰 2 맡김 · ${tmDate(a, true, true)}까지 답 없으면 돌아와요`, '거두기']], [eA, eB]);
       eq([scouts, scoutIds], [scoutWant, [92, 91]], '🔴 (W02) 같은 글에서 보낸 영입 제안 둘 — 줄마다 생긴 때가 같은 제안과 잇는다(그 제안의 기한 · 「거두기」는 그 제안)');
+      /* (R8 검토) 짝이 목록에 없는 영입 제안 — 첫 줄(512)의 짝(92)은 그새 답을 받아 기다리는 신청이 아니다(신청 60개 창 밖이어도 같다).
+         옛 판은 첫 후보(91)로 물러나 그 줄에 91 의 기한을 찍고 「거두기」가 91(다른 사람에게 보낸 제안)을 거뒀다 → 짝을 못 찾은 줄은 꼬리표 · 값만(기한 · 거두기 없음 · › 로 그 글) ·
+         91 은 제 짝(511 — 같은 때)의 줄에만 */
+      st.offers = [scoutOf(91, tA, eA, '가온'), Object.assign(scoutOf(92, tB, eB, '나리'), { status: 'accepted', answered_at: now })];
+      await page.evaluate(() => { sc.holdsLast = null; scHoldsOpen(null); });
+      await page.waitForTimeout(900);
+      const lone = (await rowsOf()).map((r) => [r.go, r.tag, r.title, r.line, r.act, r.chev]);
+      const loneIds = await page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet [data-sc="hold-act"]')).map((b) => Number(b.dataset.id)));
+      const loneWant = await page.evaluate((a) => [['team:33', '영입 제안', '', '토큰 1 맡김', null, true],
+        ['team:33', '영입 제안', '내 팀 글', `토큰 2 맡김 · ${tmDate(a, true, true)}까지 답 없으면 돌아와요`, '거두기', false]], eA);
+      eq([lone, loneIds], [loneWant, [91]],
+        '🔴 (W02 · R8 검토) 짝이 목록에 없는 영입 제안은 다른 제안과 짝짓지 않는다 — 그 줄은 꼬리표 · 값만(기한 · 「거두기」 없음 · › 로 그 글) · 「거두기」는 같은 때의 짝이 있는 줄에만(첫 후보로 물러나기는 지원만)');
       await closeIt();
       delete st.offers;
       st.applied = keepApplied;
@@ -337,7 +363,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
         ['DIV', null, days[0], '', '학교 확인 완료', null, '+30', false],
         ['BUTTON', 'post:13', days[1], '', '합격 후기 열람 · 합격 후기 잠긴 글', '11:00', '−3', true],
         ['BUTTON', 'gating:61', '', days[1], `과팅 참가 · ${G}`, '10:00 · 기다리는 중', '−4', true],
-        ['BUTTON', 'team:31', '', days[1], `팀 지원 · ${clip(T, 20)}`, '09:30 · 돌아옴', '+3', true],
+        ['BUTTON', 'team:31', '', days[1], `팀 지원 · ${clip(T, 20)}`, '09:30 · 돌려받음', '+3', true],   // (R8 검토 ④) 돌려받은 줄도 맡김 줄과 같은 낱말 「돌려받음」 — 같은 일의 짝
         ['BUTTON', 'team:31', '', days[1], `팀 지원 · ${clip(T, 20)}`, '09:00 · 돌려받음', '−3', true],
         ['BUTTON', 'post:11', days[2], '', `베스트 글 · ${clip(P11, 20)}`, '20:00', '+10', true],
         ['DIV', null, '', days[2], '매칭 추가 신청', '19:00', '−5', false],
@@ -349,7 +375,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
         ['DIV', null, '', days[3], '합격 후기 작성', '09:00', '+15', false],
       ];
       eq(got.map((r) => r.slice(0, 5).concat(r[5] && /^\d{2}:\d{2}$/.test(r[5]) && !r[1] && r[4] === '학교 확인 완료' ? [null] : [r[5]], r.slice(6))), want,
-        '🔴 (W03) 내역 한 줄 — 날짜 칸은 그날 첫 줄에만(나머지는 낭독기에만) · 「무엇 · 어느 글」(글 제목 20자 말줄임 · 남이 쓴 글자는 글자 그대로) · 「시각 · 끝 상태」(맡김 = 기다리는 중·쓰임·돌려받음 · 돌려받은 줄 = 돌아옴) · 무료로 맡긴 것도 0 줄(「무료 1번」) · 갈 곳 있는 줄만 단추 + ›(댓글·매칭 추가·길 없는 적립·안 보이는 글은 없음 — 이름표만)');
+        '🔴 (W03) 내역 한 줄 — 날짜 칸은 그날 첫 줄에만(나머지는 낭독기에만) · 「무엇 · 어느 글」(글 제목 20자 말줄임 · 남이 쓴 글자는 글자 그대로) · 「시각 · 끝 상태」(맡김 = 기다리는 중·쓰임·돌려받음 · 돌려받은 줄도 「돌려받음」 — 같은 일의 짝 두 줄이 한 낱말) · 무료로 맡긴 것도 0 줄(「무료 1번」) · 갈 곳 있는 줄만 단추 + ›(댓글·매칭 추가·길 없는 적립·안 보이는 글은 없음 — 이름표만)');
       ok(!(await page.evaluate(() => !!window.__xss)), '… 남이 쓴 글 제목의 태그가 화면에서 돌지 않는다(esc)');
       const asks = (v) => received.slice(q0).filter((r) => r.path === '/rest/v1/' + v && /(?:^|&)id=in\.\(/.test(r.query)).map((r) => ((r.query.match(/id=in\.\(([^)]*)\)/) || [])[1] || '').split(',').map(Number).sort((a, b) => a - b).join(','));
       eq([asks('cm_posts_v'), asks('team_posts_v'), asks('gating_posts_v'), asks('ticket_holds')], [['11,13,999'], ['31'], ['61'], ['501,504']],
