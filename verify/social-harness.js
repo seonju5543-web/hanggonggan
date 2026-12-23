@@ -84,6 +84,11 @@ st.tmFilterSet = false; st.cards = null; st.myOpen = null; st.scoutCompose = fal
 /* (재설계 R9a · 대화 P1) alone: 방 45(상대가 나가 나만 남은 방 — 「대화 상대 없음」) · roomFirst: 방 46(내 말이 하나도 없는 첫 매칭 방 — 「차단 · 신고」 막대 · 2인 · 남의 말 셋) ·
    manyRooms: 목록에 방을 이만큼 더(번호 500 부터 · 모두 팀 방 — 「방 다섯 이상이면 칩」) · fail 은 delay 를 따른다(늦게 실패하는 보내기 — 덮인 사이 실패) */
 st.alone = false; st.roomFirst = false; st.manyRooms = 0;
+/* (재설계 R9b · 과팅 P1) gtFilterSet: 걸러 보기 글 일곱(51~57 — 과팅·학팅 · 2:2·3:3·4:4 · 평일·주말·협의)을 목록에 더한다(GPOST61 과 함께 여덟 — 칩이 선다 · mode=eq · size=eq/gte · when_pref=in · status=eq · id=neq 를 진짜 창처럼 따른다) ·
+   gtOpened: 자리 71(다온)이 열린 프로필(사진 · 소개 — 값을 낸 뒤 · 남의 사진 표식 GT-14) · gtSimilarNone: 비슷한 글 물음(mode=eq & size=eq & id=neq)이 빈 목록 */
+st.gtFilterSet = false; st.gtOpened = false; st.gtSimilarNone = false;
+/* (재설계 R9b · 지갑 P1) noLedgerBase: 장부의 첫 줄(학교 확인 +30)을 뺀다(받은 내역이 없는 칩 · 섞임 차례를 재는 데) */
+st.noLedgerBase = false;
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const inH = (h) => new Date(Date.now() + h * 3600000).toISOString();   // 앞으로 h 시간 — 답 기한 · 모집 마감(재설계 R5)
 /* 앞으로 n 날의 낮 12시(이 기기 시각) — D-day 가 자정 언저리에 돌려도 「D-n」 그대로다 */
@@ -108,7 +113,8 @@ const GPOST61 = () => Object.assign({ id: 61, nickname: '다온', school: '서�
 const SEATS61 = () => {
   const g = st.gt61 || {};
   const me = g.my_status ? [{ id: 79, side: g.my_side || 'guest', status: g.my_status, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: true, opened: true, intro: '영화 좋아해요', tags: ['영화'], photo_path: null, has_photo: false, photo_id: 1 }] : [];
-  return [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 },
+  return [st.gtOpened ? { id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: true, intro: '보드게임 좋아해요', tags: ['보드게임'], photo_path: 'gating/22222222-3333-4444-8555-666666666666/1.jpg', has_photo: true, photo_id: 7 }
+    : { id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 },
     { id: 72, side: 'host', status: 'joined', nickname: '유나', school: '서울대학교', dept: '경제학부', class_year: 24, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 8 }, ...me];
 };
 /* 방 42 의 원래 글 — 성사된 3:3 학팅(앉은 사람에게 보인다 · R6) */
@@ -117,6 +123,10 @@ const GPOST66 = () => ({ id: 66, nickname: '다온', school: '서울대학교', 
 /* 「더 보기」를 재는 채움 글(번호가 클수록 새 글) */
 const fillerGPost = (id) => ({ id, nickname: '채움', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: `채움 과팅 ${id}`, price: 0, status: 'open',
   created_at: now, expires_at: inDays(10), mine: false, host_joined: 1, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0, my_invited: false });
+/* (재설계 R9b · GT-15 · GT-17) 걸러 보기 글 일곱 — 51 과팅 2:2 평일 · 52 학팅 2:2 주말 낮 · 53 학팅 3:3 주말 저녁 · 54 학팅 3:3 협의 · 55 과팅 4:4 평일 · 56 학팅 3:3 주말 저녁 · 57 학팅 3:3 평일
+   (61 과 같은 학팅 3:3 이 넷 — 「비슷한 글」은 셋까지) */
+const GT_FILTER_POSTS = () => [[51, 'gwating', 2, 'weekday_eve'], [52, 'hakting', 2, 'weekend_day'], [53, 'hakting', 3, 'weekend_eve'], [54, 'hakting', 3, 'any'], [55, 'gwating', 4, 'weekday_eve'], [56, 'hakting', 3, 'weekend_eve'], [57, 'hakting', 3, 'weekday_eve']]
+  .map(([id, mode, size, when]) => Object.assign(fillerGPost(id), { mode, size, when_pref: when, body: `걸러 보기 글 ${id}`, nickname: '거름', school: '연세대학교', dept: '경영학과', area: id % 2 ? '신촌' : '' }));
 const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders|ticket_holds|earn_claims)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
@@ -370,6 +380,7 @@ const VIEWS = {
       ...(st.gtNone ? [] : [GPOST61()]),
       ...(st.gtMatched && want !== '66' ? [GPOST66()] : []),
       ...Array.from({ length: st.gtMany || 0 }, (_, i) => fillerGPost(1000 - i)),
+      ...(st.gtFilterSet ? GT_FILTER_POSTS() : []),
     ];
     /* (R3) 내가 연 2:2 — 상대 팀 한 자리만 남았고 신청이 둘(받으면 성사 · 확인 시트 S10 · GT-09) · (R6) 방 42 의 원래 글 66(성사) · (R7) 막 연 글 62 — 번호로만 */
     if (want === '65') all.push({ id: 65, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: '2:2 과팅', price: 2, status: 'open',
@@ -378,8 +389,15 @@ const VIEWS = {
     if (want === '62' && !st.gtClosed.includes(62)) all.push({ id: 62, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, open_mates: false, when_pref: 'any', area: '', body: '3:3 과팅 해요', price: 10, status: 'open',
       created_at: now, expires_at: inDays(14), mine: true, host_joined: 1, guest_joined: 0, my_status: 'joined', my_side: 'host', my_seat: 96, room_id: null, waiting: 0, my_invited: false });
     const ins = ((q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1] || '').split(',').filter(Boolean).map(Number);   // (R8) 지갑 내역의 과팅 글 이름
+    /* (R9b · GT-15 · GT-17) 걸러 보기 · 비슷한 글 — mode=eq · size=eq/gte · when_pref=in.(…) · status=eq · id=neq 를 진짜 창처럼 */
+    const mode = (q.match(/(?:^|&)mode=eq\.([a-z]+)/) || [])[1], sizeEq = Number((q.match(/(?:^|&)size=eq\.(\d+)/) || [])[1] || 0), sizeGte = Number((q.match(/(?:^|&)size=gte\.(\d+)/) || [])[1] || 0);
+    const when = ((q.match(/(?:^|&)when_pref=in\.\(([a-z_,]+)\)/) || [])[1] || '').split(',').filter(Boolean), status = (q.match(/(?:^|&)status=eq\.([a-z]+)/) || [])[1];
+    const neq = Number((q.match(/(?:^|&)id=neq\.(\d+)/) || [])[1] || 0);
+    if (st.gtSimilarNone && neq) return [];
     all = all.filter((p) => !/(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(q) || p.mine || p.my_status != null)
       .filter((p) => (!want || String(p.id) === want) && (!lt || p.id < lt) && (!ins.length || ins.includes(p.id)))
+      .filter((p) => (!mode || p.mode === mode) && (!sizeEq || Number(p.size) === sizeEq) && (!sizeGte || Number(p.size) >= sizeGte) && (!when.length || when.includes(p.when_pref))
+        && (!status || p.status === status) && (!neq || p.id !== neq))
       .sort((a, b) => b.id - a.id);
     return lim ? all.slice(0, lim) : all;
   },
@@ -396,21 +414,38 @@ const VIEWS = {
   gating_requests_v: (q) => (/(?:^|&)room_id=eq\.43(?:&|$)/.test(q) ? [{ id: 7, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: now, expires_at: now, room_id: 43 }]
     : /(?:^|&)room_id=eq\.46(?:&|$)/.test(q) ? [{ id: 8, headcount: 2, want_school: 'any', when_pref: 'weekday_eve', status: 'matched', created_at: now, expires_at: now, room_id: 46 }] : (st.gtReqs || [])),   // (R6) 매칭 방 43 · (R9a) 46 의 내 요청
   my_blocks_v: () => [],
+  /* (R9b · W04 · W20) 진짜 표처럼 — id=gt · id=lt · or=(d_paid.gt.0,d_free.gt.0)(받음) · or=(d_paid.lt.0,d_free.lt.0)(씀) · created_at=gte(이번 달) · 차례 · limit */
   token_ledger: (q) => {
-    const all = [{ id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', created_at: now }, ...(st.ledgerMore || [])];
-    const after = Number((q.match(/(?:^|&)id=gt\.(\d+)/) || [])[1] || 0);
-    const rows = all.filter((r) => r.id > after);
-    return /order=id\.desc/.test(q) ? rows.slice().sort((a, b) => b.id - a.id) : rows;
+    const all = [...(st.noLedgerBase ? [] : [{ id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', ref: 'once', created_at: now }]), ...(st.ledgerMore || [])];
+    const after = Number((q.match(/(?:^|&)id=gt\.(\d+)/) || [])[1] || 0), before = Number((q.match(/(?:^|&)id=lt\.(\d+)/) || [])[1] || 0);
+    const lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0), since = (q.match(/(?:^|&)created_at=gte\.([^&]+)/) || [])[1];
+    const sign = /(?:^|&)or=\(d_paid\.gt\.0,d_free\.gt\.0\)/.test(q) ? 1 : /(?:^|&)or=\(d_paid\.lt\.0,d_free\.lt\.0\)/.test(q) ? -1 : 0;
+    let rows = all.filter((r) => r.id > after && (!before || r.id < before) && (!since || Date.parse(r.created_at) >= Date.parse(since))
+      && (!sign || (sign > 0 ? (Number(r.d_paid) > 0 || Number(r.d_free) > 0) : (Number(r.d_paid) < 0 || Number(r.d_free) < 0))));
+    rows = /order=id\.desc/.test(q) ? rows.slice().sort((a, b) => b.id - a.id) : rows.slice().sort((a, b) => a.id - b.id);
+    return lim ? rows.slice(0, lim) : rows;
   },
   /* (재설계 R8 · W02 · W03) 맡긴 값 — 진짜 표처럼 묻는 꼴을 따른다: status=eq. · free_week=not.is.null(무료로 맡긴 것) · id=in.(…)(맡김 줄의 끝 상태) · 번호 내림차순 */
   ticket_holds: (q) => {
     const status = (q.match(/(?:^|&)status=eq\.([a-z]+)/) || [])[1];
     const ins = ((q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1] || '').split(',').filter(Boolean).map(Number);
-    return (st.holds || []).filter((h) => (!status || h.status === status) && (!/(?:^|&)free_week=not\.is\.null(?:&|$)/.test(q) || h.free_week) && (!ins.length || ins.includes(h.id)))
+    const before = Number((q.match(/(?:^|&)id=lt\.(\d+)/) || [])[1] || 0), lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);   // (R9b · W04) 이어 받기
+    const rows = (st.holds || []).filter((h) => (!status || h.status === status) && (!/(?:^|&)free_week=not\.is\.null(?:&|$)/.test(q) || h.free_week) && (!ins.length || ins.includes(h.id)) && (!before || h.id < before))
       .slice().sort((a, b) => b.id - a.id);
+    return lim ? rows.slice(0, lim) : rows;
   },
   /* (R8 · W06) 올린 인증·제보 — 내 것만(진짜 표는 자기 행 정책) · 번호 내림차순 */
-  earn_claims: () => (st.claims || []).slice().sort((a, b) => b.id - a.id),
+  /* (R9b · W06) 새 소식의 심사 결과 — status=in.(…) · reviewed_at=gt.<글자 그대로>(마이크로초까지) · reviewed_at=not.is.null · order=reviewed_at.asc/desc · limit */
+  earn_claims: (q) => {
+    const sts = ((q.match(/(?:^|&)status=in\.\(([a-z,]+)\)/) || [])[1] || '').split(',').filter(Boolean);
+    const gt = (q.match(/(?:^|&)reviewed_at=gt\.([^&]+)/) || [])[1], lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
+    const usec = (t) => { const m = String(t || '').match(/\.(\d+)/); return Date.parse(t) * 1000 + (m ? Number((m[1] + '000000').slice(3, 6)) : 0); };   // 밀리초 밑(마이크로초)까지
+    let rows = (st.claims || []).filter((c) => (!sts.length || sts.includes(c.status)) && (!/(?:^|&)reviewed_at=not\.is\.null/.test(q) || c.reviewed_at)
+      && (!gt || (c.reviewed_at && usec(c.reviewed_at) > usec(gt))));
+    rows = /order=reviewed_at\.asc/.test(q) ? rows.slice().sort((a, b) => usec(a.reviewed_at) - usec(b.reviewed_at))
+      : /order=reviewed_at\.desc/.test(q) ? rows.slice().sort((a, b) => usec(b.reviewed_at) - usec(a.reviewed_at)) : rows.slice().sort((a, b) => b.id - a.id);
+    return lim ? rows.slice(0, lim) : rows;
+  },
   unlocks: () => (st.unlocked ? [{ ref: 'x' }] : []),
   member_badges: () => [],
 };
@@ -494,6 +529,8 @@ function startFake() {
           return send(200, { ok: true, school: '한국외국어대학교' });
         }
         if (p.startsWith('/storage/v1/object/social-private/')) return send(200, { Key: p });
+        /* (R9b · GT-14 · GT-19) 사진 보기 — 내 토큰으로 받는 비공개 사진은 작은 PNG 한 장(진짜 Storage 처럼 그림으로 · 앱이 그림판에 그린다) */
+        if (p.startsWith('/storage/v1/object/authenticated/social-private/')) { res.writeHead(200, Object.assign({ 'content-type': 'image/png' }, cors)); return res.end(PNG); }
         const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
         if (m && st.fail === m[1]) {   // (R9a) 못 받는 답도 delay 만큼 늦게 — 늦게 실패하는 보내기(덮인 사이 · 다시 받는 사이)
           st.fail = null; const msg = st.failMsg || 'claim_exists'; st.failMsg = null;

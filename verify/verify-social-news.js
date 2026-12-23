@@ -12,7 +12,7 @@
 
    실행: CHROME_PATH=... node verify/verify-social-news.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
    ───────────────────────────────────────────────────────────────────── */
-const { ok, eq, UID, received, st, now, runSocial } = require('./social-harness.js');
+const { ok, eq, UID, received, st, now, ago, runSocial } = require('./social-harness.js');
 
 runSocial({ title: '커뮤니티 화면 검증 — 새 소식', fill: ['verified', 'board', 'gating', 'chat', 'prep'], minSent: 25 }, async ({ onPort, errors, newPage, settle }) => {
     /* ───────────── [14] 새 소식 (재설계 R3 · synthesis S12) ───────────── */
@@ -146,5 +146,108 @@ runSocial({ title: '커뮤니티 화면 검증 — 새 소식', fill: ['verified
       await ictx.close();
       eq([made0 >= 1, made1 - made0, f1 - f0 >= 2], [true, 0, true],
         '🔴 (S12 · R3 검토) 새 소식 확인 고리는 하나 — 확인이 기다리는 사이 커뮤니티를 다시 열어도 확인 타이머가 더 서지 않는다 · 한 번 넘어져도 확인은 이어진다', [made0, made1, f0, f1]);
+    }
+    {
+      /* ───────────── (재설계 R9b · W06 · W10) 심사 결과 · 돌아온 토큰 — 커뮤니티를 열 때 알림 하나 ───────────── */
+      console.log('\n[14-2] 심사 결과 · 돌아온 토큰 — 열 때 알림 하나 · 내가 거둔 것은 새 소식이 아니다 (W06 · W10 · 재설계 R9b)');
+      const CL0 = '2026-12-20T09:00:00.123456+00:00', CL1 = '2026-12-22T10:00:00.5+00:00';
+      st.offers = null; st.cmMine = null;
+      st.claims = [
+        { id: 9, kind: 'win_proof', title: '표본 장학 합격', status: 'approved', reason: null, tokens: 20, created_at: ago(60 * 24 * 3), reviewed_at: CL1 },
+        { id: 8, kind: 'link_tip', title: '새 장학 게시판', status: 'rejected', reason: '이미 있어요', tokens: 0, created_at: ago(60 * 24 * 4), reviewed_at: CL0 },   // 본 것 — 마이크로초까지 같은 때(다시 알리지 않는다)
+      ];
+      st.ledgerMore = [{ id: 2, d_paid: 0, d_free: 20, reason: 'earn:win.proof', ref: 'claim:9', created_at: now }];
+      const toastOf = (pg) => pg.evaluate(() => [document.getElementById('toast').classList.contains('show'), ((document.querySelector('#toast .toast-head') || {}).textContent || '') + ' · ' + ((document.querySelector('#toast .toast-sub') || {}).textContent || ''),
+        ((document.querySelector('#toast .toast-undo') || {}).textContent || ''), ((document.querySelector('#toast .toast-ico') || { dataset: {} }).dataset.tone || '')]);
+      const seenOf = (pg) => pg.evaluate((u) => { try { const o = JSON.parse(localStorage.getItem('sc-seen:' + u) || 'null'); return o && [o.led, o.cl]; } catch (e) { return 'bad'; } }, UID);
+      const { ctx: wctx, page: wp } = await newPage(true);
+      wp.on('pageerror', (e) => errors.push('PAGEERROR([14-2]): ' + e.message));
+      await wp.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(wp);
+      await wp.evaluate(([u, cl]) => localStorage.setItem('sc-seen:' + u, JSON.stringify({ v: 1, cm: {}, tm: {}, gt: {}, led: 1, cl })), [UID, CL0]);
+      /* 머리줄 알약의 톡(scBump — 0.4초 뒤 꺼진다)을 잡아 둔다 */
+      const spy = (pg) => pg.evaluate(() => { window.__bumps = []; const orig = window.scBump; window.scBump = (el, dir) => { window.__bumps.push([el && el.id, dir || '']); return orig(el, dir); }; });
+      await spy(wp);
+      await wp.click('.nav-item[data-nav="community"]');
+      await wp.waitForTimeout(1300);
+      const t1 = await toastOf(wp);
+      const bump = await wp.evaluate(() => window.__bumps.some(([id, dir]) => id === 'sc-purse' && dir === 'up'));
+      const seen1 = await seenOf(wp);
+      const clQ = received.filter((r) => r.path === '/rest/v1/earn_claims' && /(?:^|&)reviewed_at=gt\./.test(r.query)).pop();
+      if (await wp.$('#toast.show .toast-undo')) await wp.click('#toast .toast-undo');
+      await wp.waitForTimeout(800);
+      const sheet = await wp.evaluate(() => ((document.querySelector('#detail-sheet.show .sheet-title') || {}).textContent || '').trim());
+      await wp.evaluate(() => closeSheet());
+      /* 다음에 열면(같은 기기 · 새 문서) 알리지 않는다 — 본 확인 때·장부 번호가 적혀 있다 */
+      const wp2 = await wctx.newPage();
+      wp2.on('pageerror', (e) => errors.push('PAGEERROR([14-2] 다시): ' + e.message));
+      await wp2.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(wp2);
+      await wp2.click('.nav-item[data-nav="community"]');
+      await wp2.waitForTimeout(1300);
+      const t2 = await toastOf(wp2);
+      /* 글자 — 반려는 「반려되었어요」(알림이 '된 일' ✓ 로 그리지 않는다 · 정보 ⓘ) · 받침에 맞는 「이/가」 */
+      const words = await wp2.evaluate(() => [scNewsClaim({ id: 10, kind: 'link_tip', status: 'rejected' }, 0).text, toastTone(scNewsClaim({ id: 10, kind: 'link_tip', status: 'rejected' }, 0).text),
+        scNewsClaim({ id: 11, kind: 'receipt', status: 'approved' }, 0).text, scNewsClaim({ id: 12, kind: 'fix_report', status: 'approved' }, 0).text, scNewsClaim({ id: 13, kind: 'map_suggest', status: 'rejected' }, 5).text]);
+      await wctx.close();
+      eq([t1, bump, seen1, !!clQ && /reviewed_at=gt\.2026-12-20T09:00:00\.123456\+00:00/.test(clQ.query), sheet, t2[0], words],
+        [[true, '합격 인증이 확인됐어요 · 토큰 20개가 들어왔어요', '보기', 'done'], true, [2, CL1], true, '올린 인증·제보', false,
+          ['새 공고·게시판 제보가 반려되었어요', 'info', '방문 영수증이 확인됐어요', '틀린 정보 알리기가 확인됐어요', '장소 제안이 반려되었어요']],
+        '🔴 (W06 · W10) 그새 확인된 합격 인증 — 열 때 알림 하나 「합격 인증이 확인됐어요 · 토큰 20개가 들어왔어요」(심사로 들어온 장부 줄은 그 소식에 합친다 · 같은 일을 두 번 세지 않는다) · 「보기」 → 올린 인증·제보 · 머리줄 알약이 위로 톡 · 본 확인 때는 서버 글자 그대로(마이크로초까지 — 본 반려는 다시 안 알린다) · 다음에 열면 알림 없음 · 반려는 「반려되었어요」(ⓘ · ✓ 아님) · 받침에 맞는 이/가',
+        [t1, seen1, clQ && clQ.query, words]);
+    }
+    {
+      /* 처음 쓰는 기기(옛 장부 — 확인 때 칸이 없다) — 알리지 않고 맨 끝 확인 때만 적는다 · 확인된 것이 없던 기기는 '0'(그 뒤 첫 확인부터 알린다) */
+      const { ctx: fctx, page: fp } = await newPage(true);
+      fp.on('pageerror', (e) => errors.push('PAGEERROR([14-2] 처음): ' + e.message));
+      await fp.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(fp);
+      await fp.evaluate((u) => localStorage.setItem('sc-seen:' + u, JSON.stringify({ v: 1, cm: {}, tm: {}, gt: {}, led: 2 })), UID);
+      await fp.click('.nav-item[data-nav="community"]');
+      await fp.waitForTimeout(1300);
+      const first = [await fp.evaluate(() => document.getElementById('toast').classList.contains('show')), await fp.evaluate((u) => JSON.parse(localStorage.getItem('sc-seen:' + u)).cl, UID)];
+      await fctx.close();
+      const keep = st.claims;
+      st.claims = [];
+      const { ctx: zctx, page: zp } = await newPage(true);
+      zp.on('pageerror', (e) => errors.push('PAGEERROR([14-2] 0): ' + e.message));
+      await zp.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(zp);
+      await zp.evaluate((u) => localStorage.setItem('sc-seen:' + u, JSON.stringify({ v: 1, cm: {}, tm: {}, gt: {}, led: 2 })), UID);
+      await zp.click('.nav-item[data-nav="community"]');
+      await zp.waitForTimeout(1300);
+      const zero = await zp.evaluate((u) => JSON.parse(localStorage.getItem('sc-seen:' + u)).cl, UID);
+      await zctx.close();
+      st.claims = keep;
+      eq([first, zero], [[false, '2026-12-22T10:00:00.5+00:00'], '0'], '🔴 (W06) 처음 쓰는 기기는 심사 결과를 알리지 않고 맨 끝 확인 때만 적는다 · 확인된 것이 하나도 없던 기기는 「0」(그 뒤 첫 확인부터 알린다)');
+    }
+    {
+      /* W10 — 돌아온 토큰 한 줄이면 「맡긴 토큰 3개가 돌아왔어요 · 팀 지원」 + 「내역」 → 지갑 전체의 받음 칩(초점은 내역 머리) ·
+         🔴 내가 거둔 것(scBackNote 가 방금 말한 것)은 본 장부 번호를 그 뒤로 옮긴다 — 남이 준 적립 줄에서 멈춘다(그것은 다음에 열 때 알린다) */
+      st.ledgerMore = [{ id: 2, d_paid: 0, d_free: 20, reason: 'earn:win.proof', ref: 'claim:9', created_at: now },
+        { id: 3, d_paid: 0, d_free: 3, reason: 'release:team_apply', ref: 'team_post:31', idem: 'release:501', created_at: now }];
+      const { ctx: rctx, page: rp } = await newPage(true);
+      rp.on('pageerror', (e) => errors.push('PAGEERROR([14-2] 돌아옴): ' + e.message));
+      await rp.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(rp);
+      await rp.evaluate((u) => localStorage.setItem('sc-seen:' + u, JSON.stringify({ v: 1, cm: {}, tm: {}, gt: {}, led: 2, cl: '2026-12-22T10:00:00.5+00:00' })), UID);
+      await rp.evaluate(() => { window.__bumps = []; const orig = window.scBump; window.scBump = (el, dir) => { window.__bumps.push([el && el.id, dir || '']); return orig(el, dir); }; });   // 알약 톡 잡기
+      await rp.click('.nav-item[data-nav="community"]');
+      await rp.waitForTimeout(1300);
+      const t = await rp.evaluate(() => [((document.querySelector('#toast .toast-head') || {}).textContent || '') + ' · ' + ((document.querySelector('#toast .toast-sub') || {}).textContent || ''), ((document.querySelector('#toast .toast-undo') || {}).textContent || ''),
+        window.__bumps.some(([id, dir]) => id === 'sc-purse' && dir === 'up')]);
+      if (await rp.$('#toast.show .toast-undo')) await rp.click('#toast .toast-undo');
+      await rp.waitForTimeout(1600);
+      const went = await rp.evaluate(() => [currentScreen, ((document.querySelector('#sc-led-picks .chip[aria-pressed="true"]') || { dataset: {} }).dataset.v || ''), document.activeElement && document.activeElement.id,
+        Array.from(document.querySelectorAll('#sc-ledger .sc-led .sc-row-num')).every((n) => /^\+/.test(n.textContent))]);
+      /* 내가 거뒀다 — 장부에 내 돌려받음(4) 뒤로 남이 준 적립(5) · 본 번호 3 → scBackNote 가 말하고 그 뒤 돌려받음까지만 본 것으로(5 는 남긴다) */
+      st.ledgerMore = [...st.ledgerMore, { id: 4, d_paid: 0, d_free: 2, reason: 'release:gating_join', ref: 'gating_post:61', idem: 'release:502', created_at: now },
+        { id: 5, d_paid: 0, d_free: 10, reason: 'earn:post.best', ref: 'post:11', idem: 'e5', created_at: now }];
+      const own = await rp.evaluate(async () => { scSeenLoad(); sc.seen.led = 3; scSeenSave(); const note = await scBackNote({ t: 0, f: 0, known: true }); await new Promise((r) => setTimeout(r, 600)); return [note, sc.seen.led]; });
+      await rctx.close();
+      st.ledgerMore = []; st.claims = [];
+      eq([t, went, own[0].includes('돌아왔어요'), own[1]], [['맡긴 토큰 3개가 돌아왔어요 · 팀 지원', '내역', true], ['cwallet', 'in', 'cwallet-led-h', true], true, 4],
+        '🔴 (W10) 돌아온 토큰 한 줄 — 「맡긴 토큰 3개가 돌아왔어요 · 팀 지원」 + 「내역」 · 알약이 위로 톡 · 「내역」 → 지갑 전체의 받음 칩(들어온 줄만 · 초점은 내역 머리) · 🔴 내가 거둔 것(알림이 방금 말한 것)은 본 장부 번호를 내 돌려받음까지 옮긴다 — 남이 준 적립 줄(5)에서 멈춘다',
+        [t, went, own]);
     }
 });

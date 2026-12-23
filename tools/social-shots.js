@@ -33,7 +33,7 @@ const SEED = {
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const later = (h) => new Date(Date.now() + h * 3600000).toISOString();
 const MEMBER = { nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', via: 'mail', verified_at: ago(9000), verify_until: '2027-03-31', expired: false, adult: true, suspended: false };
-const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37, schId: '', mine66: false };
+const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37, schId: '', mine66: false, gtExtra: false, exp68: null, gtReq: false, packs: null };
 /* 서버 미리보기(0014 cm_posts_v.preview)와 같은 셈 — 목록은 본문 대신 이것을 받는다(재설계 R4 · BD-03) */
 const pv = (b) => String(b || '').replace(/\s+/g, ' ').trim().slice(0, 80);
 
@@ -97,6 +97,14 @@ const GPOSTS = [
   gpost({ id: 66, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'hakting', size: 2, when_pref: 'weekend_eve', area: '이문동', body: '2:2 학팅 해요. 저녁 먹고 가볍게 이야기해요.', price: 4, host_joined: 2, waiting: 2, mine: true, my_status: 'joined', my_side: 'host', my_seat: 82, created_at: ago(1500) }),
   gpost({ id: 67, nickname: '수아', school: '경희대학교', dept: '국어국문학과', gender: '여', mode: 'gwating', size: 3, when_pref: 'weekend_day', area: '회기', body: '3:3 과팅이요. 맛집 다니는 거 좋아해요.', price: 3, host_joined: 3, guest_joined: 1, created_at: ago(800), expires_at: later(30), my_status: 'applied', my_side: 'guest', my_seat: 83 }),
 ];
+/* (재설계 R9b · GT-15 · GT-17) 거르기·비슷한 글 사진에만 나오는 학팅 3:3 둘(st.gtExtra — 앞 사진 11·38~44 는 그대로) ·
+   글 68 = 목록을 보는 사이 기한이 지나 닫힌 글(st.exp68 — 지나면 진짜 창처럼 목록에서도 번호로 물어도 안 온다) */
+const GPOSTS_EXTRA = [
+  gpost({ id: 58, nickname: '하린', school: '연세대학교', dept: '사회학과', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '신촌', body: '3:3 학팅이요. 저녁 먹고 방탈출 가요.', price: 3, host_joined: 3, created_at: ago(200) }),
+  gpost({ id: 59, nickname: '시우', school: '건국대학교', dept: '경영학과', gender: '남', mode: 'hakting', size: 3, when_pref: 'weekday_eve', area: '건대', body: '3:3 학팅 해요. 평일 저녁이 편해요.', price: 2, host_joined: 2, created_at: ago(420) }),
+];
+const GPOST68 = () => gpost({ id: 68, nickname: '예린', school: '한양대학교', dept: '국어국문학과', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '왕십리', body: '3:3 학팅 구해요.', price: 3, host_joined: 3, created_at: ago(900), expires_at: st.exp68 });
+const gtLive = (g) => g.status === 'open' && !(Date.parse(g.expires_at) <= Date.now());
 const SEATS = [
   { id: 71, post_id: 61, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: true, intro: '보드게임이랑 전시 보러 다니는 걸 좋아해요.', tags: ['보드게임', '전시', '러닝'], photo_path: 'gating/sample/1.jpg', has_photo: true, photo_id: 7 },
   { id: 72, post_id: 61, side: 'host', status: 'joined', nickname: '유나', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 8 },
@@ -170,6 +178,22 @@ const HOLDS = [
 const eqOf = (q, key) => { const m = q.match(new RegExp(`(?:^|&)${key}=eq\\.([^&]*)`)); return m ? m[1] : null; };
 /* (재설계 R8 · W03) 지갑 내역은 보이는 줄의 글 제목을 창마다 한 번에 묻는다(id=in.(…)) */
 const inOf = (q) => { const m = q.match(/(?:^|&)id=in\.\(([\d,]+)\)/); return m ? m[1].split(',').map(Number) : null; };
+/* (재설계 R9b) 장부 · 올린 인증 창 — 진짜 창처럼 묻는 꼴을 따른다(id=gt/lt · 부호 · 차례 · limit / 심사 시각 · 상태) */
+const numOf = (q, re) => Number((q.match(re) || [])[1] || 0);
+const pickLedger = (rows, q) => {
+  const gt = numOf(q, /(?:^|&)id=gt\.(\d+)/), lt = numOf(q, /(?:^|&)id=lt\.(\d+)/), lim = numOf(q, /(?:^|&)limit=(\d+)/);
+  const sign = /(?:^|&)or=\(d_paid\.gt\.0/.test(q) ? 1 : /(?:^|&)or=\(d_paid\.lt\.0/.test(q) ? -1 : 0;
+  const out = rows.filter((r) => r.id > gt && (!lt || r.id < lt) && (!sign || Math.sign(r.d_paid + r.d_free) === sign)).sort((a, b) => b.id - a.id);
+  if (/(?:^|&)order=id\.asc(?:&|$)/.test(q)) out.reverse();
+  return lim ? out.slice(0, lim) : out;
+};
+const pickClaims = (rows, q) => {
+  const after = (q.match(/(?:^|&)reviewed_at=gt\.([^&]+)/) || [])[1], st8 = (q.match(/(?:^|&)status=in\.\(([^)]*)\)/) || [])[1], lim = numOf(q, /(?:^|&)limit=(\d+)/);
+  let out = rows.filter((c) => (!/(?:^|&)reviewed_at=not\.is\.null/.test(q) || c.reviewed_at) && (!after || (c.reviewed_at && Date.parse(c.reviewed_at) > Date.parse(after))) && (!st8 || st8.split(',').includes(c.status)));
+  if (/(?:^|&)order=reviewed_at\.(asc|desc)/.test(q)) out = out.slice().sort((a, b) => Date.parse(a.reviewed_at) - Date.parse(b.reviewed_at) || a.id - b.id);
+  if (/(?:^|&)order=reviewed_at\.desc/.test(q)) out.reverse();
+  return lim ? out.slice(0, lim) : out;
+};
 const VIEWS = {
   cm_boards_v: () => BOARDS,
   cm_posts_v: (q) => {
@@ -209,17 +233,30 @@ const VIEWS = {
   room_members_v: (q) => MEMBERS[Number(eqOf(q, 'room_id'))] || MEMBERS[41],
   room_messages_v: (q) => { const room = Number(eqOf(q, 'room_id')); return pickMsgs(room === 42 ? GMSGS : room === 41 ? MSGS() : room === 47 ? FMSGS : [], q); },
   gating_posts_v: (q) => {
-    const id = eqOf(q, 'id'), ins = inOf(q), all = [...GPOSTS, GPOST64].filter((g) => g.id !== 66 || st.mine66);   // 내 글 66 은 쓰기 화면을 찍은 뒤에 생긴다(열어 둔 내 글이 있으면 쓰기 알약이 「내 글」 — GT-04)
+    const id = eqOf(q, 'id'), ins = inOf(q);
+    const all = [...GPOSTS, GPOST64, ...(st.gtExtra ? GPOSTS_EXTRA : []), ...(st.exp68 ? [GPOST68()] : [])]
+      .filter((g) => (g.id !== 66 || st.mine66) && (g.id !== 68 || gtLive(g)));   // 내 글 66 은 쓰기 화면을 찍은 뒤에 생긴다(열어 둔 내 글이 있으면 쓰기 알약이 「내 글」 — GT-04) · 닫힌 68 은 오지 않는다
     if (id) return all.filter((g) => String(g.id) === id);
     if (ins) return all.filter((g) => ins.includes(g.id));
     /* 「내 과팅」(재설계 R7 · GT-04) — or=(mine.is.true,my_status.not.is.null) 꼴 그대로 · 목록은 열린 글만 · 둘 다 번호 내림차순 */
     if (/(?:^|&)or=\(/.test(q)) return all.filter((g) => g.mine || g.my_status != null).sort((a, b) => b.id - a.id);
-    return all.filter((g) => g.status === 'open').sort((a, b) => b.id - a.id);
+    /* (재설계 R9b · GT-15 거르기 · GT-17 비슷한 글) 진짜 창처럼 종류·인원·때·번호 빼기로 거른다 */
+    const mode = eqOf(q, 'mode'), size = eqOf(q, 'size'), gte = (q.match(/(?:^|&)size=gte\.(\d+)/) || [])[1];
+    const when = (q.match(/(?:^|&)when_pref=in\.\(([^)]*)\)/) || [])[1], neq = (q.match(/(?:^|&)id=neq\.(\d+)/) || [])[1];
+    return all.filter((g) => gtLive(g) && (!mode || g.mode === mode) && (!size || g.size === Number(size)) && (!gte || g.size >= Number(gte))
+      && (!when || when.split(',').includes(g.when_pref)) && (!neq || g.id !== Number(neq))).sort((a, b) => b.id - a.id);
   },
   gating_seats_v: (q) => SEATS.filter((s) => String(s.post_id) === (eqOf(q, 'post_id') || '61')),
-  gating_requests_v: (q) => (eqOf(q, 'room_id') === '47' ? [{ id: 9, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: ago(30), expires_at: later(100), room_id: 47 }] : []), my_blocks_v: () => [],
-  /* (재설계 R8 · W03) 장부 — 어느 글(ref) · 맡김 번호(idem)까지(내역 줄 「팀 지원 · 마케팅 공모전 …」 · 끝 상태 · 갈 곳) */
-  token_ledger: () => [
+  /* (재설계 R9b · GT-16) st.gtReq — 기다리는 신청 하나 + 맺어진 신청 하나(방 47)가 자동 매칭 시트에 */
+  gating_requests_v: (q) => {
+    const matched = { id: 9, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: ago(30), expires_at: later(100), room_id: 47 };
+    if (eqOf(q, 'room_id') === '47') return [matched];
+    return st.gtReq ? [{ id: 10, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'waiting', created_at: ago(20), expires_at: later(80), room_id: null }, matched] : [];
+  },
+  my_blocks_v: () => [],
+  /* (재설계 R8 · W03) 장부 — 어느 글(ref) · 맡김 번호(idem)까지(내역 줄 「팀 지원 · 마케팅 공모전 …」 · 끝 상태 · 갈 곳)
+     (R9b · W04 · W10) 진짜 창처럼 id=gt/lt · 받음·씀(부호) · 차례 · limit 을 따른다(새 소식 확인이 같은 줄을 '새로 온 것'으로 다시 받지 않게) */
+  token_ledger: (q) => pickLedger([
     { id: 9, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', ref: '7', idem: null, created_at: ago(40) },
     { id: 8, d_paid: 0, d_free: 10, reason: 'earn:post.best', ref: 'post:14', idem: 'e7', created_at: ago(600) },
     { id: 7, d_paid: 0, d_free: -3, reason: 'hold:gating_join', ref: 'gating_post:67', idem: 'hold:702', created_at: ago(800) },
@@ -229,18 +266,18 @@ const VIEWS = {
     { id: 3, d_paid: 0, d_free: -3, reason: 'hold:team_apply', ref: 'team_post:31', idem: 'hold:700', created_at: ago(4200) },
     { id: 2, d_paid: 0, d_free: 20, reason: 'earn:win.proof', ref: 'claim:5', idem: 'e2', created_at: ago(5000) },
     { id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', ref: 'once', idem: 'e1', created_at: ago(9000) },
-  ],
+  ], q),
   /* (R8 · W02 · W03) 맡긴 값 — 과팅 67 신청(토큰 3) · 마케팅 공모전 지원(무료 1번 · 보낸 지원 85 와 같은 때) · 지난 지원(돌려받음) */
   ticket_holds: (q) => {
     const status = eqOf(q, 'status'), ins = inOf(q), free = /(?:^|&)free_week=not\.is\.null(?:&|$)/.test(q);
     return HOLDS.filter((h) => (!status || h.status === status) && (!free || h.free_week) && (!ins || ins.includes(h.id))).slice().sort((a, b) => b.id - a.id);
   },
   /* (R8 · W06) 올린 인증·제보 — 확인 중 하나 · 들어온 것 하나 · 반려 하나 */
-  earn_claims: () => [
+  earn_claims: (q) => pickClaims([
     { id: 6, kind: 'fix_report', title: '마감일이 공고와 달라요', status: 'pending', reason: null, tokens: 0, created_at: ago(200), reviewed_at: null },
     { id: 5, kind: 'win_proof', title: '본보기 재단 장학생 선발', status: 'approved', reason: null, tokens: 20, created_at: ago(6000), reviewed_at: ago(5000) },
     { id: 4, kind: 'link_tip', title: '단과대 장학 게시판', status: 'rejected', reason: '이미 있는 게시판이에요', tokens: 0, created_at: ago(9000), reviewed_at: ago(8000) },
-  ],
+  ], q),
   unlocks: () => [], member_badges: () => [],
 };
 const RPC = {
@@ -248,7 +285,7 @@ const RPC = {
   /* (재설계 R8 · 0014) 받는 법 줄마다 오늘 받은 수 used · 한 번짜리를 받았나 done · 확인 중 수 claims_pending · 맡긴 것은 맡긴 값에서 센다 */
   wallet_me: () => {
     const held = HOLDS.filter((h) => h.status === 'held');
-    return { paid: 0, free: st.free, held: held.length, held_tokens: held.reduce((k, h) => k + h.d_paid + h.d_free, 0), badges: 1, packs: [], claims_pending: 1,
+    return { paid: 0, free: st.free, held: held.length, held_tokens: held.reduce((k, h) => k + h.d_paid + h.d_free, 0), badges: 1, packs: st.packs || [], claims_pending: 1,
       /* 값은 글마다 올린 사람이 정한다(2026-12-04) — 종류마다 이번 주 무료 횟수 · 처음 골라 둘 값만 서버가 준다 */
       kinds: [['gating_join', '과팅 참가 신청', 1, 5, 1], ['gating_open', '과팅 글 열기', 1, 5, 1], ['team_apply', '팀 지원', 2, 2, 0], ['team_scout', '팀 영입 제안', 1, 3, 1]]
         .map(([kind, label, weekly_free, default_price, free_left]) => ({ kind, label, weekly_free, default_price, free_left })),
@@ -266,6 +303,8 @@ const RPC = {
 };
 /* 사진 자리에 넣는 본보기 그림(사람 사진이 아니다 — 자리만 보인다) */
 const AVATAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#dfe5f0"/><circle cx="48" cy="38" r="17" fill="#9aa8c2"/><path d="M14 96c2-22 16-32 34-32s32 10 34 32z" fill="#9aa8c2"/></svg>';
+/* (재설계 R9b · GT-14) 과팅 사진 자리 — 같은 그림에 제 크기(480×600)를 적어 둔다(크기 없는 SVG 는 그릴 때 크기를 몰라 표식 그림이 일그러진다) */
+const GT_PHOTO = AVATAR.replace('viewBox="0 0 96 96"', 'width="480" height="600" viewBox="0 0 96 120" preserveAspectRatio="xMidYMid slice"').replace('<rect width="96" height="96"', '<rect width="96" height="120"').replace('M14 96c', 'M14 120c').replace('cy="38"', 'cy="62"');
 
 function startFake() {
   return new Promise((resolve) => {
@@ -280,7 +319,7 @@ function startFake() {
         const send = (code, obj) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json' }, cors)); res.end(obj === undefined ? '' : JSON.stringify(obj)); };
         if (req.method === 'OPTIONS') return send(204);
         if (p === '/auth/v1/user') return send(200, { id: UID, email: 'sample@test.kr' });
-        if (p.startsWith('/storage/v1/object/authenticated/')) { res.writeHead(200, Object.assign({ 'content-type': 'image/svg+xml' }, cors)); return res.end(AVATAR); }
+        if (p.startsWith('/storage/v1/object/authenticated/')) { res.writeHead(200, Object.assign({ 'content-type': 'image/svg+xml' }, cors)); return res.end(p.includes('/gating/') ? GT_PHOTO : AVATAR); }
         const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
         if (m) return send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null);
         const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
@@ -387,7 +426,8 @@ function serve(dir) {
     }
     /* ② 학교 확인을 마친 학생 */
     st.member = MEMBER;
-    st.gating = { gender: '남', class_year: 22, intro: '영화 보고 러닝하는 걸 좋아해요.', tags: ['영화', '러닝'], photo_path: null, photo_status: 'none' };
+    /* 사진은 올린 뒤 운영자 확인 중(재설계 R9b · GT-19 — 프로필 미리 보기의 「확인 중」 꼬리표 · 앞 사진에는 내 사진이 나오지 않는다) */
+    st.gating = { gender: '남', class_year: 22, intro: '영화 보고 러닝하는 걸 좋아해요.', tags: ['영화', '러닝'], photo_path: 'gating/me/1.jpg', photo_status: 'pending' };
     const { ctx, page } = await open(true);
     const act = await page.evaluate(async () => {
       if (typeof loadActivities === 'function') await loadActivities();
@@ -490,6 +530,9 @@ function serve(dir) {
     /* (GT-02 · GT-07) 자리 칸 → 사람 시트 — 연 적 없는 프로필은 「프로필 더 보기 · 사진 있음 · 토큰 2」 · 맨 밑 「신고」·「차단」 */
     await step(page, '39-gating-seat', () => page.click('#cgate-body .gt-cell[data-seat="72"]'));
     await closeSheets(page);
+    /* (재설계 R9b · GT-14) 값을 내고 연 프로필의 사진 — 보는 사람 닉네임·오늘 날짜를 비스듬히 얹은 그림(canvas) + 「보호 중」 */
+    await step(page, '59-gating-seat-photo', async () => { await page.click('#cgate-body .gt-cell[data-seat="71"]'); await page.waitForSelector('#detail-sheet canvas.sc-photo', { timeout: 4000 }); });
+    await closeSheets(page);
     /* (GT-08) 신청 시트 — 값 줄은 단추 위 · 「안 되면 돌아와요 · M.DD까지」는 단추 바로 아래 · 「돌아가기」 없음 */
     await step(page, '44-gating-apply', () => page.click('#cgate-foot [data-gt="apply"]'));
     await closeSheets(page);
@@ -497,11 +540,41 @@ function serve(dir) {
     await page.waitForTimeout(500);
     /* (GT-04) 칩 줄 오른쪽 「내 과팅 n ›」 → 「내 과팅」 화면(내 프로필 줄 · 답할 것 · 기다리는 것 · 성사) */
     await step(page, '40-gating-mine', () => page.click('#gt-mine-btn'));
+    /* (재설계 R9b · GT-19) 「내 프로필 ›」 쓰기 화면 — 맨 위 미리 보기 두 칸(모두에게 · 값을 낸 사람·성사된 사람 — 사진 「확인 중」) */
+    await step(page, '60-gating-profile-edit', () => page.click('#cmine-body .gt-prof-row[data-gt="profile"]'));
+    await page.click('#screen-cwrite .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
     await page.click('#screen-cmine .sub-back').catch(() => {});
     await page.waitForTimeout(500);
     /* (GT-04 · GT-16 자리) 목록 맨 위 「자동 매칭」 줄 → 시트(옛 칩 「자동 매칭」의 판) */
     await step(page, '43-gating-match', () => page.click('#gt-match-row'));
     await closeSheets(page);
+    /* (재설계 R9b · GT-15) 열린 글이 여섯 개를 넘으면 맨 위에 거르기 칩 — 「학팅」·「3:3+」를 고른 목록 */
+    st.gtExtra = true;
+    await page.evaluate(() => { gt.posts = null; gtRender(); }).catch(() => {});
+    await page.waitForTimeout(900);
+    await step(page, '57-gating-filter', async () => {
+      await page.click('#gt-filter .chip[data-g="mode"][data-v="hakting"]');
+      await page.waitForTimeout(600);
+      await page.click('#gt-filter .chip[data-g="size"][data-v="3"]');
+    });
+    await page.click('#gt-filter .chip[data-g=""]').catch(() => {});
+    await page.waitForTimeout(600);
+    /* (GT-17) 목록을 보는 사이 기한이 지난 글을 열면 「닫힌 글이에요 · 글 더 보기」 + 같은 종류·인원의 「비슷한 글」 */
+    st.exp68 = new Date(Date.now() + 6000).toISOString();
+    await page.evaluate(() => { gt.posts = null; gtRender(); }).catch(() => {});
+    await page.waitForTimeout(Math.max(0, Date.parse(st.exp68) - Date.now()) + 800);
+    await step(page, '58-gating-closed', async () => { await page.click('#gt-list .gt-row[data-id="68"]'); await page.waitForSelector('#gt-similar:not([hidden])', { timeout: 4000 }); });
+    await page.click('#screen-cgate .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    st.gtExtra = false;
+    /* (GT-16) 자동 매칭 — 기다리는 신청(고른 것 칩 · 「다음 공개 때에 맺어요 · M.DD까지」 · 취소) + 맺어진 신청(대화방 열기) */
+    st.gtReq = true;
+    await page.evaluate(() => { gt.requests = null; gt.reqAt = 0; }).catch(() => {});
+    await step(page, '61-gating-match-wait', () => page.click('#gt-match-row'));
+    await closeSheets(page);
+    st.gtReq = false;
+    await page.evaluate(() => { gt.requests = null; gt.reqAt = 0; if (typeof gtMatchRowFill === 'function') gtMatchRowFill(); }).catch(() => {});
 
     /* 대화·지갑은 탭이 아니다(재설계 R2 · D1·D4) — 머리줄 대화 단추 → 대화 목록 화면 · 토큰 알약 → 지갑 시트 → 「지갑 전체」 화면.
        14-rooms.jpg · 16-wallet.jpg · 17-wallet-earn.jpg 는 그 전(탭) 모습으로 남긴다(조사 문서들이 가리킨다) */
@@ -535,8 +608,26 @@ function serve(dir) {
     await page.waitForTimeout(500);
     await step(page, '17-wallet-page', () => page.click('#detail-sheet [data-sc="wallet-all"]'));
     await step(page, '17-wallet-page-end', () => page.evaluate(() => { const s = typeof appScroller === 'function' ? appScroller() : document.getElementById('app'); s.scrollTop = s.scrollHeight; }));
+    /* (재설계 R9b · W04 · W20) 「내역」 머리 — 이번 달 한 줄(받음 · 씀) · 칩 「전체 · 받음 · 씀」 · 그 밑 줄(20줄씩 · 맨 밑 「더 보기」) */
+    await step(page, '63-wallet-ledger', () => page.evaluate(() => { const s = appScroller(), h = document.getElementById('cwallet-led-h'); s.scrollTop += h.getBoundingClientRect().top - 90; }));
     await step(page, '46-wallet-claims', async () => { await page.evaluate(() => appScrollTo(0)); await page.click('#cwallet-body [data-sc-balance] [data-sc="claims-open"]'); });
     await closeSheets(page);
+    /* (재설계 R9b · W14) 충전 시트 — 결제는 꺼진 채다: 이 사진에서만 화면 안 스위치(socialPayConfigured)를 가짜로 켜고 꾸러미 셋을 준다(설정 파일은 사본도 안 바꾼다 · 「결제」는 누르지 않는다 · 돈 0원) */
+    await page.click('#screen-cwallet .sub-back').catch(() => {});   // ‹ = 지갑 전체를 연 지갑 시트로 돌아간다 — 그 시트는 닫고 결제를 켠 뒤 새로 연다
+    await page.waitForTimeout(500);
+    await closeSheets(page);
+    st.packs = [{ key: 'pack_s', tokens: 30, price_krw: 3000, label: '토큰 30개' }, { key: 'pack_m', tokens: 55, price_krw: 5000, label: '토큰 55개' }, { key: 'pack_l', tokens: 120, price_krw: 10000, label: '토큰 120개' }];
+    await page.evaluate(() => { window.__payOff = window.socialPayConfigured; window.socialPayConfigured = () => true; return scLoadWallet(); }).catch(() => {});
+    await step(page, '62-wallet-charge', async () => {
+      await page.click('#sc-purse');
+      await page.waitForTimeout(600);
+      await page.click('#detail-sheet [data-sc="wallet-pay"]');
+      await page.waitForTimeout(500);
+      await page.click('#sc-packs .sc-pack[data-key="pack_m"]');
+    });
+    await closeSheets(page);
+    st.packs = null;
+    await page.evaluate(() => { window.socialPayConfigured = window.__payOff; return scLoadWallet(); }).catch(() => {});
 
     /* ③ 공고 쪽에 붙는 자리 */
     if (act[0]) {

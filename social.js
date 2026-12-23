@@ -297,6 +297,9 @@ function scPriceChips(group, kind, picked, name, keep) {
   const first = Math.min(picked != null ? Number(picked) : scDefaultPrice(kind), max);
   const steps = SC_PRICE_STEPS.filter((n) => n <= max);
   if (!steps.includes(first)) { steps.push(first); steps.sort((a, b) => a - b); }
+  /* 쓰던 글처럼 기억한 값(같은 조건으로 다시 열기 — GT-17 · R9b)이 고르기 쉬운 칸 밖이면(토큰 4 …) 그 칸도 세운다 — 안 세우면 골라진 칩이 없다 */
+  const kept = keep ? Number(scDraft(keep)) : NaN;
+  if (keep && scDraft(keep) !== '' && Number.isInteger(kept) && kept >= 0 && kept <= max && !steps.includes(kept)) { steps.push(kept); steps.sort((a, b) => a - b); }
   return scChips(group, steps.map((n) => [n, n ? `토큰 ${n}` : '값 없음']), first, name, keep);
 }
 function scPriceTag(price) { const p = Number(price) || 0; return `<span class="sc-tag">${p ? `토큰 ${p}` : '값 없음'}</span>`; }
@@ -414,7 +417,8 @@ function scArm(b, text) {
   }, SC_ARM_MS);
   return false;
 }
-/* 낭독기에만 들리는 한 줄(눈에는 안 보인다) — 같은 글자를 두 번 말하게 비웠다가 채운다 */
+/* 낭독기에만 들리는 한 줄(눈에는 안 보인다) — 같은 글자를 두 번 말하게 비웠다가 채운다.
+   커뮤니티 시트가 떠 있으면 그 칸을 시트 안으로 옮긴다(R9b · R3 검토 「#sc-live 가 모달 밖」 — aria-modal 시트 밖의 글은 낭독기가 건너뛸 수 있다) · 시트가 없으면 문서 끝으로 */
 function scSay(text) {
   if (typeof document === 'undefined') return;
   let el = document.getElementById('sc-live');
@@ -424,10 +428,17 @@ function scSay(text) {
     el.className = 'sr-only';
     el.setAttribute('role', 'status');
     el.setAttribute('aria-live', 'polite');
-    document.body.appendChild(el);
   }
+  const host = scTrapSheet() || document.body;
+  if (el.parentNode !== host) host.appendChild(el);
   el.textContent = '';
-  setTimeout(() => { el.textContent = String(text || ''); }, 40);
+  /* 채우는 때에 다시 본다 — 그새 시트를 갈아 끼웠으면(칸이 떨어져 나갔다) · 닫혔으면(숨은 시트 안) 지금 자리로 옮겨 채운다(말이 사라지지 않게) */
+  setTimeout(() => {
+    const live = el.isConnected ? el : (document.getElementById('sc-live') || el);
+    const now = scTrapSheet() || document.body;
+    if (live.parentNode !== now) now.appendChild(live);
+    live.textContent = String(text || '');
+  }, 40);
 }
 /* ⋮ 단추 — 그림만이라 이름(aria-label)을 단다 · 누르는 자리 44px(social.css .sc-more) */
 function scMoreBtn(attrs, label) {
@@ -503,9 +514,26 @@ async function scBackNote(was) {
   await scLoadWallet();
   if (!was || !was.known) return '';   // 앞 지갑을 몰랐다(못 받아 왔다) — 견줄 수 없으면 말하지 않는다(0 과 견주면 잔액 전부가 '돌아왔다'가 된다)
   const now = scSnap();
-  if (now.t > was.t) return ` · 토큰 ${now.t - was.t}개가 돌아왔어요`;
+  if (now.t > was.t) { scLedOwn(); return ` · 토큰 ${now.t - was.t}개가 돌아왔어요`; }
   if (now.f > was.f) return ' · 무료 1번이 돌아왔어요';
   return '';
+}
+
+/* 내가 한 일로 돌아온 토큰(거두기 · 물리기 · 글 닫기 — 방금 알림이 말했다)은 다음에 커뮤니티를 열 때의 새 소식이 아니다(W10 「나중에 들어온·돌아온」 · S12 「내가 한 일은 새 소식이 아니다」 ·
+   재설계 R9b) — 본 장부 번호를 그 뒤의 돌려받은 줄 · 나간 줄 너머로 옮긴다. 남이 준 줄(적립 · 심사)을 만나면 거기서 멈춘다(그것부터는 새 소식으로 남긴다) · 처음 켠 기기는 그대로 */
+async function scLedOwn() {
+  if (typeof scSeenLoad !== 'function' || !scOn() || !sc.me) return;
+  const seen = scSeenLoad();
+  if (seen.fresh || !(Number(seen.led) > 0)) return;
+  const from = Number(seen.led);
+  const res = await scList('token_ledger', `select=id,d_paid,d_free,reason&id=gt.${from}&order=id.asc&limit=30`);
+  if (!res.ok || !Array.isArray(res.json)) return;
+  let to = from;
+  for (const r of res.json) {
+    if ((Number(r.d_paid) || 0) + (Number(r.d_free) || 0) > 0 && !/^release:/.test(String(r.reason || ''))) break;
+    to = Math.max(to, Number(r.id) || 0);
+  }
+  if (to > Number(seen.led)) { seen.led = to; scSeenSave(); }
 }
 
 /* ---------------- 작은 부품 ---------------- */
@@ -559,22 +587,75 @@ function scSheet(html, reopen) {
   sc.seq = (sc.seq || 0) + 1;
   sc.reopen = typeof reopen === 'function' ? reopen : null;
   $('#detail-sheet').innerHTML = `<div class="sheet-handle"></div><div class="sheet-body sc-sheet" data-seq="${sc.seq}">${html}</div>`;
+  scSheetFocus();   // 초점을 시트 안으로(재설계 R9b · 시트 초점 가두기) — 뒤 화면의 단추에 남지 않게 · 시트를 갈아 끼웠으면 새 제목으로
   return sc.seq;
 }
 function scSheetLive(seq) {
   const sheet = $('#detail-sheet');
   return sheet && sheet.classList.contains('show') ? sheet.querySelector(`.sc-sheet[data-seq="${Number(seq)}"]`) : null;
 }
-/* 떠 있는 시트의 속만 바꾼다 — **보던 자리가 그대로다**(F4). 전에는 댓글 하나 달아도 시트를 통째로 다시 열어 맨 위로 튀었다 */
+/* 떠 있는 시트의 속만 바꾼다 — **보던 자리가 그대로다**(F4). 전에는 댓글 하나 달아도 시트를 통째로 다시 열어 맨 위로 튀었다.
+   시트 안에 있던 초점이 갈아 끼우며 사라졌으면(뼈대의 제목 → 다 받은 속) 새 제목으로 — 문서 맨 앞(BODY)으로 떨어지면 다음 Tab 이 뒤 화면에서 시작했다(R9b) */
 function scSheetFill(seq, html) {
   const el = scSheetLive(seq);
   if (!el) return false;
   const sheet = $('#detail-sheet');
   const top = sheet.scrollTop;
+  const a = document.activeElement;
+  const wasIn = !a || a === document.body || sheet.contains(a);
   el.innerHTML = html;
   sheet.scrollTop = top;
   if (typeof sheetNameSync === 'function') sheetNameSync();   // 속을 갈아 끼웠다 — 시트 이름(첫 제목)도 다시
+  if (wasIn) scSheetFocus();
   return true;
+}
+/* ---------------- 시트 초점 가두기 (2026-12-23 재설계 R9b · S14 · GT-20 — R3·R8 검토가 넘긴 것) ----------------
+   커뮤니티 시트(.sc-sheet — 메뉴 · 신고 · 값 확인 · 고르기 · 지갑 …)는 낭독기에 대화 상자(aria-modal)인데 초점은 뒤 화면에 남아 있었다 —
+   지갑 전체의 알약으로 시트를 열면 Tab 이 뒤 화면의 단추로 갔다(R8 검토). 시트를 여는 **한 곳**(scSheet · scSheetFill)에서:
+     ① 열면 초점은 시트 제목(낭독기가 「지갑, 대화 상자」를 읽는다 · 테두리는 그리지 않는다 — scFocusHead) · 제목이 눈에 안 보이는 시트(⋮ 메뉴)는 첫 단추
+     ② 떠 있는 동안 Tab · Shift+Tab 은 시트 안에서만 돈다(끝에서 처음으로 · 처음에서 끝으로 — 뒤 화면으로 새지 않는다)
+     ③ 닫으면 연 단추로(앱 공용 sheetFocusBack 그대로 · 연 단추는 시트를 열기 **전에** 적힌다 — openSheetShell)
+   🔴 공고 시트(장학 · 활동 — 승인 화면)는 같은 그릇(#detail-sheet)이지만 가두지 않는다 — .sc-sheet 가 들어 있을 때만 · 모양·글자는 어디서도 안 바뀐다 */
+const SC_TABBABLE = 'a[href], button, input, select, textarea, summary, [tabindex]';
+function scTabbables(root) {
+  return Array.from(root.querySelectorAll(SC_TABBABLE)).filter((el) => {
+    if (el.disabled || el.tabIndex < 0 || (el.type === 'hidden' && el.tagName === 'INPUT')) return false;
+    if (el.closest('[hidden], [inert]') || !el.getClientRects().length) return false;
+    return getComputedStyle(el).visibility !== 'hidden';
+  });
+}
+/* 지금 가둘 시트 — 떠 있고 커뮤니티 시트일 때만(공고 시트는 null) */
+function scTrapSheet() {
+  const sheet = typeof document !== 'undefined' ? document.getElementById('detail-sheet') : null;
+  return sheet && !sheet.hidden && sheet.classList.contains('show') && sheet.querySelector('.sc-sheet') ? sheet : null;
+}
+function scSheetFocus() {
+  const sheet = scTrapSheet();
+  if (!sheet) return;
+  const a = document.activeElement;
+  if (a && a !== document.body && a.isConnected && sheet.contains(a)) return;   // 이미 시트 안(시트 안에서 고른 칸 · 단추)
+  const t = sheet.querySelector('.sc-sheet .sheet-title');
+  if (t && !t.classList.contains('sr-only') && t.getClientRects().length) { scFocusHead(t); return; }
+  const first = scTabbables(sheet)[0];
+  if (first) first.focus({ preventScroll: true });
+  else if (t) scFocusHead(t);
+}
+/* Tab 한 번 — 다음(Shift 면 앞) 단추로 · 시트 안 차례(문서 차례 그대로) · 제목(tabindex -1)이나 시트 밖에 있으면 그 자리 다음 · 끝이면 처음으로 */
+function scTrapTab(e) {
+  const sheet = scTrapSheet();
+  if (!sheet) return;
+  e.preventDefault();
+  const list = scTabbables(sheet);
+  if (!list.length) { scFocusHead(sheet.querySelector('.sc-sheet .sheet-title')); return; }
+  const a = document.activeElement, i = list.indexOf(a);
+  let next;
+  if (i >= 0) next = list[(i + (e.shiftKey ? list.length - 1 : 1)) % list.length];
+  else if (a && a !== document.body && sheet.contains(a)) {
+    const after = list.filter((x) => a.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const before = list.filter((x) => a.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_PRECEDING);
+    next = e.shiftKey ? (before[before.length - 1] || list[list.length - 1]) : (after[0] || list[0]);
+  } else next = e.shiftKey ? list[list.length - 1] : list[0];
+  next.focus();
 }
 /* 고르는 칩 묶음 — name 을 주면 묶음에 이름(role=group · 낭독기가 무엇을 고르는 자리인지 읽는다 · WIG A2 — 한 곳을 고쳐 여럿이 같이 풀린다).
    keep 을 주면 쓰던 글처럼 고른 칩도 기억한다(S7 · RC-07 — 쓰기 화면을 닫았다 열어도 그대로 · 이 기기 메모리에만) */
@@ -715,13 +796,60 @@ async function scPhotoUrl(path) {
     return URL.createObjectURL(await res.blob());
   } catch (e) { return null; }
 }
-/* 그려진 화면의 사진 자리(data-sc-photo)에 사진을 채운다 */
+/* 그려진 화면의 사진 자리(data-sc-photo)에 사진을 채운다 · data-sc-mark 가 붙은 자리(남의 과팅 사진 · GT-14)는 표식을 새긴 그림판으로 갈아 끼운다(scMarkPhoto) */
 function scFillPhotos(root) {
   (root || document).querySelectorAll('img[data-sc-photo]').forEach(async (img) => {
-    const path = img.dataset.scPhoto;
+    const path = img.dataset.scPhoto, mark = img.dataset.scMark === '1';
     img.removeAttribute('data-sc-photo');
     const url = await scPhotoUrl(path);
-    if (url) { img.src = url; img.hidden = false; }
+    if (!url) return;
+    if (!mark) { img.src = url; img.hidden = false; return; }
+    const cv = await scMarkPhoto(url, img.alt);
+    URL.revokeObjectURL(url);
+    if (!cv || !img.isConnected) return;
+    const box = img.closest('.sc-photo-box');
+    img.replaceWith(cv);
+    if (box) box.hidden = false;
+  });
+}
+/* 남의 과팅 사진(GT-14 · 2026-12-23 재설계 R9b) — img 대신 그림판(canvas)에 그리고 **보는 사람의 닉네임 + 오늘 날짜**를 옅은 사선 글자 석 줄로 새긴다.
+   PWA 는 화면 캡처를 막지 못한다(기술) — 대신 캡처한 그림에 누가 언제 받아 갔는지가 남는다. 길게 눌러 저장할 img 도 없다.
+   글자색은 토큰(--surface 옅게 + --text 그림자 — 밝은 사진·어두운 사진 둘 다에서 보이게) · 서체는 앱의 --font-text(Pretendard) · 원본은 서버가 볼 수 있는 사람에게만 준다(0013 ②).
+   내 사진(내 프로필 · 내 자리)은 표식 없이 img 그대로 */
+function scMarkPhoto(url, label) {
+  return new Promise((resolve) => {
+    const im = new Image();
+    im.onload = () => {
+      const nw = Math.max(1, im.naturalWidth || 1), nh = Math.max(1, im.naturalHeight || 1);
+      const k = Math.min(1200 / Math.max(nw, nh), Math.max(1, 480 / Math.max(nw, nh)));   // 긴 변 480~1200 — 작은 사진도 표식이 읽히게
+      const w = Math.max(1, Math.round(nw * k)), h = Math.max(1, Math.round(nh * k));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.className = 'sc-photo';
+      cv.setAttribute('role', 'img');
+      cv.setAttribute('aria-label', String(label || '사진'));
+      const ctx = cv.getContext('2d');
+      if (!ctx) { resolve(null); return; }
+      ctx.drawImage(im, 0, 0, w, h);
+      const css = getComputedStyle(document.documentElement);
+      const tok = (n, d) => css.getPropertyValue(n).trim() || d;
+      const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+      const who = typeof sc !== 'undefined' && sc.me && sc.me.nickname ? String(sc.me.nickname) : '';
+      const stamp = [who, `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`].filter(Boolean).join(' · ');
+      ctx.font = `600 ${Math.max(12, Math.round(Math.min(w, h) / 13))}px ${tok('--font-text', 'sans-serif')}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-Math.PI / 6);
+      [-1, 0, 1].forEach((i) => {
+        const y = i * h * 0.32;
+        ctx.globalAlpha = 0.18; ctx.fillStyle = tok('--text', 'black'); ctx.fillText(stamp, 1, y + 1);
+        ctx.globalAlpha = 0.42; ctx.fillStyle = tok('--surface', 'white'); ctx.fillText(stamp, 0, y);
+      });
+      resolve(cv);
+    };
+    im.onerror = () => resolve(null);
+    im.src = url;
   });
 }
 
@@ -950,13 +1078,28 @@ function scFocusBack(prev) {
     if (sc.sheetHold && prev.openerKey) Object.assign(sc.sheetHold, { focus: prev.openerKey, focusFrom: head });
     return;
   }
-  if (scPageOn(prev.screen)) { scPageFocus(prev.screen); return; }
+  if (scPageOn(prev.screen)) {
+    scPageFocus(prev.screen);
+    /* 다시 그리는 화면(덮였던 글 화면 …)의 연 줄은 받아 온 뒤에 생긴다 — 머리에 둔 초점을 그 줄이 그려지는 때 옮긴다(scFocusWantApply · R9b) */
+    if (prev.openerKey) sc.focusWant = { key: prev.openerKey, screen: prev.screen, from: document.activeElement, at: Date.now() };
+    return;
+  }
   const tab = root.querySelector('.sc-tab[aria-selected="true"]');
   if (tab) tab.focus({ preventScroll: true });
   else scFocusHead(root.querySelector('h2'));
 }
+/* 돌아온 화면의 연 줄이 이제 그려졌다 — 초점이 아직 머리(또는 문서 맨 앞)에 있으면 그 줄로(3초 안 · 학생이 그새 옮겼으면 그대로 · 그 화면일 때만) */
+function scFocusWantApply() {
+  const w = sc.focusWant;
+  if (!w) return;
+  if (Date.now() - w.at > 3000 || typeof currentScreen === 'undefined' || currentScreen !== w.screen) { sc.focusWant = null; return; }
+  const root = document.getElementById('screen-' + w.screen), el = root ? root.querySelector(w.key) : null;
+  const a = document.activeElement;
+  if (el && (a === w.from || a === document.body)) { el.focus({ preventScroll: true }); sc.focusWant = null; }
+}
 function scNav(name, page) {
   if (typeof showScreen !== 'function' || !scPageOn(name)) return;
+  sc.focusWant = null;
   const from = typeof currentScreen !== 'undefined' ? currentScreen : '';
   if (!scPageOn(from)) sc.nav = [];   // 바깥(목록 · 공고) 화면에서 새로 들어왔다 — 지난 쌓기는 버린다(아래 탭으로 다른 데 다녀온 자국)
   const sheet = document.getElementById('detail-sheet');
@@ -1064,7 +1207,7 @@ function renderCommunity() {
   /* 새 소식(S12) — 커뮤니티를 열 때 한 번(장부 · 내 글 · 신청 · 과팅 → 탭 점 · 열 때 알림 하나) · 그 뒤로는 60초마다(scInboxStart 두 틱마다) */
   if (sc.me) scNewsCheck({ open: true });
   scInboxStart();
-  if (back === 'wallet') scWalletSheet();
+  if (back === 'wallet' && !scResumeTake()) scWalletSheet();   // 결제에서 돌아왔으면 하던 곳(충전을 연 화면 · W14) · 아니면 지갑 시트
 }
 /* 지금 할 일 — 하나만(S1). 학교 확인 전 · 확인 기간 지남 · 닉네임 없음. [글자, 단추] 또는 null(할 일 없음 · 이용 정지는 할 일이 아니다).
    tab 이 과팅이면 그 탭의 말로(과팅 문턱 카드가 같은 함수를 쓴다 — 두 곳이 갈라지지 않게) */
@@ -1303,7 +1446,7 @@ function scBackTab(hash) {
 /* 본인확인 창 주소 — 돌아올 곳을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑, 아니면 과팅 · 창은 이 둘만 받는다).
    R2 — 지갑이 탭이 아니라서 '지금 고른 탭'으로는 알 수 없다 → 연 쪽이 말한다(scAdultOpen(from) → 단추의 data-back). 모르는 글자는 과팅 */
 function scIdvUrl(from) { return 'social-pay.html?mode=idv&back=' + (from === 'wallet' ? 'wallet' : 'gating'); }
-/* from — 'wallet' 이면 지갑에서 토큰을 사려다 온 것(buy-pack · 주문이 need_adult) · 그 밖(과팅 문턱 · 서버가 need_adult)은 과팅 */
+/* from — 'wallet' 이면 지갑에서 토큰을 사려다 온 것(충전 시트 scChargeOpen · 「결제」 pack-buy · 주문이 need_adult) · 그 밖(과팅 문턱 · 서버가 need_adult)은 과팅 */
 function scAdultOpen(from) {
   if (!sc.me) { scVerifyOpen(); return; }
   const can = typeof socialIdvConfigured === 'function' && socialIdvConfigured();
@@ -1322,9 +1465,11 @@ function scAdultOpen(from) {
        결제가 켜졌을 때만 「충전」 하나(꾸러미 단추를 카드 안에 늘어놓지 않는다)
      · 맡긴 토큰 시트(W02 · scHoldsOpen) = 어디에 얼마 · 언제 돌아오나 · 누르면 그 글 · 「거두기」/「물리기」(두 번 · 팀·과팅 화면과 같은 함수)
      · 받는 법 줄(W05 · scEarnRows) = 누르면 그 일(SC_EARN_GO) · 「하루 5번 · 오늘 2번」·「오늘 다 받았어요」·「받았어요」(오늘 = 한국 날짜 — 서버 0014 used·done)
-     · 내역 줄(W03 · scLedgerLoad · scLedRowsHtml · 갈 곳은 scLedgerGo 한 곳) = 날짜 칸(그날 첫 줄에만) · 「무엇 · 어느 글」 · 「14:20 · 쓰임」 · 갈 곳이 있으면 › · 무료로 맡긴 것도 0 줄로
-   🔴 결제(묶음 사기)는 꺼 둔 채다(social-config portone 빈칸 · 서버 token_packs.active false) — 「충전」은 켜진 날에만 그려지고, 누르면 지갑 전체의 「충전」 묶음
-      (옛 꾸러미 단추 그대로 — scBuyPack · 주문은 서버가 만든다)으로 간다. 충전 시트(W14)는 P1 몫 */
+     · 내역 줄(W03 · scLedgerPage · scLedRowsHtml · 갈 곳은 scLedgerGo 한 곳) = 날짜 칸(그날 첫 줄에만) · 「무엇 · 어느 글」 · 「14:20 · 쓰임」 · 갈 곳이 있으면 › · 무료로 맡긴 것도 0 줄로
+   2026-12-23 재설계 R9b(지갑 P1 화면): 내역 칩 「전체 · 받음 · 씀」 · 20줄씩 「더 보기」 · 이번 달 한 줄(W04 · W20) · 충전 시트(W14 · scChargeOpen) · 심사 결과 새 소식(W06) ·
+     나중에 들어온·돌아온 토큰 알림의 이름표·톡 · 내가 거둔 것은 새 소식이 아니다(W10)
+   🔴 결제(묶음 사기)는 꺼 둔 채다(social-config portone 빈칸 · 서버 token_packs.active false) — 「충전」은 켜진 날에만 그려지고, 누르면 충전 시트(꾸러미 셋 · 고르면
+      「토큰 55개 · 5,000원 결제」 — scBuyPack · 주문과 금액은 서버가 만든다) */
 /* 이번 주 무료 줄 — 이름 · 점(남은 만큼 진하게) · 「n번 남음」. full 이면 「매주 n번」 둘째 줄도(지갑 전체 — W12 가 서버의 다시 생기는 때로 바꾼다) */
 function scFreeRowHtml(k, full) {
   const total = Math.max(0, Math.floor(Number(k.weekly_free) || 0)), left = Math.max(0, Math.floor(Number(k.free_left) || 0));
@@ -1589,6 +1734,14 @@ function scClaimRowHtml(c) {
       : `반려${c.reason ? ' · ' + c.reason : ''}`;
   return `<div class="sc-row"><span class="sc-row-main"><span class="sc-hold-top"><span class="sc-tag${c.status === 'approved' ? ' ok' : ''}">${esc(SC_CLAIM_LABEL[c.kind] || '인증·제보')}</span>${c.title ? `<span class="sr-only"> · </span><b>${esc(c.title)}</b>` : ''}</span><small>${esc(line)}</small></span></div>`;
 }
+/* 올린 인증·제보를 봤다 — 그 안의 가장 늦은 확인 때를 본 것으로(sc.seen.cl · 처음 켠 기기 · 아직 첫 장부를 안 적은 기기는 그대로 — scNewsCheck 가 적는다) */
+function scClaimsSeen(rows) {
+  if (!rows || !rows.length || typeof scSeenLoad !== 'function') return;
+  const seen = scSeenLoad();
+  if (seen.fresh || seen.cl == null) return;
+  const top = rows.filter((c) => c && c.reviewed_at && Date.parse(c.reviewed_at) > 0).sort((a, b) => Date.parse(b.reviewed_at) - Date.parse(a.reviewed_at))[0];
+  if (top && (seen.cl === '0' || Date.parse(top.reviewed_at) > Date.parse(seen.cl))) { seen.cl = String(top.reviewed_at); scSeenSave(); }
+}
 function scClaimsOpen(back) {
   const head = '<h3 class="sheet-title">올린 인증·제보</h3>';
   const tail = typeof back === 'function' ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : '';
@@ -1600,6 +1753,7 @@ function scClaimsOpen(back) {
   return scList('earn_claims', 'select=id,kind,title,status,reason,tokens,created_at,reviewed_at&order=id.desc&limit=20').then((res) => {
     if (!scSheetLive(seq)) return;   // 그새 닫았거나 다른 시트를 열었다(늦은 답)
     const rows = res.ok && Array.isArray(res.json) ? res.json : [];
+    scClaimsSeen(rows);   // (W06) 본 심사 결과는 다음에 열 때 새 소식으로 다시 알리지 않는다
     const body = !res.ok ? scLoadFail(res, false, 'claims-retry')
       : rows.length ? `<div class="sc-rows">${rows.map(scClaimRowHtml).join('')}</div>` : scEmpty('올린 것이 없어요', { attrs: 'data-sc="claim-open"', label: '인증·제보 올리기' });
     const a = document.activeElement, box = scSheetLive(seq), wasHead = !!(a && box && box.contains(a));
@@ -1641,34 +1795,119 @@ function scLedTarget(x) {
   if ((m = /^claim:(\d+)$/.exec(ref))) return { claim: Number(m[1]) };
   return {};
 }
-/* 받는다 — ① 장부 20줄 · 무료로 맡긴 것 20건(같이) ② 시각 차례로 섞어 20줄 ③ 맡김의 끝 상태 · 글 제목(같이 — 창마다 한 번). 장부를 못 받으면 못 받은 것(까닭 + 다시) ·
-   무료 맡김·상태·제목을 못 받으면 그 몫만 빠진다(0 줄 · 「맡김」 · 이름표만) */
-async function scLedgerLoad() {
+/* ---------------- 지갑 전체의 내역 — 칩 · 더 보기 · 이번 달 한 줄 (W04 · W20 · 2026-12-23 재설계 R9b) ----------------
+   칩 「전체 · 받음 · 씀」 — 받음 = 들어온 줄(d_paid·d_free 가 0 보다 큼 · 돌려받은 줄도) · 씀 = 나간 줄(맡김 · 쓰임) · 전체만 무료로 맡긴 것(장부 줄이 없는 0 줄)을 섞는다
+   (서버 함수는 한 줄 안에서 부호를 섞지 않는다 — 0010). 한 번에 20줄 · 맨 밑 「더 보기」(무한 굴리기 없음 · S3) · 칩을 바꾸면 처음부터.
+   🔴 두 갈래(장부 · 무료 맡김)를 따로 이어 받아(id=lt.<그 갈래에서 받은 마지막>) 시각 차례로 섞는다 — 한 번에 갈래마다 20개를 더 받고 보여 주는 것은 20줄이라
+      아직 안 받은 줄이 보여 준 줄보다 새것일 수 없다(받아 둔 나머지는 다음 「더 보기」가 먼저 쓴다). 칩 · 이어 받는 자리는 이 기기 메모리(sc.led)에만 */
+const SC_LED_PAGE = 20;
+const SC_LED_PICKS = [['all', '전체'], ['in', '받음'], ['out', '씀']];
+const SC_LED_NONE = { all: '아직 내역이 없어요', in: '받은 내역이 없어요', out: '쓴 내역이 없어요' };
+function scLedNew(pick) {
+  const p = SC_LED_PICKS.some(([k]) => k === pick) ? pick : 'all';
+  return { pick: p, seq: 0, buf: [], cur: { led: 0, hold: 0 }, done: { led: false, hold: p !== 'all' }, title: { post: {}, team: {}, gating: {} }, state: {}, day: '', shown: 0 };
+}
+/* 한 쪽(20줄) — 받아 둔 나머지 + 갈래마다 다음 20개를 시각 차례로 섞어 20줄 · 그 줄들이 가리키는 글 제목 · 맡김의 끝 상태는 아직 모르는 것만 창마다 한 번(id=in.(…)).
+   장부를 못 받으면 못 받은 것(까닭 + 다시) · 무료 맡김·상태·제목을 못 받으면 그 몫만 빠진다(0 줄 · 「맡김」 · 이름표만) */
+async function scLedgerPage(L) {
+  const q = L.pick === 'in' ? '&or=(d_paid.gt.0,d_free.gt.0)' : L.pick === 'out' ? '&or=(d_paid.lt.0,d_free.lt.0)' : '';
   const [led, fh] = await Promise.all([
-    scList('token_ledger', `select=${SC_LED_COLS}&order=id.desc&limit=20`),
-    scList('ticket_holds', 'select=id,kind,ref_type,ref_id,status,created_at&free_week=not.is.null&order=id.desc&limit=20'),
+    L.done.led ? null : scList('token_ledger', `select=${SC_LED_COLS}${q}${L.cur.led ? `&id=lt.${L.cur.led}` : ''}&order=id.desc&limit=${SC_LED_PAGE}`),
+    L.done.hold ? null : scList('ticket_holds', `select=id,kind,ref_type,ref_id,status,created_at&free_week=not.is.null${L.cur.hold ? `&id=lt.${L.cur.hold}` : ''}&order=id.desc&limit=${SC_LED_PAGE}`),
   ]);
-  if (!led.ok) return { ok: false, err: led };
+  if (led && !led.ok) return { ok: false, err: led };
+  const rows = led && Array.isArray(led.json) ? led.json : [];
+  const frees = fh && fh.ok && Array.isArray(fh.json) ? fh.json : [];
+  if (led) { if (rows.length) L.cur.led = Math.min(...rows.map((r) => Number(r.id) || 0)); L.done.led = rows.length < SC_LED_PAGE; }
+  if (fh) { if (frees.length) L.cur.hold = Math.min(...frees.map((h) => Number(h.id) || 0)); L.done.hold = !fh.ok || frees.length < SC_LED_PAGE; }
   const at = (t) => Date.parse(t) || 0;
-  const items = [...(Array.isArray(led.json) ? led.json : []).map((r) => ({ at: r.created_at, led: r })),
-    ...(fh.ok && Array.isArray(fh.json) ? fh.json : []).map((h) => ({ at: h.created_at, free: h }))]
-    .sort((a, b) => at(b.at) - at(a.at) || (a.led && b.led ? Number(b.led.id) - Number(a.led.id) : 0)).slice(0, 20);
+  L.buf = [...L.buf, ...rows.map((r) => ({ at: r.created_at, led: r })), ...frees.map((h) => ({ at: h.created_at, free: h }))]
+    .sort((a, b) => at(b.at) - at(a.at) || (a.led && b.led ? Number(b.led.id) - Number(a.led.id) : 0));
+  const items = L.buf.splice(0, SC_LED_PAGE);
   items.forEach((x) => { x.to = scLedTarget(x); });
-  const ids = (k) => [...new Set(items.map((x) => x.to[k]).filter((n) => Number(n) > 0))];
-  const holdIds = [...new Set(items.map((x) => (x.led && /^hold:/.test(String(x.led.reason || '')) ? Number((/^hold:(\d+)$/.exec(String(x.led.idem || '')) || [])[1]) : 0)).filter((n) => n > 0))];
+  const ids = (k) => [...new Set(items.map((x) => x.to[k]).filter((n) => Number(n) > 0 && L.title[k][n] == null))];
+  const holdIds = [...new Set(items.map((x) => (x.led && /^hold:/.test(String(x.led.reason || '')) ? Number((/^hold:(\d+)$/.exec(String(x.led.idem || '')) || [])[1]) : 0)).filter((n) => n > 0 && L.state[n] == null))];
   const ask = (view, sel, list) => (list.length ? scList(view, `select=${sel}&id=in.(${list.join(',')})`).then((res) => (res.ok && Array.isArray(res.json) ? res.json : [])) : Promise.resolve([]));
   const [posts, teams, gates, holds] = await Promise.all([ask('cm_posts_v', 'id,title', ids('post')), ask('team_posts_v', 'id,title', ids('team')),
     ask('gating_posts_v', 'id,mode,size,school,dept', ids('gating')), ask('ticket_holds', 'id,status', holdIds)]);
-  const byId = (list, f) => Object.fromEntries(list.filter(Boolean).map((p) => [Number(p.id), f(p)]));
-  return { ok: true, items, title: { post: byId(posts, (p) => p.title), team: byId(teams, (p) => p.title), gating: byId(gates, scGtLabel) }, state: byId(holds, (h) => h.status) };
+  const put = (map, list, f) => list.filter(Boolean).forEach((p) => { map[Number(p.id)] = f(p); });
+  put(L.title.post, posts, (p) => p.title); put(L.title.team, teams, (p) => p.title); put(L.title.gating, gates, scGtLabel); put(L.state, holds, (h) => h.status);
+  return { ok: true, items, title: L.title, state: L.state, more: L.buf.length > 0 || !L.done.led || !L.done.hold, top: rows.length ? Math.max(...rows.map((r) => Number(r.id) || 0)) : 0 };
+}
+/* 이번 달 한 줄(W20) — 「12월 받음 +43 · 씀 −12」(이 기기 달력의 이번 달 1일 0시부터 · 0 인 쪽은 쓰지 않는다 · 둘 다 0 이면 줄이 없다) · 못 받으면 줄 없이 */
+async function scLedMonth() {
+  const now = new Date(), from = new Date(now.getFullYear(), now.getMonth(), 1);
+  const res = await scList('token_ledger', `select=d_paid,d_free&created_at=gte.${from.toISOString()}&limit=1000`);
+  if (!res.ok || !Array.isArray(res.json)) return '';
+  let got = 0, spent = 0;
+  res.json.forEach((r) => { const n = (Number(r.d_paid) || 0) + (Number(r.d_free) || 0); if (n > 0) got += n; else spent -= n; });
+  const parts = [got ? `받음 +${got}` : '', spent ? `씀 −${spent}` : ''].filter(Boolean);
+  return parts.length ? `${now.getMonth() + 1}월 ${parts.join(' · ')}` : '';
+}
+/* 칩 줄 — 고른 것만 진하게 · 묶음 이름(낭독기) · 누르면 그 자리에서 다시 받는다(칩은 갈아 끼우지 않는다 — 초점이 칩에 남는다) */
+function scLedPicksHtml(pick) {
+  return `<div class="chip-group sc-led-picks" id="sc-led-picks" role="group" aria-label="내역 거르기">${SC_LED_PICKS.map(([v, l]) =>
+    `<button type="button" class="chip ${v === pick ? 'active' : ''}" aria-pressed="${v === pick}" data-sc="led-pick" data-v="${v}">${l}</button>`).join('')}</div>`;
+}
+/* 내역 칸을 그린다 — 첫 쪽(갈아 끼움) · 다음 쪽(밑에 붙이고 초점은 새 첫 줄) · 빈 꼴(칩마다 한 줄 + 전체·받음은 「토큰 받는 법」으로) · 못 받음(까닭 + 다시 불러오기) */
+function scLedPut(L, d, append) {
+  const el = document.getElementById('sc-ledger'), foot = document.getElementById('sc-led-more');
+  if (!el) return;
+  el.removeAttribute('aria-busy');
+  if (!d.ok) { if (!append) el.innerHTML = scLoadFail(d.err); else toast(scErrText(d.err)); return; }
+  const html = d.items.length ? scLedRowsHtml(d, L.day) : '';
+  if (d.items.length) L.day = scLedDay(d.items[d.items.length - 1].at);
+  L.shown += d.items.length;
+  if (!append) {
+    const earnTo = L.pick !== 'out' && document.getElementById('cwallet-earn-h');
+    el.innerHTML = html || scEmpty(SC_LED_NONE[L.pick], earnTo ? { attrs: 'data-sc="led-earn"', label: '토큰 받는 법' } : null);
+  } else if (html) {
+    const n = el.children.length;
+    el.insertAdjacentHTML('beforeend', html);
+    const first = el.children[n];
+    if (first) { if (first.matches('button')) first.focus({ preventScroll: true }); else scFocusHead(first); }
+  }
+  if (foot) foot.hidden = !d.more;
+}
+/* 칩을 바꿨다 · 「더 보기」 — 그리기 차례(L.seq)가 그대로일 때만 그린다(늦게 온 다른 칩의 답이 덮지 않게 · R5 검토 ③) */
+async function scLedLoad(append) {
+  const L = sc.led;
+  if (!L) return;
+  const seq = append ? L.seq : ++L.seq;
+  if (!append) {
+    const el = document.getElementById('sc-ledger'), foot = document.getElementById('sc-led-more');
+    if (el) { el.setAttribute('aria-busy', 'true'); el.innerHTML = scSkel(2); }
+    if (foot) foot.hidden = true;
+  }
+  const d = await scLedgerPage(L);
+  if (sc.led !== L || L.seq !== seq || !document.getElementById('sc-ledger')) return;
+  scLedPut(L, d, append);
+  if (d.ok && !append) scLedSeen(L, d);
+}
+function scLedPick(v) {
+  if (!sc.led || sc.led.pick === v || !SC_LED_PICKS.some(([k]) => k === v)) return;
+  const seq = sc.led.seq;
+  sc.led = scLedNew(v);
+  sc.led.seq = seq;
+  document.querySelectorAll('#sc-led-picks .chip').forEach((c) => { const on = c.dataset.v === v; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+  scLedLoad(false);
+}
+/* 내역 첫 쪽을 봤다(전체 · 받음) — 그 안의 들어온 토큰은 본 것(W10 — 다음에 커뮤니티를 열 때 「토큰 n개가 들어왔어요」로 다시 알리지 않는다 · 처음 켠 기기는 그대로) */
+function scLedSeen(L, d) {
+  if (L.pick === 'out' || !d.top || typeof scSeenLoad !== 'function') return;
+  const seen = scSeenLoad();
+  if (seen.fresh || !(Number(seen.led) > 0) || d.top <= Number(seen.led)) return;
+  seen.led = d.top;
+  scSeenSave();
 }
 /* 공고 이름 — 앱 자료에서(신청 준비 줄 · 내려간 공고는 신청 기록의 사본 — appSch) · 못 찾으면 빈 글자(이름표만 · › 없음) */
 function scSchName(id) {
   try { const s = typeof appSch === 'function' ? appSch(id) : typeof findSch === 'function' ? findSch(id) : null; return s && s.name ? String(s.name) : ''; } catch (e) { return ''; }
 }
-function scLedRowsHtml(d) {
+/* prevDay — 앞에 이미 그린 마지막 줄의 날짜(「더 보기」로 붙일 때 · 같은 날이면 날짜 칸을 비운다) */
+function scLedRowsHtml(d, prevDay) {
   const earnLabel = Object.fromEntries(((sc.wallet && sc.wallet.earn) || []).map((e) => ['earn:' + e.key, e.label]));
-  let prev = '';
+  let prev = prevDay || '';
   return d.items.map((x) => {
     const day = scLedDay(x.at), same = day === prev;
     prev = day;
@@ -1706,12 +1945,17 @@ function scLedgerGo(go, from) {
   else if (m[1] === 'sch' && typeof openDetail === 'function' && scSchName(id)) openDetail(id);
 }
 
-/* 「지갑 전체」 화면(#screen-cwallet · W04 의 틀) — 잔액 카드 → (결제가 켜졌으면 「충전」 묶음) → 이번 주 무료 → 토큰 받는 법(줄마다 누르면 그 일 · W05) → 최근 내역(W03).
+/* 「지갑 전체」 화면(#screen-cwallet · W04) — 잔액 카드 → 이번 주 무료 → 토큰 받는 법(줄마다 누르면 그 일 · W05) → 내역(칩 「전체 · 받음 · 씀」 · 이번 달 한 줄 · 20줄씩 「더 보기」 · W03 · W04 · W20).
    🔴 차단한 사람은 여기 두지 않는다 — 지갑과 상관없다(S8 · D5 → 지갑 시트 맨 밑 작은 줄이 임시 자리) · 넓은 외곽선 단추(인증·제보 올리기 · 나를 초대한 친구 적기)는 줄에 흡수했다(W05) ·
-      묶음 이름은 지갑 시트와 같은 글자(「이번 주 무료」 · 「토큰 받는 법」 — R8 검토: 지갑 전체만 「이번 주 무료 신청」이었다 · 묶음에 신청이 아닌 「과팅 글 열기」도 든다) */
-function scWalletOpen(from) { scNav('cwallet', { key: 'wallet', draw: (o) => scDrawWalletPage(o), from }); }
-/* 결제가 켜졌을 때 「충전」 묶음으로(잔액 카드의 「충전」 — 지갑 시트에서 눌렀으면 지갑 전체를 열고 그리로) */
-function scPayFocus() { const h = document.getElementById('cwallet-pay-h'); if (h) h.focus(); }
+      묶음 이름은 지갑 시트와 같은 글자(「이번 주 무료」 · 「토큰 받는 법」 — R8 검토: 지갑 전체만 「이번 주 무료 신청」이었다 · 묶음에 신청이 아닌 「과팅 글 열기」도 든다) ·
+      (R9b · W14) 꾸러미를 늘어놓던 「충전」 묶음은 없앴다 — 잔액 카드의 「충전」이 충전 시트(scChargeOpen)를 연다.
+   o.led — 처음 보일 칩(새 소식 「토큰 n개가 들어왔어요」의 「내역」 → 받음 · W10) · 그때는 다 받은 뒤 초점을 내역 머리로 */
+function scWalletOpen(from, o) {
+  const opts = o || {};
+  sc.ledPick = SC_LED_PICKS.some(([k]) => k === opts.led) ? opts.led : 'all';
+  sc.ledFocus = !!opts.led;
+  scNav('cwallet', { key: 'wallet', draw: (d) => scDrawWalletPage(d), from });
+}
 /* 초대받은 사람이 초대한 친구를 적는 길 — 학교 확인 뒤 14일 안 · 한 번(서버 invite_use — 넘으면 invite_late · invite_used).
    🔴 W09(초대 코드·링크 — 받는 쪽은 링크로 저절로)가 생기면 그 시트의 「받은 코드 넣기」가 대신한다. 그때까지 받는 법 줄 밑 작은 글자 단추 하나(넓은 단추는 없앴다 · W05) */
 function scInviteCan() {
@@ -1737,23 +1981,33 @@ async function scDrawWalletPage(o) {
   const kinds = (w.kinds || []).filter((k) => k && Number(k.weekly_free) > 0);
   const earn = scEarnRows(w);
   sc.balStale = false;
+  const L = sc.led = scLedNew(sc.ledPick);   // 다시 그리면(당겨서 새로고침 · 다시 불러오기) 고른 칩 그대로 · 처음부터
   body.innerHTML = `
     ${scBalanceHtml(w)}
-    ${scCanPay(w) ? `<h3 class="sc-h" id="cwallet-pay-h" tabindex="-1">충전</h3><div class="sc-packs">${w.packs.map((p) =>
-      `<button type="button" class="btn btn-outline" data-sc="buy-pack" data-key="${esc(p.key)}">${esc(p.label)} · ${Number(p.price_krw).toLocaleString('ko-KR')}원</button>`).join('')}</div>` : ''}
     ${kinds.length ? `<h3 class="sc-h">이번 주 무료</h3><div class="sc-rows">${kinds.map((k) => scFreeRowHtml(k, true)).join('')}</div>` : ''}
-    ${earn.length ? `<h3 class="sc-h">토큰 받는 법</h3><div class="sc-rows">${earn.map(scEarnRowHtml).join('')}</div>` : ''}
+    ${earn.length ? `<h3 class="sc-h" id="cwallet-earn-h">토큰 받는 법</h3><div class="sc-rows">${earn.map(scEarnRowHtml).join('')}</div>` : ''}
     ${scInviteCan() ? '<p class="sc-subact"><button type="button" class="btn-link" data-sc="invite-open">나를 초대한 친구 적기</button></p>' : ''}
-    <h3 class="sc-h">최근 내역</h3>
-    <div class="sc-rows" id="sc-ledger" aria-busy="true">${scSkel(2)}</div>`;
+    <h3 class="sc-h" id="cwallet-led-h">내역</h3>
+    <p class="sc-led-month" id="sc-led-month" hidden></p>
+    ${scLedPicksHtml(L.pick)}
+    <div class="sc-rows" id="sc-ledger" aria-busy="true">${scSkel(2)}</div>
+    <button type="button" class="btn btn-outline sc-wide sc-led-more" id="sc-led-more" data-sc="led-more" hidden>더 보기</button>`;
   if (opts.scroll != null) appScrollTo(opts.scroll);
-  const d = await scLedgerLoad();
-  const el = document.getElementById('sc-ledger');
-  if (!el || !live()) return;   // 그새 다시 그렸다(당겨서 새로고침 · 다시 열기) — 늦게 온 내역을 그리지 않는다(R5 검토 ③)
-  el.removeAttribute('aria-busy');
-  /* 못 받았으면 까닭 + 다시 불러오기(이 화면만 다시 받는다 — 안쪽 화면의 retry) */
-  if (!d.ok) { el.innerHTML = scLoadFail(d.err); return; }
-  el.innerHTML = d.items.length ? scLedRowsHtml(d) : '<div class="empty">아직 내역이 없어요</div>';
+  const lseq = ++L.seq;
+  const d = await scLedgerPage(L);
+  if (!live() || sc.led !== L || L.seq !== lseq || !document.getElementById('sc-ledger')) return;   // 그새 다시 그렸거나 칩을 바꿨다 — 늦게 온 내역을 그리지 않는다(R5 검토 ③)
+  /* 못 받았으면 까닭 + 다시 불러오기(이 화면만 다시 받는다 — 안쪽 화면의 retry · 고른 칩 그대로) */
+  scLedPut(L, d, false);
+  if (d.ok) scLedSeen(L, d);
+  if (sc.ledFocus) {
+    sc.ledFocus = false;
+    const h = document.getElementById('cwallet-led-h');
+    if (h) { h.scrollIntoView({ block: 'start' }); scFocusHead(h); }
+  }
+  /* 이번 달 한 줄은 내역을 그린 **뒤에** 따로 묻는다(내역 줄이 먼저 뜬다 · 이 그리기가 아직 마지막일 때만 채운다) */
+  const month = await scLedMonth();
+  const m = document.getElementById('sc-led-month');
+  if (m && live()) { m.textContent = month; m.hidden = !month; }
 }
 /* 지갑 시트 안에서 누른 다음 걸음(받는 법 · 맡긴 토큰 · 확인 중 · 수정 · 차단한 사람)은 그 시트를 갈아 끼우고 「돌아가기」가 지갑 시트로(S4 — 시트 위 시트 없음).
    지갑 시트 밖에서 눌렀으면 null(돌아갈 곳 없음) · 지갑 시트가 들고 있던 「돌아가기」(공고 시트 …)는 그대로 이어 간다 */
@@ -1763,7 +2017,8 @@ function scFromWallet(b) {
   return () => scWalletSheet(prev);
 }
 /* 토큰 사기 — 주문은 서버가 만들고(금액도 서버 표), 결제 창은 따로 둔 쪽(social-pay.html)에서 뜬다.
-   성인 확인이 아직이면 그 시트로 — 🔴 지갑에서 온 것이라 본인확인 뒤에도 지갑으로 돌아온다(GT-06 · back=wallet) */
+   성인 확인이 아직이면 그 시트로 — 🔴 지갑에서 온 것이라 본인확인 뒤에도 지갑으로 돌아온다(GT-06 · back=wallet) ·
+   결제 창으로 가기 전에 하던 곳(충전 시트를 연 안쪽 화면)을 이 탭의 sessionStorage 에 적어 둔다 — 돌아오면 그리로(scResumeTake · W14) */
 async function scBuyPack(key) {
   const res = await scRpc('order_create', { p_pack: key });
   if (!res.ok) {
@@ -1772,7 +2027,75 @@ async function scBuyPack(key) {
     return;
   }
   const o = res.json || {};
+  try { sessionStorage.setItem('sc:resume', JSON.stringify({ k: (sc.charge && sc.charge.resume) || '', at: Date.now() })); } catch (e) { /* 막힌 기기 — 돌아오면 지갑 시트(옛 길) */ }
   location.href = `social-pay.html?mode=pay&order=${encodeURIComponent(o.order_id)}`;
+}
+/* ---------------- 충전 시트(W14 · 2026-12-23 재설계 R9b) ----------------
+   잔액 카드의 「충전」 · 모자랄 때의 「충전」(W07 · 「돌아가기」가 그 시트로) → (성인 확인 전이면 성인 확인 시트) → 꾸러미 셋: 「토큰 30개」 / 「개당 100원」 · 오른쪽 「3,000원」 →
+   고르면 바닥 단추가 「토큰 55개 · 5,000원 결제」(고르기 전에는 꺼진 꼴 「결제」 — 누르면 보이는 까닭 줄 · 요청 없음) → 주문(order_create · 금액·개수는 서버 표) → 결제 창.
+   🔴 결제는 꺼 둔 채다(social-config portone 빈칸) — 「충전」은 켜진 날에만 그려진다(scCanPay). '할인·덤' 같은 말은 개발자가 기준을 정하기 전엔 쓰지 않는다 ·
+      「쓰지 않은 산 토큰은 환불할 수 있어요」 줄은 환불 요청 길(W13 · 서버)이 생긴 뒤에.
+   돌아오면(결제 창 「앱으로 돌아가기」 → #community/wallet) 하던 곳으로 — 충전을 연 안쪽 화면(과팅 글 · 모집 글 · 글 · 대화방)이면 그 화면, 아니면 지갑 시트(30분 안 · 한 번) ·
+   들어온 토큰은 새 소식(장부 · W10)이 「토큰 55개가 들어왔어요」로 알린다 */
+const SC_RESUME_MS = 30 * 60 * 1000;
+function scPackName(p) { return String(p.label || '') || `토큰 ${Number(p.tokens) || 0}개`; }
+function scPackWon(n) { return `${(Number(n) || 0).toLocaleString('ko-KR')}원`; }
+/* 개당 값 — 서버 값 ÷ 개수(나누어떨어지지 않으면 「약」) · 개수를 모르면 없음 */
+function scPackUnit(p) {
+  const t = Number(p.tokens) || 0, won = Number(p.price_krw) || 0;
+  if (!t || !won) return '';
+  const u = won / t, r = Math.round(u);
+  return `개당 ${r === u ? '' : '약 '}${r.toLocaleString('ko-KR')}원`;
+}
+/* 하던 곳 — 충전을 연 화면(안쪽 화면의 열쇠 · 'gate:61' 꼴) · 그 밖은 지갑 */
+function scResumeKey() {
+  const at = typeof currentScreen !== 'undefined' ? currentScreen : '';
+  const pg = sc.page[at];
+  const key = pg && typeof pg.key === 'string' ? pg.key : '';
+  return /^(gate|team|post|room):\d+$/.test(key) ? key : 'wallet';
+}
+function scChargeHtml(back) {
+  const packs = (sc.wallet && sc.wallet.packs) || [];
+  const pick = sc.charge && sc.charge.pick;
+  const p = packs.find((x) => x.key === pick);
+  return `<div class="sc-sheet-head"><h3 class="sheet-title">충전</h3>${scNowTag('')}</div>
+    <div class="sc-pack-list" id="sc-packs" role="group" aria-label="꾸러미">${packs.map((x) => `<button type="button" class="sc-pack${x.key === pick ? ' active' : ''}" aria-pressed="${x.key === pick}" data-sc="pack-pick" data-key="${esc(x.key)}">
+      <span class="sc-row-main"><b>${esc(scPackName(x))}</b>${scPackUnit(x) ? `<small>${esc(scPackUnit(x))}</small>` : ''}</span><span class="sc-pack-won">${esc(scPackWon(x.price_krw))}</span></button>`).join('')}</div>
+    <p class="sc-field-err sc-pack-need" id="sc-pack-need" hidden>꾸러미를 골라 주세요</p>
+    <button type="button" class="btn btn-primary btn-lg" data-sc="pack-buy" id="sc-pack-buy"${p ? ` data-key="${esc(p.key)}"` : ' aria-disabled="true"'}>${esc(p ? `${scPackName(p)} · ${scPackWon(p.price_krw)} 결제` : '결제')}</button>
+    ${typeof back === 'function' ? '<button type="button" class="btn-link sc-blocks-link" data-sc="back">돌아가기</button>' : ''}`;
+}
+function scChargeOpen(back) {
+  if (!scCanPay(sc.wallet)) return;
+  if (sc.me && !sc.me.adult) { scAdultOpen('wallet'); return; }
+  sc.charge = { pick: null, resume: scResumeKey() };
+  scSheet(scChargeHtml(back), () => scChargeOpen(back));
+  sc.back = typeof back === 'function' ? back : null;
+}
+/* 꾸러미를 골랐다 — 고른 줄만 진하게 · 바닥 단추가 받는 개수와 값을 말한다(그 자리에서 · 시트를 다시 그리지 않는다 — 초점이 고른 줄에 남는다) */
+function scPackPick(b) {
+  const p = ((sc.wallet && sc.wallet.packs) || []).find((x) => x.key === b.dataset.key);
+  if (!p || !sc.charge) return;
+  sc.charge.pick = p.key;
+  document.querySelectorAll('#sc-packs .sc-pack').forEach((x) => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+  const buy = document.getElementById('sc-pack-buy'), need = document.getElementById('sc-pack-need');
+  if (buy) { buy.removeAttribute('aria-disabled'); buy.dataset.key = p.key; buy.textContent = `${scPackName(p)} · ${scPackWon(p.price_krw)} 결제`; }
+  if (need) need.hidden = true;
+}
+/* 결제에서 돌아왔다(#community/wallet) — 적어 둔 하던 곳을 한 번 꺼낸다(30분 안) · 안쪽 화면이면 그 화면을 연다(true) · 아니면 false(지갑 시트) */
+function scResumeTake() {
+  let r = null;
+  try { r = JSON.parse(sessionStorage.getItem('sc:resume') || 'null'); sessionStorage.removeItem('sc:resume'); } catch (e) { r = null; }
+  if (!r || !(Date.now() - Number(r.at) < SC_RESUME_MS)) return false;
+  const m = /^(gate|team|post|room):(\d+)$/.exec(String(r.k || ''));
+  if (!m) return false;
+  const id = Number(m[2]);
+  if (m[1] === 'gate' && typeof gtOpenPost === 'function') gtOpenPost(id, null);
+  else if (m[1] === 'team' && typeof tmOpenPost === 'function') tmOpenPost(id, null);
+  else if (m[1] === 'post' && typeof cmOpenPost === 'function') cmOpenPost(id, null);
+  else if (m[1] === 'room') scOpenRoom(id, null);
+  else return false;
+  return true;
 }
 function scClaimOpen(preset, back) {
   const p = preset || {};
@@ -3105,37 +3428,68 @@ async function scNewsCheck(o) {
     /* 과팅 — 성인 확인 · 과팅 프로필을 마친 학생만 묻는다(GT-05 — 프로필이 없으면 과팅 표 0건 · 있는지는 gtHasProfile 한 곳 · 모르면 묻는다) */
     sc.me.adult && typeof gtLoadMine === 'function' && (typeof gtHasProfile !== 'function' || gtHasProfile() !== false) ? gtLoadMine({ quiet: true }).then(() => { if (typeof gtSlotCount === 'function') gtSlotCount(); }) : null,
   ];
-  let led = null;
-  const seenLed = Number(sc.seen.led) || 0;
+  let led = null, claims = null;
+  const seenLed = Number(sc.seen.led) || 0, seenCl = sc.seen.cl;
   if (opts.open && !n.opened) {
     n.opened = true;
-    /* 장부 — 본 번호가 없으면(처음 켠 기기) 맨 끝 번호만 적고 알리지 않는다 · 있으면 그 뒤의 줄 */
-    jobs.push(scList('token_ledger', seenLed ? `select=id,d_paid,d_free,reason,created_at&id=gt.${seenLed}&order=id.asc&limit=30` : 'select=id&order=id.desc&limit=1')
+    /* 장부 — 본 번호가 없으면(처음 켠 기기) 맨 끝 번호만 적고 알리지 않는다 · 있으면 그 뒤의 줄(ref — 심사로 들어온 줄을 그 심사 소식에 합친다 · W06) */
+    jobs.push(scList('token_ledger', seenLed ? `select=id,d_paid,d_free,reason,ref,created_at&id=gt.${seenLed}&order=id.asc&limit=30` : 'select=id&order=id.desc&limit=1')
       .then((res) => { if (res.ok && Array.isArray(res.json)) led = res.json; }));
+    /* (재설계 R9b · W06) 심사 결과 — 이 기기가 마지막으로 본 확인 때(sc.seen.cl · 서버가 준 글자 그대로 — 마이크로초까지 견준다) 뒤에 확인된 인증·제보.
+       처음이면(장부에 없음) 맨 끝 확인 때만 적고 알리지 않는다 · 확인된 것이 하나도 없던 기기는 '0'(그 뒤 첫 확인부터 알린다) */
+    jobs.push(scList('earn_claims', seenCl == null ? 'select=reviewed_at&reviewed_at=not.is.null&order=reviewed_at.desc&limit=1'
+      : `select=id,kind,status,tokens,reviewed_at&status=in.(approved,rejected)${seenCl === '0' ? '&reviewed_at=not.is.null' : `&reviewed_at=gt.${encodeURIComponent(seenCl)}`}&order=reviewed_at.asc&limit=20`)
+      .then((res) => { if (res.ok && Array.isArray(res.json)) claims = res.json; }));
   }
   const first = !!sc.seen.fresh;
   await Promise.all(jobs.filter(Boolean));
   if (!sc.me) return;
   const items = first ? [] : scNewsItems();
-  if (led && led.length) {
-    const ins = led.filter((r) => (Number(r.d_paid) || 0) + (Number(r.d_free) || 0) > 0);
-    if (!first && seenLed && ins.length) items.push(scNewsTokens(ins));
-    sc.seen.led = Math.max(seenLed, ...led.map((r) => Number(r.id) || 0));
+  const cls = [];
+  if (claims) {
+    if (seenCl == null) sc.seen.cl = claims[0] && claims[0].reviewed_at ? String(claims[0].reviewed_at) : '0';
+    else {
+      const done = claims.filter((c) => c && c.reviewed_at && (c.status === 'approved' || c.status === 'rejected'));
+      if (!first) cls.push(...done);
+      if (done.length) sc.seen.cl = String(done[done.length - 1].reviewed_at);   // 확인 때 차례로 받았다 — 끝이 가장 늦다
+    }
   }
-  scNewsBaseline();   // 처음 보는 번호는 본 것으로 · 장부 번호도 같이 적는다
+  let ins = led && led.length && !first && seenLed ? led.filter((r) => (Number(r.d_paid) || 0) + (Number(r.d_free) || 0) > 0) : [];
+  /* 심사로 들어온 토큰(장부 ref 'claim:<번호>')은 그 심사 소식에 붙인다 — 「합격 인증이 확인됐어요 · 토큰 20개가 들어왔어요」(같은 일을 두 소식으로 세지 않는다) */
+  cls.forEach((c) => {
+    const credit = ins.filter((r) => String(r.ref || '') === `claim:${Number(c.id)}`);
+    ins = ins.filter((r) => !credit.includes(r));
+    items.push(scNewsClaim(c, credit.reduce((k, r) => k + (Number(r.d_paid) || 0) + (Number(r.d_free) || 0), 0)));
+  });
+  if (ins.length) items.push(scNewsTokens(ins));
+  if (led && led.length) sc.seen.led = Math.max(seenLed, ...led.map((r) => Number(r.id) || 0));
+  scNewsBaseline();   // 처음 보는 번호는 본 것으로 · 장부 번호 · 심사 때도 같이 적는다
   scDrawDots();
   if (opts.open) scNewsToast(items);
 }
-/* 들어온 토큰 — 한 줄이면 「토큰 10개가 들어왔어요 · 베스트 글」 · 맡긴 것이 돌아왔으면 그렇게 · 여럿이면 합쳐서(W10) */
+/* 들어온 토큰 — 한 줄이면 「토큰 10개가 들어왔어요 · 베스트 글」 · 맡긴 것이 돌아왔으면 「맡긴 토큰 3개가 돌아왔어요 · 팀 지원」 · 여럿이면 합쳐서 「토큰 13개가 들어왔어요」(W10) ·
+   단추 「내역」 → 지갑 전체의 받음 칩(W04) · 알릴 때 머리줄 토큰 알약이 한 번 톡(위로 — bump) */
 function scNewsTokens(ins) {
   const sum = ins.reduce((k, r) => k + (Number(r.d_paid) || 0) + (Number(r.d_free) || 0), 0);
   const earnLabel = Object.fromEntries(((sc.wallet && sc.wallet.earn) || []).map((e) => ['earn:' + e.key, e.label]));
   const one = ins.length === 1 ? ins[0] : null;
-  const label = one ? (SC_LEDGER_LABEL[one.reason] || earnLabel[one.reason] || '') : '';
-  const text = one && /^release:/.test(one.reason) ? `맡긴 토큰 ${sum}개가 돌아왔어요` : `토큰 ${sum}개가 들어왔어요${label ? ' · ' + label : ''}`;
-  return { key: 'led:' + ins.map((r) => r.id).join(','), kind: 'wallet', go: 'wallet', text };
+  const back = one && /^release:/.test(String(one.reason || ''));
+  const label = !one ? '' : back ? (SC_HOLD_LABEL[String(one.reason).split(':')[1]] || '') : (SC_LEDGER_LABEL[one.reason] || earnLabel[one.reason] || '');
+  const text = `${back ? `맡긴 토큰 ${sum}개가 돌아왔어요` : `토큰 ${sum}개가 들어왔어요`}${label ? ' · ' + label : ''}`;
+  return { key: 'led:' + ins.map((r) => r.id).join(','), kind: 'wallet', go: 'wallet', text, bump: true };
 }
-/* 커뮤니티를 열 때 알림 하나 — 가장 중요한 것 + 「보기」(여럿이면 「새 소식 n개 더」) · 이 세션에 이미 알린 것은 다시 안 알린다 */
+/* 받침에 맞는 「이/가」(낱말 끝 글자가 받침이 있으면 「이」) */
+function scJosa(w) { const c = String(w || '').trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '이' : '가'; }
+/* 심사 결과 소식(W06) — 「합격 인증이 확인됐어요」(심사로 토큰이 들어왔으면 「 · 토큰 20개가 들어왔어요」) · 「새 공고·게시판 제보가 반려되었어요」 · 단추 「보기」 → 올린 인증·제보 시트.
+   🔴 반려는 「반려되었어요」로 쓴다 — 「됐어요」는 앱 알림이 '된 일'(초록 ✓)로 그린다(app.js toastTone) · 안 된 일에 ✓ 를 붙이지 않는다 */
+function scNewsClaim(c, credit) {
+  const label = SC_CLAIM_LABEL[c.kind] || '인증·제보';
+  const ok = c.status === 'approved';
+  return { key: `cl:${Number(c.id)}:${c.status}`, kind: 'wallet', go: 'claims', label: '보기', bump: credit > 0,
+    text: `${label}${scJosa(label)} ${ok ? '확인됐어요' : '반려되었어요'}${ok && credit > 0 ? ` · 토큰 ${credit}개가 들어왔어요` : ''}` };
+}
+/* 커뮤니티를 열 때 알림 하나 — 가장 중요한 것 + 「보기」(여럿이면 「새 소식 n개 더」) · 이 세션에 이미 알린 것은 다시 안 알린다 ·
+   토큰이 들어온 소식이 있으면 머리줄 알약이 한 번 톡(위로 — 내 지갑이 늘었다는 답 · W10) */
 function scNewsToast(items) {
   const n = scNewsState();
   const fresh = (items || []).filter((x) => !n.toasted[x.key]);
@@ -3143,6 +3497,7 @@ function scNewsToast(items) {
   fresh.forEach((x) => { n.toasted[x.key] = true; });
   const top = fresh[0];
   toast(fresh.length > 1 ? `${top.text} · 새 소식 ${fresh.length - 1}개 더` : top.text, { label: top.label || (top.go === 'wallet' ? '내역' : '보기'), run: () => scNewsGo(top.go) });
+  if (fresh.some((x) => x.bump)) scBump(document.getElementById('sc-purse'), 'up');
 }
 function scNewsGo(go) {
   const g = String(go || '');
@@ -3154,7 +3509,8 @@ function scNewsGo(go) {
   else if (/^gating-room:\d+$/.test(g)) scOpenRoom(Number(g.split(':')[1]), null);
   else if (/^gating-post:\d+$/.test(g) && typeof gtOpenPost === 'function') { if (currentScreen !== 'community') scGoTab('gating'); gtOpenPost(Number(g.split(':')[1]), null); }
   else if ((go === 'board-mine' || go === 'board-follow') && typeof cmPick === 'function') { cm.find = null; cm.pick = go === 'board-mine' ? 'mine' : 'follow'; cm.posts = null; scGoTab('board'); }   // 내 글 · 따라가는 글(BD-17)
-  else if (go === 'wallet') scWalletOpen(null);
+  else if (go === 'wallet') scWalletOpen(null, { led: 'in' });   // (W10 · W04) 들어온 토큰 → 지갑 전체의 받음 칩(다 받으면 초점은 내역 머리)
+  else if (go === 'claims') scClaimsOpen(null);                   // (W06) 심사 결과 → 올린 인증·제보
 }
 /* 그 분야의 ③ 을 봤다 — 「내 글」·「내 모집」·「내 과팅」을 열었을 때(지금 상태를 본 것으로) */
 function scNewsSeen(kind) {
@@ -3213,7 +3569,11 @@ function scClick(b) {
   else if (k === 'claims-open') scClaimsOpen(scFromWallet(b));
   else if (k === 'claims-retry') scClaimsOpen(sc.back);
   else if (k === 'led-go') scLedgerGo(b.dataset.led, b);
-  else if (k === 'wallet-pay') { if (typeof currentScreen === 'undefined' || currentScreen !== 'cwallet') scWalletOpen(b); scPayFocus(); }
+  else if (k === 'wallet-pay') scChargeOpen(scFromWallet(b));   // (W14) 「충전」 — 충전 시트(지갑 시트에서 눌렀으면 「돌아가기」가 지갑 시트로 · 지갑 전체에서면 화면 위 시트)
+  /* (재설계 R9b · W04) 지갑 전체의 내역 — 칩 「전체 · 받음 · 씀」 · 「더 보기」 · 빈 꼴의 「토큰 받는 법」(같은 화면의 받는 법 묶음으로) */
+  else if (k === 'led-pick') scLedPick(b.dataset.v);
+  else if (k === 'led-more') scRun(b, () => scLedLoad(true), '불러오는 중…');
+  else if (k === 'led-earn') { const h = document.getElementById('cwallet-earn-h'); if (h) { h.scrollIntoView({ block: 'start' }); scFocusHead(h); } }
   else if (k === 'pick') {
     const g = document.getElementById(b.dataset.group);
     if (g) g.querySelectorAll('.chip').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', String(c === b)); });
@@ -3258,7 +3618,17 @@ function scClick(b) {
   }
   else if (k === 'adult') scAdultOpen();
   else if (k === 'idv-go') { location.href = scIdvUrl(b.dataset.back); }
-  else if (k === 'buy-pack') { if (sc.me && !sc.me.adult) scAdultOpen('wallet'); else scRun(b, () => scBuyPack(b.dataset.key)); }
+  /* (W14) 충전 시트 — 꾸러미 고르기 · 결제(고르기 전에는 꺼진 꼴 — 요청 없이 보이는 까닭 줄 + 첫 꾸러미로 초점 · R5 검토 ②) */
+  else if (k === 'pack-pick') scPackPick(b);
+  else if (k === 'pack-buy') {
+    if (b.getAttribute('aria-disabled') === 'true' || !b.dataset.key) {
+      const need = document.getElementById('sc-pack-need'), first = document.querySelector('#sc-packs .sc-pack');
+      if (need) { need.hidden = false; scSay(need.textContent); }
+      if (first) first.focus({ preventScroll: true });
+      return;
+    }
+    if (sc.me && !sc.me.adult) scAdultOpen('wallet'); else scRun(b, () => scBuyPack(b.dataset.key));
+  }
   else if (k === 'claim-open') { if (!scVerified()) scVerifyOpen(); else scClaimOpen(); }
   else if (k === 'claim-send') scRun(b, scClaimSend, '올리는 중…');
   else if (k === 'invite-open') { if (!scVerified()) scVerifyOpen(); else scInviteOpen(); }
@@ -3323,9 +3693,9 @@ function scClick(b) {
   }
   /* 확인 시트(S10)의 주 단추 */
   else if (k === 'confirm-ok') { const run = sc.confirmRun; if (run) scRun(b, run); }
-  /* 모자랄 때 그 자리(W07) — 「토큰 받는 법 ›」은 지갑 시트(「돌아가기」가 이 시트로 · 화면 위에서 눌렀으면 닫으면 화면 그대로) · 「충전」은 지갑 전체(꾸러미) */
+  /* 모자랄 때 그 자리(W07) — 「토큰 받는 법 ›」은 지갑 시트 · 「충전」은 충전 시트(W14) — 둘 다 「돌아가기」가 이 시트로(화면 위에서 눌렀으면 닫으면 화면 그대로) */
   else if (k === 'short-earn') scWalletSheet(scSheetLive(sc.seq) && typeof sc.reopen === 'function' ? sc.reopen : null);
-  else if (k === 'short-pay') scWalletOpen(b);
+  else if (k === 'short-pay') scChargeOpen(scSheetLive(sc.seq) && typeof sc.reopen === 'function' ? sc.reopen : null);   // (W14) 충전 시트 — 「돌아가기」가 이 시트로(쓰던 칸은 data-keep 이 남긴다)
 }
 if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.__socialBound) {
   window.__socialBound = true;
@@ -3343,7 +3713,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (el.id === 'sc-nick') scNickSync();                       // 닉네임을 바꿔 쓰면 단추가 값을 말한다(W08 ②)
     if (!el.dataset.keep) return;
     if (!sc.drafts) sc.drafts = {};
-    sc.drafts[el.dataset.keep] = String(el.value || '');
+    sc.drafts[el.dataset.keep] = el.type === 'checkbox' ? (el.checked ? '1' : '') : String(el.value || '');   // 체크 상자는 켰나만(과팅 글 「우리 팀 빈자리도」 · GT-17 같은 조건으로 다시 열기)
   });
   /* 지갑 전체의 잔액 카드가 시트가 떠 있는 동안 낡았다(맡긴 토큰을 거뒀다 …) — 시트를 닫아 초점이 돌아오는 그때 고친다(scBalanceSync · S14) */
   document.addEventListener('focusin', () => { if (sc.balStale) scBalanceSync(); });
@@ -3422,6 +3792,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
   });
   /* 대화 목록의 「지난 대화 n」 — 펼친 채로 두었으면 다시 그려도 펼친 채(toggle 은 거품이 안 올라와 잡는 쪽에서 듣는다) */
   document.addEventListener('toggle', (e) => { if (e.target && e.target.id === 'sc-rooms-past') sc.roomsPastOpen = !!e.target.open; }, true);
+  /* 시트 초점 가두기(R9b) — 커뮤니티 시트가 떠 있는 동안 Tab · Shift+Tab 은 그 시트 안에서만(scTrapTab · 공고 시트는 그대로) */
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) scTrapTab(e); });
   /* 글자 탭 — 화살표·Home·End 로 옮기고 옮긴 탭을 바로 고른다(WAI-ARIA 탭 · 고른 칸만 Tab 차례 — WIG A3 · 2026-12-22 R2).
      위 탭 셋(.sc-tabs)과 안쪽 화면의 탭(.sc-subtabs — 「내 모집」의 내 팀·내 지원 · 공고 모아 보기의 이야기·팀원 모집 · 재설계 R5)이 같은 손잡이 — 그 탭 줄 안에서만 옮긴다.
      고르는 일은 그 탭 단추를 누른 것과 같다(.click() — 탭마다 제 배선 data-sc · data-tm · data-cm 이 돈다) */

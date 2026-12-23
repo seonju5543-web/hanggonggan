@@ -83,8 +83,12 @@ const gt = {
   jump: null,          // 글을 열며 곧장 갈 곳('apps' — 「내 과팅」의 「내 글 · 신청 2」)
   err: {},             // { posts · mine · requests } — 못 받아 왔을 때의 답
   at: 0,               // 글 목록을 받은 때 — 탭을 오갈 때 30초 안이면 다시 받지 않는다(S2 · scFresh)
+  filter: { mode: '', size: '', when: '' },   // 걸러 보기 칩(GT-15 · 재설계 R9b — 종류 · 인원 · 때 묶음마다 하나 · 이 기기 메모리)
+  all: 0,              // 거르지 않은 목록의 글 수(마지막으로 받은 것 — 6개 이상이면 칩이 선다 · 거른 동안은 칩이 그대로)
+  listSeq: 0,          // 목록을 받는 차례 — 칩을 빨리 바꿔도 늦게 온 옛 목록이 새 목록을 덮지 않게
+  closed: {},          // 이 기기에서 닫은 내 글의 마지막 사본(GT-17 — 닫힌 글은 창에서 사라진다 · 「닫힌 글이에요」 · 같은 조건으로 다시 열기)
 };
-function gtReset() { gt.me = null; gt.meLoaded = false; gt.posts = null; gt.more = false; gt.mine = null; gt.requests = null; gt.reqAt = 0; gt.post = null; gt.seats = []; gt.jump = null; gt.err = {}; gt.at = 0; }
+function gtReset() { gt.me = null; gt.meLoaded = false; gt.posts = null; gt.more = false; gt.mine = null; gt.requests = null; gt.reqAt = 0; gt.post = null; gt.seats = []; gt.jump = null; gt.err = {}; gt.at = 0; gt.filter = { mode: '', size: '', when: '' }; gt.all = 0; gt.closed = {}; }
 /* my_invited — 내 자리가 초대로 생겼나(0014 · R7). 내가 거절한 초대(다시 신청할 수 있다)와 주선자가 거절한 신청(같은 글에 다시 못 낸다 · D23)을 가른다 */
 const GT_POST_COLS = 'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting,my_invited';
 
@@ -103,12 +107,25 @@ function gtHasProfile() {
   if (typeof sc !== 'undefined' && sc.me && typeof sc.me.gating === 'boolean') return sc.me.gating;
   return null;
 }
+/* 걸러 보기(GT-15 · 재설계 R9b) — 칩 「전체」 · 「과팅」·「학팅」 · 「2:2」·「3:3+」 · 「평일」·「주말」(묶음마다 하나 · 누른 칩을 다시 누르면 그 묶음을 푼다) → 창 칸으로 거른다(서버 변경 없음).
+   「협의」 글은 때 칩에 걸리지 않는다(사양 그대로 — 정한 때만). 칩은 글이 6개 이상일 때만 선다(적을 때는 칩이 더 시끄럽다) · 거른 동안은 늘 보인다(풀 길) */
+const GT_FILTERS = [['mode', [['gwating', '과팅'], ['hakting', '학팅']]], ['size', [['2', '2:2'], ['3', '3:3+']]], ['when', [['weekday', '평일'], ['weekend', '주말']]]];
+const GT_FILTER_MIN = 6;
+function gtFiltered(f) { const x = f || gt.filter; return !!(x.mode || x.size || x.when); }
+function gtFilterQuery(f) {
+  const x = f || gt.filter;
+  return [x.mode === 'gwating' || x.mode === 'hakting' ? `&mode=eq.${x.mode}` : '', x.size === '2' ? '&size=eq.2' : x.size === '3' ? '&size=gte.3' : '',
+    x.when === 'weekday' ? '&when_pref=in.(weekday_eve)' : x.when === 'weekend' ? '&when_pref=in.(weekend_day,weekend_eve)' : ''].join('');
+}
 async function gtLoadPosts() {
-  const res = await scList('gating_posts_v', `select=${GT_POST_COLS}&order=id.desc&limit=${GT_PAGE}`);
+  const seq = ++gt.listSeq, f = gt.filter;
+  const res = await scList('gating_posts_v', `select=${GT_POST_COLS}${gtFilterQuery(f)}&order=id.desc&limit=${GT_PAGE}`);
+  if (seq !== gt.listSeq) return null;   // 그새 칩을 바꿨다 — 늦게 온 옛 목록은 버린다(그리지 않는다)
   gt.err.posts = res.ok ? null : res;
   gt.posts = res.ok && Array.isArray(res.json) ? res.json : [];
   gt.more = res.ok && gt.posts.length >= GT_PAGE;
   gt.at = res.ok ? Date.now() : 0;
+  if (res.ok && !gtFiltered(f)) gt.all = gt.posts.length;
   return gt.posts;
 }
 /* 내 과팅 — 내가 연 글 + 내가 자리에 든 글(신청함 · 초대받음 · 참가 중 · 거절됨). 창이 '나'에 대한 칸(mine · my_status)을 준다 */
@@ -228,6 +245,7 @@ function gtRender(pane) {
      🔴 칩이 없는 칩 줄을 따로 두지 말 것 — 「내 과팅」 하나가 44px 한 줄을 차지하고 그 밑에 자동 매칭 줄이 또 서서 탭과 첫 글 사이가 비었다(R7 검토 ① · 사진 11) ·
      거르기 칩(GT-15 · P1)이 생기면 그때 칩 줄을 이 줄 위에 둔다. 신청 목록을 받기 전에는 다음 공개 시각만 · 받은 뒤 그 줄의 글자만 고친다(gtMatchRowFill) */
   box.innerHTML = `
+    <div id="gt-filter-row">${gtFilterRowHtml()}</div>
     <div class="sc-chiprow gt-top" id="gt-subs">${gtMatchRowHtml()}<div class="sc-slot">${scSlotBtn('data-gt="mine" id="gt-mine-btn"', '내 과팅', gtToAnswer(gt.mine))}</div></div>
     <div id="gt-body">${scSkel(3)}</div>`;
   if (gt.mine === null) gtLoadMine().then(() => { if (sc.tab === 'gating') gtSlotCount(); });
@@ -276,22 +294,53 @@ function gtMatchRowFill() {
   t.innerHTML = gtMatchRowHtml().trim();
   if (t.content.firstElementChild) row.innerHTML = t.content.firstElementChild.innerHTML;
 }
-/* 과팅·학팅 글 목록 — 30초 안의 사본이면 그대로(S2) · 글 열기는 가운데 알약(S7) · 비었으면 다른 길 「자동 매칭」(S9) */
+/* 걸러 보기 칩 줄(GT-15) — 탭 맨 위 한 줄(자동 매칭 · 내 과팅) **위에** 따로(R7 검토 ① — 칩 없는 칩 줄을 세우지 않는다 · 칩이 설 때만 줄이 있다) */
+function gtFilterShow() { return gtFiltered() || gt.all >= GT_FILTER_MIN; }
+function gtFilterRowHtml() {
+  if (!gtFilterShow()) return '';
+  const f = gt.filter, chip = (g, v, l, on) => `<button type="button" class="chip ${on ? 'active' : ''}" aria-pressed="${on}" data-gt="filter" data-g="${g}" data-v="${v}">${l}</button>`;
+  const chips = [chip('', '', '전체', !gtFiltered()), ...GT_FILTERS.flatMap(([g, opts]) => opts.map(([v, l]) => chip(g, v, l, f[g] === v)))].join('');
+  return `<div class="sc-chiprow gt-filter-row"><div class="chip-group sc-scroll" id="gt-filter" role="group" aria-label="걸러 보기">${chips}</div></div>`;
+}
+/* 칩 줄을 지금 값으로 — 이미 서 있으면 칩만 고친다(갈아 끼우지 않는다 — 누른 칩에 초점이 남는다) · 설 때·내릴 때만 줄째 */
+function gtFilterRowSync() {
+  const row = document.getElementById('gt-filter-row');
+  if (!row) return;
+  const chips = row.querySelectorAll('#gt-filter .chip');
+  if (!gtFilterShow()) { if (chips.length) row.innerHTML = ''; return; }
+  if (!chips.length) { row.innerHTML = gtFilterRowHtml(); return; }
+  chips.forEach((c) => { const on = c.dataset.g ? gt.filter[c.dataset.g] === c.dataset.v : !gtFiltered(); c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+}
+/* 칩을 눌렀다 — 묶음 안에서 하나(같은 칩을 다시 누르면 그 묶음을 푼다) · 「전체」는 모두 푼다 · 목록만 다시 받는다(뼈대 · 맨 위 한 줄 그대로) */
+function gtFilterSet(g, v) {
+  if (!g) gt.filter = { mode: '', size: '', when: '' };
+  else if (GT_FILTERS.some(([k, opts]) => k === g && opts.some(([x]) => x === v))) gt.filter = Object.assign({}, gt.filter, { [g]: gt.filter[g] === v ? '' : v });
+  else return;
+  gtFilterRowSync();
+  gt.posts = null; gt.at = 0;
+  const el = document.getElementById('gt-body');
+  if (el) el.innerHTML = scSkel(3);
+  return gtDrawPosts();
+}
+/* 과팅·학팅 글 목록 — 30초 안의 사본이면 그대로(S2) · 글 열기는 가운데 알약(S7) · 비었으면 다른 길 「자동 매칭」(S9) · 거른 결과가 없으면 「맞는 글이 없어요」 + 「전체 보기」(GT-15) */
 async function gtDrawPosts() {
   const fresh = Array.isArray(gt.posts) && !gt.err.posts && scFresh(gt.at);
   const [posts] = await Promise.all([fresh ? gt.posts : gtLoadPosts(), Array.isArray(gt.requests) && scFresh(gt.reqAt) ? null : gtLoadRequests()]);
   const el = document.getElementById('gt-body');
-  if (!el || sc.tab !== 'gating') return;   // 그새 다른 탭으로 갔다 — 늦게 온 답은 그리지 않는다
+  if (!el || sc.tab !== 'gating' || posts === null) return;   // 그새 다른 탭으로 갔다 · 칩을 또 바꿨다 — 늦게 온 답은 그리지 않는다
   gtMatchRowFill();
+  gtFilterRowSync();
   el.innerHTML = `${gt.err.posts ? scLoadFail(gt.err.posts) : posts.length ? `<div role="list" id="gt-list">${posts.map((p) => `<div role="listitem">${gtPostHtml(p)}</div>`).join('')}</div>
       ${gt.more ? '<button type="button" class="btn btn-outline sc-wide gt-more" data-gt="more">더 보기</button>' : ''}`
-      : scEmpty('아직 열린 글이 없어요', { label: '자동 매칭', attrs: 'data-gt="match"' })}`;
+      : gtFiltered() ? scEmpty('맞는 글이 없어요', { label: '전체 보기', attrs: 'data-gt="filter" data-g="" data-v=""' })
+        : scEmpty('아직 열린 글이 없어요', { label: '자동 매칭', attrs: 'data-gt="match"' })}`;
+  if (typeof scSay === 'function' && gtFiltered() && !gt.err.posts) scSay(posts.length ? `과팅 글 ${posts.length}${gt.more ? '개 넘게' : '개'}` : '맞는 글이 없어요');   // 거른 결과를 낭독기에(눈에는 목록이 말한다)
 }
-/* 「더 보기」 — 마지막 줄 뒤의 다음 60개(id=lt) · 목록을 통째로 다시 그리지 않고 밑에 붙인다(보던 자리 · 초점은 새 첫 줄로) */
+/* 「더 보기」 — 마지막 줄 뒤의 다음 60개(id=lt · 거른 그대로) · 목록을 통째로 다시 그리지 않고 밑에 붙인다(보던 자리 · 초점은 새 첫 줄로) */
 async function gtMore(b) {
   const last = (gt.posts || []).slice(-1)[0];
   if (!last) return;
-  const res = await scList('gating_posts_v', `select=${GT_POST_COLS}&id=lt.${Number(last.id)}&order=id.desc&limit=${GT_PAGE}`);
+  const res = await scList('gating_posts_v', `select=${GT_POST_COLS}${gtFilterQuery()}&id=lt.${Number(last.id)}&order=id.desc&limit=${GT_PAGE}`);
   if (!res.ok) { toast(scErrText(res)); return; }
   const got = (Array.isArray(res.json) ? res.json : []).filter((p) => !(gt.posts || []).some((x) => x.id === p.id));
   gt.posts = (gt.posts || []).concat(got);
@@ -356,8 +405,29 @@ function gtFromRoom(p) {
   const top = sc.nav[sc.nav.length - 1];
   return !!(p && p.room_id && top && top.screen === 'croom' && top.page && top.page.key === 'room:' + Number(p.room_id));
 }
-function gtGone(err) {
-  return err ? scLoadFail(err) : '<div class="empty" role="status">볼 수 없는 글이에요<button type="button" class="btn btn-outline btn-empty" data-sc="nav-back">목록으로</button></div>';
+/* 볼 수 없게 된 글(GT-17 · 재설계 R9b) — 아는 사본이 닫혔다고 말하면(기한이 지났다 · 닫힌 글 · 이 기기에서 내가 닫았다) 「닫힌 글이에요」 + 「글 더 보기」(과팅 목록 — 같은 종류·인원으로 걸러),
+   모르면 「볼 수 없는 글이에요」 + 「목록으로」(🔴 까닭을 지어내지 않는다 — 막은 사이 · 신고로 내려간 글도 같은 얼굴이라 '닫혔다'고 단정하지 않는다) ·
+   종류·인원을 알면 그 밑에 「비슷한 글」 셋(gtSimilarFill — 같은 종류·인원의 열린 글 · 이 글·내 글 빼고 · 목록과 같은 줄 꼴) */
+function gtClosedKnown(p) { return !!p && (!!gt.closed[p.id] || !gtOpen(p)); }
+function gtGone(err, known) {
+  if (err) return scLoadFail(err);
+  const closed = gtClosedKnown(known);
+  const alt = closed ? `<button type="button" class="btn btn-outline btn-empty" data-gt="similar-more" data-mode="${esc(known.mode)}" data-size="${Number(known.size)}">글 더 보기</button>`
+    : '<button type="button" class="btn btn-outline btn-empty" data-sc="nav-back">목록으로</button>';
+  return `<div class="empty" role="status">${closed ? '닫힌 글이에요' : '볼 수 없는 글이에요'}${alt}</div>${known ? '<section class="gt-similar" id="gt-similar" hidden></section>' : ''}`;
+}
+/* 「비슷한 글」 — 같은 종류(과팅·학팅)·인원의 열린 글 셋(한 번 묻는다 · 셋이 안 되면 있는 만큼 · 없으면 묶음째 없음) · 늦게 온 답은 그 화면이 아직 그 글일 때만 */
+async function gtSimilarFill(p, seq) {
+  const box = document.getElementById('gt-similar');
+  if (!box || !p) return;
+  const res = await scList('gating_posts_v', `select=${GT_POST_COLS}&mode=eq.${encodeURIComponent(p.mode)}&size=eq.${Number(p.size)}&status=eq.open&id=neq.${Number(p.id)}&order=id.desc&limit=6`);
+  if (gt.postSeq !== seq || !gtPageIs(p.id)) return;
+  const list = (res.ok && Array.isArray(res.json) ? res.json : []).filter((x) => x && x.id !== p.id && !x.mine && gtOpen(x)).slice(0, 3);
+  const el = document.getElementById('gt-similar');
+  if (!el || !list.length) return;
+  el.innerHTML = `<h4 class="gt-side-h" id="gt-similar-h">비슷한 글</h4><div role="list" aria-labelledby="gt-similar-h">${list.map((x) => `<div role="listitem">${gtPostHtml(x)}</div>`).join('')}</div>`;
+  el.hidden = false;
+  if (typeof scFocusWantApply === 'function') scFocusWantApply();   // 그 줄에서 열었던 글을 ‹ 로 닫고 왔다 — 줄이 이제 생겼으니 초점을 그리로
 }
 async function gtShowPost(pid, o) {
   const opts = o || {};
@@ -375,12 +445,13 @@ async function gtShowPost(pid, o) {
   const [d] = await Promise.all([gtFetchPost(pid), gt.meLoaded ? null : gtLoadMe()]);
   if (gt.postSeq !== seq || !gtPageIs(pid)) return;   // 그새 나갔거나 다른 글을 열었다 — 늦게 온 답은 그리지 않는다(R5 검토 ③)
   if (!d.p) {
+    const copy = gt.closed[pid] || known;
     gt.post = null; gt.seats = [];
-    scPageHead('cgate', known ? gtKind(known) : '과팅', '');
+    scPageHead('cgate', copy ? gtKind(copy) : '과팅', '');
     if (acts) acts.innerHTML = '';
     if (foot) { foot.hidden = true; foot.innerHTML = ''; }
-    if (body) body.innerHTML = gtGone(d.err);
-    if (!d.err) gtDropRow(pid);
+    if (body) body.innerHTML = gtGone(d.err, d.err ? null : copy);
+    if (!d.err) { gtDropRow(pid); gtSimilarFill(copy, seq); }
     return;
   }
   gt.post = d.p;
@@ -418,15 +489,20 @@ function gtDrawPost() {
   scPageHead('cgate', gtKind(p), '');
   if (acts) acts.innerHTML = gtMenuItems(p).length ? scMoreBtn(`data-gt="post-menu" data-id="${Number(p.id)}"`, '과팅 글 더 보기') : '';
   const tag = gtStateTag(p);
+  /* 닫힌 글(기한 지남 · 닫힘 — 성사 아님)은 자리판 밑에 「비슷한 글」(GT-17 — 막다른 화면이 아니라 이어서 볼 글) */
+  const ended = !gtOpen(p) && p.status !== 'matched';
   body.innerHTML = `
     ${tag ? `<p class="tm-head-line">${tag}</p>` : ''}
     <h3 class="sc-page-title">${esc(gtTitle(p))}</h3>
     <p class="sc-post-meta">${esc(p.nickname)} · ${esc(scWhen(p.created_at))}</p>
     ${p.body ? `<p class="sc-body">${esc(p.body)}</p>` : ''}
     ${gtCondHtml(p)}
-    ${gtSeatGrid(p, gt.seats)}`;
+    ${gtSeatGrid(p, gt.seats)}
+    ${ended ? '<section class="gt-similar" id="gt-similar" hidden></section>' : ''}`;
   foot.hidden = false;
   foot.innerHTML = gtActbarHtml(p);
+  if (typeof scFocusWantApply === 'function') scFocusWantApply();   // 다시 그린 글 화면 — ‹ 로 돌아온 연 단추(자리 칸 …)가 이제 있다
+  if (ended) gtSimilarFill(p, gt.postSeq);
 }
 /* 내가 이 팀 자리에 신청할 수 있나 — 열린 글 · 나와 이 글 사이가 '처음'(gtRel none) · 그 팀에 빈 자리 · 같은 팀이면 열어 둔 글 · 성별(아는 때만 — 모르면 서버가 가른다) */
 function gtCanSide(p, side) {
@@ -456,7 +532,12 @@ function gtActbarHtml(p) {
   const seats = gt.post && gt.post.id === p.id ? gt.seats : null;
   const room = p.room_id && !gtFromRoom(p) ? `<button type="button" class="btn btn-primary" data-sc="room" data-room="${Number(p.room_id)}">대화방 열기</button>` : '';
   const invite = gtCanInvite(p, seats) ? `<button type="button" class="btn btn-primary" data-gt="invite-open" data-id="${n}">친구 부르기</button>` : '';
-  if (p.status === 'matched' && (r === 'matched' || r === 'mine')) return room ? `<div class="sc-actbar">${info('성사', '')}${room}</div>` : note('성사됐어요');
+  if (p.status === 'matched' && (r === 'matched' || r === 'mine')) {
+    /* (GT-17 · R9b) 성사된 내 글 — 글자 단추 「같은 조건으로 다시 열기」(그 글의 값으로 글 열기 · 사양의 「같은 팀으로」는 친구 부르기 링크(GT-11 · 서버) 뒤 · 열어 둔 내 글이 있으면 없다 — 하나만 연다) */
+    const again = r === 'mine' && !(gt.mine || []).some((x) => x && x.mine && gtOpen(x)) ? `<button type="button" class="btn-link tm-cancel gt-again" data-gt="again" data-id="${n}">같은 조건으로 다시 열기</button>` : '';
+    if (again) return `<div class="sc-actbar">${again}${room}</div>`;
+    return room ? `<div class="sc-actbar">${info('성사', '')}${room}</div>` : note('성사됐어요');
+  }
   if (r === 'mine') {
     if (!open) return note('닫힌 글이에요');
     const w = Number(p.waiting) || 0;
@@ -568,7 +649,9 @@ function gtSeatSheet(seatId) {
     <div class="sc-sheet-head"><h3 class="sheet-title">${esc(s.nickname)}</h3>${tag ? `<span class="sc-tag${s.status === 'invited' ? ' best' : ''}">${esc(tag)}</span>` : ''}</div>
     <p class="sc-post-meta">${esc([s.school, s.dept, year].filter(Boolean).join(' · '))}</p>
     ${s.opened ? `
-      ${s.photo_path ? `<img class="sc-photo" data-sc-photo="${esc(s.photo_path)}" alt="${esc(s.nickname)} 사진" hidden />` : ''}
+      ${!s.photo_path ? '' : s.mine ? `<img class="sc-photo" data-sc-photo="${esc(s.photo_path)}" alt="${esc(s.nickname)} 사진" hidden />`
+        /* (GT-14 · 재설계 R9b) 남의 사진은 그림판(canvas)에 보는 사람 닉네임 + 오늘 날짜를 옅은 사선 글자로 새겨 그린다(scFillPhotos · 캡처해도 누가 받아 갔는지 남는다) · 왼쪽 아래 「보호 중」 */
+        : `<div class="sc-photo-box" hidden><img class="sc-photo" data-sc-photo="${esc(s.photo_path)}" data-sc-mark="1" alt="${esc(s.nickname)} 사진" hidden /><span class="sc-tag gt-guard">보호 중</span></div>`}
       ${s.intro ? `<p class="sc-body">${esc(s.intro)}</p>` : ''}
       ${(s.tags || []).length ? `<span class="sc-roles">${s.tags.map((t) => `<span class="sc-tag">${esc(t)}</span>`).join('')}</span>` : ''}`
     /* 토큰이 나가는 일이다 — 단추로, 두 번 눌러야 나간다(F12) · 모자라면 꺼진 꼴 + 그 밑에 길(W07) */
@@ -633,13 +716,16 @@ async function gtLeave(seatId, pid) {
   else { toast('자리를 물렸어요' + await scBackNote(was)); if (typeof scNewsRebase === 'function') scNewsRebase('gt'); }
   await gtAfterChange(pid);
 }
-/* 글 닫기(내 글 · ⋮ 메뉴 · 두 번) — 닫힌 글은 주선자에게도 안 보인다(서버가 자리를 비운다) → 목록으로 돌아가 그 줄을 뺀다 */
+/* 글 닫기(내 글 · ⋮ 메뉴 · 두 번) — 닫힌 글은 주선자에게도 안 보인다(서버가 자리를 비운다) → 목록으로 돌아가 그 줄을 뺀다 ·
+   알림의 단추 「같은 조건으로 다시 열기」(GT-17) — 이 기기에 남은 그 글의 값(종류 · 인원 · 때 · 곳 · 한마디 · 참가 값 · 빈자리 받기)으로 글 열기를 채워 연다(창에서는 이미 사라진다) */
 async function gtClose(pid) {
   if (typeof scMenuDone === 'function') scMenuDone();
   const was = scSnap();
+  const copy = gtKnownPost(pid);
   const res = await scRpc('gating_post_close', { p_id: Number(pid) });
   if (!res.ok) { toast(scErrText(res)); return; }
-  toast('글을 닫았어요' + await scBackNote(was));
+  if (copy) gt.closed[Number(pid)] = Object.assign({}, copy, { status: 'closed' });
+  toast('글을 닫았어요' + await scBackNote(was), copy ? { label: '같은 조건으로 다시 열기', run: () => gtComposeFrom(copy) } : undefined);
   if (typeof scNewsRebase === 'function') scNewsRebase('gt');
   gtDropRow(pid);
   gt.mine = null;
@@ -695,13 +781,15 @@ async function gtAfterChange(pid, o) {
     if (gtPageIs(pid)) { gt.post = d.p; gt.seats = d.seats; gtDrawPost(); appScrollTo(y); }
     gtPatchRow(d.p);
   } else if (d && !d.err) {
+    const copy = gt.closed[pid] || gtKnownPost(pid);
     gtDropRow(pid);
     if (gtPageIs(pid)) {
       gt.post = null; gt.seats = [];
       const body = document.getElementById('cgate-body'), foot = document.getElementById('cgate-foot'), acts = document.getElementById('cgate-acts');
       if (acts) acts.innerHTML = '';
       if (foot) { foot.hidden = true; foot.innerHTML = ''; }
-      if (body) body.innerHTML = gtGone(null);
+      if (body) body.innerHTML = gtGone(null, copy);
+      gtSimilarFill(copy, gt.postSeq);
     }
   }
   if (gtMineLive()) await gtDrawMine({ quiet: true, scroll: y });
@@ -827,14 +915,46 @@ async function gtDrawMine(o) {
 
 /* ---------------- 과팅 프로필 ---------------- */
 /* 폼 — 과팅 탭 문턱 셋째 줄 밑(처음 만들 때 · 「저장하고 시작」) · 「내 과팅」의 「내 프로필 ›」 쓰기 화면(page — 머리줄 「저장」이 보낸다) */
-/* 과팅 프로필 폼 — 탭(문턱 카드 바로 밑) · 쓰기 화면(page) 둘 다 제목 없이: 탭에서는 바로 위 문턱 줄 「과팅 프로필」이, 쓰기 화면에서는 화면 제목이 이름을 말한다(같은 글자를 두 번 두지 않는다 · R7 사진 42) */
+/* 과팅 프로필 폼 — 탭(문턱 카드 바로 밑) · 쓰기 화면(page) 둘 다 제목 없이: 탭에서는 바로 위 문턱 줄 「과팅 프로필」이, 쓰기 화면에서는 화면 제목이 이름을 말한다(같은 글자를 두 번 두지 않는다 · R7 사진 42).
+   (재설계 R9b · GT-19) 폼 맨 위 설명 문장 대신 **남에게 보이는 모습 미리 보기** 두 칸 — 왼쪽 「모두에게」 = 자리판 칸 꼴(닉네임 · 학교 학과 · 학번 — 글·자리에 늘 보인다) ·
+   오른쪽 「값을 낸 사람 · 성사된 사람」 = 사진(있으면 · 내 사진이라 표식 없이) + 소개 첫 줄 + 관심사 · 사진 위 꼬리표 「확인 중」·「거절됨」 · 칸을 고치는 대로 미리 보기도(gtPreviewSync) */
+const GT_PHOTO_TAG = { pending: '확인 중', rejected: '거절됨' };
+function gtPvTagsHtml(tags) { return (tags || []).map((t) => `<span class="sc-tag">${esc(t)}</span>`).join(''); }
+function gtPreviewHtml() {
+  const g = gt.me || {}, m = (typeof sc !== 'undefined' && sc.me) || {};
+  const year = g.class_year != null && g.class_year !== '' ? `${g.class_year}학번` : '';
+  const org = [m.school, m.dept].filter(Boolean).join(' ');
+  const tag = GT_PHOTO_TAG[g.photo_status] || '';
+  return `<div class="gt-preview" id="gt-preview">
+      <section class="gt-pv" aria-labelledby="gt-pv-all-h"><h4 class="gt-pv-h" id="gt-pv-all-h">모두에게</h4>
+        <div class="gt-cell gt-pv-cell" id="gt-pv-all"><b class="gt-cell-name">${esc(m.nickname || '')}</b>${org ? `<small class="gt-cell-org">${esc(org)}</small>` : ''}<small class="gt-cell-year" id="gt-pv-year"${year ? '' : ' hidden'}>${esc(year)}</small></div></section>
+      <section class="gt-pv" aria-labelledby="gt-pv-paid-h"><h4 class="gt-pv-h" id="gt-pv-paid-h">값을 낸 사람 · 성사된 사람</h4>
+        <div class="gt-pv-more" id="gt-pv-paid">
+          ${g.photo_path ? `<div class="gt-pv-photo">${tag ? `<span class="sc-tag gt-pv-ptag">${esc(tag)}</span>` : ''}<img class="sc-photo" data-sc-photo="${esc(g.photo_path)}" alt="내 사진" hidden /></div>` : ''}
+          <p class="gt-pv-intro" id="gt-pv-intro"${g.intro ? '' : ' hidden'}>${esc(String(g.intro || '').split('\n')[0])}</p>
+          <span class="sc-roles gt-pv-tags" id="gt-pv-tags"${(g.tags || []).length ? '' : ' hidden'}>${gtPvTagsHtml(g.tags)}</span>
+          <p class="sc-none" id="gt-pv-none"${g.photo_path || g.intro || (g.tags || []).length ? ' hidden' : ''}>소개 없음</p>
+        </div></section>
+    </div>`;
+}
+/* 칸을 고치는 대로 미리 보기를 — 학번 · 소개 첫 줄 · 관심사(쉼표로 다섯 개까지 — 보낼 때와 같은 셈) · 사진은 올린 뒤에 바뀐다 */
+function gtPreviewSync() {
+  const box = document.getElementById('gt-preview');
+  if (!box) return;
+  const yearText = scVal('gt-year'), intro = scVal('gt-intro').split('\n')[0].trim();
+  const tags = scVal('gt-tags').split(/[,，]/).map((t) => t.trim()).filter(Boolean).slice(0, 5);
+  const y = document.getElementById('gt-pv-year'), i = document.getElementById('gt-pv-intro'), t = document.getElementById('gt-pv-tags'), none = document.getElementById('gt-pv-none');
+  if (y) { y.textContent = /^\d{2}$/.test(yearText) ? `${yearText}학번` : ''; y.hidden = !y.textContent; }
+  if (i) { i.textContent = intro; i.hidden = !intro; }
+  if (t) { t.innerHTML = gtPvTagsHtml(tags); t.hidden = !tags.length; }
+  if (none) none.hidden = !!(box.querySelector('.gt-pv-photo') || intro || tags.length);
+}
 function gtProfileHtml(o) {
   const page = !!(o && o.page);
   const g = gt.me || {};
-  const photoNote = { pending: '사진 확인 중이에요. 확인 전에는 다른 학생에게 안 보여요.', approved: '확인된 사진이에요.', rejected: '사진이 거절됐어요. 다른 사진을 올려 주세요.' }[g.photo_status] || '';
   return `
     <div class="sc-form${page ? ' gt-prof-page' : ''}" id="gt-prof">
-      <p class="sc-lead">닉네임·학교·학과·학번은 글에 보여요. 소개·사진은 함께 앉게 된 사람과 프로필 보기에 토큰을 쓴 사람만 봐요.</p>
+      ${gtPreviewHtml()}
       <div class="field"><span class="field-label">성별</span>
         ${g.gender ? `<p class="sc-body">${esc(g.gender)}</p>` : scChips('gt-gender', [['남', '남'], ['여', '여']], '', '성별')}</div>
       <label class="field"><span class="field-label">학번 (두 자리)</span>
@@ -845,9 +965,8 @@ function gtProfileHtml(o) {
       <label class="field"><span class="field-label">관심사 (쉼표로 나눠 다섯 개까지)</span>
         <input type="text" id="gt-tags" maxlength="60" autocomplete="off" value="${esc((g.tags || []).join(', '))}" placeholder="예: 영화, 러닝, 맛집" /></label>
       <div class="field"><span class="field-label">사진 (선택)</span>
-        ${g.photo_path ? `<img class="sc-photo" data-sc-photo="${esc(g.photo_path)}" alt="내 사진" hidden />` : ''}
         <input type="file" id="gt-photo" accept="image/*" />
-        <span class="field-hint">${esc(photoNote || '본인 얼굴 사진만 올려 주세요. 운영자 확인 뒤에 보여요.')}</span>
+        <span class="field-hint">본인 얼굴 사진만 올려 주세요. 운영자 확인 뒤에 보여요.</span>
         ${g.photo_path ? '<label class="sc-check"><input type="checkbox" id="gt-photo-del" /> 사진 내리기</label>' : ''}</div>
       ${page ? '' : `<p class="auth-err" id="gt-perr" hidden></p>
       <button class="btn btn-primary btn-lg" data-gt="profile-save">${gt.me ? '저장' : '저장하고 시작'}</button>`}
@@ -915,25 +1034,37 @@ async function gtProfileOpen(from) {
   scFillPhotos(document.getElementById('cwrite-body'));
 }
 
-/* ---------------- 자동 매칭 — 목록 맨 위 한 줄 → 시트(S2 · S4 · GT-16 의 자리) ---------------- */
+/* ---------------- 자동 매칭 — 목록 맨 위 한 줄 → 시트(S2 · S4 · GT-16) ----------------
+   (재설계 R9b · GT-16) 기다리는 동안·끝난 뒤를 글자로 — 위 설명 두 줄은 지우고 「다음 공개: 화요일 밤 9시」 한 줄만 ·
+   기다리는 카드 = 조건 칩 셋(「3명」 · 「학교 무관」 · 「협의」) / 「화요일 밤 9시에 맺어요 · 12.14까지」(신청 기한) / 「취소」(두 번) ·
+   가장 최근 신청이 기한을 넘겨 짝 없이 끝났고 그 뒤 새 신청이 없으면 폼 위 회색 한 줄 「지난 신청은 짝 없이 끝났어요」(새로 신청하면 사라진다) ·
+   맺어진 카드 = 「3:3 · 맺어졌어요」 / 「12.10 신청 · 학교 무관 · 협의」 + 「대화방 열기」.
+   🔴 맺어진 날은 쓰지 않는다 — 창(gating_requests_v)에 맺어진 때가 없다(신청한 때뿐 · 맺어지는 것은 그 뒤 공개 시각) · 사양의 「12.10 맺어짐」은 서버 칸(R10)이 생기면 */
+function gtReqChips(q) {
+  return [`${Number(q.headcount)}명`, q.want_school === 'same' ? '같은 학교만' : '학교 무관', gtWhenLabel(q.when_pref)].map((t) => `<span class="sc-tag">${esc(t)}</span>`).join('');
+}
 function gtMatchHtml(reqs) {
   if (gt.err.requests) return `<h3 class="sheet-title">자동 매칭</h3>${scLoadFail(gt.err.requests, true)}`;
   const list = reqs || [];
   const waiting = list.find((r) => r.status === 'waiting');
   const matched = list.filter((r) => r.status === 'matched' && r.room_id);
+  const lapsed = !waiting && !!list[0] && list[0].status === 'expired';   // 가장 최근 신청(번호 내림차순 첫 줄)이 짝 없이 끝났다
   /* 7일 안에 다시 신청하면 값이 든다(서버 match.extra) — 그때 단추가 그 값을 말하고 두 번 눌러야 나간다(W08 ③ · S10) · 모자라면 그 자리(W07).
      🔴 7일 안의 신청이 있을 때만 값이 든다고 말한다(전에는 신청이 하나라도 있으면 말해 지난 신청만 있는 학생에게 틀린 값을 보였다) */
   const extraP = scPrice('match.extra');
   const extra = extraP && list.some((r) => r && r.created_at && Date.now() - new Date(r.created_at).getTime() < 7 * 86400000) ? extraP : 0;
   const extraShort = extra ? scShortOf('match.extra', extra) : null;
-  return `<div class="sc-sheet-head"><h3 class="sheet-title">자동 매칭</h3>${extra ? scNowTag('match.extra') : ''}</div>
-    <p class="sc-lead">조건이 맞는 팀과 짝을 맺어요. 팀 대표끼리 대화방이 열려요.
-      <span class="sc-next-drop">다음 공개: ${esc(gtNextDropLabel())}</span></p>
-    ${matched.map((r) => `<div class="sc-card"><p class="sc-card-title">짝이 맺어졌어요</p><p class="sc-lead">${esc(gtReqSummary(r))}</p>
+  /* 머리 구석 「지금 n」은 값이 드는 폼이 보일 때만(돈 시트 차례) — 기다리는 신청이 있으면 폼이 없고 취소는 값이 없다 */
+  return `<div class="sc-sheet-head"><h3 class="sheet-title">자동 매칭</h3>${extra && !waiting ? scNowTag('match.extra') : ''}</div>
+    <p class="sc-next-drop gt-next-drop">다음 공개: ${esc(gtNextDropLabel())}</p>
+    ${matched.map((r) => `<div class="sc-card gt-req"><p class="sc-card-title">${esc(`${Number(r.headcount)}:${Number(r.headcount)} · 맺어졌어요`)}</p>
+      <p class="sc-lead">${esc([Date.parse(r.created_at) > 0 ? `${gtDate(r.created_at)} 신청` : '', r.want_school === 'same' ? '같은 학교만' : '학교 무관', gtWhenLabel(r.when_pref)].filter(Boolean).join(' · '))}</p>
       <button type="button" class="btn btn-primary sc-wide" data-sc="room" data-room="${Number(r.room_id)}">대화방 열기</button></div>`).join('')}
-    ${waiting ? `<div class="sc-card"><p class="sc-card-title">짝을 찾는 중이에요</p>
-        <p class="sc-lead">${esc(gtReqSummary(waiting))}</p>
+    ${waiting ? `<div class="sc-card gt-req"><p class="sc-card-title">짝을 찾는 중이에요</p>
+        <p class="gt-req-chips">${gtReqChips(waiting)}</p>
+        <p class="gt-req-when">${esc(`${gtNextDropLabel()}에 맺어요${Date.parse(waiting.expires_at) > 0 ? ` · ${gtDate(waiting.expires_at)}까지` : ''}`)}</p>
         <button type="button" class="btn btn-outline sc-wide" data-gt="req-cancel" data-id="${Number(waiting.id)}">취소</button></div>` : `
+      ${lapsed ? '<p class="gt-lapsed">지난 신청은 짝 없이 끝났어요</p>' : ''}
       <div class="field"><span class="field-label">우리 팀 인원</span>${scChips('gt-rhc', GT_SIZES.map((n) => [n, `${n}명`]), 3, '우리 팀 인원')}</div>
       <div class="field"><span class="field-label">상대 학교</span>${scChips('gt-rws', [['any', '학교 무관'], ['same', '같은 학교만']], 'any', '상대 학교')}</div>
       <div class="field"><span class="field-label">언제가 좋나요</span>${scChips('gt-rwhen', GT_WHEN, 'any', '언제가 좋나요')}</div>
@@ -971,7 +1102,7 @@ function gtCompose(from) {
       ${scWriteField({ id: 'gt-body-in', label: '한마디', max: 300, rows: 4, req: true, count: true, contact: 'strict', keep: 'gt:new:body' })}
       <div class="field"><span class="field-label">참가 값</span>${scPriceChips('gt-price', 'gating_join', null, '참가 값', 'gt:new:price')}
         <span class="field-hint">신청자가 맡기는 토큰이에요. 성사되면 쓰이고(나에게 안 와요), 그 전에 닫히면 돌아가요.</span></div>
-      <label class="sc-check"><input type="checkbox" id="gt-mates" /> 우리 팀 빈자리도 신청받기 (같은 학교 · 같은 성별)</label>`,
+      <label class="sc-check"><input type="checkbox" id="gt-mates" data-keep="gt:new:mates"${scDraft('gt:new:mates') === '1' ? ' checked' : ''} /> 우리 팀 빈자리도 신청받기 (같은 학교 · 같은 성별)</label>`,
     /* 글을 여는 값(서버가 정한다 — ticket_kinds 'gating_open') — 값이 0 이면 확인 없이 연다 */
     cost: () => ({ kind: 'gating_open', price: scDefaultPrice('gating_open'), verb: '열기', zero: '글 열기', title: '과팅·학팅 글 열기' }),
     send: async () => {
@@ -990,6 +1121,15 @@ function gtCompose(from) {
       if (r.id) gtOpenPost(r.id);
     },
   }, from);
+}
+
+/* 같은 조건으로 다시 열기(GT-17 · 재설계 R9b) — 그 글의 값을 쓰던 글처럼 채워(scDraft 열쇠 gt:new:*) 글 열기를 연다 · 학교·학과·성별은 늘 내 프로필(서버가 적는다) */
+function gtComposeFrom(p) {
+  if (!p) return;
+  if (!sc.drafts) sc.drafts = {};
+  Object.assign(sc.drafts, { 'gt:new:mode': p.mode === 'hakting' ? 'hakting' : 'gwating', 'gt:new:size': String(Number(p.size) || 3), 'gt:new:when': String(p.when_pref || 'any'),
+    'gt:new:area': String(p.area || ''), 'gt:new:body': String(p.body || ''), 'gt:new:price': String(Number(p.price) || 0), 'gt:new:mates': p.open_mates ? '1' : '' });
+  gtCompose(null);
 }
 
 /* ---------------- 새 소식 — 본 것(S12 · GT-05) ---------------- */
@@ -1017,6 +1157,8 @@ function gtNewsSeenRoom(ref) {
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.__gtBound) {
   window.__gtBound = true;
+  /* 과팅 프로필 폼 — 칸을 고치는 대로 미리 보기(GT-19) */
+  document.addEventListener('input', (e) => { if (e.target && e.target.closest && e.target.closest('#gt-prof')) gtPreviewSync(); });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-gt]');
     if (!b) return;
@@ -1044,6 +1186,10 @@ function gtClick(b) {
   else if (k === 'open') { if (b.dataset.jump === 'apps') gt.jump = 'apps'; gtOpenPost(b.dataset.id, b); }
   else if (k === 'more') scRun(b, () => gtMore(b), '불러오는 중…');
   else if (k === 'match') gtMatchSheet();
+  else if (k === 'filter') gtFilterSet(b.dataset.g || '', b.dataset.v || '');   // (GT-15) 걸러 보기 칩 · 빈 꼴의 「전체 보기」
+  /* (GT-17) 닫힌 글의 「글 더 보기」 — 과팅 목록을 같은 종류·인원으로 걸러서 · 성사된 내 글의 「같은 조건으로 다시 열기」 */
+  else if (k === 'similar-more') { gt.filter = { mode: b.dataset.mode === 'hakting' ? 'hakting' : 'gwating', size: Number(b.dataset.size) >= 3 ? '3' : '2', when: '' }; gt.posts = null; gt.at = 0; scGoTab('gating'); }
+  else if (k === 'again') { const p = gtKnownPost(b.dataset.id); if (p) gtComposeFrom(p); }
   else if (k === 'go-posts') scGoTab('gating');
   else if (k === 'post-menu') gtPostMenu(b.dataset.id);   // 과팅 글 화면 머리줄 ⋮ — 글 신고 · 이 사람 차단 · 자리 물리기 / 글 닫기(S8)
   else if (k === 'seat') gtSeatSheet(b.dataset.seat);   // 자리판 칸 → 그 사람 시트(GT-02)

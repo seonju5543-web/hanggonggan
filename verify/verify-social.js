@@ -279,12 +279,12 @@ runSocial({ title: '커뮤니티 화면 검증 — 문·복귀·키보드', off:
       eq(await ap.evaluate(() => [scIdvUrl('gating'), scIdvUrl('wallet'), scIdvUrl(), scIdvUrl('<b>board')]),
         ['social-pay.html?mode=idv&back=gating', 'social-pay.html?mode=idv&back=wallet', 'social-pay.html?mode=idv&back=gating', 'social-pay.html?mode=idv&back=gating'],
         '… 본인확인 창 주소는 연 쪽이 말한 곳을 싣는다(지갑에서 토큰을 사려다 왔으면 지갑 · 그 밖은 과팅 · 모르는 글자는 과팅)');
-      /* 지갑에서 토큰을 사려다(buy-pack) 성인 확인으로 간 학생 — 「본인확인 하러 가기」가 지갑으로 돌아오는 주소를 싣는다(GT-06 · W14 · 지갑이 탭이 아니라 '지금 탭'으로는 모른다) */
+      /* 지갑에서 토큰을 사려다(충전 시트의 「결제」 pack-buy · 재설계 R9b W14 — 옛 지갑 전체 묶음 buy-pack 은 없앴다) 성인 확인으로 간 학생 — 「본인확인 하러 가기」가 지갑으로 돌아오는 주소를 싣는다(GT-06 · W14 · 지갑이 탭이 아니라 '지금 탭'으로는 모른다) */
       eq(await ap.evaluate(() => {
         const wasIdv = window.socialIdvConfigured, wasMe = sc.me;
         window.socialIdvConfigured = () => true;
         sc.me = Object.assign({}, sc.me || { nickname: '가람' }, { adult: false });
-        const b = document.createElement('button'); b.dataset.sc = 'buy-pack'; b.dataset.key = 'pack-x';
+        const b = document.createElement('button'); b.dataset.sc = 'pack-buy'; b.dataset.key = 'pack-x';
         scClick(b);
         const fromWallet = (document.querySelector('#detail-sheet [data-sc="idv-go"]') || {}).dataset || {};
         scAdultOpen();

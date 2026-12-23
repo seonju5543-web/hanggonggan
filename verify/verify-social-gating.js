@@ -22,7 +22,7 @@
 
    실행: CHROME_PATH=... node verify/verify-social-gating.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
    ───────────────────────────────────────────────────────────────────── */
-const { ok, eq, received, st, rpcs, lastRpc, runSocial } = require('./social-harness.js');
+const { ok, eq, UID, received, st, rpcs, lastRpc, now, ago, inDays, dayAt, runSocial } = require('./social-harness.js');
 
 runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', 'board'], minSent: 15 }, async ({ onPort, newPage, settle, shot, tab, sheetText }) => {
     /* ───────────── 준비 — 로그인한 채 켜고 커뮤니티를 연다(한 파일이던 때 [3] 이 열어 둔 화면) ───────────── */
@@ -494,6 +494,33 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       eq([items, rpcs('gating_post_close').length - c0, (lastRpc('gating_post_close') || {}).body, /글을 닫았어요/.test(toastT) && !/돌아왔어요/.test(toastT), await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show')])],
         [[['글 닫기', true], ['닫기', false]], 1, { p_id: 62 }, true, ['community', false]],
         '🔴 (GT-01) 내 글 ⋮ — 「글 닫기」(빨강 · 메뉴 안에서 두 번) · 닫으면 목록으로 · 알림에 돈 말 없음(지갑이 늘지 않았다)', toastT);
+      /* (재설계 R9b · GT-17) 그 알림의 단추 「같은 조건으로 다시 열기」 → 글 열기가 닫은 글의 값(종류 · 인원 · 때 · 곳 · 한마디 · 참가 값 · 빈자리 받기)으로 채워져 열린다 — 창에서는 이미 사라진 글이라 이 기기에 남은 값으로 */
+      const again = await page.evaluate(() => ((document.querySelector('#toast.show .toast-undo') || {}).textContent || ''));
+      if (again) await page.click('#toast .toast-undo');
+      await page.waitForTimeout(700);
+      const filled = await page.evaluate(() => { const v = (q) => ((document.querySelector(q) || {}).dataset || {}).v || null;
+        return [currentScreen, v('#gt-mode .chip.active'), v('#gt-size .chip.active'), v('#gt-when .chip.active'), (document.getElementById('gt-area') || {}).value, (document.getElementById('gt-body-in') || {}).value,
+          v('#gt-price .chip.active'), !!(document.getElementById('gt-mates') || {}).checked]; });
+      if (filled[0] === 'cwrite') await page.click('#screen-cwrite .sub-back');
+      await page.waitForTimeout(500);
+      /* 닫은 그 글을 다시 열면(창은 빈 배열) — 이 기기가 닫은 것을 안다: 「닫힌 글이에요」 + 「글 더 보기」(과팅 목록을 같은 종류·인원으로 걸러서) · 같은 과팅 3:3 의 열린 글이 없으면 「비슷한 글」 묶음도 없다 */
+      await page.evaluate(() => gtOpenPost(62, null));
+      await page.waitForTimeout(900);
+      const gone = await page.evaluate(() => [document.getElementById('cgate-h').textContent, ((document.querySelector('#cgate-body .empty') || {}).firstChild || {}).textContent,
+        ((document.querySelector('#cgate-body .empty .btn-empty') || {}).textContent || '').trim(), !document.querySelector('#gt-similar:not([hidden])'), document.getElementById('cgate-foot').hidden]);
+      await page.click('#cgate-body .empty .btn-empty');
+      await page.waitForTimeout(1000);
+      const more = await page.evaluate(() => [currentScreen, sc.tab, Array.from(document.querySelectorAll('#gt-filter .chip[aria-pressed="true"]')).map((c) => c.textContent),
+        ((document.querySelector('#gt-body .empty') || {}).firstChild || {}).textContent]);
+      const moreQ = received.filter((r) => r.path === '/rest/v1/gating_posts_v' && /(?:^|&)limit=60(?:&|$)/.test(r.query) && !/(?:^|&)or=\(mine/.test(r.query)).pop();
+      await page.click('#gt-body .empty .btn-empty');   // 「전체 보기」 — 거르기를 풀어 둔다(아래 검사는 글 하나로)
+      await page.waitForTimeout(800);
+      eq([again, filled, gone, more, /(?:^|&)mode=eq\.gwating(?:&|$)/.test(moreQ.query) && /(?:^|&)size=gte\.3(?:&|$)/.test(moreQ.query),
+        await page.evaluate(() => [document.querySelectorAll('#gt-filter .chip').length, document.querySelectorAll('#gt-list .sc-post').length])],
+        ['같은 조건으로 다시 열기', ['cwrite', 'gwating', '3', 'any', '', '3:3 과팅 해요', '10', false], ['과팅 3:3', '닫힌 글이에요', '글 더 보기', true, true],
+          ['community', 'gating', ['과팅', '3:3+'], '맞는 글이 없어요'], true, [0, 1]],
+        '🔴 (GT-17) 글을 닫은 알림의 「같은 조건으로 다시 열기」 → 글 열기가 그 글의 값으로(과팅 · 3:3 · 협의 · 한마디 · 참가 값 10) · 닫은 글을 다시 열면 「닫힌 글이에요」 + 「글 더 보기」(이 기기가 닫은 것을 안다 · 막대 없음) → 과팅 목록이 「과팅」·「3:3+」로 걸러진다(맞는 글이 없으면 「전체 보기」 → 칩이 다시 숨는다 — 글 하나)',
+        [filled, gone, more]);
     }
     {
       /* R5 검토 ⑥ — 320px 너비에서 막대 단추와 목록 줄이 넘치지 않는다(초대받음 막대는 단추 둘) */
@@ -515,6 +542,215 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.waitForTimeout(300);
       eq([row, bar.length, bar.every((r) => r <= 320), sheetW], [true, 3, true, true], '🔴 (R5 검토 ⑥) 320px — 목록 줄과 맨 위 한 줄이 넘치지 않고 · 초대받음 막대(값 · 거절 · 초대 받기)와 사람 시트 단추가 화면 안', bar);
     }
+    console.log('\n[6-3] 과팅 P1 화면 — 걸러 보기 · 자동 매칭 글자 · 닫힌 글 → 비슷한 글 · 내 프로필 미리 보기 · 사진 표식 · 접근성 (재설계 R9b · GT-14~20)');
+    const listQ = () => received.filter((r) => r.path === '/rest/v1/gating_posts_v' && /(?:^|&)limit=60(?:&|$)/.test(r.query) && !/(?:^|&)or=\(mine/.test(r.query)).map((r) => r.query);
+    const listIds = () => page.evaluate(() => Array.from(document.querySelectorAll('#gt-list .sc-post')).map((b) => Number(b.dataset.id)));
+    const chipsOf = () => page.evaluate(() => Array.from(document.querySelectorAll('#gt-filter .chip')).map((c) => [c.textContent, c.getAttribute('aria-pressed')]));
+    const press = async (v) => { await page.click(`#gt-filter .chip[data-v="${v}"]`); await page.waitForTimeout(800); };
+    const tapJs = (sel) => page.evaluate((q) => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); document.querySelector(q).click(); }, sel);
+    {
+      /* GT-15 — 글이 다섯이면 칩 없음 · 여덟이면 칩 줄(맨 위 한 줄 위 · 「전체」가 골라진 채 · 묶음 이름 「걸러 보기」) ·
+         「학팅」 → mode=eq.hakting · 「3:3+」 → size=gte.3 · 「평일」 → when_pref=in.(weekday_eve) · 「2:2」(인원 묶음을 갈아 끼움) → 0 → 「맞는 글이 없어요」 + 「전체 보기」 → 처음 목록 */
+      st.gtMany = 4;
+      await page.evaluate(() => { gt.posts = null; gt.all = 0; gtRender(); });
+      await page.waitForTimeout(900);
+      const five = [await listIds(), (await chipsOf()).length];
+      st.gtMany = 0; st.gtFilterSet = true;
+      await page.evaluate(() => { gt.posts = null; gtRender(); });
+      await page.waitForTimeout(900);
+      const eight = [await listIds(), await chipsOf(), await page.evaluate(() => { const f = document.getElementById('gt-filter-row'), t = document.getElementById('gt-subs');
+        return [f.getBoundingClientRect().bottom <= t.getBoundingClientRect().top + 1, document.getElementById('gt-filter').getAttribute('role') + ':' + document.getElementById('gt-filter').getAttribute('aria-label')]; })];
+      await press('hakting');
+      const q1 = listQ().pop(), ids1 = await listIds(), focus1 = await page.evaluate(() => !!document.activeElement && document.activeElement.matches('#gt-filter .chip[data-v="hakting"]'));
+      await press('3');
+      const q2 = listQ().pop(), ids2 = await listIds();
+      await press('weekday');
+      const q3 = listQ().pop(), ids3 = await listIds();
+      await press('2');
+      const q4 = listQ().pop();
+      const empty = await page.evaluate(() => [((document.querySelector('#gt-body .empty') || {}).firstChild || {}).textContent, ((document.querySelector('#gt-body .empty .btn-empty') || {}).textContent || '').trim(),
+        Array.from(document.querySelectorAll('#gt-filter .chip[aria-pressed="true"]')).map((c) => c.dataset.v)]);
+      await page.click('#gt-body .empty .btn-empty');
+      await page.waitForTimeout(800);
+      const reset = [await listIds(), await page.evaluate(() => Array.from(document.querySelectorAll('#gt-filter .chip[aria-pressed="true"]')).map((c) => c.textContent))];
+      /* 늦게 온 옛 칩의 목록이 새 칩의 목록을 덮지 않는다(R5 검토 ③) — 「과팅」이 1.2초 늦는 사이 「학팅」을 고르면 학팅 글만 */
+      st.delay.gating_posts_v = 1200;
+      await page.click('#gt-filter .chip[data-v="gwating"]');
+      await page.waitForTimeout(150);
+      st.delay.gating_posts_v = 0;
+      await page.click('#gt-filter .chip[data-v="hakting"]');
+      await page.waitForTimeout(1700);
+      delete st.delay.gating_posts_v;
+      const late = [await listIds(), await page.evaluate(() => Array.from(document.querySelectorAll('#gt-filter .chip[aria-pressed="true"]')).map((c) => c.dataset.v))];
+      await press('');   // 「전체」
+      eq([five, eight, /(?:^|&)mode=eq\.hakting(?:&|$)/.test(q1), ids1, focus1, /(?:^|&)mode=eq\.hakting&size=gte\.3(?:&|$)/.test(q2), ids2, /(?:^|&)when_pref=in\.\(weekday_eve\)(?:&|$)/.test(q3), ids3,
+        /(?:^|&)size=eq\.2(?:&|$)/.test(q4) && !/size=gte/.test(q4), empty, reset, late],
+        [[[1000, 999, 998, 997, 61], 0], [[61, 57, 56, 55, 54, 53, 52, 51], [['전체', 'true'], ['과팅', 'false'], ['학팅', 'false'], ['2:2', 'false'], ['3:3+', 'false'], ['평일', 'false'], ['주말', 'false']], [true, 'group:걸러 보기']],
+          true, [61, 57, 56, 54, 53, 52], true, true, [61, 57, 56, 54, 53], true, [57], true, ['맞는 글이 없어요', '전체 보기', ['hakting', '2', 'weekday']], [[61, 57, 56, 55, 54, 53, 52, 51], ['전체']],
+          [[61, 57, 56, 54, 53, 52], ['hakting']]],
+        '🔴 (GT-15) 걸러 보기 — 글 다섯이면 칩 없음 · 여덟이면 맨 위 한 줄 위에 칩 줄(「전체 · 과팅 · 학팅 · 2:2 · 3:3+ · 평일 · 주말」 · 묶음 이름 「걸러 보기」) · 「학팅」 → mode=eq.hakting(초점은 그 칩) · 「3:3+」 → size=gte.3 · 「평일」 → when_pref=in.(weekday_eve) · 「2:2」는 인원 칩을 갈아 끼운다 → 0 → 「맞는 글이 없어요」 + 「전체 보기」 → 처음 목록 · 늦게 온 옛 칩의 목록은 버린다',
+        [q1, q2, q3, q4]);
+    }
+    {
+      /* GT-16 — 자동 매칭 시트: 위 설명 문장 없이 「다음 공개: …」 한 줄 · 기다리는 카드 = 조건 칩 셋 + 「화요일 밤 9시에 맺어요 · 12.14까지」 + 「취소」 ·
+         가장 최근 신청이 짝 없이 끝났으면 폼 위 회색 한 줄 「지난 신청은 짝 없이 끝났어요」(새 신청이 있으면 없다) · 맺어진 카드 = 「3:3 · 맺어졌어요」 / 「M.DD 신청 · …」 + 「대화방 열기」 */
+      const sheetOf = () => page.evaluate(() => { const s = document.getElementById('detail-sheet'); return [Array.from(s.querySelectorAll('.sc-lead')).filter((e) => !e.closest('.gt-req')).map((e) => e.textContent.trim()),
+        ((s.querySelector('.gt-next-drop') || {}).textContent || '').trim(),
+        Array.from(s.querySelectorAll('.gt-req')).map((c) => [c.querySelector('.sc-card-title').textContent, Array.from(c.querySelectorAll('.gt-req-chips .sc-tag')).map((t) => t.textContent),
+          ((c.querySelector('.gt-req-when') || c.querySelector('.sc-lead') || {}).textContent || '').trim(), Array.from(c.querySelectorAll('button')).map((b) => b.textContent.trim())]),
+        s.querySelectorAll('.gt-lapsed').length, !!s.querySelector('[data-gt="req-send"]'), /조건이 맞는 팀|팀 대표끼리/.test(s.innerText), !!s.querySelector('.sc-now')]; });
+      const open = async (reqs) => { st.gtReqs = reqs; await page.evaluate(() => { gt.requests = null; gtMatchSheet(); }); await page.waitForTimeout(700); const r = await sheetOf(); await closeIt(); return r; };
+      const exp = inDays(6), made = dayAt(-10, 12, 0);
+      const dropL = await page.evaluate(() => gtNextDropLabel()), d = await page.evaluate(([a, b]) => [gtDate(a), gtDate(b)], [exp, made]);
+      const waiting = await open([{ id: 9, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'waiting', created_at: now, expires_at: exp, room_id: null }]);
+      const lapsed = await open([{ id: 11, headcount: 2, want_school: 'same', when_pref: 'any', status: 'expired', created_at: ago(60 * 24 * 8), expires_at: ago(60 * 24), room_id: null },
+        { id: 10, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: made, expires_at: dayAt(-3, 12, 0), room_id: 43 }]);
+      const newer = await open([{ id: 12, headcount: 2, want_school: 'any', when_pref: 'any', status: 'waiting', created_at: now, expires_at: exp, room_id: null },
+        { id: 11, headcount: 2, want_school: 'same', when_pref: 'any', status: 'expired', created_at: ago(60 * 24 * 8), expires_at: ago(60 * 24), room_id: null }]);
+      const none = await open([]);
+      st.gtReqs = [];
+      await page.evaluate(() => { gt.requests = null; });
+      eq([waiting, lapsed, newer[3], newer[6], none[3], none[4]],
+        [[[], `다음 공개: ${dropL}`, [['짝을 찾는 중이에요', ['3명', '학교 무관', '주말 저녁'], `${dropL}에 맺어요 · ${d[0]}까지`, ['취소']]], 0, false, false, false],
+          [[], `다음 공개: ${dropL}`, [['3:3 · 맺어졌어요', [], `${d[1]} 신청 · 학교 무관 · 주말 저녁`, ['대화방 열기']]], 1, true, false, false], 0, false, 0, true],
+        '🔴 (GT-16) 자동 매칭 — 설명 문장 없이 「다음 공개」 한 줄 · 기다리는 카드에 조건 칩 셋과 「화요일 밤 9시에 맺어요 · M.DD까지」(신청 기한) · 가장 최근 신청이 짝 없이 끝났으면 폼 위 회색 「지난 신청은 짝 없이 끝났어요」(그 뒤 새 신청이 있으면 없다) · 맺어진 카드 「3:3 · 맺어졌어요」 / 「M.DD 신청 · 학교 무관 · 주말 저녁」(🔴 맺어진 날은 창에 없어 쓰지 않는다 — 신청한 날만) · 기다리는 신청이 있으면 머리 구석 「지금 n」 없음(값이 드는 폼이 없다 · 돈 시트 차례)',
+        [waiting, lapsed]);
+    }
+    {
+      /* GT-17 — 창이 닫힌 글로 준 글(그 글에 앉아 있던 사람) → 글은 그대로 + 막대 「신청이 닫혔어요」 + 자리판 밑 「비슷한 글」(같은 학팅 3:3 넷 중 셋 · 이 글·내 글 빼고 · 목록 줄 꼴) ·
+         그 줄 → 그 글 화면(쌓인다 · ‹ = 닫힌 글) · 모르는 글(빈 배열)은 「볼 수 없는 글이에요」 + 「목록으로」(비슷한 글 묶음 없음 — 무엇과 비슷한지 모른다) */
+      st.gt61 = { status: 'closed' };
+      await page.click('#gt-list .sc-post[data-id="61"]');
+      await page.waitForTimeout(1300);
+      const closed = await page.evaluate(() => [((document.querySelector('#cgate-foot .gt-bar-note') || {}).textContent || ''), ((document.querySelector('#gt-similar .gt-side-h') || {}).textContent || ''),
+        Array.from(document.querySelectorAll('#gt-similar .sc-post')).map((b) => Number(b.dataset.id)), !!document.getElementById('gt-similar') && document.getElementById('gt-similar').hidden,
+        !!document.querySelector('#cgate-body .gt-side')]);
+      const simQ = (received.filter((r) => r.path === '/rest/v1/gating_posts_v' && /(?:^|&)id=neq\.61(?:&|$)/.test(r.query)).pop() || {}).query || '';
+      await page.click('#gt-similar .sc-post[data-id="57"]');
+      await page.waitForTimeout(900);
+      const opened = await page.evaluate(() => [currentScreen, sc.page.cgate && sc.page.cgate.key]);
+      await back('cgate');
+      const backTo = await page.evaluate(() => [currentScreen, sc.page.cgate && sc.page.cgate.key, !!document.activeElement && document.activeElement.matches('#gt-similar .sc-post[data-id="57"]')]);
+      st.gt61 = null;
+      await back('cgate');
+      await page.evaluate(() => gtOpenPost(999, null));
+      await page.waitForTimeout(900);
+      const unknown = await page.evaluate(() => [((document.querySelector('#cgate-body .empty') || {}).firstChild || {}).textContent, ((document.querySelector('#cgate-body .empty .btn-empty') || {}).textContent || '').trim(), !!document.getElementById('gt-similar')]);
+      await back('cgate');
+      eq([closed, /(?:^|&)mode=eq\.hakting&size=eq\.3&status=eq\.open&id=neq\.61(?:&|$)/.test(simQ), opened, backTo, unknown],
+        [['신청이 닫혔어요', '비슷한 글', [57, 56, 54], false, true], true, ['cgate', 'gate:57'], ['cgate', 'gate:61', true], ['볼 수 없는 글이에요', '목록으로', false]],
+        '🔴 (GT-17) 닫힌 글 — 글은 그대로 · 막대 「신청이 닫혔어요」 · 자리판 밑 「비슷한 글」 셋(같은 학팅 3:3 · 열린 글 · 이 글 빼고 · 넷 중 셋) · 그 줄 → 그 글 화면 · ‹ 로 닫힌 글(초점은 누른 줄) · 모르는 빈 글은 「볼 수 없는 글이에요」 + 「목록으로」(비슷한 글 없음 — 까닭을 지어내지 않는다)',
+        [closed, simQ]);
+    }
+    {
+      /* GT-17 — 성사된 내 글의 막대: 글자 단추 「같은 조건으로 다시 열기」 + 「대화방 열기」(320px 에서도 화면 안) → 글 열기가 그 글의 값으로(학팅 · 3:3 · 주말 저녁 · 홍대 · 한마디 · 4) */
+      st.gt61 = { status: 'matched', mine: true, my_status: 'joined', my_side: 'host', my_seat: 71, host_joined: 3, guest_joined: 3, room_id: 42 };
+      await page.evaluate(() => { gt.mine = null; });
+      await page.click('#gt-list .sc-post[data-id="61"]');
+      await page.waitForTimeout(1200);
+      const bar = await page.evaluate(() => Array.from(document.querySelectorAll('#cgate-foot .sc-actbar > *')).map((e) => [e.textContent.trim(), e.dataset.gt || e.dataset.sc || '']));
+      await page.setViewportSize({ width: 320, height: 760 });
+      await page.waitForTimeout(300);
+      const fit = await page.evaluate(() => Array.from(document.querySelectorAll('#cgate-foot .sc-actbar > *')).every((e) => e.getBoundingClientRect().right <= 320.5 && e.getBoundingClientRect().left >= -0.5));
+      await page.setViewportSize({ width: 390, height: 900 });
+      await page.waitForTimeout(300);
+      await page.click('#cgate-foot [data-gt="again"]');
+      await page.waitForTimeout(700);
+      const filled = await page.evaluate(() => { const v = (q) => ((document.querySelector(q) || {}).dataset || {}).v || null;
+        return [currentScreen, v('#gt-mode .chip.active'), v('#gt-size .chip.active'), v('#gt-when .chip.active'), (document.getElementById('gt-area') || {}).value, (document.getElementById('gt-body-in') || {}).value, v('#gt-price .chip.active')]; });
+      if (filled[0] === 'cwrite') await page.click('#screen-cwrite .sub-back');
+      await page.waitForTimeout(500);
+      await back('cgate');
+      st.gt61 = null;
+      await page.evaluate(() => { gt.mine = null; gt.posts = null; gtRender(); });
+      await page.waitForTimeout(800);
+      eq([bar, fit, filled], [[['같은 조건으로 다시 열기', 'again'], ['대화방 열기', 'room']], true, ['cwrite', 'hakting', '3', 'weekend_eve', '홍대', '3:3 학팅 해요', '4']],
+        '🔴 (GT-17) 성사된 내 글 막대 — 글자 단추 「같은 조건으로 다시 열기」 + 「대화방 열기」(320px 에서도 화면 안) · 누르면 글 열기가 그 글의 값으로(학팅 · 3:3 · 주말 저녁 · 홍대 · 한마디 · 참가 값 4)', [bar, filled]);
+    }
+    {
+      /* GT-19 — 「내 과팅」 › 「내 프로필」(쓰기 화면) 맨 위 미리 보기 두 칸: 「모두에게」 = 자리판 칸 꼴(닉네임 · 학교 학과 · 학번 · 사진 없음) · 「값을 낸 사람 · 성사된 사람」 = 내 사진(표식 없는 img) + 「확인 중」 + 소개 첫 줄 + 관심사 ·
+         설명 문장 없음 · 칸을 고치는 대로 미리 보기도(학번 · 소개 · 관심사) · 저장하지 않고 닫으면 요청 0 */
+      st.gating = Object.assign({}, st.gating, { photo_path: `gating/${UID}/1.jpg`, photo_status: 'pending' });
+      await page.evaluate(() => { gt.me = null; gt.meLoaded = false; });
+      const s0 = rpcs('gating_profile_save').length;
+      await tapJs('.sc-slot [data-gt="mine"]');
+      await page.waitForTimeout(900);
+      await page.click('#cmine-body .gt-prof-row');
+      await page.waitForTimeout(1300);
+      const pv = await page.evaluate(() => { const all = document.getElementById('gt-pv-all'), paid = document.getElementById('gt-pv-paid'), img = paid && paid.querySelector('img.sc-photo');
+        return [currentScreen, document.getElementById('gt-pv-all-h').textContent, document.getElementById('gt-pv-paid-h').textContent,
+          Array.from(all.children).filter((e) => !e.hidden).map((e) => e.textContent), all.querySelectorAll('img, canvas').length,
+          !!img && !img.hidden && /^blob:/.test(img.src), paid.querySelectorAll('canvas').length, ((paid.querySelector('.gt-pv-ptag') || {}).textContent || ''),
+          document.getElementById('gt-pv-intro').textContent, Array.from(document.querySelectorAll('#gt-pv-tags .sc-tag')).map((t) => t.textContent),
+          document.querySelectorAll('#gt-prof .sc-lead').length, /글에 보여요|프로필 보기에 토큰/.test(document.getElementById('gt-prof').innerText)]; });
+      await page.fill('#gt-year', '23');
+      await page.fill('#gt-intro', '보드게임 좋아해요\n둘째 줄');
+      await page.fill('#gt-tags', '보드게임, 등산');
+      await page.waitForTimeout(200);
+      const live = await page.evaluate(() => [document.getElementById('gt-pv-year').textContent, document.getElementById('gt-pv-intro').textContent, Array.from(document.querySelectorAll('#gt-pv-tags .sc-tag')).map((t) => t.textContent)]);
+      await page.click('#screen-cwrite .sub-back');
+      await page.waitForTimeout(500);
+      await back('cmine');
+      st.gating = Object.assign({}, st.gating, { photo_path: null, photo_status: 'none' });
+      await page.evaluate(() => { gt.me = null; gt.meLoaded = false; });
+      eq([pv, live, rpcs('gating_profile_save').length - s0],
+        [['cwrite', '모두에게', '값을 낸 사람 · 성사된 사람', ['가람', '한국외국어대학교 영어통번역학과', '22학번'], 0, true, 0, '확인 중', '영화 좋아해요', ['영화', '러닝'], 0, false],
+          ['23학번', '보드게임 좋아해요', ['보드게임', '등산']], 0],
+        '🔴 (GT-19) 내 프로필 미리 보기 — 「모두에게」 칸(닉네임 · 학교 학과 · 학번 · 사진 없음) · 「값을 낸 사람 · 성사된 사람」 칸(내 사진은 표식 없는 img · 「확인 중」 · 소개 첫 줄 · 관심사) · 설명 문장 없음 · 칸을 고치는 대로 미리 보기도 · 닫으면 요청 0', [pv, live]);
+    }
+    {
+      /* GT-14 — 남의 과팅 사진(값을 내 연 프로필): img 0 · 그림판 1(이름 「다온 사진」 · 긴 변 480 이상) · 그림판에 보는 사람 표식이 새겨졌다(한 빛깔이 아니다) · 왼쪽 아래 「보호 중」 */
+      st.gtOpened = true;
+      await page.click('#gt-list .sc-post[data-id="61"]');
+      await page.waitForTimeout(1200);
+      await page.click('#cgate-body .gt-cell[data-seat="71"]');
+      await page.waitForTimeout(1200);
+      const ph = await page.evaluate(() => { const box = document.querySelector('#detail-sheet .sc-photo-box'), cv = box && box.querySelector('canvas');
+        let tones = 0;
+        if (cv) { const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, seen = new Set(); for (let i = 0; i < d.length; i += 4 * 97) seen.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2] + ',' + d[i + 3]); tones = seen.size; }
+        const tag = box && box.querySelector('.gt-guard'), r = (e) => e.getBoundingClientRect();
+        return [document.querySelectorAll('#detail-sheet img.sc-photo, #detail-sheet img[data-sc-photo]').length, document.querySelectorAll('#detail-sheet canvas').length, cv ? cv.getAttribute('aria-label') : null, cv ? cv.getAttribute('role') : null,
+          cv ? Math.max(cv.width, cv.height) >= 480 : false, tones > 1, tag ? tag.textContent : null, !!(box && !box.hidden && tag && r(tag).left - r(box).left < r(box).width / 2 && r(box).bottom - r(tag).bottom < r(box).height / 2)]; });
+      await closeIt();
+      st.gtOpened = false;
+      eq(ph, [0, 1, '다온 사진', 'img', true, true, '보호 중', true],
+        '🔴 (GT-14) 남의 과팅 사진은 img 가 아니라 그림판(이름 「다온 사진」 · 긴 변 480 이상) — 보는 사람 닉네임 + 오늘 날짜 표식이 새겨졌다(한 빛깔이 아니다) · 왼쪽 아래 「보호 중」 · 내 사진(GT-19 미리 보기)은 표식 없는 img', ph);
+    }
+    {
+      /* GT-20 — 글 화면을 열면 초점은 제목 · 사람 시트를 열면 초점이 시트 안(제목)으로 · Tab·Shift+Tab 은 시트 안에서만 돈다 · Escape 로 닫으면 그 칸으로 ·
+         「물리기」 한 번이면 숨은 낭독 칸에 「한 번 더」 · 막대 단추 높이 48px 이상 */
+      await back('cgate');
+      await tapJs('#gt-list .sc-post[data-id="61"]');
+      await page.waitForTimeout(1200);
+      const head = await page.evaluate(() => document.activeElement && document.activeElement.id);
+      await tapJs('#cgate-body .gt-cell[data-seat="71"]');
+      await page.waitForTimeout(600);
+      const inside = () => page.evaluate(() => !!document.activeElement && document.getElementById('detail-sheet').contains(document.activeElement));
+      const trap = [await inside()];
+      for (let i = 0; i < 6; i++) { await page.keyboard.press('Tab'); trap.push(await inside()); }
+      for (let i = 0; i < 4; i++) { await page.keyboard.press('Shift+Tab'); trap.push(await inside()); }
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(500);
+      const backFocus = await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), !!document.activeElement && document.activeElement.matches('#cgate-body .gt-cell[data-seat="71"]')]);
+      st.gt61 = { my_status: 'applied', my_side: 'guest', my_seat: 79 };
+      await page.evaluate(() => sc.page.cgate.draw({ quiet: true }));
+      await page.waitForTimeout(600);
+      const l0 = rpcs('gating_seat_leave').length;
+      await page.click('#cgate-foot [data-gt="seat-leave"]');
+      await page.waitForTimeout(250);
+      const said = await page.evaluate(() => [(document.getElementById('sc-live') || {}).textContent || '', document.getElementById('sc-live') && document.getElementById('sc-live').getAttribute('aria-live')]);
+      st.gt61 = null;
+      await page.evaluate(() => sc.page.cgate.draw({ quiet: true }));   // 다시 그려 두 번째 누름을 거둔다(요청 없이)
+      await page.waitForTimeout(600);
+      const tall = await page.evaluate(() => Array.from(document.querySelectorAll('#cgate-foot .sc-actbar .btn')).map((b) => Math.round(b.getBoundingClientRect().height)));
+      await back('cgate');
+      eq([head, trap, backFocus, said, rpcs('gating_seat_leave').length - l0, tall.length > 0 && tall.every((h) => h >= 48)],
+        ['cgate-h', Array(11).fill(true), [false, true], ['한 번 더 누르면 물려요', 'polite'], 0, true],
+        '🔴 (GT-20 · 시트 초점 가두기) 글 화면을 열면 초점은 제목 · 사람 시트를 열면 초점이 시트 안 · Tab 여섯 · Shift+Tab 넷 모두 시트 안(뒤 화면으로 새지 않는다) · Escape 로 닫으면 그 칸으로 · 「물리기」 한 번이면 숨은 낭독 칸(aria-live polite)에 「한 번 더 누르면 물려요」(요청 0) · 막대 단추 높이 48px 이상',
+        [head, trap, backFocus, said, tall]);
+    }
+    st.gtFilterSet = false;
+
     await shot(page, 'gating-screen');
     await ctx.close();
 });

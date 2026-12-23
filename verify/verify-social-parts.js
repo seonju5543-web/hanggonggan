@@ -305,6 +305,82 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
           '🔴 (S14) 시트는 낭독기에 대화 상자(이름은 첫 제목 「지갑」) · 쓸어 닫으면 초점은 연 단추(토큰 알약)로 — 아이폰처럼 누른 단추에 초점이 안 가는 누름이어도');
       }
       {
+        /* (재설계 R9b · 시트 초점 가두기 — R3·R8 검토가 넘긴 것) 커뮤니티 시트는 여는 한 곳(scSheet · scSheetFill)에서 ① 초점을 시트 안으로(보이는 제목 · 제목이 숨은 ⋮ 메뉴는 첫 줄)
+           ② Tab·Shift+Tab 은 시트 안에서만(끝 ↔ 처음) ③ 닫으면 연 단추로 · R9a 의 새 시트(팀 찾기·거르기)도 같은 한 곳이라 같이 갇힌다 · 낭독 칸(#sc-live)은 시트가 떠 있으면 시트 안으로(aria-modal 밖 글은 낭독기가 건너뛸 수 있다) ·
+           🔴 공고 시트(장학 — 승인 화면)는 가두지 않는다(초점 · Tab 그대로) */
+        const inSheet = () => cp.evaluate(() => !!document.activeElement && document.getElementById('detail-sheet').contains(document.activeElement));
+        const tabs = async (n, shift) => { const out = []; for (let i = 0; i < n; i++) { await cp.keyboard.press(shift ? 'Shift+Tab' : 'Tab'); out.push(await inSheet()); } return out; };
+        const jsTap = (q) => cp.evaluate((sel) => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); document.querySelector(sel).click(); }, q);
+        /* ① 지갑 전체의 「맡긴 토큰 ›」 알약으로 연 시트(R8 검토가 본 그 길 — 전에는 초점이 뒤 화면의 알약에 남아 Tab 이 뒤 화면으로 갔다) */
+        st.wallet = { held: 2, held_tokens: 8 };
+        st.holds = [{ id: 711, kind: 'gating_open', ref_type: 'gating_post', ref_id: 61, price: 5, d_paid: 0, d_free: 5, free_week: null, status: 'held', created_at: now },
+          { id: 712, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'held', created_at: now }];   // 줄 둘(누르면 그 글) — 시트 안 단추가 둘 이상
+        await cp.evaluate(() => scLoadWallet());
+        await cp.click('#sc-purse');
+        await cp.waitForTimeout(500);
+        await jsTap('#detail-sheet [data-sc="wallet-all"]');
+        await cp.waitForTimeout(900);
+        await jsTap('#cwallet-body [data-sc="holds-open"]');
+        await cp.waitForTimeout(900);
+        const open1 = await cp.evaluate(() => [!!document.activeElement && document.activeElement.matches('#detail-sheet .sheet-title'), !!document.activeElement && document.activeElement.hasAttribute('data-sc-head')]);
+        const t1 = [...await tabs(5), ...await tabs(5, true)];
+        await cp.evaluate(() => { const list = scTabbables(document.getElementById('detail-sheet')); list[0].focus(); });
+        await cp.keyboard.press('Shift+Tab');
+        const wrapped = await cp.evaluate(() => { const list = scTabbables(document.getElementById('detail-sheet')); return [list.length >= 2, document.activeElement === list[list.length - 1]]; });
+        await cp.keyboard.press('Tab');
+        wrapped.push(await cp.evaluate(() => document.activeElement === scTabbables(document.getElementById('detail-sheet'))[0]));
+        /* 시트가 떠 있으면 낭독 칸은 시트 안 · 닫으면 다시 문서로 */
+        const live = [await cp.evaluate(() => { scSay('시험 한 줄'); const el = document.getElementById('sc-live'); return !!el && document.getElementById('detail-sheet').contains(el); })];
+        await cp.evaluate(() => closeSheet());
+        await cp.waitForTimeout(500);
+        const back1 = await cp.evaluate(() => document.activeElement && document.activeElement.dataset.sc);
+        live.push(await cp.evaluate(() => { scSay('시험 둘'); const el = document.getElementById('sc-live'); return !!el && el.parentNode === document.body; }));
+        await cp.click('#screen-cwallet .sub-back');
+        await cp.waitForTimeout(600);
+        await cp.evaluate(() => closeSheet());   // 돌아오며 다시 뜬 지갑 시트
+        await cp.waitForTimeout(400);
+        st.wallet = {}; st.holds = [];
+        await cp.evaluate(() => { sc.holdsLast = null; return scLoadWallet(); });
+        /* ② ⋮ 메뉴 — 제목이 낭독기에만 있어(눈에 안 보인다) 초점은 첫 줄 */
+        if (await cp.evaluate(() => sc.tab !== 'board')) { await cp.click('.sc-tabs .sc-tab[data-v="board"]'); await cp.waitForTimeout(700); }
+        await cp.click('#cm-list .sc-post[data-id="11"]');
+        await cp.waitForTimeout(900);
+        await jsTap('#cpost-acts [data-cm="post-menu"]');
+        await cp.waitForTimeout(400);
+        const menu = await cp.evaluate(() => [!!document.activeElement && document.activeElement.matches('#detail-sheet .sc-menu-item'), document.activeElement === document.querySelector('#detail-sheet .sc-menu-item')]);
+        const t2 = await tabs(4);
+        await cp.evaluate(() => closeSheet());
+        await cp.waitForTimeout(400);
+        await cp.click('#screen-cpost .sub-back');
+        await cp.waitForTimeout(600);
+        /* ③ R9a 의 새 시트(팀 찾기·거르기) — 같은 한 곳이라 같이 갇힌다 */
+        await cp.click('.sc-tabs .sc-tab[data-v="team"]');
+        await cp.waitForTimeout(900);
+        await jsTap('#tm-find-btn');
+        await cp.waitForTimeout(500);
+        const t3 = [await inSheet(), ...await tabs(8)];
+        await cp.evaluate(() => closeSheet());
+        await cp.waitForTimeout(400);
+        await cp.click('.sc-tabs .sc-tab[data-v="board"]');
+        await cp.waitForTimeout(700);
+        /* ④ 공고 시트(승인 화면)는 가두지 않는다 — 열어도 초점을 옮기지 않고 Tab 을 막지 않는다(.sc-sheet 가 없을 때) */
+        const sch = await cp.evaluate(() => {
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:'));
+          if (!s) return null;
+          openDetail(s.id);
+          const ev = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+          document.dispatchEvent(ev);
+          return [document.getElementById('detail-sheet').classList.contains('show'), !!document.querySelector('#detail-sheet .sc-sheet'), document.getElementById('detail-sheet').contains(document.activeElement), ev.defaultPrevented];
+        });
+        await cp.evaluate(() => closeSheet());
+        await cp.waitForTimeout(400);
+        eq([open1, t1, wrapped, live, back1, menu, t2, t3, sch],
+          [[true, true], Array(10).fill(true), [true, true, true], [true, true], 'holds-open', [true, true], Array(4).fill(true), Array(9).fill(true), [true, false, false, false]],
+          '🔴 (R9b 시트 초점 가두기) 지갑 전체의 알약으로 연 시트 — 초점이 시트 제목으로(테두리 없음) · Tab 다섯 · Shift+Tab 다섯 모두 시트 안 · 첫 단추에서 Shift+Tab 은 끝 단추로 · 끝에서 Tab 은 처음으로 · 떠 있는 동안 낭독 칸은 시트 안(닫으면 문서로) · 닫으면 그 알약으로 · ⋮ 메뉴는 첫 줄로 · R9a 팀 찾기·거르기 시트도 갇힌다 · 🔴 공고 시트(승인 화면)는 초점·Tab 그대로',
+          [open1, t1, wrapped, live, back1, menu, t2, t3, sch]);
+      }
+      {
         /* (BD-12 · S14) 당겨서 새로고침 — 커뮤니티 목록 화면은 **그 화면만** 다시 받는다(장학 자료 data/ 는 받지 않는다) · 대화 목록 화면도 · (S2) 탭을 오가도 30초 안이면 다시 받지 않는다 */
         await cp.click('.sc-tabs .sc-tab[data-v="board"]');
         await cp.waitForTimeout(800);
