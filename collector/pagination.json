@@ -20,8 +20,12 @@
   "checkedAt": "2026-10-14"
  },
  "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/list.do?menuNo=200318": {
-  "ok": false,
-  "checkedAt": "2026-12-09"
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "pageIndex"
+  },
+  "checkedAt": "2026-12-23"
  },
  "https://dep.hufs.ac.kr/student/12767/subview.do": {
   "ok": false,
@@ -41,7 +45,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-22"
+  "checkedAt": "2026-12-23"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do": {
   "ok": false,
@@ -109,7 +113,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-22"
+  "checkedAt": "2026-12-23"
  },
  "https://www.knou.ac.kr/bbs/knou/51/artclList.do?bbsClSeq=&bbsOpenWrdSeq=25&isViewMine=false&srchColumn=sj&srchWrd=": {
   "ok": true,
@@ -201,7 +205,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-22"
+  "checkedAt": "2026-12-23"
  },
  "https://www.korea.ac.kr/ko/568/subview.do": {
   "ok": false,
@@ -217,7 +221,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-22"
+  "checkedAt": "2026-12-23"
  },
  "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083": {
   "ok": false,
@@ -436,8 +440,12 @@
   "checkedAt": "2026-12-19"
  },
  "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1": {
-  "ok": false,
-  "checkedAt": "2026-12-09"
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "pageNo"
+  },
+  "checkedAt": "2026-12-23"
  },
  "https://gwangyang.go.kr/fund/": {
   "ok": false,

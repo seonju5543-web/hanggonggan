@@ -1666,6 +1666,16 @@
    "added": "2026-12-23",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-oardid323888menuno200318",
+   "name": "공통 우양재단 마루,나래,다솜 신규장학생 모집",
+   "target": "공통 우양재단 마루,나래,다솜 신규장학생 모집",
+   "added": "2026-12-23",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2026-12-23"
   }
  ]
 }
