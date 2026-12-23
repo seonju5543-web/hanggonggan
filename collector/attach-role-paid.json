@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": {
   "auto-amepagescholarshipnotice-0d1tyil|(첨부1) DAC List of Aid Recipients - 2025 flows.pdf": {
    "id": "auto-amepagescholarshipnotice-0d1tyil",
@@ -90,6 +90,25 @@
    "b": {
     "role": "notice",
     "evidence": "표지 「최종 배정 결과 확인 매뉴얼(학생 및 기관용)」, 「1) 최종 배정 결과 확인(학생)」 — 조회 방법을 화면 캡처로 안내하는 매뉴얼이며 학생이 채우는 빈칸·서명란이 없음"
+   },
+   "role": "notice"
+  },
+  "auto-ent2431277135artclviewdo|[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg": {
+   "id": "auto-ent2431277135artclviewdo",
+   "name": "[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
+   "hash": "5edd6f287646bdc1",
+   "file": "form-6ba842-1.jpg",
+   "tries": 0,
+   "done": true,
+   "usd": 0.0353,
+   "at": "2026-12-24",
+   "a": {
+    "role": "notice",
+    "evidence": "「신규 장학생 모집(~1/15)」, 「지원자격」, 「접수일정」 등 안내 중심의 포스터"
+   },
+   "b": {
+    "role": "notice",
+    "evidence": "「2027 우양재단 마루·나래·다솜 신규 장학생 모집(~1/15)」 제목 아래 「접수일정」「지원자격」「지원내용」「접수방법」 안내가 있는 홍보 포스터이며, 빈칸이나 서명란은 없음"
    },
    "role": "notice"
   }
