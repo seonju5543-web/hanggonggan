@@ -80,11 +80,14 @@ runSocial({ title: '커뮤니티 화면 검증 — 문·복귀·키보드', off:
     eq(await page.evaluate(() => { const f = document.getElementById('sc-fab'); return [!!f, !!f && f.hidden, !!f && f.parentElement && f.parentElement.id]; }), [true, true, 'app'],
       '🔴 (R3) 가운데 쓰기 알약은 켜진 앱에만 생기고(#app 바로 밑 — 화면을 당겨도 함께 밀리지 않는다) · 학교 확인 전에는 숨는다(그 자리의 주 단추는 상태 줄 「학교 확인」 — 화면마다 채운 주 단추 하나)');
     {
-      /* 과팅 탭에서는 상태 줄 대신 문턱 카드가 그 일을 한다 — 「학교 확인」 단추가 둘 겹치지 않는다(S1 · GT-06) */
+      /* 과팅 탭에서는 상태 줄 대신 문턱 카드가 그 일을 한다 — 「학교 확인」 단추가 둘 겹치지 않는다(S1 · GT-06) ·
+         (재설계 R7 · GT-06) 카드는 줄 셋 「학교 확인 · 성인 확인 · 과팅 프로필」 — 지금 할 줄(학교 확인)만 진하게 + 「확인하기」 · 뒤 두 줄은 단추 없음 · 설명 문장 없음 */
       await page.click('.sc-tabs .sc-tab:has-text("과팅")');
       await page.waitForTimeout(400);
-      eq(await page.evaluate(() => [document.querySelectorAll('#community-body .sc-note').length, ((document.querySelector('#sc-pane .sc-card-title') || {}).textContent || '').trim(), document.querySelectorAll('#community-body [data-sc="verify"]').length]),
-        [0, '학교를 확인해야 볼 수 있어요', 1], '🔴 과팅 탭 — 위 상태 줄은 그리지 않고 문턱 카드 하나가 「학교 확인」을 말한다(단추가 겹치지 않는다)');
+      eq(await page.evaluate(() => [document.querySelectorAll('#community-body .sc-note').length,
+        [...document.querySelectorAll('#sc-pane .gt-step')].map((li) => [li.querySelector('.gt-step-name').firstChild.textContent.trim(), li.classList.contains('now'), [...li.querySelectorAll('button')].map((b) => b.textContent.trim()).join('')]),
+        document.querySelectorAll('#community-body [data-sc="verify"]').length, document.querySelectorAll('#sc-pane .sc-lead, #sc-pane .sc-card-title').length]),
+        [0, [['학교 확인', true, '확인하기'], ['성인 확인', false, ''], ['과팅 프로필', false, '']], 1, 0], '🔴 과팅 탭 — 위 상태 줄은 그리지 않고 문턱 카드 하나(줄 셋 · 학교 확인만 「확인하기」)가 말한다(단추가 겹치지 않는다 · 설명 문장 없음)');
       await page.click('.sc-tabs .sc-tab:has-text("게시판")');
       await page.waitForTimeout(400);
     }

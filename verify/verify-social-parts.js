@@ -221,11 +221,14 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.waitForTimeout(500);
       }
       {
-        /* (S10 · GT-09) 받아서 성사되면 확인 시트 하나 — 대상 한 줄 → 「받으면 성사돼요」 → 결과 한 줄(다른 신청 n건은 돌아가요) → 「받고 성사」 → 「취소」(보던 글로) */
+        /* (S10 · GT-09) 받아서 성사되면 확인 시트 하나 — 대상 한 줄 → 「받으면 성사돼요」 → 결과 한 줄(다른 신청 n건은 돌아가요) → 「받고 성사」 → 「취소」(보던 사람 시트로).
+           (재설계 R7 · GT-01·02) 과팅 글은 시트가 아니라 화면 — 주선자는 자리판의 「신청 2」 묶음에서 그 사람 칸을 눌러 시트에서 받는다 */
         await cp.click('.sc-tabs .sc-tab[data-v="gating"]');
         await cp.waitForTimeout(900);
         await cp.evaluate(() => gtOpenPost(65));
-        await cp.waitForTimeout(700);
+        await cp.waitForTimeout(900);
+        await cp.click('#gt-apps .gt-cell[data-seat="91"]');
+        await cp.waitForTimeout(400);
         const g0 = rpcs('gating_seat_answer').length;
         await cp.click('#detail-sheet [data-gt="seat-answer"][data-seat="91"][data-ok="1"]');
         await cp.waitForTimeout(400);
@@ -237,34 +240,37 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         if (cancelled[1]) await cp.click('#detail-sheet [data-gt="seat-answer"][data-seat="91"][data-ok="1"]');
         await cp.waitForTimeout(400);
         if (await cp.$('#detail-sheet [data-sc="confirm-ok"]')) await cp.click('#detail-sheet [data-sc="confirm-ok"]');
-        await cp.waitForTimeout(900);
-        /* 대화방은 시트가 아니라 방 화면(재설계 R6 · CH-01) — 성사된 방 99 가 화면으로 뜨고, ‹ 면 보던 글 시트로 돌아온다(온 곳으로) */
+        await cp.waitForTimeout(1200);
+        /* 대화방은 시트가 아니라 방 화면(재설계 R6 · CH-01) — 성사된 방 99 가 화면으로 뜨고, ‹ 면 보던 과팅 글 화면으로 돌아온다(온 곳으로) */
         const roomUp = await cp.evaluate(() => [currentScreen, (document.getElementById('croom-body') || { dataset: {} }).dataset.room || null, document.getElementById('detail-sheet').classList.contains('show')]);
         eq([conf, cancelled, rpcs('gating_seat_answer').length - g0, (lastRpc('gating_seat_answer') || {}).body, roomUp],
           [['과팅 2:2 · 한국외국어대학교 영어통번역학과', '받으면 성사돼요', '대화방이 열리고 맡긴 값이 쓰여요 · 다른 신청 1건은 돌아가요', '받고 성사'], [0, true], 1, { p_seat: 91, p_accept: true }, ['croom', '99', false]],
-          '🔴 (S10 · GT-09) 마지막 자리를 받으면 성사 — 확인 시트(대상 · 「받으면 성사돼요」 · 결과 한 줄 · 「받고 성사」) · 「취소」면 보던 글로(요청 0) · 「받고 성사」면 한 번 보내고 대화방(방 화면 · R6)이 열린다');
+          '🔴 (S10 · GT-09) 마지막 자리를 받으면 성사 — 확인 시트(대상 · 「받으면 성사돼요」 · 결과 한 줄 · 「받고 성사」) · 「취소」면 보던 사람 시트로(요청 0) · 「받고 성사」면 한 번 보내고 대화방(방 화면 · R6)이 열린다');
         if (await cp.$('#screen-croom:not([hidden]) .sub-back')) await cp.click('#screen-croom .sub-back');
         await cp.waitForTimeout(700);
-        await cp.evaluate(() => closeSheet());
-        await cp.waitForTimeout(400);
+        eq(await cp.evaluate(() => currentScreen), 'cgate', '… ‹ 면 보던 과팅 글 화면(온 곳으로)');
+        if (await cp.$('#screen-cgate:not([hidden]) .sub-back')) await cp.click('#screen-cgate .sub-back');
+        await cp.waitForTimeout(600);
       }
       {
-        /* (W08 ③) 짝 찾기 다시 신청(7일 안) — 값 줄 · 「토큰 5개 쓰고 신청」 · 두 번 누르기 · 자동 매칭 보기에서는 쓰기 알약이 없다(그 화면의 주 단추는 신청) */
+        /* (W08 ③) 짝 찾기 다시 신청(7일 안) — 값 줄 · 「토큰 5개 쓰고 신청」 · 두 번 누르기 · (재설계 R7 · S2) 자동 매칭은 목록 맨 위 한 줄 → 시트(쓰기 알약은 시트 뒤 — 누를 수 없다) */
         st.gtReqs = [{ id: 5, headcount: 3, want_school: 'any', when_pref: 'any', status: 'cancelled', created_at: now, expires_at: now, room_id: null }];
-        await cp.click('#gt-subs .chip[data-v="match"]');
+        await cp.evaluate(() => { gt.requests = null; });
+        await cp.click('#gt-match-row');
         await cp.waitForTimeout(800);
         const q0 = rpcs('gating_request_create').length;
-        const m0 = await cp.evaluate(() => [((document.querySelector('#gt-body .sc-cost') || {}).textContent || '').trim(), document.querySelector('#gt-body [data-gt="req-send"]').textContent.trim(), document.getElementById('sc-fab').hidden]);
-        await cp.click('#gt-body [data-gt="req-send"]');
+        const m0 = await cp.evaluate(() => { const f = document.getElementById('sc-fab'), r = f.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return [((document.querySelector('#detail-sheet .sc-cost') || {}).textContent || '').trim(), document.querySelector('#detail-sheet [data-gt="req-send"]').textContent.trim(), f.hidden || !f.contains(top)]; });
+        await cp.click('#detail-sheet [data-gt="req-send"]');
         await cp.waitForTimeout(200);
-        const once = [rpcs('gating_request_create').length - q0, await cp.evaluate(() => document.querySelector('#gt-body [data-gt="req-send"]').textContent.trim())];
-        await cp.click('#gt-body [data-gt="req-send"]');
+        const once = [rpcs('gating_request_create').length - q0, await cp.evaluate(() => document.querySelector('#detail-sheet [data-gt="req-send"]').textContent.trim())];
+        await cp.click('#detail-sheet [data-gt="req-send"]');
         await cp.waitForTimeout(600);
         eq([m0, once, rpcs('gating_request_create').length - q0], [['토큰 5개 · 7일 안에 다시 신청하는 값이에요', '토큰 5개 쓰고 신청', true], [0, '한 번 더 누르면 토큰 5개를 써요'], 1],
-          '🔴 (W08 ③) 7일 안에 다시 하는 짝 찾기 신청 — 값 줄 · 「토큰 5개 쓰고 신청」 · 두 번 눌러야 나간다 · 자동 매칭 보기에서는 쓰기 알약이 없다');
+          '🔴 (W08 ③) 7일 안에 다시 하는 짝 찾기 신청 — 값 줄 · 「토큰 5개 쓰고 신청」 · 두 번 눌러야 나간다 · 자동 매칭 시트가 떠 있는 동안 쓰기 알약은 누를 수 없다');
         st.gtReqs = [];
-        await cp.click('#gt-subs .chip[data-v="posts"]');
-        await cp.waitForTimeout(600);
+        await cp.evaluate(() => closeSheet());
+        await cp.waitForTimeout(500);
       }
       {
         /* (W08 ②) 닉네임 바꾸기 — 바꿔 쓰는 순간 단추가 값을 말한다(「토큰 10개 쓰고 저장」 · 값 줄) · 두 번 눌러야 나간다 · 그대로면 「저장」 */

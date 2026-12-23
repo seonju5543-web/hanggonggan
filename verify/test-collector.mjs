@@ -21897,9 +21897,16 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
   eq('  사진은 올리기 전에 기기에서 다시 그린다(위치 정보가 떨어진다) — 올리는 길은 scUpload 하나(저장소에 POST 하는 곳이 그 함수뿐)',
     [/async function scUpload\(area, file\) \{\s*const blob = await scShrinkImage\(file\);/.test(core),
       [...all.matchAll(/sbUrl\('\/storage\/v1\/object\/social-private\/' \+ path\), \{\s*method: 'POST'/g)].length, (all.match(/storage\/v1\/object\/social-private\//g) || []).length], [true, 1, 2]);
-  eq('  탈퇴는 행을 지운 **뒤에** 사진을 지운다(그 전에는 서버가 쓰이는 사진을 못 지우게 막는다) · 과팅 자리의 신고는 프로필 번호(photo)로',
-    [/const res = await scRpc\('social_forget_me'\);[\s\S]{0,260}?if \(res\.ok\) await scDeleteMyFiles\(\);/.test(core), /data-sc="report" data-type="photo" data-id="\$\{s\.photo_id\}"/.test(parts['social-gating.js']), /data-type="gating_post"/.test(parts['social-gating.js'])],
-    [true, true, false]);
+  {
+    /* (2026-12-23 · 재설계 R7 · GT-07) 과팅 글 신고(gating_post)가 생겼다 — 🔴 그 자리는 글 화면 ⋮ 메뉴(gtMenuItems) 한 곳이고, 자리의 사람 시트(gtSeatSheet)는 사람(photo)만 가리킨다
+       (글 번호로 사람을 신고하면 손님을 신고해도 주선자가 신고됐다 — 2026-11-30 리뷰 13번) */
+    const g = parts['social-gating.js'];
+    const fnBody = (name) => { const i = g.indexOf(`function ${name}(`); return i < 0 ? '' : g.slice(i, g.indexOf('\n}\n', i) + 3); };
+    eq('  탈퇴는 행을 지운 **뒤에** 사진을 지운다(그 전에는 서버가 쓰이는 사진을 못 지우게 막는다) · 과팅 자리의 신고는 프로필 번호(photo)로 · 글 신고(gating_post)는 ⋮ 메뉴 한 곳(사람 시트에는 없다)',
+      [/const res = await scRpc\('social_forget_me'\);[\s\S]{0,260}?if \(res\.ok\) await scDeleteMyFiles\(\);/.test(core), /data-sc="report" data-type="photo" data-id="\$\{s\.photo_id\}"/.test(fnBody('gtSeatSheet')),
+        /gating_post/.test(fnBody('gtSeatSheet')), /data-sc="report" data-type="gating_post" data-id="\$\{n\}"/.test(fnBody('gtMenuItems')), (g.match(/data-type="gating_post"/g) || []).length],
+      [true, true, false, true, 2]);
+  }
   /* ⑤ 앱 쪽 갈고리가 제자리에 있다 */
   {
     const prep = rd('app-prep.js'), cli = rd('supabase-client.js'), act = rd('app-activities.js'), sheet = rd('app-sheet.js');
@@ -21972,6 +21979,9 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
       const cron = (wk.match(/export const DROP_CRON = '([^']+)'/) || [])[1];
       eq('  매칭 공개 시각 — 앱 GT_DROPS(화·금 밤 9시 KST) ↔ 워커 DROP_CRON(화·금 12:00 UTC) ↔ wrangler.toml 이 한 짝 · 요일은 이름으로(Cloudflare 는 숫자 1 이 일요일)',
         [drops, cron, toml.includes(`"${cron}"`)], ['[[2, 21], [5, 21]]', '0 12 * * TUE,FRI', true]);
+      /* (2026-12-23 · 재설계 R7 · GT-06) 학교 메일 번호 칸의 남은 시간 — 앱 SC_CODE_TTL_MS 와 워커 CODE_TTL_MS(번호 수명)가 한 짝. 서버만 바꾸면 화면이 거짓 시간을 센다 */
+      const ttlApp = (core.match(/const SC_CODE_TTL_MS = (\d+) \* 60 \* 1000;/) || [])[1], ttlWk = (wk.match(/export const CODE_TTL_MS = (\d+) \* 60 \* 1000;/) || [])[1];
+      eq('  학교 메일 번호의 남은 시간 — 앱 SC_CODE_TTL_MS ↔ 워커 CODE_TTL_MS(분)가 한 짝(GT-06 「9:41」 · 둘 다 읽혀야 한다)', [!!ttlApp, ttlApp === ttlWk], [true, true]);
       const pay = rd('social-pay.html'), payJs = rd('social-pay.js');
       const cspOf = (h) => (h.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [, ''])[1];
       eq('  🔴 결제사 스크립트는 결제 창 한 장에만 연다 — 앱(index.html)의 script-src 는 여전히 self 뿐',

@@ -112,6 +112,7 @@ const sc = {
   inboxTimer: null,
   inboxBusy: false,    // 새 소식 확인이 서버를 기다리는 중 — 그 사이 scInboxStart 가 둘째 고리를 세우지 않게(R3 검토)
   verify: { mode: 'mail', sent: '', err: '' },
+  codeTimer: null,     // 학교 메일 번호의 남은 시간을 세는 시계(scCodeTick · GT-06)
   seq: 0,              // 시트 번호 — 서버에 다녀온 사이 닫힌 시트를 다시 채우지 않게
   reopen: null,        // 지금 뜬 시트를 다시 여는 법(신고 뒤 돌아갈 곳)
   back: null,
@@ -755,9 +756,10 @@ function scFabAction() {
     return tm.sub === 'cards' ? { key: 'card', label: '내 카드', run: (from) => tmCardEdit(from) } : { key: 'team', label: '모집 글 쓰기', run: (from) => tmCompose(null, from) };
   }
   if (sc.tab === 'gating') {
-    if (!sc.me.adult || !gt.meLoaded || !gt.me || gt.sub !== 'posts') return null;
+    /* 문턱 셋을 다 지난 학생만(성인 확인 · 과팅 프로필 — 프로필이 있는지는 gtHasProfile 한 곳 · R7 에서 「자동 매칭」 칩이 시트로 가 보기 갈래가 없다) */
+    if (!sc.me.adult || typeof gtHasProfile !== 'function' || gtHasProfile() !== true) return null;
     const open = (gt.mine || []).find((p) => p && p.mine && p.status === 'open');
-    return open ? { key: 'gating-mine', label: '내 글', run: () => gtOpenPost(open.id) } : { key: 'gating', label: '과팅 열기', run: (from) => gtCompose(from) };
+    return open ? { key: 'gating-mine', label: '내 글', run: (from) => gtOpenPost(open.id, from) } : { key: 'gating', label: '과팅 열기', run: (from) => gtCompose(from) };
   }
   return null;
 }
@@ -1123,11 +1125,11 @@ function scVerifyOpen() {
         <span class="field-hint">이메일 주소는 저장하지 않아요.</span>
       </label>
       ${v.sent ? `
-      <label class="field">
-        <span class="field-label">인증 번호 6자리</span>
-        <input type="text" id="sc-code" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
-        <span class="field-hint">메일이 안 오면 스팸함을 봐 주세요. 번호는 10분간 유효해요.</span>
-      </label>` : ''}
+      <div class="field">
+        <label class="field-label" for="sc-code">인증 번호 6자리</label>
+        <div class="sc-code-row"><input type="text" id="sc-code" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="sc-code-h" />${v.at ? '<span class="sc-code-left" id="sc-code-left" aria-hidden="true"></span>' : ''}</div>
+        <span class="field-hint" id="sc-code-h">메일이 안 오면 스팸함을 봐 주세요.<span class="sr-only"> 번호는 10분 동안 써요.</span></span>
+      </div>` : ''}
       <p class="auth-err" id="sc-verr" ${v.err ? '' : 'hidden'}>${esc(v.err)}</p>
       ${v.sent
         ? `<button class="btn btn-primary btn-lg" data-sc="mail-check">확인</button>
@@ -1152,13 +1154,28 @@ function scVerifyOpen() {
       <button class="btn btn-primary btn-lg" data-sc="doc-send">확인 요청</button>
     `}
     </div>`);
+  scCodeTick();
+}
+/* 학교 메일 번호의 남은 시간(GT-06 · 위밋 「1:59」·「재전송」 꼴) — 번호 칸 오른쪽 「9:41」(10분부터 줄어듦) · 0 이 되면 그 자리가 글자 단추 「다시 받기」(같은 주소로 다시 보낸다).
+   🔴 SC_CODE_TTL_MS 는 서버 CODE_TTL_MS(server/social/worker.js · 번호는 10분)와 한 짝이다(관문 test-collector 「커뮤니티」 ⑦) — 서버만 바꾸면 화면이 거짓 시간을 센다.
+   시간 글자는 낭독기에 매초 읽히지 않게 숨기고(aria-hidden) 칸 설명에 「번호는 10분 동안 써요」를 둔다 · 시트가 닫히면(칸이 사라지면) 저절로 멈춘다 */
+const SC_CODE_TTL_MS = 10 * 60 * 1000;
+function scCodeLeft() { const at = Number(sc.verify && sc.verify.at) || 0; return at ? Math.max(0, at + SC_CODE_TTL_MS - Date.now()) : 0; }
+function scCodeClock(ms) { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function scCodeTick() {
+  clearTimeout(sc.codeTimer);
+  const el = document.getElementById('sc-code-left'), sheet = $('#detail-sheet');
+  if (!el || !el.isConnected || !sheet || !sheet.classList.contains('show')) return;   // 시트를 닫았다 — 시계도 멈춘다(다시 열면 scVerifyOpen 이 새로 세운다)
+  const left = scCodeLeft();
+  if (left >= 1000) { el.textContent = scCodeClock(left); sc.codeTimer = setTimeout(scCodeTick, (left % 1000) || 1000); return; }
+  el.outerHTML = '<button type="button" class="btn-link sc-code-again" data-sc="mail-resend">다시 받기</button>';
 }
 async function scMailSend() {
   const email = scVal('sc-email').toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { scErrShow('sc-verr', '이메일 주소를 다시 확인해 주세요'); return; }
   const res = await scWorker('/verify/send', { email });
   if (!res.ok) { sc.verify.err = scErrText(res); scErrShow('sc-verr', sc.verify.err); return; }
-  sc.verify = { mode: 'mail', sent: email, err: '' };
+  sc.verify = { mode: 'mail', sent: email, err: '', at: Date.now() };   // at — 번호를 받은 때(남은 시간 「9:41」 · GT-06)
   scVerifyOpen();
 }
 async function scMailCheck() {
@@ -1751,6 +1768,7 @@ async function scShowRoom(id, o) {
     return;
   }
   scRoomMembersSet(r, mem.json);
+  if (r.kind === 'gating' && r.ref && typeof gtNewsSeenRoom === 'function') gtNewsSeenRoom(r.ref);   // 성사 방을 열었다 — 그 글의 「과팅이 성사됐어요」는 본 것(GT-05)
   scRoomHeadSub(r);
   const top = document.getElementById('sc-room-top');
   if (top) top.innerHTML = scRoomGating(r) ? `<details class="sc-safety"><summary>만나기 전에 확인할 것</summary>${scSafetyList()}</details>` : '';
@@ -1808,13 +1826,14 @@ async function scRoomOrigin(r) {
     : `<p class="sc-origin${off ? ' off' : ''}">${inner}</p>`;
   el.hidden = false;
 }
-/* 띠를 눌렀다 — 팀은 모집 글 화면(새 화면 · ‹ = 이 방) · 과팅은 그 글 시트(방 위로 · 닫으면 방 그대로 · 시트의 「대화방 열기」는 숨는다).
+/* 띠를 눌렀다 — 팀은 모집 글 화면 · 과팅은 과팅 글 화면(둘 다 새 화면 · ‹ = 이 방 · 덮인 동안 방은 묻지 않고 돌아오면 이어서 · 재설계 R7 — 전에는 과팅만 방 위 시트였다) ·
+   과팅 글 화면은 이 방에서 열렸으면 「대화방 열기」를 두지 않는다(gtFromRoom).
    🔴 갈래 이름표는 data-okind — data-go 는 앱 전체가 '그 화면으로 가기'로 잡는다(app-events.js · 「team」 화면으로 가 버렸다) */
 function scRoomOriginGo(b) {
   const ref = Number(b.dataset.ref);
   if (!ref) return;
   if (b.dataset.okind === 'team' && typeof tmOpenPost === 'function') tmOpenPost(ref, b);
-  else if (b.dataset.okind === 'gating' && typeof gtOpenPost === 'function') gtOpenPost(ref);
+  else if (b.dataset.okind === 'gating' && typeof gtOpenPost === 'function') gtOpenPost(ref, b);   // (R7 · GT-01) 과팅 글도 제 화면 — 방에서 열면 그 화면에 「대화방 열기」가 없다(‹ 가 이 방)
 }
 function scRoomSchedule() {
   if (!sc.room || !scRoomAlive()) { scRoomStop(); return; }
@@ -2440,9 +2459,11 @@ function scNewsItems() {
     const was = p ? seen.gt[p.id] : null;
     if (was == null || was === scGtSig(p)) return;
     const [ws, wm] = String(was).split('/');
-    if (p.status === 'matched' && ws !== 'matched') out.push({ key: `gt:${p.id}:m`, kind: 'gating', go: 'gating-mine', text: '과팅이 성사됐어요' });
-    else if (wm === 'applied' && p.my_status === 'joined') out.push({ key: `gt:${p.id}:j`, kind: 'gating', go: 'gating-mine', text: '과팅 자리에 앉았어요' });
-    else if (wm === 'applied' && p.my_status === 'declined') out.push({ key: `gt:${p.id}:d`, kind: 'gating', go: 'gating-mine', text: '과팅 신청이 거절됐어요' });
+    /* (재설계 R7 · GT-05 · S13) 성사면 알림의 단추가 그 대화방으로(「대화방」 — 방 번호를 모르면 「내 과팅」) · 자리 결과는 그 과팅 글 화면으로.
+       🔴 돈 말은 붙이지 않는다 — 돌아온 토큰은 장부 소식이 말한다(R5 검토 ④) */
+    if (p.status === 'matched' && ws !== 'matched') out.push({ key: `gt:${p.id}:m`, kind: 'gating', go: p.room_id ? `gating-room:${Number(p.room_id)}` : 'gating-mine', label: p.room_id ? '대화방' : '', text: '과팅이 성사됐어요' });
+    else if (wm === 'applied' && p.my_status === 'joined') out.push({ key: `gt:${p.id}:j`, kind: 'gating', go: `gating-post:${Number(p.id)}`, text: '과팅 자리에 앉았어요' });
+    else if (wm === 'applied' && p.my_status === 'declined') out.push({ key: `gt:${p.id}:d`, kind: 'gating', go: `gating-post:${Number(p.id)}`, text: '과팅 신청이 거절됐어요' });
   });
   const cmNew = (n.cmMine || []).reduce((k, p) => k + Math.max(0, (Number(p.comment_count) || 0) - (seen.cm[p.id] != null ? Number(seen.cm[p.id]) : Number(p.comment_count) || 0)), 0);
   if (cmNew > 0) out.push({ key: `cm:${(n.cmMine || []).map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-mine', text: `내 글에 새 댓글 ${cmNew}개` });
@@ -2469,7 +2490,8 @@ async function scNewsCheck(o) {
   const jobs = [
     scList('cm_posts_v', 'select=id,comment_count&mine=is.true&status=eq.open&order=id.desc&limit=100').then((res) => { if (res.ok && Array.isArray(res.json)) n.cmMine = res.json; }),
     typeof tmLoadOffers === 'function' ? tmLoadOffers({ quiet: true }).then(() => { if (typeof tmSlotCount === 'function') tmSlotCount(); }) : null,
-    sc.me.adult && typeof gtLoadMine === 'function' ? gtLoadMine({ quiet: true }).then(() => { if (typeof gtSlotCount === 'function') gtSlotCount(); }) : null,
+    /* 과팅 — 성인 확인 · 과팅 프로필을 마친 학생만 묻는다(GT-05 — 프로필이 없으면 과팅 표 0건 · 있는지는 gtHasProfile 한 곳 · 모르면 묻는다) */
+    sc.me.adult && typeof gtLoadMine === 'function' && (typeof gtHasProfile !== 'function' || gtHasProfile() !== false) ? gtLoadMine({ quiet: true }).then(() => { if (typeof gtSlotCount === 'function') gtSlotCount(); }) : null,
   ];
   let led = null;
   const seenLed = Number(sc.seen.led) || 0;
@@ -2516,6 +2538,9 @@ function scNewsGo(go) {
   if (/^team-room:\d+$/.test(g) && typeof tmRoomOf === 'function') { tmRoomOf(Number(g.split(':')[1]), 0, null); return; }
   if (/^team-mine(:|$)/.test(g) && typeof tmMineOpen === 'function') { if (currentScreen !== 'community') scGoTab('team'); tmMineOpen(null, g.split(':')[1]); }
   else if (go === 'gating-mine' && typeof gtMineOpen === 'function') { if (currentScreen !== 'community') scGoTab('gating'); gtMineOpen(null); }
+  /* (재설계 R7 · GT-05) 성사된 과팅의 방 · 자리 결과가 난 과팅 글 화면 */
+  else if (/^gating-room:\d+$/.test(g)) scOpenRoom(Number(g.split(':')[1]), null);
+  else if (/^gating-post:\d+$/.test(g) && typeof gtOpenPost === 'function') { if (currentScreen !== 'community') scGoTab('gating'); gtOpenPost(Number(g.split(':')[1]), null); }
   else if (go === 'board-mine' && typeof cmPick === 'function') { cm.pick = 'mine'; cm.posts = null; scGoTab('board'); }
   else if (go === 'wallet') scWalletOpen(null);
 }
@@ -2592,6 +2617,7 @@ function scClick(b) {
   }
   else if (k === 'mail-send') scRun(b, scMailSend, '보내는 중…');
   else if (k === 'mail-check') scRun(b, scMailCheck, '확인하는 중…');
+  else if (k === 'mail-resend') scRun(b, scMailSend, '보내는 중…');   // 번호 기한(10분)이 지났다 — 같은 주소로 다시(GT-06)
   else if (k === 'mail-reset') { sc.verify = { mode: 'mail', sent: '', err: '' }; scVerifyOpen(); }
   else if (k === 'doc-send') scRun(b, scDocSend, '올리는 중…');
   else if (k === 'profile-save') {

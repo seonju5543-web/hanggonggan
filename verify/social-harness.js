@@ -67,6 +67,9 @@ st.refPost = null; st.boardLast = { 1: new Date(Date.now() - 3600000).toISOStrin
 /* (재설계 R6 · 대화) moreRooms: 방 43(말 120개 · 안 읽은 말 30 · 자동 매칭) · 44(닫힌 팀 방)를 더한다 · roomBlocked: { 방: [자리] } — room_block 이 적는다 ·
    left: { 방: true } — room_leave · more43: 43 에 새로 온 남의 말 수 · sentIn: { 방: [내가 보낸 말] }(41 은 st.sent 그대로) */
 st.moreRooms = false; st.roomBlocked = {}; st.left = {}; st.more43 = 0; st.sentIn = {}; st.noMembers = false;   // noMembers: 방 사람 창이 빈다(이 방 사람이 아니다 — 「볼 수 없는 대화방」)
+/* (재설계 R7 · 과팅) gt61: 글 61 과 나 사이를 바꾼다({ my_status · my_side · my_seat · my_invited · host_joined · guest_joined · expires_at · status · room_id } — 서버 함수가 적는다 ·
+   신청 79 · 물림 · 초대 받기) · gtMany: 목록에 글을 이만큼 더(「더 보기」 — id=lt · limit 을 진짜 서버처럼 따른다) · gtInvited: 부른 닉네임 · gtClosed: 닫은 글 */
+st.gt61 = null; st.gtMany = 0; st.gtInvited = []; st.gtClosed = []; st.gtNone = false; st.gtMatched = false;   // gtNone: 열린 글 0(빈 꼴) · gtMatched: 「내 과팅」에 성사된 글 66(방 42 · 새 소식)
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const inH = (h) => new Date(Date.now() + h * 3600000).toISOString();   // 앞으로 h 시간 — 답 기한 · 모집 마감(재설계 R5)
 /* 앞으로 n 날의 낮 12시(이 기기 시각) — D-day 가 자정 언저리에 돌려도 「D-n」 그대로다 */
@@ -75,6 +78,22 @@ const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); d.setH
 const TEAM31 = () => ({ id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: st.teamBody || '기획 둘이 있어요',
   roles: ['디자인'], need: 2, joined: 0, same_school: false, price: 3, status: 'open', created_at: now, expires_at: inDays(5), mine: false,
   my_offer: st.applied ? (st.applied.status || 'waiting') : (st.my31 || null), room_id: null, waiting: 0 });
+/* (재설계 R7 · 과팅) 글 61 — 남의 3:3 학팅(주선 2/3 · 상대 0/3 · 값 4 · 이틀 뒤 닫힘) · 나와의 사이는 st.gt61 이 바꾼다(서버 함수가 적는다) */
+const GPOST61 = () => Object.assign({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'open',
+  created_at: now, expires_at: inDays(2), mine: false, host_joined: 2, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0, my_invited: false }, st.gt61 || {});
+/* 자리 — 주선 팀에 앉은 둘(다온 · 유나 — 값을 내기 전이라 소개·사진은 없다) · 내 자리(신청함 · 초대받음 · 앉음일 때만 창이 준다 — 거절·물림은 창에 있어도 앱이 칸으로 안 그린다) */
+const SEATS61 = () => {
+  const g = st.gt61 || {};
+  const me = g.my_status ? [{ id: 79, side: g.my_side || 'guest', status: g.my_status, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: true, opened: true, intro: '영화 좋아해요', tags: ['영화'], photo_path: null, has_photo: false, photo_id: 1 }] : [];
+  return [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 },
+    { id: 72, side: 'host', status: 'joined', nickname: '유나', school: '서울대학교', dept: '경제학부', class_year: 24, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 8 }, ...me];
+};
+/* 방 42 의 원래 글 — 성사된 3:3 학팅(앉은 사람에게 보인다 · R6) */
+const GPOST66 = () => ({ id: 66, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'matched',
+  created_at: now, expires_at: inDays(10), mine: false, host_joined: 3, guest_joined: 3, my_status: 'joined', my_side: 'guest', my_seat: 77, room_id: 42, waiting: 0, my_invited: false });
+/* 「더 보기」를 재는 채움 글(번호가 클수록 새 글) */
+const fillerGPost = (id) => ({ id, nickname: '채움', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: `채움 과팅 ${id}`, price: 0, status: 'open',
+  created_at: now, expires_at: inDays(10), mine: false, host_joined: 1, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0, my_invited: false });
 const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
@@ -228,31 +247,43 @@ const VIEWS = {
     return lim ? rows.slice(0, lim) : rows;
   },
   /* 「내 과팅」(재설계 R2)은 or=(mine.is.true,my_status.not.is.null) 로 묻는다 — 진짜 창처럼 내 글·내 자리만 준다.
-     st.gtMine 이면 내 글(신청 2) · 초대받은 글이 하나씩 더 있다(「내 과팅 n」 셈을 재는 동안만 — R2 검토) */
-  gating_posts_v: (q) => [
-    ...(st.gtMine ? [
-      { id: 64, nickname: '보라', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, open_mates: false, when_pref: 'weekday_eve', area: '안암', body: '2:2 학팅 같이 해요', price: 2, status: 'open',
-        created_at: now, expires_at: now, mine: false, host_joined: 2, guest_joined: 0, my_status: 'invited', my_side: 'guest', my_seat: 75, room_id: null, waiting: 0 },
-      { id: 63, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '회기', body: '3:3 과팅 열어요', price: 3, status: 'open',
-        created_at: now, expires_at: now, mine: true, host_joined: 1, guest_joined: 0, my_status: 'joined', my_side: 'host', my_seat: 76, room_id: null, waiting: 2 },
-    ] : []),
-    { id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'open',
-      created_at: now, expires_at: now, mine: false, host_joined: 2, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 },
-    /* (R3) 내가 연 2:2 — 상대 팀 한 자리만 남았고 신청이 둘(받으면 성사 · 확인 시트 S10 · GT-09) · 번호로만 */
-    ...(/(?:^|&)id=eq\.65(?:&|$)/.test(q) ? [{ id: 65, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: '2:2 과팅', price: 2, status: 'open',
-      created_at: now, expires_at: now, mine: true, host_joined: 2, guest_joined: 1, my_status: 'joined', my_side: 'host', my_seat: 90, room_id: null, waiting: 2 }] : []),
-    /* (R6) 방 42 의 원래 글 — 성사된 3:3 학팅(앉은 사람에게 보인다) · 번호로만 */
-    ...(/(?:^|&)id=eq\.66(?:&|$)/.test(q) ? [{ id: 66, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'matched',
-      created_at: now, expires_at: now, mine: false, host_joined: 3, guest_joined: 3, my_status: 'joined', my_side: 'guest', my_seat: 77, room_id: 42, waiting: 0 }] : []),
-  ].filter((p) => !/(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(q) || p.mine || p.my_status != null)
-    .filter((p) => { const want = (q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1]; return !want || String(p.id) === want; }),
+     st.gtMine 이면 내 글(신청 2) · 초대받은 글이 하나씩 더 있다(「내 과팅 n」 셈을 재는 동안만 — R2 검토).
+     (R7) 열린 글은 닫히는 날이 앞으로다(gtOpen — 지난 날이면 닫힌 글) · 61 은 이틀 뒤(D-2 · 7일 안 빨강) · id=lt · order · limit 을 따른다(「더 보기」) */
+  gating_posts_v: (q) => {
+    const want = (q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1], lt = Number((q.match(/(?:^|&)id=lt\.(\d+)/) || [])[1] || 0);
+    const lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
+    let all = [
+      ...(st.gtMine ? [
+        { id: 64, nickname: '보라', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, open_mates: false, when_pref: 'weekday_eve', area: '안암', body: '2:2 학팅 같이 해요', price: 2, status: 'open',
+          created_at: now, expires_at: inDays(10), mine: false, host_joined: 2, guest_joined: 0, my_status: 'invited', my_side: 'guest', my_seat: 75, room_id: null, waiting: 0, my_invited: true },
+        { id: 63, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '회기', body: '3:3 과팅 열어요', price: 3, status: 'open',
+          created_at: now, expires_at: inDays(10), mine: true, host_joined: 1, guest_joined: 0, my_status: 'joined', my_side: 'host', my_seat: 76, room_id: null, waiting: 2, my_invited: false },
+      ] : []),
+      ...(st.gtNone ? [] : [GPOST61()]),
+      ...(st.gtMatched && want !== '66' ? [GPOST66()] : []),
+      ...Array.from({ length: st.gtMany || 0 }, (_, i) => fillerGPost(1000 - i)),
+    ];
+    /* (R3) 내가 연 2:2 — 상대 팀 한 자리만 남았고 신청이 둘(받으면 성사 · 확인 시트 S10 · GT-09) · (R6) 방 42 의 원래 글 66(성사) · (R7) 막 연 글 62 — 번호로만 */
+    if (want === '65') all.push({ id: 65, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: '2:2 과팅', price: 2, status: 'open',
+      created_at: now, expires_at: inDays(10), mine: true, host_joined: 2, guest_joined: 1, my_status: 'joined', my_side: 'host', my_seat: 90, room_id: null, waiting: 2, my_invited: false });
+    if (want === '66') all.push(GPOST66());
+    if (want === '62' && !st.gtClosed.includes(62)) all.push({ id: 62, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, open_mates: false, when_pref: 'any', area: '', body: '3:3 과팅 해요', price: 10, status: 'open',
+      created_at: now, expires_at: inDays(14), mine: true, host_joined: 1, guest_joined: 0, my_status: 'joined', my_side: 'host', my_seat: 96, room_id: null, waiting: 0, my_invited: false });
+    all = all.filter((p) => !/(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(q) || p.mine || p.my_status != null)
+      .filter((p) => (!want || String(p.id) === want) && (!lt || p.id < lt))
+      .sort((a, b) => b.id - a.id);
+    return lim ? all.slice(0, lim) : all;
+  },
   gating_seats_v: (q) => (/post_id=eq\.65\b/.test(q) ? [
     { id: 90, side: 'host', status: 'joined', nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: true, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 1 },
     { id: 93, side: 'host', status: 'joined', nickname: '나무', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 3 },
     { id: 94, side: 'guest', status: 'joined', nickname: '보라', school: '고려대학교', dept: '미디어학부', class_year: 23, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 4 },
     { id: 91, side: 'guest', status: 'applied', nickname: '하늘', school: '고려대학교', dept: '미디어학부', class_year: 23, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 5 },
     { id: 92, side: 'guest', status: 'applied', nickname: '구름', school: '고려대학교', dept: '미디어학부', class_year: 24, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 6 },
-  ] : [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 }]),
+  ] : /post_id=eq\.62\b/.test(q) ? [
+    { id: 96, side: 'host', status: 'joined', nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: true, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 1 },
+    ...st.gtInvited.map((n, i) => ({ id: 97 + i, side: 'host', status: 'invited', nickname: n, school: '한국외국어대학교', dept: '영어통번역학과', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 20 + i })),
+  ] : SEATS61()),
   gating_requests_v: (q) => (/(?:^|&)room_id=eq\.43(?:&|$)/.test(q) ? [{ id: 7, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: now, expires_at: now, room_id: 43 }] : (st.gtReqs || [])),   // (R6) 매칭 방 43 의 내 요청
   my_blocks_v: () => [],
   token_ledger: (q) => {
@@ -265,7 +296,8 @@ const VIEWS = {
   member_badges: () => [],
 };
 const RPC = {
-  member_me: () => ({ member: st.member, doc: null }),
+  /* (0014 · R7) 내 확인 상태에 과팅 프로필이 있나(gating) — 앱이 프로필 없는 학생에게 과팅 표를 묻지 않는다 */
+  member_me: () => ({ member: st.member ? Object.assign({}, st.member, { gating: !!st.gating }) : null, doc: null }),
   wallet_me: () => ({ paid: 0, free: st.free, held: 0, held_tokens: 0, badges: 0, packs: [],
     kinds: [['gating_join', '과팅 참가 신청', 1, 5], ['gating_open', '과팅 글 열기', 1, 5], ['team_apply', '팀 지원', 2, 2], ['team_scout', '팀 영입 제안', 1, 3]]
       .map(([kind, label, weekly_free, default_price]) => ({ kind, label, weekly_free, default_price, free_left: st.freeLeft[kind] })),
@@ -296,6 +328,12 @@ const RPC = {
   room_block: (b) => { const r = Number(b.p_room); (st.roomBlocked[r] = st.roomBlocked[r] || []).push(Number(b.p_no)); return null; },
   room_leave: (b) => { st.left[Number(b.p_room)] = true; return null; },
   gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
+  /* (재설계 R7 · 과팅) 진짜 서버처럼 글 61 과 나 사이가 남는다 — 신청 79 · 물림 left · 초대 받기/거절 · 부르기(글 62 의 초대받은 자리) · 닫기 */
+  gating_apply: (b) => { if (Number(b.p_post) === 61) st.gt61 = Object.assign({}, st.gt61, { my_status: 'applied', my_side: b.p_side, my_seat: 79, my_invited: false }); return 79; },
+  gating_seat_leave: (b) => { if (Number(b.p_seat) === 79) st.gt61 = Object.assign({}, st.gt61, { my_status: 'left' }); return null; },
+  gating_invite_answer: (b) => { if (Number(b.p_seat) === 79) st.gt61 = Object.assign({}, st.gt61, { my_status: b.p_accept ? 'joined' : 'declined' }); return null; },
+  gating_invite: (b) => { st.gtInvited.push(String(b.p_nickname || '')); return 97 + st.gtInvited.length - 1; },
+  gating_post_close: (b) => { st.gtClosed.push(Number(b.p_id)); return null; },
 };
 function startFake() {
   return new Promise((resolve) => {

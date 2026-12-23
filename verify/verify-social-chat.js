@@ -8,7 +8,7 @@
          · (R6 · 대화 P0 · synthesis 4-3)
            CH-11 목록 한 줄 — 닻(팀·학팅·매칭) · 종류 낱말 한 번 · 시각 「오후 3:05」 · 「나: 」 · 채운 알약 · 닫힌 방은 맨 아래 「지난 대화 n」
            CH-01 방은 제 화면(#screen-croom) — 시트 아님 · 아래 탭·마스코트 숨김 · 말 자리가 남은 높이 · ‹ 로 나오면 묻기를 멈춘다 · 닫힌 방은 「닫힌 대화방이에요」 · 시트를 띄워도 묻기는 계속(처음부터 다시 받지 않는다)
-           CH-02 원래 글 띠 — 팀(모집 글 → 모집 글 화면 · 같은 방을 다시 열면 그 방으로 돌아감) · 학팅(「3:3 · 홍대 · 주말 저녁」 · 성사 → 그 글 시트 · 시트에 「대화방 열기」 없음) · 매칭(누르지 않음) · 지워진 글
+           CH-02 원래 글 띠 — 팀(모집 글 → 모집 글 화면 · 같은 방을 다시 열면 그 방으로 돌아감) · 학팅(「3:3 · 홍대 · 주말 저녁」 · 성사 → 과팅 글 화면(R7) · 「대화방 열기」 없음) · 매칭(누르지 않음) · 지워진 글
            CH-03 말 길게 누르기(진짜 손가락 0.45초 · 짧게 떼면 안 뜸 · 1.2초 누르다 떼도 메뉴가 안 닫힘 · 오른쪽 클릭 · Enter) → 「복사 · 신고」(내 말은 복사만) · 복사·닫기 뒤 초점은 그 말 · 말풍선에 「신고」 글자 없음
            CH-04 방 메뉴 — 참여자(2인 · 여섯) · 남의 줄 「차단」 두 번 → room_block · 「차단함」에 초점 · 막은 사람의 말이 빠짐 · 나가기 두 번(결과 한 줄) → 목록 · 머리에 「나가기」 없음
            CH-05 최근 말부터(order=id.desc) · 날짜 알약(선 없음) · 「여기부터 안 읽음」(끝에서 n 번째 남의 말 위 · 위쪽 1/3) · 맨 위 → 이전 말(id=lt · 보던 자리 ±4px) · 위를 읽는 중 「새 말 n」
@@ -336,16 +336,22 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
         [1, '광고·도배', 'message', 61, false, ['croom', true]], '… 고른 까닭으로 한 번 나간다(경고 줄의 「신고」 = 그 말) · 방은 그대로 · 초점은 누른 「신고」로');
     }
     {
-      /* (CH-02) 학팅 원래 글은 방 위 시트로 — 시트에 「대화방 열기」가 없다(닫으면 그 방이다) · 시트가 떠 있어도 방은 묻는다 · 닫아도 다시 받지 않는다 */
-      const f0 = firstQ(42), p0 = pollQ(42);
+      /* (CH-02 · 재설계 R7 GT-01) 학팅 원래 글은 이제 시트가 아니라 과팅 글 화면 — 이 방에서 열었으니 막대에 「대화방 열기」가 없다(‹ 가 이 방 · 「성사됐어요」 한 줄) ·
+         덮인 동안 방은 묻지 않고(방이 화면 밑에 숨었다 — 팀 모집 글 화면과 같다) · ‹ 로 돌아오면 처음부터 다시 받지 않고 이어서 묻는다 */
+      const f0 = firstQ(42);
       await page.click('#croom-origin .sc-origin');
       await page.waitForTimeout(900);
-      const s = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), /3:3 · 주말 저녁 · 홍대/.test(document.getElementById('detail-sheet').innerText),
-        !!document.querySelector('#detail-sheet [data-sc="room"]')]);
+      const s = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), document.getElementById('cgate-h').textContent,
+        /주말 저녁 · 홍대/.test(document.getElementById('cgate-body').innerText), !!document.querySelector('#cgate-foot [data-sc="room"]'), ((document.querySelector('#cgate-foot .gt-bar-note') || {}).textContent || '')]);
+      const p0 = pollQ(42);
       await page.waitForTimeout(3800);
-      await closeIt();
-      eq([s, pollQ(42) > p0, firstQ(42) - f0, await page.evaluate(() => currentScreen)], [['croom', true, true, false], true, 0, 'croom'],
-        '🔴 (CH-02) 학팅 원래 글 띠 → 그 글 시트가 방 위에(방 화면 그대로) · 시트에 「대화방 열기」 없음 · 떠 있는 동안에도 방은 묻는다 · 닫아도 처음부터 다시 받지 않는다');
+      const p1 = pollQ(42);
+      await page.click('#screen-cgate .sub-back');
+      await page.waitForTimeout(600);
+      const backIn = await page.evaluate(() => [currentScreen, document.getElementById('croom-body').dataset.room]);
+      await page.waitForTimeout(4600);
+      eq([s, p1 - p0, backIn, firstQ(42) - f0, pollQ(42) > p1], [['cgate', false, '학팅 3:3', true, false, '성사됐어요'], 0, ['croom', '42'], 0, true],
+        '🔴 (CH-02 · GT-01) 학팅 원래 글 띠 → 과팅 글 화면(시트 아님) · 이 방에서 열었으니 「대화방 열기」 없이 「성사됐어요」 · 덮인 동안 방은 묻지 않고 · ‹ 로 이 방에 돌아오면 처음부터 다시 받지 않고 이어서 묻는다', [s, p1 - p0, backIn]);
     }
     {
       /* 만나는 방의 방 메뉴 — 여섯 · 과팅 팀 · 만나기 전에 확인할 것(늘 펼침) */

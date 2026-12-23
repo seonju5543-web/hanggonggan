@@ -539,6 +539,9 @@ $$;
 -- ------------------------------------------------------------
 -- 창
 -- ------------------------------------------------------------
+-- 🔴 (2026-12-23 · 커뮤니티 재설계 R7) 0014 가 이 창 끝에 칸(my_invited)을 더한다 — 이 파일을 0014 뒤에 다시 넣어도 넘어지지 않게 지우고 다시 만든다
+--    (create or replace view 는 칸을 줄이지 못한다 · 0011 cm_boards_v·cm_posts_v · 0012 team_offers_v · 0009 room_members_v 와 같은 꼴 · 검사 verify-social-sql [0] 두 바퀴). 이 줄을 빼지 말 것.
+drop view if exists public.gating_posts_v;
 create or replace view public.gating_posts_v with (security_barrier = true) as
   select p.id, p.nickname, p.school, p.dept, p.gender, p.mode, p.size, p.open_mates, p.when_pref, p.area, p.body, p.price,
     p.status, p.created_at, p.expires_at, (p.author = auth.uid()) as mine,

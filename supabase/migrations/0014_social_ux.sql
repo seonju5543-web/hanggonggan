@@ -40,16 +40,23 @@
 --          내가 못 보는 그 사람의 말 번호라 '나를 막았다'가 드러났다 · 읽음 「1」 셈은 같다)
 --     덮어쓰는 함수 block_by_target(0009) — 상한(200명) 셈 앞에서 내 회원 행을 잠근다(room_block 도 · 셈-후-넣기라 동시에 두 번 부르면 201 이 됐다)
 --
+--   ■ R7 과팅 P0(GT-03·04·05 · D23 — synthesis 6절 7번 · 화면이 대부분이고 서버 몫은 셋)
+--     덮어쓰는 함수 member_me(0009)    — 끝에 gating(과팅 프로필이 있나 · 참/거짓) — 앱이 프로필 없는 학생에게 과팅 표를 묻지 않는다(GT-05)
+--                  gating_apply(0013) — 🔴 이 글의 주선자가 거절한 신청이면 같은 글에 다시 못 낸다(declined_before · D23 — 팀과 같다 · 전에는 화면만 막았다)
+--     창   gating_posts_v + my_invited(내 자리가 초대로 생긴 줄인가 — 「거절됐어요」와 「내가 거절한 초대」를 가른다 · 끝에 붙인다 — 0013 이 이 창을 지우고 다시 만든다) ·
+--          🔴 host_joined · guest_joined · waiting 을 **보는 사람 기준**으로 깎는다(서로 막은 사이의 자리는 세지 않는다 — 자리판 칸 수와 같은 수 ·
+--             R4 comment_count · R6 last_read_id 와 같은 원칙: 표의 수를 그대로 내면 칸은 하나인데 「2/3」이라 '이 글의 누군가가 나를 막았다'가 드러났다)
+--
 --   ■ 다음 단계 몫(synthesis 5절 표 — 단계가 오면 여기 덧붙인다): 팀 모집 P1(team_post_create +needs·mode·area · team_post_update · team_post_reopen ·
 --     team_member_leave · team_offer_seen · team_card_save +activity_ids · team_posts_v 신뢰 칸 · team_card_counts_v) ·
---     대화 P1(room_mute · room_message_delete · room_plan_set · room_plan_cancel · rooms_v + muted · 지운 말) · 과팅(gating_apply · gating_invite · gating_run_expiry · gating_profile_save …) ·
+--     대화 P1(room_mute · room_message_delete · room_plan_set · room_plan_cancel · rooms_v + muted · 지운 말) · 과팅 P1(gating_invite · gating_run_expiry 72시간 · gating_profile_save 피하기 · 친구 부르기 코드 …) ·
 --     지갑(wallet_me · earn_grant · ticket_hold · ticket_settle …)
 --
 -- 🔴 덮어쓰기 규칙
 --   · 함수는 같은 서명으로만 바꾼다(create or replace — 권한이 그대로 남는다 · 끝의 권한 블록이 한 번 더 준다). 인자 꼴이 바뀌면 drop 뒤 새로.
 --   · 창에 칸을 더할 때는 **끝에 붙인다**(Postgres 는 create or replace view 로 칸을 줄이거나 차례를 바꾸지 못한다).
 --     그래서 0011 은 이 파일 뒤에 다시 넣어도 되게 칸이 늘어난 창 둘(cm_boards_v · cm_posts_v)을 지우고 다시 만든다(그 파일의 「5. 창」 머리) ·
---     0012 도 같은 까닭으로 team_offers_v 를 지우고 다시 만든다(R5) · 0009 는 room_members_v 를(R6).
+--     0012 도 같은 까닭으로 team_offers_v 를 지우고 다시 만든다(R5) · 0009 는 room_members_v 를(R6) · 0013 은 gating_posts_v 를(R7).
 --   · 이 파일을 두 번 넣어도 된다(검사 verify-social-sql.mjs [0] 이 0009 → 0014 를 두 바퀴 넣는다).
 -- ============================================================
 
@@ -444,15 +451,101 @@ create or replace view public.room_members_v with (security_barrier = true) as
   where public.in_room(m.room_id);
 
 -- ------------------------------------------------------------
+-- 2-4. 과팅 — R7 (GT-03·04·05 · D23)
+-- ------------------------------------------------------------
+
+-- 내 확인 상태 — 0009 의 member_me 를 같은 서명으로 덮어쓴다 + 끝에 gating(과팅 프로필이 있나 · 참/거짓 · GT-05).
+--   앱은 이 칸이 거짓이면 과팅 표(gating_posts_v …)를 묻지 않는다 — 전에는 성인 확인만 보고 새 소식(60초마다)이 빈 창을 물었다 · 과팅 탭의 문턱 카드도 이 칸으로 바로 그린다.
+--   본인 행에 대한 참/거짓 하나라 새로 드러나는 것이 없다(프로필의 내용은 gating_me 가 따로 준다). 나머지 칸은 0009 그대로 — 바꿀 때는 이 파일 쪽을 고친다.
+create or replace function public.member_me() returns json
+  language plpgsql stable security definer set search_path = public as $$
+declare uid uuid := public.social_uid(); m public.members; d public.verify_docs;
+begin
+  select * into m from public.members where user_id = uid;
+  select * into d from public.verify_docs where user_id = uid order by id desc limit 1;
+  return json_build_object(
+    'member', case when m.user_id is null then null else json_build_object(
+      'nickname', m.nickname, 'school', m.school, 'dept', m.dept, 'via', m.verified_via,
+      'verified_at', m.verified_at, 'verify_until', m.verify_until, 'expired', m.verify_until < current_date,
+      'adult', m.adult_at is not null,
+      'suspended', m.status = 'suspended' and (m.suspended_until is null or m.suspended_until >= now()),
+      'suspended_until', m.suspended_until, 'nick_changed_at', m.nick_changed_at,
+      'gating', exists (select 1 from public.gating_profiles g where g.user_id = uid)) end,
+    'doc', case when d.id is null then null else json_build_object(
+      'id', d.id, 'kind', d.kind, 'school', d.school, 'status', d.status, 'reason', d.reason, 'created_at', d.created_at) end
+  );
+end;
+$$;
+
+-- 자리 신청 — 0013 의 gating_apply 를 같은 서명으로 덮어쓴다. 🔴 이 글의 주선자가 거절한 신청이면 같은 글에 다시 못 낸다(declined_before · D23 — 팀 team_apply 와 같다).
+--   전에는 화면만 막고 서버는 받았다(on conflict 로 거절된 자리를 다시 'applied' 로 돌렸다 — 거절해도 같은 사람이 값을 맡기고 또 신청했다).
+--   주선자가 거절한 신청 = 내 자리 줄이 declined 이고 초대로 생긴 줄이 아니다(invited_by 없음 — 신청은 invited_by 를 비운다 · 성사가 남은 신청을 거절한 줄은 글이 닫혀 어차피 못 낸다).
+--   막지 않는 것 — 내가 거절한 초대(invited_by 있음 · 내 결정이다) · 내가 물린 자리(left — 물린 사람은 다시 신청할 수 있다 · 검사 [6] 「다시 신청」) ·
+--   거절된 뒤 앉은 팀이 그 사람을 초대하는 길(gating_invite — 앉은 팀의 결정).
+--   나머지(문턱 셋 gating_need · 열린 글 · 내 글 · 같은 팀 자리 · 앉을 수 있는 사람 · 빈 자리 · 대기 하나 · 그 글의 값을 맡긴다 · 잠금 차례 글 → 자리)는 0013 그대로.
+create or replace function public.gating_apply(p_post bigint, p_side text) returns bigint
+  language plpgsql security definer set search_path = public as $$
+declare g public.gating_profiles := public.gating_need(); p public.gating_posts; sid bigint; hid bigint;
+begin
+  if p_side not in ('host', 'guest') then raise exception 'bad_side'; end if;
+  select * into p from public.gating_posts where id = p_post and status = 'open' and expires_at > now() for update;
+  if not found then raise exception 'post_closed'; end if;
+  if p.author = g.user_id then raise exception 'own_target'; end if;
+  if p_side = 'host' and not p.open_mates then raise exception 'mates_closed'; end if;
+  if exists (select 1 from public.gating_seats where post_id = p_post and user_id = g.user_id and status = 'declined' and invited_by is null) then
+    raise exception 'declined_before';
+  end if;
+  perform public.gating_check_seat(p, g.user_id, p_side);
+  if public.gating_joined(p_post, p_side) >= p.size then raise exception 'side_full'; end if;
+  if exists (select 1 from public.gating_seats where post_id = p_post and user_id = g.user_id and status in ('joined', 'applied', 'invited')) then
+    raise exception 'seat_exists';
+  end if;
+  hid := public.ticket_hold(g.user_id, 'gating_join', p.price, 'gating_post', p_post);
+  insert into public.gating_seats (post_id, side, user_id, status, hold_id) values (p_post, p_side, g.user_id, 'applied', hid)
+    on conflict (post_id, user_id) do update set side = excluded.side, status = 'applied', hold_id = excluded.hold_id, invited_by = null
+    returning id into sid;
+  return sid;
+end;
+$$;
+
+-- 과팅 글 — 0013 그대로(칸 · 보이는 글) + 끝에 my_invited. 바뀐 것 둘:
+--   · my_invited — 내 자리 줄이 초대로 생겼나(나에 대한 칸 — my_status · my_side · my_seat 과 같은 꼴 · 남의 자리는 싣지 않는다).
+--     앱이 「거절됐어요」(주선자가 거절한 신청 — 위 declined_before)와 「내가 거절한 초대」(다시 신청할 수 있다)를 가른다.
+--   · 🔴 host_joined · guest_joined · waiting 은 **보는 사람 기준** — 서로 막은 사이(이름 차단 via_anon false · 어느 쪽이든)의 자리는 세지 않는다.
+--     자리 창(gating_seats_v)이 그 자리를 빼므로, 표의 수를 그대로 내면 자리판에 칸은 하나인데 묶음 제목은 「2/3」이라
+--     아무도 막은 적 없는 학생이 '이 글에 앉은 누군가가 나를 막았다'를 알았다(R4 comment_count · R6 last_read_id 와 같은 원칙 · 검사 [6-2]).
+--     서버 함수(성사 · 빈 자리 셈)는 이 칸이 아니라 표를 센다(gating_joined) — 깎은 수는 보이는 데만 쓴다.
+--   🔴 칸은 끝에 붙인다 — 0013 이 이 파일 뒤에 다시 들어가도 되게 그 파일이 이 창을 지우고 만든다(검사 [0] 두 바퀴) · 칸의 꼴(integer · bigint)은 0013 그대로.
+create or replace view public.gating_posts_v with (security_barrier = true) as
+  select p.id, p.nickname, p.school, p.dept, p.gender, p.mode, p.size, p.open_mates, p.when_pref, p.area, p.body, p.price,
+    p.status, p.created_at, p.expires_at, (p.author = auth.uid()) as mine,
+    (select count(*)::integer from public.gating_seats s where s.post_id = p.id and s.side = 'host' and s.status = 'joined'
+       and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = s.user_id) or (x.blocker = s.user_id and x.blocked = auth.uid())))) as host_joined,
+    (select count(*)::integer from public.gating_seats s where s.post_id = p.id and s.side = 'guest' and s.status = 'joined'
+       and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = s.user_id) or (x.blocker = s.user_id and x.blocked = auth.uid())))) as guest_joined,
+    (select s.status from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid()) as my_status,
+    (select s.side from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid()) as my_side,
+    (select s.id from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid()) as my_seat,
+    (select r.id from public.rooms r where r.kind = 'gating' and r.ref_id = p.id and public.in_room(r.id)) as room_id,
+    (select count(*) from public.gating_seats s where s.post_id = p.id and s.status = 'applied' and p.author = auth.uid()
+       and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = s.user_id) or (x.blocker = s.user_id and x.blocked = auth.uid())))) as waiting,
+    (select s.invited_by is not null from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid()) as my_invited
+  from public.gating_posts p
+  where public.i_am_gating_ready()
+    and ((p.status = 'open' and p.expires_at > now() and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = p.author) or (x.blocker = p.author and x.blocked = auth.uid()))))
+         or exists (select 1 from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid() and s.status in ('joined', 'applied', 'invited')));
+
+-- ------------------------------------------------------------
 -- 3. 권한 — 이 파일이 만들거나 덮어쓴 것
 -- ------------------------------------------------------------
-revoke all on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v, public.room_members_v from public, anon, authenticated;
-grant select on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v, public.room_members_v to authenticated;
+revoke all on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v, public.room_members_v, public.gating_posts_v from public, anon, authenticated;
+grant select on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v, public.room_members_v, public.gating_posts_v to authenticated;
 
 do $$
 declare
   -- 학생이 부른다 — 단계마다 여기에 이름을 더한다(빠지면 Supabase 기본값 '모두 실행'이 남는다 · 검사 [1] 이 잡는다)
-  client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close', 'room_block', 'block_by_target'];
+  client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close', 'room_block', 'block_by_target',
+    'member_me', 'gating_apply'];
   -- 서버만(도우미) — 덮어써도 권한은 남지만 이 파일만 넣었을 때도 닫혀 있게 한 번 더(학생·anon 실행 금지)
   server_fns text[] := array['social_target_visible', 'team_forget'];
   f record;

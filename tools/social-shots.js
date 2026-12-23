@@ -33,7 +33,7 @@ const SEED = {
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const later = (h) => new Date(Date.now() + h * 3600000).toISOString();
 const MEMBER = { nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', via: 'mail', verified_at: ago(9000), verify_until: '2027-03-31', expired: false, adult: true, suspended: false };
-const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37, schId: '' };
+const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37, schId: '', mine66: false };
 /* 서버 미리보기(0014 cm_posts_v.preview)와 같은 셈 — 목록은 본문 대신 이것을 받는다(재설계 R4 · BD-03) */
 const pv = (b) => String(b || '').replace(/\s+/g, ' ').trim().slice(0, 80);
 
@@ -76,11 +76,15 @@ const TEAMS = () => [
   /* 내 글(재설계 R5) — 받은 지원 둘이 이 글에 와 있다(「내 모집」 내 팀 카드 · 목록 줄 「내 글 · 지원 2」) */
   team({ id: 33, nickname: '가람', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, price: 0, created_at: ago(900), mine: true, waiting: 2 }),
 ];
-const gpost = (o) => Object.assign({ open_mates: false, price: 5, status: 'open', expires_at: later(60), mine: false, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 }, o);
+const gpost = (o) => Object.assign({ open_mates: false, price: 5, status: 'open', expires_at: later(60), mine: false, guest_joined: 0, my_status: null, my_side: null, my_seat: null, my_invited: null, room_id: null, waiting: 0 }, o);
 const GPOSTS = [
   gpost({ id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요. 보드게임 좋아하시는 분들이면 좋겠어요.', price: 3, host_joined: 3, created_at: ago(40) }),
   gpost({ id: 62, nickname: '서윤', school: '한국외국어대학교', dept: '경영학부', gender: '여', mode: 'gwating', size: 4, when_pref: 'weekday_eve', area: '회기', open_mates: true, body: '4:4 과팅 주선합니다. 저희 쪽 한 자리 비었어요.', host_joined: 3, guest_joined: 2, created_at: ago(180) }),
   gpost({ id: 63, nickname: '지우', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, when_pref: 'weekend_day', area: '성수', body: '2:2 가볍게 카페에서 만나요.', price: 0, host_joined: 2, created_at: ago(700) }),
+  /* (재설계 R7 · GT-03·04) 나와 닿은 글 셋 — 목록 줄의 상태 꼬리표 하나 · 「내 과팅」 묶음(답할 것 · 기다리는 것)이 이 글들로 찍힌다 */
+  gpost({ id: 65, nickname: '도윤', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, when_pref: 'weekday_eve', area: '회기', body: '같은 과 셋이서 나가요. 한 자리 비었어요.', price: 2, host_joined: 2, created_at: ago(300), my_status: 'invited', my_side: 'host', my_seat: 81, my_invited: true }),
+  gpost({ id: 66, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'hakting', size: 2, when_pref: 'weekend_eve', area: '이문동', body: '2:2 학팅 해요. 저녁 먹고 가볍게 이야기해요.', price: 4, host_joined: 2, waiting: 2, mine: true, my_status: 'joined', my_side: 'host', my_seat: 82, created_at: ago(1500) }),
+  gpost({ id: 67, nickname: '수아', school: '경희대학교', dept: '국어국문학과', gender: '여', mode: 'gwating', size: 3, when_pref: 'weekend_day', area: '회기', body: '3:3 과팅이요. 맛집 다니는 거 좋아해요.', price: 3, host_joined: 3, guest_joined: 1, created_at: ago(800), expires_at: later(30), my_status: 'applied', my_side: 'guest', my_seat: 83 }),
 ];
 const SEATS = [
   { id: 71, post_id: 61, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: true, intro: '보드게임이랑 전시 보러 다니는 걸 좋아해요.', tags: ['보드게임', '전시', '러닝'], photo_path: 'gating/sample/1.jpg', has_photo: true, photo_id: 7 },
@@ -166,7 +170,13 @@ const VIEWS = {
   rooms_v: () => ROOMS,
   room_members_v: (q) => MEMBERS[Number(eqOf(q, 'room_id'))] || MEMBERS[41],
   room_messages_v: (q) => { const room = Number(eqOf(q, 'room_id')); return pickMsgs(room === 42 ? GMSGS : room === 41 ? MSGS() : [], q); },
-  gating_posts_v: (q) => { const id = eqOf(q, 'id'); if (id === '64') return [GPOST64]; return GPOSTS.filter((g) => !id || String(g.id) === id); },
+  gating_posts_v: (q) => {
+    const id = eqOf(q, 'id'), all = [...GPOSTS, GPOST64].filter((g) => g.id !== 66 || st.mine66);   // 내 글 66 은 쓰기 화면을 찍은 뒤에 생긴다(열어 둔 내 글이 있으면 쓰기 알약이 「내 글」 — GT-04)
+    if (id) return all.filter((g) => String(g.id) === id);
+    /* 「내 과팅」(재설계 R7 · GT-04) — or=(mine.is.true,my_status.not.is.null) 꼴 그대로 · 목록은 열린 글만 · 둘 다 번호 내림차순 */
+    if (/(?:^|&)or=\(/.test(q)) return all.filter((g) => g.mine || g.my_status != null).sort((a, b) => b.id - a.id);
+    return all.filter((g) => g.status === 'open').sort((a, b) => b.id - a.id);
+  },
   gating_seats_v: (q) => SEATS.filter((s) => String(s.post_id) === (eqOf(q, 'post_id') || '61')),
   gating_requests_v: () => [], my_blocks_v: () => [],
   token_ledger: () => [
@@ -179,7 +189,7 @@ const VIEWS = {
   unlocks: () => [], member_badges: () => [],
 };
 const RPC = {
-  member_me: () => ({ member: st.member, doc: null }),
+  member_me: () => ({ member: st.member ? Object.assign({}, st.member, { gating: !!st.gating }) : null, doc: null }),   // gating = 과팅 프로필이 있나(0014 · 재설계 R7)
   wallet_me: () => ({ paid: 0, free: st.free, held: 1, held_tokens: 3, badges: 1, packs: [],
     /* 값은 글마다 올린 사람이 정한다(2026-12-04) — 종류마다 이번 주 무료 횟수 · 처음 골라 둘 값만 서버가 준다 */
     kinds: [['gating_join', '과팅 참가 신청', 1, 5, 1], ['gating_open', '과팅 글 열기', 1, 5, 1], ['team_apply', '팀 지원', 2, 2, 0], ['team_scout', '팀 영입 제안', 1, 3, 1]]
@@ -306,6 +316,13 @@ function serve(dir) {
       await step(page, '03-verify-sheet', () => page.click('[data-sc="verify"]'));
       await ctx.close();
     }
+    /* (재설계 R7 · GT-06) 과팅 문턱 카드 — 성인 확인 전(지금 할 줄 하나 + 단추) · 성인 확인 뒤 과팅 프로필 전(✓ 둘 + 폼이 카드 바로 밑) */
+    for (const [name, member] of [['41-gating-gate', Object.assign({}, MEMBER, { adult: false })], ['42-gating-profile', MEMBER]]) {
+      st.member = member; st.gating = null;
+      const { ctx, page } = await open(true);
+      await step(page, name, async () => { await nav(page, 'community'); await page.waitForTimeout(700); await tab(page, '과팅'); });
+      await ctx.close();
+    }
     /* ② 학교 확인을 마친 학생 */
     st.member = MEMBER;
     st.gating = { gender: '남', class_year: 22, intro: '영화 보고 러닝하는 걸 좋아해요.', tags: ['영화', '러닝'], photo_path: null, photo_status: 'none' };
@@ -375,14 +392,33 @@ function serve(dir) {
     await page.waitForTimeout(500);
 
     await step(page, '11-gating-list', () => tab(page, '과팅'));
-    await step(page, '12-gating-sheet', () => page.click('.sc-post[data-gt="open"]'));
-    await closeSheets(page);
     await step(page, '13-gating-compose', () => page.click('#sc-fab'));
     /* 값이 나가는 쓰기는 「열기」가 값 확인 시트를 연다(재설계 R3 · S11 — 값 줄은 단추 바로 위) */
     await step(page, '27-gating-confirm', async () => { await page.fill('#gt-body-in', '토요일 저녁 회기에서 가볍게 만나요'); await page.click('#sc-write-go'); });
     await closeSheets(page);
     await page.click('#screen-cwrite .sub-back').catch(() => {});
     await page.waitForTimeout(500);
+    /* 여기부터 열어 둔 내 글(66 · 신청 2)이 있다 — 「내 과팅」의 답할 것 · 쓰기 알약은 「내 글」(GT-04) */
+    st.mine66 = true;
+    await page.evaluate(() => { gt.posts = null; gt.mine = null; gtRender(); }).catch(() => {});
+    await page.waitForTimeout(700);
+    /* (재설계 R7 · GT-01) 과팅 글은 시트가 아니라 화면(#screen-cgate — 조건 목록 · 자리판 · 아래 행동 막대) — 12-gating-sheet.jpg 는 그 전(시트) 모습으로 남긴다(조사 문서들이 가리킨다) */
+    await step(page, '38-gating-post', () => page.click('#gt-list .gt-row[data-id="61"]'));
+    /* (GT-02 · GT-07) 자리 칸 → 사람 시트 — 연 적 없는 프로필은 「프로필 더 보기 · 사진 있음 · 토큰 2」 · 맨 밑 「신고」·「차단」 */
+    await step(page, '39-gating-seat', () => page.click('#cgate-body .gt-cell[data-seat="72"]'));
+    await closeSheets(page);
+    /* (GT-08) 신청 시트 — 값 줄은 단추 위 · 「안 되면 돌아와요 · M.DD까지」는 단추 바로 아래 · 「돌아가기」 없음 */
+    await step(page, '44-gating-apply', () => page.click('#cgate-foot [data-gt="apply"]'));
+    await closeSheets(page);
+    await page.click('#screen-cgate .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    /* (GT-04) 칩 줄 오른쪽 「내 과팅 n ›」 → 「내 과팅」 화면(내 프로필 줄 · 답할 것 · 기다리는 것 · 성사) */
+    await step(page, '40-gating-mine', () => page.click('#gt-mine-btn'));
+    await page.click('#screen-cmine .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    /* (GT-04 · GT-16 자리) 목록 맨 위 「자동 매칭」 줄 → 시트(옛 칩 「자동 매칭」의 판) */
+    await step(page, '43-gating-match', () => page.click('#gt-match-row'));
+    await closeSheets(page);
 
     /* 대화·지갑은 탭이 아니다(재설계 R2 · D1·D4) — 머리줄 대화 단추 → 대화 목록 화면 · 토큰 알약 → 지갑 시트 → 「지갑 전체」 화면.
        14-rooms.jpg · 16-wallet.jpg · 17-wallet-earn.jpg 는 그 전(탭) 모습으로 남긴다(조사 문서들이 가리킨다) */

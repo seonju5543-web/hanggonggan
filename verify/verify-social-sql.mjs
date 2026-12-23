@@ -15,6 +15,8 @@
       · (0014 · 재설계 R5) 맡을 역할(그 글의 역할 중 하나) · 거절 까닭(정해진 낱말)·답한 때 · 거절된 사람은 같은 글에 다시 못 낸다(declined_before) ·
         끝난 까닭(거둠 sender · 글 닫힘 post) · 정원이 차 저절로 닫히면 기다리던 신청도 곧바로 돌려준다 · 옛 2인자 함수가 남지 않는다
    ⑥ 과팅 — 성인 확인 문턱 · n:n 자리 · 다 차면 성사 · 사진·소개는 값을 낸 사람과 함께 앉은 사람만
+   ⑥-2 (0014 · 재설계 R7) 과팅 — 주선자가 거절한 신청은 같은 글에 다시 못 낸다(declined_before · D23) · 내가 거절한 초대·물린 자리는 막지 않는다(my_invited) ·
+        자리 셈(host_joined · guest_joined · waiting)은 보는 사람 기준(막은 사이의 자리는 세지 않는다 — 자리 창의 칸 수와 같다) · 내 확인 상태의 gating 칸
    ⑥-1 (0014 · 재설계 R6) 대화방 — 방 메뉴의 사람 차단(room_block · 방 밖은 not_member · 막은 사람의 말은 양쪽 다 빠짐 · 보내기와 엇갈려도) ·
         참여자 칸(읽은 자리 · 들어온 때 · 나간 때 · 내가 막았나 — 나를 막은 사람은 드러나지 않는다 · 다른 방 사람에게는 한 줄도 안 보인다)
    ⑦ 탈퇴 — 남긴 것이 지워진다
@@ -940,6 +942,64 @@ console.log('\n[6] 과팅 · 학팅');
   val(as(U.e, `select status || '/' || room_id from public.gating_requests_v where id = ${rq2}`), `matched/${mroom}`, '요청한 사람에게 방이 보인다');
   bad(svc(`select public.gating_commit_match(${rq2}, ${rq3})`), /already_matched/, '… 두 번 맺히지 않는다');
   val(as(U.h, `select count(*) from public.gating_requests_v`), 1, '요청은 자기 것만 보인다');
+}
+
+/* ============================================================ */
+console.log('\n[6-2] 과팅 — 거절된 신청은 다시 못 낸다 · 보는 사람 기준 자리 셈 · 내 확인 상태의 과팅 칸 (0014 · 재설계 R7 · D23 · GT-03·05)');
+{
+  /* 내 확인 상태 — 과팅 프로필이 있나(GT-05 · 앱이 프로필 없는 학생에게 과팅 표를 묻지 않는다 · 문턱 카드를 바로 그린다) */
+  eq([as(U.b, `select public.member_me() -> 'member' ->> 'gating'`).out, as(U.d, `select public.member_me() -> 'member' ->> 'gating'`).out],
+    ['true', 'false'], '(0014) 내 확인 상태에 과팅 프로필이 있나(gating)가 실린다 — B 있음 · D 없음');
+  val(su(`select string_agg(attname, ',' order by attnum) from pg_attribute where attrelid = 'public.gating_posts_v'::regclass and attnum > 0 and not attisdropped`),
+    'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting,my_invited',
+    '🔴 (0014) 과팅 글 창 끝에 my_invited — 앞 칸은 0013 그대로(창 칸은 끝에 붙인다 · 0013 을 다시 넣어도 되게 그 파일이 창을 지우고 만든다 — [0] 두 바퀴)');
+  /* E(서울대 여) 가 3:3 과팅을 연다 — 같은 팀 자리도 연다 · 참가 값 0(값은 [6] 이 잰다) */
+  resetFree(U.e, 'gating_open');
+  const ep = as(U.e, `select public.gating_post_create('gwating', 3, true, 'weekend_eve', '신촌', '3:3 과팅 해요', 0)`).out;
+  ok(/^\d+$/.test(ep), '(준비) E 가 3:3 과팅 글을 연다', ep);
+  /* D23 — 주선자가 거절한 신청 */
+  const gs = as(U.g, `select public.gating_apply(${ep}, 'guest')`).out;
+  ok(/^\d+$/.test(gs), '(준비) G 가 상대 팀으로 신청한다', gs);
+  good(as(U.e, `select public.gating_seat_answer(${gs}, false)`), '주선자가 G 의 신청을 거절한다');
+  val(as(U.g, `select my_status || '/' || my_invited from public.gating_posts_v where id = ${ep}`), 'declined/false', '… G 의 창에 「거절됨」 — 초대로 생긴 줄이 아니다(my_invited 거짓)');
+  bad(as(U.g, `select public.gating_apply(${ep}, 'guest')`), /declined_before/, '🔴 (D23) 주선자가 거절한 신청은 같은 글에 다시 못 낸다(전에는 화면만 막고 서버는 다시 받았다 — 값을 맡기고 또 신청했다)');
+  bad(as(U.g, `select public.gating_apply(${ep}, 'host')`), /declined_before/, '… 다른 팀 자리로 돌아 들어와도 못 낸다(자리 셈보다 먼저 본다)');
+  /* 내가 거절한 초대는 막지 않는다 · 그 뒤 주선자가 거절하면 막힌다 */
+  const inv = as(U.e, `select public.gating_invite(${ep}, '바다')`).out;
+  ok(/^\d+$/.test(inv), '(준비) E 가 같은 팀 친구 F 를 부른다', inv);
+  good(as(U.f, `select public.gating_invite_answer(${inv}, false)`), 'F 가 초대를 거절한다');
+  val(as(U.f, `select my_status || '/' || my_invited from public.gating_posts_v where id = ${ep}`), 'declined/true', '… F 의 창에 「내가 거절한 초대」(my_invited 참 — 앱은 다시 신청할 수 있는 사람으로 그린다)');
+  const fs2 = as(U.f, `select public.gating_apply(${ep}, 'host')`);
+  ok(fs2.ok && /^\d+$/.test(fs2.out), '🔴 내가 거절한 초대는 막지 않는다 — F 가 같은 팀으로 신청할 수 있다(내 결정이다)', fs2.err || fs2.out);
+  val(as(U.f, `select my_status || '/' || my_invited from public.gating_posts_v where id = ${ep}`), 'applied/false', '… 신청하면 초대 표시가 지워진다(신청은 invited_by 를 비운다)');
+  good(as(U.e, `select public.gating_seat_answer(${fs2.out}, false)`), '주선자가 F 의 신청을 거절하면');
+  bad(as(U.f, `select public.gating_apply(${ep}, 'host')`), /declined_before/, '… 그 뒤로는 F 도 같은 글에 다시 못 낸다');
+  /* 물린 사람은 다시 신청한다(그대로) */
+  const a1 = as(U.a, `select public.gating_apply(${ep}, 'guest')`).out;
+  good(as(U.a, `select public.gating_seat_leave(${a1})`), 'A 가 신청했다가 물린다');
+  const a2 = as(U.a, `select public.gating_apply(${ep}, 'guest')`);
+  ok(a2.ok && /^\d+$/.test(a2.out), '… 물린 사람은 다시 신청할 수 있다(declined_before 는 주선자의 거절만 — 물림은 내 결정)', a2.err || a2.out);
+  /* 🔴 보는 사람 기준 자리 셈 — 서로 막은 사이의 자리는 세지 않는다(자리 창이 빼는 칸과 같은 수) */
+  val(as(U.e, `select coalesce(public.gating_seat_answer(${a2.out}, true)::text, '-')`), '-', '(준비) E 가 A 를 받는다');
+  const hs = as(U.h, `select public.gating_apply(${ep}, 'guest')`).out;
+  val(as(U.e, `select coalesce(public.gating_seat_answer(${hs}, true)::text, '-')`), '-', '(준비) E 가 H 도 받는다 — 상대 팀 2/3');
+  const cnt = (k) => as(U[k], `select host_joined || ':' || guest_joined from public.gating_posts_v where id = ${ep}`).out;
+  const cells = (k) => as(U[k], `select count(*) from public.gating_seats_v where post_id = ${ep} and status = 'joined'`).out;
+  eq([cnt('a'), cells('a'), cnt('c'), cells('c')], ['1:2', '3', '1:2', '3'], '(대조) 막기 전 — 앉은 A 의 창과 남(C)의 창에 「1:2」 · 자리 창의 앉은 칸도 셋');
+  good(as(U.h, `select public.block_by_target('photo', (select photo_id from public.gating_seats_v where post_id = ${ep} and nickname = '가람이'))`), 'H 가 같은 글에 앉은 A 를 막는다');
+  eq([cnt('a'), cells('a'), cnt('h'), cells('h'), cnt('c'), cells('c'), cnt('e'), cells('e')], ['1:1', '2', '1:1', '2', '1:2', '3', '1:2', '3'],
+    '🔴 (R7 · R6 원칙) 막은 사이의 자리는 셈에서도 빠진다 — A·H 의 창은 「1:1」(자리 창의 앉은 칸 둘과 같은 수 — 표의 수 그대로면 칸은 둘인데 「1:2」라 \'이 글의 누군가가 나를 막았다\'가 드러났다) · 남(C)·주선자(E)의 창은 그대로');
+  val(su(`select public.gating_joined(${ep}, 'guest')`), 2, '… 서버의 빈 자리 셈(gating_joined — 성사 판단)은 표를 그대로 센다(깎은 수는 보이는 데만)');
+  /* 기다리는 신청 수도 — C 가 같은 팀으로 신청한 뒤 주선자 E 를 막는다 */
+  const cs = as(U.c, `select public.gating_apply(${ep}, 'host')`).out;
+  ok(/^\d+$/.test(cs), '(준비) C 가 같은 팀으로 신청한다', cs);
+  val(as(U.e, `select waiting from public.gating_posts_v where id = ${ep}`), 1, '(대조) 주선자 창에 기다리는 신청 하나(C)');
+  good(as(U.c, `select public.block_by_target('gating_post', ${ep})`), 'C 가 신청해 둔 채 주선자 E 를 막는다');
+  eq([as(U.e, `select waiting from public.gating_posts_v where id = ${ep}`).out, as(U.e, `select count(*) from public.gating_seats_v where post_id = ${ep} and status = 'applied'`).out], ['0', '0'],
+    '🔴 … 주선자 창의 기다리는 신청 수도 깎인다(자리 창의 신청 칸 수와 같다 — 막은 사이)');
+  /* 뒷정리 — 뒤 절([6-1] · [7])이 이 차단·글에 걸리지 않게 */
+  su(`delete from public.member_blocks where (blocker = '${U.h}' and blocked = '${U.a}') or (blocker = '${U.c}' and blocked = '${U.e}')`);
+  good(as(U.e, `select public.gating_post_close(${ep})`), '(뒷정리) E 가 글을 닫는다');
 }
 
 /* ============================================================ */
