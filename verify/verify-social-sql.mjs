@@ -15,6 +15,8 @@
       · (0014 · 재설계 R5) 맡을 역할(그 글의 역할 중 하나) · 거절 까닭(정해진 낱말)·답한 때 · 거절된 사람은 같은 글에 다시 못 낸다(declined_before) ·
         끝난 까닭(거둠 sender · 글 닫힘 post) · 정원이 차 저절로 닫히면 기다리던 신청도 곧바로 돌려준다 · 옛 2인자 함수가 남지 않는다
    ⑥ 과팅 — 성인 확인 문턱 · n:n 자리 · 다 차면 성사 · 사진·소개는 값을 낸 사람과 함께 앉은 사람만
+   ⑥-1 (0014 · 재설계 R6) 대화방 — 방 메뉴의 사람 차단(room_block · 방 밖은 not_member · 막은 사람의 말은 양쪽 다 빠짐 · 보내기와 엇갈려도) ·
+        참여자 칸(읽은 자리 · 들어온 때 · 나간 때 · 내가 막았나 — 나를 막은 사람은 드러나지 않는다 · 다른 방 사람에게는 한 줄도 안 보인다)
    ⑦ 탈퇴 — 남긴 것이 지워진다
 
    실행: node verify/verify-social-sql.mjs      (실패 시 exit 1)
@@ -938,6 +940,91 @@ console.log('\n[6] 과팅 · 학팅');
   val(as(U.e, `select status || '/' || room_id from public.gating_requests_v where id = ${rq2}`), `matched/${mroom}`, '요청한 사람에게 방이 보인다');
   bad(svc(`select public.gating_commit_match(${rq2}, ${rq3})`), /already_matched/, '… 두 번 맺히지 않는다');
   val(as(U.h, `select count(*) from public.gating_requests_v`), 1, '요청은 자기 것만 보인다');
+}
+
+/* ============================================================ */
+console.log('\n[6-1] 대화방 — 방 메뉴의 사람 차단 · 참여자 칸 (0014 · 재설계 R6 · CH-04 · CH-07·08)');
+{
+  /* 방은 서버만 만든다(room_open · room_add) — E·F·G 셋이 있는 방(자동 매칭 꼴 · 원래 글 없음) · H 는 방 밖.
+     F 가 마지막에 말해 E 의 목록 줄 마지막 말이 F 의 것이다(막으면 G 의 말로 바뀌는지 본다) */
+  const rid = svc(`select public.room_open('gating_match', null, '3:3 매칭')`).out;
+  ok(/^\d+$/.test(rid), '(준비) 서버가 방을 연다', rid);
+  for (const k of ['e', 'f', 'g']) svc(`select public.room_add(${rid}, '${U[k]}', null)`);
+  const no = (k) => Number(su(`select no from public.room_members where room_id = ${rid} and user_id = '${U[k]}'`).out);
+  good(as(U.g, `select public.room_send(${rid}, '사랑의 말')`), '(준비) G 가 말한다');
+  good(as(U.f, `select public.room_send(${rid}, '바다의 말')`), '(준비) F 가 말한다');
+  val(as(U.e, `select unread || '/' || last_body from public.rooms_v where id = ${rid}`), '2/바다의 말', '(준비) E 의 목록 줄 — 안 읽은 말 2 · 마지막 말은 F 의 것');
+  /* 참여자 칸 — 0009 의 일곱 칸 뒤에 넷(창 칸은 끝에 붙인다 · 0009 를 다시 넣어도 되게 그 파일이 창을 지우고 만든다 — [0] 두 바퀴) */
+  val(su(`select string_agg(attname, ',' order by attnum) from pg_attribute where attrelid = 'public.room_members_v'::regclass and attnum > 0 and not attisdropped`),
+    'room_id,no,nickname,school,side,me,gone,last_read_id,joined_at,left_at,blocked_by_me', '🔴 (0014) 참여자 창 끝에 읽은 자리 · 들어온 때 · 나간 때 · 내가 막았나 — 앞 일곱 칸은 그대로');
+  /* 방 밖 · 자기 · 없는 자리 */
+  bad(as(U.h, `select public.room_block(${rid}, ${no('f')})`), /not_member/, '🔴 (CH-04) 방 밖 사람은 자리 번호를 찍어 막지 못한다(not_member — 그 자리가 있는지도 알려 주지 않는다)');
+  bad(as(U.h, `select public.room_block(${rid}, 99)`), /not_member/, '… 없는 자리를 찍어도 같은 답(방 밖에서 자리 수를 캐물을 수 없다)');
+  bad(as(U.e, `select public.room_block(${rid}, ${no('e')})`), /own_target/, '자기 자리는 막지 못한다');
+  bad(as(U.e, `select public.room_block(${rid}, 99)`), /not_found/, '없는 자리는 not_found');
+  val(as(U.e, `select count(*) from public.my_blocks_v`), 0, '(대조) 막히지 않은 부름은 차단 목록에 아무것도 남기지 않는다');
+  /* 같은 방 사람 — 막으면 그 사람의 말이 내 창에서 빠진다(목록 줄의 안 읽은 수 · 마지막 말도) · 내 말도 그 사람에게 안 보인다(양쪽) */
+  good(as(U.e, `select public.room_block(${rid}, ${no('f')})`), 'E 가 방 메뉴 참여자 줄에서 F 를 막는다');
+  eq([as(U.e, `select count(*) filter (where sender_no = ${no('f')}) || '/' || count(*) from public.room_messages_v where room_id = ${rid}`).out,
+    as(U.e, `select unread || '/' || last_body from public.rooms_v where id = ${rid}`).out, as(U.e, `select label from public.my_blocks_v`).out],
+    ['0/1', '1/사랑의 말', '바다'], '🔴 (CH-04) 막은 사람의 말이 방에서 빠지고 · 목록 줄의 안 읽은 수와 마지막 말에서도 빠진다 · 차단 목록에는 그 방에서 보이던 닉네임');
+  good(as(U.e, `select public.room_send(${rid}, '마루의 말')`), 'E 가 말한다');
+  eq([as(U.f, `select count(*) from public.room_messages_v where room_id = ${rid} and sender_no = ${no('e')}`).out,
+    as(U.g, `select count(*) from public.room_messages_v where room_id = ${rid} and sender_no = ${no('e')}`).out], ['0', '1'],
+    '🔴 막힌 F 에게는 E 의 말이 안 보이고 · 다른 사람(G)에게는 그대로 보인다(차단은 두 사람 사이에서만)');
+  good(as(U.e, `select public.room_block(${rid}, ${no('f')})`), '이미 막은 사람을 또 막아도 넘어지지 않는다');
+  val(as(U.e, `select count(*) from public.my_blocks_v`), 1, '… 차단 목록은 한 줄 그대로');
+  /* 내가 막았나(blocked) — 나만 아는 사실 · 🔴 나를 막은 사람은 드러나지 않는다 */
+  eq([as(U.e, `select string_agg(nickname || ':' || blocked_by_me, ',' order by no) from public.room_members_v where room_id = ${rid}`).out,
+    as(U.f, `select string_agg(nickname || ':' || blocked_by_me, ',' order by no) from public.room_members_v where room_id = ${rid}`).out],
+    ['마루:false,바다:true,사랑:false', '마루:false,바다:false,사랑:false'],
+    '🔴 (CH-04) 참여자 줄의 blocked_by_me 는 **내가** 막은 사람만 참 — 막힌 F 의 창에서 E 는 거짓(나를 막았다는 것이 드러나지 않는다)');
+  /* 읽은 자리 · 들어온 때 · 나간 때(CH-07·08) — 같은 방 사람에게만 */
+  const lastG = su(`select max(id) from public.room_messages where room_id = ${rid}`).out;
+  good(as(U.g, `select public.room_read(${rid}, ${lastG})`), 'G 가 끝까지 읽는다');
+  val(as(U.e, `select last_read_id from public.room_members_v where room_id = ${rid} and no = ${no('g')}`), lastG, '(CH-07) 같은 방 사람에게 G 가 읽은 자리가 보인다(읽음 「1」을 셀 칸)');
+  val(as(U.h, `select count(*) from public.room_members_v where room_id = ${rid}`), 0, '🔴 다른 방 사람은 이 방 사람의 읽은 자리·들어온 때를 한 줄도 못 본다');
+  val(as(U.e, `select bool_and(joined_at is not null and left_at is null)::text from public.room_members_v where room_id = ${rid}`), 'true', '(CH-08) 들어온 때가 있고 · 나간 사람이 없으면 나간 때는 비어 있다');
+  /* 보내기와 차단이 엇갈려도 막은 사람의 말은 안 보인다 — 진짜 두 연결로(R5 검토 ⑦ 의 틀).
+     G 의 말 보내기가 판을 닫지 않은 채 1.5초 머무는 사이 E 가 G 를 막는다 → 뒤늦게 들어온 그 말도 E 의 창·안 읽은 수에 없어야 한다
+     (차단은 창이 읽을 때 거른다 — 보낼 때 한 번 보고 마는 꼴로 바꾸면 이 엇갈림에서 말이 샌다) */
+  {
+    const slow = new Promise((resolve) => {
+      const ch = spawn('psql', ['-h', HOST, '-p', PORT, '-U', USER, '-d', DB, '-At', '-q', '-v', 'ON_ERROR_STOP=1', '-f', '-'], { stdio: ['pipe', 'pipe', 'pipe'] });
+      let out = '', err = '';
+      ch.stdout.on('data', (b) => { out += b; });
+      ch.stderr.on('data', (b) => { err += b; });
+      ch.on('close', (code) => resolve({ ok: code === 0, out: out.trim(), err: err.trim() }));
+      ch.stdin.end(wrap('authenticated', { sub: U.g, role: 'authenticated' }, `select public.room_send(${rid}, '엇갈린 말');\nselect pg_sleep(1.5)`));
+    });
+    let held = false;
+    for (let i = 0; i < 100 && !held; i++) {
+      held = su(`select count(*) from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid() and state = 'active' and query like '%pg_sleep(1.5)%'`).out === '1';
+      if (!held) spawnSync('sleep', ['0.05']);
+    }
+    ok(held, '(엇갈림 준비) G 의 말 보내기가 판을 닫지 않은 채 머문다');
+    const blk = as(U.e, `select public.room_block(${rid}, ${no('g')})`);
+    const send = await slow;
+    eq([blk.ok, send.ok, as(U.e, `select count(*) from public.room_messages_v where room_id = ${rid} and sender_no = ${no('g')}`).out,
+      as(U.e, `select unread from public.rooms_v where id = ${rid}`).out, as(U.f, `select count(*) from public.room_messages_v where room_id = ${rid} and body = '엇갈린 말'`).out],
+      [true, true, '0', '0', '1'], '🔴 보내기와 차단이 엇갈려도 막은 사람(G)의 말은 — 뒤늦게 들어온 것까지 — E 의 방·안 읽은 수에 없다 · 막지 않은 F 에게는 보인다');
+  }
+  /* 200명 상한 — block_by_target 과 같다(이미 막은 사람은 상한과 상관없이 그대로) */
+  svc(`select public.room_add(${rid}, '${U.h}', null)`);
+  su(`insert into auth.users (email) select 'blk' || g || '@t.test' from generate_series(1, 198) g`);
+  su(`insert into public.member_blocks (blocker, blocked, label, via_anon) select '${U.e}', id, '채움', false from auth.users where email like 'blk%@t.test'`);
+  val(su(`select count(*) from public.member_blocks where blocker = '${U.e}'`), 200, '(준비) E 의 차단이 200명');
+  bad(as(U.e, `select public.room_block(${rid}, ${no('h')})`), /rate:blocks/, '차단은 200명까지(rate:blocks)');
+  good(as(U.e, `select public.room_block(${rid}, ${no('f')})`), '… 이미 막은 사람을 다시 눌러도 상한 오류 없이 그대로');
+  su(`delete from public.member_blocks where blocker = '${U.e}' and label = '채움'`);
+  su(`delete from auth.users where email like 'blk%@t.test'`);
+  /* 나간 사람 — 나간 때가 보이고(같은 방 사람에게 · CH-08) · 나간 방에서는 막지 못한다 */
+  good(as(U.g, `select public.room_leave(${rid})`), 'G 가 방에서 나간다');
+  val(as(U.h, `select gone::text || '/' || (left_at is not null)::text from public.room_members_v where room_id = ${rid} and no = ${no('g')}`), 'true/true', '(CH-08) 남은 사람에게 G 가 나간 것과 나간 때가 보인다');
+  bad(as(U.g, `select public.room_block(${rid}, ${no('h')})`), /not_member/, '나간 방에서는 막지 못한다');
+  val(su(`select count(*) from public.member_blocks where blocker = '${U.g}'`), 0, '… 남긴 것도 없다');
+  /* 뒷정리 — 뒤 절([7] 탈퇴 셈)이 이 방에 기대지 않게 E 의 차단을 푼다 */
+  su(`delete from public.member_blocks where blocker = '${U.e}'`);
 }
 
 /* ============================================================ */

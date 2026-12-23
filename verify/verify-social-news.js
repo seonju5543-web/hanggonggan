@@ -50,8 +50,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 새 소식', fill: ['verified
       /* (재설계 R5 · RC-06) 합류 알림의 단추 「팀 방」 → 그 모집 글의 팀 방(방 목록에서 그 글의 방을 찾아 연다) */
       if (await np.$('#toast.show .toast-undo')) await np.click('#toast .toast-undo');
       await np.waitForTimeout(900);
-      const toRoom = await np.evaluate(() => [(document.getElementById('sc-room') || { dataset: {} }).dataset.room || null, document.getElementById('detail-sheet').classList.contains('show')]);
-      await np.evaluate(() => closeSheet());
+      const toRoom = await np.evaluate(() => [(document.getElementById('croom-body') || { dataset: {} }).dataset.room || null, currentScreen]);   // 대화방은 방 화면(재설계 R6 · CH-01)
+      if (await np.$('#screen-croom:not([hidden]) .sub-back')) await np.click('#screen-croom .sub-back');
       await np.waitForTimeout(3000);
       await np.click('.nav-item[data-nav="home"]');
       await np.waitForTimeout(400);
@@ -59,8 +59,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 새 소식', fill: ['verified
       await np.waitForTimeout(1200);
       const again = await np.evaluate(() => document.getElementById('toast').classList.contains('show'));
       eq([boot, first, seen0, toast0, lit, t1, toRoom, again],
-        [0, [[], false, null], [1, 'waiting'], false, [['board', 'team'], true, '게시판, 새 소식'], ['「영상 편집 팀」 팀에 합류했어요 · 새 소식 1개 더', '팀 방'], ['41', true], false],
-        '🔴 (S12) 부팅 때 새 소식 요청 0 · 처음 켠 기기는 점 0(지금 것을 본 것으로 장부에 적는다) · 남이 한 일(합류 · 새 댓글) → 그 분야 탭 점(낭독기 「게시판, 새 소식」) + 아래 탭 점 · 다시 열면 알림 하나(가장 중요한 것 + 「새 소식 n개 더」) · 🔴 (R5 · RC-06) 합류 알림의 단추는 「팀 방」 — 누르면 그 팀 방(41)이 뜬다 · 같은 소식은 다시 안 알린다');
+        [0, [[], false, null], [1, 'waiting'], false, [['board', 'team'], true, '게시판, 새 소식'], ['「영상 편집 팀」 팀에 합류했어요 · 새 소식 1개 더', '팀 방'], ['41', 'croom'], false],
+        '🔴 (S12) 부팅 때 새 소식 요청 0 · 처음 켠 기기는 점 0(지금 것을 본 것으로 장부에 적는다) · 남이 한 일(합류 · 새 댓글) → 그 분야 탭 점(낭독기 「게시판, 새 소식」) + 아래 탭 점 · 다시 열면 알림 하나(가장 중요한 것 + 「새 소식 n개 더」) · 🔴 (R5 · RC-06) 합류 알림의 단추는 「팀 방」 — 누르면 그 팀 방(41) 화면이 뜬다 · 같은 소식은 다시 안 알린다');
       /* 열면 사라진다 — 「내 모집」을 열면 팀 모집 점 · 「내 글」을 열면 게시판 점(그 줄에 「새 댓글 2」 꼬리표가 한 번 보인다) */
       await np.click('.sc-tabs .sc-tab[data-v="team"]');
       await np.waitForTimeout(700);

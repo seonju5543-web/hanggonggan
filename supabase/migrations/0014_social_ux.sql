@@ -29,16 +29,22 @@
 --                                                                      🔴 정원이 차 저절로 닫히면 기다리던 다른 신청을 곧바로 마감으로 끝내고 돌려준다(전에는 72시간 기한까지 묶였다)
 --          team_offer_cancel · team_post_close · team_forget(같은 서명) — 끝날 때 ended_by 를 같이 적는다(옛 앱이 깨지지 않게 status 는 cancelled 그대로)
 --
+--   ■ R6 대화 P0(CH-04 · synthesis 6절 6번 「room_block · room_members_v 칸」)
+--     함수 room_block(p_room, p_no)  — 방 메뉴 「참여자」 줄에서 그 방 사람을 자리 번호로 막는다(block_by_target 은 글·말만 가리켜 말 없는 사람을 못 막았다) ·
+--                                      🔴 내가 그 방에 있어야 한다(not_member — 방 밖에서는 자리가 있는지도 알려 주지 않는다)
+--     창   room_members_v + last_read_id · joined_at · left_at(읽음 「1」 · 들어옴·나감 — CH-07·08 이 쓸 칸) · blocked_by_me(🔴 **내가** 막았나 — 나를 막은 사람은 드러나지 않는다)
+--          (끝에 붙인다 — 0009 가 이 창을 지우고 다시 만든다)
+--
 --   ■ 다음 단계 몫(synthesis 5절 표 — 단계가 오면 여기 덧붙인다): 팀 모집 P1(team_post_create +needs·mode·area · team_post_update · team_post_reopen ·
 --     team_member_leave · team_offer_seen · team_card_save +activity_ids · team_posts_v 신뢰 칸 · team_card_counts_v) ·
---     대화(room_block · room_mute …) · 과팅(gating_apply · gating_invite · gating_run_expiry · gating_profile_save …) ·
+--     대화 P1(room_mute · room_message_delete · room_plan_set · room_plan_cancel · rooms_v + muted · 지운 말) · 과팅(gating_apply · gating_invite · gating_run_expiry · gating_profile_save …) ·
 --     지갑(wallet_me · earn_grant · ticket_hold · ticket_settle …)
 --
 -- 🔴 덮어쓰기 규칙
 --   · 함수는 같은 서명으로만 바꾼다(create or replace — 권한이 그대로 남는다 · 끝의 권한 블록이 한 번 더 준다). 인자 꼴이 바뀌면 drop 뒤 새로.
 --   · 창에 칸을 더할 때는 **끝에 붙인다**(Postgres 는 create or replace view 로 칸을 줄이거나 차례를 바꾸지 못한다).
 --     그래서 0011 은 이 파일 뒤에 다시 넣어도 되게 칸이 늘어난 창 둘(cm_boards_v · cm_posts_v)을 지우고 다시 만든다(그 파일의 「5. 창」 머리) ·
---     0012 도 같은 까닭으로 team_offers_v 를 지우고 다시 만든다(R5).
+--     0012 도 같은 까닭으로 team_offers_v 를 지우고 다시 만든다(R5) · 0009 는 room_members_v 를(R6).
 --   · 이 파일을 두 번 넣어도 된다(검사 verify-social-sql.mjs [0] 이 0009 → 0014 를 두 바퀴 넣는다).
 -- ============================================================
 
@@ -354,15 +360,59 @@ create or replace view public.team_offers_v with (security_barrier = true) as
   where auth.uid() in (o.from_user, o.to_user);
 
 -- ------------------------------------------------------------
+-- 2-3. 대화 — R6 (CH-04 방 메뉴의 사람 차단 · CH-07·08 이 쓸 참여자 칸)
+-- ------------------------------------------------------------
+
+-- 방 사람을 자리 번호로 막는다(방 메뉴 「참여자」 줄의 「차단」 두 번 · CH-04). 학생이 부른다.
+--   block_by_target(0009)은 글·댓글·말·사진만 가리켜서, 방에서 아직 말하지 않은 사람은 막을 길이 없었다.
+--   계정 번호는 앱에 나가지 않는다 — 그 방의 자리 번호(room_members.no · room_members_v 가 보이는 것)로만 가리킨다.
+--   · 🔴 내가 그 방에 지금 있어야 한다(not_member) — 방 밖 사람에게는 그 자리가 있는지 없는지도 알려 주지 않는다(자리 번호를 찍어 캐묻는 길).
+--     나간 방에서도 못 한다(나간 사람은 그 방을 못 본다 — in_room 과 같은 문).
+--   · 나간 사람은 막을 수 있다 — 나간 뒤에도 그 사람의 말은 방에 남는다(참여자 줄에서는 숨지만 말 메뉴의 신고 시트 「이 사람 차단」과 같은 일).
+--   · 이름 차단(via_anon false — 대화는 닉네임으로 말한다 · 익명 글로 막은 차단과 갈린다) · 이름표는 그 방에서 보이던 닉네임(차단 목록 my_blocks_v 에 그대로).
+--   · 이미 막은 사람이면 아무 일도 없다(상한과도 상관없이) · 막으면 room_messages_v · rooms_v(안 읽은 수 · 마지막 말)가 그 사람의 말을 거른다 — 양쪽 다(0009 창 그대로 · 읽을 때 거른다).
+--   · 200명 상한은 block_by_target 과 같다(rate:blocks).
+--   인자 번호는 integer — 다른 함수의 자리·인원 인자(p_size …)와 같은 꼴(표의 칸이 smallint 여도 부르기 쉽게).
+create or replace function public.room_block(p_room bigint, p_no integer) returns void
+  language plpgsql security definer set search_path = public as $$
+declare m public.members := public.member_need(); uid uuid := m.user_id; who uuid; lbl text;
+begin
+  if not public.is_room_member(p_room, uid) then raise exception 'not_member'; end if;
+  select user_id, nickname into who, lbl from public.room_members where room_id = p_room and no = p_no;
+  if who is null then raise exception 'not_found'; end if;
+  if who = uid then raise exception 'own_target'; end if;
+  if exists (select 1 from public.member_blocks where blocker = uid and blocked = who and not via_anon) then return; end if;
+  if (select count(*) from public.member_blocks where blocker = uid) >= 200 then raise exception 'rate:blocks'; end if;
+  insert into public.member_blocks (blocker, blocked, label, via_anon)
+    values (uid, who, coalesce(nullif(btrim(lbl), ''), '익명'), false)
+    on conflict (blocker, blocked, via_anon) do nothing;
+end;
+$$;
+
+-- 방 사람 — 0009 그대로(자리 번호 · 닉네임 · 학교 · 과팅 팀 · 나인가 · 나갔나) + 끝에 넷.
+--   last_read_id · joined_at · left_at — 읽음 「1」(CH-07 · D15 과팅 방에도) · 들어옴·나감 줄(CH-08)이 쓸 칸. 보는 사람은 그대로 **그 방에 지금 있는 사람**뿐(in_room) —
+--     다른 방 사람의 읽은 자리·들어온 때는 안 보인다(한 줄도).
+--   blocked_by_me — 🔴 **내가** 이 사람을 (이름으로) 막았나. 참여자 줄이 「차단」 단추 대신 「차단함」을 보이는 데 쓴다
+--     (이름을 blocked 로 두지 않는다 — 창에 계정 번호 칸이 없다는 검사 [1] 이 member_blocks 의 계정 번호 칸 이름으로 잰다).
+--     나를 막은 사람은 어디에도 싣지 않는다(막힌 사람의 창에서는 늘 거짓 — 차단 자리의 방향 가름과 같은 원칙 · synthesis 9절 3).
+--   🔴 칸은 끝에 붙인다 — 0009 가 이 파일 뒤에 다시 들어가도 되게 그 파일이 이 창을 지우고 만든다(검사 [0] 두 바퀴).
+create or replace view public.room_members_v with (security_barrier = true) as
+  select m.room_id, m.no, m.nickname, m.school, m.side, (m.user_id = auth.uid()) as me, (m.left_at is not null) as gone,
+    m.last_read_id, m.joined_at, m.left_at,
+    exists (select 1 from public.member_blocks x where not x.via_anon and x.blocker = auth.uid() and x.blocked = m.user_id) as blocked_by_me
+  from public.room_members m
+  where public.in_room(m.room_id);
+
+-- ------------------------------------------------------------
 -- 3. 권한 — 이 파일이 만들거나 덮어쓴 것
 -- ------------------------------------------------------------
-revoke all on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v from public, anon, authenticated;
-grant select on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v to authenticated;
+revoke all on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v, public.room_members_v from public, anon, authenticated;
+grant select on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v, public.room_members_v to authenticated;
 
 do $$
 declare
   -- 학생이 부른다 — 단계마다 여기에 이름을 더한다(빠지면 Supabase 기본값 '모두 실행'이 남는다 · 검사 [1] 이 잡는다)
-  client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close'];
+  client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close', 'room_block'];
   -- 서버만(도우미) — 덮어써도 권한은 남지만 이 파일만 넣었을 때도 닫혀 있게 한 번 더(학생·anon 실행 금지)
   server_fns text[] := array['social_target_visible', 'team_forget'];
   f record;

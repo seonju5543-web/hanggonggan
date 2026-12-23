@@ -238,9 +238,13 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.waitForTimeout(400);
         if (await cp.$('#detail-sheet [data-sc="confirm-ok"]')) await cp.click('#detail-sheet [data-sc="confirm-ok"]');
         await cp.waitForTimeout(900);
-        eq([conf, cancelled, rpcs('gating_seat_answer').length - g0, (lastRpc('gating_seat_answer') || {}).body, !!(await cp.$('#detail-sheet #sc-room'))],
-          [['과팅 2:2 · 한국외국어대학교 영어통번역학과', '받으면 성사돼요', '대화방이 열리고 맡긴 값이 쓰여요 · 다른 신청 1건은 돌아가요', '받고 성사'], [0, true], 1, { p_seat: 91, p_accept: true }, true],
-          '🔴 (S10 · GT-09) 마지막 자리를 받으면 성사 — 확인 시트(대상 · 「받으면 성사돼요」 · 결과 한 줄 · 「받고 성사」) · 「취소」면 보던 글로(요청 0) · 「받고 성사」면 한 번 보내고 대화방이 열린다');
+        /* 대화방은 시트가 아니라 방 화면(재설계 R6 · CH-01) — 성사된 방 99 가 화면으로 뜨고, ‹ 면 보던 글 시트로 돌아온다(온 곳으로) */
+        const roomUp = await cp.evaluate(() => [currentScreen, (document.getElementById('croom-body') || { dataset: {} }).dataset.room || null, document.getElementById('detail-sheet').classList.contains('show')]);
+        eq([conf, cancelled, rpcs('gating_seat_answer').length - g0, (lastRpc('gating_seat_answer') || {}).body, roomUp],
+          [['과팅 2:2 · 한국외국어대학교 영어통번역학과', '받으면 성사돼요', '대화방이 열리고 맡긴 값이 쓰여요 · 다른 신청 1건은 돌아가요', '받고 성사'], [0, true], 1, { p_seat: 91, p_accept: true }, ['croom', '99', false]],
+          '🔴 (S10 · GT-09) 마지막 자리를 받으면 성사 — 확인 시트(대상 · 「받으면 성사돼요」 · 결과 한 줄 · 「받고 성사」) · 「취소」면 보던 글로(요청 0) · 「받고 성사」면 한 번 보내고 대화방(방 화면 · R6)이 열린다');
+        if (await cp.$('#screen-croom:not([hidden]) .sub-back')) await cp.click('#screen-croom .sub-back');
+        await cp.waitForTimeout(700);
         await cp.evaluate(() => closeSheet());
         await cp.waitForTimeout(400);
       }

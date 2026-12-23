@@ -19,6 +19,10 @@
 const GT_SIZES = [2, 3, 4, 5, 6];
 const GT_WHEN = [['any', '협의'], ['weekday_eve', '평일 저녁'], ['weekend_day', '주말 낮'], ['weekend_eve', '주말 저녁']];
 const gtWhenLabel = (v) => (GT_WHEN.find((w) => w[0] === v) || GT_WHEN[0])[1];
+/* 과팅 글 한 줄 요약 — 「3:3 · 홍대 · 주말 저녁」(인원 · 곳 · 때) · 대화방 머리의 원래 글 띠가 쓴다(재설계 R6 · CH-02 · synthesis S13 「gtSummary 한 곳」) */
+function gtSummary(p) { return p ? `${Number(p.size)}:${Number(p.size)}${p.area ? ' · ' + p.area : ''} · ${gtWhenLabel(p.when_pref)}` : ''; }
+/* 자동 매칭 요청 한 줄 — 「3:3 · 학교 무관 · 주말 저녁」(매칭 방의 원래 글 띠) */
+function gtReqSummary(q) { return q ? `${Number(q.headcount)}:${Number(q.headcount)} · ${q.want_school === 'same' ? '같은 학교만' : '학교 무관'} · ${gtWhenLabel(q.when_pref)}` : ''; }
 const GT_MODE = { gwating: '과팅', hakting: '학팅' };
 const GT_SEAT_LABEL = { invited: '초대받음', applied: '신청함', joined: '', declined: '', left: '' };
 /* 매칭 공개 시각 — 매주 화·금 밤 9시 (2026-09-21 개발자 결정). [요일(0=일), 시] · 폰의 시계(KST)로 센다. */
@@ -304,12 +308,14 @@ function gtPostSheetHtml(p, seats) {
   const seated = p.my_status === 'joined';
   const canGuest = p.status === 'open' && !p.my_status && p.guest_joined < p.size;
   const canMate = p.status === 'open' && !p.my_status && p.open_mates && p.host_joined < p.size;
-  /* 신청 단추와 그 값은 **글 바로 아래에**(F15) — 전에는 자리 목록을 끝까지 내려야 나왔다. 값을 먼저 읽고 누른다 */
+  /* 신청 단추와 그 값은 **글 바로 아래에**(F15) — 전에는 자리 목록을 끝까지 내려야 나왔다. 값을 먼저 읽고 누른다.
+     그 방의 원래 글 띠에서 연 글이면(방 화면 위 시트 · 재설계 R6 CH-02) 「대화방 열기」를 두지 않는다 — 닫으면 그 방이다 */
+  const inRoom = typeof currentScreen !== 'undefined' && currentScreen === 'croom' && sc.room && Number(sc.room.id) === Number(p.room_id);
   return `
     <p class="sc-post-board">${GT_MODE[p.mode] || ''} ${p.size}:${p.size} · ${esc(gtWhenLabel(p.when_pref))}${p.area ? ' · ' + esc(p.area) : ''}</p>
     <h3 class="sheet-title">${esc(p.school)}${p.dept ? ' ' + esc(p.dept) : ''} · ${esc(p.gender)} 팀</h3>
     <p class="sc-body">${esc(p.body)}</p>
-    ${p.status === 'matched' && p.room_id ? `<button class="btn btn-primary sc-wide" data-sc="room" data-room="${p.room_id}">성사됐어요 · 대화방 열기</button>` : ''}
+    ${p.status === 'matched' && p.room_id && !inRoom ? `<button class="btn btn-primary sc-wide" data-sc="room" data-room="${p.room_id}">성사됐어요 · 대화방 열기</button>` : ''}
     ${canGuest || canMate ? `<p class="sc-cost">${esc(scCostLine('gating_join', p.price))}</p>
     <div class="sc-acts">
       ${canGuest ? `<button class="btn btn-primary" data-gt="apply" data-id="${p.id}" data-side="guest">상대 팀으로 신청</button>` : ''}

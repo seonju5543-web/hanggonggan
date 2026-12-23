@@ -64,6 +64,9 @@ st.offers = null; st.cmMine = null; st.ledgerMore = []; st.noTeams = false; st.g
 st.delay = {}; st.refZero = false;
 /* (재설계 R4 · 게시판) refPost: 글 14 에 붙은 공고 { kind, id, title } · boardLast: 게시판 번호 → 마지막 새 글 시각(0014 cm_boards_v.last_post_at — 새 글 점) */
 st.refPost = null; st.boardLast = { 1: new Date(Date.now() - 3600000).toISOString() };
+/* (재설계 R6 · 대화) moreRooms: 방 43(말 120개 · 안 읽은 말 30 · 자동 매칭) · 44(닫힌 팀 방)를 더한다 · roomBlocked: { 방: [자리] } — room_block 이 적는다 ·
+   left: { 방: true } — room_leave · more43: 43 에 새로 온 남의 말 수 · sentIn: { 방: [내가 보낸 말] }(41 은 st.sent 그대로) */
+st.moreRooms = false; st.roomBlocked = {}; st.left = {}; st.more43 = 0; st.sentIn = {}; st.noMembers = false;   // noMembers: 방 사람 창이 빈다(이 방 사람이 아니다 — 「볼 수 없는 대화방」)
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const inH = (h) => new Date(Date.now() + h * 3600000).toISOString();   // 앞으로 h 시간 — 답 기한 · 모집 마감(재설계 R5)
 /* 앞으로 n 날의 낮 12시(이 기기 시각) — D-day 가 자정 언저리에 돌려도 「D-n」 그대로다 */
@@ -105,6 +108,39 @@ const CMT15 = [cmt(41, 15, null, 'open', '글쓴이가 단 댓글', '글쓴이',
   cmt(42, 15, null, 'blocked', '', ''), cmt(43, 15, 42, 'open', '막힌 댓글에 남이 단 답글', '익명2'),
   cmt(44, 15, null, 'deleted', '', ''), cmt(45, 15, 44, 'open', '지운 댓글에 단 답글', '익명3'),
   cmt(46, 15, null, 'hidden', '', ''), cmt(47, 15, 46, 'open', '내려간 댓글에 단 답글', '익명4')];
+/* (재설계 R6 · 대화) 그날의 시각 — dOff 날 뒤의 hh:mm(이 기기 시각 · 날짜 알약이 자정 언저리에 돌려도 「어제 · 오늘」 둘로 갈린다) */
+const dayAt = (dOff, hh, mm, ss) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + dOff); d.setHours(hh, mm, ss || 0, 0); return d.toISOString(); };
+const memberRow = (no, nickname, school, side, me) => ({ no, nickname, school, side: side || null, me: !!me, gone: false, last_read_id: 0, joined_at: ago(60 * 24 * 3), left_at: null, blocked_by_me: false });
+const ROOM_MEMBERS = {
+  41: [memberRow(1, '나래', '한국대학교'), memberRow(2, '가람', '한국외국어대학교', null, true)],
+  42: [memberRow(1, '다온', '서울대학교', 'host'), memberRow(2, '유나', '서울대학교', 'host'), memberRow(3, '소이', '서울대학교', 'host'),
+    memberRow(4, '가람', '한국외국어대학교', 'guest', true), memberRow(5, '나무', '한국외국어대학교', 'guest'), memberRow(6, '바다', '한국외국어대학교', 'guest')],
+  43: [memberRow(1, '하늘', '고려대학교'), memberRow(2, '가람', '한국외국어대학교', null, true)],
+  44: [memberRow(1, '보람', '경희대학교'), memberRow(2, '가람', '한국외국어대학교', null, true), Object.assign(memberRow(3, '서진', '경희대학교'), { gone: true, left_at: ago(60 * 24 * 12) })],
+};
+const msgRow = (id, sender_no, body, created_at, mine) => ({ id, sender_no, body, created_at, mine: !!mine });
+/* 방마다 말 — 41 팀 방 · 42 학팅 방(연락처 말이 셋: 다온이 이어서 둘 · 유나 하나 · 내 말 하나 — 받는 쪽 경고 CH-06) · 43 말 120개(어제 60 · 오늘 60 — 안 읽은 말 30 · st.more43 만큼 새 말) · 44 닫힌 방 */
+const ROOM_MSGS = (room) => {
+  let all = [];
+  if (room === 41) {
+    all = [msgRow(50, 1, '계세요?', now), msgRow(51, 1, `안녕하세요 ${HOSTILE}`, now)];
+    if (st.sent) all.push(msgRow(52, 2, st.sent, now, true));
+  } else if (room === 42) {
+    all = [msgRow(60, 1, '반가워요', ago(30)), msgRow(61, 1, '카톡 아이디 알려 드릴게요', ago(29)), msgRow(62, 1, '010-2222-3333 로 연락 주세요', ago(28)),
+      msgRow(63, 2, '인스타 하세요?', ago(27)), msgRow(64, 4, '카톡은 나중에요', ago(25), true)];
+  } else if (room === 43) {
+    for (let i = 0; i < 120; i++) {
+      const today = i >= 60, k = i % 60;
+      const mine = i === 116 || (i < 116 && k % 4 === 3);   // 끝의 남의 말 셋(1118~1120) 바로 앞이 내 말(1117)
+      all.push(msgRow(1001 + i, mine ? 2 : 1, `${today ? '오늘' : '어제'} 말 ${k + 1}`, dayAt(today ? 0 : -1, 12, k), mine));
+    }
+    for (let j = 0; j < (st.more43 || 0); j++) all.push(msgRow(1121 + j, 1, `새로 온 말 ${j + 1}`, dayAt(0, 13, j), false));
+  } else if (room === 44) {
+    all = [msgRow(70, 1, '수고하셨어요', ago(60 * 24 * 40)), msgRow(71, 2, '다음에 또 봬요', ago(60 * 24 * 40), true)];
+  }
+  (st.sentIn[room] || []).forEach((body, i) => all.push(msgRow(3000 + i, room === 42 ? 4 : 2, body, now, true)));
+  return all;
+};
 /* 추천은 진짜 서버처럼 남는다 — 글을 다시 받아도 누른 추천이 그대로(목록의 그 줄을 고치는지 재는 데) */
 const voted = (p) => (p && st.votes[p.id] ? Object.assign({}, p, { like_count: p.like_count + 1, liked: true }) : p);
 const VIEWS = {
@@ -167,16 +203,29 @@ const VIEWS = {
     ...(st.applied ? [{ id: 82, kind: 'apply', post_id: 31, post_title: `디자이너 구해요 ${HOSTILE}`, activity_title: '표본 공모전', message: st.applied.message, status: st.applied.status || 'waiting', created_at: now, expires_at: st.applied.expires || inH(70),
       incoming: false, held_tokens: 3, held_free: false, other_nickname: '나래', other_school: '한국대학교', other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0,
       role: st.applied.role, ended_by: st.applied.ended_by || null, reason: st.applied.reason || null, answered_at: null }] : [])],
-  /* 읽으면(room_read) 진짜 서버처럼 안 읽은 수가 0 이 된다 · st.noRooms 면 방이 하나도 없다(대화 목록의 빈 꼴) */
+  /* 읽으면(room_read) 진짜 서버처럼 안 읽은 수가 0 이 된다 · st.noRooms 면 방이 하나도 없다(대화 목록의 빈 꼴) · 나간 방(st.left)은 빠진다(창은 지금 있는 방만) */
   rooms_v: () => (st.noRooms ? [] : [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: st.read41 ? 0 : 1, closed_at: null },
-    { id: 42, kind: 'gating', ref_id: 61, title: '3:3 학팅', people: 6, last_body: null, last_at: null, last_mine: false, unread: 0, closed_at: null }]),   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다
-  room_members_v: () => [{ no: 1, nickname: '나래', school: '한국대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
-  /* 진짜 서버처럼 '이 번호보다 뒤의 말'만 준다 — 내가 보낸 말도 다음 확인 때 진짜 번호로 돌아온다(보낸 말이 두 번 보이던 결함을 잡는 자리) */
+    { id: 42, kind: 'gating', ref_id: 66, title: '3:3 학팅', people: 6, last_body: '카톡은 나중에요', last_at: ago(25), last_mine: true, unread: 0, closed_at: null },   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다 · 원래 글 66(성사)
+    ...(st.moreRooms ? [{ id: 43, kind: 'gating_match', ref_id: null, title: '3:3 매칭', people: 2, last_body: '오늘 말 60', last_at: dayAt(0, 12, 59), last_mine: false, unread: st.read43 ? 0 : 30, closed_at: null },
+      { id: 44, kind: 'team', ref_id: 34, title: '지난 공모전 팀', people: 3, last_body: '다음에 또 봬요', last_at: ago(60 * 24 * 40), last_mine: true, unread: 0, closed_at: ago(60 * 24 * 10) }] : []),
+  ].filter((r) => !st.left[r.id])),
+  /* (R6) 방마다 사람 — 0014 의 칸 넷(last_read_id · joined_at · left_at · blocked_by_me) · 막은 자리(st.roomBlocked)는 blocked_by_me */
+  room_members_v: (q) => {
+    const room = Number((q.match(/(?:^|&)room_id=eq\.(\d+)/) || [])[1] || 0);
+    if (st.noMembers) return [];
+    return (ROOM_MEMBERS[room] || ROOM_MEMBERS[41]).map((m) => Object.assign({}, m, { blocked_by_me: (st.roomBlocked[room] || []).includes(m.no) }));
+  },
+  /* 진짜 서버처럼 묻는 꼴을 따른다(R6 · CH-05) — '이 번호보다 뒤의 말'(id=gt · 차례대로) · 최근 말부터(order=id.desc + limit) · 이전 말(id=lt).
+     내가 보낸 말도 다음 확인 때 진짜 번호로 돌아온다(보낸 말이 두 번 보이던 결함을 잡는 자리) · 막은 사람의 말은 빠진다(0009 창) */
   room_messages_v: (q) => {
-    const after = Number((q.match(/id=gt\.(\d+)/) || [])[1] || 0);
-    const all = [{ id: 50, sender_no: 1, body: '계세요?', created_at: now, mine: false }, { id: 51, sender_no: 1, body: `안녕하세요 ${HOSTILE}`, created_at: now, mine: false }];
-    if (st.sent) all.push({ id: 52, sender_no: 2, body: st.sent, created_at: now, mine: true });
-    return all.filter((m) => m.id > after);
+    const room = Number((q.match(/(?:^|&)room_id=eq\.(\d+)/) || [])[1] || 0);
+    const gt = Number((q.match(/(?:^|&)id=gt\.(\d+)/) || [])[1] || 0), lt = Number((q.match(/(?:^|&)id=lt\.(\d+)/) || [])[1] || 0);
+    const lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
+    const blocked = st.roomBlocked[room] || [];
+    let rows = ROOM_MSGS(room).filter((m) => m.id > gt && (!lt || m.id < lt) && (m.mine || !blocked.includes(m.sender_no)));
+    rows.sort((a, b) => a.id - b.id);
+    if (/(?:^|&)order=id\.desc(?:&|$)/.test(q)) rows = rows.reverse();
+    return lim ? rows.slice(0, lim) : rows;
   },
   /* 「내 과팅」(재설계 R2)은 or=(mine.is.true,my_status.not.is.null) 로 묻는다 — 진짜 창처럼 내 글·내 자리만 준다.
      st.gtMine 이면 내 글(신청 2) · 초대받은 글이 하나씩 더 있다(「내 과팅 n」 셈을 재는 동안만 — R2 검토) */
@@ -192,6 +241,9 @@ const VIEWS = {
     /* (R3) 내가 연 2:2 — 상대 팀 한 자리만 남았고 신청이 둘(받으면 성사 · 확인 시트 S10 · GT-09) · 번호로만 */
     ...(/(?:^|&)id=eq\.65(?:&|$)/.test(q) ? [{ id: 65, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: '2:2 과팅', price: 2, status: 'open',
       created_at: now, expires_at: now, mine: true, host_joined: 2, guest_joined: 1, my_status: 'joined', my_side: 'host', my_seat: 90, room_id: null, waiting: 2 }] : []),
+    /* (R6) 방 42 의 원래 글 — 성사된 3:3 학팅(앉은 사람에게 보인다) · 번호로만 */
+    ...(/(?:^|&)id=eq\.66(?:&|$)/.test(q) ? [{ id: 66, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'matched',
+      created_at: now, expires_at: now, mine: false, host_joined: 3, guest_joined: 3, my_status: 'joined', my_side: 'guest', my_seat: 77, room_id: 42, waiting: 0 }] : []),
   ].filter((p) => !/(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(q) || p.mine || p.my_status != null)
     .filter((p) => { const want = (q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1]; return !want || String(p.id) === want; }),
   gating_seats_v: (q) => (/post_id=eq\.65\b/.test(q) ? [
@@ -201,7 +253,7 @@ const VIEWS = {
     { id: 91, side: 'guest', status: 'applied', nickname: '하늘', school: '고려대학교', dept: '미디어학부', class_year: 23, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 5 },
     { id: 92, side: 'guest', status: 'applied', nickname: '구름', school: '고려대학교', dept: '미디어학부', class_year: 24, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 6 },
   ] : [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 }]),
-  gating_requests_v: () => st.gtReqs || [],
+  gating_requests_v: (q) => (/(?:^|&)room_id=eq\.43(?:&|$)/.test(q) ? [{ id: 7, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: now, expires_at: now, room_id: 43 }] : (st.gtReqs || [])),   // (R6) 매칭 방 43 의 내 요청
   my_blocks_v: () => [],
   token_ledger: (q) => {
     const all = [{ id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', created_at: now }, ...(st.ledgerMore || [])];
@@ -232,8 +284,17 @@ const RPC = {
     if (o) Object.assign(o, b.p_accept ? { status: 'accepted', answered_at: now } : { status: 'declined', reason: b.p_reason || 'none', answered_at: now });
     return b.p_accept ? 41 : null;
   },
-  gating_seat_answer: (b) => (b.p_accept && Number(b.p_seat) === 91 ? 99 : null), claim_submit: () => 91, room_send: (b) => { st.sent = b.p_body; return 52; }, token_unlock: () => { st.unlocked = true; return true; },
-  room_read: (b) => { if (Number(b.p_room) === 41) st.read41 = true; return null; },
+  gating_seat_answer: (b) => (b.p_accept && Number(b.p_seat) === 91 ? 99 : null), claim_submit: () => 91, token_unlock: () => { st.unlocked = true; return true; },
+  /* 41 에 보낸 말은 52 하나(st.sent — 한 파일이던 때의 꼴 그대로) · 다른 방은 그 방 끝에 쌓인다(번호 3000 부터) */
+  room_send: (b) => {
+    if (Number(b.p_room) === 41 || !b.p_room) { st.sent = b.p_body; return 52; }
+    const list = st.sentIn[b.p_room] = st.sentIn[b.p_room] || [];
+    list.push(b.p_body);
+    return 3000 + list.length - 1;
+  },
+  room_read: (b) => { if (Number(b.p_room) === 41) st.read41 = true; if (Number(b.p_room) === 43) st.read43 = true; return null; },
+  room_block: (b) => { const r = Number(b.p_room); (st.roomBlocked[r] = st.roomBlocked[r] || []).push(Number(b.p_no)); return null; },
+  room_leave: (b) => { st.left[Number(b.p_room)] = true; return null; },
   gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
 };
 function startFake() {

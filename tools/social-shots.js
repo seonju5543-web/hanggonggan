@@ -87,10 +87,35 @@ const SEATS = [
   { id: 72, post_id: 61, side: 'host', status: 'joined', nickname: '유나', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 8 },
   { id: 73, post_id: 61, side: 'host', status: 'joined', nickname: '소이', school: '서울대학교', dept: '통계학과', class_year: 24, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 9 },
 ];
+/* (재설계 R6 · 대화) 방 이름은 서버가 짓는 꼴 그대로 — 팀 방 = 모집 글 제목 · 과팅 방 = 「4:4 과팅」(0013 room_open) · 닫힌 방 하나는 목록 맨 아래 「지난 대화」 */
 const ROOMS = [
   { id: 41, kind: 'team', ref_id: 31, title: '영상 편집 가능한 분 한 분 구해요', people: 2, last_body: '포트폴리오 링크 보내 드릴게요', last_at: ago(8), last_mine: false, unread: 2, closed_at: null },
-  { id: 42, kind: 'gating', ref_id: 62, title: '과팅 4:4 · 회기', people: 8, last_body: '토요일 6시 어떠세요?', last_at: ago(90), last_mine: true, unread: 0, closed_at: null },
+  { id: 42, kind: 'gating', ref_id: 64, title: '4:4 과팅', people: 8, last_body: '토요일 6시 어떠세요?', last_at: ago(90), last_mine: true, unread: 0, closed_at: null },
+  { id: 43, kind: 'team', ref_id: 39, title: '지난 학기 공모전 팀', people: 3, last_body: '다들 수고하셨어요', last_at: ago(60 * 24 * 45), last_mine: false, unread: 0, closed_at: ago(60 * 24 * 12) },
 ];
+const mem = (no, nickname, school, side, me) => ({ no, nickname, school, side: side || null, me: !!me, gone: false, last_read_id: 0, joined_at: ago(3000), left_at: null, blocked_by_me: false });
+const MEMBERS = {
+  41: [mem(1, '나래', '한국외국어대학교'), mem(2, '가람', '한국외국어대학교', null, true)],
+  42: [mem(1, '서윤', '한국외국어대학교', 'host'), mem(2, '하린', '한국외국어대학교', 'host'), mem(3, '도윤', '한국외국어대학교', 'host'), mem(4, '예린', '한국외국어대학교', 'host'),
+    mem(5, '가람', '경희대학교', 'guest', true), mem(6, '시우', '경희대학교', 'guest'), mem(7, '지호', '경희대학교', 'guest'), mem(8, '민준', '경희대학교', 'guest')],
+};
+/* 과팅 방 42 의 원래 글(성사된 4:4 · 번호로만 묻는다) */
+const GPOST64 = { id: 64, nickname: '서윤', school: '한국외국어대학교', dept: '경영학부', gender: '여', mode: 'gwating', size: 4, open_mates: false, when_pref: 'weekday_eve', area: '회기', body: '4:4 과팅 주선합니다.',
+  price: 5, status: 'matched', created_at: ago(3000), expires_at: later(60), mine: false, host_joined: 4, guest_joined: 4, my_status: 'joined', my_side: 'guest', my_seat: 79, room_id: 42, waiting: 0 };
+const GMSGS = [
+  { id: 61, sender_no: 1, body: '안녕하세요, 다들 반가워요.', created_at: ago(130), mine: false },
+  { id: 62, sender_no: 2, body: '카톡방 따로 만들까요?', created_at: ago(120), mine: false },
+  { id: 63, sender_no: 5, body: '여기서 이야기해요. 장소는 회기역 근처 어떠세요?', created_at: ago(100), mine: true },
+  { id: 64, sender_no: 1, body: '토요일 6시 어떠세요?', created_at: ago(90), mine: false },
+];
+/* 진짜 창처럼 묻는 꼴 — id=gt(새 말) · order=id.desc + limit(최근 말부터) · id=lt(이전 말) */
+const pickMsgs = (all, q) => {
+  const gt = Number((q.match(/(?:^|&)id=gt\.(\d+)/) || [])[1] || 0), lt = Number((q.match(/(?:^|&)id=lt\.(\d+)/) || [])[1] || 0);
+  const lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
+  let rows = all.filter((m) => m.id > gt && (!lt || m.id < lt)).sort((a, b) => a.id - b.id);
+  if (/(?:^|&)order=id\.desc(?:&|$)/.test(q)) rows = rows.reverse();
+  return lim ? rows.slice(0, lim) : rows;
+};
 const MSGS = () => {
   const all = [
     { id: 51, sender_no: 1, body: '안녕하세요, 지원해 주셔서 감사해요.', created_at: ago(20), mine: false },
@@ -139,9 +164,9 @@ const VIEWS = {
     ];
   },
   rooms_v: () => ROOMS,
-  room_members_v: () => [{ no: 1, nickname: '나래', school: '한국외국어대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
-  room_messages_v: (q) => { const after = Number((q.match(/id=gt\.(\d+)/) || [])[1] || 0); return MSGS().filter((m) => m.id > after); },
-  gating_posts_v: (q) => { const id = eqOf(q, 'id'); return GPOSTS.filter((g) => !id || String(g.id) === id); },
+  room_members_v: (q) => MEMBERS[Number(eqOf(q, 'room_id'))] || MEMBERS[41],
+  room_messages_v: (q) => { const room = Number(eqOf(q, 'room_id')); return pickMsgs(room === 42 ? GMSGS : room === 41 ? MSGS() : [], q); },
+  gating_posts_v: (q) => { const id = eqOf(q, 'id'); if (id === '64') return [GPOST64]; return GPOSTS.filter((g) => !id || String(g.id) === id); },
   gating_seats_v: (q) => SEATS.filter((s) => String(s.post_id) === (eqOf(q, 'post_id') || '61')),
   gating_requests_v: () => [], my_blocks_v: () => [],
   token_ledger: () => [
@@ -165,6 +190,7 @@ const RPC = {
       { key: 'invite', tokens: 10, per_day: 0, label: '친구 초대' }, { key: 'answer.accepted', tokens: 3, per_day: 0, label: '답변 채택' }] }),
   gating_me: () => st.gating,
   room_send: (b) => { st.sent = b.p_body; return 55; },
+  room_read: () => null,
 };
 /* 사진 자리에 넣는 본보기 그림(사람 사진이 아니다 — 자리만 보인다) */
 const AVATAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#dfe5f0"/><circle cx="48" cy="38" r="17" fill="#9aa8c2"/><path d="M14 96c2-22 16-32 34-32s32 10 34 32z" fill="#9aa8c2"/></svg>';
@@ -361,8 +387,18 @@ function serve(dir) {
     /* 대화·지갑은 탭이 아니다(재설계 R2 · D1·D4) — 머리줄 대화 단추 → 대화 목록 화면 · 토큰 알약 → 지갑 시트 → 「지갑 전체」 화면.
        14-rooms.jpg · 16-wallet.jpg · 17-wallet-earn.jpg 는 그 전(탭) 모습으로 남긴다(조사 문서들이 가리킨다) */
     await step(page, '14-rooms-screen', () => page.click('#sc-chat'));
-    await step(page, '15-room', () => page.click('#crooms-body .sc-room-row'));
+    /* (재설계 R6 · CH-01~06) 방은 시트가 아니라 화면 — 머리 아래 원래 글 띠 · 날짜 알약 · 「여기부터 안 읽음」 · 아래 입력 줄 */
+    await step(page, '15-room', () => page.click('#crooms-body .sc-room-row[data-room="41"]'));
+    await step(page, '35-room-menu', () => page.click('#croom-acts [data-sc="room-menu"]'));
     await closeSheets(page);
+    await step(page, '36-msg-menu', () => page.click('#sc-msgs .sc-msg[data-msg="53"]', { button: 'right' }));   // 길게 누르기와 같은 메뉴(오른쪽 클릭)
+    await closeSheets(page);
+    await page.click('#screen-croom .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    /* 과팅 방 — 원래 글 띠 「과팅 · 4:4 · 회기 · 평일 저녁 · 성사」 · 만나기 전에 확인할 것 · 받는 쪽 경고 한 줄(CH-06) */
+    await step(page, '37-room-gating', () => page.click('#crooms-body .sc-room-row[data-room="42"]'));
+    await page.click('#screen-croom .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
     await page.click('#screen-crooms .sub-back').catch(() => {});
     await page.waitForTimeout(500);
 

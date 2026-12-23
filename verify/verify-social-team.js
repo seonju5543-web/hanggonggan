@@ -436,11 +436,12 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       const arm = [await textOf('#tm-mpane .tm-offer[data-offer="91"] [data-tm="answer"]'), rpcs('team_offer_answer').length - a0];
       await page.click('#tm-mpane .tm-offer[data-offer="91"] [data-tm="answer"]');
       await page.waitForTimeout(1200);
-      const acc = await page.evaluate(() => [(document.getElementById('sc-room') || { dataset: {} }).dataset.room || null, currentScreen, ((document.querySelector('#tm-body .sc-post[data-id="33"] .tm-state') || {}).textContent || '').trim()]);
-      eq([arm, (lastRpc('team_offer_answer') || {}).body, acc], [['한 번 더 누르면 받아요', 1], { p_offer: 91, p_accept: true }, ['41', 'cmine', '내 글']],
-        '🔴 (RC-12 · S13) 받기는 두 번 — 첫 누름은 글자만(요청 0) · 두 번째에 {p_offer, p_accept:true} 한 번 · 그 팀 방이 바로 뜬다 · 밑의 내 글 줄은 기다리는 지원이 없어 「내 글」');
-      await page.evaluate(() => closeSheet());
-      await page.waitForTimeout(400);
+      const acc = await page.evaluate(() => [(document.getElementById('croom-body') || { dataset: {} }).dataset.room || null, currentScreen, ((document.querySelector('#tm-body .sc-post[data-id="33"] .tm-state') || {}).textContent || '').trim()]);
+      eq([arm, (lastRpc('team_offer_answer') || {}).body, acc], [['한 번 더 누르면 받아요', 1], { p_offer: 91, p_accept: true }, ['41', 'croom', '내 글']],
+        '🔴 (RC-12 · S13) 받기는 두 번 — 첫 누름은 글자만(요청 0) · 두 번째에 {p_offer, p_accept:true} 한 번 · 그 팀 방이 바로 뜬다(방 화면 · R6 CH-01) · 밑의 내 글 줄은 기다리는 지원이 없어 「내 글」');
+      await page.click('#screen-croom .sub-back');   // ‹ 면 온 곳(「내 모집」)으로
+      await page.waitForTimeout(600);
+      eq(await page.evaluate(() => currentScreen), 'cmine', '… 방에서 ‹ 면 받은 그 자리(「내 모집」)로 돌아온다(R6 · 온 곳으로)');
       await page.click('#screen-cmine .sub-back');
       await page.waitForTimeout(500);
       st.teamExtra = null; st.offers = null;

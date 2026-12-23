@@ -644,6 +644,10 @@ create or replace view public.rooms_v with (security_barrier = true) as
     order by m.id desc limit 1
   ) lm on true;
 
+-- 방 사람 — 🔴 0014(커뮤니티 재설계 R6)가 이 창의 끝에 칸을 더한다(last_read_id · joined_at · left_at · blocked_by_me). 이 파일을 그 뒤에 다시 넣으면
+--    칸이 적은 create or replace 가 막힌다(Postgres 는 창의 칸을 줄이지 못한다) — 그래서 먼저 지우고 만든다(0011 「5. 창」 머리 · 0012 team_offers_v 와 같은 수법).
+--    권한은 이 파일 끝에서 다시 주고, 0014 를 다시 넣으면 칸이 돌아온다(검사 verify-social-sql.mjs [0] 이 두 바퀴 넣는다).
+drop view if exists public.room_members_v;
 create or replace view public.room_members_v with (security_barrier = true) as
   select m.room_id, m.no, m.nickname, m.school, m.side, (m.user_id = auth.uid()) as me, (m.left_at is not null) as gone
   from public.room_members m

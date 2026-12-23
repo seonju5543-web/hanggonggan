@@ -682,11 +682,11 @@ async function tmAfterChange(pid, focusOffer) {
 }
 /* 팀 방 — 그 모집 글의 방(rooms_v.ref_id)을 연다 · 방 목록을 아직 모르면 받아 보고, 그래도 없으면 그 모집 글 화면(「팀 방 열기」가 방 번호를 안다) */
 async function tmRoomOf(pid, roomId, from) {
-  if (roomId) { scOpenRoom(roomId); return; }
+  if (roomId) { scOpenRoom(roomId, from); return; }
   const find = () => (sc.rooms || []).find((r) => r && r.kind === 'team' && Number(r.ref_id) === Number(pid) && !r.closed_at);
   let r = find();
   if (!r && sc.me) { await scLoadRooms(); r = find(); }
-  if (r) scOpenRoom(r.id);
+  if (r) scOpenRoom(r.id, from);
   else tmOpenPost(pid, from);
 }
 

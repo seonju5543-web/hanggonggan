@@ -214,7 +214,7 @@
 .sc-item-acts .btn, .sc-acts .btn { padding: var(--space-12) var(--space-16); font-size: var(--t-sm); }
 /* 작은 글자 단추 — 글자는 작아도 **누르는 자리는 손가락만큼**(보이지 않는 덧판 ::after · 모양은 그대로다).
    색은 하는 일로 가른다(F42): 이어 가는 일(답글·채택)은 파랑, 물리는 일(신고·지우기·나가기)은 회색. 전에는 「답글」과 「신고」가 같은 회색 밑줄이었다 */
-.sc-item-acts .btn-link, .sc-cmt-acts .btn-link, .sc-msg-foot .btn-link, .sc-room-actions .btn-link, .sc-seat .btn-link, .sc-attach-acts .btn-link, .sc-note .btn-link, .sc-reply-to .btn-link, .sc-bar .btn-link {
+.sc-item-acts .btn-link, .sc-cmt-acts .btn-link, .sc-sys .btn-link, .sc-pm-row .btn-link, .sc-seat .btn-link, .sc-attach-acts .btn-link, .sc-note .btn-link, .sc-reply-to .btn-link, .sc-bar .btn-link {
   font-size: var(--t-xs); color: var(--text-sub); background: none; border: 0; padding: 0; min-height: 0; cursor: pointer; }
 .sc-sheet .btn-link, #community-body .btn-link, [data-sc-page] .btn-link, .sc-attach .btn-link, .sc-purse { position: relative; }
 .sc-sheet .btn-link::after, #community-body .btn-link::after, [data-sc-page] .btn-link::after, .sc-attach .btn-link::after, .sc-purse::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1) calc(var(--space-8) * -1); }
@@ -262,42 +262,113 @@
 /* 댓글을 달 수 없는 글(잠긴 후기 · 내려간 글) — 아래 줄 자리에 까닭 한 줄(줄 높이는 댓글 줄과 같게) */
 .sc-foot-line { display: flex; align-items: center; min-height: calc(var(--space-40) + var(--space-8)); margin: 0; font-size: var(--t-sm); color: var(--text-sub); }
 
-/* 대화 목록 · 대화방 */
+/* 대화 목록 · 대화방 (2026-12-23 · 커뮤니티 재설계 R6 · synthesis 4-3 · CH-01~06 · CH-11) */
 .sc-rooms { display: grid; }
-.sc-room-row { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-12); text-align: left; padding: var(--space-16) 0; background: none; border: 0;
-  border-bottom: 1px solid var(--line); cursor: pointer; color: inherit; font: inherit; }
-.sc-room-name { font-size: var(--t-md); font-weight: 700; color: var(--text); }
-.sc-room-name small { font-size: var(--t-xs); font-weight: 500; color: var(--text-sub); }
-.sc-room-last { grid-column: 1; font-size: var(--t-sm); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: var(--space-2); }
-.sc-room-unread { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; margin-right: 0; font-variant-numeric: tabular-nums; }
-.sc-room-row:active .sc-room-name, .sc-attach-row:active span { color: var(--accent); }
-.sc-room-when { grid-column: 2; grid-row: 1; font-size: var(--t-xs); color: var(--text-sub); }
+/* 대화 목록 한 줄(CH-11 · S3 대화 줄) — [닻][방 이름 · 인원][시각] / [닻][마지막 말][안 읽은 수] · 줄 전체가 단추 하나 · 누르면 방 이름 글자색만(회색 판 없음) */
+.sc-room-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: var(--space-12); row-gap: var(--space-2); align-items: center;
+  width: 100%; text-align: left; padding: var(--space-12) 0; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; color: inherit; font: inherit; }
+/* 닻 — 사람 사진 대신 방이 생긴 까닭(팀 · 과팅 · 학팅 · 매칭 — 익명이 기본이라 얼굴을 두지 않는다) · 40px 동그라미 · 안 읽은 말이 있으면 강조색 */
+.sc-room-anchor { grid-column: 1; grid-row: 1 / span 2; display: inline-flex; align-items: center; justify-content: center; width: var(--space-40); height: var(--space-40);
+  border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text-sub); font-size: var(--t-2xs); font-weight: 800; letter-spacing: var(--track-flat); white-space: nowrap; }
+.sc-room-row.unread .sc-room-anchor { background: var(--accent-soft); color: var(--accent); }
+.sc-room-name { grid-column: 2; grid-row: 1; display: flex; align-items: baseline; gap: var(--space-6); min-width: 0; font-size: var(--t-md); color: var(--text); }
+.sc-room-name b { min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-room-name small { flex: none; font-size: var(--t-xs); font-weight: 500; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.sc-room-when { grid-column: 3; grid-row: 1; justify-self: end; font-size: var(--t-xs); color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-room-last { grid-column: 2; grid-row: 2; min-width: 0; font-size: var(--t-sm); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-room-row.unread .sc-room-last { color: var(--text); font-weight: 600; }
-.sc-room { display: flex; flex-direction: column; min-height: 60vh; min-height: 60dvh; }
-.sc-room-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); }
-.sc-room-head .sheet-title { margin-top: 0; }
-.sc-room-who { font-size: var(--t-xs); color: var(--text-sub); margin: var(--space-4) 0 var(--sp-1); }
+/* 안 읽은 수 — **채운** 알약(옅은 알약은 '읽음·꺼짐'으로 읽힌다 · CH-11) · 1~99 · 99+ */
+.sc-room-unread { grid-column: 3; grid-row: 2; justify-self: end; min-width: calc(var(--space-16) + var(--space-2)); height: calc(var(--space-16) + var(--space-2)); padding: 0 var(--space-6);
+  border-radius: var(--radius-pill); background: var(--accent); color: var(--surface); font-size: var(--t-2xs); font-weight: 800; line-height: calc(var(--space-16) + var(--space-2)); text-align: center; font-variant-numeric: tabular-nums; }
+.sc-room-row:active .sc-room-name b { color: var(--accent); }
+.sc-attach-row:active span { color: var(--accent); }
+/* 지난 대화(닫힌 방 · 읽기만) — 목록 맨 아래에 접어 둔다(「지난 대화 2 ▾」 · 지난 신청과 같은 꼴) */
+.sc-rooms-past summary { display: flex; align-items: center; gap: var(--space-4); min-height: calc(var(--space-40) + var(--space-4)); list-style: none; cursor: pointer;
+  font-size: var(--t-sm); font-weight: 700; color: var(--text-sub); -webkit-tap-highlight-color: transparent; }
+.sc-rooms-past summary::-webkit-details-marker { display: none; }
+.sc-rooms-past summary::after { content: '▾'; color: var(--text-weak); }
+.sc-rooms-past[open] summary::after { content: '▴'; }
+.sc-rooms-past summary:active { color: var(--accent); }
+
+/* 대화방 화면(CH-01) — 머리 아래 원래 글 띠(CH-02)는 머리줄(.sub-header-stick) 안의 둘째 줄이라 말을 넘겨도 늘 붙어 있다 · 끝까지 덮어 글이 옆으로 비치지 않게 */
+#screen-croom .sc-page-head { flex-wrap: wrap; }
+/* min-width: 0 — 줄바꿈 없는 긴 글 제목이 띠를 화면 밖으로 늘리지 않게(머리줄은 flex 라 기본 최소 폭이 글자 길이다 · 그러면 「모집 중 ›」이 오른쪽 밖으로 밀렸다) */
+.sc-room-origin { flex: 0 0 calc(100% + var(--space-40)); min-width: 0; margin: var(--space-4) calc(var(--space-20) * -1) calc(var(--space-12) * -1); background: var(--surface-2); }
+.sc-room-origin[hidden] { display: none; }
+.sc-origin { display: flex; align-items: center; gap: var(--space-8); width: 100%; min-height: calc(var(--space-40) + var(--space-4)); margin: 0; padding: 0 var(--space-20);
+  border: 0; background: none; font: inherit; font-size: var(--t-sm); color: var(--text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+p.sc-origin { cursor: default; }
+.sc-origin .sc-kind { flex: none; margin-right: 0; }
+.sc-origin-sum { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-origin-state { flex: none; font-size: var(--t-xs); font-weight: 700; color: var(--text-sub); white-space: nowrap; }
+.sc-origin .sc-go { flex: none; }
+button.sc-origin:active .sc-origin-sum { color: var(--accent); }
+/* 원래 글이 안 보인다(지워짐 · 내려감) — 띠를 흐리게 · 누르는 곳 없음 · 「지워진 글」 글자는 읽는 글자라 --text-sub */
+.sc-origin.off .sc-origin-sum, .sc-origin.off .sc-kind { color: var(--text-weak); }
+/* 만나는 방의 안전 세 줄(접힘 · 말 목록 맨 위) — 방 메뉴에도 늘 펼쳐 둔다(.sc-safety-open) */
 .sc-safety { margin-bottom: var(--sp-1); font-size: var(--t-sm); color: var(--text-sub); }
 .sc-safety summary { cursor: pointer; font-weight: 700; color: var(--text); padding: var(--space-8) 0; }
 .sc-safety ul { padding-left: var(--space-16); line-height: 1.6; }
-.sc-msgs { flex: 1; display: flex; flex-direction: column; gap: var(--space-8); overflow-y: auto; max-height: 50vh; max-height: 50dvh; padding: var(--space-8) 0; }
-.sc-msg { max-width: 82%; align-self: flex-start; background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-8) var(--space-12); }
+.sc-safety-open { margin: var(--sp-2) 0 0; }
+/* 말 목록 — 상자를 따로 굴리지 않는다(#app 이 굴러간다 — 시트일 때의 '맨 위에서 끌면 방이 닫힘'이 원천적으로 없다 · CH-01) */
+.sc-msgs { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-4) 0 var(--space-8); }
+.sc-older { display: block; margin: 0 auto var(--space-8); font-size: var(--t-sm); }
+.sc-older[hidden] { display: none; }
+/* 날짜 알약 — 그날 첫 말 위 가운데 글자(선 없음 — 「구분선은 목록에만」 · CH-05) · 「여기부터 안 읽음」은 강조색 글자 한 줄 */
+.sc-day { align-self: center; margin: var(--space-8) 0 var(--space-4); padding: var(--space-2) var(--space-12); border-radius: var(--radius-pill); background: var(--surface-2);
+  font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.sc-unread-mark { align-self: center; margin: var(--space-4) 0; font-size: var(--t-xs); font-weight: 700; color: var(--accent); }
+/* 받는 쪽 경고(CH-06) — 그 말 바로 아래 가운데 작은 글자 한 줄(상자 · 선 없음 — 시스템 줄 꼴) */
+.sc-sys { align-self: center; max-width: 92%; margin: 0 0 var(--space-4); font-size: var(--t-xs); color: var(--text-sub); text-align: center; line-height: 1.5; }
+.sc-room-none { padding: var(--space-24) 0; text-align: center; }
+/* 말풍선 — 길게 누르기와 글자 고르기가 다투지 않게(복사는 메뉴로 · CH-03) · 누르는 동안 그 말 글자색만(회색 판 없음) */
+.sc-msg { max-width: 82%; align-self: flex-start; background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--space-8) var(--space-12);
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .sc-msg.me { align-self: flex-end; background: var(--primary); color: var(--surface); }
 .sc-msg.pending { opacity: 0.6; }
-/* 같은 사람이 이어서 한 말은 한 묶음 — 사이를 좁히고, 시각·신고는 묶음의 마지막 말에만(가운데 말은 누르면 펴진다) */
+/* 같은 사람이 이어서 한 말은 한 묶음 — 사이를 좁히고, 이름은 묶음 첫 말 · 시각은 묶음 끝 말에만 */
 .sc-msg:not(.head) { margin-top: calc(var(--space-4) * -1); }
-.sc-msg:not(.tail):not(.open) .sc-msg-foot { display: none; }
-.sc-msg[data-sc="msg"] { cursor: pointer; }
+.sc-msg.pressing .sc-msg-body { color: var(--accent); }
+.sc-msg.me.pressing .sc-msg-body { color: var(--text-weak); }
 .sc-msg-who { display: block; font-size: var(--t-2xs); font-weight: 700; color: var(--text-sub); margin-bottom: var(--space-2); }
 .sc-msg-body { display: block; font-size: var(--t-md); line-height: 1.55; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; }
-.sc-msg-foot { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-12); margin-top: var(--space-2); }
-.sc-msg-when { font-size: var(--t-2xs); opacity: 0.65; }
-.sc-room-input { display: flex; gap: var(--space-8); margin-top: var(--space-8); }
-.sc-room .sc-room-input { position: sticky; bottom: 0; background: var(--surface); padding-top: var(--space-8); padding-bottom: env(safe-area-inset-bottom); }
-.sc-room-input input { flex: 1; min-width: 0; }
-.sc-room-input .btn { flex: none; padding: var(--space-12) var(--space-16); }
+/* 시각 — 흐리게(opacity) 대신 토큰 색으로(짙은 내 풍선 위에서도 4.5:1 넘게 · CH-17) */
+.sc-msg-when { display: block; margin-top: var(--space-2); font-size: var(--t-2xs); color: var(--text-sub); text-align: right; font-variant-numeric: tabular-nums; }
+.sc-msg.me .sc-msg-when { color: var(--surface-2); }
+/* 말 메뉴 머리 — 그 말 인용 2줄 + 「닉네임 · 시각」(누르지 않는 칸 · 선 없음) */
+.sc-msg-quote { margin: var(--space-8) 0 var(--space-4); padding: var(--space-8) var(--space-12); border-radius: var(--radius-sm); background: var(--surface-2); }
+.sc-msg-quote p { margin: 0; font-size: var(--t-sm); color: var(--text); line-height: 1.5; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-msg-quote small { display: block; margin-top: var(--space-2); font-size: var(--t-xs); color: var(--text-sub); }
+/* 입력 줄(아래 고정 · 높이 48px) — 입력칸 글자는 iOS 확대 바닥값(--t-input) · 「보내기」는 글자만큼 */
+.sc-room-form { display: flex; align-items: center; gap: var(--space-8); min-height: calc(var(--space-40) + var(--space-8)); }
+.sc-room-form input { flex: 1; min-width: 0; font-size: var(--t-input); }
+.sc-room-form .btn { flex: none; width: auto; white-space: nowrap; padding: var(--space-12) var(--space-16); }
+.sc-room-closed { justify-content: center; }
+/* 새 말 알약(CH-05) — 위를 읽는 중 새 말이 오면 입력 줄 바로 위 오른쪽(아래 고정 줄에 붙어 다닌다) · 누르면 맨 아래 */
+.sc-new-pill { position: absolute; right: var(--space-20); bottom: calc(100% + var(--space-8)); min-height: var(--space-32); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-pill);
+  background: var(--primary); color: var(--surface); font: inherit; font-size: var(--t-xs); font-weight: 700; box-shadow: var(--shadow-btn); cursor: pointer; white-space: nowrap;
+  font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
+.sc-new-pill[hidden] { display: none; }
+.sc-new-pill:active { color: var(--text-weak); transition-duration: 0s; }
+/* 방 메뉴(CH-04) — 참여자 줄(닉네임 · 학교 · 과팅 팀 · 「나」 / 남의 줄 오른쪽 「차단」 · 막았으면 「차단함」) · 나가기 밑 결과 한 줄 */
+.sc-pm-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: calc(var(--space-40) + var(--space-4)); border-bottom: 1px solid var(--line); }
+.sc-pm-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-6); min-width: 0; font-size: var(--t-md); color: var(--text); }
+.sc-pm-who b { font-weight: 700; overflow-wrap: anywhere; }
+.sc-pm-who small { font-size: var(--t-xs); color: var(--text-sub); }
+.sc-pm-who .sc-tag { margin-right: 0; }
+.sc-pm-row .sc-pm-block { flex: none; font-size: var(--t-sm); }
+.sc-pm-state { flex: none; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
+.sc-pm-state:focus { outline: none; }
+.sc-room-menu { margin-top: var(--sp-2); }
+.sc-menu-note { margin: var(--space-4) 0 var(--space-8); font-size: var(--t-xs); color: var(--text-sub); }
+.sc-menu-note[hidden] { display: none; }
 
 /* 과팅 자리 · 사진 */
+/* 한 줄 입력 + 단추(과팅 글의 「같은 팀 친구 초대」 — 전에는 대화방 입력 줄과 같은 꼴을 빌려 썼다 · 방 입력 줄은 이제 .sc-room-form) */
+.sc-room-input { display: flex; gap: var(--space-8); margin-top: var(--space-8); }
+.sc-room-input input { flex: 1; min-width: 0; }
+.sc-room-input .btn { flex: none; padding: var(--space-12) var(--space-16); }
 .sc-seat { padding: var(--space-12) 0; border-bottom: 1px solid var(--line); }
 .sc-seat.applied, .sc-seat.invited { background: var(--surface-2); border-radius: var(--radius-sm); padding-left: var(--space-12); padding-right: var(--space-12); margin-bottom: var(--space-4); }
 .sc-seat-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); font-size: var(--t-md); color: var(--text); }
