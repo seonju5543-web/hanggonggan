@@ -5509,14 +5509,64 @@
   },
   "auto-q1brddate20261209brdseq8": {
    "name": "[교외/신청] 보잉장학생 선발(모집기한 연장)",
-   "hash": "492c8e1fa8deab61",
-   "at": "2026-12-22",
-   "readAt": "2026-12-22",
-   "cardHash": "d1dacb3eba7fc2ba",
+   "hash": "b5be4c51d8b28b56",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "2c076d014b13d8cc",
    "summary": "고친 것 없음",
    "changes": [],
-   "roles": [],
-   "pdfs": [],
+   "roles": [
+    {
+     "file": "form-n28v59-1.hwpx",
+     "attach": "보잉장학금_신청서(이름_학번).hwpx",
+     "hash": "dc10a50c42e50fde",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 성명·학번과 문항 답을 직접 쓰고 서명하는 보잉장학금 신청서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-n28v59-2.hwpx",
+     "attach": "보잉장학금_지도교수_추천서(이름_학번).hwpx",
+     "hash": "c242bf44661438ec",
+     "role": "content",
+     "formStart": "",
+     "why": "지도교수가 추천 의견을 쓰고 서명하는 추천서 서식으로, 학생이 채우는 서식이 아닙니다."
+    },
+    {
+     "file": "form-n28v59-3.hwp",
+     "attach": "개인정보 수집·이용 및 제공 동의서(장학팀_교외재단).hwp",
+     "hash": "eab49e9d311d1fbc",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 동의 여부를 표시하고 서명하는 개인정보 수집·이용 및 제공 동의서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-q1brddate20261209brdseq8/1-보잉장학금_신청서_이름_학번_.pdf",
+     "name": "보잉장학금_신청서(이름_학번).hwpx",
+     "bytes": 90229,
+     "verdict": "ok",
+     "why": "A1 신청서의 1~4번 문항과 서명란이 두 쪽에 빠짐없이 깨짐 없이 들어 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-q1brddate20261209brdseq8/2-개인정보_수집_이용_및_제공_동의서_장학팀_교외재단_.pdf",
+     "name": "개인정보 수집·이용 및 제공 동의서(장학팀_교외재단).hwp",
+     "bytes": 106547,
+     "verdict": "ok",
+     "why": "A3 동의서의 네 가지 동의 표와 예/아니요 칸, 서명란이 한 쪽에 온전히 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-q1brddate20261209brdseq8/1-보잉장학금_지도교수_추천서_이름_학번_.pdf",
+     "name": "보잉장학금_지도교수_추천서(이름_학번).hwpx",
+     "bytes": 57247,
+     "verdict": "ok",
+     "why": "A2 지도교수 추천서의 학생 정보·추천 의견·지도교수 서명란이 온전히 들어 있습니다."
+    }
+   ],
    "problems": []
   },
   "auto-5menuid100ptabno5siteno2-1ll038v": {
@@ -5839,6 +5889,98 @@
      "why": "지원 자격·지원 내용·선발 일정·지원 방법을 요약한 안내 포스터입니다."
     }
    ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-ent2431277135artclviewdo": {
+   "name": "[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)",
+   "hash": "4851c07a2f689a74",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "84ff4001b40e9440",
+   "summary": "「장학금신청서 및 자기소개서」를 서류 하나씩 두 줄로 나누었고, 세 종 공통인 자필 서명 필수 안내와 OT 일정 안내를 유의사항에 더했습니다.",
+   "changes": [
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "장학금신청서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "자기소개서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "장학금신청서 및 자기소개서"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "신청서와 개인정보동의서에는 자필 서명이 필수입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2027년 3월 20일(토) 오후에 장학생 OT가 진행됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생 OT는 필수 참여 행사로, 불참 시 장학금이 지급되지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "2027년 3월 20일(토) 오후 장학생 OT는 필수 참여 행사로, 불참 시 장학금이 지급되지 않습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-6ba842-2.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 내는 서식 파일입니다."
+    },
+    {
+     "file": "form-6ba842-3.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 내는 서식 파일입니다."
+    },
+    {
+     "file": "form-6ba842-4.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 내는 서식 파일입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-spxboardid5cate8key71408": {
+   "name": "[장학안내] 2026학년도 2학기 응원장학생 1단계 선발 대상자 공고",
+   "hash": "69c2cd2d03aba3f5",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "423d19f63e26401c",
+   "summary": "고친 것 없음 (선발 대상자 발표 공고로 접수 마감이 없어 deadline 은 빈 값으로 둠).",
+   "changes": [],
+   "roles": [],
    "pdfs": [],
    "problems": []
   }
