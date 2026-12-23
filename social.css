@@ -453,3 +453,92 @@
 .sc-actbar-info b { font-size: var(--t-md); font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .sc-actbar-info small { font-size: var(--t-xs); color: var(--text-sub); }
 .sc-actbar .btn { flex: none; width: auto; min-width: 45%; min-height: calc(var(--space-40) + var(--space-8)); padding: 0 var(--space-20); }
+
+/* ══ 팀 모집 (2026-12-23 · 커뮤니티 재설계 R5 · synthesis 4-2 RC-01~08 · RC-12) ══════════════════════════ */
+/* 목록 한 줄 첫 줄(RC-02) — 모집 「D-5」(7일 안 빨강) / 「마감」 · 공고 이름(1줄 말줄임) · 오른쪽 끝 내 상태 칩(지원함 · 영입 제안 · 팀 합류 · 거절됨 · 내 글 · 지원 n) */
+.tm-row-top { display: flex; align-items: center; gap: var(--space-6); min-width: 0; margin: 0; }
+.tm-row-top .sc-row-ctx { flex: 1; min-width: 0; }
+.tm-row-top .sc-tag { flex: none; margin-right: 0; }
+.tm-row-top .tm-state { margin-left: auto; }
+/* 기한 · D-day 글자 — 읽는 글자라 --text-sub · 하루(목록 D-day 는 7일 — dday 의 urgent) 안이면 빨강(색만으로 말하지 않는다 — 글자가 「22시간 남음」으로 바뀐다) */
+.tm-due { flex: none; font-size: var(--t-xs); font-weight: 700; color: var(--text-sub); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tm-due.urgent { color: var(--red); }
+.tm-n { color: var(--accent); font-weight: 800; }
+.tm-row-roles { display: flex; flex-wrap: wrap; gap: var(--space-4) 0; }
+/* 모집 글 화면(RC-01) — 상태 칩 줄 · 이름표-값 목록(구분선은 이 목록 안에만) */
+.tm-head-line { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-4) 0 0; }
+.tm-head-line .sc-tag { margin-right: 0; }
+.tm-kv { margin: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.tm-kv > div { display: flex; gap: var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--line); font-size: var(--t-sm); line-height: 1.5; }
+.tm-kv dt { flex: none; width: calc(var(--space-40) + var(--space-32)); color: var(--text-sub); font-weight: 600; }
+.tm-kv dd { flex: 1; min-width: 0; margin: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+/* 아래 행동 막대 — 주 단추는 오른쪽 끝(왼쪽 칸이 없을 때도) · 「마감」·「거절」은 좁게 · 「거두기」는 글자 단추 */
+.sc-actbar > .btn:last-child { margin-left: auto; }
+.sc-actbar .btn.tm-narrow, .sc-item-acts .btn.tm-narrow { min-width: 0; }
+.sc-actbar .tm-cancel, .sc-item-acts .tm-cancel { flex: none; font-size: var(--t-sm); color: var(--text-sub); text-decoration: underline; text-underline-offset: var(--space-2); }
+/* 지원자 · 신청 묶음(RC-01 ⑧ · RC-05) — 할 일 카드(S3 ②): 위 = 누가 · 무엇에 + 오른쪽 위 기한(또는 끝난 낱말) · 아래 = 행동 */
+.tm-apps { margin-top: var(--sp-3); }
+.tm-offer { display: grid; gap: var(--space-4); padding: var(--space-16) 0; border-bottom: 1px solid var(--line); }
+.tm-offer-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); min-width: 0; }
+.tm-offer-who { display: flex; align-items: center; gap: var(--space-6); min-width: 0; font-size: var(--t-md); color: var(--text); }
+.tm-offer-who .sc-tag { margin-right: 0; flex: none; }
+.tm-offer-who b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-word { flex: none; max-width: 60%; font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); text-align: right; }
+.tm-offer-main { display: grid; gap: var(--space-4); width: 100%; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tm-offer-main:active .sc-post-title { color: var(--accent); }
+.tm-offer .sc-item-acts { margin-top: var(--space-4); }
+/* 한마디 — 한 줄로 접고 누르면 펼친다(RC-05) · 카드 소개 한 줄 */
+.tm-msg { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-sm); line-height: 1.6; color: var(--text); text-align: left;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tm-msg[aria-expanded="true"] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tm-intro { margin: 0; font-size: var(--t-xs); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 지난 신청 — 접어 둔다(「지난 신청 3 ▾」) */
+.tm-past summary { display: flex; align-items: center; gap: var(--space-4); min-height: calc(var(--space-40) + var(--space-4)); list-style: none; cursor: pointer;
+  font-size: var(--t-sm); font-weight: 700; color: var(--text-sub); -webkit-tap-highlight-color: transparent; }
+.tm-past summary::-webkit-details-marker { display: none; }
+.tm-past summary::after { content: '▾'; color: var(--text-weak); }
+.tm-past[open] summary::after { content: '▴'; }
+.tm-past summary:active { color: var(--accent); }
+/* 안쪽 화면의 글자 탭(「내 모집」의 내 팀 · 내 지원 · 공고 모아 보기의 이야기 · 팀원 모집) — 위 탭(.sc-tabs)과 같은 꼴 · 칸 수만 둘 */
+.sc-subtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); margin-bottom: var(--sp-2); }
+.sc-subtab { border: 0; background: none; font: inherit; font-size: var(--t-md); font-weight: 700; color: var(--text-sub); padding: var(--space-12) 0;
+  border-bottom: var(--space-2) solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.sc-subtab.active { color: var(--text); border-bottom-color: var(--text); }
+.sc-subtab:active { color: var(--accent); transition-duration: 0s; }
+/* 「내 팀」 카드(RC-05) — 상태 · 제목 · 「모집 D-5 · 1/3명」 + 밑에 붙은 두 단추 [지원자 n | 글 보기] + 그 글의 신청 묶음 */
+.tm-mcard { border-bottom: 1px solid var(--line); }
+.tm-mcard-main { display: grid; gap: var(--space-4); padding: var(--space-16) 0 var(--space-8); }
+.tm-mcard-main .sc-post-title { margin: 0; }
+.tm-mcard-acts { display: flex; border-top: 1px solid var(--line); }
+.tm-mcard-btn { flex: 1; min-height: calc(var(--space-40) + var(--space-4)); padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text-sub);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tm-mcard-btn + .tm-mcard-btn { border-left: 1px solid var(--line); }
+.tm-mcard-btn:active { color: var(--accent); transition-duration: 0s; }
+.tm-mcard > .tm-apps { margin: 0; padding-left: var(--space-12); border-top: 1px solid var(--line); }
+.tm-mcard > .tm-apps[hidden] { display: none; }
+.tm-mcard > .tm-apps .tm-offer:last-child { border-bottom: 0; }
+/* 지원 시트(RC-03) — 무엇에(누르지 않는 작은 칸 · 선 없음) · 한마디 칸 머리의 「0/300」 · 「내 카드도 함께 가요 ›」 펼침 */
+.tm-target { display: grid; gap: var(--space-2); margin: var(--sp-2) 0; padding: var(--space-12) var(--space-16); border-radius: var(--radius-sm); background: var(--surface-2); min-width: 0; }
+.tm-target b { font-size: var(--t-md); font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-target small { font-size: var(--t-xs); color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.tm-field-head .sc-count { margin-left: auto; }
+#tm-card-teaser:empty { display: none; }
+#tm-card-teaser { margin: calc(var(--space-8) * -1) 0 var(--space-8); }
+#tm-card-teaser .btn-link { font-size: var(--t-sm); padding: 0; }
+.tm-card-sum { display: grid; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-12); border-radius: var(--radius-sm); background: var(--surface-2); font-size: var(--t-sm); color: var(--text); overflow-wrap: anywhere; }
+.tm-card-sum[hidden] { display: none; }
+/* 쓰기 화면의 공고 칸(RC-07) — 붙은 공고 칩 「[공모전] 제목 ✕」 또는 「공고 고르기 ›」 */
+#tm-ref-row .btn-link { padding: 0; font-size: var(--t-sm); min-height: calc(var(--space-40) + var(--space-4)); }
+.tm-ref-chip { display: inline-flex; align-items: center; gap: var(--space-6); max-width: 100%; padding: var(--space-6) var(--space-4) var(--space-6) var(--space-12);
+  border-radius: var(--radius-pill); background: var(--primary-weak); font-size: var(--t-sm); font-weight: 600; color: var(--text); }
+.tm-ref-chip .sc-tag { margin-right: 0; flex: none; }
+.tm-ref-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-ref-x { position: relative; flex: none; padding: 0 var(--space-6); border: 0; background: none; font: inherit; font-size: var(--t-sm); color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tm-ref-x::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1) calc(var(--space-8) * -1); }
+.tm-ref-x:active { color: var(--accent); transition-duration: 0s; }
+/* 공고 고르기 시트(RC-07) — 갈래 칩 · 이름 찾기 · 저장한 것만 · 줄(이름 · 갈래 · 주최 · D-day) */
+.tm-pk-kinds { margin-top: var(--sp-2); }
+.tm-pk-q { margin-top: var(--space-12); font-size: var(--t-input); }
+.tm-pk-row .tm-due { margin-left: var(--space-8); }

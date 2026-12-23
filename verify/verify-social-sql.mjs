@@ -12,6 +12,8 @@
       · (0014 · 재설계 R4) 목록 미리보기(잠긴 후기는 40자 안) · 「고침」 · 질문 글 고치기 잠금 · 게시판의 마지막 새 글 시각(학교별 게시판은 내 학교 글만) ·
         차단 자리(내가 막은 사람 = blocked · 나를 막은 사람 = 지운 댓글 얼굴 · 남의 답글이 있을 때만)
    ⑤ 팀 빌딩 — 티켓을 맡겼다가 수락되면 쓰고 거절·무응답이면 돌려준다 · 방은 구성원만
+      · (0014 · 재설계 R5) 맡을 역할(그 글의 역할 중 하나) · 거절 까닭(정해진 낱말)·답한 때 · 거절된 사람은 같은 글에 다시 못 낸다(declined_before) ·
+        끝난 까닭(거둠 sender · 글 닫힘 post) · 정원이 차 저절로 닫히면 기다리던 신청도 곧바로 돌려준다 · 옛 2인자 함수가 남지 않는다
    ⑥ 과팅 — 성인 확인 문턱 · n:n 자리 · 다 차면 성사 · 사진·소개는 값을 낸 사람과 함께 앉은 사람만
    ⑦ 탈퇴 — 남긴 것이 지워진다
 
@@ -173,6 +175,11 @@ console.log('\n[1] 문 — 권한');
   ok(JSON.stringify(canExec) === JSON.stringify([...allowed].sort()), '학생이 부를 수 있는 함수 = 학생용 + 창용 목록 그대로',
     { 더: canExec.filter((n) => !allowed.has(n)), 덜: [...allowed].filter((n) => !canExec.includes(n)) });
   bad(as(U.a, `select public.is_blocked_pair('${U.a}', '${U.b}')`), /permission denied/, '… 관계를 캐묻는 도우미는 학생이 못 부른다');
+  /* (0014 · 재설계 R5) 인자가 늘어난 함수는 옛 꼴을 지우고 새로 만든다 — 옛 꼴이 남으면 2인자 부름이 어느 쪽인지 갈리지 않아 넘어지고(ambiguous),
+     옛 꼴은 새 규칙(역할 · 거절 뒤 다시 지원 막기 · 까닭)을 모른 채 학생이 부를 수 있는 길로 남는다 */
+  val(su(`select coalesce(string_agg(p.oid::regprocedure::text, ','), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and ((p.proname = 'team_apply' and p.pronargs <> 3) or (p.proname = 'team_offer_answer' and p.pronargs <> 3))`),
+    '', '🔴 (0014) 서명이 바뀐 함수(team_apply · team_offer_answer)의 옛 꼴(2인자)이 남지 않는다');
   /* 창에 계정 번호가 없다 */
   val(su(`select coalesce(string_agg(c.relname || '.' || a.attname, ','), '') from pg_class c join pg_namespace n on n.oid = c.relnamespace
     join pg_attribute a on a.attrelid = c.oid and a.attnum > 0
@@ -629,21 +636,35 @@ console.log('\n[5] 팀 빌딩 — 모집 · 지원 · 영입 · 팀 방');
   bad(as(U.b, `select public.team_apply(${tp}, '내 글')`), /own_target/, '내 글에는 지원 못 한다');
   resetFree(U.c, 'team_apply');
   const c0 = tok(U.c);
-  const of1 = as(U.c, `select public.team_apply(${tp}, '디자인 가능해요')`).out;
+  /* (0014 · 재설계 R5 · RC-03) 맡을 역할 — 그 글이 찾는 역할 중 하나(역할 없는 글은 비운다 · 늘어난 셋째 인자) */
+  bad(as(U.c, `select public.team_apply(${tp}, '편집 해요', '영상')`), /bad_role/, '🔴 (RC-03 · 0014) 그 글이 찾지 않는 역할로는 지원하지 못한다');
+  const of1 = as(U.c, `select public.team_apply(${tp}, '디자인 가능해요', '디자인')`).out;
   eq([freeLeft(U.c, 'team_apply'), tok(U.c), su(`select count(*) from public.ticket_holds where user_id = '${U.c}' and status = 'held'`).out], [1, c0, '1'],
     '지원하면 이번 주 무료 한 번이 맡겨진다(토큰은 그대로)');
   val(as(U.c, `select held_tokens::text || '/' || held_free::text from public.team_offers_v where id = ${of1}`), '0/true', '보낸 사람에게 무엇을 맡겼는지 보인다');
   val(as(U.b, `select coalesce(held_tokens::text, '-') || '/' || coalesce(held_free::text, '-') from public.team_offers_v where id = ${of1}`), '-/-', '🔴 받은 쪽에는 상대가 무엇을 맡겼는지 나가지 않는다');
   bad(as(U.c, `select public.team_apply(${tp}, '또')`), /offer_exists/, '같은 글에 두 번 못 낸다');
-  val(as(U.b, `select incoming || '/' || other_nickname || '/' || other_school from public.team_offers_v where id = ${of1}`), 'true/다온/서울대학교', '팀장에게 지원자가 보인다');
+  val(as(U.b, `select incoming || '/' || other_nickname || '/' || other_school || '/' || role from public.team_offers_v where id = ${of1}`), 'true/다온/서울대학교/디자인', '팀장에게 지원자와 🔴 (RC-03 · 0014) 고른 역할이 보인다');
   val(as(U.a, `select count(*) from public.team_offers_v`), 0, '🔴 남의 지원은 안 보인다');
   bad(as(U.c, `select public.team_offer_answer(${of1}, true)`), /not_found/, '보낸 사람이 스스로 수락 못 한다');
-  good(as(U.b, `select public.team_offer_answer(${of1}, false)`), '팀장이 거절한다');
-  eq([freeLeft(U.c, 'team_apply'), su(`select count(*) from public.ticket_holds where user_id = '${U.c}' and status = 'returned'`).out], [2, '1'], '🔴 거절되면 맡긴 것이 돌아온다');
-  const of2 = as(U.c, `select public.team_apply(${tp}, '다시 지원합니다')`).out;
-  const room = as(U.b, `select public.team_offer_answer(${of2}, true)`).out;
+  /* (0014 · RC-12 · D23) 거절 — 까닭 하나(정해진 낱말) · 답한 때 · 거절된 사람은 같은 글에 다시 못 낸다. D 가 지원하고 팀장이 거절한다(C 는 아래에서 받아들여진다) */
+  resetFree(U.d, 'team_apply');
+  const ofD = as(U.d, `select public.team_apply(${tp}, '개발 해요', '개발')`).out;
+  ok(/^\d+$/.test(ofD), 'D 가 개발로 지원한다', ofD);
+  bad(as(U.b, `select public.team_offer_answer(${ofD}, false, 'busy')`), /bad_reason/, '🔴 (RC-12 · 0014) 정해진 까닭 밖의 낱말로는 거절하지 못한다');
+  bad(as(U.a, `select public.team_offer_answer(${ofD}, false, 'schedule')`), /not_found/, '🔴 받은 사람이 아니면 남의 지원에 답하지 못한다');
+  good(as(U.b, `select public.team_offer_answer(${ofD}, false, 'schedule')`), '팀장이 까닭(일정)을 골라 거절한다');
+  eq([freeLeft(U.d, 'team_apply'), su(`select count(*) from public.ticket_holds where user_id = '${U.d}' and status = 'returned'`).out], [2, '1'], '🔴 거절되면 맡긴 것이 돌아온다');
+  val(as(U.d, `select status || '/' || reason || '/' || (answered_at is not null)::text || '/' || coalesce(ended_by, '-') from public.team_offers_v where id = ${ofD}`), 'declined/schedule/true/-',
+    '🔴 (RC-12 · 0014) 거절된 사람에게 까닭과 답한 때가 보인다(끝난 까닭 ended_by 는 거두기·마감·탈퇴에만)');
+  val(as(U.b, `select reason from public.team_offers_v where id = ${ofD}`), 'schedule', '… 팀장에게도 고른 까닭이 보인다');
+  val(as(U.a, `select count(*) from public.team_offers_v where id = ${ofD}`), 0, '🔴 남의 거절 까닭은 안 보인다(지원한 사람 · 받은 사람만)');
+  bad(as(U.d, `select public.team_apply(${tp}, '다시 해 볼게요', '개발')`), /declined_before/, '🔴 (RC-12 · D23) 거절된 사람은 같은 글에 다시 지원하지 못한다(전에는 화면만 막고 서버는 받았다)');
+  eq([freeLeft(U.d, 'team_apply'), su(`select count(*) from public.team_offers where post_id = ${tp} and from_user = '${U.d}'`).out], [2, '1'], '… 막히면 맡기지도 · 신청을 남기지도 않는다');
+  const room = as(U.b, `select public.team_offer_answer(${of1}, true, 'none')`).out;
   ok(/^\d+$/.test(room), '수락하면 팀 방 번호가 나온다', room);
   eq([freeLeft(U.c, 'team_apply'), su(`select count(*) from public.ticket_holds where user_id = '${U.c}' and status = 'consumed'`).out], [1, '1'], '🔴 수락되면 맡긴 것이 쓰인다');
+  val(su(`select (answered_at is not null)::text || '/' || coalesce(reason, '-') from public.team_offers where id = ${of1}`), 'true/-', '🔴 (0014) 받으면 답한 때가 적히고 · 까닭은 받기에 붙지 않는다(넘겨도 버린다)');
   val(as(U.c, `select room_id || '/' || my_offer || '/' || joined from public.team_posts_v where id = ${tp}`), `${room}/accepted/1`, '지원자에게 방이 열린다');
   /* 팀 방 */
   good(as(U.c, `select public.room_send(${room}, '안녕하세요')`), '방에서 말한다');
@@ -697,16 +718,36 @@ console.log('\n[5] 팀 빌딩 — 모집 · 지원 · 영입 · 팀 방');
   good(as(U.a, `select public.team_apply(${tp2}, '세 번째')`), '또 지원');
   /* 토큰으로 낸 지원도 글이 닫히면 돌아온다 · 값이 0 인 글은 맡기는 것 없이 지원한다 */
   useUpFree(U.a, 'team_apply');
-  good(as(U.a, `select public.team_offer_cancel((select id from public.team_offers_v where post_id = ${tp2} and status = 'waiting'))`), '(무료로 낸 지원을 거두고)');
+  const ofCancel = as(U.a, `select id from public.team_offers_v where post_id = ${tp2} and status = 'waiting'`).out;
+  good(as(U.a, `select public.team_offer_cancel(${ofCancel})`), '(무료로 낸 지원을 거두고)');
+  /* (0014 · RC-04) 끝난 까닭 — 보낸 사람이 거뒀나(sender) · 글이 닫혔나(post) · 탈퇴(forget) — 전에는 셋 다 cancelled 하나라 마감으로 끝난 지원자가 「거둔 신청」을 읽었다 */
+  val(as(U.a, `select status || '/' || coalesce(ended_by, '-') from public.team_offers_v where id = ${ofCancel}`), 'cancelled/sender', '🔴 (RC-04 · 0014) 거둔 신청은 ended_by=sender');
   useUpFree(U.a, 'team_apply');
   const a1 = tok(U.a);
   good(as(U.a, `select public.team_apply(${tp2}, '토큰으로')`), '무료 횟수가 없을 때 지원한다');
   eq(tok(U.a), a1 - 2, '… 그 글의 값(2)만큼 토큰이 맡겨진다');
   good(as(U.b, `select public.team_post_close(${tp2})`), '팀장이 글을 닫으면');
   eq(tok(U.a), a1, '🔴 … 기다리던 지원의 토큰이 돌아온다');
+  eq([as(U.a, `select status || '/' || coalesce(ended_by, '-') from public.team_offers_v where post_id = ${tp2} order by id desc limit 1`).out,
+    as(U.b, `select coalesce(ended_by, '-') from public.team_offers_v where post_id = ${tp2} order by id desc limit 1`).out], ['cancelled/post', 'post'],
+    '🔴 (RC-04 · 0014) 글을 닫아 끝난 지원은 ended_by=post — 보낸 사람(「글이 마감됨」) · 팀장(「마감으로 끝남」) 둘 다 본다');
   const tp0 = as(U.b, `select public.team_post_create(null, null, '값 없는 팀', '누구나', '{}', 2, false, 30, 0)`).out;
-  good(as(U.c, `select public.team_apply(${tp0}, '저요')`), '값이 0 인 글에 지원한다');
-  val(su(`select coalesce(hold_id::text, 'null') from public.team_offers where post_id = ${tp0}`), 'null', '… 맡기는 것이 없다(무료 횟수도 줄지 않는다)');
+  good(as(U.c, `select public.team_apply(${tp0}, '저요', '  ')`), '값이 0 인 글에 지원한다(빈 글자 역할은 역할 없음)');
+  val(su(`select coalesce(hold_id::text, 'null') || '/' || coalesce(role, '-') from public.team_offers where post_id = ${tp0}`), 'null/-', '… 맡기는 것이 없다(무료 횟수도 줄지 않는다) · 역할 칸은 비어 있다');
+  /* (0014 · R5) 정원이 차서 저절로 닫힌 글 — 기다리던 다른 신청도 마감으로 끝나고 맡긴 값이 곧바로 돌아온다(전에는 72시간 기한까지 묶였다 · 「정원이 차면 자동 마감 · 마감하면 대기 지원 모두 반환」) */
+  {
+    const tp3 = as(U.b, `select public.team_post_create(null, null, '한 명만 구해요', '기획 하나', '{기획}', 1, false, 30, 2)`).out;
+    resetFree(U.c, 'team_apply'); resetFree(U.d, 'team_apply');
+    const oC = as(U.c, `select public.team_apply(${tp3}, '기획 해요', '기획')`).out;
+    const oD = as(U.d, `select public.team_apply(${tp3}, '저도요', '기획')`).out;
+    ok(/^\d+$/.test(oC) && /^\d+$/.test(oD), 'C · D 가 한 자리 글에 지원한다(무료 한 번씩 맡긴다)', [oC, oD]);
+    const r3 = as(U.b, `select public.team_offer_answer(${oD}, true)`).out;
+    ok(/^\d+$/.test(r3), '팀장이 D 를 받는다 — 자리가 차서 글이 닫힌다', r3);
+    eq([as(U.c, `select status || '/' || coalesce(ended_by, '-') from public.team_offers_v where id = ${oC}`).out, freeLeft(U.c, 'team_apply'),
+      as(U.b, `select status from public.team_posts_v where id = ${tp3}`).out],
+      ['cancelled/post', 2, 'closed'], '🔴 (R5 · 0014) 정원이 차 저절로 닫히면 기다리던 C 의 신청은 ended_by=post 로 끝나고 맡긴 무료 한 번이 곧바로 돌아온다');
+    good(as(U.d, `select public.room_leave(${r3})`), '(뒷정리) D 가 그 팀 방에서 나간다');
+  }
   resetFree(U.a);
   good(as(U.c, `select public.room_leave(${room})`), '방에서 나간다');
   val(as(U.c, `select count(*) from public.rooms_v`), 0, '… 목록에서 사라진다');

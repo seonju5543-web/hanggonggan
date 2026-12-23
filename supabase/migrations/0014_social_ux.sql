@@ -19,14 +19,26 @@
 --                                                진짜 지운 이름 댓글을 막으면 차단 목록에 지운 사람 닉네임이 남았다)
 --                  comment_accept(0011)        — 막은 사이의 답은 지운 답과 같은 not_found(지운 얼굴 줄을 채택하면 되던 길 · 현상금이 나갔다)
 --
---   ■ 다음 단계 몫(synthesis 5절 표 — 단계가 오면 여기 덧붙인다): 팀 모집(team_post_create · team_apply · team_offer_answer …) ·
+--   ■ R5 팀 모집 P0 일부(RC-03 · 04 · 12 · D23 — synthesis 6절 5번 「role · ended_by · reason · answered_at · declined_before」)
+--     표   team_offers + role(맡을 역할 · 그 글의 역할 중 하나) · ended_by(끝난 까닭 — sender 거둠 · post 글 닫힘 · forget 탈퇴) ·
+--                       reason(거절 까닭 — filled · schedule · role · team · none) · answered_at(받거나 거절한 때)
+--     창   team_offers_v + 위 넷(끝에 붙인다 — 0012 가 이 창을 지우고 다시 만든다 · 보낸 사람과 받은 사람에게만 보이는 창 그대로)
+--     함수 team_apply(p_post, p_message, p_role default null)          — 🔴 인자가 늘었다(옛 2인자는 지운다) · 역할 확인(bad_role) ·
+--                                                                      🔴 이 글의 팀장이 거절한 사람은 다시 못 낸다(declined_before · D23 — 전에는 화면만 막고 서버는 받았다)
+--          team_offer_answer(p_offer, p_accept, p_reason default null) — 🔴 인자가 늘었다(옛 2인자는 지운다) · 거절 까닭(bad_reason · 안 고르면 none) · 답한 때 ·
+--                                                                      🔴 정원이 차 저절로 닫히면 기다리던 다른 신청을 곧바로 마감으로 끝내고 돌려준다(전에는 72시간 기한까지 묶였다)
+--          team_offer_cancel · team_post_close · team_forget(같은 서명) — 끝날 때 ended_by 를 같이 적는다(옛 앱이 깨지지 않게 status 는 cancelled 그대로)
+--
+--   ■ 다음 단계 몫(synthesis 5절 표 — 단계가 오면 여기 덧붙인다): 팀 모집 P1(team_post_create +needs·mode·area · team_post_update · team_post_reopen ·
+--     team_member_leave · team_offer_seen · team_card_save +activity_ids · team_posts_v 신뢰 칸 · team_card_counts_v) ·
 --     대화(room_block · room_mute …) · 과팅(gating_apply · gating_invite · gating_run_expiry · gating_profile_save …) ·
 --     지갑(wallet_me · earn_grant · ticket_hold · ticket_settle …)
 --
 -- 🔴 덮어쓰기 규칙
 --   · 함수는 같은 서명으로만 바꾼다(create or replace — 권한이 그대로 남는다 · 끝의 권한 블록이 한 번 더 준다). 인자 꼴이 바뀌면 drop 뒤 새로.
 --   · 창에 칸을 더할 때는 **끝에 붙인다**(Postgres 는 create or replace view 로 칸을 줄이거나 차례를 바꾸지 못한다).
---     그래서 0011 은 이 파일 뒤에 다시 넣어도 되게 칸이 늘어난 창 둘(cm_boards_v · cm_posts_v)을 지우고 다시 만든다(그 파일의 「5. 창」 머리).
+--     그래서 0011 은 이 파일 뒤에 다시 넣어도 되게 칸이 늘어난 창 둘(cm_boards_v · cm_posts_v)을 지우고 다시 만든다(그 파일의 「5. 창」 머리) ·
+--     0012 도 같은 까닭으로 team_offers_v 를 지우고 다시 만든다(R5).
 --   · 이 파일을 두 번 넣어도 된다(검사 verify-social-sql.mjs [0] 이 0009 → 0014 를 두 바퀴 넣는다).
 -- ============================================================
 
@@ -190,17 +202,167 @@ end;
 $$;
 
 -- ------------------------------------------------------------
+-- 2-2. 팀 모집 — R5 (RC-03 · RC-04 · RC-12 · D23)
+-- ------------------------------------------------------------
+
+-- 신청 한 건의 칸 넷 — 학생은 표를 못 쓴다(쓰기는 아래 함수만 · 0012 의 RLS 그대로) · 읽기는 team_offers_v(보낸 사람 · 받은 사람만)
+alter table public.team_offers add column if not exists role text check (role is null or char_length(role) between 1 and 12);                         -- RC-03 맡을 역할
+alter table public.team_offers add column if not exists ended_by text check (ended_by is null or ended_by in ('sender', 'post', 'forget'));             -- RC-04 끝난 까닭
+alter table public.team_offers add column if not exists reason text check (reason is null or reason in ('filled', 'schedule', 'role', 'team', 'none')); -- RC-12 거절 까닭
+alter table public.team_offers add column if not exists answered_at timestamptz;                                                                      -- RC-12 받거나 거절한 때
+
+-- 지원 — 0012 의 team_apply 에 셋째 인자(맡을 역할)를 더한다. 🔴 인자 꼴이 바뀌므로 옛 2인자를 지우고 새로 만든다(남으면 2인자 부름이 갈리지 않고 · 옛 꼴이 새 규칙 없이 열린 채 남는다).
+--   역할 — 비우면 없음(역할 없는 글 · 옛 앱) · 적으면 그 글이 찾는 역할 중 하나여야 한다(bad_role — 자리 수는 RC-09 의 몫).
+--   🔴 이 글의 팀장이 내 지원을 거절했으면 같은 글에 다시 못 낸다(declined_before · D23). 영입 제안을 내가 거절한 것은 막지 않는다(내 결정이다).
+--   나머지(마감 · 내 글 · 같은 학교 · 차단 · 대기 하나 · 연락처 · 그 글의 값을 맡긴다)는 0012 그대로.
+drop function if exists public.team_apply(bigint, text);
+create or replace function public.team_apply(p_post bigint, p_message text, p_role text default null) returns bigint
+  language plpgsql security definer set search_path = public as $$
+declare m public.members := public.member_need(); p public.team_posts; oid bigint; hid bigint;
+  v_role text := nullif(btrim(coalesce(p_role, '')), '');
+begin
+  select * into p from public.team_posts where id = p_post for update;
+  if not found or p.status <> 'open' or p.expires_at <= now() then raise exception 'post_closed'; end if;
+  if p.author = m.user_id then raise exception 'own_target'; end if;
+  if p.same_school and p.school <> m.school then raise exception 'other_school'; end if;
+  if public.is_blocked_pair(m.user_id, p.author) then raise exception 'blocked'; end if;
+  if exists (select 1 from public.team_offers where post_id = p_post and status in ('waiting', 'accepted')
+             and ((from_user = m.user_id and to_user = p.author) or (from_user = p.author and to_user = m.user_id))) then
+    raise exception 'offer_exists';
+  end if;
+  if exists (select 1 from public.team_offers where post_id = p_post and kind = 'apply' and from_user = m.user_id and status = 'declined') then
+    raise exception 'declined_before';
+  end if;
+  if v_role is not null and not (v_role = any (p.roles)) then raise exception 'bad_role'; end if;
+  if public.social_has_contact(coalesce(p_message, ''), true) then raise exception 'contact'; end if;
+  hid := public.ticket_hold(m.user_id, 'team_apply', p.price, 'team_post', p_post);
+  insert into public.team_offers (kind, post_id, from_user, to_user, message, hold_id, role)
+    values ('apply', p_post, m.user_id, p.author, nullif(btrim(coalesce(p_message, '')), ''), hid, v_role) returning id into oid;
+  return oid;
+end;
+$$;
+
+-- 답하기 — 0012 의 team_offer_answer 에 셋째 인자(거절 까닭)를 더한다. 🔴 인자 꼴이 바뀌므로 옛 2인자를 지우고 새로 만든다.
+--   거절 — 까닭은 정해진 낱말 하나(bad_reason · 안 고르면 none — 「말하지 않을게요」) · 받기에는 까닭을 붙이지 않는다(넘겨도 버린다) · 받거나 거절하면 답한 때를 적는다.
+--   🔴 (R5) 받아서 자리가 다 차 글이 저절로 닫히면, 기다리던 다른 신청은 마감으로 끝내고(ended_by post) 맡긴 값을 곧바로 돌려준다 —
+--      전에는 닫힌 글에 묶인 채 72시간 기한을 기다렸다(team_post_close 와 같은 일 · 잠금 차례는 글 → 신청 그대로).
+--   나머지(받은 사람만 · 만료면 -1 · 방 열기 · 값 쓰기)는 0012 그대로.
+drop function if exists public.team_offer_answer(bigint, boolean);
+create or replace function public.team_offer_answer(p_offer bigint, p_accept boolean, p_reason text default null) returns bigint
+  language plpgsql security definer set search_path = public as $$
+declare m public.members := public.member_need(); o public.team_offers; p public.team_posts; rid bigint; newbie uuid; pid bigint; x record;
+  v_reason text := nullif(btrim(coalesce(p_reason, '')), '');
+begin
+  if v_reason is not null and v_reason not in ('filled', 'schedule', 'role', 'team', 'none') then raise exception 'bad_reason'; end if;
+  -- 잠그는 차례는 글 → 신청(글을 닫는 함수와 같은 차례 — 엇갈리면 서로를 기다린다)
+  select post_id into pid from public.team_offers where id = p_offer and to_user = m.user_id;
+  if pid is null then raise exception 'not_found'; end if;
+  select * into p from public.team_posts where id = pid for update;
+  select * into o from public.team_offers where id = p_offer and to_user = m.user_id for update;
+  if not found then raise exception 'not_found'; end if;
+  if o.status <> 'waiting' then raise exception 'already_answered'; end if;
+  if o.expires_at <= now() then
+    -- 🔴 여기서 오류를 내면 위 두 줄이 함께 되돌려진다(만료 처리가 스스로 지워진다 — 리뷰 15번). 오류 대신 -1 을 돌려준다(앱이 '기한이 지났다'고 말한다).
+    update public.team_offers set status = 'expired' where id = o.id;
+    perform public.ticket_settle(o.hold_id, 'returned');
+    return -1;
+  end if;
+  if not coalesce(p_accept, false) then
+    update public.team_offers set status = 'declined', reason = coalesce(v_reason, 'none'), answered_at = now() where id = o.id;
+    perform public.ticket_settle(o.hold_id, 'returned');
+    return null;
+  end if;
+  if p.status <> 'open' or p.joined >= p.need then raise exception 'post_closed'; end if;
+  newbie := case when o.kind = 'apply' then o.from_user else o.to_user end;
+  update public.team_offers set status = 'accepted', answered_at = now() where id = o.id;
+  perform public.ticket_settle(o.hold_id, 'consumed');
+  rid := public.room_open('team', p.id, p.title);
+  perform public.room_add(rid, p.author, null);
+  perform public.room_add(rid, newbie, null);
+  update public.team_posts set joined = joined + 1,
+    status = case when joined + 1 >= need then 'closed' else status end where id = p.id;
+  if p.joined + 1 >= p.need then
+    for x in select id, hold_id from public.team_offers where post_id = p.id and status = 'waiting' for update loop
+      update public.team_offers set status = 'cancelled', ended_by = 'post' where id = x.id;
+      perform public.ticket_settle(x.hold_id, 'returned');
+    end loop;
+  end if;
+  return rid;
+end;
+$$;
+
+-- 거두기(0012 같은 서명) — 끝난 까닭 sender
+create or replace function public.team_offer_cancel(p_offer bigint) returns void
+  language plpgsql security definer set search_path = public as $$
+declare uid uuid := public.social_uid(); o public.team_offers;
+begin
+  select * into o from public.team_offers where id = p_offer and from_user = uid and status = 'waiting' for update;
+  if not found then raise exception 'not_found'; end if;
+  update public.team_offers set status = 'cancelled', ended_by = 'sender' where id = o.id;
+  perform public.ticket_settle(o.hold_id, 'returned');
+end;
+$$;
+
+-- 마감(0012 같은 서명) — 기다리던 지원·제안은 끝난 까닭 post 로 끝내고 맡긴 값을 돌려준다
+create or replace function public.team_post_close(p_id bigint) returns void
+  language plpgsql security definer set search_path = public as $$
+declare uid uuid := public.social_uid(); o record;
+begin
+  update public.team_posts set status = 'closed' where id = p_id and author = uid and status = 'open';
+  if not found then raise exception 'not_found'; end if;
+  for o in select id, hold_id from public.team_offers where post_id = p_id and status = 'waiting' loop
+    update public.team_offers set status = 'cancelled', ended_by = 'post' where id = o.id;
+    perform public.ticket_settle(o.hold_id, 'returned');
+  end loop;
+end;
+$$;
+
+-- 탈퇴(0012 같은 서명 · 서버만 — social_forget_me 가 부른다) — 기다리던 것을 끝난 까닭 forget 으로 돌려준 뒤 그 사람의 신청·카드·글을 지운다.
+--   ⚠️ 지금은 그 사람이 낀 신청 줄을 곧바로 지우므로 forget 은 상대 화면에 남지 않는다 — 줄을 남기는 쪽으로 바꾸면 상대가 「상대가 떠남」을 본다(앱 TM_OFFER_LABEL)
+create or replace function public.team_forget(p_uid uuid) returns void
+  language plpgsql security definer set search_path = public as $$
+declare o record;
+begin
+  for o in select id, hold_id from public.team_offers where status = 'waiting' and p_uid in (from_user, to_user) loop
+    update public.team_offers set status = 'cancelled', ended_by = 'forget' where id = o.id;
+    perform public.ticket_settle(o.hold_id, 'returned');
+  end loop;
+  delete from public.team_offers where from_user = p_uid or to_user = p_uid;
+  delete from public.team_cards where user_id = p_uid;
+  delete from public.team_posts where author = p_uid;
+end;
+$$;
+
+-- 내가 보냈거나 받은 지원·제안 — 0012 그대로 + 끝에 role · ended_by · reason · answered_at.
+--   보는 사람은 그대로 그 신청의 두 사람뿐(where auth.uid() in (from_user, to_user)) — 거절 까닭은 거절된 사람과 거절한 팀장만 본다.
+--   '이 사람이 전에 거절됐나'(declined_before)는 칸으로 내지 않는다 — 그 사람에게는 자기 신청 줄(거절됨)이 이미 보이고, 남에게는 아무것도 안 보인다.
+create or replace view public.team_offers_v with (security_barrier = true) as
+  select o.id, o.kind, o.post_id, p.title as post_title, p.activity_title, o.message, o.status, o.created_at, o.expires_at,
+    (o.to_user = auth.uid()) as incoming,
+    case when o.from_user = auth.uid() then (select h.d_paid + h.d_free from public.ticket_holds h where h.id = o.hold_id) end as held_tokens,
+    case when o.from_user = auth.uid() then (select h.free_week is not null from public.ticket_holds h where h.id = o.hold_id) end as held_free,
+    om.nickname as other_nickname, om.school as other_school, om.dept as other_dept,
+    oc.roles as other_roles, oc.skills as other_skills, oc.intro as other_intro,
+    (select count(*) from public.member_badges b where b.user_id = om.user_id and b.kind = 'win') as other_wins,
+    o.role, o.ended_by, o.reason, o.answered_at
+  from public.team_offers o
+  join public.team_posts p on p.id = o.post_id
+  join public.members om on om.user_id = case when o.to_user = auth.uid() then o.from_user else o.to_user end
+  left join public.team_cards oc on oc.user_id = om.user_id
+  where auth.uid() in (o.from_user, o.to_user);
+
+-- ------------------------------------------------------------
 -- 3. 권한 — 이 파일이 만들거나 덮어쓴 것
 -- ------------------------------------------------------------
-revoke all on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v from public, anon, authenticated;
-grant select on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v to authenticated;
+revoke all on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v from public, anon, authenticated;
+grant select on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v to authenticated;
 
 do $$
 declare
   -- 학생이 부른다 — 단계마다 여기에 이름을 더한다(빠지면 Supabase 기본값 '모두 실행'이 남는다 · 검사 [1] 이 잡는다)
-  client_fns text[] := array['post_edit', 'comment_accept'];
+  client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close'];
   -- 서버만(도우미) — 덮어써도 권한은 남지만 이 파일만 넣었을 때도 닫혀 있게 한 번 더(학생·anon 실행 금지)
-  server_fns text[] := array['social_target_visible'];
+  server_fns text[] := array['social_target_visible', 'team_forget'];
   f record;
 begin
   for f in select p.oid::regprocedure as sig, p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace

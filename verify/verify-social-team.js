@@ -5,6 +5,9 @@
    보는 것
      [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄 · 공고 시트에서 연 글 → 돌아오면 그 시트(보던 자리 · 초점은 그 「이야기」 줄 · 곧바로 돌아와도 시트가 보인다)
          · (재설계 R2) 고른 탭·칩은 이 기기에 기억(막힌 기기에서도 넘어지지 않는다) · 칩 줄 오른쪽 「내 모집 n ›」 → #screen-cmine
+         · (재설계 R5 · 팀 모집 P0 — synthesis 4-2) 목록 한 줄(RC-02 · 줄 전체가 단추 하나 · D-5 · 내 상태 칩) · 모집 글 화면(RC-01 · #screen-cteam · 이름표-값 · 본문 전체 · 행동 막대) ·
+           지원 시트(RC-03 · 무엇에 · 맡을 역할 · 한마디 0/300 · 보낸 뒤 「지원함 · …까지」) · 기한·끝난 낱말(RC-04) · 「내 모집」 내 팀·내 지원(RC-05) · 새 소식 갈 곳(RC-06) ·
+           쓰기 화면 공고 고르기·마감 칩·역할 6개(RC-07) · 공고 시트 「팀원 모집」 줄 → 모집 글 화면 · 「전체 보기」 → 공고 모아 보기 「팀원 모집」 탭(RC-08) · 받기 두 번 · 거절 까닭 시트(RC-12)
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3] 학교 확인·닉네임 · [4] 추천을 마친 학생(FILL.verified·board) — 로그인한 채 켜고 커뮤니티를 연 뒤 「자유게시판」 칩을 누른다
@@ -13,7 +16,7 @@
 
    실행: CHROME_PATH=... node verify/verify-social-team.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
    ───────────────────────────────────────────────────────────────────── */
-const { ok, eq, UID, received, st, lastRpc, swipeRight, runSocial } = require('./social-harness.js');
+const { ok, eq, UID, received, st, now, inH, inDays, rpcs, lastRpc, swipeRight, swipeDown, runSocial } = require('./social-harness.js');
 
 runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified', 'board'], minSent: 15 }, async ({ onPort, errors, newPage, settle, tab }) => {
     /* ───────────── 준비 — 로그인한 채 켜고 커뮤니티를 연다(한 파일이던 때 [3] 이 열어 둔 화면) ───────────── */
@@ -24,6 +27,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
     await page.waitForTimeout(700);
     await page.click('#cm-boards .chip:has-text("자유게시판")');   // 한 파일이던 때 [4] 의 끝 — [5] 가 이 기기에 기억한 칩을 잰다
     await page.waitForTimeout(600);
+    const textOf = (sel) => page.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : null; }, sel);
 
     console.log('\n[5] 팀 모집');
     await tab(page, '팀 모집');
@@ -53,18 +57,19 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
         '🔴 고른 탭·게시판 칩은 이 기기에 기억한다(계정마다) — 새로 연 앱에서도 그 탭 · 그 칩 · 저장이 막힌 기기에서도 탭은 바뀐다(기억만 못 한다)');
     }
     {
-      /* 칩 = 보기만(모집 글 · 팀 구해요) · 받은·보낸 신청(내 것)은 칩 줄 오른쪽 「내 모집 n ›」 → 「내 모집」 화면(#screen-cmine · S2 · RC-05 의 틀) */
+      /* 칩 = 보기만(모집 글 · 팀 구해요) · 받은·보낸 신청(내 것)은 칩 줄 오른쪽 「내 모집 n ›」 → 「내 모집」 화면(#screen-cmine · S2 · RC-05) */
       eq(await page.evaluate(() => { const s = document.querySelector('.sc-slot [data-tm="mine"]'), r = s && s.getBoundingClientRect();
         return [[...document.querySelectorAll('#tm-subs .chip')].map((c) => c.textContent.trim()), !!s && s.textContent.replace(/\s+/g, ' ').trim(), !!r && r.right <= innerWidth]; }),
         [['모집 글', '팀 구해요'], '내 모집 답할 것 1›', true], '🔴 팀 모집 칩은 보기 둘뿐 · 오른쪽 칸 「내 모집 1 ›」(답할 것 = 받은 지원 1 · 낭독기 「내 모집 답할 것 1」) · 화면 안');
       await page.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); document.querySelector('.sc-slot [data-tm="mine"]').click(); });
       await page.waitForTimeout(700);
       const mine = await page.evaluate(() => [currentScreen, document.getElementById('cmine-h').textContent, document.activeElement && document.activeElement.id,
-        /하람 님이 지원했어요/.test(document.getElementById('cmine-body').innerText), document.querySelectorAll('#cmine-body [data-tm="answer"]').length, document.getElementById('bottom-nav').hidden]);
+        /하람/.test(document.getElementById('cmine-body').innerText), document.querySelectorAll('#cmine-body [data-tm="answer"][data-ok="1"]').length, document.querySelectorAll('#cmine-body [data-tm="decline"]').length,
+        document.getElementById('bottom-nav').hidden]);
       await page.click('#screen-cmine .sub-back');
       await page.waitForTimeout(500);
       eq([mine, await page.evaluate(() => [currentScreen, sc.tab, !!document.activeElement && document.activeElement.matches('.sc-slot [data-tm="mine"]')])],
-        [['cmine', '내 모집', 'cmine-h', true, 2, false], ['community', 'team', true]], '🔴 「내 모집 ›」 → 「내 모집」 화면(받은 지원 · 거절/받기 · 아래 탭은 보인다) · ‹ 로 돌아오면 팀 모집 탭 그대로 · 초점은 그 단추로(누른 단추를 넘긴다)');
+        [['cmine', '내 모집', 'cmine-h', true, 1, 1, false], ['community', 'team', true]], '🔴 「내 모집 ›」 → 「내 모집」 화면(받은 지원 · 거절/받기 · 아래 탭은 보인다) · ‹ 로 돌아오면 팀 모집 탭 그대로 · 초점은 그 단추로(누른 단추를 넘긴다)');
       /* 못 받았으면 「없어요」가 아니라 까닭 + 다시 불러오기(그 화면만 다시 받는다) */
       st.failView = 'team_offers_v'; st.failHold = true;   // 새 소식도 같은 물음을 뒤에서 한다 — 풀 때까지 계속 못 받게(그 틈에 뒤에서 가져가도 화면은 못 받는다)
       await page.click('.sc-slot [data-tm="mine"]');
@@ -76,40 +81,159 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       const g = await page.innerText('#cmine-body');
       await page.click('#screen-cmine .sub-back');
       await page.waitForTimeout(500);
-      eq([/문제가 생겼어요/.test(f) && /다시 불러오기/.test(f) && !/받거나 보낸 신청이 없어요/.test(f), /하람 님이 지원했어요/.test(g)], [true, true],
+      eq([/문제가 생겼어요/.test(f) && /다시 불러오기/.test(f) && !/올린 모집 글이 없어요|지원한 팀이 없어요/.test(f), /하람/.test(g)], [true, true],
         '… 「내 모집」을 못 받으면 「없어요」가 아니라 까닭 + 다시 불러오기 · 누르면 그 화면만 다시 받는다');
     }
     ok(/표본 공모전/.test(await page.innerText('#tm-body')), '붙은 공고 이름이 함께 보인다');
+    {
+      /* (RC-02 · S3) 목록 한 줄 — 줄 전체가 단추 하나(안에 다른 단추 없음 — 지원하기·신고·차단·팀 방은 모집 글 화면으로) · 첫 줄 「D-5」 + 공고 이름 · 목록 항목 ·
+         「신고·차단」 글자 없음 · 390×844 에 넉 줄이 들어간다(전에는 두 줄 — 본문 미리보기·단추 줄) */
+      const row = await page.evaluate(() => { const rows = [...document.querySelectorAll('#tm-body .sc-post')];
+        return [rows.length, rows.every((b) => b.tagName === 'BUTTON' && b.dataset.tm === 'open' && b.querySelectorAll('button, a').length === 0 && b.parentElement.getAttribute('role') === 'listitem'),
+          rows[0] && (rows[0].querySelector('.tm-row-top .tm-due') || {}).textContent, rows[0] && (rows[0].querySelector('.tm-row-top .sc-row-ctx') || {}).textContent,
+          /신고|차단/.test(document.getElementById('tm-body').innerText), rows[0] ? rows[0].querySelectorAll('.sc-post-body').length : -1]; });
+      await page.setViewportSize({ width: 390, height: 844 });
+      const four = await page.evaluate(() => {
+        const box = document.querySelector('#tm-body [role="list"]'), p = (tm.posts || [])[0];
+        if (!box || !p) return null;
+        const keep = box.innerHTML;
+        box.innerHTML = [1, 2, 3, 4].map((i) => `<div role="listitem">${tmPostHtml(Object.assign({}, p, { id: 900 + i }))}</div>`).join('');
+        appScrollTo(0);
+        const last = box.querySelectorAll('.sc-post')[3].getBoundingClientRect();
+        box.innerHTML = keep;
+        return [Math.round(last.bottom), innerHeight];
+      });
+      await page.setViewportSize({ width: 390, height: 900 });
+      eq([row, !!four && four[0] <= four[1]], [[1, true, 'D-5', '표본 공모전', false, 0], true],
+        '🔴 (RC-02) 목록 줄은 단추 하나(안에 단추 0 · 목록 항목) · 첫 줄 「D-5」 + 공고 이름 · 본문 미리보기 없음 · 「신고·차단」 글자 없음 · 390×844 에 넉 줄', four);
+    }
     /* 「n명 찾는 중」은 열린 글에만 — 일찍 마감한 글에 「2명 찾는 중」과 「마감」이 같이 뜨던 어긋남(2026-12-06 말 다듬기 리뷰) */
     eq(await page.evaluate(() => {
       const txt = (p) => {
         const d = document.createElement('div');
-        d.innerHTML = tmPostHtml(Object.assign({ id: 9, title: '모집', body: '본문', nickname: '나래', school: '한국대학교', created_at: new Date().toISOString(), roles: [], price: 0, mine: false }, p));
+        d.innerHTML = tmPostHtml(Object.assign({ id: 9, title: '모집', body: '본문', nickname: '나래', school: '한국대학교', created_at: new Date().toISOString(), expires_at: new Date(Date.now() + 9 * 86400000).toISOString(), roles: [], price: 0, mine: false }, p));
         return d.textContent.replace(/\s+/g, ' ');
       };
       const closed = txt({ status: 'closed', need: 3, joined: 1 }), open = txt({ status: 'open', need: 3, joined: 1 });
       return [/찾는 중/.test(closed), /마감/.test(closed), /2명 찾는 중/.test(open), /마감/.test(open)];
     }), [false, true, true, false], '🔴 「n명 찾는 중」은 열린 글에만 보인다 — 일찍 마감한 글에는 「마감」 하나만');
-    await page.click('[data-tm="apply"]');
-    await page.waitForTimeout(300);
-    eq(await page.$$eval('#tm-body .sc-item .sc-stub', (els) => els.map((e) => [e.getAttribute('aria-label'), e.querySelector('b').textContent])), [['지원 값 토큰 3', '3']],
+    eq(await page.$$eval('#tm-body .sc-post .sc-stub', (els) => els.map((e) => [e.getAttribute('aria-label'), e.querySelector('b').textContent])), [['지원 값 토큰 3', '3']],
       '🔴 모집 글마다 그 글의 지원 값(올린 사람이 정한 것)이 값 꼬리표로 보인다 — 눈에는 숫자, 낭독기에는 한 문장');
     ok(await page.evaluate(() => { const s = document.querySelector('#tm-body .sc-stub b'), m = document.querySelector('#tm-body .sc-post-meta'); return parseFloat(getComputedStyle(s).fontSize) > parseFloat(getComputedStyle(m).fontSize) * 1.5; }),
       '… 값이 줄글(회색 작은 글씨)보다 뚜렷이 크다 — 전에는 그 줄글 끝에 묻혀 있었다');
-    /* (R3 · W17 · S11) 확인 시트 한 꼴 — 머리 오른쪽 구석 잔액 「지금 30」 · 값 줄은 주 단추 **바로 위** 한 줄(무엇이 나가고 언제 돌아오나) · 회색 상자·설명 석 줄 없음 */
-    eq(await page.evaluate(() => { const c = document.querySelector('#detail-sheet .sc-cost'), go = document.querySelector('#detail-sheet [data-tm="apply-send"]');
-      return [(document.querySelector('#detail-sheet .sc-sheet-head .sc-now') || {}).textContent, c && c.textContent.trim(), !!c && c.nextElementSibling === go, !!c && getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)',
-        document.querySelectorAll('#detail-sheet .sc-lead').length]; }),
-      ['지금 30', '토큰 3개 · 받아 주면 쓰이고, 거절이나 사흘 무응답이면 돌아와요', true, true, 0],
-      '🔴 지원 시트가 그 글의 값과 내 잔액을 말한다 — 잔액은 머리 구석 「지금 30」 · 값 줄(토큰 3개 · 언제 쓰이고 돌아오나)은 단추 바로 위 한 줄 · 회색 상자·설명 줄 없음(W17)');
-    eq(await page.$eval('[data-tm="apply-send"]', (b) => b.textContent.trim()), '토큰 3개 맡기고 지원', '🔴 보내는 단추가 무엇이 나가는지 말한다(여는 단추와 같은 「지원하기」가 아니다)');
-    ok(await page.evaluate(() => /없음/.test(scStub('지원 값', 0)) && !/무료/.test(scStub('지원 값', 0))), '값이 0 인 글의 꼬리표도 「값 없음」이다(칩·안내와 같은 말 — 「무료」는 이번 주 무료 횟수에만 쓴다)');
-    await page.fill('#tm-msg', '디자인 가능해요');
-    await page.click('[data-tm="apply-send"]');
-    await page.waitForTimeout(500);
-    eq(lastRpc('team_apply') && lastRpc('team_apply').body, { p_post: 31, p_message: '디자인 가능해요' }, '지원 — 보내는 칸은 글 번호·한마디(값은 보내지 않는다 — 서버가 그 글의 값을 쓴다)');
+    {
+      /* (RC-01 · S6) 모집 글 화면 — 줄을 누르면 #screen-cteam(아래 탭 숨김 · 제목에 초점) · 머리 「팀 모집」 + 둘째 줄 붙은 공고 · ⋮(남의 글 — 신고 · 이 사람 차단) ·
+         몸: 「모집 중」·「모집 D-5」 → 제목 → 메타 → 이름표-값(찾는 역할 · 모집 마감 · 지원 값) → 본문 **끝까지**(600자) · 아래 행동 막대(「토큰 3」 + 「지원하기」) — 굴려도 막대 자리 그대로 */
+      st.teamBody = '본문'.repeat(299) + '끝글';
+      const tp0 = received.filter((r) => r.path === '/rest/v1/team_posts_v').length;
+      await page.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); document.querySelector('#tm-body .sc-post[data-id="31"]').click(); });
+      await page.waitForTimeout(900);
+      const asked = received.filter((r) => r.path === '/rest/v1/team_posts_v').slice(tp0).some((r) => /(?:^|&)id=eq\.31(?:&|$)/.test(r.query) && /(?:^|,)body(?:,|&|$)/.test(r.query));
+      const scr = await page.evaluate(() => {
+        const kv = [...document.querySelectorAll('#cteam-body .tm-kv > div')].map((d) => d.querySelector('dt').textContent + ':' + d.querySelector('dd').textContent);
+        return [currentScreen, document.getElementById('bottom-nav').hidden, document.activeElement && document.activeElement.id, document.getElementById('cteam-h').textContent, document.getElementById('cteam-sub').textContent,
+          ((document.querySelector('#cteam-body .tm-head-line') || {}).textContent || '').replace(/\s+/g, ' ').trim(), kv.map((x) => x.replace(/\d+\.\d+\([^)]+\)/, '날짜')),
+          (document.querySelector('#cteam-body .sc-body') || {}).textContent === '본문'.repeat(299) + '끝글', !!document.querySelector('#cteam-acts [data-tm="post-menu"]'),
+          ((document.querySelector('#cteam-foot .sc-actbar-info') || {}).textContent || '').replace(/\s+/g, ' ').trim(), ((document.querySelector('#cteam-foot [data-tm="apply"]') || {}).textContent || '').trim(),
+          /신고|차단/.test(document.getElementById('cteam-body').innerText)];
+      });
+      const bar0 = await page.evaluate(() => Math.round(document.getElementById('cteam-foot').getBoundingClientRect().top));
+      await page.evaluate(() => appScrollTo(appScroller().scrollHeight));
+      await page.waitForTimeout(200);
+      const bar1 = await page.evaluate(() => Math.round(document.getElementById('cteam-foot').getBoundingClientRect().top));
+      await page.evaluate(() => appScrollTo(0));
+      await page.click('#cteam-acts [data-tm="post-menu"]');
+      await page.waitForTimeout(300);
+      const menu = await page.$$eval('#detail-sheet .sc-menu-item', (els) => els.map((e) => e.textContent.trim()));
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(300);
+      eq([asked, scr, Math.abs(bar1 - bar0) <= 1, menu],
+        [true, ['cteam', true, 'cteam-h', '팀 모집', '표본 공모전', '모집 중모집 D-5', ['찾는 역할:디자인 · 2명 더', '모집 마감:날짜', '지원 값:토큰 3'], true, true, '토큰 3', '지원하기', false], true, ['신고', '이 사람 차단', '닫기']],
+        '🔴 (RC-01) 줄 → 모집 글 화면(그 글 하나를 본문까지 묻는다 · 아래 탭 숨김 · 제목에 초점 · 머리 「팀 모집」·붙은 공고) · 「모집 중」「모집 D-5」 · 이름표-값 · 본문 끝까지 · ⋮(신고 · 이 사람 차단) · 막대 「토큰 3」+「지원하기」(굴려도 그 자리) · 몸에 신고·차단 글자 없음', [bar0, bar1]);
+      st.teamBody = null;
+    }
+    {
+      /* (R3 · W17 · S11 → RC-03) 지원 시트 — 머리 「지원」 + 오른쪽 구석 잔액 「지금 30」 · 무엇에(글 제목 · 「공고 · 팀장 나래」) · 맡을 역할(역할 하나뿐 → 골라 둠) · 한마디 「0/300」 ·
+         값 줄은 주 단추 **바로 위** 한 줄 · 회색 상자·설명 석 줄 없음 */
+      await page.click('#cteam-foot [data-tm="apply"]');
+      await page.waitForTimeout(400);
+      eq(await page.evaluate(() => { const c = document.querySelector('#detail-sheet .sc-cost'), go = document.querySelector('#detail-sheet [data-tm="apply-send"]');
+        return [(document.querySelector('#detail-sheet .sc-sheet-head .sc-now') || {}).textContent, c && c.textContent.trim(), !!c && c.nextElementSibling === go, !!c && getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)',
+          document.querySelectorAll('#detail-sheet .sc-lead').length]; }),
+        ['지금 30', '토큰 3개 · 받아 주면 쓰이고, 거절이나 사흘 무응답이면 돌아와요', true, true, 0],
+        '🔴 지원 시트가 그 글의 값과 내 잔액을 말한다 — 잔액은 머리 구석 「지금 30」 · 값 줄(토큰 3개 · 언제 쓰이고 돌아오나)은 단추 바로 위 한 줄 · 회색 상자·설명 줄 없음(W17)');
+      eq(await page.$eval('[data-tm="apply-send"]', (b) => b.textContent.trim()), '토큰 3개 맡기고 지원', '🔴 보내는 단추가 무엇이 나가는지 말한다(여는 단추와 같은 「지원하기」가 아니다)');
+      ok(await page.evaluate(() => /없음/.test(scStub('지원 값', 0)) && !/무료/.test(scStub('지원 값', 0))), '값이 0 인 글의 꼬리표도 「값 없음」이다(칩·안내와 같은 말 — 「무료」는 이번 주 무료 횟수에만 쓴다)');
+      const sheet = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#detail-sheet .tm-target b') || {}).textContent || '').includes('디자이너 구해요'),
+        ((document.querySelector('#detail-sheet .tm-target small') || {}).textContent || '').trim(), [...document.querySelectorAll('#tm-arole .chip')].map((c) => c.textContent + (c.classList.contains('active') ? '*' : '')),
+        document.getElementById('tm-arole') && document.getElementById('tm-arole').getAttribute('role'), (document.getElementById('tm-msg-n') || {}).textContent]);
+      await page.fill('#tm-msg', '디자인 가능해요');
+      const count = await page.evaluate(() => (document.getElementById('tm-msg-n') || {}).textContent);
+      await swipeDown(page, '#detail-sheet');
+      await page.waitForTimeout(400);
+      await page.click('#cteam-foot [data-tm="apply"]');
+      await page.waitForTimeout(400);
+      eq([sheet, count, await page.evaluate(() => [(document.getElementById('tm-msg') || {}).value, (document.getElementById('tm-msg-n') || {}).textContent])],
+        [['지원', true, '표본 공모전 · 팀장 나래', ['디자인*'], 'group', '0/300'], '8/300', ['디자인 가능해요', '8/300']],
+        '🔴 (RC-03) 지원 시트 — 제목 「지원」 · 무엇에(글 제목 · 「표본 공모전 · 팀장 나래」) · 맡을 역할 칩(하나뿐이면 골라 둠 · 묶음 이름) · 한마디 「0/300」(치는 대로) · 쓸어 내렸다 다시 열어도 한마디 그대로');
+      await page.click('[data-tm="apply-send"]');
+      await page.waitForTimeout(900);
+      const after = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'),
+        ((document.querySelector('#cteam-foot .btn[aria-disabled="true"]') || {}).textContent || '').replace(/\s+/g, ' ').trim(), !!document.querySelector('#cteam-foot [data-tm="cancel"]'),
+        !document.querySelector('#cteam-foot [data-tm="apply"]'), ((document.querySelector('#tm-body .sc-post[data-id="31"] .tm-state') || {}).textContent || '').trim()]);
+      eq(lastRpc('team_apply') && lastRpc('team_apply').body, { p_post: 31, p_message: '디자인 가능해요', p_role: '디자인' }, '지원 — 보내는 칸은 글 번호·한마디·🔴 (RC-03) 맡을 역할(값은 보내지 않는다 — 서버가 그 글의 값을 쓴다)');
+      eq([after[0], after[1], /^지원함 · \d+\.\d+\([^)]+\) \d\d:\d\d까지$/.test(after[2]), after[3], after[4], after[5]], ['cteam', false, true, true, true, '지원함'],
+        '🔴 (RC-03 · RC-04) 보내면 시트만 내려가고 모집 글 화면 그대로 — 막대가 「지원함 · 12.26(금) 14:20까지」(꺼진 꼴) + 「거두기」 · 밑에 깔린 목록 그 줄도 「지원함」(다시 받지 않고 그 줄만)', after[2]);
+      /* 거두기 — 두 번 누르기 · 거두면 다시 「지원하기」 */
+      const c0 = rpcs('team_offer_cancel').length;
+      await page.click('#cteam-foot [data-tm="cancel"]');
+      await page.waitForTimeout(200);
+      const armed = [await textOf('#cteam-foot [data-tm="cancel"]'), rpcs('team_offer_cancel').length - c0];
+      await page.click('#cteam-foot [data-tm="cancel"]');
+      await page.waitForTimeout(900);
+      eq([armed, (lastRpc('team_offer_cancel') || {}).body, await textOf('#cteam-foot [data-tm="apply"]')], [['한 번 더 누르면 거둬요', 0], { p_offer: 82 }, '지원하기'],
+        '🔴 (S10) 거두기는 두 번 누르기 — 거두면 그 신청을 보내고 막대가 다시 「지원하기」');
+    }
+    {
+      /* (RC-12 · D23) 거절된 사람 — 그 글의 막대는 「이번엔 함께 못 해요」(꺼진 꼴) + 까닭 · 지원 단추 없음 · 목록 줄 칩 「거절됨」(서버도 declined_before 로 막는다) */
+      st.applied = { message: '디자인 가능해요', role: '디자인', status: 'declined', reason: 'schedule' };
+      await page.click('#screen-cteam .sub-back');
+      await page.waitForTimeout(500);
+      await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(800);
+      const chip = await textOf('#tm-body .sc-post[data-id="31"] .tm-state');
+      await page.click('#tm-body .sc-post[data-id="31"]');
+      await page.waitForTimeout(900);
+      eq([chip, await page.evaluate(() => [((document.querySelector('#cteam-foot .sc-actbar-info') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
+        ((document.querySelector('#cteam-foot .btn[aria-disabled="true"]') || {}).textContent || '').trim(), !!document.querySelector('#cteam-foot [data-tm="apply"]')])],
+        ['거절됨', ['거절됨 일정이 안 맞아요', '이번엔 함께 못 해요', false]], '🔴 (RC-12 · D23) 거절된 글 — 목록 칩 「거절됨」 · 막대 「거절됨 · 일정이 안 맞아요」 + 「이번엔 함께 못 해요」(꺼진 꼴) · 「지원하기」 없음');
+      eq(await page.evaluate(() => ['declined_before', 'bad_role', 'bad_roles', 'bad_reason'].map((m) => scErrText({ status: 400, json: { message: m } }))),
+        ['이 글에는 다시 지원할 수 없어요', '맡을 역할을 다시 골라 주세요', '역할은 6개까지 골라요', '거절 까닭을 다시 골라 주세요'],
+        '🔴 (RC-03 · RC-07 · RC-12 · D23) 서버의 새 거절 낱말(0014)이 학생 글자로 — 다시 지원 막기(declined_before) · 맡을 역할 · 역할 수(bad_roles 를 bad_role 로 읽지 않는다) · 거절 까닭');
+      st.applied = null;
+      await page.click('#screen-cteam .sub-back');
+      await page.waitForTimeout(500);
+      await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(700);
+    }
+    /* (RC-04) 답 기한 · 끝난 낱말 — 관점별(보낸 쪽 · 받은 쪽) · 끝난 까닭(ended_by)으로 가른다 · 「거둔」 낱말은 글 마감에 쓰지 않는다 */
+    eq(await page.evaluate(() => {
+      const h = (x) => new Date(Date.now() + x * 3600000).toISOString();
+      const base = { id: 1, kind: 'apply', held_tokens: 3, held_free: false };
+      const w = (o) => tmOfferWord(Object.assign({}, base, o));
+      return [tmDue(h(22.2)).text, /^\d+\.\d+\([^)]+\) \d\d:\d\d까지$/.test(tmDue(h(72)).text), tmDue(h(0.68)).text, tmDue(h(-1)).text, tmDue(h(22.2), true).text, tmDue(h(22.2)).soon, tmDue(h(72)).soon,
+        w({ status: 'cancelled', ended_by: 'post', incoming: false }), w({ status: 'cancelled', ended_by: 'sender', incoming: false }), w({ status: 'cancelled', ended_by: null, incoming: false }),
+        w({ status: 'expired', incoming: false, held_free: true, held_tokens: 0, created_at: new Date().toISOString() }), w({ status: 'expired', incoming: false, held_free: true, held_tokens: 0, created_at: h(-24 * 8) }),
+        [tmIsoWeek('2026-12-28T00:30:00Z'), tmIsoWeek('2026-12-27T23:30:00Z'), tmIsoWeek('2021-01-03T12:00:00Z'), tmIsoWeek('2020-12-31T12:00:00Z')],
+        w({ status: 'declined', reason: 'schedule', incoming: false }), w({ status: 'declined', reason: 'none', incoming: false }),
+        w({ status: 'accepted', incoming: false }), w({ status: 'expired', incoming: true, held_tokens: null }), w({ status: 'declined', reason: 'filled', incoming: true }), w({ status: 'cancelled', ended_by: 'post', incoming: true }),
+        w({ status: 'cancelled', ended_by: 'sender', incoming: true })];
+    }), ['22시간 남음', true, '40분 남음', '기한 지남', '22시간 안에 답', true, false,
+      '글이 마감됨 · 토큰 3 돌아옴', '거둠 · 토큰 3 돌아옴', '끝남 · 토큰 3 돌아옴', '답 없음 · 무료 1번 돌아옴', '답 없음', ['2026-53', '2026-52', '2020-53', '2020-53'], '거절됨 · 일정이 안 맞아요', '거절됨',
+      '팀 합류', '기한 지남', '거절함 · 자리가 찼어요', '마감으로 끝남', '상대가 거둠'],
+      '🔴 (RC-04) 기한 — 하루 넘으면 「12.09(화) 14:20까지」 · 하루 안 「22시간 남음」(빨강) · 한 시간 안 「40분 남음」 · 받은 쪽 「22시간 안에 답」 / 끝난 낱말 — 글 마감 「글이 마감됨」(「거둔」 아님) · 거둠 · 옛 줄 「끝남」 · 무료면 「무료 1번」(🔴 이번 주에 보낸 것만 — 서버는 맡긴 주에 끝나야 횟수를 되돌린다 · UTC ISO 주) · 거절 까닭 · 받은 쪽 「기한 지남」(돌아온 값 말 없음) · 「거절함」 · 「마감으로 끝남」 · 「상대가 거둠」');
     /* 모집 글 쓰기 — 지원 값을 올리는 사람이 정한다 · (R3 · S7) 가운데 쓰기 알약 「모집 글 쓰기」 → 쓰기 화면 */
-    await page.waitForTimeout(2700);   // 앞 알림(지원했어요)이 내려가야 쓰기 알약이 보인다(알림이 떠 있는 동안은 숨는다)
+    await page.waitForTimeout(2700);   // 앞 알림이 내려가야 쓰기 알약이 보인다(알림이 떠 있는 동안은 숨는다)
     eq(await page.evaluate(() => (document.getElementById('sc-fab') || {}).textContent), '모집 글 쓰기', '(R3) 팀 모집 탭의 쓰기 알약은 「모집 글 쓰기」');
     await page.click('#sc-fab');
     await page.waitForTimeout(400);
@@ -129,13 +253,149 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       eq([strict, await page.evaluate(() => [[...document.querySelectorAll('#tm-roles .chip.active')].map((c) => c.dataset.v), scPicked('tm-need'), scPicked('tm-price'), document.getElementById('tm-roles').getAttribute('role'), document.getElementById('tm-roles').getAttribute('aria-label')])],
         [[true, '연락처·링크는 적을 수 없어요'], [['디자인'], '3', '5', 'group', '찾는 역할']], '🔴 모집 글 칸은 링크까지 막는다(서버 strict) · 고른 칩(역할 · 몇 명 · 값)은 X 로 닫았다 열어도 그대로 · 칩 묶음에 이름(role=group)');
     }
+    {
+      /* (RC-07) 역할은 6개까지 — 일곱째는 켜지지 않고 「6개까지」(낭독기에도) · 하나 끄면 줄이 숨는다 */
+      for (const r of ['기획', '개발', '영상', '발표', '자료조사']) await page.click(`#tm-roles .chip[data-v="${r}"]`);
+      await page.click('#tm-roles .chip[data-v="마케팅"]');
+      await page.waitForTimeout(150);
+      const seven = await page.evaluate(() => [document.querySelectorAll('#tm-roles .chip.active').length, document.querySelector('#tm-roles .chip[data-v="마케팅"]').classList.contains('active'),
+        !document.getElementById('tm-roles-max').hidden, document.getElementById('tm-roles-max').textContent, (document.getElementById('sc-live') || {}).textContent]);
+      await page.click('#tm-roles .chip[data-v="자료조사"]');
+      const hid = await page.evaluate(() => document.getElementById('tm-roles-max').hidden);
+      await page.click('#tm-roles .chip[data-v="자료조사"]');
+      eq([seven, hid], [[6, false, true, '6개까지', '6개까지'], true], '🔴 (RC-07) 찾는 역할은 6개까지(서버 team_roles_ok) — 일곱째는 켜지지 않고 「6개까지」(낭독기에도) · 하나 끄면 숨는다');
+    }
+    let picked = null;
+    {
+      /* (RC-07) 커뮤니티에서도 공고를 붙인다 — 「공고 고르기 ›」 → 고르기 시트(갈래 칩 · 이름 찾기 · 저장한 것만 · 마감 임박 차례 · 지난 글 없음) → 줄을 누르면 칩 「[갈래] 제목 ✕」 ·
+         모집 마감 칩에 「공고 마감까지」가 생기고 기본이 된다(D30) · ✕ 로 떼면 다시 「공고 고르기」 · 공고 없이 연 쓰기 화면은 「3일 · 7일 · 14일」(기본 7일) */
+      const days0 = await page.$$eval('#tm-days .chip', (c) => c.map((x) => x.textContent.trim() + (x.classList.contains('active') ? '*' : '')));
+      await page.evaluate(() => { if (typeof loadActivities === 'function') return loadActivities(); });
+      await page.click('#tm-ref-row [data-tm="ref-pick"]');
+      await page.waitForTimeout(700);
+      const pk = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll('#tm-pk-list .tm-pk-row')];
+        const ds = rows.map((r) => (r.querySelector('.tm-due') || {}).textContent || '');
+        const num = (t) => (t === 'D-DAY' ? 0 : /^D-(\d+)$/.test(t) ? Number(RegExp.$1) : 9999);
+        return [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), [...document.querySelectorAll('#tm-pk-kind .chip')].map((c) => c.textContent.trim()),
+          !!document.getElementById('tm-pk-q'), !!document.getElementById('tm-pk-saved'), rows.length > 0, ds.every((t) => t !== '마감'), ds.map(num).every((n, i, a) => !i || a[i - 1] <= n)];
+      });
+      /* 첫 줄(마감이 가장 가까운 글)을 고른다 — 그 글의 번호·이름을 앱 자료에서 */
+      picked = await page.evaluate(() => { const u = (document.querySelector('#tm-pk-list .tm-pk-row') || { dataset: {} }).dataset.url; const n = tmActivityOf(u); return n ? { id: n.id || n.url, title: tmActName(n), days: tmRefDays({ deadline: n.deadline }) } : null; });
+      if (await page.$('#tm-pk-list .tm-pk-row')) await page.click('#tm-pk-list .tm-pk-row');
+      await page.waitForTimeout(400);
+      const chip = await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), ((document.querySelector('#tm-ref-row .tm-ref-name') || {}).textContent || ''),
+        [...document.querySelectorAll('#tm-days .chip')].map((x) => x.textContent.trim() + (x.classList.contains('active') ? '*' : '')), !!document.activeElement && document.activeElement.matches('#tm-ref-row [data-tm="ref-clear"]')]);
+      await page.click('#tm-ref-row [data-tm="ref-clear"]');
+      await page.waitForTimeout(200);
+      const cleared = await page.evaluate(() => [!!document.querySelector('#tm-ref-row [data-tm="ref-pick"]'), [...document.querySelectorAll('#tm-days .chip')].map((x) => x.textContent.trim()), !!document.activeElement && document.activeElement.matches('#tm-ref-row [data-tm="ref-pick"]')]);
+      await page.click('#tm-ref-row [data-tm="ref-pick"]');
+      await page.waitForTimeout(600);
+      if (await page.$('#tm-pk-list .tm-pk-row')) await page.click('#tm-pk-list .tm-pk-row');
+      await page.waitForTimeout(400);
+      await page.click('#tm-days .chip[data-v="7"]');
+      const actDays = picked && picked.days ? ['3일', '7일', '14일', '공고 마감까지*'] : ['3일', '7일*', '14일'];
+      eq([days0, pk, !!picked, chip, cleared], [['3일', '7일*', '14일'], ['공고 고르기', ['전체', '대외활동', '공모전'], true, true, true, true, true], true,
+        [false, picked && picked.title, actDays, true], [true, ['3일', '7일', '14일'], true]],
+        '🔴 (RC-07) 공고 없이 연 쓰기 — 마감 칩 「3일 · 7일 · 14일」(기본 7일) · 「공고 고르기 ›」 → 시트(갈래 셋 · 이름 찾기 · 저장한 것만 · 지난 글 없음 · 마감 임박 차례) → 고르면 시트가 내려가고 그 공고 칩 + 「공고 마감까지」(기본 · 마감을 알 때) · 초점은 칩의 ✕ · ✕ 로 떼면 「공고 고르기」로(초점도)', picked);
+    }
     await page.fill('#tm-title', '기획자 구해요');
     await page.fill('#tm-body-in', '개발 둘이 있어요');
     await page.click('#sc-write-go');
     await page.waitForTimeout(700);
     eq(lastRpc('team_post_create') && [lastRpc('team_post_create').body.p_price, Object.keys(lastRpc('team_post_create').body).sort()],
       [5, ['p_activity_id', 'p_activity_title', 'p_body', 'p_days', 'p_need', 'p_price', 'p_roles', 'p_same_school', 'p_title']], '🔴 모집 글 쓰기가 내가 고른 값(5)을 보낸다 · 보내는 칸은 정해진 것뿐');
+    eq(lastRpc('team_post_create') && [lastRpc('team_post_create').body.p_activity_id, lastRpc('team_post_create').body.p_activity_title, lastRpc('team_post_create').body.p_days, lastRpc('team_post_create').body.p_roles.length],
+      [picked && picked.id, picked && picked.title, 7, 6], '🔴 (RC-07) 커뮤니티에서 고른 공고(번호 · 앱 자료의 이름)와 고른 마감(「7일」 → 7) · 역할 6개가 그대로 나간다');
     eq(await page.evaluate(async () => { tmCardFoot({ id: 'act-1' }); await new Promise((r) => setTimeout(r, 400)); return tmCardFoot({ id: 'act-1' }); }), '팀원 모집 2', '공고 카드 아랫줄 — 그 공고의 모집 글 수');
+    {
+      /* (RC-05) 「내 모집」 — 글자 탭 「내 팀 · 내 지원」(숫자 = 할 일) · 내 팀: 내 글 카드(답할 것이 있는 글 먼저) + [지원자 n | 글 보기] + 그 글의 신청만(할 일 · 기한 가까운 순 → 지난 신청 접힘) ·
+         지원자 줄에 맡을 역할 · 카드 소개 한 줄 · 내 지원: 받은 영입 제안(할 일) → 보낸 지원(기다림 · 거두기) · 탭은 화살표로 옮긴다.
+         (RC-12) 거절 = 까닭 시트(칩 하나 · 기본 「말하지 않을게요」 + 「거절하기」 — 이 시트가 확인) · 받기 = 두 번 → 방이 바로 뜬다 · 답한 뒤 밑에 깔린 팀 모집 탭의 내 글 줄(「지원 n」)도 그 자리에서 고쳐진다(R2 검토가 넘긴 것) */
+      const mk = (o) => Object.assign({ activity_title: null, message: null, created_at: now, held_tokens: 0, held_free: false, other_school: '한국대학교', other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0, role: null, ended_by: null, reason: null, answered_at: null }, o);
+      st.teamExtra = [
+        { id: 33, nickname: '가람', school: '한국외국어대학교', activity_id: null, activity_title: null, title: '앱 만들 팀원', roles: ['개발', '디자인'], need: 3, joined: 1, same_school: false, price: 2, status: 'open', created_at: now, expires_at: inDays(9), mine: true, my_offer: null, room_id: null, waiting: 0 },
+        { id: 34, nickname: '가람', school: '한국외국어대학교', activity_id: null, activity_title: null, title: '지난 공모전 팀', roles: [], need: 2, joined: 2, same_school: false, price: 0, status: 'closed', created_at: now, expires_at: inDays(-2), mine: true, my_offer: null, room_id: null, waiting: 0 },
+      ];
+      st.offers = [
+        mk({ id: 91, kind: 'apply', post_id: 33, post_title: '앱 만들 팀원', status: 'waiting', expires_at: inH(30), incoming: true, other_nickname: '하람', other_dept: '경영학과', other_intro: '피그마 2년 썼어요', other_wins: 1, role: '디자인', message: '디자인 맡을게요' }),
+        mk({ id: 92, kind: 'apply', post_id: 33, post_title: '앱 만들 팀원', status: 'waiting', expires_at: inH(5.5), incoming: true, other_nickname: '보람', role: '개발', message: '개발 해요' }),
+        mk({ id: 93, kind: 'apply', post_id: 33, post_title: '앱 만들 팀원', status: 'declined', reason: 'filled', expires_at: inH(-20), incoming: true, other_nickname: '다솜', role: '디자인' }),
+        mk({ id: 94, kind: 'apply', post_id: 31, post_title: '디자이너 구해요', activity_title: '표본 공모전', status: 'waiting', expires_at: inH(60), incoming: false, other_nickname: '나래', held_tokens: 3 }),
+        mk({ id: 95, kind: 'scout', post_id: 35, post_title: '영상 공모전 팀', status: 'waiting', expires_at: inH(10.5), incoming: true, other_nickname: '하늘', other_school: '서울대학교', message: '영상 맡아 주세요' }),
+      ];
+      await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(800);
+      const row33 = await textOf('#tm-body .sc-post[data-id="33"] .tm-state');
+      /* (RC-06) 새 소식의 갈 곳 — 거절·무응답 알림의 「내 지원」은 「내 모집」의 내 지원 탭으로(할 일이 더 많은 「내 팀」이 기본인 때에도) */
+      await page.evaluate(() => scNewsGo('team-mine:apply'));
+      await page.waitForTimeout(900);
+      eq(await page.evaluate(() => [currentScreen, (document.querySelector('#cmine-body .sc-subtab[aria-selected="true"]') || {}).id]), ['cmine', 'tm-mtab-apply'],
+        '🔴 (RC-06) 새 소식 「… 거절됐어요 · 내 지원」 → 「내 모집」의 「내 지원」 탭이 골라진 채 열린다(기본은 할 일 2 인 「내 팀」)');
+      if (await page.$('#screen-cmine:not([hidden]) .sub-back')) await page.click('#screen-cmine .sub-back');
+      await page.waitForTimeout(500);
+      await page.click('.sc-slot [data-tm="mine"]');
+      await page.waitForTimeout(900);
+      const team = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll('#tm-mpane .tm-mcard')];
+        const g = cards[0] && cards[0].querySelector('.tm-apps');
+        return [[...document.querySelectorAll('#cmine-body .sc-subtab')].map((t) => t.textContent.replace(/\s+/g, ' ').trim() + (t.getAttribute('aria-selected') === 'true' ? '*' : '')),
+          cards.map((c) => c.querySelector('.sc-post-title').textContent), cards[0] && cards[0].querySelector('[data-tm="apps-toggle"]').textContent.replace(/\s+/g, ' ').trim(),
+          g ? [...g.querySelectorAll(':scope > [role="list"] > .tm-offer')].map((o) => o.dataset.offer) : null, g ? ((g.querySelector('.tm-past summary') || {}).textContent || '') : null,
+          g ? ((g.querySelector('.tm-offer[data-offer="92"] .tm-due') || {}).textContent || '') : null, g ? !!g.querySelector('.tm-offer[data-offer="92"] .tm-due.urgent') : null,
+          g ? ((g.querySelector('.tm-offer[data-offer="91"]') || {}).textContent || '').replace(/\s+/g, ' ') : null, cards[1] ? !!(cards[1].querySelector('.tm-apps') || {}).hidden : null,
+          cards[1] ? ((cards[1].querySelector('.tm-row-top') || {}).textContent || '').replace(/\s+/g, ' ').trim() : null];
+      });
+      eq([row33, team.slice(0, 7), /피그마 2년 썼어요/.test(team[7] || '') && /디자인/.test(team[7] || '') && /경영학과/.test(team[7] || '') && /합격 인증 1/.test(team[7] || ''), team[8], team[9]],
+        ['내 글 · 지원 2', [['내 팀 할 일 2*', '내 지원 할 일 1'], ['앱 만들 팀원', '지난 공모전 팀'], '지원자 2', ['92', '91'], '지난 신청 1', '5시간 안에 답', true], true, true, '마감2/2명'],
+        '🔴 (RC-05) 「내 모집」 — 탭 「내 팀 2 · 내 지원 1」(할 일 · 할 일이 있는 탭이 먼저) · 답할 것이 있는 내 글 카드가 먼저 · 「지원자 2」 · 그 글 신청만 기한 가까운 순(5시간 → 30시간 · 하루 안 빨강 「5시간 안에 답」) · 끝난 것은 「지난 신청 1」로 접힘 · 지원자 줄에 맡을 역할·카드 소개·학과·합격 인증 · 할 일 없는 닫힌 글은 접힌 채(「마감 · 2/2명」)', team);
+      /* 탭은 화살표로 옮긴다(WAI-ARIA · 위 탭과 같은 손잡이) — 내 지원: 받은 영입 제안(할 일) → 보낸 지원(기다림 · 거두기) */
+      await page.focus('#tm-mtab-team');
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(300);
+      const apply = await page.evaluate(() => [document.activeElement && document.activeElement.id, document.getElementById('tm-mtab-apply').getAttribute('aria-selected'), document.getElementById('tm-mpane').getAttribute('aria-labelledby'),
+        [...document.querySelectorAll('#tm-mpane .tm-offer')].map((o) => [o.dataset.offer, (o.querySelector('.tm-offer-who .sc-tag') || {}).textContent, !!o.querySelector('[data-tm="answer"]'), !!o.querySelector('[data-tm="cancel"]')]),
+        ((document.querySelector('#tm-mpane .tm-offer[data-offer="95"] .tm-due') || {}).textContent || '')]);
+      eq(apply, ['tm-mtab-apply', 'true', 'tm-mtab-apply', [['95', '영입 제안', true, false], ['94', '지원', false, true]], '10시간 안에 답'],
+        '🔴 (RC-05) 「내 지원」 — 화살표로 옮긴다(초점 · 고른 탭) · 받은 영입 제안(할 일 · 「10시간 안에 답」 · 받기/거절) → 보낸 지원(기다림 · 거두기)');
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForTimeout(300);
+      /* 거절 — 까닭 시트 */
+      await page.click('#tm-mpane .tm-offer[data-offer="92"] [data-tm="decline"]');
+      await page.waitForTimeout(400);
+      const dsheet = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), [...document.querySelectorAll('#tm-dreason .chip')].map((c) => c.textContent + (c.classList.contains('active') ? '*' : '')),
+        ((document.querySelector('#detail-sheet [data-tm="decline-send"]') || {}).textContent || '').trim()]);
+      const a0 = rpcs('team_offer_answer').length;
+      if (await page.$('#tm-dreason .chip[data-v="schedule"]')) {   // 시트가 없으면(바로 거절하던 옛 꼴) 넘어지지 않고 아래 대조가 빨개진다
+        await page.click('#tm-dreason .chip[data-v="schedule"]');
+        await page.click('#detail-sheet [data-tm="decline-send"]');
+      }
+      await page.waitForTimeout(900);
+      const declined = await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'),
+        [...document.querySelectorAll('#cmine-body .sc-subtab')].map((t) => t.textContent.replace(/\s+/g, ' ').trim()),
+        ((document.querySelector('#tm-mpane .tm-offer[data-offer="92"] .tm-word') || {}).textContent || ''), ((document.querySelector('#tm-mpane .tm-mcard .tm-past summary') || {}).textContent || ''),
+        ((document.querySelector('#tm-body .sc-post[data-id="33"] .tm-state') || {}).textContent || '').trim(), document.activeElement && (document.activeElement.dataset.tm || document.activeElement.dataset.offer || document.activeElement.id)]);
+      eq([dsheet, rpcs('team_offer_answer').length - a0, (lastRpc('team_offer_answer') || {}).body, declined],
+        [['거절', ['자리가 찼어요', '일정이 안 맞아요', '찾는 역할과 달라요', '말하지 않을게요*'], '거절하기'], 1, { p_offer: 92, p_accept: false, p_reason: 'schedule' },
+          [false, ['내 팀 할 일 1', '내 지원 할 일 1'], '거절함 · 일정이 안 맞아요', '지난 신청 2', '내 글 · 지원 1', 'apps-toggle']],
+        '🔴 (RC-12) 거절 = 까닭 시트(칩 하나 · 기본 「말하지 않을게요」 · 「거절하기」가 확인) · 보내는 칸 {p_offer, p_accept:false, p_reason} · 그 줄은 「거절함 · 일정이 안 맞아요」로 「지난 신청」에 · 탭 숫자 · 밑에 깔린 팀 모집 탭 내 글 줄도 「지원 1」로(그 줄만) · 초점은 그 카드의 「지원자」 단추로', declined);
+      /* 받기 — 두 번(첫 누름은 글자만 · 낭독기에도) · 두 번째에 한 번 보내고 방이 바로 뜬다 */
+      await page.click('#tm-mpane .tm-offer[data-offer="91"] [data-tm="answer"]');
+      await page.waitForTimeout(200);
+      const arm = [await textOf('#tm-mpane .tm-offer[data-offer="91"] [data-tm="answer"]'), rpcs('team_offer_answer').length - a0];
+      await page.click('#tm-mpane .tm-offer[data-offer="91"] [data-tm="answer"]');
+      await page.waitForTimeout(1200);
+      const acc = await page.evaluate(() => [(document.getElementById('sc-room') || { dataset: {} }).dataset.room || null, currentScreen, ((document.querySelector('#tm-body .sc-post[data-id="33"] .tm-state') || {}).textContent || '').trim()]);
+      eq([arm, (lastRpc('team_offer_answer') || {}).body, acc], [['한 번 더 누르면 받아요', 1], { p_offer: 91, p_accept: true }, ['41', 'cmine', '내 글']],
+        '🔴 (RC-12 · S13) 받기는 두 번 — 첫 누름은 글자만(요청 0) · 두 번째에 {p_offer, p_accept:true} 한 번 · 그 팀 방이 바로 뜬다 · 밑의 내 글 줄은 기다리는 지원이 없어 「내 글」');
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      await page.click('#screen-cmine .sub-back');
+      await page.waitForTimeout(500);
+      st.teamExtra = null; st.offers = null;
+      await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(700);
+    }
     /* 공고 시트에 붙는 줄 — 실제 장학 시트를 열어 본다 */
     const schId = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); if (s) openDetail(s.id); return s ? s.id : null; });
     await page.waitForTimeout(800);
@@ -192,7 +452,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
     {
       /* (BD-05 · S13) 「전체 보기」 → 공고 모아 보기 화면(#screen-cref · 재설계 R4) — 그 공고로 묻는다 · 머리 = 공고 이름(앱 자료) · 둘째 줄 「이야기」 · 줄 = 피드 줄(섞인 목록 — 게시판 이름) ·
          아래 탭은 보이고 「커뮤니티」 켜짐 · 쓰기 알약 「이야기 쓰기」(→ 공고 이야기 쓰기 화면 · 그 공고가 붙는다) · ‹ = 그 공고 시트(다시 뜬다) · 돌아온 커뮤니티의 알약은 그 탭의 것.
-         🔴 전에는 커뮤니티 탭(공고 칩)으로 가 아래 탭이 바뀌고 공고로 돌아갈 길이 없었다 */
+         🔴 전에는 커뮤니티 탭(공고 칩)으로 가 아래 탭이 바뀌고 공고로 돌아갈 길이 없었다 · 장학 공고는 글자 탭이 없다(팀원 모집은 활동 공고에만 · R5) */
       await page.waitForTimeout(2700);   // 앞 알림이 내려가야 쓰기 알약이 보인다
       const r0 = received.length;
       await page.evaluate(() => { const s = document.getElementById('detail-sheet'); s.scrollTop = s.scrollHeight; });
@@ -203,7 +463,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
         const s = allScholarships().find((x) => String(x.id) === id);
         return [currentScreen, document.getElementById('cref-h').textContent === String(s && s.name), document.getElementById('cref-sub').textContent, document.getElementById('detail-sheet').classList.contains('show'),
           [...document.querySelectorAll('#cref-list .sc-post')].map((b) => [b.dataset.id, (b.querySelector('.sc-row-ctx') || {}).textContent || '', b.querySelectorAll('.sc-post-ref').length]),
-          document.getElementById('bottom-nav').hidden, (document.querySelector('.nav-item.active') || { dataset: {} }).dataset.nav, document.activeElement && document.activeElement.id];
+          document.getElementById('bottom-nav').hidden, (document.querySelector('.nav-item.active') || { dataset: {} }).dataset.nav, document.activeElement && document.activeElement.id, document.querySelectorAll('#cref-body .sc-subtab').length];
       }, String(schId));
       const fab = await page.evaluate(() => { const f = document.getElementById('sc-fab'); return [!f.hidden && getComputedStyle(f).display !== 'none', f.textContent]; });
       /* 누를 것이 없으면(되돌아간 판) 넘어지지 않고 아래 대조가 빨개진다 */
@@ -218,8 +478,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       const back = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), (document.querySelector('#detail-sheet .sc-attach') || { dataset: {} }).dataset.refKind || null,
         document.getElementById('sc-fab').textContent]);
       eq([asked, cref, fab, write, atRef, back],
-        [true, ['cref', true, '이야기', false, [['11', '자유게시판', 0]], false, 'community', 'cref-h'], [true, '이야기 쓰기'], ['cwrite', '공고 이야기', true], ['cref', '이야기 쓰기'], ['community', true, 'scholarship', '모집 글 쓰기']],
-        '🔴 (BD-05) 「전체 보기」 → 공고 모아 보기 화면(그 공고로 묻는다 · 머리 = 공고 이름 · 「이야기」 · 줄 맨 위 게시판 이름 · 줄마다 같은 공고 이름을 되풀이하지 않는다 · 아래 탭 「커뮤니티」 · 초점은 제목) · 알약 「이야기 쓰기」 → 공고 이야기 쓰기(그 공고) · 돌아오면 알약은 다시 「이야기 쓰기」 · ‹ 로 그 공고 시트가 다시 뜨고 커뮤니티 알약은 그 탭의 것');
+        [true, ['cref', true, '이야기', false, [['11', '자유게시판', 0]], false, 'community', 'cref-h', 0], [true, '이야기 쓰기'], ['cwrite', '공고 이야기', true], ['cref', '이야기 쓰기'], ['community', true, 'scholarship', '모집 글 쓰기']],
+        '🔴 (BD-05) 「전체 보기」 → 공고 모아 보기 화면(그 공고로 묻는다 · 머리 = 공고 이름 · 「이야기」 · 줄 맨 위 게시판 이름 · 줄마다 같은 공고 이름을 되풀이하지 않는다 · 아래 탭 「커뮤니티」 · 초점은 제목 · 장학 공고는 탭 없음) · 알약 「이야기 쓰기」 → 공고 이야기 쓰기(그 공고) · 돌아오면 알약은 다시 「이야기 쓰기」 · ‹ 로 그 공고 시트가 다시 뜨고 커뮤니티 알약은 그 탭의 것');
     }
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
@@ -232,6 +492,53 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
     });
     await page.waitForTimeout(900);
     ok(!!actUrl && /팀원 모집/.test(await page.innerText('#detail-sheet .sc-attach').catch(() => '')) && await page.isVisible('#detail-sheet [data-tm="ref-compose"]'), '🔴 활동 시트에는 「팀원 모집」 줄과 「팀원 모집 글 쓰기」가 붙는다', actUrl);
+    {
+      /* 🔴 (D18 승인 화면) 활동 시트 아래 「팀원 모집」 줄은 그대로 — 머리 「팀원 모집」(숫자 없음) · 줄 둘째 줄 「닉네임 · 학교 · n명 찾는 중」 · 옅은 글자(--text-weak) ·
+         (RC-08 · R5) 바뀐 것은 누르면 가는 곳 — 줄 → 그 모집 글 화면(시트는 내려가고 ‹ = 그 활동 시트, 보던 자리) */
+      const look = await page.evaluate(() => {
+        const sec = [...document.querySelectorAll('#detail-sheet .sc-attach-sec')].find((s) => /팀원 모집/.test((s.querySelector('.sc-h') || {}).textContent || ''));
+        const row = sec && sec.querySelector('.sc-attach-row[data-tm="open"]');
+        const hex = getComputedStyle(document.documentElement).getPropertyValue('--text-weak').trim();
+        const rgb = hex.replace(/^#(..)(..)(..)$/, (m, r, g, b) => `rgb(${parseInt(r, 16)}, ${parseInt(g, 16)}, ${parseInt(b, 16)})`);
+        return sec ? [sec.querySelector('.sc-h').textContent, row ? row.querySelector('small').textContent.trim() : null, row ? getComputedStyle(row.querySelector('small')).color === rgb : null] : null;
+      });
+      await page.evaluate(() => { const s = document.getElementById('detail-sheet'); s.scrollTop = s.scrollHeight; });
+      await page.waitForTimeout(200);
+      const top0 = await page.evaluate(() => document.getElementById('detail-sheet').scrollTop);
+      await page.click('#detail-sheet .sc-attach-row[data-tm="open"]');
+      await page.waitForTimeout(900);
+      const mid = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), document.getElementById('cteam-h').textContent, ((document.querySelector('#cteam-body .sc-page-title') || {}).textContent || '').includes('디자이너 구해요')]);
+      await page.click('#screen-cteam .sub-back');
+      await page.waitForTimeout(1100);
+      const back = await page.evaluate(() => { const s = document.getElementById('detail-sheet'); return [currentScreen, s.classList.contains('show'), !!s.querySelector('.act-sheet'), s.scrollTop]; });
+      eq([look, mid, back.slice(0, 3), Math.abs(back[3] - top0) <= 4], [['팀원 모집', '나래 · 한국대학교 · 2명 찾는 중', true], ['cteam', false, '팀 모집', true], ['community', true, true], true],
+        '🔴 (D18 · RC-08) 활동 시트 「팀원 모집」 줄 꼴은 그대로(머리 · 「나래 · 한국대학교 · 2명 찾는 중」 · 옅은 글자) · 누르면 시트가 내려가고 모집 글 화면 · ‹ 면 그 활동 시트가 보던 자리(±4px)로', [top0, back[3]]);
+    }
+    {
+      /* (RC-08 · S13) 「팀원 모집」의 「전체 보기」 → 공고 모아 보기의 「팀원 모집」 탭(글자 탭 「이야기 · 팀원 모집」 · 그 공고의 모집 글 · 줄마다 공고 이름 되풀이 없음 · 알약 「모집 글 쓰기」) ·
+         화살표로 「이야기」 탭(그 공고 이야기 · 알약 「이야기 쓰기」) · ‹ = 그 활동 시트. 전에는 커뮤니티 팀 모집 탭으로 가서 공고로 돌아갈 길이 없었다 */
+      await page.waitForTimeout(2400);   // 앞 알림이 내려가야 쓰기 알약이 보인다
+      await page.evaluate(() => { const s = document.getElementById('detail-sheet'); s.scrollTop = s.scrollHeight; });
+      const r0 = received.length;
+      await page.click('#detail-sheet .sc-attach [data-tm="ref-all"]');
+      await page.waitForTimeout(1000);
+      const asked = received.slice(r0).some((r) => r.path === '/rest/v1/team_posts_v' && /(?:^|&)activity_id=eq\./.test(r.query) && /(?:^|&)limit=60(?:&|$)/.test(r.query));
+      const teamTab = await page.evaluate(() => [currentScreen, [...document.querySelectorAll('#cref-body .sc-subtab')].map((t) => t.textContent + (t.getAttribute('aria-selected') === 'true' ? '*' : '')), document.getElementById('cref-sub').hidden,
+        [...document.querySelectorAll('#cref-tm-list .sc-post')].map((b) => [b.dataset.id, b.querySelectorAll('.sc-row-ctx').length]), document.getElementById('sc-fab').textContent, getComputedStyle(document.getElementById('sc-fab')).display !== 'none']);
+      await page.focus('#cref-tab-team');
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForTimeout(800);
+      const talk = await page.evaluate(() => [document.activeElement && document.activeElement.id, (document.querySelector('#cref-body .sc-subtab[aria-selected="true"]') || {}).id, !!document.getElementById('cref-list'), !document.getElementById('cref-tm-list'), document.getElementById('sc-fab').textContent]);
+      await page.click('#cref-tab-team');
+      await page.waitForTimeout(700);
+      const fab2 = await page.evaluate(() => document.getElementById('sc-fab').textContent);
+      await page.click('#screen-cref .sub-back');
+      await page.waitForTimeout(1100);
+      const back = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), !!document.querySelector('#detail-sheet .act-sheet')]);
+      eq([asked, teamTab, talk, fab2, back],
+        [true, ['cref', ['이야기', '팀원 모집*'], true, [['31', 0]], '모집 글 쓰기', true], ['cref-tab-talk', 'cref-tab-talk', true, true, '이야기 쓰기'], '모집 글 쓰기', ['community', true, true]],
+        '🔴 (RC-08) 「팀원 모집 · 전체 보기」 → 공고 모아 보기 「팀원 모집」 탭(그 공고로 묻는다 · 탭 「이야기 · 팀원 모집」 · 줄에 공고 이름 되풀이 없음 · 알약 「모집 글 쓰기」) · 화살표로 「이야기」(그 공고 이야기 · 알약 「이야기 쓰기」) · 다시 「팀원 모집」 · ‹ 면 그 활동 시트');
+    }
     {
       /* 활동 시트에서 연 글 → 오른쪽으로 쓸어(TouchEvent) 돌아오면 그 활동 시트(번호가 있는 글은 번호와 주소가 달라 주소로 다시 연다) */
       await page.click('#detail-sheet .sc-attach-row[data-cm="open"]');

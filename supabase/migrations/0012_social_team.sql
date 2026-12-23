@@ -302,6 +302,10 @@ create or replace view public.team_cards_v with (security_barrier = true) as
          and (m.status = 'ok' or (m.suspended_until is not null and m.suspended_until < now())));
 
 -- 내가 보냈거나 받은 지원·제안 ③
+-- 🔴 0014(커뮤니티 재설계 R5)가 이 창의 끝에 칸을 더한다(role · ended_by · reason · answered_at). 이 파일을 그 뒤에 다시 넣으면
+--    칸이 적은 create or replace 가 막힌다(Postgres 는 창의 칸을 줄이지 못한다) — 그래서 먼저 지우고 만든다(0011 「5. 창」 머리와 같은 수법).
+--    권한은 이 파일 끝에서 다시 주고, 0014 를 다시 넣으면 칸이 돌아온다(검사 verify-social-sql.mjs [0] 이 두 바퀴 넣는다).
+drop view if exists public.team_offers_v;
 create or replace view public.team_offers_v with (security_barrier = true) as
   select o.id, o.kind, o.post_id, p.title as post_title, p.activity_title, o.message, o.status, o.created_at, o.expires_at,
     (o.to_user = auth.uid()) as incoming,

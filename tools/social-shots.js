@@ -73,7 +73,8 @@ const team = (o) => Object.assign({ school: '한국외국어대학교', same_sch
 const TEAMS = () => [
   team({ id: 31, nickname: '나래', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '편집'], need: 1, price: 3, created_at: ago(50) }),
   team({ id: 32, nickname: '다온', school: '경희대학교', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료 조사'], need: 2, joined: 1, price: 5, created_at: ago(300) }),
-  team({ id: 33, nickname: '하늘', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, price: 0, created_at: ago(900) }),
+  /* 내 글(재설계 R5) — 받은 지원 둘이 이 글에 와 있다(「내 모집」 내 팀 카드 · 목록 줄 「내 글 · 지원 2」) */
+  team({ id: 33, nickname: '가람', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, price: 0, created_at: ago(900), mine: true, waiting: 2 }),
 ];
 const gpost = (o) => Object.assign({ open_mates: false, price: 5, status: 'open', expires_at: later(60), mine: false, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 }, o);
 const GPOSTS = [
@@ -122,13 +123,21 @@ const VIEWS = {
   },
   cm_comments_v: (q) => COMMENTS.filter((c) => String(c.post_id) === (eqOf(q, 'post_id') || '11')),
   cm_ref_counts_v: () => [],
-  team_posts_v: (q) => { const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'); return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id)); },
+  team_posts_v: (q) => { const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'), mine = /(?:^|&)mine=is\.true(?:&|$)/.test(q); return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id) && (!mine || t.mine)); },
   team_post_counts_v: () => st.actIds.map((id, i) => ({ activity_id: id, posts: i === 0 ? 2 : 1 })),
   team_cards_v: () => [],
-  /* 받은 지원 하나 — 칩 줄 오른쪽 「내 모집 1」과 「내 모집」 화면(재설계 R2)이 빈 화면이 아니게 */
-  team_offers_v: () => [{ id: 81, kind: 'apply', post_id: 33, post_title: '교내 창업 동아리 팀원', activity_title: null, message: '디자인 툴은 피그마를 써요. 개발은 처음이에요.', status: 'waiting',
-    created_at: ago(70), expires_at: later(48), incoming: true, held_tokens: 0, held_free: false, other_nickname: '서진', other_school: '한국외국어대학교', other_dept: '경영학부', other_roles: ['디자인'],
-    other_skills: '피그마 · 일러스트', other_intro: null, other_wins: 1 }],
+  /* 「내 모집」(재설계 R2 · R5 · RC-05) — 내 팀: 내 글 33 에 받은 지원 둘(기한 가까운 것이 위 · 맡을 역할) + 지난 신청 하나 · 내 지원: 받은 영입 제안 하나 + 보낸 지원 하나(32) + 지난 것 하나 */
+  team_offers_v: () => {
+    const o = (x) => Object.assign({ activity_title: null, message: null, created_at: ago(70), held_tokens: 0, held_free: false, other_school: '한국외국어대학교', other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0, role: null, ended_by: null, reason: null, answered_at: null }, x);
+    return [
+      o({ id: 81, kind: 'apply', post_id: 33, post_title: '교내 창업 동아리 팀원', message: '디자인 툴은 피그마를 써요. 개발은 처음이에요.', status: 'waiting', expires_at: later(48), incoming: true, other_nickname: '서진', other_dept: '경영학부', other_roles: ['디자인'], other_skills: '피그마 · 일러스트', other_wins: 1, role: '디자인' }),
+      o({ id: 83, kind: 'apply', post_id: 33, post_title: '교내 창업 동아리 팀원', message: '안드로이드 앱을 하나 만들어 봤어요.', status: 'waiting', created_at: ago(200), expires_at: later(5.5), incoming: true, other_nickname: '보람', other_dept: '컴퓨터공학부', other_intro: '코틀린으로 동아리 앱을 만들었어요.', role: '개발' }),
+      o({ id: 84, kind: 'apply', post_id: 33, post_title: '교내 창업 동아리 팀원', status: 'declined', reason: 'filled', created_at: ago(3000), expires_at: ago(1000), answered_at: ago(2000), incoming: true, other_nickname: '다솜', role: '디자인' }),
+      o({ id: 87, kind: 'scout', post_id: 35, post_title: '교내 해커톤 팀', message: '카드 보고 연락드려요. 발표 맡아 주실 수 있을까요?', status: 'waiting', created_at: ago(120), expires_at: later(20), incoming: true, other_nickname: '하늘' }),
+      o({ id: 85, kind: 'apply', post_id: 32, post_title: '마케팅 공모전 같이 나가실 분', activity_title: st.actTitle || '본보기 공모전', message: '자료 조사 맡을게요.', status: 'waiting', created_at: ago(30), expires_at: later(60), incoming: false, held_tokens: 2, other_nickname: '다온', other_school: '경희대학교', role: '자료 조사' }),
+      o({ id: 88, kind: 'apply', post_id: 36, post_title: 'UX 공모전 팀', status: 'declined', reason: 'schedule', created_at: ago(5000), expires_at: ago(3000), answered_at: ago(4000), incoming: false, held_tokens: 2, other_nickname: '유나' }),
+    ];
+  },
   rooms_v: () => ROOMS,
   room_members_v: () => [{ no: 1, nickname: '나래', school: '한국외국어대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
   room_messages_v: (q) => { const after = Number((q.match(/id=gt\.(\d+)/) || [])[1] || 0); return MSGS().filter((m) => m.id > after); },
@@ -309,19 +318,33 @@ function serve(dir) {
     await page.waitForTimeout(500);
 
     await step(page, '08-team-list', () => tab(page, '팀 모집'));
-    /* 「내 모집 ›」 → 「내 모집」 화면(#screen-cmine · 재설계 R2 — 옛 「받은·보낸 신청」 칩) */
+    /* 「내 모집 ›」 → 「내 모집」 화면(#screen-cmine · 재설계 R2 — 옛 「받은·보낸 신청」 칩 · R5 — 글자 탭 「내 팀 · 내 지원」 · 내 글 카드 + 그 글의 신청) */
     await step(page, '23-team-mine', () => page.click('.sc-slot [data-tm="mine"]'));
+    /* (재설계 R5 · RC-05) 「내 지원」 탭 — 받은 영입 제안(할 일) → 보낸 지원(기다림 · 거두기) → 지난 신청(접힘) */
+    await step(page, '31-team-mine-apply', () => page.click('#tm-mtab-apply'));
+    await page.click('#tm-mtab-team').catch(() => {});
+    await page.waitForTimeout(400);
+    /* (RC-12) 거절은 까닭 시트 — 칩 하나(기본 「말하지 않을게요」) + 「거절하기」 */
+    await step(page, '32-team-decline', () => page.click('#tm-mpane .tm-offer [data-tm="decline"]'));
+    await closeSheets(page);
     await page.click('#screen-cmine .sub-back').catch(() => {});
     await page.waitForTimeout(500);
-    await step(page, '09-team-apply', () => page.click('[data-tm="apply"]'));
+    /* (RC-01) 목록 줄을 누르면 모집 글 화면(#screen-cteam — 이름표-값 · 본문 전체 · 아래 행동 막대) · 지원은 그 막대에서(RC-03) */
+    await step(page, '30-team-post', () => page.click('#tm-body .sc-post[data-id="31"]'));
+    await step(page, '09-team-apply', () => page.click('#cteam-foot [data-tm="apply"]'));
     await closeSheets(page);
     /* 모자랄 때 그 자리(재설계 R3 · W07) — 지원 시트를 닫지 않고 「n개 모자라요 · 토큰 받는 법 ›」 */
     st.free = 1;
-    await step(page, '26-team-apply-short', async () => { await page.evaluate(() => scLoadWallet()); await page.click('[data-tm="apply"]'); });
+    await step(page, '26-team-apply-short', async () => { await page.evaluate(() => scLoadWallet()); await page.click('#cteam-foot [data-tm="apply"]'); });
     await closeSheets(page);
     st.free = 37;
     await page.evaluate(() => scLoadWallet());
+    await page.click('#screen-cteam .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
     await step(page, '10-team-compose', () => page.click('#sc-fab'));
+    /* (RC-07) 커뮤니티에서도 공고를 붙인다 — 「공고 고르기 ›」 → 고르기 시트(갈래 칩 · 이름 찾기 · 저장한 것만) */
+    await step(page, '33-team-pick', () => page.click('#tm-ref-row [data-tm="ref-pick"]'));
+    await closeSheets(page);
     await page.click('#screen-cwrite .sub-back').catch(() => {});
     await page.waitForTimeout(500);
 
@@ -357,6 +380,10 @@ function serve(dir) {
       });
       /* 「이야기」의 「전체 보기」 → 공고 모아 보기 화면(재설계 R4 · BD-05 — ‹ = 이 공고 시트 · 쓰기 알약 「이야기 쓰기」) */
       await step(page, '28-ref-screen', () => page.click('#detail-sheet .sc-attach [data-cm="ref-all"]'));
+      await page.click('#screen-cref .sub-back').catch(() => {});
+      await page.waitForTimeout(800);
+      /* (재설계 R5 · RC-08) 「팀원 모집」의 「전체 보기」 → 같은 화면의 「팀원 모집」 탭(그 공고의 모집 글 · 알약 「모집 글 쓰기」) */
+      await step(page, '34-ref-team', () => page.click('#detail-sheet .sc-attach [data-tm="ref-all"]'));
       await page.click('#screen-cref .sub-back').catch(() => {});
       await page.waitForTimeout(800);
       await closeSheets(page);

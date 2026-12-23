@@ -37,6 +37,7 @@ const cm = {
   atKey: '',
   flash: null,        // 방금 올린 글 번호 — 그 목록(또는 공고 시트 「이야기」 · 공고 모아 보기)에서 그 줄 제목을 2초 강조(S7 · BD-10 · scFlash)
   refView: null,      // 공고 모아 보기 화면(#screen-cref · BD-05) { key, ref, posts, err, seq }
+  refTabs: {},        // 공고 모아 보기의 고른 탭(공고마다 'talk' · 'team' — 활동 공고만 · 재설계 R5 · RC-08)
   /* 이 기기에 기억하는 것(계정마다 · scStoreGet/scStoreSet — 막힌 기기에서도 이 세션 동안은 이 사본이 지킨다) · 사본은 memFor 계정 것(cmMemCheck) */
   memFor: null,
   pins: null,         // 칩 줄에 고정한 게시판 번호들(BD-02)
@@ -384,36 +385,67 @@ function cmReqDismiss(b) {
    공고 시트 「이야기」의 「전체 보기」가 연다 · ‹ = 그 공고 시트(보던 자리 — scNav 가 떠 있던 시트를 다시 여는 법을 적는다).
    🔴 전에는 커뮤니티 탭(공고 칩)으로 가 아래 탭이 바뀌고 공고로 돌아갈 길이 없었다(synthesis S13).
    머리 = 공고 이름(🔴 앱 자료 — 공고 시트가 붙일 때 앱 자료에서 적은 이름 · 서버 ref_title 이 아니다) · 둘째 줄 「이야기」 · 줄 = S3 피드 줄(섞인 목록 — 게시판 이름) ·
-   쓰기는 가운데 알약 「이야기 쓰기」(scFabAction). ⚠️ 활동 공고의 「팀원 모집」 글자 탭은 팀 모집 단계(RC-08)에서 이 화면에 더한다 */
-function cmRefOpen(ref, from) {
+   쓰기는 가운데 알약 「이야기 쓰기」(scFabAction).
+   (재설계 R5 · RC-08 · S13) 활동 공고는 글자 탭 둘 「이야기 · 팀원 모집」(장학 공고는 이야기만 — 팀원 모집은 활동 공고에만 · 둘째 줄 「이야기」는 탭이 없을 때만) ·
+   공고 시트 「팀원 모집」의 「전체 보기」는 팀원 모집 탭으로 연다 · 그 탭의 칸은 social-team.js tmRefDraw 가 채우고 알약은 「모집 글 쓰기」 · 고른 탭은 공고마다 기억(이 세션) */
+function cmRefKey(ref) { return `ref:${ref.kind}:${ref.id}`; }
+function cmRefTab(ref) { return ref && ref.kind === 'activity' && cm.refTabs && cm.refTabs[cmRefKey(ref)] === 'team' ? 'team' : 'talk'; }
+function cmRefOpen(ref, from, tab) {
   if (!ref || !ref.kind || !ref.id) return;
   const r = { kind: String(ref.kind), id: String(ref.id), title: String(ref.title || '') };
-  scNav('cref', { key: `ref:${r.kind}:${r.id}`, draw: (o) => cmRefDraw(r, o), from });
+  if (!cm.refTabs) cm.refTabs = {};
+  cm.refTabs[cmRefKey(r)] = r.kind === 'activity' && tab === 'team' ? 'team' : 'talk';
+  scNav('cref', { key: cmRefKey(r), draw: (o) => cmRefDraw(r, o), from });
+}
+/* 탭 줄(활동 공고만) — 고른 칸만 Tab 차례 · 화살표는 social.js 의 탭 손잡이(.sc-subtabs) */
+function cmRefTabsHtml(tab) {
+  return `<div class="sc-subtabs" role="tablist" aria-label="공고 모아 보기">${[['talk', '이야기'], ['team', '팀원 모집']].map(([k, l]) =>
+    `<button type="button" role="tab" id="cref-tab-${k}" class="sc-subtab${tab === k ? ' active' : ''}" aria-selected="${tab === k}" aria-controls="cref-pane" tabindex="${tab === k ? 0 : -1}" data-cm="ref-tab" data-v="${k}">${l}</button>`).join('')}</div>`;
 }
 async function cmRefDraw(ref, o) {
   const opts = o || {};
-  const key = `ref:${ref.kind}:${ref.id}`;
+  const key = cmRefKey(ref);
   const known = cmRefResolver()(ref.kind, ref.id);
-  scPageHead('cref', (known && known.name) || ref.title || '공고 이야기', '이야기');
+  const tabbed = ref.kind === 'activity';
+  const tab = cmRefTab(ref);
+  scPageHead('cref', (known && known.name) || ref.title || '공고 이야기', tabbed ? '' : '이야기');
   if (!cm.refView || cm.refView.key !== key) cm.refView = { key, ref, posts: null, err: null, seq: 0 };
   const v = cm.refView;
   const body = document.getElementById('cref-body');
-  const had = Array.isArray(v.posts) && !v.err;
-  if (body && !(opts.quiet && had)) body.innerHTML = scSkel(4);
+  if (!body) return;
+  /* 판 — (활동 공고) 탭 줄 + 칸 하나. 당겨서 새로고침(quiet)은 판을 두고 칸만 다시 받는다 */
+  if (!document.getElementById('cref-pane') || !opts.quiet || !!body.querySelector('.sc-subtabs') !== tabbed) {
+    body.innerHTML = `${tabbed ? cmRefTabsHtml(tab) : ''}<div id="cref-pane"${tabbed ? ` role="tabpanel" aria-labelledby="cref-tab-${tab}"` : ''}></div>`;
+  }
   if (typeof scDrawFab === 'function') scDrawFab();
+  if (tab === 'team' && typeof tmRefDraw === 'function') { v.seq = (v.seq || 0) + 1; return tmRefDraw(ref, opts); }
+  const pane = document.getElementById('cref-pane');
+  const had = Array.isArray(v.posts) && !v.err;
+  if (pane && !(opts.quiet && had && pane.querySelector('#cref-list'))) pane.innerHTML = scSkel(4);
   const seq = v.seq = (v.seq || 0) + 1;
   const [res] = await Promise.all([
     scList('cm_posts_v', `select=${CM_POST_COLS}&limit=50&status=eq.open&ref_kind=eq.${encodeURIComponent(ref.kind)}&ref_id=eq.${encodeURIComponent(ref.id)}&order=id.desc`),
     cm.boards ? null : cmLoadBoards(),   // 학교가 섞이는 게시판인지(줄의 학교 이름) · 쓰기 알약
   ]);
-  if (v.seq !== seq || cm.refView !== v || typeof currentScreen === 'undefined' || currentScreen !== 'cref') return;
+  if (v.seq !== seq || cm.refView !== v || typeof currentScreen === 'undefined' || currentScreen !== 'cref' || cmRefTab(ref) !== 'talk') return;
   if (!res.ok && opts.quiet && had) { toast(scErrText(res)); return; }   // 당겨서 새로고침이 못 받았다 — 알던 목록을 비우지 않는다(R3 · 못 받음을 굳히지 않는다)
   v.err = res.ok ? null : res;
   v.posts = res.ok && Array.isArray(res.json) ? res.json : [];
-  if (body) body.innerHTML = v.err ? scLoadFail(v.err) : `<div id="cref-list">${cmListHtml(v.posts, { mixed: true, ref: true, empty: '아직 이야기가 없어요' })}</div>`;
+  const box = document.getElementById('cref-pane');
+  if (box) box.innerHTML = v.err ? scLoadFail(v.err) : `<div id="cref-list">${cmListHtml(v.posts, { mixed: true, ref: true, empty: '아직 이야기가 없어요' })}</div>`;
   if (cm.flash) { const el = document.querySelector(`#cref-list .sc-post[data-id="${Number(cm.flash)}"]`); if (el) { appScrollTo(0); scFlash(el); cm.flash = null; } }
   if (typeof scDrawFab === 'function') scDrawFab();
   if (opts.scroll != null) appScrollTo(opts.scroll);
+}
+/* 탭을 바꾼다 — 그 칸만 새로 받고 알약 글자를 바꾼다(이야기 쓰기 ↔ 모집 글 쓰기) · 초점은 고른 탭에 남는다 */
+function cmRefTabPick(b) {
+  const v = cm.refView;
+  if (!v || !v.ref || b.getAttribute('aria-selected') === 'true') return;
+  if (!cm.refTabs) cm.refTabs = {};
+  cm.refTabs[cmRefKey(v.ref)] = b.dataset.v === 'team' ? 'team' : 'talk';
+  cmRefDraw(v.ref, {});
+  const t = document.getElementById('cref-tab-' + cmRefTab(v.ref));
+  if (t) t.focus({ preventScroll: true });
 }
 
 /* ---------------- 글 보기 ---------------- */
@@ -1058,7 +1090,8 @@ function cmClick(b) {
     if (input) input.focus();   // 지운 ✕ 에 초점이 남지 않게 — 쓰던 칸으로
   }
   else if (k === 'ref-compose') { const ref = cmRefOf(b); if (ref) cmCompose({ slug: 'notice-talk', ref }, b); }
-  else if (k === 'ref-all') { const ref = cmRefOf(b); if (ref) cmRefOpen(ref, b); }   // 공고 모아 보기 화면(BD-05 · ‹ = 이 공고 시트)
+  else if (k === 'ref-all') { const ref = cmRefOf(b); if (ref) cmRefOpen(ref, b, 'talk'); }   // 공고 모아 보기 화면(BD-05 · ‹ = 이 공고 시트)
+  else if (k === 'ref-tab') cmRefTabPick(b);   // 공고 모아 보기의 글자 탭 「이야기 · 팀원 모집」(RC-08)
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { CM_BOUNTIES, CM_POST_COLS, CM_DEFAULT_PINS };

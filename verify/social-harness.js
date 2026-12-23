@@ -65,6 +65,13 @@ st.delay = {}; st.refZero = false;
 /* (재설계 R4 · 게시판) refPost: 글 14 에 붙은 공고 { kind, id, title } · boardLast: 게시판 번호 → 마지막 새 글 시각(0014 cm_boards_v.last_post_at — 새 글 점) */
 st.refPost = null; st.boardLast = { 1: new Date(Date.now() - 3600000).toISOString() };
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+const inH = (h) => new Date(Date.now() + h * 3600000).toISOString();   // 앞으로 h 시간 — 답 기한 · 모집 마감(재설계 R5)
+/* 앞으로 n 날의 낮 12시(이 기기 시각) — D-day 가 자정 언저리에 돌려도 「D-n」 그대로다 */
+const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(12, 0, 0, 0); return d.toISOString(); };
+/* 모집 글 31(남의 글 · 공고 act-1 에 붙음 · 역할 디자인 · 값 3 · 닷새 뒤 마감) — 부를 때마다 만든다(내 상태는 st.applied 를 따른다) */
+const TEAM31 = () => ({ id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: st.teamBody || '기획 둘이 있어요',
+  roles: ['디자인'], need: 2, joined: 0, same_school: false, price: 3, status: 'open', created_at: now, expires_at: inDays(5), mine: false,
+  my_offer: st.applied ? (st.applied.status || 'waiting') : (st.my31 || null), room_id: null, waiting: 0 });
 const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
@@ -140,15 +147,26 @@ const VIEWS = {
     return /post_id=eq\.11\b/.test(q) ? [{ id: 21, post_id: 11, parent_id: null, body: `댓글 ${HOSTILE}`, name: '익명1', by_author: false, status: 'open', created_at: now, mine: false, accepted: false }] : [];
   },
   cm_ref_counts_v: () => [],
-  team_posts_v: () => st.noTeams ? [] : [
-    { id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: '기획 둘이 있어요', roles: ['디자인'], need: 2, joined: 0,
-      same_school: false, price: 3, status: 'open', created_at: now, expires_at: now, mine: false, my_offer: null, room_id: null, waiting: 0 },
-  ],
+  /* (재설계 R5) 진짜 창처럼 묻는 꼴을 따른다 — 번호 하나(id=eq. · 모집 글 화면) · 내 글(mine=is.true · 「내 모집」) · 그 밖은 목록(공고로 묻는 것도 31 을 준다).
+     st.teamExtra — 더할 글(내 글 · 닫힌 글 …) · 내 글의 waiting 은 지금 신청 목록에서 센다(받기·거절 뒤 그 줄이 고쳐지는지 재는 데) · st.teamBody — 31 의 본문(긴 본문) ·
+     st.applied — 31 에 지원했다(team_apply · 내 상태 waiting · 신청 목록에 보낸 지원 82) */
+  team_posts_v: (q) => {
+    if (st.noTeams) return [];
+    const offers = VIEWS.team_offers_v();
+    const all = [TEAM31(), ...(st.teamExtra || [])].map((p) => (p.mine ? Object.assign({}, p, { waiting: offers.filter((o) => o.post_id === p.id && o.incoming && o.kind === 'apply' && o.status === 'waiting').length }) : p));
+    const id = Number((q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1] || 0);
+    if (id) return all.filter((p) => p.id === id);
+    if (/(?:^|&)mine=is\.true(?:&|$)/.test(q)) return all.filter((p) => p.mine);
+    return all;
+  },
   team_post_counts_v: () => [{ activity_id: 'act-1', posts: 2 }],
   team_cards_v: () => [],
-  /* 받은 지원 하나(답할 것 — 칩 줄 오른쪽 「내 모집 1」 · 재설계 R2) */
-  team_offers_v: () => st.offers || [{ id: 81, kind: 'apply', post_id: 32, post_title: '기획자 구해요', activity_title: null, message: '디자인 가능해요', status: 'waiting', created_at: now, expires_at: now,
-    incoming: true, held_tokens: 0, held_free: false, other_nickname: '하람', other_school: '한국대학교', other_dept: null, other_roles: ['디자인'], other_skills: null, other_intro: null, other_wins: 0 }],
+  /* 받은 지원 하나(답할 것 — 칩 줄 오른쪽 「내 모집 1」 · 재설계 R2) · (R5) 답 기한은 앞으로(지난 기한이면 답할 것이 아니다 — 서버가 곧 만료로 적는다) · 31 에 지원했으면 보낸 지원 82 */
+  team_offers_v: () => [...(st.offers || [{ id: 81, kind: 'apply', post_id: 32, post_title: '기획자 구해요', activity_title: null, message: '디자인 가능해요', status: 'waiting', created_at: now, expires_at: inH(48),
+    incoming: true, held_tokens: 0, held_free: false, other_nickname: '하람', other_school: '한국대학교', other_dept: null, other_roles: ['디자인'], other_skills: null, other_intro: null, other_wins: 0, role: '디자인', ended_by: null, reason: null, answered_at: null }]),
+    ...(st.applied ? [{ id: 82, kind: 'apply', post_id: 31, post_title: `디자이너 구해요 ${HOSTILE}`, activity_title: '표본 공모전', message: st.applied.message, status: st.applied.status || 'waiting', created_at: now, expires_at: st.applied.expires || inH(70),
+      incoming: false, held_tokens: 3, held_free: false, other_nickname: '나래', other_school: '한국대학교', other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0,
+      role: st.applied.role, ended_by: st.applied.ended_by || null, reason: st.applied.reason || null, answered_at: null }] : [])],
   /* 읽으면(room_read) 진짜 서버처럼 안 읽은 수가 0 이 된다 · st.noRooms 면 방이 하나도 없다(대화 목록의 빈 꼴) */
   rooms_v: () => (st.noRooms ? [] : [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: st.read41 ? 0 : 1, closed_at: null },
     { id: 42, kind: 'gating', ref_id: 61, title: '3:3 학팅', people: 6, last_body: null, last_at: null, last_mine: false, unread: 0, closed_at: null }]),   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다
@@ -205,7 +223,16 @@ const RPC = {
   gating_me: () => st.gating,
   gating_profile_save: (b) => { st.gating = { gender: b.p_gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none' }; return null; },
   post_vote: (b) => { st.votes[b.p_id] = !st.votes[b.p_id]; const p = b.p_id === 11 ? POST11 : fillerPost(b.p_id); return p.like_count + (st.votes[b.p_id] ? 1 : 0); },
-  post_create: () => { st.newPost = true; return 77; }, team_apply: () => 81, gating_seat_answer: (b) => (b.p_accept && Number(b.p_seat) === 91 ? 99 : null), claim_submit: () => 91, room_send: (b) => { st.sent = b.p_body; return 52; }, token_unlock: () => { st.unlocked = true; return true; },
+  post_create: () => { st.newPost = true; return 77; },
+  /* (재설계 R5) 팀 모집 — 진짜 서버처럼 상태가 남는다: 31 에 지원하면 보낸 지원 82(대기) · 거두면 cancelled/sender · 답하면 그 신청의 상태(거절은 까닭 · 받으면 방 41) */
+  team_apply: (b) => { if (Number(b.p_post) === 31) st.applied = { message: b.p_message || null, role: b.p_role || null }; return 82; },
+  team_offer_cancel: (b) => { if (st.applied && Number(b.p_offer) === 82) st.applied = Object.assign({}, st.applied, { status: 'cancelled', ended_by: 'sender' }); return null; },
+  team_offer_answer: (b) => {
+    const o = (st.offers || []).find((x) => Number(x.id) === Number(b.p_offer));
+    if (o) Object.assign(o, b.p_accept ? { status: 'accepted', answered_at: now } : { status: 'declined', reason: b.p_reason || 'none', answered_at: now });
+    return b.p_accept ? 41 : null;
+  },
+  gating_seat_answer: (b) => (b.p_accept && Number(b.p_seat) === 91 ? 99 : null), claim_submit: () => 91, room_send: (b) => { st.sent = b.p_body; return 52; }, token_unlock: () => { st.unlocked = true; return true; },
   room_read: (b) => { if (Number(b.p_room) === 41) st.read41 = true; return null; },
   gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
 };
@@ -394,6 +421,6 @@ async function runSocial(opts, body) {
 }
 
 module.exports = {
-  fs, path, ROOT, ok, eq, UID, TOKEN, HOSTILE, RRN, ACCOUNT, STUDENT_ID, PHONE, SEED, received, st, ago, now, pv, social, rpcs, lastRpc, boardsReq,
+  fs, path, ROOT, ok, eq, UID, TOKEN, HOSTILE, RRN, ACCOUNT, STUDENT_ID, PHONE, SEED, received, st, ago, inH, inDays, now, pv, social, rpcs, lastRpc, boardsReq,
   VIEWS, RPC, startFake, setStr, APP_COPIES, dropAppCopies, makeAppCopy, serve, PNG, swipeDown, swipeRight, FILL, sentChecks, runSocial,
 };

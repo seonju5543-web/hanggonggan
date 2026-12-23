@@ -157,6 +157,10 @@ const SC_ERR = [
   [/need_gating_profile|not_ready/, '과팅 프로필을 먼저 만들어 주세요'],
   [/no_tokens/, '토큰이 모자라요'],
   [/bad_price/, '값을 다시 골라 주세요'],
+  [/declined_before/, '이 글에는 다시 지원할 수 없어요'],   // 이 글의 팀장이 거절한 지원(0014 team_apply · D23)
+  [/bad_roles/, '역할은 6개까지 골라요'],                    // 모집 글 역할 수(0012 team_roles_ok = social-team.js TM_ROLE_MAX · RC-07) — bad_role 보다 앞에(글자가 겹친다)
+  [/bad_role/, '맡을 역할을 다시 골라 주세요'],             // 그 글이 찾지 않는 역할로 지원(0014 team_apply · RC-03)
+  [/bad_reason/, '거절 까닭을 다시 골라 주세요'],           // 정해진 낱말 밖의 거절 까닭(0014 team_offer_answer · RC-12)
   [/bad_nickname/, '닉네임은 2~10자의 한글·영문·숫자로 정해 주세요'],
   [/nickname_taken/, '이미 쓰는 닉네임이에요'],
   [/not_school/, '학교 메일(ac.kr)이 아니에요'],
@@ -503,11 +507,12 @@ function scChips(group, options, picked, name, keep) {
   return `<div class="chip-group" id="${group}"${name ? ` role="group" aria-label="${esc(name)}"` : ''}${keep ? ` data-keep-chip="${esc(keep)}"` : ''}>${options.map(([v, l]) =>
     `<button type="button" class="chip ${String(v) === String(cur) ? 'active' : ''}" aria-pressed="${String(v) === String(cur)}" data-sc="pick" data-group="${group}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
 }
-/* 여러 개 고르는 칩(역할 …) — keep 이면 고른 것들을 기억한다(「|」로 이어 · 역할 이름에는 없다) */
-function scMultiChips(group, options, picked, name, keep) {
+/* 여러 개 고르는 칩(역할 …) — keep 이면 고른 것들을 기억한다(「|」로 이어 · 역할 이름에는 없다).
+   max 를 주면 그 수까지만 켜진다(RC-07 — 모집 글 역할 6개 · 서버 team_roles_ok 와 같은 수) — 넘치는 칩은 켜지지 않고 묶음 옆 「#<묶음>-max」 줄이 보이며 낭독기가 읽는다 */
+function scMultiChips(group, options, picked, name, keep, max) {
   const kept = keep ? scDraft(keep) : '';
   const on = new Set(keep && kept !== '' ? kept.split('|') : (picked || []));
-  return `<div class="chip-group" id="${group}"${name ? ` role="group" aria-label="${esc(name)}"` : ''}${keep ? ` data-keep-chip="${esc(keep)}"` : ''}>${options.map((x) =>
+  return `<div class="chip-group" id="${group}"${name ? ` role="group" aria-label="${esc(name)}"` : ''}${keep ? ` data-keep-chip="${esc(keep)}"` : ''}${max ? ` data-max="${Number(max)}"` : ''}>${options.map((x) =>
     `<button type="button" class="chip ${on.has(x) ? 'active' : ''}" aria-pressed="${on.has(x)}" data-sc="multi" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 }
 /* 칩 줄(2026-12-22 재설계 R2 · synthesis S2) — 왼쪽은 그 탭의 **보기·거르기 칩**(옆으로 밀린다) · 오른쪽은 밀리지 않는 칸(그 분야를 모아 보는 단추 하나).
@@ -683,7 +688,10 @@ function scFabAction() {
   const at = typeof currentScreen !== 'undefined' ? currentScreen : '';
   if (at === 'cref') {
     const v = typeof cm !== 'undefined' ? cm.refView : null;
-    return v && v.ref ? { key: 'ref', label: '이야기 쓰기', run: (from) => cmCompose({ slug: 'notice-talk', ref: v.ref }, from) } : null;
+    if (!v || !v.ref) return null;
+    /* 활동 공고의 「팀원 모집」 탭이면 그 공고가 붙은 「모집 글 쓰기」(재설계 R5 · RC-08) */
+    if (typeof cmRefTab === 'function' && cmRefTab(v.ref) === 'team' && typeof tmCompose === 'function') return { key: 'ref-team', label: '모집 글 쓰기', run: (from) => tmCompose(v.ref, from) };
+    return { key: 'ref', label: '이야기 쓰기', run: (from) => cmCompose({ slug: 'notice-talk', ref: v.ref }, from) };
   }
   if (sc.tab === 'board') {
     const b = typeof cmBoard === 'function' ? cmBoard(cm.pick) : null;
@@ -1922,8 +1930,9 @@ function scNewsItems() {
     const was = o && !o.incoming ? seen.tm[o.id] : null;
     if (was !== 'waiting' || !['accepted', 'declined', 'expired'].includes(o.status)) return;
     const t = String(o.post_title || '').slice(0, 24);
-    out.push({ key: `tm:${o.id}:${o.status}`, kind: 'team', go: 'team-mine',
-      text: o.status === 'accepted' ? `「${t}」 팀에 합류했어요` : o.status === 'declined' ? `「${t}」 신청이 거절됐어요` : `「${t}」 신청은 답이 없어 맡긴 것이 돌아왔어요` });
+    /* (재설계 R5 · RC-06 · S13) 받아들여졌으면 알림의 단추가 그 팀 방으로(「팀 방」) · 거절·무응답이면 「내 모집」의 「내 지원」으로 */
+    out.push(o.status === 'accepted' ? { key: `tm:${o.id}:${o.status}`, kind: 'team', go: `team-room:${Number(o.post_id)}`, label: '팀 방', text: `「${t}」 팀에 합류했어요` }
+      : { key: `tm:${o.id}:${o.status}`, kind: 'team', go: 'team-mine:apply', label: '내 지원', text: o.status === 'declined' ? `「${t}」 신청이 거절됐어요` : `「${t}」 신청은 답이 없어 맡긴 것이 돌아왔어요` });
   });
   (typeof gt !== 'undefined' && gt.mine || []).forEach((p) => {
     const was = p ? seen.gt[p.id] : null;
@@ -1997,10 +2006,13 @@ function scNewsToast(items) {
   if (!fresh.length) return;
   fresh.forEach((x) => { n.toasted[x.key] = true; });
   const top = fresh[0];
-  toast(fresh.length > 1 ? `${top.text} · 새 소식 ${fresh.length - 1}개 더` : top.text, { label: top.go === 'wallet' ? '내역' : '보기', run: () => scNewsGo(top.go) });
+  toast(fresh.length > 1 ? `${top.text} · 새 소식 ${fresh.length - 1}개 더` : top.text, { label: top.label || (top.go === 'wallet' ? '내역' : '보기'), run: () => scNewsGo(top.go) });
 }
 function scNewsGo(go) {
-  if (go === 'team-mine' && typeof tmMineOpen === 'function') { if (currentScreen !== 'community') scGoTab('team'); tmMineOpen(null); }
+  const g = String(go || '');
+  /* 합류한 팀의 방(RC-06) — 그 모집 글의 방을 연다(방 목록에 없으면 그 모집 글 화면 — 「팀 방 열기」가 방을 안다) */
+  if (/^team-room:\d+$/.test(g) && typeof tmRoomOf === 'function') { tmRoomOf(Number(g.split(':')[1]), 0, null); return; }
+  if (/^team-mine(:|$)/.test(g) && typeof tmMineOpen === 'function') { if (currentScreen !== 'community') scGoTab('team'); tmMineOpen(null, g.split(':')[1]); }
   else if (go === 'gating-mine' && typeof gtMineOpen === 'function') { if (currentScreen !== 'community') scGoTab('gating'); gtMineOpen(null); }
   else if (go === 'board-mine' && typeof cmPick === 'function') { cm.pick = 'mine'; cm.posts = null; scGoTab('board'); }
   else if (go === 'wallet') scWalletOpen(null);
@@ -2062,7 +2074,16 @@ function scClick(b) {
     if (b.closest('#cwrite-body')) scWriteSync();
   }
   else if (k === 'multi') {
+    /* 고를 수 있는 수가 정해진 묶음(data-max — 모집 글 역할 6개 · RC-07) — 넘치는 칩은 켜지지 않는다 · 묶음 옆 줄이 보이고 낭독기가 읽는다 · 하나 끄면 줄이 숨는다 */
+    const box = b.closest('.chip-group');
+    const max = box ? Number(box.dataset.max) || 0 : 0;
+    const note = max && box.id ? document.getElementById(box.id + '-max') : null;
+    if (max && !b.classList.contains('active') && box.querySelectorAll('.chip.active').length >= max) {
+      if (note) { note.hidden = false; scSay(note.textContent); }
+      return;
+    }
     b.setAttribute('aria-pressed', String(b.classList.toggle('active')));
+    if (note && box.querySelectorAll('.chip.active').length < max) note.hidden = true;
     const g = b.closest('[data-keep-chip]');
     if (g) { if (!sc.drafts) sc.drafts = {}; sc.drafts[g.dataset.keepChip] = Array.from(g.querySelectorAll('.chip.active')).map((c) => c.dataset.v).join('|'); }
     if (b.closest('#cwrite-body')) scWriteSync();
@@ -2158,11 +2179,14 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (document.visibilityState !== 'visible') return;
     if (sc.room && scRoomAlive()) scRoomPollOnce(false).then(() => scRoomSchedule());
   });
-  /* 위 글자 탭 — 화살표·Home·End 로 옮기고 옮긴 탭을 바로 고른다(WAI-ARIA 탭 · 고른 칸만 Tab 차례 — WIG A3 · 2026-12-22 R2) */
+  /* 글자 탭 — 화살표·Home·End 로 옮기고 옮긴 탭을 바로 고른다(WAI-ARIA 탭 · 고른 칸만 Tab 차례 — WIG A3 · 2026-12-22 R2).
+     위 탭 셋(.sc-tabs)과 안쪽 화면의 탭(.sc-subtabs — 「내 모집」의 내 팀·내 지원 · 공고 모아 보기의 이야기·팀원 모집 · 재설계 R5)이 같은 손잡이 — 그 탭 줄 안에서만 옮긴다.
+     고르는 일은 그 탭 단추를 누른 것과 같다(.click() — 탭마다 제 배선 data-sc · data-tm · data-cm 이 돈다) */
   document.addEventListener('keydown', (e) => {
     const t = e.target;
-    if (!t || !t.classList || !t.classList.contains('sc-tab') || e.altKey || e.ctrlKey || e.metaKey) return;
-    const tabs = Array.from(document.querySelectorAll('.sc-tabs .sc-tab'));
+    if (!t || !t.classList || !(t.classList.contains('sc-tab') || t.classList.contains('sc-subtab')) || e.altKey || e.ctrlKey || e.metaKey) return;
+    const bar = t.closest('.sc-tabs, .sc-subtabs');
+    const tabs = bar ? Array.from(bar.querySelectorAll('[role="tab"]')) : [];
     const i = tabs.indexOf(t);
     if (i < 0) return;
     const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
@@ -2170,7 +2194,7 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (j < 0) return;
     e.preventDefault();
     tabs[j].focus();
-    if (tabs[j] !== t || tabs[j].getAttribute('aria-selected') !== 'true') scClick(tabs[j]);
+    if (tabs[j] !== t || tabs[j].getAttribute('aria-selected') !== 'true') tabs[j].click();
   });
   /* 결제·본인확인 창에서 돌아왔으면 **하던 곳으로** 열고 지갑·내 상태를 새로 받는다(주소 끝의 #community/<곳> — scBackTab).
      🔴 탭은 여기서 정하지 않는다 — 커뮤니티를 다 그릴 때(renderCommunity) 이 기기에 기억한 탭을 되살린 **뒤에** 쓴다(sc.backTo · 먼저 정하면 되살리기가 덮는다).

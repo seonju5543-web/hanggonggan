@@ -171,7 +171,9 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.evaluate(() => scLoadWallet());
         await cp.click('.sc-tabs .sc-tab[data-v="team"]');
         await cp.waitForTimeout(900);
-        await cp.click('#tm-body [data-tm="apply"]');
+        await cp.click('#tm-body .sc-post[data-id="31"]');   // (R5 · RC-01) 지원은 모집 글 화면의 행동 막대에서
+        await cp.waitForTimeout(800);
+        await cp.click('#cteam-foot [data-tm="apply"]');
         await cp.waitForTimeout(300);
         await cp.fill('#tm-msg', '디자인 해요');
         const a0 = rpcs('team_apply').length;
@@ -187,7 +189,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.click('#detail-sheet [data-sc="back"]');
         await cp.waitForTimeout(500);
         const backTo = await cp.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), (document.getElementById('tm-msg') || {}).value]);
-        eq([shortS, sent0, inWallet, backTo], [['true', '토큰 3개 맡기고 지원', '토큰 3개 필요 · 지금 1개', '2개 모자라요 토큰 받는 법 ›', true], 0, [true, true], ['팀에 지원하기', '디자인 해요']],
+        eq([shortS, sent0, inWallet, backTo], [['true', '토큰 3개 맡기고 지원', '토큰 3개 필요 · 지금 1개', '2개 모자라요 토큰 받는 법 ›', true], 0, [true, true], ['지원', '디자인 해요']],
           '🔴 (W07) 모자라면 지원 시트가 그 자리에서 — 단추는 「토큰 3개 맡기고 지원」 그대로 꺼진 꼴 · 값 줄 「토큰 3개 필요 · 지금 1개」 · 「2개 모자라요 · 토큰 받는 법 ›」 · 눌러도 요청 0 · 「토큰 받는 법」 → 지갑 시트 → 「돌아가기」 → 그 시트(한마디 그대로)');
         /* 보낸 뒤 서버가 「토큰이 모자라요」(그 사이 잔액이 바뀜) — 닫지 않고 모자람 꼴로 다시(한마디 그대로) */
         st.free = 30;
@@ -202,6 +204,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         st.free = 30;
         await cp.evaluate(async () => { closeSheet(); await scLoadWallet(); });
         await cp.waitForTimeout(400);
+        await cp.click('#screen-cteam .sub-back');   // 모집 글 화면 → 팀 모집 탭(아래 「내 모집 ›」 칸)
+        await cp.waitForTimeout(500);
       }
       {
         /* (S10) 받기는 두 번 누르기 — 첫 누름은 단추가 「한 번 더 누르면 받아요」(요청 없음 · 낭독기에도) */
