@@ -99,19 +99,6 @@
     }
    ]
   },
-  "act-11hx7gg": {
-   "at": "2026-12-04",
-   "docs": [
-    {
-     "file": "text-e92d77972baa1167",
-     "attach": null,
-     "hash": "e92d77972baa1167",
-     "role": "content",
-     "formStart": "",
-     "why": "활동유형·선발 개요·선발 일정·지원 방법을 담은 선발 공고 포스터입니다."
-    }
-   ]
-  },
   "act-07e2ffz": {
    "at": "2026-12-04",
    "docs": [
@@ -1669,6 +1656,19 @@
      "role": "content",
      "formStart": "",
      "why": "모집기간·대상·활동내용·혜택·신청방법이 담긴 모집 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-1e6wjpg": {
+   "at": "2026-12-23",
+   "docs": [
+    {
+     "file": "text-d75bd337fdc6457e",
+     "attach": null,
+     "hash": "d75bd337fdc6457e",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 기간·대상·활동 내용·혜택을 안내하는 모집 포스터입니다."
     }
    ]
   }
