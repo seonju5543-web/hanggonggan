@@ -35,6 +35,11 @@
 --     창   room_members_v + last_read_id · joined_at · left_at(읽음 「1」 · 들어옴·나감 — CH-07·08 이 쓸 칸) · blocked_by_me(🔴 **내가** 막았나 — 나를 막은 사람은 드러나지 않는다)
 --          (끝에 붙인다 — 0009 가 이 창을 지우고 다시 만든다)
 --
+--   ■ R6 검토(2026-12-23) — 진짜 Postgres 로 재현한 둘
+--     창   room_members_v.last_read_id — 🔴 보는 사람이 볼 수 있는 말 중 그 자리 이하의 가장 큰 번호로 깎는다(표의 값 그대로면 나를 막은 사람의 읽은 자리가
+--          내가 못 보는 그 사람의 말 번호라 '나를 막았다'가 드러났다 · 읽음 「1」 셈은 같다)
+--     덮어쓰는 함수 block_by_target(0009) — 상한(200명) 셈 앞에서 내 회원 행을 잠근다(room_block 도 · 셈-후-넣기라 동시에 두 번 부르면 201 이 됐다)
+--
 --   ■ 다음 단계 몫(synthesis 5절 표 — 단계가 오면 여기 덧붙인다): 팀 모집 P1(team_post_create +needs·mode·area · team_post_update · team_post_reopen ·
 --     team_member_leave · team_offer_seen · team_card_save +activity_ids · team_posts_v 신뢰 칸 · team_card_counts_v) ·
 --     대화 P1(room_mute · room_message_delete · room_plan_set · room_plan_cancel · rooms_v + muted · 지운 말) · 과팅(gating_apply · gating_invite · gating_run_expiry · gating_profile_save …) ·
@@ -371,7 +376,8 @@ create or replace view public.team_offers_v with (security_barrier = true) as
 --   · 나간 사람은 막을 수 있다 — 나간 뒤에도 그 사람의 말은 방에 남는다(참여자 줄에서는 숨지만 말 메뉴의 신고 시트 「이 사람 차단」과 같은 일).
 --   · 이름 차단(via_anon false — 대화는 닉네임으로 말한다 · 익명 글로 막은 차단과 갈린다) · 이름표는 그 방에서 보이던 닉네임(차단 목록 my_blocks_v 에 그대로).
 --   · 이미 막은 사람이면 아무 일도 없다(상한과도 상관없이) · 막으면 room_messages_v · rooms_v(안 읽은 수 · 마지막 말)가 그 사람의 말을 거른다 — 양쪽 다(0009 창 그대로 · 읽을 때 거른다).
---   · 200명 상한은 block_by_target 과 같다(rate:blocks).
+--   · 200명 상한은 block_by_target 과 같다(rate:blocks). 🔴 (R6 검토) 셈 앞에서 내 회원 행을 잠근다 — 셈-후-넣기라 같은 사람이 동시에 두 번 부르면
+--     (두 기기 · 두 번 누름) 둘 다 199 를 세고 넣어 201 이 됐다. 뒤의 부름은 앞 판이 끝날 때까지 기다렸다가 새로 센다(block_by_target 도 같은 행을 잠근다 — 아래).
 --   인자 번호는 integer — 다른 함수의 자리·인원 인자(p_size …)와 같은 꼴(표의 칸이 smallint 여도 부르기 쉽게).
 create or replace function public.room_block(p_room bigint, p_no integer) returns void
   language plpgsql security definer set search_path = public as $$
@@ -382,6 +388,7 @@ begin
   if who is null then raise exception 'not_found'; end if;
   if who = uid then raise exception 'own_target'; end if;
   if exists (select 1 from public.member_blocks where blocker = uid and blocked = who and not via_anon) then return; end if;
+  perform 1 from public.members where user_id = uid for update;   -- 상한 셈을 줄 세운다(위 · 검사 [6-1] 두 연결 엇갈림)
   if (select count(*) from public.member_blocks where blocker = uid) >= 200 then raise exception 'rate:blocks'; end if;
   insert into public.member_blocks (blocker, blocked, label, via_anon)
     values (uid, who, coalesce(nullif(btrim(lbl), ''), '익명'), false)
@@ -389,16 +396,49 @@ begin
 end;
 $$;
 
+-- 차단 — 0009 그대로 + 🔴 (R6 검토) 상한 셈 앞에서 내 회원 행을 잠근다(room_block 과 같은 행 · 같은 상한 — 둘이 엇갈려도 200명을 넘지 않게).
+--   같은 서명으로 덮어쓴다(권한이 그대로 남는다 · 끝의 권한 블록이 한 번 더 준다). 바꿀 때는 이 파일 쪽을 고친다.
+create or replace function public.block_by_target(p_type text, p_id bigint) returns void
+  language plpgsql security definer set search_path = public as $$
+declare m public.members := public.member_need(); uid uuid := m.user_id; who uuid; lbl text; anon boolean := false;
+begin
+  if not public.social_target_visible(p_type, p_id) then raise exception 'not_found'; end if;
+  who := public.social_target_author(p_type, p_id);
+  if who = uid then raise exception 'own_target'; end if;
+  perform 1 from public.members where user_id = uid for update;   -- 상한 셈을 줄 세운다(room_block 과 같은 행)
+  if (select count(*) from public.member_blocks where blocker = uid) >= 200 then raise exception 'rate:blocks'; end if;
+  if p_type = 'post' then
+    select p.anon, p.nickname into anon, lbl from public.cm_posts p where p.id = p_id;
+  elsif p_type = 'comment' then
+    select c.anon, c.nickname into anon, lbl from public.cm_comments c where c.id = p_id;
+  else
+    select nickname into lbl from public.members where user_id = who;
+  end if;
+  -- 익명 글이면 이름을 남기지 않는다(막은 사람이 목록에서 글쓴이를 알아내면 안 된다) · 그 차단은 익명 글에만 듣는다
+  if coalesce(anon, false) then lbl := '익명'; end if;
+  insert into public.member_blocks (blocker, blocked, label, via_anon) values (uid, who, coalesce(lbl, '익명'), coalesce(anon, false))
+    on conflict (blocker, blocked, via_anon) do nothing;
+end;
+$$;
+
 -- 방 사람 — 0009 그대로(자리 번호 · 닉네임 · 학교 · 과팅 팀 · 나인가 · 나갔나) + 끝에 넷.
 --   last_read_id · joined_at · left_at — 읽음 「1」(CH-07 · D15 과팅 방에도) · 들어옴·나감 줄(CH-08)이 쓸 칸. 보는 사람은 그대로 **그 방에 지금 있는 사람**뿐(in_room) —
 --     다른 방 사람의 읽은 자리·들어온 때는 안 보인다(한 줄도).
+--   🔴 (R6 검토) last_read_id 는 **보는 사람이 볼 수 있는 말 중 그 자리 이하의 가장 큰 번호**로 깎는다(없으면 0). 표의 값을 그대로 주면 나를 막은 사람이
+--     말할 때(room_send 가 제 읽은 자리를 그 말 번호로 올린다) 그 번호가 내 말 창(막은 사이는 양쪽 다 거른다)에 없는 번호가 되어 — 내가 막지 않았는데
+--     못 보는 말이 있다 = '그 사람이 나를 막았다'가 드러났다(진짜 Postgres 로 재현 · 검사 [6-1]). 내 말(늘 보인다)을 읽었나는 깎기 전과 같다 —
+--     'X ≤ 그 사람의 자리' 이면 X 가 볼 수 있는 말이라 깎은 자리도 X 이상이다(읽음 「1」 셈이 그대로).
 --   blocked_by_me — 🔴 **내가** 이 사람을 (이름으로) 막았나. 참여자 줄이 「차단」 단추 대신 「차단함」을 보이는 데 쓴다
 --     (이름을 blocked 로 두지 않는다 — 창에 계정 번호 칸이 없다는 검사 [1] 이 member_blocks 의 계정 번호 칸 이름으로 잰다).
 --     나를 막은 사람은 어디에도 싣지 않는다(막힌 사람의 창에서는 늘 거짓 — 차단 자리의 방향 가름과 같은 원칙 · synthesis 9절 3).
 --   🔴 칸은 끝에 붙인다 — 0009 가 이 파일 뒤에 다시 들어가도 되게 그 파일이 이 창을 지우고 만든다(검사 [0] 두 바퀴).
 create or replace view public.room_members_v with (security_barrier = true) as
   select m.room_id, m.no, m.nickname, m.school, m.side, (m.user_id = auth.uid()) as me, (m.left_at is not null) as gone,
-    m.last_read_id, m.joined_at, m.left_at,
+    coalesce((select max(x.id) from public.room_messages x
+       where x.room_id = m.room_id and x.id <= m.last_read_id and x.status = 'open'
+         and not exists (select 1 from public.member_blocks b where b.via_anon = false
+                           and ((b.blocker = auth.uid() and b.blocked = x.sender) or (b.blocker = x.sender and b.blocked = auth.uid())))), 0)::bigint as last_read_id,
+    m.joined_at, m.left_at,
     exists (select 1 from public.member_blocks x where not x.via_anon and x.blocker = auth.uid() and x.blocked = m.user_id) as blocked_by_me
   from public.room_members m
   where public.in_room(m.room_id);
@@ -412,7 +452,7 @@ grant select on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_
 do $$
 declare
   -- 학생이 부른다 — 단계마다 여기에 이름을 더한다(빠지면 Supabase 기본값 '모두 실행'이 남는다 · 검사 [1] 이 잡는다)
-  client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close', 'room_block'];
+  client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close', 'room_block', 'block_by_target'];
   -- 서버만(도우미) — 덮어써도 권한은 남지만 이 파일만 넣었을 때도 닫혀 있게 한 번 더(학생·anon 실행 금지)
   server_fns text[] := array['social_target_visible', 'team_forget'];
   f record;

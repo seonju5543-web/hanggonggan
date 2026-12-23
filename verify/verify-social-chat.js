@@ -14,6 +14,8 @@
            CH-05 최근 말부터(order=id.desc) · 날짜 알약(선 없음) · 「여기부터 안 읽음」(끝에서 n 번째 남의 말 위 · 위쪽 1/3) · 맨 위 → 이전 말(id=lt · 보던 자리 ±4px) · 위를 읽는 중 「새 말 n」
            CH-06 받는 쪽 경고 — 남의 연락처 말 아래 한 줄(같은 사람이 이어 쓴 것은 첫 번째만 · 내 말엔 없음) · 「신고」 → 그 말 신고 시트
            R5 검토 ① 보내기·메뉴 뒤 초점 · ③ 늦게 온 답이 다른 방에 그려지지 않는다(첫 받기 · 이전 말) · ⑥ 320px 에서 넘치지 않는다
+         · (R6 검토) 머리 = 누구와(2인 방 상대 닉네임·학교 · 여럿 방 닉네임·n명 — 띠와 같은 글자를 되풀이하지 않는다) · 목록 사본이 낡아도 열면 room_read ·
+           click 없는 길게 누르기 뒤 새로 누른 「복사」는 안 먹힌다 · 같은 사람이 이어 말해도 앞 말 칸을 갈지 않는다 · 방을 scNav 없이 떠나도 목록은 30초 확인 때 다시 그려진다
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3]~[6] 을 마친 학생(FILL.verified·board·gating — 성인 확인 · 과팅 프로필) — 로그인한 채 켜고 커뮤니티를 연다. 방 41 의 안 읽은 말 1 은 그대로(이 파일이 읽는다).
@@ -103,8 +105,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
             return b.top - h.bottom <= 24 && f.top - b.bottom <= 4 && Math.abs(f.bottom - window.innerHeight) <= 2; })(),
           /나가기/.test(head.innerText)];
       });
-      eq(v, ['croom', false, true, true, '디자이너 구해요', '나래 · 한국대학교', 'croom-h', true, false],
-        '🔴 (CH-01) 방 줄을 누르면 시트가 아니라 방 화면(#screen-croom) — 아래 탭·마스코트 숨김 · 머리 = 방 이름 + 2인 방은 상대 「닉네임 · 학교」 · 제목에 초점 · 말 자리가 남은 높이 전부 · 🔴 (CH-04) 머리에 「나가기」 글자 없음', v);
+      eq(v, ['croom', false, true, true, '나래', '한국대학교', 'croom-h', true, false],
+        '🔴 (CH-01) 방 줄을 누르면 시트가 아니라 방 화면(#screen-croom) — 아래 탭·마스코트 숨김 · 🔴 (R6 검토) 머리 = 누구와 — 2인 방은 첫 줄 상대 닉네임 · 둘째 줄 상대 학교 · 제목에 초점 · 말 자리가 남은 높이 전부 · 🔴 (CH-04) 머리에 「나가기」 글자 없음', v);
     }
     eq([firstQ(41) - f41, msgQ(41, /(?:^|&)id=gt\.0(?:&|$)/)], [1, 0], '🔴 (CH-05) 처음엔 최근 말부터 한 번 받는다(order=id.desc) — 가장 오래된 말부터(id=gt.0) 받지 않는다');
     ok((await page.innerText('#sc-msgs')).includes(HOSTILE) && await page.evaluate(() => !window.__xss && document.querySelectorAll('#sc-msgs img, #croom-origin img').length === 0), '🔴 남이 보낸 말의 태그가 요소가 되지 않는다(말 목록 · 원래 글 띠)');
@@ -117,6 +119,11 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
           /* 긴 제목은 말줄임 — 「모집 중 ›」은 화면 안에 남는다(전에는 띠가 글자 길이만큼 늘어 오른쪽 밖으로 밀렸다) */
           !!sum && sum.scrollWidth > sum.clientWidth, !!go && go.getBoundingClientRect().right <= document.documentElement.clientWidth && !!el && el.getBoundingClientRect().right <= document.documentElement.clientWidth]; });
       eq(o, [true, true, '팀', `디자이너 구해요 ${HOSTILE}`, '모집 중', true, true, true], '🔴 (CH-02) 방 머리 아래 원래 글 띠 — 「팀」 · 모집 글 제목 · 「모집 중」 · 누르는 띠 · 머리줄 안(말을 넘겨도 늘 붙어 있다) · 긴 제목은 말줄임(「모집 중 ›」은 화면 안)', o);
+      /* (R6 검토) 머리 = 누구와 · 띠 = 무엇 때문에 — 같은 글자를 두 번 보이지 않는다. 전에는 머리 첫 줄이 방 이름(팀 방 = 모집 글 제목)이라
+         「디자이너 구해요」가 머리와 띠에 둘 다 있었다(사진 15 — 당근·카카오·인스타는 머리 = 상대 이름 · 띠 = 물건·글) */
+      const dup = await page.evaluate(() => { const h = document.getElementById('croom-h').textContent.trim(), s = ((document.querySelector('#croom-origin .sc-origin-sum') || {}).textContent || '').trim();
+        return [h, s, !!h && !!s && (s.includes(h) || h.includes(s))]; });
+      ok(!dup[2], '🔴 (R6 검토) 머리 첫 줄과 원래 글 띠가 같은 글자를 되풀이하지 않는다(머리 = 누구와 · 띠 = 무엇 때문에)', dup);
     }
     await shot(page, 'room');
     eq(await page.evaluate(() => {
@@ -161,6 +168,28 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       eq(after, [true, ['복사', '신고', '닫기'], null], '🔴 (CH-03) 1.2초 누르다 떼도 말 메뉴는 그대로 떠 있다 — 손을 뗄 때 오는 click 이 시트 뒤 막(·메뉴 줄)을 누르지 않는다(먹는 창은 손을 뗀 때부터)', after);
     }
     {
+      /* (R6 검토) 손을 떼도 click 이 안 오는 길게 누르기(아이폰 — 길게 누른 손은 대개 click 을 안 낸다)에서는 먹는 창이 열린 채 남는다 —
+         그 사이 **새로** 누른 「복사」까지 먹으면 안 된다(전에는 뗀 때부터 0.5초 안의 누름을 무엇이든 먹었다 · 새 손가락이 닿으면 창을 닫는다).
+         합성 pointer 이벤트로 click 없는 길게 누르기(1초 — 메뉴가 다 올라와 멈춘 뒤 뗀다)를 만들고, 뗀 뒤 곧바로 「복사」 자리를 진짜로 누른다
+         (Playwright 의 click 은 움직임이 멎기를 기다려 창을 넘길 수 있어 좌표로 누른다 · 뗀 뒤 몇 ms 만에 눌렀는지도 잰다 — 창 밖이면 이 검사는 헛돈다) */
+      await page.evaluate(() => { window.__copied = null; window.__clickAt = 0; navigator.clipboard.writeText = async (t) => { window.__copied = t; };
+        if (!window.__clickSpy) { window.__clickSpy = true; window.addEventListener('click', () => { if (!window.__clickAt) window.__clickAt = Date.now(); }, true); } });
+      await page.evaluate(() => new Promise((res) => {
+        const el = document.querySelector('#sc-msgs .sc-msg[data-msg="51"]');
+        el.scrollIntoView({ block: 'center' });
+        const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, o = { bubbles: true, cancelable: true, pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y };
+        el.dispatchEvent(new PointerEvent('pointerdown', o));
+        setTimeout(() => { el.dispatchEvent(new PointerEvent('pointerup', o)); window.__upAt = Date.now(); window.__clickAt = 0; res(); }, 1000);
+      }));
+      const at = await page.$eval('#detail-sheet.show [data-sc="msg-copy"]', (e) => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }).catch(() => null);
+      if (at) await page.mouse.click(at.x, at.y);
+      await page.waitForTimeout(400);
+      const got = await page.evaluate(() => [window.__copied, document.getElementById('detail-sheet').classList.contains('show'), window.__clickAt ? window.__clickAt - window.__upAt : -1]);
+      if (got[1]) await closeIt();
+      eq([!!at, got[2] >= 0 && got[2] < 450, got[0], got[1]], [true, true, `안녕하세요 ${HOSTILE}`, false],
+        '🔴 (R6 검토 · CH-03) 손을 떼도 click 이 안 오는 길게 누르기 뒤 0.45초 안에 새로 누른 「복사」는 먹히지 않는다 — 먹는 창은 뗀 손의 click 몫(새 손가락이 닿으면 닫는다)', [at, got]);
+    }
+    {
       /* 오른쪽 클릭 · 말에 머문 채 Enter 도 같은 메뉴(낭독기 · 키보드 · CH-17) — 「닫기」면 초점은 그 말로 */
       await closeIt();
       await page.click('#sc-msgs .sc-msg[data-msg="50"]', { button: 'right' });
@@ -192,10 +221,12 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
     const pollsBefore = allMsgQ();
     await page.waitForTimeout(4600);
     eq(await page.$$eval('#sc-msgs .sc-msg-body', (els) => els.filter((e) => e.textContent === '반갑습니다').length), 1, '🔴 보낸 말은 다음 확인 뒤에도 한 번만 보인다(진짜 번호로 돌아온 내 말이 한 번 더 붙던 결함 — 리뷰 12번)');
-    eq(await page.evaluate(() => [!!document.querySelector('#sc-msgs .sc-unread-mark'), [...document.querySelectorAll('#sc-msgs .sc-msg-who')].map((e) => e.textContent), document.querySelectorAll('#sc-msgs .sc-msg-when').length,
-      [...document.querySelectorAll('#sc-msgs .sc-msg')].map((m) => [m.classList.contains('head'), m.classList.contains('tail')])]),
+    /* 이름·시각 칸은 늘 있고 묶음 클래스로 숨는다(R6 검토 — 낭독기가 앞 말을 다시 읽지 않게) — 그래서 **보이는** 것만 센다(눈에 보이는 것이 이 검사의 뜻) */
+    eq(await page.evaluate(() => { const vis = (e) => e.offsetParent !== null;
+      return [!!document.querySelector('#sc-msgs .sc-unread-mark'), [...document.querySelectorAll('#sc-msgs .sc-msg-who')].filter(vis).map((e) => e.textContent), [...document.querySelectorAll('#sc-msgs .sc-msg-when')].filter(vis).length,
+        [...document.querySelectorAll('#sc-msgs .sc-msg')].map((m) => [m.classList.contains('head'), m.classList.contains('tail')])]; }),
       [false, ['나래'], 2, [[true, false], [false, true], [true, true]]],
-      '🔴 같은 사람이 이어서 한 말은 한 묶음 — 이름은 맨 위에 한 번 · 시각은 맨 아래에 한 번(내 말은 따로 한 묶음) · 🔴 (CH-05) 내가 말하면 「여기부터 안 읽음」이 사라진다(묶음을 가르던 줄도)');
+      '🔴 같은 사람이 이어서 한 말은 한 묶음 — 이름은 맨 위에 한 번 · 시각은 맨 아래에 한 번 보인다(내 말은 따로 한 묶음) · 🔴 (CH-05) 내가 말하면 「여기부터 안 읽음」이 사라진다(묶음을 가르던 줄도)');
     const pollsOpen = allMsgQ();
     ok(pollsOpen > pollsBefore, '방이 열려 있는 동안 새 말을 주기적으로 묻는다', [pollsBefore, pollsOpen]);
     {
@@ -268,8 +299,9 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
         '🔴 과팅 대화방에는 「만나기 전에 확인할 것」 세 줄이 있다(만날 곳 · 친구에게 알리기 · 앱이 확인하는 것의 끝)', lines);
       const o = await page.evaluate(() => { const b = document.querySelector('#croom-origin button.sc-origin');
         return [document.getElementById('croom-h').textContent, document.getElementById('croom-sub').textContent, b ? b.querySelector('.sc-kind').textContent : '', b ? b.querySelector('.sc-origin-sum').textContent : '',
-          b ? b.querySelector('.sc-origin-state').textContent.replace(/^[,\s]+/, '') : '', b ? (b.textContent.match(/학팅|과팅/g) || []).length : -1]; });
-      eq(o, ['3:3 학팅', '6명', '학팅', '3:3 · 홍대 · 주말 저녁', '성사', 1], '🔴 (CH-02) 학팅 방 — 머리 「3:3 학팅」 · 여럿 방은 「6명」 · 원래 글 띠 「학팅 · 3:3 · 홍대 · 주말 저녁 · 성사」(종류 낱말은 한 번)', o);
+          b ? b.querySelector('.sc-origin-state').textContent.replace(/^[,\s]+/, '') : '', (document.querySelector('#screen-croom .sc-page-head').textContent.match(/학팅|과팅/g) || []).length]; });
+      eq(o, ['다온, 유나, 소이, 나무, 바다', '6명', '학팅', '3:3 · 홍대 · 주말 저녁', '성사', 1],
+        '🔴 (CH-02 · R6 검토) 학팅 방 — 머리 = 누구와(여럿 방은 남은 사람 닉네임 · 둘째 줄 「6명」) · 원래 글 띠 「학팅 · 3:3 · 홍대 · 주말 저녁 · 성사」 · 머리줄 전체에서 종류 낱말은 한 번(전에는 머리 「3:3 학팅」과 띠가 겹쳤다)', o);
       /* (CH-06) 받는 쪽 경고 — 다온이 이어서 쓴 연락처 말 둘(61 · 62)은 첫 번째 아래에만 · 유나의 말(63) 아래 한 줄 · 내 말(64)엔 없음 */
       const w = await page.evaluate(() => [...document.querySelectorAll('#sc-msgs .sc-warn')].map((x) => [x.previousElementSibling && x.previousElementSibling.dataset.msg, x.textContent.replace(/\s+/g, ' ').trim()]));
       eq(w, [['61', '앱 밖으로 옮기자는 말은 조심하세요 · 신고'], ['63', '앱 밖으로 옮기자는 말은 조심하세요 · 신고']],
@@ -373,9 +405,16 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       await page.evaluate(() => { const s = appScroller(); s.scrollTop = Math.round(s.scrollHeight / 2); });
       await page.waitForTimeout(300);
       const y0 = await page.evaluate(() => appScroller().scrollTop);
+      /* (R6 검토) 같은 사람(하늘)의 새 말이 이어 붙으면 앞 말(1120)은 묶음 끝이 아니게 된다 — 그래도 그 칸의 글자는 갈지 않는다(클래스만) ·
+         갈면 role=log 가 새로 붙은 글자로 읽어 낭독기가 앞 말을 한 번 더 읽었다 */
+      await page.evaluate(() => { const el = document.querySelector('#sc-msgs .sc-msg[data-msg="1120"]'); window.__k1120 = el && el.querySelector('.sr-only'); window.__t1120 = !!el && el.classList.contains('tail'); });
       st.more43 = 2;
       await page.evaluate(() => scRoomPollOnce());
       await page.waitForTimeout(300);
+      const kept = await page.evaluate(() => { const el = document.querySelector('#sc-msgs .sc-msg[data-msg="1120"]');
+        return [window.__t1120, !!el && el.classList.contains('tail'), !!el && !!window.__k1120 && el.querySelector('.sr-only') === window.__k1120,
+          !!el && !!el.querySelector('.sc-msg-when') && el.querySelector('.sc-msg-when').offsetParent === null]; });   // 칸이 빠져 있으면(옛 꼴) 넘어지지 않고 빨강
+      eq(kept, [true, false, true, true], '🔴 (R6 검토) 같은 사람의 새 말이 이어 붙어 앞 말이 묶음 끝에서 풀려도 그 칸의 글자는 그대로다(시각은 클래스로 숨는다 — 칸을 갈면 낭독기가 앞 말을 다시 읽는다)', kept);
       const pill = await page.evaluate(() => [!document.getElementById('sc-new-pill').hidden, document.getElementById('sc-new-pill').textContent, appScroller().scrollTop]);
       if (await page.isVisible('#sc-new-pill')) await page.click('#sc-new-pill');
       await page.waitForTimeout(400);
@@ -399,9 +438,23 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       await page.waitForTimeout(900);
       const v = await page.evaluate(() => [currentScreen, !!document.getElementById('sc-msg-in'), ((document.querySelector('#croom-foot .sc-room-closed') || {}).textContent || '').trim(),
         ((document.querySelector('#croom-origin .sc-origin') || {}).tagName || ''), !!document.querySelector('#croom-origin .sc-origin.off'), ((document.querySelector('#croom-origin .sc-origin-state') || {}).textContent || '').replace(/^[,\s]+/, ''),
-        document.getElementById('croom-sub').textContent]);
-      eq(v, ['croom', false, '닫힌 대화방이에요', 'P', true, '지워진 글', '보람 · 경희대학교'], '🔴 (CH-01 ⑦) 닫힌 방은 입력칸 없이 「닫힌 대화방이에요」 한 줄 · (CH-02) 원래 글이 안 보이면 흐린 「지워진 글」(누르지 않음) · 나간 사람을 뺀 2인 방이면 상대의 닉네임 · 학교', v);
+        document.getElementById('croom-h').textContent, document.getElementById('croom-sub').textContent]);
+      eq(v, ['croom', false, '닫힌 대화방이에요', 'P', true, '지워진 글', '보람', '경희대학교'], '🔴 (CH-01 ⑦) 닫힌 방은 입력칸 없이 「닫힌 대화방이에요」 한 줄 · (CH-02) 원래 글이 안 보이면 흐린 「지워진 글」(누르지 않음) · 나간 사람을 뺀 2인 방이면 머리가 상대 닉네임 · 둘째 줄 학교(R6 검토)', v);
       await back();
+    }
+    {
+      /* (R6 검토) 목록 사본을 받은 뒤 새 말이 온 방 — 사본의 안 읽은 수가 0 이어도 방을 열어 그 말을 보면 읽었다고 알린다(room_read · 가장 최근 말 번호).
+         전에는 사본이 0 이면 알리지 않았고, 새 말 묻기(id=gt.마지막)는 첫 그림에 든 그 말을 다시 받지 않아 — 서버에 안 읽음이 남아 다음 30초 확인 때
+         방금 읽은 방에 머리줄 숫자·아래 탭 점·목록 줄 알약이 도로 떴다(옛 판은 첫 받기 뒤 늘 알렸다) */
+      const info = await page.evaluate(() => { const r = (sc.rooms || []).find((x) => Number(x.id) === 43); return r ? Number(r.unread) : -1; });
+      st.more43 = 3;   // 사본을 받은 뒤 43 에 남의 말 하나 더(1123)
+      const r0 = rpcs('room_read').length;
+      await openRoom(43);
+      const rr = rpcs('room_read').slice(r0).map((x) => x.body);
+      await back();
+      /* 가짜 서버의 번호는 시간 차례가 아니다 — 앞서 이 방에 보낸 내 말이 3000 번대라 가장 큰 번호다. 새 말 1123 을 덮는 번호로 한 번이면 된다 */
+      eq([info, rr.length, rr[0] && rr[0].p_room, !!rr[0] && rr[0].p_last >= 1123], [0, 1, 43, true],
+        '🔴 (R6 검토) 목록 사본의 안 읽은 수가 0 인 채 새 말(1123)이 온 방을 열어도 읽었다고 알린다(room_read · 받은 가장 큰 번호 한 번) — 방금 읽은 방에 숫자가 도로 뜨지 않게', [info, rr]);
     }
 
     /* ───────── (R5 검토 ③) 늦게 온 답이 다른 방에 그려지지 않는다 ───────── */
@@ -416,10 +469,13 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       await page.click('#crooms-body .sc-room-row[data-room="41"]');
       await page.waitForTimeout(2600);
       const v = await page.evaluate(() => [document.getElementById('croom-body').dataset.room, document.getElementById('croom-h').textContent, [...document.querySelectorAll('#sc-msgs .sc-msg-body')].map((e) => e.textContent)]);
-      eq([v[0], v[1], v[2].some((t) => /카톡|인스타|반가워요/.test(t)), v[2].includes('반갑습니다')], ['41', '디자이너 구해요', false, true],
+      eq([v[0], v[1], v[2].some((t) => /카톡|인스타|반가워요/.test(t)), v[2].includes('반갑습니다')], ['41', '나래', false, true],
         '🔴 (R5 검토 ③) 방을 바꾸는 사이 늦게 온 앞 방(42)의 첫 받기는 지금 방(41)에 그려지지 않는다', v);
       st.delay.room_messages_v = 0;
       await back();
+      /* 늦게 온 이전 말(scLoadOlder) — 🔴 이 검사는 가드 한 줄이 아니라 **구조**를 잰다(R6 검토 ②): 이전 말은 받기 전에 쥔 방 객체(r)에만 붙고
+         그리기는 늘 지금 방(sc.room)이라, 가드(sc.room !== r)만 빼서는 빨개지지 않는다(구현 때 잰 것). '늦게 온 답을 지금 방(sc.room)에 붙이는' 꼴로
+         고쳐 쓰면(가드를 빼고 await 뒤 r 대신 sc.room) 앞 방의 말이 지금 방에 붙어 빨개진다 — 그 되돌림으로 red-green 을 확인했다(R6 검토 반영) */
       await openRoom(43);
       st.delay.room_messages_v = 1400;
       await page.evaluate(() => { appScroller().scrollTop = 0; });   // 이전 말을 묻게 한다(늦게 온다)
@@ -508,6 +564,26 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       eq([/문제가 생겼어요/.test(failed) && /다시 불러오기/.test(failed) && !/아직 대화방이 없어요/.test(failed), /아직 대화방이 없어요/.test(empty) && /팀 모집 보기/.test(empty) && /과팅 보기/.test(empty), went],
         [true, true, ['community', 'team', '팀 모집', 0, true]], '🔴 대화 목록을 못 받으면 「없어요」가 아니라 까닭과 다시 불러오기 · 방이 없으면 「아직 대화방이 없어요」 + 「팀 모집 보기」·「과팅 보기」 · 누르면 그 탭으로(초점도 그 탭 — 숨은 화면의 단추에 남아 문서 맨 앞으로 떨어지지 않게 · R2 검토)');
       await page.evaluate(() => { sc.rooms = null; return scLoadRooms(); });
+    }
+    {
+      /* (R6 검토) 방 화면을 scNav 를 거치지 않고 떠나면(알림을 눌러 앱이 화면을 바로 바꾼다 — notify.js) 방의 leave 가 안 돌아 sc.room 이 남는다.
+         그래도 대화 목록은 30초 확인 때 바뀐 것을 다시 그려야 한다(전에는 !sc.room 조건이 막아 새 말이 와도 목록 줄 숫자가 그대로였다).
+         30초를 기다리지 않게 그 한 번만 확인 시계를 당긴다(scInboxStart 가 거는 30초 setTimeout 을 20ms 로 — 다음 틱부터는 진짜 시계) */
+      await page.click('#sc-chat');
+      await page.waitForTimeout(800);
+      await openRoom(41);
+      await page.evaluate(() => showScreen('community'));   // 알림 딥링크와 같은 길 — scNavBack 을 거치지 않는다
+      await page.waitForTimeout(400);
+      await page.click('#sc-chat');
+      await page.waitForTimeout(900);
+      st.read41 = false;   // 그사이 41 에 새 말
+      await page.evaluate(() => { const orig = window.setTimeout; clearTimeout(sc.inboxTimer); sc.inboxTimer = null;
+        window.setTimeout = (fn, ms, ...a) => orig(fn, ms >= 30000 ? 20 : ms, ...a);
+        try { scInboxStart(); } finally { window.setTimeout = orig; } });
+      await page.waitForTimeout(900);
+      const v = await page.evaluate(() => [currentScreen, !!sc.room, ((document.querySelector('#crooms-body .sc-room-row[data-room="41"] .sc-room-unread') || {}).textContent || '').replace(/\s+/g, ' ').trim()]);
+      st.read41 = true;
+      eq(v, ['crooms', true, '안 읽은 말 1'], '🔴 (R6 검토) 방을 scNav 없이 떠나 sc.room 이 남아도(알림 딥링크) 대화 목록은 30초 확인 때 다시 그려진다 — 새 말이 온 방 줄에 「안 읽은 말 1」', v);
     }
 
     await ctx.close();

@@ -1668,13 +1668,17 @@ function scRoomFoot(r) {
       <button type="submit" class="btn btn-primary" id="sc-msg-go"${draft.trim() ? '' : ' aria-disabled="true"'}>보내기</button>
     </form>`;
 }
-/* 머리 둘째 줄 — 2인 방은 상대 「닉네임 · 학교」(학교 확인 사실 · 당근 응답 시간 자리의 우리 판) · 여럿 방은 「n명」(나간 사람 빼고) */
+/* 머리 = **누구와**(R6 검토 — 바로 밑 원래 글 띠가 '무엇 때문에'를 말한다 · 당근·카카오·인스타 꼴) — 2인 방은 첫 줄 상대 닉네임 · 둘째 줄 상대 학교
+   (학교 확인 사실 · 당근 응답 시간 자리의 우리 판) · 여럿 방은 첫 줄 남은 사람 닉네임(이름 없는 단체방 꼴 · 길면 말줄임) · 둘째 줄 「n명」(나간 사람 빼고) ·
+   남은 사람이 나뿐이면 「대화 상대 없음」. 사람을 받기 전 잠깐은 방 이름(scShowRoom).
+   🔴 첫 줄에 방 이름(팀 방 = 모집 글 제목 · 과팅 방 = 「4:4 과팅」)을 다시 두지 말 것 — 띠와 같은 글자가 두 번 보였다(사진 15 · CH-01 문구 「방 이름」보다 CH-02 와 나눈 뜻을 따른다) */
 function scRoomHeadSub(r) {
   const live = (r.list || []).filter((m) => !m.gone);
   const others = live.filter((m) => !m.me);
-  const sub = live.length === 2 && others.length === 1 ? [others[0].nickname || '익명', others[0].school].filter(Boolean).join(' · ')
-    : live.length > 2 ? `${live.length}명` : '';
-  scPageHead('croom', scRoomTitle(r), sub);
+  const nick = (m) => m.nickname || '익명';
+  if (others.length === 1) scPageHead('croom', nick(others[0]), others[0].school || '');
+  else if (others.length > 1) scPageHead('croom', others.map(nick).join(', '), `${live.length}명`);
+  else scPageHead('croom', '대화 상대 없음', '');
 }
 function scRoomMembersSet(r, list) {
   r.list = Array.isArray(list) ? list : [];
@@ -1705,7 +1709,7 @@ async function scShowRoom(id, o) {
   const r = { id, kind: info ? info.kind : '', ref: info ? Number(info.ref_id != null ? info.ref_id : info.ref) || 0 : 0, title: info ? info.title : '',
     closed: !!(info && (info.closed_at || info.closed)), unreadN: opts.quiet ? 0 : Math.max(0, Math.floor(Number(info && info.unread) || 0)),
     lastId: 0, oldestId: 0, hasOlder: false, msgs: [], members: {}, list: prev ? prev.list : [], step: 0, idleSince: Date.now(), timer: null,
-    warned: prev ? prev.warned : false, unreadFrom: null, newCount: 0, olderBusy: false, read: !info || !!(info && Number(info.unread) > 0) };
+    warned: prev ? prev.warned : false, unreadFrom: null, newCount: 0, olderBusy: false };
   sc.room = r;
   body.dataset.room = String(id);
   if (!opts.quiet) {
@@ -1724,7 +1728,7 @@ async function scShowRoom(id, o) {
     await scLoadRooms();
     if (seq !== sc.roomSeq || sc.room !== r || !scRoomAlive()) return;
     const got = scRoomInfo(id);
-    if (got) Object.assign(r, { kind: got.kind, ref: Number(got.ref_id) || 0, title: got.title, closed: !!got.closed_at, unreadN: Math.max(0, Math.floor(Number(got.unread) || 0)), read: Number(got.unread) > 0 });
+    if (got) Object.assign(r, { kind: got.kind, ref: Number(got.ref_id) || 0, title: got.title, closed: !!got.closed_at, unreadN: Math.max(0, Math.floor(Number(got.unread) || 0)) });
     if (r.closed) scRoomFoot(r);
   }
   const lim = Math.min(SC_ROOM_FIRST[1], Math.max(SC_ROOM_FIRST[0], r.unreadN + 10));
@@ -1765,8 +1769,9 @@ async function scShowRoom(id, o) {
   scRenderMsgs({ first: true });
   if (opts.quiet && !wasEnd) appScrollTo(keepY);
   else scRoomScrollStart();
-  if (r.lastId && r.read) scRoomRead(r);
-  r.read = false;
+  /* 읽었다 — 🔴 목록 사본의 안 읽은 수와 상관없이 늘 알린다(R6 검토). 사본은 30초마다 받아서, 받은 뒤 새 말이 온 방(사본 0)을 열면 그 말이 첫 그림에 있는데도
+     읽음을 안 보내 — 새 말 묻기(id=gt.마지막)는 그 말을 다시 받지 않는다 — 다음 확인 때 방금 읽은 방에 숫자·점이 도로 떴다(서버는 greatest 라 두 번 불러도 같다) */
+  if (r.lastId) scRoomRead(r);
   scRoomOlderBtn(r);
   scRoomSchedule();
 }
@@ -1956,7 +1961,9 @@ function scMsgItems(r) {
     const real = !m.pending && typeof m.id === 'number';
     items.push({ key: m.key || 'm:' + m.id, cls: `sc-msg${m.mine ? ' me' : ''}${m.pending ? ' pending' : ''}${head ? ' head' : ''}${tail ? ' tail' : ''}`,
       attrs: { tabindex: real ? '0' : null, 'data-msg': real ? String(m.id) : null },
-      inner: `${!m.mine && head ? `<span class="sc-msg-who" aria-hidden="true">${esc(name)}</span>` : ''}<span class="sr-only">${esc(name)}, ${esc(when)}, </span><span class="sc-msg-body">${esc(m.body)}</span>${tail ? `<span class="sc-msg-when" aria-hidden="true">${esc(when)}</span>` : ''}` });
+      /* 🔴 이름·시각 칸은 늘 넣고 보이고 숨기는 것은 head/tail 클래스로(CSS) — 넣고 빼면 같은 사람이 이어 말할 때마다 앞 말의 inner 가 바뀌어 칸을 통째로 갈았고,
+         role=log 는 새로 붙은 글자를 읽으므로 낭독기가 앞 말을 한 번 더 읽었다(R6 검토 · 묶음이 바뀌어도 inner 는 그대로라 scPatchKids 가 칸을 갈지 않는다) */
+      inner: `${!m.mine ? `<span class="sc-msg-who" aria-hidden="true">${esc(name)}</span>` : ''}<span class="sr-only">${esc(name)}, ${esc(when)}, </span><span class="sc-msg-body">${esc(m.body)}</span><span class="sc-msg-when" aria-hidden="true">${esc(when)}</span>` });
     if (warn[i]) items.push({ key: 'w:' + m.id, cls: 'sc-sys sc-warn', inner: `앱 밖으로 옮기자는 말은 조심하세요 · <button type="button" class="btn-link sc-link-go" data-sc="report" data-type="message" data-id="${Number(m.id)}">신고</button>` });
   });
   if (!items.length) items.push({ key: 'none', cls: 'sc-none sc-room-none', inner: r.closed ? '나눈 말이 없어요' : '아직 나눈 말이 없어요' });
@@ -2179,7 +2186,9 @@ function scInboxStart() {
     try {
       if (document.visibilityState !== 'hidden' && sc.me) {
         await scLoadRooms();
-        if (!sc.room && typeof currentScreen !== 'undefined' && currentScreen === 'crooms') scRenderRooms(true);
+        /* 대화 목록이 보이면 바뀐 것만 다시(quiet). 🔴 sc.room 으로 막지 않는다(R6 검토) — 방은 이제 따로 화면이라 목록이 보일 때 방은 떠 있지 않고,
+           방 화면을 scNav 를 거치지 않고 떠나면(알림을 눌러 앱이 화면을 바로 바꾼다 — notify.js) sc.room 이 남아 목록이 다시 그려지지 않았다 */
+        if (typeof currentScreen !== 'undefined' && currentScreen === 'crooms') scRenderRooms(true);
         /* 나머지 새 소식(내 글 · 신청 · 과팅)은 두 틱마다 = 60초(S12 — 요청을 줄인다) */
         const n = scNewsState();
         n.tick = (n.tick || 0) + 1;
@@ -2690,6 +2699,9 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
   document.addEventListener('pointerdown', (e) => { if (e.target && e.target.closest && e.target.closest('#sc-msg-go')) e.preventDefault(); });
   /* 말 길게 누르기(CH-03) — 0.45초 누르고 있으면 말 메뉴 · 10px 넘게 움직이면(굴리는 중) · 떼면 취소. 오른쪽 클릭(안드로이드는 길게 누르면 이것도 온다) · 말에 머문 채 Enter·Space·메뉴 키도 같은 메뉴 */
   document.addEventListener('pointerdown', (e) => {
+    /* 새 손가락이 닿았다 — 먹는 창은 '메뉴를 연 손을 뗄 때 오는 click' 몫이라 여기서 닫는다(뗀 손의 click 은 새 pointerdown 없이 오므로 그대로 먹힌다).
+       🔴 아이폰은 길게 누른 손을 떼도 click 을 안 낼 수 있어, 창이 열린 채 남으면 그 사이 새로 누른 「복사」·「닫기」·「신고」를 먹었다(R6 검토) */
+    if (!sc.holdDown) sc.holdEat = 0;
     const el = scMsgEl(e.target);
     if (!el || (e.pointerType === 'mouse' && e.button !== 0)) return;
     scHoldCancel();

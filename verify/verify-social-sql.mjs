@@ -972,6 +972,18 @@ console.log('\n[6-1] 대화방 — 방 메뉴의 사람 차단 · 참여자 칸 
   eq([as(U.f, `select count(*) from public.room_messages_v where room_id = ${rid} and sender_no = ${no('e')}`).out,
     as(U.g, `select count(*) from public.room_messages_v where room_id = ${rid} and sender_no = ${no('e')}`).out], ['0', '1'],
     '🔴 막힌 F 에게는 E 의 말이 안 보이고 · 다른 사람(G)에게는 그대로 보인다(차단은 두 사람 사이에서만)');
+  /* 🔴 (R6 검토) 읽은 자리로 '나를 막은 사람'이 새지 않는다 — E 가 말하면(room_send 가 E 의 읽은 자리를 그 말 번호로 올린다) 그 번호는 막힌 F 의 말 창에 없다.
+     창이 표의 값을 그대로 주면 F 는 'E 의 읽은 자리가 내가 못 보는 말'임을 보고, 참여자 줄의 blocked_by_me 가 거짓(내가 막지 않았다)이니 E 가 자기를 막았다는 것을 안다
+     (탐침으로 재현 — 둘만 있는 방이면 바로 안다). 창은 그 자리를 '보는 사람이 볼 수 있는 말 중 그 자리 이하의 가장 큰 번호'로 깎는다 — 내 말(늘 보인다)을
+     읽었나 셈(읽음 「1」 · CH-07)은 깎기 전과 같다 */
+  {
+    const fSees = as(U.f, `select coalesce(string_agg(id::text, ','), '') from public.room_messages_v where room_id = ${rid}`).out.split(',').filter(Boolean);
+    const eRaw = su(`select last_read_id from public.room_members where room_id = ${rid} and user_id = '${U.e}'`).out;
+    ok(eRaw !== '0' && !fSees.includes(eRaw), '(준비) E 의 진짜 읽은 자리는 막힌 F 가 못 보는 E 의 말이다', [eRaw, fSees]);
+    const eByF = as(U.f, `select last_read_id from public.room_members_v where room_id = ${rid} and no = ${no('e')}`).out;
+    ok(eByF === '0' || fSees.includes(eByF), '🔴 (R6 검토) 막힌 F 가 보는 E 의 읽은 자리는 F 의 말 창에 있는 번호다(못 보는 말 번호가 나오면 E 가 나를 막았다는 것이 드러난다)', [eByF, fSees]);
+    val(as(U.g, `select last_read_id from public.room_members_v where room_id = ${rid} and no = ${no('e')}`), eRaw, '… 막지 않은 G 에게는 E 의 읽은 자리가 그대로(그 말이 G 에게 보인다 — 읽음 셈이 같다)');
+  }
   good(as(U.e, `select public.room_block(${rid}, ${no('f')})`), '이미 막은 사람을 또 막아도 넘어지지 않는다');
   val(as(U.e, `select count(*) from public.my_blocks_v`), 1, '… 차단 목록은 한 줄 그대로');
   /* 내가 막았나(blocked) — 나만 아는 사실 · 🔴 나를 막은 사람은 드러나지 않는다 */
@@ -1016,6 +1028,34 @@ console.log('\n[6-1] 대화방 — 방 메뉴의 사람 차단 · 참여자 칸 
   val(su(`select count(*) from public.member_blocks where blocker = '${U.e}'`), 200, '(준비) E 의 차단이 200명');
   bad(as(U.e, `select public.room_block(${rid}, ${no('h')})`), /rate:blocks/, '차단은 200명까지(rate:blocks)');
   good(as(U.e, `select public.room_block(${rid}, ${no('f')})`), '… 이미 막은 사람을 다시 눌러도 상한 오류 없이 그대로');
+  /* 🔴 (R6 검토) 상한은 셈-후-넣기 — 같은 사람이 동시에 두 번 부르면(두 기기 · 두 번 누름) 둘 다 199 를 세고 넣어 201 이 됐다(block_by_target 도 같은 상한).
+     두 함수가 셈 앞에서 내 회원 행을 잠근다(0009 member_set_profile 과 같은 for update) — 진짜 두 연결로: 199명에서 room_block(H) 이 판을 닫지 않은 채 머무는 사이
+     block_by_target(B 의 말)을 부르면 앞 판이 끝날 때까지 기다렸다가 200명을 보고 rate:blocks. 어느 한 함수라도 잠그지 않으면 둘 다 들어가 201 이다 */
+  {
+    su(`delete from public.member_blocks where id = (select max(id) from public.member_blocks where blocker = '${U.e}' and label = '채움')`);
+    svc(`select public.room_add(${rid}, '${U.b}', null)`);
+    const bMsg = as(U.b, `select public.room_send(${rid}, '나래의 말')`).out;
+    eq([/^\d+$/.test(bMsg), su(`select count(*) from public.member_blocks where blocker = '${U.e}'`).out], [true, '199'], '(엇갈림 준비) E 의 차단이 199명 · 방에 B 가 들어와 말한다', bMsg);
+    const slow = new Promise((resolve) => {
+      const ch = spawn('psql', ['-h', HOST, '-p', PORT, '-U', USER, '-d', DB, '-At', '-q', '-v', 'ON_ERROR_STOP=1', '-f', '-'], { stdio: ['pipe', 'pipe', 'pipe'] });
+      let out = '', err = '';
+      ch.stdout.on('data', (b) => { out += b; });
+      ch.stderr.on('data', (b) => { err += b; });
+      ch.on('close', (code) => resolve({ ok: code === 0, out: out.trim(), err: err.trim() }));
+      ch.stdin.end(wrap('authenticated', { sub: U.e, role: 'authenticated' }, `select public.room_block(${rid}, ${no('h')});\nselect pg_sleep(1.6)`));
+    });
+    let held = false;
+    for (let i = 0; i < 100 && !held; i++) {
+      held = su(`select count(*) from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid() and state = 'active' and query like '%pg_sleep(1.6)%'`).out === '1';
+      if (!held) spawnSync('sleep', ['0.05']);
+    }
+    ok(held, '(엇갈림 준비) E 의 room_block 이 판을 닫지 않은 채 머문다');
+    const second = as(U.e, `select public.block_by_target('message', ${Number(bMsg)})`);
+    const first = await slow;
+    eq([first.ok, second.ok, /rate:blocks/.test(second.err), su(`select count(*) from public.member_blocks where blocker = '${U.e}'`).out],
+      [true, false, true, '200'], '🔴 (R6 검토) 차단 상한은 동시에 불러도 넘지 않는다 — 199명에서 room_block 과 block_by_target 이 엇갈리면 뒤의 것은 앞 판을 기다렸다가 rate:blocks(끝에 200명 · 201 이 아니다)',
+      [first, second.ok, second.err]);
+  }
   su(`delete from public.member_blocks where blocker = '${U.e}' and label = '채움'`);
   su(`delete from auth.users where email like 'blk%@t.test'`);
   /* 나간 사람 — 나간 때가 보이고(같은 방 사람에게 · CH-08) · 나간 방에서는 막지 못한다 */

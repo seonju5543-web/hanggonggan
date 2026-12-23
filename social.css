@@ -335,6 +335,8 @@ button.sc-origin:active .sc-origin-sum { color: var(--accent); }
 /* 시각 — 흐리게(opacity) 대신 토큰 색으로(짙은 내 풍선 위에서도 4.5:1 넘게 · CH-17) */
 .sc-msg-when { display: block; margin-top: var(--space-2); font-size: var(--t-2xs); color: var(--text-sub); text-align: right; font-variant-numeric: tabular-nums; }
 .sc-msg.me .sc-msg-when { color: var(--surface-2); }
+/* 이름은 묶음 첫 말 · 시각은 묶음 끝 말에만 보인다 — 칸은 늘 있고 클래스로 숨긴다(넣고 빼면 이어 말할 때마다 앞 말 칸을 갈아 낭독기가 다시 읽었다 · R6 검토) */
+.sc-msg:not(.head) .sc-msg-who, .sc-msg:not(.tail) .sc-msg-when { display: none; }
 /* 말 메뉴 머리 — 그 말 인용 2줄 + 「닉네임 · 시각」(누르지 않는 칸 · 선 없음) */
 .sc-msg-quote { margin: var(--space-8) 0 var(--space-4); padding: var(--space-8) var(--space-12); border-radius: var(--radius-sm); background: var(--surface-2); }
 .sc-msg-quote p { margin: 0; font-size: var(--t-sm); color: var(--text); line-height: 1.5; overflow-wrap: anywhere;
