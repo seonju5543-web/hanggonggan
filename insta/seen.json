@@ -6096,7 +6096,7 @@
    "expiredAt": "2026-12-14"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "0609001",
    "org": "삼화지봉장학재단",
    "name": "장학생",
@@ -6106,7 +6106,9 @@
    "cards": 4,
    "dir": "insta/pub/0609001",
    "at": "2026-12-08",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-23"
   },
   {
    "status": "expired",
