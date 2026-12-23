@@ -153,7 +153,7 @@
 |---|---|
 | `verify/verify-social-sql.mjs` (verify-ui.yml · REQUIRE_PG=1) | 0009 이후 `_social_` 파일 전부(폴더에서 읽는다 · 두 바퀴)를 **진짜 Postgres** 에 올려 학생·남의 학교·anon·서버 역할로 찌른다 — 권한 · 익명 · 티켓 맡기기 · 성사 · 탈퇴 · (0014) 미리보기 · 고침 · 고치기 잠금 · 새 글 시각 · 차단 자리 |
 | `verify/verify-social-server.mjs` | 워커 — 번호·메일을 원문으로 안 남김 · 결제 대조 · 웹훅 서명 · 심사 뒤 사진 삭제 · 매칭 규칙 |
-| `verify/verify-social.js` | 앱 — 꺼지면 요청 0건 · 보내는 칸 · 태그가 요소가 안 됨 · 대화방 닫으면 멈춤 · 장학금 프로필이 어느 요청에도 없음 |
+| `verify/verify-social.js` 외 일곱(verify-ui.yml 드라이버 · 2026-12-23 분야별로 나눔) | 앱 — 꺼지면 요청 0건 · 보내는 칸 · 태그가 요소가 안 됨 · 대화방 닫으면 멈춤 · 장학금 프로필이 어느 요청에도 없음(**파일마다** 그 파일이 보낸 요청 전부로). 드라이버 하나가 300초에 끊겨 한 파일을 나눴다 — `verify-social.js`([1]~[3] 문·학교 확인 · [9] 「신청 준비」 앞의 문 · [9-1] 결제·본인확인 복귀 · [11] 키보드 · [12] 처음 여는 탭) · `verify-social-board.js`([4] 게시판) · `verify-social-team.js`([5] 팀 모집) · `verify-social-gating.js`([6] 과팅) · `verify-social-chat.js`([7] 대화방) · `verify-social-wallet.js`([8] 지갑) · `verify-social-parts.js`([13] 공용 부품) · `verify-social-news.js`([14] 새 소식). 가짜 서버·앱 사본·브라우저 손잡이·[10] 셈은 `verify/social-harness.js` 한 곳 — 🔴 새 검사는 그 분야 파일에(한 파일이 부하 없이 150초를 넘으면 다시 나눈다 · 새 파일은 verify-ui.yml 목록에도 — test-collector 「커뮤니티」 절이 잰다) |
 | `verify/verify-admin-social.js` | 운영자 화면 — 열쇠는 헤더로만 · 이유 없는 거절 차단 · 영구 정지·환불은 한 번 더 묻기 |
 | `verify/test-collector.mjs` 「커뮤니티」 절 | 꺼진 상태 · 갈고리 · 서버 표 뼈대 · 약관 짝 · 매칭 시각 짝 |
 

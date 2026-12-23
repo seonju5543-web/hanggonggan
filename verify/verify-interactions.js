@@ -45,7 +45,12 @@ async function seed(page) {
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('#bottom-nav:not([hidden])');
   await bootGone(page);
-  await page.click('.nav-item[data-nav="home"]');
+  /* 알림 동의 시트는 부팅 2.9초 뒤에 떠서 이 누름을 가릴 수 있다 — 기본 시한(30초)을 다 기다리다 넘어지던 것(2026-12-23).
+     짧게(4초) 눌러 보고, 막히면 시트를 내린 뒤 다시 누른다(세 번까지 · 셋째도 막히면 그 오류 그대로). 준비 단계만 튼튼하게 — 검사는 그대로 */
+  for (let i = 0; ; i++) {
+    try { await page.click('.nav-item[data-nav="home"]', { timeout: 4000 }); break; }
+    catch (e) { if (i >= 2) throw e; await dismissNotify(page); }
+  }
   await page.waitForSelector('#screen-home:not([hidden])');
   await page.waitForTimeout(250);
   await dismissNotify(page);

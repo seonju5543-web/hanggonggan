@@ -21983,7 +21983,13 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
         [true, true, true, true, false, true]);
     }
     const wf = rd('.github/workflows/verify-ui.yml');
-    eq('  새 화면 검사 둘이 화면 검사 워크플로에 걸려 있다', [/verify-social\.js/.test(wf), /verify-admin-social\.js/.test(wf), /node verify\/verify-social-server\.mjs/.test(wf)], [true, true, true]);
+    /* (2026-12-23) 화면 검사는 드라이버 하나를 300초에 끊는다 — 한 파일이던 verify-social.js 가 넘쳐 분야별로 나눴다(공용 준비 verify/social-harness.js).
+       나눈 파일 하나가 드라이버 목록에서 빠지면 그 분야 검사가 GitHub 에서 한 번도 안 돈다 — 이름을 박지 않고 그 모듈을 부르는 파일을 폴더에서 찾아 목록(for f in …)과 맞춘다 */
+    const loop = ((/for f in ([\s\S]*?);\s*do\b/.exec(wf) || [])[1] || '').split(/[\s\\]+/).filter((x) => /\.js$/.test(x));
+    const socialDrivers = fs.readdirSync(new URL('../verify/', import.meta.url)).filter((f) => /\.js$/.test(f) && /require\('\.\/social-harness\.js'\)/.test(rd('verify/' + f))).sort();
+    eq('  새 화면 검사가 화면 검사 워크플로 드라이버 목록에 걸려 있다 — 커뮤니티(공용 준비 social-harness.js 를 부르는 파일 전부 · 여덟 이상 · verify-social.js 포함) · 운영자 화면 · 서버',
+      [socialDrivers.length >= 8 && socialDrivers.includes('verify-social.js'), socialDrivers.filter((f) => !loop.includes(f)), loop.includes('verify-admin-social.js'), /node verify\/verify-social-server\.mjs/.test(wf)],
+      [true, [], true, true]);
     eq('  진짜 Postgres 검사가 관문에 걸려 있다 — verify-ui.yml 이 REQUIRE_PG=1 로 verify-social-sql.mjs 를 돌리고 · 서버 표가 바뀌면 깨어난다',
       [/REQUIRE_PG: ?['"]?1['"]?[\s\S]{0,200}node verify\/verify-social-sql\.mjs|node verify\/verify-social-sql\.mjs[\s\S]{0,200}REQUIRE_PG: ?['"]?1/.test(wf), /- 'supabase\/migrations\/\*\*'/.test(wf)], [true, true]);
   }

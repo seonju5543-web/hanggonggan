@@ -1,6 +1,7 @@
 /* 커뮤니티 안쪽 화면 장치 — 글·방 같은 것은 시트가 아니라 #app 안 새 화면 (2026-12-22 · 커뮤니티 재설계 R1 · docs/designs/community-research/synthesis.md S4·S5)
    test-collector 「커뮤니티」 절이 부르고(socialPagesGate(eq)), 따로도 돈다: node verify/social-pages-gate.mjs [저장소 폴더 — 되돌린 사본으로 red-green 할 때]
-   브라우저에서 실제로 여닫는 것은 verify/verify-social.js [4]·[5]·[11] 이 본다. 여기는 **글자로 보는 짝**이다 — 빠지면 모든 화면 전환이 멈추거나
+   브라우저에서 실제로 여닫는 것은 verify/verify-social-board.js [4] · verify-social-team.js [5] · verify-social.js [11] 이 본다(2026-12-23 분야별로 나눔 · 공용 준비 verify/social-harness.js).
+   여기는 **글자로 보는 짝**이다 — 빠지면 모든 화면 전환이 멈추거나
    조용히 옛길로 돌아가는 것들:
      ① 이름 목록은 app-sheet.js SC_PAGES 한 곳 — index.html 에 그 이름 그대로 틀 아홉(🔴 하나라도 빠지면 showScreen 이 그 화면을 숨기다 넘어진다)
      ② 오른쪽으로 쓸기 표가 아홉 모두 함수(온 곳으로 · scNavBack)를 갖고, 쓸기 끝에서 그 함수를 부른다

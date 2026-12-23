@@ -1,0 +1,398 @@
+/* 커뮤니티 화면 검사 — 공용 준비  (2026-12-23 · verify-social.js 를 나누며 떼어 냄)
+   ─────────────────────────────────────────────────────────────────────
+   왜 나눴나: 화면 검사 워크플로(verify-ui.yml)는 드라이버 하나를 300초에 끊는다. 한 파일이던 verify-social.js 가 재설계 R4 까지
+   257개 검사 · 부하 없이 419초(400a07be4 실측)가 되어 GitHub 에서 늘 끊길 판이었다 — 검사를 하나도 빼거나 무르게 하지 않고
+   분야별 여덟 파일로 나눴다(다음 단계가 자랄 분야마다 제 파일).
+
+     verify-social.js          [1]~[3] 문·학교 확인 · [9] 「신청 준비」 앞의 문 · [9-1] 결제·본인확인 복귀 · [11] 키보드 · [12] 처음 여는 탭
+     verify-social-board.js    [4] 게시판        (재설계 R4 · BD — R4 검토도 여기)
+     verify-social-team.js     [5] 팀 모집       (R5 · RC)
+     verify-social-gating.js   [6] 과팅 · 학팅   (R7 · GT)
+     verify-social-chat.js     [7] 대화방        (R6 · CH)
+     verify-social-wallet.js   [8] 지갑          (R8 · W)
+     verify-social-parts.js    [13] 공용 부품    (쓰기 알약 · 메뉴·신고 · 값 표시·모자람 · 두 번 누르기·확인 · 당겨서 새로고침 · 대화 상자 · 빈 꼴)
+     verify-social-news.js     [14] 새 소식
+     — 파일마다 끝에 [10] 🔴 보낸 것 전부(장학금 프로필이 어느 요청에도 없다 · 표에 직접 쓰지 않는다 · 내 토큰)와 「화면 오류」를
+       **그 파일이 보낸 요청 · 그 파일의 화면**으로 잰다(runSocial). 한 파일이던 때는 [9-1] 까지의 요청만 셌다 — 나누며 [11]~[14] 까지 넓혔다.
+
+   여기 있는 것(나눈 파일은 베끼지 말고 이것을 부른다 — 베끼면 가짜 서버가 파일마다 갈라진다):
+     가짜 Supabase·커뮤니티 서버(startFake · VIEWS · RPC · st · received · social() · rpcs · lastRpc · boardsReq) · 본보기 글(POST11 …) ·
+     앱 사본(makeAppCopy — 끝·process 'exit' 에서 지운다 · APP_COPIES · dropAppCopies) · serve · 브라우저 손잡이(newPage · settle · shot · tab · sheetText) ·
+     ok/eq 셈 · 상수(UID · TOKEN · SEED · HOSTILE · RRN …) · [10] 셈(sentChecks) · 앞 절이 서버에 남긴 것(FILL) · 한 파일을 돌리는 틀(runSocial).
+
+   🔴 새 검사는 그 분야 파일에 더한다. 한 파일이 부하 없이 150초를 넘으면 다시 나눈다(300초 시한의 절반 — 다음 단계가 자랄 여유) ·
+      새 파일은 verify-ui.yml 드라이버 목록에도(test-collector 「커뮤니티」 절이 이 모듈을 부르는 파일이 전부 목록에 있는지 잰다).
+   실행: 파일마다 CHROME_PATH=... node verify/verify-social-<분야>.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
+   ───────────────────────────────────────────────────────────────────── */
+const { chromium } = require('playwright-core');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const http = require('http');
+const { bootGone, assertOwnServer, swipeDown, swipeRight } = require('./onboard-helper.js');
+
+const EXE = process.env.CHROME_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const ROOT = path.join(__dirname, '..');
+let fail = 0;
+const ok = (cond, label, extra) => {
+  console.log((cond ? '  ✓ ' : '  ✗ ') + label + (cond || extra === undefined ? '' : ' → ' + JSON.stringify(extra)));
+  if (!cond) fail++;
+};
+const eq = (got, want, label) => ok(JSON.stringify(got) === JSON.stringify(want), label, got);
+
+const UID = '11111111-2222-4333-8444-555555555555';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const TOKEN = `${b64({ alg: 'HS256' })}.${b64({ sub: UID, email: 'me@test.kr', role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`;
+const HOSTILE = '<img src=x onerror="window.__xss=1">';
+const RRN = '990101-1234567', ACCOUNT = '110-222-333444', STUDENT_ID = '202312345', PHONE = '010-1234-5678';
+const SEED = {
+  profile: {
+    name: '검사용이름', school: '한국외국어대학교', track: 'humanities', major: '영어통번역학과',
+    year: 3, status: 'enrolled', gpa: 3.61, bracket: 5, campus: '서울캠퍼스', region: 'seoul', nationality: 'korean', credits: 15, birthYear: 2003,
+    flags: ['basicLiving', 'disabled'], common: { studentId: STUDENT_ID, phone: PHONE, rrn: RRN, account: ACCOUNT },
+  },
+  applications: [], consent: { sensitive: false }, updatedAt: '2026-11-01T00:00:00.000Z',
+};
+
+/* ───────── 가짜 Supabase + 가짜 커뮤니티 서버 (한 주소) ───────── */
+const received = [];          // { method, path, query, body, type, size }
+const st = { member: null, gating: null, freeLeft: { team_apply: 0, team_scout: 1, gating_open: 1, gating_join: 1 }, free: 30, unlocked: false, votes: {}, manyPosts: 0 };   // 팀 지원은 이번 주 무료를 다 쓴 것으로(토큰 길을 본다)
+/* (재설계 R3) 새 소식 · 빈 꼴 · 모자람 · 성사 확인을 재는 손잡이 — offers: 신청 목록을 바꾼다(없으면 받은 지원 하나) · cmMine: 내 글의 댓글 수 · ledgerMore: 장부에 더할 줄 ·
+   noTeams: 모집 글 0 · gtReqs: 자동 매칭 신청 목록 · failMsg: st.fail 의 까닭(기본 claim_exists) */
+st.offers = null; st.cmMine = null; st.ledgerMore = []; st.noTeams = false; st.gtReqs = []; st.failMsg = null; st.newPost = false;
+/* (R3 검토) delay: 표·서버 함수 이름 → 그만큼 늦게 답한다(망이 느릴 때 — 올리는 중에 X · 새 소식 확인이 기다리는 동안) · refZero: 공고 시트 「이야기」 줄의 댓글 0 */
+st.delay = {}; st.refZero = false;
+/* (재설계 R4 · 게시판) refPost: 글 14 에 붙은 공고 { kind, id, title } · boardLast: 게시판 번호 → 마지막 새 글 시각(0014 cm_boards_v.last_post_at — 새 글 점) */
+st.refPost = null; st.boardLast = { 1: new Date(Date.now() - 3600000).toISOString() };
+const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
+const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
+const lastRpc = (fn) => rpcs(fn).pop();
+const boardsReq = () => received.filter((r) => r.path === '/rest/v1/cm_boards_v').length;   // 게시판 표를 몇 번 받으러 갔나(못 받음을 굳히지 않는지 — R1 검토)
+const now = new Date().toISOString();
+/* 학교 메일 확인을 마친 사람(닉네임 전) — /worker/verify/check 가 서버에 남기는 꼴(나눈 파일의 FILL.verified 도 이것을 쓴다 · 2026-12-23) */
+const memberAfterMail = () => ({ nickname: null, school: '한국외국어대학교', dept: null, via: 'mail', verified_at: now, verify_until: '2027-03-31', expired: false, adult: false, suspended: false });
+/* 서버 미리보기(0014 cm_posts_v.preview)와 같은 셈 — 줄바꿈·여러 칸을 빈칸 하나로 · 80자까지 */
+const pv = (b) => String(b || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+const POST11 = { id: 11, board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, nickname: HOSTILE, school: '한국대학교', anon: false, title: `열람실 ${HOSTILE}`, body: `본문 ${HOSTILE}`, locked: false,
+  ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 3, comment_count: 1, best: true, created_at: now, mine: false, liked: false, saved: false,
+  preview: pv(`본문 ${HOSTILE}`), edited: false };
+const fillerPost = (id) => ({ id, board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, nickname: '익명', school: null, anon: true, title: `채움 글 ${id}`, body: `채움 본문 ${id}\n둘째 줄`,
+  locked: false, ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 2, comment_count: 0, best: false, created_at: now, mine: false, liked: false, saved: false,
+  preview: pv(`채움 본문 ${id}\n둘째 줄`), edited: false });
+/* (재설계 R3) 내 글 하나(⋮ 메뉴의 「고치기 · 끌어올리기 · 지우기」) · 잠긴 합격 후기 하나(값 줄 · 「토큰 3개 쓰고 전체 보기」 · W08 ①) · 방금 올린 글(올린 뒤 그 줄 강조 · BD-10) — 번호로만 연다 */
+const MY_POST = Object.assign(fillerPost(12), { title: '내가 쓴 글', mine: true, comment_count: 0 });
+const LOCKED_POST = Object.assign(fillerPost(13), { title: '합격 후기 잠긴 글', review: true, locked: true, body: '앞부분 마흔 글자', preview: '앞부분 마흔 글자' });
+const NEW_POST = Object.assign(fillerPost(77), { title: '방금 올린 글', mine: true });
+/* (재설계 R4) 글 화면의 새 자리 — 번호로만 연다:
+   14 붙은 공고(BD-05 · st.refPost 가 정한다 — 서버 ref_title 은 글쓴이 앱이 보낸 글자) · 15 댓글 자리(BD-11 차단·지운·내려간 자리 + 그 밑 남의 답글 · BD-04 글쓴이) ·
+   16 내 내려간 글(BD-11) · 17 내 질문 글(BD-15 — 남의 답이 달렸다 · 「고침」 · 2시간 전에 끌어올렸다) */
+const REF_POST = () => Object.assign(fillerPost(14), { title: '공고가 붙은 글', board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기',
+  ref_kind: st.refPost ? st.refPost.kind : null, ref_id: st.refPost ? st.refPost.id : null, ref_title: st.refPost ? st.refPost.title : null });
+const CMT_POST = Object.assign(fillerPost(15), { title: '댓글 자리 글', comment_count: 4 });
+const HIDDEN_POST = Object.assign(fillerPost(16), { title: '내려간 내 글', mine: true, status: 'hidden' });
+const QNA_POST = Object.assign(fillerPost(17), { title: '내 질문 글', mine: true, board_id: 2, board_slug: 'qna', board_name: '질문게시판', edited: true, comment_count: 1, created_at: ago(3 * 1440), bumped_at: ago(120) });
+const cmt = (id, post, parent, status, body, name, extra) => Object.assign({ id, post_id: post, parent_id: parent, body, name, by_author: false, status, created_at: now, mine: false, accepted: false }, extra);
+/* 0014 cm_comments_v 가 주는 꼴 그대로 — 열리지 않은 자리는 글자·이름이 빈 글자(나를 막은 사람의 댓글도 deleted 로 온다) */
+const CMT15 = [cmt(41, 15, null, 'open', '글쓴이가 단 댓글', '글쓴이', { by_author: true }),
+  cmt(42, 15, null, 'blocked', '', ''), cmt(43, 15, 42, 'open', '막힌 댓글에 남이 단 답글', '익명2'),
+  cmt(44, 15, null, 'deleted', '', ''), cmt(45, 15, 44, 'open', '지운 댓글에 단 답글', '익명3'),
+  cmt(46, 15, null, 'hidden', '', ''), cmt(47, 15, 46, 'open', '내려간 댓글에 단 답글', '익명4')];
+/* 추천은 진짜 서버처럼 남는다 — 글을 다시 받아도 누른 추천이 그대로(목록의 그 줄을 고치는지 재는 데) */
+const voted = (p) => (p && st.votes[p.id] ? Object.assign({}, p, { like_count: p.like_count + 1, liked: true }) : p);
+const VIEWS = {
+  /* (재설계 R4) 공용 여섯 중 다섯(자유 · 질문 · 새내기 · 전체 대학 · 공고 이야기 · 합격 후기 — 0011 과 같은 성질) + 내 신청 둘(기다림 · 거절) ·
+     last_post_at = 그 게시판의 마지막 새 글 시각(0014 · st.boardLast) */
+  cm_boards_v: () => [
+    { id: 1, slug: 'free', name: '자유게시판', description: '우리 학교 학생끼리', kind: 'official', partition: true, qna: false, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 2, slug: 'qna', name: '질문게시판', description: null, kind: 'official', partition: true, qna: true, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 3, slug: 'freshman', name: '새내기게시판', description: '신입생이 묻고 선배가 답하는 곳', kind: 'official', partition: true, qna: true, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 4, slug: 'all', name: '전체 대학', description: '모든 학교가 같이 보는 곳', kind: 'official', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 5, slug: 'notice-talk', name: '공고 이야기', description: null, kind: 'official', partition: false, qna: true, review: false, ref_board: true, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 6, slug: 'review', name: '합격 후기', description: null, kind: 'official', partition: false, qna: false, review: true, ref_board: false, anon_ok: false, status: 'open', school_only: false, mine: false },
+    { id: 9, slug: null, name: '동아리 홍보', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'pending', reject_reason: null, school_only: true, mine: true },
+    { id: 10, slug: null, name: '스터디 모집', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'rejected', reject_reason: '이미 비슷한 게시판이 있어요', school_only: true, mine: true },
+  ].map((b) => Object.assign(b, { last_post_at: st.boardLast[b.id] || null })),
+  /* 글 한 편(11)이 기본 — 「글 한 편 받기」(id=eq.)는 그 글만, 없는 번호는 빈 목록(볼 수 없는 글) · st.manyPosts 면 목록이 길어진다(새 화면에서 돌아와 보던 자리를 재는 데) */
+  cm_posts_v: (q) => {
+    const one = (id) => voted(id === 11 ? (st.blockedPost ? null : POST11) : id === 12 ? MY_POST : id === 13 ? LOCKED_POST : id === 77 ? NEW_POST
+      : id === 14 ? REF_POST() : id === 15 ? CMT_POST : id === 16 ? HIDDEN_POST : id === 17 ? QNA_POST
+      : st.manyPosts && id > 100 && id <= 100 + st.manyPosts ? fillerPost(id) : null);   // 차단한 사람의 글은 창이 안 준다
+    const want = Number((q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1] || 0);
+    if (want) return one(want) ? [one(want)] : [];
+    /* 댓글 단 글(BD-02) — 번호 여럿(id=in.(…))으로 묻는다 */
+    const ins = (q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1];
+    if (ins) return ins.split(',').map(Number).map(one).filter(Boolean);
+    /* 새 소식(S12)이 묻는 내 글의 댓글 수(select=id,comment_count) — st.cmMine 이 정한다(없으면 빈 목록) */
+    if (/(?:^|&)select=id,comment_count(?:&|$)/.test(q)) return st.cmMine || [];
+    if (st.cmMine && /(?:^|&)mine=is\.true(?:&|$)/.test(q)) return st.cmMine.map((m) => Object.assign({}, POST11, { id: m.id, comment_count: m.comment_count, mine: true }));   // 「내 글」 목록도 같은 숫자
+    if (st.refZero && /(?:^|&)ref_kind=eq\./.test(q)) return [Object.assign({}, POST11, { comment_count: 0 })];   // 공고 시트 「이야기」 줄 — 댓글 0 인 글(R3 검토 · D18)
+    /* 그 공고에 붙은 글(공고 시트 「이야기」 · 공고 모아 보기) — 진짜 창처럼 묻는 공고가 붙어 있다(재설계 R4 · 공고 모아 보기 줄은 같은 공고 이름을 되풀이하지 않는다) */
+    const refQ = [(q.match(/(?:^|&)ref_kind=eq\.([^&]+)/) || [])[1], (q.match(/(?:^|&)ref_id=eq\.([^&]+)/) || [])[1]];
+    if (refQ[0] && refQ[1]) return [Object.assign({}, voted(POST11), { ref_kind: decodeURIComponent(refQ[0]), ref_id: decodeURIComponent(refQ[1]), ref_title: '글쓴이가 적은 공고 이름' })];
+    const list = (st.manyPosts ? [POST11, ...Array.from({ length: st.manyPosts }, (_, i) => fillerPost(101 + i))] : [POST11]).map(voted);
+    return st.newPost && /(?:^|&)board_id=eq\.1(?:&|$)/.test(q) ? [NEW_POST, ...list] : list;   // 방금 올린 글은 그 게시판 맨 위(끌어올린 순)
+  },
+  cm_comments_v: (q) => {
+    if (/(?:^|&)mine=is\.true(?:&|$)/.test(q)) return [{ post_id: 11 }, { post_id: 13 }, { post_id: 11 }];   // 댓글 단 글(BD-02) — 내 댓글이 달린 글 번호(같은 글에 둘 단 것은 한 번으로)
+    if (/post_id=eq\.15\b/.test(q)) return CMT15;
+    if (/post_id=eq\.17\b/.test(q)) return [cmt(48, 17, null, 'open', '정정 첫날에 들어가세요', '익명1')];   // 남의 답 하나 — 질문 글 고치기 잠금(BD-15)
+    return /post_id=eq\.11\b/.test(q) ? [{ id: 21, post_id: 11, parent_id: null, body: `댓글 ${HOSTILE}`, name: '익명1', by_author: false, status: 'open', created_at: now, mine: false, accepted: false }] : [];
+  },
+  cm_ref_counts_v: () => [],
+  team_posts_v: () => st.noTeams ? [] : [
+    { id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: '기획 둘이 있어요', roles: ['디자인'], need: 2, joined: 0,
+      same_school: false, price: 3, status: 'open', created_at: now, expires_at: now, mine: false, my_offer: null, room_id: null, waiting: 0 },
+  ],
+  team_post_counts_v: () => [{ activity_id: 'act-1', posts: 2 }],
+  team_cards_v: () => [],
+  /* 받은 지원 하나(답할 것 — 칩 줄 오른쪽 「내 모집 1」 · 재설계 R2) */
+  team_offers_v: () => st.offers || [{ id: 81, kind: 'apply', post_id: 32, post_title: '기획자 구해요', activity_title: null, message: '디자인 가능해요', status: 'waiting', created_at: now, expires_at: now,
+    incoming: true, held_tokens: 0, held_free: false, other_nickname: '하람', other_school: '한국대학교', other_dept: null, other_roles: ['디자인'], other_skills: null, other_intro: null, other_wins: 0 }],
+  /* 읽으면(room_read) 진짜 서버처럼 안 읽은 수가 0 이 된다 · st.noRooms 면 방이 하나도 없다(대화 목록의 빈 꼴) */
+  rooms_v: () => (st.noRooms ? [] : [{ id: 41, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 2, last_body: '안녕하세요', last_at: now, last_mine: false, unread: st.read41 ? 0 : 1, closed_at: null },
+    { id: 42, kind: 'gating', ref_id: 61, title: '3:3 학팅', people: 6, last_body: null, last_at: null, last_mine: false, unread: 0, closed_at: null }]),   // 만나는 방 — 안전 세 줄은 이 방에만 뜬다
+  room_members_v: () => [{ no: 1, nickname: '나래', school: '한국대학교', side: null, me: false, gone: false }, { no: 2, nickname: '가람', school: '한국외국어대학교', side: null, me: true, gone: false }],
+  /* 진짜 서버처럼 '이 번호보다 뒤의 말'만 준다 — 내가 보낸 말도 다음 확인 때 진짜 번호로 돌아온다(보낸 말이 두 번 보이던 결함을 잡는 자리) */
+  room_messages_v: (q) => {
+    const after = Number((q.match(/id=gt\.(\d+)/) || [])[1] || 0);
+    const all = [{ id: 50, sender_no: 1, body: '계세요?', created_at: now, mine: false }, { id: 51, sender_no: 1, body: `안녕하세요 ${HOSTILE}`, created_at: now, mine: false }];
+    if (st.sent) all.push({ id: 52, sender_no: 2, body: st.sent, created_at: now, mine: true });
+    return all.filter((m) => m.id > after);
+  },
+  /* 「내 과팅」(재설계 R2)은 or=(mine.is.true,my_status.not.is.null) 로 묻는다 — 진짜 창처럼 내 글·내 자리만 준다.
+     st.gtMine 이면 내 글(신청 2) · 초대받은 글이 하나씩 더 있다(「내 과팅 n」 셈을 재는 동안만 — R2 검토) */
+  gating_posts_v: (q) => [
+    ...(st.gtMine ? [
+      { id: 64, nickname: '보라', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'hakting', size: 2, open_mates: false, when_pref: 'weekday_eve', area: '안암', body: '2:2 학팅 같이 해요', price: 2, status: 'open',
+        created_at: now, expires_at: now, mine: false, host_joined: 2, guest_joined: 0, my_status: 'invited', my_side: 'guest', my_seat: 75, room_id: null, waiting: 0 },
+      { id: 63, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '회기', body: '3:3 과팅 열어요', price: 3, status: 'open',
+        created_at: now, expires_at: now, mine: true, host_joined: 1, guest_joined: 0, my_status: 'joined', my_side: 'host', my_seat: 76, room_id: null, waiting: 2 },
+    ] : []),
+    { id: 61, nickname: '다온', school: '서울대학교', dept: '경제학부', gender: '여', mode: 'hakting', size: 3, open_mates: false, when_pref: 'weekend_eve', area: '홍대', body: '3:3 학팅 해요', price: 4, status: 'open',
+      created_at: now, expires_at: now, mine: false, host_joined: 2, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0 },
+    /* (R3) 내가 연 2:2 — 상대 팀 한 자리만 남았고 신청이 둘(받으면 성사 · 확인 시트 S10 · GT-09) · 번호로만 */
+    ...(/(?:^|&)id=eq\.65(?:&|$)/.test(q) ? [{ id: 65, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: '2:2 과팅', price: 2, status: 'open',
+      created_at: now, expires_at: now, mine: true, host_joined: 2, guest_joined: 1, my_status: 'joined', my_side: 'host', my_seat: 90, room_id: null, waiting: 2 }] : []),
+  ].filter((p) => !/(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(q) || p.mine || p.my_status != null)
+    .filter((p) => { const want = (q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1]; return !want || String(p.id) === want; }),
+  gating_seats_v: (q) => (/post_id=eq\.65\b/.test(q) ? [
+    { id: 90, side: 'host', status: 'joined', nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: true, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 1 },
+    { id: 93, side: 'host', status: 'joined', nickname: '나무', school: '한국외국어대학교', dept: '영어통번역학과', class_year: 22, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 3 },
+    { id: 94, side: 'guest', status: 'joined', nickname: '보라', school: '고려대학교', dept: '미디어학부', class_year: 23, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 4 },
+    { id: 91, side: 'guest', status: 'applied', nickname: '하늘', school: '고려대학교', dept: '미디어학부', class_year: 23, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 5 },
+    { id: 92, side: 'guest', status: 'applied', nickname: '구름', school: '고려대학교', dept: '미디어학부', class_year: 24, mine: false, opened: true, intro: null, tags: null, photo_path: null, has_photo: false, photo_id: 6 },
+  ] : [{ id: 71, side: 'host', status: 'joined', nickname: '다온', school: '서울대학교', dept: '경제학부', class_year: 23, mine: false, opened: false, intro: null, tags: null, photo_path: null, has_photo: true, photo_id: 7 }]),
+  gating_requests_v: () => st.gtReqs || [],
+  my_blocks_v: () => [],
+  token_ledger: (q) => {
+    const all = [{ id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', created_at: now }, ...(st.ledgerMore || [])];
+    const after = Number((q.match(/(?:^|&)id=gt\.(\d+)/) || [])[1] || 0);
+    const rows = all.filter((r) => r.id > after);
+    return /order=id\.desc/.test(q) ? rows.slice().sort((a, b) => b.id - a.id) : rows;
+  },
+  unlocks: () => (st.unlocked ? [{ ref: 'x' }] : []),
+  member_badges: () => [],
+};
+const RPC = {
+  member_me: () => ({ member: st.member, doc: null }),
+  wallet_me: () => ({ paid: 0, free: st.free, held: 0, held_tokens: 0, badges: 0, packs: [],
+    kinds: [['gating_join', '과팅 참가 신청', 1, 5], ['gating_open', '과팅 글 열기', 1, 5], ['team_apply', '팀 지원', 2, 2], ['team_scout', '팀 영입 제안', 1, 3]]
+      .map(([kind, label, weekly_free, default_price]) => ({ kind, label, weekly_free, default_price, free_left: st.freeLeft[kind] })),
+    prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
+    earn: [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' }] }),
+  member_set_profile: (b) => { st.member = Object.assign({}, st.member, { nickname: b.p_nickname, dept: b.p_dept }); return null; },
+  gating_me: () => st.gating,
+  gating_profile_save: (b) => { st.gating = { gender: b.p_gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none' }; return null; },
+  post_vote: (b) => { st.votes[b.p_id] = !st.votes[b.p_id]; const p = b.p_id === 11 ? POST11 : fillerPost(b.p_id); return p.like_count + (st.votes[b.p_id] ? 1 : 0); },
+  post_create: () => { st.newPost = true; return 77; }, team_apply: () => 81, gating_seat_answer: (b) => (b.p_accept && Number(b.p_seat) === 91 ? 99 : null), claim_submit: () => 91, room_send: (b) => { st.sent = b.p_body; return 52; }, token_unlock: () => { st.unlocked = true; return true; },
+  room_read: (b) => { if (Number(b.p_room) === 41) st.read41 = true; return null; },
+  gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
+};
+function startFake() {
+  return new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      const [p, query = ''] = req.url.split('?');
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', () => {
+        const raw = Buffer.concat(chunks);
+        const type = req.headers['content-type'] || '';
+        let body = null;
+        if (/json/.test(type)) { try { body = JSON.parse(raw.toString('utf8') || 'null'); } catch { body = raw.toString('utf8'); } }
+        if (req.method !== 'OPTIONS') received.push({ method: req.method, path: p, query: decodeURIComponent(query), body, type, size: raw.length, auth: req.headers.authorization || '' });
+        const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+        const send = (code, obj) => { res.writeHead(code, Object.assign({ 'content-type': 'application/json' }, cors)); res.end(obj === undefined ? '' : JSON.stringify(obj)); };
+        if (req.method === 'OPTIONS') return send(204);
+        if (p === '/auth/v1/user') return send(200, { id: UID, email: 'me@test.kr' });
+        if (p === '/worker/verify/send') return send(200, { ok: true });
+        if (p === '/worker/verify/check') {
+          st.member = memberAfterMail();
+          return send(200, { ok: true, school: '한국외국어대학교' });
+        }
+        if (p.startsWith('/storage/v1/object/social-private/')) return send(200, { Key: p });
+        const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
+        if (m && st.fail === m[1]) { st.fail = null; const msg = st.failMsg || 'claim_exists'; st.failMsg = null; return send(400, { code: 'P0001', message: msg, details: `Failing row contains (${RRN})` }); }
+        if (m) { const out = () => send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null); const d = st.delay[m[1]]; return d ? setTimeout(out, d) : out(); }
+        const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
+        /* 새 소식 확인(60초마다 · 내 글 댓글 수)은 이 한 번을 가져가지 않는다 — 그 틈에 뒤에서 물으면 화면 검사가 우연히 초록·빨강이 된다(R3).
+           st.failHold 면 검사가 풀 때까지 계속 못 받는다(같은 물음을 뒤에서도 하는 표 — 신청 목록) */
+        const poll = v && v[1] === 'cm_posts_v' && /(?:^|&)select=id,comment_count(?:&|$)/.test(decodeURIComponent(query));
+        if (v && st.failView === v[1] && !poll) { if (!st.failHold) st.failView = null; return send(500, { message: 'boom' }); }   // 표 하나를 한 번 못 받게 한다(못 받은 것과 없는 것을 가르는지 본다)
+        if (v && VIEWS[v[1]] && req.method === 'GET') { const out = () => send(200, VIEWS[v[1]](decodeURIComponent(query))); const d = st.delay[v[1]]; return d ? setTimeout(out, d) : out(); }
+        if (v && req.method === 'GET') return send(200, []);
+        return send(200, []);
+      });
+    });
+    srv.listen(0, () => resolve(srv));
+  });
+}
+
+/* ───────── 앱 사본 (원본 저장소는 건드리지 않는다) ───────── */
+const setStr = (src, key, val) => src.replace(new RegExp(`(\\b${key}:\\s*)'[^']*'`), `$1'${val}'`);
+/* 🔴 앱 사본은 실행이 끝나면 지운다 (2026-12-22) — 사본 하나가 data/ 까지 통째라 170MB 안팎인데 지우지 않아
+   208개 · 35GB 가 /tmp 에 쌓였다(세션 디스크가 모자라면 다른 검사·로봇이 '쓸 자리 없음'으로 넘어진다).
+   넘어지거나 중간에 멈춰도 지우게 process 'exit' 에도 건다(rmSync 는 동기라 exit 처리기 안에서 돈다) */
+const APP_COPIES = [];
+function dropAppCopies() {
+  while (APP_COPIES.length) { const d = APP_COPIES.pop(); try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* 이미 없음 */ } }
+}
+process.on('exit', dropAppCopies);
+function makeAppCopy(on, fakePort) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'handaejang-social-'));
+  APP_COPIES.push(dir);
+  for (const f of fs.readdirSync(ROOT)) {
+    if (['.git', 'node_modules', 'verify', 'proposals', 'collector', 'supabase', '_admin', 'server', 'docs'].includes(f)) continue;
+    fs.cpSync(path.join(ROOT, f), path.join(dir, f), { recursive: true });
+  }
+  if (!on) return dir;   // 🔴 꺼진 판은 **저장소 그대로**다 — 설정을 건드리지 않는다(그 상태를 재려는 것이다)
+  const origin = `http://localhost:${fakePort}`;
+  let cfg = fs.readFileSync(path.join(dir, 'supabase-config.js'), 'utf8');
+  cfg = setStr(setStr(cfg, 'url', origin), 'anonKey', 'anon-test-key');
+  if (!cfg.includes(`url: '${origin}'`)) throw new Error('supabase-config.js 의 url 을 바꾸지 못했습니다 — 파일 모양이 바뀐 것 같습니다');
+  fs.writeFileSync(path.join(dir, 'supabase-config.js'), cfg);
+  let sc = fs.readFileSync(path.join(dir, 'social-config.js'), 'utf8');
+  sc = setStr(sc, 'endpoint', origin + '/worker');
+  if (!sc.includes(`endpoint: '${origin}/worker'`)) throw new Error('social-config.js 의 endpoint 를 바꾸지 못했습니다 — 파일 모양이 바뀐 것 같습니다');
+  fs.writeFileSync(path.join(dir, 'social-config.js'), sc);
+  /* 시험 서버는 *.supabase.co · *.workers.dev 가 아니므로 CSP 에 시험 주소만 더한다(실서비스 CSP 는 그대로) — 결제·본인확인 창도 같다([9-1] 이 그 창에서 서버에 묻는다) */
+  for (const f of ['index.html', 'social-pay.html']) {
+    let html = fs.readFileSync(path.join(dir, f), 'utf8');
+    html = html.replace('https://*.supabase.co', `https://*.supabase.co ${origin}`);
+    if (!html.includes(`https://*.supabase.co ${origin}`)) throw new Error(`${f} 의 CSP 에 시험 주소를 더하지 못했습니다 — 파일 모양이 바뀐 것 같습니다`);
+    fs.writeFileSync(path.join(dir, f), html);
+  }
+  return dir;
+}
+function serve(dir) {
+  return new Promise((resolve) => {
+    const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+    const srv = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0]);
+      if (p === '/') p = '/index.html';
+      const file = path.join(dir, p);
+      if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('404'); return; }
+      res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
+      res.end(fs.readFileSync(file));
+    });
+    srv.listen(0, () => resolve(srv));
+  });
+}
+/* 작은 PNG 한 장(1×1) — 사진 올리기에 쓴다 */
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+
+/* ───────── 앞 절이 서버에 남긴 것 (나눈 판 · 2026-12-23) ─────────
+   한 파일이던 때는 [3]→[9-1] 이 한 페이지·한 서버에서 이어 돌아, 뒤 절은 앞 절이 만든 상태(학교 확인·닉네임·성인 확인·과팅 프로필 …)에서 시작했다.
+   나눈 파일은 앞 절을 다시 누르지 않고(시간이 다시 든다) **그 절이 보낸 요청 그대로** 이 서버 손잡이에 넣어 같은 상태에서 시작한다.
+   앞 절의 검사 자체는 제 파일에 그대로 있다 — 학교 확인 verify-social.js [3] · 추천 -board [4] · 성인 확인·과팅 프로필 -gating [6] · 대화 -chat [7] · 「신청 준비」 verify-social.js [9].
+   🔴 받은 요청(received)에는 적지 않는다 — 앱이 보낸 것이 아니므로 [10] 셈에 섞이지 않는다. */
+const FILL = {
+  /* [3] 학교 메일 확인 → 닉네임 저장(가람 · 영어통번역학과) */
+  verified: () => { st.member = memberAfterMail(); RPC.member_set_profile({ p_nickname: '가람', p_dept: '영어통번역학과' }); },
+  /* [4] 글 11 추천 · 그새 자유게시판에 새 글(새 글 점 검사가 서버 시각을 지금으로 옮겼다) */
+  board: () => { RPC.post_vote({ p_id: 11 }); st.boardLast = { 1: new Date().toISOString() }; },
+  /* [6] 성인 확인 · 과팅 프로필 저장 */
+  gating: () => { st.member = Object.assign({}, st.member, { adult: true }); RPC.gating_profile_save({ p_gender: '남', p_class_year: 22, p_intro: '영화 좋아해요', p_tags: ['영화', '러닝'], p_photo_path: null }); },
+  /* [7] 방 41 에서 보낸 말 · 읽음(안 읽은 말 0 — 아래 탭 대화 점이 꺼진 채다) */
+  chat: () => { RPC.room_send({ p_room: 41, p_body: '반갑습니다' }); RPC.room_read({ p_room: 41 }); },
+  /* [9] 「신청 준비」 값을 낸 뒤(이미 낸 것 · 잔액 30) */
+  prep: () => { RPC.token_unlock({ p_key: 'apply.prep' }); st.free = 30; },
+};
+
+/* ───────── [10] 🔴 보낸 것 전부를 모아 센다 — 파일마다 그 파일이 보낸 요청으로(runSocial 이 끝에 부른다) ─────────
+   min = 이 파일이 커뮤니티로 보내는 요청 수의 하한 — 헛도는 검사가 아니라는 증거(한 파일이던 때 > 30 · 요청이 0 이면 늘 빨강) */
+function sentChecks(min) {
+  console.log('\n[10] 🔴 보낸 것 전부를 모아 센다');
+  const sent = social();
+  const blob = JSON.stringify(sent.map((r) => [r.path, r.query, r.body]));
+  ok(sent.length > min, `커뮤니티로 나간 요청 ${sent.length}건을 모았다(헛도는 검사가 아니다)`, sent.length);
+  eq([RRN, ACCOUNT, STUDENT_ID, PHONE, '검사용이름', 'basicLiving', 'disabled', '3.61', 'IMG_주민등록'].filter((x) => blob.includes(x)), [],
+    '🔴 주민등록번호·계좌·학번·전화·이름·특별자격·성적·원래 파일 이름이 어느 요청에도 없다');
+  ok(!/"(bracket|gpa|flags|rrn|account|birthYear|track)"/.test(blob), '🔴 장학금 프로필의 칸 이름(소득구간·성적·특별자격 …)이 어느 요청에도 없다');
+  eq([...new Set(sent.filter((r) => /^\/rest\/v1\/(?!rpc\/)/.test(r.path) && r.method !== 'GET').map((r) => r.method + ' ' + r.path))], [], '🔴 표에 직접 쓴 요청이 없다(쓰기는 전부 서버 함수)');
+  ok(sent.filter((r) => r.method === 'DELETE').every((r) => new RegExp(`^/storage/v1/object/social-private/(verify|claims|gating)/${UID}/`).test(r.path)), '지우는 요청은 내 폴더의 사진뿐이다', sent.filter((r) => r.method === 'DELETE').map((r) => r.path));
+  eq([...new Set(sent.filter((r) => !/^\/storage\//.test(r.path)).map((r) => r.auth))], ['Bearer ' + TOKEN], '모든 요청이 내 로그인 토큰으로 나갔다');
+}
+
+/* ───────── 한 파일을 돌리는 틀 — 서버·앱 사본·브라우저를 세우고 그 파일의 절(body)을 돌린 뒤 [10] · 화면 오류 · 뒷정리 ─────────
+   opts.title   끝 줄의 이름
+   opts.off     꺼진 판(저장소 그대로) 사본도 띄운다 — verify-social.js [1] 만
+   opts.fill    앞 절이 서버에 남긴 것(FILL 의 이름들 · 차례대로)
+   opts.minSent [10] 요청 수 하한
+   body(h)      h = { browser, onPort, offPort, onDir, errors, newPage, settle, shot, tab, sheetText } — 연 컨텍스트는 body 가 닫는다 */
+async function runSocial(opts, body) {
+  for (const f of opts.fill || []) FILL[f]();
+  const fake = await startFake();
+  const fakePort = fake.address().port;
+  const onDir = makeAppCopy(true, fakePort);
+  const onSrv = await serve(onDir);
+  const offSrv = opts.off ? await serve(makeAppCopy(false)) : null;
+  const onPort = onSrv.address().port, offPort = offSrv ? offSrv.address().port : null;
+  await assertOwnServer(offSrv ? offPort : onPort, 'social.js');
+  const browser = await chromium.launch({ executablePath: EXE });
+  const errors = [];
+  const newPage = async (signedInSeed, ctxOpts) => {
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: 390, height: 900 } }, ctxOpts));
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
+    page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|favicon/.test(t)) errors.push('CONSOLE: ' + t); });
+    await page.addInitScript(([seed, auth]) => {
+      if (!localStorage.getItem('handaejang.v1')) localStorage.setItem('handaejang.v1', seed);
+      if (auth && !localStorage.getItem('handaejang.auth')) localStorage.setItem('handaejang.auth', auth);
+    }, [JSON.stringify(SEED), signedInSeed ? JSON.stringify({ accessToken: TOKEN, refreshToken: 'r-1', expiresAt: Date.now() + 3000000, userId: UID, email: 'me@test.kr' }) : null]);
+    return { ctx, page };
+  };
+  const settle = async (page) => {
+    await bootGone(page);
+    for (let i = 0; i < 5; i++) {
+      await page.evaluate(() => {
+        if (typeof notifyMaybeAskConsent === 'function') window.notifyMaybeAskConsent = () => {};
+        if (typeof closeNotifyPanel === 'function') closeNotifyPanel();
+      }).catch(() => {});
+      await page.waitForTimeout(600);
+    }
+  };
+  const shot = async (page, name) => { if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, name + '.png') }).catch(() => {}); };
+  const tab = async (page, label) => { await page.click(`.sc-tabs .sc-tab:has-text("${label}")`); await page.waitForTimeout(500); await shot(page, 'tab-' + label.replace(/\s/g, '')); };
+  const sheetText = (page) => page.evaluate(() => document.querySelector('#detail-sheet').innerText);
+
+  try {
+    await body({ browser, onPort, offPort, onDir, errors, newPage, settle, shot, tab, sheetText });
+    sentChecks(opts.minSent);
+    console.log('\n화면 오류');
+    eq(errors, [], '화면 오류·보안 설정(CSP) 위반이 없다');
+  } catch (e) {
+    ok(false, '검사가 중간에 멈췄다: ' + (e && e.message || e));
+  } finally {
+    await browser.close();
+    fake.close(); onSrv.close(); if (offSrv) offSrv.close();
+    dropAppCopies();
+  }
+  console.log(fail ? `\n❌ 실패 ${fail}건\n` : `\n✅ ${opts.title} 전부 통과\n`);
+  process.exit(fail ? 1 : 0);
+}
+
+module.exports = {
+  fs, path, ROOT, ok, eq, UID, TOKEN, HOSTILE, RRN, ACCOUNT, STUDENT_ID, PHONE, SEED, received, st, ago, now, pv, social, rpcs, lastRpc, boardsReq,
+  VIEWS, RPC, startFake, setStr, APP_COPIES, dropAppCopies, makeAppCopy, serve, PNG, swipeDown, swipeRight, FILL, sentChecks, runSocial,
+};

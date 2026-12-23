@@ -1,0 +1,133 @@
+/* 커뮤니티 화면 검사 — [14] 새 소식  (verify-social.js 에서 나눔 · 2026-12-23)
+   ─────────────────────────────────────────────────────────────────────
+   커뮤니티 화면 검사를 분야별로 나눈 한 파일(2026-12-23) — 공용 준비(가짜 서버 · 앱 사본 · 브라우저 손잡이 · [10] 셈)와 나눈 까닭·파일 목록은 verify/social-harness.js 한 곳.
+
+   보는 것
+     [14] 새 소식(재설계 R3 · synthesis S12) — 처음 켠 기기는 점 0 · 새 결과 → 분야 탭 점 · 아래 탭 점 · 열 때 알림 하나 · 열면 사라진다 · 들어온 토큰 ·
+          (R3 검토) 확인 고리는 늘 하나
+     [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
+
+   시작 상태: [3]~[13] 을 마친 학생(FILL.verified·board·gating·chat·prep — 방 41 을 읽어 아래 탭 대화 점이 꺼진 채) — 절이 스스로 새 컨텍스트를 연다.
+   🔴 새 소식의 새 검사는 이 파일에 더한다.
+
+   실행: CHROME_PATH=... node verify/verify-social-news.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
+   ───────────────────────────────────────────────────────────────────── */
+const { ok, eq, UID, received, st, now, runSocial } = require('./social-harness.js');
+
+runSocial({ title: '커뮤니티 화면 검증 — 새 소식', fill: ['verified', 'board', 'gating', 'chat', 'prep'], minSent: 25 }, async ({ onPort, errors, newPage, settle }) => {
+    /* ───────────── [14] 새 소식 (재설계 R3 · synthesis S12) ───────────── */
+    console.log('\n[14] 새 소식 — 처음 켠 기기는 점 0 · 새 결과 → 분야 탭 점 · 아래 탭 점 · 열 때 알림 하나 · 열면 사라진다 · 들어온 토큰');
+    {
+      st.offers = [{ id: 85, kind: 'apply', post_id: 31, post_title: '영상 편집 팀', activity_title: null, message: '', status: 'waiting', created_at: now, expires_at: now,
+        incoming: false, held_tokens: 3, held_free: false, other_nickname: '나래', other_school: '한국대학교', other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0 }];
+      st.cmMine = [{ id: 11, comment_count: 1 }];
+      st.ledgerMore = [];
+      const { ctx: nctx, page: np } = await newPage(true);
+      np.on('pageerror', (e) => errors.push('PAGEERROR([14]): ' + e.message));
+      const n0 = received.length;
+      await np.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(np);
+      const boot = received.slice(n0).filter((r) => /team_offers_v|cm_posts_v|token_ledger|gating_posts_v/.test(r.path)).length;
+      await np.click('.nav-item[data-nav="community"]');
+      await np.waitForTimeout(1400);
+      const dots = () => np.evaluate(() => [[...document.querySelectorAll('.sc-tabs .sc-tab.has-new')].map((t) => t.dataset.v), !!document.querySelector('.nav-item[data-nav="community"] .nav-dot'),
+        ((document.querySelector('.sc-tabs .sc-tab.has-new') || {}).getAttribute || (() => null)).call(document.querySelector('.sc-tabs .sc-tab.has-new') || document.body, 'aria-label')]);
+      const first = await dots();
+      const seen0 = await np.evaluate((u) => { try { const o = JSON.parse(localStorage.getItem('sc-seen:' + u) || 'null'); return o && [o.cm && o.cm['11'], o.tm && o.tm['85']]; } catch (e) { return 'bad'; } }, UID);
+      const toast0 = await np.evaluate(() => document.getElementById('toast').classList.contains('show'));
+      /* 그새 남이 한 일 — 보낸 지원이 받아들여졌고 내 글에 댓글이 둘 더 달렸다 */
+      st.offers = [Object.assign({}, st.offers[0], { status: 'accepted' })];
+      st.cmMine = [{ id: 11, comment_count: 3 }];
+      await np.evaluate(() => scNewsCheck({}));
+      await np.waitForTimeout(300);
+      const lit = await dots();
+      /* 커뮤니티를 다시 열면 알림 하나 — 가장 중요한 것(팀 합류) + 「새 소식 1개 더」 · 「보기」 */
+      await np.click('.nav-item[data-nav="home"]');
+      await np.waitForTimeout(400);
+      await np.click('.nav-item[data-nav="community"]');
+      await np.waitForTimeout(1200);
+      const t1 = await np.evaluate(() => [((document.querySelector('#toast .toast-head') || {}).textContent || '') + ' · ' + ((document.querySelector('#toast .toast-sub') || {}).textContent || ''), ((document.querySelector('#toast .toast-undo') || {}).textContent || '')]);
+      await np.waitForTimeout(3000);
+      await np.click('.nav-item[data-nav="home"]');
+      await np.waitForTimeout(400);
+      await np.click('.nav-item[data-nav="community"]');
+      await np.waitForTimeout(1200);
+      const again = await np.evaluate(() => document.getElementById('toast').classList.contains('show'));
+      eq([boot, first, seen0, toast0, lit, t1, again],
+        [0, [[], false, null], [1, 'waiting'], false, [['board', 'team'], true, '게시판, 새 소식'], ['「영상 편집 팀」 팀에 합류했어요 · 새 소식 1개 더', '보기'], false],
+        '🔴 (S12) 부팅 때 새 소식 요청 0 · 처음 켠 기기는 점 0(지금 것을 본 것으로 장부에 적는다) · 남이 한 일(합류 · 새 댓글) → 그 분야 탭 점(낭독기 「게시판, 새 소식」) + 아래 탭 점 · 다시 열면 알림 하나(가장 중요한 것 + 「새 소식 n개 더」 · 「보기」) · 같은 소식은 다시 안 알린다');
+      /* 열면 사라진다 — 「내 모집」을 열면 팀 모집 점 · 「내 글」을 열면 게시판 점(그 줄에 「새 댓글 2」 꼬리표가 한 번 보인다) */
+      await np.click('.sc-tabs .sc-tab[data-v="team"]');
+      await np.waitForTimeout(700);
+      await np.click('.sc-slot [data-tm="mine"]');
+      await np.waitForTimeout(800);
+      await np.click('#screen-cmine .sub-back');
+      await np.waitForTimeout(500);
+      const afterTeam = await dots();
+      await np.click('.sc-tabs .sc-tab[data-v="board"]');
+      await np.waitForTimeout(700);
+      await np.click('[data-cm="board-sheet"]');
+      await np.waitForTimeout(400);
+      const mineDot = () => np.evaluate(() => !!document.querySelector('#detail-sheet [data-cm="board-pick"][data-v="mine"] .sc-dot[aria-label="새 댓글"]'));
+      const dotBefore = await mineDot();   // (BD-06) 「게시판 ›」 시트 「내 글」 줄 점 — 내 글에 새 댓글
+      await np.click('#detail-sheet [data-cm="board-pick"][data-v="mine"]');
+      await np.waitForTimeout(800);
+      const tag = await np.evaluate(() => ((document.querySelector('#cm-list .sc-post[data-id="11"] .sc-tag.best') || {}).textContent || ''));
+      const afterBoard = await dots();
+      await np.click('[data-cm="board-sheet"]');
+      await np.waitForTimeout(400);
+      const dotAfter = await mineDot();
+      await np.evaluate(() => closeSheet());
+      await np.waitForTimeout(300);
+      eq([afterTeam[0], dotBefore, tag, afterBoard, dotAfter], [['board'], true, '새 댓글 2', [[], false, null], false],
+        '🔴 (S12 · BD-06) 「내 모집」을 열면 팀 모집 점이 사라지고 · 「게시판 ›」 시트 「내 글」 줄에 점(낭독기 「새 댓글」) · 「내 글」을 열면 그 줄에 「새 댓글 2」가 보이고 게시판 점·아래 탭 점·시트의 점이 사라진다');
+      await nctx.close();
+      /* 들어온 토큰 — 다음에 열 때 알림 하나(W10 · 장부는 커뮤니티를 열 때만 본다) */
+      st.ledgerMore = [{ id: 2, d_paid: 0, d_free: 20, reason: 'earn:win.proof', created_at: now }];
+      const { ctx: lctx, page: lp } = await newPage(true);
+      lp.on('pageerror', (e) => errors.push('PAGEERROR([14] 장부): ' + e.message));
+      await lp.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(lp);
+      await lp.evaluate((seen) => localStorage.setItem('sc-seen:' + seen.u, JSON.stringify({ v: 1, cm: { 11: 3 }, tm: { 85: 'accepted' }, gt: {}, led: 1 })), { u: UID });
+      await lp.click('.nav-item[data-nav="community"]');
+      await lp.waitForTimeout(1400);
+      eq(await lp.evaluate(() => [((document.querySelector('#toast .toast-head') || {}).textContent || '') + ' · ' + ((document.querySelector('#toast .toast-sub') || {}).textContent || ''), ((document.querySelector('#toast .toast-undo') || {}).textContent || '')]),
+        ['토큰 20개가 들어왔어요 · 합격 인증', '내역'], '🔴 (S12 · W10) 그새 들어온 토큰 — 커뮤니티를 열 때 알림 하나(「토큰 20개가 들어왔어요 · 합격 인증」 · 「내역」)');
+      await lctx.close();
+      st.offers = null; st.cmMine = null; st.ledgerMore = [];
+    }
+    {
+      /* (S12 · R3 검토) 새 소식 확인 고리는 늘 하나 — 확인이 서버를 기다리는 사이(망이 나쁘면 요청마다 8초) 커뮤니티를 다시 열어도 둘째 고리가 서지 않는다 ·
+         한 번 넘어져도 고리는 이어진다(전에는 기다리는 동안 타이머 표식이 비어 둘째 고리가 섰고 · 던지면 조용히 멈췄다).
+         30초 타이머만 0.25초로 바꿔 잰다(이 컨텍스트에서만) */
+      const { ctx: ictx, page: ip } = await newPage(true);
+      ip.on('pageerror', (e) => errors.push('PAGEERROR([14] 확인 고리): ' + e.message));
+      await ip.addInitScript(() => {
+        const st0 = window.setTimeout.bind(window);
+        window.__inboxMade = 0; window.__inboxFired = 0;
+        window.setTimeout = function (fn, ms, ...a) {
+          if (ms !== 30000 || typeof fn !== 'function') return st0(fn, ms, ...a);
+          window.__inboxMade++;
+          return st0(function () { window.__inboxFired++; return fn.apply(this, arguments); }, 250, ...a);
+        };
+      });
+      await ip.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+      await settle(ip);
+      st.delay.rooms_v = 1500;
+      await ip.click('.nav-item[data-nav="community"]');
+      await ip.waitForFunction(() => window.__inboxFired >= 1, null, { timeout: 10000 }).catch(() => {});
+      const made0 = await ip.evaluate(() => window.__inboxMade);
+      await ip.click('.nav-item[data-nav="home"]');
+      await ip.click('.nav-item[data-nav="community"]');   // 첫 확인이 방 목록을 기다리는 동안 다시 연다(renderCommunity → scInboxStart)
+      const made1 = await ip.evaluate(() => window.__inboxMade);
+      st.delay.rooms_v = 0;
+      await ip.waitForTimeout(1900);
+      await ip.evaluate(() => { const orig = window.scLoadRooms; window.scLoadRooms = async () => { window.scLoadRooms = orig; throw new Error('한 번 넘어짐'); }; });
+      const f0 = await ip.evaluate(() => window.__inboxFired);
+      await ip.waitForTimeout(1600);
+      const f1 = await ip.evaluate(() => window.__inboxFired);
+      await ictx.close();
+      eq([made0 >= 1, made1 - made0, f1 - f0 >= 2], [true, 0, true],
+        '🔴 (S12 · R3 검토) 새 소식 확인 고리는 하나 — 확인이 기다리는 사이 커뮤니티를 다시 열어도 확인 타이머가 더 서지 않는다 · 한 번 넘어져도 확인은 이어진다', [made0, made1, f0, f1]);
+    }
+});
