@@ -82,33 +82,9 @@
   "excludes": [],
   "from": "브라우저 본문"
  },
- "https://www.sogang.ac.kr/ko/detail/551973?bbsConfigFk=141&namepage=ScholarshipNotice": {
-  "at": "2026-12-10",
-  "tries": 2
- },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161092&noCat=501": {
   "at": "2026-12-10",
   "tries": 2,
-  "lines": [
-   "지원자격 : 장학금 400만원/300만원",
-   "국내 대학교(원) 재학생/휴학생(2027년1학기 기준)",
-   "*입학예정자 지원 가능",
-   "·우수멘토별도장학금 시상",
-   "* 초과학기생, 수료생 지원 가능",
-   "활동인증서발급(2028년3월)",
-   "*2027년8월 졸업예정자 지원 불가",
-   "·취업/어학관련온라인강좌무료제공",
-   "리움미술관 멤버십(1년 회원권),음악회 초청 등 문화 혜택 제공",
-   "* 유형1은 희망지역3지망까지 선택 가능,유형2는 지역무관",
-   "·삼성 임직원의취업멘토링",
-   "03 선발일정"
-  ],
-  "excludes": [],
-  "from": "공고문 첨부(OCR)"
- },
- "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=232770150&article.offset=0&articleLimit=10": {
-  "at": "2026-12-03",
-  "tries": 1,
   "lines": [
    "지원자격 : 장학금 400만원/300만원",
    "국내 대학교(원) 재학생/휴학생(2027년1학기 기준)",
@@ -386,5 +362,14 @@
  "https://www.youthcenter.go.kr/bbs03View/48/10909": {
   "at": "2026-12-22",
   "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551308": {
+  "at": "2026-12-23",
+  "tries": 1,
+  "lines": [
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
  }
 }
