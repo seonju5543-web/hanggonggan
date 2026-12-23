@@ -1676,6 +1676,14 @@
    "schematized": false,
    "tries": 1,
    "lastTryAt": "2026-12-23"
+  },
+  {
+   "id": "auto-ent2431277135artclviewdo",
+   "name": "[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)",
+   "target": "2026년 우양재단 신규 장학생(마루.나래.다솜) 선발",
+   "added": "2026-12-23",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }

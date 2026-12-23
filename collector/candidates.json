@@ -1,8 +1,52 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-23",
- "count": 1538,
+ "count": 1547,
  "items": [
+  {
+   "title": "[서울][교외] 2027년 종근당고촌재단 생활비 및 무상기숙사 장학생 선발 안내(~1/20",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/277127/artclView.do",
+   "attachments": [
+    {
+     "name": "1. 2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156276/download.do"
+    },
+    {
+     "name": "2. 2027년 종근당고촌학사 신규 입사생 모집공고 및 FAQ.pdf",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156277/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)",
+   "url": "https://dep.hufs.ac.kr/bbs/student/2431/277135/artclView.do",
+   "attachments": [
+    {
+     "name": "[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156284/download.do"
+    },
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156285/download.do"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156286/download.do"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/156287/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "한국외국어대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
   {
    "title": "2026학년도 동계방학 근로장학생 선발 완료 알림",
    "url": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2583&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -90,6 +134,15 @@
   {
    "title": "[교외/신청]제14기 운해장학생 선발 안내(모집기..",
    "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1&pageNo=2#n-%5B%EA%B5%90%EC%99%B8%2F%EC%8B%A0%EC%B2%AD%5D%EC%A0%9C14%EA%B8%B0%20%EC%9A%B4%ED%95%B4%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EC%95%88%EB%82%B4(%EB%AA%A8%EC%A7%91%EA%B8%B0..",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "[국가/안내] 2026-2학기 국가장학금 Ⅱ유형 ..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1&pageNo=2#n-%5B%EA%B5%AD%EA%B0%80%2F%EC%95%88%EB%82%B4%5D%202026-2%ED%95%99%EA%B8%B0%20%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88%20%E2%85%A1%EC%9C%A0%ED%98%95%20..",
    "attachments": [],
    "deadlineHint": null,
    "school": "서울시립대학교",
@@ -201,6 +254,15 @@
     }
    ],
    "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "[홍보] 2027년도 이한열장학생 선발 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767389",
+   "attachments": [],
+   "deadlineHint": "신청 기간 : 2026년 12월 28일(월) ~2027년 1월 10일(일) 자정까지 6. 심사 절차 1) 서류심사 결과 발표: 2027년 1월",
    "school": "동국대학교",
    "campus": "",
    "foundAt": "2026-12-23"
@@ -379,6 +441,32 @@
    "bodyDeadlineText": "2027년 국가근로장학금 사업과 관련하여 2027년 1학기 1차 학생신청기간을 아래와 같이 안내하오니 참고하시기 바랍니다. 1. 학생신청기간: 2026. 11. 24.(화) 09:00 ~ 2027. 1. 7.(목) 18:00"
   },
   {
+   "title": "[교외][생활비] 2027학년도 우양재단 마루·나래·다솜 신규 장학생 모집( ~ 2027. 1. 15.)",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1215551/artclView.do",
+   "attachments": [
+    {
+     "name": "공문_붙임) 2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233499/download.do"
+    },
+    {
+     "name": "공문_붙임) 2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233500/download.do"
+    },
+    {
+     "name": "공문_붙임) 2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233501/download.do"
+    },
+    {
+     "name": "공문_붙임) 1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233502/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "건국대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
    "title": "2027년 우양재단(마루/나래/다솜) 신규 장학생 모집(~1/15)",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12763/view.do?currentPageNo=1",
    "attachments": [],
@@ -415,6 +503,38 @@
    ],
    "deadlineHint": null,
    "school": "경기대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "2027년 우양재단 신규 장학생(마루ㆍ나래ㆍ다솜) 모집 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/238245/artclView.do",
+   "attachments": [
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182705/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "2027년 종근당고촌재단 생활비 및 무상기숙사 장학생 선발 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/238246/artclView.do",
+   "attachments": [
+    {
+     "name": "1. 2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182706/download.do"
+    },
+    {
+     "name": "2. 2027년 종근당고촌학사 신규 입사생 모집공고 및 FAQ.pdf",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182707/download.do"
+    }
+   ],
+   "deadlineHint": "접수 기간: '26. 12. 22(화) 09:00 ~ '27. 1. 20(수) 15:00까지 나. 접수 방법: 종근당고촌재단 홈페이지 내 온라인",
+   "school": "명지대학교",
    "campus": "",
    "foundAt": "2026-12-23"
   },
@@ -533,6 +653,41 @@
   {
    "title": "[학생복지팀] 2026-2학기 디딤돌(국가II) 장학금 지급 안내",
    "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771340&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "2027년 우양재단 신규 장학생 모집 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771345&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[공문] 2027년 우양재단 신규 장학생(마루ㆍ나래ㆍ다솜) 모집 협조 요청.pdf",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565213"
+    },
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565214"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565215"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565216"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "2026학년도 2학기 디딤돌(국가II) 장학금 지급 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771353&article.offset=0&articleLimit=10",
    "attachments": [],
    "deadlineHint": null,
    "school": "상명대학교",
