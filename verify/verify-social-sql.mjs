@@ -517,10 +517,12 @@ console.log('\n[4] 커뮤니티 — 게시판 · 글 · 댓글');
     const fe = as(U.a, `select public.post_create(${FREE}, '자유 글', '처음', false, null, null, null, 0)`).out;
     as(U.b, `select public.comment_create(${fe}, '댓글', false, null)`);
     good(as(U.a, `select public.post_edit(${fe}, '자유 글', '댓글이 달려도 고친다')`), '자유게시판 글은 남의 댓글이 달려도 고쳐진다');
-    /* (BD-02) 게시판의 마지막 새 글 시각 — 새 글 점(이 기기에서 마지막으로 연 뒤) · 🔴 학교별 게시판은 내 학교 글만 센다 */
+    /* (BD-02) 게시판의 마지막 새 글 시각 — 새 글 점(이 기기에서 마지막으로 연 뒤) · 🔴 학교별 게시판은 내 학교 글만 센다 · 🔴 (R4 검토) 남이 쓴 글만 센다 */
     val(as(U.c, `select (last_post_at is null)::text from public.cm_boards_v where id = ${FREE}`), 'true', '🔴 (BD-02 · 0014) 다른 학교 글만 있는 학교별 게시판의 마지막 새 글 시각은 비어 있다(cm_boards_v.last_post_at — 남의 학교 글로 점이 켜지지 않는다)');
-    const lastKo = su(`select max(created_at)::text from public.cm_posts where board_id = ${FREE} and status = 'open' and school = '한국대학교'`).out;   // 운영자 눈(학생은 표를 못 읽는다)
-    val(as(U.a, `select last_post_at::text from public.cm_boards_v where id = ${FREE}`), lastKo, '… 내 학교 글이 있으면 그중 가장 늦은 글의 시각');
+    val(as(U.a, `select (last_post_at is null)::text from public.cm_boards_v where id = ${FREE}`), 'true', '🔴 (R4 검토) 내 글만 있는 게시판도 비어 있다 — 새 글 점은 남이 쓴 새 글을 알린다(보고 있지 않은 게시판에 쓰면 내 글로 점이 켜졌다)');
+    const bfr = as(U.b, `select public.post_create(${FREE}, '같은 학교 남의 글', '본문', false, null, null, null, 0)`).out;   // 같은 학교 B 의 글
+    const lastKo = su(`select max(created_at)::text from public.cm_posts where board_id = ${FREE} and status = 'open' and school = '한국대학교' and author <> '${U.a}'`).out;   // 운영자 눈(학생은 표를 못 읽는다)
+    eq([/^\d+$/.test(bfr), lastKo !== '', as(U.a, `select last_post_at::text from public.cm_boards_v where id = ${FREE}`).out], [true, true, lastKo], '… 내 학교의 남의 글이 있으면 그중 가장 늦은 글의 시각');
     val(as(U.c, `select (last_post_at is not null)::text from public.cm_boards_v where id = ${ALL}`), 'true', '… 모든 학교가 같이 보는 게시판은 어느 학교 글이든');
     /* (BD-11) 차단 자리 — 🔴 synthesis 9절 3: '나를 차단한 사람'이 드러나지 않게 방향을 가른다.
        내가 막은 사람의 댓글은 열린 답글이 있을 때만 자리 하나(status blocked · 글자·이름 없음) · 나를 막은 사람의 댓글은 지운 댓글과 같은 얼굴(deleted) ·
@@ -548,12 +550,56 @@ console.log('\n[4] 커뮤니티 — 게시판 · 글 · 댓글');
     eq([row(cb2), row(cd2), row(cb3)], ['(없음)', '(없음)', '(없음)'], '🔴 … 남의 답글이 없으면 두 경우 다 줄이 없다(제 댓글에 제가 단 답글은 남의 답글이 아니다)');
     eq(row(cbn), 'open|이름으로 단 댓글|나래|false|false', '🔴 … 익명 댓글로 막은 것은 그 사람이 이름으로 단 댓글에 번지지 않는다');
     val(as(U.c, `select string_agg(status || ':' || name, ',' order by id) from public.cm_comments_v where id in (${cb1}, ${cd1})`), 'open:익명1,open:글쓴이', '… 막지 않은 사람(C)에게는 그대로 보인다');
+    /* ── (R4 검토) 차단 자리 옆에서 '나를 막았다'가 새던 길 — 진짜 Postgres 로 재현한 것을 잠근다 ── */
+    /* ① 댓글 수 — 표의 칸(열린 댓글 전부)을 그대로 내면 목록 「댓글 10」 · 글 화면 「댓글 4」(그려진 열린 수)가 되어, 아무도 막은 적 없는 학생도 '누군가 나를 막았다'를 안다 */
+    const ccOf = (u) => as(u, `select comment_count from public.cm_posts_v where id = ${bp}`).out;
+    const openOf = (u) => as(u, `select count(*) from public.cm_comments_v where post_id = ${bp} and status = 'open'`).out;
+    eq([ccOf(U.a), openOf(U.a), ccOf(U.c), openOf(U.c), su(`select count(*) from public.cm_comments where post_id = ${bp} and status = 'open'`).out], ['4', '4', '10', '10', '10'],
+      '🔴 (BD-11 · R4 검토) 글의 댓글 수(cm_posts_v.comment_count)는 보는 사람 기준 — 서로 막은 사이의 댓글은 세지 않는다(= 그 사람의 창에 보이는 열린 줄 수 · 목록 「댓글 n」과 글 화면이 같다) · 막지 않은 사람에게는 전부');
+    /* ② 열리지 않은 줄의 글쓴이 표시 — 진짜 지운 글쓴이 댓글에 by_author 가 남으면 '글쓴이가 지웠다'가 새고 나를 막은 사람의 얼굴(by_author 없음)과도 달라진다 */
+    const dn = as(U.d, `select public.comment_create(${bp}, '글쓴이가 지울 이름 댓글', false, null)`).out;
+    as(U.c, `select public.comment_create(${bp}, '그 댓글에 단 답글', true, ${dn})`);
+    good(as(U.d, `select public.comment_delete(${dn})`), '글쓴이(D)가 답글 달린 제 이름 댓글을 지운다');
+    eq(row(dn), 'deleted|||false|false', '🔴 (R4 검토) 지운 댓글의 자리에는 글쓴이 표시도 없다(누가 지웠는지 남기지 않는다 · 나를 막은 사람의 얼굴과 같은 꼴)');
+    /* ③ 나를 막은 사람의 채택된 답 — 채택된 답은 지울 수 없어서(comment_delete 'accepted') 지운 얼굴이면 글의 accepted_id 가 가리키는 「채택된 지운 댓글」로 꾸민 자리가 드러난다 →
+       내려간 댓글 얼굴 + 채택 그대로(신고로 내려간 채택 답과 같은 꼴). 채택은 운영자 눈(su)으로 — comment_accept 는 지갑을 움직인다(뒤 절이 잔액을 잰다) */
+    const tq = as(U.c, `select public.post_create(${TALK}, '채택 자리 질문', '본문', false, 'scholarship', 'sch-r4a', '어느 장학금', 0)`).out;
+    const da = as(U.d, `select public.comment_create(${tq}, '나를 막은 사람의 답', true, null)`).out;    // D 는 A 를 익명으로 막았다
+    as(U.c, `select public.comment_create(${tq}, '고마워요', true, ${da})`);
+    su(`update public.cm_posts set accepted_id = ${da} where id = ${tq}`);
+    const tq2 = as(U.c, `select public.post_create(${TALK}, '견줄 질문', '본문', false, 'scholarship', 'sch-r4b', '다른 장학금', 0)`).out;
+    const ra = as(U.b, `select public.comment_create(${tq2}, '내려갈 답', false, null)`).out;          // B 의 이름 답(A 가 익명으로 막은 것은 번지지 않는다)
+    as(U.c, `select public.comment_create(${tq2}, '고마워요', true, ${ra})`);
+    su(`update public.cm_posts set accepted_id = ${ra} where id = ${tq2}`);
+    su(`update public.cm_comments set status = 'hidden' where id = ${ra}`);                            // 신고로 내려간 채택 답
+    eq([row(da), row(ra), as(U.a, `select (accepted_id = ${da})::text from public.cm_posts_v where id = ${tq}`).out], ['hidden|||false|true', 'hidden|||false|true', 'true'],
+      '🔴 (BD-11 · R4 검토) 나를 막은 사람의 채택된 답은 내려간 댓글 얼굴 + 채택 그대로 — 신고로 내려간 채택 답과 같은 꼴(지운 얼굴이면 「채택된 지운 댓글」이라는 있을 수 없는 꼴로 드러났다)');
+    /* ④ 자리 줄을 가리키는 신고·차단은 진짜 지운 줄과 똑같이 not_found — 전에는 나를 막은 사람의 얼굴을 막으면 「차단한 사람」 자리로 바뀌었고,
+       진짜 지운 이름 댓글을 막으면 차단 목록에 지운 사람 닉네임이 남았다(창이 비운 이름이 그 길로 샜다) */
+    const cxn = as(U.c, `select public.comment_create(${bp}, '지울 이름 댓글', false, null)`).out;
+    as(U.d, `select public.comment_create(${bp}, '지울 이름 댓글에 단 답글', false, ${cxn})`);
+    good(as(U.c, `select public.comment_delete(${cxn})`), 'C 가 답글 달린 제 이름 댓글을 지운다');
+    const blocks0 = as(U.a, `select count(*) || '/' || coalesce(string_agg(label, ',' order by id), '') from public.my_blocks_v`).out;
+    bad(as(U.a, `select public.block_by_target('comment', ${cd1})`), /not_found/, '🔴 (R4 검토) 나를 막은 사람의 얼굴 줄은 차단 대상이 아니다(막아 보면 「차단한 사람」 자리로 바뀌어 드러났다)');
+    bad(as(U.a, `select public.report_create('comment', ${cd1}, '기타', null)`), /not_found/, '… 신고 대상도 아니다(막힌 사람이 나를 막은 사람의 살아 있는 댓글을 신고하던 길)');
+    bad(as(U.a, `select public.block_by_target('comment', ${cxn})`), /not_found/, '🔴 … 진짜 지운 이름 댓글도 차단 대상이 아니다(막으면 차단 목록에 지운 사람 닉네임이 남았다)');
+    bad(as(U.a, `select public.block_by_target('comment', ${cb1})`), /not_found/, '… 내가 막은 사람의 자리 줄도(이미 막았다)');
+    eq([as(U.a, `select count(*) || '/' || coalesce(string_agg(label, ',' order by id), '') from public.my_blocks_v`).out, row(cd1)], [blocks0, 'deleted|||false|false'],
+      '… 차단 목록은 그대로 · 나를 막은 사람의 줄은 지운 얼굴 그대로');
+    /* ⑤ 막은 사이의 답은 채택 대상이 아니다 — 지운 얼굴 줄을 채택하면 되던 길(현상금이 나가고 '나를 막았다'가 드러났다) · 진짜 지운 답과 같은 not_found */
+    const ta = as(U.a, `select public.post_create(${TALK}, '에이의 질문', '본문', false, 'scholarship', 'sch-r4c', '셋째 장학금', 0)`).out;
+    const dAns = as(U.d, `select public.comment_create(${ta}, '나를 막은 사람의 답', true, null)`).out;
+    const bAns = as(U.b, `select public.comment_create(${ta}, '내가 막은 사람의 답', true, null)`).out;
+    bad(as(U.a, `select public.comment_accept(${dAns})`), /not_found/, '🔴 (R4 검토) 나를 막은 사람의 답은 채택하지 못한다 — 지운 답과 같은 not_found(채택되면 꾸민 자리임이 드러나고 현상금이 나갔다)');
+    bad(as(U.a, `select public.comment_accept(${bAns})`), /not_found/, '… 내가 막은 사람의 답도(차단을 풀어야 채택한다)');
+    val(su(`select coalesce(accepted_id::text, '-') from public.cm_posts where id = ${ta}`), '-', '… 채택이 남지 않았다');
     /* (BD-02) 마지막 새 글 시각도 막은 사이의 글은 세지 않는다 — 목록에 안 보이는 글로 새 글 점이 켜지면 헛걸음(나를 막은 D 의 익명 글 · A 의 눈 / 막지 않은 C 의 눈) */
     const lp = as(U.d, `select public.post_create(${ALL}, '나를 막은 사람의 새 익명 글', '본문', true, null, null, null, 0)`).out;
     const lpAt = su(`select created_at::text from public.cm_posts where id = ${lp}`).out;
     eq([as(U.a, `select (last_post_at is not distinct from '${lpAt}'::timestamptz)::text from public.cm_boards_v where id = ${ALL}`).out,
       as(U.c, `select (last_post_at is not distinct from '${lpAt}'::timestamptz)::text from public.cm_boards_v where id = ${ALL}`).out], ['false', 'true'],
       '🔴 (BD-02 · 0014) 서로 막은 사이의 글은 게시판의 마지막 새 글 시각에 넣지 않는다(목록에 없는 글로 새 글 점이 켜지지 않게) · 막지 않은 사람에게는 넣는다');
+    val(as(U.d, `select (last_post_at is not distinct from '${lpAt}'::timestamptz)::text from public.cm_boards_v where id = ${ALL}`), 'false', '🔴 (R4 검토) … 쓴 사람 자신에게도 넣지 않는다(내 글로 내 새 글 점이 켜지지 않는다)');
     good(as(U.d, `select public.post_delete(${lp})`), '(뒷정리) 그 글을 지운다');
     /* 지운·내려간 댓글은 답글이 있을 때만 자리 — 이름도 없이(열리지 않은 줄은 전부 이름이 빈 글자) */
     const cdl = as(U.c, `select public.comment_create(${bp}, '지울 댓글', true, null)`).out;

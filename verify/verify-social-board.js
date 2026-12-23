@@ -10,7 +10,7 @@
            받는 동안에도 아래 댓글 줄(꺼진 채)
          · (재설계 R4 · 게시판 P0) 칩 = 인기 + 고정한 게시판(D25) · 「게시판 ›」 시트 두 층(내 활동 셋 · 우리 학교/모든 학교 · 고정 단추 · 새 글 점 · 신청 줄 닫기) · 「댓글 단 글」 ·
            목록 줄(미리보기 · 본문 안 받음 · 꼬리표 둘 · 채택됨 · 학교는 섞이는 게시판에서만 · 마스코트 겹침 0) · 한 줄 댓글 줄(익명 → 닉네임 · 빈 칸 등록 꺼짐 · 답글 띠 ✕) ·
-           댓글 자리(차단·지운·내려간 · 그 밑 답글) · 글쓴이 강조색 · 공고 줄(앱 자료 이름 · 공고 시트 · 찾지 못한 공고) · 내 내려간 글 · 질문 글 고치기 잠금·「고침」 · 숨기기 · 공고 이야기 칩 알약 없음
+           댓글 자리(차단·지운·내려간 · 그 밑 답글) · 글쓴이 강조색 · 공고 줄(앱 자료 이름 · 공고 시트 · 못 찾으면 글쓴이가 적은 이름만 흐리게) · 내 내려간 글 · 질문 글 고치기 잠금·「고침」 · 숨기기 · 공고 이야기 칩 알약 없음
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3] 학교 확인·닉네임을 마친 학생(FILL.verified) — 로그인한 채 켜고 커뮤니티(게시판 탭 · 인기)를 연다.
@@ -58,6 +58,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
           [['자유게시판 고정', 'true', true], ['질문게시판 고정', 'true', true], ['새내기게시판 고정', 'false', true]], true,
           ['동아리 홍보 · 승인 기다림', '스터디 모집 · 거절 · 이미 비슷한 게시판이 있어요닫기']], true, true],
         '🔴 (BD-02) 「게시판 ›」 시트 — 내 활동 셋(내 글 · 댓글 단 글 · 저장한 글) · 「우리 학교」·「모든 학교」 두 묶음(이름 + 설명) · 줄마다 고정 단추(이름 「○○ 고정」 · 눌림 = 칩 줄에 붙은 것 · 줄 단추 밖 · 44px) · 내 신청(기다림 · 거절 · 까닭 + 닫기) · 게시판 만들기', t);
+      eq(await page.evaluate(() => [...document.querySelectorAll('#detail-sheet .sc-req [data-cm="req-close"]')].map((b) => b.getAttribute('aria-label'))), ['스터디 모집 신청 닫기'],
+        '(R4 검토) 신청 줄 「닫기」는 어느 신청인지 이름이 있다(낭독기에 「닫기」만 들리지 않게)');
       const mineAsked = () => received.filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)mine=is\.true/.test(r.query)).length;
       const m0 = mineAsked();
       await page.click('#detail-sheet [data-cm="board-pick"][data-v="mine"]');
@@ -261,11 +263,15 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
       /* 답글이면 줄 위 띠 「익명1에게 답글 ✕」 — ✕ 는 이름 「답글 취소」 · 누르면 띠가 사라지고 초점은 칸(지운 단추에 남지 않게) */
       await page.click('#cm-cmts [data-cm="reply"]');
       await page.waitForTimeout(200);
+      /* (R4 검토) 초점이 간 입력칸의 설명(aria-describedby)이 띠 글자 — 낭독기가 「댓글 입력」과 함께 누구에게 답하는지도 읽는다 · 풀면 뗀다 */
+      const desc = () => page.evaluate(() => { const i = document.getElementById('cm-cmt-in'), id = i.getAttribute('aria-describedby'), d = id && document.getElementById(id); return id ? (d ? d.textContent : '(없는 id)') : null; });
       const band = await page.evaluate(() => { const b = document.getElementById('cm-reply-to'), x = b.querySelector('[data-cm="reply-off"]'); return [!b.hidden, b.textContent.replace(/\s+/g, ' ').trim(), !!x && x.getAttribute('aria-label'), cm.replyTo, document.activeElement && document.activeElement.id]; });
+      const descOn = await desc();
       await page.click('#cm-reply-to [data-cm="reply-off"]');
       await page.waitForTimeout(200);
-      eq([band, await page.evaluate(() => [document.getElementById('cm-reply-to').hidden, cm.replyTo, document.activeElement && document.activeElement.id])],
-        [[true, '익명1에게 답글✕', '답글 취소', 21, 'cm-cmt-in'], [true, null, 'cm-cmt-in']], '🔴 (BD-01) 답글 띠 「익명1에게 답글 ✕」(✕ 이름 「답글 취소」) · 누르면 띠가 사라지고 초점은 칸');
+      eq([band, descOn, await page.evaluate(() => [document.getElementById('cm-reply-to').hidden, cm.replyTo, document.activeElement && document.activeElement.id]), await desc()],
+        [[true, '익명1에게 답글✕', '답글 취소', 21, 'cm-cmt-in'], '익명1에게 답글', [true, null, 'cm-cmt-in'], null],
+        '🔴 (BD-01 · R4 검토) 답글 띠 「익명1에게 답글 ✕」(✕ 이름 「답글 취소」 · 입력칸 설명이 「익명1에게 답글」 — 낭독기가 칸과 함께 읽는다) · 누르면 띠가 사라지고 설명도 떨어지고 초점은 칸');
       const depth = await page.evaluate(() => sc.nav.length);
       await page.fill('#cm-cmt-in', '저도 궁금해요');
       await page.click('#cm-cmt-form button[type="submit"]');
@@ -594,7 +600,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
     }
     {
       /* (BD-05) 글의 공고 줄 — 🔴 이름은 앱 자료에서(서버 ref_title 은 글쓴이 앱이 보낸 글자 — 고친 앱이면 가짜 이름을 붙인다) · 누르면 그 공고 시트가 글 화면 위에 ·
-         쓸어 내리면 글 화면 그대로(글 요청 0 · 초점은 그 줄) · 앱 자료에 없는 공고면 흐린 「찾지 못한 공고 · …」(누르는 단추 없음 — '지난'이라 단정하지 않는다) */
+         쓸어 내리면 글 화면 그대로(글 요청 0 · 초점은 그 줄) · 앱 자료에 없는 공고면 글쓴이가 적은 이름을 흐린 글자로만(누르는 단추 없음 · 앞말 없음 —
+         「지난 공고」라 단정하지도 「찾지 못한 공고」라 앱 안 사정을 적지도 않는다 · R4 검토) · 그 이름도 없으면 그리지 않는다 */
       const sch = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); return s ? { id: String(s.id), name: String(s.name) } : null; });
       st.refPost = { kind: 'scholarship', id: sch.id, title: '가짜 공고 이름' };
       await page.evaluate(() => cmOpenPost(14));
@@ -612,11 +619,22 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
       await page.evaluate(() => sc.page.cpost.draw({}));
       await page.waitForTimeout(700);
       const off = await page.evaluate(() => [document.querySelectorAll('#cpost-body [data-cm="ref-open"]').length, ((document.querySelector('#cpost-body .sc-post-ref.off') || {}).textContent || '').trim()]);
+      st.refPost = { kind: 'scholarship', id: 'no-such-scholarship', title: null };
+      await page.evaluate(() => sc.page.cpost.draw({}));
+      await page.waitForTimeout(700);
+      const none = await page.evaluate(() => document.querySelectorAll('#cpost-body .sc-post-ref, #cpost-body [data-cm="ref-open"]').length);
       await page.click('#screen-cpost .sub-back');
       await page.waitForTimeout(500);
       st.refPost = null;
-      eq([refBtn, sheet, after, pr2, off], [[`${sch.name.replace(/\s+/g, ' ').trim()} ›`, 'BUTTON'], [true, 'cpost', sch.id], ['cpost', false, true], 0, [0, '찾지 못한 공고 · 사라진 장학금']],
-        '🔴 (BD-05) 글의 공고 줄은 앱 자료의 공고 이름(서버가 준 「가짜 공고 이름」이 아니다) · 누르면 그 공고 시트가 글 화면 위에 · 쓸어 내리면 글 화면 그대로(글 요청 0 · 초점은 그 줄) · 앱 자료에 없으면 흐린 「찾지 못한 공고 · …」(단추 없음)');
+      /* 목록 줄도 같은 규칙 — 합격 후기 글은 공고 번호가 합격 인증 배지의 공고 이름 글자라(scClaimSend) 앱 자료에서 늘 못 찾는다: 그 이름을 흐린 글자로만 */
+      const rows = await page.evaluate(() => {
+        const one = (p) => { const d = document.createElement('div'); d.innerHTML = cmPostRowHtml(Object.assign({ id: 9, board_id: 6, board_name: '합격 후기', title: '후기', nickname: '나래', school: null, anon: false, like_count: 0, comment_count: 0, created_at: new Date().toISOString() }, p), 0, { mixed: false });
+          const r = d.querySelector('.sc-post-ref'); return r ? [r.className, r.textContent] : null; };
+        return [one({ ref_kind: 'activity', ref_id: '2026 하계 공모전', ref_title: '2026 하계 공모전' }), one({ ref_kind: 'scholarship', ref_id: 'gone', ref_title: '' })];
+      });
+      eq([refBtn, sheet, after, pr2, off, none, rows], [[`${sch.name.replace(/\s+/g, ' ').trim()} ›`, 'BUTTON'], [true, 'cpost', sch.id], ['cpost', false, true], 0, [0, '사라진 장학금'], 0,
+        [['sc-post-ref off', '2026 하계 공모전'], null]],
+        '🔴 (BD-05 · R4 검토) 글의 공고 줄은 앱 자료의 공고 이름(서버가 준 「가짜 공고 이름」이 아니다) · 누르면 그 공고 시트가 글 화면 위에 · 쓸어 내리면 글 화면 그대로(글 요청 0 · 초점은 그 줄) · 앱 자료에 없으면 글쓴이가 적은 이름만 흐린 글자로(단추·앞말 없음 — 합격 후기 줄도) · 이름도 없으면 줄이 없다');
     }
     {
       /* (BD-11 · BD-01) 댓글을 달 수 없는 글 — 내 내려간 글은 제목 위 「신고로 내려간 글이에요」 + 아래 줄 자리 「내려간 글에는 댓글을 달 수 없어요」 · 잠긴 후기는 「전체 보기 뒤에 댓글을 달 수 있어요」 */
@@ -683,6 +701,54 @@ runSocial({ title: '커뮤니티 화면 검증 — 게시판', fill: ['verified'
       const back = await page.evaluate((u) => [!!document.querySelector('#cm-list .sc-post[data-id="11"]'), JSON.parse(localStorage.getItem('cm-hide:' + u) || '[]')], UID);
       eq([hidden, relist, back], [['community', false, '숨겼어요', '되돌리기', [11], false], false, [true, []]],
         '🔴 (BD-13) 남의 글 ⋮ 「숨기기」 → 목록으로 돌아가 그 줄이 빠지고 알림 「숨겼어요」 + 「되돌리기」 · 이 기기에 기억(다시 그려도 빠져 있다) · 「되돌리기」면 다시 보인다(상대·운영자에게는 아무 일 없다)');
+    }
+    {
+      /* (R4 검토) 이 기기 기억 사본은 그 계정 것 — 로그아웃은 새로 고침 없이 이 자리에서 일어나고 계정 확인(renderCommunity)은 커뮤니티 탭을 그릴 때만 돈다.
+         다른 계정으로 바뀐 뒤(탭을 다시 그리기 전 — 공고 시트에서 숨기는 길) 숨기면 그 계정 열쇠에 그 글만 · 앞 계정의 숨긴 글로 거르지 않는다 · 돌아오면 앞 계정 것 그대로
+         (전에는 앞 계정의 숨긴 번호로 거르고 그 목록을 새 계정 열쇠에 적었다) */
+      const OTHER = '99999999-8888-4777-8666-555555555555';
+      const mem = await page.evaluate(([u, other]) => {
+        cmHidePost(11);                                       // 이 계정이 글 11 을 숨긴다
+        const real = window.authUser;
+        window.authUser = () => ({ userId: other, email: 'other@test.kr' });   // 다른 계정으로(새로 고침 없음)
+        let asOther, otherKey;
+        try {
+          asOther = cmIsHidden(11);
+          cmHidePost(12);
+          otherKey = JSON.parse(localStorage.getItem('cm-hide:' + other) || '[]');
+        } finally { window.authUser = real; }                // 원래 계정으로
+        const back = [cmIsHidden(11), cmIsHidden(12), JSON.parse(localStorage.getItem('cm-hide:' + u) || '[]')];
+        cmUnhidePost(11);
+        localStorage.removeItem('cm-hide:' + other);
+        return [asOther, otherKey, back, JSON.parse(localStorage.getItem('cm-hide:' + u) || '[]')];
+      }, [UID, OTHER]);
+      eq(mem, [false, [12], [true, false, [11]], []],
+        '🔴 (R4 검토) 숨긴 글 기억은 계정마다 — 다른 계정으로 바뀌면 앞 계정의 숨긴 글로 거르지 않고 · 그 계정이 숨긴 것만 그 계정 열쇠에 · 돌아오면 앞 계정 것 그대로');
+    }
+    {
+      /* (R4 검토 · BD-13) 공고 시트 「이야기」 줄에서 연 글을 숨기면 — 돌아온 그 공고 시트의 줄에도 없다(전에는 방금 숨긴 글이 그 줄에 그대로였다) ·
+         줄 꼴·빈 꼴은 그대로(D18 — 「이야기 쓰기」 · 둘째 줄은 team [5] 이 잠근다) · 되돌리면 기억에서 빠진다 */
+      await page.waitForTimeout(2700);   // 앞 알림이 내려가게
+      const sid = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); return s ? String(s.id) : null; });
+      await page.evaluate((id) => openDetail(id), sid);
+      await page.waitForTimeout(1100);
+      const before = await page.evaluate(() => [...document.querySelectorAll('#detail-sheet .sc-attach-row[data-cm="open"]')].map((b) => b.dataset.id));
+      if (await page.$('#detail-sheet .sc-attach-row[data-cm="open"][data-id="11"]')) await page.click('#detail-sheet .sc-attach-row[data-cm="open"][data-id="11"]');
+      await page.waitForTimeout(800);
+      if (await page.evaluate(() => currentScreen === 'cpost')) {   // 글 화면이 안 열렸으면(되돌아간 판) 넘어지지 않고 아래 대조가 빨개진다
+        await page.click('#cpost-acts [data-cm="post-menu"]');
+        await page.waitForTimeout(300);
+        await page.click('#detail-sheet [data-cm="hide"]');
+      }
+      await page.waitForTimeout(1300);
+      const after = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), !!document.querySelector('#detail-sheet .sc-attach'),
+        [...document.querySelectorAll('#detail-sheet .sc-attach-row[data-cm="open"]')].map((b) => b.dataset.id), !!document.querySelector('#detail-sheet .sc-attach [data-cm="ref-compose"]')]);
+      if (await page.$('#toast .toast-undo')) await page.click('#toast .toast-undo');
+      await page.waitForTimeout(400);
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(500);
+      eq([before, after, await page.evaluate((u) => JSON.parse(localStorage.getItem('cm-hide:' + u) || '[]'), UID)], [['11'], ['community', true, true, [], true], []],
+        '🔴 (R4 검토 · BD-13) 공고 시트 「이야기」 줄에서 연 글을 숨기면 돌아온 그 공고 시트의 줄에도 없다(줄 꼴·빈 꼴 「이야기 쓰기」는 그대로) · 「되돌리기」면 기억에서 빠진다');
     }
     {
       /* 공고 이야기 칩(공고가 붙어야 쓰는 게시판)에서는 쓰기 알약이 없다 — 누르면 안내 알림만 뜨던 알약(R3 검토가 넘긴 결정 · 쓰는 길은 공고 시트 「이야기 쓰기」·공고 모아 보기) · 다른 칩으로 가면 다시 */

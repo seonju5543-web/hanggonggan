@@ -37,7 +37,8 @@ const cm = {
   atKey: '',
   flash: null,        // 방금 올린 글 번호 — 그 목록(또는 공고 시트 「이야기」 · 공고 모아 보기)에서 그 줄 제목을 2초 강조(S7 · BD-10 · scFlash)
   refView: null,      // 공고 모아 보기 화면(#screen-cref · BD-05) { key, ref, posts, err, seq }
-  /* 이 기기에 기억하는 것(계정마다 · scStoreGet/scStoreSet — 막힌 기기에서도 이 세션 동안은 이 사본이 지킨다) */
+  /* 이 기기에 기억하는 것(계정마다 · scStoreGet/scStoreSet — 막힌 기기에서도 이 세션 동안은 이 사본이 지킨다) · 사본은 memFor 계정 것(cmMemCheck) */
+  memFor: null,
   pins: null,         // 칩 줄에 고정한 게시판 번호들(BD-02)
   seenBoards: null,   // 게시판마다 마지막으로 본 새 글 시각(BD-02 새 글 점)
   reqClosed: null,    // 닫은 게시판 신청 줄(거절)
@@ -71,8 +72,16 @@ function cmStoreJson(name, fallback) {
   try { const raw = typeof scStoreGet === 'function' ? scStoreGet(name) : null; return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
 }
 function cmStoreJsonSet(name, v) { if (typeof scStoreSet === 'function') scStoreSet(name, JSON.stringify(v)); }
+/* 메모리 사본은 그것을 읽은 계정 것이다 — 🔴 로그아웃은 새로 고침 없이 이 자리에서 일어나고, 계정 확인(renderCommunity 의 sc.user)은 커뮤니티 탭을 그릴 때만 돈다.
+   그 사이(다른 계정이 공고 시트 → 「전체 보기」·글에서 숨기기)에 앞 계정의 숨긴 글로 거르고 그 목록을 새 계정 열쇠에 적었다(R4 검토) — 계정이 바뀌었으면 넷을 비우고 그 계정 것을 다시 읽는다 */
+function cmMemCheck() {
+  const u = typeof scMyId === 'function' ? scMyId() : '';
+  if (cm.memFor === u) return;
+  cm.memFor = u; cm.pins = null; cm.seenBoards = null; cm.reqClosed = null; cm.hidden = null;
+}
 /* 칩 줄에 고정한 게시판 번호들 — 처음엔 CM_DEFAULT_PINS(이름표 → 번호 · 게시판 표가 있어야 바꿀 수 있다) */
 function cmPins() {
+  cmMemCheck();
   if (Array.isArray(cm.pins)) return cm.pins;
   const kept = cmStoreJson('cm-pins', null);
   if (Array.isArray(kept)) { cm.pins = kept.map(String); return cm.pins; }
@@ -91,6 +100,7 @@ function cmPinToggle(id) {
 /* 게시판마다 이 기기에서 마지막으로 본 새 글 시각 — 처음 보는 게시판은 지금 것을 본 것으로 적는다(점이 한꺼번에 뜨지 않게 · S12 와 같은 약속).
    '' 는 '글이 없을 때 봤다' — 그 뒤 글이 생기면 점이 선다 */
 function cmSeenBoards() {
+  cmMemCheck();
   if (!cm.seenBoards) { const o = cmStoreJson('cm-seen-board', null); cm.seenBoards = o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
   return cm.seenBoards;
 }
@@ -117,6 +127,7 @@ function cmBoardSeen(id, posts) {
   if (top && seen[b.id] !== top) { seen[b.id] = top; cmStoreJsonSet('cm-seen-board', seen); }
 }
 function cmReqClosed() {
+  cmMemCheck();
   if (!Array.isArray(cm.reqClosed)) { const a = cmStoreJson('cm-req-closed', []); cm.reqClosed = Array.isArray(a) ? a.map(String) : []; }
   return cm.reqClosed;
 }
@@ -127,6 +138,7 @@ function cmReqClose(id) {
   cmStoreJsonSet('cm-req-closed', cm.reqClosed);
 }
 function cmHidden() {
+  cmMemCheck();
   if (!Array.isArray(cm.hidden)) { const a = cmStoreJson('cm-hide', []); cm.hidden = Array.isArray(a) ? a.map(Number).filter(Boolean) : []; }
   return cm.hidden;
 }
@@ -184,12 +196,15 @@ function cmRefResolver() {
     return null;
   };
 }
-/* 글에 붙은 공고 한 줄 — 찾았으면 그 이름(ok) · 못 찾았으면 「찾지 못한 공고 · {글쓴이가 적은 이름}」(누르지 않는다).
-   ⚠️ 사양은 「지난 공고」였지만 앱 자료에 없는 까닭은 지난 것만이 아니다(다른 학교 공고 · 활동 목록 기간) — 단정하지 않는 말로(CLAUDE.md 5) */
+/* 글에 붙은 공고 한 줄 — 찾았으면 그 이름(ok · 글 화면에서는 단추) · 못 찾았으면 글쓴이가 적은 공고 이름을 **흐린 글자로만**(누르지 않는다 · 앞말 없음) ·
+   그 이름도 없으면 null(그리지 않는다 — 11-02 '모르면 그리지 않는다').
+   ⚠️ 사양은 「지난 공고 · …」였다 — 앱 자료에 없는 까닭은 지난 것만이 아니고(다른 학교 공고 · 활동 목록 기간 · 합격 후기는 배지의 공고 이름 글자라 늘 못 찾는다)
+      「찾지 못한 공고」 같은 앱 안 사정도 학생 화면에 적지 않는다(CLAUDE.md 2026-09-17 결정 · R4 검토) — 까닭을 단정하지 않고 흐림으로만 가른다 */
 function cmRefLabel(p, refs) {
   const r = (refs || cmRefResolver())(p.ref_kind, p.ref_id);
   if (r && r.name) return { ok: true, text: r.name, ref: r };
-  return { ok: false, text: p.ref_title ? `찾지 못한 공고 · ${p.ref_title}` : '찾지 못한 공고' };
+  const t = String(p.ref_title || '').trim();
+  return t ? { ok: false, text: t } : null;
 }
 /* 꼬리표 — 글자로 · 줄에서는 최대 둘(S3 — 중요한 차례: 새 댓글 · 내려간 글 · 채택됨 · 현상금 · 베스트 · 합격 인증) */
 function cmTagsHtml(p, newCmt, max) {
@@ -319,9 +334,8 @@ const CM_PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false
      ② 「우리 학교」(학교별 게시판 · 우리 학교만 게시판) / 「모든 학교」 두 묶음 — 줄 = 이름 + 설명 한 줄 + 새 글 점 · 오른쪽 고정 단추(aria-pressed · 칩 줄에 붙고 빠진다)
      ③ 맨 아래 내 게시판 신청 상태(기다림 / 거절 · 까닭 + 닫기 — 닫은 것은 이 기기에 적어 다시 안 보인다) · 「게시판 만들기」.
    🔴 목록 위에 깔던 정보 띠(「승인을 기다리고 있어요」)는 여기로 옮겼다 — 목록 위 상태 줄은 '지금 할 일' 하나만(S1).
-   🔴 한 줄 안에 단추 둘(그 게시판으로 · 고정)이다 — 줄 전체를 단추 하나로 감싸면 고정 단추가 단추 안 단추가 된다(S3 '줄 안에 다른 단추 없음'은 피드 줄의 규칙).
-   seqLive — 이미 떠 있는 이 시트를 그 자리에서 다시 채운다(보던 자리 그대로) */
-function cmBoardsSheet(seqLive) {
+   🔴 한 줄 안에 단추 둘(그 게시판으로 · 고정)이다 — 줄 전체를 단추 하나로 감싸면 고정 단추가 단추 안 단추가 된다(S3 '줄 안에 다른 단추 없음'은 피드 줄의 규칙) */
+function cmBoardsSheet() {
   const open = (cm.boards || []).filter((b) => b.status === 'open');
   const ours = open.filter((b) => b.partition || b.school_only), others = open.filter((b) => !b.partition && !b.school_only);
   const pins = cmPins();
@@ -347,9 +361,8 @@ function cmBoardsSheet(seqLive) {
     ${cm.boards === null ? scLoadFail(cm.boardsErr || {}, true) : `
       ${ours.length ? `<h4 class="sc-h">우리 학교</h4><div class="sc-rows">${ours.map(brow).join('')}</div>` : ''}
       ${others.length ? `<h4 class="sc-h">모든 학교</h4><div class="sc-rows">${others.map(brow).join('')}</div>` : ''}`}
-    ${reqs.map((x) => `<p class="sc-req" data-req="${Number(x.id)}"><span>${esc(x.name)} · ${x.status === 'pending' ? '승인 기다림' : '거절' + (x.reject_reason ? ' · ' + esc(x.reject_reason) : '')}</span>${x.status === 'rejected' ? `<button type="button" class="btn-link" data-cm="req-close" data-v="${Number(x.id)}">닫기</button>` : ''}</p>`).join('')}
+    ${reqs.map((x) => `<p class="sc-req" data-req="${Number(x.id)}"><span>${esc(x.name)} · ${x.status === 'pending' ? '승인 기다림' : '거절' + (x.reject_reason ? ' · ' + esc(x.reject_reason) : '')}</span>${x.status === 'rejected' ? `<button type="button" class="btn-link" data-cm="req-close" data-v="${Number(x.id)}" aria-label="${esc(x.name)} 신청 닫기">닫기</button>` : ''}</p>`).join('')}
     <button type="button" class="btn btn-outline sc-wide" data-cm="board-new">게시판 만들기</button>`;
-  if (seqLive && scSheetFill(seqLive, html)) return seqLive;
   return scSheet(html, () => cmBoardsSheet());
 }
 /* 고정 단추 — 그 자리의 눌림만 바꾸고(초점 그대로 · 시트를 다시 그리지 않는다) 뒤의 칩 줄을 고친다 */
@@ -648,7 +661,7 @@ function cmDrawPost() {
   }
   if (foot.dataset.id === String(p.id) && document.getElementById('cm-cmt-form')) {
     const to = document.getElementById('cm-reply-to');   // 다시 받으면 답글 대상은 풀린다(cm.replyTo = null) — 띠도 같이
-    if (to && !cm.replyTo) { to.textContent = ''; to.hidden = true; }
+    if (to && !cm.replyTo) cmReplyBandOff();
     cmCmtSync();
     return;
   }
@@ -681,6 +694,12 @@ function cmCmtSync() {
   if (go && !go._scBusy) { if (input && input.value.trim()) go.removeAttribute('aria-disabled'); else go.setAttribute('aria-disabled', 'true'); }
   const anon = document.getElementById('cm-cmt-anon'), as = document.getElementById('cm-cmt-as');
   if (anon && as) as.textContent = anon.checked ? '익명' : ((sc.me && sc.me.nickname) || '닉네임');
+}
+/* 답글 띠를 접는다 — 띠 글자와 입력칸의 설명(aria-describedby)을 함께 뗀다(답글이 아닌데 낭독기가 「○○에게 답글」을 읽지 않게) */
+function cmReplyBandOff() {
+  const el = document.getElementById('cm-reply-to'), input = document.getElementById('cm-cmt-in');
+  if (el) { el.textContent = ''; el.hidden = true; }
+  if (input) input.removeAttribute('aria-describedby');
 }
 /* 「익명」 — 🔴 익명이 기본이다. 칸이 없으면 '익명이 안 되는 게시판'이라고 아는 때만 닉네임으로(모르면 익명으로 보내 서버가 가린다) */
 function cmAnonPicked(el, b) { return el ? !!el.checked : !(b && b.anon_ok === false); }
@@ -932,15 +951,17 @@ async function cmBoardSend() {
 
 /* ---------------- 공고 시트에 붙는 「이야기」 ---------------- */
 /* 🔴 공고 시트(활동·장학) 아래 이 줄은 **승인 화면**이다(D18) — 머리 「이야기」 · 줄 모양 · 둘째 줄 「댓글 n · 언제」(옅은 글자)를 바꾸려면 시안을 먼저 보여 준다.
-   (재설계 R4) 바뀐 것은 「전체 보기」가 가는 곳 하나 — 공고 모아 보기 화면(#screen-cref · ‹ = 이 시트). 머리의 「이야기 n」(BD-05 · cm_ref_counts_v)도 D18 시안 뒤로 미뤘다 */
+   (재설계 R4) 바뀐 것은 「전체 보기」가 가는 곳 하나 — 공고 모아 보기 화면(#screen-cref · ‹ = 이 시트). 머리의 「이야기 n」(BD-05 · cm_ref_counts_v)도 D18 시안 뒤로 미뤘다.
+   (R4 검토) 이 기기에서 숨긴 글(BD-13)은 이 줄에서도 뺀다 — 이 시트에서 연 글을 숨기면 돌아온 이 시트에 그 글이 그대로 있었다. 줄 꼴·둘째 줄·빈 꼴은 그대로(숨긴 글이 있을 때만 조금 더 받아 앞 셋) */
 async function cmAttach(wrap, ref) {
   const sec = document.createElement('section');
   sec.className = 'sc-attach-sec';
   sec.innerHTML = `<h4 class="sc-h">이야기</h4><div class="sc-attach-list">${scSkel(2)}</div>`;
   wrap.appendChild(sec);
-  const res = await scList('cm_posts_v', `status=eq.open&ref_kind=eq.${encodeURIComponent(ref.kind)}&ref_id=eq.${encodeURIComponent(ref.id)}&select=id,title,comment_count,nickname,created_at&order=id.desc&limit=3`);
+  const more = cmHidden().length ? 8 : 3;
+  const res = await scList('cm_posts_v', `status=eq.open&ref_kind=eq.${encodeURIComponent(ref.kind)}&ref_id=eq.${encodeURIComponent(ref.id)}&select=id,title,comment_count,nickname,created_at&order=id.desc&limit=${more}`);
   if (!sec.isConnected) return;
-  const rows = res.ok && Array.isArray(res.json) ? res.json : [];
+  const rows = (res.ok && Array.isArray(res.json) ? res.json : []).filter((p) => p && !cmIsHidden(p.id)).slice(0, 3);
   /* 🔴 둘째 줄은 승인 화면 그대로 「댓글 n · 언제」(D18 — 0 숨김(S3)은 시안을 보여 준 뒤 · R3 검토) · 숫자는 Number 로만 */
   sec.querySelector('.sc-attach-list').innerHTML = `
     ${rows.map((p) => `<button type="button" class="sc-attach-row" data-cm="open" data-id="${Number(p.id)}">
@@ -1018,19 +1039,21 @@ function cmClick(b) {
     const el = document.getElementById('cm-reply-to');
     /* 닉네임은 남이 쓴 글자다 — textContent 로만 넣는다. 잘못 눌렀으면 ✕(F19 — 전에는 시트를 닫아야만 풀렸다 · BD-01 「익명1에게 답글 ✕」) */
     if (el) {
-      el.textContent = `${b.dataset.name}에게 답글`;
+      el.textContent = '';
+      const who = document.createElement('span');
+      who.id = 'cm-reply-who'; who.textContent = `${b.dataset.name}에게 답글`;
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'sc-reply-x'; x.dataset.cm = 'reply-off'; x.setAttribute('aria-label', '답글 취소'); x.textContent = '✕';
-      el.appendChild(x);
+      el.append(who, x);
       el.hidden = false;
     }
     const input = document.getElementById('cm-cmt-in');
-    if (input) input.focus();
+    /* 초점은 입력칸으로 간다 — 낭독기가 칸 이름(「댓글 입력」)과 함께 누구에게 답하는지도 읽게 띠 글자를 칸의 설명으로(R4 검토 · 풀면 뗀다) */
+    if (input) { if (el) input.setAttribute('aria-describedby', 'cm-reply-who'); input.focus(); }
   }
   else if (k === 'reply-off') {
     cm.replyTo = null;
-    const el = document.getElementById('cm-reply-to');
-    if (el) { el.textContent = ''; el.hidden = true; }
+    cmReplyBandOff();
     const input = document.getElementById('cm-cmt-in');
     if (input) input.focus();   // 지운 ✕ 에 초점이 남지 않게 — 쓰던 칸으로
   }
