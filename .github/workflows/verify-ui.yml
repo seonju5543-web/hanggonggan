@@ -248,7 +248,8 @@ jobs:
                    verify-region-city.js verify-academic-info.js verify-input-guard.js \
                    verify-social-parts.js verify-social-board.js verify-social.js \
                    verify-social-team.js verify-social-gating.js verify-social-news.js \
-                   verify-social-wallet.js verify-admin-social.js verify-social-chat.js; do
+                   verify-social-wallet.js verify-admin-social.js verify-social-chat.js \
+                   verify-social-p1.js; do
             i=$((i + 1))
             if [ -n "${PARTS:-}" ] && [ $(( (i - 1) % PARTS )) -ne "${PART:-0}" ]; then continue; fi   # 제 묶음 몫만(번갈아) — 묶음 정보가 없으면(손으로 돌릴 때) 전부
             left=$((end - SECONDS))

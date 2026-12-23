@@ -2,7 +2,7 @@
    ─────────────────────────────────────────────────────────────────────
    왜 나눴나: 화면 검사 워크플로(verify-ui.yml)는 드라이버 하나를 300초에 끊는다. 한 파일이던 verify-social.js 가 재설계 R4 까지
    257개 검사 · 부하 없이 419초(400a07be4 실측)가 되어 GitHub 에서 늘 끊길 판이었다 — 검사를 하나도 빼거나 무르게 하지 않고
-   분야별 여덟 파일로 나눴다(다음 단계가 자랄 분야마다 제 파일).
+   분야별 여덟 파일로 나눴다(다음 단계가 자랄 분야마다 제 파일) · 재설계 R10 에서 아홉째(P1 서버 연결)를 더했다.
 
      verify-social.js          [1]~[3] 문·학교 확인 · [9] 「신청 준비」 앞의 문 · [9-1] 결제·본인확인 복귀 · [11] 키보드 · [12] 처음 여는 탭
      verify-social-board.js    [4] 게시판        (재설계 R4 · BD — R4 검토도 여기)
@@ -12,6 +12,8 @@
      verify-social-wallet.js   [8] 지갑          (R8 · W)
      verify-social-parts.js    [13] 공용 부품    (쓰기 알약 · 메뉴·신고 · 값 표시·모자람 · 두 번 누르기·확인 · 당겨서 새로고침 · 대화 상자 · 빈 꼴)
      verify-social-news.js     [14] 새 소식
+     verify-social-p1.js       [15] P1 서버 연결 (재설계 R10 — 0014 P1 몫을 화면에 이은 것: 팀 자리·진행·믿을 만한가·고치기·다시 열기 · 대화 알림 끄기·지우기·읽음·시스템 줄·약속 ·
+                               과팅 답 기한·피하기·부르기 링크 · 지갑 다시 생기는 때·초대 코드·환불 요청 — 분야 파일이 150초 가까워 따로)
      — 파일마다 끝에 [10] 🔴 보낸 것 전부(장학금 프로필이 어느 요청에도 없다 · 표에 직접 쓰지 않는다 · 내 토큰)와 「화면 오류」를
        **그 파일이 보낸 요청 · 그 파일의 화면**으로 잰다(runSocial). 한 파일이던 때는 [9-1] 까지의 요청만 셌다 — 나누며 [11]~[14] 까지 넓혔다.
 
@@ -89,14 +91,28 @@ st.alone = false; st.roomFirst = false; st.manyRooms = 0;
 st.gtFilterSet = false; st.gtOpened = false; st.gtSimilarNone = false;
 /* (재설계 R9b · 지갑 P1) noLedgerBase: 장부의 첫 줄(학교 확인 +30)을 뺀다(받은 내역이 없는 칩 · 섞임 차례를 재는 데) */
 st.noLedgerBase = false;
+/* (재설계 R10 · P1 서버) t31: 글 31 에 덮을 칸({ mode · area · seats · author_wins · reply_hours · apply_n · seen_n · status · joined · need … }) ·
+   muted: { 방: true } — room_mute 가 적는다 · delMsg: { 말 번호: true } — room_message_delete 가 적는다(창은 본문을 비우고 deleted) ·
+   plans: { 방: [약속 줄] } — room_plan_set 이 앞 약속을 닫고 새 줄(set_no 는 내 자리 · mine) · roomCreated: { 방: 시각 } — rooms_v.created_at ·
+   members: { 방: [줄] } — 방 사람을 통째로 바꾼다(읽음 「1」 · 들어옴·나감 줄) · joinPeek: 부르기 코드 → { post, side } · orders: 산 것(token_orders) ·
+   invited: 받은 초대 코드(invite_use_code) · weekReset: wallet_me.week_resets_at(없으면 다음 한국 월요일 0시) */
+st.t31 = null; st.muted = {}; st.delMsg = {}; st.plans = {}; st.roomCreated = {}; st.members = {}; st.joinPeek = {}; st.orders = []; st.invited = []; st.weekReset = null;
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+/* (R10 · W12) 다음 한국 월요일 0시(서버 wallet_me.week_resets_at 과 같은 셈 — 한국 시각으로 옮겨 그 주 월요일 + 7일) */
+const nextKstMonday = () => {
+  const k = new Date(Date.now() + 9 * 3600000);
+  const day = (k.getUTCDay() + 6) % 7;   // 월요일 0
+  const mon = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - day + 7) - 9 * 3600000;
+  return new Date(mon).toISOString();
+};
 const inH = (h) => new Date(Date.now() + h * 3600000).toISOString();   // 앞으로 h 시간 — 답 기한 · 모집 마감(재설계 R5)
 /* 앞으로 n 날의 낮 12시(이 기기 시각) — D-day 가 자정 언저리에 돌려도 「D-n」 그대로다 */
 const inDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(12, 0, 0, 0); return d.toISOString(); };
 /* 모집 글 31(남의 글 · 공고 act-1 에 붙음 · 역할 디자인 · 값 3 · 닷새 뒤 마감) — 부를 때마다 만든다(내 상태는 st.applied 를 따른다) */
-const TEAM31 = () => ({ id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: st.teamBody || '기획 둘이 있어요',
+const TEAM31 = () => Object.assign({ id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: st.teamBody || '기획 둘이 있어요',
   roles: ['디자인'], need: 2, joined: 0, same_school: false, price: 3, status: 'open', created_at: now, expires_at: inDays(5), mine: false,
-  my_offer: st.applied ? (st.applied.status || 'waiting') : (st.my31 || null), room_id: null, waiting: 0 });
+  my_offer: st.applied ? (st.applied.status || 'waiting') : (st.my31 || null), room_id: null, waiting: 0,
+  mode: null, area: null, seats: [], author_wins: 0, reply_hours: null, apply_n: null, seen_n: null }, st.t31 || {});
 /* (재설계 R9a · RC-11) 찾기·거르기 글 — 37 같은 학교(한국외국어대학교) · 디자인·개발 · 이틀 뒤 마감 · 공고 「창업 공모전」 / 38 다른 학교 · 영상 · 아흐레 뒤 */
 const TM_FIND_POSTS = () => [
   { id: 37, nickname: '다온', school: '한국외국어대학교', activity_id: 'act-2', activity_title: '창업 공모전', title: '디자인 개발 함께해요', body: '파이썬 쓰는 분', roles: ['디자인', '개발'], need: 2, joined: 0, same_school: false,
@@ -173,6 +189,10 @@ const ROOM_MEMBERS = {
   46: [memberRow(1, '이든', '연세대학교'), memberRow(2, '가람', '한국외국어대학교', null, true)],
 };
 const msgRow = (id, sender_no, body, created_at, mine) => ({ id, sender_no, body, created_at, mine: !!mine });
+/* (R10 · CH-08) 방이 생긴 때(rooms_v.created_at) — 진짜 방처럼 첫 말 바로 앞(1분 전) · 말이 없으면 사흘 전. 방 첫 줄(「팀 지원이 수락됐어요」)은 처음 말까지 받은 방에만 선다 ·
+   날짜가 다른 때를 재려면 st.roomCreated 로 정한다(새 검사가 쓴다) */
+const roomBorn = (room) => { const first = ROOM_MSGS(room).reduce((a, m) => Math.min(a, Date.parse(m.created_at) || Infinity), Infinity);
+  return Number.isFinite(first) ? new Date(first - 60000).toISOString() : ago(60 * 24 * 3); };
 /* 방마다 말 — 41 팀 방 · 42 학팅 방(연락처 말이 셋: 다온이 이어서 둘 · 유나 하나 · 내 말 하나 — 받는 쪽 경고 CH-06) · 43 말 120개(어제 60 · 오늘 60 — 안 읽은 말 30 · st.more43 만큼 새 말) · 44 닫힌 방 */
 const ROOM_MSGS = (room) => {
   let all = [];
@@ -357,12 +377,13 @@ const VIEWS = {
     ...(st.alone ? [{ id: 45, kind: 'team', ref_id: 31, title: '디자이너 구해요', people: 1, last_body: '저는 빠질게요', last_at: ago(61), last_mine: false, unread: 0, closed_at: null }] : []),
     ...(st.roomFirst ? [{ id: 46, kind: 'gating_match', ref_id: null, title: '2:2 매칭', people: 2, last_body: '답 기다릴게요', last_at: ago(3), last_mine: false, unread: 4, closed_at: null }] : []),
     ...Array.from({ length: st.manyRooms || 0 }, (_, i) => ({ id: 500 + i, kind: 'team', ref_id: 31, title: `모인 팀 ${i + 1}`, people: 2, last_body: '좋아요', last_at: ago(200 + i), last_mine: false, unread: 0, closed_at: null })),
-  ].filter((r) => !st.left[r.id])),
+  ].filter((r) => !st.left[r.id]).map((r) => { const lm = ROOM_MSGS(r.id).slice(-1)[0], del = !!(lm && st.delMsg[lm.id]);   // (R10 · CH-13) 마지막 말을 지웠으면 창이 본문을 비우고 last_deleted
+    return Object.assign(r, { muted: !!st.muted[r.id], created_at: st.roomCreated[r.id] || roomBorn(r.id), last_deleted: del }, del ? { last_body: null, last_mine: !!lm.mine } : {}); })),
   /* (R6) 방마다 사람 — 0014 의 칸 넷(last_read_id · joined_at · left_at · blocked_by_me) · 막은 자리(st.roomBlocked)는 blocked_by_me */
   room_members_v: (q) => {
     const room = Number((q.match(/(?:^|&)room_id=eq\.(\d+)/) || [])[1] || 0);
     if (st.noMembers) return [];
-    return (ROOM_MEMBERS[room] || ROOM_MEMBERS[41]).map((m) => Object.assign({}, m, { blocked_by_me: (st.roomBlocked[room] || []).includes(m.no) }));
+    return (st.members[room] || ROOM_MEMBERS[room] || ROOM_MEMBERS[41]).map((m) => Object.assign({}, m, { blocked_by_me: (st.roomBlocked[room] || []).includes(m.no) }));
   },
   /* 진짜 서버처럼 묻는 꼴을 따른다(R6 · CH-05) — '이 번호보다 뒤의 말'(id=gt · 차례대로) · 최근 말부터(order=id.desc + limit) · 이전 말(id=lt).
      내가 보낸 말도 다음 확인 때 진짜 번호로 돌아온다(보낸 말이 두 번 보이던 결함을 잡는 자리) · 막은 사람의 말은 빠진다(0009 창) */
@@ -371,7 +392,11 @@ const VIEWS = {
     const gt = Number((q.match(/(?:^|&)id=gt\.(\d+)/) || [])[1] || 0), lt = Number((q.match(/(?:^|&)id=lt\.(\d+)/) || [])[1] || 0);
     const lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
     const blocked = st.roomBlocked[room] || [];
-    let rows = ROOM_MSGS(room).filter((m) => m.id > gt && (!lt || m.id < lt) && (m.mine || !blocked.includes(m.sender_no)));
+    const gte = Number((q.match(/(?:^|&)id=gte\.(\d+)/) || [])[1] || 0);
+    /* (R10 · CH-13) 지운 말 — 창은 본문을 비우고 deleted · 받아 둔 말 가운데 지운 것만 묻는 꼴(deleted=is.true & id=gte) */
+    let rows = ROOM_MSGS(room).map((m) => (st.delMsg[m.id] ? Object.assign({}, m, { body: null, deleted: true }) : Object.assign({ deleted: false }, m)))
+      .filter((m) => m.id > gt && (!lt || m.id < lt) && (!gte || m.id >= gte) && (m.mine || !blocked.includes(m.sender_no)));
+    if (/(?:^|&)deleted=is\.true(?:&|$)/.test(q)) rows = rows.filter((m) => m.deleted);
     rows.sort((a, b) => a.id - b.id);
     if (/(?:^|&)order=id\.desc(?:&|$)/.test(q)) rows = rows.reverse();
     return lim ? rows.slice(0, lim) : rows;
@@ -426,13 +451,25 @@ const VIEWS = {
   gating_requests_v: (q) => (/(?:^|&)room_id=eq\.43(?:&|$)/.test(q) ? [{ id: 7, headcount: 3, want_school: 'any', when_pref: 'weekend_eve', status: 'matched', created_at: now, expires_at: now, room_id: 43 }]
     : /(?:^|&)room_id=eq\.46(?:&|$)/.test(q) ? [{ id: 8, headcount: 2, want_school: 'any', when_pref: 'weekday_eve', status: 'matched', created_at: now, expires_at: now, room_id: 46 }] : (st.gtReqs || [])),   // (R6) 매칭 방 43 · (R9a) 46 의 내 요청
   my_blocks_v: () => [],
+  /* (R10 · CH-09) 방 약속 — room_plan_set · room_plan_cancel 이 적는다(진짜 창처럼 번호 차례) */
+  room_plans_v: (q) => {
+    const room = Number((q.match(/(?:^|&)room_id=eq\.(\d+)/) || [])[1] || 0);
+    return (st.plans[room] || []).slice().sort((a, b) => a.id - b.id);
+  },
+  /* (R10 · W13) 산 것 — 내 주문(진짜 표는 자기 행 정책) · created_at=lt · 차례 · limit */
+  token_orders: (q) => {
+    const lt = (q.match(/(?:^|&)created_at=lt\.([^&]+)/) || [])[1], lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0);
+    const rows = (st.orders || []).filter((o) => !lt || Date.parse(o.created_at) < Date.parse(lt)).slice().sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+    return lim ? rows.slice(0, lim) : rows;
+  },
   /* (R9b · W04 · W20) 진짜 표처럼 — id=gt · id=lt · or=(d_paid.gt.0,d_free.gt.0)(받음) · or=(d_paid.lt.0,d_free.lt.0)(씀) · created_at=gte(이번 달) · 차례 · limit */
   token_ledger: (q) => {
     const all = [...(st.noLedgerBase ? [] : [{ id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', ref: 'once', created_at: now }]), ...(st.ledgerMore || [])];
     const after = Number((q.match(/(?:^|&)id=gt\.(\d+)/) || [])[1] || 0), before = Number((q.match(/(?:^|&)id=lt\.(\d+)/) || [])[1] || 0);
     const lim = Number((q.match(/(?:^|&)limit=(\d+)/) || [])[1] || 0), since = (q.match(/(?:^|&)created_at=gte\.([^&]+)/) || [])[1];
     const sign = /(?:^|&)or=\(d_paid\.gt\.0,d_free\.gt\.0\)/.test(q) ? 1 : /(?:^|&)or=\(d_paid\.lt\.0,d_free\.lt\.0\)/.test(q) ? -1 : 0;
-    let rows = all.filter((r) => r.id > after && (!before || r.id < before) && (!since || Date.parse(r.created_at) >= Date.parse(since))
+    const reason = (q.match(/(?:^|&)reason=eq\.([^&]+)/) || [])[1];   // (R10 · W09) 「이번 달 n/10명」 — earn:invite 줄만
+    let rows = all.filter((r) => (!reason || r.reason === reason) && r.id > after && (!before || r.id < before) && (!since || Date.parse(r.created_at) >= Date.parse(since))
       && (!sign || (sign > 0 ? (Number(r.d_paid) > 0 || Number(r.d_free) > 0) : (Number(r.d_paid) < 0 || Number(r.d_free) < 0))));
     rows = /order=id\.desc/.test(q) ? rows.slice().sort((a, b) => b.id - a.id) : rows.slice().sort((a, b) => a.id - b.id);
     return lim ? rows.slice(0, lim) : rows;
@@ -484,11 +521,17 @@ const RPC = {
       kinds: [['gating_join', '과팅 참가 신청', 1, 5], ['gating_open', '과팅 글 열기', 1, 5], ['team_apply', '팀 지원', 2, 2], ['team_scout', '팀 영입 제안', 1, 3]]
         .map(([kind, label, weekly_free, default_price]) => ({ kind, label, weekly_free, default_price, free_left: st.freeLeft[kind] })),
       prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
-      earn, claims_pending: o.claims_pending || 0 };
+      earn, claims_pending: o.claims_pending || 0, week_resets_at: st.weekReset || nextKstMonday() };
   },
   member_set_profile: (b) => { st.member = Object.assign({}, st.member, { nickname: b.p_nickname, dept: b.p_dept }); return null; },
   gating_me: () => st.gating,
-  gating_profile_save: (b) => { st.gating = { gender: b.p_gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none' }; return null; },
+  /* (R10 · GT-13) 피하기 — 진짜 서버처럼 안 주면 그대로 · 바뀌면 켠 때(avoid_since)를 지금으로 · 없음이면 비운다 */
+  gating_profile_save: (b) => {
+    const was = st.gating || {}, prev = was.avoid || 'none', avoid = b.p_avoid == null ? prev : b.p_avoid;
+    st.gating = { gender: b.p_gender || was.gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none',
+      avoid, avoid_since: avoid === 'none' ? null : avoid === prev ? (was.avoid_since || null) : new Date().toISOString() };
+    return null;
+  },
   post_vote: (b) => { st.votes[b.p_id] = !st.votes[b.p_id]; const p = b.p_id === 11 ? POST11 : fillerPost(b.p_id); return p.like_count + (st.votes[b.p_id] ? 1 : 0); },
   post_create: () => { st.newPost = true; return 77; },
   /* (재설계 R5) 팀 모집 — 진짜 서버처럼 상태가 남는다: 31 에 지원하면 보낸 지원 82(대기) · 거두면 cancelled/sender · 답하면 그 신청의 상태(거절은 까닭 · 받으면 방 41) */
@@ -518,6 +561,43 @@ const RPC = {
   gating_invite_answer: (b) => { if (Number(b.p_seat) === 79) st.gt61 = Object.assign({}, st.gt61, { my_status: b.p_accept ? 'joined' : 'declined' }); return null; },
   gating_invite: (b) => { st.gtInvited.push(String(b.p_nickname || '')); return 97 + st.gtInvited.length - 1; },
   gating_post_close: (b) => { st.gtClosed.push(Number(b.p_id)); return null; },
+  /* (재설계 R10 · P1 서버) 팀 — 고치기 · 다시 열기 · 팀에서 나가기 · 봤다(받은 지원 번호 수) */
+  /* 고친 값·다시 연 글은 그 글에 남는다(31 은 st.t31 · 내 글은 st.teamExtra 의 그 줄) — 역할마다 몇 명은 자리 줄(seats)로 · 총원은 그 합 */
+  team_post_update: (b) => {
+    const seatsOf = (old) => (Array.isArray(b.p_needs) ? (b.p_roles || []).map((r, i) => ({ role: r, need: Number(b.p_needs[i]) || 1, joined: ((old || []).find((x) => x.role === r) || {}).joined || 0 })) : old);
+    const patch = (o) => Object.assign({}, o, { title: b.p_title, body: b.p_body, roles: b.p_roles, mode: b.p_mode, area: b.p_area, price: b.p_price, same_school: !!b.p_same_school,
+      seats: seatsOf(o.seats), need: Array.isArray(b.p_needs) ? b.p_needs.reduce((k, n) => k + Number(n), 0) : o.need });
+    if (Number(b.p_id) === 31) st.t31 = patch(Object.assign(TEAM31(), st.t31 || {}));
+    else st.teamExtra = (st.teamExtra || []).map((p) => (p.id === Number(b.p_id) ? patch(p) : p));
+    return null;
+  },
+  team_post_reopen: (b) => {
+    const open = (o) => Object.assign({}, o, { status: 'open', expires_at: inDays(Number(b.p_days) || 7) });
+    if (Number(b.p_id) === 31) st.t31 = open(st.t31 || {});
+    else st.teamExtra = (st.teamExtra || []).map((p) => (p.id === Number(b.p_id) ? open(p) : p));
+    return null;
+  },
+  team_member_leave: () => { st.left[41] = true; return null; },
+  team_offer_seen: (b) => (Array.isArray(b.p_ids) ? b.p_ids.length : 0),
+  /* 대화 — 알림 끄기 · 내 말 지우기 · 약속(앞 약속은 닫히고 새 줄 · 내 자리 2) */
+  room_mute: (b) => { st.muted[Number(b.p_room)] = !!b.p_on; return null; },
+  room_message_delete: (b) => { st.delMsg[Number(b.p_id)] = true; return null; },
+  room_plan_set: (b) => {
+    const r = Number(b.p_room), list = st.plans[r] = st.plans[r] || [];
+    list.forEach((p) => { if (!p.cancelled_at) p.cancelled_at = new Date().toISOString(); });
+    const id = 900 + list.length;
+    list.push({ id, room_id: r, at: b.p_at, place: b.p_place || null, set_no: r === 42 ? 4 : 2, created_at: new Date().toISOString(), cancelled_at: null, mine: true });
+    return id;
+  },
+  room_plan_cancel: (b) => { (st.plans[Number(b.p_room)] || []).forEach((p) => { if (!p.cancelled_at) p.cancelled_at = new Date().toISOString(); }); return null; },
+  /* 과팅 — 부르기 코드(32자) · 링크를 연 친구에게 글·팀 · 링크로 앉기(글 61 이면 주선 팀에 앉는다) */
+  gating_join_code_make: () => 'c0ffee00c0ffee00c0ffee00c0ffee00',
+  gating_join_code_peek: (b) => st.joinPeek[String(b.p_code)] || null,
+  gating_join_code_use: (b) => { const d = st.joinPeek[String(b.p_code)]; if (d && Number(d.post) === 61) st.gt61 = Object.assign({}, st.gt61, { my_status: 'joined', my_side: d.side, my_seat: 79, my_invited: true }); return null; },
+  /* 지갑 — 내 초대 코드 · 받은 코드 넣기 · 환불 요청(때만 적는다) */
+  invite_code_me: () => 'AB2CDE',
+  invite_use_code: (b) => { st.invited.push(String(b.p_code)); return null; },
+  order_refund_request: (b) => { const o = (st.orders || []).find((x) => x.id === b.p_order); if (o && o.refund_requested_at) return 'already'; if (o) o.refund_requested_at = new Date().toISOString(); return 'requested'; },
 };
 function startFake() {
   return new Promise((resolve) => {

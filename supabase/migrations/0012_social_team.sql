@@ -269,6 +269,9 @@ $$;
 -- ------------------------------------------------------------
 -- 창
 -- ------------------------------------------------------------
+-- 🔴 0014(커뮤니티 재설계 R10)가 이 창의 끝에 칸을 더한다(mode · area · seats · author_wins · reply_hours · apply_n · seen_n) — 이 파일을 그 뒤에 다시 넣어도 되게
+--    먼저 지우고 만든다(아래 team_offers_v 와 같은 수법 · 검사 verify-social-sql.mjs [0] 두 바퀴). 이 줄을 빼지 말 것.
+drop view if exists public.team_posts_v;
 create or replace view public.team_posts_v with (security_barrier = true) as
   select p.id, p.nickname, p.school, p.activity_id, p.activity_title, p.title, p.body, p.roles, p.need, p.joined,
     p.same_school, p.price, p.status, p.created_at, p.expires_at, (p.author = auth.uid()) as mine,
@@ -289,6 +292,8 @@ create or replace view public.team_post_counts_v with (security_barrier = true) 
     and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = p.author) or (x.blocker = p.author and x.blocked = auth.uid())))
   group by p.activity_id;
 
+-- 🔴 0014(커뮤니티 재설계 R10)가 이 창의 끝에 칸을 더한다(activity_ids · reply_hours) — 위와 같은 까닭으로 먼저 지우고 만든다
+drop view if exists public.team_cards_v;
 create or replace view public.team_cards_v with (security_barrier = true) as
   select c.id, m.nickname, m.school, m.dept, c.roles, c.skills, c.intro, c.open, c.price, c.updated_at, (c.user_id = auth.uid()) as mine,
     (select count(*) from public.member_badges b where b.user_id = c.user_id and b.kind = 'win') as wins,

@@ -233,11 +233,11 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
     const pollsOpen = allMsgQ();
     ok(pollsOpen > pollsBefore, '방이 열려 있는 동안 새 말을 주기적으로 묻는다', [pollsBefore, pollsOpen]);
     {
-      /* 내 말을 길게 누르면 「복사」 하나(내 말은 신고할 수 없다) */
+      /* 내 말을 길게 누르면 「복사」(내 말은 신고할 수 없다) · (재설계 R10 · CH-13) 보낸 지 10분 안의 말이면 「지우기」가 더 있다 — 10분이 지난 말은 아래 학팅 방(64)에서 */
       await touchHold('#sc-msgs .sc-msg.me[data-msg="52"]', 560);
       const mine = await menuRows();
       await closeIt();
-      eq(mine, ['복사', '닫기'], '(CH-03) 내 말의 메뉴는 「복사」 하나 · 닫기');
+      eq(mine, ['복사', '지우기', '닫기'], '(CH-03 · R10 CH-13) 방금 보낸 내 말의 메뉴는 「복사」 · 「지우기」 · 닫기(신고 없음)');
     }
 
     /* ───────── (CH-02 · S13) 원래 글 띠 → 모집 글 화면 → 같은 방을 다시 열면 그 방으로 돌아간다(새로 쌓지 않는다) ───────── */
@@ -262,9 +262,9 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
         [...document.querySelectorAll('#detail-sheet .sc-pm-row')].map((r) => [r.querySelector('b').textContent, ((r.querySelector('small') || {}).textContent || ''), !!r.querySelector('.sc-tag.ok'), !!r.querySelector('[data-sc="room-block"]')]),
         [...document.querySelectorAll('#detail-sheet .sc-menu-item')].map((b) => b.textContent.trim()),
         !!document.querySelector('#detail-sheet .sc-safety')]);
-      const leaveColor = await page.$eval('#detail-sheet [data-sc="room-leave"]', (b) => getComputedStyle(b).color);
-      eq([m, leaveColor === await colorOf('--red')], [['참여자 2', [['나래', '한국대학교', false, true], ['가람', '한국외국어대학교', true, false]], ['신고', '나가기', '닫기'], false], true],
-        '🔴 (CH-04) 방 메뉴 — 「참여자 2」 · 닉네임 · 학교 · 내 줄은 「나」(차단 없음) · 남의 줄 「차단」 · (CH-14 · R9a) 「신고」(말 고르기) · 맨 밑 「나가기」(빨강) · 「닫기」 · 팀 방에는 만남 안전 줄 없음', m);
+      const leaveColor = await page.$eval('#detail-sheet [data-sc="team-leave"]', (b) => getComputedStyle(b).color);
+      eq([m, leaveColor === await colorOf('--red')], [['참여자 2', [['나래', '한국대학교', false, true], ['가람', '한국외국어대학교', true, false]], ['신고', '알림 끄기', '팀에서 나가기', '닫기'], false], true],
+        '🔴 (CH-04) 방 메뉴 — 「참여자 2」 · 닉네임 · 학교 · 내 줄은 「나」(차단 없음) · 남의 줄 「차단」 · (CH-14 · R9a) 「신고」(말 고르기) · (R10 · CH-10) 「알림 끄기」 · 맨 밑 (R10 · RC-13) 팀원은 「팀에서 나가기」(빨강 — 방만 나가는 길이 아니다) · 「닫기」 · 팀 방에는 만남 안전 줄 없음', m);
       const b0 = rpcs('room_block').length;
       await page.click('#detail-sheet [data-sc="room-block"][data-no="1"]');
       await page.waitForTimeout(250);
@@ -275,11 +275,12 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
         [...document.querySelectorAll('#sc-msgs .sc-msg-body')].map((e) => e.textContent)]);
       eq([arm, rpcs('room_block').length - b0, (lastRpc('room_block') || {}).body, done], [['한 번 더 누르면 차단해요', 0], 1, { p_room: 41, p_no: 1 }, ['차단함', 'sc-pm-1', ['반갑습니다']]],
         '🔴 (CH-04) 참여자 줄 「차단」은 두 번 — 첫 누름은 글자만(요청 0) · 둘째에 {p_room, p_no}(방 자리 번호 — 계정 번호는 앱에 없다) 한 번 · 그 줄은 「차단함」(초점도 그리로 — 누른 단추가 사라진다) · 막은 사람의 말이 방에서 빠진다', [arm, done]);
-      const l0 = rpcs('room_leave').length;
-      await page.click('#detail-sheet [data-sc="room-leave"]');
+      const l0 = rpcs('room_leave').length + rpcs('team_member_leave').length;
+      await page.click('#detail-sheet [data-sc="team-leave"]');
       await page.waitForTimeout(250);
-      eq([rpcs('room_leave').length - l0, await page.$eval('#detail-sheet [data-sc="room-leave"]', (b) => b.textContent.trim()), await page.isVisible('#sc-leave-note'), (await page.textContent('#sc-leave-note')).trim()],
-        [0, '한 번 더 누르면 나가요', true, '나가면 이 방 말을 볼 수 없어요'], '🔴 「나가기」는 한 번 눌러서는 나가지 않는다(되돌릴 수 없는 일 — 두 번 눌러야 한다) · 첫 누름에 결과 한 줄 「나가면 이 방 말을 볼 수 없어요」');
+      eq([rpcs('room_leave').length + rpcs('team_member_leave').length - l0, await page.$eval('#detail-sheet [data-sc="team-leave"]', (b) => b.textContent.trim()), await page.isVisible('#sc-leave-note'), (await page.textContent('#sc-leave-note')).trim()],
+        [0, '한 번 더 누르면 나가요', true, '나가면 이 방 말을 볼 수 없어요 · 맡긴 토큰은 돌아오지 않아요'],
+        '🔴 「팀에서 나가기」는 한 번 눌러서는 나가지 않는다(되돌릴 수 없는 일 — 두 번 눌러야 한다) · 첫 누름에 결과 한 줄 「나가면 이 방 말을 볼 수 없어요 · 맡긴 토큰은 돌아오지 않아요」(RC-13 값 줄)');
       await page.click('#detail-sheet .sc-menu-close');
       await page.waitForTimeout(400);
       eq(await page.evaluate(() => document.activeElement && document.activeElement.dataset.sc), 'room-menu', '… 「닫기」면 초점은 방 메뉴 단추로');
@@ -826,8 +827,12 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
         '🔴 (CH-16) 동그란 보내기 40px(보이는 글자 없음 · 이름 「보내기」) — 빈 칸이면 꺼진 꼴(회색 바탕 · 흐린 그림) · 글자를 넣으면 --primary 채운 동그라미 + --surface 그림 · 입력칸은 둥근 알약(--surface-2) · (CH-15) 내 첫 말을 보내면 막대가 사라진다', [empty, typed, sentOff]);
     }
     {
-      /* (CH-17) Tab 으로 말에 가면 초점 테두리(:focus-visible · 2px 이상) · 그 상태 Enter → 말 메뉴 · 짙은 내 풍선 위 시각 글자와 남의 풍선 시각 글자 대비 ≥ 4.5:1(계산된 색) */
+      /* (CH-17) Tab 으로 말에 가면 초점 테두리(:focus-visible · 2px 이상) · 그 상태 Enter → 말 메뉴 · 짙은 내 풍선 위 시각 글자와 남의 풍선 시각 글자 대비 ≥ 4.5:1(계산된 색).
+         (재설계 R10 · CH-09) 입력칸 왼쪽에 ＋(약속 정하기)가 생겨 거꾸로 Tab 한 번은 ＋ · 두 번에 마지막 말 */
       await page.focus('#sc-msg-in');
+      await page.keyboard.press('Shift+Tab');
+      const plus = await page.evaluate(() => [(document.activeElement || {}).dataset ? document.activeElement.dataset.sc : null, document.activeElement && document.activeElement.getAttribute('aria-label')]);
+      eq(plus, ['plan-open', '약속 정하기'], '(R10 · CH-09) 입력칸에서 거꾸로 Tab 한 번 — 입력칸 왼쪽 ＋(이름 「약속 정하기」)', plus);
       await page.keyboard.press('Shift+Tab');
       const ring = await page.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a);
         return [a.classList.contains('sc-msg'), a.matches(':focus-visible'), cs.outlineStyle !== 'none', parseFloat(cs.outlineWidth) >= 2]; });
@@ -869,9 +874,9 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
       await page.waitForTimeout(300);
       const off = await page.evaluate(() => [document.getElementById('croom-h').textContent, document.querySelectorAll('#sc-msgs [role="checkbox"]').length,
         document.activeElement && document.activeElement.dataset.sc, !!document.getElementById('sc-msg-in')]);
-      eq([rows, on, sheet, still, off], [['신고', '나가기', '닫기'], [false, '신고할 말 고르기', [['60', 'checkbox', '0'], ['61', 'checkbox', '0'], ['62', 'checkbox', '0'], ['63', 'checkbox', '0'], ['64', null, null]]],
+      eq([rows, on, sheet, still, off], [['신고', '알림 끄기', '나가기', '닫기'], [false, '신고할 말 고르기', [['60', 'checkbox', '0'], ['61', 'checkbox', '0'], ['62', 'checkbox', '0'], ['63', 'checkbox', '0'], ['64', null, null]]],
         [false, '61,63'], ['신고할 말 고르기', 2], ['다온, 유나, 소이, 나무, 바다', 0, 'room-menu', true]],
-        '🔴 (CH-14) 방 메뉴 「신고」 → 말 고르기(메뉴는 내린다 · 내 말은 고를 수 없고 Tab 차례에서 빠진다) · 두 사람의 말을 고르면 신고 시트에 「이 사람 차단」 없음 · 시트를 내려도 고르기 그대로 · ✕ 는 보내지 않고 끝(머리 · 입력 줄이 돌아오고 초점은 ⋮)', [rows, on, sheet, still, off]);
+        '🔴 (CH-14) 방 메뉴(「신고 · 알림 끄기(R10 · CH-10) · 나가기 · 닫기」 — 과팅 방은 방만 나간다) 「신고」 → 말 고르기(메뉴는 내린다 · 내 말은 고를 수 없고 Tab 차례에서 빠진다) · 두 사람의 말을 고르면 신고 시트에 「이 사람 차단」 없음 · 시트를 내려도 고르기 그대로 · ✕ 는 보내지 않고 끝(머리 · 입력 줄이 돌아오고 초점은 ⋮)', [rows, on, sheet, still, off]);
     }
     {
       /* 🔴 (R6 검토 남은 일 ②) 보내기가 늦게 실패하는 사이 방이 덮였다(원래 글 띠 → 과팅 글 화면) — 돌아오면 쓴 글이 입력칸에 있고 「보내는 중」 말은 남지 않는다(실패 알림은 덮인 화면 위에) */

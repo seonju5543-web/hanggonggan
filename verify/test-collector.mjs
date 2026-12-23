@@ -21892,8 +21892,8 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
   /* ④ 앱이 보내는 것 — 장학금 프로필을 읽지 않는다 · 닉네임·학교를 글에 실어 보내지 않는다 */
   eq('④ 🔴 커뮤니티 파일이 읽는 프로필 칸은 학교·학과 둘뿐(입력 칸을 미리 채우는 용도) — 성적·소득구간·특별자격·주민번호·계좌를 읽지 않는다',
     [...new Set([...all.matchAll(/state\.profile\.([A-Za-z_]+)/g)].map((m) => m[1]))].sort(), ['major', 'school']);
-  eq('  🔴 닉네임을 서버에 보내는 곳은 셋뿐(내 닉네임 정하기 · 초대한 친구 · 과팅 친구 초대) — 글·모집 글·댓글에는 안 보낸다(서버가 회원 행에서 적는다)',
-    [...all.matchAll(/\('([a-z_]+)', \{[^}]*p_nickname:/g)].map((m) => m[1]).sort(), ['gating_invite', 'invite_use', 'member_set_profile']);
+  eq('  🔴 닉네임을 서버에 보내는 곳은 둘뿐(내 닉네임 정하기 · 과팅 친구 초대) — 글·모집 글·댓글에는 안 보낸다(서버가 회원 행에서 적는다) · (재설계 R10 · W09) 초대한 친구는 닉네임이 아니라 코드로(invite_use_code)',
+    [...all.matchAll(/\('([a-z_]+)', \{[^}]*p_nickname:/g)].map((m) => m[1]).sort(), ['gating_invite', 'member_set_profile']);
   eq('  🔴 학교 이름을 보내는 곳은 서류 확인 하나뿐(운영자가 사진과 대조한다) · 성별은 과팅 프로필 첫 저장에만',
     [[...all.matchAll(/\('([a-z_]+)', \{[^}]*p_school:/g)].map((m) => m[1]), [...all.matchAll(/\('([a-z_]+)', \{[^}]*p_gender:/g)].map((m) => m[1])], [['verify_doc_submit'], ['gating_profile_save']]);
   eq('  서버가 준 오류의 details 를 화면에 옮기지 않는다(운영 원칙 10 — 실패한 행이 통째로 들어 있다)', /\.details\b/.test(all), false);
@@ -21969,8 +21969,8 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
     const views = new Set(noCmt.flatMap((x) => [...x.matchAll(/create or replace view public\.([a-z_]+)/g)].map((m) => m[1])));
     /* 자기 행만 있는 표(RLS 정책으로 직접 읽는다) — (2026-12-23 재설계 R8 · 지갑) 맡긴 값 ticket_holds(맡긴 토큰 시트 W02 · 내역의 끝 상태 W03) · 심사 earn_claims(올린 인증·제보 W06)를 더했다.
        🔴 넓힐 때는 그 표에 '자기 행 읽기' 정책(auth.uid() = user_id)과 학생 select 권한이 SQL 에 실제로 있어야 한다 — 둘째 칸이 잰다(이름만 늘려 이 관문을 무르게 하지 않게 ·
-          정책 없는 표 ticket_free_uses 같은 것을 넣으면 빨개진다) */
-    const ownRow = ['token_ledger', 'unlocks', 'member_badges', 'ticket_holds', 'earn_claims'];
+          정책 없는 표 ticket_free_uses 같은 것을 넣으면 빨개진다) · (재설계 R10 · W13) 주문 token_orders(지갑 내역의 「산 것」 칩 · 환불 요청 줄 — 0010 의 '주문 자기 행 읽기') */
+    const ownRow = ['token_ledger', 'unlocks', 'member_badges', 'ticket_holds', 'earn_claims', 'token_orders'];
     const selfRead = (t) => noCmt.some((x) => new RegExp(`create policy "[^"]+" on public\\.${t} for select to authenticated using \\(auth\\.uid\\(\\) = user_id\\);`).test(x))
       && noCmt.some((x) => new RegExp(`grant select on table [^;]*\\bpublic\\.${t}\\b[^;]*to authenticated;`).test(x));
     eq('  앱이 읽는 곳은 전부 창(…_v)이거나 자기 행만 있는 표다 · 그 표마다 SQL 에 자기 행 읽기 정책과 학생 select 권한이 있다(R8 — 맡긴 값 · 심사를 넓혔다)',

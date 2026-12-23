@@ -40,8 +40,14 @@ const TM_OFFER_LABEL = {
   in: { accepted: '받음', declined: '거절함', expired: '기한 지남', sender: '상대가 거둠', post: '마감으로 끝남', forget: '상대가 떠남', cancelled: '끝남' },
 };
 /* 목록이 받는 칸 — 🔴 본문(body)은 넣지 않는다(목록 줄은 본문을 그리지 않는다 · RC-02) · 모집 글 화면은 body 를 더해 받는다 */
-const TM_POST_COLS = 'id,nickname,school,activity_id,activity_title,title,roles,need,joined,same_school,price,status,created_at,expires_at,mine,my_offer,room_id,waiting';
-const TM_OFFER_COLS = 'id,kind,post_id,post_title,activity_title,message,status,created_at,expires_at,incoming,held_tokens,held_free,other_nickname,other_school,other_dept,other_roles,other_skills,other_intro,other_wins,role,ended_by,reason,answered_at';
+/* (재설계 R10 · 0014) 진행 · 지역(RC-10) · 역할마다 자리(RC-09) · 믿을 만한가(RC-14 — 합격 인증 · 평균 응답 · 지원 수 · 확인 수)를 함께 받는다 — 🔴 켜는 날 0014 필수(옛 서버는 칸이 없어 400) */
+const TM_POST_COLS = 'id,nickname,school,activity_id,activity_title,title,roles,need,joined,same_school,price,status,created_at,expires_at,mine,my_offer,room_id,waiting,mode,area,seats,author_wins,reply_hours,apply_n,seen_n';
+/* (R10) seen — 팀장이 내 지원을 봤나(보낸 사람에게만 · RC-14) · left_at — 팀에서 나간 때(RC-13) · hold_id — 맡긴 값 줄 번호(보낸 사람에게만 · 지갑의 맡긴 토큰 줄과 정확히 짝 — R8 검토) */
+const TM_OFFER_COLS = 'id,kind,post_id,post_title,activity_title,message,status,created_at,expires_at,incoming,held_tokens,held_free,other_nickname,other_school,other_dept,other_roles,other_skills,other_intro,other_wins,role,ended_by,reason,answered_at,seen,left_at,hold_id';
+/* (R10 · RC-10) 진행 방식 — 하나 고르기(안 골라도 된다 · 고른 칩을 다시 누르면 풀린다) · 지역은 오프라인 · 둘 다일 때만(20자 · 서버도 연락처를 막는다) */
+const TM_MODES = [['online', '온라인'], ['offline', '오프라인'], ['both', '둘 다']];
+const TM_ROLE_NEED_MAX = 5;          // (RC-09) 한 역할 인원 −/+ 의 위(서버는 1~10 · 합 10 까지)
+const TM_NUM_KO = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'];   // 낭독기 「디자인 한 자리 중 0명」
 
 const tm = {
   sub: 'posts',        // 'posts' · 'cards' — 받은·보낸 신청(내 것)은 칩이 아니라 칩 줄 오른쪽 「내 모집」 → #screen-cmine(2026-12-22 재설계 R2 · S2)
@@ -64,10 +70,12 @@ const tm = {
   filterUser: '',
   cardRole: '',        // (RC-15) 「팀 구해요」 역할 칩(빈 글자 = 전체 · 받은 카드 안에서 거른다)
   scoutPick: null,     // (RC-15) 영입 제안 시트에서 쓰러 간 모집 글 번호 — 돌아오면 「제안할 팀」에 골라 둔다
+  seenSent: new Set(), // (R10 · RC-14) 이 기기에서 「봤다」를 이미 보낸 받은 지원 번호(지원자 묶음을 다시 그려도 두 번 보내지 않는다)
 };
 function tmReset() {
   tm.posts = null; tm.cards = null; tm.offers = null; tm.counts = null; tm.countsAt = 0; tm.err = {}; tm.at = {};
   tm.post = null; tm.mine = { tab: null, posts: null, err: null, open: {} }; tm.ref = { key: '', posts: null, err: null, seq: 0 };
+  tm.seenSent = new Set();
 }
 
 async function tmLoadPosts() {
@@ -79,7 +87,7 @@ async function tmLoadPosts() {
   return tm.posts;
 }
 async function tmLoadCards() {
-  const res = await scList('team_cards_v', 'select=id,nickname,school,dept,roles,skills,intro,open,price,mine,wins,win_titles,updated_at&order=updated_at.desc&limit=60');
+  const res = await scList('team_cards_v', 'select=id,nickname,school,dept,roles,skills,intro,open,price,mine,wins,win_titles,updated_at,activity_ids,reply_hours&order=updated_at.desc&limit=60');
   tm.err.cards = res.ok ? null : res;
   tm.cards = res.ok && Array.isArray(res.json) ? res.json : [];
   tm.at.cards = res.ok ? Date.now() : 0;
@@ -107,10 +115,11 @@ async function tmLoadMinePosts() {
    「우리 학교 글만」(내 학교를 알 때만) · 차례 「최신 · 마감 임박」 + [초기화](칸만 비운다) [적용]. 적용하면 칩 줄 밑에 켜진 것마다 「… ×」(누르면 그것만 풀기) ·
    맞는 글이 없으면 「맞는 글이 없어요」 + 「거르기 풀기」. 서버를 고치지 않는다 — PostgREST 거르기(roles=ov.{…} · school=eq. · or=(…ilike…) · order=expires_at.asc).
    🔴 찾는 말은 따옴표로 감싸고 \ " 를 이스케이프 · 쉼표·괄호·* % 는 빼고 보낸다(그대로 보내면 or=(…) 문법이 깨져 400 — BD-08 과 같은 약속).
-   ⚠️ 「진행」(온라인·오프라인) 칩은 서버 칸(mode · RC-10)이 생긴 뒤(R10) — 고를 수 없는 칩을 미리 두지 않는다 */
+   (재설계 R10) 「진행」 칩(온라인 · 오프라인 — 여러 개) — 서버 칸 mode(RC-10). 온라인을 고르면 「둘 다」 글도 함께(mode=in.(online,both)) */
 const TM_ORDERS = [['new', '최신'], ['due', '마감 임박']];
 const TM_FILTER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
-function tmFilterMine() { const u = typeof scMyId === 'function' ? scMyId() : ''; if (tm.filterUser !== u) { tm.filterUser = u; tm.filter = { q: '', roles: [], school: false, order: 'new' }; tm.cardRole = ''; } }
+function tmFilterMine() { const u = typeof scMyId === 'function' ? scMyId() : ''; if (tm.filterUser !== u) { tm.filterUser = u; tm.filter = { q: '', roles: [], modes: [], school: false, order: 'new' }; tm.cardRole = ''; } }
+const TM_FMODES = [['online', '온라인'], ['offline', '오프라인']];
 function tmFindTerm(q) { return String(q || '').replace(/[*%,()]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function tmMySchool() { return (sc.me && sc.me.school) || ''; }
 /* 켜진 것들 — [종류, 값, 보이는 이름] · 「우리 학교 글만」은 내 학교를 알 때만 듣는다(모르면 거르지 않는다) */
@@ -119,6 +128,7 @@ function tmFilterParts() {
   const term = tmFindTerm(f.q);
   if (term.length >= 2) out.push(['q', term, `「${term}」`]);
   f.roles.forEach((r) => out.push(['role', r, r]));
+  (f.modes || []).forEach((m) => { const l = TM_FMODES.find(([k]) => k === m); if (l) out.push(['mode', m, l[1]]); });
   if (f.school && tmMySchool()) out.push(['school', '1', '우리 학교 글만']);
   if (f.order === 'due') out.push(['order', 'due', '마감 임박']);
   return out;
@@ -126,6 +136,9 @@ function tmFilterParts() {
 function tmFilterQuery() {
   const f = tm.filter, q = [];
   if (f.roles.length) q.push(`roles=ov.${encodeURIComponent(`{${f.roles.join(',')}}`)}`);
+  /* (RC-10) 진행 — 고른 것 + 「둘 다」(온라인을 고르면 온·오프 글도 맞는 글이다) · 둘 다 고르면 진행을 적은 글 전부 */
+  const modes = (f.modes || []).filter((m) => m === 'online' || m === 'offline');
+  if (modes.length) q.push(`mode=in.(${[...modes, 'both'].join(',')})`);
   if (f.school && tmMySchool()) q.push(`school=eq.${encodeURIComponent(tmMySchool())}`);
   const term = tmFindTerm(f.q);
   if (term.length >= 2) {
@@ -152,7 +165,7 @@ function tmFilterActiveHtml() {
 function tmFilterOpen() {
   tmFilterMine();
   const f = tm.filter;
-  tmFilterSheet({ q: f.q, roles: f.roles.slice(), school: f.school, order: f.order });
+  tmFilterSheet({ q: f.q, roles: f.roles.slice(), modes: (f.modes || []).slice(), school: f.school, order: f.order });
 }
 function tmFilterSheet(d) {
   const school = tmMySchool();
@@ -162,6 +175,10 @@ function tmFilterSheet(d) {
       <input type="search" id="tm-fq" maxlength="40" placeholder="제목·공고로 찾기" autocomplete="off" enterkeyhint="search" value="${esc(d.q)}" aria-describedby="tm-fq-hint" />
       <span class="field-hint" id="tm-fq-hint"${tmFindTerm(d.q).length === 1 ? '' : ' hidden'}>두 글자부터 찾아요</span></label>
     <div class="field"><span class="field-label">역할</span>${scMultiChips('tm-froles', TM_ROLES, d.roles, '역할')}</div>
+    <div class="field" id="tm-fmode-f"><span class="field-label">진행</span><div class="chip-group" id="tm-fmodes" role="group" aria-label="진행">${TM_FMODES.map(([v, l]) => {
+      const on = (d.modes || []).includes(v);
+      return `<button type="button" class="chip ${on ? 'active' : ''}" aria-pressed="${on}" data-sc="multi" data-v="${v}">${esc(l)}</button>`;
+    }).join('')}</div></div>
     ${school ? `<label class="sc-check"><input type="checkbox" id="tm-fschool"${d.school ? ' checked' : ''} /> 우리 학교 글만</label>` : ''}
     <div class="field"><span class="field-label">차례</span>${scChips('tm-forder', TM_ORDERS, d.order, '차례')}</div>
     <div class="tm-f-acts">
@@ -172,7 +189,7 @@ function tmFilterSheet(d) {
 /* 시트에 지금 고른 것(적용 전) */
 function tmFilterRead() {
   const fs = document.getElementById('tm-fschool');
-  return { q: scVal('tm-fq'), roles: tmPickedRoles('tm-froles'), school: !!(fs && fs.checked), order: scPicked('tm-forder') || 'new' };
+  return { q: scVal('tm-fq'), roles: tmPickedRoles('tm-froles'), modes: tmPickedRoles('tm-fmodes'), school: !!(fs && fs.checked), order: scPicked('tm-forder') || 'new' };
 }
 /* 초기화 — 시트의 칸만 처음으로(적용은 「적용」이 한다) · 초점은 찾기 칸 */
 function tmFilterReset() {
@@ -180,7 +197,7 @@ function tmFilterReset() {
   if (q) q.value = '';
   const hint = document.getElementById('tm-fq-hint');
   if (hint) hint.hidden = true;
-  document.querySelectorAll('#tm-froles .chip').forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
+  document.querySelectorAll('#tm-froles .chip, #tm-fmodes .chip').forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
   const fs = document.getElementById('tm-fschool');
   if (fs) fs.checked = false;
   document.querySelectorAll('#tm-forder .chip').forEach((c) => { const on = c.dataset.v === 'new'; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
@@ -189,7 +206,7 @@ function tmFilterReset() {
 }
 /* 적용 · 하나 풀기 · 다 풀기 — 목록을 새로 받고 초점은 그림 단추로(시트를 내리면 그 단추가 다시 그려진다) */
 function tmFilterSet(next, focusSel) {
-  tm.filter = Object.assign({ q: '', roles: [], school: false, order: 'new' }, next);
+  tm.filter = Object.assign({ q: '', roles: [], modes: [], school: false, order: 'new' }, next);
   tm.posts = null; tm.at.posts = 0;
   const sheet = document.getElementById('detail-sheet');
   if (sheet && sheet.classList.contains('show')) closeSheet();
@@ -203,13 +220,14 @@ function tmFilterSet(next, focusSel) {
 }
 function tmFilterApply() {
   const d = tmFilterRead();
-  tmFilterSet({ q: tmFindTerm(d.q), roles: d.roles, school: d.school, order: d.order === 'due' ? 'due' : 'new' });
+  tmFilterSet({ q: tmFindTerm(d.q), roles: d.roles, modes: d.modes, school: d.school, order: d.order === 'due' ? 'due' : 'new' });
 }
 function tmFilterOff(k, v) {
   const f = tm.filter;
-  const next = { q: f.q, roles: f.roles.slice(), school: f.school, order: f.order };
+  const next = { q: f.q, roles: f.roles.slice(), modes: (f.modes || []).slice(), school: f.school, order: f.order };
   if (k === 'q') next.q = '';
   else if (k === 'role') next.roles = next.roles.filter((r) => r !== v);
+  else if (k === 'mode') next.modes = next.modes.filter((m) => m !== v);
   else if (k === 'school') next.school = false;
   else if (k === 'order') next.order = 'new';
   /* 초점 — 남은 「… ×」 가운데 첫째(없으면 그림 단추) */
@@ -294,10 +312,12 @@ function tmRel(p) {
   return { state: s === 'waiting' ? 'waiting' : s === 'accepted' ? 'joined' : s === 'declined' ? 'declined' : null, offer: null };
 }
 /* 끝난 신청의 낱말(RC-04) — 「거절됨 · 일정이 안 맞아요」 · 「답 없음 · 토큰 3 돌아옴」 · 「글이 마감됨 · 무료 1번 돌아옴」 · 받은 쪽은 「받음」 · 「거절함 · …」 · 「기한 지남」 … */
-/* UTC ISO 주(「2026-52」) — 서버 to_char(now(), 'IYYY-IW') 와 같은 주 열쇠(Supabase 는 UTC) */
+/* 한국 ISO 주(「2026-52」) — 서버 social_week_key(0014 · 재설계 R10 · W12 — to_char(now() at time zone 'Asia/Seoul', 'IYYY-IW'))와 같은 주 열쇠.
+   한국 시각(UTC+9 · 서머타임 없음)으로 옮긴 뒤 UTC 칸으로 센다 — 월요일 0시(KST)에 주가 바뀐다(전에는 UTC 라 월요일 0~9시에 서버와 엇갈렸다) */
 function tmIsoWeek(t) {
-  const d = new Date(t);
-  if (isNaN(d.getTime())) return '';
+  const d0 = new Date(t);
+  if (isNaN(d0.getTime())) return '';
+  const d = new Date(d0.getTime() + 9 * 3600000);
   const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   x.setUTCDate(x.getUTCDate() + 4 - (x.getUTCDay() || 7));   // 그 주 목요일
   const y = x.getUTCFullYear();
@@ -312,12 +332,53 @@ function tmOfferWord(o) {
   /* 보낸 쪽 — 맡긴 것이 돌아왔으면 그 몫(쓰인 것 · 받은 쪽에는 상대의 지갑 사정을 말하지 않는다 — 창이 주지 않는다) */
   const back = !o.incoming && (o.status === 'expired' || o.status === 'cancelled' || o.status === 'declined');
   if (back && o.status !== 'declined') {
-    /* 무료 횟수는 맡긴 주(서버 주 열쇠 — UTC ISO 주)에 끝나야 돌아온다(0010 ticket_settle) — 이번 주에 보낸 신청만 「무료 1번 돌아옴」(지난 주 것은 말하지 않는다) */
+    /* 무료 횟수는 맡긴 주(서버 주 열쇠 — 한국 ISO 주 · 0014 W12)에 끝나야 돌아온다(ticket_settle) — 이번 주에 보낸 신청만 「무료 1번 돌아옴」(지난 주 것은 말하지 않는다) */
     if (o.held_free) { if (tmIsoWeek(o.created_at) && tmIsoWeek(o.created_at) === tmIsoWeek(Date.now())) parts.push('무료 1번 돌아옴'); }
     else if (Number(o.held_tokens)) parts.push(`토큰 ${Number(o.held_tokens)} 돌아옴`);
     else if (key === 'cancelled') parts.push('맡긴 것 없음');
   }
   return parts.filter(Boolean).join(' · ');
+}
+
+/* ---------------- (재설계 R10) 역할마다 자리 · 진행 · 믿을 만한가 — 목록 줄과 모집 글 화면이 같이 쓴다 ----------------
+   자리(RC-09) — 창 seats 의 줄마다 「디자인 0/1」(들어온 수 굵게) · 다 찬 역할은 회색 「개발 다 참」 · 낭독기 「디자인 한 자리 중 0명」 · 옛 글(seats 빈 배열)은 총원만.
+   진행(RC-10) — 목록 줄 칩 하나(「온라인」 또는 지역 「신촌」) · 화면 이름표 「온·오프 · 신촌」.
+   믿을 만한가(RC-14) — 글쓴이 줄 밑 칩 셋까지(「같은 학교」 · 「합격 인증 2」 · 「평균 응답 3시간」 — 서버가 답한 지원 3건부터 준다) ·
+   남이 볼 때 「지원 6 · 5명 확인」(🔴 서버가 3건부터만 준다 — D24 · 작은 수는 사람을 가리킨다) · 목록 줄엔 「같은 학교」만 */
+function tmSeats(p) { return Array.isArray(p && p.seats) ? p.seats.filter((x) => x && x.role) : []; }
+function tmSeatFull(x) { return (Number(x.joined) || 0) >= (Number(x.need) || 0); }
+function tmSeatText(x) { return tmSeatFull(x) ? `${x.role} 다 참` : `${x.role} ${Number(x.joined) || 0}/${Number(x.need) || 0}`; }
+function tmSeatTag(x) {
+  const n = Number(x.need) || 0, j = Number(x.joined) || 0;
+  if (tmSeatFull(x)) return `<span class="sc-tag tm-seat full">${esc(x.role)} 다 참</span>`;
+  return `<span class="sc-tag tm-seat"><span aria-hidden="true">${esc(x.role)} <b>${j}</b>/${n}</span><span class="sr-only">${esc(x.role)} ${TM_NUM_KO[n] || n} 자리 중 ${j}명</span></span>`;
+}
+function tmModeChip(p) {
+  const a = String((p && p.area) || '').trim();
+  return p && p.mode === 'online' ? '온라인' : p && p.mode === 'offline' ? (a || '오프라인') : p && p.mode === 'both' ? (a || '온·오프') : '';
+}
+function tmModeText(p) {
+  const a = String((p && p.area) || '').trim();
+  const m = p && p.mode === 'online' ? '온라인' : p && p.mode === 'offline' ? '오프라인' : p && p.mode === 'both' ? '온·오프' : '';
+  return m && a && p.mode !== 'online' ? `${m} · ${a}` : m;
+}
+function tmSameSchool(p) { return !!(p && !p.mine && p.school && p.school === tmMySchool()); }
+function tmTrustHtml(p) {
+  const chips = [tmSameSchool(p) ? '<span class="sc-tag best">같은 학교</span>' : '', Number(p.author_wins) ? `<span class="sc-tag ok">합격 인증 ${Number(p.author_wins)}</span>` : '',
+    p.reply_hours != null && Number(p.reply_hours) > 0 ? `<span class="sc-tag">평균 응답 ${Number(p.reply_hours)}시간</span>` : ''].filter(Boolean);
+  return chips.length ? `<p class="tm-trust">${chips.join('')}</p>` : '';
+}
+/* 「지원 6 · 5명 확인」 — 남이 볼 때만(서버가 3건 아래면 비워 준다) */
+function tmApplyNHtml(p) {
+  if (!p || p.mine || p.apply_n == null || !(Number(p.apply_n) > 0)) return '';
+  return `<p class="tm-apply-n">지원 ${Number(p.apply_n)} · ${Number(p.seen_n) || 0}명 확인</p>`;
+}
+/* (RC-14) 팀장이 지원자 묶음을 열었다 — 받은 지원을 「봤다」로(서버는 받은 사람만 · 처음 한 번만 적는다) · 못 보냈으면 다음에 다시 */
+function tmSeenMark(pid) {
+  const ids = (tm.offers || []).filter((o) => o && Number(o.post_id) === Number(pid) && o.kind === 'apply' && o.incoming && !tm.seenSent.has(Number(o.id))).map((o) => Number(o.id));
+  if (!ids.length) return;
+  ids.forEach((i) => tm.seenSent.add(i));
+  scRpc('team_offer_seen', { p_ids: ids }).then((r) => { if (!r.ok) ids.forEach((i) => tm.seenSent.delete(i)); });
 }
 
 /* ---------------- 목록 한 줄 (RC-02 · S3 피드 줄) ----------------
@@ -341,7 +402,9 @@ function tmPostHtml(p, o) {
   const left = Math.max(0, (Number(p.need) || 0) - (Number(p.joined) || 0));
   const ref = opts.noRef ? null : tmRefLabel(p);
   /* 「n명 찾는 중」은 열린 글에만 — 다 차면 서버가 글을 닫고 첫 줄 「마감」이 같은 말을 한다(일찍 마감한 글에 「n명 찾는 중」이 함께 뜨던 어긋남도 없앤다) */
-  const roles = `${open && left ? `<span class="sc-tag need">${left}명 찾는 중</span>` : ''}${(p.roles || []).map((r) => `<span class="sc-tag">${esc(r)}</span>`).join('')}`;
+  const seats = tmSeats(p), mode = tmModeChip(p);
+  const roles = `${seats.length ? seats.map(tmSeatTag).join('')
+    : `${open && left ? `<span class="sc-tag need">${left}명 찾는 중</span>` : ''}${(p.roles || []).map((r) => `<span class="sc-tag">${esc(r)}</span>`).join('')}`}${mode ? `<span class="sc-tag tm-mode">${esc(mode)}</span>` : ''}${tmSameSchool(p) ? '<span class="sc-tag best">같은 학교</span>' : ''}`;
   return `
     <button type="button" class="sc-post sc-ticket tm-row" data-tm="open" data-id="${Number(p.id)}">
       <span class="sc-ticket-main">
@@ -362,7 +425,7 @@ function tmPostMenu(id) {
    🔴 줄 단추는 그대로 두고 **속만** 바꾼다 — 갈아 끼우면 그 글을 연 단추가 사라져 ‹ 로 돌아왔을 때 초점이 문서 맨 앞으로 떨어진다(cmPatchRow 와 같은 약속) */
 function tmPatchRow(p) {
   if (!p) return;
-  const keys = ['title', 'roles', 'need', 'joined', 'same_school', 'price', 'status', 'expires_at', 'my_offer', 'room_id', 'waiting'];
+  const keys = ['title', 'roles', 'need', 'joined', 'same_school', 'price', 'status', 'expires_at', 'my_offer', 'room_id', 'waiting', 'mode', 'area', 'seats', 'author_wins', 'reply_hours', 'apply_n', 'seen_n', 'activity_id', 'activity_title'];
   const patch = (arr) => {
     if (!Array.isArray(arr)) return null;
     const i = arr.findIndex((x) => x && x.id === p.id);
@@ -472,10 +535,13 @@ function tmCardOf(id) { return (tm.cards || []).find((c) => c && Number(c.id) ==
 function tmCardOpen(id) {
   const c = tmCardOf(id);
   if (!c) return;
+  /* (R10 · RC-15 ③ · RC-14) 찾는 공고(지금 목록에 있는 것만 이름으로) · 평균 응답(받은 영입 제안 3건부터 — 서버가 준다) */
+  const wants = (c.activity_ids || []).map((id) => tmActivityOf(id)).filter(Boolean).map((n) => esc(tmActName(n)));
   const kv = [c.skills ? ['쓸 줄 아는 것', esc(c.skills)] : null, (c.win_titles || []).length ? ['합격 공고', c.win_titles.map((t) => esc(t)).join('<br>')] : null,
+    wants.length ? ['찾는 공고', wants.join('<br>')] : null,
     ['제안 값', Number(c.price) ? `토큰 ${Number(c.price)}` : '없음']].filter(Boolean);
   scSheet(`
-    <div class="sc-sheet-head"><h3 class="sheet-title">${esc(c.nickname)}</h3>${c.wins ? `<span class="sc-tag ok">합격 인증 ${Number(c.wins)}</span>` : ''}</div>
+    <div class="sc-sheet-head"><h3 class="sheet-title">${esc(c.nickname)}</h3>${c.wins ? `<span class="sc-tag ok">합격 인증 ${Number(c.wins)}</span>` : ''}${c.reply_hours != null && Number(c.reply_hours) > 0 ? `<span class="sc-tag">평균 응답 ${Number(c.reply_hours)}시간</span>` : ''}</div>
     ${c.school || c.dept ? `<p class="sc-post-meta">${[c.school, c.dept].filter(Boolean).map((x) => esc(x)).join(' · ')}</p>` : ''}
     ${(c.roles || []).length ? `<p class="sc-roles">${c.roles.map((r) => `<span class="sc-tag">${esc(r)}</span>`).join('')}</p>` : ''}
     ${c.intro ? `<p class="sc-body tm-card-full">${esc(c.intro)}</p>` : ''}
@@ -538,8 +604,11 @@ async function tmShowPost(pid, o) {
 function tmKvHtml(p) {
   const open = tmOpen(p);
   const left = Math.max(0, (Number(p.need) || 0) - (Number(p.joined) || 0));
-  const roles = [...(p.roles || []).map((r) => esc(r)), open && left ? `${left}명 더` : ''].filter(Boolean).join(' · ');
-  const rows = [roles ? ['찾는 역할', roles] : null, Date.parse(p.expires_at) > 0 ? ['모집 마감', esc(tmDate(Date.parse(p.expires_at)))] : null,
+  const seats = tmSeats(p);
+  const roles = seats.length ? seats.map((x) => esc(tmSeatText(x))).join(' · ')
+    : [...(p.roles || []).map((r) => esc(r)), open && left ? `${left}명 더` : ''].filter(Boolean).join(' · ');
+  const mode = tmModeText(p);
+  const rows = [roles ? ['찾는 역할', roles] : null, mode ? ['진행', esc(mode)] : null, Date.parse(p.expires_at) > 0 ? ['모집 마감', esc(tmDate(Date.parse(p.expires_at)))] : null,
     p.same_school ? ['대상', '우리 학교만'] : null, ['지원 값', Number(p.price) ? `토큰 ${Number(p.price)}` : '없음']].filter(Boolean);
   return `<dl class="tm-kv">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
@@ -553,18 +622,32 @@ function tmDrawPost() {
   const ref = tmRefLabel(p);
   const actD = ref && ref.ok && ref.act.deadline && typeof dday === 'function' ? dday(ref.act.deadline) : null;
   scPageHead('cteam', '팀 모집', ref ? ref.text : '');
-  if (acts) acts.innerHTML = p.mine ? '' : scMoreBtn(`data-tm="post-menu" data-id="${Number(p.id)}"`, '모집 글 더 보기');
+  /* 내 글(열림 · 마감)은 ⋮ 에 「고치기」 · 「마감」/「다시 열기」(RC-13) · 신고로 내려간 내 글은 고칠 것이 없다 */
+  if (acts) acts.innerHTML = p.mine ? (p.status === 'open' || p.status === 'closed' ? scMoreBtn(`data-tm="my-menu" data-id="${Number(p.id)}"`, '내 모집 글 더 보기') : '')
+    : scMoreBtn(`data-tm="post-menu" data-id="${Number(p.id)}"`, '모집 글 더 보기');
   body.innerHTML = `
     <p class="tm-head-line">${open ? '<span class="sc-tag best">모집 중</span>' : '<span class="sc-tag">마감</span>'}${d && d.label ? `<span class="tm-due${d.cls === 'urgent' ? ' urgent' : ''}">모집 ${esc(d.label)}</span>` : ''}</p>
     ${ref ? (ref.ok ? `<button type="button" class="sc-ref-btn" data-tm="act-open" data-url="${esc(ref.act.url)}">${esc(ref.text)}${actD && actD.label ? ` · 마감 ${esc(actD.label)}` : ''}<span aria-hidden="true"> ›</span></button>`
       : `<p class="sc-post-ref off">${esc(ref.text)}</p>`) : ''}
     <h3 class="sc-page-title">${esc(p.title)}</h3>
     <p class="sc-post-meta">${[esc(p.nickname), esc(p.school), esc(scWhen(p.created_at))].filter(Boolean).join(' · ')}</p>
+    ${tmTrustHtml(p)}
     ${tmKvHtml(p)}
     <p class="sc-body">${esc(p.body || '')}</p>
+    ${tmApplyNHtml(p)}
     ${p.mine ? tmAppsHtml(p) : ''}`;
   foot.hidden = false;
   foot.innerHTML = tmActbarHtml(p);
+  if (p.mine) tmSeenMark(p.id);   // (RC-14) 팀장이 지원자 묶음을 봤다
+}
+/* 내 모집 글 ⋮ 메뉴(RC-13) — 고치기 · (열림) 마감(빨강 · 두 번) / (마감 · 빈자리) 다시 열기 */
+function tmMyMenu(id) {
+  const p = tmKnownPost(Number(id));
+  if (!p) return;
+  const n = Number(p.id);
+  scMenu([{ label: '고치기', attrs: `data-tm="edit" data-id="${n}"` },
+    tmOpen(p) ? { label: '마감', attrs: `data-tm="close" data-id="${n}"`, danger: true }
+      : (Number(p.joined) || 0) < (Number(p.need) || 0) && p.status === 'closed' ? { label: '다시 열기', attrs: `data-tm="reopen" data-id="${n}"` } : null]);
 }
 /* 아래 행동 막대(RC-01 · S6 · .sc-actbar) — 왼쪽 두 줄(값 · 상태) · 오른쪽 넓은 주 단추 하나. 상태마다 글자가 다르다 */
 function tmActbarHtml(p) {
@@ -574,7 +657,10 @@ function tmActbarHtml(p) {
   if (r.state === 'mine') {
     const n = Number(p.waiting) || 0;
     const apps = `<button type="button" class="btn btn-primary" data-tm="apps-jump">지원자${n ? ` ${n}` : ''}</button>`;
-    return `<div class="sc-actbar">${tmOpen(p) ? `<button type="button" class="btn btn-outline tm-narrow" data-tm="close" data-id="${Number(p.id)}">마감</button>` : info('마감된 글', `${Number(p.joined) || 0}/${Number(p.need) || 0}명`)}${apps}</div>`;
+    /* 마감한 글에 빈자리가 있으면(팀원이 나갔다 · 일찍 마감했다) 그 자리에 「다시 열기」(RC-13 · RC-01 「닫힌 글 [다시 열기]」) */
+    const room = p.status === 'closed' && (Number(p.joined) || 0) < (Number(p.need) || 0);
+    return `<div class="sc-actbar">${tmOpen(p) ? `<button type="button" class="btn btn-outline tm-narrow" data-tm="close" data-id="${Number(p.id)}">마감</button>`
+      : room ? `<button type="button" class="btn btn-outline tm-narrow" data-tm="reopen" data-id="${Number(p.id)}">다시 열기</button>` : info('마감된 글', `${Number(p.joined) || 0}/${Number(p.need) || 0}명`)}${apps}</div>`;
   }
   if (r.state === 'joined') return `<div class="sc-actbar">${info('팀 합류', '')}<button type="button" class="btn btn-primary" data-tm="room-of" data-post="${Number(p.id)}"${p.room_id ? ` data-room="${Number(p.room_id)}"` : ''}>팀 방 열기</button></div>`;
   if (r.state === 'waiting') {
@@ -637,6 +723,7 @@ function tmOfferRowHtml(o) {
          <span class="tm-offer-top"><span class="tm-offer-who">${kind}</span>${right}</span>
          <span class="sc-post-title">${esc(o.post_title || '')}</span>
          ${actText ? `<span class="tm-row-top"><span class="sc-row-ctx">${esc(actText)}</span>${actDue}</span>` : ''}
+         ${!o.incoming && o.kind === 'apply' && o.status === 'waiting' && o.seen ? '<span class="tm-seen">팀장이 봤어요</span>' : ''}
          ${o.incoming ? `<span class="sc-post-meta">${esc(o.other_nickname || '')} 팀장${o.other_school ? ' · ' + esc(o.other_school) : ''}</span>` : ''}
        </button>`;
   const role = o.role ? `<span class="tm-row-roles"><span class="sc-tag best">${esc(o.role)}</span></span>` : '';
@@ -660,10 +747,12 @@ function tmOfferRowHtml(o) {
    값 줄(단추 바로 위) → 「토큰 3개 맡기고 지원」 → 모자라면 그 밑(W07 — 시트를 닫지 않는다).
    🔴 역할을 골라야 하는 글이면 고르기 전 단추는 꺼진 꼴(눌러도 요청 없이 역할 칩으로 · 신고 시트 S8 과 같은 꼴) */
 function tmApplyPost(id) { return tmKnownPost(Number(id)); }
+/* (R10 · RC-09) 다 찬 역할 — 그 글의 역할 자리 줄로(옛 글은 없음) */
+function tmRoleFull(p, r) { return tmSeats(p).some((x) => x.role === r && tmSeatFull(x)); }
 function tmApplyRole(id) {
   const kept = scDraft('tm:role:' + Number(id));
   const p = tmApplyPost(id);
-  const roles = (p && p.roles) || [];
+  const roles = ((p && p.roles) || []).filter((r) => !tmRoleFull(p, r));   // 다 찬 역할은 골라 두지 않는다
   if (kept && roles.includes(kept)) return kept;
   if (roles.length === 1) return roles[0];
   const card = (tm.cards || []).find((c) => c && c.mine);
@@ -685,7 +774,9 @@ function tmApplyOpen(id) {
     <div class="sc-sheet-head"><h3 class="sheet-title">지원</h3>${scNowTag('team_apply')}</div>
     ${post ? `<div class="tm-target"><b>${esc(post.title)}</b><small>${[ref ? esc(ref.text) : '', `팀장 ${esc(post.nickname)}`].filter(Boolean).join(' · ')}</small></div>` : ''}
     ${roles.length ? `<div class="field"><span class="field-label" id="tm-arole-l">맡을 역할</span>
-      <div class="chip-group" id="tm-arole" role="group" aria-labelledby="tm-arole-l">${roles.map((r) => `<button type="button" class="chip ${r === role ? 'active' : ''}" aria-pressed="${r === role}" data-tm="arole" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+      <div class="chip-group" id="tm-arole" role="group" aria-labelledby="tm-arole-l">${roles.map((r) => (tmRoleFull(post, r)
+        ? `<button type="button" class="chip" aria-pressed="false" aria-disabled="true" data-tm="arole" data-v="${esc(r)}">${esc(r)} 다 참</button>`
+        : `<button type="button" class="chip ${r === role ? 'active' : ''}" aria-pressed="${r === role}" data-tm="arole" data-v="${esc(r)}">${esc(r)}</button>`)).join('')}</div>
       <span class="sc-field-err" id="tm-arole-need" hidden>맡을 역할을 골라 주세요</span></div>` : ''}
     <div class="field"><div class="tm-field-head"><label class="field-label" for="tm-msg">한마디</label><span class="sc-count" id="tm-msg-n" aria-hidden="true">${draft.length}/300</span></div>
       <input type="text" id="tm-msg" maxlength="300" placeholder="맡을 수 있는 일을 적어 주세요" autocomplete="off" data-keep="tm:msg:${Number(id)}" value="${esc(draft)}" /></div>
@@ -710,6 +801,7 @@ async function tmCardTeaser(seq) {
 function tmPickRole(b) {
   const g = b.closest('#tm-arole');
   if (!g) return;
+  if (b.getAttribute('aria-disabled') === 'true') { scSay(`${b.dataset.v} 자리는 다 찼어요`); return; }   // 다 찬 역할(RC-09) — 고르지 않는다
   g.querySelectorAll('.chip').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', String(c === b)); });
   const need = document.getElementById('tm-arole-need');
   if (need) need.hidden = true;   // 골랐다 — 꺼진 단추를 눌러 보였던 까닭 줄을 숨긴다
@@ -757,6 +849,10 @@ async function tmScoutOpen(cardId) {
       <div class="empty" role="status">모집 글이 있어야 제안할 수 있어요<button type="button" class="btn btn-outline btn-empty" data-tm="scout-compose" data-card="${n}">모집 글 쓰기</button></div>`, back);
     return;
   }
+  /* (R10 · RC-15 ④) 그 카드가 찾는 공고에 붙은 내 글을 맨 위에 · 따로 고른 것이 없으면 그 글을 골라 둔다 */
+  const wantActs = new Set((c.activity_ids || []).map(String));
+  const fit = (p) => !!(p.activity_id && wantActs.has(String(p.activity_id)));
+  mine.sort((a, b) => fit(b) - fit(a) || b.id - a.id);
   const want = [tm.scoutPick, scDraft('tm:scout:post')].map(Number).find((id) => id && mine.some((p) => p.id === id));
   tm.scoutPick = null;
   const pick = want || mine[0].id;
@@ -840,7 +936,7 @@ async function tmAnswer(id, ok) {
   if (room) scOpenRoom(room);
 }
 /* 거두기 — 돌아온 것은 지갑을 새로 받아 늘어난 만큼만 말한다(scBackNote · R5 검토). 🔴 「맡긴 것이 돌아왔어요」를 늘 붙이지 말 것 —
-   값 0 글은 맡긴 것이 없고, 지난 주(UTC ISO 주)에 맡긴 무료 횟수는 서버가 되돌리지 않는다(0010 ticket_settle · tmOfferWord 와 같은 약속) */
+   값 0 글은 맡긴 것이 없고, 지난 주(한국 ISO 주 · 0014 W12)에 맡긴 무료 횟수는 서버가 되돌리지 않는다(ticket_settle · tmOfferWord 와 같은 약속) */
 async function tmCancel(id, pid) {
   const was = scSnap();
   const post = Number(pid || (tmOfferOf(id) || {}).post_id) || 0;   // 맡김·돌려받음 장부 줄의 ref(team_post:<글>) — 내가 거둔 줄만 새 소식에서 뺀다(scLedOwn · R9 검토 ㉒)
@@ -852,7 +948,35 @@ async function tmCancel(id, pid) {
 async function tmClose(pid) {
   const res = await scRpc('team_post_close', { p_id: Number(pid) });
   if (!res.ok) toast(scErrText(res)); else toast('글을 마감했어요');
+  if (typeof scMenuDone === 'function') scMenuDone();   // ⋮ 메뉴에서 마감했으면 메뉴를 내린다
   await tmAfterChange(Number(pid));
+}
+/* 다시 열기(RC-13) — 작은 시트 하나: 마감 칩(「3일 · 7일 · 14일 · 공고 마감까지」 — 쓰기와 같은 칩 · 기본 공고 마감까지 · 모르면 7일) + 「다시 열기」.
+   열면 모집 중 · 마감 날은 고른 날만큼 새로(서버 team_post_reopen · 자리가 다 찼으면 post_full) */
+function tmReopenOpen(id) {
+  const p = tmKnownPost(Number(id));
+  if (!p) return;
+  const ref = p.activity_id ? tmRefNorm({ id: p.activity_id, title: p.activity_title }) : null;
+  const act = tmRefDays(ref);
+  const opts = [...TM_DAYS.map((n) => [String(n), `${n}일`]), ...(act ? [['act', '공고 마감까지']] : [])];
+  scSheet(`
+    <h3 class="sheet-title">다시 열기</h3>
+    <p class="sc-post-ref">${esc(p.title)}</p>
+    <div class="field"><span class="field-label" id="tm-rdays-l">모집 마감</span>${scChips('tm-rdays', opts, act ? 'act' : '7', '모집 마감')}</div>
+    <p class="auth-err" id="tm-rerr" hidden></p>
+    <button type="button" class="btn btn-primary btn-lg" data-tm="reopen-go" data-id="${Number(p.id)}">다시 열기</button>`, () => tmReopenOpen(id));
+}
+async function tmReopenSend(id) {
+  const p = tmKnownPost(Number(id));
+  const v = scPicked('tm-rdays');
+  const ref = p && p.activity_id ? tmRefNorm({ id: p.activity_id, title: p.activity_title }) : null;
+  const days = v === 'act' ? (tmRefDays(ref) || 7) : (Number(v) >= 1 && Number(v) <= 60 ? Number(v) : 7);
+  const res = await scRpc('team_post_reopen', { p_id: Number(id), p_days: days });
+  if (!res.ok) { scErrShow('tm-rerr', scErrText(res)); return; }
+  closeSheet();
+  toast('다시 열었어요');
+  tm.posts = null; tm.at.posts = 0;
+  await tmAfterChange(Number(id));
 }
 /* 신청·글에 손댄 뒤 한 곳 — 신청 목록을 새로 받고, 그 글을 다시 받아 ① 모집 글 화면(떠 있으면 · 보던 자리 그대로) ② 팀 모집 탭·공고 모아 보기의 그 줄
    ③ 「내 모집」(떠 있으면 · 보던 자리 그대로) ④ 「내 모집 n」 숫자를 고친다 · focusOffer — 그 신청 줄이 다시 그려졌으면 초점을 그 줄로(지운 단추에 남지 않게) */
@@ -924,6 +1048,7 @@ async function tmDrawMine(o) {
     <div class="sc-subtabs" role="tablist" aria-label="내 모집">${tabBtn('team', '내 팀', s.teamTodo)}${tabBtn('apply', '내 지원', s.applyTodo)}</div>
     <div id="tm-mpane" role="tabpanel" aria-labelledby="tm-mtab-${t}">${t === 'team' ? tmMineTeamHtml(s.team) : tmMineApplyHtml(s.apply)}</div>`;
   if (opts.scroll != null) appScrollTo(opts.scroll);
+  if (t === 'team') body.querySelectorAll('[data-tm="apps-toggle"][aria-expanded="true"]').forEach((x) => tmSeenMark(x.dataset.id));   // (RC-14) 펼쳐 둔 지원자 묶음 = 봤다
   tmSlotCount();   // 뒤에 깔린 팀 모집 탭의 숫자도
   if (typeof scNewsSeen === 'function') scNewsSeen('tm');   // 「내 모집」을 열었다 — 보낸 신청의 새 결과는 본 것(S12)
 }
@@ -945,6 +1070,8 @@ function tmMineTeamHtml(team) {
       <div class="tm-mcard-main">
         <p class="tm-row-top">${g.p ? (open ? '<span class="sc-tag best">모집 중</span>' : '<span class="sc-tag">마감</span>') : ''}${g.p ? `<span class="tm-due${d && d.cls === 'urgent' ? ' urgent' : ''}">${d && d.label ? `모집 ${esc(d.label)} · ` : ''}${Number(g.p.joined) || 0}/${Number(g.p.need) || 0}명</span>` : ''}</p>
         <p class="sc-post-title">${esc(g.p ? g.p.title : g.title || '')}</p>
+        ${g.p && g.p.status === 'closed' && (Number(g.p.joined) || 0) < (Number(g.p.need) || 0)
+          ? `<p class="tm-gap">${Math.max(0, (Number(g.p.need) || 0) - (Number(g.p.joined) || 0))}자리 비었어요<button type="button" class="btn-link sc-link-go" data-tm="reopen" data-id="${Number(g.id)}">다시 열기</button></p>` : ''}
       </div>
       <div class="tm-mcard-acts">
         <button type="button" class="tm-mcard-btn" data-tm="apps-toggle" data-id="${Number(g.id)}" aria-expanded="${expanded}" aria-controls="tm-apps-${Number(g.id)}">지원자${n ? ` <b class="sc-slot-n">${n}</b>` : g.offers.length ? ` ${g.offers.length}` : ''}</button>
@@ -1000,35 +1127,58 @@ function tmComposeRefSync(cfg) {
   if (row) row.innerHTML = tmComposeRefHtml(cfg);
   if (days) days.innerHTML = tmDaysHtml(cfg);
 }
-/* opts.scout — 영입 제안 시트의 「모집 글 쓰기」에서 왔다(RC-15): 올리면 팀 모집 탭을 「모집 글」로 바꾸지 않고(뒤에 다시 뜬 제안 시트가 그대로) 새 글을 「제안할 팀」에 골라 둔다 */
+/* opts.scout — 영입 제안 시트의 「모집 글 쓰기」에서 왔다(RC-15): 올리면 팀 모집 탭을 「모집 글」로 바꾸지 않고(뒤에 다시 뜬 제안 시트가 그대로) 새 글을 「제안할 팀」에 골라 둔다
+   opts.edit — (재설계 R10 · RC-13) 고치기: 그 글(team_posts_v 줄 · 본문 포함)을 채운 채 같은 틀로 연다 · 「고치기」 → team_post_update(마감 날은 그대로 — 다시 열기가 정한다) ·
+     🔴 이미 들어온 사람보다 줄이지 못한다(사람이 든 역할은 빼지 못하고 −가 그 수에서 멈춘다 — 서버 need_below 와 같은 약속) · 값을 바꾸면 값 칩 밑 「이미 온 지원은 그때 값 그대로예요」
+   (R10 · RC-09 · RC-10) 역할을 고르면 「역할마다 몇 명」(역할마다 −/+ · 1~5 · 모두 10명까지 — 「몇 명」 칩 대신) · 진행 칩(온라인 · 오프라인 · 둘 다 — 안 골라도 된다) ·
+     지역 한 칸(오프라인 · 둘 다일 때만 · 20자 · 연락처는 칠 때 막는다) */
 function tmCompose(ref, from, opts) {
   if (!scVerified()) { scVerifyOpen(); return; }
   const scout = !!(opts && opts.scout);
+  const edit = opts && opts.edit ? opts.edit : null;
+  const K = edit ? `tm:edit:${Number(edit.id)}` : 'tm:new';
+  if (edit) tmEditSeed(K, edit);
   const cfg = {
-    key: 'tm:new', title: '팀원 모집', go: '올리기', keep: 'tm:new:',
-    ref: ref ? tmRefNorm(ref) : tmDraftRef(),   // 공고 시트·공고 모아 보기에서 열었으면 그 공고가 이긴다 · 아니면 쓰다 만 것
+    key: K, team: true, edit, K, title: edit ? '모집 글 고치기' : '팀원 모집', go: edit ? '고치기' : '올리기', busy: edit ? '고치는 중…' : undefined, keep: K + ':',
+    ref: edit ? (edit.activity_id ? tmRefNorm({ id: edit.activity_id, title: edit.activity_title }) : null) : ref ? tmRefNorm(ref) : tmDraftRef(),   // 공고 시트·공고 모아 보기에서 열었으면 그 공고가 이긴다 · 아니면 쓰다 만 것
+    rolesSig: null,
     body: () => `
       <div class="field" id="tm-ref-row">${tmComposeRefHtml(cfg)}</div>
-      ${scWriteField({ id: 'tm-title', label: '제목', ph: '예: 디자이너 한 분 구해요', max: 60, req: true, min: 2, count: true, contact: 'strict', bare: true, keep: 'tm:new:title' })}
-      <div class="field"><span class="field-label" id="tm-roles-l">찾는 역할</span>${scMultiChips('tm-roles', TM_ROLES, [], '찾는 역할', 'tm:new:roles', TM_ROLE_MAX)}
+      ${scWriteField({ id: 'tm-title', label: '제목', ph: '예: 디자이너 한 분 구해요', max: 60, req: true, min: 2, count: true, contact: 'strict', bare: true, keep: K + ':title' })}
+      <div class="field"><span class="field-label" id="tm-roles-l">찾는 역할</span>${scMultiChips('tm-roles', TM_ROLES, [], '찾는 역할', K + ':roles', TM_ROLE_MAX)}
         <span class="sc-field-err" id="tm-roles-max" hidden>${TM_ROLE_MAX}개까지</span></div>
-      <div class="field"><span class="field-label">몇 명</span>${scChips('tm-need', TM_NEEDS.map((n) => [n, `${n}명`]), 1, '몇 명', 'tm:new:need')}</div>
-      <div class="field" id="tm-days-row">${tmDaysHtml(cfg)}</div>
-      ${scWriteField({ id: 'tm-body-in', label: '팀 소개 · 찾는 사람', ph: '팀 소개 · 찾는 사람', max: 1500, rows: 6, req: true, count: true, contact: 'strict', bare: true, keep: 'tm:new:body' })}
-      <div class="field"><span class="field-label">지원 값</span>${scPriceChips('tm-price', 'team_apply', null, '지원 값', 'tm:new:price')}
-        <span class="field-hint">지원자가 맡기는 토큰이에요. 받아 주면 쓰이고(나에게 안 와요), 거절하면 돌아가요.</span></div>
-      <label class="sc-check"><input type="checkbox" id="tm-same" /> 우리 학교 학생만</label>`,
+      <div class="field" id="tm-needs-row">${tmNeedsHtml(cfg, true)}</div>
+      <div class="field" id="tm-mode-row">${tmModeHtml(cfg)}</div>
+      <div id="tm-area-row"${tmAreaOn(cfg) ? '' : ' hidden'}>${scWriteField({ id: 'tm-area', label: '지역', ph: '예: 신촌', max: 20, contact: 'strict', keep: K + ':area' })}</div>
+      ${edit ? '' : `<div class="field" id="tm-days-row">${tmDaysHtml(cfg)}</div>`}
+      ${scWriteField({ id: 'tm-body-in', label: '팀 소개 · 찾는 사람', ph: '팀 소개 · 찾는 사람', max: 1500, rows: 6, req: true, count: true, contact: 'strict', bare: true, keep: K + ':body' })}
+      <div class="field"><span class="field-label">지원 값</span>${scPriceChips('tm-price', 'team_apply', null, '지원 값', K + ':price')}
+        <span class="field-hint">지원자가 맡기는 토큰이에요. 받아 주면 쓰이고(나에게 안 와요), 거절하면 돌아가요.</span>
+        ${edit ? `<span class="field-hint" id="tm-price-was"${Number(scDraft(K + ':price') || 0) === (Number(edit.price) || 0) ? ' hidden' : ''}>이미 온 지원은 그때 값 그대로예요</span>` : ''}</div>
+      <label class="sc-check"><input type="checkbox" id="tm-same" data-keep="${K}:same"${scDraft(K + ':same') === '1' ? ' checked' : ''} /> 우리 학교 학생만</label>`,
+    sync: () => tmComposeSync(cfg),
     send: async () => {
       const same = document.getElementById('tm-same');
-      const res = await scRpc('team_post_create', {
-        p_activity_id: cfg.ref ? cfg.ref.id : null, p_activity_title: cfg.ref ? cfg.ref.title || null : null,
-        p_title: scVal('tm-title'), p_body: scVal('tm-body-in'), p_roles: tmPickedRoles('tm-roles'), p_need: Number(scPicked('tm-need') || 1),
-        p_same_school: !!(same && same.checked), p_days: tmPickedDays(cfg), p_price: Number(scPicked('tm-price') || 0),
-      });
-      return res.ok ? { ok: true, id: res.json } : { ok: false, res };
+      const roles = tmPickedRoles('tm-roles'), needs = tmNeedsPicked(cfg, roles);
+      const mode = scDraft(K + ':mode') || null;
+      const area = mode === 'offline' || mode === 'both' ? (scVal('tm-area') || null) : null;
+      const common = { p_title: scVal('tm-title'), p_body: scVal('tm-body-in'), p_roles: roles, p_needs: needs, p_mode: mode, p_area: area,
+        p_same_school: !!(same && same.checked), p_price: Number(scPicked('tm-price') || 0),
+        p_activity_id: cfg.ref ? cfg.ref.id : null, p_activity_title: cfg.ref ? cfg.ref.title || null : null };
+      const res = edit ? await scRpc('team_post_update', Object.assign({ p_id: Number(edit.id) }, common))
+        : await scRpc('team_post_create', Object.assign({}, common, { p_need: needs ? needs.reduce((a, b) => a + b, 0) : Number(scPicked('tm-need') || 1), p_days: tmPickedDays(cfg) }));
+      return res.ok ? { ok: true, id: edit ? Number(edit.id) : res.json } : { ok: false, res };
     },
-    /* 올린 뒤 — 온 곳의 목록으로 돌아가 새 줄을 2초 강조(S7): 팀 모집 탭 · 공고 모아 보기의 「팀원 모집」 · 공고 시트(그 시트의 「팀원 모집」이 다시 받는다 — tmAttach) */
+    /* 올린 뒤 — 온 곳의 목록으로 돌아가 새 줄을 2초 강조(S7): 팀 모집 탭 · 공고 모아 보기의 「팀원 모집」 · 공고 시트(그 시트의 「팀원 모집」이 다시 받는다 — tmAttach) ·
+       고쳤으면 그 글 화면으로 돌아가 새 값으로 다시 그리고 밑의 목록 줄도 고친다(tmAfterChange) */
     done: (res) => {
+      if (edit) {
+        toast('모집 글을 고쳤어요');
+        if (sc.drafts) delete sc.drafts[K + ':seeded'];
+        tm.counts = null; tm.countsAt = 0;
+        tmAfterChange(Number(edit.id));
+        return;
+      }
       toast('모집 글을 올렸어요');
       const at = typeof currentScreen !== 'undefined' ? currentScreen : '';
       tm.posts = null; tm.at = {}; tm.counts = null; tm.countsAt = 0; tm.mine.posts = null;
@@ -1039,8 +1189,108 @@ function tmCompose(ref, from, opts) {
       else if (at === 'cref' && typeof cm !== 'undefined' && cm.refView && typeof cmRefDraw === 'function') cmRefDraw(cm.refView.ref, {});
     },
   };
-  if (ref) tmDraftRefSet(cfg.ref);
+  if (ref && !edit) tmDraftRefSet(cfg.ref);
   scWriteOpen(cfg, from);
+}
+/* 고치기를 처음 열 때 — 그 글의 값을 쓰던 글 자리에 채워 둔다(칸·칩이 그 값을 읽는다 · 닫았다 다시 열면 고치던 그대로 · 고친 뒤 지운다) */
+function tmEditSeed(K, p) {
+  if (!sc.drafts) sc.drafts = {};
+  if (sc.drafts[K + ':seeded'] === '1') return;
+  const seats = tmSeats(p), roles = p.roles || [], needs = {};
+  if (seats.length) seats.forEach((x) => { needs[x.role] = Number(x.need) || 1; });
+  else roles.forEach((r, i) => { needs[r] = i === 0 ? Math.max(1, (Number(p.need) || 1) - (roles.length - 1)) : 1; });
+  Object.assign(sc.drafts, { [K + ':seeded']: '1', [K + ':title']: p.title || '', [K + ':body']: p.body || '', [K + ':roles']: roles.join('|'),
+    [K + ':needs']: JSON.stringify(needs), [K + ':mode']: p.mode || '', [K + ':area']: p.area || '', [K + ':price']: String(Number(p.price) || 0), [K + ':same']: p.same_school ? '1' : '' });
+}
+function tmNeedsMap(cfg) { try { const o = JSON.parse(scDraft(cfg.K + ':needs') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function tmJoinedOf(cfg, r) { const x = cfg.edit ? tmSeats(cfg.edit).find((y) => y.role === r) : null; return x ? Number(x.joined) || 0 : 0; }
+/* 고른 역할 — 칩이 그려졌으면 칩 차례 · 아직이면 적어 둔 역할을 칩 차례(TM_ROLES)로 — 처음 그림과 다시 그린 「역할마다 몇 명」 줄의 차례가 같게(보내는 p_needs 가 p_roles 와 짝) */
+function tmComposeRoles(cfg) { return document.getElementById('tm-roles') ? tmPickedRoles('tm-roles') : tmDraftRoles(cfg); }
+function tmDraftRoles(cfg) {
+  const kept = scDraft(cfg.K + ':roles') ? scDraft(cfg.K + ':roles').split('|').filter(Boolean) : [];
+  const at = (r) => { const i = TM_ROLES.indexOf(r); return i < 0 ? TM_ROLES.length : i; };
+  return kept.slice().sort((a, b) => at(a) - at(b));
+}
+function tmNeedsPicked(cfg, roles) { if (!roles.length) return null; const m = tmNeedsMap(cfg); return roles.map((r) => Math.max(1, Math.max(Number(m[r]) || 1, tmJoinedOf(cfg, r)))); }
+/* 「역할마다 몇 명」(RC-09) — 고른 역할마다 −/+ · 역할을 안 골랐으면 옛 「몇 명」 칩(새 글만 — 고치기는 총원을 따로 못 바꾼다 · 서버 team_post_update) */
+function tmNeedsHtml(cfg, fromDraft) {
+  /* 쓰기 화면을 그리는 중(fromDraft)에는 적어 둔 역할로 — 아직 앞 쓰기 화면의 칩이 문서에 남아 있다(그것을 읽으면 고치기 화면이 「역할마다 몇 명」 없이 열렸다 · 사진 64) */
+  const roles = fromDraft ? tmDraftRoles(cfg) : tmComposeRoles(cfg);
+  if (!roles.length) return cfg.edit ? '' : `<span class="field-label">몇 명</span>${scChips('tm-need', TM_NEEDS.map((n) => [n, `${n}명`]), 1, '몇 명', cfg.K + ':need')}`;
+  const picked = tmNeedsPicked(cfg, roles), sum = picked.reduce((a, b) => a + b, 0);
+  return `<span class="field-label" id="tm-needs-l">역할마다 몇 명</span><div class="tm-needs" role="group" aria-labelledby="tm-needs-l">${roles.map((r, i) => {
+    const n = picked[i], min = Math.max(1, tmJoinedOf(cfg, r));
+    return `<div class="tm-need-row"><span class="tm-need-role">${esc(r)}</span>
+      <button type="button" class="tm-step" data-tm="need-step" data-role="${esc(r)}" data-d="-1" aria-label="${esc(r)} 한 명 빼기"${n <= min ? ' aria-disabled="true"' : ''}>−</button>
+      <b class="tm-need-n">${n}명</b>
+      <button type="button" class="tm-step" data-tm="need-step" data-role="${esc(r)}" data-d="1" aria-label="${esc(r)} 한 명 더"${n >= TM_ROLE_NEED_MAX || sum >= 10 ? ' aria-disabled="true"' : ''}>+</button></div>`;
+  }).join('')}</div>`;
+}
+function tmNeedStep(b) {
+  const cfg = sc.write;
+  if (!cfg || !cfg.team) return;
+  const r = b.dataset.role, d = Number(b.dataset.d) > 0 ? 1 : -1;
+  const roles = tmPickedRoles('tm-roles'), cur = tmNeedsPicked(cfg, roles);
+  const i = roles.indexOf(r);
+  if (i < 0) return;
+  const n = cur[i], sum = cur.reduce((a, x) => a + x, 0), min = Math.max(1, tmJoinedOf(cfg, r));
+  if (b.getAttribute('aria-disabled') === 'true') {
+    scSay(d < 0 ? (min > 1 ? `들어온 사람보다 줄일 수 없어요` : '1명부터예요') : (n >= TM_ROLE_NEED_MAX ? `한 역할 ${TM_ROLE_NEED_MAX}명까지예요` : '모두 10명까지예요'));
+    return;
+  }
+  const next = n + d;
+  if (next < min || next > TM_ROLE_NEED_MAX || (d > 0 && sum >= 10)) return;
+  const m = tmNeedsMap(cfg);
+  m[r] = next;
+  if (!sc.drafts) sc.drafts = {};
+  sc.drafts[cfg.K + ':needs'] = JSON.stringify(m);
+  const row = document.getElementById('tm-needs-row');
+  if (row) row.innerHTML = tmNeedsHtml(cfg);
+  const again = row && row.querySelector(`[data-tm="need-step"][data-role="${CSS.escape(r)}"][data-d="${d}"]`);
+  if (again) again.focus({ preventScroll: true });
+  scSay(`${r} ${next}명`);
+}
+function tmModeHtml(cfg) {
+  const cur = scDraft(cfg.K + ':mode');
+  return `<span class="field-label" id="tm-mode-l">진행</span><div class="chip-group" id="tm-mode" role="group" aria-labelledby="tm-mode-l">${TM_MODES.map(([v, l]) =>
+    `<button type="button" class="chip ${cur === v ? 'active' : ''}" aria-pressed="${cur === v}" data-tm="mode-pick" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+}
+function tmAreaOn(cfg) { const m = scDraft(cfg.K + ':mode'); return m === 'offline' || m === 'both'; }
+/* 진행 칩 — 하나만 · 고른 칩을 다시 누르면 풀린다(안 골라도 된다) · 온라인이면 지역 칸을 숨기고 비운다(보내지 않는다 — 숨은 칸의 연락처가 「올리기」를 잠그지 않게) */
+function tmModePick(b) {
+  const cfg = sc.write;
+  if (!cfg || !cfg.team) return;
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('#tm-mode .chip').forEach((c) => { const x = on && c === b; c.classList.toggle('active', x); c.setAttribute('aria-pressed', String(x)); });
+  if (!sc.drafts) sc.drafts = {};
+  sc.drafts[cfg.K + ':mode'] = on ? b.dataset.v : '';
+  const row = document.getElementById('tm-area-row');
+  if (row) {
+    row.hidden = !tmAreaOn(cfg);
+    if (row.hidden) { const a = document.getElementById('tm-area'); if (a) a.value = ''; delete sc.drafts[cfg.K + ':area']; }
+  }
+  scWriteSync();
+}
+/* 칠 때마다(scWriteSync 가 부른다) — 고른 역할이 바뀌면 「역할마다 몇 명」을 다시 · 고치기에서는 사람이 든 역할을 다시 켠다 · 값을 바꿨나 */
+function tmComposeSync(cfg) {
+  if (cfg.edit) {
+    const back = tmSeats(cfg.edit).filter((x) => Number(x.joined) > 0).map((x) => document.querySelector(`#tm-roles .chip[data-v="${CSS.escape(x.role)}"]`)).filter((c) => c && !c.classList.contains('active'));
+    if (back.length) {
+      back.forEach((c) => { c.classList.add('active'); c.setAttribute('aria-pressed', 'true'); });
+      if (!sc.drafts) sc.drafts = {};
+      sc.drafts[cfg.K + ':roles'] = tmPickedRoles('tm-roles').join('|');
+      scSay('들어온 사람이 있는 역할은 뺄 수 없어요');
+    }
+    const was = document.getElementById('tm-price-was');
+    if (was) was.hidden = Number(scPicked('tm-price') || 0) === (Number(cfg.edit.price) || 0);
+  }
+  const sig = tmPickedRoles('tm-roles').join('|');
+  if (cfg.rolesSig === null) { cfg.rolesSig = sig; return; }
+  if (sig !== cfg.rolesSig) {
+    cfg.rolesSig = sig;
+    const row = document.getElementById('tm-needs-row');
+    if (row) row.innerHTML = tmNeedsHtml(cfg);
+  }
 }
 function tmPickedRoles(group) {
   return Array.from(document.querySelectorAll(`#${group} .chip.active`)).map((c) => c.dataset.v);
@@ -1090,10 +1340,12 @@ function tmPickDraw() {
 function tmPickSet(url) {
   const cfg = sc.write;
   const n = tmActivityOf(url);
-  if (!cfg || cfg.key !== 'tm:new' || !n) return;
+  if (!cfg || !n) return;
+  if (cfg.key === 'tm:card') { tmCardRefAdd(cfg, n); return; }   // (R10 · RC-15) 카드의 찾는 공고
+  if (!cfg.team) return;
   cfg.ref = tmRefNorm({ id: n.id || n.url, title: tmActName(n), url: n.url });
-  tmDraftRefSet(cfg.ref);
-  if (sc.drafts) delete sc.drafts['tm:new:days'];   // 공고가 바뀌었다 — 마감 칩은 새 공고의 기본(공고 마감까지)으로
+  if (!cfg.edit) tmDraftRefSet(cfg.ref);
+  if (!cfg.edit && sc.drafts) delete sc.drafts['tm:new:days'];   // 공고가 바뀌었다 — 마감 칩은 새 공고의 기본(공고 마감까지)으로
   closeSheet();
   tmComposeRefSync(cfg);
   const x = document.querySelector('#tm-ref-row [data-tm="ref-clear"]');
@@ -1101,9 +1353,9 @@ function tmPickSet(url) {
 }
 function tmRefClear() {
   const cfg = sc.write;
-  if (!cfg || cfg.key !== 'tm:new') return;
+  if (!cfg || !cfg.team) return;
   cfg.ref = null;
-  tmDraftRefSet(null);
+  if (!cfg.edit) tmDraftRefSet(null);
   tmComposeRefSync(cfg);
   const b = document.querySelector('#tm-ref-row [data-tm="ref-pick"]');
   if (b) b.focus({ preventScroll: true });
@@ -1113,10 +1365,14 @@ async function tmCardEdit(from) {
   if (!scVerified()) { scVerifyOpen(); return; }
   if (!tm.cards) await tmLoadCards();
   const c = (tm.cards || []).find((x) => x.mine) || { roles: [], open: true };
+  /* (재설계 R10 · RC-15 ①) 찾는 공고 — 5개까지 · 공고 고르기 시트 그대로(모집 글 쓰기와 같은 시트) · 칩 「제목 ✕」.
+     지금 활동 목록에 없는 공고(끝났거나 다른 학교 · 목록 기간 밖)는 칩으로 세우지 않고 저장할 때 뺀다(이름을 모르는 칩을 두지 않는다) */
+  const acts = (c.activity_ids || []).map((id) => tmActivityOf(id)).filter(Boolean).map((n) => ({ id: String(n.id || n.url), title: tmActName(n) }));
   scWriteOpen({
-    key: 'tm:card', title: '팀 구해요 카드', go: '저장', busy: '저장하는 중…',
+    key: 'tm:card', title: '팀 구해요 카드', go: '저장', busy: '저장하는 중…', acts,
     body: () => `
       <p class="sc-lead">닉네임·학교·학과와 합격 인증한 공고가 함께 보여요.</p>
+      <div class="field" id="tm-cref-row">${tmCardRefHtml(acts)}</div>
       <div class="field"><span class="field-label">할 수 있는 역할 (여러 개)</span>${scMultiChips('tm-croles', TM_ROLES, c.roles || [], '할 수 있는 역할', null, TM_ROLE_MAX)}
         <span class="sc-field-err" id="tm-croles-max" hidden>${TM_ROLE_MAX}개까지</span></div>
       ${scWriteField({ id: 'tm-cskills', label: '쓸 줄 아는 것', ph: '예: 피그마 · 파이썬 · 영상 편집', max: 200, contact: 'strict', value: c.skills || '' })}
@@ -1126,7 +1382,9 @@ async function tmCardEdit(from) {
       <label class="sc-check"><input type="checkbox" id="tm-copen" ${c.open ? 'checked' : ''} /> 영입 제안 받기</label>`,
     send: async () => {
       const open = document.getElementById('tm-copen');
-      const res = await scRpc('team_card_save', { p_roles: tmPickedRoles('tm-croles'), p_skills: scVal('tm-cskills'), p_intro: scVal('tm-cintro'), p_open: !!(open && open.checked), p_price: Number(scPicked('tm-cprice') || 0) });
+      const cfg = sc.write;
+      const ids = ((cfg && cfg.acts) || acts).map((a) => a.id).slice(0, 5);
+      const res = await scRpc('team_card_save', { p_roles: tmPickedRoles('tm-croles'), p_skills: scVal('tm-cskills'), p_intro: scVal('tm-cintro'), p_open: !!(open && open.checked), p_price: Number(scPicked('tm-cprice') || 0), p_activity_ids: ids });
       return res.ok ? { ok: true } : { ok: false, res };
     },
     done: () => {
@@ -1135,6 +1393,34 @@ async function tmCardEdit(from) {
       if (typeof currentScreen !== 'undefined' && currentScreen === 'community' && sc.tab === 'team' && tm.sub === 'cards') tmRender();
     },
   }, from);
+}
+
+/* (R10 · RC-15) 카드 쓰기의 「찾는 공고」 칸 — 칩마다 ✕(떼기) · 5개가 안 되면 「공고 고르기 ›」 */
+function tmCardRefHtml(acts) {
+  const list = acts || [];
+  return `<span class="field-label" id="tm-cref-l">찾는 공고</span>${list.length ? `<span class="tm-crefs" role="group" aria-labelledby="tm-cref-l">${list.map((a) =>
+    `<span class="tm-ref-chip"><span class="tm-ref-name">${esc(a.title)}</span><button type="button" class="tm-ref-x" data-tm="cref-x" data-id="${esc(a.id)}" aria-label="${esc(a.title)} 떼기">✕</button></span>`).join('')}</span>` : ''}
+    ${list.length < 5 ? '<button type="button" class="btn-link sc-link-go" data-tm="cref-pick">공고 고르기<span aria-hidden="true"> ›</span></button>' : '<span class="field-hint">5개까지</span>'}`;
+}
+function tmCardRefAdd(cfg, n) {
+  const id = String(n.id || n.url);
+  cfg.acts = (cfg.acts || []).filter((a) => a.id !== id);
+  if (cfg.acts.length < 5) cfg.acts.push({ id, title: tmActName(n) });
+  closeSheet();
+  const row = document.getElementById('tm-cref-row');
+  if (row) row.innerHTML = tmCardRefHtml(cfg.acts);
+  const x = row && row.querySelector(`[data-tm="cref-x"][data-id="${CSS.escape(id)}"]`);
+  if (x) x.focus({ preventScroll: true });
+}
+function tmCardRefDrop(id) {
+  const cfg = sc.write;
+  if (!cfg || cfg.key !== 'tm:card') return;
+  cfg.acts = (cfg.acts || []).filter((a) => a.id !== String(id));
+  const row = document.getElementById('tm-cref-row');
+  if (row) row.innerHTML = tmCardRefHtml(cfg.acts);
+  const go = row && (row.querySelector('[data-tm="cref-x"]') || row.querySelector('[data-tm="cref-pick"]'));
+  if (go) go.focus({ preventScroll: true });
+  scSay('공고를 뗐어요');
 }
 
 /* ---------------- 공고 카드 · 시트에 붙는 줄 ---------------- */
@@ -1289,8 +1575,19 @@ function tmClick(b) {
   }
   else if (k === 'apps-toggle') {
     const box = document.getElementById('tm-apps-' + Number(b.dataset.id));
-    if (box) { box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); tm.mine.open[Number(b.dataset.id)] = !box.hidden; }
+    if (box) { box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); tm.mine.open[Number(b.dataset.id)] = !box.hidden; if (!box.hidden) tmSeenMark(b.dataset.id); }
   }
+  /* (재설계 R10 · RC-13) 내 글 ⋮ · 고치기 · 다시 열기(시트 — 마감 칩 고르고 「다시 열기」) */
+  else if (k === 'my-menu') tmMyMenu(b.dataset.id);
+  else if (k === 'edit') { const p = tmKnownPost(Number(b.dataset.id)); if (p) { if (typeof scMenuLive === 'function' && scMenuLive()) closeSheet(); tmCompose(null, document.querySelector('#cteam-acts .sc-more') || b, { edit: p }); } }
+  else if (k === 'reopen') tmReopenOpen(b.dataset.id);
+  else if (k === 'reopen-go') scRun(b, () => tmReopenSend(b.dataset.id), '여는 중…');
+  /* (RC-10 · RC-09) 쓰기 화면 — 진행 칩(다시 누르면 풀림) · 역할마다 인원 −/+ */
+  else if (k === 'mode-pick') tmModePick(b);
+  else if (k === 'need-step') tmNeedStep(b);
+  /* (RC-15) 카드의 찾는 공고 — 고르기 시트 · 떼기 */
+  else if (k === 'cref-pick') tmPickOpen();
+  else if (k === 'cref-x') tmCardRefDrop(b.dataset.id);
   else if (k === 'msg-more') b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
   else if (k === 'mtab') {
     if (b.getAttribute('aria-selected') === 'true') return;
@@ -1299,6 +1596,7 @@ function tmClick(b) {
     document.querySelectorAll('#cmine-body .sc-subtab').forEach((t) => { const on = t === b; t.classList.toggle('active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     const pane = document.getElementById('tm-mpane');
     if (pane) { pane.setAttribute('aria-labelledby', b.id); pane.innerHTML = tm.mine.tab === 'team' ? tmMineTeamHtml(s.team) : tmMineApplyHtml(s.apply); }
+    if (pane && tm.mine.tab === 'team') pane.querySelectorAll('[data-tm="apps-toggle"][aria-expanded="true"]').forEach((x) => tmSeenMark(x.dataset.id));
   }
   else if (k === 'go-posts') { tm.sub = 'posts'; scGoTab('team'); }
   else if (k === 'card-edit') scRun(b, () => tmCardEdit(b));

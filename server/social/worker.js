@@ -719,6 +719,7 @@ async function admin(request, env, url, path) {
    blocks   : [{ blocker, blocked }]
    recent   : [{ user_a, user_b }]  — 최근 30일 안에 이미 짝이 됐던 둘
    max      : 이만큼 고르면 멈춘다(없으면 끝까지) — 먼저 온 순서로 고르므로 앞의 max 쌍은 끝까지 고른 것과 같다
+   avoids   : [{ user_id, avoid }]   — 과팅 프로필의 「피하기」('none' · 'dept' · 'school' — 0014 · 재설계 R10 · GT-13)
    돌려주는 것: [[idA, idB], …]  (created_at 순 · 결정적)
 
    규칙 (2026-09-21 개발자 결정 — 0013 머리말 ③)
@@ -727,14 +728,17 @@ async function admin(request, env, url, path) {
      · 인원 차가 1 이하
      · 희망 범위 양방향: 'same' 이면 상대 학교가 내 학교와 같아야 한다
      · 서로 차단한 사이 · 최근 짝이었던 사이는 제외
+     · 🔴 피하는 사이는 제외(GT-13 · D22) — 같은 학교이고 둘 중 하나가 「같은 학교 피하기」(같은 학과 피하기는 같은 학교 같은 과라 위 규칙이 이미 뺀다).
+       DB 의 확정 함수(gating_commit_match)도 한 번 더 막는다(avoided)
      · 점수: 인원이 같으면 +2 · 학교가 같으면 +1 · 희망 시간대가 같으면 +1(둘 다 '협의' 는 0).
        먼저 온 요청부터 가장 점수 높은 짝을 고른다 */
-export function pairRequests(requests, blocks, recent, max) {
+export function pairRequests(requests, blocks, recent, max, avoids) {
   const list = (requests || []).filter((r) => r && r.status !== 'cancelled' && r.status !== 'matched' && r.status !== 'expired')
     .slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)) || (a.id - b.id));
   const pairKey = (a, b) => [a, b].sort().join('|');
   const blocked = new Set((blocks || []).map((b) => pairKey(b.blocker, b.blocked)));
   const seen = new Set((recent || []).map((m) => pairKey(m.user_a, m.user_b)));
+  const avoidOf = new Map((avoids || []).filter((x) => x && x.user_id).map((x) => [x.user_id, x.avoid || 'none']));
   const used = new Set();
   const out = [];
   for (const a of list) {
@@ -747,6 +751,7 @@ export function pairRequests(requests, blocks, recent, max) {
       if (!a.gender || !b.gender || a.gender === b.gender) continue;
       const sameSchool = !!a.school && a.school === b.school;
       if (sameSchool && (a.dept || '') === (b.dept || '')) continue;
+      if (sameSchool && (avoidOf.get(a.user_id) === 'school' || avoidOf.get(b.user_id) === 'school')) continue;
       if (Math.abs((a.headcount || 0) - (b.headcount || 0)) > 1) continue;
       if (a.want_school === 'same' && !sameSchool) continue;
       if (b.want_school === 'same' && !sameSchool) continue;
@@ -794,7 +799,15 @@ async function runMatch(env, result) {
   const recent = await readAll(env, `gating_matches?created_at=gte.${enc(since)}&select=user_a,user_b&order=id.asc`, 5);
   if (!recent.ok || recent.truncated) { result.errors.push(recent.ok ? 'matches:truncated' : 'matches:' + recent.status); return; }
 
-  const pairs = pairRequests(waiting, blocks, recent.rows, MATCH_PER_TICK);
+  /* 피하기(GT-13) — 대기 중인 사람의 과팅 프로필 「피하기」를 읽는다. 🔴 다 못 읽었으면 이번 회차는 맺지 않는다(차단과 같은 원칙) */
+  const avoids = [];
+  for (let i = 0; i < uids.length; i += 100) {
+    const g = await readAll(env, `gating_profiles?user_id=in.(${uids.slice(i, i + 100).join(',')})&select=user_id,avoid&order=user_id.asc`, 2);
+    if (!g.ok || g.truncated) { result.errors.push(g.ok ? 'avoids:truncated' : 'avoids:' + g.status); return; }
+    avoids.push(...g.rows);
+  }
+
+  const pairs = pairRequests(waiting, blocks, recent.rows, MATCH_PER_TICK, avoids);
   result.proposed = pairs.length;
   for (const [a, b] of pairs) {
     /* 확정은 DB 함수 하나에 맡긴다(원자적 · 방을 열고 두 요청을 닫는다) */

@@ -103,7 +103,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       await page.click('[data-gt="profile-save"]');
       await page.waitForTimeout(900);
     }
-    eq(lastRpc('gating_profile_save') && lastRpc('gating_profile_save').body, { p_gender: '남', p_class_year: 22, p_intro: '영화 좋아해요', p_tags: ['영화', '러닝'], p_photo_path: null }, '과팅 프로필 — 두 번째 누름에 보낸다 · 보내는 칸은 성별·학번·소개·관심사·사진 주소');
+    eq(lastRpc('gating_profile_save') && lastRpc('gating_profile_save').body, { p_gender: '남', p_class_year: 22, p_intro: '영화 좋아해요', p_tags: ['영화', '러닝'], p_photo_path: null, p_avoid: 'none' },
+      '과팅 프로필 — 두 번째 누름에 보낸다 · 보내는 칸은 성별·학번·소개·관심사·사진 주소 · (R10 · GT-13) 피하기(안 골랐으면 「없음」 none)');
     eq(await page.evaluate(() => [!!document.activeElement && document.activeElement !== document.body, !!document.activeElement && document.activeElement.matches('.sc-tabs .sc-tab[data-v="gating"]')]), [true, true],
       '🔴 (R7 검토 · R5 검토 ① 의 약속) 「저장하고 시작」 뒤 판이 바뀌어도 초점이 문서 맨 앞(BODY)으로 떨어지지 않는다 — 고른 탭(과팅)으로');
     ok(/학팅 3:3/.test(await page.innerText('#gt-body')), '글 목록에 n:n 이 보인다');
@@ -249,9 +250,22 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
           line ? line.textContent : null, line ? Math.round(line.getBoundingClientRect().top - btn.getBoundingClientRect().bottom) : 99, cost.getBoundingClientRect().bottom <= btn.getBoundingClientRect().top,
           !!document.querySelector('#detail-sheet [data-sc="back"]'), currentScreen];
       });
-      eq([sh.slice(0, 4), /^안 되면 돌아와요 · \d+\.\d{2}까지$/.test(sh[4]), sh[5] <= 8, sh.slice(6), rpcs('gating_apply').length],
-        [['상대 팀으로 신청', ['서울대학교 경제학부 · 여 팀', '학팅 3:3 · 주말 저녁 · 홍대'], '무료 1번(토큰 4개 대신) · 성사되면 쓰여요', '무료 1번 쓰고 신청'], true, true, [true, false, 'cgate'], 0],
-        '🔴 (GT-08) 신청 시트 — 무엇에(누르지 않는 칸) · 값 줄은 단추 위 · 단추 「무료 1번 쓰고 신청」 · 돌아오는 날은 단추 바로 아래(8px 안) · 「돌아가기」 없음 · 누르기 전 요청 0', sh);
+      /* (R10 · GT-10) 돌아오는 때 = 답 기한(지금부터 72시간)과 글이 닫히는 날 중 이른 쪽 — 글 61 은 이틀 뒤 닫힌다(그날 그 시각) · 아흐레 뒤 닫히는 글이면 지금부터 72시간 */
+      /* 때 글자는 브라우저 시각대로 센다(검사 쪽 시각대와 다를 수 있다) — 「M.DD HH:MM」 */
+      const ttl = await page.evaluate(async () => {
+        const dueOf = (t) => { const d = new Date(t), z = (n) => String(n).padStart(2, '0'); return `안 되면 돌아와요 · ${d.getMonth() + 1}.${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}까지`; };
+        const p = gtKnownPost(61), was = p.expires_at;
+        p.expires_at = new Date(Date.now() + 9 * 86400000).toISOString();
+        const t0 = Date.now();
+        gtApplyOpen(61, 'guest');
+        const line = ((document.querySelector('#detail-sheet .gt-back-line') || {}).textContent || '');
+        p.expires_at = was;
+        gtApplyOpen(61, 'guest');
+        return [line, [dueOf(t0 + 72 * 3600000), dueOf(t0 + 72 * 3600000 + 60000)], dueOf(was)];
+      });
+      eq([sh.slice(0, 4), sh[4] === ttl[2], sh[5] <= 8, sh.slice(6), rpcs('gating_apply').length, ttl[1].includes(ttl[0])],
+        [['상대 팀으로 신청', ['서울대학교 경제학부 · 여 팀', '학팅 3:3 · 주말 저녁 · 홍대'], '무료 1번(토큰 4개 대신) · 성사되면 쓰여요', '무료 1번 쓰고 신청'], true, true, [true, false, 'cgate'], 0, true],
+        '🔴 (GT-08) 신청 시트 — 무엇에(누르지 않는 칸) · 값 줄은 단추 위 · 단추 「무료 1번 쓰고 신청」 · 돌아오는 때는 단추 바로 아래(8px 안 · 「M.DD HH:MM까지」) · 「돌아가기」 없음 · 누르기 전 요청 0 · 🔴 (R10 · GT-10) 그 때는 답 기한 72시간과 글이 닫히는 때 중 이른 쪽(이틀 뒤 닫히는 글은 그때 · 아흐레 뒤 닫히는 글은 지금부터 72시간)', [sh, ttl]);
       await closeIt();
       eq([await page.evaluate(() => currentScreen), postQ(61) - f0], ['cgate', 0], '🔴 (GT-01 ④) 신청 시트를 닫으면 글 화면 그대로 — 글을 다시 받지 않는다(옛 sc.back 길 없앰)');
       await page.click('#cgate-foot [data-gt="apply"]');
@@ -467,6 +481,12 @@ runSocial({ title: '커뮤니티 화면 검증 — 과팅', fill: ['verified', '
       /* 친구 부르기(GT-01 막대) — 빈 칸이면 요청 없이 칸 밑 까닭 한 줄(R5 검토 ② — 보이는 줄 · 전에는 빈 초대가 아무 일도 안 했다) · 닉네임을 적어 보내면 시트를 내리고 그 팀에 「초대받음」 칸 */
       await page.click('#cgate-foot [data-gt="invite-open"]');
       await page.waitForTimeout(400);
+      /* (R10 · GT-11) 첫 시트는 길 둘 — 「링크 보내기」(주 단추) · 「닉네임으로 부르기」(작은 글자) · 닉네임 길을 고르면 옛 칸 */
+      const first = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(),
+        [...document.querySelectorAll('#detail-sheet [data-gt="link-share"], #detail-sheet [data-gt="invite-nick"]')].map((b) => [b.dataset.gt, b.textContent.trim(), b.classList.contains('btn-primary')]), !!document.getElementById('gt-inv')]);
+      eq(first, ['친구 부르기', [['link-share', '링크 보내기', true], ['invite-nick', '닉네임으로 부르기', false]], false], '🔴 (R10 · GT-11) 「친구 부르기」 첫 시트 — 「링크 보내기」(주 단추) · 「닉네임으로 부르기」(작은 글자) · 닉네임 칸은 아직 없다', first);
+      await page.click('#detail-sheet [data-gt="invite-nick"]');
+      await page.waitForTimeout(300);
       const i0 = rpcs('gating_invite').length;
       await page.click('#detail-sheet [data-gt="invite"]');
       await page.waitForTimeout(300);

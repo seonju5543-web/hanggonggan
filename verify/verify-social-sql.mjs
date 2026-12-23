@@ -23,6 +23,12 @@
    ⑥-1 (0014 · 재설계 R6) 대화방 — 방 메뉴의 사람 차단(room_block · 방 밖은 not_member · 막은 사람의 말은 양쪽 다 빠짐 · 보내기와 엇갈려도) ·
         참여자 칸(읽은 자리 · 들어온 때 · 나간 때 · 내가 막았나 — 나를 막은 사람은 드러나지 않는다 · 다른 방 사람에게는 한 줄도 안 보인다)
    ⑦ 탈퇴 — 남긴 것이 지워진다
+   ⑧ (0014 · 재설계 R10) 팀 모집 P1 — 역할별 자리(다 찬 역할 role_full · 모든 역할이 차면 마감) · 진행·지역(연락처 막음) · 고치기·다시 열기·팀에서 나가기 ·
+        지원 수·확인 수(남에게는 3건부터 — D24) · 팀장이 봤나(받은 사람만 적는다 · 보낸 사람 창에만) · 평균 응답(3건부터 · 올림 칸) · 카드의 찾는 공고 · 공고마다 팀 찾는 사람 수 · 맡긴 값 번호
+   ⑨ (0014 · 재설계 R10) 대화 P1 — 방 알림 끄기(내 줄만) · 내 말 지우기(10분 · 본문은 서버에 · 안 읽은 수에서 뺌) · 약속(방 사람만 · 60일 · 연락처 · 하루 20 · 막은 사이 거름 · 탈퇴하면 지움)
+   ⑩ (0014 · 재설계 R10) 과팅 P1 — 신청·초대 72시간 기한과 반환(만료는 「거절됨」이 아니다 · 성사와 엇갈려도 한 번) · D23 초대 우회 막기 ·
+        친구 부르기 링크(한 코드 한 자리 · 48시간 · 까닭을 가리지 않는 한 답) · 같은 학교·학과 피하기(창 안에 풀어 쓴 조건 · 서버도 막음 · 도우미는 서버만) · 맺어진 때
+   ⑪ (0014 · 재설계 R10) 지갑 P1 — 이번 주는 한국 주(월요일 0시) · 다시 생기는 때 · 친구 초대 코드 · 환불 요청(때만 적는다 · 토큰 그대로 · 한 시간 세 번)
 
    실행: node verify/verify-social-sql.mjs      (실패 시 exit 1)
      · Postgres 를 스스로 띄운다(initdb · pg_ctl). 이미 떠 있는 것을 쓰려면
@@ -117,10 +123,12 @@ const bad = (res, re, label) => ok(!res.ok && re.test(res.err), label, res.ok ? 
 const eq = (got, want, label) => ok(JSON.stringify(got) === JSON.stringify(want), label, got);
 /* 지갑을 바깥에서 재는 도우미(운영자 눈) — 토큰 잔액 · 이번 주 무료 횟수가 몇 번 남았나 */
 const tok = (uid) => Number(su(`select coalesce((select paid + free from public.wallets where user_id = '${uid}'), 0)`).out);
+/* 이번 주 열쇠는 **한국 주**(0014 · 재설계 R10 · W12 — 월요일 0시 KST에 바뀐다). DB 시간대 주로 재면 월요일 0~9시(KST)에 돌린 검사가 엇갈린다 */
+const WEEK = `to_char(now() at time zone 'Asia/Seoul', 'IYYY-IW')`;
 const freeLeft = (uid, kind) => Number(su(`select greatest((select weekly_free from public.ticket_kinds where kind = '${kind}')
-  - coalesce((select used from public.ticket_free_uses where user_id = '${uid}' and kind = '${kind}' and week = to_char(now(), 'IYYY-IW')), 0), 0)`).out);
+  - coalesce((select used from public.ticket_free_uses where user_id = '${uid}' and kind = '${kind}' and week = ${WEEK}), 0), 0)`).out);
 const useUpFree = (uid, kind) => su(`insert into public.ticket_free_uses (user_id, week, kind, used)
-  values ('${uid}', to_char(now(), 'IYYY-IW'), '${kind}', (select weekly_free from public.ticket_kinds where kind = '${kind}'))
+  values ('${uid}', ${WEEK}, '${kind}', (select weekly_free from public.ticket_kinds where kind = '${kind}'))
   on conflict (user_id, week, kind) do update set used = excluded.used`);
 const resetFree = (uid, kind) => su(`delete from public.ticket_free_uses where user_id = '${uid}'${kind ? ` and kind = '${kind}'` : ''}`);
 const val = (res, want, label) => ok(res.ok && res.out === String(want), label, res.ok ? res.out : res.err);
@@ -1037,8 +1045,8 @@ console.log('\n[6-2] 과팅 — 거절된 신청은 다시 못 낸다 · 보는 
   eq([as(U.b, `select public.member_me() -> 'member' ->> 'gating'`).out, as(U.d, `select public.member_me() -> 'member' ->> 'gating'`).out],
     ['true', 'false'], '(0014) 내 확인 상태에 과팅 프로필이 있나(gating)가 실린다 — B 있음 · D 없음');
   val(su(`select string_agg(attname, ',' order by attnum) from pg_attribute where attrelid = 'public.gating_posts_v'::regclass and attnum > 0 and not attisdropped`),
-    'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting,my_invited',
-    '🔴 (0014) 과팅 글 창 끝에 my_invited — 앞 칸은 0013 그대로(창 칸은 끝에 붙인다 · 0013 을 다시 넣어도 되게 그 파일이 창을 지우고 만든다 — [0] 두 바퀴)');
+    'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting,my_invited,my_expires_at,my_ended',
+    '🔴 (0014) 과팅 글 창 끝에 my_invited(R7) · my_expires_at · my_ended(R10) — 앞 칸은 0013 그대로(창 칸은 끝에 붙인다 · 0013 을 다시 넣어도 되게 그 파일이 창을 지우고 만든다 — [0] 두 바퀴)');
   /* E(서울대 여) 가 3:3 과팅을 연다 — 같은 팀 자리도 연다 · 참가 값 0(값은 [6] 이 잰다) */
   resetFree(U.e, 'gating_open');
   const ep = as(U.e, `select public.gating_post_create('gwating', 3, true, 'weekend_eve', '신촌', '3:3 과팅 해요', 0)`).out;
@@ -1293,6 +1301,460 @@ console.log('\n[7] 사진 저장소 · 탈퇴');
   svc(`select public.member_set_adult('${U.c}', 'ci2-c', true)`);
   bad(as(U.c, `select public.gating_profile_save('남', 23, null, '{}', null)`), /gender_fixed/, '🔴 탈퇴하고 다시 들어와도 다른 성별로 과팅 프로필을 못 만든다(성별은 본인확인 값에 묶인다 — 리뷰 2번)');
   good(as(U.c, `select public.gating_profile_save('여', 23, null, '{}', null)`), '… 전에 정한 성별로는 만든다');
+}
+
+/* ============================================================
+   (0014 · 재설계 R10 — P1 서버) 새 절은 **이 절에서만 쓰는 새 회원**으로 잰다 — 앞 절의 숫자(잔액 · 장부 줄 수 · 하루 상한)와 섞이지 않게.
+   ============================================================ */
+const mk = (k, school, nick, dept) => {
+  U[k] = su(`insert into auth.users (email) values ('${k}@t.test') returning id`).out;
+  return verify(k, school, nick, dept);
+};
+/* 돈 합계(운영자 눈) — 지갑 + 맡겨 둔 토큰. 정산은 이 합을 바꾸지 않는다(만들어지거나 사라지지 않는다 · 쓰인 값만 줄어든다) */
+const purse = (keys) => Number(su(`select coalesce((select sum(paid + free) from public.wallets where user_id in (${keys.map((k) => `'${U[k]}'`).join(',')})), 0)
+  + coalesce((select sum(d_paid + d_free) from public.ticket_holds where status = 'held' and user_id in (${keys.map((k) => `'${U[k]}'`).join(',')})), 0)`).out);
+/* 두 연결 엇갈림(R5 검토 ⑦ 의 틀) — 앞 연결이 판을 닫지 않은 채 pg_sleep 으로 머무는 것을 pg_stat_activity 로 본 뒤 뒤의 부름을 낸다 */
+const slowCall = (role, claims, sql, secs) => new Promise((resolve) => {
+  const ch = spawn('psql', ['-h', HOST, '-p', PORT, '-U', USER, '-d', DB, '-At', '-q', '-v', 'ON_ERROR_STOP=1', '-f', '-'], { stdio: ['pipe', 'pipe', 'pipe'] });
+  let out = '', err = '';
+  ch.stdout.on('data', (b) => { out += b; });
+  ch.stderr.on('data', (b) => { err += b; });
+  ch.on('close', (code) => resolve({ ok: code === 0, out: out.trim(), err: err.trim() }));
+  ch.stdin.end(wrap(role, claims, `${sql};\nselect pg_sleep(${secs})`));
+});
+const waitHeld = (secs) => {
+  for (let i = 0; i < 100; i++) {
+    if (su(`select count(*) from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid() and state = 'active' and query like '%pg_sleep(${secs})%'`).out === '1') return true;
+    spawnSync('sleep', ['0.05']);
+  }
+  return false;
+};
+const cols = (v) => su(`select string_agg(attname, ',' order by attnum) from pg_attribute where attrelid = 'public.${v}'::regclass and attnum > 0 and not attisdropped`).out;
+
+/* ============================================================ */
+console.log('\n[8] 팀 모집 P1 — 역할별 자리 · 진행·지역 · 고치기·다시 열기·팀에서 나가기 · 믿을 만한가 · 찾는 공고 (0014 · 재설계 R10 · RC-09·10·13·14·15)');
+{
+  ok(mk('tl', '한국대학교', 'tlead', '경영학과') === null && mk('t1', '한국대학교', 'tdev1', '컴퓨터공학과') === null
+    && mk('t2', '서울대학교', 'tdev2', '전자공학과') === null && mk('t3', '서울대학교', 'tdes1', '디자인학과') === null
+    && mk('t4', '부산대학교', 'tdes2', '시각디자인과') === null && mk('t5', '부산대학교', 'tout', '사학과') === null, '(준비) 팀장 TL · 지원자 T1~T5 확인', null);
+  /* 창 칸 — 앞 칸은 0012(+0014 R5) 그대로 · 끝에 붙인다(0012 를 다시 넣어도 되게 그 파일이 창을 지우고 만든다 — [0] 두 바퀴) */
+  val(su(`select '${cols('team_posts_v')}'`),
+    'id,nickname,school,activity_id,activity_title,title,body,roles,need,joined,same_school,price,status,created_at,expires_at,mine,my_offer,room_id,waiting,mode,area,seats,author_wins,reply_hours,apply_n,seen_n',
+    '🔴 (0014 · RC-09·10·14) 모집 글 창 끝에 진행 · 지역 · 역할별 자리 · 합격 인증 · 평균 응답 · 지원 수 · 확인 수 — 앞 칸은 그대로');
+  val(su(`select '${cols('team_offers_v')}'`),
+    'id,kind,post_id,post_title,activity_title,message,status,created_at,expires_at,incoming,held_tokens,held_free,other_nickname,other_school,other_dept,other_roles,other_skills,other_intro,other_wins,role,ended_by,reason,answered_at,seen,left_at,hold_id',
+    '🔴 (0014 · RC-13·14 · R8 검토) 신청 창 끝에 팀장이 봤나 · 팀에서 나간 때 · 맡긴 값 번호');
+  val(su(`select '${cols('team_cards_v')}'`),
+    'id,nickname,school,dept,roles,skills,intro,open,price,updated_at,mine,wins,win_titles,activity_ids,reply_hours',
+    '🔴 (0014 · RC-15·14) 카드 창 끝에 찾는 공고 · 평균 응답');
+  val(su(`select coalesce(string_agg(p.proname || '/' || p.pronargs, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname in ('team_post_create', 'team_card_save', 'gating_profile_save')`),
+    'gating_profile_save/6,team_card_save/6,team_post_create/12', '🔴 (0014) 서명이 바뀐 함수의 옛 꼴(team_post_create 9인자 · team_card_save 5인자 · gating_profile_save 5인자)이 남지 않는다');
+
+  /* RC-09 · RC-10 — 역할마다 인원(p_needs) · 진행 방식 · 지역 */
+  const mkPost = (k, args) => as(U[k], `select public.team_post_create(${args})`);
+  bad(mkPost('tl', `null, null, '자리 팀', '본문', '{디자인,개발}', 3, false, 7, 0, '{1}', null, null`), /bad_needs/, '(RC-09) 역할 수와 인원 수가 다르면 bad_needs');
+  bad(mkPost('tl', `null, null, '자리 팀', '본문', '{디자인,개발}', 3, false, 7, 0, '{0,2}', null, null`), /bad_needs/, '… 한 역할 인원 0 도 bad_needs');
+  bad(mkPost('tl', `null, null, '자리 팀', '본문', '{디자인,개발}', 3, false, 7, 0, '{6,6}', null, null`), /bad_needs/, '… 합이 10 을 넘으면 bad_needs');
+  bad(mkPost('tl', `null, null, '자리 팀', '본문', '{디자인}', 1, false, 7, 0, '{1}', 'space', null`), /bad_mode/, '(RC-10) 진행은 온라인 · 오프라인 · 둘 다 셋뿐');
+  bad(mkPost('tl', `null, null, '자리 팀', '본문', '{디자인}', 1, false, 7, 0, '{1}', 'offline', '신촌 010-1234-5678'`), /contact/, '🔴 지역 칸에도 연락처를 못 적는다');
+  bad(mkPost('tl', `null, null, '자리 팀', '본문', '{디자인}', 1, false, 7, 0, '{1}', 'offline', '${'가'.repeat(21)}'`), /bad_area/, '… 지역은 20자까지');
+  const tp = mkPost('tl', `null, null, '역할 자리 팀', '디자인 한 명 개발 두 명', '{디자인,개발}', 9, false, 7, 0, '{1,2}', 'offline', '신촌'`).out;
+  ok(/^\d+$/.test(tp), 'TL 이 「디자인 1 · 개발 2」 · 오프라인 · 신촌 글을 쓴다', tp);
+  const seats = (k, id) => as(U[k], `select coalesce(string_agg((e->>'role') || ' ' || (e->>'joined') || '/' || (e->>'need'), ' · ' order by t.ord), '') from public.team_posts_v p,
+    json_array_elements(p.seats) with ordinality as t(e, ord) where p.id = ${id}`).out;
+  eq([as(U.t5, `select need || '/' || mode || '/' || area from public.team_posts_v where id = ${tp}`).out, seats('t5', tp)],
+    ['3/offline/신촌', '디자인 0/1 · 개발 0/2'], '🔴 (RC-09·10) 총원은 역할 인원의 합(넘긴 p_need 9 가 아니라 3) · 진행 · 지역 · 역할별 자리가 창에 보인다');
+  const tpOn = mkPost('tl', `null, null, '온라인 팀', '본문', '{기획}', 1, false, 7, 0, null, 'online', '신촌'`).out;
+  val(as(U.t5, `select mode || '/' || coalesce(area, '-') || '/' || json_array_length(seats) from public.team_posts_v where id = ${tpOn}`), 'online/-/0',
+    '… 온라인 글에는 지역을 남기지 않는다 · 인원을 역할마다 주지 않은 글은 역할별 자리가 없다(옛 꼴 그대로 총원)');
+
+  /* 지원 · 받기 — 역할 자리 */
+  const o1 = as(U.t1, `select public.team_apply(${tp}, '개발해요', '개발')`).out;
+  const o2 = as(U.t2, `select public.team_apply(${tp}, '개발 2', '개발')`).out;
+  const o3 = as(U.t3, `select public.team_apply(${tp}, '디자인해요', '디자인')`).out;
+  ok([o1, o2, o3].every((x) => /^\d+$/.test(x)), 'T1·T2 는 개발로 · T3 는 디자인으로 지원한다', [o1, o2, o3]);
+  /* RC-14 — 지원 수 · 확인 수(D24 — 남에게는 3건부터) · 팀장이 봤나 */
+  eq([as(U.t5, `select apply_n || '/' || seen_n from public.team_posts_v where id = ${tp}`).out, as(U.tl, `select apply_n || '/' || seen_n from public.team_posts_v where id = ${tp}`).out],
+    ['3/0', '3/0'], '(RC-14 · D24) 지원 3건 — 남에게도 「지원 3 · 0명 확인」');
+  val(as(U.t5, `select coalesce(apply_n::text, '-') || '/' || coalesce(seen_n::text, '-') from public.team_posts_v where id = ${tpOn}`), '-/-',
+    '🔴 (D24) 지원이 3건 아래인 글은 남에게 수를 내지 않는다(작은 수는 사람을 가리킨다) — 서버가 지킨다');
+  val(as(U.t1, `select public.team_offer_seen(array[${o1}]::bigint[])`), 0, '🔴 (RC-14) 보낸 사람이 team_offer_seen 을 불러도 바뀌는 줄은 0');
+  val(as(U.tl, `select public.team_offer_seen(array[${o1}, ${o2}]::bigint[])`), 2, '팀장이 지원자 묶음을 열면 받은 신청 둘이 「봤어요」');
+  const seenAt = su(`select seen_at from public.team_offers where id = ${o1}`).out;
+  val(as(U.tl, `select public.team_offer_seen(array[${o1}]::bigint[])`), 0, '… 처음 한 번만 적는다(다시 불러도 0)');
+  eq([su(`select seen_at from public.team_offers where id = ${o1}`).out === seenAt, as(U.t1, `select seen from public.team_offers_v where id = ${o1}`).out,
+    as(U.t3, `select seen from public.team_offers_v where id = ${o3}`).out, as(U.tl, `select coalesce(seen::text, '-') from public.team_offers_v where id = ${o1}`).out],
+    [true, 't', 'f', '-'], '🔴 (RC-14) 「팀장이 봤어요」는 보낸 사람 창에만(받은 팀장 창에는 칸이 비어 있다) · 본 때는 처음 것 그대로');
+  val(as(U.t5, `select seen_n from public.team_posts_v where id = ${tp}`), 2, '… 글에는 「지원 3 · 2명 확인」');
+  /* 받기 — 그 역할 자리가 하나 찬다 */
+  ok(/^\d+$/.test(as(U.tl, `select public.team_offer_answer(${o1}, true)`).out), 'TL 이 T1(개발)을 받는다', null);
+  eq([seats('t5', tp), as(U.t5, `select coalesce(reply_hours::text, '-') from public.team_posts_v where id = ${tp}`).out], ['디자인 0/1 · 개발 1/2', '-'],
+    '🔴 (RC-09) 받은 역할 자리만 찬다 · (RC-14) 답한 지원이 3건 아래면 평균 응답은 비어 있다');
+  ok(/^\d+$/.test(as(U.tl, `select public.team_offer_answer(${o2}, true)`).out), 'TL 이 T2(개발)를 받는다', null);
+  eq([seats('t5', tp), as(U.t5, `select status || '/' || joined || '/' || need from public.team_posts_v where id = ${tp}`).out], ['디자인 0/1 · 개발 2/2', 'open/2/3'],
+    '🔴 (RC-09) 개발 2/2 — 다른 역할(디자인)이 남아 글은 열려 있다');
+  bad(as(U.t4, `select public.team_apply(${tp}, '개발도 해요', '개발')`), /role_full/, '🔴 (RC-09) 다 찬 역할로는 지원하지 못한다(role_full)');
+  ok(/^\d+$/.test(as(U.tl, `select public.team_offer_answer(${o3}, true)`).out), 'TL 이 T3(디자인)를 받는다', null);
+  eq([seats('tl', tp), su(`select status from public.team_posts where id = ${tp}`).out, as(U.t2, `select reply_hours from public.team_posts_v where id = ${tp}`).out],
+    ['디자인 1/1 · 개발 2/2', 'closed', '1'], '🔴 (RC-09) 모든 역할이 차면 저절로 마감 · (RC-14) 답한 지원 3건 — 평균 응답 1시간(올림 칸 1·3·6·12·24·72)');
+  su(`update public.team_offers set created_at = answered_at - interval '5 hours' where id in (${o1}, ${o2}, ${o3})`);
+  val(as(U.t2, `select reply_hours from public.team_posts_v where id = ${tp}`), 6, '… 가운데 값이 5시간이면 「평균 응답 6시간」(올림) — 마감된 글은 팀원·글쓴이에게만 보인다');
+  su(`insert into public.member_badges (user_id, kind, ref, title) values ('${U.tl}', 'win', 'claim:r10', '공모전 대상')`);
+  val(as(U.t2, `select author_wins from public.team_posts_v where id = ${tp}`), 1, '(RC-14) 글쓴이의 합격 인증 수(창 안 하위 질의 — 계정 번호를 받는 도우미 없이)');
+  /* 받기 엇갈림 — 마지막 역할 자리에 대기 둘 */
+  const tpR = mkPost('tl', `null, null, '디자인 한 자리', '본문', '{디자인,개발}', 3, false, 7, 2, '{1,2}', null, null`).out;
+  const rA = as(U.t3, `select public.team_apply(${tpR}, '저요', '디자인')`).out;
+  const rB = as(U.t4, `select public.team_apply(${tpR}, '저도요', '디자인')`).out;
+  ok(/^\d+$/.test(as(U.tl, `select public.team_offer_answer(${rA}, true)`).out), 'TL 이 디자인 자리에 T3 를 받는다', [rA, rB]);
+  bad(as(U.tl, `select public.team_offer_answer(${rB}, true)`), /role_full/, '🔴 (RC-09) 같은 역할의 둘째 대기를 받으려 하면 role_full(역할 자리 줄을 잠그고 센다 — 글 → 신청 → 역할)');
+  val(su(`select status || '/' || (select status from public.ticket_holds where id = o.hold_id) from public.team_offers o where id = ${rB}`), 'waiting/held',
+    '… 그 신청은 기다리는 채 남고 맡긴 값도 그대로다(팀장이 거절하면 돌아간다)');
+  /* R8 검토 — 맡긴 값 번호는 보낸 사람에게만 */
+  eq([as(U.t4, `select hold_id from public.team_offers_v where id = ${rB}`).out === su(`select hold_id from public.team_offers where id = ${rB}`).out,
+    as(U.tl, `select coalesce(hold_id::text, '-') from public.team_offers_v where id = ${rB}`).out], [true, '-'],
+    '🔴 (R8 검토) 신청 창의 맡긴 값 번호(hold_id)는 보낸 사람에게만 — 지갑의 맡긴 토큰 줄이 신청과 정확히 짝지어진다');
+
+  /* RC-13 — 다시 열기 · 팀에서 나가기 · 고치기 */
+  bad(as(U.tl, `select public.team_post_reopen(${tp}, 7)`), /post_full/, '(RC-13) 자리가 다 찬 글은 다시 열지 못한다(post_full)');
+  bad(as(U.t5, `select public.team_member_leave(${tp})`), /not_found/, '팀원이 아닌 사람은 「팀에서 나가기」를 못 한다');
+  bad(as(U.tl, `select public.team_member_leave(${tp})`), /not_found/, '… 팀장은 나가지 못한다(글을 닫는다)');
+  const room = as(U.tl, `select room_id from public.team_posts_v where id = ${tp}`).out;
+  const ppl0 = Number(as(U.tl, `select people from public.rooms_v where id = ${room}`).out);
+  const money0 = purse(['tl', 't1', 't2', 't3']);
+  good(as(U.t1, `select public.team_member_leave(${tp})`), 'T1 이 팀에서 나간다');
+  eq([seats('tl', tp), as(U.tl, `select status || '/' || joined from public.team_posts_v where id = ${tp}`).out,
+    Number(as(U.tl, `select people from public.rooms_v where id = ${room}`).out), as(U.t1, `select count(*) from public.rooms_v where id = ${room}`).out,
+    as(U.t1, `select left_at is not null from public.team_offers_v where id = ${o1}`).out, as(U.tl, `select left_at is not null from public.team_offers_v where id = ${o1}`).out],
+    ['디자인 1/1 · 개발 1/2', 'closed/2', ppl0 - 1, '0', 't', 't'],
+    '🔴 (RC-13) 나가면 그 역할 자리가 하나 비고(개발 1/2) · 총원 2 · 팀 방 인원도 하나 줄고 · 나간 사람 목록에서 방이 빠지고 · 신청 줄에 나간 때(두 사람 모두에게)');
+  eq(purse(['tl', 't1', 't2', 't3']), money0, '🔴 나가도 토큰은 오가지 않는다(받을 때 이미 쓰였다 · 「맡긴 토큰은 돌아오지 않아요」) — 합계 그대로');
+  bad(as(U.t1, `select public.team_member_leave(${tp})`), /not_found/, '… 두 번 나가지 못한다');
+  bad(as(U.t5, `select public.team_post_reopen(${tp}, 7)`), /not_found/, '남의 글은 다시 열지 못한다');
+  good(as(U.tl, `select public.team_post_reopen(${tp}, 7)`), 'TL 이 한 자리 빈 글을 다시 연다');
+  val(as(U.t5, `select status || '/' || (expires_at > now() + interval '6 days')::text from public.team_posts_v where id = ${tp}`), 'open/true', '(RC-13) 다시 열면 모집 중 · 마감은 고른 날만큼 새로');
+  bad(as(U.tl, `select public.team_post_reopen(${tp}, 7)`), /not_found/, '… 열린 글은 다시 열 것이 없다');
+  bad(as(U.t5, `select public.team_post_update(${tp}, '남의 글', '본문', '{디자인,개발}', '{1,2}', null, null, false, 0, null, null)`), /not_found/, '(RC-13) 남의 글은 고치지 못한다');
+  bad(as(U.tl, `select public.team_post_update(${tp}, '고친 제목', '본문', '{디자인}', '{1}', null, null, false, 0, null, null)`), /need_below/,
+    '🔴 (RC-13) 들어온 사람(2)보다 총원을 줄이지 못한다(need_below)');
+  bad(as(U.tl, `select public.team_post_update(${tp}, '고친 제목', '본문', '{디자인,기획}', '{1,2}', null, null, false, 0, null, null)`), /need_below/,
+    '🔴 (RC-13) 총원이 넉넉해도 이미 사람이 들어온 역할(개발 1명)은 빼지 못한다(need_below — 역할 자리가 엇갈리지 않게)');
+  bad(as(U.tl, `select public.team_post_update(${tp}, '고친 제목', '본문', '{디자인,개발}', '{1,2}', 'offline', '010-1234-5678', false, 0, null, null)`), /contact/, '… 고칠 때도 지역 칸 연락처는 막힌다');
+  good(as(U.tl, `select public.team_post_update(${tp}, '고친 제목', '고친 본문', '{디자인,개발}', '{1,2}', 'both', '홍대', false, 3, null, null)`), 'TL 이 제목 · 진행 · 지역 · 값을 고친다');
+  eq([as(U.t5, `select title || '/' || mode || '/' || area || '/' || price || '/' || status from public.team_posts_v where id = ${tp}`).out, seats('t5', tp)],
+    ['고친 제목/both/홍대/3/open', '디자인 1/1 · 개발 1/2'], '(RC-13) 고친 칸이 창에 · 역할별 자리의 들어온 수는 그대로');
+  good(as(U.tl, `select public.team_post_update(${tp}, '고친 제목', '고친 본문', '{디자인,개발}', '{1,1}', 'both', '홍대', false, 3, null, null)`), '개발 인원을 들어온 수(1)로 줄인다');
+  val(as(U.tl, `select status || '/' || joined || '/' || need from public.team_posts_v where id = ${tp}`), 'closed/2/2', '🔴 (RC-13) 고쳐서 자리가 다 차면 저절로 마감');
+  su(`update public.team_posts set status = 'hidden' where id = ${tpOn}`);
+  bad(as(U.tl, `select public.team_post_reopen(${tpOn}, 7)`), /not_found/, '🔴 신고로 내려간 글은 다시 열지 못한다');
+  bad(as(U.tl, `select public.team_post_update(${tpOn}, '숨은 글', '본문', '{기획}', null, null, null, false, 0, null, null)`), /not_found/, '… 고치지도 못한다');
+
+  /* RC-15 — 카드의 찾는 공고 · 공고마다 팀 찾는 사람 수 */
+  bad(as(U.t5, `select public.team_card_save('{개발}', 'js', '소개', true, 0, '{a1,a2,a3,a4,a5,a6}')`), /bad_activities/, '(RC-15) 찾는 공고는 5개까지');
+  bad(as(U.t5, `select public.team_card_save('{개발}', 'js', '소개', true, 0, array['${'x'.repeat(121)}'])`), /bad_activities/, '… 공고 번호는 120자까지');
+  good(as(U.t5, `select public.team_card_save('{개발}', 'js', '소개', true, 0, '{act-a,act-b}')`), 'T5 가 카드에 공고 둘을 건다');
+  good(as(U.t5, `select public.team_card_save('{개발}', 'js', '고친 소개', true, 0)`), '… 옛 앱(공고 인자 없이)이 저장해도');
+  val(as(U.t5, `select array_to_string(activity_ids, ',') || '/' || intro from public.team_cards_v where mine`), 'act-a,act-b/고친 소개', '🔴 … 걸어 둔 공고는 지워지지 않는다(인자를 안 주면 그대로)');
+  const cnt = (k, a) => as(U[k], `select coalesce((select cards from public.team_card_counts_v where activity_id = '${a}'), 0)`).out;
+  eq([cnt('t4', 'act-a'), cnt('t4', 'act-b'), cnt('t5', 'act-a')], ['1', '1', '0'], '(RC-15) 공고마다 「팀 찾는 사람 n」 — 내 카드는 내게 세지 않는다');
+  su(`insert into public.member_blocks (blocker, blocked, label, via_anon) values ('${U.t4}', '${U.t5}', 'tout', false)`);
+  eq(cnt('t4', 'act-a'), '0', '🔴 막은 사이의 카드는 세지 않는다(카드 목록에 없는 사람이 수에 들면 헛걸음)');
+  su(`delete from public.member_blocks where blocker = '${U.t4}' and blocked = '${U.t5}'`);
+  good(as(U.t5, `select public.team_card_save('{개발}', 'js', '고친 소개', false, 0)`), 'T5 가 「영입 제안 받기」를 끈다');
+  eq(cnt('t4', 'act-a'), '0', '… 제안을 안 받는 카드는 세지 않는다');
+  good(as(U.t5, `select public.team_card_save('{개발}', 'js', '고친 소개', true, 0)`), '… 다시 켠다');
+  val(as(U.t4, `select coalesce(reply_hours::text, '-') from public.team_cards_v where nickname = 'tout'`), '-', '(RC-14) 카드 평균 응답 — 답한 제안이 3건 아래면 없음');
+  for (let i = 0; i < 3; i++) su(`insert into public.team_offers (kind, post_id, from_user, to_user, status, created_at, answered_at) values ('scout', ${tp}, '${U.tl}', '${U.t5}', 'declined', now() - interval '2 hours', now())`);
+  val(as(U.t4, `select reply_hours from public.team_cards_v where nickname = 'tout'`), 3, '… 받은 영입 제안 3건에 2시간 안팎으로 답했으면 「평균 응답 3시간」');
+}
+
+/* ============================================================ */
+console.log('\n[9] 대화 P1 — 방 알림 끄기 · 내 말 지우기 · 약속 (0014 · 재설계 R10 · CH-09·10·13)');
+{
+  ok(mk('r1', '한국대학교', 'rone', '경영학과') === null && mk('r2', '한국대학교', 'rtwo', '사학과') === null
+    && mk('r3', '서울대학교', 'rthree', '경제학부') === null && mk('r4', '서울대학교', 'rout', '경제학부') === null, '(준비) 방 사람 R1~R3 · 방 밖 R4 확인', null);
+  const rid = svc(`select public.room_open('team', null, '약속 방')`).out;
+  for (const k of ['r1', 'r2', 'r3']) svc(`select public.room_add(${rid}, '${U[k]}', null)`);
+  const no = (k) => Number(su(`select no from public.room_members where room_id = ${rid} and user_id = '${U[k]}'`).out);
+  val(su(`select '${cols('rooms_v')}'`), 'id,kind,ref_id,title,created_at,closed_at,my_no,my_side,people,last_body,last_at,last_id,last_mine,unread,muted,last_deleted',
+    '🔴 (0014 · CH-10·13) 방 목록 창 끝에 알림 끔 · 마지막 말을 지웠나 — 앞 칸은 0009 그대로');
+  val(su(`select '${cols('room_messages_v')}'`), 'id,room_id,sender_no,body,created_at,mine,deleted', '🔴 (CH-13) 말 창 끝에 지웠나');
+  val(su(`select '${cols('room_plans_v')}'`), 'id,room_id,at,place,set_no,created_at,cancelled_at,mine', '(CH-09) 약속 창 — 계정 번호 대신 방 자리 번호');
+  /* CH-10 알림 끄기 */
+  bad(as(U.r4, `select public.room_mute(${rid}, true)`), /not_member/, '🔴 (CH-10) 남의 방은 끄지 못한다(바뀌는 줄 0 — not_member)');
+  good(as(U.r1, `select public.room_mute(${rid}, true)`), 'R1 이 방 알림을 끈다');
+  eq([as(U.r1, `select muted from public.rooms_v where id = ${rid}`).out, as(U.r2, `select muted from public.rooms_v where id = ${rid}`).out], ['t', 'f'], '… 내 줄에만 「알림 끔」');
+  good(as(U.r1, `select public.room_mute(${rid}, false)`), '… 다시 켠다');
+  val(as(U.r1, `select muted from public.rooms_v where id = ${rid}`), 'f', '… 켜졌다');
+  /* CH-13 내 말 지우기 — 10분 안 · 내 말만 · 지운 자리는 본문 없이 */
+  const m1 = as(U.r1, `select public.room_send(${rid}, '잘못 보낸 말')`).out;
+  as(U.r2, `select public.room_send(${rid}, '둘째 말')`);
+  bad(as(U.r2, `select public.room_message_delete(${m1})`), /not_found/, '🔴 (CH-13) 남의 말은 지우지 못한다');
+  good(as(U.r1, `select public.room_message_delete(${m1})`), 'R1 이 보낸 지 10분 안의 제 말을 지운다');
+  eq([as(U.r2, `select coalesce(body, '-') || '/' || deleted from public.room_messages_v where id = ${m1}`).out, as(U.r1, `select coalesce(body, '-') || '/' || deleted from public.room_messages_v where id = ${m1}`).out,
+    su(`select body from public.room_messages where id = ${m1}`).out], ['-/true', '-/true', '잘못 보낸 말'],
+    '🔴 (CH-13) 지운 말은 창에 본문 없이 「지움」(보낸 사람에게도) · 본문은 서버에 남는다(신고·분쟁 — 운영자만)');
+  good(as(U.r2, `select public.report_create('message', ${m1}, '욕설·비방', null)`), '… 지운 말도 신고할 수 있다(자리가 남는다)');
+  const m3 = as(U.r1, `select public.room_send(${rid}, '오래된 말')`).out;
+  su(`update public.room_messages set created_at = now() - interval '11 minutes' where id = ${m3}`);
+  bad(as(U.r1, `select public.room_message_delete(${m3})`), /too_late/, '🔴 (CH-13) 보낸 지 10분이 지난 말은 지우지 못한다');
+  const m4 = as(U.r1, `select public.room_send(${rid}, '마지막 말')`).out;
+  good(as(U.r1, `select public.room_message_delete(${m4})`), 'R1 이 마지막 말을 지운다');
+  eq([as(U.r2, `select coalesce(last_body, '-') || '/' || last_deleted from public.rooms_v where id = ${rid}`).out, as(U.r3, `select unread from public.rooms_v where id = ${rid}`).out],
+    ['-/true', '2'], '🔴 (CH-13) 목록 줄 마지막 말도 본문 없이 「지움」 · 안 읽은 수에서 지운 말은 뺀다(둘째 말 · 오래된 말 둘만)');
+  /* CH-09 약속 */
+  const at = (iv) => `now() + interval '${iv}'`;
+  bad(as(U.r4, `select public.room_plan_set(${rid}, ${at('1 day')}, '회기역')`), /not_member/, '🔴 (CH-09) 방 밖 사람은 약속을 못 정한다');
+  bad(as(U.r1, `select public.room_plan_set(${rid}, now() - interval '1 hour', '회기역')`), /bad_time/, '… 지난 때는 안 된다');
+  bad(as(U.r1, `select public.room_plan_set(${rid}, ${at('61 days')}, '회기역')`), /bad_time/, '… 60일 넘는 날도 안 된다');
+  bad(as(U.r1, `select public.room_plan_set(${rid}, ${at('1 day')}, '010-1234-5678')`), /contact/, '🔴 장소에 연락처는 못 적는다');
+  bad(as(U.r1, `select public.room_plan_set(${rid}, ${at('1 day')}, '${'가'.repeat(21)}')`), /bad_place/, '… 장소는 20자까지');
+  const p1 = as(U.r1, `select public.room_plan_set(${rid}, ${at('2 days')}, '회기역')`).out;
+  ok(/^\d+$/.test(p1), 'R1 이 약속을 정한다(이틀 뒤 · 회기역)', p1);
+  val(as(U.r2, `select place || '/' || set_no || '/' || (cancelled_at is null) || '/' || mine from public.room_plans_v where id = ${p1}`), `회기역/${no('r1')}/true/false`,
+    '(CH-09) 방 사람에게 약속이 보인다 — 정한 사람은 자리 번호로');
+  const p2 = as(U.r2, `select public.room_plan_set(${rid}, ${at('3 days')}, null)`).out;
+  eq([as(U.r3, `select (cancelled_at is not null)::text from public.room_plans_v where id = ${p1}`).out, as(U.r3, `select count(*) from public.room_plans_v where room_id = ${rid} and cancelled_at is null`).out,
+    as(U.r3, `select coalesce(place, '-') from public.room_plans_v where id = ${p2}`).out], ['true', '1', '-'],
+    '🔴 (CH-09) 다른 사람이 바꾸면 앞 약속은 닫히고 지금 약속은 하나 · 장소는 비워도 된다');
+  good(as(U.r3, `select public.room_plan_cancel(${rid})`), '방 사람 누구나 약속을 지운다');
+  bad(as(U.r3, `select public.room_plan_cancel(${rid})`), /not_found/, '… 지울 약속이 없으면 not_found');
+  for (let i = 0; i < 20; i++) su(`insert into public.room_plans (room_id, at, set_by, set_no) values (${rid}, now() + interval '1 day', '${U.r2}', ${no('r2')})`);
+  su(`update public.room_plans set cancelled_at = now() where room_id = ${rid} and cancelled_at is null`);
+  bad(as(U.r2, `select public.room_plan_set(${rid}, ${at('1 day')}, '신촌')`), /rate:plans/, '하루 스무 번까지(rate:plans)');
+  const p3 = as(U.r1, `select public.room_plan_set(${rid}, ${at('4 days')}, '신촌')`).out;
+  good(as(U.r2, `select public.room_block(${rid}, ${no('r1')})`), 'R2 가 방 메뉴에서 R1 을 막는다');
+  eq([as(U.r2, `select count(*) from public.room_plans_v where set_no = ${no('r1')}`).out, as(U.r1, `select count(*) from public.room_plans_v where set_no = ${no('r2')}`).out,
+    as(U.r3, `select count(*) from public.room_plans_v where id = ${p3}`).out], ['0', '0', '1'],
+    '🔴 (CH-09) 막은 사이에는 서로가 정한 약속이 안 보인다(말과 같은 원칙 — 양쪽 다) · 막지 않은 R3 에게는 보인다');
+  /* 나간 사람 · 닫힌 방 · 탈퇴 */
+  const m5 = as(U.r3, `select public.room_send(${rid}, '나갈 사람의 말')`).out;
+  good(as(U.r3, `select public.room_plan_set(${rid}, ${at('5 days')}, '종로')`), 'R3 가 약속을 정한다');
+  good(as(U.r3, `select public.room_leave(${rid})`), 'R3 가 방에서 나간다');
+  bad(as(U.r3, `select public.room_message_delete(${m5})`), /not_member/, '… 나간 방의 말은 지우지 못한다');
+  bad(as(U.r3, `select public.room_mute(${rid}, true)`), /not_member/, '… 나간 방은 끄지 못한다');
+  good(as(U.r3, `select public.social_forget_me()`), 'R3 가 탈퇴한다');
+  val(su(`select count(*) from public.room_plans where set_by = '${U.r3}'`), 0, '🔴 (CH-09) 탈퇴하면 그 사람이 정한 약속 줄이 지워진다');
+  svc(`update public.rooms set closed_at = now() where id = ${rid}`);
+  const m6 = su(`select max(id) from public.room_messages where room_id = ${rid} and sender = '${U.r1}' and deleted_at is null`).out;
+  bad(as(U.r1, `select public.room_message_delete(${m6})`), /room_closed/, '닫힌 방의 말은 지우지 못한다');
+  bad(as(U.r1, `select public.room_plan_set(${rid}, ${at('1 day')}, '신촌')`), /room_closed/, '… 닫힌 방에는 약속도 못 정한다');
+}
+
+/* ============================================================ */
+console.log('\n[10] 과팅 P1 — 신청·초대 72시간 기한과 반환 · 친구 부르기 링크 · 같은 학교·학과 피하기 · 맺어진 때 (0014 · 재설계 R10 · GT-10·11·13·16 · D21·D22·D23)');
+{
+  const people = [['ga', '서울대학교', 'gaho', '경제학부', '남'], ['gb', '서울대학교', 'gbho', '경제학부', '남'], ['gc', '서울대학교', 'gcho', '경영학과', '남'],
+    ['gd', '한국대학교', 'gdgu', '국어국문학과', '여'], ['ge', '한국대학교', 'gegu', '사학과', '여'], ['gf', '한국대학교', 'gfgu', '경영학과', '여'], ['gg', '한국대학교', 'gggu', '수학과', '여'],
+    ['gs', '서울대학교', 'gsav', '경영학과', '여'], ['gt', '서울대학교', 'gtav', '경제학부', '여'], ['gp', '부산대학교', 'gppu', '사학과', '여']];
+  let prep = true;
+  for (const [k, school, nick, dept, sex] of people) {
+    prep = prep && mk(k, school, nick, dept) === null;
+    prep = prep && svc(`select public.member_set_adult('${U[k]}', 'ci10-${k}', true)`).ok;
+    prep = prep && as(U[k], `select public.gating_profile_save('${sex}', 23, null, '{}', null)`).ok;
+  }
+  ok(prep, '(준비) 서울대 남 셋 · 한국대 여 넷 · 서울대 여 둘(피하기) · 부산대 여 하나 — 확인 · 성인 · 과팅 프로필', null);
+  val(su(`select '${cols('gating_posts_v')}'`),
+    'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting,my_invited,my_expires_at,my_ended',
+    '🔴 (0014 · GT-10) 과팅 글 창 끝에 내 신청·초대의 기한 · 끝난 까닭 — 앞 칸은 그대로');
+  val(su(`select '${cols('gating_seats_v')}'`), 'id,post_id,side,status,nickname,school,dept,class_year,mine,opened,intro,tags,photo_path,has_photo,photo_id,expires_at',
+    '🔴 (GT-10) 자리 창 끝에 기한(신청·초대 줄만 — 앉은 자리는 비어 있다 · 모두에게 보이는 칸은 늘지 않는다 GT-19)');
+  val(su(`select '${cols('gating_requests_v')}'`), 'id,headcount,want_school,when_pref,status,created_at,expires_at,room_id,matched_at', '(GT-16) 자동 매칭 창 끝에 맺어진 때');
+  for (const k of ['gc', 'gd', 'ge', 'gf', 'gg']) useUpFree(U[k], 'gating_join');
+  const P1 = as(U.ga, `select public.gating_post_create('gwating', 2, true, 'weekend_eve', '홍대', '2:2 과팅해요', 2)`).out;
+  ok(/^\d+$/.test(P1), 'GA(서울대 남)가 2:2 과팅 글을 연다(같은 팀 자리 엶 · 참가 값 2)', P1);
+  /* GT-10 기한 */
+  const sd = as(U.gd, `select public.gating_apply(${P1}, 'guest')`).out;
+  eq([as(U.gd, `select (my_expires_at between now() + interval '71 hours' and now() + interval '73 hours')::text from public.gating_posts_v where id = ${P1}`).out,
+    as(U.ga, `select (expires_at between now() + interval '71 hours' and now() + interval '73 hours')::text from public.gating_seats_v where id = ${sd}`).out,
+    as(U.ga, `select coalesce(expires_at::text, '-') from public.gating_seats_v where post_id = ${P1} and status = 'joined'`).out],
+    ['true', 'true', '-'], '🔴 (GT-10) 신청은 72시간 기한 — 신청한 사람 창(my_expires_at)과 주선자의 신청 칸에 · 앉은 자리에는 기한이 없다');
+  const holdD = su(`select hold_id from public.gating_seats where id = ${sd}`).out;
+  su(`update public.gating_seats set expires_at = now() - interval '1 minute' where id = ${sd}`);
+  const money0 = purse(['ga', 'gd']);
+  good(svc(`select public.gating_run_expiry()`), '서버가 만료 정리를 돈다');
+  eq([su(`select status || '/' || ended from public.gating_seats where id = ${sd}`).out, su(`select count(*) from public.token_ledger where idem = 'release:${holdD}'`).out,
+    as(U.gd, `select my_status || '/' || my_ended from public.gating_posts_v where id = ${P1}`).out, purse(['ga', 'gd'])],
+    ['declined/expired', '1', 'declined/expired', money0],
+    '🔴 (GT-10) 72시간 지난 신청은 끝나고(끝난 까닭 expired) 맡긴 값이 한 번 돌아온다 — 신청한 사람 창에 「답이 없어 돌아왔어요」 · 토큰 합계 그대로');
+  const sd2 = as(U.gd, `select public.gating_apply(${P1}, 'guest')`).out;
+  ok(/^\d+$/.test(sd2), '🔴 (D23 경계) 기한이 지나 끝난 신청은 「거절됨」이 아니다 — 같은 글에 다시 신청할 수 있다', sd2);
+  good(as(U.ga, `select public.gating_seat_answer(${sd2}, false)`), 'GA 가 그 신청을 거절한다');
+  bad(as(U.gd, `select public.gating_apply(${P1}, 'guest')`), /declined_before/, '… 주선자가 거절한 신청은 다시 못 낸다(D23)');
+  /* D23 초대 우회(R7 검토) — 거절된 사람을 같은 팀원이 초대하고, 그 사람이 초대를 거절해도 다시 신청할 수 없다 */
+  const se = as(U.ge, `select public.gating_apply(${P1}, 'guest')`).out;
+  as(U.ga, `select public.gating_seat_answer(${se}, true)`);
+  const inv = as(U.ge, `select public.gating_invite(${P1}, 'gdgu')`).out;
+  ok(/^\d+$/.test(inv), 'GE(앉은 손님)가 거절된 GD 를 같은 팀으로 초대한다(앉은 팀의 결정)', inv);
+  good(as(U.gd, `select public.gating_invite_answer(${inv}, false)`), 'GD 가 초대를 거절한다');
+  bad(as(U.gd, `select public.gating_apply(${P1}, 'guest')`), /declined_before/,
+    '🔴 (D23 · R7 검토) 초대를 거절해도 주선자에게 거절된 사실은 남는다 — 다시 신청할 수 없다(전에는 초대 줄이 거절 표시를 덮어 다시 신청됐다)');
+  /* 초대 기한 */
+  const invF = as(U.ge, `select public.gating_invite(${P1}, 'gfgu')`).out;
+  su(`update public.gating_seats set expires_at = now() - interval '1 minute' where id = ${invF}`);
+  svc(`select public.gating_run_expiry()`);
+  val(su(`select status || '/' || ended from public.gating_seats where id = ${invF}`), 'declined/expired', '🔴 (GT-10) 72시간 지난 초대도 끝난다 — 묵은 초대가 팀 자리를 막지 않는다');
+  const invF2 = as(U.ge, `select public.gating_invite(${P1}, 'gfgu')`).out;
+  ok(invF2 === invF, '… 그 사람을 다시 초대할 수 있다(같은 자리 줄)', [invF, invF2]);
+  su(`update public.gating_seats set expires_at = now() - interval '1 minute' where id = ${invF}`);
+  val(as(U.gf, `select public.gating_invite_answer(${invF}, true)`), -1, '🔴 (GT-10) 만료 정리 전이라도 기한 지난 초대를 받으려 하면 -1(앱이 「기한이 지났어요」)');
+  val(su(`select status || '/' || ended from public.gating_seats where id = ${invF}`), 'declined/expired', '… 그 줄은 만료로 끝난다(오류로 되돌려지지 않게 -1 로 답한다 — 팀 team_offer_answer 와 같다)');
+  const sc = as(U.gc, `select public.gating_apply(${P1}, 'host')`).out;
+  const holdC = su(`select hold_id from public.gating_seats where id = ${sc}`).out;
+  su(`update public.gating_seats set expires_at = now() - interval '1 minute' where id = ${sc}`);
+  val(as(U.ga, `select public.gating_seat_answer(${sc}, true)`), -1, '🔴 (GT-10) 기한 지난 신청을 받으려 해도 -1 — 앉히지 않는다');
+  eq([su(`select status || '/' || ended from public.gating_seats where id = ${sc}`).out, su(`select count(*) from public.token_ledger where idem = 'release:${holdC}'`).out],
+    ['declined/expired', '1'], '… 만료로 끝나고 맡긴 값이 한 번 돌아온다');
+
+  /* GT-11 친구 부르기 링크 — 한 코드 한 자리 · 48시간 · 까닭을 가리지 않는 한 답 */
+  bad(as(U.gp, `select public.gating_join_code_make(${P1})`), /not_member/, '🔴 (GT-11) 그 글에 앉지 않은 사람은 부르기 링크를 못 만든다');
+  const c1 = as(U.ga, `select public.gating_join_code_make(${P1})`).out;
+  ok(/^[0-9a-f]{32}$/.test(c1), 'GA 가 부르기 링크 코드를 만든다(맞히기 어려운 32자)', c1);
+  eq([as(U.gb, `select (public.gating_join_code_peek('${c1}') ->> 'post') || '/' || (public.gating_join_code_peek('${c1}') ->> 'side')`).out,
+    as(U.gd, `select coalesce(public.gating_join_code_peek('${c1}')::text, '-')`).out, as(U.gb, `select coalesce(public.gating_join_code_peek('nope')::text, '-')`).out],
+    [`${P1}/host`, '-', '-'], '(GT-11) 링크를 연 친구에게 그 글 · 팀을 알려 준다 — 앉을 수 없는 사람(다른 성별)과 틀린 코드에는 같은 빈 답');
+  bad(as(U.gd, `select public.gating_join_code_use('${c1}')`), /cannot_join/, '🔴 (GT-11 · D21) 앉을 수 없는 사람은 cannot_join 하나(까닭을 가려 말하지 않는다)');
+  bad(as(U.gb, `select public.gating_join_code_use('nope')`), /cannot_join/, '… 틀린 코드도 같은 답');
+  const c2 = as(U.ga, `select public.gating_join_code_make(${P1})`).out;
+  su(`update public.gating_join_codes set expires_at = now() - interval '1 minute' where code = '${c2}'`);
+  bad(as(U.gb, `select public.gating_join_code_use('${c2}')`), /cannot_join/, '… 48시간 지난 코드도 같은 답');
+  /* 엇갈림 준비 — 손님 GE 앉음 · GF 신청(곧 만료) · GG 앉음 → 주선 팀 한 자리만 남는다 */
+  const sf = as(U.gf, `select public.gating_apply(${P1}, 'guest')`).out;
+  const sg = as(U.gg, `select public.gating_apply(${P1}, 'guest')`).out;
+  as(U.ga, `select public.gating_seat_answer(${sg}, true)`);
+  const holdF = su(`select hold_id from public.gating_seats where id = ${sf}`).out;
+  su(`update public.gating_seats set expires_at = now() - interval '1 minute' where id = ${sf}`);
+  val(as(U.gt, `select host_joined || ':' || guest_joined from public.gating_posts_v where id = ${P1}`), '1:2', '(엇갈림 준비) 손님 2/2 · 주선 1/2 · GF 의 신청은 기한이 지났는데 아직 정리 전');
+  /* 🔴 성사와 만료가 엇갈려도 반환은 한 번 · 끝난 까닭은 성사 쪽(먼저 끝난 일) 그대로 — 두 연결로 */
+  const slow = slowCall('authenticated', { sub: U.gb, role: 'authenticated' }, `select public.gating_join_code_use('${c1}')`, 1.6);
+  ok(waitHeld(1.6), '(엇갈림 준비) GB 가 링크로 마지막 주선 자리에 앉아 성사시키는 판이 닫히지 않은 채 머문다');
+  const exp = svc(`select public.gating_run_expiry()`);   // 글 줄을 기다린다(글 → 자리)
+  const use = await slow;
+  eq([use.ok && /^\d+$/.test(use.out.split('\n')[0]), exp.ok, su(`select status || '/' || ended from public.gating_seats where id = ${sf}`).out,
+    su(`select count(*) from public.token_ledger where idem = 'release:${holdF}'`).out, su(`select status from public.gating_posts where id = ${P1}`).out],
+    [true, true, 'declined/match', '1', 'matched'],
+    '🔴 (GT-10 · GT-11) 링크로 마지막 자리에 앉으면 성사 방 번호를 돌려준다 · 성사와 만료가 엇갈려도 기다리던 신청은 한 번만 돌아오고 끝난 까닭은 성사(match) 그대로');
+  bad(as(U.gc, `select public.gating_join_code_use('${c1}')`), /cannot_join/, '🔴 (D21) 한 코드는 한 자리 — 쓴 코드는 다시 못 쓴다');
+  /* 한 코드 한 자리 — 자리가 남은 글에서도 둘째 사람은 같은 코드로 못 앉는다 */
+  const P7 = as(U.ga, `select public.gating_post_create('gwating', 3, false, 'any', null, '또 과팅', 0)`).out;
+  const c7 = as(U.ga, `select public.gating_join_code_make(${P7})`).out;
+  ok(/^\d*$/.test(as(U.gc, `select public.gating_join_code_use('${c7}')`).out), 'GC 가 링크로 3:3 글의 주선 팀에 앉는다(2/3)', c7);
+  bad(as(U.gb, `select public.gating_join_code_use('${c7}')`), /cannot_join/, '🔴 (D21) 자리가 남아도 쓴 코드로는 둘째 사람이 못 앉는다(한 코드 한 자리 — 밖으로 퍼진 링크로 남이 팀을 채우지 못하게)');
+  for (let i = 0; i < 20; i++) su(`insert into public.gating_join_codes (code, post_id, side, made_by) values ('seed${i}x${Date.now()}', ${P1}, 'host', '${U.ga}')`);
+  bad(as(U.ga, `select public.gating_join_code_make(${P7})`), /rate:join_codes/, '부르기 링크는 하루 스무 개까지(rate:join_codes)');
+
+  /* GT-13 피하기 */
+  bad(as(U.gs, `select public.gating_profile_save(null, 23, null, '{}', null, 'all')`), /bad_avoid/, '(GT-13) 피하기는 없음 · 같은 학과 · 같은 학교 셋뿐');
+  good(as(U.gs, `select public.gating_profile_save(null, 23, null, '{}', null, 'school')`), 'GS(서울대 여)가 「같은 학교 피하기」를 켠다');
+  eq([as(U.gs, `select public.gating_me() ->> 'avoid'`).out, as(U.gs, `select (public.gating_me() ->> 'avoid_since') is not null`).out], ['school', 't'], '… 내 프로필에 피하기 · 켠 날');
+  good(as(U.gs, `select public.gating_profile_save(null, 24, '소개', '{}', null)`), '… 옛 앱(피하기 인자 없이)이 저장해도');
+  val(as(U.gs, `select public.gating_me() ->> 'avoid'`), 'school', '🔴 … 피하기는 그대로(인자를 안 주면 바꾸지 않는다)');
+  const P3 = as(U.gc, `select public.gating_post_create('gwating', 2, false, 'any', null, '경영 과팅', 0)`).out;
+  const P4 = as(U.gb, `select public.gating_post_create('gwating', 2, false, 'any', null, '경제 과팅', 0)`).out;
+  const sees = (k, id) => as(U[k], `select count(*) from public.gating_posts_v where id = ${id}`).out;
+  eq([sees('gs', P3), sees('gs', P4), sees('gp', P3), sees('gt', P3)], ['0', '0', '1', '1'],
+    '🔴 (GT-13 · D22) 같은 학교를 피하면 같은 학교 사람의 글이 안 보인다(창 안에 풀어 쓴 조건) · 다른 학교 · 피하기를 안 켠 사람에게는 그대로');
+  bad(as(U.gs, `select public.gating_apply(${P3}, 'guest')`), /not_ready/, '🔴 … 글 번호로 바로 신청해도 서버가 막는다');
+  good(as(U.gt, `select public.gating_profile_save(null, 23, null, '{}', null, 'dept')`), 'GT(서울대 여 경제학부)가 「같은 학과 피하기」를 켠다');
+  eq([sees('gt', P3), sees('gt', P4)], ['1', '0'], '🔴 (GT-13) 같은 학과 피하기 — 같은 학교 다른 학과(경영) 글은 보이고 같은 학과(경제) 글은 안 보인다');
+  const P5 = as(U.gs, `select public.gating_post_create('gwating', 2, false, 'any', null, '피하는 사람의 글', 0)`).out;
+  eq([sees('gc', P5), sees('gp', P5)], ['0', '1'], '🔴 … 피하는 사람의 글도 그 사람들에게 안 보인다(양쪽)');
+  /* 앉은 자리 — 피하는 사람이 다른 학교 글에 앉으면 같은 학교 사람에게는 그 칸과 셈이 빠진다 */
+  good(as(U.gc, `select public.gating_profile_save(null, 23, null, '{}', null, 'school')`), 'GC(서울대 남)도 「같은 학교 피하기」를 켠다');
+  const P6id = as(U.gp, `select public.gating_post_create('gwating', 2, false, 'any', null, '부산 과팅', 0)`).out;
+  ok(/^\d+$/.test(P6id), '(준비) GP(부산대 여)가 글을 연다', P6id);
+  const scP6 = as(U.gc, `select public.gating_apply(${P6id}, 'guest')`).out;
+  as(U.gp, `select public.gating_seat_answer(${scP6}, true)`);
+  eq([as(U.gb, `select count(*) from public.gating_seats_v where post_id = ${P6id} and nickname = 'gcho'`).out, as(U.gb, `select guest_joined from public.gating_posts_v where id = ${P6id}`).out,
+    as(U.gp, `select guest_joined from public.gating_posts_v where id = ${P6id}`).out],
+    ['0', '0', '1'], '🔴 (GT-13) 피하는 사람이 앉은 칸은 같은 학교 사람에게 안 보이고 · 그 사람의 셈(자리 수)에서도 빠진다(칸 수 = 셈 · R7 원칙) · 상관없는 사람에게는 그대로');
+  const sbP6 = as(U.gb, `select public.gating_apply(${P6id}, 'guest')`).out;
+  as(U.gp, `select public.gating_seat_answer(${sbP6}, true)`);
+  val(as(U.gb, `select count(*) from public.gating_seats_v where post_id = ${P6id} and nickname = 'gcho'`), 1, '… 같은 글에 함께 앉은 사람에게는 보인다(같은 팀 — 원래 아는 사이)');
+  bad(as(U.gs, `select public.gating_avoid_pair('${U.gs}', '${U.gc}')`), /permission denied/, '🔴 (GT-13 · synthesis 9절 4) 피하기 도우미(계정 번호 둘)는 학생이 못 부른다');
+  /* 자동 매칭도 피하는 짝을 맺지 않는다 · 맺어진 때 */
+  const qS = as(U.gs, `select public.gating_request_create(2, 'any', 'any')`).out;
+  const qC = as(U.gc, `select public.gating_request_create(2, 'any', 'any')`).out;
+  bad(svc(`select public.gating_commit_match(${qS}, ${qC})`), /avoided/, '🔴 (GT-13) 자동 매칭 확정도 피하는 짝을 거절한다(워커가 골라도)');
+  const qP = as(U.gp, `select public.gating_request_create(2, 'any', 'any')`).out;
+  const qA = as(U.ga, `select public.gating_request_create(2, 'any', 'any')`).out;
+  ok(/^\d+$/.test(svc(`select public.gating_commit_match(${qP}, ${qA})`).out), '(대조) 피하지 않는 짝은 맺어진다', [qP, qA]);
+  eq([as(U.gp, `select (matched_at is not null)::text from public.gating_requests_v where id = ${qP}`).out, as(U.ga, `select (matched_at is not null)::text from public.gating_requests_v where id = ${qA}`).out,
+    as(U.gs, `select coalesce(matched_at::text, '-') from public.gating_requests_v where id = ${qS}`).out], ['true', 'true', '-'],
+    '(GT-16) 맺어진 요청에 맺어진 때 — 기다리는 요청은 비어 있다');
+  /* 탈퇴하면 만든 코드가 지워진다 — 남의 글(P6 · 지워지지 않는다)에 걸린 코드로 잰다(글째 지워지는 줄은 표의 연쇄가 지운다) */
+  su(`insert into public.gating_join_codes (code, post_id, side, made_by) values ('forget${Date.now()}', ${P6id}, 'guest', '${U.gb}')`);
+  good(as(U.gb, `select public.social_forget_me()`), 'GB 가 탈퇴한다');
+  eq([su(`select count(*) from public.gating_join_codes where made_by = '${U.gb}'`).out, su(`select count(*) from public.gating_posts where id = ${P6id}`).out], ['0', '1'],
+    '🔴 (GT-11) 탈퇴하면 그 사람이 만든 부르기 코드가 지워진다(코드가 걸린 남의 글은 그대로)');
+}
+
+/* ============================================================ */
+console.log('\n[11] 지갑 P1 — 이번 주는 한국 주 · 다시 생기는 때 · 친구 초대 코드 · 환불 요청 (0014 · 재설계 R10 · W12·09·13 · D12·D13·D14)');
+{
+  /* W12 — 주 열쇠는 한국 시간(월요일 0시 = 일요일 UTC 15:00) */
+  const wk = (at) => su(`select public.social_week_key('${at}')`).out;
+  eq([wk('2026-12-27 14:59:59+00'), wk('2026-12-27 15:00:01+00')], ['2026-52', '2026-53'],
+    '🔴 (W12 · D12) 주는 한국 월요일 0시에 바뀐다 — 일요일 23:59:59(KST)는 지난주 · 월요일 00:00:01(KST)은 새 주');
+  bad(as(U.a, `select public.social_week_key(now())`), /permission denied/, '… 주 도우미는 서버만 부른다');
+  val(su(`select coalesce(string_agg(p.proname, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname in ('ticket_hold', 'ticket_settle', 'wallet_me') and p.prosrc not like '%social_week_key%'`), '',
+    '🔴 (W12) 이번 주 무료를 세는 세 함수(맡기기 · 정산 · 지갑)가 모두 한국 주 열쇠를 쓴다(하나라도 DB 시간대면 「월요일 0시에 다시」가 틀린다)');
+  ok(mk('w1', '부산대학교', 'wone', '사학과') === null && mk('w2', '부산대학교', 'wtwo', '사학과') === null
+    && mk('w3', '부산대학교', 'wthree', '사학과') === null && mk('w4', '부산대학교', 'wfour', '사학과') === null, '(준비) W1~W4 확인', null);
+  eq([as(U.w1, `select to_char((public.wallet_me() ->> 'week_resets_at')::timestamptz at time zone 'Asia/Seoul', 'ID HH24:MI:SS')`).out,
+    as(U.w1, `select ((public.wallet_me() ->> 'week_resets_at')::timestamptz - now() between interval '0' and interval '7 days')::text`).out], ['1 00:00:00', 'true'],
+    '🔴 (W12) 지갑에 「다시 생기는 때」 = 다음 한국 월요일 0시');
+  const tpW = as(U.w4, `select public.team_post_create(null, null, '값 있는 팀', '본문', '{기획}', 2, false, 7, 2, null, null, null)`).out;
+  as(U.w1, `select public.team_apply(${tpW}, null, null)`);
+  val(su(`select free_week = to_char(now() at time zone 'Asia/Seoul', 'IYYY-IW') from public.ticket_holds where user_id = '${U.w1}' and kind = 'team_apply'`), 't',
+    '… 무료로 맡긴 값의 주 열쇠가 한국 주다');
+  /* W09 — 초대 코드 */
+  const code1 = as(U.w1, `select public.invite_code_me()`).out;
+  eq([/^[A-HJ-NP-Z2-9]{6}$/.test(code1), as(U.w1, `select public.invite_code_me()`).out === code1, as(U.w2, `select public.invite_code_me()`).out !== code1], [true, true, true],
+    '🔴 (W09) 내 초대 코드 — 6자(0·O·1·I 없음) · 부를 때마다 같은 코드 · 사람마다 다르다');
+  const w1Before = tok(U.w1);
+  bad(as(U.w2, `select public.invite_use_code('ZZZZZZ')`), /not_found/, '없는 코드는 not_found');
+  bad(as(U.w1, `select public.invite_use_code('${code1}')`), /own_target/, '자기 코드는 못 쓴다');
+  good(as(U.w2, `select public.invite_use_code(' ${code1.toLowerCase()} ')`), 'W2 가 W1 의 코드를 넣는다(소문자 · 빈칸도 된다)');
+  eq(tok(U.w1) - w1Before, 10, '🔴 (W09 · D13) 초대한 사람(W1)에게 토큰 10');
+  bad(as(U.w2, `select public.invite_use_code('${code1}')`), /invite_used/, '… 한 사람 한 번');
+  su(`update public.members set verified_at = now() - interval '15 days' where user_id = '${U.w3}'`);
+  bad(as(U.w3, `select public.invite_use_code('${code1}')`), /invite_late/, '학교 확인 14일이 지나면 못 쓴다');
+  su(`update public.members set verified_at = now() where user_id = '${U.w3}'`);
+  for (let i = 0; i < 9; i++) {   // W2 + 아홉 = 열 번 — W3 이 열한 번째(경계)
+    const x = su(`insert into auth.users (email) values ('inv${i}@t.test') returning id`).out;
+    su(`insert into public.member_invites (invitee, inviter) values ('${x}', '${U.w1}')`);
+  }
+  const w1Mid = tok(U.w1);
+  good(as(U.w3, `select public.invite_use_code('${code1}')`), 'W3 도 코드를 넣는다');
+  eq(tok(U.w1), w1Mid, '🔴 (W09) 한 사람이 30일에 받는 초대 적립은 열 번까지 — 열한 번째는 줄만 남고 토큰은 안 들어온다');
+  bad(as(U.w2, `update public.members set invite_code = 'AAAAAA'`), /permission denied/, '학생이 초대 코드를 스스로 못 고친다');
+  /* W13 — 환불 요청(🔴 결제는 꺼진 채 — 주문은 운영자 눈으로 만들고 결제 함수·결제사는 부르지 않는다) */
+  const order = (id, k, st, tokens) => {
+    su(`insert into public.token_orders (id, user_id, pack, tokens, amount_krw, status, paid_at) values ('${id}', '${U[k]}', 'pack_s', ${tokens}, 3000, '${st}', now())`);
+    if (st === 'paid') svc(`select public.wallet_add('${U[k]}', ${tokens}, 0, 'buy', '${id}', 'buy:${id}')`);
+  };
+  order('ord_r10a', 'w3', 'paid', 30);
+  order('ord_r10b', 'w3', 'ready', 30);
+  bad(as(U.w4, `select public.order_refund_request('ord_r10a')`), /not_found/, '🔴 (W13) 남의 주문은 환불 요청을 못 한다');
+  bad(as(U.w3, `select public.order_refund_request('ord_r10b')`), /not_paid/, '… 결제되지 않은 주문은 not_paid');
+  const money0 = purse(['w3']), led0 = su(`select count(*) from public.token_ledger where user_id = '${U.w3}'`).out;
+  val(as(U.w3, `select public.order_refund_request('ord_r10a')`), 'requested', 'W3 가 산 토큰 그대로인 주문의 환불을 요청한다');
+  eq([as(U.w3, `select (refund_requested_at is not null)::text || '/' || status from public.token_orders where id = 'ord_r10a'`).out, purse(['w3']),
+    su(`select count(*) from public.token_ledger where user_id = '${U.w3}'`).out], ['true/paid', money0, led0],
+    '🔴 (W13) 요청은 때만 적는다 — 토큰·장부는 그대로(돌려주기는 운영자가 확인한 뒤 서버 order_refund)');
+  val(as(U.w3, `select public.order_refund_request('ord_r10a')`), 'already', '… 두 번 요청하면 already');
+  bad(as(U.w3, `update public.token_orders set refund_requested_at = now() where id = 'ord_r10a'`), /permission denied/, '🔴 학생이 요청 때를 직접 못 쓴다');
+  order('ord_r10c', 'w3', 'paid', 30);
+  su(`update public.wallets set paid = paid - 40 where user_id = '${U.w3}'`);
+  bad(as(U.w3, `select public.order_refund_request('ord_r10c')`), /used/, '🔴 (W13) 산 토큰이 줄어든 주문은 거절(used — 산 토큰 그대로일 때만)');
+  su(`update public.wallets set paid = paid + 40 where user_id = '${U.w3}'`);
+  order('ord_r10d', 'w3', 'paid', 30);
+  order('ord_r10e', 'w3', 'paid', 30);
+  val(as(U.w3, `select public.order_refund_request('ord_r10c')`), 'requested', '둘째 요청');
+  val(as(U.w3, `select public.order_refund_request('ord_r10d')`), 'requested', '셋째 요청');
+  bad(as(U.w3, `select public.order_refund_request('ord_r10e')`), /rate:refunds/, '🔴 (W13) 환불 요청은 한 시간에 세 번까지');
 }
 
 console.log(fail ? `\n❌ 실패 ${fail}건 (전체 ${count}항목)\n` : `\n✅ 커뮤니티 서버 표 검증 전부 통과 (${count}항목)\n`);

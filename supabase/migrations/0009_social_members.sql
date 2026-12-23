@@ -629,6 +629,8 @@ create or replace view public.my_blocks_v with (security_barrier = true) as
   select b.id, b.label, b.created_at from public.member_blocks b where b.blocker = auth.uid();
 
 -- 내 방 목록 — 마지막 말 한 줄 · 안 읽은 수
+-- 🔴 0014(커뮤니티 재설계 R10)가 이 창의 끝에 칸을 더한다(muted · last_deleted) — 이 파일을 그 뒤에 다시 넣어도 되게 먼저 지우고 만든다(아래 room_members_v 와 같은 수법)
+drop view if exists public.rooms_v;
 create or replace view public.rooms_v with (security_barrier = true) as
   select r.id, r.kind, r.ref_id, r.title, r.created_at, r.closed_at, me.no as my_no, me.side as my_side,
     (select count(*) from public.room_members x where x.room_id = r.id and x.left_at is null) as people,
@@ -653,6 +655,8 @@ create or replace view public.room_members_v with (security_barrier = true) as
   from public.room_members m
   where public.in_room(m.room_id);
 
+-- 🔴 0014(커뮤니티 재설계 R10)가 이 창의 끝에 칸(deleted)을 더하고 지운 말의 본문을 비운다 — 이 파일을 그 뒤에 다시 넣어도 되게 먼저 지우고 만든다
+drop view if exists public.room_messages_v;
 create or replace view public.room_messages_v with (security_barrier = true) as
   select m.id, m.room_id, m.sender_no, m.body, m.created_at, (m.sender = auth.uid()) as mine
   from public.room_messages m

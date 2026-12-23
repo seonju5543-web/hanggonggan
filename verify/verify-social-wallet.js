@@ -73,7 +73,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
         ['cwallet', '지갑', false, 'cwallet-h', false], '🔴 「지갑 전체」를 누르면 시트가 내려가고 지갑 전체 화면이 열린다(제목에 초점 · 아래 탭은 보인다)');
     }
     const wtext = await page.innerText('#cwallet-body');
-    ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /이번 주 무료/.test(wtext) && /팀 지원\s*매주 2번\s*0번 남음/.test(wtext.replace(/\n+/g, ' ')), '잔액과 이번 주 무료 횟수(종류마다 · 남은 횟수)가 보인다', wtext.slice(0, 300));
+    ok(/30\s*토큰/.test(wtext.replace(/\n/g, ' ')) && /이번 주 무료/.test(wtext) && /팀 지원\s*(?:월요일 0시에 다시|\d+시간 뒤 다시)\s*0번 남음/.test(wtext.replace(/\n+/g, ' ')) && !/매주/.test(wtext),
+      '잔액과 이번 주 무료 횟수(종류마다 · 남은 횟수)가 보인다 · (R10 · W12) 다 쓴 줄엔 다시 생기는 때(「월요일 0시에 다시」 — 하루 안이면 「n시간 뒤 다시」) · 「매주 n번」은 없다', wtext.slice(0, 300));
     /* (R8 검토 ③) 같은 묶음은 지갑 시트와 지갑 전체에서 같은 이름이다 — 지갑 전체만 「이번 주 무료 신청」이었다(묶음에 신청이 아닌 「과팅 글 열기」도 든다 · 사양 W11·W15 「이번 주 무료」).
        묶음 머리 글자를 통째로 견준다(옛 정규식 /이번 주 무료 신청/ 보다 엄격하다 — 한쪽만 바꾸면 빨갛다) */
     eq([sheetHeads, await page.$$eval('#cwallet-body > h3.sc-h', (els) => els.map((e) => e.textContent.trim()))], [['이번 주 무료', '토큰 받는 법'], ['이번 주 무료', '토큰 받는 법', '내역']],
@@ -528,18 +529,29 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
         ['review.write', 'BUTTON', '하루 2번까지', '+15', false, true],
         ['link.tip', 'BUTTON', '', '+10', false, true],
         ['post.best', 'BUTTON', '하루 1번까지', '+10', false, true],
+        ['invite', 'BUTTON', '', '+10', false, true],
         ['map.review_visit', 'BUTTON', '하루 3번 · 오늘 1번', '+5', false, true],
         ['fix.report', 'BUTTON', '', '+3', false, true],
         ['review.read_share', 'DIV', '하루 20번 · 오늘 2번', '+1', false, false],
         ['answer.accepted', 'BUTTON', '오늘 다 받았어요', '+3', true, true],
         ['verify.done', 'DIV', '받았어요', '+30', true, false],
-      ], '🔴 (W05) 받는 법 줄 — 지금 더 받을 수 있는 것(토큰 많은 순) → 오늘 다 받았어요 → 받았어요 · 「하루 n번 · 오늘 m번」(오늘 0번은 「하루 n번까지」) · 남이 해 주는 것·받았어요는 누르지 않는 줄 · 길 없는 규칙(가게 리뷰)·초대(W09 전)·첫 로그인·새 규칙은 줄이 없다');
+      ], '🔴 (W05) 받는 법 줄 — 지금 더 받을 수 있는 것(토큰 많은 순) → 오늘 다 받았어요 → 받았어요 · 「하루 n번 · 오늘 m번」(오늘 0번은 「하루 n번까지」) · 남이 해 주는 것·받았어요는 누르지 않는 줄 · 길 없는 규칙(가게 리뷰)·첫 로그인·새 규칙은 줄이 없다 · (R10 · W09) 친구 초대는 누르는 줄(초대 시트)');
       eq(top3, ['win.proof', 'review.write', 'link.tip'], '… 지갑 시트는 지금 할 수 있는 셋만(누를 길이 있고 오늘 더 받을 수 있는 것 · 값 큰 차례)');
-      eq(await page.evaluate(() => document.querySelectorAll('#cwallet-body .sc-subact [data-sc="invite-open"]').length), 1, '… 「나를 초대한 친구 적기」는 받는 법 밑 작은 글자 단추(학교 확인 뒤 14일 안 · 넓은 단추는 없앴다)');
+      /* (R10 · W09) 「나를 초대한 친구 적기」(닉네임)는 없앴다 — 받는 쪽 길은 초대 시트 맨 밑 작은 글자 단추 「받은 코드 넣기」(학교 확인 뒤 14일 안) */
+      const inviteSheet = async () => {
+        await page.click('#cwallet-body [data-sc="earn"][data-key="invite"]');
+        await page.waitForTimeout(700);
+        const v = await page.evaluate(() => [((document.querySelector('#detail-sheet.show .sheet-title') || {}).textContent || '').trim(), document.querySelectorAll('#detail-sheet .sc-subact [data-sc="invite-enter"]').length]);
+        await closeIt();
+        return v;
+      };
+      const in14 = [await page.evaluate(() => document.querySelectorAll('#cwallet-body [data-sc="invite-open"]').length), await inviteSheet()];
       st.member = Object.assign({}, st.member, { verified_at: new Date(Date.now() - 20 * 86400000).toISOString() });
       await page.evaluate(async () => { await scLoadMe(); await scDrawWalletPage({ quiet: true }); });
       await page.waitForTimeout(600);
-      eq(await page.evaluate(() => document.querySelectorAll('#cwallet-body [data-sc="invite-open"]').length), 0, '… 14일이 지나면 그 단추도 없다(서버 invite_late — 할 수 없는 줄은 숨김)');
+      const late = await inviteSheet();
+      eq([in14, late], [[0, ['친구 초대', 1]], ['친구 초대', 0]],
+        '🔴 (R10 · W09) 닉네임 적기 단추는 없다 · 「친구 초대」 줄 → 초대 시트 맨 밑 「받은 코드 넣기」(학교 확인 뒤 14일 안) · 14일이 지나면 그 단추는 없다(서버 invite_late — 할 수 없는 줄은 숨김 · 초대하는 길은 그대로)', [in14, late]);
       st.member = Object.assign({}, st.member, { verified_at: now });
       await page.evaluate(() => scLoadMe());
       /* 누르면 그 일 — 방문 인증 리뷰 → 영수증이 골라진 인증 시트 · 합격 후기 작성 → (합격 인증이 없으니) 합격 인증 올리기 시트 · 채택된 답변 → 게시판 탭 질문게시판 · 베스트 글 → 인기 */

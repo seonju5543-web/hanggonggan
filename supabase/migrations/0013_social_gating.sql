@@ -559,6 +559,8 @@ create or replace view public.gating_posts_v with (security_barrier = true) as
 
 -- 자리 — 앉은 사람은 그 글을 보는 모두에게 · 신청은 주선자와 본인에게만 · 초대는 부른 사람과 본인에게만.
 -- 소개·태그·사진은 ② 의 조건을 채울 때만 나간다.
+-- 🔴 0014(커뮤니티 재설계 R10)가 이 창의 끝에 칸(expires_at)을 더하고 피하기 조건을 넣는다 — 이 파일을 그 뒤에 다시 넣어도 되게 먼저 지우고 만든다(위 gating_posts_v 와 같은 수법)
+drop view if exists public.gating_seats_v;
 create or replace view public.gating_seats_v with (security_barrier = true) as
   select s.id, s.post_id, s.side, s.status, m.nickname, m.school, m.dept, g.class_year, (s.user_id = auth.uid()) as mine,
     public.gating_can_open(s.user_id) as opened,
@@ -578,6 +580,8 @@ create or replace view public.gating_seats_v with (security_barrier = true) as
       or (s.status = 'applied' and p.author = auth.uid())
       or (s.status = 'invited' and s.invited_by = auth.uid()));
 
+-- 🔴 0014(커뮤니티 재설계 R10)가 이 창의 끝에 칸(matched_at)을 더한다 — 위와 같은 까닭으로 먼저 지우고 만든다
+drop view if exists public.gating_requests_v;
 create or replace view public.gating_requests_v with (security_barrier = true) as
   select r.id, r.headcount, r.want_school, r.when_pref, r.status, r.created_at, r.expires_at,
     (select x.room_id from public.gating_matches x where x.req_a = r.id or x.req_b = r.id limit 1) as room_id

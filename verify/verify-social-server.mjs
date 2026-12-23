@@ -58,6 +58,12 @@ say('■ 짝 고르기 (pairRequests)');
   ok(pair([r(1, { status: 'cancelled' }), r(2, { gender: '여', dept: '영문' })]).length === 0, '취소된 요청은 뺀다');
   ok(pair([r(1), r(2, { gender: '여', dept: '영문', user_id: 'u1' })]).length === 0, '같은 사람의 요청 둘은 안 맺는다');
   ok(pair([r(1, { gender: null }), r(2, { gender: '여', dept: '영문' })]).length === 0, '성별을 안 적은 요청은 안 맺는다');
+  /* 🔴 피하기(0014 · 재설계 R10 · GT-13 · D22) — 같은 학교이고 둘 중 하나가 「같은 학교 피하기」면 맺지 않는다 */
+  const av = (rs, avoids) => W.pairRequests(rs, [], [], undefined, avoids);
+  ok(av([r(1), r(2, { gender: '여', dept: '영문' })], [{ user_id: 'u1', avoid: 'school' }]).length === 0, '🔴 같은 학교 피하기를 켠 사람은 같은 학교 사람과 안 맺는다');
+  ok(av([r(1), r(2, { gender: '여', dept: '영문' })], [{ user_id: 'u2', avoid: 'school' }]).length === 0, '… 상대가 켰어도 안 맺는다(양쪽)');
+  ok(av([r(1), r(2, { gender: '여', dept: '영문', school: '한국외국어대학교' })], [{ user_id: 'u1', avoid: 'school' }]).length === 1, '… 다른 학교와는 맺는다');
+  ok(av([r(1), r(2, { gender: '여', dept: '영문' })], [{ user_id: 'u1', avoid: 'dept' }]).length === 1, '같은 학과 피하기 — 같은 학교 다른 과와는 맺는다');
 
   /* 점수 — 인원 같음 +2 · 같은 학교 +1 · 같은 시간대 +1. 먼저 온 요청이 가장 좋은 짝을 고른다 */
   const three = pair([r(1), r(2, { gender: '여', dept: '영문', headcount: 4 }), r(3, { gender: '여', dept: '영문', headcount: 3 })]);

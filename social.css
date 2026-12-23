@@ -909,3 +909,77 @@ button.sc-wboard:active { color: var(--accent); transition-duration: 0s; }
 .sc-pack-won { flex: none; font-size: var(--t-md); font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
 .sc-pack-need { margin: 0 0 var(--space-8); }
 .sc-pack-need[hidden] { display: none; }
+
+/* ============================================================
+   재설계 R10 — P1 서버 연결(0014 나머지 · 2026-12-23) — 색·간격·둥글기는 토큰만(verify/ui-tone.mjs)
+   ============================================================ */
+/* 팀 모집 — 역할마다 자리(RC-09 · 「디자인 0/1」 · 다 찬 역할은 회색) · 진행 칩(RC-10) · 믿을 만한가 칩(RC-14) · 「지원 6 · 5명 확인」 · 「팀장이 봤어요」 · 빈자리(RC-13) */
+.tm-seat b { font-weight: 800; color: var(--text); }
+.tm-seat.full { color: var(--text-weak); background: var(--surface-2); }
+.tm-mode { color: var(--text-sub); }
+.tm-trust { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-4) 0 0; }
+.tm-trust .sc-tag { margin-right: 0; }
+.tm-apply-n { margin: var(--space-8) 0 0; font-size: var(--t-sm); color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.tm-seen { display: block; margin-top: var(--space-2); font-size: var(--t-xs); font-weight: 600; color: var(--green); }
+.tm-gap { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-4) 0 0; font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); }
+.tm-gap .btn-link { font-size: var(--t-sm); }
+/* 쓰기 — 역할마다 몇 명(−/+ · 44px 누름 자리) */
+.tm-needs { display: flex; flex-direction: column; }
+.tm-need-row { display: flex; align-items: center; gap: var(--space-8); min-height: calc(var(--space-40) + var(--space-4)); border-bottom: 1px solid var(--line); }
+.tm-need-row:last-child { border-bottom: 0; }
+.tm-need-role { flex: 1; min-width: 0; font-size: var(--t-md); font-weight: 600; color: var(--text); }
+.tm-need-n { min-width: calc(var(--space-32) + var(--space-4)); font-size: var(--t-md); font-weight: 800; color: var(--text); text-align: center; font-variant-numeric: tabular-nums; }
+.tm-step { display: inline-flex; align-items: center; justify-content: center; width: calc(var(--space-40) + var(--space-4)); height: calc(var(--space-40) + var(--space-4)); padding: 0;
+  border: 0; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--t-lg); font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tm-step:active { color: var(--accent); transition-duration: 0s; }
+.tm-step[aria-disabled="true"] { color: var(--text-weak); cursor: default; }
+.tm-crefs { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: var(--space-4) 0; }
+
+/* 대화 — 끈 방(CH-10 · 종 빗금 · 채우지 않은 회색 알약) · 읽음 「1」(CH-07 · 내 풍선 왼쪽 위 · 글자가 아니라 속성이라 낭독기가 말을 다시 읽지 않는다) · 지운 말(CH-13) */
+.sc-room-mute { display: inline-flex; flex: none; align-self: center; color: var(--text-weak); }
+.sc-room-mute svg { width: var(--space-16); height: var(--space-16); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.sc-room-unread.muted { background: none; color: var(--text-sub); box-shadow: inset 0 0 0 1px var(--line); }
+.sc-msg.me[data-unread] { position: relative; }
+.sc-msg.me[data-unread]::before { content: attr(data-unread); position: absolute; right: calc(100% + var(--space-4)); bottom: var(--space-2); font-size: var(--t-2xs); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sc-msg-body.deleted { color: var(--text-sub); font-size: var(--t-sm); }
+.sc-msg.me .sc-msg-body.deleted { color: var(--surface-2); }
+/* 시스템 줄 접기(CH-08 · 「외 n」) */
+.sc-sys-more summary { cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.sc-sys-more summary::-webkit-details-marker { display: none; }
+.sc-sys-more summary::after { content: ' ⌄'; color: var(--text-weak); }
+.sc-sys-more p { margin: var(--space-2) 0 0; }
+/* 약속(CH-09) — 머리 칩(원래 글 띠 아래 · 늘 머리에) · 말 흐름 카드(정한 사람 쪽) · 입력 줄 왼쪽 ＋(CH-16) */
+.sc-room-plan[hidden] { display: none; }
+.sc-room-plan { padding: var(--space-4) var(--space-20) var(--space-8); }
+.sc-plan-chip { display: inline-flex; align-items: center; gap: var(--space-4); min-height: calc(var(--space-32) + var(--space-4)); padding: 0 var(--space-12); border: 0; border-radius: var(--radius-pill);
+  background: var(--surface-2); color: var(--text); font: inherit; font-size: var(--t-sm); font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; max-width: 100%; }
+.sc-plan-chip.none { color: var(--text-sub); }
+.sc-plan-chip:active { color: var(--accent); transition-duration: 0s; }
+.sc-plan-item { align-self: flex-start; max-width: 82%; }
+.sc-plan-item.me { align-self: flex-end; }
+.sc-plan-card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); padding: var(--space-8) var(--space-12); border-radius: var(--radius-sm);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--t-sm); color: var(--text); }
+.sc-plan-card b { font-weight: 800; color: var(--accent); }
+.sc-plan-card.old { color: var(--text-weak); }
+.sc-plan-card.old b { color: var(--text-weak); }
+.sc-plan-safe { margin-top: var(--space-4); font-size: var(--t-xs); color: var(--text-sub); }
+.sc-plan-safe summary { cursor: pointer; font-weight: 700; }
+.sc-plan-safe ul { padding-left: var(--space-16); line-height: 1.6; }
+.sc-plan-big { margin: var(--space-8) 0 var(--sp-2); font-size: var(--t-lg); font-weight: 700; color: var(--text); }
+.sc-plus { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--space-40); height: var(--space-40); padding: 0; border: 0; border-radius: var(--radius-pill);
+  background: var(--surface-2); color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-plus svg { width: var(--space-20); height: var(--space-20); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; display: block; }
+.sc-plus:active { color: var(--accent); transition-duration: 0s; }
+
+/* 과팅 — 신청·초대 칸의 답 기한(GT-10) */
+.gt-cell-due { display: block; font-size: var(--t-2xs); font-weight: 600; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+
+/* 지갑 — 다시 생기는 때(W12) · 초대 코드(W09) · 산 것(W13) · 충전 시트 환불 줄(W14) */
+.sc-free-again { color: var(--text-sub); }
+.sc-invite-code { margin: var(--space-8) 0 var(--sp-2); text-align: center; }
+.sc-invite-code b { display: inline-block; padding: var(--space-8) var(--space-16); border-radius: var(--radius-sm); background: var(--surface-2); font-size: var(--t-xl); font-weight: 800;
+  letter-spacing: 0.12em; color: var(--text); font-variant-numeric: tabular-nums; }
+.sc-invite-n { margin: var(--space-8) 0 0; font-size: var(--t-xs); color: var(--text-sub); text-align: center; font-variant-numeric: tabular-nums; }
+.sc-order .sc-order-state { display: flex; flex-direction: column; align-items: flex-end; flex: none; gap: var(--space-2); font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
+.sc-order .sc-order-state .btn-link { font-size: var(--t-xs); }
+.sc-pack-refund { margin: 0 0 var(--space-8); font-size: var(--t-xs); color: var(--text-sub); text-align: center; }

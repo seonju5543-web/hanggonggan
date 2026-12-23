@@ -287,14 +287,14 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       return [tmDue(h(22.2)).text, /^\d+\.\d+\([^)]+\) \d\d:\d\d까지$/.test(tmDue(h(72)).text), tmDue(h(0.68)).text, tmDue(h(-1)).text, tmDue(h(22.2), true).text, tmDue(h(22.2)).soon, tmDue(h(72)).soon,
         w({ status: 'cancelled', ended_by: 'post', incoming: false }), w({ status: 'cancelled', ended_by: 'sender', incoming: false }), w({ status: 'cancelled', ended_by: null, incoming: false }),
         w({ status: 'expired', incoming: false, held_free: true, held_tokens: 0, created_at: new Date().toISOString() }), w({ status: 'expired', incoming: false, held_free: true, held_tokens: 0, created_at: h(-24 * 8) }),
-        [tmIsoWeek('2026-12-28T00:30:00Z'), tmIsoWeek('2026-12-27T23:30:00Z'), tmIsoWeek('2021-01-03T12:00:00Z'), tmIsoWeek('2020-12-31T12:00:00Z')],
+        [tmIsoWeek('2026-12-28T00:30:00Z'), tmIsoWeek('2026-12-27T23:30:00Z'), tmIsoWeek('2026-12-27T14:59:59Z'), tmIsoWeek('2026-12-27T15:00:01Z'), tmIsoWeek('2021-01-03T12:00:00Z'), tmIsoWeek('2021-01-03T15:30:00Z'), tmIsoWeek('2020-12-31T12:00:00Z')],
         w({ status: 'declined', reason: 'schedule', incoming: false }), w({ status: 'declined', reason: 'none', incoming: false }),
         w({ status: 'accepted', incoming: false }), w({ status: 'expired', incoming: true, held_tokens: null }), w({ status: 'declined', reason: 'filled', incoming: true }), w({ status: 'cancelled', ended_by: 'post', incoming: true }),
         w({ status: 'cancelled', ended_by: 'sender', incoming: true })];
     }), ['22시간 남음', true, '40분 남음', '기한 지남', '22시간 안에 답', true, false,
-      '글이 마감됨 · 토큰 3 돌아옴', '거둠 · 토큰 3 돌아옴', '끝남 · 토큰 3 돌아옴', '답 없음 · 무료 1번 돌아옴', '답 없음', ['2026-53', '2026-52', '2020-53', '2020-53'], '거절됨 · 일정이 안 맞아요', '거절됨',
+      '글이 마감됨 · 토큰 3 돌아옴', '거둠 · 토큰 3 돌아옴', '끝남 · 토큰 3 돌아옴', '답 없음 · 무료 1번 돌아옴', '답 없음', ['2026-53', '2026-53', '2026-52', '2026-53', '2020-53', '2021-1', '2020-53'], '거절됨 · 일정이 안 맞아요', '거절됨',
       '팀 합류', '기한 지남', '거절함 · 자리가 찼어요', '마감으로 끝남', '상대가 거둠'],
-      '🔴 (RC-04) 기한 — 하루 넘으면 「12.09(화) 14:20까지」 · 하루 안 「22시간 남음」(빨강) · 한 시간 안 「40분 남음」 · 받은 쪽 「22시간 안에 답」 / 끝난 낱말 — 글 마감 「글이 마감됨」(「거둔」 아님) · 거둠 · 옛 줄 「끝남」 · 무료면 「무료 1번」(🔴 이번 주에 보낸 것만 — 서버는 맡긴 주에 끝나야 횟수를 되돌린다 · UTC ISO 주) · 거절 까닭 · 받은 쪽 「기한 지남」(돌아온 값 말 없음) · 「거절함」 · 「마감으로 끝남」 · 「상대가 거둠」');
+      '🔴 (RC-04) 기한 — 하루 넘으면 「12.09(화) 14:20까지」 · 하루 안 「22시간 남음」(빨강) · 한 시간 안 「40분 남음」 · 받은 쪽 「22시간 안에 답」 / 끝난 낱말 — 글 마감 「글이 마감됨」(「거둔」 아님) · 거둠 · 옛 줄 「끝남」 · 무료면 「무료 1번」(🔴 이번 주에 보낸 것만 — 서버는 맡긴 주에 끝나야 횟수를 되돌린다 · 🔴 (R10 · W12) 한국 ISO 주 — 일요일 23:59:59 KST 는 지난주 · 월요일 0시 KST 부터 새 주(서버 social_week_key 와 같다)) · 거절 까닭 · 받은 쪽 「기한 지남」(돌아온 값 말 없음) · 「거절함」 · 「마감으로 끝남」 · 「상대가 거둠」');
     /* 모집 글 쓰기 — 지원 값을 올리는 사람이 정한다 · (R3 · S7) 가운데 쓰기 알약 「모집 글 쓰기」 → 쓰기 화면 */
     await page.waitForTimeout(2700);   // 앞 알림이 내려가야 쓰기 알약이 보인다(알림이 떠 있는 동안은 숨는다)
     eq(await page.evaluate(() => (document.getElementById('sc-fab') || {}).textContent), '모집 글 쓰기', '(R3) 팀 모집 탭의 쓰기 알약은 「모집 글 쓰기」');
@@ -303,9 +303,20 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
     eq(await page.$$eval('#tm-price .chip', (c) => c.map((x) => x.textContent.trim() + (x.classList.contains('active') ? '*' : ''))),
       ['값 없음', '토큰 1', '토큰 2*', '토큰 3', '토큰 5', '토큰 10', '토큰 15', '토큰 20'], '🔴 값 고르기 — 0 부터 서버가 준 위(20)까지 · 처음 골라 둔 값도 서버 표의 것(2)');
     {
-      /* 칩도 쓰던 글처럼 남는다(S7 · RC-07) — 역할 · 몇 명 · 값을 고르고 X 로 닫았다 다시 열면 그대로(이 기기 메모리에만) · 모집 글·과팅·카드의 칸은 링크까지 막는다(strict) */
+      /* 칩도 쓰던 글처럼 남는다(S7 · RC-07) — 역할 · 몇 명 · 값을 고르고 X 로 닫았다 다시 열면 그대로(이 기기 메모리에만) · 모집 글·과팅·카드의 칸은 링크까지 막는다(strict).
+         (재설계 R10 · RC-09) 몇 명은 역할마다 — 역할을 고르기 전에는 옛 「몇 명」 칩 한 줄 · 역할을 고르면 그 자리가 「역할마다 몇 명」(역할마다 −/+ · 1명부터 · − 는 1에서 꺼진 꼴) */
+      const needs0 = await page.evaluate(() => [!!document.querySelector('#tm-needs-row #tm-need'), !!document.querySelector('#tm-needs-row .tm-needs')]);
       await page.click('#tm-roles .chip[data-v="디자인"]');
-      await page.click('#tm-need .chip[data-v="3"]');
+      await page.waitForTimeout(100);
+      const needRows = () => page.evaluate(() => [...document.querySelectorAll('#tm-needs-row .tm-need-row')].map((r) => [r.querySelector('.tm-need-role').textContent, r.querySelector('.tm-need-n').textContent,
+        r.querySelector('[data-d="-1"]').getAttribute('aria-disabled'), r.querySelector('[data-d="1"]').getAttribute('aria-label')]));
+      const needs1 = [await page.evaluate(() => !!document.querySelector('#tm-needs-row #tm-need')), await needRows()];
+      await page.click('#tm-needs-row [data-tm="need-step"][data-role="디자인"][data-d="1"]');
+      await page.click('#tm-needs-row [data-tm="need-step"][data-role="디자인"][data-d="1"]');
+      await page.waitForTimeout(150);   // 낭독기 줄은 40ms 뒤에 채운다(scSay)
+      const needs3 = [await needRows(), await page.evaluate(() => [(document.getElementById('sc-live') || {}).textContent, document.activeElement && document.activeElement.matches('[data-tm="need-step"][data-role="디자인"][data-d="1"]')])];
+      eq([needs0, needs1, needs3], [[true, false], [false, [['디자인', '1명', 'true', '디자인 한 명 더']]], [[['디자인', '3명', null, '디자인 한 명 더']], ['디자인 3명', true]]],
+        '🔴 (R10 · RC-09) 역할을 고르기 전엔 「몇 명」 칩 · 역할을 고르면 「역할마다 몇 명」(그 역할 1명 · − 는 꺼진 꼴) · + 두 번 → 3명(낭독기에도 · 초점은 누른 + 그대로 — 줄을 다시 그려도)', [needs0, needs1, needs3]);
       await page.click('#tm-price .chip[data-v="5"]');
       await page.fill('#tm-body-in', '포트폴리오 https://example.com 보고 연락 주세요');
       const strict = await page.evaluate(() => [!document.getElementById('tm-body-in-contact').hidden, document.getElementById('tm-body-in-contact').textContent]);
@@ -313,8 +324,9 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       await page.waitForTimeout(400);
       await page.click('#sc-fab');
       await page.waitForTimeout(400);
-      eq([strict, await page.evaluate(() => [[...document.querySelectorAll('#tm-roles .chip.active')].map((c) => c.dataset.v), scPicked('tm-need'), scPicked('tm-price'), document.getElementById('tm-roles').getAttribute('role'), document.getElementById('tm-roles').getAttribute('aria-label')])],
-        [[true, '연락처·링크는 적을 수 없어요'], [['디자인'], '3', '5', 'group', '찾는 역할']], '🔴 모집 글 칸은 링크까지 막는다(서버 strict) · 고른 칩(역할 · 몇 명 · 값)은 X 로 닫았다 열어도 그대로 · 칩 묶음에 이름(role=group)');
+      eq([strict, await page.evaluate(() => [[...document.querySelectorAll('#tm-roles .chip.active')].map((c) => c.dataset.v), [...document.querySelectorAll('#tm-needs-row .tm-need-row')].map((r) => r.textContent.replace(/\s+/g, ' ').trim()),
+        scPicked('tm-price'), document.getElementById('tm-roles').getAttribute('role'), document.getElementById('tm-roles').getAttribute('aria-label')])],
+        [[true, '연락처·링크는 적을 수 없어요'], [['디자인'], ['디자인 − 3명 +'], '5', 'group', '찾는 역할']], '🔴 모집 글 칸은 링크까지 막는다(서버 strict) · 고른 칩(역할 · 역할마다 몇 명 · 값)은 X 로 닫았다 열어도 그대로 · 칩 묶음에 이름(role=group)');
     }
     {
       /* (RC-07) 역할은 6개까지 — 일곱째는 켜지지 않고 「6개까지」(낭독기에도) · 하나 끄면 줄이 숨는다 */
@@ -367,7 +379,10 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
     await page.click('#sc-write-go');
     await page.waitForTimeout(700);
     eq(lastRpc('team_post_create') && [lastRpc('team_post_create').body.p_price, Object.keys(lastRpc('team_post_create').body).sort()],
-      [5, ['p_activity_id', 'p_activity_title', 'p_body', 'p_days', 'p_need', 'p_price', 'p_roles', 'p_same_school', 'p_title']], '🔴 모집 글 쓰기가 내가 고른 값(5)을 보낸다 · 보내는 칸은 정해진 것뿐');
+      [5, ['p_activity_id', 'p_activity_title', 'p_area', 'p_body', 'p_days', 'p_mode', 'p_need', 'p_needs', 'p_price', 'p_roles', 'p_same_school', 'p_title']], '🔴 모집 글 쓰기가 내가 고른 값(5)을 보낸다 · 보내는 칸은 정해진 것뿐((R10) 역할마다 몇 명 · 진행 · 지역이 더해졌다)');
+    eq(lastRpc('team_post_create') && ['p_roles', 'p_needs', 'p_need', 'p_mode', 'p_area'].map((k) => lastRpc('team_post_create').body[k]),
+      [['기획', '디자인', '개발', '영상', '발표', '자료조사'], [1, 3, 1, 1, 1, 1], 8, null, null],
+      '🔴 (R10 · RC-09) 역할마다 몇 명이 역할과 같은 차례로 나간다(디자인 3 · 나머지 1) · 총원은 그 합(8 — 서버도 합으로 다시 센다) · 진행을 안 골랐으면 진행·지역 없음');
     eq(lastRpc('team_post_create') && [lastRpc('team_post_create').body.p_activity_id, lastRpc('team_post_create').body.p_activity_title, lastRpc('team_post_create').body.p_days, lastRpc('team_post_create').body.p_roles.length],
       [picked && picked.id, picked && picked.title, 7, 6], '🔴 (RC-07) 커뮤니티에서 고른 공고(번호 · 앱 자료의 이름)와 고른 마감(「7일」 → 7) · 역할 6개가 그대로 나간다');
     eq(await page.evaluate(async () => { tmCardFoot({ id: 'act-1' }); await new Promise((r) => setTimeout(r, 400)); return tmCardFoot({ id: 'act-1' }); }), '팀원 모집 2', '공고 카드 아랫줄 — 그 공고의 모집 글 수');

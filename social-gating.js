@@ -88,9 +88,14 @@ const gt = {
   listSeq: 0,          // 목록을 받는 차례 — 칩을 빨리 바꿔도 늦게 온 옛 목록이 새 목록을 덮지 않게
   closed: {},          // 이 기기에서 닫은 내 글의 마지막 사본(GT-17 — 닫힌 글은 창에서 사라진다 · 「닫힌 글이에요」 · 같은 조건으로 다시 열기)
 };
-function gtReset() { gt.me = null; gt.meLoaded = false; gt.posts = null; gt.more = false; gt.mine = null; gt.requests = null; gt.reqAt = 0; gt.post = null; gt.seats = []; gt.jump = null; gt.err = {}; gt.at = 0; gt.filter = { mode: '', size: '', when: '' }; gt.all = 0; gt.closed = {}; }
+function gtReset() { gt.join = null; gt.me = null; gt.meLoaded = false; gt.posts = null; gt.more = false; gt.mine = null; gt.requests = null; gt.reqAt = 0; gt.post = null; gt.seats = []; gt.jump = null; gt.err = {}; gt.at = 0; gt.filter = { mode: '', size: '', when: '' }; gt.all = 0; gt.closed = {}; }
 /* my_invited — 내 자리가 초대로 생겼나(0014 · R7). 내가 거절한 초대(다시 신청할 수 있다)와 주선자가 거절한 신청(같은 글에 다시 못 낸다 · D23)을 가른다 */
-const GT_POST_COLS = 'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting,my_invited';
+/* (재설계 R10 · 0014) my_expires_at — 내 신청·초대의 답 기한(72시간 · GT-10) · my_ended — 내 자리가 왜 끝났나(expired 답이 없어 돌아옴 · host 거절됨 · self 내가 거절 · match 성사로 끝남) ·
+   🔴 켜는 날 0014 필수(옛 서버는 칸이 없어 400) · 둘 다 '나'에 대한 칸 — 모두에게 보이는 칸은 늘지 않는다(GT-19 미리 보기 그대로) */
+const GT_POST_COLS = 'id,nickname,school,dept,gender,mode,size,open_mates,when_pref,area,body,price,status,created_at,expires_at,mine,host_joined,guest_joined,my_status,my_side,my_seat,room_id,waiting,my_invited,my_expires_at,my_ended';
+/* 답 기한 글자 — 「12.25 14:20」(GT-10 · 막대 · 내 과팅 · 신청 칸 · 신청 시트) */
+function gtDue(t) { const d = new Date(t); return Number.isNaN(d.getTime()) ? '' : `${d.getMonth() + 1}.${gtPad(d.getDate())} ${gtPad(d.getHours())}:${gtPad(d.getMinutes())}`; }
+const GT_SEAT_TTL_MS = 72 * 3600000;   // 신청·초대 답 기한(서버 0014 gating_apply · gating_invite — 팀 지원과 같은 72시간 · D10)
 
 async function gtLoadMe() {
   const res = await scRpc('gating_me');
@@ -150,7 +155,7 @@ function gtToAnswer(list) {
   return (list || []).reduce((n, p) => n + (p && gtOpen(p) ? (p.my_status === 'invited' ? 1 : 0) + (p.mine ? Math.max(0, Math.floor(Number(p.waiting) || 0)) : 0) : 0), 0);
 }
 async function gtLoadRequests() {
-  const res = await scList('gating_requests_v', 'select=id,headcount,want_school,when_pref,status,created_at,expires_at,room_id&order=id.desc&limit=10');
+  const res = await scList('gating_requests_v', 'select=id,headcount,want_school,when_pref,status,created_at,expires_at,room_id,matched_at&order=id.desc&limit=10');
   gt.err.requests = res.ok ? null : res;
   gt.requests = res.ok && Array.isArray(res.json) ? res.json : [];
   gt.reqAt = res.ok ? Date.now() : 0;
@@ -178,6 +183,8 @@ function gtRel(p) {
   if (p.my_status === 'joined') return p.status === 'matched' ? 'matched' : 'joined';
   if (p.my_status === 'applied') return 'applied';
   if (p.my_status === 'invited') return 'invited';
+  /* (R10 · GT-10) 기한이 지나 끝난 신청은 「거절됨」이 아니다 — 같은 글에 다시 신청할 수 있다(서버도 막지 않는다 · D23 은 주선자가 거절한 신청만) */
+  if (p.my_status === 'declined' && p.my_ended === 'expired') return 'expired';
   if (p.my_status === 'declined' && !p.my_invited) return 'declined';
   return 'none';
 }
@@ -250,6 +257,7 @@ function gtRender(pane) {
     <div id="gt-body">${scSkel(3)}</div>`;
   if (gt.mine === null) gtLoadMine().then(() => { if (sc.tab === 'gating') gtSlotCount(); });
   if (typeof scDrawFab === 'function') scDrawFab();   // 쓰기 알약 — 「과팅 열기」(열어 둔 내 글이 있으면 「내 글」)
+  if (gtJoinPending()) gtJoinOpen();   // (R10 · GT-11) 친구가 보낸 부르기 링크 — 문턱을 다 지났으니 그 글을 연다
   return gtDrawPosts();
 }
 /* 「내 과팅 n」의 숫자만 고친다(칩 줄을 다시 그리지 않는다) */
@@ -393,7 +401,7 @@ function gtKnownPost(pid) {
 async function gtFetchPost(id) {
   const [pr, sr] = await Promise.all([
     scList('gating_posts_v', `id=eq.${Number(id)}&select=${GT_POST_COLS}`),
-    scList('gating_seats_v', `post_id=eq.${Number(id)}&select=id,side,status,nickname,school,dept,class_year,mine,opened,intro,tags,photo_path,has_photo,photo_id&order=id.asc`),
+    scList('gating_seats_v', `post_id=eq.${Number(id)}&select=id,side,status,nickname,school,dept,class_year,mine,opened,intro,tags,photo_path,has_photo,photo_id,expires_at&order=id.asc`),
   ]);
   if (!pr.ok) return { err: pr };
   const p = Array.isArray(pr.json) ? pr.json[0] : null;
@@ -509,7 +517,8 @@ function gtDrawPost() {
 }
 /* 내가 이 팀 자리에 신청할 수 있나 — 열린 글 · 나와 이 글 사이가 '처음'(gtRel none) · 그 팀에 빈 자리 · 같은 팀이면 열어 둔 글 · 성별(아는 때만 — 모르면 서버가 가른다) */
 function gtCanSide(p, side) {
-  if (!gtOpen(p) || gtRel(p) !== 'none') return false;
+  const rel = gtRel(p);
+  if (!gtOpen(p) || (rel !== 'none' && rel !== 'expired')) return false;   // (R10 · GT-10) 답이 없어 끝난 신청은 다시 낼 수 있다(서버도 받는다)
   const size = Number(p.size) || 0;
   const joined = side === 'host' ? Number(p.host_joined) || 0 : Number(p.guest_joined) || 0;
   if (joined >= size) return false;
@@ -549,7 +558,9 @@ function gtActbarHtml(p) {
   }
   if (r === 'joined') return `<div class="sc-actbar">${info('참가 중', gtSeatText(p))}${invite}</div>`;
   if (r === 'applied') {
-    return `<div class="sc-actbar">${info('답 기다리는 중', Date.parse(p.expires_at) > 0 ? `${gtDate(p.expires_at)}까지` : '')}
+    /* (R10 · GT-10) 답 기한 = 신청한 때부터 72시간(서버 my_expires_at) — 지나면 저절로 끝나고 맡긴 값이 돌아온다 · 옛 서버면 글이 닫히는 날 */
+    const due = Date.parse(p.my_expires_at) > 0 ? gtDue(p.my_expires_at) : Date.parse(p.expires_at) > 0 ? gtDate(p.expires_at) : '';
+    return `<div class="sc-actbar">${info('답 기다리는 중', due ? `${due}까지` : '')}
       <button type="button" class="btn btn-outline tm-narrow" data-gt="seat-leave" data-seat="${Number(p.my_seat)}" data-id="${n}">물리기</button></div>`;
   }
   if (r === 'invited') {
@@ -559,6 +570,10 @@ function gtActbarHtml(p) {
       <button type="button" class="btn btn-primary" data-gt="invite-answer" data-seat="${Number(p.my_seat)}" data-id="${n}" data-ok="1">초대 받기</button></div>`;
   }
   if (r === 'declined') return `<div class="sc-actbar">${info('거절됐어요', '', true)}</div>`;
+  /* (R10 · GT-11) 친구가 보낸 부르기 링크로 연 글 — 값 없이 그 친구의 팀 자리에 앉는다(친구가 내 계정으로 누르는 것이 동의) */
+  if (gt.join && Number(gt.join.post) === n && open) {
+    return `<div class="sc-actbar">${info('값 없음', '친구가 부른 자리')}<button type="button" class="btn btn-primary" data-gt="join-use">같은 팀으로 앉기</button></div>`;
+  }
   const side = gtCanSide(p, 'guest') ? 'guest' : gtCanSide(p, 'host') ? 'host' : '';
   if (!side) return note('신청이 닫혔어요');
   /* 굵은 줄은 실제로 나갈 것 — 이번 주 무료가 남았으면 「무료 1번」 · 작게 「토큰 4 대신」(scBarValue 한 곳 · 팀 모집 막대와 같다 · R7 검토 ③) */
@@ -577,10 +592,12 @@ function gtCellHtml(p, s) {
   const tag = gtCellTag(s);
   const year = s.class_year != null && s.class_year !== '' ? `${s.class_year}학번` : '';
   const org = gtOrg(p, s);
-  const say = [s.nickname, [org, year].filter(Boolean).join(' '), tag].filter(Boolean).join(', ');
+  /* (R10 · GT-10) 신청·초대 칸 — 답 기한을 작게(주선자의 신청 칸 · 부른 사람의 초대 칸 · 내 칸) */
+  const due = (s.status === 'applied' || s.status === 'invited') && Date.parse(s.expires_at) > 0 ? `${gtDue(s.expires_at)}까지` : '';
+  const say = [s.nickname, [org, year].filter(Boolean).join(' '), tag, due].filter(Boolean).join(', ');
   return `<div role="listitem"><button type="button" class="gt-cell${s.mine ? ' me' : ''}" data-gt="seat" data-seat="${Number(s.id)}" aria-label="${esc(say)}">
     <b class="gt-cell-name">${esc(s.nickname)}</b>${tag ? `<span class="gt-cell-tag" aria-hidden="true">${esc(tag)}</span>` : ''}
-    ${org ? `<small class="gt-cell-org">${esc(org)}</small>` : ''}${year ? `<small class="gt-cell-year">${esc(year)}</small>` : ''}</button></div>`;
+    ${org ? `<small class="gt-cell-org">${esc(org)}</small>` : ''}${year ? `<small class="gt-cell-year">${esc(year)}</small>` : ''}${due ? `<small class="gt-cell-due" aria-hidden="true">${esc(due)}</small>` : ''}</button></div>`;
 }
 function gtSeatGrid(p, seats) {
   const list = seats || [];
@@ -696,6 +713,7 @@ async function gtAnswer(seatId, ok, invite, pid) {
   const res = await scRpc(invite ? 'gating_invite_answer' : 'gating_seat_answer', { p_seat: Number(seatId), p_accept: !!ok });
   if (!res.ok) { if (gtSheetUp()) closeSheet(); scFail(res); await gtAfterChange(pid); return; }
   if (typeof scNewsRebase === 'function') scNewsRebase('gt');   // 내가 한 일 — 새 소식이 아니다
+  if (res.json === -1) { if (gtSheetUp()) closeSheet(); toast(invite ? '기한이 지난 초대예요' : '기한이 지난 신청이에요'); await gtAfterChange(pid); return; }   // (R10 · GT-10) 72시간이 지났다 — 서버가 만료로 끝냈다
   const room = ok && typeof res.json === 'number' && res.json > 0 ? res.json : null;
   if (gtSheetUp()) closeSheet();
   if (room) {
@@ -735,16 +753,64 @@ async function gtClose(pid) {
   gtLoadMine().then(() => { gtSlotCount(); if (gtMineLive()) gtDrawMine({ quiet: true, scroll: appScroller().scrollTop }); });
   if (gtPageIs(pid)) scNavBack();
 }
-/* 친구 부르기(GT-01 막대 · 빈 칸 「부르기」) — 닉네임 한 칸 시트(GT-11 링크는 P1) · 빈 칸이면 요청 없이 칸 밑에 까닭(보이는 줄 · R5 검토 ②) */
-function gtInviteOpen(id) {
+/* 친구 부르기(GT-01 막대 · 빈 칸 「부르기」 · 재설계 R10 · GT-11) — 시트 첫 판: 주 단추 「링크 보내기」(한 코드 한 자리 · 48시간 · 휴대폰 공유 — 못 쓰면 주소 복사) +
+   글자 단추 「닉네임으로 부르기」(→ 닉네임 한 칸 · 빈 칸이면 요청 없이 칸 밑에 까닭 — 보이는 줄 · R5 검토 ②).
+   🔴 주소에는 코드만(#gt-join=<코드> — 글 내용·학교를 싣지 않는다) · 링크를 받은 친구가 자기 계정으로 「같은 팀으로 앉기」를 누르는 것이 동의다 */
+function gtInviteOpen(id, nick) {
   const n = Number(id);
+  if (!nick) {
+    scSheet(`
+      <h3 class="sheet-title">친구 부르기</h3>
+      <p class="auth-err" id="gt-ierr" hidden></p>
+      <button type="button" class="btn btn-primary btn-lg" data-gt="link-share" data-id="${n}">링크 보내기</button>
+      <button type="button" class="btn-link sc-blocks-link" data-gt="invite-nick" data-id="${n}">닉네임으로 부르기</button>`, () => gtInviteOpen(id));
+    return;
+  }
   scSheet(`
     <h3 class="sheet-title">친구 부르기</h3>
     <label class="field"><span class="field-label" id="gt-inv-l">친구 닉네임</span>
       <input type="text" id="gt-inv" maxlength="10" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gt-inv-h" data-keep="gt:inv:${n}" value="${esc(scDraft('gt:inv:' + n))}" />
       <span class="field-hint" id="gt-inv-h">같은 학교·같은 성별이고 과팅 프로필이 있는 친구만 부를 수 있어요. 값은 들지 않아요.</span></label>
     <p class="auth-err" id="gt-ierr" hidden></p>
-    <button type="button" class="btn btn-primary btn-lg" data-gt="invite" data-id="${n}">부르기</button>`, () => gtInviteOpen(id));
+    <button type="button" class="btn btn-primary btn-lg" data-gt="invite" data-id="${n}">부르기</button>`, () => gtInviteOpen(id, true));
+}
+/* 링크 보내기 — 서버가 코드를 만든다(그 글에 앉은 사람만 · 하루 20개) · 휴대폰 공유 창(주소만) · 공유가 없거나 막히면 주소 복사 + 알림 「링크를 복사했어요」 · 공유를 그만두면 아무 일도 없다 */
+async function gtLinkShare(id) {
+  const res = await scRpc('gating_join_code_make', { p_post: Number(id) });
+  if (!res.ok || typeof res.json !== 'string' || !res.json) { scErrShow('gt-ierr', scErrText(res)); return; }
+  const url = `${location.origin}${location.pathname}#gt-join=${encodeURIComponent(res.json)}`;
+  if (navigator.share) {
+    try { await navigator.share({ url }); closeSheet(); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); closeSheet(); toast('링크를 복사했어요'); } catch (e) { scErrShow('gt-ierr', '링크를 복사하지 못했어요'); }
+}
+/* 링크로 연 글(GT-11) — 이 기기에 적어 둔 코드(social.js 가 주소에서 옮겨 적는다)를 문턱(학교 · 성인 · 과팅 프로필)을 지난 뒤 한 번 연다:
+   서버에 그 코드의 글·팀을 묻고(앉을 수 없으면 빈 답 — 까닭을 가린다) 그 글 화면을 「같은 팀으로 앉기」 막대로 연다 · 안 되면 「열 수 없는 링크예요」 */
+function gtJoinPending() { try { return localStorage.getItem('sc:gtjoin') || ''; } catch (e) { return ''; } }
+async function gtJoinOpen() {
+  const code = gtJoinPending();
+  if (!code || gt.joinBusy) return;
+  gt.joinBusy = true;
+  try { localStorage.removeItem('sc:gtjoin'); } catch (e) { /* 막힌 기기 */ }
+  const res = await scRpc('gating_join_code_peek', { p_code: code });
+  gt.joinBusy = false;
+  const d = res.ok && res.json && typeof res.json === 'object' ? res.json : null;
+  if (!d || !(Number(d.post) > 0)) { toast('열 수 없는 링크예요'); return; }
+  gt.join = { code, post: Number(d.post), side: d.side === 'guest' ? 'guest' : 'host' };
+  gtOpenPost(gt.join.post);
+}
+async function gtJoinUse() {
+  const j = gt.join;
+  if (!j) return;
+  const res = await scRpc('gating_join_code_use', { p_code: j.code });
+  gt.join = null;
+  if (!res.ok) { toast(/cannot_join/.test(scErrCode(res)) ? '열 수 없는 링크예요' : scErrText(res)); await gtAfterChange(j.post); return; }
+  if (typeof scNewsRebase === 'function') scNewsRebase('gt');
+  const room = typeof res.json === 'number' && res.json > 0 ? res.json : null;
+  gt.mine = null;
+  if (room) { toast('성사됐어요'); sc.rooms = null; await gtAfterChange(j.post, { noFocus: true }); scOpenRoom(room); return; }
+  toast('자리에 앉았어요');
+  await gtAfterChange(j.post);
 }
 async function gtInviteSend(id) {
   const nick = scVal('gt-inv');
@@ -815,7 +881,9 @@ function gtApplyOpen(id, sideKey) {
   const p = gtKnownPost(id);
   const price = p ? p.price : null;
   const short = scShortOf('gating_join', price);
-  const back = p && Number(price) > 0 && !short && Date.parse(p.expires_at) > 0 ? `안 되면 돌아와요 · ${gtDate(p.expires_at)}까지` : '';
+  /* (R10 · GT-10 · GT-08) 돌아오는 때 = 답 기한(지금부터 72시간)과 글이 닫히는 날 중 이른 쪽 */
+  const until = p && Date.parse(p.expires_at) > 0 ? Math.min(Date.parse(p.expires_at), Date.now() + GT_SEAT_TTL_MS) : 0;
+  const back = p && Number(price) > 0 && !short && until ? `안 되면 돌아와요 · ${gtDue(until)}까지` : '';
   scSheet(`
     <div class="sc-sheet-head"><h3 class="sheet-title">${sideKey === 'host' ? '같은 팀으로 합류' : '상대 팀으로 신청'}</h3>${scNowTag('gating_join')}</div>
     ${p ? `<div class="tm-target"><b>${esc(gtTitle(p))}</b><small>${esc(`${gtKind(p)} · ${gtWhere(p)}`)}</small></div>` : ''}
@@ -856,8 +924,9 @@ function gtMineGroups(list, reqs) {
     ...all.filter((p) => !p.mine && p.my_status === 'joined' && p.status !== 'matched' && gtOpen(p))];
   const matched = all.filter((p) => p.status === 'matched' && (p.mine || p.my_status === 'joined'));
   const declined = all.filter((p) => gtRel(p) === 'declined' && gtOpen(p));
+  const expired = all.filter((p) => gtRel(p) === 'expired' && gtOpen(p));   // (R10 · GT-10) 답이 없어 돌아온 신청 — 글이 열려 있을 때만(다시 신청할 수 있다)
   const req = (reqs || []).find((r) => r && r.status === 'waiting') || null;
-  return { todo, wait, matched, declined, req, total: todo.length + wait.length + matched.length + declined.length + (req ? 1 : 0) };
+  return { todo, wait, matched, declined, expired, req, total: todo.length + wait.length + matched.length + declined.length + expired.length + (req ? 1 : 0) };
 }
 /* 한 줄(S3 ② 할 일 카드) — 위쪽 = 그 글(누르면 글 화면 · 종류 · 제목 · 때·곳) + 오른쪽 위 기한/상태 · 아래 = 행동 */
 function gtMineRowHtml(p, kind) {
@@ -869,7 +938,8 @@ function gtMineRowHtml(p, kind) {
     right = '<span class="sc-tag best">초대받음</span>';
   } else if (kind === 'apps') line = `내 글 · 신청 ${Number(p.waiting) || 0}`;
   else if (kind === 'applied') {
-    right = Date.parse(p.expires_at) > 0 ? `<span class="tm-due">${esc(gtDate(p.expires_at))}까지</span>` : '';
+    const due = Date.parse(p.my_expires_at) > 0 ? gtDue(p.my_expires_at) : Date.parse(p.expires_at) > 0 ? gtDate(p.expires_at) : '';
+    right = due ? `<span class="tm-due">${esc(due)}까지</span>` : '';
     line = '답 기다리는 중';
     acts = `<button type="button" class="btn-link tm-cancel" data-gt="seat-leave" data-seat="${Number(p.my_seat)}" data-id="${n}">물리기</button>`;
   } else if (kind === 'mine') line = `내 글 · ${gtSeatText(p)}`;
@@ -878,7 +948,8 @@ function gtMineRowHtml(p, kind) {
     right = '<span class="sc-tag ok">성사</span>';
     if (p.room_id) acts = `<button type="button" class="btn-link sc-link-go" data-sc="room" data-room="${Number(p.room_id)}">대화방 열기<span aria-hidden="true"> ›</span></button>`;
   } else if (kind === 'declined') { right = '<span class="tm-word">거절됐어요</span>'; }
-  return `<div class="tm-offer${kind === 'declined' ? ' done' : ''}" role="listitem">
+  else if (kind === 'expired') { right = '<span class="tm-word">답이 없어 돌아왔어요</span>'; }
+  return `<div class="tm-offer${kind === 'declined' || kind === 'expired' ? ' done' : ''}" role="listitem">
     <button type="button" class="tm-offer-main" data-gt="open" data-id="${n}"${kind === 'apps' ? ' data-jump="apps"' : ''}>
       <span class="tm-offer-top"><span class="tm-offer-who"><span class="sc-tag">${esc(gtKind(p))}</span></span>${right}</span>
       <span class="sc-post-title">${esc(gtTitle(p))}</span>
@@ -909,7 +980,8 @@ async function gtDrawMine(o) {
     ${g.total ? `${group('답할 것', [...g.todo.map((p) => gtMineRowHtml(p, p.my_status === 'invited' ? 'invite' : 'apps'))])}
       ${group('기다리는 것', [...g.wait.map((p) => gtMineRowHtml(p, p.my_status === 'applied' ? 'applied' : p.mine ? 'mine' : 'joined')), reqRow].filter(Boolean))}
       ${group('성사', g.matched.map((p) => gtMineRowHtml(p, 'matched')))}
-      ${group('거절됨', g.declined.map((p) => gtMineRowHtml(p, 'declined')))}`
+      ${group('거절됨', g.declined.map((p) => gtMineRowHtml(p, 'declined')))}
+      ${group('끝난 신청', g.expired.map((p) => gtMineRowHtml(p, 'expired')))}`
       : scEmpty('아직 없어요', { label: '글 보기', attrs: 'data-gt="go-posts"' })}`;
   if (opts.scroll != null) appScrollTo(opts.scroll);
   gtSlotCount();   // 뒤에 깔린 과팅 탭의 숫자도
@@ -972,6 +1044,9 @@ function gtProfileHtml(o) {
         <span class="field-hint">연락처·인스타 주소는 적을 수 없어요.</span></label>
       <label class="field"><span class="field-label">관심사 (쉼표로 나눠 다섯 개까지)</span>
         <input type="text" id="gt-tags" maxlength="60" autocomplete="off" value="${esc((g.tags || []).join(', '))}" placeholder="예: 영화, 러닝, 맛집" /></label>
+      <div class="field"><span class="field-label" id="gt-avoid-l">피하기</span>${scChips('gt-avoid', GT_AVOID, g.avoid || 'none', '피하기')}
+        <span class="field-hint">고르면 그 사람들과는 서로 과팅 글·자리가 안 보여요.</span>
+        ${g.avoid && g.avoid !== 'none' && Date.parse(g.avoid_since) > 0 ? `<span class="field-hint" id="gt-avoid-since">${esc(gtDate(g.avoid_since))}부터</span>` : ''}</div>
       <div class="field"><span class="field-label">사진 (선택)</span>
         <input type="file" id="gt-photo" accept="image/*" />
         <span class="field-hint">본인 얼굴 사진만 올려 주세요. 운영자 확인 뒤에 보여요.</span>
@@ -980,6 +1055,9 @@ function gtProfileHtml(o) {
       <button class="btn btn-primary btn-lg" data-gt="profile-save">${gt.me ? '저장' : '저장하고 시작'}</button>`}
     </div>`;
 }
+/* (재설계 R10 · GT-13 · D22) 같은 학교·같은 학과 피하기 — 켜면 그 사람들의 글이 내게 안 보이고 · 내 글·내가 앉은 자리가 그 사람들에게 안 보이고 · 상대 팀으로 신청도 못 하고 ·
+   자동 매칭도 짝짓지 않는다(서버가 창 안 조건 · 신청 · 매칭 확정에서 지킨다 — 화면은 고르기만). 남에게 보이는 칸이 아니다(미리 보기 그대로) */
+const GT_AVOID = [['none', '없음'], ['dept', '같은 학과'], ['school', '같은 학교']];
 /* 보내기 전에 걸리는 것 — 성별(처음만) · 학번 꼴. 있으면 그 글자(눈에 보이는 줄로 — 두 번 누르기 전에 막는다) */
 function gtProfileProblem() {
   const g = gt.me || {};
@@ -1007,7 +1085,8 @@ async function gtProfileWrite() {
     if (!up.ok) return { ok: false, err: up.error };
     path = up.path;
   }
-  const res = await scRpc('gating_profile_save', { p_gender: g.gender ? null : gender, p_class_year: year, p_intro: scVal('gt-intro'), p_tags: tags, p_photo_path: path });
+  const avoid = scPicked('gt-avoid') || g.avoid || 'none';
+  const res = await scRpc('gating_profile_save', { p_gender: g.gender ? null : gender, p_class_year: year, p_intro: scVal('gt-intro'), p_tags: tags, p_photo_path: path, p_avoid: avoid });
   if (!res.ok) { if (path && path !== g.photo_path) scDeleteFile(path); return { ok: false, err: scErrText(res) }; }
   if (g.photo_path && g.photo_path !== path) scDeleteFile(g.photo_path);   // 바꾸거나 내린 옛 사진은 남기지 않는다(프로필에서 떨어진 뒤라 지워진다)
   await gtLoadMe();
@@ -1047,7 +1126,7 @@ async function gtProfileOpen(from) {
    기다리는 카드 = 조건 칩 셋(「3명」 · 「학교 무관」 · 「협의」) / 「화요일 밤 9시에 맺어요 · 12.14까지」(신청 기한) / 「취소」(두 번) ·
    가장 최근 신청이 기한을 넘겨 짝 없이 끝났고 그 뒤 새 신청이 없으면 폼 위 회색 한 줄 「지난 신청은 짝 없이 끝났어요」(새로 신청하면 사라진다) ·
    맺어진 카드 = 「3:3 · 맺어졌어요」 / 「12.10 신청 · 학교 무관 · 협의」 + 「대화방 열기」.
-   🔴 맺어진 날은 쓰지 않는다 — 창(gating_requests_v)에 맺어진 때가 없다(신청한 때뿐 · 맺어지는 것은 그 뒤 공개 시각) · 사양의 「12.10 맺어짐」은 서버 칸(R10)이 생기면 */
+   (재설계 R10) 맺어진 카드 머리 = 「3:3 · 12.10 맺어짐」(창 gating_requests_v.matched_at — 옛 서버면 「맺어졌어요」) */
 function gtReqChips(q) {
   return [`${Number(q.headcount)}명`, q.want_school === 'same' ? '같은 학교만' : '학교 무관', gtWhenLabel(q.when_pref)].map((t) => `<span class="sc-tag">${esc(t)}</span>`).join('');
 }
@@ -1065,7 +1144,7 @@ function gtMatchHtml(reqs) {
   /* 머리 구석 「지금 n」은 값이 드는 폼이 보일 때만(돈 시트 차례) — 기다리는 신청이 있으면 폼이 없고 취소는 값이 없다 */
   return `<div class="sc-sheet-head"><h3 class="sheet-title">자동 매칭</h3>${extra && !waiting ? scNowTag('match.extra') : ''}</div>
     <p class="sc-next-drop gt-next-drop">다음 공개: ${esc(gtNextDropLabel())}</p>
-    ${matched.map((r) => `<div class="sc-card gt-req"><p class="sc-card-title">${esc(`${Number(r.headcount)}:${Number(r.headcount)} · 맺어졌어요`)}</p>
+    ${matched.map((r) => `<div class="sc-card gt-req"><p class="sc-card-title">${esc(`${Number(r.headcount)}:${Number(r.headcount)} · ${Date.parse(r.matched_at) > 0 ? `${gtDate(r.matched_at)} 맺어짐` : '맺어졌어요'}`)}</p>
       <p class="sc-lead">${esc([Date.parse(r.created_at) > 0 ? `${gtDate(r.created_at)} 신청` : '', r.want_school === 'same' ? '같은 학교만' : '학교 무관', gtWhenLabel(r.when_pref)].filter(Boolean).join(' · '))}</p>
       <button type="button" class="btn btn-primary sc-wide" data-sc="room" data-room="${Number(r.room_id)}">대화방 열기</button></div>`).join('')}
     ${waiting ? `<div class="sc-card gt-req"><p class="sc-card-title">짝을 찾는 중이에요</p>
@@ -1206,6 +1285,10 @@ function gtClick(b) {
   else if (k === 'apply') gtApplyOpen(b.dataset.id, b.dataset.side);
   else if (k === 'apply-send') scRun(b, () => gtApplySend(b.dataset.id, b.dataset.side), '신청하는 중…');
   else if (k === 'invite-open') gtInviteOpen(b.dataset.id);
+  /* (재설계 R10 · GT-11) 부르기 시트 — 링크 보내기 · 닉네임으로 부르기 · 링크로 연 글의 「같은 팀으로 앉기」 */
+  else if (k === 'link-share') scRun(b, () => gtLinkShare(b.dataset.id), '만드는 중…');
+  else if (k === 'invite-nick') gtInviteOpen(b.dataset.id, true);
+  else if (k === 'join-use') scRun(b, gtJoinUse, '앉는 중…');
   else if (k === 'invite') scRun(b, () => gtInviteSend(b.dataset.id), '부르는 중…');
   /* 받기·거절은 되돌릴 수 없다 — 두 번 누르기 · 받아서 성사되면 확인 시트 하나(S10 · GT-09) */
   else if (k === 'seat-answer') gtAnswerPress(b, false);

@@ -76,10 +76,14 @@ const COMMENTS = [
 ];
 const team = (o) => Object.assign({ school: '한국외국어대학교', same_school: false, price: 2, status: 'open', expires_at: later(240), mine: false, my_offer: null, room_id: null, waiting: 0, joined: 0 }, o);
 const TEAMS = () => [
-  team({ id: 31, nickname: '나래', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '편집'], need: 1, price: 3, created_at: ago(50) }),
-  team({ id: 32, nickname: '다온', school: '경희대학교', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료 조사'], need: 2, joined: 1, price: 5, created_at: ago(300) }),
+  /* (재설계 R10) 역할마다 자리 · 진행 · 믿을 만한가(합격 인증 · 평균 응답 · 지원 n · m명 확인) — 0014 team_posts_v 칸 */
+  team({ id: 31, nickname: '나래', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '영상 편집 가능한 분 한 분 구해요', body: '기획 둘, 디자인 하나 있어요. 주 1회 신촌에서 모여요.', roles: ['영상', '편집'], need: 2, joined: 1, price: 3, created_at: ago(50),
+    mode: 'offline', area: '신촌', seats: [{ role: '영상', need: 1, joined: 0 }, { role: '편집', need: 1, joined: 1 }], author_wins: 1, reply_hours: 3, apply_n: 4, seen_n: 3 }),
+  team({ id: 32, nickname: '다온', school: '경희대학교', activity_id: st.actIds[0] || null, activity_title: st.actTitle || '본보기 공모전', title: '마케팅 공모전 같이 나가실 분', body: '수상 경험 한 번 있어요. 자료 조사 맡아 주실 분을 찾습니다.', roles: ['기획', '자료 조사'], need: 2, joined: 1, price: 5, created_at: ago(300),
+    mode: 'online', seats: [{ role: '기획', need: 1, joined: 1 }, { role: '자료 조사', need: 1, joined: 0 }] }),
   /* 내 글(재설계 R5) — 받은 지원 둘이 이 글에 와 있다(「내 모집」 내 팀 카드 · 목록 줄 「내 글 · 지원 2」) */
-  team({ id: 33, nickname: '가람', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, price: 0, created_at: ago(900), mine: true, waiting: 2 }),
+  team({ id: 33, nickname: '가람', activity_id: null, activity_title: null, title: '교내 창업 동아리 팀원', body: '앱 하나 만들어 보려고 해요. 개발 처음이어도 괜찮아요.', roles: ['개발', '디자인'], need: 3, same_school: true, price: 0, created_at: ago(900), mine: true, waiting: 2,
+    mode: 'both', area: '이문동', seats: [{ role: '개발', need: 2, joined: 0 }, { role: '디자인', need: 1, joined: 0 }] }),
 ];
 /* (재설계 R9a · RC-15) 「팀 구해요」 카드 — 남의 카드 둘 + 내 카드(제안 받는 중) */
 const CARDS = [
@@ -113,16 +117,23 @@ const SEATS = [
 /* (재설계 R6 · 대화) 방 이름은 서버가 짓는 꼴 그대로 — 팀 방 = 모집 글 제목 · 과팅 방 = 「4:4 과팅」(0013 room_open) · 닫힌 방 하나는 목록 맨 아래 「지난 대화」 */
 const ROOMS = [
   /* (재설계 R9a · CH-15) 내가 아직 말하지 않은 첫 매칭 방 — 원래 글 띠 아래 「차단 · 신고」 막대 */
-  { id: 47, kind: 'gating_match', ref_id: null, title: '3:3 매칭', people: 2, last_body: '이번 주 토요일 어떠세요?', last_at: ago(4), last_mine: false, unread: 2, closed_at: null },
-  { id: 41, kind: 'team', ref_id: 31, title: '영상 편집 가능한 분 한 분 구해요', people: 2, last_body: '포트폴리오 링크 보내 드릴게요', last_at: ago(8), last_mine: false, unread: 2, closed_at: null },
-  { id: 42, kind: 'gating', ref_id: 64, title: '4:4 과팅', people: 8, last_body: '토요일 6시 어떠세요?', last_at: ago(90), last_mine: true, unread: 0, closed_at: null },
-  { id: 43, kind: 'team', ref_id: 39, title: '지난 학기 공모전 팀', people: 3, last_body: '다들 수고하셨어요', last_at: ago(60 * 24 * 45), last_mine: false, unread: 0, closed_at: ago(60 * 24 * 12) },
-];
+  { id: 47, kind: 'gating_match', ref_id: null, title: '3:3 매칭', people: 2, last_body: '이번 주 토요일 어떠세요?', last_at: ago(4), last_mine: false, unread: 2, closed_at: null, created_at: ago(7) },
+  { id: 41, kind: 'team', ref_id: 31, title: '영상 편집 가능한 분 한 분 구해요', people: 2, last_body: '포트폴리오 링크 보내 드릴게요', last_at: ago(8), last_mine: false, unread: 2, closed_at: null, created_at: ago(22) },
+  /* (재설계 R10 · CH-10) 알림을 끈 방 — 목록 줄 이름 옆 종 빗금 */
+  { id: 42, kind: 'gating', ref_id: 64, title: '4:4 과팅', people: 8, last_body: '토요일 6시 어떠세요?', last_at: ago(90), last_mine: true, unread: 0, closed_at: null, created_at: ago(140), muted: true },
+  { id: 43, kind: 'team', ref_id: 39, title: '지난 학기 공모전 팀', people: 3, last_body: '다들 수고하셨어요', last_at: ago(60 * 24 * 45), last_mine: false, unread: 0, closed_at: ago(60 * 24 * 12), created_at: ago(60 * 24 * 90) },
+].map((r) => Object.assign({ muted: false, last_deleted: false }, r));
+/* (재설계 R10 · CH-09) 방 41 의 약속 — 내일 저녁 7시 · 신촌역(나래가 정했다) */
+const tomorrowAt = (hh) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); d.setHours(hh, 0, 0, 0); return d.toISOString(); };
+const PLANS = { 41: [{ id: 1, at: tomorrowAt(19), place: '신촌역', set_no: 1, created_at: ago(12), cancelled_at: null, mine: false }] };
+/* (R10 · W12) 다음 한국 월요일 0시(서버 wallet_me.week_resets_at) */
+const nextKstMonday = () => { const k = new Date(Date.now() + 9 * 3600000); const day = (k.getUTCDay() + 6) % 7; return new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - day + 7) - 9 * 3600000).toISOString(); };
 const mem = (no, nickname, school, side, me) => ({ no, nickname, school, side: side || null, me: !!me, gone: false, last_read_id: 0, joined_at: ago(3000), left_at: null, blocked_by_me: false });
 const MEMBERS = {
   47: [mem(1, '하윤', '서울대학교'), mem(2, '가람', '한국외국어대학교', null, true)],
-  41: [mem(1, '나래', '한국외국어대학교'), mem(2, '가람', '한국외국어대학교', null, true)],
-  42: [mem(1, '서윤', '한국외국어대학교', 'host'), mem(2, '하린', '한국외국어대학교', 'host'), mem(3, '도윤', '한국외국어대학교', 'host'), mem(4, '예린', '한국외국어대학교', 'host'),
+  41: [Object.assign(mem(1, '나래', '한국외국어대학교'), { last_read_id: 54 }), mem(2, '가람', '한국외국어대학교', null, true)],   // (R10 · CH-07) 나래는 내 말 52 뒤로 말했다 — 읽은 자리 54(「1」 없음)
+  /* (R10 · CH-07) 서윤·하린은 내 말 63 까지 읽었다(서윤은 그 뒤에 말했다) — 나머지 다섯이 안 읽어 내 말 옆 「5」 */
+  42: [Object.assign(mem(1, '서윤', '한국외국어대학교', 'host'), { last_read_id: 64 }), Object.assign(mem(2, '하린', '한국외국어대학교', 'host'), { last_read_id: 63 }), mem(3, '도윤', '한국외국어대학교', 'host'), mem(4, '예린', '한국외국어대학교', 'host'),
     mem(5, '가람', '경희대학교', 'guest', true), mem(6, '시우', '경희대학교', 'guest'), mem(7, '지호', '경희대학교', 'guest'), mem(8, '민준', '경희대학교', 'guest')],
 };
 /* 과팅 방 42 의 원래 글(성사된 4:4 · 번호로만 묻는다) */
@@ -183,7 +194,8 @@ const numOf = (q, re) => Number((q.match(re) || [])[1] || 0);
 const pickLedger = (rows, q) => {
   const gt = numOf(q, /(?:^|&)id=gt\.(\d+)/), lt = numOf(q, /(?:^|&)id=lt\.(\d+)/), lim = numOf(q, /(?:^|&)limit=(\d+)/);
   const sign = /(?:^|&)or=\(d_paid\.gt\.0/.test(q) ? 1 : /(?:^|&)or=\(d_paid\.lt\.0/.test(q) ? -1 : 0;
-  const out = rows.filter((r) => r.id > gt && (!lt || r.id < lt) && (!sign || Math.sign(r.d_paid + r.d_free) === sign)).sort((a, b) => b.id - a.id);
+  const reason = (q.match(/(?:^|&)reason=eq\.([^&]+)/) || [])[1];   // (재설계 R10 · W09) 초대 시트 「최근 30일 n/10명」 — earn:invite 줄만
+  const out = rows.filter((r) => r.id > gt && (!lt || r.id < lt) && (!sign || Math.sign(r.d_paid + r.d_free) === sign) && (!reason || r.reason === reason)).sort((a, b) => b.id - a.id);
   if (/(?:^|&)order=id\.asc(?:&|$)/.test(q)) out.reverse();
   return lim ? out.slice(0, lim) : out;
 };
@@ -230,6 +242,7 @@ const VIEWS = {
     ];
   },
   rooms_v: () => ROOMS,
+  room_plans_v: (q) => PLANS[Number(eqOf(q, 'room_id'))] || [],
   room_members_v: (q) => MEMBERS[Number(eqOf(q, 'room_id'))] || MEMBERS[41],
   room_messages_v: (q) => { const room = Number(eqOf(q, 'room_id')); return pickMsgs(room === 42 ? GMSGS : room === 41 ? MSGS() : room === 47 ? FMSGS : [], q); },
   gating_posts_v: (q) => {
@@ -257,6 +270,7 @@ const VIEWS = {
   /* (재설계 R8 · W03) 장부 — 어느 글(ref) · 맡김 번호(idem)까지(내역 줄 「팀 지원 · 마케팅 공모전 …」 · 끝 상태 · 갈 곳)
      (R9b · W04 · W10) 진짜 창처럼 id=gt/lt · 받음·씀(부호) · 차례 · limit 을 따른다(새 소식 확인이 같은 줄을 '새로 온 것'으로 다시 받지 않게) */
   token_ledger: (q) => pickLedger([
+    ...(st.invited ? [{ id: 10, d_paid: 0, d_free: 10, reason: 'earn:invite', ref: 'i1', idem: 'e10', created_at: ago(2000) }] : []),   // (R10 · W09) 초대 시트 사진에서만
     { id: 9, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', ref: '7', idem: null, created_at: ago(40) },
     { id: 8, d_paid: 0, d_free: 10, reason: 'earn:post.best', ref: 'post:14', idem: 'e7', created_at: ago(600) },
     { id: 7, d_paid: 0, d_free: -3, reason: 'hold:gating_join', ref: 'gating_post:67', idem: 'hold:702', created_at: ago(800) },
@@ -295,11 +309,14 @@ const RPC = {
         ['invite', 10, 0, '친구 초대', 0, false], ['link.tip', 10, 0, '새 공고·게시판 링크 제보 채택', 0, false], ['post.best', 10, 1, '베스트 글', 1, false],
         ['map.review_visit', 5, 3, '방문 인증 리뷰', 0, false], ['welcome', 5, 0, '첫 로그인', 1, true], ['answer.accepted', 3, 5, '채택된 답변', 2, false],
         ['fix.report', 3, 0, '틀린 정보 알리기 확인', 0, false], ['review.read_share', 1, 20, '내 후기가 열람됨', 0, false]]
-        .map(([key, tokens, per_day, label, used, done]) => ({ key, tokens, per_day, label, used, done })) };
+        .map(([key, tokens, per_day, label, used, done]) => ({ key, tokens, per_day, label, used, done })),
+      week_resets_at: nextKstMonday() };   // (재설계 R10 · W12) 다 쓴 무료 줄 「월요일 0시에 다시」
   },
   gating_me: () => st.gating,
   room_send: (b) => { st.sent = b.p_body; return 55; },
   room_read: () => null,
+  invite_code_me: () => 'K7MP2Q',   // (재설계 R10 · W09) 서버가 처음 부를 때 만든 6자(본보기)
+  gating_join_code_make: () => 'c0ffee00c0ffee00c0ffee00c0ffee00',
 };
 /* 사진 자리에 넣는 본보기 그림(사람 사진이 아니다 — 자리만 보인다) */
 const AVATAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#dfe5f0"/><circle cx="48" cy="38" r="17" fill="#9aa8c2"/><path d="M14 96c2-22 16-32 34-32s32 10 34 32z" fill="#9aa8c2"/></svg>';
@@ -513,6 +530,20 @@ function serve(dir) {
     await closeSheets(page);
     await page.click('#screen-cwrite .sub-back').catch(() => {});
     await page.waitForTimeout(500);
+    /* (재설계 R10 · RC-13 · RC-09 · RC-10) 내 글 ⋮ 「고치기」 — 같은 쓰기 틀이 그 글로 채워진다(역할마다 −/+ · 진행 「둘 다」 · 지역) */
+    await step(page, '64-team-edit', async () => {
+      await page.click('#tm-body .sc-post[data-id="33"]');
+      await page.waitForTimeout(900);
+      await page.click('#cteam-acts [data-tm="my-menu"]');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet .sc-menu-item[data-tm="edit"]');
+      await page.waitForTimeout(500);
+      await page.evaluate(() => { const r = document.getElementById('tm-needs-row'); if (r) appScrollTo(r.getBoundingClientRect().top + appScroller().scrollTop - 220); });
+    });
+    await page.click('#screen-cwrite .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    await page.click('#screen-cteam .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
 
     await step(page, '11-gating-list', () => tab(page, '과팅'));
     await step(page, '13-gating-compose', () => page.click('#sc-fab'));
@@ -542,6 +573,8 @@ function serve(dir) {
     await step(page, '40-gating-mine', () => page.click('#gt-mine-btn'));
     /* (재설계 R9b · GT-19) 「내 프로필 ›」 쓰기 화면 — 맨 위 미리 보기 두 칸(모두에게 · 값을 낸 사람·성사된 사람 — 사진 「확인 중」) */
     await step(page, '60-gating-profile-edit', () => page.click('#cmine-body .gt-prof-row[data-gt="profile"]'));
+    /* (재설계 R10 · GT-13) 같은 화면 아래 「피하기」 칩 셋 · 뜻 한 줄 */
+    await step(page, '65-gating-avoid', () => page.evaluate(() => { const g = document.getElementById('gt-avoid'); if (g) appScrollTo(g.getBoundingClientRect().top + appScroller().scrollTop - 300); }));
     await page.click('#screen-cwrite .sub-back').catch(() => {});
     await page.waitForTimeout(500);
     await page.click('#screen-cmine .sub-back').catch(() => {});
@@ -584,6 +617,11 @@ function serve(dir) {
     await step(page, '35-room-menu', () => page.click('#croom-acts [data-sc="room-menu"]'));
     await closeSheets(page);
     await step(page, '36-msg-menu', () => page.click('#sc-msgs .sc-msg[data-msg="53"]', { button: 'right' }));   // 길게 누르기와 같은 메뉴(오른쪽 클릭)
+    await closeSheets(page);
+    /* (재설계 R10 · CH-09) 머리 띠의 약속 칩 → 「약속」 시트(바꾸기 · 지우기) · 입력칸 왼쪽 ＋ → 정하기 시트(날짜 칩 · 시각 · 장소) */
+    await step(page, '66-room-plan', () => page.click('#croom-plan .sc-plan-chip'));
+    await closeSheets(page);
+    await step(page, '67-room-plan-set', () => page.click('#sc-room-form [data-sc="plan-open"]').then(() => page.waitForTimeout(300)).then(() => page.click('#detail-sheet [data-sc="plan-edit"]')));
     await closeSheets(page);
     await page.click('#screen-croom .sub-back').catch(() => {});
     await page.waitForTimeout(500);
@@ -628,6 +666,20 @@ function serve(dir) {
     await closeSheets(page);
     st.packs = null;
     await page.evaluate(() => { window.socialPayConfigured = window.__payOff; return scLoadWallet(); }).catch(() => {});
+    /* (재설계 R10 · W09) 받는 법 「친구 초대 +10 ›」 → 초대 시트(큰 글자 코드 · 「초대 링크 보내기」 · 최근 30일 n/10명 · 받은 코드 넣기) */
+    st.invited = true;
+    await step(page, '68-wallet-invite', async () => {
+      await page.click('#sc-purse');
+      await page.waitForTimeout(600);
+      await page.click('#detail-sheet [data-sc="wallet-all"]');
+      await page.waitForTimeout(900);
+      await page.click('#cwallet-body [data-sc="earn"][data-key="invite"]');
+    });
+    await closeSheets(page);
+    st.invited = false;
+    await page.click('#screen-cwallet .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    await closeSheets(page);
 
     /* ③ 공고 쪽에 붙는 자리 */
     if (act[0]) {
