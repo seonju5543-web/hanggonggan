@@ -261,7 +261,7 @@
  },
  "https://www.k-startup.go.kr/web/main/mainSection0.do": {
   "ok": false,
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-23"
  },
  "https://youth.seoul.go.kr/bbs/list.do?key=2303300002": {
   "ok": false,
@@ -269,15 +269,15 @@
  },
  "https://youth.gg.go.kr/gg/intro/notice.do": {
   "ok": false,
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-23"
  },
  "https://kov.koica.go.kr/ho/cobb/ovhHoCobbBbsNormalList.do?menuId=MENU0000000000000162&bbsSn=1004": {
   "ok": false,
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-23"
  },
  "https://www.culture.go.kr/portal/cltBnf/cltSup/list.do?menuNo=200104": {
   "ok": false,
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-23"
  },
  "https://culture.seoul.go.kr/culture/bbs/B0000014/list.do?menuNo=200118": {
   "ok": true,
@@ -285,15 +285,15 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-22"
+  "checkedAt": "2026-12-23"
  },
  "https://www.daejeonyouthportal.kr/": {
   "ok": false,
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-23"
  },
  "https://youth.gwangju.go.kr/": {
   "ok": false,
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-23"
  },
  "https://youth.gyeongnam.go.kr/": {
   "ok": false,
@@ -373,7 +373,7 @@
  },
  "https://www.ulsan.go.kr/s/ulsanyouth/main.ulsan": {
   "ok": false,
-  "checkedAt": "2026-12-09"
+  "checkedAt": "2026-12-23"
  },
  "https://ydjh.yd21.go.kr/": {
   "ok": false,

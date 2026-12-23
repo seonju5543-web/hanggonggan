@@ -2,6 +2,276 @@
  "updatedAt": "2026-12-23",
  "items": [
   {
+   "title": "[소담스퀘어 당산] 트렌드 코리아 2027 공동 저자 초청 소상공인 무료 온라인 특강",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180024",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "접수기간 2026-12-23 ~ 2026-12-28 18:00 주관기관명 (주)오픈놀 대상 대학생, 일반인, 대학, 연구기관, 일반기업, 1인",
+   "deadline": "2026-12-28",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-23 ~ 2026-12-28 18:00"
+    },
+    {
+     "label": "일시",
+     "text": "2026. 12. 30.(수) 15:00~17:00"
+    },
+    {
+     "label": "대상",
+     "text": "소상공인"
+    },
+    {
+     "label": "주최",
+     "text": "소담스퀘어 당산"
+    }
+   ],
+   "eligibilityLines": [
+    "- 모집대상 : 소상공인",
+    "- 교육일시 : 2026. 12. 30.(수) 15:00~17:00",
+    "- 교육방법 : 비대면 온라인 교육(Zoom)",
+    "대상 : 대학생, 일반인, 대학, 연구기관, 일반기업, 1인 창조기업",
+    "신청대상 : 중소기업확인서상 (소상공인)에 해당하는 기업"
+   ],
+   "eligibilityExcludes": [
+    "- 중소기업확인서상 소상공인에 해당하지 않는 기업",
+    "- 사업자등록증 및 중소기업확인서 등 필수 제출서류 미제출 기업",
+    "- 휴·폐업 중인 기업"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "중소기업확인서(소상공인), 사업자등록증"
+   ],
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-23",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-23",
+   "paidGate": "2026-12-23",
+   "id": "act-1rj6m63"
+  },
+  {
+   "title": "2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "접수기간 2026-12-08 ~ 2026-12-27 23:59 주관기관명 국립대학법인 인천대학교 대상 청소년, 대학생, 일반인 창업업력 예비창업",
+   "deadline": "2026-12-27",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026-12-08 ~ 2026-12-27 23:59"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027.01.07.(목)~01.08.(금)"
+    },
+    {
+     "label": "모집인원",
+     "text": "20명 내외"
+    }
+   ],
+   "eligibilityLines": [
+    "대상 : 청소년, 대학생, 일반인",
+    "예비창업자",
+    "국립대학법인 인천대학교",
+    "신청대상 : 창업을 준비하는 경인권(경기도, 인천) 예비창업자"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "INU 창업준비 아카데미 신청서 및 제출서류",
+    "(필수) 교육신청서 1부",
+    "(필수) 사업계획요약서 1부",
+    "(필수) 신분증 사본 1부",
+    "(필수) 사업자등록내역 사실증명* 1부",
+    "(필수) 개인정보 제공·이용 동의서 1부",
+    "사업자등록 이력이 없는 경우 : 사실증명(사업자등록사실여부)",
+    "사업자등록 이력이 있을 경우 : 폐업사실증명원(기폐업 모든 사업장) / 사실증명(총사업자등록내역)"
+   ],
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-23",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "창업진흥원 K-Startup",
+   "foundAt": "2026-12-23",
+   "paidGate": "2026-12-23",
+   "id": "act-1pu165u",
+   "paidOpen": "로봇 2026-12-23 · 보이던 글과 같은 글"
+  },
+  {
+   "title": "[국세청] 민생체감 세정혁신 국민자문단 모집",
+   "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356873&mi=2207",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "세액공제 계산",
+     "url": "https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=2daacbc878d6b3b17221d15c96735dc1&mi=40368"
+    },
+    {
+     "name": "신청∙답변대상이 아닌 사례",
+     "url": "https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=9bd03fa9e354c7b0871536f30ebda388&mi=2539"
+    },
+    {
+     "name": "경비율적용 방법 안내",
+     "url": "https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=c51048065d32c285e41951bb0442989e&mi=2233"
+    },
+    {
+     "name": "국세청 ｢민생체감 세정혁신 자문단｣ 지원 신청서.hwp&nbsp;",
+     "url": "https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=3fe3a0b94b02d059e5ec13bf0f1027de"
+    }
+   ],
+   "deadlineHint": "모집기간 : 2026.12.23.(수)~2027.1.6.(수) 18시까지 많은 참여 해주세요~ □ 모집 대상 : 국세행정에 관심있는 국민 중 온",
+   "deadline": "2027-01-06",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.12.23.(수)~2027.1.6.(수) 18시까지"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027년 2월1일 ~ 2027년 12월 31일"
+    },
+    {
+     "label": "대상",
+     "text": "국세행정에 관심있는 국민 중 온,오프라인 활동이 가능하신 분"
+    },
+    {
+     "label": "모집인원",
+     "text": "총 100명 - 납세편의 분과 50명, 성장지원 분과 50명"
+    }
+   ],
+   "eligibilityLines": [
+    "□ 모집 대상 : 국세행정에 관심있는 국민 중 온,오프라인 활동이 가능하신 분"
+   ],
+   "noticeLines": [
+    "모집기간 : 2026.12.23.(수)~2027.1.6.(수) 18시까지"
+   ],
+   "detailsV": 7,
+   "documents": [
+    "동영상자료실"
+   ],
+   "documentsV": 2,
+   "excerptsAt": "2026-12-23",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대한민국 정책브리핑 이벤트·공모",
+   "foundAt": "2026-12-23",
+   "paidGate": "2026-12-23",
+   "id": "act-18c9zag"
+  },
+  {
+   "title": "2027년 제19기 병무청 청춘예찬기자단 선발 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do?mode=view&articleNo=279130&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "eligibilityLines": [
+    "BK21 FOUR 스마트파마 미래인재 양성사업팀"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-23",
+   "attachV": 1,
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-23",
+   "paidGate": "2026-12-23",
+   "id": "act-08us9yb"
+  },
+  {
+   "title": "2027 제6회 전국 장애/비장애 대학(원)생 창업경진대회",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172668&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "공모전",
+   "attachments": [],
+   "deadlineHint": "모집기간 : 2026. 12. 11(금) ~ 227.01.10(일) 24:00 대회일정 : 2027.02.01(월) ~ 02. 04(목) 3박4",
+   "deadline": "2027-01-10",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 11(금) ~ 227.01.10(일) 24:00"
+    },
+    {
+     "label": "대상",
+     "text": "전국 대학(원)생 누구나 참여 가능(휴학생, 졸업예정자 포함)"
+    },
+    {
+     "label": "주최",
+     "text": "한경국립대학교, 충북대학교, 부산대학교"
+    },
+    {
+     "label": "모집인원",
+     "text": "20개 팀( 총 100명 내외/개별 신청 후 팀빌딩 지원)"
+    }
+   ],
+   "eligibilityLines": [
+    "참가대상 : 전국 대학(원)생 누구나 참여 가능(휴학생, 졸업예정자 포함)"
+   ],
+   "noticeLines": [
+    "모집기간 : 2026. 12. 11(금) ~ 227.01.10(일) 24:00",
+    "[모집기간 연장] 「26 동계 통번역에디터 영어 취업캠프」 참여자 모집 (~12.28.(월)까지)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "창업",
+   "excerptsAt": "2026-12-23",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-23",
+   "paidGate": "2026-12-23",
+   "id": "act-0vy34lt"
+  },
+  {
+   "title": "[모집기간 연장] 「26 동계 통번역에디터 영어 취업캠프」 참여자 모집 (~12.28.(월)까지)",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172649&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "모집기간: 2026.11.23.(월) ~ 2026.12.28.(월) 마. 강의기간: 2027.01.04.(월) ~ 2027.01.20.(수) (",
+   "deadline": "2026-12-28",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026.11.23.(월) ~ 2026.12.28.(월)"
+    },
+    {
+     "label": "대상",
+     "text": "충북대학교 재학생 및 휴학생"
+    },
+    {
+     "label": "혜택",
+     "text": "통번역에디터 수료증 발급, 식약처/대웅제약(인턴십) 및 기업면접(취업) 추천, 씨앗(CIEAT) 마일리지 제공"
+    },
+    {
+     "label": "모집인원",
+     "text": "20명 내외(선착순 및 고학년 순)"
+    }
+   ],
+   "eligibilityLines": [
+    "나. 모집대상: 충북대학교 재학생 및 휴학생"
+   ],
+   "noticeLines": [
+    "[모집기간 연장] 「26 동계 통번역에디터 영어 취업캠프」 참여자 모집 (~12.28.(월)까지)",
+    "라. 모집기간: 2026.11.23.(월) ~ 2026.12.28.(월)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-23",
+   "attachV": 1,
+   "school": "충북대학교",
+   "campus": "",
+   "foundAt": "2026-12-23",
+   "paidGate": "2026-12-23",
+   "id": "act-1l44ylc"
+  },
+  {
    "title": "[수원시청소년청년재단] 2027 청년 네트워크 기획단 단원모집",
    "url": "https://dep.hufs.ac.kr/bbs/student/2436/277075/artclView.do",
    "kind": "대외활동",
@@ -6322,48 +6592,6 @@
    "id": "act-1e7hsre"
   },
   {
-   "title": "2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고",
-   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
-   "kind": "대외활동",
-   "field": "교육·캠프",
-   "deadline": "2026-12-27",
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "모집기간",
-     "text": "2026-12-08 ~ 2026-12-27"
-    },
-    {
-     "label": "대상",
-     "text": "창업을 준비하는 경인권(경기도, 인천) 예비창업자 - 공고일 기준 신청자 명의의 사업자 등록(개인, 법인)이 없는 자 - 공고일로부터 최근 3년간 폐업한 경험이 있을 경우, 영위한 업종과 이종업종의 아이디어일 경우 - 폐업한 업종과 동종업종일 경우, 폐업 후 3년이 초과한 자"
-    },
-    {
-     "label": "활동지역",
-     "text": "인천"
-    }
-   ],
-   "attachments": [],
-   "school": "",
-   "campus": "",
-   "host": "국립대학법인 인천대학교",
-   "api": "kstartup",
-   "apiId": "179935",
-   "id": "api-kstartup-179935",
-   "eligibilityLines": [
-    "창업을 준비하는 경인권(경기도, 인천) 예비창업자",
-    "공고일 기준 신청자 명의의 사업자 등록(개인, 법인)이 없는 자",
-    "공고일로부터 최근 3년간 폐업한 경험이 있을 경우, 영위한 업종과 이종업종의 아이디어일 경우",
-    "폐업한 업종과 동종업종일 경우, 폐업 후 3년이 초과한 자"
-   ],
-   "noticeLines": [
-    "인천대학교 창업지원단은 우수한 예비창업자를 발굴하기 위해 창업역량을 강화하고 고도화된 아이템 개발 및 비즈니스모델 전략 수립을 위하여 『INU 창업준비 아카데미(2기)』 창업교육을 실시하오니, 많은 관심과 참여 바랍니다."
-   ],
-   "detailsV": 7,
-   "foundAt": "2026-12-03",
-   "seenAt": "2026-12-22",
-   "excerptsAt": "2026-12-22"
-  },
-  {
    "title": "2026년 여성창업 change-up 피칭 대회 참가자 모집",
    "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179862",
    "kind": "대외활동",
@@ -6972,64 +7200,6 @@
    "foundAt": "2026-12-02",
    "paidGate": "2026-12-03",
    "id": "act-1b7l4v2"
-  },
-  {
-   "title": "[고용노동부] 2027 고용패널조사 학술대회 논문 공모",
-   "url": "https://www.keis.or.kr/keis/ko/bbs/220/detail.do?pstSn=64832&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "(붙임1)2027 고용패널조사 학술대회 논문 양식.hwpx 다운로드",
-     "url": "https://www.keis.or.kr/keis/ko/cmmn/download.do?dn=20261123032020435.hwpx&path=/bbs/1601&fn=%28%EB%B6%99%EC%9E%841%292027+%EA%B3%A0%EC%9A%A9%ED%8C%A8%EB%84%90%EC%A1%B0%EC%82%AC+%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C+%EB%85%BC%EB%AC%B8+%EC%96%91%EC%8B%9D.hwpx&bbsId=1601&pstSn=64832&atchFileSn=1"
-    },
-    {
-     "name": "(붙임2)2027 고용패널조사 학술대회 연구계획서 및 이력서.hwpx 다운로드",
-     "url": "https://www.keis.or.kr/keis/ko/cmmn/download.do?dn=20261123032020635.hwpx&path=/bbs/1601&fn=%28%EB%B6%99%EC%9E%842%292027+%EA%B3%A0%EC%9A%A9%ED%8C%A8%EB%84%90%EC%A1%B0%EC%82%AC+%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C+%EC%97%B0%EA%B5%AC%EA%B3%84%ED%9A%8D%EC%84%9C+%EB%B0%8F+%EC%9D%B4%EB%A0%A5%EC%84%9C.hwpx&bbsId=1601&pstSn=64832&atchFileSn=2"
-    },
-    {
-     "name": "(붙임3)2027 고용패널조사 학술대회 공모요강.hwpx 다운로드",
-     "url": "https://www.keis.or.kr/keis/ko/cmmn/download.do?dn=20261123032020778.hwpx&path=/bbs/1601&fn=%28%EB%B6%99%EC%9E%843%292027+%EA%B3%A0%EC%9A%A9%ED%8C%A8%EB%84%90%EC%A1%B0%EC%82%AC+%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C+%EA%B3%B5%EB%AA%A8%EC%9A%94%EA%B0%95.hwpx&bbsId=1601&pstSn=64832&atchFileSn=3"
-    },
-    {
-     "name": "(붙임4)2027 고용패널조사 학술대회 논문 공모 포스터.jpg 다운로드",
-     "url": "https://www.keis.or.kr/keis/ko/cmmn/download.do?dn=20261123032021194.jpg&path=/bbs/1601&fn=%28%EB%B6%99%EC%9E%844%292027+%EA%B3%A0%EC%9A%A9%ED%8C%A8%EB%84%90%EC%A1%B0%EC%82%AC+%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C+%EB%85%BC%EB%AC%B8+%EA%B3%B5%EB%AA%A8+%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg&bbsId=1601&pstSn=64832&atchFileSn=4"
-    }
-   ],
-   "deadlineHint": "제출기한 : 2027년 1월 29일(금) 23:59 도착분까지 인정 (4) 제출서류 : 연구계획서(A4용지 2매 이내), 이력서(연락처 기재)",
-   "deadline": "2027-01-29",
-   "eligibilityLines": [
-    "(1) 공모대상 : 청년패널조사, 고령화연구패널조사, 고령화고용패널조사, 대졸자직업이동경로조사를 이용한 학술논문",
-    "(2) 공모부문",
-    "◆ 전문가 부문: 교수, 연구위원 및 연구원 등 연구자",
-    "* 교수(박사학위 소지자)와 대학(원)생 공동연구 가능",
-    "* 발표논문은 소정의 발표비 지급 예정",
-    "◆ 학생 부문: 국/내외 대학 및 대학원 재학생 또는 휴학생(수료 및 졸업예정자 포함)",
-    "* 학술대회 개최일 기준 소속이 학교인 학생 신분만 지원 가능하며, 교수와 공동연구 시 학생 부문 참가 불가(전문가 부문으로 지원 가능)",
-    "<학생 부문 시상내역> 최우수상 300만 원(○편), 우수상 200만 원(○편), 장려상 100만 원(○편)",
-    "(3) 제출기한 : 2027년 1월 29일(금) 23:59 도착분까지 인정",
-    "(6) 데이터 제공 : 고용조사분석시스템(https://survey.keis.or.kr)에서 제공, 최신 자료는 공개 후 사이트 및 이메일 공지 예정",
-    "(7) 데이터 설명회 : 2027년 3월 초 예정",
-    "(8) 논문제출 기한 : 2027년 4월 30일(금)"
-   ],
-   "noticeLines": [
-    "(3) 제출기한 : 2027년 1월 29일(금) 23:59 도착분까지 인정",
-    "(8) 논문제출 기한 : 2027년 4월 30일(금)"
-   ],
-   "detailsV": 7,
-   "documents": [
-    "연구계획서(A4용지 2매 이내)",
-    "이력서(연락처 기재) (논문 공모 안내 첨부파일 참조)"
-   ],
-   "documentsV": 2,
-   "field": "글쓰기·논문",
-   "excerptsAt": "2026-12-02",
-   "attachV": 1,
-   "school": "",
-   "campus": "",
-   "host": "대한민국 정책브리핑 이벤트·공모",
-   "foundAt": "2026-12-02",
-   "paidGate": "2026-12-03",
-   "id": "act-1moz6t0"
   },
   {
    "title": "[삼성드림클래스] 2027년 대학생멘토 선발 공고",

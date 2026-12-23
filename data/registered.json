@@ -28577,6 +28577,11 @@
      "school": "경북대학교",
      "url": "https://home.knu.ac.kr/HOME/knussw/sub.htm?nav_code=knu1619416593&mode=view&mv_data=aWR4PTIxODEmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=",
      "id": "notice:https://home.knu.ac.kr/HOME/knussw/sub.htm?mv_data=aWR4PTIxODEmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=&nav_code=knu1619416593"
+    },
+    {
+     "school": "서울대학교",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=455",
+     "id": "notice:https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=455"
     }
    ],
    "scopeFrom": "같은 사업이 건국대학교 게시판에도 올라옴(자동) — 건국대학교 게시판 https://www.konkuk.ac.kr/bbs/konkuk/235/1213571/artclView.do",
@@ -32149,9 +32154,9 @@
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
-   "deadline": null,
+   "deadline": "2026-12-27",
    "listedAt": "2026-12-23",
-   "period": "접수 기간 원문 확인",
+   "period": "접수 기간 ~2026-12-27",
    "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
     "selective": true,
@@ -32167,7 +32172,44 @@
    "paidGate": "2026-12-23",
    "attachments": [],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30457&pageNo=1",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "deadlineFrom": "공고 원문",
+   "openDate": "2026-12-23",
+   "announceDate": "2026-12-29",
+   "eligibilityLines": [
+    "3. 선발기준",
+    "가. 한국장학재단 선발기준",
+    "1) 학자금지원구간 9구간 이하",
+    "2) 직전학기 성적 70/100 만점 이상 취득한 재학생",
+    "3) 동 순위일 경우 대학 자체 선발기준에 따라 차순위자 선발",
+    "나. 다빈치캠퍼스 자체 선발기준: 상위 순위자 순으로 선발",
+    "1 순위",
+    "2 순위",
+    "3 순위",
+    "4 순위",
+    "5 순위",
+    "6 순위",
+    "학자금지원구간이 낮은 자",
+    "( 한국장학재단 경제적 수준 , 우선선발 요건 * 준용 )"
+   ],
+   "eligibilityPriority": [
+    "동일 순위 내 우선선발 서류 제출 대상자",
+    "*한국장학재단 경제적 수준, 우선선발 요건",
+    "한국장학재단 경제적 수준 , 우선선발 요건",
+    "1 순위",
+    "2 순위"
+   ],
+   "excerpts": [
+    "1. 신청기간: 2026. 12. 23.(수) ~ 2026. 12. 27.(일)까지",
+    "5. 선발 결과 발표: 2026. 12. 29.(화)(예정)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "exclusivity": {
+    "kind": "forbidden",
+    "scope": "external",
+    "raw": "※ 대학생 청소년교육지원장학금사업 및 다문화탈북학생 멘토링 장학금과 중복 참여 불가"
+   },
+   "exclusivityFrom": "공고 원문"
   },
   {
    "id": "auto-spxboardid5cate8key71408",
@@ -32250,6 +32292,136 @@
    ],
    "sourceUrl": "https://dep.hufs.ac.kr/bbs/student/2431/277135/artclView.do",
    "sourceKind": "auto"
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-0x4hkgk",
+   "name": "[교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)",
+   "boardTitle": "[교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-23",
+   "provider": "주관 기관 원문 확인",
+   "amount": "200만원",
+   "amountValue": 2000000,
+   "deadline": "2027-01-15",
+   "deadlineFrom": "공고 원문 · [교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)",
+   "period": "접수 ~2027-01-15",
+   "summary": "서강대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서강대학교"
+   },
+   "documents": [
+    "장학생 지원서",
+    "추천서",
+    "성적증명서(2026년 1, 2학기 석차 필히 기재 및 관계자 확인 날인 필수)",
+    "자기소개서 및 사진파일"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-23 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-23",
+   "attachments": [],
+   "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552198?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "sourceKind": "auto",
+   "applyEmail": "sgs8730@sogang.ac.kr",
+   "applyEmailSource": "5. 신청방법: 모든 서류를 하나의 PDF 파일로 통합 하여 학생지원팀 이메일로 제출 … 이메일: sgs8730@sogang.ac.kr",
+   "applyEmailFrom": "공고 원문",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "3. 지원자격",
+    "2027년 기준 2학년 재학생",
+    "가정형편이 곤란하거나 타의 모범이 되는 학생",
+    "장차 국가와 사회에 유익하게 기여하리라 인정되는 학생",
+    "2027 학년도에 등록금 성격의 타 장학금을 받지 않는 학생",
+    "2002 년 1 월 1 일 이후 출생자",
+    "대한민국 국적 보유자",
+    "다음 중 하나에 해당하는 학생",
+    "1. 2026 학년도 1 학기 평점평균 4.0 이상(4.5 만점 기준) 또는 3.8 이상(4.3 만점 기준)",
+    "2. 2026 학년도 1 학기 학과(부) 석차 상위 10% 이내"
+   ],
+   "excerpts": [
+    "4. 신청기간: 2027년 1월 15일(금) 오후 5시까지",
+    "7. 문의 : 정수장학회 02-735-9992 or 02-738-0132, plan@chungsoo.org / 학생지원팀 02-705-8730"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 2000000,
+    "ratio": 0,
+    "min": 2000000,
+    "max": 2000000,
+    "raw": "1. 장학금: 등록금 전액 및 학업장려금 연 200만원 등록금: 정규학기 최대 6학기 졸업 시까지 지원 학업장려금(생활비): 연간 200만원(학기당 100 만원) 2. 학교 추천인원: 2명(인문 1명, 자연 1명) 지원자가 많을 경우 제출된 서류를 심사하여 학생지원팀에서 추천 대상 선발 학교 추천 대상자는 재단 이메일로 자기소개서 및 사진파일 송부 필요(개"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-0iam5sy",
+   "name": "[교외] 이한열기념사업회 장학생 선발 안내(1/9 마감, 학업장려금 150만원)",
+   "boardTitle": "[교외] 이한열기념사업회 장학생 선발 안내(1/9 마감, 학업장려금 150만원)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-23",
+   "provider": "주관 기관 원문 확인",
+   "amount": "150만원",
+   "amountValue": 1500000,
+   "deadline": "2027-01-10",
+   "deadlineFrom": "공고 원문 · 재학증명서 각 1통(1차 서류심사 합격자에 한함, 면접 시 제출) 5. 신청 기간 : 2026년 12월 28일(월) ~ 2027년 1월 10일(일) 자정까지",
+   "period": "접수 ~2027-01-10",
+   "summary": "서강대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서강대학교"
+   },
+   "documents": [
+    "장학금 신청서 (이한열기념사업회 홈페이지 장학금신청 게시판에 첨부된 링크를 이용해 제출)",
+    "장학생 추천서",
+    "재학증명서 각 1통(1차 서류심사 합격자에 한함, 면접 시 제출)"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-23 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-23",
+   "attachments": [],
+   "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552196?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "sourceKind": "auto",
+   "openDate": "2026-12-28",
+   "announceDate": "2027-01-19",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "1. 지급대상: 전국 전문대, 4년제 대학(정규 및 비정규) 재학생",
+    "2027년 1학기 입학생, 복학예정자 지원 가능, 타 장학금과 중복수혜 가능"
+   ],
+   "excerpts": [
+    "2. 선발인원 및 지급액 : 6명 / 각 150만 원",
+    "5. 신청 기간 : 2026년 12월 28일(월) ~ 2027년 1월 10일(일) 자정까지",
+    "1) 서류심사 결과 발표: 2027년 1월 19(화)",
+    "7. 문의: (사)이한열기념사업회 02-325-7216 / leehy19870609@hanmail.net"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1500000,
+    "ratio": 0,
+    "min": 1500000,
+    "max": 1500000,
+    "raw": "2. 선발인원 및 지급액 : 6명 / 각 150만 원"
+   },
+   "amountFrom": "공고 원문",
+   "exclusivity": {
+    "kind": "allowed",
+    "scope": "external",
+    "raw": "2027년 1학기 입학생, 복학예정자 지원 가능, 타 장학금과 중복수혜 가능"
+   },
+   "exclusivityFrom": "공고 원문"
   }
  ]
 }
