@@ -3,6 +3,18 @@
  "updatedAt": "2026-12-23",
  "items": [
   {
+   "title": "2027학년도 전학·전과 시행 계획 공고",
+   "url": "https://www.jbnu.ac.kr/web/Board/221406/detailView.do",
+   "postedAt": "2026-12-23",
+   "postId": "221406",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-23",
+   "desc": "I. 선발인원 : 3,616명 (2학년 1,287명, 3학년 1,390명, 4학년 939명) II. 전학·전과 사전상담 및 신청"
+  },
+  {
    "title": "제11기 청년희망단 공개모집 홍보 협조 요청",
    "url": "https://www.jbnu.ac.kr/web/Board/221374/detailView.do",
    "postedAt": "2026-12-23",
@@ -455,17 +467,6 @@
    "foundAt": "2026-12-10",
    "thumb": "data/news/img/0d574edab0a87646.webp",
    "desc": "전북대학교 심리학과 및 심리코칭연구소에서 다음과 같이 2026 유학생 심리지원 프로그램을 운영 하고 있습니다. 유학생 심리건강 스크리닝 검사는 상시 운영 중입니다."
-  },
-  {
-   "title": "[평생교육원] 찾아가는 평생교육강좌 수강생 모집(2026-겨울학기 1~2월)",
-   "url": "https://www.jbnu.ac.kr/web/Board/220912/detailView.do",
-   "postedAt": "2026-12-10",
-   "postId": "220912",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/78401dee7f15ab0e.webp"
   }
  ]
 }

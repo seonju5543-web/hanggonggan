@@ -3,6 +3,18 @@
  "updatedAt": "2026-12-23",
  "items": [
   {
+   "title": "[교양대학] 2026-2학기 다빈치 창의학점제 우수사례 공유",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30461&pageNo=1",
+   "postId": "30461",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "중앙대학교",
+   "campus": "",
+   "src": "f4f8bc8f",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/964d55059bda6a58.webp"
+  },
+  {
    "title": "병역판정검사 일자 및 장소 본인선택 안내",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30459&pageNo=1",
    "postId": "30459",
@@ -431,16 +443,6 @@
    "src": "f4f8bc8f",
    "foundAt": "2026-12-01",
    "desc": "■ 입반 대상 • 중앙대학교 재학생 • 휴학생·졸업유예생 포함 • 졸업 후 2년 이내 의 졸업생까지 가능"
-  },
-  {
-   "title": "2027-1학기 전공개방모집 입학생 학과(부), 전공 신청 안내",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=1&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=&BBS_SEQ=30381&pageNo=1",
-   "postId": "30381",
-   "postedAt": "2026-12-01",
-   "school": "중앙대학교",
-   "campus": "",
-   "src": "f4f8bc8f",
-   "foundAt": "2026-12-01"
   }
  ]
 }

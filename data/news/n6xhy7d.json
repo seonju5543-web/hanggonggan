@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-23",
  "items": [
   {
+   "title": "[국제학생] 2027학년도 1학기 외국인 유학생 수강신청 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53914&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/8faffba48af588ae.webp"
+  },
+  {
    "title": "[학생] 장소사용 신청 안내(2027년 1월)",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53910&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "postedAt": "2026-12-23",
@@ -408,16 +419,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-10",
    "thumb": "data/news/img/6fa98a3f77d6797c.webp"
-  },
-  {
-   "title": "[일반] [입학처] (커피쿠폰 제공) 2026학년도 입학생 종단연구 설문조사 - 1학년 재학생 대상",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53820&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-08",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "desc": "안녕하세요! <학생부종합전형 입학생 종단연구>의 일환으로 재학생의 대학만족, 대학생활적응에 관한 학생들의 의견을 듣고자 설문조사를 시행 합니다."
   }
  ]
 }

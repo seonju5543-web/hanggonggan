@@ -3,6 +3,37 @@
  "updatedAt": "2026-12-23",
  "items": [
   {
+   "title": "<2027-전기> 전임교원 신규채용을 위한 외국어강의평가 실시 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727425",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "[채용 공고] 체육진흥원 수상레저관 체육지도자(수영), 헬스 기간제 강사, 수상안전요원 채용",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727424",
+   "postedAt": "2026-12-23",
+   "kind": "채용",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-23",
+   "desc": "채용 분야 및 인원 - 체육지도자 ( 수영 ) -1 명 , 수상안전 업무 관리 ( 회원 안전사고 예방 및 방지 등 ), 수영 강습 지도 ( 오전 06:00~09:00. 3 타임 필수 )"
+  },
+  {
+   "title": "★(마감임박)글로벌언어집중강좌(GLIP) 세션5 수강생 모집 안내",
+   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727423",
+   "postedAt": "2026-12-23",
+   "school": "부경대학교",
+   "campus": "",
+   "src": "53a197d6",
+   "foundAt": "2026-12-23",
+   "desc": "글로벌어학교육센터에서 아래와 같이 글로벌언어 집중 강좌 수강생을 아래와 같이 모집 하오니 관심 있는 학생의 많은 지원 바랍니다."
+  },
+  {
    "title": "국립부경대학교 학생 임시총회 개최에 따른 소음발생 협조요청",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727417",
    "postedAt": "2026-12-23",
@@ -393,37 +424,6 @@
    "src": "53a197d6",
    "foundAt": "2026-12-13",
    "thumb": "data/news/img/832ab3722c125bfb.webp"
-  },
-  {
-   "title": "[4단계BK21대학원혁신지원사업] 2026 대학원생 테크니컬 라이팅 교육 프로그램 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727283",
-   "postedAt": "2026-12-11",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-12-11",
-   "desc": "대학원연구처에서는 대학원생의 글쓰기 역량 강화를 위해 「2026 대학원생 테크니컬 라이팅 교육 프로그램」을 운영합니다. 관심 있는 대학원생 여러분의 많은 참여 바랍니다."
-  },
-  {
-   "title": "[4단계BK21대학원혁신지원사업] 2026 대학원생 AI·데이터 교육 프로그램 안내",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727282",
-   "postedAt": "2026-12-11",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-12-11",
-   "thumb": "data/news/img/7937f5a0a6ab3dca.webp",
-   "desc": "대학원연구처에서는 대학원생의 연구 및 실무 역량 강화를 위해 「2026 대학원생 AI·데이터 교육 프로그램」을 운영합니다. 관심 있는 대학원생 여러분의 많은 참여 바랍니다."
-  },
-  {
-   "title": "▶(추가모집)<2026 창의융합설계교육 “Design Thinking”> 모집안내 (~12/16(수) 15시까지)◀",
-   "url": "https://www.pknu.ac.kr/main/163?action=view&no=727279",
-   "postedAt": "2026-12-11",
-   "school": "부경대학교",
-   "campus": "",
-   "src": "53a197d6",
-   "foundAt": "2026-12-11",
-   "desc": "막막한 캡스톤디자인 , 어디서부터 시작해야 할지 고민이신가요 Design Thinking 으로 문제를 정의하는 단계부터 시제품을 만드는 단계까지 한 번에 경험해 보세요 ! 기업이 인재에게 공통으로 요구하는 핵심…"
   }
  ]
 }

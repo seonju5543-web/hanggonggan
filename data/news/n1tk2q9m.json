@@ -3,6 +3,48 @@
  "updatedAt": "2026-12-23",
  "items": [
   {
+   "title": "대표홈페이지 통합검색서비스 간헐적 중지(12/28(월), 17시30분 ~ 18시30분)안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368719&article.offset=0&articleLimit=10&no=364",
+   "postedAt": "2026-12-23",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-23",
+   "desc": "통합검색서비스 서버 점검으로 인하여 대표홈페이지(www.ewha.ac.kr)내 통합검색 기능이 다음과 같이 간헐적으로 중지 될 예정이 오니 이용에 참고하시기 바랍니다."
+  },
+  {
+   "title": "[기숙사](학부 재학생)2027학년도 1학기 기숙사 입사 지원 안내문",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368722&article.offset=0&articleLimit=10&no=363",
+   "postedAt": "2026-12-23",
+   "kind": "생활",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/81819d04de5b5cae.webp"
+  },
+  {
+   "title": "[인재개발원] 국가고시준비반 겨울 교육(Winter Program) 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368721&article.offset=0&articleLimit=10&no=362",
+   "postedAt": "2026-12-23",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/24e6e22c8012b55b.webp"
+  },
+  {
+   "title": "[인재개발원] 26-겨울 [취업마스터] 방학 중 AI 강화 교육 안내(지금 바로 신청!)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368720&article.offset=0&articleLimit=10&no=361",
+   "postedAt": "2026-12-23",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/df7c75af1414c88f.webp",
+   "desc": "인재개발원 2026학년도 겨울 [취업마스터] 과정에서 \"방학 중 AI 강화\" 교육을 진행합니다."
+  },
+  {
    "title": "[학사] 2027학년도 1학기 휴학/복학 안내",
    "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368490&article.offset=0&articleLimit=10&no=359",
    "postedAt": "2026-12-11",
@@ -10,7 +52,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-23"
+   "foundAt": "2026-12-23",
+   "desc": "2027학년도 1학기 학부 및 일반대학원 휴학/복학 안내문 배너가 게시되었사오니, 휴학/복학 시 참고하시기 바랍니다. 페이스북"
   },
   {
    "title": "[학부] 2026학년도 제2학기 학부 수강소감(강의평가) 설문 실시 안내",
@@ -132,7 +175,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-23"
+   "foundAt": "2026-12-23",
+   "desc": "1. 신청방법 가. ' 지원조교구분/소속학과(전공)/성명/학번/휴대전화번호 '를 작성하여 메일 제출"
   },
   {
    "title": "[조교모집] 교육혁신센터 A급 조교 모집",
@@ -142,7 +186,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-23"
+   "foundAt": "2026-12-23",
+   "desc": "1. 모집인원: A급 조교 2명(교수학습 지원 2명) 2. 근무시간 및 장학금: 14시간/주, 400만원/학기"
   },
   {
    "title": "[인공지능대학행정실] 2027학년도 정시모집 예체능 실기고사 지원조교 모집",
@@ -215,7 +260,8 @@
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-22"
+   "foundAt": "2026-12-22",
+   "desc": "이화여자대학교 입학처에서는 2027학년도 정시모집 서류점검조교를 아래와 같이 모집합니다."
   },
   {
    "title": "[조교모집] 2027-1학기 학생서비스센터 A, B급 조교 모집 안내",
@@ -377,46 +423,6 @@
    "src": "ec6597da",
    "foundAt": "2026-12-18",
    "desc": "나. 입찰참가자격 등록 마감: 2026년 12월 29일(화) 11:00, 나라장터(g2b.go.kr)"
-  },
-  {
-   "title": "[학생지원팀] 스마트폰 사용 습관, 한번 점검해 보고 달라진 하루를 만나요⏰",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368606&article.offset=0&articleLimit=10&no=360",
-   "postedAt": "2026-12-17",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-18"
-  },
-  {
-   "title": "[인재개발원][진로디자인]나의 진로 DNA 파악(12.23.(수)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368605&article.offset=0&articleLimit=10&no=359",
-   "postedAt": "2026-12-17",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-18",
-   "desc": "📌 프로그램명 📌 교육일정 📌 교육안내 · 진로를 개발을 위한 기초과정으로 이해하면 좋습니다. · 진로를 개발하기 위한 첫걸음으로 무엇부터 필요한지 알아봅니다."
-  },
-  {
-   "title": "[기계/일반경쟁]김동은 교수/3D스캐너 1식 구입",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368604&article.offset=0&articleLimit=10&no=358",
-   "postedAt": "2026-12-17",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-18",
-   "desc": "나 . 입찰서류제출 마감일시 및 장소 : 2026. 12 24.( 목 ) 11:00, 이비즈포유 (http://www.ebiz4u.co.kr)"
-  },
-  {
-   "title": "[집기/일반경쟁]인재개발원/[대혁]국가고시준비반 열람실 책상 구매",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368592&article.offset=0&articleLimit=10&no=357",
-   "postedAt": "2026-12-16",
-   "kind": "생활",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-18",
-   "desc": "입 찰 안 내 본 입찰은 조달청 전자입찰 사이트(나라장터) 홈페이지(g2b.go.kr) 에서 진행됩니다."
   }
  ]
 }
