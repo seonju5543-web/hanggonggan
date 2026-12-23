@@ -33,15 +33,18 @@ const SEED = {
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const later = (h) => new Date(Date.now() + h * 3600000).toISOString();
 const MEMBER = { nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', via: 'mail', verified_at: ago(9000), verify_until: '2027-03-31', expired: false, adult: true, suspended: false };
-const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37 };
+const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37, schId: '' };
+/* 서버 미리보기(0014 cm_posts_v.preview)와 같은 셈 — 목록은 본문 대신 이것을 받는다(재설계 R4 · BD-03) */
+const pv = (b) => String(b || '').replace(/\s+/g, ' ').trim().slice(0, 80);
 
 /* 🔴 진짜 창(cm_posts_v · 0011)처럼 익명 글은 학교를 비우고 이름은 「익명」이다 — `case when p.anon then null else p.school end`.
    전에는 익명 글에도 학교를 넣어 사진 04~06 이 「익명 · 한국외국어대학교」로 찍혔다(진짜 화면과 다르다 ·
    docs/designs/community-research/synthesis.md 6절 0 · board-ux-compare.md 0절 1). 이름으로 쓴 글(anon: false)만 학교가 보인다. */
 const post = (o) => {
   const p = Object.assign({ board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, school: '한국외국어대학교', anon: true, nickname: '익명', locked: false,
-    ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 0, comment_count: 0, best: false, mine: false, liked: false, saved: false }, o);
+    ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 0, comment_count: 0, best: false, mine: false, liked: false, saved: false, edited: false }, o);
   if (p.anon) { p.school = null; p.nickname = '익명'; }
+  p.preview = pv(p.body);
   return p;
 };
 const POSTS = [
@@ -59,6 +62,12 @@ const COMMENTS = [
   { id: 21, post_id: 11, parent_id: null, body: '평일은 새벽 2시까지, 주말은 밤 11시까지로 공지 올라왔어요.', name: '익명1', by_author: false, status: 'open', created_at: ago(30), mine: false, accepted: false },
   { id: 22, post_id: 11, parent_id: 21, body: '감사합니다!', name: '글쓴이', by_author: true, status: 'open', created_at: ago(28), mine: false, accepted: false },
   { id: 23, post_id: 11, parent_id: null, body: '4열람실은 아침 9시 전에 가야 창가 자리가 있어요.', name: '익명2', by_author: false, status: 'open', created_at: ago(12), mine: false, accepted: false },
+  /* (재설계 R4 · BD-11) 글 12 — 0014 cm_comments_v 가 주는 꼴: 열리지 않은 자리는 글자·이름이 빈 글자(내가 막은 사람 = blocked · 지운 댓글 = deleted) · 그 밑 남의 답글은 그대로 */
+  { id: 24, post_id: 12, parent_id: null, body: '', name: '', by_author: false, status: 'blocked', created_at: ago(100), mine: false, accepted: false },
+  { id: 25, post_id: 12, parent_id: 24, body: '과제는 주 1회 짧은 글이라 부담 없었어요.', name: '익명2', by_author: false, status: 'open', created_at: ago(95), mine: false, accepted: false },
+  { id: 26, post_id: 12, parent_id: null, body: '', name: '', by_author: false, status: 'deleted', created_at: ago(80), mine: false, accepted: false },
+  { id: 27, post_id: 12, parent_id: 26, body: '저도 같은 생각이에요.', name: '익명3', by_author: false, status: 'open', created_at: ago(70), mine: false, accepted: false },
+  { id: 28, post_id: 12, parent_id: null, body: '시험 없이 발표 두 번으로 끝나요.', name: '글쓴이', by_author: true, status: 'open', created_at: ago(40), mine: false, accepted: false },
 ];
 const team = (o) => Object.assign({ school: '한국외국어대학교', same_school: false, price: 2, status: 'open', expires_at: later(240), mine: false, my_offer: null, room_id: null, waiting: 0, joined: 0 }, o);
 const TEAMS = () => [
@@ -94,11 +103,13 @@ const MSGS = () => {
 const BOARDS = [
   { id: 1, slug: 'free', name: '자유게시판', description: '우리 학교 학생끼리', partition: true, qna: false, review: false, ref_board: false },
   { id: 2, slug: 'qna', name: '질문게시판', description: '답을 채택하면 답한 사람이 토큰을 받아요', partition: true, qna: true, review: false, ref_board: false },
-  { id: 3, slug: 'freshman', name: '새내기', description: null, partition: true, qna: false, review: false, ref_board: false },
-  { id: 5, slug: 'notice-talk', name: '공고 이야기', description: null, partition: false, qna: true, review: false, ref_board: true },
-  { id: 6, slug: 'review', name: '합격 후기', description: null, partition: false, qna: false, review: true, ref_board: true },
-].map((b) => Object.assign({ kind: 'official', anon_ok: true, status: 'open', school_only: false, mine: false }, b))
-  .concat([{ id: 9, slug: null, name: '동아리 홍보', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'pending', reject_reason: null, school_only: true, mine: true }]);
+  { id: 3, slug: 'freshman', name: '새내기게시판', description: '신입생이 묻고 선배가 답하는 곳', partition: true, qna: true, review: false, ref_board: false },
+  { id: 4, slug: 'all', name: '전체 대학', description: '모든 학교가 같이 보는 곳', partition: false, qna: false, review: false, ref_board: false },
+  { id: 5, slug: 'notice-talk', name: '공고 이야기', description: '장학금·활동 공고마다 나누는 이야기', partition: false, qna: true, review: false, ref_board: true },
+  { id: 6, slug: 'review', name: '합격 후기', description: '합격을 인증한 학생이 남긴 후기', partition: false, qna: false, review: true, ref_board: false, anon_ok: false },
+].map((b) => Object.assign({ kind: 'official', anon_ok: true, status: 'open', school_only: false, mine: false, last_post_at: ago(b.id === 3 ? 30 : 300) }, b))
+  .concat([{ id: 9, slug: null, name: '동아리 홍보', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'pending', reject_reason: null, school_only: true, mine: true, last_post_at: null },
+    { id: 10, slug: null, name: '스터디 모집', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'rejected', reject_reason: '이미 비슷한 게시판이 있어요', school_only: true, mine: true, last_post_at: null }]);
 
 const eqOf = (q, key) => { const m = q.match(new RegExp(`(?:^|&)${key}=eq\\.([^&]*)`)); return m ? m[1] : null; };
 const VIEWS = {
@@ -106,7 +117,8 @@ const VIEWS = {
   cm_posts_v: (q) => {
     const b = eqOf(q, 'board_id'), id = eqOf(q, 'id'), ref = eqOf(q, 'ref_id');
     if (ref) return st.actIds[0] && ref === st.actIds[0] ? REF_POSTS() : [];
-    return POSTS.filter((p) => (!b || String(p.board_id) === b) && (!id || String(p.id) === id));
+    /* 글 15 는 앱 자료에 있는 진짜 장학 공고에 붙인다(st.schId — 앱은 공고 이름을 앱 자료에서 다시 찾는다 · BD-05) */
+    return POSTS.filter((p) => (!b || String(p.board_id) === b) && (!id || String(p.id) === id)).map((p) => (p.id === 15 && st.schId ? Object.assign({}, p, { ref_id: st.schId }) : p));
   },
   cm_comments_v: (q) => COMMENTS.filter((c) => String(c.post_id) === (eqOf(q, 'post_id') || '11')),
   cm_ref_counts_v: () => [],
@@ -271,6 +283,9 @@ function serve(dir) {
     }).catch(() => []);
     st.actIds = act.map((a) => a.id);
     st.actTitle = act[0] ? String(act[0].title).slice(0, 28) : '';
+    /* (재설계 R4) 글 15 를 붙일 진짜 장학 공고 · 「게시판 ›」 시트의 새 글 점 — 이 기기에서 새내기게시판을 그 글보다 앞서 봤다고 적어 둔다(처음 보는 게시판은 점이 없다) */
+    st.schId = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); return s ? String(s.id) : ''; }).catch(() => '');
+    await page.evaluate((u) => localStorage.setItem('cm-seen-board:' + u, JSON.stringify({ 3: new Date(Date.now() - 600 * 60000).toISOString() })), UID);
 
     await step(page, '04-board-hot', () => nav(page, 'community'));
     /* 칩 줄 오른쪽 「게시판 ›」 시트(재설계 R2 — 내 글·저장한 글·게시판 만들기·신청 상태가 목록 위에서 여기로) */
@@ -282,6 +297,10 @@ function serve(dir) {
     /* 글 머리줄 ⋮ → 메뉴 시트(재설계 R3 · S8 — 신고·차단은 본문 밖 이 시트에) */
     await step(page, '24-post-menu', () => page.click('#cpost-acts [data-cm="post-menu"]'));
     await closeSheets(page);
+    await page.click('#screen-cpost .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    /* 댓글 자리(재설계 R4 · BD-11) — 내가 막은 사람의 댓글 · 지운 댓글은 회색 한 줄 · 그 밑 남의 답글은 그대로 · 글쓴이 이름은 강조색 · 아래 댓글 줄 한 줄(BD-01) */
+    await step(page, '29-post-comments', async () => { await page.click('.sc-post[data-cm="open"][data-id="12"]'); await page.waitForTimeout(700); await page.evaluate(() => appScrollTo(appScroller().scrollHeight)); });
     await page.click('#screen-cpost .sub-back').catch(() => {});
     await page.waitForTimeout(500);
     /* 쓰기는 가운데 알약 → 쓰기 화면(재설계 R3 · D3 · #screen-cwrite — 전에는 목록 위 「글쓰기」 → 시트) */
@@ -336,6 +355,10 @@ function serve(dir) {
         await page.waitForTimeout(1200);
         await page.evaluate(() => { const a = document.querySelector('#detail-sheet .sc-attach'); if (a) a.scrollIntoView({ block: 'center' }); });
       });
+      /* 「이야기」의 「전체 보기」 → 공고 모아 보기 화면(재설계 R4 · BD-05 — ‹ = 이 공고 시트 · 쓰기 알약 「이야기 쓰기」) */
+      await step(page, '28-ref-screen', () => page.click('#detail-sheet .sc-attach [data-cm="ref-all"]'));
+      await page.click('#screen-cref .sub-back').catch(() => {});
+      await page.waitForTimeout(800);
       await closeSheets(page);
     } else failed.push('18·19 — 본보기로 쓸 활동 공고를 못 찾았다');
     await step(page, '20-apply-gate', async () => {

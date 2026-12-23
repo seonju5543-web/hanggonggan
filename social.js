@@ -679,8 +679,17 @@ function scEnsureFab() {
    학교 확인 전·과팅 문턱 앞·자동 매칭 보기에서는 없다(그 자리는 상태 줄·문턱 카드·신청 단추가 주 단추다 — 화면마다 채운 주 단추 하나) */
 function scFabAction() {
   if (!scOn() || !scVerified()) return null;
+  /* 공고 모아 보기 화면(#screen-cref · 재설계 R4 · BD-05) — 그 공고의 「이야기 쓰기」(아래 탭이 보이는 목록 화면이라 알약이 그 자리를 쓴다 · social.css :has 두 줄) */
+  const at = typeof currentScreen !== 'undefined' ? currentScreen : '';
+  if (at === 'cref') {
+    const v = typeof cm !== 'undefined' ? cm.refView : null;
+    return v && v.ref ? { key: 'ref', label: '이야기 쓰기', run: (from) => cmCompose({ slug: 'notice-talk', ref: v.ref }, from) } : null;
+  }
   if (sc.tab === 'board') {
     const b = typeof cmBoard === 'function' ? cmBoard(cm.pick) : null;
+    /* 공고 이야기 게시판은 공고가 붙어야 쓴다(서버 need_ref) — 쓰는 길은 공고 시트 「이야기 쓰기」·공고 모아 보기의 알약. 고르는 도구(BD-09)가 생기기 전에는
+       누르면 안내 알림만 뜨는 알약을 두지 않는다(R3 검토가 넘긴 결정 · 재설계 R4) */
+    if (b && b.ref_board) return null;
     return { key: 'board', label: b && b.review ? '후기 쓰기' : '글쓰기', run: (from) => cmCompose({}, from) };
   }
   if (sc.tab === 'team') {
@@ -877,6 +886,7 @@ function scNav(name, page) {
   sc.page[name] = page || null;
   showScreen(name);
   if (page && page.draw) page.draw({});
+  scDrawFab();   // 쓰기 알약은 화면마다 다르다(공고 모아 보기 「이야기 쓰기」 · 그 밖의 안쪽 화면에는 없다 — scFabAction 이 지금 화면을 본다)
   scPageFocus(name);
 }
 function scNavBack() {
@@ -894,6 +904,8 @@ function scNavBack() {
   else if (prev.page && prev.page.enter) prev.page.enter();
   sc.sheetHold = null;              // 지난번 시트의 붙잡기는 놓는다 — 아래에서 다시 연 시트만 붙잡는다(초점 되돌리기가 엉뚱한 시트에 걸리지 않게)
   if (prev.reopen) prev.reopen();   // 공고 시트에서 왔으면 그 시트를 보던 자리로
+  /* 쓰기 알약 — 돌아온 화면의 것으로(다시 그리지 않은 커뮤니티 목록 · 공고 모아 보기도 · keep 이라 renderCommunity 를 지나지 않는다) */
+  scDrawFab();
   /* 초점은 연 단추로 — 다시 그려졌으면 같은 줄을 찾고, 못 찾으면 그 화면의 머리로(scFocusBack) */
   scFocusBack(prev);
 }
@@ -1990,7 +2002,7 @@ function scNewsToast(items) {
 function scNewsGo(go) {
   if (go === 'team-mine' && typeof tmMineOpen === 'function') { if (currentScreen !== 'community') scGoTab('team'); tmMineOpen(null); }
   else if (go === 'gating-mine' && typeof gtMineOpen === 'function') { if (currentScreen !== 'community') scGoTab('gating'); gtMineOpen(null); }
-  else if (go === 'board-mine' && typeof cmPick === 'function') { cm.pick = 'mine'; cm.ref = null; cm.posts = null; scGoTab('board'); }
+  else if (go === 'board-mine' && typeof cmPick === 'function') { cm.pick = 'mine'; cm.posts = null; scGoTab('board'); }
   else if (go === 'wallet') scWalletOpen(null);
 }
 /* 그 분야의 ③ 을 봤다 — 「내 글」·「내 모집」·「내 과팅」을 열었을 때(지금 상태를 본 것으로) */

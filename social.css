@@ -115,9 +115,9 @@
 .sc-check small { font-size: var(--t-xs); color: var(--text-sub); }
 /* 체크 상자 — 앱의 입력칸 공통 규칙(너비 100%·모양 없음)을 그대로 받으면 **빈 글상자**로 보인다(2026-11-30 시안 사진으로 확인).
    로그인 화면의 「아이디 저장」(.auth-remember)과 같은 모양으로 맞춘다. */
-.sc-check input { width: var(--space-20); height: var(--space-20); padding: 0; flex: none; border-radius: var(--radius-xs);
+.sc-check input, .sc-anon input { width: var(--space-20); height: var(--space-20); padding: 0; flex: none; border-radius: var(--radius-xs);
   border-color: var(--text-weak); background: var(--surface) center / 62% no-repeat; cursor: pointer; }
-.sc-check input:checked { border-color: var(--primary); background-color: var(--primary);
+.sc-check input:checked, .sc-anon input:checked { border-color: var(--primary); background-color: var(--primary);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* 머리줄 오른쪽 — 토큰 알약 · 대화 단추(2026-12-22 재설계 R2 · S1). 제목(「커뮤니티」)과 양 끝에 붙고 둘은 한 묶음.
@@ -239,13 +239,28 @@
 .sc-cmt-head .sc-more, .sc-seat-head .sc-more { margin-left: auto; }
 .sc-cmt-body { font-size: var(--t-md); line-height: 1.65; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; margin: var(--space-4) 0; }
 .sc-cmt-acts { display: flex; gap: var(--space-16); }
+/* 글쓴이 댓글 — 이름만 강조색(BD-04 · by_author · 에타 「익명(글쓴이)」 꼴 — 회색 바탕 상자는 쓰지 않는다: 누르면 회색 판 아님 규칙과 헷갈린다) */
+.sc-cmt.by-author .sc-cmt-head b { color: var(--accent); }
+/* 열리지 않은 자리(BD-11) — 회색 한 줄만(이름·시각·⋮ 없음) · 그 밑 남의 답글은 그대로 */
+.sc-cmt-gone { margin: 0; font-size: var(--t-sm); color: var(--text-sub); }
 /* 아래에 붙는 입력줄 — 아이폰의 홈 막대에 가리지 않게 그만큼 띄운다 */
 .sc-cmt-form { position: sticky; bottom: 0; background: var(--surface); padding-top: var(--space-4); padding-bottom: env(safe-area-inset-bottom); }
-.sc-cmt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-12); }
-.sc-cmt-top .sc-check { margin: 0; }
-.sc-cmt-form .sc-room-input { margin-top: 0; }
-.sc-reply-to { display: inline-flex; align-items: center; gap: var(--space-8); min-height: var(--space-40); font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
+/* 댓글 줄 한 줄(BD-01 · S6) — 「익명」 · 입력칸 · 「등록」. 높이 48px(--space-40 + --space-8) · 입력칸 글자는 iOS 확대 바닥값(--t-input) ·
+   「익명」 자리는 끄면 내 닉네임(10자까지)이 되니 넓이를 묶고 말줄임으로 준다(입력칸이 밀리지 않게 · 320px) */
+.sc-cmt-row { display: flex; align-items: center; gap: var(--space-8); min-height: calc(var(--space-40) + var(--space-8)); }
+.sc-cmt-row input[type="text"] { flex: 1; min-width: 0; padding: var(--space-8) var(--space-12); font-size: var(--t-input); }
+.sc-anon { display: inline-flex; align-items: center; gap: var(--space-6); flex: none; max-width: 30%; min-height: calc(var(--space-40) + var(--space-4));
+  font-size: var(--t-sm); font-weight: 600; color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-anon span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-cmt-go { flex: none; width: auto; min-height: calc(var(--space-40) + var(--space-4)); padding: 0 var(--space-16); font-size: var(--t-sm); white-space: nowrap; }
+/* 답글이면 줄 위 띠 「익명1에게 답글 ✕」 — ✕ 는 그림 글자라 이름(「답글 취소」)을 달고 누르는 자리는 44px(보이는 글자는 작게) */
+.sc-reply-to { display: flex; align-items: center; gap: var(--space-4); margin: 0; min-height: var(--space-32); font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
 .sc-reply-to[hidden] { display: none; }
+.sc-reply-x { position: relative; flex: none; padding: 0 var(--space-4); border: 0; background: none; font: inherit; font-size: var(--t-sm); color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-reply-x::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1); }
+.sc-reply-x:active { color: var(--accent); transition-duration: 0s; }
+/* 댓글을 달 수 없는 글(잠긴 후기 · 내려간 글) — 아래 줄 자리에 까닭 한 줄(줄 높이는 댓글 줄과 같게) */
+.sc-foot-line { display: flex; align-items: center; min-height: calc(var(--space-40) + var(--space-8)); margin: 0; font-size: var(--t-sm); color: var(--text-sub); }
 
 /* 대화 목록 · 대화방 */
 .sc-rooms { display: grid; }
@@ -350,6 +365,32 @@
 /* 메타는 읽는 글자다 — 옅은 회색(--text-weak 3.7:1) 대신 --text-sub(7.4:1 · S14 · 목록 줄은 공용 부품 단계에서 같이) */
 [data-sc-page] .sc-post-meta { color: var(--text-sub); }   /* 위 .sc-post-meta 와 같은 값 — 글 화면 몫(R1)을 남겨 둔다 */
 [data-sc-page] .sc-post-meta + .sc-post-ref { margin: var(--space-6) 0 0; }
+/* 붙은 공고(BD-05) — 앱 자료에서 찾은 공고면 누르는 줄 「{공고 이름} ›」(그 공고 시트) · 못 찾았으면 흐린 글자(누르지 않는다 · .sc-post-ref.off).
+   보이는 글자는 작게, 누르는 자리는 위아래로 덧판(::after — 줄 사이를 벌리지 않는다) · 누르면 글자색만 */
+.sc-ref-btn { position: relative; display: block; max-width: 100%; margin: var(--space-6) 0 0; padding: var(--space-2) 0; border: 0; background: none; font: inherit; font-size: var(--t-xs); font-weight: 600;
+  color: var(--accent); text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-ref-btn::after { content: ''; position: absolute; inset: calc(var(--space-12) * -1) 0; }
+.sc-ref-btn:active { color: var(--text); transition-duration: 0s; }
+.sc-post-ref.off { color: var(--text-sub); font-weight: 500; }
+/* 내 내려간 글 — 제목 위 한 줄(BD-11 · 당근 상태 줄 꼴 · 빨강은 위험한 일에만이라 회색 바탕) */
+.sc-post-state { margin: var(--space-8) 0 var(--space-4); padding: var(--space-8) var(--space-12); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font-size: var(--t-sm); font-weight: 600; }
+/* 「게시판 ›」 시트(BD-02) — 게시판 줄 = 그 게시판으로 가는 단추 + 오른쪽 고정 단추(한 줄 안의 단추 둘 · 단추 안 단추가 되지 않게 감싸는 줄은 div) */
+.sc-brow { display: flex; align-items: center; gap: var(--space-4); border-bottom: 1px solid var(--line); }
+.sc-brow .sc-row-go { flex: 1; min-width: 0; border-bottom: 0; }
+/* 고정 단추 — 그림만(이름 「○○ 고정」) · 누르는 자리 44px · 눌림은 채운 그림 + 강조색(색만으로 가르지 않는다) */
+.sc-pin { display: inline-flex; align-items: center; justify-content: center; flex: none; width: calc(var(--space-40) + var(--space-4)); height: calc(var(--space-40) + var(--space-4));
+  padding: 0; border: 0; background: none; color: var(--text-sub); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-pin svg { width: var(--space-20); height: var(--space-20); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; display: block; }
+.sc-pin[aria-pressed="true"] { color: var(--accent); }
+.sc-pin[aria-pressed="true"] svg { fill: currentColor; }
+.sc-pin:active { color: var(--text); transition-duration: 0s; }
+/* 새 글 · 새 댓글 점(BD-02 · BD-06) — 탭 글자 옆 점과 같은 꼴(.sc-tab.has-new) · 낭독기에는 「새 글」 */
+.sc-dot { display: inline-block; width: var(--space-6); height: var(--space-6); margin-left: var(--space-6); border-radius: var(--radius-pill); background: var(--red); vertical-align: middle; }
+/* 내 게시판 신청 줄(기다림 · 거절 + 닫기) — 시트 맨 아래 「게시판 만들기」 위 */
+.sc-req { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); margin: var(--sp-2) 0 0; font-size: var(--t-sm); color: var(--text-sub); }
+.sc-req > span { min-width: 0; overflow-wrap: anywhere; }
+.sc-req .btn-link { flex: none; font-size: var(--t-sm); color: var(--text-sub); background: none; border: 0; padding: 0; cursor: pointer; }
+.sc-req + .sc-wide, .sc-rows + .sc-wide { margin-top: var(--sp-2); }
 /* 「내 과팅」 화면 — 내 글·신청 목록 아래의 과팅 프로필 묶음(목록과 한 덩어리로 붙지 않게 절 사이만큼 · R2) */
 #cmine-body > .sc-form { margin-top: var(--sp-3); }
 /* 비었을 때 한 줄(S9) — 「아직 댓글이 없어요」 */
@@ -382,7 +423,8 @@
   width: auto; min-height: calc(var(--space-40) + var(--space-8)); padding: 0 var(--space-24); border-radius: var(--radius-pill); font-size: var(--t-md);
   white-space: nowrap; box-shadow: var(--shadow-btn); -webkit-tap-highlight-color: transparent; }
 .sc-fab:active { transform: translateX(-50%); color: var(--text-weak); transition-duration: 0s; }
-.app:has(> #screen-community[hidden]) > .sc-fab { display: none !important; }
+/* 보이는 곳은 콘텐츠 목록 둘 — 커뮤니티 화면 · 공고 모아 보기(#screen-cref · 재설계 R4 · 「이야기 쓰기」). 그 밖(앱 화면 · 글·쓰기 화면 …)에서는 숨는다 */
+.app:not(:has(> #screen-community:not([hidden]), > #screen-cref:not([hidden]))) > .sc-fab { display: none !important; }
 .app:has(> #toast.show) > .sc-fab { visibility: hidden; }
 
 /* 쓰기 화면(#screen-cwrite · S7) — 머리: X · 가운데 제목 · 오른쪽 「올리기」(다 채워야 켜짐 · 꺼지면 흐린 글자 — 초점은 받는다) */

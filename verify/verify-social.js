@@ -15,6 +15,9 @@
            ‹ 와 오른쪽으로 쓸기(TouchEvent)는 온 곳으로 · 돌아와 목록 요청 0 · 보던 자리 ±4px · 볼 수 없는 글/못 받은 글 · 안쪽 화면 아홉
          · (R1 검토) 게시판 표를 못 받으면 빈 칩 줄·「게시판을 골라 주세요」가 아니라 까닭 + 다시 불러오기 · ‹·쓸기·키보드로 돌아오면 초점은 연 줄 ·
            받는 동안에도 아래 댓글 줄(꺼진 채)
+         · (재설계 R4 · 게시판 P0) 칩 = 인기 + 고정한 게시판(D25) · 「게시판 ›」 시트 두 층(내 활동 셋 · 우리 학교/모든 학교 · 고정 단추 · 새 글 점 · 신청 줄 닫기) · 「댓글 단 글」 ·
+           목록 줄(미리보기 · 본문 안 받음 · 꼬리표 둘 · 채택됨 · 학교는 섞이는 게시판에서만 · 마스코트 겹침 0) · 한 줄 댓글 줄(익명 → 닉네임 · 빈 칸 등록 꺼짐 · 답글 띠 ✕) ·
+           댓글 자리(차단·지운·내려간 · 그 밑 답글) · 글쓴이 강조색 · 공고 줄(앱 자료 이름 · 공고 시트 · 찾지 못한 공고) · 내 내려간 글 · 질문 글 고치기 잠금·「고침」 · 숨기기 · 공고 이야기 칩 알약 없음
      [5] 팀 모집 — 지원 · 공고 시트에 붙는 줄 · 공고 시트에서 연 글 → 돌아오면 그 시트(보던 자리 · 초점은 그 「이야기」 줄 · 곧바로 돌아와도 시트가 보인다)
          · (재설계 R2) 고른 탭·칩은 이 기기에 기억(막힌 기기에서도 넘어지지 않는다) · 칩 줄 오른쪽 「내 모집 n ›」 → #screen-cmine
      [6] 과팅 — 문턱(성인 확인) · 글 · 자리 · (R2) 「내 과팅 ›」 → #screen-cmine(내 글·신청 + 내 프로필)
@@ -27,6 +30,7 @@
      [11] 키보드가 오르면 글 화면의 댓글 줄이 키보드 바로 위에(keyboard-fit.js · 가짜 visualViewport 로 셈만) · 홈 막대 여백을 뺀다(CDP 안전 영역 흉내) ·
           🔴 게시판 표를 못 받아도 공고 시트에서 연 글의 댓글이 닉네임으로 나가지 않는다(R1 검토 · 다음에 열면 다시 받는다)
      [12] (R2 검토) 커뮤니티를 처음 열 때 — 공고 시트 「전체 보기」·밖에서 고른 탭을 이 기기에 기억한 탭·칩으로 덮지 않는다(저장이 막힌 기기에서도)
+          · (재설계 R4) 「전체 보기」는 공고 모아 보기 화면(#screen-cref — [5] 에서도 · ‹ = 그 공고 시트 · 알약 「이야기 쓰기」)
 
    실행: CHROME_PATH=... node verify/verify-social.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
    ───────────────────────────────────────────────────────────────────── */
@@ -68,42 +72,81 @@ const st = { member: null, gating: null, freeLeft: { team_apply: 0, team_scout: 
 st.offers = null; st.cmMine = null; st.ledgerMore = []; st.noTeams = false; st.gtReqs = []; st.failMsg = null; st.newPost = false;
 /* (R3 검토) delay: 표·서버 함수 이름 → 그만큼 늦게 답한다(망이 느릴 때 — 올리는 중에 X · 새 소식 확인이 기다리는 동안) · refZero: 공고 시트 「이야기」 줄의 댓글 0 */
 st.delay = {}; st.refZero = false;
+/* (재설계 R4 · 게시판) refPost: 글 14 에 붙은 공고 { kind, id, title } · boardLast: 게시판 번호 → 마지막 새 글 시각(0014 cm_boards_v.last_post_at — 새 글 점) */
+st.refPost = null; st.boardLast = { 1: new Date(Date.now() - 3600000).toISOString() };
+const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
 const boardsReq = () => received.filter((r) => r.path === '/rest/v1/cm_boards_v').length;   // 게시판 표를 몇 번 받으러 갔나(못 받음을 굳히지 않는지 — R1 검토)
 const now = new Date().toISOString();
+/* 서버 미리보기(0014 cm_posts_v.preview)와 같은 셈 — 줄바꿈·여러 칸을 빈칸 하나로 · 80자까지 */
+const pv = (b) => String(b || '').replace(/\s+/g, ' ').trim().slice(0, 80);
 const POST11 = { id: 11, board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, nickname: HOSTILE, school: '한국대학교', anon: false, title: `열람실 ${HOSTILE}`, body: `본문 ${HOSTILE}`, locked: false,
-  ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 3, comment_count: 1, best: true, created_at: now, mine: false, liked: false, saved: false };
+  ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 3, comment_count: 1, best: true, created_at: now, mine: false, liked: false, saved: false,
+  preview: pv(`본문 ${HOSTILE}`), edited: false };
 const fillerPost = (id) => ({ id, board_id: 1, board_slug: 'free', board_name: '자유게시판', review: false, nickname: '익명', school: null, anon: true, title: `채움 글 ${id}`, body: `채움 본문 ${id}\n둘째 줄`,
-  locked: false, ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 2, comment_count: 0, best: false, created_at: now, mine: false, liked: false, saved: false });
+  locked: false, ref_kind: null, ref_id: null, ref_title: null, bounty: 0, accepted_id: null, status: 'open', like_count: 2, comment_count: 0, best: false, created_at: now, mine: false, liked: false, saved: false,
+  preview: pv(`채움 본문 ${id}\n둘째 줄`), edited: false });
 /* (재설계 R3) 내 글 하나(⋮ 메뉴의 「고치기 · 끌어올리기 · 지우기」) · 잠긴 합격 후기 하나(값 줄 · 「토큰 3개 쓰고 전체 보기」 · W08 ①) · 방금 올린 글(올린 뒤 그 줄 강조 · BD-10) — 번호로만 연다 */
 const MY_POST = Object.assign(fillerPost(12), { title: '내가 쓴 글', mine: true, comment_count: 0 });
-const LOCKED_POST = Object.assign(fillerPost(13), { title: '합격 후기 잠긴 글', review: true, locked: true, body: '앞부분 마흔 글자' });
+const LOCKED_POST = Object.assign(fillerPost(13), { title: '합격 후기 잠긴 글', review: true, locked: true, body: '앞부분 마흔 글자', preview: '앞부분 마흔 글자' });
 const NEW_POST = Object.assign(fillerPost(77), { title: '방금 올린 글', mine: true });
+/* (재설계 R4) 글 화면의 새 자리 — 번호로만 연다:
+   14 붙은 공고(BD-05 · st.refPost 가 정한다 — 서버 ref_title 은 글쓴이 앱이 보낸 글자) · 15 댓글 자리(BD-11 차단·지운·내려간 자리 + 그 밑 남의 답글 · BD-04 글쓴이) ·
+   16 내 내려간 글(BD-11) · 17 내 질문 글(BD-15 — 남의 답이 달렸다 · 「고침」 · 2시간 전에 끌어올렸다) */
+const REF_POST = () => Object.assign(fillerPost(14), { title: '공고가 붙은 글', board_id: 5, board_slug: 'notice-talk', board_name: '공고 이야기',
+  ref_kind: st.refPost ? st.refPost.kind : null, ref_id: st.refPost ? st.refPost.id : null, ref_title: st.refPost ? st.refPost.title : null });
+const CMT_POST = Object.assign(fillerPost(15), { title: '댓글 자리 글', comment_count: 4 });
+const HIDDEN_POST = Object.assign(fillerPost(16), { title: '내려간 내 글', mine: true, status: 'hidden' });
+const QNA_POST = Object.assign(fillerPost(17), { title: '내 질문 글', mine: true, board_id: 2, board_slug: 'qna', board_name: '질문게시판', edited: true, comment_count: 1, created_at: ago(3 * 1440), bumped_at: ago(120) });
+const cmt = (id, post, parent, status, body, name, extra) => Object.assign({ id, post_id: post, parent_id: parent, body, name, by_author: false, status, created_at: now, mine: false, accepted: false }, extra);
+/* 0014 cm_comments_v 가 주는 꼴 그대로 — 열리지 않은 자리는 글자·이름이 빈 글자(나를 막은 사람의 댓글도 deleted 로 온다) */
+const CMT15 = [cmt(41, 15, null, 'open', '글쓴이가 단 댓글', '글쓴이', { by_author: true }),
+  cmt(42, 15, null, 'blocked', '', ''), cmt(43, 15, 42, 'open', '막힌 댓글에 남이 단 답글', '익명2'),
+  cmt(44, 15, null, 'deleted', '', ''), cmt(45, 15, 44, 'open', '지운 댓글에 단 답글', '익명3'),
+  cmt(46, 15, null, 'hidden', '', ''), cmt(47, 15, 46, 'open', '내려간 댓글에 단 답글', '익명4')];
 /* 추천은 진짜 서버처럼 남는다 — 글을 다시 받아도 누른 추천이 그대로(목록의 그 줄을 고치는지 재는 데) */
 const voted = (p) => (p && st.votes[p.id] ? Object.assign({}, p, { like_count: p.like_count + 1, liked: true }) : p);
 const VIEWS = {
+  /* (재설계 R4) 공용 여섯 중 다섯(자유 · 질문 · 새내기 · 전체 대학 · 공고 이야기 · 합격 후기 — 0011 과 같은 성질) + 내 신청 둘(기다림 · 거절) ·
+     last_post_at = 그 게시판의 마지막 새 글 시각(0014 · st.boardLast) */
   cm_boards_v: () => [
     { id: 1, slug: 'free', name: '자유게시판', description: '우리 학교 학생끼리', kind: 'official', partition: true, qna: false, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
     { id: 2, slug: 'qna', name: '질문게시판', description: null, kind: 'official', partition: true, qna: true, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 3, slug: 'freshman', name: '새내기게시판', description: '신입생이 묻고 선배가 답하는 곳', kind: 'official', partition: true, qna: true, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 4, slug: 'all', name: '전체 대학', description: '모든 학교가 같이 보는 곳', kind: 'official', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false },
     { id: 5, slug: 'notice-talk', name: '공고 이야기', description: null, kind: 'official', partition: false, qna: true, review: false, ref_board: true, anon_ok: true, status: 'open', school_only: false, mine: false },
+    { id: 6, slug: 'review', name: '합격 후기', description: null, kind: 'official', partition: false, qna: false, review: true, ref_board: false, anon_ok: false, status: 'open', school_only: false, mine: false },
     { id: 9, slug: null, name: '동아리 홍보', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'pending', reject_reason: null, school_only: true, mine: true },
-  ],
+    { id: 10, slug: null, name: '스터디 모집', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'rejected', reject_reason: '이미 비슷한 게시판이 있어요', school_only: true, mine: true },
+  ].map((b) => Object.assign(b, { last_post_at: st.boardLast[b.id] || null })),
   /* 글 한 편(11)이 기본 — 「글 한 편 받기」(id=eq.)는 그 글만, 없는 번호는 빈 목록(볼 수 없는 글) · st.manyPosts 면 목록이 길어진다(새 화면에서 돌아와 보던 자리를 재는 데) */
   cm_posts_v: (q) => {
     const one = (id) => voted(id === 11 ? (st.blockedPost ? null : POST11) : id === 12 ? MY_POST : id === 13 ? LOCKED_POST : id === 77 ? NEW_POST
+      : id === 14 ? REF_POST() : id === 15 ? CMT_POST : id === 16 ? HIDDEN_POST : id === 17 ? QNA_POST
       : st.manyPosts && id > 100 && id <= 100 + st.manyPosts ? fillerPost(id) : null);   // 차단한 사람의 글은 창이 안 준다
     const want = Number((q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1] || 0);
     if (want) return one(want) ? [one(want)] : [];
+    /* 댓글 단 글(BD-02) — 번호 여럿(id=in.(…))으로 묻는다 */
+    const ins = (q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1];
+    if (ins) return ins.split(',').map(Number).map(one).filter(Boolean);
     /* 새 소식(S12)이 묻는 내 글의 댓글 수(select=id,comment_count) — st.cmMine 이 정한다(없으면 빈 목록) */
     if (/(?:^|&)select=id,comment_count(?:&|$)/.test(q)) return st.cmMine || [];
     if (st.cmMine && /(?:^|&)mine=is\.true(?:&|$)/.test(q)) return st.cmMine.map((m) => Object.assign({}, POST11, { id: m.id, comment_count: m.comment_count, mine: true }));   // 「내 글」 목록도 같은 숫자
     if (st.refZero && /(?:^|&)ref_kind=eq\./.test(q)) return [Object.assign({}, POST11, { comment_count: 0 })];   // 공고 시트 「이야기」 줄 — 댓글 0 인 글(R3 검토 · D18)
+    /* 그 공고에 붙은 글(공고 시트 「이야기」 · 공고 모아 보기) — 진짜 창처럼 묻는 공고가 붙어 있다(재설계 R4 · 공고 모아 보기 줄은 같은 공고 이름을 되풀이하지 않는다) */
+    const refQ = [(q.match(/(?:^|&)ref_kind=eq\.([^&]+)/) || [])[1], (q.match(/(?:^|&)ref_id=eq\.([^&]+)/) || [])[1]];
+    if (refQ[0] && refQ[1]) return [Object.assign({}, voted(POST11), { ref_kind: decodeURIComponent(refQ[0]), ref_id: decodeURIComponent(refQ[1]), ref_title: '글쓴이가 적은 공고 이름' })];
     const list = (st.manyPosts ? [POST11, ...Array.from({ length: st.manyPosts }, (_, i) => fillerPost(101 + i))] : [POST11]).map(voted);
     return st.newPost && /(?:^|&)board_id=eq\.1(?:&|$)/.test(q) ? [NEW_POST, ...list] : list;   // 방금 올린 글은 그 게시판 맨 위(끌어올린 순)
   },
-  cm_comments_v: (q) => (/post_id=eq\.11\b/.test(q) ? [{ id: 21, post_id: 11, parent_id: null, body: `댓글 ${HOSTILE}`, name: '익명1', by_author: false, status: 'open', created_at: now, mine: false, accepted: false }] : []),
+  cm_comments_v: (q) => {
+    if (/(?:^|&)mine=is\.true(?:&|$)/.test(q)) return [{ post_id: 11 }, { post_id: 13 }, { post_id: 11 }];   // 댓글 단 글(BD-02) — 내 댓글이 달린 글 번호(같은 글에 둘 단 것은 한 번으로)
+    if (/post_id=eq\.15\b/.test(q)) return CMT15;
+    if (/post_id=eq\.17\b/.test(q)) return [cmt(48, 17, null, 'open', '정정 첫날에 들어가세요', '익명1')];   // 남의 답 하나 — 질문 글 고치기 잠금(BD-15)
+    return /post_id=eq\.11\b/.test(q) ? [{ id: 21, post_id: 11, parent_id: null, body: `댓글 ${HOSTILE}`, name: '익명1', by_author: false, status: 'open', created_at: now, mine: false, accepted: false }] : [];
+  },
   cm_ref_counts_v: () => [],
   team_posts_v: () => st.noTeams ? [] : [
     { id: 31, nickname: '나래', school: '한국대학교', activity_id: 'act-1', activity_title: '표본 공모전', title: `디자이너 구해요 ${HOSTILE}`, body: '기획 둘이 있어요', roles: ['디자인'], need: 2, joined: 0,
@@ -436,20 +479,33 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     console.log('\n[4] 게시판');
     await page.waitForTimeout(500);
     ok(await page.isVisible('#cm-boards'), '게시판 칩이 보인다');
-    eq(await page.$$eval('#cm-boards .chip', (c) => c.map((x) => x.textContent.trim() + (x.getAttribute('aria-pressed') === 'true' ? '*' : ''))), ['인기*', '자유게시판', '질문게시판', '공고 이야기'],
-      '🔴 게시판 칩 — 보기만(「인기」 + 열린 게시판) · 「내 글」·「저장한 글」(내 것)은 칩이 아니라 오른쪽 칸 「게시판 ›」 시트에(S2) · 고른 칩은 낭독기에도 읽힌다');
+    eq(await page.$$eval('#cm-boards .chip', (c) => c.map((x) => x.textContent.trim() + (x.getAttribute('aria-pressed') === 'true' ? '*' : ''))), ['인기*', '자유게시판', '질문게시판', '공고 이야기', '합격 후기'],
+      '🔴 게시판 칩 — 보기만(「인기」 + **고정한 게시판** — 처음 넷 자유·질문·공고 이야기·합격 후기 · D25 · BD-02) · 새내기·전체 대학은 「게시판 ›」 시트에 · 「내 글」(내 것)도 시트에(S2) · 고른 칩은 낭독기에도 읽힌다');
     eq(await page.evaluate(() => { const s = document.querySelector('.sc-chiprow .sc-slot [data-cm="board-sheet"]'), r = s && s.getBoundingClientRect();
       return [!!s && s.textContent.replace(/\s+/g, ' ').trim(), !!r && r.left >= 0 && r.right <= innerWidth, !!s && !s.closest('.sc-scroll'), document.querySelectorAll('#community-body .sc-note').length]; }),
       ['게시판›', true, true, 0], '🔴 칩 줄 오른쪽 칸 「게시판 ›」 — 칩을 밀지 않아도 390px 화면 안에 보이고(칩 줄 밖) · 목록 위 정보 띠(게시판 신청 기다림)는 없다(상태 줄은 할 일 하나만 · S1)');
     eq(await page.evaluate(() => { const f = document.getElementById('sc-fab'); return [!!f && !f.hidden && getComputedStyle(f).display !== 'none' && f.textContent.trim(), document.querySelectorAll('#community-body [data-cm="compose"], #community-body .sc-bar .btn').length, !!document.querySelector('#community-body [data-cm="board-new"]')]; }),
       ['글쓰기', 0, false], '🔴 (R3 · S7) 처음 뜨는 「인기」에서도 쓰기가 보인다 — 목록 위 줄의 단추가 아니라 가운데 쓰기 알약 「글쓰기」 · 「게시판 만들기」는 「게시판 ›」 시트에');
     {
-      /* 「게시판 ›」 시트(BD-02 의 틀) — 내 활동(내 글 · 저장한 글) · 게시판 · 내 신청 상태 · 게시판 만들기 · 「내 글」을 고르면 칩 줄 맨 앞에 「내 글 ✕」 */
+      /* 「게시판 ›」 시트(BD-02 두 층 · 재설계 R4) — ① 내 활동 세 줄(내 글 · 댓글 단 글 · 저장한 글) ② 「우리 학교」(학교별 게시판)/「모든 학교」 두 묶음 — 줄 = 이름 + 설명 + 오른쪽 고정 단추 ·
+         ③ 내 신청 상태(기다림 · 거절 + 닫기) · 게시판 만들기 · 「내 글」을 고르면 칩 줄 맨 앞에 「내 글 ✕」 */
       await page.click('[data-cm="board-sheet"]');
       await page.waitForTimeout(400);
       const t = (await sheetText(page)).replace(/\n/g, ' ');
-      ok(/내 글/.test(t) && /저장한 글/.test(t) && /자유게시판/.test(t) && /우리 학교 학생끼리/.test(t) && /동아리 홍보.*승인을 기다리고/.test(t) && await page.isVisible('#detail-sheet [data-cm="board-new"]'),
-        '「게시판 ›」 시트 — 내 글 · 저장한 글 · 게시판(이름과 설명) · 내가 신청한 게시판은 「승인을 기다리고 있어요」(칩에는 없다) · 게시판 만들기', t);
+      const shape = await page.evaluate(() => {
+        const sh = document.getElementById('detail-sheet');
+        const heads = [...sh.querySelectorAll('h4.sc-h')].map((h) => h.textContent.trim());
+        const rows = (h) => { const box = [...sh.querySelectorAll('h4.sc-h')].find((x) => x.textContent.trim() === h); const list = box && box.nextElementSibling; return list ? [...list.querySelectorAll('[data-cm="board-pick"] b')].map((b) => b.textContent.trim()) : []; };
+        const pins = [...sh.querySelectorAll('.sc-pin')].map((p) => [p.getAttribute('aria-label'), p.getAttribute('aria-pressed'), !p.closest('[data-cm="board-pick"]')]);
+        const pin = sh.querySelector('.sc-pin'), r = pin && pin.getBoundingClientRect();
+        return [heads, rows('내 활동'), rows('우리 학교'), rows('모든 학교'), pins.slice(0, 3), !!r && Math.round(r.width) >= 44 && Math.round(r.height) >= 44,
+          [...sh.querySelectorAll('.sc-req')].map((x) => x.textContent.replace(/\s+/g, ' ').trim())];
+      });
+      eq([shape, /우리 학교 학생끼리/.test(t), await page.isVisible('#detail-sheet [data-cm="board-new"]')],
+        [[['내 활동', '우리 학교', '모든 학교'], ['내 글', '댓글 단 글', '저장한 글'], ['자유게시판', '질문게시판', '새내기게시판'], ['전체 대학', '공고 이야기', '합격 후기'],
+          [['자유게시판 고정', 'true', true], ['질문게시판 고정', 'true', true], ['새내기게시판 고정', 'false', true]], true,
+          ['동아리 홍보 · 승인 기다림', '스터디 모집 · 거절 · 이미 비슷한 게시판이 있어요닫기']], true, true],
+        '🔴 (BD-02) 「게시판 ›」 시트 — 내 활동 셋(내 글 · 댓글 단 글 · 저장한 글) · 「우리 학교」·「모든 학교」 두 묶음(이름 + 설명) · 줄마다 고정 단추(이름 「○○ 고정」 · 눌림 = 칩 줄에 붙은 것 · 줄 단추 밖 · 44px) · 내 신청(기다림 · 거절 · 까닭 + 닫기) · 게시판 만들기', t);
       const mineAsked = () => received.filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)mine=is\.true/.test(r.query)).length;
       const m0 = mineAsked();
       await page.click('#detail-sheet [data-cm="board-pick"][data-v="mine"]');
@@ -460,6 +516,70 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await page.waitForTimeout(600);
       eq([picked, asked, await page.evaluate(() => [cm.pick, ((document.querySelector('#cm-boards .chip.active') || {}).textContent || '').trim(), !!document.querySelector('#cm-boards [data-cm="board-off"]')])],
         [['내 글 ✕', 'board-off', false, true], 1, ['hot', '인기', false]], '🔴 시트에서 「내 글」을 고르면 시트가 닫히고 칩 줄 맨 앞에 「내 글 ✕」(내 글을 받는다 · 초점도 그 칩) · 누르면 끄고 「인기」로');
+    }
+    {
+      /* (BD-02) 고정 — 새내기게시판의 고정 단추를 누르면 그 자리의 눌림만 바뀌고(초점 그대로 · 시트를 다시 그리지 않는다) 뒤의 칩 줄에 붙는다 · 이 기기에 기억(계정마다) ·
+         시트를 닫았다 다시 열어도 눌린 채 · 다시 누르면 칩 줄에서 빠진다 */
+      const chipNames = () => page.evaluate(() => [...document.querySelectorAll('#cm-boards .chip')].map((c) => c.textContent.trim()));
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet .sc-pin[data-v="3"]');
+      await page.waitForTimeout(200);
+      const on = await page.evaluate((u) => [document.querySelector('#detail-sheet .sc-pin[data-v="3"]').getAttribute('aria-pressed'),
+        !!document.activeElement && document.activeElement.matches('#detail-sheet .sc-pin[data-v="3"]'), JSON.parse(localStorage.getItem('cm-pins:' + u) || '[]').includes('3')], UID);
+      const chipsOn = await chipNames();
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      const again = await page.evaluate(() => document.querySelector('#detail-sheet .sc-pin[data-v="3"]').getAttribute('aria-pressed'));
+      await page.click('#detail-sheet .sc-pin[data-v="3"]');
+      await page.waitForTimeout(200);
+      eq([on, chipsOn.includes('새내기게시판'), again, (await chipNames()).includes('새내기게시판')], [['true', true, true], true, 'true', false],
+        '🔴 (BD-02) 새내기게시판 고정 → 그 자리 눌림(초점 그대로) · 뒤의 칩 줄에 붙고 이 기기에 기억 · 시트를 다시 열어도 눌린 채 · 다시 누르면 칩 줄에서 빠진다');
+      /* 거절된 신청 줄 「닫기」 — 그 줄만 사라지고 초점은 「게시판 만들기」 · 다시 열어도 없다(이 기기에 적었다) · 기다리는 신청 줄은 그대로 */
+      await page.click('#detail-sheet .sc-req [data-cm="req-close"]');
+      await page.waitForTimeout(200);
+      const closed = await page.evaluate(() => [document.querySelectorAll('#detail-sheet .sc-req').length, !!document.activeElement && document.activeElement.matches('#detail-sheet [data-cm="board-new"]')]);
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      const reqs = await page.evaluate(() => [...document.querySelectorAll('#detail-sheet .sc-req')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()));
+      eq([closed, reqs], [[1, true], ['동아리 홍보 · 승인 기다림']], '🔴 (BD-02) 거절된 신청 줄 「닫기」 → 그 줄만 사라지고(초점은 「게시판 만들기」) · 다시 열어도 없다 · 기다리는 신청 줄은 그대로');
+      /* 새 글 점 — 이 기기에서 마지막으로 연 뒤 새 글(서버 last_post_at · 0014) · 처음 본 게시판은 점 0(지금 것을 본 것으로) · 그 게시판 목록을 열면 꺼진다 */
+      const dots = () => page.evaluate(() => [...document.querySelectorAll('#detail-sheet .sc-dot[aria-label="새 글"]')].map((d) => d.closest('[data-cm="board-pick"]').dataset.v));
+      const dot0 = await dots();
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      st.boardLast = { 1: new Date().toISOString() };   // 그새 자유게시판에 새 글
+      await page.evaluate(() => cmLoadBoards());
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      const dot1 = await dots();
+      await page.click('#detail-sheet [data-cm="board-pick"][data-v="1"]');   // 자유게시판으로 — 목록을 받으면 본 것으로
+      await page.waitForTimeout(800);
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      const dot2 = await dots();
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(400);
+      eq([dot0, dot1, dot2], [[], ['1'], []], '🔴 (BD-02) 새 글 점 — 처음 본 게시판은 점 없음 · 그새 새 글이 생긴 게시판(자유게시판)에 점(낭독기 「새 글」) · 그 게시판을 열면 꺼진다');
+      /* 「댓글 단 글」(BD-02 내 활동) — 내 댓글이 달린 글 번호를 먼저 받고(cm_comments_v · 내 것만) 그 글들을 받는다(cm_posts_v id=in · 같은 글 한 번) · 칩 줄 맨 앞 「댓글 단 글 ✕」 */
+      const c0 = received.length;
+      await page.click('[data-cm="board-sheet"]');
+      await page.waitForTimeout(400);
+      await page.click('#detail-sheet [data-cm="board-pick"][data-v="commented"]');
+      await page.waitForTimeout(800);
+      const got = received.slice(c0);
+      const asked = [got.filter((r) => r.path === '/rest/v1/cm_comments_v' && /(?:^|&)mine=is\.true(?:&|$)/.test(r.query)).length,
+        got.filter((r) => r.path === '/rest/v1/cm_posts_v').map((r) => (r.query.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1]).filter(Boolean)];
+      const view = await page.evaluate(() => [((document.querySelector('#cm-boards .chip.active') || {}).textContent || '').replace(/\s+/g, ' ').trim(), [...document.querySelectorAll('#cm-list .sc-post')].map((b) => b.dataset.id),
+        ((document.querySelector('#cm-list .sc-post .sc-row-ctx') || {}).textContent || '')]);
+      await page.click('#cm-boards [data-cm="board-off"]');
+      await page.waitForTimeout(600);
+      eq([asked, view], [[1, ['11,13']], ['댓글 단 글 ✕', ['11', '13'], '자유게시판']],
+        '🔴 (BD-02) 「댓글 단 글」 — 내 댓글이 달린 글 번호를 받고(같은 글 한 번) 그 글들을 받는다 · 칩 줄 맨 앞 「댓글 단 글 ✕」 · 섞인 목록이라 줄 맨 위에 게시판 이름');
     }
     /* 못 받아 온 것을 「글이 없어요」라고 하지 않는다 — 까닭과 「다시 불러오기」 */
     st.failView = 'cm_posts_v';
@@ -489,6 +609,24 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await page.click('#cm-boards .chip:has-text("자유게시판")');
     await page.waitForTimeout(500);
     ok(await page.evaluate(() => !window.__xss && document.querySelectorAll('#community-body img').length === 0), '🔴 남이 쓴 제목·닉네임의 태그가 요소가 되지 않는다(목록)');
+    {
+      /* (BD-03 · S3) 목록 한 줄 — 미리보기 1줄(서버 preview · 🔴 목록 질의는 본문을 받지 않는다) · 꼬리표는 둘까지(중요한 차례 — 채택됨 · 현상금 …) ·
+         이름 글의 학교는 학교가 섞이는 게시판(전체 대학)에서만(학교별 게시판 자유·새내기에는 없다) */
+      const listQ = received.filter((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)limit=50(?:&|$)/.test(r.query)).pop();
+      const sel = (((listQ || {}).query || '').match(/(?:^|&)select=([^&]*)/) || [])[1] || '';
+      const rowInfo = await page.evaluate(() => {
+        const row = document.querySelector('#cm-list .sc-post[data-id="11"]');
+        const html = (p) => { const d = document.createElement('div'); d.innerHTML = cmPostRowHtml(Object.assign({ id: 9, board_id: 1, board_name: '자유게시판', title: '제목', nickname: '나래', school: '한국대학교', anon: false, like_count: 0, comment_count: 0, created_at: new Date().toISOString() }, p), 0, { mixed: false }); return d; };
+        const tags = (p) => [...html(p).querySelectorAll('.sc-tag')].map((t) => t.textContent);
+        const school = (b) => /한국대학교/.test(html({ board_id: b }).querySelector('.sc-post-meta').textContent);
+        const body = row && row.querySelector('.sc-post-body');
+        return [body ? body.textContent : null, body ? getComputedStyle(body).webkitLineClamp : null,
+          tags({ best: true, bounty: 5, accepted_id: 3, review: true }), tags({ accepted_id: 3 }), [school(1), school(3), school(4)]];
+      });
+      eq([sel.split(',').includes('preview'), sel.split(',').includes('body'), rowInfo],
+        [true, false, [pv(`본문 ${HOSTILE}`), '1', ['채택됨', '현상금 5'], ['채택됨'], [false, false, true]]],
+        '🔴 (BD-03 · BD-15) 목록 줄 — 미리보기 한 줄(서버 preview · 목록은 본문을 받지 않는다) · 꼬리표는 둘까지(채택됨 · 현상금 n 이 먼저) · 「채택됨」 · 이름 글의 학교는 학교가 섞이는 게시판에서만');
+    }
     await shot(page, 'board');
     /* ── 새 화면 장치(2026-12-22 · 커뮤니티 재설계 R1 · synthesis S4·S5 · D2) — 글은 시트가 아니라 #app 안 새 화면(#screen-cpost)이다.
        돌아갈 때 목록을 다시 받지 않고(보던 자리 그대로) · ‹ 와 오른쪽으로 쓸기(TouchEvent)가 같은 '온 곳'으로 간다 ── */
@@ -530,8 +668,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await page.evaluate(() => document.querySelector('#detail-sheet .sc-menu-close').click());
       await page.waitForTimeout(400);
       eq([menu, name, await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), !!document.activeElement && document.activeElement.matches('#cpost-acts [data-cm="post-menu"]')])],
-        [['신고', '이 사람 차단!', '닫기'], ['dialog', 'true', '더 보기', true], ['cpost', false, true]],
-        '🔴 남의 글 ⋮ → 메뉴 시트 하나(신고 · 이 사람 차단(빨강) · 맨 밑 닫기 · 굴리지 않아도 다 보인다) · 시트는 낭독기에 대화 상자(이름은 첫 제목) · 「닫기」면 글 화면 그대로 · 초점은 ⋮ 로');
+        [['숨기기', '신고', '이 사람 차단!', '닫기'], ['dialog', 'true', '더 보기', true], ['cpost', false, true]],
+        '🔴 남의 글 ⋮ → 메뉴 시트 하나(숨기기 · 신고 · 이 사람 차단(빨강) · 맨 밑 닫기 · 굴리지 않아도 다 보인다 · BD-04·13) · 시트는 낭독기에 대화 상자(이름은 첫 제목) · 「닫기」면 글 화면 그대로 · 초점은 ⋮ 로');
       await page.click('#cm-cmts [data-cm="cmt-menu"]');
       await page.waitForTimeout(300);
       const cmenu = await page.evaluate(() => [...document.querySelectorAll('#detail-sheet .sc-menu-item')].map((b) => [b.textContent.trim(), b.dataset.sc || b.dataset.cm || '', b.dataset.type || '']));
@@ -547,9 +685,35 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         ['추천 4/true', 0, { p_id: 11 }], '🔴 추천은 누른 자리에서 바로 바뀐다 — 글을 통째로 다시 받아 그리지 않는다(전에는 화면이 한 번 깜박였다)');
     }
     {
-      /* 댓글 — 아래 고정 줄 하나(S6) · 익명 여부는 입력칸 **위**에 · 단 뒤에도 글 화면을 다시 열지 않는다(보던 자리 그대로) */
-      const [anonTop, inTop] = await page.evaluate(() => [document.getElementById('cm-cmt-anon').getBoundingClientRect().top, document.getElementById('cm-cmt-in').getBoundingClientRect().top]);
-      ok(anonTop < inTop && /끄면 닉네임이 보여요/.test(await page.innerText('#cpost-foot')), '🔴 댓글의 「익명으로」가 입력칸 위에 있고, 끄면 어떻게 되는지 적혀 있다(전에는 입력칸 아래 — 자판에 가렸다)', [anonTop, inTop]);
+      /* 댓글 — 아래 고정 줄 **한 줄**(S6 · BD-01 — 「익명」 · 입력칸 · 「등록」 · 높이 48px) · 🔴 익명 여부는 입력칸 옆 같은 줄(키보드가 올라와도 줄과 함께 그 바로 위 —
+         F22 「입력칸 아래에 있으면 자판에 가렸다」의 뜻) · 괄호 설명 대신 나갈 이름(켜면 「익명」 · 끄면 내 닉네임 · 이름은 낭독기에 「익명으로 쓰기」) ·
+         빈 칸이면 「등록」 꺼진 꼴(눌러도 요청 0 · 초점은 칸) · 단 뒤에도 글 화면을 다시 열지 않는다(보던 자리 그대로) */
+      const bar = await page.evaluate(() => {
+        const a = document.getElementById('cm-cmt-anon'), i = document.getElementById('cm-cmt-in'), g = document.getElementById('cm-cmt-go'), row = document.querySelector('#cpost-foot .sc-cmt-row');
+        const ra = a.closest('label').getBoundingClientRect(), ri = i.getBoundingClientRect(), rg = g.getBoundingClientRect(), rr = row.getBoundingClientRect();
+        return [ra.right <= ri.left + 1 && ri.right <= rg.left + 1, Math.round(ra.top) < Math.round(ri.bottom) && Math.round(ri.top) < Math.round(ra.bottom), Math.round(rr.height) >= 48,
+          a.getAttribute('aria-label'), document.getElementById('cm-cmt-as').textContent, /끄면 닉네임이 보여요/.test(document.getElementById('cpost-foot').innerText), g.getAttribute('aria-disabled')];
+      });
+      await page.click('#cm-cmt-anon');
+      const asNick = await page.evaluate(() => document.getElementById('cm-cmt-as').textContent);
+      await page.click('#cm-cmt-anon');
+      const asAnon = await page.evaluate(() => document.getElementById('cm-cmt-as').textContent);
+      const cc0 = rpcs('comment_create').length;
+      await page.click('#cm-cmt-go', { force: true });   // 빈 칸 — 꺼진 「등록」(aria-disabled 는 자동 누름이 기다리므로 force)
+      await page.waitForTimeout(200);
+      const empty = [rpcs('comment_create').length - cc0, await page.evaluate(() => document.activeElement && document.activeElement.id)];
+      await page.fill('#cm-cmt-in', ' ');
+      const blank = await page.evaluate(() => document.getElementById('cm-cmt-go').getAttribute('aria-disabled'));
+      eq([bar, asNick, asAnon, empty, blank], [[true, true, true, '익명으로 쓰기', '익명', false, 'true'], '가람', '익명', [0, 'cm-cmt-in'], 'true'],
+        '🔴 (BD-01) 댓글 줄 한 줄 — 「익명」 · 입력칸 · 「등록」이 같은 줄(48px) · 익명을 끄면 그 자리가 내 닉네임(괄호 설명 없음 · 이름은 「익명으로 쓰기」) · 빈 칸(빈칸만도)이면 「등록」 꺼짐 — 눌러도 요청 0 · 초점은 칸');
+      /* 답글이면 줄 위 띠 「익명1에게 답글 ✕」 — ✕ 는 이름 「답글 취소」 · 누르면 띠가 사라지고 초점은 칸(지운 단추에 남지 않게) */
+      await page.click('#cm-cmts [data-cm="reply"]');
+      await page.waitForTimeout(200);
+      const band = await page.evaluate(() => { const b = document.getElementById('cm-reply-to'), x = b.querySelector('[data-cm="reply-off"]'); return [!b.hidden, b.textContent.replace(/\s+/g, ' ').trim(), !!x && x.getAttribute('aria-label'), cm.replyTo, document.activeElement && document.activeElement.id]; });
+      await page.click('#cm-reply-to [data-cm="reply-off"]');
+      await page.waitForTimeout(200);
+      eq([band, await page.evaluate(() => [document.getElementById('cm-reply-to').hidden, cm.replyTo, document.activeElement && document.activeElement.id])],
+        [[true, '익명1에게 답글✕', '답글 취소', 21, 'cm-cmt-in'], [true, null, 'cm-cmt-in']], '🔴 (BD-01) 답글 띠 「익명1에게 답글 ✕」(✕ 이름 「답글 취소」) · 누르면 띠가 사라지고 초점은 칸');
       const depth = await page.evaluate(() => sc.nav.length);
       await page.fill('#cm-cmt-in', '저도 궁금해요');
       await page.click('#cm-cmt-form button[type="submit"]');
@@ -833,6 +997,152 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         [[1, true], 'cpost', ['community', 0, false]],
         '🔴 글 화면에서 닉네임까지 마치고 ‹ 로 돌아오면 「학교 확인」 상태 줄이 없고 대화 단추가 보인다(커뮤니티를 다시 그리지 않아도 머리 쪽은 그 자리에서 고친다)');
     }
+    /* ── (재설계 R4 · 게시판 P0) 목록 끝 · 글 화면의 새 자리 — 댓글 자리 · 붙은 공고 · 댓글을 달 수 없는 글 · 질문 글 고치기 잠금 · 숨기기 · 공고 이야기 칩 ── */
+    {
+      /* (BD-03) 목록 끝까지 굴려도 마지막 줄 메타가 마스코트와 겹치지 않는다 · 숫자는 메타 끝 **왼쪽**(오른쪽 끝을 비운다 — 사진 04 · 마스코트는 가장자리에 붙는다).
+         메타는 줄 폭을 다 쓰는 상자라 상자가 아니라 **글자 폭**(Range)으로 잰다 */
+      st.manyPosts = 30;
+      await page.evaluate(() => { cm.posts = null; return cmRender(); });
+      await page.waitForTimeout(800);
+      await page.evaluate(() => appScrollTo(appScroller().scrollHeight));
+      await page.waitForTimeout(200);
+      const cross = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll('#cm-list .sc-post')], m = document.getElementById('btn-chat-fab');
+        const meta = rows.length ? rows[rows.length - 1].querySelector('.sc-post-meta') : null;
+        if (!meta) return [rows.length, null, null];
+        const was = m.hidden; m.hidden = false;
+        const rg = document.createRange(); rg.selectNodeContents(meta);
+        const a = rg.getBoundingClientRect(), b = m.getBoundingClientRect();
+        m.hidden = was;
+        return [rows.length, Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)), a.right <= b.left];
+      });
+      await page.evaluate(() => appScrollTo(0));
+      st.manyPosts = 0;
+      eq(cross, [31, 0, true], '🔴 (BD-03) 목록 끝까지 굴려도 마지막 줄 메타 글자가 마스코트와 겹치지 않는다 · 메타 글자는 마스코트 왼쪽에서 끝난다(숫자를 오른쪽 끝에 두지 않는다)');
+    }
+    {
+      /* (BD-04 · BD-11) 댓글 자리 — 글쓴이 댓글은 이름이 강조색 · 내가 막은 사람의 댓글 = 「차단한 사람의 댓글이에요」 · 지운 댓글 = 「지운 댓글이에요」(나를 막은 사람의 댓글도 서버가 이 얼굴로 준다) ·
+         내려간 댓글 = 「내려간 댓글이에요」 — 회색 한 줄만(이름·시각·⋮ 없음) · 그 밑 남의 답글은 그대로(전에는 막은 사람의 댓글과 함께 답글까지 사라졌다) · 「댓글 n」 = 그려진 열린 댓글 수 */
+      await page.evaluate(() => cmOpenPost(15));
+      await page.waitForTimeout(700);
+      const cm15 = await page.evaluate(() => {
+        const probe = document.createElement('span'); probe.style.color = 'var(--accent)'; document.body.appendChild(probe);
+        const accent = getComputedStyle(probe).color; probe.remove();
+        const items = [...document.querySelectorAll('#cm-cmts [role="listitem"]')];
+        const gone = items.filter((x) => x.classList.contains('gone'));
+        const author = document.querySelector('#cm-cmts .sc-cmt.by-author .sc-cmt-head b');
+        return [(document.querySelector('#cpost-body h4.sc-h') || {}).textContent, gone.map((x) => x.textContent.trim()), gone.reduce((n, x) => n + x.querySelectorAll('b, small, .sc-more, button').length, 0),
+          items.filter((x) => x.classList.contains('reply')).map((x) => (x.querySelector('.sc-cmt-body') || {}).textContent), !!author && getComputedStyle(author).color === accent,
+          (() => { const other = document.querySelector('#cm-cmts .sc-cmt:not(.by-author):not(.gone) .sc-cmt-head b'); return !!other && getComputedStyle(other).color !== accent; })()];
+      });
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(500);
+      eq(cm15, ['댓글 4', ['차단한 사람의 댓글이에요', '지운 댓글이에요', '내려간 댓글이에요'], 0, ['막힌 댓글에 남이 단 답글', '지운 댓글에 단 답글', '내려간 댓글에 단 답글'], true, true],
+        '🔴 (BD-11 · BD-04) 댓글 자리 — 차단한 사람 · 지운 · 내려간 댓글은 회색 한 줄(이름·시각·⋮ 없음) · 그 밑 남의 답글은 그대로 · 「댓글 4」 = 열린 댓글만 · 글쓴이 댓글만 이름이 강조색');
+    }
+    {
+      /* (BD-05) 글의 공고 줄 — 🔴 이름은 앱 자료에서(서버 ref_title 은 글쓴이 앱이 보낸 글자 — 고친 앱이면 가짜 이름을 붙인다) · 누르면 그 공고 시트가 글 화면 위에 ·
+         쓸어 내리면 글 화면 그대로(글 요청 0 · 초점은 그 줄) · 앱 자료에 없는 공고면 흐린 「찾지 못한 공고 · …」(누르는 단추 없음 — '지난'이라 단정하지 않는다) */
+      const sch = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); return s ? { id: String(s.id), name: String(s.name) } : null; });
+      st.refPost = { kind: 'scholarship', id: sch.id, title: '가짜 공고 이름' };
+      await page.evaluate(() => cmOpenPost(14));
+      await page.waitForTimeout(700);
+      const refBtn = await page.evaluate(() => { const b = document.querySelector('#cpost-body [data-cm="ref-open"]'); return b ? [b.textContent.replace(/\s+/g, ' ').trim(), b.tagName] : null; });
+      const pr = postReqs();
+      await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); const b = document.querySelector('#cpost-body [data-cm="ref-open"]'); if (b) b.click(); });
+      await page.waitForTimeout(900);
+      const sheet = await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), currentScreen, (document.querySelector('#detail-sheet .sc-attach') || { dataset: {} }).dataset.refId || null]);
+      if (sheet[0]) await swipeDown(page, '#detail-sheet');   // 시트가 안 떴으면(되돌아간 판) 넘어지지 않고 아래 대조가 빨개진다
+      await page.waitForTimeout(700);
+      const after = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), !!document.activeElement && document.activeElement.matches('#cpost-body [data-cm="ref-open"]')]);
+      const pr2 = postReqs() - pr;
+      st.refPost = { kind: 'scholarship', id: 'no-such-scholarship', title: '사라진 장학금' };
+      await page.evaluate(() => sc.page.cpost.draw({}));
+      await page.waitForTimeout(700);
+      const off = await page.evaluate(() => [document.querySelectorAll('#cpost-body [data-cm="ref-open"]').length, ((document.querySelector('#cpost-body .sc-post-ref.off') || {}).textContent || '').trim()]);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(500);
+      st.refPost = null;
+      eq([refBtn, sheet, after, pr2, off], [[`${sch.name.replace(/\s+/g, ' ').trim()} ›`, 'BUTTON'], [true, 'cpost', sch.id], ['cpost', false, true], 0, [0, '찾지 못한 공고 · 사라진 장학금']],
+        '🔴 (BD-05) 글의 공고 줄은 앱 자료의 공고 이름(서버가 준 「가짜 공고 이름」이 아니다) · 누르면 그 공고 시트가 글 화면 위에 · 쓸어 내리면 글 화면 그대로(글 요청 0 · 초점은 그 줄) · 앱 자료에 없으면 흐린 「찾지 못한 공고 · …」(단추 없음)');
+    }
+    {
+      /* (BD-11 · BD-01) 댓글을 달 수 없는 글 — 내 내려간 글은 제목 위 「신고로 내려간 글이에요」 + 아래 줄 자리 「내려간 글에는 댓글을 달 수 없어요」 · 잠긴 후기는 「전체 보기 뒤에 댓글을 달 수 있어요」 */
+      await page.evaluate(() => cmOpenPost(16));
+      await page.waitForTimeout(700);
+      const hid = await page.evaluate(() => [((document.querySelector('#cpost-body .sc-post-state') || {}).textContent || '').trim(),
+        !!document.querySelector('#cpost-body .sc-post-state + .sc-tags, #cpost-body .sc-post-state + .sc-page-title'), ((document.querySelector('#cpost-foot .sc-foot-line') || {}).textContent || '').trim(), !document.getElementById('cm-cmt-in')]);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(400);
+      await page.evaluate(() => cmOpenPost(13));
+      await page.waitForTimeout(700);
+      const lock = await page.evaluate(() => [((document.querySelector('#cpost-foot .sc-foot-line') || {}).textContent || '').trim(), !document.getElementById('cpost-foot').hidden]);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(400);
+      eq([hid, lock], [['신고로 내려간 글이에요', true, '내려간 글에는 댓글을 달 수 없어요', true], ['전체 보기 뒤에 댓글을 달 수 있어요', true]],
+        '🔴 (BD-11 · BD-01) 내 내려간 글 — 제목 위 「신고로 내려간 글이에요」 · 아래 줄 자리에 까닭 한 줄(입력칸 없음) · 잠긴 후기도 아래 줄 자리에 한 줄');
+    }
+    {
+      /* (BD-15) 질문 글 — 남의 답이 달리면 ⋮ 「고치기」 흐림 + 「답이 달려 고칠 수 없어요」(눌러도 쓰기 화면이 안 열린다 · 까닭은 낭독기에도) · 1분 넘어 고친 글은 메타에 「고침」 ·
+         오늘 끌어올렸으면 「끌어올리기」 흐림 + 「n시간 뒤에 다시」 · 그래도 서버가 막으면(has_comments) 쓰기 화면 머리 아래 「답이 달려 고칠 수 없어요」(지우기 까닭 글자가 아니다) */
+      await page.evaluate(() => cmOpenPost(17));
+      await page.waitForTimeout(700);
+      const meta = await page.evaluate(() => (document.querySelector('#cpost-body .sc-post-meta') || {}).textContent || '');
+      await page.click('#cpost-acts [data-cm="post-menu"]');
+      await page.waitForTimeout(300);
+      const items = await page.evaluate(() => [...document.querySelectorAll('#detail-sheet .sc-menu-item')].map((b) => [b.textContent.replace(/\s+/g, ' ').trim(), b.getAttribute('aria-disabled') === 'true']));
+      const w0 = rpcs('post_edit').length;
+      await page.click('#detail-sheet [data-cm="edit"]', { force: true });
+      await page.waitForTimeout(300);
+      const pressed = await page.evaluate(() => [currentScreen, (document.getElementById('sc-live') || {}).textContent || '']);
+      if (pressed[0] === 'cwrite') { await page.click('#screen-cwrite .sub-back'); await page.waitForTimeout(400); }   // 쓰기 화면이 열렸으면(되돌아간 판) 닫고 — 넘어지지 않고 아래 대조가 빨개진다
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(300);
+      await page.evaluate(() => cmCompose({ edit: cm.post }));
+      await page.waitForTimeout(500);
+      await page.fill('#cm-body', '답이 달린 뒤 바꾼 질문');
+      st.fail = 'post_edit'; st.failMsg = 'has_comments';
+      await page.click('#sc-write-go');
+      await page.waitForTimeout(700);
+      const err = await page.evaluate(() => [currentScreen, ((document.getElementById('cw-err') || {}).textContent || '').trim()]);
+      await page.click('#screen-cwrite .sub-back');
+      await page.waitForTimeout(400);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(400);
+      eq([/ · 고침$/.test(meta), items, pressed, rpcs('post_edit').length - w0, err],
+        [true, [['고치기 · 답이 달려 고칠 수 없어요', true], ['끌어올리기 · 토큰 3 · 22시간 뒤에 다시', true], ['지우기', false], ['닫기', false]], ['cpost', '답이 달려 고칠 수 없어요'], 1, ['cwrite', '답이 달려 고칠 수 없어요']],
+        '🔴 (BD-15) 질문 글 — 메타 끝 「고침」 · 남의 답이 달리면 「고치기」 흐림 + 「답이 달려 고칠 수 없어요」(눌러도 쓰기 화면이 안 열린다 · 낭독기에 까닭) · 오늘 끌어올렸으면 흐림 + 「22시간 뒤에 다시」 · 서버가 막으면 쓰기 화면에 고치기의 말로');
+    }
+    {
+      /* (BD-13 · BD-04) 남의 글 숨기기 — ⋮ 「숨기기」 → 온 곳(목록)으로 돌아가 그 줄이 빠진다 · 알림 「숨겼어요」 + 「되돌리기」 → 누르면 다시 · 이 기기에 기억(계정마다) */
+      await page.click('#cm-boards .chip[data-v="hot"]');
+      await page.waitForTimeout(700);
+      await page.click('#cm-list .sc-post[data-id="11"]');
+      await page.waitForTimeout(700);
+      await page.click('#cpost-acts [data-cm="post-menu"]');
+      await page.waitForTimeout(300);
+      await page.click('#detail-sheet [data-cm="hide"]');
+      await page.waitForTimeout(700);
+      const hidden = await page.evaluate((u) => [currentScreen, !!document.querySelector('#cm-list .sc-post[data-id="11"]'), ((document.querySelector('#toast .toast-head') || {}).textContent || ''),
+        ((document.querySelector('#toast .toast-undo') || {}).textContent || ''), JSON.parse(localStorage.getItem('cm-hide:' + u) || '[]'), document.getElementById('detail-sheet').classList.contains('show')], UID);
+      const relist = await page.evaluate(() => /data-id="11"/.test(cmListHtml(cm.posts)));   // 목록을 다시 그려도(칩을 오가도 · 새로 받아도) 빠져 있다 — 지금 줄만 지운 것이 아니다
+      if (await page.$('#toast .toast-undo')) await page.click('#toast .toast-undo');
+      await page.waitForTimeout(500);
+      const back = await page.evaluate((u) => [!!document.querySelector('#cm-list .sc-post[data-id="11"]'), JSON.parse(localStorage.getItem('cm-hide:' + u) || '[]')], UID);
+      eq([hidden, relist, back], [['community', false, '숨겼어요', '되돌리기', [11], false], false, [true, []]],
+        '🔴 (BD-13) 남의 글 ⋮ 「숨기기」 → 목록으로 돌아가 그 줄이 빠지고 알림 「숨겼어요」 + 「되돌리기」 · 이 기기에 기억(다시 그려도 빠져 있다) · 「되돌리기」면 다시 보인다(상대·운영자에게는 아무 일 없다)');
+    }
+    {
+      /* 공고 이야기 칩(공고가 붙어야 쓰는 게시판)에서는 쓰기 알약이 없다 — 누르면 안내 알림만 뜨던 알약(R3 검토가 넘긴 결정 · 쓰는 길은 공고 시트 「이야기 쓰기」·공고 모아 보기) · 다른 칩으로 가면 다시 */
+      await page.waitForTimeout(2700);   // 앞 알림이 내려가야 쓰기 알약이 보인다
+      await page.click('#cm-boards .chip[data-v="5"]');
+      await page.waitForTimeout(600);
+      const onTalk = await page.evaluate(() => document.getElementById('sc-fab').hidden);
+      await page.click('#cm-boards .chip:has-text("자유게시판")');   // 자유게시판으로 끝낸다 — [5] 가 이 기기에 기억한 칩(자유게시판)을 잰다
+      await page.waitForTimeout(600);
+      eq([onTalk, await page.evaluate(() => [document.getElementById('sc-fab').hidden, document.getElementById('sc-fab').textContent])], [true, [false, '글쓰기']],
+        '🔴 공고 이야기 칩에서는 쓰기 알약이 없다(눌러도 안내만 뜨는 단추를 두지 않는다) · 다른 게시판으로 가면 다시 「글쓰기」');
+    }
 
     console.log('\n[5] 팀 모집');
     await tab(page, '팀 모집');
@@ -997,6 +1307,38 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         return [mid, currentScreen, s.hidden, s.classList.contains('show'), document.getElementById('sheet-backdrop').hidden];
       });
       eq(quick, ['cpost', 'community', false, true, false], '🔴 공고 시트에서 글을 열고 곧바로(120ms) 돌아와도 다시 연 시트가 보인다 — 내릴 때 걸어 둔 숨김이 새로 연 시트를 숨기지 않는다(「.show 인데 hidden」 인 안 보이는 시트가 없다)');
+    }
+    {
+      /* (BD-05 · S13) 「전체 보기」 → 공고 모아 보기 화면(#screen-cref · 재설계 R4) — 그 공고로 묻는다 · 머리 = 공고 이름(앱 자료) · 둘째 줄 「이야기」 · 줄 = 피드 줄(섞인 목록 — 게시판 이름) ·
+         아래 탭은 보이고 「커뮤니티」 켜짐 · 쓰기 알약 「이야기 쓰기」(→ 공고 이야기 쓰기 화면 · 그 공고가 붙는다) · ‹ = 그 공고 시트(다시 뜬다) · 돌아온 커뮤니티의 알약은 그 탭의 것.
+         🔴 전에는 커뮤니티 탭(공고 칩)으로 가 아래 탭이 바뀌고 공고로 돌아갈 길이 없었다 */
+      await page.waitForTimeout(2700);   // 앞 알림이 내려가야 쓰기 알약이 보인다
+      const r0 = received.length;
+      await page.evaluate(() => { const s = document.getElementById('detail-sheet'); s.scrollTop = s.scrollHeight; });
+      await page.click('#detail-sheet .sc-attach [data-cm="ref-all"]');
+      await page.waitForTimeout(900);
+      const asked = received.slice(r0).some((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)ref_kind=eq\.scholarship(?:&|$)/.test(r.query) && r.query.includes('ref_id=eq.' + String(schId)) && /(?:^|&)limit=50(?:&|$)/.test(r.query));
+      const cref = await page.evaluate((id) => {
+        const s = allScholarships().find((x) => String(x.id) === id);
+        return [currentScreen, document.getElementById('cref-h').textContent === String(s && s.name), document.getElementById('cref-sub').textContent, document.getElementById('detail-sheet').classList.contains('show'),
+          [...document.querySelectorAll('#cref-list .sc-post')].map((b) => [b.dataset.id, (b.querySelector('.sc-row-ctx') || {}).textContent || '', b.querySelectorAll('.sc-post-ref').length]),
+          document.getElementById('bottom-nav').hidden, (document.querySelector('.nav-item.active') || { dataset: {} }).dataset.nav, document.activeElement && document.activeElement.id];
+      }, String(schId));
+      const fab = await page.evaluate(() => { const f = document.getElementById('sc-fab'); return [!f.hidden && getComputedStyle(f).display !== 'none', f.textContent]; });
+      /* 누를 것이 없으면(되돌아간 판) 넘어지지 않고 아래 대조가 빨개진다 */
+      if (fab[0] && await page.evaluate(() => currentScreen === 'cref')) await page.click('#sc-fab');
+      await page.waitForTimeout(600);
+      const write = await page.evaluate((id) => [currentScreen, document.getElementById('cwrite-h').textContent, ((document.querySelector('#cwrite-body .sc-post-ref') || {}).textContent || '') === String((allScholarships().find((x) => String(x.id) === id) || {}).name)], String(schId));
+      if (await page.$('#screen-cwrite:not([hidden]) .sub-back')) await page.click('#screen-cwrite .sub-back');
+      await page.waitForTimeout(500);
+      const atRef = await page.evaluate(() => [currentScreen, document.getElementById('sc-fab').textContent]);   // 쓰기 화면에서 돌아오면 알약도 그 화면 것(쓰기 화면이 그린 탭 알약이 남지 않는다 — scNavBack 이 다시 그린다)
+      if (await page.$('#screen-cref:not([hidden]) .sub-back')) await page.click('#screen-cref .sub-back');
+      await page.waitForTimeout(1100);
+      const back = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), (document.querySelector('#detail-sheet .sc-attach') || { dataset: {} }).dataset.refKind || null,
+        document.getElementById('sc-fab').textContent]);
+      eq([asked, cref, fab, write, atRef, back],
+        [true, ['cref', true, '이야기', false, [['11', '자유게시판', 0]], false, 'community', 'cref-h'], [true, '이야기 쓰기'], ['cwrite', '공고 이야기', true], ['cref', '이야기 쓰기'], ['community', true, 'scholarship', '모집 글 쓰기']],
+        '🔴 (BD-05) 「전체 보기」 → 공고 모아 보기 화면(그 공고로 묻는다 · 머리 = 공고 이름 · 「이야기」 · 줄 맨 위 게시판 이름 · 줄마다 같은 공고 이름을 되풀이하지 않는다 · 아래 탭 「커뮤니티」 · 초점은 제목) · 알약 「이야기 쓰기」 → 공고 이야기 쓰기(그 공고) · 돌아오면 알약은 다시 「이야기 쓰기」 · ‹ 로 그 공고 시트가 다시 뜨고 커뮤니티 알약은 그 탭의 것');
     }
     await page.evaluate(() => closeSheet());
     await page.waitForTimeout(400);
@@ -1618,19 +1960,23 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       const { ctx: rctx, page: rp } = await newPage(true);
       await rp.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
       await settle(rp);
+      const from = await rp.evaluate(() => currentScreen);
       const sid = await rp.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); if (s) openDetail(s.id); return s ? String(s.id) : null; });
       await rp.waitForTimeout(900);
       const r0 = received.length;
       const hasAll = !!(await rp.$('#detail-sheet .sc-attach [data-cm="ref-all"]'));
       if (hasAll) await rp.click('#detail-sheet .sc-attach [data-cm="ref-all"]');
       await rp.waitForTimeout(1200);
-      const refAsked = received.slice(r0).some((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)ref_kind=eq\.scholarship(?:&|$)/.test(r.query) && r.query.includes('ref_id=eq.' + encodeURIComponent(sid)));
-      eq([hasAll, await rp.evaluate(() => [currentScreen, sc.tab, cm.pick, cm.ref && String(cm.ref.id), ((document.querySelector('#cm-boards .chip.active') || {}).dataset || {}).cm || null,
-        document.getElementById('detail-sheet').classList.contains('show'),
-        /* 초점 — 고른 탭(처음 여는 커뮤니티는 내 상태를 받는 동안 탭이 아직 없어 화면 제목) · 숨은 시트의 단추나 문서 맨 앞이 아니다 */
-        !!document.activeElement && (document.activeElement.matches('.sc-tabs .sc-tab[aria-selected="true"]') || document.activeElement.matches('#screen-community .page-header h2'))]), refAsked],
-        [true, ['community', 'board', 'ref', sid, 'board-off', false, true], true],
-        '🔴 커뮤니티를 열기 전 공고 시트 「이야기」의 「전체 보기」 — 그 공고 이야기만 보인다(칩 줄 맨 앞 그 공고 이름 · 그 공고로 묻는다 · 기억한 칩 「인기」로 덮지 않는다) · 공고 시트는 내려가고 초점은 커뮤니티로');
+      const refAsked = received.slice(r0).some((r) => r.path === '/rest/v1/cm_posts_v' && /(?:^|&)ref_kind=eq\.scholarship(?:&|$)/.test(r.query) && r.query.includes('ref_id=eq.' + sid));
+      /* (재설계 R4 · BD-05) 「전체 보기」는 이제 커뮤니티 탭이 아니라 공고 모아 보기 화면이다 — 커뮤니티를 처음 그리는 길을 지나지 않으므로 기억한 탭·칩을 덮지도 덮이지도 않는다 ·
+         공고 시트는 내려가고 초점은 그 화면 제목 · ‹ 면 그 공고 시트가 원래 화면 위에 다시 뜬다 */
+      const inRef = await rp.evaluate((id) => [currentScreen, document.getElementById('cref-h').textContent === String((allScholarships().find((x) => String(x.id) === id) || {}).name), sc.tab, cm.pick,
+        document.getElementById('detail-sheet').classList.contains('show'), !!document.activeElement && document.activeElement.id === 'cref-h'], sid);
+      if (await rp.$('#screen-cref:not([hidden]) .sub-back')) await rp.click('#screen-cref .sub-back');
+      await rp.waitForTimeout(1100);
+      eq([hasAll, inRef, refAsked, await rp.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), (document.querySelector('#detail-sheet .sc-attach') || { dataset: {} }).dataset.refKind || null])],
+        [true, ['cref', true, 'board', 'hot', false, true], true, [from, true, 'scholarship']],
+        '🔴 커뮤니티를 열기 전 공고 시트 「이야기」의 「전체 보기」 — 공고 모아 보기 화면(그 공고로 묻는다 · 머리 = 그 공고 이름 · 기억한 탭·칩은 그대로) · 공고 시트는 내려가고 초점은 화면 제목 · ‹ 면 그 공고 시트가 원래 화면 위에 다시');
       /* 같은 기기의 새 창 — 저장이 막힌 기기에서 밖에서 탭을 바꿔 커뮤니티를 처음 연다(활동 시트 「팀원 모집 전체 보기」 같은 길) */
       const rp2 = await rctx.newPage();
       rp2.on('pageerror', (e) => errors.push('PAGEERROR(밖에서 탭): ' + e.message));
@@ -1991,17 +2337,14 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       if (await cp.evaluate(() => cm.pick !== 'hot')) { await cp.click('#cm-boards .chip[data-v="hot"]'); await cp.waitForTimeout(700); }
       await cp.waitForTimeout(2700);   // 앞 알림이 내려가야 쓰기 알약이 보인다
       {
-        /* (S7) 쓰기 알약 글자는 고른 칩을 따른다 — 합격 후기 게시판 칩이면 「후기 쓰기」 · 인기면 「글쓰기」(칩을 바꾸는 길 cmPick 은 scRenderTab 을 지나지 않는다 — R3 는 글자를 안 바꿨다) */
-        await cp.evaluate(() => { cm.boards.push({ id: 6, slug: 'review', name: '합격 후기', description: null, kind: 'official', partition: false, qna: false, review: true, ref_board: false, anon_ok: true, status: 'open', school_only: false, mine: false }); cmRender(); });
-        await cp.waitForTimeout(600);
+        /* (S7) 쓰기 알약 글자는 고른 칩을 따른다 — 합격 후기 게시판 칩이면 「후기 쓰기」 · 인기면 「글쓰기」(칩을 바꾸는 길 cmPick 은 scRenderTab 을 지나지 않는다 — R3 는 글자를 안 바꿨다).
+           (재설계 R4) 합격 후기는 처음 고정한 게시판 넷에 들어 칩 줄에 있다(D25) — 전에는 검사가 게시판 표에 밀어 넣었다 */
         await cp.click('#cm-boards .chip[data-v="6"]');
         await cp.waitForTimeout(600);
         const review = await cp.evaluate(() => document.getElementById('sc-fab').textContent);
         await cp.click('#cm-boards .chip[data-v="hot"]');
         await cp.waitForTimeout(600);
         const hot = await cp.evaluate(() => document.getElementById('sc-fab').textContent);
-        await cp.evaluate(() => { cm.boards = cm.boards.filter((b) => b.id !== 6); cmRender(); });
-        await cp.waitForTimeout(500);
         eq([review, hot], ['후기 쓰기', '글쓰기'], '🔴 (S7 · R3 검토) 칩을 바꾸면 쓰기 알약 글자도 — 합격 후기 게시판 「후기 쓰기」 · 인기 「글쓰기」');
       }
       {
@@ -2229,12 +2572,19 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
       await np.waitForTimeout(700);
       await np.click('[data-cm="board-sheet"]');
       await np.waitForTimeout(400);
+      const mineDot = () => np.evaluate(() => !!document.querySelector('#detail-sheet [data-cm="board-pick"][data-v="mine"] .sc-dot[aria-label="새 댓글"]'));
+      const dotBefore = await mineDot();   // (BD-06) 「게시판 ›」 시트 「내 글」 줄 점 — 내 글에 새 댓글
       await np.click('#detail-sheet [data-cm="board-pick"][data-v="mine"]');
       await np.waitForTimeout(800);
       const tag = await np.evaluate(() => ((document.querySelector('#cm-list .sc-post[data-id="11"] .sc-tag.best') || {}).textContent || ''));
       const afterBoard = await dots();
-      eq([afterTeam[0], tag, afterBoard], [['board'], '새 댓글 2', [[], false, null]],
-        '🔴 (S12) 「내 모집」을 열면 팀 모집 점이 사라지고 · 「내 글」을 열면 그 줄에 「새 댓글 2」가 보이고 게시판 점·아래 탭 점이 사라진다');
+      await np.click('[data-cm="board-sheet"]');
+      await np.waitForTimeout(400);
+      const dotAfter = await mineDot();
+      await np.evaluate(() => closeSheet());
+      await np.waitForTimeout(300);
+      eq([afterTeam[0], dotBefore, tag, afterBoard, dotAfter], [['board'], true, '새 댓글 2', [[], false, null], false],
+        '🔴 (S12 · BD-06) 「내 모집」을 열면 팀 모집 점이 사라지고 · 「게시판 ›」 시트 「내 글」 줄에 점(낭독기 「새 댓글」) · 「내 글」을 열면 그 줄에 「새 댓글 2」가 보이고 게시판 점·아래 탭 점·시트의 점이 사라진다');
       await nctx.close();
       /* 들어온 토큰 — 다음에 열 때 알림 하나(W10 · 장부는 커뮤니티를 열 때만 본다) */
       st.ledgerMore = [{ id: 2, d_paid: 0, d_free: 20, reason: 'earn:win.proof', created_at: now }];

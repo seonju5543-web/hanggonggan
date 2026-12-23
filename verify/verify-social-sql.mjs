@@ -9,6 +9,8 @@
    ② 회원 확인 — 학교 메일 · 서류 · 성인 확인 · 닉네임
    ③ 지갑 — 장부는 덧붙이기만 · 잔액 0 아래 금지 · 결제는 서버만 · 같은 적립 한 번
    ④ 커뮤니티 — 학교별로 갈라 보임 · 익명의 글쓴이는 안 나감 · 신고 셋이면 내려감 · 학생이 만든 게시판은 승인 뒤
+      · (0014 · 재설계 R4) 목록 미리보기(잠긴 후기는 40자 안) · 「고침」 · 질문 글 고치기 잠금 · 게시판의 마지막 새 글 시각(학교별 게시판은 내 학교 글만) ·
+        차단 자리(내가 막은 사람 = blocked · 나를 막은 사람 = 지운 댓글 얼굴 · 남의 답글이 있을 때만)
    ⑤ 팀 빌딩 — 티켓을 맡겼다가 수락되면 쓰고 거절·무응답이면 돌려준다 · 방은 구성원만
    ⑥ 과팅 — 성인 확인 문턱 · n:n 자리 · 다 차면 성사 · 사진·소개는 값을 낸 사람과 함께 앉은 사람만
    ⑦ 탈퇴 — 남긴 것이 지워진다
@@ -479,6 +481,89 @@ console.log('\n[4] 커뮤니티 — 게시판 · 글 · 댓글');
   val(as(U.a, `select free from public.wallets`), 16, '🔴 내려간 글로 받은 토큰은 거둔다');
   bad(as(U.a, `select public.post_create(${ALL}, '정지 중', '본문', false, null, null, null, 0)`), /suspended/, '정지된 회원은 글을 못 쓴다');
   su(`update public.members set status = 'ok', suspended_until = null where user_id = '${U.a}'`);
+
+  /* ── 0014 게시판 몫 (2026-12 · 커뮤니티 재설계 R4 · synthesis 5절 · BD-02·03·11·15) ──
+     🔴 빨강 먼저 — 0014 가 없으면 칸이 없어 아래가 전부 넘어진다(조용히 지나가지 않는다). 남의 지갑을 움직이지 않는 일만 한다(뒤 절이 잔액을 잰다).
+     글 쓰기 하루 상한(10)이 있어 A·D 가 쓴다(B 는 이 절에서 이미 일곱 편) */
+  {
+    const QNA2 = QNA;
+    /* (BD-03) 미리보기 — 목록이 본문을 통째로 받지 않게 창이 앞부분만 준다 · 줄바꿈·여러 칸은 빈칸 하나로 · 80자까지 · 🔴 잠긴 후기는 잘린 본문에서만(새지 않는다) */
+    const pv = as(U.a, `select public.post_create(${FREE}, '미리보기 글', E'첫 줄\\n\\n  둘째   줄', false, null, null, null, 0)`).out;
+    val(as(U.b, `select preview from public.cm_posts_v where id = ${pv}`), '첫 줄 둘째 줄', '🔴 (BD-03 · 0014) 목록 미리보기 — 줄바꿈·여러 칸을 빈칸 하나로(cm_posts_v.preview)');
+    const lg = as(U.d, `select public.post_create(${ALL}, '긴 글', '${'ㄱ'.repeat(120)}', false, null, null, null, 0)`).out;
+    val(as(U.a, `select char_length(preview) from public.cm_posts_v where id = ${lg}`), 80, '… 미리보기는 80자까지(본문 4,000자를 목록에서 받지 않는다)');
+    val(as(U.a, `select (char_length(preview) <= 40)::text || '/' || (position(E'\\n' in preview) = 0)::text || '/' || (preview like '%진짜%')::text || '/' || locked::text from public.cm_posts_v where id = ${rv}`),
+      'true/true/false/true', '🔴 잠긴 합격 후기의 미리보기는 40자 안 · 줄바꿈 없음 · 잠긴 뒤쪽 글자가 새지 않는다(창이 자른 본문에서 만든다)');
+    /* (BD-15) 「고침」 — 쓴 지 1분 넘어 제목·본문을 바꾼 글만(edited) */
+    const ed = as(U.a, `select public.post_create(${FREE}, '고칠 글', '처음 본문', false, null, null, null, 0)`).out;
+    good(as(U.a, `select public.post_edit(${ed}, '고칠 글', '곧바로 고친 본문')`), '쓰자마자 고친다');
+    val(as(U.b, `select edited from public.cm_posts_v where id = ${ed}`), 'f', '🔴 (BD-15 · 0014) 쓰고 1분 안에 고친 글은 「고침」이 아니다(cm_posts_v.edited)');
+    su(`update public.cm_posts set created_at = now() - interval '2 hours', updated_at = now() - interval '2 hours' where id = ${ed}`);
+    val(as(U.b, `select edited from public.cm_posts_v where id = ${ed}`), 'f', '… 고치지 않은 오래된 글도 아니다');
+    good(as(U.a, `select public.post_edit(${ed}, '고칠 글', '두 시간 뒤에 고친 본문')`), '두 시간 뒤에 고치면');
+    val(as(U.b, `select edited from public.cm_posts_v where id = ${ed}`), 't', '… 「고침」이다');
+    /* (BD-15) 질문 게시판 글은 남의 답(열림·내려감 — 지운 것 빼고)이 달리면 고치지 못한다 · 자유게시판은 그대로 */
+    const qe = as(U.a, `select public.post_create(${QNA2}, '고치기 잠금 질문', '처음 질문', false, null, null, null, 0)`).out;
+    as(U.a, `select public.comment_create(${qe}, '내가 덧붙인 말', false, null)`);
+    good(as(U.a, `select public.post_edit(${qe}, '고치기 잠금 질문', '내 댓글만 있을 때 고친다')`), '질문 글 — 내 댓글만 있으면 고쳐진다');
+    const qa = as(U.b, `select public.comment_create(${qe}, '답입니다', false, null)`).out;
+    bad(as(U.a, `select public.post_edit(${qe}, '고치기 잠금 질문', '답이 달린 뒤 바꾼 질문')`), /has_comments/, '🔴 (BD-15 · 0014) 질문 글에 남의 답이 달리면 고치지 못한다(답을 엉뚱하게 만드는 길 · post_edit)');
+    val(su(`select body from public.cm_posts where id = ${qe}`), '내 댓글만 있을 때 고친다', '… 본문은 그대로다');
+    good(as(U.b, `select public.comment_delete(${qa})`), '답한 사람이 답을 지우면');
+    good(as(U.a, `select public.post_edit(${qe}, '고치기 잠금 질문', '답이 지워진 뒤 고친 질문')`), '… 지운 답만 남은 질문은 고쳐진다');
+    const qh = as(U.b, `select public.comment_create(${qe}, '다시 단 답', false, null)`).out;
+    su(`update public.cm_comments set status = 'hidden' where id = ${qh}`);
+    bad(as(U.a, `select public.post_edit(${qe}, '고치기 잠금 질문', '내려간 답 뒤에 바꾼 질문')`), /has_comments/, '🔴 … 신고로 내려간 답도 답이다(고치지 못한다)');
+    const fe = as(U.a, `select public.post_create(${FREE}, '자유 글', '처음', false, null, null, null, 0)`).out;
+    as(U.b, `select public.comment_create(${fe}, '댓글', false, null)`);
+    good(as(U.a, `select public.post_edit(${fe}, '자유 글', '댓글이 달려도 고친다')`), '자유게시판 글은 남의 댓글이 달려도 고쳐진다');
+    /* (BD-02) 게시판의 마지막 새 글 시각 — 새 글 점(이 기기에서 마지막으로 연 뒤) · 🔴 학교별 게시판은 내 학교 글만 센다 */
+    val(as(U.c, `select (last_post_at is null)::text from public.cm_boards_v where id = ${FREE}`), 'true', '🔴 (BD-02 · 0014) 다른 학교 글만 있는 학교별 게시판의 마지막 새 글 시각은 비어 있다(cm_boards_v.last_post_at — 남의 학교 글로 점이 켜지지 않는다)');
+    const lastKo = su(`select max(created_at)::text from public.cm_posts where board_id = ${FREE} and status = 'open' and school = '한국대학교'`).out;   // 운영자 눈(학생은 표를 못 읽는다)
+    val(as(U.a, `select last_post_at::text from public.cm_boards_v where id = ${FREE}`), lastKo, '… 내 학교 글이 있으면 그중 가장 늦은 글의 시각');
+    val(as(U.c, `select (last_post_at is not null)::text from public.cm_boards_v where id = ${ALL}`), 'true', '… 모든 학교가 같이 보는 게시판은 어느 학교 글이든');
+    /* (BD-11) 차단 자리 — 🔴 synthesis 9절 3: '나를 차단한 사람'이 드러나지 않게 방향을 가른다.
+       내가 막은 사람의 댓글은 열린 답글이 있을 때만 자리 하나(status blocked · 글자·이름 없음) · 나를 막은 사람의 댓글은 지운 댓글과 같은 얼굴(deleted) ·
+       답글이 없으면 두 경우 다 줄이 없다 · 익명으로 막은 것은 이름으로 단 댓글에 번지지 않는다 · 다른 사람에게는 그대로 */
+    const bp = as(U.d, `select public.post_create(${ALL}, '차단 자리 글', '본문', false, null, null, null, 0)`).out;
+    const cb1 = as(U.b, `select public.comment_create(${bp}, '막힐 사람의 첫 댓글', true, null)`).out;
+    const rc1 = as(U.c, `select public.comment_create(${bp}, '그 댓글에 남이 단 답글', true, ${cb1})`).out;
+    const cb2 = as(U.b, `select public.comment_create(${bp}, '답글 없는 둘째 댓글', true, null)`).out;
+    const cbn = as(U.b, `select public.comment_create(${bp}, '이름으로 단 댓글', false, null)`).out;
+    const cb3 = as(U.b, `select public.comment_create(${bp}, '스스로 답글을 단 댓글', true, null)`).out;
+    as(U.b, `select public.comment_create(${bp}, '제 댓글에 단 제 답글', true, ${cb3})`);
+    const ca1 = as(U.a, `select public.comment_create(${bp}, '나중에 막히는 사람의 댓글', true, null)`).out;
+    const cd1 = as(U.d, `select public.comment_create(${bp}, '나를 막을 글쓴이의 댓글', true, null)`).out;
+    const rc2 = as(U.c, `select public.comment_create(${bp}, '글쓴이 댓글에 단 답글', true, ${cd1})`).out;
+    const cd2 = as(U.d, `select public.comment_create(${bp}, '답글 없는 글쓴이 댓글', true, null)`).out;
+    good(as(U.a, `select public.block_by_target('comment', ${cb1})`), 'A 가 익명 댓글로 B 를 막는다');
+    good(as(U.d, `select public.block_by_target('comment', ${ca1})`), 'D(글쓴이)가 익명 댓글로 A 를 막는다');
+    /* 줄 하나를 A 의 눈으로 — 상태|글자|이름|글쓴이 표시|채택 · 없으면 (없음). 익명 번호: 이 글에서 B 가 1 · C 가 2(먼저 단 차례) · D 는 글쓴이 */
+    const row = (id) => as(U.a, `select coalesce((select status || '|' || body || '|' || name || '|' || by_author::text || '|' || coalesce(accepted, false)::text from public.cm_comments_v where id = ${id}), '(없음)')`).out;
+    eq([row(cb1), row(rc1)], ['blocked|||false|false', 'open|그 댓글에 남이 단 답글|익명2|false|false'],
+      '🔴 (BD-11 · 0014) 내가 막은 사람의 댓글 — 남의 답글이 있으면 자리 하나(blocked · 글자·이름 없음) · 그 밑 남의 답글은 그대로(전에는 답글까지 사라졌다)');
+    eq([row(cd1), row(rc2)], ['deleted|||false|false', 'open|글쓴이 댓글에 단 답글|익명2|false|false'],
+      '🔴 … 나를 막은 사람의 댓글은 지운 댓글과 같은 얼굴(deleted · 글쓴이 표시도 없다) — 차단당한 사실이 드러나지 않는다 · 답글은 그대로');
+    val(as(U.a, `select count(*) from public.cm_comments_v where post_id = ${bp} and status = 'blocked'`), 1, '… 「차단한 사람」 자리는 내가 막은 사람에게만(나를 막은 사람 쪽은 blocked 0줄)');
+    eq([row(cb2), row(cd2), row(cb3)], ['(없음)', '(없음)', '(없음)'], '🔴 … 남의 답글이 없으면 두 경우 다 줄이 없다(제 댓글에 제가 단 답글은 남의 답글이 아니다)');
+    eq(row(cbn), 'open|이름으로 단 댓글|나래|false|false', '🔴 … 익명 댓글로 막은 것은 그 사람이 이름으로 단 댓글에 번지지 않는다');
+    val(as(U.c, `select string_agg(status || ':' || name, ',' order by id) from public.cm_comments_v where id in (${cb1}, ${cd1})`), 'open:익명1,open:글쓴이', '… 막지 않은 사람(C)에게는 그대로 보인다');
+    /* (BD-02) 마지막 새 글 시각도 막은 사이의 글은 세지 않는다 — 목록에 안 보이는 글로 새 글 점이 켜지면 헛걸음(나를 막은 D 의 익명 글 · A 의 눈 / 막지 않은 C 의 눈) */
+    const lp = as(U.d, `select public.post_create(${ALL}, '나를 막은 사람의 새 익명 글', '본문', true, null, null, null, 0)`).out;
+    const lpAt = su(`select created_at::text from public.cm_posts where id = ${lp}`).out;
+    eq([as(U.a, `select (last_post_at is not distinct from '${lpAt}'::timestamptz)::text from public.cm_boards_v where id = ${ALL}`).out,
+      as(U.c, `select (last_post_at is not distinct from '${lpAt}'::timestamptz)::text from public.cm_boards_v where id = ${ALL}`).out], ['false', 'true'],
+      '🔴 (BD-02 · 0014) 서로 막은 사이의 글은 게시판의 마지막 새 글 시각에 넣지 않는다(목록에 없는 글로 새 글 점이 켜지지 않게) · 막지 않은 사람에게는 넣는다');
+    good(as(U.d, `select public.post_delete(${lp})`), '(뒷정리) 그 글을 지운다');
+    /* 지운·내려간 댓글은 답글이 있을 때만 자리 — 이름도 없이(열리지 않은 줄은 전부 이름이 빈 글자) */
+    const cdl = as(U.c, `select public.comment_create(${bp}, '지울 댓글', true, null)`).out;
+    as(U.d, `select public.comment_create(${bp}, '지울 댓글에 단 답글', false, ${cdl})`);
+    good(as(U.c, `select public.comment_delete(${cdl})`), 'C 가 답글 달린 댓글을 지운다');
+    val(as(U.a, `select status || '|' || body || '|' || name from public.cm_comments_v where id = ${cdl}`), 'deleted||', '… 지운 댓글의 자리는 글자·이름 없이');
+    good(as(U.a, `select public.block_remove((select max(id) from public.my_blocks_v))`), '(뒷정리) A 의 차단을 푼다');
+    good(as(U.d, `select public.block_remove((select max(id) from public.my_blocks_v))`), '(뒷정리) D 의 차단을 푼다');
+    val(su(`select count(*) from public.member_blocks where blocker in ('${U.a}', '${U.d}')`), 0, '(뒷정리) 뒤 절이 쓰는 사이에 차단이 남지 않는다');
+  }
 }
 
 /* ============================================================ */

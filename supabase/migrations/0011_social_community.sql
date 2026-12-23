@@ -398,6 +398,11 @@ $$;
 -- ------------------------------------------------------------
 -- 5. 창
 -- ------------------------------------------------------------
+-- 🔴 0014(커뮤니티 재설계)가 아래 창 둘의 끝에 칸을 더한다(last_post_at · preview · edited). 이 파일을 그 뒤에 다시 넣으면
+--    칸이 적은 create or replace 가 막힌다(Postgres 는 창의 칸을 줄이지 못한다) — 그래서 먼저 지우고 만든다.
+--    권한은 이 파일 끝에서 다시 주고, 0014 를 다시 넣으면 칸이 돌아온다(검사 verify-social-sql.mjs [0] 이 두 바퀴 넣는다).
+drop view if exists public.cm_boards_v;
+drop view if exists public.cm_posts_v;
 -- 게시판 — 열린 것 중 내가 볼 수 있는 것 + 내가 신청한 것(기다림·거절도 보인다)
 create or replace view public.cm_boards_v with (security_barrier = true) as
   select b.id, b.slug, b.name, b.description, b.kind, b.partition, b.qna, b.review, b.ref_board, b.anon_ok,
