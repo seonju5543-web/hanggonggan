@@ -8,6 +8,8 @@
    ① 문(권한) — 학생은 표에 직접 못 쓴다 · anon 은 아무것도 못 한다 · 모든 함수가 두 목록 중 하나에 있다
    ② 회원 확인 — 학교 메일 · 서류 · 성인 확인 · 닉네임
    ③ 지갑 — 장부는 덧붙이기만 · 잔액 0 아래 금지 · 결제는 서버만 · 같은 적립 한 번
+   ③-1 (0014 · 재설계 R8) 지갑 — 하루는 한국 날짜(0시 = UTC 15:00 경계 두 시각) · 받는 법 줄마다 오늘 받은 수(used)·한 번짜리를 받았나(done) ·
+        앱에 길이 없는 적립은 값 0 · 확인 중 수(claims_pending) · 남의 맡긴 값·심사·장부·지갑·주문을 읽는 길이 없다 · 맡긴 값 ↔ 신청을 잇는 열쇠(같은 때)
    ④ 커뮤니티 — 학교별로 갈라 보임 · 익명의 글쓴이는 안 나감 · 신고 셋이면 내려감 · 학생이 만든 게시판은 승인 뒤
       · (0014 · 재설계 R4) 목록 미리보기(잠긴 후기는 40자 안) · 「고침」 · 질문 글 고치기 잠금 · 게시판의 마지막 새 글 시각(학교별 게시판은 내 학교 글만) ·
         차단 자리(내가 막은 사람 = blocked · 나를 막은 사람 = 지운 댓글 얼굴 · 남의 답글이 있을 때만)
@@ -333,11 +335,89 @@ console.log('\n[3] 지갑 — 장부 · 값 맡기기(올리는 사람이 정한
   /* 하루 상한 */
   for (let i = 0; i < 4; i++) svc(`select public.earn_grant_server('${U.c}', 'map.review_visit', 'place-${i}')`);
   val(as(U.c, `select free from public.wallets`), 45, '하루 상한 — 방문 리뷰는 하루 3번까지만 적립(30 + 5×3)');
-  val(svc(`select public.earn_grant_server('${U.e}', 'map.review', 'p')`), 0, '회원이 아닌 계정에는 서버 적립을 하지 않는다');
+  /* 값이 있는 규칙으로 잰다(R8 — 'map.review' 는 0014 가 0 으로 꺼서 규칙 때문에도 0 이 된다 · 회원 문턱을 재는 검사가 무력해지지 않게) */
+  val(svc(`select public.earn_grant_server('${U.e}', 'map.review_visit', 'p')`), 0, '회원이 아닌 계정에는 서버 적립을 하지 않는다');
   /* 초대 */
   good(as(U.c, `select public.invite_use('나래')`), '초대한 사람 닉네임을 적는다');
   bad(as(U.c, `select public.invite_use('가람이')`), /invite_used/, '… 한 번뿐');
   val(as(U.b, `select free from public.wallets`), 60, '… 초대한 사람에게 적립');
+}
+
+/* ============================================================ */
+console.log('\n[3-1] 지갑 — 하루는 한국 날짜 · 받는 법의 오늘 수(used)·받았음(done) · 길 없는 규칙 · 확인 중 수 · 남의 지갑을 읽는 길이 없다 (0014 · 재설계 R8 · W01·W02·W03·W05 · D12)');
+{
+  /* 하루의 시작 — 한국 0시(= UTC 15:00). 순수 도우미라 시각을 넣어 경계 두 시각을 잰다(지금 몇 시에 돌려도 같은 답) */
+  const kst0 = (at) => su(`select to_char(public.social_day_start('${at}') at time zone 'UTC', 'YYYY-MM-DD HH24:MI:SS')`);
+  val(kst0('2026-12-23 14:59:59+00'), '2026-12-22 15:00:00', '🔴 (W05 · D12 · 0014) 하루의 시작은 한국 0시 — UTC 14:59:59(한국 23:59:59)는 아직 그 전날(그날의 시작 = 전날 UTC 15:00)');
+  val(kst0('2026-12-23 15:00:00+00'), '2026-12-23 15:00:00', '… UTC 15:00:00(한국 0시 정각)부터 새 날');
+  bad(as(U.a, `select public.social_day_start(now())`), /permission denied/, '… 하루 도우미는 서버만 부른다(학생 실행 권한 없음)');
+  /* 새 회원 W(부산대) — 다른 절의 숫자(잔액·장부 줄 수)와 섞이지 않게 이 절에서만 쓴다 */
+  U.w = su(`insert into auth.users (email) values ('w@t.test') returning id`).out;
+  ok(verify('w', '부산대학교', '새벽', '사학과') === null, 'W(부산대) 확인', null);
+  const day0 = 'public.social_day_start(now())';
+  /* 하루 상한(방문 인증 리뷰 3번) — 한국 0시 바로 전 1초에 세 번 받은 것처럼 장부를 꾸민다(운영자 눈 · 학생은 장부에 못 쓴다 — [3]) */
+  const seed = (n, at, tag) => { for (let i = 0; i < n; i++) su(`insert into public.token_ledger (user_id, d_free, reason, ref, idem, created_at) values ('${U.w}', 5, 'earn:map.review_visit', 'seed-${tag}-${i}', 'earn:map.review_visit:${U.w}:seed-${tag}-${i}', ${at})`); };
+  seed(3, `${day0} - interval '1 second'`, 'eve');
+  val(svc(`select public.earn_grant_server('${U.w}', 'map.review_visit', 'today-1')`), 5,
+    '🔴 (W05 · D12 · 0014) 한국 0시 바로 전(UTC 15:00 직전)에 받은 세 번은 오늘 상한에 안 든다 — 24시간 굴러가는 창이면 여기서 막혔다(「자정에 다시」가 거짓이 된다)');
+  seed(2, day0, 'mid');
+  val(svc(`select public.earn_grant_server('${U.w}', 'map.review_visit', 'today-2')`), 0, '… 한국 0시 정각(UTC 15:00)에 받은 것은 오늘 것이다 — 오늘 셋을 받았으니 넷째는 막힌다');
+  /* 🔴 하루 상한은 셈-후-넣기 — 같은 사람에게 같은 규칙의 적립이 동시에 둘 오면(워커 재시도 · 두 운영자 승인) 둘 다 상한 전의 수를 세고 넣어 상한을 넘었다.
+     0014 earn_grant 가 셈 앞에서 그 사람의 지갑 행을 잠근다(R6 검토 약속 · 차단 상한과 같은 꼴) — 진짜 두 연결로: 합격 후기 작성(하루 2번)을 오늘 한 번 받은 W 에게
+     첫 적립이 판을 닫지 않은 채 머무는 사이 둘째 적립을 부르면, 둘째는 앞 판을 기다렸다가 2번을 보고 0. 잠그지 않으면 둘 다 들어가 오늘 3번이 된다 */
+  {
+    su(`insert into public.token_ledger (user_id, d_free, reason, ref, idem, created_at) values ('${U.w}', 15, 'earn:review.write', 'post:race0', 'earn:review.write:${U.w}:post:race0', ${day0})`);
+    const slow = new Promise((resolve) => {
+      const ch = spawn('psql', ['-h', HOST, '-p', PORT, '-U', USER, '-d', DB, '-At', '-q', '-v', 'ON_ERROR_STOP=1', '-f', '-'], { stdio: ['pipe', 'pipe', 'pipe'] });
+      let out = '', err = '';
+      ch.stdout.on('data', (b) => { out += b; });
+      ch.stderr.on('data', (b) => { err += b; });
+      ch.on('close', (code) => resolve({ ok: code === 0, out: out.trim(), err: err.trim() }));
+      ch.stdin.end(wrap('service_role', { role: 'service_role' }, `select public.earn_grant_server('${U.w}', 'review.write', 'post:race1');\nselect pg_sleep(1.7)`));
+    });
+    let held = false;
+    for (let i = 0; i < 100 && !held; i++) {
+      held = su(`select count(*) from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid() and state = 'active' and query like '%pg_sleep(1.7)%'`).out === '1';
+      if (!held) spawnSync('sleep', ['0.05']);
+    }
+    ok(held, '(엇갈림 준비) W 의 첫 적립(합격 후기 작성)이 판을 닫지 않은 채 머문다');
+    const second = svc(`select public.earn_grant_server('${U.w}', 'review.write', 'post:race2')`);
+    const first = await slow;
+    eq([first.out.split('\n')[0], second.out, su(`select count(*) from public.token_ledger where user_id = '${U.w}' and reason = 'earn:review.write' and created_at >= ${day0}`).out],
+      ['15', '0', '2'], '🔴 (R8 · 0014) 하루 상한은 동시에 와도 넘지 않는다 — 둘째 적립은 앞 판을 기다렸다가 오늘 2번을 보고 0(끝에 2번 · 3번이 아니다)', [first, second]);
+  }
+  /* wallet_me — 규칙마다 오늘(한국 날짜) 받은 수 used · 한 번짜리 규칙(학교 확인 · 첫 로그인 — 서버가 'once' 로 한 번만 주는 것)을 받았나 done */
+  const earn = (uid, key, f) => as(uid, `select coalesce(e ->> '${f}', '-') from json_array_elements(public.wallet_me() -> 'earn') e where e ->> 'key' = '${key}'`).out;
+  eq([earn(U.w, 'map.review_visit', 'used'), earn(U.w, 'map.review_visit', 'per_day'), earn(U.w, 'verify.done', 'used')], ['3', '3', '1'],
+    '🔴 (W05 · 0014) wallet_me 받는 법 줄마다 오늘 받은 수(used) — 한국 날짜 오늘 것만 센다(어제 23:59:59 의 셋은 빠진다)');
+  const claimW = as(U.w, `select public.claim_submit('win_proof', 'act-w', '표본 장학 합격', null, 'claims/${U.w}/w.jpg')`).out;
+  val(as(U.w, `select (public.wallet_me() ->> 'claims_pending')::int`), 1, '🔴 (W01 · 0014) wallet_me 에 확인 중(심사 기다림) 수 — 지갑 카드의 「확인 중 1 ›」');
+  svc(`select public.claim_review(${Number(claimW) || 0}, true, null)`);
+  eq([as(U.w, `select (public.wallet_me() ->> 'claims_pending')::int`).out, earn(U.w, 'win.proof', 'used')], ['0', '1'], '… 확인이 끝나면 0 · 합격 인증 적립이 오늘 한 번');
+  eq([earn(U.w, 'verify.done', 'done'), earn(U.w, 'welcome', 'done'), earn(U.w, 'win.proof', 'done'), earn(U.w, 'map.review_visit', 'done')], ['true', 'false', 'false', 'false'],
+    '🔴 (W05 · 0014) done = 한 번짜리 규칙을 받았나 — 학교 확인은 받았다 · 첫 로그인은 아직 · 합격 인증은 받았어도 한 번짜리가 아니다(인증마다 준다 · 서버 claim:<번호>) · 방문 리뷰는 하루 상한');
+  /* 길 없는 규칙 셋(가게 리뷰 · 장소 제안 · 팀 활동 완료) — 앱에 할 길이 없다 → 값 0(wallet_me 가 안 보낸다 · 서버도 안 준다) */
+  val(as(U.w, `select coalesce(string_agg(e ->> 'key', ','), '') from json_array_elements(public.wallet_me() -> 'earn') e where e ->> 'key' in ('map.review', 'map.suggest', 'team.done')`), '',
+    '🔴 (W05 · 0014) 앱에 길이 없는 적립 셋(가게 리뷰 · 장소 제안 · 팀 활동 완료)은 지갑 받는 법에 없다');
+  eq([svc(`select public.earn_grant_server('${U.w}', 'map.review', 'shop-1')`).out, su(`select count(*) from public.token_ledger where user_id = '${U.w}' and reason = 'earn:map.review'`).out], ['0', '0'],
+    '… 서버도 그 규칙으로는 주지 않는다(값 0 — 장부 줄도 없다)');
+  /* 🔴 남의 지갑·장부·맡긴 값·심사·주문을 읽는 길이 없다 — 앱이 이제 맡긴 값(ticket_holds)·심사(earn_claims)를 자기 행으로 직접 읽는다(W02 · W03 · W06) */
+  val(as(U.w, `select (select count(*) from public.ticket_holds where user_id <> auth.uid()) + (select count(*) from public.earn_claims where user_id <> auth.uid())
+    + (select count(*) from public.token_ledger where user_id <> auth.uid()) + (select count(*) from public.wallets where user_id <> auth.uid()) + (select count(*) from public.token_orders where user_id <> auth.uid())`), 0,
+    '🔴 (W02 · W03 · W06) 학생에게 남의 맡긴 값·심사·장부·지갑·주문이 한 줄도 안 보인다(자기 행 읽기만)');
+  ok(Number(su(`select (select count(*) from public.ticket_holds where user_id <> '${U.w}') + (select count(*) from public.earn_claims where user_id <> '${U.w}')`).out) > 0, '… (대조군) 남의 줄은 실제로 있다(헛도는 검사가 아니다)');
+  bad(as(U.a, `update public.ticket_holds set status = 'returned'`), /permission denied/, '🔴 학생이 맡긴 값의 상태를 못 고친다(돌려받기는 서버 함수만)');
+  bad(as(U.b, `update public.earn_claims set status = 'approved', tokens = 99`), /permission denied/, '🔴 학생이 자기 심사를 승인으로 못 고친다');
+  /* 돈 쪽 함수(지갑 · 장부 · 맡김 · 적립 · 심사 · 주문 · 값 내기 · 초대 · 환불) 중 학생이 부를 수 있는 것 — 계정 번호를 받는 꼴이 없다(창용 도우미 gating_can_open 같은 '나와 그 사람'은 [1] 의 둘 받기 금지가 잰다) */
+  const moneyFns = (cond) => su(`select coalesce(string_agg(p.oid::regprocedure::text, ',' order by p.proname), '') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname ~ '(wallet|ledger|hold|earn|claim|order|token|unlock|invite|refund|settle)' and ${cond}`).out;
+  val({ ok: true, out: moneyFns(`has_function_privilege('authenticated', p.oid, 'EXECUTE') and 'uuid'::regtype = any (p.proargtypes::oid[])`) }, '',
+    '🔴 학생이 부를 수 있는 돈 쪽 함수는 계정 번호를 받지 않는다(남의 지갑·장부를 묻는 길이 없다 — wallet_me 도 인자 없이 「나」만)');
+  ok(/wallet_add\(uuid/.test(moneyFns(`'uuid'::regtype = any (p.proargtypes::oid[])`)), '… (대조군) 계정 번호를 받는 돈 함수는 실제로 있다 — 서버만 부르는 것(wallet_add · earn_grant …)');
+  /* 앱이 고르는 칸이 실제로 있다(이름이 틀리면 화면이 조용히 「문제가 생겼어요」가 된다) */
+  good(as(U.a, `select id, kind, ref_type, ref_id, price, d_paid, d_free, free_week, status, created_at from public.ticket_holds limit 1`), '앱이 읽는 맡긴 값 칸(W02 · W03)');
+  good(as(U.b, `select id, kind, title, status, reason, tokens, created_at, reviewed_at from public.earn_claims limit 1`), '앱이 읽는 심사 칸(W06)');
+  good(as(U.a, `select id, d_paid, d_free, reason, ref, idem, created_at from public.token_ledger limit 1`), '앱이 읽는 장부 칸 — 어느 글(ref) · 맡김 번호(idem)(W03)');
 }
 
 /* ============================================================ */
@@ -700,6 +780,11 @@ console.log('\n[5] 팀 빌딩 — 모집 · 지원 · 영입 · 팀 방');
   const b0 = tok(U.b), a0 = tok(U.a);
   const of3 = as(U.b, `select public.team_scout(${tp}, ${cardA}, '개발 맡아 주세요')`).out;
   eq([tok(U.b), as(U.b, `select held_tokens::text || '/' || held_free::text from public.team_offers_v where id = ${of3}`).out], [b0 - 3, '3/false'], '🔴 카드 주인이 정한 값(3)만큼 토큰이 맡겨진다');
+  /* (재설계 R8 · W02) 앱의 「맡긴 토큰」 시트는 맡긴 값(ticket_holds · 자기 행)과 보낸 신청(team_offers_v)을 종류 + 글 번호 + **생긴 때**로 잇는다 — 한 글에서 보낸 영입 제안이 여럿이면
+     글 번호만으로는 어느 맡김이 어느 제안인지 모른다. 둘은 한 함수(한 거래) 안에서 생겨 now() 가 같다 — 그 약속을 잰다(따로 생기게 바꾸면 시트의 값·「거두기」가 엇갈린다) */
+  val(su(`select string_agg((h.created_at = o.created_at)::text || ':' || h.kind || ':' || (h.ref_type || ':' || h.ref_id = 'team_post:' || o.post_id)::text, ',' order by o.id)
+    from public.team_offers o join public.ticket_holds h on h.id = o.hold_id where o.id in (${Number(of1) || 0}, ${Number(of3) || 0})`), 'true:team_apply:true,true:team_scout:true',
+    '🔴 (W02) 지원·영입 제안의 맡긴 값은 신청과 같은 때에 생기고 그 글(team_post:<번호>)을 가리킨다 — 앱이 맡긴 값 ↔ 신청을 잇는 열쇠');
   val(as(U.a, `select kind || '/' || incoming || '/' || other_nickname from public.team_offers_v where id = ${of3}`), 'scout/true/나래', '받은 사람에게 제안이 보인다');
   good(as(U.a, `select public.team_offer_answer(${of3}, true)`), '받은 사람이 수락한다');
   eq([tok(U.b), tok(U.a)], [b0 - 3, a0], '🔴 쓰인 값은 사라진다 — 값을 정한 사람(카드 주인)에게 가지 않는다');

@@ -141,18 +141,28 @@ const BOARDS = [
   .concat([{ id: 9, slug: null, name: '동아리 홍보', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'pending', reject_reason: null, school_only: true, mine: true, last_post_at: null },
     { id: 10, slug: null, name: '스터디 모집', description: null, kind: 'student', partition: false, qna: false, review: false, ref_board: false, anon_ok: true, status: 'rejected', reject_reason: '이미 비슷한 게시판이 있어요', school_only: true, mine: true, last_post_at: null }]);
 
+/* (재설계 R8 · W02) 맡긴 값 — 과팅 67 신청(자리 83 · 토큰 3) · 보낸 지원 85(글 32 · 무료 1번 — 팀 지원 무료가 이번 주 0번 남은 까닭 · 생긴 때가 같다) · 지난 지원(글 31 · 돌려받음).
+   과팅 참가 무료는 R7 사진(44 신청 시트 「무료 1번 쓰고 신청」)이 그대로 남게 한 번 남겨 둔다 */
+const HOLDS = [
+  { id: 702, kind: 'gating_join', ref_type: 'gating_post', ref_id: 67, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'held', created_at: ago(800) },
+  { id: 701, kind: 'team_apply', ref_type: 'team_post', ref_id: 32, price: 2, d_paid: 0, d_free: 0, free_week: '2026-52', status: 'held', created_at: ago(30) },
+  { id: 700, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'returned', created_at: ago(4200) },
+];
 const eqOf = (q, key) => { const m = q.match(new RegExp(`(?:^|&)${key}=eq\\.([^&]*)`)); return m ? m[1] : null; };
+/* (재설계 R8 · W03) 지갑 내역은 보이는 줄의 글 제목을 창마다 한 번에 묻는다(id=in.(…)) */
+const inOf = (q) => { const m = q.match(/(?:^|&)id=in\.\(([\d,]+)\)/); return m ? m[1].split(',').map(Number) : null; };
 const VIEWS = {
   cm_boards_v: () => BOARDS,
   cm_posts_v: (q) => {
-    const b = eqOf(q, 'board_id'), id = eqOf(q, 'id'), ref = eqOf(q, 'ref_id');
+    const b = eqOf(q, 'board_id'), id = eqOf(q, 'id'), ref = eqOf(q, 'ref_id'), ins = inOf(q);
     if (ref) return st.actIds[0] && ref === st.actIds[0] ? REF_POSTS() : [];
+    if (ins) return POSTS.filter((p) => ins.includes(p.id));
     /* 글 15 는 앱 자료에 있는 진짜 장학 공고에 붙인다(st.schId — 앱은 공고 이름을 앱 자료에서 다시 찾는다 · BD-05) */
     return POSTS.filter((p) => (!b || String(p.board_id) === b) && (!id || String(p.id) === id)).map((p) => (p.id === 15 && st.schId ? Object.assign({}, p, { ref_id: st.schId }) : p));
   },
   cm_comments_v: (q) => COMMENTS.filter((c) => String(c.post_id) === (eqOf(q, 'post_id') || '11')),
   cm_ref_counts_v: () => [],
-  team_posts_v: (q) => { const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'), mine = /(?:^|&)mine=is\.true(?:&|$)/.test(q); return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id) && (!mine || t.mine)); },
+  team_posts_v: (q) => { const a = eqOf(q, 'activity_id'), id = eqOf(q, 'id'), mine = /(?:^|&)mine=is\.true(?:&|$)/.test(q), ins = inOf(q); return TEAMS().filter((t) => (!a || t.activity_id === a) && (!id || String(t.id) === id) && (!mine || t.mine) && (!ins || ins.includes(t.id))); },
   team_post_counts_v: () => st.actIds.map((id, i) => ({ activity_id: id, posts: i === 0 ? 2 : 1 })),
   team_cards_v: () => [],
   /* 「내 모집」(재설계 R2 · R5 · RC-05) — 내 팀: 내 글 33 에 받은 지원 둘(기한 가까운 것이 위 · 맡을 역할) + 지난 신청 하나 · 내 지원: 받은 영입 제안 하나 + 보낸 지원 하나(32) + 지난 것 하나 */
@@ -163,7 +173,7 @@ const VIEWS = {
       o({ id: 83, kind: 'apply', post_id: 33, post_title: '교내 창업 동아리 팀원', message: '안드로이드 앱을 하나 만들어 봤어요.', status: 'waiting', created_at: ago(200), expires_at: later(5.5), incoming: true, other_nickname: '보람', other_dept: '컴퓨터공학부', other_intro: '코틀린으로 동아리 앱을 만들었어요.', role: '개발' }),
       o({ id: 84, kind: 'apply', post_id: 33, post_title: '교내 창업 동아리 팀원', status: 'declined', reason: 'filled', created_at: ago(3000), expires_at: ago(1000), answered_at: ago(2000), incoming: true, other_nickname: '다솜', role: '디자인' }),
       o({ id: 87, kind: 'scout', post_id: 35, post_title: '교내 해커톤 팀', message: '카드 보고 연락드려요. 발표 맡아 주실 수 있을까요?', status: 'waiting', created_at: ago(120), expires_at: later(20), incoming: true, other_nickname: '하늘' }),
-      o({ id: 85, kind: 'apply', post_id: 32, post_title: '마케팅 공모전 같이 나가실 분', activity_title: st.actTitle || '본보기 공모전', message: '자료 조사 맡을게요.', status: 'waiting', created_at: ago(30), expires_at: later(60), incoming: false, held_tokens: 2, other_nickname: '다온', other_school: '경희대학교', role: '자료 조사' }),
+      o({ id: 85, kind: 'apply', post_id: 32, post_title: '마케팅 공모전 같이 나가실 분', activity_title: st.actTitle || '본보기 공모전', message: '자료 조사 맡을게요.', status: 'waiting', created_at: ago(30), expires_at: later(60), incoming: false, held_free: true, other_nickname: '다온', other_school: '경희대학교', role: '자료 조사' }),
       o({ id: 88, kind: 'apply', post_id: 36, post_title: 'UX 공모전 팀', status: 'declined', reason: 'schedule', created_at: ago(5000), expires_at: ago(3000), answered_at: ago(4000), incoming: false, held_tokens: 2, other_nickname: '유나' }),
     ];
   },
@@ -171,33 +181,57 @@ const VIEWS = {
   room_members_v: (q) => MEMBERS[Number(eqOf(q, 'room_id'))] || MEMBERS[41],
   room_messages_v: (q) => { const room = Number(eqOf(q, 'room_id')); return pickMsgs(room === 42 ? GMSGS : room === 41 ? MSGS() : [], q); },
   gating_posts_v: (q) => {
-    const id = eqOf(q, 'id'), all = [...GPOSTS, GPOST64].filter((g) => g.id !== 66 || st.mine66);   // 내 글 66 은 쓰기 화면을 찍은 뒤에 생긴다(열어 둔 내 글이 있으면 쓰기 알약이 「내 글」 — GT-04)
+    const id = eqOf(q, 'id'), ins = inOf(q), all = [...GPOSTS, GPOST64].filter((g) => g.id !== 66 || st.mine66);   // 내 글 66 은 쓰기 화면을 찍은 뒤에 생긴다(열어 둔 내 글이 있으면 쓰기 알약이 「내 글」 — GT-04)
     if (id) return all.filter((g) => String(g.id) === id);
+    if (ins) return all.filter((g) => ins.includes(g.id));
     /* 「내 과팅」(재설계 R7 · GT-04) — or=(mine.is.true,my_status.not.is.null) 꼴 그대로 · 목록은 열린 글만 · 둘 다 번호 내림차순 */
     if (/(?:^|&)or=\(/.test(q)) return all.filter((g) => g.mine || g.my_status != null).sort((a, b) => b.id - a.id);
     return all.filter((g) => g.status === 'open').sort((a, b) => b.id - a.id);
   },
   gating_seats_v: (q) => SEATS.filter((s) => String(s.post_id) === (eqOf(q, 'post_id') || '61')),
   gating_requests_v: () => [], my_blocks_v: () => [],
+  /* (재설계 R8 · W03) 장부 — 어느 글(ref) · 맡김 번호(idem)까지(내역 줄 「팀 지원 · 마케팅 공모전 …」 · 끝 상태 · 갈 곳) */
   token_ledger: () => [
-    { id: 5, d_paid: 0, d_free: -3, reason: 'hold:team_apply', created_at: ago(20) },
-    { id: 4, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', created_at: ago(40) },
-    { id: 3, d_paid: 0, d_free: 10, reason: 'earn:post.best', created_at: ago(600) },
-    { id: 2, d_paid: 0, d_free: -1, reason: 'spend:apply.prep', created_at: ago(3000) },
-    { id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', created_at: ago(9000) },
+    { id: 9, d_paid: 0, d_free: -2, reason: 'spend:profile.peek', ref: '7', idem: null, created_at: ago(40) },
+    { id: 8, d_paid: 0, d_free: 10, reason: 'earn:post.best', ref: 'post:14', idem: 'e7', created_at: ago(600) },
+    { id: 7, d_paid: 0, d_free: -3, reason: 'hold:gating_join', ref: 'gating_post:67', idem: 'hold:702', created_at: ago(800) },
+    { id: 6, d_paid: 0, d_free: 3, reason: 'earn:answer.accepted', ref: 'comment:99', idem: 'e6', created_at: ago(1500) },
+    { id: 5, d_paid: 0, d_free: -1, reason: 'spend:apply.prep', ref: st.schId || 'sample', idem: null, created_at: ago(3000) },
+    { id: 4, d_paid: 0, d_free: 3, reason: 'release:team_apply', ref: 'team_post:31', idem: 'release:700', created_at: ago(3600) },
+    { id: 3, d_paid: 0, d_free: -3, reason: 'hold:team_apply', ref: 'team_post:31', idem: 'hold:700', created_at: ago(4200) },
+    { id: 2, d_paid: 0, d_free: 20, reason: 'earn:win.proof', ref: 'claim:5', idem: 'e2', created_at: ago(5000) },
+    { id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', ref: 'once', idem: 'e1', created_at: ago(9000) },
+  ],
+  /* (R8 · W02 · W03) 맡긴 값 — 과팅 67 신청(토큰 3) · 마케팅 공모전 지원(무료 1번 · 보낸 지원 85 와 같은 때) · 지난 지원(돌려받음) */
+  ticket_holds: (q) => {
+    const status = eqOf(q, 'status'), ins = inOf(q), free = /(?:^|&)free_week=not\.is\.null(?:&|$)/.test(q);
+    return HOLDS.filter((h) => (!status || h.status === status) && (!free || h.free_week) && (!ins || ins.includes(h.id))).slice().sort((a, b) => b.id - a.id);
+  },
+  /* (R8 · W06) 올린 인증·제보 — 확인 중 하나 · 들어온 것 하나 · 반려 하나 */
+  earn_claims: () => [
+    { id: 6, kind: 'fix_report', title: '마감일이 공고와 달라요', status: 'pending', reason: null, tokens: 0, created_at: ago(200), reviewed_at: null },
+    { id: 5, kind: 'win_proof', title: '본보기 재단 장학생 선발', status: 'approved', reason: null, tokens: 20, created_at: ago(6000), reviewed_at: ago(5000) },
+    { id: 4, kind: 'link_tip', title: '단과대 장학 게시판', status: 'rejected', reason: '이미 있는 게시판이에요', tokens: 0, created_at: ago(9000), reviewed_at: ago(8000) },
   ],
   unlocks: () => [], member_badges: () => [],
 };
 const RPC = {
   member_me: () => ({ member: st.member ? Object.assign({}, st.member, { gating: !!st.gating }) : null, doc: null }),   // gating = 과팅 프로필이 있나(0014 · 재설계 R7)
-  wallet_me: () => ({ paid: 0, free: st.free, held: 1, held_tokens: 3, badges: 1, packs: [],
-    /* 값은 글마다 올린 사람이 정한다(2026-12-04) — 종류마다 이번 주 무료 횟수 · 처음 골라 둘 값만 서버가 준다 */
-    kinds: [['gating_join', '과팅 참가 신청', 1, 5, 1], ['gating_open', '과팅 글 열기', 1, 5, 1], ['team_apply', '팀 지원', 2, 2, 0], ['team_scout', '팀 영입 제안', 1, 3, 1]]
-      .map(([kind, label, weekly_free, default_price, free_left]) => ({ kind, label, weekly_free, default_price, free_left })),
-    prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
-    earn: [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' },
-      { key: 'review.write', tokens: 15, per_day: 0, label: '합격 후기 쓰기' }, { key: 'post.best', tokens: 10, per_day: 0, label: '베스트 글' },
-      { key: 'invite', tokens: 10, per_day: 0, label: '친구 초대' }, { key: 'answer.accepted', tokens: 3, per_day: 0, label: '답변 채택' }] }),
+  /* (재설계 R8 · 0014) 받는 법 줄마다 오늘 받은 수 used · 한 번짜리를 받았나 done · 확인 중 수 claims_pending · 맡긴 것은 맡긴 값에서 센다 */
+  wallet_me: () => {
+    const held = HOLDS.filter((h) => h.status === 'held');
+    return { paid: 0, free: st.free, held: held.length, held_tokens: held.reduce((k, h) => k + h.d_paid + h.d_free, 0), badges: 1, packs: [], claims_pending: 1,
+      /* 값은 글마다 올린 사람이 정한다(2026-12-04) — 종류마다 이번 주 무료 횟수 · 처음 골라 둘 값만 서버가 준다 */
+      kinds: [['gating_join', '과팅 참가 신청', 1, 5, 1], ['gating_open', '과팅 글 열기', 1, 5, 1], ['team_apply', '팀 지원', 2, 2, 0], ['team_scout', '팀 영입 제안', 1, 3, 1]]
+        .map(([kind, label, weekly_free, default_price, free_left]) => ({ kind, label, weekly_free, default_price, free_left })),
+      prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
+      /* 서버 차례(값 큰 순 · 이름 순) — 길 없는 셋(가게 리뷰 · 장소 제안 · 팀 활동 완료)은 0014 가 값 0 이라 오지 않는다 · 초대 · 첫 로그인은 와도 앱이 줄을 세우지 않는다 */
+      earn: [['verify.done', 30, 0, '학교 확인 완료', 1, true], ['win.proof', 20, 0, '합격 인증', 0, false], ['review.write', 15, 2, '합격 후기 작성', 0, false],
+        ['invite', 10, 0, '친구 초대', 0, false], ['link.tip', 10, 0, '새 공고·게시판 링크 제보 채택', 0, false], ['post.best', 10, 1, '베스트 글', 1, false],
+        ['map.review_visit', 5, 3, '방문 인증 리뷰', 0, false], ['welcome', 5, 0, '첫 로그인', 1, true], ['answer.accepted', 3, 5, '채택된 답변', 2, false],
+        ['fix.report', 3, 0, '틀린 정보 알리기 확인', 0, false], ['review.read_share', 1, 20, '내 후기가 열람됨', 0, false]]
+        .map(([key, tokens, per_day, label, used, done]) => ({ key, tokens, per_day, label, used, done })) };
+  },
   gating_me: () => st.gating,
   room_send: (b) => { st.sent = b.p_body; return 55; },
   room_read: () => null,
@@ -438,9 +472,15 @@ function serve(dir) {
     await page.click('#screen-crooms .sub-back').catch(() => {});
     await page.waitForTimeout(500);
 
+    /* (재설계 R8 · W01 · W02 · W03 · W05 · W06) 지갑 시트의 잔액 카드 알약 「맡긴 토큰 2 ›」·「확인 중 1 ›」 → 맡긴 토큰 시트 · 지갑 전체의 받는 법 줄 · 내역 한 줄 · 올린 인증·제보 */
     await step(page, '16-wallet-sheet', () => page.click('#sc-purse'));
+    await step(page, '45-wallet-holds', () => page.click('#detail-sheet [data-sc="holds-open"]'));
+    await page.click('#detail-sheet [data-sc="back"]').catch(() => {});
+    await page.waitForTimeout(500);
     await step(page, '17-wallet-page', () => page.click('#detail-sheet [data-sc="wallet-all"]'));
     await step(page, '17-wallet-page-end', () => page.evaluate(() => { const s = typeof appScroller === 'function' ? appScroller() : document.getElementById('app'); s.scrollTop = s.scrollHeight; }));
+    await step(page, '46-wallet-claims', async () => { await page.evaluate(() => appScrollTo(0)); await page.click('#cwallet-body [data-sc-balance] [data-sc="claims-open"]'); });
+    await closeSheets(page);
 
     /* ③ 공고 쪽에 붙는 자리 */
     if (act[0]) {

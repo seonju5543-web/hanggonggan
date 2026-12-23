@@ -70,6 +70,9 @@ st.moreRooms = false; st.roomBlocked = {}; st.left = {}; st.more43 = 0; st.sentI
 /* (재설계 R7 · 과팅) gt61: 글 61 과 나 사이를 바꾼다({ my_status · my_side · my_seat · my_invited · host_joined · guest_joined · expires_at · status · room_id } — 서버 함수가 적는다 ·
    신청 79 · 물림 · 초대 받기) · gtMany: 목록에 글을 이만큼 더(「더 보기」 — id=lt · limit 을 진짜 서버처럼 따른다) · gtInvited: 부른 닉네임 · gtClosed: 닫은 글 */
 st.gt61 = null; st.gtMany = 0; st.gtInvited = []; st.gtClosed = []; st.gtNone = false; st.gtMatched = false;   // gtNone: 열린 글 0(빈 꼴) · gtMatched: 「내 과팅」에 성사된 글 66(방 42 · 새 소식)
+/* (재설계 R8 · 지갑) wallet: wallet_me 를 덮는 칸({ held · held_tokens · claims_pending · paid · packs · earn(규칙 더하기) · used/done(규칙 → 값) }) ·
+   holds: 맡긴 값 표(ticket_holds — 진짜 표처럼 status · free_week · id=in 을 따른다 · 없으면 빈 표) · claims: 올린 인증·제보(earn_claims) */
+st.wallet = {}; st.holds = []; st.claims = [];
 const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
 const inH = (h) => new Date(Date.now() + h * 3600000).toISOString();   // 앞으로 h 시간 — 답 기한 · 모집 마감(재설계 R5)
 /* 앞으로 n 날의 낮 12시(이 기기 시각) — D-day 가 자정 언저리에 돌려도 「D-n」 그대로다 */
@@ -94,7 +97,7 @@ const GPOST66 = () => ({ id: 66, nickname: '다온', school: '서울대학교', 
 /* 「더 보기」를 재는 채움 글(번호가 클수록 새 글) */
 const fillerGPost = (id) => ({ id, nickname: '채움', school: '고려대학교', dept: '미디어학부', gender: '여', mode: 'gwating', size: 2, open_mates: false, when_pref: 'any', area: '', body: `채움 과팅 ${id}`, price: 0, status: 'open',
   created_at: now, expires_at: inDays(10), mine: false, host_joined: 1, guest_joined: 0, my_status: null, my_side: null, my_seat: null, room_id: null, waiting: 0, my_invited: false });
-const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders)|^\/worker\/|^\/storage\//.test(r.path));
+const social = () => received.filter((r) => /^\/rest\/v1\/(rpc\/|[a-z_]+_v\b|token_ledger|unlocks|member_badges|token_orders|ticket_holds|earn_claims)|^\/worker\/|^\/storage\//.test(r.path));
 const rpcs = (fn) => received.filter((r) => r.path === '/rest/v1/rpc/' + fn);
 const lastRpc = (fn) => rpcs(fn).pop();
 const boardsReq = () => received.filter((r) => r.path === '/rest/v1/cm_boards_v').length;   // 게시판 표를 몇 번 받으러 갔나(못 받음을 굳히지 않는지 — R1 검토)
@@ -211,6 +214,8 @@ const VIEWS = {
     const all = [TEAM31(), ...(st.teamExtra || [])].map((p) => (p.mine ? Object.assign({}, p, { waiting: offers.filter((o) => o.post_id === p.id && o.incoming && o.kind === 'apply' && o.status === 'waiting').length }) : p));
     const id = Number((q.match(/(?:^|&)id=eq\.(\d+)/) || [])[1] || 0);
     if (id) return all.filter((p) => p.id === id);
+    const ins = (q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1];   // (R8) 지갑 내역이 보이는 줄의 글을 모아 한 번에 묻는다
+    if (ins) return all.filter((p) => ins.split(',').map(Number).includes(p.id));
     if (/(?:^|&)mine=is\.true(?:&|$)/.test(q)) return all.filter((p) => p.mine);
     return all;
   },
@@ -269,8 +274,9 @@ const VIEWS = {
     if (want === '66') all.push(GPOST66());
     if (want === '62' && !st.gtClosed.includes(62)) all.push({ id: 62, nickname: '가람', school: '한국외국어대학교', dept: '영어통번역학과', gender: '남', mode: 'gwating', size: 3, open_mates: false, when_pref: 'any', area: '', body: '3:3 과팅 해요', price: 10, status: 'open',
       created_at: now, expires_at: inDays(14), mine: true, host_joined: 1, guest_joined: 0, my_status: 'joined', my_side: 'host', my_seat: 96, room_id: null, waiting: 0, my_invited: false });
+    const ins = ((q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1] || '').split(',').filter(Boolean).map(Number);   // (R8) 지갑 내역의 과팅 글 이름
     all = all.filter((p) => !/(?:^|&)or=\(mine\.is\.true,my_status\.not\.is\.null\)/.test(q) || p.mine || p.my_status != null)
-      .filter((p) => (!want || String(p.id) === want) && (!lt || p.id < lt))
+      .filter((p) => (!want || String(p.id) === want) && (!lt || p.id < lt) && (!ins.length || ins.includes(p.id)))
       .sort((a, b) => b.id - a.id);
     return lim ? all.slice(0, lim) : all;
   },
@@ -292,17 +298,43 @@ const VIEWS = {
     const rows = all.filter((r) => r.id > after);
     return /order=id\.desc/.test(q) ? rows.slice().sort((a, b) => b.id - a.id) : rows;
   },
+  /* (재설계 R8 · W02 · W03) 맡긴 값 — 진짜 표처럼 묻는 꼴을 따른다: status=eq. · free_week=not.is.null(무료로 맡긴 것) · id=in.(…)(맡김 줄의 끝 상태) · 번호 내림차순 */
+  ticket_holds: (q) => {
+    const status = (q.match(/(?:^|&)status=eq\.([a-z]+)/) || [])[1];
+    const ins = ((q.match(/(?:^|&)id=in\.\(([\d,]+)\)/) || [])[1] || '').split(',').filter(Boolean).map(Number);
+    return (st.holds || []).filter((h) => (!status || h.status === status) && (!/(?:^|&)free_week=not\.is\.null(?:&|$)/.test(q) || h.free_week) && (!ins.length || ins.includes(h.id)))
+      .slice().sort((a, b) => b.id - a.id);
+  },
+  /* (R8 · W06) 올린 인증·제보 — 내 것만(진짜 표는 자기 행 정책) · 번호 내림차순 */
+  earn_claims: () => (st.claims || []).slice().sort((a, b) => b.id - a.id),
   unlocks: () => (st.unlocked ? [{ ref: 'x' }] : []),
   member_badges: () => [],
 };
+/* (재설계 R8) 거두기·물리기의 정산 — 진짜 서버(0010 ticket_settle)처럼 그 글의 맡긴 값을 돌려준다: 토큰이면 잔액이 늘고 · 무료 횟수면 그 종류의 이번 주 무료가 하나 되살아난다 */
+function holdBack(kind, pid) {
+  const h = (st.holds || []).find((x) => x.kind === kind && Number(x.ref_id) === pid && x.status === 'held');
+  if (!h) return;
+  h.status = 'returned';
+  if (h.free_week) st.freeLeft[kind] = (st.freeLeft[kind] || 0) + 1;
+  else st.free += (Number(h.d_paid) || 0) + (Number(h.d_free) || 0);
+}
 const RPC = {
   /* (0014 · R7) 내 확인 상태에 과팅 프로필이 있나(gating) — 앱이 프로필 없는 학생에게 과팅 표를 묻지 않는다 */
   member_me: () => ({ member: st.member ? Object.assign({}, st.member, { gating: !!st.gating }) : null, doc: null }),
-  wallet_me: () => ({ paid: 0, free: st.free, held: 0, held_tokens: 0, badges: 0, packs: [],
-    kinds: [['gating_join', '과팅 참가 신청', 1, 5], ['gating_open', '과팅 글 열기', 1, 5], ['team_apply', '팀 지원', 2, 2], ['team_scout', '팀 영입 제안', 1, 3]]
-      .map(([kind, label, weekly_free, default_price]) => ({ kind, label, weekly_free, default_price, free_left: st.freeLeft[kind] })),
-    prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
-    earn: [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' }] }),
+  /* (0014 · R8) 받는 법 줄마다 오늘 받은 수 used · 한 번짜리를 받았나 done · 끝에 확인 중 수 claims_pending — 학교 확인을 마친 사람은 verify.done 을 받았다(done) ·
+     st.wallet 이 칸을 덮는다(held · held_tokens · claims_pending · paid · packs · earn 더하기 · used/done 규칙별) */
+  wallet_me: () => {
+    const o = st.wallet || {};
+    const earn = [{ key: 'verify.done', tokens: 30, per_day: 0, label: '학교 확인 완료' }, { key: 'win.proof', tokens: 20, per_day: 0, label: '합격 인증' }, ...(o.earn || [])]
+      .map((e) => Object.assign({}, e, { used: (o.used || {})[e.key] || 0, done: (o.done || {})[e.key] != null ? !!o.done[e.key] : (e.key === 'verify.done' && !!st.member) }));
+    const held = (st.holds || []).filter((h) => h.status === 'held');   // 맡긴 것 — 덮는 칸이 없으면 맡긴 값 표에서 센다(진짜 서버처럼 거두면 준다)
+    return { paid: o.paid || 0, free: st.free, held: o.held != null ? o.held : held.length, held_tokens: o.held_tokens != null ? o.held_tokens : held.reduce((k, h) => k + (Number(h.d_paid) || 0) + (Number(h.d_free) || 0), 0),
+      badges: 0, packs: o.packs || [],
+      kinds: [['gating_join', '과팅 참가 신청', 1, 5], ['gating_open', '과팅 글 열기', 1, 5], ['team_apply', '팀 지원', 2, 2], ['team_scout', '팀 영입 제안', 1, 3]]
+        .map(([kind, label, weekly_free, default_price]) => ({ kind, label, weekly_free, default_price, free_left: st.freeLeft[kind] })),
+      prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
+      earn, claims_pending: o.claims_pending || 0 };
+  },
   member_set_profile: (b) => { st.member = Object.assign({}, st.member, { nickname: b.p_nickname, dept: b.p_dept }); return null; },
   gating_me: () => st.gating,
   gating_profile_save: (b) => { st.gating = { gender: b.p_gender || '남', class_year: b.p_class_year, intro: b.p_intro, tags: b.p_tags, photo_path: null, photo_status: 'none' }; return null; },
@@ -310,7 +342,7 @@ const RPC = {
   post_create: () => { st.newPost = true; return 77; },
   /* (재설계 R5) 팀 모집 — 진짜 서버처럼 상태가 남는다: 31 에 지원하면 보낸 지원 82(대기) · 거두면 cancelled/sender · 답하면 그 신청의 상태(거절은 까닭 · 받으면 방 41) */
   team_apply: (b) => { if (Number(b.p_post) === 31) st.applied = { message: b.p_message || null, role: b.p_role || null }; return 82; },
-  team_offer_cancel: (b) => { if (st.applied && Number(b.p_offer) === 82) st.applied = Object.assign({}, st.applied, { status: 'cancelled', ended_by: 'sender' }); return null; },
+  team_offer_cancel: (b) => { if (st.applied && Number(b.p_offer) === 82) { st.applied = Object.assign({}, st.applied, { status: 'cancelled', ended_by: 'sender' }); holdBack('team_apply', 31); } return null; },
   team_offer_answer: (b) => {
     const o = (st.offers || []).find((x) => Number(x.id) === Number(b.p_offer));
     if (o) Object.assign(o, b.p_accept ? { status: 'accepted', answered_at: now } : { status: 'declined', reason: b.p_reason || 'none', answered_at: now });
@@ -330,7 +362,7 @@ const RPC = {
   gating_peek: () => true, team_post_create: () => 32, gating_post_create: () => 62,
   /* (재설계 R7 · 과팅) 진짜 서버처럼 글 61 과 나 사이가 남는다 — 신청 79 · 물림 left · 초대 받기/거절 · 부르기(글 62 의 초대받은 자리) · 닫기 */
   gating_apply: (b) => { if (Number(b.p_post) === 61) st.gt61 = Object.assign({}, st.gt61, { my_status: 'applied', my_side: b.p_side, my_seat: 79, my_invited: false }); return 79; },
-  gating_seat_leave: (b) => { if (Number(b.p_seat) === 79) st.gt61 = Object.assign({}, st.gt61, { my_status: 'left' }); return null; },
+  gating_seat_leave: (b) => { if (Number(b.p_seat) === 79) { st.gt61 = Object.assign({}, st.gt61, { my_status: 'left' }); holdBack('gating_join', 61); } return null; },
   gating_invite_answer: (b) => { if (Number(b.p_seat) === 79) st.gt61 = Object.assign({}, st.gt61, { my_status: b.p_accept ? 'joined' : 'declined' }); return null; },
   gating_invite: (b) => { st.gtInvited.push(String(b.p_nickname || '')); return 97 + st.gtInvited.length - 1; },
   gating_post_close: (b) => { st.gtClosed.push(Number(b.p_id)); return null; },
@@ -451,8 +483,11 @@ function sentChecks(min) {
   console.log('\n[10] 🔴 보낸 것 전부를 모아 센다');
   const sent = social();
   const blob = JSON.stringify(sent.map((r) => [r.path, r.query, r.body]));
+  /* 값 대조는 시각 글자를 걷어 낸 사본으로(2026-12-23 재설계 R8 — 우연히 빨개지던 것) — 인기 목록 물음의 created_at=gte.<7일 전 시각>(social-community.js)처럼 요청에 실린 ISO 시각은
+     초·밀리초가 「…:43.612Z」 꼴이라 성적 「3.61」과 우연히 겹쳐(천 번에 한 번꼴) 이 줄이 헛빨강이 됐다. 시각 꼴만 지운다 — 시각이 아닌 자리의 3.61(칸 값 · 글자)은 그대로 잡는다 */
+  const vals = blob.replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?/g, '<시각>');
   ok(sent.length > min, `커뮤니티로 나간 요청 ${sent.length}건을 모았다(헛도는 검사가 아니다)`, sent.length);
-  eq([RRN, ACCOUNT, STUDENT_ID, PHONE, '검사용이름', 'basicLiving', 'disabled', '3.61', 'IMG_주민등록'].filter((x) => blob.includes(x)), [],
+  eq([RRN, ACCOUNT, STUDENT_ID, PHONE, '검사용이름', 'basicLiving', 'disabled', '3.61', 'IMG_주민등록'].filter((x) => vals.includes(x)), [],
     '🔴 주민등록번호·계좌·학번·전화·이름·특별자격·성적·원래 파일 이름이 어느 요청에도 없다');
   /* 서버 함수 인자는 p_ 를 붙인 이름이다(「p_gpa」) — 그 꼴도 잡는다(R4 검토 · 나누기에서 찾음 · 커뮤니티가 정당하게 쓰는 인자 이름 중 겹치는 것은 없다) */
   ok(!/"(?:p_)?(bracket|gpa|flags|rrn|account|birthYear|track)"/.test(blob), '🔴 장학금 프로필의 칸 이름(소득구간·성적·특별자격 …)이 어느 요청에도 없다');
@@ -520,6 +555,6 @@ async function runSocial(opts, body) {
 }
 
 module.exports = {
-  fs, path, ROOT, ok, eq, UID, TOKEN, HOSTILE, RRN, ACCOUNT, STUDENT_ID, PHONE, SEED, received, st, ago, inH, inDays, now, pv, social, rpcs, lastRpc, boardsReq,
+  fs, path, ROOT, ok, eq, UID, TOKEN, HOSTILE, RRN, ACCOUNT, STUDENT_ID, PHONE, SEED, received, st, ago, inH, inDays, dayAt, now, pv, social, rpcs, lastRpc, boardsReq,
   VIEWS, RPC, startFake, setStr, APP_COPIES, dropAppCopies, makeAppCopy, serve, PNG, swipeDown, swipeRight, FILL, sentChecks, runSocial,
 };

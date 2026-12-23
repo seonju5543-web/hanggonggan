@@ -21967,9 +21967,14 @@ console.log('\n■ 커뮤니티 — 꺼져 있으면 아무것도 없다 · 서�
     eq('  앱이 부르는 서버 함수는 전부 학생용 목록에 있다(없는 함수를 부르면 화면이 조용히 실패한다)',
       [...new Set([...all.matchAll(/scRpc\('([a-z_]+)'/g)].map((m) => m[1]))].filter((f) => !lists(/client_fns text\[\] := array\[([^\]]+)\]/).includes(f)), []);
     const views = new Set(noCmt.flatMap((x) => [...x.matchAll(/create or replace view public\.([a-z_]+)/g)].map((m) => m[1])));
-    const ownRow = ['token_ledger', 'unlocks', 'member_badges'];   // 자기 행만 있는 표(RLS 정책으로 직접 읽는다)
-    eq('  앱이 읽는 곳은 전부 창(…_v)이거나 자기 행만 있는 표다',
-      [...new Set([...all.matchAll(/scList\('([a-z_]+)'/g)].map((m) => m[1]))].filter((v) => !views.has(v) && !ownRow.includes(v)), []);
+    /* 자기 행만 있는 표(RLS 정책으로 직접 읽는다) — (2026-12-23 재설계 R8 · 지갑) 맡긴 값 ticket_holds(맡긴 토큰 시트 W02 · 내역의 끝 상태 W03) · 심사 earn_claims(올린 인증·제보 W06)를 더했다.
+       🔴 넓힐 때는 그 표에 '자기 행 읽기' 정책(auth.uid() = user_id)과 학생 select 권한이 SQL 에 실제로 있어야 한다 — 둘째 칸이 잰다(이름만 늘려 이 관문을 무르게 하지 않게 ·
+          정책 없는 표 ticket_free_uses 같은 것을 넣으면 빨개진다) */
+    const ownRow = ['token_ledger', 'unlocks', 'member_badges', 'ticket_holds', 'earn_claims'];
+    const selfRead = (t) => noCmt.some((x) => new RegExp(`create policy "[^"]+" on public\\.${t} for select to authenticated using \\(auth\\.uid\\(\\) = user_id\\);`).test(x))
+      && noCmt.some((x) => new RegExp(`grant select on table [^;]*\\bpublic\\.${t}\\b[^;]*to authenticated;`).test(x));
+    eq('  앱이 읽는 곳은 전부 창(…_v)이거나 자기 행만 있는 표다 · 그 표마다 SQL 에 자기 행 읽기 정책과 학생 select 권한이 있다(R8 — 맡긴 값 · 심사를 넓혔다)',
+      [[...new Set([...all.matchAll(/scList\('([a-z_]+)'/g)].map((m) => m[1]))].filter((v) => !views.has(v) && !ownRow.includes(v)), ownRow.filter((t) => !selfRead(t))], [[], []]);
     const walletAt = MIG.indexOf('0010_social_wallet.sql');   // 값표가 있는 파일 — 차례 번호가 아니라 이름으로 찾는다(앞에 파일이 끼어도 그대로)
     const price = (k) => Number((src[walletAt].match(new RegExp(`\\('${k.replace('.', '\\.')}',\\s*(\\d+),`)) || [])[1]);
     eq('  🔴 첫 로그인 적립 < AI 초안 값 — 학교 확인 없는 계정이 돈 드는 기능을 쓰지 못한다 · 묶음(결제)은 꺼 둔 채로 넣는다',

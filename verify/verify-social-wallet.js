@@ -4,6 +4,13 @@
 
    보는 것
      [8] 지갑 — (R2) 탭이 아니라 머리줄 알약 → 그 자리 지갑 시트(W11 — 닫아도 탭·목록 그대로) → 「지갑 전체」 #screen-cwallet · 티켓 · 사진은 다시 그려 내 폴더로만
+     (재설계 R8 · 지갑 P0 — synthesis 4-5 · 6절 8번)
+     [8-1] 잔액 카드(W01) — 누르는 알약 「맡긴 토큰 3 ›」·「맡긴 신청 1 ›」·「확인 중 1 ›」 · 없으면 숫자만 · 알약 누르는 자리 44px · 결제가 켜진 날 「충전」 하나(꾸러미는 카드 밖 · 주문 0건)
+     [8-2] 맡긴 토큰 시트(W02) — 어디에 얼마 · 언제 돌아오나 · 요청 셋 · 「거두기」·「물리기」 두 번 · 그 줄이 빠지고 초점은 다음 줄/제목 · 돌아온 만큼만 말한다 · 줄 → 그 글 → ‹ = 이 시트(그 줄로 초점) · 빈 꼴 · 못 받음 · 같은 글의 영입 제안 둘(생긴 때로 잇는다)
+     [8-3] 내역 한 줄(W03) — 날짜 칸(그날 첫 줄에만) · 「무엇 · 어느 글」(20자 말줄임) · 맡김의 끝 상태 · 무료 맡김 0 줄 · 갈 곳 있는 줄만 › · 제목은 창마다 한 번 · 줄 → 그 자리 → ‹ = 그 줄 · 늦은 내역
+     [8-4] 받는 법(W05) — 누르면 그 일 · 「하루 n번 · 오늘 m번」·「오늘 다 받았어요」·「받았어요」 · 길 없는 규칙·새 규칙 숨김 · 넓은 단추 없음 · 초대 적기는 14일 안 작은 글자 단추
+     [8-5] 올린 인증·제보(W06) — 「확인 중 n ›」 → 상태 줄(확인 중 · 들어왔어요 · 반려 · 까닭) · 빈 꼴 · 못 받음
+     [8-6] 320px — 내역 줄 · 맡긴 줄이 넘치지 않는다 · 지갑 전체에서 연 시트로 맡긴 토큰을 다 거두면 카드가 고쳐지고 초점은 화면 머리(BODY 아님)
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필(주민번호·계좌·학번·전화·성적·소득구간·특별자격)이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3]~[7] 을 마친 학생(FILL.verified·board·gating·chat) — 로그인한 채 켜고 커뮤니티를 연다(팀 모집 탭으로 가는 것은 [8] 첫머리가 한다).
@@ -11,7 +18,7 @@
 
    실행: CHROME_PATH=... node verify/verify-social-wallet.js     (돈 0원 · 인터넷 불필요 · 스스로 서버를 띄운다)
    ───────────────────────────────────────────────────────────────────── */
-const { ok, eq, UID, TOKEN, RRN, received, st, lastRpc, PNG, swipeDown, runSocial } = require('./social-harness.js');
+const { ok, eq, UID, TOKEN, RRN, HOSTILE, received, st, rpcs, lastRpc, now, ago, inH, dayAt, PNG, swipeDown, runSocial } = require('./social-harness.js');
 
 runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', 'board', 'gating', 'chat'], minSent: 10 }, async ({ onPort, newPage, settle, tab, sheetText }) => {
     /* ───────────── 준비 — 로그인한 채 켜고 커뮤니티를 연다(한 파일이던 때 [3] 이 열어 둔 화면) ───────────── */
@@ -69,8 +76,13 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
     ok(!/차단한 사람/.test(wtext), '🔴 지갑 전체 화면에 「차단한 사람」이 없다(지갑과 상관없다 — 지갑 시트 맨 밑 작은 줄이 임시 자리 · S8 · D5)');
     eq(await page.innerText('#sc-purse'), '토큰 30', '머리줄에 토큰 수가 보인다');
     ok(!(await page.$('[data-sc="buy-ticket"]')) && !(await page.$('[data-sc="weekly"]')) && !/티켓/.test(wtext), '🔴 지갑에 티켓을 사거나 받아 두는 단추가 없다(값은 글마다 올린 사람이 정한다 — 2026-12-04)');
-    await page.click('[data-sc="claim-open"]');
+    /* (R8 · W05) 넓은 외곽선 단추 「인증·제보 올리기」·「나를 초대한 친구 적기」는 받는 법 줄에 흡수됐다 — 「합격 인증」 줄 → 그 종류가 골라진 인증 시트 */
+    eq(await page.evaluate(() => [document.querySelectorAll('#cwallet-body .sc-wide[data-sc="claim-open"], #cwallet-body .sc-wide[data-sc="invite-open"]').length,
+      !!document.querySelector('#cwallet-body [data-sc="earn"][data-key="win.proof"]')]), [0, true], '🔴 (W05) 지갑 전체에 넓은 단추(인증·제보 올리기 · 초대한 친구 적기)가 없다 — 받는 법 줄이 그 일로 간다');
+    await page.click('#cwallet-body [data-sc="earn"][data-key="win.proof"]');
     await page.waitForTimeout(300);
+    eq(await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#sc-ckind .chip.active') || {}).dataset || {}).v || null, !!document.querySelector('#detail-sheet [data-sc="back"]')]),
+      ['인증·제보 올리기', 'win_proof', false], '… 지갑 전체의 「합격 인증」 줄 → 합격 인증이 골라진 시트(화면 위 시트라 「돌아가기」 없음 · 닫으면 화면 그대로)');
     await page.fill('#sc-ctitle', '표본 공모전 대상');
     await page.setInputFiles('#sc-cfile', { name: 'IMG_주민등록.png', mimeType: 'image/png', buffer: PNG });
     await page.click('[data-sc="claim-send"]');
@@ -82,7 +94,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
     ok(cs && cs.body.p_kind === 'win_proof' && cs.body.p_title === '표본 공모전 대상' && cs.body.p_path === up.path.replace('/storage/v1/object/social-private/', ''), '합격 인증 — 올린 사진 주소와 함께 신청된다', cs && cs.body);
 
     /* 신청이 안 되면 올린 사진을 남기지 않는다 · 서버가 준 details(실패한 행)는 화면에 옮기지 않는다 */
-    await page.click('[data-sc="claim-open"]');
+    await page.click('#cwallet-body [data-sc="earn"][data-key="win.proof"]');
     await page.waitForTimeout(300);
     await page.fill('#sc-ctitle', '표본 공모전 대상');
     await page.setInputFiles('#sc-cfile', { name: 'again.png', mimeType: 'image/png', buffer: PNG });
@@ -128,6 +140,416 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       await page.waitForTimeout(500);
       eq([/문제가 생겼어요/.test(wFail) && /다시 불러오기/.test(wFail), wOk, /문제가 생겼어요/.test(lFail) && /다시 불러오기/.test(lFail) && !/아직 내역이 없어요/.test(lFail), /학교 확인 완료/.test(lOk), await page.evaluate(() => currentScreen)],
         [true, [true, '토큰 30'], true, true, 'community'], '🔴 지갑을 못 받으면 지갑 시트에 까닭 + 다시 불러오기(누르면 그 시트가 채워진다) · 지갑 전체의 최근 내역도 못 받으면 「없어요」가 아니라 까닭 + 다시 불러오기');
+    }
+
+    /* ───────────── 지갑 P0 (재설계 R8 · synthesis 4-5 W01·W02·W03·W05·W06 · 6절 8번) ─────────────
+       🔴 돈: 결제(묶음 사기)는 꺼 둔 채다 — 결제가 켜진 날의 모양은 가짜 설정(socialPayConfigured)·가짜 서버로만 보고 꾸러미(결제로 가는 단추)는 누르지 않는다 */
+    const closeIt = async () => { await page.evaluate(() => { if (document.getElementById('detail-sheet').classList.contains('show')) closeSheet(); }); await page.waitForTimeout(350); };
+    const toCommunity = async () => {
+      await closeIt();
+      if (await page.evaluate(() => currentScreen !== 'community')) { await page.click('.nav-item[data-nav="community"]'); await page.waitForTimeout(700); }
+    };
+    const openWallet = async () => { await toCommunity(); await page.click('#sc-purse'); await page.waitForTimeout(700); };
+    /* 아이폰처럼 누른 단추에 초점이 안 가는 누름(스크립트 click) — ‹ 로 돌아온 뒤 초점은 넘긴 단추(from)로 찾는다 */
+    const tapJs = (sel) => page.evaluate((q) => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); document.querySelector(q).click(); }, sel);
+    const toastText = () => page.evaluate(() => ((document.getElementById('toast') || {}).textContent || '').replace(/\s+/g, ' ').trim());
+    const clip = (s, n) => { const a = Array.from(String(s)); return a.length > n ? a.slice(0, n).join('') + '…' : a.join(''); };   // social.js scClip 과 같은 셈(내역 글 제목 20자)
+
+    console.log('\n[8-1] 잔액 카드 — 누르는 알약(맡긴 토큰 · 확인 중) · 「충전」 (W01)');
+    {
+      const pills = () => page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet.show [data-sc-balance] button')).map((b) => [b.tagName, b.dataset.sc, b.textContent.replace(/\s+/g, ' ').trim()]));
+      st.wallet = { held: 2, held_tokens: 3, claims_pending: 1 };
+      await openWallet();
+      const both = await pills();
+      const hit = await page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet [data-sc-balance] .sc-pill')).map((b) => {
+        const r = b.getBoundingClientRect(), a = getComputedStyle(b, '::after');
+        return Math.round(r.height - parseFloat(a.top) - parseFloat(a.bottom));
+      }));
+      st.wallet = { held: 1, held_tokens: 0 };
+      await openWallet();
+      const freeOnly = await pills();
+      st.wallet = {};
+      await openWallet();
+      const none = await pills();
+      eq([both, freeOnly, none], [[['BUTTON', 'holds-open', '맡긴 토큰 3 ›'], ['BUTTON', 'claims-open', '확인 중 1 ›']], [['BUTTON', 'holds-open', '맡긴 신청 1 ›']], []],
+        '🔴 (W01) 잔액 밑 누르는 알약 — 「맡긴 토큰 3 ›」·「확인 중 1 ›」 · 무료 횟수로만 맡겼으면 「맡긴 신청 1 ›」 · 맡긴 것·확인 중이 없으면 알약 없이 숫자만(전에는 누를 수 없는 문장 한 줄)');
+      ok(hit.length === 2 && hit.every((h) => h >= 44), '… 알약의 누르는 자리는 44px 이상(작은 글자 · 보이지 않는 덧판)', hit);
+      /* 결제가 켜진 날(포트원 값 · 켜진 묶음 셋) */
+      st.wallet = { packs: [{ key: 'pack_s', tokens: 30, price_krw: 3000, label: '토큰 30개' }, { key: 'pack_m', tokens: 55, price_krw: 5000, label: '토큰 55개' }, { key: 'pack_l', tokens: 120, price_krw: 10000, label: '토큰 120개' }] };
+      await page.evaluate(() => { window.__payWas = window.socialPayConfigured; window.socialPayConfigured = () => true; });
+      await openWallet();
+      const inCard = await page.evaluate(() => [document.querySelectorAll('#detail-sheet [data-sc-balance] [data-sc="buy-pack"]').length,
+        Array.from(document.querySelectorAll('#detail-sheet [data-sc-balance] [data-sc="wallet-pay"]')).map((b) => b.textContent.trim())]);
+      await tapJs('#detail-sheet [data-sc="wallet-pay"]');
+      await page.waitForTimeout(900);
+      const onPage = await page.evaluate(() => [currentScreen, document.activeElement && document.activeElement.id, document.querySelectorAll('#cwallet-body [data-sc-balance] [data-sc="buy-pack"]').length,
+        document.querySelectorAll('#cwallet-body .sc-packs [data-sc="buy-pack"]').length]);
+      await page.evaluate(() => { window.socialPayConfigured = window.__payWas; });
+      st.wallet = {};
+      await page.click('#screen-cwallet .sub-back');
+      await page.waitForTimeout(700);
+      await closeIt();
+      eq([inCard, onPage, rpcs('order_create').length], [[0, ['충전']], ['cwallet', 'cwallet-pay-h', 0, 3], 0],
+        '🔴 (W01 · 결제가 켜진 날) 카드 안에 꾸러미 단추를 늘어놓지 않고 「충전」 하나 · 누르면 지갑 전체의 「충전」 묶음으로(꾸러미 셋은 카드 밖) · 🔴 이 검사는 주문을 만들지 않는다(order_create 0건)');
+    }
+
+    console.log('\n[8-2] 맡긴 토큰 시트 — 어디에 얼마 · 언제 돌아오나 · 그 글로 · 거두기·물리기 (W02)');
+    {
+      st.applied = { message: '디자인 해요', role: '디자인', expires: inH(30) };   // 모집 글 31 에 보낸 지원 82(기다림 · 토큰 3 · 생긴 때 = 맡긴 때)
+      st.gt61 = { my_status: 'applied', my_side: 'guest', my_seat: 79 };          // 과팅 글 61 에 낸 신청(자리 79 · 무료 1번)
+      st.freeLeft.gating_join = 0;
+      st.holds = [
+        { id: 501, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'held', created_at: now },
+        { id: 502, kind: 'gating_join', ref_type: 'gating_post', ref_id: 61, price: 4, d_paid: 0, d_free: 0, free_week: '2026-52', status: 'held', created_at: now },
+      ];
+      st.wallet = {};
+      await openWallet();
+      const q0 = received.length;
+      await page.click('#detail-sheet [data-sc="holds-open"]');
+      await page.waitForTimeout(1000);
+      const rowsOf = () => page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet .sc-hold')).map((r) => {
+        const go = r.querySelector('[data-sc="hold-go"]'), act = r.querySelector('[data-sc="hold-act"]');
+        return { go: go ? go.dataset.hold : null, tag: (r.querySelector('.sc-tag') || {}).textContent || '', title: (r.querySelector('.sc-hold-top b') || {}).textContent || '',
+          line: (r.querySelector('small') || {}).textContent || '', act: act ? act.textContent : null, desc: act ? act.getAttribute('aria-describedby') : null };
+      }));
+      const headOf = () => page.evaluate(() => [((document.querySelector('#detail-sheet .sc-sheet-head .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#detail-sheet .sc-sheet-head .sc-now') || {}).textContent || '').trim()]);
+      const view = [await headOf(), await page.evaluate(() => !!document.querySelector('#detail-sheet [data-sc="back"]')), await page.evaluate(() => !!window.__xss)];
+      const rows = await rowsOf();
+      const asked = received.slice(q0).filter((r) => /^\/rest\/v1\/(ticket_holds|team_offers_v|gating_posts_v)$/.test(r.path)).map((r) => r.path.slice(9)).sort();
+      eq([view, rows.length, asked], [[['맡긴 토큰', '3개'], true, false], 2, ['gating_posts_v', 'team_offers_v', 'ticket_holds']],
+        '🔴 (W02) 「맡긴 토큰 3 ›」 → 맡긴 토큰 시트 — 머리 「맡긴 토큰 · 3개」 · 줄 둘 · 지갑 시트에서 왔으니 「돌아가기」 · 요청 셋(맡긴 값 · 보낸 신청 · 내 과팅)');
+      const [g, t] = rows;
+      ok(g && g.go === 'gating:61' && g.tag === '과팅 참가' && g.title === '학팅 3:3 · 서울대학교' && /^무료 1번 맡김 · 안 되면 돌아와요 · \d{1,2}\.\d{2}까지$/.test(g.line) && g.act === '물리기',
+        '… 과팅 참가 줄 — 「학팅 3:3 · 서울대학교」 / 「무료 1번 맡김 · 안 되면 돌아와요 · M.DD까지」 · 「물리기」', g);
+      ok(t && t.go === 'team:31' && t.tag === '팀 지원' && t.title === `디자이너 구해요 ${HOSTILE}` && /^토큰 3 맡김 · \d{1,2}\.\d{2} \d{2}:\d{2}까지 답 없으면 돌아와요$/.test(t.line) && t.act === '거두기' && !!t.desc,
+        '… 팀 지원 줄 — 글 제목(남이 쓴 글자는 글자 그대로) / 「토큰 3 맡김 · 12.25 14:20까지 답 없으면 돌아와요」 · 「거두기」(낭독기에는 무엇을 거두는지 — 그 줄 제목)', t);
+      /* 거두기 — 두 번(scArm) · 그 줄이 빠지고 · 알림은 지갑이 실제로 는 만큼 · 머리줄 숫자 · 초점은 남은 줄 */
+      const c0 = rpcs('team_offer_cancel').length;
+      await page.click('#detail-sheet [data-sc="hold-act"][data-k="cancel"]');
+      await page.waitForTimeout(300);
+      const armed = [await page.evaluate(() => (document.querySelector('#detail-sheet [data-sc="hold-act"][data-k="cancel"]') || {}).textContent), rpcs('team_offer_cancel').length - c0];
+      await page.click('#detail-sheet [data-sc="hold-act"][data-k="cancel"]');
+      await page.waitForTimeout(1600);
+      const done1 = await page.evaluate(() => [document.querySelectorAll('#detail-sheet .sc-hold').length, ((document.querySelector('#detail-sheet .sc-sheet-head .sheet-title') || {}).textContent || '').trim() + '/' + ((document.querySelector('#detail-sheet .sc-sheet-head .sc-now') || {}).textContent || '').trim(),
+        document.getElementById('sc-purse').textContent, !!document.activeElement && document.activeElement.matches('#detail-sheet .sc-hold > [data-sc="hold-go"][data-hold="gating:61"]')]);
+      const t1 = await toastText();
+      eq([armed, rpcs('team_offer_cancel').length - c0, (lastRpc('team_offer_cancel') || { body: {} }).body.p_offer, done1, /신청을 거뒀어요/.test(t1) && /토큰 3개가 돌아왔어요/.test(t1)],
+        [['한 번 더 누르면 거둬요', 0], 1, 82, [1, '맡긴 신청/1건', '토큰 33', true], true],
+        '🔴 (W02) 「거두기」는 두 번 — 첫 누름은 글자만 바뀌고 요청 0 · 둘째에 team_offer_cancel 1건 → 그 줄이 빠지고 머리 「맡긴 신청 · 1건」 · 알림 「신청을 거뒀어요 · 토큰 3개가 돌아왔어요」 · 머리줄 「토큰 33」 · 초점은 남은 줄(BODY 아님)', t1);
+      /* 물리기 — 무료 횟수로 맡긴 자리 · 다 거두면 빈 꼴 · 초점은 시트 제목 */
+      const l0 = rpcs('gating_seat_leave').length;
+      await page.click('#detail-sheet [data-sc="hold-act"][data-k="leave"]');
+      await page.waitForTimeout(300);
+      await page.click('#detail-sheet [data-sc="hold-act"][data-k="leave"]');
+      await page.waitForTimeout(1600);
+      const done2 = await page.evaluate(() => [document.querySelectorAll('#detail-sheet .sc-hold').length, ((document.querySelector('#detail-sheet .empty') || {}).textContent || '').trim(),
+        !!document.activeElement && document.activeElement.matches('#detail-sheet .sheet-title')]);
+      const t2 = await toastText();
+      eq([rpcs('gating_seat_leave').length - l0, (lastRpc('gating_seat_leave') || { body: {} }).body.p_seat, done2, /자리를 물렸어요/.test(t2) && /무료 1번이 돌아왔어요/.test(t2)], [1, 79, [0, '맡긴 토큰이 없어요', true], true],
+        '🔴 (W02) 「물리기」도 두 번 → gating_seat_leave(자리 79) · 다 거두면 「맡긴 토큰이 없어요」 · 초점은 시트 제목 · 알림 「자리를 물렸어요 · 무료 1번이 돌아왔어요」', t2);
+      await page.click('#detail-sheet [data-sc="back"]');
+      await page.waitForTimeout(700);
+      eq(await page.evaluate(() => [!!document.querySelector('#detail-sheet.show [data-sc-wallet]'), document.querySelectorAll('#detail-sheet [data-sc-balance] [data-sc="holds-open"]').length]), [true, 0],
+        '… 「돌아가기」 → 지갑 시트(맡긴 것이 없으니 「맡긴 토큰」 알약도 없다)');
+      /* 줄 → 그 글 화면 → ‹ = 이 시트가 다시 뜨고 초점은 누른 줄(마지막으로 받은 것을 바로 그린다) */
+      st.applied = { message: '디자인 해요', role: '디자인', expires: inH(30) };
+      st.holds = [{ id: 503, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'held', created_at: now }];
+      await openWallet();
+      await page.click('#detail-sheet [data-sc="holds-open"]');
+      await page.waitForTimeout(900);
+      await tapJs('#detail-sheet [data-sc="hold-go"][data-hold="team:31"]');
+      await page.waitForTimeout(1000);
+      const inPost = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show')]);
+      await page.click('#screen-cteam .sub-back');
+      await page.waitForTimeout(1000);
+      eq([inPost, await page.evaluate(() => [currentScreen, !!document.querySelector('#detail-sheet.show .sc-holds'), !!document.activeElement && document.activeElement.matches('#detail-sheet [data-sc="hold-go"][data-hold="team:31"]')])],
+        [['cteam', false], ['community', true, true]], '🔴 (W02) 맡긴 줄 → 그 모집 글 화면(시트는 내려간다) · ‹ 로 돌아오면 맡긴 토큰 시트가 다시 뜨고 초점은 누른 줄');
+      /* 못 받으면 까닭 + 다시 불러오기 */
+      st.failView = 'ticket_holds';
+      await page.evaluate(() => { sc.holdsLast = null; scHoldsOpen(null); });
+      await page.waitForTimeout(800);
+      const fail = await page.evaluate(() => [((document.querySelector('#detail-sheet [role="alert"]') || {}).textContent || ''), !!document.querySelector('#detail-sheet [data-sc="holds-retry"]')]);
+      if (fail[1]) await page.click('#detail-sheet [data-sc="holds-retry"]');
+      await page.waitForTimeout(900);
+      const again = await page.evaluate(() => document.querySelectorAll('#detail-sheet .sc-hold').length);
+      eq([/문제가 생겼어요/.test(fail[0]) && /다시 불러오기/.test(fail[0]), fail[1], again], [true, true, 1], '🔴 (W02) 맡긴 값을 못 받으면 「없어요」가 아니라 까닭 + 다시 불러오기(누르면 그 시트가 채워진다)');
+      await closeIt();
+      /* 같은 글에서 두 사람에게 보낸 영입 제안 — 맡긴 값과 제안은 한 거래에서 생겨 생긴 때가 같다(SQL [5] 가 서버 쪽을 잰다) → 줄마다 그 제안의 기한 · 거두기는 그 제안.
+         맡긴 값은 번호 내림차순이라 첫 줄(512)의 짝은 목록의 둘째 제안(92)이다 — 생긴 때로 잇지 않고 첫 후보를 집으면 기한·거두기가 서로 엇갈린다 */
+      const keepApplied = st.applied;
+      const tA = ago(120), tB = ago(30), eA = inH(10), eB = inH(60);
+      const scoutOf = (id, at, exp, who) => ({ id, kind: 'scout', post_id: 33, post_title: '내 팀 글', activity_title: null, message: null, status: 'waiting', created_at: at, expires_at: exp, incoming: false,
+        held_tokens: 0, held_free: false, other_nickname: who, other_school: '한국대학교', other_dept: null, other_roles: [], other_skills: null, other_intro: null, other_wins: 0, role: null, ended_by: null, reason: null, answered_at: null });
+      st.offers = [scoutOf(91, tA, eA, '가온'), scoutOf(92, tB, eB, '나리')];
+      st.applied = null;
+      st.holds = [
+        { id: 512, kind: 'team_scout', ref_type: 'team_post', ref_id: 33, price: 1, d_paid: 0, d_free: 1, free_week: null, status: 'held', created_at: tB },
+        { id: 511, kind: 'team_scout', ref_type: 'team_post', ref_id: 33, price: 2, d_paid: 0, d_free: 2, free_week: null, status: 'held', created_at: tA },
+      ];
+      await page.evaluate(() => { sc.holdsLast = null; scHoldsOpen(null); });
+      await page.waitForTimeout(900);
+      const scouts = (await rowsOf()).map((r) => [r.tag, r.line, r.act]);
+      const scoutIds = await page.evaluate(() => Array.from(document.querySelectorAll('#detail-sheet [data-sc="hold-act"]')).map((b) => Number(b.dataset.id)));
+      const scoutWant = await page.evaluate(([a, b]) => [['영입 제안', `토큰 1 맡김 · ${tmDate(b, true, true)}까지 답 없으면 돌아와요`, '거두기'], ['영입 제안', `토큰 2 맡김 · ${tmDate(a, true, true)}까지 답 없으면 돌아와요`, '거두기']], [eA, eB]);
+      eq([scouts, scoutIds], [scoutWant, [92, 91]], '🔴 (W02) 같은 글에서 보낸 영입 제안 둘 — 줄마다 생긴 때가 같은 제안과 잇는다(그 제안의 기한 · 「거두기」는 그 제안)');
+      await closeIt();
+      delete st.offers;
+      st.applied = keepApplied;
+    }
+
+    console.log('\n[8-3] 내역 한 줄 — 날짜 칸 · 어느 글 · 맡김의 끝 상태 · 그 자리로 (W03)');
+    let ledSeed = [];
+    {
+      const sch = await page.evaluate(() => { const s = (typeof allScholarships === 'function' ? allScholarships() : []).find((x) => x && x.id && x.name); return s ? { id: String(s.id), name: String(s.name) } : null; });
+      st.wallet = { earn: [{ key: 'review.write', tokens: 15, per_day: 2, label: '합격 후기 작성' }, { key: 'post.best', tokens: 10, per_day: 1, label: '베스트 글' }, { key: 'answer.accepted', tokens: 3, per_day: 5, label: '채택된 답변' }] };
+      st.holds = [
+        { id: 501, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'returned', created_at: dayAt(-1, 9, 0) },
+        { id: 504, kind: 'gating_join', ref_type: 'gating_post', ref_id: 61, price: 4, d_paid: 0, d_free: 4, free_week: null, status: 'held', created_at: dayAt(-1, 10, 0) },
+        { id: 505, kind: 'gating_join', ref_type: 'gating_post', ref_id: 61, price: 4, d_paid: 0, d_free: 0, free_week: '2026-51', status: 'consumed', created_at: dayAt(-2, 11, 0) },
+      ];
+      ledSeed = [
+        { id: 2, d_paid: 0, d_free: -3, reason: 'hold:team_apply', ref: 'team_post:31', idem: 'hold:501', created_at: dayAt(-1, 9, 0) },
+        { id: 3, d_paid: 0, d_free: 3, reason: 'release:team_apply', ref: 'team_post:31', idem: 'release:501', created_at: dayAt(-1, 9, 30) },
+        { id: 4, d_paid: 0, d_free: -4, reason: 'hold:gating_join', ref: 'gating_post:61', idem: 'hold:504', created_at: dayAt(-1, 10, 0) },
+        { id: 5, d_paid: 0, d_free: -3, reason: 'spend:review.read', ref: '13', idem: null, created_at: dayAt(-1, 11, 0) },
+        { id: 6, d_paid: 0, d_free: 10, reason: 'earn:post.best', ref: 'post:11', idem: 'e6', created_at: dayAt(-2, 20, 0) },
+        { id: 7, d_paid: 0, d_free: -5, reason: 'spend:match.extra', ref: null, idem: null, created_at: dayAt(-2, 19, 0) },
+        { id: 8, d_paid: 0, d_free: 3, reason: 'earn:answer.accepted', ref: 'comment:21', idem: 'e8', created_at: dayAt(-2, 18, 0) },
+        { id: 9, d_paid: 0, d_free: 20, reason: 'earn:win.proof', ref: 'claim:9', idem: 'e9', created_at: dayAt(-3, 12, 0) },
+        ...(sch ? [{ id: 10, d_paid: 0, d_free: -1, reason: 'spend:apply.prep', ref: sch.id, idem: null, created_at: dayAt(-3, 11, 0) }] : []),
+        { id: 11, d_paid: 0, d_free: 5, reason: 'earn:map.review', ref: 'shop-1', idem: 'e11', created_at: dayAt(-3, 10, 0) },
+        { id: 12, d_paid: 0, d_free: 15, reason: 'earn:review.write', ref: 'post:999', idem: 'e12', created_at: dayAt(-3, 9, 0) },   // 그 글은 이제 안 보인다(내려감 · 막은 사이) — 이름표만 · › 없음
+      ];
+      st.ledgerMore = ledSeed;
+      ok(!!sch, '(준비) 앱 자료에 공고가 있다 — 「공고 신청 준비」 줄이 그 공고 이름을 앱 자료에서 찾는다', sch);
+      await openWallet();
+      const q0 = received.length;
+      await tapJs('#detail-sheet [data-sc="wallet-all"]');
+      await page.waitForTimeout(1500);
+      const days = await page.evaluate(() => [0, -1, -2, -3].map((n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; }));
+      const got = await page.evaluate(() => Array.from(document.querySelectorAll('#sc-ledger .sc-led')).map((r) => {
+        const day = r.querySelector('.sc-led-day');
+        return [r.tagName, r.dataset.led || null, Array.from(day.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim(), (day.querySelector('.sr-only') || {}).textContent || '',
+          r.querySelector('.sc-row-main b').textContent, r.querySelector('.sc-row-main small').textContent, r.querySelector('.sc-row-num').textContent, !!r.querySelector('.sc-go')];
+      }));
+      const T = `디자이너 구해요 ${HOSTILE}`, P11 = `열람실 ${HOSTILE}`, G = '학팅 3:3 · 서울대학교';
+      const want = [
+        ['DIV', null, days[0], '', '학교 확인 완료', null, '+30', false],
+        ['BUTTON', 'post:13', days[1], '', '합격 후기 열람 · 합격 후기 잠긴 글', '11:00', '−3', true],
+        ['BUTTON', 'gating:61', '', days[1], `과팅 참가 · ${G}`, '10:00 · 기다리는 중', '−4', true],
+        ['BUTTON', 'team:31', '', days[1], `팀 지원 · ${clip(T, 20)}`, '09:30 · 돌아옴', '+3', true],
+        ['BUTTON', 'team:31', '', days[1], `팀 지원 · ${clip(T, 20)}`, '09:00 · 돌려받음', '−3', true],
+        ['BUTTON', 'post:11', days[2], '', `베스트 글 · ${clip(P11, 20)}`, '20:00', '+10', true],
+        ['DIV', null, '', days[2], '매칭 추가 신청', '19:00', '−5', false],
+        ['DIV', null, '', days[2], '채택된 답변', '18:00', '+3', false],
+        ['BUTTON', 'gating:61', '', days[2], `과팅 참가 · ${G}`, '11:00 · 쓰임', '무료 1번', true],
+        ['BUTTON', 'claim', days[3], '', '합격 인증', '12:00', '+20', true],
+        ...(sch ? [['BUTTON', `sch:${sch.id}`, '', days[3], `공고 신청 준비 · ${clip(sch.name, 20)}`, '11:00', '−1', true]] : []),
+        ['DIV', null, '', days[3], '적립', '10:00', '+5', false],
+        ['DIV', null, '', days[3], '합격 후기 작성', '09:00', '+15', false],
+      ];
+      eq(got.map((r) => r.slice(0, 5).concat(r[5] && /^\d{2}:\d{2}$/.test(r[5]) && !r[1] && r[4] === '학교 확인 완료' ? [null] : [r[5]], r.slice(6))), want,
+        '🔴 (W03) 내역 한 줄 — 날짜 칸은 그날 첫 줄에만(나머지는 낭독기에만) · 「무엇 · 어느 글」(글 제목 20자 말줄임 · 남이 쓴 글자는 글자 그대로) · 「시각 · 끝 상태」(맡김 = 기다리는 중·쓰임·돌려받음 · 돌려받은 줄 = 돌아옴) · 무료로 맡긴 것도 0 줄(「무료 1번」) · 갈 곳 있는 줄만 단추 + ›(댓글·매칭 추가·길 없는 적립·안 보이는 글은 없음 — 이름표만)');
+      ok(!(await page.evaluate(() => !!window.__xss)), '… 남이 쓴 글 제목의 태그가 화면에서 돌지 않는다(esc)');
+      const asks = (v) => received.slice(q0).filter((r) => r.path === '/rest/v1/' + v && /(?:^|&)id=in\.\(/.test(r.query)).map((r) => ((r.query.match(/id=in\.\(([^)]*)\)/) || [])[1] || '').split(',').map(Number).sort((a, b) => a - b).join(','));
+      eq([asks('cm_posts_v'), asks('team_posts_v'), asks('gating_posts_v'), asks('ticket_holds')], [['11,13,999'], ['31'], ['61'], ['501,504']],
+        '🔴 (W03) 글 제목은 보이는 줄의 글을 모아 창마다 한 번(id=in.(…)) · 맡김의 끝 상태도 한 번(맡긴 값 표 · 자기 행)');
+      /* 줄 → 그 자리 → ‹ = 지갑 전체(보던 자리) · 초점은 누른 줄 */
+      await tapJs('#sc-ledger [data-led="post:13"]');
+      await page.waitForTimeout(1000);
+      const inPost = await page.evaluate(() => currentScreen);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(800);
+      eq([inPost, await page.evaluate(() => [currentScreen, !!document.activeElement && document.activeElement.matches('#sc-ledger [data-led="post:13"]')])], ['cpost', ['cwallet', true]],
+        '🔴 (W03) 내역 줄(합격 후기 열람) → 그 글 화면 · ‹ 로 돌아오면 지갑 전체 그대로(다시 그리지 않는다) · 초점은 누른 줄');
+      await tapJs('#sc-ledger [data-led="claim"]');
+      await page.waitForTimeout(800);
+      eq(await page.evaluate(() => ((document.querySelector('#detail-sheet.show .sheet-title') || {}).textContent || '').trim()), '올린 인증·제보', '… 인증 적립 줄 → 올린 인증·제보 시트(W06)');
+      await closeIt();
+      if (sch) {
+        await tapJs(`#sc-ledger [data-led="sch:${sch.id}"]`);
+        await page.waitForTimeout(900);
+        eq(await page.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), !document.querySelector('#detail-sheet .sc-sheet'), currentScreen]), [true, true, 'cwallet'],
+          '… 공고 신청 준비 줄 → 그 공고 시트(지갑 전체 위에 · 닫으면 화면 그대로)');
+        await closeIt();
+      }
+      /* 늦은 내역 — ① 내역을 받는 사이 그 화면 위에 글 화면을 얹었다 ‹ 로 돌아와도 내역이 채워져 있다(뼈대로 굳지 않는다 — 옛 판의 결함)
+                    ② 다시 그린 뒤 늦게 온 옛 내역은 새 내역을 덮지 않는다(R5 검토 ③) */
+      /* 🔴 그리기의 약속을 돌려주지 않는다(중괄호) — page.evaluate 는 돌려준 약속을 기다려서, 내역이 다 온 뒤에야 글 화면을 얹게 되어 이 검사가 헛돌았다(옛 가드로 되돌려도 초록 · R8 레드-그린에서 찾음).
+         얹은 때에 내역이 아직 안 왔는지도 같이 센다(뼈대 · 글 화면) */
+      st.delay.token_ledger = 1200;
+      await page.evaluate(() => { scDrawWalletPage({}); });
+      await page.waitForTimeout(150);
+      await page.evaluate(() => { cmOpenPost(11, null); });
+      await page.waitForTimeout(100);
+      const covered = await page.evaluate(() => [currentScreen, !!document.querySelector('#sc-ledger[aria-busy="true"]')]);
+      await page.waitForTimeout(1700);
+      await page.click('#screen-cpost .sub-back');
+      await page.waitForTimeout(800);
+      const filled = await page.evaluate(() => [currentScreen, document.querySelectorAll('#sc-ledger .sc-led').length, !!document.querySelector('#sc-ledger[aria-busy="true"]')]);
+      /* ② 같은 주소를 두 번 물으면 브라우저가 둘째를 첫째 뒤에 줄 세운다(HTTP 캐시 잠금) — 그래서 늦는 쪽은 첫 그리기만 묻는 글 제목(글 13)으로 만든다:
+            첫 그리기의 제목 물음(id=in.(13))이 1.5초 늦는 사이 장부가 바뀌어(글 11) 다시 그리면 · 둘째가 먼저 채우고 · 늦게 온 첫째는 그리지 않는다 */
+      delete st.delay.token_ledger;
+      st.ledgerMore = [{ id: 30, d_paid: 0, d_free: -3, reason: 'spend:review.read', ref: '13', idem: null, created_at: dayAt(-1, 11, 0) }];
+      st.delay.cm_posts_v = 1500;
+      await page.evaluate(() => { scDrawWalletPage({ quiet: true }); });
+      await page.waitForTimeout(300);
+      st.delay.cm_posts_v = 0;
+      st.ledgerMore = [{ id: 31, d_paid: 0, d_free: -3, reason: 'spend:review.read', ref: '11', idem: null, created_at: dayAt(-1, 11, 0) }];
+      await page.evaluate(() => { scDrawWalletPage({ quiet: true }); });
+      await page.waitForTimeout(600);
+      await page.evaluate(() => { const f = document.querySelector('#sc-ledger [data-led]'); if (f) f.__mark = 'second'; });
+      await page.waitForTimeout(1600);
+      const kept = await page.evaluate(() => { const f = document.querySelector('#sc-ledger [data-led]'); return f ? [f.__mark || null, f.dataset.led] : null; });
+      delete st.delay.cm_posts_v;
+      delete st.delay.token_ledger;
+      st.ledgerMore = ledSeed;
+      eq([covered, filled, kept], [['cpost', true], ['cwallet', want.length, false], ['second', 'post:11']],
+        '🔴 (W03 · R5 검토 ③) 내역을 받는 사이 글 화면에 다녀와도 내역이 채워져 있다(뼈대로 굳지 않는다) · 다시 그린 뒤 늦게 온 옛 내역은 새 내역을 덮지 않는다');
+      await toCommunity();
+    }
+
+    console.log('\n[8-4] 토큰 받는 법 — 누르면 그 일 · 오늘 얼마나 · 할 수 없는 줄은 숨김 (W05)');
+    {
+      st.holds = []; st.ledgerMore = [];
+      st.wallet = {
+        earn: [
+          { key: 'review.write', tokens: 15, per_day: 2, label: '합격 후기 작성' },
+          { key: 'link.tip', tokens: 10, per_day: 0, label: '새 공고·게시판 링크 제보 채택' },
+          { key: 'post.best', tokens: 10, per_day: 1, label: '베스트 글' },
+          { key: 'invite', tokens: 10, per_day: 0, label: '친구 초대' },
+          { key: 'map.review_visit', tokens: 5, per_day: 3, label: '방문 인증 리뷰' },
+          { key: 'welcome', tokens: 5, per_day: 0, label: '첫 로그인' },
+          { key: 'answer.accepted', tokens: 3, per_day: 5, label: '채택된 답변' },
+          { key: 'fix.report', tokens: 3, per_day: 0, label: '틀린 정보 알리기 확인' },
+          { key: 'map.review', tokens: 2, per_day: 5, label: '가게 리뷰(별점+글)' },   // 길 없는 규칙 — 0014 뒤엔 서버가 안 보내지만 와도 줄이 없다
+          { key: 'review.read_share', tokens: 1, per_day: 20, label: '내 후기가 열람됨' },
+          { key: 'zz.new', tokens: 7, per_day: 0, label: '새 규칙' },              // 앱에 길이 없는 새 규칙 — 숨긴다(길이 생기면 SC_EARN_GO 에 한 줄)
+        ],
+        used: { 'answer.accepted': 5, 'review.read_share': 2, 'map.review_visit': 1 },
+      };
+      await openWallet();
+      const top3 = await page.$$eval('#detail-sheet [data-sc="earn"]', (els) => els.map((e) => e.dataset.key));
+      await tapJs('#detail-sheet [data-sc="wallet-all"]');
+      await page.waitForTimeout(1200);
+      const earnRows = await page.evaluate(() => {
+        const h = Array.from(document.querySelectorAll('#cwallet-body h3.sc-h')).find((x) => x.textContent.trim() === '토큰 받는 법');
+        const box = h && h.nextElementSibling;
+        return box ? Array.from(box.children).map((r) => [r.dataset.key || null, r.tagName, (r.querySelector('small') || {}).textContent || '', r.querySelector('.sc-row-num').textContent,
+          r.querySelector('.sc-row-num').classList.contains('done'), !!r.querySelector('.sc-go')]) : null;
+      });
+      eq(earnRows, [
+        ['win.proof', 'BUTTON', '', '+20', false, true],
+        ['review.write', 'BUTTON', '하루 2번까지', '+15', false, true],
+        ['link.tip', 'BUTTON', '', '+10', false, true],
+        ['post.best', 'BUTTON', '하루 1번까지', '+10', false, true],
+        ['map.review_visit', 'BUTTON', '하루 3번 · 오늘 1번', '+5', false, true],
+        ['fix.report', 'BUTTON', '', '+3', false, true],
+        ['review.read_share', 'DIV', '하루 20번 · 오늘 2번', '+1', false, false],
+        ['answer.accepted', 'BUTTON', '오늘 다 받았어요', '+3', true, true],
+        ['verify.done', 'DIV', '받았어요', '+30', true, false],
+      ], '🔴 (W05) 받는 법 줄 — 지금 더 받을 수 있는 것(토큰 많은 순) → 오늘 다 받았어요 → 받았어요 · 「하루 n번 · 오늘 m번」(오늘 0번은 「하루 n번까지」) · 남이 해 주는 것·받았어요는 누르지 않는 줄 · 길 없는 규칙(가게 리뷰)·초대(W09 전)·첫 로그인·새 규칙은 줄이 없다');
+      eq(top3, ['win.proof', 'review.write', 'link.tip'], '… 지갑 시트는 지금 할 수 있는 셋만(누를 길이 있고 오늘 더 받을 수 있는 것 · 값 큰 차례)');
+      eq(await page.evaluate(() => document.querySelectorAll('#cwallet-body .sc-subact [data-sc="invite-open"]').length), 1, '… 「나를 초대한 친구 적기」는 받는 법 밑 작은 글자 단추(학교 확인 뒤 14일 안 · 넓은 단추는 없앴다)');
+      st.member = Object.assign({}, st.member, { verified_at: new Date(Date.now() - 20 * 86400000).toISOString() });
+      await page.evaluate(async () => { await scLoadMe(); await scDrawWalletPage({ quiet: true }); });
+      await page.waitForTimeout(600);
+      eq(await page.evaluate(() => document.querySelectorAll('#cwallet-body [data-sc="invite-open"]').length), 0, '… 14일이 지나면 그 단추도 없다(서버 invite_late — 할 수 없는 줄은 숨김)');
+      st.member = Object.assign({}, st.member, { verified_at: now });
+      await page.evaluate(() => scLoadMe());
+      /* 누르면 그 일 — 방문 인증 리뷰 → 영수증이 골라진 인증 시트 · 합격 후기 작성 → (합격 인증이 없으니) 합격 인증 올리기 시트 · 채택된 답변 → 게시판 탭 질문게시판 · 베스트 글 → 인기 */
+      await page.click('#cwallet-body [data-sc="earn"][data-key="map.review_visit"]');
+      await page.waitForTimeout(400);
+      const receipt = await page.evaluate(() => ((document.querySelector('#sc-ckind .chip.active') || {}).dataset || {}).v || null);
+      await closeIt();
+      await page.click('#cwallet-body [data-sc="earn"][data-key="review.write"]');
+      await page.waitForTimeout(800);
+      const review = await page.evaluate(() => [((document.querySelector('#detail-sheet.show .sheet-title') || {}).textContent || '').trim(), !!document.querySelector('#detail-sheet [data-sc="claim-open"]')]);
+      await closeIt();
+      await tapJs('#cwallet-body [data-sc="earn"][data-key="answer.accepted"]');
+      await page.waitForTimeout(1000);
+      const qna = await page.evaluate(() => [currentScreen, sc.tab, String(cm.pick), ((document.querySelector('#cm-boards .chip.active') || {}).textContent || '').trim()]);
+      eq([receipt, review, qna], ['receipt', ['합격 후기', true], ['community', 'board', '2', '질문게시판']],
+        '🔴 (W05) 받는 법 줄을 누르면 그 일로 — 방문 인증 리뷰 → 영수증 인증 시트 · 합격 후기 작성 → 합격 인증부터(cmCompose 문턱) · 채택된 답변 → 게시판 탭 질문게시판');
+      await openWallet();
+      await tapJs('#detail-sheet [data-sc="wallet-all"]');
+      await page.waitForTimeout(1000);
+      await tapJs('#cwallet-body [data-sc="earn"][data-key="post.best"]');
+      await page.waitForTimeout(1000);
+      eq(await page.evaluate(() => [currentScreen, sc.tab, String(cm.pick)]), ['community', 'board', 'hot'], '… 베스트 글 → 게시판 탭 인기 목록');
+      st.wallet = {};
+    }
+
+    console.log('\n[8-5] 올린 인증·제보 — 확인 중 · 들어왔어요 · 반려 · 까닭 (W06)');
+    {
+      st.wallet = { claims_pending: 1 };
+      const CL = [
+        { id: 11, kind: 'fix_report', title: '마감일이 달라요', status: 'pending', reason: null, tokens: 0, created_at: dayAt(0, 9, 0), reviewed_at: null },
+        { id: 10, kind: 'link_tip', title: '새 장학 게시판', status: 'rejected', reason: `이미 있는 게시판이에요 ${HOSTILE}`, tokens: 0, created_at: dayAt(-2, 9, 0), reviewed_at: dayAt(-1, 9, 0) },
+        { id: 9, kind: 'win_proof', title: '표본 장학 합격', status: 'approved', reason: null, tokens: 20, created_at: dayAt(-3, 9, 0), reviewed_at: dayAt(-3, 15, 0) },
+      ];
+      st.claims = CL;
+      await openWallet();
+      await tapJs('#detail-sheet [data-sc="wallet-all"]');
+      await page.waitForTimeout(1000);
+      await page.click('#cwallet-body [data-sc-balance] [data-sc="claims-open"]');
+      await page.waitForTimeout(800);
+      const cl = await page.evaluate(() => [((document.querySelector('#detail-sheet.show .sheet-title') || {}).textContent || '').trim(),
+        Array.from(document.querySelectorAll('#detail-sheet .sc-rows .sc-row')).map((r) => [r.querySelector('.sc-tag').textContent, (r.querySelector('b') || {}).textContent || '', r.querySelector('small').textContent]),
+        !!document.querySelector('#detail-sheet [data-sc="back"]'), !!window.__xss]);
+      ok(cl[0] === '올린 인증·제보' && cl[1].length === 3 && cl[1][0][0] === '틀린 정보 알리기' && /^확인 중 · \d{1,2}\.\d{2} 제출$/.test(cl[1][0][2])
+        && cl[1][1][0] === '새 공고·게시판 제보' && cl[1][1][2] === `반려 · 이미 있는 게시판이에요 ${HOSTILE}` && cl[1][2][0] === '합격 인증' && /^\+20 들어왔어요 · \d{1,2}\.\d{2}$/.test(cl[1][2][2]) && !cl[2] && !cl[3],
+        '🔴 (W06) 지갑 전체의 「확인 중 1 ›」 → 올린 인증·제보 — 「확인 중 · M.DD 제출」 · 「반려 · 운영자가 적은 까닭」(글자 그대로) · 「+20 들어왔어요 · M.DD」 · 화면 위 시트라 「돌아가기」 없음', cl);
+      st.claims = [];
+      await page.evaluate(() => scClaimsOpen(null));
+      await page.waitForTimeout(700);
+      const empty = await page.evaluate(() => [((document.querySelector('#detail-sheet .empty') || {}).textContent || '').replace(/\s+/g, ' ').trim(), (document.querySelector('#detail-sheet .empty [data-sc="claim-open"]') || {}).textContent || '']);
+      st.failView = 'earn_claims';
+      await page.evaluate(() => scClaimsOpen(null));
+      await page.waitForTimeout(700);
+      const fail = await page.evaluate(() => [((document.querySelector('#detail-sheet [role="alert"]') || {}).textContent || ''), !!document.querySelector('#detail-sheet [data-sc="claims-retry"]')]);
+      st.claims = CL;
+      if (fail[1]) await page.click('#detail-sheet [data-sc="claims-retry"]');
+      await page.waitForTimeout(700);
+      const again = await page.evaluate(() => document.querySelectorAll('#detail-sheet .sc-rows .sc-row').length);
+      eq([empty, /문제가 생겼어요/.test(fail[0]), fail[1], again], [['올린 것이 없어요인증·제보 올리기', '인증·제보 올리기'], true, true, 3],
+        '🔴 (W06) 올린 것이 없으면 「올린 것이 없어요」 + 「인증·제보 올리기」 · 못 받으면 까닭 + 다시 불러오기(누르면 채워진다)');
+      await closeIt();
+      st.claims = []; st.wallet = {};
+    }
+
+    console.log('\n[8-6] 좁은 화면(320px) · 지갑 전체에서 연 시트로 다 거두면 카드가 고쳐진다');
+    {
+      await page.setViewportSize({ width: 320, height: 800 });
+      st.ledgerMore = ledSeed;
+      st.holds = [
+        { id: 506, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'held', created_at: now },
+        { id: 501, kind: 'team_apply', ref_type: 'team_post', ref_id: 31, price: 3, d_paid: 0, d_free: 3, free_week: null, status: 'returned', created_at: dayAt(-1, 9, 0) },
+        { id: 504, kind: 'gating_join', ref_type: 'gating_post', ref_id: 61, price: 4, d_paid: 0, d_free: 4, free_week: null, status: 'consumed', created_at: dayAt(-1, 10, 0) },
+      ];
+      st.applied = { message: '디자인 해요', role: '디자인', expires: inH(30) };
+      st.wallet = {};
+      await openWallet();
+      await tapJs('#detail-sheet [data-sc="wallet-all"]');
+      await page.waitForTimeout(1400);
+      const wide = (sel) => page.evaluate((q) => { const W = document.documentElement.clientWidth; return Array.from(document.querySelectorAll(q)).filter((e) => e.getBoundingClientRect().right > W + 0.5).map((e) => (e.className && e.className.baseVal == null ? e.className : e.tagName)).slice(0, 5); }, sel);
+      const overPage = await wide('#cwallet-body .sc-led, #cwallet-body .sc-led *, #cwallet-body [data-sc-balance], #cwallet-body [data-sc-balance] *');
+      await page.click('#cwallet-body [data-sc-balance] [data-sc="holds-open"]');
+      await page.waitForTimeout(900);
+      const overSheet = await wide('#detail-sheet .sc-hold, #detail-sheet .sc-hold *');
+      await page.click('#detail-sheet [data-sc="hold-act"]');
+      await page.waitForTimeout(300);
+      await page.click('#detail-sheet [data-sc="hold-act"]');
+      await page.waitForTimeout(1600);
+      const whileOpen = await page.evaluate(() => [!!document.querySelector('#cwallet-body [data-sc-balance] [data-sc="holds-open"]'), sc.balStale]);
+      await page.evaluate(() => closeSheet());
+      await page.waitForTimeout(500);
+      const after = await page.evaluate(() => [document.querySelectorAll('#cwallet-body [data-sc-balance] [data-sc="holds-open"]').length, sc.balStale, document.activeElement && document.activeElement.id]);
+      eq([overPage, overSheet, whileOpen, after], [[], [], [true, true], [0, false, 'cwallet-h']],
+        '🔴 (W01 · W02 · W03 · 320px) 내역 줄 · 잔액 카드 · 맡긴 줄이 넘치지 않는다 · 지갑 전체의 「맡긴 토큰 ›」으로 연 시트에서 다 거두면 — 시트가 떠 있는 동안 카드는 그대로(알약이 시트를 연 단추다) · 닫으면 카드가 고쳐지고(알약 없음) 초점은 화면 머리(BODY 아님)');
+      await page.setViewportSize({ width: 390, height: 900 });
+      st.holds = []; st.ledgerMore = [];
+      await toCommunity();
     }
 
     await ctx.close();

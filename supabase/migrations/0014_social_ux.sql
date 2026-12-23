@@ -49,10 +49,20 @@
 --             R4 comment_count · R6 last_read_id 와 같은 원칙: 표의 수를 그대로 내면 칸은 하나인데 「2/3」이라 '이 글의 누군가가 나를 막았다'가 드러났다) ·
 --             (R7 검토) 앉은 사람 셈은 자리 창과 같은 문 — 열린 글이거나 내가 앉은 글일 때만(신고로 내려간 글에서 신청만 한 사람에게 칸은 0 인데 셈만 「2/2」였다)
 --
+--   ■ R8 지갑 P0(W01 · W05 · D12 — synthesis 6절 8번 「wallet_me used/done · earn_grant 한국 날짜 · 길 없는 규칙 0」)
+--     함수 social_day_start(p_at default now()) — 그 시각이 든 **한국 날짜**의 0시(= 전날 UTC 15:00) · 서버만(하루 상한 · 오늘 받은 수가 같은 경계를 쓴다)
+--     덮어쓰는 함수 earn_grant(0010)  — 🔴 하루 상한을 한국 날짜로 센다(전에는 24시간 굴러가는 창이라 「자정에 다시」가 거짓이었다 · D12)
+--                  wallet_me(0010)   — 받는 법 줄마다 used(오늘 — 한국 날짜 — 그 규칙으로 받은 수) · done(한 번짜리 규칙 — 서버가 'once' 로 주는 학교 확인·첫 로그인 — 을 받았나) ·
+--                                      끝에 claims_pending(내 인증·제보 중 확인을 기다리는 수 — 지갑 카드 「확인 중 n ›」) · 나머지 칸은 0010 그대로
+--     값   earn_rules 의 길 없는 셋(map.review 가게 리뷰 · map.suggest 장소 제안 · team.done 팀 활동 완료) → tokens 0 — 앱에 할 길이 없다(wallet_me 가 안 보내고 서버도 안 준다 ·
+--          길이 생기면 그 단계에서 값을 다시 정한다 — 이 줄이 다시 들어가도 0 으로 돌린다)
+--     🔴 이번 주 무료 횟수의 주 열쇠(ticket_hold · ticket_settle · wallet_me 의 'IYYY-IW')는 아직 DB 시간대(UTC 추정)다 — 한국 주(월 0시)로 옮기는 것은 W12(P1) 몫.
+--        그래서 앱은 「월요일 0시에 다시」를 쓰지 않는다.
+--
 --   ■ 다음 단계 몫(synthesis 5절 표 — 단계가 오면 여기 덧붙인다): 팀 모집 P1(team_post_create +needs·mode·area · team_post_update · team_post_reopen ·
 --     team_member_leave · team_offer_seen · team_card_save +activity_ids · team_posts_v 신뢰 칸 · team_card_counts_v) ·
 --     대화 P1(room_mute · room_message_delete · room_plan_set · room_plan_cancel · rooms_v + muted · 지운 말) · 과팅 P1(gating_invite · gating_run_expiry 72시간 · gating_profile_save 피하기 · 친구 부르기 코드 …) ·
---     지갑(wallet_me · earn_grant · ticket_hold · ticket_settle …)
+--     지갑 P1(W12 주 열쇠 한국 시간 · week_resets_at · W09 invite_code_me · invite_use_code · W13 order_refund_request · refund_requested_at)
 --
 -- 🔴 덮어쓰기 규칙
 --   · 함수는 같은 서명으로만 바꾼다(create or replace — 권한이 그대로 남는다 · 끝의 권한 블록이 한 번 더 준다). 인자 꼴이 바뀌면 drop 뒤 새로.
@@ -571,6 +581,82 @@ create or replace view public.gating_posts_v with (security_barrier = true) as
          or exists (select 1 from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid() and s.status in ('joined', 'applied', 'invited')));
 
 -- ------------------------------------------------------------
+-- 2-5. 지갑 — R8 (W01 · W05 · D12)
+-- ------------------------------------------------------------
+
+-- 하루의 시작 — 그 시각이 든 **한국 날짜**(Asia/Seoul)의 0시 = 전날 UTC 15:00. 서버만 부른다(아래 earn_grant 의 하루 상한 · wallet_me 의 오늘 받은 수 —
+--   둘이 같은 경계를 써야 화면의 「오늘 2번」과 서버의 막음이 엇갈리지 않는다). 시각을 받는 꼴은 검사가 경계 두 시각(UTC 14:59:59 · 15:00:00)을 넣어 재려는 것(계정 번호는 받지 않는다).
+create or replace function public.social_day_start(p_at timestamptz default now()) returns timestamptz
+  language sql stable set search_path = public as $$
+  select (date_trunc('day', (coalesce(p_at, now()) at time zone 'Asia/Seoul'))) at time zone 'Asia/Seoul'
+$$;
+
+-- 적립(0010 의 earn_grant 를 같은 서명으로 덮어쓴다 · 서버만) — 🔴 하루 상한을 **한국 날짜**로 센다(D12 · W05).
+--   전에는 24시간 굴러가는 창(created_at > now() - 24시간)이라 「오늘 다 받았어요」 뒤 다시 받을 수 있는 때가 받은 시각마다 달랐다(화면이 「자정에 다시」라고 쓰면 거짓) ·
+--   이제 한국 0시에 풀린다(social_day_start).
+--   🔴 셈-후-넣기 상한이라 셈 앞에서 그 사람의 지갑 행을 잠근다(R6 검토 약속 — room_block · block_by_target 과 같은 꼴): 같은 사람에게 같은 규칙의 적립이 동시에 둘 오면
+--      (워커 재시도 · 두 운영자 승인) 둘 다 상한 전의 수를 세고 넣어 하루 상한을 넘었다. 뒤의 것은 앞 판이 끝날 때까지 기다렸다가 새로 센다(검사 [3-1] 두 연결 엇갈림).
+--   나머지(규칙 값 0 이면 안 줌 · ref 하나에 한 번 · 준 수를 돌려줌)는 0010 그대로 — 바꿀 때는 이 파일 쪽을 고친다.
+create or replace function public.earn_grant(p_uid uuid, p_rule text, p_ref text) returns integer
+  language plpgsql security definer set search_path = public as $$
+declare r public.earn_rules; n integer;
+begin
+  select * into r from public.earn_rules where key = p_rule;
+  if not found or r.tokens = 0 then return 0; end if;
+  if r.per_day > 0 then
+    insert into public.wallets (user_id) values (p_uid) on conflict (user_id) do nothing;
+    perform 1 from public.wallets where user_id = p_uid for update;   -- 하루 상한 셈을 줄 세운다(위)
+    select count(*) into n from public.token_ledger
+      where user_id = p_uid and reason = 'earn:' || p_rule and created_at >= public.social_day_start(now());
+    if n >= r.per_day then return 0; end if;
+  end if;
+  if public.wallet_add(p_uid, 0, r.tokens, 'earn:' || p_rule, p_ref, 'earn:' || p_rule || ':' || p_uid::text || ':' || coalesce(p_ref, '')) then
+    return r.tokens;
+  end if;
+  return 0;
+end;
+$$;
+
+-- 지갑 한 번에(0010 의 wallet_me 를 같은 서명으로 덮어쓴다 · 학생) — 받는 법 줄(earn)마다 칸 둘 · 끝에 확인 중 수:
+--   used — 오늘(한국 날짜 · social_day_start) 그 규칙으로 받은 수 — 「하루 5번 · 오늘 2번」 · 「오늘 다 받았어요」(earn_grant 의 하루 상한과 같은 경계)
+--   done — **한 번짜리** 규칙을 받았나 — 「받았어요」. 한 번짜리 = 서버가 ref 'once' 로 주는 규칙(학교 확인 0009 · 첫 로그인 0010).
+--          🔴 per_day 0 은 '상한 없음'이지 '한 번'이 아니다(합격 인증·제보는 인증마다 준다 — claim:<번호>) → 장부의 idem('earn:<규칙>:<나>:once')으로 가른다.
+--   claims_pending — 내가 올린 인증·제보 중 확인을 기다리는 수(지갑 카드의 「확인 중 n ›」 · W01)
+--   나머지(잔액 · 맡긴 것 · 종류마다 이번 주 무료 · 값표 · 받는 법은 값이 0 보다 큰 규칙만 · 묶음 · 배지)는 0010 그대로 — 🔴 이번 주 무료의 주 열쇠는 아직 'IYYY-IW'(W12 몫).
+create or replace function public.wallet_me() returns json
+  language plpgsql stable security definer set search_path = public as $$
+declare uid uuid := public.social_uid(); w public.wallets; d0 timestamptz := public.social_day_start(now());
+begin
+  select * into w from public.wallets where user_id = uid;
+  return json_build_object(
+    'paid', coalesce(w.paid, 0), 'free', coalesce(w.free, 0),
+    'held', (select count(*) from public.ticket_holds where user_id = uid and status = 'held'),
+    'held_tokens', (select coalesce(sum(d_paid + d_free), 0) from public.ticket_holds where user_id = uid and status = 'held'),
+    'kinds', (select coalesce(json_agg(json_build_object('kind', k.kind, 'label', k.label, 'weekly_free', k.weekly_free,
+                'default_price', k.default_price,
+                'free_left', greatest(k.weekly_free - coalesce((select u.used from public.ticket_free_uses u
+                   where u.user_id = uid and u.kind = k.kind and u.week = to_char(now(), 'IYYY-IW')), 0), 0)) order by k.kind), '[]'::json)
+              from public.ticket_kinds k),
+    'prices', (select coalesce(json_object_agg(key, tokens), '{}'::json) from public.token_prices),
+    'earn', (select coalesce(json_agg(json_build_object('key', r.key, 'tokens', r.tokens, 'per_day', r.per_day, 'label', r.label,
+                'used', (select count(*) from public.token_ledger l where l.user_id = uid and l.reason = 'earn:' || r.key and l.created_at >= d0),
+                'done', exists (select 1 from public.token_ledger l where l.idem = 'earn:' || r.key || ':' || uid::text || ':once'))
+              order by r.tokens desc, r.key), '[]'::json)
+             from public.earn_rules r where r.tokens > 0),
+    'packs', (select coalesce(json_agg(json_build_object('key', key, 'tokens', tokens, 'price_krw', price_krw, 'label', label) order by price_krw), '[]'::json)
+              from public.token_packs where active),
+    'badges', (select count(*) from public.member_badges where user_id = uid),
+    'claims_pending', (select count(*) from public.earn_claims c where c.user_id = uid and c.status = 'pending')
+  );
+end;
+$$;
+
+-- 길 없는 적립 셋 — 앱에 할 길이 없다(가게 리뷰: 학생지도에 리뷰 쓰기가 없다 · 장소 제안: 올리기 종류에 없다 · 팀 활동 완료: 주는 함수가 없다 — wallet-ux-compare 2절).
+--   값 0 이면 wallet_me 가 보내지 않고(where tokens > 0) earn_grant 도 주지 않는다 → 지갑의 「토큰 받는 법」에 누를 수 없는 줄이 서지 않는다.
+--   🔴 길이 생기는 단계에서 이 줄을 고치고 값을 다시 정한다(0010 의 seed 는 on conflict do nothing 이라 이 파일이 다시 들어가면 0 으로 돌아간다)
+update public.earn_rules set tokens = 0 where key in ('map.review', 'map.suggest', 'team.done') and tokens <> 0;
+
+-- ------------------------------------------------------------
 -- 3. 권한 — 이 파일이 만들거나 덮어쓴 것
 -- ------------------------------------------------------------
 revoke all on table public.cm_boards_v, public.cm_posts_v, public.cm_comments_v, public.team_offers_v, public.room_members_v, public.gating_posts_v from public, anon, authenticated;
@@ -580,9 +666,9 @@ do $$
 declare
   -- 학생이 부른다 — 단계마다 여기에 이름을 더한다(빠지면 Supabase 기본값 '모두 실행'이 남는다 · 검사 [1] 이 잡는다)
   client_fns text[] := array['post_edit', 'comment_accept', 'team_apply', 'team_offer_answer', 'team_offer_cancel', 'team_post_close', 'room_block', 'block_by_target',
-    'member_me', 'gating_apply', 'gating_seat_answer'];
+    'member_me', 'gating_apply', 'gating_seat_answer', 'wallet_me'];
   -- 서버만(도우미) — 덮어써도 권한은 남지만 이 파일만 넣었을 때도 닫혀 있게 한 번 더(학생·anon 실행 금지)
-  server_fns text[] := array['social_target_visible', 'team_forget'];
+  server_fns text[] := array['social_target_visible', 'team_forget', 'social_day_start', 'earn_grant'];
   f record;
 begin
   for f in select p.oid::regprocedure as sig, p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace

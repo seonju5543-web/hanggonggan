@@ -153,9 +153,37 @@
 /* 카드 · 줄 */
 .sc-card, .sc-form { padding: var(--space-16); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-bottom: var(--sp-2); }
 .sc-card-title { font-size: var(--t-lg); font-weight: 800; color: var(--text); margin-bottom: var(--sp-1); }
-.sc-balance { text-align: center; }
+.sc-balance { text-align: center; position: relative; }
 .sc-balance-num { font-size: var(--t-hero); font-weight: 800; color: var(--text); letter-spacing: var(--track-display); font-variant-numeric: tabular-nums; }
 .sc-balance-num small { font-size: var(--t-md); font-weight: 600; color: var(--text-sub); margin-left: var(--space-6); letter-spacing: var(--track-flat); }
+/* 잔액 카드의 누르는 알약(W01 · 2026-12-23 재설계 R8) — 「맡긴 토큰 3 ›」 · 「확인 중 1 ›」 → 그 시트. 1px 테두리 · 글자는 작게 · 누르는 자리 44px(::after 덧판) · 누르면 글자색만(회색 판 없음) */
+.sc-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-8); }
+.sc-pill { position: relative; display: inline-flex; align-items: center; padding: var(--space-4) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-pill);
+  background: var(--surface); font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--text); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-pill::after { content: ''; position: absolute; inset: calc(var(--space-8) * -1) calc(var(--space-4) * -1); }
+.sc-pill:active { color: var(--accent); transition-duration: 0s; }
+.sc-pill .sc-go { margin-left: var(--space-2); }
+/* 「충전」 — 결제가 켜졌을 때만 · 숫자 오른쪽 위 작은 외곽선 단추 하나(꾸러미 단추를 카드 안에 늘어놓지 않는다) */
+.sc-charge { position: absolute; top: var(--space-12); right: var(--space-12); width: auto; padding: var(--space-4) var(--space-12); font-size: var(--t-xs); }
+/* 받는 법 · 내역의 회색 숫자 — 더 못 받는 줄(오늘 다 받았어요 · 받았어요) · 무료로 맡긴 줄 「무료 1번」 */
+.sc-row-num.done { color: var(--text-sub); }
+.sc-row-num.free { font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
+/* 내역 한 줄(W03) — 왼쪽 날짜 칸(폭 고정 · 그날 첫 줄에만 글자) · 가운데 「무엇 · 어느 글」 한 줄 + 「14:20 · 쓰임」 · 오른쪽 ±n · 갈 곳이 있으면 › */
+.sc-led-day { flex: none; width: calc(var(--space-40) + var(--space-4)); align-self: flex-start; padding-top: var(--space-2); font-size: var(--t-xs); color: var(--text-sub); font-variant-numeric: tabular-nums; }
+.sc-led .sc-row-main b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 맡긴 토큰 · 올린 인증·제보 줄(W02 · W06) — 첫 줄 꼬리표 + 제목(한 줄 말줄임) / 둘째 줄 값 · 돌아오는 때 · 오른쪽 작은 글자 단추 「거두기」·「물리기」(회색 — 물리는 일 · F42 · 보이는 글자는 작게, 누르는 자리는 줄 높이 · 44px 이상) */
+.sc-hold-top { display: flex; align-items: center; gap: var(--space-6); min-width: 0; }
+.sc-hold-top .sc-tag { flex: none; margin-right: 0; }
+.sc-hold-top b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-hold > .sc-row { flex: 1; min-width: 0; border-bottom: 0; }
+.sc-hold-act { flex: none; align-self: stretch; min-width: calc(var(--space-40) + var(--space-4)); min-height: calc(var(--space-40) + var(--space-4)); padding: 0 var(--space-4); border: 0; background: none;
+  font: inherit; font-size: var(--t-xs); color: var(--text-sub); cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.sc-hold-act:active { color: var(--text); transition-duration: 0s; }
+/* 받는 법 줄 밑 작은 글자 단추(나를 초대한 친구 적기 — W09 전까지 · 넓은 단추를 줄였다 · W05) */
+.sc-subact { margin: calc(var(--sp-1) * -1) 0 var(--sp-2); text-align: right; }
+.sc-subact .btn-link { min-height: calc(var(--space-40) + var(--space-4)); font: inherit; font-size: var(--t-xs); color: var(--text-sub); background: none; border: 0; padding: 0 var(--space-4); cursor: pointer;
+  text-decoration: underline; text-underline-offset: var(--space-2); -webkit-tap-highlight-color: transparent; }
+.sc-subact .btn-link:active { color: var(--text); transition-duration: 0s; }
 .sc-packs { display: grid; gap: var(--space-8); margin-top: var(--sp-2); }
 .sc-rows { display: grid; margin-bottom: var(--sp-2); }
 .sc-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) 0; border-bottom: 1px solid var(--line); }
