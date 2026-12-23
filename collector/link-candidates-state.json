@@ -49,13 +49,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-22 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-23",
-  "lastAt": "2026-12-23",
-  "tries": 1,
+  "lastAt": "2026-12-24",
+  "tries": 2,
   "status": "pending",
   "why": "게시판을 못 엶(응답 403)",
   "checks": {},
   "round": "2027-01-05",
-  "nextAt": "2026-12-24"
+  "nextAt": "2026-12-27"
  },
  "kosaf|0715001|https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view": {
   "ds": "kosaf",
@@ -307,6 +307,22 @@
   "verifiedAt": "2026-11-27",
   "also": []
  },
+ "kosaf|2000386004|board:http://www.busanjinsf.kr/?pagecode=P000000013": {
+  "ds": "kosaf",
+  "key": "2000386004",
+  "url": "",
+  "board": "http://www.busanjinsf.kr/?pagecode=P000000013",
+  "source": "board",
+  "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-24",
+  "lastAt": "2026-12-24",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판 목록(0줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2027-01-15",
+  "nextAt": "2026-12-25"
+ },
  "kosaf|2000390001|https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view": {
   "ds": "kosaf",
   "key": "2000390001",
@@ -444,6 +460,22 @@
   "checks": {},
   "round": "2026-12-23",
   "decidedAt": "2026-12-19"
+ },
+ "kosaf|2700012004|board:http://www.kochon.org/Notice": {
+  "ds": "kosaf",
+  "key": "2700012004",
+  "url": "",
+  "board": "http://www.kochon.org/Notice",
+  "source": "board",
+  "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-24",
+  "lastAt": "2026-12-24",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판을 못 엶(응답 403)",
+  "checks": {},
+  "round": "2027-01-20",
+  "nextAt": "2026-12-25"
  },
  "kosaf|2700029006|https://www.wando.go.kr/wando/sub.cs?m=509": {
   "ds": "kosaf",
@@ -630,13 +662,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-05)",
   "firstAt": "2026-12-06",
-  "lastAt": "2026-12-17",
-  "tries": 4,
-  "status": "pending",
-  "why": "게시판을 못 엶(응답 403)",
+  "lastAt": "2026-12-24",
+  "tries": 5,
+  "status": "rejected",
+  "why": "게시판을 못 엶(응답 403) — 5번째라 그만 봅니다",
   "checks": {},
   "round": "2026-12-28",
-  "nextAt": "2026-12-24"
+  "decidedAt": "2026-12-24"
  },
  "kosaf|2700602003|https://www.woonhaefoundation.org/kor/information/scholarship_notice.html?bbsData=bm89MTY4MDI=%7C%7C&mode=view": {
   "ds": "kosaf",
@@ -645,8 +677,8 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-12 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-13",
-  "lastAt": "2026-12-17",
-  "tries": 3,
+  "lastAt": "2026-12-24",
+  "tries": 4,
   "status": "pending",
   "why": "못 엶(HTTP 403) — 다시 봅니다",
   "checks": {
@@ -654,7 +686,7 @@
    "L": "unread"
   },
   "round": "2026-12-28",
-  "nextAt": "2026-12-24"
+  "nextAt": "2026-12-31"
  },
  "kosaf|2700605001|board:http://www.suyeong.go.kr/janghak/index.suyeong": {
   "ds": "kosaf",
@@ -664,13 +696,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-05)",
   "firstAt": "2026-12-06",
-  "lastAt": "2026-12-17",
-  "tries": 4,
-  "status": "pending",
-  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
+  "lastAt": "2026-12-24",
+  "tries": 5,
+  "status": "rejected",
+  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…) — 5번째라 그만 봅니다",
   "checks": {},
   "round": "2027-01-15",
-  "nextAt": "2026-12-24"
+  "decidedAt": "2026-12-24"
  },
  "kosaf|2700605001|board:https://www.suyeong.go.kr/janghak/index.suyeong": {
   "ds": "kosaf",
@@ -760,6 +792,31 @@
   "checks": {},
   "round": "2027-01-14",
   "nextAt": "2026-12-26"
+ },
+ "kosaf|2701105001|https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945": {
+  "ds": "kosaf",
+  "key": "2701105001",
+  "url": "https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945",
+  "source": "search",
+  "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "title": "제18기 화정장학회 장학생 선발계획 공고",
+  "firstAt": "2026-12-24",
+  "lastAt": "2026-12-24",
+  "tries": 1,
+  "status": "rejected",
+  "why": "마감이 다름(글 2026-01-22 · 이번 회차 2027-01-22)",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "fail",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-22",
+  "decidedAt": "2026-12-24",
+  "also": []
  },
  "kosaf|2701180001|board:https://kwangnam.imweb.me/8dcb4ksz": {
   "ds": "kosaf",
