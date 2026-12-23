@@ -5983,7 +5983,32 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "auto-amepagescholarshipnotice-0iam5sy": {
+   "name": "[교외] 이한열기념사업회 장학생 선발 안내(1/9 마감, 학업장려금 150만원)",
+   "hash": "9223ae01333101da",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "916c752e9bce45d5",
+   "summary": "자격 둘째 줄을 문장형에서 명사형(「2027년 1학기 입학생 및 복학예정자(지원 가능)」)으로 고쳤고, 나머지는 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "2027년 1학기 입학생 및 복학예정자(지원 가능)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "2027년 1학기 입학생과 복학예정자도 지원할 수 있습니다"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-23"
+ "updatedAt": "2026-12-24"
 }

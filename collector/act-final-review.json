@@ -635,25 +635,6 @@
    "pdfs": [],
    "problems": []
   },
-  "act-1moz6t0": {
-   "name": "[고용노동부] 2027 고용패널조사 학술대회 논문 공모",
-   "hash": "fafdc707d68e8b4f",
-   "at": "2026-12-05",
-   "readAt": "2026-12-05",
-   "cardHash": "759a92d8ef95f3ae",
-   "summary": "부문마다 자격·혜택이 달라 공통 내용만 둔 기존 카드를 유지하고, 각 줄에 원문 근거를 달았으며 제출기한(1월 29일 23:59 도착분) 일정 줄을 notes 에 더했습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 연구계획서 등 제출기한 2027년 1월 29일(금) 23:59 도착분까지 인정"
-    }
-   ],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
   "act-1yspnnh": {
    "name": "[공모/안내] DBEW Award 2027 국제 디자인 공모전 접수 안내",
    "hash": "52ae72df65071bb9",
@@ -6530,85 +6511,6 @@
    ],
    "problems": []
   },
-  "act-0dz56sd": {
-   "name": "[서울시립대학교 캠퍼스타운] 2027년「서울 임팩트 트랙 시스템」창업경진대회 및 캠퍼스타운 입주기업 모집",
-   "hash": "584edd96ca4ba8bf",
-   "at": "2026-12-22",
-   "readAt": "2026-12-22",
-   "cardHash": "90da73e06a8b2192",
-   "summary": "채무불이행·타 대학 수혜 기업의 신청 가능 예외, 30일 입주 협의, 협조 의무, 증빙 미첨부 책임, 일정·지원내용 변경 가능 등 빠진 유의사항을 notes 에 채웠고, 자격 줄의 끝말을 명사로 다듬었습니다.",
-   "changes": [
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "add",
-     "text": "외국인 유학생 창업자는 연령 제한 없음"
-    },
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "remove",
-     "text": "외국인 유학생 창업자는 연령 제한을 적용받지 않음"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 일정은 사업운영기관의 내부사정으로 변경될 수 있음"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 신용회복위원회 채무조정합의서 체결, 개인회생 변제계획인가·파산면책, 세금분납 성실 납부 등 정해진 경우에는 채무불이행·체납자라도 신청 가능"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 타 대학 캠퍼스타운 수혜 기업이라도 입주개시일 이전에 사업 수혜기간이 종료되거나 사업을 중도포기한 경우 신청 가능"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 부득이한 사유로 30일 이내 입주가 불가능한 경우 캠퍼스타운 담당자와 협의 가능"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "활동 내용: 캠퍼스타운 담당자의 이용실태, 성과점검 등 요청이 있을 경우 적극 협조해야 함"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 증빙자료 미첨부로 인한 불이익은 신청자의 책임임"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 공고문에 위배되거나 제출서류 및 신청서가 허위 또는 위·변조 등 부정한 방법으로 작성된 경우 선정 취소 및 퇴거 조치될 수 있음"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 지원내용은 앵커사업 운영 규정 및 규모에 따라 변경될 수 있음"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 허위 또는 위·변조 등 부정한 방법으로 작성된 경우 선정 취소 및 퇴거 조치될 수 있음"
-    }
-   ],
-   "roles": [],
-   "pdfs": [],
-   "problems": []
-  },
   "act-1iaouu4": {
    "name": "[서울기록원] 어린이 기록체험실 자원봉사자 모집",
    "hash": "c9090e9c14fe4d85",
@@ -7604,7 +7506,194 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "act-1rj6m63": {
+   "name": "[소담스퀘어 당산] 트렌드 코리아 2027 공동 저자 초청 소상공인 무료 온라인 특강",
+   "hash": "eda204aba2a18f9f",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "167299bc339519c1",
+   "summary": "자격·서류·일정 등은 원문과 맞아 그대로 두고, 빠져 있던 개인정보 관리 유의사항 한 줄을 notes 에 더했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 신청 시 요청하는 정보(개인정보 포함)는 사업운영기관에서 관리됩니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1l44ylc": {
+   "name": "[모집기간 연장] 「26 동계 통번역에디터 영어 취업캠프」 참여자 모집 (~12.28.(월)까지)",
+   "hash": "7ab1b67a0541e2da",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "fa783b4c7a455ad1",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-391a569870c30348",
+     "attach": null,
+     "hash": "391a569870c30348",
+     "role": "content",
+     "formStart": "",
+     "why": "캠프의 일정·모집 대상·혜택·지원방법을 알리는 웹포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-18c9zag": {
+   "name": "[국세청] 민생체감 세정혁신 국민자문단 모집",
+   "hash": "103a96a436f5aa30",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "ba5b2bbc9cbf9db1",
+   "summary": "카드 내용이 원문과 일치해 고친 것 없음(각 줄에 원문 근거만 붙임).",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-fdbc8ca27d78e591",
+     "attach": null,
+     "hash": "fdbc8ca27d78e591",
+     "role": "content",
+     "formStart": "",
+     "why": "본문과 같은 모집 대상·활동·분야·인원·기간·지원 방법을 담은 모집 포스터 그림입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-08us9yb": {
+   "name": "2027년 제19기 병무청 청춘예찬기자단 선발 안내",
+   "hash": "4e25b4e8f70b0a83",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "cd615cb4378eed1a",
+   "summary": "카드 내용은 원문과 맞아 그대로 두고, 지원서를 내려받을 수 있는 블로그 주소를 접수 방법에 따로 넣었으며, 결과 발표 일시와 발표 장소를 두 줄로 나누었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "지원서는 병무청 누리집(http://www.mma.go.kr) 공지사항에서 내려받아 작성"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "지원서는 병무청 블로그(https://blog.naver.com/mma9o9o)에서도 내려받아 작성할 수 있음"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "지원서는 병무청 누리집(http://www.mma.go.kr) 공지사항 또는 블로그에서 내려받아 작성"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 결과 발표 2027.1.20.(수) 16:00"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 결과는 병무청 누리집 및 네이버 블로그 공지사항에 발표"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 결과 발표 2027.1.20.(수) 16:00, 병무청 누리집 및 네이버 블로그 공지사항"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-b8ff8fd2eda18d25",
+     "attach": null,
+     "hash": "b8ff8fd2eda18d25",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 분야·자격·혜택·접수 방법·일정이 담긴 모집 포스터로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0vy34lt": {
+   "name": "2027 제6회 전국 장애/비장애 대학(원)생 창업경진대회",
+   "hash": "d87ca7672e44e460",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "29756e4c9ff5c6b3",
+   "summary": "고친 것 없음 (각 줄에 원문 근거만 붙였고, 본문의 「총 상금 1,080원」 오기 대신 포스터의 「총상금 1,080만 원」을 근거로 유지했습니다).",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "전국 대학(원)생 누구나 참가할 수 있습니다(휴학생, 졸업예정자 포함)."
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "전국 대학(원)생 누구나(휴학생, 졸업예정자 포함)"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-2fc1a2d07346f1d7",
+     "attach": null,
+     "hash": "2fc1a2d07346f1d7",
+     "role": "content",
+     "formStart": "",
+     "why": "모집기간·대회일정·참가대상·시상규모·신청 방법이 담긴 홍보 포스터로 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1uvwdzy": {
+   "name": "[수원시청소년청년재단] 2027 청년 네트워크 기획단 단원모집",
+   "hash": "e7baf9fb6563afed",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "e04a5be92473bcab",
+   "summary": "자격 줄의 「만 19~34세」를 원문대로 「19~34세」로 고쳤고(원문에 「만」이 없음), 나머지는 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "19~34세 청년"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "만 19~34세 청년"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-ec1af82facdd1750",
+     "attach": null,
+     "hash": "ec1af82facdd1750",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 내용·혜택·신청 방법이 담긴 모집 포스터 그림으로, 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-23"
+ "updatedAt": "2026-12-24"
 }
