@@ -445,12 +445,22 @@ function scLoadFail(res, noRetry, act) {
   return `<div class="empty" role="alert">${esc(scErrText(res))}${noRetry ? '' : `<button type="button" class="btn btn-outline btn-empty" data-sc="${esc(act || 'retry')}">다시 불러오기</button>`}</div>`;
 }
 /* 토큰이 나갔으면 알림이 그 수를 말한다(F5) — 머리줄의 토큰 단추는 시트에 가려 안 보인다. 지갑을 새로 받아 앞뒤를 견준다 */
-function scSnap() { return { t: scTokens(), f: ((sc.wallet && sc.wallet.kinds) || []).reduce((n, k) => n + Number(k.free_left || 0), 0) }; }
+function scSnap() { return { t: scTokens(), f: ((sc.wallet && sc.wallet.kinds) || []).reduce((n, k) => n + Number(k.free_left || 0), 0), known: !!sc.wallet }; }
 async function scSpentNote(was, verb) {
   await scLoadWallet();
   const now = scSnap();
   if (now.t < was.t) return ` · 토큰 ${was.t - now.t}개를 ${verb || '썼어요'}(남은 ${now.t}개)`;
   if (now.f < was.f) return ' · 무료 1번을 썼어요';
+  return '';
+}
+/* 돌아온 값(scSpentNote 의 짝 · 재설계 R5 검토) — 지갑을 새로 받아 **늘어난 만큼만** 말한다. 늘지 않았으면 말이 없다:
+   🔴 값 0 글은 맡긴 것이 없고, 지난 주(UTC ISO 주)에 맡긴 무료 횟수는 서버가 되돌리지 않는다(0010 ticket_settle) — 「맡긴 것이 돌아왔어요」를 늘 붙이면 거짓이 된다 */
+async function scBackNote(was) {
+  await scLoadWallet();
+  if (!was || !was.known) return '';   // 앞 지갑을 몰랐다(못 받아 왔다) — 견줄 수 없으면 말하지 않는다(0 과 견주면 잔액 전부가 '돌아왔다'가 된다)
+  const now = scSnap();
+  if (now.t > was.t) return ` · 토큰 ${now.t - was.t}개가 돌아왔어요`;
+  if (now.f > was.f) return ' · 무료 1번이 돌아왔어요';
   return '';
 }
 
@@ -543,7 +553,8 @@ function scStoreSet(name, v) {
 function scSaveTab() { scStoreSet('sc-tab', sc.tab); }
 /* 쓰다 만 글 — 시트를 실수로 내려도 다시 열면 그대로다(F16 · 이 기기의 메모리에만 · 올리면 지운다). 칸에 data-keep="열쇠" 를 달면 된다 */
 function scDraft(key) { return (sc.drafts && sc.drafts[key]) || ''; }
-function scDraftClear(prefix) { if (sc.drafts) Object.keys(sc.drafts).forEach((k) => { if (k.startsWith(prefix)) delete sc.drafts[k]; }); }
+/* 지운다 — 「:」로 끝나는 열쇠는 그 묶음 전부(쓰기 화면 'tm:new:' …) · 아니면 그 열쇠 하나만(🔴 'tm:msg:3' 이 글 31·300 에 쓰던 한마디까지 지웠다 — R5 검토) */
+function scDraftClear(prefix) { const p = String(prefix || ''); if (sc.drafts && p) Object.keys(sc.drafts).forEach((k) => { if (k === p || (p.endsWith(':') && k.startsWith(p))) delete sc.drafts[k]; }); }
 function scPicked(group) {
   const el = document.querySelector(`#${group} .chip.active`);
   return el ? el.dataset.v : '';
@@ -1928,11 +1939,16 @@ function scNewsItems() {
   const seen = scSeenLoad(), n = scNewsState(), out = [];
   (typeof tm !== 'undefined' && tm.offers || []).forEach((o) => {
     const was = o && !o.incoming ? seen.tm[o.id] : null;
-    if (was !== 'waiting' || !['accepted', 'declined', 'expired'].includes(o.status)) return;
+    /* 글이 닫혀 끝난 내 지원(cancelled + ended_by post — 팀장이 마감했거나 정원이 찼다 · 0014) — 내가 거둔 것(sender)과 갈라 알린다(R5 검토 · RC-06 「waiting → 다른 상태」).
+       지원(apply)만 — 내가 보낸 영입 제안이 글 마감으로 끝난 것은 늘 내가 한 일이다(글을 닫거나 정원을 채우는 것은 글쓴이뿐) */
+    const postEnd = !!o && o.kind === 'apply' && o.status === 'cancelled' && o.ended_by === 'post';
+    if (was !== 'waiting' || !(['accepted', 'declined', 'expired'].includes(o.status) || postEnd)) return;
     const t = String(o.post_title || '').slice(0, 24);
-    /* (재설계 R5 · RC-06 · S13) 받아들여졌으면 알림의 단추가 그 팀 방으로(「팀 방」) · 거절·무응답이면 「내 모집」의 「내 지원」으로 */
+    /* (재설계 R5 · RC-06 · S13) 받아들여졌으면 알림의 단추가 그 팀 방으로(「팀 방」) · 거절·무응답·글 마감이면 「내 모집」의 「내 지원」으로.
+       🔴 돈 말은 붙이지 않는다 — 돌아온 토큰은 장부 소식(「맡긴 토큰 n개가 돌아왔어요」)이 말하고, 값 0 글·지난 주 무료 횟수는 돌아온 것이 없다(R5 검토) */
     out.push(o.status === 'accepted' ? { key: `tm:${o.id}:${o.status}`, kind: 'team', go: `team-room:${Number(o.post_id)}`, label: '팀 방', text: `「${t}」 팀에 합류했어요` }
-      : { key: `tm:${o.id}:${o.status}`, kind: 'team', go: 'team-mine:apply', label: '내 지원', text: o.status === 'declined' ? `「${t}」 신청이 거절됐어요` : `「${t}」 신청은 답이 없어 맡긴 것이 돌아왔어요` });
+      : { key: `tm:${o.id}:${o.status}`, kind: 'team', go: 'team-mine:apply', label: '내 지원',
+        text: o.status === 'declined' ? `「${t}」 신청이 거절됐어요` : postEnd ? `「${t}」 모집이 마감됐어요` : `「${t}」 신청은 답이 없어 끝났어요` });
   });
   (typeof gt !== 'undefined' && gt.mine || []).forEach((p) => {
     const was = p ? seen.gt[p.id] : null;

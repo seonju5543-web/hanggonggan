@@ -180,10 +180,19 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       await page.waitForTimeout(900);
       const after = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'),
         ((document.querySelector('#cteam-foot .btn[aria-disabled="true"]') || {}).textContent || '').replace(/\s+/g, ' ').trim(), !!document.querySelector('#cteam-foot [data-tm="cancel"]'),
-        !document.querySelector('#cteam-foot [data-tm="apply"]'), ((document.querySelector('#tm-body .sc-post[data-id="31"] .tm-state') || {}).textContent || '').trim()]);
+        !document.querySelector('#cteam-foot [data-tm="apply"]'), ((document.querySelector('#tm-body .sc-post[data-id="31"] .tm-state') || {}).textContent || '').trim(),
+        !!document.activeElement && document.activeElement.matches('#cteam-foot .sc-actbar > .btn:last-child')]);
       eq(lastRpc('team_apply') && lastRpc('team_apply').body, { p_post: 31, p_message: '디자인 가능해요', p_role: '디자인' }, '지원 — 보내는 칸은 글 번호·한마디·🔴 (RC-03) 맡을 역할(값은 보내지 않는다 — 서버가 그 글의 값을 쓴다)');
-      eq([after[0], after[1], /^지원함 · \d+\.\d+\([^)]+\) \d\d:\d\d까지$/.test(after[2]), after[3], after[4], after[5]], ['cteam', false, true, true, true, '지원함'],
-        '🔴 (RC-03 · RC-04) 보내면 시트만 내려가고 모집 글 화면 그대로 — 막대가 「지원함 · 12.26(금) 14:20까지」(꺼진 꼴) + 「거두기」 · 밑에 깔린 목록 그 줄도 「지원함」(다시 받지 않고 그 줄만)', after[2]);
+      eq([after[0], after[1], /^지원함 · \d+\.\d+ \d\d:\d\d까지$/.test(after[2]), after[3], after[4], after[5], after[6]], ['cteam', false, true, true, true, '지원함', true],
+        '🔴 (RC-03 · RC-04 · RC-01) 보내면 시트만 내려가고 모집 글 화면 그대로 — 막대가 「지원함 · 12.26 14:20까지」(꺼진 꼴 · 요일 없이) + 「거두기」 · 밑에 깔린 목록 그 줄도 「지원함」(다시 받지 않고 그 줄만) · 🔴 (R5 검토) 막대를 다시 그려도 초점은 BODY 가 아니라 새 막대의 주 단추', after[2]);
+      /* (R5 검토) 320px — 「거두기」 + 「지원함 · …까지」가 막대 안에 든다(요일을 붙이면 294px 로 280px 칸을 넘어 단추가 오른쪽 여백 밖으로 밀렸다) */
+      await page.setViewportSize({ width: 320, height: 844 });
+      await page.waitForTimeout(200);
+      const narrow = await page.evaluate(() => { const bar = document.querySelector('#cteam-foot .sc-actbar'), b = bar && bar.querySelector('.btn:last-child');
+        return bar && b ? [bar.scrollWidth <= bar.clientWidth, Math.round(b.getBoundingClientRect().right) <= Math.round(bar.getBoundingClientRect().right), bar.scrollWidth, bar.clientWidth] : null; });
+      await page.setViewportSize({ width: 390, height: 900 });
+      await page.waitForTimeout(200);
+      eq(narrow && narrow.slice(0, 2), [true, true], '🔴 (R5 검토 · 320px) 지원함 막대 — 「거두기」와 「지원함 · …까지」 단추가 막대 칸 안에 든다', narrow);
       /* 거두기 — 두 번 누르기 · 거두면 다시 「지원하기」 */
       const c0 = rpcs('team_offer_cancel').length;
       await page.click('#cteam-foot [data-tm="cancel"]');
@@ -191,8 +200,14 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       const armed = [await textOf('#cteam-foot [data-tm="cancel"]'), rpcs('team_offer_cancel').length - c0];
       await page.click('#cteam-foot [data-tm="cancel"]');
       await page.waitForTimeout(900);
-      eq([armed, (lastRpc('team_offer_cancel') || {}).body, await textOf('#cteam-foot [data-tm="apply"]')], [['한 번 더 누르면 거둬요', 0], { p_offer: 82 }, '지원하기'],
-        '🔴 (S10) 거두기는 두 번 누르기 — 거두면 그 신청을 보내고 막대가 다시 「지원하기」');
+      const gone = await page.evaluate(() => [!!document.activeElement && document.activeElement.matches('#cteam-foot [data-tm="apply"]'),
+        ((document.querySelector('#toast .toast-head') || {}).textContent || '') + '|' + ((document.querySelector('#toast .toast-sub') || {}).textContent || '')]);
+      eq([armed, (lastRpc('team_offer_cancel') || {}).body, await textOf('#cteam-foot [data-tm="apply"]'), gone],
+        [['한 번 더 누르면 거둬요', 0], { p_offer: 82 }, '지원하기', [true, '신청을 거뒀어요|']],
+        '🔴 (S10) 거두기는 두 번 누르기 — 거두면 그 신청을 보내고 막대가 다시 「지원하기」 · 🔴 (R5 검토) 초점은 새 「지원하기」로(BODY 아님) · 지갑이 늘지 않았으면 「돌아왔어요」라고 말하지 않는다(값 0 글 · 지난 주 무료)', gone);
+      /* 돌아온 값 말(scBackNote) — 지갑을 새로 받아 늘어난 만큼만: 토큰이 늘면 「토큰 n개가 돌아왔어요」 · 무료 횟수가 늘면 「무료 1번이 돌아왔어요」 · 그대로면 말 없음 */
+      eq(await page.evaluate(async () => { const s = scSnap(); return [await scBackNote(s), await scBackNote(Object.assign({}, s, { t: s.t - 3 })), await scBackNote(Object.assign({}, s, { f: s.f - 1 })), await scBackNote({ t: 0, f: 0, known: false })]; }),
+        ['', ' · 토큰 3개가 돌아왔어요', ' · 무료 1번이 돌아왔어요', ''], '🔴 (R5 검토) 돌아온 값은 지갑이 늘어난 만큼만 말한다(scBackNote) · 앞 지갑을 몰랐으면 말하지 않는다(0 과 견주면 잔액 전부가 돌아온 것이 된다)');
     }
     {
       /* (RC-12 · D23) 거절된 사람 — 그 글의 막대는 「이번엔 함께 못 해요」(꺼진 꼴) + 까닭 · 지원 단추 없음 · 목록 줄 칩 「거절됨」(서버도 declined_before 로 막는다) */
@@ -216,6 +231,42 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
       await page.waitForTimeout(700);
     }
+    {
+      /* (RC-03 · S7 · R5 검토) 역할이 둘 이상인 글 — 맡을 역할을 고르기 전 「…지원」은 꺼진 꼴(aria-disabled) · 누르면 요청 없이 역할 칩 밑에 까닭 한 줄(🔴 눈에도 —
+         손가락으로 누른 뒤의 프로그램 초점은 테두리가 안 보인다) + 초점은 첫 칩 + 낭독기 · 고르면 까닭 줄이 숨고 단추가 켜진다 · 보내는 칸에 고른 역할 */
+      st.teamExtra = [{ id: 36, nickname: '나래', school: '한국대학교', activity_id: null, activity_title: null, title: '기획 디자인 구해요', body: '둘 다 구해요', roles: ['기획', '디자인'], need: 2, joined: 0,
+        same_school: false, price: 0, status: 'open', created_at: now, expires_at: inDays(6), mine: false, my_offer: null, room_id: null, waiting: 0 }];
+      await page.evaluate(() => { tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(700);
+      await page.click('#tm-body .sc-post[data-id="36"]');
+      await page.waitForTimeout(900);
+      await page.click('#cteam-foot [data-tm="apply"]');
+      await page.waitForTimeout(400);
+      const a0 = rpcs('team_apply').length;
+      const before = await page.evaluate(() => { const b = document.querySelector('#detail-sheet [data-tm="apply-send"]'), n = document.getElementById('tm-arole-need');
+        return [b && b.getAttribute('aria-disabled'), document.querySelectorAll('#tm-arole .chip.active').length, !!n && n.hidden]; });
+      await page.click('#detail-sheet [data-tm="apply-send"]', { force: true });
+      await page.waitForTimeout(250);
+      const pressed = await page.evaluate(() => { const n = document.getElementById('tm-arole-need'), a = document.activeElement;
+        return [!!n && !n.hidden && n.getClientRects().length > 0, n ? n.textContent : null, !!a && a === document.querySelector('#tm-arole .chip'), (document.getElementById('sc-live') || {}).textContent]; });
+      const sent0 = rpcs('team_apply').length - a0;
+      await page.click('#tm-arole .chip[data-v="디자인"]');
+      const chosen = await page.evaluate(() => { const b = document.querySelector('#detail-sheet [data-tm="apply-send"]'), n = document.getElementById('tm-arole-need'); return [b.getAttribute('aria-disabled'), !!n && n.hidden]; });
+      await page.click('#detail-sheet [data-tm="apply-send"]');
+      await page.waitForTimeout(900);
+      eq([before, pressed, sent0, chosen, (lastRpc('team_apply') || {}).body],
+        [['true', 0, true], [true, '맡을 역할을 골라 주세요', true, '맡을 역할을 골라 주세요'], 0, [null, true], { p_post: 36, p_message: '', p_role: '디자인' }],
+        '🔴 (RC-03 · S7 · R5 검토) 역할 둘인 글 — 고르기 전 단추는 꺼진 꼴 · 누르면 요청 0 · 칩 밑 까닭 줄 「맡을 역할을 골라 주세요」(눈에 보인다) · 초점은 첫 칩 · 낭독기에도 · 고르면 줄이 숨고 단추가 켜진다 · 보내는 칸에 고른 역할', [before, pressed, chosen]);
+      await page.click('#screen-cteam .sub-back');
+      await page.waitForTimeout(500);
+      st.teamExtra = null;
+      await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(700);
+    }
+    /* (R5 검토) 쓰던 글 지우기는 그 열쇠 하나만 — 글 3 에 지원해도 글 31 에 쓰던 한마디는 남는다 · 「:」로 끝나는 묶음 열쇠(쓰기 화면)는 그 묶음 전부 */
+    eq(await page.evaluate(() => { const keep = sc.drafts; sc.drafts = { 'tm:msg:3': 'a', 'tm:msg:31': 'b', 'tm:new:title': 'c', 'tm:new:body': 'd', x: 'e' };
+      scDraftClear('tm:msg:3'); const one = Object.keys(sc.drafts).sort(); scDraftClear('tm:new:'); const all = Object.keys(sc.drafts).sort(); sc.drafts = keep; return [one, all]; }),
+      [['tm:msg:31', 'tm:new:body', 'tm:new:title', 'x'], ['tm:msg:31', 'x']], '🔴 (R5 검토) scDraftClear — 「:」로 끝나지 않는 열쇠는 그 하나만 지운다(앞글자가 같은 다른 글의 쓰던 한마디·고른 역할은 남는다)');
     /* (RC-04) 답 기한 · 끝난 낱말 — 관점별(보낸 쪽 · 받은 쪽) · 끝난 까닭(ended_by)으로 가른다 · 「거둔」 낱말은 글 마감에 쓰지 않는다 */
     eq(await page.evaluate(() => {
       const h = (x) => new Date(Date.now() + x * 3600000).toISOString();
@@ -396,6 +447,25 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
       await page.waitForTimeout(700);
     }
+    /* (RC-08 · R5 검토) 내 지원 줄 — 그 모집 글의 공고를 앱 자료에서 찾았고 마감을 알면 공고 이름 옆에 「마감 D-n」(모집 글 화면의 공고 줄과 같은 D-day) ·
+       못 찾으면 글쓴이가 적은 이름만(D-day 없음). 🔴 실데이터에 기대지 않게 검토용 공고 하나를 잠깐 넣었다 뺀다 */
+    eq(await page.evaluate(() => {
+      const items = typeof liveActivities !== 'undefined' && liveActivities && Array.isArray(liveActivities.items) ? liveActivities.items : null;
+      if (!items) return 'no-items';
+      const d = new Date(); d.setDate(d.getDate() + 5);
+      const n = { id: 'act-r5rev', url: 'https://example.test/r5rev', title: '검토용 공모전', host: '주최', deadline: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
+      items.push(n);
+      const keep = tm.ref.posts;
+      tm.ref.posts = [{ id: 9901, activity_id: 'act-r5rev', activity_title: '옛 이름' }, { id: 9902, activity_id: 'act-none', activity_title: '글쓴이가 적은 이름' }];
+      const row = (pid) => { const box = document.createElement('div');
+        box.innerHTML = tmOfferRowHtml({ id: pid, kind: 'apply', post_id: pid, post_title: '검토용 모집 글', activity_title: '옛 이름', status: 'waiting', expires_at: new Date(Date.now() + 50 * 3600000).toISOString(), incoming: false, held_tokens: 0 });
+        return [(box.querySelector('.tm-offer-main .sc-row-ctx') || {}).textContent || '', (box.querySelector('.tm-offer-main .tm-act-due') || {}).textContent || ''];
+      };
+      const out = [row(9901), row(9902)];
+      tm.ref.posts = keep;
+      items.splice(items.indexOf(n), 1);
+      return out;
+    }), [['검토용 공모전', '마감 D-5'], ['글쓴이가 적은 이름', '']], '🔴 (RC-08 · R5 검토) 내 지원 줄 — 앱 자료에서 찾은 공고는 이름 옆에 「마감 D-5」 · 못 찾으면 글쓴이가 적은 이름만(D-day 없음)');
     /* 공고 시트에 붙는 줄 — 실제 장학 시트를 열어 본다 */
     const schId = await page.evaluate(() => { const s = allScholarships().find((x) => x && x.id && !String(x.id).startsWith('act:')); if (s) openDetail(s.id); return s ? s.id : null; });
     await page.waitForTimeout(800);
@@ -529,15 +599,23 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       await page.keyboard.press('ArrowLeft');
       await page.waitForTimeout(800);
       const talk = await page.evaluate(() => [document.activeElement && document.activeElement.id, (document.querySelector('#cref-body .sc-subtab[aria-selected="true"]') || {}).id, !!document.getElementById('cref-list'), !document.getElementById('cref-tm-list'), document.getElementById('sc-fab').textContent]);
+      /* (R5 검토) 팀 목록을 받는 사이 「이야기」로 돌아오면 늦게 온 팀 목록이 이야기 칸을 덮지 않는다 */
+      st.delay.team_posts_v = 1200;
+      await page.click('#cref-tab-team');
+      await page.waitForTimeout(150);
+      await page.click('#cref-tab-talk');
+      await page.waitForTimeout(1700);
+      const race = await page.evaluate(() => [(document.querySelector('#cref-body .sc-subtab[aria-selected="true"]') || {}).id, !!document.getElementById('cref-list'), !!document.getElementById('cref-tm-list')]);
+      delete st.delay.team_posts_v;
       await page.click('#cref-tab-team');
       await page.waitForTimeout(700);
       const fab2 = await page.evaluate(() => document.getElementById('sc-fab').textContent);
       await page.click('#screen-cref .sub-back');
       await page.waitForTimeout(1100);
       const back = await page.evaluate(() => [currentScreen, document.getElementById('detail-sheet').classList.contains('show'), !!document.querySelector('#detail-sheet .act-sheet')]);
-      eq([asked, teamTab, talk, fab2, back],
-        [true, ['cref', ['이야기', '팀원 모집*'], true, [['31', 0]], '모집 글 쓰기', true], ['cref-tab-talk', 'cref-tab-talk', true, true, '이야기 쓰기'], '모집 글 쓰기', ['community', true, true]],
-        '🔴 (RC-08) 「팀원 모집 · 전체 보기」 → 공고 모아 보기 「팀원 모집」 탭(그 공고로 묻는다 · 탭 「이야기 · 팀원 모집」 · 줄에 공고 이름 되풀이 없음 · 알약 「모집 글 쓰기」) · 화살표로 「이야기」(그 공고 이야기 · 알약 「이야기 쓰기」) · 다시 「팀원 모집」 · ‹ 면 그 활동 시트');
+      eq([asked, teamTab, talk, race, fab2, back],
+        [true, ['cref', ['이야기', '팀원 모집*'], true, [['31', 0]], '모집 글 쓰기', true], ['cref-tab-talk', 'cref-tab-talk', true, true, '이야기 쓰기'], ['cref-tab-talk', true, false], '모집 글 쓰기', ['community', true, true]],
+        '🔴 (RC-08) 「팀원 모집 · 전체 보기」 → 공고 모아 보기 「팀원 모집」 탭(그 공고로 묻는다 · 탭 「이야기 · 팀원 모집」 · 줄에 공고 이름 되풀이 없음 · 알약 「모집 글 쓰기」) · 화살표로 「이야기」(그 공고 이야기 · 알약 「이야기 쓰기」) · 🔴 (R5 검토) 받는 사이 탭을 바꾸면 늦은 팀 목록이 이야기 칸을 덮지 않는다 · 다시 「팀원 모집」 · ‹ 면 그 활동 시트', race);
     }
     {
       /* 활동 시트에서 연 글 → 오른쪽으로 쓸어(TouchEvent) 돌아오면 그 활동 시트(번호가 있는 글은 번호와 주소가 달라 주소로 다시 연다) */

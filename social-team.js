@@ -98,15 +98,16 @@ async function tmLoadMinePosts() {
 /* ---------------- 작은 부품 — 날짜 · 기한 · 공고 · 내 사이 ---------------- */
 const TM_DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
 const tmPad = (n) => String(n).padStart(2, '0');
-/* 「12.09(화)」 · 시각을 붙이면 「12.09(화) 14:20」 */
-function tmDate(t, clock) {
+/* 「12.09(화)」 · 시각을 붙이면 「12.09(화) 14:20」 · noDay 면 요일 없이 「12.09 14:20」 */
+function tmDate(t, clock, noDay) {
   const d = new Date(t);
   if (Number.isNaN(d.getTime())) return '';
-  return `${d.getMonth() + 1}.${tmPad(d.getDate())}(${TM_DAY_KO[d.getDay()]})${clock ? ` ${tmPad(d.getHours())}:${tmPad(d.getMinutes())}` : ''}`;
+  return `${d.getMonth() + 1}.${tmPad(d.getDate())}${noDay ? '' : `(${TM_DAY_KO[d.getDay()]})`}${clock ? ` ${tmPad(d.getHours())}:${tmPad(d.getMinutes())}` : ''}`;
 }
 /* 답 기한(RC-04) — 24시간 넘게 남으면 「12.09(화) 14:20까지」 · 하루 안이면 「22시간 남음」 · 한 시간 안이면 「40분 남음」(soon — 빨간 글자 · 글자도 바뀐다) · 지났으면 「기한 지남」.
-   answer — 받은 쪽(답할 사람)의 말: 「22시간 안에 답」 · 「12.09(화) 14:20까지 답」 */
-function tmDue(iso, answer) {
+   answer — 받은 쪽(답할 사람)의 말: 「22시간 안에 답」 · 「12.09(화) 14:20까지 답」 · short — 요일 없이(「12.09 14:20까지」 — 모집 글 화면 막대의 단추 글자 · RC-01 의 꼴 ·
+   🔴 요일을 붙이면 320px 에서 「거두기」 + 단추가 막대를 넘쳐 단추가 오른쪽 여백 밖으로 밀렸다 — R5 검토) */
+function tmDue(iso, answer, short) {
   const t = Date.parse(iso);
   if (!(t > 0)) return null;
   const left = t - Date.now();
@@ -115,7 +116,7 @@ function tmDue(iso, answer) {
     const n = left <= 3600000 ? `${Math.max(1, Math.floor(left / 60000))}분` : `${Math.floor(left / 3600000)}시간`;
     return { text: answer ? `${n} 안에 답` : `${n} 남음`, soon: true, past: false };
   }
-  return { text: `${tmDate(t, true)}까지${answer ? ' 답' : ''}`, soon: false, past: false };
+  return { text: `${tmDate(t, true, short)}까지${answer ? ' 답' : ''}`, soon: false, past: false };
 }
 function tmDueHtml(iso, answer) {
   const d = tmDue(iso, answer);
@@ -412,7 +413,7 @@ function tmActbarHtml(p) {
   }
   if (r.state === 'joined') return `<div class="sc-actbar">${info('팀 합류', '')}<button type="button" class="btn btn-primary" data-tm="room-of" data-post="${Number(p.id)}"${p.room_id ? ` data-room="${Number(p.room_id)}"` : ''}>팀 방 열기</button></div>`;
   if (r.state === 'waiting') {
-    const due = r.offer ? tmDue(r.offer.expires_at) : null;
+    const due = r.offer ? tmDue(r.offer.expires_at, false, true) : null;   // 요일 없이 — 320px 막대에 「거두기」와 함께 들어간다(R5 검토)
     return `<div class="sc-actbar">${r.offer ? `<button type="button" class="btn-link tm-cancel" data-tm="cancel" data-id="${Number(r.offer.id)}" data-post="${Number(p.id)}">거두기</button>` : ''}
       <button type="button" class="btn btn-primary" aria-disabled="true">지원함${due && !due.past ? ` · ${esc(due.text)}` : ''}</button></div>`;
   }
@@ -456,16 +457,20 @@ function tmOfferRowHtml(o) {
   const kind = o.kind === 'apply' ? '<span class="sc-tag">지원</span>' : '<span class="sc-tag best">영입 제안</span>';
   const onMine = (o.kind === 'apply' && o.incoming) || (o.kind === 'scout' && !o.incoming);   // 내 글에 걸린 신청(내 팀) — 위쪽은 사람
   const who = [esc(o.other_school || ''), o.other_dept ? esc(o.other_dept) : '', Number(o.other_wins) ? `합격 인증 ${Number(o.other_wins)}` : ''].filter(Boolean).join(' · ');
-  /* 내 지원 줄의 공고 이름 — 그 모집 글을 알면 앱 자료에서 다시 찾고(tmRefLabel) · 모르면 신청에 실린 글자(글쓴이가 적은 것) */
+  /* 내 지원 줄의 공고 이름 — 그 모집 글을 알면 앱 자료에서 다시 찾고(tmRefLabel) · 모르면 신청에 실린 글자(글쓴이가 적은 것).
+     앱 자료에서 찾았고 마감을 알면 그 옆에 공고 마감 D-day(RC-08 「공고 마감 D-day 를 따라붙인다 — 내 모집 줄」 · R5 검토) */
   const kp = onMine ? null : tmKnownPost(o.post_id);
-  const actText = kp ? (tmRefLabel(kp) || {}).text : o.activity_title;
+  const lab = kp ? tmRefLabel(kp) : null;
+  const actText = kp ? (lab || {}).text : o.activity_title;
+  const actD = lab && lab.ok && lab.act.deadline && typeof dday === 'function' ? dday(lab.act.deadline) : null;
+  const actDue = actD && actD.label ? `<span class="tm-due tm-act-due${actD.cls === 'urgent' ? ' urgent' : ''}">마감 ${esc(actD.label)}</span>` : '';
   const top = onMine
     ? `<div class="tm-offer-top"><span class="tm-offer-who">${o.kind === 'scout' ? kind : ''}<b>${esc(o.other_nickname || '')}</b></span>${right}</div>
        ${who ? `<p class="sc-post-meta">${who}</p>` : ''}`
     : `<button type="button" class="tm-offer-main" data-tm="open" data-id="${Number(o.post_id)}">
          <span class="tm-offer-top"><span class="tm-offer-who">${kind}</span>${right}</span>
          <span class="sc-post-title">${esc(o.post_title || '')}</span>
-         ${actText ? `<span class="sc-row-ctx">${esc(actText)}</span>` : ''}
+         ${actText ? `<span class="tm-row-top"><span class="sc-row-ctx">${esc(actText)}</span>${actDue}</span>` : ''}
          ${o.incoming ? `<span class="sc-post-meta">${esc(o.other_nickname || '')} 팀장${o.other_school ? ' · ' + esc(o.other_school) : ''}</span>` : ''}
        </button>`;
   const role = o.role ? `<span class="tm-row-roles"><span class="sc-tag best">${esc(o.role)}</span></span>` : '';
@@ -514,7 +519,8 @@ function tmApplyOpen(id) {
     <div class="sc-sheet-head"><h3 class="sheet-title">지원</h3>${scNowTag('team_apply')}</div>
     ${post ? `<div class="tm-target"><b>${esc(post.title)}</b><small>${[ref ? esc(ref.text) : '', `팀장 ${esc(post.nickname)}`].filter(Boolean).join(' · ')}</small></div>` : ''}
     ${roles.length ? `<div class="field"><span class="field-label" id="tm-arole-l">맡을 역할</span>
-      <div class="chip-group" id="tm-arole" role="group" aria-labelledby="tm-arole-l">${roles.map((r) => `<button type="button" class="chip ${r === role ? 'active' : ''}" aria-pressed="${r === role}" data-tm="arole" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>` : ''}
+      <div class="chip-group" id="tm-arole" role="group" aria-labelledby="tm-arole-l">${roles.map((r) => `<button type="button" class="chip ${r === role ? 'active' : ''}" aria-pressed="${r === role}" data-tm="arole" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+      <span class="sc-field-err" id="tm-arole-need" hidden>맡을 역할을 골라 주세요</span></div>` : ''}
     <div class="field"><div class="tm-field-head"><label class="field-label" for="tm-msg">한마디</label><span class="sc-count" id="tm-msg-n" aria-hidden="true">${draft.length}/300</span></div>
       <input type="text" id="tm-msg" maxlength="300" placeholder="맡을 수 있는 일을 적어 주세요" autocomplete="off" data-keep="tm:msg:${Number(id)}" value="${esc(draft)}" /></div>
     <div id="tm-card-teaser"></div>
@@ -539,6 +545,8 @@ function tmPickRole(b) {
   const g = b.closest('#tm-arole');
   if (!g) return;
   g.querySelectorAll('.chip').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', String(c === b)); });
+  const need = document.getElementById('tm-arole-need');
+  if (need) need.hidden = true;   // 골랐다 — 꺼진 단추를 눌러 보였던 까닭 줄을 숨긴다
   const send = document.querySelector('#detail-sheet [data-tm="apply-send"]');
   if (!send) return;
   if (!sc.drafts) sc.drafts = {};
@@ -632,10 +640,13 @@ async function tmAnswer(id, ok) {
   /* 팀 방이 열렸다 — 방은 지금 화면 위로 뜬다(누른 사람은 바로 · S13) · 방 목록은 새로 받는다(새 방의 이름 · 머리줄 숫자) */
   if (room) scOpenRoom(room);
 }
+/* 거두기 — 돌아온 것은 지갑을 새로 받아 늘어난 만큼만 말한다(scBackNote · R5 검토). 🔴 「맡긴 것이 돌아왔어요」를 늘 붙이지 말 것 —
+   값 0 글은 맡긴 것이 없고, 지난 주(UTC ISO 주)에 맡긴 무료 횟수는 서버가 되돌리지 않는다(0010 ticket_settle · tmOfferWord 와 같은 약속) */
 async function tmCancel(id, pid) {
+  const was = scSnap();
   const res = await scRpc('team_offer_cancel', { p_offer: Number(id) });
   if (!res.ok) toast(scErrText(res));
-  else { toast('신청을 거뒀어요 · 맡긴 것이 돌아왔어요'); scLoadWallet(); if (typeof scNewsRebase === 'function') scNewsRebase('tm'); }
+  else { toast('신청을 거뒀어요' + await scBackNote(was)); if (typeof scNewsRebase === 'function') scNewsRebase('tm'); }
   await tmAfterChange(pid || (tmOfferOf(id) || {}).post_id, id);
 }
 async function tmClose(pid) {
@@ -651,16 +662,23 @@ async function tmAfterChange(pid, focusOffer) {
   if (d && d.p) {
     if (tmPostLive(d.p.id)) { tm.post = d.p; tmDrawPost(); appScrollTo(y); }
     tmPatchRow(d.p);
-  } else if (pid && tmPostLive(Number(pid))) tmShowPost(Number(pid), { quiet: true, scroll: y });
+  } else if (pid && tmPostLive(Number(pid))) await tmShowPost(Number(pid), { quiet: true, scroll: y });   // 그새 볼 수 없게 된 글 — 「볼 수 없는 글이에요」 + 목록으로
   if (tmMineLive()) await tmDrawMine({ quiet: true, scroll: y });
   tmSlotCount();
-  if (focusOffer != null) {
-    /* 답한 줄로 — 그 줄이 접힌 「지난 신청」으로 들어가 안 보이면 그 글의 「지원자」 단추 → 모집 글 화면의 지원자 머리 → 고른 탭 차례(초점이 BODY 로 떨어지지 않게) */
-    const seen = (el) => !!el && el.getClientRects().length > 0 && !el.closest('details:not([open]) > :not(summary)');   // 접힌 <details> 속은 상자가 있어도(크롬) 초점을 못 받는다
-    const go = [document.querySelector(`.tm-offer[data-offer="${Number(focusOffer)}"]`), pid ? document.querySelector(`#cmine-body [data-tm="apps-toggle"][data-id="${Number(pid)}"]`) : null,
-      document.getElementById('cteam-apps-h'), document.querySelector('#cmine-body .sc-subtab[aria-selected="true"]')].find(seen);
-    if (go) { if (!go.matches('button, a, input, [tabindex]')) go.setAttribute('tabindex', '-1'); go.focus({ preventScroll: true }); }
-  }
+  /* 초점 — 다시 그리며 누른 단추가 사라졌으면 BODY 로 떨어지지 않게(S14).
+     ① 신청 줄에서 답했으면(focusOffer) 그 줄 → 접힌 「지난 신청」으로 들어가 안 보이면 그 글의 「지원자」 단추 → 모집 글 화면의 지원자 머리 → 고른 탭 차례
+     ② 모집 글 화면 막대에서 한 일(지원 보내기 · 거두기 · 마감 · 영입 제안 답)은 막대를 통째로 다시 그려 누른 단추가 사라진다 → 새 막대의 주 단추로
+        (🔴 R5 검토 — 전에는 ① 만 있어 막대에서 한 일 뒤에는 늘 BODY 로 떨어졌다 · 초점이 아직 살아 있는 요소에 있으면 건드리지 않는다) */
+  const a = document.activeElement;
+  const lost = !a || a === document.body || !a.isConnected;
+  if (focusOffer == null && !lost) return;
+  const seen = (el) => !!el && el.getClientRects().length > 0 && !el.closest('details:not([open]) > :not(summary)');   // 접힌 <details> 속은 상자가 있어도(크롬) 초점을 못 받는다
+  const bar = document.querySelector('#cteam-foot .sc-actbar > .btn:last-child') || document.querySelector('#cteam-body [data-sc="nav-back"]');   // 막대 주 단추 · 글이 사라졌으면 「목록으로」
+  const head = document.getElementById('cteam-apps-h'), tabOn = document.querySelector('#cmine-body .sc-subtab[aria-selected="true"]');
+  const go = (focusOffer != null
+    ? [document.querySelector(`.tm-offer[data-offer="${Number(focusOffer)}"]`), pid ? document.querySelector(`#cmine-body [data-tm="apps-toggle"][data-id="${Number(pid)}"]`) : null, head, tabOn, bar]
+    : [bar, head, tabOn]).find(seen);
+  if (go) { if (!go.matches('button, a, input, [tabindex]')) go.setAttribute('tabindex', '-1'); go.focus({ preventScroll: true }); }
 }
 /* 팀 방 — 그 모집 글의 방(rooms_v.ref_id)을 연다 · 방 목록을 아직 모르면 받아 보고, 그래도 없으면 그 모집 글 화면(「팀 방 열기」가 방 번호를 안다) */
 async function tmRoomOf(pid, roomId, from) {
@@ -979,6 +997,8 @@ async function tmRefDraw(ref, o) {
   const seq = v.seq = (v.seq || 0) + 1;
   const [res] = await Promise.all([scList('team_posts_v', `select=${TM_POST_COLS}&activity_id=eq.${encodeURIComponent(ref.id)}&order=id.desc&limit=60`), tm.offers === null ? tmLoadOffers({ quiet: true }) : null]);
   if (v.seq !== seq || v.key !== key || typeof currentScreen === 'undefined' || currentScreen !== 'cref' || !document.getElementById('cref-pane')) return;
+  /* 🔴 받는 사이 「이야기」 탭으로 바꿨으면 그리지 않는다 — 늦게 온 팀 목록이 이야기 칸을 덮었다(R5 검토 · 이야기 쪽 cmRefDraw 는 탭을 본다) */
+  if (typeof cm === 'undefined' || !cm.refView || cm.refView.key !== key || (typeof cmRefTab === 'function' && cmRefTab(cm.refView.ref) !== 'team')) return;
   if (!res.ok && opts.quiet && had) { toast(scErrText(res)); return; }   // 당겨서 새로고침이 못 받았다 — 알던 목록을 비우지 않는다
   v.err = res.ok ? null : res;
   v.posts = res.ok && Array.isArray(res.json) ? res.json : [];
@@ -1008,9 +1028,17 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
 }
 function tmClick(b) {
   const k = b.dataset.tm;
-  /* 꺼진 보내기 단추는 요청 없이 — 맡을 역할을 안 골랐으면 역할 칩으로(낭독기에 까닭) · 모자라면 그 자리의 「토큰 받는 법」으로(W07) */
+  /* 꺼진 보내기 단추는 요청 없이 — 맡을 역할을 안 골랐으면 역할 칩 밑에 까닭 한 줄(눈에도 · 낭독기에도) + 초점은 역할 칩으로 · 모자라면 그 자리의 「토큰 받는 법」으로(W07).
+     🔴 까닭 줄을 빼지 말 것 — 손가락으로 누른 뒤의 프로그램 초점은 테두리가 안 보여(:focus-visible 아님) 눈으로는 아무 일도 없었다(R5 검토 · S7) */
   if (b.getAttribute('aria-disabled') === 'true' && (k === 'apply-send' || k === 'scout-send')) {
-    if (k === 'apply-send' && tmApplyNeedsRole(b.dataset.id)) { const c = document.querySelector('#tm-arole .chip'); if (c) c.focus(); scSay('맡을 역할을 골라 주세요'); return; }
+    if (k === 'apply-send' && tmApplyNeedsRole(b.dataset.id)) {
+      const need = document.getElementById('tm-arole-need');
+      if (need) need.hidden = false;
+      const c = document.querySelector('#tm-arole .chip');
+      if (c) c.focus();
+      scSay('맡을 역할을 골라 주세요');
+      return;
+    }
     scShortFocus(b);
     return;
   }

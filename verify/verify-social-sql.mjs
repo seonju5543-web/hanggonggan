@@ -22,7 +22,7 @@
        SOCIAL_PG_HOST=<소켓 폴더> SOCIAL_PG_PORT=<포트> [SOCIAL_PG_USER=postgres]
      · 🔴 Postgres 가 없으면 **조용히 지나가지 않는다** — REQUIRE_PG=1(관문 verify-ui.yml)이면 실패,
        아니면 '건너뜀'을 크게 적고 exit 0. */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -747,6 +747,33 @@ console.log('\n[5] 팀 빌딩 — 모집 · 지원 · 영입 · 팀 방');
       as(U.b, `select status from public.team_posts_v where id = ${tp3}`).out],
       ['cancelled/post', 2, 'closed'], '🔴 (R5 · 0014) 정원이 차 저절로 닫히면 기다리던 C 의 신청은 ended_by=post 로 끝나고 맡긴 무료 한 번이 곧바로 돌아온다');
     good(as(U.d, `select public.room_leave(${r3})`), '(뒷정리) D 가 그 팀 방에서 나간다');
+  }
+  /* (R5 검토) 마감과 거두기가 엇갈려도 먼저 끝난 거두기는 거두기(ended_by=sender)로 남는다 — 진짜 두 연결로 엇갈리게 한다.
+     C 의 거두기가 그 신청 줄을 쥔 채 1.5초 머무는 사이 팀장이 글을 닫는다 → 닫기의 고리가 그 줄을 기다렸다가 다시 재서 건너뛰어야 한다.
+     🔴 고리에 for update 가 없으면 닫기가 낡은 상태(waiting)를 읽고 잠금이 풀리자 sender 를 post 로 덮어썼다(지원자 화면 「거둠」 → 「글이 마감됨」) */
+  {
+    const tp4 = as(U.b, `select public.team_post_create(null, null, '엇갈리는 팀', '여럿', '{기획}', 3, false, 30, 0)`).out;
+    const oX = as(U.c, `select public.team_apply(${tp4}, '해요', '기획')`).out;
+    ok(/^\d+$/.test(oX), 'C 가 값 0 글에 지원한다(엇갈림 준비)', oX);
+    const slow = new Promise((resolve) => {
+      const ch = spawn('psql', ['-h', HOST, '-p', PORT, '-U', USER, '-d', DB, '-At', '-q', '-v', 'ON_ERROR_STOP=1', '-f', '-'], { stdio: ['pipe', 'pipe', 'pipe'] });
+      let out = '', err = '';
+      ch.stdout.on('data', (b) => { out += b; });
+      ch.stderr.on('data', (b) => { err += b; });
+      ch.on('close', (code) => resolve({ ok: code === 0, out: out.trim(), err: err.trim() }));
+      ch.stdin.end(wrap('authenticated', { sub: U.c, role: 'authenticated' }, `select public.team_offer_cancel(${oX});\nselect pg_sleep(1.5)`));
+    });
+    /* 거두기가 줄을 쥐고 쉬는 중인지 본다(그 연결의 지금 물음이 pg_sleep) — 시각에 기대지 않는다 */
+    let held = false;
+    for (let i = 0; i < 100 && !held; i++) {
+      held = su(`select count(*) from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid() and state = 'active' and query like '%pg_sleep(1.5)%'`).out === '1';
+      if (!held) spawnSync('sleep', ['0.05']);
+    }
+    ok(held, '(엇갈림 준비) C 의 거두기가 신청 줄을 쥔 채 머문다');
+    const close = as(U.b, `select public.team_post_close(${tp4})`);   // 거두기가 끝날 때까지 기다린다
+    const cancel = await slow;
+    eq([cancel.ok, close.ok, su(`select status || '/' || coalesce(ended_by, '-') from public.team_offers where id = ${oX}`).out],
+      [true, true, 'cancelled/sender'], '🔴 (R5 검토 · 0014) 마감과 거두기가 엇갈려도 먼저 끝난 거두기는 ended_by=sender 로 남는다(닫기 고리가 그 줄을 다시 재서 건너뛴다)');
   }
   resetFree(U.a);
   good(as(U.c, `select public.room_leave(${room})`), '방에서 나간다');

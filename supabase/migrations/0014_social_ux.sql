@@ -303,14 +303,16 @@ begin
 end;
 $$;
 
--- 마감(0012 같은 서명) — 기다리던 지원·제안은 끝난 까닭 post 로 끝내고 맡긴 값을 돌려준다
+-- 마감(0012 같은 서명) — 기다리던 지원·제안은 끝난 까닭 post 로 끝내고 맡긴 값을 돌려준다.
+--   🔴 고리는 for update 로 잡는다(R5 검토) — 같은 순간 지원자가 거두면(team_offer_cancel 이 그 줄을 쥔 채) 잠금이 풀린 뒤 상태를 다시 재서
+--      이미 끝난 줄은 건너뛴다. 없으면 거둔 줄의 끝난 까닭 sender 를 post 로 덮어써 지원자 화면이 「거둠」 대신 「글이 마감됨」이 됐다(값은 ticket_settle 이 한 번만 돌려준다)
 create or replace function public.team_post_close(p_id bigint) returns void
   language plpgsql security definer set search_path = public as $$
 declare uid uuid := public.social_uid(); o record;
 begin
   update public.team_posts set status = 'closed' where id = p_id and author = uid and status = 'open';
   if not found then raise exception 'not_found'; end if;
-  for o in select id, hold_id from public.team_offers where post_id = p_id and status = 'waiting' loop
+  for o in select id, hold_id from public.team_offers where post_id = p_id and status = 'waiting' for update loop
     update public.team_offers set status = 'cancelled', ended_by = 'post' where id = o.id;
     perform public.ticket_settle(o.hold_id, 'returned');
   end loop;

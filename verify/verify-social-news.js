@@ -98,6 +98,18 @@ runSocial({ title: '커뮤니티 화면 검증 — 새 소식', fill: ['verified
       await lp.waitForTimeout(1400);
       eq(await lp.evaluate(() => [((document.querySelector('#toast .toast-head') || {}).textContent || '') + ' · ' + ((document.querySelector('#toast .toast-sub') || {}).textContent || ''), ((document.querySelector('#toast .toast-undo') || {}).textContent || '')]),
         ['토큰 20개가 들어왔어요 · 합격 인증', '내역'], '🔴 (S12 · W10) 그새 들어온 토큰 — 커뮤니티를 열 때 알림 하나(「토큰 20개가 들어왔어요 · 합격 인증」 · 「내역」)');
+      /* (R5 검토 · RC-06) 팀 갈래 소식 글자 — 무응답은 돈 말 없이 「… 답이 없어 끝났어요」(돌아온 토큰은 장부 소식이 말한다 · 값 0 글·지난 주 무료 횟수는 돌아온 것이 없다) ·
+         글 마감으로 끝난 내 지원(cancelled + ended_by post)도 알린다(「… 모집이 마감됐어요」 · 「내 지원」) · 내가 거둔 것(sender) · 내가 보낸 영입 제안이 내 글 마감으로 끝난 것은 알리지 않는다 */
+      eq(await lp.evaluate(() => {
+        const keepO = tm.offers, keepS = sc.seen;
+        sc.seen = { v: 1, cm: {}, tm: { 901: 'waiting', 902: 'waiting', 903: 'waiting', 904: 'waiting' }, gt: {}, led: 0 };
+        tm.offers = [{ id: 901, kind: 'apply', incoming: false, status: 'expired', post_title: '무응답 팀' }, { id: 902, kind: 'apply', incoming: false, status: 'cancelled', ended_by: 'post', post_title: '마감된 팀' },
+          { id: 903, kind: 'apply', incoming: false, status: 'cancelled', ended_by: 'sender', post_title: '거둔 팀' }, { id: 904, kind: 'scout', incoming: false, status: 'cancelled', ended_by: 'post', post_title: '내 글' }];
+        const items = scNewsItems().filter((x) => x.kind === 'team').map((x) => [x.text, x.go, x.label]);
+        tm.offers = keepO; sc.seen = keepS;
+        return items;
+      }), [['「무응답 팀」 신청은 답이 없어 끝났어요', 'team-mine:apply', '내 지원'], ['「마감된 팀」 모집이 마감됐어요', 'team-mine:apply', '내 지원']],
+        '🔴 (R5 검토 · RC-06) 팀 소식 — 무응답은 「… 답이 없어 끝났어요」(돈 말 없음) · 글 마감으로 끝난 내 지원도 「… 모집이 마감됐어요」 · 거둔 것·내 영입 제안의 글 마감은 소식이 아니다');
       await lctx.close();
       st.offers = null; st.cmMine = null; st.ledgerMore = [];
     }
