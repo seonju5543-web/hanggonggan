@@ -1,7 +1,17 @@
 {
  "school": "건국대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-23",
  "items": [
+  {
+   "title": "2027학년도 1학기 재입학 안내",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1215544/artclView.do",
+   "postedAt": "2026-12-23",
+   "school": "건국대학교",
+   "campus": "",
+   "src": "dc15d670",
+   "foundAt": "2026-12-23",
+   "desc": "○ 학교 홈페이지 → 학사안내 → 학적 → 재입학"
+  },
   {
    "title": "2027학년도 1학기 심화·다·부·연계·융합전공 신청 및 포기(전환) 안내",
    "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1215504/artclView.do",

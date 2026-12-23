@@ -1,7 +1,50 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-23",
  "items": [
+  {
+   "title": "[일반] [모집] 수원시 다함께 돌봄센터 8호점 [놀이활동 및 행사지원] 모집",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627882&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-23",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-23",
+   "desc": "가. 활동 내용: 초등학생 저학년(1학년~3학년) 놀이활동 및 행사지원 나. 활동 시간"
+  },
+  {
+   "title": "[입학에서 취업까지] [무역] 2027년 세아상역 아르바이트 모집",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627880&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-23",
+   "kind": "채용",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-23",
+   "desc": "글로벌 의류 수출기업 세아상역에서 2027년 동계방학 기간을 맞아 해외영업 및 벤더 실무를 직접 경험할 수 있는 아르바이트 인재를 모집합니다. 진로 탐색과 직무역량 개발에 관심 있는 학생들의 많은 지원 바랍니다."
+  },
+  {
+   "title": "[입학에서 취업까지] [독어독문전공] 2026학년도 전기 졸업예정자 인권과 성평등교육 졸업요건 충족여부 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627878&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-23",
+   "desc": "27년 2월 졸업예정자에 대한 인권과 성평등교육 이수 충족여부 안내에 대한 사항을 공지하오니 해당 학생들은 참고바랍니다."
+  },
+  {
+   "title": "[입학에서 취업까지] 2026학년도 전기 졸업예정자 인권과 성평등교육 졸업요건 충족여부 안내",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627877&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-23",
+   "desc": "2026학년도 전기 졸업예정자 인권과 성평등교육 졸업요건 충족여부를 안내하오니 아래의 방법으로 확인 후, 미충족자의 경우 기간 내 수료증 제출하시어 졸업에 문제 없도록 준비 바랍니다."
+  },
   {
    "title": "[일반] 2026학년도 2학기 유급 신청 안내",
    "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627870&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
@@ -377,47 +420,6 @@
    "campus": "",
    "src": "bf927d3e",
    "foundAt": "2026-12-14"
-  },
-  {
-   "title": "[일반] 영구수료자 학위취득(졸업) 신청 사전 접수 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627704&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-14",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-14"
-  },
-  {
-   "title": "[일반] 영구수료자 학위취득(졸업) 신청 사전 접수 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627691&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-11",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-11",
-   "desc": "학칙(부칙) 개정에 따른 영구수료자 학위취득(예비졸업사정심사) 신청 일정 및 절차를 다음과 같이 사전에 안내하오니, 해당 대상자께서는 안내를 정독 부탁드리며 졸업을 희망하시는 경우 기한 내에 신청하여 주시기…"
-  },
-  {
-   "title": "[입학에서 취업까지] 영구수료자 학위취득(졸업) 신청 사전 접수 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627690&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-11",
-   "kind": "학사",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-11",
-   "desc": "1. 신청대상: 2026-2학기 학적이 수료인 학생(27.2.28. 영구수료 전환예정자)"
-  },
-  {
-   "title": "[입학에서 취업까지] [러시아어문전공] 2026-2학기 유급 신청 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627689&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-11",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-11"
   }
  ]
 }
