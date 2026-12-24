@@ -73,7 +73,7 @@
 --            team_cards_v + activity_ids · reply_hours · 새 team_card_counts_v(공고마다 열린 카드 수 — 내 카드·서로 막은 사이·닫힌 카드는 빼고)
 --     대화(2-7)
 --       표   room_members + muted · room_messages + deleted_at · 새 room_plans(방 약속 — 때·곳·정한 자리 · 살아 있는 것은 하나)
---       함수 room_mute · room_message_delete(내 말 · 10분 안 — too_late) · room_plan_set(때는 지금 뒤 60일 안 · 곳 20자 · 연락처 거름 · 시간당 20) · room_plan_cancel
+--       함수 room_mute · room_message_delete(내 말 · 10분 안 — too_late) · room_plan_set(때는 지금 뒤 60일 안 · 곳 20자 · 연락처 거름 · 하루 20) · room_plan_cancel
 --       창   rooms_v + muted · last_deleted(마지막 말이 지운 말 — 안 읽은 수에서도 뺀다) · room_messages_v 지운 말은 body null + deleted ·
 --            새 room_plans_v(정한 자리 번호 · mine · 🔴 서로 막은 사이가 정한 약속은 거른다)
 --     과팅(2-8)
@@ -93,6 +93,15 @@
 --            invite_code_me(내 초대 코드 6자) · invite_use_code(받은 코드 넣기 — 학교 확인 14일 안 · 한 번 · 코드 주인은 30일에 열 명까지 토큰을 받는다) ·
 --            order_refund_request(쓰지 않은 산 토큰의 환불 요청 **때만** 적는다 — 🔴 결제·환불 API 는 부르지 않는다 · 토큰 그대로 · 시간당 3)
 --     탈퇴(2-10) social_ux_forget — 내가 정한 약속 · 만든 부르기 코드를 지운다(social_forget_hooks)
+--
+--   ■ R10 검토(2026-12-23) — 진짜 Postgres 탐침으로 재현한 셋
+--     과팅 부르기 링크 + 피하기 — 호스트 팀 자리는 늘 글쓴이와 같은 학교라, 글쓴이나 링크를 받은 친구가 「같은 학교 피하기」면 peek 는 글을 알려 주는데
+--          창이 그 글·자리를 숨겨 친구가 링크를 열어도 「볼 수 없는 글」이었다 → 표 gating_join_codes + peeked_by(처음 연 사람이 코드를 잡는다 — 한 코드 한 사람 · D21) ·
+--          잡은 사람에게는 그 글과 **그 팀**의 앉은 자리·셈이 피하기를 넘어 보인다(gating_posts_v · gating_seats_v — 같은 팀은 원래 아는 사이 · 맞은편 팀은 그대로 거른다) ·
+--          peek 는 이미 그 글에 앉은 사람(만든 사람이 제 링크를 눌러 본 것)은 잡지 않는다 · use 는 잡은 사람만(남이 잡은 코드는 cannot_join) · 탈퇴하면 잡은 표시를 지운다
+--     환불 요청 — 'used' 를 주문마다 따로 재 산 토큰 80개로 55개짜리 주문 둘을 모두 요청할 수 있었다 → 이미 요청한(아직 안 돌려준) 다른 주문의 토큰을 빼고 잰다
+--          (돌려주기는 운영자 order_refund 가 그때 다시 잰다 · 워커는 'refunded' 일 때만 결제를 취소한다 — 돈이 더 나가지는 않았다)
+--     지원 — 역할마다 자리를 둔 글에 역할 없이 내는 지원을 받지 않는다(bad_role — 받으면 총원만 차고 역할 자리는 비어 보였다 · 앱은 늘 역할을 고른다)
 --
 --   ■ 다음 단계 몫: 알림(CH-12 · RC-16 — D6 2단계) · 관리자 환불 요청 목록 · 공고 시트 「팀 찾는 사람 n」(창 team_card_counts_v 는 있다 — D18 시안 먼저)
 --
@@ -869,7 +878,7 @@ begin
 end;
 $$;
 
--- 지원(0014 R5 판을 같은 서명으로 덮어쓴다) — 🔴 (RC-09) 그 글이 역할마다 자리를 두었으면 다 찬 역할로는 못 낸다(role_full).
+-- 지원(0014 R5 판을 같은 서명으로 덮어쓴다) — 🔴 (RC-09) 그 글이 역할마다 자리를 두었으면 다 찬 역할로는 못 낸다(role_full) · 역할 없이도 못 낸다(bad_role · R10 검토).
 --   나머지(마감 · 내 글 · 같은 학교 · 차단 · 대기 하나 · 거절된 사람 declined_before · 역할 확인 · 연락처 · 값 맡기기)는 R5 판 그대로.
 create or replace function public.team_apply(p_post bigint, p_message text, p_role text default null) returns bigint
   language plpgsql security definer set search_path = public as $$
@@ -889,6 +898,8 @@ begin
     raise exception 'declined_before';
   end if;
   if v_role is not null and not (v_role = any (p.roles)) then raise exception 'bad_role'; end if;
+  -- (R10 검토) 역할마다 자리를 둔 글은 맡을 역할을 골라야 한다 — 역할 없는 지원을 받으면 총원만 차고 역할 자리는 비어 보였다(마감인데 「디자인 0/1」)
+  if v_role is null and exists (select 1 from public.team_post_roles r where r.post_id = p_post) then raise exception 'bad_role'; end if;
   if v_role is not null and exists (select 1 from public.team_post_roles r where r.post_id = p_post and r.role = v_role and r.joined >= r.need) then
     raise exception 'role_full';
   end if;
@@ -1187,6 +1198,9 @@ create table if not exists public.gating_join_codes (
   used_at     timestamptz
 );
 create index if not exists gating_join_codes_maker on public.gating_join_codes (made_by, created_at);
+-- (R10 검토) 링크를 처음 연 사람(peek) — 그 사람이 코드를 잡는다(한 코드 한 사람 · D21). 잡은 사람에게는 피하기를 넘어 그 글과 그 팀의 앉은 자리가 보인다
+--   (호스트 팀은 늘 글쓴이와 같은 학교 — 「같은 학교 피하기」면 창이 링크를 받은 친구에게서 글을 숨겨 「볼 수 없는 글」이었다)
+alter table public.gating_join_codes add column if not exists peeked_by uuid references auth.users on delete set null;
 alter table public.gating_join_codes enable row level security;
 revoke all on table public.gating_join_codes from public, anon, authenticated;
 
@@ -1491,34 +1505,40 @@ begin
 end;
 $$;
 
--- 링크를 연 친구에게 그 글·팀을 알려 준다(GT-11) — {post, side} 또는 비움. 🔴 앉을 수 없으면(성별 · 학교 · 차단 · 피하기 · 지난 · 쓴 · 틀린 코드 · 닫힌 글) 같은 빈 답(까닭을 가린다 — D21).
+-- 링크를 연 친구에게 그 글·팀을 알려 준다(GT-11) — {post, side} 또는 비움. 🔴 앉을 수 없으면(성별 · 학교 · 차단 · 피하기 · 지난 · 쓴 · 틀린 코드 · 닫힌 글 ·
+--   남이 잡은 코드 · 이미 그 글에 앉은 사람) 같은 빈 답(까닭을 가린다 — D21).
+--   🔴 (R10 검토) 처음 연 사람이 코드를 잡는다(peeked_by — 한 코드 한 사람) — 잡은 사람에게 창이 그 글·그 팀 자리를 보인다(피하기를 넘어 · 위 표 주석).
+--   이미 그 글에 앉은 사람(만든 사람이 제 링크를 눌러 본 것)은 잡지 않는다 — 잡으면 정작 친구가 못 쓴다. 잠금은 코드 줄 하나(둘이 동시에 열어도 한 사람만 잡는다).
 create or replace function public.gating_join_code_peek(p_code text) returns json
   language plpgsql security definer set search_path = public as $$
 declare g public.gating_profiles := public.gating_need(); c public.gating_join_codes; p public.gating_posts;
 begin
-  select * into c from public.gating_join_codes where code = btrim(coalesce(p_code, '')) and used_at is null and expires_at > now();
-  if not found then return null; end if;
+  select * into c from public.gating_join_codes where code = btrim(coalesce(p_code, '')) and used_at is null and expires_at > now() for update;
+  if not found or (c.peeked_by is not null and c.peeked_by <> g.user_id) then return null; end if;
   select * into p from public.gating_posts where id = c.post_id and status = 'open' and expires_at > now();
   if not found then return null; end if;
   if not exists (select 1 from public.gating_seats where post_id = p.id and user_id = c.made_by and status = 'joined') then return null; end if;
+  if exists (select 1 from public.gating_seats where post_id = p.id and user_id = g.user_id and status in ('joined', 'applied', 'invited')) then return null; end if;
   begin
     perform public.gating_check_seat(p, g.user_id, c.side);
   exception when others then
     return null;
   end;
+  if c.peeked_by is null then update public.gating_join_codes set peeked_by = g.user_id where code = c.code; end if;
   return json_build_object('post', p.id, 'side', c.side);
 end;
 $$;
 
 -- 링크로 같은 팀 자리에 앉기(GT-11) — 값 없음(초대와 같다 · 친구가 자기 계정으로 누르는 것이 동의) · 🔴 한 코드 한 자리(쓰면 끝) ·
---   🔴 어느 단계든 안 되면 cannot_join 하나(까닭을 가린다 — D21 · gating_invite 의 cannot_invite 와 같은 원칙). 마지막 자리면 성사 방 번호를 돌려준다.
+--   🔴 어느 단계든 안 되면 cannot_join 하나(까닭을 가린다 — D21 · gating_invite 의 cannot_invite 와 같은 원칙 · 남이 잡은 코드도). 마지막 자리면 성사 방 번호를 돌려준다.
 --   잠금 차례는 코드 → 글 → 자리(코드 줄을 먼저 잡아 같은 코드를 둘이 동시에 써도 하나만 앉는다 · 글 → 자리는 다른 함수와 같다).
 create or replace function public.gating_join_code_use(p_code text) returns bigint
   language plpgsql security definer set search_path = public as $$
 declare g public.gating_profiles := public.gating_need(); c public.gating_join_codes; p public.gating_posts; sid bigint;
 begin
   select * into c from public.gating_join_codes where code = btrim(coalesce(p_code, '')) for update;
-  if not found or c.used_at is not null or c.expires_at <= now() then raise exception 'cannot_join'; end if;
+  -- (R10 검토) 남이 먼저 연(잡은) 코드는 못 쓴다 — 링크가 밖으로 퍼져도 처음 연 사람 하나만(D21)
+  if not found or c.used_at is not null or c.expires_at <= now() or (c.peeked_by is not null and c.peeked_by <> g.user_id) then raise exception 'cannot_join'; end if;
   select * into p from public.gating_posts where id = c.post_id for update;
   if p.status <> 'open' or p.expires_at <= now() then raise exception 'cannot_join'; end if;
   if not exists (select 1 from public.gating_seats where post_id = p.id and user_id = c.made_by and status = 'joined') then raise exception 'cannot_join'; end if;
@@ -1545,6 +1565,7 @@ $$;
 -- 과팅 글 창 — 0014 R7 판 그대로 + 끝에 둘(GT-10) · 🔴 (GT-13) 피하기 조건을 창 안에 풀어 쓴다(도우미 없이):
 --   · 열린 글 — 글쓴이와 내가 피하는 사이면 안 보인다(내가 앉은 글은 그대로 — 아래 둘째 갈래)
 --   · 앉은 사람 셈(host_joined · guest_joined) — 나와 피하는 사이의 자리는 세지 않는다(자리 창이 그 칸을 빼므로 · 칸 수 = 셈 — R7 원칙) · 내가 그 글에 앉았으면 센다
+--   · (R10 검토) 부르기 링크를 잡은 사람(peek — gating_join_codes.peeked_by)에게는 그 글이 피하기를 넘어 보이고 · 그 팀(코드의 자리 쪽)의 앉은 사람 셈도 센다
 --   my_expires_at — 내 신청·초대의 답 기한(신청·초대 줄만) · my_ended — 내 자리가 왜 끝났나(expired 답이 없어 돌아옴 · host 거절됨 · self 내가 거절 · match 성사로 끝남)
 --   🔴 모두에게 보이는 칸은 늘지 않는다(둘 다 '나'에 대한 칸 — GT-19 미리 보기 그대로).
 create or replace view public.gating_posts_v with (security_barrier = true) as
@@ -1555,12 +1576,14 @@ create or replace view public.gating_posts_v with (security_barrier = true) as
        and (p.status = 'open' or exists (select 1 from public.gating_seats me where me.post_id = p.id and me.user_id = auth.uid() and me.status = 'joined'))
        and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = s.user_id) or (x.blocker = s.user_id and x.blocked = auth.uid())))
        and (s.user_id = auth.uid() or exists (select 1 from public.gating_seats me where me.post_id = p.id and me.user_id = auth.uid() and me.status = 'joined')
+            or exists (select 1 from public.gating_join_codes jc where jc.post_id = p.id and jc.side = s.side and jc.peeked_by = auth.uid() and jc.used_at is null and jc.expires_at > now())
             or not (vw.school = sm.school and ('school' in (vw.avoid, sg.avoid) or ('dept' in (vw.avoid, sg.avoid) and coalesce(vw.dept, '') = coalesce(sm.dept, '')))))) as host_joined,
     (select count(*)::integer from public.gating_seats s join public.members sm on sm.user_id = s.user_id join public.gating_profiles sg on sg.user_id = s.user_id
       where s.post_id = p.id and s.side = 'guest' and s.status = 'joined'
        and (p.status = 'open' or exists (select 1 from public.gating_seats me where me.post_id = p.id and me.user_id = auth.uid() and me.status = 'joined'))
        and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = s.user_id) or (x.blocker = s.user_id and x.blocked = auth.uid())))
        and (s.user_id = auth.uid() or exists (select 1 from public.gating_seats me where me.post_id = p.id and me.user_id = auth.uid() and me.status = 'joined')
+            or exists (select 1 from public.gating_join_codes jc where jc.post_id = p.id and jc.side = s.side and jc.peeked_by = auth.uid() and jc.used_at is null and jc.expires_at > now())
             or not (vw.school = sm.school and ('school' in (vw.avoid, sg.avoid) or ('dept' in (vw.avoid, sg.avoid) and coalesce(vw.dept, '') = coalesce(sm.dept, '')))))) as guest_joined,
     (select s.status from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid()) as my_status,
     (select s.side from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid()) as my_side,
@@ -1575,13 +1598,15 @@ create or replace view public.gating_posts_v with (security_barrier = true) as
   left join lateral (select vm.school, vm.dept, vg.avoid from public.members vm join public.gating_profiles vg on vg.user_id = vm.user_id where vm.user_id = auth.uid()) vw on true
   where public.i_am_gating_ready()
     and ((p.status = 'open' and p.expires_at > now() and not exists (select 1 from public.member_blocks x where x.via_anon = false and ((x.blocker = auth.uid() and x.blocked = p.author) or (x.blocker = p.author and x.blocked = auth.uid())))
-          and (p.author = auth.uid() or not exists (select 1 from public.members am join public.gating_profiles ag on ag.user_id = am.user_id
+          and (p.author = auth.uid() or exists (select 1 from public.gating_join_codes jc where jc.post_id = p.id and jc.peeked_by = auth.uid() and jc.used_at is null and jc.expires_at > now())
+               or not exists (select 1 from public.members am join public.gating_profiles ag on ag.user_id = am.user_id
                 where am.user_id = p.author and am.school = vw.school
                   and ('school' in (vw.avoid, ag.avoid) or ('dept' in (vw.avoid, ag.avoid) and coalesce(am.dept, '') = coalesce(vw.dept, ''))))))
          or exists (select 1 from public.gating_seats s where s.post_id = p.id and s.user_id = auth.uid() and s.status in ('joined', 'applied', 'invited')));
 
 -- 자리 창 — 0013 그대로 + 끝에 expires_at(신청·초대 줄만 — 앉은 자리는 비움 · 모두에게 보이는 칸은 늘지 않는다 GT-19) ·
 --   🔴 (GT-13) 앉은 자리는 나와 피하는 사이면 안 보인다(내 자리 · 내가 함께 앉은 글은 그대로 — 같은 팀은 원래 아는 사이) · 신청·초대 줄은 당사자(주선자 · 부른 사람 · 본인)에게 그대로.
+--   (R10 검토) 부르기 링크를 잡은 사람에게는 그 팀(코드의 자리 쪽)의 앉은 자리가 피하기를 넘어 보인다 — 앉을 팀은 원래 아는 사이(맞은편 팀은 그대로 거른다).
 create or replace view public.gating_seats_v with (security_barrier = true) as
   select s.id, s.post_id, s.side, s.status, m.nickname, m.school, m.dept, g.class_year, (s.user_id = auth.uid()) as mine,
     public.gating_can_open(s.user_id) as opened,
@@ -1601,6 +1626,7 @@ create or replace view public.gating_seats_v with (security_barrier = true) as
       or (s.status = 'joined' and (p.status = 'open' or exists (
             select 1 from public.gating_seats me where me.post_id = p.id and me.user_id = auth.uid() and me.status = 'joined'))
           and (exists (select 1 from public.gating_seats me where me.post_id = p.id and me.user_id = auth.uid() and me.status = 'joined')
+               or exists (select 1 from public.gating_join_codes jc where jc.post_id = p.id and jc.side = s.side and jc.peeked_by = auth.uid() and jc.used_at is null and jc.expires_at > now())
                or not (vw.school = m.school and ('school' in (vw.avoid, g.avoid) or ('dept' in (vw.avoid, g.avoid) and coalesce(vw.dept, '') = coalesce(m.dept, ''))))))
       or (s.status = 'applied' and p.author = auth.uid())
       or (s.status = 'invited' and s.invited_by = auth.uid()));
@@ -1753,7 +1779,7 @@ begin
 end;
 $$;
 
--- 환불 요청(W13 · D14 · 결제를 켜기 전 필수) — 내 주문(not_found) · 결제된 것(not_paid) · 🔴 그 주문으로 산 토큰이 그대로 있어야(used — 지금 산 것 ≥ 그 주문 개수) ·
+-- 환불 요청(W13 · D14 · 결제를 켜기 전 필수) — 내 주문(not_found) · 결제된 것(not_paid) · 🔴 그 주문으로 산 토큰이 그대로 있어야(used — 지금 산 것 − 이미 요청한 다른 주문 몫 ≥ 그 주문 개수 · R10 검토) ·
 --   한 시간 세 번(rate:refunds — 지갑 줄을 잠그고 센다). 🔴 때만 적는다 — 토큰·장부는 그대로(돌려주기는 운영자가 확인한 뒤 서버 order_refund + 결제사 취소 · 워커 /admin/refund).
 --   이미 요청한 주문이면 already. 이용이 정지된 학생도 요청할 수 있다(돈의 일 — 로그인만 본다).
 --   잠금 차례는 주문 → 지갑(서버 order_refund 와 같은 차례 — 엇갈리면 서로를 기다린다).
@@ -1767,7 +1793,9 @@ begin
   select * into w from public.wallets where user_id = uid for update;
   if o.status <> 'paid' then raise exception 'not_paid'; end if;
   if o.refund_requested_at is not null then return 'already'; end if;
-  if coalesce(w.paid, 0) < o.tokens then raise exception 'used'; end if;
+  -- (R10 검토) 이미 요청한(아직 안 돌려준) 다른 주문의 토큰을 빼고 잰다 — 주문마다 따로 재면 산 토큰 80개로 55개짜리 둘을 모두 요청할 수 있었다
+  if coalesce(w.paid, 0) - coalesce((select sum(x.tokens) from public.token_orders x
+       where x.user_id = uid and x.id <> o.id and x.status = 'paid' and x.refund_requested_at is not null), 0) < o.tokens then raise exception 'used'; end if;
   if (select count(*) from public.token_orders where user_id = uid and refund_requested_at > now() - interval '1 hour') >= 3 then raise exception 'rate:refunds'; end if;
   update public.token_orders set refund_requested_at = now() where id = o.id;
   return 'requested';
@@ -1777,12 +1805,13 @@ $$;
 -- ------------------------------------------------------------
 -- 2-10. 탈퇴 — R10 이 만든 표 중 계정 표의 연쇄로 안 지워지는 것(social_forget_me 는 계정을 지우지 않는다)
 -- ------------------------------------------------------------
--- 약속(정한 사람) · 친구 부르기 코드(만든 사람)를 지운다. 서버만(social_forget_me 가 social_forget_hooks 로 부른다).
+-- 약속(정한 사람) · 친구 부르기 코드(만든 사람)를 지운다 · 남의 코드를 잡아 둔 표시(peeked_by)를 비운다. 서버만(social_forget_me 가 social_forget_hooks 로 부른다).
 create or replace function public.social_ux_forget(p_uid uuid) returns void
   language plpgsql security definer set search_path = public as $$
 begin
   delete from public.room_plans where set_by = p_uid;
   delete from public.gating_join_codes where made_by = p_uid;
+  update public.gating_join_codes set peeked_by = null where peeked_by = p_uid;   -- (R10 검토) 남이 만든 코드를 잡아 둔 표시
 end;
 $$;
 insert into public.social_forget_hooks (fn) values ('public.social_ux_forget'::regproc) on conflict do nothing;

@@ -124,7 +124,8 @@ const ROOMS = [
   { id: 43, kind: 'team', ref_id: 39, title: '지난 학기 공모전 팀', people: 3, last_body: '다들 수고하셨어요', last_at: ago(60 * 24 * 45), last_mine: false, unread: 0, closed_at: ago(60 * 24 * 12), created_at: ago(60 * 24 * 90) },
 ].map((r) => Object.assign({ muted: false, last_deleted: false }, r));
 /* (재설계 R10 · CH-09) 방 41 의 약속 — 내일 저녁 7시 · 신촌역(나래가 정했다) */
-const tomorrowAt = (hh) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); d.setHours(hh, 0, 0, 0); return d.toISOString(); };
+/* 약속 본보기 — 한국 날짜의 내일 hh시(KST · R10 검토: 앱이 약속을 한국 시간으로 보인다 — 기기 시각으로 만들면 사진의 시각이 엇갈린다) */
+const tomorrowAt = (hh) => { const k = new Date(Date.now() + 9 * 3600000); return new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1, hh) - 9 * 3600000).toISOString(); };
 const PLANS = { 41: [{ id: 1, at: tomorrowAt(19), place: '신촌역', set_no: 1, created_at: ago(12), cancelled_at: null, mine: false }] };
 /* (R10 · W12) 다음 한국 월요일 0시(서버 wallet_me.week_resets_at) */
 const nextKstMonday = () => { const k = new Date(Date.now() + 9 * 3600000); const day = (k.getUTCDay() + 6) % 7; return new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - day + 7) - 9 * 3600000).toISOString(); };

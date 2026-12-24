@@ -980,6 +980,7 @@ button.sc-wboard:active { color: var(--accent); transition-duration: 0s; }
 .sc-invite-code b { display: inline-block; padding: var(--space-8) var(--space-16); border-radius: var(--radius-sm); background: var(--surface-2); font-size: var(--t-xl); font-weight: 800;
   letter-spacing: 0.12em; color: var(--text); font-variant-numeric: tabular-nums; }
 .sc-invite-n { margin: var(--space-8) 0 0; font-size: var(--t-xs); color: var(--text-sub); text-align: center; font-variant-numeric: tabular-nums; }
+.sc-invite-how { margin: 0 0 var(--space-12); font-size: var(--t-sm); color: var(--text-sub); text-align: center; }   /* (R10 검토) 받는 조건 한 줄 */
 .sc-order .sc-order-state { display: flex; flex-direction: column; align-items: flex-end; flex: none; gap: var(--space-2); font-size: var(--t-xs); font-weight: 600; color: var(--text-sub); }
 .sc-order .sc-order-state .btn-link { font-size: var(--t-xs); }
 .sc-pack-refund { margin: 0 0 var(--space-8); font-size: var(--t-xs); color: var(--text-sub); text-align: center; }

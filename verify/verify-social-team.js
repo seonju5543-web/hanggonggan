@@ -855,6 +855,45 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
         '(RC-15) 「팀 구해요」 머리의 「내 카드 ›」 → 카드 쓰기 화면 · 닫으면 「팀 구해요」 그대로');
     }
     st.cards = null; st.myOpen = null;
+    {
+      /* 🔴 (R10 검토 · RC-13) 팀에서 나간 뒤 — 받아들여진 신청에 나간 때(left_at)가 있으면 합류가 아니다(전에는 「팀 합류 · 팀 방 열기」 · 「팀 방 ›」가 남아 나간 방을 열었다):
+         목록 줄 「나간 팀」 · 모집 글 막대 「팀에서 나갔어요」 + 꺼진 「다시 지원할 수 없어요」(서버도 같은 글에 다시 못 낸다 — offer_exists) · 내 지원 줄 「팀에서 나감」(「팀 방 ›」 없음) ·
+         신청 목록에 그 글이 없어도(창의 my_offer 만) 받아들여졌는데 팀 방이 없으면 나간 것 */
+      const t31was = st.t31;
+      st.t31 = Object.assign({}, st.t31 || {}, { my_offer: 'accepted', room_id: null });
+      st.offers = [Object.assign({ activity_title: null, message: null, created_at: now, held_tokens: 0, held_free: false, other_school: '한국대학교', other_dept: null, other_roles: [], other_skills: null,
+        other_intro: null, other_wins: 0, role: '디자인', ended_by: null, reason: null, answered_at: now, seen: true, hold_id: null },
+        { id: 96, kind: 'apply', post_id: 31, post_title: '디자이너 구해요', status: 'accepted', expires_at: inH(-10), incoming: false, other_nickname: '나래', left_at: now })];
+      await page.evaluate(() => { tm.sub = 'posts'; tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(900);
+      const bar = () => page.evaluate(() => [((document.querySelector('#cteam-foot .sc-actbar-info b') || {}).textContent || ''),
+        [...document.querySelectorAll('#cteam-foot .sc-actbar .btn')].map((b) => [b.textContent.trim(), b.getAttribute('aria-disabled')]), !!document.querySelector('#cteam-foot [data-tm="room-of"]')]);
+      const rowTag = await textOf('#tm-body .sc-post[data-id="31"] .tm-state');
+      await page.click('#tm-body .sc-post[data-id="31"]');
+      await page.waitForTimeout(900);
+      const bar1 = await bar();
+      await page.click('#screen-cteam .sub-back');
+      await page.waitForTimeout(500);
+      await page.click('.sc-slot [data-tm="mine"]');
+      await page.waitForTimeout(900);
+      await page.click('#tm-mtab-apply');
+      await page.waitForTimeout(400);
+      const row = await page.evaluate(() => { const r = document.querySelector('#tm-mpane .tm-offer[data-offer="96"]');
+        return r ? [((r.querySelector('.tm-word') || {}).textContent || '').trim(), !!r.querySelector('[data-tm="room-of"]')] : null; });
+      await page.click('#screen-cmine .sub-back');
+      await page.waitForTimeout(500);
+      st.offers = [];
+      await page.evaluate(() => { tm.offers = null; tm.posts = null; tm.at = {}; return tmRender(); });
+      await page.waitForTimeout(800);
+      await page.click('#tm-body .sc-post[data-id="31"]');
+      await page.waitForTimeout(900);
+      const bar2 = await bar();
+      await page.click('#screen-cteam .sub-back');
+      await page.waitForTimeout(400);
+      eq([rowTag, bar1, row, bar2], ['나간 팀', ['팀에서 나갔어요', [['다시 지원할 수 없어요', 'true']], false], ['팀에서 나감', false], ['팀에서 나갔어요', [['다시 지원할 수 없어요', 'true']], false]],
+        '🔴 (R10 검토 · RC-13) 팀에서 나간 글 — 목록 줄 「나간 팀」 · 막대 「팀에서 나갔어요」 + 꺼진 「다시 지원할 수 없어요」(팀 방 열기 없음) · 내 지원 줄 「팀에서 나감」(팀 방 › 없음) · 신청 목록에 없어도(창의 my_offer · 팀 방 없음) 같은 막대', [rowTag, bar1, row, bar2]);
+      st.t31 = t31was; st.offers = null;
+    }
 
     await ctx.close();
 });

@@ -331,6 +331,10 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
     {
       /* (CH-09) 약속 — 머리 띠의 칩 「약속 정하기」 → 시트(날짜 칩 열나흘 · 기본 내일 · 시각 기본 오후 7:00 · 장소 선택) · 장소에 연락처면 칸 밑 까닭(요청 0) · 지난 때면 까닭(요청 0) ·
          「정하기」 → room_plan_set {p_room, p_at, p_place} → 칩 「12월 24일(목) 오후 7:00 · 회기역」 · 말 흐름에 약속 카드(「보기」) → 칩 → 「약속」 시트 「바꾸기 · 지우기」 · 지우기 두 번 → room_plan_cancel → 칩 「약속 정하기」 · 「약속을 지웠어요」 줄 */
+      /* 🔴 (R10 검토) 약속 때는 한국 시간 — 폰 시간대가 달라도(여기서는 이 페이지만 미국 서부 시간으로 바꿔 본다) 날짜 칩 「오늘 · 내일」 · 시각 · 칩 글자가 한국 기준이고
+         보내는 때(p_at)도 그 한국 시각이다(기기 시각으로 고르면 같은 방 사람끼리 다른 때를 본다 · 만나는 곳은 한국) */
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send('Emulation.setTimezoneOverride', { timezoneId: 'America/Los_Angeles' });
       await backRoom();
       await openRoom(41);
       const chip0 = await page.evaluate(() => { const c = document.querySelector('#croom-plan .sc-plan-chip'), o = document.getElementById('croom-origin');
@@ -355,15 +359,18 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       await page.fill('#sc-pplace', '회기역');
       await page.click('#detail-sheet [data-sc="plan-save"]');
       await page.waitForTimeout(1100);
-      const want = await page.evaluate(() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); d.setHours(19, 0, 0, 0);
-        const K = ['일', '월', '화', '수', '목', '금', '토']; return [d.toISOString(), `${d.getMonth() + 1}월 ${d.getDate()}일(${K[d.getDay()]}) 오후 7:00 · 회기역`, `${d.getMonth() + 1}월 ${d.getDate()}일 ${K[d.getDay()]}요일 오후 7:00 · 회기역`]; });
+      /* 기대값은 한국 시각으로 센다 — 한국 날짜의 내일 19:00(KST) = UTC 10:00 · 이 페이지가 정말 한국 시간대가 아닌지도(getTimezoneOffset ≠ −540) 같이 잰다 */
+      const want = await page.evaluate(() => { const K = ['일', '월', '화', '수', '목', '금', '토'], H = 9 * 3600000, k = new Date(Date.now() + H);
+        const t = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1, 19, 0, 0) - H, d = new Date(t + H);
+        return [new Date(t).toISOString(), `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${K[d.getUTCDay()]}) 오후 7:00 · 회기역`, `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${K[d.getUTCDay()]}요일 오후 7:00 · 회기역`,
+          new Date().getTimezoneOffset() !== -540 && new Date().getTimezoneOffset() !== 0]; });
       const set = await page.evaluate(() => [((document.querySelector('#croom-plan .sc-plan-chip') || {}).textContent || '').replace(/^약속, /, '').replace('›', '').trim(),
         [...document.querySelectorAll('#sc-msgs .sc-plan-item .sc-plan-card')].map((c) => [c.querySelector('span').textContent, !!c.querySelector('[data-sc="plan-open"]')])]);
-      eq([chip0, sheet, contact, past, rpcs('room_plan_set').length - p0, (lastRpc('room_plan_set') || {}).body, set, await toastText()],
+      eq([chip0, sheet, contact, past, rpcs('room_plan_set').length - p0, (lastRpc('room_plan_set') || {}).body, set, await toastText(), want[3]],
         [['약속 정하기', true, true], ['약속 정하기', 14, '내일', '19:00', ''], [true, '연락처·링크는 적을 수 없어요', 'sc-pplace'], [true, '지금보다 뒤의 때를 골라 주세요'], 1,
-          { p_room: 41, p_at: want[0], p_place: '회기역' }, [want[1], [[want[2], true]]], '약속을 정했어요'],
-        '🔴 (R10 · CH-09) 원래 글 띠 밑 칩 「약속 정하기」 → 시트(날짜 칩 14 · 기본 내일 · 오후 7:00 · 장소 비움) · 연락처 장소는 칸 밑 까닭(요청 0 · 초점은 칸) · 지난 때는 까닭(요청 0) · 「정하기」 한 번에 room_plan_set · 칩 「M월 D일(요일) 오후 7:00 · 회기역」 · 말 흐름에 약속 카드 + 「보기」',
-        [chip0, sheet, contact, past, set]);
+          { p_room: 41, p_at: want[0], p_place: '회기역' }, [want[1], [[want[2], true]]], '약속을 정했어요', true],
+        '🔴 (R10 · CH-09) 원래 글 띠 밑 칩 「약속 정하기」 → 시트(날짜 칩 14 · 기본 내일 · 오후 7:00 · 장소 비움) · 연락처 장소는 칸 밑 까닭(요청 0 · 초점은 칸) · 지난 때는 까닭(요청 0) · 「정하기」 한 번에 room_plan_set · 칩 「M월 D일(요일) 오후 7:00 · 회기역」 · 말 흐름에 약속 카드 + 「보기」 · 🔴 (R10 검토) 폰이 미국 서부 시간이어도 날짜·시각·칩 글자·보내는 때가 한국 시간(내일 19:00 KST)',
+        [chip0, sheet, contact, past, set, want]);
       await page.click('#croom-plan .sc-plan-chip');
       await page.waitForTimeout(450);
       const view = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#detail-sheet .sc-plan-big') || {}).textContent || ''),
@@ -379,6 +386,8 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       eq([view, arm, rpcs('room_plan_cancel').length - c0, (lastRpc('room_plan_cancel') || {}).body, off],
         [['약속', want[2], ['바꾸기', '지우기']], ['한 번 더 누르면 지워요', 0], 1, { p_room: 41 }, ['약속 정하기', ['약속을 지웠어요'], [[true, false]]]],
         '🔴 (R10 · CH-09) 칩 → 「약속」 시트(큰 글자 약속 · 「바꾸기」 · 「지우기」) · 지우기는 두 번(첫 누름은 글자만) → room_plan_cancel {p_room: 41} · 칩은 「약속 정하기」로 · 말 흐름에 「약속을 지웠어요」 · 지난 카드는 흐린 꼴(「보기」 없음)', [view, arm, off]);
+      await cdp.send('Emulation.setTimezoneOverride', { timezoneId: '' });   // 이 페이지의 시간대를 되돌린다(뒤 검사는 기기 시각 그대로)
+      await cdp.detach();
       st.plans = {};
       await backRoom();
     }
@@ -514,13 +523,13 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       const sheet = await page.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), ((document.querySelector('#detail-sheet .sc-invite-code b') || {}).textContent || ''),
         ((document.querySelector('#detail-sheet .sc-invite-code .sr-only:last-child') || {}).textContent || ''), ((document.querySelector('#detail-sheet [data-sc="invite-share"]') || {}).textContent || '').trim(),
         ((document.querySelector('#detail-sheet .sc-invite-n') || {}).textContent || ''), ((document.querySelector('#detail-sheet .sc-subact [data-sc="invite-enter"]') || {}).textContent || ''),
-        !!document.querySelector('#detail-sheet [data-sc="back"]')]);
+        !!document.querySelector('#detail-sheet [data-sc="back"]'), ((document.querySelector('#detail-sheet .sc-invite-how') || {}).textContent || '')]);
       await stubShare();
       await page.click('#detail-sheet [data-sc="invite-share"]');
       await page.waitForTimeout(400);
       const shared = await page.evaluate(() => (window.__shared || []).map((d) => d.url.replace(location.origin + location.pathname, '')));
-      eq([(rpcs('invite_code_me') || []).length > 0, sheet, shared], [true, ['친구 초대', 'AB2CDE', 'A B 2 C D E', '초대 링크 보내기', '최근 30일 1/10명', '받은 코드 넣기', true], ['?invite=AB2CDE']],
-        '🔴 (R10 · W09) 받는 법 「친구 초대」 → 초대 시트 — 서버가 만든 코드 「AB2CDE」(낭독은 한 자씩) · 「초대 링크 보내기」 → 공유 주소 ?invite=AB2CDE · 「최근 30일 1/10명」(40일 전 초대는 빼고 센다 — 서버 상한과 같은 창) · 맨 밑 「받은 코드 넣기」 · 지갑 시트에서 왔으니 「돌아가기」', [sheet, shared]);
+      eq([(rpcs('invite_code_me') || []).length > 0, sheet, shared], [true, ['친구 초대', 'AB2CDE', 'A B 2 C D E', '초대 링크 보내기', '최근 30일 1/10명', '받은 코드 넣기', true, '친구가 학교 확인 뒤 코드를 넣으면 토큰 10개'], ['?invite=AB2CDE']],
+        '🔴 (R10 · W09) 받는 법 「친구 초대」 → 초대 시트 — 서버가 만든 코드 「AB2CDE」(낭독은 한 자씩) · 「초대 링크 보내기」 → 공유 주소 ?invite=AB2CDE · 「최근 30일 1/10명」(40일 전 초대는 빼고 센다 — 서버 상한과 같은 창) · 맨 밑 「받은 코드 넣기」 · 지갑 시트에서 왔으니 「돌아가기」 · 🔴 (R10 검토) 받는 조건 한 줄 「친구가 학교 확인 뒤 코드를 넣으면 토큰 10개」(값은 서버 규칙표 — 서버가 확인된 사람의 코드만 받는다)', [sheet, shared]);
       await page.click('#detail-sheet [data-sc="invite-enter"]');
       await page.waitForTimeout(400);
       const i0 = rpcs('invite_use_code').length;
@@ -539,6 +548,30 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       eq([bad, none, (lastRpc('invite_use_code') || {}).body, await toastText(), await page.evaluate(() => document.getElementById('detail-sheet').classList.contains('show'))],
         [[[true, '6자 코드를 다시 확인해 주세요'], 0], '없는 코드예요', { p_code: 'XY23ZQ' }, '초대 코드를 적용했어요', false],
         '🔴 (R10 · W09) 「받은 코드 넣기」 — 6자가 아니면 칸 밑 까닭(요청 0) · 서버가 not_found 면 「없는 코드예요」 · 맞으면 invite_use_code {p_code: 대문자 · 빈칸 없이} → 시트를 내리고 「초대 코드를 적용했어요」', bad);
+      /* (R10 검토) 내 코드를 넣으면 「내 코드는 넣을 수 없어요」(전에는 「내 글에는 할 수 없어요」) · 링크로 받은 코드를 저절로 넣다가 까닭 있게 안 되면(이미 넣음) 한 번 알리고 지운다 ·
+         인터넷이 끊겨 못 보냈으면(까닭 글자 없음) 남겨 두고 다음에 한 번 더(전에는 그대로 버렸다) */
+      await page.evaluate(() => scInviteEnterOpen());
+      await page.waitForTimeout(350);
+      st.fail = 'invite_use_code'; st.failMsg = 'own_target';
+      await page.fill('#sc-icode', 'AB2CDE');
+      await page.click('#detail-sheet [data-sc="invite-use"]');
+      await page.waitForTimeout(700);
+      const own = await page.evaluate(() => document.getElementById('sc-ierr').textContent);
+      await closeIt();
+      const auto = await page.evaluate(async () => {
+        const out = [], was = scRpc;
+        localStorage.setItem('sc:invite', 'CD34EF');
+        scRpc = async () => ({ ok: false, status: 0, json: null });
+        await scInviteApply();
+        out.push(localStorage.getItem('sc:invite'));
+        scRpc = async () => ({ ok: false, status: 400, json: { code: 'P0001', message: 'invite_used' } });
+        await scInviteApply();
+        out.push(localStorage.getItem('sc:invite'));
+        scRpc = was;
+        return out;
+      });
+      eq([own, auto, await toastText()], ['내 코드는 넣을 수 없어요', ['CD34EF', null], '이미 초대 코드를 넣었어요'],
+        '🔴 (R10 검토 · W09) 내 코드 → 「내 코드는 넣을 수 없어요」 · 링크 코드 자동 적용 — 인터넷이 끊기면 코드를 남겨 두고(다음에 한 번 더) · 이미 넣은 사람이면 「이미 초대 코드를 넣었어요」 한 번 알리고 지운다', [own, auto]);
       st.wallet = {}; st.ledgerMore = null;
     }
     {
@@ -562,6 +595,7 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       st.wallet = { paid: 30, packs: [{ key: 'pack_s', tokens: 30, price_krw: 3000, label: '토큰 30개' }, { key: 'pack_m', tokens: 55, price_krw: 5000, label: '토큰 55개' }] };
       st.orders = [
         { id: 'ord_new', tokens: 30, amount_krw: 3000, status: 'paid', created_at: ago(60), paid_at: ago(60), refunded_at: null, refund_requested_at: null },
+        { id: 'ord_two', tokens: 20, amount_krw: 2000, status: 'paid', created_at: ago(120), paid_at: ago(120), refunded_at: null, refund_requested_at: null },
         { id: 'ord_used', tokens: 55, amount_krw: 5000, status: 'paid', created_at: ago(60 * 24 * 3), paid_at: ago(60 * 24 * 3), refunded_at: null, refund_requested_at: null },
         { id: 'ord_back', tokens: 30, amount_krw: 3000, status: 'refunded', created_at: ago(60 * 24 * 9), paid_at: ago(60 * 24 * 9), refunded_at: ago(60 * 24 * 8), refund_requested_at: ago(60 * 24 * 8) },
       ];
@@ -587,11 +621,13 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       await page.waitForTimeout(1100);
       const after = await rows();
       const t = await toastText();
-      eq([refundLine, picks, list, arm, rpcs('order_refund_request').length - r0, (lastRpc('order_refund_request') || {}).body, t, after[0], rpcs('order_create').length],
+      eq([refundLine, picks, list, arm, rpcs('order_refund_request').length - r0, (lastRpc('order_refund_request') || {}).body, t, after[0], rpcs('order_create').length, after[1]],
         ['쓰지 않은 산 토큰은 환불할 수 있어요', ['전체', '받음', '씀', '산 것'],
-          [['ord_new', '토큰 30개 · 3,000원', '환불 가능', true], ['ord_used', '토큰 55개 · 5,000원', '환불 불가 · 일부 씀', false], ['ord_back', '토큰 30개 · 3,000원', `환불됨 ${await page.evaluate((x) => scGtDay(x), st.orders[2].refunded_at)}`, false]],
-          ['한 번 더 누르면 환불을 요청해요', 0], 1, { p_order: 'ord_new' }, '환불을 요청했어요', ['ord_new', '토큰 30개 · 3,000원', '환불 요청함', false], 0],
-        '🔴 (R10 · W13 · W14) 충전 시트에 「쓰지 않은 산 토큰은 환불할 수 있어요」 · 내역 칩 끝 「산 것」(결제가 켜졌을 때만) → 주문 줄(토큰 · 값 · 상태) · 그대로 남은 주문만 「환불 요청」(두 번 → order_refund_request {p_order} — 때만 적는다) → 「환불 요청함」 · 일부 쓴 주문 「환불 불가 · 일부 씀」 · 환불된 주문 「환불됨 M.DD」 · 🔴 order_create 0',
+          [['ord_new', '토큰 30개 · 3,000원', '환불 가능', true], ['ord_two', '토큰 20개 · 2,000원', '환불 가능', true], ['ord_used', '토큰 55개 · 5,000원', '환불 불가 · 일부 씀', false],
+            ['ord_back', '토큰 30개 · 3,000원', `환불됨 ${await page.evaluate((x) => scGtDay(x), st.orders[3].refunded_at)}`, false]],
+          ['한 번 더 누르면 환불을 요청해요', 0], 1, { p_order: 'ord_new' }, '환불을 요청했어요', ['ord_new', '토큰 30개 · 3,000원', '환불 요청함', false], 0,
+          ['ord_two', '토큰 20개 · 2,000원', '환불 불가 · 일부 씀', false]],
+        '🔴 (R10 · W13 · W14) 충전 시트에 「쓰지 않은 산 토큰은 환불할 수 있어요」 · 내역 칩 끝 「산 것」(결제가 켜졌을 때만) → 주문 줄(토큰 · 값 · 상태) · 그대로 남은 주문만 「환불 요청」(두 번 → order_refund_request {p_order} — 때만 적는다) → 「환불 요청함」 · 일부 쓴 주문 「환불 불가 · 일부 씀」 · 환불된 주문 「환불됨 M.DD」 · 🔴 order_create 0 · 🔴 (R10 검토) 이미 요청한 몫을 빼고 가른다 — 산 토큰 30개로 30개짜리를 요청하면 20개짜리는 「환불 불가 · 일부 씀」(서버도 같은 셈으로 거절)',
         [list, arm, after]);
       await page.evaluate(() => { window.socialPayConfigured = window.__payWas; });
       st.wallet = {}; st.orders = [];

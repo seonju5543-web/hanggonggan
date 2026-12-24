@@ -1404,6 +1404,8 @@ console.log('\n[8] 팀 모집 P1 — 역할별 자리 · 진행·지역 · 고�
   val(as(U.t2, `select author_wins from public.team_posts_v where id = ${tp}`), 1, '(RC-14) 글쓴이의 합격 인증 수(창 안 하위 질의 — 계정 번호를 받는 도우미 없이)');
   /* 받기 엇갈림 — 마지막 역할 자리에 대기 둘 */
   const tpR = mkPost('tl', `null, null, '디자인 한 자리', '본문', '{디자인,개발}', 3, false, 7, 2, '{1,2}', null, null`).out;
+  bad(as(U.t5, `select public.team_apply(${tpR}, '역할 없이', null)`), /bad_role/,
+    '🔴 (R10 검토) 역할마다 자리를 둔 글에는 역할 없이 지원하지 못한다(bad_role — 받으면 총원만 차고 역할 자리는 비어 보였다 · 앱은 늘 역할을 고른다)');
   const rA = as(U.t3, `select public.team_apply(${tpR}, '저요', '디자인')`).out;
   const rB = as(U.t4, `select public.team_apply(${tpR}, '저도요', '디자인')`).out;
   ok(/^\d+$/.test(as(U.tl, `select public.team_offer_answer(${rA}, true)`).out), 'TL 이 디자인 자리에 T3 를 받는다', [rA, rB]);
@@ -1672,6 +1674,32 @@ console.log('\n[10] 과팅 P1 — 신청·초대 72시간 기한과 반환 · �
   as(U.gp, `select public.gating_seat_answer(${sbP6}, true)`);
   val(as(U.gb, `select count(*) from public.gating_seats_v where post_id = ${P6id} and nickname = 'gcho'`), 1, '… 같은 글에 함께 앉은 사람에게는 보인다(같은 팀 — 원래 아는 사이)');
   bad(as(U.gs, `select public.gating_avoid_pair('${U.gs}', '${U.gc}')`), /permission denied/, '🔴 (GT-13 · synthesis 9절 4) 피하기 도우미(계정 번호 둘)는 학생이 못 부른다');
+  /* 🔴 (R10 검토) 부르기 링크 + 피하기 — 호스트 팀 자리는 늘 글쓴이와 같은 학교다. 글쓴이가 「같은 학교 피하기」면 창이 그 글을 같은 학교 친구에게서 숨겨
+     링크를 열어도 「볼 수 없는 글」이었다(peek 는 글을 알려 주는데) → 처음 연 사람이 코드를 잡고, 잡은 사람에게는 그 글과 그 팀 자리가 보인다 */
+  let prepJ = true;
+  for (const [k, nick, avoid] of [['gh', 'ghav', 'school'], ['gi', 'gifr', 'none'], ['gj', 'gjfr', 'none']]) {
+    prepJ = prepJ && mk(k, '서울대학교', nick, '경영학과') === null;
+    prepJ = prepJ && svc(`select public.member_set_adult('${U[k]}', 'ci10-${k}', true)`).ok;
+    prepJ = prepJ && as(U[k], `select public.gating_profile_save('남', 23, null, '{}', null, '${avoid}')`).ok;
+  }
+  ok(prepJ, '(준비) GH(서울대 남 · 같은 학교 피하기) · 친구 GI · GJ(서울대 남)', null);
+  const PJ = as(U.gh, `select public.gating_post_create('gwating', 3, true, 'any', null, '피하는 사람이 친구를 부른다', 0)`).out;
+  const cj = as(U.gh, `select public.gating_join_code_make(${PJ})`).out;
+  ok(/^\d+$/.test(PJ) && /^[0-9a-f]{32}$/.test(cj), 'GH 가 3:3 글을 열고 부르기 링크를 만든다', [PJ, cj]);
+  eq([sees('gi', PJ), as(U.gh, `select coalesce(public.gating_join_code_peek('${cj}')::text, '-')`).out, su(`select coalesce(peeked_by::text, '-') from public.gating_join_codes where code = '${cj}'`).out],
+    ['0', '-', '-'], '(대조) 피하기라 같은 학교 친구 GI 에게 글이 안 보인다 · 만든 사람(이미 앉음)이 제 링크를 눌러 봐도 빈 답이고 코드를 잡지 않는다');
+  val(as(U.gi, `select (public.gating_join_code_peek('${cj}') ->> 'post') || '/' || (public.gating_join_code_peek('${cj}') ->> 'side')`), `${PJ}/host`, 'GI 가 링크를 연다(peek — 두 번 열어도 같은 사람)');
+  eq([sees('gi', PJ), as(U.gi, `select count(*) from public.gating_seats_v where post_id = ${PJ} and nickname = 'ghav'`).out, as(U.gi, `select host_joined from public.gating_posts_v where id = ${PJ}`).out, sees('gj', PJ)],
+    ['1', '1', '1', '0'],
+    '🔴 (R10 검토) 링크를 연(잡은) 친구에게는 피하기를 넘어 그 글과 그 팀의 앉은 자리(글쓴이 칸 · 셈 1)가 보인다 · 링크를 안 연 같은 학교 사람(GJ)에게는 그대로 안 보인다');
+  eq([as(U.gj, `select coalesce(public.gating_join_code_peek('${cj}')::text, '-')`).out, sees('gj', PJ)], ['-', '0'], '🔴 (D21) 남이 먼저 연 코드는 다른 사람에게 빈 답 — 글도 보이지 않는다(한 코드 한 사람)');
+  bad(as(U.gj, `select public.gating_join_code_use('${cj}')`), /cannot_join/, '🔴 (D21) 남이 잡은 코드로는 못 앉는다(cannot_join 하나)');
+  ok(/^\d*$/.test(as(U.gi, `select public.gating_join_code_use('${cj}')`).out), '… 잡은 GI 는 그 코드로 같은 팀에 앉는다', null);
+  val(as(U.gi, `select my_status || '/' || my_side from public.gating_posts_v where id = ${PJ}`), 'joined/host', '… GI 가 주선 팀에 앉았다');
+  const cj2 = as(U.gh, `select public.gating_join_code_make(${PJ})`).out;
+  as(U.gj, `select public.gating_join_code_peek('${cj2}')`);
+  good(as(U.gj, `select public.social_forget_me()`), 'GJ(남이 만든 코드를 잡아 둔 사람)가 탈퇴한다');
+  val(su(`select coalesce(peeked_by::text, '-') from public.gating_join_codes where code = '${cj2}'`), '-', '🔴 (R10 검토) 탈퇴하면 남의 코드를 잡아 둔 표시가 지워진다(코드는 만든 사람 몫이라 남는다)');
   /* 자동 매칭도 피하는 짝을 맺지 않는다 · 맺어진 때 */
   const qS = as(U.gs, `select public.gating_request_create(2, 'any', 'any')`).out;
   const qC = as(U.gc, `select public.gating_request_create(2, 'any', 'any')`).out;
@@ -1755,6 +1783,13 @@ console.log('\n[11] 지갑 P1 — 이번 주는 한국 주 · 다시 생기는 �
   val(as(U.w3, `select public.order_refund_request('ord_r10c')`), 'requested', '둘째 요청');
   val(as(U.w3, `select public.order_refund_request('ord_r10d')`), 'requested', '셋째 요청');
   bad(as(U.w3, `select public.order_refund_request('ord_r10e')`), /rate:refunds/, '🔴 (W13) 환불 요청은 한 시간에 세 번까지');
+  /* 🔴 (R10 검토) 이미 요청한(아직 안 돌려준) 다른 주문의 토큰은 빼고 잰다 — 산 토큰 80개로 55개짜리 둘을 모두 요청할 수 있었다(합 110) */
+  ok(mk('w5', '부산대학교', 'wfive', '사학과') === null, '(준비) W5 확인', null);
+  order('ord_r10f', 'w5', 'paid', 55);
+  order('ord_r10g', 'w5', 'paid', 55);
+  su(`update public.wallets set paid = paid - 30 where user_id = '${U.w5}'`);
+  val(as(U.w5, `select public.order_refund_request('ord_r10f')`), 'requested', 'W5(산 토큰 80 · 55개짜리 주문 둘)가 하나를 환불 요청한다');
+  bad(as(U.w5, `select public.order_refund_request('ord_r10g')`), /used/, '🔴 (R10 검토) 둘째 주문은 80 − 55 = 25 < 55 라 used(요청한 몫을 빼고 잰다 — 요청 합이 남은 산 토큰을 넘지 않는다)');
 }
 
 console.log(fail ? `\n❌ 실패 ${fail}건 (전체 ${count}항목)\n` : `\n✅ 커뮤니티 서버 표 검증 전부 통과 (${count}항목)\n`);

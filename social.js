@@ -1884,17 +1884,21 @@ async function scOrdersPage(L) {
   if (!res.ok) return { ok: false, err: res };
   const rows = Array.isArray(res.json) ? res.json : [];
   if (rows.length) L.cur.order = rows[rows.length - 1].created_at;
+  L.orders = (L.orders || []).concat(rows);   // (R10 검토) 받은 주문 전부 — 이미 요청한 몫을 빼고 「환불 가능」을 가른다
   return { ok: true, orders: true, items: rows, more: rows.length >= SC_LED_PAGE, top: 0 };
 }
-function scOrderState(o) {
+/* (R10 검토) 환불 가능 = 지금 산 토큰 − 이미 요청한(아직 안 돌려준) 다른 주문 몫 ≥ 그 주문 개수 — 서버 order_refund_request 와 같은 셈
+   (주문마다 따로 재면 산 토큰 80개에 55개짜리 둘이 다 「환불 가능」이고 둘째 요청은 서버가 거절했다) */
+function scOrderState(o, L) {
   const paid = Number((sc.wallet && sc.wallet.paid) || 0), n = Number(o.tokens) || 0;
   if (o.status === 'refunded') return { text: `환불됨${Date.parse(o.refunded_at) > 0 ? ' ' + scGtDay(o.refunded_at) : ''}` };
   if (o.status !== 'paid') return { text: '결제 안 됨' };
   if (o.refund_requested_at) return { text: '환불 요청함' };
-  return paid >= n ? { text: '환불 가능', can: true } : { text: '환불 불가 · 일부 씀' };
+  const held = ((L && L.orders) || []).filter((x) => x && x.id !== o.id && x.status === 'paid' && x.refund_requested_at).reduce((k, x) => k + (Number(x.tokens) || 0), 0);
+  return paid - held >= n ? { text: '환불 가능', can: true } : { text: '환불 불가 · 일부 씀' };
 }
-function scOrderRowHtml(o) {
-  const s = scOrderState(o), id = String(o.id || '');
+function scOrderRowHtml(o, L) {
+  const s = scOrderState(o, L), id = String(o.id || '');
   const at = o.paid_at || o.created_at, d = new Date(at);
   const when = Number.isNaN(d.getTime()) ? '' : `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   return `<div class="sc-row sc-order" role="listitem" data-order="${esc(id)}"><span class="sc-row-main"><b>토큰 ${Number(o.tokens) || 0}개 · ${esc(scPackWon(o.amount_krw))}</b>${when ? `<small>${esc(when)}</small>` : ''}</span>
@@ -1967,7 +1971,7 @@ function scLedPut(L, d, append) {
   if (!el) return;
   el.removeAttribute('aria-busy');
   if (!d.ok) { if (!append) el.innerHTML = scLoadFail(d.err); else toast(scErrText(d.err)); return; }
-  const html = d.items.length ? (d.orders ? `<div role="list">${d.items.map(scOrderRowHtml).join('')}</div>` : scLedRowsHtml(d, L.day)) : '';
+  const html = d.items.length ? (d.orders ? `<div role="list">${d.items.map((o) => scOrderRowHtml(o, L)).join('')}</div>` : scLedRowsHtml(d, L.day)) : '';
   if (d.items.length && !d.orders) L.day = scLedDay(d.items[d.items.length - 1].at);
   L.shown += d.items.length;
   if (!append) {
@@ -2264,8 +2268,13 @@ async function scInviteCodeOpen(back) {
   const code = res.ok && typeof res.json === 'string' ? res.json : '';
   if (!code) { scSheetFill(seq, head + scLoadFail(res, true, 'invite-retry')); return; }
   const n = led.ok && Array.isArray(led.json) ? Math.min(led.json.length, 10) : null;
+  /* (R10 검토) 받는 조건 한 줄 — 서버 규칙 그대로: 친구가 학교 확인을 마친 뒤 코드가 들어가야(링크면 앱이 닉네임 뒤 저절로 · invite_use_code 는 확인된 사람만 받는다) 초대한 사람에게 적립.
+     「+10」만 보고 바로 안 들어오면 고장으로 읽는다 · 값은 서버 규칙표(지갑 earn 의 invite)에서 — 모르면 줄을 두지 않는다 */
+  const rule = ((sc.wallet && sc.wallet.earn) || []).find((x) => x && x.key === 'invite');
+  const give = rule ? Math.max(0, Math.floor(Number(rule.tokens) || 0)) : 0;
   scSheetFill(seq, `${head}
     <p class="sc-invite-code"><span class="sr-only">내 초대 코드 </span><b aria-hidden="true">${esc(code)}</b><span class="sr-only">${esc(code.split('').join(' '))}</span></p>
+    ${give ? `<p class="sc-invite-how">친구가 학교 확인 뒤 코드를 넣으면 토큰 ${give}개</p>` : ''}
     <p class="auth-err" id="sc-ierr" hidden></p>
     <button type="button" class="btn btn-primary btn-lg" data-sc="invite-share" data-code="${esc(code)}">초대 링크 보내기</button>
     ${n != null ? `<p class="sc-invite-n">최근 30일 ${n}/10명</p>` : ''}
@@ -2290,11 +2299,20 @@ async function scInviteUse() {
   const code = scVal('sc-icode').replace(/\s+/g, '').toUpperCase();
   if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) { scErrShow('sc-ierr', '6자 코드를 다시 확인해 주세요', 'sc-icode'); return; }
   const res = await scRpc('invite_use_code', { p_code: code });
-  if (!res.ok) { scErrShow('sc-ierr', /not_found/.test(scErrCode(res)) ? '없는 코드예요' : scErrText(res)); return; }
+  if (!res.ok) { scErrShow('sc-ierr', scInviteErr(res)); return; }
   closeSheet();
   toast('초대 코드를 적용했어요');
 }
-/* 링크로 받은 코드(이 기기에 적어 둔 것)를 학교 확인·닉네임을 마친 뒤 한 번 넣는다 — 한 번만 시도한다(되든 안 되든 지운다 · 닉네임 전이면 남겨 둔다) */
+/* 코드 넣기 실패 글자 — 받은 코드 넣기 · 링크 자동 적용 공용(R10 검토 — 내 코드를 넣으면 「내 글에는 할 수 없어요」였다) */
+function scInviteErr(res) {
+  const c = scErrCode(res);
+  if (/not_found/.test(c)) return '없는 코드예요';
+  if (/own_target/.test(c)) return '내 코드는 넣을 수 없어요';
+  if (/invite_used/.test(c)) return '이미 초대 코드를 넣었어요';
+  return scErrText(res);
+}
+/* 링크로 받은 코드(이 기기에 적어 둔 것)를 학교 확인·닉네임을 마친 뒤 한 번 넣는다 — 한 번만 시도한다(되든 안 되든 지운다 · 닉네임 전이면 남겨 둔다 ·
+   (R10 검토) 인터넷이 끊겨 못 보냈으면 남겨 둔다 · 안 된 까닭은 한 번 알린다) */
 function scInviteStored() { try { return localStorage.getItem('sc:invite') || ''; } catch (e) { return ''; } }
 async function scInviteApply() {
   const code = scInviteStored();
@@ -2304,7 +2322,11 @@ async function scInviteApply() {
   try { localStorage.removeItem('sc:invite'); } catch (e) { /* 막힌 기기 */ }
   const res = await scRpc('invite_use_code', { p_code: code });
   sc.inviteBusy = false;
-  if (res.ok) toast('초대 코드를 적용했어요');
+  if (res.ok) { toast('초대 코드를 적용했어요'); return; }
+  /* (R10 검토) 까닭 글자가 없는 실패(인터넷 · 서버가 넘어짐 · 로그인 갱신)는 코드를 다시 적어 두고 다음에 한 번 더 — 전에는 그대로 버렸다 ·
+     까닭이 있는 실패(없는 코드 · 내 코드 · 이미 넣음 · 14일 지남)는 한 번만 알리고 다시 시도하지 않는다 */
+  if (!scErrCode(res)) { try { localStorage.setItem('sc:invite', code); } catch (e) { /* 막힌 기기 */ } return; }
+  toast(scInviteErr(res));
 }
 /* 밖에서 온 링크(순수 함수 — 검사가 부른다) — #gt-join=<코드>(과팅 친구 부르기 GT-11 · 32자) · ?invite=<코드>(친구 초대 W09 · 6자). 꼴이 맞는 것만 */
 function scLinkCodes(hash, search) {
@@ -3060,11 +3082,18 @@ function scPlanNow(r) {
   const list = (r && r.plans || []).filter((p) => !p.cancelled_at).sort((a, b) => Number(b.id) - Number(a.id));
   return list[0] || null;
 }
+/* 🔴 (R10 검토) 약속 때는 **한국 시간**으로 고르고 보이고 보낸다 — 만나는 곳이 한국이고 방 사람 모두가 같은 시각을 봐야 한다(폰 시간대가 달라도 ·
+   서버에는 +09:00 을 붙인 때를 보낸다). 날짜 칩의 「오늘 · 내일」도 한국 날짜. 한국은 서머타임이 없어 +9시간이 늘 맞다(tmIsoWeek 와 같은 셈) */
+const SC_KST_MS = 9 * 3600000;
+const scPad2 = (n) => String(n).padStart(2, '0');
+function scKst(t) { const ms = typeof t === 'number' ? t : Date.parse(t); return Number.isNaN(ms) ? null : new Date(ms + SC_KST_MS); }   // UTC 칸(getUTC…)으로 읽으면 한국 시각
+function scKstKey(k) { return `${k.getUTCFullYear()}-${scPad2(k.getUTCMonth() + 1)}-${scPad2(k.getUTCDate())}`; }
 function scPlanText(p, long) {
-  const d = new Date(p.at);
-  if (Number.isNaN(d.getTime())) return '';
-  const day = long ? `${d.getMonth() + 1}월 ${d.getDate()}일 ${SC_DAY_KO[d.getDay()]}요일` : `${d.getMonth() + 1}월 ${d.getDate()}일(${SC_DAY_KO[d.getDay()]})`;
-  return [`${day} ${scTime(p.at)}`, String(p.place || '').trim()].filter(Boolean).join(' · ');
+  const k = scKst(p.at);
+  if (!k) return '';
+  const day = long ? `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${SC_DAY_KO[k.getUTCDay()]}요일` : `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일(${SC_DAY_KO[k.getUTCDay()]})`;
+  const h = k.getUTCHours();
+  return [`${day} ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${scPad2(k.getUTCMinutes())}`, String(p.place || '').trim()].filter(Boolean).join(' · ');
 }
 function scPlanCardHtml(r, p, isNow) {
   return `<div class="sc-plan-card${isNow ? '' : ' old'}"><b>약속</b><span>${esc(scPlanText(p, true))}</span>${isNow ? '<button type="button" class="btn-link sc-link-go" data-sc="plan-open">보기</button>' : ''}</div>
@@ -3084,7 +3113,6 @@ function scPlanChip(r) {
   scBandSync();
   if (had) { const b = el.querySelector('button'); if (b) b.focus({ preventScroll: true }); }
 }
-const scPad2 = (n) => String(n).padStart(2, '0');
 function scPlanOpen(mode) {
   const r = sc.room;
   if (!r || r.closed) return;
@@ -3097,17 +3125,15 @@ function scPlanOpen(mode) {
       <button type="button" class="btn-link sc-blocks-link sc-plan-del" data-sc="plan-del">지우기</button>`, () => scPlanOpen());
     return;
   }
-  /* 날짜 칩 — 오늘부터 두 주(「오늘」 · 「내일」 · 「12.25(목)」) · 기본은 지금 약속의 날 · 없으면 내일 · 시각 기본은 지금 약속 · 없으면 오후 7:00 */
-  const base = new Date(); base.setHours(0, 0, 0, 0);
-  const key = (d) => `${d.getFullYear()}-${scPad2(d.getMonth() + 1)}-${scPad2(d.getDate())}`;
+  /* 날짜 칩 — 오늘부터 두 주(「오늘」 · 「내일」 · 「12.25(목)」 — 한국 날짜) · 기본은 지금 약속의 날 · 없으면 내일 · 시각 기본은 지금 약속(한국 시각) · 없으면 오후 7:00 */
+  const k0 = scKst(Date.now()), base = Date.UTC(k0.getUTCFullYear(), k0.getUTCMonth(), k0.getUTCDate());   // 한국 오늘 0시(UTC 칸으로 센 날짜)
   const days = Array.from({ length: SC_PLAN_DAYS }, (_, i) => {
-    const d = new Date(base); d.setDate(base.getDate() + i);
-    return [key(d), i === 0 ? '오늘' : i === 1 ? '내일' : `${d.getMonth() + 1}.${scPad2(d.getDate())}(${SC_DAY_KO[d.getDay()]})`];
+    const d = new Date(base + i * 86400000);
+    return [scKstKey(d), i === 0 ? '오늘' : i === 1 ? '내일' : `${d.getUTCMonth() + 1}.${scPad2(d.getUTCDate())}(${SC_DAY_KO[d.getUTCDay()]})`];
   });
-  const at = cur ? new Date(cur.at) : null;
-  const tomorrow = new Date(base); tomorrow.setDate(base.getDate() + 1);
-  const pickDay = at && days.some(([k]) => k === key(at)) ? key(at) : key(tomorrow);
-  const time = at ? `${scPad2(at.getHours())}:${scPad2(at.getMinutes())}` : '19:00';
+  const at = cur ? scKst(cur.at) : null;
+  const pickDay = at && days.some(([k]) => k === scKstKey(at)) ? scKstKey(at) : days[1][0];
+  const time = at ? `${scPad2(at.getUTCHours())}:${scPad2(at.getUTCMinutes())}` : '19:00';
   const place = cur ? String(cur.place || '') : (r.originArea || '');
   scSheet(`<h3 class="sheet-title">${cur ? '약속 바꾸기' : '약속 정하기'}</h3>
     <div class="field"><span class="field-label" id="sc-pday-l">날짜</span><div class="sc-scroll">${scChips('sc-pday', days, pickDay, '날짜')}</div></div>
@@ -3133,7 +3159,8 @@ async function scPlanSave() {
   if (pe) pe.hidden = true;   // 앞서 보인 까닭 줄은 다시 잴 때 걷는다(고친 칸에 옛 까닭이 남지 않게)
   if (ge) ge.hidden = true;
   const [y, mo, d] = String(day).split('-').map(Number), [hh, mm] = String(time).split(':').map(Number);
-  const at = new Date(y, (mo || 1) - 1, d || 1, Number.isFinite(hh) ? hh : 19, Number.isFinite(mm) ? mm : 0, 0, 0);
+  /* 고른 날짜·시각은 한국 시각 — 폰 시간대와 상관없이 그 한국 시각의 때(UTC 로 −9시간)를 보낸다 */
+  const at = new Date(Date.UTC(y, (mo || 1) - 1, d || 1, Number.isFinite(hh) ? hh : 19, Number.isFinite(mm) ? mm : 0, 0, 0) - SC_KST_MS);
   if (SC_CONTACT_PUB.strict.test(place)) { const e = document.getElementById('sc-pplace-err'); if (e) { e.hidden = false; e.setAttribute('role', 'alert'); } const f = document.getElementById('sc-pplace'); if (f) f.focus(); return; }
   if (!(at.getTime() > Date.now()) || at.getTime() > Date.now() + 60 * 86400000) { scErrShow('sc-perr', '지금보다 뒤의 때를 골라 주세요', 'sc-ptime'); return; }
   const res = await scRpc('room_plan_set', { p_room: r.id, p_at: at.toISOString(), p_place: place || null });

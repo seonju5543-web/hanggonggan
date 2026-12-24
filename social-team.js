@@ -36,8 +36,8 @@ const TM_REASONS_SCOUT = ['team', 'schedule', 'none'];
 /* 끝난 신청의 낱말(RC-04) — **관점별**: 보낸 쪽(out)과 받은 쪽(in)이 다르다. cancelled 는 끝난 까닭(0014 ended_by)으로 가른다 —
    전에는 거두기·글 마감·탈퇴가 다 「거둔 신청」 하나라 마감으로 끝난 지원자가 자기가 거둔 것으로 읽었다. ended_by 가 없는 옛 줄은 「끝남」 하나로 */
 const TM_OFFER_LABEL = {
-  out: { accepted: '팀 합류', declined: '거절됨', expired: '답 없음', sender: '거둠', post: '글이 마감됨', forget: '상대가 떠남', cancelled: '끝남' },
-  in: { accepted: '받음', declined: '거절함', expired: '기한 지남', sender: '상대가 거둠', post: '마감으로 끝남', forget: '상대가 떠남', cancelled: '끝남' },
+  out: { accepted: '팀 합류', declined: '거절됨', expired: '답 없음', sender: '거둠', post: '글이 마감됨', forget: '상대가 떠남', cancelled: '끝남', left: '팀에서 나감' },
+  in: { accepted: '받음', declined: '거절함', expired: '기한 지남', sender: '상대가 거둠', post: '마감으로 끝남', forget: '상대가 떠남', cancelled: '끝남', left: '팀에서 나감' },
 };
 /* 목록이 받는 칸 — 🔴 본문(body)은 넣지 않는다(목록 줄은 본문을 그리지 않는다 · RC-02) · 모집 글 화면은 body 를 더해 받는다 */
 /* (재설계 R10 · 0014) 진행 · 지역(RC-10) · 역할마다 자리(RC-09) · 믿을 만한가(RC-14 — 합격 인증 · 평균 응답 · 지원 수 · 확인 수)를 함께 받는다 — 🔴 켜는 날 0014 필수(옛 서버는 칸이 없어 400) */
@@ -300,16 +300,19 @@ function tmRel(p) {
   const mine = (tm.offers || []).filter((o) => o && o.post_id === p.id).sort((a, b) => b.id - a.id);
   if (mine.length) {
     const o = mine[0];
-    if (p.room_id || o.status === 'accepted') return { state: 'joined', offer: o };
+    /* (R10 검토 · RC-13) 받아들여진 뒤 팀에서 나간 신청(left_at)은 합류가 아니다 — 「팀 방 열기」를 두면 나간 방을 연다 · 서버도 같은 글에 다시 내지 못한다(offer_exists) */
+    if (p.room_id || (o.status === 'accepted' && !o.left_at)) return { state: 'joined', offer: o };
+    if (o.status === 'accepted') return { state: 'left', offer: o };
     if (o.status === 'waiting') return { state: o.incoming ? 'scouted' : 'waiting', offer: o };
     /* 🔴 거절된 지원 — 같은 글에 다시 못 낸다(D23 · 서버 declined_before). 영입 제안을 내가 거절한 것은 막지 않는다 */
     const dec = mine.find((x) => x.status === 'declined' && x.kind === 'apply' && !x.incoming);
     return dec ? { state: 'declined', offer: dec } : { state: null, offer: o };
   }
-  /* 신청 목록에 그 글이 없다(아직 못 받았거나 60건 밖) — 창의 my_offer 로(받은 영입 제안과 내 지원을 못 가른다) */
+  /* 신청 목록에 그 글이 없다(아직 못 받았거나 60건 밖) — 창의 my_offer 로(받은 영입 제안과 내 지원을 못 가른다) ·
+     받아들여졌는데 팀 방이 없으면 나간 것(받으면 서버가 늘 팀 방에 넣는다 — 방 번호는 같은 창 줄의 in_room) */
   if (p.room_id) return { state: 'joined', offer: null };
   const s = p.my_offer;
-  return { state: s === 'waiting' ? 'waiting' : s === 'accepted' ? 'joined' : s === 'declined' ? 'declined' : null, offer: null };
+  return { state: s === 'waiting' ? 'waiting' : s === 'accepted' ? 'left' : s === 'declined' ? 'declined' : null, offer: null };
 }
 /* 끝난 신청의 낱말(RC-04) — 「거절됨 · 일정이 안 맞아요」 · 「답 없음 · 토큰 3 돌아옴」 · 「글이 마감됨 · 무료 1번 돌아옴」 · 받은 쪽은 「받음」 · 「거절함 · …」 · 「기한 지남」 … */
 /* 한국 ISO 주(「2026-52」) — 서버 social_week_key(0014 · 재설계 R10 · W12 — to_char(now() at time zone 'Asia/Seoul', 'IYYY-IW'))와 같은 주 열쇠.
@@ -326,7 +329,7 @@ function tmIsoWeek(t) {
 function tmOfferWord(o) {
   if (!o || o.status === 'waiting') return '';
   const side = o.incoming ? TM_OFFER_LABEL.in : TM_OFFER_LABEL.out;
-  const key = o.status === 'cancelled' ? (side[o.ended_by] ? o.ended_by : 'cancelled') : o.status;
+  const key = o.status === 'accepted' && o.left_at ? 'left' : o.status === 'cancelled' ? (side[o.ended_by] ? o.ended_by : 'cancelled') : o.status;   // (R10 검토) 나간 팀원 「팀에서 나감」
   const parts = [side[key] || ''];
   if (o.status === 'declined' && o.reason && o.reason !== 'none' && TM_REASONS[o.reason]) parts.push(TM_REASONS[o.reason]);
   /* 보낸 쪽 — 맡긴 것이 돌아왔으면 그 몫(쓰인 것 · 받은 쪽에는 상대의 지갑 사정을 말하지 않는다 — 창이 주지 않는다) */
@@ -393,6 +396,7 @@ function tmStateTag(p) {
   if (r.state === 'waiting') return '<span class="sc-tag best tm-state">지원함</span>';
   if (r.state === 'scouted') return '<span class="sc-tag best tm-state">영입 제안</span>';
   if (r.state === 'declined') return '<span class="sc-tag tm-state">거절됨</span>';
+  if (r.state === 'left') return '<span class="sc-tag tm-state">나간 팀</span>';   // (R10 검토 · RC-13) 팀에서 나간 글 — 「팀 합류」가 아니다
   return '';
 }
 function tmPostHtml(p, o) {
@@ -663,6 +667,8 @@ function tmActbarHtml(p) {
       : room ? `<button type="button" class="btn btn-outline tm-narrow" data-tm="reopen" data-id="${Number(p.id)}">다시 열기</button>` : info('마감된 글', `${Number(p.joined) || 0}/${Number(p.need) || 0}명`)}${apps}</div>`;
   }
   if (r.state === 'joined') return `<div class="sc-actbar">${info('팀 합류', '')}<button type="button" class="btn btn-primary" data-tm="room-of" data-post="${Number(p.id)}"${p.room_id ? ` data-room="${Number(p.room_id)}"` : ''}>팀 방 열기</button></div>`;
+  /* (R10 검토 · RC-13) 팀에서 나간 글 — 방은 닫혔고 같은 글에 다시 내지 못한다(서버 offer_exists) · 할 수 없는 일은 꺼진 단추로 말한다(거절된 지원과 같은 꼴) */
+  if (r.state === 'left') return `<div class="sc-actbar">${info('팀에서 나갔어요', '')}<button type="button" class="btn btn-primary" aria-disabled="true">다시 지원할 수 없어요</button></div>`;
   if (r.state === 'waiting') {
     const due = r.offer ? tmDue(r.offer.expires_at, false, true) : null;   // 요일 없이 — 320px 막대에 「거두기」와 함께 들어간다(R5 검토)
     return `<div class="sc-actbar">${r.offer ? `<button type="button" class="btn-link tm-cancel" data-tm="cancel" data-id="${Number(r.offer.id)}" data-post="${Number(p.id)}">거두기</button>` : ''}
@@ -735,7 +741,7 @@ function tmOfferRowHtml(o) {
       <button type="button" class="btn btn-primary" data-tm="answer" data-id="${id}" data-ok="1">받기</button>`;
   } else if (o.status === 'waiting' && !o.incoming) {
     actsHtml = `<button type="button" class="btn-link tm-cancel" data-tm="cancel" data-id="${id}" data-post="${Number(o.post_id)}">거두기</button>`;
-  } else if (o.status === 'accepted' && !onMine) {
+  } else if (o.status === 'accepted' && !o.left_at && !onMine) {
     actsHtml = `<button type="button" class="btn-link sc-link-go" data-tm="room-of" data-post="${Number(o.post_id)}">팀 방<span aria-hidden="true"> ›</span></button>`;
   }
   return `<div class="tm-offer${o.status === 'waiting' ? '' : ' done'}" role="listitem" data-offer="${id}">${top}${role}${msg}${intro}${actsHtml ? `<div class="sc-item-acts">${actsHtml}</div>` : ''}</div>`;
