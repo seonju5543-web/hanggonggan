@@ -311,7 +311,7 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       st.members[41] = [ROW(1, '나래', { last_read_id: 52 }), ROW(2, '가람', { me: true, school: '한국외국어대학교', last_read_id: 52 })];
       await pollNow();
       const zero = await page.evaluate(() => { const m = document.querySelector('#sc-msgs .sc-msg.me[data-msg="52"]'); return m ? m.getAttribute('data-unread') : 'none'; });
-      eq([one, zero], [['1', '"1"'], null], '🔴 (R10 · CH-07) 상대가 아직 안 읽은 내 말 옆 「1」(속성으로 — CSS 가 그린다 · 말 글자를 갈면 role=log 가 다시 읽는다) · 상대의 읽은 자리가 닿으면 다음 확인 때 사라진다', [one, zero]);
+      eq([one, zero], [['1', '"1" / ""'], null], '🔴 (R10 · CH-07) 상대가 아직 안 읽은 내 말 옆 「1」(속성으로 — CSS 가 그린다 · 말 글자를 갈면 role=log 가 다시 읽는다 · (R11) 맨 숫자는 낭독기에 안 읽히게 대체 글자 빈 글자 — 읽히는 글자는 [16-3]) · 상대의 읽은 자리가 닿으면 다음 확인 때 사라진다', [one, zero]);
       /* (CH-08) 시스템 줄 — 처음 말까지 받은 방은 첫 줄 「팀 지원이 수락됐어요」(그 날 알약 밑) · 방이 생기고 1분 뒤 들어온 사람 「○○ 님이 들어왔어요」 ·
          넷 넘게 이어지면 첫 줄 + 「외 n」(펼치면 나머지) · 나간 사람 「○○ 님이 나갔어요」 */
       st.roomCreated[41] = ago(300);
@@ -478,7 +478,7 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       await page.goto(`http://localhost:${onPort}/#gt-join=00000000000000000000000000000000`, { waitUntil: 'domcontentloaded' });
       await settle(page);
       await page.waitForTimeout(1500);
-      eq([await toastText(), await page.evaluate(() => [location.hash, localStorage.getItem('sc:gtjoin')])], ['열 수 없는 링크예요', ['', null]], '… 서버가 빈 답을 준 링크(없거나 지났거나 앉을 수 없다 — 까닭을 가린다)는 「열 수 없는 링크예요」 · 적어 둔 코드도 지운다');
+      eq([await toastText(), await page.evaluate(() => [location.hash, localStorage.getItem('sc:gtjoin')])], ['열 수 없는 링크예요친구에게 새 링크를 받아 주세요', ['', null]], '… 서버가 빈 답을 준 링크(없거나 지났거나 앉을 수 없다 — 까닭을 가린다)는 「열 수 없는 링크예요」 · 적어 둔 코드도 지운다');
       st.gt61 = null; st.joinPeek = {};
     }
     {

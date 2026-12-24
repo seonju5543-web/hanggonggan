@@ -218,7 +218,7 @@ const SC_ERR = [
   [/too_late/, '보낸 지 10분이 지난 말은 지울 수 없어요'],  // CH-13
   [/bad_time/, '지금부터 60일 안의 때를 골라 주세요'],      // CH-09
   [/bad_place/, '장소는 20자까지 적어요'],
-  [/cannot_join/, '열 수 없는 링크예요'],                   // 친구 부르기 링크(GT-11 · D21 — 까닭을 가린다)
+  [/cannot_join/, '열 수 없는 링크예요 · 친구에게 새 링크를 받아 주세요'],                   // 친구 부르기 링크(GT-11 · D21 — 까닭을 가린다)
   [/bad_avoid/, '피하기를 다시 골라 주세요'],
   [/not_paid/, '결제되지 않은 주문이에요'],                 // 환불 요청(W13)
   [/^used$/, '산 토큰을 쓴 주문은 환불할 수 없어요'],
@@ -282,9 +282,12 @@ function scErrCode(res) {
   const j = (res && res.json) || {};
   return String(j.error || j.message || j.code || '');
 }
-function scErrText(res) {
+/* (재설계 R11 · R7 검토가 넘긴 문구) 서버 낱말은 같은데 분야마다 다른 글자 — 과팅은 「신청」, 팀은 「지원」(declined_before 는 팀·과팅 둘 다 낸다 · D23) */
+const SC_ERR_AREA = { gating: [[/declined_before/, '이 글에는 다시 신청할 수 없어요']] };
+function scErrText(res, area) {
   if (res && res.status === 0) return '인터넷 연결을 확인해 주세요';
   const code = scErrCode(res) || (res && res.status === 401 ? 'login' : '');
+  for (const [re, text] of (area && SC_ERR_AREA[area]) || []) if (re.test(code)) return text;
   for (const [re, text] of SC_ERR) if (re.test(code)) return text;
   return '문제가 생겼어요. 잠시 후 다시 시도해 주세요';
 }
@@ -315,6 +318,9 @@ async function scLoadWallet() {
   return sc.wallet;
 }
 function scTokens() { return sc.wallet ? (sc.wallet.paid || 0) + (sc.wallet.free || 0) : 0; }
+/* (재설계 R11 · break-ui) 셈·잔액 숫자는 천 단위 쉼표(「12,939」 · 「1,284」 — 앱의 원 금액 scPackWon 과 같은 ko-KR) · 맨 숫자 「토큰 12939」를 그리지 않는다.
+   🔴 공고 시트 아래 커뮤니티 줄(D18 승인 화면 — cmAttach 「댓글 n · 언제」)은 그대로 둔다(바꾸려면 시안 먼저) */
+function scN(n) { return Math.floor(Number(n) || 0).toLocaleString('ko-KR'); }
 function scPrice(key) { return sc.wallet && sc.wallet.prices && sc.wallet.prices[key] != null ? Number(sc.wallet.prices[key]) : null; }
 /* 지원·신청 값 — 올리는 사람이 정한다. 종류(팀 지원 · 영입 제안 · 과팅 열기 · 참가 신청)마다 이번 주 무료 횟수가 있고, 남아 있으면 값 대신 그것부터 쓴다 */
 function scKind(kind) { return (sc.wallet && (sc.wallet.kinds || []).find((k) => k.kind === kind)) || null; }
@@ -352,7 +358,7 @@ function scPips(total, filled, label) {
 }
 /* 기다리는 동안 — 글자 「불러오는 중」 대신 앱의 뼈대(interactions.js skeletonRows). 없으면 글자로 물러난다 */
 function scSkel(n) {
-  if (typeof skeletonRows !== 'function') return '<div class="empty">불러오는 중</div>';
+  if (typeof skeletonRows !== 'function') return '<div class="empty">불러오는 중…</div>';
   return skeletonRows(n || 3).replace('공고를 불러오는 중이에요', '불러오는 중이에요');   // 낭독기 글 — 여기는 공고가 아니라 글·대화다
 }
 /* 숫자가 바뀐 자리를 한 번 톡 — 내가 한 일의 답으로만 쓴다(목록이 그려질 때마다 움직이지 않는다) */
@@ -375,7 +381,7 @@ function scShortOf(kind, price) {
   if (!p || !sc.wallet) return null;
   if (scIsHold(kind) && scFreeLeft(kind) > 0) return null;
   const have = scTokens();
-  return have < p ? { need: p, have, lack: p - have } : null;
+  return have < p ? { need: p, have, lack: p - have, kind } : null;
 }
 /* 값 줄 — 「토큰 3개 · 받아 주면 쓰이고, 거절이나 사흘 무응답이면 돌아와요」 / 「무료 1번(토큰 4개 대신) · …」 / 모자라면 「토큰 5개 필요 · 지금 2개」.
    tail 을 주면 그 글자가 뒤쪽(쓰면 사라지는 값 — 「같은 공고는 다시 쓰지 않아요」 …) */
@@ -401,7 +407,7 @@ function scBarValue(kind, price) {
 function scNowTag(kind) {
   if (!sc.wallet) return '';
   const free = kind && scIsHold(kind) ? scFreeLeft(kind) : 0;
-  return free > 0 ? `<span class="sc-now">이번 주 무료 ${free}번</span>` : `<span class="sc-now">지금 ${scTokens()}</span>`;
+  return free > 0 ? `<span class="sc-now">이번 주 무료 ${free}번</span>` : `<span class="sc-now">지금 ${scN(scTokens())}</span>`;
 }
 /* 보내는 단추가 **무엇이 나가는지** 말한다(F20 · S11) — 동사 둘: 「맡기고」(돌아올 수 있는 값 — SC_HOLD_KINDS) · 「쓰고」(사라지는 값 — 후기 열람 · 끌어올리기 ·
    프로필 보기 · 닉네임 · 매칭 추가 · 신청 준비 · 현상금). 맡기는 종류에 이번 주 무료가 남았으면 「무료 1번 쓰고 …」 · 값이 0 이면 zero(없으면 「○○하기」) */
@@ -416,8 +422,17 @@ function scCommitLabel(kind, price, verb, zero) {
 function scShortHtml(s) {
   if (!s) return '';
   const pay = typeof socialPayConfigured === 'function' && socialPayConfigured() && sc.wallet && (sc.wallet.packs || []).length;
+  const again = scShortAgain(s.kind);
   return `<div class="sc-short" role="status"><span>${Number(s.lack)}개 모자라요</span>
-    <button type="button" class="btn-link sc-link-go" data-sc="short-earn">토큰 받는 법<span aria-hidden="true"> ›</span></button>${pay ? '<button type="button" class="btn-link sc-link-go" data-sc="short-pay">충전</button>' : ''}</div>`;
+    <button type="button" class="btn-link sc-link-go" data-sc="short-earn">토큰 받는 법<span aria-hidden="true"> ›</span></button>${pay ? '<button type="button" class="btn-link sc-link-go" data-sc="short-pay">충전</button>' : ''}${again ? `<small class="sc-short-again">${esc(again)}</small>` : ''}</div>`;
+}
+/* (재설계 R11 · W07 (a)) 모자란 일이 이번 주 무료가 있는 종류(맡기는 넷 — 팀 지원·영입 제안·과팅 열기·참가)면 그 무료가 다시 생기는 때 「월요일 0시에 무료 2번」
+   (하루 안이면 「5시간 뒤 무료 2번」) — 때는 서버(wallet_me.week_resets_at)가 줄 때만 · 무료가 없는 종류(후기 열람 · 끌어올리기 …)나 모르는 때는 줄 없음(지어내지 않는다) */
+function scShortAgain(kind) {
+  const k = kind && scIsHold(kind) ? scKind(kind) : null;
+  const weekly = k ? Math.max(0, Math.floor(Number(k.weekly_free) || 0)) : 0;
+  const at = weekly ? scFreeAgainAt() : '';
+  return at ? `${at} 무료 ${weekly}번` : '';
 }
 /* 꺼진 단추를 눌렀다(모자람) — 요청 없이 그 자리의 「토큰 받는 법」으로 초점 */
 function scShortFocus(b) {
@@ -682,6 +697,12 @@ function scSheetFocus() {
   if (first) first.focus({ preventScroll: true });
   else if (t) scFocusHead(t);
 }
+/* (재설계 R11) 떠 있는 앱 알림의 단추(「차단」 · 「보기」 · 「지갑」 …) — 시트를 가둬도 Tab 차례 끝에 넣는다. 시트 밖이라 전에는 키보드로 닿지 못했다
+   (알림은 시트 위에 2.6초 뜨는 승인 부품 — 모양·시간은 그대로 · 차례에만 넣는다) */
+function scToastBtn() {
+  const b = typeof document !== 'undefined' ? document.querySelector('#toast.show .toast-undo') : null;
+  return b && !b.closest('[hidden]') && b.getClientRects().length ? b : null;
+}
 /* Tab 한 번 — 다음(Shift 면 앞) 단추로 · 시트 안 차례(문서 차례 그대로) · 제목(tabindex -1)이나 시트 밖에 있으면 그 자리 다음 · 끝이면 처음으로.
    🔴 (R9 검토 ⑭) 초점이 이 시트 밖의 다른 대화 상자(대장님 #chat-sheet · 알림 시트 · 발급처 창 — role=dialog · .sheet) 안에 있으면 그 층의 Tab 이다 — 빼앗아 뒤 시트로 끌고 가지 않는다
       (지금 화면으로는 커뮤니티 시트 위에 그런 층을 띄울 길이 없지만 — 대장님 단추를 시트가 덮는다 — 코드로 띄우면 Tab 이 뒤 시트로 갔다) */
@@ -692,6 +713,8 @@ function scTrapTab(e) {
   if (a && a !== document.body && !sheet.contains(a) && a.closest && a.closest('[role="dialog"], .sheet')) return;
   e.preventDefault();
   const list = scTabbables(sheet);
+  const tb = scToastBtn();
+  if (tb) list.push(tb);
   if (!list.length) { scFocusHead(sheet.querySelector('.sc-sheet .sheet-title')); return; }
   const i = list.indexOf(a);
   let next;
@@ -702,6 +725,28 @@ function scTrapTab(e) {
     next = e.shiftKey ? (before[before.length - 1] || list[list.length - 1]) : (after[0] || list[0]);
   } else next = e.shiftKey ? list[list.length - 1] : list[0];
   next.focus();
+}
+/* 사진 고르기 칸(재설계 R11 · 과팅 프로필 #gt-photo · 학교 서류 #sc-dfile · 인증·제보 #sc-cfile 한 벌) — 브라우저 기본 파일 단추(「파일 선택 · 선택된 파일 없음」 —
+   헤드리스에선 영어 「Choose File」)가 앱 단추와 달랐다 → 앱 단추 모양 이름표 「사진 고르기」 + 고른 파일 이름 한 줄. 칸(input)은 그대로 있다 — 접근 가능하게 감추고
+   (키보드 초점 · 낭독 이름은 칸 이름 그대로 · 초점이 오면 단추에 테두리) accept 그대로 · 검사는 같은 id 로 setInputFiles 한다.
+   label 은 칸 이름(무엇을 올리나 — 「사진 (선택)」) · hint 는 그 밑 안내(있으면 칸 설명으로 이어 읽힌다) · id·label·hint 는 부르는 쪽이 짠 고정 글자 ·
+   extra 는 같은 칸 묶음 끝에 붙일, 부르는 쪽이 짠 고정 HTML(과팅 「사진 내리기」 체크) */
+function scFileField(id, label, hint, extra) {
+  const i = esc(id);
+  return `<div class="field sc-file-field"><span class="field-label" id="${i}-l">${esc(label)}</span>
+    <div class="sc-file"><input type="file" id="${i}" class="sc-file-in" accept="image/*" aria-labelledby="${i}-l"${hint ? ` aria-describedby="${i}-h"` : ''} />
+      <label for="${i}" class="btn btn-outline sc-file-btn" aria-hidden="true">사진 고르기</label>
+      <span class="sc-file-name" id="${i}-name" hidden></span></div>
+    ${hint ? `<span class="field-hint" id="${i}-h">${esc(hint)}</span>` : ''}${extra || ''}</div>`;
+}
+/* 고른 파일 이름 — 고르면 단추 옆에(긴 카메라 파일 이름은 한 줄 말줄임) · 고르기를 물리면 숨김 */
+function scFileSync(input) {
+  const out = document.getElementById(input.id + '-name');
+  if (!out) return;
+  const f = input.files && input.files[0];
+  out.textContent = f ? String(f.name || '') : '';
+  out.hidden = !f;
+  if (f) out.title = String(f.name || ''); else out.removeAttribute('title');
 }
 /* 고르는 칩 묶음 — name 을 주면 묶음에 이름(role=group · 낭독기가 무엇을 고르는 자리인지 읽는다 · WIG A2 — 한 곳을 고쳐 여럿이 같이 풀린다).
    keep 을 주면 쓰던 글처럼 고른 칩도 기억한다(S7 · RC-07 — 쓰기 화면을 닫았다 열어도 그대로 · 이 기기 메모리에만) */
@@ -862,10 +907,20 @@ function scFillPhotos(root) {
    PWA 는 화면 캡처를 막지 못한다(기술) — 대신 캡처한 그림에 누가 언제 받아 갔는지가 남는다. 길게 눌러 저장할 img 도 없다.
    글자색은 토큰(--surface 옅게 + --text 그림자 — 밝은 사진·어두운 사진 둘 다에서 보이게) · 서체는 앱의 --font-text(Pretendard) · 원본은 서버가 볼 수 있는 사람에게만 준다(0013 ②).
    내 사진(내 프로필 · 내 자리)은 표식 없이 img 그대로 */
+/* (재설계 R11 · GT-14) 표식 글자를 그리기 전에 그 서체를 기다린다 — 그림판은 그 순간 받아 둔 서체로 한 번 그리고 끝이라, 서체가 아직 오는 중이면
+   대신 서체(기본 고딕)로 새겨진 채 남았다(R9 검토가 넘김). 시한(SC_FONT_WAIT_MS)이 지나거나 못 받으면 있는 서체로 그린다(표식은 늘 새긴다) */
+const SC_FONT_WAIT_MS = 1500;
+function scFontReady(font, text) {
+  try {
+    const ff = typeof document !== 'undefined' && document.fonts;
+    if (!ff || typeof ff.load !== 'function') return Promise.resolve(false);
+    return Promise.race([ff.load(font, text).then((got) => got.length > 0, () => false), new Promise((r) => setTimeout(() => r(false), SC_FONT_WAIT_MS))]);
+  } catch (e) { return Promise.resolve(false); }
+}
 function scMarkPhoto(url, label) {
   return new Promise((resolve) => {
     const im = new Image();
-    im.onload = () => {
+    im.onload = async () => {
       const nw = Math.max(1, im.naturalWidth || 1), nh = Math.max(1, im.naturalHeight || 1);
       const k = Math.min(1200 / Math.max(nw, nh), Math.max(1, 480 / Math.max(nw, nh)));   // 긴 변 480~1200 — 작은 사진도 표식이 읽히게
       const w = Math.max(1, Math.round(nw * k)), h = Math.max(1, Math.round(nh * k));
@@ -882,7 +937,9 @@ function scMarkPhoto(url, label) {
       const d = new Date(), pad = (n) => String(n).padStart(2, '0');
       const who = typeof sc !== 'undefined' && sc.me && sc.me.nickname ? String(sc.me.nickname) : '';
       const stamp = [who, `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`].filter(Boolean).join(' · ');
-      ctx.font = `600 ${Math.max(12, Math.round(Math.min(w, h) / 13))}px ${tok('--font-text', 'sans-serif')}`;
+      const font = `600 ${Math.max(12, Math.round(Math.min(w, h) / 13))}px ${tok('--font-text', 'sans-serif')}`;
+      await scFontReady(font, stamp);
+      ctx.font = font;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.translate(w / 2, h / 2);
@@ -1000,8 +1057,8 @@ function scDrawPurse() {
   el.hidden = !sc.wallet;
   if (!sc.wallet) return;
   const now = scTokens(), was = el.dataset.n == null ? null : Number(el.dataset.n);
-  el.textContent = `토큰 ${now}`;
-  el.setAttribute('aria-label', `토큰 ${now}, 지갑`);
+  el.textContent = `토큰 ${scN(now)}`;
+  el.setAttribute('aria-label', `토큰 ${scN(now)}, 지갑`);
   el.dataset.n = String(now);
   if (was != null && was !== now) scBump(el, now < was ? 'down' : 'up');
 }
@@ -1343,12 +1400,12 @@ function scVerifyOpen() {
       ${v.sent ? `
       <div class="field">
         <label class="field-label" for="sc-code">인증 번호 6자리</label>
-        <div class="sc-code-row"><input type="text" id="sc-code" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="sc-code-h" />${v.at ? '<span class="sc-code-left" id="sc-code-left" aria-hidden="true"></span>' : ''}</div>
+        <div class="sc-code-row"><input type="text" id="sc-code" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" spellcheck="false" aria-describedby="sc-code-h" />${v.at ? '<span class="sc-code-left" id="sc-code-left" aria-hidden="true"></span>' : ''}</div>
         <span class="field-hint" id="sc-code-h">메일이 안 오면 스팸함을 봐 주세요.<span class="sr-only"> 번호는 10분 동안 써요.</span></span>
       </div>` : ''}
       <p class="auth-err" id="sc-verr" ${v.err ? '' : 'hidden'}>${esc(v.err)}</p>
       ${v.sent
-        ? `<button class="btn btn-primary btn-lg" data-sc="mail-check">확인</button>
+        ? `<button class="btn btn-primary btn-lg" data-sc="mail-check">번호 확인</button>
            <button class="btn btn-outline" data-sc="mail-reset">다른 이메일로 다시 받기</button>`
         : '<button class="btn btn-primary btn-lg" data-sc="mail-send">인증 번호 받기</button>'}
     ` : waiting ? `
@@ -1360,12 +1417,11 @@ function scVerifyOpen() {
       <div class="field"><span class="field-label">서류</span>
         ${scChips('sc-dkind', [['student_id', '학생증'], ['enrollment', '재학증명서']], 'student_id', '서류')}</div>
       <label class="field"><span class="field-label">학교</span>
-        <input type="text" id="sc-dschool" list="sc-schools" maxlength="40" value="${esc(mySchool)}" placeholder="학교 이름" />
+        <input type="text" id="sc-dschool" list="sc-schools" maxlength="40" autocomplete="off" value="${esc(mySchool)}" placeholder="학교 이름" />
         <datalist id="sc-schools">${schools.map((s) => `<option value="${esc(s)}"></option>`).join('')}</datalist></label>
       <label class="field"><span class="field-label">학과</span>
-        <input type="text" id="sc-ddept" maxlength="40" placeholder="예: 국어국문학과" /></label>
-      <label class="field"><span class="field-label">사진</span>
-        <input type="file" id="sc-dfile" accept="image/*" /></label>
+        <input type="text" id="sc-ddept" maxlength="40" autocomplete="off" placeholder="예: 국어국문학과" /></label>
+      ${scFileField('sc-dfile', '사진')}
       <p class="auth-err" id="sc-verr" hidden></p>
       <button class="btn btn-primary btn-lg" data-sc="doc-send">확인 요청</button>
     `}
@@ -1388,7 +1444,7 @@ function scCodeTick() {
 }
 async function scMailSend() {
   const email = scVal('sc-email').toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { scErrShow('sc-verr', '이메일 주소를 다시 확인해 주세요'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { scErrShow('sc-verr', '이메일 주소를 다시 확인해 주세요', 'sc-email'); return; }
   const res = await scWorker('/verify/send', { email });
   if (!res.ok) { sc.verify.err = scErrText(res); scErrShow('sc-verr', sc.verify.err); return; }
   sc.verify = { mode: 'mail', sent: email, err: '', at: Date.now() };   // at — 번호를 받은 때(남은 시간 「9:41」 · GT-06)
@@ -1396,7 +1452,7 @@ async function scMailSend() {
 }
 async function scMailCheck() {
   const code = scVal('sc-code');
-  if (!/^\d{6}$/.test(code)) { scErrShow('sc-verr', '번호 6자리를 적어 주세요'); return; }
+  if (!/^\d{6}$/.test(code)) { scErrShow('sc-verr', '번호 6자리를 적어 주세요', 'sc-code'); return; }
   const res = await scWorker('/verify/check', { code });
   if (!res.ok) {
     const left = res.json && typeof res.json.left === 'number' && res.json.left >= 0 ? ` (남은 횟수 ${res.json.left})` : '';
@@ -1412,8 +1468,8 @@ async function scMailCheck() {
 async function scDocSend() {
   const school = scVal('sc-dschool'), dept = scVal('sc-ddept'), kind = scPicked('sc-dkind') || 'student_id';
   const file = (document.getElementById('sc-dfile') || {}).files;
-  if (school.length < 2) { scErrShow('sc-verr', '학교 이름을 적어 주세요'); return; }
-  if (!file || !file[0]) { scErrShow('sc-verr', '사진을 골라 주세요'); return; }
+  if (school.length < 2) { scErrShow('sc-verr', '학교 이름을 적어 주세요', 'sc-dschool'); return; }
+  if (!file || !file[0]) { scErrShow('sc-verr', '사진을 골라 주세요', 'sc-dfile'); return; }
   const up = await scUpload('verify', file[0]);
   if (!up.ok) { scErrShow('sc-verr', up.error); return; }
   const res = await scRpc('verify_doc_submit', { p_kind: kind, p_school: school, p_dept: dept, p_path: up.path });
@@ -1518,13 +1574,14 @@ function scAdultOpen(from) {
       「토큰 55개 · 5,000원 결제」 — scBuyPack · 주문과 금액은 서버가 만든다) */
 /* 이번 주 무료 줄 — 이름 · 점(남은 만큼 진하게) · 「n번 남음」. (재설계 R10 · W12) 다 쓴 줄에만 둘째 줄 「월요일 0시에 다시」(24시간 안이면 「n시간 뒤 다시」) —
    다시 생기는 때는 서버가 준다(wallet_me.week_resets_at — 한국 월요일 0시 · 주 열쇠도 한국 주) · 남은 줄엔 없다(점이 이미 개수를 말한다 · 「매주 n번」은 지웠다) */
-function scFreeAgain() {
+function scFreeAgainAt() {
   const t = Date.parse(sc.wallet && sc.wallet.week_resets_at);
   if (!(t > 0)) return '';
   const left = t - Date.now();
   if (left <= 0) return '';
-  return left <= 86400000 ? `${Math.max(1, Math.ceil(left / 3600000))}시간 뒤 다시` : '월요일 0시에 다시';
+  return left <= 86400000 ? `${Math.max(1, Math.ceil(left / 3600000))}시간 뒤` : '월요일 0시에';
 }
+function scFreeAgain() { const at = scFreeAgainAt(); return at ? `${at} 다시` : ''; }
 function scFreeRowHtml(k) {
   const total = Math.max(0, Math.floor(Number(k.weekly_free) || 0)), left = Math.max(0, Math.floor(Number(k.free_left) || 0));
   const again = total && !left ? scFreeAgain() : '';
@@ -1579,9 +1636,9 @@ function scBalanceHtml(w) {
   const pills = [held ? pill('holds-open', `맡긴 토큰 ${held}`) : n ? pill('holds-open', `맡긴 신청 ${n}`) : '', wait ? pill('claims-open', `확인 중 ${wait}`) : ''].join('');
   return `<div class="sc-card sc-balance" data-sc-balance="${esc(scBalanceSig(w))}">
       ${scCanPay(w) ? '<button type="button" class="btn btn-outline sc-charge" data-sc="wallet-pay">충전</button>' : ''}
-      <p class="sc-balance-num">${scTokens()}<small>토큰</small></p>
+      <p class="sc-balance-num">${scN(scTokens())}<small>토큰</small></p>
       ${pills ? `<p class="sc-pills">${pills}</p>` : ''}
-      ${Number(w.paid) ? `<p class="sc-lead">산 것 ${Number(w.paid)} · 받은 것 ${Number(w.free) || 0}</p>` : ''}
+      ${Number(w.paid) ? `<p class="sc-lead">산 것 ${scN(w.paid)} · 받은 것 ${scN(w.free)}</p>` : ''}
     </div>`;
 }
 function scBalanceSig(w) { return [scTokens(), Number(w.paid) || 0, Number(w.free) || 0, Number(w.held_tokens) || 0, Number(w.held) || 0, Number(w.claims_pending) || 0, scCanPay(w) ? 1 : 0].join('/'); }
@@ -2224,12 +2281,10 @@ function scClaimOpen(preset, back) {
     <div class="field"><span class="field-label">무엇을 올리나요</span>
       ${scChips('sc-ckind', SC_CLAIM_KINDS.map((k) => [k[0], k[1]]), p.kind || 'win_proof', '무엇을 올리나요')}</div>
     <label class="field"><span class="field-label">공고 이름 · 가게 이름 · 주소</span>
-      <input type="text" id="sc-ctitle" maxlength="120" value="${esc(p.title || '')}" /></label>
+      <input type="text" id="sc-ctitle" maxlength="120" autocomplete="off" value="${esc(p.title || '')}" /></label>
     <label class="field"><span class="field-label">한마디 (선택)</span>
-      <input type="text" id="sc-cnote" maxlength="300" /></label>
-    <label class="field"><span class="field-label">사진 (합격 인증·영수증은 꼭)</span>
-      <input type="file" id="sc-cfile" accept="image/*" />
-      <span class="field-hint">이름·학번 말고 다른 개인정보는 가리고 찍어 주세요.</span></label>
+      <input type="text" id="sc-cnote" maxlength="300" autocomplete="off" /></label>
+    ${scFileField('sc-cfile', '사진 (합격 인증·영수증은 꼭)', '이름·학번 말고 다른 개인정보는 가리고 찍어 주세요.')}
     <input type="hidden" id="sc-cref" value="${esc(p.ref || '')}" />
     <p class="auth-err" id="sc-cerr" hidden></p>
     <button class="btn btn-primary btn-lg" data-sc="claim-send">올리기</button>
@@ -2240,13 +2295,13 @@ async function scClaimSend() {
   const kind = scPicked('sc-ckind'), title = scVal('sc-ctitle'), note = scVal('sc-cnote');
   const ref = scVal('sc-cref') || title;
   const files = (document.getElementById('sc-cfile') || {}).files;
-  if (!title) { scErrShow('sc-cerr', '이름이나 주소를 적어 주세요'); return; }
+  if (!title) { scErrShow('sc-cerr', '이름이나 주소를 적어 주세요', 'sc-ctitle'); return; }
   let path = null;
   if (files && files[0]) {
     const up = await scUpload('claims', files[0]);
     if (!up.ok) { scErrShow('sc-cerr', up.error); return; }
     path = up.path;
-  } else if (kind === 'win_proof' || kind === 'receipt') { scErrShow('sc-cerr', '사진을 함께 올려 주세요'); return; }
+  } else if (kind === 'win_proof' || kind === 'receipt') { scErrShow('sc-cerr', '사진을 함께 올려 주세요', 'sc-cfile'); return; }
   const res = await scRpc('claim_submit', { p_kind: kind, p_ref: ref, p_title: title, p_note: note, p_path: path });
   if (!res.ok) { if (path) scDeleteFile(path); scErrShow('sc-cerr', scErrText(res)); return; }   // 신청이 안 됐으면 올린 사진을 남기지 않는다
   closeSheet();
@@ -2373,17 +2428,23 @@ function scReportAsk() {
 async function scReportSend(type, id, blockId) {
   const reason = scPicked('sc-rreason');
   if (!reason) { scReportAsk(); return; }   // 단추가 꺼져 있어도 한 번 더 막는다(서버에 빈 까닭이 가지 않게)
-  /* 고른 말마다 한 번(CH-14) — 하나라도 못 보냈으면 거기서 멈추고 시트는 그대로(다시 누르면 이미 간 것은 서버가 겹쳐 적지 않는다 — 0009 on conflict do nothing) */
+  /* 고른 말마다 한 번(CH-14) — 못 보낸 것이 있으면 거기서 멈추고 시트는 그대로(다시 누르면 이미 간 것은 서버가 겹쳐 적지 않는다 — 0009 on conflict do nothing).
+     (재설계 R11) 여럿 가운데 하나가 그새 안 보이게 된 말(not_found — 보낸 사람이 지웠거나 신고로 내려갔다)이면 그 말만 건너뛰고 나머지를 보낸다 —
+     전에는 거기서 멈춰 다시 눌러도 같은 말에서 또 멈춰 나머지를 영영 못 보냈다. 다 사라졌으면 보낸 척하지 않는다 */
   const ids = String(id).split(',').map(Number).filter((n) => n > 0);
   if (!ids.length) { toast(scErrText({})); return; }   // 가리킬 것이 없다 — 보낸 척하지 않는다
   const detail = scVal('sc-rdetail');
+  let sent = 0, gone = 0;
   for (const one of ids) {
     const res = await scRpc('report_create', { p_type: type, p_id: one, p_reason: reason, p_detail: detail });
-    if (!res.ok) { toast(scErrText(res)); return; }
+    if (res.ok) { sent += 1; continue; }
+    if (ids.length > 1 && /not_found/.test(scErrCode(res))) { gone += 1; continue; }
+    toast(scErrText(res)); return;
   }
+  if (!sent) { toast('고른 말이 모두 사라졌어요'); return; }
   /* 보던 화면 그대로 + 알림 끝에 「차단」(S8 · CH-14 — 신고한 사람이 바로 이어 할 일 · 앱 알림의 단추 자리 44px) — 막을 사람을 모르면(여럿의 말) 단추 없이 */
   const bid = blockId === undefined ? id : blockId;
-  toast('신고를 보냈어요', bid ? { label: '차단', run: () => scBlock(type, bid) } : undefined);
+  toast(gone ? `신고를 보냈어요 · 사라진 말 ${gone}개는 뺐어요` : '신고를 보냈어요', bid ? { label: '차단', run: () => scBlock(type, bid) } : undefined);
   const picked = sc.room && sc.room.pick ? sc.room : null;   // 말 고르기에서 왔다 — 고르기를 끝낸다(초점은 방 제목 — 누른 「다음」이 사라진다)
   scBack();
   if (picked) scPickEnd(picked, 'head');
@@ -2670,7 +2731,7 @@ function scRoomFoot(r) {
   foot.innerHTML = `<button type="button" class="sc-new-pill" id="sc-new-pill" data-sc="room-end" hidden></button>
     <form class="sc-room-form" id="sc-room-form" autocomplete="off">
       <button type="button" class="sc-plus" data-sc="plan-open" aria-label="약속 정하기">${SC_PLUS_SVG}</button>
-      <input type="text" id="sc-msg-in" maxlength="500" placeholder="메시지" aria-label="메시지 입력" enterkeyhint="send" data-keep="room:${Number(r.id)}" value="${esc(draft)}" />
+      <input type="text" id="sc-msg-in" maxlength="500" placeholder="메시지" aria-label="메시지 입력" autocomplete="off" enterkeyhint="send" data-keep="room:${Number(r.id)}" value="${esc(draft)}" />
       <button type="submit" class="sc-send" id="sc-msg-go" aria-label="보내기"${draft.trim() ? '' : ' aria-disabled="true"'}>${SC_SEND_SVG}</button>
     </form>`;
 }
@@ -2922,7 +2983,7 @@ function scRoomOlderBtn(r) {
   const b = document.getElementById('sc-older');
   if (!b || sc.room !== r) return;
   b.hidden = !r.hasOlder;
-  b.textContent = r.olderBusy ? '불러오는 중' : '이전 말 보기';
+  b.textContent = r.olderBusy ? '불러오는 중…' : '이전 말 보기';
   if (r.olderBusy) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy');
 }
 /* #app 이 굴러갈 때 — 맨 아래에 닿으면 「새 말 n」을 접고 · 맨 위 가까이 오면 이전 말을 이어 받는다 */
@@ -3032,7 +3093,7 @@ function scMsgItems(r) {
     if (r.unreadFrom != null && m.id === r.unreadFrom) items.push({ key: 'unread', cls: 'sc-unread-mark', inner: '여기부터 안 읽음' });
     const head = !same(i - 1, i), tail = !same(i, i + 1);
     const name = m.mine ? '나' : ((r.members[m.sender_no] || {}).nickname || '익명');
-    const when = m.pending ? '보내는 중' : scTime(m.created_at);
+    const when = m.pending ? '보내는 중…' : scTime(m.created_at);
     const real = !m.pending && typeof m.id === 'number';
     const pickable = !!r.pick && real && !m.mine && !m.deleted;
     const unread = m.mine && real && readKnown ? others.filter((x) => Number(x.last_read_id) < Number(m.id)).length : 0;
@@ -3178,6 +3239,7 @@ async function scPlanCancel() {
   toast('약속을 지웠어요');
   await scPlanReload(r);
 }
+const SC_HUSH_MS = 800;   // 처음 그림·이전 말을 붙인 뒤 말 칸 알림을 꺼 두는 때(그 칸들을 새 말로 읽지 않게)
 /* 열쇠(data-k) 붙은 칸들을 items 차례대로 맞춘다 — 있는 칸은 바뀐 것만 고치고(글자가 그대로면 손대지 않는다 · 이름표만 바뀌면 글자는 안 건드린다) · 없는 칸은 새로 · 빠진 칸은 지운다 */
 function scPatchKids(box, items) {
   const old = new Map();
@@ -3207,9 +3269,16 @@ function scRenderMsgs(opt) {
   const live = r === sc.room && scRoomAlive();
   const stick = live && !o.keep && !o.older && !o.first && (o.toEnd || scNearBottom());
   const hush = o.first || o.older;
-  if (hush) box.setAttribute('aria-live', 'off');
+  /* (재설계 R11 · R6 검토가 넘김) 알림을 꺼 둔 사이(처음 그림 · 이전 말 붙이기 뒤 SC_HUSH_MS)에 새로 온 남의 말은 말 칸이 읽히지 않는다 —
+     그 사이에 붙은 남의 새 말만 숨은 알림 칸(scSay)으로 한 번 읽힌다(말 칸과 같은 꼴 「이름, 시각, 말」 · 알림이 켜져 있으면 말 칸이 읽으니 하지 않는다) */
+  const hushed = !hush && box.getAttribute('aria-live') === 'off' ? new Set(Array.from(box.children).map((n) => n.dataset && n.dataset.k)) : null;
+  if (hush) { box.setAttribute('aria-live', 'off'); box._scHushUntil = Date.now() + SC_HUSH_MS; }
   scPatchKids(box, scMsgItems(r));
-  if (hush) setTimeout(() => { if (box.isConnected) box.removeAttribute('aria-live'); }, 800);
+  if (hush) setTimeout(() => { if (box.isConnected && Date.now() >= (box._scHushUntil || 0) - 20) box.removeAttribute('aria-live'); }, SC_HUSH_MS);
+  if (hushed && live) {
+    const fresh = (r.msgs || []).filter((m) => !m.mine && !m.pending && !m.deleted && typeof m.id === 'number' && !hushed.has('m:' + m.id));
+    if (fresh.length) scSay(fresh.map((m) => `${(r.members[m.sender_no] || {}).nickname || '익명'}, ${scTime(m.created_at)}, ${m.body}`).join(' · '));
+  }
   r.drawn = true;
   scFirstBar(r);   // 첫 방 막대 — 내 첫 말이 보이면 접히고 못 보냈으면 다시 뜬다(CH-15)
   if (stick) scRoomToEnd();
@@ -4166,6 +4235,8 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined' && !window.
     if (!sc.drafts) sc.drafts = {};
     sc.drafts[el.dataset.keep] = el.type === 'checkbox' ? (el.checked ? '1' : '') : String(el.value || '');   // 체크 상자는 켰나만(과팅 글 「우리 팀 빈자리도」 · GT-17 같은 조건으로 다시 열기)
   });
+  /* 사진 고르기 칸(scFileField) — 고른 파일 이름을 단추 옆 한 줄에(재설계 R11) */
+  document.addEventListener('change', (e) => { if (e.target && e.target.classList && e.target.classList.contains('sc-file-in')) scFileSync(e.target); });
   /* 지갑 전체의 잔액 카드가 시트가 떠 있는 동안 낡았다(맡긴 토큰을 거뒀다 …) — 시트를 닫아 초점이 돌아오는 그때 고친다(scBalanceSync · S14) */
   document.addEventListener('focusin', () => { if (sc.balStale) scBalanceSync(); });
   /* 숨으면 폴링이 멈추고, 돌아오면 바로 한 번 본다 */

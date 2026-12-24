@@ -314,7 +314,8 @@ function tmRel(p) {
   const s = p.my_offer;
   return { state: s === 'waiting' ? 'waiting' : s === 'accepted' ? 'left' : s === 'declined' ? 'declined' : null, offer: null };
 }
-/* 끝난 신청의 낱말(RC-04) — 「거절됨 · 일정이 안 맞아요」 · 「답 없음 · 토큰 3 돌아옴」 · 「글이 마감됨 · 무료 1번 돌아옴」 · 받은 쪽은 「받음」 · 「거절함 · …」 · 「기한 지남」 … */
+/* 끝난 신청의 낱말(RC-04) — 「거절됨 · 일정이 안 맞아요」 · 「답 없음 · 토큰 3 돌려받음」 · 「글이 마감됨 · 무료 1번 돌려받음」 · 받은 쪽은 「받음」 · 「거절함 · …」 · 「기한 지남」 …
+   (재설계 R11) 돌아온 몫의 낱말은 지갑 내역과 같은 「돌려받음」(SC_HOLD_STATE — 같은 맡김이 두 화면에서 한 낱말 · 사양 RC-04 의 「돌아옴」과 W03 의 「돌려받음」이 갈렸다) */
 /* 한국 ISO 주(「2026-52」) — 서버 social_week_key(0014 · 재설계 R10 · W12 — to_char(now() at time zone 'Asia/Seoul', 'IYYY-IW'))와 같은 주 열쇠.
    한국 시각(UTC+9 · 서머타임 없음)으로 옮긴 뒤 UTC 칸으로 센다 — 월요일 0시(KST)에 주가 바뀐다(전에는 UTC 라 월요일 0~9시에 서버와 엇갈렸다) */
 function tmIsoWeek(t) {
@@ -335,9 +336,9 @@ function tmOfferWord(o) {
   /* 보낸 쪽 — 맡긴 것이 돌아왔으면 그 몫(쓰인 것 · 받은 쪽에는 상대의 지갑 사정을 말하지 않는다 — 창이 주지 않는다) */
   const back = !o.incoming && (o.status === 'expired' || o.status === 'cancelled' || o.status === 'declined');
   if (back && o.status !== 'declined') {
-    /* 무료 횟수는 맡긴 주(서버 주 열쇠 — 한국 ISO 주 · 0014 W12)에 끝나야 돌아온다(ticket_settle) — 이번 주에 보낸 신청만 「무료 1번 돌아옴」(지난 주 것은 말하지 않는다) */
-    if (o.held_free) { if (tmIsoWeek(o.created_at) && tmIsoWeek(o.created_at) === tmIsoWeek(Date.now())) parts.push('무료 1번 돌아옴'); }
-    else if (Number(o.held_tokens)) parts.push(`토큰 ${Number(o.held_tokens)} 돌아옴`);
+    /* 무료 횟수는 맡긴 주(서버 주 열쇠 — 한국 ISO 주 · 0014 W12)에 끝나야 돌아온다(ticket_settle) — 이번 주에 보낸 신청만 「무료 1번 돌려받음」(지난 주 것은 말하지 않는다) */
+    if (o.held_free) { if (tmIsoWeek(o.created_at) && tmIsoWeek(o.created_at) === tmIsoWeek(Date.now())) parts.push('무료 1번 돌려받음'); }
+    else if (Number(o.held_tokens)) parts.push(`토큰 ${Number(o.held_tokens)} 돌려받음`);
     else if (key === 'cancelled') parts.push('맡긴 것 없음');
   }
   return parts.filter(Boolean).join(' · ');

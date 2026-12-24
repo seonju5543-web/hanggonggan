@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>커뮤니티 화면 시안</title>
-<!-- 커뮤니티 · 팀 모집 · 과팅 · 토큰 — 화면 시안 (2026-11-30)
+<!-- 커뮤니티 · 팀 모집 · 과팅 · 대화 · 지갑 — 화면 시안 (2026-11-30 · 2026-12-24 재설계 R11 에서 지금 사진에 맞게 다시 씀)
      그린 그림이 아니라 **지금 저장소의 앱 코드**를 켜진 상태로 띄워 찍은 사진이다(tools/social-shots.js).
-     글·닉네임·숫자는 지어낸 본보기다. 토큰·티켓 값은 서버 표의 가정값(확정 전).
-     다시 찍기: CHROME_PATH=<크롬> node tools/social-shots.js -->
+     글·닉네임·숫자는 지어낸 본보기다. 토큰 값은 서버 표의 가정값(확정 전).
+     다시 찍기: CHROME_PATH=<크롬> node tools/social-shots.js · 최악 자료(가장 긴 닉네임·학교·제목 · 큰 셈)는 SHOTS_DATA=worst — 작업 폴더 밖 폴더로만 -->
 <style>
   :root { --ink: #12161f; --sub: #5b6475; --line: #e3e6ec; --bg: #f4f5f8; --navy: #1e2a44; --accent: #2a4a8a; }
   * { box-sizing: border-box; }
@@ -24,6 +24,7 @@
   figcaption { margin-top: 10px; font-size: 14px; color: var(--sub); }
   figcaption b { display: block; color: var(--ink); font-size: 15px; }
   section + section { border-top: 1px solid var(--line); }
+  .old figure img { opacity: 0.72; }
   .ask { background: var(--navy); color: #fff; border-radius: 14px; padding: 18px 20px; margin-top: 8px; }
   .ask h2 { color: #fff; }
   .ask ol { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
@@ -33,79 +34,145 @@
 <body>
 <header>
   <h1>커뮤니티 화면 시안</h1>
-  <p>게시판 · 팀 모집 · 과팅·학팅 · 대화 · 지갑(토큰·티켓), 그리고 공고 쪽에 붙는 자리.</p>
+  <p>게시판 · 팀 모집 · 과팅·학팅 · 대화 · 지갑, 그리고 공고 쪽에 붙는 자리. 재설계(2026-12 · R1~R11)를 마친 화면입니다.</p>
   <div class="note">
-    <b>이 그림은 무엇인가</b> — 따로 그린 그림이 아니라, 만들어 둔 화면을 켠 상태로 띄워 찍은 사진입니다.
-    실제 앱에서는 아직 <b>꺼져 있어</b> 학생에게는 보이지 않습니다.
-    글·닉네임·숫자는 전부 지어낸 본보기이고, 토큰·티켓 값은 <b>확정 전 가정값</b>입니다.
-    사진 자리에는 사람 사진 대신 회색 본보기 그림을 넣었습니다.
+    <b>이 그림은 무엇인가</b> — 따로 그린 그림이 아니라, 만들어 둔 화면을 켠 상태로 띄워 찍은 사진입니다(너비 390).
+    실제 앱에서는 아직 <b>꺼져 있어</b> 학생에게는 보이지 않습니다. 글·닉네임·숫자는 지어낸 본보기이고, 토큰 값은 <b>확정 전 가정값</b>입니다.
+    사람 사진 자리에는 회색 본보기 그림을 넣었습니다. 결제는 꺼져 있어, 충전·산 것 사진(62 · 70)만 화면 안 스위치를 켜고 찍었습니다.
   </div>
   <div class="note">
-    <b>눌러 보는 시안</b> — 같은 화면을 앱 안에서 직접 눌러 볼 수 있습니다(글쓰기·지원·과팅·대화·티켓 사기가 이어집니다).
-    묶는 법: <code>CHROME_PATH=&lt;크롬&gt; node tools/social-demo.js &lt;결과 폴더&gt;</code> · 서버 대신 답하는 본보기 서버는 <code>play/demo-server.js</code>.
+    <b>틀</b> — 위 탭은 콘텐츠 셋(게시판 · 팀 모집 · 과팅), 머리줄 오른쪽에 내 것(토큰 알약 → 지갑 · 말풍선 → 대화). 글 · 모집 글 · 과팅 글 · 대화방 · 쓰기는 제 화면으로 열리고, ‹ 나 오른쪽으로 쓸어 돌아옵니다.
+    사양: <code>docs/designs/community-research/synthesis.md</code> · 무엇을 바꿨나: <code>docs/designs/social.md</code> 13-3.
   </div>
 </header>
 
 <section id="s1">
   <h2>1. 들어가기 — 로그인 · 학교 확인</h2>
-  <p>아래 탭에 「커뮤니티」가 MY 앞에 하나 생깁니다. 글 읽기는 로그인만, 글쓰기·지원은 학교 확인 뒤에 됩니다.</p>
+  <p>아래 탭에 「커뮤니티」가 MY 앞에 생깁니다. 글 읽기는 로그인만, 글쓰기·지원은 학교 확인 뒤에 됩니다.</p>
   <div class="row">
-    <figure><img src="shots/01-login-gate.jpg" alt="" /><figcaption><b>로그인 전</b>문턱만 보입니다. 이때는 서버에 아무것도 묻지 않습니다.</figcaption></figure>
-    <figure><img src="shots/02-before-verify.jpg" alt="" /><figcaption><b>학교 확인 전</b>글은 읽을 수 있고, 맨 위에 「학교 확인」 안내가 붙습니다.</figcaption></figure>
-    <figure><img src="shots/03-verify-sheet.jpg" alt="" /><figcaption><b>학교 확인</b>학교 메일로 번호 받기, 또는 학생증·재학증명서 사진(관리자가 봄).</figcaption></figure>
-    <figure><img src="shots/04-board-hot.jpg" alt="" /><figcaption><b>확인을 마친 첫 화면</b>닉네임·학교가 위에, 글자 탭 다섯(게시판·팀 모집·과팅·대화·지갑), 오른쪽 위에 토큰 수.</figcaption></figure>
+    <figure><img src="shots/01-login-gate.jpg" alt="" /><figcaption><b>01 로그인 전</b>문턱만 보이고 서버에 아무것도 묻지 않습니다.</figcaption></figure>
+    <figure><img src="shots/02-before-verify.jpg" alt="" /><figcaption><b>02 학교 확인 전</b>글은 읽을 수 있고, 탭 아래 할 일 한 줄 「학교 확인」.</figcaption></figure>
+    <figure><img src="shots/03-verify-sheet.jpg" alt="" /><figcaption><b>03 학교 확인</b>학교 메일로 번호 받기, 또는 학생증·재학증명서 사진(운영자가 봅니다).</figcaption></figure>
+    <figure><img src="shots/04-board-hot.jpg" alt="" /><figcaption><b>04 첫 화면</b>탭 셋 · 머리줄 토큰 알약과 대화 단추 · 칩 줄 오른쪽 찾기와 「게시판 ›」 · 가운데 쓰기 알약.</figcaption></figure>
   </div>
 </section>
 
 <section id="s2">
   <h2>2. 게시판</h2>
-  <p>공식 게시판 여섯 + 학생이 신청해 운영자가 승인한 게시판. 익명이 기본으로 켜져 있습니다.</p>
+  <p>익명이 기본입니다. 목록은 제목 두 줄 · 미리보기 한 줄 · 누가·언제·0 아닌 숫자만.</p>
   <div class="row">
-    <figure><img src="shots/05-board-free.jpg" alt="" /><figcaption><b>자유게시판</b>「베스트」 표시, 추천·댓글 수. 내가 신청한 게시판은 「승인을 기다리고 있어요」로 보입니다.</figcaption></figure>
-    <figure><img src="shots/06-post-sheet.jpg" alt="" /><figcaption><b>글 · 댓글</b>추천 · 저장 · 신고·차단. 댓글은 「익명1」「글쓴이」로 구분됩니다.</figcaption></figure>
-    <figure><img src="shots/07-compose.jpg" alt="" /><figcaption><b>글쓰기</b>전화번호·오픈채팅 주소는 적을 수 없다는 안내가 붙습니다.</figcaption></figure>
-    <figure><img src="shots/21-report-sheet.jpg" alt="" /><figcaption><b>신고</b>까닭을 미리 골라 두지 않습니다 — 고르기 전에는 「신고 보내기」가 꺼져 있습니다.</figcaption></figure>
+    <figure><img src="shots/05-board-free.jpg" alt="" /><figcaption><b>05 자유게시판</b>칩으로 고른 게시판 목록.</figcaption></figure>
+    <figure><img src="shots/22-boards-sheet.jpg" alt="" /><figcaption><b>22 「게시판 ›」 시트</b>내 활동(내 글 · 댓글 단 글 · 저장 · 따라가는 글) · 우리 학교 · 모든 학교 · 고정 단추 · 새 글 점.</figcaption></figure>
+    <figure><img src="shots/47-board-find.jpg" alt="" /><figcaption><b>47 찾기</b>찾을 말과 범위(이 게시판 · 모든 게시판).</figcaption></figure>
+    <figure><img src="shots/06-post.jpg" alt="" /><figcaption><b>06 글 화면</b>꼬리표 → 제목 → 메타 → 본문 → 추천·저장 → 댓글. 아래 고정 줄에 「익명」과 댓글 칸.</figcaption></figure>
+    <figure><img src="shots/48-post-hot.jpg" alt="" /><figcaption><b>48 글 아래 인기 글</b>같은 게시판 인기 글 셋.</figcaption></figure>
+    <figure><img src="shots/29-post-comments.jpg" alt="" /><figcaption><b>29 댓글</b>차단한 사람의 댓글 · 지운 댓글은 회색 한 줄 · 답글 띠.</figcaption></figure>
+    <figure><img src="shots/24-post-menu.jpg" alt="" /><figcaption><b>24 ⋮ 메뉴</b>남의 글은 숨기기 · 신고 · 이 사람 차단. 본문 밖으로 뺐습니다.</figcaption></figure>
+    <figure><img src="shots/21-report-sheet.jpg" alt="" /><figcaption><b>21 신고</b>까닭을 미리 골라 두지 않습니다 — 고르기 전에는 「신고 보내기」가 꺼져 있습니다.</figcaption></figure>
+    <figure><img src="shots/07-compose.jpg" alt="" /><figcaption><b>07 쓰기 화면</b>머리 = 하는 일 · 「자유게시판 ⌄」 · 익명 · 아래 「공고」 붙이기.</figcaption></figure>
+    <figure><img src="shots/49-compose-board.jpg" alt="" /><figcaption><b>49 어느 게시판에</b>고정한 게시판 먼저.</figcaption></figure>
+    <figure><img src="shots/28-ref-screen.jpg" alt="" /><figcaption><b>28 공고 모아 보기</b>공고 하나의 「이야기 · 팀원 모집」.</figcaption></figure>
   </div>
 </section>
 
 <section id="s3">
   <h2>3. 팀 모집</h2>
-  <p>지원 값은 <b>글을 올린 팀장이 정합니다</b>(토큰 0~20). 지원하면 그 값을 맡기고, 받아 주면 쓰이고(사라짐) 거절·사흘 무응답이면 돌아옵니다. 이번 주 무료 횟수가 남았으면 그것부터 씁니다.</p>
+  <p>지원 값은 <b>글을 올린 팀장이 정합니다</b>(토큰 0~20). 지원하면 맡기고, 받아 주면 쓰이고(사라짐), 거절·사흘 무응답이면 돌려받습니다. 이번 주 무료 횟수가 남았으면 그것부터 씁니다.</p>
   <div class="row">
-    <figure><img src="shots/08-team-list.jpg" alt="" /><figcaption><b>모집 글 목록</b>어느 공고의 팀인지가 글 위에 파란 글씨로, 글마다 오른쪽에 「지원 값」 꼬리표가 붙습니다.</figcaption></figure>
-    <figure><img src="shots/09-team-apply.jpg" alt="" /><figcaption><b>지원하기</b>그 글의 값과 무엇이 나가는지(무료 횟수 또는 토큰)를 먼저 말해 줍니다.</figcaption></figure>
-    <figure><img src="shots/10-team-compose.jpg" alt="" /><figcaption><b>모집 글 쓰기</b>찾는 역할·몇 명, 그리고 <b>지원 값</b>을 칩으로 고릅니다(아래로 내리면 보입니다).</figcaption></figure>
+    <figure><img src="shots/08-team-list.jpg" alt="" /><figcaption><b>08 모집 글 목록</b>붙은 공고 한 줄 · 역할마다 자리 「영상 0/1」 · 진행 칩 · 오른쪽 값 꼬리표.</figcaption></figure>
+    <figure><img src="shots/50-team-filter.jpg" alt="" /><figcaption><b>50 찾기·거르기</b>찾기 칸 · 역할 · 진행 · 우리 학교 글만 · 차례 · 초기화 · 적용.</figcaption></figure>
+    <figure><img src="shots/51-team-filtered.jpg" alt="" /><figcaption><b>51 거른 목록</b>칩 줄에 고른 조건 「기획 ×」.</figcaption></figure>
+    <figure><img src="shots/30-team-post.jpg" alt="" /><figcaption><b>30 모집 글 화면</b>믿을 만한가 칩(같은 학교 · 합격 인증 · 평균 응답) · 아래 행동 막대(값 · 지원하기).</figcaption></figure>
+    <figure><img src="shots/09-team-apply.jpg" alt="" /><figcaption><b>09 지원 시트</b>맡을 역할 · 한마디 · 무엇이 나가는지 말하는 단추 · 내 카드도 함께.</figcaption></figure>
+    <figure><img src="shots/26-team-apply-short.jpg" alt="" /><figcaption><b>26 모자랄 때</b>시트를 닫지 않고 「n개 모자라요 · 토큰 받는 법 ›」. 무료가 다시 생기는 때도 한 줄.</figcaption></figure>
+    <figure><img src="shots/10-team-compose.jpg" alt="" /><figcaption><b>10 모집 글 쓰기</b>공고 고르기 · 찾는 역할 · 몇 명(역할을 고르면 역할마다) · 진행 · 모집 마감 · 지원 값.</figcaption></figure>
+    <figure><img src="shots/33-team-pick.jpg" alt="" /><figcaption><b>33 공고 고르기</b>대외활동·공모전에서 찾아 고릅니다.</figcaption></figure>
+    <figure><img src="shots/64-team-edit.jpg" alt="" /><figcaption><b>64 모집 글 고치기</b>같은 쓰기 틀 — 사람이 든 역할은 못 빼고 그 수 아래로 못 줄입니다.</figcaption></figure>
+    <figure><img src="shots/23-team-mine.jpg" alt="" /><figcaption><b>23 내 팀</b>받은 지원(기한 가까운 것이 위 · 맡을 역할) · 받기·거절은 두 번.</figcaption></figure>
+    <figure><img src="shots/31-team-mine-apply.jpg" alt="" /><figcaption><b>31 내 지원</b>받은 영입 제안 · 보낸 지원(기한 · 거두기).</figcaption></figure>
+    <figure><img src="shots/69-team-left.jpg" alt="" /><figcaption><b>69 지난 신청 · 팀에서 나감</b>팀에서 나간 지원은 「팀에서 나감」(팀 방 › 없음 · 같은 글에 다시 지원할 수 없습니다).</figcaption></figure>
+    <figure><img src="shots/32-team-decline.jpg" alt="" /><figcaption><b>32 거절 까닭</b>칩 하나(기본 「말하지 않을게요」) + 「거절하기」.</figcaption></figure>
+    <figure><img src="shots/52-team-cards.jpg" alt="" /><figcaption><b>52 팀 구해요</b>내 카드 줄 · 카드 목록(역할 · 소개 한 줄 · 제안 값).</figcaption></figure>
+    <figure><img src="shots/53-team-card.jpg" alt="" /><figcaption><b>53 카드 상세</b>소개 전문 · 쓸 줄 아는 것 · 합격 공고 · 아래 「영입 제안」.</figcaption></figure>
+    <figure><img src="shots/54-team-scout.jpg" alt="" /><figcaption><b>54 영입 제안</b>제안할 팀(그 카드의 공고가 붙은 내 글 먼저) · 받는 사람 · 한마디 · 값.</figcaption></figure>
+    <figure><img src="shots/34-ref-team.jpg" alt="" /><figcaption><b>34 공고의 팀원 모집</b>공고 모아 보기의 「팀원 모집」 탭.</figcaption></figure>
   </div>
 </section>
 
 <section id="s4">
   <h2>4. 과팅 · 학팅</h2>
-  <p>성인 확인(휴대폰 본인확인)을 마친 학생만 들어옵니다. 참가 값은 <b>주선자가 정하고</b>, 글을 여는 값만 서버가 정합니다.</p>
+  <p>성인 확인(휴대폰 본인확인)과 과팅 프로필을 마친 학생만 들어옵니다. 참가 값은 <b>주선자가 정합니다</b>. 자리는 네모 막대와 글자로 보입니다.</p>
   <div class="row">
-    <figure><img src="shots/11-gating-list.jpg" alt="" /><figcaption><b>글 목록</b>「학팅 3:3」 표시, 양쪽 자리는 점(찬 자리만 진하게), 오른쪽에 그 글의 참가 값.</figcaption></figure>
-    <figure><img src="shots/12-gating-sheet.jpg" alt="" /><figcaption><b>자리 · 프로필</b>첫 사람은 프로필을 연 모습(사진·소개·관심사). 나머지는 「프로필 더 보기 · 토큰 2」를 눌러야 보입니다.</figcaption></figure>
-    <figure><img src="shots/13-gating-compose.jpg" alt="" /><figcaption><b>글 열기</b>과팅/학팅 · 몇 대 몇 · 언제 · 어디서, 그리고 <b>참가 값</b>을 고릅니다.</figcaption></figure>
+    <figure><img src="shots/41-gating-gate.jpg" alt="" /><figcaption><b>41 문턱</b>학교 확인 · 성인 확인 · 과팅 프로필 세 줄 — 지금 할 줄에만 단추.</figcaption></figure>
+    <figure><img src="shots/42-gating-profile.jpg" alt="" /><figcaption><b>42 프로필 만들기</b>「모두에게」와 「값을 낸 사람 · 성사된 사람」에게 보이는 것을 미리 보기 두 칸으로.</figcaption></figure>
+    <figure><img src="shots/11-gating-list.jpg" alt="" /><figcaption><b>11 글 목록</b>맨 위 한 줄(자동 매칭 · 내 과팅) · 상태 꼬리표 · D-n · 네모 자리 막대 · 참가 값.</figcaption></figure>
+    <figure><img src="shots/57-gating-filter.jpg" alt="" /><figcaption><b>57 걸러 보기 칩</b>열린 글이 여섯 개부터.</figcaption></figure>
+    <figure><img src="shots/38-gating-post.jpg" alt="" /><figcaption><b>38 과팅 글 화면</b>조건 목록 · 주선 팀·상대 팀 자리판 · 아래 행동 막대(무료 1번 / 토큰 3 대신).</figcaption></figure>
+    <figure><img src="shots/39-gating-seat.jpg" alt="" /><figcaption><b>39 사람 시트</b>프로필 더 보기(값) · 신고 · 차단.</figcaption></figure>
+    <figure><img src="shots/59-gating-seat-photo.jpg" alt="" /><figcaption><b>59 남의 사진</b>보는 사람 닉네임과 날짜를 사선 글자로 새깁니다(캡처해도 누가 받아 갔는지 남습니다).</figcaption></figure>
+    <figure><img src="shots/44-gating-apply.jpg" alt="" /><figcaption><b>44 신청 시트</b>무엇이 나가는지 · 안 되면 돌아오는 때(72시간과 글이 닫히는 날 중 이른 쪽).</figcaption></figure>
+    <figure><img src="shots/13-gating-compose.jpg" alt="" /><figcaption><b>13 글 열기</b>과팅/학팅 · 몇 대 몇 · 언제 · 어디서 · 참가 값.</figcaption></figure>
+    <figure><img src="shots/27-gating-confirm.jpg" alt="" /><figcaption><b>27 값 확인</b>올리기 전에 무엇이 나가는지 한 번 더.</figcaption></figure>
+    <figure><img src="shots/40-gating-mine.jpg" alt="" /><figcaption><b>40 내 과팅</b>맨 위 내 프로필 줄 · 답할 것 · 기다리는 것 · 성사.</figcaption></figure>
+    <figure><img src="shots/60-gating-profile-edit.jpg" alt="" /><figcaption><b>60 프로필 고치기</b>미리 보기 두 칸 · 학번 · 소개 · 관심사.</figcaption></figure>
+    <figure><img src="shots/65-gating-avoid.jpg" alt="" /><figcaption><b>65 피하기 · 사진</b>같은 학과·같은 학교 피하기 · 사진은 「사진 고르기」 단추.</figcaption></figure>
+    <figure><img src="shots/43-gating-match.jpg" alt="" /><figcaption><b>43 자동 매칭</b>우리 팀 인원 · 상대 학교 · 언제 · 「다음 공개」 한 줄.</figcaption></figure>
+    <figure><img src="shots/61-gating-match-wait.jpg" alt="" /><figcaption><b>61 기다림 · 맺어짐</b>맺어진 카드 「3:3 · 맺어졌어요」 · 짝을 찾는 중 카드.</figcaption></figure>
+    <figure><img src="shots/58-gating-closed.jpg" alt="" /><figcaption><b>58 닫힌 글</b>「닫힌 글이에요」 + 비슷한 글.</figcaption></figure>
   </div>
 </section>
 
 <section id="s5">
-  <h2>5. 대화 · 지갑</h2>
-  <p>팀이 맺어지거나 과팅이 성사되면 대화방이 열립니다. 지갑에서 토큰·티켓을 봅니다.</p>
+  <h2>5. 대화</h2>
+  <p>팀이 꾸려지거나 과팅이 성사되면 대화방이 열립니다. 머리줄 말풍선의 숫자가 안 읽은 말입니다.</p>
   <div class="row">
-    <figure><img src="shots/14-rooms.jpg" alt="" /><figcaption><b>대화 목록</b>안 읽은 말이 있으면 아래 탭에 빨간 점이 뜹니다.</figcaption></figure>
-    <figure><img src="shots/15-room.jpg" alt="" /><figcaption><b>대화방</b>말마다 「신고」, 오른쪽 위 「나가기」.</figcaption></figure>
-    <figure><img src="shots/16-wallet.jpg" alt="" /><figcaption><b>지갑</b>토큰 잔액 · 맡겨 둔 토큰 · 이번 주 무료 신청이 종류마다 몇 번 남았는지(점). (티켓을 사 두는 단추는 없앴습니다.)</figcaption></figure>
-    <figure><img src="shots/17-wallet-earn.jpg" alt="" /><figcaption><b>토큰 받는 방법 · 최근 내역</b>학교 확인·합격 인증·후기·베스트 글·친구 초대. (결제 단추는 꺼져 있어 안 보입니다.)</figcaption></figure>
+    <figure><img src="shots/14-rooms-screen.jpg" alt="" /><figcaption><b>14 대화 목록</b>종류 닻 · 마지막 말 · 「나: 」 · 안 읽은 수 알약 · 칩(전체 · 팀 · 과팅 · 안 읽음) · 지난 대화.</figcaption></figure>
+    <figure><img src="shots/15-room.jpg" alt="" /><figcaption><b>15 대화방</b>머리 = 누구와 · 원래 글 띠 · 약속 칩 · 날짜 알약 · 「여기부터 안 읽음」 · 내 말 옆 읽음 숫자.</figcaption></figure>
+    <figure><img src="shots/35-room-menu.jpg" alt="" /><figcaption><b>35 방 메뉴</b>참여자(차단 두 번) · 신고 · 알림 끄기 · 팀에서 나가기.</figcaption></figure>
+    <figure><img src="shots/36-msg-menu.jpg" alt="" /><figcaption><b>36 말 메뉴</b>길게 누르기 — 복사 · 신고(내 말은 10분 안에 지우기).</figcaption></figure>
+    <figure><img src="shots/37-room-gating.jpg" alt="" /><figcaption><b>37 과팅 방</b>받는 쪽 경고 「앱 밖으로 옮기자는 말은 조심하세요 · 신고」.</figcaption></figure>
+    <figure><img src="shots/55-room-first.jpg" alt="" /><figcaption><b>55 첫 방 막대</b>「만나기 전에 확인할 것」 세 줄 · 차단 · 신고.</figcaption></figure>
+    <figure><img src="shots/56-room-pick.jpg" alt="" /><figcaption><b>56 신고할 말 고르기</b>세 개까지 고르고 「다음」.</figcaption></figure>
+    <figure><img src="shots/66-room-plan.jpg" alt="" /><figcaption><b>66 약속</b>지금 약속 · 바꾸기 · 지우기(두 번). 때는 한국 시각.</figcaption></figure>
+    <figure><img src="shots/67-room-plan-set.jpg" alt="" /><figcaption><b>67 약속 정하기</b>날짜 칩 두 주 · 시각 · 장소(선택 · 연락처는 적을 수 없습니다).</figcaption></figure>
   </div>
 </section>
 
 <section id="s6">
-  <h2>6. 공고 쪽에 붙는 자리</h2>
-  <p>지시하신 대로 팀원 모집 글이 공고 카드와 공고 화면 안에도 보입니다.</p>
+  <h2>6. 지갑</h2>
+  <p>토큰 알약을 누르면 보던 화면 위에 지갑 시트가 뜹니다. 「지갑 전체」에서 내역과 받는 법을 봅니다.</p>
   <div class="row">
-    <figure><img src="shots/18-activity-cards.jpg" alt="" /><figcaption><b>대외활동 카드</b>카드 아랫줄 왼쪽에 「팀원 모집 2」. 모집 글이 없는 공고는 빈칸 그대로입니다.</figcaption></figure>
-    <figure><img src="shots/19-activity-sheet-team.jpg" alt="" /><figcaption><b>공고 화면 아래</b>그 공고의 「팀원 모집」 글과 「이야기」 글, 바로 쓰는 단추.</figcaption></figure>
-    <figure><img src="shots/20-apply-gate.jpg" alt="" /><figcaption><b>신청 준비 앞의 토큰 안내</b>「토큰 1개 쓰고 시작」. 같은 공고는 두 번 내지 않습니다.</figcaption></figure>
+    <figure><img src="shots/16-wallet-sheet.jpg" alt="" /><figcaption><b>16 지갑 시트</b>잔액 카드(맡긴 토큰 · 확인 중) · 이번 주 무료(다 쓴 줄은 「월요일 0시에 다시」) · 받는 법 셋.</figcaption></figure>
+    <figure><img src="shots/45-wallet-holds.jpg" alt="" /><figcaption><b>45 맡긴 토큰</b>어디에 얼마 · 언제 돌아오나 · 거두기·물리기(두 번).</figcaption></figure>
+    <figure><img src="shots/46-wallet-claims.jpg" alt="" /><figcaption><b>46 올린 인증·제보</b>확인 중 · 들어왔어요 · 반려(까닭).</figcaption></figure>
+    <figure><img src="shots/17-wallet-page.jpg" alt="" /><figcaption><b>17 지갑 전체</b>잔액 카드 · 이번 주 무료 · 받는 법.</figcaption></figure>
+    <figure><img src="shots/63-wallet-ledger.jpg" alt="" /><figcaption><b>63 내역</b>이번 달 한 줄(받음 · 씀) · 칩(전체 · 받음 · 씀) · 한 줄 = 무엇·어느 글 · 시각·상태 · 누르면 그 글.</figcaption></figure>
+    <figure><img src="shots/17-wallet-page-end.jpg" alt="" /><figcaption><b>17 지갑 전체 끝</b>내역 아래쪽 — 날짜 칸은 그날 첫 줄에만 · 누르면 그 글로 가는 줄은 ›.</figcaption></figure>
+    <figure><img src="shots/62-wallet-charge.jpg" alt="" /><figcaption><b>62 충전</b>꾸러미 셋(개당 값) · 고르면 「토큰 55개 · 5,000원 결제」 · 환불 한 줄. 결제는 꺼져 있습니다.</figcaption></figure>
+    <figure><img src="shots/70-wallet-orders.jpg" alt="" /><figcaption><b>70 산 것</b>결제가 켜진 날만 내역 칩 끝 「산 것」 — 주문 줄(환불 가능 · 환불 요청함 · 환불됨) · 환불 요청은 두 번.</figcaption></figure>
+    <figure><img src="shots/68-wallet-invite.jpg" alt="" /><figcaption><b>68 친구 초대</b>큰 글자 코드 · 받는 조건 한 줄(친구가 학교 확인 뒤 코드를 넣으면) · 초대 링크 · 최근 30일 n/10명 · 받은 코드 넣기.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s7">
+  <h2>7. 공고 쪽에 붙는 자리</h2>
+  <p>팀원 모집 글과 이야기가 공고 카드와 공고 화면 안에도 보입니다. 공고 화면 아래 줄은 승인 화면이라 모양을 그대로 두었습니다.</p>
+  <div class="row">
+    <figure><img src="shots/18-activity-cards.jpg" alt="" /><figcaption><b>18 대외활동 카드</b>카드 아랫줄 「팀원 모집 n」. 모집 글이 없는 공고는 빈칸 그대로입니다.</figcaption></figure>
+    <figure><img src="shots/19-activity-sheet-team.jpg" alt="" /><figcaption><b>19 공고 화면 아래</b>그 공고의 「팀원 모집」 글과 「이야기」 글 · 쓰는 단추 · 전체 보기.</figcaption></figure>
+    <figure><img src="shots/20-apply-gate.jpg" alt="" /><figcaption><b>20 신청 준비 앞</b>「토큰 1개 쓰고 시작」 · 같은 공고는 다시 쓰지 않습니다.</figcaption></figure>
+  </div>
+</section>
+
+<section id="s8" class="old">
+  <h2>8. 옛 모습(재설계 전 · 비교용)</h2>
+  <p>조사 문서들이 가리키는 사진이라 남겨 둡니다. 지금 화면은 위 절의 사진입니다.</p>
+  <div class="row">
+    <figure><img src="shots/06-post-sheet.jpg" alt="" /><figcaption><b>06 옛 글 시트</b>글이 시트로 열리던 때(R1 에서 글 화면으로).</figcaption></figure>
+    <figure><img src="shots/12-gating-sheet.jpg" alt="" /><figcaption><b>12 옛 과팅 시트</b>자리 점과 시트(R7 에서 과팅 글 화면 · 네모 자리 막대로).</figcaption></figure>
+    <figure><img src="shots/14-rooms.jpg" alt="" /><figcaption><b>14 옛 대화 탭</b>대화가 탭이던 때(R2 에서 머리줄 말풍선 → 대화 목록 화면으로).</figcaption></figure>
+    <figure><img src="shots/16-wallet.jpg" alt="" /><figcaption><b>16 옛 지갑 탭</b>지갑이 탭이던 때(R2 에서 토큰 알약 → 지갑 시트로).</figcaption></figure>
+    <figure><img src="shots/17-wallet-earn.jpg" alt="" /><figcaption><b>17 옛 받는 방법</b>옛 지갑 탭의 받는 방법 · 최근 내역(R8 에서 받는 법 줄 · 내역 한 줄로).</figcaption></figure>
   </div>
 </section>
 
@@ -113,9 +180,10 @@
   <div class="ask">
     <h2>정해 주시면 되는 것</h2>
     <ol>
-      <li>이 모양 그대로 갈지, 바꿀 화면이 있는지 (번호로 말씀해 주시면 됩니다 — 예: "12번 사진 더 크게").</li>
-      <li>아래 탭이 여섯 칸이 됩니다. 이대로 둘지, 커뮤니티를 다른 자리(예: 홈 안)로 넣을지.</li>
-      <li>지원·참가 값은 올리는 사람이 정합니다(12-04 결정). 남은 가정값: 고를 수 있는 위 20 · 과팅 글 열기 5 · 매주 무료 횟수(팀 지원 2 · 그 밖 1) · 프로필 보기 2 · 신청 준비 1.</li>
+      <li>이 모양 그대로 갈지, 바꿀 화면이 있는지(번호로 말씀해 주시면 됩니다 — 예: 「38번 막대 글자 크게」).</li>
+      <li>승인 화면 쪽 시안이 필요한 것: 공고 화면 아래 줄(19 — 둘째 줄 · 「팀 찾는 사람 n」) · MY 「커뮤니티」 줄(지금은 지갑 시트 맨 밑 작은 줄).</li>
+      <li>아래 탭이 여섯 칸이 됩니다. 이대로 둘지, 커뮤니티를 다른 자리로 넣을지.</li>
+      <li>남은 가정값: 고를 수 있는 위 20 · 과팅 글 열기 5 · 매주 무료 횟수(팀 지원 2 · 그 밖 1) · 프로필 보기 2 · 신청 준비 1 · 친구 초대 10.</li>
     </ol>
   </div>
 </section>

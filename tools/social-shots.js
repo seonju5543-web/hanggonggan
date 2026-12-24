@@ -9,6 +9,10 @@
 
    실행: CHROME_PATH=<크롬> node tools/social-shots.js [그림 둘 폴더]
          (기본 폴더 docs/designs/mockups/social/shots)
+   최악 자료(재설계 R11 · break-ui): SHOTS_DATA=worst [SHOTS_WIDTH=320] … node tools/social-shots.js <작업 폴더 밖 그림 폴더>
+         — 같은 화면을 가장 긴 닉네임·학교·학과·제목·공고 이름 · 띄어쓰기 없는 말 · 큰 숫자(99+ · 1,284)와 가장 짧은 값(두 글자 · 1)으로 찍는다.
+           줄마다 섞는다(첫 줄 긴 값 · 둘째 줄 짧은 값 · 셋째 줄 그대로 — 실제 자료처럼). 바꾸는 곳은 가짜 서버의 답 한 곳(worstify)이고 화면 코드는 그대로다.
+           🔴 커밋하는 사진 폴더(기본 폴더)에는 찍지 않는다 — 폴더를 주지 않으면 멈춘다. 검사로 잠근 것은 verify/verify-social-edge.js [16].
    ───────────────────────────────────────────────────────────────────── */
 const { chromium } = require('playwright-core');
 const fs = require('fs');
@@ -21,6 +25,11 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'docs/designs/mockups/social/shots'));
 const EXE = process.env.CHROME_PATH;
 if (!EXE) { console.error('CHROME_PATH 를 주세요 (예: ls /opt/pw-browsers 로 찾은 크롬 경로)'); process.exit(2); }
+const WORST = process.env.SHOTS_DATA === 'worst';
+const WIDTH = Math.max(280, Math.min(1280, Number(process.env.SHOTS_WIDTH) || 390));
+if ((WORST || WIDTH !== 390) && (!process.argv[2] || path.resolve(process.argv[2]).startsWith(ROOT))) {
+  console.error('최악 자료·다른 너비는 작업 폴더 밖 그림 폴더를 주세요 — 커밋하는 시안 사진을 덮지 않게'); process.exit(2);
+}
 
 const UID = '11111111-2222-4333-8444-555555555555';
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -36,6 +45,9 @@ const MEMBER = { nickname: '가람', school: '한국외국어대학교', dept: '
 const st = { member: null, gating: null, actIds: [], actTitle: '', sent: null, free: 37, schId: '', mine66: false, gtExtra: false, exp68: null, gtReq: false, packs: null };
 /* 서버 미리보기(0014 cm_posts_v.preview)와 같은 셈 — 목록은 본문 대신 이것을 받는다(재설계 R4 · BD-03) */
 const pv = (b) => String(b || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+/* (재설계 R11 · break-ui) 최악 자료 — 표와 바꾸는 법은 verify/social-worst.js 한 곳(검사 [16] 과 같이 쓴다 · 베끼지 않는다) */
+const worstify = WORST ? require('../verify/social-worst.js').worstify : (x) => x;
 
 /* 🔴 진짜 창(cm_posts_v · 0011)처럼 익명 글은 학교를 비우고 이름은 「익명」이다 — `case when p.anon then null else p.school end`.
    전에는 익명 글에도 학교를 넣어 사진 04~06 이 「익명 · 한국외국어대학교」로 찍혔다(진짜 화면과 다르다 ·
@@ -240,6 +252,8 @@ const VIEWS = {
       o({ id: 87, kind: 'scout', post_id: 35, post_title: '교내 해커톤 팀', message: '카드 보고 연락드려요. 발표 맡아 주실 수 있을까요?', status: 'waiting', created_at: ago(120), expires_at: later(20), incoming: true, other_nickname: '하늘' }),
       o({ id: 85, kind: 'apply', post_id: 32, post_title: '마케팅 공모전 같이 나가실 분', activity_title: st.actTitle || '본보기 공모전', message: '자료 조사 맡을게요.', status: 'waiting', created_at: ago(30), expires_at: later(60), incoming: false, held_free: true, other_nickname: '다온', other_school: '경희대학교', role: '자료 조사' }),
       o({ id: 88, kind: 'apply', post_id: 36, post_title: 'UX 공모전 팀', status: 'declined', reason: 'schedule', created_at: ago(5000), expires_at: ago(3000), answered_at: ago(4000), incoming: false, held_tokens: 2, other_nickname: '유나' }),
+      /* (재설계 R10 검토 · R11 사진 69) 팀에서 나간 지원 — 받아들여진 뒤 방 메뉴 「팀에서 나가기」(left_at) → 「팀에서 나감」(팀 방 › 없음) */
+      o({ id: 89, kind: 'apply', post_id: 37, post_title: '영상 공모전 같이 나가요', status: 'accepted', created_at: ago(9000), expires_at: ago(7000), answered_at: ago(8000), left_at: ago(600), incoming: false, other_nickname: '하린' }),
     ];
   },
   rooms_v: () => ROOMS,
@@ -283,6 +297,12 @@ const VIEWS = {
     { id: 1, d_paid: 0, d_free: 30, reason: 'earn:verify.done', ref: 'once', idem: 'e1', created_at: ago(9000) },
   ], q),
   /* (R8 · W02 · W03) 맡긴 값 — 과팅 67 신청(토큰 3) · 마케팅 공모전 지원(무료 1번 · 보낸 지원 85 와 같은 때) · 지난 지원(돌려받음) */
+  /* (재설계 R10 · R11 사진 70) 산 것 — 결제가 켜진 날만 내역 칩 끝 「산 것」 · 주문 줄(환불 가능 · 환불 요청함 · 환불됨) */
+  token_orders: () => [
+    { id: 'o-3', tokens: 30, amount_krw: 3000, status: 'paid', created_at: ago(60 * 24 * 2), paid_at: ago(60 * 24 * 2), refunded_at: null, refund_requested_at: null },
+    { id: 'o-2', tokens: 55, amount_krw: 5000, status: 'paid', created_at: ago(60 * 24 * 9), paid_at: ago(60 * 24 * 9), refunded_at: null, refund_requested_at: ago(60 * 24) },
+    { id: 'o-1', tokens: 30, amount_krw: 3000, status: 'refunded', created_at: ago(60 * 24 * 20), paid_at: ago(60 * 24 * 20), refunded_at: ago(60 * 24 * 18), refund_requested_at: ago(60 * 24 * 19) },
+  ],
   ticket_holds: (q) => {
     const status = eqOf(q, 'status'), ins = inOf(q), free = /(?:^|&)free_week=not\.is\.null(?:&|$)/.test(q);
     return HOLDS.filter((h) => (!status || h.status === status) && (!free || h.free_week) && (!ins || ins.includes(h.id))).slice().sort((a, b) => b.id - a.id);
@@ -300,7 +320,7 @@ const RPC = {
   /* (재설계 R8 · 0014) 받는 법 줄마다 오늘 받은 수 used · 한 번짜리를 받았나 done · 확인 중 수 claims_pending · 맡긴 것은 맡긴 값에서 센다 */
   wallet_me: () => {
     const held = HOLDS.filter((h) => h.status === 'held');
-    return { paid: 0, free: st.free, held: held.length, held_tokens: held.reduce((k, h) => k + h.d_paid + h.d_free, 0), badges: 1, packs: st.packs || [], claims_pending: 1,
+    return { paid: st.paid || 0, free: st.free, held: held.length, held_tokens: held.reduce((k, h) => k + h.d_paid + h.d_free, 0), badges: 1, packs: st.packs || [], claims_pending: 1,
       /* 값은 글마다 올린 사람이 정한다(2026-12-04) — 종류마다 이번 주 무료 횟수 · 처음 골라 둘 값만 서버가 준다 */
       kinds: [['gating_join', '과팅 참가 신청', 1, 5, 1], ['gating_open', '과팅 글 열기', 1, 5, 1], ['team_apply', '팀 지원', 2, 2, 0], ['team_scout', '팀 영입 제안', 1, 3, 1]]
         .map(([kind, label, weekly_free, default_price, free_left]) => ({ kind, label, weekly_free, default_price, free_left })),
@@ -339,9 +359,9 @@ function startFake() {
         if (p === '/auth/v1/user') return send(200, { id: UID, email: 'sample@test.kr' });
         if (p.startsWith('/storage/v1/object/authenticated/')) { res.writeHead(200, Object.assign({ 'content-type': 'image/svg+xml' }, cors)); return res.end(p.includes('/gating/') ? GT_PHOTO : AVATAR); }
         const m = p.match(/^\/rest\/v1\/rpc\/([a-z_]+)$/);
-        if (m) return send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null);
+        if (m) return send(200, worstify(RPC[m[1]] ? RPC[m[1]](body || {}) : null));
         const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
-        if (v && VIEWS[v[1]] && req.method === 'GET') return send(200, VIEWS[v[1]](decodeURIComponent(query)));
+        if (v && VIEWS[v[1]] && req.method === 'GET') return send(200, worstify(VIEWS[v[1]](decodeURIComponent(query))));
         return send(200, []);
       });
     });
@@ -394,7 +414,7 @@ function serve(dir) {
   const done = [];
   const failed = [];
   const open = async (signedIn) => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const ctx = await browser.newContext({ viewport: { width: WIDTH, height: 844 }, deviceScaleFactor: 2 });
     const page = await ctx.newPage();
     await page.addInitScript(([seed, auth]) => {
       if (!localStorage.getItem('handaejang.v1')) localStorage.setItem('handaejang.v1', seed);
@@ -506,6 +526,8 @@ function serve(dir) {
     await step(page, '23-team-mine', () => page.click('.sc-slot [data-tm="mine"]'));
     /* (재설계 R5 · RC-05) 「내 지원」 탭 — 받은 영입 제안(할 일) → 보낸 지원(기다림 · 거두기) → 지난 신청(접힘) */
     await step(page, '31-team-mine-apply', () => page.click('#tm-mtab-apply'));
+    /* (재설계 R10 검토 · R11) 지난 신청을 펼치면 팀에서 나간 지원은 「팀에서 나감」(팀 방 › 없음 · 다시 지원할 수 없다) */
+    await step(page, '69-team-left', async () => { await page.click('#tm-mpane .tm-past summary'); await page.waitForTimeout(300); await page.evaluate(() => { const d = document.querySelector('#tm-mpane .tm-past'); if (d) appScrollTo(d.getBoundingClientRect().top + appScroller().scrollTop - 120); }); });
     await page.click('#tm-mtab-team').catch(() => {});
     await page.waitForTimeout(400);
     /* (RC-12) 거절은 까닭 시트 — 칩 하나(기본 「말하지 않을게요」) + 「거절하기」 */
@@ -665,6 +687,22 @@ function serve(dir) {
       await page.click('#sc-packs .sc-pack[data-key="pack_m"]');
     });
     await closeSheets(page);
+    /* (재설계 R10 · W13 · R11) 산 것 — 같은 가짜 결제 스위치 안에서 지갑 전체 내역 칩 「산 것」 → 주문 줄 셋(환불 가능 · 환불 요청함 · 환불됨) */
+    st.paid = 85;   // 산 토큰이 남아 있어야 「환불 가능」 줄이 선다(이미 요청한 55 를 빼고 30 — R10 검토 scOrderState)
+    await page.evaluate(() => scLoadWallet()).catch(() => {});
+    await step(page, '70-wallet-orders', async () => {
+      await page.click('#sc-purse');
+      await page.waitForTimeout(600);
+      await page.click('#detail-sheet [data-sc="wallet-all"]');
+      await page.waitForTimeout(900);
+      await page.click('#sc-led-picks .chip[data-v="buy"]');
+      await page.waitForTimeout(700);
+      await page.evaluate(() => { const h = document.getElementById('cwallet-led-h'); if (h) appScrollTo(h.getBoundingClientRect().top + appScroller().scrollTop - 90); });
+    });
+    await page.click('#screen-cwallet .sub-back').catch(() => {});
+    await page.waitForTimeout(500);
+    await closeSheets(page);
+    st.paid = 0;
     st.packs = null;
     await page.evaluate(() => { window.socialPayConfigured = window.__payOff; return scLoadWallet(); }).catch(() => {});
     /* (재설계 R10 · W09) 받는 법 「친구 초대 +10 ›」 → 초대 시트(큰 글자 코드 · 「초대 링크 보내기」 · 최근 30일 n/10명 · 받은 코드 넣기) */

@@ -295,7 +295,7 @@ function cmPostRowHtml(p, newCmt, o) {
   const opts = o || {};
   const mixed = opts.mixed != null ? opts.mixed : cmMixed();
   const b = cmBoard(p.board_id);
-  const nums = [Number(p.like_count) ? `추천 ${Number(p.like_count)}` : '', Number(p.comment_count) ? `댓글 ${Number(p.comment_count)}` : ''];
+  const nums = [Number(p.like_count) ? `추천 ${scN(p.like_count)}` : '', Number(p.comment_count) ? `댓글 ${scN(p.comment_count)}` : ''];
   const ref = p.ref_id && !opts.noRef ? cmRefLabel(p, opts.refs) : null;
   const txt = (s) => (opts.hit ? cmHit(s, opts.hit) : esc(s));   // 찾기 결과(BD-08)면 찾은 말을 굵게(조각마다 esc 한 뒤 감싼다)
   return `
@@ -763,7 +763,7 @@ function cmHotHtml(p) {
   if (!h || h.rows.length < CM_HOT_N) return '';
   return `<section class="sc-hotmore" id="cm-hotmore" aria-labelledby="cm-hotmore-h"><h4 class="sc-h" id="cm-hotmore-h">${esc(h.board)} 인기 글</h4>
     <div role="list">${h.rows.map((x) => {
-      const nums = [Number(x.like_count) ? `추천 ${Number(x.like_count)}` : '', Number(x.comment_count) ? `댓글 ${Number(x.comment_count)}` : ''].filter(Boolean).join(' · ');
+      const nums = [Number(x.like_count) ? `추천 ${scN(x.like_count)}` : '', Number(x.comment_count) ? `댓글 ${scN(x.comment_count)}` : ''].filter(Boolean).join(' · ');
       return `<div role="listitem"><button type="button" class="sc-hot-row" data-cm="open" data-id="${Number(x.id)}"><span class="sc-hot-title">${esc(x.title)}</span>${nums ? `<small>${nums}</small>` : ''}</button></div>`;
     }).join('')}</div></section>`;
 }
@@ -922,7 +922,7 @@ function cmUnlockHtml(p) {
   const price = scPrice('review.read');
   const short = price ? scShortOf('review.read', price) : null;
   return `<div class="sc-card sc-unlock"><p class="sc-lead">글쓴이에게 열람 몫이 돌아가요.</p>
-    ${price ? `<p class="sc-cost">${esc(scCostLine('review.read', price, `지금 ${scTokens()}개`))}</p>` : ''}
+    ${price ? `<p class="sc-cost">${esc(scCostLine('review.read', price, `지금 ${scN(scTokens())}개`))}</p>` : ''}
     <button type="button" class="btn btn-primary sc-wide" data-cm="unlock" data-id="${Number(p.id)}"${short ? ' aria-disabled="true"' : ''}>${esc(scCommitLabel('review.read', price, '전체 보기', '전체 보기'))}</button>
     ${scShortHtml(short)}</div>`;
 }
@@ -956,7 +956,7 @@ function cmDrawPost() {
     <p class="sc-body">${esc(p.body)}${p.locked ? '…' : ''}</p>
     ${p.locked ? cmUnlockHtml(p) : ''}
     <div class="sc-acts">
-      ${p.mine ? '' : `<button type="button" class="chip ${p.liked ? 'active' : ''}" aria-pressed="${!!p.liked}" data-cm="vote" data-id="${Number(p.id)}">추천 ${Number(p.like_count) || 0}</button>`}
+      ${p.mine ? '' : `<button type="button" class="chip ${p.liked ? 'active' : ''}" aria-pressed="${!!p.liked}" data-cm="vote" data-id="${Number(p.id)}">추천 ${scN(p.like_count)}</button>`}
       <button type="button" class="chip ${p.saved ? 'active' : ''}" aria-pressed="${!!p.saved}" data-cm="save" data-id="${Number(p.id)}">${p.saved ? '저장됨' : '저장'}</button>
     </div>
     <h4 class="sc-h">댓글${open ? ' ' + open : ''}</h4>
@@ -1002,7 +1002,7 @@ function cmCmtFormHtml(pid, anonOk, off) {
       ${off ? '' : '<p class="sc-reply-to" id="cm-reply-to" hidden></p>'}
       <div class="sc-cmt-row">
         ${anonOk ? `<label class="sc-anon"><input type="checkbox"${id('cm-cmt-anon')} checked aria-label="익명으로 쓰기"${off ? ' disabled' : ''} /><span${id('cm-cmt-as')} aria-hidden="true">익명</span></label>` : ''}
-        <input type="text"${id('cm-cmt-in')} maxlength="1000" placeholder="댓글" aria-label="댓글 입력"${off ? ' disabled' : ` data-keep="cm:cmt:${Number(pid)}"`} value="${esc(draft)}" />
+        <input type="text"${id('cm-cmt-in')} maxlength="1000" placeholder="댓글" aria-label="댓글 입력" autocomplete="off"${off ? ' disabled' : ` data-keep="cm:cmt:${Number(pid)}"`} value="${esc(draft)}" />
         <button type="${off ? 'button' : 'submit'}" class="btn btn-primary sc-cmt-go"${id('cm-cmt-go')}${off || !draft.trim() ? ' aria-disabled="true"' : ''}${off ? ' tabindex="-1"' : ''}>등록</button>
       </div>
     </form>`;
@@ -1053,7 +1053,7 @@ async function cmVote(id) {
   const was = p ? { liked: !!p.liked, n: Number(p.like_count) || 0 } : null;
   const paint = (liked, n) => {
     if (p) { p.liked = liked; p.like_count = n; }
-    if (btn) { btn.classList.toggle('active', liked); btn.setAttribute('aria-pressed', String(liked)); btn.textContent = `추천 ${n}`; }
+    if (btn) { btn.classList.toggle('active', liked); btn.setAttribute('aria-pressed', String(liked)); btn.textContent = `추천 ${scN(n)}`; }
   };
   if (was) paint(!was.liked, Math.max(0, was.n + (was.liked ? -1 : 1)));
   if (typeof haptic === 'function') haptic(10);
@@ -1393,8 +1393,8 @@ function cmBoardNew() {
   scSheet(`
     <h3 class="sheet-title">게시판 만들기</h3>
     <p class="sc-lead">운영자 승인 뒤에 열려요.</p>
-    <label class="field"><span class="field-label">게시판 이름 (2~20자)</span><input type="text" id="cm-bname" maxlength="20" /></label>
-    <label class="field"><span class="field-label">어떤 곳인가요</span><input type="text" id="cm-bdesc" maxlength="100" /></label>
+    <label class="field"><span class="field-label">게시판 이름 (2~20자)</span><input type="text" id="cm-bname" maxlength="20" autocomplete="off" /></label>
+    <label class="field"><span class="field-label">어떤 곳인가요</span><input type="text" id="cm-bdesc" maxlength="100" autocomplete="off" /></label>
     <div class="field"><span class="field-label">누가 보나요</span>
       ${scChips('cm-bscope', [['school', '우리 학교만'], ['all', '모든 학교']], 'school', '누가 보나요')}</div>
     <p class="auth-err" id="cm-berr" hidden></p>
@@ -1404,7 +1404,7 @@ function cmBoardNew() {
 }
 async function cmBoardSend() {
   const name = scVal('cm-bname');
-  if (name.length < 2) { scErrShow('cm-berr', '게시판 이름을 2자 이상 적어 주세요'); return; }
+  if (name.length < 2) { scErrShow('cm-berr', '게시판 이름을 2자 이상 적어 주세요', 'cm-bname'); return; }
   const res = await scRpc('board_request', { p_name: name, p_description: scVal('cm-bdesc'), p_scope: scPicked('cm-bscope') || 'school' });
   if (!res.ok) { scErrShow('cm-berr', scErrText(res)); return; }
   closeSheet();

@@ -223,6 +223,7 @@ jobs:
       #    ⏱ 2026-12-23(재설계 R10 검토) **묶음을 넷으로**(part 에 하나 · 예산·작업 상한은 그대로). 새 verify-social-p1.js(부하 없이 121초)가 목록 마흔셋째라
       #       첫 묶음(한 번만 도는 관문도 도는 묶음)에 붙어 그 묶음 드라이버 합이 로컬 실측 약 1002초(16.7분 — 예산 20분의 84%)가 됐다(둘째 약 14.9분 · 셋째 약 15.7분).
       #       넷으로 나누면 같은 실측으로 약 10.7 · 12.3 · 12.4 · 11.9분(첫 묶음이 가장 가볍다 — 관문 몫의 여유). 드라이버를 더할 때는 끝에 적고 네 묶음 합을 다시 본다(자리 % 4).
+      #    ⏱ 2026-12-24(재설계 R11) 마흔넷째 verify-social-edge.js(최악 자료·마무리 다듬기 · 부하 없이 약 48초)는 자리 % 4 = 3 — 넷째 묶음 약 11.9 → 12.7분(나머지 그대로 · 예산 20분의 64%).
       # 🔴 **앞의 값싼 관문이 넘어져도 돈다**(`!cancelled()` · 2026-10-04 코드 리뷰 — 조건이 없으면 일곱 가운데 하나만 빨개도
       #    드라이버 전부와 전 여정이 통째로 건너뛰어졌다). 서버를 못 띄웠거나 브라우저를 못 깔았을 때만 건너뛴다 —
       #    그때 경보는 '드라이버가 돌지 않았다'고 적는다(아래 경보의 DRIVERS).
@@ -252,7 +253,7 @@ jobs:
                    verify-social-parts.js verify-social-board.js verify-social.js \
                    verify-social-team.js verify-social-gating.js verify-social-news.js \
                    verify-social-wallet.js verify-admin-social.js verify-social-chat.js \
-                   verify-social-p1.js; do
+                   verify-social-p1.js verify-social-edge.js; do
             i=$((i + 1))
             if [ -n "${PARTS:-}" ] && [ $(( (i - 1) % PARTS )) -ne "${PART:-0}" ]; then continue; fi   # 제 묶음 몫만(번갈아) — 묶음 정보가 없으면(손으로 돌릴 때) 전부
             left=$((end - SECONDS))

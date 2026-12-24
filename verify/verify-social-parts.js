@@ -166,7 +166,9 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
       }
       {
         /* (W07) 모자랄 때 그 자리 — 지원 시트를 닫지 않는다 · 단추는 값 글자 그대로 꺼진 꼴 · 「2개 모자라요 · 토큰 받는 법 ›」 · 쓰던 한마디는 남는다.
-           「토큰 받는 법」 → 지갑 시트 · 「돌아가기」 → 그 지원 시트(한마디 그대로) · 보낸 뒤 서버가 모자라다고 하면 시트를 닫지 않고 모자람 꼴로 */
+           「토큰 받는 법」 → 지갑 시트 · 「돌아가기」 → 그 지원 시트(한마디 그대로) · 보낸 뒤 서버가 모자라다고 하면 시트를 닫지 않고 모자람 꼴로.
+           (R11 · W07 (a)) 팀 지원은 이번 주 무료가 있는 종류라 그 밑에 「월요일 0시에 무료 2번」 — 다시 생기는 때를 사흘 뒤로 정해 둔다(일요일에 돌리면 「n시간 뒤」가 되지 않게) */
+        st.weekReset = new Date(Date.now() + 3 * 86400000).toISOString();
         st.free = 1;
         await cp.evaluate(() => scLoadWallet());
         await cp.click('.sc-tabs .sc-tab[data-v="team"]');
@@ -189,7 +191,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.click('#detail-sheet [data-sc="back"]');
         await cp.waitForTimeout(500);
         const backTo = await cp.evaluate(() => [((document.querySelector('#detail-sheet .sheet-title') || {}).textContent || '').trim(), (document.getElementById('tm-msg') || {}).value]);
-        eq([shortS, sent0, inWallet, backTo], [['true', '토큰 3개 맡기고 지원', '토큰 3개 필요 · 지금 1개', '2개 모자라요 토큰 받는 법 ›', true], 0, [true, true], ['지원', '디자인 해요']],
+        eq([shortS, sent0, inWallet, backTo], [['true', '토큰 3개 맡기고 지원', '토큰 3개 필요 · 지금 1개', '2개 모자라요 토큰 받는 법 ›월요일 0시에 무료 2번', true], 0, [true, true], ['지원', '디자인 해요']],
           '🔴 (W07) 모자라면 지원 시트가 그 자리에서 — 단추는 「토큰 3개 맡기고 지원」 그대로 꺼진 꼴 · 값 줄 「토큰 3개 필요 · 지금 1개」 · 「2개 모자라요 · 토큰 받는 법 ›」 · 눌러도 요청 0 · 「토큰 받는 법」 → 지갑 시트 → 「돌아가기」 → 그 시트(한마디 그대로)');
         /* 보낸 뒤 서버가 「토큰이 모자라요」(그 사이 잔액이 바뀜) — 닫지 않고 모자람 꼴로 다시(한마디 그대로) */
         st.free = 30;
@@ -200,8 +202,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.click('#detail-sheet [data-tm="apply-send"]');
         await cp.waitForTimeout(900);
         eq(await cp.evaluate(() => [document.getElementById('detail-sheet').classList.contains('show'), ((document.querySelector('#detail-sheet .sc-short') || {}).textContent || '').replace(/\s+/g, ' ').trim(), (document.getElementById('tm-msg') || {}).value]),
-          [true, '2개 모자라요 토큰 받는 법 ›', '디자인 해요'], '🔴 (W07) 보낸 뒤 서버가 모자라다고 하면 시트를 닫지 않고 모자람 꼴로 바꾼다(쓰던 한마디 그대로 · 전에는 닫고 알림만)');
-        st.free = 30;
+          [true, '2개 모자라요 토큰 받는 법 ›월요일 0시에 무료 2번', '디자인 해요'], '🔴 (W07) 보낸 뒤 서버가 모자라다고 하면 시트를 닫지 않고 모자람 꼴로 바꾼다(쓰던 한마디 그대로 · 전에는 닫고 알림만)');
+        st.free = 30; st.weekReset = null;
         await cp.evaluate(async () => { closeSheet(); await scLoadWallet(); });
         await cp.waitForTimeout(400);
         await cp.click('#screen-cteam .sub-back');   // 모집 글 화면 → 팀 모집 탭(아래 「내 모집 ›」 칸)
@@ -221,7 +223,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         await cp.waitForTimeout(500);
       }
       {
-        /* (S10 · GT-09) 받아서 성사되면 확인 시트 하나 — 대상 한 줄 → 「받으면 성사돼요」 → 결과 한 줄(다른 신청 n건은 돌아가요) → 「받고 성사」 → 「취소」(보던 사람 시트로).
+        /* (S10 · GT-09) 받아서 성사되면 확인 시트 하나 — 대상 한 줄 → 「받으면 성사돼요」 → 결과 한 줄(다른 신청은 돌아가요 — 수는 보이는 것만 센 어림이라 숫자 없이 · R11) → 「받고 성사」 → 「취소」(보던 사람 시트로).
            (재설계 R7 · GT-01·02) 과팅 글은 시트가 아니라 화면 — 주선자는 자리판의 「신청 2」 묶음에서 그 사람 칸을 눌러 시트에서 받는다 */
         await cp.click('.sc-tabs .sc-tab[data-v="gating"]');
         await cp.waitForTimeout(900);
@@ -244,7 +246,7 @@ runSocial({ title: '커뮤니티 화면 검증 — 공용 부품', fill: ['verif
         /* 대화방은 시트가 아니라 방 화면(재설계 R6 · CH-01) — 성사된 방 99 가 화면으로 뜨고, ‹ 면 보던 과팅 글 화면으로 돌아온다(온 곳으로) */
         const roomUp = await cp.evaluate(() => [currentScreen, (document.getElementById('croom-body') || { dataset: {} }).dataset.room || null, document.getElementById('detail-sheet').classList.contains('show')]);
         eq([conf, cancelled, rpcs('gating_seat_answer').length - g0, (lastRpc('gating_seat_answer') || {}).body, roomUp],
-          [['과팅 2:2 · 한국외국어대학교 영어통번역학과', '받으면 성사돼요', '대화방이 열리고 맡긴 값이 쓰여요 · 다른 신청 1건은 돌아가요', '받고 성사'], [0, true], 1, { p_seat: 91, p_accept: true }, ['croom', '99', false]],
+          [['과팅 2:2 · 한국외국어대학교 영어통번역학과', '받으면 성사돼요', '대화방이 열리고 맡긴 값이 쓰여요 · 다른 신청은 돌아가요', '받고 성사'], [0, true], 1, { p_seat: 91, p_accept: true }, ['croom', '99', false]],
           '🔴 (S10 · GT-09) 마지막 자리를 받으면 성사 — 확인 시트(대상 · 「받으면 성사돼요」 · 결과 한 줄 · 「받고 성사」) · 「취소」면 보던 사람 시트로(요청 0) · 「받고 성사」면 한 번 보내고 대화방(방 화면 · R6)이 열린다');
         if (await cp.$('#screen-croom:not([hidden]) .sub-back')) await cp.click('#screen-croom .sub-back');
         await cp.waitForTimeout(700);

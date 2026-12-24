@@ -14,6 +14,8 @@
      verify-social-news.js     [14] 새 소식
      verify-social-p1.js       [15] P1 서버 연결 (재설계 R10 — 0014 P1 몫을 화면에 이은 것: 팀 자리·진행·믿을 만한가·고치기·다시 열기 · 대화 알림 끄기·지우기·읽음·시스템 줄·약속 ·
                                과팅 답 기한·피하기·부르기 링크 · 지갑 다시 생기는 때·초대 코드·환불 요청 — 분야 파일이 150초 가까워 따로)
+     verify-social-edge.js     [16] 최악 자료 · 마무리 다듬기 (재설계 R11 — 320px 최악 자료(verify/social-worst.js)로 넘침·맨 숫자 · 시트 대상 줄 · 사진 고르기 칸 ·
+                               말 고르기 신고 건너뛰기 · 알림 단추 Tab · 표식 서체 · 모자람 줄 다시 생기는 때 · 읽음 낭독 · 알림 꺼 둔 사이 새 말 · 과팅 낱말)
      — 파일마다 끝에 [10] 🔴 보낸 것 전부(장학금 프로필이 어느 요청에도 없다 · 표에 직접 쓰지 않는다 · 내 토큰)와 「화면 오류」를
        **그 파일이 보낸 요청 · 그 파일의 화면**으로 잰다(runSocial). 한 파일이던 때는 [9-1] 까지의 요청만 셌다 — 나누며 [11]~[14] 까지 넓혔다.
 
@@ -628,14 +630,16 @@ function startFake() {
           st.fail = null; const msg = st.failMsg || 'claim_exists'; st.failMsg = null;
           const out = () => send(400, { code: 'P0001', message: msg, details: `Failing row contains (${RRN})` }); const d = st.delay[m[1]]; return d ? setTimeout(out, d) : out();
         }
-        if (m) { const out = () => send(200, RPC[m[1]] ? RPC[m[1]](body || {}) : null); const d = st.delay[m[1]]; return d ? setTimeout(out, d) : out(); }
+        /* (재설계 R11 · [16] 최악 자료) st.morph(이름, 답) — 답을 내보내기 직전 한 곳에서 바꾼다(verify/social-worst.js worstify — 화면 코드는 그대로) */
+        const morph = (name, r) => (typeof st.morph === 'function' ? st.morph(name, r) : r);
+        if (m) { const out = () => send(200, morph(m[1], RPC[m[1]] ? RPC[m[1]](body || {}) : null)); const d = st.delay[m[1]]; return d ? setTimeout(out, d) : out(); }
         const v = p.match(/^\/rest\/v1\/([a-z_]+)$/);
         /* 새 소식 확인(60초마다 · 내 글 댓글 수)은 이 한 번을 가져가지 않는다 — 그 틈에 뒤에서 물으면 화면 검사가 우연히 초록·빨강이 된다(R3).
            st.failHold 면 검사가 풀 때까지 계속 못 받는다(같은 물음을 뒤에서도 하는 표 — 신청 목록) */
         const poll = v && v[1] === 'cm_posts_v' && /(?:^|&)select=id,comment_count(?:&|$)/.test(decodeURIComponent(query));
         if (v && st.failView === v[1] && !poll) { if (!st.failHold) st.failView = null; return send(500, { message: 'boom' }); }   // 표 하나를 한 번 못 받게 한다(못 받은 것과 없는 것을 가르는지 본다)
         /* 창이 { __status, body } 를 돌려주면 그 꼴로(R9a — 질의 문법이 깨지면 진짜 PostgREST 처럼 400) · 둘째 인자는 앱이 보낸 날 글자(& 로 자르기 전 — pgOr) */
-        if (v && VIEWS[v[1]] && req.method === 'GET') { const out = () => { const r = VIEWS[v[1]](decodeURIComponent(query), query); if (r && r.__status) send(r.__status, r.body); else send(200, r); }; const d = st.delay[v[1]]; return d ? setTimeout(out, d) : out(); }
+        if (v && VIEWS[v[1]] && req.method === 'GET') { const out = () => { const r = VIEWS[v[1]](decodeURIComponent(query), query); if (r && r.__status) send(r.__status, r.body); else send(200, morph(v[1], r)); }; const d = st.delay[v[1]]; return d ? setTimeout(out, d) : out(); }
         if (v && req.method === 'GET') return send(200, []);
         return send(200, []);
       });

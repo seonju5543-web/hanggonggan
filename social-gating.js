@@ -702,7 +702,8 @@ function gtAnswerPress(b, invite) {
   const full = ok ? gtCompletes(p, side, seats ? seats.filter((x) => Number(x.id) !== seatId) : null) : null;
   if (full) {
     scConfirm({ target: `${gtKind(p)} · ${p.school || ''}${p.dept ? ' ' + p.dept : ''}`, title: '받으면 성사돼요',
-      result: `대화방이 열리고 맡긴 값이 쓰여요${full.others ? ` · 다른 신청 ${full.others}건은 돌아가요` : ''}`, ok: '받고 성사',
+      /* (재설계 R11 · R7 검토가 넘긴 문구) 다른 신청 수는 보이는 것만 센 아래쪽 어림이다(막은 사이를 세면 차단이 드러난다) — 숫자를 말하면 정확한 수로 읽히니 숫자 없이 */
+      result: `대화방이 열리고 맡긴 값이 쓰여요${full.others ? ' · 다른 신청은 돌아가요' : ''}`, ok: '받고 성사',
       run: () => gtAnswer(seatId, true, invite, pid) });
     return;
   }
@@ -795,7 +796,7 @@ async function gtJoinOpen() {
   const res = await scRpc('gating_join_code_peek', { p_code: code });
   gt.joinBusy = false;
   const d = res.ok && res.json && typeof res.json === 'object' ? res.json : null;
-  if (!d || !(Number(d.post) > 0)) { toast('열 수 없는 링크예요'); return; }
+  if (!d || !(Number(d.post) > 0)) { toast('열 수 없는 링크예요 · 친구에게 새 링크를 받아 주세요'); return; }
   gt.join = { code, post: Number(d.post), side: d.side === 'guest' ? 'guest' : 'host' };
   gtOpenPost(gt.join.post);
 }
@@ -804,7 +805,7 @@ async function gtJoinUse() {
   if (!j) return;
   const res = await scRpc('gating_join_code_use', { p_code: j.code });
   gt.join = null;
-  if (!res.ok) { toast(/cannot_join/.test(scErrCode(res)) ? '열 수 없는 링크예요' : scErrText(res)); await gtAfterChange(j.post); return; }
+  if (!res.ok) { toast(/cannot_join/.test(scErrCode(res)) ? '열 수 없는 링크예요 · 친구에게 새 링크를 받아 주세요' : scErrText(res)); await gtAfterChange(j.post); return; }
   if (typeof scNewsRebase === 'function') scNewsRebase('gt');
   const room = typeof res.json === 'number' && res.json > 0 ? res.json : null;
   gt.mine = null;
@@ -902,7 +903,7 @@ async function gtApplySend(id, sideKey) {
     /* 그 사이 잔액이 바뀌었다 — 시트를 닫지 않고 모자람을 그 자리에(W07) */
     if (/no_tokens/.test(code)) { await scLoadWallet(); gtApplyOpen(id, sideKey); if (!scShortOf('gating_join', p ? p.price : null)) scErrShow('gt-aerr', scErrText(res)); return; }
     if (/not_verified|need_adult|need_gating_profile|not_ready/.test(code)) { closeSheet(); scFail(res); return; }
-    scErrShow('gt-aerr', scErrText(res));
+    scErrShow('gt-aerr', scErrText(res, 'gating'));
     return;
   }
   closeSheet();   // 시트만 내린다 — 과팅 글 화면 그대로(아래 막대가 「답 기다리는 중 · 12.20까지」로 바뀐다)
@@ -1040,17 +1041,14 @@ function gtProfileHtml(o) {
       <label class="field"><span class="field-label">학번 (두 자리)</span>
         <input type="text" id="gt-year" inputmode="numeric" maxlength="2" autocomplete="off" value="${g.class_year != null ? esc(g.class_year) : ''}" placeholder="예: 24" /></label>
       <label class="field"><span class="field-label">소개</span>
-        <textarea id="gt-intro" rows="3" maxlength="200">${esc(g.intro || '')}</textarea>
+        <textarea id="gt-intro" rows="3" maxlength="200" autocomplete="off">${esc(g.intro || '')}</textarea>
         <span class="field-hint">연락처·인스타 주소는 적을 수 없어요.</span></label>
       <label class="field"><span class="field-label">관심사 (쉼표로 나눠 다섯 개까지)</span>
         <input type="text" id="gt-tags" maxlength="60" autocomplete="off" value="${esc((g.tags || []).join(', '))}" placeholder="예: 영화, 러닝, 맛집" /></label>
       <div class="field"><span class="field-label" id="gt-avoid-l">피하기</span>${scChips('gt-avoid', GT_AVOID, g.avoid || 'none', '피하기')}
         <span class="field-hint">고르면 그 사람들과는 서로 과팅 글·자리가 안 보여요.</span>
         ${g.avoid && g.avoid !== 'none' && Date.parse(g.avoid_since) > 0 ? `<span class="field-hint" id="gt-avoid-since">${esc(gtDate(g.avoid_since))}부터</span>` : ''}</div>
-      <div class="field"><span class="field-label">사진 (선택)</span>
-        <input type="file" id="gt-photo" accept="image/*" />
-        <span class="field-hint">본인 얼굴 사진만 올려 주세요. 운영자 확인 뒤에 보여요.</span>
-        ${g.photo_path ? '<label class="sc-check"><input type="checkbox" id="gt-photo-del" /> 사진 내리기</label>' : ''}</div>
+      ${scFileField('gt-photo', '사진 (선택)', '본인 얼굴 사진만 올려 주세요. 운영자 확인 뒤에 보여요.', g.photo_path ? '<label class="sc-check"><input type="checkbox" id="gt-photo-del" /> 사진 내리기</label>' : '')}
       ${page ? '' : `<p class="auth-err" id="gt-perr" hidden></p>
       <button class="btn btn-primary btn-lg" data-gt="profile-save">${gt.me ? '저장' : '저장하고 시작'}</button>`}
     </div>`;
@@ -1262,7 +1260,12 @@ function gtClick(b) {
   else if (k === 'profile-save') {
     /* 🔴 성별은 정하면 못 바꾼다 — 처음 저장은 두 번 누른다(첫 누름에 단추가 「성별 남으로 정해요 · 한 번 더」 · S10 · GT-06) · 걸리는 칸이 있으면 누르기 전에 보이는 줄로 */
     const bad = gtProfileProblem();
-    if (bad) { scErrShow('gt-perr', bad); return; }
+    if (bad) {   // (재설계 R11 · WIG Fo8) 걸린 칸으로 초점 — 학번 칸 · 성별은 첫 칩
+      scErrShow('gt-perr', bad, /학번/.test(bad) ? 'gt-year' : null);
+      const chip = /성별/.test(bad) ? document.querySelector('#gt-gender .chip') : null;
+      if (chip) chip.focus();
+      return;
+    }
     scErrShow('gt-perr', '');
     const g = gt.me || {};
     const gender = g.gender ? '' : scPicked('gt-gender');
