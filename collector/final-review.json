@@ -5894,59 +5894,23 @@
   },
   "auto-ent2431277135artclviewdo": {
    "name": "[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)",
-   "hash": "a9a185d2f8885e12",
+   "hash": "dfc2c02c5e433c86",
    "at": "2026-12-24",
-   "readAt": "2026-12-23",
-   "cardHash": "84ff4001b40e9440",
-   "summary": "세 종 공통인 신분증 사본 유의사항(여권·모바일 신분증 불인정)을 notes 에 더했고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "readAt": "2026-12-24",
+   "cardHash": "993c81e31c3017b0",
+   "summary": "접수 방법 첫 줄을 원문대로 '우양재단 홈페이지 공지를 통해 신청'으로 고쳤고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
    "changes": [
     {
-     "field": "documents",
-     "label": "제출 서류",
+     "field": "apply",
+     "label": "접수 방법",
      "kind": "add",
-     "text": "장학금신청서"
+     "text": "신청서를 작성하고 필수서류를 갖춘 뒤 우양재단 홈페이지 공지를 통해 신청"
     },
     {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "add",
-     "text": "자기소개서"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
+     "field": "apply",
+     "label": "접수 방법",
      "kind": "remove",
-     "text": "장학금신청서 및 자기소개서"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "신청서와 개인정보동의서에는 자필 서명이 필수입니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "2027년 3월 20일(토) 오후에 장학생 OT가 진행됩니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "장학생 OT는 필수 참여 행사로, 불참 시 장학금이 지급되지 않습니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "2027년 3월 20일(토) 오후 장학생 OT는 필수 참여 행사로, 불참 시 장학금이 지급되지 않습니다."
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "신분증 사본으로 여권, 모바일 신분증은 인정되지 않습니다."
+     "text": "신청서를 작성하고 필수서류를 갖춘 뒤 우양재단 홈페이지에서 신청"
     }
    ],
    "roles": [
@@ -5956,7 +5920,7 @@
      "hash": "5eb25787fe310f66",
      "role": "form",
      "formStart": "",
-     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 채워 내는 서식 파일입니다."
+     "why": "마루 장학생 지원서(서류 체크리스트)·신청서·자기소개서·개인정보 동의서로만 이루어진, 학생이 작성해 내는 서식 파일입니다."
     },
     {
      "file": "form-6ba842-3.hwp",
@@ -5964,7 +5928,7 @@
      "hash": "874862384b6847e5",
      "role": "form",
      "formStart": "",
-     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 채워 내는 서식 파일입니다."
+     "why": "나래 장학생 지원서(서류 체크리스트)·신청서·자기소개서·개인정보 동의서로만 이루어진, 학생이 작성해 내는 서식 파일입니다."
     },
     {
      "file": "form-6ba842-4.hwp",
@@ -5972,7 +5936,15 @@
      "hash": "69aa0fde0d272508",
      "role": "form",
      "formStart": "",
-     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 채워 내는 서식 파일입니다."
+     "why": "다솜 장학생 지원서(서류 체크리스트)·신청서·자기소개서·개인정보 동의서로만 이루어진, 학생이 작성해 내는 서식 파일입니다."
+    },
+    {
+     "file": "elig-6ba842-1.jpg",
+     "attach": null,
+     "hash": "5edd6f287646bdc1",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·지원내용·접수일정·접수방법을 담은 모집 포스터입니다."
     }
    ],
    "pdfs": [
@@ -5982,7 +5954,7 @@
      "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
      "bytes": 573063,
      "verdict": "ok",
-     "why": "마루 장학생 지원서의 체크리스트·신청서·자기소개서·동의서·안내 쪽이 원본과 같이 모두 들어 있고 표와 글자가 깨짐 없이 읽힙니다."
+     "why": "원본 [A1]의 지원서·신청서·자기소개서·동의서·안내 쪽이 1~9쪽에 글자 깨짐 없이 모두 들어 있고 10쪽은 원본의 빈 쪽입니다."
     },
     {
      "kind": "form",
@@ -5990,7 +5962,7 @@
      "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
      "bytes": 587057,
      "verdict": "ok",
-     "why": "나래 장학생 지원서의 체크리스트·신청서(개인역사 칸 포함)·자기소개서·동의서가 원본과 같이 모두 들어 있고 읽을 수 있습니다."
+     "why": "원본 [A2]의 지원서·신청서(북한이탈주민 항목 포함)·자기소개서·동의서·안내 쪽이 1~9쪽에 빠짐없이 읽을 수 있게 들어 있습니다."
     }
    ],
    "problems": []
@@ -6030,6 +6002,367 @@
    ],
    "roles": [],
    "pdfs": [],
+   "problems": []
+  },
+  "auto-5menuid100ptabno5siteno2-1x791z8": {
+   "name": "(다빈치) 2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집",
+   "hash": "5e6a84edf2c1d793",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "59536b7735c71b5d",
+   "summary": "제목에서 말머리 「(다빈치)」를 떼고, 신청 방법에서 이메일 주소만 되풀이한 중복 줄을 뺐습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "메일 주소: yec0924@cau.ac.kr"
+    },
+    {
+     "field": "title",
+     "label": "제목",
+     "kind": "set",
+     "before": "(다빈치) 2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집",
+     "after": "2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집"
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-qcjenk-1.hwp",
+     "attach": "(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp",
+     "hash": "f69272ab92ce52d5",
+     "role": "mixed",
+     "formStart": "3. 신청내역",
+     "why": "앞부분에 신청기간·신청방법 안내가 있고 뒤에 학생이 이름·학번·학과를 적고 서명하는 신청 서식이 붙어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-5menuid100ptabno5siteno2-1x791z8/1-_다빈치_2026학년도_동계방학_교내_근로지_추가_모집_지원서.pdf",
+     "name": "(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp",
+     "bytes": 70897,
+     "verdict": "ok",
+     "why": "1쪽에 원본 첨부의 안내 문구와 이름·학번·학과 표, 확인 문구, 서명란이 빠짐없이 깨지지 않고 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-08me3t9": {
+   "name": "[교외] 라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
+   "hash": "9903d3dcade284f0",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "35d4a86dbf71b9f0",
+   "summary": "제목에서 말머리와 꼬리 괄호를 뗐고, 숫자 금액이 없는 「등록금 전액」 줄을 amount에서 notes로 옮겼으며, 접수 방법 첫 줄을 원문 문구에 맞게 고쳤습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "정규학기 내 졸업 시까지 등록금 전액"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "모든 서류를 하나의 PDF 파일로 통합하여 학생지원팀 이메일로 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "모든 서류를 하나의 PDF 파일로 통합하여 학생지원팀 이메일(sgs8730@sogang.ac.kr)로 제출"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 정규학기 내 졸업 시까지 등록금 전액이 지원됩니다."
+    },
+    {
+     "field": "title",
+     "label": "제목",
+     "kind": "set",
+     "before": "라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
+     "after": "라성정형기재단 장학생 선발 안내"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0drmj8s": {
+   "name": "[교외] 우양재단 장학생 선발 안내(1/15 마감, 학업장려금 150만원)",
+   "hash": "48777a379786b36b",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "993c81e31c3017b0",
+   "summary": "신청서 체크리스트에서 세 장학 공통 제출 서류(신청서·자기소개서·개인정보동의서·주민등록등본·재학증명서·성적증명서·신분증 사본·통장 사본)를 documents에 채우고, OT 필수 참석(불참 시 미지급) 유의사항을 notes에 추가했습니다.",
+   "changes": [
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "장학금신청서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "자기소개서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "개인정보동의서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "주민등록등본"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "재학증명서(국문)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "성적증명서(전체학기)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "신분증 사본"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "통장 사본"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생 OT는 필수 참여 행사로, 불참 시 장학금이 지급되지 않습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-cncbhm-1.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "form-cncbhm-2.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "form-cncbhm-3.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "elig-cncbhm-1.jpg",
+     "attach": null,
+     "hash": "5edd6f287646bdc1",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·지원내용·접수일정·접수방법을 담은 모집 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0drmj8s/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "bytes": 573063,
+     "verdict": "ok",
+     "why": "마루 장학생 지원서·신청서·자기소개서·동의서·안내 쪽이 원본 A1과 같이 모두 들어 있고 표와 글자가 온전하며, 끝의 10쪽은 빈 쪽일 뿐입니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0drmj8s/2-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "bytes": 587057,
+     "verdict": "ok",
+     "why": "나래 장학생 지원서·신청서·자기소개서·동의서·안내 쪽이 원본 A2와 같이 모두 들어 있고 표와 글자가 온전하며, 끝의 10쪽은 빈 쪽일 뿐입니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-oardid323888menuno200318": {
+   "name": "공통 우양재단 마루,나래,다솜 신규장학생 모집",
+   "hash": "461ac7dfe35d9be6",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "e1b7bd20a97e5477",
+   "summary": "포스터에 있던 지원 기간(선발 시점부터 졸업 시까지)과 사진촬영본 제출 금지 유의사항을 notes 에 보탰고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "지원 기간은 2027년 선발 시점부터 졸업 시까지(정규 학기 기준)입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "모든 서류는 사진촬영본 제출을 금합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1dzuwf-1.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1dzuwf-2.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1dzuwf-3.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1dzuwf-1.png",
+     "attach": null,
+     "hash": "eb25094aa9a360bd",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·지원자격·지원내용·접수방법을 담은 공고 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-oardid323888menuno200318/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "bytes": 573063,
+     "verdict": "ok",
+     "why": "1~9쪽에 원본 A1의 지원서·신청서·자기소개서·동의서·안내 쪽이 빠짐없이 읽을 수 있게 들어 있고 10쪽은 끝의 빈 쪽일 뿐입니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-oardid323888menuno200318/2-_붙임2-3_2027년_다솜_장학생_신청서.pdf",
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "bytes": 568799,
+     "verdict": "ok",
+     "why": "1~9쪽에 원본 A2의 다솜 지원서·신청서·자기소개서·동의서·안내 쪽이 빠짐없이 읽을 수 있게 들어 있고 10쪽은 끝의 빈 쪽일 뿐입니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0x4hkgk": {
+   "name": "[교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)",
+   "hash": "4fcda8c5c2ba38be",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "ee23e93093159419",
+   "summary": "선발 인원이 섞인 학교 추천인원 유의사항을 빼고, 인화 사진 불가 유의사항과 재단 제출 메일 제목 양식을 추가했습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "재단 제출 메일 제목: 000대학교 000학과(부) 2학년(2027년 기준) 성명"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "인화한 사진이나 인화 사진을 다시 촬영·스캔한 파일은 접수하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "학교 추천인원은 2명(인문 1명, 자연 1명)이며, 지원자가 많을 경우 제출 서류를 심사하여 학생지원팀에서 추천 대상을 선발합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-okiu7-1.docx",
+     "attach": "장학생지원서(신규자).docx",
+     "hash": "312b451821a9ea6e",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 채워 내는 장학생 지원서와 개인정보 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-okiu7-2.docx",
+     "attach": "자기소개서 작성요령(신규자).docx",
+     "hash": "8ff84c8dfdad9916",
+     "role": "content",
+     "formStart": "",
+     "why": "자기소개서와 사진파일의 작성·제출 방법을 안내하는 읽는 글입니다."
+    },
+    {
+     "file": "elig-okiu7-1.pdf",
+     "attach": null,
+     "hash": "9e49a78bdd422a34",
+     "role": "content",
+     "formStart": "",
+     "why": "재단법인 정수장학회의 2027학년도 장학생 선발요강 공고문입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0x4hkgk/1-장학생지원서_신규자_.pdf",
+     "name": "장학생지원서(신규자).docx",
+     "bytes": 158742,
+     "verdict": "ok",
+     "why": "원본 A1의 장학생 지원서와 개인정보 동의서 내용이 그대로 들어 있고 읽을 수 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0x4hkgk/2-자기소개서_작성요령_신규자_.pdf",
+     "name": "자기소개서 작성요령(신규자).docx",
+     "bytes": 80304,
+     "verdict": "ok",
+     "why": "원본 A2의 자기소개서·사진파일 제출요령이 빠짐없이 읽을 수 있게 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-amepagescholarshipnotice-0x4hkgk/1-추천서_신규자_.pdf",
+     "name": "추천서(신규자).doc",
+     "bytes": 83413,
+     "verdict": "ok",
+     "why": "원문에 같은 첨부는 없으나 이 공고의 2027학년도 정수장학회 장학생 추천서 서식으로, 표와 글자가 온전히 읽힙니다."
+    }
+   ],
    "problems": []
   }
  },
