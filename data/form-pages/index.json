@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -244,16 +244,6 @@
    {
     "src": "elig-xntq5-1.hwp",
     "srcBytes": 89600,
-    "none": true,
-    "at": "2026-12-05",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "act-0wxlizv": [
-   {
-    "src": "form-1b6abs-1.pdf",
-    "srcBytes": 1333947,
     "none": true,
     "at": "2026-12-05",
     "why": "AI: 서식 없는 내용 문서",
@@ -604,30 +594,6 @@
     "ai": "mixed|[별지1]"
    }
   ],
-  "auto-dmodeviewduid53867tpage1": [
-   {
-    "src": "form-l0epoc-1.docx",
-    "srcBytes": 69973,
-    "none": true,
-    "at": "2026-12-17",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-l0epoc-1.pdf",
-    "srcBytes": 470277,
-    "none": true,
-    "at": "2026-12-16",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   },
-   {
-    "src": "elig-l0epoc-2.pdf",
-    "srcBytes": 444054,
-    "none": true,
-    "at": "2026-12-16"
-   }
-  ],
   "act-1ouowj6": [
    {
     "src": "form-b64z84-1.hwpx",
@@ -902,22 +868,63 @@
     "at": "2026-12-23"
    }
   ],
-  "auto-q1brddate20261209brdseq8": [
-   {
-    "src": "form-n28v59-2.hwpx",
-    "srcBytes": 15118,
-    "none": true,
-    "at": "2026-12-24",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "act-0tmiu7p": [
    {
     "src": "form-17l2y5-1.pdf",
     "srcBytes": 84695,
     "none": true,
     "at": "2026-12-24"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-1x791z8": [
+   {
+    "src": "form-qcjenk-1.hwp",
+    "srcBytes": 31744,
+    "none": true,
+    "at": "2026-12-25",
+    "ai": "mixed|3.신청내역"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0x4hkgk": [
+   {
+    "src": "form-okiu7-2.docx",
+    "srcBytes": 17477,
+    "none": true,
+    "at": "2026-12-25",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-okiu7-1.pdf",
+    "srcBytes": 178578,
+    "none": true,
+    "at": "2026-12-25",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-0iivc93": [
+   {
+    "src": "form-1237r9-1.hwpx",
+    "srcBytes": 250299,
+    "none": true,
+    "at": "2026-12-25",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-0trhath": [
+   {
+    "file": "act-0trhath/1-form-13kma2-1_p3-4.pdf",
+    "name": "공고문 안 신청서 서식 (3~4쪽)",
+    "pages": 2,
+    "bytes": 248856,
+    "src": "form-13kma2-1.hwpx",
+    "srcBytes": 120549,
+    "srcPages": "3~4",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-25",
+    "ai": "mixed|[붙임1]"
    }
   ]
  }

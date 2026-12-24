@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -325,40 +325,6 @@
     "at": "2026-12-22"
    }
   ],
-  "act-0l2qekl": [
-   {
-    "file": "act-0l2qekl/1-_붙임3_2026학년도_경주특수교육지원센터_겨울_방학_중_프로그램_자원봉사_신청서.pdf",
-    "name": "(붙임3) 2026학년도 경주특수교육지원센터 겨울 방학 중 프로그램 자원봉사 신청서.hwp",
-    "pages": 3,
-    "bytes": 159049,
-    "srcBytes": 50688,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-22"
-   }
-  ],
-  "auto-q1brddate20261209brdseq8": [
-   {
-    "file": "auto-q1brddate20261209brdseq8/1-보잉장학금_신청서_이름_학번_.pdf",
-    "name": "보잉장학금_신청서(이름_학번).hwpx",
-    "pages": 2,
-    "bytes": 90229,
-    "srcBytes": 51477,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-23"
-   },
-   {
-    "file": "auto-q1brddate20261209brdseq8/2-개인정보_수집_이용_및_제공_동의서_장학팀_교외재단_.pdf",
-    "name": "개인정보 수집·이용 및 제공 동의서(장학팀_교외재단).hwp",
-    "pages": 1,
-    "bytes": 106547,
-    "srcBytes": 62464,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-23"
-   }
-  ],
   "auto-amepagescholarshipnotice-0drmj8s": [
    {
     "file": "auto-amepagescholarshipnotice-0drmj8s/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
@@ -477,16 +443,28 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-24"
-   },
+   }
+  ],
+  "auto-amepagescholarshipnotice-08me3t9": [
    {
-    "file": "auto-amepagescholarshipnotice-0x4hkgk/2-자기소개서_작성요령_신규자_.pdf",
-    "name": "자기소개서 작성요령(신규자).docx",
-    "pages": 1,
-    "bytes": 80304,
-    "srcBytes": 17477,
+    "file": "auto-amepagescholarshipnotice-08me3t9/1-장학금지급원서.pdf",
+    "name": "장학금지급원서.hwp",
+    "pages": 2,
+    "bytes": 78335,
+    "srcBytes": 35840,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
-    "at": "2026-12-24"
+    "at": "2026-12-25"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-08me3t9/2-자소서양식.pdf",
+    "name": "자소서양식.hwp",
+    "pages": 1,
+    "bytes": 47909,
+    "srcBytes": 26112,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-25"
    }
   ]
  },
@@ -506,25 +484,20 @@
   "auto-5menuid100ptabno5siteno2-06910qc": {
    "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": "form"
   },
+  "auto-amepagescholarshipnotice-0x4hkgk": {
+   "자기소개서 작성요령(신규자).docx": "notice"
+  },
+  "auto-amepagescholarshipnotice-08me3t9": {
+   "자소서양식.hwp": "form"
+  },
   "act-1dloum1": {
    "(양식) 해외파견 승인서.hwp": "form"
   },
   "act-0sgttby": {
    "이력서.2027.v1.hwp": "form"
   },
-  "act-1l8wa6k": {
-   "(양식)+캠프운영계획서 (1).hwp": "form"
-  },
   "act-0vb1r3t": {
    "고신역사기념관 방문 소감문 · 영상 공모전 양식.hwpx": "form"
-  }
- },
- "rejected": {
-  "act-1l8wa6k|(양식)+캠프운영계획서 (1).hwp": {
-   "srcBytes": 24576,
-   "fonts": "ko-nanum-1",
-   "verdict": "broken",
-   "at": "2026-12-13"
   }
  }
 }

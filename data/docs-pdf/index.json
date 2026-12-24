@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -298,46 +298,6 @@
     "mk": 4,
     "asIs": true,
     "srcHash": "de0fb08d4c84ebdd",
-    "at": "2026-12-04"
-   }
-  ],
-  "act-0wxlizv": [
-   {
-    "file": "act-0wxlizv/1-_JUIC_Triangle_활성화를_위한_제12회_부강포럼_및_K-방산_항공우주연구소_개소_기념_세미나.pdf",
-    "name": "_JUIC Triangle 활성화를 위한 제12회 부강포럼 및 K-방산 항공우주연구소 개소 기념 세미나.pdf",
-    "pages": 0,
-    "bytes": 1333947,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "1dac9785b10a8992",
-    "at": "2026-12-04"
-   }
-  ],
-  "act-1mjc9u3": [
-   {
-    "file": "act-1mjc9u3/1-제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
-    "name": "제17회 DB보험금융공모전 공모요강(텍스트).docx",
-    "pages": 2,
-    "bytes": 114330,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "436bb0cf0b2c667e",
-    "at": "2026-12-04"
-   }
-  ],
-  "act-1pd0il0": [
-   {
-    "file": "act-1pd0il0/1-02_제17회_DB보험금융공모전_공모요강.pdf",
-    "name": "02 제17회 DB보험금융공모전 공모요강.docx",
-    "pages": 2,
-    "bytes": 114330,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "436bb0cf0b2c667e",
     "at": "2026-12-04"
    }
   ],
@@ -898,43 +858,6 @@
     "at": "2026-12-16"
    }
   ],
-  "auto-dmodeviewduid53867tpage1": [
-   {
-    "file": "auto-dmodeviewduid53867tpage1/1-Attachment_TGL_장학금__추천서_양식.pdf",
-    "name": "Attachment「TGL_장학금」_추천서_양식.docx",
-    "pages": 2,
-    "bytes": 166596,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "e8d70fd5de1f509d",
-    "at": "2026-12-16"
-   },
-   {
-    "file": "auto-dmodeviewduid53867tpage1/2-Attachment_TGL_장학금__모집_포스터__국문_.pdf",
-    "name": "Attachment 「TGL_장학금」_모집_포스터_(국문).pdf",
-    "pages": 1,
-    "bytes": 470277,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "3608001c56b2bf98",
-    "at": "2026-12-16"
-   },
-   {
-    "file": "auto-dmodeviewduid53867tpage1/3-Attachment_TGL_장학금__모집_포스터__영문_.pdf",
-    "name": "Attachment 「TGL_장학금」_모집_포스터_(영문).pdf",
-    "pages": 1,
-    "bytes": 444054,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "3549ec44272259b9",
-    "at": "2026-12-16"
-   }
-  ],
   "act-0a1i0ko": [
    {
     "file": "act-0a1i0ko/1-Attachment_제22기_대한민국_바로알림단_Friends_of_Korea_모집_공고문.pdf",
@@ -1161,6 +1084,18 @@
     "asIs": true,
     "srcHash": "fc248225600ea5ec",
     "at": "2026-12-22"
+   },
+   {
+    "file": "auto-5menuid100ptabno5siteno2-06910qc/2-붙임2._부정근로방지_안내_자료.pdf",
+    "name": "붙임2. 부정근로방지 안내 자료.pdf",
+    "pages": 2,
+    "bytes": 570521,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e5be2ca2d8162fdd",
+    "at": "2026-12-25"
    }
   ],
   "auto-amepagescholarshipnotice-0in6l3u": [
@@ -1175,19 +1110,6 @@
     "asIs": true,
     "srcHash": "e4d39a4aa0d5662a",
     "at": "2026-12-22"
-   }
-  ],
-  "auto-q1brddate20261209brdseq8": [
-   {
-    "file": "auto-q1brddate20261209brdseq8/1-보잉장학금_지도교수_추천서_이름_학번_.pdf",
-    "name": "보잉장학금_지도교수_추천서(이름_학번).hwpx",
-    "pages": 1,
-    "bytes": 57247,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "c242bf44661438ec",
-    "at": "2026-12-23"
    }
   ],
   "kosaf-2000390001": [
@@ -1229,7 +1151,18 @@
     "at": "2026-12-24"
    },
    {
-    "file": "auto-amepagescholarshipnotice-0x4hkgk/2-2027학년도_장학생_선발요강.pdf",
+    "file": "auto-amepagescholarshipnotice-0x4hkgk/2-자기소개서_작성요령_신규자_.pdf",
+    "name": "자기소개서 작성요령(신규자).docx",
+    "pages": 1,
+    "bytes": 80304,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "8ff84c8dfdad9916",
+    "at": "2026-12-25"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0x4hkgk/3-2027학년도_장학생_선발요강.pdf",
     "name": "2027학년도 장학생 선발요강.pdf",
     "pages": 6,
     "bytes": 178578,
@@ -1238,7 +1171,7 @@
     "mk": 4,
     "asIs": true,
     "srcHash": "9e49a78bdd422a34",
-    "at": "2026-12-24"
+    "at": "2026-12-25"
    }
   ],
   "act-0tmiu7p": [
@@ -1254,11 +1187,53 @@
     "srcHash": "d4f21e644e882f9a",
     "at": "2026-12-24"
    }
+  ],
+  "auto-amepagescholarshipnotice-1dj216s": [
+   {
+    "file": "auto-amepagescholarshipnotice-1dj216s/1-붙임_1._인천공항_가치점프_7기_대학생_교육봉사자_모집공고.pdf",
+    "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+    "pages": 0,
+    "bytes": 657593,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "3a64182efb35ef3b",
+    "at": "2026-12-25"
+   }
+  ],
+  "act-0iivc93": [
+   {
+    "file": "act-0iivc93/1-261224_보도자료_해경청__아세안_11개국_대상_해양안전_아카데미_KAMSA_본격_추진.pdf",
+    "name": "261224 (보도자료) 해경청_ 아세안 11개국 대상 ‘해양안전 아카데미(KAMSA)’ 본격 추진.hwpx",
+    "pages": 3,
+    "bytes": 161723,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "1a7b3623d263f968",
+    "at": "2026-12-25"
+   }
+  ],
+  "act-0trhath": [
+   {
+    "file": "act-0trhath/1-2026학년도_희망드림_동계캠프_멘토_모집.pdf",
+    "name": "2026학년도 희망드림 동계캠프 멘토 모집.hwpx",
+    "pages": 2,
+    "bytes": 248648,
+    "cut": "1~2쪽",
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "ai": "mixed|[붙임1]",
+    "srcHash": "a31cdb90e02c9446",
+    "at": "2026-12-25"
+   }
   ]
  },
  "tried": {
   "act-1eifjdd|261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).hwpx": {
-   "at": "2026-12-22",
+   "at": "2026-12-25",
    "why": "크기 밖(43965KB)",
    "mk": 4
   },
@@ -1268,7 +1243,7 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-   "at": "2026-12-22",
+   "at": "2026-12-25",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
@@ -1295,28 +1270,8 @@
    "why": "너무 큼(11963KB > 5MB)",
    "mk": 4
   },
-  "auto-sknou51823901artclviewdo|[공고문] 2027학년도 1학기 학생후생복지 장학 신청 안내(재학생).hwp": {
-   "at": "2026-12-22",
-   "why": "크기 밖(0KB)",
-   "mk": 4
-  },
-  "auto-sknou51823901artclviewdo|[참고용] 지역대학 주소 및 전화번호.hwp": {
-   "at": "2026-12-22",
-   "why": "크기 밖(0KB)",
-   "mk": 4
-  },
-  "auto-sknou51823901artclviewdo|[공고문] 2027학년도 1학기 학생후생복지 장학 신청 안내(재학생).pdf": {
-   "at": "2026-12-22",
-   "why": "크기 밖(0KB)",
-   "mk": 4
-  },
-  "auto-sknou51823901artclviewdo|[학생용] KNOU 학사정보 시스템 모바일 매뉴얼_교내장학신청.pdf": {
-   "at": "2026-12-22",
-   "why": "크기 밖(0KB)",
-   "mk": 4
-  },
   "act-1rr3zrm|2027년도 동계 청년 행정체험연수 모집 공고.pdf": {
-   "at": "2026-12-22",
+   "at": "2026-12-25",
    "why": "HTTP 404",
    "mk": 4
   },
@@ -1336,11 +1291,6 @@
   "act-0gmioxt|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
    "at": "2026-12-24",
    "why": "주소 없음(모르는 내려받기 스크립트)",
-   "mk": 4
-  },
-  "auto-5menuid100ptabno5siteno2-06910qc|붙임2. 부정근로방지 안내 자료.pdf": {
-   "at": "2026-12-22",
-   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   }
  }
