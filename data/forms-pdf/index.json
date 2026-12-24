@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -59,18 +59,6 @@
     "at": "2026-11-17"
    }
   ],
-  "auto-amepagescholarshipnotice-0ywblu5": [
-   {
-    "file": "auto-amepagescholarshipnotice-0ywblu5/1-_붙임2_27년도_제출서류양식.pdf",
-    "name": "[붙임2] 27년도_제출서류양식.hwp",
-    "pages": 7,
-    "bytes": 404600,
-    "srcBytes": 702976,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-21"
-   }
-  ],
   "auto-15nttno171952searchctgry": [
    {
     "file": "auto-15nttno171952searchctgry/1-2027-1학기_교내_복지_특별_법정_장학금_신청서_서식.pdf",
@@ -114,18 +102,6 @@
     "pages": 2,
     "bytes": 152818,
     "srcBytes": 61952,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-03"
-   }
-  ],
-  "act-17tqmmg": [
-   {
-    "file": "act-17tqmmg/1-2026_학생성공멘토링_참여사례_공모전_참가신청서_안내자료포함_.pdf",
-    "name": "2026 학생성공멘토링 참여사례 공모전 참가신청서(안내자료포함).docx",
-    "pages": 3,
-    "bytes": 173124,
-    "srcBytes": 33404,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-03"
@@ -177,30 +153,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-05"
-   }
-  ],
-  "act-0f7lh21": [
-   {
-    "file": "act-0f7lh21/1-_첨부_2_2027년_종로청년창업센터_입주경진대회_개인정보_수집_이용_제공_동의서.pdf",
-    "name": "[첨부 2] 2027년 종로청년창업센터 입주경진대회 개인정보 수집·이용·제공 동의서.hwp",
-    "pages": 3,
-    "bytes": 138674,
-    "srcBytes": 17408,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-09"
-   }
-  ],
-  "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19": [
-   {
-    "file": "auto-qlmjzmaw5kv29yzcuzrcuyng-1el1c19/1-고대희망장학금_신청서__2026-2_.pdf",
-    "name": "고대희망장학금_신청서_(2026-2).hwp",
-    "pages": 1,
-    "bytes": 147709,
-    "srcBytes": 205824,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-11"
    }
   ],
   "auto-amepagescholarshipnotice-1rhtwwb": [
@@ -305,28 +257,6 @@
     "at": "2026-12-19"
    }
   ],
-  "auto-5menuid100ptabno5siteno2-0wucgq1": [
-   {
-    "file": "auto-5menuid100ptabno5siteno2-0wucgq1/1-붙임2._국가근로장학생_서약서_양식.pdf",
-    "name": "붙임2. 국가근로장학생 서약서 양식.hwp",
-    "pages": 1,
-    "bytes": 115613,
-    "srcBytes": 57856,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-19"
-   },
-   {
-    "file": "auto-5menuid100ptabno5siteno2-0wucgq1/2-붙임3._국가근로장학생_포기서_양식.pdf",
-    "name": "붙임3. 국가근로장학생 포기서 양식.hwp",
-    "pages": 1,
-    "bytes": 62204,
-    "srcBytes": 134656,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-19"
-   }
-  ],
   "auto-amepagescholarshipnotice-0l175ha": [
    {
     "file": "auto-amepagescholarshipnotice-0l175ha/1-신상카드-2027.pdf",
@@ -383,18 +313,6 @@
     "at": "2026-12-22"
    }
   ],
-  "act-12m87m5": [
-   {
-    "file": "act-12m87m5/1-지정서식-지원신청서-동의서-및-확약서-작품-개요서.pdf",
-    "name": "지정서식-지원신청서-동의서-및-확약서-작품-개요서.hwp",
-    "pages": 4,
-    "bytes": 223614,
-    "srcBytes": 46080,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-22"
-   }
-  ],
   "act-0qjzp6e": [
    {
     "file": "act-0qjzp6e/1-지원서_양식.pdf",
@@ -418,12 +336,161 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-22"
    }
+  ],
+  "auto-q1brddate20261209brdseq8": [
+   {
+    "file": "auto-q1brddate20261209brdseq8/1-보잉장학금_신청서_이름_학번_.pdf",
+    "name": "보잉장학금_신청서(이름_학번).hwpx",
+    "pages": 2,
+    "bytes": 90229,
+    "srcBytes": 51477,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-23"
+   },
+   {
+    "file": "auto-q1brddate20261209brdseq8/2-개인정보_수집_이용_및_제공_동의서_장학팀_교외재단_.pdf",
+    "name": "개인정보 수집·이용 및 제공 동의서(장학팀_교외재단).hwp",
+    "pages": 1,
+    "bytes": 106547,
+    "srcBytes": 62464,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-23"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0drmj8s": [
+   {
+    "file": "auto-amepagescholarshipnotice-0drmj8s/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+    "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 573063,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0drmj8s/2-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+    "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 587057,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0drmj8s/3-_붙임2-3_2027년_다솜_장학생_신청서.pdf",
+    "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 568799,
+    "srcBytes": 120320,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   }
+  ],
+  "auto-oardid323888menuno200318": [
+   {
+    "file": "auto-oardid323888menuno200318/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+    "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 573063,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   },
+   {
+    "file": "auto-oardid323888menuno200318/2-_붙임2-3_2027년_다솜_장학생_신청서.pdf",
+    "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 568799,
+    "srcBytes": 120320,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   },
+   {
+    "file": "auto-oardid323888menuno200318/3-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+    "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 587057,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-1x791z8": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-1x791z8/1-_다빈치_2026학년도_동계방학_교내_근로지_추가_모집_지원서.pdf",
+    "name": "(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp",
+    "pages": 1,
+    "bytes": 70897,
+    "srcBytes": 31744,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   }
+  ],
+  "auto-ent2431277135artclviewdo": [
+   {
+    "file": "auto-ent2431277135artclviewdo/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+    "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 573063,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   },
+   {
+    "file": "auto-ent2431277135artclviewdo/2-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+    "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 587057,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   },
+   {
+    "file": "auto-ent2431277135artclviewdo/3-_붙임2-3_2027년_다솜_장학생_신청서.pdf",
+    "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 568799,
+    "srcBytes": 120320,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0x4hkgk": [
+   {
+    "file": "auto-amepagescholarshipnotice-0x4hkgk/1-장학생지원서_신규자_.pdf",
+    "name": "장학생지원서(신규자).docx",
+    "pages": 1,
+    "bytes": 158742,
+    "srcBytes": 275780,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0x4hkgk/2-자기소개서_작성요령_신규자_.pdf",
+    "name": "자기소개서 작성요령(신규자).docx",
+    "pages": 1,
+    "bytes": 80304,
+    "srcBytes": 17477,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-24"
+   }
   ]
  },
  "roles": {
-  "auto-amepagescholarshipnotice-0ywblu5": {
-   "[붙임2] 27년도_제출서류양식.hwp": "form"
-  },
   "auto-amepagescholarshipnotice-1909isv": {
    "[장학회 양식 3] 장학생추천서 외.hwp": "form"
   },
@@ -432,9 +499,6 @@
   },
   "auto-ent2431276891artclviewdo": {
    "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx": "form"
-  },
-  "auto-5menuid100ptabno5siteno2-0wucgq1": {
-   "붙임3. 국가근로장학생 포기서 양식.hwp": "form"
   },
   "auto-amepagescholarshipnotice-0l175ha": {
    "신상카드-2027.hwp": "form"

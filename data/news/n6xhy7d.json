@@ -1,7 +1,47 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "[일반] 네트워크 및 정보시스템 일시 중단 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53916&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-24",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[국제학생] 2027학년도 1학기 외국인 유학생 수강신청 공고",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53914&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/8faffba48af588ae.webp"
+  },
+  {
+   "title": "[학생] 장소사용 신청 안내(2027년 1월)",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53910&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-23",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-23",
+   "desc": "2027 년 1 월 장소 ( 풋살구장 , 농구장 ) 사용을 아래와 같이 안내 및 신청 , 접수하오니 사용을 원하는 교내 구성원은 기간 내에 신청해 주시기 바랍니다 ."
+  },
+  {
+   "title": "[시설] 한울관 승강기(1호기) 로프 교체 작업에 따른 운행 정지 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53909&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-23",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-23",
+   "desc": "한울관 승강기 1호기 로프 노후에 따른 교체 작업을 아래와 같이 실시하오니 이용에 참고하여 주시기 바랍니다."
+  },
   {
    "title": "[병무] 2027년 1월 각 군 현역병 모집 계획 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53899&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -378,46 +418,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-10",
    "desc": "수상자 발표 심사 결과 총 6편 의 수기가 수상작으로 선정되었습니다 우리 대학 학생들의 다전공 경험을 나누기 위해 진행한 ‘2026 다전공 수기 공모전’ 의 심사 결과를 아래와 같이 안내합니다."
-  },
-  {
-   "title": "[외부] [서울특별시] 2026년 하반기 「동행안심벨 지원사업」 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53832&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-09",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/6fa98a3f77d6797c.webp"
-  },
-  {
-   "title": "[일반] [입학처] (커피쿠폰 제공) 2026학년도 입학생 종단연구 설문조사 - 1학년 재학생 대상",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53820&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-08",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "desc": "안녕하세요! <학생부종합전형 입학생 종단연구>의 일환으로 재학생의 대학만족, 대학생활적응에 관한 학생들의 의견을 듣고자 설문조사를 시행 합니다."
-  },
-  {
-   "title": "[학사] 2027학년도 1학기 재입학 전형 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53819&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-08",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "desc": "아래 사항을 참고하여 기간 내에 신청하시기 바랍니다. 1. 접수 기간 2026. 12. 21.(월) ~ 12. 30.(수) 10:00 ~ 16:00 (점심시간 12:00~13:00 제외)"
-  },
-  {
-   "title": "[국제학생] [Alumni Interview Relay12] From International Student to Software Developer in Korea: Universe",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53802&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-07",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/a35c0ac3b0a7e017.webp"
   }
  ]
 }

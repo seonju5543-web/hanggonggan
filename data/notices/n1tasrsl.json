@@ -1,7 +1,25 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "2027학년도 정수장학회 장학생 선발 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12769/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": "지원 기간 졸업 시까지 최대 6학기 신청 마감 2027. 1. 10.( 일) 22:59 까지 신청 방법 ON국민 → 포털 → 학생서비스 → 장학",
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "2027년 우양재단(마루/나래/다솜) 신규 장학생 모집(~1/15)",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12763/view.do?currentPageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "국민대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
   {
    "title": "기타 2026학년도 2학기 창업장학금 지원 안내 2026.12.21 기업가정신창업허브 송혜주",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12758/view.do?currentPageNo=1",
@@ -325,60 +343,6 @@
    "school": "국민대학교",
    "campus": "",
    "foundAt": "2026-10-26"
-  },
-  {
-   "title": "2026년 한국선원복지고용센터 선원가족 장학생 모집 공고 (~10/30 기간 연장)",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12532/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2026학년도 2학기 주거안정장학금 오리엔테이션 및 서약서, 지급요청서 작성 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12527/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": "제출 기한 : 2026.10.25.(일) ★ 온라인 서약서 상기 기한 내에 미제출자의 경우 9월분 주거안정장학금 지급 불가 4. 지급요청서 작성",
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2026년 2학기 푸른등대 기부장학금(2차) 신규장학생 선발안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12526/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2027년도 한국지도자육성장학재단 신규장학생 선발 공고(리더십 활동 유경험자 또는 각종 대회 수상자 우대)",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12524/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": "마감: 2026 년 10 월 28일(22:59까지) ㅇ 신청방법: ON 국민 - 포털 - 학생서비스 - 장학정보 - 장학신청 ㅇ 제출하는 서류들",
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2026학년도 하반기 인석장학회 인석장학금 지원신청",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12517/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2026년 2학기 (재)거창군장학회 거창군 지역출신 대학생 등록금 지원사업 신청 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12506/view.do?currentPageNo=1",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "국민대학교",
-   "campus": "",
-   "foundAt": "2026-10-23"
   }
  ]
 }

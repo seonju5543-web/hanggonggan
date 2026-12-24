@@ -1,7 +1,86 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "[채용공고] 2026년도 제15회 계약직원 경력경쟁채용 서류전형 합격자 및...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71423",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[채용공고] 2026년도 제4회 전남대학교 특성화지방대학(글로컬대학) 사업...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71422",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[채용공고] 2026년도 제14회 계약직원(사무원) 경력경쟁채용시험 최종합...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71418",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[모집공고] 2026 전남대학교 송년음악회 참석 신청 및 연말 메시지 ...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71410",
+   "postedAt": "2026-12-23",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/33750603ea4f8cab.webp"
+  },
+  {
+   "title": "[취업정보] 2026 지역 문제 해결을 위한 웹 개발 PBL 과정",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71414",
+   "postedAt": "2026-12-23",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/865a7b58acea11dc.webp"
+  },
+  {
+   "title": "[취업정보] 2026 거점형 특화프로그램 미래차 모빌리티 실무역량강화 교육",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71413",
+   "postedAt": "2026-12-23",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/9efd85162872d7bd.webp"
+  },
+  {
+   "title": "[취업정보] [CBS] 기자, 방송기술 엔지니어, 디지털·라디오PD 등 신...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71407",
+   "postedAt": "2026-12-22",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "[취업정보] [에어리퀴드코리아]생산엔지니어/오퍼레이터/물류관리 신입채용(~...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71406",
+   "postedAt": "2026-12-22",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-22"
+  },
   {
    "title": "[학사안내] 2027학년도 1학기 부·복수(연계)·융합전공, 마이크로디그리...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71389",
@@ -329,86 +408,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-12-11"
-  },
-  {
-   "title": "[취업정보] [한국상하수도협회]2026년 제3차 신규직원 채용(~12.15...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71282",
-   "postedAt": "2026-12-10",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[취업정보] [지능형자동차부품진흥원]2026년 5차 직원 채용 공고(~12...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71281",
-   "postedAt": "2026-12-10",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[취업정보] [Keysight Korea]Field Service Engi...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71280",
-   "postedAt": "2026-12-10",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/33f610093b8707d2.webp"
-  },
-  {
-   "title": "[취업정보] [현대오토에버]Program BRIDGE 4기 - `27년 동...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71279",
-   "postedAt": "2026-12-10",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/e79af2611e241c8f.webp"
-  },
-  {
-   "title": "[채용공고] 제4회 서남권공유대학사업단 직원 채용 서류전형 합격자 및 면접...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71266",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[채용공고] 2026년도 제15회 계약직원(영상촬영·제작, 국제교류, 전문...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71265",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[채용공고] 2026년도 제14회 계약직원 경력경쟁채용 서류전형 합격자 및...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71264",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[채용공고] 2026년도 제2회 전남대학교 대학회계직원 경력경쟁채용시험 최...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71263",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
   }
  ]
 }

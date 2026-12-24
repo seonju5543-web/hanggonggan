@@ -1,7 +1,71 @@
 {
  "school": "충북대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "[연구진흥과]충북대학교 교육공무원(조교) 신규 채용 '부서 면접 심사' 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172670&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-23",
+   "kind": "채용",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-23",
+   "desc": "자세한 내용은 첨부 문서를 참고하시기 바랍니다. 감사합니다."
+  },
+  {
+   "title": "2026년도 충북대학교 국제학부연구원(기간제계약직) 공개경쟁채용시험 공고",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172669&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-23",
+   "kind": "채용",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-23",
+   "desc": "붙 임과 같이 공고 합니다. 충북대학교 국제학부장"
+  },
+  {
+   "title": "(2026-11차,12차) 충북대학교 국제교류본부 대학회계 계약직(육아휴직대체인력) 공개경쟁채용시험 공고",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172650&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-23",
+   "kind": "채용",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "충북대학교 체육진흥원(CBNU 스포츠센터) 자체계약직(안내데스크) 공개경쟁채용시험 공고 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172633&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-22",
+   "kind": "채용",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-22",
+   "desc": "붙임과 같이 공고합니다. 기타 자세한 내용은 붙임 공고문을 참조하시기 바랍니다"
+  },
+  {
+   "title": "2026년 공공기관 종합청렴도 평가 결과 공개",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172631&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-21",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-22",
+   "desc": "우리대학 평가 결과 를 다음과 같이 공개합니다. 종합청렴도 2등급 (청렴체감도 2등급, 청렴노력도 2등급(전년대비 ▲2등급)) 충북대학교에서는 앞으로도 청렴한 대학을 만들기 위해 최선을 다할 것을 약속드립니다."
+  },
+  {
+   "title": "2027학년도 법학전문대학원(Law School) 입학전형 합격자 등록금 납부 안내",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172630&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-22",
+   "desc": "□ 납부대상 및 등록금액 ○ 등록금액: 2026학년도 책정금액 기준 수납 후 등록금심의위원회 결정에 따라 2027학년도 증감분 추가 수납 또는 반환"
+  },
   {
    "title": "2027년 1월 각 군 현역병 모집 계획 안내",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172608&pageUnit=10&searchCnd=all&pageIndex=1",
@@ -359,70 +423,6 @@
    "foundAt": "2026-11-27",
    "thumb": "data/news/img/b3c6788eabc01f2a.webp",
    "desc": "2026년 한 해를 마무리하고 다가오는 방학을 알차게 준비할 수 있도록 도서관에서 12월 정기교육을 마련했습니다."
-  },
-  {
-   "title": "충북대학교 컴퓨터정보통신연구소[대학중점연구소] 전임연구원 채용 공고",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171954&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-27",
-   "kind": "채용",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-27",
-   "desc": "충북대학교 컴퓨터정보통신연구소[대학중점연구소] 전임연구원을 아래와 같이 공개 모집하오니 많은 지원 바랍니다."
-  },
-  {
-   "title": "[인문학연구소] 지금 함께 여는 인문학 강연 개최(수정)",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171951&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-26",
-   "kind": "행사",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/19655e7c61c8a9d3.webp",
-   "desc": "안녕하세요, 충북대학교 인문학연구소입니다. 깊어가는 가을, 여섯 분의 교수님과 함께 인문학의 시간을 열어 보려 합니다."
-  },
-  {
-   "title": "2026. 동계 방학 생협 전 매장 아르바이트 채용",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171950&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-26",
-   "kind": "채용",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-27",
-   "desc": "1. 근무기간 : 2026. 12. 21. ~ 2027. 02. 28. 2. 모집직종 및 인원 : 식당 외 00명 근무요일 선불카드 발행 평일(월~금) 선불카드 발행 평일(월~금) 한빛식당 세척 및 퇴식구 담당…"
-  },
-  {
-   "title": "전산실 장비 이전으로 인한 정보 서비스 중단 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171930&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-26",
-   "kind": "생활",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-26"
-  },
-  {
-   "title": "충북대학교 생명윤리심의위원회 표준운영 지침 일부개정지침(안) 행정예고 및 의견수렴",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171909&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-26",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-26",
-   "desc": "충북대학교 생명윤리심의위원회 표준운영 지침 일부개정지침(안)에 대하여 의견을 수렴하고자 하오니, 의견이 있는 경우 12. 1.(화)까지 제출하여 주시기 바랍니다."
-  },
-  {
-   "title": "2026년 하반기 대학회계직원 퇴직포상 추천대상자 공개검증 실시",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171907&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-26",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-26",
-   "desc": "1. 공개검증대상: 장관표창 추천대상자 1명 2. 공개검증기간: 11. 26.(목) ~ 11. 30.(월) 3. 의견제출: 충북대학교 총무과 이소영(이메일 lsy1633@cbnu.ac.kr) ※ 표창 후보자는…"
   }
  ]
 }

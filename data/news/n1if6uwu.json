@@ -1,7 +1,45 @@
 {
  "school": "연세대학교 미래캠퍼스",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "How to Use New Electronic Attendance System(Faculty and Staff)",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/945082/artclView.do",
+   "postedAt": "2026-12-22",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "신규 전자출결시스템 오픈 및 이용 안내 (교원·직원용)",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/945080/artclView.do",
+   "postedAt": "2026-12-22",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-12-22",
+   "desc": "Y-ONE | 교원·직원용 교원 및 직원 여러분께 신규 전자출결시스템 이용 방법을 안내드립니다. 2026학년도 국제동계대학과 겨울 계절제 강좌에 우선 도입하고, 2027학년도 1학기부터 전면 시행합니다."
+  },
+  {
+   "title": "신규 전자출결시스템 오픈 및 이용 안내(학생용)",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/945078/artclView.do",
+   "postedAt": "2026-12-22",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-12-22",
+   "desc": "2026학년도 국제동계대학과 겨울 계절제 강좌를 수강하시는 학생께서는 Y-ONE 연세대학교 앱으로 출석해 주시기 바랍니다. 신규 전자출결시스템은 2027학년도 1학기부터 전면 시행합니다. 안드로이드 설치 아이폰 설치"
+  },
+  {
+   "title": "How to Use New Electronic Attendance System (Y-ONE APP) — Students",
+   "url": "https://www.yonsei.ac.kr/bbs/wj/104/945077/artclView.do",
+   "postedAt": "2026-12-22",
+   "school": "연세대학교 미래캠퍼스",
+   "campus": "",
+   "src": "83c7ba87",
+   "foundAt": "2026-12-22"
+  },
   {
    "title": "일반공지 신규 전자출결시스템 오픈 및 이용 안내(How to Use the New Electronic Attendance System) 신촌/국제",
    "url": "https://www.yonsei.ac.kr/bbs/wj/104/945070/artclView.do",
@@ -211,17 +249,6 @@
    "campus": "",
    "src": "83c7ba87",
    "foundAt": "2026-11-26"
-  },
-  {
-   "title": "일반공지 2026학년도 교육수요 및 교육만족도 조사 안내 신촌/국제",
-   "url": "https://www.yonsei.ac.kr/bbs/wj/104/944703/artclView.do",
-   "postedAt": "2026-11-23",
-   "school": "연세대학교 미래캠퍼스",
-   "campus": "",
-   "src": "83c7ba87",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/2ed476537410db0a.webp",
-   "desc": "안녕하세요. 연세대학교 미래캠퍼스(미래기획처 IR센터)에서는 교육 수요자의 기대와 요구사항 파악 등을 위해 2026학년도 교육수요 및 교육만족도 조사를 진행합니다."
   }
  ]
 }

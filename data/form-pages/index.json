@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -87,20 +87,6 @@
     "srcBytes": 52224,
     "none": true,
     "at": "2026-11-18"
-   }
-  ],
-  "auto-amepagescholarshipnotice-0ywblu5": [
-   {
-    "src": "elig-10zmzq-1.pdf",
-    "srcBytes": 119243,
-    "none": true,
-    "at": "2026-11-20"
-   },
-   {
-    "src": "elig-10zmzq-2.pdf",
-    "srcBytes": 1906185,
-    "none": true,
-    "at": "2026-11-20"
    }
   ],
   "auto-amepagescholarshipnotice-0d1tyil": [
@@ -197,14 +183,6 @@
     "ai": "content|"
    }
   ],
-  "kosaf-2000477008": [
-   {
-    "src": "27년도 MIU장학생 선발계획.hwp",
-    "srcBytes": 83456,
-    "none": true,
-    "at": "2026-12-03"
-   }
-  ],
   "auto-amepagescholarshipnotice-1km4vbn": [
    {
     "src": "elig-4ke61a-1.pdf",
@@ -260,16 +238,6 @@
     "at": "2026-12-04",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "act-17tqmmg": [
-   {
-    "src": "form-1y4cmt-1.docx",
-    "srcBytes": 33404,
-    "none": true,
-    "at": "2026-12-04",
-    "verdict": "wrong",
-    "ai": "mixed|2026학생성공멘토링참여사례공모전참가신청서"
    }
   ],
   "auto-451bnum5233cate0qidx5233": [
@@ -515,14 +483,6 @@
     "ai": "mixed|봉사활동계획서(학생용)"
    }
   ],
-  "kosaf-0609001": [
-   {
-    "src": "공고문 없음.hwp",
-    "srcBytes": 13312,
-    "none": true,
-    "at": "2026-12-09"
-   }
-  ],
   "kosaf-0694001": [
    {
     "src": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
@@ -620,6 +580,14 @@
   ],
   "auto-5menuid100ptabno5siteno2-0dpwe9k": [
    {
+    "src": "elig-1a7cqt-1.pdf",
+    "srcBytes": 570521,
+    "none": true,
+    "at": "2026-12-23",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
     "src": "form-1a7cqt-1.pdf",
     "srcBytes": 4818597,
     "none": true,
@@ -662,15 +630,11 @@
   ],
   "act-1ouowj6": [
    {
-    "file": "act-1ouowj6/1-form-b64z84-1_p6-7.pdf",
-    "name": "공고문 안 신청서 서식 (6~7쪽)",
-    "pages": 2,
-    "bytes": 472554,
     "src": "form-b64z84-1.hwpx",
     "srcBytes": 175484,
-    "srcPages": "6~7",
-    "from": "공고문 서식 쪽 떼기",
-    "at": "2026-12-16",
+    "none": true,
+    "at": "2026-12-22",
+    "verdict": "wrong",
     "ai": "mixed|붙임1-2"
    }
   ],
@@ -733,26 +697,6 @@
     "at": "2026-12-19",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
-   }
-  ],
-  "auto-5menuid100ptabno5siteno2-0wucgq1": [
-   {
-    "src": "elig-wie81s-1.pdf",
-    "srcBytes": 570521,
-    "none": true,
-    "at": "2026-12-20"
-   },
-   {
-    "src": "form-wie81s-1.pdf",
-    "srcBytes": 4853995,
-    "none": true,
-    "at": "2026-12-19"
-   },
-   {
-    "src": "form-wie81s-4.pdf",
-    "srcBytes": 319034,
-    "none": true,
-    "at": "2026-12-19"
    }
   ],
   "auto-jong659275466artclviewdo": [
@@ -876,10 +820,104 @@
   ],
   "auto-5menuid100ptabno5siteno2-06910qc": [
    {
+    "src": "elig-1g88fq-1.pdf",
+    "srcBytes": 570521,
+    "none": true,
+    "at": "2026-12-23",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
     "src": "form-1g88fq-1.pdf",
     "srcBytes": 4818597,
     "none": true,
     "at": "2026-12-22"
+   }
+  ],
+  "auto-amepagescholarshipnotice-0in6l3u": [
+   {
+    "src": "elig-d9da4h-1.pdf",
+    "srcBytes": 61898,
+    "none": true,
+    "at": "2026-12-23",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "kosaf-2701328002": [
+   {
+    "src": "공고문 없음.hwp",
+    "srcBytes": 13312,
+    "none": true,
+    "at": "2026-12-23"
+   }
+  ],
+  "kosaf-2000390001": [
+   {
+    "file": "kosaf-2000390001/1-2027년_제18회_행복영도장학회_장학생_선발_공고문_p9-12.pdf",
+    "name": "공고문 안 신청서 서식 (9~10, 12쪽)",
+    "pages": 3,
+    "bytes": 2417673,
+    "src": "2027년 제18회 행복영도장학회 장학생 선발 공고문.hwpx",
+    "srcBytes": 1009998,
+    "srcPages": "9~10, 12",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-23"
+   }
+  ],
+  "kosaf-2000386004": [
+   {
+    "file": "kosaf-2000386004/1-2027._일반장학생선발_홈페이지_공고_신청서포함_1__p7-11.pdf",
+    "name": "공고문 안 신청서 서식 (7, 9~11쪽)",
+    "pages": 4,
+    "bytes": 739100,
+    "src": "2027. 일반장학생선발 홈페이지 공고(신청서포함) (1).hwp",
+    "srcBytes": 183808,
+    "srcPages": "7, 9~11",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-23"
+   }
+  ],
+  "kosaf-2700012004": [
+   {
+    "src": "1. 2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+    "srcBytes": 61898,
+    "none": true,
+    "at": "2026-12-23"
+   }
+  ],
+  "kosaf-2700012005": [
+   {
+    "src": "2. 2027년 종근당고촌학사 신규 입사생 모집공고 및 FAQ.pdf",
+    "srcBytes": 72775,
+    "none": true,
+    "at": "2026-12-23"
+   }
+  ],
+  "kosaf-2700071011": [
+   {
+    "src": "2027년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 227876,
+    "none": true,
+    "at": "2026-12-23"
+   }
+  ],
+  "auto-q1brddate20261209brdseq8": [
+   {
+    "src": "form-n28v59-2.hwpx",
+    "srcBytes": 15118,
+    "none": true,
+    "at": "2026-12-24",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "act-0tmiu7p": [
+   {
+    "src": "form-17l2y5-1.pdf",
+    "srcBytes": 84695,
+    "none": true,
+    "at": "2026-12-24"
    }
   ]
  }

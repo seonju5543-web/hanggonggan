@@ -1,7 +1,53 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "공통 [아이티센클로잇] 엔터프라이즈분야 영업 추천채용",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323894",
+   "postedAt": "2026-12-24",
+   "postId": "323894",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-24",
+   "desc": "1. 제출방법 ① 추천채용 서류 미래인재센터 이메일 제출 ▶ work_register@khu.ac.kr"
+  },
+  {
+   "title": "공통 2026학년도 신입생 사교육 영향평가 설문조사 실시 안내 ★커피 기프티콘 증정★",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323889",
+   "postedAt": "2026-12-23",
+   "postId": "323889",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-23",
+   "desc": "안녕하세요. 경희대학교 입학처입니다. 본교 대입전형 준비과정에서 사교육의 영향력을 알아보고, 대입 전형을 개선하고자, 설문조사를 실시합니다."
+  },
+  {
+   "title": "서울 [서울C] 2027-1학기 서울C 후마니타스칼리지 교육조교(TA) 모집 공고",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323887",
+   "postedAt": "2026-12-23",
+   "postId": "323887",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-23",
+   "desc": "경희대학교 서울캠퍼스 후마니타스칼리지에서 교육조교 (TA) 를 아래와 같이 모집하오니 많은 지원 부탁드립니다 ."
+  },
+  {
+   "title": "공통 [추천채용] [EK그룹] 영업 / 사이트기획·운영 / 마케팅 / 콘텐츠 개발 / MD / 이러닝 / 글로...",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323884",
+   "postedAt": "2026-12-22",
+   "postId": "323884",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-22"
+  },
   {
    "title": "국제 [펀앤조이 체육교실] 유아체육 강사 및 어린이 행사 운영 신입 추천채용",
    "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323879",
@@ -399,17 +445,6 @@
    "campus": "",
    "src": "a92b27ac",
    "foundAt": "2026-11-25"
-  },
-  {
-   "title": "국제 (~11.27)[Counseling Center (Global)] Focus & Time Mana...",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323624",
-   "postedAt": "2026-11-20",
-   "postId": "323624",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/e07782bd92d8eae6.webp"
   }
  ]
 }

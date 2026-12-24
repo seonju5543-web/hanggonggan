@@ -1,7 +1,90 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "2027학년도 전학·전과 시행 계획 공고",
+   "url": "https://www.jbnu.ac.kr/web/Board/221406/detailView.do",
+   "postedAt": "2026-12-23",
+   "postId": "221406",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-23",
+   "desc": "I. 선발인원 : 3,616명 (2학년 1,287명, 3학년 1,390명, 4학년 939명) II. 전학·전과 사전상담 및 신청"
+  },
+  {
+   "title": "제11기 청년희망단 공개모집 홍보 협조 요청",
+   "url": "https://www.jbnu.ac.kr/web/Board/221374/detailView.do",
+   "postedAt": "2026-12-23",
+   "postId": "221374",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/06a5f82b44ab5d64.webp",
+   "desc": "사무국 총무과 1. 귀 기관의 무궁한 발전을 기원합니다 . 2. 우리시는 「 전주시 청년희망도시 구축을 위한 조례 」 에 의거 청년정책을 발굴하고 제안하는 청년희망단을 구성 · 운영하고 있습니다 . 청년활동 및…"
+  },
+  {
+   "title": "[행복드림] 자기성장 집단상담",
+   "url": "https://www.jbnu.ac.kr/web/Board/221367/detailView.do",
+   "postedAt": "2026-12-23",
+   "postId": "221367",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/d2bed820f38d1cc3.webp",
+   "desc": "● 집단상담이란 - 비슷한 관심을 가진 사람들이 소규모로 모여(10명내외) 1-2명의 전문상담사와 2시간정도의 모임을 갖는 상담과정입니다."
+  },
+  {
+   "title": "[취업진로지원과] 2026학년도 동기 계절수업 취업교과목(취업실전1/2/3) 수강생 추가모집 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221366/detailView.do",
+   "postedAt": "2026-12-23",
+   "postId": "221366",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-23",
+   "desc": "2026학년도 동기 계절수업 취업교과목(취업실전1/2/3) 수강생 추가모집을 다음과 같이 안내하오니, 붙임의 강의계획서를 참고하시어 신청 바랍니다."
+  },
+  {
+   "title": "2026학년도 2학기 성적 열람 및 정정 기간 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221338/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221338",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22"
+  },
+  {
+   "title": "2026학년도 전기(2027.2월) 졸업예정자 중 다전공신청자의 학점 중복인정 신청 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221336/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221336",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22",
+   "desc": "다전공 ( 부전공 , 복수․연계․융합전공 ) 이수 활성화를 위해 학점 중복인정 신청을 받고자 하니, 대상자가 누락되지않도록 철저를 기해주시기 바랍니다."
+  },
+  {
+   "title": "전북 AI-로컬페스타 콘텐츠개발사업(2차년도) 성과발표회 개최 안내 : 전북 지역 설화 기반 AI 영상 제작 전시[2026.12.23~12.24]",
+   "url": "https://www.jbnu.ac.kr/web/Board/221335/detailView.do",
+   "postedAt": "2026-12-22",
+   "postId": "221335",
+   "kind": "행사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-22",
+   "thumb": "data/news/img/de82e5d5f12cff36.webp"
+  },
   {
    "title": "전북대학교 의대5호관 신축 설계 제안공모 공고",
    "url": "https://www.jbnu.ac.kr/web/Board/221325/detailView.do",
@@ -384,85 +467,6 @@
    "foundAt": "2026-12-10",
    "thumb": "data/news/img/0d574edab0a87646.webp",
    "desc": "전북대학교 심리학과 및 심리코칭연구소에서 다음과 같이 2026 유학생 심리지원 프로그램을 운영 하고 있습니다. 유학생 심리건강 스크리닝 검사는 상시 운영 중입니다."
-  },
-  {
-   "title": "[평생교육원] 찾아가는 평생교육강좌 수강생 모집(2026-겨울학기 1~2월)",
-   "url": "https://www.jbnu.ac.kr/web/Board/220912/detailView.do",
-   "postedAt": "2026-12-10",
-   "postId": "220912",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/78401dee7f15ab0e.webp"
-  },
-  {
-   "title": "[취업진로지원과] 전북대학교 온라인 취업 지원 시스템 이용 안내(종합)",
-   "url": "https://www.jbnu.ac.kr/web/Board/220903/detailView.do",
-   "postedAt": "2026-12-10",
-   "postId": "220903",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "desc": "전북대학교 취업진로지원과에서는 재학생 및 졸업생분들의 취업 준비를 위해 다양한 온라인 취업지원 서비스를 제공하고 있으니 많은 관심과 활용 바랍니다."
-  },
-  {
-   "title": "[한국장애인고용공단] 체험형 청년인턴(기간제근로자- 보조공학 상담.평가분야, 설계분야 ) 채용안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220892/detailView.do",
-   "postedAt": "2026-12-09",
-   "postId": "220892",
-   "kind": "채용",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "desc": "한국장애인고용공단 보조공학센터 기간제 근로자 ( 체험형 청년인턴 ) 채용을 아래와 안내합니다."
-  },
-  {
-   "title": "2026학년도 2학기 대학생청소년교육지원사업 학기당 최대 활동시간 변경 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220884/detailView.do",
-   "postedAt": "2026-12-09",
-   "postId": "220884",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "desc": "- 2학기 최대 활동시간 : 400시간 - 활동기간: 2027. 1. 31.(일)까지 ※ 예산 사정에 따라 활동종료일은 변경될 수 있음 * 일괄 변경 처리 완료, 별도 신청 필요 없으며 시스템 오류는 대학에서 답변…"
-  },
-  {
-   "title": "[AIX-PBL센터] 2026학년도 2학기 AIX-PBL 수업 참여자 만족도 조사 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220872/detailView.do",
-   "postedAt": "2026-12-09",
-   "postId": "220872",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "desc": "교육혁신본부 교육혁신부 안녕하세요, 국립대학육성사업 AIX-PBL센터입니다. 2026학년도 2학기 AIX-PBL 교과목의 운영 성과를 점검하고 더 나은 수업 지원 방안을 마련하기 위해 만족도 조사를 진행합니다."
-  },
-  {
-   "title": "2027학년도 1학기 학사과정 재입학 시행 공고",
-   "url": "https://www.jbnu.ac.kr/web/Board/220829/detailView.do",
-   "postedAt": "2026-12-08",
-   "postId": "220829",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-08"
-  },
-  {
-   "title": "[홍보] 전북국제협력진흥원 <국제기구 인턴십 2026 성과공유회 & 2027 사업설명회 개최 안내>",
-   "url": "https://www.jbnu.ac.kr/web/Board/220827/detailView.do",
-   "postedAt": "2026-12-08",
-   "postId": "220827",
-   "kind": "행사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-08",
-   "desc": "국제기구 인턴십과 국제개발협력 분야 진로에 관심 있는 여러분을 초대합니다! 🙌 2026년 국제기구 인턴들의 생생한 경험담부터 2027년 인턴십 사업 정보, 국제개발협력(ODA) 분야 진로 특강까지 한자리에서…",
-   "thumb": "data/news/img/785d60394954d62a.webp"
   }
  ]
 }

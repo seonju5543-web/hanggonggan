@@ -1,7 +1,50 @@
 {
  "school": "상명대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "무용예술전공 김지안 교수, 2026 한국무용학회 학술대상 '최청자 학술상' 수상",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=771412&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-24",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-24",
+   "thumb": "data/news/img/5f905793dcbbe404.webp",
+   "desc": "우리 대학 무용예술전공 김지안 교수가 지난 21일 개최된 ‘2026 한국무용학회 정기총회 및 송년의 밤’ 시상식에서 학술대상인 ‘최청자 학술상’을 수상했다."
+  },
+  {
+   "title": "㈜코드프레소·㈜클레온과 교류협력협약 체결... 산학 기반 AI 인재 양성 속도",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=771390&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-24",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-24",
+   "desc": "우리 대학은 지난 23일 오후 서울캠퍼스에서 ㈜코드프레소(대표 이동훈), ㈜클레온(대표 진승혁)과 교류협력협약(MOU)을 각각 체결하고 산학 기반 AI 인재 발굴에 박차를 가한다."
+  },
+  {
+   "title": "㈜아하와 교류협력협약 체결... 에듀테크 협력 확대",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=771344&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/2abe536d99409157.webp",
+   "desc": "우리 대학은 23일 오전 서울캠퍼스에서 ㈜아하(AHA, 회장 구기도)와 교류협력협약(MOU)을 체결하고 에듀테크 협력 확대에 속도를 올렸다."
+  },
+  {
+   "title": "한국언어문화전공, 윤동주 시를 AI디지털 시화로 재해석한 특별전 성료",
+   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=771328&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "school": "상명대학교",
+   "campus": "",
+   "src": "f8a29ec6",
+   "foundAt": "2026-12-23",
+   "thumb": "data/news/img/86cbe042cd89d010.webp",
+   "desc": "한국언어문화전공이 지난 21일 ‘문학의집·서울’ 산림문학관에서 열린 제6차 ‘윤동주 시를 읽는 밤’ 국제청년학술포럼에 참여해 특별강연과 학생 발표, AI 디지털 시화 특별전을 선보였다."
+  },
   {
    "title": "그린화학공학과·건설환경의생명공학과 학생, 충남 친화형 PILOT 프로그램 최우수상 수상",
    "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=771276&article.offset=0&articleLimit=10",
@@ -242,28 +285,6 @@
    "foundAt": "2026-11-24",
    "thumb": "data/news/img/4e5a6e21804243a4.webp",
    "desc": "우리 대학 글로벌인문사회융합연구사업단(연구책임자 최경근 경영대학원 교수)이 경영대학원 피트니스 MBA, 한국피트니스산업협회와 함께 산·학·연 연구 성과공유회를 성공적으로 개최했다."
-  },
-  {
-   "title": "상명대 교수진, 충남 AI 화재예방 정책 연구에 힘 보탠다",
-   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770551&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-23",
-   "school": "상명대학교",
-   "campus": "",
-   "src": "f8a29ec6",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/03e93838964934da.webp",
-   "desc": "상명대 천안캠퍼스가 충남 AI화재예방 정책 논의의 장이 되었다. 충남도의회 '충남 화재 예방을 위한 AI시스템 활용 방안 연구모임(대표 정근수 의원)은 지난 20일 우리대학 천안캠퍼스에서 제3차 회의를 열고 '충남…"
-  },
-  {
-   "title": "마스코트 데뷔 5주년 기념 ‘수뭉이의 다섯돌’ 이벤트 진행",
-   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770548&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-23",
-   "school": "상명대학교",
-   "campus": "",
-   "src": "f8a29ec6",
-   "foundAt": "2026-11-23",
-   "desc": "우리 대학은 공식 마스코트 ‘수뭉이’의 데뷔 5주년을 맞아 온·오프라인 연계 이벤트 ‘수뭉이의 다섯돌’을 진행한다.",
-   "thumb": "data/news/img/02ffcbe37f294d26.webp"
   }
  ]
 }

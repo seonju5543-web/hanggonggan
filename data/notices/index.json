@@ -1,127 +1,43 @@
 {
  "note": "학교별 실시간 공고 파일 색인. 앱은 noticeFileKey 로 자기 파일을 바로 찾아가고, 그 파일이 없을 때 옛 data/notices.json 을 받을지 말지를 이 색인으로 판단한다(match-engine.js noticeFallbackNeeded). 사람이 어느 파일이 어느 학교인지 보는 데도 쓴다.",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "schools": 44,
  "files": {
-  "경희대학교": {
-   "file": "n1w4hprp.json",
-   "count": 42
-  },
-  "중앙대학교": {
-   "file": "n1iz3lr8.json",
+  "상명대학교": {
+   "file": "n1ozjjw8.json",
    "count": 44
-  },
-  "동국대학교": {
-   "file": "n1or8oiw.json",
-   "count": 59
   },
   "서울시립대학교": {
    "file": "n1au199v.json",
-   "count": 31
+   "count": 27
   },
-  "서울교육대학교": {
-   "file": "n18ebv4b.json",
-   "count": 12
-  },
-  "부산대학교": {
-   "file": "n13zozby.json",
-   "count": 10
-  },
-  "상명대학교": {
-   "file": "n1ozjjw8.json",
-   "count": 43
-  },
-  "한국외국어대학교": {
-   "file": "n19cz03g.json",
-   "count": 60
-  },
-  "서울대학교": {
-   "file": "nsgh1oi.json",
-   "count": 34
-  },
-  "연세대학교": {
-   "file": "nz3ew5y.json",
-   "count": 51
-  },
-  "연세대학교 미래캠퍼스": {
-   "file": "n1if6uwu.json",
-   "count": 26
-  },
-  "광운대학교": {
-   "file": "n6xhy7d.json",
-   "count": 32
-  },
-  "충남대학교": {
-   "file": "nl1xm19.json",
-   "count": 20
-  },
-  "충북대학교": {
-   "file": "n16l2078.json",
+  "고려대학교 세종캠퍼스": {
+   "file": "n1ch7t87.json",
    "count": 21
-  },
-  "고려대학교": {
-   "file": "n1lw6ycq.json",
-   "count": 37
-  },
-  "국민대학교": {
-   "file": "n1tasrsl.json",
-   "count": 42
-  },
-  "전북대학교": {
-   "file": "ncuyr4z.json",
-   "count": 18
-  },
-  "전남대학교": {
-   "file": "nwqmwga.json",
-   "count": 41
-  },
-  "강원대학교": {
-   "file": "nlzhvsh.json",
-   "count": 45
-  },
-  "계명대학교": {
-   "file": "n1nel147.json",
-   "count": 44
   },
   "서강대학교": {
    "file": "n14n199r.json",
-   "count": 44
+   "count": 45
   },
   "성균관대학교": {
    "file": "n1x6ubj9.json",
-   "count": 52
-  },
-  "건국대학교": {
-   "file": "nmpm6i7.json",
-   "count": 45
-  },
-  "홍익대학교": {
-   "file": "nv8pha4.json",
-   "count": 24
-  },
-  "명지대학교": {
-   "file": "ntyl0r5.json",
-   "count": 21
+   "count": 50
   },
   "가천대학교": {
    "file": "nzzc8bm.json",
    "count": 46
   },
+  "국민대학교": {
+   "file": "n1tasrsl.json",
+   "count": 38
+  },
   "숭실대학교": {
    "file": "nmljo8t.json",
-   "count": 41
-  },
-  "이화여자대학교": {
-   "file": "n1tk2q9m.json",
-   "count": 50
+   "count": 40
   },
   "가톨릭대학교": {
    "file": "n174lvh5.json",
    "count": 27
-  },
-  "한국항공대학교": {
-   "file": "n1as48ix.json",
-   "count": 18
   },
   "경기대학교": {
    "file": "ntxxf09.json",
@@ -131,45 +47,129 @@
    "file": "n14kv35j.json",
    "count": 60
   },
+  "충남대학교": {
+   "file": "nl1xm19.json",
+   "count": 16
+  },
   "부경대학교": {
    "file": "n1nesasz.json",
-   "count": 12
-  },
-  "고려대학교 세종캠퍼스": {
-   "file": "n1ch7t87.json",
-   "count": 22
-  },
-  "인하대학교": {
-   "file": "nkeh7pq.json",
-   "count": 48
-  },
-  "한국방송통신대학교": {
-   "file": "n1uf7bji.json",
    "count": 14
+  },
+  "강원대학교": {
+   "file": "nlzhvsh.json",
+   "count": 42
+  },
+  "한국외국어대학교": {
+   "file": "n19cz03g.json",
+   "count": 59
+  },
+  "연세대학교": {
+   "file": "nz3ew5y.json",
+   "count": 52
+  },
+  "중앙대학교": {
+   "file": "n1iz3lr8.json",
+   "count": 44
+  },
+  "고려대학교": {
+   "file": "n1lw6ycq.json",
+   "count": 37
+  },
+  "서울대학교": {
+   "file": "nsgh1oi.json",
+   "count": 27
+  },
+  "건국대학교": {
+   "file": "nmpm6i7.json",
+   "count": 41
+  },
+  "광운대학교": {
+   "file": "n6xhy7d.json",
+   "count": 30
+  },
+  "명지대학교": {
+   "file": "ntyl0r5.json",
+   "count": 23
   },
   "경북대학교": {
    "file": "nf097dk.json",
-   "count": 25
+   "count": 24
   },
-  "동국대학교 WISE캠퍼스": {
-   "file": "n2we95k.json",
-   "count": 18
-  },
-  "숙명여자대학교": {
-   "file": "n1a4mxa4.json",
-   "count": 2
+  "동국대학교": {
+   "file": "n1or8oiw.json",
+   "count": 48
   },
   "세종대학교": {
    "file": "n1mo5fbn.json",
    "count": 10
   },
+  "인하대학교": {
+   "file": "nkeh7pq.json",
+   "count": 44
+  },
+  "한국방송통신대학교": {
+   "file": "n1uf7bji.json",
+   "count": 14
+  },
   "영남대학교": {
    "file": "n12kfbyt.json",
-   "count": 18
+   "count": 16
+  },
+  "전북대학교": {
+   "file": "ncuyr4z.json",
+   "count": 17
+  },
+  "전남대학교": {
+   "file": "nwqmwga.json",
+   "count": 37
+  },
+  "경희대학교": {
+   "file": "n1w4hprp.json",
+   "count": 41
+  },
+  "서울교육대학교": {
+   "file": "n18ebv4b.json",
+   "count": 13
+  },
+  "연세대학교 미래캠퍼스": {
+   "file": "n1if6uwu.json",
+   "count": 22
+  },
+  "홍익대학교": {
+   "file": "nv8pha4.json",
+   "count": 20
+  },
+  "부산대학교": {
+   "file": "n13zozby.json",
+   "count": 8
+  },
+  "충북대학교": {
+   "file": "n16l2078.json",
+   "count": 19
+  },
+  "계명대학교": {
+   "file": "n1nel147.json",
+   "count": 44
+  },
+  "이화여자대학교": {
+   "file": "n1tk2q9m.json",
+   "count": 38
+  },
+  "한국항공대학교": {
+   "file": "n1as48ix.json",
+   "count": 14
+  },
+  "동국대학교 WISE캠퍼스": {
+   "file": "n2we95k.json",
+   "count": 14
+  },
+  "숙명여자대학교": {
+   "file": "n1a4mxa4.json",
+   "count": 2
   },
   "조선대학교": {
    "file": "n1qr99q6.json",
-   "count": 22
+   "count": 19
   },
   "성신여자대학교": {
    "file": "n1apcl15.json",

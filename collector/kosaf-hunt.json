@@ -1,19 +1,8 @@
 {
  "v": 1,
  "note": "층2 재단 장학금의 개별 공고 후보 — 로봇(collector/kosaf-hunt.mjs)이 재단 홈페이지를 뒤져 적는다. 사람 후보 파일(link-candidates.json)과 같은 줄 꼴. 원문 링크 확인 로봇이 학생처럼 열어 확인한 것만 앱(data/link-check.json fix)에 실린다. 손으로 고치지 말 것 — 다음 실행이 다시 쓴다.",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-25",
  "items": [
-  {
-   "target": {
-    "ds": "kosaf",
-    "key": "2000477008"
-   },
-   "board": "https://www.asanfoundation.or.kr/af/library/bbs/afLibraryPhotoBbsList.do",
-   "source": "board",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-01",
-   "note": "게시판처럼 보이는 쪽(공고 3건 · 글 줄 12) — 확인 로봇이 목록을 다시 읽어 고른다"
-  },
   {
    "target": {
     "ds": "kosaf",
@@ -38,36 +27,6 @@
    "also": [
     "2700838003"
    ]
-  },
-  {
-   "target": {
-    "ds": "kosaf",
-    "key": "2700071011"
-   },
-   "board": "https://www.ycsf.or.kr/open/notice/list.html",
-   "source": "board",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-22",
-   "note": "게시판처럼 보이는 쪽(공고 0건 · 글 줄 15) — 확인 로봇이 목록을 다시 읽어 고른다",
-   "also": [
-    "2700071007",
-    "2700071008",
-    "2700071009",
-    "2700071010"
-   ]
-  },
-  {
-   "target": {
-    "ds": "kosaf",
-    "key": "2000390001"
-   },
-   "url": "https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view",
-   "title": "(재)행복영도장학회 2027년 제18회 장학생 선발 공고",
-   "source": "search",
-   "query": "2027년 제18회 행복영도장학회 장학생 선발",
-   "by": "로봇(층2 글 사냥꾼)",
-   "addedAt": "2026-12-22",
-   "note": "네이버 검색에서 고름 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1"
   }
  ]
 }

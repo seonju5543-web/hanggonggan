@@ -1,7 +1,79 @@
 {
  "school": "상명대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "[국립국제교육원] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 일정 변경 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771415&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임_1)_2027-2028_헝가리_정부초청_장학생_모집요강_한국_지원자_안내(수정)_접수기한_연장[2].zip",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771415&attachNo=565242"
+    }
+   ],
+   "deadlineHint": "접수기한_연장[2].zip [국립국제교육원] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 일정 변경",
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "2027년 우양재단 신규 장학생 모집 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771345&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[공문] 2027년 우양재단 신규 장학생(마루ㆍ나래ㆍ다솜) 모집 협조 요청.pdf",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565213"
+    },
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565214"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565215"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771345&attachNo=565216"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "2026학년도 2학기 디딤돌(국가II) 장학금 지급 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771353&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "2027년 종근당 고촌재단 생활비 장학생 모집 공고",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771327&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "1. 2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771327&attachNo=565200"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
+  {
+   "title": "[학생복지팀] 2026-2학기 디딤돌(국가II) 장학금 지급 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771340&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-23"
+  },
   {
    "title": "[국립국제교육원] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 안내",
    "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771310&article.offset=0&articleLimit=10",
@@ -614,47 +686,6 @@
    "school": "상명대학교",
    "campus": "",
    "foundAt": "2026-10-27"
-  },
-  {
-   "title": "[학생복지팀] 한국장학재단 2026년 2학기 국가장학금Ⅰ유형(다자녀 포함) 지급 안내_재단 10월 8일 지급실행분",
-   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=769665&article.offset=0&articleLimit=10",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "상명대학교",
-   "campus": "",
-   "foundAt": "2026-10-24"
-  },
-  {
-   "title": "2026년 2학기 푸른등대 기부장학금(2차) 신규장학생 선발 안내",
-   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=769662&article.offset=0&articleLimit=10",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "상명대학교",
-   "campus": "",
-   "foundAt": "2026-10-24"
-  },
-  {
-   "title": "[학생복지팀(천안)] 2026년 2학기 푸른등대 기부장학금 2차 신청 안내",
-   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=769659&article.offset=0&articleLimit=10",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "상명대학교",
-   "campus": "",
-   "foundAt": "2026-10-24"
-  },
-  {
-   "title": "[한국고등교육재단] 인재림 제7기 장학생 선발 안내",
-   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=769580&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "[한국고등교육재단]_인재림_제7기_장학생_선발_모집_요강.docx",
-     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=769580&attachNo=563081"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "상명대학교",
-   "campus": "",
-   "foundAt": "2026-10-24"
   }
  ]
 }

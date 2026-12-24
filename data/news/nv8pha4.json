@@ -1,7 +1,17 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "\"홍익대학교 AI 활용 윤리 가이드라인\" 배포 안내",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161916&noCat=500",
+   "postedAt": "2026-12-23",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-23",
+   "desc": "교육부의 대학별 AI 활용 윤리 지침 마련 권고 및 2027학년도 지침 적용 협조 요청에 따라 붙임과 같이 \"홍익대학교 AI 활용 윤리 가이드라인\"을 마련하여 배포하오니 학생께서는 수업 수강에 활용해주시기 바랍니다."
+  },
   {
    "title": "[세종캠퍼스] 2026학년도 전기(2027년 2월) 졸업예정자 전공명 선택 안내(2차)",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161834&noCat=500",
@@ -374,28 +384,6 @@
    "src": "9c41077f",
    "foundAt": "2026-11-24",
    "desc": "학생활동 대학입학담당자 기간은 2026.12.5(토)~2026.12.6(일) 입니다. 아침, 점심식사 제공 및 봉사시간 부여되오니 많은 참여 바랍니다. 양일간 참여도 가능합니다!"
-  },
-  {
-   "title": "2026학년도 동계계절학기 학점교류 신청 안내 (서울과학기술대학교)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160671&noCat=500",
-   "postedAt": "2026-11-23",
-   "kind": "학사",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-23",
-   "desc": "2026학년도 동계계절학기에 서울과학기술대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
-  },
-  {
-   "title": "[세종/취업진로지원센터] 2026년 12월 취업(진로) 온라인 1:1 집중컨설팅 일정 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160667&noCat=32",
-   "postedAt": "2026-11-23",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/4e77efa69400a8f5.webp",
-   "desc": "▶ 신청방법 - 아래 URL을 눌러 구글캘린더 직접 예약 ★ 전체계열 : https://calendar.app.google/BGM4RWsH4XjAnpPd9 ★ 공학계열:…"
   }
  ]
 }

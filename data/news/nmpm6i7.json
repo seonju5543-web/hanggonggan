@@ -1,7 +1,28 @@
 {
  "school": "건국대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "2027학년도 1학기 재입학 안내",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1215544/artclView.do",
+   "postedAt": "2026-12-23",
+   "school": "건국대학교",
+   "campus": "",
+   "src": "dc15d670",
+   "foundAt": "2026-12-23",
+   "desc": "○ 학교 홈페이지 → 학사안내 → 학적 → 재입학"
+  },
+  {
+   "title": "2027학년도 1학기 심화·다·부·연계·융합전공 신청 및 포기(전환) 안내",
+   "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1215504/artclView.do",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "건국대학교",
+   "campus": "",
+   "src": "dc15d670",
+   "foundAt": "2026-12-22",
+   "desc": "※ 실감미디어공학·실감미디어콘텐츠·에코스마트시티 융합전공은 2027학년도 1학기 신규 선발 여부 확정 후 별도 안내 예정"
+  },
   {
    "title": "2027학년도 1학기 휴학 및 복학 개시 안내",
    "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1215091/artclView.do",
@@ -130,17 +151,6 @@
    "foundAt": "2026-11-25",
    "thumb": "data/news/img/706eab2ad1a210a9.webp",
    "desc": "교무처 학사팀에서는 학생이 직접 설계한 프로젝트를 한 학기 동안 수행하고 그 결과를 학점으로 인정받는 자기설계학기제 ( 드림학기제 ) 참여 학생을 모집합니다 ."
-  },
-  {
-   "title": "2026학년도 동계 계절학기 수업료 납부(등록) 안내",
-   "url": "https://www.konkuk.ac.kr/bbs/konkuk/234/1212664/artclView.do",
-   "postedAt": "2026-11-23",
-   "kind": "학사",
-   "school": "건국대학교",
-   "campus": "",
-   "src": "dc15d670",
-   "foundAt": "2026-11-23",
-   "desc": "1. 납부 안내 납부기간 고지서조회 -포탈 ‘학사행정&rarr;등록&rarr;등록관련 출력&rarr;고지서출력’ 납부 기간 -납부 기간 이후 수업료 납부 불가 납부방법 가상계좌 -등록금 고지서에 기재된 개인…"
   }
  ]
 }

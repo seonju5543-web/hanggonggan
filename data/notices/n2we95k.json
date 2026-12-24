@@ -1,6 +1,6 @@
 {
  "school": "동국대학교 WISE캠퍼스",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
   {
    "title": "2026년 기회균형 대상자 장학금 신청 안내(1인당 100만원 생활비 장학/~12.20.(일) 까지 신청)",
@@ -179,52 +179,6 @@
    "school": "동국대학교 WISE캠퍼스",
    "campus": "",
    "foundAt": "2026-10-28"
-  },
-  {
-   "title": "2026-2학기 주거안정장학 설명회 개최 안내",
-   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/520931",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "[한국장학재단] 2026-2학기 푸른등대 기부장학금 2차 신청 안내",
-   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/520915",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "[한국장학재단] 중소기업 취업연계 장학생 기업탐방 모집 안내",
-   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/520914",
-   "attachments": [
-    {
-     "name": "붙임3. 개인정보 수집·이용 및 제3자 제공 동의서.pdf",
-     "url": "https://wise.dongguk.ac.kr/cmmn/fileDown.do?filename=%EB%B6%99%EC%9E%843.%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%88%98%EC%A7%91%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%B0%8F%20%EC%A0%9C3%EC%9E%90%20%EC%A0%9C%EA%B3%B5%20%EB%8F%99%EC%9D%98%EC%84%9C.pdf&filepath=/files/article/servicenotice/520914/&filerealname=5B728EDF7427413393CBFB3F430712FB.pdf"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-23"
-  },
-  {
-   "title": "2026학년도 2학기 주거안정장학금 선발 결과 및 서약서 제출 안내",
-   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/520882",
-   "attachments": [
-    {
-     "name": "붙임1.+장학생+서약서+매뉴얼.pdf",
-     "url": "https://wise.dongguk.ac.kr/cmmn/fileDown.do?filename=%EB%B6%99%EC%9E%841.%2B%EC%9E%A5%ED%95%99%EC%83%9D%2B%EC%84%9C%EC%95%BD%EC%84%9C%2B%EB%A7%A4%EB%89%B4%EC%96%BC.pdf&filepath=/files/article/servicenotice/520882/&filerealname=9550FB31AEBE4835B1AFDFB0D05F8C58.pdf"
-    }
-   ],
-   "deadlineHint": "제출기한 : ~ 2026.10.27.( 화 ) 까지 * 서약서 미제출 시 장학금 지급 대상에서 제외함 4. 제출방법 : 한국장학재단 홈페이지 >",
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-23"
   }
  ]
 }

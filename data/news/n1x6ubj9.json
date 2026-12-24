@@ -1,7 +1,125 @@
 {
  "school": "성균관대학교",
- "updatedAt": "2026-12-22",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "✨성균인들이 뽑는 '2027 올해의 인성가언'✨",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143112&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-24",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-24",
+   "thumb": "data/news/img/9a4d4f93d7b793ce.webp",
+   "desc": "안녕하십니까? 성균인성교육센터입니다. 성균인성교육센터에서 선정한 아래 고전명구 5구절 중 다가오는 2027년 한 해를 대표할 수 있는 <올해의 인성가언>에 대한 설문조사를 하려고 합니다."
+  },
+  {
+   "title": "2027학년도 1학기 대학생 연합생활관 신규 입주자 선발 안내 (~12/29 오전10시)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143088&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "kind": "생활",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-23",
+   "desc": "한국장학재단에서 운영하는 2027학년도 1학기 대학생 연합생활관 (경기도 고양시 소재 기숙사) 입사를 희망하는 경우, 아래 내용을 참고하여 신청하여 주시기 바랍니다."
+  },
+  {
+   "title": "성균관대학교 소프트웨어융합대학 자체계약직원 채용(~12월31일 15:00)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143081&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-23",
+   "desc": "정보통신/소프트웨어/공과대학행정실 성균관대학교 소프트웨어융합대학 자체계약직원을 다음과 같이 모집하오니 관심 있는 분의 많은 지원바랍니다."
+  },
+  {
+   "title": "★커피 기프티콘 지급★ 국가 수준 AI 활용 실태조사 체계 구축 예비조사",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143084&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-23",
+   "desc": "성균관대학교 교육과미래연구소에서 「국가 수준 생성형 AI 활용 실태조사 체계 구축」예비조사에 참여해 주실 대학 구성원을 모집합니다."
+  },
+  {
+   "title": "[채용/모집] 성균관대학교 정보및지능시스템 연구실 연구비 관리 행정직원 채용 공고",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143077&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-23",
+   "desc": "성균관대학교 소프트웨어학과 정보 및 지능시스템 연구실 제반 업무를 담당할 행정직원을 아래와 같이 모집하오니 관심 있는 분의 많은 지원 바랍니다."
+  },
+  {
+   "title": "(자)1398피트니스센터 1월등록",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143073&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-23",
+   "desc": "활기찬 삶의 계획속에서 자신의 건강에 관심을 갖고 하루30분 운동은 어떠신지요? 자연과학캠퍼스 학내 구성원들이 언제,어디서나 등록을 할 수 있도록 킹고 포털을 통한 1398피트니스센터 1월 등록방법을 다음과 같이…"
+  },
+  {
+   "title": "2027학년도 1학기 휴학/복학/재입학 신청 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143067&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-23",
+   "desc": "2027-1학기 초과학기 등록 예정자는 개강 전 일반휴학 신청이 불가하며, 3.2(화)~3.5(금) 기간동안 신청해야 합니다."
+  },
+  {
+   "title": "[입학처] 2027학년도 편입학 필답 시험 교통 통제 단기근로(아르바이트) 모집",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143056&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-22",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-22",
+   "desc": "1. 모집인원: 00명 2. 지원 자격: 본교 학사과정 재학생 또는 휴학생으로 시험 당일 조기 출근 가능한 자"
+  },
+  {
+   "title": "체력증진센터 임시직원 채용",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143055&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-22",
+   "kind": "채용",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-22",
+   "desc": "우리대학 체력증진센터에서 근무할 임시직원(육아휴직대체)을 아래와 같이 채용하고자 하오니 많은 지원 바랍니다."
+  },
+  {
+   "title": "성균관대학교 인공지능대학원지원사업 행정인력 모집(~12/30(수))",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143053&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-22",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-22",
+   "desc": "성균관대학교(자연과학캠퍼스) 인공지능대학원지원사업(인공지능학과)의 운영을 함께 이끌어 갈 구성원을 다음과 같이 모집하오니 많은 관심과 지원을 바랍니다. (연구책임자 이지형) <인공지능대학원지원사업 소개>"
+  },
+  {
+   "title": "[바이오융합연계전공] 복수전공 학생 모집 (2026.12.21.(월) ~ 12.29.(화))",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143051&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-22",
+   "kind": "학사",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-22",
+   "desc": "2027학년도 1학기 '바이오융합연계전공' 학생을 아래와 같이 모집하오니, 복수전공을 희망하는 학생들의 많은 신청 바랍니다."
+  },
   {
    "title": "제4회 성균관대학교 동아시아학술원 연구기관 공동학술회의(2027.01.19)",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143041&article.offset=0&articleLimit=10",
@@ -310,125 +428,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-12-11",
    "desc": "보안담당자 최근 학내 웹 서비스를 대상으로 약한 패스워드를 노린 계정 도용 시도가 계속 증가하고 있어, 교내 정보자산을 보호하기 위해, 최소한의 조건을 충족하지 못하는 취약한 패스워드의 이용은 차단할 예정입니다."
-  },
-  {
-   "title": "[산학사업팀] 2026년 G-BRIDGE 사업 전주기 기술이전 사업화 지원 과제 추가 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142768&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-10",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-10",
-   "desc": "2026년 G-대학 창의적 자산 실용화 지원(BRIDGE) 사업의 『전주기 기술이전 사업화 지원 과제』를 다음과 같이 추가 공고하오니, 교내 연구자분들의 많은 신청 바랍니다. 성균관대학교 산학협력단장 Ⅰ. 과제 개요"
-  },
-  {
-   "title": "성균관대학교 심리학과 4단계 BK21 교육연구팀 신진연구인력(박사후연구원, 연구교수) 채용공고",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142759&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-10",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-10",
-   "desc": "성균관대학교 심리학과 4단계 BK21 \"개인-공동체 상호 기능증진을 위한 심리학 전문인재 양성 교육연구팀\"에서 아래와 같이 신진연구인력(박사후연구원, 연구교수)을 선발합니다."
-  },
-  {
-   "title": "문화예술미디어융합원 촉탁직원(연구원) 채용 공고",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142748&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-10",
-   "desc": "문화예술미디어융합원 촉탁직원(연구원)을 아래와 같이 채용하고자 하오니 많은 지원 바랍니다."
-  },
-  {
-   "title": "[채용공고] 성균관대학교 배터리학과 학사·행정 담당 직원 모집 (기간제 계약직)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142746&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-10",
-   "desc": "성균관대학교 성균융합원 배터리학과에서 학사 및 학과 행정 업무를 담당할 직원을 모집합니다."
-  },
-  {
-   "title": "[2027학년도 편입학 단기근로(아르바이트) 모집] (~12/16 (수)까지)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142715&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-09",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-09",
-   "desc": "1. 모집인원: 00명 2. 지원 자격: 본교 학사과정 재학생 또는 휴학생 * 수료생 지원 가능, 졸업생 지원 불가, 전일 근무 가능자 우대"
-  },
-  {
-   "title": "[바이오융합연계전공] 복수전공 학생 모집 (2026.12.21.(월) ~ 12.29.(화))",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142727&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-09",
-   "kind": "학사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-09",
-   "desc": "2027학년도 1학기 '바이오융합연계전공' 학생을 아래와 같이 모집하오니, 복수전공을 희망하는 학생들의 많은 신청 바랍니다."
-  },
-  {
-   "title": "[교육혁신팀] 토크쇼 영상 콘텐츠 프리랜서 작가 모집(~12/14)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142709&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-08",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-09",
-   "desc": "디지털교육혁신원 디지털교육혁신원 교육혁신팀에서 다음과 같이 영상콘텐츠 제작을 위한 프리랜서 작가를 모집하오니 많은 지원 부탁드립니다."
-  },
-  {
-   "title": "소셜이노베이션융합전공 BK21 교육연구단 박사후연구원 채용(사회학일반분야, 12월11일(금) 13시)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142678&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-07",
-   "kind": "학사",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-08",
-   "desc": "소셜이노베이션융합전공 성균관대학교 소셜이노베이션융합전공 4단계 BK21「 다중격차 해소와 지속가능한 사회구현을 위한 데이터기반 소셜이노베이션 교육연구단」에서 아래와 같이 박사후연구원을 채용할 예정입니다."
-  },
-  {
-   "title": "대기업 채용 설명 시간이 추가되어 「2026 학생 성과 공유회」접수를 3일 연장 합니다.",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142657&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-07",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-08",
-   "desc": "[2026 인공지능혁신융합대학사업단 산학협력 학생 성과 공유 행사] 관련, 다음과 같이 참여 학생을 모집합니다."
-  },
-  {
-   "title": "[제6회 양자정보과학 겨울학교] 수강생 모집 안내(~12/14)",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142684&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-07",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/32059d4a193f6791.webp",
-   "desc": "양자클라우드지원 한국물리학회와 한국양자정보학회가 주최하고, 양자정보연구지원센터와 고려대학교 주관 양자대학원이 공동 주관으로 진행하는 「제6회 양자정보과학 겨울학교」를 개최합니다."
-  },
-  {
-   "title": "[채용/모집] 성균융합원 바이오메디컬공학 디비젼 행정직원 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142680&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-07",
-   "kind": "채용",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-08",
-   "desc": "성균관대학교 성균융합원 바이오메디컬공학 디비젼(신설)에서 함께 근무할 행정직원을 모집합니다."
   }
  ]
 }

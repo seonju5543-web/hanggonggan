@@ -102,7 +102,7 @@
    "v": 2
   },
   "국민대학교": {
-   "checkedAt": "2026-12-15",
+   "checkedAt": "2026-12-22",
    "counts": {
     "cafe": 52,
     "food": 80,
@@ -112,9 +112,9 @@
    "v": 2
   },
   "숭실대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 52,
+    "cafe": 51,
     "food": 80,
     "bar": 49
    },
@@ -122,17 +122,17 @@
    "v": 2
   },
   "세종대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 76,
+    "cafe": 80,
     "food": 80,
-    "bar": 65
+    "bar": 80
    },
-   "zones": 3,
+   "zones": 4,
    "v": 2
   },
   "이화여자대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -142,9 +142,9 @@
    "v": 2
   },
   "인하대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 32,
+    "cafe": 31,
     "food": 51,
     "bar": 28
    },
@@ -152,27 +152,27 @@
    "v": 2
   },
   "부산대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 36,
+    "cafe": 35,
     "food": 59,
-    "bar": 26
+    "bar": 25
    },
    "zones": 3,
    "v": 2
   },
   "한국항공대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 11,
-    "food": 23,
+    "cafe": 10,
+    "food": 22,
     "bar": 5
    },
    "zones": 3,
    "v": 2
   },
   "경기대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 51,
     "food": 80,
@@ -182,17 +182,17 @@
    "v": 2
   },
   "계명대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 50,
     "food": 80,
-    "bar": 53
+    "bar": 54
    },
    "zones": 4,
    "v": 2
   },
   "서울교육대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 71,
     "food": 80,
@@ -210,21 +210,21 @@
    },
    "zones": 7,
    "v": 2,
-   "triedAt": "2026-12-22",
+   "triedAt": "2026-12-24",
    "why": "줄어듦 194→81"
   },
   "가톨릭대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 75,
     "food": 80,
-    "bar": 66
+    "bar": 67
    },
    "zones": 4,
    "v": 2
   },
   "한국방송통신대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -234,7 +234,7 @@
    "v": 2
   },
   "경북대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 47,
     "food": 60,
@@ -244,9 +244,9 @@
    "v": 2
   },
   "영남대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 40,
+    "cafe": 39,
     "food": 80,
     "bar": 44
    },
@@ -254,7 +254,7 @@
    "v": 2
   },
   "충남대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -264,21 +264,21 @@
    "v": 2
   },
   "전남대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 56,
-    "food": 74,
-    "bar": 55
+    "cafe": 58,
+    "food": 76,
+    "bar": 56
    },
    "zones": 5,
    "v": 2
   },
   "조선대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
-    "cafe": 67,
+    "cafe": 65,
     "food": 80,
-    "bar": 60
+    "bar": 59
    },
    "zones": 5,
    "v": 2
@@ -324,49 +324,49 @@
    "v": 2
   },
   "서울과학기술대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 56
+    "bar": 55
    },
    "zones": 6,
    "v": 2
   },
   "홍익대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 48,
     "food": 80,
-    "bar": 38
+    "bar": 39
    },
    "zones": 3,
    "v": 2
   },
   "전북대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 35,
     "food": 47,
-    "bar": 29
+    "bar": 30
    },
    "zones": 3,
    "v": 2
   },
   "경희대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
-    "cafe": 38,
+    "cafe": 37,
     "food": 56,
-    "bar": 28
+    "bar": 27
    },
    "zones": 3,
    "v": 2
   },
   "한국외국어대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
-    "cafe": 68,
+    "cafe": 67,
     "food": 80,
     "bar": 50
    },
@@ -374,7 +374,7 @@
    "v": 2
   },
   "서울대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 51,
     "food": 80,
@@ -384,7 +384,7 @@
    "v": 2
   },
   "연세대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -394,27 +394,27 @@
    "v": 2
   },
   "고려대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
-    "bar": 62
+    "bar": 59
    },
    "zones": 6,
    "v": 2
   },
   "고려대학교 세종캠퍼스": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 23,
-    "food": 56,
+    "food": 57,
     "bar": 23
    },
    "zones": 2,
    "v": 2
   },
   "서강대학교": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-23",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -424,7 +424,7 @@
    "v": 2
   },
   "성균관대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -434,7 +434,7 @@
    "v": 2
   },
   "한양대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 68,
     "food": 80,
@@ -444,7 +444,7 @@
    "v": 2
   },
   "중앙대학교": {
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-24",
    "counts": {
     "cafe": 79,
     "food": 80,

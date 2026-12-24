@@ -4349,19 +4349,12 @@
   },
   "auto-enoticedoarticleno771094": {
    "name": "[학생복지팀] 2026학년도 동계방학 교내 근로(행정부서) 장학생 선발 및 배정 안내",
-   "hash": "435e340e4a096390",
-   "at": "2026-12-18",
-   "readAt": "2026-12-18",
-   "cardHash": "ea60b83130005398",
-   "summary": "유의사항에 빠져 있던 「근로가 불가능한 학생은 학생복지팀으로 연락」 안내를 추가했습니다. 나머지 줄은 원문과 일치해 그대로 두었습니다.",
-   "changes": [
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "근로가 불가능한 학생은 학생복지팀으로 연락해야 합니다."
-    }
-   ],
+   "hash": "26c125545bbb0387",
+   "at": "2026-12-25",
+   "readAt": "2026-12-25",
+   "cardHash": "d88416616e84ec71",
+   "summary": "고친 것 없음",
+   "changes": [],
    "roles": [
     {
      "file": "elig-1snnhv-1.hwp",
@@ -4369,7 +4362,7 @@
      "hash": "6ebc29a383c78e9b",
      "role": "content",
      "formStart": "",
-     "why": "게시판 본문과 같은 근로장학생 선발 및 배정 안내문으로, 학생이 채워 내는 서식이 없는 읽는 글입니다."
+     "why": "게시글 본문과 같은 근로 장학생 선발 및 배정 안내문으로, 학생이 채우는 서식이 없는 읽는 글입니다."
     }
    ],
    "pdfs": [
@@ -4379,7 +4372,7 @@
      "name": "2. (홈페이지 게시글) 2026 동계방학 근로(행정부서) 장학생 선발 결과 안내.hwp",
      "bytes": 100213,
      "verdict": "ok",
-     "why": "1쪽에 A1 안내문의 근로 기간·장학 금액·선발 결과 확인·유의 사항이 모두 읽을 수 있게 들어 있고, 2쪽은 빈 쪽이지만 빠진 내용은 없습니다."
+     "why": "1쪽에 [A1] 안내문의 근로 기간·금액·결과 확인·유의사항이 빠짐없이 읽을 수 있게 들어 있고, 2쪽은 끝에 붙은 빈 쪽일 뿐입니다."
     }
    ],
    "problems": []
@@ -4558,10 +4551,10 @@
   },
   "auto-leno278833srcategoryid22": {
    "name": "2026학년도 ELP+ 장학금 신청안내",
-   "hash": "0118e06d941e8108",
-   "at": "2026-12-17",
-   "readAt": "2026-12-17",
-   "cardHash": "c991725bd158b8e8",
+   "hash": "ef308c87f198d9b7",
+   "at": "2026-12-22",
+   "readAt": "2026-12-22",
+   "cardHash": "a78d311e2db8e7a5",
    "summary": "고친 것 없음",
    "changes": [],
    "roles": [
@@ -4571,7 +4564,7 @@
      "hash": "a7ecff960e5d7b6b",
      "role": "content",
      "formStart": "",
-     "why": "학년별 이수학점·평점평균·비교과 프로그램 점수 선발 기준과 동점자 처리 기준을 안내하는 읽는 문서입니다."
+     "why": "학년별 이수학점·평점평균·비교과 프로그램 점수 등 선발 기준을 안내하는 읽는 문서입니다."
     },
     {
      "file": "elig-4sqlq2-2.jpg",
@@ -4579,7 +4572,7 @@
      "hash": "25a15b6c7bc91779",
      "role": "content",
      "formStart": "",
-     "why": "신청기간·신청방법·장학금액·신청대상을 정리한 안내 포스터입니다."
+     "why": "신청기간·신청방법·장학금액·신청대상을 안내하는 포스터입니다."
     }
    ],
    "pdfs": [],
@@ -4587,35 +4580,95 @@
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k": {
    "name": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
-   "hash": "ca151e9fe3b1aad1",
-   "at": "2026-12-15",
-   "readAt": "2026-12-15",
-   "cardHash": "f4e12af4f77e13e8",
-   "summary": "제목 말머리 「(서울)」을 떼고, 수기 서약서 제출 기한·생략 대상·메일 제목 형식, 계절학기 학업시간표 등록, 스케줄 사전 등록, 학적 변동 시 인정 범위, 중도 종료 절차를 유의사항에 채웠습니다.",
+   "hash": "34bcc4bd20dbc799",
+   "at": "2026-12-22",
+   "readAt": "2026-12-22",
+   "cardHash": "c45ad439bb7b6bcf",
+   "summary": "카드에 마감일이 없는 점은 유지했고, 서약서 메일 제목·내용과 생략 대상을 나누어 적었으며, 계절학기 학업시간표 등록·업무스케줄 사전 등록·출근부 즉시 입력·학적 변동 시 활동 인정·취소 방법·부정근로 제재부가금 등 빠진 유의사항을 채웠습니다.",
    "changes": [
     {
-     "field": "notes",
-     "label": "유의사항",
+     "field": "eligibility",
+     "label": "지원 자격",
      "kind": "add",
-     "text": "수기 서약서는 2026. 1. 4(월)까지 제출해야 합니다."
+     "text": "재학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "재학생(재학생만 국가근로를 진행할 수 있음)"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "근로를 희망하면 배정된 근로지에 연락해 국가근로 진행 여부를 확인합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "수기 서약서는 작성 후 chhk7325@cau.ac.kr로 제출합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "근로 희망 여부는 배정된 근로지에 연락해 국가근로 진행 여부를 확인합니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "수기 서약서는 제목을 '2026학년도 동계방학 국가근로장학생서약서'로, 내용에 본인 성명·학번·학과를 적어 chhk7325@cau.ac.kr로 제출합니다."
     },
     {
      "field": "notes",
      "label": "유의사항",
      "kind": "add",
-     "text": "2학기 학기중 국가근로장학을 진행 중인 학생은 수기 서약서 제출을 생략합니다."
+     "text": "근로를 취소·포기하려면 배정된 근로지에 연락하고, 중앙대 포털 e-상담센터에서 '학생처 학생지원팀'을 선택해 취소 요청 글을 작성합니다."
     },
     {
      "field": "notes",
      "label": "유의사항",
      "kind": "add",
-     "text": "서약서 메일 제목은 「2026학년도 동계방학 국가근로장학생서약서」로 하고, 내용에 본인 성명·학번·학과를 적습니다."
+     "text": "졸업예정자(유예자 포함)도 졸업 기준일인 2월 15일까지 근로할 수 있으며, 이후 근로는 인정되지 않습니다."
     },
     {
      "field": "notes",
      "label": "유의사항",
      "kind": "add",
-     "text": "계절학기 수강자는 2026. 12. 31(목)까지 학업시간표를 중앙대 포털 강의시간표 그대로 등록해야 합니다."
+     "text": "학적이 변동되면 변동 당일까지만 활동이 인정되며, 근로지 담당자와 학생지원팀에 연락해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수기 서약서 제출 기한은 ~2026. 1. 4(월)입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2학기 학기중 국가근로를 진행 중인 학생은 수기 서약서 제출을 생략합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수기 서약서 메일 제목은 '2026학년도 동계방학 국가근로장학생서약서'로 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수기 서약서 메일 내용에는 본인 성명·학번·학과를 적습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "계절학기 수강자는 2026. 12. 31.(목)까지 학업시간표를 등록해야 합니다."
     },
     {
      "field": "notes",
@@ -4633,17 +4686,89 @@
      "field": "notes",
      "label": "유의사항",
      "kind": "add",
-     "text": "학적이 변동되면 변동 당일까지만 활동이 인정됩니다."
+     "text": "출근부는 근로 진행 전후 즉시 입력해야 합니다."
     },
     {
      "field": "notes",
      "label": "유의사항",
      "kind": "add",
-     "text": "개인 사유로 중도 종료할 때는 붙임 4 양식을 작성해 학생지원팀 담당자 메일(chhk7325@cau.ac.kr)로 제출합니다."
+     "text": "개인 사유로 중도 종료 시 붙임 4 양식을 작성해 학생지원팀 담당자 메일(chhk7325@cau.ac.kr)로 제출해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "개인 사유로 중도 종료 시 한국장학재단 홈페이지에서 근로중지 사전신고를 해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "부정근로 등으로 지급된 장학금에는 이자, 제재부가금(최대 5배), 가산금이 부과될 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "졸업예정자(유예자 포함)도 졸업 기준일인 2월 15일까지만 근로할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "수기 서약서 제출 기한은 ~2026. 1. 4(월)이며, 2학기 학기중 국가근로를 진행 중인 학생은 생략합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "개인 사유로 중도 종료 시 붙임 4 양식을 작성해 학생지원팀 담당자 메일로 제출하고, 한국장학재단 홈페이지에서 근로중지 사전신고를 해야 합니다."
     }
    ],
-   "roles": [],
-   "pdfs": [],
+   "roles": [
+    {
+     "file": "form-1a7cqt-2.hwp",
+     "attach": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+     "hash": "cdf35cd4fa640e22",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 학과·학번·성명을 적고 서명해 제출하는 국가근로장학생 서약서 양식만 들어 있습니다."
+    },
+    {
+     "file": "form-1a7cqt-3.hwp",
+     "attach": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+     "hash": "5623858cdd76a387",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 국가근로 포기신청서 양식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1a7cqt-1.pdf",
+     "attach": null,
+     "hash": "e5be2ca2d8162fdd",
+     "role": "content",
+     "formStart": "",
+     "why": "부정근로 유형과 조치, 근로중지 자진신고를 설명하는 안내 자료(읽는 글)입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-5menuid100ptabno5siteno2-0dpwe9k/1-붙임3._국가근로장학생_서약서_양식_26-동계_.pdf",
+     "name": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+     "bytes": 115019,
+     "verdict": "ok",
+     "why": "원본 서약서의 1~7항, 부정근로 표, 서명란이 모두 그대로 읽을 수 있게 들어 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-5menuid100ptabno5siteno2-0dpwe9k/2-붙임4._국가근로장학생_포기서_양식_26-동계_.pdf",
+     "name": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+     "bytes": 62876,
+     "verdict": "ok",
+     "why": "원본 포기신청서의 표 칸과 포기 사유 선택지, 서명란이 모두 그대로 들어 있습니다."
+    }
+   ],
    "problems": []
   },
   "auto-8bnum57138cate0qidx57138-00b28iw": {
@@ -5374,7 +5499,865 @@
    "roles": [],
    "pdfs": [],
    "problems": []
+  },
+  "auto-q1brddate20261209brdseq8": {
+   "name": "[교외/신청] 보잉장학생 선발(모집기한 연장)",
+   "hash": "b5be4c51d8b28b56",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "2c076d014b13d8cc",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "form-n28v59-1.hwpx",
+     "attach": "보잉장학금_신청서(이름_학번).hwpx",
+     "hash": "dc10a50c42e50fde",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 성명·학번과 문항 답을 직접 쓰고 서명하는 보잉장학금 신청서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-n28v59-2.hwpx",
+     "attach": "보잉장학금_지도교수_추천서(이름_학번).hwpx",
+     "hash": "c242bf44661438ec",
+     "role": "content",
+     "formStart": "",
+     "why": "지도교수가 추천 의견을 쓰고 서명하는 추천서 서식으로, 학생이 채우는 서식이 아닙니다."
+    },
+    {
+     "file": "form-n28v59-3.hwp",
+     "attach": "개인정보 수집·이용 및 제공 동의서(장학팀_교외재단).hwp",
+     "hash": "eab49e9d311d1fbc",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 동의 여부를 표시하고 서명하는 개인정보 수집·이용 및 제공 동의서 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-q1brddate20261209brdseq8/1-보잉장학금_신청서_이름_학번_.pdf",
+     "name": "보잉장학금_신청서(이름_학번).hwpx",
+     "bytes": 90229,
+     "verdict": "ok",
+     "why": "A1 신청서의 1~4번 문항과 서명란이 두 쪽에 빠짐없이 깨짐 없이 들어 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-q1brddate20261209brdseq8/2-개인정보_수집_이용_및_제공_동의서_장학팀_교외재단_.pdf",
+     "name": "개인정보 수집·이용 및 제공 동의서(장학팀_교외재단).hwp",
+     "bytes": 106547,
+     "verdict": "ok",
+     "why": "A3 동의서의 네 가지 동의 표와 예/아니요 칸, 서명란이 한 쪽에 온전히 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-q1brddate20261209brdseq8/1-보잉장학금_지도교수_추천서_이름_학번_.pdf",
+     "name": "보잉장학금_지도교수_추천서(이름_학번).hwpx",
+     "bytes": 57247,
+     "verdict": "ok",
+     "why": "A2 지도교수 추천서의 학생 정보·추천 의견·지도교수 서명란이 온전히 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-5menuid100ptabno5siteno2-1ll038v": {
+   "name": "(서울) 2026학년도 동계방학 국가근로장학금 일반교내·외근로 추가 신청 안내",
+   "hash": "c923c422d3f689bf",
+   "at": "2026-12-22",
+   "readAt": "2026-12-22",
+   "cardHash": "33330e6436e345a7",
+   "summary": "우선순위에서 빠진 6순위(정규학기/초과학기 순)와 한국장학재단 선발기준의 미선발자 60% 선발 권장·동순위 처리 기준을 추가했고, 나머지 칸은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "직전학기 미선발자를 60% 이상 선발하도록 권장합니다(단, 학자금 지원구간 4구간 이하 학생은 예외)."
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "동 순위일 경우 대학 자체 선발기준에 따른 차순위자를 선발합니다."
+    },
+    {
+     "field": "priority",
+     "label": "먼저 뽑는 기준",
+     "kind": "add",
+     "text": "6순위: 정규학기(8차 이내), 초과학기(9차 이상) 순"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0in6l3u": {
+   "name": "[교외] 종근당고촌재단 장학생 선발 안내(1/20 마감, 2학년 1학기 예정자, 생활비 연 600만원)",
+   "hash": "0e6879b809cac91c",
+   "at": "2026-12-22",
+   "readAt": "2026-12-22",
+   "cardHash": "5361ce4a86019f0a",
+   "summary": "「지원 가능」으로 끝나던 자격 두 줄(5·6년제 전공자, 복학예정 휴학생)을 명사로 끝나게 고쳤고, 원문 근거와 맞지 않던 유의사항 두 줄(대가성 장학금 예외, 멘토링 의무)의 문구를 원문에 맞게 다듬었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "4학년 1학기에 진학 예정인 6년제 전공자 또는 3학년 1학기에 진학 예정인 5년제 전공자"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "'27년 1학기 복학예정인 휴학생"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "6년제 전공자는 4학년 1학기, 5년제 전공자는 3학년 1학기 진학예정자도 지원 가능"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "현재 휴학생은 '27년 1학기 복학예정자인 경우 지원 가능"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "생활비 명목이 아닌 등록금 장학금, 대가성 장학금(근로장학금, 멘토링 장학금 등), 생활비 대출을 받는 학생도 신청할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생은 고등학생 대상 학습지도 및 진로상담 멘토링 활동을 해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "생활비 명목이 아닌 등록금 장학금, 대가성 장학금(근로장학금, 멘토링 장학금 등), 생활비 대출(한국장학재단) 수혜자는 신청 가능합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "장학생은 고등학생 대상 학습지도 및 진로상담 멘토링(주1회 2시간, 1:1 코칭방식)을 해야 합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-d9da4h-1.pdf",
+     "attach": null,
+     "hash": "e4d39a4aa0d5662a",
+     "role": "content",
+     "formStart": "",
+     "why": "종근당고촌재단 생활비 장학생 모집 공고문과 FAQ로 이루어진 읽는 글이며 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-5menuid100ptabno5siteno2-06910qc": {
+   "name": "(서울)2026학년도 서울캠퍼스 동계방학 일반 교내·외 국가근로장학생 선발 안내",
+   "hash": "a5df019687895cd9",
+   "at": "2026-12-22",
+   "readAt": "2026-12-22",
+   "cardHash": "fe1fc68402d7cf05",
+   "summary": "마감은 신청 마감이 아닌 선발 결과 공고라 비웠고, 근로기간·계절학기 시간표 등록·중도 종료 시 포기서 제출 유의사항을 더하고 서약서 생략 조건을 따로 나눴습니다.",
+   "changes": [
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "학적이 변동된 학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "학적이 변동된 학생(휴학·자퇴·졸업·수료 등)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "근로기간은 2027. 1. 1.(금) ~ 2027. 2. 15.(월)입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "수기 서약서는 2027. 1. 4.(월)까지 제출해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2학기 학기중 동일한 근로지에서 국가근로를 진행 중인 학생은 수기 서약서 제출을 생략합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "계절학기 수강자는 2026. 12. 31.(목)까지 동계 계절학기 학업시간표를 등록해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "개인 사유로 근로를 중도 종료할 때는 [붙임 4] 양식을 작성해 학생지원팀 담당자 메일로 제출해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "수기 서약서는 2027. 1. 4.(월)까지 제출해야 합니다(2학기 학기중 동일한 근로지에서 근로 중인 학생은 생략)."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1g88fq-2.hwp",
+     "attach": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+     "hash": "cdf35cd4fa640e22",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 학과·학번·성명을 적고 서명해 제출하는 국가근로장학생 서약서 양식입니다."
+    },
+    {
+     "file": "form-1g88fq-3.hwp",
+     "attach": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+     "hash": "5623858cdd76a387",
+     "role": "form",
+     "formStart": "",
+     "why": "근로를 포기할 때 학생이 작성하는 국가근로 포기신청서 양식입니다."
+    },
+    {
+     "file": "elig-1g88fq-1.pdf",
+     "attach": null,
+     "hash": "e5be2ca2d8162fdd",
+     "role": "content",
+     "formStart": "",
+     "why": "한국장학재단의 부정근로 유형과 조치사항을 설명하는 안내문(글자 인식이 일부 어지러움)입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-5menuid100ptabno5siteno2-06910qc/1-붙임3._국가근로장학생_서약서_양식_26-동계_.pdf",
+     "name": "붙임3. 국가근로장학생 서약서 양식(26-동계).hwp",
+     "bytes": 115019,
+     "verdict": "ok",
+     "why": "A1 서약서의 1~7항, 부정근로 표, 서명란까지 원본 내용이 그대로 읽힙니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-5menuid100ptabno5siteno2-06910qc/2-붙임4._국가근로장학생_포기서_양식_26-동계_.pdf",
+     "name": "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp",
+     "bytes": 62876,
+     "verdict": "ok",
+     "why": "A2 포기신청서의 표 칸과 포기 사유 선택지, 서명란이 원본대로 온전히 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-ent2431276891artclviewdo": {
+   "name": "[공통][교내] 제1기 HUFS Leader 장학금(교수협의회) 장학생 모집",
+   "hash": "aae1cc4439494b9b",
+   "at": "2026-12-23",
+   "readAt": "2026-12-18",
+   "cardHash": "1773e36bef5e328f",
+   "summary": "증빙서류 유의사항 줄에서 빠진 「그 밖의 서류는 제출하지 않으며」를 살려 두 줄로 나누고, 원문에 있는 「심사에 필요한 경우 추가 서류 요청」 유의사항을 채웠습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "증빙서류를 발급받을 수 없는 활동(가족 돌봄 등)은 증빙서류 없이 지원서에 그 사유를 적습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "그 밖의 서류는 제출하지 않으며, 제출하더라도 심사에 반영하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "심사에 필요한 경우 추가 서류를 요청할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "증빙서류를 발급받을 수 없는 활동(가족 돌봄 등)은 증빙서류 없이 지원서에 그 사유를 적으며, 그 밖의 서류는 제출하더라도 심사에 반영하지 않습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-19mdjw-1.hwp",
+     "attach": "2026-2학기 교협 훕스리더장학금 신청서.hwp",
+     "hash": "cb8d871a637749d1",
+     "role": "form",
+     "formStart": "",
+     "why": "지원서·에세이·추천서·개인정보 수집·이용 동의서 서식만으로 이루어진 지원 서류 파일이고 공고문 같은 읽는 글은 없습니다."
+    },
+    {
+     "file": "form-19mdjw-2.docx",
+     "attach": "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx",
+     "hash": "b5c85727eeeaa312",
+     "role": "form",
+     "formStart": "",
+     "why": "A1과 같은 지원서·에세이·추천서·동의서 서식만 담긴 학생 제출용 파일입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-ent2431276891artclviewdo/1-2026-2학기_교협_훕스리더장학금_신청서.pdf",
+     "name": "2026-2학기 교협 훕스리더장학금 신청서.hwp",
+     "bytes": 240878,
+     "verdict": "ok",
+     "why": "서식1~서식4의 모든 쪽(지원서, 에세이, 추천서, 개인정보 동의서)이 A1 원본 내용 그대로 읽을 수 있게 들어 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-ent2431276891artclviewdo/2-02_HUFS_Leader_장학금_지원_서류_학생_제출용_.pdf",
+     "name": "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx",
+     "bytes": 244382,
+     "verdict": "ok",
+     "why": "A2 원본의 서식1~서식4와 추천서 하단 안내 문구까지 빠짐없이 표가 온전한 채로 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-2748viewdocurrentpageno1": {
+   "name": "2026학년도 2학기 청춘공감생활비지원장학금 신청 안내",
+   "hash": "7aed558dbf5f7387",
+   "at": "2026-12-23",
+   "readAt": "2026-12-18",
+   "cardHash": "d712cb30d5225f6f",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0doipuk": {
+   "name": "[교외] MBK장학재단 장학생 선발 안내(1/18 마감, 입학예정자, 등록금 전액 및 학업장려비)",
+   "hash": "3dabcedfad133d78",
+   "at": "2026-12-23",
+   "readAt": "2026-12-18",
+   "cardHash": "3d51dee5141aa15d",
+   "summary": "유의사항에 부모 이혼·부재 시 친권자 및 보호자 서류 제출 안내를 추가했고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "부모가 이혼했거나 부재한 경우 친권자 및 보호자의 서류를 제출합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-1hfjaj-1.pdf",
+     "attach": null,
+     "hash": "27fb154bee1d57f2",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·지원 내용·선발 일정·제출서류·유의사항을 담은 선발요강 공고문이며 학생이 채우는 서식은 없습니다."
+    },
+    {
+     "file": "elig-1hfjaj-2.jpg",
+     "attach": null,
+     "hash": "2d06a3945c16bf22",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·지원 내용·선발 일정·지원 방법을 요약한 안내 포스터입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-ent2431277135artclviewdo": {
+   "name": "[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)",
+   "hash": "dfc2c02c5e433c86",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "993c81e31c3017b0",
+   "summary": "접수 방법 첫 줄을 원문대로 '우양재단 홈페이지 공지를 통해 신청'으로 고쳤고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "신청서를 작성하고 필수서류를 갖춘 뒤 우양재단 홈페이지 공지를 통해 신청"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "신청서를 작성하고 필수서류를 갖춘 뒤 우양재단 홈페이지에서 신청"
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-6ba842-2.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서(서류 체크리스트)·신청서·자기소개서·개인정보 동의서로만 이루어진, 학생이 작성해 내는 서식 파일입니다."
+    },
+    {
+     "file": "form-6ba842-3.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서(서류 체크리스트)·신청서·자기소개서·개인정보 동의서로만 이루어진, 학생이 작성해 내는 서식 파일입니다."
+    },
+    {
+     "file": "form-6ba842-4.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서(서류 체크리스트)·신청서·자기소개서·개인정보 동의서로만 이루어진, 학생이 작성해 내는 서식 파일입니다."
+    },
+    {
+     "file": "elig-6ba842-1.jpg",
+     "attach": null,
+     "hash": "5edd6f287646bdc1",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·지원내용·접수일정·접수방법을 담은 모집 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-ent2431277135artclviewdo/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "bytes": 573063,
+     "verdict": "ok",
+     "why": "원본 [A1]의 지원서·신청서·자기소개서·동의서·안내 쪽이 1~9쪽에 글자 깨짐 없이 모두 들어 있고 10쪽은 원본의 빈 쪽입니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-ent2431277135artclviewdo/2-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "bytes": 587057,
+     "verdict": "ok",
+     "why": "원본 [A2]의 지원서·신청서(북한이탈주민 항목 포함)·자기소개서·동의서·안내 쪽이 1~9쪽에 빠짐없이 읽을 수 있게 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-spxboardid5cate8key71408": {
+   "name": "[장학안내] 2026학년도 2학기 응원장학생 1단계 선발 대상자 공고",
+   "hash": "69c2cd2d03aba3f5",
+   "at": "2026-12-23",
+   "readAt": "2026-12-23",
+   "cardHash": "423d19f63e26401c",
+   "summary": "고친 것 없음 (선발 대상자 발표 공고로 접수 마감이 없어 deadline 은 빈 값으로 둠).",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0iam5sy": {
+   "name": "[교외] 이한열기념사업회 장학생 선발 안내(1/9 마감, 학업장려금 150만원)",
+   "hash": "9223ae01333101da",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "916c752e9bce45d5",
+   "summary": "자격 둘째 줄을 문장형에서 명사형(「2027년 1학기 입학생 및 복학예정자(지원 가능)」)으로 고쳤고, 나머지는 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "2027년 1학기 입학생 및 복학예정자(지원 가능)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "2027년 1학기 입학생과 복학예정자도 지원할 수 있습니다"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-5menuid100ptabno5siteno2-1x791z8": {
+   "name": "(다빈치) 2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집",
+   "hash": "5e6a84edf2c1d793",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "59536b7735c71b5d",
+   "summary": "제목에서 말머리 「(다빈치)」를 떼고, 신청 방법에서 이메일 주소만 되풀이한 중복 줄을 뺐습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "메일 주소: yec0924@cau.ac.kr"
+    },
+    {
+     "field": "title",
+     "label": "제목",
+     "kind": "set",
+     "before": "(다빈치) 2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집",
+     "after": "2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집"
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-qcjenk-1.hwp",
+     "attach": "(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp",
+     "hash": "f69272ab92ce52d5",
+     "role": "mixed",
+     "formStart": "3. 신청내역",
+     "why": "앞부분에 신청기간·신청방법 안내가 있고 뒤에 학생이 이름·학번·학과를 적고 서명하는 신청 서식이 붙어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-5menuid100ptabno5siteno2-1x791z8/1-_다빈치_2026학년도_동계방학_교내_근로지_추가_모집_지원서.pdf",
+     "name": "(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp",
+     "bytes": 70897,
+     "verdict": "ok",
+     "why": "1쪽에 원본 첨부의 안내 문구와 이름·학번·학과 표, 확인 문구, 서명란이 빠짐없이 깨지지 않고 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-08me3t9": {
+   "name": "[교외] 라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
+   "hash": "9903d3dcade284f0",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "35d4a86dbf71b9f0",
+   "summary": "제목에서 말머리와 꼬리 괄호를 뗐고, 숫자 금액이 없는 「등록금 전액」 줄을 amount에서 notes로 옮겼으며, 접수 방법 첫 줄을 원문 문구에 맞게 고쳤습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "정규학기 내 졸업 시까지 등록금 전액"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "모든 서류를 하나의 PDF 파일로 통합하여 학생지원팀 이메일로 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "모든 서류를 하나의 PDF 파일로 통합하여 학생지원팀 이메일(sgs8730@sogang.ac.kr)로 제출"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 정규학기 내 졸업 시까지 등록금 전액이 지원됩니다."
+    },
+    {
+     "field": "title",
+     "label": "제목",
+     "kind": "set",
+     "before": "라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
+     "after": "라성정형기재단 장학생 선발 안내"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0drmj8s": {
+   "name": "[교외] 우양재단 장학생 선발 안내(1/15 마감, 학업장려금 150만원)",
+   "hash": "48777a379786b36b",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "993c81e31c3017b0",
+   "summary": "신청서 체크리스트에서 세 장학 공통 제출 서류(신청서·자기소개서·개인정보동의서·주민등록등본·재학증명서·성적증명서·신분증 사본·통장 사본)를 documents에 채우고, OT 필수 참석(불참 시 미지급) 유의사항을 notes에 추가했습니다.",
+   "changes": [
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "장학금신청서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "자기소개서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "개인정보동의서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "주민등록등본"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "재학증명서(국문)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "성적증명서(전체학기)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "신분증 사본"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "통장 사본"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생 OT는 필수 참여 행사로, 불참 시 장학금이 지급되지 않습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-cncbhm-1.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "form-cncbhm-2.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "form-cncbhm-3.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "elig-cncbhm-1.jpg",
+     "attach": null,
+     "hash": "5edd6f287646bdc1",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·지원내용·접수일정·접수방법을 담은 모집 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0drmj8s/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "bytes": 573063,
+     "verdict": "ok",
+     "why": "마루 장학생 지원서·신청서·자기소개서·동의서·안내 쪽이 원본 A1과 같이 모두 들어 있고 표와 글자가 온전하며, 끝의 10쪽은 빈 쪽일 뿐입니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0drmj8s/2-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "bytes": 587057,
+     "verdict": "ok",
+     "why": "나래 장학생 지원서·신청서·자기소개서·동의서·안내 쪽이 원본 A2와 같이 모두 들어 있고 표와 글자가 온전하며, 끝의 10쪽은 빈 쪽일 뿐입니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-oardid323888menuno200318": {
+   "name": "공통 우양재단 마루,나래,다솜 신규장학생 모집",
+   "hash": "461ac7dfe35d9be6",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "e1b7bd20a97e5477",
+   "summary": "포스터에 있던 지원 기간(선발 시점부터 졸업 시까지)과 사진촬영본 제출 금지 유의사항을 notes 에 보탰고, 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "지원 기간은 2027년 선발 시점부터 졸업 시까지(정규 학기 기준)입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "모든 서류는 사진촬영본 제출을 금합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1dzuwf-1.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1dzuwf-2.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1dzuwf-3.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1dzuwf-1.png",
+     "attach": null,
+     "hash": "eb25094aa9a360bd",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·지원자격·지원내용·접수방법을 담은 공고 포스터입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-oardid323888menuno200318/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "bytes": 573063,
+     "verdict": "ok",
+     "why": "1~9쪽에 원본 A1의 지원서·신청서·자기소개서·동의서·안내 쪽이 빠짐없이 읽을 수 있게 들어 있고 10쪽은 끝의 빈 쪽일 뿐입니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-oardid323888menuno200318/2-_붙임2-3_2027년_다솜_장학생_신청서.pdf",
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "bytes": 568799,
+     "verdict": "ok",
+     "why": "1~9쪽에 원본 A2의 다솜 지원서·신청서·자기소개서·동의서·안내 쪽이 빠짐없이 읽을 수 있게 들어 있고 10쪽은 끝의 빈 쪽일 뿐입니다."
+    }
+   ],
+   "problems": []
+  },
+  "auto-amepagescholarshipnotice-0x4hkgk": {
+   "name": "[교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)",
+   "hash": "4fcda8c5c2ba38be",
+   "at": "2026-12-24",
+   "readAt": "2026-12-24",
+   "cardHash": "ee23e93093159419",
+   "summary": "선발 인원이 섞인 학교 추천인원 유의사항을 빼고, 인화 사진 불가 유의사항과 재단 제출 메일 제목 양식을 추가했습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "재단 제출 메일 제목: 000대학교 000학과(부) 2학년(2027년 기준) 성명"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "인화한 사진이나 인화 사진을 다시 촬영·스캔한 파일은 접수하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "학교 추천인원은 2명(인문 1명, 자연 1명)이며, 지원자가 많을 경우 제출 서류를 심사하여 학생지원팀에서 추천 대상을 선발합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-okiu7-1.docx",
+     "attach": "장학생지원서(신규자).docx",
+     "hash": "312b451821a9ea6e",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 채워 내는 장학생 지원서와 개인정보 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-okiu7-2.docx",
+     "attach": "자기소개서 작성요령(신규자).docx",
+     "hash": "8ff84c8dfdad9916",
+     "role": "content",
+     "formStart": "",
+     "why": "자기소개서와 사진파일의 작성·제출 방법을 안내하는 읽는 글입니다."
+    },
+    {
+     "file": "elig-okiu7-1.pdf",
+     "attach": null,
+     "hash": "9e49a78bdd422a34",
+     "role": "content",
+     "formStart": "",
+     "why": "재단법인 정수장학회의 2027학년도 장학생 선발요강 공고문입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0x4hkgk/1-장학생지원서_신규자_.pdf",
+     "name": "장학생지원서(신규자).docx",
+     "bytes": 158742,
+     "verdict": "ok",
+     "why": "원본 A1의 장학생 지원서와 개인정보 동의서 내용이 그대로 들어 있고 읽을 수 있습니다."
+    },
+    {
+     "kind": "form",
+     "file": "forms-pdf/auto-amepagescholarshipnotice-0x4hkgk/2-자기소개서_작성요령_신규자_.pdf",
+     "name": "자기소개서 작성요령(신규자).docx",
+     "bytes": 80304,
+     "verdict": "ok",
+     "why": "원본 A2의 자기소개서·사진파일 제출요령이 빠짐없이 읽을 수 있게 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/auto-amepagescholarshipnotice-0x4hkgk/1-추천서_신규자_.pdf",
+     "name": "추천서(신규자).doc",
+     "bytes": 83413,
+     "verdict": "ok",
+     "why": "원문에 같은 첨부는 없으나 이 공고의 2027학년도 정수장학회 장학생 추천서 서식으로, 표와 글자가 온전히 읽힙니다."
+    }
+   ],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-22"
+ "updatedAt": "2026-12-25"
 }
