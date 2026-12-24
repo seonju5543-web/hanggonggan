@@ -21,19 +21,6 @@
     }
    ]
   },
-  "act-1m26kqc": {
-   "at": "2026-12-04",
-   "docs": [
-    {
-     "file": "text-9aa2e766c2928e53",
-     "attach": null,
-     "hash": "9aa2e766c2928e53",
-     "role": "content",
-     "formStart": "",
-     "why": "프로그램 모집 대상·기간·일정·장소·신청 방법을 담은 홍보 포스터입니다."
-    }
-   ]
-  },
   "act-19i9ddw": {
    "at": "2026-12-04",
    "docs": [
@@ -96,19 +83,6 @@
      "role": "content",
      "formStart": "",
      "why": "행사 일시·장소·세부 일정·참여 전문가·신청 방법을 담은 안내 포스터입니다."
-    }
-   ]
-  },
-  "act-0wxlizv": {
-   "at": "2026-12-04",
-   "docs": [
-    {
-     "file": "form-1b6abs-1.pdf",
-     "attach": "_JUIC Triangle 활성화를 위한 제12회 부강포럼 및 K-방산 항공우주연구소 개소 기념 세미나.pdf",
-     "hash": "1dac9785b10a8992",
-     "role": "content",
-     "formStart": "",
-     "why": "세미나의 일시·주최·모시는 글·프로그램을 담은 행사 안내 자료로, 학생이 채워 내는 서식이 없습니다."
     }
    ]
   },
@@ -1705,7 +1679,54 @@
      "why": "해양경찰청 청사 사진으로 공고 내용이 없습니다."
     }
    ]
+  },
+  "act-0trhath": {
+   "at": "2026-12-25",
+   "docs": [
+    {
+     "file": "text-a31cdb90e02c9446",
+     "attach": "2026학년도 희망드림 동계캠프 멘토 모집.hwpx",
+     "hash": "a31cdb90e02c9446",
+     "role": "mixed",
+     "formStart": "[붙임1]",
+     "why": "앞부분은 모집 요강이고 뒤에 학생이 작성하는 멘토 신청서와 활동일지 서식이 붙어 있습니다."
+    },
+    {
+     "file": "text-44906db4e79833fd",
+     "attach": null,
+     "hash": "44906db4e79833fd",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·기간·활동·혜택을 안내하는 포스터입니다."
+    }
+   ]
+  },
+  "act-0tmiu7p": {
+   "at": "2026-12-25",
+   "docs": [
+    {
+     "file": "text-199673b7558ac85a",
+     "attach": null,
+     "hash": "199673b7558ac85a",
+     "role": "content",
+     "formStart": "",
+     "why": "교육 기간·신청 마감·장소·신청 이메일 등을 담은 홍보 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-1tgl4bz": {
+   "at": "2026-12-25",
+   "docs": [
+    {
+     "file": "text-69f9262f3d233ded",
+     "attach": null,
+     "hash": "69f9262f3d233ded",
+     "role": "content",
+     "formStart": "",
+     "why": "연구 참여자 모집 조건·일정·혜택을 담은 홍보 포스터로 읽는 글입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-24"
+ "updatedAt": "2026-12-25"
 }

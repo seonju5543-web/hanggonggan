@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -904,7 +904,7 @@
    ]
   },
   "auto-enoticedoarticleno771094": {
-   "at": "2026-12-18",
+   "at": "2026-12-25",
    "docs": [
     {
      "file": "elig-1snnhv-1.hwp",
@@ -912,7 +912,7 @@
      "hash": "6ebc29a383c78e9b",
      "role": "content",
      "formStart": "",
-     "why": "게시판 본문과 같은 근로장학생 선발 및 배정 안내문으로, 학생이 채워 내는 서식이 없는 읽는 글입니다."
+     "why": "이 게시글의 근로 장학생 선발 및 배정 안내문 본문과 같은 내용의 읽는 글입니다."
     }
    ]
   },
