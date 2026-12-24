@@ -3,6 +3,38 @@
  "updatedAt": "2026-12-24",
  "items": [
   {
+   "title": "[국가/안내] 2026-2학기 국가장학금 Ⅱ유형 ..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261214&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "attachments": [
+    {
+     "name": "2026-2학기 국가장학금 Ⅱ유형 지급 계획.pdf",
+     "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261214&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&#n-2026-2%ED%95%99%EA%B8%B0%20%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88%20%E2%85%A1%EC%9C%A0%ED%98%95%20%EC%A7%80%EA%B8%89%20%EA%B3%84%ED%9A%8D.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[국가/신청] ★2027-1학기 국가장학금 1차 ..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261118&brdSeq=2&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "attachments": [],
+   "deadlineHint": "신청기간 : 2026.11.24.(화 ) 9 시 ~ 2027. 1.7.(목 ) 18 시 2 . 서류제출 및 가구원 동의 : 2026.11.24.",
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[교외] 백암복지재단 2027년 주거지원장학생 모..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdBbsseq=1&pageNo=2&nttId=20261222",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
    "title": "[교외] 2027년 우양재단 신규 장학생(마루ㆍ나..",
    "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261223&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
    "attachments": [],
@@ -30,15 +62,6 @@
    "foundAt": "2026-12-22"
   },
   {
-   "title": "[교외] 백암복지재단 2027년 주거지원장학생 모..",
-   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261222&brdSeq=2&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "서울시립대학교",
-   "campus": "",
-   "foundAt": "2026-12-22"
-  },
-  {
    "title": "[교외]2027년 봉앤설 선순환장학금 엘리멘탈 트..",
    "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261216&brdSeq=2&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
    "attachments": [],
@@ -55,16 +78,6 @@
    "school": "서울시립대학교",
    "campus": "",
    "foundAt": "2026-12-16"
-  },
-  {
-   "title": "[국가/안내] 2026-2학기 국가장학금 Ⅱ유형 ..",
-   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261214&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "서울시립대학교",
-   "campus": "",
-   "foundAt": "2026-12-14",
-   "boardTitle": "[국가/안내] 2026-2학기 국가장학금 Ⅱ유형 .."
   },
   {
    "title": "[교외]제18기OK배∙정장학생(대학·대학원생)선발..",
@@ -146,16 +159,6 @@
    "school": "서울시립대학교",
    "campus": "",
    "foundAt": "2026-12-03"
-  },
-  {
-   "title": "[국가/신청] ★2027-1학기 국가장학금 1차 ..",
-   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261118&brdSeq=2&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "서울시립대학교",
-   "campus": "",
-   "foundAt": "2026-11-23",
-   "boardTitle": "[국가/신청] ★2027-1학기 국가장학금 1차 .."
   },
   {
    "title": "[국가/신청] ★2026 국가우수장학금(이공계) ..",

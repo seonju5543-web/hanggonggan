@@ -3,6 +3,14 @@
  "updatedAt": "2026-12-24",
  "schools": 44,
  "files": {
+  "상명대학교": {
+   "file": "n1ozjjw8.json",
+   "count": 44
+  },
+  "서울시립대학교": {
+   "file": "n1au199v.json",
+   "count": 27
+  },
   "고려대학교 세종캠퍼스": {
    "file": "n1ch7t87.json",
    "count": 21
@@ -91,10 +99,6 @@
    "file": "n1or8oiw.json",
    "count": 48
   },
-  "상명대학교": {
-   "file": "n1ozjjw8.json",
-   "count": 43
-  },
   "세종대학교": {
    "file": "n1mo5fbn.json",
    "count": 10
@@ -126,10 +130,6 @@
   "서울교육대학교": {
    "file": "n18ebv4b.json",
    "count": 13
-  },
-  "서울시립대학교": {
-   "file": "n1au199v.json",
-   "count": 27
   },
   "연세대학교 미래캠퍼스": {
    "file": "n1if6uwu.json",

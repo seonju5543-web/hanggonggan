@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-24",
- "count": 1513,
+ "count": 1518,
  "items": [
   {
    "title": "[서울][교내] 2026-2학기 서울캠퍼스 면학장학금 지급 안내",
@@ -79,6 +79,47 @@
    "foundAt": "2026-12-24",
    "bodyDeadline": "2027-01-12",
    "bodyDeadlineText": "★ 2027학년도 1학기 유한재단 장학생 선발 공고(~1/12 화 14시)"
+  },
+  {
+   "title": "[국가/신청] ★2027-1학기 국가장학금 1차 ..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261118&brdSeq=2&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "attachments": [],
+   "deadlineHint": "신청기간 : 2026.11.24.(화 ) 9 시 ~ 2027. 1.7.(목 ) 18 시 2 . 서류제출 및 가구원 동의 : 2026.11.24.",
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[국가/안내] 2026-2학기 국가장학금 Ⅱ유형 ..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261214&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "attachments": [
+    {
+     "name": "2026-2학기 국가장학금 Ⅱ유형 지급 계획.pdf",
+     "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261214&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&#n-2026-2%ED%95%99%EA%B8%B0%20%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88%20%E2%85%A1%EC%9C%A0%ED%98%95%20%EC%A7%80%EA%B8%89%20%EA%B3%84%ED%9A%8D.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[국가/안내] 2026-2학기 국가장학금 Ⅱ유형 ..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdBbsseq=1&pageNo=2&nttId=20261214",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[교외] 백암복지재단 2027년 주거지원장학생 모..",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdBbsseq=1&pageNo=2&nttId=20261222",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "서울시립대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
   },
   {
    "title": "[교내] 2026학년도 동계 국가근로장학생 추가 희망 근로지 신청",
@@ -340,6 +381,20 @@
    "foundAt": "2026-12-24",
    "bodyDeadline": "2027-01-10",
    "bodyDeadlineText": "3) 재학증명서 각 1통(1차 서류심사 합격자에 한함, 면접 시 제출) 5. 신청 기간 : 2026년 12월 28일(월) ~2027년 1월 10일(일) 자정까지"
+  },
+  {
+   "title": "[국립국제교육원] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 일정 변경 안내",
+   "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771415&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임_1)_2027-2028_헝가리_정부초청_장학생_모집요강_한국_지원자_안내(수정)_접수기한_연장[2].zip",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=download&articleNo=771415&attachNo=565242"
+    }
+   ],
+   "deadlineHint": "접수기한_연장[2].zip [국립국제교육원] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 일정 변경",
+   "school": "상명대학교",
+   "campus": "",
+   "foundAt": "2026-12-24"
   },
   {
    "title": "[교외] 라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
