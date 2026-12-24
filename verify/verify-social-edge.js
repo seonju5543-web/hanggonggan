@@ -6,13 +6,16 @@
    보는 것
      [16-1] 최악 자료(320px · break-ui) — verify/social-worst.js 가 가짜 서버의 답을 가장 긴 닉네임·학교·학과·제목·공고 이름 · 띄어쓰기 없는 말 · 큰 셈과 짧은 값으로 바꾼 채
             게시판 목록 · 글 · 팀 목록 · 모집 글 · 과팅 목록 · 과팅 글 · 대화 목록 · 대화방 · 지갑 시트 · 지갑 전체를 연다 → 화면 밖으로 넘는 것 · 상자를 뚫는 글자 · 가로 굴림 없음 ·
-            맨 숫자 없음(「토큰 12,939」 · 「추천 1,284 · 댓글 1,284」 · 「산 것 12,840」 · 대화 「99+」) · 「undefined · NaN · null」 글자 없음
+            맨 숫자 없음(「토큰 12,939」 · 「추천 1,284 · 댓글 1,284」 · 「산 것 12,840」 · 대화 「99+」) · 「undefined · NaN · null」 글자 없음 ·
+            (R11 검토) 로그인 문 제목이 320px 에서 「…볼 / 수 있어요」로 낱말 하나를 떨구지 않는다
      [16-2] 시트 대상 줄은 링크색이 아니다(확인 시트 · 거절 까닭 — 누를 수 없는 글자) · 사진 고르기 칸(앱 단추 「사진 고르기」 · 칸은 감췄지만 초점·이름은 그대로 ·
             고른 파일 이름 한 줄 · 키보드 초점 테두리 · 이름표를 누르면 고르기 창) · 시트가 떠 있어도 알림 단추에 Tab 으로 닿는다 ·
-            글 화면 아래 고정 줄이 초점 칸을 덮지 않는다(WIG F5 — scroll-padding-bottom) · 과팅 「이 글에는 다시 신청할 수 없어요」
+            글 화면 아래 고정 줄이 초점 칸을 덮지 않는다(WIG F5 — scroll-padding-bottom · (R11 검토) 답글 띠가 붙어 높아진 줄도) · 과팅 「이 글에는 다시 신청할 수 없어요」 ·
+            (R11 검토 · WIG Fo8) 칸을 검사하는 보내기는 걸린 칸으로 초점(인증·제보 이름 칸 · 과팅 프로필 고치기 화면의 학번 칸)
      [16-3] 대화 — 고른 말 하나가 그새 사라져도(not_found) 나머지는 보낸다 · 읽음 「1」은 낭독기에 「안 읽은 사람 1명」(맨 숫자 아님 · 말 칸 글자는 안 바뀐다) ·
             처음 그림 뒤 알림을 꺼 둔 사이에 온 남의 새 말은 숨은 알림 칸으로 한 번 읽힌다(알림이 켜진 뒤엔 말 칸이 읽으니 하지 않는다)
-     [16-4] 모자람 줄에 무료가 다시 생기는 때(「월요일 0시에 무료 2번」 · 하루 안 「n시간 뒤」 · 무료 없는 종류·모르는 때는 없음) · 남의 과팅 사진 표식은 서체를 기다려 그린다(시한 뒤엔 있는 서체로)
+     [16-4] 모자람 줄에 무료가 다시 생기는 때(「월요일 0시에 무료 2번」 · 하루 안 「n시간 뒤」 · 무료 없는 종류·모르는 때는 없음) · 남의 과팅 사진 표식은 서체를 기다려 그린다(시한 뒤엔 있는 서체로) ·
+            (R11 검토) 셈·잔액은 [16-1] 이 여는 화면 밖에서도 천 단위 쉼표(쓰고 난 알림 「남은 n개」 · 내 글 꼬리표 · 이번 달 합계 · 소식 · 맡긴 토큰 · 지원 수)
      [10] 🔴 이 파일이 보낸 요청 전부에 장학금 프로필이 없다 · 표에 직접 쓰지 않는다 · 내 토큰 · 화면 오류 0(runSocial 이 끝에)
 
    시작 상태: [3]~[7] 을 마친 학생(FILL.verified·board·gating·chat) — 로그인한 채 켜고 커뮤니티를 연다. 🔴 결제는 꺼진 채(이 파일은 결제 화면을 열지 않는다).
@@ -74,6 +77,33 @@ function overflowReport() {
 runSocial({ title: '커뮤니티 화면 검증 — 최악 자료 · 마무리 다듬기', fill: ['verified', 'board', 'gating', 'chat'], minSent: 10 }, async ({ onPort, newPage, settle, tab }) => {
   /* ═══════════ [16-1] 최악 자료 (320px) ═══════════ */
   console.log('\n[16-1] 최악 자료(320px · break-ui) — 긴 값·짧은 값·큰 셈이 화면 밖으로 넘지 않는다 · 맨 숫자 없음');
+  {
+    /* (R11 검토 · ⑭) 로그인 문 제목 — 320px 에서 「로그인하면 커뮤니티를 볼 / 수 있어요」처럼 둘째 줄에 낱말 하나를 떨구지 않는다(.sc-gate-title text-wrap: balance).
+       글자마다 Range 로 줄을 가려 「볼 수」가 한 줄에 같이 있는지 본다(줄 끝 빈칸은 폭 0 이라 빠진다) */
+    const { ctx: gctx, page: g } = await newPage(false, { viewport: { width: 320, height: 640 } });
+    await g.goto(`http://localhost:${onPort}/`, { waitUntil: 'domcontentloaded' });
+    await settle(g);
+    await g.click('.nav-item[data-nav="community"]');
+    await g.waitForTimeout(700);
+    const gateLines = await g.evaluate(() => {
+      const t = document.querySelector('#community-body .sc-gate-title');
+      const n = t && t.firstChild;
+      if (!n || n.nodeType !== 3) return null;
+      const rg = document.createRange(), lines = [];
+      for (let i = 0; i < n.length; i += 1) {
+        rg.setStart(n, i); rg.setEnd(n, i + 1);
+        const r = rg.getClientRects()[0];
+        if (!r || !r.width) continue;
+        let L = lines.find((x) => Math.abs(x.top - r.top) < 4);
+        if (!L) lines.push(L = { top: r.top, s: '' });
+        L.s += n.data[i];
+      }
+      return lines.sort((a, b) => a.top - b.top).map((x) => x.s.trim());
+    });
+    await gctx.close();
+    eq([gateLines && gateLines.length, !!gateLines && gateLines.some((l) => l.includes('볼 수'))], [2, true],
+      '(R11 검토 · ⑭) 320px 로그인 문 제목은 두 줄이고 「볼 수 있어요」가 한 줄에 같이 있다 — 둘째 줄에 낱말 하나가 떨어지지 않는다(커뮤니티 전용 .sc-gate-title · text-wrap: balance)', gateLines);
+  }
   {
     st.morph = (name, r) => worstify(r);
     st.moreRooms = true;
@@ -233,22 +263,36 @@ runSocial({ title: '커뮤니티 화면 검증 — 최악 자료 · 마무리 �
     const onList = await padOf();
     if (await page.$('#community-body .sc-post[data-cm="open"]')) await page.click('#community-body .sc-post[data-cm="open"]');
     await page.waitForTimeout(900);
-    const f5 = await page.evaluate(() => {
+    const f5Probe = () => page.evaluate(() => {
       const foot = document.querySelector('#screen-cpost .sc-page-foot');
       const pad = parseFloat(getComputedStyle(appScroller()).scrollPaddingBottom) || 0;
       const sc = appScroller();
       const spacer = document.createElement('div'); spacer.style.height = '1600px'; document.getElementById('cpost-body').prepend(spacer);   // 글이 짧아도 맨 아래 칸이 고정 줄 밑에 오게 위를 늘린다(재고 나서 뗀다)
       const last = [...document.querySelectorAll('#cpost-body button, #cpost-body a[href]')].filter((e) => e.getClientRects().length).pop();
-      sc.scrollTop = 0;
-      if (last) last.focus();
+      /* 🔴 (R11 검토) 멀리 있는 칸에 초점을 주면 크롬은 그 칸을 가운데로 굴린다 — 여백이 모자라도 늘 보여 아래 셋째 대조가 헛돌았다.
+         초점 여백 경계에 반쯤 걸친 자리(칸 머리가 「창 끝 − 여백」보다 10px 위)에서 주면 크롬은 칸 끝을 「창 끝 − 여백」에 맞춘다 — 그때 고정 줄에 가리는지가 진짜 가림이다 */
+      if (last) {
+        sc.scrollTop = 0;
+        const sp = sc.getBoundingClientRect(), lr0 = last.getBoundingClientRect();
+        sc.scrollTop += lr0.top - (sp.bottom - pad - 10);
+        last.focus();
+      }
       const lr = last ? last.getBoundingClientRect() : null, fr = foot ? foot.getBoundingClientRect() : null;
-      const out = [currentScreen, !!foot && pad >= foot.offsetHeight, !!lr && !!fr && lr.bottom <= fr.top + 1];
+      const band = document.getElementById('cm-reply-to');
+      const out = [currentScreen, !!foot && pad >= foot.offsetHeight, !!lr && !!fr && lr.bottom <= fr.top + 1, !!band && !band.hidden];
       spacer.remove();
       return out;
     });
+    const f5 = await f5Probe();
+    /* (R11 검토) 「답글」을 누르면 고정 줄에 답글 띠가 붙어 줄이 높아진다(65 → 97px 안팎) — 그 꼴에서도 초점 칸이 줄 위에 서야 한다(전에는 여백 80px 이라 17px 가렸다) */
+    const rb = await page.$('#cpost-body [data-cm="reply"]');
+    if (rb) { await rb.click(); await page.waitForTimeout(300); }
+    const f5r = await f5Probe();
+    if (await page.$('#screen-cpost [data-cm="reply-off"]')) await page.click('#screen-cpost [data-cm="reply-off"]');
+    await page.waitForTimeout(200);
     if (await page.$('#screen-cpost .sub-back')) await page.click('#screen-cpost .sub-back');
     await page.waitForTimeout(500);
-    eq([onList, f5], [0, ['cpost', true, true]], '(R11 · WIG F5) 글·방·쓰기 화면은 아래 고정 줄 높이만큼 초점 굴림 여백(scroll-padding-bottom)을 둔다 — 맨 아래 단추에 초점을 주면 고정 줄 위에 선다(전에는 Tab 으로 내려간 칸을 댓글 줄·입력 줄이 덮었다) · 목록 화면엔 없음', [onList, f5]);
+    eq([onList, f5, f5r], [0, ['cpost', true, true, false], ['cpost', true, true, true]], '(R11 · WIG F5) 글·방·쓰기 화면은 아래 고정 줄 높이만큼 초점 굴림 여백(scroll-padding-bottom)을 둔다 — 맨 아래 단추에 초점을 주면 고정 줄 위에 선다(전에는 Tab 으로 내려간 칸을 댓글 줄·입력 줄이 덮었다) · (R11 검토) 답글 띠가 붙어 높아진 줄에서도 · 목록 화면엔 없음', [onList, f5, f5r]);
   }
   {
     /* 과팅 신청을 주선자가 거절한 글(declined_before · D23)은 「다시 신청할 수 없어요」 — 서버 낱말은 팀과 같지만 과팅은 「신청」(팀은 「지원」 그대로) */
@@ -263,6 +307,27 @@ runSocial({ title: '커뮤니티 화면 검증 — 최악 자료 · 마무리 �
     st.fail = null; st.failMsg = null;
     await closeIt();
     eq(err, ['이 글에는 다시 신청할 수 없어요', '이 글에는 다시 지원할 수 없어요'], '(R11 · R7 검토가 넘긴 문구) 주선자가 거절한 과팅 글에 다시 신청하면 「이 글에는 다시 신청할 수 없어요」 — 팀은 그대로 「지원」(같은 서버 낱말 declined_before · 부르는 곳이 글자를 고른다)', err);
+  }
+  {
+    /* (WIG Fo8 · R11 · R11 검토) 칸을 검사하는 보내기는 오류 글과 함께 걸린 칸으로 초점 — 인증·제보 시트(이름 빈 칸 → 이름 칸) ·
+       과팅 프로필 고치기 화면(쓰기 화면 틀 · 학번이 틀리면 머리 아래 한 줄 + 학번 칸 — 전에는 처음 만드는 폼만 칸으로 갔다) */
+    await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); scClaimOpen(); });
+    await page.waitForTimeout(400);
+    if (await page.$('#detail-sheet [data-sc="claim-send"]')) await page.click('#detail-sheet [data-sc="claim-send"]');
+    await page.waitForTimeout(300);
+    const claim = await page.evaluate(() => [document.activeElement && document.activeElement.id, ((document.getElementById('sc-cerr') || {}).textContent || '').trim()]);
+    await closeIt();
+    await page.evaluate(() => { gt.me = null; gt.meLoaded = false; });
+    await page.evaluate(() => gtProfileOpen());
+    await page.waitForTimeout(800);
+    const opened = await page.evaluate(() => currentScreen);
+    if (await page.$('#gt-year')) await page.fill('#gt-year', '99');
+    if (await page.$('#sc-write-go')) await page.click('#sc-write-go');
+    await page.waitForTimeout(500);
+    const prof = await page.evaluate(() => [document.activeElement && document.activeElement.id, ((document.getElementById('cw-err') || {}).textContent || '').trim()]);
+    if (await page.evaluate(() => currentScreen === 'cwrite')) { await page.click('#screen-cwrite .sub-back'); await page.waitForTimeout(400); }
+    eq([claim, opened, prof], [['sc-ctitle', '이름이나 주소를 적어 주세요'], 'cwrite', ['gt-year', '학번은 두 자리 숫자로 적어 주세요']],
+      '(WIG Fo8 · R11 검토) 칸을 검사하는 보내기는 걸린 칸으로 초점 — 인증·제보 「올리기」를 이름 없이 누르면 이름 칸 · 과팅 프로필 고치기 화면에서 학번이 틀리면 머리 아래 한 줄 「학번은 두 자리 숫자로 적어 주세요」 + 학번 칸', [claim, opened, prof]);
   }
 
   /* ═══════════ [16-3] 대화 — 사라진 말 건너뛰기 · 읽음 낭독 · 알림 꺼 둔 사이 새 말 ═══════════ */
@@ -359,6 +424,26 @@ runSocial({ title: '커뮤니티 화면 검증 — 최악 자료 · 마무리 �
     });
     eq(again, [['4개 모자라요', true, '월요일 0시에 무료 2번'], '5시간 뒤 무료 2번', null, null, ''],
       '🔴 (R11 · W07 (a)) 모자람 줄 — 이번 주 무료가 있는 종류(팀 지원 · 무료 다 씀)면 「n개 모자라요 · 토큰 받는 법 ›」 밑에 「월요일 0시에 무료 2번」(하루 안이면 「5시간 뒤 무료 2번」 · 때는 서버 week_resets_at) · 서버가 때를 안 주면 · 무료가 없는 종류(후기 열람)면 줄 없음 · 무료가 남았으면 모자람 자체가 없다', again);
+  }
+  {
+    /* (R11 검토 · ②) 셈·잔액은 [16-1] 이 여는 화면 밖에서도 천 단위 쉼표 — 쓰고 난 알림 「(남은 n개)」(머리 알약과 같은 잔액) · 내 글 꼬리표 「새 댓글 n」(같은 줄 「댓글 1,284」 옆) ·
+       이번 달 합계 「받음 +n · 씀 −n」 · 들어온 토큰 소식 · 맡긴 토큰 알약·시트 구석 · 「지원 n · n명 확인」. 잔액은 가짜 서버 지갑(산 것 12,840 + 받은 것 99), 이번 달 줄은 가짜 장부로 준다 */
+    const keepW = st.wallet, keepF = st.free, keepL = st.ledgerMore;
+    st.wallet = Object.assign({}, keepW || {}, { paid: 12840 });
+    st.free = 99;
+    st.ledgerMore = [{ id: 9101, d_paid: 1500, d_free: 0, reason: 'buy:pack_l', ref: 'o-9', created_at: now }, { id: 9102, d_paid: 0, d_free: -1200, reason: 'spend:post.bump', ref: 'post:1', created_at: now }];
+    const counts = await page.evaluate(async () => {
+      const spent = await scSpentNote({ t: 13000, f: 0, known: true }, '썼어요');
+      const month = await scLedMonth();
+      const bal = scBalanceHtml({ held_tokens: 1500, held: 3, claims_pending: 1200, paid: 0, free: 0 });
+      return [spent, String(month || '').replace(/^\d+월 /, ''), /새 댓글 1,284</.test(cmTagsHtml({ status: 'open' }, 1284, 2)),
+        /맡긴 토큰 1,500</.test(bal) && /확인 중 1,200</.test(bal), scHoldsHead(1500, 0).includes('>토큰 1,500<'),
+        scNewsTokens([{ id: 1, d_paid: 1500, d_free: 0, reason: 'x' }]).text, tmApplyNHtml({ apply_n: 1284, seen_n: 1000 })];
+    });
+    st.wallet = keepW; st.free = keepF; st.ledgerMore = keepL;
+    await page.evaluate(() => scLoadWallet());
+    eq(counts, [' · 토큰 61개를 썼어요(남은 12,939개)', '받음 +1,530 · 씀 −1,200', true, true, true, '토큰 1,500개가 들어왔어요', '<p class="tm-apply-n">지원 1,284 · 1,000명 확인</p>'],
+      '🔴 (R11 검토 · break-ui 맨 숫자) 셈·잔액은 어디서나 천 단위 쉼표(scN) — 쓰고 난 알림 「남은 12,939개」 · 내 글 꼬리표 「새 댓글 1,284」 · 이번 달 「받음 +1,530 · 씀 −1,200」 · 맡긴 토큰·확인 중 알약 · 맡긴 토큰 시트 구석 · 들어온 토큰 소식 · 「지원 1,284 · 1,000명 확인」(🔴 공고 시트 아래 커뮤니티 줄 D18 은 승인 화면이라 그대로)', counts);
   }
   {
     /* (GT-14) 남의 과팅 사진 표식 — 글자를 새기기 전에 그 서체를 기다린다(그림판은 그때의 서체로 한 번 그리고 끝) · 서체가 끝내 안 오면 시한(SC_FONT_WAIT_MS) 뒤 있는 서체로 그린다 */

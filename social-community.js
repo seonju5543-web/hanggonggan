@@ -279,7 +279,7 @@ function cmRefLabel(p, refs) {
 /* 꼬리표 — 글자로 · 줄에서는 최대 둘(S3 — 중요한 차례: 새 댓글 · 내려간 글 · 채택됨 · 현상금 · 베스트 · 합격 인증) */
 function cmTagsHtml(p, newCmt, max) {
   const t = [];
-  if (newCmt) t.push(`<span class="sc-tag best">새 댓글 ${Number(newCmt)}</span>`);
+  if (newCmt) t.push(`<span class="sc-tag best">새 댓글 ${scN(newCmt)}</span>`);
   if (p.status === 'hidden') t.push('<span class="sc-tag">내려간 글</span>');
   if (p.accepted_id) t.push('<span class="sc-tag ok">채택됨</span>');
   if (p.bounty) t.push(`<span class="sc-tag">현상금 ${Number(p.bounty)}</span>`);
@@ -959,7 +959,7 @@ function cmDrawPost() {
       ${p.mine ? '' : `<button type="button" class="chip ${p.liked ? 'active' : ''}" aria-pressed="${!!p.liked}" data-cm="vote" data-id="${Number(p.id)}">추천 ${scN(p.like_count)}</button>`}
       <button type="button" class="chip ${p.saved ? 'active' : ''}" aria-pressed="${!!p.saved}" data-cm="save" data-id="${Number(p.id)}">${p.saved ? '저장됨' : '저장'}</button>
     </div>
-    <h4 class="sc-h">댓글${open ? ' ' + open : ''}</h4>
+    <h4 class="sc-h">댓글${open ? ' ' + scN(open) : ''}</h4>
     <div id="cm-cmts">${tops.length ? `<div role="list">${tops.map((c) => cmCommentHtml(c, p, b) + kids(c.id).map((k) => cmCommentHtml(k, p, b)).join('')).join('')}</div>`
       : '<p class="sc-none">아직 댓글이 없어요</p>'}</div>
     ${cmHotHtml(p)}`;

@@ -1057,6 +1057,8 @@ function gtProfileHtml(o) {
    자동 매칭도 짝짓지 않는다(서버가 창 안 조건 · 신청 · 매칭 확정에서 지킨다 — 화면은 고르기만). 남에게 보이는 칸이 아니다(미리 보기 그대로) */
 const GT_AVOID = [['none', '없음'], ['dept', '같은 학과'], ['school', '같은 학교']];
 /* 보내기 전에 걸리는 것 — 성별(처음만) · 학번 꼴. 있으면 그 글자(눈에 보이는 줄로 — 두 번 누르기 전에 막는다) */
+/* 걸린 칸 — 학번 칸 id(scErrShow 셋째 인자 · WIG Fo8). 성별은 칩 묶음이라 칸 id 가 없다(처음 만드는 폼만 첫 칩으로 — gtClick 'profile-save') */
+function gtProblemField(bad) { return /학번/.test(String(bad || '')) ? 'gt-year' : null; }
 function gtProfileProblem() {
   const g = gt.me || {};
   if (!g.gender && !scPicked('gt-gender')) return '성별을 골라 주세요';
@@ -1069,7 +1071,7 @@ function gtProfileProblem() {
 async function gtProfileWrite() {
   const g = gt.me || {};
   const bad = gtProfileProblem();
-  if (bad) return { ok: false, err: bad };
+  if (bad) return { ok: false, err: bad, field: gtProblemField(bad) };
   const gender = g.gender || scPicked('gt-gender');
   const yearText = scVal('gt-year');
   const year = yearText ? Number(yearText) : null;
@@ -1108,7 +1110,7 @@ async function gtProfileOpen(from) {
   scWriteOpen({
     key: 'gt:prof', title: '과팅 프로필', go: '저장', busy: '저장하는 중…',
     body: () => gtProfileHtml({ page: true }),
-    send: async () => { const r = await gtProfileWrite(); return r.ok ? { ok: true } : { ok: false, err: r.err }; },
+    send: async () => { const r = await gtProfileWrite(); return r.ok ? { ok: true } : { ok: false, err: r.err, field: r.field }; },   // (R11 검토 · WIG Fo8) 학번이 틀리면 그 칸으로 초점
     done: () => {
       toast('저장했어요');
       const y = appScroller().scrollTop;
@@ -1261,7 +1263,7 @@ function gtClick(b) {
     /* 🔴 성별은 정하면 못 바꾼다 — 처음 저장은 두 번 누른다(첫 누름에 단추가 「성별 남으로 정해요 · 한 번 더」 · S10 · GT-06) · 걸리는 칸이 있으면 누르기 전에 보이는 줄로 */
     const bad = gtProfileProblem();
     if (bad) {   // (재설계 R11 · WIG Fo8) 걸린 칸으로 초점 — 학번 칸 · 성별은 첫 칩
-      scErrShow('gt-perr', bad, /학번/.test(bad) ? 'gt-year' : null);
+      scErrShow('gt-perr', bad, gtProblemField(bad));
       const chip = /성별/.test(bad) ? document.querySelector('#gt-gender .chip') : null;
       if (chip) chip.focus();
       return;

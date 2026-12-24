@@ -375,7 +375,7 @@ function tmTrustHtml(p) {
 /* 「지원 6 · 5명 확인」 — 남이 볼 때만(서버가 3건 아래면 비워 준다) */
 function tmApplyNHtml(p) {
   if (!p || p.mine || p.apply_n == null || !(Number(p.apply_n) > 0)) return '';
-  return `<p class="tm-apply-n">지원 ${Number(p.apply_n)} · ${Number(p.seen_n) || 0}명 확인</p>`;
+  return `<p class="tm-apply-n">지원 ${scN(p.apply_n)} · ${scN(p.seen_n)}명 확인</p>`;
 }
 /* (RC-14) 팀장이 지원자 묶음을 열었다 — 받은 지원을 「봤다」로(서버는 받은 사람만 · 처음 한 번만 적는다) · 못 보냈으면 다음에 다시 */
 function tmSeenMark(pid) {

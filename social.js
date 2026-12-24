@@ -550,7 +550,7 @@ function scSnap() { return { t: scTokens(), f: ((sc.wallet && sc.wallet.kinds) |
 async function scSpentNote(was, verb) {
   await scLoadWallet();
   const now = scSnap();
-  if (now.t < was.t) return ` · 토큰 ${was.t - now.t}개를 ${verb || '썼어요'}(남은 ${now.t}개)`;
+  if (now.t < was.t) return ` · 토큰 ${scN(was.t - now.t)}개를 ${verb || '썼어요'}(남은 ${scN(now.t)}개)`;
   if (now.f < was.f) return ' · 무료 1번을 썼어요';
   return '';
 }
@@ -561,7 +561,7 @@ async function scBackNote(was, ref) {
   await scLoadWallet();
   if (!was || !was.known) return '';   // 앞 지갑을 몰랐다(못 받아 왔다) — 견줄 수 없으면 말하지 않는다(0 과 견주면 잔액 전부가 '돌아왔다'가 된다)
   const now = scSnap();
-  if (now.t > was.t) { scLedOwn(ref); return ` · 토큰 ${now.t - was.t}개가 돌아왔어요`; }
+  if (now.t > was.t) { scLedOwn(ref); return ` · 토큰 ${scN(now.t - was.t)}개가 돌아왔어요`; }
   if (now.f > was.f) return ' · 무료 1번이 돌아왔어요';
   return '';
 }
@@ -1633,7 +1633,7 @@ function scCanPay(w) { return !!(typeof socialPayConfigured === 'function' && so
 function scBalanceHtml(w) {
   const held = Math.max(0, Math.floor(Number(w.held_tokens) || 0)), n = Math.max(0, Math.floor(Number(w.held) || 0)), wait = Math.max(0, Math.floor(Number(w.claims_pending) || 0));
   const pill = (k, text) => `<button type="button" class="sc-pill" data-sc="${k}">${esc(text)}<span class="sc-go" aria-hidden="true"> ›</span></button>`;
-  const pills = [held ? pill('holds-open', `맡긴 토큰 ${held}`) : n ? pill('holds-open', `맡긴 신청 ${n}`) : '', wait ? pill('claims-open', `확인 중 ${wait}`) : ''].join('');
+  const pills = [held ? pill('holds-open', `맡긴 토큰 ${scN(held)}`) : n ? pill('holds-open', `맡긴 신청 ${scN(n)}`) : '', wait ? pill('claims-open', `확인 중 ${scN(wait)}`) : ''].join('');
   return `<div class="sc-card sc-balance" data-sc-balance="${esc(scBalanceSig(w))}">
       ${scCanPay(w) ? '<button type="button" class="btn btn-outline sc-charge" data-sc="wallet-pay">충전</button>' : ''}
       <p class="sc-balance-num">${scN(scTokens())}<small>토큰</small></p>
@@ -1773,7 +1773,7 @@ function scHoldRowHtml(r) {
    🔴 구석을 「3개」로 쓰지 않는다 — 맡긴 토큰의 합인데 무료로 맡긴 줄이 섞이면 줄 수와 달라 「3개라면서 둘」로 읽혔다(R8 검토) */
 function scHoldsHead(tokens, n) {
   const t = tokens > 0 ? '맡긴 토큰' : n > 0 ? '맡긴 신청' : '맡긴 토큰';
-  const c = tokens > 0 ? `토큰 ${tokens}` : n > 0 ? `${n}건` : '';
+  const c = tokens > 0 ? `토큰 ${scN(tokens)}` : n > 0 ? `${scN(n)}건` : '';
   return `<div class="sc-sheet-head"><h3 class="sheet-title">${t}</h3>${c ? `<span class="sc-now">${c}</span>` : ''}</div>`;
 }
 /* 시트의 속 — 머리 · 줄들(또는 빈 꼴 · 못 받음) · 「돌아가기」 */
@@ -2014,7 +2014,7 @@ async function scLedMonth() {
     const n = (Number(r.d_paid) || 0) + (Number(r.d_free) || 0);
     if (n > 0) got += n; else spent -= n;
   });
-  const parts = [got ? `받음 +${got}` : '', spent ? `씀 −${spent}` : ''].filter(Boolean);
+  const parts = [got ? `받음 +${scN(got)}` : '', spent ? `씀 −${scN(spent)}` : ''].filter(Boolean);
   return parts.length ? `${now.getMonth() + 1}월 ${parts.join(' · ')}` : '';
 }
 /* 칩 줄 — 고른 것만 진하게 · 묶음 이름(낭독기) · 누르면 그 자리에서 다시 받는다(칩은 갈아 끼우지 않는다 — 초점이 칩에 남는다) */
@@ -3794,7 +3794,7 @@ async function scWriteSend(cfg, inSheet) {
     if (inSheet && /no_tokens/.test(scErrCode(res))) { await scLoadWallet(); if (sc.write === cfg && cfg.cost) scWriteConfirm(cfg, cfg.cost()); return; }
     if (inSheet) closeSheet();
     if (/not_verified|reverify|need_nickname|need_adult/.test(scErrCode(res))) { scFail(res); return; }
-    scErrShow('cw-err', (r && r.err) || scErrText(res));
+    scErrShow('cw-err', (r && r.err) || scErrText(res), r && r.err ? r.field : null);   // (R11 검토 · WIG Fo8) send 가 걸린 칸(field)을 주면 그 칸으로 초점(과팅 프로필 학번)
     return;
   }
   if (cfg.keep) scDraftClear(cfg.keep);
@@ -3898,11 +3898,11 @@ function scNewsItems() {
   const off = scUnfollowIds();
   const mine = (n.cmMine || []).filter((p) => !off.includes(Number(p.id)));
   const cmNew = mine.reduce((k, p) => k + Math.max(0, (Number(p.comment_count) || 0) - (seen.cm[p.id] != null ? Number(seen.cm[p.id]) : Number(p.comment_count) || 0)), 0);
-  if (cmNew > 0) out.push({ key: `cm:${mine.map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-mine', text: `내 글에 새 댓글 ${cmNew}개` });
+  if (cmNew > 0) out.push({ key: `cm:${mine.map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-mine', text: `내 글에 새 댓글 ${scN(cmNew)}개` });
   const on = scFollowIds();
   const fl = (n.cmFollow || []).filter((p) => on.includes(Number(p.id)));
   const flNew = fl.reduce((k, p) => k + Math.max(0, (Number(p.comment_count) || 0) - (seen.fl[p.id] != null ? Number(seen.fl[p.id]) : Number(p.comment_count) || 0)), 0);
-  if (flNew > 0) out.push({ key: `fl:${fl.map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-follow', text: `따라가는 글에 새 댓글 ${flNew}개` });
+  if (flNew > 0) out.push({ key: `fl:${fl.map((p) => p.id + '.' + p.comment_count).join(',')}`, kind: 'board', go: 'board-follow', text: `따라가는 글에 새 댓글 ${scN(flNew)}개` });
   return out;
 }
 /* 분야별 점의 수 — ② 답할 것 + ③ 새 결과 · 커뮤니티를 열기 전(받은 것이 없을 때)은 0 */
@@ -3982,7 +3982,7 @@ function scNewsTokens(ins) {
   const one = ins.length === 1 ? ins[0] : null;
   const back = one && /^release:/.test(String(one.reason || ''));
   const label = !one ? '' : back ? (SC_HOLD_LABEL[String(one.reason).split(':')[1]] || '') : (SC_LEDGER_LABEL[one.reason] || earnLabel[one.reason] || '');
-  const text = `${back ? `맡긴 토큰 ${sum}개가 돌아왔어요` : `토큰 ${sum}개가 들어왔어요`}${label ? ' · ' + label : ''}`;
+  const text = `${back ? `맡긴 토큰 ${scN(sum)}개가 돌아왔어요` : `토큰 ${scN(sum)}개가 들어왔어요`}${label ? ' · ' + label : ''}`;
   return { key: 'led:' + ins.map((r) => r.id).join(','), kind: 'wallet', go: 'wallet', text, bump: true };
 }
 /* 받침에 맞는 「이/가」(낱말 끝 글자가 받침이 있으면 「이」) */
@@ -3993,7 +3993,7 @@ function scNewsClaim(c, credit) {
   const label = SC_CLAIM_LABEL[c.kind] || '인증·제보';
   const ok = c.status === 'approved';
   return { key: `cl:${Number(c.id)}:${c.status}`, kind: 'wallet', go: 'claims', label: '보기', bump: credit > 0,
-    text: `${label}${scJosa(label)} ${ok ? '확인됐어요' : '반려되었어요'}${ok && credit > 0 ? ` · 토큰 ${credit}개가 들어왔어요` : ''}` };
+    text: `${label}${scJosa(label)} ${ok ? '확인됐어요' : '반려되었어요'}${ok && credit > 0 ? ` · 토큰 ${scN(credit)}개가 들어왔어요` : ''}` };
 }
 /* 커뮤니티를 열 때 알림 하나 — 가장 중요한 것 + 「보기」(여럿이면 「새 소식 n개 더」) · 이 세션에 이미 알린 것은 다시 안 알린다 ·
    토큰이 들어온 소식이 있으면 머리줄 알약이 한 번 톡(위로 — 내 지갑이 늘었다는 답 · W10) */

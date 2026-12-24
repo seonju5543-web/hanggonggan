@@ -10,7 +10,7 @@
 /* 문턱 · 안내 */
 .sc-gate { padding: var(--space-24) var(--space-20); }
 .sc-gate.empty { text-align: center; }
-.sc-gate-title { font-size: var(--t-xl); font-weight: 800; color: var(--text); margin-bottom: var(--sp-1); letter-spacing: var(--track-text); }
+.sc-gate-title { font-size: var(--t-xl); font-weight: 800; color: var(--text); margin-bottom: var(--sp-1); letter-spacing: var(--track-text); text-wrap: balance; }   /* (R11 검토) 320px 에서 「…볼 / 수 있어요」처럼 둘째 줄에 낱말 하나가 떨어지지 않게 두 줄 길이를 맞춘다 */
 /* 제목 바로 아래 단추 — 소개 한 줄을 지운 자리(2026-12-05)의 간격을 단추가 가져간다 */
 .sc-gate .btn { width: 100%; max-width: 240px; margin: var(--sp-3) auto 0; }
 .sc-note { display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16);
@@ -437,8 +437,9 @@ button.sc-origin:active .sc-origin-sum { color: var(--accent); }
    여기에는 커뮤니티 몫만 둔다 — 머리의 제목 두 줄 · 몸 · 아래 고정 줄 · 마스코트 숨김. */
 /* 글·방·쓰기 화면(app.js showScreen 이 #app 에 on-sc-full) — 아래 탭이 숨으니 그 자리(.app 아래 여백 = 탭 + 마스코트)를 비워 둘 까닭이 없다 */
 #app.on-sc-full { padding-bottom: 0; }
-/* (재설계 R11 · WIG F5) 아래 고정 줄(.sc-page-foot — 댓글 줄 · 입력 줄 · 행동 막대)이 Tab 으로 내려간 칸을 덮지 않게 — 초점을 따라 굴릴 때 그 줄 높이만큼 위에 세운다 */
-#app.on-sc-full { scroll-padding-bottom: calc(var(--space-40) + var(--space-40) + env(safe-area-inset-bottom)); }
+/* (재설계 R11 · WIG F5) 아래 고정 줄(.sc-page-foot — 댓글 줄 · 입력 줄 · 행동 막대)이 Tab 으로 내려간 칸을 덮지 않게 — 초점을 따라 굴릴 때 그 줄 높이만큼 위에 세운다.
+   (R11 검토) 가장 높은 꼴까지 — 답글 띠가 붙은 댓글 줄(97px 안팎 · 보통 줄은 65px)과 대화방 「새 말 n」 알약(줄 위 40px)을 덮는 112px(+ 안전 여백) */
+#app.on-sc-full { scroll-padding-bottom: calc(var(--space-40) + var(--space-40) + var(--space-32) + env(safe-area-inset-bottom)); }
 /* 🔴 마스코트도 숨는다 — 아래 고정 줄(댓글 · 말 입력)과 겹친다. chat.js 가 아래 탭을 따라 숨기지만(chatSyncFab) 대장님 파일은
    고치지 않고(2026-08-29 지시) 화면 표식으로 한 번 더 묶는다 — 그쪽 규칙이 바뀌어도 이 화면에서는 안 뜬다 */
 #app.on-sc-full .chat-fab, #app.on-sc-full .chat-hint { display: none !important; }
