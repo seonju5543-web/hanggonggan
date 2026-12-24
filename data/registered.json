@@ -32563,7 +32563,17 @@
    "noForm": "자동 등록(검수 전) 2026-12-24 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-24",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552213_1.pdf?sg=%EB%B6%99%EC%9E%84%201.%20%E3%80%8E%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD%20%EA%B0%80%EC%B9%98%EC%A0%90%ED%94%84%E3%80%8F%207%EA%B8%B0%20%EB%8C%80%ED%95%99%EC%83%9D%20%EA%B5%90%EC%9C%A1%EB%B4%89%EC%82%AC%EC%9E%90%20%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf"
+    },
+    {
+     "name": "본문이미지-2381x3368.png",
+     "url": "https://www.sogang.ac.kr/dataview/board/141/2ea0d453-15e5-426c-8ad4-011a74ae0c6a.png",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552213?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto"
   },
@@ -32598,7 +32608,16 @@
    "noForm": "자동 등록(검수 전) 2026-12-24 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-24",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "장학금지급원서.hwp",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552209_1.hwp?sg=%EC%9E%A5%ED%95%99%EA%B8%88%EC%A7%80%EA%B8%89%EC%9B%90%EC%84%9C.hwp"
+    },
+    {
+     "name": "자소서양식.hwp",
+     "url": "https://www.sogang.ac.kr/file-fe-prd/board/141/552209_2.hwp?sg=%EC%9E%90%EC%86%8C%EC%84%9C%EC%96%91%EC%8B%9D.hwp"
+    }
+   ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552209?bbsConfigFk=141&namepage=ScholarshipNotice",
    "sourceKind": "auto",
    "applyEmail": "sgs8730@sogang.ac.kr",

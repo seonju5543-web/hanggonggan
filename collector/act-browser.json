@@ -35,52 +35,13 @@
   "at": "2026-12-07",
   "tries": 2
  },
- "https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do": {
-  "at": "2026-12-09",
-  "tries": 2
- },
  "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275054/artclView.do": {
-  "at": "2026-12-10",
-  "tries": 2
- },
- "https://blog.naver.com/pro_to_u/224484500968": {
-  "at": "2026-12-03",
-  "tries": 1,
-  "lines": [
-   "공소청 업무와 형사사법제도에 관심이 많은",
-   "18세 이상 대한민국 국민 누구나"
-  ],
-  "excludes": [],
-  "from": "브라우저 본문",
-  "documents": [
-   "2027년 공소청 국민기자단 지원서",
-   "형식은 카드뉴스, 영상 등 자유"
-  ]
- },
- "https://kau.ac.kr/kaulife/event.php?code=s1401&page=&mode=read&seq=11569": {
-  "at": "2026-12-10",
-  "tries": 2
- },
- "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172204&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
   "at": "2026-12-10",
   "tries": 2
  },
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53784&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-10",
   "tries": 2
- },
- "https://www.k-startup.go.kr/web/contents/webNOTICE_MATR.do?page=1&viewCount=18&id=176891&schBdcode=&schGroupCode=&schM=view": {
-  "at": "2026-12-10",
-  "tries": 2
- },
- "https://xn--289a74g35ad77bgsep7dntbbx5b.com/": {
-  "at": "2026-12-03",
-  "tries": 1,
-  "lines": [
-   "선정 규모는 15팀 이내에서 변동 가능"
-  ],
-  "excludes": [],
-  "from": "브라우저 본문"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161092&noCat=501": {
   "at": "2026-12-10",
@@ -371,5 +332,9 @@
   ],
   "excludes": [],
   "from": "브라우저 본문"
+ },
+ "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795380&pWise=sub&pWiseSub=C2": {
+  "at": "2026-12-24",
+  "tries": 1
  }
 }
