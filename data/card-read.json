@@ -6390,8 +6390,11 @@
    "multi": false,
    "head": 1500000,
    "deadline": null,
+   "asks": [],
+   "aiDoc": null,
    "hash": "d88416616e84ec71",
-   "readAt": "2026-12-25"
+   "readAt": "2026-12-25",
+   "reviewedAt": "2026-12-25"
   },
   "auto-sknou51824954artclviewdo": {
    "title": "2026. 2학기 (교외장학)학업지속장학생 선발 (재)안내",
