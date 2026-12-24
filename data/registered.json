@@ -32533,6 +32533,97 @@
     "raw": "2027년 1학기 입학생, 복학예정자 지원 가능, 타 장학금과 중복수혜 가능"
    },
    "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-1dj216s",
+   "name": "[교외] 인천공항 가치점프 교육봉사자 모집 안내(1/7 마감, 봉사장학금 300만원)",
+   "boardTitle": "[교외] 인천공항 가치점프 교육봉사자 모집 안내(1/7 마감, 봉사장학금 300만원)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-24",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-07",
+   "deadlineFrom": "게시판 요약 · 1/7 마감",
+   "period": "접수 ~2027-01-07",
+   "summary": "서강대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서강대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-24 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-24",
+   "attachments": [],
+   "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552213?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-08me3t9",
+   "name": "[교외] 라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
+   "boardTitle": "[교외] 라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2026-12-24",
+   "provider": "주관 기관 원문 확인",
+   "amount": "등록금 전액",
+   "amountValue": 0,
+   "deadline": "2027-01-14",
+   "deadlineFrom": "공고 원문 · [교외] 라성정형기재단 장학생 선발 안내(1/14 마감, 경영/경제, 등록금 전액)",
+   "period": "접수 ~2027-01-14",
+   "summary": "서강대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서강대학교"
+   },
+   "documents": [
+    "장학금 지급원서(자필 작성)",
+    "자기소개서(자필 작성)",
+    "성적증명서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-24 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-24",
+   "attachments": [],
+   "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552209?bbsConfigFk=141&namepage=ScholarshipNotice",
+   "sourceKind": "auto",
+   "applyEmail": "sgs8730@sogang.ac.kr",
+   "applyEmailSource": "5. 신청방법: 모든 서류를 하나의 PDF 파일로 통합 하여 학생지 원팀 이메일로 제출 … 이메일: sgs8730@sogang.ac.kr",
+   "applyEmailFrom": "공고 원문",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "3. 지원자격",
+    "2027년 1학기 기준 경영/경제학과 2학년 1학기 진학 예정자",
+    "평균 성적 3.5/4.5(3.2/4.3) 이상 및 과목당 3.0/4.5(2.7/4.3) 이상"
+   ],
+   "excerpts": [
+    "4. 신청기한: 2027년 1월 14일(목)까지",
+    "7. 문의 : 학생지원팀 02-705-8730"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "ratio",
+    "value": 0,
+    "ratio": 1,
+    "min": 0,
+    "max": 0,
+    "raw": "1. 장학금: 등록금 전액 정규학기 내 졸업 시까지 등록금 전액 2. 학교 추천인원: 8명(2배수) 재단 최종 선발인원 4명 지원자가 많을 경우 제출된 서류를 심사하여 학생지원팀에서 추천 대상 선발"
+   },
+   "amountFrom": "공고 원문"
   }
  ]
 }

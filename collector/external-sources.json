@@ -335,8 +335,8 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
-    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+    "checkedAt": "2026-12-24",
+    "why": "홈페이지 못 엶 (TypeError: EAI_AGAIN)",
     "best": null
    }
   },
@@ -346,8 +346,8 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
-    "why": "홈페이지 못 엶 (TimeoutError: 23)",
+    "checkedAt": "2026-12-24",
+    "why": "홈페이지 못 엶 (TimeoutError)",
     "best": null
    }
   },
@@ -357,7 +357,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.yanggu.go.kr/",
@@ -371,7 +371,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "홈페이지 못 엶 (HTTP 416)",
     "best": null
    }
@@ -382,7 +382,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.wando.go.kr/",
@@ -396,10 +396,10 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "최고 0건 ((홈))",
     "best": {
-     "url": "http://www.dooeul.or.kr/home/main/index.do",
+     "url": "https://www.dooeul.or.kr/home/main/index.do",
      "signals": 0
     }
    }
@@ -410,7 +410,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.sri.re.kr/nuri/",
