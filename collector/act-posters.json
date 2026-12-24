@@ -2979,6 +2979,28 @@
    "src": "https://www.cbnu.ac.kr/DATA/bbs/104/20261223120430867_VMzO.jpg",
    "v": 2,
    "noRobots": true
+  },
+  "act-0iivc93": {
+   "at": "2026-12-24",
+   "school": "www.korea.kr",
+   "none": "포스터로 쓸 그림 없음 (포스터 꼴이 아님 (1440×920) · 여러 글에 같은 그림(공통 그림) · 포스터 꼴이 아님 (720×454))",
+   "v": 2
+  },
+  "act-02fs8mb": {
+   "at": "2026-12-24",
+   "school": "www.kookmin.ac.kr",
+   "file": "data/act-posters/6d05e26994ebf28d.webp",
+   "src": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=963ccc3ed02447e0909833231559ff14",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-0mnd7t7": {
+   "at": "2026-12-24",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/19d21c7fda34b0ab.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_24_120622.png",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -3291,6 +3313,9 @@
    ],
    "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_17_153218.png": [
     "act-020mno9"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_24_120622.png": [
+    "act-0mnd7t7"
    ]
   },
   "www.k-startup.go.kr": {
@@ -3920,6 +3945,9 @@
    ],
    "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=266bab5ed60441edbc01894007bf8b57": [
     "act-01ujeal"
+   ],
+   "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=963ccc3ed02447e0909833231559ff14": [
+    "act-02fs8mb"
    ]
   },
   "www.knou.ac.kr": {
@@ -4098,7 +4126,8 @@
     "act-03b6ugt"
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/16/45c8455fa88fb7d54b1b243930107ea8.jpg": [
-    "act-03b6ugt"
+    "act-03b6ugt",
+    "act-0iivc93"
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/21/4d6ab401e727f0e5b52de97f7c7ae296.jpg": [
     "act-03b6ugt"
@@ -4122,7 +4151,8 @@
     "act-03b6ugt"
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/17/af22c893799b9d71ec10270112c9623c.jpg": [
-    "act-03b6ugt"
+    "act-03b6ugt",
+    "act-0iivc93"
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/16/52647506b2395e87e33863daa3a7528b.jpg": [
     "act-03b6ugt"
@@ -4147,6 +4177,51 @@
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/21/27524bdbce33b7df40b3a05ab2f54364.jpg": [
     "act-03b6ugt"
+   ],
+   "https://www.korea.kr/common/download.do?fileId=198618514&tblKey=GMN": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/d56690bd8146710fef50b773309c3b4b.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/23/d619cbab2e098f4c597f557abee5e57f.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/23/de98ed868f0c4787f47de3a5f8582927.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/23/598827ba3c28e685be53ae24ce8a5b98.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/f600c987fef846dd9696d478675b9582.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/22/3d2e47c7f238d905be7a0006abe11ea6.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/18/2ea34bcde5ec8d70facf7b9b3fbf20e4.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/04/6c2e8c82bbe6704e1872f6532bd9ac40.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/22/173b8fb3ec3d19b23dbdece7f35ad72e.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/15/9bcd854c79b8908673d7c4361baaba8c.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/aad25041ed5a487f146256138664af90.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/8dcc8287cf770620bd352737724e44ec.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/533b443d2d86cd7f6bc84d993aca4af4.jpg": [
+    "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/6ec61c4a54dd7c9f27577c6e97f9e9a0.jpg": [
+    "act-0iivc93"
    ]
   },
   "wise.dongguk.ac.kr": {
