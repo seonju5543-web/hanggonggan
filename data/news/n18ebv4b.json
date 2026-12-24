@@ -1,7 +1,18 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "[공사 안내] 정·후문 주차관제 시스템 교체 공사(12. 28. ~ 30.)",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56286",
+   "postedAt": "2026-12-24",
+   "postId": "56286",
+   "kind": "생활",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-24"
+  },
   {
    "title": "[도서관] 폐기도서 수거 작업에 따른 도로 통제 안내 (12. 24.)",
    "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56279",
@@ -158,16 +169,6 @@
    "src": "4d730c6c",
    "foundAt": "2026-11-24",
    "thumb": "data/news/img/fe16f83caf080760.webp"
-  },
-  {
-   "title": "( 성평등가족부) 2026년 9~24세 취약계층 여성청소년 생리용품 구매비용(바",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55919",
-   "postedAt": "2026-11-23",
-   "postId": "55919",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-23"
   }
  ]
 }

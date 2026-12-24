@@ -1,7 +1,19 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "공통 [아이티센클로잇] 엔터프라이즈분야 영업 추천채용",
+   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323894",
+   "postedAt": "2026-12-24",
+   "postId": "323894",
+   "kind": "채용",
+   "school": "경희대학교",
+   "campus": "",
+   "src": "a92b27ac",
+   "foundAt": "2026-12-24",
+   "desc": "1. 제출방법 ① 추천채용 서류 미래인재센터 이메일 제출 ▶ work_register@khu.ac.kr"
+  },
   {
    "title": "공통 2026학년도 신입생 사교육 영향평가 설문조사 실시 안내 ★커피 기프티콘 증정★",
    "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323889",
@@ -433,17 +445,6 @@
    "campus": "",
    "src": "a92b27ac",
    "foundAt": "2026-11-25"
-  },
-  {
-   "title": "국제 (~11.27)[Counseling Center (Global)] Focus & Time Mana...",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323624",
-   "postedAt": "2026-11-20",
-   "postId": "323624",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/e07782bd92d8eae6.webp"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": [
   {
    "title": "[정보전산원] 학생 통합정보시스템 2차 인증 의무 적용 안내[적용 일정:1. 4.(월) 14:00~]",
@@ -396,15 +396,6 @@
    "src": "4da0b96f",
    "foundAt": "2026-11-24",
    "thumb": "data/news/img/a160e4730e009705.webp"
-  },
-  {
-   "title": "[교무과] 2026년 SEOULTECH 교육상 추천 후보자 공개검증",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898084&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-23",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-23"
   }
  ]
 }

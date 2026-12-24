@@ -1,7 +1,17 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "[채용공고] 2026년도 제14회 계약직원(사무원) 경력경쟁채용시험 최종합...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71418",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-24"
+  },
   {
    "title": "[모집공고] 2026 전남대학교 송년음악회 참석 신청 및 연말 메시지 ...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71410",
@@ -398,16 +408,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[취업정보] [Keysight Korea]Field Service Engi...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71280",
-   "postedAt": "2026-12-10",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/33f610093b8707d2.webp"
   }
  ]
 }

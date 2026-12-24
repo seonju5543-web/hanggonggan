@@ -1,7 +1,19 @@
 {
  "school": "성신여자대학교",
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": [
+  {
+   "title": "[교육혁신원] 2026학년도 성신여자대학교 교육혁신 포럼 개최",
+   "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162834/artclView.do",
+   "postedAt": "2026-12-24",
+   "kind": "행사",
+   "school": "성신여자대학교",
+   "campus": "",
+   "src": "941f3c93",
+   "foundAt": "2026-12-24",
+   "thumb": "data/news/img/a107aebd092e3bec.webp",
+   "desc": "2026 학년도 대학혁신지원사업의 시행으로 축적된 우리 대학의 교육혁신 성과를 대내· 외에 공유하고 , 미래 대학교육 혁신의 방향성과 과제를 논의· 제시하기 위하여 아래와 같이 교육혁신 포럼 행사를 개최하오니 많은…"
+  },
   {
    "title": "[대학일자리플러스센터] 2027년 2월 졸업예정자 진로·취업계획 조사 참여 안내",
    "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162755/artclView.do",
@@ -160,18 +172,6 @@
    "campus": "",
    "src": "941f3c93",
    "foundAt": "2026-11-24"
-  },
-  {
-   "title": "[장애학생지원팀] 2026년 연말맞이 장애인식개선 미니콘서트 진행",
-   "url": "https://www.sungshin.ac.kr/bbs/main_kor/3181/162053/artclView.do",
-   "postedAt": "2026-11-23",
-   "kind": "행사",
-   "school": "성신여자대학교",
-   "campus": "",
-   "src": "941f3c93",
-   "foundAt": "2026-11-23",
-   "thumb": "data/news/img/bfdbbf844d0fc16d.webp",
-   "desc": "장애학생지원팀에서 2026년 연말을 맞아 장애인식개선 미니콘서트를 진행하오니 많은 관심과 참여 부탁드립니다."
   }
  ]
 }
