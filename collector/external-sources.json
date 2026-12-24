@@ -193,7 +193,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://injae.gwd.go.kr/",
@@ -207,8 +207,8 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
-    "why": "홈페이지 못 엶 (TypeError: UND_ERR_SOCKET)",
+    "checkedAt": "2026-12-24",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
   },
@@ -218,8 +218,8 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
-    "why": "홈페이지 못 엶 (TypeError: ECONNRESET)",
+    "checkedAt": "2026-12-24",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
   },
@@ -229,12 +229,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://www.chungju.go.kr/",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-24",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+    "best": null
    }
   },
   {
@@ -259,7 +256,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -286,7 +283,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
     "best": null
    }
@@ -297,12 +294,9 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
-    "why": "최고 0건 ((홈))",
-    "best": {
-     "url": "https://dalseoij.org/",
-     "signals": 0
-    }
+    "checkedAt": "2026-12-24",
+    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+    "best": null
    }
   },
   {
@@ -311,7 +305,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-24",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://hmg-scholar.recruiter.co.kr/career/home",

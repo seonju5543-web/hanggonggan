@@ -1,6 +1,6 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-23",
+ "updatedAt": "2026-12-24",
  "items": [
   {
    "title": "공통 우양재단 마루,나래,다솜 신규장학생 모집",
@@ -470,24 +470,6 @@
    "school": "경희대학교",
    "campus": "",
    "foundAt": "2026-10-26"
-  },
-  {
-   "title": "공통 2026-2학기 선원가족 장학생 모집 안내(연장)",
-   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323398",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "경희대학교",
-   "campus": "",
-   "foundAt": "2026-10-24"
-  },
-  {
-   "title": "공통 2026-2학기 푸른등대 기부장학금(2차) 신규장학생 모집 안내",
-   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323397",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "경희대학교",
-   "campus": "",
-   "foundAt": "2026-10-24"
   }
  ]
 }

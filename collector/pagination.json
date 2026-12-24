@@ -285,7 +285,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.daejeonyouthportal.kr/": {
   "ok": false,
@@ -297,7 +297,7 @@
  },
  "https://youth.gyeongnam.go.kr/": {
   "ok": false,
-  "checkedAt": "2026-12-10"
+  "checkedAt": "2026-12-24"
  },
  "http://www.ghjanghak.kr/": {
   "ok": false,
@@ -313,7 +313,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.ikef.or.kr/page.php?id=%2Fkj%2Fscholar_schedule": {
   "ok": true,
@@ -349,7 +349,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://paan.or.kr/": {
   "ok": false,
@@ -481,7 +481,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.seoultech.ac.kr/service/board/rec": {
   "ok": true,
@@ -505,7 +505,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do": {
   "ok": false,

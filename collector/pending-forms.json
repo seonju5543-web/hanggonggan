@@ -1672,9 +1672,8 @@
    "name": "공통 우양재단 마루,나래,다솜 신규장학생 모집",
    "target": "공통 우양재단 마루,나래,다솜 신규장학생 모집",
    "added": "2026-12-23",
-   "fetched": false,
+   "fetched": true,
    "schematized": false,
-   "tries": 1,
    "lastTryAt": "2026-12-23"
   },
   {
@@ -1682,6 +1681,30 @@
    "name": "[공통][교외] 2026년 우양재단 신규 장학생(마루.나래.다솜) 선발 안내(~1/15)",
    "target": "2026년 우양재단 신규 장학생(마루.나래.다솜) 선발",
    "added": "2026-12-23",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-0drmj8s",
+   "name": "[교외] 우양재단 장학생 선발 안내(1/15 마감, 학업장려금 150만원)",
+   "target": "우양재단 장학생 선발 안내(1/15 마감, 학업장려금 ",
+   "added": "2026-12-24",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-5menuid100ptabno5siteno2-1x791z8",
+   "name": "(다빈치) 2026학년도 동계방학 교내 근로지 국가근로장학생 추가 모집",
+   "target": "(다빈치) 2026학년도 동계방학 교내 근로지 국가근로",
+   "added": "2026-12-24",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-amepagescholarshipnotice-0x4hkgk",
+   "name": "[교외] 정수장학회 장학생 선발 안내(1/15 마감, 2학년, 등록금 전액 및 학업장려금 연 200만원)",
+   "target": "정수장학회 장학생 선발 안내(1/15 마감, 2학년, ",
+   "added": "2026-12-24",
    "fetched": true,
    "schematized": false
   }
