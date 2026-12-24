@@ -679,6 +679,88 @@
 
 아직(다음): 결제·본인확인 창의 웹 규칙 열하나(`wig-after.md` 3절 — 결제를 켜기 전에 한 번에) · `SC_ERR` 의 다음 걸음 셋(정지 · 찾지 못함 · 규칙에 안 맞음) · 아래 탭 「커뮤니티」 svg aria-hidden(켜는 날) · 실기기 확인(아이폰 키보드 맞춤 · VoiceOver 로 읽음 「안 읽은 사람 n명」과 알림 꺼 둔 사이 새 말 · 안드로이드 TalkBack · 길게 누르기 · 오른쪽 쓸어 뒤로).
 
+### 13-4. 다음 세션이 이어서 할 일 (2026-12-24 인계 · 개발자 「다음 커뮤니티 세션이(새 채팅) 이어서 작업할 수 있게 설정해줘」)
+
+**지금 상태**
+- 재설계 R0~R11 과 검토 반영이 작업 브랜치·기본 브랜치·main 세 곳에 나갔다(2026-12-24 · 개발자 「작업 내용 전부 메인에 푸쉬」). 그래도 학생 화면에는 안 보인다 — 커뮤니티는 꺼진 채(`social-config.js` `endpoint` 빈칸) · 결제도 꺼진 채(`socialPayConfigured`).
+- 개발자 답(12-24): ① 모집 글에 역할이 적혀 있으면 지원할 때 역할 고르기 필수 — 그대로(「이대로 두고」) ② 대장님 작별 인사의 「장학금 소식은 알림으로 챙겨 드릴게요!」 삭제(알림을 끈 학생에게는 거짓 · `chat-kb.js` · test-collector 「대장님 말귀」 절이 잠근다) ③ 배포는 전부.
+- 경위는 `SESSIONS.md` 「2026-12-05~24」 · 사양은 `docs/designs/community-research/synthesis.md` · 단계마다 되돌리지 말 것은 위 13-3 · 화면 품질 표는 `docs/designs/community-research/wig-after.md`(102 → 18).
+
+**새 세션이 먼저 읽을 것(이 차례)**
+1. 위 13-3 의 「승인 화면을 건드린 것」 표와 「개발자 확인 목록」 — 개발자 답이 아직 없는 것들.
+2. 13-3 「P2 — 설계 먼저」 표 — 짓기 전에 서버 표·정책·약관부터 정한다.
+3. 시안 갤러리 `docs/designs/mockups/social/index.html`(사진 70장 · 다시 찍기 `node tools/social-shots.js` — 날짜·시각만 바뀐 사진은 커밋하지 않는다).
+
+**남은 일(할 수 있는 차례)**
+
+| 차례 | 일 | 먼저 필요한 것 |
+|---|---|---|
+| 1 | 개발자 확인 목록의 답 받기(「돌려받음」/「돌아왔어요」 낱말 · 나간 사람 재지원 · 과팅 문구 · 지갑 합계 방식 등) | 개발자 |
+| 2 | 공고 시트 아래 커뮤니티 줄(D18) — 「댓글 1284」 쉼표 · 둘째 줄 · 「팀 찾는 사람 n」 · 띄어쓰기 없는 긴 제목 끊기 | 🔴 승인 화면 — 시안을 먼저 보여 주고 승인(스킬 approved-design) |
+| 3 | MY 「커뮤니티」 줄(D5 — 닉네임·학교 확인·차단 목록 안쪽 화면 · 지금은 지갑 시트 맨 밑 작은 줄) | 🔴 시안 먼저 |
+| 4 | 서버 남은 몫 — 영입 제안에 역할 없음 · 링크·닉네임 초대가 주선자가 거절한 사람을 안 막음 · 워커가 `avoided` 를 오류로 셈 · `invite_use_code`·`join_code_peek` 시도 상한 · 관리자 환불 요청 목록 · `wallet_me` 이번 달 합계 | 0014 뒤 새 이전 파일 · `verify-social-sql.mjs` 로 잰다 |
+| 5 | 결제·본인확인 창의 웹 규칙 열하나(`wig-after.md` 3절) | 결제를 켜기 전에 한 번에 · 🔴 돈이 나가는 호출은 개발자가 채팅에서 지시했을 때만 |
+| 6 | 실기기 확인 — VoiceOver·TalkBack 의 「안 읽은 사람 n명」(단체방에서 3 → 2 로 줄 때 다시 읽는지) · 알림 꺼 둔 사이 새 말 · 아이폰 키보드 · 길게 누르기 · 오른쪽 쓸어 뒤로 | 개발자 폰 |
+| 7 | P2 — 투표 · 사진 · 댓글 추천 · 답장 · 폰 알림 · 팀으로 신청 | 설계 먼저(13-3 표) |
+| 8 | 켜는 날 — 9절 켜는 순서(Supabase 에 0009~0014 · 워커 · 도메인 · 약관 · `endpoint`) | 개발자 |
+
+**검사 — 커뮤니티를 고쳤으면**
+- 커뮤니티 화면 검사는 열 파일: `verify/verify-social.js` · `verify-social-parts.js` · `verify-social-board.js` · `verify-social-team.js` · `verify-social-gating.js` · `verify-social-news.js` · `verify-social-wallet.js` · `verify-social-chat.js` · `verify-social-p1.js` · `verify-social-edge.js`(+ `verify-admin-social.js`). 파일마다 300초 안(부하 없이 150초 안팎 — board·chat 이 가장 무겁다 · 검사를 더하면 다른 파일에 붙이거나 나눈다).
+- 서버 표는 `verify/verify-social-sql.mjs`(진짜 Postgres — 아래 `pg-up.sh`) · 워커는 `verify/verify-social-server.mjs`. 공용 준비는 `verify/social-harness.js` · 최악 자료는 `verify/social-worst.js`(새 칸을 그리면 `W_TEXT`·`W_NUM` 에 그 칸의 서버 상한을 더한다).
+- GitHub 은 `.github/workflows/verify-ui.yml` 이 네 묶음으로 돈다(새 드라이버는 목록 끝 · 자리 % 4 로 묶음 합을 다시 본다 · 예산 20분은 키우지 않는다).
+- push 전 전수는 아래 세 스크립트로 — 버리는 사본(`git worktree add --detach <폴더> <커밋>` 뒤 `bash tools/setup-collab.sh`)에서 관문 16 + 드라이버 전부. 🔴 '전부 초록'이라 말하기 전에 관문 16개를 한 번에 돌린다(form-snapshot 을 빠뜨린 채 초록이라 한 적이 있다).
+- 이번에 잘 된 일하는 꼴: 단계마다 구현 → 처음 보는 검토자의 검토+고침 → 버리는 사본 전수 → push. 새 검사는 고친 것을 되돌린 사본에서 빨개지는지(red-green) 본다 — 이번에 무력한 검사 셋(닫힌 시트 · 화면 넘침 · 고정 줄 초점)을 이것으로 찾았다.
+
+로컬 전수 스크립트 셋 — 세션의 scratchpad 에 그대로 붙여 쓴다(저장소에 실행 파일로 두지 않았다 · `SP` 는 그 폴더).
+
+```bash
+# pg-up.sh — 커뮤니티 서버 표 검사용 Postgres (root 로는 initdb 를 못 해 postgres 사용자로) · 쓰는 법: source pg-up.sh
+D=/tmp/pg-social; BIN=/usr/lib/postgresql/16/bin
+if ! su postgres -c "$BIN/pg_ctl -D $D/data status" >/dev/null 2>&1; then
+  if [ ! -f $D/data/PG_VERSION ]; then
+    rm -rf $D; mkdir -p $D/data $D/sock; chown -R postgres:postgres $D
+    su postgres -c "$BIN/initdb -D $D/data -A trust -U postgres >/dev/null"
+  fi
+  mkdir -p $D/sock; chown postgres:postgres $D/sock
+  su postgres -c "$BIN/pg_ctl -D $D/data -o \"-k $D/sock -p 55432 -c listen_addresses=''\" -l $D/log start" >/dev/null
+  sleep 2
+fi
+export SOCIAL_PG_HOST=$D/sock SOCIAL_PG_PORT=55432 SOCIAL_PG_USER=postgres
+```
+
+```bash
+# ci-all.sh — verify-ui.yml 의 드라이버 밖 관문 전부(16개) · 쓰는 법: ROOT=<사본> PORT=<빈 포트> OUT=<결과 폴더> SP=<스크립트 폴더> bash ci-all.sh
+set -u
+cd "$ROOT" || exit 2; mkdir -p "$OUT"; : > "$OUT/ci-summary.txt"
+export NODE_PATH=/opt/node-tools/node_modules
+export CHROME_PATH=${CHROME_PATH:-$(ls -d /opt/pw-browsers/chromium-*/chrome-linux64/chrome | head -1)}
+run() { local n="$1"; shift; ( "$@" ) > "$OUT/ci-$n.log" 2>&1; echo "$n rc=$?" | tee -a "$OUT/ci-summary.txt"; }
+run essay-submit node verify/verify-essay-submit.mjs;  run essay-ask node verify/verify-essay-ask.mjs
+run essay-guard node verify/verify-essay-guard.mjs;    run apply-guard node verify/verify-apply-guard.mjs
+run notify-rules node verify/verify-notify-rules.js;   run push-server node verify/verify-push-server.mjs
+run social-sql bash -c "source $SP/pg-up.sh >/dev/null 2>&1; node verify/verify-social-sql.mjs"
+run social-server node verify/verify-social-server.mjs; run form-snapshot node verify/form-snapshot.mjs
+run insta node verify/verify-insta.js;  run admin-build bash _admin/build.sh;  run ui-tone node verify/ui-tone.mjs
+run audit-data node verify/audit-data.js;  run no-unknown node verify/no-unknown-scan.cjs
+run test-collector env DOC_GATES=1 node verify/test-collector.mjs
+python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 & SRV=$!; sleep 2
+run drive env PORT="$PORT" timeout -k 10 300 node verify/drive.js; kill "$SRV"
+echo "--- 끝 ($(grep -c 'rc=0' "$OUT/ci-summary.txt") 통과 / $(wc -l < "$OUT/ci-summary.txt") 관문)"
+```
+
+```bash
+# run-drivers.sh — 화면 검사 드라이버 전부(목록은 그 사본의 verify-ui.yml 에서 읽는다) · 쓰는 법: ROOT=<사본> PORT=<다른 빈 포트> OUT=<결과 폴더> bash run-drivers.sh
+cd "$ROOT" || exit 2; mkdir -p "$OUT"; : > "$OUT/summary.txt"
+python3 -m http.server $PORT --bind 127.0.0.1 >/dev/null 2>&1 & SRV=$!; sleep 1
+export NODE_PATH=/opt/node-tools/node_modules PORT
+export CHROME_PATH=${CHROME_PATH:-$(ls -d /opt/pw-browsers/chromium-*/chrome-linux64/chrome | head -1)}
+LIST=$(sed -n '/for f in /,/; do/p' .github/workflows/verify-ui.yml | tr -s ' \\;' '\n' | grep '^verify-.*\.js$' | tr '\n' ' ')
+for f in $LIST; do t0=$SECONDS; timeout -k 10 300 node "verify/$f" > "$OUT/${f%.*}.log" 2>&1; echo "$f rc=$? $((SECONDS - t0))s" >> "$OUT/summary.txt"; done
+kill $SRV; echo DONE >> "$OUT/summary.txt"
+```
+
+통과 기준: `ci-summary.txt` 끝 「16 통과 / 16 관문」 · `summary.txt` 의 드라이버 전부 ` rc=0 ` 와 `DONE`(2026-12-24 기준 44개 · 둘을 합쳐 약 50분).
+
 ### 디자인 스킬 — 깃허브에서 직접 넣은 것 (같은 날 개발자 「깃허브 플러그인 직접 설치 방법을 찾아보고」)
 
 클라우드 세션은 `/plugin` 설치도, 저장소 설정(`extraKnownMarketplaces`)의 선언도 받지 않는다(공식 문서 「cloud environments」). **저장소의 `.claude/skills/` 에 든 것**은 따라온다 — 그래서 문서를 그 자리에 넣었다.

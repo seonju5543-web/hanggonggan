@@ -21768,6 +21768,11 @@ console.log('\n■ 대장님 말귀 — 오타·변형 알아듣기 · 공고 �
       /'chat-nlu\.js', 'chat-kb\.js', 'chat\.js'/.test(readText(new URL('../sw.js', import.meta.url)))],
     [true, true, true, true]);
   eq('  🔴 일반 질문(`서류 뭐 준비해?`)에는 본문에만 낱말이 든 공고 하나를 고르지 않는다 — 이름에서 찾은 것만(chatNameHit)', /if \(hit && chatNameHit\(hit, q\)\)/.test(chatSrc), true);
+  /* 🔴 지킬 수 없는 약속을 하지 않는다(2026-12-24 개발자 「글자 삭제해」) — 작별 인사의 「장학금 소식은 알림으로 챙겨 드릴게요!」는
+     알림을 끈 학생에게는 거짓이었다. 대장님 글자를 옛 판으로 통째로 되돌리면(12-22 고침 A 처럼) 이 줄이 다시 들어온다 */
+  const byeTexts = [].concat((K.CHAT_KB.find((it) => it.id === 'bye') || { reply: {} }).reply.text || []);
+  eq('  🔴 대장님 작별 인사에 「알림으로 챙겨 드릴게요」 약속이 없다(알림을 끈 학생에게는 거짓 — 2026-12-24 개발자 지시)',
+    [byeTexts.length > 0, byeTexts.some((s) => /챙겨 드릴게요/.test(s)), /알림으로 챙겨 드릴게요/.test(kbSrc)], [true, false, false]);
 }
 
 console.log('■ 로그인 판 — 소셜 로그인도 로그인 상태로 보인다 (2026-11-21 · 개발자 지적 "로그인이 되어도 로그인·회원가입이 뜬다")');

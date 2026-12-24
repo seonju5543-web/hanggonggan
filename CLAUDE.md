@@ -61,9 +61,9 @@
 - 로봇 파일 정리는 `publish-majors.mjs` `cleanMajors`(`&amp;` 되돌림 · 모집단위 제거) · 이원화 캠퍼스는 `majors.mjs` `CAMPUS_BY_AREA` 가 지역으로 갈라 `campuses` 에(앱 칩 이름과 같을 때만) · 재발행 `node collector/publish-majors.mjs`.
 - 온보딩 5단계 「적합도 높이기」 = `elig-ask.js` `ONBOARD_TRAITS`(열린 공고 4곳 이상이 묻는 처지 · 안 누른 것은 저장 안 함) + 출신 고교 `originRegion`(맞으면 ✓ · 아니면 모름). 관문 「학적정보 테일러링」·「못 읽던 자격 줄」 · `verify-academic-info.js` · 전수 집계 `verify/eligibility-coverage.mjs` · 설계 `docs/designs/academic-info-tailoring.md`.
 
-## 🔴 커뮤니티 · 팀 모집 · 과팅 · 토큰 (2026-11-28 지시 · 설계 `docs/designs/social.md`)
+## 🔴 커뮤니티 · 팀 모집 · 과팅 · 토큰 (2026-11-28 지시 · 설계 `docs/designs/social.md` · 인계 13-4)
 
-- **꺼진 채다**(`social-config.js` `endpoint` 빈칸) · 서버 표(`supabase/migrations/0009_social_members.sql`~0013)는 **읽기는 창·쓰기는 함수만** · 켜는 날 약관도 같이 · 관문 「커뮤니티」·`verify-social-sql.mjs`·`verify-social.js`.
+- **꺼진 채다**(`social-config.js` `endpoint` 빈칸) · 서버 표(`supabase/migrations/0009_social_members.sql`~0014)는 **읽기는 창·쓰기는 함수만** · 켜는 날 약관도 같이 · 관문 「커뮤니티」·`verify-social-sql.mjs`·`verify-social.js`.
 
 ## 관리자 업무 = 노션 백로그 (정본은 노션 하나)
 
