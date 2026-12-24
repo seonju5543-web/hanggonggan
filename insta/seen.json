@@ -5578,7 +5578,7 @@
    "expiredAt": "2026-12-14"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2000477008",
    "org": "(재단법인)아산사회복지재단",
    "name": "아산MIU자녀장학생",
@@ -5588,7 +5588,9 @@
    "cards": 5,
    "dir": "insta/pub/2000477008",
    "at": "2026-12-01",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-24"
   },
   {
    "status": "expired",
@@ -6591,7 +6593,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2700838001",
    "org": "운경재단",
    "name": "계속장학생",
@@ -6601,7 +6603,9 @@
    "cards": 5,
    "dir": "insta/pub/2700838001",
    "at": "2026-12-22",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-24"
   },
   {
    "status": "prepared",
