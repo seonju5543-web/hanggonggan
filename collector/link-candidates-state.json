@@ -315,13 +315,13 @@
   "source": "board",
   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-24",
-  "lastAt": "2026-12-24",
-  "tries": 1,
+  "lastAt": "2026-12-25",
+  "tries": 2,
   "status": "pending",
   "why": "게시판 목록(0줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2027-01-15",
-  "nextAt": "2026-12-25"
+  "nextAt": "2026-12-28"
  },
  "kosaf|2000390001|https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view": {
   "ds": "kosaf",
@@ -469,13 +469,13 @@
   "source": "board",
   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-24",
-  "lastAt": "2026-12-24",
-  "tries": 1,
+  "lastAt": "2026-12-25",
+  "tries": 2,
   "status": "pending",
   "why": "게시판을 못 엶(응답 403)",
   "checks": {},
   "round": "2027-01-20",
-  "nextAt": "2026-12-25"
+  "nextAt": "2026-12-28"
  },
  "kosaf|2700029006|https://www.wando.go.kr/wando/sub.cs?m=509": {
   "ds": "kosaf",
@@ -747,8 +747,8 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-14",
-  "lastAt": "2026-12-18",
-  "tries": 3,
+  "lastAt": "2026-12-25",
+  "tries": 4,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
   "checks": {
@@ -756,7 +756,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-25"
+  "nextAt": "2027-01-01"
  },
  "kosaf|2700605003|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
   "ds": "kosaf",
@@ -1031,24 +1031,6 @@
   "round": "2026-12-02",
   "decidedAt": "2026-12-03",
   "also": []
- },
- "kosaf|2703679001|https://www.inha.ac.kr/bbs/kr/8/46061/artclView.do": {
-  "ds": "kosaf",
-  "key": "2703679001",
-  "url": "https://www.inha.ac.kr/bbs/kr/8/46061/artclView.do",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-16 웹 검색 · 네이버 열쇠 없음 대신)",
-  "title": "2026학년도 창암장학생 지원 공고 안내",
-  "firstAt": "2026-11-17",
-  "lastAt": "2026-11-24",
-  "tries": 8,
-  "status": "rejected",
-  "why": "다른 공고의 링크와 같은 주소([학부·대학원-교외장학] 2026학년도 창암장학생 지원 공고 안내)",
-  "checks": {
-   "C": "fail"
-  },
-  "round": "2026-11-20",
-  "decidedAt": "2026-11-24"
  },
  "kosaf|2704000001|board:https://www.kts.ac.kr/home/gonji/1954": {
   "ds": "kosaf",
