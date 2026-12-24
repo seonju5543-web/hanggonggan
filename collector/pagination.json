@@ -9,7 +9,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice06.do": {
   "ok": false,
@@ -41,7 +41,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do": {
   "ok": false,
@@ -109,7 +109,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.knou.ac.kr/bbs/knou/51/artclList.do?bbsClSeq=&bbsOpenWrdSeq=25&isViewMine=false&srchColumn=sj&srchWrd=": {
   "ok": true,
@@ -201,7 +201,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.korea.ac.kr/ko/568/subview.do": {
   "ok": false,
@@ -217,7 +217,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083": {
   "ok": false,
@@ -441,7 +441,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-24"
  },
  "https://gwangyang.go.kr/fund/": {
   "ok": false,
