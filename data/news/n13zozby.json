@@ -3,6 +3,18 @@
  "updatedAt": "2026-12-24",
  "items": [
   {
+   "title": "[K-Culture 연구소] 2027년 K-Culture 국제학술대회 개최 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513055",
+   "postedAt": "2026-12-24",
+   "kind": "행사",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-24",
+   "thumb": "data/news/img/6bfb3e6796f1195c.webp",
+   "desc": "안녕하십니까? 부산대학교 K-Culture 연구소입니다. 부산대학교 K-Culture 연구소에서는 2027년 1월 7일(목) <K-Culture에서 “K”란 무엇인가?> 를 주제로 국제학술대회를 개최합니다."
+  },
+  {
    "title": "[에듀테크ICC] 에듀테크 스케일업 데모데이 발표 기업 모집 및 참관 안내",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513043",
    "postedAt": "2026-12-23",
@@ -415,15 +427,6 @@
    "foundAt": "2026-12-10",
    "thumb": "data/news/img/175f1bd16be16e2d.webp",
    "desc": "인문학과 지식그래프의 만남 인문학 데이터와 온톨로지 지식그래프 구축 체험 지식그래프로 읽는 인문학"
-  },
-  {
-   "title": "2026학년도 제5기 'Arise PNU 글로벌 사회공헌단' 추가...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512736",
-   "postedAt": "2026-12-10",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-10"
   }
  ]
 }

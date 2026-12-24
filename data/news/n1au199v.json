@@ -3,6 +3,19 @@
  "updatedAt": "2026-12-24",
  "items": [
   {
+   "title": "[중앙도서관] 📖 2027년 1월 은밀한독서단 모집 안내📖",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32071&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-24",
+   "postId": "32071",
+   "kind": "생활",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-24",
+   "thumb": "data/news/img/e7671b5d30841ff2.webp",
+   "desc": "2027년 1월 [은밀한독서단] 참여자를 모집합니다. 중앙도서관에서는 한 달 동안 한 권의 책을 읽고, 함께 이야기 나누며 지식과 즐거움을 공유하는 ‘은밀한 독서단’을 운영합니다."
+  },
+  {
    "title": "[3D창작터] 휴무 안내 12월 24일(목)~12월 25일(금)",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32070&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
    "postedAt": "2026-12-23",
@@ -451,17 +464,6 @@
    "src": "80d7d3bc",
    "foundAt": "2026-12-09",
    "desc": "안녕하세요. 인공지능혁신융합대학사업단 입니다. 관심있는 학생은 오늘 15시까지 신청하시기 바랍니다."
-  },
-  {
-   "title": "[청년취업사관학교] 방학동안 뭐할래? 영상만들래~~~~",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31996&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-12-08",
-   "postId": "31996",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-12-09",
-   "desc": "서울시립대학교 청년취업사관학교 AI 융합 전문가 과정 Ⅱ AI 영상·광고 콘텐츠 제작 과정"
   }
  ]
 }

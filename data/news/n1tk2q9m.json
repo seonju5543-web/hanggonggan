@@ -4,7 +4,7 @@
  "items": [
   {
    "title": "[학부] 2027년 2월 졸업의사 변경 기간 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=359",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=365",
    "postedAt": "2026-12-24",
    "school": "이화여자대학교",
    "campus": "",
@@ -14,17 +14,99 @@
   },
   {
    "title": "대표홈페이지 통합검색서비스 간헐적 중지(12/28(월), 17시30분 ~ 18시30분)안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368719&article.offset=0&articleLimit=10&no=359",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368719&article.offset=0&articleLimit=10&no=365",
    "postedAt": "2026-12-23",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[학사] 2027학년도 1학기 휴학/복학 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368490&article.offset=0&articleLimit=10&no=365",
+   "postedAt": "2026-12-11",
+   "kind": "학사",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=365",
+   "postedAt": "2026-11-27",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[법학도서관] 2027-1학기 B급 조교 모집 (~12/27)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368747&article.offset=0&articleLimit=10&no=364",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
    "foundAt": "2026-12-24",
-   "desc": "통합검색서비스 서버 점검으로 인하여 대표홈페이지(www.ewha.ac.kr)내 통합검색 기능이 다음과 같이 간헐적으로 중지 될 예정이 오니 이용에 참고하시기 바랍니다."
+   "desc": "법학도서관에서 근무할 1학기 대학원 학생조교를 아래와 같이 모집합니다. 1. 지원자격 : 2027-1학기 정규등록생(신입생/재학생 포함) 및 교과목등록생(수료생 제외)"
+  },
+  {
+   "title": "[조교모집] 2027-1 의과대학 행정실(마곡) A,B급 조교 모집",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368746&article.offset=0&articleLimit=10&no=363",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-24",
+   "desc": "2027학년도 1학기 의과대학 행정실 ( 마곡 ) 에서 근무할 조교를 아래와 같이 모집합니다."
+  },
+  {
+   "title": "[인재개발원] 26-겨울 [취업마스터] 외국계, 공기업 교육 안내(지금 바로 신청!)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368745&article.offset=0&articleLimit=10&no=362",
+   "postedAt": "2026-12-24",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-24",
+   "thumb": "data/news/img/0f3bc90662090304.webp",
+   "desc": "겨울방학, 원하는 기업에 한 걸음 더 가까이! 외국계 기업과 공기업 취업을 준비하고 있다면 주목하세요! 🔎 2026학년도 겨울방학을 맞아 외국계·공기업 취업 준비생을 위한 맞춤형 취업마스터 과정 을 운영합니다."
+  },
+  {
+   "title": "[급구] 2026년 2학기 겨울방학 이화상점.기념품점 아르바이트 모집",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368744&article.offset=0&articleLimit=10&no=361",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-24",
+   "desc": "1. 근무장소 : 이화상점 기념품점 2. 근무기간 ( 계약기간 ): 2027 년 1 월 1 일 ( 금 ) ~ 2 월 28 일 ( 일 )"
+  },
+  {
+   "title": "[차량/일반경쟁]총무팀/건축팀 업무용 1톤 화물트럭 1대 구입",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368742&article.offset=0&articleLimit=10&no=360",
+   "postedAt": "2026-12-24",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-24",
+   "desc": "나. 입찰서류제출 마감일시 및 장소: 2027년 1월 4일(월) 11:00, 이비즈포유(www.ebiz4u.co.kr)"
+  },
+  {
+   "title": "[건축팀] 공학관 삼거리 일대 미끄럼 방지 도장작업 안내(12.25.금)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368738&article.offset=0&articleLimit=10&no=357",
+   "postedAt": "2026-12-24",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-24",
+   "desc": "공학관 삼거리 일대 미끄럼 방지 도장 작업을 아래와 같이 안내드리오니 양해와 협조 부탁드립니다."
   },
   {
    "title": "[글로벌소통교육실] 2027학년도 제1학기 호크마 교양대학 글로벌소통교육실 B급 조교 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368737&article.offset=0&articleLimit=10&no=358",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368737&article.offset=0&articleLimit=10&no=356",
    "postedAt": "2026-12-24",
    "kind": "채용",
    "school": "이화여자대학교",
@@ -35,14 +117,13 @@
   },
   {
    "title": "[글로벌소통교육실] 2027학년도 제1학기 English Speaking Lounge 조교 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368736&article.offset=0&articleLimit=10&no=357",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368736&article.offset=0&articleLimit=10&no=355",
    "postedAt": "2026-12-24",
    "kind": "채용",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-24",
-   "desc": "호크마교양대학 글로벌소통교육실에서 English Speaking Lounge에서 영어 스피킹 튜터로 근무할 B급 조교를 모집합니다."
+   "foundAt": "2026-12-24"
   },
   {
    "title": "[글로벌소통교육실] 2027학년도 제1학기 English Writing Center 조교 모집",
@@ -105,30 +186,10 @@
    "foundAt": "2026-12-24"
   },
   {
-   "title": "[학사] 2027학년도 1학기 휴학/복학 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368490&article.offset=0&articleLimit=10&no=359",
-   "postedAt": "2026-12-11",
-   "kind": "학사",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "desc": "2027학년도 1학기 학부 및 일반대학원 휴학/복학 안내문 배너가 게시되었사오니, 휴학/복학 시 참고하시기 바랍니다. 페이스북"
-  },
-  {
    "title": "[학부] 2026학년도 제2학기 학부 수강소감(강의평가) 설문 실시 안내",
    "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368311&article.offset=0&articleLimit=10&no=359",
    "postedAt": "2026-12-02",
    "kind": "학사",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23"
-  },
-  {
-   "title": "[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=359",
-   "postedAt": "2026-11-27",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
@@ -355,71 +416,6 @@
    "src": "ec6597da",
    "foundAt": "2026-12-20",
    "desc": "자세한 내용은 첨부 파일을 참고하기 바랍니다. 페이스북"
-  },
-  {
-   "title": "[인재개발원] 2027학년도 국가고시준비반 및 솟을관 입사신청 안내(마감: 1.4.(월) 15:00)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368641&article.offset=0&articleLimit=10&no=358",
-   "postedAt": "2026-12-18",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-20",
-   "desc": "2 027학년도 국가고시준비반 입실 신청안내 (2027-1 솟을관 추천 입사 포함 )"
-  },
-  {
-   "title": "[법학도서관] 2027-1학기 B급 조교 모집 (~12/27)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368640&article.offset=0&articleLimit=10&no=357",
-   "postedAt": "2026-12-18",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-20",
-   "desc": "법학도서관에서 근무할 1학기 대학원 학생조교를 아래와 같이 모집합니다. 1. 지원자격 : 2027-1학기 정규등록생(신입생/재학생 포함) 및 교과목등록생(수료생 제외)"
-  },
-  {
-   "title": "[국제학생팀] 2027-1학기 A급 조교 모집 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368639&article.offset=0&articleLimit=10&no=356",
-   "postedAt": "2026-12-18",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-20",
-   "desc": "1. 모집 인원 : A 급 조교 0 명 2. 근무 시간 : 09:00 ~ 17:00, 주당 14 시간 ( 점심시간 : 12:00 ~ 13:00)"
-  },
-  {
-   "title": "[인재개발원] 2027학년도 1학기 학생조교(A급) 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368638&article.offset=0&articleLimit=10&no=355",
-   "postedAt": "2026-12-18",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-20",
-   "desc": "1. 지원 자격 : 2027학년도 제1학기 일반·전문·특수대학원의 정규등록 재학생(신입생 포함) 및 교과목등록생"
-  },
-  {
-   "title": "[조교모집][입학처] 입학정보상담실 2027-1학기 학생조교(B급) 모집 (~12/24)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368636&article.offset=0&articleLimit=10&no=354",
-   "postedAt": "2026-12-18",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-20",
-   "desc": "입학처 입학정보상담실에서 2027학년도 1학기 학생조교를 모집합니다. 1. 모집인원: 학생조교(B급) ○명"
-  },
-  {
-   "title": "[조교모집] 2027-1학기 인공지능대학행정실 조교 모집(~12/23)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368635&article.offset=0&articleLimit=10&no=353",
-   "postedAt": "2026-12-18",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-20",
-   "desc": "1. 모집 개요 가. 모집인원: B급조교 3명 나. 모집기간: 2026. 12. 23.(수) 23:59까지"
   }
  ]
 }

@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-24",
  "items": [
   {
+   "title": "✨성균인들이 뽑는 '2027 올해의 인성가언'✨",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143112&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-24",
+   "school": "성균관대학교",
+   "campus": "",
+   "src": "45ec8fd1",
+   "foundAt": "2026-12-24",
+   "thumb": "data/news/img/9a4d4f93d7b793ce.webp",
+   "desc": "안녕하십니까? 성균인성교육센터입니다. 성균인성교육센터에서 선정한 아래 고전명구 5구절 중 다가오는 2027년 한 해를 대표할 수 있는 <올해의 인성가언>에 대한 설문조사를 하려고 합니다."
+  },
+  {
    "title": "2027학년도 1학기 대학생 연합생활관 신규 입주자 선발 안내 (~12/29 오전10시)",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143088&article.offset=0&articleLimit=10",
    "postedAt": "2026-12-23",
@@ -417,16 +428,6 @@
    "src": "45ec8fd1",
    "foundAt": "2026-12-11",
    "desc": "보안담당자 최근 학내 웹 서비스를 대상으로 약한 패스워드를 노린 계정 도용 시도가 계속 증가하고 있어, 교내 정보자산을 보호하기 위해, 최소한의 조건을 충족하지 못하는 취약한 패스워드의 이용은 차단할 예정입니다."
-  },
-  {
-   "title": "[산학사업팀] 2026년 G-BRIDGE 사업 전주기 기술이전 사업화 지원 과제 추가 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142768&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-10",
-   "school": "성균관대학교",
-   "campus": "",
-   "src": "45ec8fd1",
-   "foundAt": "2026-12-10",
-   "desc": "2026년 G-대학 창의적 자산 실용화 지원(BRIDGE) 사업의 『전주기 기술이전 사업화 지원 과제』를 다음과 같이 추가 공고하오니, 교내 연구자분들의 많은 신청 바랍니다. 성균관대학교 산학협력단장 Ⅰ. 과제 개요"
   }
  ]
 }

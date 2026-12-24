@@ -3,6 +3,26 @@
  "updatedAt": "2026-12-24",
  "items": [
   {
+   "title": "[채용공고] 2026년도 제15회 계약직원 경력경쟁채용 서류전형 합격자 및...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71423",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-24"
+  },
+  {
+   "title": "[채용공고] 2026년도 제4회 전남대학교 특성화지방대학(글로컬대학) 사업...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71422",
+   "postedAt": "2026-12-24",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-24"
+  },
+  {
    "title": "[채용공고] 2026년도 제14회 계약직원(사무원) 경력경쟁채용시험 최종합...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71418",
    "postedAt": "2026-12-24",
@@ -388,26 +408,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-12-11"
-  },
-  {
-   "title": "[취업정보] [한국상하수도협회]2026년 제3차 신규직원 채용(~12.15...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71282",
-   "postedAt": "2026-12-10",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
-  },
-  {
-   "title": "[취업정보] [지능형자동차부품진흥원]2026년 5차 직원 채용 공고(~12...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71281",
-   "postedAt": "2026-12-10",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-10"
   }
  ]
 }

@@ -3,6 +3,15 @@
  "updatedAt": "2026-12-24",
  "items": [
   {
+   "title": "[일반] 네트워크 및 정보시스템 일시 중단 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53916&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-24",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-24"
+  },
+  {
    "title": "[국제학생] 2027학년도 1학기 외국인 유학생 수강신청 공고",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53914&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "postedAt": "2026-12-23",
@@ -409,16 +418,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-10",
    "desc": "수상자 발표 심사 결과 총 6편 의 수기가 수상작으로 선정되었습니다 우리 대학 학생들의 다전공 경험을 나누기 위해 진행한 ‘2026 다전공 수기 공모전’ 의 심사 결과를 아래와 같이 안내합니다."
-  },
-  {
-   "title": "[외부] [서울특별시] 2026년 하반기 「동행안심벨 지원사업」 안내",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53832&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-09",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/6fa98a3f77d6797c.webp"
   }
  ]
 }
