@@ -64,14 +64,6 @@
   "at": "2026-12-10",
   "tries": 2
  },
- "https://kau.ac.kr/kaulife/event.php?code=s1401&page=&mode=read&seq=11569": {
-  "at": "2026-12-10",
-  "tries": 2
- },
- "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172204&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "at": "2026-12-10",
-  "tries": 2
- },
  "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792289&pWise=sub&pWiseSub=C1": {
   "at": "2026-12-10",
   "tries": 2
