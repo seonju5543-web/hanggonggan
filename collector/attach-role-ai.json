@@ -1268,7 +1268,7 @@
    ]
   },
   "auto-ent2431277135artclviewdo": {
-   "at": "2026-12-23",
+   "at": "2026-12-24",
    "docs": [
     {
      "file": "form-6ba842-2.hwp",
@@ -1276,7 +1276,7 @@
      "hash": "5eb25787fe310f66",
      "role": "form",
      "formStart": "",
-     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 내는 서식 파일입니다."
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
     },
     {
      "file": "form-6ba842-3.hwp",
@@ -1284,7 +1284,7 @@
      "hash": "874862384b6847e5",
      "role": "form",
      "formStart": "",
-     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 내는 서식 파일입니다."
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
     },
     {
      "file": "form-6ba842-4.hwp",
@@ -1292,7 +1292,131 @@
      "hash": "69aa0fde0d272508",
      "role": "form",
      "formStart": "",
-     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 내는 서식 파일입니다."
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "elig-6ba842-1.jpg",
+     "attach": null,
+     "hash": "5edd6f287646bdc1",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·지원내용·접수일정·접수방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "auto-5menuid100ptabno5siteno2-1x791z8": {
+   "at": "2026-12-24",
+   "docs": [
+    {
+     "file": "form-qcjenk-1.hwp",
+     "attach": "(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp",
+     "hash": "f69272ab92ce52d5",
+     "role": "mixed",
+     "formStart": "3. 신청내역",
+     "why": "앞부분에 신청기간·신청방법 안내가 있고 뒤에 학생이 이름·학번·학과를 적고 서명하는 신청 서식이 붙어 있습니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0drmj8s": {
+   "at": "2026-12-24",
+   "docs": [
+    {
+     "file": "form-cncbhm-1.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "form-cncbhm-2.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "form-cncbhm-3.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 이루어진, 학생이 작성해 제출하는 서식 파일입니다."
+    },
+    {
+     "file": "elig-cncbhm-1.jpg",
+     "attach": null,
+     "hash": "5edd6f287646bdc1",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·지원내용·접수일정·접수방법을 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0x4hkgk": {
+   "at": "2026-12-24",
+   "docs": [
+    {
+     "file": "form-okiu7-1.docx",
+     "attach": "장학생지원서(신규자).docx",
+     "hash": "312b451821a9ea6e",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 채워 내는 장학생 지원서와 개인정보 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-okiu7-2.docx",
+     "attach": "자기소개서 작성요령(신규자).docx",
+     "hash": "8ff84c8dfdad9916",
+     "role": "content",
+     "formStart": "",
+     "why": "자기소개서와 사진파일의 작성·제출 방법을 안내하는 읽는 글입니다."
+    },
+    {
+     "file": "elig-okiu7-1.pdf",
+     "attach": null,
+     "hash": "9e49a78bdd422a34",
+     "role": "content",
+     "formStart": "",
+     "why": "재단법인 정수장학회의 2027학년도 장학생 선발요강 공고문입니다."
+    }
+   ]
+  },
+  "auto-oardid323888menuno200318": {
+   "at": "2026-12-24",
+   "docs": [
+    {
+     "file": "form-1dzuwf-1.hwp",
+     "attach": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "hash": "5eb25787fe310f66",
+     "role": "form",
+     "formStart": "",
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식입니다."
+    },
+    {
+     "file": "form-1dzuwf-2.hwp",
+     "attach": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "hash": "69aa0fde0d272508",
+     "role": "form",
+     "formStart": "",
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식입니다."
+    },
+    {
+     "file": "form-1dzuwf-3.hwp",
+     "attach": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "hash": "874862384b6847e5",
+     "role": "form",
+     "formStart": "",
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서로 학생이 작성해 제출하는 서식입니다."
+    },
+    {
+     "file": "elig-1dzuwf-1.png",
+     "attach": null,
+     "hash": "eb25094aa9a360bd",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 일정·지원자격·지원내용·접수방법을 담은 공고 포스터입니다."
     }
    ]
   }

@@ -21,32 +21,6 @@
     }
    ]
   },
-  "act-1b7l4v2": {
-   "at": "2026-12-03",
-   "docs": [
-    {
-     "file": "text-62dc6e1ea08a7024",
-     "attach": null,
-     "hash": "62dc6e1ea08a7024",
-     "role": "content",
-     "formStart": "",
-     "why": "공모전 포스터 그림으로 공모 주제를 안내하는 읽는 글입니다."
-    }
-   ]
-  },
-  "act-07b33wu": {
-   "at": "2026-12-03",
-   "docs": [
-    {
-     "file": "text-T-18e31c49253ab94f",
-     "attach": null,
-     "hash": "T-18e31c49253ab94f",
-     "role": "content",
-     "formStart": "",
-     "why": "경진대회 안내 페이지(상금·평가·가점·접수 기간)를 담은 읽는 글로, 학생이 채우는 서식이 없습니다."
-    }
-   ]
-  },
   "act-1m26kqc": {
    "at": "2026-12-04",
    "docs": [
@@ -83,19 +57,6 @@
      "role": "content",
      "formStart": "",
      "why": "홍보 기자단 2기 모집기간·대상·활동내용·혜택을 담은 모집 포스터입니다."
-    }
-   ]
-  },
-  "act-1ravtv8": {
-   "at": "2026-12-04",
-   "docs": [
-    {
-     "file": "text-a632d3324defbaf2",
-     "attach": null,
-     "hash": "a632d3324defbaf2",
-     "role": "content",
-     "formStart": "",
-     "why": "공모전 지원 분야·자격·수상 특전·문의처를 담은 포스터 그림입니다."
     }
    ]
   },
@@ -148,32 +109,6 @@
      "role": "content",
      "formStart": "",
      "why": "세미나의 일시·주최·모시는 글·프로그램을 담은 행사 안내 자료로, 학생이 채워 내는 서식이 없습니다."
-    }
-   ]
-  },
-  "act-1mjc9u3": {
-   "at": "2026-12-05",
-   "docs": [
-    {
-     "file": "text-62c86942ee27fe2f",
-     "attach": "제17회 DB보험금융공모전 포스터(이미지).jpg",
-     "hash": "62c86942ee27fe2f",
-     "role": "content",
-     "formStart": "",
-     "why": "공모전의 수상 특전·지원자격·일정·문의처를 담은 홍보 포스터입니다."
-    }
-   ]
-  },
-  "act-1pd0il0": {
-   "at": "2026-12-05",
-   "docs": [
-    {
-     "file": "text-e5e5e06cbd599a3a",
-     "attach": null,
-     "hash": "e5e5e06cbd599a3a",
-     "role": "content",
-     "formStart": "",
-     "why": "공모전 수상 특전·지원자격·주최·문의처를 담은 홍보 포스터 그림입니다."
     }
    ]
   },
@@ -1734,6 +1669,40 @@
      "role": "content",
      "formStart": "",
      "why": "모집 분야·자격·혜택·접수 방법·일정이 담긴 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0mnd7t7": {
+   "at": "2026-12-24",
+   "docs": [
+    {
+     "file": "text-f675d2c4330c396f",
+     "attach": null,
+     "hash": "f675d2c4330c396f",
+     "role": "content",
+     "formStart": "",
+     "why": "부트캠프의 커리큘럼·일정·장소·대상·문의처를 담은 모집 포스터입니다."
+    }
+   ]
+  },
+  "act-0iivc93": {
+   "at": "2026-12-24",
+   "docs": [
+    {
+     "file": "text-1a7b3623d263f968",
+     "attach": "261224 (보도자료) 해경청_ 아세안 11개국 대상 ‘해양안전 아카데미(KAMSA)’ 본격 추진.hwpx",
+     "hash": "1a7b3623d263f968",
+     "role": "content",
+     "formStart": "",
+     "why": "해양안전 아카데미(KAMSA) 사업 추진을 알리는 해양경찰청 보도자료 본문입니다."
+    },
+    {
+     "file": "text-0029ae4c36d7c16e",
+     "attach": "해양경찰청 청사 사진.jpg",
+     "hash": "0029ae4c36d7c16e",
+     "role": "other",
+     "formStart": "",
+     "why": "해양경찰청 청사 사진으로 공고 내용이 없습니다."
     }
    ]
   }
