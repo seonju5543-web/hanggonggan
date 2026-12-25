@@ -708,6 +708,7 @@
 - 커뮤니티 화면 검사는 열 파일: `verify/verify-social.js` · `verify-social-parts.js` · `verify-social-board.js` · `verify-social-team.js` · `verify-social-gating.js` · `verify-social-news.js` · `verify-social-wallet.js` · `verify-social-chat.js` · `verify-social-p1.js` · `verify-social-edge.js`(+ `verify-admin-social.js`). 파일마다 300초 안(부하 없이 150초 안팎 — board·chat 이 가장 무겁다 · 검사를 더하면 다른 파일에 붙이거나 나눈다).
 - 서버 표는 `verify/verify-social-sql.mjs`(진짜 Postgres — 아래 `pg-up.sh`) · 워커는 `verify/verify-social-server.mjs`. 공용 준비는 `verify/social-harness.js` · 최악 자료는 `verify/social-worst.js`(새 칸을 그리면 `W_TEXT`·`W_NUM` 에 그 칸의 서버 상한을 더한다).
 - GitHub 은 `.github/workflows/verify-ui.yml` 이 네 묶음으로 돈다(새 드라이버는 목록 끝 · 자리 % 4 로 묶음 합을 다시 본다 · 예산 20분은 키우지 않는다).
+- 🔴 GitHub 화면 검사는 저장소 맨 위에 `package.json` 을 만든다(`npm init -y` — 저장소엔 없다 · `.gitignore`). 로컬에서 안 보이던 Node 모듈 경고가 거기서만 나와 로그를 재는 검사를 빨갛게 할 수 있다 — 2026-12-24 기본 브랜치·main 첫 실행에서 `server/social/worker.js` 의 MODULE_TYPELESS_PACKAGE_JSON 경고로 실제로 빨갰다(`server/social/package.json` type module 로 고침 · 표시는 `verify-social-server.mjs` 가 잰다). 아래 `ci-all.sh` 는 그 꼴을 흉내 낸다.
 - push 전 전수는 아래 세 스크립트로 — 버리는 사본(`git worktree add --detach <폴더> <커밋>` 뒤 `bash tools/setup-collab.sh`)에서 관문 16 + 드라이버 전부. 🔴 '전부 초록'이라 말하기 전에 관문 16개를 한 번에 돌린다(form-snapshot 을 빠뜨린 채 초록이라 한 적이 있다).
 - 이번에 잘 된 일하는 꼴: 단계마다 구현 → 처음 보는 검토자의 검토+고침 → 버리는 사본 전수 → push. 새 검사는 고친 것을 되돌린 사본에서 빨개지는지(red-green) 본다 — 이번에 무력한 검사 셋(닫힌 시트 · 화면 넘침 · 고정 줄 초점)을 이것으로 찾았다.
 
@@ -732,6 +733,7 @@ export SOCIAL_PG_HOST=$D/sock SOCIAL_PG_PORT=55432 SOCIAL_PG_USER=postgres
 # ci-all.sh — verify-ui.yml 의 드라이버 밖 관문 전부(16개) · 쓰는 법: ROOT=<사본> PORT=<빈 포트> OUT=<결과 폴더> SP=<스크립트 폴더> bash ci-all.sh
 set -u
 cd "$ROOT" || exit 2; mkdir -p "$OUT"; : > "$OUT/ci-summary.txt"
+[ -f package.json ] || { echo '{"name":"ci-mirror","version":"1.0.0"}' > package.json; trap 'rm -f package.json' EXIT; }   # GitHub 처럼 맨 위 package.json(타입 없음)
 export NODE_PATH=/opt/node-tools/node_modules
 export CHROME_PATH=${CHROME_PATH:-$(ls -d /opt/pw-browsers/chromium-*/chrome-linux64/chrome | head -1)}
 run() { local n="$1"; shift; ( "$@" ) > "$OUT/ci-$n.log" 2>&1; echo "$n rc=$?" | tee -a "$OUT/ci-summary.txt"; }
