@@ -323,6 +323,26 @@
   "round": "2027-01-15",
   "nextAt": "2026-12-28"
  },
+ "kosaf|2000386004|http://www.busanjinsf.kr/?pagecode=P000000013&command=View&idx=128": {
+  "ds": "kosaf",
+  "key": "2000386004",
+  "url": "http://www.busanjinsf.kr/?pagecode=P000000013&command=View&idx=128",
+  "source": "search",
+  "by": "Claude 정기 세션 (2026-12-25 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "title": "2027년도(제31회) 부산진구장학회 일반장학생 선발계획 공고",
+  "firstAt": "2026-12-26",
+  "lastAt": "2026-12-26",
+  "tries": 1,
+  "status": "rejected",
+  "why": "로그인을 요구함(로그인 요구(제목이 안 보임))",
+  "checks": {
+   "C": "ok",
+   "L": "fail"
+  },
+  "final": "http://errdoc.gabia.io/403.html",
+  "round": "2027-01-15",
+  "decidedAt": "2026-12-26"
+ },
  "kosaf|2000390001|https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view": {
   "ds": "kosaf",
   "key": "2000390001",
@@ -374,22 +394,6 @@
   "decidedAt": "2026-11-27",
   "verifiedAt": "2026-11-27",
   "also": []
- },
- "kosaf|2000425003|board:https://www.boeun.go.kr/janghak/selectBbsNttList.do?bbsNo=243&key=1036": {
-  "ds": "kosaf",
-  "key": "2000425003",
-  "url": "",
-  "board": "https://www.boeun.go.kr/janghak/selectBbsNttList.do?bbsNo=243&key=1036",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "firstAt": "2026-11-24",
-  "lastAt": "2026-11-25",
-  "tries": 2,
-  "status": "pending",
-  "why": "게시판 목록(10줄)에서 그 글을 하나로 못 고름",
-  "checks": {},
-  "round": "2026-12-11",
-  "nextAt": "2026-11-28"
  },
  "kosaf|2000438004|board:https://www.namwon.go.kr/board/post/list.do?boardUid=ff8080818ea1b850018ea1e3e9ad0081&menuUid=ff8080818e3beff0018e4075e410006e": {
   "ds": "kosaf",
@@ -476,6 +480,22 @@
   "checks": {},
   "round": "2027-01-20",
   "nextAt": "2026-12-28"
+ },
+ "kosaf|2700012005|board:http://www.kochon.org/Notice": {
+  "ds": "kosaf",
+  "key": "2700012005",
+  "url": "",
+  "board": "http://www.kochon.org/Notice",
+  "source": "board",
+  "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-26",
+  "lastAt": "2026-12-26",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판을 못 엶(응답 403)",
+  "checks": {},
+  "round": "2027-01-20",
+  "nextAt": "2026-12-27"
  },
  "kosaf|2700029006|https://www.wando.go.kr/wando/sub.cs?m=509": {
   "ds": "kosaf",
@@ -785,13 +805,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-22",
-  "lastAt": "2026-12-23",
-  "tries": 2,
+  "lastAt": "2026-12-26",
+  "tries": 3,
   "status": "pending",
   "why": "게시판 목록(0줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2027-01-14",
-  "nextAt": "2026-12-26"
+  "nextAt": "2027-01-02"
  },
  "kosaf|2701105001|https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945": {
   "ds": "kosaf",
