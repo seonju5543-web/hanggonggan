@@ -3,25 +3,29 @@
  "updatedAt": "2026-12-25",
  "schools": 45,
  "files": {
-  "조선대학교": {
-   "file": "n1qr99q6.json",
-   "count": 27
+  "부산대학교": {
+   "file": "n13zozby.json",
+   "count": 40
+  },
+  "전북대학교": {
+   "file": "ncuyr4z.json",
+   "count": 40
   },
   "부경대학교": {
    "file": "n1nesasz.json",
    "count": 40
   },
-  "경희대학교": {
-   "file": "n1w4hprp.json",
-   "count": 39
+  "조선대학교": {
+   "file": "n1qr99q6.json",
+   "count": 27
   },
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
    "count": 40
   },
-  "부산대학교": {
-   "file": "n13zozby.json",
-   "count": 40
+  "경희대학교": {
+   "file": "n1w4hprp.json",
+   "count": 39
   },
   "가톨릭대학교": {
    "file": "n174lvh5.json",
@@ -109,10 +113,6 @@
   },
   "한국방송통신대학교": {
    "file": "n1uf7bji.json",
-   "count": 40
-  },
-  "전북대학교": {
-   "file": "ncuyr4z.json",
    "count": 40
   },
   "경북대학교": {

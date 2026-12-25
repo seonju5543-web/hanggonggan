@@ -3,6 +3,26 @@
  "updatedAt": "2026-12-25",
  "items": [
   {
+   "title": "[학사과] 2027학년도 1학기 교류 수학 안내(울산대학교)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513067",
+   "postedAt": "2026-12-25",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-25",
+   "desc": "2027학년도 1학기 울산대학교 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
+  },
+  {
+   "title": "[학사과] 2027학년도 1학기 교류 수학 안내(강원대학교)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513066",
+   "postedAt": "2026-12-25",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-25",
+   "desc": "2027학년도 1학기 강원대학교 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
+  },
+  {
    "title": "[K-Culture 연구소] 2027년 K-Culture 국제학술대회 개최 안내",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513055",
    "postedAt": "2026-12-24",
@@ -404,29 +424,6 @@
    "src": "2d0d4013",
    "foundAt": "2026-12-11",
    "thumb": "data/news/img/953c3dd79ad772aa.webp"
-  },
-  {
-   "title": "[학생성공개발원] 공공전문인재 자격시험 설명회",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512743",
-   "postedAt": "2026-12-10",
-   "kind": "행사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/8eae8a91e605684e.webp",
-   "desc": "일시: 2026. 12. 17.(목) ~ 12. 18.(금) 장소: 문창회관 2층 다목적강의실 1 참여대상: 공직·전문직 진출에 관심 있는 부산대학교 학생 주관: 부산대학교 학생성공개발원"
-  },
-  {
-   "title": "[글로컬대학 30] 'DH 다가가기 I: 인문학 연구를 위한 지식그래프...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512739",
-   "postedAt": "2026-12-10",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/175f1bd16be16e2d.webp",
-   "desc": "인문학과 지식그래프의 만남 인문학 데이터와 온톨로지 지식그래프 구축 체험 지식그래프로 읽는 인문학"
   }
  ]
 }

@@ -25406,15 +25406,6 @@
    "school": "충북대학교",
    "none": "글에 그림이 없음"
   },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368722&mode=view&no=363": {
-   "at": "2026-12-23",
-   "school": "이화여자대학교",
-   "file": "data/news/img/81819d04de5b5cae.webp",
-   "src": "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgzADvAFgeQKYHcDiBZAZwFtEBRASQDEBhAdXLwBMA6AK0QHMg%20",
-   "from": "body",
-   "v": 2,
-   "side": 360
-  },
   "url:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?bbsMode=view&boardID=5&key=71410": {
    "at": "2026-12-23",
    "school": "전남대학교",
@@ -25475,15 +25466,6 @@
    "at": "2026-12-23",
    "school": "숭실대학교",
    "none": "글에 그림이 없음"
-  },
-  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368721&mode=view&no=362": {
-   "at": "2026-12-23",
-   "school": "이화여자대학교",
-   "file": "data/news/img/24e6e22c8012b55b.webp",
-   "src": "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgxAagD2QLQMIBMB2B5AQwAcARAGwDlkcBPAawAlkA6InAcyA",
-   "from": "body",
-   "v": 2,
-   "side": 360
   },
   "url:https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&menu_dvs_cd=0701&mode=V&no=2516841&site_dvs_cd=kr": {
    "at": "2026-12-23",
@@ -25911,6 +25893,63 @@
    "at": "2026-12-25",
    "school": "이화여자대학교",
    "none": "글에 그림이 없음"
+  },
+  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1513067&mCode=MN095&mgr_seq=3&mode=view": {
+   "at": "2026-12-25",
+   "school": "부산대학교",
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
+  },
+  "post:전북대학교:221435": {
+   "at": "2026-12-25",
+   "school": "전북대학교",
+   "file": "data/news/img/ae4398208c1b9d51.webp",
+   "src": "https://www.jbnu.ac.kr/common/file.do?file=Sywch0SmeE99tHL1Xg6qui2h5HFOPQ+oQiZhjaaOsQUjPZpoPXewxiRvOqtN1bJQ",
+   "from": "body",
+   "v": 2,
+   "side": 360
+  },
+  "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1513066&mCode=MN095&mgr_seq=3&mode=view": {
+   "at": "2026-12-25",
+   "school": "부산대학교",
+   "none": "사진으로 쓸 그림 없음 (body: 여러 글에 같은 그림(공통 그림))"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368738&mode=view&no=349": {
+   "at": "2026-12-25",
+   "school": "이화여자대학교",
+   "file": "data/news/img/1bc284b9c5d63eb9.webp",
+   "src": "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgxAogOwLYHkCO6DSBNAKwFMBVACQCcBPAOQA8ARKgNQDoAHZAcyA",
+   "from": "body",
+   "v": 2,
+   "side": 360
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368737&mode=view&no=348": {
+   "at": "2026-12-25",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368736&mode=view&no=347": {
+   "at": "2026-12-25",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368719&mode=view&no=357": {
+   "at": "2026-12-25",
+   "school": "이화여자대학교",
+   "none": "글에 그림이 없음"
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368722&mode=view&no=353": {
+   "at": "2026-12-25",
+   "school": "이화여자대학교",
+   "file": "data/news/img/e05d8290e65df4d0.webp",
+   "src": "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgLAJgMQM4C0DmmAuAnATVQEsBZAD3gIAcBDAM2QDoArazIA",
+   "from": "body",
+   "v": 2,
+   "side": 360
+  },
+  "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368721&mode=view&no=352": {
+   "at": "2026-12-25",
+   "school": "이화여자대학교",
+   "none": "사진으로 쓸 그림 없음 (body: 글자뿐인 문서 그림 (흰 바탕 89% · 색 8%) · body: 여러 글에 같은 그림(같은 파일 · 1글))"
   }
  },
  "srcSeen": {
@@ -26113,12 +26152,6 @@
    "http://culedu.pusan.ac.kr/editorFile/images/000197/20261124141258864_260NX1YU.png": [
     "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512419&mCode=MN095&mgr_seq=3&mode=view",
     "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512511&mCode=MN095&mgr_seq=3&mode=view"
-   ],
-   "https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/20261210_165005.png": [
-    "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512743&mCode=MN095&mgr_seq=3&mode=view"
-   ],
-   "https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/2026%ED%95%99%EB%85%84%EB%8F%84_DH_%EB%8B%A4%EA%B0%80%EA%B0%80%EA%B8%B0_%EC%8B%9C%EB%A6%AC%EC%A6%88_%ED%99%8D%EB%B3%B4_%ED%8F%AC%EC%8A%A4%ED%84%B0_%EC%B5%9C%EC%A2%85.jpg": [
-    "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512739&mCode=MN095&mgr_seq=3&mode=view"
    ],
    "https://www.pusan.ac.kr/_UPLOAD/IMAGE/Board/images/000137/%E3%80%8E2026%EB%85%84_PNU_%EC%84%B1%C2%B7%EC%9D%B8%EA%B6%8C_%EC%8B%A4%ED%83%9C%EC%A1%B0%EC%82%AC%E3%80%8F_%ED%8F%AC%EC%8A%A4%ED%84%B0.png": [
     "url:https://www.pusan.ac.kr/kor/CMS/Board/Board.do?board_seq=1512746&mCode=MN095&mgr_seq=3&mode=view"
@@ -27665,15 +27698,6 @@
    "https://www.jbnu.ac.kr/common/file.do?file=E8w6AbQ3I6utIe3JlaDIfy1t+AGRp9P48SgfazIdw5VnRkhdlqnW10kkz33xPPPfCrEfObKdYDUUHe6Ti/ZS0w==": [
     "post:전북대학교:220929"
    ],
-   "https://www.jbnu.ac.kr/common/file.do?file=E8w6AbQ3I6utIe3JlaDIfx3yJsMXLkL5mMHRGbNkNzq3zBeB9b3zLbBfoOxl/vsB": [
-    "post:전북대학교:220921"
-   ],
-   "https://www.jbnu.ac.kr/common/file.do?file=E8w6AbQ3I6utIe3JlaDIf+eIJ15En5qv3growWII3Zb/QkEejJpvEiNfRHYjIXB2": [
-    "post:전북대학교:220921"
-   ],
-   "https://www.jbnu.ac.kr/web/Board/220921/test": [
-    "post:전북대학교:220921"
-   ],
    "https://www.jbnu.ac.kr/common/file.do?file=NC4nS2r1Iv+ZxSR71avSSm1Fec8He+Vw8tTqhsXVK21gevmTfCJ+N5x0Ki89E5lf/W8BsR3v3KZyTnlclwPEv7swxZLckflGRW0P66yge0E=": [
     "post:전북대학교:220972",
     "post:전북대학교:221190"
@@ -27777,6 +27801,9 @@
    ],
    "https://www.jbnu.ac.kr/common/file.do?file=52yT6dzgZru965ApHy7zd2nyCBaj6TugYAocehAivcLrnfnc5frDnQzY0+pW5HXn": [
     "post:전북대학교:221367"
+   ],
+   "https://www.jbnu.ac.kr/common/file.do?file=Sywch0SmeE99tHL1Xg6qui2h5HFOPQ+oQiZhjaaOsQUjPZpoPXewxiRvOqtN1bJQ": [
+    "post:전북대학교:221435"
    ]
   },
   "강원대학교": {
@@ -29351,6 +29378,21 @@
    "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkhNAHgGwCIFECeAjAUgBQCdD8BjADUwDkBJAUwCUBhAOgAcA7AcyA": [
     "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368745&mode=view&no=362",
     "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368745&mode=view&no=354"
+   ],
+   "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgxAogOwLYHkCO6DSBNAKwFMBVACQCcBPAOQA8ARKgNQDoAHZAcyA": [
+    "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368738&mode=view&no=349"
+   ],
+   "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgzADvAFgeQKYHcDiBZAZwFtEBRASQDEBhAdXLwBMA6AK0QHMg%20": [
+    "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368722&mode=view&no=353"
+   ],
+   "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgLAJgMQM4C0DmmAuAnATVQEsBZAD3gIAcBDAM2QDoArazIA": [
+    "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368722&mode=view&no=353"
+   ],
+   "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkhLAigQQEYCl0DkCaAvACQGcBpdAYxIBEB5ADwGUAzAOgAcA7AcyA": [
+    "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368721&mode=view&no=352"
+   ],
+   "https://www.ewha.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgxAagD2QLQMIBMB2B5AQwAcARAGwDlkcBPAawAlkA6InAcyA": [
+    "url:https://www.ewha.ac.kr/ewha/news/notice.do?article.offset=0&articleLimit=10&articleNo=368721&mode=view&no=352"
    ]
   },
   "충북대학교": {
@@ -29687,7 +29729,9 @@
    "data/news/img/7bfbc71f3248dc1a.webp",
    "data/news/img/7d82ce417e7a1984.webp",
    "data/news/img/d52d4ad3101f3d03.webp",
-   "data/news/img/c9052b176c9f6681.webp"
+   "data/news/img/c9052b176c9f6681.webp",
+   "data/news/img/81819d04de5b5cae.webp",
+   "data/news/img/24e6e22c8012b55b.webp"
   ],
   "한국외국어대학교": [
    "data/news/img/b8b2dc37a92ecd6e.webp",
