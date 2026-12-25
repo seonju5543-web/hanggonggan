@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25",
+ "updatedAt": "2026-12-26",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -675,19 +675,6 @@
     "at": "2026-12-09"
    }
   ],
-  "act-0841lid": [
-   {
-    "file": "act-0841lid/1-YCU_숏폼_공모전_공모_안내.pdf",
-    "name": "YCU 숏폼 공모전_공모 안내.hwp",
-    "pages": 2,
-    "bytes": 155663,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "71c1b259ec6d1a1d",
-    "at": "2026-12-09"
-   }
-  ],
   "kosaf-2703680001": [
    {
     "file": "kosaf-2703680001/1-2027학년도_소망장학생_모집요강.pdf",
@@ -1256,7 +1243,7 @@
    "review": true
   },
   "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
-   "at": "2026-12-23",
+   "at": "2026-12-26",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },

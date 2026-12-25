@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25",
+ "updatedAt": "2026-12-26",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -308,18 +308,6 @@
     "pages": 1,
     "bytes": 62876,
     "srcBytes": 135168,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-22"
-   }
-  ],
-  "act-0qjzp6e": [
-   {
-    "file": "act-0qjzp6e/1-지원서_양식.pdf",
-    "name": "지원서_양식.docx",
-    "pages": 2,
-    "bytes": 82999,
-    "srcBytes": 16974,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-22"
