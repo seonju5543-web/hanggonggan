@@ -6,7 +6,7 @@
  },
  "경희대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "서울대학교": {
@@ -14,9 +14,9 @@
   "lastOk": "2026-12-25"
  },
  "연세대학교": {
-  "fails": 4,
+  "fails": 5,
   "lastOk": "2026-12-24",
-  "browserFails": 1,
+  "browserFails": 2,
   "browserWhy": "게시판을 열지 못함"
  },
  "서강대학교": {
@@ -33,7 +33,7 @@
  },
  "서울시립대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "건국대학교": {
@@ -43,7 +43,7 @@
  },
  "동국대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "홍익대학교": {
@@ -65,7 +65,7 @@
  },
  "상명대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "가천대학교": {
@@ -152,22 +152,22 @@
  },
  "중앙대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "고려대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "계명대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "부산대학교": {
   "fails": 0,
-  "lastOk": "2026-12-24",
+  "lastOk": "2026-12-25",
   "browserFails": 0
  },
  "부경대학교": {
