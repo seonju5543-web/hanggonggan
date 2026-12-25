@@ -1181,7 +1181,7 @@
    ]
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k": {
-   "at": "2026-12-22",
+   "at": "2026-12-25",
    "docs": [
     {
      "file": "form-1a7cqt-2.hwp",
@@ -1205,7 +1205,15 @@
      "hash": "e5be2ca2d8162fdd",
      "role": "content",
      "formStart": "",
-     "why": "부정근로 유형과 조치를 설명하는 안내 자료로 읽는 글입니다."
+     "why": "부정근로 유형과 조치사항을 설명하는 안내 자료입니다."
+    },
+    {
+     "file": "elig-1a7cqt-2.pdf",
+     "attach": null,
+     "hash": "21e798298cfe25c3",
+     "role": "content",
+     "formStart": "",
+     "why": "동계방학 집중근로 근로장학생 사전 선정 기준을 설명하는 읽는 문서입니다."
     }
    ]
   },
@@ -1417,6 +1425,48 @@
      "role": "content",
      "formStart": "",
      "why": "모집 일정·지원자격·지원내용·접수방법을 담은 공고 포스터입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-1dj216s": {
+   "at": "2026-12-25",
+   "docs": [
+    {
+     "file": "elig-1p7d1p-1.pdf",
+     "attach": null,
+     "hash": "3a64182efb35ef3b",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·활동 혜택·접수 방법·학습센터 정보를 담은 모집공고문입니다."
+    },
+    {
+     "file": "elig-1p7d1p-2.png",
+     "attach": null,
+     "hash": "57f86206820dce3a",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 기간·대상·혜택을 요약한 홍보 포스터입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-08me3t9": {
+   "at": "2026-12-25",
+   "docs": [
+    {
+     "file": "form-uyde13-1.hwp",
+     "attach": "장학금지급원서.hwp",
+     "hash": "a8b4fdbd781f83cb",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성해 제출하는 장학금 지급원서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-uyde13-2.hwp",
+     "attach": "자소서양식.hwp",
+     "hash": "444cd906ad5db8ce",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
     }
    ]
   }
