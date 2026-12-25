@@ -1,4 +1,6 @@
-## 🖥 브라우저형 수집 리포트 (2026-12-25 12:00 KST)
+## 🖥 브라우저형 수집 리포트 (2026-12-25 19:11 KST)
+
+🚨 **여러 번 연속 공고를 못 읽은 학교**: 연세대학교(3회 연속 · 게시판을 열지 못함) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
 
 ### 한국외국어대학교
 - ✅ 링크 90 · 장학 공고 24 · https://dep.hufs.ac.kr/student/12767/subview.do
@@ -8,11 +10,10 @@
 
 ### 연세대학교
 - ❌ 오류(page.goto: Timeout 45000ms exceeded.) · https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSeq=257
-- ❌ 오류(page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8Q) · https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D
+- ❌ 오류(page.goto: Timeout 45000ms exceeded.) · https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D
 
 ### 서울시립대학교
-  - 📄 2페이지에서 장학 공고 4건 더 읽음
-- ✅ 링크 132 · 장학 공고 4 · https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1
+- ⚪ 링크 4 · 장학 공고 0 · https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1
 
 ### 중앙대학교
 - ⚪ 링크 655 · 장학 공고 0 · 이미 아는 공고 14건은 다시 열지 않음 · https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5
@@ -57,7 +58,8 @@
 
 ---
 이번 실행 신규 수집: **0건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
-⏱ 소요 7분 / 예산 22분 · 학교 14/14곳 처리
+⏱ 소요 6분 / 예산 22분 · 학교 14/14곳 처리
+⚪ **열렸지만 장학 공고를 하나도 못 알아본 학교 1곳**: 서울시립대학교 — 게시판 화면은 열렸는데 장학 공고로 보이는 줄이 없었어요(무엇을 봤는지는 위 학교 줄의 '본 링크'·'본 글자').
 
 ⚠️ **이번 실행에 접속 실패한 학교: 연세대학교** — 게시판을 열지 못했어요(오류 문구는 위 학교 줄). 이번 회차만 건너뛰고 다음 예약 실행에 자동으로 다시 수집합니다.
 **⏳ 스키마화 대기 중 176건** (원본 확보됨 — collector/pending-forms.json)
