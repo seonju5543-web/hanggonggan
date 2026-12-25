@@ -1,6 +1,6 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "items": [
   {
    "title": "[공사 안내] 정·후문 주차관제 시스템 교체 공사(12. 28. ~ 30.)",
@@ -148,27 +148,6 @@
    "campus": "",
    "src": "4d730c6c",
    "foundAt": "2026-11-26"
-  },
-  {
-   "title": "[개원초]「2026 색깔 톡톡! 배움 나눔의 날」(프로젝트 수업 나눔) 참관 안내",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55944",
-   "postedAt": "2026-11-24",
-   "postId": "55944",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-24"
-  },
-  {
-   "title": "[수도권 국립대학 프로젝트] 대학생을 위한 학습전략「AI로 더 잘 배우는 법」수강",
-   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=55936",
-   "postedAt": "2026-11-24",
-   "postId": "55936",
-   "school": "서울교육대학교",
-   "campus": "",
-   "src": "4d730c6c",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/fe16f83caf080760.webp"
   }
  ]
 }

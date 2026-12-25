@@ -1,6 +1,6 @@
 {
  "school": "서울과학기술대학교",
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "items": [
   {
    "title": "[정보전산원] 학생 통합정보시스템 2차 인증 의무 적용 안내[적용 일정:1. 4.(월) 14:00~]",
@@ -354,48 +354,6 @@
    "foundAt": "2026-11-26",
    "thumb": "data/news/img/2cd0ce8b83d8df1c.webp",
    "desc": "안녕하세요. 서울과학기술대학교 교육혁신원입니다. 교육혁신원에서는 학생들의 생성형 AI 활용 경험과 요구를 파악하여 보다 효과적인 교수방법을 개발하고자 설문조사를 실시합니다."
-  },
-  {
-   "title": "[앵커사업단] 카카오톡 채널 추가 이벤트(2026년 12월 11까지, 테크뇽 텀블러 추첨 증정)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898101&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-24",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/279d7675842f8cb1.webp",
-   "desc": "카톡 친구가 되면 앵커사업단 소식을 전해준다뇽! � ANCHOR사업단 카카오톡 채널에서 공동 마이크로디그리, 확장형 캡스톤디자인, AI 반도체 부트캠프 등 학생 프로그램의 운영성과와 모집 소식을 만나보세요."
-  },
-  {
-   "title": "2026년 하반기 국립대학 대학회계직원 퇴직포상 후보자 공개검증",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898109&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-24",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-24"
-  },
-  {
-   "title": "[국립대학육성사업] AI로 더 잘 배우는 법 온라인 강의 수강 안내",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898098&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-24",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/19994daaa01a629c.webp",
-   "desc": "한국방송통신대학교에서 대학생을 위한 학습전략 'AI로 더 잘 배우는 법' 온라인 강의를 개최하오니 관심있는 학생들의 많은 참여 바랍니다."
-  },
-  {
-   "title": "[도서관] 2026 도서관 만족도 조사 (추첨: 100명 편의점 상품권 증정)",
-   "url": "https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=898097&qidx=4691&cate=10&allboard=false&nowpage=1",
-   "postedAt": "2026-11-24",
-   "kind": "생활",
-   "school": "서울과학기술대학교",
-   "campus": "",
-   "src": "4da0b96f",
-   "foundAt": "2026-11-24",
-   "thumb": "data/news/img/a160e4730e009705.webp"
   }
  ]
 }
