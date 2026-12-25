@@ -44,10 +44,6 @@
   "at": "2026-12-07",
   "tries": 2
  },
- "https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do": {
-  "at": "2026-12-10",
-  "tries": 2
- },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=161092&noCat=501": {
   "at": "2026-12-09",
   "tries": 2
@@ -324,27 +320,7 @@
   "at": "2026-12-18",
   "tries": 1
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3525585": {
-  "at": "2026-12-19",
-  "tries": 1
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3538412": {
-  "at": "2026-12-19",
-  "tries": 1
- },
  "https://youth.gyeongnam.go.kr/youth/board.es?mid=a10501020000&bid=0006&list_no=7015&act=view": {
-  "at": "2026-12-20",
-  "tries": 1
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3549708": {
-  "at": "2026-12-20",
-  "tries": 1
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3554048": {
-  "at": "2026-12-20",
-  "tries": 1
- },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517529": {
   "at": "2026-12-20",
   "tries": 1
  },
@@ -357,12 +333,12 @@
   "tries": 1
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/277034/artclView.do": {
-  "at": "2026-12-24",
-  "tries": 3
+  "at": "2026-12-25",
+  "tries": 4
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/277031/artclView.do": {
-  "at": "2026-12-24",
-  "tries": 3
+  "at": "2026-12-25",
+  "tries": 4
  },
  "https://dep.hufs.ac.kr/bbs/student/2436/277030/artclView.do": {
   "at": "2026-12-22",
@@ -386,6 +362,14 @@
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12765/view.do?currentPageNo=1": {
   "at": "2026-12-24",
+  "tries": 1
+ },
+ "https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%9D%B4%EB%85%B8%EB%B2%A0%EC%9D%B4%EC%85%98+%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%A7%80%EC%9B%90": {
+  "at": "2026-12-25",
+  "tries": 1
+ },
+ "https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%B2%AD%EB%85%84+%EC%B0%BD%EC%97%85%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%9A%B4%EC%98%81": {
+  "at": "2026-12-25",
   "tries": 1
  }
 }

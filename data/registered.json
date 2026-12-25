@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-25",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -32272,7 +32272,7 @@
    "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
    "exclusivity": {
     "kind": "forbidden",
-    "scope": "external",
+    "scope": "narrow",
     "raw": "※ 대학생 청소년교육지원장학금사업 및 다문화탈북학생 멘토링 장학금과 중복 참여 불가"
    },
    "exclusivityFrom": "공고 원문"
@@ -32545,8 +32545,8 @@
    "kindConfidence": "high",
    "kindFrom": "로봇(원문) 2026-12-24",
    "provider": "주관 기관 원문 확인",
-   "amount": "금액 원문 확인",
-   "amountValue": 0,
+   "amount": "300만원",
+   "amountValue": 3000000,
    "deadline": "2027-01-07",
    "deadlineFrom": "게시판 요약 · 1/7 마감",
    "period": "접수 ~2027-01-07",
@@ -32575,7 +32575,31 @@
     }
    ],
    "sourceUrl": "https://www.sogang.ac.kr/ko/detail/552213?bbsConfigFk=141&namepage=ScholarshipNotice",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "1. 모집 대상",
+    "ㆍ* 인천:경기 지역에서 10개월간 꾸준히 활동할 수 있는 대학(원) 재학생 (휴학생, 외국 =",
+    "적 대학(원)생 지원 가능)",
+    "※2027년 1학기 기준 잔여 학기가 2학기 이상인 자만 지원 가능",
+    "※졸업예정자 지원 불가"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-24",
+   "excerpts": [
+    "4. 접수 기간: 2026년 12월 24일(목) ~ 2027년 1월 7일(목) 23:59까지",
+    "5. 접수 방법 : 온라인 접수 (www.value-jump.org)",
+    "서류 심사 결과 발표 2027년 1월 19일(화)"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 3000000,
+    "ratio": 0,
+    "min": 3000000,
+    "max": 3000000,
+    "raw": "1. 장학금: 연간 300만원(장학금 250만원 + 활동 지원금 50만원, 분할 지급) 2. 인천국제공항공사 장학 증서 및 수료증 수여 ※활동 우수자에게는 표창장 및 특전 수여 3. 진로/취업 멘토링(온오프라인) 준비), 워크(진로 탐색), 라이프(취미 공유 및 자기계발) 멘토링 제공 4. 역량 강화 교육 제공"
+   },
+   "amountFrom": "공고 원문"
   },
   {
    "id": "auto-amepagescholarshipnotice-08me3t9",

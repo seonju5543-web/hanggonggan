@@ -424,9 +424,12 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
-    "why": "홈페이지 못 엶 (TypeError: UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
-    "best": null
+    "checkedAt": "2026-12-25",
+    "why": "최고 0건 ((홈))",
+    "best": {
+     "url": "https://www.komipo.co.kr/",
+     "signals": 0
+    }
    }
   },
   {
@@ -435,7 +438,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-25",
     "why": "홈페이지 못 엶 (HTTP 404)",
     "best": null
    }
@@ -462,7 +465,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-25",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -473,7 +476,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-25",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.namgu.gwangju.kr/",
@@ -487,9 +490,12 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
-    "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-    "best": null
+    "checkedAt": "2026-12-25",
+    "why": "최고 0건 ((홈))",
+    "best": {
+     "url": "https://www.gyeongnam.go.kr/",
+     "signals": 0
+    }
    }
   },
   {
@@ -498,7 +504,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-25",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://www.buan.go.kr/index.buan",
@@ -528,7 +534,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-25",
     "why": "홈페이지 못 엶 (TypeError: ENOTFOUND)",
     "best": null
    }
@@ -539,7 +545,7 @@
    "boardUrl": null,
    "seed": "kosaf-open",
    "probe": {
-    "checkedAt": "2026-12-11",
+    "checkedAt": "2026-12-25",
     "why": "최고 0건 ((홈))",
     "best": {
      "url": "https://top.cafe.daum.net/",
