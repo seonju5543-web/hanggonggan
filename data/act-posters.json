@@ -139,14 +139,8 @@
   "act-190n4z7": {
    "f": "data/act-posters/f5945596403f6b5f.webp"
   },
-  "act-19i9ddw": {
-   "f": "data/act-posters/f69225176c2eb4d1.webp"
-  },
   "act-19ranoc": {
    "f": "data/act-posters/8f8f164243bf195b.webp"
-  },
-  "act-19s8z2v": {
-   "f": "data/act-posters/627d9bcf48d95cb7.webp"
   },
   "act-1athkkx": {
    "f": "data/act-posters/d046a8368aa7ecc3.webp"
@@ -214,6 +208,10 @@
   },
   "act-1t4jbyq": {
    "f": "data/act-posters/e4a7a764725f0577.webp"
+  },
+  "act-1tgl4bz": {
+   "f": "data/act-posters/78d1039bd387a9b5.webp",
+   "whole": true
   },
   "act-1ugojfq": {
    "f": "data/act-posters/ef6b70d9b9f28ddf.webp"

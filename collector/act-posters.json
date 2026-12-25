@@ -2876,10 +2876,10 @@
    "noRobots": true
   },
   "api-youthContent-10910": {
-   "at": "2026-12-24",
+   "at": "2026-12-25",
    "school": "www.youthcenter.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-0tmfopq": {
@@ -3001,6 +3001,101 @@
    "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_24_120622.png",
    "v": 2,
    "noRobots": true
+  },
+  "api-youthPolicy-20261223005400214967": {
+   "at": "2026-12-25",
+   "school": "youth.gyeongnam.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "act-1tgl4bz": {
+   "at": "2026-12-25",
+   "school": "www.skku.edu",
+   "file": "data/act-posters/78d1039bd387a9b5.webp",
+   "src": "https://www.skku.edu/_attach/image/2026/12/wMggwLCPLjOcKOeeRHYX.jpg",
+   "v": 2,
+   "whole": true,
+   "noRobots": true
+  },
+  "api-vol1365-3564299": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-youthPolicy-20261223005400214959": {
+   "at": "2026-12-25",
+   "school": "youth.gyeongnam.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3564130": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3564131": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3561727": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-0trhath": {
+   "at": "2026-12-25",
+   "school": "www.cbnu.ac.kr",
+   "none": "포스터로 쓸 그림 없음 (포스터 꼴이 아님 (2400×1792))",
+   "v": 2
+  },
+  "api-vol1365-3551592": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3551594": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3551596": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3551601": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3551623": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3556569": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3563148": {
+   "at": "2026-12-25",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
   }
  },
  "srcSeen": {
@@ -3125,6 +3220,9 @@
    ],
    "https://www.skku.edu/_attach/image/2026/12/MWKCkrTANpndYtKgJrPF.jpg": [
     "act-0tmiu7p"
+   ],
+   "https://www.skku.edu/_attach/image/2026/12/wMggwLCPLjOcKOeeRHYX.jpg": [
+    "act-1tgl4bz"
    ]
   },
   "www.yonsei.ac.kr": {
@@ -3168,6 +3266,9 @@
    ],
    "https://www.cbnu.ac.kr/DATA/bbs/104/20261223120430867_VMzO.jpg": [
     "act-1l44ylc"
+   ],
+   "https://www.cbnu.ac.kr/DATA/bbs/104/20261224050636803_6hqE.png": [
+    "act-0trhath"
    ]
   },
   "www.hongik.ac.kr": {
