@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "관리자가 넣은 원문 공고 주소 — 관리자 화면 「원문 링크」가 적는다(tools/admin-apply.mjs linkFix). 앱은 source-link.js 가 읽는다. 열쇠: id:<공고 id> · u:<지금 주소>",
- "updatedAt": "2026-12-22 13:34 KST",
+ "updatedAt": "2026-12-25 13:43 KST",
  "fix": {
   "id:reg-khu-uiam": {
    "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=322415",
@@ -910,6 +910,14 @@
    "round": "2027-03-10",
    "title": "(재)영천시장학회 2027년도 장학생 선발계획 공고",
    "note": "영천시장학회 공지사항 글 — 2026-12-22 새 요청으로 열어 제목을 확인, 첨부 공고문 PDF에 국제대회 참가지원(수시 신청)이 있음을 확인"
+  },
+  "id:kosaf-2701105001": {
+   "url": "https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945",
+   "by": "Claude 정기 세션",
+   "at": "2026-12-25",
+   "round": "2027-01-22",
+   "title": "제18기 화정장학회 장학생 선발계획 공고",
+   "note": "울산 동구 화정동 알림사항 글(작성일 2026-12-15) — 쿠키 없는 새 브라우저로 열어 제목·본문(접수 1.4~1.22 · 2027년 대학 신입생)·첨부 공고문(제18기 화정장학회 장학생 선발계획).pdf 확인 (2026-12-25)"
   }
  }
 }

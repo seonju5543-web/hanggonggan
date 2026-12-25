@@ -1061,6 +1061,12 @@
    "by": "Claude 정기 세션",
    "action": "linkFix",
    "detail": "원문 주소 4건 — 넣음 계속장학생 → https://www.woonkyung.or.kr/post/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-2027%EB%85%84-%EC%9A%B4%EA%B2%BD%EC%9E%AC%EB%8B%A8-%EA%B3%84%EC%86%8D%EC%9E%A5%ED%95%99%EC%83%9D-%EC%84%A0%EB%B0%9C-%EA%B5%AD%EB%82%B4%EB%8C%80%ED%95%99 · 넣음 미래장학생 → https://hyeanfd.org/board/board_view?code=notice&no=30 · 넣음 대학생장학금 → https://www.sunam.or.kr/html/pc/etc2.html?bbsCode=bbs0301&bbsSeq=BBS_00000366 (확인: 1) · 넣음 국제대회 참가지원 → http://www.ycsf.or.kr/open/notice/read.html?page=1&idx=368&step=A&dep=0&view=358"
+  },
+  {
+   "at": "2026-12-25 13:43 KST",
+   "by": "Claude 정기 세션",
+   "action": "linkFix",
+   "detail": "원문 주소 1건 — 넣음 장학생 → https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945"
   }
  ]
 }
