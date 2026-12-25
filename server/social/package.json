@@ -1,0 +1,8 @@
+{
+  "//": "커뮤니티 서버(Cloudflare Workers) 폴더 표시 — 2026-12-24. 푸시 서버(server/push/package.json)와 같은 까닭이다.",
+  "name": "handaejang-social",
+  "private": true,
+  "//type": "worker.js 는 ES 모듈이다 — 이 표시가 없으면 저장소 맨 위에 package.json 이 생긴 곳(GitHub 화면 검사는 npm init -y 로 만든다)에서 Node 22 가 worker.js 를 CommonJS 로 먼저 읽고 MODULE_TYPELESS_PACKAGE_JSON 경고를 찍는다. verify-social-server.mjs 는 콘솔을 가로채 '로그는 전부 [social] 로 시작' 을 재므로 그 경고 한 줄에 빨개졌다(2026-12-24 · 기본 브랜치·main 첫 실행).",
+  "type": "module",
+  "version": "1.0.0"
+}

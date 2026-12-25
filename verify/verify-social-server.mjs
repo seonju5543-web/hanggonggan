@@ -1015,6 +1015,10 @@ say('\n■ 열쇠는 제 주인에게만 · 로그에 원문 없음 · 워커 �
   ok(logs.length > 0 && leaked.length === 0, '🔴 로그에 인증 번호·메일 주소·이름·생년월일·전화번호·CI·열쇠가 한 번도 안 찍힌다', leaked);
   ok(logs.every((l) => l.startsWith('[social] ')), '  로그는 전부 [social] 로 시작하는 짧은 줄', logs.filter((l) => !l.startsWith('[social] ')).slice(0, 3));
 
+  /* 🔴 (2026-12-24) worker.js 는 ES 모듈 — 폴더 package.json 의 type module 이 없으면 저장소 맨 위에 package.json 이 있는 곳(GitHub 화면 검사의 npm init -y)에서
+     Node 22 가 MODULE_TYPELESS_PACKAGE_JSON 경고를 찍어 위 '로그는 전부 [social]' 가 빨개진다(기본 브랜치·main 첫 실행에서 실제로). 로컬엔 맨 위 package.json 이 없어 안 보이므로 표시를 직접 잰다 */
+  ok((() => { try { return JSON.parse(readRepo('server/social/package.json') || '{}').type === 'module'; } catch { return false; } })(),
+    '  server/social/package.json 이 type module(푸시 서버와 같다) — 없으면 맨 위에 package.json 이 있는 곳에서 Node 경고가 로그에 섞인다');
   const src = readRepo('server/social/worker.js') || '';
   ok(same(workerImportProblems(readRepo, 'server/social/worker.js'), []), 'Workers 에서 못 싣는 모듈(node:… · createRequire · 없는 경로)을 부르지 않는다', workerImportProblems(readRepo, 'server/social/worker.js'));
   ok(/import \{ APP_ORIGIN \} from '\.\.\/shared\/app-address\.mjs'/.test(src) && !src.includes(new URL(AA.APP_ORIGIN).host), '앱 주소는 한 곳(server/shared/app-address.mjs)을 불러 쓴다 — 글자로 박지 않았다');
