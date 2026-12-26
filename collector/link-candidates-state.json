@@ -49,13 +49,13 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-22 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-23",
-  "lastAt": "2026-12-24",
-  "tries": 2,
+  "lastAt": "2026-12-27",
+  "tries": 3,
   "status": "pending",
   "why": "게시판을 못 엶(응답 403)",
   "checks": {},
   "round": "2027-01-05",
-  "nextAt": "2026-12-27"
+  "nextAt": "2027-01-03"
  },
  "kosaf|0715001|https://kpa1959.or.kr/index.html?menuno=35&bbsno=26348&boardno=537&ztag=rO0ABXQAOTxjYWxsIHR5cGU9ImJvYXJkIiBubz0iNTM3IiBza2luPSJmcmVlX2ludGVybG9jayI%2BPC9jYWxsPg%3D%3D&siteno=17&act=view": {
   "ds": "kosaf",
@@ -489,13 +489,13 @@
   "source": "board",
   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-26",
-  "lastAt": "2026-12-26",
-  "tries": 1,
+  "lastAt": "2026-12-27",
+  "tries": 2,
   "status": "pending",
   "why": "게시판을 못 엶(응답 403)",
   "checks": {},
   "round": "2027-01-20",
-  "nextAt": "2026-12-27"
+  "nextAt": "2026-12-30"
  },
  "kosaf|2700029006|https://www.wando.go.kr/wando/sub.cs?m=509": {
   "ds": "kosaf",
@@ -813,6 +813,24 @@
   "round": "2027-01-14",
   "nextAt": "2027-01-02"
  },
+ "kosaf|2700838002|https://economics.yonsei.ac.kr/economics/community/under_notice.do?mode=view&articleNo=486797": {
+  "ds": "kosaf",
+  "key": "2700838002",
+  "url": "https://economics.yonsei.ac.kr/economics/community/under_notice.do?mode=view&articleNo=486797",
+  "source": "search",
+  "by": "Claude 정기 세션",
+  "firstAt": "2026-12-27",
+  "lastAt": "2026-12-27",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-14",
+  "nextAt": "2026-12-28"
+ },
  "kosaf|2701105001|https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945": {
   "ds": "kosaf",
   "key": "2701105001",
@@ -976,6 +994,24 @@
    "2703436002",
    "2703436003"
   ]
+ },
+ "kosaf|2703668001|https://ysb.yonsei.ac.kr/ysb/news/notice.do?mode=view&articleNo=55538": {
+  "ds": "kosaf",
+  "key": "2703668001",
+  "url": "https://ysb.yonsei.ac.kr/ysb/news/notice.do?mode=view&articleNo=55538",
+  "source": "search",
+  "by": "Claude 정기 세션",
+  "firstAt": "2026-12-27",
+  "lastAt": "2026-12-27",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-07",
+  "nextAt": "2026-12-28"
  },
  "kosaf|2703678001|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
   "ds": "kosaf",
