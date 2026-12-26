@@ -261,15 +261,6 @@
   "at": "2026-12-22",
   "tries": 1
  },
- "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551308": {
-  "at": "2026-12-23",
-  "tries": 1,
-  "lines": [
-   "봉사자유형 : 성인"
-  ],
-  "excludes": [],
-  "from": "브라우저 본문"
- },
  "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795380&pWise=sub&pWiseSub=C2": {
   "at": "2026-12-24",
   "tries": 1
@@ -291,5 +282,9 @@
   ],
   "excludes": [],
   "from": "브라우저 본문"
+ },
+ "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12765/view.do?currentPageNo=1": {
+  "at": "2026-12-26",
+  "tries": 1
  }
 }
