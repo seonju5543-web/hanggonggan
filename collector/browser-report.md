@@ -1,6 +1,6 @@
-## 🖥 브라우저형 수집 리포트 (2026-12-26 11:55 KST)
+## 🖥 브라우저형 수집 리포트 (2026-12-26 18:41 KST)
 
-🚨 **여러 번 연속 공고를 못 읽은 학교**: 연세대학교(4회 연속 · 게시판을 열지 못함) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
+🚨 **여러 번 연속 공고를 못 읽은 학교**: 연세대학교(5회 연속 · 게시판을 열지 못함) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
 
 ### 한국외국어대학교
 - ✅ 링크 90 · 장학 공고 24 · https://dep.hufs.ac.kr/student/12767/subview.do
@@ -35,11 +35,11 @@
 - ✅ 링크 1038 · 장학 공고 35 · https://www.kmu.ac.kr/uni/main/page.jsp?mnu_uid=145&
 
 ### 부산대학교
-- ❌ 오류(page.goto: Target page, context or browser has been closed) · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
+  - 📄 2페이지에서 장학 공고 10건 더 읽음
+- ✅ 링크 90 · 장학 공고 2 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
 
 ### 서울교육대학교
-  - 📄 2페이지에서 장학 공고 5건 더 읽음
-- ✅ 링크 756 · 장학 공고 5 · 이미 아는 공고 14건은 다시 열지 않음 · https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083
+- ⚪ 링크 377 · 장학 공고 0 · 이미 아는 공고 14건은 다시 열지 않음 · https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083
 
 ### 서울과학기술대학교
   - 📄 2페이지에서 장학 공고 18건 더 읽음
@@ -52,10 +52,6 @@
 - ✅ 링크 416 · 장학 공고 13 · https://www.mju.ac.kr/mjukr/259/subview.do
 
 ### 🔁 실패 학교 재시도 (몇 분 뒤 재접속)
-**부산대학교**
-  - 📄 2페이지에서 장학 공고 10건 더 읽음
-- ✅ 링크 90 · 장학 공고 2 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
-
 **연세대학교**
 - ❌ 오류(page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSe) · https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSeq=257
 - ❌ 오류(page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8Q) · https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D

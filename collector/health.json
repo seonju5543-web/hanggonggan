@@ -14,9 +14,9 @@
   "lastOk": "2026-12-26"
  },
  "연세대학교": {
-  "fails": 10,
+  "fails": 11,
   "lastOk": "2026-12-24",
-  "browserFails": 4,
+  "browserFails": 5,
   "browserWhy": "게시판을 열지 못함"
  },
  "서강대학교": {
