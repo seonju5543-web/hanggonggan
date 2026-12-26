@@ -735,6 +735,31 @@
    "source": "search",
    "by": "Claude 정기 세션 (2026-12-25 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2026-12-25"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700838002"
+   },
+   "url": "https://economics.yonsei.ac.kr/economics/community/under_notice.do?mode=view&articleNo=486797",
+   "source": "search",
+   "by": "Claude 정기 세션",
+   "addedAt": "2026-12-26",
+   "note": "네이버 '운경재단 2027 장학생 선발' 검색 결과의 연세대 경제학부 공지 — 이 컴퓨터에선 빈 화면·502 로 열지 못해 제목·회차 확인 못 함 · 운경재단 홈에는 계속장학생 글만 보임",
+   "also": [
+    "2700838003"
+   ]
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2703668001"
+   },
+   "url": "https://ysb.yonsei.ac.kr/ysb/news/notice.do?mode=view&articleNo=55538",
+   "source": "search",
+   "by": "Claude 정기 세션",
+   "addedAt": "2026-12-26",
+   "note": "네이버 '보담장학회 2027' 검색 결과의 연세대 경영대학 공지 — 이 컴퓨터에선 열지 못해 제목·회차 확인 못 함 · 보담 재단 공지 게시판에는 2020년 글만 보임"
   }
  ]
 }

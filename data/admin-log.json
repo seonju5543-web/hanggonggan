@@ -1067,6 +1067,12 @@
    "by": "Claude 정기 세션",
    "action": "linkFix",
    "detail": "원문 주소 1건 — 넣음 장학생 → https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945"
+  },
+  {
+   "at": "2026-12-26 13:38 KST",
+   "by": "Claude 정기 세션",
+   "action": "linkFix",
+   "detail": "원문 주소 1건 — 넣음 글로벌희망장학생 → https://www.dongguk.edu/article/INTSTUNOTICE/detail/26766933 (확인: 1)"
   }
  ]
 }
