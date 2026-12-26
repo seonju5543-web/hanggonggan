@@ -1,4 +1,4 @@
-## 🛰 공공 API 로봇 리포트 (2026-12-26)
+## 🛰 공공 API 로봇 리포트 (2026-12-27)
 
 - ✅ **K-Startup 사업공고** — 받은 행 77 · 실은 글 **14** · 버림: 공모전·대외활동 아님(지원사업 등) 63
   - 자격 줄 있는 글 14/14 · 원문 안내 있는 글 14/14
@@ -22,15 +22,13 @@
     - 180004 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004(2) · biz_gdnc_url=http://www.gdhaenaem.com/?c=169(1)
     - 177721 · 27년 창업지원사업대비 IR피칭 역량강화 무료특강(비대 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721(2)
 - ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 433 · 상한 15건 초과 51 · 같은 글 1
-  - 자격 줄 있는 글 11/15 · 원문 안내 있는 글 15/15
+  - 자격 줄 있는 글 9/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
-  - 코드 칸 값(첫 세 행): gugunCd=3910000|3910000|4090000 · sidoCd=6410000|6410000|6410000
-  - 대외활동 · (대학생만) (09:00~ 12:00 화~일요일) 2027년 1월 연수꿈담도서관 자원봉사 모집 (~2026-12-26) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3564130
-  - 대외활동 · (대학생만) (15:00~ 18:00 화~일요일) 2027년 1월 연수꿈담도서관 자원봉사 모집 (~2026-12-26) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3564131
+  - 코드 칸 값(첫 세 행): gugunCd=3100000|3820000|3180000 · sidoCd=6110000|6410000|6110000
   - 대외활동 · 서울 디지털 성범죄 안심 서포터즈 (~2026-12-27) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561727
+  - 대외활동 · [주말오전] 꿈여울도서관 서가 및 도서정리 (대학생, 성인) (~2026-12-28) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551592
+  - 대외활동 · [평일오전] 꿈여울도서관 서가 및 도서정리 (대학생, 성인) (~2026-12-28) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551594
   - 주소 고르기 (번호 칸 `progrmRegistNo` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 3564130 · (대학생만) (09:00~ 12:00 화~일요일) 20 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3564130 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3564130(2)
-    - 3564131 · (대학생만) (15:00~ 18:00 화~일요일) 20 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3564131 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3564131(2)
     - 3561727 · 서울 디지털 성범죄 안심 서포터즈 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561727 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561727(2)
     - 3551592 · [주말오전] 꿈여울도서관 서가 및 도서정리 (대학생,  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551592 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551592(2)
     - 3551594 · [평일오전] 꿈여울도서관 서가 및 도서정리 (대학생,  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551594 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551594(2)
@@ -44,6 +42,8 @@
     - 3551584 · (성인/대학생) 평택시 다함께 돌봄센터 21호점 놀이  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551584 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551584(2)
     - 3560464 · (대학생,대학원생만)2027년 겨울방학 과학교실 2기  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560464 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560464(2)
     - 3560465 · (대학생,대학원생만)2027년 겨울방학 과학교실 3기  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465(2)
+    - 3517738 · [과학작은도서관] 10~12월 대학생이상 일반인 자원봉 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517738 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517738(2)
+    - 3517765 · [과학작은도서관] 10~12월 대학생이상 일반인 자원봉 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517765 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517765(2)
 - ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **7** · 버림: 공모전·대외활동 아님(소식 글 등) 22 · 원문 주소 없음 1
   - 자격 줄 있는 글 3/7 · 원문 안내 있는 글 3/7
   - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
@@ -82,6 +82,6 @@
     - 20260928005400113612 · 문화예술 연수단원 지원사업 → https://arko.or.kr/board/view/4053?cid=1811182 · 살핀 칸: aplyUrlAddr=https://www.arko.or.kr/main/arko(1·확인 로봇이 문제로 확정) · refUrlAddr1=https://arko.or.kr/board/view/4053?cid=1811182(2·확인 로봇이 문제로 확정)
     - 20260714005400113259 · 청년도약 인재양성 부트캠프 → https://blog.naver.com/we_are_youth/224324345256 · 살핀 칸: aplyUrlAddr=https://www.nais.or.kr/member/login(1) · refUrlAddr1=https://www.nais.or.kr/(0) · refUrlAddr2=https://blog.naver.com/we_are_youth/224324345256(2)
 
-data/activities.json — API 글 50 → **51건** (전체 221건)
+data/activities.json — API 글 51 → **51건** (전체 221건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10
