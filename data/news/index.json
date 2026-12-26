@@ -3,6 +3,10 @@
  "updatedAt": "2026-12-26",
  "schools": 45,
  "files": {
+  "광운대학교": {
+   "file": "n6xhy7d.json",
+   "count": 40
+  },
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
    "count": 40
@@ -78,10 +82,6 @@
   "동국대학교 WISE캠퍼스": {
    "file": "n2we95k.json",
    "count": 13
-  },
-  "광운대학교": {
-   "file": "n6xhy7d.json",
-   "count": 40
   },
   "인하대학교": {
    "file": "nkeh7pq.json",

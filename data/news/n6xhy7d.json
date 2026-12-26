@@ -3,6 +3,15 @@
  "updatedAt": "2026-12-26",
  "items": [
   {
+   "title": "[일반] 네트워크 및 정보시스템 복구 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53920&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-26",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-26"
+  },
+  {
    "title": "[일반] 네트워크 및 정보시스템 일시 중단 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53916&tpage=1&searchKey=1&searchVal=&srCategoryId=",
    "postedAt": "2026-12-24",
@@ -408,16 +417,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-10",
    "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 대학 입학사정관 업무 등 지원 자격"
-  },
-  {
-   "title": "[일반] [교육혁신원] 2026 다전공 수기 공모전 수상자 발표",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53833&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-10",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-10",
-   "desc": "수상자 발표 심사 결과 총 6편 의 수기가 수상작으로 선정되었습니다 우리 대학 학생들의 다전공 경험을 나누기 위해 진행한 ‘2026 다전공 수기 공모전’ 의 심사 결과를 아래와 같이 안내합니다."
   }
  ]
 }
