@@ -3003,10 +3003,10 @@
    "noRobots": true
   },
   "api-youthPolicy-20261223005400214967": {
-   "at": "2026-12-25",
+   "at": "2026-12-26",
    "school": "youth.gyeongnam.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 1,
+   "tries": 2,
    "v": 2
   },
   "act-1tgl4bz": {
@@ -3025,10 +3025,10 @@
    "v": 2
   },
   "api-youthPolicy-20261223005400214959": {
-   "at": "2026-12-25",
+   "at": "2026-12-26",
    "school": "youth.gyeongnam.go.kr",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 1,
+   "tries": 2,
    "v": 2
   },
   "api-vol1365-3564130": {
