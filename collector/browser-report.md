@@ -1,6 +1,6 @@
-## 🖥 브라우저형 수집 리포트 (2026-12-25 19:11 KST)
+## 🖥 브라우저형 수집 리포트 (2026-12-26 11:55 KST)
 
-🚨 **여러 번 연속 공고를 못 읽은 학교**: 연세대학교(3회 연속 · 게시판을 열지 못함) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
+🚨 **여러 번 연속 공고를 못 읽은 학교**: 연세대학교(4회 연속 · 게시판을 열지 못함) — 게시판 주소 확인이 필요해요(정찰: collector/run-probe.txt). 일반 로봇이 같은 학교를 정상으로 읽고 있으면 browser-targets.json 의 보관(parked)으로 옮기면 됩니다(schools.json _collector 규칙).
 
 ### 한국외국어대학교
 - ✅ 링크 90 · 장학 공고 24 · https://dep.hufs.ac.kr/student/12767/subview.do
@@ -10,10 +10,10 @@
 
 ### 연세대학교
 - ❌ 오류(page.goto: Timeout 45000ms exceeded.) · https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSeq=257
-- ❌ 오류(page.goto: Timeout 45000ms exceeded.) · https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D
+- ❌ 오류(page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8Q) · https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D
 
 ### 서울시립대학교
-- ⚪ 링크 4 · 장학 공고 0 · https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1
+- ⚪ 링크 124 · 장학 공고 0 · 이미 아는 공고 22건은 다시 열지 않음 · https://scholarship.uos.ac.kr/scholarship/notice/notice/list.do?brdBbsseq=1
 
 ### 중앙대학교
 - ⚪ 링크 655 · 장학 공고 0 · 이미 아는 공고 14건은 다시 열지 않음 · https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5
@@ -35,11 +35,11 @@
 - ✅ 링크 1038 · 장학 공고 35 · https://www.kmu.ac.kr/uni/main/page.jsp?mnu_uid=145&
 
 ### 부산대학교
-  - 📄 2페이지에서 장학 공고 10건 더 읽음
-- ✅ 링크 90 · 장학 공고 2 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
+- ❌ 오류(page.goto: Target page, context or browser has been closed) · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
 
 ### 서울교육대학교
-- ⚪ 링크 374 · 장학 공고 0 · 이미 아는 공고 14건은 다시 열지 않음 · https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083
+  - 📄 2페이지에서 장학 공고 5건 더 읽음
+- ✅ 링크 756 · 장학 공고 5 · 이미 아는 공고 14건은 다시 열지 않음 · https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083
 
 ### 서울과학기술대학교
   - 📄 2페이지에서 장학 공고 18건 더 읽음
@@ -52,14 +52,17 @@
 - ✅ 링크 416 · 장학 공고 13 · https://www.mju.ac.kr/mjukr/259/subview.do
 
 ### 🔁 실패 학교 재시도 (몇 분 뒤 재접속)
+**부산대학교**
+  - 📄 2페이지에서 장학 공고 10건 더 읽음
+- ✅ 링크 90 · 장학 공고 2 · 이미 아는 공고 10건은 다시 열지 않음 · https://onestop.pusan.ac.kr/page?menuCD=000000000000062
+
 **연세대학교**
 - ❌ 오류(page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSe) · https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSeq=257
 - ❌ 오류(page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8Q) · https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D
 
 ---
 이번 실행 신규 수집: **0건** · 브라우저로도 수집 실패한 학교는 게시판 주소 확인이 필요합니다.
-⏱ 소요 6분 / 예산 22분 · 학교 14/14곳 처리
-⚪ **열렸지만 장학 공고를 하나도 못 알아본 학교 1곳**: 서울시립대학교 — 게시판 화면은 열렸는데 장학 공고로 보이는 줄이 없었어요(무엇을 봤는지는 위 학교 줄의 '본 링크'·'본 글자').
+⏱ 소요 7분 / 예산 22분 · 학교 14/14곳 처리
 
 ⚠️ **이번 실행에 접속 실패한 학교: 연세대학교** — 게시판을 열지 못했어요(오류 문구는 위 학교 줄). 이번 회차만 건너뛰고 다음 예약 실행에 자동으로 다시 수집합니다.
 **⏳ 스키마화 대기 중 176건** (원본 확보됨 — collector/pending-forms.json)
@@ -68,7 +71,7 @@
 
 이번 실행에서 자동 등록 기준(개별 실공고·미등록·마감 전)을 전부 통과한 공고가 없어요.
 
-**컨펌 대기 (자동 기준 미달 331건)** — 장학 신호는 있지만 선발·모집 신호가 약하거나 등록 규칙에 걸렸어요(괄호에 이유):
+**컨펌 대기 (자동 기준 미달 330건)** — 장학 신호는 있지만 선발·모집 신호가 약하거나 등록 규칙에 걸렸어요(괄호에 이유):
 - [국립국제교육원] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 일 (2027년(내년도) 사업 · 마감 2027-02-01 이 오늘~올해 안이 아님 — 개발자 컨펌 대기)
 - [교외] 백암복지재단 2027년 주거지원장학생 모.. (선발·모집·신청 신호 없음 — 개발자 컨펌 대기)
 - 2027년 이한열장학생 선발안내 (2027년(내년도) 사업 · 마감 2027-01-10 이 오늘~올해 안이 아님 — 개발자 컨펌 대기)
@@ -79,16 +82,16 @@
 - 장학 ★ 2027학년도 1학기 유한재단 장학생 선발 공고(~1/12 화 14시) (2027년(내년도) 사업 · 마감 2027-01-12 이 오늘~올해 안이 아님 — 개발자 컨펌 대기)
 - [학생지원팀] 2027년 인천공항 가치점프 7기 대학생 교육봉사자(장학샘) 모집 안내 (2027년(내년도) 사업인데 마감을 못 읽음 — 개발자 컨펌 대기)
 - [입학에서 취업까지] [인천국제공항공사/사단법인점프] 인천공항 가치점프 7기 장학샘 모집 ( ~ 2027.0 (2027년(내년도) 사업 · 마감 2027-01-07 이 오늘~올해 안이 아님 — 개발자 컨펌 대기)
-- … 외 321건
+- … 외 320건
 
-컨펌 대기 이유별: 내년도 사업 · 마감이 오늘~올해 밖 115건 · 내년도 사업 · 마감 모름 65건 · 선발·모집·신청 신호 없음 49건 · 타교 등록분과 동일 사업 47건 · 같은 사업의 지난 회차 22건 · 타교 등록분과 동일 사업[교외] 용운장학재단 장학생 선발 안내 14건 · 타교 등록분과 동일 사업[교외] 성옥문화재단 장학생 선발 안내 3건 · 타교 등록분과 동일 사업[교외] 유하푸른재단 장학생 선발 안내 3건 · 등록 규칙 위반으로 자동 등록 보류 2건 · 타교 등록분과 동일 사업양천장학회 장학금 2건 · 타교 등록분과 동일 사업[교외] MBK장학재단 장학생 선발 안내 2건 · 오래된 글 · 마감 모름 2건 · 타교 등록분과 동일 사업[교외] 정수장학회 장학생 선발 안내 1건 · 타교 등록분과 동일 사업2027학년도 1학기 교내장학금 신청 안내 1건 · 올해+2 이후 사업 1건 · 내년도 사업 · 같은 사업으로 보이는 다른 글 1건 · 타교 등록분과 동일 사업[교외] 에몬스 장학생 선발 안내 1건
+컨펌 대기 이유별: 내년도 사업 · 마감이 오늘~올해 밖 115건 · 내년도 사업 · 마감 모름 64건 · 선발·모집·신청 신호 없음 49건 · 타교 등록분과 동일 사업 47건 · 같은 사업의 지난 회차 22건 · 타교 등록분과 동일 사업[교외] 용운장학재단 장학생 선발 안내 14건 · 타교 등록분과 동일 사업[교외] 성옥문화재단 장학생 선발 안내 3건 · 타교 등록분과 동일 사업[교외] 유하푸른재단 장학생 선발 안내 3건 · 등록 규칙 위반으로 자동 등록 보류 2건 · 타교 등록분과 동일 사업양천장학회 장학금 2건 · 타교 등록분과 동일 사업[교외] MBK장학재단 장학생 선발 안내 2건 · 오래된 글 · 마감 모름 2건 · 타교 등록분과 동일 사업[교외] 정수장학회 장학생 선발 안내 1건 · 타교 등록분과 동일 사업2027학년도 1학기 교내장학금 신청 안내 1건 · 올해+2 이후 사업 1건 · 내년도 사업 · 같은 사업으로 보이는 다른 글 1건 · 타교 등록분과 동일 사업[교외] 에몬스 장학생 선발 안내 1건
 
 ⚠️ 차단 id 하나가 여러 공고에 걸림 — 주소(blockUrls)로만 막음: `auto-amepagescholarshipnotice` 16건
 
-**거른 공고 305건 — 이유별**
+**거른 공고 300건 — 이유별**
 
-- 이미 등록(원문 동일) · 84건
-- 이미 등록(동일 사업) · 57건
+- 이미 등록(원문 동일) · 81건
+- 이미 등록(동일 사업) · 55건
 - 행정 안내(신청 공고 아님) · 42건
 - 국가장학금 상시 제도 — 앱 내 카드로 이미 안내 · 32건
 - 마감 경과 · 21건

@@ -41,7 +41,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-25"
+  "checkedAt": "2026-12-26"
  },
  "https://www.hongik.ac.kr/kr/newscenter/notice.do": {
   "ok": false,
@@ -201,7 +201,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-25"
+  "checkedAt": "2026-12-26"
  },
  "https://www.korea.ac.kr/ko/568/subview.do": {
   "ok": false,
@@ -217,11 +217,15 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2026-12-25"
+  "checkedAt": "2026-12-26"
  },
  "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=3004&bbsId=1083": {
-  "ok": false,
-  "checkedAt": "2026-12-12"
+  "ok": true,
+  "way": {
+   "kind": "page",
+   "param": "pageNo"
+  },
+  "checkedAt": "2026-12-26"
  },
  "https://www.hongik.ac.kr/index.do": {
   "ok": false,

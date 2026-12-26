@@ -6,7 +6,7 @@
  },
  "경희대학교": {
   "fails": 0,
-  "lastOk": "2026-12-25",
+  "lastOk": "2026-12-26",
   "browserFails": 0
  },
  "서울대학교": {
@@ -14,9 +14,9 @@
   "lastOk": "2026-12-26"
  },
  "연세대학교": {
-  "fails": 8,
+  "fails": 9,
   "lastOk": "2026-12-24",
-  "browserFails": 3,
+  "browserFails": 4,
   "browserWhy": "게시판을 열지 못함"
  },
  "서강대학교": {
@@ -32,10 +32,9 @@
   "lastOk": "2026-10-27"
  },
  "서울시립대학교": {
-  "fails": 1,
-  "lastOk": "2026-12-25",
-  "browserFails": 1,
-  "browserWhy": "열렸지만 장학 공고 0건"
+  "fails": 0,
+  "lastOk": "2026-12-26",
+  "browserFails": 0
  },
  "건국대학교": {
   "fails": 0,
@@ -44,7 +43,7 @@
  },
  "동국대학교": {
   "fails": 0,
-  "lastOk": "2026-12-25",
+  "lastOk": "2026-12-26",
   "browserFails": 0
  },
  "홍익대학교": {
@@ -66,7 +65,7 @@
  },
  "상명대학교": {
   "fails": 0,
-  "lastOk": "2026-12-25",
+  "lastOk": "2026-12-26",
   "browserFails": 0
  },
  "가천대학교": {
@@ -153,22 +152,22 @@
  },
  "중앙대학교": {
   "fails": 0,
-  "lastOk": "2026-12-25",
+  "lastOk": "2026-12-26",
   "browserFails": 0
  },
  "고려대학교": {
   "fails": 0,
-  "lastOk": "2026-12-25",
+  "lastOk": "2026-12-26",
   "browserFails": 0
  },
  "계명대학교": {
   "fails": 0,
-  "lastOk": "2026-12-25",
+  "lastOk": "2026-12-26",
   "browserFails": 0
  },
  "부산대학교": {
   "fails": 0,
-  "lastOk": "2026-12-25",
+  "lastOk": "2026-12-26",
   "browserFails": 0
  },
  "부경대학교": {
