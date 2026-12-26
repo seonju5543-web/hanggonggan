@@ -1,6 +1,6 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-25",
+ "updatedAt": "2026-12-26",
  "items": [
   {
    "title": "[신입생] 2027학년도 학부 A이화미래인재 장학금 신청 안내",
@@ -565,28 +565,6 @@
    "school": "이화여자대학교",
    "campus": "",
    "foundAt": "2026-10-27"
-  },
-  {
-   "title": "[학부] 2027년도 한국지도자육성장학재단 장학생 선발 안내",
-   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=367626&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "2027 선발안내문.pdf",
-     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=367626&attachNo=353682"
-    },
-    {
-     "name": "장학생 선발관련 FAQ.pdf",
-     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=367626&attachNo=353683"
-    },
-    {
-     "name": "제출서류 양식.zip",
-     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=367626&attachNo=353684"
-    }
-   ],
-   "deadlineHint": null,
-   "school": "이화여자대학교",
-   "campus": "",
-   "foundAt": "2026-10-26"
   }
  ]
 }

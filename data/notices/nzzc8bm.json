@@ -1,6 +1,6 @@
 {
  "school": "가천대학교",
- "updatedAt": "2026-12-25",
+ "updatedAt": "2026-12-26",
  "items": [
   {
    "title": "[공통] (생활비)2027년 우양재단 신규 장학생(마루, 나래, 다솜) 모집 안내",
@@ -769,15 +769,6 @@
    "school": "가천대학교",
    "campus": "",
    "foundAt": "2026-10-28"
-  },
-  {
-   "title": "[공통] └ RE:(생활비)2026학년도 인송문화재단 장학생 선발 결과 안내",
-   "url": "https://www.gachon.ac.kr/bbs/kor/478/126392/artclView.do",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "가천대학교",
-   "campus": "",
-   "foundAt": "2026-10-26"
   }
  ]
 }
