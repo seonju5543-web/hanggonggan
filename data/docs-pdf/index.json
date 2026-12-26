@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26",
+ "updatedAt": "2026-12-27",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -619,19 +619,6 @@
     "at": "2026-12-09"
    }
   ],
-  "act-07e2ffz": [
-   {
-    "file": "act-07e2ffz/1-02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
-    "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
-    "pages": 2,
-    "bytes": 113903,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "b42c7a58c02341ee",
-    "at": "2026-12-08"
-   }
-  ],
   "auto-amepagescholarshipnotice-15p6nvq": [
    {
     "file": "auto-amepagescholarshipnotice-15p6nvq/1-2027학년도_소망장학생_모집요강.pdf",
@@ -1225,7 +1212,7 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-   "at": "2026-12-24",
+   "at": "2026-12-27",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
@@ -1253,8 +1240,8 @@
    "mk": 4
   },
   "act-1phz3nw|AID 묶음강좌 포스터.pdf": {
-   "at": "2026-12-24",
-   "why": "너무 큼(11963KB > 5MB)",
+   "at": "2026-12-27",
+   "why": "오류(TimeoutError · The operation was aborted due to timeout)",
    "mk": 4
   },
   "act-1rr3zrm|2027년도 동계 청년 행정체험연수 모집 공고.pdf": {
@@ -1271,12 +1258,12 @@
    "review": true
   },
   "auto-zc3cnavcodeknu1619416593-1visplo|붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf": {
-   "at": "2026-12-24",
-   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "at": "2026-12-27",
+   "why": "오류(TypeError · ECONNRESET · fetch failed)",
    "mk": 4
   },
   "act-0gmioxt|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
-   "at": "2026-12-24",
+   "at": "2026-12-27",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   }
