@@ -1,6 +1,6 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-12-26",
+ "updatedAt": "2026-12-27",
  "items": [
   {
    "title": "[우양재단] 2027년 우양재단 신규 장학생(마루ㆍ나래ㆍ다솜) 모집",
@@ -211,15 +211,6 @@
    "school": "홍익대학교",
    "campus": "",
    "foundAt": "2026-10-28"
-  },
-  {
-   "title": "[한국선원복지고용센터] 2026년 선원가족 장학생 모집 (연장)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=159660&noCat=501",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-10-27"
   }
  ]
 }
