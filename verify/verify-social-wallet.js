@@ -754,9 +754,13 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       const wantPair = `${new Date(T).getMonth() + 1}월 받음 +12 · 씀 −5`;
       const monFn = await page.evaluate(() => scLedMonth());
       /* (0015) 지갑이 이번 달 셈을 주면 그것을 쓴다(장부를 안 묻는다) */
-      eq(await page.evaluate(async () => { const was = sc.wallet; sc.wallet = Object.assign({}, was, { month: { m: 3, got: 1530, spent: 0 } }); const a = await scLedMonth();
-        sc.wallet = Object.assign({}, was, { month: { m: 3, got: 0, spent: 0 } }); const b = await scLedMonth(); sc.wallet = was; return [a, b]; }), ['3월 받음 +1,530', ''],
-        '🔴 (0015) 이번 달 한 줄은 서버가 센 값(wallet_me.month · 한국 달) 그대로 — 둘 다 0 이면 줄 없음');
+      const walletWas = st.wallet;
+      const monOf = async (month) => { st.wallet = Object.assign({}, walletWas || {}, { month }); return page.evaluate(async () => { sc.wallet = Object.assign({}, sc.wallet, { month: { m: 1, got: 1, spent: 0 } }); return scLedMonth(); }); };
+      const monSrv = [await monOf({ m: 3, got: 1530, spent: 0 }), await monOf({ m: 3, got: 0, spent: 0 })];
+      st.wallet = walletWas;
+      await page.evaluate(() => scLoadWallet());
+      eq(monSrv, ['3월 받음 +1,530', ''],
+        '🔴 (0015) 이번 달 한 줄은 서버가 센 값(wallet_me.month · 한국 달) 그대로 · 묵은 지갑이 아니라 새로 받은 값으로(1월 +1 이 아니다) — 둘 다 0 이면 줄 없음');
       /* 첫 쪽이 늦는 사이 칩을 바꿔도 이번 달 한 줄은 채운다(전에는 그 그리기가 일찍 돌아가 다시 그릴 때까지 비었다) */
       st.delay.token_ledger = 1200;
       await page.evaluate(() => { scDrawWalletPage({}); });

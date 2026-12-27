@@ -462,7 +462,8 @@ function serve(dir, cfg) {
     }
   }
 
-  ok(await count('refunds') === 0, '🔴 이미 사용(used) · 결제 취소만 남은(cancel_failed) 요청도 목록에서 빠진다 — 다시 눌러도 할 수 있는 일이 없다', await count('refunds'));
+  ok(await gone(card('refunds:ord-used')) && await page.isVisible(card('refunds:ord-stuck')) && await page.isEnabled(`${card('refunds:ord-stuck')} [data-act="refund"]`),
+    '🔴 이미 사용(used)은 목록에서 빠지고 · 결제 취소가 남은 것(cancel_failed)은 남아 다시 누를 수 있다', await count('refunds'));
 
   /* ── ⑦ 열쇠가 다니는 길 ──────────────────────────────────── */
   console.log('\n■ ⑦ 열쇠가 다니는 길');

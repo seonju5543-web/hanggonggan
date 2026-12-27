@@ -576,21 +576,22 @@ const REPORT_TARGETS = {
 
 async function adminQueue(env) {
   const get = (path) => sb(env, '/rest/v1/' + path);
-  const [docs, claims, boards, reports, photos, refunds] = await Promise.all([
+  const [docs, claims, boards, reports, photos, asked, stuck] = await Promise.all([
     get(`verify_docs?status=eq.pending&select=id,kind,school,dept,file_path,created_at&order=created_at.asc&limit=${QUEUE_LIMIT}`),
     get(`earn_claims?status=eq.pending&select=id,kind,ref,title,note,file_path,created_at,user_id&order=created_at.asc&limit=${QUEUE_LIMIT}`),
     get(`cm_boards?status=eq.pending&select=id,name,description,school,created_at,created_by&order=created_at.asc&limit=${QUEUE_LIMIT}`),
     get('member_reports?status=eq.open&select=id,target_type,target_id,reason,detail,created_at&order=created_at.asc&limit=1000'),
     get(`gating_profiles?photo_status=eq.pending&photo_path=not.is.null&select=photo_id,photo_path,user_id&order=updated_at.asc&limit=${QUEUE_LIMIT}`),
     get(`token_orders?status=eq.paid&refund_requested_at=not.is.null&select=id,tokens,amount_krw,paid_at,refund_requested_at,user_id&order=refund_requested_at.asc&limit=${QUEUE_LIMIT}`),
+    get(`token_orders?status=eq.refunded&refund_done_at=is.null&select=id,tokens,amount_krw,paid_at,refunded_at,user_id&order=refunded_at.asc&limit=${QUEUE_LIMIT}`),
   ]);
-  if (![docs, claims, boards, reports, photos, refunds].every((r) => r.ok)) {
-    warn('queue', [docs, claims, boards, reports, photos, refunds].map((r) => r.status).join(','));
+  if (![docs, claims, boards, reports, photos, asked, stuck].every((r) => r.ok)) {
+    warn('queue', [docs, claims, boards, reports, photos, asked, stuck].map((r) => r.status).join(','));
     return json({ error: 'server' }, 502);
   }
 
   /* 닉네임·학교 — 회원 표에서 한꺼번에(주소가 너무 길어지지 않게 60명씩) */
-  const uids = [...new Set([...rows(claims).map((r) => r.user_id), ...rows(boards).map((r) => r.created_by), ...rows(photos).map((r) => r.user_id), ...rows(refunds).map((r) => r.user_id)].filter(isUuid))];
+  const uids = [...new Set([...rows(claims).map((r) => r.user_id), ...rows(boards).map((r) => r.created_by), ...rows(photos).map((r) => r.user_id), ...rows(asked).map((r) => r.user_id), ...rows(stuck).map((r) => r.user_id)].filter(isUuid))];
   const who = new Map();
   for (let i = 0; i < uids.length; i += 60) {
     const m = await get(`members?user_id=in.(${uids.slice(i, i + 60).join(',')})&select=user_id,nickname,school`);
@@ -628,8 +629,10 @@ async function adminQueue(env) {
       return out;
     }),
     photos: rows(photos).map((r) => ({ photo_id: r.photo_id, file_path: r.photo_path, nickname: nick(r.user_id), school: school(r.user_id) })),
-    /* 학생이 요청한 환불 — 돌려주는 것은 운영자가 /admin/refund 로(그때 토큰이 남았는지 DB 가 다시 본다) */
-    refunds: rows(refunds).map((r) => ({ order_id: r.id, tokens: r.tokens, amount_krw: r.amount_krw, paid_at: r.paid_at, created_at: r.refund_requested_at, nickname: nick(r.user_id), school: school(r.user_id) })),
+    /* 🔴 토큰은 거뒀는데 결제 취소가 확인되지 않은 것(stuck)을 맨 위에 — 학생 돈이 묶여 있다. 그 다음 학생이 요청한 환불.
+       돌려주는 것은 운영자가 /admin/refund 로(그때 토큰이 남았는지 DB 가 다시 본다) */
+    refunds: [...rows(stuck).map((r) => ({ ...r, stuck: true, at: r.refunded_at })), ...rows(asked).map((r) => ({ ...r, stuck: false, at: r.refund_requested_at }))]
+      .map((r) => ({ order_id: r.id, tokens: r.tokens, amount_krw: r.amount_krw, paid_at: r.paid_at, created_at: r.at, stuck: r.stuck, nickname: nick(r.user_id), school: school(r.user_id) })),
   });
 }
 
@@ -657,20 +660,28 @@ async function adminReview(env, fn, args) {
 async function adminRefund(env, body) {
   const orderId = String((body && body.order_id) || '').trim();
   if (!/^[A-Za-z0-9_-]{1,80}$/.test(orderId)) return json({ error: 'bad_request' }, 400);
-  const o = await sb(env, `/rest/v1/token_orders?id=eq.${enc(orderId)}&select=payment_id&limit=1`);
-  if (!o.ok) return json({ error: 'server' }, 502);
-  const order = rows(o)[0];
-  if (!order) return json({ error: 'not_found' }, 404);
   const r = await rpc(env, 'order_refund', { p_order: orderId });
   if (!r.ok) return adminRpcError(r, 'order_refund');
   const status = String(r.body || '');
-  /* 🔴 토큰을 거둔 것('refunded')일 때만 돈을 돌려준다 — 이미 쓴 토큰('used')·결제 전('not_paid')에는 취소하지 않는다 */
-  if (status !== 'refunded') return json({ ok: true, status });
-  if (!order.payment_id || !env.PORTONE_API_SECRET) return json({ error: 'cancel_failed', status }, 502);
-  const c = await makePortone(env).cancel(order.payment_id, '한대장 — 운영자 환불');
-  /* 토큰은 이미 거뒀다 — 결제 취소가 안 됐으면 운영자가 포트원 콘솔에서 손으로 취소해야 한다(숨기지 않는다) */
-  if (!c.ok) { warn('refund cancel', c.httpStatus); return json({ error: 'cancel_failed', status }, 502); }
-  return json({ ok: true, status });
+  /* 🔴 토큰을 거둔 것('refunded')일 때만 돈을 돌려준다 — 이미 쓴 토큰('used')·결제 전('not_paid')에는 취소하지 않는다.
+     'not_paid' 는 '앞서 누른 환불이 토큰만 거두고 끊긴 주문'일 수도 있다(응답이 늦어 다시 눌렀다) — 주문을 다시 읽어 그 일을 이어서 끝낸다 */
+  if (status !== 'refunded' && status !== 'not_paid') return json({ ok: true, status });
+  const o = await sb(env, `/rest/v1/token_orders?id=eq.${enc(orderId)}&select=payment_id,status,refund_done_at&limit=1`);
+  const order = rows(o)[0];
+  if (!order) return json({ error: status === 'refunded' ? 'cancel_failed' : 'server', status }, 502);
+  if (order.status !== 'refunded') return json({ ok: true, status });
+  if (order.refund_done_at) return json({ ok: true, status: 'refunded' });
+  if (!order.payment_id || !env.PORTONE_API_SECRET) return json({ error: 'cancel_failed', status: 'refunded' }, 502);
+  /* 토큰은 이미 거뒀다 — 취소가 확인되지 않으면 성공이라 하지 않는다. 취소 호출이 실패해도 이미 취소된 결제일 수 있어(앞 번 · 동시에 누름) 결제사에 한 번 묻는다 */
+  const po = makePortone(env);
+  const gone = async () => { try { const p = await po.getPayment(order.payment_id); return p.found && p.status === 'CANCELLED'; } catch { return false; } };
+  if (status !== 'not_paid' || !await gone()) {
+    const c = await po.cancel(order.payment_id, '한대장 — 운영자 환불');
+    if (!c.ok && !await gone()) { warn('refund cancel', c.httpStatus); return json({ error: 'cancel_failed', status: 'refunded' }, 502); }
+  }
+  const mark = await sb(env, `/rest/v1/token_orders?id=eq.${enc(orderId)}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { refund_done_at: new Date().toISOString() } });
+  if (!mark.ok) warn('refund mark', mark.status);   // 목록에 한 번 더 남을 뿐이다 — 다시 누르면 결제사에 물어 끝낸다
+  return json({ ok: true, status: 'refunded' });
 }
 
 const idOf = (v) => (Number.isSafeInteger(v) && v > 0 ? v : (typeof v === 'string' && /^\d{1,15}$/.test(v) ? Number(v) : null));

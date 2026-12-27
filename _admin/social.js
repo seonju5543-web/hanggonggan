@@ -245,10 +245,10 @@
     refunds(it, k) {
       const won = Number(it.amount_krw);
       return shell('refunds', k,
-        `<span class="pill info">환불 요청</span>
+        `<span class="pill ${it.stuck ? 'bad' : 'info'}">${it.stuck ? '결제 취소가 남음' : '환불 요청'}</span>
          <b>${esc(it.nickname || '닉네임 없음')}</b><span class="so-when">${esc(when(it.created_at))}</span>`,
         `<dl class="so-facts">${fact('학교', it.school)}${fact('금액', Number.isFinite(won) && it.amount_krw != null ? `${won.toLocaleString('ko-KR')}원` : '')}${fact('토큰', it.tokens == null ? '' : `${it.tokens}개`)}${fact('결제한 때', when(it.paid_at))}${fact('주문 번호', it.order_id)}</dl>
-         <div class="btn-row"><button type="button" class="btn danger" data-act="refund">환불</button></div>`);
+         <div class="btn-row"><button type="button" class="btn danger" data-act="refund">${it.stuck ? '결제 취소 다시 하기' : '환불'}</button></div>`);
     },
   };
 
@@ -432,15 +432,19 @@
       run: () => refundGo(orderId),
     });
   }
-  /* 끝난 요청은 목록에서 뺀다 — 환불됨 · 토큰은 거뒀는데 결제 취소만 남음(다시 눌러도 not_paid 다) · 이미 사용(서버가 요청 표시를 지웠다) · 환불할 것 없음 */
+  /* 끝난 요청은 목록에서 뺀다 — 환불됨 · 이미 사용(서버가 요청 표시를 지웠다) · 환불할 것 없음.
+     🔴 결제 취소가 안 된 것(cancel_failed)·답이 늦은 것(timeout)은 남긴다 — 다시 누르면 서버가 이어서 끝낸다 */
+  const refundCard = (orderId) => [...document.querySelectorAll('[data-list="refunds"] [data-card]')].find((c) => c.dataset.card === `refunds:${orderId}`);
   function refundDrop(orderId) {
-    const card = [...document.querySelectorAll('[data-list="refunds"] [data-card]')].find((c) => c.dataset.card === `refunds:${orderId}`);
+    const card = refundCard(orderId);
     if (card) removeCard(card);
   }
   async function refundGo(orderId) {
     const btn = $('#so-refund-go');
     const input = $('#so-order');
+    const busy = refundCard(orderId);
     btn.disabled = true; input.disabled = true;
+    if (busy) setBusy(busy, true);
     try {
       const j = await api('/admin/refund', { body: { order_id: orderId } });
       if (j.status === 'refunded') { refundMsg(`환불했습니다 (주문 ${orderId}).`, ''); input.value = ''; refundDrop(orderId); }
@@ -452,12 +456,12 @@
         not_found: '그 주문 번호를 찾지 못했습니다. 번호를 다시 확인해 주세요.',
         bad_request: '주문 번호 꼴이 아닙니다. 영문·숫자·-·_ 로 된 번호를 넣어 주세요.',
         /* 🔴 토큰은 이미 거둬 갔는데 돈이 안 돌아간 상태 — 사람이 결제사에서 마저 해야 한다 */
-        cancel_failed: '토큰은 거뒀지만 결제 취소가 되지 않았습니다. 포트원 콘솔에서 이 주문의 결제를 직접 취소해 주세요.',
+        cancel_failed: '토큰은 거뒀지만 결제 취소가 되지 않았습니다. 「환불」을 한 번 더 눌러 보고, 그래도 안 되면 포트원 콘솔에서 이 주문의 결제를 직접 취소해 주세요.',
       }[e.code] || errText(e.code);
       refundMsg('', `${say} (주문 ${orderId})`);
-      if (e.code === 'cancel_failed') refundDrop(orderId);
     } finally {
       btn.disabled = false; input.disabled = false;
+      if (busy && document.contains(busy)) setBusy(busy, false);
     }
   }
 

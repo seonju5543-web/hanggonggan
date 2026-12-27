@@ -781,12 +781,12 @@ say('\n■ 운영자 — 심사 줄 · 파일 · 심사 · 환불');
   );
   const ordersWas = db.token_orders;
   const ord = (id, status, asked) => ({ id, user_id: U1, pack: 'pack_s', tokens: 30, amount_krw: 3000, status, payment_id: 'pay-' + id, paid_at: at(1), refund_requested_at: asked });
-  db.token_orders = [ord('ord_q2', 'paid', at(80)), ord('ord_q1', 'paid', at(70)), ord('ord_q3', 'paid', null), ord('ord_q4', 'refunded', at(60))];
+  db.token_orders = [ord('ord_q2', 'paid', at(80)), ord('ord_q1', 'paid', at(70)), ord('ord_q3', 'paid', null), ord('ord_q4', 'refunded', at(60)), { ...ord('ord_q5', 'refunded', at(50)), refund_done_at: at(55) }];
   r = await call('/admin/queue', A);
   db.token_orders = ordersWas;
   const q = r.json || {};
-  ok(same((q.refunds || []).map((x) => x.order_id), ['ord_q1', 'ord_q2']) && same(q.refunds[0], { order_id: 'ord_q1', tokens: 30, amount_krw: 3000, paid_at: at(1), created_at: at(70), nickname: '첫째', school: '경희대학교' }),
-    '  🔴 환불 요청: 요청했고 아직 결제된 것만 · 먼저 요청한 것부터 · 닉네임·학교(요청 안 한 주문 · 이미 환불한 주문은 없다)', q.refunds);
+  ok(same((q.refunds || []).map((x) => [x.order_id, x.stuck]), [['ord_q4', true], ['ord_q1', false], ['ord_q2', false]]) && same(q.refunds[1], { order_id: 'ord_q1', tokens: 30, amount_krw: 3000, paid_at: at(1), created_at: at(70), stuck: false, nickname: '첫째', school: '경희대학교' }),
+    '  🔴 환불 요청: 요청했고 아직 결제된 것만 · 먼저 요청한 것부터 · 닉네임·학교(요청 안 한 주문 · 다 끝난 환불은 없다) · 토큰만 거두고 결제 취소가 남은 것은 맨 위(stuck)', q.refunds);
   ok(r.status === 200 && same(Object.keys(q).sort(), ['boards', 'claims', 'docs', 'photos', 'refunds', 'reports']), '심사 줄 — docs · claims · boards · reports · photos · refunds 여섯 묶음', Object.keys(q));
   ok(same(q.docs.map((d) => d.id), [1, 2]) && same(Object.keys(q.docs[0]), ['id', 'kind', 'school', 'dept', 'file_path', 'created_at']), '  서류: 대기 중인 것만 · 오래된 것부터 · 약속한 칸', q.docs);
   ok(q.claims.length === 1 && same(Object.keys(q.claims[0]), ['id', 'kind', 'ref', 'title', 'note', 'file_path', 'created_at', 'nickname', 'school'])
@@ -886,13 +886,22 @@ say('\n■ 운영자 — 심사 줄 · 파일 · 심사 · 환불');
   r = await call('/admin/refund', { ...A, body: { order_id: 'ord_B' } });
   ok(same(r.json, { ok: true, status: 'not_paid' }) && cancels.length === n1 + 1, "🔴 결제된 주문이 아니면('not_paid') 취소하지 않는다", r.json);
   r = await call('/admin/refund', { ...A, body: { order_id: 'ord_W' } });
-  ok(r.json.status === 'not_paid' && cancels.length === n1 + 1, '  이미 환불한 주문을 또 눌러도 두 번 취소하지 않는다', r.json);
+  ok(r.json.status === 'refunded' && !!db.token_orders.find((o) => o.id === 'ord_W').refund_done_at && cancels.length === n1 + 1, '  이미 환불한 주문을 또 눌러도 두 번 취소하지 않는다', r.json);
   r = await call('/admin/refund', { ...A, body: { order_id: 'ord_nope' } });
   ok(r.status === 404 && cancels.length === n1 + 1, '  없는 주문은 404');
   world.cancelFails = true;
   r = await call('/admin/refund', { ...A, body: { order_id: 'ord_C' } });
   ok(r.status === 502 && r.json.error === 'cancel_failed' && r.json.status === 'refunded', '🔴 토큰은 거뒀는데 결제 취소가 안 됐으면 성공이라고 답하지 않는다(운영자가 포트원에서 취소)', [r.status, r.json]);
+  ok(!db.token_orders.find((o) => o.id === 'ord_C').refund_done_at, '  … 끝난 때를 적지 않는다(관리자 목록에 남는다)');
   world.cancelFails = false;
+  {
+    const n2 = cancels.length;
+    r = await call('/admin/refund', { ...A, body: { order_id: 'ord_C' } });
+    ok(same(r.json, { ok: true, status: 'refunded' }) && cancels.length === n2 + 1 && !!db.token_orders.find((o) => o.id === 'ord_C').refund_done_at, '🔴 다시 누르면 남은 결제 취소를 이어서 끝낸다(전에는 「환불할 것이 없습니다」로 학생 돈이 묶였다)', [r.json, cancels.slice(n2)]);
+    db.token_orders.find((o) => o.id === 'ord_C').refund_done_at = null;
+    r = await call('/admin/refund', { ...A, body: { order_id: 'ord_C' } });
+    ok(r.json.status === 'refunded' && cancels.length === n2 + 1 && !!db.token_orders.find((o) => o.id === 'ord_C').refund_done_at, '  결제사에서는 이미 취소된 결제면 두 번 취소하지 않고 끝난 것으로 적는다', [r.json, cancels.slice(n2)]);
+  }
   r = await call('/admin/nope', { ...A, body: {} });
   ok(r.status === 404, '없는 운영자 경로는 404');
 }

@@ -205,6 +205,8 @@ $$;
 -- ------------------------------------------------------------
 -- 5. 환불(④ · 0010 의 order_refund 를 같은 서명으로 덮어쓴다 · 서버만) — used 면 요청 표시를 지운다. 나머지는 0010 그대로
 -- ------------------------------------------------------------
+-- 결제사 취소까지 끝난 때 — 워커가 취소를 확인한 뒤 적는다. 🔴 환불됨(refunded)인데 이 칸이 비면 '토큰은 거뒀는데 돈이 아직'이다(관리자 목록에 남는다)
+alter table public.token_orders add column if not exists refund_done_at timestamptz;
 create or replace function public.order_refund(p_order text) returns text
   language plpgsql security definer set search_path = public as $$
 declare o public.token_orders; w public.wallets;

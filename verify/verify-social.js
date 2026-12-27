@@ -265,6 +265,33 @@ runSocial({ title: '커뮤니티 화면 검증 — 문·복귀·키보드', off:
       eq(await ip.evaluate(() => [document.getElementById('sp-title').textContent, document.getElementById('sp-go').hidden, document.getElementById('sp-go').textContent,
         !!document.querySelector('[role="status"] #sp-title') && !!document.querySelector('[role="status"] #sp-text')]), ['본인확인을 마치지 못했어요', false, '본인확인 시작', true],
         '🔴 본인확인 창을 거쳐 실패로 되돌아오면 까닭과 함께 「본인확인 시작」이 다시 선다(전에는 앱으로 돌아가는 길뿐) · 제목까지 한 알림 칸');
+      /* 결제 창 — 실패로 되돌아옴 · 주문을 못 받음 · 확인이 끊김(🔴 끊긴 뒤 새로고침해도 「결제하기」가 아니라 그 결제를 다시 확인한다 — 두 번 결제 막기) */
+      const payCfg2 = setStr(payCfg, 'payChannelKey', 'pay-key-fake-for-verify');
+      let orderDown = false, confirmDown = false;
+      await ip.route(/\/social-config\.js$/, (r) => r.fulfill({ contentType: 'text/javascript', body: payCfg2 }));
+      await ip.route(/\/rest\/v1\/token_orders/, (r) => (orderDown ? r.fulfill({ status: 503, contentType: 'application/json', body: '{}' }) : r.fulfill({ contentType: 'application/json', body: JSON.stringify([{ id: 'ord_f', tokens: 30, amount_krw: 3000, status: 'ready' }]) })));
+      const asked = [];
+      await ip.route(/\/worker\/pay\/confirm$/, (r) => { if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } });
+        asked.push(r.request().postDataJSON()); return confirmDown ? r.abort() : r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ ok: true, status: 'paid' }) }); });
+      const seen = () => ip.evaluate(() => [document.getElementById('sp-title').textContent, document.getElementById('sp-go').hidden ? '' : document.getElementById('sp-go').textContent, new URLSearchParams(location.search).get('paymentId')]);
+      const at = async (q) => { await ip.goto(`${payPage}?mode=pay&order=ord_f${q}`, { waitUntil: 'load' }); await ip.waitForTimeout(500); return seen(); };
+      const failBack = await at('&code=FAKE_FAIL');
+      orderDown = true;
+      const noOrder = await at('&code=FAKE_FAIL');
+      orderDown = false;
+      await ip.click('#sp-go'); await ip.waitForTimeout(500);
+      const again = await seen();
+      confirmDown = true;
+      const cut = await at('&paymentId=pay_fake1');
+      await ip.reload({ waitUntil: 'load' }); await ip.waitForTimeout(500);
+      const cutReload = await seen();
+      confirmDown = false;
+      await ip.click('#sp-go'); await ip.waitForTimeout(500);
+      const finished = await seen();
+      eq([failBack, noOrder, again], [['결제를 마치지 못했어요', '결제하기', null], ['결제를 마치지 못했어요', '다시 불러오기', null], ['결제를 마치지 못했어요', '결제하기', null]],
+        '🔴 결제 창에서 실패로 되돌아오면 「결제하기」가 다시 선다 · 주문을 못 받았으면(끊김) 「주문을 찾지 못했어요」가 아니라 「다시 불러오기」');
+      eq([cut, cutReload, finished, [...new Set(asked.map((a) => `${a.paymentId}/${a.orderId}`))]], [['결제를 확인하지 못했어요', '다시 확인', 'pay_fake1'], ['결제를 확인하지 못했어요', '다시 확인', 'pay_fake1'], ['토큰이 들어왔어요', '', null], ['pay_fake1/ord_f']],
+        '🔴 결제 확인이 끊기면 「다시 확인」 · 새로고침해도 결제하기로 돌아가지 않는다(결제 번호를 주소에 남긴다) · 확인되면 번호를 지운다');
       await ictx.close();
       /* 앱 — 돌아온 주소(#community/<탭>)로 그 탭을 열고 주소창에서 지운다. 같은 주소의 # 만 바꾸면 새로 안 읽히므로 ?b= 로 판을 가른다 */
       const ap = await ctx.newPage();

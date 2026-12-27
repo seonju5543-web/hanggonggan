@@ -2003,6 +2003,7 @@ async function scLedgerPage(L) {
       아직 맡겨 둔 것은 씀(잔액에서 나가 있다 — 돌아오면 그달에 짝이 빠진다) · 받음 − 씀 = 이번 달 잔액 변화 그대로 */
 async function scLedMonth() {
   /* (서버 0015) 지갑이 이번 달 셈을 같이 준다(한국 달 · 같은 짝 규칙 · 장부가 천 줄을 넘어도 맞다) — 없으면(지갑을 못 받음) 아래 장부 셈으로 */
+  if (sc.wallet && sc.wallet.month) await scLoadWallet();   // 내역은 방금 받은 것 — 묵은 지갑의 셈이면 방금 들어온 토큰이 빠진다
   const mw = sc.wallet && sc.wallet.month;
   if (mw && Number(mw.m)) return scMonthLine(mw.m, Number(mw.got) || 0, Number(mw.spent) || 0);
   const now = new Date(), from = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -2378,15 +2379,20 @@ function scInviteErr(res) {
 /* 링크로 받은 코드(이 기기에 적어 둔 것)를 학교 확인·닉네임을 마친 뒤 한 번 넣는다 — 한 번만 시도한다(되든 안 되든 지운다 · 닉네임 전이면 남겨 둔다 ·
    (R10 검토) 인터넷이 끊겨 못 보냈으면 남겨 둔다 · 안 된 까닭은 한 번 알린다) */
 function scInviteStored() { try { return localStorage.getItem('sc:invite') || ''; } catch (e) { return ''; } }
+/* 하루 상한(rate:codes · 0015)에 걸린 링크 코드 — 버리지 않고 하루 뒤에 다시 넣는다(그 사이에는 묻지도 알리지도 않는다) */
+function scCodeKeep(key, code) { try { localStorage.setItem(key, code); localStorage.setItem(key + ':wait', String(Date.now() + 86400000)); } catch (e) { /* 막힌 기기 */ } }
+function scCodeWaiting(key) { try { return Number(localStorage.getItem(key + ':wait')) > Date.now(); } catch (e) { return false; } }
 async function scInviteApply() {
   const code = scInviteStored();
   if (!code || !sc.me || !sc.me.nickname || sc.inviteBusy) return;
+  if (scCodeWaiting('sc:invite')) return;
   if (!scInviteCan()) { try { localStorage.removeItem('sc:invite'); } catch (e) { /* 막힌 기기 */ } return; }
   sc.inviteBusy = true;
   try { localStorage.removeItem('sc:invite'); } catch (e) { /* 막힌 기기 */ }
   const res = await scRpc('invite_use_code', { p_code: code });
   sc.inviteBusy = false;
   if (scInviteOk(res)) { toast('초대 코드를 적용했어요'); return; }
+  if (/rate:codes/.test(scErrCode(res))) { scCodeKeep('sc:invite', code); toast(scInviteErr(res)); return; }
   /* (R10 검토) 까닭 글자가 없는 실패(인터넷 · 서버가 넘어짐 · 로그인 갱신)는 코드를 다시 적어 두고 다음에 한 번 더 — 전에는 그대로 버렸다 ·
      까닭이 있는 실패(없는 코드 · 내 코드 · 이미 넣음 · 14일 지남)는 한 번만 알리고 다시 시도하지 않는다 */
   if (!res.ok && !scErrCode(res)) { try { localStorage.setItem('sc:invite', code); } catch (e) { /* 막힌 기기 */ } return; }

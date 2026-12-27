@@ -559,6 +559,19 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       await page.waitForTimeout(700);
       const own = await page.evaluate(() => document.getElementById('sc-ierr').textContent);
       await closeIt();
+      /* (0015) 하루 상한에 걸린 링크 코드는 버리지 않는다 — 남겨 두고 하루 동안 다시 묻지 않는다 · 하루가 지나면 넣는다 */
+      eq(await page.evaluate(async () => {
+        const was = scRpc; let n = 0, over = true;
+        scRpc = async () => { n++; return over ? { ok: false, status: 400, json: { message: 'rate:codes' } } : { ok: true, status: 200, json: 'ok' }; };
+        localStorage.setItem('sc:invite', 'CD34EF');
+        await scInviteApply(); await scInviteApply();
+        const kept = [localStorage.getItem('sc:invite'), n];
+        over = false; localStorage.setItem('sc:invite:wait', String(Date.now() - 1));
+        await scInviteApply();
+        const after = [localStorage.getItem('sc:invite'), n];
+        localStorage.removeItem('sc:invite:wait'); scRpc = was;
+        return [kept, after];
+      }), [['CD34EF', 1], [null, 2]], '🔴 (0015) 하루 상한에 걸린 초대 링크 코드 — 남겨 두고 하루 동안 조용하다가 다시 넣는다(전에는 버렸다)');
       const auto = await page.evaluate(async () => {
         const out = [], was = scRpc;
         localStorage.setItem('sc:invite', 'CD34EF');
