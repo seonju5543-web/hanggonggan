@@ -82,6 +82,6 @@
     - 20260928005400113612 · 문화예술 연수단원 지원사업 → https://arko.or.kr/board/view/4053?cid=1811182 · 살핀 칸: aplyUrlAddr=https://www.arko.or.kr/main/arko(1·확인 로봇이 문제로 확정) · refUrlAddr1=https://arko.or.kr/board/view/4053?cid=1811182(2·확인 로봇이 문제로 확정)
     - 20260714005400113259 · 청년도약 인재양성 부트캠프 → https://blog.naver.com/we_are_youth/224324345256 · 살핀 칸: aplyUrlAddr=https://www.nais.or.kr/member/login(1) · refUrlAddr1=https://www.nais.or.kr/(0) · refUrlAddr2=https://blog.naver.com/we_are_youth/224324345256(2)
 
-data/activities.json — API 글 51 → **51건** (전체 221건)
+data/activities.json — API 글 50 → **51건** (전체 221건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10
