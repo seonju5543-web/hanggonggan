@@ -1,6 +1,6 @@
 {
  "school": "경희대학교",
- "updatedAt": "2026-12-26",
+ "updatedAt": "2026-12-27",
  "items": [
   {
    "title": "공통 [정보처] 긴급 시스템 점검 안내 (12/25 금 00:00 ~ 12:00)",
@@ -422,30 +422,6 @@
    "foundAt": "2026-12-01",
    "thumb": "data/news/img/976c9faad7a39220.webp",
    "desc": "경희대학교 국제캠퍼스 국제교육원에서는 겨울방학 기간 재학생들의 실용영어 회화 능력 및 글로벌 커뮤니케이션 역량 향상을 위한 1:1 전화·화상영어 프로그램을 운영합니다."
-  },
-  {
-   "title": "서울 2026 학생포상제 결과 발표 및 시상식 안내",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323676",
-   "postedAt": "2026-11-26",
-   "postId": "323676",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-26",
-   "thumb": "data/news/img/870b119e9d42d18c.webp",
-   "desc": "※ 시상식 안내 1. 일시 : 2026년 12월 7일 (월) 15:00 2. 장소 : 오비스홀 111호"
-  },
-  {
-   "title": "공통 [(주)티엘케이] 기술영업/마케팅 직무 추천채용",
-   "url": "https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323673",
-   "postedAt": "2026-11-26",
-   "postId": "323673",
-   "kind": "채용",
-   "school": "경희대학교",
-   "campus": "",
-   "src": "a92b27ac",
-   "foundAt": "2026-11-26",
-   "desc": "1. 제출방법 ① 채용 담당자 이메일 입사지원서 접수 ▶ sunnykim@tianma-wj.com ② 추천채용 서류 미래인재센터 이메일 제출 ▶ work_register@khu.ac.kr"
   }
  ]
 }

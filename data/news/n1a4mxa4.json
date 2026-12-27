@@ -1,6 +1,6 @@
 {
  "school": "숙명여자대학교",
- "updatedAt": "2026-12-26",
+ "updatedAt": "2026-12-27",
  "items": [
   {
    "title": "[본교생_학부] 2027-1 국내 대학 학점교류 시행 안내",
@@ -90,17 +90,6 @@
    "foundAt": "2026-12-08",
    "thumb": "data/news/img/6c223857592b9248.webp",
    "desc": "바로 지금 사회에서 요구하는 단기 교육과정 9~12학점으로 이수 완료 및 이수증 발급 신청기간: 2026년 6월 4일(목)~6월 19일(금) 신청대상: 우리 대학 학부 재학생 누구나 신청방법: 숙명포털> 학사>…"
-  },
-  {
-   "title": "[학부] 2026-2 기말시험 시행 안내",
-   "url": "https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96152&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-26",
-   "kind": "학사",
-   "school": "숙명여자대학교",
-   "campus": "",
-   "src": "72128af9",
-   "foundAt": "2026-11-26",
-   "desc": "최근 타 대학 및 외부 기관에서 전자기기 및 생성형 AI를 활용한 부정행위 사례가 늘고 있습니다. 이는 성실하게 시험을 준비한 모든 학생의 노력과 공정성을 훼손하는 일입니다."
   }
  ]
 }
