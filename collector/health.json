@@ -14,9 +14,9 @@
   "lastOk": "2026-12-27"
  },
  "연세대학교": {
-  "fails": 1,
+  "fails": 2,
   "lastOk": "2026-12-27",
-  "browserFails": 6,
+  "browserFails": 7,
   "browserWhy": "열렸지만 장학 공고 0건"
  },
  "서강대학교": {
