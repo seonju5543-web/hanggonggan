@@ -281,7 +281,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://www.daejeonyouthportal.kr/": {
   "ok": false,
@@ -309,7 +309,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://www.ikef.or.kr/page.php?id=%2Fkj%2Fscholar_schedule": {
   "ok": true,
@@ -317,7 +317,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://foundation.miraeasset.com/ko/news/notice/list.do": {
   "ok": false,
@@ -345,7 +345,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://paan.or.kr/": {
   "ok": false,
@@ -389,7 +389,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://www.iljufoundation.org/homepage/index.do": {
   "ok": false,
@@ -461,11 +461,11 @@
  },
  "https://www.sookmyung.ac.kr/kr/news/event.do": {
   "ok": false,
-  "checkedAt": "2026-12-13"
+  "checkedAt": "2026-12-27"
  },
  "https://youth.chungnam.go.kr/web/main/bbs/cnyouth_notice/list": {
   "ok": false,
-  "checkedAt": "2026-12-13"
+  "checkedAt": "2026-12-27"
  },
  "https://kucss.or.kr/dp_notice": {
   "ok": true,
@@ -473,7 +473,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://www.seoultech.ac.kr/service/board/rec": {
   "ok": true,
@@ -481,7 +481,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://www.skku.edu/skku/campus/skk_comm/notice05.do": {
   "ok": false,
@@ -489,7 +489,7 @@
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/9/index.do": {
   "ok": false,
-  "checkedAt": "2026-12-13"
+  "checkedAt": "2026-12-27"
  },
  "https://kau.ac.kr/kaulife/event.php": {
   "ok": true,
@@ -497,7 +497,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-26"
+  "checkedAt": "2026-12-27"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do": {
   "ok": false,
