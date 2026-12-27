@@ -1760,6 +1760,8 @@ $$;
 
 -- 받은 초대 코드 넣기(W09 · D13) — 0010 의 invite_use(닉네임)와 같은 검사: 학교 확인 14일 안(invite_late) · 한 사람 한 번(invite_used) · 자기 코드 아님 ·
 --   초대한 사람이 30일에 받는 적립은 열 번까지. 코드는 대문자·빈칸을 가리지 않는다. 받는 쪽은 앱이 학교 확인 순간 한 번 부른다(이 기기에 적어 둔 링크 코드).
+--   🔴 0015 가 돌려주는 꼴을 바꾼다(void → text) — 이 파일을 다시 넣을 때 막히지 않게 먼저 지운다(0015 도 이어서 다시 넣는다)
+drop function if exists public.invite_use_code(text);
 create or replace function public.invite_use_code(p_code text) returns void
   language plpgsql security definer set search_path = public as $$
 declare m public.members := public.member_need(); who uuid;

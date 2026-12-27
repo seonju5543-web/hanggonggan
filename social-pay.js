@@ -44,9 +44,9 @@
     not_verified: '학교 확인을 먼저 마쳐 주세요.',
     idv_taken: '이미 다른 계정에서 확인한 사람이에요.',
     idv_failed: '본인확인을 마치지 못했어요. 다시 시도해 주세요.',
-    not_paid: '결제가 끝나지 않았어요.',
+    not_paid: '결제가 끝나지 않았어요. 앱의 지갑에서 다시 시작해 주세요.',
     order_mismatch: '주문과 결제가 맞지 않아요. ' + ASK,
-    not_found: '주문을 찾지 못했어요.',
+    not_found: '주문을 찾지 못했어요. 앱의 지갑에서 다시 시작해 주세요.',
     network: '인터넷 연결을 확인해 주세요.',
   };
   const failText = (code) => FAIL[code] || '문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
@@ -64,19 +64,21 @@
 
   /* ---------------- 결제 ---------------- */
   async function payConfirm(paymentId, orderId) {
-    say('결제를 확인하고 있어요', '창을 닫지 마세요.');
+    say('결제를 확인하고 있어요…', '창을 닫지 마세요.');
     const res = await worker('/pay/confirm', { paymentId, orderId });
     const st = res.json && res.json.status;
     if (res.ok && (st === 'paid' || st === 'already')) { say('토큰이 들어왔어요', '지갑에서 볼 수 있어요.'); return; }
     if (res.ok && st) { say('결제를 끝내지 못했어요', res.json.cancelled === false ? '결제가 취소되지 않았을 수 있어요. ' + ASK : '결제는 취소됐어요. 다시 시도해 주세요.'); return; }
     say('결제를 확인하지 못했어요', failText(res.json && res.json.error));
   }
-  async function payStart(orderId) {
+  /* failed — 결제창을 거쳐 실패로 되돌아왔다(휴대폰): 그 말을 보이되 「결제하기」를 다시 준다 */
+  async function payStart(orderId, failed) {
     const rows = await sbAuthed(`/rest/v1/token_orders?id=eq.${encodeURIComponent(orderId)}&select=id,tokens,amount_krw,status`);
     const o = rows.ok && Array.isArray(rows.json) ? rows.json[0] : null;
     if (!o) { say('주문을 찾지 못했어요', '앱의 지갑에서 다시 시작해 주세요.'); return; }
     if (o.status !== 'ready') { say('이미 끝난 주문이에요', '앱의 지갑에서 확인해 주세요.'); return; }
     say(`토큰 ${o.tokens}개`, `${Number(o.amount_krw).toLocaleString('ko-KR')}원을 결제해요. 산 토큰이 그대로 남아 있으면 환불을 요청할 수 있어요.`);
+    if (failed) say('결제를 마치지 못했어요', `결제창을 닫았거나 결제가 거절됐어요. 토큰 ${o.tokens}개 · ${Number(o.amount_krw).toLocaleString('ko-KR')}원`);
     const go = $id('sp-go');
     go.textContent = '결제하기';
     go.hidden = false;
@@ -99,14 +101,15 @@
 
   /* ---------------- 본인확인 ---------------- */
   async function idvConfirm(identityVerificationId) {
-    say('확인하고 있어요', '창을 닫지 마세요.');
+    say('확인하고 있어요…', '창을 닫지 마세요.');
     const res = await worker('/idv/confirm', { identityVerificationId });
     if (res.ok && res.json && res.json.adult === true) { say('성인 확인이 끝났어요', '과팅과 토큰 구매를 쓸 수 있어요.'); return; }
     if (res.ok && res.json && res.json.adult === false) { say('아직 쓸 수 없어요', '과팅과 토큰 구매는 성인만 쓸 수 있어요.'); return; }
     say('확인하지 못했어요', failText(res.json && res.json.error));
   }
-  function idvStart() {
+  function idvStart(failed) {
     say('성인 확인', '휴대폰으로 본인확인을 해요. 이름·생년월일·전화번호는 저장하지 않아요.');
+    if (failed) say('본인확인을 마치지 못했어요', '창을 닫았거나 확인에 실패했어요. 이름·생년월일·전화번호는 저장하지 않아요.');
     const go = $id('sp-go');
     go.textContent = '본인확인 시작';
     go.hidden = false;
@@ -135,11 +138,11 @@
   if (back.paymentId || back.idv || back.code) history.replaceState(null, '', mode === 'pay' ? `${here}?mode=pay&order=${encodeURIComponent(q.get('order') || '')}` : idvHere);
   if (mode === 'pay') {
     const order = q.get('order') || '';
-    if (back.code) say('결제를 마치지 못했어요', '결제창을 닫았거나 결제가 거절됐어요.');
+    if (back.code) payStart(order, true);
     else if (back.paymentId) payConfirm(back.paymentId, order);
     else payStart(order);
   } else {
-    if (back.code) say('본인확인을 마치지 못했어요', '창을 닫았거나 확인에 실패했어요.');
+    if (back.code) idvStart(true);
     else if (back.idv) idvConfirm(back.idv);
     else idvStart();
   }

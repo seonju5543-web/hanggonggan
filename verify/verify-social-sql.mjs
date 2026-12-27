@@ -1583,14 +1583,24 @@ console.log('\n[10] 과팅 P1 — 신청·초대 72시간 기한과 반환 · �
   ok(/^\d+$/.test(sd2), '🔴 (D23 경계) 기한이 지나 끝난 신청은 「거절됨」이 아니다 — 같은 글에 다시 신청할 수 있다', sd2);
   good(as(U.ga, `select public.gating_seat_answer(${sd2}, false)`), 'GA 가 그 신청을 거절한다');
   bad(as(U.gd, `select public.gating_apply(${P1}, 'guest')`), /declined_before/, '… 주선자가 거절한 신청은 다시 못 낸다(D23)');
-  /* D23 초대 우회(R7 검토) — 거절된 사람을 같은 팀원이 초대하고, 그 사람이 초대를 거절해도 다시 신청할 수 없다 */
+  /* D23 초대 우회 — (0015 · 2026-12-27 개발자) 주선자가 거절한 사람은 앉은 팀원이 초대해도 못 들어온다. 주선자 본인의 초대만 된다 */
   const se = as(U.ge, `select public.gating_apply(${P1}, 'guest')`).out;
   as(U.ga, `select public.gating_seat_answer(${se}, true)`);
-  const inv = as(U.ge, `select public.gating_invite(${P1}, 'gdgu')`).out;
-  ok(/^\d+$/.test(inv), 'GE(앉은 손님)가 거절된 GD 를 같은 팀으로 초대한다(앉은 팀의 결정)', inv);
-  good(as(U.gd, `select public.gating_invite_answer(${inv}, false)`), 'GD 가 초대를 거절한다');
-  bad(as(U.gd, `select public.gating_apply(${P1}, 'guest')`), /declined_before/,
-    '🔴 (D23 · R7 검토) 초대를 거절해도 주선자에게 거절된 사실은 남는다 — 다시 신청할 수 없다(전에는 초대 줄이 거절 표시를 덮어 다시 신청됐다)');
+  bad(as(U.ge, `select public.gating_invite(${P1}, 'gdgu')`), /cannot_invite/, '🔴 (0015 · D23) GE(앉은 손님)는 주선자가 거절한 GD 를 초대하지 못한다 — 까닭은 가린다(cannot_invite)');
+  const cd = as(U.ge, `select public.gating_join_code_make(${P1})`).out;
+  eq([/^[0-9a-f]{32}$/.test(cd), as(U.gd, `select coalesce(public.gating_join_code_peek('${cd}')::text, '-')`).out, su(`select coalesce(peeked_by::text, '-') from public.gating_join_codes where code = '${cd}'`).out],
+    [true, '-', '-'], '🔴 (0015) GE 가 만든 부르기 링크를 거절된 GD 가 열어도 빈 답 — 코드를 잡지도 않는다');
+  bad(as(U.gd, `select public.gating_join_code_use('${cd}')`), /cannot_join/, '🔴 (0015) … 바로 앉으려 해도 cannot_join');
+  val(as(U.gg, `select public.gating_join_code_peek('${cd}') ->> 'side'`), 'guest', '(대조) 거절된 적 없는 GG 에게는 그 링크가 열린다');
+  su(`delete from public.gating_join_codes where code = '${cd}'`);
+  /* 같은 팀 쪽 — 주선자 본인은 마음을 바꿔 부를 수 있다 · 그 초대를 거절해도 거절된 표식은 남는다(R7 검토) */
+  const sb0 = as(U.gb, `select public.gating_apply(${P1}, 'host')`).out;
+  good(as(U.ga, `select public.gating_seat_answer(${sb0}, false)`), 'GA 가 같은 팀에 앉겠다는 GB 를 거절한다');
+  const inv = as(U.ga, `select public.gating_invite(${P1}, 'gbho')`).out;
+  ok(/^\d+$/.test(inv), '(0015) 거절했던 주선자 본인은 닉네임으로 다시 부를 수 있다', inv);
+  good(as(U.gb, `select public.gating_invite_answer(${inv}, false)`), 'GB 가 초대를 거절한다');
+  bad(as(U.gb, `select public.gating_apply(${P1}, 'host')`), /declined_before/, '🔴 (D23 · R7 검토) 초대를 거절해도 주선자에게 거절된 사실은 남는다');
+  su(`delete from public.gating_seats where post_id = ${P1} and user_id = '${U.gb}'`);   // 아래 링크 검사는 거절된 적 없는 친구로
   /* 초대 기한 */
   const invF = as(U.ge, `select public.gating_invite(${P1}, 'gfgu')`).out;
   su(`update public.gating_seats set expires_at = now() - interval '1 minute' where id = ${invF}`);
@@ -1742,7 +1752,7 @@ console.log('\n[11] 지갑 P1 — 이번 주는 한국 주 · 다시 생기는 �
   eq([/^[A-HJ-NP-Z2-9]{6}$/.test(code1), as(U.w1, `select public.invite_code_me()`).out === code1, as(U.w2, `select public.invite_code_me()`).out !== code1], [true, true, true],
     '🔴 (W09) 내 초대 코드 — 6자(0·O·1·I 없음) · 부를 때마다 같은 코드 · 사람마다 다르다');
   const w1Before = tok(U.w1);
-  bad(as(U.w2, `select public.invite_use_code('ZZZZZZ')`), /not_found/, '없는 코드는 not_found');
+  val(as(U.w2, `select public.invite_use_code('ZZZZZZ')`), 'not_found', '없는 코드는 not_found — 오류가 아니라 값(0015 — 오류면 시도 줄까지 되돌려진다)');
   bad(as(U.w1, `select public.invite_use_code('${code1}')`), /own_target/, '자기 코드는 못 쓴다');
   good(as(U.w2, `select public.invite_use_code(' ${code1.toLowerCase()} ')`), 'W2 가 W1 의 코드를 넣는다(소문자 · 빈칸도 된다)');
   eq(tok(U.w1) - w1Before, 10, '🔴 (W09 · D13) 초대한 사람(W1)에게 토큰 10');
@@ -1790,6 +1800,72 @@ console.log('\n[11] 지갑 P1 — 이번 주는 한국 주 · 다시 생기는 �
   su(`update public.wallets set paid = paid - 30 where user_id = '${U.w5}'`);
   val(as(U.w5, `select public.order_refund_request('ord_r10f')`), 'requested', 'W5(산 토큰 80 · 55개짜리 주문 둘)가 하나를 환불 요청한다');
   bad(as(U.w5, `select public.order_refund_request('ord_r10g')`), /used/, '🔴 (R10 검토) 둘째 주문은 80 − 55 = 25 < 55 라 used(요청한 몫을 빼고 잰다 — 요청 합이 남은 산 토큰을 넘지 않는다)');
+}
+
+/* ============================================================ */
+console.log('\n[12] 남은 서버 몫 — 영입 제안의 역할 · 틀린 코드 상한 · 환불 요청 정리 · 이번 달 셈 (0015 · 2026-12-27)');
+{
+  let prep = true;
+  for (const [k, nick] of [['za', 'zlead'], ['zb', 'zdev'], ['zc', 'ztwo'], ['zd', 'zbuy']]) prep = prep && mk(k, '부산대학교', nick, '사학과') === null;
+  ok(prep, '(준비) ZA~ZD 확인', null);
+  for (const k of ['zb', 'zc']) as(U[k], `select public.team_card_save('{개발}', null, null, true, 0, null)`);
+  const card = (k) => su(`select id from public.team_cards where user_id = '${U[k]}'`).out;
+  const tz = as(U.za, `select public.team_post_create(null, null, '역할 자리 팀', '본문', '{디자인,개발}', 2, false, 7, 0, '{1,1}', null, null)`).out;
+  ok(/^\d+$/.test(tz), 'ZA 가 디자인 1 · 개발 1 자리 글을 올린다', tz);
+  val(su(`select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'team_scout'`), 1, '🔴 옛 3인자 영입 함수가 남지 않는다(남으면 역할 없이 보내는 길)');
+  bad(as(U.za, `select public.team_scout(${tz}, ${card('zb')}, null)`), /bad_role/, '🔴 역할 자리를 둔 글은 역할 없이 영입 제안을 못 보낸다');
+  bad(as(U.za, `select public.team_scout(${tz}, ${card('zb')}, null, '영상')`), /bad_role/, '… 그 글이 찾지 않는 역할도');
+  const o1 = as(U.za, `select public.team_scout(${tz}, ${card('zb')}, null, '개발')`).out;
+  const o2 = as(U.za, `select public.team_scout(${tz}, ${card('zc')}, null, '개발')`).out;
+  val(as(U.zb, `select role from public.team_offers_v where id = ${Number(o1) || 0}`), '개발', '받은 사람 창에 맡을 역할이 보인다');
+  ok(/^\d+$/.test(as(U.zb, `select public.team_offer_answer(${Number(o1) || 0}, true)`).out), 'ZB 가 받는다', null);
+  val(su(`select string_agg(role || joined, ',' order by role) from public.team_post_roles where post_id = ${tz}`), '개발1,디자인0', '🔴 받으면 그 역할 자리가 찬다(전에는 총원만 찼다)');
+  bad(as(U.zc, `select public.team_offer_answer(${Number(o2) || 0}, true)`), /role_full/, '… 같은 역할의 둘째 제안은 role_full');
+  as(U.zc, `select public.team_offer_answer(${Number(o2) || 0}, false)`);
+  bad(as(U.za, `select public.team_scout(${tz}, ${card('zc')}, null, '개발')`), /role_full/, '… 다 찬 역할로는 제안도 못 보낸다');
+
+  /* 틀린 코드 상한 */
+  const codeB = as(U.zb, `select public.invite_code_me()`).out;
+  const tries = [];
+  for (let i = 0; i < 10; i++) tries.push(as(U.za, `select public.invite_use_code('ZZZZZZ')`).out);
+  eq([...new Set(tries)], ['not_found'], '없는 초대 코드를 열 번 넣는다');
+  bad(as(U.za, `select public.invite_use_code('${codeB}')`), /rate:codes/, '🔴 열 번 틀리면 맞는 코드도 막힌다(코드가 있는지 보기 전에 멈춘다)');
+  val(as(U.zc, `select public.invite_use_code('${codeB}')`), 'ok', '(대조) 다른 사람은 그대로 넣는다');
+  su(`update public.social_code_tries set created_at = now() - interval '25 hours' where user_id = '${U.za}'`);
+  val(as(U.za, `select public.invite_use_code('ZZZZZZ')`), 'not_found', '하루가 지나면 풀린다');
+  val(su(`select count(*) from public.social_code_tries where user_id = '${U.za}'`), 1, '… 하루 지난 줄은 지워진다');
+  bad(as(U.za, `select count(*) from public.social_code_tries`), /permission denied/, '🔴 시도 장부는 학생이 못 읽는다');
+  bad(as(U.za, `select public.social_code_miss('${U.zb}', 'invite')`), /permission denied/, '🔴 남의 시도를 늘려 막는 길이 없다');
+  const seen = [];
+  for (let i = 0; i < 30; i++) seen.push(as(U.gp, `select coalesce(public.gating_join_code_peek('nope')::text, '-')`).out);
+  eq([...new Set(seen)], ['-'], '틀린 부르기 링크 서른 번은 빈 답');
+  bad(as(U.gp, `select public.gating_join_code_peek('nope')`), /rate:codes/, '🔴 서른한 번째는 rate:codes');
+  bad(as(U.gp, `select public.gating_join_code_use('nope')`), /rate:codes/, '… 바로 앉는 길도 같이 막힌다');
+
+  /* 환불 요청 뒤 써 버린 주문 */
+  su(`insert into public.token_orders (id, user_id, pack, tokens, amount_krw, status, paid_at) values ('ord_z1', '${U.zd}', 'pack_s', 30, 3000, 'paid', now())`);
+  svc(`select public.wallet_add('${U.zd}', 30, 0, 'buy', 'ord_z1', 'buy:ord_z1')`);
+  val(as(U.zd, `select public.order_refund_request('ord_z1')`), 'requested', 'ZD 가 환불을 요청한다');
+  su(`update public.wallets set paid = paid - 5 where user_id = '${U.zd}'`);
+  val(svc(`select public.order_refund('ord_z1')`), 'used', '그 뒤 토큰을 썼으면 운영자가 눌러도 used');
+  val(su(`select status || '/' || coalesce(refund_requested_at::text, '-') from public.token_orders where id = 'ord_z1'`), 'paid/-', '🔴 요청 표시가 지워진다(운영자 목록에 영영 남지 않게)');
+  su(`update public.wallets set paid = paid + 5 where user_id = '${U.zd}'`);
+  val(as(U.zd, `select public.order_refund_request('ord_z1')`), 'requested', '… 토큰이 다시 모이면 또 요청할 수 있다');
+  val(svc(`select public.order_refund('ord_z1')`), 'refunded', '… 그대로 있으면 환불된다');
+
+  /* 이번 달 셈 */
+  const mon = (k) => as(U[k], `select (public.wallet_me() -> 'month' ->> 'got') || '/' || (public.wallet_me() -> 'month' ->> 'spent')`).out;
+  const x = mk('ze', '부산대학교', 'zmonth', '사학과');
+  ok(x === null, '(준비) ZE 확인', x);
+  su(`delete from public.token_ledger where user_id = '${U.ze}'`);
+  const led = (n, idem, at) => su(`insert into public.token_ledger (user_id, d_free, reason, idem, created_at) values ('${U.ze}', ${n}, 'test', '${idem}', ${at})`);
+  const m0 = `(date_trunc('month', now() at time zone 'Asia/Seoul') at time zone 'Asia/Seoul')`;
+  led(7, 'zt:1', 'now()'); led(-4, 'hold:990001', 'now()'); led(4, 'release:990001', 'now()'); led(-3, 'hold:990002', 'now()');
+  led(-2, 'hold:990003', `${m0} - interval '1 second'`); led(2, 'release:990003', 'now()'); led(50, 'zt:2', `${m0} - interval '1 second'`); led(1, 'zt:3', m0);
+  eq(mon('ze'), '10/3', '🔴 이번 달(한국 달) 받음 7+1+2 · 씀 3 — 이번 달 안의 맡김·돌려받음 짝은 빼고 · 지난달 줄은 안 센다 · 1일 0시 줄은 센다');
+  eq(as(U.ze, `select (public.wallet_me() -> 'month' ->> 'm')::int = extract(month from now() at time zone 'Asia/Seoul')`).out, 't', '… 달 숫자도 한국 달');
+  good(as(U.za, `select public.social_forget_me()`), 'ZA 가 탈퇴한다');
+  val(su(`select count(*) from public.social_code_tries where user_id = '${U.za}'`), 0, '🔴 탈퇴하면 시도 장부도 지워진다');
 }
 
 console.log(fail ? `\n❌ 실패 ${fail}건 (전체 ${count}항목)\n` : `\n✅ 커뮤니티 서버 표 검증 전부 통과 (${count}항목)\n`);

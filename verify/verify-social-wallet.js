@@ -753,6 +753,10 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
         { id: 55, d_paid: 0, d_free: -1, reason: 'spend:post.bump', ref: null, idem: null, created_at: minAgo(3) }];
       const wantPair = `${new Date(T).getMonth() + 1}월 받음 +12 · 씀 −5`;
       const monFn = await page.evaluate(() => scLedMonth());
+      /* (0015) 지갑이 이번 달 셈을 주면 그것을 쓴다(장부를 안 묻는다) */
+      eq(await page.evaluate(async () => { const was = sc.wallet; sc.wallet = Object.assign({}, was, { month: { m: 3, got: 1530, spent: 0 } }); const a = await scLedMonth();
+        sc.wallet = Object.assign({}, was, { month: { m: 3, got: 0, spent: 0 } }); const b = await scLedMonth(); sc.wallet = was; return [a, b]; }), ['3월 받음 +1,530', ''],
+        '🔴 (0015) 이번 달 한 줄은 서버가 센 값(wallet_me.month · 한국 달) 그대로 — 둘 다 0 이면 줄 없음');
       /* 첫 쪽이 늦는 사이 칩을 바꿔도 이번 달 한 줄은 채운다(전에는 그 그리기가 일찍 돌아가 다시 그릴 때까지 비었다) */
       st.delay.token_ledger = 1200;
       await page.evaluate(() => { scDrawWalletPage({}); });

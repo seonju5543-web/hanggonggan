@@ -246,6 +246,7 @@ const RPC = {
   },
   gating_commit_match(a) {
     const ra = db.gating_requests.find((x) => x.id === a.a); const rb = db.gating_requests.find((x) => x.id === a.b);
+    if (db.commitWhy) raise(db.commitWhy);   // 확정이 거절되는 까닭을 흉내(avoided · boom)
     if (!ra || !rb || ra.status !== 'waiting' || rb.status !== 'waiting') raise('already_matched');
     ra.status = 'matched'; rb.status = 'matched';
     return 1;
@@ -778,9 +779,15 @@ say('\n■ 운영자 — 심사 줄 · 파일 · 심사 · 환불');
     { id: 34, reporter: U2, target_type: 'photo', target_id: 72, target_user: U3, reason: '음란·불쾌', detail: null, status: 'open', created_at: at(63) },
     { id: 35, reporter: U2, target_type: 'post', target_id: 502, target_user: U1, reason: '기타', detail: null, status: 'done', created_at: at(0) },
   );
+  const ordersWas = db.token_orders;
+  const ord = (id, status, asked) => ({ id, user_id: U1, pack: 'pack_s', tokens: 30, amount_krw: 3000, status, payment_id: 'pay-' + id, paid_at: at(1), refund_requested_at: asked });
+  db.token_orders = [ord('ord_q2', 'paid', at(80)), ord('ord_q1', 'paid', at(70)), ord('ord_q3', 'paid', null), ord('ord_q4', 'refunded', at(60))];
   r = await call('/admin/queue', A);
+  db.token_orders = ordersWas;
   const q = r.json || {};
-  ok(r.status === 200 && same(Object.keys(q).sort(), ['boards', 'claims', 'docs', 'photos', 'reports']), '심사 줄 — docs · claims · boards · reports · photos 다섯 묶음', Object.keys(q));
+  ok(same((q.refunds || []).map((x) => x.order_id), ['ord_q1', 'ord_q2']) && same(q.refunds[0], { order_id: 'ord_q1', tokens: 30, amount_krw: 3000, paid_at: at(1), created_at: at(70), nickname: '첫째', school: '경희대학교' }),
+    '  🔴 환불 요청: 요청했고 아직 결제된 것만 · 먼저 요청한 것부터 · 닉네임·학교(요청 안 한 주문 · 이미 환불한 주문은 없다)', q.refunds);
+  ok(r.status === 200 && same(Object.keys(q).sort(), ['boards', 'claims', 'docs', 'photos', 'refunds', 'reports']), '심사 줄 — docs · claims · boards · reports · photos · refunds 여섯 묶음', Object.keys(q));
   ok(same(q.docs.map((d) => d.id), [1, 2]) && same(Object.keys(q.docs[0]), ['id', 'kind', 'school', 'dept', 'file_path', 'created_at']), '  서류: 대기 중인 것만 · 오래된 것부터 · 약속한 칸', q.docs);
   ok(q.claims.length === 1 && same(Object.keys(q.claims[0]), ['id', 'kind', 'ref', 'title', 'note', 'file_path', 'created_at', 'nickname', 'school'])
     && q.claims[0].nickname === '첫째' && q.claims[0].school === '경희대학교', '  적립 증빙: 대기 중인 것만 · 닉네임·학교가 붙는다', q.claims);
@@ -933,6 +940,15 @@ say('\n■ 예약 실행 — 만료 정리 · 매칭 · 인기 글');
   ok(rpcSince(n, 'gating_run_expiry').length === 1 && rpcCalls.slice(n).findIndex((c) => c.fn === 'gating_run_expiry') < rpcCalls.slice(n).findIndex((c) => c.fn === 'gating_commit_match'), '  만료 정리를 먼저 하고 짝을 맺는다');
   ok(calls.slice(c0).every((c) => c.url.startsWith(SB + '/') && c.headers.apikey === env.SUPABASE_SERVICE_KEY), '  예약 실행은 만능 열쇠로 Supabase 만 부른다');
   ok(calls.slice(c0).length <= 50, '  바깥 요청 50건 이내(무료 등급 한도)', calls.slice(c0).length);
+
+  /* (2026-12-27) 확정이 거절된 까닭 — 읽은 뒤 「피하기」를 켠 짝(avoided)은 고장이 아니다 · 모르는 까닭은 그대로 오류로 센다 */
+  seed(); db.commitWhy = 'avoided';
+  res = await run({ cron: W.DROP_CRON });
+  const quietErr = res.errors.length;
+  seed(); db.commitWhy = 'boom';
+  res = await run({ cron: W.DROP_CRON });
+  db.commitWhy = null;
+  ok(quietErr === 0 && res.errors.length === 1, '🔴 피하는 짝이라 거절된 것(avoided)은 오류로 세지 않는다 · 다른 까닭은 센다', [quietErr, res.errors]);
 
   seed(); db.member_blocks.push({ id: 1, blocker: UB, blocked: UA });
   n = rpcCalls.length;

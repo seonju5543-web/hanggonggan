@@ -18,13 +18,14 @@
   const KEY_SS = 'handaejang.social.adminkey';
   const TIMEOUT_MS = 15000;
 
-  /* 다섯 줄(대기 목록) — 번호 칸 이름과 보내는 곳 */
+  /* 여섯 줄(대기 목록) — 번호 칸 이름과 보내는 곳 */
   const QUEUES = {
     docs: { idField: 'id', path: '/admin/doc' },
     claims: { idField: 'id', path: '/admin/claim' },
     boards: { idField: 'id', path: '/admin/board' },
     reports: { idField: 'id', path: '/admin/report' },
     photos: { idField: 'photo_id', path: '/admin/photo' },
+    refunds: { idField: 'order_id', path: '/admin/refund' },
   };
   const DOC_KIND = { student_id: '학생증', enrollment: '재학증명서' };
   const CLAIM_KIND = { win_proof: '합격 증빙', receipt: '방문 영수증', link_tip: '링크 제보', fix_report: '틀린 정보 알리기', map_suggest: '장소 제안' };
@@ -240,6 +241,15 @@
         `<dl class="so-facts">${fact('학교', it.school)}</dl>
          ${proofHtml(it)}${okRejectHtml('사진 통과', '사진 거절')}`);
     },
+    /* 학생이 요청한 환불 — 단추는 아래 주문 번호 칸과 같은 길(확인 창 → refundGo) */
+    refunds(it, k) {
+      const won = Number(it.amount_krw);
+      return shell('refunds', k,
+        `<span class="pill info">환불 요청</span>
+         <b>${esc(it.nickname || '닉네임 없음')}</b><span class="so-when">${esc(when(it.created_at))}</span>`,
+        `<dl class="so-facts">${fact('학교', it.school)}${fact('금액', Number.isFinite(won) && it.amount_krw != null ? `${won.toLocaleString('ko-KR')}원` : '')}${fact('토큰', it.tokens == null ? '' : `${it.tokens}개`)}${fact('결제한 때', when(it.paid_at))}${fact('주문 번호', it.order_id)}</dl>
+         <div class="btn-row"><button type="button" class="btn danger" data-act="refund">환불</button></div>`);
+    },
   };
 
   function setCount(q) {
@@ -410,17 +420,22 @@
     ok.textContent = okText || ''; ok.hidden = !okText;
     er.textContent = errTextValue || ''; er.hidden = !errTextValue;
   }
-  function refundAsk() {
-    const orderId = $('#so-order').value.trim();
+  function refundAsk(it) {
+    const orderId = it ? String(it.order_id) : $('#so-order').value.trim();
     refundMsg('', '');
     if (!orderId) { refundMsg('', '주문 번호를 넣어 주세요.'); $('#so-order').focus(); return; }
     ask({
       title: '이 주문을 환불할까요?',
       note: '환불은 이 화면에서 되돌릴 수 없습니다. 주문 번호를 한 번 더 확인해 주세요.',
-      facts: [['주문 번호', orderId]],
+      facts: it ? [['학생', it.nickname], ['금액', it.amount_krw == null ? '' : `${Number(it.amount_krw).toLocaleString('ko-KR')}원`], ['주문 번호', orderId]] : [['주문 번호', orderId]],
       goLabel: '환불',
       run: () => refundGo(orderId),
     });
+  }
+  /* 끝난 요청은 목록에서 뺀다 — 환불됨 · 토큰은 거뒀는데 결제 취소만 남음(다시 눌러도 not_paid 다) · 이미 사용(서버가 요청 표시를 지웠다) · 환불할 것 없음 */
+  function refundDrop(orderId) {
+    const card = [...document.querySelectorAll('[data-list="refunds"] [data-card]')].find((c) => c.dataset.card === `refunds:${orderId}`);
+    if (card) removeCard(card);
   }
   async function refundGo(orderId) {
     const btn = $('#so-refund-go');
@@ -428,8 +443,8 @@
     btn.disabled = true; input.disabled = true;
     try {
       const j = await api('/admin/refund', { body: { order_id: orderId } });
-      if (j.status === 'refunded') { refundMsg(`환불했습니다 (주문 ${orderId}).`, ''); input.value = ''; }
-      else if (j.status === 'used' || j.status === 'not_paid') refundMsg('', `${ERR[j.status]} (주문 ${orderId})`);
+      if (j.status === 'refunded') { refundMsg(`환불했습니다 (주문 ${orderId}).`, ''); input.value = ''; refundDrop(orderId); }
+      else if (j.status === 'used' || j.status === 'not_paid') { refundMsg('', `${ERR[j.status]} (주문 ${orderId})`); refundDrop(orderId); }
       else refundMsg('', `서버가 알 수 없는 답을 보냈습니다 (${String(j.status).slice(0, 60)}). 환불됐는지 결제사 화면에서 확인해 주세요.`);
     } catch (e) {
       if (e.code === 'unauthorized') { kicked(); return; }
@@ -440,6 +455,7 @@
         cancel_failed: '토큰은 거뒀지만 결제 취소가 되지 않았습니다. 포트원 콘솔에서 이 주문의 결제를 직접 취소해 주세요.',
       }[e.code] || errText(e.code);
       refundMsg('', `${say} (주문 ${orderId})`);
+      if (e.code === 'cancel_failed') refundDrop(orderId);
     } finally {
       btn.disabled = false; input.disabled = false;
     }
@@ -572,7 +588,7 @@
     $('#so-key').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#so-enter').click(); } });
     $('#so-lock').addEventListener('click', () => lock(''));
     $('#so-reload').addEventListener('click', reload);
-    $('#so-refund-go').addEventListener('click', refundAsk);
+    $('#so-refund-go').addEventListener('click', () => refundAsk());
     $('#so-order').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); refundAsk(); } });
 
     $('#so-app').addEventListener('click', (e) => {
@@ -582,6 +598,7 @@
       if (btn.dataset.act === 'view') toggleView(card);
       else if (btn.dataset.act === 'ok') decide(card, true);
       else if (btn.dataset.act === 'reject') decide(card, false);
+      else if (btn.dataset.act === 'refund') { const ent = items.get(card.dataset.card); if (ent) refundAsk(ent.item); }
       else if (btn.dataset.action) reportAct(card, btn.dataset.action);
     });
 

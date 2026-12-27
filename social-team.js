@@ -871,27 +871,70 @@ async function tmScoutOpen(cardId) {
     const on = p.id === pick;
     return `<button type="button" class="sc-row tm-spost-row" aria-pressed="${on}" data-tm="spost" data-v="${Number(p.id)}"><span class="sc-row-main"><b>${esc(p.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="tm-radio" aria-hidden="true"></span></button>`;
   }).join('');
-  const short = scShortOf('team_scout', price);
+  tm.scoutPosts = mine;
+  const short = scShortOf('team_scout', price), sel = mine.find((p) => p.id === pick);
   scSheet(`
     <div class="sc-sheet-head"><h3 class="sheet-title">영입 제안</h3>${scNowTag('team_scout')}</div>
     <div class="field tm-spost-field"><span class="field-label" id="tm-spost-l">제안할 팀</span><div class="sc-rows tm-spost" id="tm-spost" role="group" aria-labelledby="tm-spost-l">${rows}</div></div>
+    <div id="tm-srole-box">${tmScoutRolesHtml(sel, c)}</div>
     ${to}
     <label class="field"><span class="field-label">한마디</span><input type="text" id="tm-smsg" maxlength="300" autocomplete="off" data-keep="tm:scout:${n}" value="${esc(scDraft('tm:scout:' + n))}" /></label>
     <p class="auth-err" id="tm-serr" hidden></p>
     <p class="sc-cost">${esc(scCostLine('team_scout', price))}</p>
-    <button type="button" class="btn btn-primary btn-lg" data-tm="scout-send" data-card="${n}" data-price="${price}"${short ? ' aria-disabled="true"' : ''}>${esc(scCommitLabel('team_scout', price, '제안'))}</button>
+    <button type="button" class="btn btn-primary btn-lg" data-tm="scout-send" data-card="${n}" data-price="${price}"${short || ((sel.roles || []).length && !tmScoutRole(sel, c)) ? ' aria-disabled="true"' : ''}>${esc(scCommitLabel('team_scout', price, '제안'))}</button>
     ${scShortHtml(short)}`, back);
+}
+/* (서버 0015) 영입 제안에도 맡을 역할 — 고른 팀의 역할 칩(지원 시트와 같은 꼴 · 다 찬 역할은 못 고른다). 하나뿐이거나 그 카드의 역할과 하나만 겹치면 골라 둔다 ·
+   팀을 바꾸면 칩도 그 팀 것으로. 역할 없이 보내면 받을 때 총원만 차고 역할 자리는 비어 보였다 */
+function tmScoutRole(p, c) {
+  const roles = ((p && p.roles) || []).filter((r) => !tmRoleFull(p, r));
+  const kept = p ? scDraft('tm:srole:' + Number(p.id)) : '';
+  if (kept && roles.includes(kept)) return kept;
+  if (roles.length === 1) return roles[0];
+  const both = roles.filter((r) => ((c && c.roles) || []).includes(r));
+  return both.length === 1 ? both[0] : '';
+}
+function tmScoutRolesHtml(p, c) {
+  const roles = (p && p.roles) || [];
+  if (!roles.length) return '';
+  const role = tmScoutRole(p, c);
+  return `<div class="field"><span class="field-label" id="tm-srole-l">맡을 역할</span>
+      <div class="chip-group" id="tm-srole" role="group" aria-labelledby="tm-srole-l">${roles.map((r) => (tmRoleFull(p, r)
+    ? `<button type="button" class="chip" aria-pressed="false" aria-disabled="true" data-tm="srole" data-v="${esc(r)}">${esc(r)} 다 참</button>`
+    : `<button type="button" class="chip ${r === role ? 'active' : ''}" aria-pressed="${r === role}" data-tm="srole" data-v="${esc(r)}">${esc(r)}</button>`)).join('')}</div>
+      <span class="sc-field-err" id="tm-srole-need" hidden>맡을 역할을 골라 주세요</span></div>`;
+}
+function tmScoutRolePicked() { const c = document.querySelector('#tm-srole .chip.active'); return c ? c.dataset.v : ''; }
+function tmScoutNeedsRole() { return !!document.getElementById('tm-srole') && !tmScoutRolePicked(); }
+function tmScoutSync() {
+  const send = document.querySelector('#detail-sheet [data-tm="scout-send"]');
+  if (!send) return;
+  if (tmScoutNeedsRole() || scShortOf('team_scout', Number(send.dataset.price) || 0)) send.setAttribute('aria-disabled', 'true');
+  else send.removeAttribute('aria-disabled');
+}
+function tmPickScoutRole(b) {
+  if (b.getAttribute('aria-disabled') === 'true') { scSay(`${b.dataset.v} 자리는 다 찼어요`); return; }
+  document.querySelectorAll('#tm-srole .chip').forEach((c) => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', String(c === b)); });
+  const need = document.getElementById('tm-srole-need');
+  if (need) need.hidden = true;
+  if (!sc.drafts) sc.drafts = {};
+  sc.drafts['tm:srole:' + tmScoutPicked()] = b.dataset.v;
+  tmScoutSync();
 }
 /* 「제안할 팀」 줄 하나 고르기(눌린 줄만 aria-pressed · 고른 글은 쓰던 글처럼 기억) */
 function tmScoutPost(b) {
   document.querySelectorAll('#tm-spost [data-tm="spost"]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   if (!sc.drafts) sc.drafts = {};
   sc.drafts['tm:scout:post'] = String(b.dataset.v);
+  const send = document.querySelector('#detail-sheet [data-tm="scout-send"]');
+  const box = document.getElementById('tm-srole-box');
+  if (box) box.innerHTML = tmScoutRolesHtml((tm.scoutPosts || []).find((p) => p.id === Number(b.dataset.v)), send ? tmCardOf(send.dataset.card) : null);
+  tmScoutSync();
 }
 function tmScoutPicked() { const b = document.querySelector('#tm-spost [aria-pressed="true"]'); return b ? Number(b.dataset.v) : 0; }
 async function tmScoutSend(cardId, price) {
   const was = scSnap();
-  const res = await scRpc('team_scout', { p_post: tmScoutPicked(), p_card: Number(cardId), p_message: scVal('tm-smsg') });
+  const res = await scRpc('team_scout', { p_post: tmScoutPicked(), p_card: Number(cardId), p_message: scVal('tm-smsg'), p_role: tmScoutRolePicked() || null });
   if (!res.ok) {
     /* 그 사이 잔액이 바뀌었다 — 시트를 닫지 않고 모자람을 그 자리에(W07 · 시트가 아는 다시 여는 법으로 · 쓰던 한마디 그대로) */
     if (/no_tokens/.test(scErrCode(res))) { const again = sc.reopen; await scLoadWallet(); if (typeof again === 'function') again(); if (!scShortOf('team_scout', price)) scErrShow('tm-serr', scErrText(res)); return; }
@@ -899,6 +942,7 @@ async function tmScoutSend(cardId, price) {
     return;
   }
   scDraftClear('tm:scout:' + Number(cardId));
+  scDraftClear('tm:srole:' + tmScoutPicked());
   closeSheet();
   toast('제안을 보냈어요' + await scSpentNote(was, '맡겼어요'));
   if (typeof scNewsRebase === 'function') scNewsRebase('tm');
@@ -1530,10 +1574,11 @@ function tmClick(b) {
   /* 꺼진 보내기 단추는 요청 없이 — 맡을 역할을 안 골랐으면 역할 칩 밑에 까닭 한 줄(눈에도 · 낭독기에도) + 초점은 역할 칩으로 · 모자라면 그 자리의 「토큰 받는 법」으로(W07).
      🔴 까닭 줄을 빼지 말 것 — 손가락으로 누른 뒤의 프로그램 초점은 테두리가 안 보여(:focus-visible 아님) 눈으로는 아무 일도 없었다(R5 검토 · S7) */
   if (b.getAttribute('aria-disabled') === 'true' && (k === 'apply-send' || k === 'scout-send')) {
-    if (k === 'apply-send' && tmApplyNeedsRole(b.dataset.id)) {
-      const need = document.getElementById('tm-arole-need');
+    if (k === 'apply-send' ? tmApplyNeedsRole(b.dataset.id) : tmScoutNeedsRole()) {
+      const box = k === 'apply-send' ? 'tm-arole' : 'tm-srole';
+      const need = document.getElementById(box + '-need');
       if (need) need.hidden = false;
-      const c = document.querySelector('#tm-arole .chip');
+      const c = document.querySelector(`#${box} .chip`);
       if (c) c.focus();
       scSay('맡을 역할을 골라 주세요');
       return;
@@ -1553,6 +1598,7 @@ function tmClick(b) {
   }
   else if (k === 'apply') tmApplyOpen(b.dataset.id);
   else if (k === 'arole') tmPickRole(b);
+  else if (k === 'srole') tmPickScoutRole(b);
   else if (k === 'card-peek') { const s = document.getElementById('tm-card-sum'); if (s) { s.hidden = !s.hidden; b.setAttribute('aria-expanded', String(!s.hidden)); } }
   else if (k === 'apply-send') scRun(b, () => tmApplySend(b.dataset.id), '보내는 중…');
   else if (k === 'scout') scRun(b, () => tmScoutOpen(b.dataset.card));   // 카드 상세 시트의 「영입 제안」(RC-15 — 시트를 갈아 끼운다)

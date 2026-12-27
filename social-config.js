@@ -6,7 +6,7 @@
    (push-config.js · chat-config.js 와 같은 방식 — 앱 코드는 고칠 것이 없다.)
 
    켜는 순서는 `server/social/README.md`:
-     ① Supabase SQL Editor 에 supabase/migrations/0009~0013 을 차례로 붙여 넣는다
+     ① Supabase SQL Editor 에 supabase/migrations/0009~0015 를 차례로 붙여 넣는다
      ② server/social/ 워커를 올리고 시크릿을 넣는다
      ③ 그 워커 주소를 아래 endpoint 에 적고 배포한다
 

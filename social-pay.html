@@ -18,12 +18,14 @@
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#fefdfc" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://cdn.portone.io" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="style.css" />
   <style>
     /* 앱의 색·글자 척도(style.css :root)를 그대로 쓴다 — 여기서 새 색을 만들지 않는다 */
     body.sp { background: var(--bg); color: var(--text); margin: 0; }
-    .sp-wrap { max-width: 440px; margin: 0 auto; padding: var(--space-24) var(--space-20); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+    .sp-wrap { max-width: 440px; margin: 0 auto; padding: calc(var(--space-24) + env(safe-area-inset-top)) calc(var(--space-20) + env(safe-area-inset-right)) calc(var(--space-24) + env(safe-area-inset-bottom)) calc(var(--space-20) + env(safe-area-inset-left)); box-sizing: border-box; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; }
     .sp-title { font-size: var(--t-2xl); font-weight: 800; letter-spacing: var(--track-display); margin-bottom: var(--space-12); }
     .sp-text { font-size: var(--t-md); color: var(--text-sub); line-height: 1.7; margin-bottom: var(--space-24); }
     .sp-wrap .btn { width: 100%; margin-bottom: var(--space-8); }
@@ -32,8 +34,11 @@
 </head>
 <body class="sp">
   <main class="sp-wrap">
-    <h1 class="sp-title" id="sp-title">잠시만요</h1>
-    <p class="sp-text" id="sp-text" role="status"></p>
+    <!-- 결과는 제목이 말한다 — 낭독기가 제목과 글을 함께 읽게 둘을 한 알림 칸에 -->
+    <div role="status" aria-atomic="true">
+      <h1 class="sp-title" id="sp-title">잠시만요…</h1>
+      <p class="sp-text" id="sp-text"></p>
+    </div>
     <button type="button" class="btn btn-primary btn-lg" id="sp-go" hidden></button>
     <a class="btn btn-outline btn-lg" id="sp-back" href="index.html#community">앱으로 돌아가기</a>
   </main>

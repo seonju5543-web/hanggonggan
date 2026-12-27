@@ -259,6 +259,12 @@ runSocial({ title: '커뮤니티 화면 검증 — 문·복귀·키보드', off:
         '🔴 … 번호를 달고 되돌아오면 「앱으로 돌아가기」는 지갑 · 주소창에서는 번호만 지우고 back=wallet 은 남긴다');
       eq(received.slice(sentBefore).filter((r) => r.path === '/worker/idv/confirm').map((r) => r.body), [{ identityVerificationId: 'fake-idv-return-1' }],
         '… 되돌아온 번호로 서버에 한 번 묻는다(성인인지는 서버가 결제사에 직접 묻는다)');
+      /* (2026-12-27 · 웹 규칙 Co5·A7) 실패로 되돌아와도 다시 시작할 단추가 있다 · 제목과 글이 한 알림 칸에 */
+      await ip.goto(`${payPage}?mode=idv&back=wallet&code=FAKE_FAIL`, { waitUntil: 'load' });
+      await ip.waitForTimeout(400);
+      eq(await ip.evaluate(() => [document.getElementById('sp-title').textContent, document.getElementById('sp-go').hidden, document.getElementById('sp-go').textContent,
+        !!document.querySelector('[role="status"] #sp-title') && !!document.querySelector('[role="status"] #sp-text')]), ['본인확인을 마치지 못했어요', false, '본인확인 시작', true],
+        '🔴 본인확인 창을 거쳐 실패로 되돌아오면 까닭과 함께 「본인확인 시작」이 다시 선다(전에는 앱으로 돌아가는 길뿐) · 제목까지 한 알림 칸');
       await ictx.close();
       /* 앱 — 돌아온 주소(#community/<탭>)로 그 탭을 열고 주소창에서 지운다. 같은 주소의 # 만 바꾸면 새로 안 읽히므로 ?b= 로 판을 가른다 */
       const ap = await ctx.newPage();

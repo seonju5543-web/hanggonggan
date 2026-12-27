@@ -523,7 +523,7 @@ const RPC = {
       kinds: [['gating_join', '과팅 참가 신청', 1, 5], ['gating_open', '과팅 글 열기', 1, 5], ['team_apply', '팀 지원', 2, 2], ['team_scout', '팀 영입 제안', 1, 3]]
         .map(([kind, label, weekly_free, default_price]) => ({ kind, label, weekly_free, default_price, free_left: st.freeLeft[kind] })),
       prices: { 'price.max': 20, 'apply.prep': 1, 'essay.draft': 6, 'review.read': 3, 'profile.peek': 2, 'match.extra': 5, 'post.bump': 3, 'nick.change': 10 },
-      earn, claims_pending: o.claims_pending || 0, week_resets_at: st.weekReset || nextKstMonday() };
+      earn, claims_pending: o.claims_pending || 0, week_resets_at: st.weekReset || nextKstMonday(), ...(o.month ? { month: o.month } : {}) };
   },
   member_set_profile: (b) => { st.member = Object.assign({}, st.member, { nickname: b.p_nickname, dept: b.p_dept }); return null; },
   gating_me: () => st.gating,
@@ -598,7 +598,7 @@ const RPC = {
   gating_join_code_use: (b) => { const d = st.joinPeek[String(b.p_code)]; if (d && Number(d.post) === 61) st.gt61 = Object.assign({}, st.gt61, { my_status: 'joined', my_side: d.side, my_seat: 79, my_invited: true }); return null; },
   /* 지갑 — 내 초대 코드 · 받은 코드 넣기 · 환불 요청(때만 적는다) */
   invite_code_me: () => 'AB2CDE',
-  invite_use_code: (b) => { st.invited.push(String(b.p_code)); return null; },
+  invite_use_code: (b) => { if (st.inviteMiss) return 'not_found'; st.invited.push(String(b.p_code)); return 'ok'; },
   order_refund_request: (b) => { const o = (st.orders || []).find((x) => x.id === b.p_order); if (o && o.refund_requested_at) return 'already'; if (o) o.refund_requested_at = new Date().toISOString(); return 'requested'; },
 };
 function startFake() {

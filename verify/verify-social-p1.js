@@ -537,11 +537,12 @@ runSocial({ title: '커뮤니티 화면 검증 — P1 서버 연결', fill: ['ve
       await page.click('#detail-sheet [data-sc="invite-use"]');
       await page.waitForTimeout(300);
       const bad = [await page.evaluate(() => [!document.getElementById('sc-ierr').hidden, document.getElementById('sc-ierr').textContent]), rpcs('invite_use_code').length - i0];
-      st.fail = 'invite_use_code'; st.failMsg = 'not_found';
+      st.inviteMiss = true;   // (0015) 없는 코드는 오류가 아니라 글자 'not_found' 로 온다
       await page.fill('#sc-icode', 'zz zz zz');
       await page.click('#detail-sheet [data-sc="invite-use"]');
       await page.waitForTimeout(700);
       const none = await page.evaluate(() => document.getElementById('sc-ierr').textContent);
+      st.inviteMiss = false;
       await page.fill('#sc-icode', 'xy23 zq');
       await page.click('#detail-sheet [data-sc="invite-use"]');
       await page.waitForTimeout(800);

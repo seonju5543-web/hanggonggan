@@ -796,6 +796,7 @@ async function gtJoinOpen() {
   const res = await scRpc('gating_join_code_peek', { p_code: code });
   gt.joinBusy = false;
   const d = res.ok && res.json && typeof res.json === 'object' ? res.json : null;
+  if (/rate:codes/.test(scErrCode(res))) { toast(scErrText(res)); return; }
   if (!d || !(Number(d.post) > 0)) { toast('열 수 없는 링크예요 · 친구에게 새 링크를 받아 주세요'); return; }
   gt.join = { code, post: Number(d.post), side: d.side === 'guest' ? 'guest' : 'host' };
   gtOpenPost(gt.join.post);

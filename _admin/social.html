@@ -136,9 +136,10 @@
 
     <section class="so-sec" data-queue="refund" aria-labelledby="so-h-refund">
       <div class="sec-head">
-        <h2 id="so-h-refund">환불</h2>
-        <p>주문 번호를 넣으면 그 결제를 환불합니다. 이미 사용한 주문은 환불되지 않습니다.</p>
+        <h2 id="so-h-refund">환불 <span class="group-n" data-count="refunds">0</span></h2>
+        <p>학생이 요청한 환불입니다. 산 토큰을 이미 사용한 주문은 환불되지 않고 목록에서 빠집니다. 목록에 없는 주문은 아래에 주문 번호를 넣으세요.</p>
       </div>
+      <div class="so-list" data-list="refunds"></div>
       <div class="card so-card" data-refund>
         <div class="so-refund">
           <input id="so-order" type="text" autocomplete="off" spellcheck="false" maxlength="120" aria-label="주문 번호" placeholder="주문 번호" />

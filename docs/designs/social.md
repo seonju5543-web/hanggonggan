@@ -24,7 +24,7 @@
 **읽기는 창, 쓰기는 함수, 비밀은 워커, 화면은 그리기만.**
 
 ```
-앱(social*.js) ──읽기: 창(…_v) · 쓰기: 서버 함수(rpc)──▶ Supabase (0009~0014)
+앱(social*.js) ──읽기: 창(…_v) · 쓰기: 서버 함수(rpc)──▶ Supabase (0009~0015)
       │                                                        ▲ service_role 만
       └──학교 메일 인증 · 결제·본인확인 확정──▶ 워커 server/social/ ──┘
 관리자(_admin/social.html) ──x-admin-key──▶ 워커 /admin/*  (서류·적립·게시판·신고·사진 심사 · 환불)
@@ -47,6 +47,7 @@
 | `supabase/migrations/0012_social_team.sql` | 팀원 모집 글 · 「팀 구해요」 카드 · 지원·영입 |
 | `supabase/migrations/0013_social_gating.sql` | 과팅 프로필·사진 · n:n 글과 자리 · 자동 매칭 |
 | `supabase/migrations/0014_social_ux.sql` | 커뮤니티 재설계의 서버 몫(D9 — 단계마다 이 한 파일에 덧붙인다 · 머리말에 덮어쓰는 것 목록). R4 게시판: 창 `cm_boards_v`+`last_post_at` · `cm_posts_v`+`preview`·`edited` · `cm_comments_v` 차단 자리 · 함수 `post_edit`(질문 글 고치기 잠금) · (R4 검토) `cm_posts_v.comment_count` 보는 사람 기준 · 덮어쓴 함수 `social_target_visible`·`comment_accept`(차단 자리 줄을 진짜 지운 줄과 같게). 🔴 0011 은 이 파일 뒤에 다시 넣어도 되게 칸이 늘어난 창 둘을 지우고 만든다 |
+| `supabase/migrations/0015_social_rest.sql` | 남은 서버 몫(13-5절) — 영입 제안의 역할 · 거절된 사람 막기 · 틀린 코드 상한 · 환불 요청 정리 · 이번 달 셈 |
 | `server/social/worker.js` | 학교 메일 인증 · 본인확인·결제 확정 · 운영자 심사 · 예약(만료·매칭·베스트) |
 | `social-config.js` | 스위치 — endpoint · chargeApply · portone |
 | `social.js` | 문턱 · 학교 확인 · 머리줄(토큰 알약 · 대화 단추) · 지갑 시트·지갑 전체 화면 · 대화 목록 화면·대화방 · 신고·차단 · 공고 시트에 붙는 줄 · 「신청 준비」 앞의 문 · 안쪽 화면 장치(scNav) · 공용 부품(⋮ 메뉴 · 쓰기 알약 · 쓰기 화면 · 값 표시·모자람 · 확인 시트 · 빈 꼴 · 새 소식 · 당겨서 새로고침 — 13-3 R3) |
@@ -141,7 +142,7 @@
 ## 9. 켜는 순서 — 개발자 몫
 
 1. **우리 도메인**(인증 메일의 발신 도메인 · SPF/DKIM) — 없으면 ①이 안 된다.
-2. Supabase SQL Editor 에 0009~0014 를 차례로 붙여 넣는다 · Storage 통 `social-private` 가 생겼는지 본다. 🔴 앱(게시판 목록)이 0014 의 칸(`preview` · `edited` · `last_post_at`)을 묻는다 — 0014 없이 앱만 올리면 목록이 「문제가 생겼어요」가 된다. 팀 모집도 같다(R5) — 신청 창의 `role`·`ended_by`·`reason`·`answered_at` 과 세 인자 함수(`team_apply(p_post, p_message, p_role)` · `team_offer_answer(p_offer, p_accept, p_reason)`)를 쓴다(0014 가 옛 두 인자 꼴을 지운다). 대화도 같다(R6) — 방 메뉴가 `room_members_v` 의 `blocked_by_me` 칸과 `room_block(p_room, p_no)` 을 쓴다(0014 없이 앱만 올리면 대화방 사람을 못 받아 「볼 수 없는 대화방이에요」가 아니라 「문제가 생겼어요」가 된다). 지갑도 같다(R8) — 받는 법 줄의 「오늘 n번」·「받았어요」·「확인 중 n ›」이 `wallet_me` 의 `used`·`done`·`claims_pending` 을 쓴다(0014 없이 앱만 올리면 줄은 서되 횟수·받았어요·확인 중 알약이 안 보이고, 하루 상한은 24시간 창 그대로다) · 길 없는 적립 셋은 0014 가 값 0 으로 끈다(길이 생기면 그 줄을 고친다). P1 도 같다(R10) — 앱이 고르는 새 칸(`rooms_v` created_at·muted·last_deleted · `room_members_v` last_read_id·joined_at·left_at · `room_messages_v` deleted · `team_posts_v` mode·area·seats… · `gating_posts_v` my_expires_at·my_ended · `gating_requests_v` matched_at)이 옛 서버엔 없어 400 — 0014 없이 앱만 올리면 대화·팀·과팅 화면이 「문제가 생겼어요」가 된다.
+2. Supabase SQL Editor 에 0009~0015 를 차례로 붙여 넣는다 · Storage 통 `social-private` 가 생겼는지 본다. 🔴 앱(게시판 목록)이 0014 의 칸(`preview` · `edited` · `last_post_at`)을 묻는다 — 0014 없이 앱만 올리면 목록이 「문제가 생겼어요」가 된다. 팀 모집도 같다(R5) — 신청 창의 `role`·`ended_by`·`reason`·`answered_at` 과 세 인자 함수(`team_apply(p_post, p_message, p_role)` · `team_offer_answer(p_offer, p_accept, p_reason)`)를 쓴다(0014 가 옛 두 인자 꼴을 지운다). 대화도 같다(R6) — 방 메뉴가 `room_members_v` 의 `blocked_by_me` 칸과 `room_block(p_room, p_no)` 을 쓴다(0014 없이 앱만 올리면 대화방 사람을 못 받아 「볼 수 없는 대화방이에요」가 아니라 「문제가 생겼어요」가 된다). 지갑도 같다(R8) — 받는 법 줄의 「오늘 n번」·「받았어요」·「확인 중 n ›」이 `wallet_me` 의 `used`·`done`·`claims_pending` 을 쓴다(0014 없이 앱만 올리면 줄은 서되 횟수·받았어요·확인 중 알약이 안 보이고, 하루 상한은 24시간 창 그대로다) · 길 없는 적립 셋은 0014 가 값 0 으로 끈다(길이 생기면 그 줄을 고친다). P1 도 같다(R10) — 앱이 고르는 새 칸(`rooms_v` created_at·muted·last_deleted · `room_members_v` last_read_id·joined_at·left_at · `room_messages_v` deleted · `team_posts_v` mode·area·seats… · `gating_posts_v` my_expires_at·my_ended · `gating_requests_v` matched_at)이 옛 서버엔 없어 400 — 0014 없이 앱만 올리면 대화·팀·과팅 화면이 「문제가 생겼어요」가 된다.
 3. `server/social/README.md` 대로 워커를 올리고 시크릿 여덟을 넣는다 · `/health` 확인.
 4. 포트원 가입(사업자등록 · 통신판매업 신고 · 결제사·본인확인사 계약) → `social-config.js` 의 portone 세 값.
 5. 값표 확정(5절) · 묶음 켜기(`token_packs.active`) · `chargeApply` 를 켤지.
@@ -696,13 +697,13 @@
 | 차례 | 일 | 먼저 필요한 것 |
 |---|---|---|
 | 1 | 개발자 확인 목록의 답 받기(「돌려받음」/「돌아왔어요」 낱말 · 나간 사람 재지원 · 과팅 문구 · 지갑 합계 방식 등) | 개발자 |
-| 2 | 공고 시트 아래 커뮤니티 줄(D18) — 「댓글 1284」 쉼표 · 둘째 줄 · 「팀 찾는 사람 n」 · 띄어쓰기 없는 긴 제목 끊기 | 🔴 승인 화면 — 시안을 먼저 보여 주고 승인(스킬 approved-design) |
-| 3 | MY 「커뮤니티」 줄(D5 — 닉네임·학교 확인·차단 목록 안쪽 화면 · 지금은 지갑 시트 맨 밑 작은 줄) | 🔴 시안 먼저 |
-| 4 | 서버 남은 몫 — 영입 제안에 역할 없음 · 링크·닉네임 초대가 주선자가 거절한 사람을 안 막음 · 워커가 `avoided` 를 오류로 셈 · `invite_use_code`·`join_code_peek` 시도 상한 · 관리자 환불 요청 목록 · `wallet_me` 이번 달 합계 | 0014 뒤 새 이전 파일 · `verify-social-sql.mjs` 로 잰다 |
-| 5 | 결제·본인확인 창의 웹 규칙 열하나(`wig-after.md` 3절) | 결제를 켜기 전에 한 번에 · 🔴 돈이 나가는 호출은 개발자가 채팅에서 지시했을 때만 |
+| 2 | 공고 시트 아래 커뮤니티 줄(D18) — 「댓글 1284」 쉼표 · 둘째 줄 · 「팀 찾는 사람 n」 · 띄어쓰기 없는 긴 제목 끊기 | 🔴 시안 나옴(2026-12-27 · `docs/designs/mockups/social/next/index.html`) — 승인 기다림 |
+| 3 | MY 「커뮤니티」 줄(D5 — 닉네임·학교 확인·차단 목록 안쪽 화면 · 지금은 지갑 시트 맨 밑 작은 줄) | 🔴 시안 나옴(같은 파일) — 승인 기다림 |
+| 4 | ✅ 서버 남은 몫 — 2026-12-27 끝(13-5절 · `0015_social_rest.sql`) | — |
+| 5 | ✅ 결제·본인확인 창의 웹 규칙 열하나 — 2026-12-27 끝(13-5절) | — |
 | 6 | 실기기 확인 — VoiceOver·TalkBack 의 「안 읽은 사람 n명」(단체방에서 3 → 2 로 줄 때 다시 읽는지) · 알림 꺼 둔 사이 새 말 · 아이폰 키보드 · 길게 누르기 · 오른쪽 쓸어 뒤로 | 개발자 폰 |
-| 7 | P2 — 투표 · 사진 · 댓글 추천 · 답장 · 폰 알림 · 팀으로 신청 | 설계 먼저(13-3 표) |
-| 8 | 켜는 날 — 9절 켜는 순서(Supabase 에 0009~0014 · 워커 · 도메인 · 약관 · `endpoint`) | 개발자 |
+| 7 | P2 — 투표 · 사진 · 댓글 추천 · 답장 · 폰 알림 · 팀으로 신청 | 설계 나옴(`docs/designs/social-p2.md`) — 차례와 심사할 사람을 개발자가 정한다 |
+| 8 | 켜는 날 — 9절 켜는 순서(Supabase 에 0009~0015 · 워커 · 도메인 · 약관 · `endpoint`) | 개발자 |
 
 **검사 — 커뮤니티를 고쳤으면**
 - 커뮤니티 화면 검사는 열 파일: `verify/verify-social.js` · `verify-social-parts.js` · `verify-social-board.js` · `verify-social-team.js` · `verify-social-gating.js` · `verify-social-news.js` · `verify-social-wallet.js` · `verify-social-chat.js` · `verify-social-p1.js` · `verify-social-edge.js`(+ `verify-admin-social.js`). 파일마다 300초 안(부하 없이 150초 안팎 — board·chat 이 가장 무겁다 · 검사를 더하면 다른 파일에 붙이거나 나눈다).
@@ -762,6 +763,29 @@ kill $SRV; echo DONE >> "$OUT/summary.txt"
 ```
 
 통과 기준: `ci-summary.txt` 끝 「16 통과 / 16 관문」 · `summary.txt` 의 드라이버 전부 ` rc=0 ` 와 `DONE`(2026-12-24 기준 44개 · 둘을 합쳐 약 50분).
+
+### 13-5. 남은 서버 몫 · 결제 창 · 시안 (2026-12-27 · 개발자 「1.네 2.아니요 3.네 … 할 수 있는 일부터 모두 마무리」)
+
+**개발자가 정한 것** — ① 「신청 준비」에 토큰 1개를 쓴다(`chargeApply: true` 그대로) ② 팀에서 나간 사람은 같은 글에 다시 지원할 수 없다(지금 그대로 · `offer_exists`) ③ 0014 누락 안내문과 서버 보완은 바로.
+
+| 한 일 | 자리 |
+|---|---|
+| 영입 제안에 맡을 역할 — 역할 자리를 둔 글은 꼭 고른다 · 다 찬 역할은 못 보낸다 · 받으면 그 역할 자리가 찬다 | 0015 `team_scout`(넷째 인자) · `tmScoutRolesHtml` |
+| 주선자가 거절한 사람은 다른 팀원의 초대 · 부르기 링크로도 못 들어온다. 주선자 본인의 닉네임 초대만 된다 | 0015 `gating_invite` · `gating_join_code_peek` · `gating_join_code_use` |
+| 틀린 코드 하루 상한 — 초대 코드 10 · 부르기 링크 30(`rate:codes`) | 0015 `social_code_gate` · `social_code_miss` |
+| 관리자 「환불」에 학생이 요청한 목록 · 끝난 요청은 빠진다 · 토큰을 이미 쓴 주문은 요청 표시를 지운다 | 워커 `adminQueue` 의 `refunds` · `_admin/social.js` · 0015 `order_refund` |
+| 자동 매칭 확정이 `avoided` 로 거절된 것은 오류로 세지 않는다 | 워커 `runMatch` |
+| 이번 달 받음·씀을 서버가 센다(한국 달) — 못 받으면 앱의 옛 셈 | 0015 `wallet_me` 의 `month` · `scLedMonth` |
+| 결제·본인확인 창 — 실패로 되돌아와도 다시 시작 단추 · 제목까지 한 알림 칸 · 안전 영역 · 「본인확인 하러 가기」는 진짜 링크 | `social-pay.html` · `social-pay.js` · `scAdultOpen` |
+| 켜는 안내문에 0014·0015 | `server/social/README.md` · `social-config.js` |
+
+되돌리지 말 것
+- 🔴 `invite_use_code` 는 없는 코드면 오류가 아니라 글자 `'not_found'` 를 돌려준다. 오류로 끝내면 적어 둔 시도까지 되돌려져 상한이 영영 안 걸린다.
+- 🔴 상한은 코드가 있는지 보기 **전에** 잰다 · 부르기 링크의 빈 답은 까닭을 가리지 않고 똑같이 센다.
+- 0014 의 `drop function if exists public.invite_use_code(text)` 를 빼지 말 것(0015 가 돌려주는 꼴을 바꿔 0014 를 다시 넣을 때 막힌다).
+- 관문: `verify-social-sql.mjs` [10]·[12] · `verify-social-server.mjs` · `verify-social-team.js` · `verify-social-p1.js` · `verify-social-wallet.js` · `verify-social.js` · `verify-admin-social.js`.
+
+**승인 기다림** — 공고 시트 아래 커뮤니티 줄 · MY 「커뮤니티」 줄: `docs/designs/mockups/social/next/index.html`(앱에는 안 넣었다).
 
 ### 디자인 스킬 — 깃허브에서 직접 넣은 것 (같은 날 개발자 「깃허브 플러그인 직접 설치 방법을 찾아보고」)
 

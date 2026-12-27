@@ -318,7 +318,7 @@
     team_scout: function (a) {
       member(); var t = byId(S.teams, a.p_post), c = byId(S.cards, a.p_card); need(t && t.mine && c, 'not_found');
       var hid = hold('team_scout', c.price); var oid = id();
-      S.offers.push({ id: oid, hold: hid, kind: 'scout', post_id: t.id, message: a.p_message || '', status: 'waiting', created_at: new Date().toISOString(), expires_at: later(72), incoming: false,
+      S.offers.push({ id: oid, hold: hid, kind: 'scout', role: a.p_role || null, post_id: t.id, message: a.p_message || '', status: 'waiting', created_at: new Date().toISOString(), expires_at: later(72), incoming: false,
         other_nickname: c.nickname, other_school: c.school, other_dept: c.dept, other_roles: c.roles, other_skills: c.skills, other_intro: c.intro, other_wins: c.wins });
       return oid;
     },

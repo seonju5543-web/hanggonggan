@@ -576,20 +576,21 @@ const REPORT_TARGETS = {
 
 async function adminQueue(env) {
   const get = (path) => sb(env, '/rest/v1/' + path);
-  const [docs, claims, boards, reports, photos] = await Promise.all([
+  const [docs, claims, boards, reports, photos, refunds] = await Promise.all([
     get(`verify_docs?status=eq.pending&select=id,kind,school,dept,file_path,created_at&order=created_at.asc&limit=${QUEUE_LIMIT}`),
     get(`earn_claims?status=eq.pending&select=id,kind,ref,title,note,file_path,created_at,user_id&order=created_at.asc&limit=${QUEUE_LIMIT}`),
     get(`cm_boards?status=eq.pending&select=id,name,description,school,created_at,created_by&order=created_at.asc&limit=${QUEUE_LIMIT}`),
     get('member_reports?status=eq.open&select=id,target_type,target_id,reason,detail,created_at&order=created_at.asc&limit=1000'),
     get(`gating_profiles?photo_status=eq.pending&photo_path=not.is.null&select=photo_id,photo_path,user_id&order=updated_at.asc&limit=${QUEUE_LIMIT}`),
+    get(`token_orders?status=eq.paid&refund_requested_at=not.is.null&select=id,tokens,amount_krw,paid_at,refund_requested_at,user_id&order=refund_requested_at.asc&limit=${QUEUE_LIMIT}`),
   ]);
-  if (![docs, claims, boards, reports, photos].every((r) => r.ok)) {
-    warn('queue', [docs, claims, boards, reports, photos].map((r) => r.status).join(','));
+  if (![docs, claims, boards, reports, photos, refunds].every((r) => r.ok)) {
+    warn('queue', [docs, claims, boards, reports, photos, refunds].map((r) => r.status).join(','));
     return json({ error: 'server' }, 502);
   }
 
   /* 닉네임·학교 — 회원 표에서 한꺼번에(주소가 너무 길어지지 않게 60명씩) */
-  const uids = [...new Set([...rows(claims).map((r) => r.user_id), ...rows(boards).map((r) => r.created_by), ...rows(photos).map((r) => r.user_id)].filter(isUuid))];
+  const uids = [...new Set([...rows(claims).map((r) => r.user_id), ...rows(boards).map((r) => r.created_by), ...rows(photos).map((r) => r.user_id), ...rows(refunds).map((r) => r.user_id)].filter(isUuid))];
   const who = new Map();
   for (let i = 0; i < uids.length; i += 60) {
     const m = await get(`members?user_id=in.(${uids.slice(i, i + 60).join(',')})&select=user_id,nickname,school`);
@@ -627,6 +628,8 @@ async function adminQueue(env) {
       return out;
     }),
     photos: rows(photos).map((r) => ({ photo_id: r.photo_id, file_path: r.photo_path, nickname: nick(r.user_id), school: school(r.user_id) })),
+    /* 학생이 요청한 환불 — 돌려주는 것은 운영자가 /admin/refund 로(그때 토큰이 남았는지 DB 가 다시 본다) */
+    refunds: rows(refunds).map((r) => ({ order_id: r.id, tokens: r.tokens, amount_krw: r.amount_krw, paid_at: r.paid_at, created_at: r.refund_requested_at, nickname: nick(r.user_id), school: school(r.user_id) })),
   });
 }
 
@@ -813,7 +816,8 @@ async function runMatch(env, result) {
     /* 확정은 DB 함수 하나에 맡긴다(원자적 · 방을 열고 두 요청을 닫는다) */
     const c = await rpc(env, 'gating_commit_match', { a, b });
     if (c.ok) result.committed += 1;
-    else if (rpcWhy(c) !== 'already_matched') result.errors.push(`commit ${a}-${b}:${c.status}`);
+    /* 그새 다른 회차가 맺었거나(already_matched) 읽은 뒤에 「피하기」를 켠 짝(avoided)은 고장이 아니다 — 건너뛴다(남은 요청은 다음 회차에) */
+    else if (!['already_matched', 'avoided'].includes(rpcWhy(c))) result.errors.push(`commit ${a}-${b}:${c.status}`);
   }
 }
 

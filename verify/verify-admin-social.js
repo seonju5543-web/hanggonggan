@@ -83,6 +83,7 @@ function fixture() {
       { photo_id: 'p1', file_path: 'gating/u1/p1.jpg', nickname: '과팅러', school: '한국외국어대학교' },
       { photo_id: 'p2', file_path: 'gating/u2/p2.jpg', nickname: '둘째', school: '경희대학교' },
     ],
+    refunds: ['ord-1', 'ord-used', 'ord-stuck'].map((order_id, i) => ({ order_id, tokens: 30, amount_krw: 3000 + i, paid_at: at(1), created_at: at(i + 2), nickname: i ? '환불러' : XSS, school: '경희대학교' })),
   };
 }
 
@@ -260,7 +261,7 @@ function serve(dir, cfg) {
   /* ── ③ 다섯 구역 ───────────────────────────────────────────── */
   console.log('\n■ ③ 다섯 구역과 건수');
   {
-    const want = { docs: 3, claims: 7, boards: 2, reports: 7, photos: 2 };
+    const want = { docs: 3, claims: 7, boards: 2, reports: 7, photos: 2, refunds: 3 };
     const got = {};
     const cards = {};
     for (const q of Object.keys(want)) { got[q] = await count(q); cards[q] = await page.locator(`[data-list="${q}"] [data-card]`).count(); }
@@ -426,6 +427,14 @@ function serve(dir, cfg) {
   /* ── ⑥ 환불 ──────────────────────────────────────────────── */
   console.log('\n■ ⑥ 환불');
   {
+    /* 학생이 요청한 환불 목록(2026-12-27) — 단추도 확인 창을 거친다 */
+    const c1 = await page.textContent(card('refunds:ord-1'));
+    ok(/3,000원/.test(c1) && /30개/.test(c1) && c1.includes(XSS), '환불 요청 카드 — 닉네임(글자 그대로) · 금액 · 토큰 · 주문 번호', c1.slice(0, 200));
+    const s = await quiet(() => page.click(`${card('refunds:ord-1')} [data-act="refund"]`));
+    ok(s === 0 && /ord-1/.test(await page.textContent('#so-ask')) && /3,000원/.test(await page.textContent('#so-ask')), '🔴 목록의 「환불」도 바로 안 나가고 확인 창이 누구의 얼마인지 보여 준다', s);
+    await page.click('#so-ask [data-ask-cancel]');
+  }
+  {
     const sent0 = await quiet(() => page.click('#so-refund-go'));
     ok(sent0 === 0 && await page.isHidden('#so-ask') && await page.isVisible('[data-refund-err]'), '주문 번호 없이 누르면 요청도 확인 창도 없이 알린다', sent0);
     await page.fill('#so-order', ' ord-1 ');
@@ -438,6 +447,7 @@ function serve(dir, cfg) {
     await page.waitForSelector('[data-refund-ok]:not([hidden])');
     ok(same(lastPost('/admin/refund').body, { order_id: 'ord-1' }) && posts('/admin/refund').length === 1, '  확인하면 POST /admin/refund {order_id} 가 한 번 나간다', lastPost('/admin/refund').body);
     ok(/환불했습니다/.test(await page.textContent('[data-refund-ok]')), '  refunded → "환불했습니다"');
+    ok(await gone(card('refunds:ord-1')) && await count('refunds') === 2, '  끝난 요청은 목록에서 빠진다', await count('refunds'));
     await page.fill('#so-order', 'ord-used');
     await page.click('#so-refund-go');
     await page.click('#so-ask [data-ask-go]');
@@ -451,6 +461,8 @@ function serve(dir, cfg) {
       ok(want.test(await page.textContent('[data-refund-err]')) && await page.isHidden('[data-refund-ok]'), `  ${label}`, await page.textContent('[data-refund-err]'));
     }
   }
+
+  ok(await count('refunds') === 0, '🔴 이미 사용(used) · 결제 취소만 남은(cancel_failed) 요청도 목록에서 빠진다 — 다시 눌러도 할 수 있는 일이 없다', await count('refunds'));
 
   /* ── ⑦ 열쇠가 다니는 길 ──────────────────────────────────── */
   console.log('\n■ ⑦ 열쇠가 다니는 길');

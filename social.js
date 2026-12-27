@@ -271,6 +271,7 @@ const SC_ERR = [
   [/invite_late/, '학교 확인 뒤 14일이 지났어요'],
   [/invite_used/, '초대한 사람은 한 번만 적을 수 있어요'],
   [/not_found/, '찾지 못했어요'],
+  [/rate:codes/, '여러 번 틀렸어요. 내일 다시 시도해 주세요'],   // 틀린 초대 코드 · 부르기 링크의 하루 상한(0015)
   [/rate:requests/, '이미 짝을 찾는 중인 요청이 있어요'],
   [/rate:gating_posts/, '열어 둔 과팅 글이 이미 있어요'],
   [/rate:bump/, '끌어올리기는 한 글에 하루 한 번이에요'],
@@ -1555,7 +1556,7 @@ function scAdultOpen(from) {
   scSheet(`
     <h3 class="sheet-title">성인 확인</h3>
     <p class="sc-lead">과팅·토큰 구매에는 휴대폰 본인확인이 필요해요. 이름·생년월일·전화번호는 저장하지 않고, 성인 여부와 1인 1계정만 확인해요.</p>
-    ${can ? `<button class="btn btn-primary btn-lg" data-sc="idv-go" data-back="${from === 'wallet' ? 'wallet' : 'gating'}">본인확인 하러 가기</button>`
+    ${can ? `<a class="btn btn-primary btn-lg" href="${esc(scIdvUrl(from))}" data-sc="idv-go" data-back="${from === 'wallet' ? 'wallet' : 'gating'}">본인확인 하러 가기</a>`
           : '<div class="sc-card"><p class="sc-card-title">본인확인은 준비 중이에요</p></div>'}`);
 }
 
@@ -2001,6 +2002,9 @@ async function scLedgerPage(L) {
       부호로만 세면 그 토큰이 씀·받음 양쪽에 들어 '9개 썼다'로 읽혔다(실제로 나간 것은 6). 지난달 맡김이 이번 달에 돌아온 줄은 받음이다(이번 달에 들어왔다 — 받음 칩과 같은 뜻) ·
       아직 맡겨 둔 것은 씀(잔액에서 나가 있다 — 돌아오면 그달에 짝이 빠진다) · 받음 − 씀 = 이번 달 잔액 변화 그대로 */
 async function scLedMonth() {
+  /* (서버 0015) 지갑이 이번 달 셈을 같이 준다(한국 달 · 같은 짝 규칙 · 장부가 천 줄을 넘어도 맞다) — 없으면(지갑을 못 받음) 아래 장부 셈으로 */
+  const mw = sc.wallet && sc.wallet.month;
+  if (mw && Number(mw.m)) return scMonthLine(mw.m, Number(mw.got) || 0, Number(mw.spent) || 0);
   const now = new Date(), from = new Date(now.getFullYear(), now.getMonth(), 1);
   const res = await scList('token_ledger', `select=d_paid,d_free,idem&created_at=gte.${from.toISOString()}&limit=1000`);
   if (!res.ok || !Array.isArray(res.json)) return '';
@@ -2014,8 +2018,11 @@ async function scLedMonth() {
     const n = (Number(r.d_paid) || 0) + (Number(r.d_free) || 0);
     if (n > 0) got += n; else spent -= n;
   });
+  return scMonthLine(now.getMonth() + 1, got, spent);
+}
+function scMonthLine(m, got, spent) {
   const parts = [got ? `받음 +${scN(got)}` : '', spent ? `씀 −${scN(spent)}` : ''].filter(Boolean);
-  return parts.length ? `${now.getMonth() + 1}월 ${parts.join(' · ')}` : '';
+  return parts.length ? `${Number(m)}월 ${parts.join(' · ')}` : '';
 }
 /* 칩 줄 — 고른 것만 진하게 · 묶음 이름(낭독기) · 누르면 그 자리에서 다시 받는다(칩은 갈아 끼우지 않는다 — 초점이 칩에 남는다) */
 function scLedPicksHtml(pick) {
@@ -2354,13 +2361,15 @@ async function scInviteUse() {
   const code = scVal('sc-icode').replace(/\s+/g, '').toUpperCase();
   if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) { scErrShow('sc-ierr', '6자 코드를 다시 확인해 주세요', 'sc-icode'); return; }
   const res = await scRpc('invite_use_code', { p_code: code });
-  if (!res.ok) { scErrShow('sc-ierr', scInviteErr(res)); return; }
+  if (!scInviteOk(res)) { scErrShow('sc-ierr', scInviteErr(res)); return; }
   closeSheet();
   toast('초대 코드를 적용했어요');
 }
 /* 코드 넣기 실패 글자 — 받은 코드 넣기 · 링크 자동 적용 공용(R10 검토 — 내 코드를 넣으면 「내 글에는 할 수 없어요」였다) */
+/* (서버 0015) 없는 코드는 오류가 아니라 글자 'not_found' 로 온다(틀린 횟수를 세려면 서버가 오류로 끝내면 안 된다) */
+function scInviteOk(res) { return !!res.ok && res.json !== 'not_found'; }
 function scInviteErr(res) {
-  const c = scErrCode(res);
+  const c = res.ok ? String(res.json || '') : scErrCode(res);
   if (/not_found/.test(c)) return '없는 코드예요';
   if (/own_target/.test(c)) return '내 코드는 넣을 수 없어요';
   if (/invite_used/.test(c)) return '이미 초대 코드를 넣었어요';
@@ -2377,10 +2386,10 @@ async function scInviteApply() {
   try { localStorage.removeItem('sc:invite'); } catch (e) { /* 막힌 기기 */ }
   const res = await scRpc('invite_use_code', { p_code: code });
   sc.inviteBusy = false;
-  if (res.ok) { toast('초대 코드를 적용했어요'); return; }
+  if (scInviteOk(res)) { toast('초대 코드를 적용했어요'); return; }
   /* (R10 검토) 까닭 글자가 없는 실패(인터넷 · 서버가 넘어짐 · 로그인 갱신)는 코드를 다시 적어 두고 다음에 한 번 더 — 전에는 그대로 버렸다 ·
      까닭이 있는 실패(없는 코드 · 내 코드 · 이미 넣음 · 14일 지남)는 한 번만 알리고 다시 시도하지 않는다 */
-  if (!scErrCode(res)) { try { localStorage.setItem('sc:invite', code); } catch (e) { /* 막힌 기기 */ } return; }
+  if (!res.ok && !scErrCode(res)) { try { localStorage.setItem('sc:invite', code); } catch (e) { /* 막힌 기기 */ } return; }
   toast(scInviteErr(res));
 }
 /* 밖에서 온 링크(순수 함수 — 검사가 부른다) — #gt-join=<코드>(과팅 친구 부르기 GT-11 · 32자) · ?invite=<코드>(친구 초대 W09 · 6자). 꼴이 맞는 것만 */
@@ -4124,7 +4133,7 @@ function scClick(b) {
     scRun(b, scProfileSave, '저장하는 중…');
   }
   else if (k === 'adult') scAdultOpen();
-  else if (k === 'idv-go') { location.href = scIdvUrl(b.dataset.back); }
+  else if (k === 'idv-go') { /* 링크(<a href>)가 스스로 간다 */ }
   /* (W14) 충전 시트 — 꾸러미 고르기 · 결제(고르기 전에는 꺼진 꼴 — 요청 없이 보이는 까닭 줄 + 첫 꾸러미로 초점 · R5 검토 ②) */
   else if (k === 'pack-pick') scPackPick(b);
   else if (k === 'pack-buy') {

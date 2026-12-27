@@ -37,8 +37,8 @@
 ## 1단계 — Supabase 에 표 만들기
 
 1. Supabase 대시보드 → 왼쪽 **SQL Editor** → **New query**
-2. `supabase/migrations/0009_social_members.sql` 부터 `0013_social_gating.sql` 까지 **번호 순서대로 다섯 개**를
-   하나씩 통째로 붙여넣고 **Run** (뒤 파일이 앞 파일의 함수를 쓴다)
+2. `supabase/migrations/0009_social_members.sql` 부터 `0015_social_rest.sql` 까지 **번호 순서대로 일곱 개**를
+   하나씩 통째로 붙여넣고 **Run** (뒤 파일이 앞 파일의 함수를 쓴다 · 🔴 하나라도 빠지면 게시판 목록부터 오류가 난다)
 3. 같은 화면 **Settings → API** 에서 두 값을 복사해 둔다 — **Project URL** 과 **service_role**(Reveal)
 
 > 🔴 service_role 값은 **어디에도 적지 않는다**(GitHub · 노션 · 채팅 전부). 4단계에서 명령 한 줄로 서버에만 넣는다.
@@ -148,11 +148,11 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 | 요청 | 하는 일 |
 |---|---|
-| `GET /admin/queue` | 기다리는 것만 · 오래된 것부터 · 묶음마다 50건 — `docs` · `claims` · `boards` · `reports` · `photos` |
+| `GET /admin/queue` | 기다리는 것만 · 오래된 것부터 · 묶음마다 50건 — `docs` · `claims` · `boards` · `reports` · `photos` · `refunds`(학생이 요청한 환불 — 돌려주기는 `/admin/refund`) |
 | `GET /admin/file?path=…` | 비공개 통의 사진 한 장(`verify/` · `claims/` · `gating/` 으로 시작하는 경로만) |
 | `POST /admin/doc { id, ok, reason, school }`(school = 운영자가 바로잡은 학교 이름 · 없으면 학생이 적은 그대로) · `/admin/claim { id, ok, reason }` · `/admin/photo { photo_id, ok }` | 심사 — 🔴 끝나면 그 사진을 지운다(과팅 사진은 거절일 때만) |
 | `POST /admin/board { id, ok, reason }` · `/admin/report { id, action }` | 게시판 신청 · 신고 처리(`none` · `hide` · `suspend7` · `suspend30` · `ban`) |
-| `POST /admin/refund { order_id }` | 토큰을 거둔 뒤(`refunded`)에만 결제를 취소한다. `used`(이미 씀) · `not_paid` 면 취소하지 않는다 |
+| `POST /admin/refund { order_id }` | 토큰을 거둔 뒤(`refunded`)에만 결제를 취소한다. `used`(이미 씀 — 요청 표시가 지워져 목록에서 빠진다) · `not_paid` 면 취소하지 않는다 |
 
 - 신고는 같은 글을 가리킨 것끼리 한 줄로 묶어 보여 준다(가장 오래된 신고의 `id` + `count`). 그 `id` 로 처리하면 묶인 신고가 함께 닫힌다.
   사진 신고(`target_type: "photo"`)는 `excerpt` 와 `file_path` 에 파일 경로가 온다.

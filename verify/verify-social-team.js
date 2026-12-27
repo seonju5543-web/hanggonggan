@@ -837,10 +837,25 @@ runSocial({ title: '커뮤니티 화면 검증 — 팀 모집', fill: ['verified
       await page.click('#tm-spost [data-tm="spost"][data-v="39"]');
       await page.fill('#tm-smsg', '발표 같이 해요');
       const s0 = rpcs('team_scout').length;
+      /* (서버 0015) 맡을 역할 — 팀을 바꾸면 칩도 그 팀 것 · 안 고르면 꺼진 단추(눌러도 요청 0 · 까닭 한 줄) · 고르면 켜진다 */
+      const roleOf = () => page.evaluate(() => [[...document.querySelectorAll('#tm-srole .chip')].map((c) => c.dataset.v + (c.getAttribute('aria-pressed') === 'true' ? '*' : '')),
+        document.querySelector('#detail-sheet [data-tm="scout-send"]').getAttribute('aria-disabled'), document.getElementById('tm-srole-need').hidden]);
+      const roleBefore = await roleOf();
+      await page.evaluate(() => document.querySelector('#detail-sheet [data-tm="scout-send"]').click());   // 꺼진 꼴(aria-disabled)이라 page.click 은 기다리기만 한다
+      await page.waitForTimeout(300);
+      const roleNeed = [(await roleOf())[2], rpcs('team_scout').length - s0];
+      await page.click('#tm-srole [data-v="영상"]');
+      const roleAfter = await roleOf();
+      await page.click('#tm-spost [data-tm="spost"][data-v="40"]');
+      const roleOne = await roleOf();
+      await page.click('#tm-spost [data-tm="spost"][data-v="39"]');
+      const roleKept = await roleOf();
+      eq([roleBefore, roleNeed, roleAfter, roleOne, roleKept], [[['디자인', '영상'], 'true', true], [false, 0], [['디자인', '영상*'], null, true], [['개발*'], null, true], [['디자인', '영상*'], null, true]],
+        '🔴 (0015) 영입 제안의 「맡을 역할」 — 안 고르면 꺼진 단추(눌러도 요청 0 · 「맡을 역할을 골라 주세요」) · 고르면 켜짐 · 팀을 바꾸면 그 팀의 역할(하나뿐이면 골라 둠) · 돌아오면 고른 것 그대로');
       await page.click('#detail-sheet [data-tm="scout-send"]');
       await page.waitForTimeout(900);
       const sent = [rpcs('team_scout').length - s0, (lastRpc('team_scout') || {}).body, await page.evaluate(() => document.getElementById('detail-sheet').classList.contains('show'))];
-      eq([two.map((x) => [x[0], x[2]]).sort(), two.find((x) => x[0] === '39')[1], sent], [[['39', 'false'], ['40', 'true']], '디자인·영상 · 2명 더', [1, { p_post: 39, p_card: 201, p_message: '발표 같이 해요' }, false]],
+      eq([two.map((x) => [x[0], x[2]]).sort(), two.find((x) => x[0] === '39')[1], sent], [[['39', 'false'], ['40', 'true']], '디자인·영상 · 2명 더', [1, { p_post: 39, p_card: 201, p_message: '발표 같이 해요', p_role: '영상' }, false]],
         '🔴 (RC-15) 다시 연 제안 시트는 고른 팀 그대로(글이 늘어도) · 다른 줄을 누르면 그것 · 보내면 {p_post, p_card, p_message} 한 번 · 시트가 내려간다', [two, sent]);
     }
     {
