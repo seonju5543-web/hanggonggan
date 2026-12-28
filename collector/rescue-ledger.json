@@ -1347,29 +1347,30 @@
   "attGap": 0
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?articleno=278833&srcategoryid=22": {
-  "ok": "2026-12-22",
-  "at": "2026-12-22",
+  "ok": "2026-12-29",
+  "at": "2026-12-29",
   "tries": 0,
   "name": "2026학년도 ELP+ 장학금 신청안내",
-  "att": "2026-12-22",
+  "att": "2026-12-29",
   "attSeen": 1,
   "attGap": 0
  },
  "https://home.knu.ac.kr/HOME/knussw/sub.htm?mv_data=aWR4PTIxODUmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=&nav_code=knu1619416593": {
-  "ok": "2026-12-22",
-  "at": "2026-12-22",
-  "tries": 0,
+  "tries": 1,
+  "at": "2026-12-29",
+  "minBody": 100,
   "name": "2026년도 국가근로장학금(교외) 동계방학 집중프로그램 선발자 배정 결과 확인 안내",
+  "ok": "2026-12-22",
   "att": "2026-12-22",
   "attSeen": 1,
   "attGap": 0
  },
  "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30408&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
-  "ok": "2026-12-22",
-  "at": "2026-12-22",
+  "ok": "2026-12-29",
+  "at": "2026-12-29",
   "tries": 0,
   "name": "(서울)2026학년도 서울캠퍼스 동계방학 집중근로 국가근로장학생 선발 안내",
-  "att": "2026-12-22",
+  "att": "2026-12-29",
   "attSeen": 6,
   "attGap": 0
  },
@@ -1609,6 +1610,20 @@
  "https://www.sogang.ac.kr/ko/detail/552209?bbsconfigfk=141&namepage=ScholarshipNotice": {
   "att": "2026-12-25",
   "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.smu.ac.kr/kor/life/notice.do?articleno=771431": {
+  "tries": 1,
+  "at": "2026-12-29",
+  "minBody": 100,
+  "name": "2026학년도 2학기 창업장학금 신청 안내",
+  "att": "2026-12-29",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=899181&bnum=5233&cate=0&qidx=5233": {
+  "att": "2026-12-29",
+  "attSeen": 3,
   "attGap": 0
  }
 }
