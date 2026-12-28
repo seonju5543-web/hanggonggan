@@ -21153,11 +21153,18 @@
    "openDate": "2026-10-29",
    "documentsFrom": "공고 원문",
    "eligibilityLines": [
+    "3. 자격 기준",
+    "가. 공통사항",
     "1) 고창지역의 고등학교를 졸업한 대학생",
+    "※ 공고일 기준 1년 전부터 본인 또는 보호자(부모 중 1명)의 주민등록이 고창에 있을 것",
+    "2) 고창지역 외 고등학교를 졸업한 대학생(2년제포함)",
+    "※ 본인 또는 보호자의 주민등록이 3년이상 계속하여 고창군으로 되어 있는 학생",
+    "나. 성적우수 장학생",
     "1) 대학교 신입생 : 2026. 1학기 전과목 평점 평균 80점 이상",
-    "1) 장애인 가족 : 장애인 증명서 (부모 또는 학생본인이 장애인인 경우)",
-    "2) 다자녀가족 : 주민등록등본 또는 가족관계증명서 (3자녀 이상)",
-    "3) 다문화 가족 : 해당 부·모의 기본 증명서"
+    "2) 대학교 재학생 : 전년도 2학기와 2026. 1학기 전과목 평점 평균이 80점 이상",
+    "※ 복학생 및 편입생의 경우: 당해연도 1학기 성적 적용",
+    "※ 정기학기의 성적 및 학점 기준으로 하며 계절학기는 제외",
+    "다. 장학증서 수여식에 참석 가능한 자"
    ],
    "eligibilityExcludes": [
     "1) 사이버대학, 폴리텍대학, 방송통신대학, 전북대 농생명과학과 재학생 등은 제외",
@@ -24232,6 +24239,7 @@
    "openDate": "2026-11-05",
    "documentsFrom": "공고 원문",
    "eligibilityLines": [
+    "3. 자격 기준",
     "가. 신청자격(공통)",
     "1) 국내 소재 일반·산업·전문대학의 건설교통관련 학과 학부 재학생",
     "※ 관련 학과 범위 예시: 토목·건축·교통·도시·조경·환경·기계·전기전자·안전 등.",
@@ -25069,8 +25077,13 @@
    "sourceKind": "auto",
    "documentsFrom": "공고 원문",
    "eligibilityLines": [
+    "3. 자격 기준",
+    "가. 3, 4학년 학부생",
+    "※ 2026년도 2학기 기준 5학기 이상 재학한 학생",
     "나. 총 평균 평점 3.0/4.5 이상",
-    "다. 한국장학재단 산정 기준 소득분위 7분위 이하 (2026년도 2학기)"
+    "다. 한국장학재단 산정 기준 소득분위 7분위 이하 (2026년도 2학기)",
+    "라. 27년 1월 중에 진행되는 킥오프 미팅에 참석 가능한 학생 (1월 셋째 - 넷째 주 중 하루진행 예정)",
+    "※ 장소: 라이나손해보험 본사 - 서울시 종로구 삼봉로 48 / 왕복 교통비 지원 예정"
    ],
    "excerpts": [
     "가. 장학금액 : 2,000,000원 (※ 생활비성 장학금)",
@@ -25261,10 +25274,15 @@
    "announceDate": "2026-12-17",
    "documentsFrom": "공고 원문",
    "eligibilityLines": [
+    "3. 자격 기준",
     "가. 선발대상",
     "1) 이공계 전공 예비 3, 4학년 (휴학생 제외)",
     "2) 취약계층 : 경제적 어려움을 겪고 있는 가정의 학생 (기초생활수급자, 차상위계층, 한부모가정, 다자녀가정 등)",
-    "3) 학업 성취 우수"
+    "3) 학업 성취 우수",
+    "가) 직전 학기 총 12학점 이상을 이수한 자",
+    "나) 직전 학기 평점 평균이 3.5 이상인 자 (4.5점 만점 기준)",
+    "4) 국내 학교 재학 : 대한민국 소재 학교에 재학 중인 학생",
+    "나. 평가 기준 : 취약계층 세부 기준, 직전 학기 성적 및 자기소개서를 종합적으로 평가하여 선발"
    ],
    "excerpts": [
     "2. 장학금액 : 1인 5,000,000원",
@@ -25568,7 +25586,15 @@
     "upTo": true,
     "raw": "2. 장학금액 : 연구별 최대 250만원의 개발비 지원 가. 활동비, 솔루션 제작비, 현장 전문가 멘토링, 전문 파트너 기관 교육 지원"
    },
-   "amountFrom": "공고 원문"
+   "amountFrom": "공고 원문",
+   "eligibilityLines": [
+    "3. 자격 기준",
+    "가. 2027년 1월 1일 기준 대학교 4학기 이상을 수료한 재학생·휴학생 및 졸업예정자",
+    "(2027년 8월 졸업 예정자 지원 가능)",
+    "나. 약 9개월(2027년 1월 ~ 9월) 동안 진행되는 교육과 팀활동에 성실히 참여할 수 있는 자",
+    "1) 모든 과정은 오프라인으로 진행되며(정규 일정 토 10:00 ~ 18:00, 1~2월 연구준비 일부 수요일), 전 단계에 원활히 활동 가능한 자만 지원 가능",
+    "2) 오리엔테이션 워크숍(2027. 1. 13.(수) ~ 1. 16.(토), 3박 4일) 모두 참여 가능한 자"
+   ]
   },
   {
    "id": "auto-notice7doarticleno896512",
@@ -28229,7 +28255,17 @@
     "max": 500000,
     "raw": "2. 장학금액 : 인당 50만원 (※ 생활비성 장학금) ※ 금학기 타 교외장학재단으로 생활비성 장학금 수혜 이력이 있는 학생의 경우, 선발에서 제외될 수 있음"
    },
-   "amountFrom": "공고 원문"
+   "amountFrom": "공고 원문",
+   "eligibilityLines": [
+    "3. 자격 기준",
+    "가. 2026-2학기 정규 등록자",
+    "※ 부분등록, 초과학기, 휴학생 지원 불가",
+    "나. 직전 정규 학기 성적 4.0 이상",
+    "다. 2026-2학기 한국장학재단 학자금 지원구간 3구간 이하",
+    "※ 2026-2학기 학자금 지원구간 미산정자 지원 불가",
+    "라. 장학금 전달식 참석 가능한 자(2026. 12. 17. (목) 15:00, 라마다송도호텔)",
+    "마. 2026-2학기 타 교외장학재단으로 생활비성 장학금 수혜 및 추천 이력이 없는 자"
+   ]
   },
   {
    "id": "auto-krbbskr846310artclviewdo",
@@ -30638,6 +30674,11 @@
      "school": "고려대학교",
      "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTYlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
      "id": "notice:https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MTYlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg=="
+    },
+    {
+     "school": "이화여자대학교",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368783&article.offset=0&articleLimit=10",
+     "id": "notice:https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?articleno=368783"
     }
    ],
    "scopeFrom": "같은 사업이 서울대학교 게시판에도 올라옴(자동) — 서울대학교 게시판 https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=448",
@@ -32631,6 +32672,79 @@
     "raw": "1. 장학금: 등록금 전액 정규학기 내 졸업 시까지 등록금 전액 2. 학교 추천인원: 8명(2배수) 재단 최종 선발인원 4명 지원자가 많을 경우 제출된 서류를 심사하여 학생지원팀에서 추천 대상 선발"
    },
    "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-181bnum5233cate0qidx5233",
+   "name": "반도체소부장혁신융합사업단 1차 MD성적우수장학금 신청안내[12.29.(화)~1.3.(일)]",
+   "boardTitle": "반도체소부장혁신융합사업단 1차 MD성적우수장학금 신청안내[12.29.(화)~1.3.(일)]",
+   "type": "교외",
+   "kindEvidence": [
+    "접수 이메일 도메인 seoultech.ac.kr (학교)"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2026-12-28",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-03",
+   "deadlineFrom": "공고 원문 · - 2026학년도 겨울 계절학기 타 대학 학점교류 수강을 통해 MD 이수 요건을 충족할 예정인 학생 및 2027년 MD 신청 예정인 학생 (신청기간 27.01.06~08. 서울과학기술대학교 학사공지 참고) 2. 신청기간: 2026. 12. 29.(화) ~ 2027. 1. 3.(일) 23:59까지",
+   "period": "접수 ~2027-01-03",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울과학기술대학교"
+   },
+   "documents": [
+    "장학금 서류 취합 양식(별첨자료)",
+    "재학증명서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2026-12-28 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2026-12-28",
+   "attachments": [
+    {
+     "name": "26년 2학기 1차 성적우수장학금 신청 안내문 hwp.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=C3322520A842441B94451B850B9F797C_.pdf&ogrfname=26%EB%85%84+2%ED%95%99%EA%B8%B0+1%EC%B0%A8+%EC%84%B1%EC%A0%81%EC%9A%B0%EC%88%98%EC%9E%A5%ED%95%99%EA%B8%88+%EC%8B%A0%EC%B2%AD+%EC%95%88%EB%82%B4%EB%AC%B8+hwp.pdf"
+    },
+    {
+     "name": "26년 2학기 1차 성적우수장학금 신청 안내문 hwp.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=3B1608F7E97F44008F2B06F039B68FE9_.hwp&ogrfname=26%EB%85%84+2%ED%95%99%EA%B8%B0+1%EC%B0%A8+%EC%84%B1%EC%A0%81%EC%9A%B0%EC%88%98%EC%9E%A5%ED%95%99%EA%B8%88+%EC%8B%A0%EC%B2%AD+%EC%95%88%EB%82%B4%EB%AC%B8+hwp.hwp"
+    },
+    {
+     "name": "26년 2학기 이수사정신청서 및 신청서류 취합 양식.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=B238145DA5584C1CAFE5F73EB97ED199_.hwp&ogrfname=26%EB%85%84+2%ED%95%99%EA%B8%B0+%EC%9D%B4%EC%88%98%EC%82%AC%EC%A0%95%EC%8B%A0%EC%B2%AD%EC%84%9C+%EB%B0%8F+%EC%8B%A0%EC%B2%AD%EC%84%9C%EB%A5%98+%EC%B7%A8%ED%95%A9+%EC%96%91%EC%8B%9D.hwp"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899181&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "sourceKind": "auto",
+   "applyEmail": "semicoss@seoultech.ac.kr",
+   "applyEmailSource": "3. 신청방법: semicoss@seoultech.ac.kr 으로 제출서류 첨부하여 메일 전송",
+   "applyEmailFrom": "공고 원문",
+   "openDate": "2026-12-29",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "1. 지원자격:",
+    "- 2025학년도 2학기부터 2026학년도 2학기까지 동일 MD 과정 내 3개 교과목(9학점) 이상 을 이수한 학생",
+    "- 현재 기준 해당 MD 과정의 이수신청을 완료한 학생",
+    "- 장학금 지급 기준에 따른 3과목 환산 평균점수가 80점 이상인 학생",
+    "※ 하나의 마이크로디그리 과정에 대한 성적우수장학금은 1회만 지급되며, 동일 MD 과정(예: 초급)으로 성적우수장학금을 수령한 이력이 있는 경우 중복 신청 및 지급이 불가합니다.",
+    "※ 아래에 해당하는 학생은 금번 신청 대상에서 제외 되며, 2차 성적우수장학금 신청에 대한 내용은 추후 공지 예정.",
+    "- 2026학년도 겨울 계절학기 타 대학 학점교류 수강을 통해 MD 이수 요건을 충족할 예정인 학생 및 2027년 MD 신청 예정인 학생 (신청기간 27.01.06~08. 서울과학기술대학교 학사공지 참고)"
+   ],
+   "excerpts": [
+    "- 2026학년도 겨울 계절학기 타 대학 학점교류 수강을 통해 MD 이수 요건을 충족할 예정인 학생 및 2027년 MD 신청 예정인 학생 (신청기간 27.01.06~08.",
+    "2. 신청기간: 2026. 12. 29.(화) ~ 2027. 1. 3.(일) 23:59까지",
+    "3. 신청방법: semicoss@seoultech.ac.kr 으로 제출서류 첨부하여 메일 전송"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "exclusivity": {
+    "kind": "forbidden",
+    "scope": "narrow",
+    "raw": "※ 하나의 마이크로디그리 과정에 대한 성적우수장학금은 1회만 지급되며, 동일 MD 과정(예: 초급)으로 성적우수장학금을 수령한 이력이 있는 경우 중복 신청 및 지급이 불가합니다."
+   },
+   "exclusivityFrom": "공고 원문"
   }
  ]
 }
