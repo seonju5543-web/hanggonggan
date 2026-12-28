@@ -1,7 +1,28 @@
 {
  "school": "광운대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
+  {
+   "title": "[외부] [재단법인충남평생교육진흥원] 2027년도 충남학사관(서울) 입사생 모집",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53923&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-28",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-28",
+   "desc": "1. 서울학사관 위치 : 서울특별시 구로구 경인로 23 길 21( 오류동 25-10)"
+  },
+  {
+   "title": "[학사] 학부 수강신청 프로그램 해외 접속 차단 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53921&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "postedAt": "2026-12-27",
+   "kind": "학사",
+   "school": "광운대학교",
+   "campus": "",
+   "src": "b09cb042",
+   "foundAt": "2026-12-28",
+   "desc": "1 . 최근 해외발 해킹 시도가 급증함에 따라 , 안정적이고 안전한 수강신청을 위해 수강신청 프로그램의 해외 접속을 아래와 같이 차단하오니 양지하여 주시기 바랍니다 ."
+  },
   {
    "title": "[일반] 네트워크 및 정보시스템 복구 안내",
    "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53920&tpage=1&searchKey=1&searchVal=&srCategoryId=",
@@ -395,28 +416,6 @@
    "src": "b09cb042",
    "foundAt": "2026-12-10",
    "thumb": "data/news/img/4cb937ce6d00a4a7.webp"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(관리처 시설안전관리팀)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53835&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-10",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-10",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 영선 및 미화용역 관리, 업무용 차량 운행 등 지원 자격"
-  },
-  {
-   "title": "[일반] 기간제 계약직원 채용 공고(입학처 입학사정관실)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53834&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "postedAt": "2026-12-10",
-   "kind": "채용",
-   "school": "광운대학교",
-   "campus": "",
-   "src": "b09cb042",
-   "foundAt": "2026-12-10",
-   "desc": "채용 부서 모집인원 1. 지원 자격 및 우대사항 담당업무 대학 입학사정관 업무 등 지원 자격"
   }
  ]
 }

@@ -1,7 +1,27 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
+  {
+   "title": "[취업정보] [이카운트]부산·경남 신입 영업담당자 채용(~1.5.(화)까지)",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71430",
+   "postedAt": "2026-12-28",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "[취업정보] [(주)한주]운송차량 계근 및 입·출차 관리채용(~12.28....",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71429",
+   "postedAt": "2026-12-28",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-28"
+  },
   {
    "title": "[채용공고] 2026년도 제15회 계약직원 경력경쟁채용 서류전형 합격자 및...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71423",
@@ -389,25 +409,6 @@
    "src": "b7347301",
    "foundAt": "2026-12-11",
    "thumb": "data/news/img/8672e612df6ad83f.webp"
-  },
-  {
-   "title": "[채용공고] 2026년도 제2회 전남대학교 패키지 지원대학(AI거점대학) ...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71294",
-   "postedAt": "2026-12-11",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-11"
-  },
-  {
-   "title": "[대학생활] 2026학년도 2학기 전대신문 수습기자 모집 안내",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71293",
-   "postedAt": "2026-12-11",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-11"
   }
  ]
 }

@@ -1,7 +1,18 @@
 {
  "school": "인하대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
+  {
+   "title": "[연수구 어린이·사회복지급식관리지원센터] 직원(육아휴직 대체팀장) 채용 공고",
+   "url": "https://www.inha.ac.kr/bbs/kr/8/46572/artclView.do",
+   "postedAt": "2026-12-28",
+   "kind": "채용",
+   "school": "인하대학교",
+   "campus": "",
+   "src": "f4141706",
+   "foundAt": "2026-12-28",
+   "desc": "연수구청으로부터 인하대학교 산학협력단이 수탁 운영 중에 있는 「 연수구 어린이 · 사회복지급식관리지원센터 」 에서 아래와 같이 직원 ( 육아휴직 대체팀장 ) 을 모집합니다 . 연수구 어린이 ·…"
+  },
   {
    "title": "[SW중심대학사업단] 2027 DEQ 지도사 자격증 취득 지원 프로그램(1차) 참여 신청 (1/7~1/13)",
    "url": "https://www.inha.ac.kr/bbs/kr/8/46569/artclView.do",
@@ -426,17 +437,6 @@
    "src": "f4141706",
    "foundAt": "2026-12-08",
    "thumb": "data/news/img/94adc450d14ad2a9.webp"
-  },
-  {
-   "title": "실감 3면 콘텐츠 및 MR/VR 체험Day 안내 [12.10(목) 오후 3시~4시]",
-   "url": "https://www.inha.ac.kr/bbs/kr/8/46371/artclView.do",
-   "postedAt": "2026-12-08",
-   "school": "인하대학교",
-   "campus": "",
-   "src": "f4141706",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/490f486229fce98c.webp",
-   "desc": "안녕하세요 원격교육지원센터입니다. 여러분의 많은 관심과 참여 바랍니다. 1. 대상 : 인하대학교 구성원 (외국인인 경우 한국어 의사소통 가능자)"
   }
  ]
 }

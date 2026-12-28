@@ -1,7 +1,19 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
+  {
+   "title": "[교수학습개발원] 2027학년도 AI기반 기초과목 진단 및 맞춤형 학습 프로그램(1차) 참여자 추가 모집(~1/10)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279173&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-28",
+   "kind": "채용",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-28",
+   "thumb": "data/news/img/0a6dd356e0d63eba.webp",
+   "desc": "여러분, 안녕하세요. AI기반 기초과목 진단 및 맞춤형 학습이란 AI를 통해 기초과목에 대한 역량을 진단하고, 역량 향상을 위한 추천 문제, 개념 학습 영상 등을 제공하는 가톨릭대학교 학생 맞춤형 인공지능 온라인…"
+  },
   {
    "title": "[시설건축팀] 김수환관 2층 방역 실시 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279162&article.offset=0&articleLimit=10",
@@ -418,16 +430,6 @@
    "campus": "",
    "src": "5d85d287",
    "foundAt": "2026-12-01"
-  },
-  {
-   "title": "[시설건축팀] 김수환관 3층 긴급 방역 실시에 따른 협조요청",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278400&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-01",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-12-01",
-   "desc": "김수환관 3층 긴급 방역 관련 안내 1. 최근 김수환관 1층과 3층에서 보행해충(바퀴벌레)가 자주 발견되어 아래의 내용으로 긴급 방역을 진행하고자 하오니 구성원 여러분들의 협조를 부탁드립니다."
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "school": "상명대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
   {
    "title": "무용예술전공 김지안 교수, 2026 한국무용학회 학술대상 '최청자 학술상' 수상",
@@ -253,28 +253,6 @@
    "foundAt": "2026-12-01",
    "thumb": "data/news/img/39d6d29d0c181e1c.webp",
    "desc": "우리 대학은 지난 18일 서울캠퍼스 미래산학관(K관) 1층 앵커라운지에서 '2026 앵커X산학 네트워킹 데이'를 개최하고 성황리에 마무리했다."
-  },
-  {
-   "title": "상명대 충남앵커사업단, '안서 유니브시티 영상 콘텐츠 공모전' 성료",
-   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770737&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-27",
-   "school": "상명대학교",
-   "campus": "",
-   "src": "f8a29ec6",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/1db4eb7c0875137e.webp",
-   "desc": "상명대학교 충남앵커사업단은 안서동의 지역적 특성과 청년 문화를 영상 콘텐츠로 발굴하고 지역 문화예술 자원의 가치를 확산하기 위해 「안서 유니브시티 영상 콘텐츠 공모전」을 운영했다고 밝혔다."
-  },
-  {
-   "title": "상명대, 연극 『굿닥터』로 안서동 청년문화 활성화 나선다",
-   "url": "https://www.smu.ac.kr/webzine/today.do?mode=view&articleNo=770729&article.offset=0&articleLimit=10",
-   "postedAt": "2026-11-27",
-   "school": "상명대학교",
-   "campus": "",
-   "src": "f8a29ec6",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/66d0db618ef60225.webp",
-   "desc": "상명대학교는 오는 11월 29일부터 12월 1일까지 3일간 천안캠퍼스 계당관 중극장에서 「제2회 안서 유니브시티 청년 공연제」의 일환으로 연극 『굿닥터』를 선보인다."
   }
  ]
 }
