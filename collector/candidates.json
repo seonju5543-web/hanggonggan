@@ -1,8 +1,137 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-28",
- "count": 1418,
+ "count": 1429,
  "items": [
+  {
+   "title": "2026학년도 동계방학 국가근로장학생 교육자료 안내",
+   "url": "https://onestop.pusan.ac.kr/page?menuCD=000000000000062&mode=DETAIL&seq=712",
+   "attachments": [
+    {
+     "name": "국가근로장학생 교육자료(동계방학).pdf",
+     "url": "https://onestop.pusan.ac.kr/file/download.do?VTEg1Nt7uaNSGund7wnn56oQabNzne0skRgW71P3Oo22QG9zxHHoDDvopOU2GKoyS4RBqqwHwKd/y70noNlf4w=="
+    }
+   ],
+   "deadlineHint": null,
+   "school": "부산대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "학자금 중복지원, 미리 확인하고 예방하세요!",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30305&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "2027년 협성문화재단 2027년 부산·울산·경남지역 고교출신 대학생 협성장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30385&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "2027년 협성문화재단 건설노동자 자녀 협성장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30386&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%EB%85%84%20%EC%A0%9C14%ED%9A%8C%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C",
+   "attachments": [
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28625')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28623')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28619')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28614')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28608')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28605')"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "2026학년도 2학기 국가장학금(Ⅰ유형) 및 중앙사랑 장학금 지급기준 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/view.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2&nttId=30330",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "삼성꿈장학재단 글로벌 희망장학금 장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/view.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2&nttId=30338",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "2027학년도 1학기 국가장학금 및 사전장학 1차 신청 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/view.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2&nttId=30349",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "(통합) 2027학년도 1학기 1차 국가근로장학금 신청 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/view.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2&nttId=30355",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "[교외-1/20]2027년 종근당고촌재단 생활비 장학생 모집 공고(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MzclMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": "접수기간 : '26. 12. 22(화) 09:00 ~ '27. 1. 20(수) 15:00까지 나. 접수방법 : 종근당고촌재단 홈페이지 내 온라인",
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "[교외-1/15]2027년 우양재단 신규 장학생(마루ㆍ나래ㆍ다솜) 모집 안내(재단지원)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5NDElMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": "접수기한 : 2027 년 1 월 15 일 ( 금 ) 까지 라 . 제출 및 구비서류 (26 년 12 월 1 일 이후 발급본 ) ① 장학금신청서 +",
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
   {
    "title": "[서울][교내] 2026-2학기 서울캠퍼스 면학장학금 지급 안내",
    "url": "https://dep.hufs.ac.kr/bbs/student/2431/277162/artclView.do",
