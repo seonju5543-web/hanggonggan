@@ -2,14 +2,6 @@
  "_comment": "등록 뒤 마감 경과로 뺀 로봇 등록분의 사업(지난 회차) — 같은 사업 글은 새로 등록하지 않고 컨펌 대기로 내린다(collector/past-rounds.mjs). 뺀 날부터 60일 뒤 지운다. 로봇이 쓴다 · 손으로 고치지 말 것.",
  "items": [
   {
-   "id": "auto-nuid100nttid30130ptabno5",
-   "name": "2026-2학기 중소기업 취업연계 장학금(희망사다리Ⅰ유형) 신규장학생 신청 안내",
-   "school": "중앙대학교",
-   "deadline": "2026-09-18",
-   "url": "https://www.cau.ac.kr/cms/FR_CON/view.do?contents_no=5&menu_id=100&nttid=30130&p_tab_no=5",
-   "droppedAt": "2026-10-29"
-  },
-  {
    "id": "auto-0713no2515412sitedvscdkr",
    "name": "2026년도 대전광역시 서구인재육성장학재단 장학생 선발 안내",
    "school": "충남대학교",

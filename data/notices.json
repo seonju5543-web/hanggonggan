@@ -1,6 +1,42 @@
 {
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "2027학년도 1학기 대학원 선한인재장학금 신청 안내(학자금지원구간 산정 필수)",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=456",
+   "attachments": [
+    {
+     "name": "★2027학년도-1학기-대학원-선한인재장학금-신청안내학생안내용_최종.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=456&action=kboard_file_download&kboard-file-download-nonce=e852da28db&file=file1"
+    }
+   ],
+   "deadlineHint": "신청기간 2027.1.1.( 금 ) ~ 1.25.( 월 ) ※ 신입생 포함(해당 기간 이후에도 신청은 가능하나, 학자금 지원구간 산정 지연 등으",
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-28",
+   "bodyDeadline": "2027-01-25",
+   "bodyDeadlineText": "신청기간 2027.1.1.( 금 ) ~ 1.25.( 월 )"
+  },
+  {
+   "title": "2027학년도 1학기 학자금대출 신청 안내",
+   "url": "https://www.hongik.ac.kr/kr/education/notice-undergrad.do?mode=view&articleNo=162043&article.offset=0&articleLimit=10&srCategoryId=24&srSearchKey=article_title&noCat=24",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "홍익대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "[이한열장학회] 2027년도 이한열장학생 선발",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=162014&noCat=501",
+   "attachments": [],
+   "deadlineHint": "신청 기간 : 2026년 12월 28일(월) ~2027년 1월 10일(일) 자정까지 6. 심사 절차 1) 서류심사 결과 발표: 2027년 1월",
+   "school": "홍익대학교",
+   "campus": "",
+   "foundAt": "2026-12-28",
+   "bodyDeadline": "2027-01-10",
+   "bodyDeadlineText": "3) 재학증명서 각 1통(1차 서류심사 합격자에 한함, 면접 시 제출) 5. 신청 기간 : 2026년 12월 28일(월) ~2027년 1월 10일(일) 자정까지"
+  },
   {
    "title": "[학생복지팀(천안)] 한국장학재단 2027학년도 1학기 학자금대출",
    "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771446&article.offset=0&articleLimit=10",
@@ -6762,26 +6798,6 @@
    "bodyDeadlineText": "※ 희망나눔장학금 대상자(소득분위 0~8분위 이내)는 국가장학금 신청 필수 2. 신청기간: ~ 2027. 1. 18.(월 )까지"
   },
   {
-   "title": "2027년도 협성문화재단 장학생 모집 안내",
-   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=442",
-   "attachments": [
-    {
-     "name": "붙임12027-부산울산경남지역-고교-출신-협성장학생-선발계획안.pdf",
-     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=442&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file1"
-    },
-    {
-     "name": "붙임1-12027-건설노동자-자녀-협성장학생-선발계획안.pdf",
-     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=442&action=kboard_file_download&kboard-file-download-nonce=6ade95dabe&file=file2"
-    }
-   ],
-   "deadlineHint": "접수 기간: 2026년 12월 14일(월) ~ 2027년 1월 4일(월) ▶ 서류합격자 발표 - 2027년 1월 25일(월) ▸재단 홈페이지 게",
-   "school": "서울대학교",
-   "campus": "",
-   "foundAt": "2026-12-07",
-   "bodyDeadline": "2027-01-04",
-   "bodyDeadlineText": "3. 지원 내용: 등록금 및 매 학기 학습보조금(생활비) 50만원 4. 접수 기간: 2026년 12월 14일(월) ~ 2027년 1월 4일(월)"
-  },
-  {
    "title": "[교외][생활비] 2026학년도 2학기 OK배정장학재단 (2026. 12. 7. ~ 2027. 1. 11.)",
    "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1214043/artclView.do",
    "attachments": [
@@ -9516,15 +9532,6 @@
    "foundAt": "2026-11-11"
   },
   {
-   "title": "[한국고등교육재단] 문우림 제6기 장학생 선발",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160204&noCat=501",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-11-10"
-  },
-  {
    "title": "2026-2 성적향상장학금 선발결과 안내",
    "url": "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=view&articleNo=896032&article.offset=0&articleLimit=10",
    "attachments": [],
@@ -9556,22 +9563,6 @@
    "foundAt": "2026-11-10",
    "bodyDeadline": "2027-01-15",
    "bodyDeadlineText": "[교외] 2027-2028 이스라엘 정부초청 장학생 선발(~1/15)"
-  },
-  {
-   "title": "[관정재단] 2027년도 관정재단 학부장학생 선발 (대학 추천)",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160166&noCat=501",
-   "attachments": [
-    {
-     "name": "대학추천지원서(대학추천).hwpx",
-     "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=download&articleNo=160166&attachNo=93865"
-    }
-   ],
-   "deadlineHint": "마감일 : 2026.11.20.(금) 2027년도 관정재단 학부장학생 선발 □ 대상 5학기(3학년 1학기) 진학 예정자 (* 2027-1학기 휴",
-   "school": "홍익대학교",
-   "campus": "",
-   "foundAt": "2026-11-09",
-   "bodyDeadline": "2026-11-20",
-   "bodyDeadlineText": "- 차상위 본인부담경감 대상자 증명서 ㅇ 신청마감일 : 2026.11.20.(금)"
   },
   {
    "title": "2027년도 (재)전기공사공제조합장학회 제22기 장학생 선발 안내",
