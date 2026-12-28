@@ -709,8 +709,8 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-17",
-  "lastAt": "2026-12-22",
-  "tries": 3,
+  "lastAt": "2026-12-29",
+  "tries": 4,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
   "checks": {
@@ -718,7 +718,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-29"
+  "nextAt": "2027-01-05"
  },
  "kosaf|2700838002|board:https://www.woonkyung.or.kr/blog/categories/program1": {
   "ds": "kosaf",
@@ -1148,5 +1148,27 @@
   },
   "round": "2026-11-27",
   "nextAt": "2026-12-07"
+ },
+ "notices|https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%EB%85%84%20%EC%A0%9C14%ED%9A%8C%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C|https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30400&pageNo=1": {
+  "ds": "notices",
+  "key": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%EB%85%84%20%EC%A0%9C14%ED%9A%8C%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C",
+  "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30400&pageNo=1",
+  "source": "twin",
+  "by": "로봇(같은 사이트·같은 제목 — 수집 검수 후보)",
+  "title": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+  "firstAt": "2026-12-29",
+  "lastAt": "2026-12-29",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok"
+  },
+  "decidedAt": "2026-12-29",
+  "verifiedAt": "2026-12-29"
  }
 }
