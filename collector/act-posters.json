@@ -3120,6 +3120,20 @@
    "school": "1365.go.kr",
    "none": "글에 그림이 없음",
    "v": 2
+  },
+  "api-vol1365-3534443": {
+   "at": "2026-12-28",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1iuqcx2": {
+   "at": "2026-12-28",
+   "school": "www.sookmyung.ac.kr",
+   "file": "data/act-posters/da6028a42d0c9b87.webp",
+   "src": "https://www.sookmyung.ac.kr/_attach/sookmyung/editor-image/2026/12/rhWfRjnENkctpkPTtyuPVovEDp.png",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -4633,6 +4647,20 @@
    ],
    "https://www.nts.go.kr/images/web/nts/layout/wa_mark.png": [
     "act-18c9zag"
+   ]
+  },
+  "www.sookmyung.ac.kr": {
+   "https://www.sookmyung.ac.kr/_attach/sookmyung/editor-image/2026/12/rhWfRjnENkctpkPTtyuPVovEDp.png": [
+    "act-1iuqcx2"
+   ],
+   "https://www.sookmyung.ac.kr/_attach/sookmyung/editor-image/2026/12/BlqYEBkOEPjEtTnEaJKQbrzgnk.png": [
+    "act-1iuqcx2"
+   ],
+   "https://www.sookmyung.ac.kr/_attach/sookmyung/editor-image/2026/12/BkesFWoYYqzfCIlKYttLiZhjfs.png": [
+    "act-1iuqcx2"
+   ],
+   "https://www.sookmyung.ac.kr/cms/etcResourceDown.do?site=%24cms%24PoZwFghgTgpkA&key=%24cms%24GYFwtANg9g5lYHcB0BnAbjIA": [
+    "act-1iuqcx2"
    ]
   }
  },

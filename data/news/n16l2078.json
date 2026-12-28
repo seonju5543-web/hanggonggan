@@ -1,6 +1,6 @@
 {
  "school": "충북대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
   {
    "title": "[연구진흥과]충북대학교 교육공무원(조교) 신규 채용 '부서 면접 심사' 안내",
@@ -402,27 +402,6 @@
    "foundAt": "2026-12-01",
    "thumb": "data/news/img/b0128a36a437b6cd.webp",
    "desc": "> 잇츠미 어플리케이션을 통해 사전 신청(600명 선착순) < 2. 장소: 제1학생회관 1층 한빛식당"
-  },
-  {
-   "title": "2027학년도 대학 편입학 모집요강 공지",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171959&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-27",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-27"
-  },
-  {
-   "title": "성공적인 학기 마무리, 도서관 정기교육으로 새로운 지식을 만나보세요.",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171957&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-27",
-   "kind": "생활",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-11-27",
-   "thumb": "data/news/img/b3c6788eabc01f2a.webp",
-   "desc": "2026년 한 해를 마무리하고 다가오는 방학을 알차게 준비할 수 있도록 도서관에서 12월 정기교육을 마련했습니다."
   }
  ]
 }

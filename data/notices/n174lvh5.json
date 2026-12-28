@@ -1,7 +1,21 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "[성심동문장학재단] 2027학년도 1학기 동문 장학금 신청 안내(~2/2)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279169&article.offset=0&articleLimit=10&srCategoryId=22",
+   "attachments": [
+    {
+     "name": "장학금 신청서(이름).hwp",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=279169&attachNo=228734"
+    }
+   ],
+   "deadlineHint": "신청 기간 2027년 1월 5일(화) ~ 2027년 2월 2일(월), 4주간 ※ 기간 외 접수의 경우, 선발 대상에서 제외됩니다. 2. 신청 자",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
   {
    "title": "[학생지원팀] 2027년 인천공항 가치점프 7기 대학생 교육봉사자(장학샘) 모집 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279160&article.offset=0&articleLimit=10&srCategoryId=22",

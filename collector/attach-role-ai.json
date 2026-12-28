@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -1467,6 +1467,56 @@
      "role": "form",
      "formStart": "",
      "why": "학생이 직접 작성하는 자기소개서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-181bnum5233cate0qidx5233": {
+   "at": "2026-12-28",
+   "docs": [
+    {
+     "file": "form-1f52q1-2.hwp",
+     "attach": "26년 2학기 1차 성적우수장학금 신청 안내문 hwp.hwp",
+     "hash": "4a4501e4185a68c8",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·신청방법·금액·성적 산출기준 등을 담은 공고 안내문입니다."
+    },
+    {
+     "file": "form-1f52q1-3.hwp",
+     "attach": "26년 2학기 이수사정신청서 및 신청서류 취합 양식.hwp",
+     "hash": "d26d5195379dea12",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 이수사정신청서, 신분증·통장사본 첨부철, 개인정보 수집·이용 동의서 서식입니다."
+    },
+    {
+     "file": "elig-1f52q1-1.pdf",
+     "attach": null,
+     "hash": "46badd8b7fbf986d",
+     "role": "content",
+     "formStart": "",
+     "why": "공고 안내문 PDF를 글자 인식한 것으로 일부 글자가 깨졌지만 같은 공고 내용입니다."
+    }
+   ]
+  },
+  "auto-enoticedoarticleno771431": {
+   "at": "2026-12-28",
+   "docs": [
+    {
+     "file": "form-omc5e3-2.hwpx",
+     "attach": "창업장학금 신청서 및 개인정보 수집·이용 동의서.hwpx",
+     "hash": "129f980ea59c2c38",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성하는 창업장학금 신청서와 개인정보 수집·이용 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-omc5e3-1.pdf",
+     "attach": null,
+     "hash": "89786b2d8b6a337c",
+     "role": "mixed",
+     "formStart": "[붙임 1]",
+     "why": "선발 안내문 뒤에 학생이 작성하는 신청서와 개인정보 동의서 서식이 함께 붙어 있습니다."
     }
    ]
   }

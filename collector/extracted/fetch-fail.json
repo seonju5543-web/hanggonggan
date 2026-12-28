@@ -66,15 +66,15 @@
   "n": 1
  },
  "auto-bbssc58945043artclviewdo|본문이미지-1240x1754.jpg": {
-  "at": "2026-12-25",
+  "at": "2026-12-28",
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.yonsei.ac.kr/CrossEditor/binary/images/000020/%ED%8F%AC%EC%8A%A4%ED%84%B0_%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80_%EA%B2%8C%EC%8B%9C.jpg",
-  "n": 1
+  "n": 2
  },
  "auto-bbssc58945047artclviewdo|본문이미지-480x480.png": {
-  "at": "2026-12-25",
+  "at": "2026-12-28",
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.yonsei.ac.kr/CrossEditor/binary/images/000020/20261218114501720_1ZXT5D6T.png",
-  "n": 1
+  "n": 2
  }
 }

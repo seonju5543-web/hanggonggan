@@ -1,7 +1,63 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
+  {
+   "title": "2026학년도 동계 방학 데이터 분석 자기주도 프로그램 운영 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221544/detailView.do",
+   "postedAt": "2026-12-28",
+   "postId": "221544",
+   "kind": "생활",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "[법정의무교육] 2026년 LMS 폭력예방교육 이수 재안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221543/detailView.do",
+   "postedAt": "2026-12-28",
+   "postId": "221543",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-28",
+   "desc": "폭력예방교육은 법정의무교육으로 교내 구성원은 매년 1회 이상 교육을 이수 해야 합니다. [폭력예방교육 의무화 제도] 주요 내용"
+  },
+  {
+   "title": "2027학년도 1학기 등록 일정 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221521/detailView.do",
+   "postedAt": "2026-12-28",
+   "postId": "221521",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-28",
+   "desc": "사무국 재무과 2027학년도 1학기 신입생(입학생) 및 재(복)학생 등록 일정을 붙임과 같이 알려드립니다."
+  },
+  {
+   "title": "[글로컬대학사업] 2026학년도 2학기 디지털역량교육인증제 신청 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221520/detailView.do",
+   "postedAt": "2026-12-28",
+   "postId": "221520",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-28",
+   "thumb": "data/news/img/f2e00de9ba0ad5ae.webp",
+   "desc": "교육혁신본부 미래교육부 ■ 디지털역량교육인증제: AI·SW교양과목이수 및 자격증 취득 기준 충족 시 학생의 sw역량을 인정하는 제도"
+  },
+  {
+   "title": "(졸-Up 프로그램) 걱정 말아요! 취업실패 원인 진단 컨설팅 참여자 추가모집",
+   "url": "https://www.jbnu.ac.kr/web/Board/221517/detailView.do",
+   "postedAt": "2026-12-28",
+   "postId": "221517",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-28",
+   "thumb": "data/news/img/a0049f8a855b8e2a.webp"
+  },
   {
    "title": "[행복드림] 1월 심리검사(인성검사) 신청 안내",
    "url": "https://www.jbnu.ac.kr/web/Board/221435/detailView.do",
@@ -128,8 +184,7 @@
    "school": "전북대학교",
    "campus": "",
    "src": "e41d3fac",
-   "foundAt": "2026-12-21",
-   "thumb": "data/news/img/bf4ce8f750c3822d.webp"
+   "foundAt": "2026-12-21"
   },
   {
    "title": "[평생교육원] 찾아가는 평생교육강좌 수강생 모집(2026-겨울학기 1~2월)",
@@ -410,63 +465,6 @@
    "src": "e41d3fac",
    "foundAt": "2026-12-14",
    "desc": "[2027학년도 전기 2차 전북대 대학원 외국인 특별전형 면접일정 안내] 2027학년도 전기 2차 외국인 특별전형 면접일정을 아래와 같이 안내드립니다."
-  },
-  {
-   "title": "<2026학년도 2학기 큰사람프로젝트 포인트 마감 안내(~12.18.(금) 15:00까지)>",
-   "url": "https://www.jbnu.ac.kr/web/Board/221029/detailView.do",
-   "postedAt": "2026-12-14",
-   "postId": "221029",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-14",
-   "desc": "- 2 학기 포인트 신청마감 : 12.18.( 금 ) 15:00 - 2 학기 장학생 선발일시 : 12.22.( 화 ) 10:00"
-  },
-  {
-   "title": "(졸-Up 프로그램) 걱정 말아요! 취업실패 원인 진단 컨설팅 참여자 추가모집",
-   "url": "https://www.jbnu.ac.kr/web/Board/221026/detailView.do",
-   "postedAt": "2026-12-14",
-   "postId": "221026",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-14",
-   "thumb": "data/news/img/2fa92a6a5593f387.webp"
-  },
-  {
-   "title": "2026학년도 전기(2027년 2월 졸업) 일반대학원 석·박사 학위논문 및 심사 결과보고서 제출 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220972/detailView.do",
-   "postedAt": "2026-12-11",
-   "postId": "220972",
-   "kind": "학사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-11",
-   "desc": "대학원 대학원혁신부 2026 학년도 전기 (2027.2.22. 졸업예정자 ) 일반대학원 석 · 박사학위 논문심사 결과보고 일정 을 다음과 같이 안내하오니 기한 내에 해당 서류 ([ 붙임 1] 참고 ) 를 제출하여…"
-  },
-  {
-   "title": "[중앙도서관] 인문·예술 융합 전시 「꽃 피는 소리, 관조의 미학」 개최 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/220929/detailView.do",
-   "postedAt": "2026-12-10",
-   "postId": "220929",
-   "kind": "행사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "desc": "중앙도서관에서는 글로컬대학사업의 일환으로 고하 최승범 시인의 문학과 지역 청년작가의 회화가 어우러지는 인문·예술 융합 전시를 개최하오니 많은 관심과 관람 바랍니다."
-  },
-  {
-   "title": "[해외파견] 2026-동계 JBNU English & AI 글로벌 챌린지 파견 프로그렘 추가 선발 안내(마지막 모집)",
-   "url": "https://www.jbnu.ac.kr/web/Board/220924/detailView.do",
-   "postedAt": "2026-12-10",
-   "postId": "220924",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-10",
-   "desc": "(어학연수 + AI 기업탐방 + AI 특강 + 문화체험) ※ 지원요건이 변경되었습니다. 확인후 지원 바랍니다. 관심있는 학우분들의 많은 지원 바랍니다."
   }
  ]
 }

@@ -367,5 +367,33 @@
  "https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%B2%AD%EB%85%84+%EC%B0%BD%EC%97%85%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%9A%B4%EC%98%81": {
   "at": "2026-12-25",
   "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517738": {
+  "at": "2026-12-27",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517765": {
+  "at": "2026-12-27",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560464": {
+  "at": "2026-12-27",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465": {
+  "at": "2026-12-27",
+  "tries": 1
+ },
+ "https://www.sookmyung.ac.kr/kr/news/event.do?mode=view&articleNo=96592&article.offset=0&articleLimit=12": {
+  "at": "2026-12-28",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3500964": {
+  "at": "2026-12-28",
+  "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3551584": {
+  "at": "2026-12-28",
+  "tries": 1
  }
 }

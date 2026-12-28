@@ -1,7 +1,42 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
+  {
+   "title": "[앵커사업단] ESG 자격교육 연계 GX 전문인력 양성교육 운영 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279214&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-28",
+   "kind": "생활",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-28",
+   "thumb": "data/news/img/f43d0d1b7c17a839.webp",
+   "desc": "기업의 GX 전문인력의 수요가 급증함에 따라 앵커사업단에서는 GX 전문인력 양성 교육을 다음과 같이 운영하고자 합니다. 관심있는 학생 여러분의 많은 참여 부탁 드립니다. 모집대상: 가톨릭대학교 재학생 30명(선착순)"
+  },
+  {
+   "title": "[학사행정팀] 2026-겨울계절학기 수업평가(성적확인 및 오류정정), 성적포기 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279187&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-28",
+   "kind": "학사",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-28",
+   "desc": "2026-겨울계절학기 수업평가 일정 및 2026-2학기 취득성적포기 신청을 안내드리오니, 기한 내 완료하여 학사관리에 불이익이 없도록 유념하시기 바랍니다."
+  },
+  {
+   "title": "[교수학습개발원] 2027학년도 AI기반 기초과목 진단 및 맞춤형 학습 프로그램(1차) 참여자 추가 모집(~1/10)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279173&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-28",
+   "kind": "채용",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-28",
+   "thumb": "data/news/img/0a6dd356e0d63eba.webp",
+   "desc": "여러분, 안녕하세요. AI기반 기초과목 진단 및 맞춤형 학습이란 AI를 통해 기초과목에 대한 역량을 진단하고, 역량 향상을 위한 추천 문제, 개념 학습 영상 등을 제공하는 가톨릭대학교 학생 맞춤형 인공지능 온라인…"
+  },
   {
    "title": "[시설건축팀] 김수환관 2층 방역 실시 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279162&article.offset=0&articleLimit=10",
@@ -397,37 +432,6 @@
    "src": "5d85d287",
    "foundAt": "2026-12-03",
    "desc": "우리 대학 학생들이 자신의 역량을 인증하고 다양한 배지를 가질 수 있는 기회를 제공합니다."
-  },
-  {
-   "title": "[중앙도서관] 2027년도 1차 1인 연구 캐럴 이용자 모집",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278428&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-02",
-   "kind": "생활",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-12-03",
-   "thumb": "data/news/img/ae9e76874d12d08e.webp"
-  },
-  {
-   "title": "[인권센터] 2026학년도 2학기 기말고사 성적확인 필수교육 '재학생 폭력예방교육' 재안내",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278398&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-01",
-   "kind": "학사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-12-01"
-  },
-  {
-   "title": "[시설건축팀] 김수환관 3층 긴급 방역 실시에 따른 협조요청",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278400&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-01",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-12-01",
-   "desc": "김수환관 3층 긴급 방역 관련 안내 1. 최근 김수환관 1층과 3층에서 보행해충(바퀴벌레)가 자주 발견되어 아래의 내용으로 긴급 방역을 진행하고자 하오니 구성원 여러분들의 협조를 부탁드립니다."
   }
  ]
 }

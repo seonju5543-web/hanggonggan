@@ -6349,7 +6349,122 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "auto-181bnum5233cate0qidx5233": {
+   "name": "반도체소부장혁신융합사업단 1차 MD성적우수장학금 신청안내[12.29.(화)~1.3.(일)]",
+   "hash": "48e0ae78ccc4f920",
+   "at": "2026-12-28",
+   "readAt": "2026-12-28",
+   "cardHash": "1fb37a5177b5739f",
+   "summary": "제외 칸 첫 줄에 붙은 2차 장학금 안내를 떼어 유의사항으로 옮기고, 80점 미만 제외·소수점 절사 산정·접수 확인의 의미를 보충했습니다.",
+   "changes": [
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "2026학년도 겨울 계절학기 타 대학 학점교류 수강을 통해 MD 이수 요건을 충족할 예정인 학생 및 2027년 MD 신청 예정인 학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "3과목 환산 평균점수가 80점 미만인 학생"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "2026학년도 겨울 계절학기 타 대학 학점교류 수강을 통해 MD 이수 요건을 충족할 예정인 학생 및 2027년 MD 신청 예정인 학생(2차 성적우수장학금은 추후 공지 예정)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "재학증명서(신청일 기준 1개월 이내 발급분)"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "재학증명서(신청일 기준 1개월 이내 발급분, PDF 파일로 제출)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "3과목 환산 평균점수는 소수점 둘째 자리 이하를 절사하여 산정합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2차 성적우수장학금 신청에 대한 내용은 추후 공지될 예정입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "접수 확인은 제출서류의 수신 여부 안내일 뿐 장학금 지급 대상 확정을 의미하지 않습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1f52q1-2.hwp",
+     "attach": "26년 2학기 1차 성적우수장학금 신청 안내문 hwp.hwp",
+     "hash": "4a4501e4185a68c8",
+     "role": "content",
+     "formStart": "",
+     "why": "지원자격·신청기간·신청방법·제출서류·지원금액·성적 산출기준을 담은 공고 안내문입니다."
+    },
+    {
+     "file": "form-1f52q1-3.hwp",
+     "attach": "26년 2학기 이수사정신청서 및 신청서류 취합 양식.hwp",
+     "hash": "d26d5195379dea12",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 내는 이수사정신청서, 신분증·통장사본 첨부철, 개인정보 수집·이용 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1f52q1-1.pdf",
+     "attach": null,
+     "hash": "46badd8b7fbf986d",
+     "role": "content",
+     "formStart": "",
+     "why": "공고 안내문 PDF를 글자 인식한 것으로 일부 글자가 깨지고 빠졌지만 같은 공고의 읽는 글입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-enoticedoarticleno771431": {
+   "name": "2026학년도 2학기 창업장학금 신청 안내",
+   "hash": "3852ca11cbe23e31",
+   "at": "2026-12-28",
+   "readAt": "2026-12-28",
+   "cardHash": "182adc7d14ac2a97",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "form-omc5e3-2.hwpx",
+     "attach": "창업장학금 신청서 및 개인정보 수집·이용 동의서.hwpx",
+     "hash": "129f980ea59c2c38",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성하는 창업장학금 신청서와 개인정보 수집·이용 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-omc5e3-1.pdf",
+     "attach": null,
+     "hash": "89786b2d8b6a337c",
+     "role": "mixed",
+     "formStart": "[붙임 1]",
+     "why": "선발 안내문 뒤에 학생이 작성하는 신청서와 개인정보 동의서 서식이 함께 붙어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-27"
+ "updatedAt": "2026-12-28"
 }

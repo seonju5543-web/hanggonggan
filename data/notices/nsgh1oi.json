@@ -1,7 +1,21 @@
 {
  "school": "서울대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "2027학년도 1학기 대학원 선한인재장학금 신청 안내(학자금지원구간 산정 필수)",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=456",
+   "attachments": [
+    {
+     "name": "★2027학년도-1학기-대학원-선한인재장학금-신청안내학생안내용_최종.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=456&action=kboard_file_download&kboard-file-download-nonce=e852da28db&file=file1"
+    }
+   ],
+   "deadlineHint": "신청기간 2027.1.1.( 금 ) ~ 1.25.( 월 ) ※ 신입생 포함(해당 기간 이후에도 신청은 가능하나, 학자금 지원구간 산정 지연 등으",
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
   {
    "title": "(~2027.02.03.) 재일한국인본국투자협회 2027년도 장학생 모집 안내",
    "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=455",

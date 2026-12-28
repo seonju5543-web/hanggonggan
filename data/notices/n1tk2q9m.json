@@ -1,7 +1,57 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "[학부] 2027학년도 제8기 더라이트핸즈 핸쏘꿈 장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368783&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027_핸쏘꿈 8기_지원구비서류모음.zip",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368783&attachNo=354518"
+    },
+    {
+     "name": "2027_핸쏘꿈 8기_Q&amp;A.jpg",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368783&attachNo=354519"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "[학부] 2027학년도 소망장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368780&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027학년도 소망장학생 모집요강 (1).hwp",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368780&attachNo=354516"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
+  {
+   "title": "[학부] KC미래장학재단 제10기 장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368773&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[붙임1] 「KC 미래장학금」 제10기 장학생 모집안내 상세안내.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368773&attachNo=354506"
+    },
+    {
+     "name": "[붙임2] 27년도_제출서류양식.hwp",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368773&attachNo=354507"
+    }
+   ],
+   "deadlineHint": "마감: 2027. 1. 4(월) 12:00 기한엄수 * 제출장소: 장학복지팀 사무실(학생문화관 203호) 붙임 : 선발안내 및 지원서식 1부 [",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-28"
+  },
   {
    "title": "[신입생] 2027학년도 학부 A이화미래인재 장학금 신청 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368672&article.offset=0&articleLimit=10",
@@ -515,20 +565,6 @@
    "school": "이화여자대학교",
    "campus": "",
    "foundAt": "2026-10-31"
-  },
-  {
-   "title": "[학부] 2027년도 해동과학문화재단 장학생 선발 안내[기간연장~11. 2(월)]",
-   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=367674&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "2027 해동장학생 신규지원(ㅇㅇ대,ㅇ학년,이름).hwp",
-     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=367674&attachNo=353735"
-    }
-   ],
-   "deadlineHint": "신청기한: 2026. 11. 2(월) 17:00 [아래 그림의 지원서 접수 10. 30은 기간 연장 전 기한이므로 무시하셔도 됩니다) 4. 신청",
-   "school": "이화여자대학교",
-   "campus": "",
-   "foundAt": "2026-10-28"
   }
  ]
 }
