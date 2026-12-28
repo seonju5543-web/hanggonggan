@@ -383,5 +383,9 @@
  "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465": {
   "at": "2026-12-27",
   "tries": 1
+ },
+ "https://www.sookmyung.ac.kr/kr/news/event.do?mode=view&articleNo=96592&article.offset=0&articleLimit=12": {
+  "at": "2026-12-28",
+  "tries": 1
  }
 }

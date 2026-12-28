@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-28",
  "items": [
   {
    "title": "[국립국제교육원] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 일정 변경 안내",
@@ -5056,7 +5056,9 @@
    "deadlineHint": "신청기간: 2026. 11. 24.(화) 09:00 ~ 2027. 1. 7.(목) 18:00 까지 ※ 주말 및 공휴일 포함 신청기간 내 24시간",
    "school": "숙명여자대학교",
    "campus": "",
-   "foundAt": "2026-12-14"
+   "foundAt": "2026-12-14",
+   "bodyDeadline": "2027-01-07",
+   "bodyDeadlineText": "2027년도 1학기 국가근로장학금 1차 신청 안내 □ 학생신청기간: 2026. 11. 24.(화) 09:00 ~ 2027. 1. 7.(목) 18:00 까지"
   },
   {
    "title": "[등록/장학] 2026학년도 2학기 화도/동해/대응 장학금 지급 (예정)안내",
@@ -10270,64 +10272,6 @@
    "foundAt": "2026-10-29",
    "bodyDeadline": "2026-11-08",
    "bodyDeadlineText": "[교내] 2026-2 11월 장학사정관장학금 신청 안내[신청기간 2026.11.01(일)~08(일)]"
-  },
-  {
-   "title": "2026년 2학기 푸른등대 기부장학금(2차) 신규장학생 신청 안내",
-   "url": "https://wise.dongguk.ac.kr/article/servicenotice/detail/520995",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "동국대학교 WISE캠퍼스",
-   "campus": "",
-   "foundAt": "2026-10-28"
-  },
-  {
-   "title": "2026-2학기 국가근로장학 동계방학 집중근로 신청 안내",
-   "url": "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=view&articleNo=895306&article.offset=0&articleLimit=10",
-   "attachments": [
-    {
-     "name": "붙임1-1. 2026년 동계방학 집중근로 희망근로지 신청 매뉴얼(홈페이지).pdf",
-     "url": "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=download&articleNo=895306&attachNo=237944"
-    },
-    {
-     "name": "붙임1-2. 2026년 동계방학 집중근로 희망근로지 신청 매뉴얼(모바일).pdf",
-     "url": "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=download&articleNo=895306&attachNo=237945"
-    }
-   ],
-   "deadlineHint": "신청기간 ◦ 2026 년 10월 3 0 일 ~ 11 월 12일 18시까지(기간 경과 후 신청이 불가하니 꼭 기간내에 신청바람) ◦ 2026년 2",
-   "school": "세종대학교",
-   "campus": "",
-   "foundAt": "2026-10-28"
-  },
-  {
-   "title": "2026학년도 교내 Pride CSU 서석장학금 장학생 선발 공고 안내",
-   "url": "https://www3.chosun.ac.kr/bbs/scho/332/282400/artclView.do",
-   "attachments": [
-    {
-     "name": "2026학년도 Pride CSU(서석) 장학생 선발계획(안).pdf",
-     "url": "https://www3.chosun.ac.kr/bbs/scho/332/379688/download.do"
-    },
-    {
-     "name": "[서식 1,2,3] 2026학년도 Pride CSU(서석) 장학금 신청 제출 서식.hwp",
-     "url": "https://www3.chosun.ac.kr/bbs/scho/332/379689/download.do"
-    }
-   ],
-   "deadlineHint": "신청기간 및 신청방법 - 신청 기간: 2026. 11. 9.(월) 09:00 ~ 11. 11.(수) 17:00 - 신청방법: 온라인 신청(종합정",
-   "school": "조선대학교",
-   "campus": "",
-   "foundAt": "2026-10-28",
-   "bodyDeadline": "2026-11-11",
-   "bodyDeadlineText": "접수마감일 | 2026.11.11"
-  },
-  {
-   "title": "2026-2학기 교내 특별장학 「장학 홍보영상 공모전」 장학생 선발 결과 및 시상식 안내",
-   "url": "https://www3.chosun.ac.kr/bbs/scho/332/282387/artclView.do",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "조선대학교",
-   "campus": "",
-   "foundAt": "2026-10-28",
-   "bodyDeadline": "2026-11-04",
-   "bodyDeadlineText": "2026.10.28 접수마감일 | 2026.11.04"
   }
  ]
 }
