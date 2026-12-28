@@ -3,6 +3,28 @@
  "updatedAt": "2026-12-28",
  "items": [
   {
+   "title": "채용 인문대학 교육연구조교 모집 (2027-1학기)",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%9D%B8%EB%AC%B8%EB%8C%80%ED%95%99-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%91-2027-1%ED%95%99%EA%B8%B0&keyword",
+   "postedAt": "2026-12-28",
+   "kind": "채용",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-28",
+   "desc": "인문대학 교학팀에서는 2027-1학기에 함께 근무할 교육연구조교를 모집합니다 ."
+  },
+  {
+   "title": "학사 졸업 학점 변경 안내",
+   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%EC%A1%B8%EC%97%85-%ED%95%99%EC%A0%90-%EB%B3%80%EA%B2%BD-%EC%95%88%EB%82%B4&keyword",
+   "postedAt": "2026-12-28",
+   "kind": "학사",
+   "school": "숭실대학교",
+   "campus": "",
+   "src": "3b348584",
+   "foundAt": "2026-12-28",
+   "thumb": "data/news/img/1bc4098c1bd800c4.webp"
+  },
+  {
    "title": "채용 2027-1학기 자유전공학부 교육연구조교 모집(~1/7까지)",
    "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027-1%ED%95%99%EA%B8%B0-%EC%9E%90%EC%9C%A0%EC%A0%84%EA%B3%B5%ED%95%99%EB%B6%80-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90-%EB%AA%A8%EC%A7%911-7%EA%B9%8C%EC%A7%80&keyword",
    "postedAt": "2026-12-28",
@@ -414,27 +436,6 @@
    "src": "3b348584",
    "foundAt": "2026-12-08",
    "desc": "숭실가족 성만찬성탄예배에 여러분들을 초대합니다. 예배 중에 성만찬이 진행됩니다. 하나님을 믿는 사람은 누구나 성만찬에 참여할 수 있습니다."
-  },
-  {
-   "title": "채용 2027학년도 1학기 국제처 한국어교육원 교육연구조교B 모집",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=2027%ED%95%99%EB%85%84%EB%8F%84-1%ED%95%99%EA%B8%B0-%EA%B5%AD%EC%A0%9C%EC%B2%98-%ED%95%9C%EA%B5%AD%EC%96%B4%EA%B5%90%EC%9C%A1%EC%9B%90-%EA%B5%90%EC%9C%A1%EC%97%B0%EA%B5%AC%EC%A1%B0%EA%B5%90b-%EB%AA%A8&keyword",
-   "postedAt": "2026-12-04",
-   "kind": "채용",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-12-04",
-   "desc": "모집 내용 지원 자격 우대사항 모집인원 중국, 대만 국적 본교 대학원의 석·박사과정 재학생 및 신입생 한국어 능력 우수자 우대 제출 서류"
-  },
-  {
-   "title": "비교과·행사 [한국어교육원] 외국인 유학생 도우미 프로그램 제65기 모집 안내",
-   "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category&paged=1&slug=%ED%95%9C%EA%B5%AD%EC%96%B4%EA%B5%90%EC%9C%A1%EC%9B%90-%EC%99%B8%EA%B5%AD%EC%9D%B8-%EC%9C%A0%ED%95%99%EC%83%9D-%EB%8F%84%EC%9A%B0%EB%AF%B8-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EC%A0%9C65%EA%B8%B0-6&keyword",
-   "postedAt": "2026-12-04",
-   "school": "숭실대학교",
-   "campus": "",
-   "src": "3b348584",
-   "foundAt": "2026-12-04",
-   "desc": "1. 유학생 도우미란? 숭실대학교 국제팀 한국어교육원에서 한국어를 공부 중인 외국인 유학생과 재학생과의 매칭을 통해 외국인 유학생들에게 학교생활 적응과 한국 문화 습득을 돕는 제도입니다."
   }
  ]
 }
