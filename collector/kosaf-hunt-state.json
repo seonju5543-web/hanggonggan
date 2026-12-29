@@ -382,12 +382,12 @@
    "why": "글은 못 고르고 게시판만"
   },
   "wooyang.org": {
-   "checkedAt": "2026-12-11",
+   "checkedAt": "2026-12-29",
    "pages": 4,
-   "found": 0,
-   "lines": 0,
-   "targets": 1,
-   "why": "게시판도 글도 못 찾음"
+   "found": 4,
+   "lines": 1,
+   "targets": 4,
+   "why": ""
   },
   "yangcheon.go.kr": {
    "checkedAt": "2026-10-14",
@@ -884,8 +884,8 @@
    "why": ""
   },
   "cafe.naver.com": {
-   "checkedAt": "2026-11-18",
-   "pages": 2,
+   "checkedAt": "2026-12-29",
+   "pages": 4,
    "found": 0,
    "lines": 0,
    "targets": 1,
@@ -1328,12 +1328,12 @@
    "why": "글은 못 고르고 게시판만"
   },
   "hjyf.or.kr": {
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-29",
    "pages": 4,
-   "found": 0,
+   "found": 2,
    "lines": 1,
-   "targets": 1,
-   "why": "글은 못 고르고 게시판만"
+   "targets": 2,
+   "why": ""
   },
   "withu.or.kr": {
    "checkedAt": "2026-12-16",
@@ -1431,6 +1431,90 @@
    "checkedAt": "2026-12-28",
    "why": "홈페이지 못 엶 (응답 403 → 브라우저도 실패(응답 403))",
    "targets": 1
+  },
+  "cafe.daum.net": {
+   "checkedAt": "2026-12-29",
+   "pages": 1,
+   "found": 0,
+   "lines": 0,
+   "targets": 2,
+   "why": "게시판도 글도 못 찾음"
+  },
+  "daebul.or.kr": {
+   "checkedAt": "2026-12-29",
+   "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT → 브라우저도 실패(page.goto: Timeout 20000ms exceede)",
+   "targets": 2
+  },
+  "bsseogu.go.kr": {
+   "checkedAt": "2026-12-29",
+   "pages": 10,
+   "found": 0,
+   "lines": 1,
+   "targets": 1,
+   "why": "글은 못 고르고 게시판만"
+  },
+  "chojun.kr": {
+   "checkedAt": "2026-12-29",
+   "pages": 7,
+   "found": 0,
+   "lines": 0,
+   "targets": 1,
+   "why": "게시판도 글도 못 찾음"
+  },
+  "jblove.or.kr": {
+   "checkedAt": "2026-12-29",
+   "pages": 3,
+   "found": 1,
+   "lines": 1,
+   "targets": 1,
+   "why": ""
+  },
+  "leememorial.or.kr": {
+   "checkedAt": "2026-12-29",
+   "pages": 2,
+   "found": 0,
+   "lines": 0,
+   "targets": 1,
+   "why": "게시판도 글도 못 찾음"
+  },
+  "saejowi.org": {
+   "checkedAt": "2026-12-29",
+   "pages": 1,
+   "found": 0,
+   "lines": 0,
+   "targets": 1,
+   "why": "게시판도 글도 못 찾음"
+  },
+  "scholarship.hadong.go.kr": {
+   "checkedAt": "2026-12-29",
+   "why": "홈페이지 못 엶 (TypeError: UND_ERR_CONNECT_TIMEOUT → 브라우저도 실패(page.goto: Timeout 20000ms exceede)",
+   "targets": 1
+  },
+  "sungok.or.kr": {
+   "checkedAt": "2026-12-29",
+   "pages": 1,
+   "found": 0,
+   "lines": 0,
+   "targets": 1,
+   "why": "게시판도 글도 못 찾음"
+  },
+  "sunjae.org": {
+   "checkedAt": "2026-12-29",
+   "why": "홈페이지 못 엶 (응답 403 → 브라우저도 실패(응답 403))",
+   "targets": 1
+  },
+  "wooin.org": {
+   "checkedAt": "2026-12-29",
+   "pages": 1,
+   "found": 0,
+   "lines": 0,
+   "targets": 1,
+   "why": "게시판도 글도 못 찾음"
+  },
+  "yoohanfoundation.or.kr": {
+   "checkedAt": "2026-12-29",
+   "why": "홈페이지 못 엶 (TypeError: ENOTFOUND → 브라우저도 실패(page.goto: net::ERR_NAME_NOT_RESOLVED at http://)",
+   "targets": 1
   }
  },
  "searched": {
@@ -1440,7 +1524,12 @@
   "2700012004": "2026-12-29",
   "2700012005": "2026-12-29",
   "2700041002": "2026-12-29",
+  "2700048001": "2026-12-29",
+  "2700064001": "2026-12-29",
+  "2700078001": "2026-12-29",
   "2700088001": "2026-12-29",
+  "2700155001": "2026-12-29",
+  "2700590001": "2026-12-29",
   "2700605001": "2026-12-29",
   "2700605002": "2026-12-29",
   "2700605003": "2026-12-29",
@@ -1448,10 +1537,19 @@
   "2700838003": "2026-12-29",
   "2701094001": "2026-12-29",
   "2701328002": "2026-12-29",
+  "2702982003": "2026-12-29",
+  "2703406001": "2026-12-29",
+  "2703643001": "2026-12-29",
   "2703668001": "2026-12-29",
   "2703883001": "2026-12-29",
   "2703908001": "2026-12-29",
   "2704065001": "2026-12-29",
-  "0713001": "2026-12-29"
+  "0713001": "2026-12-29",
+  "0792001": "2026-12-29",
+  "0792002": "2026-12-29",
+  "0874001": "2026-12-29",
+  "0874002": "2026-12-29",
+  "0570001": "2026-12-29",
+  "0693001": "2026-12-29"
  }
 }

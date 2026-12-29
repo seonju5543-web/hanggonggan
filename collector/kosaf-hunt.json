@@ -27,6 +27,61 @@
    "by": "로봇(층2 글 사냥꾼)",
    "addedAt": "2026-11-24",
    "note": "게시판처럼 보이는 쪽(공고 10건 · 글 줄 10) — 확인 로봇이 목록을 다시 읽어 고른다"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700039001"
+   },
+   "url": "https://www.wooyang.org/News/?idx=177168952&bmode=view",
+   "title": "장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15) --> --> --> 장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15)",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-29",
+   "note": "https://www.wooyang.org/ 목록에서 고름 — 마감 해 +1 · 장학 낱말 +1 · 게시일 +1",
+   "also": [
+    "2700039002",
+    "2700039003",
+    "2700039018"
+   ]
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2704166001"
+   },
+   "url": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31&mode=VIEW&num=20&category=&findType=&findWord=&sort1=&sort2=&it_id=&shop_flag=&mobile_flag=&page=1",
+   "title": "2027년 허지영장학재단 희망장학금, 우수인재장학금 장학생 선발 안내",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-29",
+   "note": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31 목록에서 고름 — 사업 이름 +1 · 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1 · 게시일 +1",
+   "also": [
+    "2704166002"
+   ]
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700590001"
+   },
+   "board": "https://www.bsseogu.go.kr/news/index.bsseogu",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-29",
+   "note": "게시판처럼 보이는 쪽(공고 0건 · 글 줄 12) — 확인 로봇이 목록을 다시 읽어 고른다"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700769001"
+   },
+   "url": "http://www.jblove.or.kr/bbs_shop/read.htm?board_code=rwdboard&idx=1675694&cate_sub_idx=0",
+   "title": "2027년 장학생 선발요강 2026-12-24 -->",
+   "source": "board",
+   "by": "로봇(층2 글 사냥꾼)",
+   "addedAt": "2026-12-29",
+   "note": "http://www.jblove.or.kr/ 목록에서 고름 — 마감 해 +1 · 접수일 +1 · 장학 낱말 +1 · 게시일 +1"
   }
  ]
 }
