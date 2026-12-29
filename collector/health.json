@@ -14,9 +14,9 @@
   "lastOk": "2026-12-29"
  },
  "연세대학교": {
-  "fails": 0,
+  "fails": 1,
   "lastOk": "2026-12-29",
-  "browserFails": 10,
+  "browserFails": 11,
   "browserWhy": "열렸지만 장학 공고 0건"
  },
  "서강대학교": {
@@ -151,10 +151,9 @@
   "lastOk": "2026-12-29"
  },
  "중앙대학교": {
-  "fails": 1,
-  "lastOk": "2026-12-28",
-  "browserFails": 1,
-  "browserWhy": "시한 안에 못 끝냄"
+  "fails": 0,
+  "lastOk": "2026-12-29",
+  "browserFails": 0
  },
  "고려대학교": {
   "fails": 0,

@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-29",
- "count": 1438,
+ "count": 1447,
  "items": [
   {
    "title": "2026년도 국가장학금2유형 지급 기준 변경(안)",
@@ -14,6 +14,29 @@
    ],
    "deadlineHint": null,
    "school": "경북대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "공통 2027-1학기 한국장학재단 학자금대출 신청 안내(~5.19.(수))",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323915",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "2027학년도 1학기 학자금대출 기본계획 안내",
+   "url": "https://onestop.pusan.ac.kr/page?menuCD=000000000000062&mode=DETAIL&seq=713",
+   "attachments": [
+    {
+     "name": "★ 2027학년도 1학기 학자금 대출 안내.hwp",
+     "url": "https://onestop.pusan.ac.kr/file/download.do?SRVIuNdYIpFs1SMQn33WpRjtQhMtkGe31rEvuAvOnTWYBzPf5hhyLVQLBjF2Svo2evzgc0mz+vj6mL5JFdOgog=="
+    }
+   ],
+   "deadlineHint": null,
+   "school": "부산대학교",
    "campus": "",
    "foundAt": "2026-12-29"
   },
@@ -41,6 +64,51 @@
    "attachments": [],
    "deadlineHint": null,
    "school": "동국대학교 WISE캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "2026학년도 2학기 국가장학금(Ⅰ유형) 및 중앙사랑 장학금 지급기준 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30330&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "삼성꿈장학재단 글로벌 희망장학금 장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30338&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "2027학년도 1학기 국가장학금 및 사전장학 1차 신청 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30349&pageNo=2",
+   "attachments": [],
+   "deadlineHint": "신청기간 2026. 11. 24.(화 ) 오전 9시 ~ 2027. 1. 7.(목 ) 오후 6시 ☞ 서류제출 및 가구원 동의: 2026. 11.",
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "2027-1학기 농림축산식품부 한국농어촌희망재단 청년창업농 장학금 신청 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30407&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "더라이트핸즈 2027학년도 대학생 장학사업 핸쏘꿈 8기 장학생 모집 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30417&pageNo=2",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
    "campus": "",
    "foundAt": "2026-12-29"
   },
@@ -127,6 +195,29 @@
    ],
    "deadlineHint": null,
    "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "[한국장학재단] 2027-1학기 정부 학자금대출 안내",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767441",
+   "attachments": [
+    {
+     "name": "붙임1. 2027학년도 1학기 학자금대출 업무처리기준(안)_대학(원).hwp",
+     "url": "https://www.dongguk.edu/cmmn/fileDown.do?filename=%25EB%25B6%2599%25EC%259E%25841.%202027%25ED%2595%2599%25EB%2585%2584%25EB%258F%2584%201%25ED%2595%2599%25EA%25B8%25B0%20%25ED%2595%2599%25EC%259E%2590%25EA%25B8%2588%25EB%258C%2580%25EC%25B6%259C%20%25EC%2597%2585%25EB%25AC%25B4%25EC%25B2%2598%25EB%25A6%25AC%25EA%25B8%25B0%25EC%25A4%2580(%25EC%2595%2588)_%25EB%258C%2580%25ED%2595%2599(%25EC%259B%2590).hwp&filepath=/files/article/JANGHAKNOTICE/26767441/&filerealname=38518DF0D8CA4539AAE5260E925EFDB9.hwp"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "동국대학교",
+   "campus": "",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "[한국장학재단] 2027-1학기 AI학업장려 학자금대출 안내(지원대상 확대)",
+   "url": "https://www.dongguk.edu/article/JANGHAKNOTICE/detail/26767442",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "동국대학교",
    "campus": "",
    "foundAt": "2026-12-29"
   },
