@@ -6855,6 +6855,19 @@
    "dir": "insta/pub/2700590001",
    "at": "2026-12-29",
    "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700769001",
+   "org": "전북애향장학재단",
+   "name": "전북애향장학생",
+   "due": "2027-02-19",
+   "school": null,
+   "tplNo": 3,
+   "cards": 5,
+   "dir": "insta/pub/2700769001",
+   "at": "2026-12-29",
+   "dates": "absolute"
   }
  ]
 }
