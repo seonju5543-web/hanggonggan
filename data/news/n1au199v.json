@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-29",
  "items": [
   {
+   "title": "교내 정화조 청소 안내('27.1.4.~1.11.)",
+   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32081&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
+   "postedAt": "2026-12-29",
+   "postId": "32081",
+   "school": "서울시립대학교",
+   "campus": "",
+   "src": "80d7d3bc",
+   "foundAt": "2026-12-29",
+   "desc": "안녕하세요, 아래와 같이 교내 정화조 청소를 실시할 예정입니다. 정화조 청소로 인해 통행 불편, 소음 및 악취 등으로 교내 구성원들에게 불편이 발생할 수 있습니다."
+  },
+  {
    "title": "2026년도 종합청렴도 평가 결과 공개",
    "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32079&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
    "postedAt": "2026-12-29",
@@ -453,19 +464,6 @@
    "campus": "",
    "src": "80d7d3bc",
    "foundAt": "2026-12-11"
-  },
-  {
-   "title": "[중앙도서관] (조기 마감)[2026년 책말정산] 이벤트 마감 안내",
-   "url": "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32009&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&",
-   "postedAt": "2026-12-10",
-   "postId": "32009",
-   "kind": "생활",
-   "school": "서울시립대학교",
-   "campus": "",
-   "src": "80d7d3bc",
-   "foundAt": "2026-12-10",
-   "thumb": "data/news/img/52f2e714d780933c.webp",
-   "desc": "2026 년 「 책말정산 」 이벤트가 많은 관심과 참여로 당초 예상 인원을 초과함에 따라 , 사전 안내드린 바와 같이 조기 마감되었음을 알려드립니다 ."
   }
  ]
 }

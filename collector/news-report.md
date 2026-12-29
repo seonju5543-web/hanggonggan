@@ -1,61 +1,89 @@
 ## 🗞 교내 소식 수집 리포트 (2026-12-29)
 
-새 글 **32건** → 앱 홈 「우리 학교 소식」 (학교별 파일 data/news/ · 45개교 · 게시판 아는 학교 45/45 · 둘째 게시판 3곳)
+새 글 **25건** → 앱 홈 「우리 학교 소식」 (학교별 파일 data/news/ · 45개교 · 게시판 아는 학교 45/45 · 둘째 게시판 3곳)
 
-⏰ **시간 예산(4분)에 걸려 게시판 9곳을 이번 실행에서 못 봤습니다** — 서울과학기술대학교 · 계명대학교 · 서울교육대학교 · 한국방송통신대학교 · 경북대학교 · 영남대학교 · 전북대학교 · 충남대학교 …
-  → 이번에 본 게시판 39/48곳 · 다음 실행은 **서울과학기술대학교**부터 시작합니다.
+⏰ **시간 예산(4분)에 걸려 게시판 10곳을 이번 실행에서 못 봤습니다** — 아주대학교 · 국민대학교 · 숭실대학교 · 세종대학교 · 이화여자대학교 · 인하대학교 · 부산대학교 · 가톨릭대학교 …
+  → 이번에 본 게시판 38/48곳 · 다음 실행은 **아주대학교**부터 시작합니다.
 
 ### 🚨 연속 실패 — 게시판 주소 확인 필요
-- 성균관대학교 (5회 연속) — 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
-- 한양대학교 (116회 연속) — 접속 실패 (HTTP 403) — 주소 수정 필요
-- 가천대학교 (5회 연속) — 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
-- 아주대학교 (129회 연속) — 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
+- 성균관대학교 (6회 연속) — 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
+- 한양대학교 (117회 연속) — 접속 실패 (HTTP 403) — 주소 수정 필요
+- 가천대학교 (6회 연속) — 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
 
 ### 🙋 열리지만 글을 못 읽는 게시판 3곳 — 개발자에게 학생이 보는 공지 목록 주소를 요청합니다
 - 연세대학교
 - 연세대학교 미래캠퍼스
 - 고려대학교
 
+### 서울과학기술대학교
+상태: ✅ 정상 (공지 글 9건 감지 · 새 글 2)
+- [[예비군연대] 2027년 예비군 기본훈련 일정 및 주요 안내사항](https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=899222&qidx=4691&cate=10&allboard=false&nowpage=1) — 2026-12-29
+- [제19회 융합교양 콜로키움 1월 15일 금요일 15:00~, 서울과기대 어의관 516호](https://www.seoultech.ac.kr/service/info/notice/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=4691&bidx=899246&qidx=4691&cate=10&allboard=false&nowpage=1) — 2026-12-29
+
+### 계명대학교
+상태: ✅ 정상 (공지 글 16건 감지 · 새 글 0)
+
+### 서울교육대학교
+상태: ✅ 정상 (공지 글 10건 감지 · 새 글 0)
+
+### 한국방송통신대학교
+상태: ✅ 정상 (공지 글 10건 감지 · 새 글 2)
+- [채용] [[일반] 2027년도 전국 지역인재 7급 수습직원 선발 공고](https://www.knou.ac.kr/bbs/knou/51/826461/artclView.do) — 2026-12-29
+- [[학적] 2027학년도 1학기 재입학 추가 신청 공고](https://www.knou.ac.kr/bbs/knou/51/826425/artclView.do) — 2026-12-28
+
+### 경북대학교
+상태: ⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
+
+### 영남대학교
+상태: ✅ 정상 (공지 글 10건 감지 · 새 글 1)
+- [2027학년도 전부(과) 신청 안내](https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233155356&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar) — 2026-12-29
+
+### 전북대학교
+상태: ✅ 정상 (공지 글 10건 감지 · 새 글 3)
+- [2026학년도 하반기 전북대학교 LMS 3.0 시스템 만족도 조사 참여 요청](https://www.jbnu.ac.kr/web/Board/221617/detailView.do) — 2026-12-29
+- [행사] [진수원 석식 중지 안내 및 신년 떡국 행사 안내](https://www.jbnu.ac.kr/web/Board/221587/detailView.do) — 2026-12-29
+- [[행복드림] 겨울방학! 인생점검! 「원하는 삶을 위한 자기성장 집단상담」 프로그램 안내](https://www.jbnu.ac.kr/web/Board/221572/detailView.do) — 2026-12-29
+
+### 충남대학교
+상태: ✅ 정상 (공지 글 8건 감지 · 새 글 1)
+- [대학공무직 교섭단위 과반수 노동조합 통지 사실 공고문](https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516936&code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=) — 2026-12-29
+
+### 전남대학교
+상태: ✅ 정상 (공지 글 9건 감지 · 새 글 0)
+
 ### 조선대학교
-상태: ✅ 정상 (공지 글 4건 감지 · 새 글 2)
-- [📢 조선대학교 재학생 토익·토익스피킹 응시료 할인 안내](https://www3.chosun.ac.kr/bbs/chosun/117/283699/artclView.do) — 2026-12-29
-- [2027년 1월 중 발명·심화인터뷰 접수 마감일 및 발명진흥법, 특허법, 지식재산권 관리 규정, 발명인터뷰 시행내규 등 관련 규정 안내입니다.](https://www3.chosun.ac.kr/bbs/chosun/117/283676/artclView.do) — 2026-12-28
+상태: ✅ 정상 (공지 글 5건 감지 · 새 글 1)
+- [2027년 지역인재 7급 학교추천대상자 선발 공고](https://www3.chosun.ac.kr/bbs/chosun/117/283713/artclView.do) — 2026-12-29
 
 ### 충북대학교
-상태: ✅ 정상 (공지 글 10건 감지 · 새 글 3)
-- [학사] [2027-1학기 국가거점국립대학 학점교류 안내(전북대)](https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172721&pageUnit=10&searchCnd=all&pageIndex=1) — 2026-12-29
-- [채용] [충북대학교 초빙교원 채용공고(연구대학원혁신처 대학원혁신부)](https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172719&pageUnit=10&searchCnd=all&pageIndex=1) — 2026-12-29
-- [학사] [2027-1학기 국가거점국립대학 학점교류 안내(강원대)](https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172718&pageUnit=10&searchCnd=all&pageIndex=1) — 2026-12-29
+상태: ✅ 정상 (공지 글 11건 감지 · 새 글 2)
+- [채용] [충북대학교 2027학년도 제1학기 강사 공개채용 공고](https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172735&pageUnit=10&searchCnd=all&pageIndex=1) — 2026-12-29
+- [채용] [[환경자원분석센터] 2027년도 작물보호제 약효‧약해 시험 업무 담당 직원 채용 공고](https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172734&pageUnit=10&searchCnd=all&pageIndex=1) — 2026-12-29
 
 ### 부경대학교
-상태: ✅ 정상 (공지 글 11건 감지 · 새 글 2)
-- [[학생상담센터] 온전히 나를 위한 시간 ♥마음 숲 힐링 클래스♥](https://www.pknu.ac.kr/main/163?action=view&no=727449) — 2026-12-28
-- [교내 자동심장충격기(AED) 노후 장비 폐기 실시 알림](https://www.pknu.ac.kr/main/163?action=view&no=727447) — 2026-12-28
+상태: ✅ 정상 (공지 글 10건 감지 · 새 글 2)
+- [2026학년도 글로벌 언어집중강좌(GLIP) 세션5 (1~4) 원어민 영어회화 레벨테스트 안내사항](https://www.pknu.ac.kr/main/163?action=view&no=727460) — 2026-12-29
+- [채용] [[채용정보] 국립부경대학교 공과대학 생태공학과 조교 채용 공고](https://www.pknu.ac.kr/main/163?action=view&no=727459) — 2026-12-29
 
 ### 강원대학교
-상태: ✅ 정상 (공지 글 20건 감지 · 새 글 2)
-- [[강원국제개발협력센터] 2027년 국제개발협력 진로탐색 프로그램 <알쓸진잡> 접수안내(~1/17)](https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11787&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0) — 2026-12-29
-- [[강릉·원주] 2026학년도 교양교육과정 개선을 위한 만족도 조사 안내 🎁](https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11786&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0) — 2026-12-28
+상태: ✅ 정상 (공지 글 19건 감지 · 새 글 1)
+- [2026학년도 동계방학 기간 중 외부 단체 특별개사 안내](https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11788&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0) — 2026-12-29
 
 ### 성신여자대학교
-상태: ✅ 정상 (공지 글 12건 감지 · 새 글 1)
-- [학사] [★ 2026학년도 2학기 성적조회 일정 재안내 (겨울계절수업 포함) ★](https://www.sungshin.ac.kr/bbs/main_kor/3181/162906/artclView.do) — 2026-12-28
+상태: ✅ 정상 (공지 글 12건 감지 · 새 글 0)
 
 ### 경희대학교
-상태: ✅ 정상 (공지 글 7건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 7건 감지 · 새 글 1)
+- [채용] [공통 [호텔관광학계열 종합행정실] 2027학년도 1학기 교육조교(TA, Ⅰ유형) 모집](https://www.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200316&boardId=323913) — 2026-12-29
 
 ### 한국외국어대학교
-상태: ✅ 정상 (공지 글 12건 감지 · 새 글 2)
-- [2026년 학생창업 전수조사(2차) 및 지원안내(~2/2)](https://www.hufs.ac.kr/bbs/hufs/2180/277343/artclView.do) — 2026-12-29
-- [AI × JEJU 아이디어 챌린지 with LG CNS 안내](https://www.hufs.ac.kr/bbs/hufs/2180/277334/artclView.do) — 2026-12-14
+상태: ✅ 정상 (공지 글 12건 감지 · 새 글 0)
 
 ### 서울대학교
 상태: ✅ 정상 (공지 글 3건 감지 · 새 글 0)
 
 ### 서울대학교 · 학부대학 공지
-상태: ✅ 정상 (공지 글 12건 감지 · 새 글 2)
-- [채용] [2026학년도 제2차 학부대학 전임교원 채용 공고(~1/14)](https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=998) — 2026-12-29
-- [2026년 외국인 유학생 한국어능력시험(TOPIK) 응시료 지원 안내](https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=997) — 2026-12-29
+상태: ✅ 정상 (공지 글 12건 감지 · 새 글 0)
 
 ### 연세대학교
 상태: 🟡 접속은 되지만 날짜가 붙은 글 줄을 찾지 못함 — 목록이 스크립트로만 그려지거나 줄에 날짜가 없는 게시판이면 NEWS_BOARD_RULES 가 필요합니다
@@ -67,8 +95,7 @@
 상태: 🟡 접속은 되지만 날짜가 붙은 글 줄을 찾지 못함 — 목록이 스크립트로만 그려지거나 줄에 날짜가 없는 게시판이면 NEWS_BOARD_RULES 가 필요합니다
 
 ### 고려대학교 세종캠퍼스
-상태: ✅ 정상 (공지 글 5건 감지 · 새 글 1)
-- [[세종] 휘트니스센터 2027년 1월 종일권 2차 온라인 접수 안내](https://sejong.korea.ac.kr/bbs/koreaSejong/664/275593/artclView.do) — 2026-12-29
+상태: ✅ 정상 (공지 글 5건 감지 · 새 글 0)
 
 ### 고려대학교 세종캠퍼스 · 학사공지
 상태: ✅ 정상 (공지 글 6건 감지 · 새 글 0)
@@ -89,29 +116,37 @@
 상태: ✅ 정상 (공지 글 8건 감지 · 새 글 0)
 
 ### 서울시립대학교
-상태: ✅ 정상 (공지 글 9건 감지 · 새 글 1)
-- [2026년도 종합청렴도 평가 결과 공개](https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32079&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&) — 2026-12-29
+상태: ✅ 정상 (공지 글 8건 감지 · 새 글 1)
+- [교내 정화조 청소 안내('27.1.4.~1.11.)](https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=32081&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&) — 2026-12-29
 
 ### 건국대학교
-상태: ✅ 정상 (공지 글 21건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 21건 감지 · 새 글 1)
+- [2027학년도 1학기 캠퍼스간 다전공 (서울 ↔ GLOCAL) 시행 안내](https://www.konkuk.ac.kr/bbs/konkuk/234/1215886/artclView.do) — 2026-12-29
 
 ### 동국대학교
-상태: ✅ 정상 (공지 글 7건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 7건 감지 · 새 글 2)
+- [[디지털정보처] 헤이영캠퍼스 시스템 업그레이드 안내(2027.01.17.(일) 00:00~07:00)](https://www.dongguk.edu/article/GENERALNOTICES/detail/26767445) — 2026-12-29
+- [(예비군연대) 2027년 1학기 학생예비군 편성(전입) 안내](https://www.dongguk.edu/article/GENERALNOTICES/detail/26767439) — 2026-12-29
 
 ### 동국대학교 WISE캠퍼스
-상태: ✅ 정상 (공지 글 10건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 11건 감지 · 새 글 2)
+- [행사] [[총학생회] 2026학년도 학생총회 개최 안내](https://wise.dongguk.ac.kr/article/generalnotice/detail/521740) — 2026-12-29
+- [교섭요구 사실의 공고문](https://wise.dongguk.ac.kr/article/generalnotice/detail/521733) — 2026-12-29
 
 ### 홍익대학교
 상태: ✅ 정상 (공지 글 4건 감지 · 새 글 0)
 
 ### 숙명여자대학교
-상태: ✅ 정상 (공지 글 8건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 8건 감지 · 새 글 1)
+- [학사] [2027학년도 연계전공 교육과정 안내 (이수가이드북 첨부)](https://www.sookmyung.ac.kr/kr/news/important-notice.do?mode=view&articleNo=96637&article.offset=0&articleLimit=10) — 2026-12-29
 
 ### 광운대학교
-상태: ✅ 정상 (공지 글 33건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 32건 감지 · 새 글 0)
 
 ### 명지대학교
-상태: ✅ 정상 (공지 글 14건 감지 · 새 글 0)
+상태: ✅ 정상 (공지 글 15건 감지 · 새 글 2)
+- [[명지미디어센터] The Myongji Press 명지대학교 영자신문사 제65기 수습기자 모집 공고](https://www.mju.ac.kr/bbs/mjukr/141/238323/artclView.do) — 2026-12-29
+- [채용] [[방목기초교육대학] 2027학년도 1학기 자연캠퍼스 교육조교 모집 공고](https://www.mju.ac.kr/bbs/mjukr/141/238322/artclView.do) — 2026-12-29
 
 ### 상명대학교
 상태: ✅ 정상 (공지 글 9건 감지 · 새 글 0)
@@ -120,76 +155,33 @@
 상태: ⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
 
 ### 아주대학교
-상태: ⚠️ 오류 (TypeError: UND_ERR_CONNECT_TIMEOUT) — 주소 확인 필요
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 국민대학교
-상태: ✅ 정상 (공지 글 4건 감지 · 새 글 0)
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 숭실대학교
-상태: ✅ 정상 (공지 글 8건 감지 · 새 글 0)
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 세종대학교
-상태: ✅ 정상 (공지 글 7건 감지 · 새 글 0)
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 이화여자대학교
-상태: ✅ 정상 (공지 글 9건 감지 · 새 글 9)
-- [학사] [[학부] 2026학년도 겨울 계절학기 개강 후 수강 취소기간 안내](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368772&article.offset=0&articleLimit=10&no=347) — 2026-12-28
-- [[학부] 2027년 2월 졸업의사 변경 기간 안내](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=347) — 2026-12-24
-- [[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=347) — 2026-11-27
-- [행사] [[인재개발원] 1월 진로콘서트: 글로벌 리더로 가는 길(1/12(화))](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368793&article.offset=0&articleLimit=10&no=345) — 2026-12-29
-- [채용] [[채용] 총장실 계약직원 모집(행사지원, 사무보조)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368792&article.offset=0&articleLimit=10&no=344) — 2026-12-29
-- [행사] [[대학원혁신연구실] 4단계 BK21 대학원혁신지원사업 제1회 EWHA 성과포럼 행사 진행 도우미 아르바이트 모집](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368791&article.offset=0&articleLimit=10&no=343) — 2026-12-29
-- [[출판문화원 신간안내] <다른 세계들: 한국문학의 사고실험>](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368790&article.offset=0&articleLimit=10&no=342) — 2026-12-29
-- [[건축팀] 교내 건축물 드론점검 안내(12.30.수~12.31.목)](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368788&article.offset=0&articleLimit=10&no=341) — 2026-12-28
-- [생활] [[건축팀] 아산공학관 주차구역 3개소 주차 제한 안내](https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368786&article.offset=0&articleLimit=10&no=340) — 2026-12-28
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 인하대학교
-상태: ✅ 정상 (공지 글 10건 감지 · 새 글 4)
-- [[법전원] (지금 신청 가능!) 인하대 리걸클리닉센터와 함께 하는 겨울 방학 "프로보노" 프로그램 신청 안내](https://www.inha.ac.kr/bbs/kr/8/46602/artclView.do) — 2026-12-29
-- [[BK21대학원혁신] 2026학년도 대학원생 취업역량 강화를 위한 자기소개서·면접 컨설팅 모집 안내](https://www.inha.ac.kr/bbs/kr/8/46596/artclView.do) — 2026-12-29
-- [채용] [[채용] 인천시 미추홀구 어린이·사회복지급식관리지원센터 직원 공고(~1/10)](https://www.inha.ac.kr/bbs/kr/8/46591/artclView.do) — 2026-12-29
-- [[로봇특성화대학사업단] 2027학년도 1학기 AI로봇 다중전공 신청 안내](https://www.inha.ac.kr/bbs/kr/8/46590/artclView.do) — 2026-12-29
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 부산대학교
-상태: ✅ 정상 (공지 글 14건 감지 · 새 글 1)
-- [2027학년도 대학생활원 부산캠퍼스 모집요강 공고](https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513123) — 2026-12-29
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 가톨릭대학교
-상태: ✅ 정상 (공지 글 8건 감지 · 새 글 1)
-- [[교수학습개발원] 2026학년도 제2차 ‘Teaching & Research Forum’ 영상 업로드 및 시청 안내](https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279229&article.offset=0&articleLimit=10) — 2026-12-29
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 한국항공대학교
-상태: ✅ 정상 (공지 글 13건 감지 · 새 글 0)
+상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ### 경기대학교
-상태: ✅ 정상 (공지 글 3건 감지 · 새 글 1)
-- [[입학에서 취업까지] 2027학년도 전공자율선택제 주전공선택변경 안내](https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627946&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888) — 2026-12-29
-
-### 서울과학기술대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 계명대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 서울교육대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 한국방송통신대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 경북대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 영남대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 전북대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 충남대학교
-상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
-
-### 전남대학교
 상태: ⏰ 시간 예산(4분) 소진 — 이번 실행은 건너뜀, 다음 실행이 여기부터 이어서 봅니다
 
 ---

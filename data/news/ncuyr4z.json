@@ -3,6 +3,39 @@
  "updatedAt": "2026-12-29",
  "items": [
   {
+   "title": "2026학년도 하반기 전북대학교 LMS 3.0 시스템 만족도 조사 참여 요청",
+   "url": "https://www.jbnu.ac.kr/web/Board/221617/detailView.do",
+   "postedAt": "2026-12-29",
+   "postId": "221617",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-29",
+   "thumb": "data/news/img/6b60bb52671467ee.webp"
+  },
+  {
+   "title": "진수원 석식 중지 안내 및 신년 떡국 행사 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221587/detailView.do",
+   "postedAt": "2026-12-29",
+   "postId": "221587",
+   "kind": "행사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "[행복드림] 겨울방학! 인생점검! 「원하는 삶을 위한 자기성장 집단상담」 프로그램 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221572/detailView.do",
+   "postedAt": "2026-12-29",
+   "postId": "221572",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-29",
+   "desc": "● 집단상담이란 - 비슷한 관심을 가진 사람들이 소규모로 모여(10명내외) 1-2명의 전문상담사와 2시간정도의 모임을 갖는 상담과정입니다."
+  },
+  {
    "title": "2026학년도 동계 방학 데이터 분석 자기주도 프로그램 운영 안내",
    "url": "https://www.jbnu.ac.kr/web/Board/221544/detailView.do",
    "postedAt": "2026-12-28",
@@ -103,7 +136,6 @@
    "campus": "",
    "src": "e41d3fac",
    "foundAt": "2026-12-23",
-   "thumb": "data/news/img/d2bed820f38d1cc3.webp",
    "desc": "● 집단상담이란 - 비슷한 관심을 가진 사람들이 소규모로 모여(10명내외) 1-2명의 전문상담사와 2시간정도의 모임을 갖는 상담과정입니다."
   },
   {
@@ -432,39 +464,6 @@
    "foundAt": "2026-12-16",
    "thumb": "data/news/img/8cea08f9189d8496.webp",
    "desc": "JST공유대학본부 JST공유대학에서 진행하는 시민 열린강좌 <우리를 풍요롭게 하는 시간> 소개해 드립니다."
-  },
-  {
-   "title": "2027년 방학 중(1~2월) 주요 회의 일정표 안내",
-   "url": "https://www.jbnu.ac.kr/web/Board/221047/detailView.do",
-   "postedAt": "2026-12-14",
-   "postId": "221047",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-14",
-   "desc": "사무국 총무과 2027년 방학 중(1~2월) 총무과 소관 주요 회의 일정을 붙임과 같이 안내드립니다."
-  },
-  {
-   "title": "[RED/ORANGE BELT] 큰사람프로젝트 'AI 면접' 항목 이수 방법 안내(12월16일 마감)",
-   "url": "https://www.jbnu.ac.kr/web/Board/221040/detailView.do",
-   "postedAt": "2026-12-14",
-   "postId": "221040",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-14",
-   "desc": "12월 16일(수)까지 AI면접 항목을 이수한 경우, 2026학년도 2학기 큰사람프로젝트 포인트 마감일 이전에 포인트 부여 예정 ※12월 16일 이후 이수한 경우, 익월(27년 1월)에 포인트 부여 예정"
-  },
-  {
-   "title": "[대학원 Graduate] 2027학년도 전기 2차 대학원 외국인 특별전형 면접일정 안내 Graduate School Interview Schedule – Spring 2027 Admission (2nd Round)",
-   "url": "https://www.jbnu.ac.kr/web/Board/221038/detailView.do",
-   "postedAt": "2026-12-14",
-   "postId": "221038",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-14",
-   "desc": "[2027학년도 전기 2차 전북대 대학원 외국인 특별전형 면접일정 안내] 2027학년도 전기 2차 외국인 특별전형 면접일정을 아래와 같이 안내드립니다."
   }
  ]
 }
