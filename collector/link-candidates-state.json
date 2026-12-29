@@ -412,13 +412,13 @@
   "source": "board",
   "by": "Claude 정기 세션 (2026-12-23 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-26",
-  "lastAt": "2026-12-27",
-  "tries": 2,
+  "lastAt": "2026-12-30",
+  "tries": 3,
   "status": "pending",
   "why": "게시판을 못 엶(응답 403)",
   "checks": {},
   "round": "2027-01-20",
-  "nextAt": "2026-12-30"
+  "nextAt": "2027-01-06"
  },
  "kosaf|2700029006|https://www.wando.go.kr/wando/sub.cs?m=509": {
   "ds": "kosaf",
@@ -447,8 +447,8 @@
   "by": "로봇(층2 글 사냥꾼)",
   "title": "장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15) --> --> --> 장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15)",
   "firstAt": "2026-12-29",
-  "lastAt": "2026-12-29",
-  "tries": 1,
+  "lastAt": "2026-12-30",
+  "tries": 2,
   "status": "pending",
   "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
   "checks": {
@@ -456,7 +456,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-30"
+  "nextAt": "2027-01-02"
  },
  "kosaf|2700039023|https://www.wooyang.org/News/?bmode=view&idx=176040434": {
   "ds": "kosaf",
@@ -624,13 +624,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-29",
-  "lastAt": "2026-12-29",
-  "tries": 1,
+  "lastAt": "2026-12-30",
+  "tries": 2,
   "status": "pending",
   "why": "게시판 목록(12줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2027-02-05",
-  "nextAt": "2026-12-30"
+  "nextAt": "2027-01-02"
  },
  "kosaf|2700602003|board:https://www.woonhaefoundation.org/kor/information/scholarship_notice.html": {
   "ds": "kosaf",
@@ -698,6 +698,24 @@
   "round": "2027-01-15",
   "nextAt": "2026-12-15"
  },
+ "kosaf|2700605001|https://www.suyeong.go.kr/index.suyeong?menuCd=DOM_000000103001001002&boardId=BBS_0000037&dataSid=382853": {
+  "ds": "kosaf",
+  "key": "2700605001",
+  "url": "https://www.suyeong.go.kr/index.suyeong?menuCd=DOM_000000103001001002&boardId=BBS_0000037&dataSid=382853",
+  "source": "search",
+  "by": "Claude 정기 세션 (2026-12-29 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-30",
+  "lastAt": "2026-12-30",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-15",
+  "nextAt": "2026-12-31"
+ },
  "kosaf|2700605001|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
   "ds": "kosaf",
   "key": "2700605001",
@@ -706,16 +724,16 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-12",
-  "lastAt": "2026-12-23",
-  "tries": 4,
-  "status": "pending",
-  "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
+  "lastAt": "2026-12-30",
+  "tries": 5,
+  "status": "suggest",
+  "why": "로봇이 5번 못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 사람이 열어 봐 주세요",
   "checks": {
    "C": "ok",
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-30"
+  "decidedAt": "2026-12-30"
  },
  "kosaf|2700605002|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
   "ds": "kosaf",
@@ -812,6 +830,22 @@
    "L": "unread"
   },
   "round": "2027-01-14",
+  "nextAt": "2026-12-31"
+ },
+ "kosaf|2701094001|board:https://www.jincheon.go.kr/home/sub.do?menukey=429": {
+  "ds": "kosaf",
+  "key": "2701094001",
+  "url": "",
+  "board": "https://www.jincheon.go.kr/home/sub.do?menukey=429",
+  "source": "board",
+  "by": "Claude 정기 세션 (2026-12-29 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-30",
+  "lastAt": "2026-12-30",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
+  "checks": {},
+  "round": "2026-12-30",
   "nextAt": "2026-12-31"
  },
  "kosaf|2701105001|https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945": {
@@ -1055,6 +1089,22 @@
   "decidedAt": "2026-12-03",
   "also": []
  },
+ "kosaf|2703908001|board:https://www.jincheon.go.kr/site/edu/sub.do?menukey=2818": {
+  "ds": "kosaf",
+  "key": "2703908001",
+  "url": "",
+  "board": "https://www.jincheon.go.kr/site/edu/sub.do?menukey=2818",
+  "source": "board",
+  "by": "Claude 정기 세션 (2026-12-29 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-30",
+  "lastAt": "2026-12-30",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
+  "checks": {},
+  "round": "2026-12-31",
+  "nextAt": "2026-12-31"
+ },
  "kosaf|2704000001|board:https://www.kts.ac.kr/home/gonji/1954": {
   "ds": "kosaf",
   "key": "2704000001",
@@ -1175,6 +1225,32 @@
   "also": [
    "2704166002"
   ]
+ },
+ "kosaf|2704166002|http://hjyf.or.kr/bbs/board.php?tbl=bbs31&mode=VIEW&num=20&category=&findType=&findWord=&sort1=&sort2=&it_id=&shop_flag=&mobile_flag=&page=1": {
+  "ds": "kosaf",
+  "key": "2704166002",
+  "url": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31&mode=VIEW&num=20&category=&findType=&findWord=&sort1=&sort2=&it_id=&shop_flag=&mobile_flag=&page=1",
+  "source": "match",
+  "by": "로봇(재단 게시판 글과 짝 — 마감 같음 +2 · 사업 이름 +1 · 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
+  "title": "2027년 허지영장학재단 희망장학금, 우수인재장학금 장학생 선발 안내",
+  "firstAt": "2026-12-30",
+  "lastAt": "2026-12-30",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-08",
+  "decidedAt": "2026-12-30",
+  "verifiedAt": "2026-12-30",
+  "also": []
  },
  "kosaf|2704166003|board:http://hjyf.or.kr/bbs/board.php?tbl=bbs31": {
   "ds": "kosaf",
