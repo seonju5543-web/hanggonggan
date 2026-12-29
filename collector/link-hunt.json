@@ -432,13 +432,6 @@
    "lastTried": "2026-12-29",
    "lastWhy": "열기 실패: page.goto: net::ERR_CONNECTION_REFUSED at https://www.ca",
    "nextTryAt": "2026-12-30"
-  },
-  "n:https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-%EB%8D%94%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%B8%EC%A6%88%202027%ED%95%99%EB%85%84%EB%8F%84%20%EB%8C%80%ED%95%99%EC%83%9D%20%EC%9E%A5%ED%95%99%EC%82%AC%EC%97%85%20%ED%95%B8%EC%8F%98%EA%BF%88%208%EA%B8%B0%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EB%AA%A8%EC%A7%91%20%EA%B3%B5%EA%B3%A0": {
-   "attempts": 0,
-   "title": "더라이트핸즈 2027학년도 대학생 장학사업 핸쏘꿈 8기 장학생 모집 공고",
-   "lastTried": "2026-12-29",
-   "lastWhy": "열기 실패: page.goto: Timeout 20000ms exceeded.",
-   "nextTryAt": "2026-12-30"
   }
  }
 }
