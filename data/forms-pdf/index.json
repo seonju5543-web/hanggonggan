@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -69,18 +69,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-11-28"
-   }
-  ],
-  "auto-bbssc58944761artclviewdo": [
-   {
-    "file": "auto-bbssc58944761artclviewdo/1-운해장학금_신청지원서_수정_.pdf",
-    "name": "운해장학금 신청지원서 (수정).hwp",
-    "pages": 5,
-    "bytes": 151060,
-    "srcBytes": 65024,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-01"
    }
   ],
   "auto-jukr145237588artclviewdo": [
@@ -377,18 +365,6 @@
     "at": "2026-12-24"
    }
   ],
-  "auto-5menuid100ptabno5siteno2-1x791z8": [
-   {
-    "file": "auto-5menuid100ptabno5siteno2-1x791z8/1-_다빈치_2026학년도_동계방학_교내_근로지_추가_모집_지원서.pdf",
-    "name": "(다빈치) 2026학년도 동계방학 교내 근로지 추가 모집 지원서.hwp",
-    "pages": 1,
-    "bytes": 70897,
-    "srcBytes": 31744,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-24"
-   }
-  ],
   "auto-ent2431277135artclviewdo": [
    {
     "file": "auto-ent2431277135artclviewdo/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
@@ -453,6 +429,42 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-25"
+   }
+  ],
+  "auto-181bnum5233cate0qidx5233": [
+   {
+    "file": "auto-181bnum5233cate0qidx5233/1-26년_2학기_이수사정신청서_및_신청서류_취합_양식.pdf",
+    "name": "26년 2학기 이수사정신청서 및 신청서류 취합 양식.hwp",
+    "pages": 5,
+    "bytes": 184868,
+    "srcBytes": 65024,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-29"
+   }
+  ],
+  "auto-enoticedoarticleno771431": [
+   {
+    "file": "auto-enoticedoarticleno771431/1-창업장학금_신청서_및_개인정보_수집_이용_동의서.pdf",
+    "name": "창업장학금 신청서 및 개인정보 수집·이용 동의서.hwpx",
+    "pages": 2,
+    "bytes": 123138,
+    "srcBytes": 47872,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-29"
+   }
+  ],
+  "act-1iuqcx2": [
+   {
+    "file": "act-1iuqcx2/1-_붙임_1_참가신청서.pdf",
+    "name": "[붙임 1] 참가신청서.hwp",
+    "pages": 3,
+    "bytes": 158256,
+    "srcBytes": 57344,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-29"
    }
   ]
  },

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -205,19 +205,6 @@
     "at": "2026-12-01"
    }
   ],
-  "auto-bbssc58944761artclviewdo": [
-   {
-    "file": "auto-bbssc58944761artclviewdo/1-2027년도_제14기_운해장학생_선발요강_및_신청안내문_1_.pdf",
-    "name": "2027년도 제14기 운해장학생 선발요강 및 신청안내문 (1).hwp",
-    "pages": 2,
-    "bytes": 141866,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "31edf08a26cdb33b",
-    "at": "2026-12-01"
-   }
-  ],
   "act-1eifjdd": [
    {
     "file": "act-1eifjdd/2-261127_즉시_배포_대학_원_생이_설계한_반도체_실제_칩으로_선보여-_과기정통부_제2회_내_칩_My_Ch.pdf",
@@ -313,19 +300,6 @@
     "asIs": true,
     "srcHash": "7734583418383fdb",
     "at": "2026-12-04"
-   }
-  ],
-  "auto-451bnum5233cate0qidx5233": [
-   {
-    "file": "auto-451bnum5233cate0qidx5233/1-_붙임_2026학년도_하반기_공로장학금_신청_안내.pdf",
-    "name": "(붙임) 2026학년도 하반기 공로장학금 신청 안내.hwp",
-    "pages": 3,
-    "bytes": 195708,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "071b6d9d341c98d0",
-    "at": "2026-12-05"
    }
   ],
   "act-0vb1r3t": [
@@ -1203,11 +1177,63 @@
     "srcHash": "a31cdb90e02c9446",
     "at": "2026-12-25"
    }
+  ],
+  "auto-181bnum5233cate0qidx5233": [
+   {
+    "file": "auto-181bnum5233cate0qidx5233/1-26년_2학기_1차_성적우수장학금_신청_안내문_hwp.pdf",
+    "name": "26년 2학기 1차 성적우수장학금 신청 안내문 hwp.hwp",
+    "pages": 2,
+    "bytes": 159804,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "4a4501e4185a68c8",
+    "at": "2026-12-29"
+   },
+   {
+    "file": "auto-181bnum5233cate0qidx5233/2-26년_2학기_1차_성적우수장학금_신청_안내문_hwp.pdf",
+    "name": "26년 2학기 1차 성적우수장학금 신청 안내문 hwp.pdf",
+    "pages": 0,
+    "bytes": 139995,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "46badd8b7fbf986d",
+    "at": "2026-12-29"
+   }
+  ],
+  "auto-enoticedoarticleno771431": [
+   {
+    "file": "auto-enoticedoarticleno771431/1-26-2_창업장학금_대상자_선발_안내문.pdf",
+    "name": "26-2 창업장학금 대상자 선발 안내문.pdf",
+    "pages": 0,
+    "bytes": 130521,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "89786b2d8b6a337c",
+    "at": "2026-12-29"
+   }
+  ],
+  "act-1iuqcx2": [
+   {
+    "file": "act-1iuqcx2/1-_붙임_2_공모전_생성형_AI_활용_가이드라인.pdf",
+    "name": "[붙임 2] 공모전 생성형 AI 활용 가이드라인.hwp",
+    "pages": 1,
+    "bytes": 123368,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "bc60070647558cae",
+    "at": "2026-12-29"
+   }
   ]
  },
  "tried": {
   "act-1eifjdd|261127 즉시 (배포) 대학(원)생이 설계한 반도체, 실제 칩으로 선보여- 과기정통부, 「제2회 내 칩(My Chip) 경진대회」 개최 - (1).hwpx": {
-   "at": "2026-12-25",
+   "at": "2026-12-29",
    "why": "크기 밖(43965KB)",
    "mk": 4
   },
@@ -1217,7 +1243,7 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-   "at": "2026-12-25",
+   "at": "2026-12-29",
    "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
    "mk": 4
   },
@@ -1228,11 +1254,6 @@
    "ai": "mixed|붙임2)장학금신청서",
    "srcHash": "6d6032a1dcc16d00",
    "review": true
-  },
-  "act-0d0kpf7|(참고4) 2027년 제18기 사회리더 대학생 멘토링 멘토 신청 매뉴얼.pdf": {
-   "at": "2026-12-26",
-   "why": "주소 없음(모르는 내려받기 스크립트)",
-   "mk": 4
   },
   "auto-5menuid100ptabno5siteno2-0dpwe9k|붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": {
    "at": "2026-12-21",
@@ -1245,7 +1266,7 @@
    "mk": 4
   },
   "act-1rr3zrm|2027년도 동계 청년 행정체험연수 모집 공고.pdf": {
-   "at": "2026-12-25",
+   "at": "2026-12-29",
    "why": "HTTP 404",
    "mk": 4
   },

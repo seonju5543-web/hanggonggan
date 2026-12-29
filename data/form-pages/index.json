@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27",
+ "updatedAt": "2026-12-29",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -173,16 +173,6 @@
     "at": "2026-11-28"
    }
   ],
-  "auto-bbssc58944761artclviewdo": [
-   {
-    "src": "elig-1189eg-1.hwp",
-    "srcBytes": 50176,
-    "none": true,
-    "at": "2026-12-01",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
   "auto-amepagescholarshipnotice-1km4vbn": [
    {
     "src": "elig-4ke61a-1.pdf",
@@ -236,16 +226,6 @@
     "srcBytes": 125995,
     "none": true,
     "at": "2026-12-04",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-451bnum5233cate0qidx5233": [
-   {
-    "src": "elig-xntq5-1.hwp",
-    "srcBytes": 89600,
-    "none": true,
-    "at": "2026-12-05",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
    }
@@ -884,15 +864,6 @@
     "at": "2026-12-24"
    }
   ],
-  "auto-5menuid100ptabno5siteno2-1x791z8": [
-   {
-    "src": "form-qcjenk-1.hwp",
-    "srcBytes": 31744,
-    "none": true,
-    "at": "2026-12-25",
-    "ai": "mixed|3.신청내역"
-   }
-  ],
   "auto-amepagescholarshipnotice-0x4hkgk": [
    {
     "src": "form-okiu7-2.docx",
@@ -943,6 +914,38 @@
     "at": "2026-12-26",
     "why": "AI: 서식 없는 내용 문서",
     "ai": "content|"
+   }
+  ],
+  "auto-181bnum5233cate0qidx5233": [
+   {
+    "src": "elig-1f52q1-2.hwp",
+    "srcBytes": 79872,
+    "none": true,
+    "at": "2026-12-29",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-1f52q1-1.pdf",
+    "srcBytes": 139995,
+    "none": true,
+    "at": "2026-12-29",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-enoticedoarticleno771431": [
+   {
+    "file": "auto-enoticedoarticleno771431/1-elig-omc5e3-1_p3-4.pdf",
+    "name": "공고문 안 신청서 서식 (3~4쪽)",
+    "pages": 2,
+    "bytes": 194445,
+    "src": "elig-omc5e3-1.pdf",
+    "srcBytes": 130521,
+    "srcPages": "3~4",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2026-12-29",
+    "ai": "mixed|[붙임1]"
    }
   ]
  }
