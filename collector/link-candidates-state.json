@@ -439,6 +439,25 @@
   "round": "2026-12-17",
   "nextAt": "2026-12-08"
  },
+ "kosaf|2700039001|https://www.wooyang.org/News/?idx=177168952&bmode=view": {
+  "ds": "kosaf",
+  "key": "2700039001",
+  "url": "https://www.wooyang.org/News/?idx=177168952&bmode=view",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15) --> --> --> 장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15)",
+  "firstAt": "2026-12-29",
+  "lastAt": "2026-12-29",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-15",
+  "nextAt": "2026-12-30"
+ },
  "kosaf|2700039023|https://www.wooyang.org/News/?bmode=view&idx=176040434": {
   "ds": "kosaf",
   "key": "2700039023",
@@ -597,6 +616,22 @@
    "2700317008"
   ]
  },
+ "kosaf|2700590001|board:https://www.bsseogu.go.kr/news/index.bsseogu": {
+  "ds": "kosaf",
+  "key": "2700590001",
+  "url": "",
+  "board": "https://www.bsseogu.go.kr/news/index.bsseogu",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "firstAt": "2026-12-29",
+  "lastAt": "2026-12-29",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판 목록(12줄)에서 그 글을 하나로 못 고름",
+  "checks": {},
+  "round": "2027-02-05",
+  "nextAt": "2026-12-30"
+ },
  "kosaf|2700602003|board:https://www.woonhaefoundation.org/kor/information/scholarship_notice.html": {
   "ds": "kosaf",
   "key": "2700602003",
@@ -719,6 +754,31 @@
   },
   "round": "2027-01-15",
   "nextAt": "2027-01-05"
+ },
+ "kosaf|2700769001|http://www.jblove.or.kr/bbs_shop/read.htm?board_code=rwdboard&idx=1675694&cate_sub_idx=0": {
+  "ds": "kosaf",
+  "key": "2700769001",
+  "url": "http://www.jblove.or.kr/bbs_shop/read.htm?board_code=rwdboard&idx=1675694&cate_sub_idx=0",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "2027년 장학생 선발요강 2026-12-24 -->",
+  "firstAt": "2026-12-29",
+  "lastAt": "2026-12-29",
+  "tries": 1,
+  "status": "rejected",
+  "why": "마감이 다름(글 2026-02-19 · 이번 회차 2027-02-19)",
+  "checks": {
+   "C": "ok",
+   "L": "weak",
+   "H": "ok",
+   "T": "ok",
+   "R": "fail",
+   "X": "fail",
+   "P": "ok"
+  },
+  "round": "2027-02-19",
+  "decidedAt": "2026-12-29",
+  "also": []
  },
  "kosaf|2700838002|board:https://www.woonkyung.or.kr/blog/categories/program1": {
   "ds": "kosaf",
@@ -1087,6 +1147,34 @@
   "decidedAt": "2026-12-05",
   "verifiedAt": "2026-12-05",
   "also": []
+ },
+ "kosaf|2704166001|http://hjyf.or.kr/bbs/board.php?tbl=bbs31&mode=VIEW&num=20&category=&findType=&findWord=&sort1=&sort2=&it_id=&shop_flag=&mobile_flag=&page=1": {
+  "ds": "kosaf",
+  "key": "2704166001",
+  "url": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31&mode=VIEW&num=20&category=&findType=&findWord=&sort1=&sort2=&it_id=&shop_flag=&mobile_flag=&page=1",
+  "source": "board",
+  "by": "로봇(층2 글 사냥꾼)",
+  "title": "2027년 허지영장학재단 희망장학금, 우수인재장학금 장학생 선발 안내",
+  "firstAt": "2026-12-29",
+  "lastAt": "2026-12-29",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 재단·그 사업·이번 회차 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok",
+   "X": "ok",
+   "P": "ok"
+  },
+  "round": "2027-01-08",
+  "decidedAt": "2026-12-29",
+  "verifiedAt": "2026-12-29",
+  "also": [
+   "2704166002"
+  ]
  },
  "kosaf|2704166003|board:http://hjyf.or.kr/bbs/board.php?tbl=bbs31": {
   "ds": "kosaf",
