@@ -6699,6 +6699,84 @@
    "dir": "insta/pub/2700039002",
    "at": "2026-12-29",
    "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "0792002",
+   "org": "재단법인박승희장학재단",
+   "name": "복지장학금",
+   "due": "2027-01-19",
+   "school": null,
+   "tplNo": 2,
+   "cards": 5,
+   "dir": "insta/pub/0792002",
+   "at": "2026-12-29",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "0792001",
+   "org": "재단법인박승희장학재단",
+   "name": "코스모스장학금",
+   "due": "2027-01-19",
+   "school": null,
+   "tplNo": 3,
+   "cards": 5,
+   "dir": "insta/pub/0792001",
+   "at": "2026-12-29",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2703643001",
+   "org": "(사)새롭고 하나된 조국을 위한 모임",
+   "name": "학업증진 장학금",
+   "due": "2027-01-15",
+   "school": null,
+   "tplNo": 4,
+   "cards": 5,
+   "dir": "insta/pub/2703643001",
+   "at": "2026-12-29",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700039003",
+   "org": "재단법인 우양",
+   "name": "탈북대학생장학금(나래)",
+   "due": "2027-01-15",
+   "school": null,
+   "tplNo": 4,
+   "cards": 5,
+   "dir": "insta/pub/2700039003",
+   "at": "2026-12-29",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "0874001",
+   "org": "사단법인대불",
+   "name": "시곡장학금",
+   "due": "2027-01-25",
+   "school": null,
+   "tplNo": 4,
+   "cards": 5,
+   "dir": "insta/pub/0874001",
+   "at": "2026-12-29",
+   "dates": "absolute"
+  },
+  {
+   "status": "prepared",
+   "code": "2700155001",
+   "org": "선재교육문화장학재단",
+   "name": "장학생",
+   "due": "2027-01-29",
+   "school": null,
+   "tplNo": 4,
+   "cards": 5,
+   "dir": "insta/pub/2700155001",
+   "at": "2026-12-29",
+   "dates": "absolute"
   }
  ]
 }
