@@ -1,7 +1,29 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "[강원국제개발협력센터] 2027년 국제개발협력 진로탐색 프로그램 <알쓸진잡> 접수안내(~1/17)",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11787&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-29",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-29",
+   "thumb": "data/news/img/2e5f2186a17e90bf.webp",
+   "desc": "강원국제개발협력센터에서는 강원지역 청년의 국제개발협력 분야 진로탐색 및 진출을 지원하고자 아래와 같이 프로그램을 개최합니다."
+  },
+  {
+   "title": "[강릉·원주] 2026학년도 교양교육과정 개선을 위한 만족도 조사 안내 🎁",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11786&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-28",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-29",
+   "thumb": "data/news/img/1a991ecc9d3fd6ce.webp",
+   "desc": "안녕하세요. 강릉교양교육센터입니다. 일 년 동안 강의 듣고, 과제하고, 시험 치르느라 정말 고생 많았습니다! 우리 캠퍼스는 매년 교양교육과정의 질적 개선과 내실 있는 운영을 위해 만족도 조사를 실시하고 있습니다."
+  },
   {
    "title": "의학교육동(모듈러) 제안서 평가결과 공개",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11780&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -30,7 +52,6 @@
    "campus": "",
    "src": "784a7e0d",
    "foundAt": "2026-12-23",
-   "thumb": "data/news/img/390d420df6edb8e0.webp",
    "desc": "안녕하세요, 강릉교양교육센터입니다. 일 년 동안 강의 듣고, 과제하고, 시험 치르느라 정~~말 고생 많았습니다. 올해 들은 교양 수업, 어땠나요? 좋았던 점도, 아쉬웠던 점도 솔직하게 알려주세요."
   },
   {
@@ -399,28 +420,6 @@
    "foundAt": "2026-12-08",
    "thumb": "data/news/img/cb481a361826dca8.webp",
    "desc": "책과 함께, 조금 더 따뜻한 겨울 시간을 넘어 오늘의 마음에 닿는 세계고전문학 부터 전국인기도서 , 우리 대학 교수 저술 우수학술도서 까지! 올해의 마지막 북큐레이션 전시를 열었습니다."
-  },
-  {
-   "title": "[생활협동조합] 2학기 기말고사 야식마차 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11727&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-12-06",
-   "kind": "학사",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-12-06",
-   "thumb": "data/news/img/68031d52761eed58.webp"
-  },
-  {
-   "title": "[생활협동조합] 12/10 백록관식당 석식 운영 안내",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11726&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-12-06",
-   "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-12-06",
-   "thumb": "data/news/img/7468e3976f4a939b.webp"
   }
  ]
 }

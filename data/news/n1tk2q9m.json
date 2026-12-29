@@ -1,26 +1,99 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "items": [
   {
    "title": "[학부] 2026학년도 겨울 계절학기 개강 후 수강 취소기간 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368772&article.offset=0&articleLimit=10&no=350",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368772&article.offset=0&articleLimit=10&no=347",
    "postedAt": "2026-12-28",
    "kind": "학사",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-28",
+   "foundAt": "2026-12-29",
    "desc": "2026 학년도 겨울 계절학기 개강 후 수강 취소 를 다음과 같이 안내하오니 유의하여 신청하시기 바랍니다 ."
   },
   {
    "title": "[학부] 2027년 2월 졸업의사 변경 기간 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=350",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=347",
    "postedAt": "2026-12-24",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-28"
+   "foundAt": "2026-12-29",
+   "desc": "2026학년도 전기(2027년 2월) 학부 졸업의사와 관련하여 변경기간을 아래와 같이 안내하오니, 졸업 의사에 변경이 필요하신 분은 아래의 기간에 반드시 변경하시기 바랍니다."
+  },
+  {
+   "title": "[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=347",
+   "postedAt": "2026-11-27",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "[인재개발원] 1월 진로콘서트: 글로벌 리더로 가는 길(1/12(화))",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368793&article.offset=0&articleLimit=10&no=345",
+   "postedAt": "2026-12-29",
+   "kind": "행사",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-29",
+   "desc": "🌎 이화에서 세계로, 글로벌 리더로 성장하기까지! 맥킨지, 구글, 삼성전자, 야놀자 등 국내외 유수 기업에서 커리어를 쌓아온 선배님이 들려주는 도전과 성장의 이야기. 더 넓은 무대에서의 커리어를 꿈꾸는 벗이라면,…"
+  },
+  {
+   "title": "[채용] 총장실 계약직원 모집(행사지원, 사무보조)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368792&article.offset=0&articleLimit=10&no=344",
+   "postedAt": "2026-12-29",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-29",
+   "desc": "이화여자대학교 총장실에서 근무할 계약직원을 다음과 같이 모집하오니 관심있는 분들의 많은 지원을 바랍니다."
+  },
+  {
+   "title": "[대학원혁신연구실] 4단계 BK21 대학원혁신지원사업 제1회 EWHA 성과포럼 행사 진행 도우미 아르바이트 모집",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368791&article.offset=0&articleLimit=10&no=343",
+   "postedAt": "2026-12-29",
+   "kind": "행사",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-29",
+   "desc": "1. 근무 장소: ECC 이삼봉홀 2. 근무 일시: 2027년 2월 4일(목) 08:00~17:00(8시간, 점심시간 1시간 포함)"
+  },
+  {
+   "title": "[출판문화원 신간안내] <다른 세계들: 한국문학의 사고실험>",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368790&article.offset=0&articleLimit=10&no=342",
+   "postedAt": "2026-12-29",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-29"
+  },
+  {
+   "title": "[건축팀] 교내 건축물 드론점검 안내(12.30.수~12.31.목)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368788&article.offset=0&articleLimit=10&no=341",
+   "postedAt": "2026-12-28",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-29",
+   "desc": "1. 점검기간: 2026. 12. 30.(수) ~ 2026. 12. 31.(목) 9:30~17시 2. 대상 건축물: 대강당, 체육관A동, 체육관BC동, 교육관A동, 약학관A동, 본관, 진선미관, 생활환경관 및…"
+  },
+  {
+   "title": "[건축팀] 아산공학관 주차구역 3개소 주차 제한 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368786&article.offset=0&articleLimit=10&no=340",
+   "postedAt": "2026-12-28",
+   "kind": "생활",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-29",
+   "desc": "아산공학관 천장 교체 공사의 폐기물 적치로 인하여, 아래와 같이 주차구역 일부의 주차가 제한됨을 안내 드리오니 양해와 협조 부탁드립니다."
   },
   {
    "title": "대표홈페이지 통합검색서비스 간헐적 중지(12/28(월), 17시30분 ~ 18시30분)안내",
@@ -30,37 +103,6 @@
    "campus": "",
    "src": "ec6597da",
    "foundAt": "2026-12-28"
-  },
-  {
-   "title": "[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368227&article.offset=0&articleLimit=10&no=350",
-   "postedAt": "2026-11-27",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-28"
-  },
-  {
-   "title": "[건축팀] 교내 건축물 드론점검 안내(12.30.수~12.31.목)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368788&article.offset=0&articleLimit=10&no=349",
-   "postedAt": "2026-12-28",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-28",
-   "desc": "1. 점검기간: 2026. 12. 30.(수) ~ 2026. 12. 31.(목) 9:30~17시 2. 대상 건축물: 대강당, 체육관A동, 체육관BC동, 교육관A동, 약학관A동, 본관, 진선미관, 생활환경관 및…"
-  },
-  {
-   "title": "[건축팀] 아산공학관 주차구역 3개소 주차 제한 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368786&article.offset=0&articleLimit=10&no=348",
-   "postedAt": "2026-12-28",
-   "kind": "생활",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-28",
-   "thumb": "data/news/img/11f979062f5bcdd8.webp",
-   "desc": "아산공학관 천장 교체 공사의 폐기물 적치로 인하여, 아래와 같이 주차구역 일부의 주차가 제한됨을 안내 드리오니 양해와 협조 부탁드립니다."
   },
   {
    "title": "[특수교육학과] BK21 FOUR 연구교수 모집(~1/2)",
@@ -375,47 +417,6 @@
    "src": "ec6597da",
    "foundAt": "2026-12-23",
    "desc": "1. 모집 인원: A급 조교(디자인) 1명 2. 지원자격 가. 2026학년도 1학기 일반·전문·특수대학원의 정규등록 재학생(신입생 포함)"
-  },
-  {
-   "title": "[인재개발원 법전원진학반] 2027 리트반(Pre-LEET) 과정 실원 모집 (※ 모의고사: 27.1.22.(금) 오후 2시-4시)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368707&article.offset=0&articleLimit=10&no=354",
-   "postedAt": "2026-12-22",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "desc": "인재개발원 법전원진학반은 법전원 진학을 희망하는 학생들의 LEET 준비 지원을 위해 리트반(Pre-LEET) 과정 실원을 모집합니다."
-  },
-  {
-   "title": "[용역/일반경쟁]정보인프라팀/의학관(마곡) 통신(인터넷/전화) 서비스 단가계약(36개월)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368704&article.offset=0&articleLimit=10&no=353",
-   "postedAt": "2026-12-22",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "desc": "입 찰 안 내 (2026- 구매팀 -675) 본 입찰은 전자입찰 홈페이지 이비즈포유 ( https://www.ebiz4u.co.kr ) 를 통해서 이루어집니다 ."
-  },
-  {
-   "title": "[조교모집] 인문과학대학 인문융합전공 2027학년도 1학기 A, B급 조교(대학원생) 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368703&article.offset=0&articleLimit=10&no=352",
-   "postedAt": "2026-12-22",
-   "kind": "학사",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "desc": "인문과학대학 인문융합전공 사무실(학관 401호)에서 2027-1학기 학과 조교를 모집합니다. 근무를 희망하는 학생들은 아래 내용을 확인하시고 지원바랍니다."
-  },
-  {
-   "title": "[채용] 이화여대 아동발달센터 계약직 행정인력 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368699&article.offset=0&articleLimit=10&no=351",
-   "postedAt": "2026-12-22",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23"
   }
  ]
 }

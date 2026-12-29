@@ -1,7 +1,40 @@
 {
  "school": "충북대학교",
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "2027-1학기 국가거점국립대학 학점교류 안내(전북대)",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172721&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-29",
+   "kind": "학사",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-29",
+   "desc": "국가거점국립대학 학생교류 활성화 협약에 의거 2027학년도 1학기 본교 학생(학부생) 학점교류 계획(충북대→거점국립대)을 아래와 같이 안내하오니 관심있는 학생들은 신청하여 주시기 바랍니다."
+  },
+  {
+   "title": "충북대학교 초빙교원 채용공고(연구대학원혁신처 대학원혁신부)",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172719&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-29",
+   "kind": "채용",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-29",
+   "desc": "충북대학교 공고 제2026-0506호 충북대학교 초빙교원 채용을 다음과 같이 실시하오니 많은 지원 바랍니다."
+  },
+  {
+   "title": "2027-1학기 국가거점국립대학 학점교류 안내(강원대)",
+   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172718&pageUnit=10&searchCnd=all&pageIndex=1",
+   "postedAt": "2026-12-29",
+   "kind": "학사",
+   "school": "충북대학교",
+   "campus": "",
+   "src": "76d254e7",
+   "foundAt": "2026-12-29",
+   "desc": "국가거점국립대학 학생교류 활성화 협약에 의거 2027학년도 1학기 본교 학생(학부생) 학점교류 계획(충북대→거점국립대)을 아래와 같이 안내하오니 관심있는 학생들은 신청하여 주시기 바랍니다."
+  },
   {
    "title": "[연구진흥과]충북대학교 교육공무원(조교) 신규 채용 '부서 면접 심사' 안내",
    "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=172670&pageUnit=10&searchCnd=all&pageIndex=1",
@@ -390,18 +423,6 @@
    "src": "76d254e7",
    "foundAt": "2026-12-01",
    "desc": ": 산업통상부가 주관하고 한국무역협회가 위탁 운영하는 지역특화청년무역전문가 양성사업단으로 국내 중소기업의 수출 활성화를 돕고, 학생들의 수출실무능력 향상을 지원하는 국책사업단 * GTEP 활동내용 -1~2월 중…"
-  },
-  {
-   "title": "2026학년도 2학기 기말고사 열공야식 행사 안내",
-   "url": "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=813&bbsNo=8&nttNo=171982&pageUnit=10&searchCnd=all&pageIndex=1",
-   "postedAt": "2026-11-30",
-   "kind": "학사",
-   "school": "충북대학교",
-   "campus": "",
-   "src": "76d254e7",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/b0128a36a437b6cd.webp",
-   "desc": "> 잇츠미 어플리케이션을 통해 사전 신청(600명 선착순) < 2. 장소: 제1학생회관 1층 한빛식당"
   }
  ]
 }

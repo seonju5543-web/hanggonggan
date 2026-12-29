@@ -1,7 +1,30 @@
 {
  "school": "서울대학교",
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "2026학년도 제2차 학부대학 전임교원 채용 공고(~1/14)",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=998",
+   "postedAt": "2026-12-29",
+   "kind": "채용",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-12-29",
+   "desc": "※ 자세한 사항은 붙임의 공고문을 참고하시기 바랍니다. ㅁ 채용분야 및 인원 채용분야 채용인원 (융합과학기술대학원 분자의학및바이오제약학과 협약겸무) 의학·공학 융합교육"
+  },
+  {
+   "title": "2026년 외국인 유학생 한국어능력시험(TOPIK) 응시료 지원 안내",
+   "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=997",
+   "postedAt": "2026-12-29",
+   "school": "서울대학교",
+   "campus": "",
+   "board": "학부대학 공지",
+   "src": "efac1856",
+   "foundAt": "2026-12-29",
+   "desc": "서울대학교 국제처에서 외국인 유학생의 한국어능력 향상과 한국어 학습을 지원하기 위해 TOPIK 응시료를 지원하오니, 해당하는 학생들의 많은 신청 바랍니다."
+  },
   {
    "title": "2027년도 병역판정검사 일자 및 장소 본인선택 안내",
    "url": "https://snuc.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=993",

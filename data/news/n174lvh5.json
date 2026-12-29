@@ -1,7 +1,18 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-28",
+ "updatedAt": "2026-12-29",
  "items": [
+  {
+   "title": "[교수학습개발원] 2026학년도 제2차 ‘Teaching & Research Forum’ 영상 업로드 및 시청 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279229&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-29",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-29",
+   "thumb": "data/news/img/3fa9946bb8b55ebf.webp",
+   "desc": "안녕하세요 , 교수학습개발원입니다. 2026학년도 가톨릭대학교 연구우수상 수상 교수님의 인터뷰 영상을 공개합니다."
+  },
   {
    "title": "[앵커사업단] ESG 자격교육 연계 GX 전문인력 양성교육 운영 안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279214&article.offset=0&articleLimit=10",
@@ -422,16 +433,6 @@
    "foundAt": "2026-12-03",
    "thumb": "data/news/img/ffe7524d50017964.webp",
    "desc": "이번 전시는 전국 디자인 관련 대학의 졸업작품을 한자리에서 만나볼 수 있는 연합 전시로, 50개 대학 64개 학과가 참여하여 다양한 디자인 분야의 작품과 새로운 아이디어를 선보입니다."
-  },
-  {
-   "title": "[학부대학운영팀] 2026학년도 2학기 Trinity DESIGNer 오픈배지 신청 안내 (~2026.12.10.)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278446&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-02",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-12-03",
-   "desc": "우리 대학 학생들이 자신의 역량을 인증하고 다양한 배지를 가질 수 있는 기회를 제공합니다."
   }
  ]
 }
