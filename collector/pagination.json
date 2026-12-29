@@ -20,11 +20,7 @@
   "checkedAt": "2026-12-23"
  },
  "https://dep.hufs.ac.kr/student/12767/subview.do": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "page"
-  },
+  "ok": false,
   "checkedAt": "2026-12-29"
  },
  "https://www.uos.ac.kr/korNotice/list.do?list_id=FA1": {
@@ -85,7 +81,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=list&srCategoryId=22": {
   "ok": false,
@@ -97,7 +93,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://www.kyonggi.ac.kr/www/selectBbsNttList.do?key=7520&bbsNo=1073&pageUnit=10&sf.pnos=1073&sf.pnos=888&searchCnd=WRTER&searchKrwd=%EC%9E%A5%ED%95%99": {
   "ok": false,
@@ -117,7 +113,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://home.knu.ac.kr/HOME/knussw/index.htm": {
   "ok": false,
@@ -141,11 +137,11 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://www.cbnu.ac.kr/www/selectBbsNttList.do?bbsNo=8&key=815&searchCtgry=%ED%95%99%EC%82%AC/%EC%9E%A5%ED%95%99": {
   "ok": false,
-  "checkedAt": "2026-12-15"
+  "checkedAt": "2026-12-29"
  },
  "https://nano.pknu.ac.kr/nano/2432": {
   "ok": false,
@@ -153,7 +149,7 @@
  },
  "https://kangwon.ac.kr/ko/bbs/750/list.do": {
   "ok": false,
-  "checkedAt": "2026-12-15"
+  "checkedAt": "2026-12-29"
  },
  "https://www.yonsei.ac.kr/sc/254/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc2MlMkY1OCUyRmFydGNsTGlzdC5kbyUzRmZpbmRDbFNlcSUzRDI1NyUyNg%3D%3D": {
   "ok": false,
@@ -406,19 +402,15 @@
  },
  "https://www.iljufoundation.org/homepage/index.do": {
   "ok": false,
-  "checkedAt": "2026-12-15"
+  "checkedAt": "2026-12-29"
  },
  "http://www.hjsfoundation.or.kr/": {
   "ok": false,
   "checkedAt": "2026-12-18"
  },
  "https://mirae.yonsei.ac.kr/bbs/wj/104/artclList.do?findClSeq=100": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "page"
-  },
-  "checkedAt": "2026-12-28"
+  "ok": false,
+  "checkedAt": "2026-12-29"
  },
  "https://sejong.korea.ac.kr/koreaSejong/7906/subview.do": {
   "ok": false,
@@ -434,7 +426,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://www.hufs.ac.kr/hufs/11302/subview.do": {
   "ok": false,
@@ -546,7 +538,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://www.emons.co.kr/company/notice/notice_list.php": {
   "ok": false,
@@ -562,7 +554,7 @@
  },
  "http://www.kaebyok.co.kr/board/pick/list?page=1": {
   "ok": false,
-  "checkedAt": "2026-12-15"
+  "checkedAt": "2026-12-29"
  },
  "https://www.kts.ac.kr/home/gonji/1954": {
   "ok": true,
@@ -570,7 +562,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://parkseoboscholarship.org/26": {
   "ok": true,
@@ -578,7 +570,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://www.insulationkorea.co.kr/board/charity/board_list.php": {
   "ok": false,
@@ -594,7 +586,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-29"
  },
  "https://www.pknu.ac.kr/main/163?cd=10004": {
   "ok": false,

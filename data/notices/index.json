@@ -3,6 +3,46 @@
  "updatedAt": "2026-12-29",
  "schools": 44,
  "files": {
+  "고려대학교 세종캠퍼스": {
+   "file": "n1ch7t87.json",
+   "count": 19
+  },
+  "동국대학교 WISE캠퍼스": {
+   "file": "n2we95k.json",
+   "count": 14
+  },
+  "명지대학교": {
+   "file": "ntyl0r5.json",
+   "count": 20
+  },
+  "이화여자대학교": {
+   "file": "n1tk2q9m.json",
+   "count": 41
+  },
+  "인하대학교": {
+   "file": "nkeh7pq.json",
+   "count": 39
+  },
+  "경기대학교": {
+   "file": "ntxxf09.json",
+   "count": 16
+  },
+  "서울과학기술대학교": {
+   "file": "n14kv35j.json",
+   "count": 60
+  },
+  "서울교육대학교": {
+   "file": "n18ebv4b.json",
+   "count": 8
+  },
+  "경북대학교": {
+   "file": "nf097dk.json",
+   "count": 21
+  },
+  "부경대학교": {
+   "file": "n1nesasz.json",
+   "count": 16
+  },
   "상명대학교": {
    "file": "n1ozjjw8.json",
    "count": 44
@@ -27,17 +67,9 @@
    "file": "n1or8oiw.json",
    "count": 50
   },
-  "이화여자대학교": {
-   "file": "n1tk2q9m.json",
-   "count": 37
-  },
   "가톨릭대학교": {
    "file": "n174lvh5.json",
    "count": 27
-  },
-  "서울과학기술대학교": {
-   "file": "n14kv35j.json",
-   "count": 60
   },
   "한국방송통신대학교": {
    "file": "n1uf7bji.json",
@@ -51,10 +83,6 @@
    "file": "n1qr99q6.json",
    "count": 14
   },
-  "부경대학교": {
-   "file": "n1nesasz.json",
-   "count": 15
-  },
   "부산대학교": {
    "file": "n13zozby.json",
    "count": 8
@@ -62,10 +90,6 @@
   "서울시립대학교": {
    "file": "n1au199v.json",
    "count": 27
-  },
-  "고려대학교 세종캠퍼스": {
-   "file": "n1ch7t87.json",
-   "count": 18
   },
   "서강대학교": {
    "file": "n14n199r.json",
@@ -87,10 +111,6 @@
    "file": "nmljo8t.json",
    "count": 36
   },
-  "경기대학교": {
-   "file": "ntxxf09.json",
-   "count": 15
-  },
   "강원대학교": {
    "file": "nlzhvsh.json",
    "count": 36
@@ -111,21 +131,9 @@
    "file": "n6xhy7d.json",
    "count": 27
   },
-  "명지대학교": {
-   "file": "ntyl0r5.json",
-   "count": 19
-  },
-  "경북대학교": {
-   "file": "nf097dk.json",
-   "count": 20
-  },
   "세종대학교": {
    "file": "n1mo5fbn.json",
    "count": 9
-  },
-  "인하대학교": {
-   "file": "nkeh7pq.json",
-   "count": 38
   },
   "영남대학교": {
    "file": "n12kfbyt.json",
@@ -143,10 +151,6 @@
    "file": "n1w4hprp.json",
    "count": 37
   },
-  "서울교육대학교": {
-   "file": "n18ebv4b.json",
-   "count": 8
-  },
   "연세대학교 미래캠퍼스": {
    "file": "n1if6uwu.json",
    "count": 17
@@ -161,10 +165,6 @@
   },
   "한국항공대학교": {
    "file": "n1as48ix.json",
-   "count": 12
-  },
-  "동국대학교 WISE캠퍼스": {
-   "file": "n2we95k.json",
    "count": 12
   },
   "숙명여자대학교": {
