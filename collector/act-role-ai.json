@@ -1687,6 +1687,64 @@
      "why": "연구 참여자 모집 조건·일정·혜택을 담은 홍보 포스터로 읽는 글입니다."
     }
    ]
+  },
+  "act-1jjw71r": {
+   "at": "2026-12-29",
+   "docs": [
+    {
+     "file": "text-66fd7d29d752f333",
+     "attach": null,
+     "hash": "66fd7d29d752f333",
+     "role": "content",
+     "formStart": "",
+     "why": "사업설명회와 참여대상·지원내용·일정을 안내하는 홍보 포스터로, 학생이 채우는 서식이 없습니다."
+    }
+   ]
+  },
+  "act-1iuqcx2": {
+   "at": "2026-12-29",
+   "docs": [
+    {
+     "file": "text-5d2b8c212387b9c8",
+     "attach": null,
+     "hash": "5d2b8c212387b9c8",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전 이름·신청 기간·참가 자격·참가 형태가 담긴 포스터 그림입니다."
+    },
+    {
+     "file": "text-ded95eed19f2dcc1",
+     "attach": null,
+     "hash": "ded95eed19f2dcc1",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제와 분야별 출품 규격을 안내하는 포스터 그림입니다."
+    },
+    {
+     "file": "text-13d69a11c04c49e1",
+     "attach": null,
+     "hash": "13d69a11c04c49e1",
+     "role": "content",
+     "formStart": "",
+     "why": "신청 방법·시상 내역·결과 발표·AI 활용 안내·문의처를 담은 포스터 그림입니다."
+    },
+    {
+     "file": "form-1fevbt-1.hwp",
+     "attach": "[붙임 1] 참가신청서.hwp",
+     "hash": "48ba4c5ecc45fe39",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성·서명해 업로드하는 참가신청서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1fevbt-2.hwp",
+     "attach": "[붙임 2] 공모전 생성형 AI 활용 가이드라인.hwp",
+     "hash": "bc60070647558cae",
+     "role": "content",
+     "formStart": "",
+     "why": "생성형 AI 활용 원칙·금지사항·저작권·위반 시 조치를 설명하는 안내문입니다."
+    }
+   ]
   }
  },
  "updatedAt": "2026-12-29"

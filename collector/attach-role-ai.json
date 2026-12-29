@@ -1519,6 +1519,32 @@
      "why": "선발 안내문 뒤에 학생이 작성하는 신청서와 개인정보 동의서 서식이 함께 붙어 있습니다."
     }
    ]
+  },
+  "auto-krbbskr846564artclviewdo": {
+   "at": "2026-12-29",
+   "docs": [
+    {
+     "file": "form-18ft1h-1.hwp",
+     "attach": "Remember0727 단체부문 신청서 양식.hwp",
+     "hash": "83d0eab1a170ca01",
+     "role": "form",
+     "formStart": "",
+     "why": "단체부문 신청자가 직접 작성해 제출하는 Remember0727 장학금 신청서 양식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-1bnum57138cate0qidx57138": {
+   "at": "2026-12-29",
+   "docs": [
+    {
+     "file": "form-1p46ti-1.hwp",
+     "attach": "서식1. 국가근로장학생 지원서(학생).hwp",
+     "hash": "9ea40837a17ea787",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 국가근로장학생 지원서 서식만 들어 있는 파일입니다."
+    }
+   ]
   }
  }
 }
