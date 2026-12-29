@@ -1745,7 +1745,33 @@
      "why": "생성형 AI 활용 원칙·금지사항·저작권·위반 시 조치를 설명하는 안내문입니다."
     }
    ]
+  },
+  "act-0nsjuj1": {
+   "at": "2026-12-30",
+   "docs": [
+    {
+     "file": "text-971bd4a7120ebc4b",
+     "attach": null,
+     "hash": "971bd4a7120ebc4b",
+     "role": "content",
+     "formStart": "",
+     "why": "모집개요·자격·혜택·접수방법·일정을 담은 모집 포스터 그림으로 읽는 글입니다."
+    }
+   ]
+  },
+  "act-13hbq4w": {
+   "at": "2026-12-30",
+   "docs": [
+    {
+     "file": "text-53d4494103e13c35",
+     "attach": null,
+     "hash": "53d4494103e13c35",
+     "role": "content",
+     "formStart": "",
+     "why": "모집대상·인원·접수기간·활동혜택 등을 담은 모집 포스터 그림입니다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-29"
+ "updatedAt": "2026-12-30"
 }
