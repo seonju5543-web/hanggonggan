@@ -3190,6 +3190,20 @@
    "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
    "tries": 1,
    "v": 2
+  },
+  "act-1c38cbg": {
+   "at": "2026-12-29",
+   "school": "www.kw.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1jjw71r": {
+   "at": "2026-12-29",
+   "school": "www.kw.ac.kr",
+   "file": "data/act-posters/6b3d34b0a6739565.webp",
+   "src": "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_29_140552.png",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -3511,6 +3525,9 @@
    ],
    "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_24_120622.png": [
     "act-0mnd7t7"
+   ],
+   "https://www.kw.ac.kr/KWData/webeditor/2026/2026_12_29_140552.png": [
+    "act-1jjw71r"
    ]
   },
   "www.k-startup.go.kr": {
