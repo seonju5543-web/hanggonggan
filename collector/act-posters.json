@@ -3134,6 +3134,62 @@
    "src": "https://www.sookmyung.ac.kr/_attach/sookmyung/editor-image/2026/12/rhWfRjnENkctpkPTtyuPVovEDp.png",
    "v": 2,
    "noRobots": true
+  },
+  "api-vol1365-3544812": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3545940": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3550731": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3552839": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3552841": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3554762": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3556832": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3556938": {
+   "at": "2026-12-29",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
   }
  },
  "srcSeen": {
