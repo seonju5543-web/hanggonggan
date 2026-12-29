@@ -1,6 +1,21 @@
 {
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
+  {
+   "title": "2027학년도 1학기 AI학업장려 학자금대출 시행계획 안내",
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21630",
+   "attachments": [
+    {
+     "name": "2027학년도 1학기 AI학업장려 학자금대출 시행계획(안).pdf",
+     "url": "javascript:fileDown('HP.BRD.UPLOAD', '21630', '1'); return false;"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "",
+   "campus": "",
+   "host": "한국장학재단 공지",
+   "foundAt": "2026-12-29"
+  },
   {
    "title": "2027년 허지영장학재단 희망장학금, 우수인재장학금 장학생 선발 안내",
    "url": "http://hjyf.or.kr/bbs/board.php?tbl=bbs31&mode=VIEW&num=20&category=&findType=&findWord=&sort1=&sort2=&it_id=&shop_flag=&mobile_flag=&page=1",
@@ -216,17 +231,6 @@
    "campus": "",
    "host": "대산농촌재단",
    "foundAt": "2026-12-17"
-  },
-  {
-   "title": "★2027년 복권기금 꿈사다리 우수 계속장학생 학업보고서 제출 및 정기심사 안내",
-   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21587",
-   "attachments": [],
-   "deadlineHint": "제출기간 □ '26. 12. 17.(목) 09시 ~ 12. 28.(월) 18시 까지 ※ 추가 제출 및 수정기간(2·3차)의 경우 별도 공지 예정",
-   "deadline": "2026-12-28",
-   "school": "",
-   "campus": "",
-   "host": "한국장학재단 공지",
-   "foundAt": "2026-12-16"
   },
   {
    "title": "[한국농어민신문] 대산농촌재단, 2027년도 대산장학생 모집...11월 11일까지",

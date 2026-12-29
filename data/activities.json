@@ -1,6 +1,120 @@
 {
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
+  {
+   "title": "[국민권익위원회] 국민권익위원회 2030청년자문단 모집",
+   "url": "https://www.2030db.go.kr/user/ntt/BBS_0000000000000005/NTT_0000000000000816/selectNttDetail.do",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "등록방법 안내(PDF 매뉴얼) (새 창 열림)",
+     "url": "https://www.2030db.go.kr/js/common/pdfjs/web/viewer.html?file=/file/2030Manual.pdf"
+    },
+    {
+     "name": "재외국민 회원가입 매뉴얼 (새 창 열림)",
+     "url": "https://www.2030db.go.kr/js/common/pdfjs/web/viewer.html?file=/file/joinManual.pdf"
+    },
+    {
+     "name": "2027년 권익위 2030청년자문단 모집공고.pdf",
+     "url": "javascript:return fn_egov_downFile('RklMRV8wMDAwMDAwMDAyMDk2OTA=','0')"
+    }
+   ],
+   "deadlineHint": "모집기간: 2026. 12. 21.(월) 09:00 ~ 2027. 1. 4.(월) 18:00 / 15일간 ○ 모집인원: 17명 내외 ○ 단원임기",
+   "deadline": "2027-01-04",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 21.(월) 09:00 ~ 2027. 1. 4.(월) 18:00 / 15일간"
+    },
+    {
+     "label": "활동기간",
+     "text": "2026-12-21 09:00 ~ 2027-01-04 18:00"
+    },
+    {
+     "label": "대상",
+     "text": "19세~39세* 대한민국 청년"
+    },
+    {
+     "label": "혜택",
+     "text": "활동 수당 지급, 위촉장 및 활동증명서 수여, 우수단원 대상 국민권익위원회 위원장 명의 표창장 수여 등"
+    },
+    {
+     "label": "모집인원",
+     "text": "17명 내외"
+    }
+   ],
+   "eligibilityLines": [
+    "○ 선발기준: 정책관심도, 역량수준, 활동경력 등을 종합 심사하며, 부패방지?권익구제 등 권익위 관련 분야 활동 경험자 우대",
+    "19세~39세* 대한민국 청년"
+   ],
+   "noticeLines": [
+    "○ 모집기간: 2026. 12. 21.(월) 09:00 ~ 2027. 1. 4.(월) 18:00 / 15일간"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2026-12-29",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대한민국 정책브리핑 이벤트·공모",
+   "foundAt": "2026-12-29",
+   "paidGate": "2026-12-30",
+   "id": "act-0d1an44"
+  },
+  {
+   "title": "[병무청] 2027년 병무청 제19기 청춘예찬기자단 공개모집",
+   "url": "https://blog.naver.com/mma9090/224533326306",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-29",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대한민국 정책브리핑 이벤트·공모",
+   "foundAt": "2026-12-29",
+   "paidGate": "2026-12-30",
+   "id": "act-0nsjuj1"
+  },
+  {
+   "title": "[국무조정실] 규제합리화 청년 서포터즈 규리어스 2기 모집",
+   "url": "https://blog.naver.com/koreareg/224512817908",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-29",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대한민국 정책브리핑 이벤트·공모",
+   "foundAt": "2026-12-29",
+   "paidGate": "2026-12-30",
+   "id": "act-13hbq4w"
+  },
+  {
+   "title": "'국민이 말하는 정책'은 계속된다…2026 대한민국 정책기자단 해단식 현장",
+   "url": "https://www.korea.kr/news/reporterView.do?newsId=148977848&pWise=sub&pWiseSub=C4",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "서포터즈·기자단",
+   "excerptsAt": "2026-12-29",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대한민국 정책브리핑 이벤트·공모",
+   "foundAt": "2026-12-29",
+   "paidGate": "2026-12-30",
+   "id": "act-1k7jeil"
+  },
   {
    "title": "도서 정리 및 기타 업무 (대학생 및 성인)",
    "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3544812",

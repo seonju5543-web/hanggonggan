@@ -411,5 +411,17 @@
  "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556938": {
   "at": "2026-12-29",
   "tries": 1
+ },
+ "https://blog.naver.com/mma9090/224533326306": {
+  "at": "2026-12-29",
+  "tries": 1
+ },
+ "https://blog.naver.com/koreareg/224512817908": {
+  "at": "2026-12-29",
+  "tries": 1
+ },
+ "https://www.korea.kr/news/reporterView.do?newsId=148977848&pWise=sub&pWiseSub=C4": {
+  "at": "2026-12-29",
+  "tries": 1
  }
 }
