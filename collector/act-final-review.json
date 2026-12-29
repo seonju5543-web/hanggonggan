@@ -7562,6 +7562,171 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "act-1jjw71r": {
+   "name": "[외부] [도봉구] 2027 도봉청년 해외인턴십 지원사업(호주) 안내",
+   "hash": "9cb7726c9540183c",
+   "at": "2026-12-29",
+   "readAt": "2026-12-29",
+   "cardHash": "ef931889ae204cde",
+   "summary": "포스터에 있던 현지 적응교육 기간(2주), 사업일정 변동 가능 안내, 사업설명회 참여 대상을 notes 에 보탰고 나머지는 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 현지 적응교육은 2주"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 사업일정은 변동될 수 있음"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 사업설명회는 사업참여에 관심있는 누구나(참여대상자 및 가족 등) 참여 가능"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-66fd7d29d752f333",
+     "attach": null,
+     "hash": "66fd7d29d752f333",
+     "role": "content",
+     "formStart": "",
+     "why": "사업설명회와 참여대상·지원내용·사업일정을 안내하는 홍보 포스터로, 학생이 채워 내는 서식이 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1iuqcx2": {
+   "name": "2026학년도 선배들의 학습 팁 영상 공모전 참여자 모집 안내",
+   "hash": "422c1fc2efa74045",
+   "at": "2026-12-29",
+   "readAt": "2026-12-29",
+   "cardHash": "710e500083ecb72d",
+   "summary": "수상 후 위반 시 수상 취소를 확정처럼 쓴 줄을 원문대로 「취소될 수 있으며」로 고쳤고, 빠져 있던 제작 방향(신입생이 바로 활용할 방법과 사례), 분야별 각 1개 제출, 실제 경험 원칙, AI 정보 사실 확인, 기재 누락 시 보완 요청을 notes에 더했습니다.",
+   "changes": [
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "(해당 시) 폰트·배경음악 출처 등 추가 자료"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "remove",
+     "text": "(해당 시) 폰트·음원 출처 등 자료"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "주제: 신입생이 바로 활용할 수 있는 방법과 사례로 제작"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "규격: 공모 분야별 각 1개 작품 제출 가능"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 영상에 담는 학습 팁은 반드시 본인(팀)의 실제 경험이어야 함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: AI가 알려 준 정보(학사제도, 통계, 출처 등)는 반드시 사실인지 확인한 후 사용해야 함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: AI 활용 내역 기재 누락은 보완을 요청함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 수상 후 위반이 확인되면 수상이 취소될 수 있으며, 받은 시상금은 반환해야 함"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "유의사항: 수상 후 위반이 확인되면 수상이 취소되고 시상금을 반환해야 함"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-5d2b8c212387b9c8",
+     "attach": null,
+     "hash": "5d2b8c212387b9c8",
+     "role": "content",
+     "formStart": "",
+     "why": "공모전 이름·신청 기간·참가 자격·참가 형태가 담긴 포스터 그림입니다."
+    },
+    {
+     "file": "text-ded95eed19f2dcc1",
+     "attach": null,
+     "hash": "ded95eed19f2dcc1",
+     "role": "content",
+     "formStart": "",
+     "why": "공모 주제와 분야별 출품 규격을 안내하는 포스터 그림입니다."
+    },
+    {
+     "file": "text-13d69a11c04c49e1",
+     "attach": null,
+     "hash": "13d69a11c04c49e1",
+     "role": "content",
+     "formStart": "",
+     "why": "신청 방법·시상 내역·결과 발표·AI 활용 안내·문의처를 담은 포스터 그림입니다."
+    },
+    {
+     "file": "form-1fevbt-1.hwp",
+     "attach": "[붙임 1] 참가신청서.hwp",
+     "hash": "48ba4c5ecc45fe39",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성·서명해 업로드하는 참가신청서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-1fevbt-2.hwp",
+     "attach": "[붙임 2] 공모전 생성형 AI 활용 가이드라인.hwp",
+     "hash": "bc60070647558cae",
+     "role": "content",
+     "formStart": "",
+     "why": "생성형 AI 활용 원칙·금지사항·저작권·위반 시 조치를 설명하는 안내문입니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/act-1iuqcx2/1-_붙임_1_참가신청서.pdf",
+     "name": "[붙임 1] 참가신청서.hwp",
+     "bytes": 158256,
+     "verdict": "ok",
+     "why": "1~2쪽에 원본 참가신청서의 모든 칸과 서약·개인정보·제출서류 부분이 그대로 읽히며, 3쪽은 빈 쪽일 뿐 빠진 내용이 없습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/act-1iuqcx2/1-_붙임_2_공모전_생성형_AI_활용_가이드라인.pdf",
+     "name": "[붙임 2] 공모전 생성형 AI 활용 가이드라인.hwp",
+     "bytes": 123368,
+     "verdict": "ok",
+     "why": "1쪽에 원본 가이드라인의 1~5항 내용이 빠짐없이 깨지지 않고 들어 있습니다."
+    }
+   ],
+   "problems": []
   }
  },
  "updatedAt": "2026-12-29"

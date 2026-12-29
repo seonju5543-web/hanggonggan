@@ -6542,6 +6542,61 @@
     }
    ],
    "problems": []
+  },
+  "auto-krbbskr846564artclviewdo": {
+   "name": "[학생지원팀] 2026학년도2학기 사회봉사지원금 신청 및 Remember0727 장학금 선발 안내",
+   "hash": "4d15e0a78672b3ec",
+   "at": "2026-12-29",
+   "readAt": "2026-12-29",
+   "cardHash": "1d70dab76c697ee7",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "form-18ft1h-1.hwp",
+     "attach": "Remember0727 단체부문 신청서 양식.hwp",
+     "hash": "83d0eab1a170ca01",
+     "role": "form",
+     "formStart": "",
+     "why": "단체부문 신청자가 직접 작성해 제출하는 Remember0727 장학금 신청서(활동 보고서) 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-1bnum57138cate0qidx57138": {
+   "name": "2026-2학기 국가근로장학생 모집(교체)_한국체육문화인성협회",
+   "hash": "31277bc9d849ddf7",
+   "at": "2026-12-29",
+   "readAt": "2026-12-29",
+   "cardHash": "eccca22564bb0b9b",
+   "summary": "접수 방법(apply)에 잘못 들어가 있던 '기관 선발 완료 시까지 지원' 줄을 유의사항으로 옮겼고, 마감일이 원문에 없어 deadline은 비워 두었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "지원은 기관의 선발이 완료될 때까지 받습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "지원은 기관의 선발이 완료될 때까지 받습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1p46ti-1.hwp",
+     "attach": "서식1. 국가근로장학생 지원서(학생).hwp",
+     "hash": "9ea40837a17ea787",
+     "role": "form",
+     "formStart": "",
+     "why": "공고문 없이 학생이 작성해 제출하는 국가근로장학생 지원서 서식만 들어 있는 파일입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
  "updatedAt": "2026-12-29"
