@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -466,6 +466,42 @@
     "fonts": "ko-nanum-1",
     "at": "2026-12-29"
    }
+  ],
+  "auto-krbbskr846564artclviewdo": [
+   {
+    "file": "auto-krbbskr846564artclviewdo/1-Remember0727_단체부문_신청서_양식.pdf",
+    "name": "Remember0727 단체부문 신청서 양식.hwp",
+    "pages": 1,
+    "bytes": 80739,
+    "srcBytes": 78336,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-30"
+   }
+  ],
+  "auto-1bnum57138cate0qidx57138": [
+   {
+    "file": "auto-1bnum57138cate0qidx57138/1-서식1._국가근로장학생_지원서_학생_.pdf",
+    "name": "서식1. 국가근로장학생 지원서(학생).hwp",
+    "pages": 2,
+    "bytes": 71625,
+    "srcBytes": 54272,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-30"
+   }
+  ],
+  "act-1c38cbg": [
+   {
+    "file": "act-1c38cbg/1-Attachment_첨부2._양식_참빛설계학기_교과형_수강신청_확인서1.pdf",
+    "name": "Attachment 첨부2. [양식] 참빛설계학기(교과형) 수강신청 확인서1.hwp",
+    "pages": 1,
+    "bytes": 93653,
+    "srcBytes": 493056,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2026-12-30"
+   }
   ]
  },
  "roles": {
@@ -489,6 +525,9 @@
   },
   "auto-amepagescholarshipnotice-08me3t9": {
    "자소서양식.hwp": "form"
+  },
+  "act-1c38cbg": {
+   "Attachment 첨부2. [양식] 참빛설계학기(교과형) 수강신청 확인서1.hwp": "form"
   },
   "act-1dloum1": {
    "(양식) 해외파견 승인서.hwp": "form"

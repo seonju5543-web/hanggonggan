@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -927,20 +927,6 @@
     "at": "2026-12-18"
    }
   ],
-  "act-0qiwlh5": [
-   {
-    "file": "act-0qiwlh5/1-붙임1._DNA-School기초과정_바이브코딩으로_완성하는_나만의_웹_서비스_교육_프로그램_운영계획_안_.pdf",
-    "name": "붙임1. DNA-School기초과정_바이브코딩으로 완성하는 나만의 웹 서비스 교육 프로그램 운영계획(안).pdf",
-    "pages": 0,
-    "bytes": 61531,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "1f083bbfd4382b24",
-    "at": "2026-12-18"
-   }
-  ],
   "auto-jong659275466artclviewdo": [
    {
     "file": "auto-jong659275466artclviewdo/1-제31회_재_부산진구장학회_일반장학생_선발계획_공고문_신청서_포함_.pdf",
@@ -1229,6 +1215,60 @@
     "srcHash": "bc60070647558cae",
     "at": "2026-12-29"
    }
+  ],
+  "auto-zc3cnavcodeknu1619416593-1visplo": [
+   {
+    "file": "auto-zc3cnavcodeknu1619416593-1visplo/1-붙임__2026년_2학기_국가근로장학금_사전교육_자료.pdf",
+    "name": "붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf",
+    "pages": 60,
+    "bytes": 4853995,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "9927842382b82565",
+    "at": "2026-12-30"
+   }
+  ],
+  "auto-krbbskr846564artclviewdo": [
+   {
+    "file": "auto-krbbskr846564artclviewdo/1-사회봉사지원금_신청_방법_매뉴얼.pdf",
+    "name": "사회봉사지원금 신청 방법 매뉴얼.pdf",
+    "pages": 21,
+    "bytes": 1328276,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "85b6cca2199e1834",
+    "at": "2026-12-30"
+   }
+  ],
+  "act-1c38cbg": [
+   {
+    "file": "act-1c38cbg/1-Attachment_첨부1._참빛설계학기_제도안내_교과형_1.pdf",
+    "name": "Attachment 첨부1. 참빛설계학기 제도안내(교과형)1.hwp",
+    "pages": 8,
+    "bytes": 439535,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "57d4cedaa2676622",
+    "at": "2026-12-30"
+   }
+  ],
+  "kosaf-2700769001": [
+   {
+    "file": "kosaf-2700769001/1-2027학년도_전북애향장학생_선발_공문_1_.pdf",
+    "name": "2027학년도 전북애향장학생 선발 공문 (1).hwpx",
+    "pages": 6,
+    "bytes": 199381,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "f21900864d0c153e",
+    "at": "2026-12-30"
+   }
   ]
  },
  "tried": {
@@ -1238,8 +1278,8 @@
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-   "at": "2026-12-27",
-   "why": "받은 것이 웹페이지(로그인·차단 화면일 수 있다)",
+   "at": "2026-12-30",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
   },
   "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
@@ -1261,8 +1301,8 @@
    "mk": 4
   },
   "act-1phz3nw|AID 묶음강좌 포스터.pdf": {
-   "at": "2026-12-27",
-   "why": "오류(TimeoutError · The operation was aborted due to timeout)",
+   "at": "2026-12-30",
+   "why": "너무 큼(11963KB > 5MB)",
    "mk": 4
   },
   "act-1rr3zrm|2027년도 동계 청년 행정체험연수 모집 공고.pdf": {
@@ -1278,13 +1318,13 @@
    "srcHash": "8dbd33db2d921141",
    "review": true
   },
-  "auto-zc3cnavcodeknu1619416593-1visplo|붙임_ 2026년 2학기 국가근로장학금 사전교육 자료.pdf": {
-   "at": "2026-12-27",
-   "why": "오류(TypeError · ECONNRESET · fetch failed)",
+  "act-0gmioxt|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
+   "at": "2026-12-30",
+   "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   },
-  "act-0gmioxt|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
-   "at": "2026-12-27",
+  "act-0d1an44|2027년 권익위 2030청년자문단 모집공고.pdf": {
+   "at": "2026-12-30",
    "why": "주소 없음(모르는 내려받기 스크립트)",
    "mk": 4
   }
