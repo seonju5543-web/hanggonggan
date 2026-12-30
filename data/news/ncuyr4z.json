@@ -1,7 +1,30 @@
 {
  "school": "전북대학교",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
+  {
+   "title": "[학생지원과]2027학년도 대학행사 관련 태권도원 시설 이용 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221630/detailView.do",
+   "postedAt": "2026-12-30",
+   "postId": "221630",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-30",
+   "desc": "1. 귀 교의 무궁한 발전을 기원합니다 . 2. 태권도진흥재단은 ‘ 태권도 진흥 및 태권도공원 조성 등에 관한 법률 ’ 에 따라 설립된 문화체육관광부 산하 공공기관으로서 , 태권도 진흥과 태권도원 운영 · 관리를…"
+  },
+  {
+   "title": "[취업진로지원과] 2026학년도 동기 계절수업 취업교과목(취업실전1/2/3) 수강생 추가모집 안내",
+   "url": "https://www.jbnu.ac.kr/web/Board/221621/detailView.do",
+   "postedAt": "2026-12-30",
+   "postId": "221621",
+   "kind": "학사",
+   "school": "전북대학교",
+   "campus": "",
+   "src": "e41d3fac",
+   "foundAt": "2026-12-30",
+   "desc": "2026학년도 동기 계절수업 취업교과목(취업실전1/2/3) 수강생 추가모집을 다음과 같이 안내하오니, 붙임의 강의계획서를 참고하시어 신청 바랍니다."
+  },
   {
    "title": "2026학년도 하반기 전북대학교 LMS 3.0 시스템 만족도 조사 참여 요청",
    "url": "https://www.jbnu.ac.kr/web/Board/221617/detailView.do",
@@ -11,7 +34,8 @@
    "campus": "",
    "src": "e41d3fac",
    "foundAt": "2026-12-29",
-   "thumb": "data/news/img/6b60bb52671467ee.webp"
+   "thumb": "data/news/img/6b60bb52671467ee.webp",
+   "desc": "교육혁신본부 미래교육부 안녕하세요. 전북대학교 LMS 3.0 시스템 만족도 조사를 아래와 같이 진행하오니 대학 구성원 여러분의 많은 참여를 부탁드립니다."
   },
   {
    "title": "진수원 석식 중지 안내 및 신년 떡국 행사 안내",
@@ -22,7 +46,8 @@
    "school": "전북대학교",
    "campus": "",
    "src": "e41d3fac",
-   "foundAt": "2026-12-29"
+   "foundAt": "2026-12-29",
+   "thumb": "data/news/img/5fe718ca6c2a7791.webp"
   },
   {
    "title": "[행복드림] 겨울방학! 인생점검! 「원하는 삶을 위한 자기성장 집단상담」 프로그램 안내",
@@ -440,30 +465,6 @@
    "foundAt": "2026-12-16",
    "thumb": "data/news/img/c89bcdcb922c834c.webp",
    "desc": "교육혁신본부 교육혁신부 국립대학육성사업의 일환으로 성적경고자 및 학업 성취 희망학생의 학습의지와 자기효능감을 고취시키고 자기주도적 학습역량을 강화하기 위해 「 슬기로운 대학생활 학습회복프로그램 」 을 다음과 같이…"
-  },
-  {
-   "title": "[2027학년도 1학기] 사회봉사 교과 운영 일정 안내(수강신청 등)",
-   "url": "https://www.jbnu.ac.kr/web/Board/221079/detailView.do",
-   "postedAt": "2026-12-15",
-   "postId": "221079",
-   "kind": "학사",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-16",
-   "desc": "2027학년도 1 학기 사회봉사 교과 일정 안내 1 . 신청자격 : 2027학년도 1학기 학사과정 재학생"
-  },
-  {
-   "title": "JST공유대학 시민 열린 강좌 (12.22 ~ 1.19)",
-   "url": "https://www.jbnu.ac.kr/web/Board/221068/detailView.do",
-   "postedAt": "2026-12-15",
-   "postId": "221068",
-   "school": "전북대학교",
-   "campus": "",
-   "src": "e41d3fac",
-   "foundAt": "2026-12-16",
-   "thumb": "data/news/img/8cea08f9189d8496.webp",
-   "desc": "JST공유대학본부 JST공유대학에서 진행하는 시민 열린강좌 <우리를 풍요롭게 하는 시간> 소개해 드립니다."
   }
  ]
 }

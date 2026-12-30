@@ -1,16 +1,25 @@
 {
  "school": "경기대학교",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
   {
+   "title": "[일반] [중어중문전공] 2026학년도 중어중문전공 학생 포트폴리오 경진대회 심사 결과 공지",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627970&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "postedAt": "2026-12-30",
+   "school": "경기대학교",
+   "campus": "",
+   "src": "bf927d3e",
+   "foundAt": "2026-12-30",
+   "desc": "수상자는 장학금 지급을 위하여 학과 이메일(kgu-cn@naver.com)로 2026년 12월 31일 목요일까지 본인의 통장 사본을 보내주시기 바랍니다. 모든 수상자의 통장 사본 취합 후 장학금 집행이 가능합니다."
+  },
+  {
    "title": "[입학에서 취업까지] 2027학년도 전공자율선택제 주전공선택변경 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627946&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627953&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
    "postedAt": "2026-12-29",
    "school": "경기대학교",
    "campus": "",
    "src": "bf927d3e",
-   "foundAt": "2026-12-29",
-   "thumb": "data/news/img/95d5ae5b6a2f5c73.webp"
+   "foundAt": "2026-12-30"
   },
   {
    "title": "[일반] [독어독문전공] 2027학년도 전기 추가 대학원 신(편)입학 전형 안내",
@@ -412,15 +421,6 @@
    "src": "bf927d3e",
    "foundAt": "2026-12-14",
    "desc": "학칙(부칙) 개정에 따른 영구수료자 학위취득(예비졸업사정심사) 신청 대상 및 절차를 아래와 같이 사전 안내합니다."
-  },
-  {
-   "title": "[입학에서 취업까지] [경제학전공] 2026학년도 2학기 유급 신청 안내",
-   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627709&pageUnit=10&searchCnd=all&sf.pnos=1073&sf.pnos=888",
-   "postedAt": "2026-12-14",
-   "school": "경기대학교",
-   "campus": "",
-   "src": "bf927d3e",
-   "foundAt": "2026-12-14"
   }
  ]
 }

@@ -1,7 +1,68 @@
 {
  "school": "부산대학교",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
+  {
+   "title": "[글로컬대학 30] 'DH 다가가기 II: 인문 데이터 분석 실습&#39...",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513163",
+   "postedAt": "2026-12-30",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-30",
+   "desc": "인문대학 부속시설 디지털인문학센터에서는 부산대학교 글로컬대학 30 프로젝트의 세부 추진 과제 중 하나인 ‘Knowledge Base 기반 융합교육 활성화’ 의 일환으로 비교과 프로그램 「DH 이해하기」 시리즈에…"
+  },
+  {
+   "title": "부산대학교 연구처 일용근로 학생 모집 공고(27.1.6.~1.12, 5일간)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513158",
+   "postedAt": "2026-12-29",
+   "kind": "채용",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-30",
+   "desc": "부산대학교 연구처에서는 2027학년도 박사후연수과정(Post-Doc) 지원사업 신청 논문의 서류 검토 업무를 보조할 일용근로 학생을 다음과 같이 모집하오니 많은 관심 바랍니다."
+  },
+  {
+   "title": "[학사과] 2027학년도 1학기 교류 수학 안내(부산외국어대학교)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513151",
+   "postedAt": "2026-12-29",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-30",
+   "desc": "2027학년도 1학기 부산외국어대학교 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
+  },
+  {
+   "title": "[학사과] 2027학년도 1학기 교류 수학 안내(전남대학교)",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513150",
+   "postedAt": "2026-12-29",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-30",
+   "desc": "2027학년도 1학기 전남대학교 교류 수학을 다음과 같이 안내드리니, 수학을 희망하는 학생은 소속 학과사무실로 신청하여 주시기 바랍니다."
+  },
+  {
+   "title": "2027학년도 대학생활원 밀양캠퍼스분원 모집요강 공고",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513148",
+   "postedAt": "2026-12-29",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-30",
+   "desc": "자세한 사항은 첨부파일 또는 대학생활원 홈페이지를 참고해 주시기 바랍니다."
+  },
+  {
+   "title": "[앵커사업단] 2026학년도 하반기 2차 파워반도체 공유대학 교육생 모집 안내",
+   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513142",
+   "postedAt": "2026-12-29",
+   "school": "부산대학교",
+   "campus": "",
+   "src": "2d0d4013",
+   "foundAt": "2026-12-30",
+   "thumb": "data/news/img/4672749dff1904b3.webp"
+  },
   {
    "title": "2027학년도 대학생활원 부산캠퍼스 모집요강 공고",
    "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1513123",
@@ -364,67 +425,6 @@
    "src": "2d0d4013",
    "foundAt": "2026-12-16",
    "desc": "1. 주요 일정 안내 가 . 신청대상 : 신청일 기준 수료 후 2 년이 경과된 자 로서 등록하고자 하는 학과 ( 전공 ) 에서 무논문 학위제를 시행 중인 경우"
-  },
-  {
-   "title": "2027학년도 1학기 대학원 전과 및 전공변경 신청계획 안내",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512837",
-   "postedAt": "2026-12-15",
-   "kind": "학사",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-16",
-   "desc": "1. 신청기간 : 학과 자체 계획에 따름 ( 소속 학과사무실로 문의 ) ※ 신청서 취합제출 일정 ( 단과대학 → 학사과 ): ’27. 1. 21.( 목 ) 까지"
-  },
-  {
-   "title": "[문화체육관광부] 제22기 대한민국 바로알림단[Friends of Korea] ...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512816",
-   "postedAt": "2026-12-15",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-16",
-   "desc": "문화체육관광부는 대한민국에 대한 올바른 정보와 아름다운 문화를 전 세계에 알리기 위하여 ‘ 한국바로알림서비스 ’ 와 ‘ 대한민국 바로알림단 ’ 을 운영하고 있습니다 . 해외 한국 관련 오류를 바로잡고 올바른 정보를…"
-  },
-  {
-   "title": "[에듀테크센터] 12/18(금) Busan AI Edtech Summit 202...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512806",
-   "postedAt": "2026-12-15",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-16",
-   "desc": "AI 시대 교육의 변화를 함께 논의하는 자리에 대학 구성원 여러분의 많은 관심과 참여 바랍니다."
-  },
-  {
-   "title": "[효원상담원] 올해도 수고한 나를 돌보는 시간, 심리기술훈련 8차(~12월 21...",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512804",
-   "postedAt": "2026-12-15",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-16",
-   "desc": "반갑습니다 . 마음이 쉬어가는 곳 , 효원상담원입니다 . 8 차 주제 내안의 긍정자원을 찾는 심리안정화 기술 익히기 8 차 일정 : 2026.12.23. ( 수 ) 10:30 ∼ 11:30 8 차 신청기한 :…"
-  },
-  {
-   "title": "부산대-부산교대 통합에 따른 부산대학교 학칙 개정 의견조회",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512803",
-   "postedAt": "2026-12-14",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-16",
-   "desc": "「 부산대학교 학칙 」 을 붙임과 같이 개정하고자 하오니 , 의견이 있으신 경우 기한 내 의견을 제출하여 주시기 바랍니다 ."
-  },
-  {
-   "title": "[교양교육원] 2026학년도 2학기 교양교육 만족도 조사 실시 안내(연장)",
-   "url": "https://www.pusan.ac.kr/kor/CMS/Board/Board.do?mCode=MN095&mode=view&mgr_seq=3&board_seq=1512781",
-   "postedAt": "2026-12-14",
-   "school": "부산대학교",
-   "campus": "",
-   "src": "2d0d4013",
-   "foundAt": "2026-12-14",
-   "desc": "부산대학교 교양교육원에서는 교양교육 질 개선 및 다양한 교양교과목 개발을 위해 교양교육에 대학 학생들의 의견을 듣고자 아래와 같이 만족도 조사를 실시하고자 합니다. 학생 여러분들의 적극적인 참여 부탁드립니다."
   }
  ]
 }

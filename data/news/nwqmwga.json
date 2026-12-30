@@ -1,7 +1,26 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
+  {
+   "title": "[채용공고] 2027학년도 1학기 전남대학교 강사 공개채용 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71450",
+   "postedAt": "2026-12-30",
+   "kind": "채용",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "[모집공고] 2027년 회계사 1차 시험 대비 학원 모의고사 지원 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71451",
+   "postedAt": "2026-12-30",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-30"
+  },
   {
    "title": "[취업정보] [이카운트]부산·경남 신입 영업담당자 채용(~1.5.(화)까지)",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71430",
@@ -389,26 +408,6 @@
    "src": "b7347301",
    "foundAt": "2026-12-11",
    "thumb": "data/news/img/321fa96d23c1457e.webp"
-  },
-  {
-   "title": "[취업정보] [마이리얼트립]패키지실국내PB팀프리미엄국내여행투어매니저 계약직...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71296",
-   "postedAt": "2026-12-11",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-11"
-  },
-  {
-   "title": "[취업정보] [㈜중앙백신연구소] 2027년 상반기 신입사원 채용★학교 추천...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71295",
-   "postedAt": "2026-12-11",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-11",
-   "thumb": "data/news/img/8672e612df6ad83f.webp"
   }
  ]
 }

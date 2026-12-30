@@ -1,27 +1,90 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
   {
    "title": "[학부] 2026학년도 겨울 계절학기 개강 후 수강 취소기간 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368772&article.offset=0&articleLimit=10&no=347",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368772&article.offset=0&articleLimit=10&no=352",
    "postedAt": "2026-12-28",
    "kind": "학사",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-29",
+   "foundAt": "2026-12-30",
    "desc": "2026 학년도 겨울 계절학기 개강 후 수강 취소 를 다음과 같이 안내하오니 유의하여 신청하시기 바랍니다 ."
   },
   {
    "title": "[학부] 2027년 2월 졸업의사 변경 기간 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=347",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=352",
    "postedAt": "2026-12-24",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2026-12-29",
+   "foundAt": "2026-12-30",
    "desc": "2026학년도 전기(2027년 2월) 학부 졸업의사와 관련하여 변경기간을 아래와 같이 안내하오니, 졸업 의사에 변경이 필요하신 분은 아래의 기간에 반드시 변경하시기 바랍니다."
+  },
+  {
+   "title": "[기계/일반경쟁]교육혁신센터/[대혁]전자교탁 88식 구입",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368834&article.offset=0&articleLimit=10&no=351",
+   "postedAt": "2026-12-30",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-30",
+   "desc": "나. 입찰참가자격 등록 마감: 2027년 1월 6일(수) 11:00, 나라장터(g2b.go.kr)"
+  },
+  {
+   "title": "[회계팀] 2027학년도 1학기 법학전문대학원 신입생 예치금 납부 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368833&article.offset=0&articleLimit=10&no=350",
+   "postedAt": "2026-12-30",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-30",
+   "desc": "1. 예치금납부기간: 2027. 1. 4.(월) ~ 1. 5.(화) (납부가능시간 09:00 ~ 16:00)"
+  },
+  {
+   "title": "[기계/일반경쟁]공과대학행정실/[대혁]AI 개발 키트 45세트 구입",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368832&article.offset=0&articleLimit=10&no=349",
+   "postedAt": "2026-12-30",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-30",
+   "desc": "나. 입찰참가자격 등록 마감: 2027년 1월 6일(수) 11:00, 나라장터(g2b.go.kr)"
+  },
+  {
+   "title": "[자연대행정실] 2027-1학기 A급, B급 조교 모집( ~1/11(월) 까지)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368822&article.offset=0&articleLimit=10&no=347",
+   "postedAt": "2026-12-29",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-30",
+   "desc": "2027-1 학기 자연과학대학행정실 A급 및 B급 조교를 아래와 같이 모집하오니 많은 지원 바랍니다 ."
+  },
+  {
+   "title": "[조교모집] 2027-1학기 안전팀 A급 조교 모집(~1/4)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368817&article.offset=0&articleLimit=10&no=344",
+   "postedAt": "2026-12-29",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-30",
+   "desc": "1. 모집인원 : A급 조교 2명 (다른 장학금과 원칙적으로 중복 수혜 불가)"
+  },
+  {
+   "title": "[인재개발원] 2027학년도 1학기 학생조교(데스크/데이터/디자인) 모집",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368816&article.offset=0&articleLimit=10&no=343",
+   "postedAt": "2026-12-29",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2026-12-30",
+   "desc": "1. 지원 자격 : 2027학년도 제1학기 일반·전문·특수대학원의 정규등록 재학생(신입생 포함) 및 교과목등록생"
   },
   {
    "title": "[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내",
@@ -358,70 +421,6 @@
    "campus": "",
    "src": "ec6597da",
    "foundAt": "2026-12-24"
-  },
-  {
-   "title": "[인재개발원] 26-겨울 [취업마스터] 방학 중 AI 강화 교육 안내(지금 바로 신청!)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368720&article.offset=0&articleLimit=10&no=351",
-   "postedAt": "2026-12-23",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-24",
-   "desc": "인재개발원 2026학년도 겨울 [취업마스터] 과정에서 \"방학 중 AI 강화\" 교육을 진행합니다.",
-   "thumb": "data/news/img/d6b55040ed86f15e.webp"
-  },
-  {
-   "title": "[학부] 2026학년도 제2학기 학부 수강소감(강의평가) 설문 실시 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368311&article.offset=0&articleLimit=10&no=359",
-   "postedAt": "2026-12-02",
-   "kind": "학사",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "desc": "※ 2026 학년도 제 1 학기부터 본교 강의평가 명칭을 ‘ 수강소감 ’ 으로 변경하고 평가 문항을 전면 개편함 수강소감 ( 강의평가 ) 설문 결과는 교수 ・ 학습 질 제고의 중요한 기초자료이므로 적극 참여하여…"
-  },
-  {
-   "title": "[채용] 해저드리터러시융합교육연구소 신입/경력 박사후연구원 채용",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368716&article.offset=0&articleLimit=10&no=358",
-   "postedAt": "2026-12-23",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23"
-  },
-  {
-   "title": "[인재개발원] 2027학년도 1학기 학생조교(A급) 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368715&article.offset=0&articleLimit=10&no=357",
-   "postedAt": "2026-12-23",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "desc": "1. 지원 자격 : 2027학년도 제1학기 일반·전문·특수대학원의 정규등록 재학생(신입생 포함) 및 교과목등록생"
-  },
-  {
-   "title": "[총동창회] 제20대 총동창회장 후보 추천 의뢰",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368712&article.offset=0&articleLimit=10&no=356",
-   "postedAt": "2026-12-23",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "thumb": "data/news/img/33bf80981cfbf6a9.webp"
-  },
-  {
-   "title": "[이화역사관] 2027-1학기 이화역사관 A급 조교(디자인) 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368711&article.offset=0&articleLimit=10&no=355",
-   "postedAt": "2026-12-23",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2026-12-23",
-   "desc": "1. 모집 인원: A급 조교(디자인) 1명 2. 지원자격 가. 2026학년도 1학기 일반·전문·특수대학원의 정규등록 재학생(신입생 포함)"
   }
  ]
 }

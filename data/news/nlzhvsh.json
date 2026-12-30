@@ -1,7 +1,17 @@
 {
  "school": "강원대학교",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
+  {
+   "title": "2027학년도 신입생 대상 무료 온라인 모의토익 응시 안내",
+   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11790&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "postedAt": "2026-12-30",
+   "school": "강원대학교",
+   "campus": "",
+   "src": "784a7e0d",
+   "foundAt": "2026-12-30",
+   "desc": "응시 기간 응시 대상 2027학년도 강원대학교 신입생 ※ 춘천·삼척·강릉·원주캠퍼스 응시 방법 온라인 응시 응시 기간 시험 기간 내 본인이 희망하는 시간에 자유롭게 응시"
+  },
   {
    "title": "2026학년도 동계방학 기간 중 외부 단체 특별개사 안내",
    "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11788&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
@@ -405,18 +415,6 @@
    "src": "784a7e0d",
    "foundAt": "2026-12-08",
    "desc": "1. 신청 대상 및 거주기간 ❍ 현재 거주자: 2학기 생활관 거주자 중 동계방학 동안 생활관 거주를 희망하는 자 ❍ 신규 신청자: 동계계절 수업 또는 본교에서 진행하는 공식 프로그램 참가자"
-  },
-  {
-   "title": "[도서관 이벤트] 2026 동계방학 도서대출 권수·기간 확대 이벤트(방학특별대출)",
-   "url": "https://www.kangwon.ac.kr/ko/bbs/504/detail.do?pstSn=11729&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
-   "postedAt": "2026-12-07",
-   "kind": "생활",
-   "school": "강원대학교",
-   "campus": "",
-   "src": "784a7e0d",
-   "foundAt": "2026-12-08",
-   "thumb": "data/news/img/31333adf9d01488a.webp",
-   "desc": "\"방학 내내 책 빌려 보자~!!\" (학부생 30권, 대학원생 40권까지 대출가능 / 27.3.5.까지 반납 ) 도서관에서는 동계방학 기간 원거리 거주자 등 재학생들의 자료 이용 편의를 위하여 도서대출 특별 확대…"
   }
  ]
 }

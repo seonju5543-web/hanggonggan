@@ -1,7 +1,18 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "items": [
+  {
+   "title": "2027학년도 1학기 학점교류 신청 안내 (서울대학교)",
+   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=162126&noCat=500",
+   "postedAt": "2026-12-30",
+   "kind": "학사",
+   "school": "홍익대학교",
+   "campus": "",
+   "src": "9c41077f",
+   "foundAt": "2026-12-30",
+   "desc": "2027학년도 1학기에 서울대학교에서 개설한 강좌를 수강하고자 하는 학생은 다음 사항을 참고하여 신청하기 바랍니다."
+  },
   {
    "title": "[세종/취업진로지원센터] 2027년 1월 취업(진로) 온라인 1:1 집중컨설팅 일정 안내",
    "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=162030&noCat=32",
