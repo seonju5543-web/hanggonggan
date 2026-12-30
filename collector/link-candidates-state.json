@@ -103,6 +103,24 @@
   "round": "2026-12-04",
   "decidedAt": "2026-12-04"
  },
+ "kosaf|0874001|http://www.daebul.or.kr/bbs/board.php?bo_table=2020&wr_id=1914": {
+  "ds": "kosaf",
+  "key": "0874001",
+  "url": "http://www.daebul.or.kr/bbs/board.php?bo_table=2020&wr_id=1914",
+  "source": "search",
+  "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-31",
+  "lastAt": "2026-12-31",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-25",
+  "nextAt": "2027-01-01"
+ },
  "kosaf|0884001|https://cba.snu.ac.kr/newsroom/notice?md=v&bbsidx=26730": {
   "ds": "kosaf",
   "key": "0884001",
@@ -439,6 +457,24 @@
   "round": "2026-12-17",
   "nextAt": "2026-12-08"
  },
+ "kosaf|2700039001|https://www.wooyang.org/News/?bmode=view&idx=177168952": {
+  "ds": "kosaf",
+  "key": "2700039001",
+  "url": "https://www.wooyang.org/News/?bmode=view&idx=177168952",
+  "source": "search",
+  "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-31",
+  "lastAt": "2026-12-31",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-15",
+  "nextAt": "2027-01-01"
+ },
  "kosaf|2700039001|https://www.wooyang.org/News/?idx=177168952&bmode=view": {
   "ds": "kosaf",
   "key": "2700039001",
@@ -475,6 +511,41 @@
   },
   "round": "2026-12-13",
   "decidedAt": "2026-12-13"
+ },
+ "kosaf|2700048001|board:http://scholarship.hadong.go.kr": {
+  "ds": "kosaf",
+  "key": "2700048001",
+  "url": "",
+  "board": "http://scholarship.hadong.go.kr",
+  "source": "board",
+  "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-31",
+  "lastAt": "2026-12-31",
+  "tries": 1,
+  "status": "pending",
+  "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
+  "checks": {},
+  "round": "2027-01-14",
+  "nextAt": "2027-01-01"
+ },
+ "kosaf|2700064001|http://www.sungok.or.kr/bbs/board.php?bo_table=notice&wr_id=135": {
+  "ds": "kosaf",
+  "key": "2700064001",
+  "url": "http://www.sungok.or.kr/bbs/board.php?bo_table=notice&wr_id=135",
+  "source": "search",
+  "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2026-12-31",
+  "lastAt": "2026-12-31",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(본문이 안 그려짐(66자 — 판정 불가)) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "final": "http://www.sungok.or.kr/bbs/board.php?bo_table=notice&wr_id=135&ckattempt=1",
+  "round": "2027-01-29",
+  "nextAt": "2027-01-01"
  },
  "kosaf|2700068003|https://www.yongwoon.co.kr/board/?mod=document&uid=317": {
   "ds": "kosaf",
@@ -705,8 +776,8 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-29 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-30",
-  "lastAt": "2026-12-30",
-  "tries": 1,
+  "lastAt": "2026-12-31",
+  "tries": 2,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
   "checks": {
@@ -714,7 +785,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2026-12-31"
+  "nextAt": "2027-01-03"
  },
  "kosaf|2700605001|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
   "ds": "kosaf",
@@ -821,8 +892,8 @@
   "source": "search",
   "by": "Claude 정기 세션",
   "firstAt": "2026-12-27",
-  "lastAt": "2026-12-28",
-  "tries": 2,
+  "lastAt": "2026-12-31",
+  "tries": 3,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
   "checks": {
@@ -830,7 +901,7 @@
    "L": "unread"
   },
   "round": "2027-01-14",
-  "nextAt": "2026-12-31"
+  "nextAt": "2027-01-07"
  },
  "kosaf|2701094001|board:https://www.jincheon.go.kr/home/sub.do?menukey=429": {
   "ds": "kosaf",
@@ -840,13 +911,13 @@
   "source": "board",
   "by": "Claude 정기 세션 (2026-12-29 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-30",
-  "lastAt": "2026-12-30",
-  "tries": 1,
+  "lastAt": "2026-12-31",
+  "tries": 2,
   "status": "pending",
   "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
   "checks": {},
   "round": "2026-12-30",
-  "nextAt": "2026-12-31"
+  "nextAt": "2027-01-03"
  },
  "kosaf|2701105001|https://www.donggu.ulsan.kr/cop/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000191&nttId=213945": {
   "ds": "kosaf",
@@ -1003,8 +1074,8 @@
   "source": "search",
   "by": "Claude 정기 세션",
   "firstAt": "2026-12-27",
-  "lastAt": "2026-12-28",
-  "tries": 2,
+  "lastAt": "2026-12-31",
+  "tries": 3,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
   "checks": {
@@ -1012,7 +1083,7 @@
    "L": "unread"
   },
   "round": "2027-01-07",
-  "nextAt": "2026-12-31"
+  "nextAt": "2027-01-07"
  },
  "kosaf|2703678001|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
   "ds": "kosaf",
@@ -1097,13 +1168,13 @@
   "source": "board",
   "by": "Claude 정기 세션 (2026-12-29 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-30",
-  "lastAt": "2026-12-30",
-  "tries": 1,
+  "lastAt": "2026-12-31",
+  "tries": 2,
   "status": "pending",
   "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
   "checks": {},
   "round": "2026-12-31",
-  "nextAt": "2026-12-31"
+  "nextAt": "2027-01-03"
  },
  "kosaf|2704000001|board:https://www.kts.ac.kr/home/gonji/1954": {
   "ds": "kosaf",
@@ -1293,25 +1364,6 @@
   "decidedAt": "2026-12-18",
   "verifiedAt": "2026-12-18",
   "also": []
- },
- "kosaf|2704387001|https://www.busanjin.go.kr/go06/board/view.busanjin?boardId=DONGNOTICE&menuCd=DOM_000002403001000000&dataSid=3980525": {
-  "ds": "kosaf",
-  "key": "2704387001",
-  "url": "https://www.busanjin.go.kr/go06/board/view.busanjin?boardId=DONGNOTICE&menuCd=DOM_000002403001000000&dataSid=3980525",
-  "source": "search",
-  "by": "Claude 세션 (2026-11-25 · 부산진구 사이트가 세션의 curl·브라우저 모두에서 502·연결 끊김 — 로봇이 다른 망에서 확인)",
-  "title": "2026년도 가야2동장학회 장학생 모집 안내",
-  "firstAt": "2026-11-26",
-  "lastAt": "2026-11-30",
-  "tries": 3,
-  "status": "pending",
-  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
-  "checks": {
-   "C": "ok",
-   "L": "unread"
-  },
-  "round": "2026-11-27",
-  "nextAt": "2026-12-07"
  },
  "notices|https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%EB%85%84%20%EC%A0%9C14%ED%9A%8C%20%EC%9D%B8%EC%8A%90%EB%A0%88%EC%9D%B4%EC%85%98%EC%BD%94%EB%A6%AC%EC%95%84%20%EB%93%9C%EB%A6%BC%EC%9E%AC%EB%8B%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C|https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30400&pageNo=1": {
   "ds": "notices",
