@@ -1344,11 +1344,12 @@ function scMeRefresh() {
 function scRenderTab() {
   const pane = $('#sc-pane');
   if (!pane) return Promise.resolve();
-  const tabs = { board: typeof cmRender === 'function' && cmRender, team: typeof tmRender === 'function' && tmRender,
-    gating: typeof gtRender === 'function' && gtRender };
-  const fn = Object.prototype.hasOwnProperty.call(tabs, sc.tab) && tabs[sc.tab];   // 표에 든 탭만 — 모르는 글자(`constructor` 등)가 물려받은 함수를 부르지 않게(보안 점검 2026-12-31)
+  /* 표에 든 탭만 — Map 이라 모르는 글자(`constructor` 등)가 물려받은 함수를 꺼내지 못한다 · 함수일 때만 부른다(보안 점검 2026-12-31) */
+  const tabs = new Map([['board', typeof cmRender === 'function' && cmRender], ['team', typeof tmRender === 'function' && tmRender],
+    ['gating', typeof gtRender === 'function' && gtRender]]);
+  const fn = tabs.get(sc.tab);
   let done = null;
-  if (fn) done = fn(pane);
+  if (typeof fn === 'function') done = fn(pane);
   else pane.innerHTML = '<div class="empty">준비 중이에요</div>';
   scDrawFab();
   return Promise.resolve(done);
