@@ -1,7 +1,7 @@
 {
  "v": 1,
  "note": "학생지도 학교별 파일 색인 — 앱은 match-engine.js mapFileFor 로 자기 학교 파일을 바로 받는다. check-live.yml 이 이 색인의 파일을 확인한다.",
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "schools": [
   {
    "school": "경희대학교",
@@ -86,7 +86,7 @@
   {
    "school": "성균관대학교",
    "file": "data/map/n1x6ubj9.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -96,9 +96,9 @@
   {
    "school": "한양대학교",
    "file": "data/map/n1b3og5n.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
-    "cafe": 68,
+    "cafe": 70,
     "food": 80,
     "bar": 50
    }
@@ -106,7 +106,7 @@
   {
    "school": "중앙대학교",
    "file": "data/map/n1iz3lr8.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 79,
     "food": 80,
@@ -236,7 +236,7 @@
   {
    "school": "숭실대학교",
    "file": "data/map/nmljo8t.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 51,
     "food": 80,
@@ -246,7 +246,7 @@
   {
    "school": "세종대학교",
    "file": "data/map/n1mo5fbn.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -256,7 +256,7 @@
   {
    "school": "이화여자대학교",
    "file": "data/map/n1tk2q9m.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 80,
     "food": 80,
@@ -266,7 +266,7 @@
   {
    "school": "인하대학교",
    "file": "data/map/nkeh7pq.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 31,
     "food": 51,
@@ -276,7 +276,7 @@
   {
    "school": "부산대학교",
    "file": "data/map/n13zozby.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 35,
     "food": 59,
@@ -286,7 +286,7 @@
   {
    "school": "가톨릭대학교",
    "file": "data/map/n174lvh5.json",
-   "updatedAt": "2026-12-24",
+   "updatedAt": "2026-12-31",
    "counts": {
     "cafe": 75,
     "food": 80,
