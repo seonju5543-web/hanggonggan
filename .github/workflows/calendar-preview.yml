@@ -1,0 +1,73 @@
+name: 달력 미리 보기 (규칙 관문을 미래 날짜로)
+
+# 규칙 관문(verify/test-collector.mjs)을 21일 뒤·60일 뒤 날짜로 미리 돌려, **그날이 오면 깨질 검사**를 세 사람에게 먼저 알린다 (2026-12-31).
+#   · 왜: 검사 표본 속 `12. 30.` 마감 하나 때문에 12월 31일(KST) 하루 동안 로봇 여섯이 규칙 관문에 걸렸고(층2 사냥꾼은 결과를 버렸다),
+#     같은 날 미래 날짜로 돌려 보니 2027-03-01 부터 깨질 검사 일곱이 더 나왔다. 관문이 달력을 타는지는 그날이 와야만 보였다.
+#   · 도구: tools/calendar-preview.mjs — 가짜 시계(verify/fake-clock.cjs)로 관문과 자식 로봇의 '지금'만 옮긴다 · 저장소에는 아무것도 쓰지 않는다
+#   · 매일 도는 이유: 하루만 틀리는 고장은 바로 그 날짜로 돌려야 보인다 — 매일 돌면 모든 날짜를 21일 앞서 한 번씩 밟는다
+#   · 경보는 tools/alert-issue.mjs 한 곳 — 여는·닫는 제목이 같아야 닫힌다(제목에 날짜 금지) · 고치면 다음 실행이 닫는다
+#   관문: verify/health-gates/ops.mjs 「⑮ 달력 미리 보기」 · 규칙: docs/designs/robot-health.md 「관문이 달력을 타지 않는다」
+
+on:
+  schedule:
+    - cron: '27 19 * * *'   # 04:27 KST — 홀수 분 · 다른 예약과 겹치지 않는다
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: calendar-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'claude/nice-heisenberg-WESq5'
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # 관문 한 번이 3~5분 — 두 날짜면 10분 안팎. 한 날짜 시한(9분)은 도구가 건다
+      - name: 미래 날짜로 규칙 관문 돌리기
+        id: preview
+        timeout-minutes: 22
+        run: node tools/calendar-preview.mjs --check --body /tmp/calendar-preview.md
+
+      - name: 🗓 경보 열기 (세 사람에게)
+        if: steps.preview.outputs.bad != '0'
+        timeout-minutes: 1
+        run: |
+          node tools/alert-issue.mjs --mode open \
+            --title "🗓 달력 미리 보기 — 그날이 오면 규칙 관문이 깨집니다" \
+            --label calendar-preview --label-color FBCA04 --label-description '미래 날짜로 돌린 규칙 관문이 깨짐' \
+            --assignee seonju5543-web --assignee Se-Hyeon-Jo --assignee didinin-wq \
+            --body-file /tmp/calendar-preview.md
+
+      - name: 깨지는 날이 없으면 옛 경보를 닫는다
+        if: steps.preview.outputs.bad == '0'
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: ./.github/actions/alert-issue
+        with:
+          token: ${{ github.token }}
+          mode: resolve
+          title: 🗓 달력 미리 보기 — 그날이 오면 규칙 관문이 깨집니다
+          body: |
+            ✅ 21일 뒤·60일 뒤 날짜로 돌린 규칙 관문이 모두 통과했습니다 — 자동으로 닫습니다.
+
+      - name: 🚨 로봇이 넘어졌다
+        if: failure() || cancelled()
+        uses: ./.github/actions/robot-down
+        with:
+          robot: 달력 미리 보기
+          token: ${{ github.token }}
