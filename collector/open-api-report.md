@@ -1,4 +1,4 @@
-## 🛰 공공 API 로봇 리포트 (2026-12-30)
+## 🛰 공공 API 로봇 리포트 (2026-12-31)
 
 - ✅ **K-Startup 사업공고** — 받은 행 72 · 실은 글 **10** · 버림: 공모전·대외활동 아님(지원사업 등) 62
   - 자격 줄 있는 글 10/10 · 원문 안내 있는 글 10/10
@@ -17,32 +17,32 @@
     - 180011 · 2027년 ICT 학점연계 프로젝트 인턴십 참여 기업  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011(2)
     - 180004 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004(2) · biz_gdnc_url=http://www.gdhaenaem.com/?c=169(1)
     - 177721 · 27년 창업지원사업대비 IR피칭 역량강화 무료특강(비대 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721(2)
-- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 428 · 상한 15건 초과 56 · 같은 글 1
-  - 자격 줄 있는 글 9/15 · 원문 안내 있는 글 15/15
+- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 428 · 상한 15건 초과 39 · 마감 지남 18
+  - 자격 줄 있는 글 8/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
   - 코드 칸 값(첫 세 행): gugunCd=3140000|3140000|3200000 · sidoCd=6110000|6110000|6110000
-  - 대외활동 · [과학작은도서관] 10~12월 대학생이상 일반인 자원봉사모집 (오전) (~2026-12-30) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517738
-  - 대외활동 · [과학작은도서관] 10~12월 대학생이상 일반인 자원봉사모집 (오후) (~2026-12-30) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517765
-  - 대외활동 · 관악서울대학교치과병원 내원 환자에 대한 전반적인 안내 및 동행서비스 (~2026-12-30) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3534443
+  - 대외활동 · [고등학생~대학생 / 오후] 실버스쿨 노인복지센터 프로그램 보조 및 어르신 말벗 등(사회봉사 신청불가) (~2026-12-31) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518864
+  - 대외활동 · [고등학생~대학생 / 오전]실버스쿨 노인복지센터 프로그램 보조 및 어르신 말벗(사회봉사신청 불가) (~2026-12-31) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518868
+  - 대외활동 · [고등학생~대학생 / 토요일 오후]실버스쿨 노인복지센터 프로그램 보조 및 어르신 말벗(사회봉사 불가) (~2026-12-31) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518870
   - 주소 고르기 (번호 칸 `progrmRegistNo` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 3517738 · [과학작은도서관] 10~12월 대학생이상 일반인 자원봉 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517738 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517738(2)
-    - 3517765 · [과학작은도서관] 10~12월 대학생이상 일반인 자원봉 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517765 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3517765(2)
-    - 3534443 · 관악서울대학교치과병원 내원 환자에 대한 전반적인 안내  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3534443 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3534443(2)
-    - 3544812 · 도서 정리 및 기타 업무 (대학생 및 성인) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3544812 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3544812(2)
-    - 3545940 · 평택시 다함께돌봄센터20호점 (방과후) 자원봉사자 모집 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3545940 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3545940(2)
-    - 3550731 · [대학생 이상 / 평일] 아동 돌봄 지원 및 프로그램  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3550731 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3550731(2)
-    - 3552839 · 12/1~12/31 소래도서관 성인(대학생)자원봉사자  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3552839 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3552839(2)
-    - 3552841 · 12/1~12/31 소래도서관 성인(대학생)자원봉사자  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3552841 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3552841(2)
-    - 3556832 · ［대학생,대학원생］초등 기초학습 지도 자원봉사 모집 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556832 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556832(2)
-    - 3556938 · (성인/대학생) 평택시 다함께돌봄센터11호점 자원봉사자 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556938 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3556938(2)
-    - 3558915 · [12월1~31일]일상생활지도 및 학습지도(여성대학생  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3558915 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3558915(2)
-    - 3558916 · [12월 방학 오전]방학기간 아동 일상생활지도 및 학습 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3558916 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3558916(2)
-    - 3561566 · (대학생만) (10:00 ~ 12:00 토~일요일) 2 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561566 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561566(2)
-    - 3561567 · (대학생만) (12:00 ~ 14:00 토~일요일) 2 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561567 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561567(2)
-    - 3561568 · (대학생만) (14:00 ~ 16:00 토~일요일) 2 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561568 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3561568(2)
+    - 3518864 · [고등학생~대학생 / 오후] 실버스쿨 노인복지센터 프로 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518864 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518864(2)
+    - 3518868 · [고등학생~대학생 / 오전]실버스쿨 노인복지센터 프로그 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518868 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518868(2)
+    - 3518870 · [고등학생~대학생 / 토요일 오후]실버스쿨 노인복지센터 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518870 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518870(2)
+    - 3522803 · [고등학생/대학생/일반] 강북구 육아종합지원센터 체험실 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522803 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522803(2)
+    - 3522830 · [고등학생/대학생/일반] 강북구 육아종합지원센터 체험실 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522830 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522830(2)
+    - 3528255 · 국립어린이청소년도서관 「책 읽어주세요」 대학생 자원봉사 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3528255 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3528255(2)
+    - 3529559 · 간호사, 간호조무사, 간호대학생들 등 간호업무 보조 가 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529559 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529559(2)
+    - 3529924 · [오전] [월~토] [11~12월] 영어특성화도서관 대 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529924 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529924(2)
+    - 3529927 · [오후] [월~토] [11~12월] 영어특성화도서관 대 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529927 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529927(2)
+    - 3529930 · [저녁] [월~금] [11~12월] 영어특성화도서관 대 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529930 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3529930(2)
+    - 3530268 · [마음이예쁜사람들] 필리핀 GHP해외봉사단 모집 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3530268 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3530268(2)
+    - 3531596 · [11월~12월/화~금/10~14시]시립도서관 청소년  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531596 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531596(2)
+    - 3531608 · [11월~12월/화~금/14~18시]시립도서관 청소년  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531608 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531608(2)
+    - 3531615 · [11월~12월/화~금/19~21시]시립도서관 청소년  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531615 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531615(2)
+    - 3531620 · [11월~12월/토~일/9~13시]시립도서관 청소년 특 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531620 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3531620(2)
 - ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **7** · 버림: 공모전·대외활동 아님(소식 글 등) 22 · 원문 주소 없음 1
   - 자격 줄 있는 글 3/7 · 원문 안내 있는 글 3/7
-  - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
+  - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
   - 대외활동 · [2027년 KDT사업_국비지원] 바이오의약품 핵심소재 실무 부트캠프 1기 훈련생 모집 (~2027-01-10) — https://www.youthcenter.go.kr/bbs03View/48/10910
   - 대외활동 · [청춘정거장 in 제주] 겨울 시즌 참가자 모집 (~2027-12-20) — https://www.youthcenter.go.kr/bbs03View/48/10906
   - 공모전 · [양극화 완화] 국민 정책제안 공모 안내 — https://www.youthcenter.go.kr/bbs03View/48/10909
@@ -54,14 +54,15 @@
     - 10890 · 평택고용센터 - '청년 JOB Tour: 고용센터 한바 → https://www.youthcenter.go.kr/bbs03View/48/10890 · 살핀 칸: 주소 칸 없음
     - 10889 · 국무조정실 - 청년미래콘서트_취·창업편 그룹 멘토링 신 → https://www.youthcenter.go.kr/bbs03View/48/10889 · 살핀 칸: 주소 칸 없음
     - 10885 · (주)데이톤 - 프로젝트 기반 UXUI 디자인 실전 캠 → https://www.youthcenter.go.kr/bbs03View/48/10885 · 살핀 칸: 주소 칸 없음
-- ✅ **온통청년 청년정책** — 받은 행 4170 · 실은 글 **15** · 버림: 공모전·대외활동 아님(주거·금융 등 정책) 3910 · 마감 지남 104 · 상한 15건 초과 89 · 원문 주소 없음 39 · 같은 글 12 · 같은 기관 홈페이지(원문 주소 없음) 1
-  - 자격 줄 있는 글 11/15 · 원문 안내 있는 글 15/15
+- ✅ **온통청년 청년정책** — 받은 행 4227 · 실은 글 **15** · 버림: 공모전·대외활동 아님(주거·금융 등 정책) 3961 · 마감 지남 104 · 상한 15건 초과 90 · 원문 주소 없음 39 · 같은 글 17 · 같은 기관 홈페이지(원문 주소 없음) 1
+  - 자격 줄 있는 글 10/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `plcyNo, bscPlanCycl, bscPlanPlcyWayNo, bscPlanFcsAsmtNo, bscPlanAsmtNo, pvsnInstGroupCd, plcyPvsnMthdCd, plcyAprvSttsCd, plcyNm, plcyKywdNm, plcyExplnCn, lclsfNm, mclsfNm, plcySprtCn, sprvsnInstCd, sprvsnInstCdNm, sprvsnInstPicNm, operInstCd, operInstCdNm, operInstPicNm, sprtSclLmtYn, aplyPrdSeCd, bizPrdSeCd, bizPrdBgngYmd, bizPrdEndYmd, bizPrdEtcCn, plcyAplyMthdCn, srngMthdCn, aplyUrlAddr, sbmsnDcmntCn, etcMttrCn, refUrlAddr1, refUrlAddr2, sprtSclCnt, sprtArvlSeqYn, sprtTrgtMinAge, sprtTrgtMaxAge, sprtTrgtAgeLmtYn, mrgSttsCd, earnCndSeCd, earnMinAmt, earnMaxAmt, earnEtcCn, addAplyQlfcCndCn, ptcpPrpTrgtCn, inqCnt, rgtrInstCd, rgtrInstCdNm, rgtrUpInstCd, rgtrUpInstCdNm, rgtrHghrkInstCd, rgtrHghrkInstCdNm, zipCd, plcyMajorCd, jobCd, schoolCd, aplyYmd, frstRegDt, lastMdfcnDt, sbizCd`
-  - 코드 칸 값(첫 세 행): pvsnInstGroupCd=0054002|0054002|0054001 · plcyPvsnMthdCd=0042013|0042013|0042006 · plcyAprvSttsCd=0044002|0044002|0044002 · sprvsnInstCd=6540000|6540000|1342390 · operInstCd=B555119|B555119|        · aplyPrdSeCd=0057002|0057002|0057002 · bizPrdSeCd=0056001|0056001|0056002 · mrgSttsCd=0055003|0055003|0055003 · earnCndSeCd=0043001|0043001|0043001 · rgtrInstCd=6540000|6540000|6540000 · rgtrUpInstCd=0000000|0000000|0000000 · rgtrHghrkInstCd=6540000|6540000|6540000 · zipCd=52111,52113,52130,52140,52180,52190,5221|52111,52113,52130,52140,52180,52190,5221|11110,11140,11170,11200,11215,11230,1126 · plcyMajorCd=0011009|0011009|0011009 · jobCd=0013010|0013010|0013010 · schoolCd=0049010|0049010|0049010 · sbizCd=0014010|0014010|0014010
+  - 코드 칸 값(첫 세 행): pvsnInstGroupCd=0054002|0054001|0054001 · plcyPvsnMthdCd=0042006|0042013|0042013 · plcyAprvSttsCd=0044002|0044002|0044002 · sprvsnInstCd=6130899|6540000|6540000 · operInstCd=       |B555119|B555119 · aplyPrdSeCd=0057002|0057002|0057002 · bizPrdSeCd=0056001|0056001|0056001 · mrgSttsCd=0055003|0055003|0055003 · earnCndSeCd=0043001|0043001|0043001 · rgtrInstCd=6130000|6540000|6540000 · rgtrUpInstCd=6130000|0000000|0000000 · rgtrHghrkInstCd=6130000|6540000|6540000 · zipCd=12210,12240,12270,12300,12330|52111,52113,52130,52140,52180,52190,5221|52111,52113,52130,52140,52180,52190,5221 · plcyMajorCd=0011009|0011009|0011009 · jobCd=0013001|0013010|0013010 · schoolCd=0049010|0049010|0049010 · sbizCd=0014010|0014010|0014010
+  - 대외활동 · 경남 꿈 아카데미 (~2026-12-31) — https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_subject_office=0
   - 대외활동 · 이노베이션 아카데미 지원 (~2026-12-31) — https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%9D%B4%EB%85%B8%EB%B2%A0%EC%9D%B4%EC%85%98+%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%A7%80%EC%9B%90
   - 대외활동 · 청년 창업아카데미 운영 (~2026-12-31) — https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%B2%AD%EB%85%84+%EC%B0%BD%EC%97%85%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%9A%B4%EC%98%81
-  - 대외활동 · 게임아카데미 운영 (~2026-12-31) — https://dcoe.or.kr/main
   - 주소 고르기 (번호 칸 `plcyNo` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
+    - 20261224005400215045 · 경남 꿈 아카데미 → https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_subject_office=0 · 살핀 칸: refUrlAddr1=https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_subject_office=0(1)
     - 20261223005400214967 · 이노베이션 아카데미 지원 → https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%9D%B4%EB%85%B8%EB%B2%A0%EC%9D%B4%EC%85%98+%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%A7%80%EC%9B%90 · 살핀 칸: refUrlAddr1=https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%9D%B4%EB%85%B8%EB%B2%A0%EC%9D%B4%EC%85%98+%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%A7%80%EC%9B%90(1)
     - 20261223005400214959 · 청년 창업아카데미 운영 → https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%B2%AD%EB%85%84+%EC%B0%BD%EC%97%85%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%9A%B4%EC%98%81 · 살핀 칸: refUrlAddr1=https://youth.gyeongnam.go.kr/youth/youthPolicySearchPageNew.es?page_no=1&mid=a10101020000&count_list=9&policy_title=%EC%B2%AD%EB%85%84+%EC%B0%BD%EC%97%85%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8+%EC%9A%B4%EC%98%81(1)
     - 20261102005400214695 · 게임아카데미 운영 → https://dcoe.or.kr/main · 살핀 칸: aplyUrlAddr=https://dcoe.or.kr/main(0) · refUrlAddr1=https://dcoe.or.kr/main(0)
@@ -76,8 +77,11 @@
     - 20260413005400212702 · 대학생 봉사활동 활성화 → https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56236 · 살핀 칸: refUrlAddr1=https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56236(2)
     - 20260407005400212532 · 이전공공기관 취업아카데미 운영 → https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56147 · 살핀 칸: refUrlAddr1=https://www.ulsan.go.kr/s/ulsanyouth/bbs/view.do?bbsId=BBS_0000000000000316&mId=008001001000000000&dataId=56147(2)
     - 20260928005400113612 · 문화예술 연수단원 지원사업 → https://arko.or.kr/board/view/4053?cid=1811182 · 살핀 칸: aplyUrlAddr=https://www.arko.or.kr/main/arko(1·확인 로봇이 문제로 확정) · refUrlAddr1=https://arko.or.kr/board/view/4053?cid=1811182(2·확인 로봇이 문제로 확정)
-    - 20260714005400113259 · 청년도약 인재양성 부트캠프 → https://blog.naver.com/we_are_youth/224324345256 · 살핀 칸: aplyUrlAddr=https://www.nais.or.kr/member/login(1) · refUrlAddr1=https://www.nais.or.kr/(0) · refUrlAddr2=https://blog.naver.com/we_are_youth/224324345256(2)
 
-data/activities.json — API 글 47 → **47건** (전체 224건)
+data/activities.json — API 글 47 → **47건** (전체 225건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10
+
+> ⚠ **데이터 관문이 빨갛지만 이번 실행 전부터 있던 빨간불입니다** — 이번 실행분을 되돌려도 똑같이 빨갛고, 다시 얹어도 새로 걸린 검사가 없어 이번 실행분(`data/activities.json`)은 저장했습니다. 원래 있던 빨간불은 사람이 봐야 합니다(실행을 빨간불로 끝냅니다).
+>
+> 걸린 검사: 「[자동 등록 실행] 🔴 끝난 공고(이름표 뒤 지난 날짜 · &nbsp; 한글 날짜 · M/D 마감)는 마감 경과로 거른다」 · 「[자동 등록 실행] 🔴 정식 등록에만 있는 같은 사업(다른 학교 · 다른 제목)도 형제다 — 내년도 글을 따로 등록하지 않고 '같은 사업으로 보이는 다른 글'로 보류」 · 「[자동 등록 실행] 리포트 이유별 — 형제 보류 셋(재단 글 둘 · 정식 등록 형제 하나)이 한 묶음으로 세어진다」
