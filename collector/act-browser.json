@@ -390,5 +390,23 @@
  "https://www.korea.kr/news/reporterView.do?newsId=148977848&pWise=sub&pWiseSub=C4": {
   "at": "2026-12-29",
   "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3550731": {
+  "at": "2026-12-30",
+  "tries": 1,
+  "lines": [
+   "아동·청소년",
+   "활동구분",
+   "오프라인",
+   "우대 자격증",
+   "* 활 동 명 : 초등학교 방과 후 아동 돌봄 지원",
+   "화, 목 - 14:00 ~ 19:00",
+   "(시간 조율 가능)",
+   "* 복 장 : 아동 돌봄에 용이한 복장 (노출이 심한 복장이나 돌봄에 불편한 의상은 지양)",
+   "* 중식 및 석식 미제공",
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
  }
 }
