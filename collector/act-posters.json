@@ -3298,6 +3298,28 @@
    "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
    "tries": 1,
    "v": 2
+  },
+  "act-1cbzfx0": {
+   "at": "2026-12-30",
+   "school": "www.sungshin.ac.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-1ua6elp": {
+   "at": "2026-12-30",
+   "school": "www.knou.ac.kr",
+   "file": "data/act-posters/c3776b9847540c0b.webp",
+   "src": "https://www.knou.ac.kr/bbs/knou/51/285358/download.do",
+   "v": 2,
+   "noRobots": true
+  },
+  "act-10dnx3g": {
+   "at": "2026-12-30",
+   "school": "www.knou.ac.kr",
+   "file": "data/act-posters/53ea6cfdeb48cc5e.webp",
+   "src": "https://www.knou.ac.kr/bbs/knou/51/285353/download.do",
+   "v": 2,
+   "noRobots": true
   }
  },
  "srcSeen": {
@@ -4280,6 +4302,12 @@
   "www.knou.ac.kr": {
    "https://www.knou.ac.kr/bbs/knou/51/284487/download.do": [
     "act-0pbswpa"
+   ],
+   "https://www.knou.ac.kr/bbs/knou/51/285358/download.do": [
+    "act-1ua6elp"
+   ],
+   "https://www.knou.ac.kr/bbs/knou/51/285353/download.do": [
+    "act-10dnx3g"
    ]
   },
   "www.ulsan.go.kr": {
