@@ -60,10 +60,6 @@
   "at": "2026-12-10",
   "tries": 2
  },
- "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792289&pWise=sub&pWiseSub=C1": {
-  "at": "2026-12-10",
-  "tries": 2
- },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12690/view.do?currentPageNo=1": {
   "at": "2026-12-10",
   "tries": 2
@@ -83,10 +79,6 @@
  "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53790&tpage=1&searchKey=1&searchVal=&srCategoryId=": {
   "at": "2026-12-04",
   "tries": 1
- },
- "https://www.cbnu.ac.kr/www/selectBbsNttView.do?key=819&bbsNo=8&nttNo=172236&pageUnit=10&searchCtgry=%eb%aa%a8%ec%a7%91%2f%ea%b3%b5%eb%aa%a8&searchCnd=all&pageIndex=1": {
-  "at": "2026-12-11",
-  "tries": 2
  },
  "https://www.konkuk.ac.kr/bbs/konkuk/235/1213872/artclView.do": {
   "at": "2026-12-06",
