@@ -797,6 +797,58 @@
    "source": "board",
    "by": "Claude 정기 세션 (2026-12-29 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2026-12-29"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "0874001"
+   },
+   "also": [
+    "0874002"
+   ],
+   "url": "http://www.daebul.or.kr/bbs/board.php?bo_table=2020&wr_id=1914",
+   "note": "대불 장학 게시판 글(네이버 검색 결과 · 요약에 2027 대불장학금신청서 일반·시곡·지정 첨부) — 이 컴퓨터에선 연결 시간 초과라 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700064001"
+   },
+   "url": "http://www.sungok.or.kr/bbs/board.php?bo_table=notice&wr_id=135",
+   "note": "성옥문화재단 공지 글(네이버 검색 결과 · 요약에 2027학년도 성옥장학생 선발) — 이 컴퓨터에선 403 이라 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700039001"
+   },
+   "also": [
+    "2700039002",
+    "2700039003",
+    "2700039018"
+   ],
+   "url": "https://www.wooyang.org/News/?bmode=view&idx=177168952",
+   "note": "우양재단 뉴스 글(네이버 검색 결과) — 2027 마루·나래·다솜 모집 글인지 제목·회차 확인 못 함(접근 제한)",
+   "source": "search",
+   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-30"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700048001"
+   },
+   "board": "http://scholarship.hadong.go.kr",
+   "note": "하동군장학재단 누리집 — 이 컴퓨터에선 503 이라 게시판을 열지 못함",
+   "source": "board",
+   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2026-12-30"
   }
  ]
 }
