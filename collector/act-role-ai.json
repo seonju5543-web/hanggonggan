@@ -178,19 +178,6 @@
     }
    ]
   },
-  "act-0vkythp": {
-   "at": "2026-12-08",
-   "docs": [
-    {
-     "file": "text-a632d3324defbaf2",
-     "attach": null,
-     "hash": "a632d3324defbaf2",
-     "role": "content",
-     "formStart": "",
-     "why": "공모전의 수상 특전·지원 분야·지원 자격·문의처를 담은 홍보 포스터 그림입니다."
-    }
-   ]
-  },
   "act-10c8shz": {
    "at": "2026-12-08",
    "docs": [
@@ -1769,6 +1756,69 @@
      "role": "content",
      "formStart": "",
      "why": "모집대상·인원·접수기간·활동혜택 등을 담은 모집 포스터 그림입니다."
+    }
+   ]
+  },
+  "act-05d6l37": {
+   "at": "2026-12-30",
+   "docs": [
+    {
+     "file": "text-89ce5e19afe5aaad",
+     "attach": "[첨부] 이러닝 교육 안내_태성에스엔이.pdf",
+     "hash": "89ce5e19afe5aaad",
+     "role": "content",
+     "formStart": "",
+     "why": "태성에스엔이 포털 회원가입·강의신청·과목 선택 방법을 설명하는 이러닝 수강 안내문입니다."
+    },
+    {
+     "file": "text-782507e5fda07a8e",
+     "attach": null,
+     "hash": "782507e5fda07a8e",
+     "role": "content",
+     "formStart": "",
+     "why": "교육명과 수강기간을 알리는 홍보 포스터 이미지입니다."
+    },
+    {
+     "file": "text-908f4412662cf6d7",
+     "attach": null,
+     "hash": "908f4412662cf6d7",
+     "role": "content",
+     "formStart": "",
+     "why": "ANSYS 교육과정별 대상 전공과 강좌수, 수강코드 안내를 담은 안내 이미지입니다."
+    }
+   ]
+  },
+  "act-1c38cbg": {
+   "at": "2026-12-30",
+   "docs": [
+    {
+     "file": "text-57d4cedaa2676622",
+     "attach": "Attachment 첨부1. 참빛설계학기 제도안내(교과형)1.hwp",
+     "hash": "57d4cedaa2676622",
+     "role": "content",
+     "formStart": "",
+     "why": "참빛설계학기 제도의 목적·유형·지원 자격·지원금·운영 절차·FAQ를 담은 안내문입니다."
+    },
+    {
+     "file": "form-124rnl-1.hwp",
+     "attach": "Attachment 첨부2. [양식] 참빛설계학기(교과형) 수강신청 확인서1.hwp",
+     "hash": "411464629741ae63",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 인적 사항·교과목명·신청학점 등을 채워 서명해 내는 수강신청 확인서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "act-0du9ses": {
+   "at": "2026-12-30",
+   "docs": [
+    {
+     "file": "text-17433bea0f010f10",
+     "attach": null,
+     "hash": "17433bea0f010f10",
+     "role": "content",
+     "formStart": "",
+     "why": "모집 대상·참여 제한·지원 내용·일정·장소·문의처가 담긴 모집 포스터입니다."
     }
    ]
   }
