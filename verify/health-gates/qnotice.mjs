@@ -31,7 +31,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { sandbox } from './bodies.mjs';
-import { cleanEnv, stripComments } from './gate.mjs';
+import { cleanEnv, stripComments, fakeClock, FIXTURE_DAY } from './gate.mjs';
 import { judgeLine, findApplyEmail, staleApplyEmail } from '../../collector/apply-email.mjs';
 import { cleanTitle, retitleItems } from '../../collector/clean-title.mjs';
 import { deadlineHintFrom, hintWithoutChrome, isChromeHint } from '../../collector/deadline-hint.mjs';
@@ -242,7 +242,9 @@ export default async function qnotice(eq, ctx) {
       for (const f of fs.readdirSync(fileURLToPath(new URL('collector/', root)))) if (f.endsWith('.mjs')) fs.copyFileSync(fileURLToPath(new URL(`collector/${f}`, root)), path.join(dir, 'collector', f));
       for (const f of fs.readdirSync(fileURLToPath(new URL('verify/', root)))) if (f.endsWith('.cjs')) fs.copyFileSync(fileURLToPath(new URL(`verify/${f}`, root)), path.join(dir, 'verify', f));
       const w = (rel, body) => fs.writeFileSync(path.join(dir, rel), typeof body === 'string' ? body : J(body));
-      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      /* 🔴 박아 둔 날에 돌린다(gate.mjs fakeClock) — 표본 제목·원문에 `2026` 이 박혀 있어 진짜 달력에 맡기면 이듬해 3월부터 '지난 해 글'로 걸러진다 */
+      const today = FIXTURE_DAY;
+      const clock = fakeClock(dir);
       const shift = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
       const U = (n) => `https://kau.example.ac.kr/bbs/view.do?seq=${n}`;
       w('collector/auto-register-config.json', { enabled: true, schools: [], maxPerRun: 8, blockIds: [], blockUrls: [] });
@@ -268,7 +270,7 @@ export default async function qnotice(eq, ctx) {
           listedAt: shift(-6), deadline: shift(-8), deadlineFrom: '공고 원문', period: `접수 기간 ~${shift(-8)}`, sourceUrl: 'https://board.sejong.example.ac.kr/notice?articleNo=893809', eligibility: { schoolOnly: '세종대학교' } },
       ] });
       w('data/forms.json', { templates: {} }); w('collector/report.md', '');
-      const run = spawnSync(process.execPath, [path.join(dir, 'collector/auto-register.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv() });
+      const run = spawnSync(process.execPath, [...clock.nodeArgs, path.join(dir, 'collector/auto-register.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv(clock.env) });
       const reg = JSON.parse(fs.readFileSync(path.join(dir, 'data/registered.json'), 'utf8'));
       const nts = JSON.parse(fs.readFileSync(path.join(dir, 'data/notices.json'), 'utf8')).items;
       const report = fs.readFileSync(path.join(dir, 'collector/report.md'), 'utf8');
@@ -287,7 +289,7 @@ export default async function qnotice(eq, ctx) {
         [past.items.map((x) => x.id).sort(), /마감 출처: 공고 원문/.test(report), /본문에만 기간이 적혀/.test(report)], [['auto-kwon-sejong', 'auto-late'], true, false]);
       /* 다음 실행 — 등록 목록에서는 빠졌어도 장부가 막는다 · 뺀 글 자신은 '마감 경과'로 거른다 */
       fs.writeFileSync(path.join(dir, 'collector/report.md'), '');
-      const run2 = spawnSync(process.execPath, [path.join(dir, 'collector/auto-register.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv() });
+      const run2 = spawnSync(process.execPath, [...clock.nodeArgs, path.join(dir, 'collector/auto-register.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv(clock.env) });
       const reg2 = JSON.parse(fs.readFileSync(path.join(dir, 'data/registered.json'), 'utf8'));
       const report2 = fs.readFileSync(path.join(dir, 'collector/report.md'), 'utf8');
       eq('  [다음 실행] 장부가 계속 막는다 — 같은 사업 글 둘은 컨펌 대기 · 뺀 글 자신(주소 같음)은 다시 등록하지 않는다',
@@ -677,10 +679,15 @@ export default async function qnotice(eq, ctx) {
       [RT.HOLD_CODE.sibling, RT.HOLD_CODE.stale]);
 
     /* ⓓ 진짜 자동 등록 — 사본 저장소에서(불러오는 순간 실행되는 파일이라 import 하지 않는다) · 오늘은 로봇이 읽는 KST 오늘이라 표본 연도를 오늘에서 만든다 */
+    const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    /* 🔴 2026-12-31 사고: 표본에 `${Y}. 12. 30.` 이 박혀 있어 12월 31일(KST) 하루 동안 그 글이 '마감 경과'로 걸러졌다 → 이 절 셋이 빨개
+       그날 밤 로봇 여섯이 관문에 걸리고 층2 사냥꾼은 결과를 버렸다. 관문이 달력을 타는지는 그날이 와야만 보였다 → 아래에서 날짜를 돌려 가며 잰다(gate.mjs fakeClock) */
+    /* 표본 한 벌을 그날(today · KST) 기준으로 지어 진짜 auto-register.mjs 를 돌린다 — fake 면 자식의 시계를 그날 정오(KST)로 */
+    const runYear = (today, fake) => {
     const sb = sandbox(root, 'hdj-qnotice-year-');
     try {
       sb.write('verify/entry-rules.cjs', fs.readFileSync(new URL('verify/entry-rules.cjs', root), 'utf8'));
-      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const clock = fake ? fakeClock(sb.dir, today) : { nodeArgs: [], env: {} };
       const Y = Number(today.slice(0, 4));
       const shift = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
       const dot = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${y}. ${m}. ${d}.`; };
@@ -718,16 +725,22 @@ export default async function qnotice(eq, ctx) {
         /* 수집한 지 40일 된 마감 모름 글 → 보류 · 오늘 수집한 마감 모름 글 → 등록 */
         { title: `${Y}년 표본오래재단 장학생 선발 안내`, url: U(9), school: '아대학교', foundAt: shift(-40) },
         { title: `${Y}년 표본새글재단 장학생 선발 안내`, url: U(10), school: '아대학교', foundAt: today },
-        /* 정식 등록에만 형제가 있는 내년도 글(위 auto-sib) → 따로 등록하지 않고 보류 */
-        { title: `[교외] ${Y + 1}년도 표본등대농촌재단 장학생 선발 안내`, url: U(11), school: '카대학교', foundAt: today, deadlineHint: `제출기한: ${Y}. 12. 30.(수) 6. 제출처: 재단 이메일` },
+        /* 정식 등록에만 형제가 있는 내년도 글(위 auto-sib) → 따로 등록하지 않고 보류.
+           🔴 마감은 올해의 마지막 날 — `12. 30.` 으로 적었더니 12월 31일(KST) 하루 동안 '마감 경과'로 걸러져 이 절 셋이 빨갰다(2026-12-31) */
+        { title: `[교외] ${Y + 1}년도 표본등대농촌재단 장학생 선발 안내`, url: U(11), school: '카대학교', foundAt: today, deadlineHint: `제출기한: ${Y}. 12. 31.(목) 6. 제출처: 재단 이메일` },
         /* 해 없는 마감이 올해로는 지났지만 다음 해로 읽으면 반년 안인 내년도 사업 → '마감 경과'로 거르지 않고 보류 (아래 halfPast — 그런 날이 있는 철에만 싣는다) */
         ...(halfPast ? [{ title: `${Y + 1}학년도 1학기 표본선행장학생 선발 (~${md(halfPast)})`, url: U(12), school: '타대학교', foundAt: today }] : []),
       ] });
       sb.write('collector/report.md', '');
-      const r = sb.run('collector/auto-register.mjs', [], {}, 60000);
+      const r = sb.run('collector/auto-register.mjs', [], clock.env, 60000, clock.nodeArgs);
       const reg = sb.json('data/registered.json') || { items: [] };
       const rep = sb.read('collector/report.md') || '';
       const at = (n) => reg.items.find((i) => i.sourceUrl === U(n));
+      return { r, rep, at, Y, halfPast };
+    } finally { sb.done?.(); }
+    };
+    {
+      const { r, rep, at, Y, halfPast } = runYear(kstToday(), false);
       eq('⑨ⓓ [자동 등록 실행] 끝까지 돈다', [r.status, r.status ? r.out.slice(-400) : ''], [0, '']);
       eq('  [자동 등록 실행] 🔴 내년도 단독 사업은 등록한다 — 마감은 요약 머리 이름표에서 · 근거 문구를 남긴다',
         [!!at(1), at(1)?.deadline, /제출기한/.test(at(1)?.deadlineFrom || '')], [true, `${Y}-12-31`, true]);
@@ -745,7 +758,21 @@ export default async function qnotice(eq, ctx) {
       /* 이유별 숫자는 묶음 이름(code)으로 센다 — 형제 이유는 why 마다 다른 글 제목(괄호가 겹친 것 포함)이 들어 있어 예전 셈은 한 건씩 갈렸다(2026-10-11 리뷰) */
       eq('  [자동 등록 실행] 리포트 이유별 — 형제 보류 셋(재단 글 둘 · 정식 등록 형제 하나)이 한 묶음으로 세어진다',
         (rep.match(/컨펌 대기 이유별: .*/) || [''])[0].match(new RegExp(`${RT.HOLD_CODE.sibling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (\\d+)건`))?.[1], '3');
-    } finally { sb.done?.(); }
+    }
+    /* 🔴 달력을 타지 않는다 — 같은 표본을 해 바뀌는 길목(12-30 · 12-31 · 1-1 · 1-2)과 학기 초 · 7월 하순(해 없는 지난 마감 표본이 생기는 첫날) · 10월에 돌려
+       위 여덟 줄과 같은 결과가 나오는지 한 줄씩 잰다. 어느 날에만 틀리면 표본이 날짜를 박은 것이거나 로봇의 해 읽기가 그날 틀리는 것이다 */
+    {
+      const yr = Number(kstToday().slice(0, 4));
+      const sibRe = new RegExp(`${RT.HOLD_CODE.sibling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (\\d+)건`);
+      for (const day of [`${yr}-12-30`, `${yr}-12-31`, `${yr + 1}-01-01`, `${yr + 1}-01-02`, `${yr + 1}-03-02`, `${yr + 1}-07-20`, `${yr + 1}-10-11`]) {
+        const { r, rep, at, Y, halfPast } = runYear(day, true);
+        eq(`  [자동 등록 실행] 🔴 달력을 타지 않는다 — 오늘이 ${day.slice(5)} 여도 같은 결과(단독 등록 · 형제·올해+2 보류 · 마감 경과 셋 · 오래된 글 보류 · 정식 등록 형제 · 이유별 셋${halfPast ? ' · 해 없는 지난 마감 보류' : ''})`,
+          [r.status, !!at(1), at(1)?.deadline, [2, 3, 4, 5, 6, 7, 8, 9, 11].filter((n) => !!at(n)), /마감 경과 · 3건/.test(rep), !!at(10),
+            /^- \[교외\] \d{4}년도 표본등대농촌재단 .*같은 사업으로 보이는 다른 글\(차대학교 · /m.test(rep), (rep.match(/컨펌 대기 이유별: .*/) || [''])[0].match(sibRe)?.[1],
+            halfPast ? [!!at(12), /^- \d{4}학년도 1학기 표본선행장학생 .*해 없는 마감\([\d-]+\)이 올해로는 지남/m.test(rep)] : null],
+          [0, true, `${Y}-12-31`, [], true, true, true, '3', halfPast ? [false, true] : null]);
+      }
+    }
     const ar = stripComments(fs.readFileSync(new URL('collector/auto-register.mjs', root), 'utf8'));
     eq('  자동 등록 배선 — 연도·차년도·오래된 글(제목을 넘겨 상시 제외)·해 없는 지난 마감(보류) 규칙은 register-timing.mjs 를 불러 쓰고 · 연도를 박은 비교가 없고 · 연도 규칙은 같은 사업 판정 뒤 · 마감 판독기를 넘긴다',
       [/import \{[^}]*\byearHold\b[^}]*\} from '\.\/register-timing\.mjs'/.test(ar), /futurePlan\(t, TODAY\)/.test(ar), /staleHold\(\{ title: t,/.test(ar)

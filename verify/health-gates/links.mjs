@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { stripComments } from './gate.mjs';
+import { stripComments, fakeClock, FIXTURE_DAY } from './gate.mjs';
 import { sandbox } from './bodies.mjs';
 import { canonUrl, idFromUrl, idHash, registerId } from '../../collector/canon-url.mjs';
 import { urlKey, noticeUrlRank, preferNotice } from '../../collector/url-key.mjs';
@@ -127,7 +127,9 @@ export default async function links(eq, ctx) {
     /* 진짜 자동 등록을 사본 저장소에서 — 불러오는 순간 실행되는 파일이라 import 하지 않는다 */
     const sb = repoSandbox(root, 'hdj-links-areg-');
     try {
-      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      /* 🔴 박아 둔 날에 돌린다(gate.mjs fakeClock) — 표본 제목에 `2026` 이 박혀 있어 진짜 달력에 맡기면 이듬해 3월부터 '지난 해 글'로 걸러진다 */
+      const today = FIXTURE_DAY;
+      const clock = fakeClock(sb.dir);
       const shift = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
       const KMU = (uid) => `https://www.kmu.example.ac.kr/uni/main/page.jsp?pageNo=1&cmd=2&parm_bod_uid=${uid}&srchVoteType=-1&srchEnable=1&mnu_uid=145&`;
       const ID_ONLY = 'auto-' + canonUrl(KMU(1)).replace(/[^a-z0-9]/gi, '').slice(-24).toLowerCase();
@@ -163,7 +165,7 @@ export default async function links(eq, ctx) {
       ] });
       sb.write('data/forms.json', { templates: {} });
       sb.write('collector/report.md', '');
-      const run = sb.run('collector/auto-register.mjs');
+      const run = sb.run('collector/auto-register.mjs', [], clock.env, 25000, clock.nodeArgs);
       const reg = sb.json('data/registered.json') || { items: [] };
       const report = sb.read('collector/report.md') || '';
       const byUrl = Object.fromEntries(reg.items.map((i) => [i.sourceUrl, i.id]));

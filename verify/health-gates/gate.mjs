@@ -37,6 +37,24 @@ export const cleanEnv = (extra = {}) => {
   return e;
 };
 
+/* 가짜 시계 — 사본 폴더에서 돌리는 자식 로봇의 '오늘'을 정한다(-r 로 먼저 실려 인자 없는 new Date() 와 Date.now() 만 옮긴다 · 나머지 Date 는 그대로).
+   왜 (2026-12-31 사고): 표본을 진짜 달력에 맡기면 관문이 날짜를 탄다 — 표본 속 `12. 30.` 마감 하나 때문에 12월 31일(KST) 하루 동안
+   로봇 여섯이 이 관문에 걸렸고(층2 사냥꾼은 결과를 버렸다), 제목에 해가 박힌 표본들은 이듬해 3월 1일(지난 해 글 규칙 pastYearTitle)부터
+   한꺼번에 빨개질 참이었다. 그날이 와야만 보이고, 오면 로봇 저장이 전부 막힌다.
+   규칙: 달력과 상관없는 것을 재는 표본은 날짜를 박아 돌리고(FIXTURE_DAY) · 달력에 따라 달라지는 규칙은 날짜를 돌려 가며 잰다(qnotice ⑨ⓓ). */
+export const FIXTURE_DAY = '2026-11-16';
+const FAKE_CLOCK_SRC = `const R = Date, off = R.parse(process.env.HDJ_FAKE_NOW) - R.now();
+globalThis.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + off); } static now() { return R.now() + off; } };
+`;
+/** dir 에 가짜 시계 파일을 쓰고, 자식을 그날 정오(KST)에 돌릴 node 인자·환경을 돌려준다 — spawnSync(node, [...nodeArgs, 스크립트], { env: cleanEnv(env) }) */
+export function fakeClock(dir, day = FIXTURE_DAY) {
+  const file = path.join(dir, 'fake-clock.cjs');
+  fs.writeFileSync(file, FAKE_CLOCK_SRC);
+  return { nodeArgs: ['-r', file], env: { HDJ_FAKE_NOW: `${day}T03:00:00Z` } };
+}
+/** 박아 둔 날에서 n일 옮긴 날 */
+export const fixtureShift = (n, day = FIXTURE_DAY) => new Date(Date.parse(day) + n * 86400000).toISOString().slice(0, 10);
+
 /* 주석을 걷어낸 소스 — 주석에 남은 글자로 관문이 통과하지 않게 */
 export const stripComments = (s) => String(s).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 export const stripYamlComments = (s) => String(s).replace(/^\s*#.*$/gm, '');
@@ -531,10 +549,11 @@ export default async function gate(eq, ctx) {
         for (const f of fs.readdirSync(fileURLToPath(new URL('verify/', root)))) if (f.endsWith('.cjs')) fs.copyFileSync(fileURLToPath(new URL(`verify/${f}`, root)), path.join(dir, 'verify', f));
         const w = (rel, body) => fs.writeFileSync(path.join(dir, rel), typeof body === 'string' ? body : J(body));
         w('collector/auto-register-config.json', { enabled: true, schools: [], maxPerRun: 8, blockIds: [], blockUrls: [] });
-        w('data/notices.json', { items: [{ title: '2026학년도 2학기 표본재단 장학생 선발 안내', url: 'https://example.ac.kr/bbs/view.do?seq=777', school: '경희대학교', campus: '', foundAt: new Date(Date.now() + 9 * 3600e3 - 3 * 86400e3).toISOString().slice(0, 10) }] });   // 사흘 전 — 날짜를 박으면 한 달 뒤 '오래된 글'이 되어 대조군이 0건(2026-11-07 실제로 그랬다)
+        w('data/notices.json', { items: [{ title: '2026학년도 2학기 표본재단 장학생 선발 안내', url: 'https://example.ac.kr/bbs/view.do?seq=777', school: '경희대학교', campus: '', foundAt: fixtureShift(-3) }] });   // 사흘 전 — 날짜를 박으면 한 달 뒤 '오래된 글'이 되어 대조군이 0건(2026-11-07 실제로 그랬다)
         w('data/registered.json', { items: [] }); w('data/forms.json', { templates: {} }); w('collector/report.md', '');
         if (ledger) w('collector/auto-held.json', ledger(dir));
-        const r = spawnSync(process.execPath, [path.join(dir, 'collector/auto-register.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv() });
+        const clock = fakeClock(dir);   // 🔴 박아 둔 날에 — 제목의 `2026` 이 이듬해 3월부터 '지난 해 글'로 걸러져 대조군이 0건이 된다
+        const r = spawnSync(process.execPath, [...clock.nodeArgs, path.join(dir, 'collector/auto-register.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv(clock.env) });
         const res = { status: r.status, ids: JSON.parse(fs.readFileSync(path.join(dir, 'data/registered.json'), 'utf8')).items.map((i) => i.id),
           report: fs.readFileSync(path.join(dir, 'collector/report.md'), 'utf8'),
           ledger: fs.existsSync(path.join(dir, 'collector/auto-held.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'collector/auto-held.json'), 'utf8')) : null };
@@ -542,7 +561,7 @@ export default async function gate(eq, ctx) {
         return res;
       };
       const free = runAreg(null);
-      const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+      const today = FIXTURE_DAY;
       const held = runAreg(() => ({ items: [...free.ids.map((id) => ({ id, reverts: 2, lastAt: today })), { id: 'auto-gone', reverts: 2, lastAt: '2020-01-01' }] }));
       const group = held.report.slice(held.report.indexOf('**데이터 관문 쉬기'));
       eq('④ 자동 등록 — 장부 없으면 등록(대조군) · 두 번 걸린 공고는 등록하지 않고 \'데이터 관문 쉬기\' 묶음에 이유를 남긴다(신호가 약하다는 묶음이 아니다) · 30일 넘은 장부 줄은 지운다',
