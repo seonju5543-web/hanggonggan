@@ -1,8 +1,341 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-30",
- "count": 1445,
+ "count": 1465,
  "items": [
+  {
+   "title": "[국가] 주거안정장학금 월별 지급 변경에 따른 12월분 지급 일정 안내 (미제출시 지급 불",
+   "url": "https://sejong.korea.ac.kr/bbs/koreaSejong/659/275629/artclView.do",
+   "attachments": [],
+   "deadlineHint": "제출 기한: 27년 1월 10일(일)까지 3. 제출 사항: 주거안정장학금 지급요청서 작성 및 제출 4. 문의: 학생생활지원팀 044-860-10",
+   "school": "고려대학교 세종캠퍼스",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-10",
+   "bodyDeadlineText": "1. 제출 대상: 장학생 서약서 제출 완료자 2. 제출 기한: 27년 1월 10일(일)까지"
+  },
+  {
+   "title": "(~2027.01.08.)2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=457",
+   "attachments": [
+    {
+     "name": "1.-2027년-봉앤설-선순환장학금-선발-공고문.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=457&action=kboard_file_download&kboard-file-download-nonce=0e34b45d30&file=file1"
+    },
+    {
+     "name": "2.-2027년-봉앤설-선순환장학금-엘리멘탈-트랙-신규-지원서.docx",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=457&action=kboard_file_download&kboard-file-download-nonce=0e34b45d30&file=file2"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-08",
+   "bodyDeadlineText": "(~2027.01.08.)2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내 – 서울대학교 학생처"
+  },
+  {
+   "title": "(~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내",
+   "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=458",
+   "attachments": [
+    {
+     "name": "1.-2027년-종근당고촌재단-생활비-장학생-모집공고-및-FAQ.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&uid=458&action=kboard_file_download&kboard-file-download-nonce=0e34b45d30&file=file1"
+    }
+   ],
+   "deadlineHint": "접수기간: '26. 12. 22(화) 09:00 ~ '27. 1. 20(수) 15:00까지 나. 접수방법: 종근당고촌재단 홈페이지 내 온라인 접",
+   "school": "서울대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-20",
+   "bodyDeadlineText": "(~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내 – 서울대학교 학생처"
+  },
+  {
+   "title": "2027 백암복지재단 백암장학관 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368846&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[붙임1] 특화형 매입임대주택(청년) 입주자 모집공고_백암복지재단.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354561"
+    },
+    {
+     "name": "[붙임2] 백암복지재단 장학관(특화형 매입임대주택) 소개.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354562"
+    },
+    {
+     "name": "[붙임3] 백암복지재단 주거지원장학생 신청 서류.hwp",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354563"
+    },
+    {
+     "name": "[붙임4] 주거지원장학생(특화형매입임대주택 입주자) 모집 Q&amp;A.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354564"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "[학부] 2027 협성장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368848&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368848&attachNo=354569"
+    },
+    {
+     "name": "(붙임1-1)2027 건설근로자 자녀 협성장학생 선발계획안.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368848&attachNo=354570"
+    }
+   ],
+   "deadlineHint": "접수 기간 : 2026 년 12 월 14 일 ( 월 ) ~ 2027 년 1 월 4 일 ( 월 ) ▶ 서류합격자 발표 - 2027 년 1 월 25",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-04",
+   "bodyDeadlineText": "2027.01.04"
+  },
+  {
+   "title": "[학부] 2027년도 함경북도장학회 장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368852&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년도(60차) 함경북도장학회 장학생 모집 제출 서류 양식.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368852&attachNo=354574"
+    },
+    {
+     "name": "2027년도(60차) 함경북도장학회 장학생 모집 제출 서류 양식.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/sc/58/1016103/download.do"
+    }
+   ],
+   "deadlineHint": "접수 기간 및 방법 - 접수 기간: 2027. 1. 18.(월) ~ 1. 22.(금) (우체국 소인분까지) - 접수 방법: 직접 방문 또는 우편",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-22",
+   "bodyDeadlineText": "2027.01.22"
+  },
+  {
+   "title": "[학부] 제31회 (재)부산진구장학회 일반장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368856&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368856&attachNo=354576"
+    }
+   ],
+   "deadlineHint": "접수기간: 2027. 1. 6.(수) ~ 1. 15.(금) - 접수장소: (재)부산진구장학회 사무국(부산진구청 14층) - 선발인원: 82명(고",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-15",
+   "bodyDeadlineText": "2027.01.15"
+  },
+  {
+   "title": "[학부·대학원-교외장학] 2027학년도 인천국제공항공사 대학생 교육봉사단 '인천공항 가치점프' 7기 장학생 모집 안내",
+   "url": "https://www.inha.ac.kr/bbs/kr/8/46634/artclView.do",
+   "attachments": [
+    {
+     "name": "붙임 2. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집 포스터.pdf",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42125/download.do"
+    },
+    {
+     "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42126/download.do"
+    }
+   ],
+   "deadlineHint": "접수기한 : ~ 2027년 1월 7일 (목) 23:59까지 8. 접수처 : 온라인 접수 (www.value-jump.org) 9. 문의처 : 인",
+   "school": "인하대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-07",
+   "bodyDeadlineText": "가. 서류 접수 : 2026년 12월 24일(목) ~ 2027년 1월 7일(목) 23:59"
+  },
+  {
+   "title": "[학부-교외장학] 2027년도 이한열장학생 모집 안내",
+   "url": "https://www.inha.ac.kr/bbs/kr/8/46635/artclView.do",
+   "attachments": [],
+   "deadlineHint": "신청 기간 : 2026년 12월 28일(월) ~ 2027년 1월 10일(일) 자정까지 나. 서류심사 결과 발표 : 2027년 1월 19일(화)",
+   "school": "인하대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-10",
+   "bodyDeadlineText": "가. 신청 기간 : 2026년 12월 28일(월) ~ 2027년 1월 10일(일) 자정까지"
+  },
+  {
+   "title": "[학부-교외장학] 2027년도 우양재단 마루·나래·다솜 장학생 모집 안내",
+   "url": "https://www.inha.ac.kr/bbs/kr/8/46636/artclView.do",
+   "attachments": [
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42127/download.do"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42128/download.do"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42129/download.do"
+    },
+    {
+     "name": "[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42130/download.do"
+    }
+   ],
+   "deadlineHint": "접수기한 : ~ 2027년 1월 15일 (금) 7. 접수처 : 우양재단 홈페이지 모집공고문을 통한 온라인 접수 (www.wooyang.org)",
+   "school": "인하대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-15",
+   "bodyDeadlineText": "다. 제출 및 구비서류는 2026년 12월 1일 이후 발급본으로 제출 6. 접수기한 : ~ 2027년 1월 15일 (금)"
+  },
+  {
+   "title": "[장학안내] 2027학년도 1학기 학자금대출 신청 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71446&cate=8",
+   "attachments": [
+    {
+     "name": "교육기본시설/부속시설",
+     "url": "https://www.jnu.ac.kr/MainIntro/Institution/AttachedFac"
+    },
+    {
+     "name": "붙임1. 2027학년도 1학기 학자금대출 업무처리기준(안)_대학(원).hwp",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2596682"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "[장학안내] 2027학년도 1학기 AI학업장려 학자금 대출 안내",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71447&cate=8",
+   "attachments": [
+    {
+     "name": "교육기본시설/부속시설",
+     "url": "https://www.jnu.ac.kr/MainIntro/Institution/AttachedFac"
+    },
+    {
+     "name": "붙임 1. 2027학년도 1학기 AI학업장려 학자금대출 업무처리기준.hwp",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2596695"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "[등록/장학] 2027학년도 1학기 한국장학재단 학자금대출 신청안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53936&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "attachments": [
+    {
+     "name": "부설기관",
+     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
+    },
+    {
+     "name": "부설연구기관",
+     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
+    },
+    {
+     "name": "연구지원팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
+    },
+    {
+     "name": "연구진흥팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
+    },
+    {
+     "name": "경영관리팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
+    },
+    {
+     "name": "기술지주회사",
+     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
+    },
+    {
+     "name": "광운미디어",
+     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
+    }
+   ],
+   "deadlineHint": "신청기간 실행기간 비고 등록금대출 2027.01.05.(화 )~02.25.( 목 ) * 본교 등록금 추가납부기간까 지 대출신청기간 연장 2027",
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-02-26",
+   "bodyDeadlineText": "2027.02.15.(월 )~02.26.( 금 )"
+  },
+  {
+   "title": "[등록/장학] 2027학년도 1학기 화도 및 동해장학금 1차 신청 안내",
+   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53937&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "attachments": [
+    {
+     "name": "부설기관",
+     "url": "https://www.kw.ac.kr/ko/department/attach01.jsp"
+    },
+    {
+     "name": "부설연구기관",
+     "url": "https://www.kw.ac.kr/ko/department/research_attach.jsp"
+    },
+    {
+     "name": "연구지원팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach03.jsp"
+    },
+    {
+     "name": "연구진흥팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach04.jsp"
+    },
+    {
+     "name": "경영관리팀",
+     "url": "https://www.kw.ac.kr/ko/department/attach02.jsp"
+    },
+    {
+     "name": "기술지주회사",
+     "url": "https://www.kw.ac.kr/ko/department/attach05.jsp"
+    },
+    {
+     "name": "광운미디어",
+     "url": "https://www.kw.ac.kr/ko/etc/2018_kw110.pdf"
+    }
+   ],
+   "deadlineHint": "신청기간 이후 복학한 학생을 위한 2 차 신청은 2027 년 5 월에 있을 예정이며 , 4 월 말 별도 공지될 예정입니다 . 화도 / 동해장학금",
+   "school": "광운대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-02-02",
+   "bodyDeadlineText": "- 아 래 - 1. 화도/동해장학금 (1차) 신청기간 : 2027.01.06.(수 ) 09:00 – 02.02.(화 ) 23:59"
+  },
+  {
+   "title": "[입학에서 취업까지] [교육부] AI 학업 장려 학자금 대출 신청 안내 (2027.01.05.(화)9시 ~ 2027.05.19.(수)18시)",
+   "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do?key=7520&bbsNo=1073&nttNo=627981&pageUnit=10&searchCnd=WRTER&searchKrwd=%ec%9e%a5%ed%95%99&sf.pnos=1073&sf.pnos=888",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경기대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "[ 일반공지 ] [안내] 휴학 시 성적장학금 유지 기준 안내 (등록휴학)",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/238347/artclView.do",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "2027학년도 1학기 보훈장학금 신청 안내",
+   "url": "https://www.mju.ac.kr/bbs/mjukr/145/238367/artclView.do",
+   "attachments": [],
+   "deadlineHint": "제출 기간 가. 접수 기간: 2027. 01. 04.(월) ~ 2027. 03. 26.(금) 17:00까지 나. 추가 접수(신·편입생 및 복학생",
+   "school": "명지대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-03-26",
+   "bodyDeadlineText": "신청 및 서류 제출 기간 가. 접수 기간: 2027. 01. 04.(월) ~ 2027. 03. 26.(금) 17:00까지"
+  },
   {
    "title": "2027년 1학기 한국장학재단 AI학업장려 학자금 대출 안내",
    "url": "https://www.pknu.ac.kr/main/163?action=view&no=727462",
@@ -500,6 +833,56 @@
    "foundAt": "2026-12-30"
   },
   {
+   "title": "[지급완료] 2026년도 2학기 국가장학금 2유형 장학금 지급안내",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899320&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "attachments": [
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "(홍보) 제31회 재단법인 부산진구장학회 일반장학생 선발계획 안내(~2027/1/15(금)까지)",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899334&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "attachments": [
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    },
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=7FFA3C2A0B644F2F9D22CDC682A78D2D_.hwpx&ogrfname=%EC%A0%9C31%ED%9A%8C+%28%EC%9E%AC%29%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%EC%9E%A5%ED%95%99%ED%9A%8C+%EC%9D%BC%EB%B0%98%EC%9E%A5%ED%95%99%EC%83%9D+%EC%84%A0%EB%B0%9C%EA%B3%84%ED%9A%8D+%EA%B3%B5%EA%B3%A0%EB%AC%B8%28%EC%8B%A0%EC%B2%AD%EC%84%9C+%ED%8F%AC%ED%95%A8%29.hwpx"
+    }
+   ],
+   "deadlineHint": "접수기간: 2027. 1. 6.(수) ~ 1. 15.(금) • 접수장소: ( 재 ) 부산진구장학회 사무국 ( 부산진구청 14 층) • 선발인원:",
+   "school": "서울과학기술대학교",
+   "campus": "",
+   "foundAt": "2026-12-30",
+   "bodyDeadline": "2027-01-15",
+   "bodyDeadlineText": "(홍보) 제31회 재단법인 부산진구장학회 일반장학생 선발계획 안내(~2027/1/15(금)까지)"
+  },
+  {
    "title": "2026-2학기 주거안정장학금 12월분 지급요청서 제출 안내",
    "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=233169762&article.offset=0&articleLimit=10",
    "attachments": [
@@ -514,6 +897,20 @@
    "foundAt": "2026-12-30",
    "bodyDeadline": "2027-01-07",
    "bodyDeadlineText": "1. 제출기간 : 2027. 1. 1.(금) ~ 1. 7.(목) 까지 제출(기간 내 미제출 시 지 급 제외 )"
+  },
+  {
+   "title": "2026학년도 Pride CSU 서석장학금 선발결과 공지",
+   "url": "https://www3.chosun.ac.kr/bbs/scho/332/283742/artclView.do",
+   "attachments": [
+    {
+     "name": "[공지] 2026학년도 Pride CSU 서석장학금 선발자.pdf",
+     "url": "https://www3.chosun.ac.kr/bbs/scho/332/381477/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "조선대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
   },
   {
    "title": "2026년도 국가장학금2유형 지급 기준 변경(안)",

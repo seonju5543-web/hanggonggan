@@ -3,6 +3,82 @@
  "updatedAt": "2026-12-30",
  "items": [
   {
+   "title": "[학부] 제31회 (재)부산진구장학회 일반장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368856&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "제31회 (재)부산진구장학회 일반장학생 선발계획 공고문(신청서 포함).hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368856&attachNo=354576"
+    }
+   ],
+   "deadlineHint": "접수기간: 2027. 1. 6.(수) ~ 1. 15.(금) - 접수장소: (재)부산진구장학회 사무국(부산진구청 14층) - 선발인원: 82명(고",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "[학부] 2027년도 함경북도장학회 장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368852&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년도(60차) 함경북도장학회 장학생 모집 제출 서류 양식.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368852&attachNo=354574"
+    },
+    {
+     "name": "2027년도(60차) 함경북도장학회 장학생 모집 제출 서류 양식.pdf",
+     "url": "https://mirae.yonsei.ac.kr/bbs/sc/58/1016103/download.do"
+    }
+   ],
+   "deadlineHint": "접수 기간 및 방법 - 접수 기간: 2027. 1. 18.(월) ~ 1. 22.(금) (우체국 소인분까지) - 접수 방법: 직접 방문 또는 우편",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "[학부] 2027 협성장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368848&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368848&attachNo=354569"
+    },
+    {
+     "name": "(붙임1-1)2027 건설근로자 자녀 협성장학생 선발계획안.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368848&attachNo=354570"
+    }
+   ],
+   "deadlineHint": "접수 기간 : 2026 년 12 월 14 일 ( 월 ) ~ 2027 년 1 월 4 일 ( 월 ) ▶ 서류합격자 발표 - 2027 년 1 월 25",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
+   "title": "2027 백암복지재단 백암장학관 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368846&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[붙임1] 특화형 매입임대주택(청년) 입주자 모집공고_백암복지재단.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354561"
+    },
+    {
+     "name": "[붙임2] 백암복지재단 장학관(특화형 매입임대주택) 소개.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354562"
+    },
+    {
+     "name": "[붙임3] 백암복지재단 주거지원장학생 신청 서류.hwp",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354563"
+    },
+    {
+     "name": "[붙임4] 주거지원장학생(특화형매입임대주택 입주자) 모집 Q&amp;A.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368846&attachNo=354564"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-30"
+  },
+  {
    "title": "[학부] 2027학년도 1학기 성적우수장학금 이월수혜 신청 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368806&article.offset=0&articleLimit=10",
    "attachments": [],
@@ -240,15 +316,6 @@
    "school": "이화여자대학교",
    "campus": "",
    "foundAt": "2026-12-07"
-  },
-  {
-   "title": "[학부] 2027 협성장학생 선발 안내",
-   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368351&article.offset=0&articleLimit=10",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "이화여자대학교",
-   "campus": "",
-   "foundAt": "2026-12-03"
   },
   {
    "title": "[대학원] 2027-1학기 일반대학원 ‘우월김활란21세기 장학금’ 신청 안내",
