@@ -1344,8 +1344,9 @@ function scMeRefresh() {
 function scRenderTab() {
   const pane = $('#sc-pane');
   if (!pane) return Promise.resolve();
-  const fn = { board: typeof cmRender === 'function' && cmRender, team: typeof tmRender === 'function' && tmRender,
-    gating: typeof gtRender === 'function' && gtRender }[sc.tab];
+  const tabs = { board: typeof cmRender === 'function' && cmRender, team: typeof tmRender === 'function' && tmRender,
+    gating: typeof gtRender === 'function' && gtRender };
+  const fn = Object.prototype.hasOwnProperty.call(tabs, sc.tab) && tabs[sc.tab];   // 표에 든 탭만 — 모르는 글자(`constructor` 등)가 물려받은 함수를 부르지 않게(보안 점검 2026-12-31)
   let done = null;
   if (fn) done = fn(pane);
   else pane.innerHTML = '<div class="empty">준비 중이에요</div>';

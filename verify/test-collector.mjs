@@ -3574,6 +3574,11 @@ console.log('\n■ 교내 소식 썸네일 (2026-10-03 개발자 지시 "실제 
       TH.pageHasTitle(JSON.stringify({ title: '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내', body: '<p>본문</p>' }), '세미오시스 연구센터, <2026 해외학자 초청강연> 개최 안내'),
       TH.pageHasTitle('<h3>2026학년도 겨울 계절학기 수강 신청 안내</h3>', '<공지> 2026학년도 겨울 계절학기 수강 신청 안내')],
     [true, false, true, true, true, true, true, true]);
+  /* 스크립트 안에만 든 제목은 화면의 제목이 아니다 — 닫는 꼬리표가 `</script >`·`</script\t\n bar>` 꼴이어도 스크립트를 걷는다(보안 점검 2026-12-31 · 못 걷으면 오류 화면이 그 글 화면으로 읽힌다) */
+  eq('  스크립트·스타일 안에만 든 제목은 제목이 아니다 — 닫는 꼬리표에 빈칸·글자가 끼어도(`</script >` · `</script\t\n bar>` · `</style media>`) 걷는다',
+    ['</script >', '</script\t\n bar>'].map((end) => TH.pageHasTitle(`<body><script>var t = "2026학년도 가을 축제 참가 부스 모집 안내";${end}<p>서버 에러 발생</p></body>`, '2026학년도 가을 축제 참가 부스 모집 안내'))
+      .concat(TH.pageHasTitle('<style>.a::after { content: "2026학년도 가을 축제 참가 부스 모집 안내"; }</style media><p>서버 에러 발생</p>', '2026학년도 가을 축제 참가 부스 모집 안내')),
+    [false, false, false]);
   {
     const L = { posts: { a: { at: '2026-11-20', err: '글 화면에 그 글의 제목이 없음', tries: 3 }, b: { at: '2026-11-20', err: '글 HTTP 503', tries: 3 }, c: { at: '2026-11-20', file: 'x' } } };
     const n1 = TH.retryTitleMisses(L); const n2 = TH.retryTitleMisses(L);
