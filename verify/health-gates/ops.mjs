@@ -682,4 +682,72 @@ export default async function gate(eq, ctx) {
       [/#detail-sheet \.doc-list li::before, #detail-sheet \.reason-list li::before \{ display: none; \}/.test(css), /#detail-sheet \.doc-list li, #detail-sheet \.reason-list li \{ padding: var\(--space-2\) 0; line-height: 1\.5; \}/.test(css)],
       [true, true]);
   }
+
+  /* ── ⑮ 달력 미리 보기 (2026-12-31 — verify/fake-clock.cjs · tools/calendar-preview.mjs · calendar-preview.yml) ──
+     검사 표본 속 `12. 30.` 마감 하나 때문에 12월 31일(KST) 하루 동안 로봇 여섯이 규칙 관문에 걸렸다 — 관문이 달력을 타는지는 그날이 와야만 보였다.
+     가짜 시계가 실제로 '지금'을 옮기는지 · 도구가 깨지는 날을 깨진다고 세는지(조용한 실행·끝까지 못 간 실행 포함) · 워크플로 배선을 잰다.
+     🔴 이 절은 미리 보기 안(가짜 시계가 실린 채)에서도 돈다 — '진짜 오늘'과 견주는 줄을 두지 말 것(그 안에서는 부모의 오늘도 가짜다) */
+  {
+    const CP = await import(new URL('tools/calendar-preview.mjs', root));
+    const withClock = (code, env) => {
+      const e = { ...process.env, ...env };
+      if (!('HDJ_FAKE_NOW' in env)) delete e.HDJ_FAKE_NOW;
+      const r = spawnSync(process.execPath, ['-r', CP.CLOCK, '-e', code], { encoding: 'utf8', env: e });
+      return [r.status, String(r.stdout || '').trim()];
+    };
+    const KST = 'new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)';
+    eq('⑮ 가짜 시계 — Date.now()·인자 없는 new Date() 가 그날로 옮겨지고 · 인자 있는 Date·Date.parse 는 그대로 · 시계는 흐른다 · instanceof 가 맞다',
+      withClock(`const a = Date.now(); const t = new Date(); let b = a; while (b === a) b = Date.now();
+        console.log([${KST}, t.toISOString().slice(0, 10), new Date('2026-01-02T00:00:00Z').toISOString().slice(0, 10), Date.parse('2026-01-02T00:00:00Z') === 1767312000000, b > a, t instanceof Date, t.constructor === Date].join(' '))`,
+        { HDJ_FAKE_NOW: '2031-02-03T03:00:00Z' }),
+      [0, '2031-02-03 2031-02-03 2026-01-02 true true true true']);
+    eq('  값이 없으면 아무것도 안 바꾼다(진짜 Date 그대로) · 🔴 날짜로 못 읽는 값은 던진다(조용히 진짜 시계로 돌면 틀린 초록불)',
+      [withClock("console.log(Object.getPrototypeOf(Date) === Function.prototype && Date.name === 'Date')", {}), withClock("console.log('ran')", { HDJ_FAKE_NOW: '내일' })[0] !== 0],
+      [[0, 'true'], true]);
+    const thrown = (f) => { try { f(); return '통과'; } catch { return '거절'; } };
+    eq('  며칠 뒤 목록 — 쉼표로 · 같은 값 한 번 · 작은 순 · 빈 값·0·글자는 거절(빈 목록으로 조용히 통과하지 않는다) · 날짜는 해를 넘겨도 맞다',
+      [CP.parseOffsets(' 60, 21,21'), thrown(() => CP.parseOffsets('')), thrown(() => CP.parseOffsets('0')), thrown(() => CP.parseOffsets('21,삼')),
+        CP.previewDays('2026-12-31', [1, 60]).map((d) => d.day), CP.OFFSETS.length >= 2],
+      [[21, 60], '거절', '거절', '거절', ['2027-01-01', '2027-03-01'], true]);
+    const OUT_BAD = '  ✓ 가 검사\n  ✕   [자동 등록 실행] 끝난 공고는 마감 경과로 거른다\n      받은 값: [1]\n      기대 값: [2]\n\n✕ 실패 1건 — 수집기 중복 제거 규칙이 깨졌습니다\n';
+    const j = (o) => { const r = CP.judge({ signal: null, seen: '2027-03-01', day: '2027-03-01', ...o }); return [r.ok, r.checks.length, (r.why.match(/걸린 검사 \d+건|아무것도 재지 않았다|끝까지 못 갔다|가짜 시계가 안 먹었다/) || [''])[0]]; };
+    eq('  판정 — 끝까지 갔고·쟀고·걸린 것 없을 때만 통과 · 걸린 검사 이름을 뽑는다(요약 줄은 뺀다) · 🔴 ✓ 줄 없는 종료 0 · 걸린 줄 없는 실패·시한 · 시계가 안 먹은 실행은 전부 깨진 것',
+      [j({ status: 0, out: '  ✓ 가\n✓ 수집기 규칙 전부 통과\n' }), CP.failedChecks(OUT_BAD), j({ status: 1, out: OUT_BAD }), j({ status: 0, out: '' }), j({ status: 1, out: 'SyntaxError\n' }),
+        j({ status: null, signal: 'SIGTERM', out: '  ✓ 가\n' }), j({ status: 0, out: '  ✓ 가\n', seen: '2026-12-31' })],
+      [[true, 0, ''], ['[자동 등록 실행] 끝난 공고는 마감 경과로 거른다'], [false, 1, '걸린 검사 1건'], [false, 0, '아무것도 재지 않았다'], [false, 0, '끝까지 못 갔다'],
+        [false, 0, '끝까지 못 갔다'], [false, 0, '가짜 시계가 안 먹었다']]);
+    /* 진짜로 돌린다 — 가짜 관문은 **자식 프로세스가 본 오늘**이 3월이면 깨진다(시계가 관문이 띄우는 자식 로봇까지 따라가는지) */
+    {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hdj-ops-calendar-'));
+      try {
+        fs.writeFileSync(path.join(dir, 'gate.mjs'), `import { spawnSync } from 'node:child_process';
+const seen = spawnSync(process.execPath, ['-e', ${JSON.stringify(`process.stdout.write(${KST})`)}], { encoding: 'utf8' }).stdout;
+if (seen >= '2027-03-01') { console.log('  ✕ 3월부터 깨지는 표본 (' + seen + ')'); console.log('✕ 실패 1건'); process.exit(1); }
+console.log('  ✓ 표본 (' + seen + ')');
+`);
+        const at = (day) => { const r = CP.runAt(day, { script: 'gate.mjs', cwd: dir, timeoutMs: 30000 }); return [r.ok, r.checks]; };
+        eq('  [도구 실행] 미래 날짜가 관문과 그 자식 프로세스까지 간다 — 2-28 은 통과 · 3-1 은 그날의 걸린 검사와 함께 깨짐',
+          [at('2027-02-28'), at('2027-03-01')], [[true, []], [false, ['3월부터 깨지는 표본 (2027-03-01)']]]);
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
+    const body = CP.alertBody([{ offset: 21, day: '2027-01-21', ok: true, checks: [], why: '' }, { offset: 60, day: '2027-03-01', ok: false, checks: ['표본 가', '표본 나'], why: '걸린 검사 2건' }], '2026-12-31');
+    eq('  경보 본문 — 깨지는 날만(날짜·며칠 뒤·걸린 검사) · 재현 명령 · 원인을 단정하지 않는다 · 통과한 날은 안 적는다',
+      [/\*\*2027-03-01\*\* \(60일 뒤\) — 걸린 검사 2건/.test(body), /「표본 가」[\s\S]*「표본 나」/.test(body), /HDJ_FAKE_NOW=2027-03-01T03:00:00Z NODE_OPTIONS="-r \.\/verify\/fake-clock\.cjs" node verify\/test-collector\.mjs/.test(body),
+        /원인은 여기서 단정하지 않습니다/.test(body), /2027-01-21/.test(body)],
+      [true, true, true, true, false]);
+    const src = read(root, 'tools/calendar-preview.mjs').replace(/\/\*[\s\S]*?\*\//g, '');
+    const yml = read(root, '.github/workflows/calendar-preview.yml').replace(/^\s*#.*$/gm, '');
+    const cronMin = Number(((yml.match(/cron: '(\d+) /) || [])[1]));
+    eqCode('  calendar-preview.yml — 홀수 분 예약 · 기본 브랜치에서만 · 시한 · 도구를 --check 로 · 여는·닫는 경보 제목이 같다 · 세 사람 · 저장소엔 읽기만(issues 만 쓴다 · push 없음) · 넘어지면 robot-down',
+      [cronMin % 2 === 1, /if: github\.ref_name == 'claude\/nice-heisenberg-WESq5'/.test(yml), /^ {4}timeout-minutes: \d+/m.test(yml) && /^ {8}timeout-minutes: \d+\n\s+run: node tools\/calendar-preview\.mjs --check --body /m.test(yml),
+        (yml.match(/🗓 달력 미리 보기 — 그날이 오면 규칙 관문이 깨집니다/g) || []).length, /--assignee seonju5543-web --assignee Se-Hyeon-Jo --assignee didinin-wq/.test(yml),
+        /contents: read/.test(yml) && /issues: write/.test(yml) && !/contents: write|git push|git add/.test(yml), /failure\(\) \|\| cancelled\(\)[\s\S]*robot-down/.test(yml)],
+      [true, true, true, 2, true, true, true]);
+    eqCode('  도구 배선 — 시계는 verify/fake-clock.cjs 한 곳(베끼지 않는다) · 규칙 관문을 돌린다 · 문서 관문 표식은 물려주지 않는다 · --check 는 결과를 GITHUB_OUTPUT 으로',
+      [/new URL\('\.\.\/verify\/fake-clock\.cjs', import\.meta\.url\)/.test(src) && !/globalThis\.Date/.test(src), CP.GATE, /delete e\.DOC_GATES/.test(src), /appendFileSync\(process\.env\.GITHUB_OUTPUT, `bad=\$\{bad\}\\n`\)/.test(src)],
+      [true, 'verify/test-collector.mjs', true, true]);
+    const g = read(root, 'verify/health-gates/gate.mjs').replace(/\/\*[\s\S]*?\*\//g, '');
+    eqCode('  관문 표본의 가짜 시계도 같은 파일을 쓴다(gate.mjs fakeClock — 시계 코드를 베끼지 않는다)',
+      [/new URL\('\.\.\/fake-clock\.cjs', import\.meta\.url\)/.test(g), /globalThis\.Date/.test(g)], [true, false]);
+  }
 }

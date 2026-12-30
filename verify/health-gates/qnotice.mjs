@@ -244,7 +244,7 @@ export default async function qnotice(eq, ctx) {
       const w = (rel, body) => fs.writeFileSync(path.join(dir, rel), typeof body === 'string' ? body : J(body));
       /* 🔴 박아 둔 날에 돌린다(gate.mjs fakeClock) — 표본 제목·원문에 `2026` 이 박혀 있어 진짜 달력에 맡기면 이듬해 3월부터 '지난 해 글'로 걸러진다 */
       const today = FIXTURE_DAY;
-      const clock = fakeClock(dir);
+      const clock = fakeClock();
       const shift = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
       const U = (n) => `https://kau.example.ac.kr/bbs/view.do?seq=${n}`;
       w('collector/auto-register-config.json', { enabled: true, schools: [], maxPerRun: 8, blockIds: [], blockUrls: [] });
@@ -687,7 +687,7 @@ export default async function qnotice(eq, ctx) {
     const sb = sandbox(root, 'hdj-qnotice-year-');
     try {
       sb.write('verify/entry-rules.cjs', fs.readFileSync(new URL('verify/entry-rules.cjs', root), 'utf8'));
-      const clock = fake ? fakeClock(sb.dir, today) : { nodeArgs: [], env: {} };
+      const clock = fake ? fakeClock(today) : { nodeArgs: [], env: {} };
       const Y = Number(today.slice(0, 4));
       const shift = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
       const dot = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${y}. ${m}. ${d}.`; };
@@ -759,19 +759,26 @@ export default async function qnotice(eq, ctx) {
       eq('  [자동 등록 실행] 리포트 이유별 — 형제 보류 셋(재단 글 둘 · 정식 등록 형제 하나)이 한 묶음으로 세어진다',
         (rep.match(/컨펌 대기 이유별: .*/) || [''])[0].match(new RegExp(`${RT.HOLD_CODE.sibling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (\\d+)건`))?.[1], '3');
     }
-    /* 🔴 달력을 타지 않는다 — 같은 표본을 해 바뀌는 길목(12-30 · 12-31 · 1-1 · 1-2)과 학기 초 · 7월 하순(해 없는 지난 마감 표본이 생기는 첫날) · 10월에 돌려
-       위 여덟 줄과 같은 결과가 나오는지 한 줄씩 잰다. 어느 날에만 틀리면 표본이 날짜를 박은 것이거나 로봇의 해 읽기가 그날 틀리는 것이다 */
+    /* 🔴 달력을 타지 않는다 — 같은 표본을 다음 해의 달마다 첫날·끝날 + 해 바뀌는 길목(올해 12-30·12-31 · 다음 해 1-2) · 7월 20일(해 없는 지난 마감 표본이
+       생기는 첫날)에 돌려 위 여덟 줄과 같은 결과가 나오는지 잰다. 어느 날에만 틀리면 표본이 날짜를 박은 것이거나 로봇의 해 읽기가 그날 틀리는 것이다
+       (12-31 하루만 틀렸던 것이 이 사고다 — 그런 하루짜리는 길목 날짜를 직접 돌려야 보인다). 걸린 날만 받은 값과 함께 적는다 */
     {
       const yr = Number(kstToday().slice(0, 4));
       const sibRe = new RegExp(`${RT.HOLD_CODE.sibling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} (\\d+)건`);
-      for (const day of [`${yr}-12-30`, `${yr}-12-31`, `${yr + 1}-01-01`, `${yr + 1}-01-02`, `${yr + 1}-03-02`, `${yr + 1}-07-20`, `${yr + 1}-10-11`]) {
+      const pad = (n) => String(n).padStart(2, '0');
+      const days = [`${yr}-12-30`, `${yr}-12-31`, `${yr + 1}-01-02`, `${yr + 1}-07-20`];
+      for (let m = 1; m <= 12; m++) days.push(`${yr + 1}-${pad(m)}-01`, new Date(Date.UTC(yr + 1, m, 0)).toISOString().slice(0, 10));
+      const off = [];
+      for (const day of days) {
         const { r, rep, at, Y, halfPast } = runYear(day, true);
-        eq(`  [자동 등록 실행] 🔴 달력을 타지 않는다 — 오늘이 ${day.slice(5)} 여도 같은 결과(단독 등록 · 형제·올해+2 보류 · 마감 경과 셋 · 오래된 글 보류 · 정식 등록 형제 · 이유별 셋${halfPast ? ' · 해 없는 지난 마감 보류' : ''})`,
-          [r.status, !!at(1), at(1)?.deadline, [2, 3, 4, 5, 6, 7, 8, 9, 11].filter((n) => !!at(n)), /마감 경과 · 3건/.test(rep), !!at(10),
-            /^- \[교외\] \d{4}년도 표본등대농촌재단 .*같은 사업으로 보이는 다른 글\(차대학교 · /m.test(rep), (rep.match(/컨펌 대기 이유별: .*/) || [''])[0].match(sibRe)?.[1],
-            halfPast ? [!!at(12), /^- \d{4}학년도 1학기 표본선행장학생 .*해 없는 마감\([\d-]+\)이 올해로는 지남/m.test(rep)] : null],
-          [0, true, `${Y}-12-31`, [], true, true, true, '3', halfPast ? [false, true] : null]);
+        const got = [r.status, !!at(1), at(1)?.deadline, [2, 3, 4, 5, 6, 7, 8, 9, 11].filter((n) => !!at(n)), /마감 경과 · 3건/.test(rep), !!at(10),
+          /^- \[교외\] \d{4}년도 표본등대농촌재단 .*같은 사업으로 보이는 다른 글\(차대학교 · /m.test(rep), (rep.match(/컨펌 대기 이유별: .*/) || [''])[0].match(sibRe)?.[1],
+          halfPast ? [!!at(12), /^- \d{4}학년도 1학기 표본선행장학생 .*해 없는 마감\([\d-]+\)이 올해로는 지남/m.test(rep)] : null];
+        const want = [0, true, `${Y}-12-31`, [], true, true, true, '3', halfPast ? [false, true] : null];
+        if (JSON.stringify(got) !== JSON.stringify(want)) off.push(`${day} ${JSON.stringify(got)}`);
       }
+      eq(`  [자동 등록 실행] 🔴 달력을 타지 않는다 — 날짜 ${days.length}개(달마다 첫날·끝날 · 해 바뀌는 길목)로 돌려도 같은 결과(단독 등록 · 형제·올해+2 보류 · 마감 경과 셋 · 오래된 글 보류 · 정식 등록 형제 · 이유별 셋 · 해 없는 지난 마감 보류)`,
+        [days.length, off], [28, []]);
     }
     const ar = stripComments(fs.readFileSync(new URL('collector/auto-register.mjs', root), 'utf8'));
     eq('  자동 등록 배선 — 연도·차년도·오래된 글(제목을 넘겨 상시 제외)·해 없는 지난 마감(보류) 규칙은 register-timing.mjs 를 불러 쓰고 · 연도를 박은 비교가 없고 · 연도 규칙은 같은 사업 판정 뒤 · 마감 판독기를 넘긴다',

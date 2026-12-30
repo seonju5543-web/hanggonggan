@@ -129,7 +129,7 @@ export default async function links(eq, ctx) {
     try {
       /* 🔴 박아 둔 날에 돌린다(gate.mjs fakeClock) — 표본 제목에 `2026` 이 박혀 있어 진짜 달력에 맡기면 이듬해 3월부터 '지난 해 글'로 걸러진다 */
       const today = FIXTURE_DAY;
-      const clock = fakeClock(sb.dir);
+      const clock = fakeClock();
       const shift = (n) => new Date(Date.parse(today) + n * 86400000).toISOString().slice(0, 10);
       const KMU = (uid) => `https://www.kmu.example.ac.kr/uni/main/page.jsp?pageNo=1&cmd=2&parm_bod_uid=${uid}&srchVoteType=-1&srchEnable=1&mnu_uid=145&`;
       const ID_ONLY = 'auto-' + canonUrl(KMU(1)).replace(/[^a-z0-9]/gi, '').slice(-24).toLowerCase();

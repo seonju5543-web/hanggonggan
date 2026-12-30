@@ -37,20 +37,14 @@ export const cleanEnv = (extra = {}) => {
   return e;
 };
 
-/* 가짜 시계 — 사본 폴더에서 돌리는 자식 로봇의 '오늘'을 정한다(-r 로 먼저 실려 인자 없는 new Date() 와 Date.now() 만 옮긴다 · 나머지 Date 는 그대로).
-   왜 (2026-12-31 사고): 표본을 진짜 달력에 맡기면 관문이 날짜를 탄다 — 표본 속 `12. 30.` 마감 하나 때문에 12월 31일(KST) 하루 동안
-   로봇 여섯이 이 관문에 걸렸고(층2 사냥꾼은 결과를 버렸다), 제목에 해가 박힌 표본들은 이듬해 3월 1일(지난 해 글 규칙 pastYearTitle)부터
-   한꺼번에 빨개질 참이었다. 그날이 와야만 보이고, 오면 로봇 저장이 전부 막힌다.
-   규칙: 달력과 상관없는 것을 재는 표본은 날짜를 박아 돌리고(FIXTURE_DAY) · 달력에 따라 달라지는 규칙은 날짜를 돌려 가며 잰다(qnotice ⑨ⓓ). */
+/* 가짜 시계 — 사본 폴더에서 돌리는 자식 로봇의 '오늘'을 정한다(원본 verify/fake-clock.cjs 한 곳 — 왜 필요한지도 거기).
+   규칙: 달력과 상관없는 것을 재는 표본은 날짜를 박아 돌리고(FIXTURE_DAY) · 달력에 따라 달라지는 규칙은 날짜를 돌려 가며 잰다(qnotice ⑨ⓓ).
+   규칙 관문 전체를 미래 날짜로 돌려 보는 것은 tools/calendar-preview.mjs(매일 · ops ⑮). */
 export const FIXTURE_DAY = '2026-11-16';
-const FAKE_CLOCK_SRC = `const R = Date, off = R.parse(process.env.HDJ_FAKE_NOW) - R.now();
-globalThis.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + off); } static now() { return R.now() + off; } };
-`;
-/** dir 에 가짜 시계 파일을 쓰고, 자식을 그날 정오(KST)에 돌릴 node 인자·환경을 돌려준다 — spawnSync(node, [...nodeArgs, 스크립트], { env: cleanEnv(env) }) */
-export function fakeClock(dir, day = FIXTURE_DAY) {
-  const file = path.join(dir, 'fake-clock.cjs');
-  fs.writeFileSync(file, FAKE_CLOCK_SRC);
-  return { nodeArgs: ['-r', file], env: { HDJ_FAKE_NOW: `${day}T03:00:00Z` } };
+export const FAKE_CLOCK_FILE = fileURLToPath(new URL('../fake-clock.cjs', import.meta.url));
+/** 자식을 그날 정오(KST)에 돌릴 node 인자·환경 — spawnSync(node, [...nodeArgs, 스크립트], { env: cleanEnv(env) }) */
+export function fakeClock(day = FIXTURE_DAY) {
+  return { nodeArgs: ['-r', FAKE_CLOCK_FILE], env: { HDJ_FAKE_NOW: `${day}T03:00:00Z` } };
 }
 /** 박아 둔 날에서 n일 옮긴 날 */
 export const fixtureShift = (n, day = FIXTURE_DAY) => new Date(Date.parse(day) + n * 86400000).toISOString().slice(0, 10);
@@ -552,7 +546,7 @@ export default async function gate(eq, ctx) {
         w('data/notices.json', { items: [{ title: '2026학년도 2학기 표본재단 장학생 선발 안내', url: 'https://example.ac.kr/bbs/view.do?seq=777', school: '경희대학교', campus: '', foundAt: fixtureShift(-3) }] });   // 사흘 전 — 날짜를 박으면 한 달 뒤 '오래된 글'이 되어 대조군이 0건(2026-11-07 실제로 그랬다)
         w('data/registered.json', { items: [] }); w('data/forms.json', { templates: {} }); w('collector/report.md', '');
         if (ledger) w('collector/auto-held.json', ledger(dir));
-        const clock = fakeClock(dir);   // 🔴 박아 둔 날에 — 제목의 `2026` 이 이듬해 3월부터 '지난 해 글'로 걸러져 대조군이 0건이 된다
+        const clock = fakeClock();   // 🔴 박아 둔 날에 — 제목의 `2026` 이 이듬해 3월부터 '지난 해 글'로 걸러져 대조군이 0건이 된다
         const r = spawnSync(process.execPath, [...clock.nodeArgs, path.join(dir, 'collector/auto-register.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv(clock.env) });
         const res = { status: r.status, ids: JSON.parse(fs.readFileSync(path.join(dir, 'data/registered.json'), 'utf8')).items.map((i) => i.id),
           report: fs.readFileSync(path.join(dir, 'collector/report.md'), 'utf8'),
