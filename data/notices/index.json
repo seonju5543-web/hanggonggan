@@ -51,6 +51,10 @@
    "file": "n1nesasz.json",
    "count": 17
   },
+  "중앙대학교": {
+   "file": "n1iz3lr8.json",
+   "count": 40
+  },
   "건국대학교": {
    "file": "nmpm6i7.json",
    "count": 40
@@ -66,10 +70,6 @@
   "부산대학교": {
    "file": "n13zozby.json",
    "count": 8
-  },
-  "중앙대학교": {
-   "file": "n1iz3lr8.json",
-   "count": 40
   },
   "동국대학교 WISE캠퍼스": {
    "file": "n2we95k.json",
