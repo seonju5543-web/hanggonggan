@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-30",
  "items": [
   {
+   "title": "[인하공학교육혁신센터] 인하혁신스쿨(AI 활용 Python 기반 데이터 분석 & 머신러닝 입문)수강생 모집",
+   "url": "https://www.inha.ac.kr/bbs/kr/8/46629/artclView.do",
+   "postedAt": "2026-12-30",
+   "school": "인하대학교",
+   "campus": "",
+   "src": "f4141706",
+   "foundAt": "2026-12-30",
+   "thumb": "data/news/img/0dd92e11ae61124b.webp",
+   "desc": "우리 센터에서는 2026학년도 인하혁신스쿨 (AI 활용 Python 기반 데이터 분석 & 머신러닝 입문 ) 교육을 수강할 학생을 모집합니다."
+  },
+  {
    "title": "2027학년도 전과전형 신청 주요 사항 안내",
    "url": "https://www.inha.ac.kr/bbs/kr/8/46616/artclView.do",
    "postedAt": "2026-12-30",
@@ -420,18 +431,6 @@
    "foundAt": "2026-12-16",
    "thumb": "data/news/img/4967a0eefa57f9de.webp",
    "desc": "대학일자리플러스센터에서는 \"현대자동차 합격자와 함께하는 취업간담회 '\"를 다음과 같이 진행하고자 합니다. 많은 참여 바랍니다."
-  },
-  {
-   "title": "[대학일자리플러스센터] 2026 겨울방학 \"ADsP 데이터분석 준전문가 자격과정\" 운영 안내",
-   "url": "https://www.inha.ac.kr/bbs/kr/8/46446/artclView.do",
-   "postedAt": "2026-12-15",
-   "kind": "생활",
-   "school": "인하대학교",
-   "campus": "",
-   "src": "f4141706",
-   "foundAt": "2026-12-16",
-   "thumb": "data/news/img/de784ab17ee4ba11.webp",
-   "desc": "* 프로그램명 : ADsP 데이터분석준전문가 자격대비과정 * 일시 : 2027년 1월 11일(월) ~ 1월 15일(금) 10시-17시(6시간씩 총 5일)"
   }
  ]
 }

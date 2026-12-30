@@ -3,6 +3,17 @@
  "updatedAt": "2026-12-30",
  "items": [
   {
+   "title": "[취업정보] 2027년 대비 공기업 취업전략 특강(2027년 공공기관 채용...",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71453",
+   "postedAt": "2026-12-30",
+   "kind": "행사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2026-12-30",
+   "thumb": "data/news/img/52a5f553c68d59f8.webp"
+  },
+  {
    "title": "[채용공고] 2027학년도 1학기 전남대학교 강사 공개채용 공고",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71450",
    "postedAt": "2026-12-30",
@@ -398,16 +409,6 @@
    "campus": "",
    "src": "b7347301",
    "foundAt": "2026-12-14"
-  },
-  {
-   "title": "[취업정보] [KCNC㈜]모터성능 시험원, 모터제어 및 펨웨어개발, 모터제...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71297",
-   "postedAt": "2026-12-11",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-11",
-   "thumb": "data/news/img/321fa96d23c1457e.webp"
   }
  ]
 }
