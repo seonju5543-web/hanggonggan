@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": [
   {
    "id": "reg-hi-jeju",
@@ -31920,7 +31920,9 @@
     "raw": "1. 장학금: 생활비 연 600만원(월 50만원) 월별 멘토링 활동 이수시간 확인 후 지급"
    },
    "amountFrom": "공고 원문",
-   "announceDate": "2027-02-12"
+   "announceDate": "2027-02-12",
+   "sameAs": "종근당고촌재단",
+   "sameAsFrom": "자동"
   },
   {
    "id": "auto-5menuid100ptabno5siteno2-1ll038v",
@@ -32953,6 +32955,506 @@
     "raw": "2. 시급: 12,790원 (시간당)"
    },
    "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-q1brddate20261231brdseq1",
+   "name": "[교외/신청]2027년도 선암장학재단 장학생 선발",
+   "boardTitle": "[교외/신청]2027년도 선암장학재단 장학생 선발",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "400만원",
+   "amountValue": 4000000,
+   "deadline": "2027-01-11",
+   "deadlineFrom": "공고 원문 · - 2027년도 수여식은 2/27(토), 워크샵은 5월 중으로 진행 예정( ※정확한 일정은 추후 개별공지 예정 ) 4. 신청서 접수 기간 : ~2027.1.11.(월)까지(기간 엄수)",
+   "period": "접수 ~2027-01-11",
+   "summary": "서울시립대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울시립대학교"
+   },
+   "documents": [
+    "선암장학생 선발 지원 신청서(재단 양식)",
+    "선암장학생 추천의견서(재단 양식) - 담당 교수 자필 작성 후 연락 가능한 전화번호 기재 요함",
+    "전체 학년 성적증명서 - 입학부터 2026년 2학기 성적까지 포함된 성적 증명서 (성적 확정 후 제출)",
+    "자기소개서 및 자기 발전 계획서 각 1부",
+    "주민등록등본 1통(부모와 주소지가 다른 경우, 본인 및 부모 각각 제출)",
+    "개인정보제공 동의서 * 제출서류에 기재된 모든 가구원의 개인정보동의 작성 필수",
+    "한국장학재단 가구분위통지서(2026년 2학기 기준, 비밀번호 해제 후 제출)",
+    "비교과교육프로그램 이수확인서 (UOStory/ 마이페이지 / 역량개발현황 / 역량개발후기 / 비교과활동, 해당시)",
+    ": 장애인 증명서",
+    "기초생활수급자 증명서",
+    "차상위계층 본인부담경감대상자 증명서 등 생활보호 대상 증빙 서류"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [],
+   "sourceUrl": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261231&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "sourceKind": "auto",
+   "applyEmail": "scholarship@uos.ac.kr",
+   "applyEmailSource": "5. 신청서 접수 방법 : 6번의 제출서류를 장학팀 대표메일(scholarship@uos.ac.kr)로 제출.",
+   "applyEmailFrom": "공고 원문",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "1. 선발대상",
+    "1) 화학공학, 고분자공학, 공업화학 계열 관련 공과대학에 재학 중인 학생으로,",
+    "학과장의 추천을 받은 학생",
+    "2) 2026년 현재 재학생 중 2027년에 3학년 1학기로 진학 예정 인 학생",
+    "3) 전체 학년 성적이 3.5(4.5만점 기준, 80%) 이상인 자",
+    "4) 학자금지원구간 4구간까지 지원 가능",
+    "4) 학교 추천 학생 중 내부심사를 거쳐 장학생 선발",
+    "- 소득 수준에 따라 가정형편이 어려운 자(생활보호대상자) 우선 선발",
+    "- 소득분위를 기준으로 최우선적 평가"
+   ],
+   "eligibilityPriority": [
+    "- 소득분위를 기준으로 최우선적 평가"
+   ],
+   "excerpts": [
+    "4. 신청서 접수 기간 : ~2027.1.11.(월)까지(기간 엄수)",
+    "5. 신청서 접수 방법 : 6번의 제출서류를 장학팀 대표메일(scholarship@uos.ac.kr)로 제출.",
+    "6. 제출 서류 : 홈페이지( https://www.sunam.or.kr/) 자료실에서 신청서, 추천서, 개인정보 동의서 다운로드 가능"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 4000000,
+    "ratio": 0,
+    "min": 4000000,
+    "max": 4000000,
+    "raw": "2. 장학금 지급액 : 학습보조비 및 교재비(생활비) 성격의 장학금으로서 연간 4,000,000원, 졸업시까지 최대 2년 3. 장학생 유지조건 1) 매 학기 학점 3.5점/4.5점 유지 2) 재학생 신분 유지, 휴학 시 장학생 자격 박탈 3) 수여식, 워크샵 등 재단 행사 참석 필수* - 2027년도 수여식은 2/27(토), 워크샵은 5월 중으로 진행 예정"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-5menuid100ptabno5siteno2-0iw0uet",
+   "name": "2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 봉사자(장학샘) 모집 안내",
+   "boardTitle": "2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 봉사자(장학샘) 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「현대차그룹」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": null,
+   "listedAt": "2027-01-01",
+   "period": "접수 기간 원문 확인",
+   "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "중앙대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [],
+   "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30476&pageNo=1",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-pnoticedoarticleno368912",
+   "name": "[학부] 2027학년도 신입생 MBK장학생 선발 안내",
+   "boardTitle": "[학부] 2027학년도 신입생 MBK장학생 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "20만원",
+   "amountValue": 200000,
+   "deadline": null,
+   "listedAt": "2027-01-01",
+   "period": "접수 기간 원문 확인",
+   "summary": "이화여자대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "이화여자대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "2027년도 MBK장학생 선발 요강.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368912&attachNo=354663"
+    }
+   ],
+   "sourceUrl": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368912&article.offset=0&articleLimit=10",
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "1. 지원 자격",
+    "2027학년도 대학 입학예정자로서 어려운 생활 및 학업 환경 속에서도 우수한",
+    "성적과 미래의 지도자로서의 잠재력을 가지고 있는 학생"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 200000,
+    "ratio": 0,
+    "min": 200000,
+    "max": 200000,
+    "raw": "2. 지원 내용 1) 입학금 : 전액(수시합격에 따라 기 납부한 입학예치금 지원) 2) 등록금 : 전액(평점 43 만점 기준, 3.0 이상 유지 시) 3) 교재비 : 20만원/학기 4) 학업장려비 : 300~150만원/학기(해당자에 한함) 5) 성적우수장학금 : 50만원/학기(평점 43 만점 기준, 40 이상 달성 시) 6) 교환학생장학금 : 500만원/1"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-pnoticedoarticleno368899",
+   "name": "[학부] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 안내",
+   "boardTitle": "[학부] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-02-01",
+   "deadlineFrom": "공고 원문 · 2027.02.01",
+   "period": "접수 ~2027-02-01",
+   "summary": "이화여자대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "이화여자대학교"
+   },
+   "documents": [
+    "지원서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "(붙임 1) 2027-2028 헝가리 정부초청 장학생 모집요강_한국 지원자 안내(수정)_접.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368899&attachNo=354641"
+    },
+    {
+     "name": "(붙임 2) Stipendium Hungaricum 지원자 안내자료(수정).zip",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368899&attachNo=354642"
+    }
+   ],
+   "sourceUrl": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368899&article.offset=0&articleLimit=10",
+   "sourceKind": "auto",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "4.지원자격:2027년 가을형가리 대학/대학원 입학희망자로서아래요건을 모두충족하는자",
+    "학사과정/OTM",
+    "석사과정",
+    "박사과정",
+    "학력 고등학교 학력(검정고시 포함)이상",
+    "학사학위 이상",
+    "석사학위 이상",
+    "(연령) 2027.8. 31. 기준 만 18세 이상 (2009. 8. 31. 이전 출생자)",
+    "공통 (국적) 대한민국 국적자(형가리 이중국적자 지원 불가)",
+    "해외 고교/대학 졸업자 지원 가능(단, 해외 유학 미경험자 우대)",
+    "장기간 해외 유학이 가능할 정도로 심신이 건강한 자"
+   ],
+   "excerpts": [
+    "2) 온라인 지원 접수 마감: 2027.2.1.(월) 14:00까지 (중앙유럽표준시 기준)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-pnoticedoarticleno368890",
+   "name": "[학부]2027 중국 산둥성 정부 우호도시 유학생 장학금 신청 안내",
+   "boardTitle": "[학부]2027 중국 산둥성 정부 우호도시 유학생 장학금 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "접수 이메일 도메인 korea.kr (학교 밖)"
+   ],
+   "kindConfidence": "mid",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-12",
+   "deadlineFrom": "공고 원문 · 2027.01.12",
+   "period": "접수 ~2027-01-12",
+   "summary": "이화여자대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true
+   },
+   "documents": [
+    "장학금 지원 신청서 1부(중국어 또는 영어 작성)",
+    "개인정보 수집·이용 및 제공 동의서 1부",
+    "자기소개서 1부",
+    "어학능력 증빙서류 사본 1부(해당자에 한함)",
+    "재학·휴학·졸업·졸업예정 증명서 중 해당 서류 국문 및 영문 각 1부",
+    "(지원자격 대상 ①) 주민등록등본 1부",
+    "(지원자격 대상 ②) 부 또는 모의 주민등록등본 1부",
+    "가족관계증명서 1부"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발 공고.hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368890&attachNo=354626"
+    },
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368890&attachNo=354627"
+    }
+   ],
+   "sourceUrl": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368890&article.offset=0&articleLimit=10",
+   "sourceKind": "auto",
+   "alsoPostedAt": [
+    {
+     "school": "경희대학교",
+     "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323927",
+     "id": "notice:https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?boardid=323927&menuno=200318"
+    }
+   ],
+   "scopeFrom": "같은 사업이 경희대학교 게시판에도 올라옴(자동) — 경희대학교 게시판 https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323927",
+   "applyEmail": "cjh0726@korea.kr",
+   "applyEmailSource": "- 전자메일: 제출서류 전체를 1개의 파일로 스캔하여 cjh0726@korea.kr로 제출",
+   "applyEmailFrom": "공고문 첨부",
+   "openDate": "2026-12-30",
+   "documentsFrom": "공고문 첨부",
+   "eligibilityLines": [
+    "□ 지원자격: 연령 요건을 충족하고, 거주 또는 대학 요건 중 1개 이상 충족하는 자",
+    "- (연령) 만 18세~45세 (※학부 과정 지원자: 만 18세~30세)",
+    "- (거주) 본인 또는 부모 중 1명 이상이 수성구에 주민등록이 되어있는 자",
+    "- (대학) 수성구 소재 대학 재학(휴학)생 및 졸업생",
+    "※ 중국어 관련 자격증 및 어학자격증 보유자 우대"
+   ],
+   "excerpts": [
+    "□ 접수기간: 2026. 12. 30.(수) ~ 1. 12.(화) / 14일간"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-pnoticedoarticleno368877",
+   "name": "[학부] 2027 대은강완석장학재단 장학금 신청 안내",
+   "boardTitle": "[학부] 2027 대은강완석장학재단 장학금 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「장학재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "1,000만원",
+   "amountValue": 10000000,
+   "deadline": "2027-01-06",
+   "deadlineFrom": "공고 원문 · 2027.01.06",
+   "period": "접수 ~2027-01-06",
+   "summary": "이화여자대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "이화여자대학교"
+   },
+   "documents": [
+    "장학생 추천서[별첨1]",
+    "장학금 지원 신청서[별첨2]",
+    "자기소개서 [별첨3]",
+    "개인정보 수집·이용제공 및 조회 동의서[별첨4]",
+    "Q 학자금 중복지원방지 동의서[별첨5]",
+    "성적증명서(전학년)",
+    "재학증명서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "선발요강.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368877&attachNo=354610"
+    }
+   ],
+   "sourceUrl": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368877&article.offset=0&articleLimit=10",
+   "sourceKind": "auto",
+   "announceDate": "2027-01-22",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "3. 신청대상 : 어려운 가정형편 속에서도 학업성적이 우수한 학생 ( 상세한 내용 첨부자료 참고 )"
+   ],
+   "excerpts": [
+    "2. 장학금액 : 1,000 만원 ( 연 )/ 2027 년도 등록금전액 및 학업보조비 ( 생활비 )",
+    "4. 신청기한 : 2027. 1. 6( 수 ) 12:00",
+    "▶ 마이유레카 > 학사 > 장학 > ' 장학금신청 ' 화면에서 신청 대상 장학금 중 ' 대은강완석장학재단 ' 을 선택하여 온라인 신청 및 구비서류 업로드"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 10000000,
+    "ratio": 0,
+    "min": 10000000,
+    "max": 10000000,
+    "raw": "2. 장학금액 : 1,000 만원 ( 연 )/ 2027 년도 등록금전액 및 학업보조비 ( 생활비 )"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-tegory1moddocumentuid458",
+   "name": "(~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내",
+   "boardTitle": "(~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "600만원",
+   "amountValue": 6000000,
+   "deadline": "2027-01-20",
+   "deadlineFrom": "공고 원문 · (~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내 – 서울대학교 학생처",
+   "period": "접수 ~2027-01-20",
+   "summary": "서울대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울대학교"
+   },
+   "documents": [
+    "가족관계증명서(%또는하 명의)",
+    "| 2) 성적증명서(26년 2학기성적 포함) | ※ 지원신청서, 이력서, 자기소개서는 온라인 페이지에 직접 입력",
+    "학자금 지원구간 통지서 ※ 소정양식은 접수 신청시 다운로드 가능",
+    "증명사진(3×4 반명함판)",
+    "장학금 수혜증명서 - 지급기관에서 발급한 증빙서류",
+    "추가 2) 봉사활동 확인서 - 2026년 봉사활동내역만 인정",
+    "서류 - 국가유공자 증명서 또는 국가유공자 자녀 증명서",
+    "(해당자) 3) 기타 증빙서류 수급자 또는 차상위계층 증명서",
+    "중증장애인확인서(본인 또는 가족구성원)"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "1.-2027년-종근당고촌재단-생활비-장학생-모집공고-및-FAQ.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=458&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file1"
+    }
+   ],
+   "sourceUrl": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=458",
+   "sourceKind": "auto",
+   "openDate": "2026-12-22",
+   "announceDate": "2027-02-12",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "1 . 응시자격",
+    "가. 서울 소재 4년제 대학교 2학년 1학기에 진학 예정인 자 ('27년 3월 진학 기준)",
+    "(단, 6년제 전공자의 경우 4학년 1학기, 5년제 전공자의 경우 3학년 1학기 진학예정자 가능)",
+    "나. '27년 학자금 지원구간이 '가' 구간 이하 또는 '26년 2학기 학자금 지원구간이 2분위 이하인 자",
+    "다. 멘토링 봉사활동이 가능한 자 (주1회, 2시간)",
+    "라. 타 기관으로부터 생활비를 지원받지 않는 자",
+    "※ 단, 학비 지원(등록금) 및 대가성 장학금(근로장학금, 멘토링장학금 등) 수혜자 지원 가능"
+   ],
+   "excerpts": [
+    "가. 장학금액: 年 600만원 (月 50만원)",
+    "가. 접수기간: '26. 12. 22(화) 09:00 ~ '27. 1. 20(수) 15:00까지"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 6000000,
+    "ratio": 0,
+    "min": 6000000,
+    "max": 6000000,
+    "raw": "가. 장학금액: 年 600만원 (月 50만원)"
+   },
+   "amountFrom": "공고 원문",
+   "sameAs": "종근당고촌재단",
+   "sameAsFrom": "자동"
+  },
+  {
+   "id": "auto-tegory1moddocumentuid457",
+   "name": "(~2027.01.08.)2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내",
+   "boardTitle": "(~2027.01.08.)2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "접수 이메일 도메인 bongnsul.com (학교 밖)"
+   ],
+   "kindConfidence": "mid",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "200만원",
+   "amountValue": 2000000,
+   "deadline": "2027-01-08",
+   "deadlineFrom": "공고 원문 · (~2027.01.08.)2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내 – 서울대학교 학생처",
+   "period": "접수 ~2027-01-08",
+   "summary": "서울대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true
+   },
+   "documents": [
+    "엘리멘탈 트랙 신청서",
+    "지정 양식 작성 후 마지막 장에 작성일 기재 및 서명",
+    "개인정보 활용 동의서",
+    "재학증명서",
+    "성적증명서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "1.-2027년-봉앤설-선순환장학금-선발-공고문.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=457&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file1"
+    },
+    {
+     "name": "2.-2027년-봉앤설-선순환장학금-엘리멘탈-트랙-신규-지원서.docx",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=457&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file2"
+    }
+   ],
+   "sourceUrl": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=457",
+   "sourceKind": "auto",
+   "applyEmail": "scholar@bongnsul.com",
+   "applyEmailSource": "마. 신청 방법 : 지원자 본인이 이메일로 신청(scholar@bongnsul.com)",
+   "applyEmailFrom": "공고 원문",
+   "announceDate": "2027-01-25",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "나. 지원 대상 : 2027년 국내 대학(원)에 재학 중인 이주배경 학생"
+   ],
+   "excerpts": [
+    "마. 신청 방법 : 지원자 본인이 이메일로 신청(scholar@bongnsul.com)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 2000000,
+    "ratio": 0,
+    "min": 2000000,
+    "max": 2000000,
+    "raw": "다. 지원 내용 매 학기 등록금 및 성장지원금 200만 원 지원(총 2학기) 북클럽, 월간 성장레코드, 멘토링 등 성장지원 프로그램 제공"
+   },
+   "amountFrom": "공고 원문",
+   "scopeFrom": "로봇 2027-01-01 · 원문 증거로 전국 — 접수 이메일 도메인 bongnsul.com (학교 밖) (게시: 서울대학교)"
   }
  ]
 }

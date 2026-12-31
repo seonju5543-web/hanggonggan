@@ -3467,5 +3467,58 @@
   "ratio": 0.904,
   "hangul": 302,
   "lines": 20
+ },
+ "elig-1ag93d-1.pdf": {
+  "sig": "248158:27fb154bee1d",
+  "gate": "0.9/200/0.6/v2",
+  "ok": true,
+  "at": "2026-12-31",
+  "pages": 4,
+  "ratio": 0.902,
+  "hangul": 1366,
+  "lines": 86
+ },
+ "elig-1v70jr-1.pdf": {
+  "sig": "230401:12043ffca60e",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-31",
+  "pages": 3,
+  "ratio": 0.898,
+  "hangul": 1076,
+  "lines": 51,
+  "why": "한글 비율 0.90 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "elig-4pbdyl-1.pdf": {
+  "sig": "61898:e4d39a4aa0d5",
+  "gate": "0.9/200/0.6/v2",
+  "ok": true,
+  "at": "2026-12-31",
+  "pages": 4,
+  "ratio": 0.944,
+  "hangul": 1693,
+  "lines": 82
+ },
+ "elig-dgy9fd-1.pdf": {
+  "sig": "36071:4e529234f3cd",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-31",
+  "pages": 2,
+  "ratio": 0.865,
+  "hangul": 484,
+  "lines": 30,
+  "why": "한글 비율 0.86 < 0.9 — 포스터·장식 글자로 본다"
+ },
+ "elig-goehjz-1.pdf": {
+  "sig": "206163:e63657483a37",
+  "gate": "0.9/200/0.6/v2",
+  "ok": false,
+  "at": "2026-12-31",
+  "pages": 5,
+  "ratio": 0.81,
+  "hangul": 2282,
+  "lines": 106,
+  "why": "한글 비율 0.81 < 0.9 — 포스터·장식 글자로 본다"
  }
 }

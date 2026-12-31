@@ -1747,6 +1747,22 @@
    "added": "2026-12-29",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-pnoticedoarticleno368890",
+   "name": "[학부]2027 중국 산둥성 정부 우호도시 유학생 장학금 신청 안내",
+   "target": "2027 중국 산둥성 정부 우호도시 유학생 장학금 신청",
+   "added": "2027-01-01",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-tegory1moddocumentuid457",
+   "name": "(~2027.01.08.)2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내",
+   "target": "(~2027.01.08.)2027년 봉앤설 선순환장학금",
+   "added": "2027-01-01",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }

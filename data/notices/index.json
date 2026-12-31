@@ -1,8 +1,16 @@
 {
  "note": "학교별 실시간 공고 파일 색인. 앱은 noticeFileKey 로 자기 파일을 바로 찾아가고, 그 파일이 없을 때 옛 data/notices.json 을 받을지 말지를 이 색인으로 판단한다(match-engine.js noticeFallbackNeeded). 사람이 어느 파일이 어느 학교인지 보는 데도 쓴다.",
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "schools": 44,
  "files": {
+  "전남대학교": {
+   "file": "nwqmwga.json",
+   "count": 39
+  },
+  "강원대학교": {
+   "file": "nlzhvsh.json",
+   "count": 37
+  },
   "서울시립대학교": {
    "file": "n1au199v.json",
    "count": 28
@@ -34,10 +42,6 @@
   "서울대학교": {
    "file": "nsgh1oi.json",
    "count": 30
-  },
-  "전남대학교": {
-   "file": "nwqmwga.json",
-   "count": 38
   },
   "고려대학교 세종캠퍼스": {
    "file": "n1ch7t87.json",
@@ -130,10 +134,6 @@
   "숭실대학교": {
    "file": "nmljo8t.json",
    "count": 35
-  },
-  "강원대학교": {
-   "file": "nlzhvsh.json",
-   "count": 36
   },
   "한국외국어대학교": {
    "file": "n19cz03g.json",

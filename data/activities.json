@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": [
+  {
+   "title": "조문 속 낯선 무역 규칙, 현장의 언어로 풀다…12월 'CPTPP 릴레이 세미나' 동행기",
+   "url": "https://www.korea.kr/news/reporterView.do?newsId=148977961&pWise=sub&pWiseSub=C3",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2026-12-31",
+   "attachV": 1,
+   "school": "",
+   "campus": "",
+   "host": "대한민국 정책브리핑 이벤트·공모",
+   "foundAt": "2026-12-31",
+   "paidGate": "2026-12-31",
+   "id": "act-1emduvq"
+  },
   {
    "title": "[고등학생~대학생 / 오후] 실버스쿨 노인복지센터 프로그램 보조 및 어르신 말벗 등(사회봉사 신청불가)",
    "url": "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3518864",
@@ -676,6 +694,55 @@
    "foundAt": "2026-12-31",
    "seenAt": "2026-12-31",
    "excerptsAt": "2026-12-31"
+  },
+  {
+   "title": "2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 봉사자 모집 안내",
+   "url": "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516966&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=",
+   "kind": "대외활동",
+   "attachments": [
+    {
+     "name": "대학(원)별 훈련일정",
+     "url": "https://plus.cnu.ac.kr/Upl/kr/20200818_2.hwp"
+    },
+    {
+     "name": "마이크로디그리과정",
+     "url": "https://plus.cnu.ac.kr/html/kr/26file/2026_di_2010.pdf"
+    },
+    {
+     "name": "붙임1. 모집공고문_2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 멘토 모집 안내.pdf",
+     "url": "https://plus.cnu.ac.kr/_prog/_board/common/download.php?code=sub07_0713&ntt_no=2516966&atch_no=1"
+    },
+    {
+     "name": "학교홈페이지관리규정",
+     "url": "https://plus.cnu.ac.kr/Upl/kr/2025_homepage_3020.hwp"
+    }
+   ],
+   "deadlineHint": "신청기간: (서류접수) 2027. 1. 11.(월) 09:00까지 9. 문방방법: (E-mail)info@hyundaijumpschool.kr,",
+   "deadline": "2027-01-11",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "(서류접수) 2027. 1. 11.(월) 09:00까지"
+    },
+    {
+     "label": "주최",
+     "text": "현대자동차그룹"
+    }
+   ],
+   "noticeLines": [
+    "신청방법: 온라인 신청( https://www.hyundaijumpschoolrecruit.kr/)",
+    "신청기간: (서류접수) 2027. 1. 11.(월) 09:00까지"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "봉사",
+   "excerptsAt": "2026-12-31",
+   "attachV": 1,
+   "school": "충남대학교",
+   "campus": "",
+   "foundAt": "2026-12-31",
+   "paidGate": "2026-12-31",
+   "id": "act-0q6ddex"
   },
   {
    "title": "2026학년도 서울 동북권 대학연합 창업캠프 신청 안내",
@@ -6922,143 +6989,6 @@
    "foundAt": "2026-12-04",
    "paidGate": "2026-12-04",
    "id": "act-1vljaar"
-  },
-  {
-   "title": "[일반] 2026 동계방학 SAP ERP ABAP 집중특강 참가자 모집",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53796&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "Attachment ABAP특강_참가_지원서_양식 (1).hwp",
-     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35725&ano=53796"
-    }
-   ],
-   "deadlineHint": null,
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "교육·캠프",
-   "excerptsAt": "2026-12-04",
-   "attachV": 1,
-   "school": "광운대학교",
-   "campus": "",
-   "foundAt": "2026-12-04",
-   "paidGate": "2026-12-04",
-   "id": "act-0jru7cg",
-   "eligibilityLines": [
-    "모집대상 : 모집기간 : 교육기간"
-   ],
-   "eligibilityFrom": "공고문 첨부(OCR)",
-   "docsV": 7
-  },
-  {
-   "title": "[학부·대학원-교외장학] 2027학년도 DB김준기문화재단 제17회 DB보험금융공모전(IFC) 안내",
-   "url": "https://www.inha.ac.kr/bbs/kr/8/46351/artclView.do",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "01 제17회 DB보험금융공모전 포스터(이미지).jpg",
-     "url": "https://www.inha.ac.kr/bbs/kr/8/41958/download.do"
-    },
-    {
-     "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
-     "url": "https://www.inha.ac.kr/bbs/kr/8/41959/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "deadline": "2027-02-28",
-   "eligibilityLines": [
-    "가. 개인(1명) 또는 팀(2인 1팀) 단위로 출품 가능",
-    "나. 국내 및 해외 대학생(2026년 2학기 기준 재학, 휴학, 수료, 졸업유예 가능)",
-    "다. 국내 및 해외 대학원생(2026년 2학기 기준 석사과정 또는 석박사 통합과정 4학기까지 가능)"
-   ],
-   "noticeLines": [
-    "접수처 : 공모전 홈페이지 온라인 접수 (https://www.dbifc.co.kr)"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "excerptsAt": "2026-12-04",
-   "attachV": 1,
-   "school": "인하대학교",
-   "campus": "",
-   "foundAt": "2026-12-04",
-   "paidGate": "2026-12-04",
-   "id": "act-1w4agxi"
-  },
-  {
-   "title": "[공통][교외]제17회 DB김준기문화재단 DB보험금융공모전(IFC)(~2/28)",
-   "url": "https://dep.hufs.ac.kr/bbs/student/2431/275530/artclView.do",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "붙임.제17회 DB보험금융공모전 공모요강(텍스트).docx",
-     "url": "https://dep.hufs.ac.kr/bbs/student/2431/155559/download.do"
-    }
-   ],
-   "deadlineHint": null,
-   "detailsV": 7,
-   "documentsV": 2,
-   "excerptsAt": "2026-12-04",
-   "attachV": 1,
-   "school": "한국외국어대학교",
-   "campus": "",
-   "foundAt": "2026-12-04",
-   "paidGate": "2026-12-04",
-   "id": "act-07kffv1",
-   "deadline": "2026-02-28",
-   "deadlineFrom": "제목 · [공통][교외]제17회 DB김준기문화재단 DB보험금융공모전(IFC)(~2/28)"
-  },
-  {
-   "title": "[외부] [DB김준기문화재단] 제17회 DB보험금융공모전(IFC)",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53788&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "kind": "공모전",
-   "attachments": [
-    {
-     "name": "Attachment 20261203 02_제17회_DB보험금융공모전_공모요강(텍스트).docx",
-     "url": "https://www.kw.ac.kr/include/Download.jsp?fuid=35720&ano=53788"
-    }
-   ],
-   "deadlineHint": null,
-   "detailsV": 7,
-   "documentsV": 2,
-   "excerptsAt": "2026-12-04",
-   "attachV": 1,
-   "school": "광운대학교",
-   "campus": "",
-   "foundAt": "2026-12-04",
-   "paidGate": "2026-12-04",
-   "id": "act-11w67h3"
-  },
-  {
-   "title": "[외부] 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
-   "url": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53790&tpage=1&searchKey=1&searchVal=&srCategoryId=",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "detailsV": 7,
-   "documentsV": 2,
-   "field": "멘토링",
-   "excerptsAt": "2026-12-04",
-   "attachV": 1,
-   "school": "광운대학교",
-   "campus": "",
-   "foundAt": "2026-12-04",
-   "paidGate": "2026-12-04",
-   "id": "act-1fixowq",
-   "noticeLines": [
-    "모집 기간 : 2026년 12월 3일(목) ~2026년 12월 28일(월) 14시까지",
-    "신청방법 : 온라인 신청:https://www,withedumentor.or.kr/",
-    "•서류심사결과발표ㅣ2027년1월6일(수)"
-   ],
-   "noticeFrom": "공고문 첨부(OCR)",
-   "eligibilityLines": [
-    "모집 대상 : 전국 4년제 이상 대학 재학생,휴학생및대학원생000명",
-    "※2027년 졸업 예정자 불가, 공식 활동 기간(27년2월~12월) 내 대학(원)생 학적 유지 필수",
-    "※취약계층 대학생 우대(기초생활수급자/차상위/기타 저소득)"
-   ],
-   "eligibilityFrom": "공고문 첨부(OCR)",
-   "docsV": 7,
-   "deadline": "2026-12-28",
-   "deadlineFrom": "공고 안내 · 모집 기간 : 2026년 12월 3일(목) ~2026년 12월 28일(월) 14시까지"
   },
   {
    "title": "2027년 제 17회 DB김준기문화재단 DB보험금융공모전(IFC) 공모요강",
