@@ -3,6 +3,35 @@
  "updatedAt": "2026-12-31",
  "items": [
   {
+   "title": "일반공지 Notice on Restricted Access to Campus Information Systems 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945117/artclView.do",
+   "postedAt": "2026-12-31",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "일반공지 학내 주요 정보 시스템 접속 안내(Notice on Access for Major University Information Systems) 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945099/artclView.do",
+   "postedAt": "2026-12-27",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-31",
+   "desc": "연세대학교 구성원 여러분께 개인정보 유출사고에 대해서 다시 한번 사과드립니다. 추가 피해 예방 및 정보시스템의 보안 강화를 위해 추가 안내 시까지 아래와 같이 시스템 운영을 적용하오니, 구성원 여러분의 적극적인…"
+  },
+  {
+   "title": "일반공지 개인정보 유출 사실 안내 및 사과문 신촌/국제",
+   "url": "https://www.yonsei.ac.kr/bbs/sc/58/945088/artclView.do",
+   "postedAt": "2026-12-24",
+   "school": "연세대학교",
+   "campus": "",
+   "src": "d66b0482",
+   "foundAt": "2026-12-31",
+   "desc": "연세대학교 구성원 여러분께 안내드립니다. 연세대학교 구성원 여러분께 예상치 못한 개인정보 유출 사고로 안내드리는 점 머리 숙여 깊이 사과드립니다."
+  },
+  {
    "title": "How to Use New Electronic Attendance System(Faculty and Staff)",
    "url": "https://www.yonsei.ac.kr/bbs/sc/58/945081/artclView.do",
    "postedAt": "2026-12-22",
