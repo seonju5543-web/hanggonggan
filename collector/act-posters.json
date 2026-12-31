@@ -3230,10 +3230,10 @@
    "noRobots": true
   },
   "act-0nsjuj1": {
-   "at": "2026-12-30",
+   "at": "2026-12-31",
    "school": "blog.naver.com",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 1,
+   "tries": 2,
    "v": 2
   },
   "act-0zzjgjy": {
@@ -3258,17 +3258,15 @@
    "v": 2
   },
   "act-0d1an44": {
-   "at": "2026-12-30",
+   "at": "2026-12-31",
    "school": "www.2030db.go.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1,
+   "none": "글에 그림이 없음",
    "v": 2
   },
   "act-1k7jeil": {
-   "at": "2026-12-30",
+   "at": "2026-12-31",
    "school": "www.korea.kr",
-   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
-   "tries": 1,
+   "none": "포스터로 쓸 그림 없음 (포스터 꼴이 아님 (720×405))",
    "v": 2
   },
   "api-vol1365-3558916": {
@@ -3320,6 +3318,115 @@
    "src": "https://www.knou.ac.kr/bbs/knou/51/285353/download.do",
    "v": 2,
    "noRobots": true
+  },
+  "api-youthPolicy-20261224005400215045": {
+   "at": "2026-12-31",
+   "school": "youth.gyeongnam.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3518864": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "act-0p3hpld": {
+   "at": "2026-12-31",
+   "school": "www.kookmin.ac.kr",
+   "file": "data/act-posters/82ba9ab57620703d.webp",
+   "src": "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=97fc582f37494270b4ea8bd5e3e65f02",
+   "v": 2,
+   "noRobots": true
+  },
+  "api-vol1365-3518868": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3518870": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3522803": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3522830": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3528255": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3529559": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3529924": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3529927": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3529930": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3530268": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3531596": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3531608": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3531615": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-vol1365-3531620": {
+   "at": "2026-12-31",
+   "school": "1365.go.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
   }
  },
  "srcSeen": {
@@ -4297,6 +4404,9 @@
    ],
    "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=963ccc3ed02447e0909833231559ff14": [
     "act-02fs8mb"
+   ],
+   "https://kep.kookmin.ac.kr/com/cmsv/FileCtr/findUploadImg.do?fileNo=97fc582f37494270b4ea8bd5e3e65f02": [
+    "act-0p3hpld"
    ]
   },
   "www.knou.ac.kr": {
@@ -4537,7 +4647,8 @@
     "act-0iivc93"
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/d56690bd8146710fef50b773309c3b4b.jpg": [
-    "act-0iivc93"
+    "act-0iivc93",
+    "act-1k7jeil"
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/23/d619cbab2e098f4c597f557abee5e57f.jpg": [
     "act-0iivc93"
@@ -4577,6 +4688,69 @@
    ],
    "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/6ec61c4a54dd7c9f27577c6e97f9e9a0.jpg": [
     "act-0iivc93"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he1.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he2.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he3.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he4.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he5.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he6(1).jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he7.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/13/he8.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/28/37b1e8e758bbf7c49d4cea292357b48b.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/29/8c73dacde23a2e6940ca5da12c7a69de.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/30/24bc8802ea580dc4b21d5d5c90e72c32.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/30/06274c4fb52c149369fd939a2f015948.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/30/7c2929e7395996981f8b1360f3e28f74.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/28/be75f3c5dcb39a94c88ef02cccfc6c11.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/29/441df0f669c74ab05ec7e08f0e06f950.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/28/69147f7dd8d8f7856d6d6b90547e6717.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/24/7bfb45ca0e8c830c7d6ba8dd70b4ab9c.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/31/e284421df9897882bd5ad18d6dd21b3f.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/31/750528250032ed1479cb062331784e9d.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/31/22e6f41245dccc55a9e5c8eb4ebbfeff.jpg": [
+    "act-1k7jeil"
+   ],
+   "https://www.korea.kr/newsWeb/resources/attaches/2026.12/31/11ee5b38ae7616a9ce177c1dad32f284.jpg": [
+    "act-1k7jeil"
    ]
   },
   "wise.dongguk.ac.kr": {
