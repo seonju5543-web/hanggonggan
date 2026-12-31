@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -1500,7 +1500,7 @@
    ]
   },
   "auto-enoticedoarticleno771431": {
-   "at": "2026-12-28",
+   "at": "2026-12-31",
    "docs": [
     {
      "file": "form-omc5e3-2.hwpx",
@@ -1508,7 +1508,7 @@
      "hash": "129f980ea59c2c38",
      "role": "form",
      "formStart": "",
-     "why": "학생이 작성하는 창업장학금 신청서와 개인정보 수집·이용 동의서 서식만 들어 있습니다."
+     "why": "학생이 작성해 내는 창업장학금 신청서와 개인정보 수집·이용 동의서 서식만 들어 있습니다."
     },
     {
      "file": "elig-omc5e3-1.pdf",
@@ -1516,7 +1516,15 @@
      "hash": "89786b2d8b6a337c",
      "role": "mixed",
      "formStart": "[붙임 1]",
-     "why": "선발 안내문 뒤에 학생이 작성하는 신청서와 개인정보 동의서 서식이 함께 붙어 있습니다."
+     "why": "선발 안내문 뒤에 학생이 채워 내는 신청서와 개인정보 동의서 서식이 함께 들어 있습니다."
+    },
+    {
+     "file": "elig-omc5e3-2.jpg",
+     "attach": null,
+     "hash": "b758e4a216870d3a",
+     "role": "content",
+     "formStart": "",
+     "why": "선발 안내문을 이미지로 담은 읽는 글입니다."
     }
    ]
   },
