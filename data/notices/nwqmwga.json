@@ -1,7 +1,21 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "items": [
+  {
+   "title": "[장학안내] 2026학년도 여수캠퍼스 청경나래 장학금 최종 선발자 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71460&cate=8",
+   "attachments": [
+    {
+     "name": "2026학년도 청경나래 장학금 최종 선발자 명단.pdf",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=download&fileCode=2596891"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
   {
    "title": "[장학안내] 2027학년도 1학기 AI학업장려 학자금 대출 안내",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71447&cate=8",
