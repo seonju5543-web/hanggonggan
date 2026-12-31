@@ -110,8 +110,8 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-31",
-  "lastAt": "2026-12-31",
-  "tries": 1,
+  "lastAt": "2027-01-01",
+  "tries": 2,
   "status": "pending",
   "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
   "checks": {
@@ -119,7 +119,7 @@
    "L": "unread"
   },
   "round": "2027-01-25",
-  "nextAt": "2027-01-01"
+  "nextAt": "2027-01-04"
  },
  "kosaf|0884001|https://cba.snu.ac.kr/newsroom/notice?md=v&bbsidx=26730": {
   "ds": "kosaf",
@@ -464,8 +464,8 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-31",
-  "lastAt": "2026-12-31",
-  "tries": 1,
+  "lastAt": "2027-01-01",
+  "tries": 2,
   "status": "pending",
   "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
   "checks": {
@@ -473,7 +473,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2027-01-01"
+  "nextAt": "2027-01-04"
  },
  "kosaf|2700039001|https://www.wooyang.org/News/?idx=177168952&bmode=view": {
   "ds": "kosaf",
@@ -520,13 +520,13 @@
   "source": "board",
   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-31",
-  "lastAt": "2026-12-31",
-  "tries": 1,
+  "lastAt": "2027-01-01",
+  "tries": 2,
   "status": "pending",
   "why": "게시판을 못 엶(page.goto: Timeout 20000ms exceeded. Call log: - navigating…)",
   "checks": {},
   "round": "2027-01-14",
-  "nextAt": "2027-01-01"
+  "nextAt": "2027-01-04"
  },
  "kosaf|2700064001|http://www.sungok.or.kr/bbs/board.php?bo_table=notice&wr_id=135": {
   "ds": "kosaf",
@@ -535,8 +535,8 @@
   "source": "search",
   "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
   "firstAt": "2026-12-31",
-  "lastAt": "2026-12-31",
-  "tries": 1,
+  "lastAt": "2027-01-01",
+  "tries": 2,
   "status": "pending",
   "why": "못 엶(본문이 안 그려짐(66자 — 판정 불가)) — 다시 봅니다",
   "checks": {
@@ -545,7 +545,7 @@
   },
   "final": "http://www.sungok.or.kr/bbs/board.php?bo_table=notice&wr_id=135&ckattempt=1",
   "round": "2027-01-29",
-  "nextAt": "2027-01-01"
+  "nextAt": "2027-01-04"
  },
  "kosaf|2700068003|https://www.yongwoon.co.kr/board/?mod=document&uid=317": {
   "ds": "kosaf",
@@ -814,16 +814,16 @@
   "by": "로봇(재단 게시판 글과 짝 — 재단 이름 +1 · 마감 해 +1 · 장학 낱말 +1)",
   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
   "firstAt": "2026-12-14",
-  "lastAt": "2026-12-25",
-  "tries": 4,
-  "status": "pending",
-  "why": "못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 다시 봅니다",
+  "lastAt": "2027-01-01",
+  "tries": 5,
+  "status": "suggest",
+  "why": "로봇이 5번 못 엶(열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go) — 사람이 열어 봐 주세요",
   "checks": {
    "C": "ok",
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2027-01-01"
+  "decidedAt": "2027-01-01"
  },
  "kosaf|2700605003|https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744": {
   "ds": "kosaf",
@@ -1084,31 +1084,6 @@
   },
   "round": "2027-01-07",
   "nextAt": "2027-01-07"
- },
- "kosaf|2703678001|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
-  "ds": "kosaf",
-  "key": "2703678001",
-  "url": "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343",
-  "source": "board",
-  "by": "로봇(층2 글 사냥꾼)",
-  "title": "2026년 (사)개벽장학회 하반기 장학생 선발 안내",
-  "firstAt": "2026-12-01",
-  "lastAt": "2026-12-01",
-  "tries": 1,
-  "status": "suggest",
-  "why": "회차를 가릴 날짜가 안 보임",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "weak"
-  },
-  "round": "2026-12-02",
-  "decidedAt": "2026-12-01",
-  "also": []
  },
  "kosaf|2703678002|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
   "ds": "kosaf",
@@ -1386,5 +1361,27 @@
   },
   "decidedAt": "2026-12-29",
   "verifiedAt": "2026-12-29"
+ },
+ "notices|https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%ED%95%99%EB%85%84%EB%8F%84%20DB%EA%B9%80%EC%A4%80%EA%B8%B0%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8%20%EB%93%9C%EB%A6%BC%EB%A6%AC%EB%8D%94%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0|https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30429&pageNo=1": {
+  "ds": "notices",
+  "key": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%ED%95%99%EB%85%84%EB%8F%84%20DB%EA%B9%80%EC%A4%80%EA%B8%B0%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8%20%EB%93%9C%EB%A6%BC%EB%A6%AC%EB%8D%94%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0",
+  "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30429&pageNo=1",
+  "source": "twin",
+  "by": "로봇(같은 사이트·같은 제목 — 수집 검수 후보)",
+  "title": "2027학년도 DB김준기문화재단 드림리더 장학생 선발 공고",
+  "firstAt": "2027-01-01",
+  "lastAt": "2027-01-01",
+  "tries": 1,
+  "status": "verified",
+  "why": "그 공고로 확인",
+  "checks": {
+   "C": "ok",
+   "L": "ok",
+   "H": "ok",
+   "T": "ok",
+   "R": "ok"
+  },
+  "decidedAt": "2027-01-01",
+  "verifiedAt": "2027-01-01"
  }
 }
