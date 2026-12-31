@@ -1319,11 +1319,11 @@
   "attGap": 0
  },
  "https://www.smu.ac.kr/kor/life/notice.do?articleno=771094": {
-  "ok": "2026-12-25",
-  "at": "2026-12-25",
+  "ok": "2027-01-01",
+  "at": "2027-01-01",
   "tries": 0,
   "name": "[학생복지팀] 2026학년도 동계방학 교내 근로(행정부서) 장학생 선발 및 배정 안내",
-  "att": "2026-12-25",
+  "att": "2027-01-01",
   "attSeen": 2,
   "attGap": 0
  },
@@ -1471,10 +1471,11 @@
   "attGap": 0
  },
  "https://home.knu.ac.kr/HOME/knussw/sub.htm?mv_data=aWR4PTIxODgmc3RhcnRQYWdlPSZsaXN0Tm89JnRhYmxlPWV4X2Jic19kYXRhX2tudXNzdyZjb2RlPU11NlN4bjZQMUlRYyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZvcmRlcl9saXN0PSZsaXN0X3NjYWxlPSZ2aWV3X2xldmVsPSZ2aWV3X2NhdGU9JnZpZXdfY2F0ZTI9JnNpdGVfY29kZT1rbnVzc3c=&nav_code=knu1619416593": {
-  "ok": "2026-12-25",
-  "at": "2026-12-25",
-  "tries": 0,
+  "tries": 1,
+  "at": "2027-01-01",
+  "minBody": 100,
   "name": "2026학년도 2학기 동계방학 국가근로장학금(교내/교외) 선발 공지..",
+  "ok": "2026-12-25",
   "att": "2026-12-25",
   "attSeen": 2,
   "attGap": 0
@@ -1567,12 +1568,11 @@
   "attGap": 0
  },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71408": {
-  "tries": 1,
-  "at": "2026-12-31",
-  "minBody": 100,
+  "ok": "2027-01-01",
+  "at": "2027-01-01",
+  "tries": 0,
   "name": "[장학안내] 2026학년도 2학기 응원장학생 1단계 선발 대상자 공고",
-  "ok": "2026-12-24",
-  "att": "2026-12-24",
+  "att": "2027-01-01",
   "attSeen": 0,
   "attGap": 0
  },
@@ -1637,5 +1637,51 @@
   "att": "2026-12-30",
   "attSeen": 1,
   "attGap": 0
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30476&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "ok": "2027-01-01",
+  "at": "2027-01-01",
+  "tries": 0,
+  "name": "2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 봉사자(장학샘) 모집 안내",
+  "att": "2027-01-01",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?articleno=368912": {
+  "ok": "2027-01-01",
+  "at": "2027-01-01",
+  "tries": 0,
+  "name": "[학부] 2027학년도 신입생 MBK장학생 선발 안내",
+  "att": "2027-01-01",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdbbsseq=1&brddate=20261231&brdseq=1": {
+  "att": "2027-01-01",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?articleno=368899": {
+  "att": "2027-01-01",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?articleno=368890": {
+  "att": "2027-01-01",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?articleno=368877": {
+  "att": "2027-01-01",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=458": {
+  "attTries": 1,
+  "attAt": "2027-01-01"
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=457": {
+  "attTries": 1,
+  "attAt": "2027-01-01"
  }
 }
