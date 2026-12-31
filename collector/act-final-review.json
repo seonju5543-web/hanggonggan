@@ -12,52 +12,6 @@
    "pdfs": [],
    "problems": []
   },
-  "act-1fixowq": {
-   "name": "[외부] 그루터기 학습멘토링 같이에듀 7기 대학생 멘토 모집",
-   "hash": "270e093675be93e5",
-   "at": "2026-12-04",
-   "readAt": "2026-12-04",
-   "cardHash": "9578b0d0075cfa88",
-   "summary": "멘토링 진행 시간 협의 내용을 별도 유의사항 줄로 나누었고, 원문에 언급된 지원서를 제출 서류에 추가했습니다.",
-   "changes": [
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "add",
-     "text": "지원서"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 멘토링은 멘티 소속 기관 운영시간에만 진행되며, 멘티는 기관 내 학습 공간에서 접속해 진행"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "유의사항: 기관별로 운영 시간이 다르므로 진행 시간은 매칭 후 협의"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "remove",
-     "text": "유의사항: 멘토링은 멘티 소속 기관 운영시간에만 진행되며, 멘티는 기관 내 학습 공간에서 접속해 진행(진행 시간은 매칭 후 협의)"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-a2bbbc2200abacf9",
-     "attach": null,
-     "hash": "a2bbbc2200abacf9",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식이 없습니다."
-    }
-   ],
-   "pdfs": [],
-   "problems": []
-  },
   "act-1vljaar": {
    "name": "[일반] [강북청년창업마루] 2026년 강북창업지원센터 12월 창업상담 프로그램 참가자 모집(~12/16)",
    "hash": "71efc296b396adeb",
@@ -617,69 +571,6 @@
    ],
    "problems": []
   },
-  "act-0jru7cg": {
-   "name": "[일반] 2026 동계방학 SAP ERP ABAP 집중특강 참가자 모집",
-   "hash": "79fd4c61c8c72f89",
-   "at": "2026-12-05",
-   "readAt": "2026-12-05",
-   "cardHash": "82456383d397c483",
-   "summary": "참가 자격의 두 요건(휴학생 가능·모든 학부 가능)이 한 줄에 섞인 것을 두 줄로 나누고, 빠져 있던 교육 종료일(2027.03.01)을 일정에 추가했습니다.",
-   "changes": [
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "add",
-     "text": "휴학생도 지원 가능"
-    },
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "add",
-     "text": "모든 학부 학생 지원 가능"
-    },
-    {
-     "field": "eligibility",
-     "label": "지원 자격",
-     "kind": "remove",
-     "text": "휴학생도 지원할 수 있으며, 모든 학부 학생이 지원할 수 있습니다"
-    },
-    {
-     "field": "notes",
-     "label": "유의사항",
-     "kind": "add",
-     "text": "일정: 교육 종료 2027.03.01(월)"
-    }
-   ],
-   "roles": [
-    {
-     "file": "text-0675971b97c2cfbb",
-     "attach": null,
-     "hash": "0675971b97c2cfbb",
-     "role": "content",
-     "formStart": "",
-     "why": "모집대상·기간·혜택·신청방법·준비물을 담은 특강 안내 포스터로 읽는 글입니다."
-    },
-    {
-     "file": "form-ktovg1-1.hwp",
-     "attach": "Attachment ABAP특강_참가_지원서_양식 (1).hwp",
-     "hash": "4d62107efe292b47",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 이름·학번·수강 이력·지원동기 등을 채워 제출하는 참가 지원서 양식만 들어 있습니다."
-    }
-   ],
-   "pdfs": [
-    {
-     "kind": "form",
-     "file": "forms-pdf/act-0jru7cg/1-Attachment_ABAP특강_참가_지원서_양식_1_.pdf",
-     "name": "Attachment ABAP특강_참가_지원서_양식 (1).hwp",
-     "bytes": 87805,
-     "verdict": "ok",
-     "why": "원본 A2 참가 지원서의 표·지원동기 칸·제출처·개인정보 동의 문구가 1쪽에 빠짐없이 깨짐 없이 들어 있습니다."
-    }
-   ],
-   "problems": []
-  },
   "act-1athkkx": {
    "name": "[일반] [교수학습센터] 2026-2 학습법 특강 \"바이브 코딩부터 AI 에이전트까지: 대학생을 위한 실전 ",
    "hash": "32e7483712a41719",
@@ -757,52 +648,6 @@
     }
    ],
    "pdfs": [],
-   "problems": []
-  },
-  "act-1w4agxi": {
-   "name": "[학부·대학원-교외장학] 2027학년도 DB김준기문화재단 제17회 DB보험금융공모전(IFC) 안내",
-   "hash": "ac09518c2ff16ab3",
-   "at": "2026-12-08",
-   "readAt": "2026-12-08",
-   "cardHash": "eac3cd1d511fc59a",
-   "summary": "카드 내용은 원문과 일치하여 고친 것 없음.",
-   "changes": [
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "add",
-     "text": "세계적 석학이 모이는 최고의 학술세미나 ASSA 탐방"
-    },
-    {
-     "field": "amount",
-     "label": "금액",
-     "kind": "remove",
-     "text": "세계적 석학이 모이는 학술세미나 ASSA 탐방"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "add",
-     "text": "응모작: 논문(요약문 및 전문, MS-WORD) 또는 기획안(PPT) 중 선택 제출"
-    },
-    {
-     "field": "documents",
-     "label": "제출 서류",
-     "kind": "remove",
-     "text": "논문: 요약문 및 전문(MS-WORD) 또는 기획안(PPT) 중 선택 제출"
-    }
-   ],
-   "roles": [],
-   "pdfs": [
-    {
-     "kind": "doc",
-     "file": "docs-pdf/act-1w4agxi/1-02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
-     "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
-     "bytes": 114330,
-     "verdict": "ok",
-     "why": "공모요강 사본 1~2쪽에 응모대상·공모주제·응모형식·일정·시상내역 표·수상특전·접수방법·유의사항·문의처가 본문 공고와 같은 내용으로 깨짐 없이 들어 있습니다."
-    }
-   ],
    "problems": []
   },
   "act-1gdmswv": {
@@ -8356,7 +8201,245 @@
     }
    ],
    "problems": []
+  },
+  "act-0d1an44": {
+   "name": "[국민권익위원회] 국민권익위원회 2030청년자문단 모집",
+   "hash": "01a5f50b6720fb5a",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "a16a6c50354764e5",
+   "summary": "자격 줄에서 원문에 없는 「만」을 빼고 군 복무 줄을 명사형으로 다듬었으며, 참가 제한의 예외 문구를 유의사항으로 옮기고 면접 대상·신청 완료 확인 방법을 notes 에 보탰습니다.",
+   "changes": [
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "19세~39세 대한민국 청년"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "add",
+     "text": "군 복무 청년(복무기간을 감안하여 지원 연령 연장)"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "만 19세~39세 대한민국 청년"
+    },
+    {
+     "field": "eligibility",
+     "label": "지원 자격",
+     "kind": "remove",
+     "text": "군 복무 청년은 복무기간을 감안하여 지원 연령이 연장됩니다"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "add",
+     "text": "타 정부부처 '2030청년자문단'에 중복 지원하거나 활동하는 사람"
+    },
+    {
+     "field": "excludes",
+     "label": "받을 수 없는 경우",
+     "kind": "remove",
+     "text": "타 정부부처 '2030청년자문단'에 중복 지원하거나 활동하는 사람(공모절차가 완료된 부처에 지원했으나 선발되지 않은 사람은 지원 가능)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 2차 면접심사는 1차 합격자를 대상으로 실시"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 일정은 변경될 수 있으며, 1차(서류) 및 2차(면접) 합격자에게 개별 통지 예정"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 공모절차가 완료된 부처에 지원하였으나 선발되지 않은 사람은 지원 가능"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "유의사항: 신청 완료 여부는 청년DB → 등록상태 → 공모전 신청현황에서 확인 가능"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 일정은 변경될 수 있으며, 합격자에게 개별 통지 예정"
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-0q6ddex": {
+   "name": "2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 봉사자 모집 안내",
+   "hash": "4a04310384a249bd",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "5333aa9f27863580",
+   "summary": "한 줄에 둘 이상 섞인 일정(모집기간·마감 시각, 면접 일정·방식, 결과 안내)과 문의 줄을 사실 하나씩으로 나누고, 빠져 있던 '주 4시간 활동 필수'와 '대학생 멘토가 학습센터에 방문하여 오프라인으로 진행' 안내를 활동 내용에 추가했습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 모집기간 2026.12.31.(목)~2027.01.11.(월)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 서류접수 마감 2027. 1. 11.(월) 09:00까지"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 서류 심사 결과 발표 2027.01.20(수) ~ 01.21(목) (예정)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 서류 심사 결과와 최종 결과는 개별 이메일로 안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 면접 심사 2027.01.25(월) ~ 2027.01.29(금)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장소: 면접 심사는 오프라인으로 진행되며 지역별로 다름"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 최종 결과 발표 2027.02.03(수) (예정)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 대학생 멘토가 학습센터에 방문하여 오프라인으로 진행"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 방학 중에도 동일하게 4시간 활동"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 장기적으로 청소년들과 유대관계를 맺는 활동으로 주 4시간 활동 필수"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 카카오톡 채널(id) 현대점프스쿨"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "문의: 접수기간에는 문의가 많으므로 가급적 카카오톡 채널 이용 권장"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 모집기간 2026.12.31.(목)~2027.01.11.(월), 마감일은 09:00까지"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 서류 심사 결과 발표 2027.01.20(수) ~ 01.21(목) (예정), 개별 이메일 안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 면접 심사 2027.01.25(월) ~ 2027.01.29(금), 오프라인 진행(지역별 상이)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "일정: 최종 결과 발표 2027.02.03(수) (예정), 개별 이메일 안내"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 방학 중에도 동일하게 주 4시간 활동"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "문의: 카카오톡 채널(id) 현대점프스쿨 — 접수기간에는 카카오톡 채널 이용 권장"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-e3f714a5df5cea68",
+     "attach": "붙임1. 모집공고문_2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 멘토 모집 안내.pdf",
+     "hash": "e3f714a5df5cea68",
+     "role": "content",
+     "formStart": "",
+     "why": "장학샘 모집 대상·혜택·제출서류·선발 일정·유의사항을 담은 모집 공고문이며 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1emduvq": {
+   "name": "조문 속 낯선 무역 규칙, 현장의 언어로 풀다…12월 'CPTPP 릴레이 세미나' 동행기",
+   "hash": "fe797fb0232f5758",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "74f5fdc9e5cbd080",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [
+    {
+     "file": "text-8ca37edf80931cbc",
+     "attach": null,
+     "hash": "8ca37edf80931cbc",
+     "role": "content",
+     "formStart": "",
+     "why": "릴레이 세미나 전체 일정·장소·참석 대상·신청 방법·문의처를 담은 안내 그림이다."
+    },
+    {
+     "file": "text-e557be10037de248",
+     "attach": null,
+     "hash": "e557be10037de248",
+     "role": "content",
+     "formStart": "",
+     "why": "같은 세미나 시리즈 제6회차의 개요와 세부 프로그램을 담은 안내 그림이다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-31"
+ "updatedAt": "2027-01-01"
 }

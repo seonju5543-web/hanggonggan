@@ -6683,7 +6683,480 @@
     }
    ],
    "problems": []
+  },
+  "auto-pnoticedoarticleno368877": {
+   "name": "[학부] 2027 대은강완석장학재단 장학금 신청 안내",
+   "hash": "37d754afb884447b",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "62ad461e4e7cda9d",
+   "summary": "신청 마감 시각(12:00), 전면 스캔 요건, 본인 명의 계좌 조건, 등록금·생활비 차등지급 안내를 유의사항에 추가했습니다. 나머지 줄은 원문과 맞아 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "신청 마감은 2027. 1. 6(수) 12:00까지입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "제출 파일은 인쇄했을 때 서류 원본과 같은 내용과 형태로 식별이 가능해야 하며, 서류 페이지 전면을 스캔해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "계좌는 은행 종류와 관계없이 학생 본인 명의의 유효계좌이면 됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2027년도 등록금 전액과 학비보조금(생활비)은 차등지급됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "추천서 및 관련 증빙자료를 허위로 작성하여 제출한 경우 결격 사유에 해당합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "추천서 및 증빙자료를 허위로 작성하여 제출한 경우 결격 사유에 해당합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-dgy9fd-1.pdf",
+     "attach": null,
+     "hash": "4e529234f3cd4473",
+     "role": "content",
+     "formStart": "",
+     "why": "재단의 장학생 모집요강으로 지원대상·금액·일정·신청서류·결격사유를 안내하는 읽는 글이며 서식은 들어 있지 않습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-tegory1moddocumentuid457": {
+   "name": "(~2027.01.08.)2027년 봉앤설 선순환장학금 엘리멘탈 트랙 장학생 모집 안내",
+   "hash": "35cbdc04d04f5663",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "a3c567314cf93428",
+   "summary": "자기소개서 작성 유의사항을 문항·AI 금지로 나누고 분량 기준 적용 범위 안내를 추가했으며, 나머지 내용은 원문과 일치해 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생(러너)은 장학 기간 동안 성장지원 프로그램에 필수로 참여해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "자기소개서는 1~5번 모든 문항에 한국어로 답해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "자기소개서는 ChatGPT 등 AI를 활용하지 않고 직접 작성해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "분량 기준은 신청서의 '4. 자기소개서'에만 적용됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "TOPIK 성적증명서, 이주배경 확인 자료, 가정 경제 상황 자료 등은 서류 심사 통과 후 인터뷰 단계에서 확인하며, 처음 신청할 때는 제출하지 않아도 됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "장학생(러너)은 장학 기간 동안 북클럽·월간 성장레코드·멘토링 등 프로그램에 필수로 참여해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "자기소개서는 1~5번 모든 문항에 한국어로, ChatGPT 등 AI를 활용하지 않고 직접 작성해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "TOPIK 성적증명서, 이주배경 확인 자료, 가정 경제 상황 자료 등은 서류 심사 통과 후 인터뷰 단계에서 추가로 확인하며, 처음 신청할 때는 제출하지 않아도 됩니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1v70jr-2.docx",
+     "attach": "2.-2027년-봉앤설-선순환장학금-엘리멘탈-트랙-신규-지원서.docx",
+     "hash": "7804291c3bf8b699",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 엘리멘탈 트랙 신청서·자기소개서와 개인정보 수집·이용·제공 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1v70jr-1.pdf",
+     "attach": null,
+     "hash": "12043ffca60ebb53",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 대상·지원 내용·모집 일정·제출서류·신청 방법을 담은 장학생 선발 공고문입니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-q1brddate20261231brdseq1": {
+   "name": "[교외/신청]2027년도 선암장학재단 장학생 선발",
+   "hash": "754964e9a49bdea4",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "09eeffdda5f07e38",
+   "summary": "금액 숫자가 없는 「졸업 시까지 최대 2년 지급」 줄을 amount 에서 notes 로 옮겼고, 나머지는 그대로 두었습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "졸업 시까지 최대 2년 지급"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "신청서, 추천서, 개인정보 동의서는 홈페이지(https://www.sunam.or.kr/) 자료실에서 다운로드"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "신청서, 추천서, 개인정보 동의서는 선암장학재단 홈페이지(https://www.sunam.or.kr/) 자료실에서 다운로드"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학금은 졸업 시까지 최대 2년 지급됩니다."
+    }
+   ],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-pnoticedoarticleno368890": {
+   "name": "[학부]2027 중국 산둥성 정부 우호도시 유학생 장학금 신청 안내",
+   "hash": "4b4b578c6da15fbc",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "313b9885b6ca99a3",
+   "summary": "연장 신청 가능 범위, 여행자보험 등 본인 부담 비용, 서류 미제출 등에 대한 지원자 책임을 유의사항에 추가하고, 지원사항·지원기간 줄과 PDF 파일 형식 안내를 나누어 정리했습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "전자메일 접수: 제출서류 전체를 1개의 파일로 스캔하여 cjh0726@korea.kr로 제출"
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "전자메일 제출 파일 형식은 PDF입니다."
+    },
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "remove",
+     "text": "전자메일 접수: 제출서류 전체를 1개의 PDF 파일로 스캔하여 cjh0726@korea.kr로 제출"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "지원사항은 등록비, 학비, 기숙사비, 종합의료보험료 등입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "지원기간은 6개월 이상입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "중국어 연수 과정은 최대 1회 연장 신청이 가능합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "학부 과정은 해당 학제의 수업연한 내 매년 연장 신청이 가능합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "왕복항공료, 여행자보험, 기타 개인활동에 필요한 비용은 본인 부담입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "서류의 미제출, 기재 착오, 누락, 연락불능 등으로 인한 불이익은 지원자의 책임이며, 제출된 서류는 일체 반환하지 않습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "지원사항은 등록비, 학비, 기숙사비, 종합의료보험료 등이며, 지원기간은 6개월 이상입니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "제출된 서류는 일체 반환하지 않습니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "form-1ew1hf-1.hwpx",
+     "attach": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발 공고.hwpx",
+     "hash": "b0abd728d6ad8639",
+     "role": "content",
+     "formStart": "",
+     "why": "대구광역시 수성구의 추천 대상자 선발 공고문으로 자격·서류·제출방법 등 읽는 글만 담고 있습니다."
+    },
+    {
+     "file": "form-1ew1hf-2.hwpx",
+     "attach": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+     "hash": "40e43c318e0dcbfd",
+     "role": "form",
+     "formStart": "",
+     "why": "신청서, 개인정보 수집·이용 및 제공 동의서, 자기소개서 등 학생이 직접 작성하는 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-pnoticedoarticleno368912": {
+   "name": "[학부] 2027학년도 신입생 MBK장학생 선발 안내",
+   "hash": "4f192695c6623d25",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "2b15b1c438400ef0",
+   "summary": "등록금 전액 지원과 평점 유지 조건을 나누고, 국가장학금 차액 지원·부모 부재 시 서류·주민번호 고지 유의사항과 수능 성적증명서·자격득실확인서·재단 홈페이지 확인 안내를 보탰습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "재단 홈페이지의 지원안내 및 공지사항을 확인해 제출서류를 준비합니다."
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "수능 성적증명서"
+    },
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "건강보험 자격득실확인서"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "등록금은 전액 지원됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "평점 3.0(4.3 만점 기준) 이상을 유지해야 장학금이 지원됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "재단은 국가장학금을 제외한 등록금 차액과 교재비, 학업장려비 등을 지원합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "부모 이혼 및 부재의 경우 친권자 및 보호자 서류를 제출합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생으로 선발된 후에는 본인의 주민등록번호 뒷자리를 재단에 알려야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "등록금은 전액 지원되며, 평점 3.0(4.3 만점 기준) 이상을 유지해야 장학금이 지원됩니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-1ag93d-1.pdf",
+     "attach": null,
+     "hash": "27fb154bee1d57f2",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·지원 내용·선발 일정·제출서류·유의사항을 담은 선발 요강 공고문으로 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-tegory1moddocumentuid458": {
+   "name": "(~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내",
+   "hash": "71e2492431bc6c32",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "5a8f0e0726c65f14",
+   "summary": "휴학자 소득분위 허용 기준과 소정양식 다운로드 안내를 채웠고, 멘토링 의무 줄을 원문 근거에 맞게 두 줄로 나누었습니다.",
+   "changes": [
+    {
+     "field": "apply",
+     "label": "접수 방법",
+     "kind": "add",
+     "text": "소정양식은 접수 신청 시 다운로드할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "장학생 의무사항으로 멘토링 교육기부 활동을 해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "멘토링은 고등학생을 대상으로 하는 학습지도 및 진로상담이며, 주1회 2시간 1:1 코칭방식으로 진행됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "휴학자는 휴학 직전학기에 산정된 소득분위까지 허용됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "장학생은 고등학생 대상 학습지도 및 진로상담 멘토링(주1회 2시간, 1:1 코칭)을 의무적으로 해야 합니다."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-4pbdyl-1.pdf",
+     "attach": null,
+     "hash": "e4d39a4aa0d5662a",
+     "role": "content",
+     "formStart": "",
+     "why": "재단의 생활비 장학생 모집 공고문과 FAQ로 이루어진 읽는 글이며 학생이 채우는 서식은 들어 있지 않습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-pnoticedoarticleno368899": {
+   "name": "[학부] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 안내",
+   "hash": "bba554440057df64",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "6b0fb7aacfbaecd3",
+   "summary": "서류에 온라인 서약 사항 동의를 더하고, 유의사항에 2지망 규칙·헝가리어 예비과정·신체검사서 발급일·지원 철회 규칙을 채웠으며, 모든 줄의 근거를 원문 그대로 붙였습니다.",
+   "changes": [
+    {
+     "field": "documents",
+     "label": "제출 서류",
+     "kind": "add",
+     "text": "온라인 신청서 내 서약 사항 동의(Acceptance of Statement for Application, DreamApply에서 클릭하여 동의)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "최대 2개의 서로 다른 학업 프로그램에 지원할 수 있습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "2지망에 동일 대학 다른 전공을 선택할 수 있으나, 동일 대학 동일 전공으로 중복 지원할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "헝가리어 학위 과정 지원자 중 헝가리어 기준 요건을 충족하지 못하면 1년의 헝가리어 예비과정을 이수해야 하며, DreamApply에서 예비 과정(preparatory course)을 선택하여 지원해야 합니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "신체검사서는 2026.11.1. 이후 발급된 것만 인정됩니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "지원 철회는 반드시 DreamApply 온라인 시스템에서 직접 해야 하며, 철회 이후에는 번복할 수 없습니다."
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "최대 2개의 서로 다른 학업 프로그램에 지원할 수 있습니다(동일 대학 동일 전공 중복 지원 불가)."
+    }
+   ],
+   "roles": [
+    {
+     "file": "elig-goehjz-1.pdf",
+     "attach": null,
+     "hash": "e63657483a37b9b2",
+     "role": "content",
+     "formStart": "",
+     "why": "2027-2028 헝가리 정부초청 장학생 모집요강으로 자격·금액·지원방법·제출서류를 안내하는 읽는 글이며 학생이 채우는 서식은 없습니다."
+    }
+   ],
+   "pdfs": [],
+   "problems": []
+  },
+  "auto-5menuid100ptabno5siteno2-0iw0uet": {
+   "name": "2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 봉사자(장학샘) 모집 안내",
+   "hash": "e0c7b2cd3b3379ef",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "3fac7e7fe35fa8e6",
+   "summary": "고친 것 없음(원문에 마감일이 없어 deadline 은 비워 둠).",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
- "updatedAt": "2026-12-31"
+ "updatedAt": "2027-01-01"
 }
