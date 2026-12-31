@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -177,16 +177,6 @@
    {
     "src": "elig-4ke61a-1.pdf",
     "srcBytes": 148084,
-    "none": true,
-    "at": "2026-12-04",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
-   }
-  ],
-  "auto-amepagescholarshipnotice-1909isv": [
-   {
-    "src": "elig-vbzp37-1.pdf",
-    "srcBytes": 541342,
     "none": true,
     "at": "2026-12-04",
     "why": "AI: 서식 없는 내용 문서",
@@ -407,16 +397,6 @@
     "from": "공고문 서식 쪽 떼기",
     "at": "2026-12-06",
     "ai": "mixed|[서식1-1]"
-   }
-  ],
-  "act-0nvy6k9": [
-   {
-    "src": "form-k9mdu9-1.hwpx",
-    "srcBytes": 454211,
-    "none": true,
-    "at": "2026-12-06",
-    "why": "AI: 서식 없는 내용 문서",
-    "ai": "content|"
    }
   ],
   "act-1w2jfae": [

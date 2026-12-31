@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -233,20 +233,6 @@
     "at": "2026-12-03"
    }
   ],
-  "auto-amepagescholarshipnotice-1909isv": [
-   {
-    "file": "auto-amepagescholarshipnotice-1909isv/1-2027년_서울카리타스장학회_장학생_선발_안내.pdf",
-    "name": "2027년 서울카리타스장학회 장학생 선발 안내.pdf",
-    "pages": 1,
-    "bytes": 541342,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "81ea24ce83dd1ff7",
-    "at": "2026-12-04"
-   }
-  ],
   "auto-2675viewdocurrentpageno1": [
    {
     "file": "auto-2675viewdocurrentpageno1/1-2027년_국민대학교_동문교수회_생활비_지원_장학금_예상_문의사항_공지.pdf",
@@ -358,32 +344,6 @@
    {
     "file": "act-11w67h3/1-Attachment_20261203_02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
     "name": "Attachment 20261203 02_제17회_DB보험금융공모전_공모요강(텍스트).docx",
-    "pages": 2,
-    "bytes": 114330,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "436bb0cf0b2c667e",
-    "at": "2026-12-05"
-   }
-  ],
-  "act-0nvy6k9": [
-   {
-    "file": "act-0nvy6k9/1-_교육부_12-04_금_석간_보도참고자료_국립특수교육원_국립특수교육원-네이버_커넥트재단_039_모두를_위한_.pdf",
-    "name": "[교육부 12-04(금) 석간 보도참고자료] (국립특수교육원) 국립특수교육원-네이버 커넥트재단 &#039;모두를 위한 인공지능&#039; 특수교육 발표회(세니마) 개최.hwpx",
-    "pages": 4,
-    "bytes": 349988,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "899e8a3a06dc4b50",
-    "at": "2026-12-05"
-   }
-  ],
-  "act-0vkythp": [
-   {
-    "file": "act-0vkythp/1-02_제17회_DB보험금융공모전_공모요강_텍스트_.pdf",
-    "name": "02 제17회 DB보험금융공모전 공모요강(텍스트).docx",
     "pages": 2,
     "bytes": 114330,
     "fonts": "ko-nanum-1",
@@ -1268,6 +1228,33 @@
     "mk": 4,
     "srcHash": "f21900864d0c153e",
     "at": "2026-12-30"
+   }
+  ],
+  "act-0zzjgjy": [
+   {
+    "file": "act-0zzjgjy/1-20261228_공고_2026부복수전공이수수기공모안내.pdf",
+    "name": "20261228_공고_2026부복수전공이수수기공모안내.hwpx",
+    "pages": 2,
+    "bytes": 159763,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "791ee688289f2847",
+    "at": "2026-12-31"
+   }
+  ],
+  "act-05d6l37": [
+   {
+    "file": "act-05d6l37/1-_첨부_이러닝_교육_안내_태성에스엔이.pdf",
+    "name": "[첨부] 이러닝 교육 안내_태성에스엔이.pdf",
+    "pages": 6,
+    "bytes": 3024440,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "89ce5e19afe5aaad",
+    "at": "2026-12-31"
    }
   ]
  },
