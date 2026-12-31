@@ -36,9 +36,10 @@
   "browserFails": 0
  },
  "건국대학교": {
-  "fails": 0,
+  "fails": 1,
   "lastOk": "2026-12-31",
-  "browserFails": 0
+  "browserFails": 1,
+  "browserWhy": "게시판을 열지 못함"
  },
  "동국대학교": {
   "fails": 0,
@@ -113,9 +114,10 @@
   "browserFails": 0
  },
  "서울교육대학교": {
-  "fails": 0,
+  "fails": 1,
   "lastOk": "2026-12-31",
-  "browserFails": 0
+  "browserFails": 1,
+  "browserWhy": "열렸지만 장학 공고 0건"
  },
  "한국방송통신대학교": {
   "fails": 0,

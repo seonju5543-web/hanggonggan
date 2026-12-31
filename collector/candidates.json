@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-31",
- "count": 1490,
+ "count": 1495,
  "items": [
   {
    "title": "공통 2027년 중국 산둥성 정부 우호도시 유학생 장학금 지원 대상자 모집 안내",
@@ -9,6 +9,15 @@
    "attachments": [],
    "deadlineHint": null,
    "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "[교외/신청]2027년도 선암장학재단 장학생 선발",
+   "url": "https://scholarship.uos.ac.kr/scholarship/notice/notice/view.do?brdDate=20261231&brdSeq=1&filSeq=&pageIndex=1&brdBbsseq=1&searchWrd=&searchCnd=1&identified=anonymous&",
+   "attachments": [],
+   "deadlineHint": "접수 기간 : ~2027.1.11.(월)까지(기간 엄수) 5. 신청서 접수 방법 : 6번의 제출서류를 장학팀 대표메일(scholarship@uo",
+   "school": "서울시립대학교",
    "campus": "",
    "foundAt": "2026-12-31"
   },
@@ -321,6 +330,15 @@
    "bodyDeadlineText": "[장학][학생지원팀] 2027 해외문화탐방 지원 장학금 장학대상자 신청 및 선발 안내(1/7~1/17) | 가톨릭대학교"
   },
   {
+   "title": "2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 봉사자(장학샘) 모집 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30476&pageNo=1",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
    "title": "2026학년도 2학기 국가장학금(Ⅰ유형) 및 중앙사랑 장학금 지급기준 안내",
    "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88(%E2%85%A0%EC%9C%A0%ED%98%95)%20%EB%B0%8F%20%EC%A4%91%EC%95%99%EC%82%AC%EB%9E%91%20%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%A7%80%EA%B8%89%EA%B8%B0%EC%A4%80%20%EC%95%88",
    "attachments": [
@@ -347,6 +365,40 @@
     {
      "name": "첨부파일",
      "url": "javascript:fileDown(this,'28668')"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "2027학년도 DB김준기문화재단 드림리더 장학생 선발 공고",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2027%ED%95%99%EB%85%84%EB%8F%84%20DB%EA%B9%80%EC%A4%80%EA%B8%B0%EB%AC%B8%ED%99%94%EC%9E%AC%EB%8B%A8%20%EB%93%9C%EB%A6%BC%EB%A6%AC%EB%8D%94%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%84%A0%EB%B0%9C%20%EA%B3%B5%EA%B3%A0",
+   "attachments": [
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28644')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28640')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28639')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28637')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28625')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28623')"
     }
    ],
    "deadlineHint": null,
@@ -439,6 +491,24 @@
    ],
    "deadlineHint": null,
    "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "[장학일정] 2027학년도 장학금 일정 안내(학부)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM1NzAlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "[장학일정] 2027학년도 장학금 일정 안내(학부)",
+   "url": "https://www.korea.ac.kr/ko/568/subview.do#n-%5B%EC%9E%A5%ED%95%99%EC%9D%BC%EC%A0%95%5D%202027%ED%95%99%EB%85%84%EB%8F%84%20%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%9D%BC%EC%A0%95%20%EC%95%88%EB%82%B4(%ED%95%99%EB%B6%80)",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "고려대학교",
    "campus": "",
    "foundAt": "2026-12-31"
   },
