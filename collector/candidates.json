@@ -1,8 +1,17 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-31",
- "count": 1482,
+ "count": 1484,
  "items": [
+  {
+   "title": "공통 2027년 중국 산둥성 정부 우호도시 유학생 장학금 지원 대상자 모집 안내",
+   "url": "https://news.khu.ac.kr/kor/user/bbs/BMSR00040/view.do?menuNo=200318&boardId=323927",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "경희대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
   {
    "title": "(~2027.01.03.) 2027년도 백암복지재단 주거지원장학생(특화형매입임대주택 입주자) 모집 안내",
    "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=451",
@@ -294,6 +303,40 @@
    "foundAt": "2026-12-31",
    "bodyDeadline": "2027-01-20",
    "bodyDeadlineText": "(~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내 – 서울대학교 학생처"
+  },
+  {
+   "title": "2026학년도 2학기 국가장학금(Ⅰ유형) 및 중앙사랑 장학금 지급기준 안내",
+   "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88(%E2%85%A0%EC%9C%A0%ED%98%95)%20%EB%B0%8F%20%EC%A4%91%EC%95%99%EC%82%AC%EB%9E%91%20%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%A7%80%EA%B8%89%EA%B8%B0%EC%A4%80%20%EC%95%88",
+   "attachments": [
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28591')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28687')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28683')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28677')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28674')"
+    },
+    {
+     "name": "첨부파일",
+     "url": "javascript:fileDown(this,'28668')"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
   },
   {
    "title": "[장학안내] 2026학년도 여수캠퍼스 청경나래 장학금 최종 선발자 공고",
