@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -1551,6 +1551,100 @@
      "role": "form",
      "formStart": "",
      "why": "학생이 작성해 제출하는 국가근로장학생 지원서 서식만 들어 있는 파일입니다."
+    }
+   ]
+  },
+  "auto-pnoticedoarticleno368877": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "elig-dgy9fd-1.pdf",
+     "attach": null,
+     "hash": "4e529234f3cd4473",
+     "role": "content",
+     "formStart": "",
+     "why": "재단의 장학생 모집요강으로 지원대상·금액·일정·신청서류·결격사유를 안내하는 읽는 글이며 서식은 포함되어 있지 않습니다."
+    }
+   ]
+  },
+  "auto-tegory1moddocumentuid457": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "form-1v70jr-2.docx",
+     "attach": "2.-2027년-봉앤설-선순환장학금-엘리멘탈-트랙-신규-지원서.docx",
+     "hash": "7804291c3bf8b699",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 엘리멘탈 트랙 신청서·자기소개서와 개인정보 동의서 서식만 들어 있습니다."
+    },
+    {
+     "file": "elig-1v70jr-1.pdf",
+     "attach": null,
+     "hash": "12043ffca60ebb53",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 대상·지원 내용·일정·제출서류·신청 방법을 담은 장학생 선발 공고문입니다."
+    }
+   ]
+  },
+  "auto-pnoticedoarticleno368890": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "form-1ew1hf-1.hwpx",
+     "attach": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발 공고.hwpx",
+     "hash": "b0abd728d6ad8639",
+     "role": "content",
+     "formStart": "",
+     "why": "대구광역시 수성구의 추천 대상자 선발 공고문으로 자격·서류·제출방법 등 읽는 글만 담고 있습니다."
+    },
+    {
+     "file": "form-1ew1hf-2.hwpx",
+     "attach": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+     "hash": "40e43c318e0dcbfd",
+     "role": "form",
+     "formStart": "",
+     "why": "신청서, 개인정보 수집·이용 및 제공 동의서, 자기소개서 등 학생이 직접 작성하는 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-tegory1moddocumentuid458": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "elig-4pbdyl-1.pdf",
+     "attach": null,
+     "hash": "e4d39a4aa0d5662a",
+     "role": "content",
+     "formStart": "",
+     "why": "재단의 생활비 장학생 모집 공고문과 FAQ로 이루어진 읽는 글이며 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "auto-pnoticedoarticleno368899": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "elig-goehjz-1.pdf",
+     "attach": null,
+     "hash": "e63657483a37b9b2",
+     "role": "content",
+     "formStart": "",
+     "why": "2027-2028 헝가리 정부초청 장학생 모집요강으로 자격·금액·지원방법·제출서류를 안내하는 읽는 글입니다."
+    }
+   ]
+  },
+  "auto-pnoticedoarticleno368912": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "elig-1ag93d-1.pdf",
+     "attach": null,
+     "hash": "27fb154bee1d57f2",
+     "role": "content",
+     "formStart": "",
+     "why": "지원 자격·지원 내용·일정·제출서류·유의사항을 담은 선발 요강 공고문입니다."
     }
    ]
   }

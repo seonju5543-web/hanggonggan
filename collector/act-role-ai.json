@@ -21,19 +21,6 @@
     }
    ]
   },
-  "act-1fixowq": {
-   "at": "2026-12-04",
-   "docs": [
-    {
-     "file": "text-a2bbbc2200abacf9",
-     "attach": null,
-     "hash": "a2bbbc2200abacf9",
-     "role": "content",
-     "formStart": "",
-     "why": "모집 대상·활동 내용·혜택·신청 방법·선발 일정이 담긴 모집 포스터로, 학생이 채워 내는 서식이 없습니다."
-    }
-   ]
-  },
   "act-0kluk68": {
    "at": "2026-12-05",
    "docs": [
@@ -102,27 +89,6 @@
      "role": "form",
      "formStart": "",
      "why": "참가신청서·소감문 양식·개인정보 동의서 등 학생이 채워 내는 서식만 들어 있습니다."
-    }
-   ]
-  },
-  "act-0jru7cg": {
-   "at": "2026-12-05",
-   "docs": [
-    {
-     "file": "text-0675971b97c2cfbb",
-     "attach": null,
-     "hash": "0675971b97c2cfbb",
-     "role": "content",
-     "formStart": "",
-     "why": "모집대상·기간·혜택·신청방법을 담은 특강 안내 포스터입니다."
-    },
-    {
-     "file": "form-ktovg1-1.hwp",
-     "attach": "Attachment ABAP특강_참가_지원서_양식 (1).hwp",
-     "hash": "4d62107efe292b47",
-     "role": "form",
-     "formStart": "",
-     "why": "학생이 직접 채워 제출하는 특강 참가 지원서 양식만 들어 있습니다."
     }
    ]
   },
@@ -1903,7 +1869,41 @@
      "why": "학생이 작성해 내는 참가신청서 및 동의서와 공모지원서 서식만 들어 있습니다."
     }
    ]
+  },
+  "act-0q6ddex": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "text-e3f714a5df5cea68",
+     "attach": "붙임1. 모집공고문_2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 멘토 모집 안내.pdf",
+     "hash": "e3f714a5df5cea68",
+     "role": "content",
+     "formStart": "",
+     "why": "현대점프스쿨 14기 장학샘 모집 대상·혜택·제출서류·선발 일정·유의사항을 담은 모집 공고문으로, 학생이 채우는 서식은 없습니다."
+    }
+   ]
+  },
+  "act-1emduvq": {
+   "at": "2027-01-01",
+   "docs": [
+    {
+     "file": "text-8ca37edf80931cbc",
+     "attach": null,
+     "hash": "8ca37edf80931cbc",
+     "role": "content",
+     "formStart": "",
+     "why": "릴레이 세미나 전체 일정·장소·참석 대상·신청 방법을 담은 안내 그림이다."
+    },
+    {
+     "file": "text-e557be10037de248",
+     "attach": null,
+     "hash": "e557be10037de248",
+     "role": "content",
+     "formStart": "",
+     "why": "같은 세미나 시리즈 제6회차의 개요와 세부 프로그램을 담은 안내 그림이다."
+    }
+   ]
   }
  },
- "updatedAt": "2026-12-31"
+ "updatedAt": "2027-01-01"
 }
