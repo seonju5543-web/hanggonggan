@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -25,28 +25,6 @@
     "at": "2026-11-11"
    }
   ],
-  "auto-amepagescholarshipnotice-0d1tyil": [
-   {
-    "file": "auto-amepagescholarshipnotice-0d1tyil/1-_양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf",
-    "name": "[양식]삼성꿈장학재단 글로벌 희망장학 신청서(학부).hwp",
-    "pages": 9,
-    "bytes": 411574,
-    "srcBytes": 93696,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-14"
-   },
-   {
-    "file": "auto-amepagescholarshipnotice-0d1tyil/2-첨부2-1._양식_삼성꿈장학재단_글로벌_희망장학_신청서_학부_.pdf",
-    "name": "첨부2-1.[양식]삼성꿈장학재단 글로벌 희망장학 신청서(학부).hwp",
-    "pages": 9,
-    "bytes": 411574,
-    "srcBytes": 84480,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-19"
-   }
-  ],
   "auto-skor478127125artclviewdo": [
    {
     "file": "auto-skor478127125artclviewdo/1-장학금_신청서_장사관_릴레이쉽_.pdf",
@@ -59,18 +37,6 @@
     "at": "2026-11-17"
    }
   ],
-  "auto-15nttno171952searchctgry": [
-   {
-    "file": "auto-15nttno171952searchctgry/1-2027-1학기_교내_복지_특별_법정_장학금_신청서_서식.pdf",
-    "name": "2027-1학기 교내(복지·특별·법정)장학금 신청서 서식.hwp",
-    "pages": 4,
-    "bytes": 121204,
-    "srcBytes": 92672,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-11-28"
-   }
-  ],
   "auto-jukr145237588artclviewdo": [
    {
     "file": "auto-jukr145237588artclviewdo/1-2026-동계방학_교내근로_지원서.pdf",
@@ -81,18 +47,6 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-01"
-   }
-  ],
-  "auto-oardid323693menuno200318": [
-   {
-    "file": "auto-oardid323693menuno200318/1-2026-2학기_스타트업_장학_신청서.pdf",
-    "name": "2026-2학기 스타트업 장학 신청서.hwp",
-    "pages": 2,
-    "bytes": 152818,
-    "srcBytes": 61952,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-03"
    }
   ],
   "auto-2bnum57138cate0qidx57138": [
@@ -114,18 +68,6 @@
     "pages": 5,
     "bytes": 119069,
     "srcBytes": 40324,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-05"
-   }
-  ],
-  "act-0jru7cg": [
-   {
-    "file": "act-0jru7cg/1-Attachment_ABAP특강_참가_지원서_양식_1_.pdf",
-    "name": "Attachment ABAP특강_참가_지원서_양식 (1).hwp",
-    "pages": 1,
-    "bytes": 87805,
-    "srcBytes": 115200,
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-05"
@@ -491,50 +433,6 @@
     "at": "2026-12-30"
    }
   ],
-  "act-1ua6elp": [
-   {
-    "file": "act-1ua6elp/1-_국립대학육성사업_2026학년도_제3회_진로심리상담실_프로그램_참여_수기_공모전_안내문_및_제출_양식.pdf",
-    "name": "[국립대학육성사업] 2026학년도 제3회 진로심리상담실 프로그램 참여 수기 공모전 안내문 및 제출 양식.docx",
-    "pages": 7,
-    "bytes": 304652,
-    "srcBytes": 30182,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-31"
-   },
-   {
-    "file": "act-1ua6elp/2-_국립대학육성사업_2026학년도_제3회_진로심리상담실_프로그램_참여_수기_공모전_안내문_및_제출_양식.pdf",
-    "name": "[국립대학육성사업] 2026학년도 제3회 진로심리상담실 프로그램 참여 수기 공모전 안내문 및 제출 양식.hwp",
-    "pages": 7,
-    "bytes": 296171,
-    "srcBytes": 80384,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-31"
-   }
-  ],
-  "act-10dnx3g": [
-   {
-    "file": "act-10dnx3g/1-국립대학육성사업_방송대_진로_경력개발_사례_공모전_안내문_및_제출_양식.pdf",
-    "name": "국립대학육성사업_방송대_진로_경력개발_사례_공모전_안내문_및_제출_양식.docx",
-    "pages": 8,
-    "bytes": 364670,
-    "srcBytes": 34406,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-31"
-   },
-   {
-    "file": "act-10dnx3g/2-국립대학육성사업_방송대_진로_경력개발_사례_공모전_안내문_및_제출_양식.pdf",
-    "name": "국립대학육성사업_방송대_진로_경력개발_사례_공모전_안내문_및_제출_양식.hwp",
-    "pages": 8,
-    "bytes": 314164,
-    "srcBytes": 147456,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2026-12-31"
-   }
-  ],
   "act-0zzjgjy": [
    {
     "file": "act-0zzjgjy/1-20261228_서식_2026부복수전공이수수기공모_제출양식.pdf",
@@ -545,6 +443,30 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-31"
+   }
+  ],
+  "auto-pnoticedoarticleno368890": [
+   {
+    "file": "auto-pnoticedoarticleno368890/1-중국_산둥성_정부_우호도시_유학생_장학금_지원_추천자_선발_작성서식_.pdf",
+    "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+    "pages": 5,
+    "bytes": 195625,
+    "srcBytes": 64938,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-01"
+   }
+  ],
+  "auto-tegory1moddocumentuid457": [
+   {
+    "file": "auto-tegory1moddocumentuid457/1-2.-2027년-봉앤설-선순환장학금-엘리멘탈-트랙-신규-지원서.pdf",
+    "name": "2.-2027년-봉앤설-선순환장학금-엘리멘탈-트랙-신규-지원서.docx",
+    "pages": 6,
+    "bytes": 201319,
+    "srcBytes": 46946,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-01"
    }
   ]
  },
@@ -567,13 +489,8 @@
   "auto-amepagescholarshipnotice-08me3t9": {
    "자소서양식.hwp": "form"
   },
-  "act-1ua6elp": {
-   "[국립대학육성사업] 2026학년도 제3회 진로심리상담실 프로그램 참여 수기 공모전 안내문 및 제출 양식.docx": "form",
-   "[국립대학육성사업] 2026학년도 제3회 진로심리상담실 프로그램 참여 수기 공모전 안내문 및 제출 양식.hwp": "form"
-  },
-  "act-10dnx3g": {
-   "국립대학육성사업_방송대_진로_경력개발_사례_공모전_안내문_및_제출_양식.docx": "form",
-   "국립대학육성사업_방송대_진로_경력개발_사례_공모전_안내문_및_제출_양식.hwp": "form"
+  "auto-pnoticedoarticleno368890": {
+   "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx": "form"
   },
   "act-0zzjgjy": {
    "20261228_서식_2026부복수전공이수수기공모_제출양식.hwpx": "form"
