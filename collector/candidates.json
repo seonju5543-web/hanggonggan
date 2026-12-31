@@ -1,7 +1,7 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
  "updatedAt": "2026-12-31",
- "count": 1484,
+ "count": 1490,
  "items": [
   {
    "title": "공통 2027년 중국 산둥성 정부 우호도시 유학생 장학금 지원 대상자 모집 안내",
@@ -305,6 +305,22 @@
    "bodyDeadlineText": "(~2027.01.20.) 2027년 종근당고촌재단 생활비 장학생 모집 안내 – 서울대학교 학생처"
   },
   {
+   "title": "[학생지원팀] 2027 해외문화탐방 지원 장학금 장학대상자 신청 및 선발 안내(1/7~1/17)",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279302&article.offset=0&articleLimit=10&srCategoryId=22",
+   "attachments": [
+    {
+     "name": "개인정보수집이용 동의서(2027 해외문화탐방).hwp",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=279302&attachNo=228843"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2027.01.07.(목) ~ 01.17.(일)까지 나. 신청방법 구분 신청방법 학생 개인 ① <2027년 해외문화탐방 신청 구글폼",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "foundAt": "2026-12-31",
+   "bodyDeadline": "2027-01-17",
+   "bodyDeadlineText": "[장학][학생지원팀] 2027 해외문화탐방 지원 장학금 장학대상자 신청 및 선발 안내(1/7~1/17) | 가톨릭대학교"
+  },
+  {
    "title": "2026학년도 2학기 국가장학금(Ⅰ유형) 및 중앙사랑 장학금 지급기준 안내",
    "url": "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5&pageNo=2#n-2026%ED%95%99%EB%85%84%EB%8F%84%202%ED%95%99%EA%B8%B0%20%EA%B5%AD%EA%B0%80%EC%9E%A5%ED%95%99%EA%B8%88(%E2%85%A0%EC%9C%A0%ED%98%95)%20%EB%B0%8F%20%EC%A4%91%EC%95%99%EC%82%AC%EB%9E%91%20%EC%9E%A5%ED%95%99%EA%B8%88%20%EC%A7%80%EA%B8%89%EA%B8%B0%EC%A4%80%20%EC%95%88",
    "attachments": [
@@ -339,6 +355,76 @@
    "foundAt": "2026-12-31"
   },
   {
+   "title": "[학부] 2027 대은강완석장학재단 장학금 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368877&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "선발요강.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368877&attachNo=354610"
+    }
+   ],
+   "deadlineHint": "신청기한 : 2027. 1. 6( 수 ) 12:00 5. 신청방법 : 유레카시스템에서온라인 신청 및 구비서류 업로드 ( 붙임 선발요강 5. 신청",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31",
+   "bodyDeadline": "2027-01-06",
+   "bodyDeadlineText": "2027.01.06"
+  },
+  {
+   "title": "[학부]2027 중국 산둥성 정부 우호도시 유학생 장학금 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368890&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발 공고.hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368890&attachNo=354626"
+    },
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368890&attachNo=354627"
+    }
+   ],
+   "deadlineHint": "접수기간: 2026. 12. 30.(수) ~ 1. 12.(화) / 14일간 □ 지원자격: 연령 요건을 충족하고, 거주 또는 대학 요건 중 1개",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31",
+   "bodyDeadline": "2027-01-12",
+   "bodyDeadlineText": "2027.01.12"
+  },
+  {
+   "title": "[학부] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368899&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임 1) 2027-2028 헝가리 정부초청 장학생 모집요강_한국 지원자 안내(수정)_접.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368899&attachNo=354641"
+    },
+    {
+     "name": "(붙임 2) Stipendium Hungaricum 지원자 안내자료(수정).zip",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368899&attachNo=354642"
+    }
+   ],
+   "deadlineHint": "마감: 2027.2.1.(월) 14:00까지 (중앙유럽표준시 기준) ※ 기존 마감일(2027.1.15.)에서 연장 3) 공식 홈페이지(stipe",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31",
+   "bodyDeadline": "2027-02-01",
+   "bodyDeadlineText": "2027.02.01"
+  },
+  {
+   "title": "[학부] 2027학년도 신입생 MBK장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368912&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년도 MBK장학생 선발 요강.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368912&attachNo=354663"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
    "title": "[장학안내] 2026학년도 여수캠퍼스 청경나래 장학금 최종 선발자 공고",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71460&cate=8",
    "attachments": [
@@ -353,6 +439,28 @@
    ],
    "deadlineHint": null,
    "school": "전남대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "2026학년도 산업디자인학과 학업 우수자 해외 탐방 장학생 최종 합격자 공지",
+   "url": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899368&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "attachments": [
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "서울과학기술대학교",
    "campus": "",
    "foundAt": "2026-12-31"
   },

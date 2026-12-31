@@ -3,6 +3,70 @@
  "updatedAt": "2026-12-31",
  "items": [
   {
+   "title": "[학부] 2027학년도 신입생 MBK장학생 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368912&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년도 MBK장학생 선발 요강.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368912&attachNo=354663"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "[학부] 2027-2028 헝가리 정부초청 장학생(Stipendium Hungaricum) 선발 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368899&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(붙임 1) 2027-2028 헝가리 정부초청 장학생 모집요강_한국 지원자 안내(수정)_접.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368899&attachNo=354641"
+    },
+    {
+     "name": "(붙임 2) Stipendium Hungaricum 지원자 안내자료(수정).zip",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368899&attachNo=354642"
+    }
+   ],
+   "deadlineHint": "마감: 2027.2.1.(월) 14:00까지 (중앙유럽표준시 기준) ※ 기존 마감일(2027.1.15.)에서 연장 3) 공식 홈페이지(stipe",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "[학부]2027 중국 산둥성 정부 우호도시 유학생 장학금 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368890&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발 공고.hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368890&attachNo=354626"
+    },
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368890&attachNo=354627"
+    }
+   ],
+   "deadlineHint": "접수기간: 2026. 12. 30.(수) ~ 1. 12.(화) / 14일간 □ 지원자격: 연령 요건을 충족하고, 거주 또는 대학 요건 중 1개",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "[학부] 2027 대은강완석장학재단 장학금 신청 안내",
+   "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368877&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "선발요강.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368877&attachNo=354610"
+    }
+   ],
+   "deadlineHint": "신청기한 : 2027. 1. 6( 수 ) 12:00 5. 신청방법 : 유레카시스템에서온라인 신청 및 구비서류 업로드 ( 붙임 선발요강 5. 신청",
+   "school": "이화여자대학교",
+   "campus": "",
+   "foundAt": "2026-12-31"
+  },
+  {
    "title": "[학부] 제31회 (재)부산진구장학회 일반장학생 선발 안내",
    "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368856&article.offset=0&articleLimit=10",
    "attachments": [
