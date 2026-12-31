@@ -6059,7 +6059,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2700781001",
    "org": "제주도여약사회",
    "name": "장학생",
@@ -6069,7 +6069,9 @@
    "cards": 4,
    "dir": "insta/pub/2700781001",
    "at": "2026-12-05",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-31"
   },
   {
    "status": "prepared",
@@ -6156,7 +6158,7 @@
    "dates": "absolute"
   },
   {
-   "status": "prepared",
+   "status": "expired",
    "code": "2701094001",
    "org": "광혜원면장학회",
    "name": "장학생",
@@ -6166,7 +6168,9 @@
    "cards": 5,
    "dir": "insta/pub/2701094001",
    "at": "2026-12-08",
-   "dates": "absolute"
+   "dates": "absolute",
+   "expiredFrom": "prepared",
+   "expiredAt": "2026-12-31"
   },
   {
    "status": "prepared",
