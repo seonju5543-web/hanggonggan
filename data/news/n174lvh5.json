@@ -1,7 +1,17 @@
 {
  "school": "가톨릭대학교",
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "items": [
+  {
+   "title": "[학사행정팀] 2026-2학기 정기 수업평가 결과 공개 안내",
+   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279300&article.offset=0&articleLimit=10",
+   "postedAt": "2026-12-31",
+   "school": "가톨릭대학교",
+   "campus": "",
+   "src": "5d85d287",
+   "foundAt": "2026-12-31",
+   "desc": "2026-2학기 정기 수업평가 결과를 다음과 같이 공개하오니, 학생 여러분들께서는 참고하시기 바랍니다."
+  },
   {
    "title": "[학사행정팀] 2027년 2월 졸업대상자 졸업성적 확인안내",
    "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279267&article.offset=0&articleLimit=10",
@@ -419,18 +429,6 @@
    "campus": "",
    "src": "5d85d287",
    "foundAt": "2026-12-04"
-  },
-  {
-   "title": "[예술미디어융합학과] 제3회 Art & Media Festival 개최 안내 (12.7.~12.8.)",
-   "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=278481&article.offset=0&articleLimit=10",
-   "postedAt": "2026-12-03",
-   "kind": "행사",
-   "school": "가톨릭대학교",
-   "campus": "",
-   "src": "5d85d287",
-   "foundAt": "2026-12-04",
-   "thumb": "data/news/img/01b0ba8f8164a0d5.webp",
-   "desc": "예술미디어융합학과에서는 학부·대학원생들의 수업 성과를 전시하고 공유하는 「제3회 Art & Media Festival」을 개최합니다."
   }
  ]
 }

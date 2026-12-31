@@ -1,7 +1,30 @@
 {
  "school": "경북대학교",
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "items": [
+  {
+   "title": "2027학년도 1학기 복학 및 휴학 신청 안내",
+   "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/stdViewBtin.action?search_type=&search_text=&popupDeco=&note_div=top&bltn_no=11798682890523&menu_idx=42&bbs_cde=stu_812",
+   "postedAt": "2026-12-31",
+   "postId": "11798682890523",
+   "kind": "학사",
+   "school": "경북대학교",
+   "campus": "",
+   "src": "c12a564f",
+   "foundAt": "2026-12-31"
+  },
+  {
+   "title": "2027년 2월 졸업예정자의 학사학위취득 유예 선발 안내",
+   "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/stdViewBtin.action?search_type=&search_text=&popupDeco=&note_div=top&bltn_no=11798680360520&menu_idx=42&bbs_cde=stu_812",
+   "postedAt": "2026-12-31",
+   "postId": "11798680360520",
+   "kind": "학사",
+   "school": "경북대학교",
+   "campus": "",
+   "src": "c12a564f",
+   "foundAt": "2026-12-31",
+   "desc": "2027년 2월 졸업예정자를 대상으로 학사학위취득의 유예 선발 내용을 아래와 같이 안내하오니, 신청을 희망하는 학생은 신청 기간 및 방법 등을 숙지하여 기한 내 신청하시기 바랍니다."
+  },
   {
    "title": "2027학년도 1학기 (통합)연계과정 선발자 확정 안내",
    "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/stdViewBtin.action?search_type=&search_text=&popupDeco=&note_div=top&bltn_no=11798529562316&menu_idx=42&bbs_cde=stu_812",

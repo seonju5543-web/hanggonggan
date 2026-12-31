@@ -1,7 +1,17 @@
 {
  "school": "서울교육대학교",
- "updatedAt": "2026-12-30",
+ "updatedAt": "2026-12-31",
  "items": [
+  {
+   "title": "2026년 서울교육대학교 자체평가보고서",
+   "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56333",
+   "postedAt": "2026-12-31",
+   "postId": "56333",
+   "school": "서울교육대학교",
+   "campus": "",
+   "src": "4d730c6c",
+   "foundAt": "2026-12-31"
+  },
   {
    "title": "[공사 안내] 정·후문 주차관제 시스템 교체 공사(12. 28. ~ 30.)",
    "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttInfo.do?mi=1309&bbsId=1082&nttSn=56286",
