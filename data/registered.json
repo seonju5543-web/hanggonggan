@@ -34028,6 +34028,452 @@
    "amountFrom": "공고 원문",
    "sameAs": "우양재단",
    "sameAsFrom": "자동"
+  },
+  {
+   "id": "auto-krbbskr846635artclviewdo",
+   "name": "[학부-교외장학] 2027년도 이한열장학생 모집 안내",
+   "boardTitle": "[학부-교외장학] 2027년도 이한열장학생 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「교외장학」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "150만원",
+   "amountValue": 1500000,
+   "deadline": "2027-01-10",
+   "deadlineFrom": "공고 원문 · 가. 신청 기간 : 2026년 12월 28일(월) ~ 2027년 1월 10일(일) 자정까지",
+   "period": "접수 ~2027-01-10",
+   "summary": "인하대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "인하대학교"
+   },
+   "documents": [
+    "장학금 신청서",
+    "장학생 추천서",
+    "재학증명서 각 1통 (1차 서류심사 합격자에 한함, 면접 시 제출)"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [],
+   "sourceUrl": "https://www.inha.ac.kr/bbs/kr/8/46635/artclView.do",
+   "sourceKind": "auto",
+   "openDate": "2026-12-28",
+   "announceDate": "2027-01-19",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "가. 지급대상 : 전국 전문대, 4년제 대학(정규 및 비정규) 재학생",
+    "(2027년 1학기 입학생, 복학예정자 지원 가능, 타장학금과 중복수혜 가능)",
+    "나. 장학생 선정 기준",
+    "1) 이한열 정신을 이어받아 활동하는 자",
+    "2) 우리 사회의 민주화를 위해 기여한 자의 가족",
+    "3) 어려운 조건 속에서 학업을 이어가고자 하는 자"
+   ],
+   "excerpts": [
+    "2. 장학금액 : 각 150만 원",
+    "4. 선발 방법 : 온라인 신청(서류 접수) → 서류심사 결과 발표 → 면접 → 최종 선정자 발표 → 오리엔테이션 및 장학금 수여식",
+    "가. 신청 기간 : 2026년 12월 28일(월) ~ 2027년 1월 10일(일) 자정까지",
+    "나. 서류심사 결과 발표 : 2027년 1월 19일(화)",
+    "5. 제출서류(이한열기념사업회 홈페이지 장학금신청 게시판에 첨부된 링크 확인 >> 클릭 <<)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1500000,
+    "ratio": 0,
+    "min": 1500000,
+    "max": 1500000,
+    "raw": "2. 장학금액 : 각 150만 원"
+   },
+   "amountFrom": "공고 원문",
+   "exclusivity": {
+    "kind": "allowed",
+    "scope": "external",
+    "raw": "(2027년 1학기 입학생, 복학예정자 지원 가능, 타장학금과 중복수혜 가능)"
+   },
+   "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-krbbskr846634artclviewdo",
+   "name": "[학부·대학원-교외장학] 2027학년도 인천국제공항공사 대학생 교육봉사단 '인천공항 가치점프' 7기 장학생 모집 안내",
+   "boardTitle": "[학부·대학원-교외장학] 2027학년도 인천국제공항공사 대학생 교육봉사단 '인천공항 가치점프' 7기 장학생 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「교외장학」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "300만원",
+   "amountValue": 3000000,
+   "deadline": "2027-01-07",
+   "deadlineFrom": "공고 원문 · 가. 서류 접수 : 2026년 12월 24일(목) ~ 2027년 1월 7일(목) 23:59",
+   "period": "접수 ~2027-01-07",
+   "summary": "인하대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "인하대학교"
+   },
+   "documents": [
+    "면접심사 시 제출 : 재학증명서(또는 휴학증명서)",
+    "내용 : 다음 학기에 졸업하지 않음을 확인할 수 있는 2027학년도 1학기 재학증명서 또는 휴학증명서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "붙임 2. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집 포스터.pdf",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42125/download.do"
+    },
+    {
+     "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42126/download.do"
+    }
+   ],
+   "sourceUrl": "https://www.inha.ac.kr/bbs/kr/8/46634/artclView.do",
+   "sourceKind": "auto",
+   "openDate": "2026-12-24",
+   "announceDate": "2027-01-19",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "3. 자격 기준",
+    "가. 모집 대상 : 인천·경기 지역에서 10개월간 꾸준히 활동할 수 있는 대학(원) 재학생 (휴학생, 외국 국적 대학(원)생 지원 가능)",
+    "※ 2027년 1학기 기준 잔여 학기가 2학기 이상인 자만 지원 가능",
+    "※ 졸업예정자 지원 불가",
+    "나. 『인천공항 가치점프』 장학샘 인재상",
+    "1) 이주배경 등 다양한 배경의 청소년을 이해하고 존중하는 자",
+    "2) 활동 기간(2027년 3월 ~ 12월) 동안 책임감을 갖고 안정적으로 활동할 수 있는 자",
+    "3) 자신의 재능을 나누며 함께 성장하는 경험을 소중히 여기는 자",
+    "4) 역량 강화 교육, 임직원 멘토링 등 「인천공항 가치점프」 프로그램에 적극적으로 참여할 의지가 있는 자"
+   ],
+   "excerpts": [
+    "2. 장학금액 : 연간 300만원(장학금 250만원 + 활동 지원금 50만원, 분할 지급)",
+    "4. 선발 방법 : 온라인 접수 → 서류 심사 결과 발표 → 면접 심사 → 최종 발표 → 발대식 및 사전 교육",
+    "나. 서류 심사 결과 발표 : 2027년 1월 19일(화)",
+    "8. 접수처 : 온라인 접수 (www.value-jump.org)",
+    "가. 프로그램 및 활동 문의 : 070-4241-0501 (평일 10:00~18:00)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 3000000,
+    "ratio": 0,
+    "min": 3000000,
+    "max": 3000000,
+    "raw": "2. 장학금액 : 연간 300만원(장학금 250만원 + 활동 지원금 50만원, 분할 지급) ※ 활동을 중도에 포기하거나 불성실하게 참여하면 장학금 지급이 취소될 수 있음 가. 인천국제공항공사 장학 증서 및 수료증 수여 ※ 활동 우수자에게는 표창장 및 특전 수여 나. 진로/취업 멘토링(온·오프라인) : 인천국제공항공사 임직원과 점프 사회인 멘토로 구성된 멘토"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-278bnum5233cate0qidx5233",
+   "name": "(통정시 신청, 2026. 12. 30.~2027.1. 13.) 2027. 1학기 어의 및 가족장학금 신청 안내",
+   "boardTitle": "(통정시 신청, 2026. 12. 30.~2027.1. 13.) 2027. 1학기 어의 및 가족장학금 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-13",
+   "deadlineFrom": "공고 원문 · (통정시 신청, 2026. 12. 30.~2027.1. 13.) 2027. 1학기 어의 및 가족장학금 신청 안내",
+   "period": "접수 ~2027-01-13",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울과학기술대학교"
+   },
+   "documents": [
+    "국민기초생활수급자 증명서",
+    "시설발급 재원 증명서 1부(복지시설 기수용자)",
+    "제적등본 1부(소년·소녀가정)",
+    "가족관계증명서 1부(소년·소녀가정)",
+    "장애인증명서 1부(본인, 부모 공통)",
+    "가족관계증명서 1부(부모 장애 인 경우)"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "(붙임1) 2027학년도 1학기 어의장학생 선발 안내문.hwpx",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=9580BD0772BB42E29882B77730E24159_.hwpx&ogrfname=%28%EB%B6%99%EC%9E%841%29+2027%ED%95%99%EB%85%84%EB%8F%84+1%ED%95%99%EA%B8%B0+%EC%96%B4%EC%9D%98%EC%9E%A5%ED%95%99%EC%83%9D+%EC%84%A0%EB%B0%9C+%EC%95%88%EB%82%B4%EB%AC%B8.hwpx"
+    },
+    {
+     "name": "(붙임2) 어의장학금 신청 매뉴얼.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=D5C89D3A25D64497ABBB6B6507067EB6_.pdf&ogrfname=%28%EB%B6%99%EC%9E%842%29+%EC%96%B4%EC%9D%98%EC%9E%A5%ED%95%99%EA%B8%88+%EC%8B%A0%EC%B2%AD+%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
+    },
+    {
+     "name": "(붙임3) 2027학년도 1학기 Seoultech 가족장학금 선발 안내문.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=0E2DFF71A4AD4F3EB8841731631AE839_.hwp&ogrfname=%28%EB%B6%99%EC%9E%843%29+2027%ED%95%99%EB%85%84%EB%8F%84+1%ED%95%99%EA%B8%B0+Seoultech+%EA%B0%80%EC%A1%B1%EC%9E%A5%ED%95%99%EA%B8%88+%EC%84%A0%EB%B0%9C+%EC%95%88%EB%82%B4%EB%AC%B8.hwp"
+    },
+    {
+     "name": "(붙임4) Seoultech 가족장학금 신청 매뉴얼.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=4BBB7E2C96C043279EE5557C6FA19FF7_.pdf&ogrfname=%28%EB%B6%99%EC%9E%844%29+Seoultech+%EA%B0%80%EC%A1%B1%EC%9E%A5%ED%95%99%EA%B8%88+%EC%8B%A0%EC%B2%AD+%EB%A7%A4%EB%89%B4%EC%96%BC.pdf"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899278&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "sourceKind": "auto",
+   "openDate": "2026-12-30",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "가. 신청자격: 본교(대학원, 박사과정 포함)에 동시 재학하고 있는 2명 이상의 부부/부자/모자/형제/자매/남매 중 1학년 학부생 1명"
+   ],
+   "excerpts": [
+    "가. 신청기간 : 2026.12.30.(수 ) ~ 2027.1.13.(수)",
+    "나.신청기간: 2026.12.30.(수) ~ 2027.1.13.(수)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-288bnum5233cate0qidx5233",
+   "name": "(홍보) 인천공항 가치점프 7기 장학생 모집 안내(~2027/1/7(목)까지)",
+   "boardTitle": "(홍보) 인천공항 가치점프 7기 장학생 모집 안내(~2027/1/7(목)까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-07",
+   "deadlineFrom": "게시판 요약 · ~2027/1/7",
+   "period": "접수 ~2027-01-07",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울과학기술대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "붙임 2. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집 포스터.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=3530D1170BA442789BAB4E7414A371EF_.pdf&ogrfname=%EB%B6%99%EC%9E%84+2.+%E3%80%8E%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD+%EA%B0%80%EC%B9%98%EC%A0%90%ED%94%84%E3%80%8F+7%EA%B8%B0+%EB%8C%80%ED%95%99%EC%83%9D+%EA%B5%90%EC%9C%A1%EB%B4%89%EC%82%AC%EC%9E%90+%EB%AA%A8%EC%A7%91+%ED%8F%AC%EC%8A%A4%ED%84%B0.pdf"
+    },
+    {
+     "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=C00E696380F3435BA3FDD015289885C7_.pdf&ogrfname=%EB%B6%99%EC%9E%84+1.+%E3%80%8E%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%AD+%EA%B0%80%EC%B9%98%EC%A0%90%ED%94%84%E3%80%8F+7%EA%B8%B0+%EB%8C%80%ED%95%99%EC%83%9D+%EA%B5%90%EC%9C%A1%EB%B4%89%EC%82%AC%EC%9E%90+%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899288&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-284bnum5233cate0qidx5233",
+   "name": "(홍보) 2027 우양재단 마루•나래•다솜 신규 장학생 모집 안내(~2027/1/15(금)까지)",
+   "boardTitle": "(홍보) 2027 우양재단 마루•나래•다솜 신규 장학생 모집 안내(~2027/1/15(금)까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-15",
+   "deadlineFrom": "게시판 요약 · ~2027/1/15",
+   "period": "접수 ~2027-01-15",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울과학기술대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=2A45ABD1A9CF4A9795DE474BA76A4969_.hwp&ogrfname=%5B%EB%B6%99%EC%9E%842-1%5D+2027%EB%85%84+%EB%A7%88%EB%A3%A8+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=1CCC3639D58B43F9A767B4EE8197894B_.hwp&ogrfname=%5B%EB%B6%99%EC%9E%842-3%5D+2027%EB%85%84+%EB%8B%A4%EC%86%9C+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=CCC5FACFA3CB43E694E74C8C99B02AC5_.hwp&ogrfname=%5B%EB%B6%99%EC%9E%842-2%5D+2027%EB%85%84+%EB%82%98%EB%9E%98+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899284&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-282bnum5233cate0qidx5233",
+   "name": "(홍보) 2027년 종근당고촌재단 생활비 및 무상기숙사 장학생 선발 모집 공고(~2027/1/20(수)까지)",
+   "boardTitle": "(홍보) 2027년 종근당고촌재단 생활비 및 무상기숙사 장학생 선발 모집 공고(~2027/1/20(수)까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-20",
+   "deadlineFrom": "게시판 요약 · ~2027/1/20",
+   "period": "접수 ~2027-01-20",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울과학기술대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "1. 2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=1D6098B513B54902BAA47529330A6922_.pdf&ogrfname=1.+2027%EB%85%84+%EC%A2%85%EA%B7%BC%EB%8B%B9%EA%B3%A0%EC%B4%8C%EC%9E%AC%EB%8B%A8+%EC%83%9D%ED%99%9C%EB%B9%84+%EC%9E%A5%ED%95%99%EC%83%9D+%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0+%EB%B0%8F+FAQ.pdf"
+    },
+    {
+     "name": "2. 2027년 종근당고촌학사 신규 입사생 모집공고 및 FAQ.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=4AE1C36C7475432FB8BD6CAE3166CDAA_.pdf&ogrfname=2.+2027%EB%85%84+%EC%A2%85%EA%B7%BC%EB%8B%B9%EA%B3%A0%EC%B4%8C%ED%95%99%EC%82%AC+%EC%8B%A0%EA%B7%9C+%EC%9E%85%EC%82%AC%EC%83%9D+%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0+%EB%B0%8F+FAQ.pdf"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899282&qidx=5233&cate=0&allboard=true&nowpage=1",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-730bnum5233cate0qidx5233",
+   "name": "(홍보) 사회복지법인 백암복지재단 2027년 주거지원장학생 모집 공고(~2027/1/3(일)까지)",
+   "boardTitle": "(홍보) 사회복지법인 백암복지재단 2027년 주거지원장학생 모집 공고(~2027/1/3(일)까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「법인」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-03",
+   "deadlineFrom": "게시판 요약 · ~2027/1/3",
+   "period": "접수 ~2027-01-03",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울과학기술대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "[붙임1] 특화형 매입임대주택(청년) 입주자 모집공고_백암복지재단.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=15DF5A668DBB409ABAE21362F082F1FB_.pdf&ogrfname=%5B%EB%B6%99%EC%9E%841%5D+%ED%8A%B9%ED%99%94%ED%98%95+%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%28%EC%B2%AD%EB%85%84%29+%EC%9E%85%EC%A3%BC%EC%9E%90+%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0_%EB%B0%B1%EC%95%94%EB%B3%B5%EC%A7%80%EC%9E%AC%EB%8B%A8.pdf"
+    },
+    {
+     "name": "[붙임3] 백암복지재단 주거지원장학생 신청 서류.hwp",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=7E0CF8E86E6243D48834FDBC38EE03A7_.hwp&ogrfname=%5B%EB%B6%99%EC%9E%843%5D+%EB%B0%B1%EC%95%94%EB%B3%B5%EC%A7%80%EC%9E%AC%EB%8B%A8+%EC%A3%BC%EA%B1%B0%EC%A7%80%EC%9B%90%EC%9E%A5%ED%95%99%EC%83%9D+%EC%8B%A0%EC%B2%AD+%EC%84%9C%EB%A5%98.hwp"
+    },
+    {
+     "name": "[붙임2] 백암복지재단 장학관(특화형 매입임대주택) 소개.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=F634758436A344C9927CFC2AA2DBAFCB_.pdf&ogrfname=%5B%EB%B6%99%EC%9E%842%5D+%EB%B0%B1%EC%95%94%EB%B3%B5%EC%A7%80%EC%9E%AC%EB%8B%A8+%EC%9E%A5%ED%95%99%EA%B4%80%28%ED%8A%B9%ED%99%94%ED%98%95+%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D%29+%EC%86%8C%EA%B0%9C.pdf"
+    },
+    {
+     "name": "[붙임4] 주거지원장학생(특화형매입임대주택 입주자) 모집 Q&A.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=12119EC3068143249DF8075F0C46DDBB_.pdf&ogrfname=%5B%EB%B6%99%EC%9E%844%5D+%EC%A3%BC%EA%B1%B0%EC%A7%80%EC%9B%90%EC%9E%A5%ED%95%99%EC%83%9D%28%ED%8A%B9%ED%99%94%ED%98%95%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D+%EC%9E%85%EC%A3%BC%EC%9E%90%29+%EB%AA%A8%EC%A7%91+Q%26A.pdf"
+    }
+   ],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=898730&qidx=5233&cate=0&allboard=true&nowpage=2",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-688bnum5233cate0qidx5233",
+   "name": "(홍보) 2027년도 1학기 제7회 보림 새말귀 장학생 선발 안내(~2027/1/5(화)까지)",
+   "boardTitle": "(홍보) 2027년도 1학기 제7회 보림 새말귀 장학생 선발 안내(~2027/1/5(화)까지)",
+   "type": "교외",
+   "kindEvidence": [
+    "접수 이메일 도메인 gmail.com (학교 밖)"
+   ],
+   "kindConfidence": "mid",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "최대 800만원",
+   "amountValue": 8000000,
+   "deadline": "2027-01-05",
+   "deadlineFrom": "공고 원문 · (홍보) 2027년도 1학기 제7회 보림 새말귀 장학생 선발 안내(~2027/1/5(화)까지)",
+   "period": "접수 ~2027-01-05",
+   "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true
+   },
+   "documents": [
+    "장학금 신청서",
+    "자기소개서",
+    "재학증명서",
+    "2026년 2학기 성적증명서",
+    "자기소개서 및 독후감 제출은 A4 기준, 자율 분량."
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [],
+   "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=898688&qidx=5233&cate=0&allboard=true&nowpage=2",
+   "sourceKind": "auto",
+   "applyEmail": "borimseon@gmail.com",
+   "applyEmailSource": "- 제출 방식: 모든 서류는 PDF 파일로 제출, borimseon@gmail.com으로 이메일 송부",
+   "applyEmailFrom": "공고 원문",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "- 대상: 대학생 및 대학원생(석사)",
+    "- 인원: 총 4명(신규)",
+    "(단, 해당 학기에 졸업 및 휴학 시 장학금 지급 제외)",
+    "- 첫 학기 장학금 백만원 지급 이후 다음 학기 장학금 계속 지급 여부: 법회 참석 및 수행 참여도 평가 후 결정",
+    "- 장학재원: 보림울산연화당장학회 및 보림선원 도반들의 후원금"
+   ],
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 8000000,
+    "ratio": 0,
+    "min": 8000000,
+    "max": 8000000,
+    "upTo": true,
+    "raw": "- 장학금액: 1인 최대 8백만원(8학기 동안 학기당 1백만원씩 분할 지급) (단, 해당 학기에 졸업 및 휴학 시 장학금 지급 제외) - 첫 학기 장학금 백만원 지급 이후 다음 학기 장학금 계속 지급 여부: 법회 참석 및 수행 참여도 평가 후 결정 - 장학재원: 보림울산연화당장학회 및 보림선원 도반들의 후원금"
+   },
+   "amountFrom": "공고 원문",
+   "scopeFrom": "로봇 2027-01-01 · 원문 증거로 전국 — 접수 이메일 도메인 gmail.com (학교 밖) (게시: 서울과학기술대학교)"
   }
  ]
 }
