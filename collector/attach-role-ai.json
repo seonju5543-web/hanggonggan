@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "items": {
   "auto-rykeywordpaged1slug20262-0e9iyco": {
    "at": "2026-11-23",
@@ -1704,7 +1704,7 @@
    ]
   },
   "auto-krbbskr846634artclviewdo": {
-   "at": "2027-01-01",
+   "at": "2027-01-02",
    "docs": [
     {
      "file": "elig-mvzyjd-1.pdf",
@@ -1712,7 +1712,7 @@
      "hash": "38e35bcf7da93786",
      "role": "content",
      "formStart": "",
-     "why": "모집기간·대상·혜택·지원방법을 담은 모집 포스터입니다."
+     "why": "모집기간·대상·활동혜택 등을 안내하는 모집 포스터로 학생이 채울 서식이 없습니다."
     },
     {
      "file": "elig-mvzyjd-2.pdf",
@@ -1720,7 +1720,7 @@
      "hash": "3a64182efb35ef3b",
      "role": "content",
      "formStart": "",
-     "why": "모집공고문과 학습센터 목록으로, 학생이 채워 내는 서식은 없습니다."
+     "why": "모집공고문과 학습센터 목록·세부 정보로 이루어진 읽는 글이며 학생이 작성할 서식은 없습니다."
     }
    ]
   },
@@ -1843,7 +1843,7 @@
    ]
   },
   "auto-284bnum5233cate0qidx5233": {
-   "at": "2027-01-01",
+   "at": "2027-01-02",
    "docs": [
     {
      "file": "form-docyrk-1.hwp",
@@ -1851,7 +1851,7 @@
      "hash": "5eb25787fe310f66",
      "role": "form",
      "formStart": "",
-     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서 등 학생이 직접 작성해 제출하는 서식만 들어 있는 파일입니다."
+     "why": "마루 장학생 지원서·신청서·자기소개서·개인정보 동의서 등 학생이 직접 작성해 제출하는 서식만 들어 있습니다."
     },
     {
      "file": "form-docyrk-2.hwp",
@@ -1859,7 +1859,7 @@
      "hash": "69aa0fde0d272508",
      "role": "form",
      "formStart": "",
-     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서 등 학생이 직접 작성해 제출하는 서식만 들어 있는 파일입니다."
+     "why": "다솜 장학생 지원서·신청서·자기소개서·개인정보 동의서 등 학생이 직접 작성해 제출하는 서식만 들어 있습니다."
     },
     {
      "file": "form-docyrk-3.hwp",
@@ -1867,7 +1867,7 @@
      "hash": "874862384b6847e5",
      "role": "form",
      "formStart": "",
-     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서 등 학생이 직접 작성해 제출하는 서식만 들어 있는 파일입니다."
+     "why": "나래 장학생 지원서·신청서·자기소개서·개인정보 동의서 등 학생이 직접 작성해 제출하는 서식만 들어 있습니다."
     }
    ]
   },
@@ -1910,6 +1910,135 @@
      "role": "content",
      "formStart": "",
      "why": "선발 대상·자격·일정·지원 방법·제출 서류를 안내하는 재단 공고문이다."
+    }
+   ]
+  },
+  "auto-pnoticedoarticleno368780": {
+   "at": "2027-01-02",
+   "docs": [
+    {
+     "file": "elig-k7p9rt-1.hwp",
+     "attach": null,
+     "hash": "f047b8302d71bcd3",
+     "role": "mixed",
+     "formStart": "소망장학생 지원서",
+     "why": "앞부분은 모집요강(선발 개요·일정·제출서류·접수처)이고 뒷부분에 학생이 작성하는 지원서·자기소개서·학업계획서 서식과 추천서 양식이 함께 들어 있습니다."
+    }
+   ]
+  },
+  "auto-leno279169srcategoryid22": {
+   "at": "2027-01-02",
+   "docs": [
+    {
+     "file": "form-5nnco6-1.hwp",
+     "attach": "장학금 신청서(이름).hwp",
+     "hash": "d26ce176689585f0",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 작성하는 장학금 신청서와 개인정보 동의서 서식만 들어 있습니다."
+    }
+   ]
+  },
+  "auto-sknou51826399artclviewdo": {
+   "at": "2027-01-02",
+   "docs": [
+    {
+     "file": "form-v5dqbp-1.hwp",
+     "attach": "[공고문] 2027학년도 1학기 교육보호대상자 학비감면 신규 신청 안내(신편입생, 재입학생, 재학생, 시간제등록생).hwp",
+     "hash": "cf0fdbe507427cd9",
+     "role": "content",
+     "formStart": "",
+     "why": "학비감면 신청 안내 공고문 본문입니다."
+    },
+    {
+     "file": "form-v5dqbp-3.hwp",
+     "attach": "[신청서] 교육보호대상자 학비감면.hwp",
+     "hash": "da2a20a046117296",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 제출하는 학비감면 신청서와 개인정보 동의서만 들어 있습니다."
+    },
+    {
+     "file": "form-v5dqbp-5.hwp",
+     "attach": "[참고용] 지역대학 주소 및 전화번호.hwp",
+     "hash": "34c9f96ddd0b2adb",
+     "role": "content",
+     "formStart": "",
+     "why": "오프라인 신청처인 지역대학 주소·전화번호 참고 안내문입니다."
+    },
+    {
+     "file": "elig-v5dqbp-2.pdf",
+     "attach": null,
+     "hash": "0b5bd018beb294b7",
+     "role": "content",
+     "formStart": "",
+     "why": "공고문 PDF를 글자 인식한 것으로 A1과 같은 내용입니다."
+    }
+   ]
+  },
+  "auto-sknou51826398artclviewdo": {
+   "at": "2027-01-02",
+   "docs": [
+    {
+     "file": "form-bdtg45-1.hwp",
+     "attach": "[공고문] 2027학년도 1학기 나눔장학 신청 안내(신편입생, 재입학생).hwp",
+     "hash": "73aa347e9baa50de",
+     "role": "content",
+     "formStart": "",
+     "why": "나눔장학 신청 안내 공고문 본문입니다."
+    },
+    {
+     "file": "form-bdtg45-3.hwp",
+     "attach": "[신청서] 나눔 학비감면(기초생활수급자).hwp",
+     "hash": "21a59a978467ee46",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 작성해 내는 기초생활수급자 학비감면 신청서와 개인정보 동의서입니다."
+    },
+    {
+     "file": "form-bdtg45-4.hwp",
+     "attach": "[신청서] 나눔 학비감면(차상위계층).hwp",
+     "hash": "518994cff3cdf392",
+     "role": "mixed",
+     "formStart": "서식3",
+     "why": "학생이 작성하는 차상위계층 학비감면 신청서 뒤에 읽는 글인 차상위계층 증빙서류 안내가 함께 들어 있습니다."
+    },
+    {
+     "file": "form-bdtg45-6.hwp",
+     "attach": "[참고용] 지역대학 주소 및 전화번호.hwp",
+     "hash": "34c9f96ddd0b2adb",
+     "role": "content",
+     "formStart": "",
+     "why": "오프라인 신청처인 지역대학의 주소와 전화번호를 안내하는 참고 자료입니다."
+    },
+    {
+     "file": "elig-bdtg45-2.pdf",
+     "attach": null,
+     "hash": "a7ad287c9512ae85",
+     "role": "content",
+     "formStart": "",
+     "why": "같은 공고문의 PDF본(글자 인식본)입니다."
+    }
+   ]
+  },
+  "auto-amepagescholarshipnotice-0l175ha": {
+   "at": "2027-01-02",
+   "docs": [
+    {
+     "file": "form-pybbvu-1.hwp",
+     "attach": "신상카드-2027.hwp",
+     "hash": "3421ad6a193e7f5a",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 직접 인적사항과 가족사항을 채워 내는 성옥 장학생 신상카드 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-pybbvu-2.hwp",
+     "attach": "총장_추천서(양식).hwp",
+     "hash": "353ea0202e865bb8",
+     "role": "content",
+     "formStart": "",
+     "why": "총장 명의로 발급되는 추천서 양식만 들어 있어 학생이 채우는 서식으로 보지 않았습니다."
     }
    ]
   }
