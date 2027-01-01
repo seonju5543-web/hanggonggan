@@ -56,7 +56,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 대화방', fill: ['verified'
     const menuRows = () => page.$$eval('#detail-sheet .sc-menu-item', (els) => els.map((e) => e.textContent.trim()));
     const colorOf = (prop) => page.evaluate((p) => { const x = document.createElement('i'); x.style.color = `var(${p})`; document.body.appendChild(x); const c = getComputedStyle(x).color; x.remove(); return c; }, prop);
     const K = ['일', '월', '화', '수', '목', '금', '토'];
-    const dayLabel = (off) => { const d = new Date(); d.setDate(d.getDate() + off); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${K[d.getDay()]}요일`; };
+    /* 앱 규칙(social.js scDayLabel) 그대로 — 올해가 아니면 「2026년 12월 31일」(요일 없음). 해가 바뀐 첫 며칠(1월 1일의 어제)에 이 검사만 빨갛던 것을 고쳤다(2027-01-01 · 경보 #946) */
+    const dayLabel = (off) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() === new Date().getFullYear() ? `${d.getMonth() + 1}월 ${d.getDate()}일 ${K[d.getDay()]}요일` : `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
     const toastHead = () => page.evaluate(() => ((document.querySelector('#toast .toast-head') || document.getElementById('toast')).textContent || '').trim());
 
     console.log('\n[7] 대화방');

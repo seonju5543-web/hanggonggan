@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { MODELS, PRICE } from './card-read.mjs';
+import { MODELS, PRICE, ACCOUNT_ERROR } from './card-read.mjs';
 import { roleText } from './attachment-text.mjs';
 import { loadFormRules, cleanAttachName } from './form-rules.mjs';
 import { actGateOn } from './act-card.mjs';   // 활동 스위치 — 켜져 있을 때만 활동 글의 첨부를 묻는다(2026-11-25)
@@ -91,7 +91,7 @@ export function pickRoleTargets(items, rows, { today, extractedDir, ledger = {},
       /* 🔴 **글자 없는 파일만**(한글 40자 미만 — docRole 이 '모름'을 내는 바로 그 문턱) · 글자가 있는데 표식이 약해 '모름'인 파일은 이름 규칙 그대로(돈을 안 쓴다 · 리뷰) */
       if (roleText(file).replace(/[^가-힣]/g, '').length >= 40) continue;
       const hash = sha1(buf), key = keyOf(it.id, a.name), led = ledger[key] || {};
-      if (led.hash === hash && (led.done || (led.tries || 0) >= giveUpAfter)) continue;
+      if (led.hash === hash && (led.done || ((led.tries || 0) >= giveUpAfter && !ACCOUNT_ERROR.test(led.error || '')))) continue;   // 잔액·열쇠·한도 탓 실패는 포기로 세지 않는다(card-read ACCOUNT_ERROR · 2027-01-01)
       out.push({ it, a, row, file, media, hash, key, bytes: buf.length });
     }
   }
@@ -164,6 +164,7 @@ export async function runAttachRole({ root, today, write = false, env = process.
       if (fake && !fake[t.key]) continue;
       const led = data.items[t.key] = { ...(data.items[t.key] || {}), id: t.it.id, name: t.a.name };
       if (led.hash !== t.hash) { Object.assign(led, { hash: t.hash, file: t.row.file, tries: 0, done: false }); delete led.role; delete led.a; delete led.b; }
+      if (ACCOUNT_ERROR.test(led.error || '')) led.tries = 0;   // 파일 탓이 아닌 실패로 쌓인 횟수는 세지 않는다(card-read 와 같은 규칙)
       const [sa, sb] = fake ? [{ status: 'fulfilled', value: { out: fake[t.key].a, usd: 0 } }, { status: 'fulfilled', value: { out: fake[t.key].b, usd: 0 } }]
         : await Promise.allSettled([askRole(client, MODELS.a, t, cfg.roleEffort), askRole(client, MODELS.b, t, cfg.roleEffort)]);
       const spent = (sa.status === 'fulfilled' ? sa.value.usd : 0) + (sb.status === 'fulfilled' ? sb.value.usd : 0);

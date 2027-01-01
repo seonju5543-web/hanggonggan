@@ -231,6 +231,12 @@ export const awaitsAttach = (it, parts, today, days = 2) => days > 0
   && daysSince(it.paidGate || it.paidRead || today, today) < days;
 /* only = 지정한 공고만(한 건의 id 또는 여러 건의 목록 — 유료 시험 워크플로 · 표시가 없어도, 이미 읽었어도 읽는다) ·
    system·awaits = 활동 목록이 제 지시문과 제 기다리기 규칙을 넘긴다(act-card ACT_SYSTEM·actAwaits) — 안 주면 장학금 것 */
+/* 🔴 공고 탓이 아닌 실패(잔액 부족·열쇠·한도·과부하)는 포기로 세지 않는다 (2027-01-01 · 경보 #867·#868) — 2026-12 잔액이 바닥난 며칠 동안
+   세 번 실패한 공고 6건·활동 글 4건이 충전 뒤에도 「포기」로 남아 영영 안 읽혔고, 무료 값으로 오른 채 경보만 열흘 넘게 울었다.
+   그런 실패는 돈이 안 나가고(usd 0) 연달아 세 번이면 그 실행이 멈추니(streak) 다음 실행에 다시 물어도 헛돈이 없다.
+   잠깐 넘어진 서버(5xx)·끊긴 연결도 같다. 다시 물을 때 횟수를 0 으로 되돌려(아래 고리) 그 공고가 제 탓으로 세 번 실패해야 포기한다.
+   그런 공고는 줄 맨 뒤에 선다 — 한 건의 요청이 한도를 넘는 429 처럼 늘 실패하는 것이 맨 앞에서 연달아 실패해 뒤의 공고를 막지 않게(리뷰) */
+export const ACCOUNT_ERROR = /^\s*(401|403|429|5\d\d)\b|credit balance|overloaded|Connection error/i;
 export function pickTargets(items, partsOf, ledger, { today, giveUpAfter = 3, only = null, paid = {}, waitAttachDays = 2, system = SYSTEM, awaits = awaitsAttach } = {}) {
   const ids = only && only.length ? [].concat(only) : null;
   const out = [];
@@ -245,10 +251,10 @@ export function pickTargets(items, partsOf, ledger, { today, giveUpAfter = 3, on
     if (!ids && awaits(it, parts, today, waitAttachDays)) continue;   // 첨부가 아직 안 왔다 — 내일 다시 본다
     if (text.replace(/[^가-힣]/g, '').length < 40) continue;      // 읽을 원문이 없다 — 사흘 뒤 사람에게(gateHeldOf no-source)
     const hash = sourceHash(text, system), led = ledger[it.id] || {};
-    if (!ids && led.hash === hash && (led.done || (led.tries || 0) >= giveUpAfter)) continue;
+    if (!ids && led.hash === hash && (led.done || ((led.tries || 0) >= giveUpAfter && !ACCOUNT_ERROR.test(led.error || '')))) continue;
     out.push({ it, parts, text, hash });
   }
-  const key = (t) => t.it.deadline || '9999';
+  const key = (t) => (ACCOUNT_ERROR.test((ledger[t.it.id] || {}).error || '') ? '~' : '') + (t.it.deadline || '9999');   // '~' 는 숫자 뒤 — 공고 탓이 아닌 실패로 다시 묻는 것은 맨 뒤
   return out.sort((x, y) => (key(x) < key(y) ? -1 : key(x) > key(y) ? 1 : 0));
 }
 /* 사람에게 넘길 숨김분 — 앱은 여기 적힌 공고를 사흘이 지나도 무료 값으로 올리지 않는다(match-engine paidGateOpen · 관리자 「할 일」 컨펌 대기).
@@ -554,6 +560,7 @@ if (process.argv[1] && ranDirectly()) {
       if (fake && !fake[t.it.id]) continue;   // 가짜 응답에 없는 공고는 건드리지 않는다(장부에도 안 적는다)
       const led = ledger[t.it.id] = { ...(ledger[t.it.id] || {}), name: String(t.it.name).slice(0, 60) };
       if (led.hash !== t.hash) { led.hash = t.hash; led.tries = 0; led.done = false; delete led.raw; }
+      if (ACCOUNT_ERROR.test(led.error || '')) led.tries = 0;   // 공고 탓이 아닌 실패로 쌓인 횟수는 세지 않는다 — 이번에 제 탓으로 실패하면 1 부터
       let out = null, err = null;
       try {
         const r = fake ? { out: fake[t.it.id], usd: 0 } : await ask(client, MODELS.a, t.it, t.text, cfg.effort, SYS);

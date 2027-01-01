@@ -34,6 +34,7 @@
  *
  * 실행: update-progress.yml 의 `notion` 작업(push 때만).
  */
+import fs from 'node:fs';
 import { execSync } from 'node:child_process';
 import { pushBranchLabel, refsByCommit, patchWithRetry, PUSH_SCAN } from './notion-branch.mjs';
 
@@ -323,3 +324,5 @@ if (!res.ok) {
   process.exit(1);
 }
 console.log(`✓ ${who.name} — ${label || '(브랜치 칸 그대로 둠)'} (ref: ${ref})`);
+/* 실제로 적었을 때만 알린다 — 워크플로가 이 값으로 옛 경보를 닫는다. 열쇠가 없거나 줄 없는 사람이라 건너뛴 초록불(위 exit 0)이 경보를 닫으면 안 된다 */
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'wrote=true\n');

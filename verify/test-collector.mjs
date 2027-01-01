@@ -19677,6 +19677,13 @@ module.exports = class Anthropic {
       eq('  대상마다 덩어리(parts — 첨부 구분을 파일에 이을 때 쓴다)·글·해시를 함께 낸다 · 포기 횟수(giveUpAfter)를 올리면 세 번 실패한 것도 다시 · `--only` 는 표식·마감·읽음을 묻지 않고 그 공고 하나(원문이 없으면 그래도 못 읽는다)',
         [JSON.stringify(t0.parts) === JSON.stringify(partsFor(t0.it)), t0.text === CR.sourceText(t0.parts), t0.hash === hashFor(t0.it.id), pick({ giveUpAfter: 4 }), pick({ only: 'c' }), pick({ only: 'f' }), pick({ only: 'd' }), pick({ only: 'e' })],
         [true, true, true, ['k', 'g', 'h', 'b', 'a', 'j'], ['c'], ['f'], ['d'], []]);
+      /* 🔴 공고 탓이 아닌 실패는 포기로 세지 않는다 (2027-01-01 · 경보 #867·#868 — 잔액이 바닥난 동안 세 번 실패한 10건이 충전 뒤에도 영영 안 읽혔다) */
+      const acct = (error) => CR.pickTargets([pi('h')], partsFor, { h: { hash: hashFor('h'), tries: 3, error } }, { today: T }).map((t) => t.it.id);
+      eq('  잔액 부족·열쇠·한도·과부하로 세 번 실패한 것은 포기하지 않는다(충전 뒤 다시 읽는다) · 공고 탓 실패(응답 꼴 등)·까닭 없는 실패는 그대로 포기',
+        [acct('400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing'), acct('401 invalid x-api-key'), acct('429 rate_limit_error'), acct('529 Overloaded'), acct('503 Service Unavailable'), acct('Connection error.'), acct('400 응답 꼴이 맞지 않습니다'), acct(undefined)],
+        [['h'], ['h'], ['h'], ['h'], ['h'], ['h'], [], []]);
+      eq('  그렇게 다시 묻는 공고는 줄 맨 뒤 — 마감이 가장 가까워도 새 공고(a·j)를 막지 않는다 · 장부 횟수는 그대로여도 대상이다',
+        CR.pickTargets([pi('h', { deadline: '2026-11-22' }), pi('a'), pi('j', { deadline: undefined })], partsFor, { h: { hash: hashFor('h'), tries: 5, error: '429 rate_limit_error' } }, { today: T }).map((t) => t.it.id), ['a', 'j', 'h']);
     }
 
     /* ⑤ 진짜 로봇을 임시 폴더에서 — 스위치 · 상한 · 가짜 응답 · 결과·장부·첨부 구분 · 같은 원문 다시 안 읽기 · 응답 원본으로 다시 만들기 · registered.json 안 건드림 */

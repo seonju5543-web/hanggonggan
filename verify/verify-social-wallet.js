@@ -412,7 +412,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       const q0 = received.length;
       await tapJs('#detail-sheet [data-sc="wallet-all"]');
       await page.waitForTimeout(1500);
-      const days = await page.evaluate(() => [0, -1, -2, -3].map((n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; }));
+      /* 앱 규칙(social.js scLedDay) 그대로 — 올해가 아니면 「26.12.31」. 해가 바뀐 첫 사흘에 이 검사만 빨갛던 것을 고쳤다(2027-01-01 · 경보 #946) */
+      const days = await page.evaluate(() => [0, -1, -2, -3].map((n) => { const d = new Date(); d.setDate(d.getDate() + n); const md = `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; return d.getFullYear() === new Date().getFullYear() ? md : `${String(d.getFullYear()).slice(2)}.${md}`; }));
       const got = await page.evaluate(() => Array.from(document.querySelectorAll('#sc-ledger .sc-led')).map((r) => {
         const day = r.querySelector('.sc-led-day');
         return [r.tagName, r.dataset.led || null, Array.from(day.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim(), (day.querySelector('.sr-only') || {}).textContent || '',
@@ -594,8 +595,8 @@ runSocial({ title: '커뮤니티 화면 검증 — 지갑', fill: ['verified', '
       const cl = await page.evaluate(() => [((document.querySelector('#detail-sheet.show .sheet-title') || {}).textContent || '').trim(),
         Array.from(document.querySelectorAll('#detail-sheet .sc-rows .sc-row')).map((r) => [r.querySelector('.sc-tag').textContent, (r.querySelector('b') || {}).textContent || '', r.querySelector('small').textContent]),
         !!document.querySelector('#detail-sheet [data-sc="back"]'), !!window.__xss]);
-      ok(cl[0] === '올린 인증·제보' && cl[1].length === 3 && cl[1][0][0] === '틀린 정보 알리기' && /^확인 중 · \d{1,2}\.\d{2} 제출$/.test(cl[1][0][2])
-        && cl[1][1][0] === '새 공고·게시판 제보' && cl[1][1][2] === `반려 · 이미 있는 게시판이에요 ${HOSTILE}` && cl[1][2][0] === '합격 인증' && /^\+20 들어왔어요 · \d{1,2}\.\d{2}$/.test(cl[1][2][2]) && !cl[2] && !cl[3],
+      ok(cl[0] === '올린 인증·제보' && cl[1].length === 3 && cl[1][0][0] === '틀린 정보 알리기' && /^확인 중 · (?:\d{2}\.)?\d{1,2}\.\d{2} 제출$/.test(cl[1][0][2])
+        && cl[1][1][0] === '새 공고·게시판 제보' && cl[1][1][2] === `반려 · 이미 있는 게시판이에요 ${HOSTILE}` && cl[1][2][0] === '합격 인증' && /^\+20 들어왔어요 · (?:\d{2}\.)?\d{1,2}\.\d{2}$/.test(cl[1][2][2]) && !cl[2] && !cl[3],
         '🔴 (W06) 지갑 전체의 「확인 중 1 ›」 → 올린 인증·제보 — 「확인 중 · M.DD 제출」 · 「반려 · 운영자가 적은 까닭」(글자 그대로) · 「+20 들어왔어요 · M.DD」 · 화면 위 시트라 「돌아가기」 없음', cl);
       st.claims = [];
       await page.evaluate(() => scClaimsOpen(null));
