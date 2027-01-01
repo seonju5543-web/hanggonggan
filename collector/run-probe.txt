@@ -10,9 +10,9 @@
 # 2027-01-01 (공백기 전수 점검 뒤) — 일반·소식 로봇이 GitHub 서버에서 매번 「연결 시간 초과」로 끝나는 게시판 셋. 같은 날 한국의 개발자 컴퓨터에서는
 #   셋 다 HTTP 200 으로 바로 열렸다(성균관 0.1초 · 가천 0.6초 · 진천 0.2초). 진짜 브라우저(GitHub 러너)에서도 같은지 본다(원인 단정 금지 — 이 답을 보고 길을 고른다).
 #   아주·한양 전체공지는 아래 12-18 정찰이 이미 답했다(다시 두드리지 않는다).
-checkUrl: https://www.skku.edu/skku/campus/skk_comm/notice06.do
-checkUrl: https://www.gachon.ac.kr/kor/1146/subview.do
-checkUrl: https://www.jincheon.go.kr/jcjh/main.do
+# (답 받음 2027-01-01 · GitHub 러너의 진짜 브라우저도 열기 실패(25초 시한) → 막힌 게시판 중계 server/relay 로 받는다) checkUrl: https://www.skku.edu/skku/campus/skk_comm/notice06.do
+# (답 받음 2027-01-01 · GitHub 러너의 진짜 브라우저도 열기 실패(25초 시한) → 막힌 게시판 중계 server/relay 로 받는다) checkUrl: https://www.gachon.ac.kr/kor/1146/subview.do
+# (답 받음 2027-01-01 · GitHub 러너의 진짜 브라우저도 열기 실패(25초 시한) → 막힌 게시판 중계 server/relay 로 받는다) checkUrl: https://www.jincheon.go.kr/jcjh/main.do
 
 # 2026-12-18 (시험기간 공백 뒤 실측) — 두 달째 학생 피드 0건인 두 학교. 일반·소식 로봇 모두 실패(한양 10-27 뒤 · 아주 10-17 뒤).
 #   한양: 샌드박스 curl 은 403 + cf-mitigated: challenge(클라우드플레어 확인 화면). 진짜 브라우저(GitHub 러너)에서도 막히는지 본다.

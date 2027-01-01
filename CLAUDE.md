@@ -25,7 +25,8 @@
 - **수집·실시간 피드·대외활동은 44개교**(+ 2026-11-19 성신여자대학교 · 개발자 지시). 고치는 자리는 셋이 한 세트 — `schools.json`·`browser-targets.json`(`parked` 는 안 쓰는 게시판 보관 자리 · 지우지 말 것) + `match-engine.js` `SERVED_SCHOOLS`(앱·알림·발행 공용 — 브라우저가 schools.json 을 못 읽어 한 번 더 · 갈라지면 로봇은 모으는데 앱은 숨긴다). 관문 「수집망 복원」·「화면이 보여 주는 학교 = 로봇이 수집하는 학교」.
 - **정식 등록(자격 진단·양식)도 44개교** — `auto-register-config.json` `schools` 는 빈 배열(= 수집 학교 전부). 🔴 부작용: 자동 등록은 게시 학교로 `schoolOnly` 를 달아 전국 사업이 한 학교에 묶인다(노션 F-5) → 관리자 「할 일」 '교외인데 한 학교에만' 에서 merge 로 승격 ·
   타교 같은 사업은 자동 승격(`verdict: 'promote'`) · 승격 못 하는 것만 컨펌 대기. 좁히는 것은 개발자 지시 때만(관문 「수집망 복원」).
-- **일반 수집 로봇도 예산 안에 스스로 끝낸다** — `collect.mjs` 가 `harvest-budget.mjs` 로 예산 8분·게시판 시한·회전 커서(`collect-cursor.json`)를 쓴다(브라우저 수집기와 같은 규칙). 워크플로 단계 상한 > 예산, 작업 상한 > 단계 합. 관문 「일반 수집 예산」. 상한을 키워 때우지 말 것.
+- **일반 수집 로봇도 예산 안에 스스로 끝낸다** — `collect.mjs` 가 `harvest-budget.mjs` 로 예산 8분·게시판 시한·회전 커서(`collect-cursor.json`)를 쓴다. 워크플로 단계 상한 > 예산, 작업 상한 > 단계 합. 관문 「일반 수집 예산」. 상한을 키워 때우지 말 것.
+- **GitHub 서버에서만 안 닿는 게시판은 중계로** — 목록 `server/relay/hosts.json` · 연결부 `collector/relay.mjs` · 🔴 봇 확인 화면(한양대)은 안 넣는다 · `placement`(서울)를 빼면 다시 막힌다. 관문 「막힌 게시판 중계」.
 - 8월 30일에 지운 정식 등록 211건은 되살리지 않는다 — 새로 수집한다. 기술 고문 요청서(`docs/advisor/`)는 좁힌 경위·되살린 사실을 적는다 — 관문 「기술 고문 요청서」 · `node docs/advisor/check-brief.mjs` · `node docs/advisor/render.js`.
 
 ## 🔴 장학금 판정 자동화 (2026-09-30 지시 — *"2번의 이유를 분석하고 장학금 판정을 자동화"*)
@@ -35,7 +36,7 @@
 - **소급 로봇 `collector/kind-classify.mjs`**(원문 도착 뒤 · 두 수집 워크플로의 데이터 관문 앞): 확신 high 만 구분을 고치고 제도 이름을 학습 표에 적는다(등록 때만 쓴다 · 앱 화면은 안 넘긴다) · mid 는 후보로만 · 관리자가 교내→교외로 되돌린 이름은 `blocked`(다시 배우지 않는다).
 - **범위 승격 `collector/scope-promote.mjs`**(F-5): 학교 한정·교외·로봇 등록분 중 학교 밖 접수 이메일·재단 직접 제출(홈페이지·우편)·타교 같은 사업이면 전국으로(`scopeFrom` 에 근거) · 학교 창구 문장이 있으면 안 푼다 · 합치기는 `collector/registered-merge.mjs` 한 곳.
 - **리뷰 3차에서 막은 구멍 넷**(세부 SESSIONS.md 「2026-09-30 — 판정 자동화 리뷰 3차 반영」): ① 학교 이름표에 지역 밑동·두 글자 별칭 금지(`schoolTokens`) ② 전국 등록분은 세 번째 학교 글을 흡수(`isNationalAbsorber`) · 승격은 로봇 등록·교외·사람 미지정·마감 전만 ③ 관리자가 고친 구분·범위는 `kindFrom`·`scopeFrom` 에 '관리자' 표식 ④ 판정 로봇은 리포트 파일을 인자로.
-- 🔴 **합칠 때 마감은 날짜를 내는 문구와 함께만 옮긴다**(`deadlineQuote` · 10-01 자동 등록 8건 되돌림). **실데이터에 기댄 고정 검사를 관문에 두지 말 것**(「정식 등록도 나눌 때」의 '지금은 선 아래' 줄이 같은 사고).
+- 🔴 **합칠 때 마감은 날짜를 내는 문구와 함께만 옮긴다**(`deadlineQuote` · 10-01 자동 등록 8건 되돌림). **실데이터에 기댄 고정 검사를 관문에 두지 말 것**.
 - 그 밖: 브라우저 담당 게시판은 `schools.json` `collector:"browser"` 로 일반 로봇이 건너뛴다(빠지면 두 로봇이 같은 게시판을 수집) · 정찰·분교 씨앗(`find-boards.mjs` 는 후보만 리포트)·포털 표 후보·정문 사진은 세부 문서. 관문 「장학금 판정 자동화 · 범위 승격」.
 
 ## 🔴 원문 링크 정직성 (2026-10-03 P0 · 장학·활동·소식 전반)
@@ -166,7 +167,7 @@ bash tools/robot-run.sh node collector/<로봇>.mjs   # 로봇을 로컬에서 �
 | 파일 | 역할 |
 |---|---|
 | `index.html` `style.css` `app.js` | 화면 · 서류보관함(기기 안) · 신청 플로우 · 진척도 · 실시간 공고 |
-| `app-onboarding.js` `app-applications.js` `app-my.js` `app-sheet.js` `app-live.js` `app-events.js` `app-prep.js` `app-activities.js` `app-account.js` | app.js 에서 떼어 낸 화면(11-19 · 온보딩 · 신청 내역·달력 · MY·설정·휴지통 · 상세 시트 · 실시간 공고 · 이벤트 연결 · 신청 준비 · 대외활동 · 로그인·이어쓰기) — app.js 보다 먼저 싣고 맨 윗단은 선언·리터럴만 · 🔴 app.js 를 글자로 읽는 검사는 `verify/app-source.cjs` `appSource`(떼어 낸 파일을 제자리에 끼운 글자) · 관문 「app.js 나누기 — 떼어 낸 화면이 제자리에 실린다」 |
+| `app-onboarding.js` `app-applications.js` `app-my.js` `app-sheet.js` `app-live.js` `app-events.js` `app-prep.js` `app-activities.js` `app-account.js` | app.js 에서 떼어 낸 화면(11-19) — app.js 보다 먼저 싣고 맨 윗단은 선언·리터럴만 · 🔴 app.js 를 글자로 읽는 검사는 `verify/app-source.cjs` `appSource`(떼어 낸 파일을 제자리에 끼운 글자) · 관문 「app.js 나누기 — 떼어 낸 화면이 제자리에 실린다」 |
 | `boot.js` `resume.js` | 첫 실행 화면(다른 스크립트보다 먼저) · 다시 열면 어디로 가는가(`docs/designs/first-run-and-resume.md`) |
 | `match-engine.js` | 매칭·적합도·학교 범위(`scopedToProfile`)·교내 판정(`noticeKind`·`OWN_PROGRAMS`) — **화면과 알림이 같은 파일** |
 | `parse-requirements.js` `section-head.js` | 자격 줄 → 조건 · 절 경계(자격/제외/선발) |
