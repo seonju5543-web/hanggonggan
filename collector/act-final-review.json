@@ -8619,6 +8619,159 @@
    ],
    "pdfs": [],
    "problems": []
+  },
+  "act-0gmioxt": {
+   "name": "2027년 1월 현장실습 지원금 지급 일정 안내",
+   "hash": "921e13f7e5a05281",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "d7aee4391cf44506",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
+  },
+  "act-1v5lenh": {
+   "name": "2027 제3회 성장통 스토리 공모전 시행 (Crystal Honors Scholar 선정)",
+   "hash": "4074d278a45f440d",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "115a9f9a5048fdec",
+   "summary": "공모 접수(~2. 5.) 일정과 정기 멘토링 다과·장소 비용 지원(1인당 1만원)을 notes 에 채웠고, 활동증명서 줄은 혜택(amount)과 수여 요건(notes)으로 나눴습니다.",
+   "changes": [
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "add",
+     "text": "멘토링 활동증명서 수여"
+    },
+    {
+     "field": "amount",
+     "label": "금액",
+     "kind": "remove",
+     "text": "멘토링 활동증명서 수여(대면 멘토링 월 2회 + 활동보고서 제출 + 활동공유회 참석 시)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "일정: 공모 접수 ~ 2. 5.(금)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 발표회에 참여해 수상자의 경험을 공유하고 재학생에게 도전과 성장 과정에 대한 인사이트 제공"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 수상작 및 멘토링 활동내용을 수록한 스토리북을 제작하고 교내 재학생 및 학내 커뮤니티에 공유"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 정기 멘토링 때 학생지원팀에서 다과 및 장소 비용 지원(1인당 1만원)"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 멘토에게 자율 멘토링(대면) 기준 1회 5만원 활동비 지급(차수당 최대 2회), 보고서 활동내용 확인 후 지급"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "add",
+     "text": "활동 내용: 활동증명서는 대면 멘토링 월 2회, 활동보고서 제출, 활동공유회 참석 시 수여"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 발표회에 참여해 재학생에게 도전과 성장 과정에 대한 인사이트 제공"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 수상작 및 멘토링 활동내용을 수록한 스토리북 제작에 저자로 참여"
+    },
+    {
+     "field": "notes",
+     "label": "유의사항",
+     "kind": "remove",
+     "text": "활동 내용: 멘토에게 자율 멘토링(대면) 기준 1회 5만원 활동비 지급(차수당 최대 2회), 보고서 확인 후 지급"
+    }
+   ],
+   "roles": [
+    {
+     "file": "text-7f933f33507e6685",
+     "attach": "3. 2027 성장통 멘토링 활동 안내.pdf",
+     "hash": "7f933f33507e6685",
+     "role": "content",
+     "formStart": "",
+     "why": "수상자 멘토링 구성·활동 내용·활동증명서 요건·활동비를 안내하는 읽는 글입니다."
+    },
+    {
+     "file": "text-8985fa80fa8477a0",
+     "attach": null,
+     "hash": "8985fa80fa8477a0",
+     "role": "content",
+     "formStart": "",
+     "why": "모집기한·지원자격·시상 및 특전·주요 일정을 담은 공모전 포스터입니다."
+    },
+    {
+     "file": "form-k3ed48-1.hwp",
+     "attach": "1. 2027 성장통 스토리 공모전 지원서.hwp",
+     "hash": "869123a07f7fa199",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 제목·인적사항·나의 이야기를 채우고 서명해 내는 공모전 지원서 서식만 들어 있습니다."
+    },
+    {
+     "file": "form-k3ed48-2.hwp",
+     "attach": "2. 활동내용 증빙자료.hwp",
+     "hash": "d6b430bc0a8a74d4",
+     "role": "form",
+     "formStart": "",
+     "why": "학생이 활동명·기간·증빙자료를 채워 내는 증빙자료 서식만 들어 있습니다."
+    }
+   ],
+   "pdfs": [
+    {
+     "kind": "form",
+     "file": "forms-pdf/act-1v5lenh/1-1._2027_성장통_스토리_공모전_지원서.pdf",
+     "name": "1. 2027 성장통 스토리 공모전 지원서.hwp",
+     "bytes": 135219,
+     "verdict": "ok",
+     "why": "원본 A3 지원서의 인적사항 표, 작성 안내, 서명란, 활동 사진 표가 3쪽에 걸쳐 깨짐 없이 그대로 들어 있습니다."
+    },
+    {
+     "kind": "doc",
+     "file": "docs-pdf/act-1v5lenh/1-2._활동내용_증빙자료.pdf",
+     "name": "2. 활동내용 증빙자료.hwp",
+     "bytes": 70897,
+     "verdict": "ok",
+     "why": "원본 A4 활동내용 증빙자료의 안내 문구와 표가 1쪽에 칸 구분이 살아 있는 채로 온전히 들어 있습니다."
+    }
+   ],
+   "problems": []
+  },
+  "act-0lyyxxe": {
+   "name": "경상남도자원봉사센터, 2026 대학생‧청년봉사단 수료식 및 활동평가회 개최",
+   "hash": "1dded23567b30cd7",
+   "at": "2027-01-01",
+   "readAt": "2027-01-01",
+   "cardHash": "b58329edda7fb454",
+   "summary": "고친 것 없음",
+   "changes": [],
+   "roles": [],
+   "pdfs": [],
+   "problems": []
   }
  },
  "updatedAt": "2027-01-01"
