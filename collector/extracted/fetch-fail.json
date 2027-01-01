@@ -76,5 +76,11 @@
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30440&FILE_SEQ=2",
   "n": 1
+ },
+ "(~2027.01.06.) 2027년도 조준장학재단 장학생 모집 안내|2027-조준장학재단-장학생-선발안내.pdf": {
+  "at": "2027-01-01",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=453&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file1",
+  "n": 1
  }
 }

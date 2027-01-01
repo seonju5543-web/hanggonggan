@@ -29738,15 +29738,6 @@
      "name": "본문이미지-350x350.jpg",
      "url": "https://www.smu.ac.kr/_attach/image/2026/12/thumb_dGHGDihvBIRSbUIeQhkE.jpg",
      "bodyImage": true
-    },
-    {
-     "name": "교수프로필",
-     "url": "https://www.smu.ac.kr/kor/edu/Profile.do"
-    },
-    {
-     "name": "본문이미지-509x348.png",
-     "url": "https://www.smu.ac.kr/_res/kor/img/common/img-footer-wa2026.png",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771094&article.offset=0&articleLimit=10",
@@ -32318,12 +32309,7 @@
    "noForm": "자동 등록(검수 전) 2026-12-23 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-12-23",
-   "attachments": [
-    {
-     "name": "교육기본시설/부속시설",
-     "url": "https://www.jnu.ac.kr/MainIntro/Institution/AttachedFac"
-    }
-   ],
+   "attachments": [],
    "sourceUrl": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71408&cate=8",
    "sourceKind": "auto",
    "eligibilityLines": [
@@ -32801,15 +32787,6 @@
      "name": "본문이미지-992x1403.jpg",
      "url": "https://www.smu.ac.kr/cms/plugin/editorImage.do?EwBmDYHoEZkgnADgVwKYFkDuARVBpAQ0QEcBLAUQFV5yA1AFwIDoArRAcyA%20",
      "bodyImage": true
-    },
-    {
-     "name": "교수프로필",
-     "url": "https://www.smu.ac.kr/kor/edu/Profile.do"
-    },
-    {
-     "name": "본문이미지-509x348.png",
-     "url": "https://www.smu.ac.kr/_res/kor/img/common/img-footer-wa2026.png",
-     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771431&article.offset=0&articleLimit=10",
@@ -33059,16 +33036,16 @@
    "provider": "주관 기관 원문 확인",
    "amount": "금액 원문 확인",
    "amountValue": 0,
-   "deadline": null,
+   "deadline": "2027-01-11",
    "listedAt": "2027-01-01",
-   "period": "접수 기간 원문 확인",
+   "period": "접수 기간 ~2027-01-11",
    "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
     "selective": true,
     "schoolOnly": "중앙대학교"
    },
    "documents": [
-    "지원 자격·제출 서류는 원문 공고에서 확인"
+    "(공통,필수) 성적 증명서"
    ],
    "duplicable": true,
    "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
@@ -33093,7 +33070,27 @@
     }
    ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30476&pageNo=1",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "deadlineFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-31",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집대상 : 활동혜택 활동기간 | 지원방법",
+    "서울, 용인(경기), 인천, 춘천(강원),",
+    "대전, 광주, 대구, 울산, 부산 소재의 - 연간 총 300만원 장학금",
+    "4년제 대학교 재학생 및 휴학생 - 사회인 멘토링 202714 3월 ~ 온라인",
+    "(@ 상기 9깨 지역 인근 지역 - 해외탐방@글로벌 00개월) 이",
+    "대학교 학생 지원 가능, 멘토링/*우주 유동 420",
+    "대중교통 이용 가능자)",
+    "현대점프스쿨은 현대자동차그룹이 주최하는 대학생 교육봉사단이며, 2013년부터 시작되어 한국을",
+    "비롯해 베트남, 인도네시아 등 3개국에서 운영되고 있습니다. 청소년(멘티)과 장학샘대학생",
+    "교육봉사자), 임직원 멘토단으로 이어지는 교육나눔의 선순환 구조를 통해 사회 양극화 해소에",
+    "기여하고, 함께 성장하는 사회를 만들어가는 대학생 교육봉사단입니다.",
+    "'장학샘'은 현대점프스쿨에서 활동하는 대학생 교육봉사자를 부르는 명칭으로, 장학생과 선생님의",
+    "합성어입니다.장학샘은 약 10개월 동안 현대점프스쿨에서 청소년과 호흡하며 배움을 나누고 사회인",
+    "멘토링 등 다양한 활동을 통해 미래세대의 포용인재로 성장합니다. 대학생 여러분의 많은 관심과 지원"
+   ]
   },
   {
    "id": "auto-pnoticedoarticleno368912",
@@ -33494,6 +33491,543 @@
    },
    "amountFrom": "공고 원문",
    "scopeFrom": "로봇 2027-01-01 · 원문 증거로 전국 — 접수 이메일 도메인 bongnsul.com (학교 밖) (게시: 서울대학교)"
+  },
+  {
+   "id": "auto-kuk2351216060artclviewdo",
+   "name": "[교외][멘토] 2027학년도 현대차그룹 현대점프스쿨 14기 장학샘 모집(2026. 12. 31. ~ 2027. 1. 11.)",
+   "boardTitle": "[교외][멘토] 2027학년도 현대차그룹 현대점프스쿨 14기 장학샘 모집(2026. 12. 31. ~ 2027. 1. 11.)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-11",
+   "deadlineFrom": "게시판 요약 · ~ 2027. 1. 11",
+   "period": "접수 ~2027-01-11",
+   "summary": "건국대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "건국대학교"
+   },
+   "documents": [
+    "(공통,필수) 성적 증명서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "메일_붙임) 가. 모집공고문_2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 멘토 모집 안내.pdf",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233958/download.do"
+    }
+   ],
+   "sourceUrl": "https://www.konkuk.ac.kr/bbs/konkuk/235/1216060/artclView.do",
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "모집대상 : 활동혜택",
+    "활동기간 지원방법",
+    "서울,용인(경기), 인천,춘천(강원),",
+    "대전,광주,대구,울산,부산 소재의",
+    "-연간 총 300만원 장학금",
+    "4년제 대학교 재학생 및 휴학생",
+    "사회인멘토링",
+    "2027년3월~",
+    "학업및 네트워크지원 2027년12월",
+    "(※상기 9개 지역 인근 지역",
+    "해외탐방&글로벌",
+    "(10개월)",
+    "대학교 학생 지원 가능,",
+    "멘토링(*우수 활동자 대상)"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-31",
+   "announceDate": "2027-02-03",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "excerpts": [
+    "서류 심사 결과 발표 2027.01.20(수) ~ 01.21(목) (예정)"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-tegory1moddocumentuid454",
+   "name": "(~2027.01.18.) 2027학년도 20기 MBK장학생 선발 안내",
+   "boardTitle": "(~2027.01.18.) 2027학년도 20기 MBK장학생 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "20만원",
+   "amountValue": 200000,
+   "deadline": "2027-01-18",
+   "deadlineFrom": "게시판 요약 · ~2027.01.18",
+   "period": "접수 ~2027-01-18",
+   "summary": "서울대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "2027년도-MBK장학생-선발-요강.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=454&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file1"
+    }
+   ],
+   "sourceUrl": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=454",
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "1. 지원 자격",
+    "2027학년도 대학 입학예정자로서 어려운 생활 및 학업 환경 속에서도 우수한 성적과 미래의 지도자로서의 잠재력을 가지고 있는 학생"
+   ],
+   "excerpts": [
+    "5. 접수 방법 : 재단 홈페이지 온라인 접수 (재단 홈페이지: www.mbkscholars.org)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 200000,
+    "ratio": 0,
+    "min": 200000,
+    "max": 200000,
+    "raw": "2. 지원 내용 1) 입학금 : 전액(수시합격에 따라 기 납부한 입학예치금 지원) 2) 등록금 : 전액(평점 4.3 만점 기준, 3.0 이상 유지 시) 3) 교재비 : 20만원/학기 4) 학업장려비 : 300~150만원/학기(해당자에 한함) 5) 성적우수장학금 : 50만원/학기(평점 4.3 만점 기준, 4.0 이상 달성 시) 6) 교환학생장학금 : 500만"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-tegory1moddocumentuid453",
+   "name": "(~2027.01.06.) 2027년도 조준장학재단 장학생 모집 안내",
+   "boardTitle": "(~2027.01.06.) 2027년도 조준장학재단 장학생 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「장학재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "400만원",
+   "amountValue": 4000000,
+   "deadline": "2027-01-06",
+   "deadlineFrom": "공고 원문 · (~2027.01.06.) 2027년도 조준장학재단 장학생 모집 안내 – 서울대학교 학생처",
+   "period": "접수 ~2027-01-06",
+   "summary": "서울대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "2027-조준장학재단-장학생-선발안내.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=453&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file1"
+    },
+    {
+     "name": "2027-조준장학재단-장학생-지원서.docx",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=453&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file2"
+    },
+    {
+     "name": "개인정보-수집·이용-동의서.docx",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=453&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file3"
+    }
+   ],
+   "sourceUrl": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=453",
+   "sourceKind": "auto",
+   "announceDate": "2027-01-15",
+   "eligibilityLines": [
+    "2027학년도 1학기에 3학년 진급 예정이며, 2026학년도 2학기 학자금 지원구간이 5구간 이하인 학부생",
+    "※ 타 장학재단 장학금 중복수혜 불가 (국가장학금, 교내성적우수장학금 제외)",
+    "심사기준",
+    "재단의 장학금이 학생에게 어떤 성장 기회를 제공할 수 있는지를 중점으로 검토. 인성, 공동체 의식 및 사회적 책임감, 도전정신, 학문적 역량과 성장 가능성을 지원자의 경험에 비추어 평가"
+   ],
+   "excerpts": [
+    "기타 문의 : 02-448-3366",
+    "지원서 접수 마감: 2027년 1월 6일까지"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 4000000,
+    "ratio": 0,
+    "min": 4000000,
+    "max": 4000000,
+    "raw": "장학 내용 : 학습보조비 학기당 400만 원씩 총 4학기 지원 원칙 (단, 학업에 임하는 태도가 불성실하다 고 판단되는 경우 장학금 지급이 중단될 수 있음) 지원방법 장학생 지원서 작성하여 첨부서류와 함께 PDF 파일로 이메일 제출 재단 이메일 : chojun.foundation@gmail.com"
+   },
+   "amountFrom": "공고 원문",
+   "exclusivity": {
+    "kind": "forbidden",
+    "scope": "external",
+    "raw": "※ 타 장학재단 장학금 중복수혜 불가 (국가장학금, 교내성적우수장학금 제외)"
+   },
+   "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-tegory1moddocumentuid451",
+   "name": "(~2027.01.03.) 2027년도 백암복지재단 주거지원장학생(특화형매입임대주택 입주자) 모집 안내",
+   "boardTitle": "(~2027.01.03.) 2027년도 백암복지재단 주거지원장학생(특화형매입임대주택 입주자) 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-03",
+   "deadlineFrom": "게시판 요약 · ~2027.01.03",
+   "period": "접수 ~2027-01-03",
+   "summary": "서울대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "서울대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "붙임1-특화형-매입임대주택청년-입주자-모집공고_백암복지재단.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=451&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file1"
+    },
+    {
+     "name": "붙임2-백암복지재단-장학관특화형-매입임대주택-소개.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=451&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file2"
+    },
+    {
+     "name": "붙임3-백암복지재단-주거지원장학생-신청-서류.hwp",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=451&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file3"
+    },
+    {
+     "name": "붙임4-주거지원장학생특화형매입임대주택-입주자-모집-QA.pdf",
+     "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=451&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file4"
+    }
+   ],
+   "sourceUrl": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=451",
+   "sourceKind": "auto",
+   "announceDate": "2027-02-12",
+   "eligibilityLines": [
+    "나. 모집대상 : 2027년 1년 동안 재학하는 대학생 및 대학원생(휴학생, 졸업생 지원 불가)",
+    "다. 입주대상자 자격요건",
+    "1. 공통사항",
+    "□ 해당 주택은 입주자모집공고일(2026.12.15.) 현재 미혼의 청년을 대상으로 입주자를 모집합니다. □ 청년이란 만19세 이상 만39세 이하인 자(출생일 1986.12.16.~2007.12.15.)를 말합니다.",
+    "□ 기혼자, 외국인은 신청이 불가합니다.",
+    "□ 공고일 현재 무주택자(본인)인 미혼 청년으로서 소득 및 자산 요건은 세대구성원 모두 충족하 여야 합니다. 단, 입주 가구는 운영기관 자체운영규정에 따라 신청자 본인의 단독거주(청년 1인 가구) 일 수 있으니 공급주택 정보 등을 미리 확인하시기 바랍니다.",
+    "□ 자격요건 검증을 위한 정보는 보건복지부 사회보장정보시스템을 통하여 제공받으며, 이는 국가 또는 공공기관이 보유한 공적 자료입니다.",
+    "• 입주자격 중 주택, 소득, 자동차, 금융자산 외 일반자산, 금융부채 외 부채의 산정시점은 입주자모집공고일이며 금융자산, 금융 부채의 산정시점은 조사기준일로 합니다. 다만, 사업주체가 입주대상자 확정을 목적으로 사회보장정보시스템을 통해 확인한 입주자격은 해당 산정시점에 산정된 것으로 간주합니다.",
+    "• 해당 시스템을 통해 조회되지 않아 소명이 필요한 경우 관련 증빙자료를 제출받아 소명 처리합니다.",
+    "• 입주자격 조사결과 부적격사유에 대한 소명의무는 신청자에게 있으며, 심사 과정 중 별도로 안내되는 소명기간 내 소명자료 미제출 시 자격결격으로 탈락 처리 됩니다.",
+    "• 조회된 공적자료에 대하여 이의가 있는 경우 원칙적으로 공적자료 원천기관의 자료를 수정한 후 동 기관의 확인서를 제출하는 경우에만 접수 및 처리합니다.",
+    "• 무주택, 소득, 자산, 자동차 가액 산정 기준 관련 상세 내용은 공고문 ‘Ⅷ. 무주택‧소득‧자산 검증기준’에서 확인하실 수 있습니다.",
+    "□ 신청자격은 입주자 모집공고일부터 계약 시까지 유지해야 하며, 당첨 후 주택소유 등으로 자격요건 상실 시 당첨이 취소되거나 계약이 거절될 수 있습니다.",
+    "□ 특화형 매입임대주택의 입주자격(무주택·소득·자산 등 법령에 따른 자격요건 제외)·예비입주자· 상호전환·주거이동 등에 관한 내용은 각 운영기관 자체운영규정에 따른 기준으로 적용됩니다."
+   ],
+   "excerpts": [
+    "나. 모집대상 : 2027년 1년 동안 재학하는 대학생 및 대학원생(휴학생, 졸업생 지원 불가)",
+    "마. 문의 : 백암복지재단 사무국 031-355-1666, 카카오톡채널 ‘백암재단’, baekamfd@naver.com"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-dmodeviewduid53937tpage1",
+   "name": "[등록/장학] 2027학년도 1학기 화도 및 동해장학금 1차 신청 안내",
+   "boardTitle": "[등록/장학] 2027학년도 1학기 화도 및 동해장학금 1차 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "본문 「교내장학」"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-02-02",
+   "deadlineFrom": "공고 원문 · - 아 래 - 1. 화도/동해장학금 (1차) 신청기간 : 2027.01.06.(수 ) 09:00 – 02.02.(화 ) 23:59",
+   "period": "접수 ~2027-02-02",
+   "summary": "광운대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "광운대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [],
+   "sourceUrl": "https://www.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=53937&tpage=1&searchKey=1&searchVal=&srCategoryId=",
+   "sourceKind": "auto",
+   "openDate": "2027-01-06",
+   "eligibilityLines": [
+    "3. 신청자격 ( 가 , 나 , 다 , 라 동시 충족조건임 )",
+    "가 . 2027 학년도 1 학기 재학예정자 ( 재학생 & 2/2 까지 복학 신청 및 서류제출 완료한 복학생 )",
+    "- 재학생은 반드시 1 차 신청",
+    "- 복학생 은 1, 2 차 신청 모두 가능",
+    "단 , 장학금을 등록금고지서에서 선감면받고자 하는 경우 , 2/2 까지 복학 신청 및 서류제출 완료하고 , 소득구간이 확인 되어야 함 .",
+    "나 . 2027 학년도 1 학기 국가장학금 1 차 신청자 ( 서류제출 , 소득동의까지 완료 ) 중 소득구간 0~라 구간(기존, 0~9 구간) 으로 확인된 자",
+    "※ 0구간 : 기초·차상위 ​",
+    "※ 상기 조건은 화도 / 동해장학금 1 차 신청자에 한하며 , 2 차 신청할 복학생은 국가장학금 2 차 신청자도 가능",
+    "다 . 직전학기 취득학점 ( 계절학기 제외 ) 이 12 학점 이상 인 자 (F, 삭제 ( 포기 ) 학점은 미포함 )",
+    "라 . 직전학기 취득 평량평균 ( 계절학기 제외 ) 이 2.0 이상 인 자 ( 학적부성적 기준 )",
+    "※ 장학금의 성적기준은 2026 학년도 2 학기 성적으로 함 ( 복학생은 마지막 재학학기의 성적을 기준으로 함 )",
+    "※ 외국대학파견 , 현장실습참여 등의 사유로 성적증명서 상에 심사대상 학기 평점평균이 표기되지 않을 경우에는",
+    "평점평균이 부여된 최근 학기 성적을 적용 . 단 , 심사대상 학기 성적이 NP 인 경우 장학생으로 선발하지 않음 ."
+   ],
+   "excerpts": [
+    "1 차 신청기간 이후 복학한 학생을 위한 2 차 신청은 2027 년 5 월에 있을 예정이며 , 4 월 말 별도 공지될 예정입니다",
+    "1. 화도/동해장학금 (1차) 신청기간 : 2027.01.06.(수 ) 09:00 – 02.02.(화 ) 23:59",
+    "8. 문의처 : 학생복지팀 (02-940-5032,3)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "exclusivity": {
+    "kind": "allowed",
+    "scope": "narrow",
+    "raw": "※ 화도 / 동해장학금은 국가장학금과 중복수혜 가능 함 ."
+   },
+   "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-jukr145238367artclviewdo",
+   "name": "2027학년도 1학기 보훈장학금 신청 안내",
+   "boardTitle": "2027학년도 1학기 보훈장학금 신청 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "접수처 「학생지원팀 방문 제출」"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "등록금 전액",
+   "amountValue": 0,
+   "deadline": "2027-03-26",
+   "deadlineFrom": "공고 원문 · 신청 및 서류 제출 기간 가. 접수 기간: 2027. 01. 04.(월) ~ 2027. 03. 26.(금) 17:00까지",
+   "period": "접수 ~2027-03-26",
+   "summary": "명지대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "명지대학교"
+   },
+   "documents": [
+    "공통 서류: 보훈장학금 신청서 1부(붙임 양식)",
+    "대상별 증빙서류",
+    "본인 및 배우자: 교육지원대상자증명서 1부",
+    "유공자 자녀 및 독립유공자 손자녀: 대학수업료등면제대상자증명서 1부",
+    "가족관계증명서 1부(유공자와의 관계 확인용)"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [],
+   "sourceUrl": "https://www.mju.ac.kr/bbs/mjukr/145/238367/artclView.do",
+   "sourceKind": "auto",
+   "openDate": "2027-01-04",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "신청 대상 및 자격",
+    "가. 보훈장학(1종): 국가보훈법령에 따른 교육지원대상자 본인 및 배우자",
+    "나. 보훈장학(2종): 국가보훈법령에 따른 교육지원대상자 자녀(독립유공자 손자녀 포함)로서 직전학기 평균평점 1.88(백분율 70점) 이상인 자",
+    "※ 신·편입생의 경우 첫 학기 성적 기준 미적용",
+    "※ 계절학기 성적 제외, F학점 및 성적포기 학점 포함 산출 기준"
+   ],
+   "excerpts": [
+    "나. 보훈장학(2종): 국가보훈법령에 따른 교육지원대상자 자녀(독립유공자 손자녀 포함)로서 직전학기 평균평점 1.88(백분율 70점) 이상인 자",
+    "가. 접수 기간: 2027. 01. 04.(월) ~ 2027. 03. 26.(금) 17:00까지",
+    "제출 서류 (2027년 1월 이후 신규 발급분만 인정)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "ratio",
+    "value": 0,
+    "ratio": 1,
+    "min": 0,
+    "max": 0,
+    "raw": "장학 혜택 가. 등록금 전액 감면(수업료 면제) 나. 기수혜자(직전학기 수혜 후 계속 재학생)의 경우 성적 기준 충족 시 등록금 고지서 사전 감면 처리(단, 신·편입생 및 복학생, 신규 신청자는 서류 제출 필수) 신청 및 서류 제출 기간"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-pnoticedoarticleno368848",
+   "name": "[학부] 2027 협성장학생 선발 안내",
+   "boardTitle": "[학부] 2027 협성장학생 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "본문 「등기우편」"
+   ],
+   "kindConfidence": "mid",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "50만원",
+   "amountValue": 500000,
+   "deadline": "2027-01-04",
+   "deadlineFrom": "공고 원문 · 2027.01.04",
+   "period": "접수 ~2027-01-04",
+   "summary": "이화여자대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true
+   },
+   "documents": [
+    "원본",
+    "@지원서(개인정보 수집-이용 동의서 포함)(붙임2) 사진부착",
+    "서명 필수",
+    "자기소개서(붙임3)",
+    "@)지도교수(또는 담임교사)의 추천서(붙임5)",
+    "가족관계증명서(건설근로자 명의로 발급)",
+    "@)건강보험료 납부확인서(2026년 1년분) 정부24(00.<0)에서 발급",
+    ")소득금액증명원(2025년 1년분) 국세청 홈택스[1000613×.90.)에서 발급"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "(붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368848&attachNo=354569"
+    },
+    {
+     "name": "(붙임1-1)2027 건설근로자 자녀 협성장학생 선발계획안.pdf",
+     "url": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=download&articleNo=368848&attachNo=354570"
+    }
+   ],
+   "sourceUrl": "https://www.ewha.ac.kr/ewha/bachelor/scholarship-notice.do?mode=view&articleNo=368848&article.offset=0&articleLimit=10",
+   "sourceKind": "auto",
+   "openDate": "2026-12-14",
+   "announceDate": "2027-01-25",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "1) 지원 대상 : [ 부산 ․ 울산 ․ 경남지역 고교 출신 ] 전형 - 부산 · 울산 · 경남 지역 고등학교 출신으로 ,",
+    "국내 4 년제 이상 대학교의 신입생 또는 2027 년 기준 2~3 학년 재학생",
+    "[ 건설근로자 자녀 ] 전형 - 건설근로자공제회 기준 총 적립일수 600 일 이상이면서",
+    "2026 년도 근로내역이 100 일 이상 적립된 피공제자의 자녀로 , 국내 4 년제 이상",
+    "대학교의 신입생 또는 2027 년 기준 2~3 학년 재학생",
+    "2) 선발 인원 : [ 부산 ․ 울산 ․ 경남지역 고교 출신 ] 전형 20~30 명 / [ 건설근로자 자녀 ] 전형 20 명"
+   ],
+   "excerpts": [
+    "5) 접수 기간 : 2026 년 12 월 14 일 ( 월 ) ~ 2027 년 1 월 4 일 ( 월 )"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 500000,
+    "ratio": 0,
+    "min": 500000,
+    "max": 500000,
+    "raw": "3) 지원 내용 : 등록금 및 매 학기 학습보조금 ( 생활비 ) 50 만원 4) 지원 방법 : 협성문화재단 홈페이지 [hscf.co.kr] 에서 세부 사항 확인 후 제출 서류 등기우편접수 ( 접수마감일 도착 분까지 인정 )"
+   },
+   "amountFrom": "공고 원문",
+   "scopeFrom": "로봇 2027-01-01 · 원문 증거로 전국 — 본문 「등기우편」 (게시: 이화여자대학교)"
+  },
+  {
+   "id": "auto-krbbskr846636artclviewdo",
+   "name": "[학부-교외장학] 2027년도 우양재단 마루·나래·다솜 장학생 모집 안내",
+   "boardTitle": "[학부-교외장학] 2027년도 우양재단 마루·나래·다솜 장학생 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「교외장학」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-01",
+   "provider": "주관 기관 원문 확인",
+   "amount": "150만원",
+   "amountValue": 1500000,
+   "deadline": "2027-01-15",
+   "deadlineFrom": "공고 원문 · 다. 제출 및 구비서류는 2026년 12월 1일 이후 발급본으로 제출 6. 접수기한 : ~ 2027년 1월 15일 (금)",
+   "period": "접수 ~2027-01-15",
+   "summary": "인하대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "인하대학교"
+   },
+   "documents": [
+    "장학금신청서 + 자기소개서 + 개인정보동의서 (첨부양식 참조)",
+    "(부 또는 모 명의) 가족관계증명서 (※ 나래, 다솜장학은 제외)",
+    "(본인명의) 주민등록등본",
+    "재학증명서(국문)",
+    "성적증명서(국문, 전체학기 명시)",
+    "신분증 및 통장사본(학생 본인 명의)",
+    "경제형편 증빙서류 (수급자, 차상위, 한부모증명서, 학자금지원구간확인서(가구간 이하) 중 해당되는 서류 1부)",
+    "(그외) 나래 : 북한이탈주민등록확인서 / 다솜 : 보호종료확인서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-01",
+   "attachments": [
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42127/download.do"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42128/download.do"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42129/download.do"
+    }
+   ],
+   "sourceUrl": "https://www.inha.ac.kr/bbs/kr/8/46636/artclView.do",
+   "sourceKind": "auto",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "3) 직전 정규 학기 기준 : 12학점 이상, 성적 3.0/4.5 이상",
+    "나. 나래 장학 : 북한이탈주민으로서, 본인 명의 북한이탈주민등록확인서 발급 가능자 중 아래의 조건을 모두 충족하는 자",
+    "3) 직전 정규 학기 기준 : 12학점 이상, 성적 2.5/4.5 이상",
+    "사. 경제형편 증빙서류 (수급자, 차상위, 한부모증명서, 학자금지원구간확인서(가구간 이하) 중 해당되는 서류 1부)",
+    "아. (그외) 나래 : 북한이탈주민등록확인서 / 다솜 : 보호종료확인서"
+   ],
+   "excerpts": [
+    "1. 장학금액 : 학기당 1,500,000원 (※ 생활비성 장학금)",
+    "4. 제출서류 (2026년 12월 1일 이후 발급본)",
+    "다. 제출 및 구비서류는 2026년 12월 1일 이후 발급본으로 제출",
+    "7. 접수처 : 우양재단 홈페이지 모집공고문을 통한 온라인 접수 (www.wooyang.org)",
+    "8. 문의처 : 우양재단 장학담당자 (02-333-1287)"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1500000,
+    "ratio": 0,
+    "min": 1500000,
+    "max": 1500000,
+    "raw": "1. 장학금액 : 학기당 1,500,000원 (※ 생활비성 장학금) ※ 선발 시점부터 졸업 시까지(최대 4회) ※ 선발된 학기 휴학 시, 장학생 탈락"
+   },
+   "amountFrom": "공고 원문",
+   "sameAs": "우양재단",
+   "sameAsFrom": "자동"
   }
  ]
 }
