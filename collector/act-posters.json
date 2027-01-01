@@ -3230,10 +3230,10 @@
    "noRobots": true
   },
   "act-0nsjuj1": {
-   "at": "2026-12-31",
+   "at": "2027-01-01",
    "school": "blog.naver.com",
    "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
-   "tries": 2,
+   "tries": 3,
    "v": 2
   },
   "act-0zzjgjy": {
@@ -3426,6 +3426,172 @@
    "at": "2026-12-31",
    "school": "1365.go.kr",
    "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-youthPolicy-20261230005400215198": {
+   "at": "2027-01-01",
+   "school": "www.aica-gj.kr",
+   "err": "글 HTTP 403",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261229005400215142": {
+   "at": "2027-01-01",
+   "school": "www.daejeonyouthportal.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261228005400215112": {
+   "at": "2027-01-01",
+   "school": "www.jcon.or.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261029005400214556": {
+   "at": "2027-01-01",
+   "school": "www.gumi.go.kr",
+   "err": "글 주소가 다른 화면으로 넘어감 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261030005400214623": {
+   "at": "2027-01-01",
+   "school": "www.gh.or.kr",
+   "none": "글에 그림이 없음",
+   "v": 2
+  },
+  "api-youthPolicy-20261029005400214546": {
+   "at": "2027-01-01",
+   "school": "www.andong.go.kr",
+   "err": "글 화면에 그 글의 제목이 없음 — 다음에 다시",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261030005400214645": {
+   "at": "2027-01-01",
+   "school": "www.saha.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261030005400214641": {
+   "at": "2027-01-01",
+   "school": "young.busan.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261029005400214533": {
+   "at": "2027-01-01",
+   "school": "www.pohang.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3542743": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261228005400215106": {
+   "at": "2027-01-01",
+   "school": "www.jcon.or.kr",
+   "none": "포스터로 쓸 그림 없음 (포스터 꼴이 아님 (580×460))",
+   "v": 2
+  },
+  "act-1emduvq": {
+   "at": "2027-01-01",
+   "school": "www.korea.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "act-0q6ddex": {
+   "at": "2027-01-01",
+   "school": "plus.cnu.ac.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-youthPolicy-20261029005400214514": {
+   "at": "2027-01-01",
+   "school": "www.pohang.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3569203": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3569779": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3565506": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3546516": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3567634": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3522152": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3567054": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3569623": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3547448": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
+   "v": 2
+  },
+  "api-vol1365-3565939": {
+   "at": "2027-01-01",
+   "school": "1365.go.kr",
+   "err": "글 열기 실패 (TypeError: UND_ERR_CONNECT_TIMEOUT)",
+   "tries": 1,
    "v": 2
   }
  },
@@ -5051,6 +5217,89 @@
    ],
    "https://www.sookmyung.ac.kr/cms/etcResourceDown.do?site=%24cms%24PoZwFghgTgpkA&key=%24cms%24GYFwtANg9g5lYHcB0BnAbjIA": [
     "act-1iuqcx2"
+   ]
+  },
+  "www.jcon.or.kr": {
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/89fcf71b-8811-4308-9676-ad79b402bce9.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/9376e3a7-8bad-4f67-808a-918af654c250.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/74638107-12b4-4a16-a8ef-172d613b0621.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/a337d134-f140-478f-8828-ffdf6bf12b8e.png": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/ee87ca51-4296-4de4-8720-6af2958c5179.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/df7baa79-40cc-4409-835d-aff077274bd6.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/49c04d64-4880-4b26-92f6-966cf8a3712c.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/66c34f6f-7ae8-4d1f-a2b6-2596a33fa111.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/popup/40280083a09db96801a09dbc7a520000/original/25d5babf-1cf0-467e-b54e-318845da546d.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/f10a61eb-a018-47cc-8f01-9bd7a190f3ce.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/f8f492c0-4e21-4fc9-87a5-38e460101661.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/5d8640a6-fe71-4624-9a8a-6c7fe9361083.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/2477eaa4-6a18-4f79-ae1b-2ad8a5d21a56.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/8b50386b-d365-4b3c-ae20-d7dbbdadcdd4.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/59c38bbd-3b05-4680-b93d-92f13a13e7fa.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/c53cb677-7da9-41bf-927c-0fb991979978.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/c57bb197-2308-414c-a95a-b23a10e6418f.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/57d32444-54c9-47ec-8298-3991b44f899b.png": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/planweb/upload/rsvt/fclt/af9e1299-90b7-4f75-927a-e074bba6bd6a.png": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/resource/images/main/project_img01.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/resource/images/main/project_img02.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/resource/images/main/project_img03.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/resource/images/main/project_img04.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/resource/images/main/project_img05.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/resource/images/main/project_img06.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://www.jcon.or.kr/resource/images/main/project_img07.jpg": [
+    "api-youthPolicy-20261228005400215106"
+   ],
+   "https://i.ytimg.com/vi/GloXvldjHCs/maxresdefault.jpg": [
+    "api-youthPolicy-20261228005400215106"
    ]
   }
  },
