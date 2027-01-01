@@ -310,6 +310,24 @@
   "round": "2026-12-23",
   "decidedAt": "2026-12-19"
  },
+ "kosaf|2700011002|https://www.skku.edu/skku/campus/skk_comm/popup_notice.do?mode=view&articleNo=142703": {
+  "ds": "kosaf",
+  "key": "2700011002",
+  "url": "https://www.skku.edu/skku/campus/skk_comm/popup_notice.do?mode=view&articleNo=142703",
+  "source": "search",
+  "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2027-01-02",
+  "lastAt": "2027-01-02",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(열기 실패: page.goto: Timeout 20000ms exceeded.) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-20",
+  "nextAt": "2027-01-03"
+ },
  "kosaf|2700012004|board:http://www.kochon.org/Notice": {
   "ds": "kosaf",
   "key": "2700012004",
@@ -325,6 +343,24 @@
   "checks": {},
   "round": "2027-01-20",
   "nextAt": "2027-01-04"
+ },
+ "kosaf|2700012004|https://www.kochon.org/Notice/1001839": {
+  "ds": "kosaf",
+  "key": "2700012004",
+  "url": "https://www.kochon.org/Notice/1001839",
+  "source": "search",
+  "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2027-01-02",
+  "lastAt": "2027-01-02",
+  "tries": 1,
+  "status": "pending",
+  "why": "못 엶(HTTP 403) — 다시 봅니다",
+  "checks": {
+   "C": "ok",
+   "L": "unread"
+  },
+  "round": "2027-01-20",
+  "nextAt": "2027-01-03"
  },
  "kosaf|2700012005|board:http://www.kochon.org/Notice": {
   "ds": "kosaf",
@@ -387,8 +423,8 @@
   "by": "로봇(층2 글 사냥꾼)",
   "title": "장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15) --> --> --> 장학 [생활비성] 2027년 우양재단 마루ㆍ나래ㆍ다솜 신규 장학생 모집 (~1/15)",
   "firstAt": "2026-12-29",
-  "lastAt": "2026-12-30",
-  "tries": 2,
+  "lastAt": "2027-01-02",
+  "tries": 3,
   "status": "pending",
   "why": "못 엶(다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)) — 다시 봅니다",
   "checks": {
@@ -396,7 +432,7 @@
    "L": "unread"
   },
   "round": "2027-01-15",
-  "nextAt": "2027-01-02"
+  "nextAt": "2027-01-09"
  },
  "kosaf|2700039023|https://www.wooyang.org/News/?bmode=view&idx=176040434": {
   "ds": "kosaf",
@@ -591,6 +627,24 @@
    "2700317008"
   ]
  },
+ "kosaf|2700496001|https://www.chungsoo.org/notice/?idx=177182215&bmode=view": {
+  "ds": "kosaf",
+  "key": "2700496001",
+  "url": "https://www.chungsoo.org/notice/?idx=177182215&bmode=view",
+  "source": "search",
+  "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
+  "firstAt": "2027-01-02",
+  "lastAt": "2027-01-02",
+  "tries": 1,
+  "status": "rejected",
+  "why": "다른 화면이 열림(다른 글이 열림(제목 불일치))",
+  "checks": {
+   "C": "ok",
+   "L": "fail"
+  },
+  "round": "2027-01-22",
+  "decidedAt": "2027-01-02"
+ },
  "kosaf|2700590001|board:https://www.bsseogu.go.kr/news/index.bsseogu": {
   "ds": "kosaf",
   "key": "2700590001",
@@ -781,13 +835,13 @@
   "source": "board",
   "by": "로봇(층2 글 사냥꾼)",
   "firstAt": "2026-12-22",
-  "lastAt": "2026-12-26",
-  "tries": 3,
+  "lastAt": "2027-01-02",
+  "tries": 4,
   "status": "pending",
-  "why": "게시판 목록(0줄)에서 그 글을 하나로 못 고름",
+  "why": "게시판 목록(1줄)에서 그 글을 하나로 못 고름",
   "checks": {},
   "round": "2027-01-14",
-  "nextAt": "2027-01-02"
+  "nextAt": "2027-01-09"
  },
  "kosaf|2700838002|https://economics.yonsei.ac.kr/economics/community/under_notice.do?mode=view&articleNo=486797": {
   "ds": "kosaf",
@@ -988,31 +1042,6 @@
   },
   "round": "2027-01-07",
   "nextAt": "2027-01-07"
- },
- "kosaf|2703678002|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
-  "ds": "kosaf",
-  "key": "2703678002",
-  "url": "http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343",
-  "source": "match",
-  "by": "로봇(재단 게시판 글과 짝 — 공고문 파일 제목 +2 · 재단 이름 +1 · 마감 해 +1 · 학기·반기 +1 · 장학 낱말 +1)",
-  "title": "2026년 (사)개벽장학회 하반기 장학생 선발 안내",
-  "firstAt": "2026-12-02",
-  "lastAt": "2026-12-02",
-  "tries": 1,
-  "status": "suggest",
-  "why": "회차를 가릴 날짜가 안 보임",
-  "checks": {
-   "C": "ok",
-   "L": "ok",
-   "H": "ok",
-   "T": "ok",
-   "R": "weak",
-   "X": "ok",
-   "P": "weak"
-  },
-  "round": "2026-12-02",
-  "decidedAt": "2026-12-02",
-  "also": []
  },
  "kosaf|2703678003|http://www.kaebyok.co.kr/board/pick/view?page=1&seq=343": {
   "ds": "kosaf",
