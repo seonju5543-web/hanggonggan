@@ -929,6 +929,107 @@
    "excerptsAt": "2027-01-01"
   },
   {
+   "title": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=143210&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": null,
+   "excerpts": [
+    {
+     "label": "대상",
+     "text": "아래의 조건을 모두 충족하시는 분"
+    }
+   ],
+   "eligibilityLines": [
+    "모집 대상: 아래의 조건을 모두 충족하시는 분",
+    "한국 국적",
+    "학부생, 대학원생",
+    "색맹, 색약이 아니신 분",
+    "안경 미착용자(안경 없이도 참여 가능한 자 포함) 혹은 렌즈 착용 가능한 자 (컬러 렌즈 불가)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2027-01-01",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "paidGate": "2027-01-01",
+   "id": "act-0h6l0x4",
+   "paidOpen": "로봇 2027-01-01 · 보이던 글과 같은 글"
+  },
+  {
+   "title": "[공학교육혁신센터]AI 치트키 교육 '바이브 코딩을 활용한 Web App Challenge' 참여학생 모집(~1/13(수)까지)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=143200&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "모집기한: 2026. 12. 31.(목), 10:00 ~ 2027. 1. 13.(수), 15:00까지 6. 교육신청: 챌린지스퀘어(EXTRA13",
+   "deadline": "2027-01-13",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 31.(목), 10:00 ~ 2027. 1. 13.(수), 15:00까지"
+    },
+    {
+     "label": "대상",
+     "text": "교육일정에 성실히 참여할 수 있는 재학생 1~4학년, 선착순 50명"
+    }
+   ],
+   "eligibilityLines": [
+    "신청대상: 교육일정에 성실히 참여할 수 있는 재학생 1~4학년, 선착순 50명"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "field": "교육·캠프",
+   "excerptsAt": "2027-01-01",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "paidGate": "2027-01-01",
+   "id": "act-0iulskx"
+  },
+  {
+   "title": "AI Creator On AIR 참여 학생 모집 (성균관대 앵커사업단 × CJ올리브네트웍스) (~1/15)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=143196&article.offset=0&articleLimit=10",
+   "kind": "대외활동",
+   "attachments": [],
+   "deadlineHint": "모집기간: 2026. 12. 29.(화) ~ 2027. 1. 15.(금) ○ 모집대상: 성균관대학교 인문사회과학캠퍼스 재학생 40명(개인별 지원",
+   "deadline": "2027-01-15",
+   "excerpts": [
+    {
+     "label": "모집기간",
+     "text": "2026. 12. 29.(화) ~ 2027. 1. 15.(금)"
+    },
+    {
+     "label": "활동기간",
+     "text": "2027. 1. 19.(화) ~ 1. 22.(금), 매일 10:00~16:00 (점심 제공)"
+    },
+    {
+     "label": "대상",
+     "text": "성균관대학교 인문사회과학캠퍼스 재학생 40명(개인별 지원)"
+    }
+   ],
+   "eligibilityLines": [
+    "○ 모집대상: 성균관대학교 인문사회과학캠퍼스 재학생 40명(개인별 지원)",
+    "○ 교육기간: 2027. 1. 19.(화) ~ 1. 22.(금), 매일 10:00~16:00 (점심 제공)",
+    "※ 1. 22.(금)은 현장학습 일정에 따라 17:00경 종료 (변동 가능)",
+    "※ 1. 22.(금) 현장학습은 CJ올리브네트웍스 본사 및 CGV에서 진행"
+   ],
+   "noticeLines": [
+    "○ 모집기간: 2026. 12. 29.(화) ~ 2027. 1. 15.(금)"
+   ],
+   "detailsV": 7,
+   "documentsV": 2,
+   "excerptsAt": "2027-01-01",
+   "attachV": 1,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "paidGate": "2027-01-01",
+   "id": "act-1yr85lz"
+  },
+  {
    "title": "조문 속 낯선 무역 규칙, 현장의 언어로 풀다…12월 'CPTPP 릴레이 세미나' 동행기",
    "url": "https://www.korea.kr/news/reporterView.do?newsId=148977961&pWise=sub&pWiseSub=C3",
    "kind": "대외활동",
@@ -1680,12 +1781,7 @@
    "title": "[모집] 최근 발목 접질린 환자를 위한 재활 운동 프로그램 참여자를 모집합니다.",
    "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=143105&article.offset=0&articleLimit=10",
    "kind": "대외활동",
-   "attachments": [
-    {
-     "name": "부속기관",
-     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
-    }
-   ],
+   "attachments": [],
    "deadlineHint": null,
    "eligibilityLines": [
     "• 18세 이상 성인",
@@ -1997,36 +2093,6 @@
    ],
    "eligibilityFrom": "공고문 첨부(OCR)",
    "docsV": 7
-  },
-  {
-   "title": "[연구 참여자 모집] 소셜미디어 콘텐츠 이용에 관한 실험 연구 참여자 모집",
-   "url": "https://www.skku.edu/skku/campus/skk_comm/notice05.do?mode=view&articleNo=143076&article.offset=0&articleLimit=10",
-   "kind": "대외활동",
-   "attachments": [],
-   "deadlineHint": null,
-   "excerpts": [
-    {
-     "label": "대상",
-     "text": "아래의 조건을 모두 충족하시는 분"
-    }
-   ],
-   "eligibilityLines": [
-    "모집 대상: 아래의 조건을 모두 충족하시는 분",
-    "한국 국적",
-    "학부생, 대학원생",
-    "색맹, 색약이 아니신 분",
-    "안경 미착용자(안경 없이도 참여 가능한 자 포함) 혹은 렌즈 착용 가능한 자 (컬러 렌즈 불가)"
-   ],
-   "detailsV": 7,
-   "documentsV": 2,
-   "excerptsAt": "2026-12-23",
-   "attachV": 1,
-   "school": "성균관대학교",
-   "campus": "",
-   "foundAt": "2026-12-23",
-   "paidGate": "2026-12-23",
-   "id": "act-0tmfopq",
-   "paidOpen": "로봇 2026-12-23 · 보이던 글과 같은 글"
   },
   {
    "title": "[인공지능혁신융합대학사업단] 2026년 AICOSS 창업 릴레이 전문가 특강 X AWS 생성형 AI에서 에이전틱 AI까지",

@@ -1789,6 +1789,22 @@
    "added": "2027-01-01",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-kuk2351215890artclviewdo",
+   "name": "[교외][생활비] 2027학년도 혜안재단 제2기 미래장학생(II) 모집(2026. 12. 14. ~ 2027. 01. 20.)",
+   "target": "2027학년도 혜안재단 제2기 미래장학생(II) 모집(",
+   "added": "2027-01-01",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-pnoticedoarticleno368802",
+   "name": "[학부] 2027학년도 1학기 유한재단 장학생 선발 안내",
+   "target": "2027학년도 1학기 유한재단 장학생 선발 안내",
+   "added": "2027-01-01",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }

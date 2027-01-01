@@ -367,5 +367,21 @@
  "https://www.andong.go.kr/": {
   "at": "2027-01-01",
   "tries": 1
+ },
+ "https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do": {
+  "at": "2027-01-01",
+  "tries": 1
+ },
+ "https://www.saha.go.kr/startup/program/view.do?mId=0302000000&idx_select=255": {
+  "at": "2027-01-01",
+  "tries": 1
+ },
+ "https://young.busan.go.kr/policySupport/view.nm?menuCd=13&bizSid=SUP0000003184": {
+  "at": "2027-01-01",
+  "tries": 1
+ },
+ "https://www.pohang.go.kr/": {
+  "at": "2027-01-01",
+  "tries": 1
  }
 }
