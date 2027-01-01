@@ -1805,6 +1805,30 @@
    "added": "2027-01-01",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-leno279169srcategoryid22",
+   "name": "[성심동문장학재단] 2027학년도 1학기 동문 장학금 신청 안내(~2/2)",
+   "target": "2027학년도 1학기 동문 장학금 신청 안내(~2/2)",
+   "added": "2027-01-01",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-sknou51826399artclviewdo",
+   "name": "[장학] 2027학년도 1학기 교육보호대상자 학비감면 신규 신청 안내(신편입생, 재입학생, 재학생",
+   "target": "2027학년도 1학기 교육보호대상자 학비감면 신규 신청",
+   "added": "2027-01-01",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-sknou51826398artclviewdo",
+   "name": "[장학] 2027학년도 1학기 나눔 장학(기초생활수급자, 차상위) 신청 안내(신편입생, 재입학생)",
+   "target": "2027학년도 1학기 나눔 장학(기초생활수급자, 차상위",
+   "added": "2027-01-01",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }

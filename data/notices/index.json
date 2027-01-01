@@ -3,6 +3,10 @@
  "updatedAt": "2027-01-01",
  "schools": 44,
  "files": {
+  "중앙대학교": {
+   "file": "n1iz3lr8.json",
+   "count": 41
+  },
   "건국대학교": {
    "file": "nmpm6i7.json",
    "count": 41
@@ -22,10 +26,6 @@
   "서울시립대학교": {
    "file": "n1au199v.json",
    "count": 28
-  },
-  "중앙대학교": {
-   "file": "n1iz3lr8.json",
-   "count": 41
   },
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
