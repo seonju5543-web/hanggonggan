@@ -1,6 +1,6 @@
 {
  "school": "명지대학교",
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": [
   {
    "title": "[명지미디어센터] The Myongji Press 명지대학교 영자신문사 제65기 수습기자 모집 공고",
@@ -357,40 +357,6 @@
    "src": "7f376301",
    "foundAt": "2026-12-03",
    "desc": "사랑 · 진리 · 봉사를 대학이념으로 하는 명지대학교에서는 성실 유능한 인재를 다음과 같이 채용하오니 많은 관심과 지원을 바랍니다 ."
-  },
-  {
-   "title": "[구매관재팀] 인턴사무원 채용 공고",
-   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237618/artclView.do",
-   "postedAt": "2026-12-01",
-   "kind": "채용",
-   "school": "명지대학교",
-   "campus": "",
-   "src": "7f376301",
-   "foundAt": "2026-12-01",
-   "desc": "1. 채용분야 및 지원자격 채용부서 주요업무 자격요건 및 우대사항 사무행정 및 업무보조"
-  },
-  {
-   "title": "[방목기초교육대학] 2026학년도 2학기 대단위 기말고사 시험 안내",
-   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237609/artclView.do",
-   "postedAt": "2026-12-01",
-   "kind": "학사",
-   "school": "명지대학교",
-   "campus": "",
-   "src": "7f376301",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/d4f3fdee3fa5a9c1.webp"
-  },
-  {
-   "title": "[자연보건의료] 에이즈 및 성매개감염병 예방 캠페인 안내",
-   "url": "https://www.mju.ac.kr/bbs/mjukr/141/237590/artclView.do",
-   "postedAt": "2026-11-30",
-   "kind": "생활",
-   "school": "명지대학교",
-   "campus": "",
-   "src": "7f376301",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/f29ab24392b73ce7.webp",
-   "desc": "「제39회 세계에이즈의 날(12.1.)」을 맞이하여 에이즈(성매개감염병포함)에 대한 인식개선과 예방을 위한 캠페인 입니다."
   }
  ]
 }

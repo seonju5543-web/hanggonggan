@@ -1,7 +1,17 @@
 {
  "school": "전남대학교",
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": [
+  {
+   "title": "[학사안내] 2027학년도 제1학기 등록 공고",
+   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71474",
+   "postedAt": "2026-12-31",
+   "kind": "학사",
+   "school": "전남대학교",
+   "campus": "",
+   "src": "b7347301",
+   "foundAt": "2027-01-01"
+  },
   {
    "title": "[취업정보] 2027년 대비 공기업 취업전략 특강(2027년 공공기관 채용...",
    "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71453",
@@ -399,16 +409,6 @@
    "src": "b7347301",
    "foundAt": "2026-12-14",
    "thumb": "data/news/img/74f37dbe622a7c5f.webp"
-  },
-  {
-   "title": "[취업정보] [포항산업과학연구원(RIST)]26년 12월 수시채용 행정직,...",
-   "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71310",
-   "postedAt": "2026-12-14",
-   "kind": "채용",
-   "school": "전남대학교",
-   "campus": "",
-   "src": "b7347301",
-   "foundAt": "2026-12-14"
   }
  ]
 }

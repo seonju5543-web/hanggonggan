@@ -1,6 +1,6 @@
 {
  "school": "홍익대학교",
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": [
   {
    "title": "[학생처] 교내 택배 배송 제한 및 차량 통제 안내",
@@ -353,16 +353,6 @@
    "src": "9c41077f",
    "foundAt": "2026-12-03",
    "desc": "학생상담 참여해주신 학생여러분들 모두 수고 많으셨습니다. 수상하지 못한 참여자분들께는 추첨을 통한 기념품 제공이 있을 예정이며, 추후 별도 안내해드리도록 하겠습니다."
-  },
-  {
-   "title": "생성형 AI 플랫폼 「BAZE Enterprise」 서비스 개시 안내",
-   "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160880&noCat=500",
-   "postedAt": "2026-11-27",
-   "school": "홍익대학교",
-   "campus": "",
-   "src": "9c41077f",
-   "foundAt": "2026-12-01",
-   "desc": "본교에서는 학부 재학생들의 학습 및 연구 역량 강화를 위해 생성형 AI 통합 플랫폼 「BAZE Enterprise」를 도입하여 운영하오니 각 단과대학 및 학부에서는 학부 재학생에게 안내하여 주시기 바랍니다."
   }
  ]
 }

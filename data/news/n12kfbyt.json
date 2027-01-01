@@ -1,36 +1,105 @@
 {
  "school": "영남대학교",
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": [
   {
+   "title": "2027학년도 1학기 예비수강신청(수강꾸러미) 실시 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233069664&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "2027학년도 1학기 소멸과목 및 성적불량과목 포기 신청 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233069695&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
+   "postedAt": "2026-12-23",
+   "kind": "학사",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2027-01-01",
+   "desc": "기 이수한 교과목 중 소멸과목 및 성적불량과목을 포기하고자 하는 학생에 대하여 다음과 같이 포기 신청을 접수하오니 해당 학생들은 신청하시기 바랍니다."
+  },
+  {
+   "title": "2027학년도 1학기 휴학, 복학 신청 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232955350&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
+   "postedAt": "2026-12-15",
+   "kind": "학사",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[대학혁신지원사업] 2027학년도 1학기 도전학기제 신청자 모집 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233184121&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
+   "postedAt": "2026-12-31",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2027-01-01",
+   "desc": "우리 대학은 학생이 습득하고자 하는 지식에 대한 활동을 스스로 설계, 진행하는 것을 돕고자 하는 일환으로 교재가 있는 강의실 수업이 아닌 학생이 주도한 프로젝트 학습으로 학점을 인정받을 수 있는 제도인 영남대학교…"
+  },
+  {
+   "title": "2027학년도 1학기 재입학 지원 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232955354&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
+   "postedAt": "2026-12-15",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2027-01-01"
+  },
+  {
    "title": "2027학년도 1학기 마이크로전공 신청 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233169778&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233169778&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
    "postedAt": "2026-12-30",
    "school": "영남대학교",
    "campus": "",
    "src": "f3850bcd",
-   "foundAt": "2026-12-30",
+   "foundAt": "2027-01-01",
    "desc": "※ 마이크로전공이란 ? - 4 차 산업혁명 사회에서 요구되는 기본역량 강화를 위하여 관련 전공자 및 비전공자가 관심 분야 기초 지식을 습득할 수 있는 모듈형 교육 프로그램"
   },
   {
    "title": "2027학년도 전부(과) 신청 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233155356&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233155356&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
    "postedAt": "2026-12-29",
    "school": "영남대학교",
    "campus": "",
    "src": "f3850bcd",
-   "foundAt": "2026-12-29",
+   "foundAt": "2027-01-01",
    "desc": "1. 원서 접수 기간 및 장소 가 . 접수기간 : 2027. 1. 6.( 수 ) ~ 1. 7.( 목 ) 10:00 ~ 16:00"
   },
   {
+   "title": "2026학년도 2학기 성적처리 일정 및 성적평가 기준 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232755899&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
+   "postedAt": "2026-12-01",
+   "kind": "학사",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2027-01-01"
+  },
+  {
    "title": "2027학년도 1학기 부·복수전공 신청 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233141079&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=233141079&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
    "postedAt": "2026-12-28",
    "kind": "학사",
    "school": "영남대학교",
    "campus": "",
    "src": "f3850bcd",
-   "foundAt": "2026-12-28"
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "2026학년도 2학기 5년제 학·석사연계과정 예비생 모집 안내",
+   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232388109&article.offset=0&articleLimit=10&srYearMonth=2027-01&ref=calendar",
+   "postedAt": "2026-11-05",
+   "school": "영남대학교",
+   "campus": "",
+   "src": "f3850bcd",
+   "foundAt": "2027-01-01"
   },
   {
    "title": "2026학년도 겨울 계절학기 수강신청 결과 및 추후 일정 안내",
@@ -52,80 +121,6 @@
    "src": "f3850bcd",
    "foundAt": "2026-12-04",
    "desc": "1. 시험 응시자 준수사항 - 필기구, 신분증 및 담당 교원이 허용한 물품을 제외한 모든 소지품은 가방 또는 감독관이 지정한 장소에 보관하여야 함"
-  },
-  {
-   "title": "2026학년도 2학기 성적처리 일정 및 성적평가 기준 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232755899&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
-   "postedAt": "2026-12-01",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-12-01"
-  },
-  {
-   "title": "2026학년도 2학기 기말시험 실시 및 부정행위자 처리 기준 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232557602&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
-   "postedAt": "2026-11-17",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-12-01",
-   "desc": "2026학년도 2학기 기말시험 일정을 다음과 같이 안내하오니, 수강 과목별 시험 시간을 정확히 확인하고 신분증을 지참하여 시험에 응시하시기 바랍니다."
-  },
-  {
-   "title": "2026학년도 2학기 5년제 학·석사연계과정 예비생 모집 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232388109&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
-   "postedAt": "2026-11-05",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-12-01",
-   "desc": "2026학년도 2학기 5년제 학·석사연계과정 예비생을 아래와 같이 모집하오니, 관심있는 학생들은 지원하여 주시기 바랍니다."
-  },
-  {
-   "title": "2026학년도 겨울 계절학기 수강신청 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232600194&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
-   "postedAt": "2026-11-20",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-12-01",
-   "desc": "3. 2026학년도 겨울 계절학기 개설 교과목 현황 1 부 . 끝."
-  },
-  {
-   "title": "2026학년도 2학기 교양, 교직, 일반선택 기말시험 시간표 안내(주간, 야간)",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232571799&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
-   "postedAt": "2026-11-18",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-12-01",
-   "desc": "1. 대상: 교양, 교직(대학공통), 일반선택 교과목 (주간,야간) ※사회봉사, 실기, 실험실습, 특강, 현장실습, K-MOOC교과목 담당교수 별도 실시"
-  },
-  {
-   "title": "2027학년도 1학기 학생설계전공 신청 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232557600&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
-   "postedAt": "2026-11-17",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-12-01",
-   "desc": "※ 학생설계 전공이란 ? : 학생 스스로 3 개 이상의 전공을 융합하여 교육과정을 구성하고 대학의 승인을 받아 이수하는 새로운 개념의 복수전공 이수체계"
-  },
-  {
-   "title": "2026학년도 2학기 강의평가 실시 안내",
-   "url": "https://www.yu.ac.kr/main/bachelor/bachelor-guide.do?mode=view&articleNo=232543470&article.offset=0&articleLimit=10&srYearMonth=2026-12&ref=calendar",
-   "postedAt": "2026-11-16",
-   "kind": "학사",
-   "school": "영남대학교",
-   "campus": "",
-   "src": "f3850bcd",
-   "foundAt": "2026-12-01",
-   "desc": "1. 시행목적 가 . 강의평가 결과를 강의개선 자료로 활용하여 향후 강의 만족도 향상"
   }
  ]
 }

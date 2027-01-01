@@ -1,7 +1,25 @@
 {
  "school": "국민대학교",
- "updatedAt": "2026-12-31",
+ "updatedAt": "2027-01-01",
  "items": [
+  {
+   "title": "종무식에 따른 종합서비스센터 근무시간 안내",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12742/view.do?currentPageNo=1",
+   "postedAt": "2026-12-17",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[기후변화대응사업단] 2026-2학기 기후변화대응사업단 교육수요자 만족도 조사",
+   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12734/view.do?currentPageNo=1",
+   "postedAt": "2026-12-15",
+   "school": "국민대학교",
+   "campus": "",
+   "src": "78d70305",
+   "foundAt": "2027-01-01"
+  },
   {
    "title": "2026학년도 2학기 군 원격강좌 성적 반영 안내",
    "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12784/view.do?currentPageNo=1",
@@ -111,26 +129,6 @@
    "campus": "",
    "src": "78d70305",
    "foundAt": "2026-12-02"
-  },
-  {
-   "title": "2026-2학기 Customized전공 인정 신청 안내(학부) (~11/30(월)까지)",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12631/view.do?currentPageNo=1",
-   "postedAt": "2026-11-17",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-12-01"
-  },
-  {
-   "title": "2026학년도 2학기 기말시험 시행 안내",
-   "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/4/12611/view.do?currentPageNo=1",
-   "postedAt": "2026-11-20",
-   "kind": "학사",
-   "school": "국민대학교",
-   "campus": "",
-   "src": "78d70305",
-   "foundAt": "2026-12-01",
-   "thumb": "data/news/img/0802ea3c0d6bc4cf.webp"
   }
  ]
 }
