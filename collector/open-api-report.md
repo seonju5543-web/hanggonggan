@@ -1,36 +1,7 @@
 ## 🛰 공공 API 로봇 리포트 (2027-01-01)
 
-- ✅ **K-Startup 사업공고** — 받은 행 65 · 실은 글 **4** · 버림: 공모전·대외활동 아님(지원사업 등) 55 · 마감 지남 6
-  - 자격 줄 있는 글 4/4 · 원문 안내 있는 글 4/4
-  - 첫 행 칸: `aply_excl_trgt_ctnt, aply_mthd_eml_rcpt_istc, aply_mthd_etc_istc, aply_mthd_fax_rcpt_istc, aply_mthd_onli_rcpt_istc, aply_mthd_pssr_rcpt_istc, aply_mthd_vst_rcpt_istc, aply_trgt, aply_trgt_ctnt, biz_aply_url, biz_enyy, biz_gdnc_url, biz_pbanc_nm, biz_prch_dprt_nm, biz_trgt_age, detl_pg_url, eval_method, intg_pbanc_biz_nm, intg_pbanc_yn, pbanc_ctnt, pbanc_ntrp_nm, pbanc_rcpt_bgng_dt, pbanc_rcpt_end_dt, pbanc_sn, prch_cnpl_no, prfn_matr, rcrt_prgs_yn, sprv_inst, support_ctnt, supt_biz_clsfc, supt_regin`
-  - 공모전 · 제6회 전국 장애-비장애 대학(원)생 창업경진대회 (~2027-01-10) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179992
-  - 대외활동 · 2027년 ICT 학점연계 프로젝트 인턴십 참여 기업 모집 (~2027-01-12) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011
-  - 대외활동 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가자 모집 공고 (~2027-01-29) — https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004
-  - 주소 고르기 (번호 칸 `pbanc_sn` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 179992 · 제6회 전국 장애-비장애 대학(원)생 창업경진대회 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179992 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179992(2)
-    - 180011 · 2027년 ICT 학점연계 프로젝트 인턴십 참여 기업  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011(2)
-    - 180004 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004(2) · biz_gdnc_url=http://www.gdhaenaem.com/?c=169(1)
-    - 177721 · 27년 창업지원사업대비 IR피칭 역량강화 무료특강(비대 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721(2)
-- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **12** · 상세 내용 12/12건 · 버림: 대학생·청년 대상 아님 437 · 마감 지남 49 · 같은 글 2
-  - 자격 줄 있는 글 6/12 · 원문 안내 있는 글 12/12
-  - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
-  - 코드 칸 값(첫 세 행): gugunCd=3940000|5690001|3170000 · sidoCd=6410000|5690000|6110000
-  - 대외활동 · 10-30 부평테마의거리 상인회 환경정화활동 봉사자 모집(대학생이상/내용필독★) (~2027-01-01) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3542743
-  - 대외활동 · 2026학년도 겨울방학 수학캠프 대학생 멘토 (~2027-01-01) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569203
-  - 대외활동 · [초록봉사단] 사랑의 연탄 나눔(고등학생, 대학생, 일반) (~2027-01-01) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569779
-  - 주소 고르기 (번호 칸 `progrmRegistNo` · 점수 2 글 번호 있음 · 1 그 밖 · 0 첫 화면·번호 없는 보기 화면):
-    - 3542743 · 10-30 부평테마의거리 상인회 환경정화활동 봉사자 모 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3542743 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3542743(2)
-    - 3569203 · 2026학년도 겨울방학 수학캠프 대학생 멘토 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569203 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569203(2)
-    - 3569779 · [초록봉사단] 사랑의 연탄 나눔(고등학생, 대학생, 일 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569779 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569779(2)
-    - 3565506 · 아름다운가게 기부캠페인 서포터즈 1명 모집(장소:산격청 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3565506 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3565506(2)
-    - 3560465 · (대학생,대학원생만)2027년 겨울방학 과학교실 3기  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465(2)
-    - 3546516 · (성인/대학생)평택시 다함께 돌봄센터4호점 놀이 및 학 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3546516 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3546516(2)
-    - 3567634 · 대학생 자원봉사자 모집(문서스캔 및 문서정리) → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3567634 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3567634(2)
-    - 3522152 · [지효초등학교 도서관] 11월~1월 대학생 자원봉사자  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522152 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522152(2)
-    - 3567054 · [모집] 방학 기간 영유아 놀이 지원 및 교재교구 정리 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3567054 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3567054(2)
-    - 3569623 · 방이1동 청소년 봉사단 "방방꼭꼭" (관내 환경정화,  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569623 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3569623(2)
-    - 3547448 · 고양시 푸른학교반디교실 지역아동센터 초중등 국/영/수  → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3547448 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3547448(2)
-    - 3565939 · 서포터즈와 함께 하는 요리픽 놀이픽 → https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3565939 · 살핀 칸: url=https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3565939(2)
+- ❌ **K-Startup 사업공고** — 요청 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: apis.data.go.kr:443, timeout: 10000ms)) · 지난 글 그대로 둠
+- ❌ **1365 봉사참여정보** — 요청 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT Connect Timeout Error (attempted address: apis.data.go.kr:443, timeout: 10000ms)) · 지난 글 그대로 둠
 - ✅ **온통청년 청년콘텐츠** — 받은 행 30 · 실은 글 **7** · 버림: 공모전·대외활동 아님(소식 글 등) 22 · 원문 주소 없음 1
   - 자격 줄 있는 글 3/7 · 원문 안내 있는 글 3/7
   - 첫 행 칸: `bbsSn, pstSn, pstSeSn, pstSeNm, pstTtl, pstWholCn, pstInqCnt, pstUrlAddr, atchFile, frstRgtrNm, frstRegDt, lastMdfrNm, lastMdfcnDt`
@@ -69,6 +40,6 @@
     - 20261029005400214533 · 포항국제청년캠프 → https://www.pohang.go.kr/ · 살핀 칸: refUrlAddr1=https://www.pohang.go.kr/(0)
     - 20261029005400214514 · 청년 행정인턴 체험연수 → https://www.pohang.go.kr/economy/contents.do?mid=0105010000 · 살핀 칸: refUrlAddr1=https://www.pohang.go.kr/(0) · refUrlAddr2=https://www.pohang.go.kr/economy/contents.do?mid=0105010000(1)
 
-data/activities.json — API 글 47 → **38건** (전체 214건)
+data/activities.json — API 글 38 → **38건** (전체 214건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10
