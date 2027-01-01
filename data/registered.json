@@ -33537,6 +33537,15 @@
     {
      "name": "메일_붙임) 가. 모집공고문_2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 멘토 모집 안내.pdf",
      "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233958/download.do"
+    },
+    {
+     "name": "공문_붙임) 나. 모집포스터_2027 현대점프스쿨 14기_장학샘 모집.png",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233957/download.do"
+    },
+    {
+     "name": "본문이미지-2482x3509.png",
+     "url": "https://www.konkuk.ac.kr/CrossEditor/binary/images/000432/20261231205833448_Z16307CD.png",
+     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.konkuk.ac.kr/bbs/konkuk/235/1216060/artclView.do",
@@ -34363,6 +34372,37 @@
     {
      "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
      "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=CCC5FACFA3CB43E694E74C8C99B02AC5_.hwp&ogrfname=%5B%EB%B6%99%EC%9E%842-2%5D+2027%EB%85%84+%EB%82%98%EB%9E%98+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    },
+    {
+     "name": "장학금 신청 주요 일정",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
+    },
+    {
+     "name": "장학금 규정 전문(2021. 10. 1.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
+    },
+    {
+     "name": "장학금 지침 전문(2026. 08. 03.)",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
+    },
+    {
+     "name": "[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=CDAF9499648E46B1A5E34BFFA42B4088_.jpg&ogrfname=%5B%EB%B6%99%EC%9E%841%5D+2027%EB%85%84+%EC%9A%B0%EC%96%91%EC%9E%AC%EB%8B%A8+%EC%8B%A0%EA%B7%9C+%EC%9E%A5%ED%95%99%EC%83%9D+%EB%AA%A8%EC%A7%91+%ED%99%8D%EB%B3%B4+%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
+    },
+    {
+     "name": "본문이미지-1920x300.png",
+     "url": "https://www.seoultech.ac.kr/site/ko/2021/res/img/sub_title3444.png",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-2123x3000.jpg",
+     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/images/C7F0BD9427D64DE69F062591BAC805A8.jpg",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-509x348.png",
+     "url": "https://www.seoultech.ac.kr/site/ko/res/img/wa_logo.png",
+     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899284&qidx=5233&cate=0&allboard=true&nowpage=1",
@@ -34627,7 +34667,21 @@
    "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2027-01-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2027.1학기 청년창업농장학생 선발안내 포스터.pdf",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30407&FILE_SEQ=1"
+    },
+    {
+     "name": "2027년 1학기 농림축산식품부(청년창업농장학금) 장학생 선발공고.hwp",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30407&FILE_SEQ=2"
+    },
+    {
+     "name": "본문이미지-972x1364.png",
+     "url": "https://www.cau.ac.kr/attach/images/000351/20261210170905270_BPXYQ0D9.png",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30407&pageNo=2",
    "sourceKind": "auto"
   },
@@ -34672,6 +34726,11 @@
     {
      "name": "메일_붙임) 3. 혜안재단 2027년도 제2기 장학생 지원서 및 제출 서류 양식.hwpx",
      "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233841/download.do"
+    },
+    {
+     "name": "본문이미지-1080x1350.jpg",
+     "url": "https://www.konkuk.ac.kr/CrossEditor/binary/images/000431/20261229203102974_LBHNNKC0.jpg",
+     "bodyImage": true
     }
    ],
    "sourceUrl": "https://www.konkuk.ac.kr/bbs/konkuk/235/1215890/artclView.do",
@@ -34786,7 +34845,17 @@
    "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2027-01-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2027_핸쏘꿈 8기_지원구비서류모음.zip",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30417&FILE_SEQ=1"
+    },
+    {
+     "name": "본문이미지-3505x4971.jpg",
+     "url": "https://www.cau.ac.kr/attach/images/000351/2027_%ED%95%B8%EC%8F%98%EA%BF%88_8%EA%B8%B0_%EB%AA%A8%EC%A7%91_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30417&pageNo=2",
    "sourceKind": "auto",
    "excerpts": [
@@ -35084,7 +35153,25 @@
    "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2027-01-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "1. 위드다문화 장학사업 규정.pdf",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30415&FILE_SEQ=1"
+    },
+    {
+     "name": "2. 위드다문화 장학사업 지원 신청서.hwp",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30415&FILE_SEQ=2"
+    },
+    {
+     "name": "3. 위드다문화 장학사업 개인정보 수집이용제공 동의서.pdf",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30415&FILE_SEQ=3"
+    },
+    {
+     "name": "본문이미지-2481x3508.jpg",
+     "url": "https://www.cau.ac.kr/attach/images/000351/4._2027%EB%85%84_%EC%83%81%EB%B0%98%EA%B8%B0_%EC%9C%84%EB%93%9C%EB%8B%A4%EB%AC%B8%ED%99%94_%EC%9E%A5%ED%95%99%EC%82%AC%EC%97%85_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30415&pageNo=2",
    "sourceKind": "auto",
    "eligibilityLines": [
@@ -35776,7 +35863,36 @@
    "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2027-01-02",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30400&FILE_SEQ=1"
+    },
+    {
+     "name": "2027년 인슐레이션코리아 드림재단 장학생 선발 공고(국문).pdf",
+     "url": "https://www.cau.ac.kr/ajaxFile/FR_SVC/FileDown.do?BOARD_SEQ=4&SITE_NO=2&BBS_SEQ=30400&FILE_SEQ=2"
+    },
+    {
+     "name": "본문이미지-731x979.png",
+     "url": "https://www.cau.ac.kr/attach/images/000350/1.png",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-719x985.png",
+     "url": "https://www.cau.ac.kr/attach/images/000350/2.png",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-727x973.png",
+     "url": "https://www.cau.ac.kr/attach/images/000350/3.png",
+     "bodyImage": true
+    },
+    {
+     "name": "본문이미지-722x979.png",
+     "url": "https://www.cau.ac.kr/attach/images/000350/4.png",
+     "bodyImage": true
+    }
+   ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30400&pageNo=2",
    "sourceKind": "auto",
    "applyEmail": "dream@insulationkorea.co.kr",

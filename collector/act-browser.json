@@ -262,5 +262,26 @@
  "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2516966&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
   "at": "2026-12-31",
   "tries": 1
+ },
+ "https://www.jcon.or.kr/board/post/list.do?boardUid=2c968083a0a93c9501a0b21a23340313&menuUid=2c968084a0a36bd301a0a38aa1dc006a": {
+  "at": "2027-01-01",
+  "tries": 1
+ },
+ "https://www.jcon.or.kr/": {
+  "at": "2027-01-01",
+  "tries": 1,
+  "lines": [
+   "ㅇ 교육대상:도내콘텐츠기업재직자및창작자,XR및실감분야에관심이있는도내청소년및청년"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://www.gumi.go.kr/": {
+  "at": "2027-01-01",
+  "tries": 1
+ },
+ "https://www.andong.go.kr/": {
+  "at": "2027-01-01",
+  "tries": 1
  }
 }

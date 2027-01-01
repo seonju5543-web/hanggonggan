@@ -1029,10 +1029,11 @@
   "attGap": 0
  },
  "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71122": {
-  "ok": "2026-12-26",
-  "at": "2026-12-26",
-  "tries": 0,
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
   "name": "[장학안내] [한국농수산식품유통공사] 「aT 꿈씨앗 장학금」 장학생 선발 ...",
+  "ok": "2026-12-26",
   "att": "2026-12-26",
   "attSeen": 0,
   "attGap": 0
@@ -1682,5 +1683,128 @@
  "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=457": {
   "attTries": 2,
   "attAt": "2027-01-01"
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1216060/artclView.do": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "[교외][멘토] 2027학년도 현대차그룹 현대점프스쿨 14기 장학샘 모집(2026. 12. 31. ~ 202",
+  "att": "2027-01-02",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.seoultech.ac.kr/service/info/janghak/?bidx=899284&bnum=5233&cate=0&qidx=5233": {
+  "ok": "2027-01-02",
+  "at": "2027-01-02",
+  "tries": 0,
+  "name": "(홍보) 2027 우양재단 마루•나래•다솜 신규 장학생 모집 안내(~2027/1/15(금)까지)",
+  "att": "2027-01-02",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30407&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "2027-1학기 농림축산식품부 한국농어촌희망재단 청년창업농 장학금 신청 안내",
+  "att": "2027-01-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.konkuk.ac.kr/bbs/konkuk/235/1215890/artclView.do": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "[교외][생활비] 2027학년도 혜안재단 제2기 미래장학생(II) 모집(2026. 12. 14. ~ 2027",
+  "att": "2027-01-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30417&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "ok": "2027-01-02",
+  "at": "2027-01-02",
+  "tries": 0,
+  "name": "더라이트핸즈 2027학년도 대학생 장학사업 핸쏘꿈 8기 장학생 모집 공고",
+  "att": "2027-01-02",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://www.mju.ac.kr/bbs/mjukr/145/238319/artclView.do": {
+  "ok": "2027-01-02",
+  "at": "2027-01-02",
+  "tries": 0,
+  "name": "2027학년도 1학기 성적장학금 신청 안내",
+  "att": "2027-01-02",
+  "attSeen": 0,
+  "attGap": 0
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30415&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "ok": "2027-01-02",
+  "at": "2027-01-02",
+  "tries": 0,
+  "name": "2027학년도 상반기 위드다문화 장학생 선발 공고",
+  "att": "2027-01-02",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://www.skku.edu/skku/campus/skk_comm/notice06.do?articleno=143219": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "2027년 1학기 양영재단 신규 장학생 선발 안내 (~2027년 1월 6일(수)까지 ★기한엄수)"
+ },
+ "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?articleno=379831": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "[공지] [국가근로] 2027학년도 1학기 한국장학재단 국가근로장학금 1차 신청 안내"
+ },
+ "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?articleno=381654": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "[교외장학] 2027년도 인천국제공항공사『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고"
+ },
+ "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?articleno=381447": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "[교외장학] 2027학년도 상반기 제49회 굿패밀리 대원 장학생 모집 공고"
+ },
+ "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?articleno=381433": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "[교외장학] 2027학년도 혜안재단 미래장학생(Ⅱ) 모집 공고"
+ },
+ "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?articleno=381371": {
+  "tries": 1,
+  "at": "2027-01-02",
+  "minBody": 100,
+  "name": "[국제대학원교학팀] 성실한 면학장학생을 모집합니다. (~27/1/2 오후 10시)"
+ },
+ "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?bbs_seq=30400&board_category_no=11&board_seq=4&contents_no=5&menu_id=100&p_tab_no=5&site_no=2": {
+  "ok": "2027-01-02",
+  "at": "2027-01-02",
+  "tries": 0,
+  "name": "2027년 제14회 인슐레이션코리아 드림재단 장학생 선발",
+  "att": "2027-01-02",
+  "attSeen": 2,
+  "attGap": 0
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=454": {
+  "att": "2027-01-02",
+  "attSeen": 1,
+  "attGap": 0
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=453": {
+  "att": "2027-01-02",
+  "attSeen": 3,
+  "attGap": 0
+ },
+ "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?category1=장학공지&mod=document&uid=451": {
+  "att": "2027-01-02",
+  "attSeen": 4,
+  "attGap": 0
  }
 }
