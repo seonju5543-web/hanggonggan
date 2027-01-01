@@ -7,14 +7,15 @@
 
    🔴 아무 주소나 받아 주는 서버(열린 프록시)가 되지 않게 세 겹:
      ① 열쇠(RELAY_KEY · 시크릿)가 맞는 요청만  ② hosts.json 에 적힌 사이트의 https 주소만  ③ 넘겨 보내기(3xx)도 그 목록 안에서만.
-   읽기(GET)만 한다 · 쿠키를 넘기지 않는다 · 학교에 보내는 머리말은 로봇이 보낸 것 그대로(collector/http-headers.mjs — 연락처 From 포함).
+   읽기(GET)만 한다 · 쿠키를 넘기지 않는다 · 학교에 보내는 머리말은 로봇이 보낸 것 가운데 넷뿐(collector/http-headers.mjs — 연락처 From 포함 ·
+   Cloudflare 가 제 머리말을 덧붙일 수 있다).
    🔴 봇 확인 화면(한양대 Cloudflare 확인 등)을 넘는 데 쓰지 않는다 — 그런 곳은 목록에 넣지 않는다.
    ============================================================ */
 import cfg from './hosts.json' with { type: 'json' };
 
 const ALLOW = new Set(cfg.hosts.map((h) => h.host));
 const PASS = ['user-agent', 'from', 'accept', 'accept-language'];   // 학교로 넘기는 머리말 — 이 밖은 안 넘긴다(열쇠·쿠키가 새지 않게)
-const UPSTREAM_MS = 12000;   // 로봇의 첫 시도 시한(20초)·상세 시한(15초)보다 짧게 — 로봇이 먼저 끊으면 까닭을 못 듣는다
+const UPSTREAM_MS = 8000;   // 넘겨 보내기까지 **통틀어** 8초 — 로봇의 가장 짧은 시한(가볍게 한 번 10초 · source-health LIGHT_FETCH)보다 짧게. 로봇이 먼저 끊으면 리포트가 중계 탓인지 학교 탓인지 못 가른다(리뷰 M-2)
 const MAX_HOPS = 4;
 
 /* 받아 줄 주소인가 — 목록의 사이트 · https · 포트·아이디 없음. 아니면 null */
@@ -39,7 +40,6 @@ const own = (msg, status) => new Response(msg, { status, headers: { 'x-relay': '
 export default {
   async fetch(req, env) {
     const here = new URL(req.url);
-    if (here.pathname === '/health') return Response.json({ ok: true, hosts: ALLOW.size, keyed: !!env.RELAY_KEY });
     if (req.method !== 'GET') return own('GET only', 405);
     if (!env.RELAY_KEY || !(await sameKey(req.headers.get('x-relay-key') || '', env.RELAY_KEY))) return own('key', 401);
     let u = allowed(here.searchParams.get('u'));
@@ -47,14 +47,17 @@ export default {
     const headers = {};
     for (const h of PASS) { const v = req.headers.get(h); if (v) headers[h] = v; }
     try {
+      const signal = AbortSignal.timeout(UPSTREAM_MS);
       for (let hop = 0; hop < MAX_HOPS; hop += 1) {
-        const r = await fetch(u.href, { headers, redirect: 'manual', signal: AbortSignal.timeout(UPSTREAM_MS) });
+        const r = await fetch(u.href, { headers, redirect: 'manual', signal });
         const loc = r.status >= 300 && r.status < 400 ? r.headers.get('location') : null;
         if (loc) {
           u = allowed(new URL(loc, u).href);
           if (!u) return own('redirect off the list', 403);
           continue;
         }
+        /* 520~530 은 학교가 아니라 Cloudflare 가 '거기 못 닿았다'며 만든 답일 수 있다 — 학교의 답으로 적지 않는다(리뷰 M-4) */
+        if (r.status >= 520 && r.status <= 530) return own(`upstream: HTTP ${r.status}`, 502);
         const out = new Headers({ 'x-relay': 'upstream', 'x-relay-final-url': u.href, 'cache-control': 'no-store' });
         const ct = r.headers.get('content-type');
         if (ct) out.set('content-type', ct);

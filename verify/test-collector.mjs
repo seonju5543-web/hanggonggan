@@ -22058,7 +22058,7 @@ console.log('\n■ 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠)');
 console.log('\n■ 막힌 게시판 중계 (2027-01-01 · GitHub 서버에서만 안 닿는 게시판)');
 {
   const { relayGate } = await import('./relay-gate.mjs');
-  await relayGate(eq);
+  await relayGate(eq, { strict: DOC_GATES });   // 수집 설정 파일(관리자 화면이 고친다)과의 대조는 로봇 안에서 건너뛴다
 }
 
 console.log(fail ? `\n✕ 실패 ${fail}건 — 수집기 중복 제거 규칙이 깨졌습니다` : '\n✓ 수집기 규칙 전부 통과');
