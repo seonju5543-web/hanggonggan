@@ -1,7 +1,127 @@
 {
  "school": "가천대학교",
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "items": [
+  {
+   "title": "[글로벌] 2026-동계방학 일반 교내 및 교외 국가근로장학생 추가 모집(2차) 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128581/artclView.do",
+   "attachments": [
+    {
+     "name": "(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 추가 모집(2차) 현황.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161512/download.do"
+    },
+    {
+     "name": "(붙임2) 2026-2학기 국가근로장학금 운영계획서 및 자체선발기준.hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161513/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026. 12. 31.(목) ~ 2027. 1. 6.(수), 12:00 (기한엄수) 4. 신청방법: 구글폼 작성 및 제출 ☞ [클",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "(한국장학재단) 2027-1학기 학자금 대출 안내 및 업무처리기준 배포",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128551/artclView.do",
+   "attachments": [
+    {
+     "name": "2027학년도 1학기 학자금대출 업무처리기준(안)_대학(원).hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161477/download.do"
+    },
+    {
+     "name": "2027학년도 1학기 학자금대출 홍보 포스터.jpg",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161478/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 실행기간 비고 등록금 대출 2027.01.05(화) 09:00 ~2027.05.19(수) 18:00 본교 수납기간 내 재단 실행기간(~",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "2026-2학기 주거안정장학금 지급 안내(10~12월)",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128529/artclView.do",
+   "attachments": [
+    {
+     "name": "장학생 지급요청서 작성 매뉴얼.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161332/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : ~2027.01.08(금) 까지 - 지급요청서 미작성 시 장학금 지급 제외 2. 신청대상 : 26-2학기 주거안정장학금 수혜 대상자",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[공통] 2027 중국 산둥성 정부 우호도시 유학생 장학금 지원 추천 대상자 모집",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128588/artclView.do",
+   "attachments": [
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161514/download.do"
+    },
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발 공고.hwpx",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161515/download.do"
+    },
+    {
+     "name": "중국 산둥성 정부 유학생 모집 수용 대학 명단(22개).pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161516/download.do"
+    }
+   ],
+   "deadlineHint": "접수 기간 2026. 12. 30.(수) ~ 2027. 1. 12.(화) / 14일간 4. 선발 절차 서류·면접 심사 → 최고득점자 추천 → 산",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[공통] (한국장학재단) 2027-1학기 AI학업장려 학자금대출 안내 및 업무처리기준 배포",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128561/artclView.do",
+   "attachments": [
+    {
+     "name": "2027학년도 1학기 AI학업장려 학자금대출 업무처리기준.hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161490/download.do"
+    },
+    {
+     "name": "2027학년도 1학기 AI학업장려 학자금대출 홍보 포스터.JPG",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161491/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 실행기간 비고 AI 학업장려 학자금대출 2027.01.05(화) 09:00 ~ 2027.05.19(수) 18:00 2027.01.05(",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[글로벌] [글로벌] 2026-동계방학 일반 교내 및 교외 국가근로장학생 추가 선발(1차) 결과 및 유의사항 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128558/artclView.do",
+   "attachments": [
+    {
+     "name": "(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 선발자 명단 (추가 1차).pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161471/download.do"
+    },
+    {
+     "name": "(붙임2) 국가근로장학생 출근부 인쇄방법 등 안내.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161472/download.do"
+    },
+    {
+     "name": "(붙임3) 2026-2학기 국가근로장학금 사전교육 자료.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161473/download.do"
+    },
+    {
+     "name": "(붙임4) 국가근로 시간변경 사유서(양식).hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161474/download.do"
+    },
+    {
+     "name": "(붙임5) 국가근로 사직서(양식).hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161475/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
   {
    "title": "[공통] (생활비)2027년 우양재단 신규 장학생(마루, 나래, 다솜) 모집 안내",
    "url": "https://www.gachon.ac.kr/bbs/kor/478/128458/artclView.do",

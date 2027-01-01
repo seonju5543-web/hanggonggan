@@ -1,5 +1,195 @@
 {
  "school": "아주대학교",
- "updatedAt": "2026-12-15",
- "items": []
+ "updatedAt": "2027-01-02",
+ "items": [
+  {
+   "title": "[공지] [필독] 2027학년도 1학기 국가장학금 1차 신청안내 (~ 27. 1. 7. 18시까지)",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=380764&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "붙임1 2027년 1학기 국가장학금 1차 신청매뉴얼(홈페이지).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=380764&attachNo=338418"
+    },
+    {
+     "name": "붙임2 2027년 1학기 국가장학금 1차 신청매뉴얼(모바일).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=380764&attachNo=338419"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[공지] [국가근로] 2027학년도 1학기 한국장학재단 국가근로장학금 1차 신청 안내",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=379831&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년 1학기 1차 국가근로장학금 학생신청 방법(모바일앱).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337472"
+    },
+    {
+     "name": "2027년 1학기 1차 국가근로장학금 학생신청 방법(홈페이지).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337474"
+    },
+    {
+     "name": "국가근로장학금 알리미 홍보포스터.png",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337480"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 정수장학회 장학생 선발 (~01.15.(금)까지) / 지원서 및 추천서 양식 변경",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381677&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "1.장학생지원서(신규자).docx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381677&attachNo=339320"
+    },
+    {
+     "name": "2.추천서(신규자).doc",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381677&attachNo=339321"
+    },
+    {
+     "name": "3.자기소개서 작성요령안내(신규자).docx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381677&attachNo=339322"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027년도 인천국제공항공사『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381654&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381654&attachNo=339287"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 상반기 제49회 굿패밀리 대원 장학생 모집 공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381447&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[서식]2027년 상반기 굿패밀리 복지재단 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381447&attachNo=339100"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 우양재단 마루·나래·다솜 장학생 모집 공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381439&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년 우양재단 신규 장학생(마루ㆍ나래ㆍ다솜) 모집 협조 요청.pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339073"
+    },
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339074"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339075"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339076"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 혜안재단 미래장학생(Ⅱ) 모집 공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381433&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2. 혜안재단 2027년도 제2기 장학생 모집 안내문.pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381433&attachNo=339066"
+    },
+    {
+     "name": "3. 혜안재단 2027년도 제2기 장학생 지원서 및 제출 서류 양식.hwpx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381433&attachNo=339067"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[국제대학원교학팀] 성실한 면학장학생을 모집합니다. (~27/1/2 오후 10시)",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381371&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(양식)국제대학원_근로장학생_지원서.hwpx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381371&attachNo=339001"
+    }
+   ],
+   "deadlineHint": "접수 기간 : 2027년 1월 2일(토) 오후 10시까지 8. 면접 일정 : 2027년 1월 4일(월) ~ 2027년 1월 6일(수) 중 ( 면",
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학/리마인드] 2027학년도 (재)운해장학재단 제13기 장학생 선발 공고 (~12월 23일까지)",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381344&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년도 제14기 운해장학생 선발요강 및 신청안내문.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381344&attachNo=338981"
+    },
+    {
+     "name": "붙임_2._운해장학금_신청지원서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381344&attachNo=338982"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[국가근로] 2026학년도 동계방학 한국장학재단 멘토링 장학 운영 안내",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381173&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 DB김준기문화재단 장학생 드림리더 4기 모집",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381074&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(공고문)2027 DB김준기문화재단 &#039;드림리더 장학생&#039; 모집.docx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381074&attachNo=338733"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  }
+ ]
 }

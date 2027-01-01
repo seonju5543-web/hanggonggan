@@ -1,6 +1,16 @@
 {
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "items": [
+  {
+   "title": "[팝콘뉴스] 대산농촌재단, 농업계 진출 대학생 장학생 선발",
+   "url": "https://www.dsa.or.kr/ad_link.php?uid=1830&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.popcornnews.net%2Fnews%2FarticleView.html%3Fidxno%3D136724&count_db=9",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "",
+   "campus": "",
+   "host": "대산농촌재단",
+   "foundAt": "2027-01-01"
+  },
   {
    "title": "2027년 1학기 학점은행제 학습자 학자금대출 신청/실행 매뉴얼 안내",
    "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21636",
@@ -108,16 +118,6 @@
   {
    "title": "[농민신문] 차세대 농업 인재양성 ‘대산장학생’ 선발",
    "url": "https://www.dsa.or.kr/ad_link.php?uid=1838&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.nongmin.com%2Farticle%2F20261021500587&count_db=8",
-   "attachments": [],
-   "deadlineHint": null,
-   "school": "",
-   "campus": "",
-   "host": "대산농촌재단",
-   "foundAt": "2026-12-23"
-  },
-  {
-   "title": "[팝콘뉴스] 대산농촌재단, 농업계 진출 대학생 장학생 선발",
-   "url": "https://www.dsa.or.kr/ad_link.php?uid=1830&Table=ins_bbs43&link_url=http%3A%2F%2Fwww.popcornnews.net%2Fnews%2FarticleView.html%3Fidxno%3D136724&count_db=57",
    "attachments": [],
    "deadlineHint": null,
    "school": "",

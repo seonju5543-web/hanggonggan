@@ -1771,8 +1771,8 @@
    "added": "2027-01-01",
    "fetched": false,
    "schematized": false,
-   "tries": 1,
-   "lastTryAt": "2027-01-01"
+   "tries": 2,
+   "lastTryAt": "2027-01-02"
   },
   {
    "id": "auto-krbbskr846636artclviewdo",
@@ -1829,6 +1829,36 @@
    "added": "2027-01-01",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-larshipdoarticleno381447",
+   "name": "[교외장학] 2027학년도 상반기 제49회 굿패밀리 대원 장학생 모집 공고",
+   "target": "2027학년도 상반기 제49회 굿패밀리 대원 장학생 모",
+   "added": "2027-01-02",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2027-01-02"
+  },
+  {
+   "id": "auto-larshipdoarticleno381433",
+   "name": "[교외장학] 2027학년도 혜안재단 미래장학생(Ⅱ) 모집 공고",
+   "target": "2027학년도 혜안재단 미래장학생(Ⅱ) 모집 공고",
+   "added": "2027-01-02",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2027-01-02"
+  },
+  {
+   "id": "auto-larshipdoarticleno381371",
+   "name": "[국제대학원교학팀] 성실한 면학장학생을 모집합니다. (~27/1/2 오후 10시)",
+   "target": "성실한 면학장학생을 모집합니다. (~27/1/2 오후 ",
+   "added": "2027-01-02",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2027-01-02"
   }
  ]
 }

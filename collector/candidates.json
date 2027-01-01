@@ -1,8 +1,199 @@
 {
  "note": "검수 후보 전량 기록 (앱이 받지 않는 파일). data/notices.json은 폰이 받는 파일이라 상한이 있고, 여기에는 상한이 없다. 자세한 경위는 collector/candidates.mjs 첫머리 주석.",
- "updatedAt": "2027-01-01",
- "count": 1501,
+ "updatedAt": "2027-01-02",
+ "count": 1526,
  "items": [
+  {
+   "title": "[공지] [국가근로] 2027학년도 1학기 한국장학재단 국가근로장학금 1차 신청 안내",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=379831&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년 1학기 1차 국가근로장학금 학생신청 방법(모바일앱).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337472"
+    },
+    {
+     "name": "2027년 1학기 1차 국가근로장학금 학생신청 방법(홈페이지).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337474"
+    },
+    {
+     "name": "국가근로장학금 알리미 홍보포스터.png",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337480"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[공지] [필독] 2027학년도 1학기 국가장학금 1차 신청안내 (~ 27. 1. 7. 18시까지)",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=380764&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "붙임1 2027년 1학기 국가장학금 1차 신청매뉴얼(홈페이지).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=380764&attachNo=338418"
+    },
+    {
+     "name": "붙임2 2027년 1학기 국가장학금 1차 신청매뉴얼(모바일).pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=380764&attachNo=338419"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 DB김준기문화재단 장학생 드림리더 4기 모집",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381074&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(공고문)2027 DB김준기문화재단 &#039;드림리더 장학생&#039; 모집.docx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381074&attachNo=338733"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[국가근로] 2026학년도 동계방학 한국장학재단 멘토링 장학 운영 안내",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381173&article.offset=0&articleLimit=10",
+   "attachments": [],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학/리마인드] 2027학년도 (재)운해장학재단 제13기 장학생 선발 공고 (~12월 23일까지)",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381344&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년도 제14기 운해장학생 선발요강 및 신청안내문.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381344&attachNo=338981"
+    },
+    {
+     "name": "붙임_2._운해장학금_신청지원서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381344&attachNo=338982"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[국제대학원교학팀] 성실한 면학장학생을 모집합니다. (~27/1/2 오후 10시)",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381371&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "(양식)국제대학원_근로장학생_지원서.hwpx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381371&attachNo=339001"
+    }
+   ],
+   "deadlineHint": "접수 기간 : 2027년 1월 2일(토) 오후 10시까지 8. 면접 일정 : 2027년 1월 4일(월) ~ 2027년 1월 6일(수) 중 ( 면",
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-02",
+   "bodyDeadlineText": "* 근로가능 시간표 PDF본도 함께 제출 필요 7. 접수 기간 : 2027년 1월 2일(토) 오후 10시까지"
+  },
+  {
+   "title": "[교외장학] 2027학년도 혜안재단 미래장학생(Ⅱ) 모집 공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381433&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2. 혜안재단 2027년도 제2기 장학생 모집 안내문.pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381433&attachNo=339066"
+    },
+    {
+     "name": "3. 혜안재단 2027년도 제2기 장학생 지원서 및 제출 서류 양식.hwpx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381433&attachNo=339067"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 우양재단 마루·나래·다솜 장학생 모집 공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381439&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "2027년 우양재단 신규 장학생(마루ㆍ나래ㆍ다솜) 모집 협조 요청.pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339073"
+    },
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339074"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339075"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381439&attachNo=339076"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 상반기 제49회 굿패밀리 대원 장학생 모집 공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381447&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "[서식]2027년 상반기 굿패밀리 복지재단 장학생 신청서.hwp",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381447&attachNo=339100"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027년도 인천국제공항공사『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381654&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381654&attachNo=339287"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[교외장학] 2027학년도 정수장학회 장학생 선발 (~01.15.(금)까지) / 지원서 및 추천서 양식 변경",
+   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381677&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "1.장학생지원서(신규자).docx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381677&attachNo=339320"
+    },
+    {
+     "name": "2.추천서(신규자).doc",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381677&attachNo=339321"
+    },
+    {
+     "name": "3.자기소개서 작성요령안내(신규자).docx",
+     "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381677&attachNo=339322"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "아주대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
   {
    "title": "(다빈치) 2026학년도 동계방학 다빈치캠퍼스 국가근로장학금(교내•교외근로) 추가 선발 안내",
    "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30470&pageNo=2",
@@ -18,6 +209,130 @@
    "attachments": [],
    "deadlineHint": null,
    "school": "중앙대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "2026-2학기 주거안정장학금 지급 안내(10~12월)",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128529/artclView.do",
+   "attachments": [
+    {
+     "name": "장학생 지급요청서 작성 매뉴얼.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161332/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : ~2027.01.08(금) 까지 - 지급요청서 미작성 시 장학금 지급 제외 2. 신청대상 : 26-2학기 주거안정장학금 수혜 대상자",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-08",
+   "bodyDeadlineText": "1. 신청기간 : ~2027.01.08(금) 까지"
+  },
+  {
+   "title": "(한국장학재단) 2027-1학기 학자금 대출 안내 및 업무처리기준 배포",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128551/artclView.do",
+   "attachments": [
+    {
+     "name": "2027학년도 1학기 학자금대출 업무처리기준(안)_대학(원).hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161477/download.do"
+    },
+    {
+     "name": "2027학년도 1학기 학자금대출 홍보 포스터.jpg",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161478/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 실행기간 비고 등록금 대출 2027.01.05(화) 09:00 ~2027.05.19(수) 18:00 본교 수납기간 내 재단 실행기간(~",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[글로벌] [글로벌] 2026-동계방학 일반 교내 및 교외 국가근로장학생 추가 선발(1차) 결과 및 유의사항 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128558/artclView.do",
+   "attachments": [
+    {
+     "name": "(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 선발자 명단 (추가 1차).pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161471/download.do"
+    },
+    {
+     "name": "(붙임2) 국가근로장학생 출근부 인쇄방법 등 안내.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161472/download.do"
+    },
+    {
+     "name": "(붙임3) 2026-2학기 국가근로장학금 사전교육 자료.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161473/download.do"
+    },
+    {
+     "name": "(붙임4) 국가근로 시간변경 사유서(양식).hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161474/download.do"
+    },
+    {
+     "name": "(붙임5) 국가근로 사직서(양식).hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161475/download.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[공통] (한국장학재단) 2027-1학기 AI학업장려 학자금대출 안내 및 업무처리기준 배포",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128561/artclView.do",
+   "attachments": [
+    {
+     "name": "2027학년도 1학기 AI학업장려 학자금대출 업무처리기준.hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161490/download.do"
+    },
+    {
+     "name": "2027학년도 1학기 AI학업장려 학자금대출 홍보 포스터.JPG",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161491/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 실행기간 비고 AI 학업장려 학자금대출 2027.01.05(화) 09:00 ~ 2027.05.19(수) 18:00 2027.01.05(",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "[글로벌] 2026-동계방학 일반 교내 및 교외 국가근로장학생 추가 모집(2차) 안내",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128581/artclView.do",
+   "attachments": [
+    {
+     "name": "(붙임1) 2026-동계방학 일반 교내 및 교외 국가근로장학생 추가 모집(2차) 현황.pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161512/download.do"
+    },
+    {
+     "name": "(붙임2) 2026-2학기 국가근로장학금 운영계획서 및 자체선발기준.hwp",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161513/download.do"
+    }
+   ],
+   "deadlineHint": "신청기간 : 2026. 12. 31.(목) ~ 2027. 1. 6.(수), 12:00 (기한엄수) 4. 신청방법: 구글폼 작성 및 제출 ☞ [클",
+   "school": "가천대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-06",
+   "bodyDeadlineText": "2. 신청대상 : 2026학년도 2학기 국가근로장학금 신청 재학생 ( 학자금지원구간 9구간까지 선발 가능) 3. 신청기간 : 2026. 12. 31.(목) ~ 2027. 1. 6.(수), 12:00 (기한엄수)"
+  },
+  {
+   "title": "[공통] 2027 중국 산둥성 정부 우호도시 유학생 장학금 지원 추천 대상자 모집",
+   "url": "https://www.gachon.ac.kr/bbs/kor/478/128588/artclView.do",
+   "attachments": [
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161514/download.do"
+    },
+    {
+     "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발 공고.hwpx",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161515/download.do"
+    },
+    {
+     "name": "중국 산둥성 정부 유학생 모집 수용 대학 명단(22개).pdf",
+     "url": "https://www.gachon.ac.kr/bbs/kor/478/161516/download.do"
+    }
+   ],
+   "deadlineHint": "접수 기간 2026. 12. 30.(수) ~ 2027. 1. 12.(화) / 14일간 4. 선발 절차 서류·면접 심사 → 최고득점자 추천 → 산",
+   "school": "가천대학교",
    "campus": "",
    "foundAt": "2027-01-01"
   },
@@ -47,6 +362,174 @@
    "school": "고려대학교",
    "campus": "",
    "foundAt": "2027-01-01"
+  },
+  {
+   "title": "2027년도 KC미래장학재단 제10기 장학생 모집 안내 (~2027년 1월 5일(화)까지 ★기한엄수)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143141&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "[붙임2] 27년도_제출서류양식.hwp",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143141&attachNo=120196"
+    }
+   ],
+   "deadlineHint": "신청기한: 2027년 1월 5일(화) 00:00 ~ 23:59 ※ 2026-2 성적 확정 공시일인 2027.01.05.일 화요일 하루 신청을 받",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-05",
+   "bodyDeadlineText": "2027년도 KC미래장학재단 제10기 장학생 모집 안내 (~2027년 1월 5일(화)까지 ★기한엄수)"
+  },
+  {
+   "title": "2027년 학자금지원구간 개편에 따른 문행장학금 운영 변경 사전 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143142&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "(학부-3학년) 2027년도 용운장학재단 40기 장학생 신청 안내(~2027년 1월 10일(일)까지 ★기한엄수)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143192&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "2027년 용운장학재단 학부 신규장학생 추천 안내.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143192&attachNo=120267"
+    },
+    {
+     "name": "별첨) 서류제출 예시.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143192&attachNo=120268"
+    },
+    {
+     "name": "2027년 용운장학재단 3학년 학부 신규장학생 신청서류 양식.hwp",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143192&attachNo=120269"
+    }
+   ],
+   "deadlineHint": "신청기한 및 제출방법: 2027.1.5. (화) ~ 1. 10.(일) GLS-[장학영역]-[장학금보기]-[장학금모아보기]에서 장학금명 클릭 후",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-10",
+   "bodyDeadlineText": "(학부-3학년) 2027년도 용운장학재단 40기 장학생 신청 안내(~2027년 1월 10일(일)까지 ★기한엄수)"
+  },
+  {
+   "title": "2027년도 정수장학회 신규 장학생 신청 안내(~2027년 1월 10일(일)까지 ★기한엄수)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143194&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "1.장학생지원서(신규자).docx",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143194&attachNo=120271"
+    },
+    {
+     "name": "2.추천서(신규자).doc",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143194&attachNo=120272"
+    },
+    {
+     "name": "3.자기소개서 작성요령(신규자).docx",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143194&attachNo=120273"
+    }
+   ],
+   "deadlineHint": "제출기한: 2027.1.5. (화) ~ 1. 10.(일) ■ 제출방법: GLS-[장학영역]-[장학금보기]-[장학금모아보기]에서 장학금명 클릭 후",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-10",
+   "bodyDeadlineText": "2027년도 정수장학회 신규 장학생 신청 안내(~2027년 1월 10일(일)까지 ★기한엄수)"
+  },
+  {
+   "title": "2027학년도 성옥문화재단 성옥장학생 선발 안내(~2027년 1월 10일(일)까지 ★기한엄수)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143198&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "신상카드-2027.hwp",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143198&attachNo=120277"
+    }
+   ],
+   "deadlineHint": "신청 기간 및 제출 방법 가. 신청기간: 2027.1.5. (화) ~ 1. 10.(일) GLS-[장학영역]-[장학금보기]-[장학금모아보기]에서",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-10",
+   "bodyDeadlineText": "2027학년도 성옥문화재단 성옥장학생 선발 안내(~2027년 1월 10일(일)까지 ★기한엄수)"
+  },
+  {
+   "title": "2027년 1학기 양영재단 신규 장학생 선발 안내 (~2027년 1월 6일(수)까지 ★기한엄수)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143219&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": "신청기간 및 방법 - 신청기간: 2027.1.5. (화) ~ 1. 6.(수) - 신청방법: GLS-[장학영역]-[장학금보기]-[장학금모아보기]에",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-06",
+   "bodyDeadlineText": "2027년 1학기 양영재단 신규 장학생 선발 안내 (~2027년 1월 6일(수)까지 ★기한엄수)"
+  },
+  {
+   "title": "[한국장학재단] 2027학년도 1학기 AI학업장려 학자금대출 시행 안내",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143223&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    }
+   ],
+   "deadlineHint": null,
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01"
+  },
+  {
+   "title": "(대학원-진학예정자) 2027년 용운장학재단 대학원 용운장학생 선발안내(~2027년 1월 19일(화)까지 ★기한엄수)",
+   "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143224&article.offset=0&articleLimit=10",
+   "attachments": [
+    {
+     "name": "부속기관",
+     "url": "https://www.skku.edu/skku/about/organ/attachment_01.do"
+    },
+    {
+     "name": "2027년 용운장학재단 대학원 장학생 신청 안내문.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143224&attachNo=120295"
+    },
+    {
+     "name": "별첨) 서류제출 예시.pdf",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143224&attachNo=120296"
+    },
+    {
+     "name": "2027년 용운장학재단 장학생 신청서(대학원생).hwp",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=download&articleNo=143224&attachNo=120297"
+    }
+   ],
+   "deadlineHint": "신청기한 및 제출방법: 2027.1.18.(월) ~ 1. 19.(화) , 학생지원팀 이메일(skkujanghak@skku.edu)로 신청 - 메",
+   "school": "성균관대학교",
+   "campus": "",
+   "foundAt": "2027-01-01",
+   "bodyDeadline": "2027-01-19",
+   "bodyDeadlineText": "(대학원-진학예정자) 2027년 용운장학재단 대학원 용운장학생 선발안내(~2027년 1월 19일(화)까지 ★기한엄수)"
   },
   {
    "title": "[한국장학재단] 2027학년도 1학기 학자금대출 제도 안내",
