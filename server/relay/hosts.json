@@ -1,0 +1,10 @@
+{
+ "_comment": "막힌 게시판 중계가 받아 주는 사이트 — 이 목록에 있는 곳만 · https 만. 서버(worker.js)와 수집 로봇(collector/relay.mjs)이 같은 파일을 읽는다. 더할 때는 GitHub 서버에서 안 닿는다는 것을 정찰(collector/run-probe.txt)로 확인하고 why 에 근거를 적는다. 관문 「막힌 게시판 중계」가 '우리가 수집하는 게시판의 사이트인가'를 잰다.",
+ "url": "https://handaejang-relay.seonju5543.workers.dev/",
+ "hosts": [
+  { "host": "www.ajou.ac.kr", "why": "아주대학교 장학공지 — GitHub 서버에서 fetch·진짜 브라우저 모두 연결 시간 초과(정찰 2026-12-18) · 같은 날 한국에서는 200" },
+  { "host": "www.skku.edu", "why": "성균관대학교 장학공지 — GitHub 서버에서 fetch·진짜 브라우저 모두 연결 시간 초과(정찰 2027-01-01) · 같은 날 한국에서는 200" },
+  { "host": "www.gachon.ac.kr", "why": "가천대학교 장학공지 — GitHub 서버에서 fetch·진짜 브라우저 모두 연결 시간 초과(정찰 2027-01-01) · 같은 날 한국에서는 200" },
+  { "host": "www.jincheon.go.kr", "why": "(재)진천군장학회 — GitHub 서버에서 fetch·진짜 브라우저 모두 연결 시간 초과(정찰 2027-01-01) · 같은 날 한국에서는 200" }
+ ]
+}

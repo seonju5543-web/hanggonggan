@@ -13001,7 +13001,7 @@ console.log('\n■ 관리자 화면 로봇 목록 — 화면이 부를 수 있�
     .replace(/const ROBOT_NOT_LISTED = \[[^\]]*\]/, '');
   const unreachable = all.filter((f) => !calls.includes(f));
   eq(`화면이 못 부르는 워크플로 (지금 ${unreachable.length}개: ${unreachable.join(' · ')})`,
-    unreachable.sort(), ['act-paid-probe.yml', 'calendar-preview.yml', 'card-read.yml', 'codeql-triage.yml', 'codeql.yml', 'device-deploy.yml', 'doc-pdf-probe.yml', 'error-watch.yml', 'final-review.yml', 'key-expiry.yml', 'push-deploy.yml', 'push-limit-check.yml', 'rollback.yml', 'two-school-scan.yml']);   // rollback: 11-11 · Actions 탭에서만(관리자 화면 버튼은 나중에) · doc-pdf-probe: 11-20 변환 진단 도구(저장 안 함 · 세션이 부른다) · final-review: 11-20 유료 최종 검토(돈이 나가 버튼을 두지 않는다) · act-paid-probe: 11-25 대외활동 유료 시험(돈이 나간다 — 개발자가 지시할 때만 · 저장 안 함)
+    unreachable.sort(), ['act-paid-probe.yml', 'calendar-preview.yml', 'card-read.yml', 'codeql-triage.yml', 'codeql.yml', 'device-deploy.yml', 'doc-pdf-probe.yml', 'error-watch.yml', 'final-review.yml', 'key-expiry.yml', 'push-deploy.yml', 'push-limit-check.yml', 'relay-deploy.yml', 'rollback.yml', 'two-school-scan.yml']);   // relay-deploy: 2027-01-01 막힌 게시판 중계 배포(server/relay/ 가 바뀌면 스스로 돈다 · Actions 탭에서만) · rollback: 11-11 · Actions 탭에서만(관리자 화면 버튼은 나중에) · doc-pdf-probe: 11-20 변환 진단 도구(저장 안 함 · 세션이 부른다) · final-review: 11-20 유료 최종 검토(돈이 나가 버튼을 두지 않는다) · act-paid-probe: 11-25 대외활동 유료 시험(돈이 나간다 — 개발자가 지시할 때만 · 저장 안 함)
 }
 
 console.log('\n■ 안내문이 사람을 화면으로 부른다 (채팅으로 되돌아가면 실패)');
@@ -22047,6 +22047,13 @@ console.log('\n■ 활동 포스터 사본 (2026-12-02 · 홈 포스터 띠)');
 {
   const { actPostersGate } = await import('./act-posters-gate.mjs');
   await actPostersGate(eq);
+}
+
+/* 막힌 게시판 중계(2027-01-01) — 절의 본문은 verify/relay-gate.mjs 에(따로도 돈다). 아래 머리줄은 문서 관문이 절 이름으로 읽는다 */
+console.log('\n■ 막힌 게시판 중계 (2027-01-01 · GitHub 서버에서만 안 닿는 게시판)');
+{
+  const { relayGate } = await import('./relay-gate.mjs');
+  await relayGate(eq);
 }
 
 console.log(fail ? `\n✕ 실패 ${fail}건 — 수집기 중복 제거 규칙이 깨졌습니다` : '\n✓ 수집기 규칙 전부 통과');

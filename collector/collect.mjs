@@ -29,6 +29,7 @@ import { actGateOn, stampNewActivity, dropStampWithoutId, dedupeActivities, appl
 import { actKeepDate, capActivities } from './open-api-map.mjs';   // 활동 피드 60일·상한이 같은 날짜를 쓴다 (순수 모듈 — 불러도 아무것도 실행하지 않는다)
 import { canonUrl, activityId } from './canon-url.mjs';
 import { fetchBoard, netReason } from './fetch-board.mjs';
+import { relayFetch } from './relay.mjs';
 import { pastYearTitle } from './register-timing.mjs';   // 지난 해 글 (순수 모듈)
 import { NEWS_BOARD_RULES } from './news-board-rules.mjs';
 import { updateSourceHealth, staleSourcesLine, lightFetchFor, STALE_AT } from './source-health.mjs';
@@ -144,7 +145,7 @@ async function fetchDetail(item) {
     /* 규칙이 있는 게시판은 JSON 으로(activity-detail-rules.mjs) — 온통청년은 평문 HTML 이 메뉴뿐이라 글자 0줄이었다(2026-10-28). 규칙이 없으면 예전처럼 */
     const ruled = await detailByRule(item.url);
     if (ruled) return { attachments: ruled.attachments, deadlineHint: deadlineHintFrom(ruled.text.replace(/\s+/g, ' ')), text: ruled.text };
-    const res = await fetch(item.url, { redirect: 'follow', headers: UA, signal: AbortSignal.timeout(15000) });
+    const res = await relayFetch(item.url, { redirect: 'follow', headers: UA, signal: AbortSignal.timeout(15000) });   // 막힌 사이트의 상세 글도 목록과 같은 길로(collector/relay.mjs)
     if (!res.ok) return { attachments: [], deadlineHint: null };
     const html = await res.text();
     const links = extractLinks(html, item.url);

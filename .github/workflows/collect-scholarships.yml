@@ -83,6 +83,7 @@ jobs:
         continue-on-error: true
         env:
           HARVEST_BUDGET_MS: '480000'
+          RELAY_KEY: ${{ secrets.RELAY_KEY }}   # 막힌 게시판 중계 열쇠(collector/relay.mjs) — 비어 있으면 로봇은 예전대로 직접 받는다
         run: node collector/collect.mjs
 
       # continue-on-error 는 크래시·시간초과를 **조용하게** 만든다 — 작업이 성공으로 끝나 아래 failure()/cancelled() 알림이

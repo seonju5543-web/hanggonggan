@@ -1,0 +1,6 @@
+name = "handaejang-relay"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 열쇠(RELAY_KEY)는 여기 적지 않는다 — 배포 워크플로(.github/workflows/relay-deploy.yml)가 저장소 시크릿에서 넣는다.
+# 받아 주는 사이트 목록은 hosts.json(서버와 수집 로봇이 같이 읽는다).

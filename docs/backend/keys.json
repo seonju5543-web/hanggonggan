@@ -35,6 +35,7 @@
   { "name": "SUPABASE_SERVICE_KEY", "where": "Cloudflare(apply 서버 · 아직 안 켬)", "for": "회원 장부 만능 열쇠 — 🔴 저장소·채팅에 절대 넣지 않는다", "owner": "이선주", "expires": "없음", "renew": "Supabase → Settings → API Keys(새어 나갔으면 즉시 교체)" },
   { "name": "HASH_PEPPER", "where": "Cloudflare(social 서버 · 아직 안 켬)", "for": "학교 메일·본인확인 값을 해시로 바꿀 때 섞는 값 — 바꾸면 이미 인증한 학생의 중복 확인이 끊긴다", "owner": "이선주", "expires": "없음", "renew": "우리가 만든 긴 무작위 값 · 한 번 정하면 바꾸지 않는다(server/social/README.md)" },
   { "name": "RESEND_API_KEY", "where": "Cloudflare(social 서버 · 아직 안 켬)", "for": "학교 메일 인증 번호 발송", "owner": "이선주", "expires": "없음", "renew": "Resend → API Keys(발신 도메인의 SPF·DKIM 을 먼저 세운다)" },
+  { "name": "RELAY_KEY", "where": "GitHub Secrets(2027-01-01 넣음) · Cloudflare(relay 서버 — 배포 워크플로가 같은 값을 넣는다)", "for": "막힌 게시판 중계(server/relay) — 수집·소식 로봇이 중계에 보이는 열쇠", "owner": "조세현", "expires": "없음", "renew": "우리가 만든 값 — Secrets 를 새 값으로 바꾼 뒤 Actions → 「막힌 게시판 중계 배포」 를 돌린다(server/relay/README.md)" },
   { "name": "MAIL_FROM", "where": "Cloudflare(social 서버 · 아직 안 켬)", "for": "인증 메일의 보내는 주소(우리 도메인)", "owner": "이선주", "expires": "없음", "renew": "비밀값은 아니지만 코드에 박지 않는다 — 도메인이 바뀌면 고친다" },
   { "name": "PORTONE_API_SECRET", "where": "Cloudflare(social 서버 · 아직 안 켬)", "for": "결제·본인확인 결과를 포트원에 직접 물어 확인 — 🔴 저장소·채팅에 절대 넣지 않는다", "owner": "이선주", "expires": "확인 필요", "renew": "포트원 관리자 화면 → 결제 연동 → V2 API Secret(만료일을 정해 발급했으면 여기 적는다)" },
   { "name": "PORTONE_WEBHOOK_SECRET", "where": "Cloudflare(social 서버 · 아직 안 켬)", "for": "포트원이 보낸 결제 알림이 진짜인지 서명 확인", "owner": "이선주", "expires": "없음", "renew": "포트원 관리자 화면 → 결제 알림(Webhook) 설정의 시크릿" }

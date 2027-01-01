@@ -11,6 +11,7 @@
 | 폴더 | 하는 일 | 지금 | 켜는 곳 · 자세한 안내 |
 |---|---|---|---|
 | `push/` | 하루 두 번, 새 공고·마감이 있는 학교의 폰을 내용 없는 푸시로 깨운다(문구는 폰이 만든다) | **켜짐** — 기본 브랜치의 `server/push/*`·`server/shared/*` 가 바뀌면 **`.github/workflows/push-deploy.yml`** 이 운영에 올리고 `/health` 의 판 도장(`build`)으로 올라갔는지 확인한다(2026-10-12 · 열쇠 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`). 🔴 Cloudflare 의 GitHub 연결 빌드는 끊는다 — 성공해도 운영에 안 올라간 실측(10-12) | `push-config.js` · `server/push/README.md` |
+| `relay/` | GitHub 서버에서만 연결이 안 되는 게시판(목록 `relay/hosts.json`)을 수집 로봇 대신 받아 준다 — 열쇠가 맞고 목록의 사이트일 때만 · 읽기만 | **켜짐** — 기본 브랜치의 `server/relay/*` 가 바뀌면 **`.github/workflows/relay-deploy.yml`** 이 올리고 그 자리에서 실제로 받아 본다 | `server/relay/README.md` |
 | `chat/` | 도우미가 못 알아들은 질문에 맞는 공고·원문 문장을 골라 준다 | 꺼짐 — `chat-config.js` 의 `endpoint` 가 빈칸 | `server/chat/README.md` |
 | `essay/` | 학생이 준 재료로 신청서 초안 문장을 만든다(유료 기능) | 꺼짐 — `essay-config.js` 의 `endpoint` 가 빈칸 | `server/essay/README.md` |
 | `apply/` | 접수 메일을 우리가 대신 보낸다 — 보내기 전에 받는 주소·마감·자격을 앱과 같은 엔진으로 다시 본다 | 꺼짐 — 우리 도메인이 아직 없다(발신 인증을 걸 곳이 없다). 그동안 앱의 메일 버튼은 `mailto:` 라 학생이 제 메일 앱에서 직접 보낸다 | `server/apply/README.md` (켜는 순서 ⓪~⑥) |

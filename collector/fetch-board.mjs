@@ -4,6 +4,7 @@
    거기서 import 할 수 없어 여기로 옮겼다(board-links.mjs 와 같은 이유).
    ============================================================ */
 import { FETCH_HEADERS } from './http-headers.mjs';
+import { relayFetch } from './relay.mjs';   // GitHub 서버에서만 안 닿는 사이트는 우리 중계 서버로(목록 server/relay/hosts.json · 열쇠 없으면 예전대로 직접)
 
 /* fetch의 네트워크 실패는 전부 'TypeError: fetch failed'로 뭉뚱그려져 온다.
    **진짜 이유는 e.cause에 들어 있다**(ENOTFOUND=주소가 없음 / UND_ERR_CONNECT_TIMEOUT=연결 지연 /
@@ -39,7 +40,7 @@ export async function fetchBoard(url, opts = {}) {
       /* POST 목록 API(중앙대 BBSViewList2.do · 2026-10-01 정찰) — 본문이 있으면 폼 전송으로 보낸다. 머리말은 같다(학생 브라우저와 같은 UA). */
       const init = { method: opts.method || (opts.body ? 'POST' : 'GET'), redirect: opts.redirect || 'follow', headers: opts.body ? { ...headers, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' } : headers, signal: AbortSignal.timeout(ms) };
       if (opts.body) init.body = opts.body;
-      return await fetch(url, init);
+      return await relayFetch(url, init);
     } catch (e) {
       lastErr = opts.deadlineAt && left() < 200 ? outOfTime(e) : e;   // 시한에 잘린 시도
       if (!TRANSIENT.test(netReason(e)) || i === tries - 1) break;   // 주소가 없는 것(ENOTFOUND)은 다시 해도 같다
