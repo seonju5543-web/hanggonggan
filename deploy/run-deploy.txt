@@ -14,5 +14,5 @@
 # 배포되는 경로: 작업 브랜치 → 기본 브랜치(claude/nice-heisenberg-WESq5) → main → 앱
 # 데이터 관문(node verify/audit-data.js)을 통과하지 못하면 배포하지 않고 🚨 이슈를 남긴다.
 
-branch: david/keen-fermat-8153h0
-메모: 2026-12-31 보안 점검 경고 손질 2 — 커뮤니티 탭 그리기를 Map 으로(점검기가 알아보는 꼴)
+branch: david/friendly-euler-w6o3wu
+메모: 2027-01-01 정기 세션 — 재단 장학금 원문 16건 연결 · 후보 4줄

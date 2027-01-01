@@ -849,6 +849,50 @@
    "source": "board",
    "by": "Claude 정기 세션 (2026-12-30 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2026-12-30"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700496001"
+   },
+   "url": "https://www.chungsoo.org/notice/?idx=177182215&bmode=view",
+   "note": "정수장학회 누리집(chungsoo.org) 공지 글(네이버 검색 결과) — 접근 제한이라 제목·회차 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700012004"
+   },
+   "url": "https://www.kochon.org/Notice/1001839",
+   "note": "종근당고촌재단 공지 글(네이버 검색 결과) — 403 이라 생활비·무상기숙사 중 어느 모집 글인지 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700012005"
+   },
+   "url": "https://www.kochon.org/Notice/1001839",
+   "note": "종근당고촌재단 공지 글(네이버 검색 결과) — 403 이라 생활비·무상기숙사 중 어느 모집 글인지 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2027-01-01"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700011002"
+   },
+   "url": "https://www.skku.edu/skku/campus/skk_comm/popup_notice.do?mode=view&articleNo=142703",
+   "note": "대상문화재단은 공개모집이 아니라 학교 추천(재단 안내 쪽) — 성균관대 공지로 보이는 검색 결과 · 502 라 제목·회차·과정(학부/대학원) 확인 못 함",
+   "source": "search",
+   "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
+   "addedAt": "2027-01-01"
   }
  ]
 }
