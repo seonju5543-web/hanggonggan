@@ -9,6 +9,9 @@
 #   첨부의 내용 문서 / 신청 양식 구분을 다시 본다 · 앱이 보여 주는 PDF 사본을 파일째 보고 원본과 같은지 판정한다(collector/final-review.json).
 #   ok 가 아닌 사본은 그 자리에서 앱에서 내린다(data/forms-pdf · data/docs-pdf · data/form-pages 의 색인 줄 — collector/pdf-verdicts.mjs · 학생에게는 원본 파일만 보인다 ·
 #   파일은 여기서 안 지운다: 색인에서 빠진 파일은 새벽 변환 로봇이 지운다).
+# 열쇠(2027-01-01 개발자 지시 「둘 다 쓰게」): 맥스 플랜의 월 API 크레딧은 Console 조직 하나에 플랜 하나 몫만 들어온다 — 그래서 열쇠를 둘로 나눈다.
+#   4번(카드 읽기)은 첫째 열쇠 ANTHROPIC_API_KEY, 6번(이 워크플로)은 둘째 열쇠 ANTHROPIC_API_KEY_2(다른 조직). 둘째가 없으면 첫째로 돈다(예전 그대로).
+#   어느 열쇠로 돌았는지는 「최종 검토 (유료)」 단계 첫 줄에 찍힌다(값은 안 찍는다). 목록 docs/backend/keys.json
 # 언제: 유료 카드 읽기가 끝난 직후(카드를 바로 고친다) · 새벽 심층 수집(PDF 변환)이 끝난 직후(사본을 본다) · 22:47 KST(둘 다 놓쳤을 때의 대비)
 
 name: 유료 최종 검토
@@ -68,9 +71,11 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_2 || secrets.ANTHROPIC_API_KEY }}
           FINAL_REVIEW_ENABLE: '1'
+          HAS_KEY2: ${{ secrets.ANTHROPIC_API_KEY_2 != '' }}
         run: |
+          echo "[final-review] 열쇠: $([ "$HAS_KEY2" = true ] && echo '둘째(ANTHROPIC_API_KEY_2)' || echo '첫째(ANTHROPIC_API_KEY) — 둘째가 없다')"
           set -o pipefail
           node collector/final-review.mjs --write | tee /tmp/final-review.txt
 
@@ -82,7 +87,7 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_2 || secrets.ANTHROPIC_API_KEY }}
           FINAL_REVIEW_ENABLE: '1'
         run: |
           set -o pipefail
@@ -168,13 +173,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          HAS_KEY2: ${{ secrets.ANTHROPIC_API_KEY_2 != '' }}
         run: |
           body="🚨 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M') KST **유료 최종 검토** 가 끝까지 돌지 못했습니다.
           $(tail -5 /tmp/final-review.txt 2>/dev/null || true)
           $(tail -3 /tmp/act-final-review.txt 2>/dev/null || true)
 
           실행 로그: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          못 본 공고의 카드는 4번이 쓴 그대로 학생 화면에 있습니다(고친 것은 건마다 저장됩니다 — 다음 실행이 남은 공고를 이어서 봅니다). 잔액 부족이면 콘솔 Billing 을 확인하세요.
+          못 본 공고의 카드는 4번이 쓴 그대로 학생 화면에 있습니다(고친 것은 건마다 저장됩니다 — 다음 실행이 남은 공고를 이어서 봅니다). 잔액 부족이면 콘솔 Billing 을 확인하세요 — 이 로봇이 쓴 열쇠: $([ "$HAS_KEY2" = true ] && echo '둘째(ANTHROPIC_API_KEY_2 · 그 열쇠를 만든 조직의 잔액)' || echo '첫째(ANTHROPIC_API_KEY)').
           다음 실행이 성공하면 이 이슈는 저절로 닫힙니다."
           node tools/alert-issue.mjs --mode open --match exact --title '🧾 유료 최종 검토 알림' \
             --label final-review --label-color 5319E7 --label-description '유료 최종 검토 로봇 실패' --body "$body"

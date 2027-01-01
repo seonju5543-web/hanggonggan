@@ -20147,6 +20147,11 @@ module.exports = class Anthropic {
       [/cfg\.enabled === true && process\.env\.FINAL_REVIEW_ENABLE === '1'/.test(frSrc), typeof JSON.parse(src('collector/final-review-config.json')).enabled,
         /writeFileSync\([^)]*registered/.test(frSrc) || /writeAtomic\('\.\.\/data\/(?!card-read\.json)/.test(frSrc), /* 유료 호출 자리는 하나 — askWithFallback 안의 ask(client, …) (2026-12-01: 형식 거절(400 · 돈 안 나감) 때만 물러선 꼴로 한 번 더 묻는다) */ /* 🔴 유료 호출 자리를 글자 수로 못 박는다(리뷰 12-01) — `ask(client` 는 정의 1 + 호출 1 = 2 · 물러서기 안의 `askFn(` 은 주석 1 + 큰 꼴 1 + 물러선 꼴 1 = 3 · 새 호출 자리를 더하면 여기서 걸린다 */ ((frSrc.match(/ask\(client/g) || []).length === 2 && (frSrc.match(/askFn\(/g) || []).length === 3 && (frSrc.match(/await ask\(/g) || []).length === 0 ? 1 : 0), /save\(\);   \/\/ 건마다 저장/.test(frSrc), /if \(streak >= 3\)/.test(frSrc),
         /FINAL_REVIEW_ENABLE: '1'/.test(wff) && /set -o pipefail\n\s+node collector\/final-review\.mjs --write/.test(wff)], [true, 'boolean', false, 1, true, true, true]);
+    /* 열쇠 둘로 나누기 (2027-01-01 개발자 지시) — 6번만 둘째 열쇠 · 둘째가 없으면 첫째로 물러선다(물러섬을 빼면 열쇠를 넣기 전·지운 뒤에 6번이 통째로 멈춘다) · 4번은 첫째 그대로 */
+    { const K2 = /ANTHROPIC_API_KEY: \$\{\{ secrets\.ANTHROPIC_API_KEY_2 \|\| secrets\.ANTHROPIC_API_KEY \}\}/g, K1 = /ANTHROPIC_API_KEY: \$\{\{ secrets\.ANTHROPIC_API_KEY \}\}/g, n = (w, re) => (w.match(re) || []).length;
+      eq('⑧-1 열쇠 나누기 — 최종 검토 두 단계는 둘째 열쇠(없으면 첫째) · 카드 읽기는 첫째 열쇠만 · 둘째 열쇠가 다른 워크플로로 번지지 않는다',
+        [n(wff, K2), n(wff, K1), n(wfc, K2), n(wfc, K1) > 0, fs.readdirSync(new URL('../.github/workflows/', import.meta.url)).filter((f) => /\.ya?ml$/.test(f)).filter((f) => src(`.github/workflows/${f}`).includes('ANTHROPIC_API_KEY_2')), /"name": "ANTHROPIC_API_KEY_2"/.test(src('docs/backend/keys.json'))],
+        [2, 0, 0, true, ['final-review.yml'], true]); }
     const nameOf = (f) => (src(`.github/workflows/${f}`).match(/^name: (.+)$/m) || [])[1];
     const after2 = [...(((wff.match(/workflow_run:\n\s+workflows: \[([^\]]+)\]/) || [])[1]) || '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
     eq('  워크플로 — 최종 검토는 4번(유료 카드 읽기)과 5번(공고 원문 심층 수집 = 새벽 PDF 변환)이 끝나면 바로 잇는다(workflow_run · 이름이 그 워크플로의 name 과 글자까지 같아야 이어진다) · 둘 다 놓쳤을 때의 예약도 남긴다 · 기본 브랜치에서만',
