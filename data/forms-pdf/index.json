@@ -445,18 +445,6 @@
     "at": "2026-12-31"
    }
   ],
-  "auto-pnoticedoarticleno368890": [
-   {
-    "file": "auto-pnoticedoarticleno368890/1-중국_산둥성_정부_우호도시_유학생_장학금_지원_추천자_선발_작성서식_.pdf",
-    "name": "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx",
-    "pages": 5,
-    "bytes": 195625,
-    "srcBytes": 64938,
-    "from": "원본 그대로 변환",
-    "fonts": "ko-nanum-1",
-    "at": "2027-01-01"
-   }
-  ],
   "auto-tegory1moddocumentuid457": [
    {
     "file": "auto-tegory1moddocumentuid457/1-2.-2027년-봉앤설-선순환장학금-엘리멘탈-트랙-신규-지원서.pdf",
@@ -506,6 +494,14 @@
   },
   "act-0vb1r3t": {
    "고신역사기념관 방문 소감문 · 영상 공모전 양식.hwpx": "form"
+  }
+ },
+ "rejected": {
+  "auto-pnoticedoarticleno368890|중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx": {
+   "srcBytes": 64938,
+   "fonts": "ko-nanum-1",
+   "verdict": "broken",
+   "at": "2027-01-01"
   }
  }
 }

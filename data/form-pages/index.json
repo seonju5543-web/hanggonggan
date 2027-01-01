@@ -1075,15 +1075,11 @@
   ],
   "act-1ua6elp": [
    {
-    "file": "act-1ua6elp/1-form-15qgxn-1_p4-4.pdf",
-    "name": "공고문 안 신청서 서식 (4쪽)",
-    "pages": 1,
-    "bytes": 186090,
     "src": "form-15qgxn-1.docx",
     "srcBytes": 30182,
-    "srcPages": "4",
-    "from": "공고문 서식 쪽 떼기",
+    "none": true,
     "at": "2027-01-01",
+    "verdict": "broken",
     "ai": "mixed|<붙임1.개인정보수집∙이용및공모전참여동의서>"
    },
    {
@@ -1101,27 +1097,19 @@
   ],
   "act-10dnx3g": [
    {
-    "file": "act-10dnx3g/1-form-1h8l1x-1_p4-4.pdf",
-    "name": "공고문 안 신청서 서식 (4쪽)",
-    "pages": 1,
-    "bytes": 231130,
     "src": "form-1h8l1x-1.docx",
     "srcBytes": 34406,
-    "srcPages": "4",
-    "from": "공고문 서식 쪽 떼기",
+    "none": true,
     "at": "2027-01-01",
+    "verdict": "broken",
     "ai": "mixed|<붙임1.개인정보수집및이용동의서>"
    },
    {
-    "file": "act-10dnx3g/2-form-1h8l1x-2_p4-4.pdf",
-    "name": "공고문 안 신청서 서식 (4쪽)",
-    "pages": 1,
-    "bytes": 159938,
     "src": "form-1h8l1x-2.hwp",
     "srcBytes": 147456,
-    "srcPages": "4",
-    "from": "공고문 서식 쪽 떼기",
+    "none": true,
     "at": "2027-01-01",
+    "verdict": "broken",
     "ai": "mixed|<붙임1.개인정보수집및이용동의서>"
    }
   ]
