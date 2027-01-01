@@ -156,15 +156,6 @@
   "firstAt": "2026-12-30",
   "confirmed": true
  },
- "https://blog.naver.com/pscholarship/224455531565": {
-  "lastAt": "2026-12-22",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-12-22",
-  "n": 0,
-  "confirmed": false
- },
  "https://blog.naver.com/we_are_youth/224324345256": {
   "lastAt": "2027-01-01",
   "lastV": "post",
@@ -3014,11 +3005,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://pharm.cau.ac.kr/fm/fm-2-1.php?p_idx=5584&p_mode=view": {
-  "lastAt": "2026-12-06",
-  "lastV": "unread",
-  "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
- },
  "https://plus.cnu.ac.kr/_prog/_board/?mode=V&no=2515690&code=sub07_0713&site_dvs_cd=kr&menu_dvs_cd=0713&skey=&sval=&site_dvs=&ntt_tag=&GotoPage=": {
   "lastAt": "2026-12-15",
   "lastV": "post",
@@ -3402,16 +3388,6 @@
   "at": "2027-01-01",
   "n": 0,
   "confirmed": false
- },
- "https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01": {
-  "lastAt": "2026-12-30",
-  "lastV": "other",
-  "why": "공고 화면이 아님(작성일·조회·첨부 표지가 없음)",
-  "v": "other",
-  "at": "2026-12-30",
-  "n": 28,
-  "firstAt": "2026-11-21",
-  "confirmed": true
  },
  "https://sc.hanyang.ac.kr/-12?p_p_id=kr_ac_hanyang_bbs_web_portlet_BbsPortlet&p_p_lifecycle=0&_kr_ac_hanyang_bbs_web_portlet_BbsPortlet_action=view_message&_kr_ac_hanyang_bbs_web_portlet_BbsPortlet_messageId=241310": {
   "lastAt": "2026-12-21",
@@ -8944,11 +8920,6 @@
   "at": "2027-01-01",
   "n": 0,
   "confirmed": false
- },
- "https://www.fordrivers.or.kr/board/selectBoardArticle.do?menuId=1070100&bbsId=BBSMSTR_000000000032&nttId=10745&pageIndex=1&cateCode=&searchCnd=0&searchWrd=": {
-  "lastAt": "2026-12-22",
-  "lastV": "unread",
-  "why": "열기 실패: page.goto: Timeout 20000ms exceeded."
  },
  "https://www.gachon.ac.kr/bbs/kor/475/127680/artclView.do": {
   "lastAt": "2026-12-14",
@@ -18805,11 +18776,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.samcheok.go.kr/media/00083/00089.web?amode=view&idx=142862": {
-  "lastAt": "2026-12-22",
-  "lastV": "unread",
-  "why": "본문이 안 그려짐(59자 — 판정 불가)"
- },
  "https://www.sdream.or.kr/portal/information/boardView?boardId=BBS26000000000748658&bbsDivCd=BBSDC01": {
   "lastAt": "2026-12-19",
   "lastV": "post",
@@ -22532,11 +22498,6 @@
   "lastV": "unread",
   "why": "열기 실패: page.goto: net::ERR_EMPTY_RESPONSE at https://www.suyeong.go"
  },
- "https://www.tncfoundation.org/Notice/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175681717&t=board": {
-  "lastAt": "2026-12-22",
-  "lastV": "unread",
-  "why": "글 표지도 제목도 없음(판정 불가)"
- },
  "https://www.uos.ac.kr/korNotice/view.do?list_id=FA1&seq=31378&sort=1&pageIndex=1&searchCnd=&searchWrd=&cate_id=&viewAuth=Y&writeAuth=Y&board_list_num=10&lpageCount=12&menuid=2000005009002000000&identified=anonymous&": {
   "lastAt": "2026-12-23",
   "lastV": "post",
@@ -22907,15 +22868,6 @@
   "n": 0,
   "confirmed": false
  },
- "https://www.withu.or.kr/USR_main.asp??=News/Notice/view&bbs_no=660&bbs_option_cd=": {
-  "lastAt": "2026-12-19",
-  "lastV": "post",
-  "why": "본문에 그 공고 제목",
-  "v": "post",
-  "at": "2026-12-19",
-  "n": 0,
-  "confirmed": false
- },
  "https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view": {
   "lastAt": "2026-12-25",
   "lastV": "post",
@@ -22924,11 +22876,6 @@
   "at": "2026-12-25",
   "n": 0,
   "confirmed": false
- },
- "https://www.yeongju.go.kr/atec/page.do?step=258&parm_bod_uid=1167553&mnu_uid=10795&": {
-  "lastAt": "2026-12-22",
-  "lastV": "unread",
-  "why": "다른 글로 보이나 기대 제목이 앱 이름뿐(판정 보류)"
  },
  "https://www.yongwoon.co.kr/board/?mod=document&uid=317": {
   "lastAt": "2026-12-12",

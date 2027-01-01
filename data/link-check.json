@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T17:51:04.562Z",
+ "updatedAt": "2027-01-01T02:05:28.528Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -16,10 +16,6 @@
   },
   "https://kau.ac.kr/kaulife/notice.php?code=s1101&page=&mode=read&seq=11621": {
    "v": "gone",
-   "at": "2026-12-30"
-  },
-  "https://portal.kosaf.go.kr/CO/jspAction.do?forwardOnlyFlag=Y&forwardPage=pt/mk/contents/PTMKKsSrvMntoringCamp_01M&ignoreSession=Y&naviParam=MK,03,02,01,01": {
-   "v": "other",
    "at": "2026-12-30"
   },
   "https://scholarship.uos.ac.kr/scholarship/notice/notice/detail/20261201": {
@@ -121,13 +117,6 @@
    "src": "robot",
    "title": "[대학원](재)우산육영회 2027년 제59기 대학원 장학생 선발 안내(~2027.01.15.)",
    "round": "2027-01-15"
-  },
-  "id:kosaf-2000319002": {
-   "url": "https://www.yeongju.go.kr/atec/page.do?step=258&parm_bod_uid=1167553&mnu_uid=10795&",
-   "at": "2026-11-27",
-   "src": "robot",
-   "title": "경상북도 영주시청 귀농인 대학생 자녀 장학금",
-   "round": "2026-12-31"
   },
   "id:kosaf-2000390001": {
    "url": "https://www.yeongdo.go.kr/00000/00007/00013.web?not_ancmt_mgt_no=37007&amode=view",
