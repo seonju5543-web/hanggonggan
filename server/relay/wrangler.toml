@@ -4,3 +4,9 @@ compatibility_date = "2026-01-01"
 
 # 열쇠(RELAY_KEY)는 여기 적지 않는다 — 배포 워크플로(.github/workflows/relay-deploy.yml)가 저장소 시크릿에서 넣는다.
 # 받아 주는 사이트 목록은 hosts.json(서버와 수집 로봇이 같이 읽는다).
+
+# 서울 가까이에서 돈다 (2027-01-01 시험) — 이 줄이 없으면 부른 쪽(GitHub 서버 · 미국) 가까운 지점에서 돌고,
+# 그때는 아주대만 열리고 성균관·가천·진천군은 여기서도 시간 초과였다(relay-deploy 실행 53109313575).
+# 실제로 어디서 돌았는지는 배포 확인이 응답의 cf-placement 머리말로 적는다(Cloudflare 문서 Workers › Placement).
+[placement]
+region = "aws:ap-northeast-2"

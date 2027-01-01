@@ -58,7 +58,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
       const title = ((html.match(/<title[^>]*>([^<]*)/i) || [])[1] || '').replace(/\s+/g, ' ').trim().slice(0, 60);
       const ok = res.ok && html.length > 2000;
       if (!ok) bad += 1;
-      console.log(`${ok ? '✓' : '✕'} ${host} — HTTP ${res.status} · ${html.length}자 · 화면 제목: ${title || '(없음)'}`);
+      console.log(`${ok ? '✓' : '✕'} ${host} — HTTP ${res.status} · ${html.length}자 · 화면 제목: ${title || '(없음)'} · 중계가 돈 곳(cf-placement): ${res.headers.get('cf-placement') || '표시 없음'}`);
     } catch (e) { bad += 1; console.log(`✕ ${host} — ${e.message || e.name}`); }
   }
   console.log(bad ? `\n✕ ${bad}곳을 중계로도 받지 못했습니다` : '\n✓ 목록의 사이트를 전부 중계로 받았습니다');
