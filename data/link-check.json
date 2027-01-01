@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T16:54:39.740Z",
+ "updatedAt": "2027-01-01T18:04:47.179Z",
  "v": 1,
  "bad": {
   "https://arko.or.kr/board/view/4053?cid=1811182": {
@@ -34,13 +34,25 @@
    "v": "gone",
    "at": "2026-12-30"
   },
+  "https://www.gumi.go.kr/": {
+   "v": "home",
+   "at": "2027-01-02"
+  },
   "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=view&articleNo=160764&noCat=501": {
    "v": "gone",
    "at": "2026-12-30"
   },
+  "https://www.jcon.or.kr/": {
+   "v": "home",
+   "at": "2027-01-02"
+  },
   "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_04_01&naviParam=JH,03,01,08": {
    "v": "other",
    "at": "2026-12-30"
+  },
+  "https://www.pohang.go.kr/": {
+   "v": "home",
+   "at": "2027-01-02"
   },
   "https://www.sejong.ac.kr/kor/intro/notice7.do?mode=view&articleNo=895641&article.offset=0&articleLimit=10": {
    "v": "gone",
